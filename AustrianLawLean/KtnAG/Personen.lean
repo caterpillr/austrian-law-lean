@@ -78,13 +78,18 @@ def prueferAb : Datum := ⟨2021, 6, 1⟩
 
 /-! ## Betreuung (§ 11 Abs 2 und § 8 Abs 7) -/
 
-/-- § 11 Abs 2: Für jede Anlage ist ein mit ihr vertrauter Wärter zu bestellen oder ein Betreuungsunternehmen zu beauftragen. -/
-def betreuungSichergestellt (stichtag : Datum) (vertrauterWaerter unternehmenBeauftragt : Bool) : Option Bool :=
-  if stichtag.lt fassungAb then none else some (vertrauterWaerter || unternehmenBeauftragt)
+/-- § 11 Abs 2: Für jede Anlage ist ein mit ihr vertrauter Wärter zu bestellen oder ein Betreuungsunternehmen zu beauftragen.
+    `privat`: Treppenschrägaufzug in einem nicht allgemein zugänglichen Bereich; § 11 Abs 2 gilt für ihn nach § 1 Abs 4 nicht, die
+    Frage stellt sich dann nicht (`none`). -/
+def betreuungSichergestellt (stichtag : Datum) (privat vertrauterWaerter unternehmenBeauftragt : Bool) : Option Bool :=
+  if stichtag.lt fassungAb || (privat && (stichtag.lt Geltung.fassungAb || !Geltung.giltPrivatemTreppenlift .p11abs2)) then none
+  else some (vertrauterWaerter || unternehmenBeauftragt)
 
-/-- § 8 Abs 7 Satz 2: Der Aufzugsprüfer zeigt der Behörde an, wenn weder Wärter noch Unternehmen bestellt ist. -/
-def prueferAnzeige (stichtag : Datum) (waerterBestellt unternehmenBestellt : Bool) : Option Bool :=
-  if stichtag.lt fassungAb then none else some (!waerterBestellt && !unternehmenBestellt)
+/-- § 8 Abs 7 Satz 2: Der Aufzugsprüfer zeigt der Behörde an, wenn weder Wärter noch Unternehmen bestellt ist. Beim privaten
+    Treppenschrägaufzug (`privat`) gilt § 8 nach § 1 Abs 4 nicht: keine Anzeige. -/
+def prueferAnzeige (stichtag : Datum) (privat waerterBestellt unternehmenBestellt : Bool) : Option Bool :=
+  if stichtag.lt fassungAb || (privat && stichtag.lt Geltung.fassungAb) then none
+  else some (!(privat && !Geltung.giltPrivatemTreppenlift .p8) && !waerterBestellt && !unternehmenBestellt)
 
 /-! ## Wärter (§ 12 Abs 2 und 4) -/
 
@@ -263,14 +268,20 @@ theorem abhaengig_nie_bestellbar (stichtag : Datum) (b : Bewerbung) (h : b.wirts
 
 /-! ## Beispiele -/
 
-example : betreuungSichergestellt ⟨2027, 1, 1⟩ true false = some true := by decide
-example : betreuungSichergestellt ⟨2027, 1, 1⟩ false true = some true := by decide
-example : betreuungSichergestellt ⟨2027, 1, 1⟩ false false = some false := by decide
-example : betreuungSichergestellt ⟨2013, 1, 1⟩ true true = none := by decide
-example : prueferAnzeige ⟨2027, 1, 1⟩ false false = some true := by decide
-example : prueferAnzeige ⟨2027, 1, 1⟩ true false = some false := by decide
-example : prueferAnzeige ⟨2027, 1, 1⟩ false true = some false := by decide
-example : prueferAnzeige ⟨2013, 1, 1⟩ false false = none := by decide
+example : betreuungSichergestellt ⟨2027, 1, 1⟩ false true false = some true := by decide
+example : betreuungSichergestellt ⟨2027, 1, 1⟩ false false true = some true := by decide
+example : betreuungSichergestellt ⟨2027, 1, 1⟩ false false false = some false := by decide
+example : betreuungSichergestellt ⟨2013, 1, 1⟩ false true true = none := by decide
+example : betreuungSichergestellt ⟨2015, 1, 1⟩ false true false = some true := by decide
+example : betreuungSichergestellt ⟨2014, 1, 31⟩ true true false = none := by decide
+example : prueferAnzeige ⟨2014, 1, 15⟩ false false false = some true := by decide
+example : prueferAnzeige ⟨2014, 1, 15⟩ true false false = none := by decide
+example : prueferAnzeige ⟨2027, 1, 1⟩ false false false = some true := by decide
+example : prueferAnzeige ⟨2027, 1, 1⟩ true false false = some false := by decide
+example : betreuungSichergestellt ⟨2027, 1, 1⟩ true false false = none := by decide
+example : prueferAnzeige ⟨2027, 1, 1⟩ false true false = some false := by decide
+example : prueferAnzeige ⟨2027, 1, 1⟩ false false true = some false := by decide
+example : prueferAnzeige ⟨2013, 1, 1⟩ false false false = none := by decide
 
 example : waerterDarfTaetigSein ⟨2027, 1, 1⟩ false true false = some true := by decide
 example : waerterDarfTaetigSein ⟨2027, 1, 1⟩ false false false = some false := by decide

@@ -512,11 +512,12 @@ example : feststellungsantragMoeglich ⟨2026, 3, 2⟩ false ⟨2026, 7, 2⟩ = 
 
 /-- § 44 Abs 3: Ansprüche der Träger gegeneinander verjähren innerhalb von drei Jahren ab dem Ende des Kalenderjahres der Hilfe.
     `entschieden`: rechtskräftig nach Abs 1 oder 2 entschieden (dann keine Verjährung nach diesem Satz); `antrag`: Tag eines Antrags
-    nach Abs 1 (unterbricht; die neue Frist nennt das Gesetz nicht: `offen`). Ob der 31. Dezember an einem freien Tag auf den
+    nach Abs 1 (unterbricht; die neue Frist nennt das Gesetz nicht: `offen`). `anerkannt`: der Anspruch ist anerkannt, auch durch Schweigen nach
+    § 43 Abs 3; ob das die Verjährung unterbricht (etwa nach § 1497 ABGB), nennt § 44 nicht und ist nicht geprüft, deshalb statt `ja` `offen`. Ob der 31. Dezember an einem freien Tag auf den
     nächsten Werktag rückt, ist offen. Vor 1999 `offen`; für Hilfe 2017 bis 2019, deren Frist im Frühjahr 2020 lief, ist bis 40 Tage nach
     dem 31. Dezember `offen` (COVID-19, ob anwendbar, nicht entschieden).
     @key p44/abs3 -/
-def verjaehrt44 (hilfejahr : Nat) (entschieden : Bool) (antrag : Option Datum) (tag : Datum) : Wertung :=
+def verjaehrt44 (hilfejahr : Nat) (entschieden anerkannt : Bool) (antrag : Option Datum) (tag : Datum) : Wertung :=
   let frist : Datum := ⟨hilfejahr + 3, 12, 31⟩
   if hilfejahr < 1999 then .offen
   else if entschieden then .nein
@@ -524,6 +525,7 @@ def verjaehrt44 (hilfejahr : Nat) (entschieden : Bool) (antrag : Option Datum) (
   else match (Grundlagen.Fristende.rechtzeitigMitOderOhneVerschiebung frist tag) with
     | .ja => .nein
     | ueber =>
+      if anerkannt then .offen else
       match antrag with
       | some a =>
         if Grundlagen.Fristende.rechtzeitigMitOderOhneVerschiebung frist a = .nein then ueber.nicht else .offen
@@ -532,11 +534,21 @@ def verjaehrt44 (hilfejahr : Nat) (entschieden : Bool) (antrag : Option Datum) (
 /-- **Drei Jahre ab Jahresende:** Hilfe aus 2026 verjährt am 1. Jänner 2030; ein rechtzeitiger Antrag unterbricht, ein verspäteter
     nicht; rechtskräftig Entschiedenes verjährt nach diesem Satz nicht. Für 2030 ist der 31. Dezember 2033 ein Samstag. -/
 theorem verjaehrung44 :
-    verjaehrt44 2026 false none ⟨2029, 12, 31⟩ = .nein ∧ verjaehrt44 2026 false none ⟨2030, 1, 1⟩ = .ja ∧
-      verjaehrt44 2026 false (some ⟨2029, 5, 2⟩) ⟨2031, 1, 1⟩ = .offen ∧
-      verjaehrt44 2026 false (some ⟨2030, 5, 2⟩) ⟨2031, 1, 1⟩ = .ja ∧
-      verjaehrt44 2026 true none ⟨2040, 1, 1⟩ = .nein ∧ verjaehrt44 2030 false none ⟨2034, 1, 2⟩ = .offen ∧
-      verjaehrt44 2030 false none ⟨2034, 1, 3⟩ = .ja ∧ verjaehrt44 2018 false none ⟨2022, 1, 20⟩ = .offen ∧
-      verjaehrt44 2016 false none ⟨2020, 1, 2⟩ = .ja := by decide +kernel
+    verjaehrt44 2026 false false none ⟨2029, 12, 31⟩ = .nein ∧ verjaehrt44 2026 false false none ⟨2030, 1, 1⟩ = .ja ∧
+      verjaehrt44 2026 false false (some ⟨2029, 5, 2⟩) ⟨2031, 1, 1⟩ = .offen ∧
+      verjaehrt44 2026 false false (some ⟨2030, 5, 2⟩) ⟨2031, 1, 1⟩ = .ja ∧
+      verjaehrt44 2026 true false none ⟨2040, 1, 1⟩ = .nein ∧ verjaehrt44 2030 false false none ⟨2034, 1, 2⟩ = .offen ∧
+      verjaehrt44 2030 false false none ⟨2034, 1, 3⟩ = .ja ∧ verjaehrt44 2018 false false none ⟨2022, 1, 20⟩ = .offen ∧
+      verjaehrt44 2016 false false none ⟨2020, 1, 2⟩ = .ja ∧
+      verjaehrt44 2026 false true none ⟨2029, 12, 31⟩ = .nein ∧ verjaehrt44 2026 false true none ⟨2030, 1, 1⟩ = .offen := by decide +kernel
+
+/-- Grenzen: Hilfe vor 1999 ist offen; die COVID-19-Unsicherheit betrifft nur die Hilfejahre 2017 bis 2019 und 40 Tage nach dem
+    31. Dezember. -/
+theorem verjaehrung44_grenzen :
+    verjaehrt44 1998 false false none ⟨2002, 1, 2⟩ = .offen ∧ verjaehrt44 1999 false false none ⟨2002, 12, 31⟩ = .nein ∧
+      verjaehrt44 1999 false false none ⟨2003, 1, 2⟩ = .ja ∧ verjaehrt44 2017 false false none ⟨2021, 1, 4⟩ = .offen ∧
+      verjaehrt44 2019 false false none ⟨2023, 2, 9⟩ = .offen ∧ verjaehrt44 2019 false false none ⟨2023, 2, 10⟩ = .ja ∧
+      verjaehrt44 2020 false false none ⟨2024, 1, 20⟩ = .ja ∧ verjaehrt44 2018 false false none ⟨2021, 12, 31⟩ = .nein := by
+  decide +kernel
 
 end AustrianLawLean.OoeSHG.Traegerersatz

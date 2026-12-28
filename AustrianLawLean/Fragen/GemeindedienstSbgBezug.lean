@@ -18,7 +18,7 @@ open AustrianLawLean SbgGVBG
 /-- **Frage:** Sie werden am 1. Jänner 2027 von einer Salzburger Gemeinde aufgenommen, ohne anrechenbare Vordienstzeiten. Rücken Sie
 schon am 1. Jänner 2028 vor?
 **Antwort:** Nein. Vorgerückt wird bei Salzburger Gemeinden alle zwei Jahre, ohne Hemmung das erste Mal am 1. Jänner 2029. -/
-theorem frage_vorrueckung :
+theorem frage_vorrueckung_sbg_gemeinde :
     Vorrueckung.vorrueckungstermin ⟨2027, 1, 1⟩ 1 = some ⟨2029, 1, 1⟩ := by decide +kernel
 
 /-- **Frage:** Sie haben sieben Jahre studiert und werden 2027 von einer Salzburger Gemeinde aufgenommen. Zählen diese Jahre fest
@@ -58,7 +58,7 @@ theorem frage_nachtmehrstunde : Nebengebuehren.zuschlag ⟨2026, 8, 3⟩ .mehrst
 /-- **Frage:** Sie sind seit 25 Jahren im Dienst einer Salzburger Gemeinde. Bekommen Sie die Jubiläumszuwendung sicher?
 **Antwort:** Nein, sicher ist das nicht. Die Gemeinde kann sie gewähren. -/
 theorem frage_jubilaeum_sbg :
-    Nebengebuehren.gewaehrung { Nebengebuehren.musterAnlass with dienstjahre := 25 } 25 = .offen := by decide
+    Nebengebuehren.gewaehrung ⟨2027, 1, 1⟩ { Nebengebuehren.musterAnlass with dienstjahre := 25 } 25 = .offen := by decide +kernel
 
 /-- **Frage:** Sie arbeiten bei einer Salzburger Gemeinde und kandidieren für die Gemeindevertretung. Bekommen Sie nach § 57 freie Zeit für den Wahlkampf?
 **Antwort:** Nein. § 57 nennt nur Bundespräsident, Nationalrat, Europäisches Parlament, Landtag und den direkt gewählten

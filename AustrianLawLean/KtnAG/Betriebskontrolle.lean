@@ -24,7 +24,8 @@ Zitate (wörtlich):
 3. **‚Viermal jährlich … vier Monate nicht überschreiten‘.** Modelliert ist der Höchstabstand zwischen zwei Kontrollen; ob ein Ende
    an einem freien Tag weiterläuft, ist offen. Die Zahl der vier Kontrollen im Jahr selbst wird nicht gezählt.
 4. **§ 16 Abs 2 Z 6 HBV** ist ein Grundsatz, der nach § 15b K-AG ‚zu beachten‘ ist.
-5. **Anwendungsbereich** nach § 1 ist vorausgesetzt; private Treppenschrägaufzüge: `KtnAG.Geltung.bestimmungGilt`.
+5. **Anwendungsbereich** nach § 1 ist vorausgesetzt. Ob die Anlage ein privater Treppenschrägaufzug ist (§ 1 Abs 4), ist Eingabe
+   (`privat`): Für ihn gilt § 11a nicht.
 
 ## Geltungsbeginn
 
@@ -114,9 +115,10 @@ def abs2Erfuellt (a : Ausstattung) : Bool :=
 def abs3Erfuellt (a : Ausstattung) : Bool :=
   a.tuerenAnAllenOeffnungen && a.fehlschliesssicherungen && a.massiveSchaechte && a.unzerbrechlich && a.fernueberwachung
 
-/-- § 11a Abs 3 K-AG, § 7 HBV 2009: der Abstand der Betriebskontrollen. -/
-def abstand (stichtag : Datum) (art : Art) (a : Ausstattung) : Option Abstand :=
-  if stichtag.lt fassungAb then none
+/-- § 11a Abs 3 K-AG, § 7 HBV 2009: der Abstand der Betriebskontrollen. `none` für den privaten Treppenschrägaufzug: § 11a gilt
+    für ihn nach § 1 Abs 4 nicht. -/
+def abstand (stichtag : Datum) (privat : Bool) (art : Art) (a : Ausstattung) : Option Abstand :=
+  if stichtag.lt fassungAb || (privat && (stichtag.lt Geltung.fassungAb || !Geltung.giltPrivatemTreppenlift .p11a)) then none
   else some (match art with
     | .aufzug | .hebeeinrichtungFuerPersonen =>
       if abs3Erfuellt a then .viermalJaehrlich else if abs2Erfuellt a then .woechentlich else .jedenBetriebstag
@@ -137,9 +139,11 @@ structure Empfaenger where
   deriving DecidableEq, Repr
 
 /-- § 11a Abs 4 und 5: wem Wärter oder Betreuungsunternehmen unverzüglich melden. `unfallOderVorfall`: Unfall oder
-    außergewöhnlicher Vorfall (Abs 5); sonst zählt ein wahrgenommener Mangel, der nicht sofort behoben werden kann (Abs 4). -/
-def meldung (stichtag : Datum) (unfallOderVorfall mangelNichtSofortBehebbar : Bool) : Option Empfaenger :=
-  if stichtag.lt fassungAb then none
+    außergewöhnlicher Vorfall (Abs 5); sonst zählt ein wahrgenommener Mangel, der nicht sofort behoben werden kann (Abs 4).
+    `privat`: Für den nicht allgemein zugänglichen Treppenschrägaufzug gilt § 11a nach § 1 Abs 4 nicht: niemandem. -/
+def meldung (stichtag : Datum) (privat unfallOderVorfall mangelNichtSofortBehebbar : Bool) : Option Empfaenger :=
+  if stichtag.lt fassungAb || (privat && stichtag.lt Geltung.fassungAb) then none
+  else if privat && !Geltung.giltPrivatemTreppenlift .p11a then some ⟨false, false, false⟩
   else some ⟨unfallOderVorfall, unfallOderVorfall || mangelNichtSofortBehebbar, unfallOderVorfall⟩
 
 /-! ## Bremsfangsystem bei Modernisierung (§ 16 Abs 2 Z 6 HBV 2009) -/
@@ -156,51 +160,51 @@ def bremsfangGrundsatz (stichtag : Datum) (art : Art) (modernisierung altOhneCE 
 
 /-- § 7 Abs 1 bis 4 HBV: Die Ausstattung ändert den Abstand nur bei Aufzügen und Hebeeinrichtungen für Personen. -/
 theorem ausstattung_nur_bei_aufzuegen (stichtag : Datum) (art : Art) (a b : Ausstattung) (h1 : art ≠ .aufzug)
-    (h2 : art ≠ .hebeeinrichtungFuerPersonen) : abstand stichtag art a = abstand stichtag art b := by
+    (h2 : art ≠ .hebeeinrichtungFuerPersonen) : abstand stichtag false art a = abstand stichtag false art b := by
   cases art <;> simp [abstand] at h1 h2 ⊢
 
 /-- § 7 Abs 1: Ohne besondere Ausstattung ist ein Aufzug an jedem Betriebstag zu kontrollieren. -/
 theorem ohne_ausstattung_taeglich (stichtag : Datum) (ht : stichtag.lt fassungAb = false) :
-    abstand stichtag .aufzug musterOhne = some .jedenBetriebstag := by
+    abstand stichtag false .aufzug musterOhne = some .jedenBetriebstag := by
   simp [abstand, ht, abs2Erfuellt, abs3Erfuellt, musterOhne]
 
 /-- § 7 Abs 4: Ein Güteraufzug ist bei jeder Ausstattung in längstens einwöchigen Abständen zu kontrollieren. -/
 theorem gueteraufzug_woechentlich (stichtag : Datum) (a : Ausstattung) (ht : stichtag.lt fassungAb = false) :
-    abstand stichtag .gueteraufzug a = some .laengstensWoechentlich := by
+    abstand stichtag false .gueteraufzug a = some .laengstensWoechentlich := by
   simp [abstand, ht]
 
 /-- § 7 Abs 3: Sind alle sechs Voraussetzungen erfüllt, ist viermal jährlich zu kontrollieren. -/
 theorem voll_ausgestattet_quartalsweise (stichtag : Datum) (a : Ausstattung) (h : abs3Erfuellt a = true)
-    (ht : stichtag.lt fassungAb = false) : abstand stichtag .aufzug a = some .viermalJaehrlich := by
+    (ht : stichtag.lt fassungAb = false) : abstand stichtag false .aufzug a = some .viermalJaehrlich := by
   simp [abstand, ht, h]
 
 /-- § 11a Abs 5: Nach einem Unfall ist allen drei Stellen zu melden. -/
 theorem unfall_an_alle (stichtag : Datum) (m : Bool) (ht : stichtag.lt fassungAb = false) :
-    meldung stichtag true m = some ⟨true, true, true⟩ := by
+    meldung stichtag false true m = some ⟨true, true, true⟩ := by
   simp [meldung, ht]
 
 /-! ## Beispiele -/
 
-example : abstand ⟨2027, 1, 1⟩ .aufzug musterOhne = some .jedenBetriebstag := by decide
-example : abstand ⟨2027, 1, 1⟩ .aufzug musterVoll = some .viermalJaehrlich :=
+example : abstand ⟨2027, 1, 1⟩ false .aufzug musterOhne = some .jedenBetriebstag := by decide
+example : abstand ⟨2027, 1, 1⟩ false .aufzug musterVoll = some .viermalJaehrlich :=
   voll_ausgestattet_quartalsweise _ _ (by decide) (by decide)
-example : abstand ⟨2027, 1, 1⟩ .hebeeinrichtungFuerPersonen { musterVoll with fernueberwachung := false }
+example : abstand ⟨2027, 1, 1⟩ false .hebeeinrichtungFuerPersonen { musterVoll with fernueberwachung := false }
     = some .woechentlich := by decide
-example : abstand ⟨2027, 1, 1⟩ .aufzug { musterVoll with massiveSchaechte := false } = some .woechentlich := by decide
-example : abstand ⟨2027, 1, 1⟩ .aufzug { musterVoll with unzerbrechlich := false } = some .woechentlich := by decide
-example : abstand ⟨2027, 1, 1⟩ .aufzug { musterVoll with tuerenAnAllenOeffnungen := false } = some .woechentlich := by
+example : abstand ⟨2027, 1, 1⟩ false .aufzug { musterVoll with massiveSchaechte := false } = some .woechentlich := by decide
+example : abstand ⟨2027, 1, 1⟩ false .aufzug { musterVoll with unzerbrechlich := false } = some .woechentlich := by decide
+example : abstand ⟨2027, 1, 1⟩ false .aufzug { musterVoll with tuerenAnAllenOeffnungen := false } = some .woechentlich := by
   decide
-example : abstand ⟨2027, 1, 1⟩ .aufzug { musterVoll with fehlschliesssicherungen := false } = some .jedenBetriebstag := by
+example : abstand ⟨2027, 1, 1⟩ false .aufzug { musterVoll with fehlschliesssicherungen := false } = some .jedenBetriebstag := by
   decide
-example : abstand ⟨2027, 1, 1⟩ .aufzug
+example : abstand ⟨2027, 1, 1⟩ false .aufzug
     { musterOhne with sicherungJederOeffnung := true, fehlschliesssicherungen := true } = some .jedenBetriebstag := by decide
-example : abstand ⟨2027, 1, 1⟩ .gueteraufzug musterOhne = some .laengstensWoechentlich := by decide
-example : abstand ⟨2027, 1, 1⟩ .fahrtreppe musterVoll = abstand ⟨2027, 1, 1⟩ .fahrtreppe musterOhne :=
+example : abstand ⟨2027, 1, 1⟩ false .gueteraufzug musterOhne = some .laengstensWoechentlich := by decide
+example : abstand ⟨2027, 1, 1⟩ false .fahrtreppe musterVoll = abstand ⟨2027, 1, 1⟩ false .fahrtreppe musterOhne :=
   ausstattung_nur_bei_aufzuegen _ _ _ _ (by decide) (by decide)
-example : abstand ⟨2027, 1, 1⟩ .aufzug musterOhne = some .jedenBetriebstag := ohne_ausstattung_taeglich _ (by decide)
-example : abstand ⟨2027, 1, 1⟩ .gueteraufzug musterVoll = some .laengstensWoechentlich :=
+example : abstand ⟨2027, 1, 1⟩ false .aufzug musterOhne = some .jedenBetriebstag := ohne_ausstattung_taeglich _ (by decide)
+example : abstand ⟨2027, 1, 1⟩ false .gueteraufzug musterVoll = some .laengstensWoechentlich :=
   gueteraufzug_woechentlich _ _ (by decide)
-example : abstand ⟨2011, 6, 30⟩ .aufzug musterOhne = none := by decide
+example : abstand ⟨2011, 6, 30⟩ false .aufzug musterOhne = none := by decide
 
 example : quartalRechtzeitig ⟨2027, 1, 15⟩ ⟨2027, 5, 14⟩ = .ja := by decide +kernel
 example : quartalRechtzeitig ⟨2027, 1, 15⟩ ⟨2027, 5, 19⟩ = .nein := by decide +kernel
@@ -208,10 +212,12 @@ example : quartalRechtzeitig ⟨2027, 1, 15⟩ ⟨2027, 5, 19⟩ = .nein := by d
 example : quartalRechtzeitig ⟨2027, 1, 15⟩ ⟨2027, 5, 18⟩ = .offen := by decide +kernel
 example : quartalRechtzeitig ⟨2011, 1, 15⟩ ⟨2011, 2, 1⟩ = .offen := by decide +kernel
 
-example : meldung ⟨2027, 1, 1⟩ false true = some ⟨false, true, false⟩ := by decide
-example : meldung ⟨2027, 1, 1⟩ false false = some ⟨false, false, false⟩ := by decide
-example : meldung ⟨2027, 1, 1⟩ true false = some ⟨true, true, true⟩ := unfall_an_alle _ _ (by decide)
-example : meldung ⟨2011, 6, 30⟩ true true = none := by decide
+example : meldung ⟨2027, 1, 1⟩ false false true = some ⟨false, true, false⟩ := by decide
+example : meldung ⟨2027, 1, 1⟩ true true true = some ⟨false, false, false⟩ := by decide
+example : abstand ⟨2027, 1, 1⟩ true .treppenschraegaufzug musterOhne = none := by decide
+example : meldung ⟨2027, 1, 1⟩ false false false = some ⟨false, false, false⟩ := by decide
+example : meldung ⟨2027, 1, 1⟩ false true false = some ⟨true, true, true⟩ := unfall_an_alle _ _ (by decide)
+example : meldung ⟨2011, 6, 30⟩ false true true = none := by decide
 
 example : bremsfangGrundsatz ⟨2027, 1, 1⟩ .aufzug true true 60 = some false := by decide
 example : bremsfangGrundsatz ⟨2027, 1, 1⟩ .aufzug true true 61 = some true := by decide

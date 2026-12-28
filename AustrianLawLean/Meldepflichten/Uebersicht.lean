@@ -86,6 +86,7 @@ import AustrianLawLean.VbgFischG.Erlaubnis
 import AustrianLawLean.NOeFwG.Rauchfang
 import AustrianLawLean.NOeSHAG.Ansprueche
 import AustrianLawLean.KtnAG.Betriebskontrolle
+import AustrianLawLean.OoeSHG.Einrichtungen
 import AustrianLawLean.BUAG.Ueberbrueckungsgeld
 import AustrianLawLean.TKBG.Anmeldung
 import AustrianLawLean.SbgSHG.Rueckerstattung
@@ -869,9 +870,20 @@ theorem arbeit_gewebe_reaktion :
     GSG.Anwender.meldung ⟨2027, 1, 1⟩ true false false .ja = some [.gewebebank] ∧
     GSG.Anwender.meldung ⟨2027, 1, 1⟩ true false true .ja = some [.entnahmeeinrichtung] := by decide +kernel
 
-/-- Unfall in einem Aufzug in Kärnten: Aufzugswärter oder Betreuungsunternehmen melden unverzüglich der Behörde, dem Betreiber und dem
-    Aufzugsprüfer (§ 11a Abs 5 K-AG). -/
+/-- Unfall in einem überwachungsbedürftigen Aufzug in Kärnten: Aufzugswärter oder Betreuungsunternehmen melden unverzüglich der
+    Behörde, dem Betreiber und dem Aufzugsprüfer (§ 11a Abs 5 K-AG). Für den privaten Treppenschrägaufzug gilt § 11a nicht (§ 1 Abs 4). -/
 theorem haus_aufzug_unfall_ktn :
-    KtnAG.Betriebskontrolle.meldung ⟨2027, 1, 1⟩ true false = some ⟨true, true, true⟩ := by decide +kernel
+    KtnAG.Betriebskontrolle.meldung ⟨2027, 1, 1⟩ false true false = some ⟨true, true, true⟩ ∧
+    KtnAG.Betriebskontrolle.meldung ⟨2027, 1, 1⟩ true true false = some ⟨false, false, false⟩ := by decide +kernel
+
+/-- Oberösterreich, ab drei pflege- oder betreuungsbedürftigen Erwachsenen (ohne Einrichtungen nach dem Oö. ChG und ohne anerkannte
+    oder ausgenommene): Betriebsaufnahme spätestens acht Wochen, Einstellung spätestens zwölf Wochen vorher schriftlich melden
+    (§§ 64a, 64b Oö. SHG). -/
+theorem haus_pflegeeinrichtung_ooe :
+    OoeSHG.Einrichtungen.meldepflichtig ⟨false, false, 3, true⟩ ⟨2027, 1, 1⟩ = some true ∧
+    OoeSHG.Einrichtungen.meldungRechtzeitig .aufnahme ⟨2027, 3, 1⟩ ⟨2027, 1, 4⟩ = some .ja ∧
+    OoeSHG.Einrichtungen.meldungRechtzeitig .aufnahme ⟨2027, 3, 1⟩ ⟨2027, 1, 5⟩ = some .nein ∧
+    OoeSHG.Einrichtungen.meldungRechtzeitig .einstellung ⟨2027, 6, 1⟩ ⟨2027, 3, 9⟩ = some .ja ∧
+    OoeSHG.Einrichtungen.meldungRechtzeitig .einstellung ⟨2027, 6, 1⟩ ⟨2027, 3, 10⟩ = some .nein := by decide +kernel
 
 end AustrianLawLean.Meldepflichten.Uebersicht

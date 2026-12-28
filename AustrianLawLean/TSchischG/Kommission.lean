@@ -107,7 +107,8 @@ structure Pruefer where
   schifuehrerSnowboard : Bool
   /-- Diplomlanglauflehrerprüfung. -/
   diplomLanglauf : Bool
-  /-- Monate der Tätigkeit als Lehrkraft an inländischer Schischule oder Sportanstalt des Bundes. -/
+  /-- Monate der entsprechenden (zur Prüfung passenden) Tätigkeit als Lehrkraft an inländischer Schischule oder Sportanstalt des
+      Bundes (§ 34 Abs 3 Schlussteil: „entsprechende“). -/
   monate : Nat
   /-- Aus dem Kreis der Schischulinhaber auf Vorschlag des Verbandes bestellt (Abs 4). -/
   inhaberVorgeschlagen : Bool

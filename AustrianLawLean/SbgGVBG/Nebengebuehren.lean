@@ -109,7 +109,8 @@ inductive Art where
   deriving DecidableEq, Repr
 
 /-- § 92 Abs 4: Zuschlag in vom Hundert der Grundvergütung; `nacht`: 22:00 bis 6:00 Uhr. `none` vor 2016. Nur für Werktage
-(Annahme): An Sonn- und Feiertagen tritt § 94 an die Stelle (`sonntagsZuschlag`). -/
+(Annahme): An Sonn- und Feiertagen und beim Dienst während der Ersatzruhezeit (§ 94 Abs 3 Satz 2) tritt § 94 an die Stelle
+(`sonntagsZuschlag`). -/
 def zuschlag (stichtag : Datum) (art : Art) (nacht : Bool) : Option Nat :=
   if Datum.lt stichtag altBeginn then none
   else some <| match art with
@@ -165,7 +166,8 @@ example : verguetung ⟨2027, 1, 4⟩ .ueberstunde false true .geld 173200 40 = 
 
 /-- § 94 Abs 2, 2a und 3: Zuschlag für die `stunde` (ab 1) an einem Sonntag oder Feiertag in vom Hundert. `zusaetzlich`: Dienst
 nach § 37 Abs 2; `turnus`: regelmäßiger Sonn- und Feiertagsdienst mit Ersatzruhezeit (§ 29 Abs 6, § 94 Abs 3: Werktagsdienst,
-für ihn keine Vergütung nach Abs 2, sondern allenfalls die Zulage nach Abs 4; `none`); `zulageZ3`: Verwendungszulage nach § 70
+für ihn keine Vergütung nach Abs 2, sondern allenfalls die Zulage nach Abs 4; `none`). Wer während der Ersatzruhezeit herangezogen
+wird, leistet nach § 94 Abs 3 Satz 2 Sonntagsdienst: auch an einem Werktag ist dann `turnus = false` zu setzen (`ersatzruhe_ist_sonntagsdienst`); `zulageZ3`: Verwendungszulage nach § 70
 Abs 1 Z 3 ohne Ausnahme (Lesart oben: `none`). `none` auch vor 2016 und bei Stunde 0. Gilt nicht im Journaldienst und in der
 Bereitschaft. -/
 def sonntagsZuschlag (stichtag : Datum) (stunde : Nat) (zusaetzlich turnus zulageZ3 : Bool) : Option Nat :=
@@ -185,6 +187,12 @@ example : sonntagsZuschlag ⟨2027, 1, 3⟩ 1 false true false = none := by deci
 example : sonntagsZuschlag ⟨2027, 1, 3⟩ 0 false false false = none := by decide +kernel
 example : sonntagsZuschlag ⟨2027, 1, 3⟩ 1 false false true = none := by decide +kernel
 
+/-- § 94 Abs 3 Satz 2: Dienst an einem Montag während der Ersatzruhezeit zählt als Sonntagsdienst (100 %), nicht als
+Werktagsüberstunde (50 %). -/
+theorem ersatzruhe_ist_sonntagsdienst :
+    sonntagsZuschlag ⟨2027, 1, 4⟩ 1 false false false = some 100 ∧ zuschlag ⟨2027, 1, 4⟩ .ueberstunde false = some 50 := by
+  decide +kernel
+
 theorem nachtmehrstunde_reform :
     zuschlag ⟨2026, 7, 16⟩ .mehrstunde true = some 75 ∧ zuschlag ⟨2026, 7, 15⟩ .mehrstunde true = some 25 ∧
     sonntagsZuschlag ⟨2026, 7, 19⟩ 1 true false false = some 75 ∧ sonntagsZuschlag ⟨2026, 7, 12⟩ 1 true false false = some 25 := by decide +kernel
@@ -198,23 +206,34 @@ structure Anlass where
   lebensmonate : Nat
   deriving Repr, DecidableEq
 
-/-- Die Anlässe 25, 35 und 40 Jahre, samt der vorzeitigen Zuwendung für 40 Jahre (Abs 3). -/
-def voraussetzung (a : Anlass) (jahre : Nat) : Bool :=
-  (decide (jahre = 25 ∨ jahre = 35 ∨ jahre = 40) && decide (jahre ≤ a.dienstjahre))
-    || (decide (jahre = 40 ∧ 35 ≤ a.dienstjahre) && (a.endetDurchTod || (a.endetSonst && decide (738 ≤ a.lebensmonate))))
+/-- Beginn der gerechneten Fassung des § 104 Abs 1 bis 4. -/
+def jubilaeumAb : Datum := ⟨2014, 6, 1⟩
+
+/-- Die Anlässe 25, 35 und 40 Jahre, samt der vorzeitigen Zuwendung für 40 Jahre (Abs 3). `stichtag`: Tag des Jubiläums oder der
+Beendigung; `none` vor dem 1. Juni 2014. -/
+def voraussetzung (stichtag : Datum) (a : Anlass) (jahre : Nat) : Option Bool :=
+  if Datum.lt stichtag jubilaeumAb then none
+  else some ((decide (jahre = 25 ∨ jahre = 35 ∨ jahre = 40) && decide (jahre ≤ a.dienstjahre))
+    || (decide (jahre = 40 ∧ 35 ≤ a.dienstjahre) && (a.endetDurchTod || (a.endetSonst && decide (738 ≤ a.lebensmonate)))))
 
 /-- Muster: Dienstzeit 36 Jahre, Dienstverhältnis endet nicht. -/
 def musterAnlass : Anlass := { dienstjahre := 36, endetDurchTod := false, endetSonst := false, lebensmonate := 700 }
 
-example : voraussetzung musterAnlass 35 = true := by decide
-example : voraussetzung musterAnlass 25 = true := by decide
-example : voraussetzung musterAnlass 40 = false := by decide
-example : voraussetzung { musterAnlass with dienstjahre := 24 } 25 = false := by decide
-example : voraussetzung { musterAnlass with endetDurchTod := true } 40 = true := by decide
-example : voraussetzung { musterAnlass with endetSonst := true, lebensmonate := 738 } 40 = true := by decide
-example : voraussetzung { musterAnlass with endetSonst := true, lebensmonate := 737 } 40 = false := by decide
-example : voraussetzung { musterAnlass with dienstjahre := 34, endetDurchTod := true } 40 = false := by decide
-example : voraussetzung musterAnlass 30 = false := by decide
+example : voraussetzung ⟨2027, 1, 1⟩ musterAnlass 35 = some true := by decide +kernel
+example : voraussetzung ⟨2027, 1, 1⟩ musterAnlass 25 = some true := by decide +kernel
+example : voraussetzung ⟨2027, 1, 1⟩ musterAnlass 40 = some false := by decide +kernel
+example : voraussetzung ⟨2027, 1, 1⟩ { musterAnlass with dienstjahre := 24 } 25 = some false := by decide +kernel
+example : voraussetzung ⟨2027, 1, 1⟩ { musterAnlass with endetDurchTod := true } 40 = some true := by decide +kernel
+example : voraussetzung ⟨2027, 1, 1⟩ { musterAnlass with endetSonst := true, lebensmonate := 738 } 40 = some true := by decide +kernel
+example : voraussetzung ⟨2027, 1, 1⟩ { musterAnlass with endetSonst := true, lebensmonate := 737 } 40 = some false := by decide +kernel
+example : voraussetzung ⟨2027, 1, 1⟩ { musterAnlass with dienstjahre := 34, endetDurchTod := true } 40 = some false := by decide +kernel
+example : voraussetzung ⟨2027, 1, 1⟩ musterAnlass 30 = some false := by decide +kernel
+example : voraussetzung ⟨2014, 5, 31⟩ musterAnlass 35 = none := by decide +kernel
+example : voraussetzung jubilaeumAb musterAnlass 35 = some true := by decide +kernel
+example : voraussetzung ⟨2027, 1, 1⟩ { musterAnlass with dienstjahre := 35 } 35 = some true := by decide +kernel
+example : voraussetzung ⟨2027, 1, 1⟩ { musterAnlass with dienstjahre := 45 } 39 = some false := by decide +kernel
+example : voraussetzung ⟨2027, 1, 1⟩ { musterAnlass with dienstjahre := 45 } 41 = some false := by decide +kernel
+example : voraussetzung ⟨2027, 1, 1⟩ { musterAnlass with dienstjahre := 35, endetDurchTod := true } 40 = some true := by decide +kernel
 
 /-- § 104 Abs 1 Satz 2: Höhe in Cent. `monatsentgeltCent` samt den nach § 61 Abs 1 zuzuzählenden Zulagen (ohne
 Verwendungsabgeltung und Kinderzulage). -/
@@ -223,11 +242,15 @@ def betragCent (monatsentgeltCent : Nat) : Nat := 2 * monatsentgeltCent
 example : betragCent 300000 = 600000 := by decide
 
 /-- § 104 Abs 1: Wird die Zuwendung gewährt? Der Wortlaut sagt „kann“: auch bei erfüllten Voraussetzungen ist die Gewährung eine
-Ermessensentscheidung (`offen`), ohne sie steht `nein` fest. -/
-def gewaehrung (a : Anlass) (jahre : Nat) : Wertung := if voraussetzung a jahre then .offen else .nein
+Ermessensentscheidung (`offen`), ohne sie steht `nein` fest. Vor dem 1. Juni 2014 `offen` (frühere Fassung nicht gelesen). -/
+def gewaehrung (stichtag : Datum) (a : Anlass) (jahre : Nat) : Wertung :=
+  match voraussetzung stichtag a jahre with
+  | some false => .nein
+  | _ => .offen
 
-example : gewaehrung musterAnlass 35 = .offen := by decide
-example : gewaehrung musterAnlass 40 = .nein := by decide
+example : gewaehrung ⟨2027, 1, 1⟩ musterAnlass 35 = .offen := by decide +kernel
+example : gewaehrung ⟨2027, 1, 1⟩ musterAnlass 40 = .nein := by decide +kernel
+example : gewaehrung ⟨2014, 5, 31⟩ musterAnlass 40 = .offen := by decide +kernel
 
 /-- Jahr und Monat (1 bis 12) der Auszahlung bzw. des frühesten Auszahlungsmonats. -/
 structure Monat where
