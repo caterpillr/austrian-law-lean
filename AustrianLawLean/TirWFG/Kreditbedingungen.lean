@@ -67,11 +67,12 @@ Zivilrechtsregel, nicht nach dem AVG.
 * § 6 Abs 1 lit a bis c, Abs 3 lit a und c sind Wertungen (Angemessenheit, Gestaltung, Wirtschaftlichkeit); Abs 2 (Vergabe- und
   Vorschlagsrecht der Gebietskörperschaft, „kann“) und Abs 6 (weitere Voraussetzungen).
 * Die Bankarbeitstage zu Z 4 und der Euribor selbst: Der Wert ist Eingabe.
-* § 31 Abs 2 (Bemessung der Raten nach Einkommen und Belastung): Ermessen ohne Maß.
-* § 32 Abs 4 (Angleichung an dieses Gesetz „möglichst“) und die Verordnungen selbst.
+* Die Verordnungen nach § 32.
 
 * @nicht-modelliert 20000205/p6/abs2: Die Förderung „kann“ von einem Vergabe- oder Vorschlagsrecht abhängig gemacht werden; Ermessen.
 * @nicht-modelliert 20000205/p6/abs6: weitere Voraussetzungen „kann“ das Land verlangen; ihr Inhalt steht nicht im Gesetz.
+* @nicht-modelliert 20000205/p31/abs2: Bemessung der Raten „unter Bedachtnahme“ auf Einkommen und Belastung; Ermessen ohne Maß.
+* @nicht-modelliert 20000205/p32/abs4: Angleichung an dieses Gesetz „möglichst“; Zielvorgabe an die Verordnung ohne prüfbare Grenze.
 
 Keine Rechtsauskunft. Siehe README.
 -/
