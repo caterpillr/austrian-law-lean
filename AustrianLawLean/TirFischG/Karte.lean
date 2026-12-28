@@ -28,12 +28,14 @@ Zu § 15 ist in den Rechtssätzen keine Entscheidung gefunden (RIS-Abfragen am 2
 ## Befunde
 
 * **Vor der Einzahlung ist die verlängerte Karte nicht gültig (`vor_einzahlung_nicht`):** Am 1. Jänner gilt die alte Karte nicht
-  weiter; bis zum Einlangen der Einzahlung besteht keine gültige verlängerte Karte.
+  weiter; vor der Einzahlung besteht keine gültige verlängerte Karte. Langt der
+  Beitrag nicht rechtzeitig ein, gilt die Karte auch nicht ab der Einzahlung.
 * **Fällt der 30. April auf ein Wochenende, ist die Folge am nächsten Werktag offen (`april_wochenende`).**
 
 ## Annahmen und Lesarten
 
-* **Einlangen** ist der Tag des Eingangs beim Verband; die Gültigkeit beginnt an diesem Tag. Die Eingabe meint den Beitrag für
+* **Einzahlung und Einlangen** sind zwei Eingaben: Ab der Einzahlung gilt die Karte, das Einlangen beim Verband zählt nur für
+  die Frist. Die Eingabe meint den Beitrag für
   das folgende Jahr, auch wenn er schon im laufenden Jahr eingeht.
 * Ob § 33 Abs 2 AVG den 30. April verschiebt, ist offen: Die Frist steht im Gesetz, sie ist kein Verfahrensschritt gegenüber der
   Behörde.
@@ -54,25 +56,29 @@ open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung
 open AustrianLawLean.Grundlagen.Wertung.Wertung
 
-/-- Eine Fischerkarte mit dem Jahr, für das sie gültig war, und dem Eingang des Mitgliedsbeitrags für das folgende Jahr. -/
+/-- Eine Fischerkarte mit dem Jahr, für das sie gültig war, und dem Tag, an dem der Mitgliedsbeitrag für das
+folgende Jahr eingezahlt wurde und beim Verband einlangte. -/
 structure Verlaengerung where
   /-- Kalenderjahr, für das die Karte gültig war. -/
   kartenjahr : Nat
+  /-- Zeitpunkt der Einzahlung: ab ihm gilt die Karte. -/
+  einzahlung : Datum
+  /-- Einlangen beim Verband: nur für die Frist des 30. April. -/
   einlangen : Datum
   nachweisMitgefuehrt : Bool
 
-/-- § 15 Abs 2: Die Karte gilt am `tag` des Folgejahres, wenn der Beitrag bis 30. April eingelangt ist, der `tag` nicht davor liegt
-und der Nachweis mitgeführt wird. Der Grenzfall nach dem 30. April folgt `fristGewahrt`. -/
+/-- § 15 Abs 2: Die Karte gilt am `tag` des Folgejahres, wenn der Beitrag bis 30. April eingelangt ist, der `tag` nicht vor der
+Einzahlung liegt und der Nachweis mitgeführt wird. Der Grenzfall nach dem 30. April folgt `fristGewahrt`. -/
 def verlaengertGueltig (v : Verlaengerung) (tag : Datum) : Option Wertung :=
   if vorInkrafttreten tag then none
   else some <|
     if tag.jahr = v.kartenjahr + 1 && v.nachweisMitgefuehrt &&
-        Datum.le v.einlangen tag then
+        Datum.le v.einzahlung tag then
       fristGewahrt ⟨v.kartenjahr + 1, 4, 30⟩ v.einlangen
     else nein
 
 def musterVerlaengerung : Verlaengerung :=
-  { kartenjahr := 2025, einlangen := ⟨2026, 4, 30⟩, nachweisMitgefuehrt := true }
+  { kartenjahr := 2025, einzahlung := ⟨2026, 4, 30⟩, einlangen := ⟨2026, 4, 30⟩, nachweisMitgefuehrt := true }
 
 example : verlaengertGueltig musterVerlaengerung ⟨2026, 4, 30⟩ = some ja := by decide +kernel
 example : verlaengertGueltig musterVerlaengerung ⟨2026, 12, 31⟩ = some ja := by decide +kernel
@@ -80,15 +86,19 @@ example : verlaengertGueltig musterVerlaengerung ⟨2027, 1, 1⟩ = some nein :=
 example : verlaengertGueltig { musterVerlaengerung with einlangen := ⟨2026, 5, 4⟩ } ⟨2026, 6, 1⟩ = some nein := by
   decide +kernel
 /-- Eine frühe Einzahlung schadet nicht: das Gesetz nennt nur den letzten Tag. -/
-example : verlaengertGueltig { musterVerlaengerung with einlangen := ⟨2025, 12, 15⟩ } ⟨2026, 2, 1⟩ = some ja := by
+example : verlaengertGueltig { musterVerlaengerung with einzahlung := ⟨2025, 12, 15⟩, einlangen := ⟨2025, 12, 17⟩ } ⟨2026, 2, 1⟩ = some ja := by
   decide +kernel
 example : verlaengertGueltig { musterVerlaengerung with nachweisMitgefuehrt := false } ⟨2026, 6, 1⟩ = some nein := by
   decide +kernel
 example : verlaengertGueltig { musterVerlaengerung with kartenjahr := 2024 } ⟨2026, 6, 1⟩ = some nein := by decide +kernel
 example : verlaengertGueltig musterVerlaengerung ⟨2020, 6, 1⟩ = none := by decide +kernel
 
-/-- § 15 Abs 2: Vor dem Einlangen besteht keine gültige verlängerte Karte. -/
-theorem vor_einzahlung_nicht (v : Verlaengerung) (tag : Datum) (h : Datum.le v.einlangen tag = false)
+/-- Eingezahlt am 2., eingelangt am 5. Jänner: Die Karte gilt schon am 3. -/
+example : verlaengertGueltig { musterVerlaengerung with einzahlung := ⟨2026, 1, 2⟩, einlangen := ⟨2026, 1, 5⟩ } ⟨2026, 1, 3⟩ =
+    some ja := by decide +kernel
+
+/-- § 15 Abs 2: Vor der Einzahlung besteht keine gültige verlängerte Karte. -/
+theorem vor_einzahlung_nicht (v : Verlaengerung) (tag : Datum) (h : Datum.le v.einzahlung tag = false)
     (ht : vorInkrafttreten tag = false) : verlaengertGueltig v tag = some nein := by
   simp [verlaengertGueltig, ht, h]
 
@@ -98,8 +108,8 @@ example : verlaengertGueltig musterVerlaengerung ⟨2026, 1, 1⟩ = some nein :=
 /-- § 15 Abs 2: Der 30. April 2028 ist ein Sonntag; Einlangen am 2. Mai (Dienstag nach dem Staatsfeiertag) ist offen, am 3. Mai
 verspätet. -/
 theorem april_wochenende :
-    verlaengertGueltig { kartenjahr := 2027, einlangen := ⟨2028, 5, 2⟩, nachweisMitgefuehrt := true } ⟨2028, 6, 1⟩ = some offen ∧
-    verlaengertGueltig { kartenjahr := 2027, einlangen := ⟨2028, 5, 3⟩, nachweisMitgefuehrt := true } ⟨2028, 6, 1⟩ = some nein := by
+    verlaengertGueltig { kartenjahr := 2027, einzahlung := ⟨2028, 4, 28⟩, einlangen := ⟨2028, 5, 2⟩, nachweisMitgefuehrt := true } ⟨2028, 6, 1⟩ = some offen ∧
+    verlaengertGueltig { kartenjahr := 2027, einzahlung := ⟨2028, 4, 28⟩, einlangen := ⟨2028, 5, 3⟩, nachweisMitgefuehrt := true } ⟨2028, 6, 1⟩ = some nein := by
   decide +kernel
 
 end AustrianLawLean.TirFischG

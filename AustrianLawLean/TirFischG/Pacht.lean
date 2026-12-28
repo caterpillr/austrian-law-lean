@@ -57,6 +57,8 @@ Zitate (Wortlaut aus dem RIS-Text):
 * **Widerruf bei Streit:** Ist der Widerruf der Bestellung unter den Berechtigten strittig, gibt `widerrufPflicht` `offen`
   (LVwG-2020/46/2445-6).
 
+Die Funktionen ohne Datum (etwa `aufloesung`) beschreiben nur das geltende Recht.
+
 ## Nicht modelliert
 
 * § 10 Abs 1 letzte Sätze (Auftrag, Versteigerung, Aufteilung des Erlöses), Abs 2, Abs 5 (Beilagen); § 11.
@@ -64,7 +66,7 @@ Zitate (Wortlaut aus dem RIS-Text):
 * § 13 Abs 2 (Pächter nur, wer § 9 Abs 2 oder 3 erfüllt; sinngemäße Anwendung bei Mehrheiten), § 14 Abs 3 Satz 3 (Anzeige des Erlöschens).
 -/
 
--- Modultabelle: Tiroler Fischereigesetz 2020 §§ 10, 12 bis 14, 65 Abs 4 (Bewirtschafter, Gemeinschaftsrevier, Pacht) | `selbstbewirtschaftung_durch_schweigen`, `keine_ausnahme_bei_lit_b`
+-- Modultabelle: Tiroler Fischereigesetz 2020 §§ 10, 12 bis 14, 65 Abs 4 (Bewirtschafter, Gemeinschaftsrevier, Pacht) | `selbstbewirtschaftung_durch_schweigen`
 
 namespace AustrianLawLean.TirFischG
 
@@ -279,7 +281,7 @@ example : pachtvorlage ⟨2026, 6, 1⟩ ⟨2026, 6, 23⟩ = some nein := by deci
 def pachtVersagungPflicht (widerspricht fehltBewirtschafterregel aufloesung3J unverhaeltnis : Wertung) : Wertung :=
   ((widerspricht.oder aufloesung3J).und unverhaeltnis.nicht).oder fehltBewirtschafterregel
 
-/-- § 13 Abs 3: Die Ausnahme der Verhältnismäßigkeit gilt nicht für lit b. -/
+/-- § 13 Abs 3: Die Ausnahme der Verhältnismäßigkeit gilt nicht für lit b. Ausgewiesen: entfaltet nur die Definition. -/
 theorem keine_ausnahme_bei_lit_b (w a u : Wertung) : pachtVersagungPflicht w ja a u = ja := by
   cases w <;> cases a <;> cases u <;> rfl
 
@@ -332,13 +334,17 @@ example : aufloesung { musterAufloesung with bestrafungen := 0, unweidgerecht :=
 example : aufloesung musterAufloesung ≠ ja := aufloesung_nie_zwingend _
 
 /-- § 14 Abs 2: Verwirklicht von mehreren Mitpächtern nur einer einen Grund des Abs 1, ist der Vertrag ihm gegenüber
-aufzulösen (‚hat‘); die Unverhältnismäßigkeit des Abs 1 bleibt (Lesart). -/
-def aufloesungGegenMitpaechter (f : Aufloesungsfall) : Wertung :=
-  if aufloesungsgrund f then f.unverhaeltnis.nicht else nein
+aufzulösen (‚hat‘); die Unverhältnismäßigkeit des Abs 1 bleibt (Lesart). `paechter` zählt alle Pächter, `mitGrund` jene, die
+einen Grund verwirklichen; `f` beschreibt den Fall eines von ihnen. `nein` heißt: keine Pflicht nach Abs 2 (die Befugnis nach
+Abs 1, `aufloesung`, bleibt). -/
+def aufloesungGegenMitpaechter (paechter mitGrund : Nat) (f : Aufloesungsfall) : Wertung :=
+  if decide (2 ≤ paechter) && decide (mitGrund = 1) && aufloesungsgrund f then f.unverhaeltnis.nicht else nein
 
-example : aufloesungGegenMitpaechter musterAufloesung = ja := by decide
-example : aufloesungGegenMitpaechter { musterAufloesung with bestrafungen := 1 } = nein := by decide
-example : aufloesungGegenMitpaechter { musterAufloesung with unverhaeltnis := ja } = nein := by decide
+example : aufloesungGegenMitpaechter 2 1 musterAufloesung = ja := by decide
+example : aufloesungGegenMitpaechter 1 1 musterAufloesung = nein := by decide
+example : aufloesungGegenMitpaechter 2 2 musterAufloesung = nein := by decide
+example : aufloesungGegenMitpaechter 2 1 { musterAufloesung with bestrafungen := 1 } = nein := by decide
+example : aufloesungGegenMitpaechter 2 1 { musterAufloesung with unverhaeltnis := ja } = nein := by decide
 
 /-- § 14 Abs 3: Nach dem Tod eines Pächters besteht der Vertrag fort, wenn weitere Mitpächter da sind. -/
 def pachtNachTod (paechterVorher : Nat) : Bool := decide (2 ≤ paechterVorher)

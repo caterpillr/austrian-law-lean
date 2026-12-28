@@ -26,7 +26,8 @@ Zitate (Wortlaut aus dem RIS-Text):
 
 1. Jänner 2021 (§ 66 Abs 1). § 34 lautete bis 31. Dezember 2023 anders, aber nur beim Eigentumsnachweis (Abs 2, abgerufen zum
 1. Juni 2023); Unterlagen sind nicht modelliert. Alte Fischzuchten, Angelteiche, Netzgehege und Aufzuchtgewässer gelten nach
-§ 65 Abs 8 bis 11 als bewilligt; das ist nicht modelliert.
+§ 65 Abs 8 bis 11 als bewilligt; das ist nicht modelliert (`bewilligungErloschen` gibt für Rechtskraft vor 2021 `none`).
+Die Funktionen ohne Datum beschreiben nur das geltende Recht.
 
 ## Rechtsprechung
 
@@ -44,16 +45,16 @@ Zu §§ 34 bis 37 ist in den Rechtssätzen keine Entscheidung gefunden (RIS-Abfr
 
 * **Fischerkarte des Betreibers (§ 35 Abs 3):** Ob der Relativsatz nur den Beauftragten meint, ist offen.
 * **Alter (§ 35 Abs 4):** Das 14. Lebensjahr ist am 14. Geburtstag vollendet (§ 903 Satz 1 ABGB).
-* **Drei Jahre (§ 34 Abs 6):** Am dritten Jahrestag selbst ist es noch nicht erloschen; die Unterbrechung ‚länger als drei Jahre‘
-  beginnt erst danach.
+* **Drei Jahre (§ 34 Abs 6):** Am dritten Jahrestag selbst ist es noch nicht erloschen. Fällt er auf einen arbeitsfreien Tag, ist
+  bis zum nächsten Werktag offen, ob die Aufnahme noch rechtzeitig ist (§ 33 Abs 2 AVG; Gegenlesart: keine Verschiebung).
 * **Acht Wochen:** Ob § 33 Abs 2 AVG verschiebt, ist offen (wie bei `fiktion`).
 
 ## Nicht modelliert
 
-* § 34 Abs 2, 4, 5, 8, 9; § 35 Abs 2 (Aufzeichnungen); § 36 Abs 2 und 5; § 37 Abs 3; § 26 (Verständigung der Anlagenbetreiber).
+* § 34 Abs 2, 4, 5, 8, 9; § 35 Abs 2 (Aufzeichnungen); § 36 Abs 2 (Unterlagen und Angaben) und Abs 5; § 37 Abs 3; § 26 (Verständigung der Anlagenbetreiber).
 -/
 
--- Modultabelle: Tiroler Fischereigesetz 2020 §§ 34 bis 37 (Fischzucht, Angelteich, Netzgehege, Aufzuchtgewässer) | `hundert_kg_nur_anzeige`, `zucht_durch_schweigen`
+-- Modultabelle: Tiroler Fischereigesetz 2020 §§ 34 bis 37 (Fischzucht, Angelteich, Netzgehege, Aufzuchtgewässer) | `zucht_durch_schweigen`
 
 namespace AustrianLawLean.TirFischG
 
@@ -70,16 +71,24 @@ inductive Zulassung where
 /-- § 34 Abs 1: `produktion` ist die für Besatz oder Speise bestimmte Jahresmenge in kg. -/
 def zuchtZulassung (produktionKg : Nat) : Zulassung := if 100 < produktionKg then .bewilligung else .anzeige
 
+/-- Ausgewiesen: entfaltet nur die Definition. -/
 theorem hundert_kg_nur_anzeige : zuchtZulassung 100 = .anzeige ∧ zuchtZulassung 101 = .bewilligung := by decide
 
-/-- § 34 Abs 3 lit a bis d: Die Bewilligung ist zu erteilen, wenn alle vorliegen. -/
-def zuchtBewilligung (anlagen wasser keineBeeintraechtigung : Wertung) (karteBetreiber : Bool) : Wertung :=
-  if karteBetreiber then anlagen.und (wasser.und keineBeeintraechtigung) else nein
+/-- § 34 Abs 2 und 3: Ohne schriftliches Ansuchen keine Bewilligung; mit Ansuchen ist sie zu erteilen, wenn lit a bis d
+vorliegen. Fehlt die Zustimmungserklärung des Grundeigentümers (nötig, wenn er nicht selbst ansucht), sagt Abs 2 keine Folge:
+`offen`. `grundZustimmung` ist auch `true`, wenn der Werber Grundeigentümer ist. -/
+def zuchtBewilligung (antrag grundZustimmung : Bool) (anlagen wasser keineBeeintraechtigung : Wertung) (karteBetreiber : Bool) :
+    Wertung :=
+  if antrag && karteBetreiber then
+    (if grundZustimmung then ja else offen).und (anlagen.und (wasser.und keineBeeintraechtigung))
+  else nein
 
-example : zuchtBewilligung ja ja ja true = ja := by decide
-example : zuchtBewilligung ja ja ja false = nein := by decide
-example : zuchtBewilligung ja offen ja true = offen := by decide
-example : zuchtBewilligung nein offen ja true = nein := by decide
+example : zuchtBewilligung true true ja ja ja true = ja := by decide
+example : zuchtBewilligung false true ja ja ja true = nein := by decide
+example : zuchtBewilligung true false ja ja ja true = offen := by decide
+example : zuchtBewilligung true true ja ja ja false = nein := by decide
+example : zuchtBewilligung true true ja offen ja true = offen := by decide
+example : zuchtBewilligung true true nein offen ja true = nein := by decide
 
 /-- Eine Unterbrechung des Betriebs; `ende = none`, solange sie andauert. -/
 structure Unterbrechung where
@@ -87,33 +96,37 @@ structure Unterbrechung where
   ende : Option Datum
 
 /-- § 34 Abs 6: Die Bewilligung ist am `tag` erloschen: nicht binnen drei Jahren ab Rechtskraft aufgenommen oder länger als
-drei Jahre unterbrochen (auch wenn später wieder aufgenommen wurde). `aufnahme` ist der Tag der Aufnahme. -/
+drei Jahre unterbrochen (auch wenn später wieder aufgenommen wurde). `aufnahme` ist der Tag der Aufnahme. Zwischen dem dritten
+Jahrestag und dem nächsten Werktag `offen` (`fristGewahrt`). `none` bei Rechtskraft vor 2021 (§ 65 Abs 8). -/
 def bewilligungErloschen (rechtskraft : Datum) (aufnahme : Option Datum) (unterbrechung : Option Unterbrechung)
-    (tag : Datum) : Bool :=
-  let nichtAufgenommen := match aufnahme with
-    | some a => Datum.lt (rechtskraft.plusJahre 3) a
-    | none => Datum.lt (rechtskraft.plusJahre 3) tag
-  let unterbrochen := match unterbrechung with
-    | some u =>
-      let bis := match u.ende with
-        | some e => if Datum.lt e tag then e else tag
-        | none => tag
-      Datum.lt (u.beginn.plusJahre 3) bis
-    | none => false
-  nichtAufgenommen || unterbrochen
+    (tag : Datum) : Option Wertung :=
+  if vorInkrafttreten rechtskraft then none
+  else
+    let nichtAufgenommen := (fristGewahrt (rechtskraft.plusJahre 3) (aufnahme.getD tag)).nicht
+    let unterbrochen := match unterbrechung with
+      | some u =>
+        let bis := match u.ende with
+          | some e => if Datum.lt e tag then e else tag
+          | none => tag
+        (fristGewahrt (u.beginn.plusJahre 3) bis).nicht
+      | none => nein
+    some (nichtAufgenommen.oder unterbrochen)
 
-example : bewilligungErloschen ⟨2023, 5, 2⟩ none none ⟨2026, 5, 2⟩ = false := by decide +kernel
-example : bewilligungErloschen ⟨2023, 5, 2⟩ none none ⟨2026, 5, 3⟩ = true := by decide +kernel
-example : bewilligungErloschen ⟨2023, 5, 2⟩ (some ⟨2026, 5, 2⟩) none ⟨2027, 1, 1⟩ = false := by decide +kernel
-example : bewilligungErloschen ⟨2023, 5, 2⟩ (some ⟨2026, 5, 3⟩) none ⟨2027, 1, 1⟩ = true := by decide +kernel
-example : bewilligungErloschen ⟨2023, 5, 2⟩ (some ⟨2024, 1, 1⟩) (some ⟨⟨2024, 1, 1⟩, none⟩) ⟨2027, 1, 1⟩ = false := by
+/-- Der 2. Mai 2026 ist ein Samstag. -/
+example : bewilligungErloschen ⟨2023, 5, 2⟩ none none ⟨2026, 5, 2⟩ = some nein := by decide +kernel
+example : bewilligungErloschen ⟨2023, 5, 2⟩ none none ⟨2026, 5, 4⟩ = some offen := by decide +kernel
+example : bewilligungErloschen ⟨2023, 5, 2⟩ none none ⟨2026, 5, 5⟩ = some ja := by decide +kernel
+example : bewilligungErloschen ⟨2023, 5, 2⟩ (some ⟨2026, 5, 2⟩) none ⟨2027, 1, 1⟩ = some nein := by decide +kernel
+example : bewilligungErloschen ⟨2023, 5, 2⟩ (some ⟨2026, 5, 5⟩) none ⟨2027, 1, 1⟩ = some ja := by decide +kernel
+example : bewilligungErloschen ⟨2023, 5, 2⟩ (some ⟨2024, 1, 1⟩) (some ⟨⟨2024, 1, 1⟩, none⟩) ⟨2027, 1, 1⟩ = some nein := by
   decide +kernel
-example : bewilligungErloschen ⟨2023, 5, 2⟩ (some ⟨2024, 1, 1⟩) (some ⟨⟨2024, 1, 1⟩, none⟩) ⟨2027, 1, 2⟩ = true := by
+example : bewilligungErloschen ⟨2023, 5, 2⟩ (some ⟨2024, 1, 1⟩) (some ⟨⟨2024, 1, 1⟩, none⟩) ⟨2027, 1, 5⟩ = some ja := by
   decide +kernel
 example : bewilligungErloschen ⟨2023, 5, 2⟩ (some ⟨2024, 1, 1⟩) (some ⟨⟨2024, 1, 1⟩, some ⟨2028, 1, 1⟩⟩) ⟨2029, 1, 1⟩ =
-    true := by decide +kernel
+    some ja := by decide +kernel
 example : bewilligungErloschen ⟨2023, 5, 2⟩ (some ⟨2024, 1, 1⟩) (some ⟨⟨2024, 1, 1⟩, some ⟨2025, 1, 1⟩⟩) ⟨2029, 1, 1⟩ =
-    false := by decide +kernel
+    some nein := by decide +kernel
+example : bewilligungErloschen ⟨2019, 5, 2⟩ none none ⟨2026, 1, 1⟩ = none := by decide +kernel
 
 /-- § 34 Abs 7 lit a bis c: Widerrufsgründe. -/
 def zuchtWiderruf (voraussetzungenWeg : Wertung) (keinNeuerBetreiber einstellungAngezeigt : Bool) : Wertung :=
@@ -178,6 +191,7 @@ example : teichfischenErlaubt ⟨⟨1970, 1, 1⟩, true, none⟩ ⟨2026, 6, 1�
 example : teichfischenErlaubt ⟨⟨1970, 1, 1⟩, true, some ⟨1990, 1, 1⟩⟩ ⟨2026, 6, 1⟩ = some true := by decide +kernel
 example : teichfischenErlaubt musterKind ⟨2020, 6, 1⟩ = none := by decide +kernel
 
+/-- Ausgewiesen: entfaltet nur die Definition. -/
 theorem beauftragter_ohne_karte_nicht (a : Bool) : aufsichtAnwesend a true false = nein := by cases a <;> rfl
 
 example : aufsichtAnwesend true false false = offen ∧ aufsichtAnwesend true false true = ja := by decide
@@ -185,13 +199,19 @@ example : aufsichtAnwesend false false true = nein := by decide
 
 /-! ## §§ 36, 37: Netzgehege und Aufzuchtgewässer -/
 
-/-- § 36 Abs 3 lit a bis c. -/
-def netzgehegeBewilligung (ausbruchsicher artenVertraeglich oekologieUnbedenklich : Wertung) : Wertung :=
-  ausbruchsicher.und (artenVertraeglich.und oekologieUnbedenklich)
+/-- § 36 Abs 2 und 3: Ohne schriftliches Ansuchen des Ausübungsberechtigten keine Bewilligung; mit Ansuchen ist sie zu erteilen,
+wenn lit a bis c vorliegen. Fehlt die Zustimmungserklärung des Fischereiberechtigten, sagt Abs 2 keine Folge: `offen`. -/
+def netzgehegeBewilligung (antrag zustimmungFischereiberechtigter : Bool)
+    (ausbruchsicher artenVertraeglich oekologieUnbedenklich : Wertung) : Wertung :=
+  if antrag then
+    (if zustimmungFischereiberechtigter then ja else offen).und (ausbruchsicher.und (artenVertraeglich.und oekologieUnbedenklich))
+  else nein
 
-example : netzgehegeBewilligung ja ja ja = ja := by decide
-example : netzgehegeBewilligung ja nein offen = nein := by decide
-example : netzgehegeBewilligung ja offen ja = offen := by decide
+example : netzgehegeBewilligung true true ja ja ja = ja := by decide
+example : netzgehegeBewilligung false true ja ja ja = nein := by decide
+example : netzgehegeBewilligung true false ja ja ja = offen := by decide
+example : netzgehegeBewilligung true true ja nein offen = nein := by decide
+example : netzgehegeBewilligung true true ja offen ja = offen := by decide
 
 /-- § 37 Abs 1 und 2: Festlegung auf Antrag, wenn geeignet; Aufhebung auf Antrag oder wenn nicht mehr geeignet. -/
 def aufzuchtFestlegen (antrag : Bool) (geeignet : Wertung) : Wertung := if antrag then geeignet else nein

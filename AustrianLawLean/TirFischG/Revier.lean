@@ -47,7 +47,7 @@ modelliert. § 65 Abs 1 bis 3: Reviere und Zuweisungen nach dem Fischereigesetz 
   (`einbeziehung_ohne_antrag`, § 6 Abs 2).**
 * **§ 9 Abs 3 verlangt mehr, nicht anderes (`berufsfischer_braucht_abs2`):** Wer über 130 ha beruflich und geeignet fischt, braucht
   weiterhin Volljährigkeit und Fischerkarte.
-* **Am Monatsende ohne Werktag offen (`anzeigefrist_wochenende`):** Ob sich die Monatsfrist der Anzeige nach § 33 Abs 2 AVG auf
+* **Ende der Anzeigefrist an einem arbeitsfreien Tag: offen (`anzeigefrist_wochenende`):** Ob sich die Monatsfrist der Anzeige nach § 33 Abs 2 AVG auf
   den nächsten Werktag verschiebt, sagt § 3 Abs 5 nicht.
 
 ## Annahmen und Lesarten
@@ -55,6 +55,8 @@ modelliert. § 65 Abs 1 bis 3: Reviere und Zuweisungen nach dem Fischereigesetz 
 * **Anzeigefristen:** Ob § 33 Abs 2 AVG die Anzeigefristen dieses Gesetzes verschiebt, ist offen (`fristGewahrt`): bis zum
   rechnerischen Ende `ja`, danach bis zum nächsten Werktag `offen`. Die Monatsfrist endet am Tag mit derselben Zahl
   (§ 32 Abs 2 AVG, fehlt er, am Monatsletzten).
+* **Tag des Eingangs:** `eingang` ist der Tag, der für die Frist zählt. Gilt § 33 Abs 3 AVG (der Postlauf zählt nicht), ist das
+  der Aufgabetag; ob er bei den Anzeigen, Vorlagen und Meldungen dieses Gesetzes gilt, entscheidet das Modell nicht.
 * **§ 9 Abs 2 lit a:** Die Volljährigkeit beginnt am 18. Geburtstag (§ 21 Abs 2 ABGB, § 903 Satz 1 ABGB).
 * **§ 9 meint die Ausübung der Fischerei** (§ 2 Abs 12), nicht den Fischfang mit Lizenz (§ 2 Abs 13, § 28).
 
@@ -66,7 +68,7 @@ modelliert. § 65 Abs 1 bis 3: Reviere und Zuweisungen nach dem Fischereigesetz 
   (Grenzänderung, „wesentlich verbessert“); § 7 (Zuweisung, angemessene Vergütung); § 8 (Kataster).
 -/
 
--- Modultabelle: Tiroler Fischereigesetz 2020 §§ 2 bis 6, 9, 19, 65 (Reviere, Berufsfischer, Anzeige) | `eigenrevier_ohne_antrag`, `berufsfischer_braucht_abs2`
+-- Modultabelle: Tiroler Fischereigesetz 2020 §§ 2 bis 6, 9, 19, 65 (Reviere, Berufsfischer, Anzeige) | `berufsfischer_braucht_abs2`
 
 namespace AustrianLawLean.TirFischG
 
@@ -81,20 +83,29 @@ def fristGewahrt (ende eingang : Datum) : Wertung :=
   else if Datum.le eingang (Fristende.fristendeAvg33 ende) then offen
   else nein
 
-/-- § 3 Abs 5: Anzeige eines Erwerbs innerhalb eines Monats; `none` für Erwerbe vor dem Inkrafttreten. -/
-def erwerbAnzeige (erwerb eingang : Datum) : Option Wertung :=
-  if vorInkrafttreten erwerb then none else some (fristGewahrt (erwerb.plusMonate 1) eingang)
+/-- Wie sich das Fischereirecht geändert hat. -/
+inductive Erwerbsart where
+  | anteilsveraeusserung | realteilung | anderes
+  deriving DecidableEq, Repr
+
+/-- § 3 Abs 5: Anzeige binnen eines Monats nach dem Erwerb, bei Änderung durch Veräußerung von Anteilen oder Realteilung.
+`none`: Abs 5 trifft den Erwerb nicht oder er liegt vor dem Inkrafttreten. -/
+def erwerbAnzeige (art : Erwerbsart) (erwerb eingang : Datum) : Option Wertung :=
+  if vorInkrafttreten erwerb || decide (art = .anderes) then none else some (fristGewahrt (erwerb.plusMonate 1) eingang)
 
 /-- § 3 Abs 5 am Grenzfall: Der letzte Tag ist rechtzeitig. -/
-example : erwerbAnzeige ⟨2026, 3, 10⟩ ⟨2026, 4, 10⟩ = some ja := by decide +kernel
-example : erwerbAnzeige ⟨2026, 3, 10⟩ ⟨2026, 4, 11⟩ = some nein := by decide +kernel
-example : erwerbAnzeige ⟨2020, 12, 1⟩ ⟨2020, 12, 2⟩ = none := by decide +kernel
+example : erwerbAnzeige .anteilsveraeusserung ⟨2026, 3, 10⟩ ⟨2026, 4, 10⟩ = some ja := by decide +kernel
+example : erwerbAnzeige .anteilsveraeusserung ⟨2026, 3, 10⟩ ⟨2026, 4, 11⟩ = some nein := by decide +kernel
+example : erwerbAnzeige .anteilsveraeusserung ⟨2020, 12, 1⟩ ⟨2020, 12, 2⟩ = none := by decide +kernel
 
 /-- § 3 Abs 5: Die Monatsfrist nach einem Erwerb am 3. September 2026 endet rechnerisch am Samstag, 3. Oktober; am Montag danach
 ist die Antwort offen, am Dienstag verspätet. -/
 theorem anzeigefrist_wochenende :
-    erwerbAnzeige ⟨2026, 9, 3⟩ ⟨2026, 10, 5⟩ = some offen ∧ erwerbAnzeige ⟨2026, 9, 3⟩ ⟨2026, 10, 6⟩ = some nein := by
+    erwerbAnzeige .anteilsveraeusserung ⟨2026, 9, 3⟩ ⟨2026, 10, 5⟩ = some offen ∧ erwerbAnzeige .anteilsveraeusserung ⟨2026, 9, 3⟩ ⟨2026, 10, 6⟩ = some nein := by
   decide +kernel
+
+example : erwerbAnzeige .realteilung ⟨2026, 3, 10⟩ ⟨2026, 4, 10⟩ = some ja := by decide +kernel
+example : erwerbAnzeige .anderes ⟨2026, 3, 10⟩ ⟨2026, 4, 11⟩ = none := by decide +kernel
 
 /-! ## § 2 Abs 7, § 4 Abs 2: Hochgebirgssee, Reviertauglichkeit -/
 
@@ -122,20 +133,23 @@ Gesamtheit tauglich sind. -/
 def gemeinschaftsrevierFestzulegen (verschiedenePersonen : Bool) (gesamtheitTauglich : Wertung) : Wertung :=
   if verschiedenePersonen then gesamtheitTauglich else nein
 
+/-- Ausgewiesen: entfaltet nur die Definition. -/
 theorem eigenrevier_ohne_antrag (r : Bool) (t : Wertung) : eigenrevierFestzulegen false r t = nein := by
   cases r <;> cases t <;> rfl
 
 /-- § 6 Abs 2: Fischwässer einer Person, die als Eigenrevier taugen, aber nicht beantragt werden, sind in ein benachbartes
-Gemeinschaftsrevier einzubeziehen. -/
-def einbeziehungPflicht (einRechteinhaber antrag : Bool) (tauglichAlsEigenrevier : Wertung) : Wertung :=
-  if einRechteinhaber && !antrag then tauglichAlsEigenrevier else nein
+Gemeinschaftsrevier einzubeziehen, wenn es eines gibt. -/
+def einbeziehungPflicht (einRechteinhaber antrag benachbartesRevier : Bool) (tauglichAlsEigenrevier : Wertung) : Wertung :=
+  if einRechteinhaber && !antrag && benachbartesRevier then tauglichAlsEigenrevier else nein
 
-theorem einbeziehung_ohne_antrag (t : Wertung) : einbeziehungPflicht true false t = t ∧ einbeziehungPflicht true true t = nein :=
-  ⟨rfl, rfl⟩
+theorem einbeziehung_ohne_antrag (t : Wertung) :
+    einbeziehungPflicht true false true t = t ∧ einbeziehungPflicht true true true t = nein := ⟨rfl, rfl⟩
 
-example : einbeziehungPflicht false false ja = nein := by decide
+example : einbeziehungPflicht false false true ja = nein := by decide
+example : einbeziehungPflicht true false false ja = nein := by decide
 
-/-- § 5 Abs 1 und § 6 Abs 1 schließen sich beim selben Fischwasser aus (Personenfrage); § 6 Abs 2 gilt daneben. -/
+/-- § 5 Abs 1 und § 6 Abs 1 schließen sich beim selben Fischwasser aus (Personenfrage); § 6 Abs 2 gilt daneben. Ausgewiesen: der
+Ausschluss steckt schon im gemeinsamen Parameter. -/
 theorem eigen_oder_gemeinschaft (a : Bool) (t u : Wertung) (verschieden : Bool) :
     eigenrevierFestzulegen a (!verschieden) t = ja → gemeinschaftsrevierFestzulegen verschieden u = nein := by
   cases a <;> cases verschieden <;> cases t <;> simp [eigenrevierFestzulegen, gemeinschaftsrevierFestzulegen]
@@ -169,8 +183,9 @@ def abs2Erfuellt (p : Ausuebender) (tag : Datum) : Wertung :=
   if Datum.vollendetAmAnfang p.geburt tag 18 && !p.vertreten && p.tirolerKarte then p.entscheidungsfaehig else nein
 
 /-- § 9 Abs 2 und 3: Über 130 ha stehende Wasserfläche braucht es zusätzlich fachliche Eignung und berufliche Ausübung.
-`none`, wenn das Gesetz am `tag` noch nicht galt. -/
-def darfAusueben (p : Ausuebender) (stehendeFlaecheQm : Nat) (tag : Datum) : Option Wertung :=
+`none`, wenn das Gesetz am `tag` noch nicht galt. `ja` heißt nur, dass die persönlichen Voraussetzungen vorliegen: Ob der
+Person die Ausübung zusteht (§ 2 Abs 12) und das Wasser in einem Revier liegt (§ 9 Abs 1), prüft die Funktion nicht. -/
+def persoenlicheVoraussetzungen (p : Ausuebender) (stehendeFlaecheQm : Nat) (tag : Datum) : Option Wertung :=
   if vorInkrafttreten tag then none
   else some <|
     if 1300000 < stehendeFlaecheQm && !(p.fachlichGeeignet && p.beruflich) then nein else abs2Erfuellt p tag
@@ -181,21 +196,21 @@ def musterFischer : Ausuebender :=
     beruflich := false }
 
 /-- § 9 Abs 3: „mehr als 130 ha“, 130 ha selbst zählen noch zu Abs 2. -/
-example : darfAusueben musterFischer 1300000 ⟨2026, 6, 1⟩ = some ja := by decide +kernel
-example : darfAusueben musterFischer 1300001 ⟨2026, 6, 1⟩ = some nein := by decide +kernel
-example : darfAusueben { musterFischer with fachlichGeeignet := true, beruflich := true } 2000000 ⟨2026, 6, 1⟩ = some ja := by
+example : persoenlicheVoraussetzungen musterFischer 1300000 ⟨2026, 6, 1⟩ = some ja := by decide +kernel
+example : persoenlicheVoraussetzungen musterFischer 1300001 ⟨2026, 6, 1⟩ = some nein := by decide +kernel
+example : persoenlicheVoraussetzungen { musterFischer with fachlichGeeignet := true, beruflich := true } 2000000 ⟨2026, 6, 1⟩ = some ja := by
   decide +kernel
-example : darfAusueben { musterFischer with geburt := ⟨2008, 6, 2⟩ } 0 ⟨2026, 6, 1⟩ = some nein := by decide +kernel
-example : darfAusueben { musterFischer with geburt := ⟨2008, 6, 1⟩ } 0 ⟨2026, 6, 1⟩ = some ja := by decide +kernel
-example : darfAusueben { musterFischer with entscheidungsfaehig := offen } 0 ⟨2026, 6, 1⟩ = some offen := by decide +kernel
-example : darfAusueben { musterFischer with vertreten := true } 0 ⟨2026, 6, 1⟩ = some nein := by decide +kernel
-example : darfAusueben musterFischer 0 ⟨2020, 12, 31⟩ = none := by decide +kernel
+example : persoenlicheVoraussetzungen { musterFischer with geburt := ⟨2008, 6, 2⟩ } 0 ⟨2026, 6, 1⟩ = some nein := by decide +kernel
+example : persoenlicheVoraussetzungen { musterFischer with geburt := ⟨2008, 6, 1⟩ } 0 ⟨2026, 6, 1⟩ = some ja := by decide +kernel
+example : persoenlicheVoraussetzungen { musterFischer with entscheidungsfaehig := offen } 0 ⟨2026, 6, 1⟩ = some offen := by decide +kernel
+example : persoenlicheVoraussetzungen { musterFischer with vertreten := true } 0 ⟨2026, 6, 1⟩ = some nein := by decide +kernel
+example : persoenlicheVoraussetzungen musterFischer 0 ⟨2020, 12, 31⟩ = none := by decide +kernel
 example : berufsfischerGeeignet false false true = true ∧ berufsfischerGeeignet false false false = false := by decide
 
 /-- § 9 Abs 3 verlangt „neben den Voraussetzungen nach Abs. 2“: Wo ein Berufsfischer fischen darf, erfüllt er auch Abs 2. -/
-theorem berufsfischer_braucht_abs2 (p : Ausuebender) (q : Nat) (tag : Datum) (h : darfAusueben p q tag = some ja) :
+theorem berufsfischer_braucht_abs2 (p : Ausuebender) (q : Nat) (tag : Datum) (h : persoenlicheVoraussetzungen p q tag = some ja) :
     abs2Erfuellt p tag = ja := by
-  unfold darfAusueben at h
+  unfold persoenlicheVoraussetzungen at h
   split at h
   · cases h
   · simp only [Option.some.injEq] at h

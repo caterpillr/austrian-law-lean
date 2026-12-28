@@ -44,12 +44,14 @@ Justiz zu ‚FischereiG Tir 2020‘ und ‚Tiroler Fischereigesetz 2020‘).
 * **Drei Jahre** wie in `inDreiJahren`.
 * **Eine Woche** endet am selben Wochentag (§ 32 Abs 2 AVG); ein Ende am Wochenende ist offen (`fristGewahrt`).
 
+Die Funktionen ohne Datum (§ 43) beschreiben nur das geltende Recht.
+
 ## Nicht modelliert
 
 * § 39 Abs 1 (Pflicht zur Bestellung, gemeinsames Organ), Abs 5 (Selbstausübung), Abs 6 und 7; § 40 Abs 2 bis 4 und 6; § 41 (Beauftragte); § 43 Abs 2 bis 6.
 -/
 
--- Modultabelle: Tiroler Fischereigesetz 2020 §§ 39, 40, 43 (Aufsichtsorgan: Eignung, Bestätigung, Befugnisse) | `getilgt_schadet_nicht`, `verweisung_nur_schwerwiegend`
+-- Modultabelle: Tiroler Fischereigesetz 2020 §§ 39, 40, 43 (Aufsichtsorgan: Eignung, Bestätigung, Befugnisse) | `getilgt_schadet_nicht`
 
 namespace AustrianLawLean.TirFischG
 
@@ -98,6 +100,7 @@ theorem getilgt_schadet_nicht :
     aufsichtVoraussetzungen { musterOrgan with verurteiltLitC := true, getilgtOderBeschraenkt := true } ⟨2026, 6, 1⟩ = some ja ∧
     aufsichtVoraussetzungen { musterOrgan with verurteiltLitC := true } ⟨2026, 6, 1⟩ = some nein := by decide +kernel
 
+/-- Ausgewiesen: folgt unmittelbar aus der Definition. -/
 theorem ohne_staatsbuergerschaft_nicht (p : Aufsichtsbewerber) (tag : Datum) (h : p.oesterreicher = false)
     (ht : vorInkrafttreten tag = false) : aufsichtVoraussetzungen p tag = some nein := by
   simp [aufsichtVoraussetzungen, ht, h]
@@ -158,8 +161,11 @@ structure Antreffen where
 /-- § 43 Abs 1 lit a: anhalten und Unterlagen verlangen. -/
 def darfKontrollieren (a : Antreffen) : Bool := a.beimFischfang
 
-/-- § 43 Abs 1 lit b erster Halbsatz: anhalten, Identität und Einstellung verlangen. -/
-def darfAnhalten (a : Antreffen) : Bool := a.dringenderVerdacht
+/-- § 43 Abs 1 lit a und b: anhalten darf das Organ beim Fischfang oder bei dringendem Verdacht. -/
+def darfAnhalten (a : Antreffen) : Bool := a.beimFischfang || a.dringenderVerdacht
+
+/-- § 43 Abs 1 lit b erster Halbsatz: Identitätsnachweis und Einstellung des Fischfangs verlangen. -/
+def darfZurEinstellungAuffordern (a : Antreffen) : Bool := a.dringenderVerdacht
 
 /-- § 43 Abs 1 lit b zweiter Halbsatz: vom Revier verweisen. -/
 def darfVerweisen (a : Antreffen) : Bool := a.dringenderVerdacht && a.schwerwiegend
@@ -167,14 +173,17 @@ def darfVerweisen (a : Antreffen) : Bool := a.dringenderVerdacht && a.schwerwieg
 /-- § 43 Abs 1 lit c: vorläufig beschlagnahmen und untersuchen. -/
 def darfBeschlagnahmen (a : Antreffen) : Bool := a.verdacht || a.dringenderVerdacht
 
+/-- Ausgewiesen: entfaltet nur die Definition. -/
 theorem verweisung_nur_schwerwiegend (a : Antreffen) (h : darfVerweisen a = true) :
     a.schwerwiegend = true ∧ darfAnhalten a = true := by
   simp only [darfVerweisen, Bool.and_eq_true] at h
-  exact ⟨h.2, h.1⟩
+  exact ⟨h.2, by simp [darfAnhalten, h.1]⟩
 
 example : darfVerweisen ⟨true, true, true, true⟩ = true := by decide
 example : darfVerweisen ⟨true, true, false, true⟩ = false := by decide
 example : darfAnhalten ⟨false, false, true, true⟩ = false := by decide
+example : darfAnhalten ⟨true, false, false, false⟩ = true ∧ darfZurEinstellungAuffordern ⟨true, false, false, false⟩ = false := by
+  decide
 example : darfKontrollieren ⟨true, false, false, false⟩ = true := by decide
 example : darfBeschlagnahmen ⟨false, false, false, true⟩ = true := by decide
 example : darfBeschlagnahmen ⟨true, false, false, false⟩ = false := by decide

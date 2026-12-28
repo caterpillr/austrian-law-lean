@@ -41,13 +41,15 @@ Zu §§ 29 und 30 ist in den Rechtssätzen keine Entscheidung gefunden (RIS-Abfr
 * Die Frist von zwei Jahren beginnt mit der Erteilung; den Beginn nennt § 30 Abs 5 nicht.
 * Die höchstzulässige Zahl legt eine Verordnung je Revier fest (§ 29 Abs 5); sie ist Eingabe.
 
+* Die Funktionen ohne Datum (etwa `erteilbar`) beschreiben nur das geltende Recht.
+
 ## Nicht modelliert
 
 * § 29 Abs 1 Satz 2 (wer erteilt), Abs 5 (Verordnung); § 30 Abs 1 Satz 2 (Formblätter), Abs 6 und 7 (Verband, Verordnung).
 * Die Pflicht, die Meldungen ‚ohne unnötigen Aufschub‘ zu erstatten (§ 30 Abs 4 lit a und c).
 -/
 
--- Modultabelle: Tiroler Fischereigesetz 2020 §§ 29, 30 (Fanglizenzen, Einheiten) | `tageslizenz_zaehlt_doppelt`, `gast_nie_jahreslizenz`
+-- Modultabelle: Tiroler Fischereigesetz 2020 §§ 29, 30 (Fanglizenzen, Einheiten) | `tageslizenz_zaehlt_doppelt`
 
 namespace AustrianLawLean.TirFischG
 
@@ -70,6 +72,7 @@ def lizenzAn : Lizenzart → Karte → Bool
   | .tag, .gast => true
   | _, _ => false
 
+/-- Ausgewiesen: entfaltet nur die Definition. -/
 theorem gast_nie_jahreslizenz : lizenzAn .jahr .gast = false ∧ lizenzAn .tag .gast = true := by decide
 
 example : lizenzAn .jahr .keine = false ∧ lizenzAn .tag .keine = false := by decide
