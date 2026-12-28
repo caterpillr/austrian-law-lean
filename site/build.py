@@ -160,6 +160,7 @@ UEBERSICHT_GRUPPEN = [
     ]),
     ("Zusammenleben", [
         ("site/hunde.md", "hunde.html", "Hunde", "Leine, Listenhunde, Sachkunde, Versicherung und Meldung in allen neun Ländern."),
+        ("site/waffen.md", "waffen.html", "Waffen", "Welche Waffen erlaubt sind, welches Papier Sie brauchen, mitnehmen, verwahren, erben."),
         ("site/laerm-betteln.md", "laerm-betteln.html", "Lärm und Betteln", "Lärm und Betteln: die neun Länder nebeneinander."),
         ("site/feiertage.md", "feiertage.html", "Feiertage", "Welches Gesetz welchen Tag als Feiertag zählt, Bund und Länder."),
         ("site/wahlen-land-gemeinde.md", "wahlen-land-gemeinde.html", "Wählen in Land und Gemeinde", "Wer darf Landtag und Gemeinderat wählen, ab wann, und reicht ein Zweitwohnsitz? Die neun Länder nebeneinander."),
