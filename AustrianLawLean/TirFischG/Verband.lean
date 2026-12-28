@@ -198,10 +198,10 @@ example : strafeImRahmen (.geldstrafe 50000) = true ∧ strafeImRahmen (.geldstr
 example : strafeImRahmen .strengerVerweis = true := by decide
 
 /-- § 55 Abs 5: Verfolgungs- oder Vollstreckungsfrist von drei Jahren, verlängert um die Tage vor den Gerichten. `none`, wenn die
-Frist vor dem Inkrafttreten begonnen hat. -/
+Frist vor dem Inkrafttreten begonnen hat oder der geprüfte Tag davor liegt. -/
 def dreiJahresFristOffen (beginn tag : Datum) (tageVorGericht : Nat) : Option Bool :=
-  if vorInkrafttreten beginn then none
-  else some (decide (tag.toTag ≤ (beginn.plusJahre 3).toTag + tageVorGericht))
+  if vorInkrafttreten beginn || vorInkrafttreten tag then none
+  else some (Datum.le tag ((beginn.plusJahre 3).plusTage tageVorGericht))
 
 theorem verjaehrung_am_jahrestag :
     dreiJahresFristOffen ⟨2023, 5, 4⟩ ⟨2026, 5, 4⟩ 0 = some true ∧ dreiJahresFristOffen ⟨2023, 5, 4⟩ ⟨2026, 5, 5⟩ 0 = some false := by
@@ -210,6 +210,7 @@ theorem verjaehrung_am_jahrestag :
 example : dreiJahresFristOffen ⟨2023, 5, 4⟩ ⟨2026, 5, 14⟩ 10 = some true := by decide +kernel
 example : dreiJahresFristOffen ⟨2023, 5, 4⟩ ⟨2026, 5, 15⟩ 10 = some false := by decide +kernel
 example : dreiJahresFristOffen ⟨2019, 5, 4⟩ ⟨2021, 5, 4⟩ 0 = none := by decide +kernel
+example : dreiJahresFristOffen ⟨2023, 5, 4⟩ ⟨1999, 5, 4⟩ 0 = none := by decide +kernel
 
 /-! ## § 56, § 59: Amtsdauer, Verzicht, Wahlprüfung -/
 
