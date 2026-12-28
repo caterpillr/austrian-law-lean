@@ -63,10 +63,23 @@ ein Parameter.
 
 ## Nicht modelliert
 
-* Der Inhalt der Evaluierung (§ 4 Abs 1 Z 1 bis 7, Abs 3 Satz 2 bis 4), Heranziehen von Fachleuten
-  (Abs 6), die Grundsätze der Gefahrenverhütung (§ 7), die Eignung der Arbeitnehmer (§ 6).
-* Arbeitsplatzbezogene Dokumentation (§ 5 Satz 2) und die Dokumentationsvorgaben für Kleinbetriebe
-  durch Verordnung.
+* @nicht-modelliert 10008910/p4/abs1/satz2: Verweis auf die Grundsätze des § 7.
+* @nicht-modelliert 10008910/p4/abs1/satz3: Inhalt der Beurteilung.
+* @nicht-modelliert 10008910/p4/abs1/z1: Inhalt der Beurteilung.
+* @nicht-modelliert 10008910/p4/abs1/z2: Inhalt der Beurteilung.
+* @nicht-modelliert 10008910/p4/abs1/z3: Inhalt der Beurteilung.
+* @nicht-modelliert 10008910/p4/abs1/z4: Inhalt der Beurteilung.
+* @nicht-modelliert 10008910/p4/abs1/z5: Inhalt der Beurteilung.
+* @nicht-modelliert 10008910/p4/abs1/z6: Inhalt der Beurteilung.
+* @nicht-modelliert 10008910/p4/abs1/z7: Inhalt der Beurteilung.
+* @nicht-modelliert 10008910/p4/abs2/satz2: besonderer Personenschutz an bestimmten Arbeitsplätzen.
+* @nicht-modelliert 10008910/p4/abs3/satz2: Vorkehrungen für Störungen und Notfälle.
+* @nicht-modelliert 10008910/p4/abs3/satz3: Einbeziehen aller Führungsebenen.
+* @nicht-modelliert 10008910/p4/abs3/satz4: Wirksamkeit bei menschlichem Fehlverhalten.
+* @nicht-modelliert 10008910/p4/abs4/satz2: Überprüfen der Wirksamkeit.
+* @nicht-modelliert 10008910/p4/abs6: Heranziehen von Fachleuten.
+* @nicht-modelliert 10008910/p5/t1/satz2: arbeitsplatzbezogene Dokumentation.
+* Dokumentationsvorgaben für Kleinbetriebe durch Verordnung. §§ 6 und 7: `ASchG.Arbeitgeberpflichten`.
 * Wer als Täter haftet (verantwortliche Beauftragte nach § 9 VStG, siehe `VStG/`).
 
 Keine Rechtsauskunft. Siehe README.
@@ -76,7 +89,15 @@ Keine Rechtsauskunft. Siehe README.
 
 namespace AustrianLawLean.ASchG.Gefahrenermittlung
 
-/-- Anlass für die Überprüfung der Evaluierung nach § 4 Abs 5 ASchG (Z 1 bis 6, mit Z 2a). -/
+/-- Anlass für die Überprüfung der Evaluierung nach § 4 Abs 5 ASchG (Z 1 bis 6, mit Z 2a).
+    * @key 10008910/p4/abs5/satz1
+    * @key 10008910/p4/abs5/z1
+    * @key 10008910/p4/abs5/z2
+    * @key 10008910/p4/abs5/z2a
+    * @key 10008910/p4/abs5/z3
+    * @key 10008910/p4/abs5/z4
+    * @key 10008910/p4/abs5/z5
+    * @key 10008910/p4/abs5/z6 -/
 inductive Anlass where
   /-- Z 1: nach Unfällen. -/
   | unfall
@@ -123,7 +144,12 @@ inductive Mangel where
   | ueberpruefungOffen
   deriving DecidableEq, Repr
 
-/-- Die Mängel einer Evaluierung (§ 4 Abs 1 bis 5, § 5). -/
+/-- Die Mängel einer Evaluierung (§ 4 Abs 1 bis 5, § 5).
+    * @key 10008910/p4/abs1/satz1
+    * @key 10008910/p4/abs2/satz1
+    * @key 10008910/p4/abs3/satz1
+    * @key 10008910/p4/abs4/satz1
+    * @key 10008910/p5/t1/satz1 -/
 def maengel (s : Stand) : List Mangel :=
   (if s.gefahrenErmittelt then [] else [Mangel.keineErmittlung]) ++
   (if s.schutzbeduerftigeBeruecksichtigt then [] else [Mangel.schutzbeduerftigeVergessen]) ++
