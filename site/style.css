@@ -338,6 +338,29 @@ details > summary { cursor: pointer; }
 .sitze circle { fill: var(--rule); transition: fill .15s; }
 .sitze circle.ja { fill: var(--ja); }
 .sitze circle.nein { fill: var(--nein); }
+.mandatsrechner { --p0: light-dark(#0072b2, #56b4e9); --p1: light-dark(#d55e00, #ff8a3d); --p2: light-dark(#007a5a, #3fd0a4);
+  --p3: light-dark(#a8497c, #e79ec4); --p4: light-dark(#8a6d00, #f0e442); --p5: light-dark(#444a5c, #c9cbd6);
+  --p6: light-dark(#6b3fa0, #b79cf0); --p7: light-dark(#8c2f2f, #ff9a9a); font-family: var(--sans); font-size: .95rem; }
+.mandatsrechner .eingaben { display: grid; gap: .8rem; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); }
+.mandatsrechner fieldset { margin: 0; padding: .6rem .8rem .8rem; border: 1px solid var(--rule); border-radius: 6px; min-width: 0; }
+.mandatsrechner label { display: flex; flex-direction: column; gap: .15rem; margin: 0 0 .45rem; }
+.mandatsrechner label.haken { flex-direction: row; align-items: baseline; gap: .4rem; }
+.mandatsrechner input:not([type=checkbox]) { font: inherit; min-height: 2.6rem; width: 100%; box-sizing: border-box; padding: 0 .5rem;
+  border: 1px solid var(--rule); border-radius: 4px; background: var(--bg); color: var(--fg); }
+.mandatsrechner button { font: inherit; min-height: 2.6rem; padding: .3rem .8rem; color: var(--accent); background: none;
+  border: 1px solid var(--accent); border-radius: 4px; }
+.mandatsrechner button:disabled { opacity: .45; }
+.mandatsrechner .marke { display: inline-block; width: .7rem; height: .7rem; margin-right: .4rem; border-radius: 50%; }
+.mandatsrechner .marke.p0, .mandatsrechner circle.p0 { background: var(--p0); fill: var(--p0); }
+.mandatsrechner .marke.p1, .mandatsrechner circle.p1 { background: var(--p1); fill: var(--p1); }
+.mandatsrechner .marke.p2, .mandatsrechner circle.p2 { background: var(--p2); fill: var(--p2); }
+.mandatsrechner .marke.p3, .mandatsrechner circle.p3 { background: var(--p3); fill: var(--p3); }
+.mandatsrechner .marke.p4, .mandatsrechner circle.p4 { background: var(--p4); fill: var(--p4); }
+.mandatsrechner .marke.p5, .mandatsrechner circle.p5 { background: var(--p5); fill: var(--p5); }
+.mandatsrechner .marke.p6, .mandatsrechner circle.p6 { background: var(--p6); fill: var(--p6); }
+.mandatsrechner .marke.p7, .mandatsrechner circle.p7 { background: var(--p7); fill: var(--p7); }
+.mandatsrechner .sitze circle.offen { fill: none; stroke: var(--fg); stroke-width: 1.2; }
+.mandatsrechner .warnung { color: var(--nein); font-weight: 650; }
 .bogen svg { display: block; width: 100%; max-width: 25rem; margin: 0 auto; overflow: visible; }
 .bogen path { fill: var(--rule); transition: fill .15s; }
 .bogen path.ja { fill: var(--ja); } .bogen path.nein { fill: var(--nein); }
