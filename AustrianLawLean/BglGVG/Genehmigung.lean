@@ -111,7 +111,7 @@ inductive Art where
 structure Erwerb where
   /-- § 4 Abs 1: Art des Rechtserwerbs. -/
   art : Art
-  /-- § 4 Abs 1: land- und forstwirtschaftliches Grundstück (Eingabe; die Begriffsbestimmung in § 2 ist nicht modelliert). -/
+  /-- § 4 Abs 1: land- und forstwirtschaftliches Grundstück (Eingabe; den Begriff des § 2 Abs 2 führt `BglGVG.Ausnahmen.landForst`). -/
   landwirtschaftlich : Bool
   /-- § 4 Abs 1 Z 4: überlassene Fläche in m² (allein oder zusammen mit früheren Überlassungen). -/
   ueberlassungM2 : Nat

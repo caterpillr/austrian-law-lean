@@ -37,7 +37,13 @@ Frühere Fassungen sind nicht modelliert; § 33 wendet auf Rechtsgeschäfte vor 
   anderes Grundstück mit landwirtschaftlicher Nutzung ist land- und forstwirtschaftlich; nur sonst macht ein Wohngebäude
   es zum Baugrundstück (Z 2).
 * § 1 Abs 2 Z 3 (Grundstücke, wenn Ausländer erwerben) steht neben der Ausnahme des Abs 3 Z 2 für Grundstücke, die weder
-  land- und forstwirtschaftlich noch Baugrundstücke sind. Ob Abs 3 auch Ausländer meint, lässt der Text offen: `offen`.
+  land- und forstwirtschaftlich noch Baugrundstücke sind. Abs 3 unterscheidet nicht nach dem Erwerber, und beim
+  Eisenbahnbuch (Z 1) folgt das Modell ihm auch gegen Abs 2 Z 3. Bei Z 2 hätte Abs 2 Z 3 dann aber neben Z 1 und 2
+  keinen eigenen Inhalt: `offen`. Eine Genehmigungspflicht folgt daraus in keiner der Lesarten, denn § 11 Abs 1 erfasst
+  nur ‚Rechtserwerbe gemäß §§ 4 oder 7‘ (`BglGVG.Auslaender`).
+* § 1 Abs 3 Z 2 stellt auf die Einordnung nach raumplanungsrechtlichen Vorschriften ab. Das Modell ordnet nach § 2
+  Abs 2 und 5 ein, also nach Widmung und tatsächlicher Nutzung.
+* § 2 Abs 5 nennt auch Grundstücksteile: Bei nur teilweise gewidmeten Grundstücken ist jeder Teil gesondert anzugeben.
 * Abs 3 Z 2 nennt „§ 2 Abs. 1“ und „§ 2 Abs. 2“, die Begriffe stehen aber in Abs 2 und 5 (wie in `BglGVG.Auslaender`
   vermerkt). Das Modell folgt den Begriffen.
 
@@ -49,7 +55,7 @@ Frühere Fassungen sind nicht modelliert; § 33 wendet auf Rechtsgeschäfte vor 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 1 Abs 2 und 3, 2 Abs 2, 5 und 6 Bgld. GVG 2007 | `nie_beides`, `eisenbahn_nie`
+-- Modultabelle: §§ 1 Abs 2 und 3, 2 Abs 2, 5 und 6 Bgld. GVG 2007 | `hof_ist_landwirtschaft`, `erfasst`
 
 namespace AustrianLawLean.BglGVG.Ausnahmen
 
@@ -92,7 +98,7 @@ def landForst (g : Grundstueck) : Bool := !g.bauland && g.nutzung != .andere
     @key p2/abs5 -/
 def baugrundstueck (g : Grundstueck) : Bool := g.bauland || (g.wohnbebaut && !landForst g)
 
-/-- Kein Grundstück ist beides zugleich (§ 2 Abs 2 letzter Satz). -/
+/-- Kein Grundstück ist beides zugleich (§ 2 Abs 2 letzter Satz; ausgewiesen: folgt aus den Definitionen). -/
 theorem nie_beides (g : Grundstueck) : ¬(landForst g = true ∧ baugrundstueck g = true) := by
   simp only [landForst, baugrundstueck]
   cases g.bauland <;> cases g.wohnbebaut <;> cases (g.nutzung != .andere) <;> simp
@@ -116,7 +122,8 @@ def unterliegt (stichtag : Datum) (g : Grundstueck) (auslaendisch : Bool) : Opti
     else if landForst g || baugrundstueck g then .ja
     else if auslaendisch then .offen else .nein)
 
-/-- Was im Eisenbahnbuch steht, ist nie erfasst, auch nicht beim Erwerb durch Ausländer. -/
+/-- Was im Eisenbahnbuch steht, ist nie erfasst, auch nicht beim Erwerb durch Ausländer (ausgewiesen: folgt unmittelbar
+    aus der Definition). -/
 theorem eisenbahn_nie (stichtag : Datum) (g : Grundstueck) (a : Bool) (hs : Datum.lt stichtag abFassung = false)
     (h : g.eisenbahnbuch = true) : unterliegt stichtag g a = some .nein := by
   simp [unterliegt, hs, h]
@@ -145,7 +152,8 @@ example : unterliegt ⟨2026, 1, 1⟩ musterGrund false = some .nein
 
 /-- Die Art der Unterkunft. -/
 inductive Unterkunft where
-  | wohnung
+  /-- Jede andere Unterkunft, etwa eine Wohnung, ein Haus oder ein Wohnwagen. -/
+  | sonstige
   | gastgewerbe
   /-- Kur- oder Erholungsheim öffentlicher Einrichtungen, Betriebe oder der Jugendwohlfahrt. -/
   | kurheim
@@ -160,17 +168,17 @@ inductive Unterkunft where
 def freizeitwohnsitz (stichtag : Datum) (u : Unterkunft) (zweck : Wertung) : Option Wertung :=
   if Datum.lt stichtag abFassung then none
   else some (match u with
-    | .wohnung => zweck
+    | .sonstige => zweck
     | .gastgewerbe | .kurheim | .privatzimmer => .nein)
 
-/-- Außerhalb der Wohnung entsteht kein Freizeitwohnsitz, gleich wofür man dort wohnt. -/
-theorem nur_wohnung (stichtag : Datum) (u : Unterkunft) (z : Wertung) (hs : Datum.lt stichtag abFassung = false)
-    (h : u ≠ .wohnung) : freizeitwohnsitz stichtag u z = some .nein := by
+/-- Die drei in Abs 6 genannten Arten sind nie Freizeitwohnsitz, gleich wofür man dort wohnt. -/
+theorem ausgenommene_arten (stichtag : Datum) (u : Unterkunft) (z : Wertung) (hs : Datum.lt stichtag abFassung = false)
+    (h : u ≠ .sonstige) : freizeitwohnsitz stichtag u z = some .nein := by
   cases u <;> simp_all [freizeitwohnsitz]
 
-example : freizeitwohnsitz ⟨2026, 1, 1⟩ .wohnung .ja = some .ja
-    ∧ freizeitwohnsitz ⟨2026, 1, 1⟩ .wohnung .offen = some .offen
+example : freizeitwohnsitz ⟨2026, 1, 1⟩ .sonstige .ja = some .ja
+    ∧ freizeitwohnsitz ⟨2026, 1, 1⟩ .sonstige .offen = some .offen
     ∧ freizeitwohnsitz ⟨2026, 1, 1⟩ .gastgewerbe .ja = some .nein
-    ∧ freizeitwohnsitz ⟨2013, 12, 31⟩ .wohnung .ja = none := by decide
+    ∧ freizeitwohnsitz ⟨2013, 12, 31⟩ .sonstige .ja = none := by decide
 
 end AustrianLawLean.BglGVG.Ausnahmen

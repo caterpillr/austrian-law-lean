@@ -44,11 +44,13 @@ geschlossene Geschäfte gilt die frühere Fassung).
 * § 2 Z 1: ob ein Wohngebäude oder Bauwerk dem Betrieb dient (`Objekt.betriebsgebaeude` ist Eingabe).
 * § 3 Z 2 bis 6 (Landwirt, Betrieb, Interessent, Grundbesitz, ausländische Personen): `NoeGVG.Erwerber` und
   `NoeGVG.Auslaender`.
+* § 14: die Feststellung der Grundverkehrsbehörde, ob ein land- und forstwirtschaftliches Grundstück vorliegt. Liegt
+  eine vor, gilt sie, nicht `landForst`.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 2, 3 Z 1, 4 Abs 2, 5 Abs 1 Z 1 und 2 NÖ GVG 2007 | `eisenbahn_nie`, `aussetzung_endet_nicht`
+-- Modultabelle: §§ 2, 3 Z 1, 4 Abs 2, 5 Abs 1 Z 1 und 2 NÖ GVG 2007 | `ausnahme_macht_frei`, `ausnahme_auch_bei_umgehung`
 
 namespace AustrianLawLean.NoeGVG.Ausnahmen
 
@@ -88,12 +90,14 @@ def landForst (stichtag : Datum) (w : Widmung) (n : Nutzung) (eisenbahnbuch : Bo
     | .ausgesetzt andererZweck => !andererZweck
     | .nie => false))
 
-/-- Ein Grundstück im Eisenbahnbuch ist nie land- und forstwirtschaftlich, gleich wie es gewidmet und genutzt ist. -/
+/-- Ein Grundstück im Eisenbahnbuch ist nie land- und forstwirtschaftlich, gleich wie es gewidmet und genutzt ist
+    (ausgewiesen: folgt unmittelbar aus der Definition). -/
 theorem eisenbahn_nie (stichtag : Datum) (w : Widmung) (n : Nutzung) (hs : Datum.lt stichtag abFassung = false) :
     landForst stichtag w n true = some false := by
   simp [landForst, hs]
 
-/-- Das Aussetzen der Bewirtschaftung ändert nichts, solange kein anderer Zweck rechtmäßig begonnen hat. -/
+/-- Das Aussetzen der Bewirtschaftung ändert nichts, solange kein anderer Zweck rechtmäßig begonnen hat (ausgewiesen:
+    folgt unmittelbar aus der Definition). -/
 theorem aussetzung_endet_nicht (stichtag : Datum) (w : Widmung) (e : Bool) :
     landForst stichtag w (.ausgesetzt false) e = landForst stichtag w .betriebOderGenutzt e := by
   simp [landForst]
@@ -141,12 +145,13 @@ structure Zusatz where
   nurDienstbarkeiten : Bool
   deriving Repr
 
-/-- § 5 Abs 1 Z 1 und 2; Z 1 nur bei Eigentum.
+/-- § 5 Abs 1 Z 1 und 2; Z 1 nur bei Eigentum, Z 2 nie bei Eigentum (eine Übertragung ist nicht ‚ausschließlich die
+    Einräumung‘ solcher Rechte).
 
     @key p5/abs1/z1
     @key p5/abs1/z2 -/
 def weitereAusnahme (art : Genehmigung.Art) (z : Zusatz) : Bool :=
-  (art == .eigentum && z.liegenschaftsteilung) || z.nurDienstbarkeiten
+  (art == .eigentum && z.liegenschaftsteilung) || (art != .eigentum && z.nurDienstbarkeiten)
 
 /-- `NoeGVG.Genehmigung.ergebnis` mit den Ausnahmen der Z 1 und 2 davor. `none` vor dem 7. Mai 2019. -/
 def ergebnis (stichtag : Datum) (r : Genehmigung.Rechtsgeschaeft) (z : Zusatz) (w : Genehmigung.Wertungen) :
@@ -164,6 +169,11 @@ theorem ausnahme_macht_frei (stichtag : Datum) (r : Genehmigung.Rechtsgeschaeft)
 theorem teilung_nur_eigentum (z : Zusatz) (h : z.nurDienstbarkeiten = false) : weitereAusnahme .nutzung z = false := by
   have e : (Genehmigung.Art.nutzung == Genehmigung.Art.eigentum) = false := by decide
   simp [weitereAusnahme, h, e]
+
+/-- Bei einer Eigentumsübertragung hilft Z 2 nicht. -/
+theorem dienstbarkeit_nicht_bei_eigentum (z : Zusatz) (h : z.liegenschaftsteilung = false) :
+    weitereAusnahme .eigentum z = false := by
+  simp [weitereAusnahme, h]
 
 /-- Ein Acker von 5 000 m² (außerhalb des Weinbaus) ohne andere Ausnahme. -/
 def musterAcker : Genehmigung.Rechtsgeschaeft :=
@@ -185,15 +195,21 @@ example : weitereAusnahme .eigentum { liegenschaftsteilung := true, nurDienstbar
 
 /-- § 4 Abs 2: Braucht ein anderes Rechtsgeschäft über ein land- und forstwirtschaftliches Grundstück eine Genehmigung?
     Ob es „derselbe wirtschaftliche Zweck“ ist, der erreicht wie eine Übertragung oder Überlassung, ist eine Wertung.
+    `ausgenommen`: eine Ausnahme des § 5 Abs 1 steht fest; sie befreit auch das Umgehungsgeschäft, weil es ein
+    Rechtsgeschäft nach § 4 ist.
 
     @key p4/abs2 -/
-def anderesGeschaeftPflichtig (lufGrundstueck : Bool) (selberZweck : Wertung) : Wertung :=
-  if lufGrundstueck then selberZweck else .nein
+def anderesGeschaeftPflichtig (lufGrundstueck ausgenommen : Bool) (selberZweck : Wertung) : Wertung :=
+  if !lufGrundstueck || ausgenommen then .nein else selberZweck
+
+/-- Eine feststehende Ausnahme befreit auch dann, wenn der Zweck noch offen ist. -/
+theorem ausnahme_auch_bei_umgehung (l : Bool) (z : Wertung) : anderesGeschaeftPflichtig l true z = .nein := by
+  cases l <;> rfl
 
 /-- Ohne land- und forstwirtschaftliches Grundstück greift auch die Umgehungsregel nicht. -/
-theorem ohne_luf_kein_umgehungsfall (z : Wertung) : anderesGeschaeftPflichtig false z = .nein := rfl
+theorem ohne_luf_kein_umgehungsfall (a : Bool) (z : Wertung) : anderesGeschaeftPflichtig false a z = .nein := rfl
 
-example : anderesGeschaeftPflichtig true .ja = .ja ∧ anderesGeschaeftPflichtig true .offen = .offen
-    ∧ anderesGeschaeftPflichtig false .ja = .nein := by decide
+example : anderesGeschaeftPflichtig true false .ja = .ja ∧ anderesGeschaeftPflichtig true false .offen = .offen
+    ∧ anderesGeschaeftPflichtig true true .ja = .nein ∧ anderesGeschaeftPflichtig false false .ja = .nein := by decide
 
 end AustrianLawLean.NoeGVG.Ausnahmen

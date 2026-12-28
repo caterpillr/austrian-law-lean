@@ -40,8 +40,12 @@ das RIS die geltende Fassung des § 8. Frühere Fassungen sind nicht modelliert.
   3. Abschnitts (Ausländer, `KGVG.Auslaender`) unberührt weiter.
 * Lit f zählt von der Person, die abgibt: Wahlkinder, Nichten und Neffen sind die Empfänger. Für den umgekehrten Weg
   (an Wahleltern, an Onkel oder Tante) lässt der Wortlaut beide Lesarten zu; das Modell sagt `offen`.
-* Lit f „auch dann, wenn“ erfasst den Miterwerb durch den Ehegatten oder eingetragenen Partner der Person. Ein Miterwerb
-  durch andere Personen ist nicht erfasst.
+* Lit f „auch dann, wenn“ erfasst den Miterwerb durch den Ehegatten oder eingetragenen Partner der Person. Erwerben
+  zwei Personen des Kreises gemeinsam (etwa zwei Kinder), sagt das Modell `offen`: Lit f nennt den Kreis in der
+  Mehrzahl, den gemeinsamen Erwerb aber nicht ausdrücklich. Ein Miterwerb durch andere ist nicht erfasst.
+* ‚Übergabe‘ kann jede Übertragung des Eigentums meinen oder nur die bäuerliche Übergabe (vgl. lit h
+  ‚Übergabsvertrag‘). Das ist eine Eingabe (`Zusatz.uebergabe`); auch ein Verkauf zum vollen Preis ist nur frei, wenn
+  er als Übergabe gilt.
 * Stiefkinder, Schwiegerkinder (ohne die verwandte Person) und Lebensgefährten nennt § 8 Abs 2 nicht.
 * Die Gütergemeinschaft der lit e Z 1 heißt „nach § 1217 ABGB“; Lit d Z 1 nennt die eheliche Gütergemeinschaft. Beide
   sind eine Eingabe (`Gegenstand.gemeinschaft`).
@@ -87,7 +91,8 @@ inductive Gegenstand where
   | gemeinschaft
   /-- Der land- und forstwirtschaftliche Betrieb als Ganzes. -/
   | betriebGanz
-  /-- Etwas anderes, etwa ein einzelnes Feld. -/
+  /-- Etwas anderes, etwa ein einzelnes Feld zur Gänze. Wird ein ideeller Anteil an den Ehegatten oder Partner
+      geschenkt und entsteht so Miteigentum, ist es `gemeinschaft`. -/
   | einzelnes
   deriving DecidableEq, Repr
 
@@ -96,6 +101,8 @@ inductive Miterwerb where
   | niemand
   /-- Ehegatte oder eingetragener Partner der genannten Person. -/
   | partnerDerPerson
+  /-- Eine weitere Person aus dem Kreis der lit f, etwa ein zweites Kind. -/
+  | weitereKreisperson
   | andere
   deriving DecidableEq, Repr
 
@@ -115,6 +122,11 @@ structure Zusatz where
   erwerberin : Erwerberin
   gegenstand : Gegenstand
   miterwerb : Miterwerb
+  /-- Ist eine Übertragung des Eigentums eine ‚Übergabe‘ im Sinn der lit d bis f? Der Text sagt nicht, ob jede
+      Übertragung genügt oder nur die bäuerliche Übergabe. -/
+  uebergabe : Wertung
+  /-- Ist eine Überlassung der Nutzung eine Verpachtung? Sonstige Überlassungen nennen lit d bis f nicht. -/
+  verpachtung : Bool
   /-- lit g: der Vertrag wird durch Miteigentümer abgeschlossen. -/
   miteigentum : Miteigentum
   /-- lit h: Zusammenhang mit einem bäuerlichen Übergabsvertrag zur Begründung von Ausgedingsleistungen. -/
@@ -128,37 +140,50 @@ def nutzungsrecht : Art → Bool
   | .fruchtgenuss | .ueberlassung => true
   | .eigentum | .baurecht => false
 
-/-- ‚Übergabe oder Verpachtung‘ (lit d Z 2, lit f): Eigentum oder Überlassung. -/
-def uebergabeOderPacht : Art → Bool
-  | .eigentum | .ueberlassung => true
-  | .fruchtgenuss | .baurecht => false
+/-- ‚Übergabe oder Verpachtung‘ (lit d Z 2, lit e Z 2, lit f): beim Eigentum die Wertung `uebergabe`, bei der
+    Überlassung nur die Verpachtung. -/
+def uebergabeOderPacht (art : Art) (z : Zusatz) : Wertung :=
+  match art with
+  | .eigentum => z.uebergabe
+  | .ueberlassung => Wertung.ofBool z.verpachtung
+  | .fruchtgenuss | .baurecht => .nein
 
 /-- § 8 Abs 2 lit d und e: Ehegatten und eingetragene Partner.
 
     @key p8/abs2/litd
     @key p8/abs2/lite -/
-def paarAusnahme (art : Art) : Gegenstand → Bool
-  | .gemeinschaft => true
-  | .betriebGanz => uebergabeOderPacht art || art == .fruchtgenuss
-  | .einzelnes => false
+def paarAusnahme (art : Art) (z : Zusatz) : Wertung :=
+  match z.gegenstand with
+  | .gemeinschaft => .ja
+  | .betriebGanz => if art == .fruchtgenuss then .ja else uebergabeOderPacht art z
+  | .einzelnes => .nein
 
-/-- § 8 Abs 2 lit f: Verwandte. Nur der Betrieb als Ganzes; der umgekehrte Weg bei Wahlkindern, Nichten und Neffen ist
-    `offen`.
-
-    @key p8/abs2/litf -/
-def verwandtenAusnahme (art : Art) (g : Gegenstand) (e : Erwerberin) (m : Miterwerb) : Wertung :=
-  if g != .betriebGanz || !uebergabeOderPacht art || m == .andere then .nein
-  else match e with
+/-- Gehört die erwerbende Person zum Kreis der lit f? Der umgekehrte Weg bei Wahlkindern, Nichten und Neffen ist
+    `offen`. Ob auch der gemeinsame Erwerb durch zwei Personen des Kreises erfasst ist, sagt der Text nicht
+    ausdrücklich: höchstens `offen`. -/
+def kreis (e : Erwerberin) (m : Miterwerb) : Wertung :=
+  let grund : Wertung := match e with
     | .geradeLinie | .wahlkind | .geschwister | .nichteOderNeffe => .ja
     | .wahlelternteil | .onkelOderTante => .offen
     | .ehegatte | .eingetragenerPartner | .sonstige => .nein
+  match m with
+  | .niemand | .partnerDerPerson => grund
+  | .weitereKreisperson => Wertung.und grund .offen
+  | .andere => .nein
+
+/-- § 8 Abs 2 lit f: Verwandte, nur beim Betrieb als Ganzem.
+
+    @key p8/abs2/litf -/
+def verwandtenAusnahme (art : Art) (z : Zusatz) : Wertung :=
+  if z.gegenstand != .betriebGanz then .nein
+  else Wertung.und (uebergabeOderPacht art z) (kreis z.erwerberin z.miterwerb)
 
 /-- § 8 Abs 2 lit d bis f: Ausnahme nach der erwerbenden Person. -/
 def familienAusnahme (art : Art) (z : Zusatz) : Wertung :=
   match z.erwerberin with
   | .ehegatte | .eingetragenerPartner =>
-    Wertung.ofBool (paarAusnahme art z.gegenstand && z.miterwerb != .andere)
-  | _ => verwandtenAusnahme art z.gegenstand z.erwerberin z.miterwerb
+    Wertung.und (paarAusnahme art z) (Wertung.ofBool (z.miterwerb == .niemand || z.miterwerb == .partnerDerPerson))
+  | _ => verwandtenAusnahme art z
 
 /-- § 8 Abs 2 lit a zweiter Fall, g, h und i: Ausnahmen, die nicht an der Verwandtschaft hängen.
 
@@ -201,33 +226,43 @@ theorem frei_bleibt_frei (stichtag : Datum) (r : Rechtsgeschaeft) (z : Zusatz) (
 /-- Ein einzelnes Feld zwischen Ehegatten oder eingetragenen Partnern ist bei keiner Vertragsart nach lit d oder e frei. -/
 theorem feld_zwischen_ehegatten (art : Art) (z : Zusatz) (hg : z.gegenstand = .einzelnes)
     (he : z.erwerberin = .ehegatte ∨ z.erwerberin = .eingetragenerPartner) : familienAusnahme art z = .nein := by
-  unfold familienAusnahme
-  rcases he with he | he <;> simp [he, hg, paarAusnahme, Wertung.ofBool]
+  unfold familienAusnahme paarAusnahme
+  rcases he with he | he <;> simp only [he, hg] <;> cases Wertung.ofBool _ <;> rfl
 
 /-- Stiefkinder, Lebensgefährten und andere nicht Genannte sind nach lit d bis f nie frei. -/
 theorem sonstige_nicht_frei (art : Art) (z : Zusatz) (he : z.erwerberin = .sonstige) :
     familienAusnahme art z = .nein := by
+  have hk : kreis .sonstige z.miterwerb = .nein := by cases z.miterwerb <;> decide
   unfold familienAusnahme
   simp only [he]
   unfold verwandtenAusnahme
-  split <;> rfl
+  rw [he, hk]
+  split
+  · rfl
+  · cases uebergabeOderPacht art z <;> rfl
 
 /-- Bei Verwandten hängt alles am Betrieb als Ganzem: Für ein einzelnes Feld oder eine bloße Gemeinschaft gilt lit f
     nicht, auch nicht für Kinder. -/
-theorem verwandte_nur_ganzer_betrieb (art : Art) (g : Gegenstand) (e : Erwerberin) (m : Miterwerb)
-    (hg : g ≠ .betriebGanz) : verwandtenAusnahme art g e m = .nein := by
+theorem verwandte_nur_ganzer_betrieb (art : Art) (z : Zusatz) (hg : z.gegenstand ≠ .betriebGanz) :
+    verwandtenAusnahme art z = .nein := by
   unfold verwandtenAusnahme
   simp [hg]
 
-/-- Ein Miterwerber, der nicht Partner der Person ist, nimmt der Familienausnahme den Weg. -/
-theorem fremder_miterwerb (art : Art) (z : Zusatz) (h : z.miterwerb = .andere) : familienAusnahme art z = .nein := by
-  unfold familienAusnahme
-  split <;> simp [h, Wertung.ofBool, verwandtenAusnahme]
+/-- Erwirbt jemand mit, der weder Partner der Person ist noch selbst zum Kreis gehört, greift lit d bis f nicht. -/
+theorem fremder_miterwerb (art : Art) (z : Zusatz) (h : z.miterwerb = .andere) :     familienAusnahme art z = .nein := by
+  have hk : ∀ e, kreis e .andere = .nein := fun e => by cases e <;> decide
+  have hu : ∀ w : Wertung, Wertung.und w .nein = .nein := fun w => by cases w <;> rfl
+  have hb : (Miterwerb.andere == Miterwerb.niemand || Miterwerb.andere == Miterwerb.partnerDerPerson) = false := by decide
+  unfold familienAusnahme verwandtenAusnahme
+  rw [h, hk, hb]
+  split <;> first
+    | exact hu _
+    | (split <;> first | rfl | exact hu _)
 
 /-- Ein Muster für die Beispiele: ein Vertrag über ein einzelnes Feld, ohne jede Ausnahme. -/
 def musterZusatz : Zusatz :=
   { nurDienstbarkeiten := false, erwerberin := .sonstige, gegenstand := .einzelnes, miterwerb := .niemand,
-    miteigentum := .keines, ausgedinge := false, enteignung := false }
+    uebergabe := .ja, verpachtung := false, miteigentum := .keines, ausgedinge := false, enteignung := false }
 
 /-- Ein Muster für die Beispiele: Verkauf eines Ackers ohne Ausnahme nach lit a, b, c, j und Abs 3. -/
 def musterAcker : Rechtsgeschaeft :=

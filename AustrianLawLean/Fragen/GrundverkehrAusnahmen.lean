@@ -20,18 +20,18 @@ open AustrianLawLean.KGVG.Ausnahmen
 
 /-- **Frage:** Braucht in Kärnten die Übergabe eines ganzen Bauernhofs an die Tochter eine Genehmigung der
     Grundverkehrskommission?
-    **Antwort:** Nein (§ 8 Abs 2 lit f K-GVG 2002). Annahmen: Die Übertragung betrifft den Betrieb als Ganzes, und
-    außer der Tochter erwirbt niemand (ihr Ehemann dürfte miterwerben). Wer ausländisch ist, braucht zusätzlich die
+    **Antwort:** Nein (§ 8 Abs 2 lit f K-GVG 2002). Annahmen: Die Übertragung ist eine Übergabe, sie betrifft den Betrieb
+    als Ganzes, und außer der Tochter erwirbt niemand (ihr Ehemann dürfte miterwerben). Wer ausländisch ist, braucht zusätzlich die
     Genehmigung nach dem 3. Abschnitt. -/
 theorem frage_ktn_hofuebergabe (w : AustrianLawLean.KGVG.Genehmigung.Wertungen) :
     ergebnis ⟨2026, 1, 1⟩ musterAcker { musterZusatz with erwerberin := .geradeLinie, gegenstand := .betriebGanz } w
       = some .frei :=
   ausnahme_macht_frei _ _ _ _ (by decide)
 
-/-- **Frage:** Braucht in Kärnten die Schenkung eines einzelnen Ackers an die Ehefrau keine Genehmigung?
-    **Antwort:** Nein, sie ist nicht nach § 8 Abs 2 lit d befreit: Ein einzelnes Feld zählt dort nicht, nur
-    Gemeinschaft oder Miteigentum und der Betrieb als Ganzes. Ob sie genehmigt wird, entscheidet § 10 (Annahme: keine
-    andere Ausnahme). -/
+/-- **Frage:** Ist in Kärnten die Schenkung eines ganzen einzelnen Ackers an die Ehefrau nach § 8 Abs 2 lit d befreit?
+    **Antwort:** Nein: Befreit sind nur Gemeinschaft oder Miteigentum zwischen Ehegatten (auch die Schenkung eines halben
+    Ackers, die Miteigentum begründet) und der Betrieb als Ganzes. Ob die Schenkung genehmigt wird, entscheidet § 10
+    (Annahme: keine andere Ausnahme). -/
 theorem frage_ktn_feld_ehefrau :
     familienAusnahme .eigentum { musterZusatz with erwerberin := .ehegatte } = .nein :=
   feld_zwischen_ehegatten _ _ rfl (Or.inl rfl)
@@ -76,9 +76,10 @@ section Niederoesterreich
 
 open AustrianLawLean.NoeGVG.Ausnahmen
 
-/-- **Frage:** Gilt ein Acker in Niederösterreich noch als land- und forstwirtschaftlich, wenn er seit Jahren brachliegt?
-    **Antwort:** Ja, solange er als Grünland/Land- und Forstwirtschaft gewidmet ist, nicht im Eisenbahnbuch steht und
-    nicht rechtmäßig einem anderen Zweck zugeführt wurde (§ 3 Z 1). -/
+/-- **Frage:** Gilt ein früher bewirtschafteter Acker in Niederösterreich noch als land- und forstwirtschaftlich, wenn die
+    Bewirtschaftung seit Jahren ausgesetzt ist?
+    **Antwort:** Ja, wenn er als Grünland für Land- und Forstwirtschaft, als Hofstelle oder als Freihaltefläche gewidmet
+    ist, nicht im Eisenbahnbuch steht und nicht rechtmäßig einem anderen Zweck zugeführt wurde (§ 3 Z 1). -/
 theorem frage_noe_brache : landForst ⟨2026, 1, 1⟩ .gruenlandLuF (.ausgesetzt false) false = some true := by decide
 
 /-- **Frage:** Braucht in Niederösterreich die Einräumung eines Wegerechts über einen Acker eine Genehmigung?
@@ -96,11 +97,13 @@ open AustrianLawLean.BglGVG.Ausnahmen
     Freizeitwohnsitz?
     **Antwort:** Nein: Wohnräume der Privatzimmervermietung gelten nicht als Freizeitwohnsitz (§ 2 Abs 6). -/
 theorem frage_bgld_privatzimmer : freizeitwohnsitz ⟨2026, 1, 1⟩ .privatzimmer .ja = some .nein :=
-  nur_wohnung _ _ _ (by decide) (by decide)
+  ausgenommene_arten _ _ _ (by decide) (by decide)
 
 /-- **Frage:** Unterliegt im Burgenland ein unbebautes Grundstück, das weder Bauland ist noch landwirtschaftlich genutzt
     wird, dem Grundverkehrsgesetz, wenn ein Ausländer es kauft?
-    **Antwort:** Offen: § 1 Abs 2 Z 3 nennt jedes Grundstück, Abs 3 Z 2 nimmt solche Grundstücke aus. -/
+    **Antwort:** Offen, ob das Gesetz gilt: § 1 Abs 2 Z 3 nennt jedes Grundstück, Abs 3 Z 2 nimmt solche Grundstücke aus.
+    Eine Genehmigung für Ausländer verlangt § 11 dafür nicht, sie betrifft nur land- und forstwirtschaftliche
+    Grundstücke und Baugrundstücke. -/
 theorem frage_bgld_auslaender_brache : unterliegt ⟨2026, 1, 1⟩ musterGrund true = some .offen := by decide
 
 end Burgenland

@@ -190,7 +190,8 @@ inductive Ergebnis where
   deriving DecidableEq, Repr
 
 /-- Ergebnis nach § 4 Abs 1 bis 6. Vorrang: feststehende Ausnahme (frei), dann Untersagung (Abs 6), dann
-    Genehmigung nach Abs 2. Alles andere bleibt offen. -/
+    Genehmigung nach Abs 2. Alles andere bleibt offen. Ob der Erwerb nach § 1 Abs 3 außerhalb des Gesetzes liegt,
+    prüft erst `OoeGVG.Ausnahmen.ergebnis`. -/
 def ergebnis (e : Erwerb) (w : Wertungen) : Ergebnis :=
   if !genehmigungspflichtFestgestellt e then .frei
   else match w.untersagungsgrund with
