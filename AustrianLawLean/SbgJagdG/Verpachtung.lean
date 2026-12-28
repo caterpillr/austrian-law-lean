@@ -77,7 +77,8 @@ def bisZivil (ende tag : Datum) : Wertung :=
 
 /-- § 28 Abs 2 Satz 2: Die Pachtbedingungen sind spätestens vier Monate vor Beginn der nächsten Periode vorzulegen; die
 Periode beginnt am 1. Jänner `beginnJahr` (**Lesart**: letzter Tag 31. August des Vorjahres). Zurückberechnete Frist: nie
-später; an einem freien Tag bis zum vorangehenden offen. -/
+später; fällt der 31. August auf einen freien Tag, ist die Vorlage bis zum vorangehenden Werktag rechtzeitig und danach bis
+zum rechnerischen Tag offen. -/
 def pachtbedingungenRechtzeitig (beginnJahr : Nat) (vorgelegt : Datum) : Wertung :=
   if Datum.lt vorgelegt ⟨2000, 1, 1⟩ then .offen else
     (Fristfunktion.rueckwaertsBehoerde.ende argKalender (⟨beginnJahr - 1, 8, 31⟩ : Datum).toTag).rechtzeitig vorgelegt.toTag
@@ -106,7 +107,9 @@ def letzterRufZulaessig (pauseSekunden : Nat) : Bool := decide (300 ≤ pauseSek
 abgerundet). -/
 def neuerAusrufpreis (bisherCent : Nat) : Nat := bisherCent / 2
 
-/-- § 29 Abs 4 und 6: Kommt die Versteigerung zustande: ein Anbot mindestens in Höhe des Ausrufpreises. -/
+/-- § 29 Abs 4 und 6: Kommt die Versteigerung zustande: ein Anbot mindestens in Höhe des Ausrufpreises. **Annahme**: `anbote`
+sind nur die Anbote zugelassener, nach §§ 25 und 26 zur Jagdpacht geeigneter Bieter; die übrigen bleiben nach § 28 Abs 1
+außer Betracht. -/
 def zuschlagMoeglich (ausrufCent : Nat) (anbote : List Nat) : Bool := anbote.any (ausrufCent ≤ ·)
 
 /-! ## Freies Übereinkommen (§ 30) -/
@@ -119,9 +122,10 @@ def beschlussRechtzeitig (beginnJahr : Nat) (angezeigt : Datum) : Wertung :=
     (Fristfunktion.rueckwaertsBehoerde.ende argKalender (⟨beginnJahr - 1, 6, 30⟩ : Datum).toTag).rechtzeitig angezeigt.toTag
 
 /-- Die Widersprüche gegen den Beschluss: Zahl der Eigentümer (Miteigentümer einer Fläche zählen als eine Stimme, § 30
-Abs 3 Satz 2) und ihre Fläche (bei Miteigentum nur der Anteil) in Hektar. -/
+Abs 3 Satz 2) und ihre Fläche (bei Miteigentum nur der Anteil) in Quadratmetern. Gezählt werden die nach § 19 Abs 1
+vertretenen Eigentümer und ihre Grundflächen, also ohne Flächen, auf denen die Jagd ruht. -/
 structure Widerspruch where
-  /-- Zahl aller Grundeigentümer (Stimmen). -/
+  /-- Zahl der nach § 19 Abs 1 vertretenen Grundeigentümer (Stimmen). -/
   eigentuemer : Nat
   /-- Widersprechende Eigentümer. -/
   gegen : Nat
@@ -217,8 +221,9 @@ theorem schweigen_ist_zustimmung (e f : Nat) (he : 0 < e) (hf : 0 < f) : zustimm
   simp [zustimmungErteilt]; omega
 example : zustimmungErteilt ⟨17, 0, 420, 0⟩ = true := schweigen_ist_zustimmung 17 420 (by decide) (by decide)
 
-/-- § 29 Abs 6: Der neue Ausrufpreis ist die Hälfte, also nie mehr als der bisherige. -/
-theorem ausrufpreis_halbiert (p : Nat) : 2 * neuerAusrufpreis p ≤ p := by unfold neuerAusrufpreis; omega
+/-- § 29 Abs 6: Der neue Ausrufpreis ist die Hälfte, auf den ganzen Cent abgerundet. -/
+theorem ausrufpreis_halbiert (p : Nat) : 2 * neuerAusrufpreis p ≤ p ∧ p ≤ 2 * neuerAusrufpreis p + 1 := by
+  unfold neuerAusrufpreis; omega
 example : neuerAusrufpreis 100000 = 50000 := by decide
 /-- § 28 Abs 2: 75 % von 1 000 Euro. -/
 example : ausrufpreisAusgang 100000 = 75000 := by decide
@@ -232,6 +237,11 @@ example : anschlagAusreichend ⟨2026, 6, 1⟩ ⟨2026, 6, 15⟩ = true ∧ ansc
 /-- § 28 Abs 2 und § 30 Abs 1 vor der Periode ab 1. Jänner 2034: 31. August und 30. Juni 2033 sind Mittwoch und Donnerstag. -/
 example : pachtbedingungenRechtzeitig 2034 ⟨2033, 8, 31⟩ = .ja ∧ pachtbedingungenRechtzeitig 2034 ⟨2033, 9, 1⟩ = .nein ∧
     beschlussRechtzeitig 2034 ⟨2033, 6, 30⟩ = .ja ∧ beschlussRechtzeitig 2034 ⟨2033, 7, 1⟩ = .nein := by decide +kernel
+/-- Zurückgerechnet auf einen freien Tag: Der 31. August 2042 ist ein Sonntag, der 30. Juni 2040 ein Samstag. Bis zum Freitag
+davor rechtzeitig, am freien Tag offen, danach zu spät. -/
+example : pachtbedingungenRechtzeitig 2043 ⟨2042, 8, 29⟩ = .ja ∧ pachtbedingungenRechtzeitig 2043 ⟨2042, 8, 31⟩ = .offen ∧
+    pachtbedingungenRechtzeitig 2043 ⟨2042, 9, 1⟩ = .nein ∧ beschlussRechtzeitig 2041 ⟨2040, 6, 29⟩ = .ja ∧
+    beschlussRechtzeitig 2041 ⟨2040, 6, 30⟩ = .offen ∧ beschlussRechtzeitig 2041 ⟨2040, 7, 2⟩ = .nein := by decide +kernel
 /-- Vier Wochen ab Kundmachung am 2. März 2026 enden am Montag, 30. März. -/
 example : widerspruchRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 30⟩ = .ja ∧ widerspruchRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 31⟩ = .nein ∧
     unwirksamerklaerungAntrag true ⟨2026, 3, 2⟩ ⟨2026, 3, 30⟩ = .ja ∧

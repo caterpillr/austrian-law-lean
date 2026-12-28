@@ -30,7 +30,7 @@ Abfrage der Rechtssätze des VwGH unter „JagdG Slbg 1993“ am 28. Dezember 20
 
 * **`aufloesbar` liest § 37 Abs 1 als Befugnis** (**Lesart**): Satz 1 sagt „kann“, Satz 2 „Die Auflösung hat über Antrag […] zu
   erfolgen“; das ließe sich auch als Pflicht lesen. Das Modell sagt nur, dass aufgelöst werden kann.
-* **Die Gründe lit b bis e verfolgt die Behörde nur auf Antrag** (`zahlung_nur_auf_antrag`).
+* **Die Gründe lit b bis e verfolgt die Behörde nur auf Antrag** (`lit_b_bis_e_nur_auf_antrag`).
 * **Mit Jagdleiter wird wegen der Betriebsgründe (lit g bis j) nur bei Mitverantwortung des Pächters aufgelöst**
   (`mit_jagdleiter_mitverantwortung`).
 
@@ -38,14 +38,14 @@ Abfrage der Rechtssätze des VwGH unter „JagdG Slbg 1993“ am 28. Dezember 20
 
 * § 37 Abs 2 (Kündigung im Insolvenzverfahren) und der Pachtzinsausfall nach Abs 3 außer der Haftung der Gesellschafter
   (`Paechter`); § 38 Abs 2 (Jagdeinschluss).
-* § 39 Abs 1 (Dauer), Abs 2 und 3 außer der Verpachtung der Teile (§§ 25 bis 27 sinngemäß über `Paechter`).
+* § 39 Abs 2 und 3 außer der Verpachtung der Teile (§§ 25 bis 27 sinngemäß über `Paechter`).
 * § 40 Abs 2 (Mitglieder einer juristischen Person als Eigentümerin).
 * Ob lit a (Vertrauenswürdigkeit nach § 44 Abs 1) zutrifft: Eingabe.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 36 bis 40 Salzburger Jagdgesetz 1993 (Tod des Pächters, Auflösung, frei werdende Jagd, Eigenjagd) | `zahlung_nur_auf_antrag`, `mit_jagdleiter_mitverantwortung`
+-- Modultabelle: §§ 36 bis 40 Salzburger Jagdgesetz 1993 (Tod des Pächters, Auflösung, frei werdende Jagd, Eigenjagd) | `lit_b_bis_e_nur_auf_antrag`, `mit_jagdleiter_mitverantwortung`
 
 namespace AustrianLawLean.SbgJagdG.Pachtende
 
@@ -138,12 +138,15 @@ inductive Verfahren where
 
 /-- § 38 Abs 1: Verfahren für die Fläche, soweit sie nicht nach § 24 Abs 2 teilweise verpachtet wird (das betrifft nur
 Abrundungs- und Austauschflächen). Versteigert wird, wenn der bestätigte Beschluss zum freien Übereinkommen nicht binnen
-vier Monaten (ab Erlöschen bzw. Rechtskraft, `beginn`) angezeigt wird; `beschluss` ist der Tag der Anzeige, `none`, wenn
-keine erfolgte. Ergebnis `none`: Die Rechtzeitigkeit ist offen. -/
-def nachEnde (beginn : Datum) (beschluss : Option Datum) : Option Verfahren :=
+vier Monaten (ab Erlöschen bzw. Rechtskraft, `beginn`) angezeigt wird; `beschluss` ist der Tag der Anzeige. Gefragt wird
+nach Ablauf der vier Monate: `none` heißt, dass innerhalb der Frist keine Anzeige erfolgte. `bestaetigt`: Der angezeigte
+Beschluss der Jagdkommission ist von den Grundeigentümern bestätigt (§ 30); ohne Bestätigung wird versteigert. Ergebnis
+`none`: Die Rechtzeitigkeit ist offen. -/
+def nachEnde (beginn : Datum) (beschluss : Option Datum) (bestaetigt : Bool) : Option Verfahren :=
   match beschluss with
   | none => some .versteigerung
   | some b =>
+    if !bestaetigt then some .versteigerung else
     match rechtzeitigAvgOderArt5 (Datum.plusMonate beginn 4) b with
     | .ja => some .uebereinkommen
     | .nein => some .versteigerung
@@ -155,11 +158,13 @@ def jagdleiterBis (beschluss : Datum) : Datum := Datum.plusTage beschluss 14
 
 /-! ## Eigenjagd (§§ 39 und 40) -/
 
-/-- § 39 Abs 2: Teile einer Eigenjagd nur ohne Bedenken und mit Bewilligung. -/
-def teilverpachtungZulaessig (keineBedenken : Wertung) (bewilligt : Bool) : Wertung :=
-  keineBedenken.und (Wertung.ofBool bewilligt)
+/-- § 39 Abs 1 und 2: Teile einer Eigenjagd nur auf die volle oder restliche Dauer der Jagdperiode (`volleRestdauer`),
+ohne Bedenken und mit Bewilligung. -/
+def teilverpachtungZulaessig (volleRestdauer : Bool) (keineBedenken : Wertung) (bewilligt : Bool) : Wertung :=
+  (Wertung.ofBool volleRestdauer).und (keineBedenken.und (Wertung.ofBool bewilligt))
 
-/-- § 39 Abs 3: Der Verpächter kann auch wegen Nichterfüllung einer Verpflichtung auflösen, für die eine Kaution haftet. -/
+/-- § 39 Abs 3: Der Verpächter kann auch wegen Nichterfüllung einer Verpflichtung auflösen, für die eine Kaution haftet.
+`false` heißt nur: nicht nach diesen beiden Gründen; andere Gründe des Vertrags prüft das Modell nicht. -/
 def eigenpachtKuendbar (grundNach37 verpflichtungMitKaution : Bool) : Bool := grundNach37 || verpflichtungMitKaution
 
 /-- § 39 Abs 4 und § 40 Abs 1: Braucht die unverpachtete Eigenjagd einen Jagdleiter? Agrargemeinschaften müssen verpachten und
@@ -178,11 +183,17 @@ def eigenjagdZuVersteigern (stichtag : Datum) (gr : Grund) (auftragVorher : Bool
 
 /-! ## Sätze und Beispiele -/
 
-/-- § 37 Abs 1: lit b bis e nur auf Antrag, die übrigen auch von Amts wegen. -/
-theorem zahlung_nur_auf_antrag (gr : Grund) (h : gr = .b ∨ gr = .c ∨ gr = .d ∨ gr = .e) :
+/-- § 37 Abs 1: lit b bis e nur auf Antrag. -/
+theorem lit_b_bis_e_nur_auf_antrag (gr : Grund) (h : gr = .b ∨ gr = .c ∨ gr = .d ∨ gr = .e) :
     aufloesbar ⟨2026, 1, 1⟩ gr .amts false .ja = some .nein ∧ aufloesbar ⟨2026, 1, 1⟩ gr .antrag false .ja = some .ja := by
   rcases h with h | h | h | h <;> subst h <;> decide
-example : aufloesbar ⟨2026, 1, 1⟩ .d .amts false .ja = some .nein := (zahlung_nur_auf_antrag .d (Or.inr (Or.inr (Or.inl rfl)))).1
+example : aufloesbar ⟨2026, 1, 1⟩ .d .amts false .ja = some .nein := (lit_b_bis_e_nur_auf_antrag .d (Or.inr (Or.inr (Or.inl rfl)))).1
+
+/-- § 37 Abs 1 Satz 2: Bei den übrigen Gründen (lit a und f bis j) kann die Behörde auch von Amts wegen auflösen. -/
+theorem uebrige_auch_von_amts (gr : Grund) (h : gr.vonAmts = true) :
+    aufloesbar ⟨2026, 1, 1⟩ gr .amts false .ja = some .ja := by
+  cases gr <;> first | decide | simp [Grund.vonAmts] at h
+example : aufloesbar ⟨2026, 1, 1⟩ .f .amts false .ja = some .ja := uebrige_auch_von_amts .f rfl
 
 /-- § 37 Abs 1 letzter Satz: Mit Jagdleiter entscheidet bei lit g bis j die Mitverantwortung. -/
 theorem mit_jagdleiter_mitverantwortung (gr : Grund) (hg : gr.betrieb = true) (w : Wertung) :
@@ -206,12 +217,14 @@ example : fortsetzungserklaerungRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 6, 2⟩ = 
     erbenTretenEin .nein .ja true ⟨2026, 3, 2⟩ ⟨2026, 4, 2⟩ = .nein ∧
     erbenTretenEin .ja .ja false ⟨2026, 3, 2⟩ ⟨2026, 4, 2⟩ = .nein := by decide +kernel
 /-- § 38: vier Monate ab 2. März 2026 enden am Donnerstag, 2. Juli. -/
-example : nachEnde ⟨2026, 3, 2⟩ (some ⟨2026, 7, 2⟩) = some .uebereinkommen ∧
-    nachEnde ⟨2026, 3, 2⟩ (some ⟨2026, 7, 3⟩) = some .versteigerung ∧
-    nachEnde ⟨2026, 3, 2⟩ none = some .versteigerung ∧
+example : nachEnde ⟨2026, 3, 2⟩ (some ⟨2026, 7, 2⟩) true = some .uebereinkommen ∧
+    nachEnde ⟨2026, 3, 2⟩ (some ⟨2026, 7, 2⟩) false = some .versteigerung ∧
+    nachEnde ⟨2026, 3, 2⟩ (some ⟨2026, 7, 3⟩) true = some .versteigerung ∧
+    nachEnde ⟨2026, 3, 2⟩ none false = some .versteigerung ∧
     jagdleiterBis ⟨2026, 7, 2⟩ = ⟨2026, 7, 16⟩ := by decide +kernel
 /-- §§ 39 und 40. -/
-example : teilverpachtungZulaessig .ja true = .ja ∧ teilverpachtungZulaessig .ja false = .nein ∧
+example : teilverpachtungZulaessig true .ja true = .ja ∧ teilverpachtungZulaessig true .ja false = .nein ∧
+    teilverpachtungZulaessig false .ja true = .nein ∧
     eigenpachtKuendbar false true = true ∧ eigenpachtKuendbar false false = false ∧
     jagdleiterNoetig false false false false = true ∧ jagdleiterNoetig false false true false = false ∧
     jagdleiterNoetig false false true true = true ∧ jagdleiterNoetig false true true false = true ∧

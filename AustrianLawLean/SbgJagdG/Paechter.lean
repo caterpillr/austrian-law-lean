@@ -37,8 +37,9 @@ betreffenden Schriftstücke zustellen (Zustellungen modelliert das Modul nicht).
 ## Befunde
 
 * **Eine juristische Person braucht keinen Jagdschein, aber einen Jagdleiter** (`juristische_person_ohne_karte`).
-* **Zwei Mitglieder sind die Untergrenze der Jagdgesellschaft:** bleibt nur eines, ist die Pacht erloschen, kann aber
-  fortgesetzt werden (`gesellschaft_rest_eins`).
+* **Zwei Mitglieder sind die Untergrenze der Jagdgesellschaft:** bleibt nur eines, ist die Pacht erloschen; das letzte
+  Mitglied kann fortsetzen, wenn es die Voraussetzung des § 25 Abs 2 erfüllt und (seit 4. Mai 2024) der Verpächter zustimmt
+  (`gesellschaft_rest_eins`).
 * **Die Jagdkommission ohne Ortsausschuss hat acht Mitglieder** (`kommission_ohne_ortsausschuss`).
 
 ## Nicht modelliert
@@ -98,7 +99,8 @@ structure Sitzung where
   anwesend : Nat
 
 /-- § 21 Abs 3 Satz 1: Gültigkeit eines Beschlusses: schriftliche Einladung mit den Gegenständen eine Woche vorher (**Lesart**:
-sieben Tage zwischen Einladung und Sitzung) und mindestens die Hälfte anwesend. -/
+sieben Tage zwischen Einladung und Sitzung) und mindestens die Hälfte anwesend. Geprüft sind nur diese Voraussetzungen;
+`true` ist notwendig, nicht hinreichend. -/
 def beschlussfaehig (s : Sitzung) : Bool :=
   s.vomVorsitzenden && s.schriftlich && s.mitGegenstaenden && Datum.le (Datum.plusTage s.einladung 7) s.sitzung && decide (s.mitglieder ≤ 2 * s.anwesend)
 
@@ -191,18 +193,19 @@ def ausgeschiedenHaftungsfrei (ausgeschieden aufloesung : Datum) (durchTod : Boo
 /-! ## Jagdleiter (§ 27) und Unterverpachtung (§ 35) -/
 
 /-- § 27 Abs 2 Satz 1: Zum Jagdleiter kann nur bestellt werden, wer die Voraussetzungen des § 25 Abs 1 lit a (physische Person)
-und Abs 3 erfüllt und vertrauenswürdig ist. -/
-def jagdleiterBestellbar (stichtag : Datum) (person : Art) (vorperiode : Bool) (vertrauenswuerdig : Wertung) :
+und Abs 3 erfüllt und vertrauenswürdig ist. § 27 Abs 3 Satz 1: Er muss außerdem zur Führung eines ordnungsgemäßen
+Jagdbetriebes in der Lage sein (`inDerLage`). -/
+def jagdleiterBestellbar (stichtag : Datum) (person : Art) (vorperiode : Bool) (vertrauenswuerdig inDerLage : Wertung) :
     Option Wertung :=
   if Datum.lt stichtag seit2019 then none else some <|
     match person with
     | .juristisch _ => .nein
-    | .physisch .. => (Wertung.ofBool (artErfuellt person && !vorperiode)).und vertrauenswuerdig
+    | .physisch .. => (Wertung.ofBool (artErfuellt person && !vorperiode)).und (vertrauenswuerdig.und inDerLage)
 
 /-- § 27 Abs 2 Satz 3: Der Stellvertreter muss im Land Salzburg wohnen. -/
 def stellvertreterBestellbar (stichtag : Datum) (person : Art) (vorperiode : Bool) (vertrauenswuerdig : Wertung)
-    (wohntInSalzburg : Bool) : Option Wertung :=
-  (jagdleiterBestellbar stichtag person vorperiode vertrauenswuerdig).map (·.und (Wertung.ofBool wohntInSalzburg))
+    (inDerLage : Wertung) (wohntInSalzburg : Bool) : Option Wertung :=
+  (jagdleiterBestellbar stichtag person vorperiode vertrauenswuerdig inDerLage).map (·.und (Wertung.ofBool wohntInSalzburg))
 
 /-- § 35 Abs 1 und 2: Überlassung einer gepachteten Gemeinschaftsjagd an Dritte. -/
 inductive Ueberlassung where
@@ -223,7 +226,7 @@ def genehmigungZuErteilen (geeignet bedenken : Wertung) : Wertung := geeignet.un
 
 /-! ## Sätze und Beispiele -/
 
-/-- § 20 Abs 1: ohne Ortsausschuss acht Mitglieder, vier davon von der Gemeinde. -/
+/-- § 20 Abs 1: ohne Ortsausschuss acht Mitglieder, vier davon von der Gemeinde (ausgewiesen: entfaltet die Definition). -/
 theorem kommission_ohne_ortsausschuss : kommissionGroesse none = some 8 ∧ vonDerGemeinde none = 4 := by decide
 /-- § 20 Abs 1: mit Ortsausschuss ist die Kommission doppelt so groß; 6 und 12 sind die Grenzen. -/
 example : kommissionGroesse (some 3) = some 6 ∧ kommissionGroesse (some 6) = some 12 ∧ kommissionGroesse (some 2) = none ∧
@@ -240,7 +243,8 @@ example : angenommen 3 2 false = true := by decide
 example : angenommen 4 3 false = true ∧ angenommen 4 4 true = true ∧ angenommen 4 4 false = false ∧
     angenommen 3 4 true = false := by decide
 
-/-- § 25 Abs 1 lit b: Eine juristische Person mit Jagdleiter kann pachten, ohne Jagdkarte. -/
+/-- § 25 Abs 1 lit b: Eine juristische Person mit Jagdleiter kann pachten, ohne Jagdkarte (ausgewiesen: entfaltet die
+Definition). -/
 theorem juristische_person_ohne_karte :
     pachtfaehig ⟨2026, 1, 1⟩ (.juristisch true) ⟨.nein, false⟩ = some .ja ∧
     pachtfaehig ⟨2026, 1, 1⟩ (.juristisch false) ⟨.nein, false⟩ = some .nein := by decide
@@ -273,10 +277,12 @@ example : ausgeschiedenHaftungsfrei ⟨2023, 5, 10⟩ ⟨2026, 5, 10⟩ false = 
     ausgeschiedenHaftungsfrei ⟨2023, 5, 11⟩ ⟨2026, 5, 10⟩ false = false ∧
     ausgeschiedenHaftungsfrei ⟨2026, 5, 9⟩ ⟨2026, 5, 10⟩ true = true := by decide +kernel
 /-- § 27 und § 35. -/
-example : jagdleiterBestellbar ⟨2026, 1, 1⟩ (.physisch true 30 true false) false .ja = some .ja ∧
-    jagdleiterBestellbar ⟨2026, 1, 1⟩ (.juristisch true) false .ja = some .nein ∧
-    jagdleiterBestellbar ⟨2019, 10, 15⟩ (.juristisch true) false .ja = none ∧
-    stellvertreterBestellbar ⟨2026, 1, 1⟩ (.physisch true 30 true false) false .ja false = some .nein ∧
+example : jagdleiterBestellbar ⟨2026, 1, 1⟩ (.physisch true 30 true false) false .ja .ja = some .ja ∧
+    jagdleiterBestellbar ⟨2026, 1, 1⟩ (.physisch true 30 true false) false .ja .nein = some .nein ∧
+    jagdleiterBestellbar ⟨2026, 1, 1⟩ (.physisch true 30 true false) false .ja .offen = some .offen ∧
+    jagdleiterBestellbar ⟨2026, 1, 1⟩ (.juristisch true) false .ja .ja = some .nein ∧
+    jagdleiterBestellbar ⟨2019, 10, 15⟩ (.juristisch true) false .ja .ja = none ∧
+    stellvertreterBestellbar ⟨2026, 1, 1⟩ (.physisch true 30 true false) false .ja .ja false = some .nein ∧
     ueberlassungNichtVerboten (.ganz false) = false ∧ ueberlassungNichtVerboten (.ganz true) = true ∧
     ueberlassungNichtVerboten (.teil true false) = false ∧ ueberlassungNichtVerboten (.teil true true) = true ∧
     genehmigungZuErteilen .ja .nein = .ja ∧ genehmigungZuErteilen .ja .ja = .nein := by decide
