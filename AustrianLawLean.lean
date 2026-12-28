@@ -2027,6 +2027,7 @@ import AustrianLawLean.Fragen.Alltagsfristen
 import AustrianLawLean.Fragen.AlterAbWann
 import AustrianLawLean.Fragen.Altersteilzeitgeld
 import AustrianLawLean.Fragen.AltersteilzeitUebergang
+import AustrianLawLean.Fragen.AlteSpitaeler
 import AustrianLawLean.Fragen.AmSteuerArbeiten
 import AustrianLawLean.Fragen.Amtshaftung
 import AustrianLawLean.Fragen.Angehoerigenbuergschaft
@@ -3598,6 +3599,7 @@ import AustrianLawLean.KAKuG.Psychiatrie
 import AustrianLawLean.KAKuG.SanitaereAufsicht
 import AustrianLawLean.KAKuG.SchadenersatzUndGericht
 import AustrianLawLean.KAKuG.Spitalsaufenthalt
+import AustrianLawLean.KAKuG.Uebergang
 import AustrianLawLean.KAKuG.UnterrichtUndHonorar
 import AustrianLawLean.KAKuG.Versorgungsstufen
 import AustrianLawLean.KAKuG.VerwaltungUndKontrolle
