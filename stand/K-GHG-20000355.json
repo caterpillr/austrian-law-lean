@@ -1,0 +1,315 @@
+{
+  "land": "Kärnten",
+  "gesetzesnummer": "20000355",
+  "indizes": [
+    "11 Organisation der Gemeindeverwaltung"
+  ],
+  "normen": [
+    {
+      "kurz": "K-GHG",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000355",
+      "art": "§",
+      "nummer": "54",
+      "dokumentnummer": "LKT40013292",
+      "hash": "sha256:38c5b09add0837b2e826cc6f61d3641b9c0bc617fe8385d19826955870caf72d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KtnGHG/Abschluss.lean"
+      ]
+    },
+    {
+      "kurz": "K-GHG",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000355",
+      "art": "§",
+      "nummer": "51",
+      "dokumentnummer": "LKT40013289",
+      "hash": "sha256:e0ded1ee9af1b3f04ddb3d767ebd8c74196b263e5e1b566a348ff5012953c59b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KtnGHG/Abschluss.lean"
+      ]
+    },
+    {
+      "kurz": "K-GHG",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000355",
+      "art": "§",
+      "nummer": "53",
+      "dokumentnummer": "LKT40013291",
+      "hash": "sha256:723baa11e52ef2bfd87a534904dbc8f1012f69f44f32c13174e580a0e1b7f48d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KtnGHG/Abschluss.lean"
+      ]
+    },
+    {
+      "kurz": "K-GHG",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000355",
+      "art": "Anl.",
+      "nummer": "1",
+      "dokumentnummer": "LKT40018411",
+      "dateien": [
+        "AustrianLawLean/KtnGHG/Abschluss.lean",
+        "AustrianLawLean/KtnGHG/Investition.lean",
+        "AustrianLawLean/KtnGHG/Kasse.lean",
+        "AustrianLawLean/KtnGHG/Voranschlag.lean"
+      ],
+      "notiz": "Art. VII Abs 5 durch LGBl. Nr. 72/2026 (LGBLA_KA_20261119_72, Art. XIV Abs 1) aufgehoben; sha256 des Textes (Tags entfernt) am 2026-12-28: 68883f1dfba0632912f4b49ad67d380daa2909fea7c31e62dcde02204cc1c513"
+    },
+    {
+      "kurz": "K-GHG",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000355",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LKT40018393",
+      "hash": "sha256:22256710051e7f770188b8b1a1f31519f2c85b0c041a47854a83d7e08430dd79",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KtnGHG/Investition.lean"
+      ],
+      "historisch": [
+        "LKT40013253"
+      ]
+    },
+    {
+      "kurz": "K-GHG",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000355",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LKT40018394",
+      "hash": "sha256:9dd6e014442468661aff6cc694e65920bb097bb19fb35e1c704ff2021c743b28",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KtnGHG/Investition.lean"
+      ]
+    },
+    {
+      "kurz": "K-GHG",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000355",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LKT40013255",
+      "hash": "sha256:95b815e2d1ddf0bf293e8a0474cb759a92047335064bd205b07c4fe82df7df42",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KtnGHG/Investition.lean"
+      ]
+    },
+    {
+      "kurz": "K-GHG",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000355",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "LKT40018401",
+      "hash": "sha256:ded7724a84f681570d9fa76a215f49fd8a0b9d9f55382f85c24d2c56809e7eb9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KtnGHG/Kasse.lean"
+      ]
+    },
+    {
+      "kurz": "K-GHG",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000355",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "LKT40018402",
+      "hash": "sha256:b45906cf46b2d20052e3f9ec48512616d5a3b9c66f175a76396c3aaa844a546e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KtnGHG/Kasse.lean"
+      ],
+      "historisch": [
+        "LKT40013275"
+      ]
+    },
+    {
+      "kurz": "K-GHG",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000355",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "LKT40018403",
+      "hash": "sha256:b322dbcf60ba4c41051c6349312a6ec128365d56eacf4887a0e772184b7c9924",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KtnGHG/Kasse.lean"
+      ]
+    },
+    {
+      "kurz": "K-GHG",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000355",
+      "art": "§",
+      "nummer": "39",
+      "dokumentnummer": "LKT40018404",
+      "hash": "sha256:57264b4ea2a387b8428d1a5435373322ca7ff87c1d16a5e9bda3904494eaf587",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KtnGHG/Kasse.lean"
+      ],
+      "historisch": [
+        "LKT40013277",
+        "LKT40016677",
+        "LKT40014856"
+      ]
+    },
+    {
+      "kurz": "K-GHG",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000355",
+      "art": "§",
+      "nummer": "41",
+      "dokumentnummer": "LKT40013279",
+      "hash": "sha256:811d418fee7b8c58bc82f124a816a775aafcaab5ea9aff06b7f98279af981b1d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KtnGHG/Kasse.lean"
+      ]
+    },
+    {
+      "kurz": "K-GHG",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000355",
+      "art": "§",
+      "nummer": "52",
+      "dokumentnummer": "LKT40013290",
+      "hash": "sha256:5d5acc7c6aa2397352f45dc63c9affdbf21fdddcd4ad793b90ea64ec99075bb6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KtnGHG/Kasse.lean"
+      ]
+    },
+    {
+      "kurz": "K-GHG",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000355",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LKT40013239",
+      "hash": "sha256:68c78c9c14c579703bbc31e71261a5acdcd50a90e3635941ddf59b0112915498",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KtnGHG/Voranschlag.lean"
+      ]
+    },
+    {
+      "kurz": "K-GHG",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000355",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LKT40013244",
+      "hash": "sha256:d4d411130b8ad454f1b6ed32c43c1152011abc9cef888d0f656f1c2aac30d040",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KtnGHG/Voranschlag.lean"
+      ]
+    },
+    {
+      "kurz": "K-GHG",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000355",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LKT40013246",
+      "hash": "sha256:8a0efa72a54f129bd1552f2fc90303fe32f5cab7d66d937e5f3badf2e40a6e25",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KtnGHG/Voranschlag.lean"
+      ]
+    },
+    {
+      "kurz": "K-GHG",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000355",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LKT40013248",
+      "hash": "sha256:7f6eafc7781cd9a7d8876b57c032311a2b38e6b84b6dd8770cad3da69df1e75c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KtnGHG/Voranschlag.lean"
+      ]
+    },
+    {
+      "kurz": "K-GHG",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000355",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LKT40013249",
+      "hash": "sha256:514064be9ea6ceb69eb364d0e3031c4adfeced6b2721248d8773845a0004802c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KtnGHG/Voranschlag.lean"
+      ]
+    },
+    {
+      "kurz": "K-GHG",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000355",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LKT40013251",
+      "hash": "sha256:14fa31b6f858642a7cf0e31be6090d494963a4104f185a0ab655f02dab2db131",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KtnGHG/Voranschlag.lean"
+      ]
+    },
+    {
+      "kurz": "K-GHG",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000355",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LKT40013252",
+      "hash": "sha256:ab4562dddbf1dc8a33798d526380a38686c58e4f65f5df4d7ffb7ae04088400e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KtnGHG/Voranschlag.lean"
+      ]
+    },
+    {
+      "kurz": "K-GHG",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000355",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "LKT40018395",
+      "hash": "sha256:df744cf4b23c960ec58dfb7ebcbf1739fbf213cda43a643a2c1562c1354d2dd5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KtnGHG/Voranschlag.lean"
+      ]
+    }
+  ]
+}

@@ -117,14 +117,9 @@ open AustrianLawLean.Grundlagen
     @nicht-modelliert 20001460/p26/abs4: Mitteilung der Höhe an den Dritten
     @nicht-modelliert 20001460/p48/abs1: Übergangsrecht für Bescheide, Beirat, Verfahren über Leistungen, Neubemessung und Vereinbarungen; nicht Gegenstand dieses Moduls (Abs 7 ist modelliert)
     @nicht-modelliert 20001460/p48/abs2: Übergangsrecht für Bescheide, Beirat, Verfahren über Leistungen, Neubemessung und Vereinbarungen; nicht Gegenstand dieses Moduls (Abs 7 ist modelliert)
-    @nicht-modelliert 20001460/p48/abs3: Übergangsrecht für Bescheide, Beirat, Verfahren über Leistungen, Neubemessung und Vereinbarungen; nicht Gegenstand dieses Moduls (Abs 7 ist modelliert)
-    @nicht-modelliert 20001460/p48/abs4: Übergangsrecht für Bescheide, Beirat, Verfahren über Leistungen, Neubemessung und Vereinbarungen; nicht Gegenstand dieses Moduls (Abs 7 ist modelliert)
-    @nicht-modelliert 20001460/p48/abs5: Übergangsrecht für Bescheide, Beirat, Verfahren über Leistungen, Neubemessung und Vereinbarungen; nicht Gegenstand dieses Moduls (Abs 7 ist modelliert)
-    @nicht-modelliert 20001460/p48/abs6: Übergangsrecht für Bescheide, Beirat, Verfahren über Leistungen, Neubemessung und Vereinbarungen; nicht Gegenstand dieses Moduls (Abs 7 ist modelliert)
     @nicht-modelliert 20001460/p48/abs8: Übergangsrecht für Bescheide, Beirat, Verfahren über Leistungen, Neubemessung und Vereinbarungen; nicht Gegenstand dieses Moduls (Abs 7 ist modelliert)
     @nicht-modelliert 20001460/p51/abs2: Verordnungserlassung bzw. Außerkrafttreten und spätere Änderungen anderer Bestimmungen
     @nicht-modelliert 20001460/p51/abs3: Verordnungserlassung bzw. Außerkrafttreten und spätere Änderungen anderer Bestimmungen
-    @nicht-modelliert 20001460/p51/abs4: Verordnungserlassung bzw. Außerkrafttreten und spätere Änderungen anderer Bestimmungen
     @nicht-modelliert 20001460/p51/abs5: Verordnungserlassung bzw. Außerkrafttreten und spätere Änderungen anderer Bestimmungen
     @key 20001460/p51/abs1 -/
 def geltungsbeginn : Datum := ⟨2024, 10, 1⟩

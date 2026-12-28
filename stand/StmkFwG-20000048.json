@@ -32,6 +32,7 @@
       "hash_stand": "2026-12-25",
       "land": "Steiermark",
       "dateien": [
+        "AustrianLawLean/StmkFwG/Funktionen.lean",
         "AustrianLawLean/StmkFwG/Mitglieder.lean"
       ]
     },
@@ -60,6 +61,7 @@
       "hash_stand": "2026-12-25",
       "land": "Steiermark",
       "dateien": [
+        "AustrianLawLean/StmkFwG/Funktionen.lean",
         "AustrianLawLean/StmkFwG/Mitglieder.lean"
       ]
     },
@@ -102,7 +104,11 @@
       "hash_stand": "2026-12-25",
       "land": "Steiermark",
       "dateien": [
+        "AustrianLawLean/StmkFwG/Funktionen.lean",
         "AustrianLawLean/StmkFwG/Mitglieder.lean"
+      ],
+      "historisch": [
+        "LST40000600"
       ]
     },
     {
@@ -116,6 +122,7 @@
       "hash_stand": "2026-12-25",
       "land": "Steiermark",
       "dateien": [
+        "AustrianLawLean/StmkFwG/Funktionen.lean",
         "AustrianLawLean/StmkFwG/Mitglieder.lean"
       ]
     },
@@ -172,6 +179,7 @@
       "hash_stand": "2026-12-25",
       "land": "Steiermark",
       "dateien": [
+        "AustrianLawLean/StmkFwG/Funktionen.lean",
         "AustrianLawLean/StmkFwG/Mitglieder.lean"
       ]
     },
@@ -229,6 +237,90 @@
       "land": "Steiermark",
       "dateien": [
         "AustrianLawLean/StmkFwG/Pflichten.lean"
+      ]
+    },
+    {
+      "kurz": "StmkFwG",
+      "gesetzesnummer": "20000048",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LST40036514",
+      "hash": "sha256:7a9664f178d284baccafd6f04255a28236e1fba7985654a2946ea447eb489a8b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/StmkFwG/Funktionen.lean"
+      ]
+    },
+    {
+      "kurz": "StmkFwG",
+      "gesetzesnummer": "20000048",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LST40036521",
+      "hash": "sha256:55723bb890252f72b407d6795b9be982c48a9842a29a7117a2e02665c3a5b65a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/StmkFwG/Funktionen.lean"
+      ]
+    },
+    {
+      "kurz": "StmkFwG",
+      "gesetzesnummer": "20000048",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LST40036523",
+      "hash": "sha256:d7b7bff900b4ff2cc8db236a76a6570452176dae2ec9196b6575c9937bdf8425",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/StmkFwG/Funktionen.lean"
+      ]
+    },
+    {
+      "kurz": "StmkFwG",
+      "gesetzesnummer": "20000048",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "LST40000599",
+      "hash": "sha256:f10065a02a76a270ce3cd05a07de5490ed5c421ea37bfa86c45b7f439adf9e1e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/StmkFwG/Funktionen.lean"
+      ]
+    },
+    {
+      "kurz": "StmkFwG",
+      "gesetzesnummer": "20000048",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "40",
+      "dokumentnummer": "LST40036542",
+      "hash": "sha256:446e9fea1fb1c1fd676dad65854a8e2f55caa727665eae0f85c6e9d65387f148",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/StmkFwG/Funktionen.lean"
+      ]
+    },
+    {
+      "kurz": "StmkFwG",
+      "gesetzesnummer": "20000048",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "41",
+      "dokumentnummer": "LST40036543",
+      "hash": "sha256:ef3b07bf8ee3d2eff434e794f146bf57fc975314a3b108e4b8b825bdc1c49f1d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/StmkFwG/Funktionen.lean"
       ]
     }
   ]

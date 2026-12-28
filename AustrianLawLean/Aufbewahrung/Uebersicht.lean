@@ -20,6 +20,7 @@ import AustrianLawLean.FMedG.Aufzeichnungen
 import AustrianLawLean.KFG.Fahrtschreiber
 import AustrianLawLean.KFG.HistorischeFahrzeuge
 import AustrianLawLean.KFG.TachoUndKilometerstand
+import AustrianLawLean.ASchG.Arbeitnehmerpflichten
 
 /-!
 # Aufbewahren und Löschen: die Zeilen der Übersichtsseite
@@ -98,6 +99,7 @@ inductive Zeile
   | fahrtschreiber
   | oldtimer
   | fahrtschreiberPruefung
+  | arbeitsunfall
   | arzt
   | spital
   | pflege
@@ -141,6 +143,7 @@ def jahre : Zeile → Nat
   | .fahrtschreiber => 2
   | .oldtimer => 3
   | .fahrtschreiberPruefung => 5
+  | .arbeitsunfall => 5
   | .arzt => 10
   | .spital => 30
   | .pflege => 10
@@ -180,7 +183,7 @@ theorem tag_danach_beispiel : tagDanach ⟨2026, 12, 31⟩ = ⟨2027, 1, 1⟩ :=
 theorem art_und_monate :
     [Zeile.ware, .hauskauf, .arbeitenAmHaus, .privatkauf, .urteil, .zahlung, .arbeitsentgelt, .miete, .schaden, .veranlagung, .arbeitszeit, .urlaub,
       .bewerbung].all (fun z => art z == .klug) = true ∧
-    [Zeile.buecher, .unternehmensunterlagen, .kassenbeleg, .grundstueck, .lohnkonto, .vereinGross, .betriebskosten, .fahrtschreiber, .oldtimer, .fahrtschreiberPruefung, .arzt, .spital, .pflege,
+    [Zeile.buecher, .unternehmensunterlagen, .kassenbeleg, .grundstueck, .lohnkonto, .vereinGross, .betriebskosten, .fahrtschreiber, .oldtimer, .fahrtschreiberPruefung, .arbeitsunfall, .arzt, .spital, .pflege,
       .hebamme, .medizinischTechnisch, .psychologie, .psychotherapie, .rechtsanwalt, .mediator, .fortpflanzung].all
       (fun z => art z == .pflicht && monateDazu z == 0) = true ∧
     [Zeile.urteil, .zahlung, .arbeitsentgelt, .miete, .schaden, .veranlagung].all (fun z => monateDazu z == 0) = true ∧
@@ -260,6 +263,12 @@ theorem zahl_fahrtschreiber :
 theorem zahl_oldtimer_pruefnachweis :
     KFG.HistorischeFahrzeuge.aufbewahrenBis ⟨2026, 3, 10⟩ = Datum.plusJahre ⟨2026, 3, 10⟩ (jahre .oldtimer) ∧
     KFG.TachoUndKilometerstand.pruefnachweisBis ⟨2026, 12, 10⟩ = some (Datum.plusJahre ⟨2026, 12, 10⟩ (jahre .fahrtschreiberPruefung)) := by
+  decide +kernel
+
+/-- § 16 Abs 2 ASchG: Aufzeichnungen über Arbeitsunfälle mindestens fünf Jahre. -/
+theorem zahl_arbeitsunfall :
+    ASchG.Arbeitnehmerpflichten.nochAufheben ⟨2026, 3, 10⟩ (Datum.ofTag ((Datum.plusJahre ⟨2026, 3, 10⟩ (jahre .arbeitsunfall)).toTag - 1)) = some .ja ∧
+    ASchG.Arbeitnehmerpflichten.nochAufheben ⟨2026, 3, 10⟩ (tagDanach (Datum.plusJahre ⟨2026, 3, 10⟩ (jahre .arbeitsunfall))) = some .nein := by
   decide +kernel
 
 /-- **Befund (Fortpflanzung, Bewerbung):** dieselbe Probe an den Grenzen; die sieben Monate der Seite sind die Klagefrist und ein Monat Puffer. -/

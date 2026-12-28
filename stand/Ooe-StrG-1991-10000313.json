@@ -46,7 +46,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
-        "AustrianLawLean/OoeStrG/Bauabstand.lean"
+        "AustrianLawLean/Fragen/StrassengesetzeAnrainer.lean",
+        "AustrianLawLean/OoeStrG/Bauabstand.lean",
+        "AustrianLawLean/OoeStrG/Bauwerksverfahren.lean"
       ],
       "notiz": "Abs 1 bis 3"
     },

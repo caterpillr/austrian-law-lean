@@ -15,7 +15,7 @@ AB_WANN = {"vorGeburt": "schon vor der Geburt", "geburtstag": "am Geburtstag", "
            "umGeburtstag": "um den Geburtstag", "september": "im September",
            "monatsbeginn": "ab Monatsbeginn", "jahresbeginn": "zu Jahresbeginn", "eintragungsende": "am letzten Eintragungstag",
            "betriebsversammlung": "am Tag der Betriebsversammlung", "halbesJahrDanach": "ein halbes Jahr danach",
-           "achtMonateDanach": "acht Monate danach", "ausschreibung": "am Tag der Ausschreibung"}
+           "achtMonateDanach": "acht Monate danach", "jahresende": "mit Jahresende", "ausschreibung": "am Tag der Ausschreibung"}
 fehler: list[str] = []
 
 # Je Zeile: Kennung, Linktexte (Paragraph), Dokumentnummern (bei Unionsrecht CELEX), Modulpfad(e) und Prüfsumme der ganzen Zeile samt
@@ -207,6 +207,7 @@ SOLL = [
     ("grundwehrdienstEnde", "§ 20 Wehrgesetz", "NOR40218184", "WG/Wehrpflicht", "b0dea981c9"),
     ("schulbeihilfe", "§ 2 Schülerbeihilfengesetz", "NOR40153546", "SchBG/Anspruch", "4c5315e148"),
     ("jungfamilieTirol", "§ 2 Tiroler Wohnbauförderungsgesetz", "LTI40051020", "TirWFG/Gleichstellung", "feedf8cf65"),
+    ("jungfamilieStmk", "§ 2 Steiermärkisches Wohnbauförderungsgesetz", "LST40034350", "StmkWFG/Beguenstigte", "868076e84a"),
     ("jungfamilieWien", "§ 2 Wiener Wohnbauförderungsgesetz", "LWI40017738", "WWFSG/Grundbegriffe", "082c156cba"),
     ("arbeitslos39", "§ 18 Arbeitslosenversicherungsgesetz", "NOR40262564", "AlVG/Arbeitslosengeld", "0ee3a17300"),
     ("ivfFrau", "§ 4 IVF-Fonds-Gesetz", "NOR40235176", "IVFFondsG/Anspruch", "53801099bf"),
@@ -223,6 +224,9 @@ SOLL = [
     ("geschworeneEnde", "§ 1 Geschworenen- und Schöffengesetz", "NOR12035404", "GSchG/Berufung", "d2b9eadd39"),
     ("laienrichterArbeitEnde", "§ 24 Arbeits- und Sozialgerichtsgesetz", "NOR40078768", "ASGG/Laienrichter15", "808dd0cf69"),
     ("beamteRuhestand", "§ 13 Beamten-Dienstrechtsgesetz", "NOR40185489", "BDG/Ruhestand", "0466c6cd8d"),
+    ("reserveOoe", "§ 23 Oö. Feuerwehrgesetz", "LOO40025506", "OoeFwG/Dienstpflicht", "2d072485ec"),
+    ("zugskommandantStmk", "§ 8 Steiermärkisches Feuerwehrgesetz", "LST40036514", "StmkFwG/Funktionen", "680bb1b6a6"),
+    ("reserveKaernten", "§ 9 Kärntner Feuerwehrgesetz", "LKT40015520", "KtnFwG/Funktionen", "1fea9559fe"),
     ("fingerabdruckLoeschungAlter", "§ 73 Sicherheitspolizeigesetz", "NOR40202144", "SPG/ErkennungsdienstLoeschung", "8281d933e5"),
 ]
 # Alle Zahlen (auch Zahlwörter) der Texte unter der Tabelle, ohne die Verweisziele
@@ -230,7 +234,7 @@ ZAHLEN = "13 drei 12 vier 207 16 18 18 212 16 0 250 9 31 18 21 18 170 24 27 18 2
 
 # Prüfsumme der Seite ohne die Tabellen der Abschnitte: Einleitung, Sprungleiste, Überschriften, Ländertabelle, Hinweise,
 # Verweise. Wer sie ändert, trägt den neuen Wert ein.
-REST = "e945626203ab693f"
+REST = "c169306ebc58808b"
 
 # Die Abschnitte der Seite: Kennung im Modul, Überschrift, Text in der Sprungleiste, Anker
 ABSCHNITTE = [("bis13", "Bis 13 Jahre", "Bis 13", "bis-13-jahre"), ("mit14", "14 Jahre", "14", "14-jahre"),

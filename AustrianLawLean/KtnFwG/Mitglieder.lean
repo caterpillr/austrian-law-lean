@@ -44,9 +44,9 @@ wenn mindestens ein Drittel der wahlberechtigten Mitglieder anwesend ist.“
 
 * § 59 Abs 6 (Ausscheiden aus der Funktion beim Verlust der Wählbarkeit).
 * § 11 Abs 3 Eignung und Satz 2 (§ 8 Abs 2 bis 4 gelten in gleicher Weise; `jugendAlter` prüft nur das Alter).
-* § 59 Abs 1 zweiter Wahlgang, § 59 Abs 5 (Stellvertreter).
-* § 8 Abs 4 (Strafregisternachweis), § 9 Abs 2 bis 5, § 11 Abs 2, 4, 4a (außer dem Ausschluss) und 5,
-  §§ 56, 58 (Wahlabschnitt, Funktionsperiode bis zur nächsten Wahl), 60 bis 64, 66.
+* § 59 Abs 1 zweiter Wahlgang, § 59 Abs 5 außer Satz 2 (`KtnFwG.Funktionen`).
+* § 8 Abs 4 (Strafregisternachweis), § 9 Abs 3 bis 5, § 11 Abs 4 und 5,
+  §§ 56, 58 (Wahlabschnitt, Funktionsperiode bis zur nächsten Wahl), 60, 66. §§ 61 bis 64: `KtnFwG.Funktionen`.
 * Welche Gründe „sonstige schwerwiegende Gründe“ sind (§§ 10 Abs 2, 65 Abs 2), ob Lehrgänge „erforderlich“ sind.
 
 ## Rechtsprechung
