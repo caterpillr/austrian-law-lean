@@ -233,6 +233,7 @@ mit dem die Grenze zum ersten Mal überschritten wird. Grundstücke zählen hier
 |---|---|---|---|---|
 | Sie haben in Niederösterreich einen Rauchfangkehrer beauftragt oder ihn gewechselt. | Gemeinde | Pflicht: unverzüglich. | Eigentümer oder Nutzungsberechtigte des Bauwerks (unsere Lesart) | [§ 17 Abs 3 NÖ Feuerwehrgesetz](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40015094/LNO40015094.html) · [Modell](AustrianLawLean/NOeFwG/Rauchfang.lean) |
 | Eine Feuerstätte, Abgasführung oder ein Luftschacht in Niederösterreich ist länger als ein Jahr unbenützt. | Rauchfangkehrer | Pflicht: schriftlich anzeigen. Eine Frist nennt die Bestimmung nicht. | – | [§ 18 Abs 2 NÖ Feuerwehrgesetz](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40015095/LNO40015095.html) · [Modell](AustrianLawLean/NOeFwG/Rauchfang.lean) |
+| In einem Aufzug oder einer anderen Hebeanlage in Kärnten ist ein Unfall oder außergewöhnlicher Vorfall passiert. | Behörde, Betreiber und Aufzugsprüfer | Pflicht: unverzüglich. | Aufzugswärter oder Betreuungsunternehmen | [§ 11a Abs 5 K-AG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40006511/LKT40006511.html) · [Modell](AustrianLawLean/KtnAG/Betriebskontrolle.lean) |
 
 ## Jagd
 

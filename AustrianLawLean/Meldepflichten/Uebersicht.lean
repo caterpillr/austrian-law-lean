@@ -85,6 +85,7 @@ import AustrianLawLean.SbgFischG.Bewirtschaftung
 import AustrianLawLean.VbgFischG.Erlaubnis
 import AustrianLawLean.NOeFwG.Rauchfang
 import AustrianLawLean.NOeSHAG.Ansprueche
+import AustrianLawLean.KtnAG.Betriebskontrolle
 import AustrianLawLean.BUAG.Ueberbrueckungsgeld
 import AustrianLawLean.TKBG.Anmeldung
 import AustrianLawLean.SbgSHG.Rueckerstattung
@@ -867,5 +868,10 @@ theorem arbeit_ziviltechniker_wiederaufnahme :
 theorem arbeit_gewebe_reaktion :
     GSG.Anwender.meldung ⟨2027, 1, 1⟩ true false false .ja = some [.gewebebank] ∧
     GSG.Anwender.meldung ⟨2027, 1, 1⟩ true false true .ja = some [.entnahmeeinrichtung] := by decide +kernel
+
+/-- Unfall in einem Aufzug in Kärnten: Aufzugswärter oder Betreuungsunternehmen melden unverzüglich der Behörde, dem Betreiber und dem
+    Aufzugsprüfer (§ 11a Abs 5 K-AG). -/
+theorem haus_aufzug_unfall_ktn :
+    KtnAG.Betriebskontrolle.meldung ⟨2027, 1, 1⟩ true false = some ⟨true, true, true⟩ := by decide +kernel
 
 end AustrianLawLean.Meldepflichten.Uebersicht
