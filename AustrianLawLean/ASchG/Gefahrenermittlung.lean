@@ -163,7 +163,10 @@ def evaluierungGenuegt (s : Stand) : Bool := (maengel s).isEmpty
 /-- Ziffer des § 130 Abs 1 ASchG, die den Mangel nach dem Wortlaut trifft: Z 5 („die Verpflichtung zur
     Ermittlung und Beurteilung der Gefahren verletzt“), Z 6 („die durchzuführenden Schutzmaßnahmen
     nicht festlegt“), Z 7 („die Verpflichtungen betreffend die Sicherheits- und
-    Gesundheitsschutzdokumente verletzt“). `none`: das Modell ordnet keine Ziffer zu. -/
+    Gesundheitsschutzdokumente verletzt“). `none`: das Modell ordnet keine Ziffer zu.
+    * @key 10008910/p130/abs1/z5
+    * @key 10008910/p130/abs1/z6
+    * @key 10008910/p130/abs1/z7 -/
 def strafziffer : Mangel → Option Nat
   | .keineErmittlung => some 5
   | .keineMassnahmen => some 6
