@@ -7,8 +7,10 @@ Fassung: RIS, Krankenanstalten- und Kuranstaltengesetz (Gesetzesnummer `10010285
 
 * **Drei Stufen:** Allgemeine Krankenanstalten sind Standard-, Schwerpunkt- oder Zentralkrankenanstalten.
 * **Kleines Spital:** Es braucht mindestens zwei Abteilungen, eine davon für Innere Medizin, und eine ambulante Grundversorgung für Verletzte und andere chirurgische Akutfälle. Dafür kann das Land auch eine Zusammenarbeit mit anderen zulassen.
-* **Schwerpunktspital:** Es braucht mindestens zehn bestimmte Abteilungen, darunter Chirurgie, Kinderheilkunde und Psychiatrie. Einzelne dürfen fehlen, wenn das Land es erlaubt, ein anderes Spital der Region sie hat und kein zusätzlicher Bedarf besteht. Auch ein Fachschwerpunkt kann eine Abteilung ersetzen.
+* **Schwerpunktspital:** Es braucht mindestens zehn bestimmte Abteilungen, darunter Chirurgie, Kinderheilkunde und Psychiatrie. Einzelne Abteilungen und Einrichtungen dürfen fehlen, wenn das Land es erlaubt, ein anderes Spital der Region sie hat und kein zusätzlicher Bedarf besteht. Auch ein Fachschwerpunkt kann eine Abteilung ersetzen.
 * **Kleinere Einheiten:** Statt oder neben Abteilungen gibt es Departments, Fachschwerpunkte, Wochenkliniken und Tageskliniken. Außer den Departments dürfen sie zeitweise schließen.
+* **Nur wenn das Land sie vorsieht:** Kleinere Einheiten gibt es nur, soweit das Landesgesetz sie zulässt (§ 2a Abs 5). Das setzen alle Funktionen dazu voraus.
+* **Anbindung:** Fachschwerpunkte, Wochen- und Tageskliniken brauchen eine Abteilung desselben Fachs an einem anderen Ort, oder sie gehören zu einer Abteilung mit mehreren Standorten.
 * **Nicht entlassen und die Tagesklinik schließt:** Dann muss die Partner- oder Mutterabteilung die Betreuung sicherstellen.
 * **Grundsatzgesetz:** Der Bund gibt hier nur die Grundsätze vor. Was im Einzelfall gilt, steht im Krankenanstaltengesetz des Landes.
 * **Seit wann:** §§ 2a und 2c gelten in dieser Fassung seit 16. Jänner 2019, § 2b seit 1. Jänner 2024. Frühere Zeiten sind nicht geprüft.
@@ -22,6 +24,7 @@ Gesucht am 28. Dezember 2026 (nur Rechtssätze): VwGH, OGH und VfGH zu `KAKuG §
 * **Verweis auf Abs 4:** § 2a Abs 1 lit b und Abs 5 verweisen auf Abs 4, der aufgehoben ist. Das Modell lässt den Verweis ohne Wirkung.
 * **„Vorrangig“ bei der Psychosomatik:** Die Departments sollen vorrangig in bestimmten Abteilungen eingerichtet werden. Ob eine andere Abteilung zulässig ist, ist `offen`.
 * **Gynäkologie als Fachschwerpunkt:** nur in Ausnahmefällen, wenn die nächste Abteilung unzulänglich erreichbar ist. Das ist eine Eingabe.
+* **Anbindung an der eigenen Zweigstelle:** Die Partnerabteilung muss in einer „anderen Krankenanstalt“ sein, die Mutterabteilung kann auch „an einem anderen Krankenanstaltenstandort“ sein. Das Modell liest das wörtlich: Ein anderer Standort desselben Hauses genügt nur für die Mutterabteilung.
 * **Anrechnung ambulanter Plätze:** höchstens „bis zur Hälfte“. Das Modell verlangt, dass mindestens die Hälfte der gezählten Plätze echte Betten sind. An der Obergrenze von 14 zählt es nur die echten Betten.
 
 ## Nicht modelliert
@@ -36,12 +39,10 @@ Gesucht am 28. Dezember 2026 (nur Rechtssätze): VwGH, OGH und VfGH zu `KAKuG §
 * @nicht-modelliert 10010285/p2b/abs2/z3/satz2: Leistungsangebot der Wochenkliniken.
 * @nicht-modelliert 10010285/p2b/abs2/z3/satz6: abweichende Regeln für Feiertage in der Anstaltsordnung.
 * @nicht-modelliert 10010285/p2b/abs2/z4/satz1: Leistungsangebot und Standort der Tageskliniken.
-* @nicht-modelliert 10010285/p2b/abs3: Anbindung an eine Partner- oder Mutterabteilung.
-* @nicht-modelliert 10010285/p2b/abs4: Abteilungen an mehreren Standorten unter gemeinsamer Leitung.
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: §§ 2a, 2b, 2c KAKuG: Standard- und Schwerpunktspital, Departments, Fachschwerpunkte, Tageskliniken, Referenzzentren | `kleines_spital_braucht_innere_medizin`, `schwerpunktspital_zehn_abteilungen`, `tagesklinik_schliesst`
+-- Modultabelle: §§ 2a, 2b, 2c KAKuG: Standard- und Schwerpunktspital, Departments, Fachschwerpunkte, Tageskliniken, Referenzzentren | `kleines_spital_braucht_innere_medizin`, `schwerpunktspital_zehn_abteilungen`, `anbindung_an_andere_abteilung`, `tagesklinik_schliesst`
 
 namespace AustrianLawLean.KAKuG.Versorgungsstufen
 
@@ -121,8 +122,8 @@ structure Schwerpunktspital where
   abteilungen : List Fach
   /-- Für jede fehlende Abteilung: Ergebnis von `darfFehlen`, oder `fachschwerpunktStattAbteilung`, wenn es für das Fach einen zulässigen Fachschwerpunkt gibt. -/
   fehlendeErlaubt : Fach → Wertung
-  /-- Einrichtungen für Anästhesie, Hämodialyse, Strahlendiagnostik und -therapie, Nuklearmedizin, physikalische Medizin und Intensivpflege, auch für Neugeborene und Kinder, betreut von Fachärzten. -/
-  einrichtungen : Bool
+  /-- Einrichtungen für Anästhesie, Hämodialyse, Strahlendiagnostik und -therapie, Nuklearmedizin, physikalische Medizin und Intensivpflege, auch für Neugeborene und Kinder, betreut von Fachärzten. `ja`, wenn alle da sind. Fehlen welche, das Ergebnis von `darfFehlen` für sie. -/
+  einrichtungen : Wertung
   /-- Mund-, Kiefer- und Gesichtschirurgie ist nach dem Bedarf durch eigene Einrichtungen oder Konsiliarärzte betreut. -/
   kieferchirurgieBetreut : Wertung
 
@@ -130,7 +131,7 @@ structure Schwerpunktspital where
     * @key 10010285/p2a/abs1/litb/s1/satz1 -/
 def schwerpunktErfuellt (s : Schwerpunktspital) : Wertung :=
   pflichtabteilungen.foldr (fun f w => und (if s.abteilungen.contains f then .ja else s.fehlendeErlaubt f) w)
-    (und (ofBool s.einrichtungen) s.kieferchirurgieBetreut)
+    (und s.einrichtungen s.kieferchirurgieBetreut)
 
 /-- § 2a Abs 1 lit c und Abs 2: Ist es eine Zentralkrankenanstalt? `medizinuni`: Das Haus dient ganz oder teilweise der Forschung und Lehre einer Medizinischen Universität. `allesSpezialisierte`: Es hat grundsätzlich alle spezialisierten Einrichtungen nach dem Stand der Wissenschaft.
     * @key 10010285/p2a/abs1/litc
@@ -161,7 +162,7 @@ inductive Einheit where
   | tagesklinik
   deriving DecidableEq, Repr
 
-/-- § 2a Abs 5 Z 1: In welchen Abteilungen darf ein Department eingerichtet werden? `landNenntFach`: Das Landesgesetz lässt für Remobilisation und Nachsorge dieses weitere Fach zu.
+/-- § 2a Abs 5 Z 1: In welchen Abteilungen darf ein Department eingerichtet werden, wenn das Landesgesetz Departments vorsieht? `landNenntFach`: Das Landesgesetz lässt für Remobilisation und Nachsorge dieses weitere Fach zu.
     * @key 10010285/p2a/abs5/z1/litb
     * @key 10010285/p2a/abs5/z1/litc
     * @key 10010285/p2a/abs5/z1/lite
@@ -173,7 +174,7 @@ def departmentIn (d : Department) (abteilung : Fach) (landNenntFach : Bool) : We
   | .psychosomatik => if abteilung = .psychiatrie || abteilung = .innereMedizin then .ja else .offen
   | .kinderpsychosomatik => if abteilung = .kinderheilkunde || abteilung = .kinderpsychiatrie then .ja else .offen
 
-/-- § 2a Abs 5 Z 2: Darf es für dieses Fach einen Fachschwerpunkt geben? `standardspital`: Das Haus ist eine Standardkrankenanstalt. `schlechtErreichbar`: Ausnahmefall, weil die nächste Abteilung für Gynäkologie und Geburtshilfe unzulänglich erreichbar ist.
+/-- § 2a Abs 5 Z 2: Darf es für dieses Fach einen Fachschwerpunkt geben, wenn das Landesgesetz Fachschwerpunkte vorsieht? `standardspital`: Das Haus ist eine Standardkrankenanstalt. `schlechtErreichbar`: Ausnahmefall, weil die nächste Abteilung für Gynäkologie und Geburtshilfe unzulänglich erreichbar ist.
     * @key 10010285/p2a/abs5/z2 -/
 def fachschwerpunktFuer (f : Fach) (standardspital : Bool) (schlechtErreichbar : Wertung) : Wertung :=
   match f with
@@ -182,14 +183,14 @@ def fachschwerpunktFuer (f : Fach) (standardspital : Bool) (schlechtErreichbar :
   | .frauenheilkundeUndGeburtshilfe => und (ofBool standardspital) schlechtErreichbar
   | .innereMedizin | .neurologie | .psychiatrie | .kinderpsychiatrie | .anderes => .nein
 
-/-- § 2b Abs 2 Z 2 Satz 7: Darf ein Fachschwerpunkt eine vorgeschriebene Abteilung ersetzen? In Standardkrankenanstalten gibt es ihn nur „in Ergänzung“. Zentralkrankenanstalten nennt der Satz nicht.
+/-- § 2b Abs 2 Z 2 Satz 7: Darf ein Fachschwerpunkt, den das Landesgesetz vorsieht, eine vorgeschriebene Abteilung ersetzen? In Standardkrankenanstalten gibt es ihn nur „in Ergänzung“. Zentralkrankenanstalten nennt der Satz nicht.
     * @key 10010285/p2b/abs2/z2/satz7 -/
 def fachschwerpunktStattAbteilung : Stufe → Wertung
   | .standard => .nein
   | .schwerpunkt => .ja
   | .zentral => .offen
 
-/-- § 2a Abs 5 letzter Satz: Darf die kleinere Einheit eingerichtet werden, was den Grund angeht? `begruendeterAusnahmefall`: etwa eine Versorgungslücke am Land. `abteilungNichtWirtschaftlich`: Eine ganze Abteilung wäre zu wenig ausgelastet. Für Psychosomatik gilt die Einschränkung nicht.
+/-- § 2a Abs 5 letzter Satz: Darf die kleinere Einheit eingerichtet werden, was den Grund angeht? Vorausgesetzt ist, dass das Landesgesetz sie vorsieht. `begruendeterAusnahmefall`: etwa eine Versorgungslücke am Land. `abteilungNichtWirtschaftlich`: Eine ganze Abteilung wäre zu wenig ausgelastet. Für Psychosomatik gilt die Einschränkung nicht.
     * @key 10010285/p2a/abs5/z3
     * @key 10010285/p2a/abs5/z4
     * @key 10010285/p2a/abs5/s1 -/
@@ -257,12 +258,61 @@ def betreuungNochNichtEntlassener : Zeit → Versorgung
   | .nurBetriebszeit => .rufbereitschaft
   | .geschlossen => .andereAbteilung
 
-/-- § 2b Abs 2 Z 3 Satz 3 und Z 4 Satz 5: Darf es in einem Haus dieser Stufe eine dislozierte Wochen- oder Tagesklinik geben? Bei der Wochenklinik sagt das Gesetz „nur“, bei der Tagesklinik nicht.
+/-- § 2b Abs 2 Z 3 Satz 3 und Z 4 Satz 5: Darf es in einem Haus dieser Stufe eine dislozierte Wochen- oder Tagesklinik geben, wenn das Landesgesetz sie vorsieht? Bei der Wochenklinik sagt das Gesetz „nur“, bei der Tagesklinik nicht.
     * @key 10010285/p2b/abs2/z3/satz3
     * @key 10010285/p2b/abs2/z4/satz5 -/
 def klinikInStufe (tagesklinik : Bool) : Stufe → Wertung
   | .standard | .schwerpunkt => .ja
   | .zentral => if tagesklinik then .offen else .nein
+
+/-- Wo die Abteilung liegt, an die eine kleinere Einheit angebunden ist. -/
+inductive Ort where
+  | gleicherStandort
+  /-- Anderer Standort derselben Krankenanstalt. -/
+  | andererStandort
+  | andereKrankenanstalt
+  deriving DecidableEq, Repr
+
+/-- Was eine Abteilung mit mehreren Standorten unter gemeinsamer Leitung braucht (§ 2b Abs 4). -/
+structure MehrereStandorte where
+  /-- Am Standort der höchsten Versorgungsstufe besteht eine volle Abteilung. -/
+  volleAbteilungAmHoechstenStandort : Bool
+  /-- Die Einheiten an den anderen Standorten sind Abteilungen oder erfüllen die Regeln für kleinere Einheiten. -/
+  andereStandortePassen : Wertung
+  /-- Der regionale Strukturplan (RSG) weist die Standorte mit ihren Einheiten ausdrücklich aus. -/
+  imStrukturplan : Bool
+  /-- Die Leistungen jedes Standorts sind wie in der Leistungsmatrix des Bundesplans (ÖSG) festgelegt. -/
+  leistungenFestgelegt : Bool
+  /-- Die Kriterien für Vorhaltung und Betrieb sind an allen Standorten erfüllt. -/
+  kriterienErfuellt : Wertung
+  /-- Die Versorgungsstufe jedes Standorts ist festgelegt und ihre Vorgaben sind eingehalten (§ 3 Abs 3a). -/
+  stufeJeStandort : Wertung
+  /-- Leistungen höherer Stufen gibt es ausnahmslos nur an Standorten dieser Stufe. -/
+  hoehereLeistungenVorbehalten : Wertung
+  deriving DecidableEq, Repr
+
+/-- § 2b Abs 4: Darf die Abteilung an mehreren Standorten unter gemeinsamer Leitung geführt werden?
+    * @key 10010285/p2b/abs4 -/
+def mehrereStandorteZulaessig (m : MehrereStandorte) : Wertung :=
+  und (ofBool (m.volleAbteilungAmHoechstenStandort && m.imStrukturplan && m.leistungenFestgelegt)) <|
+  und m.andereStandortePassen <| und m.kriterienErfuellt <| und m.stufeJeStandort m.hoehereLeistungenVorbehalten
+
+/-- Wie ein Fachschwerpunkt, eine Wochen- oder eine Tagesklinik geführt wird. -/
+inductive Fuehrung where
+  /-- Eigenständig mit Partnerabteilung. `angebunden`: Die Anbindung umfasst Qualitätssicherung, Komplikationen, Nachsorge und ärztliche Ausbildung. -/
+  | eigenstaendig (partner : Ort) (gleichesFach : Bool) (angebunden : Wertung)
+  /-- Satellit. `versorgt`: Die Mutterabteilung leistet die ärztliche Versorgung. -/
+  | satellit (mutter : Ort) (gleichesFach versorgt : Bool)
+  /-- Teil einer Abteilung mit mehreren Standorten. -/
+  | mehrereStandorte (m : MehrereStandorte)
+  deriving DecidableEq, Repr
+
+/-- § 2b Abs 3: Ist diese Führung für einen Fachschwerpunkt, eine Wochen- oder eine Tagesklinik zulässig? Departments nennt der Absatz nicht.
+    * @key 10010285/p2b/abs3 -/
+def fuehrungZulaessig : Fuehrung → Wertung
+  | .eigenstaendig partner gleichesFach angebunden => und (ofBool (decide (partner = .andereKrankenanstalt) && gleichesFach)) angebunden
+  | .satellit mutter gleichesFach versorgt => ofBool (decide (mutter ≠ .gleicherStandort) && gleichesFach && versorgt)
+  | .mehrereStandorte m => mehrereStandorteZulaessig m
 
 /-- Bereiche, für die es Referenzzentren geben kann, zusammengefasst nach den Altersgrenzen. -/
 inductive Bereich where
@@ -287,13 +337,17 @@ theorem kleines_spital_braucht_innere_medizin :
 
 /-- **Schwerpunktspital:** zehn Abteilungen. Fehlt eine, muss das Land es erlauben, ein anderes Spital der Region sie haben und kein zusätzlicher Bedarf bestehen. -/
 theorem schwerpunktspital_zehn_abteilungen :
-    pflichtabteilungen.length = 10 ∧ schwerpunktErfuellt ⟨pflichtabteilungen, fun _ => .nein, true, .ja⟩ = .ja ∧
-    schwerpunktErfuellt ⟨pflichtabteilungen.erase .augen, fun _ => darfFehlen true .ja .nein, true, .ja⟩ = .ja ∧ schwerpunktErfuellt ⟨pflichtabteilungen.erase .augen, fun _ => darfFehlen false .ja .nein, true, .ja⟩ = .nein ∧
-    darfFehlen true .nein .nein = .nein ∧ darfFehlen true .ja .ja = .nein ∧ schwerpunktErfuellt ⟨pflichtabteilungen, fun _ => .nein, false, .ja⟩ = .nein ∧ schwerpunktErfuellt ⟨pflichtabteilungen, fun _ => .nein, true, .nein⟩ = .nein := by decide
+    pflichtabteilungen.length = 10 ∧ schwerpunktErfuellt ⟨pflichtabteilungen, fun _ => .nein, .ja, .ja⟩ = .ja ∧
+    schwerpunktErfuellt ⟨pflichtabteilungen.erase .augen, fun _ => darfFehlen true .ja .nein, .ja, .ja⟩ = .ja ∧ schwerpunktErfuellt ⟨pflichtabteilungen.erase .augen, fun _ => darfFehlen false .ja .nein, .ja, .ja⟩ = .nein ∧
+    darfFehlen true .nein .nein = .nein ∧ darfFehlen true .ja .ja = .nein ∧ schwerpunktErfuellt ⟨pflichtabteilungen, fun _ => .nein, .nein, .ja⟩ = .nein ∧ schwerpunktErfuellt ⟨pflichtabteilungen, fun _ => .nein, .ja, .nein⟩ = .nein := by decide
+
+/-- **Fehlende Einrichtung, etwa für Dialyse:** Auch sie darf fehlen, wenn das Land es erlaubt, ein anderes Spital der Region sie hat und kein zusätzlicher Bedarf besteht. -/
+theorem einrichtung_darf_fehlen :
+    schwerpunktErfuellt ⟨pflichtabteilungen, fun _ => .nein, darfFehlen true .ja .nein, .ja⟩ = .ja ∧ schwerpunktErfuellt ⟨pflichtabteilungen, fun _ => .nein, darfFehlen false .ja .nein, .ja⟩ = .nein ∧ schwerpunktErfuellt ⟨pflichtabteilungen, fun _ => .nein, darfFehlen true .offen .nein, .ja⟩ = .offen := by decide
 
 /-- **Jede der zehn zählt:** Fehlt auch nur eine ohne Erlaubnis, reicht es nicht. -/
 theorem jede_pflichtabteilung_zaehlt :
-    pflichtabteilungen.all (fun f => schwerpunktErfuellt ⟨pflichtabteilungen.erase f, fun _ => .nein, true, .ja⟩ == .nein) = true := by decide
+    pflichtabteilungen.all (fun f => schwerpunktErfuellt ⟨pflichtabteilungen.erase f, fun _ => .nein, .ja, .ja⟩ == .nein) = true := by decide
 
 /-- **Nicht vorgeschrieben:** Hautabteilung, Kinderpsychiatrie oder Plastische Chirurgie muss ein Schwerpunktspital nicht als Abteilung haben. -/
 theorem nicht_vorgeschriebene_abteilungen :
@@ -323,7 +377,7 @@ theorem fachschwerpunkt_geburtshilfe_nur_ausnahme :
 /-- **Fachschwerpunkt statt Abteilung:** Das geht im Schwerpunktspital, im kleinen Spital nicht. -/
 theorem fachschwerpunkt_statt_abteilung :
     fachschwerpunktStattAbteilung .schwerpunkt = .ja ∧ fachschwerpunktStattAbteilung .standard = .nein ∧ fachschwerpunktStattAbteilung .zentral = .offen ∧
-    schwerpunktErfuellt ⟨pflichtabteilungen.erase .augen, fun f => if f = .augen then fachschwerpunktStattAbteilung .schwerpunkt else .nein, true, .ja⟩ = .ja := by decide
+    schwerpunktErfuellt ⟨pflichtabteilungen.erase .augen, fun f => if f = .augen then fachschwerpunktStattAbteilung .schwerpunkt else .nein, .ja, .ja⟩ = .ja := by decide
 
 /-- **Kleinere Einheit nur als Ausnahme:** Sie braucht einen Grund, und eine volle Abteilung darf sich nicht rechnen. Für Psychosomatik gilt das nicht. -/
 theorem kleine_einheit_nur_als_ausnahme :
@@ -340,6 +394,21 @@ theorem betten_und_aerzte :
 theorem tagesklinik_schliesst :
     darfZeitweiseSchliessen (some .tagesklinik) = true ∧ darfZeitweiseSchliessen (some .wochenklinik) = true ∧ darfZeitweiseSchliessen (some (.fachschwerpunkt .augen)) = true ∧ darfZeitweiseSchliessen none = false ∧ darfZeitweiseSchliessen (some (.department .akutgeriatrie)) = false ∧
     betreuungNochNichtEntlassener .oeffnungszeit = .vorOrt ∧ betreuungNochNichtEntlassener .nurBetriebszeit = .rufbereitschaft ∧ betreuungNochNichtEntlassener .geschlossen = .andereAbteilung := by decide
+
+/-- Alle Voraussetzungen des § 2b Abs 4 sind erfüllt. -/
+def musterStandorte : MehrereStandorte := ⟨true, .ja, true, true, .ja, .ja, .ja⟩
+
+/-- **Eine Abteilung, mehrere Standorte:** Jede Voraussetzung muss erfüllt sein. -/
+theorem mehrere_standorte_jede_voraussetzung :
+    mehrereStandorteZulaessig musterStandorte = .ja ∧
+    [{ musterStandorte with volleAbteilungAmHoechstenStandort := false }, { musterStandorte with andereStandortePassen := .nein }, { musterStandorte with imStrukturplan := false }, { musterStandorte with leistungenFestgelegt := false },
+      { musterStandorte with kriterienErfuellt := .nein }, { musterStandorte with stufeJeStandort := .nein }, { musterStandorte with hoehereLeistungenVorbehalten := .nein }].map mehrereStandorteZulaessig = List.replicate 7 .nein := by decide
+
+/-- **Anbindung einer Tagesklinik:** Die Partnerabteilung muss in einer anderen Krankenanstalt sein. Für die Mutterabteilung eines Satelliten genügt ein anderer Standort desselben Hauses. Das Fach muss immer dasselbe sein. -/
+theorem anbindung_an_andere_abteilung :
+    fuehrungZulaessig (.eigenstaendig .andereKrankenanstalt true .ja) = .ja ∧ fuehrungZulaessig (.eigenstaendig .andererStandort true .ja) = .nein ∧ fuehrungZulaessig (.eigenstaendig .andereKrankenanstalt false .ja) = .nein ∧ fuehrungZulaessig (.eigenstaendig .andereKrankenanstalt true .nein) = .nein ∧
+    fuehrungZulaessig (.satellit .andereKrankenanstalt true true) = .ja ∧ fuehrungZulaessig (.satellit .andererStandort true true) = .ja ∧ fuehrungZulaessig (.satellit .gleicherStandort true true) = .nein ∧ fuehrungZulaessig (.satellit .andererStandort false true) = .nein ∧ fuehrungZulaessig (.satellit .andererStandort true false) = .nein ∧
+    fuehrungZulaessig (.mehrereStandorte musterStandorte) = .ja ∧ fuehrungZulaessig (.mehrereStandorte { musterStandorte with imStrukturplan := false }) = .nein := by decide
 
 /-- **Wo es Wochen- und Tageskliniken gibt:** in Standard- und Schwerpunktspitälern. -/
 theorem wochenklinik_nicht_im_zentralspital :

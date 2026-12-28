@@ -25,22 +25,23 @@ open KAKuG.Begriffe in
 theorem frage_hausbesuch : ambulatoriumDarf (.hausbesuch true) = .ja ∧ ambulatoriumDarf (.hausbesuch false) = .offen := by decide
 
 open KAKuG.Versorgungsstufen in
-/-- **Frage:** Ich war in Österreich in einer Tagesklinik in einem anderen Haus, und es geht mir am Abend noch schlecht. Kann man mich einfach heimschicken, weil sie schließt? **Antwort:** Sind Sie noch nicht entlassen, muss bei Bedarf eine Partner- oder Mutterabteilung Ihre weitere Betreuung sicherstellen (§ 2b Abs 2 Z 4 KAKuG). Schließt die Klinik erst später ganz, muss bis dahin zumindest eine Rufbereitschaft da sein. Ob Sie entlassen werden können, ist eine ärztliche Entscheidung. -/
+/-- **Frage:** Ich war in Österreich in einer Tagesklinik in einem anderen Haus, und es geht mir am Abend noch schlecht. Kann man mich einfach heimschicken, weil sie schließt? **Antwort:** Sind Sie noch nicht entlassen, muss bei Bedarf eine Partner- oder Mutterabteilung Ihre weitere Betreuung sicherstellen (§ 2b Abs 2 Z 4 KAKuG). Hat die Klinik nur ihre Öffnungszeit beendet, muss zumindest ein Arzt rufbereit sein. Ist auch die Betriebszeit vorbei, muss die andere Abteilung einspringen. Ob Sie entlassen werden können, ist eine ärztliche Entscheidung. Die Einzelheiten regelt das Landesgesetz. -/
 theorem frage_tagesklinik_schliesst :
     betreuungNochNichtEntlassener .geschlossen = .andereAbteilung ∧ betreuungNochNichtEntlassener .nurBetriebszeit = .rufbereitschaft := by decide
 
 open KAKuG.Versorgungsstufen in
-/-- **Frage:** Muss in Österreich jedes allgemeine Spital eine Abteilung für Innere Medizin haben? **Antwort:** Ja, auch ein kleines, und dazu mindestens eine weitere Abteilung (§ 2a Abs 1 KAKuG). Eine Geburtshilfe muss es nicht haben. -/
+/-- **Frage:** Muss in Österreich jedes kleine allgemeine Spital (Standardkrankenanstalt) eine Abteilung für Innere Medizin haben? **Antwort:** Ja, und dazu mindestens eine weitere Abteilung (§ 2a Abs 1 KAKuG). Eine Geburtshilfe muss ein solches Spital nicht haben. Größere Spitäler (Schwerpunktkrankenanstalten) schon, mit Ausnahmen. Die Einzelheiten regelt das Landesgesetz. -/
 theorem frage_innere_medizin :
-    standardErfuellt ⟨[.innereMedizin, .chirurgie], true, .nein, true⟩ = .ja ∧ standardErfuellt ⟨[.frauenheilkundeUndGeburtshilfe, .chirurgie], true, .nein, true⟩ = .nein := by decide
+    standardErfuellt ⟨[.innereMedizin, .chirurgie], true, .nein, true⟩ = .ja ∧ standardErfuellt ⟨[.frauenheilkundeUndGeburtshilfe, .chirurgie], true, .nein, true⟩ = .nein ∧
+    schwerpunktErfuellt ⟨pflichtabteilungen.erase .frauenheilkundeUndGeburtshilfe, fun _ => .nein, .ja, .ja⟩ = .nein ∧ schwerpunktErfuellt ⟨pflichtabteilungen.erase .frauenheilkundeUndGeburtshilfe, fun _ => darfFehlen true .ja .nein, .ja, .ja⟩ = .ja := by decide
 
 open KAKuG.Versorgungsstufen in
-/-- **Frage:** Mein Kind ist 15 und hat Krebs. Kommt es in Österreich in ein Zentrum für Kinder oder für Erwachsene? **Antwort:** Beides ist möglich. Referenzzentren für Kinder behandeln Krebs bis zum 18. Geburtstag, die für Erwachsene ab dem 14. (§ 2c KAKuG). -/
+/-- **Frage:** Mein Kind ist 15 und hat Krebs. Kommt es in Österreich in ein Zentrum für Kinder oder für Erwachsene? **Antwort:** Beides ist möglich. Referenzzentren für Kinder behandeln Krebs bis zum 18. Geburtstag, die für Erwachsene ab dem 14. (§ 2c KAKuG). Solche Zentren können eingerichtet werden, müssen aber nicht. Ob und wo es sie gibt, hängt vom Land und vom Spital ab. -/
 theorem frage_krebs_mit_15 :
     referenzzentrum true .krebsOderStammzellen 15 = true ∧ referenzzentrum false .krebsOderStammzellen 15 = true := by decide
 
 open KAKuG.OrganeUndAusland in
-/-- **Frage:** Mein österreichisches Spital hat eine Abteilung im Nachbarland. Welches Recht gilt, wenn dort etwas schiefgeht? **Antwort:** Das Land darf so eine Abteilung nur genehmigen, wenn für den Behandlungsvertrag österreichisches Recht gilt und Sie in Österreich klagen können (§ 3d KAKuG). Behandeln darf Sie dort nur Personal des österreichischen Spitals. -/
+/-- **Frage:** Mein österreichisches Spital hat eine Abteilung im Nachbarland. Welches Recht gilt, wenn dort etwas schiefgeht? **Antwort:** Das Land darf so eine Abteilung nur genehmigen, wenn für den Behandlungsvertrag österreichisches Recht gilt und Sie in Österreich klagen können (§ 3d KAKuG). Behandeln darf Sie dort nur Personal des österreichischen Spitals. Die Einzelheiten regelt das Landesgesetz. -/
 theorem frage_abteilung_im_nachbarland :
     genehmigen { muster with oesterreichischesRechtUndGericht := false } = .nein ∧ genehmigen { muster with nurEigenesPersonal := false } = .nein := by decide
 
@@ -70,13 +71,13 @@ open KAKuG.Bewilligung in
 theorem frage_uebersiedlung : pruefung ⟨.ambulatorium, .nein, true, false, false⟩ = .keine := by decide
 
 open KAKuG.Bewilligung in
-/-- **Frage:** Kann die Ärztekammer in Österreich ein neues Ambulatorium verhindern? **Antwort:** Sie kann nur Stellung nehmen, Partei ist sie nach dem KAKuG nicht (§ 3a Abs 8). Beschwerde erheben können beim Bedarf betroffene Sozialversicherungsträger, wenn er einzeln geprüft wird. -/
+/-- **Frage:** Kann die Ärztekammer in Österreich ein neues Ambulatorium verhindern? **Antwort:** Nach dem KAKuG kann sie nur Stellung nehmen, eine Parteistellung schreibt es den Ländern nicht vor (§ 3a Abs 8). Betroffene Sozialversicherungsträger müssen dagegen Beschwerde erheben können, wenn der Bedarf einzeln geprüft wird. Gilt der verbindliche Plan, muss das Land auch das nicht vorsehen. -/
 theorem frage_aerztekammer :
-    darfStellungNehmen .ambulatorium .aerztekammer = .ja ∧ istPartei .einzeln .aerztekammer = .nein ∧ istPartei .einzeln (.sozialversicherungstraeger .ja) = .ja := by decide
+    darfStellungNehmen .ambulatorium .aerztekammer = .ja ∧ parteistellungVorgeschrieben .einzeln .aerztekammer = .nein ∧ parteistellungVorgeschrieben .einzeln (.sozialversicherungstraeger .ja) = .ja ∧ parteistellungVorgeschrieben .plan (.sozialversicherungstraeger .ja) = .nein := by decide
 
 open KAKuG.Bewilligung in
-/-- **Frage:** Zählen in Österreich auch Wahlärzte, wenn geprüft wird, ob es ein neues Ambulatorium braucht? **Antwort:** Ja, soweit die Kasse für ihre Leistungen einen Teil der Kosten ersetzt. So entscheidet der Verwaltungsgerichtshof (etwa Ra 2016/11/0145). -/
+/-- **Frage:** Zählen in Österreich auch Wahlärzte, wenn geprüft wird, ob es ein neues Ambulatorium braucht? **Antwort:** Das ist seit 2024 unklar. Früher zählten sie, soweit die Kasse einen Teil der Kosten ersetzt (Verwaltungsgerichtshof, Ra 2016/11/0145). Jetzt nennt das Gesetz an der wichtigsten Stelle nur mehr Anbieter mit Kassenvertrag (§ 3a Abs 2 KAKuG), an einer anderen aber weiter alle mit erstattungsfähigen Leistungen (§ 3a Abs 3 KAKuG). Die Erläuterungen zum Gesetz sprechen dafür, dass Wahlärzte nicht mehr zählen. -/
 theorem frage_wahlaerzte :
-    zaehltBeimBedarf .ambulatorium false (.wahlarzt true) = .ja ∧ zaehltBeimBedarf .ambulatorium false (.wahlarzt false) = .nein := by decide
+    zaehltBeimBedarf .ambulatorium false (.wahlarzt true) = .offen ∧ zaehltBeimBedarf .ambulatorium false (.wahlarzt false) = .nein := by decide
 
 end AustrianLawLean.Fragen.SpitalUndAmbulatorium
