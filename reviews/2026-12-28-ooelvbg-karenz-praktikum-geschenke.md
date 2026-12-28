@@ -98,3 +98,14 @@ nicht modelliert sind (Oö. GG 2001, Beförderungsrichtlinien).
 | 16 | `aenderungZulaessig` und der `rfl`-Satz entfernt; `dienstzeitTage` rechnet mit der Karenz. |
 | 17 | Fragen berichtigt. |
 
+## Zweite Prüfung (28. 12. 2026)
+
+Geprüft wurden die nachgebesserten Stellen (`Geschenke.verboten`, `Praktikum.sonderzahlung`, `ausgenommen`, `krankTage`,
+`Freijahr.gewaehrbar`, `KarenzurlaubPflege.meldungRechtzeitig`), die §§ 1, 2, 3, 73 und 81 bis 88 und eine wiederholte
+Rechtsprechungsabfrage zu § 49 (kein Treffer). Kein Fund der Klasse 1 oder 2.
+
+| Fund | Erledigung |
+| --- | --- |
+| Klasse 3: `Praktikum.krankTage` setzt den Dienstantritt (§ 29 Abs 1) stillschweigend voraus. | Als Annahme im Docstring und unter Lesarten genannt. |
+| Klasse 4: Kopf `Praktikum` sagt, alle Funktionen nähmen einen Tag. | Die vier Funktionen ohne Tag sind genannt. |
+

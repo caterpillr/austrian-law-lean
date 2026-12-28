@@ -19,8 +19,9 @@ Zitate:
 
 ## Geltungsbeginn
 
-Die Funktionen nehmen den Tag der Aufnahme, des Anspruchs bzw. der Erklärung und geben vor dem 1. Juni 2005 (§ 72c: vor dem
-1. Jänner 2001) `none`.
+Die Aufnahme-, Urlaubs-, Krankheits- und Beendigungsfunktionen nehmen den Tag der Aufnahme, des Anspruchs bzw. der Erklärung
+und geben vor dem 1. Juni 2005 (§ 72c: vor dem 1. Jänner 2001) `none`. `ausgenommen`, `ausbildungsbeitrag`, `sonderzahlung` und
+`anrechnungBeiWiederantritt` kennen keinen Tag und rechnen nach der oben genannten Fassung.
 
 ## Rechtsprechung
 
@@ -35,6 +36,7 @@ Abgefragt am 28. 12. 2026 (‚Oö. LVBG §72b und §72c‘ bei Justiz und VwGH, 
 
 ## Lesarten
 
+* Die Krankheitstage (§ 72b Abs 5) setzen wie § 29 Abs 1 voraus, dass der Dienst angetreten ist; das ist keine Eingabe.
 * „in den ersten vier Monaten … zwei Arbeitstage pro Monat“ für jeden begonnenen Kalendermonat; ab dem fünften Monat ist der
   Gesamtanspruch von 20 Arbeitstagen erreicht.
 * § 72a Abs 3 wendet nur den 1. Abschnitt an: Die Abschnitte 1a (§§ 60a bis 60g) und 2 (§§ 61 bis 72) gelten nicht; für die
@@ -47,10 +49,11 @@ Abgefragt am 28. 12. 2026 (‚Oö. LVBG §72b und §72c‘ bei Justiz und VwGH, 
 ## Nicht modelliert
 
 * Fahrtkostenzuschuss, Kinderbeihilfe als solche und Reisegebühren (§ 72b Abs 2).
+* Die Auszahlungstermine der Sonderzahlung (§ 72b Abs 2 mit dem sinngemäß geltenden § 21 Abs 2).
 * Die Gründe des § 53 Abs 2 selbst und die Entlassung nach § 55 (§ 72c Abs 3, 4).
 * § 72a Abs 3: die „sinngemäße“ Anwendung der übrigen Bestimmungen.
-* @nicht-modelliert 10000420/p72b/abs2/satz1: Kinderbeihilfe und Fahrtkostenzuschuss richten sich nach dem Oö. LGG.
-* @nicht-modelliert 10000420/p72b/abs2/satz2: Reisegebührenvorschrift.
+* @nicht-modelliert 10000420/p72b/abs2/satz1-3: Kinderbeihilfe und Fahrtkostenzuschuss richten sich nach dem Oö. LGG.
+* @nicht-modelliert 10000420/p72b/abs2/satz4-6: Reisegebührenvorschrift.
 * @nicht-modelliert 10000420/p72c/abs3: Beendigung des karenzierten Dienstverhältnisses mit.
 * @nicht-modelliert 10000420/p72c/abs4: Landesbeamtinnen und Landesbeamte.
 -/
@@ -105,8 +108,7 @@ def ausbildungsbeitrag (gehaltCent : Nat) : Rat := (gehaltCent : Rat) * 74 / 100
 /-- § 72b Abs 2 Satz 3 und 4: Sonderzahlung je Kalendervierteljahr, 50 % des Ausbildungsbeitrags und der Kinderbeihilfe des
 Monats der Auszahlung; nach dem sinngemäß geltenden § 15 Abs 3 nur der entsprechende Teil, wenn nicht das ganze Vierteljahr der
 volle Anspruch bestand (`anteil`, 1 = ganz).
-@key 10000420/p72b/abs2/satz3
-@key 10000420/p72b/abs2/satz4 -/
+@key 10000420/p72b/abs2/satz7-8 -/
 def sonderzahlung (beitragCent kinderbeihilfeCent anteil : Rat) : Rat := (beitragCent + kinderbeihilfeCent) / 2 * anteil
 
 /-- Zum Beispiel: Gehalt 3 000 Euro, Beitrag 2 220 Euro, Sonderzahlung bei 30 Euro Kinderbeihilfe 1 125 Euro, für zwei von
@@ -130,7 +132,7 @@ theorem urlaub_grenzen :
     urlaubTage ⟨2026, 1, 1⟩ false 5 = some 20 ∧ urlaubTage ⟨2026, 1, 1⟩ true 5 = none := by decide
 
 /-- § 72b Abs 5 mit § 29 Abs 1, 5 und 6: Tage des Ausbildungsbeitrags und der Kinderbeihilfe bei Krankheit oder Unfall:
-höchstens 20 Kalendertage. `vorher` sind die Tage einer früheren Verhinderung, als deren Fortsetzung diese nach Abs 5 gilt. Bei
+höchstens 20 Kalendertage. `vorher` sind die Tage einer früheren Verhinderung, als deren Fortsetzung diese nach Abs 5 gilt. Angenommen ist, dass der Dienst angetreten ist (§ 29 Abs 1). Bei
 Vorsatz oder grober Fahrlässigkeit keiner. Über 20 Tage hinaus ist es bei einem Dienstunfall (Abs 6) nicht geregelt (`none`).
 @key 10000420/p72b/abs5 -/
 def krankTage (tag : Datum) (vorsatzOderGrob dienstunfall : Wertung) (vorher kalenderTage : Nat) : Option (Option Nat) :=

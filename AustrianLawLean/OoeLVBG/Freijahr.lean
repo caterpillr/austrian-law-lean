@@ -43,13 +43,13 @@ Abgefragt am 28. 12. 2026 (‚Oö. LVBG §25b‘ bei Justiz und VwGH, nur Rechts
 
 * Die Höhe der Bezugskürzung (§ 25b Abs 8 verweist auf § 15 Oö. GG 2001, nicht gelesen).
 * Abs 7 (Aufhebung oder vorzeitige Beendigung) und Abs 10 (Teilzeit nach § 56 Abs 16).
-* Das Verbot, die Freistellung während einer Hemmung anzutreten, und die Neufestsetzung danach (§ 25b Abs 6 Satz 2 und 3): Sie
+* Das Verbot, die Freistellung während einer Hemmung anzutreten, und die Neufestsetzung danach (§ 25b Abs 6 Schlussteil): Sie
   betreffen den Antritt, nicht die Gewährung.
 * Die COVID-19-Sonderregeln für Fristen vom Frühjahr 2020.
-* @nicht-modelliert 10000420/p25b/abs3/satz2: Inhalt des Ansuchens ohne eigene Rechtsfolge.
+* Die Angaben, die das Ansuchen enthalten muss (§ 25b Abs 3, zweiter Halbsatz).
 * @nicht-modelliert 10000420/p25b/abs4: Ungeteilter Verbrauch (die Eingabe ist ein Block) und Verbot der Heranziehung zum Dienst.
-* @nicht-modelliert 10000420/p25b/abs6/satz2: Antrittsverbot während der Hemmung (betrifft den Antritt, nicht die Gewährung).
-* @nicht-modelliert 10000420/p25b/abs6/satz3: Neufestsetzung des Kalendertermins nach der Hemmung.
+* @nicht-modelliert 10000420/p25b/abs6/s1/satz1: Antrittsverbot während der Hemmung (betrifft den Antritt, nicht die Gewährung).
+* @nicht-modelliert 10000420/p25b/abs6/s1/satz2: Neufestsetzung des Kalendertermins nach der Hemmung.
 * @nicht-modelliert 10000420/p25b/abs7: Aufhebung auf Ansuchen, nach Ermessen.
 * @nicht-modelliert 10000420/p25b/abs8: Verweis auf § 15 Oö. GG 2001 bzw. § 13 Oö. LGG.
 * @nicht-modelliert 10000420/p25b/abs9: aufgehoben.
