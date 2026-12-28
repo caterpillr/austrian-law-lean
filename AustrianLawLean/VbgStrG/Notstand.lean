@@ -32,7 +32,7 @@ Keine.
 ## Nicht modelliert
 
 * Die ‚Angemessenheit‘ der Entschädigung (§ 60 Abs 3 Satz 1) und ihre Höhe; § 61 (Zwangsbefugnisse).
-* Ob die zweijährige Frist zur Geltendmachung unter die COVID-19-Begleitgesetze fiel: Ein `verspätet` über den Zeitraum 22. 3. bis
+* Ob die beiden Fristen des § 60 Abs 3 unter die COVID-19-Begleitgesetze fielen: Ein `verspätet` über den Zeitraum 22. 3. bis
   30. 4. 2020 bleibt für 44 Tage `offen`.
 -/
 
@@ -44,7 +44,7 @@ open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Wertung.Wertung
 open AustrianLawLean.Grundlagen.Fristende (Fristkalender)
-open AustrianLawLean.NOeStrG.Enteignung (fristWahrt fristWahrtOffen beispielKalender)
+open AustrianLawLean.NOeStrG.Enteignung (fristWahrtOffen beispielKalender)
 open AustrianLawLean.VbgStrG.Zustimmung (seit)
 
 /-- Inkrafttreten der Fassung des § 60. -/
@@ -80,11 +80,11 @@ def anspruchRechtzeitig (k : Fristkalender) (kenntnis tag : Datum) : Option Wert
   seit ab2014 kenntnis (fristWahrtOffen k kenntnis (kenntnis.plusJahre 2) tag)
 
 /-- **§ 60 Abs 3 Satz 3**: Ist der Antrag auf Festsetzung bei der Landesregierung rechtzeitig? Spätestens ein Jahr nach der
-    Geltendmachung des Anspruchs.
+    Geltendmachung des Anspruchs; Ende und COVID-Unterbrechung wie bei `anspruchRechtzeitig`.
     @key 20000752/p60/abs3/satz3
     @nicht-modelliert 20000752/p60/abs3/satz4: Die Landesregierung setzt die Entschädigung mit Bescheid fest. -/
 def festsetzungsantragRechtzeitig (k : Fristkalender) (geltendmachung tag : Datum) : Option Wertung :=
-  seit ab2014 geltendmachung (fristWahrt k geltendmachung (geltendmachung.plusJahre 1) tag)
+  seit ab2014 geltendmachung (fristWahrtOffen k geltendmachung (geltendmachung.plusJahre 1) tag)
 
 /-! ## Sätze -/
 

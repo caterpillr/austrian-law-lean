@@ -18,7 +18,7 @@ Keine Rechtsauskunft. Siehe README.
 
 RIS-Normsuche vom 28. 12. 2026, `LStG Vlbg 2013 §30`: VwGH 11 Treffer, LVwG 9, OGH 0; `LStG Vlbg 1969 §20`: VwGH 10.
 * VwGH Ra 2014/06/0038 (22. 11. 2017, `ECLI:AT:VWGH:2017:RA2014060038.L02`): »Schriftliche Mitteilungen an bestimmte Adressaten sind nicht als unmissverständliche Handlungen im Sinne des § 30 Abs. 1 zweiter Satz Vlbg LStG 2013 zu qualifizieren«.
-  Nach `.L01` genügt auch eine einmalige Aktion nicht.
+  Nach `.L01` genügt auch eine einmalige Aktion (Bagger, verhängte Mauttafel, Fahrverbotsschild) nicht.
 * LVwG Vorarlberg LVwG-343-1/2020-R16 (29. 9. 2020, `ECLI:AT:LVWGVO:2020:LVwG.343.1.2020.R16`): »Das Fehlen eines jeglichen Verkehrsbedürfnisses der Allgemeinheit steht dem Entstehen einer öffentlichen Privatstraße durch stillschweigende Widmung entgegen.«
 * LVwG Vorarlberg LVwG-343-3/2025-R19 (23. 3. 2026, `ECLI:AT:LVWGVO:2026:LVwG.343.3.2025.R19`): irrtümliche Einfahrten
   Ortsunkundiger sind keine allgemeine Nutzung.
@@ -49,10 +49,25 @@ des Zeitraums beseitigen die Eigenschaft nicht.
 schon vorher vollendet und blieb die Sperre drei Jahre unwidersprochen, ist die Antwort `offen` (`sperre_danach_altfall_offen`); diese
 Abgrenzung nach dem Vollendungstag ist eine Lesart.
 
+### Einmal in 20 Jahren eine Tafel oder nur eine dauerhafte Sperre
+**Art:** Materialien
+
+**Wortlaut:** § 30 Abs 1 Satz 3: „durch Absperrungen, Aufschriften oder ähnliche Vorkehrungen unmissverständlich zu erkennen gegeben
+hat“ (`LVB40044396`)
+
+**Materialien:** 36. Beilage 1968 zum XX. Vorarlberger Landtag zu § 20 LStG 1969, nach der Wiedergabe in LVwG-343-1/2020-R16 (die
+Beilage selbst nicht gelesen): Es genüge, ‚einmal im Laufe von 20 Jahren eine Tafel‘ mit Aufschriften wie ‚Privatweg‘ aufzustellen.
+
+**Rechtsprechung:** VwGH Ra 2014/06/0038 vom 22. 11. 2017 (`ECLI:AT:VWGH:2017:RA2014060038.L01`): Eine einmalige Aktion ist kein
+Hindernis; nur nachhaltige Handlungen zählen.
+
+**Modell:** Eine dauerhaft stehende Aufschrift ist `.unmissverstaendlich`, eine einmalige Sperraktion `.einmalig`; für die einmal
+aufgestellte Aufschrift unbekannter Dauer (`.einmalAufschrift`) ist die Antwort `offen`.
+
 ## Befunde
 
-* **Wer den Gemeingebrauch nur schriftlich an bestimmte Personen untersagt oder die Straße ein einziges Mal sperrt, verhindert die
-  Widmung nach 20 Jahren nicht.**
+* **Wer den Gemeingebrauch nur schriftlich an bestimmte Personen untersagt oder nur in einer einmaligen Aktion sperrt, verhindert die
+  Widmung nach 20 Jahren nicht. Ob eine nur einmal aufgestellte Tafel genügt, ist offen.**
 
 ## Nicht modelliert
 
@@ -80,8 +95,10 @@ def ab2024 : Datum := ⟨2024, 8, 10⟩
 inductive Sperre where
   /-- Absperrungen, Aufschriften oder ähnliche Vorkehrungen, nachhaltig und unmissverständlich. -/
   | unmissverstaendlich
-  /-- Nur eine einmalige, kurze Aktion. -/
+  /-- Nur eine einmalige, kurze Aktion (VwGH Ra 2014/06/0038, L01: etwa ein Bagger, ein verhängtes Schild). -/
   | einmalig
+  /-- Eine Aufschrift, einmal aufgestellt, deren Dauer nicht feststeht: Nach den Materialien zu § 20 LStG 1969 genügt das. -/
+  | einmalAufschrift
   /-- Nur schriftliche Mitteilungen an bestimmte Adressaten. -/
   | schreiben
   deriving DecidableEq, Repr
@@ -92,15 +109,13 @@ structure Ereignis where
   beginn : Datum
   widersprochen : Bool
 
-/-- Nur die unmissverständliche, dauerhafte Sperre zählt (VwGH Ra 2014/06/0038, L01 und L02). -/
-def zaehlt (e : Ereignis) : Bool := e.art == .unmissverstaendlich
-
 /-- Vollendung der 20 Jahre; bloßer Zeitablauf, daher ohne Verschiebung (**Lesart**). -/
 def vollendung (beginn : Datum) : Datum := beginn.plusJahre 20
 
 /-- **§ 30 Abs 1 Sätze 2 und 3**: Ist am `stichtag` eine stillschweigende Widmung eingetreten? Die Duldung beginnt mit `beginn`; `nutzung` ist
     die allgemeine Benützung durch einen unbestimmten Personenkreis mit Verkehrsbedürfnis (LVwG-343-1/2020, -3/2025), `sperre` die
-    Gegenhandlung. Eine zählende Sperre vor der Vollendung hindert die Widmung. Nach der Vollendung ist sie unbeachtlich (VwGH
+    Gegenhandlung. Eine unmissverständliche, dauerhafte Sperre vor der Vollendung hindert die Widmung (VwGH Ra 2014/06/0038, L01 und
+    L02); bei einer nur einmal aufgestellten Aufschrift vor der Vollendung ist die Antwort `offen` (siehe Spannungen). Nach der Vollendung ist sie unbeachtlich (VwGH
     Ro 2014/06/0083, J06); nur wenn die 20 Jahre schon vor dem 1. 1. 2013 um waren und die Sperre drei Jahre unwidersprochen blieb, ist die
     Antwort `offen` (§ 1488 ABGB analog, VwGH 2008/06/0193). `none` vor dem 1. 1. 2013.
     @key 20000752/p30/abs1/satz2
@@ -113,10 +128,14 @@ def stillschweigendGewidmet (stichtag beginn : Datum) (nutzung : Wertung) (sperr
       match sperre with
       | none => grund
       | some e =>
-        if !zaehlt e then grund
-        else if e.beginn.lt (vollendung beginn) then Wertung.und grund .nein
-        else if (vollendung beginn).lt ab2013 && !e.widersprochen && (e.beginn.plusJahre 3).le stichtag then Wertung.und grund .offen
-        else grund)
+        match e.art with
+        | .schreiben | .einmalig => grund
+        | .einmalAufschrift => if e.beginn.lt (vollendung beginn) then Wertung.und grund .offen else grund
+        | .unmissverstaendlich =>
+          if e.beginn.lt (vollendung beginn) then Wertung.und grund .nein
+          else if (vollendung beginn).lt ab2013 && !e.widersprochen && (e.beginn.plusJahre 3).le stichtag then
+            Wertung.und grund .offen
+          else grund)
 
 /-- **§ 30 Abs 1 Satz 2**: Liegt eine öffentliche Privatstraße vor? Durch ausdrückliche Widmung (Willenserklärung des Eigentümers) oder
     durch stillschweigende. Ob die Straße Bundes-, Landes-, Gemeinde- oder Genossenschaftsstraße ist, ist die Tatsache `andereArt`.
@@ -197,7 +216,7 @@ theorem sperre_danach_unbeachtlich (stichtag beginn : Datum) (e : Ereignis) (h :
     (hv : stichtag.lt (vollendung beginn) = false) (hn : (vollendung beginn).lt ab2013 = false)
     (hs : e.beginn.lt (vollendung beginn) = false) (n : Wertung) :
     stillschweigendGewidmet stichtag beginn n (some e) = stillschweigendGewidmet stichtag beginn n none := by
-  simp [stillschweigendGewidmet, seit, h, hv, hn, hs]
+  cases ha : e.art <;> simp [stillschweigendGewidmet, seit, h, hv, hn, hs, ha]
 
 example : stillschweigendGewidmet ⟨2030, 3, 2⟩ ⟨2000, 1, 1⟩ .ja (some ⟨.unmissverstaendlich, ⟨2022, 3, 2⟩, false⟩) =
     stillschweigendGewidmet ⟨2030, 3, 2⟩ ⟨2000, 1, 1⟩ .ja none :=
@@ -208,7 +227,7 @@ theorem sperre_danach_altfall_offen (stichtag beginn sb : Datum) (h : stichtag.l
     (hv : stichtag.lt (vollendung beginn) = false) (hn : (vollendung beginn).lt ab2013 = true) (hb : ¬ beginn.jahr < 1970)
     (hs : sb.lt (vollendung beginn) = false) (hd : (sb.plusJahre 3).le stichtag = true) :
     stillschweigendGewidmet stichtag beginn .ja (some ⟨.unmissverstaendlich, sb, false⟩) = some .offen := by
-  simp [stillschweigendGewidmet, seit, h, hv, hn, hb, hs, hd, zaehlt, Wertung.und]
+  simp [stillschweigendGewidmet, seit, h, hv, hn, hb, hs, hd, Wertung.und]
 
 example : stillschweigendGewidmet ⟨2026, 3, 2⟩ ⟨1975, 1, 1⟩ .ja (some ⟨.unmissverstaendlich, ⟨2000, 3, 2⟩, false⟩) = some .offen :=
   sperre_danach_altfall_offen _ _ _ (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)
@@ -225,6 +244,8 @@ example : stillschweigendGewidmet ⟨2026, 3, 1⟩ ⟨2006, 3, 2⟩ .ja none = s
 example : stillschweigendGewidmet ⟨2026, 6, 1⟩ ⟨2006, 3, 2⟩ .ja (some ⟨.unmissverstaendlich, ⟨2026, 3, 1⟩, false⟩) = some .nein ∧
     stillschweigendGewidmet ⟨2026, 6, 1⟩ ⟨2006, 3, 2⟩ .ja (some ⟨.schreiben, ⟨2020, 1, 1⟩, false⟩) = some .ja ∧
     stillschweigendGewidmet ⟨2026, 6, 1⟩ ⟨2006, 3, 2⟩ .ja (some ⟨.einmalig, ⟨2020, 1, 1⟩, false⟩) = some .ja ∧
+    stillschweigendGewidmet ⟨2026, 6, 1⟩ ⟨2006, 3, 2⟩ .ja (some ⟨.einmalAufschrift, ⟨2020, 1, 1⟩, false⟩) = some .offen ∧
+    stillschweigendGewidmet ⟨2029, 3, 2⟩ ⟨2006, 3, 2⟩ .ja (some ⟨.einmalAufschrift, ⟨2026, 3, 2⟩, false⟩) = some .ja ∧
     stillschweigendGewidmet ⟨2029, 3, 2⟩ ⟨2006, 3, 2⟩ .ja (some ⟨.unmissverstaendlich, ⟨2026, 3, 2⟩, false⟩) = some .ja := by
   decide
 -- Vollendung am 31. 12. 2012 (Altfall) und am 1. 1. 2013: nur der Altfall wird offen; drei Jahre und Widerspruch als Grenzen.

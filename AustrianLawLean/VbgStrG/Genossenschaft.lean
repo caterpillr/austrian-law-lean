@@ -31,10 +31,11 @@ Zufahrtsstraßen zu Eisenbahnen bleibt nach § 63 Abs 4 die alte Organisation al
 
 ## Nicht modelliert
 
-* § 23 Abs 1 und 3 (Begriff, Verzeichnis), Abs 5 (Straßenerhalter ist die Genossenschaft); § 25 Abs 1 Sätze 3 bis 5 und Abs 2
-  (Kundmachung, Satzungsinhalt, Genehmigung der Satzungen).
-* § 26 Abs 2 und 3 lit a (Einbeziehung und Ausscheiden durch Vertrag oder Verfügung), § 26 Abs 3 lit b im Übrigen (Höhe).
-* § 27 Abs 2 bis 4 (Voranschlag, Umlage, Verzeichnis, Streitentscheidung), § 28 (Aufsicht), § 29 Abs 2 (Kundmachung).
+* § 23 Abs 1 und 3 (Begriff, Verzeichnis), Abs 5 (Straßenerhalter ist die Genossenschaft); § 25 Abs 1 Satz 5 (Kundmachung) und
+  Abs 2 Sätze 1 und 2 (Zeitpunkte zu den Satzungen).
+* § 26 Abs 3 lit a (Verpflichtungen beim Ausscheiden) und § 26 Abs 3 lit b im Übrigen (Höhe des Rückersatzes).
+* § 27 Abs 2 Sätze 1 und 3 und Abs 3 (Voranschlag, Einbringung, Verzeichnis), § 28 (Aufsicht mit Entbindung, Beiträgen und
+  Sachwalter), § 29 Abs 2 (Kundmachung).
 -/
 
 -- Modultabelle: §§ 23, 25, 26, 27, 29 Vorarlberger Straßengesetz (Straßengenossenschaften: Mehrheiten, Fristen, Rückersatz, Auflösung) | `eine_person_kann_die_mehrheit_sein`, `beschluss_genau_zwei_drittel`
@@ -77,7 +78,6 @@ def auflassungZuBewilligen (stichtag : Datum) (beschluss : Bool) (interessenBeei
 /-- **§ 27 Abs 1 Satz 3**: Darf statt des Ausschusses ein Geschäftsführer mit Stellvertreter gewählt werden? Bei weniger als 20
     Mitgliedern.
     @key 20000752/p27/abs1/satz3
-    @nicht-modelliert 20000752/p27/abs1/satz1: Wahl des Ausschusses mit einfacher Mehrheit der abgegebenen Stimmen: `einfacheMehrheit`.
     @nicht-modelliert 20000752/p27/abs1/satz2: Obmannwahl aus dem Ausschuss, ohne Mehrheitsregel. -/
 def geschaeftsfuehrerMoeglich (stichtag : Datum) (mitglieder : Nat) : Option Bool :=
   seit ab2013 stichtag (decide (mitglieder < 20))
@@ -104,12 +104,14 @@ def haftungsanteil (schuldCent anteil gesamtAnteile : Nat) : Option Rat :=
 /-- **§ 25 Abs 1 Satz 2**: Ist die Anerkennung des Vertrags auszusprechen? Mindestens zwei Personen, und die Genossenschaft ermöglicht
     oder erleichtert den Bau oder die Erhaltung einer öffentlichen Straße.
     @key 20000752/p25/abs1/satz1
-    @key 20000752/p25/abs1/satz2 -/
+    @key 20000752/p25/abs1/satz2
+    @key 20000752/p25/abs1/satz3 -/
 def anerkennungAuszusprechen (stichtag : Datum) (personen : Nat) (ermoeglichtOderErleichtert : Wertung) : Option Wertung :=
   seit ab2013 stichtag (if 2 ≤ personen then ermoeglichtOderErleichtert else .nein)
 
 /-- **§ 25 Abs 1**: Hat die Genossenschaft Rechtspersönlichkeit? Mit der Verfügung der Behörde oder, beim Vertrag, mit der Anerkennung.
-    @key 20000752/p25/abs1 -/
+    @key 20000752/p25/abs1/satz4
+    @nicht-modelliert 20000752/p25/abs1/satz5: Kundmachung der Bildung im Amtsblatt. -/
 def rechtspersoenlich (stichtag : Datum) (verfuegt vertragAnerkannt : Bool) : Option Bool :=
   seit ab2013 stichtag (verfuegt || vertragAnerkannt)
 
@@ -152,13 +154,15 @@ def satzungVollstaendig (stichtag : Datum) (enthaelt : Satzungsinhalt → Bool) 
   seit ab2013 stichtag (enthaelt .nameSitzZweck && enthaelt .rechteUndPflichten && enthaelt .grundstueckeUndSchluessel &&
     enthaelt .organe && enthaelt .vertretung && enthaelt .voranschlagUndPruefung && enthaelt .aufloesung)
 
-/-- **§ 25 Abs 2 Sätze 3 und 4**: Ist die Genehmigung der Satzungen (auch einer Änderung) zu erteilen? Wenn sie den gesetzlichen
-    Vorschriften entsprechen.
+/-- **§ 25 Abs 2 Sätze 3 bis 5**: Ist die Genehmigung der Satzungen (auch einer Änderung) zu erteilen? Wenn sie den gesetzlichen
+    Vorschriften entsprechen: alle Gegenstände der lit a bis g (`satzungVollstaendig`) und die übrigen Vorschriften.
     @key 20000752/p25/abs2/satz3
     @key 20000752/p25/abs2/satz4
     @nicht-modelliert 20000752/p25/abs2/satz1: Pflicht zum Beschluss der Satzungen mit dem Vertrag bzw. vor dem Antrag, Zeitpunkt ohne genannte Rechtsfolge.
     @nicht-modelliert 20000752/p25/abs2/satz2: Die Genehmigung erfolgt gleichzeitig mit Verfügung oder Anerkennung. -/
-def satzungGenehmigungPflicht (stichtag : Datum) (gesetzmaessig : Wertung) : Option Wertung := seit ab2013 stichtag gesetzmaessig
+def satzungGenehmigungPflicht (stichtag : Datum) (enthaelt : Satzungsinhalt → Bool) (uebrigeGesetzmaessig : Wertung) :
+    Option Wertung :=
+  (satzungVollstaendig stichtag enthaelt).map (fun v => Wertung.und (.ofBool v) uebrigeGesetzmaessig)
 
 /-! ## Mitgliedschaft und Ausscheiden (§ 26) -/
 
@@ -296,7 +300,10 @@ example : satzungVollstaendig ⟨2026, 1, 1⟩ (fun _ => true) = some true ∧
     satzungVollstaendig ⟨2026, 1, 1⟩ (fun i => i != .vertretung) = some false ∧
     satzungVollstaendig ⟨2026, 1, 1⟩ (fun i => i != .voranschlagUndPruefung) = some false ∧
     satzungVollstaendig ⟨2026, 1, 1⟩ (fun i => i != .aufloesung) = some false := by decide
-example : satzungGenehmigungPflicht ⟨2026, 1, 1⟩ .ja = some .ja ∧ satzungGenehmigungPflicht ⟨2026, 1, 1⟩ .nein = some .nein := by decide
+example : satzungGenehmigungPflicht ⟨2026, 1, 1⟩ (fun _ => true) .ja = some .ja ∧
+    satzungGenehmigungPflicht ⟨2026, 1, 1⟩ (fun _ => true) .nein = some .nein ∧
+    satzungGenehmigungPflicht ⟨2026, 1, 1⟩ (fun i => i != .organe) .ja = some .nein ∧
+    satzungGenehmigungPflicht ⟨2012, 1, 1⟩ (fun _ => true) .ja = none := by decide
 example : einbeziehungMoeglich ⟨2026, 1, 1⟩ true true false .nein = some .ja ∧
     einbeziehungMoeglich ⟨2026, 1, 1⟩ true false false .ja = some .nein ∧
     einbeziehungMoeglich ⟨2026, 1, 1⟩ false true true .nein = some .nein ∧

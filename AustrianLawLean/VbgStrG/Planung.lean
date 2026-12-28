@@ -74,28 +74,28 @@ def korridorZulaessig (stichtag : Datum) (e : Ebene) (meter : Nat) : Option Bool
 inductive Vorhaben where
   /-- Ausbau einer bestehenden Straße samt Begleitwegen, Schutzbauten, Kreisverkehren und dergleichen. -/
   | ausbau
-  /-- Kleinräumige Verlegung; die Straßenachse rückt um so viele Meter. -/
-  | verlegung (meter : Nat)
+  /-- Verlegung einer bestehenden Straße; die Straßenachse rückt um so viele Meter, `kleinraeumig` ist die eigene Voraussetzung der lit b. -/
+  | verlegung (meter : Nat) (kleinraeumig : Wertung)
   /-- Neue Straße. -/
   | neu
   deriving DecidableEq, Repr
 
-/-- **§ 12 Abs 4 und 5, § 20 Abs 4 und 5**: Braucht die Erklärung zur Straße einen Korridor? Nicht beim Ausbau und bei einer Verlegung der
-    Achse um höchstens 100 m (Land) bzw. 50 m (Gemeinde). Bei größerer Verlegung ja. `altverfahren`: Für das Vorhaben wurde vor dem
+/-- **§ 12 Abs 4 und 5, § 20 Abs 4 und 5**: Braucht die Erklärung zur Straße einen Korridor? Nicht beim Ausbau und bei einer
+    kleinräumigen Verlegung der Achse um höchstens 100 m (Land) bzw. 50 m (Gemeinde). Bei größerer oder nicht kleinräumiger Verlegung ja. `altverfahren`: Für das Vorhaben wurde vor dem
     1. 1. 2013 ein UVP- oder Naturschutzverfahren eingeleitet (§ 64 Abs 4, nur für § 12 Abs 4, also Landesstraßen).
     @key 20000752/p12/abs4
     @key 20000752/p12/abs5
     @key 20000752/p20/abs4
     @key 20000752/p20/abs5
     @key 20000752/p64/abs4 -/
-def korridorNoetig (stichtag : Datum) (e : Ebene) (v : Vorhaben) (altverfahren : Bool) : Option Bool :=
-  seit (match e with | .land => ab2013 | .gemeinde => ab2022) stichtag (if e == .land && altverfahren then false else match v with
-    | .ausbau => false
-    | .verlegung m => decide (100 / (match e with | .land => 1 | .gemeinde => 2) < m)
-    | .neu => true)
+def korridorNoetig (stichtag : Datum) (e : Ebene) (v : Vorhaben) (altverfahren : Bool) : Option Wertung :=
+  seit (match e with | .land => ab2013 | .gemeinde => ab2022) stichtag (if e == .land && altverfahren then .nein else match v with
+    | .ausbau => .nein
+    | .verlegung m k => if 100 / (match e with | .land => 1 | .gemeinde => 2) < m then .ja else Wertung.nicht k
+    | .neu => .ja)
 
 /-- **§ 20 Abs 7**: Darf die Gemeindevertretung die Straße als Gemeindestraße erklären? Landesstraßen nicht; für andere sagt dieser Satz
-    nichts (`none` = dieser Satz steht nicht entgegen).
+    nichts (`false` heißt: dieser Satz steht nicht entgegen; `none` heißt nur: vor dem 1. 7. 2022).
     @key 20000752/p20/abs7 -/
 def landesstrasseSperrt (stichtag : Datum) (istLandesstrasse : Bool) : Option Bool :=
   seit ab2022 stichtag istLandesstrasse
@@ -104,7 +104,9 @@ def landesstrasseSperrt (stichtag : Datum) (istLandesstrasse : Bool) : Option Bo
 
 /-- **§ 12 Abs 2 und § 20 Abs 2**: Muss die Straße erklärt werden? Die für den überörtlichen (Land) bzw. vorwiegend innerörtlichen Verkehr
     (Gemeinde) notwendigen Straßen; keine Notwendigkeit, wenn von anderer Seite vorgesorgt wird. Bei der Gemeinde kommen die finanziellen
-    Mittel dazu (`mittel`, beim Land ohne Wirkung). Ein Rechtsanspruch besteht nie. `nein` heißt: keine Pflicht.
+    Mittel dazu (`mittel`, beim Land ohne Wirkung). `korridor`: § 12 Abs 4 bzw. § 20 Abs 4 steht nicht entgegen, weil der Verlauf durch
+    einen Korridor festgelegt ist und die Erklärung ihm nicht widerspricht oder keiner nötig ist (`korridorNoetig`). Ein
+    Rechtsanspruch besteht nie. `nein` heißt: keine Pflicht.
     @key 20000752/p12/abs2
     @key 20000752/p20/abs2
     @nicht-modelliert 20000752/p12/abs1: Begriff: durch Verordnung erklärte Straßen.
@@ -113,23 +115,23 @@ def landesstrasseSperrt (stichtag : Datum) (istLandesstrasse : Bool) : Option Bo
     @nicht-modelliert 20000752/p20/abs3: Befugnis, weitere wichtige Straßen zu erklären.
     @nicht-modelliert 20000752/p12/abs7: Form der Verordnung (Name, Nummer, planliche Straßenachse).
     @nicht-modelliert 20000752/p20/abs8: Form der Verordnung (planliche Straßenachse).
-    @nicht-modelliert 20000752/p12/abs10: Anhörung der Gemeinden vor der Verordnung. -/
-def erklaerungPflicht (stichtag : Datum) (e : Ebene) (notwendigerVerkehr anderweitigVorgesorgt mittel : Wertung) : Option Wertung :=
+    @nicht-modelliert 20000752/p12/abs10: Anhörung der Gemeinden vor der Verordnung.
+    @nicht-modelliert 20000752/p12/abs8: Auflassung durch Verordnung, soweit die Voraussetzungen weggefallen sind; bloße Wertung ohne Rechnung.
+    @nicht-modelliert 20000752/p20/abs9: Auflassung durch Verordnung, wenn die Voraussetzungen weggefallen sind; bloße Wertung ohne Rechnung. -/
+def erklaerungPflicht (stichtag : Datum) (e : Ebene) (notwendigerVerkehr anderweitigVorgesorgt mittel korridor : Wertung) :
+    Option Wertung :=
   seit (match e with | .land => ab2013 | .gemeinde => ab2022) stichtag
-    (Wertung.und (Wertung.und notwendigerVerkehr (Wertung.nicht anderweitigVorgesorgt)) (match e with | .land => .ja | .gemeinde => mittel))
+    (Wertung.und (Wertung.und (Wertung.und notwendigerVerkehr (Wertung.nicht anderweitigVorgesorgt))
+      (match e with | .land => .ja | .gemeinde => mittel)) korridor)
 
 /-- **§ 12 Abs 6 und § 20 Abs 6**: Ist die aufschiebende Bedingung erfüllt? Hat die Gebietskörperschaft schon das Verfügungsrecht, gibt
-    es keine; sonst braucht es den Erwerb und dessen Kundmachung bzw. Veröffentlichung.
+    es keine; sonst braucht es den Erwerb und beim Land dessen Kundmachung im Landesgesetzblatt (`imLgbl`), bei der Gemeinde die
+    Veröffentlichung auf dem Veröffentlichungsportal durch mindestens zwei Wochen (`portalTage`).
     @key 20000752/p12/abs6 -/
-def erklaerungNichtAufgeschoben (stichtag : Datum) (verfuegungsrechtSchon erworben kundgemacht : Bool) : Option Bool :=
-  seit ab2013 stichtag (verfuegungsrechtSchon || (erworben && kundgemacht))
-
-/-- **§ 12 Abs 8 und § 20 Abs 9**: Ist die Straße durch Verordnung aufzulassen? Soweit bzw. wenn die Voraussetzungen der Erklärung
-    weggefallen sind.
-    @key 20000752/p12/abs8
-    @key 20000752/p20/abs9 -/
-def aufzulassen (stichtag : Datum) (e : Ebene) (weggefallen : Wertung) : Option Wertung :=
-  seit (match e with | .land => ab2013 | .gemeinde => ab2022) stichtag weggefallen
+def erklaerungNichtAufgeschoben (stichtag : Datum) (e : Ebene) (verfuegungsrechtSchon erworben imLgbl : Bool) (portalTage : Nat) :
+    Option Bool :=
+  seit (match e with | .land => ab2013 | .gemeinde => ab2022) stichtag
+    (verfuegungsrechtSchon || (erworben && match e with | .land => imLgbl | .gemeinde => decide (14 ≤ portalTage)))
 
 /-- Der Straßenerhalter. -/
 inductive Erhalter where
@@ -225,32 +227,35 @@ def gemeindeAnteil (stichtag : Datum) : Posten → Option Nat
 
 /-! ## Sätze -/
 
-/-- **Die Gemeinde trägt Gehsteige im Ortsgebiet an Landesstraßen allein, Bau und Erhaltung.** Ausgewiesen: entfaltet die Definition. -/
+/-- **Die Gemeinde trägt die erforderlichen Gehsteige im Ortsgebiet an Landesstraßen allein, Bau und Erhaltung.** Ausgewiesen: entfaltet die Definition. -/
 theorem gehsteig_zahlt_die_gemeinde (stichtag : Datum) (h : stichtag.lt ab2014 = false) :
     gemeindeAnteil stichtag .gehsteigBau = some 100 ∧ gemeindeAnteil stichtag .gehsteigErhaltung = some 100 := by
   simp [gemeindeAnteil, seit, h]
 
-/-- **Eine Verlegung, die bei einer Landesstraße noch ohne Korridor geht, braucht bei der Gemeindestraße schon einen, wenn sie mehr als
+/-- **Eine kleinräumige Verlegung, die bei einer Landesstraße noch ohne Korridor geht, braucht bei der Gemeindestraße schon einen, wenn sie mehr als
     50 m weit ist.** -/
 theorem verlegung_gemeinde_halb_so_weit (stichtag : Datum) (h : stichtag.lt ab2013 = false) (h' : stichtag.lt ab2022 = false) (m : Nat)
     (hm : 50 < m) (hm' : m ≤ 100) :
-    korridorNoetig stichtag .land (.verlegung m) false = some false ∧ korridorNoetig stichtag .gemeinde (.verlegung m) false = some true := by
+    korridorNoetig stichtag .land (.verlegung m .ja) false = some .nein ∧
+      korridorNoetig stichtag .gemeinde (.verlegung m .ja) false = some .ja := by
   have h1 : ¬ 100 < m := by omega
-  simp [korridorNoetig, seit, h, h', h1, hm]
+  simp [korridorNoetig, seit, h, h', h1, hm, Wertung.nicht]
 
-example : korridorNoetig ⟨2026, 1, 1⟩ .land (.verlegung 80) false = some false ∧
-    korridorNoetig ⟨2026, 1, 1⟩ .gemeinde (.verlegung 80) false = some true :=
+example : korridorNoetig ⟨2026, 1, 1⟩ .land (.verlegung 80 .ja) false = some .nein ∧
+    korridorNoetig ⟨2026, 1, 1⟩ .gemeinde (.verlegung 80 .ja) false = some .ja :=
   verlegung_gemeinde_halb_so_weit _ (by decide) (by decide) 80 (by omega) (by omega)
 
 example : korridorZulaessig ⟨2026, 1, 1⟩ .land 200 = some true ∧ korridorZulaessig ⟨2026, 1, 1⟩ .land 201 = some false ∧
     korridorZulaessig ⟨2026, 1, 1⟩ .gemeinde 50 = some true ∧ korridorZulaessig ⟨2026, 1, 1⟩ .gemeinde 51 = some false ∧
     korridorZulaessig ⟨2022, 6, 30⟩ .gemeinde 50 = none ∧ korridorZulaessig ⟨2012, 12, 31⟩ .land 1 = none := by decide
-example : korridorNoetig ⟨2026, 1, 1⟩ .land (.verlegung 100) false = some false ∧
-    korridorNoetig ⟨2026, 1, 1⟩ .land (.verlegung 101) false = some true ∧
-    korridorNoetig ⟨2026, 1, 1⟩ .gemeinde (.verlegung 50) false = some false ∧
-    korridorNoetig ⟨2026, 1, 1⟩ .gemeinde (.verlegung 51) false = some true ∧
-    korridorNoetig ⟨2026, 1, 1⟩ .land .ausbau false = some false ∧ korridorNoetig ⟨2026, 1, 1⟩ .gemeinde .neu false = some true ∧ korridorNoetig ⟨2026, 1, 1⟩ .land .neu true = some false ∧
-    korridorNoetig ⟨2026, 1, 1⟩ .gemeinde .neu true = some true := by decide
+example : korridorNoetig ⟨2026, 1, 1⟩ .land (.verlegung 100 .ja) false = some .nein ∧
+    korridorNoetig ⟨2026, 1, 1⟩ .land (.verlegung 101 .ja) false = some .ja ∧
+    korridorNoetig ⟨2026, 1, 1⟩ .land (.verlegung 100 .nein) false = some .ja ∧
+    korridorNoetig ⟨2026, 1, 1⟩ .land (.verlegung 100 .offen) false = some .offen ∧
+    korridorNoetig ⟨2026, 1, 1⟩ .gemeinde (.verlegung 50 .ja) false = some .nein ∧
+    korridorNoetig ⟨2026, 1, 1⟩ .gemeinde (.verlegung 51 .ja) false = some .ja ∧
+    korridorNoetig ⟨2026, 1, 1⟩ .land .ausbau false = some .nein ∧ korridorNoetig ⟨2026, 1, 1⟩ .gemeinde .neu false = some .ja ∧
+    korridorNoetig ⟨2026, 1, 1⟩ .land .neu true = some .nein ∧ korridorNoetig ⟨2026, 1, 1⟩ .gemeinde .neu true = some .ja := by decide
 example : landesstrasseSperrt ⟨2026, 1, 1⟩ true = some true ∧ landesstrasseSperrt ⟨2026, 1, 1⟩ false = some false := by decide
 example : langGenug ⟨2026, 1, 1⟩ .korridorEntwurf 28 = some true ∧ langGenug ⟨2026, 1, 1⟩ .wegekonzeptEntwurf 27 = some false ∧
     langGenug ⟨2026, 1, 1⟩ .aktionsplanEntwurf 28 = some true ∧ langGenug ⟨2026, 1, 1⟩ .rechtserwerb 14 = some true ∧
@@ -259,17 +264,20 @@ example : gemeindeAnteil ⟨2026, 1, 1⟩ .grunderwerbAusbau = some 50 ∧ gemei
     gemeindeAnteil ⟨2026, 1, 1⟩ .beleuchtungBau = some 50 ∧ gemeindeAnteil ⟨2026, 1, 1⟩ .gehRadwegErhaltung = some 100 ∧
     gemeindeAnteil ⟨2026, 1, 1⟩ .beleuchtungErhaltung = some 100 ∧ gemeindeAnteil ⟨2013, 12, 31⟩ .gehsteigBau = none := by decide
 
-example : erklaerungPflicht ⟨2026, 1, 1⟩ .land .ja .nein .nein = some .ja ∧
-    erklaerungPflicht ⟨2026, 1, 1⟩ .land .ja .ja .ja = some .nein ∧
-    erklaerungPflicht ⟨2026, 1, 1⟩ .land .nein .nein .ja = some .nein ∧
-    erklaerungPflicht ⟨2026, 1, 1⟩ .gemeinde .ja .nein .nein = some .nein ∧
-    erklaerungPflicht ⟨2026, 1, 1⟩ .gemeinde .ja .nein .ja = some .ja := by decide
-example : erklaerungNichtAufgeschoben ⟨2026, 1, 1⟩ true false false = some true ∧
-    erklaerungNichtAufgeschoben ⟨2026, 1, 1⟩ false true true = some true ∧
-    erklaerungNichtAufgeschoben ⟨2026, 1, 1⟩ false true false = some false ∧
-    erklaerungNichtAufgeschoben ⟨2026, 1, 1⟩ false false true = some false := by decide
-example : aufzulassen ⟨2026, 1, 1⟩ .land .ja = some .ja ∧ aufzulassen ⟨2026, 1, 1⟩ .gemeinde .nein = some .nein ∧
-    erhalter .land = .land ∧ erhalter .gemeinde = .gemeinde := by decide
+example : erklaerungPflicht ⟨2026, 1, 1⟩ .land .ja .nein .nein .ja = some .ja ∧
+    erklaerungPflicht ⟨2026, 1, 1⟩ .land .ja .ja .ja .ja = some .nein ∧
+    erklaerungPflicht ⟨2026, 1, 1⟩ .land .nein .nein .ja .ja = some .nein ∧
+    erklaerungPflicht ⟨2026, 1, 1⟩ .land .ja .nein .ja .nein = some .nein ∧
+    erklaerungPflicht ⟨2026, 1, 1⟩ .gemeinde .ja .nein .nein .ja = some .nein ∧
+    erklaerungPflicht ⟨2026, 1, 1⟩ .gemeinde .ja .nein .ja .ja = some .ja := by decide
+example : erklaerungNichtAufgeschoben ⟨2026, 1, 1⟩ .land true false false 0 = some true ∧
+    erklaerungNichtAufgeschoben ⟨2026, 1, 1⟩ .land false true true 0 = some true ∧
+    erklaerungNichtAufgeschoben ⟨2026, 1, 1⟩ .land false true false 14 = some false ∧
+    erklaerungNichtAufgeschoben ⟨2026, 1, 1⟩ .land false false true 0 = some false ∧
+    erklaerungNichtAufgeschoben ⟨2026, 1, 1⟩ .gemeinde false true false 14 = some true ∧
+    erklaerungNichtAufgeschoben ⟨2026, 1, 1⟩ .gemeinde false true true 13 = some false ∧
+    erklaerungNichtAufgeschoben ⟨2022, 6, 30⟩ .gemeinde false true true 14 = none := by decide
+example : erhalter .land = .land ∧ erhalter .gemeinde = .gemeinde := by decide
 example : aenderungsvorschlagBerechtigt ⟨2026, 1, 1⟩ true false = some true ∧
     aenderungsvorschlagBerechtigt ⟨2026, 1, 1⟩ false true = some true ∧
     aenderungsvorschlagBerechtigt ⟨2026, 1, 1⟩ false false = some false := by decide
