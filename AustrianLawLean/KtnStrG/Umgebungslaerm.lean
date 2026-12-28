@@ -3,7 +3,7 @@ import AustrianLawLean.VbgStrG.Umgebungslaerm
 /-!
 # Kärntner Straßengesetz 2017: Umgebungslärm, Lärmkarten und Aktionspläne (§§ 65 bis 69)
 
-Fassung: RIS, Landesrecht Kärnten, Stichtag 28. Dezember 2026 (CC BY 4.0), Gesetzesnummer 20000303. § 65 `LKT40011398`, § 66
+Fassung: RIS, Landesrecht Kärnten, Stichtag 28. Dezember 2026 (CC BY 4.0), Gesetzesnummer `20000303`. § 65 `LKT40011398`, § 66
 `LKT40011399`, § 67 `LKT40011400`, § 68 `LKT40011401` (ab 10. 3. 2017), § 69 `LKT40015079` (ab 5. 11. 2020). Frühere Fassung:
 § 69 `LKT40011402` (10. 3. 2017 bis 4. 11. 2020).
 Zitate (RIS):
@@ -144,7 +144,7 @@ inductive Gruppe where
 
 /-- **§ 67 Abs 2 lit b**: Termin, bis zu dem festzustellen war, welche Straßen über drei Millionen Fahrzeuge haben.
     @key 20000303/p67/abs2
-    @nicht-modelliert 20000303/p67/abs2/satz2: Die Feststellung ist längstens alle fünf Jahre zu überprüfen; ohne sicheren Anfangstag nicht gerechnet. -/
+    @nicht-modelliert 20000303/p67/abs2/s1: Die Feststellung ist längstens alle fünf Jahre zu überprüfen; ohne sicheren Anfangstag nicht gerechnet. -/
 def feststellungTermin : Datum := ⟨2008, 9, 30⟩
 
 /-- **§ 68 Abs 1 und 2**: Termin der Lärmkarten: erstmals 31. 5. 2007 (über sechs Millionen), für alle Hauptverkehrsstraßen 31. 5. 2012 und

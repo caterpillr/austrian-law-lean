@@ -4,7 +4,7 @@ import AustrianLawLean.Grundlagen.Wertung
 /-!
 # Vorarlberger Straßengesetz: Maut- und Benützungsgebühren auf Straßen (§§ 58a bis 58e, 58g, 62)
 
-Fassung: RIS, Landesrecht Vorarlberg, Stichtag 28. Dezember 2026 (CC BY 4.0), Gesetzesnummer 20000752. § 58a `LVB40044389`, § 58b `LVB40044390`, § 58c `LVB40044391`,
+Fassung: RIS, Landesrecht Vorarlberg, Stichtag 28. Dezember 2026 (CC BY 4.0), Gesetzesnummer `20000752`. § 58a `LVB40044389`, § 58b `LVB40044390`, § 58c `LVB40044391`,
 § 58d `LVB40044392`, § 58e `LVB40044393`, § 58g `LVB40044395`, § 62 `LVB40044398`, § 68 `LVB40044400`, alle ab 10. 8. 2024 (LGBl. Nr. 51/2024).
 Zitate (RIS):
 * **§ 58a lit c:** „schweres Nutzfahrzeug: Kraftfahrzeug mit einer technisch zulässigen Gesamtmasse im beladenen Zustand von mehr als 3,5 t;“
@@ -59,7 +59,10 @@ Abs 1 lit c der früheren Fassung; beides ist nicht modelliert. § 68 führt alt
 * @nicht-modelliert p58g/abs1: Abfrage über die Nationale Kontaktstelle.
 * @nicht-modelliert p58g/abs2: Inhalt und Sprache des Informationsschreibens.
 * @nicht-modelliert p58g/abs4: Anwendung der Abs 1 und 2 im Strafverfahren.
-* § 58f (Datenverarbeitung), § 58b Abs 8 Satz 1 und 3 und Abs 9 (Entstehen, Hinweisschild, Rechtsweg), die Höchstsätze der Richtlinie
+* @nicht-modelliert p58b/abs8/satz1: die Pflicht entsteht mit dem Beginn der Benützung.
+* @nicht-modelliert p58b/abs8/satz3: Hinweisschild.
+* @nicht-modelliert p58b/abs9: Bei Streit steht der ordentliche Rechtsweg offen.
+* § 58f (Datenverarbeitung), die Höchstsätze der Richtlinie
   1999/62/EG (Anhang II; Eingabe `anhang2Eingehalten`), Verjährung nach § 31 VStG und die übrigen lit des § 62 Abs 1
   (`VbgStrG.Pflichten.hoechststrafeCent`).
 -/
