@@ -11,8 +11,8 @@ Kärnten, für die genannten Stichtage und mit den dort genannten Lesarten. Kein
 
 namespace AustrianLawLean.Fragen.KtnGemeindeorgane
 
-/-- **Frage:** Sie sind Gemeinderätin in Kärnten und wollen Ihr Mandat zurücklegen, „wenn die Partei eine Nachfolge gefunden
-hat“; Ihre Erklärung langt am 3. Mai 2027 beim Gemeindeamt ein. Gilt diese Bedingung?
+/-- **Frage:** Sie sind Gemeinderätin in Kärnten und wollen Ihr Mandat zurücklegen, ‚wenn die Partei eine Nachfolge gefunden
+hat‘; Ihre Erklärung langt am 3. Mai 2027 beim Gemeindeamt ein. Gilt diese Bedingung?
 **Antwort:** Nein. Bedingungen haben keine Wirkung. Ihre schriftliche, eigenhändig unterschriebene Erklärung wirkt ab dem
 Einlangen beim Gemeindeamt; nur ein von Ihnen genannter späterer Tag würde das verschieben. -/
 theorem frage_ktn_verzicht_bedingung :

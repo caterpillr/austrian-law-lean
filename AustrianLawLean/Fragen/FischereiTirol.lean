@@ -37,8 +37,9 @@ theorem frage_tirol_lizenzeinheiten : erteilbar .tag 10 1 4 true = false := by
   decide
 
 /-- **Frage:** Ich habe in Tirol am 2. März 2026 das Aussetzen einer anzeigepflichtigen Art vollständig angezeigt und nichts gehört. Darf
-ich im April aussetzen? **Antwort:** Ja. Nach vier Wochen ohne Untersagung darf ausgesetzt werden (§ 21 Abs 2), sofern die Art
-nicht invasiv ist und die Fische das Brittelmaß nicht erreicht haben (Abs 4 und 6). -/
+ich im April aussetzen? **Antwort:** Ja, § 21 steht nicht mehr entgegen: Nach vier Wochen ohne Untersagung darf ausgesetzt werden (Abs 2),
+sofern die Art nicht invasiv ist und die Fische das Brittelmaß nicht erreicht haben (Abs 4 und 6). Angenommen ist, dass Sie im
+Revier fischereiausübungsberechtigt sind und kein Bescheid nach § 23 entgegensteht; andere Gesetze prüft das Modell nicht. -/
 theorem frage_tirol_besatz_schweigen : aussetzenErlaubt musterBesatz ⟨2026, 4, 1⟩ = some .ja := by
   decide +kernel
 
@@ -60,7 +61,8 @@ theorem frage_tirol_angelteich_kind :
 
 /-- **Frage:** Ich züchte in Tirol 100 kg Forellen im Jahr. Brauche ich eine Bewilligung? **Antwort:** Nein. Erst bei mehr als 100 kg
 jährlich; bis dahin genügt die Anzeige (§ 34 Abs 1). Mit der Zucht darf man dann erst beginnen, wenn die Behörde zugestimmt oder
-binnen acht Wochen nicht untersagt hat (Abs 10). -/
+binnen acht Wochen nicht untersagt hat (Abs 10). Gemeint ist nur die Bewilligung nach dem Fischereigesetz; ob andere Gesetze (etwa
+das Wasserrecht) eine verlangen, prüft das Modell nicht. -/
 theorem frage_tirol_forellen_hundert : zuchtZulassung 100 = .anzeige := by
   decide
 
