@@ -1,3 +1,5 @@
+import AustrianLawLean.KOVG.Heilfuersorge
+import AustrianLawLean.KOVG.Ruhen
 import AustrianLawLean.MeldeG.Meldepflicht
 import AustrianLawLean.AlVG.ZustaendigkeitAntragVerfahren
 import AustrianLawLean.ASVG.FreiwilligeVersicherung16
@@ -334,6 +336,8 @@ inductive Zeile
   | versPolizze
   | versGruppe
   | versHaftpflicht
+  | kovgKrankengeld
+  | kovgRuhen
   | mieterKuendigung
   | aufkuendigungEinwendungen
   | mietzinsUeberpruefung
@@ -495,6 +499,8 @@ def dauer : Zeile → Dauer
   | .mietzinsUeberpruefung => .jahre 3
   | .wohnungszusage => .wochen 1
   | .kuendigungsanfechtung => .wochen 2
+  | .kovgKrankengeld => .wochen 6
+  | .kovgRuhen => .monate 3
   | .krankenschutzNachJob => .wochen 6
   | .krankenschutzNachVersicherung => .wochen 6
   | .wochengeldNachJob => .wochen 32
@@ -716,6 +722,7 @@ def Zusatz.hoechst : Zusatz → Option Dauer
 
 /-- Womit die Frist beginnt. -/
 inductive Beginn
+  | endeLeistungKasse
   | zustellung
   | zustellungOderVerkuendung
   /-- Kenntnis; war man durch den Zwang an der Beschwerde gehindert, das Ende der Behinderung. -/
@@ -888,6 +895,8 @@ inductive Beginn
   deriving DecidableEq, Repr
 
 def beginn : Zeile → Beginn
+  | .kovgKrankengeld => .endeLeistungKasse
+  | .kovgRuhen => .wegfallRuhensgrund
   | .bescheidbeschwerde => .zustellungOderVerkuendung
   | .polizeibeschwerde => .kenntnisOderFreiheit
   | .einspruchStrafverfuegung | .vorstellung | .vorlageantrag | .sozialhilfeBeschwerdeBgld => .zustellung
@@ -1108,6 +1117,7 @@ inductive Frei
 
 def frei : Zeile → Frei
   | .stmkDienstantritt | .stmkDienstpruefung => .offen
+  | .kovgKrankengeld | .kovgRuhen => .offen
   | .stmkStrafregisterauskunft => .keine
   | .bescheidbeschwerde | .polizeibeschwerde | .einspruchStrafverfuegung | .anonymverfuegung | .organmandat | .vorstellung | .vorlageantrag
   | .finanzamtBeschwerde | .finanzamtVorlage | .kuendigungsanfechtung | .sozialhilfeBeschwerdeBgld => .auchHeiligabend
@@ -1351,6 +1361,16 @@ theorem wirkt_neue (r : Grundlagen.Fristende.Regel) (k : Grundlagen.Fristende.Fr
       Grundlagen.GerichtsfristFruehjahr2020.letzterTag
         (fun a => AussStrG.Fristen.tagesfrist23 k a (dauer .rekursAusserstreit).zahl) t :=
   ⟨rfl, rfl, rfl, rfl, rfl⟩
+
+/-- Kriegsopferversorgung: sechs Wochen für das Krankengeld nach dem Ende der Leistungspflicht der Kasse (§ 26 Abs 3 KOVG) und
+drei Monate für den Bescheid über das Ruhen (§ 29 Abs 4 KOVG). -/
+theorem dauer_passt_kovg :
+    KOVG.Heilfuersorge.krankengeldAb true ⟨2026, 6, 30⟩ ((dauer .kovgKrankengeld).ab ⟨2026, 6, 30⟩) = some ⟨2026, 7, 1⟩ ∧
+    KOVG.Heilfuersorge.krankengeldAb true ⟨2026, 6, 30⟩ (((dauer .kovgKrankengeld).ab ⟨2026, 6, 30⟩).plusTage 1) =
+      some ⟨2026, 8, 12⟩ ∧
+    KOVG.Ruhen.bescheidAufAntrag ⟨2027, 1, 12⟩ ((dauer .kovgRuhen).ab ⟨2027, 1, 12⟩) = some .ja ∧
+    KOVG.Ruhen.bescheidAufAntrag ⟨2027, 1, 12⟩ (((dauer .kovgRuhen).ab ⟨2027, 1, 12⟩).plusTage 1) = some .nein := by
+  decide +kernel
 
 /-- Wohnen: ein Monat Kündigungsfrist (monatlicher Zins), drei Jahre zur Überprüfung. -/
 theorem wirkt_wohnen (k : Grundlagen.Fristende.Fristkalender) (v a : Datum) :
