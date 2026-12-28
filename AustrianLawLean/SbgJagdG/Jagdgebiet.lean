@@ -36,9 +36,20 @@ einen Jagdeinschluss bilden; dort auch: Längenzüge bewirken keine vollständig
 `jagdeinschluss` also: ohne Längenzug, ein Punktzusammenhang ist ohne Bedeutung (Eingabe `umschlossen`).
 VwGH Ra 2018/03/0035, ECLI:AT:VWGH:2018:RA2018030035.L12: Die Eignung zur Mitbewirtschaftung ist kein Zuteilungskriterium
 (`vorpachtberechtigt` kennt sie nicht).
-VwGH 2012/03/0132, ECLI:AT:VWGH:2014:2012030132.X01: Eine Abrundung darf nur für die laufende Jagdperiode verfügt werden, und
-für eine Abrundung nach § 18 Abs 2 während der laufenden Periode braucht es keinen einvernehmlichen Antrag
-(`abrundung_ohne_einvernehmen`). Die Entscheidung erging zur Fassung vor dem 1. März 2015.
+VwGH 2012/03/0132, ECLI:AT:VWGH:2014:2012030132.X01: Eine Abrundung darf nur für die laufende Jagdperiode verfügt werden
+(Fassung vor dem 1. März 2015; zum Einvernehmen siehe Spannungen).
+
+## Spannungen
+
+### Abrundung in der laufenden Jagdperiode: Verweis auf § 15 Abs 6 und Rechtssatz zur früheren Fassung
+**Art:** Novelle
+
+**Wortlaut:** § 18 Abs 2: „Für das Verfahren gilt § 15 Abs 4 bis 6 sinngemäß.“ § 15 Abs 6 in der geltenden Fassung lässt eine
+Wirkung während der laufenden Periode zu, wenn alle betroffenen Jagdgebietsinhaber und Jagdinhaber zustimmen (`LSB40016898`, `LSB40016896`).
+
+**Rechtsprechung:** VwGH 2012/03/0132, ECLI:AT:VWGH:2014:2012030132.X01: »für eine Abrundung nach § 18 Abs 2 Slbg JagdG 1993 während der laufenden Jagdperiode eine einvernehmliche Antragstellung iSd § 15 Abs 5 Slbg JagdG 1993 nicht erforderlich ist«
+
+**Modell:** ohne Zustimmung aller `offen` (`abrundung_ohne_einvernehmen`).
 
 ## Befunde
 
@@ -107,8 +118,8 @@ def jagdeinschluss (ha : Nat) (umschlossen teilsGemeindegrenze : Bool) : Bool :=
 structure Bewerber where
   /-- Kennung. -/
   nr : Nat
-  /-- Eigentums- oder Miteigentumsanteil an der Fläche des Einschlusses in Hektar. -/
-  anteilHa : Nat
+  /-- Eigentums- oder Miteigentumsanteil an der Fläche des Einschlusses in Quadratmetern (nicht gerundet). -/
+  anteilM2 : Nat
   /-- Zusammenhängende gemeinsame Grenze mit dem Einschluss in Metern. -/
   grenzeM : Nat
   /-- Die Voraussetzungen der Z 2 oder 3 (Agrargemeinschaft) sind erfüllt. -/
@@ -116,8 +127,8 @@ structure Bewerber where
 
 /-- § 17 Abs 3 Z 1 lit a und b (oder Z 2 bzw. 3 über `erfuellt`): Anteil mindestens ein Drittel, Grenze mindestens ein
 Fünftel des Umfangs. -/
-def qualifiziert (flaecheHa umfangM : Nat) (b : Bewerber) : Bool :=
-  b.erfuellt || (decide (flaecheHa ≤ 3 * b.anteilHa) && decide (umfangM ≤ 5 * b.grenzeM))
+def qualifiziert (flaecheM2 umfangM : Nat) (b : Bewerber) : Bool :=
+  b.erfuellt || (decide (flaecheM2 ≤ 3 * b.anteilM2) && decide (umfangM ≤ 5 * b.grenzeM))
 
 /-- Die Bewerber mit dem größten Wert `f`. -/
 def beste (f : Bewerber → Nat) (l : List Bewerber) : List Bewerber :=
@@ -126,13 +137,13 @@ def beste (f : Bewerber → Nat) (l : List Bewerber) : List Bewerber :=
 /-- § 17 Abs 3 und 3a: Wem steht das Vorpachtrecht zu? Ein einziges umgrenzendes Eigenjagdgebiet: dessen Inhaber. Sonst unter
 den Qualifizierten der größte Anteil, dann die längere Grenze; ohne Qualifizierte die längste Grenze. `none` heißt: Das Modell
 weiß es nicht (kein Bewerber oder Gleichstand in allen Merkmalen). -/
-def vorpachtberechtigt (stichtag : Datum) (flaecheHa umfangM : Nat) : List Bewerber → Option Nat
+def vorpachtberechtigt (stichtag : Datum) (flaecheM2 umfangM : Nat) : List Bewerber → Option Nat
   | [] => none
   | [b] => if Datum.lt stichtag seit2019 then none else some b.nr
   | l =>
     if Datum.lt stichtag seit2019 then none else
-      let q := l.filter (qualifiziert flaecheHa umfangM)
-      let k := if q.isEmpty then beste (·.grenzeM) l else beste (·.grenzeM) (beste (·.anteilHa) q)
+      let q := l.filter (qualifiziert flaecheM2 umfangM)
+      let k := if q.isEmpty then beste (·.grenzeM) l else beste (·.grenzeM) (beste (·.anteilM2) q)
       match k with
       | [b] => some b.nr
       | _ => none
@@ -151,19 +162,23 @@ Jagdinhaber zustimmen; sonst ab der nächsten. `none` vor dem 1. März 2015 (fr�
 def inLaufenderPeriodeMoeglich (stichtag : Datum) (zustimmungen : List Bool) : Option Bool :=
   if Datum.lt stichtag seit2015 then none else some (!zustimmungen.isEmpty && zustimmungen.all id)
 
-/-- § 18 Abs 2 iVm § 15 Abs 6: Ist eine Wirkung in der laufenden Periode möglich? Für die Abrundung ohne Zustimmung aller
-(VwGH 2012/03/0132), für die übrigen Feststellungen nur mit ihr. -/
-def laufendePeriodeOffen (stichtag : Datum) (abrundung : Bool) (zustimmungen : List Bool) : Option Bool :=
-  (inLaufenderPeriodeMoeglich stichtag zustimmungen).map (abrundung || ·)
+/-- § 18 Abs 2 iVm § 15 Abs 6: Ist eine Wirkung in der laufenden Periode möglich? Mit Zustimmung aller ja. Ohne sie bei
+einer Neufeststellung nein; bei einer Abrundung `offen`: Nach dem Wortlaut gilt § 15 Abs 6 sinngemäß, nach VwGH
+2012/03/0132 (zur früheren Fassung) braucht es kein Einvernehmen (siehe Dateikopf, Spannungen). -/
+def laufendePeriodeOffen (stichtag : Datum) (abrundung : Bool) (zustimmungen : List Bool) : Option Wertung :=
+  (inLaufenderPeriodeMoeglich stichtag zustimmungen).map fun alle =>
+    if alle then .ja else if abrundung then .offen else .nein
 
-/-- § 18 Abs 3: Kein betroffenes Jagdgebiet darf nach der Abrundung unter 115 ha sinken (Größen nachher in Hektar). -/
-def abrundungZulaessig (nachherHa : List Nat) : Bool :=
-  nachherHa.all fun h => 115 ≤ h
+/-- § 18 Abs 3: Ist das Mindestausmaß gewahrt? Kein betroffenes Jagdgebiet darf durch die Abrundung unter 115 ha
+herabgesetzt werden (Paare aus Größe vorher und nachher in Hektar, abgerundet). Ein schon kleineres Gebiet, das nicht
+verkleinert wird, wird nicht herabgesetzt. `true` heißt nicht, dass die Abrundung im Übrigen zulässig ist. -/
+def mindestmassGewahrt (gebiete : List (Nat × Nat)) : Bool :=
+  gebiete.all fun g => decide (115 ≤ g.2) || decide (g.1 ≤ g.2)
 
 /-- § 18 Abs 1: Die Jagdbehörde kann eine angezeigte Vereinbarung bei Verstoß gegen Abs 3 binnen zwei Monaten für
 ungültig erklären (**Lesart**: Beginn mit dem Einlangen der Anzeige). `nein`, wenn kein Verstoß vorliegt. -/
-def ungueltigErklaerungNochMoeglich (angezeigt heute : Datum) (nachherHa : List Nat) : Wertung :=
-  (Wertung.ofBool !(abrundungZulaessig nachherHa)).und
+def ungueltigErklaerungNochMoeglich (angezeigt heute : Datum) (gebiete : List (Nat × Nat)) : Wertung :=
+  (Wertung.ofBool !(mindestmassGewahrt gebiete)).und
     (rechtzeitigMitOderOhneVerschiebung (Datum.plusMonate angezeigt 2) heute)
 
 /-! ## Sätze und Beispiele -/
@@ -174,8 +189,10 @@ theorem einschluss_grenze : jagdeinschluss 114 true false = true ∧ jagdeinschl
 /-- Ohne Umschließung und ohne Gemeindegrenze gibt es keinen Einschluss, wie klein die Fläche auch ist. -/
 theorem einschluss_braucht_umgrenzung (ha : Nat) : jagdeinschluss ha false false = false := by simp [jagdeinschluss]
 
-/-- § 18 Abs 3: 115 ha reichen, 114 ha nicht; ein einziges zu kleines Gebiet genügt für die Unzulässigkeit. -/
-theorem abrundung_grenze : abrundungZulaessig [115, 400] = true ∧ abrundungZulaessig [400, 114] = false := by decide
+/-- § 18 Abs 3: Herabsetzen auf 115 ha ist möglich, auf 114 ha nicht; ein schon kleineres Gebiet, das nicht verkleinert
+wird, verstößt nicht. -/
+theorem abrundung_grenze : mindestmassGewahrt [(200, 115), (400, 485)] = true ∧
+    mindestmassGewahrt [(400, 486), (200, 114)] = false ∧ mindestmassGewahrt [(100, 100)] = true := by decide
 
 /-- § 17 Abs 3a: Sind Anteil und Grenze gleich, gibt das Modell keinen Berechtigten an. -/
 theorem vorpacht_gleichstand :
@@ -220,20 +237,17 @@ example : inLaufenderPeriodeMoeglich ⟨2026, 1, 1⟩ [true, true] = some true �
     inLaufenderPeriodeMoeglich ⟨2026, 1, 1⟩ [] = some false ∧ inLaufenderPeriodeMoeglich ⟨2015, 2, 28⟩ [true] = none ∧
     inLaufenderPeriodeMoeglich ⟨2015, 3, 1⟩ [true] = some true := by decide
 
-/-- Rechtsprechungssatz (VwGH 2012/03/0132, ECLI:AT:VWGH:2014:2012030132.X01): Die Abrundung braucht für die laufende
-Periode kein Einvernehmen, auch wenn jemand widerspricht; eine Neufeststellung braucht es. -/
-theorem abrundung_ohne_einvernehmen (z : List Bool) :
-    laufendePeriodeOffen ⟨2026, 1, 1⟩ true z = some true ∧
-    laufendePeriodeOffen ⟨2026, 1, 1⟩ false [true, false] = some false := by
-  refine ⟨?_, by decide⟩
-  have h : Datum.lt ⟨2026, 1, 1⟩ seit2015 = false := by decide
-  simp [laufendePeriodeOffen, inLaufenderPeriodeMoeglich, h]
-example : laufendePeriodeOffen ⟨2026, 1, 1⟩ false [true, true] = some true ∧
+/-- Rechtsprechungssatz (VwGH 2012/03/0132, ECLI:AT:VWGH:2014:2012030132.X01): Widerspricht jemand, ist eine
+Neufeststellung in der laufenden Periode ausgeschlossen, eine Abrundung bleibt offen. -/
+theorem abrundung_ohne_einvernehmen :
+    laufendePeriodeOffen ⟨2026, 1, 1⟩ true [true, false] = some .offen ∧
+    laufendePeriodeOffen ⟨2026, 1, 1⟩ false [true, false] = some .nein := by decide
+example : laufendePeriodeOffen ⟨2026, 1, 1⟩ false [true, true] = some .ja ∧
     laufendePeriodeOffen ⟨2015, 2, 28⟩ true [] = none := by decide
 
 /-- § 18 Abs 1: Zwei Monate nach der Anzeige noch möglich, danach nicht; ohne Verstoß nie. -/
-example : ungueltigErklaerungNochMoeglich ⟨2026, 1, 9⟩ ⟨2026, 3, 9⟩ [100, 500] = .ja ∧
-    ungueltigErklaerungNochMoeglich ⟨2026, 1, 9⟩ ⟨2026, 3, 10⟩ [100, 500] = .nein ∧
-    ungueltigErklaerungNochMoeglich ⟨2026, 1, 9⟩ ⟨2026, 2, 1⟩ [200, 500] = .nein := by decide +kernel
+example : ungueltigErklaerungNochMoeglich ⟨2026, 1, 9⟩ ⟨2026, 3, 9⟩ [(200, 100), (400, 500)] = .ja ∧
+    ungueltigErklaerungNochMoeglich ⟨2026, 1, 9⟩ ⟨2026, 3, 10⟩ [(200, 100), (400, 500)] = .nein ∧
+    ungueltigErklaerungNochMoeglich ⟨2026, 1, 9⟩ ⟨2026, 2, 1⟩ [(300, 200), (400, 500)] = .nein := by decide +kernel
 
 end AustrianLawLean.SbgJagdG.Jagdgebiet

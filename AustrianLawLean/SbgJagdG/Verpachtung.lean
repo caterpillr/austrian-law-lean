@@ -1,7 +1,7 @@
 import AustrianLawLean.Grundlagen.Fristende
 
 /-!
-# Salzburger Jagdgesetz 1993: Verpachtung der Gemeinschaftsjagd, Versteigerung, freies Übereinkommen, Kaution und Pachtzins (§§ 24, 28 bis 34)
+# Salzburger Jagdgesetz 1993: Verpachtung der Gemeinschaftsjagd, Versteigerung, freies Übereinkommen, Kaution und Pachtzins (§§ 28 bis 34)
 
 Fassung: RIS, geltende Fassung am 28. Dezember 2026 (CC BY 4.0). Jagdgesetz 1993 (Gesetzesnummer 10000930): § 28
 (`LSB40016901`), § 29 (`LSB40016902`), § 30 (`LSB40016903`), § 31 (`LSB40016904`), § 32 (`LSB40016905`), § 33
@@ -46,7 +46,8 @@ bis 34: keine Treffer.
 ## Nicht modelliert
 
 * Eine Neufestsetzung des Betrags des § 34 Abs 3 durch Verordnung der Landesregierung: nicht gesucht.
-* § 24 (Grundsatz der ungeteilten Verpachtung), § 28 Abs 3 und 4 (Inhalt der Pachtbedingungen), § 29 Abs 3, 5 und 7 bis 9.
+* § 24 (Grundsatz der ungeteilten Verpachtung; Abs 2 letzter Satz: Zupachtverträge enden mit dem vorzeitigen Ende der Pacht
+  im angrenzenden Gebiet), § 30 Abs 3 Satz 4 bis 6 (Feststellung binnen vier Wochen, Rücknahme der Widersprüche), § 28 Abs 3 und 4 (Inhalt der Pachtbedingungen), § 29 Abs 3, 5 und 7 bis 9.
 * § 30 Abs 3 Satz 1 und 3 (Inhalt des Widerspruchs, Miteigentümer: als Zahl der Stimmen und Fläche Eingabe).
 * § 31 Abs 1 (Inhalt des Vertrags außer der Schriftlichkeit) und Abs 3 (Kosten), § 32 Abs 2 und 3, § 34 Abs 2, 4 und 5.
 
@@ -120,7 +121,7 @@ structure Widerspruch where
   eigentuemer : Nat
   /-- Widersprechende Eigentümer. -/
   gegen : Nat
-  /-- Grundflächen nach § 19 Abs 1 insgesamt. -/
+  /-- Grundflächen nach § 19 Abs 1 insgesamt, in Quadratmetern (nicht gerundet). -/
   flaeche : Nat
   /-- Fläche der Widersprechenden. -/
   gegenFlaeche : Nat
@@ -146,9 +147,10 @@ def neuerBeschlussRechtzeitig (rechtskraft angezeigt : Datum) : Wertung :=
 
 /-! ## Vertrag, Kaution, Pachtzins (§§ 31 bis 33) -/
 
-/-- § 31 Abs 1: Mündliche Vereinbarungen sind unwirksam. -/
-def vereinbarungWirksam (stichtag : Datum) (schriftlich : Bool) : Option Bool :=
-  if Datum.lt stichtag seit2015 then none else some schriftlich
+/-- § 31 Abs 1: Mündliche Vereinbarungen sind unwirksam. Über schriftliche sagt der Satz nichts (`offen`; unwirksam sind etwa
+auch die des § 28 Abs 4 lit b und § 35 Abs 1). -/
+def vereinbarungWirksam (stichtag : Datum) (schriftlich : Bool) : Option Wertung :=
+  if Datum.lt stichtag seit2015 then none else some (if schriftlich then .offen else .nein)
 
 /-- § 31 Abs 2: Vorlage binnen vier Wochen nach Unterfertigung. -/
 def vertragVorgelegtRechtzeitig (unterfertigt vorgelegt : Datum) : Wertung :=
@@ -161,10 +163,13 @@ def geaenderterVertragRechtzeitig (auftrag vorgelegt : Datum) : Wertung :=
 /-- § 32 Abs 1: Die Kaution (ein Jahrespachtzins) ist binnen vier Wochen nach Abschluss zu leisten. -/
 def kautionRechtzeitig (abschluss geleistet : Datum) : Wertung := bisZivil (Datum.plusTage abschluss 28) geleistet
 
-/-- § 32 Abs 4: Muss die Kaution ergänzt werden: Sie ist durch Verwendung unter den jährlichen Pachtzins gesunken. -/
-def ergaenzungNoetig (kautionCent jahreszinsCent : Nat) : Bool := decide (kautionCent < jahreszinsCent)
+/-- § 32 Abs 4: Muss die Kaution ergänzt werden? Ja, wenn sie infolge ihrer Verwendung unter den jährlichen Pachtzins
+gesunken ist. Liegt sie aus anderem Grund darunter (etwa höherer Pachtzins), sagt der Absatz nichts (`offen`). -/
+def ergaenzungNoetig (kautionCent jahreszinsCent : Nat) (durchVerwendung : Bool) : Wertung :=
+  if kautionCent < jahreszinsCent then (if durchVerwendung then .ja else .offen) else .nein
 
-/-- § 32 Abs 4: Ergänzung auf die ursprüngliche Höhe binnen vier Wochen nach schriftlicher Aufforderung. -/
+/-- § 32 Abs 4: Ergänzung auf die ursprüngliche Höhe binnen vier Wochen nach schriftlicher Aufforderung (**Annahme**: die
+Aufforderung der Jagdkommission war schriftlich). -/
 def ergaenzungRechtzeitig (aufforderung geleistet : Datum) : Wertung := bisZivil (Datum.plusTage aufforderung 28) geleistet
 
 /-- § 32 Abs 5: Die Kaution ist sechs Monate nach Ablauf der Pachtzeit zurückzustellen, soweit sie nicht beansprucht
@@ -178,7 +183,7 @@ def rueckstellungFaellig (ablauf : Datum) : Datum := Datum.plusMonate ablauf 6
 § 903 ABGB). -/
 def pachtzinsRechtzeitig (jahr : Nat) (gezahlt : Datum) : Wertung := bisZivil ⟨jahr, 1, 31⟩ gezahlt
 
-/-- § 33 Abs 2: Nachzahlung binnen vier Wochen nach der schriftlichen Aufforderung. -/
+/-- § 33 Abs 2: Nachzahlung binnen vier Wochen nach der Aufforderung (**Annahme**: sie war schriftlich). -/
 def nachzahlungRechtzeitig (aufforderung gezahlt : Datum) : Wertung := bisZivil (Datum.plusTage aufforderung 28) gezahlt
 
 /-! ## Verteilung des Pachtzinses (§ 34) -/
@@ -238,8 +243,9 @@ example : pachtzinsRechtzeitig 2026 ⟨2026, 2, 2⟩ = .ja ∧ pachtzinsRechtzei
     ergaenzungRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 30⟩ = .ja ∧ nachzahlungRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 31⟩ = .nein := by
   decide +kernel
 /-- § 31 und § 32. -/
-example : vereinbarungWirksam ⟨2026, 1, 1⟩ false = some false ∧ vereinbarungWirksam ⟨2026, 1, 1⟩ true = some true ∧
-    vereinbarungWirksam ⟨2015, 2, 28⟩ true = none ∧ ergaenzungNoetig 999 1000 = true ∧ ergaenzungNoetig 1000 1000 = false ∧
+example : vereinbarungWirksam ⟨2026, 1, 1⟩ false = some .nein ∧ vereinbarungWirksam ⟨2026, 1, 1⟩ true = some .offen ∧
+    vereinbarungWirksam ⟨2015, 2, 28⟩ true = none ∧ ergaenzungNoetig 999 1000 true = .ja ∧
+    ergaenzungNoetig 1000 1000 true = .nein ∧ ergaenzungNoetig 999 1000 false = .offen ∧
     rueckzustellen 100000 30000 = 70000 ∧ rueckzustellen 100000 120000 = 0 ∧
     rueckstellungFaellig ⟨2026, 12, 31⟩ = ⟨2027, 6, 30⟩ := by decide +kernel
 
