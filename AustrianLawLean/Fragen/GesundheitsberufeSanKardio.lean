@@ -57,6 +57,6 @@ open AustrianLawLean.KardioG.Ausbildung in
 /-- **Frage:** Eine Ausbildung zum Kardiotechniker im Inland hat 17 Monate gedauert und wurde vor dem 1. Jänner 1999
 abgeschlossen. Wird sie anerkannt?
 **Antwort:** Nein, nach dem Modell: Anerkennung verlangt mindestens 18 Monate (§ 35 Abs 1 KTG). -/
-theorem frage_anerkennung_kardio : anerkennbarVorInkraft 17 = false := by decide
+theorem frage_anerkennung_kardio : anerkennbarVorInkraft ⟨1998, 1, 1⟩ ⟨1999, 5, 31⟩ = false := by decide
 
 end AustrianLawLean.Fragen.GesundheitsberufeSanKardio

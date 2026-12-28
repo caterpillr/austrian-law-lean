@@ -62,6 +62,10 @@ namespace AustrianLawLean.KardioG.Berufsberechtigung
 
 open AustrianLawLean.Grundlagen
 
+/-- Inkrafttreten des Kardiotechnikergesetzes: 1. Jänner 1999 (§ 36 Abs 1 KTG). Verurteilungen davor sind nach den
+Übergangsbestimmungen zu beurteilen (§ 35, nicht modelliert). -/
+def inkrafttreten : Datum := ⟨1999, 1, 1⟩
+
 /-- Der Tag, an dem eine Freiheitsstrafe „mehr als einjährig“ wird (Lesart): der Tag, der dem Beginn im Folgejahr entspricht.
 Gibt es ihn nicht (29. Februar), gilt der 1. März des Folgejahres. -/
 def jahresanker (von : Datum) : Datum :=
@@ -80,6 +84,13 @@ Die Tatsachen sind Pflichtfelder: keine Voreinstellung. -/
 def ausschlussgrundAbs2 (vorsaetzlich mehrAlsEinJahr' ungetilgt : Bool) (befuerchtung : Wertung.Wertung) :
     Wertung.Wertung :=
   if vorsaetzlich && mehrAlsEinJahr' && ungetilgt then befuerchtung else Wertung.Wertung.nein
+
+/-- Ausschlussgrund ab dem Inkrafttreten: beginnt die Freiheitsstrafe vor dem 1. Jänner 1999, gibt es kein Ergebnis (`none`, offen);
+ab dem Inkrafttreten gilt `ausschlussgrundAbs2`. -/
+def ausschlussgrundAbs2Ab (von bis : Datum) (vorsaetzlich ungetilgt : Bool) (befuerchtung : Wertung.Wertung) :
+    Option Wertung.Wertung :=
+  if Datum.lt von inkrafttreten then none
+  else some (ausschlussgrundAbs2 vorsaetzlich (mehrAlsEinJahr von bis) ungetilgt befuerchtung)
 
 /-! ## Beispiele und Grenzen (beidseitig) -/
 
@@ -122,5 +133,11 @@ theorem ausschlussgrund_braucht_befuerchtung (v m u : Bool) :
 theorem getilgt_kein_ausschluss (v m : Bool) (b : Wertung.Wertung) :
     ausschlussgrundAbs2 v m false b = .nein := by
   simp [ausschlussgrundAbs2]
+
+/-- Verurteilung mit Beginn vor dem Inkrafttreten: kein Ergebnis (`none`). -/
+example : ausschlussgrundAbs2Ab ⟨1998, 12, 1⟩ ⟨1999, 12, 31⟩ true true .ja = none := by decide
+
+/-- Verurteilung ab dem Inkrafttreten, mehr als einjährig, nicht getilgt, Befürchtung ja: `ja`. -/
+example : ausschlussgrundAbs2Ab ⟨1999, 1, 1⟩ ⟨2000, 6, 1⟩ true true .ja = some .ja := by decide
 
 end AustrianLawLean.KardioG.Berufsberechtigung
