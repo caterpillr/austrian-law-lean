@@ -81,7 +81,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-28",
       "dateien": [
-        "AustrianLawLean/ASchG/Arbeitgeberpflichten.lean"
+        "AustrianLawLean/ASchG/Arbeitgeberpflichten.lean",
+        "AustrianLawLean/ASchG/UntersuchungBeurteilung.lean"
       ]
     },
     {
@@ -199,7 +200,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-28",
       "dateien": [
-        "AustrianLawLean/ASchG/Arbeitnehmerpflichten.lean"
+        "AustrianLawLean/ASchG/Arbeitnehmerpflichten.lean",
+        "AustrianLawLean/ASchG/Laerm.lean"
       ]
     },
     {

@@ -3,7 +3,7 @@ import AustrianLawLean.Grundlagen.Wertung
 /-!
 # Lärm am Arbeitsplatz (§ 65 ASchG)
 
-Fassung: RIS, ArbeitnehmerInnenschutzgesetz (Gesetzesnummer `10008910`), geltende Fassung am 28. Dezember 2026. § 65 (`NOR12108962`).
+Fassung: RIS, ArbeitnehmerInnenschutzgesetz (Gesetzesnummer `10008910`), geltende Fassung am 28. Dezember 2026. § 15 (`NOR40144395`), § 65 (`NOR12108962`).
 
 Dazu aus der Verordnung Lärm und Vibrationen (BGBl. II Nr. 22/2006): § 3 (`NOR40075155`), § 4 (`NOR40110592`), § 5 (`NOR40075157`), § 8 (`NOR40075160`), § 9 (`NOR40075161`), § 14 (`NOR40075166`), § 17 (`NOR40110594`).
 
@@ -24,7 +24,8 @@ Gesucht am 28. Dezember 2026 (nur Rechtssätze): VwGH, OGH und VfGH zu `ASchG §
 
 ## Zweifel
 
-* **Zwischen 80 und 85 Dezibel:** Die Verordnung schreibt das Tragen des Gehörschutzes erst über 85 Dezibel vor. § 69 Abs 3 ASchG verpflichtet Beschäftigte aber allgemein, ihre Schutzausrüstung zu benutzen. Das Ergebnis ist `offen`.
+* **Zwischen 80 und 85 Dezibel:** Die Verordnung schreibt das Tragen des Gehörschutzes erst über 85 Dezibel vor. § 69 Abs 3 ASchG verpflichtet Beschäftigte aber allgemein, ihre Schutzausrüstung zu benutzen. Das Ergebnis ist `offen`. Hat der Arbeitgeber es angewiesen, ist das Tragen Pflicht (§ 15 Abs 2 ASchG).
+* **Anweisung bei höchstens 80 Dezibel:** Dort verlangt das Gesetz keinen Gehörschutz. Ob eine Anweisung schon nach dem ASchG bindet, ist `offen`. Sie kann nach dem Arbeitsvertrag gelten.
 * **Büros aus der Zeit vor 26. Jänner 2006:** Für einfache Büroarbeit gilt dort die Grenze von 70 Dezibel (§ 17 Abs 6 der Verordnung).
 
 ## Nicht modelliert
@@ -67,8 +68,8 @@ def ueberGrenzwert (b : Belastung) : Bool := massgeblich b > 850 || b.spitze > 1
 inductive Massnahme where
   | informieren
   | gehoerschutzBereitstellen
-  /-- Pflicht der Beschäftigten. -/
-  | gehoerschutzTragen
+  /-- Pflicht der Beschäftigten. `angewiesen`: Der Arbeitgeber hat das Tragen angeordnet oder in der Unterweisung verlangt. -/
+  | gehoerschutzTragen (angewiesen : Bool)
   | bereichKennzeichnen
   /-- `moeglichUndGerechtfertigt`: technisch möglich und wegen der Gefahr gerechtfertigt. -/
   | bereichAbgrenzen (moeglichUndGerechtfertigt : Wertung)
@@ -77,7 +78,7 @@ inductive Massnahme where
   | verzeichnis
   deriving DecidableEq, Repr
 
-/-- § 65 Abs 4 mit §§ 8, 9 und 14 der Verordnung: Ist diese Maßnahme nötig?
+/-- § 65 Abs 4 und § 15 Abs 2 mit §§ 8, 9 und 14 der Verordnung: Ist diese Maßnahme nötig?
     * @key 10008910/p65/abs4/satz1
     * @key 10008910/p65/abs4/satz2
     * @key 10008910/p65/abs4/z1
@@ -88,7 +89,8 @@ inductive Massnahme where
     * @key 10008910/p65/abs4/z6/satz1 -/
 def noetig (b : Belastung) : Massnahme → Wertung
   | .informieren | .gehoerschutzBereitstellen => Wertung.ofBool (ueberAusloesewert b)
-  | .gehoerschutzTragen => if ueberGrenzwert b then .ja else if ueberAusloesewert b then .offen else .nein
+  | .gehoerschutzTragen angewiesen =>
+    if ueberGrenzwert b || (angewiesen && ueberAusloesewert b) then .ja else if angewiesen || ueberAusloesewert b then .offen else .nein
   | .bereichKennzeichnen | .programm | .verzeichnis => Wertung.ofBool (ueberGrenzwert b)
   | .bereichAbgrenzen m => Wertung.und (Wertung.ofBool (ueberGrenzwert b)) m
 
@@ -125,10 +127,11 @@ def verzeichnisBei (endeDerBelastung : Bool) : Verbleib := if endeDerBelastung t
     * @key 10008910/p65/abs4/z6/satz4 -/
 def zugang (imVerzeichnis eigeneAngaben : Bool) : Bool := imVerzeichnis && eigeneAngaben
 
-/-- **Gehörschutz:** Über 80 Dezibel muss ihn der Betrieb bereitstellen, über 85 muss man ihn tragen. Genau 80 und genau 85 Dezibel sind noch nicht darüber. -/
+/-- **Gehörschutz:** Über 80 Dezibel muss ihn der Betrieb bereitstellen, über 85 muss man ihn tragen, dazwischen sicher, wenn es der Arbeitgeber anweist. Genau 80 und genau 85 Dezibel sind noch nicht darüber. -/
 theorem gehoerschutz_ab_80_pflicht_ab_85 :
     noetig ⟨800, none, 0⟩ .gehoerschutzBereitstellen = .nein ∧ noetig ⟨801, none, 0⟩ .gehoerschutzBereitstellen = .ja ∧ noetig ⟨801, none, 0⟩ .informieren = .ja ∧
-    noetig ⟨800, none, 0⟩ .gehoerschutzTragen = .nein ∧ noetig ⟨850, none, 0⟩ .gehoerschutzTragen = .offen ∧ noetig ⟨851, none, 0⟩ .gehoerschutzTragen = .ja := by decide
+    noetig ⟨800, none, 0⟩ (.gehoerschutzTragen false) = .nein ∧ noetig ⟨850, none, 0⟩ (.gehoerschutzTragen false) = .offen ∧ noetig ⟨851, none, 0⟩ (.gehoerschutzTragen false) = .ja ∧
+    noetig ⟨801, none, 0⟩ (.gehoerschutzTragen true) = .ja ∧ noetig ⟨800, none, 0⟩ (.gehoerschutzTragen true) = .offen := by decide
 
 /-- **Über 85 Dezibel:** Dann braucht es Kennzeichnung, Programm und Verzeichnis. Abgrenzen muss der Betrieb nur, wenn es möglich und gerechtfertigt ist. -/
 theorem mehr_pflichten_ueber_85 :

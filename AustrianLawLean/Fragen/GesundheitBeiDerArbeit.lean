@@ -28,14 +28,14 @@ theorem frage_schweissen_untersuchung :
     stoffUntersuchung .schweissrauch { halberTag with nachweis := .gemessen } = false ∧ stoffUntersuchung .schweissrauch { halberTag with minuten := 60, krebserzeugend := true } = true := by decide
 
 open ASchG.UntersuchungBeurteilung in
-/-- **Frage:** Erfährt mein Chef in Österreich, was bei der Untersuchung herausgekommen ist? **Antwort:** Den Befund bekommt er vom Arzt nicht. Bei einer Pflichtuntersuchung teilt ihm der Arzt nur schriftlich mit, wenn Sie geeignet sind (§ 52 ASchG). Sind Sie nicht geeignet, entscheidet das Arbeitsinspektorat mit Bescheid, und an diesem Verfahren ist auch Ihr Chef beteiligt. Medizinische Geheimnisse erfährt er dort nur mit Ihrer Zustimmung (§ 53 Abs 3 ASchG). -/
+/-- **Frage:** Erfährt mein Chef in Österreich, was bei der Untersuchung herausgekommen ist? **Antwort:** Den Befund bekommt er vom Arzt nicht. Bei einer Pflichtuntersuchung teilt ihm der Arzt schriftlich mit, wenn Sie geeignet sind (§ 52 ASchG). Sind Sie nicht geeignet, muss ihm der Arzt sagen, dass die Gefahren neu zu beurteilen sind. Dann entscheidet das Arbeitsinspektorat mit Bescheid, und an diesem Verfahren ist auch Ihr Chef beteiligt. Medizinische Geheimnisse erfährt er dort nur mit Ihrer Zustimmung (§ 53 Abs 3 ASchG). -/
 theorem frage_chef_befund :
-    arztGibt .eignung .befund .arbeitgeber = .keine ∧ arztGibt .eignung .geeignet .arbeitgeber = .vonSichAus ∧ arztGibt .eignung .nichtGeeignet .arbeitgeber = .keine ∧ arbeitgeberErfaehrt true false = false := by decide
+    arztGibt .eignung .befund .arbeitgeber = .keine ∧ arztGibt .eignung .geeignet .arbeitgeber = .vonSichAus ∧ arztGibt .eignung .nichtGeeignet .arbeitgeber = .keine ∧ arztGibt .eignung .gefahrenPruefen .arbeitgeber = .vonSichAus ∧ arbeitgeberErfaehrt true false = false := by decide
 
 open ASchG.UntersuchungBeurteilung in
-/-- **Frage:** Der Arzt hat mich für nicht geeignet erklärt. Darf ich in Österreich trotzdem weiterarbeiten? **Antwort:** Mit dieser Tätigkeit nicht mehr, sobald ein Bescheid des Arbeitsinspektorats das feststellt und wirksam ist (§ 54 ASchG). Eine Beschwerde schiebt das nicht auf. Was bis zum Bescheid gilt, regelt das Gesetz nicht klar. Andere Arbeiten sind davon nicht betroffen. -/
+/-- **Frage:** Der Arzt hat mich für nicht geeignet erklärt. Darf ich in Österreich trotzdem weiterarbeiten? **Antwort:** Mit dieser Tätigkeit nicht mehr, sobald ein Bescheid des Arbeitsinspektorats das feststellt und wirksam ist (§ 54 ASchG). Eine Beschwerde schiebt das nicht auf. Weiß Ihr Betrieb, dass Sie dabei besonders gefährdet wären, gilt das Verbot schon vorher (§ 6 Abs 3 ASchG). Sonst regelt das Gesetz nicht klar, was bis zum Bescheid gilt. Andere Arbeiten sind davon nicht betroffen. -/
 theorem frage_nicht_geeignet :
-    verboten ⟨⟨2027, 3, 1⟩, none, none, none, none⟩ ⟨2027, 3, 1⟩ = .ja ∧ verbotenOhneBescheid .arztSagtNichtGeeignet = .offen ∧ beschwerdeSchiebtAuf .eignung = .nein := by decide +kernel
+    verboten ⟨⟨2027, 3, 1⟩, none, none, none, none⟩ ⟨2027, 3, 1⟩ = .ja ∧ verbotenOhneBescheid .arztSagtNichtGeeignet .ja true = .ja ∧ verbotenOhneBescheid .arztSagtNichtGeeignet .offen false = .offen ∧ beschwerdeSchiebtAuf .eignung = .nein := by decide +kernel
 
 open ASchG.UntersuchungKosten in
 /-- **Frage:** Muss ich die Untersuchung für meine Arbeit in Österreich selbst zahlen und dafür Urlaub nehmen? **Antwort:** Nein, zahlen muss der Arbeitgeber oder eine Versicherung (§ 57 ASchG). Findet die Untersuchung während der betrieblichen Arbeitszeit statt, bekommen Sie bezahlt frei (§ 58 Abs 2 ASchG). Für Termine außerhalb dieser Zeit sagt das Gesetz nichts. -/
@@ -43,25 +43,26 @@ theorem frage_untersuchung_kosten_und_zeit :
     zahlt .eignung false = .arbeitgeber ∧ zahlt .besondere false = .arbeitgeber ∧ zahlt .besondere true = .versicherung ∧ bezahltFrei true = .ja ∧ bezahltFrei false = .offen := by decide
 
 open ASchG.Gesundheitsuntersuchungen in
-/-- **Frage:** Ich bin 52 und arbeite regelmäßig in der Nacht. Kann ich mich in Österreich auf Kosten der Firma untersuchen lassen? **Antwort:** Ja, auf Ihren Wunsch vor Beginn und dann jedes Jahr. Jüngere können das alle zwei Jahre, nach zehn Jahren Nachtarbeit auch jedes Jahr (§ 51 ASchG, § 12b AZG). Regelmäßig heißt mindestens drei Stunden zwischen 22 und 6 Uhr, 30 solche Nächte im Jahr genügen auch. -/
+/-- **Frage:** Ich bin 52 und arbeite regelmäßig in der Nacht. Kann ich mich in Österreich auf Kosten der Firma untersuchen lassen? **Antwort:** Ja, auf Ihren Wunsch vor Beginn und dann jedes Jahr. Jüngere können das alle zwei Jahre, nach zehn Jahren Nachtarbeit auch jedes Jahr (§ 51 ASchG, § 12b AZG). Nachtarbeit heißt mindestens drei Stunden zwischen 22 und 6 Uhr. Es genügt, wenn Sie sie regelmäßig oder in mindestens 30 Nächten im Jahr leisten. -/
 theorem frage_nachtarbeit_untersuchung :
     aufWunsch (.nachtarbeit .ja 0) = .ja ∧ aufWunsch (.nachtarbeit .nein 30) = .ja ∧ wunschMonate (.nachtarbeit .ja 0) 52 1 = some 12 ∧ wunschMonate (.nachtarbeit .ja 0) 40 1 = some 24 ∧ wunschMonate (.nachtarbeit .ja 0) 40 10 = some 12 := by decide
 
 /-! ## Lärm, Hitze und schwere Arbeit -/
 
 open ASchG.Laerm in
-/-- **Frage:** In unserer Werkstatt in Österreich ist es sehr laut. Ab wann muss ich Gehörschutz tragen? **Antwort:** Sicher ab mehr als 85 Dezibel im Tagesschnitt. Bereitstellen muss ihn der Betrieb schon ab mehr als 80 Dezibel (§ 65 ASchG, § 14 der Verordnung Lärm und Vibrationen). Ob Sie ihn dazwischen tragen müssen, ist nicht klar geregelt. Sehr laute Spitzen über 135 oder 137 Dezibel zählen extra. -/
+/-- **Frage:** In unserer Werkstatt in Österreich ist es sehr laut. Ab wann muss ich Gehörschutz tragen? **Antwort:** Sicher ab mehr als 85 Dezibel im Tagesschnitt. Bereitstellen muss ihn der Betrieb schon ab mehr als 80 Dezibel (§ 65 ASchG, § 14 der Verordnung Lärm und Vibrationen). Dazwischen müssen Sie ihn tragen, wenn es der Arbeitgeber anweist (§ 15 Abs 2 ASchG), sonst ist es nicht klar geregelt. Sehr laute Spitzen über 135 oder 137 Dezibel zählen extra. -/
 theorem frage_gehoerschutz :
-    noetig ⟨860, none, 0⟩ .gehoerschutzTragen = .ja ∧ noetig ⟨820, none, 0⟩ .gehoerschutzBereitstellen = .ja ∧ noetig ⟨820, none, 0⟩ .gehoerschutzTragen = .offen ∧ noetig ⟨700, none, 1371⟩ .gehoerschutzTragen = .ja := by decide
+    noetig ⟨860, none, 0⟩ (.gehoerschutzTragen false) = .ja ∧ noetig ⟨820, none, 0⟩ .gehoerschutzBereitstellen = .ja ∧ noetig ⟨820, none, 0⟩ (.gehoerschutzTragen true) = .ja ∧ noetig ⟨820, none, 0⟩ (.gehoerschutzTragen false) = .offen ∧ noetig ⟨700, none, 1371⟩ (.gehoerschutzTragen false) = .ja := by decide
 
 open ASchG.Laerm in
 /-- **Frage:** Wie laut darf es in Österreich im Büro sein? **Antwort:** Wo überwiegend geistig gearbeitet wird, höchstens 50 Dezibel, bei einfacher Büroarbeit 65. Lärm von draußen zählt mit (§ 5 der Verordnung Lärm und Vibrationen). Für Räume, die schon vor 26. Jänner 2006 für einfache Büroarbeit verwendet wurden, gelten 70 Dezibel. -/
 theorem frage_laerm_im_buero : raumgrenze .geistigeArbeit = 500 ∧ raumgrenze (.einfacheBueroarbeit false) = 650 ∧ raumgrenze (.einfacheBueroarbeit true) = 700 := by decide
 
 open ASchG.HitzeUndVibration in
-/-- **Frage:** Wir arbeiten im Sommer auf der Baustelle in der prallen Sonne. Was muss die Firma in Österreich tun? **Antwort:** Ab einer Hitzewarnung der Stufe 2 (gelb) muss sie ihre festgelegten Maßnahmen gegen Hitze und Sonne umsetzen, etwa früher beginnen oder Schatten schaffen (§ 4 der Hitzeschutzverordnung). Bei Hitze muss sie auch Trinkwasser oder ein anderes alkoholfreies Getränk bereitstellen (§ 5). Eine Temperatur, ab der Sie automatisch freibekommen, nennt die Verordnung nicht. -/
+/-- **Frage:** Wir arbeiten im Sommer auf der Baustelle in der prallen Sonne. Was muss die Firma in Österreich tun? **Antwort:** Ab einer Hitzewarnung der Stufe 2 (gelb) muss sie ihre festgelegten Maßnahmen gegen Hitze und Sonne umsetzen, etwa früher beginnen oder Schatten schaffen (§ 4 der Hitzeschutzverordnung). Auch ohne Warnung muss sie bei Hitze Getränke bereitstellen und gegen die Sonne Kleidung mit UV-Schutz, mindestens T-Shirt und kurze Hose (§ 5). Eine Temperatur, ab der Schluss ist, nennt die Verordnung nicht. Für Schlechtwetter am Bau gibt es eigene Regeln. -/
 theorem frage_hitze_auf_der_baustelle :
-    umsetzen (verordnungGilt ⟨2027, 7, 15⟩ true .ja .nein) .gelb = .ja ∧ umsetzen (verordnungGilt ⟨2027, 7, 15⟩ true .ja .nein) .keine = .nein := by decide +kernel
+    umsetzen (verordnungGilt ⟨2027, 7, 15⟩ true .ja .nein) .gelb = .ja ∧ umsetzen (verordnungGilt ⟨2027, 7, 15⟩ true .ja .nein) .keine = .nein ∧
+    uvKleidungNoetig (verordnungGilt ⟨2027, 7, 15⟩ true .ja .nein) .ja = .ja ∧ getraenkeNoetig (verordnungGilt ⟨2027, 7, 15⟩ true .ja .nein) .ja = .ja := by decide +kernel
 
 open ASchG.Lasten in
 /-- **Frage:** Darf mich die Firma in Österreich schwere Kisten schleppen lassen? **Antwort:** Nur wenn sich das nicht mit Hilfsmitteln oder besserer Organisation vermeiden lässt. Sie müssen dafür körperlich geeignet sein, genug darüber wissen und eine Unterweisung bekommen haben (§ 64 ASchG). Eine allgemeine Kilogrenze nennt § 64 nicht. -/

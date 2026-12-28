@@ -175,9 +175,12 @@ def zusammengelegtBis (letzte : Datum) (monate : Nat) : Datum := letzte.plusMona
     * @key 10008910/p50/abs2 -/
 def hoertestPflicht (b : Laerm.Belastung) : Bool := Laerm.ueberGrenzwert b
 
-/-- § 4 Abs 3 der Verordnung: Muss der Betrieb auf Wunsch einen Hörtest ermöglichen? `risiko`: Messungen, Beurteilung oder Beschwerden deuten auf ein Risiko hin. -/
+/-- § 4 Abs 3 der Verordnung: Muss der Betrieb auf Wunsch einen Hörtest ermöglichen? `risiko`: Messungen, Beurteilung oder Beschwerden deuten auf ein Risiko hin. Über 85 Dezibel ist der Hörtest zusätzlich Pflicht, siehe `hoertestPflicht`. -/
 def hoertestAufWunsch (b : Laerm.Belastung) (risiko : Wertung) : Wertung :=
-  Wertung.und (Wertung.ofBool (Laerm.ueberAusloesewert b && !hoertestPflicht b)) risiko
+  Wertung.und (Wertung.ofBool (Laerm.ueberAusloesewert b)) risiko
+
+/-- § 50 Abs 2 mit Anlage 1 Teil II der Verordnung: üblicher Abstand zwischen zwei Hörtests. -/
+def hoertestAbstand : Abstand := .monate 60
 
 /-- Belastungen, bei denen es eine Untersuchung auf eigenen Wunsch gibt (§ 5 der Verordnung). -/
 inductive Belastung where
@@ -270,10 +273,13 @@ theorem uebliche_abstaende :
     abstand (.mitStoff .blei halberTag) = some (.monate 12) ∧ abstand .gasrettung = some (.monate 24) ∧ abstand (.atemschutz 6000 40 .ja) = some (.monate 24) ∧ abstand (.hitze .ja) = some (.monate 24) ∧ abstand (.wenigSauerstoff 160) = some (.monate 24) ∧
     abstand (.unterTage 19) = some (.monate 12) ∧ abstand (.andere true .ja) = none := by decide
 
-/-- **Hörtest:** Pflicht über 85 Dezibel, auch mit Gehörschutz. Zwischen 80 und 85 Dezibel gibt es ihn auf Wunsch, wenn etwas auf ein Risiko hindeutet. -/
+/-- **Hörtest:** Pflicht über 85 Dezibel, auch mit Gehörschutz. Auf Wunsch gibt es ihn schon über 80 Dezibel, wenn etwas auf ein Risiko hindeutet. -/
 theorem hoertest_ab_85_dezibel :
     hoertestPflicht ⟨851, none, 0⟩ = true ∧ hoertestPflicht ⟨850, none, 0⟩ = false ∧ hoertestAufWunsch ⟨840, none, 0⟩ .ja = .ja ∧ hoertestAufWunsch ⟨840, none, 0⟩ .nein = .nein ∧
-    hoertestAufWunsch ⟨800, none, 0⟩ .ja = .nein ∧ hoertestAufWunsch ⟨851, none, 0⟩ .ja = .nein := by decide
+    hoertestAufWunsch ⟨800, none, 0⟩ .ja = .nein ∧ hoertestAufWunsch ⟨851, none, 0⟩ .ja = .ja := by decide
+
+/-- **Nächster Hörtest:** Nach dem 1. März 2027 ist er am 1. März 2032 fällig. Der Abstand darf um höchstens 30 Tage überschritten werden. -/
+theorem hoertest_alle_fuenf_jahre : faellig ⟨2027, 3, 1⟩ hoertestAbstand = ⟨2032, 3, 1⟩ ∧ spaetestens ⟨2027, 3, 1⟩ hoertestAbstand = ⟨2032, 3, 31⟩ := by decide +kernel
 
 /-- **Nachtarbeit:** Wer regelmäßig oder in mindestens 30 Nächten im Jahr nachts arbeitet, kann sich untersuchen lassen, alle zwei Jahre. Ab 50 oder nach zehn Jahren Nachtarbeit ist es jedes Jahr. -/
 theorem nachtarbeit_auf_wunsch :

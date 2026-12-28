@@ -1,14 +1,15 @@
+import AustrianLawLean.ASchG.Arbeitgeberpflichten
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
 
 /-!
 # Nach der Untersuchung: geeignet oder nicht (§§ 52 bis 55 ASchG)
 
-Fassung: RIS, ArbeitnehmerInnenschutzgesetz (Gesetzesnummer `10008910`), geltende Fassung am 28. Dezember 2026. § 52 (`NOR40144426`), § 52a (`NOR40196067`), § 53 (`NOR40149486`), § 54 (`NOR12108951`), § 55 (`NOR12108952`).
+Fassung: RIS, ArbeitnehmerInnenschutzgesetz (Gesetzesnummer `10008910`), geltende Fassung am 28. Dezember 2026. § 6 (`NOR40144392`), § 52 (`NOR40144426`), § 52a (`NOR40196067`), § 53 (`NOR40149486`), § 54 (`NOR12108951`), § 55 (`NOR12108952`).
 
 Dazu aus der Verordnung über die Gesundheitsüberwachung (BGBl. II Nr. 27/1997): § 4 (`NOR40161232`), § 6a (`NOR40161235`).
 
-* **Was der Chef erfährt:** Der Arzt teilt ihm nur mit, dass jemand geeignet ist. Der Befund mit den medizinischen Einzelheiten geht an das Arbeitsinspektorat und auf Verlangen an die untersuchte Person.
+* **Was der Chef erfährt:** Der Arzt teilt ihm mit, wenn jemand geeignet ist. Ist jemand nicht geeignet, muss er ihm sagen, dass die Gefahren am Arbeitsplatz neu zu beurteilen sind. Der Befund mit den medizinischen Einzelheiten geht an das Arbeitsinspektorat und auf Verlangen an die untersuchte Person.
 * **Wer entscheidet:** das Arbeitsinspektorat mit Bescheid. Bei „geeignet“ kann der Bescheid entfallen.
 * **Nicht geeignet:** Ab diesem Bescheid ist die Arbeit mit der genannten Tätigkeit verboten, bis eine neue Untersuchung oder das Arbeitsinspektorat sie wieder zulässt. Eine Beschwerde ändert daran vorerst nichts.
 * **Seit wann:** § 52 gilt in dieser Fassung seit 1. Jänner 2013, § 52a seit 1. August 2017, § 53 seit 1. Jänner 2014, § 54 seit 1. Juli 1995, § 55 seit 1. März 1997. Frühere Zeiten sind nicht geprüft.
@@ -19,7 +20,8 @@ Gesucht am 28. Dezember 2026 (nur Rechtssätze): VwGH, OGH und VfGH zu `ASchG §
 
 ## Zweifel
 
-* **Arzt sagt „nicht geeignet“, aber es gibt noch keinen Bescheid:** § 54 knüpft das Verbot an den Bescheid. Ob der Betrieb die Person bis dahin mit dieser Arbeit beschäftigen darf, sagt der Abschnitt nicht. Die allgemeine Fürsorge und § 6 ASchG sprechen dagegen, das Ergebnis ist `offen`.
+* **Arzt sagt „nicht geeignet“, aber es gibt noch keinen Bescheid:** § 54 knüpft das Verbot an den Bescheid. Ob der Betrieb die Person bis dahin mit dieser Arbeit beschäftigen darf, sagt der Abschnitt nicht, das Ergebnis ist `offen`. Weiß der Betrieb aber, dass die Person dabei wegen ihrer Gesundheit besonders gefährdet wäre, darf er sie schon nach § 6 Abs 3 ASchG nicht damit beschäftigen.
+* **Geeignet nur unter einer Bedingung:** Das Arbeitsinspektorat kann die Eignung davon abhängig machen, dass der Betrieb bestimmte Maßnahmen trifft. Das Verbot in § 54 Abs 2 nennt nur die Nichteignung. Ob die Arbeit verboten ist, solange die Maßnahmen fehlen, ist deshalb `offen`.
 * **Der Chef kann trotzdem etwas ahnen:** Der Arzt muss ihm sagen, wenn die Gefahren am Arbeitsplatz neu zu beurteilen sind (§ 6a Abs 3 der Verordnung). Das ist nach „nicht geeignet“ immer nötig. Im Verfahren über den Bescheid ist er außerdem Partei.
 * **Neue Untersuchung zu früh:** Der Bescheid nennt, wann eine neue Untersuchung frühestens stattfinden soll. Was gilt, wenn sie früher „geeignet“ ergibt, ist `offen`.
 * **Kündigung nach „nicht geeignet“:** Das Gesetz verbietet nur die genannte Tätigkeit. Ob der Betrieb eine andere Arbeit anbieten muss, steht nicht in diesen Paragrafen.
@@ -38,14 +40,13 @@ Gesucht am 28. Dezember 2026 (nur Rechtssätze): VwGH, OGH und VfGH zu `ASchG §
 * @nicht-modelliert 10008910/p53/abs4: Abschrift und Anhörung des untersuchenden Arztes.
 * @nicht-modelliert 10008910/p53/abs9: Übermittlung an die Unfallversicherung für die Forschung.
 * @nicht-modelliert 10008910/p54/abs1/satz1: Eignung mit Einschränkungen, Einleitung.
-* @nicht-modelliert 10008910/p54/abs1/z2: Eignung unter der Bedingung, dass der Betrieb Schutzmaßnahmen trifft.
 * @nicht-modelliert 10008910/p55/abs1/satz1: Vorgehen bei Hörtests und besonderen Untersuchungen, Einleitung.
 * @nicht-modelliert 10008910/p55/abs1/z1: Richtlinien für diese Untersuchungen.
 * @nicht-modelliert 10008910/p55/abs1/z2: Befund festhalten.
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: §§ 52 bis 55 ASchG: was der Arbeitgeber erfährt, Bescheid über die Eignung, Verbot der Tätigkeit, Aufhebung | `chef_erfaehrt_keinen_befund`, `verbot_erst_ab_bescheid`, `beschwerde_ohne_aufschub`
+-- Modultabelle: §§ 52 bis 55 ASchG: was der Arbeitgeber erfährt, Bescheid über die Eignung, Verbot der Tätigkeit, Aufhebung | `chef_erfaehrt_keinen_befund`, `verbot_erst_ab_bescheid`, `bekannte_gefahr_verbietet_sofort`, `beschwerde_ohne_aufschub`
 
 namespace AustrianLawLean.ASchG.UntersuchungBeurteilung
 
@@ -78,6 +79,8 @@ inductive Auskunft where
   | nichtGeeignet
   /-- Bestätigung, dass die Untersuchung stattgefunden hat. -/
   | bestaetigung
+  /-- Hinweis, dass die Gefahren am Arbeitsplatz zu überprüfen sind (§ 6a der Verordnung), jedenfalls bei „nicht geeignet“. -/
+  | gefahrenPruefen
   deriving DecidableEq, Repr
 
 /-- Wann der untersuchende Arzt eine Auskunft weitergeben muss. -/
@@ -88,7 +91,7 @@ inductive Pflicht where
   | keine
   deriving DecidableEq, Repr
 
-/-- § 52 Z 5 bis 7, § 55 Abs 1 Z 3 und § 4 Abs 2 der Verordnung über die Gesundheitsüberwachung: Muss der untersuchende Arzt diese Auskunft geben?
+/-- § 52 Z 5 bis 7, § 55 Abs 1 Z 3 sowie § 4 Abs 2 und § 6a Abs 3 der Verordnung über die Gesundheitsüberwachung: Muss der untersuchende Arzt diese Auskunft geben?
     * @key 10008910/p52/t1/satz1
     * @key 10008910/p52/z5
     * @key 10008910/p52/z6
@@ -96,6 +99,7 @@ inductive Pflicht where
     * @key 10008910/p55/abs1/z3 -/
 def arztGibt : Untersuchung → Auskunft → Empfaenger → Pflicht
   | _, .befund, .untersuchtePerson => .aufVerlangen
+  | _, .gefahrenPruefen, .arbeitgeber => .vonSichAus
   | .eignung, .befund, .arbeitsinspektorat | .eignung, .geeignet, .arbeitsinspektorat | .eignung, .nichtGeeignet, .arbeitsinspektorat => .vonSichAus
   | .eignung, .geeignet, .untersuchtePerson | .eignung, .geeignet, .arbeitgeber => .vonSichAus
   | .hoertest, .bestaetigung, .arbeitgeber => .vonSichAus
@@ -131,13 +135,14 @@ structure Nichteignung where
   aufgehobenAm : Option Datum
   deriving DecidableEq, Repr
 
-/-- § 54 Abs 2 bis 5: Ist die im Bescheid genannte Tätigkeit an diesem Tag verboten? Bei absehbarer Besserung genügt eine neue Untersuchung mit „geeignet“, sonst braucht es einen Bescheid.
+/-- § 54 Abs 2 bis 5: Ist die im Bescheid genannte Tätigkeit an diesem Tag verboten? Vor der Erlassung ist es `offen`, siehe `verbotenOhneBescheid`. Bei absehbarer Besserung genügt eine neue Untersuchung mit „geeignet“, sonst braucht es einen Bescheid.
     * @key 10008910/p54/abs2
     * @key 10008910/p54/abs3
     * @key 10008910/p54/abs4
     * @key 10008910/p54/abs5 -/
 def verboten (b : Nichteignung) (tag : Datum) : Wertung :=
-  if tag.lt (b.wirksamAb.getD b.erlassen) then .nein
+  if tag.lt b.erlassen then .offen
+  else if b.wirksamAb.any tag.lt then .nein
   else if b.aufgehobenAm.any (·.le tag) then .nein
   else match b.neuFruehestens, b.geeignetAm with
     | some f, some g => if tag.lt g then .ja else if f.le g then .nein else .offen
@@ -149,10 +154,13 @@ inductive OhneBescheid where
   | arztSagtNichtGeeignet
   deriving DecidableEq, Repr
 
-/-- § 54 Abs 2: Ist die Tätigkeit schon ohne Bescheid verboten? -/
-def verbotenOhneBescheid : OhneBescheid → Wertung
-  | .arztSagtGeeignet => .nein
-  | .arztSagtNichtGeeignet => .offen
+/-- § 54 Abs 2 mit § 6 Abs 3: Ist die Tätigkeit schon ohne Bescheid verboten? `besondereGefahr`: Die Person wäre dabei wegen ihrer Gesundheit besonders gefährdet oder könnte andere gefährden. `bekannt`: Der Arbeitgeber weiß es. -/
+def verbotenOhneBescheid (s : OhneBescheid) (besondereGefahr : Wertung) (bekannt : Bool) : Wertung :=
+  Wertung.oder (Arbeitgeberpflichten.wegenGesundheitVerboten besondereGefahr bekannt) (match s with | .arztSagtGeeignet => .nein | .arztSagtNichtGeeignet => .offen)
+
+/-- § 54 Abs 1 Z 2: Der Bescheid stellt die Eignung nur unter der Bedingung fest, dass der Arbeitgeber bestimmte Maßnahmen trifft. Ist die Tätigkeit verboten? `getroffen`: Er hat sie getroffen.
+    * @key 10008910/p54/abs1/z2 -/
+def verbotenBeiBedingung (getroffen : Wertung) : Wertung := Wertung.und getroffen.nicht .offen
 
 /-- Bescheide, gegen die jemand Beschwerde erhebt. -/
 inductive Bescheid where
@@ -192,9 +200,9 @@ def abstandMonate (ueblich : Nat) (arzt : Option Nat) : Ueberpruefung → Nat
     * @key 10008910/p52a/t1/satz4 -/
 def geloeschtMitAblauf (uebermittelt : Datum) : Datum := ⟨(uebermittelt.plusJahre 10).jahr, 12, 31⟩
 
-/-- **Der Chef bekommt keinen Befund:** Er erfährt vom Arzt nur, dass jemand geeignet ist. Bei einem Hörtest bekommt er nur die Bestätigung, dass er stattgefunden hat. -/
+/-- **Der Chef bekommt keinen Befund:** Er erfährt vom Arzt, wenn jemand geeignet ist. Sonst erfährt er nur, dass die Gefahren neu zu beurteilen sind. Bei einem Hörtest bekommt er nur die Bestätigung, dass er stattgefunden hat. -/
 theorem chef_erfaehrt_keinen_befund :
-    (∀ u, arztGibt u .befund .arbeitgeber = .keine) ∧ arztGibt .eignung .geeignet .arbeitgeber = .vonSichAus ∧ arztGibt .eignung .nichtGeeignet .arbeitgeber = .keine ∧
+    (∀ u, arztGibt u .befund .arbeitgeber = .keine) ∧ arztGibt .eignung .geeignet .arbeitgeber = .vonSichAus ∧ arztGibt .eignung .nichtGeeignet .arbeitgeber = .keine ∧ arztGibt .eignung .gefahrenPruefen .arbeitgeber = .vonSichAus ∧
     arztGibt .hoertest .bestaetigung .arbeitgeber = .vonSichAus ∧ arztGibt .hoertest .geeignet .arbeitgeber = .keine ∧ arztGibt .besondere .bestaetigung .arbeitgeber = .keine := by
   refine ⟨fun u => by cases u <;> rfl, ?_⟩; decide
 
@@ -216,12 +224,19 @@ theorem geheimnis_nur_mit_zustimmung : arbeitgeberErfaehrt true false = false �
 theorem bescheid_auf_antrag :
     bescheidKannEntfallen true true false = true ∧ bescheidKannEntfallen true true true = false ∧ bescheidKannEntfallen false true false = false ∧ bescheidKannEntfallen true false false = false := by decide
 
-/-- **Verbot erst ab dem Bescheid:** Nennt er eine Frist, darf bis dahin weitergearbeitet werden. Ohne absehbare Besserung hebt nur ein neuer Bescheid das Verbot auf. -/
+/-- **Verbot erst ab dem Bescheid:** Nennt er eine Frist, greift es erst danach. Was vor dem Bescheid gilt, ist offen. Ohne absehbare Besserung hebt nur ein neuer Bescheid das Verbot auf. -/
 theorem verbot_erst_ab_bescheid :
     let b : Nichteignung := ⟨⟨2027, 3, 1⟩, some ⟨2027, 4, 1⟩, none, some ⟨2027, 9, 1⟩, some ⟨2027, 10, 1⟩⟩
-    verboten b ⟨2027, 3, 31⟩ = .nein ∧ verboten b ⟨2027, 4, 1⟩ = .ja ∧ verboten b ⟨2027, 9, 30⟩ = .ja ∧ verboten b ⟨2027, 10, 1⟩ = .nein ∧
-    verboten { b with wirksamAb := none } ⟨2027, 3, 1⟩ = .ja ∧ verboten { b with wirksamAb := none } ⟨2027, 2, 28⟩ = .nein ∧
-    verbotenOhneBescheid .arztSagtNichtGeeignet = .offen ∧ verbotenOhneBescheid .arztSagtGeeignet = .nein := by decide +kernel
+    verboten b ⟨2027, 2, 28⟩ = .offen ∧ verboten b ⟨2027, 3, 1⟩ = .nein ∧ verboten b ⟨2027, 3, 31⟩ = .nein ∧ verboten b ⟨2027, 4, 1⟩ = .ja ∧ verboten b ⟨2027, 9, 30⟩ = .ja ∧ verboten b ⟨2027, 10, 1⟩ = .nein ∧
+    verboten { b with wirksamAb := none } ⟨2027, 3, 1⟩ = .ja ∧ verboten { b with wirksamAb := none } ⟨2027, 2, 28⟩ = .offen := by decide +kernel
+
+/-- **„Nicht geeignet“, aber noch kein Bescheid:** Weiß der Betrieb von der besonderen Gefahr für die Person, darf er sie nicht mehr damit beschäftigen. Sonst ist es offen. -/
+theorem bekannte_gefahr_verbietet_sofort :
+    verbotenOhneBescheid .arztSagtNichtGeeignet .ja true = .ja ∧ verbotenOhneBescheid .arztSagtNichtGeeignet .ja false = .offen ∧ verbotenOhneBescheid .arztSagtNichtGeeignet .nein true = .offen ∧
+    verbotenOhneBescheid .arztSagtGeeignet .nein true = .nein ∧ verbotenOhneBescheid .arztSagtGeeignet .ja true = .ja := by decide
+
+/-- **Geeignet unter einer Bedingung:** Hat der Betrieb die Maßnahmen getroffen, greift das Verbot nicht. Fehlen sie, ist es offen. -/
+theorem geeignet_unter_bedingung : verbotenBeiBedingung .ja = .nein ∧ verbotenBeiBedingung .nein = .offen := by decide
 
 /-- **Absehbare Besserung:** Dann genügt eine neue Untersuchung mit „geeignet“. Findet sie früher statt als im Bescheid vorgesehen, ist das Ergebnis offen. -/
 theorem besserung_neue_untersuchung_genuegt :

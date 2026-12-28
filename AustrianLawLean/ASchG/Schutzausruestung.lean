@@ -11,7 +11,8 @@ Dazu aus der Verordnung Persönliche Schutzausrüstung (BGBl. II Nr. 77/2014): �
 * **Erst andere Maßnahmen:** Schutzausrüstung kommt erst, wenn Technik und Organisation nicht genügen.
 * **Tragen ist Pflicht:** Beschäftigte müssen die Ausrüstung benutzen, und der Arbeitgeber darf nicht wegschauen.
 * **Teilen nur ausnahmsweise:** Die Ausrüstung ist grundsätzlich für eine Person bestimmt.
-* **Unterweisung:** vor der ersten Verwendung und dann mindestens einmal im Jahr. Bei regelmäßiger Verwendung kann der Betrieb bis zu drei Jahre festlegen, wenn der Schutz trotzdem wirksam ist.
+* **Unterweisung:** vor der ersten Verwendung und dann mindestens einmal im Jahr. Bei regelmäßiger Verwendung kann der Betrieb bis zu drei Jahre festlegen, wenn der Schutz trotzdem wirksam ist. Nicht verlängern darf er die Unterweisung über Bergung und Rettung bei Ausrüstung gegen Absturz, Ertrinken oder Versinken.
+* **Ausrüstung gegen Absturz:** mindestens einmal im Jahr üben und prüfen lassen. Die Übungen darf der Betrieb wie die Unterweisung auf bis zu drei Jahre strecken, die Prüfung nicht.
 * **Seit wann:** § 69 gilt in dieser Fassung seit 1. Juni 2015, §§ 70 und 71 seit 1. Jänner 1995. Frühere Zeiten sind nicht geprüft.
 
 ## Rechtsprechung
@@ -39,7 +40,7 @@ Gesucht am 28. Dezember 2026 (nur Rechtssätze): VwGH, OGH und VfGH zu `ASchG §
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: §§ 69 bis 72 ASchG: Schutzausrüstung und Arbeitskleidung, wer zahlt, tragen, teilen, unterweisen | `arbeitgeber_zahlt_schutz`, `nicht_getragen_beide_verantwortlich`, `unterweisung_jaehrlich`
+-- Modultabelle: §§ 69 bis 72 ASchG: Schutzausrüstung und Arbeitskleidung, wer zahlt, tragen, teilen, unterweisen | `arbeitgeber_zahlt_schutz`, `nicht_getragen_beide_verantwortlich`, `unterweisung_jaehrlich`, `rettung_jaehrlich_unterweisen`
 
 namespace AustrianLawLean.ASchG.Schutzausruestung
 
@@ -122,11 +123,17 @@ def vorschriftsmaessig (a : Ausruestung) : Wertung := if a.gekennzeichnet && !a.
 def darfAusgeben (a : Ausruestung) : Wertung :=
   Wertung.und (Wertung.ofBool (a.schuetzt && a.geeignet && a.vertraeglich && a.passt)) (vorschriftsmaessig a)
 
-/-- § 7 Abs 1 und 7 der Verordnung: Nach wie vielen Monaten ist spätestens wieder zu unterweisen? `festgelegt`: Abstand, den der Betrieb bei der Beurteilung der Gefahren mit wirksamem Schutz festgelegt hat. Mehr als zwölf Monate gelten nur bei regelmäßiger Verwendung und höchstens bis 36. Für Übungen mit Ausrüstung gegen Absturz nach § 14 Abs 5 Z 3 gibt es keine Verlängerung. -/
-def unterweisungMonate (regelmaessigVerwendet : Bool) (festgelegt : Option Nat) : Nat :=
+/-- § 7 Abs 1 und 7 der Verordnung: Nach wie vielen Monaten ist spätestens wieder zu unterweisen? `bergungUndRettung`: Es geht um den Inhalt nach § 14 Abs 5 Z 3, also Bergung und Rettung bei Ausrüstung gegen Absturz, Ertrinken oder Versinken. Dafür gibt es keine Verlängerung. `festgelegt`: Abstand, den der Betrieb bei der Beurteilung der Gefahren mit wirksamem Schutz festgelegt hat. Mehr als zwölf Monate gelten nur bei regelmäßiger Verwendung und höchstens bis 36. -/
+def unterweisungMonate (bergungUndRettung regelmaessigVerwendet : Bool) (festgelegt : Option Nat) : Nat :=
   match festgelegt with
   | none => 12
-  | some m => if m ≤ 12 then m else if regelmaessigVerwendet then min m 36 else 12
+  | some m => if m ≤ 12 then m else if regelmaessigVerwendet && !bergungUndRettung then min m 36 else 12
+
+/-- § 14 Abs 6 mit § 7 Abs 7 der Verordnung: Nach wie vielen Monaten sind das An- und Ablegen der Ausrüstung gegen Absturz, Ertrinken oder Versinken und die Rettung spätestens wieder zu üben? Diese Übungen darf der Betrieb wie die gewöhnliche Unterweisung verlängern. -/
+def uebungMonate (regelmaessigVerwendet : Bool) (festgelegt : Option Nat) : Nat := unterweisungMonate false regelmaessigVerwendet festgelegt
+
+/-- § 14 Abs 7 Z 1 der Verordnung: Nach wie vielen Monaten ist Ausrüstung gegen Absturz spätestens wieder zu prüfen? `bedarf`: kürzerer Abstand, den Einsatz und Betrieb verlangen. -/
+def absturzPruefungMonate (bedarf : Option Nat) : Nat := min 12 (bedarf.getD 12)
 
 /-- **Ausrüstung erst als letztes Mittel:** Genügt eine Absaugung oder ein Geländer, braucht es keine persönliche Schutzausrüstung. -/
 theorem erst_technik_dann_ausruestung :
@@ -151,6 +158,11 @@ theorem ausruestung_muss_passen :
 
 /-- **Unterweisung:** jedes Jahr. Wer die Ausrüstung regelmäßig verwendet, kann längere Abstände haben, höchstens drei Jahre. -/
 theorem unterweisung_jaehrlich :
-    unterweisungMonate false none = 12 ∧ unterweisungMonate true none = 12 ∧ unterweisungMonate true (some 24) = 24 ∧ unterweisungMonate true (some 48) = 36 ∧ unterweisungMonate false (some 24) = 12 ∧ unterweisungMonate false (some 13) = 12 ∧ unterweisungMonate false (some 6) = 6 ∧ unterweisungMonate true (some 12) = 12 := by decide
+    unterweisungMonate false false none = 12 ∧ unterweisungMonate false true none = 12 ∧ unterweisungMonate false true (some 24) = 24 ∧ unterweisungMonate false true (some 48) = 36 ∧ unterweisungMonate false false (some 24) = 12 ∧ unterweisungMonate false false (some 13) = 12 ∧ unterweisungMonate false false (some 6) = 6 ∧ unterweisungMonate false true (some 12) = 12 := by decide
+
+/-- **Arbeit in der Höhe:** Bergung und Rettung sind jedes Jahr zu unterweisen, auch wenn der Betrieb drei Jahre festgelegt hat. Die Übungen darf er bei regelmäßiger Verwendung strecken, die Prüfung der Ausrüstung nicht. -/
+theorem rettung_jaehrlich_unterweisen :
+    unterweisungMonate true true (some 36) = 12 ∧ unterweisungMonate true true (some 6) = 6 ∧ uebungMonate true (some 36) = 36 ∧ uebungMonate false (some 36) = 12 ∧ uebungMonate true none = 12 ∧
+    absturzPruefungMonate none = 12 ∧ absturzPruefungMonate (some 6) = 6 ∧ absturzPruefungMonate (some 36) = 12 := by decide
 
 end AustrianLawLean.ASchG.Schutzausruestung

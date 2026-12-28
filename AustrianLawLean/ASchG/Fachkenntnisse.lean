@@ -5,11 +5,11 @@ import AustrianLawLean.Grundlagen.Wertung
 
 Fassung: RIS, ArbeitnehmerInnenschutzgesetz (Gesetzesnummer `10008910`), geltende Fassung am 28. Dezember 2026. § 62 (`NOR40196058`), § 63 (`NOR40139199`).
 
-Dazu aus der Fachkenntnisnachweis-Verordnung (BGBl. II Nr. 13/2007): § 2 (`NOR40086266`), § 3 (`NOR40086267`), § 4 (`NOR40086268`), § 16 (`NOR40271525`).
+Dazu aus der Fachkenntnisnachweis-Verordnung (BGBl. II Nr. 13/2007): § 2 (`NOR40086266`), § 3 (`NOR40086267`), § 4 (`NOR40086268`), § 16 (`NOR40271525`). Aus der Sprengarbeitenverordnung (BGBl. II Nr. 358/2004): § 2 (`NOR40257564`), § 3 (`NOR40257565`).
 
 * **Zeugnis nötig:** für Stapler, die meisten Krane, Sprengarbeiten, Gasrettung und Taucharbeiten. Auch wer Arbeiten unter Hochspannung vorbereitet, braucht eines.
-* **Ohne Zeugnis:** Stapler mit Deichsel, handbetriebene Krane und kleine flurgesteuerte Krane bis 50 Kilonewton Tragfähigkeit.
-* **Das Zeugnis allein genügt nicht:** Die Person muss auch geistig und körperlich geeignet sein und genug Berufserfahrung haben. Für Sprengarbeiten muss sie außerdem verlässlich sein.
+* **Ohne Zeugnis:** Stapler mit Deichsel, handbetriebene Krane und kleine flurgesteuerte Krane bis 50 Kilonewton Tragfähigkeit. Auch wer bei Sprengarbeiten nur hilft, braucht keines, muss aber geeignet und verlässlich sein.
+* **Das Zeugnis allein genügt nicht:** Die Person muss auch geistig und körperlich geeignet sein und genug Berufserfahrung haben. Für Sprengarbeiten muss sie außerdem verlässlich sein. Für die Vorbereitung von Arbeiten unter Hochspannung verlangt das Gesetz keine Berufserfahrung.
 * **Auch der Chef selbst** braucht den Nachweis, soweit er sonst Beschäftigte gefährden würde.
 * **Entzug:** Wer nicht mehr geeignet ist oder nach einem Vorfall nicht mehr sicher arbeitet, verliert den Nachweis. Erfährt der Betrieb von solchen Umständen, muss er sie dem Arbeitsinspektorat melden.
 * **Seit wann:** § 62 gilt in dieser Fassung seit 1. August 2017, § 63 seit 1. September 2012. Frühere Zeiten sind nicht geprüft.
@@ -25,6 +25,9 @@ Gesucht am 28. Dezember 2026 (nur Rechtssätze): VwGH, OGH und VfGH zu `ASchG §
 * **Andere gefährliche Arbeiten:** § 62 Abs 2 erfasst auch „sonstige Arbeiten mit vergleichbarem Risiko“. Die Verordnung nennt dafür keine Nachweise. Das Ergebnis ist `offen`.
 * **Entsandte aus dem Ausland:** Bis vier Wochen im Kalenderjahr genügt eine Bestätigung des Arbeitgebers über die Nachweise aus dem anderen Staat. Eignung und Erfahrung sind trotzdem nötig.
 
+* **Arbeiten, die von der Zeugnispflicht ausgenommen sind:** Die Verordnung nimmt sie nur vom Zeugnis aus. § 62 Abs 2 erfasst aber nur „bestimmte“ Krane und Stapler. Ob Eignung und Erfahrung nach § 62 auch für die ausgenommenen nötig sind, ist `offen`. Die allgemeine Pflicht, auf die Eignung zu achten (§ 6 ASchG), gilt immer.
+* **Taucher aus der Zeit vor 2008:** Wer vor dem 1. Jänner 2008 mindestens zwei Jahre nachweislich „mit der Durchführung von Taucharbeiten (Tätigkeit als Signalperson)“ beschäftigt war, braucht dafür kein Zeugnis (§ 16 Abs 3 der Verordnung). Wegen der Klammer ist sicher nur die Signalperson erfasst. Ob das auch für das Tauchen selbst gilt, ist `offen`.
+
 ## Nicht modelliert
 
 * @nicht-modelliert 10008910/p62/abs4/satz1: allgemeine Regel für Organisation und Vorbereitung gefährlicher Arbeiten.
@@ -36,7 +39,7 @@ Gesucht am 28. Dezember 2026 (nur Rechtssätze): VwGH, OGH und VfGH zu `ASchG §
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: §§ 62, 63 ASchG: Staplerschein, Kranschein, Sprengen, Tauchen, Aufsicht, Entzug des Nachweises | `stapler_nur_mit_schein`, `kleine_krane_ohne_schein`, `zeugnis_allein_genuegt_nicht`, `entzug_ohne_grobes_verschulden`
+-- Modultabelle: §§ 62, 63 ASchG: Staplerschein, Kranschein, Sprengen, Tauchen, Aufsicht, Entzug des Nachweises | `stapler_nur_mit_schein`, `kleine_krane_ohne_schein`, `zeugnis_allein_genuegt_nicht`, `sprenggehilfe_muss_verlaesslich_sein`, `entzug_ohne_grobes_verschulden`
 
 namespace AustrianLawLean.ASchG.Fachkenntnisse
 
@@ -59,11 +62,12 @@ inductive Arbeit where
   | kran (k : Kran)
   /-- `deichselOderRadbasis`: wird mit einer Deichsel geführt oder nimmt die Last nur innerhalb der Radbasis auf. -/
   | stapler (deichselOderRadbasis : Bool)
-  /-- `nurGehilfe`: hilft nur mit Tätigkeiten nach § 3 Abs 4 der Sprengarbeitenverordnung. -/
+  /-- `nurGehilfe`: hilft nur mit Tätigkeiten nach § 3 Abs 4 der Sprengarbeitenverordnung, etwa Transport, Laden oder Besetzen. Auch das sind Sprengarbeiten (§ 2 Abs 1 dieser Verordnung). -/
   | sprengen (nurGehilfe : Bool)
   /-- Ohne Grubenrettung und Gasschutz nach dem Bergrecht. -/
   | gasrettung
-  | tauchen
+  /-- `signalperson`: Die Person taucht nicht selbst, sondern sichert als Signalperson. -/
+  | tauchen (signalperson : Bool)
   /-- Vorbereitung und Organisation von Arbeiten über 1 kV Wechsel- oder 1,5 kV Gleichspannung. `ausgenommen`: Die Arbeit steht in der Liste des § 3 Abs 2 der Verordnung. -/
   | hochspannungVorbereiten (ausgenommen : Bool)
   /-- `vergleichbaresRisiko`: Das Risiko ist mit den genannten Arbeiten vergleichbar. -/
@@ -83,8 +87,15 @@ def kranschein : Kran → Bool
 def nachweisNoetig : Arbeit → Wertung
   | .kran k => Wertung.ofBool (kranschein k)
   | .stapler ausgenommen | .sprengen ausgenommen | .hochspannungVorbereiten ausgenommen => Wertung.ofBool !ausgenommen
-  | .gasrettung | .tauchen => .ja
+  | .gasrettung | .tauchen _ => .ja
   | .andere r => Wertung.und r .offen
+
+/-- § 62 Abs 1 bis 4: Gelten die übrigen Voraussetzungen wie Eignung, Erfahrung und Verlässlichkeit für diese Arbeit? Die Ausnahmen in § 3 der Verordnung betreffen nur das Zeugnis. -/
+def eignungNoetig : Arbeit → Wertung
+  | .kran k => if kranschein k then .ja else .offen
+  | .stapler ausgenommen | .hochspannungVorbereiten ausgenommen => if ausgenommen then .offen else .ja
+  | .sprengen _ | .gasrettung | .tauchen _ => .ja
+  | .andere r => r
 
 /-- Wer die Arbeit macht. -/
 inductive Wer where
@@ -96,45 +107,50 @@ inductive Wer where
 /-- Nachweis, den die Person hat. -/
 inductive Nachweis where
   | keiner
-  /-- Zeugnis einer Unterrichtsanstalt oder ermächtigten Einrichtung für genau diese Arbeit. -/
+  /-- Zeugnis einer Unterrichtsanstalt oder ermächtigten Einrichtung für genau diese Arbeit, auch ein altes nach § 16 Abs 1 der Verordnung. -/
   | zeugnis
   /-- Entsandt aus dem Ausland. `tage`: Beschäftigung in Österreich in diesem Kalenderjahr. `bestaetigung`: Der Arbeitgeber hat eine Bestätigung über die nötigen Nachweise aus dem Entsendestaat. `zweiJahreErfahrung`: nachweislich in den letzten zehn Jahren, nur für Sprengarbeiten wichtig. -/
   | entsandt (tage : Nat) (bestaetigung zweiJahreErfahrung : Bool)
+  /-- Vor dem 1. Jänner 2008 mindestens zwei Jahre nachweislich mit solchen Taucharbeiten beschäftigt. -/
+  | tauchenVor2008
   deriving DecidableEq, Repr
 
-/-- § 63 Abs 1 mit § 3 Abs 3 und § 4 der Verordnung: Genügt der Nachweis für diese Arbeit?
+/-- § 63 Abs 1 mit § 3 Abs 3, § 4 und § 16 Abs 3 der Verordnung: Genügt der Nachweis für diese Arbeit?
     * @key 10008910/p63/abs1 -/
-def nachweisGenuegt (a : Arbeit) : Nachweis → Bool
-  | .keiner => false
-  | .zeugnis => true
-  | .entsandt tage bestaetigung erfahrung => tage ≤ 28 && bestaetigung && (match a with | .sprengen _ => erfahrung | _ => true)
+def nachweisGenuegt (a : Arbeit) : Nachweis → Wertung
+  | .keiner => .nein
+  | .zeugnis => .ja
+  | .entsandt tage bestaetigung erfahrung => Wertung.ofBool (tage ≤ 28 && bestaetigung && (match a with | .sprengen _ => erfahrung | _ => true))
+  | .tauchenVor2008 => match a with | .tauchen signalperson => if signalperson then .ja else .offen | _ => .nein
 
 /-- Die Person, die eine besonders gefährliche Arbeit machen soll. -/
 structure Person where
   nachweis : Nachweis
   /-- Geistig und körperlich geeignet. -/
   geeignet : Wertung
-  /-- Hat die erforderliche Berufserfahrung. -/
+  /-- Hat die erforderliche Berufserfahrung. Zählt nicht bei der Vorbereitung von Arbeiten unter Hochspannung. -/
   erfahren : Wertung
   /-- Verlässlich, zählt nur bei Sprengarbeiten. -/
   verlaesslich : Wertung
   deriving DecidableEq, Repr
 
-/-- § 62 Abs 1, 3 und 6: Ist es verboten, dass diese Person die Arbeit macht? Braucht die Arbeit keinen Nachweis, greift dieses Verbot nicht. Andere Regeln, etwa über die Unterweisung, gelten weiter.
+/-- § 62 Abs 1, 3, 4 und 6: Ist es verboten, dass diese Person die Arbeit macht? Braucht die Arbeit kein Zeugnis, können Eignung, Erfahrung und Verlässlichkeit trotzdem nötig sein. `nein` heißt nur, dass dieses Verbot nicht greift. Andere Regeln, etwa über die Unterweisung oder das Alter, gelten weiter.
     * @key 10008910/p62/abs1
     * @key 10008910/p62/abs3
     * @key 10008910/p62/abs6/satz1 -/
 def verboten (a : Arbeit) (w : Wer) (p : Person) : Wertung :=
+  let erfahren := match a with | .hochspannungVorbereiten _ => .ja | _ => p.erfahren
   let verlaesslich := match a with | .sprengen _ => p.verlaesslich | _ => .ja
-  let erfuellt := Wertung.und (Wertung.ofBool (nachweisGenuegt a p.nachweis)) (Wertung.und p.geeignet (Wertung.und p.erfahren verlaesslich))
+  let zeugnisFehlt := Wertung.und (nachweisNoetig a) (nachweisGenuegt a p.nachweis).nicht
+  let personFehlt := Wertung.und (eignungNoetig a) (Wertung.und p.geeignet (Wertung.und erfahren verlaesslich)).nicht
   let betroffen := match w with | .beschaeftigte => .ja | .arbeitgeber g => g
-  Wertung.und (Wertung.und betroffen (nachweisNoetig a)) erfuellt.nicht
+  Wertung.und betroffen (Wertung.oder zeugnisFehlt personFehlt)
 
 /-- § 62 Abs 5: Ist eine Aufsicht durch eine geeignete Person nötig? `vergleichbar`: bestimmte Bauarbeiten oder Arbeiten mit vergleichbaren Gefahren. `wegenGefahrNoetig`: Die Gefahren oder die Bedingungen der Arbeit machen sie sonst erforderlich.
     * @key 10008910/p62/abs5 -/
 def aufsichtNoetig (a : Arbeit) (vergleichbar wegenGefahrNoetig : Wertung) : Wertung :=
   match a with
-  | .tauchen => .ja
+  | .tauchen _ => .ja
   | _ => Wertung.oder vergleichbar wegenGefahrNoetig
 
 /-- § 63 Abs 4 und 5: Muss die Behörde den Nachweis entziehen? `sicherNachVorfall`: Nach einem besonderen Vorfall, etwa einem Unfall durch Fehlverhalten, ist eine sichere Arbeit weiter gewährleistet. `none`: kein solcher Vorfall.
@@ -161,7 +177,7 @@ theorem kleine_krane_ohne_schein :
 
 /-- **Wofür es ein Zeugnis braucht:** auch für Sprengen, Tauchen, Gasrettung und die Vorbereitung von Arbeiten unter Hochspannung. -/
 theorem weitere_arbeiten_mit_nachweis :
-    nachweisNoetig (.kran .anderer) = .ja ∧ nachweisNoetig (.sprengen false) = .ja ∧ nachweisNoetig (.sprengen true) = .nein ∧ nachweisNoetig .tauchen = .ja ∧ nachweisNoetig .gasrettung = .ja ∧
+    nachweisNoetig (.kran .anderer) = .ja ∧ nachweisNoetig (.sprengen false) = .ja ∧ nachweisNoetig (.sprengen true) = .nein ∧ nachweisNoetig (.tauchen false) = .ja ∧ nachweisNoetig (.tauchen true) = .ja ∧ nachweisNoetig .gasrettung = .ja ∧
     nachweisNoetig (.hochspannungVorbereiten false) = .ja ∧ nachweisNoetig (.hochspannungVorbereiten true) = .nein ∧ nachweisNoetig (.andere .ja) = .offen ∧ nachweisNoetig (.andere .nein) = .nein := by decide
 
 /-- **Schein allein genügt nicht:** Ohne Eignung oder Erfahrung bleibt die Arbeit verboten. Beim Sprengen zählt auch die Verlässlichkeit, beim Stapler nicht. -/
@@ -169,18 +185,38 @@ theorem zeugnis_allein_genuegt_nicht :
     verboten (.stapler false) .beschaeftigte { mitSchein with geeignet := .nein } = .ja ∧ verboten (.stapler false) .beschaeftigte { mitSchein with erfahren := .nein } = .ja ∧
     verboten (.sprengen false) .beschaeftigte mitSchein = .nein ∧ verboten (.sprengen false) .beschaeftigte { mitSchein with verlaesslich := .nein } = .ja ∧ verboten (.stapler false) .beschaeftigte { mitSchein with verlaesslich := .nein } = .nein := by decide
 
+/-- **Beim Sprengen nur helfen:** Dafür braucht es kein Zeugnis. Wer nicht geeignet, nicht erfahren genug oder nicht verlässlich ist, darf auch nicht helfen. -/
+theorem sprenggehilfe_muss_verlaesslich_sein :
+    verboten (.sprengen true) .beschaeftigte ⟨.keiner, .ja, .ja, .ja⟩ = .nein ∧ verboten (.sprengen true) .beschaeftigte ⟨.keiner, .nein, .nein, .nein⟩ = .ja ∧ verboten (.sprengen true) .beschaeftigte ⟨.keiner, .ja, .ja, .nein⟩ = .ja ∧
+    verboten (.sprengen true) .beschaeftigte ⟨.keiner, .nein, .ja, .ja⟩ = .ja ∧ verboten (.sprengen true) .beschaeftigte ⟨.keiner, .ja, .nein, .ja⟩ = .ja ∧ verboten (.sprengen false) .beschaeftigte ⟨.keiner, .ja, .ja, .ja⟩ = .ja := by decide
+
+/-- **Hochspannung vorbereiten:** Zeugnis und Eignung sind nötig, Berufserfahrung verlangt § 62 Abs 4 nicht. -/
+theorem hochspannung_ohne_berufserfahrung :
+    verboten (.hochspannungVorbereiten false) .beschaeftigte { mitSchein with erfahren := .nein } = .nein ∧ verboten (.hochspannungVorbereiten false) .beschaeftigte { mitSchein with geeignet := .nein } = .ja ∧
+    verboten (.hochspannungVorbereiten false) .beschaeftigte { mitSchein with nachweis := .keiner } = .ja ∧ verboten .gasrettung .beschaeftigte { mitSchein with erfahren := .nein } = .ja := by decide
+
+/-- **Ausnahme vom Zeugnis:** Ob § 62 bei ausgenommenen Arbeiten trotzdem eine geeignete Person verlangt, ist offen. Bei anderen Arbeiten mit vergleichbarem Risiko ist es verboten. -/
+theorem ohne_eignung_nicht_sicher_erlaubt :
+    verboten (.stapler true) .beschaeftigte ⟨.keiner, .nein, .ja, .ja⟩ = .offen ∧ verboten (.kran .handbetrieben) .beschaeftigte ⟨.keiner, .nein, .ja, .ja⟩ = .offen ∧ verboten (.hochspannungVorbereiten true) .beschaeftigte ⟨.keiner, .nein, .ja, .ja⟩ = .offen ∧
+    verboten (.kran .anderer) .beschaeftigte { mitSchein with geeignet := .nein } = .ja ∧ verboten (.andere .ja) .beschaeftigte ⟨.keiner, .nein, .ja, .ja⟩ = .ja ∧ verboten (.andere .ja) .beschaeftigte ⟨.keiner, .ja, .ja, .ja⟩ = .offen ∧ verboten (.andere .nein) .beschaeftigte ⟨.keiner, .nein, .ja, .ja⟩ = .nein := by decide
+
+/-- **Schon vor 2008 bei Taucharbeiten:** Signalpersonen mit mindestens zwei Jahren brauchen kein Zeugnis. Für das Tauchen selbst ist es offen. -/
+theorem tauchen_vor_2008 :
+    verboten (.tauchen true) .beschaeftigte { mitSchein with nachweis := .tauchenVor2008 } = .nein ∧ verboten (.tauchen false) .beschaeftigte { mitSchein with nachweis := .tauchenVor2008 } = .offen ∧
+    verboten (.tauchen false) .beschaeftigte { mitSchein with nachweis := .keiner } = .ja ∧ verboten (.tauchen true) .beschaeftigte ⟨.tauchenVor2008, .nein, .ja, .ja⟩ = .ja ∧ verboten (.stapler false) .beschaeftigte { mitSchein with nachweis := .tauchenVor2008 } = .ja := by decide
+
 /-- **Der Chef am Stapler:** Er braucht den Schein, wenn er sonst Beschäftigte gefährdet. -/
 theorem chef_braucht_auch_schein :
     verboten (.stapler false) (.arbeitgeber .ja) { mitSchein with nachweis := .keiner } = .ja ∧ verboten (.stapler false) (.arbeitgeber .nein) { mitSchein with nachweis := .keiner } = .nein ∧ verboten (.stapler false) (.arbeitgeber .offen) { mitSchein with nachweis := .keiner } = .offen := by decide
 
 /-- **Entsandt aus dem Ausland:** Vier Wochen im Jahr geht es mit einer Bestätigung. Für Sprengarbeiten braucht es zusätzlich zwei Jahre Erfahrung. -/
 theorem entsandt_vier_wochen :
-    nachweisGenuegt (.stapler false) (.entsandt 28 true false) = true ∧ nachweisGenuegt (.stapler false) (.entsandt 29 true true) = false ∧ nachweisGenuegt (.stapler false) (.entsandt 10 false true) = false ∧
-    nachweisGenuegt (.sprengen false) (.entsandt 10 true false) = false ∧ nachweisGenuegt (.sprengen false) (.entsandt 10 true true) = true := by decide
+    nachweisGenuegt (.stapler false) (.entsandt 28 true false) = .ja ∧ nachweisGenuegt (.stapler false) (.entsandt 29 true true) = .nein ∧ nachweisGenuegt (.stapler false) (.entsandt 10 false true) = .nein ∧
+    nachweisGenuegt (.sprengen false) (.entsandt 10 true false) = .nein ∧ nachweisGenuegt (.sprengen false) (.entsandt 10 true true) = .ja := by decide
 
 /-- **Aufsicht:** Beim Tauchen immer, sonst wenn die Gefahr es verlangt. -/
 theorem aufsicht_beim_tauchen :
-    aufsichtNoetig .tauchen .nein .nein = .ja ∧ aufsichtNoetig (.stapler false) .nein .nein = .nein ∧ aufsichtNoetig (.andere .ja) .ja .nein = .ja ∧ aufsichtNoetig (.andere .nein) .nein .ja = .ja := by decide
+    aufsichtNoetig (.tauchen false) .nein .nein = .ja ∧ aufsichtNoetig (.stapler false) .nein .nein = .nein ∧ aufsichtNoetig (.andere .ja) .ja .nein = .ja ∧ aufsichtNoetig (.andere .nein) .nein .ja = .ja := by decide
 
 /-- **Schein weg:** wenn die Person nicht mehr geeignet ist oder nach einem Vorfall die Sicherheit fehlt. -/
 theorem entzug_ohne_grobes_verschulden :

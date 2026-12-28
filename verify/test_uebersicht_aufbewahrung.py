@@ -245,6 +245,13 @@ SOLL = [
      'https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12108962/NOR12108962.html',
      'AustrianLawLean/ASchG/Laerm.lean',
      '· · ·'),
+    ('', 'Als Arbeitgeber: Prüfbefunde für Ausrüstung gegen Absturz',
+     'bis die Ausrüstung ausgeschieden wird',
+     'Prüfung', 'Pflicht',
+     '§ 14 PSA-V',
+     'https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40161927/NOR40161927.html',
+     'AustrianLawLean/ASchG/Schutzausruestung.lean',
+     '· · ·'),
     ('arzt', 'Ärztin oder Arzt',
      'mindestens 10 Jahre aufheben',
      'nennt das Gesetz nicht', 'Einsicht, die erste Kopie gratis',
@@ -337,7 +344,7 @@ BEISPIELE = [
     ("12. März 2029", "tagNr 2029 3 12"), ("1. Jänner 2034", "2034 ⟨.nein, .nein⟩"), ("10. März 2036", "⟨2036, 3, 10⟩"),
 ]
 # Ab dieser Zeile (gezählt ab 0) beginnt die Berufstabelle ohne Spalte „Pflicht oder klug“.
-ERSTE_BERUFSZEILE = 33
+ERSTE_BERUFSZEILE = 34
 
 fehler: list[str] = []
 

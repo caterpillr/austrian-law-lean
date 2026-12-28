@@ -108,6 +108,7 @@ import AustrianLawLean.ASchG.Mitsprache
 import AustrianLawLean.ASchG.ArbeitsmittelPruefung
 import AustrianLawLean.ASchG.Grenzwerte
 import AustrianLawLean.ASchG.Bildschirmarbeit
+import AustrianLawLean.ASchG.Gesundheitsuntersuchungen
 import AustrianLawLean.ASchG.Schutzausruestung
 import AustrianLawLean.BMSVG.KassenAuswahl9
 import AustrianLawLean.BMSVG.AuszahlungFaellig15
@@ -347,6 +348,10 @@ inductive Zeile
   | grenzwertKontrollmessung
   | augenuntersuchungAnbieten
   | schutzausruestungUnterweisen
+  | pflichtuntersuchungWiederholen
+  | hoertestWiederholen
+  | absturzUebung
+  | absturzAusruestungPruefen
   | abfertigungTod
   | selbstKasseWaehlen
   | selbstBeitragWeiter
@@ -528,6 +533,10 @@ def dauer : Zeile → Dauer
   | .grenzwertKontrollmessung => .monate 15
   | .augenuntersuchungAnbieten => .jahre 3
   | .schutzausruestungUnterweisen => .jahre 1
+  | .pflichtuntersuchungWiederholen => .jahre 1
+  | .hoertestWiederholen => .jahre 5
+  | .absturzUebung => .jahre 1
+  | .absturzAusruestungPruefen => .jahre 1
   | .abfertigungTod => .monate 3
   | .selbstKasseWaehlen => .monate 6
   | .selbstBeitragWeiter => .monate 1
@@ -645,6 +654,7 @@ inductive Beginn
   | letzteMessung
   | letzteUntersuchung
   | letzteUnterweisung
+  | letzteUebung
   | ausscheidenSicherheitsvertrauensperson
   | arbeitsunfall
   | letzteAuffrischung
@@ -823,6 +833,10 @@ def beginn : Zeile → Beginn
   | .grenzwertKontrollmessung => .letzteMessung
   | .augenuntersuchungAnbieten => .letzteUntersuchung
   | .schutzausruestungUnterweisen => .letzteUnterweisung
+  | .pflichtuntersuchungWiederholen => .letzteUntersuchung
+  | .hoertestWiederholen => .letzteUntersuchung
+  | .absturzUebung => .letzteUebung
+  | .absturzAusruestungPruefen => .letztePruefung
   | .abfertigungTod => .todAnwartschaft
   | .selbstKasseWaehlen => .beginnPflichtversicherung
   | .selbstBeitragWeiter => .verstaendigungBeitragsende
@@ -877,7 +891,7 @@ def frei : Zeile → Frei
   | .ooeZaunZustimmung | .sbgVorarbeitenSchaden | .sbgVorarbeitenGericht | .noeWiederherstellung | .tirRueckuebereignung => .offen
   | .schulwiderspruch => .ohneHeiligabend
   | .beihilfeMelden => .auchHeiligabend
-  | .lenkerauskunft | .abschleppen | .kennzeichenHinterlegt | .auslandskennzeichen | .pickerlMangel | .karenzMelden | .karenzNachAblehnung | .papamonat | .sicherheitsvertrauensperson | .arbeitsmittelPruefen | .elektrogeraetePruefen | .grenzwertKontrollmessung | .augenuntersuchungAnbieten | .schutzausruestungUnterweisen | .arbeitsunfallMelden | .ersthelferAuffrischung | .nachschulung | .zweitePhaseB | .zweitePhaseMotorrad | .stufenAnordnung | .theoriepruefung | .grundverkehrAntrag | .feststellungsbescheid | .kontrollbefund | .spitalRueckstandTirol | .vbgBauschaden | .schulbeschwerde | .heeresFuehrerschein | .heeresFahrlehrer | .fahrtschreiberPruefen | .kraftstoffprobe | .buagUeberbrueckung | .pruefungsabsage | .code111Anrechnung | .wunschkennzeichenZahlen | .wunschkennzeichenVerlaengern | .jagdpachtBgld | .stmkBezug | .stmkHausstand | .stmkJagdschutzKurs | .tirJagdschutzFortbildung | .gemeindegutBeitrag | .sozialhilfeBescheidBgld => .offen
+  | .lenkerauskunft | .abschleppen | .kennzeichenHinterlegt | .auslandskennzeichen | .pickerlMangel | .karenzMelden | .karenzNachAblehnung | .papamonat | .sicherheitsvertrauensperson | .arbeitsmittelPruefen | .elektrogeraetePruefen | .grenzwertKontrollmessung | .augenuntersuchungAnbieten | .schutzausruestungUnterweisen | .pflichtuntersuchungWiederholen | .hoertestWiederholen | .absturzUebung | .absturzAusruestungPruefen | .arbeitsunfallMelden | .ersthelferAuffrischung | .nachschulung | .zweitePhaseB | .zweitePhaseMotorrad | .stufenAnordnung | .theoriepruefung | .grundverkehrAntrag | .feststellungsbescheid | .kontrollbefund | .spitalRueckstandTirol | .vbgBauschaden | .schulbeschwerde | .heeresFuehrerschein | .heeresFahrlehrer | .fahrtschreiberPruefen | .kraftstoffprobe | .buagUeberbrueckung | .pruefungsabsage | .code111Anrechnung | .wunschkennzeichenZahlen | .wunschkennzeichenVerlaengern | .jagdpachtBgld | .stmkBezug | .stmkHausstand | .stmkJagdschutzKurs | .tirJagdschutzFortbildung | .gemeindegutBeitrag | .sozialhilfeBescheidBgld => .offen
 
 /-! ## Die Fristen der Zeilen sind die der Fachfunktionen -/
 
@@ -1281,7 +1295,26 @@ theorem wirkt_augenuntersuchungAnbieten :
 
 /-- Unterweisung zur Schutzausrüstung: zwölf Monate, wenn der Betrieb nichts anderes festgelegt hat (§ 7 Abs 1 der Verordnung Persönliche Schutzausrüstung). -/
 theorem wirkt_schutzausruestungUnterweisen :
-    (⟨2027, 1, 11⟩ : Grundlagen.Datum).plusMonate (ASchG.Schutzausruestung.unterweisungMonate true none) = (dauer .schutzausruestungUnterweisen).ab ⟨2027, 1, 11⟩ := by
+    (⟨2027, 1, 11⟩ : Grundlagen.Datum).plusMonate (ASchG.Schutzausruestung.unterweisungMonate false true none) = (dauer .schutzausruestungUnterweisen).ab ⟨2027, 1, 11⟩ := by
+  decide +kernel
+
+/-- Pflichtuntersuchung: ein Jahr etwa bei Blei und Benzol, zwei Jahre etwa bei Schweißrauch, vier Wochen oder drei Monate bei manchen Arbeiten (Anlage 1 der Verordnung über die Gesundheitsüberwachung). -/
+theorem wirkt_pflichtuntersuchungWiederholen :
+    [ASchG.Gesundheitsuntersuchungen.Stoff.blei, .benzol, .anderer].map (fun s => ASchG.Gesundheitsuntersuchungen.faellig ⟨2027, 1, 11⟩ (ASchG.Gesundheitsuntersuchungen.stoffAbstand s)) =
+      List.replicate 3 ((dauer .pflichtuntersuchungWiederholen).ab ⟨2027, 1, 11⟩) ∧
+    [ASchG.Gesundheitsuntersuchungen.Stoff.schweissrauch, .quarzfeinstaub, .asbestOderHartmetall, .bleiRostschutz, .bleiGlasAkku, .quecksilberRecycling, .benzolKokerei].map ASchG.Gesundheitsuntersuchungen.stoffAbstand =
+      [.monate 24, .monate 24, .monate 24, .tage 28, .monate 3, .monate 3, .monate 3] := by
+  decide +kernel
+
+/-- Hörtest bei Lärm über 85 Dezibel: wieder nach fünf Jahren (§ 50 Abs 2 ASchG, Anlage 1 der Verordnung über die Gesundheitsüberwachung). -/
+theorem wirkt_hoertestWiederholen :
+    ASchG.Gesundheitsuntersuchungen.faellig ⟨2027, 1, 11⟩ ASchG.Gesundheitsuntersuchungen.hoertestAbstand = (dauer .hoertestWiederholen).ab ⟨2027, 1, 11⟩ := by
+  decide +kernel
+
+/-- Ausrüstung gegen Absturz: Übung und Prüfung nach zwölf Monaten, die Übung bei regelmäßiger Verwendung spätestens nach 36 (§ 7 Abs 7 und § 14 Abs 6 und 7 der Verordnung Persönliche Schutzausrüstung). -/
+theorem wirkt_absturzAusruestung :
+    (⟨2027, 1, 11⟩ : Grundlagen.Datum).plusMonate (ASchG.Schutzausruestung.uebungMonate true none) = (dauer .absturzUebung).ab ⟨2027, 1, 11⟩ ∧ ASchG.Schutzausruestung.uebungMonate true (some 48) = 36 ∧
+    (⟨2027, 1, 11⟩ : Grundlagen.Datum).plusMonate (ASchG.Schutzausruestung.absturzPruefungMonate none) = (dauer .absturzAusruestungPruefen).ab ⟨2027, 1, 11⟩ := by
   decide +kernel
 
 /-- Selbständigenvorsorge: Kassenwahl, Weiterzahlen neben der Pension, freiwilliger Beitritt und die Erklärung
