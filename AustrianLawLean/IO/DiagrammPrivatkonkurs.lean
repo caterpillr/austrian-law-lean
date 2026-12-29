@@ -23,7 +23,7 @@ Die Pläne und Laufzeiten rechnet `IO.Abschoepfung`, die Sperren und das Angebot
 
 ## Nicht modelliert
 
-* Ablauf der Tagsatzung, Kosten und Entlohnung, Vertretung, Obliegenheiten während der Abtretung (§§ 210, 211), Widerruf (§ 216), Sanierungsplan und Konkurs eines Unternehmens.
+* Ablauf der Tagsatzung, Kosten und Entlohnung, Vertretung, Obliegenheiten während der Abtretung (§§ 210, 211), Widerruf (§ 216), Sanierungsplan und Konkurs eines Unternehmens, das Wiederaufleben bei Verzug (§ 156a), die Nichtigkeit (§ 196 Abs 2) und die Kosten (§§ 183, 184).
 
 Keine Rechtsauskunft. Siehe README.
 -/
