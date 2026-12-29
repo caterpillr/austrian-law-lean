@@ -1,6 +1,7 @@
 import AustrianLawLean.StmkPatEG.Entschaedigung
 import AustrianLawLean.SbgPatEG.Entschaedigung
 import AustrianLawLean.ASVG.Faelligkeit58
+import AustrianLawLean.ASVG.Rentenanfall204
 import AustrianLawLean.ASVG.Rueckforderung69
 import AustrianLawLean.ASVG.Eintreibung64
 import AustrianLawLean.SbgCampG.Uebergang
@@ -30,6 +31,8 @@ import AustrianLawLean.ZDG.Widerruf
 import AustrianLawLean.ZDG.Erloeschen
 import AustrianLawLean.ZDG.Zivildiensterklaerung
 import AustrianLawLean.WrWettG.Spielerschutz
+import AustrianLawLean.KrntTBWG.Wettschutz
+import AustrianLawLean.NOeWettG.Wettterminalabgabe
 import AustrianLawLean.BgldStrG.Benuetzung
 import AustrianLawLean.OoeStrG.Bauwerksverfahren
 import AustrianLawLean.SbgStrG.Enteignung
@@ -350,6 +353,7 @@ inductive Zeile
   | zivildienstErklaerungSperre
   | waffenverbotZivildienst
   | wettenSelbstsperre
+  | wettenSelbstsperreKtn
   | zufahrtBurgenland
   | stmkJagdschutzKurs
   | tirJagdschutzFortbildung
@@ -407,6 +411,7 @@ inductive Zeile
   | versHaftpflicht
   | kovgKrankengeld
   | kovgRuhen
+  | unfallGesamtverguetung
   | mieterKuendigung
   | aufkuendigungEinwendungen
   | mietzinsUeberpruefung
@@ -606,6 +611,7 @@ def dauer : Zeile → Dauer
   | .kuendigungsanfechtung => .wochen 2
   | .kovgKrankengeld => .wochen 6
   | .kovgRuhen => .monate 3
+  | .unfallGesamtverguetung => .jahre 2
   | .krankenschutzNachJob => .wochen 6
   | .krankenschutzNachVersicherung => .wochen 6
   | .wochengeldNachJob => .wochen 32
@@ -668,6 +674,7 @@ def dauer : Zeile → Dauer
   | .zivildienstErklaerungSperre => .jahre 1
   | .waffenverbotZivildienst => .jahre 15
   | .wettenSelbstsperre => .jahre 2
+  | .wettenSelbstsperreKtn => .jahre 2
   | .zufahrtBurgenland => .wochen 6
   | .ooeZaunZustimmung => .wochen 6
   | .lenkerauskunft => .wochen 2
@@ -1005,6 +1012,7 @@ inductive Beginn
   | widerrufZivildienst
   | eintrittZivildienstpflicht
   | einlangenSperre
+  | einlangenSperreUnternehmen
   | einlangenAnsuchen
   | letzteKursbestaetigung
   | fortbildungsfristBeginn
@@ -1022,6 +1030,7 @@ inductive Beginn
   | rueckwaertsAnspruchsende
   | bekanntwerdenVeraenderung
   | wegfallRuhensgrund
+  | ablaufGesamtverguetung
   | todPflege
   | beginnPflegekarenz
   | unterkunftnahme
@@ -1086,6 +1095,7 @@ def beginn : Zeile → Beginn
   | .campAltbestandSbg | .campMobilheimAnteilSbg => .novelle2022Camping
   | .kovgKrankengeld => .endeLeistungKasse
   | .kovgRuhen => .wegfallRuhensgrund
+  | .unfallGesamtverguetung => .ablaufGesamtverguetung
   | .bescheidbeschwerde => .zustellungOderVerkuendung
   | .polizeibeschwerde => .kenntnisOderFreiheit
   | .einspruchStrafverfuegung | .vorstellung | .vorlageantrag | .sozialhilfeBeschwerdeBgld => .zustellung
@@ -1194,6 +1204,7 @@ def beginn : Zeile → Beginn
   | .zivildienstErklaerungSperre => .widerrufZivildienst
   | .waffenverbotZivildienst => .eintrittZivildienstpflicht
   | .wettenSelbstsperre => .einlangenSperre
+  | .wettenSelbstsperreKtn => .einlangenSperreUnternehmen
   | .zufahrtBurgenland => .einlangenAnsuchen
   | .ooeZaunZustimmung => .schriftlicherAntrag
   | .sbgVorarbeitenSchaden => .kenntnisVomSchaden
@@ -1357,7 +1368,7 @@ def frei : Zeile → Frei
   | .noeVaterKarenzMeldung | .sbgKinderzulageMeldung => .offen
   | .noeVaterKarenzSpaeter | .noeVaterKarenzNachMutter | .bgldKlimaErstpruefung => .offen
   | .fezgBefristung => .keine
-  | .kovgKrankengeld | .kovgRuhen => .offen
+  | .kovgKrankengeld | .kovgRuhen | .unfallGesamtverguetung => .offen
   | .campVerzeichnisSbg | .campWohnmobilSbg | .campAltbestandSbg | .campMobilheimAnteilSbg => .offen
   | .stmkStrafregisterauskunft => .keine
   | .bescheidbeschwerde | .polizeibeschwerde | .einspruchStrafverfuegung | .anonymverfuegung | .organmandat | .vorstellung | .vorlageantrag
@@ -1379,7 +1390,7 @@ def frei : Zeile → Frei
   | .abfertigungErklaerung | .bvKasseBeitritt | .bvKasseAufforderung | .abfertigungTod | .selbstKasseWaehlen | .selbstBeitragWeiter | .selbstFreiwillig | .selbstErklaerung => .ohneHeiligabend
   | .betretungsverbot | .beihilfeRueckwirkend | .vorlaeufigerFuehrerschein | .verlustBestaetigung | .weiterfahrenBefristung | .gutachtenAlter | .auslandsFuehrerschein | .auslandsFuehrerscheinEinreise | .auslandsFuehrerscheinLkw | .fuehrerscheinAblauf | .lenkberechtigungLkw | .internationalFuehrerschein | .uebungsfahrten => .keine
   | .waehlerverzeichnisBerichtigung | .waehlerverzeichnisBeschwerde | .wahlkarteAntrag | .wahlbehoerdeEntschaedigungAntrag | .wahlkartenAuskunft | .krankenschutzNachJob | .krankenschutzNachVersicherung | .wochengeldNachJob => .keine
-  | .zivildienstErklaerungSperre | .waffenverbotZivildienst | .wettenSelbstsperre => .keine
+  | .zivildienstErklaerungSperre | .waffenverbotZivildienst | .wettenSelbstsperre | .wettenSelbstsperreKtn => .keine
   | .zivildienstWiderruf | .zivildienstAufnahme | .zufahrtBurgenland => .offen
   | .ooeZaunZustimmung | .sbgVorarbeitenSchaden | .sbgVorarbeitenGericht | .noeWiederherstellung | .tirRueckuebereignung
   | .bgldRettungEntschaedigung => .offen
@@ -1622,6 +1633,15 @@ theorem dauer_passt_kovg :
       some ⟨2026, 8, 12⟩ ∧
     KOVG.Ruhen.bescheidAufAntrag ⟨2027, 1, 12⟩ ((dauer .kovgRuhen).ab ⟨2027, 1, 12⟩) = some .ja ∧
     KOVG.Ruhen.bescheidAufAntrag ⟨2027, 1, 12⟩ (((dauer .kovgRuhen).ab ⟨2027, 1, 12⟩).plusTage 1) = some .nein := by
+  decide +kernel
+
+/-- Versehrtenrente nach einer Gesamtvergütung (§ 209 Abs 2 ASVG): zwei Jahre ab dem Ende des abgefundenen Zeitraums für den
+Antrag, mit dem die Rente ab dem Folgetag gebührt. Die Regel für das Fristende ist im Modell Eingabe. -/
+theorem dauer_passt_unfall_gesamtverguetung :
+    ASVG.Rentenanfall204.renteNachVerguetung .avg33 Grundlagen.Fristende.kalender2026 ⟨2024, 4, 30⟩
+      ((dauer .unfallGesamtverguetung).ab ⟨2024, 4, 30⟩) .ja = some ⟨2024, 5, 1⟩ ∧
+    ASVG.Rentenanfall204.renteNachVerguetung .avg33 Grundlagen.Fristende.kalender2026 ⟨2024, 4, 30⟩
+      (((dauer .unfallGesamtverguetung).ab ⟨2024, 4, 30⟩).plusTage 1) .ja = some ⟨2026, 5, 1⟩ := by
   decide +kernel
 
 /-- Camping in Salzburg: ein Monat für das Mobilheim-Verzeichnis (§ 7c Abs 1a), vier Wochen Wartezeit nach der Anzeige eines
@@ -2219,6 +2239,12 @@ theorem dauer_passt_zivildienst_wetten_zufahrt :
     BgldStrG.Benuetzung.anschlussFristTage = 7 * (dauer .zufahrtBurgenland).zahl := by
   decide +kernel
 
+/-- § 9b Abs 5 K-TBWG: Vor dem zweiten Jahrestag des Einlangens ist die Aufhebung ausgeschlossen, ab dem Jahrestag offen. -/
+theorem dauer_passt_wetten_kaernten :
+    KrntTBWG.aufhebungMoeglich ⟨2027, 3, 1⟩ ⟨2029, 2, 28⟩ true = some .nein ∧
+    KrntTBWG.aufhebungMoeglich ⟨2027, 3, 1⟩ ((dauer .wettenSelbstsperreKtn).ab ⟨2027, 3, 1⟩) true = some .offen := by
+  decide +kernel
+
 /-- Nationalratswahl 2024 (Stichtag 9. Juli): Berichtigung bis zum 30. Tag danach, Beschwerde zwei Tage ab Zustellung,
     Wahlkarte schriftlich bis zum vierten Tag vor dem Wahltag; kein freier Tag verschiebt das Ende. -/
 theorem dauer_passt_wahl (t : Nat) :
@@ -2500,6 +2526,10 @@ theorem frei_passt_nachhol_privat :
 
 /-- Umsatzsteuer-Voranmeldung für Jänner 2027: der 15. Tag des zweitfolgenden Monats, Montag, 15. März 2027 (§ 21 Abs 1 UStG). -/
 theorem beispiel_voranmeldung : (UStG.Veranlagung.faelligkeitstag 2027 1).toTag = tagNr 2027 3 15 := by decide +kernel
+
+/-- Niederösterreich, Wettterminalabgabe für März 2027 (§ 23 Abs 3 NÖ Wettgesetz): Der 15. Mai 2027 ist ein Samstag, die Frist
+    endet (Lesart § 108 Abs 3 BAO) am Dienstag, 18. Mai 2027. -/
+theorem beispiel_wettterminalabgabe : NOeWettG.abrechnungsFrist ⟨2027, 3, 1⟩ = some ⟨2027, 5, 18⟩ := by decide +kernel
 
 /-- Vertragsbedienstete in Niederösterreich (§ 61 Abs 3, § 63 Abs 6), Oberösterreich (§ 51 Abs 6) und Salzburg (§ 66 Abs 4, mit
     Personalvertretungsgesetz): Bei Zugang am 12. Jänner 2027 ist der letzte Tag der Frist die Dauer der Tabelle. -/

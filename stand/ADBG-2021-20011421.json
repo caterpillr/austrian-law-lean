@@ -1,0 +1,48 @@
+{
+  "gesetzesnummer": "20011421",
+  "normen": [
+    {
+      "kurz": "ADBG 2021",
+      "gesetzesnummer": "20011421",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "NOR40229471",
+      "hash": "sha256:2ec8d63ad4e698cf899701f96268a3ba7d07847372df49e89c57a84c62fe2ba6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ADBG/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "ADBG 2021",
+      "gesetzesnummer": "20011421",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "NOR40271030",
+      "hash": "sha256:9bcb72d7cfffdada6311b688e84f9627cb31912a7b477e3fdb8dc2eba098d919",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ADBG/Grenzmengen.lean"
+      ],
+      "notiz": "Vorfassung NOR40229477 (1. 1. 2021 bis 24. 7. 2025) verglichen: Abs 1 bis 6 gleich, Abs 7 andere Bezeichnung der Ministerien",
+      "historisch": [
+        "NOR40229477"
+      ]
+    },
+    {
+      "kurz": "ADBG 2021",
+      "gesetzesnummer": "20011421",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "NOR40229485",
+      "hash": "sha256:23900d7d0dbccc9b30388c48a6d1f50f7d561b42b33fd923d78154dbd9914d98",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ADBG/Fristen.lean"
+      ]
+    }
+  ]
+}

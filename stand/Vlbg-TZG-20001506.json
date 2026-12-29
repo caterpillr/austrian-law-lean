@@ -1,0 +1,24 @@
+{
+  "land": "Vorarlberg",
+  "gesetzesnummer": "20001506",
+  "indizes": [
+    "70 Landwirtschaft"
+  ],
+  "normen": [
+    {
+      "kurz": "Vlbg. TZG",
+      "gesetzesnummer": "20001506",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "LVB40038695",
+      "hash": "sha256:d6eb1f87007a5725edf5bf5e72127d315a750e5330fd9badb865223a1f7f9938",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/VlbgTZG/Strafen.lean"
+      ],
+      "notiz": "Strafbestimmung; Fassung seit dem Tag in der Modulkopf-Zeile „Geltungsbeginn“"
+    }
+  ]
+}

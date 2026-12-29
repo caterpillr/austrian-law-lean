@@ -1,0 +1,24 @@
+{
+  "land": "Tirol",
+  "gesetzesnummer": "20000785",
+  "indizes": [
+    "6300 Rinderzucht, Tierzucht"
+  ],
+  "normen": [
+    {
+      "kurz": "Tir. TZG 2019",
+      "gesetzesnummer": "20000785",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LTI40042375",
+      "hash": "sha256:74b10cd68022d4dff845536f94bca75120ad50682b27b14e307dc226e3209637",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/TirTZG/Strafen.lean"
+      ],
+      "notiz": "Strafbestimmung; Fassung seit dem Tag in der Modulkopf-Zeile „Geltungsbeginn“"
+    }
+  ]
+}
