@@ -7,6 +7,7 @@ Mit ein paar Fragen kommen Sie zum Ergebnis, etwa zu Arbeit, Führerschein oder 
 ## Themen
 
 <div class="entry">
+  <a class="entry-card" href="diagramme/arbeit.html"><b>Ende der Arbeit</b><span>Gekündigt: anfechten, Kündigungsschutz, Fristen, Arbeitslosengeld, Sperre, Diskriminierung.</span></a>
   <a class="entry-card" href="diagramme/kaufen.html"><b>Kaufen und reklamieren</b><span>Mangelhafte Ware, Rücktritt bei Online- und Haustürkauf, Lieferung, die nicht kommt oder kaputt ist.</span></a>
   <a class="entry-card" href="diagramme/miete.html"><b>Mietwohnung</b><span>Kündigung, befristeter Vertrag, Miethöhe, Ablöse, Kurzzeitvermietung.</span></a>
   <a class="entry-card" href="diagramme/sozialversicherung.html"><b>Sozialversicherung</b><span>Arbeitsunfall, Krankengeld, Invalidität, Witwenpension, nicht angemeldet.</span></a>

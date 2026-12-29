@@ -1,0 +1,29 @@
+digraph "Gekündigt: welcher Weg und wie lange?" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Gekündigt: welcher Weg und wie lange?"; labelloc=t; fontname="Helvetica";
+  "amt" [label="Arbeiten Sie für eine\nBehörde, in Land- oder\nForstwirtschaft oder in\neinem Haushalt?", URL="docs/AustrianLawLean/ArbVG/Kuendigungsverfahren.html#AustrianLawLean.ArbVG.Kuendigungsverfahren.brLage", tooltip="Arbeiten Sie für eine Behörde, in Land- oder Forstwirtschaft oder in einem Haushalt?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40047754/NOR40047754.html", fillcolor="#dbe9f7"];
+  "sonder" [label="Schwanger, in Karenz, beim\nHeer, behindert mit Bescheid,\nBetriebsrat oder\nSterbebegleitung?", URL="docs/AustrianLawLean/ArbVG/Kuendigungsanfechtung.html#AustrianLawLean.ArbVG.Kuendigungsanfechtung.ausgang", tooltip="Schwanger, in Karenz, beim Heer, behindert mit Bescheid, Betriebsrat oder Sterbebegleitung?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40245727/NOR40245727.html", fillcolor="#f2f2f2"];
+  "leit" [label="Führen Sie die Firma\nmaßgeblich mit (Vorstand,\nGeschäftsführung, Leitung)?", URL="docs/AustrianLawLean/ArbVG/Kuendigungsverfahren.html#AustrianLawLean.ArbVG.Kuendigungsverfahren.brLage", tooltip="Führen Sie die Firma maßgeblich mit (Vorstand, Geschäftsführung, Leitung)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12097004/NOR12097004.html", fillcolor="#f2f2f2"];
+  "br" [label="Gibt es in Ihrem Betrieb\neinen Betriebsrat?", URL="docs/AustrianLawLean/ArbVG/Kuendigungsverfahren.html#AustrianLawLean.ArbVG.Kuendigungsverfahren.brLage", tooltip="Gibt es in Ihrem Betrieb einen Betriebsrat?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40091855/NOR40091855.html", fillcolor="#f2f2f2"];
+  "fuenf" [label="Arbeiten dort dauernd\nmindestens fünf Leute\nab 18 Jahren?", URL="docs/AustrianLawLean/ArbVG/Kuendigungsverfahren.html#AustrianLawLean.ArbVG.Kuendigungsverfahren.brLage", tooltip="Arbeiten dort dauernd mindestens fünf Leute ab 18 Jahren?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40091855/NOR40091855.html", fillcolor="#f2f2f2"];
+  "w-amt" [label="Offen: Hier gelten andere\nRegeln. Fragen Sie sofort\nAK oder Gewerkschaft, die\nFrist kann kurz sein.", URL="docs/AustrianLawLean/ArbVG/Kuendigungsverfahren.html#AustrianLawLean.ArbVG.Kuendigungsverfahren.brLage", tooltip="Offen: Hier gelten andere Regeln. Fragen Sie sofort AK oder Gewerkschaft, die Frist kann kurz sein.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40047754/NOR40047754.html", fillcolor="#d0d0d0", peripheries=2];
+  "w-sonder" [label="Zuerst prüfen: Darf er\nüberhaupt kündigen? (Bild\nzum Kündigungsschutz).\nTrotzdem die zwei Wochen\nbeachten.", URL="docs/AustrianLawLean/ArbVG/Kuendigungsanfechtung.html#AustrianLawLean.ArbVG.Kuendigungsanfechtung.ausgang", tooltip="Zuerst prüfen: Darf er überhaupt kündigen? (Bild zum Kündigungsschutz). Trotzdem die zwei Wochen beachten.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40245727/NOR40245727.html", fillcolor="#d0d0d0", peripheries=2];
+  "w-leit" [label="Kein Schutz nach diesem\nGesetz für die Leitung.\nPrüfen Sie Bild 4 (andere\nGesetze).", URL="docs/AustrianLawLean/ArbVG/Kuendigungsverfahren.html#AustrianLawLean.ArbVG.Kuendigungsverfahren.brLage", tooltip="Kein Schutz nach diesem Gesetz für die Leitung. Prüfen Sie Bild 4 (andere Gesetze).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12097004/NOR12097004.html", fillcolor="#d0d0d0", peripheries=2];
+  "w-br" [label="Ja: weiter in Bild 2\n(dort, was der Betriebsrat\ngesagt hat).", URL="docs/AustrianLawLean/ArbVG/Kuendigungsverfahren.html#AustrianLawLean.ArbVG.Kuendigungsverfahren.anfechtungsfrist", tooltip="Ja: weiter in Bild 2 (dort, was der Betriebsrat gesagt hat).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40245727/NOR40245727.html", fillcolor="#d0d0d0", peripheries=2];
+  "w-klein" [label="Unter fünf Leuten gilt\ndiese Anfechtung nicht.\nPrüfen Sie Bild 4; fragen\nSie AK oder Gewerkschaft.", URL="docs/AustrianLawLean/ArbVG/Kuendigungsverfahren.html#AustrianLawLean.ArbVG.Kuendigungsverfahren.brLage", tooltip="Unter fünf Leuten gilt diese Anfechtung nicht. Prüfen Sie Bild 4; fragen Sie AK oder Gewerkschaft.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40091855/NOR40091855.html", fillcolor="#d0d0d0", peripheries=2];
+  "w-ohne" [label="Klage beim Arbeitsgericht\nbinnen 2 Wochen ab Zugang\nder Kündigung. Weiter:\nBild 3.", URL="docs/AustrianLawLean/ArbVG/Kuendigungsverfahren.html#AustrianLawLean.ArbVG.Kuendigungsverfahren.anfechtungsfrist", tooltip="Klage beim Arbeitsgericht binnen 2 Wochen ab Zugang der Kündigung. Weiter: Bild 3.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40123098/NOR40123098.html", fillcolor="#d0d0d0", peripheries=2];
+  "w-bru" [label="Sofort nachfragen. Klagen\nSie vorsorglich binnen\n2 Wochen ab Zugang und\nverlangen Sie vom Betriebsrat\ndie Anfechtung.", URL="docs/AustrianLawLean/ArbVG/Kuendigungsverfahren.html#AustrianLawLean.ArbVG.Kuendigungsverfahren.anfechtungsfrist", tooltip="Sofort nachfragen. Klagen Sie vorsorglich binnen 2 Wochen ab Zugang und verlangen Sie vom Betriebsrat die Anfechtung.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40245727/NOR40245727.html", fillcolor="#d0d0d0", peripheries=2];
+  "amt" -> "w-amt" [label="ja, sicher"];
+  "amt" -> "sonder" [label="nein oder\nweiß nicht"];
+  "sonder" -> "w-sonder" [label="ja, sicher"];
+  "sonder" -> "leit" [label="nein oder\nweiß nicht"];
+  "leit" -> "w-leit" [label="ja, sicher"];
+  "leit" -> "br" [label="nein oder\nweiß nicht"];
+  "br" -> "w-br" [label="ja"];
+  "br" -> "fuenf" [label="nein"];
+  "fuenf" -> "w-klein" [label="sicher nein"];
+  "fuenf" -> "w-ohne" [label="ja oder\nweiß nicht"];
+  "br" -> "w-bru" [label="unklar"];
+}

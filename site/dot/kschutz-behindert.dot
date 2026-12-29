@@ -1,0 +1,33 @@
+digraph "Kündigungsschutz: begünstigte Behinderte" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Kündigungsschutz: begünstigte Behinderte"; labelloc=t; fontname="Helvetica";
+  "besch" [label="Haben Sie einen Bescheid als\nbegünstigte behinderte\nPerson (Grad 50 % oder\nmehr)?", URL="docs/AustrianLawLean/BEinstG/Kuendigung.html#AustrianLawLean.BEinstG.Kuendigung.wirkung", tooltip="Haben Sie einen Bescheid als begünstigte behinderte Person (Grad 50 % oder mehr)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40278482/NOR40278482.html", fillcolor="#dbe9f7"];
+  "antrag" [label="Haben Sie den Antrag schon\nvor der Kündigung gestellt?", URL="docs/AustrianLawLean/BEinstG/Beschwerde19.html#AustrianLawLean.BEinstG.Beschwerde19.wirksamAb", tooltip="Haben Sie den Antrag schon vor der Kündigung gestellt?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40278482/NOR40278482.html", fillcolor="#f2f2f2"];
+  "brm" [label="Sind Sie im Betriebsrat?", URL="docs/AustrianLawLean/BEinstG/Kuendigung.html#AustrianLawLean.BEinstG.Kuendigung.wirkung", tooltip="Sind Sie im Betriebsrat?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40232282/NOR40232282.html", fillcolor="#f2f2f2"];
+  "lange" [label="Länger als 4 Jahre hier\nbeschäftigt (begonnen vor\n2011: 6 Monate)?", URL="docs/AustrianLawLean/BEinstG/Kuendigung.html#AustrianLawLean.BEinstG.Kuendigung.wirkung", tooltip="Länger als 4 Jahre hier beschäftigt (begonnen vor 2011: 6 Monate)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40232282/NOR40232282.html", fillcolor="#f2f2f2"];
+  "fest" [label="Wurde die Begünstigung in\ndieser Anstellung\nfestgestellt, nach 6 Monaten\noder durch Arbeitsunfall?", URL="docs/AustrianLawLean/BEinstG/Kuendigung.html#AustrianLawLean.BEinstG.Kuendigung.wirkung", tooltip="Wurde die Begünstigung in dieser Anstellung festgestellt, nach 6 Monaten oder durch Arbeitsunfall?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40232282/NOR40232282.html", fillcolor="#f2f2f2"];
+  "zust2" [label="Hat der Behindertenausschuss\nder Kündigung vorher\nzugestimmt?", URL="docs/AustrianLawLean/BEinstG/Kuendigung.html#AustrianLawLean.BEinstG.Kuendigung.wirkung", tooltip="Hat der Behindertenausschuss der Kündigung vorher zugestimmt?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40232282/NOR40232282.html", fillcolor="#f2f2f2"];
+  "zust" [label="Hat der Behindertenausschuss\nder Kündigung vorher\nzugestimmt?", URL="docs/AustrianLawLean/BEinstG/Kuendigung.html#AustrianLawLean.BEinstG.Kuendigung.wirkung", tooltip="Hat der Behindertenausschuss der Kündigung vorher zugestimmt?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40232282/NOR40232282.html", fillcolor="#f2f2f2"];
+  "b-kein" [label="Dieser Schutz gilt nicht.\nDiskriminierung bleibt\nverboten: Anfechtung prüfen.", URL="docs/AustrianLawLean/BEinstG/Kuendigung.html#AustrianLawLean.BEinstG.Kuendigung.wirkung", tooltip="Dieser Schutz gilt nicht. Diskriminierung bleibt verboten: Anfechtung prüfen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40232282/NOR40232282.html", fillcolor="#d0d0d0", peripheries=2];
+  "b-antrag" [label="Offen: Der Schutz kann ab\ndem Tag des Antrags wirken.\nSagen Sie es dem Arbeitgeber\nsofort schriftlich. Zur AK.", URL="docs/AustrianLawLean/BEinstG/Beschwerde19.html#AustrianLawLean.BEinstG.Beschwerde19.wirksamAb", tooltip="Offen: Der Schutz kann ab dem Tag des Antrags wirken. Sagen Sie es dem Arbeitgeber sofort schriftlich. Zur AK.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40278482/NOR40278482.html", fillcolor="#d0d0d0", peripheries=2];
+  "b-br" [label="Dann gilt der Schutz für\nden Betriebsrat: Bild 3.", URL="docs/AustrianLawLean/BEinstG/Kuendigung.html#AustrianLawLean.BEinstG.Kuendigung.wirkung", tooltip="Dann gilt der Schutz für den Betriebsrat: Bild 3.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40232282/NOR40232282.html", fillcolor="#d0d0d0", peripheries=2];
+  "b-warte" [label="Noch keine Zustimmung des\nAusschusses nötig. Frist\nmindestens 4 Wochen.\nDiskriminierung bleibt\nverboten: Anfechtung prüfen.", URL="docs/AustrianLawLean/BEinstG/Kuendigung.html#AustrianLawLean.BEinstG.Kuendigung.wirkung", tooltip="Noch keine Zustimmung des Ausschusses nötig. Frist mindestens 4 Wochen. Diskriminierung bleibt verboten: Anfechtung prüfen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40232282/NOR40232282.html", fillcolor="#d0d0d0", peripheries=2];
+  "b-zust" [label="Kündigung ist möglich. Gegen\nden Bescheid: Beschwerde\nbinnen 6 Wochen ab\nZustellung.", URL="docs/AustrianLawLean/BEinstG/Beschwerde19.html#AustrianLawLean.BEinstG.Beschwerde19.beschwerdeRechtzeitig", tooltip="Kündigung ist möglich. Gegen den Bescheid: Beschwerde binnen 6 Wochen ab Zustellung.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40170141/NOR40170141.html", fillcolor="#d0d0d0", peripheries=2];
+  "b-unw" [label="Ohne vorherige Zustimmung\nunwirksam (Ausnahme:\nnachträglich). Sofort\nschriftlich sagen, dass Sie\nbegünstigt sind und weiter\narbeiten.", URL="docs/AustrianLawLean/BEinstG/Kuendigung.html#AustrianLawLean.BEinstG.Kuendigung.wirkung", tooltip="Ohne vorherige Zustimmung unwirksam (Ausnahme: nachträglich). Sofort schriftlich sagen, dass Sie begünstigt sind und weiter arbeiten.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40232282/NOR40232282.html", fillcolor="#d0d0d0", peripheries=2];
+  "besch" -> "antrag" [label="sicher nein"];
+  "antrag" -> "b-kein" [label="sicher nein"];
+  "antrag" -> "b-antrag" [label="ja oder\nweiß nicht"];
+  "besch" -> "brm" [label="ja oder\nweiß nicht"];
+  "brm" -> "b-br" [label="ja, sicher"];
+  "brm" -> "lange" [label="nein oder\nweiß nicht"];
+  "lange" -> "fest" [label="sicher nein"];
+  "fest" -> "b-warte" [label="sicher nein"];
+  "fest" -> "zust2" [label="ja oder\nweiß nicht"];
+  "zust2" -> "b-zust" [label="ja, sicher"];
+  "zust2" -> "b-unw" [label="nein oder\nweiß nicht"];
+  "lange" -> "zust" [label="ja oder\nweiß nicht"];
+  "zust" -> "b-zust" [label="ja, sicher"];
+  "zust" -> "b-unw" [label="nein oder\nweiß nicht"];
+}

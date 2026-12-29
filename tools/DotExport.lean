@@ -18,6 +18,10 @@ import AustrianLawLean.ASVG.DiagrammInvaliditaet
 import AustrianLawLean.ASVG.DiagrammWitwenpension
 import AustrianLawLean.FAGG.DiagrammRuecktritt
 import AustrianLawLean.KSchG.DiagrammLieferung
+import AustrianLawLean.ArbVG.DiagrammAnfechtung
+import AustrianLawLean.MSchG.DiagrammKuendigungsschutz
+import AustrianLawLean.AngG.DiagrammKuendigungsfrist
+import AustrianLawLean.AlVG.DiagrammArbeitslosengeld
 import AustrianLawLean.MRG.DiagrammKuendigung
 import AustrianLawLean.MRG.DiagrammBefristung
 import AustrianLawLean.MRG.DiagrammMiethoehe
@@ -117,6 +121,21 @@ def beispiele : List (String × Diagramm) :=
     ("wasserrechtsbehoerde", WRG.DiagrammZustaendigkeit98.diagramm),
     ("oelunfall", WRG.DiagrammOelunfall31.diagramm),
     ("fristlos", AngG.DiagrammFristlos26.diagramm),
+    ("anfechtung-weg", ArbVG.DiagrammAnfechtung.wegDiagramm),
+    ("anfechtung-br", ArbVG.DiagrammAnfechtung.brDiagramm),
+    ("anfechtung-grund", ArbVG.DiagrammAnfechtung.grundDiagramm),
+    ("anfechtung-andere", ArbVG.DiagrammAnfechtung.andereDiagramm),
+    ("kschutz-mutter", MSchG.DiagrammKuendigungsschutz.mutterDiagramm),
+    ("kschutz-karenz", MSchG.DiagrammKuendigungsschutz.karenzDiagramm),
+    ("kschutz-dienst", MSchG.DiagrammKuendigungsschutz.dienstDiagramm),
+    ("kschutz-behindert", MSchG.DiagrammKuendigungsschutz.behindertDiagramm),
+    ("kfrist-ag", AngG.DiagrammKuendigungsfrist.agDiagramm),
+    ("kfrist-jahre", AngG.DiagrammKuendigungsfrist.jahreDiagramm),
+    ("kfrist-an", AngG.DiagrammKuendigungsfrist.anDiagramm),
+    ("kfrist-zukurz", AngG.DiagrammKuendigungsfrist.zuKurzDiagramm),
+    ("alg-anspruch", AlVG.DiagrammArbeitslosengeld.anspruchDiagramm),
+    ("alg-dauer", AlVG.DiagrammArbeitslosengeld.dauerDiagramm),
+    ("alg-zuverdienst", AlVG.DiagrammArbeitslosengeld.zuverdienstDiagramm),
     ("ohne-bewilligung-am-wasser", WRG.DiagrammOhneBewilligung138.diagramm),
     ("pflichtexemplare", MedienG.DiagrammPflichtexemplare.diagramm),
     ("pflichtexemplare-stellen", MedienG.DiagrammPflichtexemplare.stellenDiagramm),

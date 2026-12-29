@@ -1,0 +1,31 @@
+digraph "Kündigungsschutz: Schwangerschaft und Geburt" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Kündigungsschutz: Schwangerschaft und Geburt"; labelloc=t; fontname="Helvetica";
+  "betroffen" [label="Schwanger, Geburt vor\nweniger als 4 Monaten oder\nFehlgeburt vor weniger\nals 4 Wochen?", URL="docs/AustrianLawLean/MSchG/Mutterschutz.html#AustrianLawLean.MSchG.Mutterschutz.inSchutzfrist", tooltip="Schwanger, Geburt vor weniger als 4 Monaten oder Fehlgeburt vor weniger als 4 Wochen?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40178133/NOR40178133.html", fillcolor="#dbe9f7"];
+  "entl" [label="Sind Sie fristlos entlassen\nworden?", URL="docs/AustrianLawLean/MSchG/Mutterschutz.html#AustrianLawLean.MSchG.Mutterschutz.kuendigung", tooltip="Sind Sie fristlos entlassen worden?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40178133/NOR40178133.html", fillcolor="#f2f2f2"];
+  "zust" [label="Hat ein Gericht vorher\nzugestimmt? (Sie wären dort\nPartei gewesen.)", URL="docs/AustrianLawLean/MSchG/Mutterschutz.html#AustrianLawLean.MSchG.Mutterschutz.kuendigung", tooltip="Hat ein Gericht vorher zugestimmt? (Sie wären dort Partei gewesen.)", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40178133/NOR40178133.html", fillcolor="#f2f2f2"];
+  "fg" [label="Geht es um eine Fehlgeburt?", URL="docs/AustrianLawLean/MSchG/Mutterschutz.html#AustrianLawLean.MSchG.Mutterschutz.kuendigung", tooltip="Geht es um eine Fehlgeburt?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40178133/NOR40178133.html", fillcolor="#f2f2f2"];
+  "bek" [label="Wusste Ihr Arbeitgeber\nsicher davon?", URL="docs/AustrianLawLean/MSchG/Mutterschutz.html#AustrianLawLean.MSchG.Mutterschutz.kuendigung", tooltip="Wusste Ihr Arbeitgeber sicher davon?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40178133/NOR40178133.html", fillcolor="#f2f2f2"];
+  "fuenf" [label="Sind seit dem Zugang der\nKündigung schon fünf\nArbeitstage vorbei?", URL="docs/AustrianLawLean/MSchG/Mutterschutz.html#AustrianLawLean.MSchG.Mutterschutz.kuendigung", tooltip="Sind seit dem Zugang der Kündigung schon fünf Arbeitstage vorbei?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40178133/NOR40178133.html", fillcolor="#f2f2f2"];
+  "m-kein" [label="Dieser Schutz gilt nicht.\nIn Karenz: Bild 2. Sonst\nprüfen Sie die Anfechtung.", URL="docs/AustrianLawLean/MSchG/Mutterschutz.html#AustrianLawLean.MSchG.Mutterschutz.inSchutzfrist", tooltip="Dieser Schutz gilt nicht. In Karenz: Bild 2. Sonst prüfen Sie die Anfechtung.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40178133/NOR40178133.html", fillcolor="#d0d0d0", peripheries=2];
+  "m-entl" [label="Eine Entlassung braucht\nvorher das Gericht. Nur bei\nschweren Gründen geht es\nnachträglich. Sofort\nwidersprechen und zur AK.", URL="docs/AustrianLawLean/MSchG/Mutterschutz.html#AustrianLawLean.MSchG.Mutterschutz.kuendigung", tooltip="Eine Entlassung braucht vorher das Gericht. Nur bei schweren Gründen geht es nachträglich. Sofort widersprechen und zur AK.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40178133/NOR40178133.html", fillcolor="#d0d0d0", peripheries=2];
+  "m-zust" [label="Die Kündigung kann wirksam\nsein. Lesen Sie das Urteil\nund fragen Sie sofort, ob\nnoch ein Rechtsmittel\nläuft.", URL="docs/AustrianLawLean/MSchG/Mutterschutz.html#AustrianLawLean.MSchG.Mutterschutz.gerichtlicheZustimmungErteilbar", tooltip="Die Kündigung kann wirksam sein. Lesen Sie das Urteil und fragen Sie sofort, ob noch ein Rechtsmittel läuft.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40178133/NOR40178133.html", fillcolor="#d0d0d0", peripheries=2];
+  "m-fg" [label="Die Kündigung ist\nunwirksam, auch wenn er\nnichts wusste. Sofort\nschriftlich widersprechen.", URL="docs/AustrianLawLean/MSchG/Mutterschutz.html#AustrianLawLean.MSchG.Mutterschutz.kuendigung", tooltip="Die Kündigung ist unwirksam, auch wenn er nichts wusste. Sofort schriftlich widersprechen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40178133/NOR40178133.html", fillcolor="#d0d0d0", peripheries=2];
+  "m-unw" [label="Die Kündigung ist\nunwirksam. Sofort\nschriftlich sagen, dass Sie\nsie nicht annehmen und\nweiter arbeiten wollen.", URL="docs/AustrianLawLean/MSchG/Mutterschutz.html#AustrianLawLean.MSchG.Mutterschutz.kuendigung", tooltip="Die Kündigung ist unwirksam. Sofort schriftlich sagen, dass Sie sie nicht annehmen und weiter arbeiten wollen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40178133/NOR40178133.html", fillcolor="#d0d0d0", peripheries=2];
+  "m-nach" [label="Offen: Konnten Sie ohne\neigene Schuld nicht früher\nmelden, holen Sie es sofort\nnach. Sonst gilt der Schutz\nmeist nicht. Zur AK.", URL="docs/AustrianLawLean/MSchG/Mutterschutz.html#AustrianLawLean.MSchG.Mutterschutz.kuendigung", tooltip="Offen: Konnten Sie ohne eigene Schuld nicht früher melden, holen Sie es sofort nach. Sonst gilt der Schutz meist nicht. Zur AK.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40178133/NOR40178133.html", fillcolor="#d0d0d0", peripheries=2];
+  "m-meld" [label="Heute schriftlich melden,\nmit ärztlicher Bestätigung\n(eingeschrieben: Tag der\nAufgabe zählt). Dann ist\ndie Kündigung unwirksam.", URL="docs/AustrianLawLean/MSchG/Mutterschutz.html#AustrianLawLean.MSchG.Mutterschutz.kuendigung", tooltip="Heute schriftlich melden, mit ärztlicher Bestätigung (eingeschrieben: Tag der Aufgabe zählt). Dann ist die Kündigung unwirksam.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40178133/NOR40178133.html", fillcolor="#d0d0d0", peripheries=2];
+  "betroffen" -> "m-kein" [label="sicher nein"];
+  "betroffen" -> "entl" [label="ja oder\nweiß nicht"];
+  "entl" -> "m-entl" [label="ja, sicher"];
+  "entl" -> "zust" [label="nein oder\nweiß nicht"];
+  "zust" -> "m-zust" [label="ja, sicher"];
+  "zust" -> "fg" [label="nein oder\nweiß nicht"];
+  "fg" -> "m-fg" [label="ja, sicher"];
+  "fg" -> "bek" [label="nein oder\nweiß nicht"];
+  "bek" -> "m-unw" [label="ja, sicher"];
+  "bek" -> "fuenf" [label="nein oder\nweiß nicht"];
+  "fuenf" -> "m-nach" [label="ja, sicher"];
+  "fuenf" -> "m-meld" [label="nein oder\nweiß nicht"];
+}
