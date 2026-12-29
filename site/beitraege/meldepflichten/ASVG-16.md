@@ -1,0 +1,2 @@
+## Arbeit und Krankheit
+| Sie stellen als Ärztin oder Arzt bei einer versicherten Person Krankheitserscheinungen fest, die den begründeten Verdacht einer Berufskrankheit rechtfertigen. | Zuständiger Unfallversicherungsträger | Pflicht: binnen fünf Tagen. Wer nicht oder zu spät meldet, riskiert bis zu 440 Euro Strafe. | Ärztin oder Arzt | [§ 363 ASVG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40264362/NOR40264362.html) · [Modell](AustrianLawLean/ASVG/Unfallverfahren363.lean) |
