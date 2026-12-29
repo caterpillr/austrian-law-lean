@@ -150,6 +150,7 @@ Fassungsdatum, Zeile „Fassung:“ mit § und `NOR…`, genau in der Form „§
   `site/build.py`.
 * **Befunde** (`site/beitraege/befunde/<Gesetz>.md`, erste Zeile die Überschrift aus `site/befunde.md`): zwei bis drei kurze Aussagesätze ohne Lean-Namen, nicht mit „Ja:“ oder „Nein:“
   beginnend, nur Bewiesenes, mit Bedingungen und Lesart schon beim ersten Lesen.
+  Ein Befund sagt etwas über das Recht, nie über das Projekt, seine Listen oder eine Frage aus einem Auftrag.
 * **Übersichtsseiten mitziehen** (A 3b/3c): Frist, Altersgrenze, Meldepflicht, Betrag oder Aufbewahrungsdauer, die
   Privatpersonen oder kleine Betriebe im Alltag brauchen (keine Behördenfristen), kommt im selben Paket auf
   `site/fristen.md`, `altersgrenzen.md`, `meldepflichten.md`, `betraege.md`, `aufbewahrung.md`, samt Ausnahmen, mit
