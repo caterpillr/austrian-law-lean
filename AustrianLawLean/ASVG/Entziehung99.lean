@@ -53,7 +53,6 @@ Keine Rechtsauskunft. Siehe README.
 ## Nicht modelliert
 
 * @nicht-modelliert 10008147/p98a/t1: Verweis auf die Exekutionsordnung; die Pfändbarkeit rechnen die Module der EO.
-* @nicht-modelliert 10008147/p100/abs2/satz2: Verrechnung nachträglich geleisteter Beträge zwischen Ansprüchen und Trägern.
 -/
 
 -- Modultabelle: §§ 97 bis 101 ASVG (Wirksamkeit, Übertragung, Entziehung, Erlöschen, Irrtum), OGH RS0083941, RS0083949, VwGH Ra 2023/08/0088 | `asvg_nachtraegliche_erkenntnis_keine_entziehung`, `asvg_herstellung_nur_bei_bescheid`
@@ -118,6 +117,14 @@ inductive Zweck where
   | sonstiger
   deriving DecidableEq, Repr
 
+/-- Wirkung einer Übertragung oder Verpfändung. `inGrenzen291bEO`: wirksam, aber nur so weit, wie § 291b EO die Pfändung für Unterhalt erlaubt
+    (die Höhe wird hier nicht gerechnet). -/
+inductive Wirkung where
+  | wirksam
+  | inGrenzen291bEO
+  | unwirksam
+  deriving DecidableEq, Repr
+
 /-- § 98 Abs 1 bis 3: Ist die Übertragung oder Verpfändung wirksam? Ohne Zustimmung nur zur Deckung bestimmter Vorschüsse (Z 1) oder
     gesetzlicher Unterhaltsansprüche (Z 2); mit Zustimmung des Trägers auch sonst übertragbar, aber nicht verpfändbar; Sachleistungen und
     Anwartschaften nie; der Teilersatz der Bestattungskosten nur nach Z 1.
@@ -127,15 +134,15 @@ inductive Zweck where
     @key 10008147/p98/abs2
     @key 10008147/p98/abs3/satz1
     @key 10008147/p98/abs3/satz2 -/
-def uebertragungWirksam (g : Gegenstand) (z : Zweck) (verpfaendung zustimmung : Bool) : Bool :=
+def uebertragungWirksam (g : Gegenstand) (z : Zweck) (verpfaendung zustimmung : Bool) : Wirkung :=
   match g, z with
-  | .sachleistung, _ => false
-  | .anwartschaft, _ => false
-  | .bestattungsTeilersatz, .vorschussDeckung => true
-  | .bestattungsTeilersatz, _ => false
-  | .geldleistung, .vorschussDeckung => true
-  | .geldleistung, .unterhalt => true
-  | .geldleistung, .sonstiger => !verpfaendung && zustimmung
+  | .sachleistung, _ => .unwirksam
+  | .anwartschaft, _ => .unwirksam
+  | .bestattungsTeilersatz, .vorschussDeckung => .wirksam
+  | .bestattungsTeilersatz, _ => .unwirksam
+  | .geldleistung, .vorschussDeckung => .wirksam
+  | .geldleistung, .unterhalt => if zustimmung && !verpfaendung then .wirksam else .inGrenzen291bEO
+  | .geldleistung, .sonstiger => if !verpfaendung && zustimmung then .wirksam else .unwirksam
 
 /-! ## Entziehung (§ 99) -/
 
@@ -242,12 +249,19 @@ def letzterMonatUeberweisung (antragsMonat : Nat) : Nat := antragsMonat + 1
 def fruehereErlischt (andereEigenpensionFaelltAn ausnahme275oder277 : Bool) : Bool :=
   andereEigenpensionFaelltAn && !ausnahme275oder277
 
+/-- § 100 Abs 2 Satz 2, Abs 3 Schlussteil: Nach dem Erlöschen noch Geleistetes wird von den Beträgen aus dem neuen Anspruch für denselben Zeitraum
+    einbehalten, ohne weitere Voraussetzung. Ergebnis (Cent): einbehalten, noch auszuzahlen. Die Überweisung an den früher verpflichteten Träger ist
+    Innenverrechnung.
+    @key 10008147/p100/abs2/satz2
+    @key 10008147/p100/abs3/s1 -/
+def einbehalt (weitergeleistet ausNeuemAnspruch : Nat) : Nat × Nat :=
+  (min weitergeleistet ausNeuemAnspruch, ausNeuemAnspruch - weitergeleistet)
+
 /-- § 100 Abs 3: Das Rehabilitationsgeld erlischt mit dem Anfall einer Alterspension oder schon mit der Erfüllung der Voraussetzungen der Alterspension
     nach § 253 (dann mit dem Monatsersten); der frühere Tag zählt. `none`, wenn keines eingetreten ist.
     @key 10008147/p100/abs3/satz1
     @key 10008147/p100/abs3/z1
-    @key 10008147/p100/abs3/z2
-    @key 10008147/p100/abs3/s1 -/
+    @key 10008147/p100/abs3/z2 -/
 def rehageldErlischt (anfallAlterspension erfuellung253 : Option Datum) : Option Datum :=
   match anfallAlterspension, erfuellung253 with
   | none, none => none
@@ -286,12 +300,14 @@ theorem asvg_herabsetzung_und_entziehung_tag :
     entziehungWirkt .sonstiger ⟨2027, 12, 2⟩ ⟨2027, 10, 4⟩ = ⟨2027, 10, 31⟩ := by decide +kernel
 
 theorem asvg_uebertragung :
-    uebertragungWirksam .geldleistung .unterhalt true false = true ∧ uebertragungWirksam .geldleistung .vorschussDeckung false false = true ∧
-    uebertragungWirksam .geldleistung .sonstiger false true = true ∧ uebertragungWirksam .geldleistung .sonstiger true true = false ∧
-    uebertragungWirksam .geldleistung .sonstiger false false = false ∧ uebertragungWirksam .sachleistung .unterhalt false true = false ∧
-    uebertragungWirksam .anwartschaft .vorschussDeckung false true = false ∧
-    uebertragungWirksam .bestattungsTeilersatz .vorschussDeckung false false = true ∧
-    uebertragungWirksam .bestattungsTeilersatz .unterhalt false true = false := by decide
+    uebertragungWirksam .geldleistung .unterhalt true false = .inGrenzen291bEO ∧
+    uebertragungWirksam .geldleistung .unterhalt false true = .wirksam ∧
+    uebertragungWirksam .geldleistung .unterhalt false false = .inGrenzen291bEO ∧ uebertragungWirksam .geldleistung .vorschussDeckung false false = .wirksam ∧
+    uebertragungWirksam .geldleistung .sonstiger false true = .wirksam ∧ uebertragungWirksam .geldleistung .sonstiger true true = .unwirksam ∧
+    uebertragungWirksam .geldleistung .sonstiger false false = .unwirksam ∧ uebertragungWirksam .sachleistung .unterhalt false true = .unwirksam ∧
+    uebertragungWirksam .anwartschaft .vorschussDeckung false true = .unwirksam ∧
+    uebertragungWirksam .bestattungsTeilersatz .vorschussDeckung false false = .wirksam ∧
+    uebertragungWirksam .bestattungsTeilersatz .unterhalt false true = .unwirksam := by decide
 
 /-- § 99 Abs 1: Eine nachträglich erkannte Fehleinschätzung ohne Änderung entzieht nicht. -/
 theorem asvg_nachtraegliche_erkenntnis_keine_entziehung :
@@ -320,6 +336,8 @@ theorem asvg_erloeschen :
 theorem asvg_wegfallsmonat :
     anteilImWegfallsmonat 150000 10 = 50000 ∧ anteilImWegfallsmonat 150000 31 = 150000 ∧ anteilImWegfallsmonat 150000 0 = 0 := by
   refine ⟨?_, ?_, ?_⟩ <;> decide +kernel
+
+theorem asvg_einbehalt : einbehalt 30000 100000 = (30000, 70000) ∧ einbehalt 120000 100000 = (100000, 0) := by decide
 
 theorem asvg_rehageld_erloeschen :
     rehageldErlischt none none = none ∧ rehageldErlischt (some ⟨2027, 4, 1⟩) none = some ⟨2027, 4, 1⟩ ∧

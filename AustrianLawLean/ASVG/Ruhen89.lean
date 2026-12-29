@@ -38,7 +38,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 **Art:** Unionsrecht
 **Wortlaut:** § 89 Abs 1 Z 3 lässt Geldleistungen der Kranken- und Unfallversicherung (außer Versehrten- und Hinterbliebenenrenten) beim Aufenthalt im
 Ausland ruhen; Abs 3 nennt als Ausnahmen Übereinkommen, Verordnung und Zustimmung.
-**Rechtsprechung:** OGH RS0114924: »Es besteht weder ein Übereinkommen zwischen der Bundesrepublik Deutschland und der Republik Österreich noch eine innerstaatliche Verordnung dahingehend, dass bei wechselseitigem Aufenthalt der Versicherten kein Ruhen der Geldleistungen in der Krankenversicherung eintritt.« Unionsrecht (VO 883/2004) ist hier nicht gelesen.
+**Rechtsprechung:** OGH RS0114924: »Es besteht weder ein Übereinkommen zwischen der Bundesrepublik Deutschland und der Republik Österreich noch eine innerstaatliche Verordnung dahingehend, dass bei wechselseitigem Aufenthalt der Versicherten kein Ruhen der Geldleistungen in der Krankenversicherung eintritt.« Art 7 und 21 der VO (EG) 883/2004 lassen Geldleistungen bei Krankheit nicht wegen Wohnens oder Aufenthalts in einem anderen Mitgliedstaat ruhen.
 **Modell:** Ob ein Übereinkommen, eine Verordnung oder Unionsrecht anderes bestimmt, ist eine Eingabe (Wertung); ohne Entscheidung ist das Ergebnis offen.
 
 ## Annahmen und Lesarten
@@ -188,9 +188,10 @@ def ruhensbasis (gesamt hoeherversicherung kinderzuschuss : Nat) : Nat := gesamt
     (`kgOderVerwirkt`: Betrag des Krankengelds, der zusteht oder ohne Verwirkung zustünde). Ausgenommen: Anteilspension, Teilpension nach § 4a APG,
     Alterspension; Hinterbliebenenpensionen sind keine Ansprüche aus eigener Pensionsversicherung.
     @key 10008147/p90/t1/satz1
-    @key 10008147/p90/t1/satz2 -/
-def pensionRuht (art : Pensionsart) (basis kgOderVerwirkt : Nat) : Nat :=
-  if art == .eigenpension then min basis kgOderVerwirkt else 0
+    @key 10008147/p90/t1/satz2
+    Nach Satz 2 ruht sie bei verwirktem oder versagtem Krankengeld nur, wenn die Pension während dieser Zeit anfällt oder wieder auflebt. -/
+def pensionRuht (art : Pensionsart) (basis krankengeld : Nat) (verwirktOderVersagt faelltDabeiAnOderLebtAuf : Bool) : Nat :=
+  if art == .eigenpension && (!verwirktOderVersagt || faelltDabeiAnOderLebtAuf) then min basis krankengeld else 0
 
 /-- § 90a Abs 1 und 2: Ruhender Betrag der Versehrtenrente bei Krankengeld, Wiedereingliederungsgeld oder Unterstützungsleistung, wenn die
     Arbeitsunfähigkeit Folge des Unfalls ist; nicht in dem Ausmaß, in dem die Rente unmittelbar vor der Arbeitsunfähigkeit gebührte.
@@ -203,12 +204,12 @@ def versehrtenrenteRuht (folgeDesUnfalls : Wertung) (rente renteVorher kg : Nat)
   | nein => some 0
   | offen => none
 
-/-- § 95 Abs 2 Satz 1: Zuerst § 90a, dann § 90; für § 90 zählt das Krankengeld nur noch, soweit es das nach § 90a Ruhende übersteigt.
+/-- § 95 Abs 2 Satz 1: Zuerst § 90a (`versehrtenrenteRuht`), dann § 90 (`pensionRuht`); für § 90 zählt das Krankengeld nur noch, soweit es das
+    nach § 90a Ruhende übersteigt. `none`, wenn die Unfallfolge offen ist.
     @key 10008147/p95/abs2/satz1
     @key 10008147/p95/abs2/satz2 -/
-def beideRuhen (rente renteVorher pension kg : Nat) : Nat × Nat :=
-  let r1 := min kg (rente - renteVorher)
-  (r1, min pension (kg - r1))
+def beideRuhen (folgeDesUnfalls : Wertung) (art : Pensionsart) (rente renteVorher pension kg : Nat) : Option (Nat × Nat) :=
+  (versehrtenrenteRuht folgeDesUnfalls rente renteVorher kg).map fun r1 => (r1, pensionRuht art pension (kg - r1) false false)
 
 /-! ## Erwerbseinkommen (§ 91) -/
 
@@ -218,27 +219,20 @@ def beideRuhen (rente renteVorher pension kg : Nat) : Nat × Nat :=
     @key 10008147/p91/abs1/z2 -/
 def erwerbseinkommen (unselbstaendigEntgelt selbstaendigMonatsanteil : Nat) : Nat := unselbstaendigEntgelt + selbstaendigMonatsanteil
 
-/-- Bezüge, die nach Abs 1a dem Erwerbseinkommen gleichstehen. -/
-inductive Bezug where
-  | bundesbezuege
-  | europaAbgeordnete
-  | funktionaere10
-  | landesbezuege
-  deriving DecidableEq, Repr
-
-/-- § 91 Abs 1a: Die genannten Bezüge zählen nur, wenn sie 49 % des Ausgangsbetrags übersteigen.
+/-- § 91 Abs 1a: Bundesbezüge, Bezüge der Abgeordneten zum Europäischen Parlament, nach § 10 Abs 2 BezBegrBVG und nach Landesrecht zählen nur,
+    wenn sie 49 % des Ausgangsbetrags übersteigen; für alle vier gilt dieselbe Grenze.
     @key 10008147/p91/abs1a/satz1
     @key 10008147/p91/abs1a/z1
     @key 10008147/p91/abs1a/z2
     @key 10008147/p91/abs1a/z3
     @key 10008147/p91/abs1a/z4 -/
-def bezugZaehlt (_art : Bezug) (bezug ausgangsbetrag : Nat) : Bool := decide (49 * ausgangsbetrag < 100 * bezug)
+def bezugZaehlt (bezug ausgangsbetrag : Nat) : Bool := decide (49 * ausgangsbetrag < 100 * bezug)
 
 /-- § 91 Abs 2: Bei § 254 Abs 6 bis 8 steht ein an das Entgelt anschließendes Krankengeld dem vorher bezogenen Entgelt gleich; Sonderzahlungen
     zählen nicht.
     @key 10008147/p91/abs2 -/
 def einkommen254 (kgImAnschluss : Bool) (vorherigesEntgelt entgeltGesamt sonderzahlungen : Nat) : Nat :=
-  if kgImAnschluss then vorherigesEntgelt else entgeltGesamt - sonderzahlungen
+  (if kgImAnschluss then vorherigesEntgelt else entgeltGesamt) - sonderzahlungen
 
 /-! ## Jahresausgleich (§ 92) -/
 
@@ -319,26 +313,28 @@ theorem asvg_wehrdienst :
     wehrdienstRuht .kv true false false = false ∧ wehrdienstRuht .kv true true true = false := by decide
 
 theorem asvg_pension_mit_krankengeld :
-    pensionRuht .eigenpension 150000 90000 = 90000 ∧ pensionRuht .eigenpension 60000 90000 = 60000 ∧
-    pensionRuht .alterspension 150000 90000 = 0 ∧ pensionRuht .anteilspension 150000 90000 = 0 ∧
-    pensionRuht .teilpension4a 150000 90000 = 0 ∧ pensionRuht .hinterbliebenenpension 150000 90000 = 0 ∧
+    pensionRuht .eigenpension 150000 90000 false false = 90000 ∧ pensionRuht .eigenpension 60000 90000 false false = 60000 ∧
+    pensionRuht .alterspension 150000 90000 false false = 0 ∧ pensionRuht .anteilspension 150000 90000 false false = 0 ∧
+    pensionRuht .teilpension4a 150000 90000 false false = 0 ∧ pensionRuht .hinterbliebenenpension 150000 90000 false false = 0 ∧
+    pensionRuht .eigenpension 150000 90000 true false = 0 ∧ pensionRuht .eigenpension 150000 90000 true true = 90000 ∧
     ruhensbasis 150000 5000 3000 = 142000 := by decide
 
 theorem asvg_versehrtenrente_krankengeld :
     versehrtenrenteRuht ja 50000 0 90000 = some 50000 ∧ versehrtenrenteRuht ja 50000 20000 90000 = some 30000 ∧
     versehrtenrenteRuht ja 50000 50000 90000 = some 0 ∧ versehrtenrenteRuht nein 50000 0 90000 = some 0 ∧
-    versehrtenrenteRuht offen 50000 0 90000 = none ∧ beideRuhen 50000 0 150000 90000 = (50000, 40000) := by decide
+    versehrtenrenteRuht offen 50000 0 90000 = none ∧ beideRuhen ja .eigenpension 50000 0 150000 90000 = some (50000, 40000) ∧
+    beideRuhen nein .eigenpension 50000 0 150000 90000 = some (0, 90000) ∧ beideRuhen ja .alterspension 50000 0 150000 90000 = some (50000, 0) ∧
+    beideRuhen offen .eigenpension 50000 0 150000 90000 = none := by decide
 
 /-- § 95 Abs 2: Zusammen ruht nie mehr als das Krankengeld. -/
-theorem asvg_ruhen_reihenfolge_nie_mehr_als_krankengeld (rente vorher pension kg : Nat) :
-    (beideRuhen rente vorher pension kg).1 + (beideRuhen rente vorher pension kg).2 ≤ kg := by
-  unfold beideRuhen
-  simp only
-  omega
+theorem asvg_ruhen_reihenfolge_nie_mehr_als_krankengeld (folge : Wertung) (art : Pensionsart) (rente vorher pension kg : Nat)
+    (r : Nat × Nat) (h : beideRuhen folge art rente vorher pension kg = some r) : r.1 + r.2 ≤ kg := by
+  unfold beideRuhen versehrtenrenteRuht pensionRuht at h
+  cases folge <;> simp at h <;> subst h <;> simp <;> split <;> omega
 
 theorem asvg_einkommen91 :
-    erwerbseinkommen 200000 50000 = 250000 ∧ bezugZaehlt .bundesbezuege 4901 10000 = true ∧
-    bezugZaehlt .landesbezuege 4900 10000 = false ∧ einkommen254 true 180000 120000 20000 = 180000 ∧
+    erwerbseinkommen 200000 50000 = 250000 ∧ bezugZaehlt 4901 10000 = true ∧
+    bezugZaehlt 4900 10000 = false ∧ einkommen254 true 180000 120000 20000 = 160000 ∧
     einkommen254 false 180000 120000 20000 = 100000 := by decide
 
 theorem asvg_jahresausgleich :
@@ -356,6 +352,6 @@ theorem asvg_ruhen_beginn_ende :
     hinausgeht. -/
 theorem asvg_ruhen_grenzfaelle :
     haftRuht .uv true .freiheitsstrafe false false ⟨2027, 3, 1⟩ ⟨2027, 3, 31⟩ = false ∧
-    beideRuhen 50000 20000 150000 90000 = (30000, 60000) := by decide +kernel
+    beideRuhen ja .eigenpension 50000 20000 150000 90000 = some (30000, 60000) := by decide +kernel
 
 end AustrianLawLean.ASVG.Ruhen89

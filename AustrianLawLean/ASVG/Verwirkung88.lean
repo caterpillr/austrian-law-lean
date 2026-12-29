@@ -40,8 +40,9 @@ Keine Rechtsauskunft. Siehe README.
 
 ## Nicht modelliert
 
-* @nicht-modelliert 10008147/p86/abs3/z1/satz6: Wirkung eines Antrags auf Waisenpension für beide Elternteile: Verfahrensregel, beim Antrag nach einem Elternteil ist nichts zu rechnen.
-* @nicht-modelliert 10008147/p86/abs4/satz3: Dieselbe Regel für Waisenrenten der Unfallversicherung: Verfahrensregel.
+* @nicht-modelliert 10008147/p85/abs1: Der Anspruch entsteht mit den Voraussetzungen der anderen Teile; gerechnet werden sie dort.
+* @nicht-modelliert 10008147/p86/abs3/z1/satz6: Der Antrag nach einem Elternteil wirkt für beide und wahrt damit auch die Antragsfrist: Wer die Frist des anderen Anspruchs prüft, setzt denselben Antragstag ein.
+* @nicht-modelliert 10008147/p86/abs4/satz3: Dieselbe Wirkung für Waisenrenten der Unfallversicherung: derselbe Antragstag für beide Elternteile.
 * @nicht-modelliert 10008147/p88/abs2/litb/satz2: Vorbehalt für die Hinterbliebenen nach dem Tod; er schließt nichts aus. Wer selbst veranlasst hat, fällt nach Abs 1 Z 2 für sich.
 -/
 
@@ -58,9 +59,7 @@ open AustrianLawLean.Grundlagen.Wertung.Wertung
 
 /-! ## Entstehen und Anfall (§§ 85, 86) -/
 
-/-- § 85 Abs 1, § 86 Abs 1: Die Leistung fällt mit dem Entstehen des Anspruchs an (wenn alle Voraussetzungen erfüllt sind), außer eine
-    andere Bestimmung nennt einen Tag.
-    @key 10008147/p85/abs1
+/-- § 86 Abs 1: Die Leistung fällt mit dem Entstehen des Anspruchs an (`entstanden`, Eingabe), außer eine andere Bestimmung nennt einen Tag.
     @key 10008147/p86/abs1 -/
 def anfallAllgemein (entstanden : Datum) (andereBestimmung : Option Datum) : Datum := andereBestimmung.getD entstanden
 
@@ -191,7 +190,8 @@ def haelfteKrankengeld (krankengeld : Nat) : Rat := (krankengeld : Rat) / 2
 /-- § 88 Abs 2 lit b Satz 1: Die Hinterbliebenenrente zu Lebzeiten des Versehrten darf die verwirkte Leistung der Höhe nach nicht übersteigen.
     Dass der Tod als Folge eines Arbeitsunfalles angenommen wird, ist in der Eingabe der Hinterbliebenenrente enthalten.
     @key 10008147/p88/abs2/litb/satz1 -/
-def renteZuLebzeiten (hinterbliebenenrente verwirkt : Nat) : Nat := min hinterbliebenenrente verwirkt
+def renteZuLebzeiten (verwirkungLaeuft : Bool) (hinterbliebenenrente verwirkt : Nat) : Nat :=
+  if verwirkungLaeuft then min hinterbliebenenrente verwirkt else 0
 
 /-! ## Beispiele -/
 
@@ -246,7 +246,7 @@ theorem asvg_verwirkung_nur_geld :
 theorem asvg_angehoerige_bei_verwirkung :
     angehoerigeBeguenstigt true ja ja false = ja ∧ angehoerigeBeguenstigt false ja ja false = nein ∧
     angehoerigeBeguenstigt true ja ja true = nein ∧ angehoerigeBeguenstigt true offen ja false = offen ∧
-    haelfteKrankengeld 4001 = 4001 / 2 ∧ renteZuLebzeiten 90000 60000 = 60000 ∧ renteZuLebzeiten 40000 60000 = 40000 := by
+    haelfteKrankengeld 4001 = 4001 / 2 ∧ renteZuLebzeiten true 90000 60000 = 60000 ∧ renteZuLebzeiten false 80000 50000 = 0 ∧ renteZuLebzeiten true 40000 60000 = 40000 := by
   refine ⟨by decide, by decide, by decide, by decide, rfl, by decide, by decide⟩
 
 /-- § 88 Abs 1 Z 2: Ohne Veranlassung keine Verwirkung, auch bei Vorsatztat und langer Strafe. -/

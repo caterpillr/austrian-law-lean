@@ -94,7 +94,7 @@ def erstattungRechtzeitig (inanspruchnahme : Datum) (feststellungRechtskraft : O
   rechtzeitigMitOderOhneVerschiebung ende tag
 
 /-- § 102 Abs 3: Ist eine fällige Rate einer Rente oder Pension noch nicht verfallen? Ein Jahr ab Fälligkeit, verlängert um die Tage eines
-    unabwendbaren Hindernisses.
+    unabwendbaren Hindernisses. Annahme: `hemmungTage` zählt nur ein Hindernis, das vor Ablauf der Frist begonnen hat; ein späteres hemmt nichts mehr.
     @key 10008147/p102/abs3/satz1
     @key 10008147/p102/abs3/satz2 -/
 def rateNichtVerfallen (faellig : Datum) (hemmungTage : Nat) (tag : Datum) : Wertung :=
@@ -210,15 +210,26 @@ def sonderzahlungsmonat (art : PensionOderRente) (monat : Nat) : Bool :=
 
 /-- § 105 Abs 3 und 3a: Höhe (Cent): die für den Monat ausgezahlte Leistung samt Zuschüssen; ein Ruhen wegen Krankengelds bleibt außer Betracht
     (`ohneRuhenNach90`); bei der erstmaligen Sonderzahlung einer Pension ein Sechstel weniger je Monat ohne Bezug im Sonderzahlungsmonat und den fünf davor
-    (bei abgeleiteten Hinterbliebenenpensionen und Teilpensionen zählen deren Monate als Bezug).
+    (`monateMitBezug`, gezählt mit `monateMitPensionsbezug`; Teilpensionsbestandteil: `erstmaligeSonderzahlungTeilbestandteil`).
     @key 10008147/p105/abs3/satz1
     @key 10008147/p105/abs3/satz2
-    @key 10008147/p105/abs3a/satz1
-    @key 10008147/p105/abs3a/satz2
-    @key 10008147/p105/abs3a/satz3 -/
+    @key 10008147/p105/abs3a/satz1 -/
 def sonderzahlung (art : PensionOderRente) (ausgezahlt ruhtWegenKrankengeld : Nat) (erstmalig : Bool) (monateMitBezug : Nat) : Rat :=
   let basis : Nat := ausgezahlt + ruhtWegenKrankengeld
   if art == .pension && erstmalig then (basis : Rat) * (min monateMitBezug 6 : Nat) / 6 else basis
+
+/-- § 105 Abs 3a Satz 2: Monate mit Pensionsbezug. Je Monat: eigener Bezug, Bezug der Pensionsleistung, aus der eine Hinterbliebenenpension
+    abgeleitet ist. Der zweite zählt nur bei einer abgeleiteten Hinterbliebenenpension.
+    @key 10008147/p105/abs3a/satz2 -/
+def monateMitPensionsbezug (abgeleitet : Bool) (monate : List (Bool × Bool)) : Nat :=
+  (monate.filter fun m => m.1 || (abgeleitet && m.2)).length
+
+/-- § 105 Abs 3a Satz 3: erstmalige Sonderzahlung mit einem Bestandteil nach § 4a Abs 8 APG (Cent). Je Monat: Pensionsbezug, Teilpension. Die
+    Teilpensionsmonate zählen nur für diesen Bestandteil, nicht für die übrige Pension.
+    @key 10008147/p105/abs3a/satz3 -/
+def erstmaligeSonderzahlungTeilbestandteil (uebrig teilbestandteil : Nat) (monate : List (Bool × Bool)) : Rat :=
+  (uebrig : Rat) * (min (monate.filter (·.1)).length 6 : Nat) / 6 +
+    (teilbestandteil : Rat) * (min (monate.filter fun m => m.1 || m.2).length 6 : Nat) / 6
 
 /-- § 105 Abs 2: Geht die Leistung an eine andere Person oder Stelle, werden die Sonderzahlungen nur geleistet, wenn sie den Berechtigten
     ungeschmälert zukommen.
@@ -394,6 +405,16 @@ theorem asvg_auszahlung :
 theorem asvg_verfuegbar_vor_feiertag :
     verfuegbarAm ⟨2027, 5, 1⟩ = ⟨2027, 4, 30⟩ ∧ verfuegbarAm ⟨2027, 2, 1⟩ = ⟨2027, 2, 1⟩ ∧ verfuegbarAm ⟨2027, 1, 1⟩ = ⟨2026, 12, 31⟩ ∧
     einmaligBis ⟨2027, 3, 1⟩ = ⟨2027, 3, 15⟩ := by decide +kernel
+
+/-- § 105 Abs 3a Satz 2 und 3: Die abgeleiteten Monate zählen nur bei der Hinterbliebenenpension, die Teilpensionsmonate nur für den
+    Teilbestandteil. -/
+theorem asvg_sonderzahlung_monate :
+    monateMitPensionsbezug true [(true, false), (false, true), (false, false)] = 2 ∧
+    monateMitPensionsbezug false [(true, false), (false, true), (false, false)] = 1 ∧
+    erstmaligeSonderzahlungTeilbestandteil 60000 30000 [(true, false), (false, true), (false, true)] = 25000 ∧
+    erstmaligeSonderzahlungTeilbestandteil 60000 30000 (List.replicate 6 (true, false)) = 90000 ∧
+    erstmaligeSonderzahlungTeilbestandteil 60000 30000 (List.replicate 8 (true, false)) = 90000 := by
+  refine ⟨by decide, by decide, by decide +kernel, by decide +kernel, by decide +kernel⟩
 
 theorem asvg_sonderzahlung :
     sonderzahlungsmonat .pension 4 = true ∧ sonderzahlungsmonat .pension 10 = true ∧ sonderzahlungsmonat .pension 9 = false ∧

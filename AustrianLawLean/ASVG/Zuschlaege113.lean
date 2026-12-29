@@ -1,6 +1,7 @@
 import AustrianLawLean.ASVG.Beitragsgrundlage
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.VStG.Verjaehrung
 
 /-!
 # Aufwertung und Anpassung, Abgabenfreiheit, Strafen und Zuschläge (§§ 108 bis 115 ASVG)
@@ -48,7 +49,7 @@ Zu §§ 111 bis 112a und 115 ist nach der Norm (Justiz) nichts verzeichnet (null
 * Der Anpassungsfaktor, die Aufwertungsfaktoren und die Beitragsgrundlagen sind Eingaben. Faktoren in Tausendsteln.
 * Die Säumniszuschläge gibt es nur für die kundgemachten Jahre 2025 bis 2027; sonst keine Antwort.
 * Das ‚Fünffache der Höchstbeitragsgrundlage‘ (§ 114 Abs 6a) ist mit der täglichen Höchstbeitragsgrundlage (§ 45 Abs 1) gerechnet.
-* ‚Verjährungsfrist‘ des § 111 Abs 3: die Frist läuft ab dem Ende der strafbaren Tätigkeit; wann, sagt der Absatz nicht (§ 31 VStG).
+* ‚Verjährungsfrist‘ des § 111 Abs 3 ist als Frist der Verfolgungsverjährung gelesen; Beginn und Strafbarkeitsverjährung nach § 31 VStG.
 
 Keine Rechtsauskunft. Siehe README.
 
@@ -185,7 +186,8 @@ def angepasst (art : KrankenLeistung) (bemessungImVorjahr satzungKg : Bool) : Bo
 def persoenlichGebuehrenfrei (istTraegerOderDachverband istStempelOderRechtsgebuehr : Bool) : Bool :=
   istTraegerOderDachverband && istStempelOderRechtsgebuehr
 
-/-- § 110 Abs 1 Z 2 lit a, Z 4 und Abs 3: Sind Schriften und Amtshandlungen zur Durchführung der Versicherung oder Kostenbeteiligungen abgabenfrei?
+/-- § 110 Abs 1 Z 2 lit a, Z 4 und Abs 3: Sind Schriften und Amtshandlungen zur Durchführung der Versicherung oder Kostenbeteiligungen von den bundesrechtlich geregelten
+    Abgaben und den Bundesverwaltungsabgaben frei (nicht von Landes- oder Gemeindeabgaben)?
     Eine Urkunde nur, solange sie dafür verwendet wird; bei anderem Gebrauch ist nachzuentrichten. Andere Fälle entscheidet diese Funktion nicht.
     @key 10008147/p110/abs1/z2/satz1
     @key 10008147/p110/abs1/z2/lita
@@ -233,16 +235,25 @@ def strafrahmen (wiederholung anderswoStrenger : Bool) : Option (Nat × Nat) :=
     @key 10008147/p111/abs2/strich2 -/
 def ersatzfreiheitTage (uneinbringlich : Bool) : Nat := if uneinbringlich then 14 else 0
 
-/-- § 111 Abs 2 Schlussteil: Mindeststrafe (Cent): bei erstmaligem Verstoß mit geringfügigem Verschulden und unbedeutenden Folgen darf sie bis auf 365 €
-    herabgesetzt werden (die §§ 20 und 21 VStG bleiben unberührt).
+/-- § 111 Abs 2 Schlussteil: Untergrenze der Geldstrafe (Cent). Bei erstmaligem Verstoß mit geringfügigem Verschulden und unbedeutenden Folgen darf
+    sie bis auf 365 € herabgesetzt werden. ‚Unbeschadet‘ bleibt § 20 VStG: Überwiegen die Milderungsgründe beträchtlich oder handelt ein Jugendlicher
+    (`milderung20`), kann die Mindeststrafe (730 €, im Wiederholungsfall 2 180 €) bis zur Hälfte unterschritten werden. Ob sich beide Herabsetzungen
+    stapeln, ist nicht entschieden. An die Stelle des § 21 VStG ist § 45 Abs 1 Z 4 VStG getreten (Einstellung oder Ermahnung,
+    `VStG.SpruchEinstellung44a`); dann gibt es gar keine Strafe, das rechnet diese Funktion nicht. `none`, wenn es an einer offenen Wertung hängt.
     @key 10008147/p111/abs2/s1/satz2 -/
-def mindeststrafe (erstmalig : Bool) (verschuldenGering folgenUnbedeutend : Wertung) : Wertung × Nat :=
-  if !erstmalig then (nein, 218000)
-  else (und verschuldenGering folgenUnbedeutend, if und verschuldenGering folgenUnbedeutend = ja then 36500 else 73000)
+def mindeststrafe (erstmalig : Bool) (verschuldenGering folgenUnbedeutend milderung20 : Wertung) : Option Nat :=
+  let w := if erstmalig then Wertung.oder (Wertung.und verschuldenGering folgenUnbedeutend) milderung20 else milderung20
+  match w with
+  | ja => some (if erstmalig then 36500 else 109000)
+  | nein => some (if erstmalig then 73000 else 218000)
+  | offen => none
 
-/-- § 111 Abs 3: Ende der Verjährungsfrist von einem Jahr ab `beginn`.
+/-- § 111 Abs 3: Die Verjährungsfrist von einem Jahr ist die Frist für die erste Verfolgungshandlung (Lesart). Eine Verfolgungshandlung in diesem Jahr
+    schließt die Verfolgungsverjährung aus; die Strafbarkeit verjährt dann erst nach drei Jahren (§ 31 Abs 2 VStG, `VStG.Verjaehrung.pruefe`).
     @key 10008147/p111/abs3 -/
-def verjaehrungsEnde (beginn : Datum) : Datum := beginn.plusJahre 1
+def verjaehrung (kalender : Option AustrianLawLean.AVG.Fristen.Kalender) (tat : AustrianLawLean.VStG.Verjaehrung.Tat) (nichtEingerechnet : Nat)
+    (verfolgungshandlungen : List AustrianLawLean.AVG.Fristen.Tag) (erlassen : AustrianLawLean.AVG.Fristen.Tag) : AustrianLawLean.VStG.Verjaehrung.Ausgang :=
+  AustrianLawLean.VStG.Verjaehrung.pruefe kalender tat nichtEingerechnet verfolgungshandlungen erlassen
 
 /-- Parteien neben dem Beschuldigten. -/
 inductive Partei where
@@ -308,14 +319,19 @@ def zuschlag (tag : Datum) (nichtVorArbeitsantrittGemeldet : Bool) (betretung : 
     | .pruefOrgan => (40000 * personen, 60000)
     | .anderesOrgan => (40000 * personen, 0))
 
-/-- § 113 Abs 3: Untergrenze (Cent) des Zuschlags nach Herabsetzung: Bei erstmaliger verspäteter Anmeldung mit unbedeutenden Folgen kann die Bearbeitung
-    entfallen und der Prüfeinsatz auf höchstens 300 € sinken, in besonders berücksichtigungswürdigen Fällen kann er auch entfallen. Ergebnis:
-    Höchstbeträge nach der Herabsetzung.
+/-- § 113 Abs 3: Wie weit darf der Träger den Zuschlag (Bearbeitung, Prüfeinsatz; Cent) herabsetzen? Er muss es nicht (‚kann‘), geschuldet bleibt
+    höchstens der volle Betrag. Ergebnis ist die zulässige Untergrenze: bei erstmaliger verspäteter Anmeldung mit unbedeutenden Folgen entfällt die
+    Bearbeitung und der Prüfeinsatz darf bis auf 300 € sinken, in besonders berücksichtigungswürdigen Fällen auch ganz entfallen. Dass Satz 2 die
+    Voraussetzungen des Satzes 1 verlangt, ist eine Lesart. `none`, wenn es an einer offenen Wertung hängt.
     @key 10008147/p113/abs3/satz1
     @key 10008147/p113/abs3/satz2 -/
-def zuschlagHerabgesetzt (betraege : Nat × Nat) (erstmaligUnbedeutend besondersBeruecksichtigungswuerdig : Wertung) : Nat × Nat :=
-  let b := if erstmaligUnbedeutend = ja then (0, min betraege.2 30000) else betraege
-  if erstmaligUnbedeutend = ja && besondersBeruecksichtigungswuerdig = ja then (b.1, 0) else b
+def zuschlagUntergrenze (betraege : Nat × Nat) (erstmaligUnbedeutend besondersBeruecksichtigungswuerdig : Wertung) : Option (Nat × Nat) :=
+  match erstmaligUnbedeutend, besondersBeruecksichtigungswuerdig with
+  | nein, _ => some betraege
+  | offen, _ => none
+  | ja, ja => some (0, 0)
+  | ja, nein => some (0, min betraege.2 30000)
+  | ja, offen => none
 
 /-! ## Säumniszuschlag (§ 114) -/
 
@@ -374,13 +390,14 @@ def saeumniszuschlag (jahr : Nat) (v : Meldeverstoss) (schonNachAbs2 : Bool) : O
       else b.bisMonatsende
 
 /-- § 114 Abs 1 Z 5 und Abs 5: verspätete Berichtigung: Verzugszinsen nach § 59 Abs 1 (Eingabe in Cent), auf volle Euro kaufmännisch gerundet, nur bei
-    zu niedrig gemeldetem Entgelt. Bei Vorschreibung nach § 58 Abs 4 (Abs 6) stattdessen der Grundbetrag.
+    zu niedrig gemeldetem Entgelt. Bei Vorschreibung nach § 58 Abs 4 (Abs 6) stattdessen fest 50 €: § 114 Abs 4 wertet nur die Beträge der
+    Abs 2 und 3 auf.
     @key 10008147/p114/abs1/z5
     @key 10008147/p114/abs5
     @key 10008147/p114/abs6 -/
-def berichtigungsZuschlag (jahr verzugszinsen : Nat) (entgeltZuNiedrig vorschreibung58Abs4 : Bool) : Option Nat :=
-  if vorschreibung58Abs4 then (betraege jahr).map (·.grund)
-  else some (if entgeltZuNiedrig then (verzugszinsen + 50) / 100 * 100 else 0)
+def berichtigungsZuschlag (verzugszinsen : Nat) (entgeltZuNiedrig vorschreibung58Abs4 : Bool) : Nat :=
+  if vorschreibung58Abs4 then 5000
+  else if entgeltZuNiedrig then (verzugszinsen + 50) / 100 * 100 else 0
 
 /-- § 114 Abs 6a: Deckel je Beitragszeitraum und Träger für die Verstöße nach Z 2 bis 6: das Fünffache der (täglichen) Höchstbeitragsgrundlage.
     @key 10008147/p114/abs6a -/
@@ -401,6 +418,16 @@ def guthabenGegenZinsen (verspaeteteBerichtigung : Bool) : Option Bool := if ver
 def fliesstAnEinheber (ausAbs3Oder5Oder6 : Bool) : Option Bool := if ausAbs3Oder5Oder6 then some true else none
 
 /-! ## Beispiele -/
+
+/-- § 111 Abs 3 mit § 31 VStG: Ohne Verfolgungshandlung im ersten Jahr verjährt; mit einer solchen erst nach drei Jahren. -/
+theorem asvg_verjaehrung111 :
+    verjaehrung none { abgeschlossen := ⟨2027, 3, 1⟩ } 0 [] (AustrianLawLean.AVG.Fristen.tagNr 2028 6 1) = .verfolgungsverjaehrt ∧
+    verjaehrung none { abgeschlossen := ⟨2027, 3, 1⟩ } 0 [AustrianLawLean.AVG.Fristen.tagNr 2027 9 1]
+      (AustrianLawLean.AVG.Fristen.tagNr 2028 6 1) = .nichtVerjaehrt ∧
+    verjaehrung none { abgeschlossen := ⟨2027, 3, 1⟩ } 0 [AustrianLawLean.AVG.Fristen.tagNr 2027 9 1]
+      (AustrianLawLean.AVG.Fristen.tagNr 2030 6 1) = .strafbarkeitsverjaehrt ∧
+    verjaehrung none { abgeschlossen := ⟨2027, 3, 1⟩ } 500 [AustrianLawLean.AVG.Fristen.tagNr 2027 9 1]
+      (AustrianLawLean.AVG.Fristen.tagNr 2030 6 1) = .nichtVerjaehrt := by decide +kernel
 
 theorem asvg_aufwertungszahl :
     aufwertungszahl 104600 100000 = some 1046 ∧ aufwertungszahl 99 100 = some 1000 ∧ aufwertungszahl 100 0 = none ∧
@@ -425,9 +452,10 @@ theorem asvg_abgabenfrei :
 
 theorem asvg_strafrahmen :
     strafrahmen false false = some (73000, 218000) ∧ strafrahmen true false = some (218000, 500000) ∧ strafrahmen false true = none ∧
-    mindeststrafe true ja ja = (ja, 36500) ∧ mindeststrafe true ja nein = (nein, 73000) ∧ mindeststrafe true offen ja = (offen, 73000) ∧
-    mindeststrafe false ja ja = (nein, 218000) ∧ ersatzfreiheitTage true = 14 ∧ ersatzfreiheitTage false = 0 ∧
-    verjaehrungsEnde ⟨2027, 3, 1⟩ = ⟨2028, 3, 1⟩ ∧ ordnungswidrig true .auskunft true = true ∧ ordnungswidrig false .auskunft true = false ∧
+    mindeststrafe true ja ja nein = some 36500 ∧ mindeststrafe true ja nein nein = some 73000 ∧ mindeststrafe true offen ja nein = none ∧
+    mindeststrafe true nein nein ja = some 36500 ∧ mindeststrafe false ja ja nein = some 218000 ∧ mindeststrafe false nein nein ja = some 109000 ∧
+    mindeststrafe false nein nein offen = none ∧ ersatzfreiheitTage true = 14 ∧ ersatzfreiheitTage false = 0 ∧
+    ordnungswidrig true .auskunft true = true ∧ ordnungswidrig false .auskunft true = false ∧
     strafrahmen112a false false = some (100000, 1000000) ∧ strafrahmen112a true false = some (200000, 2000000) ∧
     strafrahmen112a true true = none ∧ dienstgeberHaftet 100 true = 100 ∧ dienstgeberHaftet 100 false = 0 ∧
     strafeNach111Entsprechend false true false = true ∧ strafeNach111Entsprechend false false false = false := by decide +kernel
@@ -443,8 +471,9 @@ theorem asvg_beitragszuschlag_nur_nach_betretung :
     zuschlag ⟨2027, 1, 4⟩ true .keine 3 = some (0, 0) ∧ zuschlag ⟨2027, 1, 4⟩ true .pruefOrgan 3 = some (120000, 60000) ∧
     zuschlag ⟨2027, 1, 4⟩ true .anderesOrgan 3 = some (120000, 0) ∧ zuschlag ⟨2027, 1, 4⟩ false .pruefOrgan 3 = some (0, 0) ∧
     zuschlag ⟨2024, 3, 28⟩ true .pruefOrgan 1 = none ∧ zuschlag ⟨2024, 3, 29⟩ true .pruefOrgan 1 = some (40000, 60000) ∧
-    zuschlagHerabgesetzt (40000, 60000) ja nein = (0, 30000) ∧ zuschlagHerabgesetzt (40000, 60000) ja ja = (0, 0) ∧
-    zuschlagHerabgesetzt (40000, 60000) nein ja = (40000, 60000) ∧ zuschlagHerabgesetzt (40000, 60000) offen nein = (40000, 60000) := by
+    zuschlagUntergrenze (40000, 60000) ja nein = some (0, 30000) ∧ zuschlagUntergrenze (40000, 60000) ja ja = some (0, 0) ∧
+    zuschlagUntergrenze (40000, 60000) nein ja = some (40000, 60000) ∧ zuschlagUntergrenze (40000, 60000) offen nein = none ∧
+    zuschlagUntergrenze (40000, 60000) ja offen = none ∧ zuschlagUntergrenze (0, 20000) ja nein = some (0, 20000) := by
   decide
 
 /-- § 114 für 2027: 73 €, 5 €, 13 €, 19 € nach BGBl. II Nr. 386/2026. -/
@@ -460,8 +489,8 @@ theorem asvg_saeumniszuschlag_2027 :
   decide
 
 theorem asvg_saeumniszuschlag_berichtigung_und_deckel :
-    berichtigungsZuschlag 2027 1249 true false = some 1200 ∧ berichtigungsZuschlag 2027 1250 true false = some 1300 ∧
-    berichtigungsZuschlag 2027 1249 false false = some 0 ∧ berichtigungsZuschlag 2027 1249 true true = some 7300 ∧
+    berichtigungsZuschlag 1249 true false = 1200 ∧ berichtigungsZuschlag 1250 true false = 1300 ∧
+    berichtigungsZuschlag 1249 false false = 0 ∧ berichtigungsZuschlag 1249 true true = 5000 ∧
     deckel 100000 Beitragsgrundlage.hbgTag2027 = 100000 ∧ deckel 200000 Beitragsgrundlage.hbgTag2027 = 123500 ∧
     nachVerzicht 7300 2000 = 5300 ∧ nachVerzicht 7300 9999 = 0 ∧ guthabenGegenZinsen true = some false ∧
     guthabenGegenZinsen false = none ∧ fliesstAnEinheber true = some true ∧ fliesstAnEinheber false = none := by decide
