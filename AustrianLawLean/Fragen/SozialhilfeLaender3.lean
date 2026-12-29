@@ -71,7 +71,7 @@ theorem frage_ooe_zwei_jahre_18_19 :
 
 open AustrianLawLean.KtnSHG.Anspruch in
 /-- **Frage:** Ich habe subsidiären Schutz und lebe seit sieben Jahren in Kärnten. Bekomme ich Sozialhilfe?
-    **Antwort:** Nein, für Leistungen nach §§ 12 bis 17 (Annahme; für §§ 18 bis 20 gilt Abs 7 ‚abweichend von Abs. 1 bis 5‘, nicht modelliert): subsidiär Schutzberechtigte sind nach § 6 Abs 5 Z 5 K-SHG ausgeschlossen, auch nach mehr als fünf Jahren.
+    **Antwort:** Nein, für Leistungen nach §§ 12 bis 17 (Annahme; für §§ 18 bis 20 gilt Abs 7 ‚abweichend von Abs. 1 bis 5‘, siehe `KtnSHG.Personenkreis.persoenlich`): subsidiär Schutzberechtigte sind nach § 6 Abs 5 Z 5 K-SHG ausgeschlossen, auch nach mehr als fünf Jahren.
     Im Tiroler Mindestsicherungsgesetz steht dazu nichts Ausdrückliches; dort gilt die Fünfjahresregel des Wortlauts (im Modell hat eine
     Fremde dort nach 84 Monaten den Anspruch, soweit der Personenkreis betroffen ist; die Notlage ist nicht geprüft). -/
 theorem frage_ktn_subsidiaer :

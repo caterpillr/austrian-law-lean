@@ -58,7 +58,7 @@ KLVwG-118/2/2024, KLVwG-1961/8/2022, KLVwG-1037/5/2021; laut Normenfeld zu § 6 
 ## Befunde
 
 * **Kurzzeit- und Übergangspflege schließen nicht aus (`kurzzeitpflege_schliesst_nicht_aus`):** Abs 5 Z 6 nimmt die Leistungen nach
-  § 9 K-PBG aus; andere Leistungen nach diesem Gesetz oder nach dem Chancengleichheitsgesetz schließen aus.
+  § 9 K-PBG aus; andere Leistungen nach dem K-PBG oder nach dem Chancengleichheitsgesetz schließen aus.
 * **§§ 18 bis 20 auch für Asylwerber, subsidiär Schutzberechtigte und ohne Wohnsitz (`abs7_oeffnet_18_bis_20`):** im Einzelfall, bei
   rechtmäßigem Aufenthalt und Härte oder Gewaltbedrohung. Für §§ 12 bis 17 bleiben Asylwerber und subsidiär Schutzberechtigte ausgeschlossen (`asyl_subsidiaer_12_bis_17_nie`), und ohne
   Hauptwohnsitz bleibt es im Beispiel bei nein (`abs7_nicht_12_bis_17`).
@@ -161,8 +161,7 @@ def aufenthaltErfuellt (stichtag : Datum) (a : Aufenthalt) : Wertung :=
   let tatsaechlich :=
     if a.tatsaechlichKtn then ja
     else if a.gesundheitseinrichtung && a.vorherTatsaechlichKtn then a.medizinischUndInDauer else nein
-  oder (und (ofBool a.hauptwohnsitzKtn) tatsaechlich)
-    (ofBool (Datum.lt stichtag ⟨2025, 1, 1⟩ && a.obdachlosBestaetigt && a.tatsaechlichKtn))
+  und (ofBool (a.hauptwohnsitzKtn || (Datum.lt stichtag ⟨2025, 1, 1⟩ && a.obdachlosBestaetigt))) tatsaechlich
 
 /-- Abs 5 Z 6 und 7 in der Fassung des Stichtags. -/
 def versorgungsAusschluss (stichtag : Datum) (v : Versorgung) : Wertung :=
@@ -247,7 +246,7 @@ theorem abs6_behandlung :
 theorem abs6_ersetzt_keinen_hauptwohnsitz (t : Datum) (hz : Datum.lt t ⟨2025, 1, 1⟩ = false) (a : Aufenthalt)
     (h : a.hauptwohnsitzKtn = false) : aufenthaltErfuellt t a = nein := by
   cases ha : a.medizinischUndInDauer <;>
-    simp [aufenthaltErfuellt, h, hz, ha, ofBool, und, oder]
+    simp [aufenthaltErfuellt, h, hz, ha, ofBool, und]
 
 example : aufenthaltErfuellt ⟨2025, 1, 1⟩ { musterBehandlungAuswaerts with hauptwohnsitzKtn := false } = nein := by decide
 
@@ -255,6 +254,10 @@ example : aufenthaltErfuellt ⟨2025, 1, 1⟩ { musterBehandlungAuswaerts with h
 theorem obdachlose_bis_2024 :
     aufenthaltErfuellt ⟨2024, 12, 31⟩ { musterKtn with hauptwohnsitzKtn := false, obdachlosBestaetigt := true } = ja ∧
     aufenthaltErfuellt ⟨2025, 1, 1⟩ { musterKtn with hauptwohnsitzKtn := false, obdachlosBestaetigt := true } = nein := by decide
+
+/-- Die Gleichgestellten nach Abs 2 sind Personen nach Abs 1: Abs 6 gilt auch für sie. -/
+example : aufenthaltErfuellt ⟨2024, 6, 1⟩
+    { musterBehandlungAuswaerts with hauptwohnsitzKtn := false, obdachlosBestaetigt := true } = ja := by decide
 
 /-- Abs 7 für §§ 18 bis 20: auch Asylwerber, subsidiär Schutzberechtigte und Personen ohne Kärntner Wohnsitz, wenn sie sich rechtmäßig
     aufhalten und die Härte feststeht; ohne rechtmäßigen Aufenthalt nicht. -/
@@ -279,7 +282,9 @@ theorem abs7_nicht_12_bis_17 :
     persoenlich ⟨2026, 3, 1⟩ .paragraphen12bis17 { Anspruch.musterStaatsbuerger with haerteAusnahme := ja }
         { musterKtn with hauptwohnsitzKtn := false } musterOhne ja = some nein := by decide
 
-/-- Für jeden Tag und jede Lage: Asylwerber und subsidiär Schutzberechtigte haben nach §§ 12 bis 17 nie ein `ja` oder `offen`. -/
+/-- Im Modell, für jeden Tag und jede Lage: `kern` gibt Asylwerbern und subsidiär Schutzberechtigten nie ein `ja` oder `offen`. Den
+    Übergang des § 44 Abs 7 für subsidiär Schutzberechtigte (Jänner bis Mai 2021) erfasst das nicht, siehe
+    `KtnSHG.Verfahren.anspruchAm`; `persoenlich` rechnet erst ab 1. Mai 2023. -/
 theorem asyl_subsidiaer_12_bis_17_nie (t : Datum) (p : Anspruch.Person) (hp : p.status = .asylwerber ∨ p.status = .subsidiaer)
     (a : Aufenthalt) (v : Versorgung) (h : Wertung) : kern t p a v h = nein := by
   unfold kern

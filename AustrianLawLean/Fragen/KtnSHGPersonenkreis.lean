@@ -37,24 +37,29 @@ theorem frage_kurzzeitpflege :
 /-- **Frage:** Sie wohnen in Kärnten und gehen zur Suchtbehandlung in ein anderes Bundesland. Verlieren Sie die Sozialhilfe, weil Sie
     dann nicht in Kärnten sind?
     **Antwort:** Nein, solange Ihr Hauptwohnsitz in Kärnten bleibt und die Behandlung medizinisch nötig und bewilligt oder notwendig
-    ist. Deckt die Einrichtung aber Ihren ganzen Lebensunterhalt und Wohnbedarf, kann Sie das aus einem anderen Grund ausschließen
+    ist. Deckt die Einrichtung aber Ihren ganzen Lebensunterhalt und Wohnbedarf und erbringt sie keine der im Gesetz genannten
+    Leistungen, schließt Sie das aus einem anderen Grund aus
     (§ 6 Abs 5 Z 7 und Abs 6 K-SHG 2021). -/
 theorem frage_behandlung_auswaerts :
     persoenlich ⟨2026, 3, 1⟩ .paragraphen12bis17 Anspruch.musterStaatsbuerger musterBehandlungAuswaerts musterOhne nein
       = some ja ∧
     persoenlich ⟨2026, 3, 1⟩ .paragraphen12bis17 Anspruch.musterStaatsbuerger
-      { musterBehandlungAuswaerts with hauptwohnsitzKtn := false } musterOhne nein = some nein := by decide
+      { musterBehandlungAuswaerts with hauptwohnsitzKtn := false } musterOhne nein = some nein ∧
+    persoenlich ⟨2026, 3, 1⟩ .paragraphen12bis17 Anspruch.musterStaatsbuerger musterBehandlungAuswaerts
+      { musterOhne with stationaerGedeckt := true } nein = some nein := by decide
 
 /-- **Frage:** Sie sind EU-Bürgerin, leben seit einem Jahr in Kärnten und brauchen Hilfe, um der Gewalt eines Angehörigen oder
     Lebensgefährten zu entkommen. Kann Ihnen Geld für den Lebensunterhalt gewährt werden?
-    **Antwort:** Ja, im Einzelfall, wenn Sie rechtmäßig in Österreich sind und Ihren Hauptwohnsitz in Kärnten haben. Ein Rechtsanspruch
-    ist das nicht. Asylwerber und subsidiär Schutzberechtigte bekommen dieses Geld auf diesem Weg nicht (§ 6 Abs 5, 7 und 8 K-SHG
+    **Antwort:** Ja, im Einzelfall, wenn Sie rechtmäßig in Österreich sind, Ihren Hauptwohnsitz und tatsächlichen Aufenthalt in Kärnten
+    haben und kein anderer Ausschlussgrund vorliegt. Ein Rechtsanspruch ist das nicht. Asylwerber und subsidiär Schutzberechtigte bekommen dieses Geld auf diesem Weg nicht (§ 6 Abs 5, 7 und 8 K-SHG
     2021). -/
 theorem frage_gewalt_lebensunterhalt :
     persoenlich ⟨2026, 3, 1⟩ .paragraphen12bis17 (Anspruch.musterFremd 12) musterKtn musterOhne ja = some ja ∧
     persoenlich ⟨2026, 3, 1⟩ .paragraphen12bis17 { Anspruch.musterFremd 12 with rechtmaessig := false } musterKtn musterOhne ja
       = some nein ∧
     persoenlich ⟨2026, 3, 1⟩ .paragraphen12bis17 { Anspruch.musterFremd 12 with status := .subsidiaer } musterKtn musterOhne ja
+      = some nein ∧
+    persoenlich ⟨2026, 3, 1⟩ .paragraphen12bis17 { Anspruch.musterFremd 12 with status := .asylwerber } musterKtn musterOhne ja
       = some nein := by decide
 
 end AustrianLawLean.Fragen.KtnSHGPersonenkreis

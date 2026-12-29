@@ -134,8 +134,9 @@ def ausnahme (p : Person) : Wertung :=
 /-- § 6 Abs 1 bis 7: der Anspruch, soweit er am persönlichen Kreis hängt (`ja` heißt: Personenkreis und Ausschlüsse stehen der Leistung
     nicht entgegen; die Notlage ist nicht geprüft). Bei der Härte-Ausnahme sagt Abs 7 „dürfen … erbracht werden“ (Befugnis): `ja` heißt
     dort, die Voraussetzung der Befugnis ist erfüllt, nicht ein Rechtsanspruch (Abs 8: Privatwirtschaftsverwaltung; siehe `aufAnspruchFestgestellt`).
-    **Geltungsbereich:** nur Leistungen nach §§ 12 bis 17; für §§ 18 bis 20 gilt Abs 7 ‚abweichend von Abs. 1 bis 5‘, das ist hier
-    in `KtnSHG.Personenkreis`, das `nein` für Asylwerber, subsidiär Schutzberechtigte und Personen ohne Kärntner Wohnsitz gilt dort nicht. Feststehende Ausschlüsse gehen vor jeder Wertung; Staatsbürger und Asylberechtigte brauchen keine
+    **Geltungsbereich:** nur Leistungen nach §§ 12 bis 17; für §§ 18 bis 20 gilt Abs 7 ‚abweichend von Abs. 1 bis 5‘, das rechnet
+    `KtnSHG.Personenkreis.persoenlich`; das `nein` für Asylwerber, subsidiär Schutzberechtigte und Personen ohne Kärntner Wohnsitz gilt
+    dort nicht. Feststehende Ausschlüsse gehen vor jeder Wertung; Staatsbürger und Asylberechtigte brauchen keine
     Wartezeit; sonst entscheidet nach fünf Jahren das Gesetz, davor die Gleichstellung (Abs 4) oder die Härte (Abs 7). -/
 def anspruch (p : Person) : Wertung :=
   if !p.wohnsitzUndAufenthaltKtn || ausgeschlossen p then nein
