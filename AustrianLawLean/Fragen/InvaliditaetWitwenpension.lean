@@ -23,7 +23,7 @@ open AustrianLawLean.ASVG.Invaliditaet255 in
     **Antwort:** Das allein reicht nicht. Sie haben Berufsschutz, wenn Sie in diesem Beruf zuletzt genug Pflichtversicherungsmonate hatten,
     in der Regel 90 in 15 Jahren. Dann gelten Sie als invalid, wenn Ihre Arbeitsfähigkeit in jedem dieser Berufe unter die Hälfte sinkt.
     Für die Pension braucht es außerdem weitere Voraussetzungen, etwa die Wartezeit (§§ 254, 255 ASVG). Für Angestellte gilt stattdessen
-    die Berufsunfähigkeit (§ 273 ASVG). -/
+    die Berufsunfähigkeit (§ 273 ASVG); dafür brauchen Sie keine Lehre, es zählen auch die Monate als Angestellte. -/
 theorem frage_erlernter_beruf :
     berufsschutz ja 200 90 = ja ∧ berufsschutz ja 200 89 = nein ∧
     invalid ⟨2026, 3, 1⟩ { musterFall with berufsschutz := ja, unterHaelfteBeruf := ja } = ja := by decide
