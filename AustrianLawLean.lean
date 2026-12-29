@@ -717,6 +717,7 @@ import AustrianLawLean.ASVG.Zahn153
 import AustrianLawLean.AsylG.Aufenthaltsberechtigung
 import AustrianLawLean.AsylG.Familienverfahren
 import AustrianLawLean.AsylG.Schutzstatus
+import AustrianLawLean.AtomHG.Haftung
 import AustrianLawLean.AUeG.Begriff
 import AustrianLawLean.AUeG.Entgelt
 import AustrianLawLean.AUeG.Grenzueberschreitend
@@ -2377,6 +2378,7 @@ import AustrianLawLean.Fragen.GrundverkehrVerfahren
 import AustrianLawLean.Fragen.GrundversorgungLand
 import AustrianLawLean.Fragen.Haftentschaedigung
 import AustrianLawLean.Fragen.HaftungBesondereGesetze
+import AustrianLawLean.Fragen.HaftungBesondereGesetzeRest
 import AustrianLawLean.Fragen.HaltenParkenAllgemein
 import AustrianLawLean.Fragen.Hausbesorger
 import AustrianLawLean.Fragen.Hebammengremium
@@ -3499,6 +3501,7 @@ import AustrianLawLean.HebG.Strafen
 import AustrianLawLean.HebG.Uebergang
 import AustrianLawLean.HebG.Wahl
 import AustrianLawLean.HebG.Zugang
+import AustrianLawLean.HEG.Entschaedigung
 import AustrianLawLean.Heilvorkommen.Fristen
 import AustrianLawLean.HeimarbG.Aufloesung
 import AustrianLawLean.HeimarbG.Ausgabe
