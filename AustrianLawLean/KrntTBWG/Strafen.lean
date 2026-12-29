@@ -12,7 +12,7 @@ Dokumentnummern: § 12 LKT40014420 (ab 17. Dezember 2019), § 12e LKT40014411 (a
 Zitate (wörtlich, gekürzt mit …):
 * **§ 12 Abs 3** (LKT40014420): „Verwaltungsübertretungen nach den Abs. 1 und 2 sind von der Bezirksverwaltungsbehörde mit einer Geldstrafe bis zu 7.260 Euro zu bestrafen. Ersatzfreiheitsstrafen werden nicht verhängt.“
 * **§ 12e Abs 1** (LKT40014411): „Wer eine der Pflichten der Geldwäscheprävention gemäß § 9c Abs. 1 bis 3 verletzt, begeht eine Verwaltungsübertretung und ist von der Bezirksverwaltungsbehörde mit einer Geldstrafe bis zu 22.000 Euro zu bestrafen.“
-* **§ 12e Abs 2** (LKT40014411): „Wenn es sich bei der Verletzung der … Bestimmungen … um schwerwiegende, wiederholte oder systematische Verstöße oder eine Kombination davon handelt, beträgt die Geldstrafe bis zu 1.000.000 Euro oder bis zu dem zweifachen des aus der Pflichtverletzung gezogenen Nutzens, soweit sich dieser beziffern lässt.“
+* **§ 12e Abs 2** (LKT40014411): „Wenn es sich bei der Verletzung der im § 9c Abs. 1 bis 3 sinngemäß für anwendbar erklärten Bestimmungen des § 5 Z 1 und 2 sowie 4 und 5, § 6 Abs. 1 Z 1 bis 5, Abs. 2 Z 1 und Abs. 3, § 7 Abs. 5 bis 7, § 9 Abs. 3, § 9a Abs. 1, § 11 Abs. 1, 3 und 4, § 16 Abs. 1, 2, 4 und 5, § 17, § 21 Abs. 1 Z 3, § 23 Abs. 4, § 24 Abs. 1 bis 4 und 6 FM-GwG um schwerwiegende, wiederholte oder systematische Verstöße oder eine Kombination davon handelt, beträgt die Geldstrafe bis zu 1.000.000 Euro oder bis zu dem zweifachen des aus der Pflichtverletzung gezogenen Nutzens, soweit sich dieser beziffern lässt.“
 
 ## Lesarten
 
@@ -25,6 +25,10 @@ Zitate (wörtlich, gekürzt mit …):
     lässt, eine Million Euro; bei 100 Euro also 200 Euro.
   Das Gesetz entscheidet nicht. `schwerHoechstbetrag` gibt einen Betrag nur an, wo beide Lesarten übereinstimmen
   (ohne bezifferbaren Nutzen oder ab 500 000 Euro Nutzen, `lesarten_gleich_gdw`), sonst `none`.
+
+* **Liste in § 12e Abs 2.** Der höhere Rahmen gilt nur für die dort aufgezählten Bestimmungen des FM-GwG. `gelistet` sagt, ob die
+  verletzte Bestimmung darunter fällt; sonst bleibt es bei 22 000 Euro (Abs 1). Die Risikoanalyse nach § 4 FM-GwG (§ 9c Abs 1
+  K-TBWG) steht nicht in der Liste.
 
 ## Geltungsbeginn
 
@@ -56,6 +60,8 @@ hat der Zwischenspeicher keine Fassung von § 12e (die Fassungsliste zeigt keine
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 12, 12e K-TBWG | `lesarten_schwer_verschieden`
+
 namespace AustrianLawLean.KrntTBWG
 
 open AustrianLawLean.Grundlagen
@@ -82,10 +88,12 @@ def schwerLesartN (nutzen : Option Nat) : Nat :=
 /-- §§ 12 und 12e gelten nach dem RIS-Fassungsdatum ab dem 17. Dezember 2019 (LKT40014420, LKT40014411). -/
 def strafenAb : Datum := { jahr := 2019, monat := 12, tag := 17 }
 
-/-- Höchstbetrag nach § 12e Abs 2 am Tag `stichtag`: `none` vor dem 17. Dezember 2019 und dort, wo die Lesarten M und N
-    verschiedene Beträge ergeben. -/
-def schwerHoechstbetrag (stichtag : Datum) (nutzen : Option Nat) : Option Nat :=
+/-- Höchstbetrag bei schwerwiegenden, wiederholten oder systematischen Verstößen am Tag `stichtag`. `gelistet`: Die verletzte
+    Bestimmung steht in der Liste des § 12e Abs 2; sonst gilt der Rahmen des Abs 1. `none` vor dem 17. Dezember 2019 und dort,
+    wo die Lesarten M und N verschiedene Beträge ergeben. -/
+def schwerHoechstbetrag (stichtag : Datum) (gelistet : Bool) (nutzen : Option Nat) : Option Nat :=
   if Datum.lt stichtag strafenAb then none
+  else if !gelistet then some geldstrafeGeldwaesche
   else if schwerLesartM nutzen = schwerLesartN nutzen then some (schwerLesartM nutzen) else none
 
 /-- Bei beziffertem Nutzen stimmen die Lesarten genau ab 500 000 Euro überein. -/
@@ -107,10 +115,13 @@ example : geldstrafeVerwaltungAm ⟨2019, 12, 16⟩ = none ∧ geldstrafeVerwalt
 /-! ## Sätze und Beispiele -/
 
 /-- Beispiele: vor dem 17. Dezember 2019 keine Aussage; bei 100 Euro Nutzen offen; ab 500 000 Euro eindeutig. -/
-example : schwerHoechstbetrag { jahr := 2019, monat := 12, tag := 16 } none = none := by decide
-example : schwerHoechstbetrag { jahr := 2019, monat := 12, tag := 17 } none = some 1000000 := by decide
-example : schwerHoechstbetrag { jahr := 2026, monat := 12, tag := 29 } (some 100) = none := by decide
-example : schwerHoechstbetrag { jahr := 2026, monat := 12, tag := 29 } (some 600000) = some 1200000 := by decide
+example : schwerHoechstbetrag { jahr := 2019, monat := 12, tag := 16 } true none = none := by decide
+example : schwerHoechstbetrag { jahr := 2019, monat := 12, tag := 17 } true none = some 1000000 := by decide
+example : schwerHoechstbetrag { jahr := 2026, monat := 12, tag := 29 } true (some 100) = none := by decide
+example : schwerHoechstbetrag { jahr := 2026, monat := 12, tag := 29 } true (some 600000) = some 1200000 := by decide
+
+/-- Eine nicht gelistete Bestimmung bleibt auch bei schwerem Verstoß bei 22 000 Euro. -/
+example : schwerHoechstbetrag { jahr := 2026, monat := 12, tag := 29 } false (some 600000) = some 22000 := by decide
 
 /-- Beispiel: Höchstbetrag nach § 12 Abs 3 ist 7 260 Euro, nach § 12e Abs 1 22 000 Euro. -/
 example : geldstrafeVerwaltung = 7260 := by decide

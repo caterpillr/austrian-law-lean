@@ -26,7 +26,7 @@ Beide Lesarten sind im Modell angelegt. `schwerHoechstbetrag` gibt einen Betrag 
 
 ## Geltungsbeginn
 
-Der zitierte Wortlaut des § 11 ist der ab 26. Mai 2020 (LBG40022531). Ob frühere Fassungen dieselben Höchstbeträge hatten, ist
+Der zitierte Wortlaut des § 11 ist der ab 26. Mai 2020 (LBG40022531). § 19 Abs 3 setzt § 11 in der Fassung LGBl. Nr. 36/2020 in Kraft. Ob frühere Fassungen dieselben Höchstbeträge hatten, ist
 nicht geprüft; vor diesem Tag macht das Modell keine Aussage.
 
 ## Befunde
@@ -39,6 +39,9 @@ nicht geprüft; vor diesem Tag macht das Modell keine Aussage.
 
 ## Nicht modelliert
 
+* § 11 Abs 1 zweiter Satz: weitere Ordnungsstrafen für jeden Wiederholungsfall und jede fruchtlose Mahnung. 2 180 Euro sind
+  deshalb der Höchstbetrag je Ordnungsstrafe, nicht für alle zusammen.
+
 * § 11 Abs 3 und 4 (Verantwortung juristischer Personen, Veröffentlichung von Strafen nach § 11 Abs 4 mit Ausnahmen):
   eine Verantwortungsregel und ein Veröffentlichungsverfahren, kein Höchstbetrag; nicht modelliert.
 * § 11 Abs 6 (Umstände für die Strafbemessung): Wertung im Einzelfall, kein Rechenbaustein; nicht modelliert.
@@ -48,6 +51,8 @@ nicht geprüft; vor diesem Tag macht das Modell keine Aussage.
 
 Keine Rechtsauskunft. Siehe README.
 -/
+
+-- Modultabelle: § 11 Bgld. Gesetz 20000338 | `lesarten_gleich_gdw`
 
 namespace AustrianLawLean.BgldWettGebG
 

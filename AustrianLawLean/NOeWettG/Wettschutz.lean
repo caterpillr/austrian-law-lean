@@ -11,8 +11,8 @@ Fassung: RIS, Landesrecht Niederösterreich, Gesetzesnummer 20001287, geltende F
 
 ## Geltungsbeginn
 
-Die genannten Fassungen gelten ab dem 1. August 2020. Jede Funktion nimmt den Stichtag und gibt davor `none`. Die Vorgängerfassung
-(Gesetz über die Tätigkeit der Totalisateure und Buchmacher) und die Übergangsbestimmungen des § 31 sind nicht modelliert.
+Die genannten Fassungen gelten ab dem 1. August 2020. Jede Funktion nimmt den Stichtag und gibt davor `none`. Das Vorgängergesetz
+(über die Tätigkeit der Totalisateure und Buchmacher) und § 31 sind nicht modelliert, außer § 31 Abs 6 (Mindestabstand).
 
 Zitate (wörtlich, gekürzt mit …):
 * **§ 4 Abs 1**: „Die Bewilligung ist für eine oder mehrere Betriebsstätten für die Dauer von längstens 10 Jahren zu erteilen.“
@@ -36,6 +36,11 @@ Zitate (wörtlich, gekürzt mit …):
 * Keine Entscheidung zu §§ 4, 5, 8, 13 oder 15 gefunden (Suche nach dem Gesetz ‚WettG NÖ 2020‘, Stand 29. Dezember 2026:
   Vwgh 0, Lvwg 2, Vfgh 0, Justiz 0).
 
+## Befunde
+
+* Am Schalter liegt die Kartenschwelle (100 Euro) unter dem Höchsteinsatz (500 Euro): Wer ohne Karte setzt, erreicht das
+  Einsatzverbot nie (`ohne_karte_unter_hoechsteinsatz`).
+
 ## Nicht modelliert
 
 * § 4 Abs 3 bis 10 (Bescheidinhalt, Anzeigen, Frist von sechs Wochen), § 5 Abs 1 Z 1, 2 und 4 bis 6, Abs 2 und 3
@@ -44,6 +49,8 @@ Zitate (wörtlich, gekürzt mit …):
 
 Keine Rechtsauskunft. Siehe README.
 -/
+
+-- Modultabelle: §§ 4, 5, 8, 13, 15, 31 NÖ Wettgesetz | `ohne_karte_unter_hoechsteinsatz`
 
 namespace AustrianLawLean.NOeWettG
 
@@ -70,15 +77,15 @@ inductive LiveGegenstand where
   | sonstiges
   deriving DecidableEq, Repr
 
-/-- § 8 Abs 2: Ist die Live-Wette unzulässig? -/
+/-- § 8 Abs 2: Ist die Wette als Live-Wette unzulässig? `some false` heißt nur das; die Verbote des Abs 1 bleiben. -/
 def liveWetteUnzulaessig (stichtag : Datum) (g : LiveGegenstand) : Option Bool :=
   if Datum.lt stichtag schutzAb then none else some (decide (g = .sonstiges))
 
-/-- § 15 Abs 1 Z 2: Lösen Einsatz oder Auszahlung die Sorgfaltspflichten aus (über 2 000 Euro)? -/
+/-- § 15 Abs 1 Z 2: Lösen Einsatz oder Auszahlung die Sorgfaltspflichten aus (über 2 000 Euro)? `some false`: nur dieser Auslöser greift nicht. -/
 def sorgfaltBetrag (stichtag : Datum) (betragCent : Nat) : Option Bool :=
   if Datum.lt stichtag schutzAb then none else some (decide (200000 < betragCent))
 
-/-- § 15 Abs 1 Z 3: Löst ein Geldtransfer die Sorgfaltspflichten aus (mehr als 1 000 Euro)? -/
+/-- § 15 Abs 1 Z 3: Löst ein Geldtransfer die Sorgfaltspflichten aus (mehr als 1 000 Euro)? `some false`: nur dieser Auslöser greift nicht. -/
 def sorgfaltTransfer (stichtag : Datum) (betragCent : Nat) : Option Bool :=
   if Datum.lt stichtag schutzAb then none else some (decide (100000 < betragCent))
 
@@ -88,10 +95,12 @@ def dauerZulaessig (stichtag von ende : Datum) : Option Wertung :=
   if Datum.lt stichtag schutzAb then none
   else some (if Datum.lt ende (von.plusJahre 10) then .ja else if Datum.lt (von.plusJahre 10) ende then .nein else .offen)
 
-/-- § 4 Abs 2: Ist der Abstand zu einer anderen Wettannahmestelle außerhalb des Veranstaltungsortes gewahrt? Mehr als
-    100 m Gehweg; `tabakfachgeschaeft`: eine der beiden liegt im Rahmen eines Tabakfachgeschäftes. -/
-def abstandGewahrt (stichtag : Datum) (gehwegCm : Nat) (tabakfachgeschaeft : Bool) : Option Bool :=
-  if Datum.lt stichtag schutzAb then none else some (tabakfachgeschaeft || decide (10000 < gehwegCm))
+/-- § 4 Abs 2 mit § 31 Abs 6: Steht der Mindestabstand (mehr als 100 m Gehweg) nicht entgegen? `tabakfachgeschaeft`: eine
+    der beiden Wettannahmestellen liegt in einem Tabakfachgeschäft; `altbestand`: Die Stelle durfte beim Inkrafttreten nach dem
+    alten Gesetz betrieben werden, dann gilt der Mindestabstand nicht. -/
+def abstandGewahrt (stichtag : Datum) (gehwegCm : Nat) (tabakfachgeschaeft altbestand : Bool) : Option Bool :=
+  if Datum.lt stichtag schutzAb then none
+  else some (altbestand || tabakfachgeschaeft || decide (10000 < gehwegCm))
 
 /-- § 5 Abs 1 Z 3: Reicht eine Bankgarantie (150 000 Euro, Gültigkeit von `von` bis `ende` zumindest ein Jahr)? -/
 def garantieReicht (stichtag : Datum) (betragCent : Nat) (von ende : Datum) : Option Wertung :=
@@ -124,15 +133,16 @@ example : dauerZulaessig ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ ⟨2036, 12, 31⟩ = 
     dauerZulaessig ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ ⟨2037, 1, 2⟩ = some .nein := by decide
 
 /-- Genau 100 m reichen nicht. -/
-example : abstandGewahrt ⟨2026, 12, 29⟩ 10000 false = some false ∧ abstandGewahrt ⟨2026, 12, 29⟩ 10001 false = some true ∧
-    abstandGewahrt ⟨2026, 12, 29⟩ 0 true = some true := by decide
+example : abstandGewahrt ⟨2026, 12, 29⟩ 10000 false false = some false ∧
+    abstandGewahrt ⟨2026, 12, 29⟩ 10001 false false = some true ∧ abstandGewahrt ⟨2026, 12, 29⟩ 0 true false = some true ∧
+    abstandGewahrt ⟨2026, 12, 29⟩ 0 false true = some true := by decide
 
 example : garantieReicht ⟨2027, 1, 1⟩ 15000000 ⟨2027, 1, 1⟩ ⟨2028, 1, 1⟩ = some .ja ∧
     garantieReicht ⟨2027, 1, 1⟩ 14999999 ⟨2027, 1, 1⟩ ⟨2030, 1, 1⟩ = some .nein ∧
     garantieReicht ⟨2027, 1, 1⟩ 15000000 ⟨2027, 1, 1⟩ ⟨2027, 12, 31⟩ = some .offen ∧
     garantieReicht ⟨2027, 1, 1⟩ 15000000 ⟨2027, 1, 1⟩ ⟨2027, 12, 30⟩ = some .nein := by decide
 
-/-- Wer am Schalter ohne Karte setzen darf, liegt jedenfalls unter dem Verbotsbetrag von 500 Euro. -/
+/-- Wer am Schalter ohne Karte am Schalter setzt, liegt jedenfalls unter dem Verbotsbetrag von 500 Euro. -/
 theorem ohne_karte_unter_hoechsteinsatz (s : Datum) (alter e : Nat) (ha : 18 ≤ alter)
     (h : karteNoetig s false e = some false) : verbotenAlterOderEinsatz s alter e = some false := by
   unfold karteNoetig at h

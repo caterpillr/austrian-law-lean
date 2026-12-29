@@ -27,6 +27,15 @@ Zitate (wörtlich, gekürzt mit …):
 * **§ 2a Abs 7 und § 2e Abs 1 Z 2** nennen beide 2 000 Euro, einmal je Wettabschluss, einmal je Wettkunde und Spieltag.
   Das Modell führt sie getrennt.
 
+## Rechtsprechung
+
+* Keine Rechtssätze zum Gesetz gefunden (Suche nach dem Titel, Stand 29. Dezember 2026).
+
+## Befunde
+
+* Burgenland knüpft zweimal an 2 000 Euro an, je Wettabschluss (§ 2a Abs 7) und je Wettkunde und Spieltag (§ 2e Abs 1 Z 2)
+  (`ausweis_auch_sorgfalt`).
+
 ## Nicht modelliert
 
 * §§ 2a Abs 1 bis 6, 2c, 2d, 2f, 2h und 2i und die übrigen Sorgfaltspflichten (Verdacht, Identifizierung, Aufbewahrung).
@@ -34,6 +43,8 @@ Zitate (wörtlich, gekürzt mit …):
 
 Keine Rechtsauskunft. Siehe README.
 -/
+
+-- Modultabelle: §§ 2a, 2b, 2e, 2g, 9, 10 Bgld. Gesetz 20000338 | `ausweis_auch_sorgfalt`
 
 namespace AustrianLawLean.BgldWettGebG
 
@@ -48,17 +59,18 @@ def sorgfaltAb : Datum := ⟨2020, 12, 19⟩
 /-- Ab diesem Tag führt das RIS die Fassung der §§ 9 und 10. -/
 def altbestandAb : Datum := ⟨1919, 9, 1⟩
 
-/-- § 2a Abs 7: Ist bei der Auszahlung dieses Gewinns (je Wettabschluss) die Identität festzustellen? -/
+/-- § 2a Abs 7: Ist bei der Auszahlung dieses Gewinns (je Wettabschluss) die Identität festzustellen? `some false`: nur dieser Auslöser greift nicht. -/
 def ausweisBeiGewinn (stichtag : Datum) (gewinnCent : Nat) : Option Bool :=
   if Datum.lt stichtag schwellenAb then none else some (decide (200000 < gewinnCent))
 
 /-- § 2e Abs 1 Z 2: Lösen die Einsätze oder die Auszahlungen eines Wettkunden an einem Spieltag (Summe) die
-    Sorgfaltspflichten aus? -/
+    Sorgfaltspflichten aus? `some false`: nur dieser Auslöser greift nicht. -/
 def sorgfaltJeSpieltag (stichtag : Datum) (summeCent : Nat) : Option Bool :=
   if Datum.lt stichtag sorgfaltAb then none else some (decide (200000 < summeCent))
 
 /-- § 2g Abs 3: Ist die Landesregierung zu informieren? Nur bei Beteiligung eines Drittlands mit hohem Risiko, wenn
-    Einsatz oder Gewinn 1 250 Euro übersteigt. -/
+    Einsatz oder Gewinn 1 250 Euro übersteigt. Verbundene Transaktionen zählen zusammen: Die Beträge sind ihre Summen.
+    `some false`: nur diese Meldepflicht greift nicht. -/
 def meldungDrittland (stichtag : Datum) (drittlandHohesRisiko : Bool) (einsatzCent gewinnCent : Nat) : Option Bool :=
   if Datum.lt stichtag sorgfaltAb then none else some (drittlandHohesRisiko && (decide (125000 < einsatzCent) || decide (125000 < gewinnCent)))
 

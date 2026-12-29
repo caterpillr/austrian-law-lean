@@ -6,7 +6,8 @@ import AustrianLawLean.Grundlagen.Fristende
 Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, Landesrecht Niederösterreich, Gesetzesnummer 20001287 (NÖ Wettgesetz), geltende Fassung am
-29. Dezember 2026. Der vierte Abschnitt (Abgabe) tritt nach § 30 Abs 2 am 1. Jänner 2021 in Kraft.
+29. Dezember 2026. § 21 (LNO40049326), § 22 (LNO40070063), § 23 (LNO40049328), § 30 (LNO40049335).
+Der vierte Abschnitt (Abgabe) tritt nach § 30 Abs 2 am 1. Jänner 2021 in Kraft.
 
 Zitate (wörtlich, gekürzt mit …):
 * **§ 21 Abs 1**: „Für aufgestellte oder in Betrieb genommene Wettterminals gemäß § 11 ist eine Wettterminalabgabe zu entrichten.“
@@ -57,6 +58,8 @@ die vor 2021 aufgestellt waren (die Übergangsregel des § 31 Abs 1 bis 7 ist ni
 
 Keine Rechtsauskunft. Siehe README.
 -/
+
+-- Modultabelle: §§ 21 bis 23, 30 NÖ Wettgesetz | `monatsAbgabe_voll`, `monatsAbgabe_le`
 
 namespace AustrianLawLean.NOeWettG
 

@@ -49,11 +49,13 @@ Stand am 29. Dezember 2026. Ein Betrag zu einem früheren Zeitpunkt ist nicht mo
   blieben nur 1 891 Heller (`verteilungsregel_verletzt`). Nach Anmerkung 3 dürfte die Gebühr dort höchstens 51 Heller betragen
   (`gewinstDeckel`); das ist nicht durch 10 teilbar (Anmerkung 2). Wie beides zusammengeht, sagt das Gesetz nicht: Wo der
   Tarifbetrag über dem Deckel liegt, gibt `gewinstGebuehr` deshalb `none`. Bei 1 000 Heller Einsatz betrifft das Gewinne
-  von 1 001 Heller bis zumindest 1 055 Heller; bei 1 060 Heller sind es wieder 110 Heller.
+  von 1 001 bis 1 059 Heller; ab 1 060 Heller sind es wieder 110 Heller.
 * **Die Beträge in Heller sind nicht in Euro umgerechnet.** Siehe ‚Einheiten‘.
 
 ## Nicht modelliert
 
+* § 6 Abs 3 und 4 (Buchwetten: Einsatzgebühr nur auf den tatsächlich geleisteten Einsatz; Rückvergütung bei Rückgängigmachung):
+  der Einsatz ist der geleistete Betrag als Eingabe, die Rückvergütung ist nicht modelliert.
 * §§ 1 bis 2i (Bewilligung, Geldwäsche): einzelne Schwellen stehen in `BgldWettGebG.Sorgfalt`, das Übrige ist nicht modelliert.
 * § 3 Abs 3 (Außerkrafttreten des § 6 des Gesetzes von 1890 für Buchmacherwetten): Rechtsfolge nur für den
   Wortlaut vor 1920; nicht als Rechnung modelliert.
@@ -66,6 +68,8 @@ Stand am 29. Dezember 2026. Ein Betrag zu einem früheren Zeitpunkt ist nicht mo
 
 Keine Rechtsauskunft. Siehe README.
 -/
+
+-- Modultabelle: §§ 3 bis 5, Anlage 1 Bgld. Wettgebührengesetz | `anmerkung3_eingehalten`, `verteilungsregel_verletzt`
 
 namespace AustrianLawLean.BgldWettGebG
 
@@ -196,8 +200,8 @@ theorem verteilungsregel_verletzt :
       gewinstDeckel 1001 1000 = some 51 ∧ gewinstGebuehr 1001 1000 = none := by
   decide
 
-/-- Grenze des Deckelbereichs bei 1 000 Heller Einsatz: 1 055 Heller Gewinn sind noch offen, 1 060 nicht mehr. -/
-example : gewinstGebuehr 1055 1000 = none ∧ gewinstGebuehr 1060 1000 = some 110 := by decide
+/-- Grenze des Deckelbereichs bei 1 000 Heller Einsatz: 1 059 Heller Gewinn sind noch offen, 1 060 nicht mehr. -/
+example : gewinstGebuehr 1059 1000 = none ∧ gewinstGebuehr 1060 1000 = some 110 := by decide
 
 /-- Wo das Modell eine Gewinstgebühr angibt, ist Anmerkung 3 eingehalten: Es bleibt nicht weniger übrig als bei der
     höchsten Quote der nächstniedrigeren Stufe. -/
