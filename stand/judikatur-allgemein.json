@@ -3451,6 +3451,22 @@
       "dateien": [
         "AustrianLawLean/OoeSHG/Traegerersatz.lean"
       ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "RHPflG §1a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/RHPG/Haftung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "RHPflG §7a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/RHPG/Haftung.lean"
+      ]
     }
   ]
 }
