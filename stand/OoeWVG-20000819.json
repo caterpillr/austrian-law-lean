@@ -1,0 +1,81 @@
+{
+  "land": "Oberösterreich",
+  "gesetzesnummer": "20000819",
+  "indizes": [
+    "65 Wasser"
+  ],
+  "normen": [
+    {
+      "kurz": "OoeWVG",
+      "gesetzesnummer": "20000819",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LOO40016485",
+      "hash": "sha256:42b5b84a01f16ee68204ac8566336e8885480de9b8596f269846d867d06fc156",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/OoeWVG/Anschluss.lean"
+      ]
+    },
+    {
+      "kurz": "OoeWVG",
+      "gesetzesnummer": "20000819",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LOO40016487",
+      "hash": "sha256:11b6db1ed562e248ce7db8569aa71786660e311735691a22f67bac35759e08d4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/OoeWVG/Anschluss.lean",
+        "AustrianLawLean/OoeWVG/Ausnahmen.lean"
+      ]
+    },
+    {
+      "kurz": "OoeWVG",
+      "gesetzesnummer": "20000819",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LOO40016488",
+      "hash": "sha256:8c95eea99486abb11d0ba8535a40d7440e6a7145bac6bc3667516aec75b6b86e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/OoeWVG/Anschluss.lean",
+        "AustrianLawLean/OoeWVG/Ausnahmen.lean"
+      ]
+    },
+    {
+      "kurz": "OoeWVG",
+      "gesetzesnummer": "20000819",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LOO40016489",
+      "hash": "sha256:237b2836b8634d956934d40f192730a0dbe9cfaee6bebd1369a29b686f6f186e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/OoeWVG/Ausnahmen.lean"
+      ]
+    },
+    {
+      "kurz": "OoeWVG",
+      "gesetzesnummer": "20000819",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LOO40016496",
+      "hash": "sha256:755716ecce944d0e208ed6929fe9c1ed93a1693ebd79691f2047ecf1bb67786b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/OoeWVG/Anschluss.lean"
+      ]
+    }
+  ]
+}

@@ -1,4 +1,5 @@
 -- Erzeugt von tools/module_erzeugen.py aus den Dateien unter AustrianLawLean/; nicht von Hand ändern.
+import AustrianLawLean.ABAG.Anrechnung
 import AustrianLawLean.Abgaben.Lebenslage
 import AustrianLawLean.ABGB.AbstammungAllgemein
 import AustrianLawLean.ABGB.AbstammungNichtabstammung
@@ -980,6 +981,7 @@ import AustrianLawLean.BgldFLG.Verfahren
 import AustrianLawLean.BgldFLG.Wirkungen
 import AustrianLawLean.BgldFwG.Kosten
 import AustrianLawLean.BgldFwG.Mitglieder
+import AustrianLawLean.BgldGlBG.Entschaedigung
 import AustrianLawLean.BgldGO.Aufsicht
 import AustrianLawLean.BgldGO.Gemeinderat
 import AustrianLawLean.BgldGO.Haushalt
@@ -1009,6 +1011,8 @@ import AustrianLawLean.BgldKBBG.Betrieb
 import AustrianLawLean.BgldKBBG.Gruppen
 import AustrianLawLean.BgldKBBG.Personal
 import AustrianLawLean.BgldKFBG.Kulturfoerderungsbeitrag
+import AustrianLawLean.BgldKHG.Entschaedigung
+import AustrianLawLean.BgldKHG.Strafen
 import AustrianLawLean.BgldLBetrG.Gesetz
 import AustrianLawLean.BgldLBG.Anlagen
 import AustrianLawLean.BgldLBG.Aussen
@@ -1675,6 +1679,7 @@ import AustrianLawLean.Faelle.Behandlung
 import AustrianLawLean.Faelle.Behindertenpass
 import AustrianLawLean.Faelle.Behindertenquote
 import AustrianLawLean.Faelle.Bemessungsgrundlagen
+import AustrianLawLean.Faelle.Berufspruefung
 import AustrianLawLean.Faelle.Bestattung
 import AustrianLawLean.Faelle.Betriebsuntersagung
 import AustrianLawLean.Faelle.BewerbungBetriebBeendigung
@@ -2064,6 +2069,7 @@ import AustrianLawLean.Fragen.Amtshaftung
 import AustrianLawLean.Fragen.Angehoerigenbuergschaft
 import AustrianLawLean.Fragen.AngestellteProvisionUndZeugnis
 import AustrianLawLean.Fragen.AnhangAngabenAllaussagen
+import AustrianLawLean.Fragen.AntidiskriminierungLaender
 import AustrianLawLean.Fragen.ArbeitAmSamstag
 import AustrianLawLean.Fragen.ArbeitBesondereBerufe
 import AustrianLawLean.Fragen.ArbeitgebererklaerungAllaussagen
@@ -2120,6 +2126,7 @@ import AustrianLawLean.Fragen.Bergfuehrer
 import AustrianLawLean.Fragen.BergsportSalzburg
 import AustrianLawLean.Fragen.BergsportVorarlbergRest
 import AustrianLawLean.Fragen.BergwanderSchulen
+import AustrianLawLean.Fragen.Berufspruefungen
 import AustrianLawLean.Fragen.Berufsreifepruefung
 import AustrianLawLean.Fragen.BerufsreifepruefungAnerkennung
 import AustrianLawLean.Fragen.BerufsreifepruefungLehrgang
@@ -2402,6 +2409,7 @@ import AustrianLawLean.Fragen.Kartellgericht
 import AustrianLawLean.Fragen.Kartellrecht
 import AustrianLawLean.Fragen.Kartellschaden
 import AustrianLawLean.Fragen.Katastrophenfonds
+import AustrianLawLean.Fragen.Katastrophenhilfe
 import AustrianLawLean.Fragen.KatFGFeuerwehr
 import AustrianLawLean.Fragen.KennzeichenMiete
 import AustrianLawLean.Fragen.Kfzsteuern
@@ -2596,6 +2604,7 @@ import AustrianLawLean.Fragen.PsychotherapiePatienten
 import AustrianLawLean.Fragen.RadUndFuss
 import AustrianLawLean.Fragen.Raumordnung
 import AustrianLawLean.Fragen.RechnungshofPruefung
+import AustrianLawLean.Fragen.Rechtsanwaltspruefung
 import AustrianLawLean.Fragen.Rechtsanwaltstarif
 import AustrianLawLean.Fragen.Rechtsberufe
 import AustrianLawLean.Fragen.Rechtspraktikanten
@@ -2612,6 +2621,7 @@ import AustrianLawLean.Fragen.RuecktrittFreieTage
 import AustrianLawLean.Fragen.RufbereitschaftUndStundenaufzeichnung
 import AustrianLawLean.Fragen.Sammlungen
 import AustrianLawLean.Fragen.SammlungenPflichten
+import AustrianLawLean.Fragen.Sanitaetsberufe
 import AustrianLawLean.Fragen.SbgLandesbedienstete
 import AustrianLawLean.Fragen.SbgLandesdienstAuszeiten
 import AustrianLawLean.Fragen.SbgVeranstaltungsrecht
@@ -2811,6 +2821,7 @@ import AustrianLawLean.Fragen.WaffenWeitergeben
 import AustrianLawLean.Fragen.WahlenLandGemeinde
 import AustrianLawLean.Fragen.WaldBegriff
 import AustrianLawLean.Fragen.WaldFlaechen
+import AustrianLawLean.Fragen.WasserAnschluss
 import AustrianLawLean.Fragen.WasserPlanungUndHochwasserkarten
 import AustrianLawLean.Fragen.WasserrechtsverfahrenUndEntschaedigung
 import AustrianLawLean.Fragen.WasserschutzUndHochwasser
@@ -4008,6 +4019,7 @@ import AustrianLawLean.KtnJG.Grund
 import AustrianLawLean.KtnJG.Jagdkarte
 import AustrianLawLean.KtnJG.Verbote
 import AustrianLawLean.KtnJG.Wildschaden
+import AustrianLawLean.KtnLGlBG.Entschaedigung
 import AustrianLawLean.KtnLSiG.Draussen
 import AustrianLawLean.KtnLSiG.Hundehaltung
 import AustrianLawLean.KtnLWO.Wahlrecht
@@ -4162,6 +4174,8 @@ import AustrianLawLean.LTWO.Ausschluss
 import AustrianLawLean.LTWO.Mandate
 import AustrianLawLean.LWKammer.Landarbeiterkammer
 import AustrianLawLean.LWKammer.Umlage
+import AustrianLawLean.MABG.Ausbildung
+import AustrianLawLean.MABG.Berechtigung
 import AustrianLawLean.MaklerG.Allgemein
 import AustrianLawLean.MaklerG.Beendigung
 import AustrianLawLean.MaklerG.Gesetzeskopf
@@ -4187,6 +4201,8 @@ import AustrianLawLean.MinBestG.Ergaenzungssteuer
 import AustrianLawLean.MinStG.Agrardiesel
 import AustrianLawLean.MinStG.Steuersaetze
 import AustrianLawLean.MinStG.Steuerschuld
+import AustrianLawLean.MMHmG.Ausbildung
+import AustrianLawLean.MMHmG.Berechtigung
 import AustrianLawLean.MRG.AbgabenrechtlicheVorschriften
 import AustrianLawLean.MRG.Abloese
 import AustrianLawLean.MRG.AbrechnungUntermietzins
@@ -4253,6 +4269,7 @@ import AustrianLawLean.MTDG.Kompetenzen
 import AustrianLawLean.MTDG.Notfall
 import AustrianLawLean.MTDG.Pflichten
 import AustrianLawLean.MTDG.Vorbehalt
+import AustrianLawLean.MusThG.Berechtigung
 import AustrianLawLean.NAeG.Namensaenderung
 import AustrianLawLean.NAG.DauerFamilie
 import AustrianLawLean.NAG.Meldungen
@@ -4453,7 +4470,11 @@ import AustrianLawLean.NOeVAG.Betrieb
 import AustrianLawLean.NOeVAG.Geltung
 import AustrianLawLean.NOeVAG.Verfahren
 import AustrianLawLean.NOeVKG.Karenzurlaub
+import AustrianLawLean.NOeWLAG.Anschlusszwang
+import AustrianLawLean.NOeWLAG.Strafen
+import AustrianLawLean.NOeWLAG.WCSpuelung
 import AustrianLawLean.NotariatsaktsG.Pflicht
+import AustrianLawLean.NotPG.Pruefung
 import AustrianLawLean.NoVAG.Abgabe
 import AustrianLawLean.NoVAG.Tarif
 import AustrianLawLean.NoVAG.TarifAllaussagen
@@ -4623,6 +4644,8 @@ import AustrianLawLean.OoeWBFG.FoerderbarePerson
 import AustrianLawLean.OoeWBFG.Foerderungswerber
 import AustrianLawLean.OoeWBFG.Kuendigung
 import AustrianLawLean.OoeWBFG.Voraussetzungen
+import AustrianLawLean.OoeWVG.Anschluss
+import AustrianLawLean.OoeWVG.Ausnahmen
 import AustrianLawLean.ORFBeitrG.Befreiung
 import AustrianLawLean.ORFBeitrG.Beitragspflicht
 import AustrianLawLean.ORFBeitrG.Meldung
@@ -4765,6 +4788,7 @@ import AustrianLawLean.RAO.Fassung2028
 import AustrianLawLean.RAO.Haftpflicht
 import AustrianLawLean.RAO.Honorar
 import AustrianLawLean.RAO.Verschwiegenheit
+import AustrianLawLean.RAPG.Pruefung
 import AustrianLawLean.RATG.Bemessungsgrundlage
 import AustrianLawLean.RATG.BewertungBemaengeln
 import AustrianLawLean.RATG.Einheitssatz
@@ -5778,6 +5802,7 @@ import AustrianLawLean.TirFischG.Revier
 import AustrianLawLean.TirFischG.Schutz
 import AustrianLawLean.TirFischG.Verband
 import AustrianLawLean.TirFischG.Versagung
+import AustrianLawLean.TirGlBG.Entschaedigung
 import AustrianLawLean.TirGO.Aufsicht
 import AustrianLawLean.TirGO.Gemeindegut
 import AustrianLawLean.TirGO.Gemeinderat
@@ -5826,6 +5851,8 @@ import AustrianLawLean.TirKAG.Betrieb
 import AustrianLawLean.TirKAG.Gebuehren
 import AustrianLawLean.TirKAG.Kostenbeitrag
 import AustrianLawLean.TirKAG.Patient
+import AustrianLawLean.TirKKMG.Strafen
+import AustrianLawLean.TirKKMG.Verguetung
 import AustrianLawLean.TirLFG.Kosten
 import AustrianLawLean.TirLFG.Mitglieder
 import AustrianLawLean.TirLPG.Draussen
@@ -6267,6 +6294,7 @@ import AustrianLawLean.VAG.Mindestkapital
 import AustrianLawLean.VBefrG.Volksbefragung
 import AustrianLawLean.VBG.Beendigung
 import AustrianLawLean.VBG.Entlohnung
+import AustrianLawLean.VbgADG.Entschaedigung
 import AustrianLawLean.VbgBauG.Querschnitt
 import AustrianLawLean.VbgBergfG.Anerkennung
 import AustrianLawLean.VbgBergfG.Ausflugsverkehr
@@ -6326,6 +6354,8 @@ import AustrianLawLean.VbgKBBG.Gruppen
 import AustrianLawLean.VbgKBBG.Personal
 import AustrianLawLean.VbgKBBG.Strafen
 import AustrianLawLean.VbgKBBG.Versorgung
+import AustrianLawLean.VbgKHG.Entschaedigung
+import AustrianLawLean.VbgKHG.Strafen
 import AustrianLawLean.VbgKJG.Querschnitt
 import AustrianLawLean.VbgKJG.Uebertretung
 import AustrianLawLean.VbgLSG.Draussen
@@ -6359,6 +6389,7 @@ import AustrianLawLean.VbgVergNG.Nachpruefung
 import AustrianLawLean.VbgWBFG.Antragsberechtigung
 import AustrianLawLean.VbgWBFG.Foerderungswerber
 import AustrianLawLean.VbgWBFG.Rueckforderung
+import AustrianLawLean.VbgWVG.Anschluss
 import AustrianLawLean.VbVG.AllgemeineStrafgesetze
 import AustrianLawLean.VbVG.Geldbusse
 import AustrianLawLean.VbVG.Geltung

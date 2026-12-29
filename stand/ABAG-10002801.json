@@ -1,0 +1,99 @@
+{
+  "gesetzesnummer": "10002801",
+  "indizes": [
+    "27/04 Sonstiges Rechtspflege"
+  ],
+  "normen": [
+    {
+      "kurz": "ABAG",
+      "gesetzesnummer": "10002801",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40154406",
+      "hash": "sha256:6c2e4a20b7692bfb825f61d88d5cc5deae38ec7cb72f25caf0829a8d231efa9b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ABAG/Anrechnung.lean"
+      ]
+    },
+    {
+      "kurz": "ABAG",
+      "gesetzesnummer": "10002801",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40094933",
+      "hash": "sha256:536552f6a96684794b18728aedad0a33cfef2c7f0461eecc624079b115d6d169",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ABAG/Anrechnung.lean"
+      ]
+    },
+    {
+      "kurz": "ABAG",
+      "gesetzesnummer": "10002801",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40094934",
+      "hash": "sha256:981bcf93d0f28f69695322f4cba2021d8f5c009b8d85b23ae4d15fdd2e0da264",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ABAG/Anrechnung.lean"
+      ]
+    },
+    {
+      "kurz": "ABAG",
+      "gesetzesnummer": "10002801",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40152980",
+      "hash": "sha256:70c63c6a959bc7e408b8510528550cb6004005fb553edc2adaeedfb84b36523c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ABAG/Anrechnung.lean"
+      ]
+    },
+    {
+      "kurz": "ABAG",
+      "gesetzesnummer": "10002801",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40094937",
+      "hash": "sha256:f55b3fdddeb656305841e90c47b8ef411f60e4917b9ebf1c3e486672b72f238c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ABAG/Anrechnung.lean"
+      ]
+    },
+    {
+      "kurz": "ABAG",
+      "gesetzesnummer": "10002801",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40114152",
+      "hash": "sha256:38dbf90dba015b0213343abb0f01b0e15166f7b04c044cdf81ea491fb5244de5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ABAG/Anrechnung.lean"
+      ]
+    },
+    {
+      "kurz": "ABAG",
+      "gesetzesnummer": "10002801",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40094941",
+      "hash": "sha256:ba455aa415c228cc80906c2f5e1576365e8d9f114400ef02442529a653d65fc5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ABAG/Anrechnung.lean"
+      ]
+    }
+  ]
+}

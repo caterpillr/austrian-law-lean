@@ -1,0 +1,125 @@
+{
+  "land": "Niederösterreich",
+  "gesetzesnummer": "20000582",
+  "indizes": [
+    "69 Wasserrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "NOeWLAG",
+      "gesetzesnummer": "20000582",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LNO40021104",
+      "hash": "sha256:dd6fe1a2f4e5ce726be85c83aa4e28670e283efcaacfb0844a96edb261b1c55d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "historisch": [
+        "LNO40004210"
+      ],
+      "dateien": [
+        "AustrianLawLean/NOeWLAG/Anschlusszwang.lean"
+      ]
+    },
+    {
+      "kurz": "NOeWLAG",
+      "gesetzesnummer": "20000582",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LNO40021105",
+      "hash": "sha256:ba3677d290d6b92d18551943b1b9445f2161be89f4d16c8d3e2d52dce81e032a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "historisch": [
+        "LNO40004211"
+      ],
+      "dateien": [
+        "AustrianLawLean/NOeWLAG/Anschlusszwang.lean"
+      ]
+    },
+    {
+      "kurz": "NOeWLAG",
+      "gesetzesnummer": "20000582",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "2a",
+      "dokumentnummer": "LNO40021117",
+      "hash": "sha256:b360e5daa8a1d2ed93ed524a914666db19471dde552dc5cde5f42220783089be",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/NOeWLAG/WCSpuelung.lean"
+      ]
+    },
+    {
+      "kurz": "NOeWLAG",
+      "gesetzesnummer": "20000582",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LNO40021115",
+      "hash": "sha256:0a5b5fb020e45712c2ff082b3195178ab78631e04bfb899d6d58f8cf3d9b4844",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "historisch": [
+        "LNO40004221"
+      ],
+      "dateien": [
+        "AustrianLawLean/NOeWLAG/Strafen.lean"
+      ]
+    },
+    {
+      "kurz": "NOeWLAG",
+      "gesetzesnummer": "20000582",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LNO40021116",
+      "hash": "sha256:1d1cc38f407e5ec73a9d1562130afa74278b86d1836f840d33f1047e36f68447",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "historisch": [
+        "LNO40004222"
+      ],
+      "dateien": [
+        "AustrianLawLean/NOeWLAG/WCSpuelung.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "NOeWLAG §2",
+      "gericht": "Lvwg",
+      "dateien": [
+        "AustrianLawLean/NOeWLAG/Anschlusszwang.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "NOeWLAG §1",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/NOeWLAG/Anschlusszwang.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "NOeWLAG §12",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/NOeWLAG/Strafen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "NOeWLAG §12",
+      "gericht": "Lvwg",
+      "dateien": [
+        "AustrianLawLean/NOeWLAG/Strafen.lean"
+      ]
+    }
+  ]
+}
