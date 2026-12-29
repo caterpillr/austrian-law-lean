@@ -1,0 +1,19 @@
+digraph "Miete nach Eintritt oder Abtretung" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Miete nach Eintritt oder Abtretung"; labelloc=t; fontname="Helvetica";
+  "alt" [label="Gab es den Mietvertrag schon\nvor März 1994?", URL="docs/AustrianLawLean/MRG/BestimmungenBestehendeMietvertraege.html#AustrianLawLean.MRG.BestimmungenBestehendeMietvertraege.zins46", tooltip="Gab es den Mietvertrag schon vor März 1994?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40080544/NOR40080544.html", fillcolor="#dbe9f7"];
+  "nah" [label="Treten Ehe- oder\nPartnerperson, Lebensgefährte\noder ein minderjähriges Kind\nein (auch mit anderen)?", URL="docs/AustrianLawLean/MRG/BestimmungenBestehendeMietvertraege.html#AustrianLawLean.MRG.BestimmungenBestehendeMietvertraege.zins46", tooltip="Treten Ehe- oder Partnerperson, Lebensgefährte oder ein minderjähriges Kind ein (auch mit anderen)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40080544/NOR40080544.html", fillcolor="#f2f2f2"];
+  "ers" [label="Hat der Vorgänger vor 1994\ninvestiert, und Sie verlangen\ndafür Ersatz, den der\nVermieter nicht zahlt?", URL="docs/AustrianLawLean/MRG/BestimmungenBestehendeMietvertraege.html#AustrianLawLean.MRG.BestimmungenBestehendeMietvertraege.zins46", tooltip="Hat der Vorgänger vor 1994 investiert, und Sie verlangen dafür Ersatz, den der Vermieter nicht zahlt?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40080544/NOR40080544.html", fillcolor="#f2f2f2"];
+  "e-keine" [label="Wegen des Eintritts oder der\nAbtretung darf der Vermieter\nnicht erhöhen. Die\nWertsicherung laut Vertrag\ngilt weiter.", URL="docs/AustrianLawLean/MRG/BestimmungenBestehendeMietvertraege.html#AustrianLawLean.MRG.BestimmungenBestehendeMietvertraege.zins46", tooltip="Wegen des Eintritts oder der Abtretung darf der Vermieter nicht erhöhen. Die Wertsicherung laut Vertrag gilt weiter.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40080544/NOR40080544.html", fillcolor="#d0d0d0", peripheries=2];
+  "e-gleich" [label="Die Miete bleibt. Erhöhen darf\ner erst, wenn alle diese\nPersonen ausgezogen oder\nvolljährig sind.", URL="docs/AustrianLawLean/MRG/BestimmungenBestehendeMietvertraege.html#AustrianLawLean.MRG.BestimmungenBestehendeMietvertraege.zins46", tooltip="Die Miete bleibt. Erhöhen darf er erst, wenn alle diese Personen ausgezogen oder volljährig sind.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40080544/NOR40080544.html", fillcolor="#d0d0d0", peripheries=2];
+  "e-ersatz" [label="Offen: Solange der Ersatz\noffen ist, darf er nicht\nanheben. Beraten lassen.", URL="docs/AustrianLawLean/MRG/BestimmungenBestehendeMietvertraege.html#AustrianLawLean.MRG.BestimmungenBestehendeMietvertraege.zins46", tooltip="Offen: Solange der Ersatz offen ist, darf er nicht anheben. Beraten lassen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40080544/NOR40080544.html", fillcolor="#d0d0d0", peripheries=2];
+  "e-hoch" [label="Offen: Ab dem nächsten\nZinstermin darf er anheben, bis\nzur zulässigen Miete, höchstens\n4,51 € je m² (Stand 2026). Nur\nwenn die alte Miete niedriger\nist. Prüfen lassen.", URL="docs/AustrianLawLean/MRG/BestimmungenBestehendeMietvertraege.html#AustrianLawLean.MRG.BestimmungenBestehendeMietvertraege.zins46", tooltip="Offen: Ab dem nächsten Zinstermin darf er anheben, bis zur zulässigen Miete, höchstens 4,51 € je m² (Stand 2026). Nur wenn die alte Miete niedriger ist. Prüfen lassen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40080544/NOR40080544.html", fillcolor="#d0d0d0", peripheries=2];
+  "alt" -> "e-keine" [label="sicher nein"];
+  "alt" -> "nah" [label="ja oder\nweiß nicht"];
+  "nah" -> "e-gleich" [label="ja"];
+  "nah" -> "ers" [label="nein oder\nweiß nicht"];
+  "ers" -> "e-ersatz" [label="ja"];
+  "ers" -> "e-hoch" [label="nein oder\nweiß nicht"];
+}

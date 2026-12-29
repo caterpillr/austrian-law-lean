@@ -1,0 +1,29 @@
+digraph "Wohnung zu Lebzeiten weitergeben" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Wohnung zu Lebzeiten weitergeben"; labelloc=t; fontname="Helvetica";
+  "aus" [label="Ziehen Sie selbst aus der\nWohnung aus?", URL="docs/AustrianLawLean/MRG/Eintritt.html#AustrianLawLean.MRG.Eintritt.abtretungBerechtigt", tooltip="Ziehen Sie selbst aus der Wohnung aus?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40080533/NOR40080533.html", fillcolor="#dbe9f7"];
+  "voll" [label="Gilt das Mietrechtsgesetz\nvoll, oder ist es eine\ngemeinnützige Wohnung? (siehe\nMiethöhe, Bild 1)", URL="docs/AustrianLawLean/MRG/Eintritt.html#AustrianLawLean.MRG.Eintritt.abtretungBerechtigt", tooltip="Gilt das Mietrechtsgesetz voll, oder ist es eine gemeinnützige Wohnung? (siehe Miethöhe, Bild 1)", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40080533/NOR40080533.html", fillcolor="#f2f2f2"];
+  "n" [label="An Ehe- oder Partnerperson,\nEltern, Großeltern, Kinder\noder Enkel?", URL="docs/AustrianLawLean/MRG/Eintritt.html#AustrianLawLean.MRG.Eintritt.abtretungBerechtigt", tooltip="An Ehe- oder Partnerperson, Eltern, Großeltern, Kinder oder Enkel?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40080533/NOR40080533.html", fillcolor="#f2f2f2"];
+  "d" [label="Wohnt die Person mindestens\nzwei Jahre mit Ihnen dort\n(oder seit gemeinsamem Einzug,\nHochzeit, Geburt)?", URL="docs/AustrianLawLean/MRG/Eintritt.html#AustrianLawLean.MRG.Eintritt.wohndauerAbtretung", tooltip="Wohnt die Person mindestens zwei Jahre mit Ihnen dort (oder seit gemeinsamem Einzug, Hochzeit, Geburt)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40080533/NOR40080533.html", fillcolor="#f2f2f2"];
+  "g" [label="An eine Schwester oder einen\nBruder?", URL="docs/AustrianLawLean/MRG/Eintritt.html#AustrianLawLean.MRG.Eintritt.abtretungBerechtigt", tooltip="An eine Schwester oder einen Bruder?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40080533/NOR40080533.html", fillcolor="#f2f2f2"];
+  "d5" [label="Mindestens fünf Jahre mit\nIhnen dort gewohnt, oder\ngemeinsam eingezogen?", URL="docs/AustrianLawLean/MRG/Eintritt.html#AustrianLawLean.MRG.Eintritt.wohndauerAbtretung", tooltip="Mindestens fünf Jahre mit Ihnen dort gewohnt, oder gemeinsam eingezogen?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40080533/NOR40080533.html", fillcolor="#f2f2f2"];
+  "a-bleiben" [label="Ohne Auszug keine Abtretung\nnach dem Gesetz. Zum\nUntervermieten siehe den Baum\nUmbauen und Untervermieten.", URL="docs/AustrianLawLean/MRG/Eintritt.html#AustrianLawLean.MRG.Eintritt.abtretungBerechtigt", tooltip="Ohne Auszug keine Abtretung nach dem Gesetz. Zum Untervermieten siehe den Baum Umbauen und Untervermieten.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40080533/NOR40080533.html", fillcolor="#d0d0d0", peripheries=2];
+  "a-ja" [label="Offen: Sie dürfen abtreten,\nauch ohne Zustimmung. Beide\nmüssen es dem Vermieter sofort\nschriftlich anzeigen. Nicht für\nKinder in betreuten\nSeniorenwohnungen.", URL="docs/AustrianLawLean/MRG/Eintritt.html#AustrianLawLean.MRG.Eintritt.abtretungBerechtigt", tooltip="Offen: Sie dürfen abtreten, auch ohne Zustimmung. Beide müssen es dem Vermieter sofort schriftlich anzeigen. Nicht für Kinder in betreuten Seniorenwohnungen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40080533/NOR40080533.html", fillcolor="#d0d0d0", peripheries=2];
+  "a-kurz" [label="Offen: Reicht die Dauer nicht,\ngibt es keine Abtretung nach\ndem Gesetz. Sammeln Sie\nNachweise, oder fragen Sie den\nVermieter um Zustimmung.", URL="docs/AustrianLawLean/MRG/Eintritt.html#AustrianLawLean.MRG.Eintritt.wohndauerAbtretung", tooltip="Offen: Reicht die Dauer nicht, gibt es keine Abtretung nach dem Gesetz. Sammeln Sie Nachweise, oder fragen Sie den Vermieter um Zustimmung.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40080533/NOR40080533.html", fillcolor="#d0d0d0", peripheries=2];
+  "a-andere" [label="Lebensgefährten, Freunde und\nandere: kein Recht auf\nAbtretung. Nur mit Zustimmung\ndes Vermieters.", URL="docs/AustrianLawLean/MRG/Eintritt.html#AustrianLawLean.MRG.Eintritt.lebensgefaehrte_eintritt_nicht_abtretung", tooltip="Lebensgefährten, Freunde und andere: kein Recht auf Abtretung. Nur mit Zustimmung des Vermieters.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40080533/NOR40080533.html", fillcolor="#d0d0d0", peripheries=2];
+  "a-vertrag" [label="Offen: Ohne volles\nMietrechtsgesetz braucht es\nmeist die Zustimmung des\nVermieters. Schriftlich\nfragen.", URL="docs/AustrianLawLean/MRG/Eintritt.html#AustrianLawLean.MRG.Eintritt.abtretungBerechtigt", tooltip="Offen: Ohne volles Mietrechtsgesetz braucht es meist die Zustimmung des Vermieters. Schriftlich fragen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40080533/NOR40080533.html", fillcolor="#d0d0d0", peripheries=2];
+  "aus" -> "a-bleiben" [label="sicher nein"];
+  "aus" -> "voll" [label="ja oder\nweiß nicht"];
+  "voll" -> "n" [label="ja"];
+  "n" -> "d" [label="ja"];
+  "d" -> "a-ja" [label="ja"];
+  "d" -> "a-kurz" [label="nein oder\nweiß nicht"];
+  "n" -> "g" [label="nein oder\nweiß nicht"];
+  "g" -> "d5" [label="ja"];
+  "d5" -> "a-ja" [label="ja"];
+  "d5" -> "a-kurz" [label="nein oder\nweiß nicht"];
+  "g" -> "a-andere" [label="nein oder\nweiß nicht"];
+  "voll" -> "a-vertrag" [label="nein oder\nweiß nicht"];
+}

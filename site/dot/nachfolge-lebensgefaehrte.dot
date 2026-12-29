@@ -1,0 +1,22 @@
+digraph "Lebensgefährten: Eintritt" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Lebensgefährten: Eintritt"; labelloc=t; fontname="Helvetica";
+  "drei" [label="Haben Sie mindestens drei\nJahre in der Wohnung\nzusammengelebt, oder sind Sie\ngemeinsam eingezogen?", URL="docs/AustrianLawLean/MRG/Eintritt.html#AustrianLawLean.MRG.Eintritt.istLebensgefaehrte", tooltip="Haben Sie mindestens drei Jahre in der Wohnung zusammengelebt, oder sind Sie gemeinsam eingezogen?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40080536/NOR40080536.html", fillcolor="#dbe9f7"];
+  "wirt" [label="Haben Sie wie ein Ehepaar\nzusammen gewirtschaftet\n(Alltagskosten gemeinsam)?", URL="docs/AustrianLawLean/MRG/Eintritt.html#AustrianLawLean.MRG.Eintritt.istLebensgefaehrte", tooltip="Haben Sie wie ein Ehepaar zusammen gewirtschaftet (Alltagskosten gemeinsam)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40080536/NOR40080536.html", fillcolor="#f2f2f2"];
+  "senior" [label="Sind Sie Kind oder Enkel und\nes war eine betreute\nSeniorenwohnung (Mieter beim\nVertrag schon 60)?", URL="docs/AustrianLawLean/MRG/Eintritt.html#AustrianLawLean.MRG.Eintritt.seniorenwohnung_absteigende_ausgeschlossen", tooltip="Sind Sie Kind oder Enkel und es war eine betreute Seniorenwohnung (Mieter beim Vertrag schon 60)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40080536/NOR40080536.html", fillcolor="#f2f2f2"];
+  "verz" [label="Haben Sie dem Vermieter schon\nbinnen 14 Tagen geschrieben,\ndass Sie nicht bleiben?", URL="docs/AustrianLawLean/MRG/Eintritt.html#AustrianLawLean.MRG.Eintritt.ablehnung_verhindert_eintritt", tooltip="Haben Sie dem Vermieter schon binnen 14 Tagen geschrieben, dass Sie nicht bleiben?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40080536/NOR40080536.html", fillcolor="#f2f2f2"];
+  "t-kreis" [label="Sie treten nicht ein. Der\nVertrag geht an die Erben; der\nVermieter kann ihn über das\nGericht kündigen. Nichts\nunterschreiben, Miete klären.", URL="docs/AustrianLawLean/MRG/Eintritt.html#AustrianLawLean.MRG.Eintritt.eintrittsberechtigt", tooltip="Sie treten nicht ein. Der Vertrag geht an die Erben; der Vermieter kann ihn über das Gericht kündigen. Nichts unterschreiben, Miete klären.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40080536/NOR40080536.html", fillcolor="#d0d0d0", peripheries=2];
+  "t-senior" [label="Kein Eintritt: In der\nbetreuten Seniorenwohnung sind\nKinder und Enkel\nausgeschlossen.", URL="docs/AustrianLawLean/MRG/Eintritt.html#AustrianLawLean.MRG.Eintritt.seniorenwohnung_absteigende_ausgeschlossen", tooltip="Kein Eintritt: In der betreuten Seniorenwohnung sind Kinder und Enkel ausgeschlossen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40080536/NOR40080536.html", fillcolor="#d0d0d0", peripheries=2];
+  "t-verz" [label="Sie treten nicht ein: Sie\nhaben rechtzeitig abgelehnt.", URL="docs/AustrianLawLean/MRG/Eintritt.html#AustrianLawLean.MRG.Eintritt.ablehnung_verhindert_eintritt", tooltip="Sie treten nicht ein: Sie haben rechtzeitig abgelehnt.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40080536/NOR40080536.html", fillcolor="#d0d0d0", peripheries=2];
+  "t-eintritt" [label="Offen: Passt das so, sind Sie\nautomatisch Mieter und haften\nauch für offene Miete.\nBleiben wollen: Miete zahlen,\nVermieter verständigen.\nNicht bleiben: binnen 14\nTagen ab dem Tod schriftlich\nablehnen (Nachweis).", URL="docs/AustrianLawLean/MRG/Eintritt.html#AustrianLawLean.MRG.Eintritt.verzichtFristEnde", tooltip="Offen: Passt das so, sind Sie automatisch Mieter und haften auch für offene Miete. Bleiben wollen: Miete zahlen, Vermieter verständigen. Nicht bleiben: binnen 14 Tagen ab dem Tod schriftlich ablehnen (Nachweis).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40080536/NOR40080536.html", fillcolor="#d0d0d0", peripheries=2];
+  "drei" -> "t-kreis" [label="sicher nein"];
+  "drei" -> "wirt" [label="ja oder\nweiß nicht"];
+  "wirt" -> "t-kreis" [label="sicher nein"];
+  "wirt" -> "senior" [label="ja oder\nweiß nicht"];
+  "senior" -> "t-senior" [label="ja"];
+  "senior" -> "verz" [label="nein oder\nweiß nicht"];
+  "verz" -> "t-verz" [label="ja"];
+  "verz" -> "t-eintritt" [label="nein oder\nweiß nicht"];
+}
