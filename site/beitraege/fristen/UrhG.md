@@ -1,0 +1,2 @@
+### Wahlen, Zivildienst, Gewerbe und Weiteres
+| Als Hotel, Gasthof oder Pension Gästen gratis einen Film von gekauftem Träger zeigen (frühestens) | 2 Jahre | Erstaufführung des Films in Österreich, auf Deutsch oder in einer österreichischen Volksgruppensprache | rückt nicht | Vorher hilft die freie Nutzung nicht, Sie brauchen eine Bewilligung; danach ist eine Vergütung zu zahlen | [§ 56d UrhG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12038409/NOR12038409.html) · [Modell](AustrianLawLean/UrhG/SammlungenUndBetriebe.lean) |
