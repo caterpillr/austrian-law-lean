@@ -48,9 +48,12 @@ theorem frage_kosten_fuenf_prozent :
   decide
 
 /-- **Frage:** Im Kärntner Bergland sperrt ein Waldbesitzer einen Privatweg, der dem Tourismus offen steht, für eine Treibjagd, die 15 Tage dauert. Darf er das?
-    **Antwort:** Nein. Nach § 2 Abs 1 des Kärntner Gesetzes über die Wegfreiheit im Berglande darf eine Treibjagd höchstens 14 Tage dauern. Dass dann die Sperre insgesamt entfällt, sagt der Text nicht ausdrücklich; nach der Lesart des Modells ist die Sperre hier nicht zulässig (Gegenlesart: die ersten 14 Tage wären gedeckt). -/
+    **Antwort:** Für den 5. Tag bleibt das offen. Nach § 2 Abs 1 des Kärntner Gesetzes über die Wegfreiheit im Berglande darf eine
+    Treibjagd höchstens 14 Tage dauern; ob bei einer längeren die ganze Sperre entfällt oder die ersten 14 Tage gedeckt sind, sagt der
+    Text nicht. Eine Sperre am 15. Tag ist nicht zulässig. -/
 theorem frage_kaernten_15_tage :
-    absperrungStehtNichtEntgegen ⟨⟨2026, 10, 1⟩, ⟨2026, 10, 15⟩, ⟨2026, 10, 5⟩, ⟨2026, 10, 5⟩, 0, true, true, ja⟩ = nein := by
+    absperrungStehtNichtEntgegen ⟨⟨2026, 10, 1⟩, ⟨2026, 10, 15⟩, ⟨2026, 10, 5⟩, ⟨2026, 10, 5⟩, 0, true, true, ja⟩ = offen ∧
+    absperrungStehtNichtEntgegen ⟨⟨2026, 10, 1⟩, ⟨2026, 10, 15⟩, ⟨2026, 10, 15⟩, ⟨2026, 10, 15⟩, 0, true, true, ja⟩ = nein := by
   decide
 
 /-- **Frage:** Der Waldbesitzer in Kärnten sperrt einen Privatweg vom 5. Oktober bis 30. November, die Treibjagd dauert vom 1. bis 14. Oktober. Ist das erlaubt?

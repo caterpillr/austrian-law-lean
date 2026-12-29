@@ -107,3 +107,10 @@ Keine Rechtsauskunft.
 | F9, F13 | Gleicher Beginn und Ende und Gesamtkosten 0: `offen` |
 | F10, F14 bis F16 | Antwort und Köpfe berichtigt |
 | F11 | unverändert, die Lesart steht in den Annahmen |
+
+## Nachtrag: blinde Nachrechnung
+
+Ein weiterer Agent hat die Fragen zu den neuen Gesetzen (Wiener Baulärm, Wegfreiheit, K-ChG, Katastrophenhilfe NÖ, Wien,
+Steiermark) nur aus den Gesetzestexten beantwortet. Die Antworten stimmen mit dem Modell überein, bis auf einen Punkt: Bei einer
+Treibjagd von 15 Tagen und einer Sperre am 5. Tag antwortete das Modell „nein“, obwohl der Text die Folge nicht nennt. Jetzt
+antwortet es dort `offen` (`sperrdauerWertung`); eine Sperre über den 14. Tag hinaus bleibt `nein`.

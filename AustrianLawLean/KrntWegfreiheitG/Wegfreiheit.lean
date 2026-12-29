@@ -46,14 +46,14 @@ Die Bestimmung gilt seit 16. Mai 1923 (LGBl. Nr. 18/1923) und wurde im RIS nicht
 * **„Einmal“ im Sommer (Lesart):** Gezählt wird je Weg und Kalenderjahr. Eine Sperre gilt als Sommersperre, wenn sie Juni, Juli oder
   August berührt (Anfang oder Ende in diesen Monaten, oder ein Zeitraum über den ganzen Sommer in einem Jahr). `bisherigeSommersperren`
   ist die Zahl der früheren Sommersperren desselben Weges (Eingabe).
-* **Folge einer zu langen Treibjagd (Lesart):** Der Text sagt nur, dass die Dauer 14 Tage nicht überschreiten darf. Dass dann die
-  Sperre insgesamt entfällt, auch am fünften Tag, ist die Lesart des Modells.
+* **Folge einer zu langen Treibjagd (offen):** Der Text sagt nur, dass die Dauer 14 Tage nicht überschreiten darf. Ob dann die
+  ganze Sperre entfällt oder die ersten 14 Tage gedeckt sind, lässt das Modell offen (`sperrdauerWertung`).
 * Die Notwendigkeit („unerläßlich“) ist eine Wertung ohne Voreinstellung.
 
 ## Befunde
 
-* **Eine Treibjagd über 14 Tage macht die Sperre unzulässig (`zu_lange_treibjagd_nein`), in der Lesart oben:** Die Dauer ist eine
-  Tatsache, die die Wertung nicht überstimmt.
+* **Bei einer Treibjagd über 14 Tage ist eine Sperre über den 14. Tag hinaus unzulässig (`zu_lange_treibjagd_nein`):** Für eine
+  Sperre innerhalb der ersten 14 Tage lässt der Text die Folge offen.
 * **Im Sommer ist nur eine Sperre je Weg erlaubt (`sommer_zweite_sperre_nein`):** Eine zweite Sommersperre ist ausgeschlossen;
   eine Sperre im September nicht (`sommer_september_erlaubt`).
 * **Eine Sperre außerhalb der Treibjagd ist nicht zulässig (`sperre_nach_der_jagd_nein`):** Der Text verlangt, dass die Sperre
@@ -97,6 +97,14 @@ def treibjagdDauerWertung (beginn ende : Datum) : Wert :=
   if vor2000 beginn || vor2000 ende then offen
   else if Datum.le beginn ende && decide (Datum.toTag ende + 1 - Datum.toTag beginn ≤ 14) then ja
   else nein
+
+/-- Was eine zu lange Treibjagd für die Sperre bedeutet, sagt § 2 Abs 1 Satz 2 nicht. Liegt die Sperre ganz in den ersten 14 Tagen
+    einer längeren Jagd, sind zwei Lesarten möglich (die ganze Sperre entfällt, oder die ersten 14 Tage sind gedeckt): `offen`.
+    Reicht sie darüber hinaus, ist das Ergebnis `nein`. @key 10000006/p2/abs1/satz2 -/
+def sperrdauerWertung (jagdBeginn jagdEnde sperrEnde : Datum) : Wert :=
+  match treibjagdDauerWertung jagdBeginn jagdEnde with
+  | nein => if Datum.le jagdBeginn jagdEnde && decide (Datum.toTag sperrEnde + 1 - Datum.toTag jagdBeginn ≤ 14) then offen else nein
+  | w => w
 
 /-- Juni, Juli oder August (§ 2 Abs 1 Satz 3). @key 10000006/p2/abs1/satz3 -/
 def sommermonat (monat : Nat) : Bool :=
@@ -151,7 +159,7 @@ def absperrungStehtNichtEntgegen (a : Absperrung) : Wert :=
   else if Datum.lt a.sperrEnde a.sperrBeginn then offen
   else if inJagdzeit a.jagdBeginn a.jagdEnde a.sperrBeginn a.sperrEnde
       && sommerSperreOk a.sperrBeginn a.sperrEnde a.bisherigeSommersperren then
-    Wertung.Wertung.und (treibjagdDauerWertung a.jagdBeginn a.jagdEnde) a.unerlaesslich
+    Wertung.Wertung.und (sperrdauerWertung a.jagdBeginn a.jagdEnde a.sperrEnde) a.unerlaesslich
   else nein
 
 /-- Die Fassung gilt seit 16. Mai 1923 (LGBl. Nr. 18/1923). Vor diesem Tag ist nichts entschieden: `offen`, nie eine Rechnung.
@@ -159,15 +167,15 @@ def absperrungStehtNichtEntgegen (a : Absperrung) : Wert :=
 def absperrungMitStichtag (stichtag : Datum) (a : Absperrung) : Wert :=
   if Datum.lt stichtag ⟨1923, 5, 16⟩ then offen else absperrungStehtNichtEntgegen a
 
-/-- **Satz:** Eine Treibjagd über 14 Tage macht die Sperre unzulässig, in der Lesart der Annahmen, egal wie die Wertung
-    „unerläßlich“ ausfällt. -/
+/-- **Satz:** Reicht die Sperre bei einer zu langen Treibjagd über deren ersten 14 Tage hinaus (oder ist die Dauer sonst nach
+    `sperrdauerWertung` `nein`), ist sie unzulässig, egal wie die Wertung „unerläßlich“ ausfällt. -/
 theorem zu_lange_treibjagd_nein (a : Absperrung)
     (h1 : vor2000 a.jagdBeginn = false) (h2 : vor2000 a.jagdEnde = false)
     (h3 : vor2000 a.sperrBeginn = false) (h4 : vor2000 a.sperrEnde = false) (ho : Datum.lt a.sperrEnde a.sperrBeginn = false)
     (hp : a.privatwegOffen = true) (hr : a.ausRuecksichtAufJagd = true)
     (hj : inJagdzeit a.jagdBeginn a.jagdEnde a.sperrBeginn a.sperrEnde = true)
     (hs : sommerSperreOk a.sperrBeginn a.sperrEnde a.bisherigeSommersperren = true)
-    (hd : treibjagdDauerWertung a.jagdBeginn a.jagdEnde = nein) :
+    (hd : sperrdauerWertung a.jagdBeginn a.jagdEnde a.sperrEnde = nein) :
     absperrungStehtNichtEntgegen a = nein := by
   simp [absperrungStehtNichtEntgegen, ho, h1, h2, h3, h4, hp, hr, hj, hs, hd, Wertung.Wertung.und]
 
