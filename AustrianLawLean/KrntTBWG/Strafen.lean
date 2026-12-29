@@ -23,7 +23,8 @@ Zitate (wörtlich, gekürzt mit …):
   - **Lesart M (Maximum):** der höhere der beiden Beträge; bei einem bezifferten Nutzen von 100 Euro also eine Million Euro.
   - **Lesart N (wie NÖ Wettgesetz, § 28 Abs 3):** das Zweifache des bezifferten Nutzens, und nur wenn er sich nicht beziffern
     lässt, eine Million Euro; bei 100 Euro also 200 Euro.
-  Das Gesetz entscheidet nicht. Deshalb sind beide Lesarten im Modell, die Frage ist `offen`.
+  Das Gesetz entscheidet nicht. `schwerHoechstbetrag` gibt einen Betrag nur an, wo beide Lesarten übereinstimmen
+  (ohne bezifferbaren Nutzen oder ab 500 000 Euro Nutzen, `lesarten_gleich_gdw`), sonst `none`.
 
 ## Geltungsbeginn
 
@@ -81,15 +82,24 @@ def schwerLesartN (nutzen : Option Nat) : Nat :=
 /-- §§ 12 und 12e gelten nach dem RIS-Fassungsdatum ab dem 17. Dezember 2019 (LKT40014420, LKT40014411). -/
 def strafenAb : Datum := { jahr := 2019, monat := 12, tag := 17 }
 
-/-- Lesart M am Tag `stichtag`; `none` vor dem 17. Dezember 2019 (keine Aussage des Modells). -/
-def schwerLesartMAm (stichtag : Datum) (nutzen : Option Nat) : Option Nat :=
-  if Datum.lt stichtag strafenAb then none else some (schwerLesartM nutzen)
+/-- Höchstbetrag nach § 12e Abs 2 am Tag `stichtag`: `none` vor dem 17. Dezember 2019 und dort, wo die Lesarten M und N
+    verschiedene Beträge ergeben. -/
+def schwerHoechstbetrag (stichtag : Datum) (nutzen : Option Nat) : Option Nat :=
+  if Datum.lt stichtag strafenAb then none
+  else if schwerLesartM nutzen = schwerLesartN nutzen then some (schwerLesartM nutzen) else none
+
+/-- Bei beziffertem Nutzen stimmen die Lesarten genau ab 500 000 Euro überein. -/
+theorem lesarten_gleich_gdw (n : Nat) : schwerLesartM (some n) = schwerLesartN (some n) ↔ 500000 ≤ n := by
+  simp only [schwerLesartM, schwerLesartN]
+  omega
 
 /-! ## Sätze und Beispiele -/
 
-/-- Beispiel Stichtag: vor dem 17. Dezember 2019 keine Aussage, danach Lesart M. -/
-example : schwerLesartMAm { jahr := 2019, monat := 12, tag := 16 } (some 100) = none := by decide
-example : schwerLesartMAm { jahr := 2019, monat := 12, tag := 17 } (some 100) = some 1000000 := by decide
+/-- Beispiele: vor dem 17. Dezember 2019 keine Aussage; bei 100 Euro Nutzen offen; ab 500 000 Euro eindeutig. -/
+example : schwerHoechstbetrag { jahr := 2019, monat := 12, tag := 16 } none = none := by decide
+example : schwerHoechstbetrag { jahr := 2019, monat := 12, tag := 17 } none = some 1000000 := by decide
+example : schwerHoechstbetrag { jahr := 2026, monat := 12, tag := 29 } (some 100) = none := by decide
+example : schwerHoechstbetrag { jahr := 2026, monat := 12, tag := 29 } (some 600000) = some 1200000 := by decide
 
 /-- Beispiel: Höchstbetrag nach § 12 Abs 3 ist 7 260 Euro, nach § 12e Abs 1 22 000 Euro. -/
 example : geldstrafeVerwaltung = 7260 := by decide

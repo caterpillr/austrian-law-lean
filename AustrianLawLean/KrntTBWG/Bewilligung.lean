@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Wertung
 
 /-!
 # Kärnten: Kärntner Totalisateur- und Buchmacherwettengesetz (K-TBWG), Bewilligung, Kreditrahmen und vorübergehende Tätigkeit
@@ -19,15 +20,14 @@ Zitate (wörtlich, gekürzt mit …):
 ## Befunde
 
 * **§ 5 Abs 1 sagt „wenigstens“ und „übersteigen“ zugleich.** Ein Kreditrahmen von genau 72 600 Euro für einen festen Standort
-  erfüllt „wenigstens 72 600 Euro“, erfüllt aber nicht „übersteigen 72 600 Euro“. Das Gesetz entscheidet nicht, welche
+  erfüllt ‚wenigstens 72 600 Euro‘, erfüllt aber nicht ‚übersteigen 72 600 Euro‘. Das Gesetz entscheidet nicht, welche
   Lesart gilt. Das Modell führt beide Lesarten (`Vergleich`) und stellt sie einander gegenüber (`lesart_bank_grenze`). Die
   Frage ist `offen`.
-* **Die Sammelgrenze in § 5 Abs 1a ist zweideutig.** „Der Betrag gemäß Abs. 1 lit. b … gemeinsam … begrenzt“ kann heißen, dass die Summe
-  der Kreditrahmen aller Bewilligungen 500 000 Euro nicht übersteigt (Lesart des Modells, `gesamtRahmen`), oder dass der Betrag je
-  Bewilligung gedeckelt ist. Außerdem lässt „und/oder“ offen, ob eine Zahl der Bewilligungen oder der Anträge genügt. Das Modell
-  nimmt die Zahl als Eingabe. Die Lesart ist im Befund genannt; der Code legt mit `gesamtRahmen` eine Lesart fest. Die Zahl der
-  Bewilligungen und die Zahl der beantragten Standorte sind zwei verschiedene Größen; das Modell führt nur eine. Lesart: ‚im Kalenderjahr‘
-  in § 1 Abs 4 gilt für beide Grenzen; das Modell nimmt die Zahl der Tage ohne Kalenderjahr-Bezug.
+* **Die Sammelgrenze in § 5 Abs 1a ist zweideutig.** ‚und/oder‘: Sicher greift die
+  Grenze, wenn mehr als sechs Bewilligungen vorhanden oder mehr als sechs beantragt sind. Sind es nur zusammen mehr als sechs,
+  ist es offen (`sammelgrenze`). Lesart der Rechtsfolge: Die Summe der Kreditrahmen aller Bewilligungen ist mit 500 000 Euro
+  begrenzt (`gesamtRahmen`), nicht der Betrag je Bewilligung. Lesart in § 1 Abs 4: „im Kalenderjahr“ gilt für beide Grenzen;
+  das Modell nimmt die Zahl der Tage ohne Kalenderjahr-Bezug.
 
 ## Lesarten
 
@@ -68,6 +68,7 @@ Keine Rechtsauskunft. Siehe README.
 namespace AustrianLawLean.KrntTBWG
 
 open AustrianLawLean.Grundlagen
+open AustrianLawLean.Grundlagen.Wertung
 
 /-- Antragsart nach § 2 Abs 1: lit a Veranstaltung (oder Veranstaltungsreihe), lit b fester Standort. -/
 inductive Antragsart where
@@ -101,17 +102,19 @@ def fassungAb : Datum := { jahr := 2018, monat := 1, tag := 1 }
 def reichtAm (stichtag : Datum) (art : Antragsart) (v : Vergleich) (betrag : Nat) : Option Bool :=
   if Datum.lt stichtag fassungAb then none else some (reicht art v betrag)
 
-/-- Sammelgrenze des § 5 Abs 1a: wer mehr als sechs Bewilligungen hat (Zahl als Eingabe, siehe Kopf),
-    für den begrenzt die Summe aller Kreditrahmen bei festen Standorten 500 000 Euro. -/
-def sammelgrenze (anzahl : Nat) : Option Nat :=
-  if 6 < anzahl then some 500000 else none
+/-- Greift die Sammelgrenze des § 5 Abs 1a? `vorhanden`: Bewilligungen in Kärnten; `beantragt`: beantragte Bewilligungen
+    für feste Standorte. `offen`, wenn nur die Summe mehr als sechs ergibt (siehe Kopf). -/
+def sammelgrenze (vorhanden beantragt : Nat) : Wertung :=
+  if 6 < vorhanden ∨ 6 < beantragt then .ja
+  else if 6 < vorhanden + beantragt then .offen else .nein
 
-/-- Summe der Kreditrahmen für `anzahl` feste Standorte in Euro (Lesart der Sammelgrenze, siehe Kopf):
-    `72 600 · anzahl`, begrenzt auf 500 000 Euro, wenn die Sammelgrenze gilt. -/
-def gesamtRahmen (anzahl : Nat) : Nat :=
-  match sammelgrenze anzahl with
-  | some c => min (mindest .festerStandort * anzahl) c
-  | none => mindest .festerStandort * anzahl
+/-- Summe der Kreditrahmen in Euro für alle vorhandenen und beantragten festen Standorte (vorhanden: als feste Standorte
+    angenommen): `72 600` je Standort, bei greifender Sammelgrenze höchstens 500 000. `none`, wenn die Grenze offen ist. -/
+def gesamtRahmen (vorhanden beantragt : Nat) : Option Nat :=
+  match sammelgrenze vorhanden beantragt with
+  | .ja => some (min (mindest .festerStandort * (vorhanden + beantragt)) 500000)
+  | .nein => some (mindest .festerStandort * (vorhanden + beantragt))
+  | .offen => none
 
 /-- Vorübergehende Tätigkeit nach § 1 Abs 4: höchstens 14 Kalendertage („zwei Wochen“) oder höchstens drei
     Veranstaltungen im Kalenderjahr; eine der beiden Grenzen genügt. -/
@@ -140,15 +143,11 @@ theorem lesart_bank_grenze :
 /-- Beispiel Veranstaltung: 7 260 Euro reichen nach der Lesart „wenigstens“. -/
 example : reicht .veranstaltung .wenigstens 7260 = true := by decide
 
-/-- Beispiel Sammelgrenze: bei sechs Bewilligungen keine Grenze, bei sieben die Grenze 500 000 Euro. -/
-example : sammelgrenze 6 = none := by decide
-example : sammelgrenze 7 = some 500000 := by decide
+/-- Beispiele Sammelgrenze: sieben beantragte Standorte; sechs; vier vorhandene und drei beantragte. -/
+example : sammelgrenze 0 7 = .ja ∧ sammelgrenze 0 6 = .nein ∧ sammelgrenze 4 3 = .offen := by decide
 
-/-- Beispiel Summe: sieben feste Standorte ergeben 500 000 Euro (7 · 72 600 = 508 200, begrenzt). -/
-example : gesamtRahmen 7 = 500000 := by decide
-
-/-- Beispiel Summe ohne Grenze: sechs feste Standorte ergeben 435 600 Euro. -/
-example : gesamtRahmen 6 = 435600 := by decide
+/-- Beispiele Summe: sieben Standorte 500 000 Euro (statt 508 200), sechs Standorte 435 600 Euro, 4 + 3 offen. -/
+example : gesamtRahmen 0 7 = some 500000 ∧ gesamtRahmen 0 6 = some 435600 ∧ gesamtRahmen 4 3 = none := by decide
 
 /-- Beispiel § 1 Abs 4: 14 Tage oder drei Veranstaltungen sind vorübergehend; 15 Tage und vier Veranstaltungen nicht. -/
 example : voruebergehend 14 0 = true := by decide
