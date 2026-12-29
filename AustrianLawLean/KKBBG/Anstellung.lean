@@ -58,13 +58,15 @@ Entscheidung.
 ## Offene Frage zum Außerkrafttreten
 
 Anlage 1 (`LKT40021380`) sagt zur LGBl. Nr. 14/2022, sie trete mit Ablauf des 31. Dezember 2026 außer Kraft (Abs 2 betrifft
-§ 34 Abs 3 und 5), und ebenso zu Art. I Z 2, 4 und 5 einer weiteren Novelle (LGBl. Nr. 88/2022). Welche Stellen das sind und
-ob spätere Novellen es überholt haben, ist nicht geprüft; die geltende Fassung des § 34 nennt kein Ende. Antworten ab 2027
-gelten unter diesem Vorbehalt.
+§ 34 Abs 3 und 5), und ebenso zu Art. I Z 2, 4 und 5 einer weiteren Novelle (LGBl. Nr. 88/2022). Die geltenden Fassungen der
+§§ 28 und 34 (`LKT40021370`, `LKT40021371`) haben im RIS kein Außerkrafttretensdatum und keine Nachfolgefassung ab 2027
+wurde gefunden. Welche Stellen jene Anordnungen treffen, ist nicht geprüft; Antworten ab 2027 gelten unter diesem
+Vorbehalt.
 
 ## Rechtsprechung
 
-Siehe `reviews/` und das Prüfblatt: Eine Suche nach dem Gesetzestitel fand keinen Rechtssatz zu diesem Gesetz.
+Suchen im RIS am 29. Dezember 2026 (Justiz nach Norm K-KBBG §§ 26a, 27, 30, 34; Justiz, VwGH, VfGH, LVwG nach den Wörtern
+‚K-KBBG‘ und ‚K-KBG‘, dem früheren Kurztitel) ergaben keine Entscheidung zu diesem Gesetz.
 
 ## Lesart
 

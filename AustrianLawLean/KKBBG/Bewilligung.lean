@@ -42,7 +42,8 @@ Das Modell antwortet für Stichtage ab dem 1. September 2024 (`none` davor). § 
 
 ## Rechtsprechung
 
-Siehe das Prüfblatt: Eine Suche nach dem Gesetzestitel fand keinen Rechtssatz zu diesem Gesetz.
+Suchen im RIS am 29. Dezember 2026 (Justiz nach Norm K-KBBG §§ 6 und 8; Justiz, VwGH, VfGH, LVwG nach dem Wort ‚K-KBBG‘)
+ergaben keine Entscheidung zu diesem Gesetz.
 
 ## Lesart
 
