@@ -55,3 +55,14 @@ Aus diesem Review und einer zweiten, getrennten Durchsicht nur der Lean-Aussagen
 - Lean-Aussagen: Lesart B für § 28 Abs 3 NÖ mit Satz ergänzt; `vorstufe` ohne Einsatz gibt `none`; die Monatstage folgen aus dem Datum;
   Beispiele für bisher unerreichte Ausgänge; `gesamtRahmen` heißt `mindestRahmenGesamt`.
 
+
+## Schlussprüfung
+
+Jede modellierte Bestimmung noch einmal gegen den gespeicherten Gesetzestext gelesen. Geändert:
+
+- **Klasse 2**, `Fragen/WettenLaender.lean` und `NOeWettG/Wettterminalabgabe.lean`: § 23 Abs 2 zählt Tage, an denen das Terminal
+  aufgestellt oder in Betrieb war; die Fragen nannten nur den Betrieb.
+- **Klasse 2**, `site/befunde.md`: Der Befund zum burgenländischen Tarif sagte, zwei Regeln ließen sich nicht zugleich anwenden. Anmerkung 3
+  begrenzt den Tarif; offen ist nur der genaue Betrag unter der Grenze.
+- **Klasse 3**, `KrntTBWG/Wettschutz.lean`: zusammenhängende Vorgänge (§ 9c Abs 2 Z 2) im Doc-Kommentar genannt; ebenso für § 2e Abs 1 Z 2 im Burgenland.
+- **Klasse 4**: `garantieReicht` prüft nur Betrag und Dauer; Übersicht der Altersgrenzen nennt die drei Länder.

@@ -224,7 +224,7 @@ dann neu zu prüfen.
 
 * Alterswerte im Landesrecht außer Landtags- und Gemeindewahl, Jugendschutz, Kindergartenpflicht (alle neun Länder nur an einem
   Beispielkind, `kindergarten_alle_neun`; das allgemeine Beginnjahr nur für Niederösterreich und Oberösterreich), Feuerwehr, Jagd- und Fischerkarte, Schilehrerausbildung in Kärnten und
-  Salzburg, alte Abfertigung in Oberösterreich und Salzburg sowie die Wiener Wettregel (Höchstalter außer den Zeilen zur
+  Salzburg, alte Abfertigung in Oberösterreich und Salzburg sowie die Wettregeln in Wien, Niederösterreich und Kärnten (Höchstalter außer den Zeilen zur
   Feuerwehr in Kärnten, Oberösterreich und der Steiermark und
   Berufsjägerausbildung stehen nur in den Einzelmodulen); die Bedingungen der einzelnen Rechte neben dem Alter (sie
   stehen in den Einzelmodulen).

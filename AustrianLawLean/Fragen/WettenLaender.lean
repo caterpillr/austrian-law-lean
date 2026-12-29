@@ -62,13 +62,13 @@ theorem frage_bgld_anzeige :
 
 /-! ## Niederösterreich -/
 
-/-- **Frage:** NÖ: Ist die volle Monatsabgabe fällig, wenn ein Wettterminal an 15 von 30 Tagen in Betrieb war?
+/-- **Frage:** NÖ: Ist die volle Monatsabgabe fällig, wenn ein Wettterminal an 15 von 30 Tagen aufgestellt oder in Betrieb war?
     **Antwort:** Ja (§ 23 Abs 2). Die 226 Euro sind der Betrag der RIS-Anmerkung für 2026. -/
 theorem frage_noe_halber_monat :
     monatsAbgabeCent 22600 15 30 = some 22600 := by
   decide
 
-/-- **Frage:** NÖ: Was kostet ein Terminal, das an 12 von 30 Tagen in Betrieb war, beim Betrag von 175 Euro?
+/-- **Frage:** NÖ: Was kostet ein Terminal, das nur an 12 von 30 Tagen aufgestellt oder in Betrieb war, beim Betrag von 175 Euro?
     **Antwort:** 70 Euro, den Anteil der Kalendertage (§ 23 Abs 2). Geht die Teilung nicht in Cent auf, ist die Rundung offen. -/
 theorem frage_noe_anteilig :
     monatsAbgabeCent 17500 12 30 = some 7000 ∧ monatsAbgabeCent 22600 14 30 = none := by

@@ -65,7 +65,7 @@ def ausweisBeiGewinn (stichtag : Datum) (gewinnCent : Nat) : Option Bool :=
   if Datum.lt stichtag schwellenAb then none else some (decide (200000 < gewinnCent))
 
 /-- § 2e Abs 1 Z 2: Lösen die Einsätze oder die Auszahlungen eines Wettkunden an einem Spieltag (Summe) die
-    Sorgfaltspflichten aus? `some false`: nur dieser Auslöser greift nicht. -/
+    Sorgfaltspflichten aus? Erkennbar zusammenhängende Wettvorgänge zählen zusammen. `some false`: nur dieser Auslöser greift nicht. -/
 def sorgfaltJeSpieltag (stichtag : Datum) (summeCent : Nat) : Option Bool :=
   if Datum.lt stichtag sorgfaltAb then none else some (decide (200000 < summeCent))
 

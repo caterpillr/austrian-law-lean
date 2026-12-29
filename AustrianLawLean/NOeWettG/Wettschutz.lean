@@ -105,7 +105,8 @@ def abstandGewahrt (stichtag : Datum) (gehwegCm : Nat) (amVeranstaltungsort taba
   if Datum.lt stichtag schutzAb then none
   else some (amVeranstaltungsort || altbestand || tabakfachgeschaeft || decide (10000 < gehwegCm))
 
-/-- § 5 Abs 1 Z 3: Reicht eine Bankgarantie (150 000 Euro, Gültigkeit von `von` bis `ende` zumindest ein Jahr)? -/
+/-- § 5 Abs 1 Z 3: Reicht eine Bankgarantie (150 000 Euro, Gültigkeit von `von` bis `ende` zumindest ein Jahr)?
+    Geprüft sind nur Betrag und Dauer, nicht das Geldinstitut. -/
 def garantieReicht (stichtag : Datum) (betragCent : Nat) (von ende : Datum) : Option Wertung :=
   if Datum.lt stichtag schutzAb ∨ Datum.lt ende von then none
   else some (if betragCent < 15000000 then .nein

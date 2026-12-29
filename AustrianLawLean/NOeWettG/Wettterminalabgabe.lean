@@ -44,7 +44,7 @@ die vor 2021 aufgestellt waren (die Übergangsregel des § 31 Abs 1 bis 7 ist ni
 
 ## Befunde
 
-* **Die Abgabe ist eine Schwelle, kein Mittel.** Bei einem Monat mit 30 Tagen und 15 Betriebstagen ist die volle Abgabe fällig,
+* **Die Abgabe ist eine Schwelle, kein Mittel.** Zählt das Terminal in einem Monat mit 30 Tagen an 15 Tagen (aufgestellt oder in Betrieb), ist die volle Abgabe fällig,
   bei 14 Tagen nur 14/30 davon. Bei einem Monat mit 31 Tagen liegt die Schwelle bei 16 Tagen (2 · 15 = 30 < 31).
   Die Schwelle ist „zumindest die Hälfte“, also `2 · tage ≥ monatsTage` (siehe `halbe_schwelle_31`).
 * **Der Betrag hängt am Jahr.** § 22 Abs 2 valorisiert; nach den Anmerkungen des RIS (nicht gegen die Kundmachung geprüft) sind es
@@ -85,10 +85,10 @@ def anmerkungsBetrag : Nat → Option Nat
   | _ => none
 
 /-- Abgabe für einen Kalendermonat und ein Terminal in Cent (§ 23 Abs 2).
-    `betragCent`: Monatsbetrag in Cent (Eingabe, siehe Kopf); `tage`: Kalendertage in Betrieb;
+    `betragCent`: Monatsbetrag in Cent (Eingabe, siehe Kopf); `tage`: Kalendertage, an denen das Terminal aufgestellt oder in Betrieb war;
     `monatsTage`: Kalendertage des Monats. Zumindest die Hälfte der Tage (`monatsTage ≤ 2 * tage`):
     voller Betrag. Sonst anteilig.
-    `none` bei unmöglichen Eingaben (ein Monat hat 28 bis 31 Tage, mehr Betriebstage als Monatstage gibt es nicht) und wo der
+    `none` bei unmöglichen Eingaben (ein Monat hat 28 bis 31 Tage, mehr gezählte Tage als Monatstage gibt es nicht) und wo der
     Anteil nicht in ganzen Cent aufgeht (Rundung offen, siehe Kopf). -/
 def monatsAbgabeCent (betragCent tage monatsTage : Nat) : Option Nat :=
   if monatsTage < 28 ∨ 31 < monatsTage ∨ monatsTage < tage then none
@@ -136,7 +136,7 @@ example : monatsAbgabeCent 22600 15 30 = some 22600 := by decide
 example : monatsAbgabeCent 17500 12 30 = some 7000 := by decide
 example : monatsAbgabeCent 22600 14 30 = none := by decide
 
-/-- Beispiel: 31 Betriebstage in einem Monat mit 30 Tagen sind unmöglich. -/
+/-- Beispiel: 31 gezählte Tage in einem Monat mit 30 Tagen sind unmöglich. -/
 example : monatsAbgabeCent 22600 31 30 = none := by decide
 
 /-- Befund Schwelle, 31 Tage: 15 Tage sind zu wenig (2 · 15 = 30 < 31), 16 Tage ergeben den vollen Betrag. -/

@@ -88,7 +88,9 @@ def aufhebungMoeglich (sperreAm stichtag : Datum) (schriftlichesVerlangen : Bool
 def terminalSperrzeit (stichtag : Datum) (minute : Nat) : Option Bool :=
   if Datum.lt stichtag schutzAb ∨ 1440 ≤ minute then none else some (decide (120 ≤ minute) && decide (minute < 480))
 
-/-- § 9c Abs 2 Z 2: Sind die weiteren Sorgfaltspflichten anzuwenden (2 000 Euro oder mehr je Teilnehmer und Tag)? -/
+/-- § 9c Abs 2 Z 2: Sind die weiteren Sorgfaltspflichten anzuwenden (2 000 Euro oder mehr je Teilnehmer und Tag)?
+    `umsatzCent` ist bei anscheinend zusammenhängenden Vorgängen deren Summe, auch über mehrere Tage (Lesart). `some false`: nur
+    dieser Auslöser greift nicht. -/
 def tagesUmsatzSchwelle (stichtag : Datum) (umsatzCent : Nat) : Option Bool :=
   if Datum.lt stichtag schutzAb then none else some (decide (200000 ≤ umsatzCent))
 
