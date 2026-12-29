@@ -93,3 +93,8 @@ Alles nach der letzten Änderung:
 ## Nicht gelaufen
 
 Kein Gate, kein Vollbau, kein npm-Bau, keine Ansicht der gerenderten Website, kein Push, kein PR. `origin/main` hat seit dem Einmischen neue Commits (ASVG, Pakete 14 und 15); sie sind nicht eingemischt.
+
+## Kontrolle vor dem PR
+* Alle Bilder, Seitentexte und die Änderung in `MRG/Anwendungsbereich.lean` gegen das Review gelesen; keine weitere Korrektur nötig.
+* `origin/main` (999af30f9, ASVG Pakete 14 und 15, Bäume zur Sozialversicherung) eingemischt; Konflikte nur in `site/diagramme.md` und `site/suche.json`, beide Seiten behalten.
+* Danach neu gelaufen: Bau aller Bild-Module und der direkten Verwender der geänderten MRG-Module (ohne `Fragen.lean` und `Aenderungen.lean`), 68 von 68 Prüfungen, `dot_export.sh --pruefen`, `vorpruefung.py` (zu MRG dieselben 9 Hinweise und Hinweise zu ASVG aus `main`). Keine neue Mutation.

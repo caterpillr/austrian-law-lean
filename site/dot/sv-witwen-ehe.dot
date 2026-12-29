@@ -1,0 +1,31 @@
+digraph "Verheiratet oder Partner: befristet oder auf Dauer?" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Verheiratet oder Partner: befristet oder auf Dauer?"; labelloc=t; fontname="Helvetica";
+  "ausn" [label="Gibt es ein Kind aus der Ehe (oder vorher\ngemeinsam), Schwangerschaft beim Tod,\nKind der Person mit Waisenpension im\nHaushalt, eine frühere Ehe miteinander\n(bei deren Fortdauer die Pension nicht\nausgeschlossen wäre) oder Heirat vor\ndem 12. Juni 1949?", URL="docs/AustrianLawLean/ASVG/Witwenpension258.html#AustrianLawLean.ASVG.Witwenpension258.ausnahme", tooltip="Gibt es ein Kind aus der Ehe (oder vorher gemeinsam), Schwangerschaft beim Tod, Kind der Person mit Waisenpension im Haushalt, eine frühere Ehe miteinander (bei deren Fortdauer die Pension nicht ausgeschlossen wäre) oder Heirat vor dem 12. Juni 1949?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40264355/NOR40264355.html", fillcolor="#dbe9f7"];
+  "j35" [label="Waren Sie beim Tod noch\nnicht 35 Jahre alt?", URL="docs/AustrianLawLean/ASVG/Witwenpension258.html#AustrianLawLean.ASVG.Witwenpension258.vollendet", tooltip="Waren Sie beim Tod noch nicht 35 Jahre alt?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40264355/NOR40264355.html", fillcolor="#f2f2f2"];
+  "zehn" [label="Hat die Ehe mindestens\n10 Jahre gedauert?", URL="docs/AustrianLawLean/ASVG/Witwenpension258.html#AustrianLawLean.ASVG.Witwenpension258.fallJung", tooltip="Hat die Ehe mindestens 10 Jahre gedauert?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40264355/NOR40264355.html", fillcolor="#f2f2f2"];
+  "pens" [label="Hatte die verstorbene Person bei der\nHeirat schon eine zuerkannte Alters-,\nInvaliditäts- oder Berufsunfähigkeits-\npension?", URL="docs/AustrianLawLean/ASVG/Witwenpension258.html#AustrianLawLean.ASVG.Witwenpension258.fallPensionistenehe", tooltip="Hatte die verstorbene Person bei der Heirat schon eine zuerkannte Alters-, Invaliditäts- oder Berufsunfähigkeits- pension?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40264355/NOR40264355.html", fillcolor="#f2f2f2"];
+  "abst" [label="Reicht die Ehedauer zum Altersunter-\nschied? (bis 20 Jahre Unterschied: 3 J.;\nbis 25: 5 J.; mehr als 25: 10 J.)", URL="docs/AustrianLawLean/ASVG/Witwenpension258.html#AustrianLawLean.ASVG.Witwenpension258.abstandHoechstens", tooltip="Reicht die Ehedauer zum Altersunter- schied? (bis 20 Jahre Unterschied: 3 J.; bis 25: 5 J.; mehr als 25: 10 J.)", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40264355/NOR40264355.html", fillcolor="#f2f2f2"];
+  "zwei" [label="Hat die Ehe mindestens\n2 Jahre gedauert?", URL="docs/AustrianLawLean/ASVG/Witwenpension258.html#AustrianLawLean.ASVG.Witwenpension258.fallSpaeteEhe", tooltip="Hat die Ehe mindestens 2 Jahre gedauert?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40264355/NOR40264355.html", fillcolor="#f2f2f2"];
+  "spaet" [label="Hat die Person bei der Heirat schon\nden 65. (Mann) bzw. 60. (Frau) Geburts-\ntag hinter sich gehabt?", URL="docs/AustrianLawLean/ASVG/Witwenpension258.html#AustrianLawLean.ASVG.Witwenpension258.fallSpaeteEhe", tooltip="Hat die Person bei der Heirat schon den 65. (Mann) bzw. 60. (Frau) Geburts- tag hinter sich gehabt?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40264355/NOR40264355.html", fillcolor="#f2f2f2"];
+  "dauer" [label="Pension auf Dauer (bis zur Wiederheirat),\nwenn die Versicherungsmonate reichen.\nAntrag binnen 6 Monaten, dann ab dem\nTag nach dem Tod. Abgelehnt: Klage\nbinnen 3 Monaten.", URL="docs/AustrianLawLean/ASVG/Witwenpension258.html#AustrianLawLean.ASVG.Witwenpension258.befristet", tooltip="Pension auf Dauer (bis zur Wiederheirat), wenn die Versicherungsmonate reichen. Antrag binnen 6 Monaten, dann ab dem Tag nach dem Tod. Abgelehnt: Klage binnen 3 Monaten.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40264355/NOR40264355.html", fillcolor="#d0d0d0", peripheries=2];
+  "befristet" [label="Befristet: 30 Monate nach Ende des Todes-\nmonats. Danach weiter nur bei dauerhafter\nInvalidität, Antrag binnen 3 Monaten.\nVersicherungsmonate müssen reichen.\nAntrag jetzt binnen 6 Monaten.\nEndet bei Wiederheirat.", URL="docs/AustrianLawLean/ASVG/Witwenpension258.html#AustrianLawLean.ASVG.Witwenpension258.befristungsende", tooltip="Befristet: 30 Monate nach Ende des Todes- monats. Danach weiter nur bei dauerhafter Invalidität, Antrag binnen 3 Monaten. Versicherungsmonate müssen reichen. Antrag jetzt binnen 6 Monaten. Endet bei Wiederheirat.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40264355/NOR40264355.html", fillcolor="#d0d0d0", peripheries=2];
+  "offen" [label="Offen: Stellen Sie den Antrag bei der\nPensionsversicherung binnen 6 Monaten\nnach dem Tod und lassen Sie prüfen.", URL="docs/AustrianLawLean/ASVG/Witwenpension258.html#AustrianLawLean.ASVG.Witwenpension258.befristet", tooltip="Offen: Stellen Sie den Antrag bei der Pensionsversicherung binnen 6 Monaten nach dem Tod und lassen Sie prüfen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40264341/NOR40264341.html", fillcolor="#d0d0d0", peripheries=2];
+  "ausn" -> "dauer" [label="ja"];
+  "ausn" -> "j35" [label="nein"];
+  "j35" -> "zehn" [label="ja"];
+  "zehn" -> "dauer" [label="ja"];
+  "zehn" -> "befristet" [label="nein"];
+  "j35" -> "pens" [label="nein"];
+  "pens" -> "abst" [label="ja"];
+  "abst" -> "dauer" [label="ja"];
+  "abst" -> "befristet" [label="nein"];
+  "pens" -> "zwei" [label="nein"];
+  "zwei" -> "dauer" [label="ja"];
+  "zwei" -> "spaet" [label="nein"];
+  "spaet" -> "befristet" [label="ja"];
+  "spaet" -> "dauer" [label="nein"];
+  "ausn" -> "offen" [label="unklar"];
+}

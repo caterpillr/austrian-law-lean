@@ -1,0 +1,16 @@
+digraph "Krankengeld: wie lange?\nDieselbe Krankheit noch einmal? Siehe das nächste Bild." {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Krankengeld: wie lange?\nDieselbe Krankheit noch einmal? Siehe das nächste Bild."; labelloc=t; fontname="Helvetica";
+  "sechs" [label="Waren Sie in den 12 Monaten vor der\nKrankheit mindestens 6 Monate\nkrankenversichert?", URL="docs/AustrianLawLean/ASVG/Krankengeld.html#AustrianLawLean.ASVG.Krankengeld.hoechstdauerWochen", tooltip="Waren Sie in den 12 Monaten vor der Krankheit mindestens 6 Monate krankenversichert?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40276436/NOR40276436.html", fillcolor="#dbe9f7"];
+  "frist" [label="Sind Sie erst nach dem Job-Ende krank\ngeworden und nur über die 6-Wochen-\nSchutzfrist (oder § 21a AlVG)\nanspruchsberechtigt?", URL="docs/AustrianLawLean/ASVG/Krankengeld.html#AustrianLawLean.ASVG.Krankengeld.hoechstdauerWochen", tooltip="Sind Sie erst nach dem Job-Ende krank geworden und nur über die 6-Wochen- Schutzfrist (oder § 21a AlVG) anspruchsberechtigt?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40276436/NOR40276436.html", fillcolor="#f2f2f2"];
+  "w26" [label="Bis 26 Wochen je Krankheit (Satzung\nbis 78). Info 6 Wochen vor dem Ende.\nAufgebraucht, Job aufrecht, Invaliditäts-\npension abgelehnt, kein Rehageld? Antrag\nbei der Kasse: Krankengeld bis zum\nUrteil, solange Sie krank sind.", URL="docs/AustrianLawLean/ASVG/Krankengeld.html#AustrianLawLean.ASVG.Krankengeld.hoechstdauerWochen", tooltip="Bis 26 Wochen je Krankheit (Satzung bis 78). Info 6 Wochen vor dem Ende. Aufgebraucht, Job aufrecht, Invaliditäts- pension abgelehnt, kein Rehageld? Antrag bei der Kasse: Krankengeld bis zum Urteil, solange Sie krank sind.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40276436/NOR40276436.html", fillcolor="#d0d0d0", peripheries=2];
+  "w52" [label="Bis 52 Wochen je Krankheit (Satzung\nbis 78). Info 6 Wochen vor dem Ende.\nAufgebraucht, Job aufrecht, Invaliditäts-\npension abgelehnt, kein Rehageld? Antrag\nbei der Kasse: Krankengeld bis zum\nUrteil, solange Sie krank sind.", URL="docs/AustrianLawLean/ASVG/Krankengeld.html#AustrianLawLean.ASVG.Krankengeld.hoechstdauerWochen", tooltip="Bis 52 Wochen je Krankheit (Satzung bis 78). Info 6 Wochen vor dem Ende. Aufgebraucht, Job aufrecht, Invaliditäts- pension abgelehnt, kein Rehageld? Antrag bei der Kasse: Krankengeld bis zum Urteil, solange Sie krank sind.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40276436/NOR40276436.html", fillcolor="#d0d0d0", peripheries=2];
+  "d-offen" [label="Offen: Fragen Sie die Kasse nach\nIhrer Höchstdauer (26 oder 52 Wochen).", URL="docs/AustrianLawLean/ASVG/Krankengeld.html#AustrianLawLean.ASVG.Krankengeld.hoechstdauerWochen", tooltip="Offen: Fragen Sie die Kasse nach Ihrer Höchstdauer (26 oder 52 Wochen).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40276436/NOR40276436.html", fillcolor="#d0d0d0", peripheries=2];
+  "sechs" -> "frist" [label="ja"];
+  "frist" -> "w26" [label="ja"];
+  "frist" -> "w52" [label="nein"];
+  "sechs" -> "w26" [label="nein"];
+  "sechs" -> "d-offen" [label="weiß nicht"];
+}

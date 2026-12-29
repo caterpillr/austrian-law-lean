@@ -1,0 +1,22 @@
+digraph "Invalid: Reha, Rehabilitationsgeld oder Pension?" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Invalid: Reha, Rehabilitationsgeld oder Pension?"; labelloc=t; fontname="Helvetica";
+  "dauer" [label="Wie lange dauert die Invalidität\nvoraussichtlich?", URL="docs/AustrianLawLean/ASVG/Rehabilitationsgeld143a.html#AustrianLawLean.ASVG.Rehabilitationsgeld143a.anspruch", tooltip="Wie lange dauert die Invalidität voraussichtlich?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40206242/NOR40206242.html", fillcolor="#dbe9f7"];
+  "reha1" [label="Haben Sie Anspruch auf eine zumutbare\nund zweckmäßige berufliche\nRehabilitation (Umschulung)?", URL="docs/AustrianLawLean/ASVG/Invaliditaetspension254.html#AustrianLawLean.ASVG.Invaliditaetspension254.anspruch", tooltip="Haben Sie Anspruch auf eine zumutbare und zweckmäßige berufliche Rehabilitation (Umschulung)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40275020/NOR40275020.html", fillcolor="#f2f2f2"];
+  "reha2" [label="Haben Sie Anspruch auf eine zumutbare\nund zweckmäßige berufliche\nRehabilitation (Umschulung)?", URL="docs/AustrianLawLean/ASVG/Invaliditaetspension254.html#AustrianLawLean.ASVG.Invaliditaetspension254.anspruch", tooltip="Haben Sie Anspruch auf eine zumutbare und zweckmäßige berufliche Rehabilitation (Umschulung)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40275020/NOR40275020.html", fillcolor="#f2f2f2"];
+  "reha" [label="Keine Pension und kein Rehageld, solange\nSie Anspruch auf berufliche Reha haben.\nBescheid prüfen, Klagefrist 3 Monate.", URL="docs/AustrianLawLean/ASVG/Invaliditaetspension254.html#AustrianLawLean.ASVG.Invaliditaetspension254.anspruch", tooltip="Keine Pension und kein Rehageld, solange Sie Anspruch auf berufliche Reha haben. Bescheid prüfen, Klagefrist 3 Monate.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40275020/NOR40275020.html", fillcolor="#d0d0d0", peripheries=2];
+  "pension" [label="Invaliditätspension. Sie beginnt erst,\nwenn Sie die Arbeit aufgeben oder\nkarenzieren (außer Pflegegeld ab 3).\nAbgelehnt: Klage binnen 3 Monaten.", URL="docs/AustrianLawLean/ASVG/Invaliditaetspension254.html#AustrianLawLean.ASVG.Invaliditaetspension254.anspruch", tooltip="Invaliditätspension. Sie beginnt erst, wenn Sie die Arbeit aufgeben oder karenzieren (außer Pflegegeld ab 3). Abgelehnt: Klage binnen 3 Monaten.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40275020/NOR40275020.html", fillcolor="#d0d0d0", peripheries=2];
+  "rehageld" [label="Rehabilitationsgeld statt Pension,\nHöhe wie Krankengeld. Mindestens\njährlich geprüft. Abgelehnt: Klagefrist\nlaut Bescheid, nicht warten.", URL="docs/AustrianLawLean/ASVG/Rehabilitationsgeld143a.html#AustrianLawLean.ASVG.Rehabilitationsgeld143a.anspruch", tooltip="Rehabilitationsgeld statt Pension, Höhe wie Krankengeld. Mindestens jährlich geprüft. Abgelehnt: Klagefrist laut Bescheid, nicht warten.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40206241/NOR40206241.html", fillcolor="#d0d0d0", peripheries=2];
+  "kurz" [label="Keine Pension, kein Rehageld. Krank-\nmeldung: Krankengeld (eigener Baum).", URL="docs/AustrianLawLean/ASVG/Rehabilitationsgeld143a.html#AustrianLawLean.ASVG.Rehabilitationsgeld143a.anspruch", tooltip="Keine Pension, kein Rehageld. Krank- meldung: Krankengeld (eigener Baum).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40206242/NOR40206242.html", fillcolor="#d0d0d0", peripheries=2];
+  "offen" [label="Offen: Stellen Sie den Antrag bei der\nPensionsversicherung. Er gilt zuerst\nfür Reha und Rehabilitationsgeld.\nFristen im Bescheid beachten.", URL="docs/AustrianLawLean/ASVG/Invaliditaetspension254.html#AustrianLawLean.ASVG.Invaliditaetspension254.anspruch", tooltip="Offen: Stellen Sie den Antrag bei der Pensionsversicherung. Er gilt zuerst für Reha und Rehabilitationsgeld. Fristen im Bescheid beachten.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40167641/NOR40167641.html", fillcolor="#d0d0d0", peripheries=2];
+  "dauer" -> "reha1" [label="dauerhaft"];
+  "reha1" -> "reha" [label="ja"];
+  "reha1" -> "pension" [label="nein"];
+  "dauer" -> "reha2" [label="vorüber-\ngehend, ab\n6 Monate"];
+  "reha2" -> "reha" [label="ja"];
+  "reha2" -> "rehageld" [label="nein"];
+  "dauer" -> "kurz" [label="kürzer als\n6 Monate"];
+  "dauer" -> "offen" [label="weiß nicht"];
+}

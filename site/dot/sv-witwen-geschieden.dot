@@ -1,0 +1,23 @@
+digraph "Geschieden: Gibt es eine Witwen- oder Witwerpension?" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Geschieden: Gibt es eine Witwen- oder Witwerpension?"; labelloc=t; fontname="Helvetica";
+  "neu" [label="Haben Sie wieder geheiratet oder eine\neingetragene Partnerschaft geschlossen?", URL="docs/AustrianLawLean/ASVG/Witwenpension258.html#AustrianLawLean.ASVG.Witwenpension258.geschiedenAnspruch", tooltip="Haben Sie wieder geheiratet oder eine eingetragene Partnerschaft geschlossen?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40264355/NOR40264355.html", fillcolor="#dbe9f7"];
+  "titel" [label="War zum Tod Unterhalt geschuldet oder\nbezahlt, nach Urteil, Vergleich oder Vertrag\nvor der Scheidung (Höhe bestimmbar)?", URL="docs/AustrianLawLean/ASVG/Witwenpension258.html#AustrianLawLean.ASVG.Witwenpension258.geschiedenAnspruch", tooltip="War zum Tod Unterhalt geschuldet oder bezahlt, nach Urteil, Vergleich oder Vertrag vor der Scheidung (Höhe bestimmbar)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40264355/NOR40264355.html", fillcolor="#f2f2f2"];
+  "jahr" [label="Haben Sie im ganzen letzten Jahr\nregelmäßig Unterhalt bekommen?", URL="docs/AustrianLawLean/ASVG/Witwenpension258.html#AustrianLawLean.ASVG.Witwenpension258.geschiedenAnspruch", tooltip="Haben Sie im ganzen letzten Jahr regelmäßig Unterhalt bekommen?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40264355/NOR40264355.html", fillcolor="#f2f2f2"];
+  "zehnj" [label="Hat die Ehe mindestens\n10 Jahre gedauert?", URL="docs/AustrianLawLean/ASVG/Witwenpension258.html#AustrianLawLean.ASVG.Witwenpension258.geschiedenAnspruch", tooltip="Hat die Ehe mindestens 10 Jahre gedauert?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40264355/NOR40264355.html", fillcolor="#f2f2f2"];
+  "g-neu" [label="Keine Pension, solange Sie neu\nverheiratet sind.", URL="docs/AustrianLawLean/ASVG/Witwenpension258.html#AustrianLawLean.ASVG.Witwenpension258.geschiedenAnspruch", tooltip="Keine Pension, solange Sie neu verheiratet sind.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40264355/NOR40264355.html", fillcolor="#d0d0d0", peripheries=2];
+  "g-pension" [label="Pension für Geschiedene möglich, wenn\ndie Versicherungsmonate reichen. Dauer\nwie bei Ehegatten (befristet oder auf\nDauer), Höhe nach § 264.\nAntrag binnen 6 Monaten.", URL="docs/AustrianLawLean/ASVG/Witwenpension258.html#AustrianLawLean.ASVG.Witwenpension258.geschiedenAnspruch", tooltip="Pension für Geschiedene möglich, wenn die Versicherungsmonate reichen. Dauer wie bei Ehegatten (befristet oder auf Dauer), Höhe nach § 264. Antrag binnen 6 Monaten.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40264355/NOR40264355.html", fillcolor="#d0d0d0", peripheries=2];
+  "g-keine" [label="Keine Pension für Geschiedene. Kinder\nkönnen Waisenpension bekommen.", URL="docs/AustrianLawLean/ASVG/Witwenpension258.html#AustrianLawLean.ASVG.Witwenpension258.geschiedenAnspruch", tooltip="Keine Pension für Geschiedene. Kinder können Waisenpension bekommen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40264355/NOR40264355.html", fillcolor="#d0d0d0", peripheries=2];
+  "g-offen" [label="Offen: Unterlagen (Urteil, Vergleich,\nÜberweisungen) sammeln und beraten\nlassen. Antrag binnen 6 Monaten.", URL="docs/AustrianLawLean/ASVG/Witwenpension258.html#AustrianLawLean.ASVG.Witwenpension258.geschiedenAnspruch", tooltip="Offen: Unterlagen (Urteil, Vergleich, Überweisungen) sammeln und beraten lassen. Antrag binnen 6 Monaten.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40264355/NOR40264355.html", fillcolor="#d0d0d0", peripheries=2];
+  "neu" -> "g-neu" [label="ja"];
+  "neu" -> "titel" [label="nein"];
+  "titel" -> "g-pension" [label="ja"];
+  "titel" -> "jahr" [label="nein"];
+  "jahr" -> "zehnj" [label="ja"];
+  "zehnj" -> "g-pension" [label="ja"];
+  "zehnj" -> "g-keine" [label="nein"];
+  "jahr" -> "g-keine" [label="nein"];
+  "neu" -> "g-offen" [label="unklar"];
+}
