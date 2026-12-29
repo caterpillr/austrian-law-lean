@@ -62,6 +62,10 @@ ist keine Frist mit Ablauf: Die Unterbrechungen des Frühjahrs 2020 (COVID-19) b
 Abgefragt am 29. 12. 2026 (`ris.py judikatur "GebAG §25"`: beim VwGH 22 Treffer, beim OGH und den Gerichten zweiter Instanz 32 Treffer, je die
 ersten zehn gelesen).
 
+* RW0000967 (OLG Wien 10Rs13/20k) und RL0000180 (OLG Linz 12Rs31/17s): Wird das Gutachten elektronisch übermittelt, sind Ausfertigungen nicht zu
+  ersetzen; in `schreibkosten` sind dann keine Zeichen für Ausfertigungen einzugeben.
+* RS0059145 (OGH 15Os75/03 u. a.): Die Zeitversäumnisse eines Sachverständigen in einer Rechtssache innerhalb eines Tages werden zusammengerechnet und
+  erst dann auf begonnene Stunden aufgerundet; die Eingabe von `zeitversaeumnis` ist diese Tagessumme.
 * VwGH Ra 2021/16/0075 (29. 6. 2022, `ECLI:AT:VWGH:2022:RA2021160075.L01`): »Es kommt nach § 25 Abs. 1a GebAG 1975 zunächst auf die Höhe eines
   Kostenvorschusses, mangels eines solchen auf den Streitwert und schließlich auf die nach der gerichtlichen Zuständigkeit abgestuften
   Schwellenwerte an.« Das Modell folgt dieser Reihenfolge (`richtwert`).
@@ -272,7 +276,7 @@ example : schreibkosten (tagNr 2026 1 1) 10000 20000 = some (2900 + 1800) ∧ sc
 
 /-- **§ 32 Abs 1 und 2** (ab 2024: 32,90 Euro je begonnene Stunde). `minutenAusserNacht` und `minutenNacht` (22 bis 6 Uhr) sind die versäumten
     Zeiten; `nachtVergeben`: Für die Nacht steht ein Schlafwagen oder die Nächtigungsgebühr zu (Z 2). Für Zeiten mit Anspruch auf Mühewaltung (Z 1)
-    ist `muehewaltungAnspruch` die Eingabe für die ganze Zeit. -/
+    ist `muehewaltungAnspruch` die Eingabe für die ganze Zeit. Die Minuten sind alle Zeitversäumnisse eines Tages in derselben Rechtssache zusammen (RS0059145). -/
 def zeitversaeumnis (beginn : Tag) (muehewaltungAnspruch nachtVergeben : Bool) (minutenAusserNacht minutenNacht : Nat) : Option Nat :=
   if beginn < inkraftBetraege then none
   else if muehewaltungAnspruch then some 0
