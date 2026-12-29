@@ -1,0 +1,63 @@
+{
+  "gesetzesnummer": "20001064",
+  "indizes": [
+    "86/01 Veterinärrecht allgemein"
+  ],
+  "normen": [
+    {
+      "kurz": "TiermehlG",
+      "gesetzesnummer": "20001064",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40016912",
+      "hash": "sha256:785986a8e42f5bfd12f3bde7159d459e1e33c614b9efb122318aa438a6517735",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/TiermehlG/Verfuetterung.lean",
+        "AustrianLawLean/TiermehlG/Geltung.lean"
+      ],
+      "notiz": "Abkürzung nicht im gelesenen RIS-Text; Kurzname vorläufig"
+    },
+    {
+      "kurz": "TiermehlG",
+      "gesetzesnummer": "20001064",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40019341",
+      "hash": "sha256:9eee801f361c761058042719a4c80fc13c90b6788d899aefd05fbdc1f88345b2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/TiermehlG/Verfuetterung.lean",
+        "AustrianLawLean/Fragen/TiermehlG.lean"
+      ]
+    },
+    {
+      "kurz": "TiermehlG",
+      "gesetzesnummer": "20001064",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40019343",
+      "hash": "sha256:9f9df249efc851429dbaa97160ba166cda8484dc11e8ac960c3eb49ff2c32d93",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/TiermehlG/Strafen.lean"
+      ]
+    },
+    {
+      "kurz": "TiermehlG",
+      "gesetzesnummer": "20001064",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40019344",
+      "hash": "sha256:9a5d3177d0e01e54010833961dd624b7315bbaed0712054f8d2631c78a22bc58",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/TiermehlG/Geltung.lean"
+      ]
+    }
+  ]
+}
