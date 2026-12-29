@@ -43,8 +43,9 @@ Vor dem Beginn der modellierten Fassung (`fassungAb`) antwortet jede Funktion mi
 ## Nicht modelliert
 
 Die Strafbemessung; der Verfall (Wien § 15 Abs 2); die Subsidiarität gegenüber strengeren Strafvorschriften als
-Tatbestandsmerkmal; § 33a VStG (Wien § 15 Abs 3); die Dokumentationspflichten außer in Vorarlberg; die übrigen
-Tatbestände des Vorarlberger § 23 (lit c bis e, h, i).
+Tatbestandsmerkmal; § 33a VStG (Wien § 15 Abs 3); die Dokumentationspflichten aller Gesetze; die Wiener
+Betriebsbeginnsanzeige (§ 8 Satz 2); die übrigen Tatbestände des Vorarlberger § 23 (lit a, c bis h und lit i über
+Bewilligungsbescheide hinaus).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -92,7 +93,13 @@ inductive Strafbarkeit where
 private def primaer (geld wochen : Nat) : Strafbarkeit := .rahmen ⟨geld, some wochen, false⟩
 private def ersatz (geld wochen : Nat) : Strafbarkeit := .rahmen ⟨geld, some wochen, true⟩
 
-/-- Die Strafbestimmungen: welcher Rahmen gilt für den Verstoß. `erschwerend` wirkt nur in Vorarlberg auf den Geldrahmen. -/
+/-- Wien § 15 Abs 1: Bei erschwerenden Umständen dürfen Geld- und Arreststrafe nebeneinander verhängt werden; der Arrest ist
+    dann nicht nur Ersatz. -/
+private def wienRahmen (erschwerend : Bool) : Strafbarkeit := .rahmen ⟨210000, some 6, !erschwerend⟩
+
+/-- Die Strafbestimmungen: welcher Rahmen gilt für den Verstoß. `erschwerend` hebt in Vorarlberg den Geldrahmen und erlaubt
+    in Wien den Arrest neben der Geldstrafe. Vorarlberg kennt keine gesetzliche Abtragungspflicht: Strafbar ist erst das
+    Zuwiderhandeln gegen einen Auftrag der Behörde (§ 23 Abs 1 lit i), den das Delikt nicht angibt (`offen`). -/
 def strafrahmen (g : Gesetz) (stichtag : Datum) (d : Delikt) (erschwerend : Bool) : Option Strafbarkeit :=
   if giltAm .strafe g stichtag = false then none
   else some (match g, d with
@@ -114,12 +121,12 @@ def strafrahmen (g : Gesetz) (stichtag : Datum) (d : Delikt) (erschwerend : Bool
     | .stmk, .fertigstellungNichtAngezeigt => primaer 72700 2
     | .stmk, .ausserbetriebNichtAngezeigt => primaer 72700 2
     | .stmk, .abtragungUnterlassen => .nichtGenannt
-    | .wien, .ohneBewilligung => ersatz 210000 6
+    | .wien, .ohneBewilligung => wienRahmen erschwerend
     | .wien, .bescheidNichtBefolgt => .offen
-    | .wien, .baubeginnNichtGemeldet => ersatz 210000 6
+    | .wien, .baubeginnNichtGemeldet => wienRahmen erschwerend
     | .wien, .fertigstellungNichtAngezeigt => .offen
     | .wien, .ausserbetriebNichtAngezeigt => .offen
-    | .wien, .abtragungUnterlassen => ersatz 210000 6
+    | .wien, .abtragungUnterlassen => wienRahmen erschwerend
     | .bgld, .ohneBewilligung => ersatz 220000 6
     | .bgld, .bescheidNichtBefolgt => ersatz 220000 6
     | .bgld, .baubeginnNichtGemeldet => .nichtGenannt
@@ -128,6 +135,7 @@ def strafrahmen (g : Gesetz) (stichtag : Datum) (d : Delikt) (erschwerend : Bool
     | .bgld, .abtragungUnterlassen => ersatz 73000 2
     | .vbg, .baubeginnNichtGemeldet => .nichtGenannt
     | .vbg, .fertigstellungNichtAngezeigt => .nichtGenannt
+    | .vbg, .abtragungUnterlassen => .offen
     | .vbg, _ => .rahmen ⟨if erschwerend then 700000 else 200000, none, false⟩)
 
 /-- Der Grad des Verschuldens, soweit er eine Rolle spielt. -/
@@ -146,10 +154,11 @@ def verschuldenReicht (g : Gesetz) (stichtag : Datum) (s : Schuld) : Option Bool
     | .leichteFahrlaessigkeit => !(g = .bund || g = .stmk)
     | .keines => false)
 
-/-- Wien § 15 Abs 1, Vbg § 23 Abs 3: Ist der Versuch strafbar? Die anderen Gesetze sagen es nicht (`offen`). -/
+/-- Wien § 15 Abs 1, Vbg § 23 Abs 3: Der Versuch ist strafbar. Die anderen Gesetze erklären ihn nicht für strafbar, und ohne
+    ausdrückliche Anordnung ist er es nicht (VStG § 8 Abs 1). -/
 def versuchStrafbar (g : Gesetz) (stichtag : Datum) : Option Wertung :=
   if giltAm .strafe g stichtag = false then none
-  else some (if g = .wien ∨ g = .vbg then .ja else .offen)
+  else some (if g = .wien ∨ g = .vbg then .ja else .nein)
 
 /-- § 26 Abs 3 (Bund), § 22 Abs 3 (Stmk), § 23 Abs 3 (Bgld): Bei ohne Bewilligung errichteten Anlagen beginnt die
     Verjährung erst nach Beseitigung des gesetzwidrigen Zustands. -/
@@ -167,7 +176,7 @@ theorem leichte_fahrlaessigkeit (g : Gesetz) (stichtag : Datum) (hs : giltAm .st
 theorem hoechststrafe_ohne_bewilligung (g : Gesetz) (stichtag : Datum) (e : Bool)
     (hs : giltAm .strafe g stichtag = true) :
     ∃ r, strafrahmen g stichtag .ohneBewilligung e = some (.rahmen r) ∧ 200000 ≤ r.geldMax ∧ r.geldMax ≤ 700000 := by
-  cases g <;> cases e <;> simp [strafrahmen, hs, primaer, ersatz]
+  cases g <;> cases e <;> simp [strafrahmen, hs, primaer, ersatz, wienRahmen]
 
 /-- Burgenland nennt den unterlassenen Hinweis auf den Baubeginn nicht. -/
 theorem bgld_baubeginn_nicht_genannt (stichtag : Datum) (e : Bool) (hs : giltAm .strafe .bgld stichtag = true) :
@@ -177,6 +186,8 @@ theorem bgld_baubeginn_nicht_genannt (stichtag : Datum) (e : Bool) (hs : giltAm 
 example : strafrahmen .bund ⟨2026, 3, 2⟩ .ohneBewilligung false = some (.rahmen ⟨218000, some 6, false⟩) := by decide
 example : strafrahmen .stmk ⟨2026, 3, 2⟩ .bescheidNichtBefolgt false = some (.rahmen ⟨72700, some 2, false⟩) := by decide
 example : strafrahmen .wien ⟨2026, 3, 2⟩ .abtragungUnterlassen false = some (.rahmen ⟨210000, some 6, true⟩) := by decide
+example : strafrahmen .wien ⟨2026, 3, 2⟩ .ohneBewilligung true = some (.rahmen ⟨210000, some 6, false⟩) := by decide
+example : strafrahmen .vbg ⟨2026, 3, 2⟩ .abtragungUnterlassen false = some .offen := by decide
 example : strafrahmen .wien ⟨2026, 3, 2⟩ .bescheidNichtBefolgt false = some .offen := by decide
 example : strafrahmen .bgld ⟨2026, 3, 2⟩ .abtragungUnterlassen false = some (.rahmen ⟨73000, some 2, true⟩) := by decide
 example : strafrahmen .vbg ⟨2026, 3, 2⟩ .ohneBewilligung false = some (.rahmen ⟨200000, none, false⟩) := by decide
@@ -187,7 +198,7 @@ example : verschuldenReicht .bund ⟨2026, 3, 2⟩ .grobeFahrlaessigkeit = some 
 example : verschuldenReicht .wien ⟨2026, 3, 2⟩ .leichteFahrlaessigkeit = some true := by decide
 example : verschuldenReicht .wien ⟨2026, 3, 2⟩ .keines = some false := by decide
 example : versuchStrafbar .vbg ⟨2026, 3, 2⟩ = some .ja := by decide
-example : versuchStrafbar .bund ⟨2026, 3, 2⟩ = some .offen := by decide
+example : versuchStrafbar .bund ⟨2026, 3, 2⟩ = some .nein := by decide
 example : verjaehrungErstNachBeseitigung .bgld ⟨2026, 3, 2⟩ true = some .ja := by decide
 example : verjaehrungErstNachBeseitigung .ooe ⟨2026, 3, 2⟩ true = some .offen := by decide
 example : verjaehrungErstNachBeseitigung .bund ⟨2026, 3, 2⟩ false = some .offen := by decide

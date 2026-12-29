@@ -118,7 +118,7 @@ def giltAm (t : Teil) (g : Gesetz) (stichtag : Datum) : Bool :=
     `offen`, solange die Verschiebung nach § 903 ABGB noch reichen könnte, dann `nein`. -/
 def fristOffen (ende tag : Datum) : Wertung :=
   if Datum.le tag ende then .ja
-  else match MaterielleFrist.inFrist Fristende.kalender2026 ende tag with
+  else match MaterielleFrist.inFrist (Fristende.argKalender .offen) ende tag with
     | .nein => .nein
     | _ => .offen
 
@@ -140,5 +140,8 @@ example : fristOffen ⟨2029, 1, 10⟩ ⟨2029, 1, 11⟩ = .nein := by decide
 /-- 13. Jänner 2029 ist ein Samstag: der Montag danach ist offen, der Dienstag nicht mehr. -/
 example : fristOffen ⟨2029, 1, 13⟩ ⟨2029, 1, 15⟩ = .offen := by decide
 example : fristOffen ⟨2029, 1, 13⟩ ⟨2029, 1, 16⟩ = .nein := by decide
+
+/-- Feiertage außerhalb 2026 und 2027: Der 6. Jänner 2028 (Donnerstag) verschiebt, der Freitag danach ist offen. -/
+example : fristOffen ⟨2028, 1, 6⟩ ⟨2028, 1, 7⟩ = .offen := by decide +kernel
 
 end AustrianLawLean.StWG

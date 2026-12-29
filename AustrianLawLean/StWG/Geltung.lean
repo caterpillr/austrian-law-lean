@@ -50,7 +50,9 @@ Jede Funktion mit Stichtag antwortet vor dem Beginn der modellierten Fassung (`f
 
 Die Gesetze von Kärnten, Niederösterreich, Salzburg und Tirol; die bei Inkrafttreten oder einer Novelle anhängigen
 Verfahren, die nach den früheren Vorschriften zu Ende zu führen sind (Bund § 28 Abs 3 und 5, Wien § 17 Abs 3 und 4, Vbg
-§ 25 Abs 3, Bgld § 25 Abs 3 und 4, Oö und Stmk ebenso); Vorarlbergs § 25 Abs 4 und 5 (Novellen); die Behördenzuständigkeit; das Vorprüfungsverfahren (§ 4);
+§ 25 Abs 3, Bgld § 25 Abs 3 und 4, Oö und Stmk ebenso); Vorarlbergs § 25 Abs 4 und 5 (Novellen); Altanlagen, auf die eine Novelle des § 3 Abs 2
+nicht anzuwenden ist (Stmk § 24a Abs 1: vor dem 19. Februar 1999 bestehende; Oö Art. IV Abs 3 der Novelle LGBl 20/1999):
+`vonBewilligungAusgenommen` setzt eine danach errichtete Anlage voraus; die Behördenzuständigkeit; das Vorprüfungsverfahren (§ 4);
 Bewilligungsansuchen (§ 6); die Abstimmungs- und Anhörungsregeln des § 7; die Leitungsdokumentation; das Grundsatzgesetz.
 
 Keine Rechtsauskunft. Siehe README.
