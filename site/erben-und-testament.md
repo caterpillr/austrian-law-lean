@@ -4,6 +4,8 @@
 
 Vorsorgen, erben und was nach einem Todesfall zu tun ist: die wichtigsten Fragen und Übersichten.
 
+Schnelle Antworten mit ein paar Fragen: [Entscheidungsbäume zu Todesfall und Erbe](diagramme/erbe.html).
+
 ## Testament
 
 - [Testament und Verlassenschaftsverfahren](fragen/testament-und-verlassenschaftsverfahren.html)

@@ -625,6 +625,12 @@ können Sie bis Mittwoch, 10. März 2027, verlangen; am 11. März ist es zu spä
   zurückzukommen oder zu klagen, laufen sie ab dem Empfang dieser Aufforderung. Die zehn Jahre zählen ab dem Eintritt des Scheidungsgrundes.
 * **Irrtum:** Die drei Jahre gelten nur, wenn die andere Seite nicht arglistig getäuscht hat; die Anfechtung wegen Drohung ist hier nicht
   geprüft.
+* **Erbe, der dem Gericht nicht bekannt ist:** Unbekannte Erben werden öffentlich aufgerufen und haben sechs Monate; danach kann ohne sie eingeantwortet werden.
+  Melden Sie sich früher ([§ 158 AußStrG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40173157/NOR40173157.html), [Modell](AustrianLawLean/AussStrG/Erbantrittsverfahren.lean)).
+* **Erbrecht nach der Einantwortung:** Wer ein besseres oder gleiches Recht hat, muss binnen drei Jahren ab Kenntnis klagen, höchstens dreißig Jahre
+  nach dem Tod ([§ 1487a ABGB](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40173068/NOR40173068.html), [Modell](AustrianLawLean/ABGB/VerjaehrungKurzeFristen.lean)).
+* **Gemeinsame Eigentumswohnung:** Wer als überlebende Partnerperson auf die Hälfte der verstorbenen verzichten will, muss das innerhalb der Frist tun,
+  die das Verlassenschaftsgericht setzt ([§ 14 WEG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40173260/NOR40173260.html), [Modell](AustrianLawLean/WEG/Partnerschaft.lean)).
 * **Erbantritt:** Eine gesetzliche Frist gibt es so nicht; das Gericht setzt eine Frist von mindestens vier Wochen
   ([§ 157 AußStrG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40204947/NOR40204947.html)).
 * **Nachmittagsbetreuung in der Schule:** Während des Unterrichtsjahres können Sie Ihr Kind nur zum Ende des ersten Semesters abmelden, und

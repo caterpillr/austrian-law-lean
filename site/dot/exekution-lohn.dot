@@ -1,0 +1,19 @@
+digraph "Lohn und Pension: was bleibt?\nUnsicher? Gericht oder Schuldenberatung fragen." {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Lohn und Pension: was bleibt?\nUnsicher? Gericht oder Schuldenberatung fragen."; labelloc=t; fontname="Helvetica";
+  "stelle" [label="Kommt Ihr Geld nur von\neinem Arbeitgeber oder\neiner Kasse (nicht\nselbständig)?", URL="docs/AustrianLawLean/EO/Forderungen289.html#AustrianLawLean.EO.Forderungen289.pfaendung290a", tooltip="Kommt Ihr Geld nur von einem Arbeitgeber oder einer Kasse (nicht selbständig)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40187912/NOR40187912.html", fillcolor="#dbe9f7"];
+  "unterhalt" [label="Wird wegen Unterhalt\ngepfändet, den Sie nicht\ngezahlt haben?", URL="docs/AustrianLawLean/EO/Unterhaltsexekution.html#AustrianLawLean.EO.Unterhaltsexekution.freibetrag291b", tooltip="Wird wegen Unterhalt gepfändet, den Sie nicht gezahlt haben?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40234151/NOR40234151.html", fillcolor="#f2f2f2"];
+  "sonder" [label="Bekommen Sie ein\n13. und 14. Gehalt?", URL="docs/AustrianLawLean/EO/Existenzminimum.html#AustrianLawLean.EO.Existenzminimum.grundbetrag", tooltip="Bekommen Sie ein 13. und 14. Gehalt?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40233792/NOR40233792.html", fillcolor="#f2f2f2"];
+  "unterhalt-b" [label="Nur 75 % des Freibetrags.\nOhne weitere Personen:\n981 € mit, 1.144,50 € ohne\n13./14. (2027: 1.013,25 €\nund 1.182 €).", URL="docs/AustrianLawLean/EO/Unterhaltsexekution.html#AustrianLawLean.EO.Unterhaltsexekution.freibetrag291b", tooltip="Nur 75 % des Freibetrags. Ohne weitere Personen: 981 € mit, 1.144,50 € ohne 13./14. (2027: 1.013,25 € und 1.182 €).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40234151/NOR40234151.html", fillcolor="#d0d0d0", peripheries=2];
+  "mit" [label="Ganz bleiben netto im Monat:\n2026: 1.308 € (2027: 1.351 €)\nje Unterhaltsperson +261 €\n(270 €), höchstens fünf.\nVom Rest bleibt ein Teil.", URL="docs/AustrianLawLean/EO/Existenzminimum.html#AustrianLawLean.EO.Existenzminimum.grundbetrag", tooltip="Ganz bleiben netto im Monat: 2026: 1.308 € (2027: 1.351 €) je Unterhaltsperson +261 € (270 €), höchstens fünf. Vom Rest bleibt ein Teil.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40233792/NOR40233792.html", fillcolor="#d0d0d0", peripheries=2];
+  "ohne" [label="Ganz bleiben netto im Monat:\n2026: 1.526 € (2027: 1.576 €)\nje Unterhaltsperson +261 €\n(270 €), höchstens fünf.\nVom Rest bleibt ein Teil.", URL="docs/AustrianLawLean/EO/Existenzminimum.html#AustrianLawLean.EO.Existenzminimum.grundbetrag", tooltip="Ganz bleiben netto im Monat: 2026: 1.526 € (2027: 1.576 €) je Unterhaltsperson +261 € (270 €), höchstens fünf. Vom Rest bleibt ein Teil.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40233792/NOR40233792.html", fillcolor="#d0d0d0", peripheries=2];
+  "mehrere" [label="Offen: Jede Stelle rechnet\nfür sich. Auf Antrag (meist\ndes Gläubigers) rechnet das\nGericht zusammen; für Sie\nmeist ein Nachteil. Selb-\nständig: nachfragen.", URL="docs/AustrianLawLean/EO/Forderungen289.html#AustrianLawLean.EO.Forderungen289.pfaendung290a", tooltip="Offen: Jede Stelle rechnet für sich. Auf Antrag (meist des Gläubigers) rechnet das Gericht zusammen; für Sie meist ein Nachteil. Selb- ständig: nachfragen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40187912/NOR40187912.html", fillcolor="#d0d0d0", peripheries=2];
+  "stelle" -> "unterhalt" [label="ja"];
+  "unterhalt" -> "unterhalt-b" [label="ja"];
+  "unterhalt" -> "sonder" [label="nein"];
+  "sonder" -> "mit" [label="ja"];
+  "sonder" -> "ohne" [label="nein"];
+  "stelle" -> "mehrere" [label="nein"];
+}

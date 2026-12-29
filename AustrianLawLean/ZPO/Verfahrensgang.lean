@@ -8,7 +8,7 @@ Fassung: RIS, geltende Fassung am 4. Dezember 2026, Zivilprozessordnung (Gesetze
 § 27 (`NOR40106053`), § 244 (`NOR40106062`), § 248 (`NOR40030230`), § 464 (`NOR12039811`), § 501
 (`NOR40106070`, gilt bis 31. Dezember 2026), § 502 (`NOR40243637`). Aktualisierung vom 7. Dezember 2026
 (AP 108): § 501 in der Fassung ab 1. Jänner 2027 (`NOR40279836`, Budgetbegleitgesetz 2027-2028, BGBl. I
-Nr. 62/2026) samt Übergangsbestimmung § 636 Abs 7 (`NOR40279839`); zur Kenntnis genommen (nicht
+Nr. 62/2026) samt Übergangsbestimmung § 636 Abs 7 (`NOR40283030`); zur Kenntnis genommen (nicht
 modelliert) § 517 Abs 1 und § 518 Abs 3 (`NOR40124573`, `NOR40106075`, ab 1. Jänner 2027 `NOR40279837`,
 `NOR40279838`) und § 502 ab 1. Jänner 2031 (`NOR40243677`).
 
@@ -54,7 +54,7 @@ Zitate:
   übersteigt, so kann das Urteil nur wegen Nichtigkeit und wegen einer ihm zugrunde liegenden unrichtigen
   rechtlichen Beurteilung der Sache angefochten werden; der § 473a ist nicht anzuwenden.“ Abs 2 ist
   wörtlich gleich.
-* **§ 636 Abs 7 ZPO** (`NOR40279839`): „§ 501 Abs. 1, § 517 Abs. 1 und § 518 Abs. 3 in der Fassung des
+* **§ 636 Abs 7 ZPO** (`NOR40283030`): „§ 501 Abs. 1, § 517 Abs. 1 und § 518 Abs. 3 in der Fassung des
   Budgetbegleitgesetzes 2027-2028, BGBl. I Nr. 62/2026, treten mit 1. Jänner 2027 in Kraft und sind
   anzuwenden, wenn das Datum der Entscheidung erster Instanz nach dem 31. Dezember 2026 liegt.“
 * **§ 502 Abs 2 und 3 ZPO:** „(2) Die Revision ist jedoch jedenfalls unzulässig, wenn der

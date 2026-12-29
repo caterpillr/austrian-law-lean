@@ -71,7 +71,7 @@ Zitierte Fassungen (alle in `stand.json` erfasst):
 * SchUG § 45 Abs 5: Fassung bis 31. August 2027 (`NOR40245011`) vs. Fassung ab 1. September 2027 (`NOR40282000`,
   BGBl. I Nr. 105/2026) samt § 82 Abs 31 Z 3 (`NOR40282004`)
 * ZPO § 501 Abs 1: Fassung bis 31. Dezember 2026 (`NOR40106070`, 2 700 Euro) vs. Fassung ab 1. Jänner 2027
-  (`NOR40279836`, 3 500 Euro, BGBl. I Nr. 62/2026) samt Übergangsbestimmung § 636 Abs 7 (`NOR40279839`:
+  (`NOR40279836`, 3 500 Euro, BGBl. I Nr. 62/2026) samt Übergangsbestimmung § 636 Abs 7 (`NOR40283030`:
   anzuwenden, wenn das Datum der Entscheidung erster Instanz nach dem 31. Dezember 2026 liegt)
 * WiEReG § 2 Z 1 lit a: „mehr als 25 vH“ (`NOR40254708`, bis 9. Juli 2027) vs. WiEReG 2027
   (`NOR40281605`, ab 10. Juli 2027, mit Verordnung (EU) 2024/1624), samt § 27 Abs 1 WiEReG 2027
@@ -611,7 +611,7 @@ an Geld oder Geldeswert 2 700 Euro nicht übersteigt, so kann das Urteil nur weg
 zugrunde liegenden unrichtigen rechtlichen Beurteilung der Sache angefochten werden; der § 473a ist nicht anzuwenden.“
 
 Fassung ab 1. Jänner 2027 (`NOR40279836`): wörtlich gleich, aber „3 500 Euro“ statt „2 700 Euro“. Übergang: § 636
-Abs 7 (`NOR40279839`): „§ 501 Abs. 1, § 517 Abs. 1 und § 518 Abs. 3 in der Fassung des Budgetbegleitgesetzes 2027-2028,
+Abs 7 (`NOR40283030`): „§ 501 Abs. 1, § 517 Abs. 1 und § 518 Abs. 3 in der Fassung des Budgetbegleitgesetzes 2027-2028,
 BGBl. I Nr. 62/2026, treten mit 1. Jänner 2027 in Kraft und sind anzuwenden, wenn das Datum der Entscheidung erster
 Instanz nach dem 31. Dezember 2026 liegt.“
 -/

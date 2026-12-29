@@ -56,6 +56,7 @@ Die Schlussbestimmungen des eigenen Gesetzes nach Befristungen, Außerkrafttrete
   Voraussetzung, ist die Folge ausgeschlossen, nicht offen. Pflichten vor einer Entscheidung hängen am Tatbestand, nicht
   am Ergebnis; eine Voraussetzung der Entscheidung in der Sache ist keine dafür, dass entschieden wird.
 * Zwei Funktionen beantworten dieselbe Frage nie verschieden (bei mehreren Wegen zur selben Folge ein Satz dazu).
+* Entscheidungsbäume: Personenbegriffe in Auswahlantworten mit der Legaldefinition belegen und jedes Ja/Nein gegen alle Absätze des Paragraphen halten. Kundgemachte Werte des Folgejahrs nennen.
 * Keine stillen Tatsachen-Voreinstellungen (`Bool := true/false`, `Option … := none`); Unbekanntes ist `Option`
   (`verify/kernlogik.py`; neue Option-Felder in `verify/option_alle.json`).
 * Keine Scheinparameter und keine Funktion, die nur ihre Eingabe zurückgibt; ‚unerheblich‘ beweist ein Satz
@@ -93,7 +94,7 @@ Die Schlussbestimmungen des eigenen Gesetzes nach Befristungen, Außerkrafttrete
   wenn es die Bestimmung nicht gab (der RIS-Geltungsbeginn ist oft nur die älteste Fassung): sonst `offen` oder
   Vorfassung rechnen. Gab es sie nicht, das eigens ausgeben.
 * Vorfassungen einzeln und Absatz für Absatz vergleichen; Bekanntes rechnen, Unbelegtes `offen`; vor dem ältesten
-  gelesenen Stand keine Antwort. Künftige, schon kundgemachte Fassungen beachten. Verschiebt eine Verordnung ein
+  gelesenen Stand keine Antwort. Künftige, schon kundgemachte Fassungen beachten. Verweist das Gesetz für Ausnahmen auf eine Verordnung, diese lesen; sonst `offen`. Verschiebt eine Verordnung ein
   Inkrafttreten, prüfen, welche Paragraphen sie nennt.
 * Valorisierte Beträge mit Geltungstag, aus der Kundmachung, nie selbst hochgerechnet (dann Parameter); Grundbetrag und
   geltender Wert getrennt. ‚Nicht gefunden‘ ist nicht ‚gibt es nicht‘.

@@ -3,9 +3,9 @@ import AustrianLawLean.ZPO.Bevollmaechtigte34
 /-!
 # Urteilsinhalt, Bindung an die Anträge, Leistungsfrist, Rechtskraft (§§ 404, 405, 406, 407, 408, 409, 410, 411 ZPO)
 
-Das Modul erfasst, was das Urteil enthalten darf und muss: die Erledigung aller Hauptsacheanträge und das gemeinschaftliche Urteil bei verbundenen Rechtsstreitigkeiten (§ 404), die Bindung des Gerichts an die Anträge (§ 405), die Fälligkeit bei der Verurteilung und die Alimente für die Zukunft (§ 406), die Sicherheitsleistung bei Geldrenten (§ 407), die Entschädigung für mutwillige Prozessführung (§ 408), die Leistungsfrist mit ihrem Beginn (§ 409), die Lösungsbefugnis (§ 410) und die Rechtskraft des Urteils mit ihrem Umfang (§ 411). Unbestimmte Begriffe („offenbar notwendig“, „offenbar mutwillig“, „erheblich verschlechtert“) sind Wertungen der Eingabe; die Leistungsfrist wird als materielle Frist gerechnet (`Grundlagen.Fristende`, `Regel.zivilrecht`), die Verschiebung nach § 126 Abs 2 ZPO steht als Gegenlesart daneben.
+Das Modul erfasst, was das Urteil enthalten darf und muss: die Erledigung aller Hauptsacheanträge und das gemeinschaftliche Urteil bei verbundenen Rechtsstreitigkeiten (§ 404), die Bindung des Gerichts an die Anträge (§ 405), die Fälligkeit bei der Verurteilung und die Alimente für die Zukunft (§ 406), die Sicherheitsleistung bei Geldrenten (§ 407), die Entschädigung für mutwillige Prozessführung (§ 408, in der Fassung für Klagen bis 23. Dezember 2026; für spätere Klagen rechnet `AustrianLawLean.ZPO.AntiSlappUrteil.entschaedigung408`), die Leistungsfrist mit ihrem Beginn (§ 409), die Lösungsbefugnis (§ 410) und die Rechtskraft des Urteils mit ihrem Umfang (§ 411). Unbestimmte Begriffe („offenbar notwendig“, „offenbar mutwillig“, „erheblich verschlechtert“) sind Wertungen der Eingabe; die Leistungsfrist wird als materielle Frist gerechnet (`Grundlagen.Fristende`, `Regel.zivilrecht`), die Verschiebung nach § 126 Abs 2 ZPO steht als Gegenlesart daneben.
 
-Fassung: RIS, geltende Fassung vom 18. Dezember 2026, CC BY 4.0, ZPO (Gesetzesnummer `10001699`): § 404 (`NOR12020541`), § 405 (`NOR12020542`), § 406 (`NOR12020543`), § 407 (`NOR12020544`), § 408 (`NOR12020545`), § 409 (`NOR12020546`), § 410 (`NOR12020547`), § 411 (`NOR12020548`).
+Fassung: RIS, geltende Fassung vom 29. Dezember 2026, CC BY 4.0, ZPO (Gesetzesnummer `10001699`): § 404 (`NOR12020541`), § 405 (`NOR12020542`), § 406 (`NOR12020543`), § 407 (`NOR12020544`), § 408 (`NOR40283025`), § 409 (`NOR12020546`), § 410 (`NOR12020547`), § 411 (`NOR12020548`).
 
 Zitate:
 * **§ 404 ZPO:**
@@ -22,7 +22,7 @@ Zitate:
   * § 407 Abs 1 Satz 2: „Wenngleich im Processe ein solcher Antrag nicht gestellt wurde, kann der Berechtigte nachträglich im Wege der Klage Sicherheitsleistung verlangen, falls die Vermögensverhältnisse des Verpflichteten sich inzwischen erheblich verschlechtert haben.“
   * § 407 Abs 2: „Unter derselben Voraussetzung kann der Berechtigte eine Erhöhung der im Urtheile bestimmten Sicherheit mittels Klage begehren.“
 * **§ 408 ZPO:**
-  * § 408 Abs 1: „Findet das Gericht, dass die unterliegende Partei offenbar muthwillig Process geführt hat, so kann es dieselbe auf Antrag der siegenden Partei zur Leistung eines entsprechenden Entschädigungsbetrages verurtheilen.“
+  * § 408 Abs 1 (Fassung für Klagen bis 23. Dezember 2026, `NOR12020545`): „Findet das Gericht, dass die unterliegende Partei offenbar muthwillig Process geführt hat, so kann es dieselbe auf Antrag der siegenden Partei zur Leistung eines entsprechenden Entschädigungsbetrages verurtheilen.“
   * § 408 Abs 2: „Durch die Verhandlung über diesen Antrag darf die Entscheidung in der Hauptsache nicht aufgehalten werden.“
   * § 408 Abs 3: „Dieser Entschädigungsbetrag ist vom Gericht nach freier Überzeugung zu bestimmen.“
 * **§ 409 ZPO:**
@@ -321,9 +321,9 @@ def nachtraeglicheSicherheit (g : Rentengrund) (vermoegenErheblichVerschlechtert
 def erhoehungDerSicherheit (g : Rentengrund) (sicherheitImUrteilBestimmt : Bool) (vermoegenErheblichVerschlechtert : Wertung) : Ausgang :=
   if sicherheitImUrteilBestimmt then nachtraeglicheSicherheit g vermoegenErheblichVerschlechtert else .nichtGeregelt
 
-/-! ## Mutwillige Prozessführung (§ 408) -/
+/-! ## Mutwillige Prozessführung (§ 408, Klagen bis 23. Dezember 2026) -/
 
-/-- **§ 408 Abs 1:** Findet das Gericht, dass die unterliegende Partei offenbar mutwillig Prozess geführt hat (Wertung), kann es sie auf Antrag der siegenden Partei zur Leistung eines entsprechenden
+/-- **§ 408 Abs 1 (Klagen bis 23. Dezember 2026):** Findet das Gericht, dass die unterliegende Partei offenbar mutwillig Prozess geführt hat (Wertung), kann es sie auf Antrag der siegenden Partei zur Leistung eines entsprechenden
     Entschädigungsbetrages verurteilen (`besteht`). Nur die siegende Partei kann den Betrag erhalten (OGH RS0041171); ohne ihren Antrag oder wenn der Antragsteller nicht siegt, regelt der Absatz nichts.
     * @key p408/abs1 -/
 def entschaedigungMoeglich (antragDerSiegendenPartei antragstellerObsiegt : Bool) (mutwilligGefuehrt : Wertung) : Ausgang :=
