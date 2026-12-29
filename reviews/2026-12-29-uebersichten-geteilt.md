@@ -24,7 +24,7 @@ Sie mergen wie bisher. `tools/uebersicht_nachziehen.py` löst im angehaltenen Me
 Meldepflichten und die Prüfsumme des Fließtextes und lässt die Tests laufen. `site/befunde.md` und `CORRECTIONS.md` werden mit
 `merge=union` vereinigt. Versuch mit vier offenen Branches nacheinander: der erste glatt, der zweite vollständig gelöst; beim
 dritten und vierten bleiben die Reihenfolge der Fristenzeilen (Test rot), beim vierten zusätzlich eine Konfliktstelle im Test
-der Meldepflichten von Hand. Diese Konflikte entstehen auch ohne den Umbau.
+der Meldepflichten von Hand. Für den zweiten Branch ist geprüft, dass seine Konflikte auch ohne den Umbau entstehen.
 
 ## Nachweise
 
