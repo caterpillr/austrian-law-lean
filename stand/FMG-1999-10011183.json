@@ -1,0 +1,47 @@
+{
+  "gesetzesnummer": "10011183",
+  "indizes": [
+    "80/04 Wettbewerbsrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "FMG 1999",
+      "gesetzesnummer": "10011183",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "NOR40224915",
+      "hash": "sha256:b8f4319681388db1d669945f25c9de5fba2232ee48d771153047aa50a2651bf0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "historisch": [
+        "NOR40152546",
+        "NOR40033589",
+        "NOR40152413"
+      ],
+      "dateien": [
+        "AustrianLawLean/FMG1999/Strafen.lean",
+        "AustrianLawLean/Fragen/TiereFutter.lean"
+      ],
+      "notiz": "Abs 1 Strafrahmen 7 270 €, gleich seit 20.7.2002 (NOR40033589, NOR40152413, NOR40152546, NOR40224915); Verfolgungsfrist in Abs 2 bis 24.7.2020"
+    },
+    {
+      "kurz": "FMG 1999",
+      "gesetzesnummer": "10011183",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR40224912",
+      "hash": "sha256:df7c170d30e3354fd3886dec08504cd2be3f9897b7b9716b2a1954bdf04c560b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "historisch": [
+        "NOR40033586",
+        "NOR12143661"
+      ],
+      "dateien": [
+        "AustrianLawLean/FMG1999/Aufbewahrung.lean",
+        "AustrianLawLean/Fragen/TiereFutter.lean"
+      ],
+      "notiz": "Abs 2 drei Jahre Aufbewahrung; gleich in NOR40033586 (20.7.2002 bis 24.7.2020) und NOR12143661 (24.7.1999 bis 19.7.2002)"
+    }
+  ]
+}

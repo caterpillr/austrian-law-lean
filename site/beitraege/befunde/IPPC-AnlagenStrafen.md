@@ -1,0 +1,2 @@
+## Neu, noch nicht eingeordnet
+- **Strafrahmen gelten erst ab der Fassung, die das Modell kennt.** Für Taten vor dem 27. April 2021 (Burgenland), 1. August 2021 (Kärnten) und 19. Mai 2022 (Wien) antwortet das Modell nicht mit einer Strafe nach der heutigen Norm. Die Z 5a des burgenländischen Gesetzes verweist auf einen Paragraphen, der seit 30. Dezember 2025 entfallen ist: die Antwort zu Z 5a bleibt deshalb offen.

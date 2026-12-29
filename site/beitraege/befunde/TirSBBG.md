@@ -1,0 +1,2 @@
+## Neu, noch nicht eingeordnet
+- **Tirol: „darf nur“ ist eine notwendige Bedingung, kein „ja“.** Die Berufsbezeichnungen der Sozialbetreuung (§ 5, § 8, § 11 Tiroler SBBG) verlangen 18 Jahre, Eignung und Vertrauenswürdigkeit. Das Modell gibt deshalb nie „ja“, sondern „nein“ oder „offen“. Die Module der Ausbildungsverordnung ergeben genau die Stunden des Gesetzes (1 200, 600 und 1 800 Unterrichtseinheiten). Beim Fach BB zählen die 48 Stunden der integrierten Basisversorgung zu den 1 200 Praktikumsstunden.

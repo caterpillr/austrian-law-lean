@@ -1,0 +1,26 @@
+{
+  "gesetzesnummer": "20003102",
+  "indizes": [
+    "86/01 Veterinärrecht allgemein"
+  ],
+  "normen": [
+    {
+      "kurz": "TMG",
+      "gesetzesnummer": "20003102",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40146589",
+      "hash": "sha256:be92d3d5a6000b10290a59d0289f97e8d77e1f45575e4c98b6c272ee2d97d821",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/TMatG/Strafen.lean",
+        "AustrianLawLean/Fragen/TiereFutter.lean"
+      ],
+      "notiz": "Strafrahmen 15 000 Euro; derselbe Rahmen und Vorrang 1.1.2004 bis 11.1.2013 (NOR40048335)",
+      "historisch": [
+        "NOR40048335"
+      ]
+    }
+  ]
+}
