@@ -57,7 +57,7 @@ für Verwendungsänderungen vor dem 4. Jänner 2020 `offen`.
 
 ## Befunde
 
-* **Eine Höherstufung um zwei Klassen ist auf Probe (`probejahr_grenze`):** Sie gilt ein Jahr als befristet; ändert die
+* **Eine Höherstufung um zwei Klassen ist auf Probe (`hoeherstufung_probejahr_grenze`):** Sie gilt ein Jahr als befristet; ändert die
   Gemeinde innerhalb des Jahres nichts, wird sie unbefristet.
 * **Die Anrechnung allein verschiebt den Stichtag nie nach vorne (`hoeherstufung_nie_frueher`):** Die Sonderregel für die
   Stufe 1 kann ihn dagegen nach vorne setzen (`neuer_stichtag_grenze`). Anrechenbar ist höchstens die
@@ -300,10 +300,10 @@ def wahrungBleibt (hoeherUndMehr : Bool) (g : Gruende) : Wertung :=
 /-! ## Sätze -/
 
 /-- § 128 Abs 1: Die angerechnete Zeit ist nie mehr als die geforderte. -/
-theorem anrechnung_hoechstens (gefordert : Nat) (z : List (Nat × Nat)) : anrechnung gefordert z ≤ gefordert :=
+theorem anrechnung_hoechstens_gefordert (gefordert : Nat) (z : List (Nat × Nat)) : anrechnung gefordert z ≤ gefordert :=
   Nat.min_le_left _ _
 
-example : anrechnung 365 [(4, 1000)] ≤ 365 := anrechnung_hoechstens 365 [(4, 1000)]
+example : anrechnung 365 [(4, 1000)] ≤ 365 := anrechnung_hoechstens_gefordert 365 [(4, 1000)]
 
 /-- § 128 Abs 1: Der verschobene Stichtag liegt nie vor dem alten: Er liegt um genau so viele Tage später, als von der
     geforderten Erfahrungszeit nicht angerechnet werden (in der Lesart von `verschobenerStichtag`). -/
@@ -403,7 +403,7 @@ theorem wahrung_grenzen :
       wahrungBleibt false { musterOhneGrund with befristungEndet := true } = .ja := by decide
 
 /-- § 117 Abs 4: zwei Klassen höher: am Tag vor dem Jahrestag befristet, am Jahrestag nicht mehr; eine Klasse höher nie. -/
-theorem probejahr_grenze :
+theorem hoeherstufung_probejahr_grenze :
     alsBefristet 8 10 ⟨2026, 3, 1⟩ ⟨2027, 2, 28⟩ = some true ∧ alsBefristet 8 10 ⟨2026, 3, 1⟩ ⟨2027, 3, 1⟩ = some false ∧
       alsBefristet 8 9 ⟨2026, 3, 1⟩ ⟨2026, 4, 1⟩ = some false ∧ alsBefristet 8 10 ⟨2019, 12, 31⟩ ⟨2020, 1, 1⟩ = none := by
   decide +kernel
@@ -416,7 +416,7 @@ example : alsBefristet 7 8 ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ ≠ some true := ei
 
 /-- § 117 Abs 2: Ohne einen der Fälle und bei unzumutbarer Änderung im Einzelfall nicht ohne Zustimmung; mit derselben
     Modellfunktion zulässig. -/
-theorem zustimmung_grenze :
+theorem wechsel_zustimmung_grenze :
     ohneZustimmungZulaessig ⟨2026, 3, 1⟩ ⟨false, .nein, false, .nein⟩ .nein = .nein ∧
       ohneZustimmungZulaessig ⟨2026, 3, 1⟩ ⟨true, .nein, false, .nein⟩ .nein = .ja ∧
       ohneZustimmungZulaessig ⟨2026, 3, 1⟩ ⟨false, .nein, false, .nein⟩ .offen = .offen := by decide

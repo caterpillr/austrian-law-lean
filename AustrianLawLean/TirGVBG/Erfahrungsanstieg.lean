@@ -207,7 +207,7 @@ example : jahreBis 3 = jahreBis 2 + 2 := zwei_jahre_je_stufe 2 (by decide) (by d
 example : jahreBis 10 = jahreBis 9 + 3 := drei_jahre_je_stufe 9 (by decide) (by decide)
 
 /-- § 123: Die Stufe liegt immer zwischen 1 und 14. -/
-theorem stufe_grenzen (n : Nat) (s t : Datum) (k : Nat) (h : stufeAm n s t = some k) : 1 ≤ k ∧ k ≤ 14 := by
+theorem erfahrungsstufe_grenzen (n : Nat) (s t : Datum) (k : Nat) (h : stufeAm n s t = some k) : 1 ≤ k ∧ k ≤ 14 := by
   unfold stufeAm at h
   split at h
   · cases h
