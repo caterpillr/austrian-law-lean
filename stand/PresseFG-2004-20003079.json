@@ -1,0 +1,125 @@
+{
+  "gesetzesnummer": "20003079",
+  "indizes": [
+    "16/01 Medien, Presseförderung"
+  ],
+  "normen": [
+    {
+      "kurz": "PresseFG 2004",
+      "gesetzesnummer": "20003079",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40257606",
+      "hash": "sha256:0afd147682d7cea7eea53d48ca535e1f6b6af4f22cd4bceb6a26777ce7ca9d49",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/PresseFG/Foerderung.lean"
+      ]
+    },
+    {
+      "kurz": "PresseFG 2004",
+      "gesetzesnummer": "20003079",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40257607",
+      "hash": "sha256:c81aa10de0e1538d6466e70da3c31f891216021640e778bbd1c78130b9e8ef57",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/PresseFG/Foerderung.lean"
+      ]
+    },
+    {
+      "kurz": "PresseFG 2004",
+      "gesetzesnummer": "20003079",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40257608",
+      "hash": "sha256:812b463142137c0e5030a3477d0ede6f3705b631336c9fb104c99762df6daea2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/PresseFG/Foerderung.lean"
+      ]
+    },
+    {
+      "kurz": "PresseFG 2004",
+      "gesetzesnummer": "20003079",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40048052",
+      "hash": "sha256:5636d6d61594cc1b86239141ce0b4e5d31e9fa1d96b1bf540456e0278e2649ea",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/PresseFG/Foerderung.lean"
+      ]
+    },
+    {
+      "kurz": "PresseFG 2004",
+      "gesetzesnummer": "20003079",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40048053",
+      "hash": "sha256:09bfc9070a077a5344d07435d9485290f686cb0f66c8f0c8cc721d5ec9652fcf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/PresseFG/Foerderung.lean"
+      ]
+    },
+    {
+      "kurz": "PresseFG 2004",
+      "gesetzesnummer": "20003079",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40048054",
+      "hash": "sha256:91733683823266cb1f3c6a6a93b79c1310254fcb697c31b6a1eb508cd2f30779",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/PresseFG/Foerderung.lean"
+      ]
+    },
+    {
+      "kurz": "PresseFG 2004",
+      "gesetzesnummer": "20003079",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40162280",
+      "hash": "sha256:3f7c0c4c87f637a11c1d02eb044bafba13bd0fef5e0d1c9cdf3749fb6888e830",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/PresseFG/Foerderung.lean"
+      ]
+    },
+    {
+      "kurz": "PresseFG 2004",
+      "gesetzesnummer": "20003079",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40257610",
+      "hash": "sha256:1eb5c8a2905b8ce8624e783391d9729824a5d31dac7c6ec8e5def2e6b14049f2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/PresseFG/Foerderung.lean"
+      ]
+    },
+    {
+      "kurz": "PresseFG 2004",
+      "gesetzesnummer": "20003079",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40257613",
+      "hash": "sha256:6b1ac90a37b9793027745350c74e8331d51c85caea59dcb9bd95490be1482fd8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/PresseFG/Foerderung.lean"
+      ]
+    }
+  ]
+}
