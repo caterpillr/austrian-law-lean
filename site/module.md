@@ -3734,6 +3734,8 @@
 | [`NOeWLAG/Anschlusszwang.lean`](AustrianLawLean/NOeWLAG/Anschlusszwang.lean) | §§ 1, 2 NÖ WLAG | `grenze_50m_zwang`, `feststehend_schlaegt_offen_noeAnschluss` |
 | [`NOeWLAG/Strafen.lean`](AustrianLawLean/NOeWLAG/Strafen.lean) | § 12 NÖ WLAG | `nur_z3_niedrigste_stufe` |
 | [`NOeWLAG/WCSpuelung.lean`](AustrianLawLean/NOeWLAG/WCSpuelung.lean) | §§ 2a, 13 Abs 4 NÖ WLAG | `voraussetzungen`, `uebergang_abgelaufen` |
+| [`NOeWVTriesting/Gebuehren.lean`](AustrianLawLean/NOeWVTriesting/Gebuehren.lean) | §§ 5, 21 bis 25, 27 Triestingtal-Verband | `stimmen`, `bereitstellungsgebuehr`, `tarifpost`, `wohnhausanlage` |
+| [`NOeWVTriesting/Strafen.lean`](AustrianLawLean/NOeWVTriesting/Strafen.lean) | §§ 29, 33 und 33a Triestingtal-Verband | `anzeigeVerpasst`, `strafbar`, `hoechstbetrag` |
 | [`NotariatsaktsG/Pflicht.lean`](AustrianLawLean/NotariatsaktsG/Pflicht.lean) | § 1 Notariatsaktsgesetz (Ehepakte, Verträge zwischen Ehegatten, Schenkung ohne Übergabe, Blinde) | `ehegattenvertrag_braucht_notariatsakt`, `schenkung_mit_uebergabe_ohne` |
 | [`NotPG/Pruefung.lean`](AustrianLawLean/NotPG/Pruefung.lean) | §§ 2, 6, 9, 10, 16, 18, 19, 23 bis 25 NPG (Teilprüfungen der Notariatsprüfung, Termine, Verhinderung, Abstimmung, Wiederholung) | `zehn_tage_gegensatz`, `gegen_beide_notare_nie`, `zwei_oder_drei_antritte` |
 | [`NoVAG/Abgabe.lean`](AustrianLawLean/NoVAG/Abgabe.lean) | §§ 1, 3, 4, 5, 6 Abs 9 NoVAG, VwGH Ro 2024/15/0031 | `elektro_nie_steuerpflichtig`, `verguetung_unter_einem_fuenftel`, `nova_nicht_in_ust` |
@@ -3788,6 +3790,7 @@
 | [`OFG/Rentenfuersorge.lean`](AustrianLawLean/OFG/Rentenfuersorge.lean) | §§ 11 Abs 2, 5, 6, 10, 11, 12 und 12a OFG | `unterhaltsrente_2026`, `alleinstehend_ohne_opferrente_ohne_einkommen`, `sterbegeld_2026` |
 | [`OFG/Tatbestaende.lean`](AustrianLawLean/OFG/Tatbestaende.lean) | §§ 1 Abs 1 bis 4 und 15 Abs 1 und 5 OFG | `lit_d_bis_j_grenzen`, `hinterbliebene_lit`, `wohnsitz_zehn_jahre`, `erloeschen_kinder` |
 | [`OFG/Verfahren.lean`](AustrianLawLean/OFG/Verfahren.lean) | §§ 3 Abs 2, 16 Abs 3 und 18 Abs 6, 10, 12, 13 Satz 3, 14 und 15 OFG | `jahresfristen_enden`, `rueckwirkung_nach_frist` |
+| [`OoeAbgG/Strafen.lean`](AustrianLawLean/OoeAbgG/Strafen.lean) | §§ 10 bis 12 und 14 Oö. AbgG | `hoechstbetrag`, `OoeAbgG.Strafen.sonstigeAbgabe`, `hinterziehung` |
 | [`OoeAufzG/Betrieb.lean`](AustrianLawLean/OoeAufzG/Betrieb.lean) | §§ 7, 8, 10, 14, 15 Oö. Aufzugsgesetz 1998, §§ 6, 8 bis 11 Oö. Aufzugsverordnung 2010 (Benützung, Mängel, Sperre, Kontrolle, Strafe) | `untersagt_in_der_frist`, `sperre_bei_jedem_grund`, `vier_monate_nur_mit_abs3` |
 | [`OoeAufzG/Pruefung.lean`](AustrianLawLean/OoeAufzG/Pruefung.lean) | §§ 6, 10 Oö. Aufzugsverordnung 2010, § 8 Oö. Aufzugsgesetz 1998 (Abstände, Anordnung, Toleranz) | `intervall`, `rechtzeitig`, `anordnung_nur_strenger` |
 | [`OoeAufzG/Sicherheitspruefung.lean`](AustrianLawLean/OoeAufzG/Sicherheitspruefung.lean) | § 6a Oö. Aufzugsverordnung 2010 (Fristen der sicherheitstechnischen Prüfung) | `fristJahre_monoton`, `nach_der_spaeteren_frist_zu_spaet`, `sicherheitspruefung_lesarten_weichen_ab` |
@@ -5059,6 +5062,7 @@
 | [`TilgG/Anschluss.lean`](AustrianLawLean/TilgG/Anschluss.lean) | § 1 TilgG 1972 mit § 13 GewO und § 8 WaffG, VwGH Ra 2021/21/0071, Ra 2020/04/0083 | `getilgt_schliesst_nicht_aus`, `gewerbeausschluss_endet_nach_fuenf_jahren`, `getilgt_ohne_waffenrechtliche_wirkung` |
 | [`TilgG/Auskunft.lean`](AustrianLawLean/TilgG/Auskunft.lean) | §§ 1, 6 TilgG 1972, §§ 9, 10 StRegG, VwGH 96/01/0985 | `getilgt_nie_in_auskunft`, `waffenbehoerde_sieht_beschraenktes`, `alles_oder_nichts`, `besondere_bescheinigung_ignoriert_beschraenkung`, `lebenslang_nie_beschraenkt` |
 | [`TilgG/Tilgungsfrist.lean`](AustrianLawLean/TilgG/Tilgungsfrist.lean) | §§ 1 bis 5 TilgG 1972 | `zweite_verurteilung_verschiebt_tilgung`, `fristLange_ueber_einzel`, `kurze_verlaengern_nicht`, `untilgbar_blockiert_gruppe`, `getilgt_monoton` |
+| [`TirAbgG/Strafen.lean`](AustrianLawLean/TirAbgG/Strafen.lean) | §§ 7 bis 9 und § 13 Tir. AbgG | `hoechstbetrag`, `verkuerzungBewirkt`, `selbstberechnet`, `hinterziehung` |
 | [`TirAufzHG/Betrieb.lean`](AustrianLawLean/TirAufzHG/Betrieb.lean) | §§ 9 bis 12, 14, 20 Tiroler Aufzugs- und Hebeanlagengesetz 2012 (Mängelfrist, Sperre, Befreiung, Strafen) | `untersagungsgrund`, `ausserordentlich_kosten`, `hoechststrafeEuro` |
 | [`TirAufzHG/Pruefung.lean`](AustrianLawLean/TirAufzHG/Pruefung.lean) | § 10 Abs 3 Tiroler Aufzugs- und Hebeanlagengesetz 2012 (Intervalle, Toleranz, Stichtag) | `intervall`, `rechtzeitig` |
 | [`TirAufzHG/Sicherheitspruefung.lean`](AustrianLawLean/TirAufzHG/Sicherheitspruefung.lean) | § 17 Tiroler Aufzugsgesetz, §§ 6, 8 Tiroler Aufzugsverordnung 2015 (Fristen nach Baujahr) | `baujahrTermin`, `planungRechtzeitig` |
