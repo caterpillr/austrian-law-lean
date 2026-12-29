@@ -2568,6 +2568,7 @@ import AustrianLawLean.Fragen.Parken
 import AustrianLawLean.Fragen.Parteienfinanzierung
 import AustrianLawLean.Fragen.ParteienMeldung
 import AustrianLawLean.Fragen.ParteienSpendenGrenzen
+import AustrianLawLean.Fragen.PatientenEntschaedigungLaender
 import AustrianLawLean.Fragen.Patientenrechte
 import AustrianLawLean.Fragen.Pensionskasse
 import AustrianLawLean.Fragen.PensionskasseErtrag
@@ -4929,6 +4930,7 @@ import AustrianLawLean.SbgOBG.Strafen
 import AustrianLawLean.SbgOBG.Verfahren
 import AustrianLawLean.SbgOeffnV.Ergaenzung
 import AustrianLawLean.SbgOeffnV.Offenhaltezeiten
+import AustrianLawLean.SbgPatEG.Entschaedigung
 import AustrianLawLean.SbgPFG.Foerderung
 import AustrianLawLean.SbgPFG.Fraktionen
 import AustrianLawLean.SbgPFG.Verwendung
@@ -5414,6 +5416,7 @@ import AustrianLawLean.StmkOBG.Bewilligung
 import AustrianLawLean.StmkOBG.Strafen
 import AustrianLawLean.StmkOeffnV.Ergaenzung
 import AustrianLawLean.StmkOeffnV.Offenhaltezeiten
+import AustrianLawLean.StmkPatEG.Entschaedigung
 import AustrianLawLean.StmkProstG.Betrieb
 import AustrianLawLean.StmkProstG.Querschnitt
 import AustrianLawLean.StmkProstG.Verfahren
@@ -5880,6 +5883,7 @@ import AustrianLawLean.TirNSchG.Baeume
 import AustrianLawLean.TirOBG.Bewilligung
 import AustrianLawLean.TirOBG.Strafen
 import AustrianLawLean.TirOBG.Verfahren
+import AustrianLawLean.TirPatEG.Entschaedigung
 import AustrianLawLean.TirSG.Pflichten
 import AustrianLawLean.TirSG.Sammlung
 import AustrianLawLean.TirStrG.Anrainer
