@@ -14,6 +14,7 @@ import AustrianLawLean.FAGG.DiagrammRuecktritt
 import AustrianLawLean.KSchG.DiagrammLieferung
 import AustrianLawLean.MRG.DiagrammKuendigung
 import AustrianLawLean.MRG.DiagrammBefristung
+import AustrianLawLean.MRG.DiagrammMiethoehe
 import AustrianLawLean.VStG.DiagrammStrafzettel
 import AustrianLawLean.AVG.DiagrammBescheid
 import AustrianLawLean.ZustG.DiagrammHinterlegung
@@ -132,6 +133,9 @@ def beispiele : List (String × Diagramm) :=
     ("befristung-dauer", MRG.DiagrammBefristung.dauerDiagramm),
     ("befristung-abgelaufen", MRG.DiagrammBefristung.abgelaufenDiagramm),
     ("befristung-frueher", MRG.DiagrammBefristung.frueherDiagramm),
+    ("miethoehe-geltung", MRG.DiagrammMiethoehe.geltungDiagramm),
+    ("miethoehe-hoehe", MRG.DiagrammMiethoehe.hoeheDiagramm),
+    ("miethoehe-frist", MRG.DiagrammMiethoehe.fristDiagramm),
     ("ruecktritt", FAGG.DiagrammRuecktritt.diagramm),
     ("ruecktritt-ausnahme", FAGG.DiagrammRuecktritt.ausnahmeDiagramm),
     ("ruecktritt-frist", FAGG.DiagrammRuecktritt.fristDiagramm),

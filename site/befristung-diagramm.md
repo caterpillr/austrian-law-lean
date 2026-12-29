@@ -28,7 +28,7 @@ Ihr Mietvertrag hat ein festes Ende? Hier sehen Sie, ob er an diesem Tag wirklic
 * **Eine unwirksame Befristung hilft, aber bindet auch.** Der Vermieter kann Sie nicht durch bloßen Zeitablauf loswerden. Sie können vor dem vereinbarten Ende aber meist auch nicht einfach kündigen.
 * **Früher gehen.** Bei wirksamer Befristung kündigen Sie frühestens nach einem Jahr mit drei Monaten Frist. Kein Vertrag darf das einschränken. Eine Kündigung vor Ablauf des Jahres gilt trotzdem und wirkt zum ersten erlaubten Termin.
 * **Weiterwohnen.** Nach dem ersten Ablauf verlängert sich der Vertrag nur einmal. Danach ist er unbefristet. Eine klare Ablehnung des Vermieters rund um das Ende kann das verhindern.
-* **Die Miete.** Befristete Wohnungen im vollen Anwendungsbereich haben einen Abschlag auf die Miete. Die Überprüfung hat eigene Fristen. Siehe [Mietwohnung](miete-diagramme.md).
+* **Die Miete.** Befristete Wohnungen im vollen Anwendungsbereich haben einen Abschlag auf die Miete. Die Überprüfung hat eigene Fristen. Siehe [Wie hoch darf die Miete sein?](miethoehe-diagramm.md).
 * **Hilfe holen.** Mietervereine und Arbeiterkammer prüfen Verträge.
 
 ## Nicht im Baum

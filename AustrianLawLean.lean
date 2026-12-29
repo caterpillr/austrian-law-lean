@@ -4341,6 +4341,7 @@ import AustrianLawLean.MRG.BestimmungenBestehendeMietvertraegeAllaussagen
 import AustrianLawLean.MRG.BetriebskostenUmstellungVerteilungsschluessel
 import AustrianLawLean.MRG.DiagrammBefristung
 import AustrianLawLean.MRG.DiagrammKuendigung
+import AustrianLawLean.MRG.DiagrammMiethoehe
 import AustrianLawLean.MRG.Eintritt
 import AustrianLawLean.MRG.ExekutionPfandrecht
 import AustrianLawLean.MRG.Gemeinschaftsanlagen
