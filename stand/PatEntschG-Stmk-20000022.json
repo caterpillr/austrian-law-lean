@@ -1,6 +1,9 @@
 {
   "land": "Steiermark",
   "gesetzesnummer": "20000022",
+  "indizes": [
+    "9445 Patientenrechte, Patientenvertretung"
+  ],
   "normen": [
     {
       "kurz": "PatEntschG Stmk",

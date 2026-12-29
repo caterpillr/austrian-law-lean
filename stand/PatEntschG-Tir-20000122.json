@@ -1,6 +1,9 @@
 {
   "land": "Tirol",
   "gesetzesnummer": "20000122",
+  "indizes": [
+    "9440 Krankenanstalt, Spital"
+  ],
   "normen": [
     {
       "kurz": "PatEntschG Tir",
