@@ -49,7 +49,7 @@ def linkRW : String := docs `AustrianLawLean.RichtWG.Richtwert `AustrianLawLean.
 
 /-- Lage zu allen drei Bildern; alles darf unbekannt sein. -/
 structure Lage where
-  gbv : Wertung := .nein
+  gbv : Wertung := .offen
   /-- Liegt eine Vollausnahme nach § 1 Abs 2 vor? -/
   ausnahme : Wertung := .offen
   /-- Liegt ein Fall der Teilanwendung nach § 1 Abs 4 vor? -/

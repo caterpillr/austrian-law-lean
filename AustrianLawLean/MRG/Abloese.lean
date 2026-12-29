@@ -251,9 +251,7 @@ def verjaehrungJahre (gegenAbs1 : Bool) : Nat :=
 
 /-- § 27 Abs 3 Satz 3 MRG: Ist der Rückforderungsanspruch aus einer verbotenen Ablöse (Abs 1) am Tag `antrag` verjährt? Die
     Verjährung beginnt mit der Zahlung (OGH RS0034454, `ECLI:AT:OGH0002:1992:RS0034454`) und dauert zehn Jahre. Hemmung und
-    Unterbrechung sind nicht berücksichtigt; an einem Wochenende oder Feiertag am Ende ist die Verschiebung nicht berücksichtigt.
-
-    * @key p27/abs3/satz3 -/
+    Unterbrechung sind nicht berücksichtigt; an einem Wochenende oder Feiertag am Ende ist die Verschiebung nicht berücksichtigt. -/
 def rueckforderungVerjaehrt27 (zahlung antrag : Grundlagen.Datum) : Bool :=
   Grundlagen.Datum.lt (zahlung.plusJahre (verjaehrungJahre true)) antrag
 

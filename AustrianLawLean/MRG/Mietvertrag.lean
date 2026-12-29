@@ -460,9 +460,7 @@ open AustrianLawLean.Grundlagen (Datum)
     die dreimonatige Frist ab dem Zugang noch offen war und der nicht vor dem sechzehnten Monat liegt (ein
     Jahr Bestand, dann drei Monate Frist; vor Ablauf des Jahres zugegangene Kündigungen wirken zu diesem
     frühesten Termin, OGH RS0134093, § 33 Abs 1 analog). `beginn` ist der Beginn der ursprünglich
-    vereinbarten Vertragsdauer.
-
-    * @key p29/abs2 -/
+    vereinbarten Vertragsdauer. -/
 def endeKuendigungBefristet29 (beginn zugang : Datum) : Datum :=
   let a := zugang.plusMonate 3
   let b := beginn.plusMonate 15
@@ -482,10 +480,7 @@ inductive NachAblauf where
 
 /-- § 29 Abs 3 lit b MRG: Wird der Vertrag nach Ablauf weder verlängert noch aufgelöst, gilt er einmalig als
     erneuert; läuft auch diese Zeit ab, ohne dass er aufgelöst wird, als unbefristet. `aufgeloest` ist die
-    Wertung, ob rechtzeitig abgelehnt oder geklagt wurde (§ 569 ZPO, OGH RS0032952).
-
-    * @key p29/abs3/litb/satz1
-    * @key p29/abs3/litb/satz2 -/
+    Wertung, ob rechtzeitig abgelehnt oder geklagt wurde (§ 569 ZPO, OGH RS0032952). -/
 def nachAblauf29 (aufgeloest : Wertung) (schonEinmalErneuert : Bool) : NachAblauf :=
   match aufgeloest with
   | .ja => .beendet

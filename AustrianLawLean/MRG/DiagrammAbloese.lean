@@ -72,9 +72,12 @@ structure Lage where
   /-- Bild 2: Nachträglich etwas unterschrieben (Verzicht, Anerkenntnis)? -/
   unterschrieben : Wertung := .offen
   /-- Bild 2: Datum der Zahlung. -/
-  zahltag : Option Datum := none
+  zahltag : Option Datum
   /-- Bild 2: Heute. -/
   heute : Datum := ⟨2026, 12, 29⟩
+
+/-- Ausgangslage der Sätze: alles offen, Zahltag unbekannt. -/
+def basis : Lage := { zahltag := none }
 
 private def rechtzeitig (l : Lage) : Bool :=
   match l.zahltag with
@@ -157,7 +160,7 @@ def rueckDiagramm : Diagramm := zeichnen "Ablöse bezahlt: bis wann zurückforde
 /-- **Befund:** Bei Möbelablöse sagt das Bild ‚erlaubt‘ genau dann, wenn das Modell nichts Verbotenes findet, und ‚verboten‘, wenn das Modell
 einen Überschuss über den Gegenwert findet (Wertung aus den Beträgen). -/
 theorem abloese_wie_modell (leistung wert : Nat) :
-    auswerten ({ gilt := .ja, zweck := .einrichtung, wertGedeckt := if leistung ≤ wert then .ja else .nein } : Lage) erlaubtBaum =
+    auswerten ({ basis with gilt := .ja, zweck := .einrichtung, wertGedeckt := if leistung ≤ wert then .ja else .nein } : Lage) erlaubtBaum =
       if verboten { art := .uebernahmeAbloese, leistung := leistung, gegenleistung := wert } = .nein then BlattV.einrichtungErlaubt else BlattV.einrichtungZuviel := by
   have h : (verboten { art := .uebernahmeAbloese, leistung := leistung, gegenleistung := wert } = .nein) ↔ leistung ≤ wert := by
     simp only [verboten, AustrianLawLean.MRG.Abloese.verbotenerBetrag, Nat.add_zero, Wertung.ofBool]
@@ -165,23 +168,23 @@ theorem abloese_wie_modell (leistung wert : Nat) :
     · simp [hb]; omega
     · simp [hb]; omega
   by_cases hw : leistung ≤ wert
-  · rw [ite_eq_left (h.mpr hw)]; simp [auswerten, erlaubtBaum, nurJa, hw]
-  · rw [ite_eq_right (fun hn => hw (h.mp hn))]; simp [auswerten, erlaubtBaum, nurJa, hw]
+  · rw [ite_eq_left (h.mpr hw)]; simp [basis, auswerten, erlaubtBaum, nurJa, hw]
+  · rw [ite_eq_right (fun hn => hw (h.mp hn))]; simp [basis, auswerten, erlaubtBaum, nurJa, hw]
 
 /-- **Befund:** Bei Zahlung und ohne nachträgliche Unterschrift sagt das zweite Bild ‚rechtzeitig‘ genau dann, wenn das Modell die Verjährung verneint. -/
 theorem frist_wie_modell (z heute : Datum) :
-    auswerten ({ gezahlt := .ja, zahltag := some z, heute := heute } : Lage) rueckBaum =
+    auswerten ({ basis with gezahlt := .ja, zahltag := some z, heute := heute } : Lage) rueckBaum =
       if rueckforderungVerjaehrt27 z heute then BlattR.spaet else BlattR.rechtzeitig := by
-  cases h : rueckforderungVerjaehrt27 z heute <;> simp [auswerten, rueckBaum, nurJa, rechtzeitig, h]
+  cases h : rueckforderungVerjaehrt27 z heute <;> simp [basis, auswerten, rueckBaum, nurJa, rechtzeitig, h]
 
 /-- **Befund:** Jedes Blatt beider Bäume ist erreichbar. -/
 theorem abloese_jedes_blatt :
-    [({ gilt := .nein } : Lage), {}, { gilt := .ja, zweck := .einrichtung, wertGedeckt := .ja }, { gilt := .ja, zweck := .einrichtung, wertGedeckt := .nein },
-      { gilt := .ja, zweck := .einrichtung }, { gilt := .ja }].map (auswerten · erlaubtBaum) =
+    [({ basis with gilt := .nein } : Lage), basis, { basis with gilt := .ja, zweck := .einrichtung, wertGedeckt := .ja }, { basis with gilt := .ja, zweck := .einrichtung, wertGedeckt := .nein },
+      { basis with gilt := .ja, zweck := .einrichtung }, { basis with gilt := .ja }].map (auswerten · erlaubtBaum) =
       [.nichtGilt, .giltOffen, .einrichtungErlaubt, .einrichtungZuviel, .einrichtungOffen, .weiter] ∧
-    [({ zweck := .weichen, nurUmzug := .ja } : Lage), { zweck := .weichen }, { zweck := .verzicht }, { zweck := .makler }, { zweck := .sonst }, {}].map (auswerten · weitereBaum) =
+    [({ basis with zweck := .weichen, nurUmzug := .ja } : Lage), { basis with zweck := .weichen }, { basis with zweck := .verzicht }, { basis with zweck := .makler }, { basis with zweck := .sonst }, basis].map (auswerten · weitereBaum) =
       [.umzug, .weichen, .verzicht, .makler, .sonst, .unklar] ∧
-    [({} : Lage), { gezahlt := .ja, unterschrieben := .ja }, { gezahlt := .ja, zahltag := some ⟨2026, 1, 2⟩ }, { gezahlt := .ja, zahltag := some ⟨2010, 1, 2⟩ }].map (auswerten · rueckBaum) =
+    [(basis : Lage), { basis with gezahlt := .ja, unterschrieben := .ja }, { basis with gezahlt := .ja, zahltag := some ⟨2026, 1, 2⟩ }, { basis with gezahlt := .ja, zahltag := some ⟨2010, 1, 2⟩ }].map (auswerten · rueckBaum) =
       [.noch, .unterschrift, .rechtzeitig, .spaet] := by
   decide
 

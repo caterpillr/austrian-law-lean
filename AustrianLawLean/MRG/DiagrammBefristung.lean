@@ -55,19 +55,19 @@ def linkFrist : String := docs `AustrianLawLean.ZPO.Aufkuendigung560 `AustrianLa
 /-- Lage zu allen drei Bildern; alles darf unbekannt sein. -/
 structure Lage where
   /-- Liegt eine Aufkündigung, ein Übergabsauftrag oder eine Klage vom Gericht vor? -/
-  gericht : Wertung := .nein
+  gericht : Wertung := .offen
   /-- Gilt eine Ausnahme vom Mietrechtsgesetz (§ 1 Abs 2)? -/
-  ausnahme : Wertung := .nein
+  ausnahme : Wertung := .offen
   /-- Ein von beiden unterschriebener Vertrag mit festem Ende? -/
-  schriftlich : Wertung := .ja
+  schriftlich : Wertung := .offen
   /-- Tag des letzten Abschlusses oder der letzten schriftlichen Verlängerung. -/
-  abschluss : Option Datum := none
+  abschluss : Option Datum
   /-- Dauer dieser Befristung in Monaten. -/
-  monate : Option Nat := none
+  monate : Option Nat
   /-- War der Vermieter bei der Befristung kein Unternehmer? -/
   privat : Wertung := .offen
   /-- Gehört die Wohnung einer gemeinnützigen Bauvereinigung? -/
-  gbv : Wertung := .nein
+  gbv : Wertung := .offen
   /-- Bild 2: Hat der Vermieter rechtzeitig abgelehnt oder geklagt? -/
   abgelehnt : Wertung := .offen
   /-- Bild 2: Ist der Vertrag schon einmal ohne neuen Vertrag verlängert worden? -/
@@ -81,7 +81,12 @@ structure Lage where
   /-- Bild 3: Ist seit Beginn ein Jahr vorbei? -/
   jahrVorbei : Wertung := .offen
   /-- Bild 3: Wurde schon schriftlich verlängert? -/
-  schriftlichVerlaengert : Wertung := .nein
+  schriftlichVerlaengert : Wertung := .offen
+
+/-- Ausgangslage der Sätze: keine Post vom Gericht, keine Ausnahme, unterschriebener Vertrag, keine gemeinnützige Wohnung, nicht schriftlich
+verlängert, Datum und Dauer unbekannt. -/
+def basis : Lage :=
+  { gericht := .nein, ausnahme := .nein, schriftlich := .ja, gbv := .nein, schriftlichVerlaengert := .nein, abschluss := none, monate := none }
 
 private def abDatum (d : Datum) (l : Lage) : Bool :=
   match l.abschluss with
@@ -224,7 +229,7 @@ def frueherDiagramm : Diagramm := zeichnen "Befristet gemietet: früher ausziehe
 /-- **Befund:** Im zweiten Bild (Vertrag ohne Ausnahme, unterschrieben) bei bekanntem Datum ab Juli 2000 und bekannter Dauer sagt der Baum genau dann ‚wirksam‘,
 wenn die Dauer die Mindestbefristung des Modells erreicht (bei privatem oder unternehmerischem Vermieter, keine Genossenschaft). -/
 theorem befristung_wie_modell (d : Datum) (hd : Datum.le ⟨2000, 7, 1⟩ d = true) (m : Nat) (p : Bool) :
-    auswerten ({ abschluss := some d, monate := some m, privat := if p then .ja else .nein } : Lage) dauerBaum =
+    auswerten ({ basis with abschluss := some d, monate := some m, privat := if p then .ja else .nein } : Lage) dauerBaum =
       if mindestbefristungAm d (!p) ≤ m then BlattE.wirksam else BlattE.kurz := by
   by_cases hn : Datum.le ⟨2026, 1, 1⟩ d = true
   · have h : mindestbefristungAm d (!p) = if p then 36 else 60 := by
@@ -232,14 +237,14 @@ theorem befristung_wie_modell (d : Datum) (hd : Datum.le ⟨2000, 7, 1⟩ d = tr
     rw [h]
     by_cases h60 : 60 ≤ m
     · have h36 : 36 ≤ m := by omega
-      cases p <;> simp [auswerten, dauerBaum, neuBaum, nurJa, abDatum, dauerAb, dauerUnter, hn, h60, h36]
+      cases p <;> simp [basis, auswerten, dauerBaum, neuBaum, nurJa, abDatum, dauerAb, dauerUnter, hn, h60, h36]
     · by_cases h36 : 36 ≤ m <;> cases p <;>
-        simp [auswerten, dauerBaum, neuBaum, nurJa, abDatum, dauerAb, dauerUnter, hn, h60, h36]
+        simp [basis, auswerten, dauerBaum, neuBaum, nurJa, abDatum, dauerAb, dauerUnter, hn, h60, h36]
   · have h : mindestbefristungAm d (!p) = 36 := by
       simp [mindestbefristungAm, AustrianLawLean.MRG.Uebergang5Milg.neueFassung29, AustrianLawLean.MRG.Uebergang5Milg.stichtag, hn]
     rw [h]
     by_cases h36 : 36 ≤ m <;>
-      simp [auswerten, dauerBaum, altBaum, nurJa, abDatum, dauerAb, dauerUnter, hn, hd, h36]
+      simp [basis, auswerten, dauerBaum, altBaum, nurJa, abDatum, dauerAb, dauerUnter, hn, hd, h36]
 
 private def nachBlatt : NachAblauf → BlattA
   | .beendet => .offen
@@ -250,7 +255,7 @@ private def nachBlatt : NachAblauf → BlattA
 /-- **Befund:** Nach wirksamer Befristung folgt das Bild dem Modell, wenn feststeht, ob der Vermieter abgelehnt hat und ob schon einmal erneuert wurde
 (ein Ende ab 31. Dezember 2025). Ein beendeter Vertrag heißt im Bild ‚offen‘, weil Zeitpunkt und Wortlaut zu prüfen sind. -/
 theorem abgelaufen_wie_modell (a : Wertung) (s : Bool) :
-    auswerten ({ wirksam := .ja, abgelehnt := a, schonErneuert := if s then .ja else .nein, endeNeu := .ja } : Lage) abgelaufenBaum =
+    auswerten ({ basis with wirksam := .ja, abgelehnt := a, schonErneuert := if s then .ja else .nein, endeNeu := .ja } : Lage) abgelaufenBaum =
       nachBlatt (nachAblauf29 a s) := by
   cases a <;> cases s <;> decide
 
@@ -261,17 +266,17 @@ theorem frueher_frist (beginn zugang : Datum) (h : Datum.le (zugang.plusMonate 3
 
 /-- **Befund:** Jedes Blatt aller drei Bäume ist erreichbar. -/
 theorem befristung_jedes_blatt :
-    [({ gericht := .ja } : Lage), { ausnahme := .ja }, { schriftlich := .nein }, { schriftlich := .offen }, {}].map (auswerten · endetBaum) =
+    [({ basis with gericht := .ja } : Lage), { basis with ausnahme := .ja }, { basis with schriftlich := .nein }, { basis with schriftlich := .offen }, basis].map (auswerten · endetBaum) =
       [.gericht, .ausnahme, .formfehler, .formOffen, .weiter] ∧
-    [({ abschluss := some ⟨1999, 1, 1⟩ } : Lage), { abschluss := some ⟨2026, 3, 1⟩, monate := some 60 }, { abschluss := some ⟨2026, 3, 1⟩, monate := some 24 },
-      { abschluss := some ⟨2026, 3, 1⟩ }, { abschluss := some ⟨2026, 3, 1⟩, monate := some 48 }, { abschluss := some ⟨2026, 3, 1⟩, monate := some 48, gbv := .ja }].map (auswerten · dauerBaum) =
+    [({ basis with abschluss := some ⟨1999, 1, 1⟩ } : Lage), { basis with abschluss := some ⟨2026, 3, 1⟩, monate := some 60 }, { basis with abschluss := some ⟨2026, 3, 1⟩, monate := some 24 },
+      { basis with abschluss := some ⟨2026, 3, 1⟩ }, { basis with abschluss := some ⟨2026, 3, 1⟩, monate := some 48 }, { basis with abschluss := some ⟨2026, 3, 1⟩, monate := some 48, gbv := .ja }].map (auswerten · dauerBaum) =
       [.datumOffen, .wirksam, .kurz, .dauerOffen, .privatOffen, .gbv] ∧
-    [({ gericht := .ja } : Lage), {}, { wirksam := .ja, abgelehnt := .nein, schonErneuert := .nein, endeNeu := .ja }, { wirksam := .ja, abgelehnt := .nein, schonErneuert := .nein, endeNeu := .nein },
-      { wirksam := .ja, abgelehnt := .nein, schonErneuert := .ja }, { wirksam := .ja, abgelehnt := .ja }].map (auswerten · abgelaufenBaum) =
+    [({ basis with gericht := .ja } : Lage), basis, { basis with wirksam := .ja, abgelehnt := .nein, schonErneuert := .nein, endeNeu := .ja }, { basis with wirksam := .ja, abgelehnt := .nein, schonErneuert := .nein, endeNeu := .nein },
+      { basis with wirksam := .ja, abgelehnt := .nein, schonErneuert := .ja }, { basis with wirksam := .ja, abgelehnt := .ja }].map (auswerten · abgelaufenBaum) =
       [.klage, .zuerstBild1, .erneuert, .erneuertAlt, .unbefristet, .offen] ∧
-    [({ ausnahme := .ja } : Lage), { wirksam := .nein }, {}, { wirksam := .ja, stillVerlaengert := .ja }, { wirksam := .ja, stillVerlaengert := .nein, schriftlichVerlaengert := .ja },
-      { wirksam := .ja, stillVerlaengert := .nein, jahrVorbei := .ja }, { wirksam := .ja, stillVerlaengert := .nein, jahrVorbei := .nein },
-      { wirksam := .ja, stillVerlaengert := .nein }].map (auswerten · frueherBaum) =
+    [({ basis with ausnahme := .ja } : Lage), { basis with wirksam := .nein }, basis, { basis with wirksam := .ja, stillVerlaengert := .ja }, { basis with wirksam := .ja, stillVerlaengert := .nein, schriftlichVerlaengert := .ja },
+      { basis with wirksam := .ja, stillVerlaengert := .nein, jahrVorbei := .ja }, { basis with wirksam := .ja, stillVerlaengert := .nein, jahrVorbei := .nein },
+      { basis with wirksam := .ja, stillVerlaengert := .nein }].map (auswerten · frueherBaum) =
       [.ausnahme, .unwirksam, .wirksamOffen, .jederzeit, .nachVerlaengerung, .jetzt, .vorher, .jahrOffen] := by
   decide
 
