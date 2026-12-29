@@ -1,3 +1,4 @@
+import AustrianLawLean.StmkStrG.Anrainer
 import AustrianLawLean.StmkStrG.Oeffentlichkeit
 import AustrianLawLean.StmkStrG.Traeger
 import AustrianLawLean.StmkStrG.Enteignungsverfahren
@@ -16,16 +17,18 @@ open AustrianLawLean.StmkStrG
 
 /-- **Frage:** Ein Weg in der Steiermark führt als einzige Zufahrt zu bewohnten Häusern. Alle benützen ihn seit 20 Jahren frei, gewidmet
     wurde er nie. Ist er eine öffentliche Straße?
-    **Antwort:** Ja, wenn die Benützung allgemein, ohne Einschränkung und unabhängig vom Willen des Grundeigentümers war (§ 2 Abs 1;
-    zehn Jahre und die einzige Zufahrt nach dem Verwaltungsgerichtshof). -/
+    **Antwort:** Ja, wenn die Benützung ununterbrochen, allgemein, ohne Einschränkung und unabhängig vom Willen des Grundeigentümers war
+    und den Weg nicht nur Leute brauchen, die ohnehin ein eigenes Wegerecht haben (§ 2 Abs 1; zehn Jahre, einzige Zufahrt und
+    Wegerechte nach dem Verwaltungsgerichtshof). -/
 theorem frage_zufahrt_oeffentlich : Oeffentlichkeit.oeffentlich Oeffentlichkeit.musterZufahrt = ja := by decide
 
 /-- **Frage:** Sie benützen in der Steiermark seit 30 Jahren einen Weg über fremden Grund, um bequemer spazieren zu gehen. Niemand hat Sie
     je daran gehindert. Ist der Weg deshalb öffentlich?
-    **Antwort:** Nein. Die lange Benützung allein genügt nicht, es braucht auch ein dringendes Verkehrsbedürfnis (§ 2 Abs 1). -/
+    **Antwort:** Nein. Die lange Benützung allein genügt nicht, es braucht auch ein dringendes Verkehrsbedürfnis (§ 2 Abs 1). Ob Sie
+    ein privates Wegerecht ersessen haben, ist eine andere, hier nicht geprüfte Frage. -/
 theorem frage_spazierweg :
     Oeffentlichkeit.oeffentlich
-      { Oeffentlichkeit.musterZufahrt with uebungMonate := 360, einzigeZufahrtBebaut := false, dringenderBedarf := nein } = nein := by
+      { Oeffentlichkeit.musterZufahrt with uebungMonate := 360, einzigeZufahrt := false, dringenderBedarf := nein } = nein := by
   decide
 
 /-- **Frage:** Sie wollen in der Steiermark ein Fest auf einer öffentlichen Straße feiern und sie dafür absperren. Dürfen Sie das ohne
@@ -48,13 +51,17 @@ theorem frage_vorliebe (wert vorliebe werterhoehung : Nat) :
 
 /-- **Frage:** Der Verkehr auf einer Landesstraße in der Steiermark stört Sie. Haben Sie als Nachbar aus den Vorsorgepflichten beim
     Straßenbau einen Anspruch auf Lärmschutz?
-    **Antwort:** Nein. Diese Vorschrift begründet keine subjektiven Rechte (§ 16a Abs 1). -/
+    **Antwort:** Nein. Diese Vorschrift begründet keine subjektiven Rechte (§ 16a Abs 1). Im
+    Bewilligungsverfahren für einen Straßenbau können Ihre Interessen als Beteiligte dennoch abzuwägen sein (§ 47 Abs 3). -/
 theorem frage_laermschutz : Enteignungsverfahren.nachbarrechtAusVorsorge = false := by decide
 
-/-- **Frage:** Ihre Garage in der Steiermark liegt an einer Straße mit Gehsteig. Brauchen Sie die Zustimmung der Straßenverwaltung, um
-    mit dem Auto über den Gehsteig einzufahren?
-    **Antwort:** Nein, wenn es kein ausdrückliches Verbot gibt: Das ist eine bestimmungsgemäße Benützung (§ 54 Abs 1 nach dem
-    Verwaltungsgerichtshof). -/
-theorem frage_garage : Oeffentlichkeit.gehsteigUeberfahrenBestimmungsgemaess false = some true := by decide
+/-- **Frage:** Sie wollen in der Steiermark an einer Gemeindestraße mit Gehsteig eine neue Zufahrt zu Ihrer Garage anlegen. Brauchen Sie
+    dafür eine Zustimmung?
+    **Antwort:** Ja, die der Gemeinde (§ 25a Abs 1). Das spätere Ein- und Ausfahren mit dem PKW über eine zulässige Zufahrt ist ohne
+    ausdrückliches Verbot keine besondere Benützung, die nochmals eine Zustimmung bräuchte (§ 54 Abs 1 nach dem Verwaltungsgerichtshof).
+    Die Straßenverkehrsordnung ist damit nicht geprüft. -/
+theorem frage_garage :
+    Anrainer.zustimmungVon .gemeindeflaeche true = some .gemeinde ∧
+      Oeffentlichkeit.gehsteigUeberfahrenBestimmungsgemaess false = some true := by decide
 
 end AustrianLawLean.Fragen.StmkStrassenOeffentlich

@@ -28,6 +28,8 @@ Zitate (RIS, Landesrecht Steiermark, Gesetzesnummer 20000068):
 
 Keine Rechtsauskunft. Siehe README.
 
+Annahme aller Funktionen: Die Straße ist keine Bundesstraße (§ 1 Abs 1 nimmt Bundesstraßen aus).
+
 ## Geltungsbeginn
 
 Die Funktionen mit `…Am` nehmen den Stichtag und sagen `none` vor der modellierten Fassung der jeweiligen Bestimmung (§ 8 und § 37:
@@ -36,9 +38,11 @@ nicht gelesen. Die Bestimmungen haben keine Fristen; die COVID-Fristenunterbrech
 
 ## Lesarten
 
-* **§ 11 und Zufahrtstraßen:** § 11 nennt Landesstraßen, Eisenbahn-Zufahrtstraßen und Konkurrenzstraßen, nicht die Zufahrtstraßen
-  (§ 7 Abs 1 Z 2a). § 37 wendet die ‚Bestimmungen über Eisenbahn-Zufahrtstraßen‘ sinngemäß an; ob dazu § 11 gehört, ist offen. Das Modell
-  sagt für die Verwaltung einer Zufahrtstraße `none`.
+* **§ 11 und Zufahrtstraßen:** § 11 nennt die Zufahrtstraßen (§ 7 Abs 1 Z 2a) nicht. § 37 wendet die ‚Bestimmungen über
+  Eisenbahn-Zufahrtstraßen‘ sinngemäß an und weicht nur bei Kostentragung und Erhaltung ab; das Modell folgt dem und gibt die Verwaltung
+  der Landes-Straßenverwaltung. Gegenlesart: § 37 steht im Zusammenhang der Kosten und meint § 11 nicht; dann wäre nichts geregelt.
+* **§ 39 Abs 2 Satz 3:** Verwiesen wird auf die Behörde des § 23 Abs 3. Dessen Vorbehalt für Verpflichtungen aus privatem Rechtstitel, die
+  vor die ordentlichen Gerichte gehören, wird mit übernommen.
 * **§ 8 Abs 4 und 5:** ‚sind aufzulassen‘ ist eine Pflicht, sobald die Straße entbehrlich ist. Abs 5 ist eine Schranke: Beeinträchtigt die
   Auflassung den Zugang der Anlieger, ist sie unzulässig; sonst sagt das Gesetz nicht, dass sie zulässig ist.
 * **§ 43 Abs 2:** ‚sind … neu zu regeln oder ganz aufzuheben‘ ist eine Pflicht bei Antrag und wesentlicher Änderung; welche der beiden
@@ -56,10 +60,11 @@ Bestimmungen nicht abgefragt. OGH, VfGH und LVwG nicht abgefragt.
 
 ## Befunde
 
-* **Ständige Bezüge fallen nicht an (`staendige_bezuege_unerheblich`).**
+* **Der Landtag beschließt nur bei Landesstraßen und nur über Einreihung, Neuanlage und Auflassung (`landtag_gdw`).**
 
 ## Nicht modelliert
 
+* § 14 Abs 2 (Einvernehmen mit der Militärbehörde vor größeren Vorhaben und bei Brücken ab 6 m Lichtweite) ist nicht gerechnet.
 * @nicht-modelliert 20000068/p8/abs4/satz2: Zuführung zu anderen Zwecken oder Überlassung an Gemeinden im Verhandlungsweg (‚können‘)
 * @nicht-modelliert 20000068/p10/satz2-3: Erklärung als selbständiges Straßenbauwerk oder Konkurrenzobjekt (‚können‘)
 * @nicht-modelliert 20000068/p35/satz1: Vorschreibung von Vorschüssen und Anteilen (‚kann‘, Höhe nach Kostenvoranschlag)
@@ -71,7 +76,7 @@ Bestimmungen nicht abgefragt. OGH, VfGH und LVwG nicht abgefragt.
 * @nicht-modelliert 20000068/p45/abs6: entfallen
 -/
 
--- Modultabelle: §§ 8, 10 bis 12, 35, 37 bis 39, 43, 45, 46, 57 Stmk. Landes-Straßenverwaltungsgesetz 1964 (Erklärung, Verwaltung, Kosten und Pflichten je Straßengattung) | `staendige_bezuege_unerheblich`
+-- Modultabelle: §§ 8, 10 bis 12, 35, 37 bis 39, 43, 45, 46, 57 Stmk. Landes-Straßenverwaltungsgesetz 1964 (Erklärung, Verwaltung, Kosten und Pflichten je Straßengattung) | `landtag_gdw`
 
 namespace AustrianLawLean.StmkStrG.Traeger
 
@@ -113,6 +118,12 @@ def beschliesst : Gattung → Massnahme → Organ
 def beschliesstAm (tag : Datum) (g : Gattung) (m : Massnahme) : Option Organ :=
   if Datum.lt tag giltAb2021 then none else some (beschliesst g m)
 
+/-- Der Landtag beschließt genau bei Einreihung, Neuanlage oder Auflassung einer Landesstraße. -/
+theorem landtag_gdw (g : Gattung) (m : Massnahme) :
+    beschliesst g m = .landtagAufAntragDerLandesregierung ↔
+      g = .landesstrasse ∧ (m = .einreihung ∨ m = .neuanlage ∨ m = .auflassung) := by
+  cases g <;> cases m <;> simp [beschliesst]
+
 /-- **§ 8 Abs 4 Satz 1**: Ist die Straße aufzulassen? Für Landes-, Zufahrt-, Eisenbahn-Zufahrt- und Konkurrenzstraßen, sobald sie als solche
     entbehrlich geworden ist; für die anderen Gattungen sagt Abs 4 nichts (`none`).
     @key 20000068/p8/abs4/satz1 -/
@@ -151,7 +162,7 @@ inductive Verwaltung where
   | landesStrassenverwaltung | gemeinde
   deriving DecidableEq, Repr
 
-/-- **§§ 11 und 12**: wer die Straße verwaltet; `none` für Zufahrtstraßen (siehe `## Lesarten`) und für Konkurrenzstraßen mit anderer
+/-- **§§ 11 und 12**: wer die Straße verwaltet (Zufahrtstraßen über § 37, siehe `## Lesarten`); `none` für Konkurrenzstraßen mit anderer
     Vereinbarung.
     @key 20000068/p11
     @key 20000068/p12 -/
@@ -159,7 +170,7 @@ def verwaltung : Gattung → (andereVereinbarung : Bool) → Option Verwaltung
   | .landesstrasse, _ | .eisenbahnZufahrt, _ => some .landesStrassenverwaltung
   | .konkurrenz, false => some .landesStrassenverwaltung
   | .konkurrenz, true => none
-  | .zufahrt, _ => none
+  | .zufahrt, _ => some .landesStrassenverwaltung
   | .gemeindestrasse, _ | .begleitstrasse, _ | .interessentenweg, _ => some .gemeinde
 
 example : bauwerkTeilDerStrasse true false = some true := by decide
@@ -168,7 +179,7 @@ example : bauwerkTeilDerStrasse false false = none := by decide
 example : verwaltung .landesstrasse true = some .landesStrassenverwaltung := by decide
 example : verwaltung .konkurrenz false = some .landesStrassenverwaltung := by decide
 example : verwaltung .konkurrenz true = none := by decide
-example : verwaltung .zufahrt false = none := by decide
+example : verwaltung .zufahrt false = some .landesStrassenverwaltung := by decide
 example : verwaltung .interessentenweg false = some .gemeinde := by decide
 
 /-! ## §§ 35, 37 und 38: Eisenbahn-Zufahrt-, Zufahrt- und Konkurrenzstraßen -/
@@ -207,7 +218,7 @@ structure Ausbaukosten where
     @key 20000068/p38/abs2 -/
 def konkurrenzKosten (k : Ausbaukosten) : Nat := k.bau + k.projektierung + k.reise + k.personalSonstig + k.erhaltungBisAbnahme
 
-/-- Die ständigen Bezüge ändern die Kosten der Konkurrenz nicht. -/
+/-- Die ständigen Bezüge ändern die Kosten der Konkurrenz nicht. Ausgewiesen: folgt unmittelbar aus der Definition. -/
 theorem staendige_bezuege_unerheblich (k : Ausbaukosten) (b : Nat) :
     konkurrenzKosten { k with staendigeBezuege := b } = konkurrenzKosten k := rfl
 
@@ -259,11 +270,12 @@ def erhaltungObliegt : Gattung → Option Verwaltung
 def gemeindeErhaeltVorlaeufig (streit verpflichteterLeistetNicht : Bool) : Option Bool :=
   if streit || verpflichteterLeistetNicht then some true else none
 
-/-- **§ 39 Abs 2 Satz 3** mit **§ 23 Abs 3**: Über Streit entscheidet bei Gemeindestraßen die Bezirksverwaltungsbehörde.
+/-- **§ 39 Abs 2 Satz 3** mit **§ 23 Abs 3**: Über Streit entscheidet bei Gemeindestraßen die Bezirksverwaltungsbehörde; `none`, wenn die
+    Verpflichtung auf einem privaten Rechtstitel beruht, der vor den ordentlichen Gerichten auszutragen ist.
     @key 20000068/p39/abs2/satz3 -/
-def streitbehoerde : Gattung → Option String
-  | .gemeindestrasse | .begleitstrasse => some "Bezirksverwaltungsbehörde"
-  | _ => none
+def streitbehoerde : Gattung → (privatrechtstitelVorGericht : Bool) → Option String
+  | .gemeindestrasse, false | .begleitstrasse, false => some "Bezirksverwaltungsbehörde"
+  | _, _ => none
 
 /-- **§ 43 Abs 2**: Ist eine bestehende Erhaltungsverpflichtung neu zu regeln oder aufzuheben? Auf Antrag eines Beteiligten, wenn sich die
     Verkehrsverhältnisse wesentlich geändert haben.
@@ -278,8 +290,9 @@ example : erhaltungObliegt .konkurrenz = none := by decide
 example : gemeindeErhaeltVorlaeufig true false = some true := by decide
 example : gemeindeErhaeltVorlaeufig false true = some true := by decide
 example : gemeindeErhaeltVorlaeufig false false = none := by decide
-example : streitbehoerde .gemeindestrasse = some "Bezirksverwaltungsbehörde" := by decide
-example : streitbehoerde .zufahrt = none := by decide
+example : streitbehoerde .gemeindestrasse true = none := by decide
+example : streitbehoerde .gemeindestrasse false = some "Bezirksverwaltungsbehörde" := by decide
+example : streitbehoerde .zufahrt false = none := by decide
 example : neuZuRegeln true ja = ja := by decide
 example : neuZuRegeln false ja = nein := by decide
 example : neuZuRegeln true offen = offen := by decide
@@ -296,11 +309,19 @@ structure Lastentraeger where
   deriving DecidableEq, Repr
 
 /-- **§ 45 Abs 1**: Die Kosten tragen Eigentümer und Verkehrsinteressenten; die Gemeinde muss nach Maßgabe ihres Interesses beitragen.
-    Die Höhe entscheidet die Gemeinde (Abs 2). `none` vor dem 26. 11. 2016.
-    @key 20000068/p45/abs1
-    @key 20000068/p45/abs2 -/
+    `none` vor dem 26. 11. 2016.
+    @key 20000068/p45/abs1 -/
 def lastAm (tag : Datum) : Option Lastentraeger :=
   if Datum.lt tag giltAb45 then none else some ⟨true, true⟩
+
+/-- **§ 45 Abs 2**: Wer entscheidet über Ausmaß und Art der Beiträge? Auf Antrag oder von Amts wegen die Gemeinde; sonst `none`.
+    @key 20000068/p45/abs2 -/
+def beitragsentscheidung (antrag vonAmtsWegen : Bool) : Option Verwaltung :=
+  if antrag || vonAmtsWegen then some .gemeinde else none
+
+example : beitragsentscheidung true false = some .gemeinde := by decide
+example : beitragsentscheidung false true = some .gemeinde := by decide
+example : beitragsentscheidung false false = none := by decide
 
 /-- **§ 45 Abs 1** (VwGH 2001/06/0097): Trägt eine Kostenschätzung einen Leistungsbescheid? Eine nicht näher begründete bloße Schätzung
     nicht; sonst sagt der Rechtssatz nichts (`none`).
