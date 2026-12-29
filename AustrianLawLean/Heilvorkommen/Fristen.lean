@@ -121,7 +121,7 @@ def monateZurueck (d : Datum) (n : Nat) : Datum :=
   let m := d.jahr * 12 + (d.monat - 1) - n
   ⟨m / 12, m % 12 + 1, min d.tag (Datum.tageImMonat (m / 12) (m % 12 + 1))⟩
 
-/-- „Mindestens `n` Monate vorher“: Ist die Anzeige am Tag `anzeige` für einen Beginn am Tag `beginn` rechtzeitig?
+/-- Mindestens `n` Monate vorher: Ist die Anzeige am Tag `anzeige` für einen Beginn am Tag `beginn` rechtzeitig?
 `ja`, wenn sie nach beiden Zählweisen (vorwärts von der Anzeige, rückwärts vom Beginn) früh genug ist; `offen`, wenn nur
 eine Zählweise sie trägt oder sie erst bis zum nächsten Werktag nach dem rückwärts gerechneten Tag einlangt
 (**Lesart**, der Text sagt nichts zum freien Tag). Das Frühjahr 2020 ist hier nicht gerechnet. -/
@@ -164,7 +164,7 @@ inductive Analyse where
   | kontrolle
   deriving DecidableEq, Repr
 
-/-- „Mindestens alle zwanzig Jahre eine Vollanalyse und mindestens alle fünf Jahre eine Kontrollanalyse“ (K-HKG § 10
+/-- Mindestens alle zwanzig Jahre eine Vollanalyse und mindestens alle fünf Jahre eine Kontrollanalyse (K-HKG § 10
 Abs 1, NÖ und Oö. HKG § 15 Abs 1, Sbg. HKG § 9 Abs 1, Tir. HKG § 8 Abs 1): spätester Tag der nächsten Analyse nach dem
 Kalender, gerechnet ab der letzten (**Lesart**; ein Ende am freien Tag ist nicht gerechnet). Kärnten braucht für
 Akratopegen keine Vollanalyse (`KHKG.Heilvorkommen.vollanalyseSpaetestens`). -/
@@ -203,7 +203,7 @@ theorem grosseAnalyse_ueberschreiten_erreichen (n l : Nat) (h : grosseAnalyseAbU
 example : grosseAnalyseAbErreichen 100001 0 = true :=
   grosseAnalyse_ueberschreiten_erreichen _ _ (by decide)
 
-/-- Säuerlinge für Badekuren: „genügt eine Menge von 700 mg/kg freies Kohlendioxyd“ (K-HKG § 8 Abs 2 Z 3, Sbg. HKG § 6
+/-- Säuerlinge für Badekuren: Es genügt eine Menge von 700 mg/kg freiem Kohlendioxyd (K-HKG § 8 Abs 2 Z 3, Sbg. HKG § 6
 Abs 4 lit c, NÖ HKG § 6 Abs 2 lit c, Tir. HKG § 6 Abs 5 lit c). -/
 def saeuerlingBadekurGenuegt (mgProKg : Nat) : Bool := decide (700 ≤ mgProKg)
 

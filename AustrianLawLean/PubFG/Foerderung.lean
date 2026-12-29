@@ -321,9 +321,9 @@ def darfAnnehmen (erhalten : Datum) (gefoerdert : Bool) (z : Zuwendung) : Option
 
 /-- § 5a Abs 4 Satz 1: „Spenden sind spätestens vier Monate nach Erhalt dem Spender rückzuerstatten.“ Ist die Rückerstattung
 am Tag `tag` rechtzeitig? Auf einem freien Tag offen bis zum nächsten Werktag (Lesart mit den freien Tagen des § 33 Abs 2
-AVG, also auch 24. Dezember und Karfreitag). `none` vor dem 1. Jänner 2023. -/
+AVG, also auch 24. Dezember und Karfreitag). `none` vor dem 1. Jänner 2023 und für eine Rückerstattung vor dem Erhalt. -/
 def rueckerstattungRechtzeitig (erhalten tag : Datum) : Option Wertung :=
-  if Datum.lt erhalten ⟨2023, 1, 1⟩ then none
+  if Datum.lt erhalten ⟨2023, 1, 1⟩ || Datum.lt tag erhalten then none
   else some (rechtzeitigMitOderOhneVerschiebung (erhalten.plusMonate 4) tag)
 
 /-- Grenzen: am 3. März 2026 erhalten, enden vier Monate am Freitag, 3. Juli 2026; am 4. März erhalten, am Samstag, 4. Juli
@@ -333,7 +333,8 @@ theorem rueckerstattung_grenze :
     rueckerstattungRechtzeitig ⟨2026, 3, 3⟩ ⟨2026, 7, 4⟩ = some nein ∧
     rueckerstattungRechtzeitig ⟨2026, 3, 4⟩ ⟨2026, 7, 6⟩ = some offen ∧
     rueckerstattungRechtzeitig ⟨2026, 3, 4⟩ ⟨2026, 7, 7⟩ = some nein ∧
-    rueckerstattungRechtzeitig ⟨2022, 3, 3⟩ ⟨2022, 4, 3⟩ = none := by
+    rueckerstattungRechtzeitig ⟨2022, 3, 3⟩ ⟨2022, 4, 3⟩ = none ∧
+    rueckerstattungRechtzeitig ⟨2026, 3, 3⟩ ⟨2026, 3, 2⟩ = none := by
   decide +kernel
 
 /-- Beispiel: 150 Euro (15 000 Cent) ohne Gegenleistung sind keine Spende, 150,01 Euro schon. -/
@@ -398,7 +399,7 @@ def tatsachenOk (d : Druckschrift) : Bool :=
 
 /-- § 7 Abs 1 und 2 (Abs 5: eine rechtskräftige Verurteilung lässt die Förderungswürdigkeit trotz `erfuellt` entfallen):
 Feststehende Tatsachen schlagen offene Wertungen. Fehlt eine Tatsache, ist das Ergebnis
-`ausgeschlossen`, auch wenn eine Wertung offen ist. Sonst entscheidet die Kleene-Verknüpfung der drei Wertungen. -/
+`ausgeschlossen`, auch wenn eine Wertung offen ist. Sonst entscheidet die Kleene-Verknüpfung der vier Wertungen. -/
 def voraussetzungen (d : Druckschrift) : Ergebnis :=
   if tatsachenOk d = false then Ergebnis.ausgeschlossen
   else match und d.themaWertung (und d.verbreitungWertung (und d.erforderlichWertung (nicht d.ausschlussWertung))) with

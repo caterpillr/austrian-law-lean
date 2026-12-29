@@ -1,4 +1,4 @@
-# Review: Patientenentschädigung Steiermark, Salzburg, Tirol, Nacharbeit (29. Dezember 2026, Stand 167a28ea3)
+# Review: Patientenentschädigung Steiermark, Salzburg, Tirol, Nacharbeit (29. Dezember 2026)
 
 Geprüft: zuerst die drei Gesetzestexte (`state/topics/patienten-1/`) mit eigenen Grenzfällen, dann die drei Module `Entschaedigung.lean`, `Fragen/PatientenEntschaedigungLaender.lean`, `PRUEFBLATT.md` und das frühere Review.
 `lake build AustrianLawLean.Fragen.PatientenEntschaedigungLaender --wfail` ist grün; Funde 1, 3, 4, 5 und 8 mit `#eval` nachgerechnet. Nicht gelaufen: RIS, ganzes Gate, Mutationstest. Keine `.lean`-Datei geändert.
