@@ -70,3 +70,7 @@ oder der Rentenformel (gleichwertig). Überlebende Datumsgrenzen in `neuBemessun
 * RS0084329 (Unfallkausalität bei der ersten Dauerrente) steht nicht in den abgefragten Trefferlisten und wurde nicht
   gelesen. `neuBemessung` sagt nur, ob neu bemessen werden darf, nichts über den neuen Grad.
 * VwGH und VfGH nicht abgefragt. Kein Gate, kein Vollbau, keine Linkprüfung.
+
+## Gate
+
+Volles Gate am 29. Dezember 2026 auf `267815928`: alle Spalten 0, auch die Negativkontrollen (gelaufen und grün).
