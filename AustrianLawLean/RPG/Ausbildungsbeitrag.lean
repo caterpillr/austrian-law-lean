@@ -39,9 +39,10 @@ knüpft § 18 Abs 4 an den Antrag). Nur `monatsbetragAb2024` und `monatsanspruch
 ## Rechtsprechung
 
 Abgefragt am 28. Dezember 2026 über das RIS (`judikatur "RPG § 17"` und `"RPG § 18"`, bei Vwgh und Justiz, nur Rechtssätze).
-Die Treffer zu „RPG“ sind überwiegend Landes-Raumplanungsgesetze. Einzig ein Rechtssatz des OGH (RS0050734, 10 ObS 424/89,
-Entscheidung vom 11. Mai 1994) nennt „RPG §§ 16, 17“; sein Wortlaut ist nicht gelesen und wird nicht herangezogen. Zu § 18 und
-zur Höhe, Kürzung oder zum Teilbetrag des Ausbildungsbeitrags wurde kein Rechtssatz gefunden. Die Modelle folgen dem Wortlaut.
+Die Treffer zu „RPG“ sind überwiegend Landes-Raumplanungsgesetze. Zu § 18 und zur Höhe, Kürzung oder zum Teilbetrag des
+Ausbildungsbeitrags wurde kein Rechtssatz gefunden. Die Modelle folgen dem Wortlaut. Ein Rechtssatz des OGH nennt §§ 16 und 17:
+
+* OGH **RS0050734** (`ECLI:AT:OGH0002:1990:RS0050734`, 10ObS424/89; 10ObS79/94): »Der Ausbildungsbeitrag des Rechtspraktikanten ist sozialversicherungsrechtlich und steuerrechtlich als Erwerbseinkommen anzusehen.« Er betrifft die Einordnung im Sozialversicherungs- und Steuerrecht, nicht die hier gerechneten Beträge, und ist nicht modelliert.
 
 ## Befunde
 
