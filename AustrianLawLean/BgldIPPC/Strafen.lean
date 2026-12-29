@@ -23,7 +23,8 @@ Keine Rechtsauskunft. Siehe README.
 
 Das Modell hat den Text der Fassung, die seit 27. April 2021 gilt (§ 29 `LBG40023575`). Die Vorfassungen (2007, 2014, 2016, 2020)
 sind nicht gelesen. Für Taten vor dem 27. April 2021 antwortet `strafe` mit `vorFassung`, nicht mit einer Strafe nach dieser
-Fassung. Die Tatzeit ist eine Eingabe (Tag der Tat). Ob eine fortdauernde Tat (etwa das Betreiben ohne Bewilligung) nach dem Stichtag
+Fassung. Annahme: Für Taten vor dem Entfall gilt das Recht der Tatzeit; ein Günstigkeitsvergleich nach § 1 Abs 2 VStG ist nicht modelliert
+(nicht im RIS gelesen). Die Tatzeit ist eine Eingabe (Tag der Tat). Ob eine fortdauernde Tat (etwa das Betreiben ohne Bewilligung) nach dem Stichtag
 noch unter den Text fällt, sagt das Gesetz nicht; das Modell nimmt keine Dauerlesart an und fragt nach dem Tag der Tat.
 
 ## Rechtsprechung
@@ -47,8 +48,10 @@ Keine Entscheidung zu § 29 Bgld. IAG gefunden (Suche nach dem Titel in Vwgh, Lv
 * Der Versuch (hier nicht geregelt), die Verfolgungsverjährung nach § 31 VStG und § 22 VStG (Zuständigkeit im Übrigen).
 * Die Ziffern 3, 4 und 9a hängen an Entscheidungen und Inspektionen, die nicht modelliert sind; Z 15 an der Übergangsbestimmung § 30 Abs 1.
 * § 30 und § 31 (Übergangsbestimmungen für bestehende Anlagen und Betriebe): Fristen 2007 und 2013, nicht modelliert.
-* § 33 Abs 3 bis 10 (Inkrafttreten der Änderungen): Abs 3 nennt § 29 Abs 1 mit Inkrafttreten 1. Jänner 2014, Abs 7 die Z 5a mit LGBl. Nr. 28/2020.
-  Die übrigen Daten der Absätze 4 und 5 sind im Auszug nicht vollständig lesbar und nicht geprüft.
+* § 33 Abs 3 bis 10 (Inkrafttreten der Änderungen): Abs 3 nennt § 29 Abs 1 mit Inkrafttreten 1. Jänner 2014, Abs 4, 5 und 7 nennen § 29 Abs 1
+  bzw. Z 5a (Abs 7: LGBl. Nr. 28/2020), Abs 8 die Änderung der Fassung seit 2021 nicht im Einzelnen; nicht geprüft ist, welche Ziffern
+  des § 29 Abs 1 Abs 8 betrifft.
+* Tilgung von Vorstrafen (VStG) und Günstigkeitsvergleich (§ 1 Abs 2 VStG): nicht geprüft, nicht im RIS gelesen.
 * Die Vorfassungen der Strafnorm (vor dem 27. April 2021).
 * Die Fassungsgrenze 27. April 2021 stammt aus der RIS-Versionsliste; die Kundmachung ist nicht gelesen.
 
@@ -95,12 +98,19 @@ def strafe (stichtag : Datum) (tatbestand gerichtlich : Wertung) : Ergebnis :=
 Lesart: Das Gesetz nennt keinen Tag des Entfalls; der früheste Tag ist die sichere Grenze. -/
 def verweisEntfallen : Datum := ⟨2025, 12, 30⟩
 
-/-- Strafe für Z 5a, die auf den entfallenen § 12a verweist: ab dem frühesten Tag des Entfalls `offen`, davor wie `strafe`. -/
+/-- Strafe für Z 5a, die auf den entfallenen § 12a verweist: ab dem frühesten Tag des Entfalls bleibt nur die Wirkung des
+Verweises offen; ein feststehender Tatbestandsausschluss (`nein`) und die gerichtliche Strafbarkeit (`ja`) gelten wie bei `strafe`.
+Davor wie `strafe`. -/
 def strafeZ5a (stichtag : Datum) (tatbestand gerichtlich : Wertung) : Ergebnis :=
-  if Datum.le verweisEntfallen stichtag then .offen else strafe stichtag tatbestand gerichtlich
+  if Datum.le verweisEntfallen stichtag then
+    (match tatbestand, gerichtlich with
+      | .nein, _ => .keinTatbestand
+      | _, .ja => .gerichtlichStrafbar
+      | _, _ => .offen)
+  else strafe stichtag tatbestand gerichtlich
 
-theorem bgld_z5a_offen_nach_entfall (t : Datum) (h : Datum.le verweisEntfallen t = true) (tb ga : Wertung) :
-    strafeZ5a t tb ga = .offen := by
+theorem bgld_z5a_offen_nach_entfall (t : Datum) (h : Datum.le verweisEntfallen t = true) :
+    strafeZ5a t .offen .nein = .offen := by
   unfold strafeZ5a
   simp [h]
 
@@ -131,6 +141,8 @@ example : strafe ⟨2026, 6, 1⟩ .offen .nein = .offen := by decide
 example : strafe ⟨2026, 6, 1⟩ .ja .offen = .offen := by decide
 
 example : strafeZ5a ⟨2026, 6, 1⟩ .ja .nein = .offen := by decide
+example : strafeZ5a ⟨2026, 6, 1⟩ .nein .offen = .keinTatbestand := by decide
+example : strafeZ5a ⟨2026, 6, 1⟩ .offen .ja = .gerichtlichStrafbar := by decide
 example : strafeZ5a ⟨2025, 12, 29⟩ .ja .nein = .geldstrafeBis 3500 := by decide
 
 end AustrianLawLean.BgldIPPC.Strafen

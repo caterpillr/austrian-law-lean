@@ -22,7 +22,7 @@ theorem frage_bgld_ohne_bewilligung :
 
 open AustrianLawLean.BgldIPPC.Strafen in
 /-- **Frage:** Sie haben in Burgenland im Jahr 2020 eine Anlage ohne Bewilligung betrieben. Gilt schon die heutige Strafnorm?
-**Antwort:** Das ist offen. Für Taten vor dem 27. April 2021 gilt eine Vorfassung des § 29, die nicht gelesen ist. -/
+**Antwort:** Nein, die heutige Fassung gilt erst seit 27. April 2021. Welche Strafe die Vorfassung vorsah, ist hier offen (nicht gelesen). -/
 theorem frage_bgld_altfall :
     strafe ⟨2020, 6, 1⟩ .ja .nein = .vorFassung := by
   decide
@@ -46,14 +46,14 @@ theorem frage_ktn_vermeidung :
 open AustrianLawLean.WrIPPC.Strafen in
 /-- **Frage:** Sie betreiben in Wien eine genehmigungspflichtige Anlage ohne Genehmigung und wurden dafür schon einmal bestraft.
 Wie hoch kann die Strafe sein?
-**Antwort:** Bis zu 35 000 Euro (§ 17 Abs 1 Wiener IPPC-Anlagengesetz 2013, Wiederholungsfall). Ob es ein Wiederholungsfall ist,
+**Antwort:** Bis zu 35 000 Euro (§ 17 Abs 1 Wiener IPPC-Anlagengesetz 2013, Wiederholungsfall). Ob es ein Wiederholungsfall ist (ob eine Vorstrafe getilgt ist, ist nicht geprüft),
 bestimmt das Gesetz nicht; das Modell nimmt die Tatsache als Eingabe. -/
 theorem frage_wien_wiederholung :
     strafe ⟨2026, 6, 1⟩ .abs1 true .ja .nein = .geldstrafeBis 35000 := by
   decide
 
 open AustrianLawLean.WrIPPC.Strafen in
-/-- **Frage:** Sie haben in Wien eine Änderung Ihrer Anlage nicht vier Wochen vor ihrer Ausführung angezeigt, und es ist das erste Mal.
+/-- **Frage:** Sie haben in Wien eine nicht genehmigungspflichtige Änderung Ihrer Anlage mit möglichen Umweltauswirkungen nicht vier Wochen vor ihrer Ausführung angezeigt, und es ist das erste Mal.
 Wie hoch kann die Strafe sein?
 **Antwort:** Bis zu 7 000 Euro (§ 17 Abs 2 Z 1 Wiener IPPC-Anlagengesetz 2013). -/
 theorem frage_wien_aenderung :

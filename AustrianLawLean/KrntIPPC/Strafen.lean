@@ -24,8 +24,7 @@ Keine Rechtsauskunft. Siehe README.
 
 ## Geltungsbeginn
 
-Das Modell hat den Text der Fassung, die seit 1. August 2021 gilt (§ 10 `LKT40015718`). Die Vorfassungen (laut RIS-Versionsliste
-vom 1. Jänner 2014 bis 31. Juli 2021) sind nicht gelesen. Für Taten vor dem 1. August 2021 antwortet `strafe`
+Das Modell hat den Text der Fassung, die seit 1. August 2021 gilt (§ 10 `LKT40015718`). Alle Fassungen vor dem 1. August 2021 (laut RIS-Versionsliste ab 1. Jänner 2014 und älter) sind nicht gelesen. Für Taten vor dem 1. August 2021 antwortet `strafe`
 mit `vorFassung`. Die Tatzeit ist eine Eingabe (Tag der Tat, Lesart).
 
 ## Gerichtsvorbehalt
@@ -45,16 +44,17 @@ betrifft § 1, nicht § 10.
 * Die Höchstbeträge hängen von der Gruppe ab: 10 000 Euro (Abs 1 und Abs 2), 35 000 Euro (Abs 2a), 3 000 Euro (Abs 2b). Eine Ersatzfreiheitsstrafe
   gibt es nicht (Abs 3).
 * Ein Ergebnis „Geldstrafe bis zu …“ setzt voraus, dass der Tatbestand der Gruppe feststeht und der Gerichtsvorbehalt ausscheidet
-  (`krnt_geldstrafe_nur_wenn`); jede Geldstrafe, die das Modell nennt, bleibt unter 35 000 Euro (`krnt_geldstrafe_hoechstens`).
+  (`krnt_geldstrafe_nur_wenn`); jede Geldstrafe, die das Modell nennt, höchstens 35 000 Euro (`krnt_geldstrafe_hoechstens`).
 
 ## Nicht modelliert
 
 * Die Tatbestände der lit a bis g, Abs 2a lit a bis d und Abs 2b im Einzelnen (Bewilligungen, Pflichten nach §§ 6b, 6c, 7, 9b, 9c und
   dem B-UHG): die Frage, ob der Tatbestand erfüllt ist, ist eine Eingabe.
 * Der Versuch (Abs 4): das Modell beantwortet nur vollendete Taten.
+* Tilgung und Günstigkeitsvergleich (§ 1 Abs 2 VStG): nicht geprüft; Annahme wie bei Bgld. (Recht der Tatzeit).
 * Die Verfolgungsverjährung und die Zuständigkeit der Bezirksverwaltungsbehörde.
 * Die Vorfassungen des § 10 (vor dem 1. August 2021) und ihre Höchstbeträge.
-* Die Übergangsbestimmungen und das Inkrafttreten (§ 11 ff., nicht gelesen für diese Auswertung).
+* Die §§ 11 bis 14 (Datenverkehr, Verweisungen, Umsetzung, Übergang 2007): nur § 12 Abs 1 lit g für das B-UHG gelesen.
 * Die Verweise auf das B-UHG gelten nach § 12 Abs 1 lit g in der Fassung BGBl. I Nr. 74/2018 (die Tatbestände sind Eingaben, nicht gegen das B-UHG geprüft).
 
 Keine Rechtsauskunft. Siehe README.
