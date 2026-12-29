@@ -2225,6 +2225,7 @@ import AustrianLawLean.Fragen.Bergfuehrer
 import AustrianLawLean.Fragen.BergsportSalzburg
 import AustrianLawLean.Fragen.BergsportVorarlbergRest
 import AustrianLawLean.Fragen.BergwanderSchulen
+import AustrianLawLean.Fragen.BerufsanerkennungKrntOoe
 import AustrianLawLean.Fragen.Berufspruefungen
 import AustrianLawLean.Fragen.Berufsreifepruefung
 import AustrianLawLean.Fragen.BerufsreifepruefungAnerkennung
@@ -3885,6 +3886,7 @@ import AustrianLawLean.KBGG.Verstaendigung
 import AustrianLawLean.KBGG.WahlLeistungsart
 import AustrianLawLean.KBGG.ZustaendigkeitVerfahren
 import AustrianLawLean.KBO.Querschnitt
+import AustrianLawLean.KBQAG.Fristen
 import AustrianLawLean.KDDG.Strafen
 import AustrianLawLean.KDDG.StrafenAllaussagen
 import AustrianLawLean.KFFG.Familienzuschuss
@@ -4708,6 +4710,7 @@ import AustrianLawLean.OoeAWG.Strafen
 import AustrianLawLean.OoeAWG.Tatbestaende
 import AustrianLawLean.OoeAWG.Veranstaltung
 import AustrianLawLean.OoeBauO.Querschnitt
+import AustrianLawLean.OoeBQAG.Fristen
 import AustrianLawLean.OoeBZG.Bienenstand
 import AustrianLawLean.OoeBZG.Strafen
 import AustrianLawLean.OoeBZG.Wanderung

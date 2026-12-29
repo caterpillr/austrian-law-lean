@@ -2992,6 +2992,7 @@
 | [`KBGG/WahlLeistungsart.lean`](AustrianLawLean/KBGG/WahlLeistungsart.lean) | §§ 26a, 27 KBGG | `wahl_beispiele`, `aenderung_grenzen`, `mindestinhalt_grenzen` |
 | [`KBGG/ZustaendigkeitVerfahren.lean`](AustrianLawLean/KBGG/ZustaendigkeitVerfahren.lean) | §§ 25, 25a, 26 KBGG | `zustaendigkeit_beispiele`, `fortbezug_beispiele`, `wiedermeldung_wie_antrag` |
 | [`KBO/Querschnitt.lean`](AustrianLawLean/KBO/Querschnitt.lean) | §§ 6, 7 K-BO 1996 | `gartenhaus_randfaelle`, `zweiter_carport_bewilligung`, `nie_frei`, `einfriedung_sockel_ueber_50` |
+| [`KBQAG/Fristen.lean`](AustrianLawLean/KBQAG/Fristen.lean) | §§ 12, 12a, 16, 16a K-BQAG | `anerkennungEntschieden`, `ausweisNiederlassung`, `ausweisDienstleistung`, `pruefungEntschieden` |
 | [`KDDG/Strafen.lean`](AustrianLawLean/KDDG/Strafen.lean) | §§ 5, 6, 10 KDD-G (Rahmen 1 % und 6 %, Zwangsgeld je Tag, Verteilung an die RTR-GmbH, Außerkrafttreten des KoPl-G am 17. Februar 2024) | `rahmen_information_ein_prozent`, `rahmen_sonst_sechs_prozent`, `zwangsgeld_beispiel`, `zwangsgeld_monoton`, `rtr_anteil_beispiel`, `kopl_g_bis_16_2_2024` |
 | [`KDDG/StrafenAllaussagen.lean`](AustrianLawLean/KDDG/StrafenAllaussagen.lean) | § 6 KDD-G, § 10 Abs 1 (Ergänzung zu `KDDG/Strafen.lean`; keine Rechtsprechung) | `hoechststrafe_scharf`, `sechs_prozent_gegen_ein_prozent`, `zwangsgeld_ganzes_jahr`, `zwangsgeld_gegen_tageweise`, `zwangsgeld_teilen`, `tage_folgetag`, `rtr_summe_gegen_einzeln`, `kopl_g_letzter_tag` |
 | [`KFFG/Familienzuschuss.lean`](AustrianLawLean/KFFG/Familienzuschuss.lean) | § 3 Abs 4, § 5 Abs 1, § 6 Abs 1 bis 3, § 8 Abs 6, § 9a K-FFG | `monatsbetrag`, `betrag_grenze_oben`, `monat_zahlbar_grenze`, `verjaehrung_grenze` |
@@ -3807,6 +3808,7 @@
 | [`OoeAWG/Tatbestaende.lean`](AustrianLawLean/OoeAWG/Tatbestaende.lean) | § 25 Abs 1 bis 3a Oö AWG 2009 (Tatbestände) | `absatz`, `strafrahmen`, `abbruchTat`, `konzeptTat` |
 | [`OoeAWG/Veranstaltung.lean`](AustrianLawLean/OoeAWG/Veranstaltung.lean) | § 4a Oö AWG 2009 (Veranstaltungen) | `mehrwegPflicht`, `konzeptPflicht`, `speiseGeschirrZulaessig`, `konzeptInhalt` |
 | [`OoeBauO/Querschnitt.lean`](AustrianLawLean/OoeBauO/Querschnitt.lean) | §§ 24, 25, 26 Oö. BauO 1994 | `gartenhaus_randfaelle`, `pool_volumen_egal`, `carport_randfaelle` |
+| [`OoeBQAG/Fristen.lean`](AustrianLawLean/OoeBQAG/Fristen.lean) | §§ 11, 15, 20, 21 Oö. BQAG | `anerkennungEntschieden`, `ausweisNiederlassung`, `ausweisDienstleistung`, `pruefungEntschieden` |
 | [`OoeBZG/Bienenstand.lean`](AustrianLawLean/OoeBZG/Bienenstand.lean) | §§ 3, 8, 9 Oö. Bienenzuchtgesetz | `ooe_heim_grenzen`, `ooe_vereinbarung_hilft_nicht_gegen_beeintraechtigung` |
 | [`OoeBZG/Strafen.lean`](AustrianLawLean/OoeBZG/Strafen.lean) | § 17 Oö. Bienenzuchtgesetz | `ooe_strafrahmen` |
 | [`OoeBZG/Wanderung.lean`](AustrianLawLean/OoeBZG/Wanderung.lean) | §§ 7, 10, 11 Oö. Bienenzuchtgesetz | `ooe_anzeige_acht_tage`, `ooe_untersagung_gruende` |

@@ -1,0 +1,62 @@
+{
+  "land": "Oberösterreich",
+  "gesetzesnummer": "20000917",
+  "normen": [
+    {
+      "kurz": "Oö. BQAG",
+      "gesetzesnummer": "20000917",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LOO40017915",
+      "hash": "sha256:31ae5e4f3e94fd8b019d72f352b81f6feab60ab98855a3a207d5d031441fdb59",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/OoeBQAG/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. BQAG",
+      "gesetzesnummer": "20000917",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LOO40017919",
+      "hash": "sha256:906fbeb84cca9e4eed924db66a3f9a1ea48d53280aff81e0659da82c7ed66682",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/OoeBQAG/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. BQAG",
+      "gesetzesnummer": "20000917",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "LOO40017924",
+      "hash": "sha256:5927f3ba497bbf81352afaecf6da0bc111b20c82e08100358dac7b10ab21b2ab",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/OoeBQAG/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. BQAG",
+      "gesetzesnummer": "20000917",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "LOO40017925",
+      "hash": "sha256:5eb790749d02c24c7d360458f2a1526e01f720607055b44b96c1c10eacefcb55",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/OoeBQAG/Fristen.lean"
+      ]
+    }
+  ]
+}
