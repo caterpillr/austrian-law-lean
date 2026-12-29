@@ -157,6 +157,9 @@ def gemeindeLeistet (stichtag : Datum) (art : Strassenart) (imOrtsgebiet : Bool)
 theorem jede_arbeit_gleich (stichtag : Datum) (art : Strassenart) (o : Bool) (a b : Arbeit28) (w : Wertung) :
     gemeindeLeistet stichtag art o a w = gemeindeLeistet stichtag art o b w := rfl
 
+example : gemeindeLeistet ⟨2026, 12, 29⟩ .landesstrasse true .schneeAbfuhr .nein
+    = gemeindeLeistet ⟨2026, 12, 29⟩ .landesstrasse true .gehsteigStreuung .nein := jede_arbeit_gleich _ _ _ _ _ _
+
 example : gemeindeLeistet ⟨2026, 12, 29⟩ .landesstrasse true .gehsteigStreuung .nein = some .ja ∧
     gemeindeLeistet ⟨2026, 12, 29⟩ .landesstrasse true .gehsteigStreuung .ja = some .nein ∧
     gemeindeLeistet ⟨2026, 12, 29⟩ .landesstrasse true .gehsteigStreuung .offen = some .offen ∧

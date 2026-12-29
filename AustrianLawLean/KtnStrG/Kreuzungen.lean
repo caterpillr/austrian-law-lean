@@ -136,6 +136,9 @@ theorem verbesserung_halbe_halbe (bruecke : Wertung) :
     verbesserung ⟨2026, 12, 29⟩ .ja (.oeffentlich .gemeindestrasse) (.oeffentlich .landesstrasse) bruecke none
       = some ⟨.erhalterDerGekreuzten, some (1 / 2)⟩ := rfl
 
+example : verbesserung ⟨2026, 12, 29⟩ .ja (.oeffentlich .gemeindestrasse) (.oeffentlich .landesstrasse) .offen none
+    = some ⟨.erhalterDerGekreuzten, some (1 / 2)⟩ := verbesserung_halbe_halbe _
+
 /-- Die Vereinbarung gilt bei Brücken mit unverhältnismäßig hohen Kosten; ohne diese Feststellung nennt das Modell keinen Anteil. -/
 theorem vereinbarung_nur_bei_bruecken_entschieden :
     (verbesserung ⟨2026, 12, 29⟩ .ja (.oeffentlich .landesstrasse) (.oeffentlich .gemeindestrasse) .ja (some (3 / 4)))
@@ -208,6 +211,9 @@ theorem altbauwerk_dreimal :
 /-- Die Brücke folgt der Straße, die über sie führt, gleich welchen Rang sie hat. -/
 theorem bruecke_folgt_der_strasse_oben (s a b : Strasse) :
     erhalter ⟨2026, 12, 29⟩ false false (.ueberbrueckung s) a b = some (.derStrasse s) := rfl
+
+example : erhalter ⟨2026, 12, 29⟩ false false (.ueberbrueckung (.oeffentlich .gemeindestrasse)) (.oeffentlich .gemeindestrasse)
+    (.oeffentlich .landesstrasse) = some (.derStrasse (.oeffentlich .gemeindestrasse)) := bruecke_folgt_der_strasse_oben _ _ _
 
 example : erhalter ⟨2026, 12, 29⟩ false false (.sonstige false) (.oeffentlich .landesstrasse) (.oeffentlich .gemeindestrasse)
       = some (.derStrasse (.oeffentlich .gemeindestrasse)) ∧
