@@ -1,0 +1,2 @@
+## Neu, noch nicht eingeordnet
+- **Hof übernommen und binnen zehn Jahren weitergegeben: Die Miterben können einen Teil des erzielbaren Erlöses verlangen.** In Tirol und Kärnten ist der Mehrbetrag über dem Übernahmswert herauszugeben, außer Ehegatte, Elternteil oder Kind erwirbt den Hof oder der Erlös fließt binnen zwei Jahren wieder in den Hof. Den Antrag gibt es nur drei Jahre lang ab der Eintragung im Grundbuch (§ 25 THRG, §§ 21 und 22 KEHG). Nach der Rechtsprechung muss der Miterbe gegenüber der allgemeinen Erbfolge verkürzt sein (RS0050443).

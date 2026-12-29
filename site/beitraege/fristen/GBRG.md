@@ -1,0 +1,2 @@
+## Arbeit
+| Als eingetragene Gesundheits- und Krankenpflegeperson oder Angehörige eines medizinisch-technischen Dienstes eine Änderung (etwa Name, Wohnsitz, Dienstgeber) an das Register melden | 1 Monat | Eintritt der Änderung | nächster Werktag, der 24.12. zählt | Die Meldepflicht ist verletzt | [§ 17 GBRG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40186859/NOR40186859.html) · [Modell](AustrianLawLean/GBRG/Registrierung.lean) |
