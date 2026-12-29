@@ -192,10 +192,15 @@ def antragsFristEnde (uebernahme : Datum) : Option Ende :=
   if uebernahme.lt giltAb then none
   else some (endeAvgOderArt5 (uebernahme.plusTage 8))
 
-/-- § 29 Abs 2: Ist der Antrag am Tag `antrag` rechtzeitig („ehestmöglich, spätestens acht Tage“)? -/
+/-- § 29 Abs 2: Ist der Antrag am Tag `antrag` rechtzeitig („ehestmöglich, spätestens acht Tage“)? Berührt die Frist das Frühjahr 2020
+(Übernahme von 14. 3. bis 30. 4. 2020), ist ein sonst verspäteter Antrag bis 11. 5. 2020 `offen`: Ob die Unterbrechung nach dem
+COVID-19-VwBG (§§ 1, 2) diese Frist erfasst, ist nicht entschieden. -/
 def antragRechtzeitig (uebernahme antrag : Datum) (ehestmoeglich : Wertung) : Option Wertung :=
   if antrag.lt giltAb then none
-  else (antragsFristEnde uebernahme).map fun ende => und ehestmoeglich (ende.rechtzeitig antrag.toTag)
+  else (antragsFristEnde uebernahme).map fun ende =>
+    let w := und ehestmoeglich (ende.rechtzeitig antrag.toTag)
+    if w == .nein && Datum.le ⟨2020, 3, 14⟩ uebernahme && Datum.le uebernahme ⟨2020, 4, 30⟩ && Datum.le antrag ⟨2020, 5, 11⟩ then .offen
+    else w
 
 /-- Die Versagungsgründe des § 27 Abs 4; „Person“ ist ein Bewilligungswerber oder eine in Wohngemeinschaft lebende Person. -/
 structure Gruende where
@@ -350,5 +355,9 @@ example : zuEntziehen .nein musterGruende .nein .nein ⟨2027, 1, 4⟩ = some .j
 /-- Lesart § 27 Abs 7: Ein Fall des Abs 4 genügt ohne besonderes Erfordernis des Kindeswohls. -/
 theorem entziehung_bei_wegweisung :
     zuEntziehen .ja { musterGruende with wegweisung := true } .nein .nein ⟨2027, 1, 4⟩ = some .ja := by decide
+
+-- Frühjahr 2020: am 11. Mai noch offen, danach nein.
+example : antragRechtzeitig ⟨2020, 3, 20⟩ ⟨2020, 5, 11⟩ .ja = some .offen ∧ antragRechtzeitig ⟨2020, 3, 20⟩ ⟨2020, 5, 12⟩ .ja = some .nein := by
+  decide +kernel
 
 end AustrianLawLean.KKJHG.Pflege
