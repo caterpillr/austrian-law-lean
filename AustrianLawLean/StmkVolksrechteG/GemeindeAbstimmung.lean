@@ -36,7 +36,9 @@ Wortlaut (Auszug):
 ## Geltungsbeginn
 
 Nach dem RIS gelten §§ 130, 137, 141, 143, 152 seit 14. Oktober 2005 (§ 195 Abs 5), § 142 seit 5. September 2014, §§ 138, 139, 145, 153, 154
-seit 1. Jänner 1987 (§ 194). Am 14. Oktober 2005 laufende Verfahren sind nach dem früheren Recht zu Ende zu führen (§ 193a): Die mit `…Ab`
+seit 1. Jänner 1987 (§ 194). Am 14. Oktober 2005 laufende Verfahren sind nach dem früheren Recht zu Ende zu führen (§ 193a). Nach der Fassung davor
+(`LST40021630`) konnten auch 25 v.H. der Stimmberechtigten oder der Gemeinderat binnen drei Monaten nach der Beschlussfassung eine
+Volksabstimmung verlangen (nicht modelliert). Die mit `…Ab`
 bezeichneten Funktionen nehmen als `stichtag` den Tag der Einleitung und geben davor `none`.
 
 ## Lesarten

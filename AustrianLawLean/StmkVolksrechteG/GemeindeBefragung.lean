@@ -26,8 +26,11 @@ Wortlaut (Auszug):
 
 ## Geltungsbeginn
 
-Nach dem RIS gelten § 155 seit 19. Oktober 1995, § 156 seit 20. Oktober 2010, § 157 seit 1. September 2017, § 158 seit 1. Jänner 1987, § 163
-seit 14. Oktober 2005. Die mit `…Ab` bezeichneten Funktionen geben davor `none`.
+Nach dem RIS gelten die Dokumente § 155 seit 19. Oktober 1995, § 156 seit 20. Oktober 2010, § 157 seit 1. September 2017, § 158 seit
+1. Jänner 1987, § 163 seit 14. Oktober 2005. Die früheren Fassungen von §§ 155 und 156 wurden verglichen (`LST40021609`, `LST40021648`,
+`LST40021653`, `LST40021679`): § 156 Abs 2 lautet seit 1. Jänner 1987 gleich. § 155 Abs 4 und § 156 Abs 4 und 5 sagten bis 18. Oktober 1995
+‚ordentlicher Wohnsitz‘ statt Hauptwohnsitz; § 156 verlangte von 2005 bis 2010 zusätzlich Stimmrechtsbestätigungen (Abs 5a). Die mit `…Ab`
+bezeichneten Funktionen geben vor dem jeweils modellierten Tag `none`.
 
 ## Lesarten
 
@@ -184,16 +187,16 @@ theorem befragung_einspruch_bevollmaechtigter :
 
 /-! ## Fassungsgrenzen -/
 
-/-- § 156 Abs 2 in der Fassung seit 20. Oktober 2010. -/
+/-- § 156 Abs 2, gleichlautend seit 1. Jänner 1987. -/
 def frageZulaessigAb (stichtag : Datum) (kurzUndEindeutig beantwortbar : Wertung) (selbstaendigeFragen : Nat) : Option Wertung :=
-  mitFassung ⟨2010, 10, 20⟩ stichtag (frageZulaessig kurzUndEindeutig beantwortbar selbstaendigeFragen)
+  mitFassung ⟨1987, 1, 1⟩ stichtag (frageZulaessig kurzUndEindeutig beantwortbar selbstaendigeFragen)
 
 /-- § 155 Abs 4 in der Fassung seit 19. Oktober 1995. -/
 def befragungDurchzufuehrenAb (stichtag : Datum) (gemeinderat : Bool) (stimmberechtigte : Nat) (eintragungen : List Nat) : Option Bool :=
   (mitFassung ⟨1995, 10, 19⟩ stichtag (befragungDurchzufuehren gemeinderat stimmberechtigte eintragungen)).join
 
 theorem befragung_fassung_grenze :
-    frageZulaessigAb ⟨2010, 10, 19⟩ .ja .ja 1 = none ∧ frageZulaessigAb ⟨2010, 10, 20⟩ .ja .ja 1 = some .ja ∧
+    frageZulaessigAb ⟨1986, 12, 31⟩ .ja .ja 1 = none ∧ frageZulaessigAb ⟨1987, 1, 1⟩ .ja .ja 1 = some .ja ∧
     befragungDurchzufuehrenAb ⟨1995, 10, 18⟩ true 100 [] = none ∧ befragungDurchzufuehrenAb ⟨1995, 10, 19⟩ true 100 [] = some true := by
   decide +kernel
 
