@@ -18,10 +18,10 @@ Anwaltschaft (§§ 2 bis 5) ist Organisation und Verfahren, keine Rechenregel.
 
 **Zählweise (Annahmen).** Die Frist „innerhalb eines Jahres nach Abschluss der außergerichtlichen Abklärung“ (§ 11 Abs 3 Satz 1)
 endet am Jahrestag des Abschlusstages (`Datum.plusJahre`). Die Verschiebung eines Fristendes an einem Samstag, Sonntag oder Feiertag
-ist offen: Die Funktionen nehmen den Rahmen über `GrundverkehrFrist.antragsfrist`; zwischen den beiden Enden steht `offen`.
+ist offen (`fristOffen`): Zwischen dem rechnerischen Ende und dem nächsten Werktag steht `offen`.
 Der Verfall nach § 11 Abs 4 läuft ab dem Tag der Zuerkennung (Lesart: der Text nennt den Beginn nicht).
 
-**Frühjahr 2020 (Lesart).** Berührt die Frist den Zeitraum vom 22. März bis 30. April 2020, rechnet `GrundverkehrFrist` nach § 2 Abs 1
+**Frühjahr 2020 (Lesart).** Berührt die Frist den Zeitraum vom 22. März bis 30. April 2020, rechnet das Modell nach § 2 Abs 1
 COVID-19-VwBG. Ob diese Regel für Begehren nach § 11 gilt, ist nicht gelesen: Die Antwort bleibt bis zum verlängerten Ende `offen`.
 
 **Schaden und Befassung (Lesart).** Die Befassung setzt nach § 11 Abs 1 eine außergerichtliche Prüfung voraus (Tatsache). Ein Schaden vor
@@ -41,16 +41,15 @@ eine Tatsache für § 6 Abs 1; der Stichtag ist der Tag der Befassung.
 ## Befunde
 
 * **Die Frist von § 11 Abs 3 und der Verfall nach Abs 4 sind verschiedene Fristen:** Die eine begrenzt den Antrag, die andere die
-  Entgegennahme einer schon zugesprochenen Summe. Bei beiden zählt der Eingang, nicht der Tag der Zuerkennung allein.
+  Entgegennahme einer schon zugesprochenen Summe (`antragsfrist`, `entgegennahmeFrist`).
 * **Die Obergrenze von 30 000 Euro ist eine Grenze, kein fester Betrag** (`hoechstbetragSteht`): `ja` heißt nur, dass die Grenze der
   Zuerkennung nicht entgegensteht; darüber nur im Härtefall.
-* **Eine Entschädigung und eine Befassung sind getrennte Schritte:** Vor der Entscheidung steht die Prüfung (`befassungMoeglich`), die
-  Höhe ist eine Empfehlung der Kommission.
 
 ## Nicht modelliert
 
 * § 1: Zweck und Begriffe der Anwaltschaft.
-* § 2 bis § 5: Aufgaben und Organe der Anwaltschaft (Abs 5 Verfahren vor der Anwaltschaft).
+* § 2 bis § 5: Aufgaben und Organe der Anwaltschaft.
+* § 11 Abs 3: Die Entschädigung ist einmalig; das ist keine Eingabe.
 * § 6 Abs 2: Name, Rechtspersönlichkeit und Sitz des Fonds.
 * § 7: Fondsmittel, Übertragung in das Folgejahr, Verwaltungskosten.
 * § 8 bis § 10: Organe und Zusammensetzung der Entschädigungskommission, Geschäftsordnung, Aufwandsersatz.
@@ -76,7 +75,7 @@ Nichtbehandlung in einer NÖ Fondskrankenanstalt (`fondsanstalt`, Tatsache). `ja
 die Anstalt ist eine Fondskrankenanstalt. Stelle: § 6 Abs 1.
 -/
 def schadenAb2001 (stichtag schaden : Datum) (fondsanstalt : Bool) : Wertung :=
-  if Datum.lt stichtag fassungStichtag then .offen
+  if Datum.lt stichtag fassungStichtag || Datum.lt stichtag schaden then .offen
   else if Datum.lt schaden ⟨2001, 1, 1⟩ || !fondsanstalt then .nein
   else .ja
 
@@ -84,28 +83,39 @@ def schadenAb2001 (stichtag schaden : Datum) (fondsanstalt : Bool) : Wertung :=
 Haftung nicht eindeutig gegeben ist (`haftungUnklar`) oder (b) sie nicht gegeben ist und es sich um eine seltene, schwerwiegende
 Komplikation handelt, die zu einer erheblichen Schädigung geführt hat (`haftungNichtGegeben`, `seltenSchwer`). Die Prüfung
 (`aussergerichtlich`) ist Voraussetzung. Während eines anhängigen zivilgerichtlichen Schadenersatzverfahrens ist die Befassung
-ausgeschlossen (`zivilAnhaengig`, Tatsache). Ergebnis `ja`: die Befassung steht nicht entgegen; `nein` nur, wenn ein Weg fehlt oder
-das Verfahren anhängig ist.
+ausgeschlossen (`zivilAnhaengig`, Tatsache). Ergebnis `ja`: die Befassung steht nicht entgegen; `nein`: eine der gerechneten
+Voraussetzungen fehlt (Weg, Prüfung, anhängiges Verfahren, Verfall, Schaden vor 2001, keine Fondsanstalt). Die Jahresfrist prüft
+`antragsfrist`, nicht diese Funktion. Ein Schaden nach dem Stichtag ist eine unmögliche Eingabe (`offen`).
 Stelle: § 6 Abs 1 und § 11 Abs 1 und 2.
 -/
 def befassungMoeglich (stichtag schaden : Datum) (fondsanstalt zivilAnhaengig bereitsVerfallen : Bool)
     (aussergerichtlich haftungUnklar haftungNichtGegeben seltenSchwer : Wertung) : Wertung :=
-  if Datum.lt stichtag fassungStichtag then .offen
+  if Datum.lt stichtag fassungStichtag || Datum.lt stichtag schaden then .offen
   else
     let weg := Wertung.oder haftungUnklar (Wertung.und haftungNichtGegeben seltenSchwer)
     Wertung.und (Wertung.ofBool (!(zivilAnhaengig || bereitsVerfallen)))
       (Wertung.und aussergerichtlich (Wertung.und (schadenAb2001 stichtag schaden fondsanstalt) weg))
 
+/-- Fristende mit offener Verschiebung: Zwischen dem Jahrestag, wenn er ein freier Tag ist, und dem nächsten Werktag ist
+die Antwort `offen` (Lesart: weder Verschiebung noch ihr Ausbleiben ordnet der Text an). Frühjahr 2020 wie bei Anträgen
+(§ 2 Abs 1 Z 1 COVID-19-VwBG, Lesart). Ein Ende vor dem 1. Jänner 2020 lag im Bereich der nicht gelesenen Vorfassung
+(`offen`). -/
+def fristOffen (ereignis ende tag : Datum) : Wertung :=
+  if Datum.lt ende fassungStichtag then .offen
+  else GrundverkehrFrist.offenBis ((GrundverkehrFrist.endeMitOderOhne ende).rechtzeitig tag.toTag)
+    (GrundverkehrFrist.beruehrt2020 ereignis ende)
+    (GrundverkehrFrist.endeAvgOderArt5 (GrundverkehrFrist.verlaengertAntrag ereignis ende)) tag
+
 /-- § 11 Abs 3 Satz 1: Das Begehren ist „innerhalb eines Jahres nach Abschluss der außergerichtlichen Abklärung“ (Abs 1) zu stellen,
 sonst ausgeschlossen. Der Satz 2 setzt dieselbe Frist für ein rechtskräftig abgeschlossenes Zivilverfahren, daher ist `abschluss`
 der Tag der Abklärung oder der Rechtskraft (Lesart). Ein Eingang am Abschlusstag oder davor ist `offen`: die Frist läuft erst danach.
-Das Ende ist der Jahrestag (`Datum.plusJahre`); die Verschiebung eines Ende an einem freien Tag ist offen
-(`GrundverkehrFrist.antragsfrist`).
+Das Ende ist der Jahrestag (`Datum.plusJahre`); die Verschiebung eines Endes an einem freien Tag ist offen
+(`fristOffen`).
 Stelle: § 11 Abs 3 Satz 1 und 2.
 -/
 def antragsfrist (stichtag abschluss eingang : Datum) : Wertung :=
   if Datum.lt stichtag fassungStichtag || Datum.lt eingang fassungStichtag || Datum.le eingang abschluss then .offen
-  else GrundverkehrFrist.antragsfrist abschluss (abschluss.plusJahre 1) eingang
+  else fristOffen abschluss (abschluss.plusJahre 1) eingang
 
 /-- § 11 Abs 4: Wird die zugesprochene Entschädigung nicht binnen drei Jahren entgegengenommen, verfällt sie. Der Text nennt den
 Beginn nicht; Lesart: Beginn ist der Tag der Zuerkennung (`zuerkennung`). `ja` heißt: am Eingang nicht verfallen, sofern das
@@ -115,7 +125,7 @@ Stelle: § 11 Abs 4.
 -/
 def entgegennahmeFrist (stichtag zuerkennung entgegen : Datum) : Wertung :=
   if Datum.lt stichtag fassungStichtag || Datum.lt entgegen fassungStichtag || Datum.lt entgegen zuerkennung then .offen
-  else GrundverkehrFrist.antragsfrist zuerkennung (zuerkennung.plusJahre 3) entgegen
+  else fristOffen zuerkennung (zuerkennung.plusJahre 3) entgegen
 
 /-- § 11 Abs 3 Satz 3: „bis zu € 30.000,--“, in Cent 3 000 000. -/
 def hoechstbetragCent : Nat := 3000000
@@ -133,6 +143,8 @@ def hoechstbetragSteht (stichtag : Datum) (betragCent : Nat) (haerte : Wertung) 
 /-- § 12 Abs 1 Satz 2: Der Geldbetrag ist „nur in jener Höhe zurückzuzahlen, in der er vom Gericht zuerkannt oder von der
 Haftpflichtversicherung oder vom Rechtsträger geleistet wurde“. Die Rückzahlung ist daher das Minimum aus erhaltener
 Entschädigung und Drittleistung (in Cent). Lesart für die Zahlung durch die Haftpflicht: dieselbe Grenze.
+**Annahmen des Aufrufs:** Die Entschädigung ist ausbezahlt, die Leistung betrifft denselben Schadensfall. Der Abstand nach
+§ 12 Abs 2 ist nicht gerechnet.
 Stelle: § 12 Abs 1.
 -/
 def rueckzahlungCent (erhaltenCent drittleistungCent : Nat) : Nat := min erhaltenCent drittleistungCent
@@ -144,7 +156,7 @@ theorem beispiel_noe_befassung_ja :
       .ja .ja .nein .nein = .ja := by
   decide +kernel
 
-/-- **Beispiel (Verfall):** Ist eine Entschädigung schon verfallen, ist ein neuerliches Begehren in derselben Sache `nein`, auch bei klarer Haftung. -/
+/-- **Beispiel (Verfall):** Ist eine Entschädigung schon verfallen, ist ein neuerliches Begehren in derselben Sache `nein`, auch bei unklarer Haftung. -/
 theorem beispiel_noe_verfallen :
     befassungMoeglich ⟨2026, 12, 29⟩ ⟨2024, 5, 1⟩ true false true
       .ja .ja .nein .nein = .nein := by
@@ -182,10 +194,33 @@ theorem beispiel_noe_hoechstbetrag :
       hoechstbetragSteht ⟨2026, 12, 29⟩ 3000001 .ja = .ja := by
   decide +kernel
 
-/-- **Satz (Rückzahlung ist nie größer als die Drittleistung):** Die Rückzahlung übersteigt weder die erhaltene Entschädigung noch
-den Schadenersatz. -/
-theorem rueckzahlung_hoechstens_erhalten (e d : Nat) : rueckzahlungCent e d ≤ e :=
-  Nat.min_le_left e d
+/-- **Satz (ausgewiesen, entfaltet `min`):** Die Rückzahlung übersteigt weder die erhaltene Entschädigung noch den
+Schadenersatz. -/
+theorem rueckzahlung_hoechstens_erhalten (e d : Nat) : rueckzahlungCent e d ≤ e ∧ rueckzahlungCent e d ≤ d :=
+  ⟨Nat.min_le_left e d, Nat.min_le_right e d⟩
+
+/-- **Beispiel (Wochenende):** Abschluss am 14. März 2025: Der Jahrestag ist ein Samstag. Am 14. März 2026 rechtzeitig, am Montag
+16. März `offen`, am Dienstag nicht mehr. -/
+theorem beispiel_noe_frist_wochenende :
+    antragsfrist ⟨2026, 12, 29⟩ ⟨2025, 3, 14⟩ ⟨2026, 3, 14⟩ = .ja ∧
+      antragsfrist ⟨2026, 12, 29⟩ ⟨2025, 3, 14⟩ ⟨2026, 3, 16⟩ = .offen ∧
+      antragsfrist ⟨2026, 12, 29⟩ ⟨2025, 3, 14⟩ ⟨2026, 3, 17⟩ = .nein := by
+  decide +kernel
+
+/-- **Beispiel (Verfall am Wochenende):** Zuerkannt am 7. Juni 2023: Der 7. Juni 2026 ist ein Sonntag; am 8. Juni `offen`. -/
+theorem beispiel_noe_entgegennahme_wochenende :
+    entgegennahmeFrist ⟨2026, 12, 29⟩ ⟨2023, 6, 7⟩ ⟨2026, 6, 8⟩ = .offen ∧
+      entgegennahmeFrist ⟨2026, 12, 29⟩ ⟨2023, 6, 7⟩ ⟨2026, 6, 9⟩ = .nein := by
+  decide +kernel
+
+/-- **Beispiel (alte Fristen und Schäden):** Ein vor 2020 abgelaufenes Ende bleibt `offen`; ein Schaden vor 2001 oder außerhalb
+einer Fondsanstalt fällt nicht darunter. -/
+theorem beispiel_noe_alt_und_ausgeschlossen :
+    antragsfrist ⟨2026, 12, 29⟩ ⟨2018, 5, 1⟩ ⟨2020, 6, 1⟩ = .offen ∧
+      entgegennahmeFrist ⟨2026, 12, 29⟩ ⟨2016, 5, 1⟩ ⟨2020, 6, 1⟩ = .offen ∧
+      schadenAb2001 ⟨2026, 12, 29⟩ ⟨2000, 12, 31⟩ true = .nein ∧
+      schadenAb2001 ⟨2026, 12, 29⟩ ⟨2024, 1, 1⟩ false = .nein := by
+  decide +kernel
 
 /-- **Beispiel (Rückzahlung):** Erhalten 20 000 Euro, vom Gericht 15 000 Euro zuerkannt: zurück sind 15 000 Euro. -/
 theorem beispiel_noe_rueckzahlung : rueckzahlungCent 2000000 1500000 = 1500000 := by decide +kernel

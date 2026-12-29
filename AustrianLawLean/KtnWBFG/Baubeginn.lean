@@ -51,6 +51,14 @@ Tage ist das Ergebnis `none`.
 
 ## Annahmen
 
+* **§ 2a Abs 1 (nicht gerechnet):** Ein Förderungsprogramm aus Bundesmitteln darf von den Bestimmungen dieses Gesetzes abweichen,
+  soweit erforderlich, möglicherweise auch von den §§ 43 und 44. Die Antworten gelten ohne eine solche Abweichung.
+* **Antrag vor 2023, Baubeginn ab 2023:** Die Funktion richtet sich nach dem Tag des Baubeginns (**Lesart**). Gegenlesart: Die mit dem
+  Antrag nach dem früheren Abs 6 entstandene Befugnis zum Beginn bleibt. Eine Übergangsregel dazu ist im RIS-Wortlaut nicht zu sehen.
+* **§ 44a Abs 2** (betraute Dritte) und **§ 50 Abs 9 Satz 2** (das am 1. Jänner 2018 geltende Wohnbauprogramm gilt als Programm nach
+  § 3, bedeutsam für die Fassung bis 9. Dezember 2019) sind in den Eingaben `geprueftUndEntsprechend` und `imWohnbauprogramm`
+  mitzudenken.
+
 * **Anwendungsbereich:** Die Eingabe `gilt` ist das Ergebnis von `Grundsaetze.anwendbar` (§ 50 Abs 6 und 7).
 * **Stichtag:** `none` vor dem 1. Jänner 2018. Beim Baubeginn ist der Stichtag der Tag, an dem mit der Bauausführung begonnen wird;
   für Abs 1 und 6 gilt die an diesem Tag geltende Fassung, für die Zulässigkeit einer Zustimmung die am Tag ihrer Erteilung
@@ -224,12 +232,12 @@ def ausfuehrungGedeckt (entsprichtUnterlagen aenderungSchriftlichZugestimmt gilt
 /-! ## Widerruf und Verfügungsverbot (§ 44) -/
 
 /-- § 44 Abs 1: Kann die Zusicherung widerrufen werden? Vor der Zuzählung, wenn nicht alle Auszahlungsbedingungen erfüllt sind
-    (`some true`, ein Ermessen); sind alle erfüllt, gibt Abs 1 keinen Widerruf (`some false`). Nach der Zuzählung regelt Abs 1
+    (`some true`, ein Ermessen); sind alle erfüllt, gibt Abs 1 dazu nichts (`none`, kein sicheres Nein). Nach der Zuzählung regelt Abs 1
     nichts (`none`; Kündigung und Fälligstellung stehen in den §§ 12 und 13). Auch eine teilweise Zuzählung zählt als
     zugezählt: Ob Abs 1 die restlichen Beträge erfasst, sagt der Text nicht. `none` vor 2018 und außerhalb des Anwendungsbereichs.
     @key p44/abs1 -/
 def widerrufMoeglich (zugezaehlt alleBedingungenErfuellt gilt : Bool) (stichtag : Datum) : Option Bool :=
-  if !gilt || Datum.lt stichtag fassung2018 || zugezaehlt then none else some (!alleBedingungenErfuellt)
+  if !gilt || Datum.lt stichtag fassung2018 || zugezaehlt || alleBedingungenErfuellt then none else some true
 
 /-- Wie über den Anspruch aus der Förderungszusicherung verfügt oder auf ihn gegriffen wird. -/
 inductive Zugriff where
@@ -260,6 +268,11 @@ def musterUnterlagen : Unterlagen :=
   { baurechtlichGedeckt := true, ueberwachungZugestimmt := true, energieausweisVerlangt := true,
     energieausweisNachgewiesen := true, geprueftUndEntsprechend := true, imWohnbauprogramm := true,
     beiAntragBewilligungen := true, beiAntragEnergienachweis := true }
+
+/-- **Beispiel (Lesart zum Übergang 2023):** Sanierungsmaßnahme nach § 25 Abs 2 Z 2, Antrag schon gestellt, Baubeginn am 2. Jänner
+2023 ohne Annahme, Zustimmung und Richtlinie: nach dem Tag des Baubeginns `verboten`. -/
+example : baubeginn (.sanierung 2 false) musterUnterlagen false none true .nein true ⟨2023, 1, 2⟩ = some .verboten := by
+  decide
 
 /-- § 43 Abs 1 seit 2023: Ohne angenommene Zusicherung, ohne Zustimmung und ohne Richtlinie ist der Beginn für jedes Vorhaben
     verboten, gleich wie die Unterlagen aussehen und ob der Antrag gestellt ist. -/
@@ -366,7 +379,7 @@ theorem anspruch_und_ausfuehrung :
     ausfuehrungGedeckt true true false ⟨2026, 1, 1⟩ = none := by decide
 
 theorem ktnwbfg_widerruf_grenzen :
-    widerrufMoeglich false false true ⟨2026, 1, 1⟩ = some true ∧ widerrufMoeglich false true true ⟨2026, 1, 1⟩ = some false ∧
+    widerrufMoeglich false false true ⟨2026, 1, 1⟩ = some true ∧ widerrufMoeglich false true true ⟨2026, 1, 1⟩ = none ∧
     widerrufMoeglich true false true ⟨2026, 1, 1⟩ = none ∧ widerrufMoeglich false false true ⟨2017, 12, 31⟩ = none ∧
     widerrufMoeglich false false false ⟨2026, 1, 1⟩ = none := by decide
 

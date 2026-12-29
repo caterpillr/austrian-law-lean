@@ -36,20 +36,20 @@ Die Schadensgrenze des § 13 Abs 2 gilt unabhängig von der Fassung (`schadenNac
 * **Die 5 000-Euro-Grenze öffnet sich nur mit dem Lösungsvorschlag:** Ein höherer Betrag „darf“ nur übersteigen, wenn die Schiedskommission
   einen Lösungsvorschlag erstattet hat. Das ist eine notwendige Bedingung; ihr Vorliegen macht den Betrag nicht zulässig. Deshalb liefert
   `hoechstgrenze` bei einem Lösungsvorschlag nur `offen`, weil die Billigkeit fehlt.
-* **45 000 Euro sind in keinem Fall zulässig** (`hoechstgrenze`): ein `nein` ohne Ausnahme für Härtefälle.
+* **Über 45 000 Euro ist in keinem Fall zulässig** (`hoechstgrenze_ueber_45000`, ab dem Stichtag 2014): keine Ausnahme für Härtefälle.
 
 ## Nicht modelliert
 
 * § 1 bis § 4: Zweck, Begriffe, Informations- und Beschwerdestellen, Patientenanwaltschaft (Aufgaben und Organisation).
+* § 5: darunter Abs 4 (Unterbrechung der Tätigkeit der Patientenanwaltschaft, wenn der Landesvolksanwalt in derselben Sache befasst ist).
 * § 5a Abs 2 Satz 1: Billigkeit der Höhe innerhalb der Mittel (Wertung der Patientenanwaltschaft).
 * § 5a Abs 3: kein Rechtsanspruch (Aussage ohne Tatbestand).
 * § 5a Abs 6: Verrechnungskreis für Beiträge nach dem Spitalgesetz.
 * § 6: Kosten der Patientenanwaltschaft und Kostenersatz der Rechtsträger.
 * § 7 bis § 9: Schiedskommission (Zusammensetzung, Verfahren, Lösungsvorschlag nach sechs Monaten, Kosten).
-* § 10: Aufsicht; § 11: Datenverarbeitung; § 12: Berichte der Patientenanwaltschaft.
+* § 10: Verschwiegenheit; § 11: Unterstützung; § 12: Strafbestimmung.
 * § 13 Abs 1: Übergang für Anträge nach § 8 Abs 2 (Schäden nach dem 31. Dezember 1997).
 * § 14, § 15: Inkrafttreten der Novellen 2013 und 2017.
-* § 16: im RIS nicht in Kraft (kein Stand, daher nicht gerechnet).
 
 -/
 
@@ -77,7 +77,7 @@ Stelle: § 5a Abs 1.
 -/
 def voraussetzung (stichtag schaden : Datum) (anstaltZulaessig : Bool)
     (haftungUnklar haftungNichtGegeben seltenSchwer : Wertung) : Wertung :=
-  if Datum.lt stichtag fassungStichtag then .offen
+  if Datum.lt stichtag fassungStichtag || Datum.lt stichtag schaden then .offen
   else
     Wertung.und (schadenNach2000 schaden) (Wertung.und (Wertung.ofBool anstaltZulaessig)
       (Wertung.oder haftungUnklar (Wertung.und haftungNichtGegeben seltenSchwer)))
@@ -86,6 +86,7 @@ def voraussetzung (stichtag schaden : Datum) (anstaltZulaessig : Bool)
 erstattet hat“, und „in keinem Fall 45.000 Euro“. Beträge in Cent: bis 500 000 steht die Grenze nicht entgegen; über 4 500 000 ist
 ausgeschlossen (`nein`); dazwischen ist der Lösungsvorschlag eine notwendige Bedingung: fehlt er, `nein`; liegt er vor, `offen`
 (die Billigkeit des Abs 2 Satz 1 entscheidet). Vor dem 1. Jänner 2014 `offen`.
+`ja` bis 5 000 Euro heißt nur: die Grenze steht nicht entgegen; die Billigkeit ist auch dort nötig.
 Stelle: § 5a Abs 2 Satz 2 und 3.
 -/
 def hoechstgrenze (stichtag : Datum) (betragCent : Nat) (loesungsvorschlag : Wertung) : Wertung :=
@@ -105,7 +106,7 @@ def gewaehrungNichtGehindert (stichtag : Datum) (anhaengig : Bool) : Wertung :=
   else Wertung.ofBool (!anhaengig)
 
 /-- § 5a Abs 5: Nur zwei Quellen zählen: der Schadenersatz, den das ordentliche Gericht zuerkennt, und die Leistung der Haftpflichtversicherung des
-Rechtsträgers. Der Text schweigt zu einer Direktzahlung des Rechtsträgers und zum Vergleich ohne Versicherung; das Modell rechnet sie nicht. Der Schadenersatz löst die Rückzahlung aus, „höchstens im Ausmaß des erhaltenen
+Rechtsträgers. **Annahmen des Aufrufs:** ausbezahlte Entschädigung, derselbe Schadensfall, Betrag aus einer der beiden Quellen. Der Text schweigt zu einer Direktzahlung des Rechtsträgers und zum Vergleich ohne Versicherung; das Modell rechnet sie nicht. Der Schadenersatz löst die Rückzahlung aus, „höchstens im Ausmaß des erhaltenen
 Schadenersatzbetrages“. Die Rückzahlung ist das Minimum aus Entschädigung und Schadenersatz (in Cent). Stelle: § 5a Abs 5.
 -/
 def rueckzahlungCent (entschaedigungCent schadenersatzCent : Nat) : Nat := min entschaedigungCent schadenersatzCent
@@ -142,7 +143,26 @@ theorem beispiel_vlbg_rueckzahlung : rueckzahlungCent 4000000 1000000 = 1000000 
 theorem rueckzahlung_hoechstens_schadenersatz (e s : Nat) : rueckzahlungCent e s ≤ s :=
   Nat.min_le_right e s
 
-/-- **Beispiel (Vor dem Stichtag):** Vor dem 1. Jänner 2014 ist jede Frage `offen`, weil die Vorfassung nicht gelesen ist. -/
+/-- **Satz (über 45 000 Euro in keinem Fall):** Ab dem Stichtag 2014 ist jeder höhere Betrag ausgeschlossen, mit oder ohne
+Lösungsvorschlag. -/
+theorem hoechstgrenze_ueber_45000 (stichtag : Datum) (betragCent : Nat) (v : Wertung)
+    (hs : Datum.lt stichtag fassungStichtag = false) (hb : betragCent > 4500000) :
+    hoechstgrenze stichtag betragCent v = .nein := by
+  simp [hoechstgrenze, hs, hb]
+
+/-- **Beispiel:** 45 000,01 Euro am 29. Dezember 2026. -/
+example : hoechstgrenze ⟨2026, 12, 29⟩ 4500001 .ja = .nein :=
+  hoechstgrenze_ueber_45000 ⟨2026, 12, 29⟩ 4500001 .ja (by decide) (by decide)
+
+/-- **Beispiel (Grenze 45 000 und Voraussetzungen):** Genau 45 000 Euro mit Lösungsvorschlag ist `offen`; bei klarer Haftung
+ist die Voraussetzung `nein`. -/
+theorem beispiel_vlbg_rand :
+    hoechstgrenze ⟨2026, 12, 29⟩ 4500000 .ja = .offen ∧
+      voraussetzung ⟨2026, 12, 29⟩ ⟨2018, 3, 15⟩ true .nein .nein .ja = .nein ∧
+      gewaehrungNichtGehindert ⟨2013, 1, 1⟩ false = .offen := by
+  decide +kernel
+
+/-- **Beispiel (Vor dem Stichtag):** Vor dem 1. Jänner 2014 ist die Höchstgrenze `offen`, weil die Vorfassung nicht gelesen ist. -/
 theorem beispiel_vlbg_vor_stichtag : hoechstgrenze ⟨2013, 12, 31⟩ 3000000 .ja = .offen := by
   decide +kernel
 

@@ -17,7 +17,7 @@ open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
 /-- **Frage (Niederösterreich):** Die außergerichtliche Abklärung der Patientenanwaltschaft ist am 10. März 2025 abgeschlossen. Können
-Sie den Antrag am 10. März 2026 beim NÖ Patienten-Entschädigungsfonds stellen?
+Sie den Antrag am 10. März 2026 beim NÖ Patienten-Entschädigungsfonds stellen, wenn es kein späteres Gerichtsverfahren gab?
 **Antwort:** Ja. Der Antrag ist innerhalb eines Jahres nach dem Abschluss zu stellen; am 11. März 2026 wäre er zu spät (§ 11 Abs 3). -/
 theorem frage_noe_antragsfrist :
     NOePPAG.Entschaedigung.antragsfrist ⟨2026, 12, 29⟩ ⟨2025, 3, 10⟩ ⟨2026, 3, 10⟩ = .ja ∧
@@ -39,7 +39,7 @@ theorem frage_noe_hoechstbetrag :
     NOePPAG.Entschaedigung.hoechstbetragSteht ⟨2026, 12, 29⟩ 3500000 .nein = .nein := by
   decide +kernel
 
-/-- **Frage (Vorarlberg):** Sie wurden 2018 in einem öffentlichen Krankenhaus in Vorarlberg geschädigt. Der Rechtsträger haftet nicht eindeutig.
+/-- **Frage (Vorarlberg):** Sie wurden 2018 in einem öffentlichen Krankenhaus in Vorarlberg geschädigt. Der Rechtsträger haftet nicht eindeutig, und es läuft kein Gerichtsverfahren.
 Muss die Patientenanwaltschaft Ihnen eine Entschädigung zahlen?
 **Antwort:** Nein, es besteht kein Rechtsanspruch. Die Voraussetzungen des § 5a Abs 1 sind aber erfüllt: Die Anwaltschaft kann eine
 Entschädigung zuerkennen, nach Billigkeit im Rahmen der Mittel (§ 5a Abs 1 und 2 und 3). -/
@@ -47,7 +47,7 @@ theorem frage_vlbg_voraussetzung :
     VlbgPKSG.Entschaedigung.voraussetzung ⟨2026, 12, 29⟩ ⟨2018, 3, 15⟩ true .ja .nein .nein = .ja := by
   decide +kernel
 
-/-- **Frage (Vorarlberg):** Die Anwaltschaft möchte Ihnen 8 000 Euro zuerkennen. Die Schiedskommission hat keinen Lösungsvorschlag
+/-- **Frage (Vorarlberg):** Die Vorarlberger Patientenanwaltschaft möchte Ihnen 8 000 Euro zuerkennen. Die Schiedskommission hat keinen Lösungsvorschlag
 erstattet. Ist das möglich?
 **Antwort:** Nein. Über 5 000 Euro hinaus darf eine Entschädigung nur mit einem Lösungsvorschlag der Schiedskommission zugesprochen
 werden (§ 5a Abs 2). Bei mehr als 45 000 Euro ist es in keinem Fall möglich. -/
@@ -56,9 +56,9 @@ theorem frage_vlbg_grenze :
       VlbgPKSG.Entschaedigung.hoechstgrenze ⟨2026, 12, 29⟩ 5000000 .ja = .nein := by
   decide +kernel
 
-/-- **Frage (Vorarlberg):** Sie erhalten eine Entschädigung von 40 000 Euro und bekommen später vom Gericht 10 000 Euro Schadenersatz.
-Wie viel müssen Sie zurückzahlen?
-**Antwort:** 10 000 Euro, nicht mehr. Die Rückzahlung reicht nur bis zur Höhe des Schadenersatzes (§ 5a Abs 5). -/
+/-- **Frage (Vorarlberg):** Sie haben in Vorarlberg eine Entschädigung von 40 000 Euro erhalten, und das Gericht spricht Ihnen später für
+denselben Schadensfall 10 000 Euro zu. Müssen Sie die ganzen 40 000 Euro zurückzahlen?
+**Antwort:** Nein. Zurückzuzahlen ist höchstens der erhaltene Schadenersatz, hier 10 000 Euro (§ 5a Abs 5). -/
 theorem frage_vlbg_rueckzahlung :
     VlbgPKSG.Entschaedigung.rueckzahlungCent 4000000 1000000 = 1000000 := by
   decide +kernel
@@ -71,9 +71,9 @@ theorem frage_bgld_hoechstbetrag :
     BgldPatAnwG.Entschaedigung.hoechstbetragSteht ⟨2026, 12, 29⟩ (some ⟨2025, 7, 30⟩) 3000000 .nein = .nein := by
   decide +kernel
 
-/-- **Frage (Burgenland):** Sie erhalten 20 000 Euro aus dem Burgenland und bekommen später 5 000 Euro vom Gericht zuerkannt. Was müssen
-Sie zurückzahlen?
-**Antwort:** 5 000 Euro, nicht mehr. Die Rückzahlung reicht nur bis zur Höhe des Schadenersatzes (§ 6i Abs 1). -/
+/-- **Frage (Burgenland):** Sie haben im Burgenland eine Patientenentschädigung von 20 000 Euro erhalten, und das Gericht spricht Ihnen
+später für denselben Schadensfall 5 000 Euro zu. Müssen Sie die ganzen 20 000 Euro zurückzahlen?
+**Antwort:** Nein. Zurückzuzahlen sind höchstens 5 000 Euro; auf die Rückzahlung kann auch verzichtet werden (§ 6i Abs 1 und 2). -/
 theorem frage_bgld_rueckzahlung :
     BgldPatAnwG.Entschaedigung.rueckzahlungCent 2000000 500000 = 500000 := by
   decide +kernel

@@ -5,6 +5,7 @@ import AustrianLawLean.KtnWBFG.Baubeginn
 
 Alltagsfragen zu den §§ 1, 8, 11, 43 und 44 des Kärntner Wohnbauförderungsgesetzes 2017. Die Antworten gelten im Modell (siehe die
 Dateiköpfe) und für Vorhaben, deren Förderung nach dem 1. Jänner 2018 beantragt wurde. Keine Rechtsauskunft. Siehe README.
+Abweichungen eines Förderungsprogramms aus Bundesmitteln (§ 2a Abs 1) sind nicht berücksichtigt.
 -/
 
 namespace AustrianLawLean.Fragen.WohnbaufoerderungKaerntenBau
@@ -40,7 +41,8 @@ theorem frage_foerderung_verpfaenden :
 
 /-- **Frage:** Haben Sie in Kärnten ein Recht darauf, dass Ihr Förderungskredit vor der Sicherstellung im Grundbuch ausgezahlt wird?
     **Antwort:** Nein. Ausgezahlt wird erst nach der Sicherstellung im Grundbuch, nach Maßgabe der Budgetmittel und nach dem
-    Baufortschritt (§ 8 Abs 3 K-WBFG 2017). -/
+    Baufortschritt (§ 8 Abs 3 K-WBFG 2017). Ob eine Treuhanderklärung eines Notars oder Rechtsanwalts (§ 11 Abs 4) dafür
+    genügt, sagt das Gesetz nicht. -/
 theorem frage_auszahlung_ohne_grundbuch :
     Grundsaetze.auszahlungGehindert false true true true ⟨2026, 5, 4⟩ = some true := by decide
 

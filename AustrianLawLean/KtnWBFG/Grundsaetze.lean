@@ -162,7 +162,8 @@ def stehtEntgegen (a : Antrag) (gilt : Bool) (stichtag : Datum) : Option Wertung
       (Wertung.oder a.finanzierungGesichert.nicht a.mittelVerfuegbar.nicht)
 
 /-- § 2 Abs 3 Schlussteil: Ist eine Reihung erforderlich (`erforderlich`), geht das früher eingelangte Ansuchen vor. Bei gleichem
-    Datum oder ohne Erfordernis sagt der Text keine Reihenfolge (`none`).
+    Datum oder ohne Erfordernis sagt der Text keine Reihenfolge (`none`). Ein Stichtag ist keine Eingabe: Die zeitliche
+    Geltung deckt nur `gilt` ab.
     @key p2/abs3 -/
 def gehtVor (erforderlich gilt : Bool) (einlangenA einlangenB : Datum) : Option Bool :=
   if !erforderlich || !gilt then none
@@ -212,7 +213,7 @@ def kreditCent (form : Kreditform) (erhoehungCent : Nat) (gilt : Bool) (stichtag
     | .hundertsatz p k => if (p * k) % 10000 = 0 then some (p * k / 10000 + erhoehungCent) else none
     | .fixbetrag c m => some (c * m + erhoehungCent)
 
-/-- § 8 Abs 3: Steht der Auszahlung nach diesem Absatz etwas entgegen? Verlangt sind die grundbücherliche Sicherstellung
+/-- § 8 Abs 3, nur nach seinem Wortlaut: Steht der Auszahlung nach diesem Absatz etwas entgegen? Verlangt sind die grundbücherliche Sicherstellung
     (Eingabe `grundbuecherlichSichergestellt`), verfügbare Mittel im Budget und der Baufortschritt. Ob eine Treuhanderklärung nach
     § 11 Abs 4 diese Voraussetzung erfüllt, sagt § 8 nicht; die Funktion entscheidet es nicht. `false` heißt nur: Abs 3 steht
     nicht entgegen. `none` vor dem 1. Jänner 2018 und außerhalb des Anwendungsbereichs.
