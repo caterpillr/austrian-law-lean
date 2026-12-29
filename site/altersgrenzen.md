@@ -5,7 +5,7 @@ Voraussetzungen erfüllen.
 
 <p class="hinweiszeile">Inoffiziell, keine Rechtsauskunft. Stand 26. Dezember 2026. Verbindlich ist nur der kundgemachte Text.</p>
 
-**Nach Alter:** [Bis 13 (32)](#bis-13-jahre) · [14 (28)](#14-jahre) · [15 bis 17 (54)](#15-bis-17-jahre) · [18 (43)](#18-jahre) · [19 bis 28 (31)](#19-bis-28-jahre) · [Ab 30 (27)](#ab-30-jahren)
+**Nach Alter:** [Bis 13 (32)](#bis-13-jahre) · [14 (28)](#14-jahre) · [15 bis 17 (54)](#15-bis-17-jahre) · [18 (44)](#18-jahre) · [19 bis 28 (31)](#19-bis-28-jahre) · [Ab 30 (27)](#ab-30-jahren)
 
 **Weiter unten:** [Außerdem wissen](#was-sie-auerdem-wissen-sollten) · [Feuerwehr, Jagd, Fischerei](#feuerwehr-jagd-und-fischerei) · [„Mit 18“](#was-heit-mit-18) · [Pensionsalter der Frauen](#regelpensionsalter-der-frauen) · [Alkohol und Tabak](#jugendschutz-alkohol-und-tabak)
 
@@ -168,6 +168,7 @@ Mit 18 sind Sie volljährig; viele Gesetze knüpfen daran an.
 | 18 | Arbeit | Als Wanderführerin oder Wanderführer in Vorarlberg Bergwanderungen führen (außerdem Ausbildung und Anzeige beim Bergführerverband). | am Geburtstag | [§ 23 Vorarlberger Bergführergesetz](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40039724/LVB40039724.html) · [Modell](AustrianLawLean/VbgBergfG/Wanderfuehrer.lean) |
 | 18 | Arbeit | Konzession als Bergführer, Canyoning-Führer oder Sportkletterlehrer in Vorarlberg (weitere Voraussetzungen gelten). | am Geburtstag | [§ 4 Vorarlberger Bergführergesetz](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40039721/LVB40039721.html) · [Modell](AustrianLawLean/VbgBergfG/Bergfuehrer.lean) |
 | 18 | Arbeit | Assistenzkraft in einer Kinderbetreuung in Vorarlberg sein; jünger nur mit abgeschlossener berufsspezifischer Ausbildung. | am Geburtstag | [§ 14 Vorarlberger Kinderbildungs- und -betreuungsgesetz](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40043017/LVB40043017.html) · [Modell](AustrianLawLean/VbgKBBG/Personal.lean) |
+| 18 | Arbeit | In Salzburg die Berufsbezeichnung in der Sozialbetreuung führen (Heimhilfe, Fach- und Diplom-Sozialbetreuung); dazu braucht es die Ausbildung, gesundheitliche Eignung und Vertrauenswürdigkeit, und keine Untersagung. | am Geburtstag | [§ 23 Salzburger Sozialbetreuungsberufegesetz](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40029458/LSB40029458.html) · [Modell](AustrianLawLean/SbgSBG/Zulassung.lean) |
 | 18 | Arbeit | In Salzburg zum Ausbildungslehrgang für Berg- und Schiführer oder Canyoningführer zugelassen werden (außerdem Eignungsprüfung). | am Geburtstag | [§ 9](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40015805/LSB40015805.html) und [§ 10 Salzburger Bergsportführergesetz](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40015806/LSB40015806.html) · [Modell](AustrianLawLean/SbgBSFG/Ausbildung.lean) |
 | 18 | Gesundheit und Körper | Sie dürfen als lebende Person ein Organ spenden. | am Geburtstag | [§ 8 Organtransplantationsgesetz](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40144657/NOR40144657.html) · [Modell](AustrianLawLean/OTPG/Lebendspende.lean) |
 | 18 | Gesundheit und Körper | Sie können eine Sterbeverfügung errichten (bei schwerer Krankheit und weiteren Voraussetzungen). | am Geburtstag | [§ 6 Sterbeverfügungsgesetz](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40279540/NOR40279540.html) · [Modell](AustrianLawLean/StVfG/Errichtung.lean) |
