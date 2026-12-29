@@ -6,7 +6,7 @@ import AustrianLawLean.Heilvorkommen.Fristen
 Fassung: RIS, Landesrecht Kärnten, Gesetzesnummer `10000024` (K-HKG), Stand der Abfrage 29. Dezember 2026.
 Dokumentnummern der hier zitierten Bestimmungen (Fassung seit 1. April 2021, LGBl. Nr. 31/2021):
 § 3 `LKT40015497`, § 7 `LKT40015499`, § 8 `LKT40015500`, § 10 `LKT40015502`, § 18a `LKT40015505`, § 21 `LKT40009312`
-(seit 1. Januar 2014), § 23 `LKT40015507`, § 24a `LKT40015509`, § 28 `LKT40015510`; seit 1. Januar 1963 unverändert: § 12
+(seit 1. Januar 2014), § 23 `LKT40015507`, § 24a `LKT40015509`, § 28 `LKT40015510`, Anlage 1 `LKT40015496`; seit 1. Januar 1963 unverändert: § 12
 `LKT12000072`, § 20 `LKT12000080`; § 13 `LKT40009308` (seit 1. Januar 2014).
 
 Zitate (wörtlich nach dem RIS-Text):
@@ -16,6 +16,9 @@ Zitate (wörtlich nach dem RIS-Text):
 * **§ 7 Abs 4 K-HKG:** „Erfolgt die Untersagung nicht binnen sechs Monaten nach Einlangen der Meldung, gelten die gemeldeten Indikationen und therapeutischen Anwendungsformen als anerkannt.“
 * **§ 8 Abs 2 Z 3 K-HKG, zweiter Satz:** „Bei Säuerlingen für Badekuren genügt eine Menge von 700 mg/kg freies Kohlendioxyd als Mindestwert am Nutzungsort.“
 * **§ 3 Abs 1 Z 4 K-HKG:** „eine Analyse des Vorkommens, die nicht älter als ein Jahr sein darf“
+* **§ 9 Abs 2a K-HKG** (Vertriebsbewilligung), zweiter Satz: „Die Nachweise dürfen zum Zeitpunkt der Antragstellung nicht älter als ein Jahr sein.“
+* **§ 10 Abs 2 K-HKG:** „Für einfache kalte Quellen (Akratopegen) ist eine Vollanalyse nicht erforderlich.“
+* **Anlage 1, Art II Abs 3 (LGBl. Nr. 31/2021):** Bewilligungen für Kuranstalten nach dem früheren II. Teil „sind bis 1. Jänner 2030 auf Antrag an Art. I dieses Gesetzes anzupassen. Erfolgt keine Anpassung, sind die entsprechenden Bewilligungen zu widerrufen.“
 * **§ 10 Abs 1 K-HKG:** „mindestens alle zwanzig Jahre eine Vollanalyse und mindestens alle fünf Jahre eine Kontrollanalyse“
 * **§ 12 Abs 1 K-HKG:** „auch nicht binnen zwei Jahren nach entsprechender Aufforderung durch die Landesregierung mit einer zureichenden Ausnützung begonnen wird“
 * **§ 13 Z 3 K-HKG:** „innerhalb eines Jahres nach Entscheidung der Landesregierung die Feststellung des Entschädigungsbetrages bei jenem Bezirksgericht zu begehren“
@@ -35,7 +38,7 @@ Annahmen (Lesarten):
 
 ## Geltungsbeginn
 
-§ 3, § 7, § 8, § 10, § 18a, § 23, § 24a und § 28 gelten in der heutigen Fassung seit 1. April 2021 (LGBl. Nr. 31/2021); § 13 und § 21 seit 1. Januar 2014; § 12 und § 20 seit 1. Januar 1963. Für Sachverhalte vor dem jeweiligen Tag geben die Funktionen `none` aus (bei § 7 ab 1. Januar 2014, Annahme 3; bei § 12 und § 20 ab 1. Januar 1963). Anlage 1 Artikel II Abs 4: die Strafe nach dem Schlussteil des § 28 Abs 1 gilt für Übertretungen nach dem Inkrafttreten.
+§ 3, § 7, § 8, § 10, § 18a, § 23, § 24a und § 28 gelten in der heutigen Fassung seit 1. April 2021 (LGBl. Nr. 31/2021); § 13 und § 21 seit 1. Januar 2014; § 12 und § 20 seit 1. Januar 1963. Für Sachverhalte vor dem jeweiligen Tag geben die Frist-, Nachweis- und Strafefunktionen `none` aus (bei § 7 ab 1. Januar 2014, Annahme 3; bei § 12 und § 20 ab 1. Januar 1963); `arztRegel`, `nutzungsanspruch`, `sperreZuVerfuegen` und `kurortNachweisSpaetestens` haben keinen Stichtag und geben die heutige Regel. Anlage 1 Artikel II Abs 4: die Strafe nach dem Schlussteil des § 28 Abs 1 gilt für Übertretungen nach dem Inkrafttreten.
 
 **Altbestand (§ 29):** Vor 1930 bzw. nach dem Gesetz LGBl. Nr. 43/1930 anerkannte Quellen gelten unter den Bedingungen des § 29 Abs 1 als Heilvorkommen; ihre Nutzung und Kuranstalten brauchen nach § 29 Abs 2 keine neue Bewilligung, wenn eine alte besteht und bis 1. Jänner 1963 nicht widerrufen wurde. „Ohne Bewilligung“ bei `sperreZuVerfuegen` meint daher eine nach dem Gesetz erforderliche Bewilligung.
 
@@ -52,13 +55,13 @@ Im RIS unter dem Titel des Gesetzes abgefragt (Vwgh, Lvwg, Vfgh): kein Rechtssat
 
 ## Nicht modelliert
 
-* § 1, § 2 (Begriffe und Mindestgehalte: Analysen als Tatsachen), § 4 bis § 6 (Erklärung von Amts wegen, Gutachten, Bezeichnung), § 9 und § 11 (Vertrieb, Werbung: Verbote und Wertungen ohne Zahl).
+* § 1, § 2 (Begriffe und Mindestgehalte: Analysen als Tatsachen), § 4 bis § 6 (Erklärung von Amts wegen, Gutachten, Bezeichnung), § 9 außer der Nachweisfrist des Abs 2a (wie § 8 Abs 2a, `nachweisAktuell`) und § 11 (Werbung: Verbote; Abs 2 knüpft an die Meldung nach § 7).
 * § 7 Abs 2 (Meldung bei Erklärung von Amts wegen spätestens mit dem Antrag nach § 8): an einen Antrag geknüpft, keine eigene Frist; § 7 Abs 3 (Gutachten): Verfahren.
 * § 14 bis § 19a außer § 18a Abs 4 (Betriebsbewilligung, Voraussetzungen, Verfahren, Hygiene, Änderungen, Verschwiegenheit): Voraussetzungen sind Wertungen oder Tatsachen ohne Zahl.
 * § 20 Abs 1 und 2 (Anzeige des Übergangs, Stellvertreter); § 22, § 23 Abs 1 Z 1 bis 3 außer lit d, § 24 (Kurort: Voraussetzungen als Wertungen), § 25 (überholt).
 * § 26, § 27 (Widerruf, Verständigung): Wertungen und Behördenpflicht.
 * § 28 Abs 1 Satz 1 (Subsidiarität gegenüber strengerer Strafdrohung) und § 28 Abs 2 (Verantwortung bei Prospekten).
-* § 29 (Übergang, oben beschrieben) und § 30 (Inkrafttreten); Anlage 1 (Beträge 2180 Euro und S 30.000 überholt).
+* § 29 Abs 1 und 2 (oben beschrieben), Abs 3, 4 und 6 (Zurücknahme bzw. Widerruf alter Erklärungen und Bewilligungen, Wertungen), Abs 5 (alte Kurorte gelten weiter), § 30 (Inkrafttreten). Anlage 1: nur die Anpassungsfrist bis 2030 ist modelliert; die Beträge 2180 Euro und S 30.000 sind überholt.
 * Die Fassungen vor den genannten Daten sind, außer § 7, nicht gelesen.
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -75,7 +78,8 @@ def geltungsbeginn : Datum := ⟨2021, 4, 1⟩
 
 /-- § 8 Abs 2a K-HKG: Die Nachweise dürfen zum Zeitpunkt der Antragstellung nicht älter als ein Jahr sein.
 Annahme (2): der Nachweis darf am Antragstag nicht vor dem Tag liegen, der ein Jahr früher liegt
-(Grenze eingeschlossen). `none`, wenn der Antrag vor der Fassung liegt oder der Nachweis nach dem Antrag datiert ist. -/
+(Grenze eingeschlossen): Der Antrag darf nicht nach dem ersten Jahrestag des Nachweises liegen. Dieselbe Regel gilt nach
+§ 9 Abs 2a für die Vertriebsbewilligung. `none`, wenn der Antrag vor der Fassung liegt oder der Nachweis nach dem Antrag datiert ist. -/
 def nachweisAktuell (nachweis antrag : Datum) : Option Bool :=
   if Datum.le geltungsbeginn antrag && Datum.le nachweis antrag then
     some (Datum.le antrag (Datum.plusJahre nachweis 1))
@@ -166,7 +170,8 @@ theorem indikationen_2020_offen :
     indikationsStand ⟨2019, 10, 1⟩ none ⟨2020, 4, 10⟩ = some .fraglich := by decide +kernel
 
 /-- § 24a Abs 1 K-HKG: Die Gemeinde hat die Indikationen binnen sechs Monaten nach der Erklärung zum heilklimatischen
-Kurort bekanntzugeben (§ 7 Abs 3 und 4 gelten sinngemäß). `none` vor dem 1. April 2021. -/
+Kurort bekanntzugeben (§ 7 Abs 3 und 4 gelten sinngemäß). Die Bestimmung nennt nur den heilklimatischen Kurort, nicht den
+Luftkurort. `none` vor dem 1. April 2021. -/
 def gemeindeMeldungRechtzeitig (erklaerung meldetag : Datum) : Option Wertung :=
   if Datum.le geltungsbeginn erklaerung then monatsfrist erklaerung 6 meldetag else none
 
@@ -189,7 +194,8 @@ def ausnuetzungRechtzeitig (aufforderung beginn : Datum) : Option Wertung :=
   if Datum.le ⟨1963, 1, 1⟩ aufforderung then monatsfrist aufforderung 24 beginn else none
 
 /-- § 13 Z 3 K-HKG: Feststellung des Entschädigungsbetrages beim Bezirksgericht innerhalb eines Jahres nach der
-Entscheidung der Landesregierung. -/
+Entscheidung der Landesregierung. **Vereinfachung:** Für das Frühjahr 2020 rechnet das Modell wie für Behördenfristen;
+für das Gericht gälte das 1. COVID-19-JuBG (nicht nachgelesen). Das Ergebnis ist dort höchstens zu oft `offen`. -/
 def entschaedigungBegehrenRechtzeitig (entscheidung begehren : Datum) : Option Wertung :=
   if Datum.le geltungsbeginnIndikationen entscheidung then monatsfrist entscheidung 12 begehren else none
 
@@ -241,5 +247,33 @@ theorem strafrahmen_vor_fassung : strafrahmen ⟨2020, 6, 1⟩ = none := by deci
 
 /-- Beispiel: Tat am 1. April 2021 unter der geltenden Fassung. -/
 example : strafrahmen ⟨2021, 4, 1⟩ = some 500000 := by decide
+
+/-- § 10 Abs 1 und 2 K-HKG: spätester Tag der nächsten Vollanalyse; für Akratopegen (einfache kalte Quellen) ist keine
+erforderlich (`none`). -/
+def vollanalyseSpaetestens (letzte : Datum) (akratopege : Bool) : Option Datum :=
+  if akratopege then none else some (analyseSpaetestens letzte .voll)
+
+/-- Akratopegen brauchen keine Vollanalyse. -/
+theorem akratopege_ohne_vollanalyse : ∀ d : Datum, vollanalyseSpaetestens d true = none := fun _ => rfl
+
+/-- Beispiel: andere Quellen nach zwanzig Jahren. -/
+example : vollanalyseSpaetestens ⟨2026, 3, 2⟩ false = some ⟨2046, 3, 2⟩ ∧
+    vollanalyseSpaetestens ⟨2026, 3, 2⟩ true = none := by decide +kernel
+
+/-- Anlage 1 Art II Abs 3 K-HKG: Ist eine alte Kuranstalt-Bewilligung (II. Teil, Fassung LGBl. Nr. 85/2013) am Tag `tag`
+zu widerrufen, weil sie nicht angepasst wurde? `none` vor dem 1. April 2021. -/
+def altbewilligungZuWiderrufen (angepasst : Bool) (tag : Datum) : Option Wertung :=
+  if angepasst then (if Datum.le geltungsbeginn tag then some .nein else none) else
+  match frist geltungsbeginn ⟨2030, 1, 1⟩ ⟨2030, 1, 1⟩ tag with
+  | none => none
+  | some .ja => some .nein
+  | some .offen => some .offen
+  | some .nein => some .ja
+
+/-- Bis 1. Jänner 2030 kein Widerruf, am 2. Jänner offen (Feiertag), ab 3. Jänner zu widerrufen. -/
+theorem altbewilligung_2030 : altbewilligungZuWiderrufen false ⟨2030, 1, 1⟩ = some .nein ∧
+    altbewilligungZuWiderrufen false ⟨2030, 1, 2⟩ = some .offen ∧
+    altbewilligungZuWiderrufen false ⟨2030, 1, 3⟩ = some .ja ∧
+    altbewilligungZuWiderrufen true ⟨2030, 1, 3⟩ = some .nein := by decide +kernel
 
 end AustrianLawLean.KHKG.Heilvorkommen
