@@ -1910,6 +1910,7 @@ def sortier_schluessel(titel: str) -> tuple:
 FRAGEN_ZU_DATEI = {"Wohnungseigentum": "Wohnungseigentum", "Mietrecht": "Miete"}
 FRAGEN_GRUPPE = {
     "SozialunterstuetzungLaender": 2,  # AustrianLawLean/Fragen/SozialunterstuetzungLaender.lean (StWUG § 4, StWUG-DVO §§ 4, 5)
+    "PatientenEntschaedigungLaender": 2,  # AustrianLawLean/Fragen/PatientenEntschaedigungLaender.lean (PatEntschG Stmk § 3, § 5; Sbg § 3, § 13; Tir § 2, § 17)
     "Seuchen": 1,  # AustrianLawLean/Fragen/Seuchen.lean (CHlG, TBG, TBG-MeldeV, AIDS-G, GeschlKG)
     "GemeindedienstSbgBezug": 2, "SchischuleAusbildung": 2, "OoeSozialhilfeTraeger": 2,  # Landesrecht: Gem-VBG Salzburg, Tiroler Schischulgesetz, Oö. SHG
     "HoefeNotwege": 1,  # AustrianLawLean/Fragen/HoefeNotwege.lean (Nachbarrecht, Notweg)

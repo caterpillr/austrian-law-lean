@@ -1,0 +1,37 @@
+{
+  "land": "Tirol",
+  "gesetzesnummer": "20000122",
+  "indizes": [
+    "9440 Krankenanstalt, Spital"
+  ],
+  "normen": [
+    {
+      "kurz": "PatEntschG Tir",
+      "gesetzesnummer": "20000122",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LTI40053869",
+      "hash": "sha256:dae27f3eceed649548716944bf65c341608dca30dbc75279f6956c3b5e3bb274",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/TirPatEG/Entschaedigung.lean"
+      ]
+    },
+    {
+      "kurz": "PatEntschG Tir",
+      "gesetzesnummer": "20000122",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LTI40041796",
+      "hash": "sha256:8c27fa3b63b92dbc7dba5ac59f82d98e14703e815d02f82a1f87c67008fe430a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/TirPatEG/Entschaedigung.lean"
+      ]
+    }
+  ]
+}

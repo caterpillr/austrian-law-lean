@@ -1,0 +1,37 @@
+{
+  "land": "Salzburg",
+  "gesetzesnummer": "20000195",
+  "indizes": [
+    "11 Krankenanstalten"
+  ],
+  "normen": [
+    {
+      "kurz": "PatEntschG Sbg",
+      "gesetzesnummer": "20000195",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LSB40018539",
+      "hash": "sha256:cc3dc98d3e6133ac1985165a79b7cba9309ace37e9284ccb5c5fd4fb3fed9449",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/SbgPatEG/Entschaedigung.lean"
+      ]
+    },
+    {
+      "kurz": "PatEntschG Sbg",
+      "gesetzesnummer": "20000195",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LSB40021763",
+      "hash": "sha256:dbd6ce70f4127c39f7d1c76be51040c2775a5fb7646190adc07fc3a426735c89",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/SbgPatEG/Entschaedigung.lean"
+      ]
+    }
+  ]
+}
