@@ -41,7 +41,7 @@ Ihr Mietvertrag hat ein festes Ende? Hier sehen Sie, ob er an diesem Tag wirklic
 
 ## Nicht im Baum
 
-Geschäftsräume, Studentenheime, Ausbildungsmietverträge, Untermiete im Besonderen, Verträge vor Juli 2000. Kündigung wegen Unbrauchbarkeit der Wohnung oder wegen Zahlungsverzugs. Als Ausnahme vom Mietrecht zählen auch Zimmer in Hotels und Heimen und, bei Verträgen ab 2002, betreutes Wohnen. Für gemeinnützige Bauvereinigungen nennt ein Sondergesetz weiter drei Jahre. Wie das mit den fünf Jahren zusammenpasst, ist offen.
+Geschäftsräume, Studentenheime, Ausbildungsmietverträge, Untermiete im Besonderen, Verträge vor Juli 2000. Kündigung wegen Unbrauchbarkeit der Wohnung oder wegen Zahlungsverzugs. Als Ausnahme vom Mietrecht zählen auch Zimmer in Hotels und Heimen und, bei Verträgen ab 2002, sozialpädagogisch betreutes Wohnen einer Hilfsorganisation. Für gemeinnützige Bauvereinigungen nennt ein Sondergesetz weiter drei Jahre. Wie das mit den fünf Jahren zusammenpasst, ist offen.
 
 ## Was bewiesen ist
 

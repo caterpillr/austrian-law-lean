@@ -73,6 +73,8 @@ Unternehmensveräußerung (§ 12a).
   §§ 12, 14 und 46 MRG sind auf eingetragene Partner sinngemäß anzuwenden. Eingetragene Partner werden daher als
   `ehegatte` eingegeben.
 * **§ 1116a ABGB** für Mietverträge außerhalb des MRG steht in `ABGB.BestandErneuerung`.
+* **§ 20 Abs 1 Z 1 lit c WGG** (`NOR40244831`): Bei Heim-, Betreuungs-, Pflege-, Sanierungs- und Gastverträgen einer Bauvereinigung gelten die §§ 12 bis 14 nicht
+  (`paragraf12bis14Gilt`). **3 Ob 241/14h** (18. 3. 2015, gelesen): Mitmietrechte wachsen dem Mitmieter nicht zu; wer schon Mieter ist, tritt nicht ein (`eintrittsfrage`).
 * Rechtsprechung im Volltext gelesen: 1 Ob 578/91 (18. 9. 1991): Ein Krankenhausaufenthalt beendet den gemeinsamen
   Haushalt nicht, solange die Rückkehr nicht ausgeschlossen und kein anderer Wille bekundet ist (Lebensgefährtin;
   `gemeinsamerHaushalt` ist eine Tatsache mit diesem Inhalt).
@@ -305,6 +307,24 @@ def verzichtFristEnde (tod : Grundlagen.Datum) : Grundlagen.Datum := Grundlagen.
     endet sie am 12. Jänner 2027. -/
 theorem verzichtFristEnde_beispiele :
     verzichtFristEnde ⟨2027, 3, 3⟩ = ⟨2027, 3, 17⟩ ∧ verzichtFristEnde ⟨2026, 12, 29⟩ = ⟨2027, 1, 12⟩ := by decide +kernel
+
+/-- § 20 Abs 1 Z 1 lit c WGG (`NOR40244831`): Bei bestimmten Verträgen einer gemeinnützigen Bauvereinigung (Heim oder Beherbergung,
+    sozialpädagogisch betreutes Wohnen, Betreuung oder Pflege, auch eines Angehörigen, vor einer Sanierung, Gastvertrag im
+    Studentenheim) sind die §§ 12 bis 14 MRG nicht anzuwenden. `vertragLitC` sagt, ob der Vertrag einer davon ist. -/
+def paragraf12bis14Gilt (bauvereinigung vertragLitC : Grundlagen.Wertung.Wertung) : Grundlagen.Wertung.Wertung :=
+  Grundlagen.Wertung.Wertung.nicht (Grundlagen.Wertung.Wertung.und bauvereinigung vertragLitC)
+
+/-- § 14 Abs 2 Satz 1 MRG: Ein Eintritt kommt nur nach dem Tod des Hauptmieters in Betracht und nur für jemanden, der nicht schon selbst
+    im Vertrag steht (dessen Mietrecht bleibt; 3 Ob 241/14h: kein Anwachsen, kein Eintritt des Mitmieters). -/
+def eintrittsfrage (verstorbenHauptmieter selbstSchonMieter : Grundlagen.Wertung.Wertung) : Grundlagen.Wertung.Wertung :=
+  Grundlagen.Wertung.Wertung.und verstorbenHauptmieter (Grundlagen.Wertung.Wertung.nicht selbstSchonMieter)
+
+/-- **Satz:** Nur ein Vertrag der Liste bei einer Bauvereinigung schließt die §§ 12 bis 14 aus; nur ein Nicht-Mieter nach dem Tod eines
+    Hauptmieters wird gefragt. -/
+theorem weitere_weichen_grenzen :
+    paragraf12bis14Gilt .ja .ja = .nein ∧ paragraf12bis14Gilt .nein .ja = .ja ∧ paragraf12bis14Gilt .ja .nein = .ja ∧
+    paragraf12bis14Gilt .ja .offen = .offen ∧ eintrittsfrage .ja .nein = .ja ∧ eintrittsfrage .nein .nein = .nein ∧
+    eintrittsfrage .ja .ja = .nein := by decide
 
 /-- § 14 Abs 2 Satz 2 und 3 MRG: Was die eintretende Person für die Mietzeit des Verstorbenen schuldet: den ganzen
     Rückstand an Mietzins und Verbindlichkeiten (bei mehreren jede für alles, zur ungeteilten Hand). Tritt sie nicht sicher

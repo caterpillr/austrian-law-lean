@@ -14,7 +14,7 @@ Zitate:
 ## Rechtsprechung
 
 Abgefragt am 29. 12. 2026: `ris.py judikatur "ABGB §1096" --gericht Justiz --text` (die ersten 50 Rechtssätze) und Volltextsuche zur Heiztherme.
-* **RS0134743** (9 Ob 4/23p, 24. 1. 2024; Volltext gelesen ebenso 3 Ob 195/21d): Nach Art 4 § 1 WRN 2015 (BGBl I 2014/100) kann die Erhaltungspflicht des Vermieters für eine mitvermietete Therme, einen Boiler oder ein sonstiges Wärmebereitungsgerät in einer **Wohnung** auch im Teilanwendungsbereich nicht vertraglich ausgeschlossen werden (`thermeTeilzwingend`). Geschäftsräume sind nicht erfasst.
+* **RS0134743** (9 Ob 4/23p, 24. 1. 2024, Punkt 17.2; 3 Ob 195/21d, 26. 1. 2022, Rz 3: Zurückweisungsbeschluss zu einem Geschäftslokal; von beiden die Stelle zur Therme gelesen): Nach Art 4 § 1 WRN 2015 (BGBl I 2014/100) kann die Erhaltungspflicht des Vermieters für eine mitvermietete Therme, einen Boiler oder ein sonstiges Wärmebereitungsgerät in einer **Wohnung** auch im Teilanwendungsbereich nicht vertraglich ausgeschlossen werden (`thermeTeilzwingend`). Geschäftsräume sind nicht erfasst.
 * **RS0124630:** Im Anwendungsbereich des § 3 MRG besteht kein Anspruch auf Austausch der Therme nach § 1097 (zur Fassung vor 2015), aber bei Heizungsausfall ohne eigenes Verschulden das Minderungsrecht des § 1096.
 
 ## Befunde

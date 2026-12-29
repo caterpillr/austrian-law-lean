@@ -93,19 +93,19 @@ inductive BlattM where
   deriving DecidableEq, Repr
 
 def minderungBaum : Baum LageM BlattM :=
-  sicherNein "stoer" "Ist die Wohnung dadurch\nschlechter zu benützen (kalt,\nfeucht, Schimmel, kein\nWarmwasser)?" LageM.unbrauchbar "NOR12018825" (linkZ `befreiungCent) (.blatt .keineStoerung)
-    (nurJa "schuld" "Haben Sie den Schaden sicher\nselbst verschuldet, und gab es\nihn beim Einzug noch nicht?" (fun l => l.ohneSchuld = .nein && l.beiUebergabe = .nein) "NOR12018825" (linkZ `eigene_schuld_keine_befreiung) (.blatt .eigeneSchuld)
-      (nurJa "zutritt" "Lassen Sie Handwerker sicher\ndauerhaft nicht herein?" (fun l => l.verhindert = .ja) "NOR12018825" (linkZ `befreiungNachVerhinderung) (.blatt .verhindert)
-        (nurJa "hin" "Haben Sie den Zustand sicher\nakzeptiert (etwa so gemietet\nund sich damit abgefunden)?" (fun l => l.hingenommen = .ja) "NOR12018825" (linkZ `hinnahme_keine_befreiung) (.blatt .abgefunden)
-          (nurJa "meld" "Weiß der Vermieter sicher\ndavon (gemeldet oder selbst\ngesehen), oder konnten Sie den\nMangel unverschuldet nicht\nkennen?" bekannt "NOR12018825" (linkZ `befreitDemGrunde) (.blatt .gemindert) (.blatt .melden)))))
+  sicherNein "stoer" "Ist die Wohnung dadurch\nschlechter zu benützen\n(kalt, feucht, Schimmel,\nkein Warmwasser)?" LageM.unbrauchbar "NOR12018825" (linkZ `befreiungCent) (.blatt .keineStoerung)
+    (nurJa "schuld" "Haben Sie den Schaden\nsicher selbst\nverschuldet, und gab es\nihn beim Einzug noch\nnicht?" (fun l => l.ohneSchuld = .nein && l.beiUebergabe = .nein) "NOR12018825" (linkZ `eigene_schuld_keine_befreiung) (.blatt .eigeneSchuld)
+      (nurJa "zutritt" "Lassen Sie Handwerker\nsicher dauerhaft nicht\nherein?" (fun l => l.verhindert = .ja) "NOR12018825" (linkZ `befreiungNachVerhinderung) (.blatt .verhindert)
+        (nurJa "hin" "Haben Sie den Zustand\nsicher akzeptiert (etwa\nso gemietet und sich\ndamit abgefunden)?" (fun l => l.hingenommen = .ja) "NOR12018825" (linkZ `hinnahme_keine_befreiung) (.blatt .abgefunden)
+          (nurJa "meld" "Weiß der Vermieter\nsicher davon (gemeldet\noder selbst gesehen),\noder konnten Sie den\nMangel unverschuldet\nnicht kennen?" bekannt "NOR12018825" (linkZ `befreitDemGrunde) (.blatt .gemindert) (.blatt .melden)))))
 
 def BlattM.kasten : BlattM → Kasten
-  | .keineStoerung => ⟨"m-keine", "Ohne Störung beim Wohnen\nkeine Minderung. Melden Sie\nden Schaden trotzdem sofort\nschriftlich.", .ende, "NOR12018825", linkZ `befreitDemGrunde⟩
-  | .eigeneSchuld => ⟨"m-schuld", "Keine Minderung, wenn Sie den\nSchaden selbst verschuldet\nhaben. Melden Sie ihn dem\nVermieter. Ist strittig, wer\nschuld ist (etwa Schimmel),\nlassen Sie es prüfen.", .ende, "NOR12018825", linkZ `eigene_schuld_keine_befreiung⟩
-  | .verhindert => ⟨"m-zutritt", "Keine Minderung, solange Sie\ndie Reparatur verhindern.\nLassen Sie die Handwerker zu\neinem Termin herein.", .ende, "NOR12018825", linkZ `befreiungNachVerhinderung⟩
-  | .abgefunden => ⟨"m-hin", "Offen: Wer den Zustand\nakzeptiert, mindert nicht. Ob\nSie das getan haben, ist oft\nstrittig: beraten lassen und\nschriftlich rügen.", .ende, "NOR12018825", linkZ `hinnahme_keine_befreiung⟩
-  | .melden => ⟨"m-melden", "Zuerst melden: schriftlich,\nmit Datum und Fotos, Nachweis\naufheben. Ohne Meldung in der\nRegel keine Minderung; und Sie\nhaften für Folgeschäden.\nBis dahin Miete ganz zahlen.", .ende, "NOR12018825", linkZ `befreitDemGrunde⟩
-  | .gemindert => ⟨"m-gemindert", "Offen: Die Miete ist wohl von\nselbst gemindert, auch wenn\nSie anderes unterschrieben\nhaben. Wie viel, ist offen.\nKürzen Sie nicht selbst: Ein\nRückstand kann die Wohnung\nkosten. Weiter: Bild 2.", .ende, "NOR12018825", linkZ `befreiungCent⟩
+  | .keineStoerung => ⟨"m-keine", "Ohne Störung beim Wohnen\nkeine Minderung. Melden\nSie den Schaden trotzdem\nsofort schriftlich.", .ende, "NOR12018825", linkZ `befreitDemGrunde⟩
+  | .eigeneSchuld => ⟨"m-schuld", "Keine Minderung, wenn\nSie den Schaden selbst\nverschuldet haben.\nMelden Sie ihn dem\nVermieter. Ist strittig,\nwer schuld ist (etwa\nSchimmel), lassen Sie es\nprüfen.", .ende, "NOR12018825", linkZ `eigene_schuld_keine_befreiung⟩
+  | .verhindert => ⟨"m-zutritt", "Keine Minderung, solange\nSie die Reparatur\nverhindern. Lassen Sie\ndie Handwerker zu einem\nTermin herein.", .ende, "NOR12018825", linkZ `befreiungNachVerhinderung⟩
+  | .abgefunden => ⟨"m-hin", "Offen: Wer den Zustand\nakzeptiert, mindert\nnicht. Ob Sie das getan\nhaben, ist oft strittig:\nberaten lassen und\nschriftlich rügen.", .ende, "NOR12018825", linkZ `hinnahme_keine_befreiung⟩
+  | .melden => ⟨"m-melden", "Zuerst melden:\nschriftlich, mit Datum\nund Fotos, Nachweis\naufheben. Ohne Meldung\nin der Regel keine\nMinderung; und Sie\nhaften für Folgeschäden.\nBis dahin Miete ganz\nzahlen, danach unter\nVorbehalt (Bild 2).", .ende, "NOR12018825", linkZ `befreitDemGrunde⟩
+  | .gemindert => ⟨"m-gemindert", "Offen: Die Miete ist\nwohl von selbst\ngemindert, auch wenn im\nMietvertrag ein Verzicht\nsteht. Wie viel, ist\noffen. Kürzen Sie nicht\nselbst: Ein Rückstand\nkann die Wohnung kosten.\nWeiter: Bild 2.", .ende, "NOR12018825", linkZ `befreiungCent⟩
 
 /-! ## Zweites Bild: Wie zahlen? -/
 
@@ -126,15 +126,15 @@ inductive BlattZ where
   deriving DecidableEq, Repr
 
 def zahlenBaum : Baum LageZ BlattZ :=
-  nurJa "k" "Haben Sie schon weniger als\ndie volle Miete gezahlt?" (fun l => l.gekuerzt = .ja) "NOR12018825" (linkZ `befreiungCent) (.blatt .gekuerzt)
-    (nurJa "v" "Haben Sie dazugeschrieben:\nunter Vorbehalt der\nRückforderung?" (fun l => l.vorbehalt = .ja) "NOR12019177" (linkZ `zinsRueckforderbar) (.blatt .zurueck)
-      (nurJa "w" "Haben Sie voll gezahlt und\nwussten sicher schon alles\n(Mangel und Minderung)?" (fun l => l.kenntnis = .ja) "NOR12019178" (linkZ `zinsRueckforderbar) (.blatt .verloren) (.blatt .pruefen)))
+  nurJa "k" "Haben Sie schon weniger\nals die volle Miete\ngezahlt?" (fun l => l.gekuerzt = .ja) "NOR12018825" (linkZ `befreiungCent) (.blatt .gekuerzt)
+    (nurJa "v" "Haben Sie\ndazugeschrieben: unter\nVorbehalt der\nRückforderung?" (fun l => l.vorbehalt = .ja) "NOR12019177" (linkZ `zinsRueckforderbar) (.blatt .zurueck)
+      (nurJa "w" "Haben Sie voll gezahlt\nund wussten sicher schon\nalles (Mangel und\nMinderung)?" (fun l => l.kenntnis = .ja) "NOR12019178" (linkZ `zinsRueckforderbar) (.blatt .verloren) (.blatt .pruefen)))
 
 def BlattZ.kasten : BlattZ → Kasten
-  | .gekuerzt => ⟨"z-gekuerzt", "Offen: War die Kürzung zu\nhoch, ist das ein Rückstand,\nund der Vermieter kann\nkündigen oder klagen. Zahlen\nSie den Unterschied unter\nVorbehalt nach. Bei einer\nKündigung oder Klage: sofort\nberaten lassen.", .ende, "NOR12018825", linkZ `befreiungCent⟩
-  | .zurueck => ⟨"z-zurueck", "Ja: Zu viel Gezahltes können\nSie zurückfordern. Wie viel\nzu viel war, klärt notfalls\ndas Gericht.", .ende, "NOR12019177", linkZ `zinsRueckforderbar⟩
-  | .verloren => ⟨"z-verloren", "Das Geld bekommen Sie meist\nnicht zurück. Ab jetzt bei\njeder Zahlung schriftlich\ndazusetzen: unter Vorbehalt\nder Rückforderung.", .ende, "NOR12019178", linkZ `zinsRueckforderbar⟩
-  | .pruefen => ⟨"z-pruefen", "Offen: Zurück geht es, wenn\nSie sich über Art oder Höhe\ngeirrt haben. Ab jetzt immer\nschriftlich unter Vorbehalt\nzahlen.", .ende, "NOR12019177", linkZ `zinsRueckforderbar⟩
+  | .gekuerzt => ⟨"z-gekuerzt", "Offen: War die Kürzung\nzu hoch, ist das ein\nRückstand: Kündigung\noder Klage droht. Zahlen\nSie den Unterschied\nunter Vorbehalt nach.\nKommt Post vom Gericht:\nFrist am Blatt beachten\n(bei Kündigung 4\nWochen), Termine\nwahrnehmen, sofort\nberaten. Zahlen vor Ende\nder Verhandlung kann die\nWohnung retten.", .ende, "NOR12018825", linkZ `befreiungCent⟩
+  | .zurueck => ⟨"z-zurueck", "Ja: Zu viel Gezahltes\nkönnen Sie\nzurückfordern. Wie viel\nzu viel war, klärt\nnotfalls das Gericht.", .ende, "NOR12019177", linkZ `zinsRueckforderbar⟩
+  | .verloren => ⟨"z-verloren", "Das Geld bekommen Sie\nmeist nicht zurück. Ab\njetzt bei jeder Zahlung\nschriftlich dazusetzen:\nunter Vorbehalt der\nRückforderung.", .ende, "NOR12019178", linkZ `zinsRueckforderbar⟩
+  | .pruefen => ⟨"z-pruefen", "Offen: Zurück geht es,\nwenn Sie sich über Art\noder Höhe geirrt haben.\nAb jetzt immer\nschriftlich unter\nVorbehalt zahlen.", .ende, "NOR12019177", linkZ `zinsRueckforderbar⟩
 
 /-! ## Drittes Bild: Wer muss reparieren? -/
 
@@ -166,25 +166,25 @@ inductive BlattR where
   deriving DecidableEq, Repr
 
 def reparaturBaum : Baum LageR BlattR :=
-  nurJa "ges" "Ist Ihre Gesundheit erheblich\ngefährdet (viel Schimmel, Gas,\nkein Wasser, Eiseskälte)?" (fun l => l.gesundheit = .ja) "NOR12018847" linkR (.blatt .gefahr)
+  nurJa "ges" "Ist Ihre Gesundheit\nerheblich gefährdet\n(viel Schimmel, Gas,\nlange kein Wasser,\nKälte)?" (fun l => l.gesundheit = .ja) "NOR12018847" linkR (.blatt .gefahr)
     (nurJa "gbv" "Genossenschafts- oder\ngemeinnützige Wohnung?" (fun l => l.gbv = .ja) "NOR40216874" linkW
-      (nurJa "klein-g" "Sicher nur eine Kleinigkeit\n(Glühbirne, kleine Reparatur,\nMalerei, Tapete)?" (fun l => l.kleinigkeit = .ja) "NOR40216874" linkW (.blatt .bagatell) (.blatt .bauvereinigung))
-      (nurJa "voll" "Gilt das Mietrechtsgesetz\nvoll? (siehe Miethöhe, Bild 1)" (fun l => l.voll = .ja) "NOR40167127" (linkE `vermieterMuss)
-        (nurJa "haus" "Betrifft es Teile für alle\n(Dach, Stiegenhaus, Aufzug,\nZentralheizung)?" (fun l => l.gemeinschaft = .ja) "NOR40167127" (linkE `vermieterMuss) (.blatt .haus)
-          (nurJa "th" "Ist es eine mitgemietete\nTherme, ein Boiler oder ein\nHeizgerät?" (fun l => l.therme = .ja) "NOR40167127" (linkE `therme_genuegt) (.blatt .therme)
-            (nurJa "ernst" "Ist es ein ernster Schaden des\nHauses (etwa Wasser in der\nMauer)?" (fun l => l.ernsterSchaden = .ja) "NOR40167127" (linkE `vermieterMuss) (.blatt .ernst) (.blatt .klein))))
-        (nurJa "aus" "Gilt sicher eine Ausnahme vom\nMietrecht (Dienst-, Ferien-,\nHeimwohnung; ab 2002 auch\nbetreutes Wohnen oder\nkleines Haus)?" (fun l => l.ausnahme = .ja) "NOR40167127" (linkE `vermieterMuss) (.blatt .vertrag)
-          (nurJa "th-t" "Ist es eine mitgemietete\nTherme, ein Boiler oder ein\nHeizgerät?" (fun l => l.therme = .ja) "NOR40167127" (linkE `thermeTeilzwingend) (.blatt .therme) (.blatt .vertrag)))))
+      (nurJa "klein-g" "Sicher nur eine\nKleinigkeit (Glühbirne,\nkleine Reparatur,\nMalerei, Tapete)?" (fun l => l.kleinigkeit = .ja) "NOR40216874" linkW (.blatt .bagatell) (.blatt .bauvereinigung))
+      (nurJa "voll" "Gilt das\nMietrechtsgesetz voll?\n(siehe Miethöhe, Bild 1)" (fun l => l.voll = .ja) "NOR40167127" (linkE `vermieterMuss)
+        (nurJa "haus" "Betrifft es Teile für\nalle (Dach, Stiegenhaus,\nAufzug, Zentralheizung)?" (fun l => l.gemeinschaft = .ja) "NOR40167127" (linkE `vermieterMuss) (.blatt .haus)
+          (nurJa "th" "Ist es eine mitgemietete\nTherme, ein Boiler oder\nein Heizgerät?" (fun l => l.therme = .ja) "NOR40167127" (linkE `therme_genuegt) (.blatt .therme)
+            (nurJa "ernst" "Ist es ein ernster\nSchaden des Hauses (etwa\nWasser in der Mauer)?" (fun l => l.ernsterSchaden = .ja) "NOR40167127" (linkE `vermieterMuss) (.blatt .ernst) (.blatt .klein))))
+        (nurJa "aus" "Gilt sicher eine\nAusnahme vom Mietrecht\n(Dienst-, Heim-,\nErholungswohnung; ab\n2002 auch kleines Haus\noder sozialpädagogisch\nbetreutes Wohnen)?" (fun l => l.ausnahme = .ja) "NOR40167127" (linkE `vermieterMuss) (.blatt .vertrag)
+          (nurJa "th-t" "Ist es eine mitgemietete\nTherme, ein Boiler oder\nein Heizgerät?" (fun l => l.therme = .ja) "NOR40167127" (linkE `thermeTeilzwingend) (.blatt .therme) (.blatt .vertrag)))))
 
 def BlattR.kasten : BlattR → Kasten
-  | .gefahr => ⟨"r-gefahr", "Sofort schriftlich melden,\nbei Gas die Notrufnummer 128.\nReparieren muss meist der\nVermieter. Bei gesundheits-\nschädlichen Wohnräumen dürfen\nSie auch ohne Kündigung\nausziehen, trotz anderer\nUnterschrift.", .ende, "NOR12018847", linkR⟩
-  | .bagatell => ⟨"r-bagatell", "Offen: Kleinigkeiten macht in\nder Regel nicht die\nGenossenschaft. Melden und\nnachfragen.", .ende, "NOR40216874", linkW⟩
-  | .bauvereinigung => ⟨"r-gbv", "Offen: Die Bauvereinigung\nmuss die Wohnung und ihre\nEinbauten erhalten, außer das\nist nach dem Gesetz Ihre\nPflicht. Schriftlich melden.", .ende, "NOR40216874", linkW⟩
-  | .vertrag => ⟨"r-vertrag", "Offen: Ihr Vertrag\nentscheidet. Ohne wirksame\nAbrede muss der Vermieter\nerhalten; im Vertragsformular\nauf Sie überwälzt wirkt nur\nmit gutem Grund. Melden.", .ende, "NOR12018825", linkZ `erhaltung⟩
-  | .therme => ⟨"r-therme", "Meist muss der Vermieter die\nTherme erhalten, bei\nWohnungen auch im Neubau.\nSchriftlich melden, Frist\nsetzen.", .ende, "NOR40167127", linkE `therme_genuegt⟩
-  | .haus => ⟨"r-haus", "Der Vermieter muss das\nerledigen, soweit es\nwirtschaftlich möglich ist.\nSchriftlich melden. Tut er\nnichts: Schlichtungsstelle\noder Bezirksgericht.", .ende, "NOR40167127", linkE `vermieterMuss⟩
-  | .ernst => ⟨"r-ernst", "Offen: Bei einem ernsten\nSchaden muss der Vermieter\nreparieren. Sofort schriftlich\nmelden, sonst haften Sie für\nSchäden.", .ende, "NOR40167127", linkE `vermieterMuss⟩
-  | .klein => ⟨"r-klein", "Offen: Kleine Schäden in der\nWohnung muss der Vermieter\nnach dem Mietrecht oft nicht\nbeheben; Sie müssen so\nwarten, dass anderen nichts\npassiert. Melden. Weniger\nMiete ist trotzdem möglich.", .ende, "NOR40167128", linkE `mieterHaeltInstand⟩
+  | .gefahr => ⟨"r-gefahr", "Offen: Sofort\nschriftlich melden, bei\nGas 128 anrufen.\nReparieren muss meist\nder Vermieter. Machen\ndie Räume krank, dürfen\nSie den Vertrag\nauflösen, trotz\nVerzicht. Das erklären,\nnicht nur ausziehen. Bei\nkleinen, leicht\nbehebbaren Mängeln\nzuerst Frist setzen.", .ende, "NOR12018847", linkR⟩
+  | .bagatell => ⟨"r-bagatell", "Offen: Kleinigkeiten\nmacht in der Regel nicht\ndie Genossenschaft.\nMelden und nachfragen.", .ende, "NOR40216874", linkW⟩
+  | .bauvereinigung => ⟨"r-gbv", "Offen: Die\nBauvereinigung muss die\nWohnung und ihre\nEinbauten erhalten,\naußer das ist nach dem\nGesetz Ihre Pflicht.\nSchriftlich melden.", .ende, "NOR40216874", linkW⟩
+  | .vertrag => ⟨"r-vertrag", "Offen: Ihr Vertrag\nentscheidet. Ohne\nwirksame Abrede muss der\nVermieter erhalten; im\nVertragsformular auf Sie\nüberwälzt wirkt nur mit\ngutem Grund. Melden.", .ende, "NOR12018825", linkZ `erhaltung⟩
+  | .therme => ⟨"r-therme", "Meist muss der Vermieter\ndie Therme erhalten, bei\nWohnungen auch im\nNeubau. Schriftlich\nmelden, Frist setzen.", .ende, "NOR40167127", linkE `therme_genuegt⟩
+  | .haus => ⟨"r-haus", "Der Vermieter muss das\nerledigen, soweit es\nwirtschaftlich möglich\nist. Schriftlich melden.\nTut er nichts:\nSchlichtungsstelle oder\nBezirksgericht.", .ende, "NOR40167127", linkE `vermieterMuss⟩
+  | .ernst => ⟨"r-ernst", "Offen: Bei einem ernsten\nSchaden muss der\nVermieter reparieren.\nSofort schriftlich\nmelden, sonst haften Sie\nfür Schäden.", .ende, "NOR40167127", linkE `vermieterMuss⟩
+  | .klein => ⟨"r-klein", "Offen: Kleine Schäden in\nder Wohnung muss der\nVermieter oft nicht\nbeheben; Sie müssen\nwarten und instand\nhalten, dass niemandem\nein Nachteil entsteht.\nGrößeres: melden und\nberaten. Weniger Miete\nist trotzdem möglich.", .ende, "NOR40167128", linkE `mieterHaeltInstand⟩
 
 /-! ## Die Bilder -/
 

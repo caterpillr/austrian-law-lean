@@ -174,6 +174,7 @@ def beispiele : List (String × Diagramm) :=
     ("schimmel-minderung", MRG.DiagrammSchimmel.minderungDiagramm),
     ("schimmel-zahlen", MRG.DiagrammSchimmel.zahlenDiagramm),
     ("schimmel-reparatur", MRG.DiagrammSchimmel.reparaturDiagramm),
+    ("nachfolge-geltung", MRG.DiagrammNachfolge.geltungDiagramm),
     ("nachfolge-eintritt", MRG.DiagrammNachfolge.eintrittDiagramm),
     ("nachfolge-lebensgefaehrte", MRG.DiagrammNachfolge.lgDiagramm),
     ("nachfolge-miete", MRG.DiagrammNachfolge.mieteDiagramm),

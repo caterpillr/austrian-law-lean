@@ -38,7 +38,7 @@ Ein Schreiben vom Vermieter oder vom Gericht? Hier sehen Sie, was Sie sofort tun
 
 ## Nicht im Baum
 
-Kündigung durch Sie selbst, Tod des Mieters, Untermiete, Geschäftsräume im Besonderen, Pacht, Zusatzgründe gemeinnütziger Bauvereinigungen, Zahlungsbefehl über Miete. Ob Ihre Befristung wirksam ist, zeigt [Befristeter Vertrag](befristung-diagramm.md). Als Ausnahme vom Mietrecht zählen außerdem Zimmer in Hotels und Heimen und, bei Verträgen ab 2002, betreutes Wohnen. Gemeinnützige Genossenschaftswohnungen haben den Kündigungsschutz, auch im Haus mit zwei Wohnungen.
+Kündigung durch Sie selbst, Tod des Mieters, Untermiete, Geschäftsräume im Besonderen, Pacht, Zusatzgründe gemeinnütziger Bauvereinigungen, Zahlungsbefehl über Miete. Ob Ihre Befristung wirksam ist, zeigt [Befristeter Vertrag](befristung-diagramm.md). Als Ausnahme vom Mietrecht zählen außerdem Zimmer in Hotels und Heimen und, bei Verträgen ab 2002, sozialpädagogisch betreutes Wohnen einer Hilfsorganisation. Gemeinnützige Genossenschaftswohnungen haben den Kündigungsschutz, auch im Haus mit zwei Wohnungen.
 
 ## Was bewiesen ist
 

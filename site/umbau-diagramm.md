@@ -22,10 +22,11 @@ Bad umbauen, Wallbox montieren oder ein Zimmer untervermieten? Grundlage sind di
 
 * **Schriftlich und genau.** Beschreiben Sie, was, wie und von wem gebaut wird. Erst dann kann die Frist von zwei Monaten laufen.
 * **Schweigen zählt nur begrenzt.** Die Zustimmung gilt nach zwei Monaten nur in den Fällen, die das Gesetz nennt.
-* **Rückbau.** Beim Auszug kann der Vermieter verlangen, dass Sie den alten Zustand herstellen.
-* **Airbnb ist anders.** Für kurze Vermietungen gibt es eigene Regeln: [Kurzzeitvermietung](kurzzeitvermietung-diagramm.md).
-* **Nicht zu teuer untervermieten.** Gilt das Gesetz voll, darf der Untermietzins für die ganze Wohnung höchstens um die Hälfte über der eigenen Hauptmiete liegen (§ 26 MRG).
-* **Genossenschaft.** Bei Wohnungen für einen beschränkten Personenkreis gilt das Verbot der Untervermietung auch ohne wichtigen Grund.
+* **Rückbau.** Beim Auszug müssen Sie den alten Zustand herstellen, wenn Sie ohne Zustimmung gebaut haben. Bei größeren Änderungen, die nicht zu den bevorzugten zählen (zum Beispiel kein Bad und keine Heizung), kann der Vermieter die Zustimmung davon abhängig machen. Klären Sie das vorher schriftlich.
+* **Geld für Ihre Verbesserungen.** Verlangen Sie den Ersatz schriftlich mit Rechnungen. Kündigen Sie selbst oder einigen Sie sich über das Ende, haben Sie dafür nur 14 Tage, sonst ist der Anspruch weg.
+* **Airbnb.** Als Mieter bringt Tagesvermietung oft viel mehr als Ihre Miete und kann zur Kündigung führen. Der Baum zur [Kurzzeitvermietung](kurzzeitvermietung-diagramm.md) gilt nur für Eigentümer.
+* **Untermietzins.** Gilt das Gesetz voll, darf er für die ganze Wohnung höchstens um die Hälfte über Ihrer Hauptmiete liegen, für einen Teil nur entsprechend weniger, befristet um ein Viertel weniger (§ 26 MRG). Hat der Vermieter auch einem hohen Zins zugestimmt, kann er deshalb nicht kündigen.
+* **Genossenschaft.** Ist die Wohnung nur für Beschäftigte bestimmter Betriebe oder Berufe gedacht, gilt das Verbot der Untervermietung auch ohne wichtigen Grund.
 
 ## Nicht im Baum
 
