@@ -31,7 +31,7 @@ Annahmen (Lesarten):
 (4) § 11 Abs 2 lit g sagt „gelten als“ nur für die Kurse; andere Nachweise schließt der Satz nicht aus. Ohne die beiden Kurse ist die Qualifikation daher offen, nicht verneint.
 (5) § 23 Abs 1 nennt die Landesregierung für Anerkennungen und Bewilligungen nach §§ 2, 6, 8, 17 und die Bezirksverwaltungsbehörde für § 11 Abs 1. Die Zuständigkeit ist nicht Teil dieses Moduls.
 (6) Nachweis-, Frist- und Strafefunktionen geben für Sachverhalte vor den Fassungsdaten `none` aus; die übrigen Funktionen haben keinen Stichtag.
-(7) Fristenden an freien Tagen und das Frühjahr 2020 behandelt `Heilvorkommen.Fristen`. Das Nachweisalter ist keine laufende Frist und wird nicht verschoben.
+(7) Fristenden an freien Tagen und das Frühjahr 2020 behandelt `Heilvorkommen.Fristen`. Die Vorlauffristen („mindestens … vorher“) rechnen das Frühjahr 2020 nicht. Das Nachweisalter ist keine laufende Frist und wird nicht verschoben.
 (8) § 28 Abs 2 reiht die Gründe mit Beistrichen; das Modell liest drei Alternativen: versiegt oder aufgebraucht, so verändert, dass der Charakter verloren ist, oder nicht gesetzmäßige Anlagen bzw. Tätigkeit, deren aufgetragene Behebung nicht erfolgt ist.
 
 ## Geltungsbeginn
@@ -42,7 +42,7 @@ Annahmen (Lesarten):
 
 ## Rechtsprechung
 
-Abgefragt im RIS unter dem Titel des Gesetzes (Stand 29. Dezember 2026). Zitiert wird nur eine Entscheidung als Quelle, kein Rechtssatz: LVwG Niederösterreich, 27. Juli 2023, LVwG-S-1918/001-2022, ECLI:AT:LVWGNI:2023:LVwG.S.1918.001.2022. Sie hebt eine Geldstrafe nach § 26 Abs 1 lit f und Abs 2 auf und stellt das Verfahren ein. Gelesen ist nur der Beginn des Volltextes (Spruch und Sachverhalt); die Entscheidungsgründe sind nicht gelesen, daher stützt sich kein Satz dieses Moduls auf sie.
+Abgefragt im RIS unter dem Titel des Gesetzes (Stand 29. Dezember 2026). Zitiert wird nur eine Entscheidung als Quelle, kein Rechtssatz: LVwG Niederösterreich, 27. Juli 2023, LVwG-S-1918/001-2022, ECLI:AT:LVWGNI:2023:LVwG.S.1918.001.2022. Sie hebt eine Geldstrafe nach § 26 Abs 1 lit f und Abs 2 auf und stellt das Verfahren ein. Nach den Entscheidungsgründen ist der Betrieb einer Kuranstalt ohne ärztliche Leitung im Katalog des § 26 Abs 1 nicht unter Strafe gestellt; die Tatbestände sind nicht modelliert, daher stützt sich kein Satz dieses Moduls auf die Entscheidung. Ein Rechtssatz VwGH 25. 2. 1966, 0954/65 (Auflagen nach § 8 Abs 4 auch bei heilklimatischen Kurorten, Gesetz LGBl Nr 228/1963) betrifft keine der modellierten Funktionen.
 
 ## Befunde
 
@@ -56,8 +56,8 @@ Abgefragt im RIS unter dem Titel des Gesetzes (Stand 29. Dezember 2026). Zitiert
 * § 6 Abs 2 lit a, b und d (Anerkennung, Fassung, Entzug von Inhaltsstoffen): Tatsachen; lit c nur mit der Schwelle für Säuerlinge (`Heilvorkommen.Fristen.saeuerlingBadekurGenuegt`).
 * § 7 (Bezeichnung), § 8 bis § 10 außer der Arzt-Schwelle (Anerkennung als Kurort, Klimafaktoren): Wertungen und Gutachten.
 * § 11 Abs 1, 2 lit a bis d, f, h bis l, Abs 3 bis 5, 7 und 8 (Betriebsbewilligung, Aufhebung der Sperre auf Antrag, Änderungen): außer lit e, lit g und der Sperre des Abs 6 Tatsachen oder Wertungen ohne Zahl.
-* **Mutmaßlicher Verweisfehler (nicht geprüft):** § 12 verlangt die Eignung nach „§ 11 Abs. 2 lit.f“, die persönlichen Voraussetzungen stehen heute in lit h. Die Fassungsgeschichte ist nicht geprüft.
-* § 12 Abs 1 und 2 (Anzeige, Stellvertreter), § 13 Abs 1, 2 und 4 (Inhalt der Kuranstaltsordnung), § 14 (Verschwiegenheit), § 16 Abs 3 und 4 (sinngemäße Anwendung), § 17 (Vertrieb), § 19 und § 20 (Kurkommission), § 24 und § 25 (Enteignung, Verfahren): Wertungen und Organisation; §§ 18, 21, 22 sind entfallen. Die Zehn-Jahres-Gutachten des § 15 Abs 2 sind wie in Salzburg zu rechnen und nicht eigens modelliert.
+* **Mutmaßlicher Verweisfehler (nicht geprüft):** § 12 verlangt die Eignung nach „§ 11 Abs. 2 lit.f“, die persönlichen Voraussetzungen stehen heute in lit h. Ebenso verweisen § 26 Abs 1 lit g auf „§ 25 Abs. 3“ (§ 25 hat keine Absätze) und lit i auf „§ 16 Abs. 3“ (die Untersagung steht in Abs 2). Die Fassungsgeschichte ist nicht geprüft.
+* § 12 Abs 1 und 2 (Anzeige, Stellvertreter), § 13 Abs 1, 2 und 4 (Inhalt der Kuranstaltsordnung), § 14 (Verschwiegenheit), § 16 Abs 3 außer dem Fristbeginn und Abs 4 (sinngemäße Anwendung), § 17 (Vertrieb), § 19 und § 20 (Kurkommission), § 24 und § 25 (Enteignung, Verfahren): Wertungen und Organisation; §§ 18, 21, 22 sind entfallen. Die Zehn-Jahres-Gutachten des § 15 Abs 2 sind wie in Salzburg zu rechnen und nicht eigens modelliert.
 * § 26 Abs 1 (Tatbestände der Verwaltungsübertretung) und Abs 3 (Verfall): nicht modelliert.
 * § 27a (Notifizierung): ohne Rechtsfolge für die Bürger.
 * § 28 Abs 3 bis 5 (einmalige Jahres- und Halbjahresfristen ab dem Inkrafttreten): abgelaufen. § 29, § 30 (Schluss).
@@ -104,7 +104,7 @@ theorem nachweisDrei_klemme :
 example : nachweisEinJahr ⟨2026, 3, 15⟩ ⟨2026, 9, 1⟩ = some true ∧
     nachweisDreiMonate ⟨2026, 3, 15⟩ ⟨2026, 9, 1⟩ = some false := by decide
 
-/-- Ergebnis der Kenntnis-Frage nach § 11 Abs 2 lit e. Zwei Wochen gelten als 14 Kalendertage (Lesart). `none` heißt offen: der Zertifikats-Nachweis ist nur ein Beispiel. -/
+/-- Ergebnis der Kenntnis-Frage nach § 11 Abs 2 lit e. `zertifikatTage` sind die Tage eines fachspezifischen Zertifikats der Ärztekammer (Annahme: Aussteller und Fachbezug werden nicht geprüft). Zwei Wochen gelten als 14 Kalendertage (Lesart). `none` heißt offen: der Zertifikats-Nachweis ist nur ein Beispiel. -/
 def kenntnisArzt (zertifikatTage : Nat) : Option Bool :=
   if 14 ≤ zertifikatTage then some true else none
 
@@ -198,9 +198,11 @@ des Fristablaufs nennt der Text nicht. -/
 def beanstandungRechtzeitig (einlangen bescheid : Datum) : Option Wertung :=
   if Datum.le ⟨2020, 1, 1⟩ einlangen then monatsfrist einlangen 2 bescheid else none
 
-/-- § 16 Abs 1 NÖ HKG: Ist die Anzeige der Indikationen rechtzeitig (binnen sechs Monaten nach der Anerkennung)? -/
-def indikationenAnzeigeRechtzeitig (anerkennung anzeige : Datum) : Option Wertung :=
-  if Datum.le geltungsbeginnNachweis anerkennung then monatsfrist anerkennung 6 anzeige else none
+/-- § 16 Abs 1 und 3 NÖ HKG: Ist die Anzeige der Indikationen rechtzeitig (binnen sechs Monaten)? `fristbeginn` ist nach Abs 1 die
+Anerkennung als Heilvorkommen; bei Luft- und heilklimatischen Kurorten und bei Kuranstalten außerhalb solcher Kurorte nach Abs 3
+der Erhalt der Entscheidung über die Anerkennung als Kurort bzw. über die Betriebsbewilligung. -/
+def indikationenAnzeigeRechtzeitig (fristbeginn anzeige : Datum) : Option Wertung :=
+  if Datum.le geltungsbeginnNachweis fristbeginn then monatsfrist fristbeginn 6 anzeige else none
 
 /-- § 16 Abs 1 NÖ HKG: Das Gutachten zur Anzeige ist „höchstens sechs Monate“ alt. -/
 def indikationsgutachtenAktuell (gutachten anzeige : Datum) : Option Bool :=

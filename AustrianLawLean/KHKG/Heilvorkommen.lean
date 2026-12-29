@@ -38,7 +38,7 @@ Annahmen (Lesarten):
 
 ## Geltungsbeginn
 
-§ 3, § 7, § 8, § 10, § 18a, § 23, § 24a und § 28 gelten in der heutigen Fassung seit 1. April 2021 (LGBl. Nr. 31/2021); § 13 und § 21 seit 1. Januar 2014; § 12 und § 20 seit 1. Januar 1963. Für Sachverhalte vor dem jeweiligen Tag geben die Frist-, Nachweis- und Strafefunktionen `none` aus (bei § 7 ab 1. Januar 2014, Annahme 3; bei § 12 und § 20 ab 1. Januar 1963); `arztRegel`, `nutzungsanspruch`, `sperreZuVerfuegen` und `kurortNachweisSpaetestens` haben keinen Stichtag und geben die heutige Regel. Anlage 1 Artikel II Abs 4: die Strafe nach dem Schlussteil des § 28 Abs 1 gilt für Übertretungen nach dem Inkrafttreten.
+§ 3, § 7, § 8, § 9, § 10, § 18a, § 23, § 24a und § 28 gelten in der heutigen Fassung seit 1. April 2021 (LGBl. Nr. 31/2021); § 13 und § 21 seit 1. Januar 2014; § 12 und § 20 seit 1. Januar 1963. Für Sachverhalte vor dem jeweiligen Tag geben die Frist-, Nachweis- und Strafefunktionen `none` aus (bei § 7 ab 1. Januar 2014, Annahme 3; bei § 12 und § 20 ab 1. Januar 1963); `arztRegel`, `nutzungsanspruch`, `sperreZuVerfuegen`, `vollanalyseSpaetestens` und `kurortNachweisSpaetestens` haben keinen Stichtag und geben die heutige Regel. Anlage 1 Artikel II Abs 4: die Strafe nach dem Schlussteil des § 28 Abs 1 gilt für Übertretungen nach dem Inkrafttreten.
 
 **Altbestand (§ 29):** Vor 1930 bzw. nach dem Gesetz LGBl. Nr. 43/1930 anerkannte Quellen gelten unter den Bedingungen des § 29 Abs 1 als Heilvorkommen; ihre Nutzung und Kuranstalten brauchen nach § 29 Abs 2 keine neue Bewilligung, wenn eine alte besteht und bis 1. Jänner 1963 nicht widerrufen wurde. „Ohne Bewilligung“ bei `sperreZuVerfuegen` meint daher eine nach dem Gesetz erforderliche Bewilligung.
 
@@ -49,12 +49,13 @@ Im RIS unter dem Titel des Gesetzes abgefragt (Vwgh, Lvwg, Vfgh): kein Rechtssat
 ## Befunde
 
 * **Ein Nachweis, der am Antragstag über ein Jahr alt ist, erfüllt § 8 Abs 2a nicht und damit nicht den Anspruch nach Abs 2.** Ob die Behörde dann versagen muss, sagt der Text nicht. Die Grenze liegt am Jahrestag (`nachweisAktuell_grenze`).
-* **Die Untersagung nach § 7 Abs 4 wirkt nur innerhalb von sechs Monaten;** eine Untersagung einen Monat danach ändert nichts daran, dass die Indikationen als anerkannt gelten (`untersagung_nach_frist_ohne_wirkung`). Fällt das Ende auf ein Wochenende oder in die Zeit des Frühjahrs 2020, ist das offen (`indikationen_2020_offen`).
+* **Die Untersagung nach § 7 Abs 4 wirkt nur innerhalb von sechs Monaten;** zum Beispiel ändert eine Untersagung einen Monat danach nichts daran, dass die Indikationen als anerkannt gelten (`untersagung_nach_frist_ohne_wirkung`). Fällt das Ende auf ein Wochenende oder in die Zeit des Frühjahrs 2020, ist das offen (`indikationen_2020_offen`).
 * **Die Erklärung zum Kurort setzt ab 1000 Kurgästen im Jahr einen dauernd anwesenden Arzt im Ort voraus** (`arztRegel_grenze`); darunter genügt ein Arzt in angemessener Entfernung, was „angemessen“ ist, sagt der Text nicht.
 * **Die Strafe ist seit 1. April 2021 bis 5.000 Euro; für frühere Taten gibt das Modell `none` aus** (`strafrahmen_vor_fassung`).
 
 ## Nicht modelliert
 
+* § 3 (Antrag und Unterlagen: die Analyse nach Z 4 und das Gutachten nach Z 5 dürfen nicht älter als ein Jahr sein, ein Bezugstag ist nicht genannt).
 * § 1, § 2 (Begriffe und Mindestgehalte: Analysen als Tatsachen), § 4 bis § 6 (Erklärung von Amts wegen, Gutachten, Bezeichnung), § 9 außer der Nachweisfrist des Abs 2a (wie § 8 Abs 2a, `nachweisAktuell`) und § 11 (Werbung: Verbote; Abs 2 knüpft an die Meldung nach § 7).
 * § 7 Abs 2 (Meldung bei Erklärung von Amts wegen spätestens mit dem Antrag nach § 8): an einen Antrag geknüpft, keine eigene Frist; § 7 Abs 3 (Gutachten): Verfahren.
 * § 14 bis § 19a außer § 18a Abs 4 (Betriebsbewilligung, Voraussetzungen, Verfahren, Hygiene, Änderungen, Verschwiegenheit): Voraussetzungen sind Wertungen oder Tatsachen ohne Zahl.
@@ -65,7 +66,7 @@ Im RIS unter dem Titel des Gesetzes abgefragt (Vwgh, Lvwg, Vfgh): kein Rechtssat
 * Die Fassungen vor den genannten Daten sind, außer § 7, nicht gelesen.
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: §§ 3, 7, 8, 10, 12, 13, 18a, 20, 21, 23, 24a, 28 K-HKG | `nachweisAktuell_grenze`, `untersagung_nach_frist_ohne_wirkung`
+-- Modultabelle: §§ 7, 8, 9, 10, 12, 13, 18a, 20, 21, 23, 24a, 28 und Anlage 1 K-HKG | `nachweisAktuell_grenze`, `untersagung_nach_frist_ohne_wirkung`
 
 namespace AustrianLawLean.KHKG.Heilvorkommen
 
@@ -260,19 +261,21 @@ example : vollanalyseSpaetestens ⟨2026, 3, 2⟩ false = some ⟨2046, 3, 2⟩ 
     vollanalyseSpaetestens ⟨2026, 3, 2⟩ true = none := by decide +kernel
 
 /-- Anlage 1 Art II Abs 3 K-HKG: Ist eine alte Kuranstalt-Bewilligung (II. Teil, Fassung LGBl. Nr. 85/2013) am Tag `tag`
-zu widerrufen, weil sie nicht angepasst wurde? `none` vor dem 1. April 2021. -/
-def altbewilligungZuWiderrufen (angepasst : Bool) (tag : Datum) : Option Wertung :=
+zu widerrufen, weil sie nicht angepasst wurde? `antragRechtzeitig` sagt, dass die Anpassung bis 1. Jänner 2030 beantragt wurde: Ob
+dann der noch unerledigte Antrag genügt, sagt der Text nicht (`offen`). `none` vor dem 1. April 2021. -/
+def altbewilligungZuWiderrufen (angepasst antragRechtzeitig : Bool) (tag : Datum) : Option Wertung :=
   if angepasst then (if Datum.le geltungsbeginn tag then some .nein else none) else
   match frist geltungsbeginn ⟨2030, 1, 1⟩ ⟨2030, 1, 1⟩ tag with
   | none => none
   | some .ja => some .nein
   | some .offen => some .offen
-  | some .nein => some .ja
+  | some .nein => if antragRechtzeitig then some .offen else some .ja
 
 /-- Bis 1. Jänner 2030 kein Widerruf, am 2. Jänner offen (Feiertag), ab 3. Jänner zu widerrufen. -/
-theorem altbewilligung_2030 : altbewilligungZuWiderrufen false ⟨2030, 1, 1⟩ = some .nein ∧
-    altbewilligungZuWiderrufen false ⟨2030, 1, 2⟩ = some .offen ∧
-    altbewilligungZuWiderrufen false ⟨2030, 1, 3⟩ = some .ja ∧
-    altbewilligungZuWiderrufen true ⟨2030, 1, 3⟩ = some .nein := by decide +kernel
+theorem altbewilligung_2030 : altbewilligungZuWiderrufen false false ⟨2030, 1, 1⟩ = some .nein ∧
+    altbewilligungZuWiderrufen false false ⟨2030, 1, 2⟩ = some .offen ∧
+    altbewilligungZuWiderrufen false false ⟨2030, 1, 3⟩ = some .ja ∧
+    altbewilligungZuWiderrufen false true ⟨2030, 1, 3⟩ = some .offen ∧
+    altbewilligungZuWiderrufen true false ⟨2030, 1, 3⟩ = some .nein := by decide +kernel
 
 end AustrianLawLean.KHKG.Heilvorkommen

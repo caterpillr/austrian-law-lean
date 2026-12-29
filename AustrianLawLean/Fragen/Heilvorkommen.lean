@@ -63,8 +63,8 @@ open AustrianLawLean.SbgHKG.Heilvorkommen in
 theorem frage_sbg_klima : klimagutachtenPflicht .heilklimatisch = some true := by decide
 
 open AustrianLawLean.TirHKG.Heilvorkommen in
-/-- **Frage:** Tirol: Darf ich eine Kuranstalt ohne Betriebsbewilligung weiterbetreiben, bis die Sperre verfügt wird?
-    **Antwort:** Nein. Der Betrieb einer Kuranstalt bedarf nach § 16 Abs 1 Tir. HKG einer Bewilligung; ohne sie verfügt die Bezirksverwaltungsbehörde die Sperre (§ 17 Abs 1). -/
+/-- **Frage:** Tirol: Muss die Behörde eine Kuranstalt sperren, die ohne die nötige Betriebsbewilligung betrieben wird?
+    **Antwort:** Ja. Die Bezirksverwaltungsbehörde hat die teilweise oder gänzliche Sperre zu verfügen (§ 17 Abs 1 Tir. HKG). -/
 theorem frage_tirol_sperre : sperre true false false false = .pflicht := by decide
 
 open AustrianLawLean.TirHKG.Heilvorkommen in

@@ -125,7 +125,11 @@ Rückerstattung ist offen, ob das Ende rückt: bis zum rechnerischen Tag `ja`, n
   Umfang, Auflage und Lage ist eine Wertung; die Grenzen von § 10 Abs 2 sind geprüft (`imRahmen`).
 * § 10 Abs 5 (Erhöhung bei überschüssigen Mitteln): Ermessen, nicht gerechnet.
 * § 12 Abs 1 bis 10 (Übergangsregeln 1973 bis 2018) außer § 12 Abs 11.
-* Frühjahr 2020: Die Auszahlungstermine des § 2 Abs 5 sind Leistungspflichten des Bundes, keine Verfahrensfristen.
+* Frühjahr 2020: Die Auszahlungstermine des § 2 Abs 5 sind Leistungspflichten des Bundes, keine Verfahrensfristen. Bei der
+  Verjährung des § 4 Abs 3 ist die Hemmung nach § 2 1. COVID-19-JuBG eine offene Lesart (`rueckforderungNochMoeglich`).
+* § 2 Abs 2: kein Betrag je Einrichtung für die internationale Bildungsarbeit. § 2 Abs 3 Satz 1 (keine Anlage in
+  Liegenschaften) und § 4 Abs 1 (Förderung „nur dann“, wenn bis 31. März berichtet wird) sind nicht gerechnet. Zahlen in den
+  Organisationsvorschriften (§§ 3 und 9) sind nicht gerechnet.
 -/
 -- Modultabelle: §§ 1 bis 5a, 7, 8, 10 und 12 Abs 11 PubFG | `anteile_hoechstens_mittel`, `ruecklage_grenzen`, `auszahlung_grenzen`, `rueckforderung_grenze`, `voraussetzungen`
 
@@ -166,7 +170,7 @@ def grundbetragJeTraeger (mittel anzahl : Nat) : Option Nat :=
 /-- § 2 Abs 2 (Zusatzbetrag): nach der Anzahl der Abgeordneten der bezeichnenden Partei an allen Abgeordneten, die so verteilt
 werden; `none`, wenn die Gesamtzahl null ist oder der Rechtsträger mehr Sitze hätte als alle zusammen. -/
 def zusatzJeTraeger (mittel sitzeTraeger sitzeGesamt : Nat) : Option Nat :=
-  if sitzeGesamt = 0 ∨ sitzeGesamt < sitzeTraeger then none else some (zusatzAnteil mittel * sitzeTraeger / sitzeGesamt)
+  if sitzeTraeger < 5 ∨ sitzeGesamt < sitzeTraeger then none else some (zusatzAnteil mittel * sitzeTraeger / sitzeGesamt)
 
 /-- § 1 Abs 1 Z 3: Der Rechtsträger muss von einer Partei mit mindestens fünf Abgeordneten (Klubstärke) bezeichnet sein. -/
 def bezeichnungMoeglich (abgeordnete : Nat) : Bool := decide (5 ≤ abgeordnete)
@@ -194,8 +198,10 @@ example : grundbetragAnteil 101 = 46 ∧ zusatzAnteil 101 = 24 ∧ international
 /-- Beispiel: Grundbetrag auf vier Rechtsträger verteilt, ohne Rest (46 000 000 : 4). Kein Rechtsträger: `none`. -/
 example : grundbetragJeTraeger 100000000 4 = some 11500000 ∧ grundbetragJeTraeger 100000000 0 = none := by decide
 
-/-- Beispiel: Zusatzbetrag, ein Rechtsträger für eine Partei mit 2 von insgesamt 8 Abgeordneten. -/
-example : zusatzJeTraeger 100000000 2 8 = some 6000000 ∧ zusatzJeTraeger 100000000 9 8 = none := by decide
+/-- Beispiel: Zusatzbetrag, ein Rechtsträger für eine Partei mit 5 von insgesamt 8 Abgeordneten; unter fünf Abgeordneten (§ 1 Abs 1
+Z 3, keine Bezeichnung möglich) und bei unmöglichen Zahlen `none`. -/
+example : zusatzJeTraeger 100000000 5 8 = some 15000000 ∧ zusatzJeTraeger 100000000 4 8 = none ∧
+    zusatzJeTraeger 100000000 9 8 = none := by decide
 
 /-- § 1 Abs 1 Z 3 (Klubstärke): genau fünf Abgeordnete reichen. Grenzwerte: vier genügt nicht, fünf genügt. -/
 theorem klubstaerke_grenze : bezeichnungMoeglich 4 = false ∧ bezeichnungMoeglich 5 = true := by decide
@@ -263,10 +269,18 @@ example : abzugJahr 2014 200000000 = some 75000000 ∧ abzugJahr 2015 200000000 
 /-- § 4 Abs 3 Satz 5 und 6: Das Recht, Förderungsmittel zurückzuverlangen, verjährt in fünf Jahren; die Verjährung beginnt mit
 Ablauf des Jahres der Gewährung. Lesart: Der Lauf endet rechnerisch mit dem 31. Dezember des fünften Jahres nach dem
 Gewährungsjahr, also ist das fünfte Jahr noch erfasst (die Gegenlesart mit dem vierten Jahr ist nicht gewählt); auf einem
-Wochenende ist bis zum nächsten Werktag `offen`. `none`: Rückforderung vor dem Jahr der Gewährung. -/
+Wochenende ist bis zum nächsten Werktag `offen`. Frühjahr 2020 (§ 2 1. COVID-19-JuBG, Ansprüche vor Gericht, § 5 PubFG):
+Reicht die Frist in den Zeitraum 22. März bis 30. April 2020 (Gewährung 2015 bis 2019), kommen nach der Lesart bis zu 40 Tage
+dazu (bis 9. Februar des sechsten Jahres); ob die Hemmung diesen Anspruch trifft, ist nicht entschieden, daher dort `offen`
+statt `nein`. `none`: Rückforderung vor dem Jahr der Gewährung. -/
 def rueckforderungNochMoeglich (gewaehrtJahr : Nat) (heute : Datum) : Option Wertung :=
   if heute.jahr < gewaehrtJahr then none
-  else some (rechtzeitigMitOderOhneVerschiebung ⟨gewaehrtJahr + 5, 12, 31⟩ heute)
+  else
+    let ohne := rechtzeitigMitOderOhneVerschiebung ⟨gewaehrtJahr + 5, 12, 31⟩ heute
+    if ohne = ja then some ja
+    else if 2015 ≤ gewaehrtJahr ∧ gewaehrtJahr ≤ 2019 then
+      if rechtzeitigMitOderOhneVerschiebung ⟨gewaehrtJahr + 6, 2, 9⟩ heute = nein then some nein else some offen
+    else some ohne
 
 /-- § 4 Abs 3 Satz 4: Verzinsung 2 vH über der Bankrate. Eingabe in hundertstel Prozent (Bankrate 3,50 % = 350). -/
 def rueckzahlungsZinssatz (bankrateHundertstel : Nat) : Nat := bankrateHundertstel + 200
@@ -274,11 +288,14 @@ def rueckzahlungsZinssatz (bankrateHundertstel : Nat) : Nat := bankrateHundertst
 /-- Beispiel: Bankrate 3,50 % ergibt 5,50 %. -/
 example : rueckzahlungsZinssatz 350 = 550 := by decide
 
-/-- Grenzen: nach einer Gewährung 2019 am 31. Dezember 2024 (Dienstag) noch möglich, am 1. Jänner 2025 `nein` (das Ende
-ist ein Werktag und rückt nicht). Nach einer Gewährung 2023 endet die Frist
-rechnerisch am Sonntag, 31. Dezember 2028: am 2. Jänner 2029 `offen`, am 3. Jänner `nein`. Vor dem Gewährungsjahr `none`. -/
+/-- Grenzen: nach einer Gewährung 2019 am 31. Dezember 2024 noch möglich; wegen des Frühjahrs 2020 am 1. Jänner und am
+10. Februar 2025 `offen`, am 11. Februar `nein`. Nach einer Gewährung 2014 (Ende vor dem Frühjahr 2020) am 1. Jänner 2020 `nein`.
+Nach einer Gewährung 2023 endet die Frist rechnerisch am Sonntag, 31. Dezember 2028: am 2. Jänner 2029 `offen`, am 3. Jänner
+`nein`. Vor dem Gewährungsjahr `none`. -/
 theorem rueckforderung_grenze :
-    rueckforderungNochMoeglich 2019 ⟨2024, 12, 31⟩ = some ja ∧ rueckforderungNochMoeglich 2019 ⟨2025, 1, 1⟩ = some nein ∧
+    rueckforderungNochMoeglich 2019 ⟨2024, 12, 31⟩ = some ja ∧ rueckforderungNochMoeglich 2019 ⟨2025, 1, 1⟩ = some offen ∧
+    rueckforderungNochMoeglich 2019 ⟨2025, 2, 10⟩ = some offen ∧ rueckforderungNochMoeglich 2019 ⟨2025, 2, 11⟩ = some nein ∧
+    rueckforderungNochMoeglich 2014 ⟨2020, 1, 1⟩ = some nein ∧
     rueckforderungNochMoeglich 2023 ⟨2029, 1, 2⟩ = some offen ∧ rueckforderungNochMoeglich 2023 ⟨2029, 1, 3⟩ = some nein ∧
     rueckforderungNochMoeglich 2023 ⟨2022, 6, 1⟩ = none := by
   decide +kernel

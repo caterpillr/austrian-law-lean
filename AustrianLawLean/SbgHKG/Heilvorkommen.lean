@@ -44,7 +44,7 @@ stützt sich auf eine Entscheidung.
 ## Befunde
 
 * **Ergeht drei Monate lang kein Bescheid, gilt die Nutzungsbewilligung nach dem Wortlaut als erteilt** (`fiktion_grenze`); wie das zu den Voraussetzungen des Abs 4 steht, sagt der Text nicht. Im Frühjahr 2020 ist der Ablauf offen (`fiktion_2020`).
-* **Die genannten Punkte des § 6 Abs 4 sind notwendig: ohne Anerkennung darf nicht bewilligt werden** (`nutzung_ohne_anerkennung`, `nutzung_anerkennung_notwendig`). „Insbesondere“ lässt weitere Voraussetzungen offen.
+* **Die Anerkennung ist nach § 6 Abs 4 notwendig: ohne sie darf nicht bewilligt werden** (die übrigen Punkte prüft die Funktion, eigens bewiesen ist nur die Anerkennung: `nutzung_ohne_anerkennung`, `nutzung_anerkennung_notwendig`). „Insbesondere“ lässt weitere Voraussetzungen offen.
 * **Die Strafe für den Betrieb ohne Bewilligung ist bis 7.300 Euro, das Modell gibt für frühere Taten `none` aus** (`strafrahmen_vor_fassung`).
 
 ## Nicht modelliert
@@ -52,13 +52,13 @@ stützt sich auf eine Entscheidung.
 * § 1 bis § 5 (Anerkennung von Heilquelle, Peloid, sonstigem Vorkommen, Anhänge 1 bis 7): Analysen und Tatsachen, nicht modelliert.
 * § 6 Abs 4 lit c und d: als Eingaben modelliert (Annahme 2); die Analysen des § 9 sind nicht modelliert.
 * § 6 Abs 1, 2 und 5, § 11 (Vertrieb), § 12 Abs 1 bis 3 (Zurücknahme): Wertungen, Verbote und Verfahren ohne Frist.
-* § 7 (Thermalwasserbezug in Bad Hofgastein und Bad Gastein), § 8 (Bezeichnung), § 9 Abs 3 und 4, § 10 Abs 3 (Zulassung, Werbung mit angezeigten Indikationen).
+* § 7 (Thermalwasserbezug in Bad Hofgastein und Bad Gastein), § 8 (Bezeichnung und Werbeverbote des Abs 3, nicht modelliert), § 9 Abs 3 und 4, § 10 Abs 3 (Zulassung, Werbung mit angezeigten Indikationen).
 * § 13 außer Arzt- und Apotheken-Schwelle, § 14, § 15 (Kurorte, Klimanachweis, Bezeichnung): Wertungen (`Heilvorkommen.Fristen.arztGanzjaehrig`, `Heilvorkommen.Fristen.apothekeGenuegt`).
 * § 16 außer der Zehn-Jahres-Frist: das Gutachten selbst ist Wertung.
 * § 17 bis § 24 (Kurfonds, Kurkommission, Kurordnung, Schutz des Kurortes, Zurücknahme der Kurort-Anerkennung): Organisation und Wertungen.
-* § 25, § 26 Abs 1 und 2, § 27 bis § 30 (Betriebsbewilligung, Anzeige des Übergangs, Kuranstaltsordnung, Aufsicht, Enteignung): Voraussetzungen als Wertungen.
+* § 25, § 26 Abs 1 und 2, § 27 bis § 29 (Betriebsbewilligung, Anzeige des Übergangs, Kuranstaltsordnung, Aufsicht): Voraussetzungen als Wertungen. Die Sperre nach § 25 Abs 5 und die Fristen der Enteignung in § 30 (zwei Jahre nach Aufforderung, ein Jahr für den Gerichtsweg) sind nicht modelliert.
 * § 31 Abs 1 Tatbestände (Verweise auf §§ 6 Abs 5, 8, 11, 15, 21, 23, 25, 26, 28) und Abs 2 (2.200 Euro für Verordnungen): nicht modelliert; Abs 3 (Verfall) ebenso.
-* § 32, § 33a (Behörden, Verfahren); § 33 Abs 3 (Indikationen, angezeigt 1960/61: abgelaufen); § 34 (Inkrafttreten; Abs 4 und 5: am 1. Mai 2003 anhängige Verfahren nach altem Recht, alte Bewilligungen bleiben). § 35 Abs 1 (Fiktion ab 28. Dezember 2009) ist modelliert.
+* § 32 (Verweisungen auf Bundesrecht), § 33a (Umsetzungshinweis); § 33 Abs 3 (Indikationen, angezeigt 1960/61: abgelaufen); § 34 (Inkrafttreten; Abs 4 und 5: am 1. Mai 2003 anhängige Verfahren nach altem Recht, alte Bewilligungen bleiben). § 35 Abs 1 (Fiktion ab 28. Dezember 2009) ist modelliert.
 Keine Rechtsauskunft. Siehe README.
 -/
 -- Modultabelle: §§ 6, 9, 10, 12, 13, 16, 26, 31, 35 Sbg. HKG | `fiktion_2020`, `nutzung_anerkennung_notwendig`
@@ -122,7 +122,8 @@ def geltungsbeginnFiktion : Datum := ⟨2009, 12, 28⟩
 
 /-- § 6 Abs 4a Sbg. HKG: Die Nutzungsbewilligung gilt als erteilt, wenn nicht binnen drei Monaten der Bescheid erlassen
 wird. Bei Anträgen vor dem 28. Dezember 2009 läuft die Frist ab diesem Tag (§ 35 Abs 1). `Stand.erledigt` heißt: der
-Bescheid erging rechtzeitig (mit welchem Inhalt, sagt das Ergebnis nicht). -/
+Bescheid erging rechtzeitig (mit welchem Inhalt, sagt das Ergebnis nicht). `bescheidAm` ist der Tag der Erlassung (Zustellung), nicht
+das Bescheiddatum; die Regel des § 6 Abs 4a zur Zustellung im Ausland ist nicht modelliert. -/
 def fiktionStand (eingang : Datum) (bescheidAm : Option Datum) (pruefTag : Datum) : Option Stand :=
   let beginn := if Datum.le geltungsbeginnFiktion eingang then eingang else geltungsbeginnFiktion
   fiktionsStand eingang (Datum.plusMonate beginn 3) (Datum.plusMonate GrundverkehrFrist.covidNeubeginn 3) bescheidAm pruefTag

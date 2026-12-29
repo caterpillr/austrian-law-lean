@@ -126,8 +126,8 @@ theorem plattform_fuenffach :
 volle Euro. -/
 def rtrBeitrag (summeEuro : Nat) : Nat := summeEuro / 3
 
-/-- Ausgewiesen (folgt aus der Division): Dreimal der Beitrag ist nie mehr als die Summe (der Beitrag ist höchstens ein Drittel). -/
-theorem rtr_drittel (s : Nat) : 3 * rtrBeitrag s ≤ s := by
+/-- Ausgewiesen (folgt aus der Division): Der Beitrag ist das auf volle Euro abgerundete Drittel der Summe. -/
+theorem rtr_drittel (s : Nat) : 3 * rtrBeitrag s ≤ s ∧ s < 3 * rtrBeitrag s + 3 := by
   unfold rtrBeitrag
   omega
 

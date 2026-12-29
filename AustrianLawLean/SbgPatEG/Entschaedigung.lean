@@ -33,7 +33,7 @@ Abs 3 bestimmt den Schadenstag (`schadenNachStichtag`), § 13 Abs 2 nur die vorl
 Entscheidung). Gelesen: § 13 samt Anmerkungen (ein § 14 steht nicht in der Gesamtfassung).
 
 **Frühjahr 2020 (Lesart).** Ob die Nichteinrechnung vom 22. März bis 30. April 2020 (§ 2 Abs 1 Z 1 COVID-19-VwBG, § 2
-1. COVID-19-JuBG) für diesen Antrag gilt, ist offen: Die Kommission entscheidet ohne Rechtsanspruch, das AVG nennt § 5 Abs 2 nur
+1. COVID-19-JuBG) für diesen Antrag gilt, ist offen: Die Kommission entscheidet ohne Rechtsanspruch, § 5 Abs 2 nennt das AVG nur
 für die Rückerstattung. Berührt die Frist den Zeitraum, antwortet das Modell bis zum so verlängerten Ende `offen`, danach wie
 ohne das Gesetz (`fristende2020`).
 
@@ -60,7 +60,7 @@ Gesetz. Die Ergebnisse des Modells sind nicht an einer Entscheidung geprüft.
   Regeln, und die Sperre schlägt die Frist.
 * **Ein Verfahren verkürzt die Frist nie** (`verfahren_schadet_nie`): Was ohne Verfahren rechtzeitig ist, ist es mit Verfahren auch.
 * **Lesart: Die Hemmung wird in Tagen gerechnet** (`hemmungsspanne`): Mit einem Verfahren vom 1. Jänner 2021 bis 1. Jänner 2022
-  ist für Kenntnis am 15. Juni 2020 der 13. Juni 2024 sicher rechtzeitig und der 17. Juni 2024 verspätet; ohne Verfahren endet die
+  ist für Kenntnis am 15. Juni 2020 der 13. Juni 2024 sicher rechtzeitig und der 18. Juni 2024 verspätet; ohne Verfahren endet die
   Frist am 15. Juni 2023.
 
 ## Nicht modelliert
@@ -110,14 +110,14 @@ def traegerTatbestand (t : Traeger) : Wertung :=
   | .privatAndere => .nein
   | _ => .ja
 
-/-- § 1 Abs 1 und § 3 Abs 1: Der Schaden ist in der Krankenanstalt entstanden (`durchBehandlung`, § 1 Abs 1: ‚in … Krankenanstalten
+/-- § 1 Abs 1 und § 3 Abs 1: Der Schaden ist in der Krankenanstalt entstanden (`inAnstaltEntstanden`, § 1 Abs 1: ‚in … Krankenanstalten
 entstanden‘), und entweder ist die Haftung des Rechtsträgers nicht eindeutig gegeben (Z 1) oder sie ist nicht gegeben bei einer
 seltenen, schwerwiegenden Komplikation mit erheblicher Schädigung (Z 2). Wertungen als Eingaben. Vor dem 1. Juni 2016 `offen`.
 Stelle: § 3 Abs 1. -/
 def voraussetzung (stichtag : Datum) (t : Traeger)
-    (durchBehandlung haftungUnklar haftungNichtGegeben seltenSchwerErheblich : Wertung) : Wertung :=
+    (inAnstaltEntstanden haftungUnklar haftungNichtGegeben seltenSchwerErheblich : Wertung) : Wertung :=
   if Datum.lt stichtag fassungStichtag then .offen
-  else Wertung.und (Wertung.und (traegerTatbestand t) durchBehandlung)
+  else Wertung.und (Wertung.und (traegerTatbestand t) inAnstaltEntstanden)
     (Wertung.oder haftungUnklar (Wertung.und haftungNichtGegeben seltenSchwerErheblich))
 
 /-- Ein Zivilgerichtsverfahren zum selben Schadensfall. `von`: Tag der Anhängigkeit; `bis`: Tag der Beendigung, `none`: noch
@@ -292,7 +292,7 @@ example : schadenNachStichtag ⟨2024, 1, 1⟩ ⟨2000, 12, 31⟩ = .nein
     ∧ schadenNachStichtag ⟨2024, 1, 1⟩ ⟨2001, 1, 1⟩ = .ja
     ∧ schadenNachStichtag ⟨2018, 1, 1⟩ ⟨2001, 1, 1⟩ = .offen := by decide +kernel
 
-/-- Ohne Verursachung keine Entschädigung, auch bei unklarer Haftung. -/
+/-- Ohne Schaden in der Anstalt keine Entschädigung, auch bei unklarer Haftung. -/
 example : voraussetzung ⟨2024, 1, 1⟩ .oeffentlich .nein .ja .ja .ja = .nein
     ∧ voraussetzung ⟨2024, 1, 1⟩ .oeffentlich .ja .ja .nein .nein = .ja := by decide +kernel
 

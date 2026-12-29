@@ -22,19 +22,20 @@ theorem frage_partei_vier_abgeordnete : AustrianLawLean.PubFG.Foerderung.bezeich
 
 /-- **Frage:** Darf eine geförderte Bildungsstiftung eine Zuwendung von genau 150 Euro ohne Gegenleistung annehmen? **Antwort:**
 Ja, nach § 5a Abs 3 Z 6 PubFG ist eine Einzelzuwendung bis 150 Euro keine Spende (Grenze je Zuwendung, siehe Modul); ab
-150,01 Euro wäre sie eine Spende, die sie nicht annehmen darf. -/
+150,01 Euro wäre sie eine Spende, die sie nicht annehmen darf, sofern keine andere Ausnahme des § 5a Abs 3 greift. -/
 theorem frage_spende_150_euro :
     AustrianLawLean.PubFG.Foerderung.istSpende ⟨15000, true, false⟩ = false ∧
     AustrianLawLean.PubFG.Foerderung.darfAnnehmen ⟨2026, 3, 3⟩ true ⟨15000, true, false⟩ = some true ∧
     AustrianLawLean.PubFG.Foerderung.darfAnnehmen ⟨2026, 3, 3⟩ true ⟨15001, true, false⟩ = some false := by decide
 
-/-- **Frage:** Kann der Bund eine 2019 gewährte, satzungswidrig verwendete Förderung am 1. Juni 2024 noch zurückverlangen?
-**Antwort:** Ja, nach der Lesart des § 4 Abs 3 PubFG (Verjährung in fünf Jahren ab Ablauf des Gewährungsjahres, das fünfte
-Jahr noch erfasst). Ohne Unterbrechung oder Hemmung nach § 209 BAO, die nicht eingegeben sind, wäre es am 2. Jänner 2025
-nein. -/
+/-- **Frage:** Kann der Bund eine 2019 gewährte, satzungswidrig verwendete Förderung am 2. Jänner 2025 noch zurückverlangen?
+**Antwort:** Offen. Die fünf Jahre des § 4 Abs 3 PubFG enden nach der Lesart mit dem 31. Dezember 2024 (am 1. Juni 2024 also
+ja), doch die Frist lief im Frühjahr 2020: Ist sie um bis zu 40 Tage gehemmt (§ 2 1. COVID-19-JuBG), geht es länger. Ab dem
+11. Februar 2025 nein, jeweils ohne Unterbrechung oder Hemmung nach § 209 BAO, die nicht eingegeben sind. -/
 theorem frage_rueckforderung_2024 :
     AustrianLawLean.PubFG.Foerderung.rueckforderungNochMoeglich 2019 ⟨2024, 6, 1⟩ = some .ja ∧
-    AustrianLawLean.PubFG.Foerderung.rueckforderungNochMoeglich 2019 ⟨2025, 1, 2⟩ = some .nein := by decide +kernel
+    AustrianLawLean.PubFG.Foerderung.rueckforderungNochMoeglich 2019 ⟨2025, 1, 2⟩ = some .offen ∧
+    AustrianLawLean.PubFG.Foerderung.rueckforderungNochMoeglich 2019 ⟨2025, 2, 11⟩ = some .nein := by decide +kernel
 
 /-! ## Presse (PresseFG) -/
 
@@ -74,7 +75,7 @@ theorem frage_werbung_stichtag :
     strafeNachZeitpunkt 2026 5 31 = false ∧ strafeNachZeitpunkt 2026 6 1 = true := by decide
 
 /-- **Frage:** Kann eine sehr große Online-Plattform, die die Archivierung politischer Anzeigen nach § 6 Abs 6 Z 2 PolWerbG
-nicht sicherstellt, mit mehr als 100 000 Euro bestraft werden? **Antwort:** Ja, bis zu 500 000 Euro (§ 6 Abs 6 Z 2 PolWerbG).
+nicht sicherstellt, mit mehr als 100 000 Euro bestraft werden? **Antwort:** Ja, bis zu 500 000 Euro (§ 6 Abs 6 Z 2 PolWerbG), für Ereignisse nach dem 31. Mai 2026 (§ 11 Abs 1).
 Ein gewöhnlicher Herausgeber, der der Archivierungspflicht des Art 13 Abs 4 der Verordnung (EU) 2024/900 für über einen
 Online-Dienst veröffentlichte Anzeigen nicht nachkommt, fällt unter § 6 Abs 3 Z 7 PolWerbG (bis 20 000
 Euro bei Fahrlässigkeit, bis 50 000 Euro bei Vorsatz). -/

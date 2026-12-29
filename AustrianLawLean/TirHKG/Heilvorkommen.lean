@@ -30,11 +30,11 @@ Annahmen (Lesarten):
 (3) § 6 Abs 5 lit c und d gelten nur bei ortsgebundener Nutzung; bei anderer Nutzung entfallen sie.
 (4) § 17 Abs 1 Satz 1 („zu verfügen“) verlangt die Sperre; Satz 2 („kann“) gibt eine Befugnis. Die Befugnis ist nicht die Pflicht.
 (5) Die Fassung von § 25 gilt seit 1. Januar 2024; für frühere Taten gibt das Modell `none` aus.
-(6) Fristenden an freien Tagen und das Frühjahr 2020 behandelt `Heilvorkommen.Fristen`. Das Nachweisalter ist keine laufende Frist und wird nicht verschoben.
+(6) Fristenden an freien Tagen und das Frühjahr 2020 behandelt `Heilvorkommen.Fristen`. Die Vorlauffristen („mindestens … vorher“) rechnen das Frühjahr 2020 nicht. Das Nachweisalter ist keine laufende Frist und wird nicht verschoben.
 
 ## Geltungsbeginn
 
-§ 6 gilt in der Fassung seit 1. Januar 2014, § 2 und § 11 seit 1. Januar 2020, § 8 und § 14 seit 25. April 2012, § 17 bis § 19 und § 25 seit 1. Januar 2024. Frist-, Nachweis- und Strafefunktionen geben für ältere Sachverhalte `none` aus; die Funktionen zu § 6 Abs 5 und § 17 haben keinen Stichtag und gelten für die gelesenen Fassungen.
+§ 6 gilt in der Fassung seit 1. Januar 2014, § 2 und § 11 seit 1. Januar 2020, § 8 und § 14 seit 25. April 2012, § 17 bis § 19 und § 25 seit 1. Januar 2024. Frist-, Nachweis- und Strafefunktionen geben für ältere Sachverhalte `none` aus; die Funktionen zu § 6 Abs 5, § 7 (`werbung`), § 11 (`verabreichungsstelleGenuegt`), § 14 (`klimagutachtenSpaetestens`) und § 17 haben keinen Stichtag und gelten für die gelesenen Fassungen.
 
 **Altbestand (§ 24 Abs 1):** Vor dem Inkrafttreten erteilte Bewilligungen, Erklärungen, Genehmigungen und Anerkennungen bleiben bestehen; für ihre Zurücknahme gilt § 9 sinngemäß. „Ohne Bewilligung“ bei `sperre` meint auch nicht ohne eine solche alte Bewilligung.
 
@@ -44,8 +44,8 @@ Im RIS unter dem Titel des Gesetzes abgefragt (Stand 29. Dezember 2026): keine E
 
 ## Befunde
 
-* **Fehlt einer der vier Punkte des § 6 Abs 5, darf die Nutzungsbewilligung nicht erteilt werden; sind alle erfüllt, ist nur das Hindernis aus Abs 5 ausgeräumt** (`nutzung_tirol_ohne_anerkennung`, `nutzung_tirol_behindertengerecht`).
-* **Die Sperre ist nach § 17 bei einer Kuranstalt ohne Bewilligung Pflicht, bei Mängeln nur eine Befugnis** (`sperre_ohne_bewilligung_pflicht`, `sperre_maengel_nur_kann`).
+* **Fehlt einer der vier Punkte des § 6 Abs 5, darf die Nutzungsbewilligung nicht erteilt werden; sind alle erfüllt, ist nur das Hindernis aus Abs 5 ausgeräumt** (bewiesen für lit a und lit d: `nutzung_tirol_ohne_anerkennung`, `nutzung_tirol_behindertengerecht`).
+* **Die Sperre ist nach § 17 bei einer Kuranstalt ohne Bewilligung Pflicht, bei nicht behobenen Mängeln, die den Betrieb gefährden, nur eine Befugnis** (`sperre_ohne_bewilligung_pflicht`, `sperre_maengel_nur_kann`).
 * **Strafe bis 5.000 Euro seit 1. Januar 2024; davor gibt das Modell `none` aus** (`strafrahmen_vor_fassung`).
 
 ## Nicht modelliert
@@ -56,13 +56,13 @@ Im RIS unter dem Titel des Gesetzes abgefragt (Stand 29. Dezember 2026): keine E
 * § 11 außer Arzt-Schwelle (`Heilvorkommen.Fristen.arztGanzjaehrig`) und Apotheke (`verabreichungsstelleGenuegt`), § 12 außer Abs 5, § 13, § 15 (Kurorte, Zurücknahme): Wertungen.
 * § 16 (Betriebsbewilligung, Antrag, Wirtschaftskammer, elektronische Zustellung): nur Abs 1 als Ursprung der Sperre, sonst nicht modelliert.
 * § 17 Abs 2 und 3 (Sperre bei Missständen nach § 20 Abs 5; Aufhebung auf Antrag): nicht modelliert.
-* § 18 Abs 1, § 19 Abs 1, 2 und 4 (Anzeigepflichten ohne Frist, Inhalt), § 20 bis § 23a (Aufsicht, Verschwiegenheit, Zurücknahme, Enteignung, Datenverarbeitung): Wertungen und Verfahren.
+* § 18 Abs 1, § 19 Abs 1, 2 und 4 (Anzeigepflichten ohne Frist, Inhalt), § 20 bis § 23a (Aufsicht, Verschwiegenheit, Zurücknahme, Enteignung, Datenverarbeitung): Wertungen und Verfahren. Die Zweijahresfrist der Enteignung in § 23 Abs 1 ist nicht modelliert.
 * § 24 (Übergangsbestimmungen) und § 26 (Schlussbestimmungen, Außerkrafttreten des Gesetzes LGBl. Nr. 55/1961): nicht modelliert.
 * § 25 Abs 1 Tatbestände lit a bis l und Abs 2 (Verfall): nicht modelliert.
 * Die Fassungen vor den genannten Daten (§ 6 seit 2014, § 17 und § 25 seit 2024) sind nicht gelesen.
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: §§ 2, 6, 8, 11, 14, 17, 18, 19, 25 Tir. HKG | `nutzung_tirol_ohne_anerkennung`, `zustimmung_oder_ablauf`
+-- Modultabelle: §§ 2, 6, 7, 8, 11, 12, 14, 17, 18, 19, 25 Tir. HKG | `nutzung_tirol_ohne_anerkennung`, `zustimmung_oder_ablauf`
 
 namespace AustrianLawLean.TirHKG.Heilvorkommen
 

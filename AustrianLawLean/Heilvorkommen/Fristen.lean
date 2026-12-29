@@ -192,7 +192,8 @@ theorem grosseAnalyse_an_der_schwelle :
     grosseAnalyseAbErreichen 100000 0 = true ∧ grosseAnalyseAbUeberschreiten 100000 0 = false ∧
     grosseAnalyseAbErreichen 0 500000 = true ∧ grosseAnalyseAbUeberschreiten 0 500000 = false := by decide
 
-/-- Was Kärnten verlangt, verlangen die anderen auch. -/
+/-- Was Kärnten verlangt, verlangen die anderen auch, unter der Annahme gleicher Bezugsgrößen (die beiden Funktionen
+erhalten dieselben Zahlen; die Länder benennen sie verschieden: Kurort bzw. Heilbad, sonstige Abgabe bzw. Versand). -/
 theorem grosseAnalyse_ueberschreiten_erreichen (n l : Nat) (h : grosseAnalyseAbUeberschreiten n l = true) :
     grosseAnalyseAbErreichen n l = true := by
   simp only [grosseAnalyseAbUeberschreiten, grosseAnalyseAbErreichen, Bool.or_eq_true, decide_eq_true_eq] at h ⊢

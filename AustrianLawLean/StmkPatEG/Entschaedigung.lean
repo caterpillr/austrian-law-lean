@@ -14,7 +14,8 @@ Verfahren für ‚unzulässig‘. Für Tage davor antworten die Funktionen mit S
 **Was nicht modelliert ist.** Die Entscheidung über die Höhe nach schadenersatzrechtlichen Grundsätzen (§ 3 Abs 2 Satz 2) und die
 Härtefall-Frage selbst (Satz 3) sind Wertungen, die von außen kommen. Die Rückzahlung nach § 5 Abs 5 wird nur der Höhe nach gerechnet
 (`rueckzahlungCent`), § 5 Abs 4 als Lesart der Restsumme (`abdeckungRestanspruch`). Die Pflicht zur Entscheidung „längstens binnen eines
-Jahres“ (§ 5 Abs 6) ist eine Ordnungsvorschrift ohne genannte Folge und deshalb kein Ausschlussgrund. § 4 (Zusammensetzung) und § 6
+Jahres“ (§ 5 Abs 6) ist eine Ordnungsvorschrift ohne genannte Folge und deshalb kein Ausschlussgrund; die übrigen Sätze des Abs 6
+(Anhörung der antragstellenden Person, kein Rechtsmittel) sind Verfahrensregeln und nicht modelliert. § 4 (Zusammensetzung) und § 6
 (Geschäftsordnung) sind Organisation.
 
 **Zählweise (Annahmen).** Die Frist „binnen drei Jahren von dem Zeitpunkt an, in welchem der Schaden der/dem Geschädigten bekannt wurde“ endet am
@@ -49,6 +50,9 @@ Suche nach dem Titel ‚Patientenentschädigungsgesetz‘ (Steiermark) im RIS er
 Die Suche mit dem Wort ‚Patientenentschädigung‘ fand beim VwGH ältere Entscheidungen zum Krankenanstaltenrecht; keine der zehn
 neuesten legt dieses Gesetz aus.
 
+`stichtag` ist der Tag der Beurteilung (welche Fassung gilt), nicht der Schadenstag. Dass die heutigen Grenzen auch für früher
+eingetretene Schäden gelten, ist eine Lesart: Eine Übergangsregel dazu wurde nicht gefunden.
+
 ## Befunde
 
 * **Die Frist des Abs 1 und die Nachfrist des Abs 2 sind verschiedene Wege:** Abs 2 öffnet nur, wenn das Urteil oder eine
@@ -68,8 +72,9 @@ Die Höhe im Einzelfall nach schadenersatzrechtlichen Grundsätzen (§ 3 Abs 2 S
 * § 5 Abs 2a: Unterlagen und Entbindung von der Verschwiegenheit als Form des Ansuchens.
 Die Anrechnung nach § 5 Abs 4 ist nur als Lesart der Restsumme gerechnet (`abdeckungRestanspruch`), die Frage, ob ein Anspruch die Entschädigung „abdeckt“, ist Wertung.
 * § 5 Abs 5: Information und Pflicht zur Rückzahlung bei nachträglicher Drittleistung; die Höhe ist als Minimum in `rueckzahlungCent` gerechnet (Lesart).
-* § 5 Abs 6: Entscheidung längstens binnen eines Jahres (Ordnungsvorschrift, keine Folge).
-* § 6: Geschäftsordnung der Kommission (Beschlussfähigkeit, Abstimmung, Stimmenthaltung).
+* § 5 Abs 6: Entscheidung längstens binnen eines Jahres (Ordnungsvorschrift, keine Folge); Anhörung und Ausschluss des Rechtsmittels.
+* § 6: Geschäftsordnung der Kommission (Beschlussfähigkeit, Abstimmung, Stimmenthaltung); § 6 Abs 3: Nachsicht von der Rückzahlung
+  bei Härte (`rueckzahlungCent` rechnet ohne sie).
 * § 7: Vorsitz.
 * § 8: Aufsicht der Landesregierung.
 * § 9: Geheimhaltung.

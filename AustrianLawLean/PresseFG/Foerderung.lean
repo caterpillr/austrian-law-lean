@@ -165,7 +165,8 @@ def tatsachenOk (p : Presseorgan) : Bool :=
   p.grossteilInOesterreich && p.freierVerkaufOderAbo && p.halbesJahr && p.sechsMonateErfuellt && !p.verlegerOeffentlich && p.ueberLokal &&
   (p.volksgruppenSprache ||
     (match p.art with
-      | Art.tages => (decide (10000 ≤ p.auflage) || decide (6000 ≤ p.bundeslandAuflage)) && decide (6 ≤ p.journalisten)
+      | Art.tages => (decide (10000 ≤ p.auflage) || decide (6000 ≤ p.bundeslandAuflage)) && decide (p.bundeslandAuflage ≤ p.auflage) &&
+          decide (6 ≤ p.journalisten)
       | Art.woche => decide (5000 ≤ p.auflage) && decide (2 ≤ p.journalisten)))
 
 /-- § 2 Abs 1 und 2 (Abs 8b: eine rechtskräftige Verurteilung schließt trotz `erfuellt` aus): feststehende Tatsachen schlagen offene Wertungen. Der Verkaufspreis (Z 4, 5) entfällt wie Auflage und
@@ -229,7 +230,7 @@ def anteilTag (mittel : Nat) : Nat := mittel * 54 / 100
 def anteilWoche (mittel : Nat) : Nat := mittel * 46 / 100
 
 /-- § 5 Abs 2: Die Anteile 54 zu 46 gehen bei Vielfachen von 100 Cent genau auf. -/
-theorem anteile_54_46 (k : Nat) : anteilTag (100 * k) + anteilWoche (100 * k) = 100 * k := by
+theorem anteile_54_46 (k : Nat) : anteilTag (100 * k) = 54 * k ∧ anteilWoche (100 * k) = 46 * k := by
   unfold anteilTag anteilWoche
   omega
 

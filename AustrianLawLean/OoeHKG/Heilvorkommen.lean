@@ -32,7 +32,7 @@ Annahmen (Lesarten):
 
 ## Geltungsbeginn
 
-§ 2, § 8, § 13, § 15, § 16, § 18 und § 21 gelten in der Fassung seit 30. August 2003, § 20 seit 25. April 2020 (LGBl. Nr. 36/2020). Die Frist-, Nachweis- und Strafefunktionen geben für ältere Sachverhalte `none` aus; die Funktionen zu § 16 und § 18 haben keinen Stichtag und geben die heutige Regel.
+§ 2, § 8, § 13, § 15, § 16, § 18 und § 21 gelten in der Fassung seit 30. August 2003, § 20 seit 25. April 2020 (LGBl. Nr. 36/2020). Die Frist-, Nachweis- und Strafefunktionen geben für ältere Sachverhalte `none` aus; die Funktionen zu § 11 (Sperre), § 16 und § 18 haben keinen Stichtag und geben die heutige Regel.
 
 **Altbestand (§ 21 Abs 1 und 2):** Für beim Inkrafttreten anerkannte Vorkommen gilt die Zurücknahme nach § 21 Abs 2 („kann“), nicht die Pflicht des § 18 (`zuruecknahmeAltbestand`).
 
@@ -43,14 +43,14 @@ Im RIS unter dem Titel des Gesetzes abgefragt (Stand 29. Dezember 2026): keine E
 ## Befunde
 
 * **Der Bezugstag der Nachweis-Frist fehlt im Text** (§ 2 Abs 3): das Modell verlangt ihn als Eingabe, statt ihn festzulegen (`nachweisBezug_grenze`).
-* **Bei Anerkennungen nach diesem Gesetz ist die Zurücknahme nach § 18 in allen vier Fällen Pflicht**, anders als in Niederösterreich (dort „kann“ bei schweren Mängeln); für Altbestand gibt es nur die Befugnis (`altbestand_nie_pflicht`).
+* **Bei Anerkennungen nach diesem Gesetz ist die Zurücknahme nach § 18 in allen vier Fällen Pflicht** (im Modell; als Beispiel gezeigt für Z 4), anders als in Niederösterreich (dort „kann“ bei schweren Mängeln); für Altbestand gibt es nur die Befugnis (`altbestand_nie_pflicht`).
 * **Die Werbung steht § 16 nur dann nicht entgegen, wenn die Anerkennung vorliegt, der Werbecharakter deutlich ist und keine der drei Aussagen gemacht wird; das ist eine notwendige Bedingung und keine Erlaubnis** (`werbung_kein_hindernis_nur_bei_allen`).
 
 ## Nicht modelliert
 
 * § 1 bis § 6 (Begriffe, Anerkennung als Heilquelle, Peloid, sonstiges Vorkommen mit den Analysen): Tatsachen und Gutachten, nicht modelliert.
 * § 7 (Bezeichnung), § 8 bis § 10 außer Arzt- und Apotheken-Schwelle (Kurort, heilklimatischer Kurort, Bezeichnung): Wertungen und Gutachten (`Heilvorkommen.Fristen.arztGanzjaehrig`, `Heilvorkommen.Fristen.apothekeGenuegt`).
-* § 11 Abs 1 bis 4 und 6 ff. (Bewilligung und ihre Voraussetzungen), § 12 Abs 1 und 2 (Anzeige, Stellvertreter), § 13 Abs 1, 2 und 4 (Inhalt der Kuranstaltsordnung), § 14 (Verschwiegenheit): Wertungen und Verfahren. § 15 Abs 2 (Klimagutachten alle zehn Jahre) wie in Salzburg zu rechnen, nicht eigens modelliert.
+* § 11 Abs 1 bis 4 (Bewilligung und ihre Voraussetzungen), § 12 Abs 1 und 2 (Anzeige, Stellvertreter), § 13 Abs 1, 2 und 4 (Inhalt der Kuranstaltsordnung), § 14 (Verschwiegenheit): Wertungen und Verfahren. § 15 Abs 2 (Klimagutachten alle zehn Jahre) wie in Salzburg zu rechnen, nicht eigens modelliert.
 * § 16 Abs 3 (unsachliche oder unwahre Informationen über Kuranstalten): Wertung; strafbar nach § 20 Abs 1 Z 1.
 * § 17 (Vertrieb der Produkte): nicht modelliert.
 * § 18a bis § 19 (sanitäre Aufsicht, Behörden): Verfahren, nicht modelliert.
@@ -59,7 +59,7 @@ Im RIS unter dem Titel des Gesetzes abgefragt (Stand 29. Dezember 2026): keine E
 * Die Fassungen vor den genannten Daten sind nicht gelesen.
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: §§ 2, 8, 13, 15, 16, 18, 20, 21 Oö. HKG | `nachweisBezug_grenze`, `altbestand_nie_pflicht`
+-- Modultabelle: §§ 2, 8, 11, 12, 13, 15, 16, 18, 20, 21 Oö. HKG | `nachweisBezug_grenze`, `altbestand_nie_pflicht`
 
 namespace AustrianLawLean.OoeHKG.Heilvorkommen
 

@@ -40,6 +40,9 @@ Suche nach dem Titel ‚Tiroler Patientenentschädigungsfonds-Gesetz‘ im RIS e
 ‚Patientenentschädigungsfonds‘ fand eine Entscheidung des OGH (22. November 2011, 4 Ob 144/11x), die den Tiroler Fonds nur im
 Sachverhalt nennt und das Gesetz nicht auslegt.
 
+`stichtag` ist der Tag der Beurteilung (welche Fassung gilt), nicht der Schadenstag. Dass die heutigen Grenzen auch für früher
+eingetretene Schäden gelten, ist eine Lesart: Eine Übergangsregel dazu wurde nicht gefunden.
+
 ## Befunde
 
 * **Der Stichtag 31. Dezember 2000 steht im § 17 Abs 2 und gilt nur für Schäden**: Die Gewährung ist nur für Schäden
@@ -64,7 +67,7 @@ Sachverhalt nennt und das Gesetz nicht auslegt.
 * § 13: Mitwirkungspflicht der Träger der Fondskrankenanstalten (Auskünfte, Kopien kostenlos).
 * § 14 Abs 1, 2: Aufsicht der Landesregierung, Auskünfte.
 * § 15: Verarbeitung personenbezogener Daten; Aufbewahrung bis 30 Jahre (Abs 3).
-* § 17 Abs 1: Inkrafttreten mit dem Tag der Kundmachung.
+* § 17 Abs 1: Inkrafttreten mit dem Ablauf des Tages der Kundmachung.
 
 -/
 
@@ -120,8 +123,8 @@ def Stimme.zaehltAlsZustimmung (s : Stimme) (ende : Datum) : Bool :=
 /-- § 9 Abs 3 Satz 2 und Abs 4: Im Umlauf, nur „In dringenden Fällen“ (`dringend`), gilt die einfache Mehrheit; Schweigen ist
 Ablehnung, eine Enthaltung gibt es nicht. `stimmen` sind die „übrigen Mitglieder“, denen der Vorsitz den Antrag zuleitet. Ob der
 Vorsitz selbst mitstimmt, sagt der Text nicht: Gerechnet wird ohne und mit seiner Stimme (`vorsitz`), bei Abweichung `offen`.
-Angenommen ist die Zuleitung mit Fristsetzung per technischem Kommunikationsmittel. Vor dem 1. Jänner 2024 und ohne Mitglieder
-`offen`. -/
+Angenommen ist die Zuleitung mit Fristsetzung per technischem Kommunikationsmittel. Ob `stimmen` so viele Mitglieder hat, wie die
+Kommission zählt, prüft die Funktion nicht (Annahme). Vor dem 1. Jänner 2024 und ohne Mitglieder `offen`. -/
 def umlaufAngenommen (stichtag ende : Datum) (dringend vorsitz : Wertung) (stimmen : List Stimme) : Wertung :=
   if Datum.lt stichtag ⟨2024, 1, 1⟩ || stimmen.isEmpty then .offen
   else
@@ -137,9 +140,9 @@ def umlaufAngenommen (stichtag ende : Datum) (dringend vorsitz : Wertung) (stimm
 
 /-- § 3 Abs 2: Die in einem Monat (`jahr`, `monat`) eingehobenen Beträge sind „bis spätestens zum Ende des jeweiligen
 Folgemonats“ zu überweisen. `ja` bis dahin, `nein` nach dem verschobenen Tag, dazwischen `offen`. Unmöglicher Monat oder ein Tag
-vor der Fassung vom 12. September 2001: `offen`. -/
+vor der Fassung vom 12. September 2001 sowie Monate vor September 2001: `offen`. -/
 def ueberweisungRechtzeitig (stichtag : Datum) (jahr monat : Nat) (ueberwiesen : Datum) : Wertung :=
-  if Datum.lt stichtag ⟨2001, 9, 12⟩ || jahr < 2001 || monat < 1 || 12 < monat then .offen
+  if Datum.lt stichtag ⟨2001, 9, 12⟩ || jahr < 2001 || monat < 1 || 12 < monat || (jahr == 2001 && monat < 9) then .offen
   else
     let ende := Datum.ofTag ((Datum.plusMonate ⟨jahr, monat, 1⟩ 2).toTag - 1)
     Fristende.rechtzeitigMitOderOhneVerschiebung ende ueberwiesen
