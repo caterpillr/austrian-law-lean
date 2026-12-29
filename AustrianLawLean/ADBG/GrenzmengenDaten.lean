@@ -1,3 +1,5 @@
+import AustrianLawLean.Grundlagen.Datum
+
 /-!
 # Anti-Doping-Grenzmengenverordnung 2015: Anlage 1 als Daten
 
@@ -178,5 +180,17 @@ def hormone : List Eintrag := [
 /-- Die ganze Anlage 1 in der Reihenfolge des Textes. -/
 def eintraege : List Eintrag :=
   exogeneSteroide ++ endogeneSteroide ++ andereAnabole ++ peptide ++ hormone
+
+/-- Beginn der Verordnung 2015 (§ 2 Abs 1). Für Besitz davor ist die Anlage nicht die geltende (Verordnung 2010). -/
+def verordnungBeginn : Grundlagen.Datum := { jahr := 2015, monat := 1, tag := 1 }
+
+/-- Die Anlage, wie sie für einen Stichtag gilt: vor dem 1. Jänner 2015 keine Zeile (der Aufrufer
+    entscheidet dann, ob der Fall offen ist). -/
+def eintraegeFuer (stichtag : Grundlagen.Datum) : List Eintrag :=
+  if Grundlagen.Datum.lt stichtag verordnungBeginn then [] else eintraege
+
+/-- Vor 1. Jänner 2015 ist die Anlage leer; am 1. Jänner 2015 gilt sie. -/
+example : (eintraegeFuer ⟨2014, 12, 31⟩).length = 0 := by decide
+example : (eintraegeFuer ⟨2015, 1, 1⟩).length = eintraege.length := by decide
 
 end AustrianLawLean.ADBG.GrenzmengenDaten
