@@ -145,7 +145,8 @@ theorem beispiel_bgld_nicht_gemeinnuetzig :
     voraussetzung ⟨2026, 12, 29⟩ (some ⟨2025, 7, 30⟩) false .ja .nein .nein = .nein := by
   decide +kernel
 
-/-- **Satz (Rückzahlung übersteigt die Drittleistung nie):** Die Rückzahlung ist höchstens der Schadenersatz. -/
+/-- **Satz (Rückzahlung übersteigt die Drittleistung nie):** Die Rückzahlung ist höchstens der Schadenersatz. Ausgewiesen: folgt unmittelbar
+    aus der Definition. -/
 theorem rueckzahlung_hoechstens_drittleistung (e d : Nat) : rueckzahlungCent e d ≤ d :=
   Nat.min_le_right e d
 

@@ -289,7 +289,7 @@ def strafbarNachGesetz (tatbestand gerichtlichStrafbar : Wertung) : Wertung :=
 theorem gerichtlich_nicht_nach_gesetz (t : Wertung) : strafbarNachGesetz t ja = nein := by
   cases t <;> rfl
 
-/-- Satz: Solange offen ist, ob die Tat gerichtlich strafbar ist, bleibt die Verwaltungsstrafe offen.
+/-- Satz: Solange offen ist, ob die Tat gerichtlich strafbar ist, bleibt die Verwaltungsstrafe offen. Ausgewiesen: entfaltet nur die Definition.
     @key 20006304/p14/abs4 -/
 theorem gerichtlich_offen_bleibt_offen : strafbarNachGesetz ja offen = offen := rfl
 

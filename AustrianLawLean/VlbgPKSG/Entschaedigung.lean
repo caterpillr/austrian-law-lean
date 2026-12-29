@@ -139,7 +139,7 @@ theorem beispiel_vlbg_schaden_vor_2001 :
 /-- **Beispiel (Rückzahlung):** Entschädigung 40 000 Euro, vom Gericht 10 000 Euro zuerkannt: zurück sind 10 000 Euro. -/
 theorem beispiel_vlbg_rueckzahlung : rueckzahlungCent 4000000 1000000 = 1000000 := by decide +kernel
 
-/-- **Satz (Rückzahlung übersteigt den Schadenersatz nie):** Die Rückzahlung ist höchstens der Schadenersatz. -/
+/-- **Satz (Rückzahlung übersteigt den Schadenersatz nie):** Die Rückzahlung ist höchstens der Schadenersatz. Ausgewiesen: folgt unmittelbar aus der Definition. -/
 theorem rueckzahlung_hoechstens_schadenersatz (e s : Nat) : rueckzahlungCent e s ≤ s :=
   Nat.min_le_right e s
 
