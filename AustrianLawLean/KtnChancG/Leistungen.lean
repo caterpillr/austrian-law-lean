@@ -8,12 +8,12 @@ import AustrianLawLean.Grundlagen.LandesChancengleichheit
 Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, Abruf vom 29. Dezember 2026 (LGBl. Nr. 8/2010, Gesetzesnummer 20000218). Quellen (RIS, Landesnormen, CC BY 4.0):
-§ 5 (LKT40018031), § 5 Abs 8 bis 13 (dieselbe Fassung), § 6a (LKT40018033), § 7 (LKT40019857), § 8 (LKT40019890).
+§ 5 (LKT40018031), § 5 Abs 8 bis 13 (dieselbe Fassung), § 7 (LKT40019857), § 8 (LKT40019890).
 Wortlaut der Bestimmungen aus dem Volltext des RIS-Abrufs (`state/topics/antidiskriminierung-1-rest`), zitiert mit `zitate.py`.
 
 ## Geltungsbeginn
 
-* § 5 (Personen) und § 6a (Kürzung): diese Fassung seit 1. 5. 2023 (RIS-Index). Davor galten andere Fassungen, nicht verglichen.
+* § 5 (Personen): diese Fassung seit 1. 5. 2023 (RIS-Index). Davor galten andere Fassungen, nicht verglichen.
 * § 5 Abs 8 bis 13 (Verlegung): dieselbe Fassung seit 1. 5. 2023; siehe `LandesChancengleichheit`.
 * § 7 (Mindestbetrag Abs 9): diese Fassung seit 29. 11. 2024. Für frühere Daten gibt `mindestbetrag` `none`.
 * § 8 (Lebensunterhalt, Prozentsätze Abs 2): diese Fassung seit 1. 1. 2025. Für frühere Daten gibt `ab2025` `none`.
@@ -40,14 +40,6 @@ Die Funktionen mit einem Datum nehmen es als `stichtag` und geben ein Ergebnis n
 * **Prozentsätze ohne Rundungsregel** (§ 8 Abs 2). Ergibt ein Prozentsatz keine ganzen Cent, sagt das Gesetz nicht, wie zu runden ist.
   `anteil` gibt dann `none` aus, nicht einen gerundeten Betrag (Beispiel: 123,45 Euro zu 21 vH). Das ist ein Befund gegen den Wortlaut,
   keine Auslegung; `anteil_exakt` zeigt, dass ein Ergebnis genau dem Produkt entspricht.
-* **Kürzung um höchstens die Hälfte** (§ 6a Abs 4). Nach dem Wortlaut ist eine Kürzung über 50 vH des § 8-Betrags nur in
-  Ausnahmefällen aus besonderen Umständen zulässig. Das Modell prüft die Summe der Kürzung gegen den § 8-Betrag
-  (**Lesart**: mehrere Stufen werden nicht zusammengerechnet; der Wortlaut sagt „stufenweise um maximal 50 vH des jeweiligen Betrages“).
-* **Ermahnung vor der Kürzung** (§ 6a Abs 3): Bei lit b bis d muss eine schriftliche Ermahnung vorausgehen; bei lit a und e nicht.
-  Fehlt sie, ist die Kürzung `nein` (`kuerzungZulaessig`).
-* **Kürzung wegen Vermögensverschenkung** (§ 6a Abs 5): höchstens 25 vH, ausgelöst nur durch Verschenkung in den letzten drei Jahren
-  vor dem Bezug oder während des Bezugs. Die Dauer ‚höchstens zehn Jahre‘ rechnet `vermoegenKuerzungEnde` ab dem Beginn der Kürzung
-  (**Lesart**).
 
 ## Rechtsprechung
 
@@ -63,6 +55,11 @@ Ra 2024/10/0151 betrifft § 6 Abs 4 (Einkommen eines Elternteils), nicht modelli
 * § 5 Abs 2 (Obdachlose mit Hauptwohnsitzbestätigung): Tatsache, als Eingabe `hauptwohnsitzUndAufenthalt` zu führen.
 * § 5 Abs 4 Satz 2 und Abs 6 als Rechtsanspruch: das Modell sagt ‚offen‘, wo die Landesregierung nachsehen könnte; ein Rechtsanspruch
   fällt nach Abs 6 weg, der Umfang ist Ermessen.
+* § 6a (Kürzung von Leistungen) ganz: Abs 1 verlangt die Leistung nur in dem „unerlässlichen Ausmaß“, Abs 4 die stufenweise
+  Kürzung je § 8-Betrag, Abs 5 die Vermögenskürzung mit Freibetrag. Die Kürzung wird in diesem Paket nicht geprüft.
+* § 8 Abs 4 (die Summe nach Abs 2 lit b wird auf alle volljährigen Personen gleichmäßig verteilt) und § 8 Abs 2 lit b (Haushalt) und
+  Abs 7 (Erhöhung um 10 vH bzw. 7 vH je Person) und Abs 9 (Taschengeld in stationären Einrichtungen).
+* § 5 Abs 10 und 12 (Zuzug nach Kärnten) und § 5 Abs 13 als Bedingung der Zuzugsfristen: nicht modelliert.
 * § 6 (Einkommen und Vermögen, Freibeträge, Bemessung); § 6 Abs 4 lit d und f (Kostenbeitrag) und die Verordnung nach Abs 10.
 * § 6 Abs 8 lit b (Freibetrag für Ersparnisse, „2000%“ des Richtsatzes im RIS-Text). Der Wert erscheint unplausibel hoch
   (Lesart: ein Tippfehler für 200 %?); nicht nachgeprüft, nicht gerechnet. Siehe PR-Hinweise.
@@ -120,57 +117,6 @@ def personVoraussetzung (p : Person) (zwingend : Wertung.Wertung) : Wertung.Wert
     | .ja => .ja
     | _ => .offen
 
-/-- Gründe für eine Kürzung nach § 6a Abs 1 lit a bis e. -/
-inductive Kuerzungsgrund where
-  /-- lit a: Notlage vorsätzlich oder grob fahrlässig selbst herbeigeführt. -/
-  | notlageSelbst
-  /-- lit b: nicht sparsamer Umgang mit eigenen Mitteln. -/
-  | nichtSparsam
-  /-- lit c: nicht alle gebotenen Handlungen zur Durchsetzung von Ansprüchen nach § 6 Abs 2. -/
-  | rechtsverfolgung
-  /-- lit d: nicht zum zumutbaren Einsatz der Arbeitskraft bereit. -/
-  | arbeitskraft
-  /-- lit e: schuldhafte Verletzung von Pflichten nach § 16c des Integrationsgesetzes. -/
-  | integrationspflicht
-  deriving DecidableEq, Repr
-
-/-- § 6a Abs 3: Der Kürzung nach lit b bis d hat eine schriftliche Ermahnung voranzugehen; bei lit a und e nicht. -/
-def ermahnungNoetig : Kuerzungsgrund → Bool
-  | .notlageSelbst => false
-  | .integrationspflicht => false
-  | _ => true
-
-/-- § 6a Abs 1, 3 und 4: Ist eine Kürzung der Leistung nach § 8 zulässig? Beträge in Cent: `betrag` ist der Betrag nach § 8,
-    `kuerzung` die Kürzung. Mehr als 50 vH (Abs 4) nur in Ausnahmefällen (`ausnahme`). `none`, wenn die Kürzung den Betrag
-    übersteigt (unmögliche Eingabe). -/
-def kuerzungZulaessig (g : Kuerzungsgrund) (betrag kuerzung : Nat) (ermahnt : Bool)
-    (ausnahme : Wertung.Wertung) : Option Wertung.Wertung :=
-  if betrag < kuerzung then none
-  else if ermahnungNoetig g && !ermahnt then some .nein
-  else if kuerzung * 100 ≤ betrag * 50 then some .ja
-  else match ausnahme with
-    | .ja => some .ja
-    | .nein => some .nein
-    | .offen => some .offen
-
-/-- § 6a Abs 5: Kürzung wegen verschenktem oder nicht angetretenem Vermögen, höchstens 25 vH. Sie wird nur durch die Verschenkung
-    in den letzten drei Jahren vor dem Bezug oder während des Bezugs ausgelöst (`ausloeser`). Eine Härte oder die glaubhafte
-    Darlegung, dass die Verschenkung nicht zur Anspruchserhöhung erfolgte (`haerte` ja), entfällt die Kürzung. -/
-def vermoegenKuerzung (ausloeser : Bool) (betrag kuerzung : Nat) (haerte : Wertung.Wertung) :
-    Option Wertung.Wertung :=
-  if betrag < kuerzung then none
-  else if !ausloeser then some .nein
-  else if kuerzung * 100 > betrag * 25 then some .nein
-  else match haerte with
-    | .ja => some .nein
-    | .nein => some .ja
-    | .offen => some .offen
-
-/-- § 6a Abs 5 Satz 1, „höchstens jedoch für zehn Jahre“: Ende der Vermögenskürzung, gezählt ab dem Beginn der Kürzung
-    (Lesart). -/
-def vermoegenKuerzungEnde (beginn : Datum) : Datum :=
-  Datum.plusJahre beginn 10
-
 /-- Fassung seit 29. 11. 2024 (§ 7 Abs 9). Davor `none`. -/
 def fassung7 : Datum := ⟨2024, 11, 29⟩
 
@@ -194,12 +140,6 @@ def anteil (richtsatz p : Nat) : Option Nat :=
 /-- § 8 Abs 2 lit a: alleinstehende oder alleinerziehende Person 100 vH des Richtsatzes. -/
 def alleinstehend (stichtag : Datum) (richtsatz : Nat) : Option Nat :=
   ab2025 stichtag (anteil richtsatz 100)
-
-/-- § 8 Abs 2 lit b: in Haushaltsgemeinschaft lebende volljährige Person; die Positionen 1 und 2 zu 70 vH, ab der dritten zu
-    45 vH (**Lesart**: Position in der Haushaltsgemeinschaft). Position 0 ist keine Person: `none`. -/
-def haushaltVolljaehrig (stichtag : Datum) (richtsatz position : Nat) : Option Nat :=
-  if position = 0 then none
-  else ab2025 stichtag (anteil richtsatz (if position ≤ 2 then 70 else 45))
 
 /-- § 8 Abs 2 lit c: in Haushaltsgemeinschaft lebende unterhaltsberechtigte minderjährige Person, 21 vH. -/
 def haushaltMinderjaehrig (stichtag : Datum) (richtsatz : Nat) : Option Nat :=
@@ -235,30 +175,6 @@ example : personVoraussetzung ⟨true, false, false, []⟩ .nein = .offen := by 
 /-- Beispiel: Ausländische Person, dauerhaft niedergelassen mit fünf Jahren: `ja`. -/
 example : personVoraussetzung ⟨true, false, true, []⟩ .nein = .ja := by decide
 
-/-- Beispiel Kürzung: Notlage selbst herbeigeführt (lit a), 50 vH des § 8-Betrags (500 € → 250 €): zulässig. -/
-example : kuerzungZulaessig .notlageSelbst 50000 25000 false .offen = some .ja := by decide
-
-/-- Beispiel Kürzung: 51 vH ohne Ausnahme: nicht zulässig; mit offener Ausnahme: `offen`. -/
-example : kuerzungZulaessig .notlageSelbst 50000 25500 false .nein = some .nein := by decide
-example : kuerzungZulaessig .notlageSelbst 50000 25500 false .offen = some .offen := by decide
-
-/-- Beispiel Ermahnung: nicht sparsam (lit b) ohne vorherige Ermahnung: `nein`; mit Ermahnung: zulässig. -/
-example : kuerzungZulaessig .nichtSparsam 50000 10000 false .offen = some .nein := by decide
-example : kuerzungZulaessig .nichtSparsam 50000 10000 true .offen = some .ja := by decide
-
-/-- Satz: Ohne Ermahnung bei lit b bis d ist eine Kürzung ausgeschlossen (`nein`), solange die Kürzung nicht größer als der
-    Betrag ist (sonst unmöglich, `none`). -/
-theorem kuerzung_ohne_ermahnung_nein (g : Kuerzungsgrund) (betrag kuerzung : Nat) (ausnahme : Wertung.Wertung)
-    (hg : ermahnungNoetig g = true) (hk : kuerzung ≤ betrag) :
-    kuerzungZulaessig g betrag kuerzung false ausnahme = some .nein := by
-  have hk' : ¬ (betrag < kuerzung) := by omega
-  simp [kuerzungZulaessig, hg, hk']
-
-/-- Beispiel Vermögen: ohne Verschenkung im Sinn des Abs 5: `nein`; 25 vH mit Verschenkung: `ja`. -/
-example : vermoegenKuerzung false 50000 12500 .nein = some .nein := by decide
-example : vermoegenKuerzung true 50000 12500 .nein = some .ja := by decide
-example : vermoegenKuerzung true 50000 12600 .nein = some .nein := by decide
-
 /-- Beispiel Mindestbetrag: 499 Cent ist unter fünf Euro, 500 Cent erreicht sie. -/
 example : mindestbetrag ⟨2025, 1, 1⟩ 499 = some .nein := by decide
 example : mindestbetrag ⟨2025, 1, 1⟩ 500 = some .ja := by decide
@@ -286,9 +202,5 @@ theorem anteil_exakt (r p x : Nat) (h : anteil r p = some x) : x * 100 = r * p :
 /-- Beispiel Alleinerziehende: die dritte minderjährige Person zu 6 vH von 1 000 € sind 60 €; 0 ist keine Person. -/
 example : alleinerziehendZuschlag ⟨2025, 6, 1⟩ 100000 3 = some 6000 := by decide
 example : alleinerziehendZuschlag ⟨2025, 6, 1⟩ 100000 0 = none := by decide
-
-/-- Beispiel Haushalt: die dritte volljährige Person zu 45 vH; vor 2025 gibt es nichts. -/
-example : haushaltVolljaehrig ⟨2025, 6, 1⟩ 100000 3 = some 45000 := by decide
-example : haushaltVolljaehrig ⟨2024, 12, 31⟩ 100000 3 = none := by decide
 
 end AustrianLawLean.KtnChancG

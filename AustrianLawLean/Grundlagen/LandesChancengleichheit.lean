@@ -6,12 +6,9 @@ import AustrianLawLean.Grundlagen.Datum
 
 Keine Rechtsauskunft. Siehe README.
 
-Gemeinsam genutzt von `KtnChancG.Leistungen` (Kärntner Chancengleichheitsgesetz, K-ChG, Gesetzesnummer 20000218) und
-`VbgChancG.Integrationshilfe` (Vorarlberger Chancengesetz, Gesetzesnummer 20000414). Zwei Regeln sind in beiden Gesetzen gleich:
+Genutzt von `KtnChancG.Leistungen` (Kärntner Chancengleichheitsgesetz, K-ChG, Gesetzesnummer 20000218). Die Parallele zum
+Vorarlberger Chancengesetz (Gesetzesnummer 20000414, § 6) steht in der Tabelle; das Vorarlberger Modul ist in diesem Paket nicht enthalten.
 
-* **Dauer (‚nicht nur vorübergehend‘).** K-ChG § 2 Abs 1: „Als nicht nur vorübergehend gilt ein Zeitraum von
-  voraussichtlich mehr als sechs Monaten.“ Vbg. ChancenG § 2 Abs 1: „Als nicht nur vorübergehend gilt ein Zeitraum von
-  mehr als voraussichtlich sechs Monaten.“ (`nichtNurVoruebergehend`)
 * **Verlegung des Hauptwohnsitzes.** K-ChG § 5 Abs 8 bis 12 und Vbg. ChancenG § 6 Abs 1 bis 5 stimmen im Aufbau überein:
 
   | K-ChG | Vbg. ChancenG | Regel |
@@ -28,8 +25,7 @@ Gemeinsam genutzt von `KtnChancG.Leistungen` (Kärntner Chancengleichheitsgesetz
 ## Geltungsbeginn
 
 Die Fassung ist die des RIS-Abrufs vom 29. 12. 2026. Für Kärnten gelten § 5 Abs 8 bis 13 in dieser Fassung seit 1. 5. 2023
-(RIS-Index; davor andere Fassung, nicht verglichen). Für Vorarlberg gilt § 6 seit dem Inkrafttreten des Gesetzes nach § 18 Abs 1,
-1. 9. 2006 (RIS-Kopf: 14. 7. 2006, Kundmachung). Die Funktionen nehmen das Datum der Fassung als Parameter `fassungAb`
+(RIS-Index; davor andere Fassung, nicht verglichen). Die Funktionen nehmen das Datum der Fassung als Parameter `fassungAb`
 und geben für ein früheres Datum `none` aus: ‚nicht geprüft‘, nie ‚nein‘.
 
 ## Zählweise (Annahmen, im Gesetz nicht ausdrücklich)
@@ -53,6 +49,7 @@ und geben für ein früheres Datum `none` aus: ‚nicht geprüft‘, nie ‚nein
 
 ## Nicht modelliert
 
+* Vorarlberg (Vbg. ChancenG § 6) ist in diesem Paket nicht geprüft; die Zuzugsregeln (Ktn § 5 Abs 10 und 12) fehlen ganz.
 * Die Verlegung innerhalb des Landes und der Begriff ‚Aufenthalt‘ (K-ChG § 5 Abs 7, Krankenhaus- und Rehabilitationsaufenthalte)
   stehen nicht hier; die Tatsache, ob die Voraussetzung noch erfüllt ist, ist Eingabe des jeweiligen Gesetzes.
 * Die Ausnahme vom Aufenthalt in Pflegeheimen (Vbg § 8 Abs 2) ist nicht modelliert.
@@ -62,11 +59,6 @@ und geben für ein früheres Datum `none` aus: ‚nicht geprüft‘, nie ‚nein
 namespace AustrianLawLean.Grundlagen.LandesChancengleichheit
 
 open AustrianLawLean.Grundlagen
-
-/-- Dauer nach § 2 Abs 1 (K-ChG und Vbg. ChancenG): ‚mehr als voraussichtlich sechs Monate‘. Die voraussichtliche Dauer
-    ist Eingabe (`ende` ist der voraussichtliche letzte Tag der Beeinträchtigung). -/
-def nichtNurVoruebergehend (beginn ende : Datum) : Bool :=
-  Datum.lt (Datum.plusMonate beginn 6) ende
 
 /-- Der letzte Kalendertag des Monats von `d` (K-ChG § 5 Abs 11, Vbg. ChancenG § 6 Abs 4). -/
 def monatsEnde (d : Datum) : Datum :=
@@ -128,15 +120,9 @@ def wegzug (fassungAb stichtag : Datum) (v : Wegzug) : Option Ausgang :=
           match v.anderesLandAb with
           | none => some .offen
           | some ab =>
-              if Datum.le v.tag ab then some (.bisTag (monatsEnde v.tag))
-              else some .offen
-
-/-- Der erste Tag, an dem nach einem Zuzug in das Land wieder geleistet wird (K-ChG § 5 Abs 10 und 12,
-    Vbg. ChancenG § 6 Abs 3 und 5). Einzelarbeitsplatz: der Zeitraum von sechs Monaten ist abgelaufen, sonst: der
-    Monat der Verlegung ist abgelaufen. -/
-def zuzugBeginn (einzelarbeitsplatz : Bool) (tag : Datum) : Datum :=
-  if einzelarbeitsplatz then Datum.plusMonate tag 6
-  else Datum.folgetag (monatsEnde tag)
+              -- nur bei gleichem Tag eindeutig; liegt der Beginn später, ist das Monatsende offen
+              if Datum.lt v.tag ab || Datum.lt ab v.tag then some .offen
+              else some (.bisTag (monatsEnde v.tag))
 
 /-! ## Sätze -/
 
@@ -166,12 +152,5 @@ example : wegzug ⟨2006, 9, 1⟩ ⟨2027, 5, 10⟩
 example : wegzug ⟨2023, 5, 1⟩ ⟨2023, 4, 30⟩
     ⟨⟨2023, 4, 30⟩, some ⟨2023, 4, 30⟩, false, .nein, .ja⟩ = none := by
   decide
-
-/-- Beispiel Zuzug in einen Einzelarbeitsplatz: erst nach sechs Monaten, am 1. September 2027 nach einer Verlegung
-    am 1. März 2027. -/
-example : zuzugBeginn true ⟨2027, 3, 1⟩ = ⟨2027, 9, 1⟩ := by decide
-
-/-- Beispiel Zuzug sonst: Verlegung am 10. Mai 2027, Leistung erst ab 1. Juni 2027. -/
-example : zuzugBeginn false ⟨2027, 5, 10⟩ = ⟨2027, 6, 1⟩ := by decide
 
 end AustrianLawLean.Grundlagen.LandesChancengleichheit
