@@ -47,6 +47,7 @@ Siehe das Prüfblatt: Eine Suche nach dem Gesetzestitel fand keinen Rechtssatz z
 
 ## Nicht modelliert
 
+* Die sinngemäße Anwendung des § 16 auf Tagesmütter und Tagesväter (§ 49) und auf Kleingruppen (§ 51c).
 * Die Haftung bei Verletzung der Aufsichtspflicht.
 
 Keine Rechtsauskunft. Siehe README.

@@ -62,6 +62,8 @@ Siehe das Prüfblatt: Eine Suche nach dem Gesetzestitel fand keinen Rechtssatz z
 
 ## Nicht modelliert
 
+* Sonderformen (§ 17a, eigene Bewilligung mit Abweichungen von §§ 5, 10 und 11 Abs 2), Kleingruppen (§ 51a, eigene
+  Bewilligung) und Tagesmütter und Tagesväter (§ 45; § 49 wendet §§ 4 und 9 sinngemäß an).
 * Die Verordnung nach § 5 Abs 4 und die Anforderungen an Gebäude (§ 5).
 * §§ 8 und 9 des Kärntner Dienstleistungsgesetzes (§ 8 Abs 4 Satz 2).
 * Die Auflagen nach § 6 Abs 4, die Entscheidungsfrist des § 6 Abs 3 (ohne eigene Rechtsfolge) und § 8 Abs 1 Satz 2 (Angabe,
