@@ -423,6 +423,7 @@ import AustrianLawLean.AlkStG.Steuerschuld
 import AustrianLawLean.Alltagsfristen.ASVG11
 import AustrianLawLean.Alltagsfristen.ASVG12
 import AustrianLawLean.Alltagsfristen.ASVG13
+import AustrianLawLean.Alltagsfristen.ASVG14
 import AustrianLawLean.Alltagsfristen.AVG
 import AustrianLawLean.Alltagsfristen.BAO
 import AustrianLawLean.Alltagsfristen.FAGG
@@ -442,6 +443,7 @@ import AustrianLawLean.ALSAG.Befreiungen
 import AustrianLawLean.ALSAG.Beitrag
 import AustrianLawLean.Altersgrenzen
 import AustrianLawLean.Altersgrenzen.ASVG10
+import AustrianLawLean.Altersgrenzen.ASVG14
 import AustrianLawLean.Altersgrenzen.Uebersicht
 import AustrianLawLean.AlVG.Altersteilzeit82
 import AustrianLawLean.AlVG.Altersteilzeit82Allaussagen
@@ -681,16 +683,20 @@ import AustrianLawLean.ASVG.Dienstgeberhaftung
 import AustrianLawLean.ASVG.Dienstgebermeldung34
 import AustrianLawLean.ASVG.DienstgeberRegress334
 import AustrianLawLean.ASVG.Eintreibung64
+import AustrianLawLean.ASVG.Einzelvertrag343
 import AustrianLawLean.ASVG.Entgelt49
 import AustrianLawLean.ASVG.Entziehung99
 import AustrianLawLean.ASVG.ErsatzVersicherungstraeger315
 import AustrianLawLean.ASVG.Ersatzzeiten227
+import AustrianLawLean.ASVG.Erstattungskodex351c
 import AustrianLawLean.ASVG.Faelligkeit58
 import AustrianLawLean.ASVG.Formalversicherung21
 import AustrianLawLean.ASVG.FreiwilligeVersicherung16
 import AustrianLawLean.ASVG.Gesamtrente210
+import AustrianLawLean.ASVG.Gesamtvertrag341
 import AustrianLawLean.ASVG.Grundlage44
 import AustrianLawLean.ASVG.Heilbehelfe137
+import AustrianLawLean.ASVG.Heilmittelabgabe350
 import AustrianLawLean.ASVG.HinterbliebeneAbfindung266
 import AustrianLawLean.ASVG.HinterbliebeneUnfall214
 import AustrianLawLean.ASVG.Hoeherversicherung248
@@ -729,6 +735,7 @@ import AustrianLawLean.ASVG.RezeptgebuehrAufwertung
 import AustrianLawLean.ASVG.Richtsatz293
 import AustrianLawLean.ASVG.Rueckforderung69
 import AustrianLawLean.ASVG.Ruhen89
+import AustrianLawLean.ASVG.Schiedskommissionen344
 import AustrianLawLean.ASVG.Schutzfrist122
 import AustrianLawLean.ASVG.Selbstversicherung77
 import AustrianLawLean.ASVG.Sozialhilfeersatz324
@@ -2506,6 +2513,7 @@ import AustrianLawLean.Fragen.KarenzUndElternteilzeit
 import AustrianLawLean.Fragen.Kartellgericht
 import AustrianLawLean.Fragen.Kartellrecht
 import AustrianLawLean.Fragen.Kartellschaden
+import AustrianLawLean.Fragen.Kassenvertrag
 import AustrianLawLean.Fragen.Katastrophenfonds
 import AustrianLawLean.Fragen.Katastrophenhilfe
 import AustrianLawLean.Fragen.KatFGFeuerwehr
