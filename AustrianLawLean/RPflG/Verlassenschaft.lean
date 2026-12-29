@@ -117,6 +117,7 @@ def richtervorbehalt (a : Verlassenschaft) : Wertung :=
 Vor dem 1. Jänner 2018 gibt das Modell kein Ergebnis aus.
 
 @key 10002703/p18/abs1
+@key 10002703/p18/abs2/satz1
 @key 10002703/p18/abs2/z1
 @nicht-modelliert 10002703/p18/abs2/z2: Absonderung und widersprechende Erbantrittserklärungen hängen nicht an Wert oder Eigenschaft der Verlassenschaft
 @nicht-modelliert 10002703/p18/abs3: Bewertung nach § 167 AußStrG, nicht gelesen; der Wert ist Eingabe -/

@@ -183,6 +183,7 @@ def auslandsVorbehalt (f : Pflegschaftsfall) : Wertung :=
 /-- Wer in einer Pflegschaftssache zuständig ist; `stichtag` ist der Tag des verfahrenseinleitenden Antrags oder des Beschlusses von Amts
 wegen (§ 46 Abs 4 und 5).
 
+@key 10002703/p19/abs1/satz1
 @key 10002703/p19/abs1/z1
 @key 10002703/p19/abs1/z4
 @key 10002703/p19/abs2
