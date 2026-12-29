@@ -190,6 +190,7 @@
       "dateien": [
         "AustrianLawLean/LMSVG/Strafrahmen.lean",
         "AustrianLawLean/Landespolizeistrafrecht/Rahmen.lean",
+        "AustrianLawLean/Tierzucht/Strafrahmen.lean",
         "AustrianLawLean/VStG/Strafverfahren.lean"
       ],
       "notiz": "nur Abs 2 (Ersatzfreiheitsstrafe) zitiert"
@@ -218,6 +219,7 @@
         "AustrianLawLean/StmkLBG/Strafen.lean",
         "AustrianLawLean/TKJHG/Strafen.lean",
         "AustrianLawLean/TRDG/Strafen.lean",
+        "AustrianLawLean/Tierzucht/Strafrahmen.lean",
         "AustrianLawLean/VbgFischG/Aufsicht.lean"
       ],
       "notiz": "Abs 1: gerichtlich strafbare Tat ist keine Verwaltungsübertretung (Subsidiarität auch bei § 9 EAVG in der Fassung 2026)",
@@ -367,7 +369,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
-        "AustrianLawLean/StmkSG/Pflichten.lean"
+        "AustrianLawLean/StmkSG/Pflichten.lean",
+        "AustrianLawLean/Tierzucht/Strafrahmen.lean"
       ]
     },
     {
@@ -748,6 +751,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-26",
       "dateien": [
+        "AustrianLawLean/Tierzucht/Strafrahmen.lean",
         "AustrianLawLean/VStG/Jugendliche58.lean"
       ]
     },
@@ -1048,6 +1052,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-26",
       "dateien": [
+        "AustrianLawLean/Tierzucht/Strafrahmen.lean",
         "AustrianLawLean/VStG/Zustaendigkeit25.lean"
       ]
     },
