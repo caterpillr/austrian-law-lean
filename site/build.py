@@ -301,6 +301,13 @@ DIAGRAMM_SEITEN = [
     ("site/polizeikontrolle-diagramm.md", "diagramme/polizeikontrolle.html"),
     ("site/behoerde-diagramme.md", "diagramme/behoerde.html"),
     ("site/strafzettel-diagramm.md", "diagramme/strafzettel.html"),
+    ("site/sozialversicherung-diagramme.md", "diagramme/sozialversicherung.html"),
+    ("site/sv-arbeitsunfall-diagramm.md", "diagramme/sv-arbeitsunfall.html"),
+    ("site/sv-krankengeld-diagramm.md", "diagramme/sv-krankengeld.html"),
+    ("site/sv-tod-diagramm.md", "diagramme/sv-tod.html"),
+    ("site/sv-anmeldung-diagramm.md", "diagramme/sv-anmeldung.html"),
+    ("site/sv-invaliditaet-diagramm.md", "diagramme/sv-invaliditaet.html"),
+    ("site/sv-witwenpension-diagramm.md", "diagramme/sv-witwenpension.html"),
     ("site/kaufen-diagramme.md", "diagramme/kaufen.html"),
     ("site/mangel-diagramm.md", "diagramme/mangel.html"),
     ("site/ruecktritt-diagramm.md", "diagramme/ruecktritt.html"),
@@ -1969,6 +1976,7 @@ FRAGEN_GRUPPE = {
     "TirBSFG": 2,  # AustrianLawLean/Fragen/TirBSFG.lean (Tiroler Bergsportführergesetz, TBSFG §§ 1, 2, 4, 9)
     "Feuerpolizei": 3,  # AustrianLawLean/Fragen/Feuerpolizei.lean (Rauchfangkehrer, Feuerbeschau, Brandschutz in NÖ und Vorarlberg)
     "Krankenbehandlung": 2,  # AustrianLawLean/Fragen/Krankenbehandlung.lean (ASVG §§ 116 bis 135)
+    "Kassenvertrag": 2,  # AustrianLawLean/Fragen/Kassenvertrag.lean (ASVG §§ 131, 343, 348, 350)
     "AbfertigungNeu": 2,  # AustrianLawLean/Fragen/AbfertigungNeu.lean (BMSVG §§ 7, 14 bis 17, 24)
     "Vorsorgekasse": 2,  # AustrianLawLean/Fragen/Vorsorgekasse.lean (BMSVG §§ 25 bis 38)
     "Selbstaendigenvorsorge": 2,  # AustrianLawLean/Fragen/Selbstaendigenvorsorge.lean (BMSVG §§ 47, 52, 55, 58, 62, 64)
