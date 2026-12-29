@@ -55,9 +55,12 @@ Zitate (Wortlaut der geltenden Fassung):
 Abgefragt am 29. Dezember 2026: Titelsuche ‚VVG‘ bei VwGH, LVwG, VfGH und OGH (gelesen nur die neuesten Rechtssätze zu §§ 4, 5,
 10 und 11); nach der Norm beim VwGH §§ 5 und 11 (271 und 187 Treffer, nur die erste Trefferseite durchgesehen, nicht gelesen) und
 § 10a (kein Treffer), beim VfGH §§ 5, 10a und 11. Zum geltenden Höchstbetrag und zu § 5 Abs 4 ist damit keine Entscheidung
-gelesen; das Modell bildet keinen Rechtssatz ab. Zu § 5 Abs 2 Satz 4 (Suche beim VwGH nach ‚VVG § 5‘ mit den Wörtern
-‚entsprochen Zwangsstrafe‘, 8 Treffer in Rechtssätzen) sind die Texte nicht gelesen.
+gelesen. Zu § 5 Abs 2 Satz 4 sind die 8 Rechtssätze der Suche beim VwGH nach ‚VVG § 5‘ mit den Wörtern ‚entsprochen Zwangsstrafe‘
+gelesen, nicht die Volltexte.
 
+* VwGH 20. März 2009, 2009/17/0033 (Rechtssatz 2, ECLI:AT:VWGH:2009:2009170033.X02): Zum Vollzug des angedrohten Zwangsmittels in
+  § 5 Abs 2 letzter Satz gehört auch, eine schon verhängte Zwangsstrafe zu vollstrecken; ist die Pflicht erfüllt, wird auch das
+  unzulässig. Anders bei den Zwangsstrafen nach § 283 UGB.
 * VfGH 7. Oktober 2020, G 164/2020 (ECLI:AT:VFGH:2020:G164.2020): hebt die Haft in § 5 Abs 1 und 3 (und § 6 Abs 2) mit Ablauf
   des 31. Dezember 2021 auf (siehe „Geltungsbeginn“).
 * VfGH 7. Oktober 2020, E 76/2019 (nur der Leitsatz gelesen): Verletzung der persönlichen Freiheit, weil über eine Haft nach diesem
@@ -68,8 +71,8 @@ gelesen; das Modell bildet keinen Rechtssatz ab. Zu § 5 Abs 2 Satz 4 (Suche bei
 * **Anwendbare Fassung:** Das Modell nimmt den Tag der Androhung als Stichtag (`Datum`-Argument), nicht den Tag des Bescheides. Der
   Text und die zitierten Entscheidungen sagen dazu nichts.
 * **Kein Vollzug nach Erfüllung** (§ 5 Abs 2 Satz 4): ‚nicht mehr zu vollziehen‘ gilt nach dem Wortlaut für jedes angedrohte
-  Zwangsmittel, also auch für die Geldstrafe. Ob eine schon verhängte, aber noch nicht eingetriebene Geldstrafe nach der Erfüllung
-  noch eingetrieben werden darf, bleibt `offen` (`vollzugZulaessig`).
+  Zwangsmittel, also auch für die Geldstrafe, nach dem VwGH selbst dann, wenn sie schon verhängt, aber noch nicht eingetrieben ist
+  (`vollzugZulaessig`).
 * **Vier Wochen** (§ 5 Abs 3) als 28 Tage: `haftDauerZulaessig` zählt Kalendertage ab dem Tag des Beginns.
 * **Ein Jahr** der Gesamtdauer (§ 5 Abs 1, seit 2022) als Datum, das bis zum gleichen Tag des Folgejahres reicht (Klemmregel der
   Monatsrechnung, `Datum.plusJahre`). Vor 2022 `offen`. Die Gesamtdauer ist die Summe der Haftzeiten: Die Spanne zwischen Beginn
@@ -257,11 +260,11 @@ def geldstrafeVorgesehen : Akteur → Wertung
   | .eingetragenePersonengesellschaft => .ja
 
 /-- § 5 Abs 2 Satz 4: Darf ein angedrohtes Zwangsmittel noch vollzogen werden? Ist der Verpflichtung entsprochen (`entsprochen = ja`),
-    `nein`; sonst `offen` (andere Hindernisse sind nicht geprüft). Ist eine Geldstrafe schon verhängt, aber noch nicht eingetrieben
-    (`geldstrafeSchonVerhaengt`), bleibt es bei `offen` (Lesart, siehe Kopf).
+    `nein`; sonst `offen` (andere Hindernisse sind nicht geprüft). Das gilt auch für eine schon verhängte, noch nicht eingetriebene
+    Geldstrafe (VwGH 2009/17/0033).
     * @key 10005772/p5/abs2/satz4 -/
-def vollzugZulaessig (entsprochen : Wertung) (geldstrafeSchonVerhaengt : Bool) : Wertung :=
-  if entsprochen = .ja && !geldstrafeSchonVerhaengt then .nein else .offen
+def vollzugZulaessig (entsprochen : Wertung) : Wertung :=
+  if entsprochen = .ja then .nein else .offen
 
 /-- § 2 Abs 2: Geldleistungen dürfen nur insoweit zwangsweise eingebracht werden, als der notwendige Unterhalt nicht gefährdet
     wird. Notwendige Bedingung: `unterhaltNichtGefaehrdet` (Eingabe).
@@ -381,10 +384,9 @@ theorem geldstrafe_akteure :
     geldstrafeVorgesehen .natuerlichePerson = .ja ∧ geldstrafeVorgesehen .juristischePersonPrivatrecht = .ja ∧ geldstrafeVorgesehen .eingetragenePersonengesellschaft = .ja ∧
     geldstrafeVorgesehen .koerperschaftOeffentlichRecht = .nein := by decide
 
-/-- § 5 Abs 2 Satz 4: Nach Erfüllung kein Vollzug mehr; solange nicht erfüllt oder die Geldstrafe schon verhängt ist, `offen`. -/
+/-- § 5 Abs 2 Satz 4: Nach Erfüllung kein Vollzug mehr; solange nicht erfüllt, `offen`. -/
 theorem vollzug_nach_erfuellung :
-    vollzugZulaessig .ja false = .nein ∧ vollzugZulaessig .nein false = .offen ∧
-    vollzugZulaessig .offen false = .offen ∧ vollzugZulaessig .ja true = .offen := by decide
+    vollzugZulaessig .ja = .nein ∧ vollzugZulaessig .nein = .offen ∧ vollzugZulaessig .offen = .offen := by decide
 
 /-- § 2 Abs 2: Ist der Unterhalt gefährdet (`nein` bei „nicht gefährdet“), ist die Zwangseintreibung nicht zulässig; sonst bleibt sie `offen`. -/
 theorem unterhalt_gefaehrdet : geldZwangZulaessig .nein = .nein ∧ geldZwangZulaessig .ja = .offen := by decide
