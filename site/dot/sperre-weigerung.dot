@@ -1,0 +1,21 @@
+digraph "Sperre wegen abgelehnter Stelle oder Schulung" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Sperre wegen abgelehnter Stelle oder Schulung"; labelloc=t; fontname="Helvetica";
+  "verletzt" [label="Stelle, Schulung oder\nMaßnahme vom AMS abgelehnt\noder vereitelt, oder keine\nBewerbungen nachgewiesen?", URL="docs/AustrianLawLean/AlVG/Sanktionen.html#AustrianLawLean.AlVG.Sanktionen.mindestdauerWochen", tooltip="Stelle, Schulung oder Maßnahme vom AMS abgelehnt oder vereitelt, oder keine Bewerbungen nachgewiesen?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40144543/NOR40144543.html", fillcolor="#dbe9f7"];
+  "zumut" [label="War die Stelle oder der\nAuftrag zumutbar (kein\nwichtiger Grund dagegen)?", URL="docs/AustrianLawLean/AlVG/Sanktionen.html#AustrianLawLean.AlVG.Sanktionen.mindestdauerWochen", tooltip="War die Stelle oder der Auftrag zumutbar (kein wichtiger Grund dagegen)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40144543/NOR40144543.html", fillcolor="#f2f2f2"];
+  "erste" [label="Ist es das erste Mal seit\nIhrer letzten Anwartschaft?", URL="docs/AustrianLawLean/AlVG/Sanktionen.html#AustrianLawLean.AlVG.Sanktionen.mindestdauerWochen", tooltip="Ist es das erste Mal seit Ihrer letzten Anwartschaft?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40144543/NOR40144543.html", fillcolor="#f2f2f2"];
+  "s-keine" [label="Keine Sperre aus diesem\nGrund.", URL="docs/AustrianLawLean/AlVG/Sanktionen.html#AustrianLawLean.AlVG.Sanktionen.mindestdauerWochen", tooltip="Keine Sperre aus diesem Grund.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40144543/NOR40144543.html", fillcolor="#d0d0d0", peripheries=2];
+  "s-unz" [label="Dann keine Sperre. Gründe\nsofort und schriftlich\nnennen, mit Belegen.", URL="docs/AustrianLawLean/AlVG/Sanktionen.html#AustrianLawLean.AlVG.Sanktionen.mindestdauerWochen", tooltip="Dann keine Sperre. Gründe sofort und schriftlich nennen, mit Belegen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40144543/NOR40144543.html", fillcolor="#d0d0d0", peripheries=2];
+  "s-6" [label="Kein Geld solange Sie sich\nweigern, mindestens 6 Wochen.\nNachsicht möglich, z. B. bei\nneuer Arbeit.", URL="docs/AustrianLawLean/AlVG/Sanktionen.html#AustrianLawLean.AlVG.Sanktionen.mindestdauerWochen", tooltip="Kein Geld solange Sie sich weigern, mindestens 6 Wochen. Nachsicht möglich, z. B. bei neuer Arbeit.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40144543/NOR40144543.html", fillcolor="#d0d0d0", peripheries=2];
+  "s-8" [label="Kein Geld solange Sie sich\nweigern, mindestens 8 Wochen.\nNachsicht möglich, z. B. bei\nneuer Arbeit.", URL="docs/AustrianLawLean/AlVG/Sanktionen.html#AustrianLawLean.AlVG.Sanktionen.mindestdauerWochen", tooltip="Kein Geld solange Sie sich weigern, mindestens 8 Wochen. Nachsicht möglich, z. B. bei neuer Arbeit.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40144543/NOR40144543.html", fillcolor="#d0d0d0", peripheries=2];
+  "s-68" [label="Offen: mindestens 6 Wochen\n(erstes Mal) oder 8 Wochen.\nBescheid prüfen.", URL="docs/AustrianLawLean/AlVG/Sanktionen.html#AustrianLawLean.AlVG.Sanktionen.mindestdauerWochen", tooltip="Offen: mindestens 6 Wochen (erstes Mal) oder 8 Wochen. Bescheid prüfen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40144543/NOR40144543.html", fillcolor="#d0d0d0", peripheries=2];
+  "verletzt" -> "s-keine" [label="sicher nein"];
+  "verletzt" -> "zumut" [label="ja oder\nweiß nicht"];
+  "zumut" -> "s-unz" [label="sicher nein"];
+  "zumut" -> "erste" [label="ja oder\nweiß nicht"];
+  "erste" -> "s-6" [label="ja"];
+  "erste" -> "s-8" [label="nein"];
+  "erste" -> "s-68" [label="unklar"];
+}

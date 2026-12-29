@@ -303,6 +303,8 @@ DIAGRAMM_SEITEN = [
     ("site/kuendigungsschutz-diagramm.md", "diagramme/kuendigungsschutz.html"),
     ("site/kuendigungsfrist-diagramm.md", "diagramme/kuendigungsfrist.html"),
     ("site/arbeitslosengeld-diagramm.md", "diagramme/arbeitslosengeld.html"),
+    ("site/sperre-diagramm.md", "diagramme/sperre.html"),
+    ("site/diskriminierung-diagramm.md", "diagramme/diskriminierung.html"),
     ("site/polizeikontrolle-diagramm.md", "diagramme/polizeikontrolle.html"),
     ("site/behoerde-diagramme.md", "diagramme/behoerde.html"),
     ("site/strafzettel-diagramm.md", "diagramme/strafzettel.html"),

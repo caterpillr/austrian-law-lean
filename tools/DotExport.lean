@@ -22,6 +22,8 @@ import AustrianLawLean.ArbVG.DiagrammAnfechtung
 import AustrianLawLean.MSchG.DiagrammKuendigungsschutz
 import AustrianLawLean.AngG.DiagrammKuendigungsfrist
 import AustrianLawLean.AlVG.DiagrammArbeitslosengeld
+import AustrianLawLean.AlVG.DiagrammSperre
+import AustrianLawLean.GlBG.DiagrammDiskriminierung
 import AustrianLawLean.MRG.DiagrammKuendigung
 import AustrianLawLean.MRG.DiagrammBefristung
 import AustrianLawLean.MRG.DiagrammMiethoehe
@@ -136,6 +138,11 @@ def beispiele : List (String × Diagramm) :=
     ("alg-anspruch", AlVG.DiagrammArbeitslosengeld.anspruchDiagramm),
     ("alg-dauer", AlVG.DiagrammArbeitslosengeld.dauerDiagramm),
     ("alg-zuverdienst", AlVG.DiagrammArbeitslosengeld.zuverdienstDiagramm),
+    ("sperre-ende", AlVG.DiagrammSperre.endeDiagramm),
+    ("sperre-weigerung", AlVG.DiagrammSperre.weigerungDiagramm),
+    ("sperre-bescheid", AlVG.DiagrammSperre.bescheidDiagramm),
+    ("diskr-gleich", GlBG.DiagrammDiskriminierung.gleichDiagramm),
+    ("diskr-behinderung", GlBG.DiagrammDiskriminierung.behDiagramm),
     ("ohne-bewilligung-am-wasser", WRG.DiagrammOhneBewilligung138.diagramm),
     ("pflichtexemplare", MedienG.DiagrammPflichtexemplare.diagramm),
     ("pflichtexemplare-stellen", MedienG.DiagrammPflichtexemplare.stellenDiagramm),
