@@ -1,3 +1,9 @@
+import AustrianLawLean.StmkPatEG.Entschaedigung
+import AustrianLawLean.KHKG.Heilvorkommen
+import AustrianLawLean.NoeHKG.Heilvorkommen
+import AustrianLawLean.OoeHKG.Heilvorkommen
+import AustrianLawLean.SbgHKG.Heilvorkommen
+import AustrianLawLean.SbgPatEG.Entschaedigung
 import AustrianLawLean.ASVG.Faelligkeit58
 import AustrianLawLean.ASVG.Rentenanfall204
 import AustrianLawLean.ASVG.Rueckforderung69
@@ -271,7 +277,7 @@ Gelesen am 25. Dezember 2026 (RIS Justiz).
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Zeilen der Übersichtsseite Fristen im Alltag | `dauer_passt_ktn_pflege_lager`, `dauer_passt_landeskuendigung`, `dauer_passt_ooe_karenzurlaub_pflege`, `dauer_passt_ooe_freijahr`, `dauer_passt_katastrophenhilfe`, `dauer_passt_landesbewerbung`, `dauer_passt_ooeWasserAusnahme`, `dauer_passt_sbg_tageseltern`, `dauer_passt_jagd_widerspruch`, `dauer_passt_jagd_kaution`, `dauer_passt_karenz_kinderzulage`, `dauer_passt_karenz_spaeter_klima_zuschuss`, `dauer_passt_stmk_wohnbelege`, `sbg_kinderschutzkonzept_bestand`, `dauer_passt_vertragsbedienstete_laender`, `frei_passt_vertragsbedienstete_laender`, `dauer_passt_vbgBauschaden`, `dauer_passt_verwaltung`, `dauer_passt_gericht`, `dauer_passt_notweg`, `dauer_passt_neue`, `frei_passt_verwaltung`, `frei_passt_gericht`, `frei_passt_privatrecht`, `grenze_neue_zeilen`, `grenze_privatrecht`, `dauer_passt_firma`, `dauer_passt_elternschaft`, `dauer_passt_familienbeihilfe`, `wirkt_karenz_ablehnung`, `frei_passt_elternschaft`, `frei_passt_firma`, `jahresabschluss_covid_tabelle`, `jahresabschluss_covid_dauer`, `dauer_passt_behoerde_gericht`, `dauer_passt_versicherung`, `dauer_passt_wohnen`, `dauer_passt_arbeit_familie`, `dauer_passt_hinterbliebene`, `frei_passt_nachhol_behoerde`, `frei_passt_nachhol_privat`, `beispiel_voranmeldung`, `arbeitszeit_hinweise`, `wirkt_grundverkehr`, `frei_passt_grundverkehr`, `dauer_passt_schulwiderspruch`, `dauer_passt_schugbkvWiderspruch`, `dauer_passt_schugbkvFernbleiben`, `wirkt_theoriepruefung`, `wirkt_code111Anrechnung`, `wirkt_pruefungsabsage`, `dauer_passt_spital_tirol`, `dauer_passt_spital_zinsen`, `dauer_passt_wahl`, `wirkt_verlustbestaetigung`, `wirkt_auslandsfuehrerschein`, `wirkt_einreise`, `wirkt_internationaler_fuehrerschein`, `sozialversicherung_klage`, `dauer_passt_zivildienst_wetten_zufahrt`, `dauer_passt_stmk_bgld`, `dauer_passt_jagdschutz_gemeindegut`, `dauer_passt_strassenrecht`, `dauer_passt_sozialversicherung`, `dauer_passt_stmk_gemeindedienst`, `dauer_passt_rhpg`, `dauer_passt_muster`, `dauer_passt_halbl`, `dauer_passt_orgh_aufrechnung`, `beispiel_arbeitslosKind`, `beispiel_wohnsitz`
+-- Modultabelle: Zeilen der Übersichtsseite Fristen im Alltag | `dauer_passt_ktn_pflege_lager`, `dauer_passt_landeskuendigung`, `dauer_passt_ooe_karenzurlaub_pflege`, `dauer_passt_ooe_freijahr`, `dauer_passt_katastrophenhilfe`, `dauer_passt_landesbewerbung`, `dauer_passt_ooeWasserAusnahme`, `dauer_passt_sbg_tageseltern`, `dauer_passt_jagd_widerspruch`, `dauer_passt_jagd_kaution`, `dauer_passt_karenz_kinderzulage`, `dauer_passt_karenz_spaeter_klima_zuschuss`, `dauer_passt_stmk_wohnbelege`, `sbg_kinderschutzkonzept_bestand`, `dauer_passt_vertragsbedienstete_laender`, `frei_passt_vertragsbedienstete_laender`, `dauer_passt_vbgBauschaden`, `dauer_passt_verwaltung`, `dauer_passt_gericht`, `dauer_passt_notweg`, `dauer_passt_neue`, `frei_passt_verwaltung`, `frei_passt_gericht`, `frei_passt_privatrecht`, `grenze_neue_zeilen`, `grenze_privatrecht`, `dauer_passt_firma`, `dauer_passt_elternschaft`, `dauer_passt_familienbeihilfe`, `wirkt_karenz_ablehnung`, `frei_passt_elternschaft`, `frei_passt_firma`, `jahresabschluss_covid_tabelle`, `jahresabschluss_covid_dauer`, `dauer_passt_behoerde_gericht`, `dauer_passt_versicherung`, `dauer_passt_wohnen`, `dauer_passt_arbeit_familie`, `dauer_passt_hinterbliebene`, `frei_passt_nachhol_behoerde`, `frei_passt_nachhol_privat`, `beispiel_voranmeldung`, `arbeitszeit_hinweise`, `wirkt_grundverkehr`, `frei_passt_grundverkehr`, `dauer_passt_schulwiderspruch`, `dauer_passt_schugbkvWiderspruch`, `dauer_passt_schugbkvFernbleiben`, `wirkt_theoriepruefung`, `wirkt_code111Anrechnung`, `wirkt_pruefungsabsage`, `dauer_passt_spital_tirol`, `dauer_passt_spital_zinsen`, `dauer_passt_wahl`, `wirkt_verlustbestaetigung`, `wirkt_auslandsfuehrerschein`, `wirkt_einreise`, `wirkt_internationaler_fuehrerschein`, `sozialversicherung_klage`, `dauer_passt_zivildienst_wetten_zufahrt`, `dauer_passt_stmk_bgld`, `dauer_passt_jagdschutz_gemeindegut`, `dauer_passt_strassenrecht`, `dauer_passt_sozialversicherung`, `dauer_passt_stmk_gemeindedienst`, `dauer_passt_rhpg`, `dauer_passt_muster`, `dauer_passt_halbl`, `dauer_passt_orgh_aufrechnung`, `dauer_passt_patientenfonds`, `beispiel_arbeitslosKind`, `beispiel_wohnsitz`
 
 namespace AustrianLawLean.Alltagsfristen.Uebersicht
 
@@ -555,6 +561,8 @@ inductive Zeile
   | rechnungen
   | allgemeineVerjaehrung
   | vogAntrag
+  | stmkPatientenfonds
+  | sbgPatientenfonds
   | jahresabschlussAufstellen
   | jahresabschlussVersammlung
   | jahresabschlussEinreichen
@@ -660,6 +668,7 @@ def dauer : Zeile → Dauer
   | .rhpgVerjaehrung => .jahre 3
   | .musterErneuern => .monate 6
   | .halblAnmelden => .jahre 2
+  | .stmkPatientenfonds | .sbgPatientenfonds => .jahre 3
   | .orghAufrechnung => .wochen 2
   | .rechnungen => .jahre 3
   | .allgemeineVerjaehrung => .jahre 30
@@ -1162,6 +1171,7 @@ def beginn : Zeile → Beginn
   | .rhpgVerjaehrung => .kenntnisOderTod
   | .musterErneuern => .endeAnmeldemonat
   | .halblAnmelden => .ersteVerwertung
+  | .stmkPatientenfonds | .sbgPatientenfonds => .kenntnisEintritt
   | .orghAufrechnung => .zustellung
   | .rechnungen => .rechnung
   | .allgemeineVerjaehrung => .nichtgebrauch
@@ -1372,7 +1382,7 @@ def frei : Zeile → Frei
   | .kraftlosAnmeldung => .ohneHeiligabend
   | .einziehungErsatz => .offen
   | .verwahrnisAbholen | .verwahrnisEinziehung => .offen
-  | .rhpgVerjaehrung | .musterErneuern | .halblAnmelden | .orghAufrechnung => .offen
+  | .rhpgVerjaehrung | .musterErneuern | .halblAnmelden | .orghAufrechnung | .stmkPatientenfonds | .sbgPatientenfonds => .offen
   | .ktnPflegekindAntrag | .ktnFerienlagerAnzeige
   | .landesBewerbung | .ooeWasserAusnahme | .landesKuendigung | .vbgKuendigung | .vbgDiskriminierung | .bgldKatastrophe | .vbgKatastrophe
   | .tirKatastrophe => .offen
@@ -3158,5 +3168,30 @@ theorem dauer_passt_halbl :
 /-- Organhaftpflicht (§ 6 Abs 1): Widerspruch innerhalb von zwei Wochen ab Zustellung. -/
 theorem dauer_passt_orgh_aufrechnung :
     OrgHG.Haftung.aufrechnungFristEnde ⟨2027, 1, 12⟩ = (dauer .orghAufrechnung).ab ⟨2027, 1, 12⟩ := by decide
+
+/-- Patientenentschädigungsfonds Steiermark (§ 5 Abs 1) und Salzburg (§ 3 Abs 2 Z 2): Bei Kenntnis am 15. Juni 2023 ist der
+    Antrag am 15. Juni 2026 rechtzeitig, am Tag danach nicht mehr (ohne Zivilverfahren; Stichtag 29. Dezember 2026). -/
+theorem dauer_passt_patientenfonds :
+    StmkPatEG.Entschaedigung.antragRechtzeitig ⟨2026, 12, 29⟩ ⟨2023, 6, 15⟩ none ((dauer .stmkPatientenfonds).ab ⟨2023, 6, 15⟩) .nein = .ja ∧
+    StmkPatEG.Entschaedigung.antragRechtzeitig ⟨2026, 12, 29⟩ ⟨2023, 6, 15⟩ none ⟨2026, 6, 16⟩ .nein = .nein ∧
+    SbgPatEG.Entschaedigung.fristZ2 ⟨2026, 12, 29⟩ ⟨2023, 6, 15⟩ ((dauer .sbgPatientenfonds).ab ⟨2023, 6, 15⟩) none = .ja ∧
+    SbgPatEG.Entschaedigung.fristZ2 ⟨2026, 12, 29⟩ ⟨2023, 6, 15⟩ ⟨2026, 6, 16⟩ none = .nein := by decide +kernel
+
+/-- Stellvertreter einer Kuranstalt nach dem Tod der berechtigten Person: acht Wochen in Kärnten und Oberösterreich, drei
+Monate in Niederösterreich und Salzburg, je letzter Tag und Tag danach. -/
+theorem kuranstalt_stellvertreter_fristen :
+    KHKG.Heilvorkommen.stellvertreterRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 3, 1⟩ = some .ja ∧
+    KHKG.Heilvorkommen.stellvertreterRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 3, 2⟩ = some .nein ∧
+    OoeHKG.Heilvorkommen.stellvertreterRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 3, 1⟩ = some .ja ∧
+    OoeHKG.Heilvorkommen.stellvertreterRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 3, 2⟩ = some .nein ∧
+    NoeHKG.Heilvorkommen.stellvertreterRechtzeitig ⟨2027, 1, 12⟩ ⟨2027, 4, 13⟩ = some .nein ∧
+    NoeHKG.Heilvorkommen.stellvertreterRechtzeitig ⟨2027, 1, 12⟩ ⟨2027, 4, 12⟩ = some .ja ∧
+    SbgHKG.Heilvorkommen.stellvertreterRechtzeitig ⟨2027, 1, 12⟩ ⟨2027, 4, 13⟩ = some .nein ∧
+    SbgHKG.Heilvorkommen.stellvertreterRechtzeitig ⟨2027, 1, 12⟩ ⟨2027, 4, 12⟩ = some .ja := by decide +kernel
+
+/-- Kärnten: alte Kuranstaltsbewilligungen sind bis 1. Jänner 2030 anzupassen. -/
+theorem kuranstalt_altbewilligung_2030 :
+    KHKG.Heilvorkommen.altbewilligungZuWiderrufen false false ⟨2030, 1, 1⟩ = some .nein ∧
+    KHKG.Heilvorkommen.altbewilligungZuWiderrufen false false ⟨2030, 1, 3⟩ = some .ja := by decide +kernel
 
 end AustrianLawLean.Alltagsfristen.Uebersicht

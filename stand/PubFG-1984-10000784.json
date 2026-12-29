@@ -1,0 +1,141 @@
+{
+  "gesetzesnummer": "10000784",
+  "indizes": [
+    "10/12 Politische Parteien, Interessenvertretung"
+  ],
+  "normen": [
+    {
+      "kurz": "PubFG 1984",
+      "gesetzesnummer": "10000784",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40245723",
+      "hash": "sha256:9c8442718b3bc2af8b013d8d39903ea3c644d68384bd45ff3805c3cbf9ba3b2c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/PubFG/Foerderung.lean"
+      ]
+    },
+    {
+      "kurz": "PubFG 1984",
+      "gesetzesnummer": "10000784",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40162272",
+      "hash": "sha256:9a9da221ae63c34776f60502cd342e15ab4fa675ced2a218a9f5c7ad5c179224",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/PubFG/Foerderung.lean"
+      ]
+    },
+    {
+      "kurz": "PubFG 1984",
+      "gesetzesnummer": "10000784",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40162275",
+      "hash": "sha256:2f681b09035c7e76536d45d7a3f56fb4292e43ba8ab2d607d8f933d37b8d997c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/PubFG/Foerderung.lean"
+      ]
+    },
+    {
+      "kurz": "PubFG 1984",
+      "gesetzesnummer": "10000784",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR12010873",
+      "hash": "sha256:e3fbdda3aa1189a0ce1931a172ce284f54a23c3e5252ddb1a2937b73cc68300a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/PubFG/Foerderung.lean"
+      ]
+    },
+    {
+      "kurz": "PubFG 1984",
+      "gesetzesnummer": "10000784",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR12010874",
+      "hash": "sha256:9407d92131809b80b41e82f75420ee825034b22bf1a456dc45ccf3cff66f697c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/PubFG/Foerderung.lean"
+      ]
+    },
+    {
+      "kurz": "PubFG 1984",
+      "gesetzesnummer": "10000784",
+      "art": "§",
+      "nummer": "5a",
+      "dokumentnummer": "NOR40245725",
+      "hash": "sha256:a2b0047184b8b69d17e857c773ecab4f7dc9733b317f296507173d05ced2b903",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/PubFG/Foerderung.lean"
+      ]
+    },
+    {
+      "kurz": "PubFG 1984",
+      "gesetzesnummer": "10000784",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40263217",
+      "historisch": [
+        "NOR40162277"
+      ],
+      "hash": "sha256:bb5e13ad8782f97bdeafe7c08b1b5aa90936dd193a1d5aa267b9408f57d27b1d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/PubFG/Foerderung.lean"
+      ]
+    },
+    {
+      "kurz": "PubFG 1984",
+      "gesetzesnummer": "10000784",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40079563",
+      "hash": "sha256:7c9a5c6e7165dd528bd9f4a840ea3d5a0b7e4aa1e2ab7dd99d761f279afd1c2f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/PubFG/Foerderung.lean"
+      ]
+    },
+    {
+      "kurz": "PubFG 1984",
+      "gesetzesnummer": "10000784",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40048071",
+      "hash": "sha256:19d494fdf2dac99fbc401420da683bbb391791a205e40284d36eda83849b0f03",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/PubFG/Foerderung.lean"
+      ]
+    },
+    {
+      "kurz": "PubFG 1984",
+      "gesetzesnummer": "10000784",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40263218",
+      "hash": "sha256:e109211bb2f1393d2e3fe9748e69269b2e4b7f32028d79faddbd5cfbf0b8de80",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/PubFG/Foerderung.lean"
+      ]
+    }
+  ]
+}

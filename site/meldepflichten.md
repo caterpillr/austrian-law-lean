@@ -146,6 +146,8 @@ gemeldet und legen das dem Verband vor, und erneuern die Meldung alle zwei Jahre
 
 **Neuer Job:** Der Arbeitgeber meldet Sie vor Arbeitsantritt bei der Krankenversicherung an ([§ 33 ASVG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40269755/NOR40269755.html)).
 Beziehen Sie Geld vom AMS, melden Sie die Tätigkeit trotzdem selbst.
+| Ihr Heilvorkommen wurde in Kärnten (auf Ihren Antrag), Niederösterreich oder Salzburg anerkannt. | Landesregierung, mit den Indikationen und Anwendungsformen und dem verlangten Gutachten | Pflicht: binnen sechs Monaten (Kärnten: ab Zustellung der Entscheidung, Niederösterreich: ab der Anerkennung, Salzburg: ab Erhalt des Bescheids). | Inhaber des Heilvorkommens (Kärnten: Eigentümer oder Nutzungsberechtigte) | [§ 7 K-HKG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40015499/LKT40015499.html) · [§ 16 NÖ HKG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40045055/LNO40045055.html) · [§ 10 Sbg. HKG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40004892/LSB40004892.html) · [Modell](AustrianLawLean/KHKG/Heilvorkommen.lean) |
+| Sie wollen in Tirol für ein Heilvorkommen weitere Indikationen anführen oder neue Anwendungsformen anwenden. | Bezirksverwaltungsbehörde | Pflicht: mindestens sechs Monate vorher anzeigen. | wer die Anwendung oder Anführung plant | [§ 2 Abs 7 Tir. HKG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40043257/LTI40043257.html) · [Modell](AustrianLawLean/TirHKG/Heilvorkommen.lean) |
 
 ## Änderungen bei Leistungen
 
