@@ -54,7 +54,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Gelesen: §§ 69 und 69a, Art 4 Z 2 BGBl. Nr. 623/1994, Art 6 BGBl. I Nr. 71/2014, Art 17 §§ 20 und 21 BGBl. I Nr. 111/2007, § 2 der Verordnung
 BGBl. II Nr. 430/2023. Die Beträge gelten für Tätigkeiten ab dem 1. 1. 2024, § 25 Abs 1a für Aufträge ab dem 1. 1. 2008, die Viertelkürzung für
-Aufträge ab dem 1. 1. 2015, §§ 34 und 37 Abs 1 in der Fassung ab 1. 1. 2008 bzw. 1. 1. 1995; davor `none` bzw. `nichtModelliert`. Die Warnpflicht
+Aufträge ab dem 1. 1. 2015, Die Befreiung von der Warnpflicht durch das Gericht gibt es nur für Aufträge bis 31. 12. 2014. §§ 34 und 37 Abs 1 in der Fassung ab 1. 1. 2008 bzw. 1. 1. 1995; davor `none` bzw. `nichtModelliert`. Die Warnpflicht
 ist keine Frist mit Ablauf: Die Unterbrechungen des Frühjahrs 2020 (COVID-19) berühren sie nicht.
 
 ## Rechtsprechung
@@ -153,6 +153,8 @@ structure Warnlage where
   landesgerichtOderErmittlung : Bool
   auftrag : Tag
   hinweis : Hinweis
+  /-- Hat das Gericht beim Auftrag von der Warnpflicht befreit? Wirkt nur für Aufträge vor dem 1. 1. 2015. -/
+  befreit : Bool
   deriving Repr
 
 /-- **Der Richtwert** (Reihenfolge nach VwGH Ra 2021/16/0075): Vorschuss, sonst Streitwert, sonst 2 000 bzw. 4 000 Euro. -/
@@ -173,10 +175,11 @@ inductive Warnergebnis where
   | nichtModelliert
   deriving DecidableEq, Repr
 
-/-- **§ 25 Abs 1a:** Bis zum Richtwert keine Folge; darüber kommt es auf den Hinweis an. -/
+/-- **§ 25 Abs 1a:** Bis zum Richtwert keine Folge; darüber kommt es auf den Hinweis an. Für Aufträge bis 31. 12. 2014 (`NOR40095135`) bestand die
+    Pflicht nicht, wenn das Gericht oder die Staatsanwaltschaft beim Auftrag davon befreit hatte. -/
 def warnpflicht (l : Warnlage) (gebuehrCent : Nat) : Warnergebnis :=
   if l.auftrag < inkraftWarnpflicht then .nichtModelliert
-  else if gebuehrCent ≤ richtwert l then .voll
+  else if gebuehrCent ≤ richtwert l ∨ (l.auftrag < inkraftViertel ∧ l.befreit = true) then .voll
   else match l.hinweis with
     | .rechtzeitig n => if gebuehrCent ≤ n then .voll else .offen
     | .keiner => .hoechstens (richtwert l)
@@ -188,22 +191,22 @@ def warnpflicht (l : Warnlage) (gebuehrCent : Nat) : Warnergebnis :=
 theorem bis_richtwert_voll (l : Warnlage) (g : Nat) (ha : inkraftWarnpflicht ≤ l.auftrag) (h : g ≤ richtwert l) :
     warnpflicht l g = .voll := by
   unfold warnpflicht
-  rw [ite_eq_right (Nat.not_lt.mpr ha), ite_eq_left h]
+  rw [ite_eq_right (Nat.not_lt.mpr ha), ite_eq_left (Or.inl h)]
 
 /-- **Ohne Hinweis** bleibt über dem Richtwert nur der Richtwert. -/
-theorem ohne_hinweis_richtwert (l : Warnlage) (g : Nat) (ha : inkraftWarnpflicht ≤ l.auftrag) (h : richtwert l < g)
+theorem ohne_hinweis_richtwert (l : Warnlage) (g : Nat) (ha : inkraftWarnpflicht ≤ l.auftrag) (h : richtwert l < g) (hb : l.befreit = false)
     (k : l.hinweis = .keiner) : warnpflicht l g = .hoechstens (richtwert l) := by
   unfold warnpflicht
-  rw [ite_eq_right (Nat.not_lt.mpr ha), ite_eq_right (Nat.not_le.mpr h), k]
+  rw [ite_eq_right (Nat.not_lt.mpr ha), ite_eq_right (show ¬(g ≤ richtwert l ∨ (l.auftrag < inkraftViertel ∧ l.befreit = true)) by rw [hb]; simp; omega), k]
 
 /-- **Verspäteter Hinweis mit Fortführungsauftrag:** die Gerichte gehen auseinander, also `offen`. -/
-theorem verspaetet_mit_auftrag_offen (l : Warnlage) (g : Nat) (ha : inkraftWarnpflicht ≤ l.auftrag) (h : richtwert l < g)
+theorem verspaetet_mit_auftrag_offen (l : Warnlage) (g : Nat) (ha : inkraftWarnpflicht ≤ l.auftrag) (h : richtwert l < g) (hb : l.befreit = false)
     (k : l.hinweis = .verspaetet true) : warnpflicht l g = .offen := by
   unfold warnpflicht
-  rw [ite_eq_right (Nat.not_lt.mpr ha), ite_eq_right (Nat.not_le.mpr h), k]
+  rw [ite_eq_right (Nat.not_lt.mpr ha), ite_eq_right (show ¬(g ≤ richtwert l ∨ (l.auftrag < inkraftViertel ∧ l.befreit = true)) by rw [hb]; simp; omega), k]
 
 /-- Landesgericht ohne Vorschuss und Streitwert: 4 000 Euro, Grenze auf den Cent. -/
-def beispielLandesgericht : Warnlage := ⟨none, none, true, tagNr 2026 3 1, .keiner⟩
+def beispielLandesgericht : Warnlage := ⟨none, none, true, tagNr 2026 3 1, .keiner, false⟩
 
 example : warnpflicht beispielLandesgericht 400000 = .voll ∧ warnpflicht beispielLandesgericht 400001 = .hoechstens 400000 ∧
     warnpflicht { beispielLandesgericht with landesgerichtOderErmittlung := false } 200001 = .hoechstens 200000 ∧
@@ -214,7 +217,9 @@ example : warnpflicht beispielLandesgericht 400000 = .voll ∧ warnpflicht beisp
     warnpflicht { beispielLandesgericht with hinweis := .ohneBetrag } 400001 = .hoechstens 400000 ∧
     warnpflicht { beispielLandesgericht with hinweis := .verspaetet false } 400001 = .hoechstens 400000 ∧
     warnpflicht { beispielLandesgericht with hinweis := .verspaetet true } 400001 = .offen ∧
-    warnpflicht { beispielLandesgericht with auftrag := tagNr 2007 12 31 } 100 = .nichtModelliert := by decide
+    warnpflicht { beispielLandesgericht with auftrag := tagNr 2007 12 31 } 100 = .nichtModelliert ∧
+    warnpflicht { beispielLandesgericht with auftrag := tagNr 2014 12 31, befreit := true } 400001 = .voll ∧
+    warnpflicht { beispielLandesgericht with auftrag := tagNr 2015 1 1, befreit := true } 400001 = .hoechstens 400000 := by decide
 
 /-! ## § 25 Abs 3: unvollendet, verspätet, mangelhaft -/
 
