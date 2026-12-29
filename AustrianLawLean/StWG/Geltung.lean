@@ -53,7 +53,9 @@ Verfahren, die nach den früheren Vorschriften zu Ende zu führen sind (Bund § 
 § 25 Abs 3, Bgld § 25 Abs 3 und 4, Oö und Stmk ebenso); Vorarlbergs § 25 Abs 4 und 5 (Novellen); Altanlagen, auf die eine Novelle des § 3 Abs 2
 nicht anzuwenden ist (Stmk § 24a Abs 1: vor dem 19. Februar 1999 bestehende; Oö Art. IV Abs 3 der Novelle LGBl 20/1999):
 `vonBewilligungAusgenommen` setzt eine danach errichtete Anlage voraus; die Behördenzuständigkeit; das Vorprüfungsverfahren (§ 4);
-Bewilligungsansuchen (§ 6); die Abstimmungs- und Anhörungsregeln des § 7; die Leitungsdokumentation; das Grundsatzgesetz.
+Bewilligungsansuchen (§ 6); die Abstimmungs- und Anhörungsregeln des § 7; die Leitungsdokumentation; das Grundsatzgesetz; die
+Zugehörigkeit der Leitungsanlagen (Bund § 22, nach § 28 Abs 4 auch für Altanlagen); der Übergang der Bewilligung auf
+Erwerber (Vbg § 7 Abs 6).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -177,7 +179,7 @@ def aenderungBewilligungsbeduerftig (g : Gesetz) (stichtag : Datum) (a : Aenderu
 
 /-- Was die Übergangsbestimmungen über Anlagen sagen, die beim Inkrafttreten rechtmäßig bestanden. -/
 inductive Altanlage where
-  /-- Die Bestimmungen des Gesetzes berühren die Anlage nicht. -/
+  /-- Die Bestimmungen des Gesetzes berühren die Anlage nicht (beim Bund gilt § 22 trotzdem, § 28 Abs 4). -/
   | unberuehrt
   /-- Die Anlage gilt als nach diesem Gesetz bewilligt (Vorarlberg). -/
   | giltAlsBewilligt

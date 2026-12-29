@@ -161,7 +161,15 @@ def fristStand (g : Gesetz) (f : Frist) (anker stichtag : Datum) (ereignis : Opt
     if fristOffen ende (ereignis.getD stichtag) = .ja then
       some (if ereignis.isSome then .eingehalten else .laeuft)
     else match massgeblichesEnde g ende ansuchen with
-    | none => some .offen
+    | none =>
+      let pruefTag := ereignis.getD stichtag
+      match ansuchen.bind (·.bewilligtBis) with
+      | some bis =>
+        if fristOffen ende pruefTag = .nein ∧ fristOffen bis pruefTag = .nein ∧
+            vielleichtGehemmt g anker ende pruefTag = false ∧ vielleichtGehemmt g anker bis pruefTag = false then
+          some .erloschen
+        else some .offen
+      | none => some .offen
     | some e =>
       let pruefTag := ereignis.getD stichtag
       match fristOffen e pruefTag with
@@ -171,17 +179,20 @@ def fristStand (g : Gesetz) (f : Frist) (anker stichtag : Datum) (ereignis : Opt
         if vielleichtGehemmt g anker e pruefTag then some .offen else
         match ansuchen with
         | some a =>
-          if a.gruende != .nein && a.bewilligtBis.isNone &&
-              (fristOffen ende a.gestellt == .offen || vielleichtGehemmt g anker ende a.gestellt) then some .offen
+          if a.gruende != .nein && a.bewilligtBis.isNone && rettet g ende pruefTag &&
+              (fristOffen ende a.gestellt == .offen ||
+                (fristOffen ende a.gestellt == .nein && vielleichtGehemmt g anker ende a.gestellt)) then some .offen
           else if anhaengig ende a && rettet g ende pruefTag then some .verlaengerungAnhaengig else some .erloschen
         | none => some .erloschen
 
 /-- § 10 Abs 2 lit c (Vbg § 10 Abs 1 lit e): Unterbrechung des Betriebs seit `beginn`. `wiederaufnahme` ist der Tag der
     Wiederaufnahme, falls erfolgt. `verlaengertBis` ist das neue Ende einer in Vorarlberg verlängerten Frist
-    (§ 10 Abs 2); sie verkürzt die drei Jahre nicht. Alle außer Vorarlberg verlangen die Feststellung der Behörde, dass die Unterbrechung
+    (§ 10 Abs 2); sie verkürzt die drei Jahre nicht. `ansuchenOffen`: Wurde in Vorarlberg vor Fristablauf um Verlängerung
+    angesucht und noch nicht entschieden? Dann ist das Erlöschen offen. Alle außer Vorarlberg verlangen die Feststellung der Behörde, dass die Unterbrechung
     unbegründet ist. -/
 def unterbrechungErloschen (g : Gesetz) (beginn stichtag : Datum) (wiederaufnahme : Option Datum)
-    (unbegruendetFestgestellt : Wertung) (verlaengertBis : Option Datum) : Option Wertung :=
+    (unbegruendetFestgestellt : Wertung) (verlaengertBis : Option Datum) (ansuchenOffen : Wertung) :
+    Option Wertung :=
   if giltAm .erloeschen g stichtag = false then none
   else
     let bis := wiederaufnahme.getD stichtag
@@ -191,7 +202,7 @@ def unterbrechungErloschen (g : Gesetz) (beginn stichtag : Datum) (wiederaufnahm
       | none => drei
     let mehrAlsDrei := Wertung.nicht (fristOffen ende bis)
     let ergebnis :=
-      if g = .vbg then mehrAlsDrei
+      if g = .vbg then Wertung.und mehrAlsDrei (if ansuchenOffen = .nein then .ja else .offen)
       else Wertung.und mehrAlsDrei unbegruendetFestgestellt
     if ergebnis == .ja && vielleichtGehemmt g beginn (beginn.plusJahre 3) bis then some .offen else some ergebnis
 
@@ -247,8 +258,8 @@ theorem stmk_nach_einem_jahr_erloschen (f : Frist) (anker stichtag : Datum) (a :
     der Behörde. -/
 theorem unterbrechung_vbg_ohne_feststellung (beginn stichtag : Datum) (feststellung : Wertung)
     (hs : giltAm .erloeschen .vbg stichtag = true) (hh : fristOffen (beginn.plusJahre 3) stichtag = .nein) :
-    unterbrechungErloschen .vbg beginn stichtag none feststellung none = some .ja := by
-  simp [unterbrechungErloschen, hs, hh, vielleichtGehemmt, Wertung.nicht]
+    unterbrechungErloschen .vbg beginn stichtag none feststellung none .nein = some .ja := by
+  simp [unterbrechungErloschen, hs, hh, vielleichtGehemmt, Wertung.nicht, Wertung.und]
 
 /-- Burgenland: Baubewilligung am 1. März 2019, Dreijahresfrist bis 1. März 2022. Beide Hemmungen (45 und 151 Tage) fielen
     in den Lauf; am 2. Mai 2022 ist offen, was nach dem Bundesgesetz erloschen wäre. -/
@@ -293,13 +304,24 @@ example : fristStand .bund .betriebsaufnahme beispielAnker ⟨2025, 1, 14⟩ non
 example : fristStand .bund .baubeginn beispielAnker ⟨1960, 1, 1⟩ none none = none := by decide
 
 /-- Unterbrechung ab 10. Jänner 2024: am 12. Jänner 2027 mehr als drei Jahre. -/
-example : unterbrechungErloschen .bund beispielAnker ⟨2027, 1, 12⟩ none .ja none = some .ja := by decide
-example : unterbrechungErloschen .bund beispielAnker ⟨2027, 1, 12⟩ none .offen none = some .offen := by decide
-example : unterbrechungErloschen .bund beispielAnker ⟨2027, 1, 12⟩ none .nein none = some .nein := by decide
-example : unterbrechungErloschen .bund beispielAnker ⟨2027, 1, 12⟩ (some ⟨2026, 1, 1⟩) .ja none = some .nein := by decide
-example : unterbrechungErloschen .vbg beispielAnker ⟨2027, 1, 12⟩ none .nein none = some .ja := by decide
-example : unterbrechungErloschen .vbg beispielAnker ⟨2027, 1, 12⟩ none .nein (some ⟨2028, 1, 10⟩) = some .nein := by decide
-example : unterbrechungErloschen .vbg beispielAnker ⟨2027, 1, 11⟩ none .nein none = some .offen := by decide
+example : unterbrechungErloschen .bund beispielAnker ⟨2027, 1, 12⟩ none .ja none .nein = some .ja := by decide
+example : unterbrechungErloschen .bund beispielAnker ⟨2027, 1, 12⟩ none .offen none .nein = some .offen := by decide
+example : unterbrechungErloschen .bund beispielAnker ⟨2027, 1, 12⟩ none .nein none .nein = some .nein := by decide
+example : unterbrechungErloschen .bund beispielAnker ⟨2027, 1, 12⟩ (some ⟨2026, 1, 1⟩) .ja none .nein = some .nein := by decide
+example : unterbrechungErloschen .vbg beispielAnker ⟨2027, 1, 12⟩ none .nein none .nein = some .ja := by decide
+example : unterbrechungErloschen .vbg beispielAnker ⟨2027, 1, 12⟩ none .nein (some ⟨2028, 1, 10⟩) .nein = some .nein := by decide
+example : unterbrechungErloschen .vbg beispielAnker ⟨2027, 1, 11⟩ none .nein none .nein = some .offen := by decide
+/-- Rechtzeitig angesucht und noch nicht entschieden: offen. -/
+example : unterbrechungErloschen .vbg beispielAnker ⟨2027, 3, 1⟩ none .nein none .ja = some .offen := by decide
+/-- Ein sicher rechtzeitiges Ansuchen bleibt im Burgenland auch nach der längsten Hemmung anhängig. -/
+example : fristStand .bgld .baubeginn ⟨2019, 3, 1⟩ ⟨2023, 1, 1⟩ none (some ⟨⟨2022, 2, 1⟩, .ja, none⟩)
+    = some .verlaengerungAnhaengig := by decide +kernel
+/-- Steiermark: Nach dem Höchstjahr rettet auch ein Ansuchen am offenen Tag nicht. -/
+example : fristStand .stmk .baubeginn ⟨2024, 1, 10⟩ ⟨2030, 1, 1⟩ none (some ⟨⟨2027, 1, 11⟩, .ja, none⟩)
+    = some .erloschen := by decide +kernel
+/-- Ist auch das bewilligte Ende vorbei, kommt es auf die Wirkung des Bescheides nicht an. -/
+example : fristStand .bund .baubeginn ⟨2024, 1, 10⟩ ⟨2035, 1, 1⟩ none
+    (some ⟨⟨2027, 2, 1⟩, .ja, some ⟨2029, 1, 10⟩⟩) = some .erloschen := by decide +kernel
 example : ausserbetriebAnzeigeErloschen .ooe ⟨2026, 1, 1⟩ true = some true := by decide
 example : ausserbetriebAnzeigeErloschen .ooe ⟨2026, 1, 1⟩ false = some false := by decide
 example : abtragungGeschuldet .bund ⟨2026, 1, 1⟩ false false false .offen .offen = some .nein := by decide

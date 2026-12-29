@@ -155,10 +155,11 @@ def verguetungNachEntzug (g : Gesetz) (heute rechtskraft : Datum) (benuetzungAm 
 
 /-- Vbg § 14 Abs 2: Ist keine Frist für die Vorkehrungen versäumt? Die Frist beträgt zwei Monate ab der Anzeige und kann
     auf höchstens sechs Monate verlängert werden (`bewilligtBis`); eine Verlängerung verkürzt nicht. Geht das Ende der
-    Behörde über sechs Monate hinaus, ist nach den zwei Monaten offen. Ist die Streitfrage bei der Behörde anhängig
-    (`streitfrageAnhaengig`), gilt die Frist nicht (letzter Satz). -/
+    Behörde über sechs Monate hinaus, ist nach den zwei Monaten offen. Wurde die Streitfrage binnen zwei Wochen bei der
+    Behörde anhängig gemacht (`streitfrageRechtzeitig`, siehe `vbgStreitfrageRechtzeitig`; ein späteres Anhängigmachen ist
+    `nein`), gilt die Frist nicht (letzter Satz). -/
 def vbgVorkehrungenRechtzeitig (stichtag anzeige getroffen : Datum) (bewilligtBis : Option Datum)
-    (streitfrageAnhaengig : Wertung) : Option Wertung :=
+    (streitfrageRechtzeitig : Wertung) : Option Wertung :=
   if giltAm .leitungsrecht .vbg stichtag = false then none
   else
     let zwei := fristOffen (anzeige.plusMonate 2) getroffen
@@ -167,8 +168,9 @@ def vbgVorkehrungenRechtzeitig (stichtag anzeige getroffen : Datum) (bewilligtBi
       | some b =>
         if Datum.le b (anzeige.plusMonate 2) then zwei
         else if Datum.le b (anzeige.plusMonate 6) then fristOffen b getroffen
-        else if zwei = .ja then .ja else .offen
-    some (Wertung.oder streitfrageAnhaengig frist)
+        else if zwei = .ja then .ja
+        else if fristOffen (anzeige.plusMonate 6) getroffen = .nein then .nein else .offen
+    some (Wertung.oder streitfrageRechtzeitig frist)
 
 /-- Vbg § 14 Abs 2 Satz 4: Hat der Leitungsberechtigte die Streitfrage binnen zwei Wochen nach Einlangen der Anzeige bei
     der Behörde anhängig gemacht? -/
