@@ -1,7 +1,7 @@
 import AustrianLawLean.Heilvorkommen.Fristen
 
 /-!
-# NÖ Heilvorkommen- und Kurortegesetz 1978 (NÖ HKG): Nachweise, Fristen, Kurort-Arzt, Ausbildung, Erste Hilfe, Zurücknahme, Strafe
+# NÖ Heilvorkommen- und Kurortegesetz 1978 (NÖ HKG): Nachweise, Fristen, Kurort-Arzt, Ausbildung, Erste Hilfe, Sperre, Zurücknahme, Strafe
 
 Fassung: RIS, Landesrecht Niederösterreich, Gesetzesnummer `20000627`, Stand der Abfrage 29. Dezember 2026.
 Dokumentnummern der hier zitierten Bestimmungen: § 2 `LNO40045041` (seit 1. Januar 2020), § 6 `LNO40045045` (seit 1. Januar 2020),
@@ -13,6 +13,7 @@ Zitate (wörtlich nach dem RIS-Text):
 * **§ 2 Abs 3 NÖ HKG:** „Die Nachweise dürfen im Zeitpunkte der Antragstellung nicht älter als ein Jahr sein.“
 * **§ 6 Abs 3 NÖ HKG:** „Die Nachweise dürfen im Zeitpunkte der Antragstellung nicht älter als drei Monate sein.“
 * **§ 11 Abs 2 lit e NÖ HKG:** „insbesondere ein Zertifikat der Österreichischen Ärztekammer über eine fachspezifische Ausbildung in der Dauer von zumindest 2 Wochen“
+* **§ 11 Abs 6 NÖ HKG:** „Die Bezirksverwaltungsbehörde hat die Sperre von Kuranstalten oder Kureinrichtungen zu verfügen, wenn diese ohne die im Abs. 1 oder 8 vorgeschriebene Bewilligung, entgegen den Bestimmungen des § 12, entgegen den Bestimmungen der Anstaltsordnung oder ohne eine solche oder unter Mißachtung der nach Abs. 5 festgesetzten Bedingungen und Auflagen betrieben werden.“
 * **§ 11 Abs 2 lit g NÖ HKG:** „als fachlich qualifiziert gelten Personen, die einen Erste Hilfe Kurs im Ausmaß von 16 Stunden und einen Sanitätsgrundkurs im Ausmaß von 40 Stunden absolviert haben“
 * **§ 23 Abs 1 und 2 NÖ HKG:** Zurücknahme „ist […] zurückzunehmen“, wenn „eine für die Anerkennung oder Erteilung der Bewilligung vorgeschriebene Voraussetzung weggefallen ist oder ein ursprünglich bestandener und noch fortdauernder Mangel nachträglich hervorkommt“; sie „können […] zurückgenommen werden“, wenn „sonstige schwerwiegende Mängel, die geeignet sind, die erwartete Heilwirkung zu beeinträchtigen, trotz Aufforderung innerhalb einer festgesetzten angemessenen Frist nicht behoben werden“.
 * **§ 26 Abs 2 NÖ HKG:** „mit Geld bis zu € 2.200,-, im Falle der Uneinbringlichkeit der Geldstrafe mit Arrest bis 1 Monat zu bestrafen.“
@@ -54,8 +55,9 @@ Abgefragt im RIS unter dem Titel des Gesetzes (Stand 29. Dezember 2026). Zitiert
 * § 1 bis § 5 (Begriffe, Anerkennung als Heilquelle, Heilpeloid, sonstige Vorkommen mit den Anhängen I bis VII): Analysen und Mindestgehalte sind Tatsachen, nicht modelliert.
 * § 6 Abs 2 lit a, b und d (Anerkennung, Fassung, Entzug von Inhaltsstoffen): Tatsachen; lit c nur mit der Schwelle für Säuerlinge (`Heilvorkommen.Fristen.saeuerlingBadekurGenuegt`).
 * § 7 (Bezeichnung), § 8 bis § 10 außer der Arzt-Schwelle (Anerkennung als Kurort, Klimafaktoren): Wertungen und Gutachten.
-* § 11 Abs 2 lit a bis d, f, h bis l (Betriebsbewilligung): außer lit e und lit g nicht modelliert; die übrigen Voraussetzungen sind Tatsachen oder Wertungen, die das Gesetz nicht zahlenmäßig fasst.
-* § 12 Abs 1 und 2 (Anzeige, Stellvertreter), § 13 Abs 1, 2 und 4 (Inhalt der Kuranstaltsordnung), § 14 (Verschwiegenheit), § 16 Abs 3 und 4 (sinngemäße Anwendung), § 17 bis § 22 (Vertrieb, Werbung, Aufsicht) und § 24, § 25 (Enteignung, Verfahren): Wertungen und Verfahren. Die Zehn-Jahres-Gutachten des § 15 Abs 2 sind wie in Salzburg zu rechnen und nicht eigens modelliert.
+* § 11 Abs 1, 2 lit a bis d, f, h bis l, Abs 3 bis 5, 7 und 8 (Betriebsbewilligung, Aufhebung der Sperre auf Antrag, Änderungen): außer lit e, lit g und der Sperre des Abs 6 Tatsachen oder Wertungen ohne Zahl.
+* **Mutmaßlicher Verweisfehler (nicht geprüft):** § 12 verlangt die Eignung nach „§ 11 Abs. 2 lit.f“, die persönlichen Voraussetzungen stehen heute in lit h. Die Fassungsgeschichte ist nicht geprüft.
+* § 12 Abs 1 und 2 (Anzeige, Stellvertreter), § 13 Abs 1, 2 und 4 (Inhalt der Kuranstaltsordnung), § 14 (Verschwiegenheit), § 16 Abs 3 und 4 (sinngemäße Anwendung), § 17 (Vertrieb), § 19 und § 20 (Kurkommission), § 24 und § 25 (Enteignung, Verfahren): Wertungen und Organisation; §§ 18, 21, 22 sind entfallen. Die Zehn-Jahres-Gutachten des § 15 Abs 2 sind wie in Salzburg zu rechnen und nicht eigens modelliert.
 * § 26 Abs 1 (Tatbestände der Verwaltungsübertretung) und Abs 3 (Verfall): nicht modelliert.
 * § 27a (Notifizierung): ohne Rechtsfolge für die Bürger.
 * § 28 Abs 3 bis 5 (einmalige Jahres- und Halbjahresfristen ab dem Inkrafttreten): abgelaufen. § 29, § 30 (Schluss).
@@ -150,6 +152,28 @@ theorem strafrahmen_vor_2015 : strafrahmen ⟨2014, 12, 31⟩ = none := by decid
 /-- Beispiel: Tat am 1. Januar 2015. -/
 example : strafrahmen ⟨2015, 1, 1⟩ = some 220000 := by decide
 
+/-- Ergebnis der Sperre nach § 11 Abs 6 NÖ HKG. -/
+inductive Sperre where
+  | pflicht
+  | erstFristSetzen
+  | nichtGeboten
+  deriving DecidableEq, Repr
+
+/-- § 11 Abs 6 NÖ HKG: Sperre zu verfügen bei Betrieb ohne Bewilligung, entgegen § 12, entgegen oder ohne Anstaltsordnung
+oder unter Missachtung von Bedingungen und Auflagen; im letzten Fall ist vorher eine Frist zur Behebung unter Androhung
+der Sperre einzuräumen (`fristUngenutzt`: sie ist eingeräumt und ungenutzt verstrichen). -/
+def sperre (ohneBewilligung entgegenSec12 ordnungVerletzt auflagenMissachtet fristUngenutzt : Bool) : Sperre :=
+  if ohneBewilligung || entgegenSec12 || ordnungVerletzt then .pflicht
+  else if auflagenMissachtet then (if fristUngenutzt then .pflicht else .erstFristSetzen)
+  else .nichtGeboten
+
+/-- Bei bloßer Missachtung von Auflagen geht die Frist der Sperre voraus. -/
+theorem sperre_auflagen_erst_frist : sperre false false false true false = .erstFristSetzen ∧
+    sperre false false false true true = .pflicht := by decide
+
+/-- Beispiel: ohne Bewilligung wird sofort gesperrt. -/
+example : sperre true false false false false = .pflicht := by decide
+
 /-- § 28 Abs 2 NÖ HKG: Zurücknahme von Anerkennung oder Nutzung aus der Zeit vor dem Gesetz. Sie „kann“ erfolgen; eine
 Pflicht nennt die Bestimmung nicht (Annahme 8). -/
 def zuruecknahmeAltbestand (versiegt charakterVerloren mangelNichtBehoben : Bool) : Zuruecknahme :=
@@ -200,5 +224,13 @@ example : stellvertreterRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 6, 2⟩ = some .ja
     indikationsgutachtenAktuell ⟨2026, 3, 2⟩ ⟨2026, 9, 2⟩ = some true ∧
     indikationsgutachtenAktuell ⟨2026, 3, 2⟩ ⟨2026, 9, 3⟩ = some false ∧
     indikationsStand ⟨2026, 3, 2⟩ none ⟨2026, 9, 3⟩ = some .fiktion := by decide +kernel
+
+/-- Die engere Gegenlesart des § 28 Abs 2: nur versiegt oder verändert **und** dazu nicht behobene Mängel. -/
+def zuruecknahmeAltbestandEng (versiegt charakterVerloren mangelNichtBehoben : Bool) : Zuruecknahme :=
+  if (versiegt || charakterVerloren) && mangelNichtBehoben then .kann else .nichtGeboten
+
+/-- Die Lesarten gehen bei einem bloß versiegten Vorkommen auseinander; eine Pflicht gibt keine. -/
+theorem altbestand_lesarten : zuruecknahmeAltbestand true false false ≠ zuruecknahmeAltbestandEng true false false := by
+  decide
 
 end AustrianLawLean.NoeHKG.Heilvorkommen

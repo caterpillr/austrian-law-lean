@@ -1,17 +1,19 @@
 import AustrianLawLean.Heilvorkommen.Fristen
 
 /-!
-# Oö. Heilvorkommen- und Kurortegesetz (Oö. HKG): Nachweise, Fristen, Werbung, Zurücknahme, Strafe
+# Oö. Heilvorkommen- und Kurortegesetz (Oö. HKG): Nachweise, Fristen, Werbung, Sperre, Zurücknahme, Strafe
 
 Fassung: RIS, Landesrecht Oberösterreich, Gesetzesnummer `10000048`, Stand der Abfrage 29. Dezember 2026.
-Dokumentnummern: § 2 `LOO40004911`, § 8 `LOO40004914`, § 13 `LOO40004909`, § 15 `LOO40004916`, § 16 `LOO40004918`, § 18 `LOO40004919`,
+Dokumentnummern: § 2 `LOO40004911`, § 8 `LOO40004914`, § 11 `LOO40021089` (seit 25. April 2020), § 12 `LOO40012378` (seit 1. Juli 2012), § 13 `LOO40004909`, § 15 `LOO40004916`, § 16 `LOO40004918`, § 18 `LOO40004919`,
 § 21 `LOO40004922` (alle seit 30. August 2003), § 20 `LOO40021090` (seit 25. April 2020).
 
 Zitate (wörtlich nach dem RIS-Text):
 * **§ 2 Abs 3 Oö. HKG:** „Die Nachweise dürfen nicht älter als ein Jahr sein.“
 * **§ 16 Abs 1 Oö. HKG:** „Werbung für ein Heilvorkommen und dessen Produkte darf nur für ein gemäß § 2 Abs. 1 anerkanntes Heilvorkommen und dessen Produkte erfolgen“
 * **§ 16 Abs 2 Oö. HKG:** „darf weder Aussagen noch bildliche Darstellungen enthalten, die 1. dem Heilvorkommen eine über seine tatsächliche Wirkung hinausgehende Wirkung beimessen, 2. fälschlich den Eindruck erwecken, dass ein Erfolg regelmäßig erwartet werden kann, oder 3. im Widerspruch zur Bezeichnung (§ 7) stehen.“
-* **§ 18 Oö. HKG:** Anerkennungen und Bewilligungen „sind von der Behörde zurückzunehmen, wenn 1. das Heilvorkommen versiegt oder aufgebraucht ist oder 2. eine Voraussetzung für die Anerkennung oder Bewilligung weggefallen ist oder 3. ein ursprünglich bestandener und noch fortdauernder Mangel […] nachträglich hervorkommt oder 4. sonstige schwere Mängel […] trotz Aufforderung innerhalb einer festgesetzten angemessenen Frist nicht behoben werden.“
+* **§ 18 Oö. HKG:** Anerkennungen und Bewilligungen „sind von der Behörde zurückzunehmen, wenn 1. das Heilvorkommen versiegt oder aufgebraucht ist oder 2. eine Voraussetzung für die Anerkennung oder Bewilligung weggefallen ist oder 3. ein ursprünglich bestandener und noch fortdauernder Mangel […] nachträglich hervorkommt oder 4. sonstige schwere Mängel, die geeignet sind, die erwartete Heilwirkung zu beeinträchtigen, trotz Aufforderung innerhalb einer festgesetzten angemessenen Frist nicht behoben werden.“
+* **§ 11 Abs 5 Oö. HKG:** „Die Sperre einer Kuranstalt ist von der Behörde anzuordnen, wenn 1. die Kuranstalt ohne Bewilligung betrieben wird oder 2. Voraussetzungen für die Erteilung der Bewilligung nicht erfüllt sind und aus diesem Grund ein gesicherter Betrieb der Kuranstalt nicht gewährleistet ist.“
+* **§ 12 Abs 3 Oö. HKG:** Bestellung eines Stellvertreters „binnen einer Frist von acht Wochen, gerechnet vom Tode“.
 * **§ 20 Abs 2 Oö. HKG:** „Verwaltungsübertretungen gemäß Abs. 1 sind mit Geldstrafe bis zu 2.200 Euro zu bestrafen.“
 * **§ 2 Abs 4 und 5 Oö. HKG:** „Der Anzeige ist ein Gutachten eines medizinischen Sachverständigen für Balneologie, das nicht älter als ein Jahr sein darf, anzuschließen.“ „binnen drei Monaten ab Einlangen der Anzeige gemäß Abs. 4 zu versagen, wenn sie den Erkenntnissen der medizinischen Wissenschaft widersprechen, andernfalls gilt die Anerkennung als erteilt.“
 * **§ 13 Abs 3 Oö. HKG:** „hat die Behörde binnen drei Monaten ab Einlangen der Anzeige die Genehmigung zu versagen; andernfalls gilt die Kuranstaltsordnung oder deren Änderung als genehmigt.“
@@ -48,9 +50,8 @@ Im RIS unter dem Titel des Gesetzes abgefragt (Stand 29. Dezember 2026): keine E
 
 * § 1 bis § 6 (Begriffe, Anerkennung als Heilquelle, Peloid, sonstiges Vorkommen mit den Analysen): Tatsachen und Gutachten, nicht modelliert.
 * § 7 (Bezeichnung), § 8 bis § 10 außer Arzt- und Apotheken-Schwelle (Kurort, heilklimatischer Kurort, Bezeichnung): Wertungen und Gutachten (`Heilvorkommen.Fristen.arztGanzjaehrig`, `Heilvorkommen.Fristen.apothekeGenuegt`).
-* § 11 (Kuranstalten, Betriebsbewilligung, Sperre; Fassung seit 25. April 2020): nicht modelliert, die Sperre steht nicht im Modell.
-* § 12 (Rechtsübergang), § 13 Abs 1, 2 und 4 (Inhalt der Kuranstaltsordnung), § 14 (Verschwiegenheit): Wertungen und Verfahren. § 15 Abs 2 (Klimagutachten alle zehn Jahre) wie in Salzburg zu rechnen, nicht eigens modelliert.
-* § 16 Abs 3 (Unsachliche oder unwahre Informationen über Kuranstalten): ohne Strafe in diesem Modell, nicht modelliert.
+* § 11 Abs 1 bis 4 und 6 ff. (Bewilligung und ihre Voraussetzungen), § 12 Abs 1 und 2 (Anzeige, Stellvertreter), § 13 Abs 1, 2 und 4 (Inhalt der Kuranstaltsordnung), § 14 (Verschwiegenheit): Wertungen und Verfahren. § 15 Abs 2 (Klimagutachten alle zehn Jahre) wie in Salzburg zu rechnen, nicht eigens modelliert.
+* § 16 Abs 3 (unsachliche oder unwahre Informationen über Kuranstalten): Wertung; strafbar nach § 20 Abs 1 Z 1.
 * § 17 (Vertrieb der Produkte): nicht modelliert.
 * § 18a bis § 19 (sanitäre Aufsicht, Behörden): Verfahren, nicht modelliert.
 * § 20 Abs 1 (Tatbestände der Verwaltungsübertretung, Z 1 bis 7): nicht modelliert; Abs 2 nur mit dem Strafrahmen.
@@ -63,6 +64,7 @@ Keine Rechtsauskunft. Siehe README.
 namespace AustrianLawLean.OoeHKG.Heilvorkommen
 
 open AustrianLawLean.Grundlagen
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Heilvorkommen.Fristen
 
 /-- Geltungsbeginn der Fassung der Nachweisregel (Dokumentnummer und Fassungsdatum siehe Dateikopf). -/
@@ -131,7 +133,8 @@ inductive Zuruecknahme where
 
 /-- § 18 Oö. HKG (Anerkennungen und Bewilligungen nach diesem Gesetz): Zurücknahme bei Versiegen, Wegfall einer
 Voraussetzung, fortdauerndem Mangel oder schwerem Mangel nach fruchtloser Aufforderung. In jedem dieser Fälle ist sie
-Pflicht. -/
+Pflicht. `schwerNichtBehoben` (Z 4): ein schwerer Mangel, der die erwartete Heilwirkung beeinträchtigen kann und trotz
+Aufforderung nicht in der gesetzten angemessenen Frist behoben wurde. -/
 def zuruecknahme (versiegt wegfall fortdauernderMangel schwerNichtBehoben : Bool) : Zuruecknahme :=
   if versiegt || wegfall || fortdauernderMangel || schwerNichtBehoben then .pflicht else .nichtGeboten
 
@@ -152,7 +155,8 @@ theorem zuruecknahme_oe_pflicht : zuruecknahme false false false true = .pflicht
 theorem zuruecknahme_ohne_grund : zuruecknahme false false false false = .nichtGeboten := by decide
 
 /-- § 2 Abs 5 Oö. HKG: Anerkennung angezeigter neuer Indikationen; versagt die Behörde nicht binnen drei Monaten, gilt
-sie als erteilt. -/
+sie als erteilt. `versagtAm` ist der Tag der Versagung oder des Bescheides, der statt der Untersagung Auflagen oder
+Bedingungen vorschreibt (Satz 2). -/
 def indikationsStand (einlangen : Datum) (versagtAm : Option Datum) (pruefTag : Datum) : Option Stand :=
   if Datum.le geltungsbeginnNachweis einlangen then monatsFiktion einlangen 3 versagtAm pruefTag else none
 
@@ -176,5 +180,40 @@ theorem strafrahmen_vor_fassung : strafrahmen ⟨2020, 4, 24⟩ = none := by dec
 
 /-- Beispiel: Tat am Tag des Inkrafttretens der Fassung. -/
 example : strafrahmen ⟨2020, 4, 25⟩ = some 220000 := by decide
+
+/-- Die engere Gegenlesart des § 21 Abs 2: versiegt oder verändert **und** dazu nicht behobene Mängel. -/
+def zuruecknahmeAltbestandEng (versiegt charakterVerloren mangelNichtBehoben : Bool) : Zuruecknahme :=
+  if (versiegt || charakterVerloren) && mangelNichtBehoben then .kann else .nichtGeboten
+
+/-- Die Lesarten gehen bei einem bloß versiegten Vorkommen auseinander; eine Pflicht gibt keine. -/
+theorem altbestand_lesarten : zuruecknahmeAltbestand true false false ≠ zuruecknahmeAltbestandEng true false false := by
+  decide
+
+/-- Ergebnis der Sperre nach § 11 Abs 5 Oö. HKG. -/
+inductive Sperre where
+  | pflicht
+  | erstAndrohen
+  | nichtGeboten
+  deriving DecidableEq, Repr
+
+/-- § 11 Abs 5 Oö. HKG: Sperre bei Betrieb ohne Bewilligung oder wenn Bewilligungsvoraussetzungen fehlen und deshalb der
+gesicherte Betrieb nicht gewährleistet ist; im zweiten Fall geht eine Androhung mit Frist voraus
+(`fristUngenutzt`: angedroht und ungenutzt verstrichen). -/
+def sperre (ohneBewilligung voraussetzungFehlt betriebUngesichert fristUngenutzt : Bool) : Sperre :=
+  if ohneBewilligung then .pflicht
+  else if voraussetzungFehlt && betriebUngesichert then (if fristUngenutzt then .pflicht else .erstAndrohen)
+  else .nichtGeboten
+
+/-- Fehlende Voraussetzungen führen erst zur Androhung. -/
+theorem sperre_erst_androhen : sperre false true true false = .erstAndrohen ∧ sperre false true true true = .pflicht ∧
+    sperre false true false true = .nichtGeboten := by decide
+
+/-- § 12 Abs 3 Oö. HKG: Ist der Stellvertreter rechtzeitig bestellt (binnen acht Wochen ab dem Tod)? -/
+def stellvertreterRechtzeitig (tod bestellung : Datum) : Option Wertung :=
+  if Datum.le ⟨2012, 7, 1⟩ tod then wochenfrist tod 8 bestellung else none
+
+/-- Acht Wochen ab 5. Jänner 2026: der 2. März ist rechtzeitig, der 3. März nicht. -/
+example : stellvertreterRechtzeitig ⟨2026, 1, 5⟩ ⟨2026, 3, 2⟩ = some .ja ∧
+    stellvertreterRechtzeitig ⟨2026, 1, 5⟩ ⟨2026, 3, 3⟩ = some .nein := by decide +kernel
 
 end AustrianLawLean.OoeHKG.Heilvorkommen

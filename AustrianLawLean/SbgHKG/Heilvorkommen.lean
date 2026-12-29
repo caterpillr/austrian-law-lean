@@ -6,7 +6,7 @@ import AustrianLawLean.Heilvorkommen.Fristen
 Fassung: RIS, Landesrecht Salzburg, Gesetzesnummer `10001039`, Stand der Abfrage 29. Dezember 2026.
 Dokumentnummern: § 6 `LSB40011362` (seit 28. Dezember 2009), § 9 `LSB40008456` (seit 1. Juni 2007), § 10 `LSB40004892`,
 § 12 `LSB40004894`, § 13 `LSB40004895`, § 26 `LSB40004899` (alle seit 1. Mai 2003), § 16 `LSB12012274`, § 33
-`LSB12012291` (seit 31. Dezember 1997), § 31 `LSB40008457` (seit 1. Juni 2007).
+`LSB12012291` (seit 31. Dezember 1997), § 35 `LSB40027940` (seit 9. Februar 2024), § 31 `LSB40008457` (seit 1. Juni 2007).
 
 Zitate (wörtlich nach dem RIS-Text):
 * **§ 6 Abs 3 Sbg. HKG:** „Die Nachweise dürfen nicht älter als ein Jahr sein.“
@@ -51,8 +51,8 @@ stützt sich auf eine Entscheidung.
 
 * § 1 bis § 5 (Anerkennung von Heilquelle, Peloid, sonstigem Vorkommen, Anhänge 1 bis 7): Analysen und Tatsachen, nicht modelliert.
 * § 6 Abs 4 lit c und d: als Eingaben modelliert (Annahme 2); die Analysen des § 9 sind nicht modelliert.
-* § 6 Abs 1, 2, 5 und 6, § 11 (Vertrieb), § 12 Abs 1 bis 3 (Zurücknahme): Wertungen, Verbote und Verfahren ohne Frist.
-* § 7 (Thermalwasserbezug in Bad Hofgastein und Bad Gastein), § 8 (Bezeichnung), § 9 Abs 3 und 4, § 10 Abs 3 und 4 (Zulassung, Werbung mit angezeigten Indikationen).
+* § 6 Abs 1, 2 und 5, § 11 (Vertrieb), § 12 Abs 1 bis 3 (Zurücknahme): Wertungen, Verbote und Verfahren ohne Frist.
+* § 7 (Thermalwasserbezug in Bad Hofgastein und Bad Gastein), § 8 (Bezeichnung), § 9 Abs 3 und 4, § 10 Abs 3 (Zulassung, Werbung mit angezeigten Indikationen).
 * § 13 außer Arzt- und Apotheken-Schwelle, § 14, § 15 (Kurorte, Klimanachweis, Bezeichnung): Wertungen (`Heilvorkommen.Fristen.arztGanzjaehrig`, `Heilvorkommen.Fristen.apothekeGenuegt`).
 * § 16 außer der Zehn-Jahres-Frist: das Gutachten selbst ist Wertung.
 * § 17 bis § 24 (Kurfonds, Kurkommission, Kurordnung, Schutz des Kurortes, Zurücknahme der Kurort-Anerkennung): Organisation und Wertungen.
@@ -124,7 +124,8 @@ def geltungsbeginnFiktion : Datum := ⟨2009, 12, 28⟩
 wird. Bei Anträgen vor dem 28. Dezember 2009 läuft die Frist ab diesem Tag (§ 35 Abs 1). `Stand.erledigt` heißt: der
 Bescheid erging rechtzeitig (mit welchem Inhalt, sagt das Ergebnis nicht). -/
 def fiktionStand (eingang : Datum) (bescheidAm : Option Datum) (pruefTag : Datum) : Option Stand :=
-  monatsFiktion (if Datum.le geltungsbeginnFiktion eingang then eingang else geltungsbeginnFiktion) 3 bescheidAm pruefTag
+  let beginn := if Datum.le geltungsbeginnFiktion eingang then eingang else geltungsbeginnFiktion
+  fiktionsStand eingang (Datum.plusMonate beginn 3) (Datum.plusMonate GrundverkehrFrist.covidNeubeginn 3) bescheidAm pruefTag
 
 /-- Antrag am 31. März 2026: am 30. Juni läuft die Frist noch, ab 1. Juli gilt die Bewilligung als erteilt; ein Antrag
 vom 1. Oktober 2009 läuft ab dem 28. Dezember 2009; das Ende ist Sonntag, 28. März 2010, am Montag ist es offen. -/
@@ -132,7 +133,8 @@ theorem fiktion_grenze :
     fiktionStand ⟨2026, 3, 31⟩ none ⟨2026, 6, 30⟩ = some .nochOffen ∧
     fiktionStand ⟨2026, 3, 31⟩ none ⟨2026, 7, 1⟩ = some .fiktion ∧
     fiktionStand ⟨2009, 10, 1⟩ none ⟨2010, 3, 29⟩ = some .fraglich ∧
-    fiktionStand ⟨2009, 10, 1⟩ none ⟨2010, 3, 30⟩ = some .fiktion := by decide +kernel
+    fiktionStand ⟨2009, 10, 1⟩ none ⟨2010, 3, 30⟩ = some .fiktion ∧
+    fiktionStand ⟨2009, 10, 1⟩ (some ⟨2009, 11, 16⟩) ⟨2010, 6, 1⟩ = some .erledigt := by decide +kernel
 
 /-- Antrag am 15. Jänner 2020: Ende März bis in den Sommer 2020 ist offen, ob die Fiktion eingetreten ist. -/
 theorem fiktion_2020 :
@@ -159,10 +161,11 @@ def klimagutachtenFaellig (bezugstag : Datum) : Datum := Datum.plusJahre bezugst
 /-- Schaltjahr: vom 29. Februar 2016 sind zehn Jahre später der 28. Februar 2026 (Klemmregel). -/
 theorem klimagutachten_schaltjahr : klimagutachtenFaellig ⟨2016, 2, 29⟩ = ⟨2026, 2, 28⟩ := by decide
 
-/-- § 10 Abs 1 Sbg. HKG: Ist die Anzeige der Indikationen am Tag `anzeige` rechtzeitig (binnen sechs Monaten nach Erhalt
-des Anerkennungsbescheides)? -/
-def indikationenAnzeigeRechtzeitig (bescheidErhalten anzeige : Datum) : Option Wertung :=
-  if Datum.le ⟨2003, 5, 1⟩ bescheidErhalten then monatsfrist bescheidErhalten 6 anzeige else none
+/-- § 10 Abs 1 und 4 Sbg. HKG: Ist die Anzeige der Indikationen am Tag `anzeige` rechtzeitig (binnen sechs Monaten)?
+`fristbeginn` ist der Erhalt des Anerkennungsbescheides, für neue Indikationen aus Forschung der Tag ihres
+Bekanntwerdens (Abs 4). -/
+def indikationenAnzeigeRechtzeitig (fristbeginn anzeige : Datum) : Option Wertung :=
+  if Datum.le ⟨2003, 5, 1⟩ fristbeginn then monatsfrist fristbeginn 6 anzeige else none
 
 /-- § 10 Abs 1 Sbg. HKG: Das Gutachten zur Anzeige „nicht älter als ein Jahr“. -/
 def indikationsgutachtenAktuell (gutachten anzeige : Datum) : Option Bool :=

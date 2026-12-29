@@ -1,11 +1,12 @@
 import AustrianLawLean.Heilvorkommen.Fristen
 
 /-!
-# Tiroler Heilvorkommen- und Kurortegesetz 2004 (Tir. HKG): Nachweise, Fristen, Nutzungsbewilligung, Sperre, Strafe
+# Tiroler Heilvorkommen- und Kurortegesetz 2004 (Tir. HKG): Nachweise, Fristen, Nutzungsbewilligung, Werbung, Apotheke, Sperre, Strafe
 
 Fassung: RIS, Landesrecht Tirol, Gesetzesnummer `20000191`, Stand der Abfrage 29. Dezember 2026 (LGBl. Nr. 24/2004 in der geltenden Fassung).
 Dokumentnummern: § 2 `LTI40043257` (seit 1. Januar 2020), § 6 `LTI40035769` (seit 1. Januar 2014), § 8 `LTI40033665`, § 14 `LTI40033669`
-(beide seit 25. April 2012), § 11 `LTI40043259` (seit 1. Januar 2020), § 17 `LTI40049873`, § 18 `LTI40049874`, § 19
+(beide seit 25. April 2012), § 7 `LTI40035770` (seit 1. Januar 2014), § 11 `LTI40043259` (seit 1. Januar 2020), § 12 `LTI40013541` (seit
+14. April 2004), § 17 `LTI40049873`, § 18 `LTI40049874`, § 19
 `LTI40049875`, § 25 `LTI40049877` (seit 1. Januar 2024).
 
 Zitate (wörtlich nach dem RIS-Text):
@@ -15,6 +16,9 @@ Zitate (wörtlich nach dem RIS-Text):
 * **§ 17 Abs 1 Tir. HKG:** Die Bezirksverwaltungsbehörde hat „die teilweise oder gänzliche Sperre von Kuranstalten zu verfügen, wenn die Kuranstalt ohne die nach § 16 Abs. 1 oder 10 erforderliche Bewilligung betrieben wird.“ Sie „kann“ die Sperre verfügen, wenn „die Bedingungen oder Auflagen der Bewilligung nicht erfüllt sind, dieser Missstand nicht in einer für den Kurbetrieb angemessenen Frist behoben wird und dadurch der ordnungsgemäße Betrieb der Kuranstalt nicht mehr gewährleistet ist.“
 * **§ 25 Abs 1 Tir. HKG:** „ist von der Bezirksverwaltungsbehörde mit einer Geldstrafe bis zu 5.000,- Euro zu bestrafen. Der Versuch ist strafbar.“
 * **§ 2 Abs 3 und 7 Tir. HKG:** „Die Nachweise dürfen im Zeitpunkt der Antragstellung nicht älter als ein Jahr sein.“ Neue Indikationen sind „mindestens sechs Monate vorher“ anzuzeigen; sie „gelten als anerkannt, wenn die Bezirksverwaltungsbehörde nicht binnen sechs Monaten nach dem Einlangen der Anzeige ihre Anführung oder Anwendung untersagt oder wenn sie ihrer Anführung oder Anwendung ausdrücklich zustimmt.“
+* **§ 7 Abs 3 Tir. HKG:** „In der Werbung für ein Heilvorkommen dürfen nur seine nach § 2 Abs. 4 und 7 anerkannten Indikationen und therapeutischen Anwendungsformen verwendet werden. Jede irreführende Werbung und die Verwendung von Laienurteilen über die Behandlungserfolge mit einem Heilvorkommen in der Werbung sind verboten.“ „Die Werbung für ein Heilvorkommen darf auch keine Anleitung für eine Selbstbehandlung von Krankheiten durch den Patienten enthalten.“
+* **§ 11 Abs 5 lit d Z 2 Tir. HKG:** „eine im Ort oder im Umkreis von höchstens fünf Kilometern vorhandene Verabreichungsstelle von Arzneimitteln“
+* **§ 12 Abs 5 Tir. HKG:** „durch eine Klimabeschreibung zu erbringen, die im Zeitpunkt der Antragstellung nicht älter als ein Jahr sein darf.“
 * **§ 8 Abs 1 Tir. HKG:** „mindestens alle 20 Jahre eine Vollanalyse entsprechend der Anlage III bzw. V und mindestens alle fünf Jahre eine Kontrollanalyse“
 * **§ 14 Abs 1 Tir. HKG:** Gemeinden heilklimatischer Kurorte und Luftkurorte haben „alle fünf Jahre ein Gutachten darüber erstellen zu lassen“.
 * **§ 18 Abs 2 Tir. HKG:** „Wird der Betrieb nicht innerhalb von zwei Monaten nach dem Einlangen der Anzeige untersagt oder stimmt die Behörde ausdrücklich zu, so gilt der Betrieb durch den neuen Rechtsträger als genehmigt.“
@@ -48,11 +52,11 @@ Im RIS unter dem Titel des Gesetzes abgefragt (Stand 29. Dezember 2026): keine E
 
 * § 1, § 3 bis § 5 und § 2 Abs 1, 2, 4 bis 6 und 8 (Begriffe, Anerkennung, Kundmachung, Verbote): Tatsachen und Wertungen.
 * § 6 Abs 1 und 2 (Antrag und Bewilligungspflicht), § 6 Abs 6 (Vertriebsbewilligung) und § 6 Abs 7 (Kennzeichnung): nicht modelliert.
-* § 7, § 9, § 10 (Bezeichnung, Zurücknahme, Information der Landesregierung): Wertungen und Behördenpflichten.
-* § 11 außer Arzt- und Apotheken-Schwelle, § 12, § 13, § 15 (Kurorte, Zurücknahme): Wertungen (`Heilvorkommen.Fristen.arztGanzjaehrig`, `Heilvorkommen.Fristen.apothekeGenuegt`).
+* § 7 Abs 1 und 2 (Bezeichnung), § 9 und § 10 (Zurücknahme, Information der Landesregierung): Wertungen und Behördenpflichten.
+* § 11 außer Arzt-Schwelle (`Heilvorkommen.Fristen.arztGanzjaehrig`) und Apotheke (`verabreichungsstelleGenuegt`), § 12 außer Abs 5, § 13, § 15 (Kurorte, Zurücknahme): Wertungen.
 * § 16 (Betriebsbewilligung, Antrag, Wirtschaftskammer, elektronische Zustellung): nur Abs 1 als Ursprung der Sperre, sonst nicht modelliert.
 * § 17 Abs 2 und 3 (Sperre bei Missständen nach § 20 Abs 5; Aufhebung auf Antrag): nicht modelliert.
-* § 18 Abs 1 und 3, § 19 Abs 1, 2 und 4 (Anzeigepflichten ohne Frist, Inhalt), § 20 bis § 23a (Aufsicht, Verschwiegenheit, Zurücknahme, Enteignung, Datenverarbeitung): Wertungen und Verfahren.
+* § 18 Abs 1, § 19 Abs 1, 2 und 4 (Anzeigepflichten ohne Frist, Inhalt), § 20 bis § 23a (Aufsicht, Verschwiegenheit, Zurücknahme, Enteignung, Datenverarbeitung): Wertungen und Verfahren.
 * § 24 (Übergangsbestimmungen) und § 26 (Schlussbestimmungen, Außerkrafttreten des Gesetzes LGBl. Nr. 55/1961): nicht modelliert.
 * § 25 Abs 1 Tatbestände lit a bis l und Abs 2 (Verfall): nicht modelliert.
 * Die Fassungen vor den genannten Daten (§ 6 seit 2014, § 17 und § 25 seit 2024) sind nicht gelesen.
@@ -83,7 +87,7 @@ theorem nachweisAktuell_grenze :
     nachweisAktuell ⟨2027, 3, 1⟩ ⟨2026, 3, 1⟩ = some true ∧
     nachweisAktuell ⟨2027, 3, 2⟩ ⟨2026, 3, 1⟩ = some false := by decide
 
-/-- § 6 Abs 5 Tir. HKG: abschließende Liste a) bis d). Das Ergebnis sagt nur „kein Hindernis aus Abs 5“ (Annahme 2). -/
+/-- § 6 Abs 5 Tir. HKG: notwendige Voraussetzungen a) bis d). Das Ergebnis sagt nur „kein Hindernis aus Abs 5“ (Annahme 2). -/
 inductive NutzungAbs5 where
   | nichtErteilbar
   | keinHindernisAusAbs5
@@ -190,5 +194,43 @@ example : indikationenAnerkannt ⟨2026, 3, 2⟩ none false ⟨2026, 9, 3⟩ = s
     indikationenAnzeigeRechtzeitig ⟨2026, 3, 3⟩ ⟨2026, 9, 2⟩ = some .nein ∧
     kuranstaltsordnungGenehmigt ⟨2023, 12, 31⟩ none true ⟨2024, 1, 2⟩ = none ∧
     klimagutachtenSpaetestens ⟨2026, 3, 2⟩ = ⟨2031, 3, 2⟩ := by decide +kernel
+
+/-- § 7 Abs 3 Tir. HKG: Werbung für ein Heilvorkommen. -/
+inductive Werbung where
+  | unzulaessig
+  | stehtNichtEntgegen
+  deriving DecidableEq, Repr
+
+/-- § 7 Abs 3 Tir. HKG: nur anerkannte Indikationen, nicht irreführend, keine Laienurteile, keine Anleitung zur
+Selbstbehandlung. Sonst steht (nur) § 7 Abs 3 nicht entgegen. -/
+def werbung (nurAnerkannteIndikationen irrefuehrend laienurteil selbstbehandlung : Bool) : Werbung :=
+  if nurAnerkannteIndikationen && !irrefuehrend && !laienurteil && !selbstbehandlung then .stehtNichtEntgegen
+  else .unzulaessig
+
+/-- Jeder der vier Punkte allein macht die Werbung unzulässig. -/
+theorem werbung_nur_bei_allen : ∀ a b c d : Bool,
+    werbung a b c d = .stehtNichtEntgegen ↔ (a = true ∧ b = false ∧ c = false ∧ d = false) := by decide
+
+/-- Beispiel: ein Laienurteil macht die Werbung unzulässig. -/
+example : werbung true false true false = .unzulaessig := by decide
+
+/-- § 11 Abs 5 lit d Z 2 Tir. HKG: Verabreichungsstelle von Arzneimitteln im Ort oder in höchstens 5 km Umkreis, ohne
+Rücksicht auf die Zahl der Kurgäste. -/
+def verabreichungsstelleGenuegt (imOrt : Bool) (entfernungMeter : Nat) : Bool := imOrt || decide (entfernungMeter ≤ 5000)
+
+/-- Grenze: 5000 m genügen, 5001 m nicht; anders als in Oö. und Salzburg zählt die Gästezahl nicht. -/
+theorem verabreichungsstelle_grenze : verabreichungsstelleGenuegt false 5000 = true ∧
+    verabreichungsstelleGenuegt false 5001 = false ∧ verabreichungsstelleGenuegt true 0 = true ∧
+    apothekeGenuegt 1000 false 3000 = false ∧ verabreichungsstelleGenuegt false 3000 = true := by decide
+
+/-- § 12 Abs 5 Tir. HKG: Die Klimabeschreibung darf bei Antragstellung nicht älter als ein Jahr sein. -/
+def klimabeschreibungAktuell (antrag beschreibung : Datum) : Option Bool :=
+  if Datum.le ⟨2004, 4, 14⟩ antrag && Datum.le beschreibung antrag then
+    some (Datum.le antrag (Datum.plusJahre beschreibung 1))
+  else none
+
+/-- Am Jahrestag noch aktuell, einen Tag später nicht. -/
+example : klimabeschreibungAktuell ⟨2027, 3, 2⟩ ⟨2026, 3, 2⟩ = some true ∧
+    klimabeschreibungAktuell ⟨2027, 3, 3⟩ ⟨2026, 3, 2⟩ = some false := by decide
 
 end AustrianLawLean.TirHKG.Heilvorkommen

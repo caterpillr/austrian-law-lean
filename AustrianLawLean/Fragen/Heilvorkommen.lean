@@ -17,8 +17,8 @@ namespace AustrianLawLean.Fragen.Heilvorkommen
 /-! ## Heilvorkommen und Kurorte in Kärnten, Niederösterreich, Oberösterreich, Salzburg und Tirol -/
 
 open AustrianLawLean.KHKG.Heilvorkommen in
-/-- **Frage:** Kärnten: Ein Nachweis für ein Heilvorkommen ist am 1. März 2026 datiert. Darf der Antrag am 2. März 2027 noch
-mit diesem Nachweis gestellt werden?
+/-- **Frage:** Kärnten: Ein Nachweis für ein Heilvorkommen ist am 1. März 2026 datiert. Genügt er noch für einen Antrag am
+2. März 2027?
     **Antwort:** Nein, der Nachweis ist dann älter als ein Jahr (§ 8 Abs 2a K-HKG; der Jahrestag selbst ist noch in Ordnung). -/
 theorem frage_kaernten_nachweis : nachweisAktuell ⟨2026, 3, 1⟩ ⟨2027, 3, 2⟩ = some false := by decide
 
@@ -30,7 +30,7 @@ theorem frage_kaernten_arzt : arztRegel 1000 = .arztImKurort := by decide
 open AustrianLawLean.NoeHKG.Heilvorkommen in
 /-- **Frage:** Niederösterreich: Mein Nachweis für die Nutzungsbewilligung ist am 15. März 2026 datiert. Darf ich am 16. Juni 2026
 noch damit beantragen?
-    **Antwort:** Nein, drei Monate nach der Datierung ist der Nachweis nicht mehr aktuell (§ 6 Abs 3 NÖ HKG). -/
+    **Antwort:** Nein, mehr als drei Monate nach der Datierung ist der Nachweis nicht mehr aktuell (§ 6 Abs 3 NÖ HKG). -/
 theorem frage_noe_nachweis : nachweisDreiMonate ⟨2026, 3, 15⟩ ⟨2026, 6, 16⟩ = some false := by decide
 
 open AustrianLawLean.NoeHKG.Heilvorkommen in
@@ -45,7 +45,8 @@ open AustrianLawLean.OoeHKG.Heilvorkommen in
 theorem frage_ooe_werbung : werbungStand true false true false true false = .unzulaessig := by decide
 
 open AustrianLawLean.OoeHKG.Heilvorkommen in
-/-- **Frage:** Oberösterreich: Muss eine nach dem Oö. HKG erteilte Anerkennung zurückgenommen werden, wenn ein schwerer Mangel trotz Aufforderung nicht behoben wird?
+/-- **Frage:** Oberösterreich: Muss eine nach dem Oö. HKG erteilte Anerkennung zurückgenommen werden, wenn ein schwerer Mangel, der die erwartete Heilwirkung beeinträchtigen kann, trotz Aufforderung nicht in der gesetzten
+Frist behoben wird?
     **Antwort:** Ja, die Zurücknahme ist dann Pflicht (§ 18 Z 4 Oö. HKG). Für vor dem Gesetz anerkannte Vorkommen gibt es nur die Befugnis (§ 21 Abs 2). -/
 theorem frage_ooe_zuruecknahme : zuruecknahme false false false true = .pflicht := by decide
 

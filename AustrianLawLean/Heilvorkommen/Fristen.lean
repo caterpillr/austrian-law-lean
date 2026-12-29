@@ -147,7 +147,7 @@ def arztGanzjaehrig (gaeste : Nat) : Bool := decide (500 ≤ gaeste)
 /-- Grenze: 500 Kurgäste verlangen die dauernde Anwesenheit, 499 nicht. -/
 theorem arztGanzjaehrig_grenze : arztGanzjaehrig 500 = true ∧ arztGanzjaehrig 499 = false := by decide
 
-/-- Apotheke als Voraussetzung des Kurorts (Oö. HKG § 8, Sbg. HKG § 13, Tir. HKG § 11): eine Apotheke oder ausreichend
+/-- Apotheke als Voraussetzung des Kurorts (Oö. HKG § 8, Sbg. HKG § 13; Tirol hat eine eigene Regel ohne Gästezahl): eine Apotheke oder ausreichend
 ausgestattete Hausapotheke im Kurort, oder bei weniger als 1000 Kurgästen eine solche in höchstens 5 km Umkreis. -/
 def apothekeGenuegt (gaeste : Nat) (imKurort : Bool) (entfernungMeter : Nat) : Bool :=
   imKurort || (decide (gaeste < 1000) && decide (entfernungMeter ≤ 5000))
@@ -166,7 +166,8 @@ inductive Analyse where
 
 /-- „Mindestens alle zwanzig Jahre eine Vollanalyse und mindestens alle fünf Jahre eine Kontrollanalyse“ (K-HKG § 10
 Abs 1, NÖ und Oö. HKG § 15 Abs 1, Sbg. HKG § 9 Abs 1, Tir. HKG § 8 Abs 1): spätester Tag der nächsten Analyse nach dem
-Kalender, gerechnet ab der letzten (**Lesart**; ein Ende am freien Tag ist nicht gerechnet). -/
+Kalender, gerechnet ab der letzten (**Lesart**; ein Ende am freien Tag ist nicht gerechnet). Kärnten braucht für
+Akratopegen keine Vollanalyse (`KHKG.Heilvorkommen.vollanalyseSpaetestens`). -/
 def analyseSpaetestens (letzte : Datum) : Analyse → Datum
   | .voll => Datum.plusJahre letzte 20
   | .kontrolle => Datum.plusJahre letzte 5
@@ -202,7 +203,7 @@ example : grosseAnalyseAbErreichen 100001 0 = true :=
   grosseAnalyse_ueberschreiten_erreichen _ _ (by decide)
 
 /-- Säuerlinge für Badekuren: „genügt eine Menge von 700 mg/kg freies Kohlendioxyd“ (K-HKG § 8 Abs 2 Z 3, Sbg. HKG § 6
-Abs 4 lit c, NÖ HKG § 6 Abs 2 lit c). -/
+Abs 4 lit c, NÖ HKG § 6 Abs 2 lit c, Tir. HKG § 6 Abs 5 lit c). -/
 def saeuerlingBadekurGenuegt (mgProKg : Nat) : Bool := decide (700 ≤ mgProKg)
 
 /-- Grenze: 700 mg/kg genügen, 699 nicht. -/
