@@ -74,7 +74,7 @@ Der antragstellende Verpflichtete ist durch eine zu kurze Frist nicht beschwert,
 (‚zumal auch‘): das Gericht wäre an eine zu kurze Frist nicht gebunden. OGH 26. August 2004, 6 Ob 130/04t: Die Kraftloserklärung nach
 zu kurzer Frist bleibt rechtskräftig.
 
-**Modell:** Die Frist des Edikts ist eine Eingabe (`ediktMonate`). Eine längere oder gleiche Frist gilt (`anmeldung_edikt_laenger`); bei
+**Modell:** Die Frist des Edikts ist eine eigene Eingabe in Monaten. Eine längere oder gleiche Frist gilt (`anmeldung_edikt_laenger`); bei
 einer kürzeren ist das Ergebnis zwischen beiden Enden `offen` (`anmeldung_edikt_abweichend`).
 
 ## Lesarten
