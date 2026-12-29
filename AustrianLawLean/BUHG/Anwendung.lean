@@ -18,8 +18,9 @@ Das Gesetz gilt seit 20. Juni 2009: Die Vorfassung bis 22. November 2018 nennt B
 Inkrafttreten 20. Juni 2009. Für Schäden durch Emissionen vor diesem Tag sagt § 18 Z 1, dass das Gesetz nicht anzuwenden ist.
 Die Strafbestimmung § 14 steht im RIS ohne frühere Fassung. Der Wortlaut von § 8 Abs 3 (Z 1, Z 2 und Schlussteil) ist in den
 Fassungen 2009 bis 2011, 2011 bis 2013 und seit 2014 (`NOR40151695`) gleich, geprüft durch
-Vergleich der Texte; geändert hat sich nur § 8 Abs 5 (Rechtsnachfolger). § 18 Z 1 bis 3 sind gleich wie in der Vorfassung
-bis 22. November 2018 (Vergleich der Texte). Der Schlussteil des § 18 ist in der Vorfassung nicht verglichen.
+Vergleich der Texte; außerhalb von Abs 3 haben sich Abs 1 Satz 1 (seit 2014 ‚Verfahren vor den Verwaltungsgerichten‘ statt
+‚administrativen Rechtsmittelverfahren‘) und Abs 5 (Rechtsnachfolger) geändert. § 18 Z 1 bis 3 sind gleich wie in der Vorfassung
+bis 22. November 2018 (Vergleich der Texte). Die Vorfassung des § 18 hat keinen Schlussteil zu den Wasserkörpern.
 
 ## Was der Text sagt
 
@@ -53,6 +54,8 @@ oder Vorfällen mehr als 30 Jahre vergangen sind“ (Z 3).
 * **Inkrafttreten:** 20. Juni 2009 (Fassungsdatum des RIS). Eingabe ist das Datum der Emission, nicht das des Schadens.
 * **„Mehr als 30 Jahre“:** Am Jahrestag selbst sind 30 Jahre noch nicht „mehr als 30 Jahre vergangen“. Gezählt wird mit
   `Datum.plusJahre` (gleicher Monat und Tag, Schaltjahr-Regel des Grundlagenmoduls). Das ist eine Zählweise, kein Wortlaut.
+* **Andauernde Emissionen:** Dauert die Emission seit der Zeit vor dem Inkrafttreten an, oder liegt ihr Beginn mehr als 30 Jahre
+  zurück und dauert sie an, bleibt § 18 `offen` (Eingabe `dauertAn`; KLVwG-691/6/2016 wendet das Gesetz auf andauernde Emissionen an).
 * **„Unzweifelhaft beendet“** (§ 18 Z 2): Eingabe `taetigkeitVorInkraftBeendet`. `ja` = nachgewiesen; `nein` oder Zweifel = nicht nachgewiesen (Beweislast zugunsten des Fortbestehens, KLVwG-691/6/2016); `offen` = noch nicht geprüft. Keine Voreinstellung.
 * **Prüfungstag** (§ 18 Z 3): Die Eingabe `heute` ist der Tag der Prüfung; der Text nennt keinen Tag (Annahme).
 * **Nachweis** (§ 8 Abs 3) ist eine Eingabe mit Beweisergebnis: `ja` heißt „nachgewiesen“, `offen` heißt „noch nicht entschieden“.
@@ -62,7 +65,7 @@ oder Vorfällen mehr als 30 Jahre vergangen sind“ (Z 3).
 
 ## Rechtsprechung
 
-Titelsuche am 29. Dezember 2026 in Vwgh, Lvwg und Vfgh: kein Treffer zum Titel. Justiz: kein Treffer zum Titel und keiner zu
+Titelsuche am 29. Dezember 2026. Justiz: kein Treffer zum Titel und keiner zu
 ‚Umwelthaftung Übergangsbestimmung‘. Ein OGH-Treffer (11 Ob 214/22k, 20. 9. 2023) nennt das Wort nur für ein Landesgesetz.
 Einschlägig ist der Beschluss des Landesverwaltungsgerichts Kärnten KLVwG-691/6/2016 (27. 10. 2016) zu § 18 Z 1 und Z 2 sowie
 § 2 Abs 2: Das Wort „unzweifelhaft“ in § 18 Z 2 ist nach diesem Beschluss eine Beweislastregelung zugunsten des Fortbestehens der
@@ -88,7 +91,7 @@ Entscheidungen zu B-UHG (VwGH, Lvwg 2019). Bvwg: kein Treffer (Abfrage am 29. 12
 * § 3 Abs 2 (Atomhaftung): „soweit“ bedeutet eine Teilmenge; das Modell nimmt nur ein Gesamtergebnis (Eingabe) auf.
 * § 8 Abs 1 und 2 (Kostenumfang, Verordnungsermächtigung, Sicherheitsleistung in Höhe des geschätzten Aufwands): kein Betrag im Gesetz.
 * § 8 Abs 5 bis 7 (Kostenhaftung des Eigentümers, Rechtsnachfolge, Parteistellung des Bundes): nicht modelliert.
-* § 9 bis § 11 und § 13 (Behörde, Umweltbeschwerde, Rechtsschutz): Verfahrensregeln; keine Frist, die hier gerechnet wird. § 12 Z 2 (Parteistellung: „innerhalb von zwei Wochen nach Veröffentlichung“ nach § 7 Abs 3) ist eine Frist, die hier nicht gerechnet wird; ihr Ende ist `offen`.
+* § 9 bis § 11 und § 13 (Behörde, Umweltbeschwerde, Rechtsschutz): Verfahrensregeln; keine Frist, die hier gerechnet wird. § 12 Z 2 (Parteistellung: Erklärung binnen zwei Wochen ab der Veröffentlichung nach § 7 Abs 3) ist eine Frist, die hier nicht gerechnet wird; ihr Ende ist `offen`.
 * § 18 Schlussteil (Wasserkörper nach der Richtlinie 2000/60/EG): nicht modelliert.
 * Verfolgung der Verwaltungsübertretung (VStG § 31 Abs 1): seit 1. Juli 2013 unzulässig, wenn binnen einem Jahr keine Verfolgungshandlung
   vorgenommen wurde (geltende Fassung `NOR40205633`, seit 1. Jänner 2019 gültig; Fassung 1. 7. 2013 bis 31. 12. 2018 `NOR40147716`). Für Taten
@@ -115,23 +118,26 @@ def inkrafttreten : Datum := ⟨2009, 6, 20⟩
 def mehrAlsDreissigJahre (emission heute : Datum) : Bool :=
   Datum.lt (emission.plusJahre 30) heute
 
-/-- § 18 Z 1 bis 3 zusammen. Der Schlussteil (Wasserkörper) ist nicht modelliert.
+/-- § 18 Z 1 bis 3 zusammen. `ja`: nicht durch § 18 ausgeschlossen (nicht schon anwendbar), `nein`: ausgeschlossen, `offen`: die
+    Tatfrage in Z 2 ist offen, eine andauernde Emission reicht in die Zeit vor einer Grenze zurück, oder `emission` liegt nach `heute`.
+    `emission` ist der Tag der Emission, bei andauernder Emission ihr Beginn. Der Schlussteil (Wasserkörper) ist nicht modelliert.
     @key 20006304/p18/t1
-    @nicht-modelliert 20006304/p18/s1: Wasserkörper nach Richtlinie 2000/60/EG; Ausgangszustand 30. April 2007, kein Betrag oder Frist `ja`: anwendbar, `nein`: ausgeschlossen, `offen`: die Tatfrage in Z 2 ist offen.
+    @nicht-modelliert 20006304/p18/s1: Wasserkörper nach Richtlinie 2000/60/EG; Ausgangszustand 30. April 2007, kein Betrag oder Frist
     @key 20006304/p18/z1
     @key 20006304/p18/z2
     @key 20006304/p18/z3 -/
-def uebergangAnwendbar (emission heute : Datum) (taetigkeitVorInkraftBeendet : Wertung) : Wertung :=
-  if Datum.lt emission inkrafttreten then nein
-  else if mehrAlsDreissigJahre emission heute then nein
+def uebergangAnwendbar (emission heute : Datum) (dauertAn : Bool) (taetigkeitVorInkraftBeendet : Wertung) : Wertung :=
+  if Datum.lt heute emission then offen
+  else if Datum.lt emission inkrafttreten then (if dauertAn then offen else nein)
+  else if mehrAlsDreissigJahre emission heute then (if dauertAn then offen else nein)
   else nicht taetigkeitVorInkraftBeendet
 
-/-- Satz: Eine Emission vor dem Inkrafttreten schließt das Gesetz aus, unabhängig von allen anderen Eingaben.
+/-- Satz: Eine abgeschlossene Emission vor dem Inkrafttreten schließt das Gesetz aus, unabhängig von allen anderen Eingaben.
     @key 20006304/p18/z1 -/
 theorem vor_inkraft_ausgeschlossen (emission heute : Datum) (t : Wertung)
-    (h : Datum.lt emission inkrafttreten = true) :
-    uebergangAnwendbar emission heute t = nein := by
-  simp [uebergangAnwendbar, h]
+    (h : Datum.lt emission inkrafttreten = true) (hh : Datum.lt heute emission = false) :
+    uebergangAnwendbar emission heute false t = nein := by
+  simp [uebergangAnwendbar, h, hh]
 
 /-- Satz: Am Jahrestag der Emission ist die 30-Jahre-Grenze des § 18 Z 3 noch nicht überschritten,
     am Tag danach schon (Zählweise: Annahme im Kopf). Beispiel: Emission am 1. März 2010.
@@ -143,32 +149,41 @@ theorem dreissig_jahre_am_jahrestag :
 
 /-- Beispiel (nicht leer): Eine Emission am 1. März 2010, Stand 2. März 2040, Tätigkeit beendet ist `offen`:
     das Ergebnis ist `nein`, weil Z 3 feststeht. -/
-example : uebergangAnwendbar ⟨2010, 3, 1⟩ ⟨2040, 3, 2⟩ offen = nein := by
+example : uebergangAnwendbar ⟨2010, 3, 1⟩ ⟨2040, 3, 2⟩ false offen = nein := by
   decide
 
 /-- Beispiel (nicht leer): Emission 1. Juli 2012, Tätigkeit nachweislich vor dem 20. Juni 2009 beendet, Stand 2026: `nein`. -/
-example : uebergangAnwendbar ⟨2012, 7, 1⟩ ⟨2026, 12, 29⟩ ja = nein := by
+example : uebergangAnwendbar ⟨2012, 7, 1⟩ ⟨2026, 12, 29⟩ false ja = nein := by
   decide
 
 /-- Beispiel (nicht leer): Emission 1. Juli 2012, Tätigkeit nicht beendet, Stand 2026: `ja`. -/
-example : uebergangAnwendbar ⟨2012, 7, 1⟩ ⟨2026, 12, 29⟩ nein = ja := by
+example : uebergangAnwendbar ⟨2012, 7, 1⟩ ⟨2026, 12, 29⟩ false nein = ja := by
   decide
 
-/-- § 2 Abs 2: Ohne festgestellten Zusammenhang ist das Gesetz bei unklar abgegrenzter Verschmutzung nicht anzuwenden.
+/-- Beispiele (nicht leer): andauernde Emission seit 2005; Emissionstag nach dem Prüfungstag. -/
+example : uebergangAnwendbar ⟨2005, 1, 1⟩ ⟨2026, 12, 29⟩ true nein = offen ∧
+    uebergangAnwendbar ⟨2027, 1, 1⟩ ⟨2026, 12, 29⟩ false nein = offen := by
+  decide
+
+/-- § 2 Abs 2: Ohne festgestellten Zusammenhang ist das Gesetz bei nicht klar abgegrenzter Verschmutzung (`nichtKlarAbgegrenzt`) nicht anzuwenden.
     Mit ihm ist das Gesetz nicht schon anzuwenden: die übrigen Voraussetzungen fehlen noch (`offen`).
     @key 20006304/p2/abs2
     @nicht-modelliert 20006304/p2/abs1: Anwendungsbereich nach Anhang 1; Eingabe des Aufrufers, keine Liste
     @nicht-modelliert 20006304/p2/abs3: weitergehende Verpflichtungen nach Unionsrecht und Verordnungen; kein Rechenergebnis
     @nicht-modelliert 20006304/p2/abs4: Schadenersatzrecht bleibt unberührt; Zivilrecht nicht modelliert -/
-def zusammenhangNoetig (festgestellt : Wertung) : Wertung :=
-  match festgestellt with
-  | nein => nein
-  | _ => offen
+def zusammenhangNoetig (nichtKlarAbgegrenzt festgestellt : Wertung) : Wertung :=
+  match nichtKlarAbgegrenzt, festgestellt with
+  | ja, nein => nein
+  | _, _ => offen
 
 /-- Satz: „Nur wenn“ ist eine notwendige Bedingung; `ja` ergibt nie ein `ja` für die Anwendung.
     @key 20006304/p2/abs2 -/
-theorem zusammenhang_nie_ja (w : Wertung) : zusammenhangNoetig w ≠ ja := by
-  cases w <;> decide
+theorem zusammenhang_nie_ja (u w : Wertung) : zusammenhangNoetig u w ≠ ja := by
+  cases u <;> cases w <;> decide
+
+/-- Beispiele (nicht leer): nicht klar abgegrenzt ohne Zusammenhang; klar abgegrenzt. -/
+example : zusammenhangNoetig ja nein = nein ∧ zusammenhangNoetig nein nein = offen := by
+  decide
 
 /-- § 3 Abs 1 bis 3: Ausnahmen vom Anwendungsbereich. `ja` heißt „ausgenommen“. Die Eingaben sind Tatsachen mit Beweisergebnis.
     @key 20006304/p3/abs1
@@ -181,12 +196,16 @@ def ausgenommen (kriegOderTerror naturereignis atomhaftung landesverteidigungOde
 example : ausgenommen nein ja nein nein = ja := by
   decide
 
+/-- Beispiele (nicht leer): keine Ausnahme; noch nicht geklärt. -/
+example : ausgenommen nein nein nein nein = nein ∧ ausgenommen nein offen nein nein = offen := by
+  decide
+
 /-- § 8 Abs 3: Der Betreiber trägt die Kosten nicht, wenn er nachweist, dass Z 1 oder Z 2 vorliegt.
     `drittVerursacht` und `vorkehrungGetroffen` und `ohneGewaesserverunreinigung` bilden Z 1 zusammen;
     `behoerdenAuftrag` und `nichtEigeneEmission` bilden Z 2 zusammen. `ja` heißt „Kosten nicht zu tragen“.
     @key 20006304/p8/abs3/z1
     @key 20006304/p8/abs3/z2
-    @key 20006304/p8/abs3/s1
+    @nicht-modelliert 20006304/p8/abs3/s1: Ersatzanspruch des Betreibers und Entscheidung mit Bescheid; das Modell gibt nur die Befreiung
     @nicht-modelliert 20006304/p8/abs1: Kostenumfang nach § 4 Z 12 und Verordnungsermächtigung; kein Betrag im Gesetz
     @nicht-modelliert 20006304/p8/abs2: Sicherheitsleistung in Höhe des geschätzten Aufwands; kein Ergebnis über eine Schwelle
     @nicht-modelliert 20006304/p8/abs4: Rechtsnachfolge bei Gesamtrechtsnachfolge; Rechtsfolge ohne Schwelle
@@ -210,6 +229,10 @@ example : kostenbefreit nein nein nein ja ja = ja := by
 
 /-- Beispiel (nicht leer): Ein Auftrag wegen eigener Emission befreit nicht (Z 2 fehlt, Z 1 ist nicht nachgewiesen). Ergebnis `nein`. -/
 example : kostenbefreit nein nein nein ja nein = nein := by
+  decide
+
+/-- Beispiel (nicht leer): Z 1 mit allen drei Merkmalen befreit. -/
+example : kostenbefreit ja ja ja nein nein = ja := by
   decide
 
 /-- Strafgruppen des § 14 Abs 1 bis 3 (eine Verwaltungsübertretung je Tatbestand).
@@ -255,30 +278,35 @@ theorem auskunft_unter_vermeidung : hoechststrafeCent .auskunft < hoechststrafeC
   decide
 
 /-- § 14 Abs 4: Ein gerichtlich strafbarer Tatbestand schließt die Strafbarkeit nach diesem Gesetz aus.
-    `gerichtlichStrafbar` ist eine Eingabe. `offen` bleibt `offen`.
+    `tatbestand` sagt, ob ein Tatbestand des § 14 Abs 1 bis 3 erfüllt ist, `gerichtlichStrafbar`, ob die Tat zugleich gerichtlich
+    strafbar ist. Schuld und Rechtfertigung sind nicht modelliert.
     @key 20006304/p14/abs4 -/
-def strafbarNachGesetz (gerichtlichStrafbar : Wertung) : Wertung :=
-  nicht gerichtlichStrafbar
+def strafbarNachGesetz (tatbestand gerichtlichStrafbar : Wertung) : Wertung :=
+  und tatbestand (nicht gerichtlichStrafbar)
 
 /-- Satz: Erfüllt die Tat einen gerichtlichen Tatbestand, ist sie nach diesem Gesetz nicht zu bestrafen.
     @key 20006304/p14/abs4 -/
-theorem gerichtlich_nicht_nach_gesetz : strafbarNachGesetz ja = nein := rfl
+theorem gerichtlich_nicht_nach_gesetz (t : Wertung) : strafbarNachGesetz t ja = nein := by
+  cases t <;> rfl
 
 /-- Satz: Solange offen ist, ob die Tat gerichtlich strafbar ist, bleibt die Verwaltungsstrafe offen.
     @key 20006304/p14/abs4 -/
-theorem gerichtlich_offen_bleibt_offen : strafbarNachGesetz offen = offen := rfl
+theorem gerichtlich_offen_bleibt_offen : strafbarNachGesetz ja offen = offen := rfl
+
+/-- Beispiel (nicht leer): Tatbestand erfüllt und nicht gerichtlich strafbar. -/
+example : strafbarNachGesetz ja nein = ja := rfl
 
 /-- Randtag (nach dem Modell nachgerechnet): Die Emission am letzten Tag vor dem Inkrafttreten ist ausgeschlossen, am ersten Tag nicht. -/
-example : uebergangAnwendbar ⟨2009, 6, 19⟩ ⟨2026, 12, 29⟩ nein = nein := by
+example : uebergangAnwendbar ⟨2009, 6, 19⟩ ⟨2026, 12, 29⟩ false nein = nein := by
   decide
 
 /-- Randtag (nach dem Modell nachgerechnet): Die Emission am Tag des Inkrafttreten ist nicht ausgeschlossen. -/
-example : uebergangAnwendbar ⟨2009, 6, 20⟩ ⟨2026, 12, 29⟩ nein = ja := by
+example : uebergangAnwendbar ⟨2009, 6, 20⟩ ⟨2026, 12, 29⟩ false nein = ja := by
   decide
 
 /-- Randtag (nach dem Modell nachgerechnet): Am 30. Jahrestag (20. Juni 2039) ist die Frist des § 18 Z 3 noch nicht überschritten, am 21. Juni 2039 schon. -/
-example : uebergangAnwendbar ⟨2009, 6, 20⟩ ⟨2039, 6, 20⟩ nein = ja ∧
-    uebergangAnwendbar ⟨2009, 6, 20⟩ ⟨2039, 6, 21⟩ nein = nein := by
+example : uebergangAnwendbar ⟨2009, 6, 20⟩ ⟨2039, 6, 20⟩ false nein = ja ∧
+    uebergangAnwendbar ⟨2009, 6, 20⟩ ⟨2039, 6, 21⟩ false nein = nein := by
   decide
 
 end AustrianLawLean.BUHG

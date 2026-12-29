@@ -18,16 +18,16 @@ open AustrianLawLean.Grundlagen.Wertung.Wertung
 open AustrianLawLean.BUHG
 open AustrianLawLean.BStFG
 
-/-- **Frage:** Ihr Betrieb hat am 1. März 2001 Schadstoffe in den Boden gelangen lassen. Der Schaden wurde erst heute festgestellt. Muss der Betrieb nach dem Bundes-Umwelthaftungsgesetz die Sanierung zahlen?
+/-- **Frage:** Ihr Betrieb hat am 1. März 2001 einmalig Schadstoffe in den Boden gelangen lassen. Der Schaden wurde erst heute festgestellt. Muss der Betrieb nach dem Bundes-Umwelthaftungsgesetz die Sanierung zahlen?
     **Antwort:** Nein. Das Gesetz gilt nicht für Emissionen vor seinem Inkrafttreten am 20. Juni 2009 (§ 18 Z 1 des Bundes-Umwelthaftungsgesetzes). Andere Gesetze können trotzdem gelten. -/
 theorem frage_umwelt_vor_inkraft :
-    uebergangAnwendbar ⟨2001, 3, 1⟩ ⟨2026, 12, 29⟩ offen = nein := by
+    uebergangAnwendbar ⟨2001, 3, 1⟩ ⟨2026, 12, 29⟩ false offen = nein := by
   decide
 
-/-- **Frage:** Eine Emission am 1. März 2010 hat einen Schaden verursacht. Der Schaden wird am 2. März 2040 festgestellt. Ist das Umwelthaftungsgesetz noch anzuwenden?
+/-- **Frage:** Eine abgeschlossene Emission am 1. März 2010 hat einen Schaden verursacht. Der Schaden wird am 2. März 2040 festgestellt. Ist das Umwelthaftungsgesetz noch anzuwenden?
     **Antwort:** Nein. Seit der Emission sind mehr als 30 Jahre vergangen (§ 18 Z 3 des Bundes-Umwelthaftungsgesetzes). Am Jahrestag selbst, dem 1. März 2040, ist diese Grenze noch nicht überschritten. -/
 theorem frage_umwelt_dreissig_jahre :
-    uebergangAnwendbar ⟨2010, 3, 1⟩ ⟨2040, 3, 2⟩ offen = nein := by
+    uebergangAnwendbar ⟨2010, 3, 1⟩ ⟨2040, 3, 2⟩ false offen = nein := by
   decide
 
 /-- **Frage:** Ein Dritter hat das Grundwasser verunreinigt, obwohl Sie geeignete Sicherheitsvorkehrungen getroffen haben. Müssen Sie als Betreiber die Sanierungskosten trotzdem tragen?
@@ -47,13 +47,13 @@ theorem frage_stiftung_gruendung :
     errichtungsvermoegen true 4500000 ja ja = nein := by
   decide
 
-/-- **Frage:** Ihre Stiftung hatte 2026 und 2027 jeweils Ausgaben von 1,2 Millionen Euro. Braucht sie einen Stiftungsprüfer?
-    **Antwort:** Ja. Stiftungen, deren Ausgaben in zwei aufeinanderfolgenden Jahren jeweils über 1 Million Euro liegen, müssen mindestens einen Prüfer haben (§ 19 Abs 2 des Bundes-Stiftungs- und Fondsgesetzes 2015). -/
+/-- **Frage:** Ihre Stiftung hatte 2026 und 2027 jeweils gewöhnliche Ausgaben von 1,2 Millionen Euro. Braucht sie einen Stiftungsprüfer?
+    **Antwort:** Ja. Stiftungen, deren gewöhnliche Ausgaben in zwei aufeinanderfolgenden Jahren jeweils über 1 Million Euro liegen, müssen mindestens einen Prüfer haben (§ 19 Abs 2 des Bundes-Stiftungs- und Fondsgesetzes 2015). -/
 theorem frage_stiftung_pruefer :
     pruefpflicht ja 120000000 120000000 = ja := by
   decide
 
-/-- **Frage:** Ihre Stiftung hatte im ersten Jahr Ausgaben von 1,2 Millionen Euro und im zweiten nur 900 000 Euro. Muss sie einen Jahresabschluss statt der Einnahmen-Ausgaben-Rechnung machen?
+/-- **Frage:** Ihre Stiftung hatte 2026 gewöhnliche Ausgaben von 1,2 Millionen Euro und 2027 nur 900 000 Euro. Muss sie einen Jahresabschluss statt der Einnahmen-Ausgaben-Rechnung machen?
     **Antwort:** Das ist offen. Die beiden Jahre allein begründen keine Pflicht, weil das zweite Jahr nicht über 1 Million Euro liegt. Ob eine Pflicht aus früheren Jahren noch besteht, sagt die Frage nicht; ein einzelnes späteres Jahr über 1 Million Euro löst sie nicht aus (§ 20 Abs 6 des Bundes-Stiftungs- und Fondsgesetzes 2015). -/
 theorem frage_stiftung_jahresabschluss :
     jahresabschlussPflicht ja 120000000 90000000 = offen := by
