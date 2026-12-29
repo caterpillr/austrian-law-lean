@@ -81,6 +81,7 @@ VwGH-Rechtssätze, RIS-Normsuche vom 29. 12. 2026: § 2 91 Treffer (die 50 neues
 * @nicht-modelliert 20000068/p2/abs2: Aufzählung der Bestandteile einer Straße (Katalog)
 * @nicht-modelliert 20000068/p2/abs3: Verweis auf das Baugesetz für baurechtliche Begriffe, ohne eigene Rechtsfolge
 * Nicht gerechnet ist, ob eine Öffentlichkeit nur für einen Längsteil einer Straße möglich ist (nach VwGH 87/17/0185 nicht).
+* @nicht-modelliert 20000068/p54/abs2/satz3: Novellenvermerk des RIS, kein Normtext
 * @nicht-modelliert 20000068/p6/abs1/satz2: entsprechende Anwendung der §§ 50 und 51 (die Regeln selbst stehen in
   `AustrianLawLean.StmkStrG.Enteignungsverfahren`; was ‚entsprechend‘ für Behörden und Verfahren heißt, ist nicht gerechnet)
 -/
