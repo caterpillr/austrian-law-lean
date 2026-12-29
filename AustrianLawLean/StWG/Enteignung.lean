@@ -162,7 +162,8 @@ def anrufungNachBeendigung (bescheidErlassen beendet angerufen : Datum) : Wertun
 /-- § 20 lit c (Wien § 11 Abs 1 lit c, Stmk § 19 lit c, Vbg § 19 lit c): Ist die Anrufung des Gerichts rechtzeitig?
     `beendet` ist der Tag des ungenützten Ablaufs der Frist für Revision oder Beschwerde gegen das Erkenntnis des
     Verwaltungsgerichts über die Enteignung oder der Wirksamkeit der höchstgerichtlichen Entscheidung (`none`: unbekannt);
-    wird der Enteignungsbescheid nicht bekämpft, der Tag, an dem er unanfechtbar wird.
+    wird der Enteignungsbescheid nicht bekämpft, der Tag, an dem er unanfechtbar wird (Lesart
+    in Analogie: 1 Ob 62/21f spricht nur vom Erkenntnis des Verwaltungsgerichts).
     Zum Bund folgt das Modell dem OGH; für die Länder, zu denen keine Entscheidung vorliegt, gilt nur, worin Wortlaut und
     diese Auslegung übereinstimmen. -/
 def anrufungRechtzeitig (g : Gesetz) (stichtag bescheidErlassen : Datum) (beendet : Option Datum) (angerufen : Datum) :

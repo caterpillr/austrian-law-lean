@@ -57,3 +57,10 @@ Die dort genannten Funde sind im Diff behoben. 1.1 und 2.1 oben stehen dort nich
 | 4.1 | Docstring von `Stufenwechsel.alsBefristet`: `some false` heißt nur „nicht kraft Abs 4 befristet“. |
 | 4.2 | `Stufenwechsel.alsBefristet` gibt vor dem Beginn `none`; Beispiel ergänzt. |
 | 4.3 | Docstrings von `leitungCent` und `integrationCent`: Beträge des Jahres 2026. |
+
+## Nachkontrolle der Korrekturen
+
+| Fund | Was geschah |
+|---|---|
+| Karenz nach vollendeten zehn Jahren dürfte den Termin nicht verschieben | Docstring von `aufzahlungAb`: `nichtZaehlend` zählt nur Monate vor Vollendung der zehn Jahre. |
+| `leitungCent`, `integrationCent` nennen für spätere Jahre die Beträge 2026 | unverändert; der Docstring sagt es. |

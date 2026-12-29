@@ -170,7 +170,7 @@ def spaeter (a b : Datum) : Datum := if Datum.lt a b then b else a
     Davor verlangte Abs 4 ein ununterbrochenes Dienstverhältnis (`LTI40050811`), und vor 2020 gab es das Schema nicht.
     Sind die zehn Jahre schon mit den angerechneten Zeiten voll, gebührt sie nicht vor der Anstellung, sondern ab dem
     nächsten Monatsersten (bei Anstellung an einem Ersten: sofort; **Lesart**). Für nach § 159 Übergeführte nicht gedacht.
-    `nichtZaehlend` sind die Monate Karenzurlaub, die für von der Dauer des Dienstverhältnisses abhängende Rechte nicht zählen
+    `nichtZaehlend` sind die vor Vollendung der zehn Jahre liegenden Monate Karenzurlaub, die für von der Dauer des Dienstverhältnisses abhängende Rechte nicht zählen
     (§ 86 Abs 1: „Die Zeit eines Karenzurlaubes ist, soweit im Folgenden nichts anderes bestimmt wird, für Rechte, die von der Dauer
     des Dienstverhältnisses abhängen, nicht zu berücksichtigen.“; Abs 2 bis 5 nehmen Zeiten aus). Sie schieben den Jahrestag
     hinaus. Es ist eine eigene Zahl, nicht die Eingabe `nichtWirksam` von `stufeAm`.

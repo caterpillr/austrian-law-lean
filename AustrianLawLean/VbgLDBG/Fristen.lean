@@ -21,7 +21,7 @@ nach einer Mängelfrist (§ 25 Abs 6).
   das Modell nimmt die Monatszahl als Eingabe. Die Frist beginnt mit dem mängelfreien Antrag (Abs 3). Eine Verlängerung
   um angemessene Zeit (einmal, mit Begründung vor Ablauf) ist eine Tatsache der Eingabe; danach ist das Ende offen.
 * **Genehmigungsfiktion (§ 10 Abs 1).** Gilt nur, soweit ein anderes Landesgesetz sie vorsieht. Das Modell nimmt das als
-  Eingabe (`vorgesehen`, Voreinstellung `offen`).
+  Eingabe (`vorgesehen`, eine `Wertung`).
 * **Ausstellungsfrist (§ 22 Abs 5).** Ein Monat ab Einlangen (Abs 2) oder zwei Monate ab Einlangen (Abs 3); beide
   Zeitpunkte sind das Einlangen. Verlängerung um höchstens zwei Wochen, die zweite nur aus besonderen Gründen.
 * **Mängelfrist (§ 25 Abs 6).** Der Satz nennt „der, allenfalls verlängerten Frist nach Abs. 4“. Abs 4 setzt keine eigene
@@ -96,11 +96,11 @@ def ausstellungAbs3 (einlangen tag : Datum) (verlaengerungen : Nat) (zweiteBegru
   else none
 
 /-- § 22 Abs 6: gilt der Europäische Berufsausweis als ausgestellt, weil die Frist ohne Ausstellung abgelaufen ist?
-    `vorgegangen`: Die Landesregierung ist sonst nach Abs 3 vorgegangen (etwa mit einer Anerkennung unter Auflagen); dann
-    nicht. Voraussetzung (nicht gerechnet): Sie hat den Ausweis auch nicht ausgestellt. -/
-def ausstellungFiktivVbg (einlangen tag : Datum) (monate verlaengerungen : Nat) (zweiteBegruendet vorgegangen : Bool) : Option Wertung :=
+    `vorgegangenInFrist`: Die Landesregierung ist innerhalb der (verlängerten) Frist sonst nach Abs 3 vorgegangen (etwa mit einer Anerkennung unter Auflagen); dann
+    nicht. Ein Vorgehen erst nach Ablauf der Frist zählt nicht (`false`). Voraussetzung (nicht gerechnet): Sie hat den Ausweis auch nicht ausgestellt. -/
+def ausstellungFiktivVbg (einlangen tag : Datum) (monate verlaengerungen : Nat) (zweiteBegruendet vorgegangenInFrist : Bool) : Option Wertung :=
   if Datum.le inkraftBerufsausweis einlangen then
-    (ausstellungFiktiv einlangen tag monate verlaengerungen zweiteBegruendet).map fun w => if vorgegangen then .nein else w
+    (ausstellungFiktiv einlangen tag monate verlaengerungen zweiteBegruendet).map fun w => if vorgegangenInFrist then .nein else w
   else none
 
 /-- § 25 Abs 6: Ausstellung oder Abweisung binnen drei Wochen nach Ablauf der Mängelfrist `ablauf` (Lesart, siehe Kopf). -/

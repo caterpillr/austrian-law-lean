@@ -87,18 +87,25 @@ def fiktionEingetreten (vorgesehen : Wertung) (vollstaendig tag : Datum) (monate
     (VbgLDBG § 22 Abs 5, TirEUBAG § 16 Abs 7). Die Behörde kann die Frist höchstens zweimal um zwei Wochen verlängern
     (`verlaengerungen`); die zweite Verlängerung nur aus besonderen Gründen (`zweiteBegruendet`). Die Länge jeder
     Verlängerung ist nicht eingegeben, nur die Grenze: Das Ende liegt zwischen dem Monatsende und dem um höchstens
-    `14 * verlaengerungen` Tage späteren Tag (eine Verlängerung kann an das auf den Werktag gerückte Ende anschließen). Beide Grenzen werden gerechnet; stimmen sie überein, steht das Ergebnis
+    `14 * verlaengerungen` Tage späteren Tag (jede Verlängerung kann an das auf den Werktag gerückte Ende der vorigen anschließen). Beide Grenzen werden gerechnet; stimmen sie überein, steht das Ergebnis
     fest, sonst ist es `offen`. Unmögliche Eingaben (keine oder mehr als zwei Monate, mehr als zwei Verlängerungen, zweite
     ohne Grund) ergeben `none`. -/
 def ausstellungRechtzeitig (einlangen tag : Datum) (monate verlaengerungen : Nat) (zweiteBegruendet : Bool) : Option Wertung :=
   if monate == 0 || decide (2 < monate) || decide (2 < verlaengerungen) || (verlaengerungen == 2 && !zweiteBegruendet) then none
   else
     let rechnerisch := einlangen.plusMonate monate
-    let hoechstens := if verlaengerungen == 0 then rechnerisch
-      else (spaetestesEnde rechnerisch).plusTage (14 * verlaengerungen)
+    let verlaengere := fun e : Datum => (spaetestesEnde e).plusTage 14
+    let hoechstens := match verlaengerungen with
+      | 0 => rechnerisch
+      | 1 => verlaengere rechnerisch
+      | _ => verlaengere (verlaengere rechnerisch)
     let frueh := behoerdenfrist einlangen rechnerisch tag
     let spaet := behoerdenfrist einlangen hoechstens tag
     some (if frueh = spaet then frueh else .offen)
+
+/-- Beispiel (zwei Verlängerungen): Einlangen 30. März 2026, ein Monat. Das erste Ende kann von 30. April auf 14. Mai
+    (Christi Himmelfahrt) und damit den 15. Mai rücken; mit der zweiten Verlängerung ist der 29. Mai noch nicht verspätet. -/
+example : ausstellungRechtzeitig ⟨2026, 3, 30⟩ ⟨2026, 5, 29⟩ 1 2 true = some .offen := by decide +kernel
 
 /-- Die Fiktion der Ausstellung: Gilt der Europäische Berufsausweis als ausgestellt, weil die Frist ohne Ausstellung
     und ohne Abweisung abgelaufen ist (VbgLDBG § 22 Abs 6, TirEUBAG § 16 Abs 8)? Die Gegenseite von
@@ -120,7 +127,8 @@ example : rechtzeitigEntschieden ⟨2026, 1, 31⟩ ⟨2026, 4, 30⟩ 3 true = .j
 /-- Ausgewiesen (entfaltet die Definition): Eine zweite Verlängerung ohne besonderen Grund ist unmöglich. -/
 theorem zweite_verlaengerung_ohne_grund (e t : Datum) (m : Nat) :
     ausstellungRechtzeitig e t m 2 false = none := by
-  simp [ausstellungRechtzeitig]
+  unfold ausstellungRechtzeitig
+  exact ite_eq_left (by simp)
 
 /-- Beispiel: Zwei Verlängerungen ohne besonderen Grund gibt es nicht; das Modell sagt `none`. -/
 example : ausstellungRechtzeitig ⟨2026, 3, 10⟩ ⟨2026, 4, 10⟩ 1 2 false = none :=

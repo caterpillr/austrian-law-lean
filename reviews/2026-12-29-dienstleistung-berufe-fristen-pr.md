@@ -54,3 +54,11 @@ Alt 1 (Fiktion ohne Eingabe): als Voraussetzung vertretbar, aber unvollständig 
 | 12 | `Berufsanerkennung.ausstellungRechtzeitig`: Die Verlängerung kann an das gerückte Ende anschließen. |
 | 13 | Die Sätze sind als ausgewiesen gekennzeichnet; Modultabelle von `TirEUBAG` geändert. |
 | 15 | Kein Fund am Modell (Arbeitsnotiz berichtigt). |
+
+## Nachkontrolle der Korrekturen
+
+| Fund | Was geschah |
+|---|---|
+| Zweite Verlängerung schloss nicht an ein auf den Werktag gerücktes Ende an (Klasse 2) | `Berufsanerkennung.ausstellungRechtzeitig` verschiebt vor jeder Verlängerung; Beispiel 29. Mai 2026. |
+| Vorgehen nach Fristablauf hätte die Fiktion verneint (Klasse 2) | Eingabe heißt `vorgegangenInFrist` und ist so beschrieben (`ausstellungFiktivVbg`, `ausstellungFiktivTir`). |
+| Modulkopf Vorarlberg nannte eine Voreinstellung, die es nicht gibt | berichtigt |

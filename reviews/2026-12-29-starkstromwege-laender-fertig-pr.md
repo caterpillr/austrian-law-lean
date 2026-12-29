@@ -95,3 +95,7 @@ beginnen mit Ja/Nein/Offen. StWG-Zeile in site/befunde.md („Drei Monate“) de
 | Lean 3 | Satz `selbst_ausaesten_vor_monat`. |
 | Lean 4, 5 | Befunde in `StWG/Enteignung.lean` berichtigt. |
 | Lean 7, 8 | Sätze als ausgewiesen gekennzeichnet, Befunde in `StWG/Vorarbeiten.lean` bereinigt. |
+
+## Nachkontrolle der Korrekturen
+
+Unanfechtbarkeit des unbekämpften Enteignungsbescheids als Fristbeginn: in `StWG/Enteignung` als Lesart in Analogie gekennzeichnet.

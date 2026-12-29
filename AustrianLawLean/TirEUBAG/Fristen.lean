@@ -23,8 +23,8 @@ eingelangt oder beantragt sind, gibt es nach diesem Gesetz keine Antwort: `none`
 * **Ergänzungsprüfung (§ 9 Abs 2).** „Dem Antragsteller ist die Gelegenheit zu geben, die Ergänzungsprüfung innerhalb
   von sechs Monaten nach der Anerkennung der beruflichen Qualifikation abzulegen.“ Der Wortlaut verpflichtet die Behörde, die Gelegenheit in diesem
   Zeitraum zu geben. Ob der Antragsteller daran gebunden ist, sagt der Text nicht. Das Modell rechnet die sechs Monate
-  als Frist der Behörde (`behoerdenfrist`, **Lesart**; Tag des Bescheids als Eingabe) und lässt die Frage der Bindung
-  des Antragstellers offen.
+  als Frist der Behörde (`behoerdenfrist`, **Lesart**; Tag des Bescheids als Eingabe). Für die Ablegung selbst gibt Abs 4 dem
+  Antragsteller vier Jahre; die sechs Monate liest das Modell nicht als Ausschlussfrist gegen ihn.
 * **Absolvierung (§ 9 Abs 4).** „Die Absolvierung des Anpassungslehrganges oder die Ablegung der Ergänzungsprüfung hat
   innerhalb von vier Jahren nach der Anerkennung der Ausbildung zu erfolgen.“ Wird diese Frist nicht eingehalten, „ist die
   Anerkennung für erloschen zu erklären“; das ist eine Pflicht der Behörde, die durch Bescheid geschieht. Das Modell
@@ -92,10 +92,10 @@ def absolvierungRechtzeitig (anerkennung absolviert : Datum) : Option Wertung :=
     (AustrianLawLean.Grundlagen.GrundverkehrFrist.behoerdenfrist anerkennung (anerkennung.plusJahre 4) absolviert)
 
 /-- § 16 Abs 8: gilt der Europäische Berufsausweis als ausgestellt, weil die Frist ohne Ausstellung abgelaufen ist?
-    `vorgegangen`: Die Behörde ist sonst nach Abs 5 lit a oder b vorgegangen; dann nicht. -/
-def ausstellungFiktivTir (einlangen tag : Datum) (monate verlaengerungen : Nat) (zweiteBegruendet vorgegangen : Bool) : Option Wertung :=
+    `vorgegangenInFrist`: Die Behörde ist innerhalb der (verlängerten) Frist sonst nach Abs 5 lit a oder b vorgegangen; dann nicht. Ein Vorgehen erst nach Ablauf der Frist zählt nicht (`false`). -/
+def ausstellungFiktivTir (einlangen tag : Datum) (monate verlaengerungen : Nat) (zweiteBegruendet vorgegangenInFrist : Bool) : Option Wertung :=
   if Datum.le inkraft einlangen then
-    (ausstellungFiktiv einlangen tag monate verlaengerungen zweiteBegruendet).map fun w => if vorgegangen then .nein else w
+    (ausstellungFiktiv einlangen tag monate verlaengerungen zweiteBegruendet).map fun w => if vorgegangenInFrist then .nein else w
   else none
 
 /-- § 16 Abs 7: Ausstellung des Europäischen Berufsausweises binnen `monate` Monaten nach dem Einlangen (1 nach Abs 4,
