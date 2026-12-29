@@ -123,6 +123,8 @@ Zusammenfassende Wiedergabe der Rechtssätze, keine wörtliche Übernahme.
   Geschädigten ausschließen): eine Folge, die das Modell nicht prüft.
 * **§ 7 Abs 2** (Rente monatlich im Voraus, Abfindung in Kapital): nicht modelliert.
 * **§ 9, § 9a, § 9b** (andere Haftung, weitergehende Haftung, mehrere Anlagen): nicht modelliert.
+* **COVID-19-Unterbrechung 2020** (22. März bis 30. April 2020): nicht gerechnet. Sie kann eine Frist nur verlängern; die
+  Funktionen sagen vor dem rechnerischen Ende „nein“ und danach „offen“, keines davon wird durch eine Verlängerung falsch.
 * **Hemmung der Verjährung** nach dem ABGB (§ 8 Satz 3 verweist darauf): Die Funktion nennt nur die Fristen, nie eine
   Hemmung.
 * **Art. 32 Z 5 und Art. 10 und 41** (Übergangsbestimmungen der früheren Änderungen): nur soweit in „Geltungsbeginn“

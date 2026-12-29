@@ -107,6 +107,8 @@ und „OrgHG §7“ je vier Rechtssätze, „OrgHG §6“ keiner.
 * **§ 5 und das Ende am Feiertag oder Samstag**: der Wortlaut verschiebt das Ende nicht ausdrücklich; ob das
   allgemeine Verfahrensrecht (§ 33 AVG bzw. § 903 ABGB) ein Ende auf den nächsten Werktag verschiebt, ist nicht
   entschieden. Wegen dieser Frage liefert das Modell nach dem Jahrestag „offen“.
+* **COVID-19-Unterbrechung 2020** (22. März bis 30. April 2020): nicht gerechnet. Sie kann eine Frist nur verlängern; die
+  Funktionen sagen vor dem rechnerischen Ende „nein“ und danach „offen“, keines davon wird durch eine Verlängerung falsch.
 * **Hemmung und Unterbrechung** (§ 1497 ABGB und Ähnliches) über den Wortlaut der §§ 5 bis 7 hinaus.
 * **§ 6 Abs 2**: nur der Verweis auf die Rechtskraft wird als Ausnahme gelesen; die Aufrechnung selbst ist nicht
   modelliert.
