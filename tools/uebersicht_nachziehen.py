@@ -233,12 +233,14 @@ def main() -> int:
             print(f"{pfad}: Prüfsumme des Textes außerhalb der Tabellen neu gebildet, bitte den Unterschied ansehen")
     if geloest:
         subprocess.run(["git", "add", *geloest], cwd=ROOT, check=True)
+    rot = False
     for pfad in tests:
         r = subprocess.run([sys.executable, pfad], cwd=ROOT, capture_output=True, text=True)
         print(f"{pfad}: {'ok' if r.returncode == 0 else 'FEHLER: ' + (r.stdout + r.stderr).strip()[:600]}")
+        rot = rot or r.returncode != 0
     if rest:
         print("Von Hand zu lösen:", ", ".join(rest))
-    return 1 if rest else 0
+    return 1 if rest or rot else 0
 
 
 if __name__ == "__main__":
