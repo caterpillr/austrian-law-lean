@@ -57,6 +57,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
+        "AustrianLawLean/ASVG/VersicherungsfallPension223.lean",
         "AustrianLawLean/Altersgrenzen/Uebersicht.lean"
       ],
       "notiz": "Abs 2 (Stichtag)"
@@ -3782,6 +3783,292 @@
       "hash_stand": "2026-12-29",
       "dateien": [
         "AustrianLawLean/ASVG/Uebergangsrente211.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "221",
+      "dokumentnummer": "NOR12093718",
+      "hash": "sha256:f33f4cbcd49647f88e4d285d8f38e1afad45c2c29ad7fa8652c569a7d32373e2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/VersicherungsfallPension223.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "222",
+      "dokumentnummer": "NOR40276437",
+      "hash": "sha256:6533d13c11b6119b5fda057324a36e36f3e53b3a845042b995706ce89426aa30",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/VersicherungsfallPension223.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "224",
+      "dokumentnummer": "NOR12115889",
+      "hash": "sha256:dba912f28fa9cf48540679f611b055ee7cb10d30f905726f1bdcf4cda647fd72",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Beitragszeiten225.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "225",
+      "dokumentnummer": "NOR40264352",
+      "hash": "sha256:f5bfd8cc4c3468d6774359c5902683c9faf7428b2d8a3f07af82a34e674aca3b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Beitragszeiten225.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "226",
+      "dokumentnummer": "NOR40070985",
+      "hash": "sha256:7b0086437a122186e7d53d0d2a706807755fa53db976b15bd6f77b90f5ab930e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Beitragszeiten225.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "227",
+      "dokumentnummer": "NOR40124981",
+      "hash": "sha256:f285d22582868bcdefc88f229070a687718203ea6df8f20be8800fd45599e62e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Ersatzzeiten227.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "227a",
+      "dokumentnummer": "NOR40264353",
+      "hash": "sha256:4b9ce3cf8a64260866f9e2a2efccf92455ddc74bf80efc97431ee5cb0b59a802",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Ersatzzeiten227.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "228",
+      "dokumentnummer": "NOR40066986",
+      "hash": "sha256:0925e6c3a1b948e09d7e351b8be670c2f5c9f1858df90a0d4738ec4f6dbf810c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Ersatzzeiten227.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "228a",
+      "dokumentnummer": "NOR40049409",
+      "hash": "sha256:6ba2b9009b2d1345b22ec95d21ee038a1bca3286d737c95ee03982a0e70ad84a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Ersatzzeiten227.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "229",
+      "dokumentnummer": "NOR12093728",
+      "hash": "sha256:6556e53a48d73c46de145319d5add5e5fe5d4b4226258d1bf0f4899abaab53ca",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Ersatzzeiten227.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "229a",
+      "dokumentnummer": "NOR12093729",
+      "hash": "sha256:5a1d682876b49a55ad242a23815cd8141cc3951eca00e8a47c3c78da99261466",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Ersatzzeiten227.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "229b",
+      "dokumentnummer": "NOR12115894",
+      "hash": "sha256:19897f9c8f764cb4747d199665a6b9e1ec31cec60b0caa4c76527ea1bf14e5b0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Ersatzzeiten227.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "230",
+      "dokumentnummer": "NOR40070988",
+      "hash": "sha256:a254b9854226722289abf1e1639147c7c8fcb5e677fd229933d5f8d24dc543ce",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/VersicherungsmonatPension231.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "231",
+      "dokumentnummer": "NOR40211079",
+      "hash": "sha256:9f52476ae5ca57a140ca8b6716d5adf78aad6cf21808fdaf35578359ba19ae60",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/VersicherungsmonatPension231.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "232",
+      "dokumentnummer": "NOR40211080",
+      "hash": "sha256:3f31b06552c575ab06cf874fd4a97b5bf96c9e5774b906af5a1a8077da11fe6d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/VersicherungsmonatPension231.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "233",
+      "dokumentnummer": "NOR40060053",
+      "hash": "sha256:bf396a46b9a40cb18cdaed10a78956c82d954c8971034d1be58185cbae7aefaf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/VersicherungsmonatPension231.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "234",
+      "dokumentnummer": "NOR40178780",
+      "hash": "sha256:5737dd79e48167159c66fe215d17ff095834be3054bcd0f6544fd26154ce4c98",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/NeutraleZeiten234.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "235",
+      "dokumentnummer": "NOR40110542",
+      "hash": "sha256:3f7094222211c8977703f4793f26e8e93e3610ab4674e5d9fade3407809cb472",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/NeutraleZeiten234.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "236",
+      "dokumentnummer": "NOR40228013",
+      "hash": "sha256:0f1d24caa319e08924d6bb3ff9f4f0f3a858469b335df56c819512cc0ea5abdb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/WartezeitPension236.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "238",
+      "dokumentnummer": "NOR40121029",
+      "hash": "sha256:4028931e226888e01f640b320392371a93a82ee883fbbf328173a947c88dabc0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/WartezeitPension236.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "239",
+      "dokumentnummer": "NOR40043190",
+      "hash": "sha256:c7e2b85301a8dd0d7de0b350a600584cdbdbdd9fded7e2d72c1f45930780a123",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/WartezeitPension236.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "240",
+      "dokumentnummer": "NOR40021975",
+      "hash": "sha256:4879ddcf0a5bcf151d887204fa0d8e5c5ff98fb8ce5bf43d3fed1cc443af33b9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/WartezeitPension236.lean"
       ]
     }
   ],
