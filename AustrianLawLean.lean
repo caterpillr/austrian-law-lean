@@ -2508,6 +2508,7 @@ import AustrianLawLean.Fragen.Hebammengremium
 import AustrianLawLean.Fragen.HebammenZugang
 import AustrianLawLean.Fragen.Heeresgebuehren
 import AustrianLawLean.Fragen.HeeresgebuehrenLeistungen
+import AustrianLawLean.Fragen.HeerStrafrecht
 import AustrianLawLean.Fragen.Heilvorkommen
 import AustrianLawLean.Fragen.Heimarbeit
 import AustrianLawLean.Fragen.HeimarbeitTarife
@@ -4455,6 +4456,7 @@ import AustrianLawLean.Meldepflichten.ASVG16
 import AustrianLawLean.Meldepflichten.BgldJagdG
 import AustrianLawLean.Meldepflichten.SchFG
 import AustrianLawLean.Meldepflichten.Uebersicht
+import AustrianLawLean.MilStG.Strafrahmen
 import AustrianLawLean.MinBestG.Ergaenzungssteuer
 import AustrianLawLean.MinStG.Agrardiesel
 import AustrianLawLean.MinStG.Steuersaetze
