@@ -1,0 +1,47 @@
+{
+  "gesetzesnummer": "20013159",
+  "indizes": [
+    "16/01 Medien, Presseförderung"
+  ],
+  "normen": [
+    {
+      "kurz": "PolWerbG",
+      "gesetzesnummer": "20013159",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40277390",
+      "hash": "sha256:fc3d6c1b373f2dad89d1b4fc22ae5afa5a1acc1a1d2115c33525c912e1d05469",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/PolWerbG/Strafen.lean"
+      ]
+    },
+    {
+      "kurz": "PolWerbG",
+      "gesetzesnummer": "20013159",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40277392",
+      "hash": "sha256:1f80060f6db65d35d5c7e5f91b7e9ab5e5b0c077a4a3e854895fddc208a67c4a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/PolWerbG/Strafen.lean"
+      ]
+    },
+    {
+      "kurz": "PolWerbG",
+      "gesetzesnummer": "20013159",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40277395",
+      "hash": "sha256:d40177b789b3b64bcbf7a0a9bf618ef1e77e16d6942597d5b7ca59d0fed33431",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/PolWerbG/Strafen.lean"
+      ]
+    }
+  ]
+}

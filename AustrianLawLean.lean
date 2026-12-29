@@ -2494,6 +2494,7 @@ import AustrianLawLean.Fragen.Lohnsteuer
 import AustrianLawLean.Fragen.LohnsteuerBesondereAllaussagen
 import AustrianLawLean.Fragen.Maut
 import AustrianLawLean.Fragen.Mediation
+import AustrianLawLean.Fragen.MedienFoerderung
 import AustrianLawLean.Fragen.Meinung
 import AustrianLawLean.Fragen.Meldepflicht
 import AustrianLawLean.Fragen.Meldungen
@@ -4658,6 +4659,7 @@ import AustrianLawLean.PKG.Standardprodukt
 import AustrianLawLean.PKG.Vertrag
 import AustrianLawLean.PolBEG.Anspruch
 import AustrianLawLean.PolBEG.Verfahren
+import AustrianLawLean.PolWerbG.Strafen
 import AustrianLawLean.Praxisfaelle.AbbruchfreigabeVorarlberg
 import AustrianLawLean.Praxisfaelle.AdoptionAltersabstand
 import AustrianLawLean.Praxisfaelle.ASVGKinderzuschuss
@@ -4692,6 +4694,7 @@ import AustrianLawLean.Praxisfaelle.VerwaltungskostenbeitragMaengel
 import AustrianLawLean.Praxisfaelle.VStGStrafbarkeit1
 import AustrianLawLean.Praxisfaelle.VStGVerfolgung1
 import AustrianLawLean.Praxisfaelle.ZustGHinterlegung1
+import AustrianLawLean.PresseFG.Foerderung
 import AustrianLawLean.PRG.Begriff
 import AustrianLawLean.PRG.Gewaehrleistung
 import AustrianLawLean.PRG.Preis
@@ -4746,6 +4749,7 @@ import AustrianLawLean.PsychThG.Einwilligung
 import AustrianLawLean.PsychThG.Entbindung
 import AustrianLawLean.PsychThG.Pflichten
 import AustrianLawLean.PsychThG.Strafen
+import AustrianLawLean.PubFG.Foerderung
 import AustrianLawLean.PunzG.Gebuehren
 import AustrianLawLean.PyroTG.Altersgrenzen
 import AustrianLawLean.RAO.Aktenaufbewahrung
