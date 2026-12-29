@@ -2108,6 +2108,8 @@ import AustrianLawLean.FMedG.Strafen
 import AustrianLawLean.FMedG.Uebergang
 import AustrianLawLean.FMedG.Verfahren
 import AustrianLawLean.FMedG.Zulaessigkeit
+import AustrianLawLean.FMG1999.Aufbewahrung
+import AustrianLawLean.FMG1999.Strafen
 import AustrianLawLean.FMGwG.Meldung
 import AustrianLawLean.FMGwG.Sorgfaltspflichten
 import AustrianLawLean.Formvorschriften.DiagrammTestament
@@ -2850,6 +2852,7 @@ import AustrianLawLean.Fragen.Testament
 import AustrianLawLean.Fragen.TestamentZerstoerung
 import AustrianLawLean.Fragen.Teuerungszuschuesse
 import AustrianLawLean.Fragen.TeureMedikamenteImSpital
+import AustrianLawLean.Fragen.TiereFutter
 import AustrianLawLean.Fragen.TiermehlG
 import AustrianLawLean.Fragen.Tierrecht
 import AustrianLawLean.Fragen.Tiertransport
@@ -6128,6 +6131,7 @@ import AustrianLawLean.TKJHG.Pflege
 import AustrianLawLean.TKJHG.Pflegearten
 import AustrianLawLean.TKJHG.Strafen
 import AustrianLawLean.TKJHG.Untersagung
+import AustrianLawLean.TMatG.Strafen
 import AustrianLawLean.TMSG.Anspruch
 import AustrianLawLean.TMSG.Bemessung
 import AustrianLawLean.TMSG.Ersatz

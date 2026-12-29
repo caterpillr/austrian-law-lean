@@ -2056,6 +2056,7 @@ FRAGEN_GRUPPE = {
     "SbgLandesdienstAuszeiten": 2,  # AustrianLawLean/Fragen/SbgLandesdienstAuszeiten.lean (Landesrecht: Auszeiten im Salzburger Landesdienst)
     "SeilbahnBetrieb": 6,  # AustrianLawLean/Fragen/SeilbahnBetrieb.lean
     "TiermehlG": 6,  # AustrianLawLean/Fragen/TiermehlG.lean (Verfütterungsverbot, Strafrahmen)
+    "TiereFutter": 6,  # AustrianLawLean/Fragen/TiereFutter.lean (Futtermittelgesetz 1999, Tiermaterialiengesetz: Strafen, Aufbewahrung)
     "Tierrecht": 6,  # AustrianLawLean/Fragen/Tierrecht.lean
     "Tierversuche": 6,  # AustrianLawLean/Fragen/Tierversuche.lean
     "Tiertransport": 6,  # AustrianLawLean/Fragen/Tiertransport.lean
