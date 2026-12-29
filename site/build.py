@@ -1917,14 +1917,20 @@ def sortier_schluessel(titel: str) -> tuple:
 # deren Seite. Die Gruppen sind dieselben wie bei den Fällen.
 FRAGEN_ZU_DATEI = {"Wohnungseigentum": "Wohnungseigentum", "Mietrecht": "Miete"}
 FRAGEN_GRUPPE = {
+    "Starkstromwege": 4,  # AustrianLawLean/Fragen/Starkstromwege.lean (Starkstromwegegesetze: Leitungsrechte, Enteignung, Fristen)
+    "BerufsunfaehigkeitHinterbliebene": 2,  # AustrianLawLean/Fragen/BerufsunfaehigkeitHinterbliebene.lean (ASVG §§ 262, 264 bis 266, 269, 273)
     "InvaliditaetWitwenpension": 2,  # AustrianLawLean/Fragen/InvaliditaetWitwenpension.lean (ASVG §§ 253e, 254, 255, 258)
+    "KinderbildungKaerntenPersonal": 2,  # AustrianLawLean/Fragen/KinderbildungKaerntenPersonal.lean (K-KBBG: Anstellung, Bewilligung, Aufsicht)
+    "Ausgleichszulage": 2,  # AustrianLawLean/Fragen/Ausgleichszulage.lean (ASVG §§ 292 bis 307h)
     "Heilvorkommen": 5,  # AustrianLawLean/Fragen/Heilvorkommen.lean
     "MedienFoerderung": 7,  # AustrianLawLean/Fragen/MedienFoerderung.lean (PubFG, PresseFG, PolWerbG)
     "PatientenEntschaedigungLaender": 2,  # AustrianLawLean/Fragen/PatientenEntschaedigungLaender.lean
     "AntidiskriminierungLaender": 2,  # AustrianLawLean/Fragen/AntidiskriminierungLaender.lean (Bgld. GADG, K-LGlBG 2022, ADG Vbg, Tir. GlBG: Entschädigung, Fristen, Beweislast)
     "Berufspruefungen": 7,  # AustrianLawLean/Fragen/Berufspruefungen.lean (NPG, ABAG)
+    "DienstleistungBerufe": 7,  # AustrianLawLean/Fragen/DienstleistungBerufe.lean (Vbg. LDBG, Tir. EU-BAG: Fristen der Berufsanerkennung)
     "Rechtsanwaltspruefung": 7,  # AustrianLawLean/Fragen/Rechtsanwaltspruefung.lean (RAPG)
     "UmwelthaftungLaender": 7,  # AustrianLawLean/Fragen/UmwelthaftungLaender.lean (Bgld. UHG, Stmk. UHG: § 16 Abs 2, § 14, § 15, § 17)
+    "FeldschutzBoden": 7,  # AustrianLawLean/Fragen/FeldschutzBoden.lean (TirFeldSchG, BgldBodSchG)
     "GrundversorgungLand": 7,  # AustrianLawLean/Fragen/GrundversorgungLand.lean (Grundversorgungsgesetze der Länder)
     "LohndumpingHinweise": 2,  # AustrianLawLean/Fragen/LohndumpingHinweise.lean (HSchG §§ 9, 11, 13, 24, 28; FWBG Anhang I, § 5a; SBBG § 5, § 8a)
     "UebergangArbeitslosigkeitPension": 2,  # AustrianLawLean/Fragen/UebergangArbeitslosigkeitPension.lean (SUG, ÜHG)
@@ -2073,6 +2079,7 @@ FRAGEN_GRUPPE = {
     "PflegeverhaeltnisseStmkTirol": 1,  # AustrianLawLean/Fragen/PflegeverhaeltnisseStmkTirol.lean (Kinder- und Jugendhilfe, Pflege)
     "KinderJugendhilfeStmkHilfen": 1,  # AustrianLawLean/Fragen/KinderJugendhilfeStmkHilfen.lean (Kinder- und Jugendhilfe)
     "PflegeverhaeltnisseWienKaernten": 1,  # AustrianLawLean/Fragen/PflegeverhaeltnisseWienKaernten.lean (Kinder- und Jugendhilfe, Pflege)
+    "KtnStrassenErhaltung": 3,  # AustrianLawLean/Fragen/KtnStrassenErhaltung.lean (Winterdienst, Kreuzungen, Trassenverfahren in Kärnten)
     "StrassenKosten": 3,  # AustrianLawLean/Fragen/StrassenKosten.lean (Straßenkosten, Tunnelvideo)
     "LandesdienstOoeKarenzPraktikum": 2,  # AustrianLawLean/Fragen/LandesdienstOoeKarenzPraktikum.lean (Oö. LVBG §§ 9a bis 72c)
     "StrassenLaermMaut": 3,  # AustrianLawLean/Fragen/StrassenLaermMaut.lean (Umgebungslärm Vbg und Ktn, Maut Vbg)
@@ -2107,6 +2114,7 @@ FRAGEN_GRUPPE = {
     "GemeindeBediensteteTirol": 2,  # AustrianLawLean/Fragen/GemeindeBediensteteTirol.lean
     "TirGemeindedienst": 2,  # AustrianLawLean/Fragen/TirGemeindedienst.lean
     "TirGVBGBesoldung": 2,  # AustrianLawLean/Fragen/TirGVBGBesoldung.lean
+    "TirGVBGEntlohnungssystem": 2,  # AustrianLawLean/Fragen/TirGVBGEntlohnungssystem.lean
     "Todeserklaerung": 1,  # AustrianLawLean/Fragen/Todeserklaerung.lean
     "Gemeindevorstand": 7,  # AustrianLawLean/Fragen/Gemeindevorstand.lean
     "OoeGemeindeMandat": 7,  # AustrianLawLean/Fragen/OoeGemeindeMandat.lean (Landesrecht: Gemeindeorgane)
@@ -2139,6 +2147,7 @@ FRAGEN_GRUPPE = {
      "OoeLandesdienstBezuege": 2, "JugendschutzLaender": 2, "JugendschutzAusgehzeiten": 2, "OoeJugendschutzAllaussagen": 2, "Kleingartengesetz": 3, "ElternKindPass": 1, "KinderbildungEinrichtung": 2, "KinderbildungInklusion": 2, "SozialhilfeLaender": 2, "SozialhilfeBurgenland": 2, "SozialhilfeLaender3": 2, "SozialhilfeAnsprueche": 2, "KinderbildungAusnahmen": 2, "KinderbetreuungVorarlberg": 2, "MindestsicherungTirol": 2, "WohnbaufoerderungVier": 3, "Kinderzuschlag": 2, "Altersteilzeitgeld": 2, "PraemienAllaussagen": 5, "Lebensalter": 1, "VersicherungBeendigung": 4, "JugendschutzGrenzminute": 2, "Verkehrsrecht": 6, "AuslegungWortlaut": 7, "WohnbauBestand": 3, "SchlechtwetterVerfahren": 2, "WohnbaufoerderungSalzburg": 3, "WohnbaufoerderungKaernten": 3, "PsychotherapiePatienten": 1, "PsychotherapieAnerkennung": 1, "Gemeindeorgane": 7, "GemeindedienstZeitTeilzeit": 2,
     "Kinderbetreuungsplatz": 2,  # AustrianLawLean/Fragen/Kinderbetreuungsplatz.lean
     "SozialhilfeSalzburg": 2,  # AustrianLawLean/Fragen/SozialhilfeSalzburg.lean
+    "KinderbildungKaernten": 2,  # AustrianLawLean/Fragen/KinderbildungKaernten.lean
     "SozialhilfeNiederoesterreichVerfahren": 2,  # AustrianLawLean/Fragen/SozialhilfeNiederoesterreichVerfahren.lean
     "KtnHeimAufsicht": 2,  # AustrianLawLean/Fragen/KtnHeimAufsicht.lean (K-HG §§ 14, 14a, 15, 18a, 19, 22)
     "KinderJugendhilfeTirolEinrichtungen": 1,  # AustrianLawLean/Fragen/KinderJugendhilfeTirolEinrichtungen.lean (Kinder- und Jugendhilfe)
@@ -2171,6 +2180,7 @@ FRAGEN_GRUPPE = {
     "VersicherungTierTransport": 4,  # AustrianLawLean/Fragen/VersicherungTierTransport.lean
     "Versicherungsvertrag": 4,  # AustrianLawLean/Fragen/Versicherungsvertrag.lean
     "Schifffahrt": 6,  # AustrianLawLean/Fragen/Schifffahrt.lean
+    "SchifffahrtAnlagen": 6,  # AustrianLawLean/Fragen/SchifffahrtAnlagen.lean
     "Behindertengremien": 2,  # AustrianLawLean/Fragen/Behindertengremien.lean
     "Genossenschaften": 5,  # AustrianLawLean/Fragen/Genossenschaften.lean
     "OoeUferschutz": 4, "WasserAnschluss": 4, "Nachbarn": 3, "Fahrgastrechte": 4, "WasserWald": 4, "Abfall": 4, "Raumordnung": 3, "Schadenersatz": 4, "Schulden": 4, "Schule": 2, "Sozialbeitraege": 2, "Bauernbeitraege": 2, "Arbeitslosenversicherung": 2, "AltersteilzeitUebergang": 2, "KontrollmeldungAllaussagen": 2, "KrankenversicherungLeistungsbezugAllaussagen": 2, "LeistungshoeheAllaussagen": 2, "NotstandshilfeAllaussagen": 2, "PensionsleistungenAllaussagen": 2, "PflegekarenzVersicherung": 2, "RueckforderungAllaussagen": 2, "Kammerumlagen": 5, "Sozialversicherung": 2, "Studium": 2, "PaedagogischeHochschule": 2, "PaedagogischeHochschuleStudium": 2, "Integration": 7, "FischereiSteiermark": 4, "FreieBerufeZugang": 5, "Fachhochschule": 2, "FHGOrganisation": 2, "Schischulen": 2, "OehBeitrag": 2, "Schuelerbeihilfe": 2, "SchuelerbeihilfeBezuege": 2, "SchuelerbeihilfeVerfahren": 2, "Berufsreifepruefung": 2, "BerufsreifepruefungAnerkennung": 2, "Zeitkarte": 4, "BauenGrenzen": 3, "Gesundheitsberufe": 1, "GesundheitsberufePflichten": 1, "ErstattungGesamt": 2, "MietAltvertraege": 3,

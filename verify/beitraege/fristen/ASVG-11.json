@@ -1,0 +1,5 @@
+{"modul": "AustrianLawLean/Alltagsfristen/ASVG11.lean",
+ "ab_wann": {"eintrittEreignis": "Ende des Kalenderjahres", "ausscheiden": "Ausscheiden aus dem Dienst",
+             "zustellung": "Zustellung der Aufforderung"},
+ "zeilen": [{"summe": "03c4bc77fd", "id": "jahresausgleichAz"},
+            {"summe": "9a088c1157", "id": "rueckzahlungBis61"}, {"summe": "69b1cdb3c3", "id": "rueckzahlung18"}, {"summe": "d0d3da412c", "id": "azMeldeaufforderung"}]}

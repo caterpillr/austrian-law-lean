@@ -1,0 +1,2 @@
+## Umzug
+| Sie haben ein zugelassenes Schiff oder Boot, und Name oder Hauptwohnsitz (Sitz) der berechtigten Person, die Verfügungsberechtigung, das Fahrzeug baulich oder technisch wesentlich, sein Name oder Verwendungszweck ändern sich. | Schifffahrtsbehörde | Pflicht: unverzüglich, mit den Nachweisen und der Zulassung. | wer über das Fahrzeug verfügt | [§ 105 Abs 1 SchFG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40208849/NOR40208849.html) · [Modell](AustrianLawLean/SchFG/Untersuchung.lean) |

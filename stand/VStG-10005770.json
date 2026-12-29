@@ -137,6 +137,7 @@
         "AustrianLawLean/Faelle/Lebensmittel.lean",
         "AustrianLawLean/KFG/Zulassungsbesitzer.lean",
         "AustrianLawLean/LMSVG/Verfolgung.lean",
+        "AustrianLawLean/StWG/Strafen.lean",
         "AustrianLawLean/VStG/Strafverfahren.lean"
       ],
       "historisch": [
@@ -190,6 +191,7 @@
       "dateien": [
         "AustrianLawLean/LMSVG/Strafrahmen.lean",
         "AustrianLawLean/Landespolizeistrafrecht/Rahmen.lean",
+        "AustrianLawLean/StrassentunnelSG/Strafen.lean",
         "AustrianLawLean/Tierzucht/Strafrahmen.lean",
         "AustrianLawLean/VStG/Strafverfahren.lean"
       ],

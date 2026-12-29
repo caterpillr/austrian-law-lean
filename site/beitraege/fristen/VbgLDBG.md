@@ -1,0 +1,2 @@
+### Wahlen, Zivildienst, Gewerbe und Weiteres
+| Vorarlberg: nach der Bestätigung, dass Ihre Genehmigung als erteilt gilt, einen Bescheid darüber verlangen | 4 Wochen | Zustellung der Bestätigung | nicht sicher, früher handeln | Der Bescheid kann nicht mehr verlangt werden | [§ 10 Vbg. Landes-Dienstleistungs- und Berufsrechtsgesetz](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40001283/LVB40001283.html) · [Modell](AustrianLawLean/VbgLDBG/Fristen.lean) |
