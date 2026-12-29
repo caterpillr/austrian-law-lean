@@ -53,14 +53,14 @@ theorem frage_eichschein_zwanzig_tonnen :
     eichscheinErforderlich ⟨2026, 7, 1⟩ { musterEichfahrzeug with tragfaehigkeitKg := 20000 } = some false := by decide
 
 open AustrianLawLean.SchFG.Untersuchung in
-/-- **Frage:** Ich habe das Schiff verkauft. Muss ich das der Behörde melden? **Antwort:** Ja. Jede Änderung in der
-Verfügungsberechtigung ist unverzüglich anzuzeigen (§ 105 Abs 1). -/
-theorem frage_verkauf_melden : anzeigepflichtig ⟨2026, 7, 1⟩ .verfuegungsberechtigung = some true := by decide
+/-- **Frage:** Ich bin umgezogen. Muss ich das der Schifffahrtsbehörde melden, wenn mein Boot zugelassen ist? **Antwort:** Ja,
+unverzüglich, mit den Nachweisen und der Zulassung (§ 105 Abs 1). -/
+theorem frage_umzug_melden : anzeigepflichtig ⟨2026, 7, 1⟩ .hauptwohnsitzOderSitz = some true := by decide
 
 open AustrianLawLean.SchFG.Tauglichkeit in
-/-- **Frage:** Mein befristeter Befähigungsausweis ist schon abgelaufen. Kann ich ihn noch verlängern? **Antwort:** Ja, mit dem
-Nachweis der geistigen und körperlichen Eignung (§ 152 Abs 1). -/
-theorem frage_ausweis_abgelaufen : verlaengerungsnachweis ⟨2026, 7, 1⟩ .sonstigerAusweis = some .eignung := by decide
+/-- **Frage:** Ich will meinen befristeten Befähigungsausweis (etwa ein Schiffsführerpatent) verlängern. Reicht dafür der Nachweis,
+dass ich geistig und körperlich geeignet bin? **Antwort:** Ja (§ 152 Abs 1). -/
+theorem frage_ausweis_verlaengern : verlaengerungsnachweis ⟨2026, 7, 1⟩ .sonstigerAusweis = some .eignung := by decide
 
 open AustrianLawLean.SchFG.Tauglichkeit in
 /-- **Frage:** Ich habe schon ein entsprechendes Befähigungszeugnis für Schiffsführer. Habe ich Anspruch, noch einmal zur Prüfung

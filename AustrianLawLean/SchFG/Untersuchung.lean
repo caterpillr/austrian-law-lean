@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.Fristende
 
 /-!
 # Eichschein, Änderungsanzeige und Untersuchung von Fahrzeugen (§§ 91, 92, 93, 105 und 109 SchFG)
@@ -26,11 +27,14 @@ Jede Funktion rechnet ab dem Beginn der zitierten Fassung (`gueltigAb91`, `guelt
 
 * OGH 31. März 2009, 1 Ob 28/09p (RS0124674, ECLI:AT:OGH0002:2009:RS0124674): Die Zulassungsbestimmungen dienen nicht dazu, einem
   Zulassungsinhaber Ablösen für Schifffahrtslizenzen zu ermöglichen. Er betrifft keine der hier gerechneten Regeln.
+* VwGH 24. Mai 2016, Ra 2016/03/0003 (ECLI:AT:VWGH:2016:RA2016030003.L01): § 105 Abs 1 erfasst nur eine seit der Zulassung
+  eingetretene Änderung; ohne eine solche gibt er keinen Anspruch auf eine neue Zulassungsurkunde. `anzeigepflichtig` setzt die
+  Änderung voraus.
 * VwGH 21. Juni 2017, Ra 2017/03/0058 (ECLI:AT:VWGH:2017:RA2017030058.L01) zitiert § 109 und ist in `SchFG.Zulassung` geführt.
 
 Abgefragt am 29. Dezember 2026 (Rechtssätze je Norm, VwGH und Justiz): § 92: Justiz RS0038230 (Haftung beim Zusammenstoß, ABGB)
-und RS0103373 (deutscher BGH, nicht österreichisches Recht), VwGH keine; § 109: die beiden genannten; §§ 91, 93 und 105 nicht
-abgefragt.
+und RS0103373 (deutscher BGH, nicht österreichisches Recht), VwGH keine; § 109: die beiden genannten; §§ 91 und 93: keine;
+§ 105: die genannte.
 
 **Frühjahr 2020:** Die sechs Monate der vorläufigen Bescheinigung sind eine Geltungsdauer, keine Frist für einen Antrag oder
 eine Entscheidung; das COVID-19-Verwaltungsrechtliche Begleitgesetz verlängert sie nicht.
@@ -43,8 +47,7 @@ gelten nicht für den Bodensee und den Alten Rhein bis Rheineck-Gaißau (§ 1 Ab
 * **Ein Fahrzeug ohne Güterbeförderung braucht keinen Eichschein, ein schwimmendes Gerät schon (§ 92 Abs 1 Z 3).**
 * **Die 20 Tonnen sind eine Grenze nach oben: genau 20 Tonnen sind noch ausgenommen (§ 92 Abs 1 Z 2).**
 * **Die vorläufige Bescheinigung endet spätestens sechs Monate nach der Ausstellung, auch wenn eine längere Befristung darin steht.**
-* **Die Änderung der Verfügungsberechtigung ist der einzige Fall, in dem sich das Sportfahrzeug-Verfahren nicht zur Behörde des
-  Liegeplatzes verlegen lässt (§ 105 Abs 5).**
+* **Bei Änderung der Verfügungsberechtigung gibt es die Wahl einer anderen Behörde nach § 105 Abs 2 und 5 nicht.**
 
 **Annahmen und Lesarten:** (1) Die sechs Monate des § 93 Abs 7 laufen ab dem Ausstellungstag (§ 902 Abs 2 ABGB, Jahrestag im Monat,
 Lesart); der letzte Tag zählt. (2) Die Tragfähigkeit ist in Kilogramm angegeben. (3) Der Eichschein nach § 91 Abs 3 eines anderen
@@ -52,6 +55,9 @@ Staates ist Eingabe: Ob die Gegenseitigkeit besteht, wird nicht gerechnet.
 
 ## Nicht modelliert
 
+* Mit dem Verlust der Verfügungsberechtigung erlischt die Zulassung (§ 106 Abs 1 Z 3); die Urkunde ist binnen zwei Wochen
+  zurückzugeben (§ 106 Abs 3).
+* Dass die vorläufige Bescheinigung als Eichschein gilt (§ 93 Abs 7), wird nicht gesondert gerechnet.
 * @nicht-modelliert 10012703/p91/abs2: Verhältnis zum Maß- und Eichgesetz.
 * @nicht-modelliert 10012703/p91/abs3: Anerkennung ausländischer Eichscheine nach zwischenstaatlichen Abkommen oder Gegenseitigkeit;
   `Eichfahrzeug.auslandEichscheinAnerkannt` ist Eingabe.
@@ -84,6 +90,7 @@ namespace AustrianLawLean.SchFG.Untersuchung
 
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung
+open AustrianLawLean.Grundlagen.Fristende (Regel)
 
 /-- Ab hier gilt die zitierte Fassung des § 91. -/
 def gueltigAb91 : Datum := ⟨1997, 7, 1⟩
@@ -160,15 +167,15 @@ theorem eichschein_weitere_ausnahmen :
     eichscheinErforderlich ⟨2026, 7, 1⟩ { musterEichfahrzeug with bundesheer := true } = some false ∧
     eichscheinErforderlich ⟨2026, 7, 1⟩ { musterEichfahrzeug with oesterreichischesSeeschiff := true } = some false := by decide
 
-/-- § 92 Abs 2 SchFG: Ein nicht eichpflichtiges Fahrzeug kann auf Antrag geeicht werden: möglich, wenn der Einsatz keinen
-Eichschein braucht. `none` wie `eichscheinErforderlich`.
+/-- § 92 Abs 2 SchFG: Ein nicht eichpflichtiges Fahrzeug kann auf Antrag geeicht werden (`ja`). Zu eichpflichtigen Fahrzeugen
+sagt dieser Absatz nichts (`offen`; sie werden nach § 93 auf Antrag geeicht). `none` wie `eichscheinErforderlich`.
 @key 10012703/p92/abs2 -/
-def freiwilligeEichungMoeglich (stichtag : Datum) (f : Eichfahrzeug) : Option Bool :=
-  (eichscheinErforderlich stichtag f).map (!·)
+def eichungNachAbs2 (stichtag : Datum) (f : Eichfahrzeug) : Option Wertung :=
+  (eichscheinErforderlich stichtag f).map (fun pflichtig => if pflichtig then .offen else .ja)
 
 /-- § 92 Abs 2: Beispiel zur freiwilligen Eichung. -/
-example : freiwilligeEichungMoeglich ⟨2026, 7, 1⟩ { musterEichfahrzeug with tragfaehigkeitKg := 100 } = some true ∧
-    freiwilligeEichungMoeglich ⟨2026, 7, 1⟩ musterEichfahrzeug = some false := by decide
+example : eichungNachAbs2 ⟨2026, 7, 1⟩ { musterEichfahrzeug with tragfaehigkeitKg := 100 } = some .ja ∧
+    eichungNachAbs2 ⟨2026, 7, 1⟩ musterEichfahrzeug = some .offen := by decide
 
 /-! ## Vorläufige Bescheinigung (§ 93 Abs 7) -/
 
@@ -341,15 +348,18 @@ theorem folgen_untauglich :
 
 /-- § 109 Abs 6 SchFG: Darf die Untersuchung unterbleiben? Wird eine neuerliche Zulassung innerhalb des Zeitabstandes für die
 Nachuntersuchung beantragt, kann sie unterbleiben (Befugnis, kein Anspruch). `zeitabstandEndet` ist der nach der Verordnung
-bestimmte letzte Tag. `.offen`: möglich; `.nein`: nach diesem Absatz nicht. `none` vor der zitierten Fassung.
+bestimmte letzte Tag; ist er ein Samstag, Sonntag oder Feiertag, bleibt der folgende Werktag offen (ob das Ende rückt, sagt der
+Text nicht). `.offen`: möglich; `.nein`: nach diesem Absatz nicht. `none` vor der zitierten Fassung.
 @key 10012703/p109/abs6 -/
 def unterbleibenDarf (antragstag zeitabstandEndet : Datum) : Option Wertung :=
   if Datum.lt antragstag gueltigAb109 then none
-  else some (if Datum.le antragstag zeitabstandEndet then .offen else .nein)
+  else some (if (Regel.avg33.ende {} zeitabstandEndet.toTag).rechtzeitig antragstag.toTag != .nein then .offen else .nein)
 
 /-- § 109 Abs 6: Am letzten Tag des Zeitabstands darf die Behörde noch absehen, am Tag danach nach diesem Absatz nicht. -/
 theorem unterbleiben_grenzen :
     unterbleibenDarf ⟨2026, 9, 30⟩ ⟨2026, 9, 30⟩ = some .offen ∧
-    unterbleibenDarf ⟨2026, 10, 1⟩ ⟨2026, 9, 30⟩ = some .nein := by decide
+    unterbleibenDarf ⟨2026, 10, 1⟩ ⟨2026, 9, 30⟩ = some .nein ∧
+    unterbleibenDarf ⟨2026, 10, 5⟩ ⟨2026, 10, 3⟩ = some .offen ∧
+    unterbleibenDarf ⟨2026, 10, 6⟩ ⟨2026, 10, 3⟩ = some .nein := by decide
 
 end AustrianLawLean.SchFG.Untersuchung

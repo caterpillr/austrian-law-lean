@@ -28,7 +28,7 @@ Die Funktionen rechnen ab `gueltigAb` (Beginn der zitierten Fassung) und geben d
 Abgefragt am 29. Dezember 2026 (Rechtssätze zur Norm ‚SchFG § 36‘: VwGH keine, Justiz nur RS0118969); Suchwort ‚Treppelweg‘
 (VwGH 13 Treffer, OGH 9): die Liste gesehen, die nicht zum Schifffahrtsgesetz gehören nicht gelesen.
 
-**Begriff (§ 2 Z 26):** Treppelwege sind nur Wege an Wasserstraßen, „soweit sie in der Verfügungsberechtigung des Bundes stehen“; das
+**Begriff (§ 2 Z 26, `NOR40270547`):** Treppelwege sind nur Wege an Wasserstraßen, „soweit sie in der Verfügungsberechtigung des Bundes stehen“; das
 ist Voraussetzung aller Funktionen.
 
 ## Befunde
@@ -38,8 +38,7 @@ ist Voraussetzung aller Funktionen.
 * **Die Fläche allein macht keinen Treppelweg (§ 36 Abs 3 und 4):** Ohne Verfügungsberechtigung des Bundes geht es nicht, und
   die Verordnung gilt erst mit den Tafelzeichen.
 
-* **Ein Treppelweg ist eine Schifffahrtsanlage (RS0118969), keine öffentliche Straße:** Ein Anspruch auf Benützung folgt aus § 36
-  nicht.
+* **Ein Treppelweg ist eine Schifffahrtsanlage (RS0118969) und dient nicht dem öffentlichen Verkehr (§ 36 Abs 1).**
 
 **Annahmen und Lesarten:** (1) Ein Zweck wird durch eine Verordnung nach Abs 2 nur gedeckt, wenn sie ihn gestattet und die Benützung
 für die Zwecke des Abs 1 dadurch nicht beeinträchtigt; die Verordnung selbst ist nicht gelesen, ihr Inhalt ist Eingabe. (2) Am Tag
