@@ -30,9 +30,9 @@ theorem frage_vbg_kaution_abgewiesen :
       AustrianLawLean.VbgVolksabstG.kautionErstattung false true false false = 720 := by
   decide
 
-/-- **Frage:** Der Landtag hat in Vorarlberg am 3. Jänner 2027 eine Volksabstimmung beschlossen. Darf die Abstimmung am Sonntag, 2. Mai 2027,
-stattfinden?
-**Antwort:** Nein. Zwischen der Kenntnis der Landesregierung und dem Abstimmungstag dürfen höchstens 16 Wochen liegen (§ 39 Abs 4 des
+/-- **Frage:** Der Landtag hat in Vorarlberg eine Volksabstimmung beschlossen, und die Landesregierung hat davon am 3. Jänner 2027 erfahren (Kenntnis). Darf die
+Abstimmung am Sonntag, 2. Mai 2027, stattfinden?
+**Antwort:** Nein. Zwischen der Kenntnis der Landesregierung (hier 3. Jänner 2027, der Tag selbst zählt mit) und dem Abstimmungstag dürfen höchstens 16 Wochen liegen (§ 39 Abs 4 des
 Landes-Volksabstimmungsgesetzes); der 2. Mai 2027 ist der 119. Tag danach. Liegen außerordentliche Verhältnisse vor, für die der Text eine
 längere Frist nennt (§ 39 Abs 4 Satz 3), ist das offen. Der Sonntag 25. April 2027 wäre zulässig. -/
 theorem frage_vbg_16_wochen :
