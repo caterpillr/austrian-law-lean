@@ -17,7 +17,8 @@ namespace AustrianLawLean.Fragen.HaftungBesondereGesetze
 
 open AustrianLawLean.OrgHG.Haftung in
 /-- **Frage:** Ist der Ersatzanspruch des Bundes am 10. Jänner 2023 verjährt, wenn ein Schaden durch ein Organ am
-    1. Juni 2019 entstanden und am 10. Jänner 2020 bekannt geworden ist? **Antwort:** Nein, am 10. Jänner 2023 ist er noch
+    1. Juni 2019 entstanden und am 10. Jänner 2020 bekannt geworden ist (Rechtskraft der rechtsverletzenden
+    Entscheidung am 1. Juni 2019, keine Straftat)? **Antwort:** Nein, am 10. Jänner 2023 ist er noch
     nicht verjährt. Die Frist endet mit dem Jahrestag der Kenntnis (Lesart). Am 11. Jänner 2023 ist die Antwort offen,
     weil die Verschiebung eines Endes auf einen Werktag nicht geklärt ist. -/
 theorem frage_verjaehrung_jahrestag :
@@ -27,7 +28,8 @@ theorem frage_verjaehrung_jahrestag :
 
 open AustrianLawLean.OrgHG.Haftung in
 /-- **Frage:** Kann der Bund sein Organ mit einem Anspruch aufrechnen, wenn es innerhalb von zwei Wochen nach der
-    Zustellung widerspricht? **Antwort:** Nein, dann ist die Aufrechnung nicht zulässig. Widerspricht es erst nach den
+    Zustellung widerspricht und keine rechtskräftige Gerichtsentscheidung vorliegt (§ 6 Abs 2)?
+    **Antwort:** Nein, dann ist die Aufrechnung nicht zulässig. Widerspricht es erst nach den
     zwei Wochen, bleibt die Antwort offen: die Bedingung ist dann erfüllt, aber nicht hinreichend. -/
 theorem frage_aufrechnung_widerspruch :
     aufrechnungWertung (.erklaerung ⟨2024, 3, 1⟩ true (some ⟨2024, 3, 15⟩)) = .nein ∧
@@ -54,6 +56,14 @@ theorem frage_sachschaden_zwei :
   decide
 
 open AustrianLawLean.RHPG.Haftung in
+/-- **Frage:** Bekommt nach einem tödlichen Stromunfall 2023 jede von zwei unterhaltsberechtigten Personen für sich bis
+    zu 140 000 Euro Jahresrente nach diesem Gesetz (§ 7a RHPG)? **Antwort:** Nein. Der Höchstbetrag gilt je Getötetem;
+    die Unterhaltsberechtigten teilen ihn sich (OGH, RS0072317). -/
+theorem frage_rente_je_getoetetem :
+    jahresrenteDeckel .anlageninhaber ⟨2023, 5, 1⟩ [10000000, 10000000] = some 14000000 := by
+  decide
+
+open AustrianLawLean.RHPG.Haftung in
 /-- **Frage:** Gilt der Höchstbetrag von 1 340 000 Euro auch für Schäden an einem Grundstück? **Antwort:** Nein. Die
     Begrenzung nach § 7b Abs 1 und 2 gilt nicht für Grundstücke (§ 7b Abs 3). -/
 theorem frage_grundstueck_ohne_hoechstbetrag :
@@ -65,7 +75,7 @@ open AustrianLawLean.RHPG.Haftung in
     Die Fassung gilt erst für Ereignisse nach dem 31. März 2022 (§ 9g); für den früheren Unfall nennt das Modell
     keinen Betrag. -/
 theorem frage_renten_stichtag :
-    jahresrenteDeckel .anlageninhaber ⟨2022, 3, 31⟩ 20000000 = none := by
+    jahresrenteDeckel .anlageninhaber ⟨2022, 3, 31⟩ [20000000] = none := by
   decide
 
 /-! ## Luftfahrt-Entschädigungsgesetz -/
