@@ -42,7 +42,7 @@ SOLL = [
     ("religionAnhoeren", "§ 2 Kindererziehungsgesetz", "NOR12121494", "RelKEG/Kindererziehung", "3e2706a511"),
     ("pflegeSpital", "§ 16 Urlaubsgesetz", "NOR40255835", "UrlG/Pflegefreistellung", "de94734d73"),
     ("spitalSteiermarkGemeinde", "§ 30b Steiermärkisches Gemeinde-Vertragsbedienstetengesetz", "LST40030908", "StmkGVBG/Freistellung", "37f73d359b"),
-    ("zuschussKaernten", "§ 8 Kärntner Familienförderungsgesetz", "LKT40019945", "KFFG/Familienzuschuss", "1afd64120f"),
+    ("zuschussKaernten", "§ 8 Kärntner Familienförderungsgesetz", "LKT40019945", "KFFG/Familienzuschuss", "807737a8c3"),
     ("religionNichtGegenWillen", "§ 5 Kindererziehungsgesetz", "NOR12121497", "RelKEG/Kindererziehung", "3bbaf26eec"),
     ("fingerabdruck", "§ 8 Passgesetz", "NOR40105904", "PassG/Ausstellung", "ac46d4039e"),
     ("radAllein", "§ 65 + § 68a Straßenverkehrsordnung", "NOR40276988 NOR40276991", "StVO/Alter", "e12514b574"),

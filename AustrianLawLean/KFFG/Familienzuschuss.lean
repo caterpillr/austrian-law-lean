@@ -45,7 +45,14 @@ vor dem 1. Jänner 2025 ist das Modell nicht geprüft. Seit dem 1. Jänner 2026 
 dem authentischen Landesgesetzblatt gelesen. § 1: ‚bis zu einschließlich 367 Euro 279 Euro; von 368 bis zu 478 Euro 254 Euro; von 479
 bis zu 596 Euro 224 Euro; von 597 bis zu 712 Euro 195 Euro; von 713 bis zu 824 Euro 165 Euro; von 825 bis zu 938 Euro 136 Euro; von 939
 bis zu 1.084 Euro 112 Euro; von 1.085 bis zu 1.188 Euro 62 Euro.‘ § 2: ‚Diese Verordnung tritt mit 1. Jänner 2026 in Kraft.‘
-Ab dem 1. Jänner 2027 sind neue Beträge festzusetzen (§ 6 Abs 4); sie sind nicht gelesen: `monatsbetragAm` gibt dann `none`.
+
+**Aufhebung mit 1. Jänner 2027.** Landesgesetzblatt für Kärnten, LGBl. Nr. 95/2026 (ausgegeben am 22. Dezember 2026), Art. I Z 2: ‚Der 1., 2. und 3.
+Abschnitt mit den §§ 1 bis 12 entfallen.‘ Art. III Abs 1: ‚Dieses Gesetz tritt an dem der Kundmachung folgenden Monatsersten in Kraft.‘
+Art. III Abs 2: ‚Ein im Zeitpunkt des Inkrafttretens dieses Gesetzes laufend zuerkannter Familienzuschuss ist bis zum Ablauf des
+gewährten Zeitraumes weiter auszuzahlen.‘ Für diese und für früher gewährte Zuschüsse gelten die alten Bestimmungen weiter, auch
+Meldung, Einstellung und Rückerstattung. Neue Zuschüsse gibt es daher nicht mehr (`zahlbarAb2027`); `monatsbetragAm` gibt ab 2027
+`none`, ein laufender Zuschuss bleibt beim zuerkannten Betrag. Gelesen am 30. Dezember 2026 im Landesgesetzblatt; die
+konsolidierte Fassung im RIS zeigte noch den alten Text. Die Familienkarte (§ 13a) entfällt nicht.
 Das Alter des Kindes (§ 5 Abs 1 lit a) wird je Monat geprüft.
 
 ## Rechtsprechung
@@ -82,7 +89,6 @@ Keine.
   Lohnsteuer, Sonderausgaben): das anrechenbare Jahreseinkommen wird als Eingabe übergeben.
 * **Verweis § 5 Abs 1 lit c auf § 7 Abs 2:** § 7 Abs 2 ist entfallen; das gewichtete Pro-Kopf-Einkommen
   ist in § 6 Abs 1 und 2 bestimmt. Das Modell folgt § 6.
-* **Verordnungen nach § 6 Abs 4 für die Jahre ab 2027:** nicht gelesen.
 * **Pflege und Erziehung im gemeinsamen Haushalt** (§ 4 erster Satz): die Voraussetzung wird durch die Eingaben
   `foerderungswerber` (§ 2) und `ueberwiegendBetreut` (§ 5 Abs 1 lit g) abgebildet, nicht als eigene Prüfung.
 * **Förderungsgrundsätze** (§ 3): Abs 1 ist ein Ziel ohne Rechtsfolge; Abs 2 gewährt den Zuschuss nur auf Antrag
@@ -243,7 +249,7 @@ def rueckforderungVerjaehrt (letzteAuszahlungsjahr jetzt : Nat) : Bool :=
 def datumKey (jahr monat tag : Nat) : Nat := jahr * 10000 + monat * 100 + tag
 
 /-- Stichtag (Schlüssel aus `datumKey`): 2025 die Beträge des § 6 Abs 3, 2026 die der Verordnung; vor dem 1. Jänner 2025
-(ältere Fassung) und ab dem 1. Jänner 2027 (Verordnung nicht gelesen) keine Aussage, `none`. -/
+(ältere Fassung) keine Aussage und ab dem 1. Jänner 2027 (aufgehoben, siehe `zahlbarAb2027`) kein neuer Betrag, `none`. -/
 def monatsbetragAm (stichtag : Nat) (h : Haushalt) (kinder jahrCent : Nat) (t : Tatsachen) : Option Nat :=
   if stichtag < datumKey 2025 1 1 ∨ datumKey 2027 1 1 ≤ stichtag then none
   else if datumKey 2026 1 1 ≤ stichtag then monatsbetrag2026 h kinder jahrCent t
@@ -256,6 +262,35 @@ example (h : Haushalt) (k j : Nat) (t : Tatsachen) :
     monatsbetragAm (datumKey 2025 12 31) h k j t = monatsbetrag h k j t ∧
     monatsbetragAm (datumKey 2026 1 1) h k j t = monatsbetrag2026 h k j t := by
   simp [monatsbetragAm, datumKey]
+
+/-- LGBl. Nr. 95/2026 Art. III Abs 1: Mit diesem Tag entfallen die §§ 1 bis 12. -/
+def aufhebung : Grundlagen.Datum := ⟨2027, 1, 1⟩
+
+/-- LGBl. Nr. 95/2026 Art. I Z 2 und Art. III Abs 2: Ist an einem Tag ab 2027 noch Familienzuschuss auszuzahlen?
+`zuerkannt`: Tag der Zuerkennung und letzter Tag des gewährten Zeitraums, `none` ohne Zuerkennung; `antrag`: Tag des Antrags.
+Ein vor 2027 zuerkannter Zuschuss läuft bis zum Ende des gewährten Zeitraums (`ja`; die Einstellung nach § 9a bleibt möglich),
+danach und für neue Anträge `nein`. Für einen Antrag von 2026, über den erst 2027 entschieden wird, fehlt eine Übergangsregel:
+`offen`. Vor 2027 gilt das alte Recht, dazu sagt diese Funktion nichts: `offen`. -/
+def zahlbarAb2027 (antrag : Grundlagen.Datum) (zuerkannt : Option (Grundlagen.Datum × Grundlagen.Datum))
+    (tag : Grundlagen.Datum) : Grundlagen.Wertung.Wertung :=
+  if Grundlagen.Datum.lt tag aufhebung then .offen
+  else if !Grundlagen.Datum.lt antrag aufhebung then .nein
+  else match zuerkannt with
+    | none => .offen
+    | some (am, bis) =>
+      if !Grundlagen.Datum.lt am aufhebung then .offen
+      else if Grundlagen.Datum.le tag bis then .ja else .nein
+
+/-- **Ab 2027 gibt es keinen neuen Kärntner Familienzuschuss; ein laufender wird bis zum Ende des gewährten Zeitraums gezahlt.** -/
+theorem kffg_auslauf_2027 :
+    zahlbarAb2027 ⟨2026, 10, 5⟩ (some (⟨2026, 10, 20⟩, ⟨2027, 4, 30⟩)) ⟨2027, 1, 1⟩ = .ja ∧
+    zahlbarAb2027 ⟨2026, 10, 5⟩ (some (⟨2026, 10, 20⟩, ⟨2027, 4, 30⟩)) ⟨2027, 4, 30⟩ = .ja ∧
+    zahlbarAb2027 ⟨2026, 10, 5⟩ (some (⟨2026, 10, 20⟩, ⟨2027, 4, 30⟩)) ⟨2027, 5, 1⟩ = .nein ∧
+    zahlbarAb2027 ⟨2026, 10, 5⟩ (some (⟨2026, 12, 31⟩, ⟨2027, 4, 30⟩)) ⟨2027, 2, 1⟩ = .ja ∧
+    zahlbarAb2027 ⟨2026, 12, 31⟩ (some (⟨2027, 1, 1⟩, ⟨2027, 6, 30⟩)) ⟨2027, 2, 1⟩ = .offen ∧
+    zahlbarAb2027 ⟨2026, 12, 31⟩ none ⟨2027, 2, 1⟩ = .offen ∧
+    zahlbarAb2027 ⟨2027, 1, 1⟩ none ⟨2027, 2, 1⟩ = .nein ∧
+    zahlbarAb2027 ⟨2026, 10, 5⟩ (some (⟨2026, 10, 20⟩, ⟨2027, 4, 30⟩)) ⟨2026, 12, 31⟩ = .offen := by decide +kernel
 
 /-! ## Sätze und Beispiele -/
 
@@ -347,4 +382,4 @@ theorem grenze_genau : betrag2025 3156060 230 = some 60 ∧ betrag2025 3156061 2
 
 end AustrianLawLean.KFFG.Familienzuschuss
 
--- Modultabelle: § 3 Abs 4, § 5 Abs 1, § 6 Abs 1 bis 3, § 8 Abs 6, § 9a K-FFG | `monatsbetrag`, `betrag_grenze_oben`, `monat_zahlbar_grenze`, `verjaehrung_grenze`
+-- Modultabelle: § 3 Abs 4, § 5 Abs 1, § 6 Abs 1 bis 3, § 8 Abs 6, § 9a K-FFG | `monatsbetrag`, `betrag_grenze_oben`, `monat_zahlbar_grenze`, `verjaehrung_grenze`, `kffg_auslauf_2027`
