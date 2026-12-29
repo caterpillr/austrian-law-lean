@@ -87,11 +87,11 @@ example : reicht .festerStandort .wenigstens 72600 = true ∧ reicht .festerStan
 /-- **Ja** (Kärnten, § 1 Abs 4): Eine Tätigkeit von höchstens zwei Wochen (Lesart: 14 Kalendertage) ist vorübergehend,
     auch an mehr als drei Veranstaltungen. Annahme: die Befugnis nach § 1 Abs 3 liegt vor und die Anzeige ist erstattet;
     ob „im Kalenderjahr“ auch die Zeitgrenze betrifft, ist eine offene Lesart und hier nicht berücksichtigt. -/
-example : voruebergehend 14 9 = true := by decide
+example : voruebergehendAm ⟨2026, 12, 29⟩ 14 9 = some true := by decide
 
 /-- **Ja** (Kärnten, § 12e Abs 1), wenn die Verletzung nicht schwerwiegend, wiederholt oder systematisch ist: Die
     Geldstrafe beträgt höchstens 22 000 Euro. Bei schweren Fällen gilt Abs 2 (siehe die nächste Frage). -/
-example : geldstrafeGeldwaesche = 22000 := by decide
+example : geldstrafeGeldwaescheAm ⟨2026, 12, 29⟩ = some 22000 := by decide
 
 /-- **Offen** (Kärnten, § 12e Abs 2): Wie hoch ist die Höchststrafe bei einer schweren Geldwäsche-Pflichtverletzung
     mit einem Nutzen von 100 Euro? Lesart M: eine Million Euro. Lesart N: 200 Euro. Das Gesetz entscheidet es nicht. -/

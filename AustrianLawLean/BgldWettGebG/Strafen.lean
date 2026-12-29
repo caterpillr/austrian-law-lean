@@ -83,6 +83,12 @@ theorem lesarten_gleich_gdw (g : Nat) : schwerLesartA (some g) = schwerLesartB (
   simp only [schwerLesartA, schwerLesartB]
   omega
 
+/-- Höchstbetrag der Ordnungsstrafe (§ 11 Abs 1) am Tag `stichtag`; `none` vor dem Beginn der modellierten Fassung. -/
+def ordnungsstrafeAm (stichtag : Datum) : Option Nat :=
+  if Datum.lt stichtag schwerAb then none else some ordnungsstrafeHoechstbetrag
+
+example : ordnungsstrafeAm ⟨2020, 5, 25⟩ = none ∧ ordnungsstrafeAm ⟨2020, 5, 26⟩ = some 2180 := by decide
+
 /-- Lesart A beim Gewinn 100 Euro: 200 Euro. -/
 example : schwerLesartA (some 100) = 200 := by decide
 

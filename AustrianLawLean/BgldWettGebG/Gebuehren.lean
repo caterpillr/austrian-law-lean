@@ -141,6 +141,23 @@ def fassungAb : Datum := { jahr := 1920, monat := 5, tag := 4 }
 def gewinstGebuehrAm (stichtag : Datum) (gewinn einsatz : Nat) : Option Nat :=
   if Datum.lt stichtag fassungAb then none else gewinstGebuehr gewinn einsatz
 
+/-- Beginn der modellierten Fassung des § 5. -/
+def pauschaleAb : Datum := ⟨2017, 7, 26⟩
+
+/-- Einsatzgebühr (§ 3 Abs 2) am Tag `stichtag`; `none` vor dem Beginn der modellierten Fassung. -/
+def einsatzGebuehrAm (stichtag : Datum) (einsatz : Nat) : Option Nat :=
+  if Datum.lt stichtag fassungAb then none else some (einsatzGebuehr einsatz)
+
+/-- Totalisatorgebühr (§ 3 Abs 1) am Tag `stichtag`; `none` vor dem Beginn der modellierten Fassung. -/
+def totalisatorGebuehrAm (stichtag : Datum) (gesamtEinsatz : Nat) : Option Nat :=
+  if Datum.lt stichtag fassungAb then none else some (totalisatorGebuehr gesamtEinsatz)
+
+/-- Pauschalgebühr (§ 5 Abs 1) am Tag `stichtag`; `none` vor dem Beginn der modellierten Fassung. -/
+def pauschalGebuehrAm (stichtag : Datum) (gesamtGewinn : Int) : Option Nat :=
+  if Datum.lt stichtag pauschaleAb then none else pauschalGebuehr gesamtGewinn
+
+example : einsatzGebuehrAm ⟨2026, 12, 29⟩ 100 = some 10 ∧ totalisatorGebuehrAm ⟨1919, 12, 31⟩ 1000 = none ∧
+    pauschalGebuehrAm ⟨2017, 7, 25⟩ 1000 = none ∧ pauschalGebuehrAm ⟨2017, 7, 26⟩ 1000 = some 200 := by decide
 
 /-! ## Sätze und Beispiele -/
 

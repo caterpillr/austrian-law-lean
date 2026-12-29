@@ -79,6 +79,12 @@ def fassungAb : Datum := { jahr := 2020, monat := 8, tag := 1 }
 def schwerGeldstrafeAm (stichtag : Datum) (gewinn : Option Nat) : Option Nat :=
   if Datum.lt stichtag fassungAb then none else some (schwerGeldstrafe gewinn)
 
+/-- Höchstbetrag nach § 28 Abs 2 am Tag `stichtag`; `none` vor dem Beginn der modellierten Fassung. -/
+def geldstrafeAllgemeinAm (stichtag : Datum) : Option Nat :=
+  if Datum.lt stichtag fassungAb then none else some geldstrafeAllgemein
+
+example : geldstrafeAllgemeinAm ⟨2020, 7, 31⟩ = none ∧ geldstrafeAllgemeinAm ⟨2020, 8, 1⟩ = some 20000 := by decide
+
 /-! ## Sätze und Beispiele -/
 
 /-- Beispiel Stichtag: vor dem 1. August 2020 keine Aussage, danach Lesart A. -/
