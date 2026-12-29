@@ -9,6 +9,9 @@
       "art": "§",
       "nummer": "16",
       "dokumentnummer": "LBG40020783",
+      "hash": "sha256:e9223670ac141e1316ac70ff799f68eed517a1ccf02f61e6a8c46006320eca72",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
       "historisch": [
         "LBG40015793",
         "LBG40009891"
@@ -25,6 +28,9 @@
       "art": "§",
       "nummer": "14",
       "dokumentnummer": "LBG40015792",
+      "hash": "sha256:34e65fd99101fe231e5412c626c196e130fd98d3116a192fc9867446cd3ce414",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
       "historisch": [
         "LBG40009889"
       ],
