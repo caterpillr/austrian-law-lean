@@ -17,7 +17,7 @@ Das Gesetz ist nach § 19 Abs 1 mit dem auf die Kundmachung folgenden Monatserst
 geändert; in § 9 Abs 3 und 4 kommen Gründe wie Karenz, Nebenbeschäftigung und Fortbildung hinzu. Die Fassung vom
 22. 2. 2017 bis 12. 7. 2023 (LVB40027556 und LVB40027558, RIS-Abfrage mit Stichtag 12. 7. 2023) hat dieselben Beträge,
 Fristen und dieselbe Beweislast wie die heutige. Das Modell gilt deshalb für Vorgänge ab 22. 2. 2017 (`geltungsbeginn`).
-Für frühere Vorgänge ist die Fassung von 2014 bis 2017 (LVB40001196, LVB40001197) nicht verglichen; das Ergebnis ist dort
+Für frühere Vorgänge sind die Fassungen von 2014 bis 2017 nicht verglichen; das Ergebnis ist dort
 `none`.
 
 ## Befunde
@@ -66,7 +66,7 @@ Für frühere Vorgänge ist die Fassung von 2014 bis 2017 (LVB40001196, LVB40001
 Die Suche nach Entscheidungen zu § 7 und § 9 Vbg. ADG ist noch nicht gemacht.
 -/
 
--- Modultabelle: § 7 Abs 2, 3, 5 und 7, § 9 Abs 1, 2 und 4 Vbg. ADG | `mindestEntschaedigung_belaestigung`, `bewerbungsersatz_beide_offen`, `gegenbeweis_nur_bei_glaubhaft`
+-- Modultabelle: § 7 Abs 2, 3, 5 und 7, § 9 Abs 1, 2 und 4 Vbg. ADG | `mindestEntschaedigung`, `bewerbungsersatz`, `gegenbeweis_nur_bei_glaubhaft`
 
 namespace AustrianLawLean.VbgADG
 

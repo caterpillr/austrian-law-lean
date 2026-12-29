@@ -61,7 +61,7 @@ Landesverwaltungsgericht): keine Treffer.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 18 Abs 2, § 27 Abs 3, § 30, § 32 Abs 2 und § 36 K-LGlBG 2022 | `mindestSchadenersatz_nicht_faellig`, `ersatzBewerbungMindestCent`, `gegenbeweis_nur_bei_glaubhaft`
+-- Modultabelle: § 18 Abs 2, § 27 Abs 3, § 30, § 32 Abs 2 und § 36 K-LGlBG 2022 | `mindestSchadenersatz`, `ersatzBewerbungMindestCent`, `gegenbeweis_nur_bei_glaubhaft`
 
 namespace AustrianLawLean.KtnLGlBG
 

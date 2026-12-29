@@ -964,6 +964,7 @@ import AustrianLawLean.BgldFLG.Verfahren
 import AustrianLawLean.BgldFLG.Wirkungen
 import AustrianLawLean.BgldFwG.Kosten
 import AustrianLawLean.BgldFwG.Mitglieder
+import AustrianLawLean.BgldGlBG.Entschaedigung
 import AustrianLawLean.BgldGO.Aufsicht
 import AustrianLawLean.BgldGO.Gemeinderat
 import AustrianLawLean.BgldGO.Haushalt
@@ -2040,6 +2041,7 @@ import AustrianLawLean.Fragen.Amtshaftung
 import AustrianLawLean.Fragen.Angehoerigenbuergschaft
 import AustrianLawLean.Fragen.AngestellteProvisionUndZeugnis
 import AustrianLawLean.Fragen.AnhangAngabenAllaussagen
+import AustrianLawLean.Fragen.AntidiskriminierungLaender
 import AustrianLawLean.Fragen.ArbeitAmSamstag
 import AustrianLawLean.Fragen.ArbeitgebererklaerungAllaussagen
 import AustrianLawLean.Fragen.Arbeitnehmerschutz
@@ -3925,6 +3927,7 @@ import AustrianLawLean.KtnJG.Grund
 import AustrianLawLean.KtnJG.Jagdkarte
 import AustrianLawLean.KtnJG.Verbote
 import AustrianLawLean.KtnJG.Wildschaden
+import AustrianLawLean.KtnLGlBG.Entschaedigung
 import AustrianLawLean.KtnLSiG.Draussen
 import AustrianLawLean.KtnLSiG.Hundehaltung
 import AustrianLawLean.KtnLWO.Wahlrecht
@@ -5619,6 +5622,7 @@ import AustrianLawLean.TirCampG.Verfahren
 import AustrianLawLean.TirFischG.Fischkarte
 import AustrianLawLean.TirFischG.Gastkarte
 import AustrianLawLean.TirFischG.Versagung
+import AustrianLawLean.TirGlBG.Entschaedigung
 import AustrianLawLean.TirGO.Aufsicht
 import AustrianLawLean.TirGO.Gemeindegut
 import AustrianLawLean.TirGO.Gemeinderat
@@ -6100,6 +6104,7 @@ import AustrianLawLean.VAG.Mindestkapital
 import AustrianLawLean.VBefrG.Volksbefragung
 import AustrianLawLean.VBG.Beendigung
 import AustrianLawLean.VBG.Entlohnung
+import AustrianLawLean.VbgADG.Entschaedigung
 import AustrianLawLean.VbgBauG.Querschnitt
 import AustrianLawLean.VbgBergfG.Anerkennung
 import AustrianLawLean.VbgBergfG.Ausflugsverkehr

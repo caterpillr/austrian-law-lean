@@ -69,7 +69,7 @@ Landesverwaltungsgericht): keine Treffer. Das Gesetz gilt erst seit 1. 10. 2026.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 22 Abs 2, § 30 Abs 3, § 32 Abs 1 bis 9, § 33 und § 40 Bgld. GADG, § 39 Abs 2 und 4 | `fristFuer_bewerbung`, `mindestEntschaedigung_belaestigung_ohne_vermoegensschaden`, `ersatzBewerbung_zweite_ziffer_hoechstens`, `gegenbeweis_nur_bei_glaubhaft`
+-- Modultabelle: § 22 Abs 2, § 30 Abs 3, § 32 Abs 1 bis 9, § 33 und § 40 Bgld. GADG, § 39 Abs 2 und 4 | `fristAm`, `mindestEntschaedigung`, `ersatzBewerbung`, `gegenbeweis_nur_bei_glaubhaft`
 
 namespace AustrianLawLean.BgldGlBG
 

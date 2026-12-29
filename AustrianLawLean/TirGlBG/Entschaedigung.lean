@@ -72,7 +72,7 @@ Landesverwaltungsgericht): keine Treffer.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 12 Abs 2, § 20 Abs 1, § 23, § 24, § 67 bis § 70 Tir. GlBG | `mindestEntschaedigung_belaestigung`, `ersatzBewerbung_beide_gehaltsstufe2`, `gegenbeweis_nur_bei_glaubhaft`
+-- Modultabelle: § 12 Abs 2, § 20 Abs 1, § 23, § 24, § 67 bis § 70 Tir. GlBG | `mindestEntschaedigung`, `ersatzBewerbung`, `gegenbeweis_nur_bei_glaubhaft`
 
 namespace AustrianLawLean.TirGlBG
 
