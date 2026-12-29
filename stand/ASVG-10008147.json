@@ -5814,6 +5814,357 @@
       "dateien": [
         "AustrianLawLean/ASVG/DiagrammInvaliditaet.lean"
       ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "315",
+      "dokumentnummer": "NOR40211085",
+      "hash": "sha256:8778c5a6fc44a82882dfe5445c43ddfddda84a3162b507078a8aaf48e2409619",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/ErsatzVersicherungstraeger315.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "316",
+      "dokumentnummer": "NOR12093848",
+      "hash": "sha256:ab7b5f411498167052c9682d677562885178293c931e03119945945422294404",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/ErsatzVersicherungstraeger315.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "317",
+      "dokumentnummer": "NOR12093849",
+      "hash": "sha256:e873f69967c8879a3385b6c114aa13c0b0d07b08cfa03c981c75674eb25476d8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/ErsatzVersicherungstraeger315.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "318",
+      "dokumentnummer": "NOR40211086",
+      "hash": "sha256:b8e1679ea847890ce2005afb592b5397c8b65758b5fa889b5ab1fc21e43dbd84",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/ErsatzVersicherungstraeger315.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "319",
+      "dokumentnummer": "NOR12093851",
+      "hash": "sha256:41ffce5fa63b00d14ef83b143f18f2405d56798bb9ed81bcaf43d62c67619fae",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/ErsatzVersicherungstraeger315.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "319a",
+      "dokumentnummer": "NOR40245134",
+      "hash": "sha256:294696a760f596cb1d4a291c412cb5f6d7466908ca77f62893b7ad68ba68c67d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/ErsatzVersicherungstraeger315.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "320",
+      "dokumentnummer": "NOR12093855",
+      "ohne_normtext": "2026-12-29",
+      "notiz": "§ 320 aufgehoben durch BGBl. Nr. 704/1976; das Dokument enthält nur den Aufhebungsvermerk",
+      "dateien": [
+        "AustrianLawLean/ASVG/ErsatzVersicherungstraeger315.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "320b",
+      "dokumentnummer": "NOR12093857",
+      "hash": "sha256:f1f4a9f4b06580c97b852e55170a27e26d9b75b6f2d36d47306c29832a66a094",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/ErsatzVersicherungstraeger315.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "321",
+      "dokumentnummer": "NOR40276445",
+      "hash": "sha256:37e6493744376422d6564ed257449a29f4e3151e4c3f42450dc2e84e42433e61",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/ErsatzVersicherungstraeger315.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "322",
+      "dokumentnummer": "NOR40211089",
+      "hash": "sha256:f8190071068adf405a59fba385e0347214937e5cfd144858519eda750cf73fa5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/ErsatzVersicherungstraeger315.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "322a",
+      "dokumentnummer": "NOR40211675",
+      "hash": "sha256:d754df9b2ac685956266954abc1a954fc5fe758acd1739323f4d0cefab50032c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/ErsatzVersicherungstraeger315.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "322b",
+      "dokumentnummer": "NOR40211090",
+      "hash": "sha256:ca0d50652c22d64d3321521d40752a3b186000d2d25c0c0b8d93fd13546cd283",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/ErsatzVersicherungstraeger315.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "323",
+      "dokumentnummer": "NOR12093861",
+      "hash": "sha256:437095c76709f379d2eae094647cd1a10a7a40087bd62aa08cbf5e44024ab60e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/ErsatzVersicherungstraeger315.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "324",
+      "dokumentnummer": "NOR40256477",
+      "hash": "sha256:d06c165c6a35964aaa70c64471aca3ccb00eca7011f999a297b1bf8f457cecdf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Sozialhilfeersatz324.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "325",
+      "dokumentnummer": "NOR12093863",
+      "hash": "sha256:fe1adda20b68f9d2261308c2d97d06d6d2dbbf975e596b9b4d68d4aa497bc127",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Sozialhilfeersatz324.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "326",
+      "dokumentnummer": "NOR12093864",
+      "hash": "sha256:78848205a2ca7dac2afce2467ba6ec2cc548c5ad94844dc163d79ed65b8b6550",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Sozialhilfeersatz324.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "327",
+      "dokumentnummer": "NOR40276446",
+      "hash": "sha256:0b1623339c783ce9c2e986f48233c80dd8318f4f4aff4464ce8ea44fbbf44f7b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Sozialhilfeersatz324.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "328",
+      "dokumentnummer": "NOR12093866",
+      "hash": "sha256:60dbef876c3b8a3a1ea65b2192f83039535841993b7a153a421cba9fa0466b5b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Sozialhilfeersatz324.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "329",
+      "dokumentnummer": "NOR12093867",
+      "hash": "sha256:7a10abb5b339ac3c77649548b9acf7f293f3466982f64736add7107e6af4aa66",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Sozialhilfeersatz324.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "330",
+      "dokumentnummer": "NOR12093868",
+      "hash": "sha256:b796c56d22bd597b28029c06aea59dfc8d59e23c9e99c0fb35c9e4710267121a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Sozialhilfeersatz324.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "330b",
+      "dokumentnummer": "NOR40196125",
+      "hash": "sha256:353f2b1d75043852ab0ee74701aeabdd57bfba63591d84a7c74354e756cf1563",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Sozialhilfeersatz324.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "331",
+      "dokumentnummer": "NOR40276447",
+      "hash": "sha256:aa2cb041e83ef9dd1f176756f4f62826dd2138f40c4a7ceba751d3271207ddd1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Sozialhilfeersatz324.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "332",
+      "dokumentnummer": "NOR40167636",
+      "hash": "sha256:05a97362d26e0c0b15dae6294769100cffb0bcf82927cc62cc3c22d1f4eb87de",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Legalzession332.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "336",
+      "dokumentnummer": "NOR12093874",
+      "hash": "sha256:809ed75988ad920976e2ab60d19f77bd089600f09175ebd1f8baf049992f9d72",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Legalzession332.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "337",
+      "dokumentnummer": "NOR12093875",
+      "hash": "sha256:4927ca1b6f1fe37804faad7753c7aca10ea1d09068b6fcbd5c69d48a2d47f8d9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/DienstgeberRegress334.lean",
+        "AustrianLawLean/ASVG/Legalzession332.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "334",
+      "dokumentnummer": "NOR12093872",
+      "hash": "sha256:c8434abaa19e1bdec1f79093c434c533c5bfb43b46ece7820700462591b79dc0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/DienstgeberRegress334.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "335",
+      "dokumentnummer": "NOR40123300",
+      "hash": "sha256:3b17cb5bb0f9924fce86b05aabaf33a6be8bf5f18b6b3004d2923c5e7634fa17",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/DienstgeberRegress334.lean"
+      ]
     }
   ],
   "judikatur": [

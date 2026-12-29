@@ -1,0 +1,4 @@
+## 2. Ausbildung, Arbeit und Soziales
+- **Im österreichischen Pflegeheim geht nicht die ganze Pension an die Sozialhilfe.** Nach dem ASVG gehen höchstens 80 Prozent über, mit Unterhaltspflicht höchstens 50 Prozent. Die 13. und 14. Zahlung wird nur geleistet, wenn sie ungeschmälert beim Pensionisten ankommt (§ 105 Abs 2 und § 324 Abs 3 ASVG).
+- **Bei Mitschuld bedient sich die Sozialversicherung zuerst.** Nach der Rechtsprechung zieht sie ihre Leistungen voll vom gekürzten Schadenersatz ab; dem Verletzten bleibt nur der Rest (§ 332 ASVG). Das Schmerzengeld bleibt ihm.
+- **Grobe Fahrlässigkeit kostet den Dienstgeber die Leistungen der Sozialversicherung.** Dem Verletzten selbst schuldet er nur bei Vorsatz Schadenersatz (außer bei Verkehrsmitteln mit erhöhter Haftpflicht); der Sozialversicherung aber haftet er schon bei grober Fahrlässigkeit, und ein Mitverschulden des Versicherten mindert das nicht (§§ 333 und 334 ASVG).
