@@ -1,0 +1,257 @@
+import AustrianLawLean.Grundlagen.Lebensalter
+import AustrianLawLean.Grundlagen.Wertung
+
+/-!
+# Tiroler Sozialbetreuungsberufegesetz: Stufen, Mindestalter, Eignung, Ausbildungsumfang, Fortbildung, Strafen
+
+Keine Rechtsauskunft. Siehe README.
+
+Fassung: RIS, Gesamttext in Kraft am 29. Dezember 2026, Gesetzesnummer 20000398 (Tirol). Modelliert werden
+die Paragraphen mit ihren Dokumentnummern: § 5 LTI40026036, § 8 LTI40052293, § 11 LTI40052295, § 12 LTI40043058,
+§ 13 LTI40026044, § 14 LTI40026045, § 15 LTI40044654, § 16 LTI40034956, § 19 LTI40052296, § 20 LTI40043062,
+§ 21 LTI40026052, § 22 LTI40043063, § 45 LTI40026076, § 59 LTI40039738. Die jüngste Änderung dieser Stellen ist
+vom 24. Mai 2025 (§§ 8, 11, 19); Vorfassungen sind nicht modelliert (siehe `## Geltungsbeginn`).
+
+§ 5 Abs 1 (Heimhelfer, Ausschnitt): „Die Berufsbezeichnung „Heimhelfer“ bzw. „Heimhelferin“ darf nur von Personen geführt werden, die
+a) das 18. Lebensjahr vollendet haben und“ (es folgt b: persönliche und fachliche Eignung).
+
+§ 8 (Fach-Sozialbetreuer, Ausschnitt): „darf nur von Personen geführt werden, die a) das 18. Lebensjahr vollendet haben und
+b) die für die Erfüllung der diesem Schwerpunkt entsprechenden Aufgaben (§ 7) erforderliche persönliche (§ 12) und fachliche (§ 15)
+Eignung besitzen.“
+
+§ 13 Abs 1 (Ausschnitt): „Nicht vertrauenswürdig ist, a) wer wegen einer oder mehrerer mit Vorsatz begangener strafbarer Handlungen
+zu einer mehr als einjährigen Freiheitsstrafe verurteilt wurde, solange die Verurteilung nicht getilgt ist, und b) wenn nach der Eigenart
+der strafbaren Handlung und nach der Persönlichkeit der verurteilten Person die Begehung der gleichen oder einer ähnlichen strafbaren
+Handlung bei Ausübung eines Sozialbetreuungsberufes zu befürchten ist.“
+
+§ 59 Abs 1 (Ausschnitt): „... mit einer Geldstrafe bis zu 500,– Euro zu bestrafen.“ Abs 2: „... mit einer Geldstrafe bis zu 5.000.– Euro zu bestrafen.“
+
+## Geltungsbeginn
+
+Alle Funktionen mit einem Stichtag rechnen erst ab dem 24. Mai 2025 (`geltungsbeginn`, die jüngste Änderung der modellierten
+Stellen); davor steht `offen`. Die Ausbildungsumfänge (§§ 19 bis 22) und die Fortbildung (§ 45) sind für den Stichtag nicht
+gegen ältere Fassungen geprüft: LTI40043062 und LTI40043063 gelten seit 22. November 2019, LTI40026076 seit 1. Februar 2009.
+
+## Befunde
+
+* **Mindestalter 18 für alle Stufen (§ 5 lit a, § 8 lit a, § 11 lit a):** Anders als in Niederösterreich (19 und 20 Jahre) gibt es
+  nur die eine Altersgrenze. `tir_mindestalter_einheitlich` entfaltet diese Tabelle (ausgewiesen).
+* **„Darf nur“ nennt notwendige Bedingungen (§ 5, § 8, § 11):** Das Ergebnis `darfFuehren` ist nie `ja` (`tir_darfFuehren_nie_ja`).
+  Ist eine Bedingung verletzt, gibt es `nein`; sonst `offen`. Es steht nur fest, dass keine der geprüften Bedingungen im Weg steht.
+  Die Ausbildungsnachweise nach § 15 Abs 2 und die Verfahren nach § 16 sind nicht modelliert.
+* **Vertrauenswürdigkeit verlangt beide Teile („und“, § 13 Abs 1):** Eine getilgte Verurteilung macht nicht untauglich; ohne
+  feste Verurteilung ist das Ergebnis `nein`, sonst entscheidet die Prognose nach lit b (`offen`, wenn sie offen ist).
+* **Nachweise nicht älter als drei Monate (§ 13 Abs 3, § 14 Abs 2):** Die Frist betrifft nur die Vorlage eines Nachweises, nicht die Eignung selbst, und geht daher nicht in `darfFuehren` ein. Die Frist ist eine Lesart. Sie endet drei Monate nach der
+  Ausstellung am gleichen Tag; fehlt dieser Tag im Zielmonat, gilt der letzte Tag des Monats (Klemmregel wie `plusMonate`). Der
+  folgende Tag ist dann `offen`, weil der Text die Klemmregel nicht ausdrücklich nennt.
+* **Fortbildung 16 Stunden für Heimhelfer, 32 für die übrigen Stufen, je zwei Jahre (§ 45 Abs 2):** Die Verdopplung zeigt
+  `tir_fortbildung_halb`.
+* **Strafen:** § 59 Abs 1 bis 500 € (Führen ohne Berechtigung oder trotz Untersagung), Abs 2 bis 5 000 € (Ausbildung ohne
+  Bewilligung). Die Höchstbeträge stehen in Cent; `strafe_ausbildung_hoeher` zeigt die Ordnung.
+
+## Rechtsprechung
+
+* Suche im RIS (Stand 29. 12. 2026): zum Titel „Tiroler Sozialbetreuungsberufegesetz“ keine Entscheidung in VwGH, LVwG und VfGH.
+  Die gerechneten Lesarten (Klemmregel bei den drei Monaten, Prognose nach § 13 Abs 1 lit b) sind daher unbelegt.
+
+## Nicht modelliert
+
+* § 1 bis § 4 und § 6 bis § 7, § 9 bis § 10 (Geltungsbereich, Berufsbilder, Tätigkeitsbereiche): keine Zulassung.
+* § 12 lit b und § 15 Abs 1 lit a Z 2 und § 17 (Anerkennung ausländischer Ausbildungen nach § 44 und dem Tiroler EU-Berufsangelegenheiten-Gesetz;
+  ausländische Bezeichnungen): nur als Eingabe `ausbildung`.
+* § 14 Abs 1 Satz 2 (Unionsbürger, Herkunftsstaat): nicht gerechnet; die Vorlage ist Eingabe.
+* § 16 (Untersagung und Wiederzulassung durch Bescheid, Abs 1 Nachweisfrist): Eingabe `untersagt`; die angemessene Frist ist nicht festgelegt.
+* § 19 Abs 3 und § 20 Abs 1 lit b: die Aufteilung auf mehrere Ausbildungsjahre ist als Mindestangabe im Gesetz (`zumindest`, `mindestens`);
+  nur die Summen sind gerechnet.
+* §§ 23 bis 35 (Ausbildungsbewilligung, Aufsicht, Lehrgangsordnung): Verfahren, keine Zulassung der Person.
+* §§ 36 bis 41 (Prüfungen, Zeugnisse, Anrechnung), §§ 42 bis 44 (Verordnung, gleichwertige Ausbildungen): siehe das Modul der
+  Ausbildungsverordnung `AustrianLawLean.TirSBBAV.Ausbildung`.
+* §§ 46 bis 54 (Überführung und Aufschulung bestehender Ausbildungen): Übergangsrecht, nicht modelliert.
+* § 56 (personenbezogene Daten), § 60 (Unionsrecht), § 61 (Inkrafttreten): keine Rechtsfolge für die Zulassung.
+* § 59 Abs 1 Satz 2 und § 59 Abs 2 Verweise auf §§ 52 und 53: Aufschulungslehrgänge sind nicht modelliert.
+
+-/
+-- Modultabelle: §§ 5, 8, 11 (Mindestalter, Berufsbezeichnung), §§ 12 bis 16 (Eignung, Nachweise, Untersagung), §§ 19 bis 22 (Ausbildungsumfang), § 45 (Fortbildung), § 59 (Strafen) | `tir_darfFuehren_nie_ja`, `nachweis_30_nov_ende_28_feb`
+
+namespace AustrianLawLean.TirSBBG
+
+open AustrianLawLean.Grundlagen
+open AustrianLawLean.Grundlagen.Wertung
+
+/-- Geltungsbeginn der modellierten Fassung: jüngste Änderung der Stellen (§§ 8, 11, 19; 24. Mai 2025). Davor `offen`. -/
+def geltungsbeginn : Datum := { jahr := 2025, monat := 5, tag := 24 }
+
+/-- Die Stufen: Heimhelfer (§ 5, Lehrgang § 19), Fach-Sozialbetreuer (§ 8, Lehrgang § 20), Diplom-Sozialbetreuer A, BA, BB
+    (§ 11, Aufbau § 21) und Diplom-Sozialbetreuer F (§ 11, Lehrgang § 22). -/
+inductive Stufe where
+  | heimhelfer
+  | fach
+  | diplomAufbau
+  | diplomF
+  deriving DecidableEq, Repr
+
+/-- Mindestalter für das Führen der Berufsbezeichnung (§ 5 lit a, § 8 lit a, § 11 lit a). -/
+def mindestalter : Stufe → Nat
+  | .heimhelfer => 18
+  | .fach => 18
+  | .diplomAufbau => 18
+  | .diplomF => 18
+
+/-- Ausgewiesen (entfaltet die Tabelle). -/
+theorem tir_mindestalter_einheitlich : ∀ s, mindestalter s = 18 := by
+  intro s
+  cases s <;> rfl
+
+/-- Theoretische Ausbildung in Unterrichtseinheiten (§ 19 Abs 1 lit a, § 20 Abs 1 lit a, § 21 Abs 1 lit a, § 22 Abs 1 lit a).
+    „zumindest“ (§ 20, § 22) ist hier die Untergrenze; die Diplom-Stufen A, BA, BB sind der weiterführende Teil nach § 21. -/
+def theorieUE : Stufe → Nat
+  | .heimhelfer => 200
+  | .fach => 1200
+  | .diplomAufbau => 600
+  | .diplomF => 1800
+
+/-- Praktische Ausbildung in Stunden (§ 19 Abs 1 lit b, § 20 Abs 1 lit b, § 21 Abs 1 lit b, § 22 Abs 1 lit b). -/
+def praxisStunden : Stufe → Nat
+  | .heimhelfer => 200
+  | .fach => 1200
+  | .diplomAufbau => 600
+  | .diplomF => 1800
+
+/-- Davon ambulant (§ 19 Abs 3). -/
+def heimhelferAmbulant : Nat := 120
+
+/-- Davon (teil-)stationär (§ 19 Abs 3). -/
+def heimhelferStationaer : Nat := 80
+
+/-- Fortbildungspflicht in Stunden innerhalb von zwei Jahren (§ 45 Abs 2 lit a bis c). -/
+def fortbildungStunden : Stufe → Nat
+  | .heimhelfer => 16
+  | .fach => 32
+  | .diplomAufbau => 32
+  | .diplomF => 32
+
+theorem heimhelfer_praxis_teilt : heimhelferAmbulant + heimhelferStationaer = praxisStunden .heimhelfer := by decide
+
+theorem tir_fortbildung_halb : 2 * fortbildungStunden .heimhelfer = fortbildungStunden .fach := by decide
+
+theorem diplomF_mehr_als_fach : theorieUE .fach < theorieUE .diplomF := by decide
+
+/-- Ist das Mindestalter am `stichtag` vollendet? Am Geburtstag `ja`, am Tag davor `nein` (Konvention `vollendetAmAnfang`,
+    wie in `NOeSBG` und `SbgSBG`). Vor dem `geltungsbeginn` `offen`. -/
+def altersErfuellt (s : Stufe) (geburt stichtag : Datum) : Wertung :=
+  if !Datum.le geltungsbeginn stichtag then .offen
+  else if Datum.vollendetAmAnfang geburt stichtag (mindestalter s) then .ja
+  else .nein
+
+/-- Tatsachen aus dem Strafregister (Pflichtfelder, keine Voreinstellung; § 13 Abs 1 lit a). -/
+structure Strafakte where
+  /-- Die Verurteilung betrifft eine mit Vorsatz begangene Tat. -/
+  vorsaetzlich : Bool
+  /-- Die Verurteilung lautet auf mehr als ein Jahr Freiheitsstrafe. -/
+  mehrAlsEinJahr : Bool
+  /-- Die Verurteilung ist getilgt. -/
+  getilgt : Bool
+
+/-- Der Tatbestand des § 13 Abs 1 lit a als feststehende Tatsache. -/
+def verurteilungTatbestand (a : Strafakte) : Bool :=
+  a.vorsaetzlich && a.mehrAlsEinJahr && !a.getilgt
+
+/-- Nicht vertrauenswürdig nach § 13 Abs 1 („und“: lit a und lit b). Fehlt lit a fest, ist das Ergebnis `nein`; sonst
+    entscheidet die Prognose nach lit b. -/
+def nichtVertrauenswuerdig (a : Strafakte) (prognose : Wertung) : Wertung :=
+  if verurteilungTatbestand a then prognose else .nein
+
+/-- Ist ein Nachweis nicht älter als drei Monate, wenn er am `vorlage`-Tag vorgelegt wird (§ 13 Abs 3, § 14 Abs 2)?
+    Lesart: Die Frist endet am gleichen Tag drei Monate nach der Ausstellung (`plusMonate`). Ist dieser Tag im Zielmonat
+    nicht vorhanden und daher geklemmt, ist der folgende Tag `offen` (der Text nennt die Klemmregel nicht); danach `nein`. -/
+def nachweisFrist (ausgestellt vorlage : Datum) : Wertung :=
+  let ende := Datum.plusMonate ausgestellt 3
+  if Datum.le vorlage ende then .ja
+  else if ende.tag < ausgestellt.tag && Datum.le vorlage (Datum.folgetag ende) then .offen
+  else .nein
+
+/-- Beispiel: Ausgestellt am 30. November 2026, vorgelegt am 28. Februar 2027 (letzter Tag der Frist): `ja`. -/
+theorem nachweis_30_nov_ende_28_feb :
+    nachweisFrist ⟨2026, 11, 30⟩ ⟨2027, 2, 28⟩ = .ja := by decide
+
+/-- Beispiel: Vorlage am 1. März 2027 liegt in der geklemmten Lesart nach dem Ende: `offen`. -/
+theorem nachweis_1_maerz_offen :
+    nachweisFrist ⟨2026, 11, 30⟩ ⟨2027, 3, 1⟩ = .offen := by decide
+
+/-- Beispiel: Ausgestellt am 30. November 2026, vorgelegt am 2. März 2027: `nein`. -/
+theorem nachweis_2_maerz_nein :
+    nachweisFrist ⟨2026, 11, 30⟩ ⟨2027, 3, 2⟩ = .nein := by decide
+
+/-- Tatsachen über die Person (Pflichtfelder, keine Voreinstellung). -/
+structure Person where
+  /-- § 12 lit a: handlungsfähig in allen Belangen im Hinblick auf die Berufsausübung. -/
+  handlungsfaehig : Bool
+  /-- § 12 lit c und § 14 Abs 1: gesundheitliche Eignung durch ärztliches Zeugnis. -/
+  gesundheitlich : Bool
+  /-- § 12 lit d: ausreichende Kenntnisse der deutschen Sprache. -/
+  sprache : Bool
+  /-- § 15 Abs 1 lit a: Ausbildungslehrgang (§§ 19 bis 22) absolviert oder gleichwertig (§ 43) oder anerkannt (§ 44). -/
+  ausbildung : Bool
+  /-- § 15 Abs 1 lit b: Berufsberechtigung nach gesundheitsrechtlichen Vorschriften des Bundes. -/
+  berufsberechtigung : Bool
+  /-- § 16 Abs 2: aufrechte Untersagung des Führens durch Bescheid. -/
+  untersagt : Bool
+  /-- § 13 Abs 1 lit a: die Strafregister-Tatsachen. -/
+  strafakte : Strafakte
+  /-- § 13 Abs 2: Ausstellungstag der Strafregisterbescheinigung. -/
+  strafAusgestellt : Datum
+  /-- § 13 Abs 3: Tag der Vorlage der Strafregisterbescheinigung. -/
+  strafVorlage : Datum
+  /-- § 14 Abs 1: Ausstellungstag des ärztlichen Zeugnisses. -/
+  zeugnisAusgestellt : Datum
+  /-- § 14 Abs 2: Tag der Vorlage des ärztlichen Zeugnisses. -/
+  zeugnisVorlage : Datum
+
+/-- Darf die Berufsbezeichnung geführt werden (§ 5, § 8, § 11)? Die Bedingungen sind notwendig, nicht hinreichend: Das Ergebnis ist nie
+    `ja` (`tir_darfFuehren_nie_ja`). `nein` bei einer verletzten Bedingung (Alter, Eignung nach § 12 und § 15, Untersagung,
+    Untersagung, nicht vertrauenswürdig); sonst `offen`, weil der Text mit dem Erfüllen der Bedingungen noch
+    nicht erlaubt. Vor dem `geltungsbeginn` `offen`. -/
+def darfFuehren (s : Stufe) (geburt stichtag : Datum) (p : Person) (prognose : Wertung) : Wertung :=
+  if !Datum.le geltungsbeginn stichtag then .offen
+  else if p.untersagt then .nein
+  else if altersErfuellt s geburt stichtag = .nein then .nein
+  else if !p.handlungsfaehig || !p.gesundheitlich || !p.sprache || !p.ausbildung || !p.berufsberechtigung then .nein
+  else match nichtVertrauenswuerdig p.strafakte prognose with
+    | .ja => .nein
+    | _ => .offen
+
+/-- Ein `ja` gibt `darfFuehren` nie aus: „darf nur“ nennt notwendige Bedingungen (§ 5, § 8, § 11). -/
+theorem tir_darfFuehren_nie_ja (s : Stufe) (geburt stichtag : Datum) (p : Person) (prognose : Wertung) :
+    darfFuehren s geburt stichtag p prognose ≠ .ja := by
+  unfold darfFuehren
+  repeat' split
+  all_goals simp_all
+
+/-- Straftaten nach § 59. -/
+inductive Tat where
+  /-- § 59 Abs 1 lit a und lit b: Berufsbezeichnung ohne Berechtigung oder trotz Untersagung. -/
+  | fuehrenOhne
+  /-- § 59 Abs 2: Ausbildungslehrgang ohne Ausbildungsbewilligung. -/
+  | ausbildungOhne
+  deriving DecidableEq, Repr
+
+/-- Höchstbetrag der Geldstrafe in Cent (§ 59 Abs 1: 500,– Euro; Abs 2: 5.000,– Euro). -/
+def hoechstbetragCent : Tat → Nat
+  | .fuehrenOhne => 50000
+  | .ausbildungOhne => 500000
+
+theorem strafe_ausbildung_hoeher : hoechstbetragCent .fuehrenOhne < hoechstbetragCent .ausbildungOhne := by decide
+
+/-- Grenzfall: am Geburtstag (25. Juni 2025, 18 Jahre, nach dem Geltungsbeginn) ist das Alter vollendet. -/
+theorem tir_alter_am_geburtstag :
+    altersErfuellt .heimhelfer ⟨2007, 6, 25⟩ ⟨2025, 6, 25⟩ = .ja := by decide
+
+/-- Grenzfall: am Vortag (24. Juni 2025) ist das 18. Lebensjahr noch nicht vollendet. -/
+theorem tir_alter_am_vortag :
+    altersErfuellt .heimhelfer ⟨2007, 6, 25⟩ ⟨2025, 6, 24⟩ = .nein := by decide
+
+/-- Grenzfall: am Tag vor dem Geltungsbeginn (23. Mai 2025) ist das Ergebnis `offen`. -/
+theorem tir_alter_vor_geltung :
+    altersErfuellt .fach ⟨2007, 3, 1⟩ ⟨2025, 5, 23⟩ = .offen := by decide
+
+end AustrianLawLean.TirSBBG
