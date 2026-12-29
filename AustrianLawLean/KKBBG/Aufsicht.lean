@@ -30,7 +30,8 @@ in dieser Fassung gilt seit 1. September 2023.
 
 ## Rechtsprechung
 
-Siehe das Prüfblatt: Eine Suche nach dem Gesetzestitel fand keinen Rechtssatz zu diesem Gesetz.
+Suchen im RIS am 29. Dezember 2026 (Justiz nach Norm K-KBBG § 16; Justiz, VwGH, VfGH, LVwG nach dem Wort ‚K-KBBG‘; VwGH
+und LVwG nach Rechtssätzen zu ‚Kindergartengesetz Aufsichtspflicht‘) ergaben keine Entscheidung zu diesem Gesetz.
 
 ## Lesart
 
