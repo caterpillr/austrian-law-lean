@@ -60,8 +60,9 @@ Aus diesen Möglichkeiten stellst du in Schritt 4 deinen Vorschlag zusammen:
   Änderungstest). Das RIS sparsam abfragen. Liegt der Rechtsstand in `stand/` mehr als vier Wochen zurück, ist ein
   Abgleich ein guter Vorschlag; er braucht einen Klon (vorher fragen).
 - **Ein Gesetz vervollständigen.** Die Seite [Gesetze](https://lean-hat-recht.at/gesetze.html)
-  zeigt je Gesetz, welche Paragraphen erfasst sind. Fehlende Kernbestimmungen als Paket nach PAKET.md und AGENTS.md
-  (Abschnitt 2, „Quelle B“); vorher in PLAN.md und den offenen PRs nachsehen, ob jemand daran arbeitet.
+  zeigt je Gesetz, welche Paragraphen erfasst sind. Nimm ein ganzes kleineres Gesetz oder einen zusammenhängenden Teil
+  eines großen (Richtwert 20 bis 40 Bestimmungen), keine einzelnen Paragraphen aus vielen Gesetzen; die Regel steht in
+  CONTRIBUTING.md, „Umfang und Takt“. Arbeite nach PAKET.md und AGENTS.md (Abschnitt 2, „Quelle B“); vorher in PLAN.md und den offenen PRs nachsehen, ob jemand daran arbeitet.
 - **Einen Fehler im Modell melden.** Ein Issue mit Datei, Deklaration und Fundstelle (Wortlaut im RIS) hilft auch ohne
   Code.
 

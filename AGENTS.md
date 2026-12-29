@@ -109,7 +109,10 @@ prüfbar und aussagekräftig** ist:
 
 1. **Abgrenzung:** Ein Gesetz oder ein eng zusammengehöriges Themenpaket (z. B. „StGB: Notwehr,
    Versuch, Verjährung & Eigentums-/Körperverletzungsdelikte“ oder „FAGG & Gewährleistung +
-   Dokumentenprüfung Online-AGB“).
+   Dokumentenprüfung Online-AGB“). Seit 29. 12. 2026 gilt: ein ganzes kleineres Gesetz oder ein zusammenhängender Teil
+   eines großen (Abschnitt, Hauptstück; Richtwert 20 bis 40 Bestimmungen ohne Lücken), keine einzelnen Paragraphen aus
+   vielen Gesetzen. Bei großen Gesetzen steht zuerst die Aufteilung fest. Vorrang haben Kerngesetze und angefangene
+   Gesetze. Klein bleiben dürfen Korrekturen, neue Fassungen, Rechtsprechung zu erfassten Stellen und einzelne Issues.
 2. **Mindestumfang eines fertigen Pakets:**
    * Mindestens ein neues oder substanziell ausgebautes Modul mit wortgetreu aus dem RIS
      verifizierten Zitaten, Fassungsdatum, Dokumentnummern (`NOR…`/`L??…`), `## Rechtsprechung`
