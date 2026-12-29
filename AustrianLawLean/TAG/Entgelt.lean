@@ -1,7 +1,7 @@
 import AustrianLawLean.Grundlagen.Datum
 
 /-!
-# Theaterarbeitsgesetz: fester Bezug bei Arbeitsverhinderung (§ 9 Abs 1 und 2)
+# Theaterarbeitsgesetz: fester Bezug bei Arbeitsverhinderung (§ 9 Abs 1)
 
 Keine Rechtsauskunft. Siehe README.
 
@@ -23,7 +23,7 @@ Abfrage im RIS (28. 12. 2026): kein Rechtssatz zum Theaterarbeitsgesetz (Vwgh, L
 
 ## Geltungsbeginn
 
-Die modellierte Fassung des § 9 gilt seit 1. 6. 2014. Für eine Verhinderung, die früher stichtag, gibt `stufe` `none`
+Die modellierte Fassung des § 9 gilt seit 1. 6. 2014. Für eine Verhinderung, die früher eintritt, gibt `stufe` `none`
 (die Fassung vom 1. 1. 2011 ist nicht gelesen; § 46 Abs 1 nennt für § 9 den Stichtag 1. 1. 2011 für Verhinderungen, die
 erstmals nach dem 31. 12. 2010 eintreten).
 
@@ -44,8 +44,10 @@ erstmals nach dem 31. 12. 2010 eintreten).
 
 ## Befunde
 
-* **Die Unfall-Verlängerung hat eine Obergrenze von zwei Wochen (`vollTage`):** Ein Arbeitsunfall über 20 Tage verlängert
-  den vollen Bezug nur um 14 Tage, nicht um 20. Der volle Bezug reicht dann bis zum 56. Tag, der halbe bis zum 98. Tag.
+* **Die Unfall-Verlängerung hat eine Obergrenze von zwei Wochen (`vollTage`):** Dauert der Unfall 3 Tage, verlängert sich der volle
+  Bezug um 3 Tage (bis Tag 45). Dauert er 60 Tage, verlängert er sich nur um 14 Tage: der volle Bezug reicht bis zum 56. Tag, der
+  halbe bis zum 98. Tag. Die Dauer ist eine Eingabe, die mit dem Tag der Verhinderung zusammenpassen muss (`unfallDauerTage` ist die
+  Dauer dieser Verhinderung).
 * **Vorsatz und grobe Fahrlässigkeit schließen den Anspruch ganz aus (`stufe`):** Das ist eine Tatsache, kein Anteil.
 * **Der Stichtag der Fassung ist der Eintritt der Verhinderung (`stufe`):** Vor dem 1. 6. 2014 gibt es kein Ergebnis.
 -/
@@ -87,12 +89,13 @@ example : stufe ⟨2020, 1, 1⟩ false false 0 42 = some .voll := by decide
 example : stufe ⟨2020, 1, 1⟩ false false 0 43 = some .halb := by decide
 example : stufe ⟨2020, 1, 1⟩ false false 0 84 = some .halb := by decide
 example : stufe ⟨2020, 1, 1⟩ false false 0 85 = some .keiner := by decide
-/-- Unfall von drei Tagen: der volle Bezug reicht bis zum 45. Tag. -/
+/-- Unfall von drei Tagen: die Verlängerung beträgt drei Tage, der volle Bezug reicht bis zum 45. Tag. -/
+example : vollTage true 3 = 45 := by decide
 example : stufe ⟨2020, 1, 1⟩ false true 3 45 = some .voll := by decide
 example : stufe ⟨2020, 1, 1⟩ false true 3 46 = some .halb := by decide
-/-- Unfall von 20 Tagen: die Verlängerung ist auf 14 Tage begrenzt, der volle Bezug endet am 56. Tag. -/
-example : stufe ⟨2020, 1, 1⟩ false true 20 56 = some .voll := by decide
-example : stufe ⟨2020, 1, 1⟩ false true 20 57 = some .halb := by decide
+/-- Unfall von 60 Tagen: die Verlängerung ist auf 14 Tage begrenzt, der volle Bezug endet am 56. Tag. -/
+example : stufe ⟨2020, 1, 1⟩ false true 60 56 = some .voll := by decide
+example : stufe ⟨2020, 1, 1⟩ false true 60 57 = some .halb := by decide
 /-- Vorsatz oder grobe Fahrlässigkeit: kein Anspruch am ersten Tag. -/
 example : stufe ⟨2020, 1, 1⟩ true false 0 1 = some .keiner := by decide
 /-- Stichtag: eine Verhinderung am 31. 5. 2014 ist nach der Vorfassung zu beurteilen (`none`). -/

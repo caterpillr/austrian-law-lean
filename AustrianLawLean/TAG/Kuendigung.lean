@@ -23,7 +23,8 @@ Die Fristen sind Kalendertage mit einem festen Datum. Ob ein Fristtag auf einen 
 nicht; deshalb sagt das Modell bei einem späten Zugang an einem Wochenende `offen` und nicht `nein`. Feiertage fallen auf den
 31. Jänner und den 15. Februar nie (gesetzliche Feiertage in Österreich).
 
-Die Angabe „erklärt“ in § 25 Abs 1 liest das Modell als Zugang beim anderen Teil (Lesart).
+Die Angabe „erklärt“ in § 25 Abs 1 liest das Modell als Zugang beim anderen Teil (Lesart). Die Module setzen einen Bühnenarbeitsvertrag
+eines Mitglieds voraus, nicht einen Gastvertrag nach § 41 (dort gelten §§ 25 bis 27 nicht).
 
 ## Rechtsprechung
 
@@ -31,7 +32,7 @@ Abfrage im RIS (28. 12. 2026): kein Rechtssatz zum Theaterarbeitsgesetz (Vwgh, L
 
 ## COVID-19 (Frühjahr 2020)
 
-Die Fristen dieses Moduls enden am 31. Jänner oder am 15. Februar. Der Zeitraum der COVID-19-Hemmungen (22. 3. bis 30. 4. 2020) liegt nicht darin; deshalb ist hier keine Hemmung zu rechnen. Die Hemmungen der COVID-19-Gesetze betreffen Fristen in Verfahren, nicht die Kündigungsfristen des Vertrags.
+Die Fristen dieses Moduls enden am 31. Jänner oder am 15. Februar. Der Zeitraum der COVID-19-Hemmungen (22. 3. bis 30. 4. 2020) liegt nicht darin; deshalb ist hier keine Hemmung zu rechnen.
 
 ## Geltungsbeginn
 
@@ -41,6 +42,9 @@ Zugang davor `none`.
 ## Nicht modelliert
 
 * § 25 Abs 1 erster Satz, Ende der Spielzeit: Die Spielzeit und ihr Ende sind eine Eingabe (das Jahr), nicht berechnet.
+* § 25 Abs 1 zweiter und dritter Satz (bei ungleichen Fristen gilt die längere; die Kündigung nur zum Ende einer Spielzeit): nicht geprüft;
+  `kuendigungWirksam` nimmt das Ende der Spielzeit als gegeben an.
+* § 26 Abs 1 (Verlangen und Zeitpunkt: nach der Kündigung oder in der letzten Spielzeit) : nicht geprüft.
 * § 25 Abs 2 (gesetzliche Kündigungsfristen des § 28 können nicht verkürzt werden): Verweis auf die Insolvenzfristen, nicht modelliert.
 * § 26 Abs 2 (kein Anspruch auf Freizeit bei Pensionsanspruch mit Bescheinigung): als Eingabe in `freizeitAnspruch`, nicht geprüft, ob
   die Bescheinigung ausgestellt wurde.
@@ -58,8 +62,8 @@ Zugang davor `none`.
 
 * **Zu spät ist nicht immer „nein“ (`rechtzeitig`):** Liegt der Zugang nach dem 31. Jänner oder 15. Februar und fällt der Tag auf einen
   Samstag oder Sonntag, ist die Frist nach dem Gesetz nicht eindeutig: `offen`. Auf einem Werktag ist sie versäumt: `nein`.
-* **Ein Vertrag über genau zwölf Monate lässt keine Kündigung zu (`kuendigungsvereinbarungWirksam`):** Die Vereinbarung muss für länger
-  als ein Jahr geschlossen sein. Das ist eine Lesart von „Jahr“ als zwölf Monate.
+* **Ein Vertrag über genau zwölf Monate lässt keine vereinbarte Kündigung zu (`kuendigungsvereinbarungWirksam`):** Die Vereinbarung muss für
+  länger als ein Jahr geschlossen sein (ohne sie gilt der Vertrag bis zum Ende der Zeit, §§ 24, 28 und 30 bleiben unberührt). Das ist eine Lesart von „Jahr“ als zwölf Monate.
 * **Freizeit ab fünf Monaten Dauer (`freizeitAnspruch`):** Es zählt die längere der beiden Zeiten (Vertrag oder Arbeitsverhältnis), weil
   der Text „oder“ sagt.
 -/
@@ -87,13 +91,13 @@ Laufzeit von mehr als zwölf Monaten (ein Jahr, Lesart) und gleichem Recht für 
 def kuendigungsvereinbarungWirksam (laufzeitMonate : Nat) (gleichesRecht : Bool) : Bool :=
   decide (12 < laufzeitMonate) && gleichesRecht
 
-/-- Nichtverlängerung eines befristeten Bühnenarbeitsvertrags (§ 27 Abs 1 und 2): `none`, wenn der Zugang vor dem
-1. 3. 2011 liegt (§ 46 Abs 2) oder die Befristung nicht mindestens ein Jahr dauert (dann regelt § 27 nichts). Sonst:
+/-- Nichtverlängerung eines befristeten Bühnenarbeitsvertrags (§ 27 Abs 1 und 2): `none`, wenn der Zugang oder der Fristtag
+31. Jänner vor dem 1. 3. 2011 liegt (§ 46 Abs 2) oder die Befristung nicht mindestens ein Jahr dauert (dann regelt § 27 nichts). Sonst:
 nicht schriftlich ist `nein`; schriftlich wird nach `rechtzeitig` bis 31. Jänner des Endejahres beurteilt. -/
 def nichtverlaengerungRechtzeitig (befristetMindestensEinJahr schriftlich : Bool) (zugang : Datum) (endeJahr : Nat) :
     Option Wertung :=
   let stichtag : Datum := ⟨2011, 3, 1⟩
-  if Datum.lt zugang stichtag = true then none
+  if Datum.lt zugang stichtag = true || Datum.lt ⟨endeJahr, 1, 31⟩ stichtag = true then none
   else if befristetMindestensEinJahr = false then none
   else if schriftlich = false then some .nein
   else some (rechtzeitig zugang ⟨endeJahr, 1, 31⟩)
@@ -105,6 +109,12 @@ def freizeitAnspruch (vertragMonate arbeitsverhaeltnisMonate : Nat) (pensionMitB
   if pensionMitBescheinigung then .nein
   else if decide (5 ≤ max vertragMonate arbeitsverhaeltnisMonate) then .ja
   else .nein
+
+/-- Schriftliche Kündigung eines Bühnenarbeitsvertrags (§ 25 Abs 3): ohne Schriftform `nein` (unwirksam), sonst `rechtzeitig` bis zum
+15. Februar des Jahres, in dem die Spielzeit endet (§ 25 Abs 1). Annahme: das Ende der Spielzeit ist `endeJahr`. -/
+def kuendigungWirksam (schriftlich : Bool) (zugang : Datum) (endeJahr : Nat) : Wertung :=
+  if schriftlich = false then .nein
+  else rechtzeitig zugang ⟨endeJahr, 2, 15⟩
 
 /-- Die Mindestdauer der Freizeit: acht Tage, auf einmal oder geteilt (§ 26 Abs 1). -/
 def freizeitMindestTage : Nat := 8
@@ -120,15 +130,20 @@ example : wochenende ⟨2026, 2, 15⟩ = true := by decide
 example : rechtzeitig ⟨2026, 2, 15⟩ ⟨2026, 2, 15⟩ = .ja := by decide
 /-- Am Montag danach, bei einer Frist am Sonntag: nicht geregelt, daher `offen`. -/
 example : rechtzeitig ⟨2026, 2, 16⟩ ⟨2026, 2, 15⟩ = .offen := by decide
-/-- Am Werktag 17. 2. 2025 (Montag) ist die Frist mit dem 18. 2. 2025 versäumt: `nein`. -/
-example : rechtzeitig ⟨2025, 2, 18⟩ ⟨2025, 2, 17⟩ = .nein := by decide
-example : rechtzeitig ⟨2025, 2, 17⟩ ⟨2025, 2, 17⟩ = .ja := by decide
 
+/-- Montag 15. 2. 2027 als Fristtag: am Dienstag danach ist es versäumt. -/
+example : rechtzeitig ⟨2027, 2, 16⟩ ⟨2027, 2, 15⟩ = .nein := by decide
+example : rechtzeitig ⟨2027, 2, 15⟩ ⟨2027, 2, 15⟩ = .ja := by decide
+
+example : kuendigungWirksam false ⟨2027, 2, 15⟩ 2027 = .nein := by decide
+example : kuendigungWirksam true ⟨2027, 2, 15⟩ 2027 = .ja := by decide
 example : kuendigungsvereinbarungWirksam 12 true = false := by decide
 example : kuendigungsvereinbarungWirksam 13 true = true := by decide
 example : kuendigungsvereinbarungWirksam 13 false = false := by decide
 
 example : nichtverlaengerungRechtzeitig true true ⟨2011, 2, 28⟩ 2011 = none := by decide
+/-- Der Fristtag 31. 1. 2011 liegt vor dem Inkrafttreten des § 27 am 1. 3. 2011: `none`, auch bei späterem Zugang. -/
+example : nichtverlaengerungRechtzeitig true true ⟨2011, 3, 1⟩ 2011 = none := by decide
 example : nichtverlaengerungRechtzeitig true false ⟨2026, 1, 20⟩ 2027 = some .nein := by decide
 example : nichtverlaengerungRechtzeitig false true ⟨2026, 1, 20⟩ 2027 = none := by decide
 
