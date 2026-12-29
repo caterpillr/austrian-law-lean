@@ -254,3 +254,7 @@ Befunde der Gruppe a mit unverändertem Titel stehen nicht in der Tabelle.
 | Kärnten: Eine getilgte Verurteilung entzieht die Bergführerbefugnis im Modell nicht (KtnBSFG.Befugnis.getilgt_kein_grund) | Kärnten: Eine getilgte Verurteilung entzieht die Bergführerbefugnis nicht | nicht neu nachgeschlagen |
 | Gemeindedienst Steiermark: Zustimmung der Eltern genügt nach der Lesart des Modells nicht | Gemeindedienst Steiermark: Ob unter 18 die Zustimmung der Eltern genügt, ist offen | nicht neu nachgeschlagen |
 | Ziviltechnikerinnen und Ziviltechniker: Befugnis allein genügt nicht (Modell) | Ziviltechnikerinnen und Ziviltechniker: Die Befugnis allein genügt nicht zum Arbeiten | nicht neu nachgeschlagen |
+
+## Gate
+
+Volles Gate am 29. Dezember 2026 auf `21f428247`: alle Spalten 0 (Negativkontrollen nicht nötig, Prüfcode unverändert).
