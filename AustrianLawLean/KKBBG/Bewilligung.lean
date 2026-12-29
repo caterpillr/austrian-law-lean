@@ -64,6 +64,8 @@ Siehe das Prüfblatt: Eine Suche nach dem Gesetzestitel fand keinen Rechtssatz z
 
 * Die Verordnung nach § 5 Abs 4 und die Anforderungen an Gebäude (§ 5).
 * §§ 8 und 9 des Kärntner Dienstleistungsgesetzes (§ 8 Abs 4 Satz 2).
+* Die Auflagen nach § 6 Abs 4, die Entscheidungsfrist des § 6 Abs 3 (ohne eigene Rechtsfolge) und § 8 Abs 1 Satz 2 (Angabe,
+  ob der Betrieb aufrechterhalten werden soll).
 * Die Antragsunterlagen nach § 7 Abs 1 lit a bis e nur als Vollständigkeit.
 
 Keine Rechtsauskunft. Siehe README.
@@ -129,15 +131,14 @@ structure Antrag where
 def antragVollstaendig (a : Antrag) : Bool :=
   a.zweck && a.plaene && a.betriebskonzept && a.personalkonzept && a.aerztlicheBetreuung && a.kinderzahlen
 
-/-- § 7 Abs 2: Ist die Aufnahme des Betriebes zu untersagen? `traegerin` (§ 4), `gebaeude` (§ 5), `uebrige` (§§ 10 bis 14). -/
+/-- § 7 Abs 2: Verlangt Abs 2 die Untersagung der Aufnahme? `traegerin` (§ 4), `gebaeude` (§ 5), `uebrige` (§§ 10 bis 14,
+gelesen samt §§ 14a und 14b). `nein` heißt nur, dass Abs 2 sie nicht verlangt, nicht dass bewilligt werden muss. -/
 def aufnahmeUntersagen (traegerin gebaeude uebrige : Wertung) : Wertung := nicht (und traegerin (und gebaeude uebrige))
 
-/-- § 6 Abs 1: Ist der Betrieb zulässig? Nur mit Bewilligung; der Ablauf der Entscheidungsfrist ersetzt sie nicht. -/
-def betriebZulaessig (stichtag : Datum) (bewilligt : Bool) : Option Wertung :=
-  if Datum.lt stichtag modellBeginn then none else some (ofBool bewilligt)
-
-/-- § 6 Abs 3: letzter Tag der Entscheidungsfrist (drei Monate ab Einlangen), ohne Rücksicht auf freie Tage. -/
-def entscheidungsfrist (einlangen : Datum) : Datum := einlangen.plusMonate 3
+/-- § 6 Abs 1: Steht eine Bewilligung dem Betrieb zur Seite? Ohne Bewilligung, nach Ablauf einer Befristung (§ 6 Abs 5 und 6)
+oder bei Sperre (§ 19) nicht. Andere Verbote sind nicht geprüft. -/
+def betriebZulaessig (stichtag : Datum) (bewilligt befristungAbgelaufen gesperrt : Bool) : Option Wertung :=
+  if Datum.lt stichtag modellBeginn then none else some (ofBool (bewilligt && !befristungAbgelaufen && !gesperrt))
 
 /-! ## Befristung (§ 6 Abs 5 und 6) -/
 
@@ -160,10 +161,10 @@ def befristungNachAbs6 (l : Lage) : Wertung :=
   und l.entsprichtParagraf5 (und (nicht l.entsprichtVerordnung)
     (und l.einhaltungAbsehbar (nicht l.groesseErfordertVerringerung)))
 
-/-- § 6 Abs 5 Satz 2 und Abs 6: höchste Gesamtdauer der Befristung nach Abs 6 in Jahren, mit Verlängerungen. Vor September 2026
-nannte der Text keine Verlängerung (`none`). -/
+/-- § 6 Abs 6: höchste Gesamtdauer der Befristung in Jahren, die der Text nennt: drei, seit September 2026 mit zwei
+Verlängerungen neun. Ob vor September 2026 verlängert werden durfte, ist nicht geregelt (`verlaengerungZulaessig`). -/
 def befristungHoechstensJahre (stichtag : Datum) : Option Nat :=
-  if Datum.lt stichtag novelle2026 then none else some (3 + 2 * 3)
+  if Datum.lt stichtag modellBeginn then none else if Datum.lt stichtag novelle2026 then some 3 else some (3 + 2 * 3)
 
 /-- § 6 Abs 6 letzter Satz: Ist eine `nummer`-te Verlängerung um drei Jahre zulässig? -/
 def verlaengerungZulaessig (stichtag : Datum) (nummer : Nat) (voraussetzungen : Wertung) : Option Wertung :=
@@ -177,23 +178,33 @@ def verlaengerungZulaessig (stichtag : Datum) (nummer : Nat) (voraussetzungen : 
 inductive Reaktion where
   | keine
   | untersagt (am : Datum)
-  | genehmigt (am : Datum)
+  /-- § 8 Abs 3. `nebenbestimmungenEingehalten`: Auflagen, Befristung und Bedingung der Genehmigung sind gewahrt. -/
+  | genehmigt (am : Datum) (nebenbestimmungenEingehalten : Wertung)
+  /-- Eine Äußerung, die weder untersagt noch genehmigt (etwa Bedenken). -/
+  | sonstigeAeusserung (am : Datum)
 
 /-- § 8 Abs 2: letzter Tag der Frist (drei Monate ab Einlangen) und ob die Reaktion rechtzeitig war. -/
 def binnenFrist (anzeige am : Datum) : Wertung := rechtzeitigMitOderOhneVerschiebung (anzeige.plusMonate 3) am
 
 /-- § 8 Abs 4: Ist am Tag `heute` ein von der Bewilligung abweichender Betrieb zulässig? `anzeige`: Tag des Einlangens. Ohne
-Anzeige nicht; nach Ablauf der Frist ohne Äußerung ja; während der Frist nur mit Genehmigung. -/
+Anzeige nicht; nach Ablauf der Frist ohne Äußerung ja; während der Frist nur mit Genehmigung. Eine Reaktion, die am Tag
+`heute` noch nicht ergangen ist, zählt nicht. Eine Äußerung binnen der Frist, die weder untersagt noch genehmigt, schließt
+das Schweigen aus; was dann gilt, sagt der Text nicht (`offen`). -/
 def abweichenderBetrieb (stichtag : Datum) (anzeige : Option Datum) (reaktion : Reaktion) (heute : Datum) :
     Option Wertung :=
   if Datum.lt stichtag modellBeginn then none
   else match anzeige with
     | none => some .nein
     | some a =>
+      let schweigen := nicht (binnenFrist a heute)
       match reaktion with
-      | .keine => some (nicht (binnenFrist a heute))
-      | .genehmigt am => some (if binnenFrist a am = .ja then .ja else .offen)
-      | .untersagt am => some (if binnenFrist a am = .ja then .nein else .offen)
+      | .keine => some schweigen
+      | .genehmigt am eingehalten =>
+        some (if Datum.lt heute am then schweigen else if binnenFrist a am = .ja then eingehalten else .offen)
+      | .untersagt am =>
+        some (if Datum.lt heute am then schweigen else if binnenFrist a am = .ja then .nein else .offen)
+      | .sonstigeAeusserung am =>
+        some (if Datum.lt heute am then schweigen else if binnenFrist a am = .ja then .offen else schweigen)
 
 /-- § 8 Abs 1: Ist die Anzeige vier Monate vor der Durchführung eingebracht? -/
 def anzeigeRechtzeitig (anzeige durchfuehrung : Datum) : Wertung := vorher (monateVorher durchfuehrung 4) anzeige
@@ -217,14 +228,16 @@ theorem schweigen_bei_aenderung (stichtag anzeige heute : Datum) (h : Datum.lt s
     abweichenderBetrieb stichtag (some anzeige) .keine heute = some .ja := by
   simp [abweichenderBetrieb, h, hf, Wertung.nicht]
 
-/-- § 6 Abs 1: Ohne Bewilligung ist der Betrieb nie zulässig, gleich wie lange der Antrag liegt. -/
-theorem keine_bewilligung_durch_ablauf (stichtag : Datum) (h : Datum.lt stichtag modellBeginn = false) :
-    betriebZulaessig stichtag false = some .nein := by
+/-- § 6 Abs 1: Ohne Bewilligung ist der Betrieb nicht zulässig. Anders als § 8 Abs 4 nennt § 6 keine Folge des Schweigens,
+und das Modell hat keinen Weg, auf dem der Zeitablauf die Bewilligung ersetzt. -/
+theorem keine_bewilligung_durch_ablauf (stichtag : Datum) (abgelaufen gesperrt : Bool)
+    (h : Datum.lt stichtag modellBeginn = false) : betriebZulaessig stichtag false abgelaufen gesperrt = some .nein := by
   simp [betriebZulaessig, h, Wertung.ofBool]
 
 /-- § 6 Abs 6: drei Jahre und zwei Verlängerungen um je drei, höchstens neun. -/
 theorem befristung_hoechstens_neun :
-    befristungHoechstensJahre ⟨2026, 9, 1⟩ = some 9 ∧ befristungHoechstensJahre ⟨2026, 8, 31⟩ = none ∧
+    befristungHoechstensJahre ⟨2026, 9, 1⟩ = some 9 ∧ befristungHoechstensJahre ⟨2026, 8, 31⟩ = some 3 ∧
+      befristungHoechstensJahre ⟨2024, 8, 31⟩ = none ∧
       verlaengerungZulaessig ⟨2027, 1, 1⟩ 2 .ja = some .ja ∧ verlaengerungZulaessig ⟨2027, 1, 1⟩ 3 .ja = some .nein := by
   decide
 
@@ -256,8 +269,9 @@ example : antragVollstaendig ⟨true, true, true, true, true, true⟩ = true ∧
 example : aufnahmeUntersagen .ja .ja .ja = .nein ∧ aufnahmeUntersagen .ja .nein .ja = .ja ∧
     aufnahmeUntersagen .ja .ja .offen = .offen := by decide
 
-example : betriebZulaessig ⟨2027, 1, 1⟩ true = some .ja ∧ betriebZulaessig ⟨2024, 8, 31⟩ true = none ∧
-    entscheidungsfrist ⟨2026, 11, 30⟩ = ⟨2027, 2, 28⟩ := by decide
+example : betriebZulaessig ⟨2027, 1, 1⟩ true false false = some .ja ∧
+    betriebZulaessig ⟨2027, 1, 1⟩ true true false = some .nein ∧ betriebZulaessig ⟨2027, 1, 1⟩ true false true = some .nein ∧
+    betriebZulaessig ⟨2024, 8, 31⟩ true false false = none := by decide
 
 /-- Gebäude nach § 5, Verordnung noch nicht: Befristung zulässig; mit Verringerung der Kinderzahl nach Abs 5 nicht nach Abs 6,
 sondern zwingend. -/
@@ -265,7 +279,8 @@ example : befristungNachAbs6 ⟨.nein, .ja, .nein, .ja⟩ = .ja ∧ befristungNa
     befristungNachAbs6 ⟨.nein, .ja, .ja, .ja⟩ = .nein ∧ befristungNachAbs6 ⟨.nein, .ja, .nein, .offen⟩ = .offen ∧
     befristungZwingend ⟨.ja, .ja, .nein, .ja⟩ = .ja := by decide
 
-example : verlaengerungZulaessig ⟨2025, 1, 1⟩ 1 .ja = some .offen ∧ verlaengerungZulaessig ⟨2027, 1, 1⟩ 1 .nein = some .nein ∧
+example : verlaengerungZulaessig ⟨2026, 8, 31⟩ 1 .ja = some .offen ∧ verlaengerungZulaessig ⟨2026, 9, 1⟩ 1 .ja = some .ja ∧
+    verlaengerungZulaessig ⟨2025, 1, 1⟩ 1 .ja = some .offen ∧ verlaengerungZulaessig ⟨2027, 1, 1⟩ 1 .nein = some .nein ∧
     verlaengerungZulaessig ⟨2024, 1, 1⟩ 1 .ja = none ∧ verlaengerungZulaessig ⟨2027, 1, 1⟩ 0 .ja = some .nein := by decide
 
 /-- Anzeige am Montag, 8. Februar 2027; die drei Monate enden am Samstag, 8. Mai 2027, verschoben bis Montag, 10. Mai. -/
@@ -273,10 +288,15 @@ example : abweichenderBetrieb ⟨2027, 1, 1⟩ (some ⟨2027, 2, 8⟩) .keine �
     abweichenderBetrieb ⟨2027, 1, 1⟩ (some ⟨2027, 2, 8⟩) .keine ⟨2027, 5, 10⟩ = some .offen ∧
     abweichenderBetrieb ⟨2027, 1, 1⟩ (some ⟨2027, 2, 8⟩) .keine ⟨2027, 5, 11⟩ = some .ja := by decide +kernel
 
-example : abweichenderBetrieb ⟨2027, 1, 1⟩ (some ⟨2027, 2, 8⟩) (.genehmigt ⟨2027, 3, 1⟩) ⟨2027, 3, 2⟩ = some .ja ∧
+example : abweichenderBetrieb ⟨2027, 1, 1⟩ (some ⟨2027, 2, 8⟩) (.genehmigt ⟨2027, 3, 1⟩ .ja) ⟨2027, 3, 2⟩ = some .ja ∧
+    abweichenderBetrieb ⟨2027, 1, 1⟩ (some ⟨2027, 2, 8⟩) (.genehmigt ⟨2027, 3, 1⟩ .ja) ⟨2027, 2, 9⟩ = some .nein ∧
+    abweichenderBetrieb ⟨2027, 1, 1⟩ (some ⟨2027, 2, 8⟩) (.genehmigt ⟨2027, 3, 1⟩ .nein) ⟨2027, 3, 2⟩ = some .nein ∧
+    abweichenderBetrieb ⟨2027, 1, 1⟩ (some ⟨2027, 2, 8⟩) (.genehmigt ⟨2027, 3, 1⟩ .offen) ⟨2027, 3, 2⟩ = some .offen ∧
+    abweichenderBetrieb ⟨2027, 1, 1⟩ (some ⟨2027, 2, 8⟩) (.sonstigeAeusserung ⟨2027, 3, 1⟩) ⟨2027, 6, 1⟩ = some .offen ∧
+    abweichenderBetrieb ⟨2027, 1, 1⟩ (some ⟨2027, 2, 8⟩) (.sonstigeAeusserung ⟨2027, 6, 1⟩) ⟨2027, 6, 2⟩ = some .ja ∧
     abweichenderBetrieb ⟨2027, 1, 1⟩ (some ⟨2027, 2, 8⟩) (.untersagt ⟨2027, 3, 1⟩) ⟨2027, 6, 1⟩ = some .nein ∧
     abweichenderBetrieb ⟨2027, 1, 1⟩ (some ⟨2027, 2, 8⟩) (.untersagt ⟨2027, 6, 1⟩) ⟨2027, 6, 2⟩ = some .offen ∧
-    abweichenderBetrieb ⟨2027, 1, 1⟩ (some ⟨2027, 2, 8⟩) (.genehmigt ⟨2027, 6, 1⟩) ⟨2027, 6, 2⟩ = some .offen ∧
+    abweichenderBetrieb ⟨2027, 1, 1⟩ (some ⟨2027, 2, 8⟩) (.genehmigt ⟨2027, 6, 1⟩ .ja) ⟨2027, 6, 2⟩ = some .offen ∧
     abweichenderBetrieb ⟨2024, 1, 1⟩ (some ⟨2027, 2, 8⟩) .keine ⟨2027, 6, 2⟩ = none := by decide +kernel
 
 example : untersagungZulaessig .ja .nein = .ja ∧ untersagungZulaessig .nein .nein = .nein ∧

@@ -55,6 +55,13 @@ Das Modell antwortet für Stichtage ab dem 1. September 2024 (`none` davor). §�
 geändert (LGBl. Nr. 54/2026); der Stichtag wählt die Fassung. Stichtag ist der Tag der Anstellung, der Verwendung oder der
 Entscheidung.
 
+## Offene Frage zum Außerkrafttreten
+
+Anlage 1 (`LKT40021380`) sagt zur LGBl. Nr. 14/2022, sie trete mit Ablauf des 31. Dezember 2026 außer Kraft (Abs 2 betrifft
+§ 34 Abs 3 und 5), und ebenso zu Art. I Z 2, 4 und 5 einer weiteren Novelle (LGBl. Nr. 88/2022). Welche Stellen das sind und
+ob spätere Novellen es überholt haben, ist nicht geprüft; die geltende Fassung des § 34 nennt kein Ende. Antworten ab 2027
+gelten unter diesem Vorbehalt.
+
 ## Rechtsprechung
 
 Siehe `reviews/` und das Prüfblatt: Eine Suche nach dem Gesetzestitel fand keinen Rechtssatz zu diesem Gesetz.
@@ -67,6 +74,10 @@ Siehe `reviews/` und das Prüfblatt: Eine Suche nach dem Gesetzestitel fand kein
   Lehramtsstudium (§ 33 Abs 1 lit c) eine solche ist, ist `offen`.
 * **Zeugnisse von Hochschulen.** § 35 Abs 1 nennt Schulen und staatliche Prüfungskommissionen; für Zeugnisse inländischer
   Universitäten und Hochschulen antwortet das Modell `offen`.
+* **Prüfungen.** § 34 Abs 1 lit b und d nennen ‚Prüfungen‘ der §§ 28 und 29; das Modell zählt auch die dort genannten
+  Lehrgänge und Studien.
+* **Zehn Jahre** (Art. II Abs. 5 LGBl. Nr. 63/2019). Eine Folge des versäumten Nachweises nennt der Text nicht (`offen`, auch
+  nach Ablauf).
 * **Zeitpunkt des Inkrafttretens 2019.** Als Inkrafttreten der LGBl. Nr. 63/2019 liest das Modell den 30. Juli 2019, den
   Geltungsbeginn der durch sie geänderten Fassungen.
 * **Vier Wochen** (§ 34 Abs 5): 28 Tage ab der Information (§ 32 Abs 2 AVG). Fällt das Ende auf einen freien Tag, ist
@@ -120,12 +131,12 @@ structure Verurteilung where
 def steht (v : Verurteilung) : Wertung :=
   if v.getilgt then .nein else if v.jedenfalls then .ja else v.vermutet
 
-/-- § 26a: die persönlichen Anstellungserfordernisse. `bescheinigung`: die aktuelle Strafregisterbescheinigung ist vorgelegt
-(lit c letzter Satz). `none` vor dem 1. September 2024. -/
+/-- § 26a: die persönlichen Anstellungserfordernisse. Die aktuelle Strafregisterbescheinigung (lit c letzter Satz) ist
+`vorzulegen` vor der Aufnahme und im laufenden Beschäftigungsverhältnis auf Aufforderung. `none` vor dem 1. September 2024. -/
 def persoenlich (stichtag : Datum) (volljaehrig : Bool) (deutschkenntnisse : Wertung) (verurteilungen : List Verurteilung)
-    (bescheinigung : Bool) : Option Wertung :=
+    (vorzulegen bescheinigung : Bool) : Option Wertung :=
   if Datum.lt stichtag modellBeginn then none
-  else some (und (ofBool (volljaehrig && bescheinigung))
+  else some (und (ofBool (volljaehrig && (!vorzulegen || bescheinigung)))
     (und deutschkenntnisse (nicht (verurteilungen.foldr (fun v r => oder (steht v) r) .nein))))
 
 /-! ## Ausbildungsabschlüsse (§§ 28, 29, 32, 33) -/
@@ -355,9 +366,11 @@ def ausnahmeGenehmigungsfaehig (stichtag : Datum) (geeigneteLeiterinVerfuegbar :
     und (nicht geeigneteLeiterinVerfuegbar) (ofBool (antragDerTraegerin && decide (jahre ≤ max)))
 
 /-- § 34 Abs 5: Darf die Landesregierung die Verwendung einer Person ohne die Erfordernisse des § 30 am Tag `untersagung`
-noch untersagen? `eignung`: die nachgewiesene Eignung oder Erfahrung reicht aus. -/
-def untersagungZulaessig (information untersagung : Datum) (eignung : Wertung) : Wertung :=
-  und (rechtzeitigMitOderOhneVerschiebung (information.plusTage 28) untersagung) (nicht eignung)
+noch untersagen? `eignung`: die nachgewiesene Eignung oder Erfahrung reicht aus. Vorausgesetzt ist der Fall des Satz 1 (keine
+Person mit den Erfordernissen des § 30). `none` vor dem 1. September 2024 und bei einer Untersagung vor der Information. -/
+def untersagungZulaessig (information untersagung : Datum) (eignung : Wertung) : Option Wertung :=
+  if Datum.lt information modellBeginn || Datum.lt untersagung information then none
+  else some (und (rechtzeitigMitOderOhneVerschiebung (information.plusTage 28) untersagung) (nicht eignung))
 
 /-! ## Sätze -/
 
@@ -410,15 +423,16 @@ example : leitungFachlich ⟨2027, 1, 1⟩ .hort musterBewerberin = some .nein :
 example : leitungFachlich ⟨2027, 1, 1⟩ .foerderhort ⟨[.lehramtSonderschule], 30, 200⟩ = some .ja := by decide
 example : leitungFachlich ⟨2024, 8, 31⟩ .hort musterBewerberin = none := by decide
 
-example : persoenlich ⟨2027, 1, 1⟩ true .ja [] true = some .ja := by decide
-example : persoenlich ⟨2027, 1, 1⟩ false .ja [] true = some .nein := by decide
-example : persoenlich ⟨2027, 1, 1⟩ true .nein [] true = some .nein := by decide
-example : persoenlich ⟨2027, 1, 1⟩ true .ja [] false = some .nein := by decide
-example : persoenlich ⟨2027, 1, 1⟩ true .ja [⟨true, .offen, false⟩] true = some .nein := by decide
-example : persoenlich ⟨2027, 1, 1⟩ true .ja [⟨true, .offen, true⟩] true = some .ja := by decide
-example : persoenlich ⟨2027, 1, 1⟩ true .ja [⟨false, .offen, false⟩] true = some .offen := by decide
-example : persoenlich ⟨2027, 1, 1⟩ true .ja [⟨false, .nein, false⟩, ⟨true, .nein, false⟩] true = some .nein := by decide
-example : persoenlich ⟨2024, 8, 31⟩ true .ja [] true = none := by decide
+example : persoenlich ⟨2027, 1, 1⟩ true .ja [] true true = some .ja := by decide
+example : persoenlich ⟨2027, 1, 1⟩ false .ja [] true true = some .nein := by decide
+example : persoenlich ⟨2027, 1, 1⟩ true .nein [] true true = some .nein := by decide
+example : persoenlich ⟨2027, 1, 1⟩ true .ja [] true false = some .nein := by decide
+example : persoenlich ⟨2027, 1, 1⟩ true .ja [] false false = some .ja := by decide
+example : persoenlich ⟨2027, 1, 1⟩ true .ja [⟨true, .offen, false⟩] true true = some .nein := by decide
+example : persoenlich ⟨2027, 1, 1⟩ true .ja [⟨true, .offen, true⟩] true true = some .ja := by decide
+example : persoenlich ⟨2027, 1, 1⟩ true .ja [⟨false, .offen, false⟩] true true = some .offen := by decide
+example : persoenlich ⟨2027, 1, 1⟩ true .ja [⟨false, .nein, false⟩, ⟨true, .nein, false⟩] true true = some .nein := by decide
+example : persoenlich ⟨2024, 8, 31⟩ true .ja [] true true = none := by decide
 
 example : nach28 ⟨2027, 1, 1⟩ .befaehigungKindergartenHort = .offen ∧ nach32 (.lehramtsstudium true) = .offen ∧
     nach32 (.diplomElementar false) = .nein ∧ nach33 (.diplomInklusiveElementar false) = .nein ∧
@@ -471,11 +485,17 @@ example : ausnahmeGenehmigungsfaehig ⟨2027, 1, 1⟩ .nein true 3 = some .ja �
     ausnahmeGenehmigungsfaehig ⟨2027, 1, 1⟩ .nein false 1 = some .nein := by decide
 
 /-- § 34 Abs 5: Information am Montag, 8. März 2027; die vier Wochen enden am Montag, 5. April 2027. -/
-example : untersagungZulaessig ⟨2027, 3, 8⟩ ⟨2027, 4, 5⟩ .nein = .ja ∧
-    untersagungZulaessig ⟨2027, 3, 8⟩ ⟨2027, 4, 6⟩ .nein = .nein ∧
-    untersagungZulaessig ⟨2027, 3, 8⟩ ⟨2027, 4, 5⟩ .ja = .nein := by decide +kernel
+example : untersagungZulaessig ⟨2027, 3, 8⟩ ⟨2027, 4, 5⟩ .nein = some .ja ∧
+    untersagungZulaessig ⟨2027, 3, 8⟩ ⟨2027, 4, 6⟩ .nein = some .nein ∧
+    untersagungZulaessig ⟨2027, 3, 8⟩ ⟨2027, 4, 5⟩ .ja = some .nein ∧
+    untersagungZulaessig ⟨2027, 3, 8⟩ ⟨2027, 3, 7⟩ .nein = none ∧
+    untersagungZulaessig ⟨2024, 8, 31⟩ ⟨2024, 9, 1⟩ .nein = none := by decide +kernel
 
 /-- Endet die Frist an einem Samstag (3. April 2027), ist der folgende Montag `offen`. -/
-example : untersagungZulaessig ⟨2027, 3, 6⟩ ⟨2027, 4, 5⟩ .nein = .offen := by decide +kernel
+example : untersagungZulaessig ⟨2027, 3, 6⟩ ⟨2027, 4, 5⟩ .nein = some .offen := by decide +kernel
+
+/-- Die Fassungsgrenze bei § 34 Abs 1 lit b. -/
+example : ersatz ⟨2026, 9, 1⟩ .nein .sonderkindergarten { musterErsatz with abschluesse := [.sozialIntegrationsStudium] }
+    = some .ja := by decide
 
 end AustrianLawLean.KKBBG.Anstellung

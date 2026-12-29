@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Wertung
 
 /-!
 # K-KBBG: Aufsichtspflicht des pädagogischen Personals (§ 16)
@@ -33,15 +34,16 @@ Siehe das Prüfblatt: Eine Suche nach dem Gesetzestitel fand keinen Rechtssatz z
 
 ## Lesart
 
-* Die lit b tritt an die Stelle der lit a: Bei schulpflichtigen oder von anderen gebrachten Kindern beginnt die Pflicht erst
-  mit der Anmeldung. In diesen Fällen endet sie mit der Abmeldung oder mit der Übergabe an die Berechtigten.
-* Außerhalb der Einrichtung besteht die Pflicht genau dann, wenn das Kind unter der Obhut des Personals steht.
+* Bei schulpflichtigen oder von anderen gebrachten Kindern beginnt die Pflicht mit der Anmeldung (lit b). Ist das Kind ohne
+  Anmeldung übernommen oder unter der Obhut des Personals, lässt der Wortlaut beide Lesarten zu (lit a ‚oder‘ lit b; Abs 1
+  Satz 2): `offen`. In den Fällen der lit b endet die Pflicht mit der Abmeldung oder mit der Übergabe an die Berechtigten.
+* Außerhalb der Einrichtung besteht die Pflicht nur, wenn das Kind unter der Obhut des Personals steht.
 * Aufsichtspflichten nach anderen Gesetzen (etwa ABGB) behandelt das Modul nicht.
 
 ## Befunde
 
-* **Bei Schulkindern beginnt die Aufsicht erst mit der Anmeldung** (`schulkind_ohne_anmeldung`), auch wenn das Kind schon im
-  Haus ist.
+* **Ein Schulkind, das weder angemeldet noch übernommen noch unter Obhut ist, steht nicht unter dieser Aufsicht**
+  (`schulkind_ohne_anmeldung`).
 
 ## Nicht modelliert
 
@@ -55,6 +57,8 @@ Keine Rechtsauskunft. Siehe README.
 namespace AustrianLawLean.KKBBG.Aufsicht
 
 open AustrianLawLean.Grundlagen (Datum)
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.Grundlagen.Wertung.Wertung (und ofBool)
 
 /-- Ab diesem Stichtag antwortet das Modell. -/
 def modellBeginn : Datum := ⟨2024, 9, 1⟩
@@ -76,25 +80,33 @@ structure Lage where
 def fallLitB (l : Lage) : Bool := l.schulpflichtig || !l.vonBerechtigtenGebracht
 
 /-- § 16 Abs 2: Hat die Aufsichtspflicht begonnen? -/
-def begonnen (l : Lage) : Bool := if fallLitB l then l.ordnungsgemaessAngemeldet else l.uebernommen
+def begonnen (l : Lage) : Wertung :=
+  if fallLitB l then
+    if l.ordnungsgemaessAngemeldet then .ja
+    else if l.uebernommen || l.unterObhutDesPersonals then .offen else .nein
+  else ofBool l.uebernommen
 
 /-- § 16 Abs 3: Hat sie geendet? -/
 def beendet (l : Lage) : Bool := l.anBerechtigteUebergeben || (fallLitB l && l.ordnungsgemaessAbgemeldet)
 
 /-- § 16: Obliegt dem pädagogischen Personal die Aufsicht? Außerhalb der Einrichtung nur unter seiner Obhut. -/
-def aufsichtspflicht (stichtag : Datum) (l : Lage) : Option Bool :=
+def aufsichtspflicht (stichtag : Datum) (l : Lage) : Option Wertung :=
   if Datum.lt stichtag modellBeginn then none
-  else some (l.besucht && begonnen l && !beendet l && (l.inDerEinrichtung || l.unterObhutDesPersonals))
+  else some (und (ofBool (l.besucht && !beendet l && (l.inDerEinrichtung || l.unterObhutDesPersonals))) (begonnen l))
 
-/-- § 16 Abs 2 lit b: Ein Schulkind ohne ordnungsgemäße Anmeldung steht nicht unter dieser Aufsichtspflicht. -/
+/-- § 16 Abs 2 lit b: Ein Schulkind, das weder angemeldet noch übernommen noch unter Obhut ist, steht nicht unter dieser
+Aufsichtspflicht. -/
 theorem schulkind_ohne_anmeldung (s : Datum) (l : Lage) (hs : Datum.lt s modellBeginn = false) (h : l.schulpflichtig = true)
-    (hn : l.ordnungsgemaessAngemeldet = false) : aufsichtspflicht s l = some false := by
-  simp [aufsichtspflicht, begonnen, fallLitB, hs, h, hn]
+    (hn : l.ordnungsgemaessAngemeldet = false) (hu : l.uebernommen = false) (ho : l.unterObhutDesPersonals = false) :
+    aufsichtspflicht s l = some .nein := by
+  have und_nein : ∀ a : Wertung, und a .nein = .nein := fun a => by cases a <;> rfl
+  simp [aufsichtspflicht, begonnen, fallLitB, hs, h, hn, hu, ho, und_nein]
 
 /-- § 16 Abs 3: Mit der Übergabe an die Berechtigten endet die Pflicht. -/
 theorem aufsicht_endet_mit_uebergabe (s : Datum) (l : Lage) (hs : Datum.lt s modellBeginn = false)
-    (h : l.anBerechtigteUebergeben = true) : aufsichtspflicht s l = some false := by
-  simp [aufsichtspflicht, beendet, hs, h]
+    (h : l.anBerechtigteUebergeben = true) : aufsichtspflicht s l = some .nein := by
+  have nein_und : ∀ a : Wertung, und .nein a = .nein := fun a => by cases a <;> rfl
+  simp [aufsichtspflicht, beendet, hs, h, ofBool, nein_und]
 
 /-- § 16 Abs 3: Bei einem Kind, das Berechtigte gebracht haben und das nicht schulpflichtig ist, ändert die Abmeldung nichts. -/
 theorem abmeldung_genuegt_nicht (s : Datum) (l : Lage) (h : fallLitB l = false) (a : Bool) :
@@ -109,24 +121,25 @@ def musterKind : Lage := ⟨true, false, true, true, false, true, false, false, 
 /-- Ein Schulkind im Hort, das angemeldet ist. -/
 def musterSchulkind : Lage := ⟨true, true, false, true, false, false, true, false, false⟩
 
-example : aufsichtspflicht ⟨2027, 1, 7⟩ musterKind = some true ∧
-    aufsichtspflicht ⟨2027, 1, 7⟩ { musterKind with uebernommen := false } = some false ∧
-    aufsichtspflicht ⟨2027, 1, 7⟩ { musterKind with besucht := false } = some false ∧
-    aufsichtspflicht ⟨2027, 1, 7⟩ { musterKind with anBerechtigteUebergeben := true } = some false ∧
-    aufsichtspflicht ⟨2027, 1, 7⟩ { musterKind with ordnungsgemaessAbgemeldet := true } = some true := by decide
+example : aufsichtspflicht ⟨2027, 1, 7⟩ musterKind = some .ja ∧
+    aufsichtspflicht ⟨2027, 1, 7⟩ { musterKind with uebernommen := false } = some .nein ∧
+    aufsichtspflicht ⟨2027, 1, 7⟩ { musterKind with besucht := false } = some .nein ∧
+    aufsichtspflicht ⟨2027, 1, 7⟩ { musterKind with anBerechtigteUebergeben := true } = some .nein ∧
+    aufsichtspflicht ⟨2027, 1, 7⟩ { musterKind with ordnungsgemaessAbgemeldet := true } = some .ja := by decide
 
-example : aufsichtspflicht ⟨2027, 1, 7⟩ musterSchulkind = some true ∧
+example : aufsichtspflicht ⟨2027, 1, 7⟩ musterSchulkind = some .ja ∧
+    aufsichtspflicht ⟨2027, 1, 7⟩ { musterSchulkind with ordnungsgemaessAngemeldet := false } = some .nein ∧
     aufsichtspflicht ⟨2027, 1, 7⟩ { musterSchulkind with ordnungsgemaessAngemeldet := false, uebernommen := true }
-      = some false ∧
-    aufsichtspflicht ⟨2027, 1, 7⟩ { musterSchulkind with ordnungsgemaessAbgemeldet := true } = some false := by decide
+      = some .offen ∧
+    aufsichtspflicht ⟨2027, 1, 7⟩ { musterSchulkind with ordnungsgemaessAbgemeldet := true } = some .nein := by decide
 
 /-- Die Grenze des Modells: 31. August und 1. September 2024. -/
-example : aufsichtspflicht ⟨2024, 8, 31⟩ musterKind = none ∧ aufsichtspflicht ⟨2024, 9, 1⟩ musterKind = some true := by
+example : aufsichtspflicht ⟨2024, 8, 31⟩ musterKind = none ∧ aufsichtspflicht ⟨2024, 9, 1⟩ musterKind = some .ja := by
   decide
 
 /-- Beim Ausflug (außerhalb der Einrichtung) entscheidet die Obhut. -/
 example : aufsichtspflicht ⟨2027, 1, 7⟩ { musterKind with inDerEinrichtung := false, unterObhutDesPersonals := true }
-      = some true ∧
-    aufsichtspflicht ⟨2027, 1, 7⟩ { musterKind with inDerEinrichtung := false } = some false := by decide
+      = some .ja ∧
+    aufsichtspflicht ⟨2027, 1, 7⟩ { musterKind with inDerEinrichtung := false } = some .nein := by decide
 
 end AustrianLawLean.KKBBG.Aufsicht
