@@ -79,7 +79,8 @@ def tabelleKi2 : List (List Nat) :=
     [13470, 14380, 15520]]
 
 /-- § 107 Abs 1, 3 und 4: die monatliche Dienstzulage für Leitungsaufgaben in Cent; ohne Gruppe `none`. Die Stufe 0 gibt es
-    nicht: `none`. `stichtag` ist ein Tag des Monats, für den die Zulage gebührt; vor Juli 2026: `none`.
+    nicht: `none`. `stichtag` ist ein Tag des Monats, für den die Zulage gebührt; vor Juli 2026: `none`. Die Beträge sind jene des
+    Jahres 2026; für spätere Jahre gilt eine Anpassung, die hier nicht nachgeführt ist.
     @key 20000488/p107/abs1 -/
 def leitungCent (stichtag : Datum) (g : Gruppe) (gruppen stufe : Nat) : Option Nat :=
   if stufe == 0 || Datum.lt stichtag ⟨2026, 7, 1⟩ then none
@@ -95,7 +96,8 @@ def vertretungTage (tage : Nat) : Nat := tage - 30
 def vertretungCent (monatlich tage : Nat) : Rat := (vertretungTage tage * monatlich : Rat) / 30
 
 /-- § 108 Abs 2 und 3: die Zulage für die Betreuung von Integrationsgruppen in Cent; Stufen 1 bis 5, 6 bis 11, ab 12.
-    `none` vor Juli 2026, ebenso wenn die Voraussetzungen des Abs 1 nicht erfüllt sind oder die Stufe 0 ist.
+    `none` vor Juli 2026, ebenso wenn die Voraussetzungen des Abs 1 nicht erfüllt sind oder die Stufe 0 ist. Die Beträge sind jene
+    des Jahres 2026; für spätere Jahre gilt eine Anpassung, die hier nicht nachgeführt ist.
     @key 20000488/p108/abs1
     @key 20000488/p108/abs2
     @key 20000488/p108/abs3 -/

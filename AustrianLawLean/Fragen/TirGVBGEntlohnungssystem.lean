@@ -9,7 +9,9 @@ import AustrianLawLean.TirGVBG.Jahreszuwendung
 Beispielfragen an die Module `TirGVBG/Erfahrungsanstieg`, `TirGVBG/Stufenwechsel`, `TirGVBG/Kinderbetreuungszulagen` und
 `TirGVBG/Jahreszuwendung`. Gemeint sind Vertragsbedienstete von Tiroler Gemeinden (außer Innsbruck) und
 Gemeindeverbänden nach dem G-VBG 2012 in der am 18. Dezember 2026 geltenden Fassung; die Fragen zu den Stufen betreffen
-Gesundheits- und Sozialbetreuungsberufe an Krankenanstalten und in Altenwohn- und Pflegeheimen. Günstigere
+Gesundheits- und Sozialbetreuungsberufe an Krankenanstalten und in Altenwohn- und Pflegeheimen. Alle Fragen außer jenen zur
+Vertretungs- und zur Integrationszulage setzen eine Entlohnung nach dem Schema Gesundheit und Sozialbetreuung voraus (wer vor 2020
+begonnen und nicht optiert hat, ist nicht erfasst). Günstigere
 Sonderverträge bleiben außer Betracht. Keine Rechtsauskunft. Siehe README.
 -/
 
@@ -28,10 +30,10 @@ theorem frage_stufe_zwei :
       Erfahrungsanstieg.terminStufe ⟨2028, 3, 31⟩ 2 = ⟨2030, 1, 1⟩ := Erfahrungsanstieg.termin_grenze_maerz.symm
 
 /-- **Frage:** Sie fangen am 15. März 2026 an, und acht Jahre Berufserfahrung werden angerechnet. Bekommen Sie die
-    Aufzahlung nach zehn Jahren erst im Jahr 2036?
+    Aufzahlung nach zehn Jahren erst im Jahr 2036, wenn Sie keinen Karenzurlaub nehmen, der nicht zählt?
     **Antwort:** Nein, die angerechnete Zeit zählt mit: schon ab 1. April 2028. -/
 theorem frage_aufzahlung :
-    Erfahrungsanstieg.aufzahlungAb ⟨2026, 3, 15⟩ 96 = some ⟨2028, 4, 1⟩ :=
+    Erfahrungsanstieg.aufzahlungAb ⟨2026, 3, 15⟩ 96 0 = some ⟨2028, 4, 1⟩ :=
   Erfahrungsanstieg.aufzahlung_ab_vordienst.1
 
 /-- **Frage:** Ihre Gemeinde versetzt Sie auf eine Stelle mit niedrigerer Entlohnungsklasse, weil die Verwaltung umgebaut

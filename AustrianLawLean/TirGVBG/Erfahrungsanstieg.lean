@@ -74,7 +74,8 @@ anzuwenden.
 * @nicht-modelliert 20000488/p124/abs2: Höhere Einstufung „kann“, ohne Höchstzahl der Stufen.
 * @nicht-modelliert 20000488/p124/abs3: Verbot der doppelten Berücksichtigung: Die Eingaben sind bereinigt.
 * @nicht-modelliert 20000488/p124/abs4: Belehrung und Mitteilung; der Tag der Belehrung ist Eingabe.
-* Die Karenzurlaubszeiten, die nach § 86 nicht zählen, sind die Eingabe `nichtWirksam` (wie in `TirGVBG.Vorrueckung`).
+* Welche Karenzurlaubszeiten nach § 86 Abs 2 bis 5 zählen: Eingaben sind nur die nicht zählenden Monate, `nichtWirksam` für die
+  Vorrückung (wie in `TirGVBG.Vorrueckung`) und `nichtZaehlend` für die zehn Jahre des § 122 Abs 4.
 -/
 
 -- Modultabelle: §§ 122 bis 125 G-VBG 2012 Tirol: Erfahrungsanstieg und Aufzahlung im Entlohnungsschema Gesundheit und Sozialbetreuung | `dreizehn_vorrueckungen`, `stichtag_vor_und_nach_anstellung`
@@ -169,11 +170,15 @@ def spaeter (a b : Datum) : Datum := if Datum.lt a b then b else a
     Davor verlangte Abs 4 ein ununterbrochenes Dienstverhältnis (`LTI40050811`), und vor 2020 gab es das Schema nicht.
     Sind die zehn Jahre schon mit den angerechneten Zeiten voll, gebührt sie nicht vor der Anstellung, sondern ab dem
     nächsten Monatsersten (bei Anstellung an einem Ersten: sofort; **Lesart**). Für nach § 159 Übergeführte nicht gedacht.
+    `nichtZaehlend` sind die Monate Karenzurlaub, die für von der Dauer des Dienstverhältnisses abhängende Rechte nicht zählen
+    (§ 86 Abs 1: „Die Zeit eines Karenzurlaubes ist, soweit im Folgenden nichts anderes bestimmt wird, für Rechte, die von der Dauer
+    des Dienstverhältnisses abhängen, nicht zu berücksichtigen.“; Abs 2 bis 5 nehmen Zeiten aus). Sie schieben den Jahrestag
+    hinaus. Es ist eine eigene Zahl, nicht die Eingabe `nichtWirksam` von `stufeAm`.
     @key 20000488/p122/abs4/satz1
     @key 20000488/p122/abs4/satz2 -/
-def aufzahlungAb (anstellung : Datum) (vordienstMonate : Nat) : Option Datum :=
+def aufzahlungAb (anstellung : Datum) (vordienstMonate nichtZaehlend : Nat) : Option Datum :=
   (dienstzeitAb anstellung vordienstMonate).bind fun beginn =>
-    let t := spaeter (naechsterMonatserste (beginn.plusJahre 10)) (naechsterMonatserste anstellung)
+    let t := spaeter (naechsterMonatserste ((beginn.plusJahre 10).plusMonate nichtZaehlend)) (naechsterMonatserste anstellung)
     if Datum.lt t ⟨2026, 1, 1⟩ then none else some t
 
 /-- § 122 Abs 4 Satz 1 und 3: die Höhe der Aufzahlung in Cent. `naechste` ist das Entgelt der gleichen Stufe in der
@@ -238,18 +243,23 @@ theorem stufe_am_termin :
 
 /-- § 122 Abs 4: Mit acht angerechneten Jahren gebührt die Aufzahlung nach gut zwei Jahren. -/
 theorem aufzahlung_ab_vordienst :
-    aufzahlungAb ⟨2026, 3, 15⟩ 96 = some ⟨2028, 4, 1⟩ ∧ aufzahlungAb ⟨2026, 3, 1⟩ 96 = some ⟨2028, 3, 1⟩ := by
+    aufzahlungAb ⟨2026, 3, 15⟩ 96 0 = some ⟨2028, 4, 1⟩ ∧ aufzahlungAb ⟨2026, 3, 1⟩ 96 0 = some ⟨2028, 3, 1⟩ := by
   decide +kernel
 
 /-- § 122 Abs 4: Mit zwölf oder zwanzig angerechneten Jahren nicht vor der Anstellung. -/
 theorem aufzahlung_nicht_vor_anstellung :
-    aufzahlungAb ⟨2026, 3, 15⟩ 144 = some ⟨2026, 4, 1⟩ ∧ aufzahlungAb ⟨2040, 1, 1⟩ 240 = some ⟨2040, 1, 1⟩ ∧
-      aufzahlungAb ⟨2026, 3, 1⟩ 120 = some ⟨2026, 3, 1⟩ := by decide +kernel
+    aufzahlungAb ⟨2026, 3, 15⟩ 144 0 = some ⟨2026, 4, 1⟩ ∧ aufzahlungAb ⟨2040, 1, 1⟩ 240 0 = some ⟨2040, 1, 1⟩ ∧
+      aufzahlungAb ⟨2026, 3, 1⟩ 120 0 = some ⟨2026, 3, 1⟩ := by decide +kernel
 
 /-- § 122 Abs 4: die Grenze der Fassung. Zehn Jahre mit Beginn am 1. Jänner 2016 führen auf den 1. Jänner 2026 (gerechnet),
     mit Beginn am 1. Dezember 2015 auf den 1. Dezember 2025 (nicht gerechnet). -/
 theorem aufzahlung_vor_2026 :
-    aufzahlungAb ⟨2016, 1, 1⟩ 0 = some ⟨2026, 1, 1⟩ ∧ aufzahlungAb ⟨2015, 12, 1⟩ 0 = none := by decide +kernel
+    aufzahlungAb ⟨2016, 1, 1⟩ 0 0 = some ⟨2026, 1, 1⟩ ∧ aufzahlungAb ⟨2015, 12, 1⟩ 0 0 = none := by decide +kernel
+
+/-- § 86 Abs 1: Zwölf nicht zählende Monate Karenzurlaub schieben die Aufzahlung um ein Jahr hinaus. -/
+theorem aufzahlung_karenz_schiebt_hinaus :
+    aufzahlungAb ⟨2026, 3, 15⟩ 96 0 = some ⟨2028, 4, 1⟩ ∧ aufzahlungAb ⟨2026, 3, 15⟩ 96 12 = some ⟨2029, 4, 1⟩ := by
+  decide +kernel
 
 /-- § 122 Abs 4 Satz 3: In der höchsten Klasse zählt der Abstand nach unten, sonst der nach oben. -/
 theorem aufzahlung_hoechste_klasse :

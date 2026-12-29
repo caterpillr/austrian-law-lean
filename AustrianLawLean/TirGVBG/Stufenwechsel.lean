@@ -134,11 +134,12 @@ def ohneZustimmungZulaessig (tag : Datum) (z : Zumutbar) (zumutbarSonst : Wertun
 
 /-- § 117 Abs 4: Am Tag `tag` gilt eine Höherstufung von `alt` nach `neu` als befristet, wenn sie mindestens zwei Klassen
     umfasst und das Jahr seit dem `beginn` noch läuft. Ohne neuerliche Verwendungsänderung bis zum Ablauf gilt sie danach als
-    unbefristet. Das Jahr endet mit dem Vortag des Jahrestages (**Lesart**).
+    unbefristet. Das Jahr endet mit dem Vortag des Jahrestages (**Lesart**). `some false` heißt nur „nicht kraft Abs 4 befristet“:
+    § 117 Abs 3 erlaubt eine Befristung auch sonst. Vor dem `beginn` und für Wechsel vor 2020: `none`.
     @key 20000488/p117/abs4/satz1
     @key 20000488/p117/abs4/satz2 -/
 def alsBefristet (alt neu : Nat) (beginn tag : Datum) : Option Bool :=
-  if Datum.lt beginn ⟨2020, 1, 1⟩ then none
+  if Datum.lt beginn ⟨2020, 1, 1⟩ || Datum.lt tag beginn then none
   else some (decide (alt + 2 ≤ neu) && Datum.lt tag (beginn.plusJahre 1))
 
 /-! ## Art des Wechsels (§ 127 Abs 3) -/
@@ -412,6 +413,7 @@ theorem hoeherstufung_probejahr_grenze :
 theorem eine_klasse_nie_befristet (alt : Nat) (beginn tag : Datum) : alsBefristet alt (alt + 1) beginn tag ≠ some true := by
   unfold alsBefristet; split <;> simp
 
+example : alsBefristet 8 10 ⟨2026, 3, 1⟩ ⟨2026, 2, 28⟩ = none := by decide
 example : alsBefristet 7 8 ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ ≠ some true := eine_klasse_nie_befristet 7 _ _
 
 /-- § 117 Abs 2: Ohne einen der Fälle und bei unzumutbarer Änderung im Einzelfall nicht ohne Zustimmung; mit derselben
