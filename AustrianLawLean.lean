@@ -1823,6 +1823,7 @@ import AustrianLawLean.Faelle.SchulwegUndLehre
 import AustrianLawLean.Faelle.Sonnenbrot
 import AustrianLawLean.Faelle.SozialhilfeDritte
 import AustrianLawLean.Faelle.Spenderniere
+import AustrianLawLean.Faelle.Starkstromleitung
 import AustrianLawLean.Faelle.Steuerbescheid
 import AustrianLawLean.Faelle.Stiefkindadoption
 import AustrianLawLean.Faelle.Strafverfuegung
@@ -2704,6 +2705,7 @@ import AustrianLawLean.Fragen.SpitalsalltagUndLeitung
 import AustrianLawLean.Fragen.SpitalUndAmbulatorium
 import AustrianLawLean.Fragen.SpitalUndBundesgeld
 import AustrianLawLean.Fragen.Staatsbuergerschaft
+import AustrianLawLean.Fragen.Starkstromwege
 import AustrianLawLean.Fragen.StartUpBeteiligung
 import AustrianLawLean.Fragen.Sterbeverfuegung
 import AustrianLawLean.Fragen.SteuerbescheidAufheben
@@ -5776,6 +5778,13 @@ import AustrianLawLean.StVStGermain.Gleichheit
 import AustrianLawLean.StVStGermain.Grundsaetze
 import AustrianLawLean.StVStGermain.Volksschule
 import AustrianLawLean.StVWien.Minderheitenrechte
+import AustrianLawLean.StWG.Enteignung
+import AustrianLawLean.StWG.Erloeschen
+import AustrianLawLean.StWG.Geltung
+import AustrianLawLean.StWG.Gesetze
+import AustrianLawLean.StWG.Leitungsrecht
+import AustrianLawLean.StWG.Strafen
+import AustrianLawLean.StWG.Vorarbeiten
 import AustrianLawLean.StWUG.Wohnunterstuetzung
 import AustrianLawLean.StWUGDVO.Verordnung
 import AustrianLawLean.SUG.Anspruch
