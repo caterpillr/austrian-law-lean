@@ -224,7 +224,16 @@ def Einreichung.anforderungenFassung (e : Einreichung) : Wertung :=
   anforderungenZum e.anmeldetag e
 
 /-- § 10 Abs 1 HlSchG: Anforderungen des § 9 (Schriftform, Berechtigung) und der Verordnung erfüllt und Antragsgebühr gezahlt; dann
-    „ohne weitere Prüfung“ eintragen. Alle Bedingungen sind notwendig: fehlt eine, ist das Ergebnis `nein`. -/
+    „ohne weitere Prüfung“ eintragen. Alle Bedingungen sind notwendig: fehlt eine, ist das Ergebnis `nein`.
+    @key 10002876/p10/abs1
+    @key 10002876/p9/abs1
+    @key 10002876/p9/abs2
+    @nicht-modelliert 10002876/p9/abs3: Verordnungsermächtigung; die darauf gestützte HlSchV ist eigens modelliert
+    @nicht-modelliert 10002876/p10/abs2: Inhalt des Halbleiterschutzregisters, keine Anforderung an die Anmeldung
+    @nicht-modelliert 10002876/p10/abs3: Einsicht in das Register, nicht Teil der Anmeldung
+    @nicht-modelliert 10002876/p10/abs4: Verordnungsermächtigung für das Register
+    @nicht-modelliert 10002876/p10/abs5: Aufbewahrung der Unterlagen nach Ende des Schutzes, nicht Teil der Anmeldung
+    @nicht-modelliert 10002876/p10/abs6: Aufbewahrung ohne Eintragung, nicht Teil der Anmeldung -/
 def Einreichung.ohneWeitePruefung (e : Einreichung) (gebuehrGezahlt : Bool) : Wertung :=
   und e.anforderungenFassung (ofBool (e.schriftlich && e.berechtigungAngegeben && gebuehrGezahlt))
 
