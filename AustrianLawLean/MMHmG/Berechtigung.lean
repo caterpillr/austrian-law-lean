@@ -44,6 +44,10 @@ Masseur‘ in den Entscheidungstexten bei Vwgh (3 Treffer) und Lvwg (1 Treffer):
   andere Gründe als eigene Wertung `sonstUnvertrauenswuerdig`, die der Aufrufer ausdrücklich setzt (*Lesart* offen).
 * **Weitere Berechtigte (§ 8 Abs 2, § 80 Abs 1, § 85 Abs 1):** Sie sind nach dem Wortlaut berechtigt, ohne dass Abs 1 wiederholt
   wird. `berechtigtW` sagt für sie „ja“; eine Entziehung nach §§ 15 und 16 ist nicht modelliert.
+* **Berechtigt ist nicht überall tätig:** Nach § 14 darf der Beruf nur im Rahmen eines Dienstverhältnisses zu den dort genannten
+  Stellen ausgeübt werden. `berechtigtW` sagt darüber nichts.
+* **Weitere Übergangsfälle:** Auch §§ 82 und 82a eröffnen den Beruf aus früheren Berechtigungen (Blinde, laufende Ausbildungen);
+  sie sind im Weg `uebergang` nicht geprüft.
 * **Fachdienst (§ 39 MABG):** Wer beim Inkrafttreten des MABG im medizinisch-technischen Fachdienst berechtigt war (oder die
   Ausbildung bis 31. 12. 2012 begonnen und später abgeschlossen hat), ist nur berechtigt, „sofern und soweit“ die Kenntnisse
   vorliegen. Das ist die Eingabe des Weges `fachdienstNach39`. Wer schon 2003 berechtigt war, fällt unter § 85 (Weg

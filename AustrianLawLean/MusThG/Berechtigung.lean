@@ -40,7 +40,9 @@ Abgefragt am 29. Dezember 2026: `ris.py judikatur "MusThG §12"` bei Vwgh, je al
 
 * **Voraussetzungen und Eintragung:** § 12 Abs 1 nennt Voraussetzungen „sowie“ die Eintragung, mit „bedarf es“. Sie sind
   notwendig; „ja“ heißt nur, dass § 12 nicht im Weg steht.
-* **Vertrauenswürdigkeit:** nicht definiert, eine Wertung.
+* **Vertrauenswürdigkeit:** § 17 Abs 3 sagt, wann sie fehlt (gröbliche oder wiederholte Verletzung von Berufspflichten oder
+  sonstiges verwerfliches Verhalten, gemessen an dem, was die hilfesuchende Bevölkerung erwarten darf). Das bleibt eine Wertung,
+  die der Aufrufer setzt.
 * **§ 36:** Die allgemeinen Voraussetzungen des § 12 Abs 2 prüft das Modell auch für nach § 36 Eingetragene (*Lesart*); fehlen
   ihnen nur die Sprachkenntnisse, die § 36 Abs 1 nicht verlangt, gibt es `offen`.
 * **Ruhen (§ 16a):** Solange die Berechtigung ruht, darf nicht ausgeübt werden. § 16a gilt seit 1. 1. 2025; für frühere
