@@ -110,7 +110,7 @@ def linkE (n : Lean.Name) : String := docs `AustrianLawLean.IO.Eroeffnungsantrag
 /-! ## Bild 1: Welcher Weg? -/
 
 def wegBaum : Baum LageWeg BlattWeg :=
-  .fragen2 "einig" "Stimmen alle Gläubiger\neinem Nachlass oder\nRaten ohne Gericht zu?" LageWeg.einig "NOR40236931" (linkE `antragspflichtig) .nachfragen
+  .fragen2 "einig" "Stimmen alle Gläubiger\neinem Nachlass oder\nRaten ohne Gericht zu?" LageWeg.einig "NOR40236931" (linkE `antragspflicht) .nachfragen
     (.blatt .aussergericht)
     (.fragen2 "unternehmen" "Führen Sie beim Antrag\nein Unternehmen?" LageWeg.unternehmen "NOR40236984" (linkA `offenePlaene) .nachfragen
       (.fragen2 "frueherU" "Wurde vor weniger als 10\nJahren eine Abschöpfung\neingeleitet (dann Befreiung\noder Abbruch)?" LageWeg.frueher "NOR40236981" (linkS `inZehnJahren) .nachfragen
@@ -122,13 +122,13 @@ def wegBaum : Baum LageWeg BlattWeg :=
           (.blatt .zahlungsplan) (.blatt .ohneEinkommen))))
 
 def BlattWeg.kasten : BlattWeg → Kasten
-  | .aussergericht => ⟨"aussergericht", "Einigung am besten\nschriftlich festhalten. Sie\nbindet nur, wer zustimmt.\nSchuldenberatung hilft.", .ende, "NOR40236931", linkE `antragspflichtig⟩
-  | .unternehmen => ⟨"unternehmen-b", "Offen: Das Landesgericht\nist zuständig.\nZahlungsplan, Abschöpfung\n(nicht nach unter 20\nJahren) oder\nSanierungsplan. Antrag ohne\nZögern, spätestens nach 60\nTagen.", .ende, "NOR40236931", linkE `antragspflichtig⟩
+  | .aussergericht => ⟨"aussergericht", "Einigung am besten\nschriftlich festhalten. Sie\nbindet nur, wer zustimmt.\nSchuldenberatung hilft.", .ende, "NOR40236931", linkE `antragspflicht⟩
+  | .unternehmen => ⟨"unternehmen-b", "Offen: Das Landesgericht\nist zuständig.\nZahlungsplan, Abschöpfung\n(nicht nach unter 20\nJahren) oder\nSanierungsplan. Antrag ohne\nZögern, spätestens nach 60\nTagen.", .ende, "NOR40236931", linkE `antragspflicht⟩
   | .unternehmenSperre => ⟨"uSperre", "Offen: Zahlungsplan\nunzulässig, Abschöpfung\nkann ein Gläubiger\nverhindern; Sanierungsplan\nprüfen. Landesgericht.\nAntrag ohne Zögern,\nspätestens nach 60 Tagen.", .ende, "NOR40236981", linkS `inZehnJahren⟩
   | .sperre => ⟨"sperre", "Offen: Ein neuer\nZahlungsplan ist wohl\nunzulässig. Andere Wege mit\nSchuldenberatung prüfen.\nAntrag trotzdem nicht\naufschieben (60 Tage).", .ende, "NOR40236981", linkS `inZehnJahren⟩
   | .zahlungsplan => ⟨"zahlungsplan", "Antrag beim Bezirksgericht\nmit Zahlungsplan: Quote\nnach drei Jahren Einkommen,\nbis sieben Jahre Zeit.\nZugleich die Abschöpfung\nbeantragen. Belege mit der\nBeratung.", .ende, "NOR40236981", linkS `Angebot.genuegt⟩
   | .ohneEinkommen => ⟨"ohneEinkommen", "Zahlungsplan auch ohne\nZahlungen möglich. Zugleich\ndie Abschöpfung beantragen.\nKosten und Belege mit der\nBeratung vorbereiten.", .ende, "NOR40236981", linkS `Angebot.genuegt⟩
-  | .nachfragen => ⟨"nachfragen", "Unklar: Zur Schulden-\nberatung. Den Antrag beim\nGericht nicht aufschieben.", .ende, "NOR40236931", linkE `antragspflichtig⟩
+  | .nachfragen => ⟨"nachfragen", "Unklar: Zur Schulden-\nberatung. Den Antrag beim\nGericht nicht aufschieben.", .ende, "NOR40236931", linkE `antragspflicht⟩
 
 /-! ## Bild 2: Der Zahlungsplan scheitert -/
 
