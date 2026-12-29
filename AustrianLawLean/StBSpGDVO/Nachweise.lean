@@ -2,7 +2,7 @@ import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
 
 /-!
-# Steiermärkische Bergsportgesetz-Durchführungsverordnung: Mindestversicherungssumme und Nachweise bei Aufnahme der Tätigkeit (§§ 2, 42, 43, 45)
+# Steiermärkische Bergsportgesetz-Durchführungsverordnung: Mindestversicherungssumme und Nachweise bei Aufnahme der Tätigkeit (§§ 2, 42, 45)
 
 Keine Rechtsauskunft. Siehe README.
 
@@ -27,7 +27,7 @@ Zitate (wörtlich):
 * **§ 43 Abs 1** betrifft Bergwanderführerinnen und Bergwanderführer mit denselben sechs Nachweisen; die Absätze 2 bis 5 sind gleich
   gefasst (Wortlaut geprüft, nicht gesondert modelliert).
 
-RIS-Judikatur: Keine eigene Abfrage; eine Suche nach dem Titel im Topic-Index ergab keinen Rechtssatz (Vwgh, Lvwg, Vfgh).
+RIS-Judikatur: Keine Abfrage nach Normen; eine Titelsuche (Vwgh, Lvwg, Vfgh) ergab keinen Rechtssatz.
 
 ## Geltungsbeginn
 
@@ -41,16 +41,19 @@ gibt `nachweisAm` `none`. Übergangsbestimmungen gibt es nicht.
    tatsächlich deckt (Jahreshöchstgrenze, Selbstbehalt), sagt der Text nicht; das Modell prüft nur die Summe.
 2. **Europäischer Berufsausweis (§ 42 Abs 4)**: Der Text sagt, Inhaber eines gültigen Europäischen Berufsausweises „unterliegen keiner
    Nachweispflicht“. Ob die Haftpflicht nach
-   Abs 5 Satz 2 („Jedenfalls nachzuweisen …“) trotzdem gilt, sagt er nicht. Das Modell gibt in diesem Fall `offen`, wenn die
-   Versicherung fehlt; mit Versicherung ist es `keinePflicht`. Kein Satz entscheidet die offene Frage.
+   Abs 5 Satz 2 („Jedenfalls nachzuweisen …“) trotzdem gilt, sagt er nicht. Abs 5 betrifft nur die neuerliche Anzeige: Bei der ersten befreit Abs 4
+   auch von Abs 1 Z 6 (`keinePflicht`); bei einer neuerlichen ohne Versicherung bleibt es `offen`.
 3. **Wesentliche Änderung (§ 42 Abs 5)** ist eine Wertung (Eingabe), keine Tatsache.
-4. **Formelle Anerkennung (§ 42 Abs 2)** ist eine Wertung je Nachweis; das Modell fasst sie zu einer Eingabe zusammen.
-   Das ist eine Vereinfachung: jede Anerkennung einzeln würde sich nicht anders verhalten, weil eine fehlende oder offene
-   Anerkennung nur ein `offen` oder `unvollstaendig` ergibt.
+4. **Neuerliche Anzeige (§ 42 Abs 5)**: Sie verlangt die „erforderlichen“ Nachweise, ohne zu sagen, welche. Fehlt bei wesentlicher
+   Änderung ein anderer als der Versicherungsnachweis oder die Anerkennung, ist es `offen`. Auch ohne wesentliche Änderung bleibt die
+   Versicherung nachzuweisen; ob deren Anerkennung nach Abs 2 nötig ist, sagt der Text nicht (ohne `ja`: `offen`).
+5. **Formelle Anerkennung (§ 42 Abs 2)** ist eine Wertung je Nachweis; das Modell fasst sie zu einer Eingabe zusammen.
+   Das ist eine Vereinfachung (Annahme).
 
 ## Nicht modelliert
 
 * § 42 Abs 3 (Originale, Kopien, Beglaubigung, Übersetzungen): Form der Vorlage, keine Rechtsfolge außer dem Verlangen der Behörde.
+* § 43 (Bergwanderführer, gleich gefasst; nicht gesondert modelliert).
 * § 1 bis 41 außer den in `StBSpGDVO/Ausbildung.lean` modellierten §§ 7, 8 und 12 (Ausbildung, Prüfung, Lehrpläne, Anerkennung).
 * §§ 42 Abs 1 Z 2 bis 5 als Ausweis des Berufsrechts im Herkunftsland: die Inhalte dieser Nachweise sind Fachfragen (Befähigung,
   Berufspraxis), nur das Vorliegen wird geprüft.
@@ -58,6 +61,7 @@ gibt `nachweisAm` `none`. Übergangsbestimmungen gibt es nicht.
 
 ## Sätze
 -/
+-- Modultabelle: §§ 2, 42 StBSpG-DVO (Versicherungssumme, Nachweise bei Aufnahme der Tätigkeit) | `stmk_mindestsumme_grenze`, `fehlender_nachweis_schlaegt_offen`
 
 namespace AustrianLawLean.StBSpGDVO.Nachweise
 
@@ -116,23 +120,23 @@ inductive Nachweis where
   | offen
   deriving DecidableEq, Repr
 
-/-- § 42 Abs 1, 2, 4 und 5 (Lesart, siehe Kopf). Die Reihenfolge: Europäischer Berufsausweis, dann die Versicherung (Satz 2 gilt
-bei jeder Anzeige), dann bei der ersten Aufnahme alle Nachweise und die Anerkennung; bei einer neuerlichen Anzeige ohne
-wesentliche Änderung genügt die Versicherung, mit wesentlicher Änderung gilt dasselbe wie bei der ersten Aufnahme. -/
+/-- § 42 Abs 1, 2, 4 und 5 (Lesart, siehe Kopf). Die Reihenfolge: Europäischer Berufsausweis, dann die Versicherung (bei der ersten
+Anzeige Abs 1 Z 6, bei der neuerlichen Abs 5 Satz 2), dann bei der ersten Aufnahme alle Nachweise und die Anerkennung; bei einer
+neuerlichen Anzeige ist ein Mangel außer bei der Versicherung `offen` (Kopf, Nr. 4). -/
 def nachweis (a : Anzeige) : Nachweis :=
   if !a.anderesLandOderStaat then .nichtAnwendbar
-  else if a.europaeischerBerufsausweis then (if a.versicherung then .keinePflicht else .offen)
+  else if a.europaeischerBerufsausweis then (if a.versicherung || a.erstmalig then .keinePflicht else .offen)
   else if !a.versicherung then .unvollstaendig
   else
     match (if a.erstmalig then ja else a.wesentlicheAenderung) with
-    | nein => .vollstaendig
+    | nein => (match a.anerkannt with | ja => .vollstaendig | _ => .offen)
     | ja =>
       if !(a.staatsangehoerigkeit && a.befaehigung && a.ausbildungsnachweis && a.niederlassung && a.berufspraxis) then
-        .unvollstaendig
+        (if a.erstmalig then .unvollstaendig else .offen)
       else
         match a.anerkannt with
         | ja => .vollstaendig
-        | nein => .unvollstaendig
+        | nein => (if a.erstmalig then .unvollstaendig else .offen)
         | offen => .offen
     | offen =>
       if !(a.staatsangehoerigkeit && a.befaehigung && a.ausbildungsnachweis && a.niederlassung && a.berufspraxis) then
@@ -148,12 +152,11 @@ def nachweisAm (stichtag : Datum) (a : Anzeige) : Option Nachweis :=
 
 /-! ## Sätze -/
 
-/-- **Satz (Mindestsumme):** Eine Versicherung unter 10 Millionen Euro (1.000.000.000 Cent) erfüllt § 2 nicht; genau diese Summe
-erfüllt ihn. -/
-theorem stmk_mindestsumme_grenze : summeAusreichend 999999999 = false ∧ summeAusreichend 1000000000 = true := by
-  decide
+/-- **Satz (Mindestsumme):** Eine Versicherung genügt § 2 genau dann, wenn sie mindestens 10 Millionen Euro (1.000.000.000 Cent) deckt. -/
+theorem stmk_mindestsumme_grenze (s : Nat) : summeAusreichend s = true ↔ 1000000000 ≤ s := by
+  exact decide_eq_true_iff
 
-/-- **Satz (Haftpflicht gilt bei jeder Anzeige):** Ohne Versicherungsschutz ist der Nachweis `unvollstaendig`, wenn kein gültiger
+/-- **Satz (ohne Versicherung unvollständig):** Ohne Versicherungsschutz ist der Nachweis `unvollstaendig`, wenn kein gültiger
 Europäischer Berufsausweis vorliegt und § 42 anwendbar ist. -/
 theorem ohne_versicherung_unvollstaendig (a : Anzeige) (hw : a.anderesLandOderStaat = true)
     (h : a.europaeischerBerufsausweis = false) (hv : a.versicherung = false) :
@@ -168,11 +171,13 @@ theorem ebA_befreit (a : Anzeige) (hw : a.anderesLandOderStaat = true) (h : a.eu
   unfold nachweis
   simp [hw, h, hv]
 
-/-- **Satz (feststehend schlägt offen):** Fehlt bei der ersten Anzeige die Staatsangehörigkeit (ein Nachweis), ist das Ergebnis
+/-- **Satz (feststehend schlägt offen):** Fehlt bei der ersten Anzeige einer der Nachweise Z 1 bis 5, ist das Ergebnis
 `unvollstaendig`, auch wenn die Anerkennung offen ist. -/
 theorem fehlender_nachweis_schlaegt_offen (a : Anzeige) (hw : a.anderesLandOderStaat = true)
     (h1 : a.europaeischerBerufsausweis = false) (h2 : a.versicherung = true)
-    (h3 : a.erstmalig = true) (h4 : a.staatsangehoerigkeit = false) : nachweis a = .unvollstaendig := by
+    (h3 : a.erstmalig = true)
+    (h4 : (a.staatsangehoerigkeit && a.befaehigung && a.ausbildungsnachweis && a.niederlassung && a.berufspraxis) = false) :
+    nachweis a = .unvollstaendig := by
   unfold nachweis
   simp [hw, h1, h2, h3, h4]
 
@@ -197,8 +202,14 @@ example : nachweis { musterAnzeige with anerkannt := offen } = .offen := by deci
 example : nachweis { musterAnzeige with europaeischerBerufsausweis := true, berufspraxis := false } = .keinePflicht := by
   decide
 
-/-- Beispiel (Europäischer Berufsausweis ohne Versicherung): offen, Lesart nicht entschieden. -/
-example : nachweis { musterAnzeige with europaeischerBerufsausweis := true, versicherung := false } = .offen := by decide
+/-- Beispiel (Europäischer Berufsausweis ohne Versicherung): bei der ersten Anzeige keine Pflicht, bei einer neuerlichen offen. -/
+example : nachweis { musterAnzeige with europaeischerBerufsausweis := true, versicherung := false } = .keinePflicht := by decide
+
+example : nachweis { musterAnzeige with europaeischerBerufsausweis := true, versicherung := false, erstmalig := false } = .offen := by
+  decide
+
+/-- Beispiel (neuerliche Anzeige, wesentliche Änderung, Nachweis fehlt): offen, weil nur die „erforderlichen“ verlangt sind. -/
+example : nachweis { musterAnzeige with erstmalig := false, wesentlicheAenderung := ja, berufspraxis := false } = .offen := by decide
 
 /-- Beispiel (Steirer): § 42 gilt nicht für Personen aus der Steiermark selbst. -/
 example : nachweis { musterAnzeige with anderesLandOderStaat := false, berufspraxis := false } = .nichtAnwendbar := by decide

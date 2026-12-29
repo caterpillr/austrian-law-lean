@@ -11,7 +11,8 @@ Fassung: RIS, Landesrecht Niederösterreich, Stand 29. Dezember 2026 (Gesetzesnu
 Modelliert ist die Fassung ab 18. November 2020 für § 15 (`LNO40052094`) und § 28 (`LNO40020086`, seit 8. Juni 2016; die
 Verweise in § 28 Abs 1 zielen auf die Gliederung des § 15 ab 18. November 2020). § 26 (`LNO40005859`), § 26b (`LNO40005861`) und
 § 26c (`LNO40005862`) gelten seit 1. Jänner 2015 in diesem Wortlaut. Für Stichtage vor dem 18. November 2020 gibt das Modell
-für Schischulen und Bergführer kein Urteil (`nichtGeregelt`), weil die frühere Fassung von § 15 (bis 17. November 2020) nicht gelesen ist.
+für Schischulen und Bergführer kein Urteil (`nichtGeregelt`), weil die frühere Fassung von § 15 (bis 17. November 2020) nicht
+modelliert ist.
 
 Zitate (wörtlich, Fassung 29. Dezember 2026):
 * **§ 15 Abs 1**: „Der Betrieb einer Schischule bedarf der Bewilligung der Bezirksverwaltungsbehörde.“
@@ -31,8 +32,9 @@ Rechtsprechung (nur Fundstelle, nicht ausgewertet): LVwG Niederösterreich, AV-1
 ECLI:AT:LVWGNI:2023:LVwG.AV.1262.001.2022) zu § 1 und LVwG AV-1001/001-2017 (19. 10. 2018, ECLI:AT:LVWGNI:2018:LVwG.AV.1001.001.2017)
 zu §§ 11 und 12. Diese Bestimmungen sind hier nicht modelliert. VwGH 21. 3. 2001, 99/10/0155 (ECLI:AT:VWGH:2001:1999100155.X01 und .X02) zu § 28 Abs 2 in der Fassung LGBl. 5710-1, also vor
 der hier modellierten Fassung: die fachliche Befähigung war damals an eine Ausbildung nach einer Verordnung von 1979 gebunden.
-Das Modell übernimmt diesen Abs 2 nicht (siehe Nicht modelliert). Für Stichtage vor dem 1. Jänner 2015 (Fassung § 26 und § 26b) gibt es keine Aussage; das Modell prüft das nicht. Weitere Treffer der Abfrage (LVwG „SportG NÖ 1997“, neun;
-VwGH „SportG NÖ 1991“, zwei) sind nicht gelesen.
+Das Modell übernimmt diesen Abs 2 nicht (siehe Nicht modelliert). Weitere Treffer der Abfrage (LVwG „SportG NÖ 1997“, neun;
+VwGH „SportG NÖ 1991“, zwei) sind nicht gelesen. Für Stichtage vor dem 1. Jänner 2015 (Fassung § 26 und § 26b) gibt
+`schilehrerNichtAusgeschlossen` `offen` und `helmWinter` `none`.
 
 ## Geltungsbeginn
 
@@ -67,7 +69,7 @@ Schischulbewilligungen; sie wären eine Eingabe.
 * § 20 (Fortbetriebsrecht nach dem Tod, Fristen von zwei Monaten und fünf Wintersaisonen, Geschäftsführer-Monat): Fristen sind nicht über den
   Fristen-Baustein gerechnet; Modellierung ausstehend.
 * § 26 Abs 2 (Ausbildungsinhalte, Katalog) und Abs 3 (Verordnung der Landesregierung, nicht gelesen); § 26 Abs 1 nur als notwendige Bedingung (siehe `schilehrerNichtAusgeschlossen`).
-* § 26a (Sorgfalt im Wintersport, allgemein), § 26c (Helmpflicht Radsport: Eingabe, nicht modelliert).
+* § 26a (Sorgfalt im Wintersport, allgemein), § 26c (Helmpflicht Radsport).
 * §§ 22 bis 25 (NÖ Schilehrerverband), § 27 (Begriff der Bergführertätigkeit), § 28 Abs 2 bis 5 (Anlage A.7, Niederlassung in anderen Staaten), §§ 29, 30 (Fortbildung, Erlöschen).
 * §§ 30a bis 30i (Berufsanerkennung nach EU-Recht), § 31 (Ehrungen), § 32 (Strafen bis 2.200 Euro), § 35, § 36 (Schlussbestimmungen).
 
@@ -76,6 +78,7 @@ Schischulbewilligungen; sie wären eine Eingabe.
 Die Bergführerbefugnis verlangt die Eingaben der Schischulbewilligung, bis auf den Sammelplatz und das Alter. Das Modell führt beide
 Funktionen mit demselben Eingabetyp (`Bewerber`); die Funktion für Bergführer liest das Geburtsdatum nicht.
 -/
+-- Modultabelle: §§ 15, 26, 26b, 28 NÖ Sportgesetz (Schischule, Schilehrer, Helm, Bergführer) | `alter_schlaegt_offen`, `haftpflicht_schlaegt_offen`
 
 namespace AustrianLawLean.NOeSportG.Befugnisse
 
@@ -111,7 +114,8 @@ structure Bewerber where
   zuverlaessig : Wertung
   /-- § 15 Abs 2 Z 5: körperliche Eignung. -/
   koerperlichGeeignet : Wertung
-  /-- § 15 Abs 2 Z 6 und Abs 3: fachliche Befähigung durch die Abschlussprüfung nach Anlage A.8 (Bergführer: Anlage A.7, § 28 Abs 2). -/
+  /-- § 15 Abs 2 Z 6 und Abs 3: fachliche Befähigung durch die Abschlussprüfung nach Anlage A.8 (Bergführer: Anlage A.7, § 28 Abs 2).
+  `ja` auch, wenn die Ausübung nach den §§ 30a, 30b wegen anerkannter Ausbildungsnachweise zu gestatten ist (nicht modelliert). -/
   fachlichBefaehigt : Wertung
   /-- § 15 Abs 2 Z 6: „praktische Betätigung“ (Wortlaut: „fachliche Befähigung und praktische Betätigung“). -/
   praktischeBetaetigung : Wertung
@@ -148,20 +152,24 @@ def bergfuehrer (b : Bewerber) (stichtag : Datum) : Ergebnis :=
     | nein => .nein
     | offen => .offen
 
+/-- § 26 und § 26b gelten in diesem Wortlaut seit 1. Jänner 2015. -/
+def ab2015 : Datum := ⟨2015, 1, 1⟩
+
 /-- § 26 Abs 1 („dürfen nur … zugelassen werden, die …“): Die Bedingungen sind notwendig, nicht hinreichend. Das Ergebnis sagt
 daher nur, ob das Alter (feststehend, `nein` bei Unterschreitung) oder die Verläßlichkeit (Wertung) der Zulassung entgegensteht.
 Ein `ja` heißt „steht nicht entgegen“, nicht „ist zugelassen“. Die Vollendung zählt ab dem Geburtstag. -/
 def schilehrerNichtAusgeschlossen (geburt stichtag : Datum) (verlaesslich : Wertung) : Wertung :=
-  if Datum.vollendetAmAnfang geburt stichtag 17 then verlaesslich else nein
+  if Datum.lt stichtag ab2015 then offen
+  else if Datum.vollendetAmAnfang geburt stichtag 17 then verlaesslich else nein
 
 /-- § 26b (Lesart, siehe Kopf Nr. 5): Die Erziehungsberechtigten und Begleitpersonen müssen dafür sorgen, dass Minderjährige unter
 15 beim Befahren von Schipisten und pistenähnlichem freien Gelände einen Helm tragen. Ergebnis: die Pflicht besteht. -/
-def helmWinter (geburt stichtag : Datum) (befaehrt : Bool) : Bool :=
-  befaehrt && !Datum.vollendetAmAnfang geburt stichtag 15
+def helmWinter (geburt stichtag : Datum) (befaehrt : Bool) : Option Bool :=
+  if Datum.lt stichtag ab2015 then none else some (befaehrt && !Datum.vollendetAmAnfang geburt stichtag 15)
 
 /-! ## Sätze -/
 
-/-- **Satz (Alter ist für Bergführer ohne Wirkung):** Das Geburtsdatum ändert das Ergebnis der Bergführerbefugnis nicht,
+/-- **Satz (Alter ist für Bergführer ohne Wirkung; entfaltet nur die Definition):** Das Geburtsdatum ändert das Ergebnis der Bergführerbefugnis nicht,
 weil § 28 Abs 1 die Z 3 nicht nennt. -/
 theorem bergfuehrer_alter_ohne_wirkung (b : Bewerber) (g stichtag : Datum) :
     bergfuehrer b stichtag = bergfuehrer { b with geburt := g } stichtag := by
@@ -183,17 +191,19 @@ theorem haftpflicht_schlaegt_offen (b : Bewerber) (stichtag : Datum) (hfass : Da
 
 /-- **Satz (Schilehrer vor dem 17. Geburtstag):** Vor der Vollendung des 17. Lebensjahres steht der Zulassung `nein` entgegen,
 unabhängig von der Verläßlichkeit. -/
-theorem schilehrer_vor_17 (geburt stichtag : Datum) (w : Wertung) (h : Datum.vollendetAmAnfang geburt stichtag 17 = false) :
+theorem schilehrer_vor_17 (geburt stichtag : Datum) (w : Wertung) (hf : Datum.lt stichtag ab2015 = false)
+    (h : Datum.vollendetAmAnfang geburt stichtag 17 = false) :
     schilehrerNichtAusgeschlossen geburt stichtag w = nein := by
   unfold schilehrerNichtAusgeschlossen
-  simp [h]
+  simp [hf, h]
 
 /-- **Satz (Helmpflicht endet mit dem 15. Geburtstag, Lesart):** Ist das 15. Lebensjahr am Stichtag vollendet, besteht keine Pflicht
 nach § 26b, auch beim Befahren einer Piste. -/
-theorem helm_nach_15 (geburt stichtag : Datum) (befaehrt : Bool) (h : Datum.vollendetAmAnfang geburt stichtag 15 = true) :
-    helmWinter geburt stichtag befaehrt = false := by
+theorem helm_nach_15 (geburt stichtag : Datum) (befaehrt : Bool) (hf : Datum.lt stichtag ab2015 = false)
+    (h : Datum.vollendetAmAnfang geburt stichtag 15 = true) :
+    helmWinter geburt stichtag befaehrt = some false := by
   unfold helmWinter
-  simp [h]
+  simp [hf, h]
 
 /-! ## Beispiele -/
 
@@ -233,12 +243,14 @@ example : schilehrerNichtAusgeschlossen ⟨2009, 6, 1⟩ ⟨2026, 6, 1⟩ ja = j
 example : schilehrerNichtAusgeschlossen ⟨2009, 6, 2⟩ ⟨2026, 6, 1⟩ ja = nein := by decide
 
 /-- Beispiel (Helm): ein Kind, das am 14. Juni 2026 Ski fährt, braucht den Helm; am 15. Geburtstag nicht mehr (Lesart). -/
-example : helmWinter ⟨2012, 6, 14⟩ ⟨2026, 6, 14⟩ true = true := by decide
+example : helmWinter ⟨2012, 6, 14⟩ ⟨2026, 6, 14⟩ true = some true := by decide
 
-example : helmWinter ⟨2011, 6, 14⟩ ⟨2026, 6, 14⟩ true = false := by decide
+example : helmWinter ⟨2011, 6, 14⟩ ⟨2026, 6, 14⟩ true = some false := by decide
+
+example : helmWinter ⟨2005, 6, 14⟩ ⟨2014, 12, 31⟩ true = none := by decide
 
 /-- Beispiel (Helm, Vortag des 15. Geburtstags): am 14. Juni 2026 besteht die Pflicht, wenn der 15. Geburtstag am 15. Juni ist. -/
-example : helmWinter ⟨2011, 6, 15⟩ ⟨2026, 6, 14⟩ true = true := by decide
+example : helmWinter ⟨2011, 6, 15⟩ ⟨2026, 6, 14⟩ true = some true := by decide
 
 /-- Beispiel (Schischule, Vortag des 24. Geburtstags): 2002-06-02 Geborene sind am 1. Juni 2026 noch 23 Jahre alt. -/
 example : bewilligung (musterBewerber ⟨2002, 6, 2⟩) ⟨2026, 6, 1⟩ = .nein := by decide

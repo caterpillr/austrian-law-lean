@@ -28,10 +28,10 @@ theorem frage_bergfuehrer_20 :
     bergfuehrer (musterBewerber ⟨2006, 1, 15⟩) ⟨2026, 6, 1⟩ = .ja := by
   decide
 
-/-- **Frage:** Ihr Kind ist 14 Jahre alt und fährt im Winter auf einer Schipiste. Müssen Sie dafür sorgen, dass es einen Helm trägt?
+/-- **Frage:** Ihr Kind ist 14 Jahre alt und fährt im Winter in Niederösterreich auf einer Schipiste. Müssen Sie dafür sorgen, dass es einen Helm trägt?
 **Antwort:** Ja. Erziehungsberechtigte und Begleitpersonen müssen sicherstellen, dass Minderjährige bis zum vollendeten 15. Lebensjahr
 einen Helm tragen (§ 26b NÖ Sportgesetz). Ob die Pflicht am Geburtstag selbst endet, ist eine Lesart (siehe Modul). -/
-theorem frage_helm_14 : helmWinter ⟨2012, 6, 14⟩ ⟨2026, 6, 14⟩ true = true := by
+theorem frage_helm_14 : helmWinter ⟨2012, 6, 14⟩ ⟨2026, 6, 14⟩ true = some true := by
   decide
 
 end AustrianLawLean.Fragen.NOeSportG

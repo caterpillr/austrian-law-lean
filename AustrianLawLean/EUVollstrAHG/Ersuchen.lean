@@ -27,7 +27,7 @@ Zitate (Wortlaut der geltenden Fassung):
 * Das Gesetz gilt für Ersuchen ab 1. Jänner 2012 (§ 22 Abs 1). Für ältere Ersuchen gilt das EG-VAHG, dessen Regeln hier nicht gelesen sind:
   jede Funktion gibt dort `offen` oder `nein` für „dieses Gesetz gilt nicht“ (`geltungAb2012`), nie eine Aussage über das alte Recht.
 * § 15 Abs 3 und die Altersgrenzen des § 15 Abs 2 gelten in der Fassung seit 1. Jänner 2012 (`NOR40133623`); die Fassung ab 2012 ist
-  die einzige, die der RIS-Abruf vom 29. Dezember 2026 für § 15 zeigt.
+  die einzige, die der RIS-Stand vom 29. Dezember 2026 für § 15 zeigt.
 
 ## Lesarten
 
@@ -39,6 +39,9 @@ Zitate (Wortlaut der geltenden Fassung):
 * **Die Zehnjahresgrenze** (§ 15 Abs 2 Satz 4) gilt nach dem Wortlaut „in diesen Fällen“, also bei Aufschub oder Anfechtung. Die
   ersuchte Behörde ist dann „nicht verpflichtet“ zu helfen; das Modell nennt das `nicht verpflichtet`, nicht „verboten“. Ohne Aufschub
   und ohne Anfechtung entfällt die Ausnahme (`nein`).
+
+* **Annahmen:** Das Alter nach Satz 4 wird am Tag des Ersuchens ab Fälligkeit gemessen (der Text nennt den Stichtag nicht). Ist eine
+  Anfechtung noch anhängig, hat die Fünfjahresfrist nicht begonnen; dafür hat `fuenfJahresAblehnung` keine Eingabe.
 
 ## Befunde
 
@@ -57,7 +60,7 @@ Zitate (Wortlaut der geltenden Fassung):
 
 ## Rechtsprechung
 
-Titelsuche „EU-Vollstreckungsamtshilfegesetz“ beim VwGH, LVwG und VfGH: kein Treffer (Nachtabruf, 29. Dezember 2026). Zu § 15 sind keine
+Titelsuche „EU-Vollstreckungsamtshilfegesetz“ beim VwGH, LVwG und VfGH: kein Treffer (29. Dezember 2026). Zu § 15 sind keine
 Rechtssätze gelesen; keine Lesart wird darauf gestützt.
 
 ## Funktionen
@@ -127,8 +130,8 @@ theorem fuenf_jahre_anfechtung :
       fuenfJahresAblehnung ⟨2026, 6, 2⟩ ⟨2021, 6, 1⟩ = .ja ∧
       fuenfJahresAblehnung ⟨2026, 6, 1⟩ ⟨2016, 6, 1⟩ = .ja := by decide
 
-/-- Zehn-Jahres-Grenze mit Aufschub: fällig am 1. Juni 2010; am 1. Juni 2020 noch nicht „älter als zehn Jahre“, am 2. Juni 2020 schon, und
-    dann ist die Behörde nicht verpflichtet (`nein` heißt dort: die Ausnahme greift nicht; ob geholfen wird, entscheidet Satz 1). Ist der
+/-- Zehn-Jahres-Grenze mit Aufschub: fällig am 1. Juni 2010. Am 1. Juni 2020 ist der Anspruch noch nicht „älter als zehn Jahre“ (`nein`, die
+    Ausnahme greift nicht; ob geholfen wird, entscheidet Satz 1), am 2. Juni 2020 schon (`ja`, die Behörde ist nicht verpflichtet). Ist der
     Aufschub offen, bleibt es `offen`. -/
 theorem euv_zehn_jahre_grenze :
     nichtVerpflichtetZehnJahre ⟨2020, 6, 1⟩ ⟨2010, 6, 1⟩ .ja .nein = .nein ∧

@@ -11,6 +11,8 @@ gilt in diesem Wortlaut seit ihrer Kundmachung am 13. November 2023 (§ 45, `LST
 Die Paragraphen dieses Moduls: § 7 (`LST40031403`), § 8 (`LST40031404`), § 12 (`LST40031408`).
 
 Zitate (wörtlich):
+* **§ 6 Abs 1**: Die weiterführende Ausbildung umfasst Felsklettern II („mindestens 7 Tagen“), Theorie (3 Tage), Freeriden (7 Tage),
+  Schihochtouren-Durchquerung (6 Tage) und Hochtouren II (10 Tage), zusammen 33 Tage.
 * **§ 7**: „Die Gesamtdauer des Ausbildungslehrganges hat mindestens 90 Tage zu betragen. Davon umfasst die Ausbildung zur Berg- und
   Schiführeranwärterin/zum Berg- und Schiführeranwärter mindestens 60 Tage und die weiterführende Ausbildung zur Berg- und
   Schiführerin/zum Berg- und Schiführer zusätzlich mindestens 30 Tage.“
@@ -24,8 +26,7 @@ Zitate (wörtlich):
   Prüfungsgegenstand höchstens zweimal wiederholt werden. Wurde die Leistung in mehr als einem Prüfungsgegenstand mit „nicht
   genügend“ beurteilt, so ist die gesamte Prüfung zu wiederholen.“
 
-RIS-Judikatur: Eine Suche nach dem Titel im Topic-Index ergab keinen Rechtssatz (Vwgh, Lvwg, Vfgh); eine eigene Abfrage nach
-Normen ist nicht gemacht.
+RIS-Judikatur: Eine Titelsuche (Vwgh, Lvwg, Vfgh) ergab keinen Rechtssatz; eine Abfrage nach Normen ist nicht gemacht.
 
 ## Geltungsbeginn
 
@@ -35,24 +36,24 @@ diesem Tag ergibt `folgeAm` `none` (keine Aussage; die Verordnung galt nicht). D
 
 ## Annahmen und Lesarten
 
-1. **„Tage“ (§ 7)** sind Ausbildungstage. Der Text sagt nicht, ob ein Tag mit Teilnahme am Vormittag gilt; das Modell zählt Tage als
-   Zahlen, die die Stelle liefert (Eingabe).
+1. **„Tage“ (§ 7)** sind Ausbildungstage. Der Text sagt nicht, wie angebrochene Tage zählen; das Modell zählt Tage als
+   Zahlen, die die Stelle liefert (Eingabe). Für den weiterführenden Teil verlangen die Kurse des § 6 Abs 1
+   zusammen 33 Tage; die 30 Tage des § 7 sind daneben nur eine Untergrenze.
 2. **„Davon … zusätzlich“ (§ 7)**: Die weiterführende Ausbildung kommt zu den 60 Tagen der Anwärterausbildung hinzu. Daraus folgt die
    Gesamtdauer von 90 Tagen; der Satz über 90 Tage ist deshalb nicht zusätzlich geprüft, sondern folgt (Satz unten).
 3. **„innerhalb von 1 Stunde und 45 Minuten“ (§ 8 Abs 2 Z 1)**: Lesart „nicht länger als“ (105 Minuten sind noch innerhalb). Der
    Text sagt nicht, ob Pausen oder Zeitnahme zählen; die Zeit ist eine Eingabe.
 4. **§ 12 Abs 4 „höchstens zweimal wiederholt“**: Gezählt werden die bisherigen Wiederholungen dieses Gegenstandes. Ist die Zahl 2
    erreicht, folgt keine weitere Wiederholung dieses Gegenstandes (`folge`, Wiederholung nach der Einzelprüfung).
-5. **Nach einer Gesamtwiederholung** (§ 12 Abs 4 Satz 3 Z 1 regelt den Fall, dass die Leistung bei dieser Wiederholungsprüfung nur in
-   einem Gegenstand mit ‚nicht genügend‘ bewertet wird; dann kann die Prüfung in diesem Gegenstand noch einmal wiederholt werden):
-   Ob ‚diese Wiederholungsprüfung‘ die Gesamtwiederholung meint und ob die Zählung je Gegenstand dabei neu beginnt, sagt der Text
-   nicht. Für den Fall ‚ein Gegenstand nicht genügend‘ nach einer Gesamtwiederholung gibt `folgeNachGesamt` daher `offen`.
+5. **Nach einer Gesamtwiederholung** (§ 12 Abs 4 Satz 3 Z 1: „so kann die Prüfung in diesem Gegenstand noch einmal wiederholt werden“,
+   ‚diese Wiederholungsprüfung‘ ist die in Satz 2 angeordnete): Ist genau ein Gegenstand „nicht genügend“, darf er noch einmal
+   wiederholt werden. Was gilt, wenn auch diese Wiederholung scheitert, sagt der Text nicht (`offen`).
 
 ## Nicht modelliert
 
 * § 7 Aufbau in Abschnitten; § 8 Abs 2 Z 2 bis 4 und Abs 3 (Schitechnik, Eisklettern, Felsklettern, Tourenbericht): Grade und Mengen
   des Eignungstests, nicht modelliert (eigener Schritt; § 8 Abs 3 Z 5 nennt Mengen an Touren und Höhen).
-* §§ 1 bis 6, 9 bis 11, 13 bis 41 außer den modellierten §§ 7, 8, 12 (Lehrgänge, Prüfung, Anerkennung, Abzeichen): Lehrstoff,
+* §§ 1 bis 6 (§ 6 Abs 1 nur als Mindesttage, Abs 2 die 14-tägige Praxis nicht), 9 bis 11, 13 bis 41 außer den modellierten §§ 7, 8, 12 (Lehrgänge, Prüfung, Anerkennung, Abzeichen): Lehrstoff,
   Ausschreibung, Zulassung. § 10 Abs 2 verweist auf § 4 StBSpG (nicht gelesen) und § 6 Abs 2 (Praxis, hier nicht modelliert).
 * § 11 (Prüfung, Protokoll) und § 12 Abs 1 und 3 (Notenstufen, Zeugnis): Verfahren.
 * §§ 34 bis 41 (Anerkennung): eigener Schritt, Lehrgänge nach dem Bundessportakademiengesetz.
@@ -60,6 +61,7 @@ diesem Tag ergibt `folgeAm` `none` (keine Aussage; die Verordnung galt nicht). D
 
 ## Sätze
 -/
+-- Modultabelle: §§ 6 Abs 1, 7, 8, 12 StBSpG-DVO (Ausbildungsdauer, Eignungstest, Prüfungsfolge) | `gesamt_mindestens_90`, `zwei_nicht_genuegend_ganze`
 
 namespace AustrianLawLean.StBSpGDVO.Ausbildung
 
@@ -77,9 +79,10 @@ inductive Note where
   | nichtGenuegend
   deriving DecidableEq, Repr
 
-/-- § 7 Satz 2 und 3: Anwärterausbildung mindestens 60 Tage, weiterführende Ausbildung zusätzlich mindestens 30 Tage. -/
+/-- § 7 und § 6 Abs 1: Anwärterausbildung mindestens 60 Tage, weiterführende Ausbildung zusätzlich mindestens 33 Tage (Summe der
+Kurse des § 6 Abs 1; § 7 allein nennt 30). Notwendige Bedingung, nicht die ganze Ausbildung. -/
 def dauerOk (anwaerter weiterfuehrend : Nat) : Bool :=
-  60 ≤ anwaerter && 30 ≤ weiterfuehrend
+  60 ≤ anwaerter && 33 ≤ weiterfuehrend
 
 /-- § 8 Abs 1: der Eignungstest umfasst „in Summe“ (Winter- und Sommertest zusammen) mindestens fünf Tage. -/
 def eignungstestOk (tage : Nat) : Bool :=
@@ -99,8 +102,7 @@ inductive Folge where
   | ganzeWiederholen
   /-- Genau ein Gegenstand ist „nicht genügend“, er ist bereits zweimal wiederholt worden (§ 12 Abs 4). -/
   | keineWiederholungMehr
-  /-- Ein Gegenstand „nicht genügend“ nach einer Gesamtwiederholung: Der Text sagt nicht, ob § 12 Abs 4 Satz 3 Z 1 die Zählung
-  fortführt (Kopf, Nr. 5). -/
+  /-- Auch die weitere Wiederholung nach der Gesamtwiederholung ist gescheitert: nicht geregelt (Kopf, Nr. 5). -/
   | offen
   deriving DecidableEq, Repr
 
@@ -115,10 +117,11 @@ def folge (bs : List Beurteilung) : Folge :=
   | [(_, r)] => if r < 2 then .gegenstandWiederholen else .keineWiederholungMehr
   | _ => .ganzeWiederholen
 
-/-- § 12 Abs 4 Satz 3 nach einer Gesamtwiederholung: genau ein Gegenstand „nicht genügend“ ist `offen` (Kopf, Nr. 5). Sonst wie `folge`. -/
-def folgeNachGesamt (bs : List Beurteilung) : Folge :=
+/-- § 12 Abs 4 Satz 3 nach einer Gesamtwiederholung: Ist genau ein Gegenstand „nicht genügend“, darf er noch einmal wiederholt werden
+(Z 1); ist auch diese weitere Wiederholung schon gescheitert (`weitereGescheitert`), ist es `offen`. Sonst wie `folge` (Z 2). -/
+def folgeNachGesamt (bs : List Beurteilung) (weitereGescheitert : Bool) : Folge :=
   match bs.filter (fun p => p.1 == Note.nichtGenuegend) with
-  | [_] => .offen
+  | [_] => if weitereGescheitert then .offen else .gegenstandWiederholen
   | _ => folge bs
 
 /-- § 12 Abs 2 und 4 mit Stichtag: vor dem Inkrafttreten keine Aussage (`none`). -/
@@ -128,13 +131,13 @@ def folgeAm (stichtag : Datum) (bs : List Beurteilung) : Option Folge :=
 /-! ## Sätze -/
 
 /-- **Satz (Gesamtdauer folgt aus den Teildauern):** Sind die Anwärterausbildung mit mindestens 60 und die weiterführende mit
-mindestens 30 Tagen zusammen vorgesehen, dann hat der Lehrgang mindestens 90 Tage (§ 7 Satz 1). -/
+mindestens 33 Tagen zusammen vorgesehen, dann hat der Lehrgang mindestens 90 Tage (§ 7 Satz 1). -/
 theorem gesamt_mindestens_90 (a w : Nat) (h : dauerOk a w = true) : 90 ≤ a + w := by
   unfold dauerOk at h
   simp only [Bool.and_eq_true, decide_eq_true_eq] at h
   omega
 
-/-- **Satz (Eignungstest):** Ein Test von weniger als fünf Tagen erfüllt § 8 Abs 1 nicht, ein Test von fünf Tagen erfüllt ihn. -/
+/-- **Satz (Eignungstest):** Ein Test von weniger als fünf Tagen erfüllt § 8 Abs 1 nicht, fünf Tage erfüllen das Tagesmaß. -/
 theorem eignungstest_grenze : eignungstestOk 4 = false ∧ eignungstestOk 5 = true := by
   decide
 
@@ -152,7 +155,7 @@ theorem zwei_nicht_genuegend_ganze (a b : Beurteilung) (rest : List Beurteilung)
   simp [folge, ha, hb]
 
 /-- Beispiel (Stichtag): am Tag vor der Kundmachung gibt es kein Ergebnis, am Tag der Kundmachung schon. -/
-example : folgeAm ⟨2023, 11, 12⟩ [] = none := by decide
+example : folgeAm ⟨2023, 11, 12⟩ [(Note.gut, 0)] = none := by decide
 
 example : folgeAm ⟨2023, 11, 13⟩ [(Note.gut, 0)] = some .bestanden := by decide
 
@@ -173,19 +176,22 @@ example : folge [(Note.nichtGenuegend, 2)] = .keineWiederholungMehr := by decide
 /-- Beispiel (ganze Prüfung): zwei Gegenstände „nicht genügend“. -/
 example : folge [(Note.nichtGenuegend, 0), (Note.nichtGenuegend, 0)] = .ganzeWiederholen := by decide
 
-/-- Beispiel (Dauer): 60 plus 30 Tage sind genau das Mindestmaß. -/
-example : dauerOk 60 30 = true := by decide
+/-- Beispiel (Dauer): 60 plus 33 Tage genügen. -/
+example : dauerOk 60 33 = true := by decide
 
 /-- Beispiel (Dauer): 59 Anwärtertage genügen nicht, auch wenn die weiterführende Ausbildung 40 Tage hat. -/
 example : dauerOk 59 40 = false := by decide
 
-/-- Beispiel (Dauer): 29 weiterführende Tage genügen nicht, auch wenn die Anwärterausbildung 60 Tage hat. -/
-example : dauerOk 60 29 = false := by decide
+/-- Beispiel (Dauer): 32 weiterführende Tage genügen nicht, obwohl § 7 allein nur 30 nennt. -/
+example : dauerOk 60 32 = false := by decide
 
-/-- Beispiel (nach Gesamtwiederholung): ein einzelner Gegenstand ist offen, zwei sind wieder die ganze Prüfung. -/
-example : folgeNachGesamt [(Note.nichtGenuegend, 0)] = .offen := by decide
+/-- Beispiel (nach Gesamtwiederholung): ein einzelner Gegenstand darf noch einmal; scheitert auch das, ist es offen; zwei sind wieder
+die ganze Prüfung. -/
+example : folgeNachGesamt [(Note.nichtGenuegend, 0)] false = .gegenstandWiederholen := by decide
 
-example : folgeNachGesamt [(Note.nichtGenuegend, 0), (Note.nichtGenuegend, 0)] = .ganzeWiederholen := by decide
+example : folgeNachGesamt [(Note.nichtGenuegend, 0)] true = .offen := by decide
+
+example : folgeNachGesamt [(Note.nichtGenuegend, 0), (Note.nichtGenuegend, 0)] false = .ganzeWiederholen := by decide
 
 /-- Beispiel (Stichtag, leere Beurteilung): ohne Beurteilung gibt es kein Ergebnis. -/
 example : folgeAm ⟨2024, 1, 1⟩ [] = none := by decide

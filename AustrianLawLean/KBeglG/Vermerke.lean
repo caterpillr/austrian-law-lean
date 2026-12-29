@@ -43,8 +43,8 @@ Das Modell gibt dort kein Ergebnis (`none`).
 
 ## Rechtsprechung
 
-Keine geprüfte Entscheidung. Die RIS-Abfrage nach dem Gesetzestitel fand für Vwgh, Vfgh und Lvwg keinen Rechtssatz; Justiz
-ist für diesen Titel noch offen (siehe Prüfblatt).
+Abfragen vom 29. Dezember 2026: ‚Konsularbeglaubigung‘ und ‚Konsularbeglaubigungsgesetz‘ (Justiz, Vwgh, Vfgh, Lvwg) ohne
+Treffer. ‚Vidimierung‘ (Justiz 5, Vwgh 1) betrifft nur die inländische Vidimierung. Die Überbeglaubigung ist nicht abgefragt.
 
 ## Befunde
 
@@ -61,10 +61,14 @@ ist für diesen Titel noch offen (siehe Prüfblatt).
   Vermerk gelten: bei einer Vidimierung einer österreichischen öffentlichen Urkunde fehlt die „inhaltliche Richtigkeit“.
 * Ob ein Vermerk erteilt wird, entscheidet die Behörde. Das Modell sagt nur, ob die Voraussetzungen vorliegen, also ob der
   Vermerk „nicht ausgeschlossen“ ist. Deshalb heißt die Funktion `…NichtAusgeschlossen`.
+* **Annahme:** Vertretungsbehörde im Sinne des § 2 Z 2 (örtlich zuständige Berufsvertretungsbehörde oder betrauter Honorarkonsul) und
+  die örtliche Zuständigkeit sind gegeben.
+* **§ 5 (Lesart):** Auf einer elektronisch errichteten Urkunde ist ein Vermerk ohne ausgestattete Behörde oder ohne Fall der Verordnung
+  ausgeschlossen. Ob die Amtssignatur nach § 4 Abs 2 selbst unter § 5 fällt, sagt der Text nicht: ohne beides `offen`.
 
 ## Nicht modelliert
 
-* § 1 und § 2 (Anwendungsbereich, Begriffe): ohne Rechtsfolge im Modell.
+* § 1 und § 2 (Anwendungsbereich, Begriffe; § 2 Z 2 nur als Annahme).
 * § 3 Abs 1 (die Fälle der Überbeglaubigung und der Beglaubigung nach dem Übereinkommen von 1968 und dem Apostillegesetz,
   Z 1 lit a bis d und Z 2 lit a bis c): Zuständigkeiten, die an Verordnungen des Bundesministers hängen.
 * § 3 Abs 2 und Abs 3 (Umfang der Beglaubigung, Überprüfung auf Kosten der vorlegenden Person): Befugnisse, keine Ergebnisse.
@@ -118,15 +122,22 @@ structure Vermerkfall where
   verwendungInOesterreich : Bool
   /-- § 4 Abs 3 Satz 2: der Vermerk enthält den Hinweis, dass die Bestätigung keine Beglaubigung darstellt. -/
   hinweisKeineBeglaubigung : Bool
+  /-- § 5: die Urkunde, auf der der Vermerk angebracht wird, ist elektronisch errichtet. -/
+  aufElektronischerUrkunde : Bool
+  /-- § 5: die Konsularbehörde ist dafür ausgestattet. -/
+  ausgestattet : Bool
+  /-- § 5: ein Fall der Verordnung liegt vor. -/
+  verordnungsfall : Bool
   deriving DecidableEq, Repr
 
 /-- § 4 Abs 1 und 2: Die Vertretungsbehörde kann den Vermerk nur erteilen, wenn die Voraussetzungen der Art vorliegen
 („sofern“, „nach Maßgabe“). Das ist eine notwendige Bedingung, keine Befugnis allein; deshalb `…NichtAusgeschlossen`. -/
 def vermerkNichtAusgeschlossen (f : Vermerkfall) : Bool :=
-  match f.art with
+  (match f.art with
   | .vidimierung => f.inOesterreichErrichtet && f.originalVorgelegt && f.amtsbereichsVerwendung
   | .uebersetzerAnerkennung => f.uebersetzerAnerkannt
-  | .elektronischeKopie => f.vonVertretungsbehoerdeAngefertigt && f.technischVorhanden && f.verwendungInOesterreich
+  | .elektronischeKopie => f.vonVertretungsbehoerdeAngefertigt && f.technischVorhanden && f.verwendungInOesterreich) &&
+  (!f.aufElektronischerUrkunde || (f.ausgestattet && f.verordnungsfall))
 
 /-- § 4 Abs 3 Satz 2: Der Hinweis „keine Beglaubigung“ ist Pflicht für Vidimierung und elektronische Kopie. Bei der
 Übersetzerbestätigung ist er nicht vorgeschrieben. -/
@@ -141,12 +152,14 @@ def hinweisMangel (f : Vermerkfall) : Bool := !hinweisErfuellt f
 
 /-- Ergebnis für einen Vermerk nach § 4 mit den Verweigerungsgründen `zweifel` und `verdacht` nach § 3 Abs 4 (über § 4 Abs 3
 Satz 1 anzuwenden). Fehlt eine Voraussetzung der Art, ist der Vermerk `nein`: Das Gesetz nennt sie als Bedingung („sofern“,
-„nach Maßgabe“). Ein bejahter Verweigerungsgrund ergibt `nein`; ist keiner begründet, `ja`; ist einer offen, `offen`. -/
+„nach Maßgabe“). Ein bejahter Verweigerungsgrund ergibt `nein`; ist keiner begründet, `ja`; ist einer offen, `offen`. `ja` heißt nur „nicht
+ausgeschlossen“ (§ 4: „können“). Bei der elektronischen Kopie ohne Ausstattung oder Verordnungsfall ist ein sonst `ja` `offen`
+(Lesart zu § 5). -/
 def vermerkErgebnis (f : Vermerkfall) (zweifel verdacht : Wertung) : Wertung :=
   if vermerkNichtAusgeschlossen f then
     match oder zweifel verdacht with
     | .ja => .nein
-    | .nein => .ja
+    | .nein => if f.art = .elektronischeKopie && !(f.ausgestattet && f.verordnungsfall) then .offen else .ja
     | .offen => .offen
   else .nein
 
@@ -164,26 +177,29 @@ def elektronischNichtAusgeschlossen (ausgestattet verordnungsfall : Bool) : Bool
 
 /-! ## Beispiele -/
 
-/-- Beispiel: eine Vidimierung für den Amtsbereich, ohne weitere Angaben (Hinweis wie angegeben). -/
+/-- Beispiel: Vidimierung einer österreichischen Urkunde auf Papier; Amtsbereichsverwendung und Hinweis sind wählbar. -/
 def beispielVidimierung (amtsbereich hinweis : Bool) : Vermerkfall :=
   { art := .vidimierung, inOesterreichErrichtet := true, originalVorgelegt := true,
     amtsbereichsVerwendung := amtsbereich, uebersetzerAnerkannt := false,
     vonVertretungsbehoerdeAngefertigt := false, technischVorhanden := false,
-    verwendungInOesterreich := false, hinweisKeineBeglaubigung := hinweis }
+    verwendungInOesterreich := false, hinweisKeineBeglaubigung := hinweis,
+    aufElektronischerUrkunde := false, ausgestattet := false, verordnungsfall := false }
 
 /-- Beispiel: eine Übersetzerbestätigung mit anerkanntem Übersetzer, ohne Hinweis. -/
 def beispielUebersetzer : Vermerkfall :=
   { art := .uebersetzerAnerkennung, inOesterreichErrichtet := false, originalVorgelegt := false,
     amtsbereichsVerwendung := false, uebersetzerAnerkannt := true,
     vonVertretungsbehoerdeAngefertigt := false, technischVorhanden := false,
-    verwendungInOesterreich := false, hinweisKeineBeglaubigung := false }
+    verwendungInOesterreich := false, hinweisKeineBeglaubigung := false,
+    aufElektronischerUrkunde := false, ausgestattet := false, verordnungsfall := false }
 
 /-- Beispiel: eine elektronische Kopie mit den Tatsachen (Ausstattung t, Verwendung in Österreich v). -/
 def elektronischFall (t v : Bool) : Vermerkfall :=
   { art := .elektronischeKopie, inOesterreichErrichtet := false, originalVorgelegt := false,
     amtsbereichsVerwendung := false, uebersetzerAnerkannt := false,
     vonVertretungsbehoerdeAngefertigt := true, technischVorhanden := t,
-    verwendungInOesterreich := v, hinweisKeineBeglaubigung := true }
+    verwendungInOesterreich := v, hinweisKeineBeglaubigung := true,
+    aufElektronischerUrkunde := false, ausgestattet := true, verordnungsfall := true }
 
 /-! ## Sätze -/
 
@@ -203,17 +219,42 @@ theorem vidimierung_ausserhalb_amtsbereich (f : Vermerkfall) (ha : f.art = .vidi
 /-- Nicht-Leerheit: eine Vidimierung für ein Dokument außerhalb des Amtsbereichs (Beispiel mit `false`). -/
 example : vermerkErgebnis (beispielVidimierung false true) .nein .nein = .nein := by decide
 
-/-- Ein fehlender Hinweis ist ein Mangel des Inhalts bei Vidimierung und elektronischer Kopie, nicht bei der Übersetzerbestätigung. -/
-theorem hinweis_mangel_nur_bei_pflicht (f : Vermerkfall) (ha : f.art = .uebersetzerAnerkennung) :
-    hinweisMangel f = false := by
+/-- Ein Hinweis-Mangel liegt genau dann vor, wenn die Art den Hinweis verlangt (nicht die Übersetzerbestätigung) und er fehlt. -/
+theorem hinweis_mangel_nur_bei_pflicht (f : Vermerkfall) :
+    hinweisMangel f = true ↔ f.art ≠ .uebersetzerAnerkennung ∧ f.hinweisKeineBeglaubigung = false := by
   unfold hinweisMangel hinweisErfuellt
-  simp [ha]
+  cases f.art <;> simp
 
-/-- Ein Verweigerungsgrund (Zweifel oder Verdacht) verlangt die Verweigerung: bei `ja` ist der Vermerk `nein`. -/
+/-- Bejahter Verdacht verlangt die Verweigerung: der Vermerk ist `nein`. -/
 theorem verweigerung_bei_verdacht (f : Vermerkfall) (zweifel : Wertung) :
     vermerkErgebnis f zweifel .ja = .nein := by
   unfold vermerkErgebnis
   cases vermerkNichtAusgeschlossen f <;> cases zweifel <;> simp [oder]
+
+/-- Begründete Zweifel verlangen ebenso die Verweigerung. -/
+theorem verweigerung_bei_zweifel (f : Vermerkfall) (verdacht : Wertung) :
+    vermerkErgebnis f .ja verdacht = .nein := by
+  unfold vermerkErgebnis
+  cases vermerkNichtAusgeschlossen f <;> cases verdacht <;> simp [oder]
+
+/-- Offene Gründe bleiben `offen`, ein bejahter schlägt sie. -/
+example : vermerkErgebnis (beispielVidimierung true true) .offen .nein = .offen := by decide
+example : vermerkErgebnis (beispielVidimierung true true) .offen .ja = .nein := by decide
+
+/-- Vidimierung: ohne Original oder ohne in Österreich errichtete Urkunde ausgeschlossen. -/
+example : vermerkErgebnis { beispielVidimierung true true with originalVorgelegt := false } .nein .nein = .nein := by decide
+example : vermerkErgebnis { beispielVidimierung true true with inOesterreichErrichtet := false } .nein .nein = .nein := by decide
+example : vermerkErgebnis { beispielUebersetzer with uebersetzerAnerkannt := false } .nein .nein = .nein := by decide
+example : vermerkErgebnis { elektronischFall true true with vonVertretungsbehoerdeAngefertigt := false } .nein .nein = .nein := by
+  decide
+
+/-- § 5: Vermerk auf einer elektronisch errichteten Urkunde ohne Ausstattung ist ausgeschlossen; die elektronische Kopie ohne
+Ausstattung bleibt `offen`. -/
+example : vermerkErgebnis { beispielVidimierung true true with aufElektronischerUrkunde := true } .nein .nein = .nein := by decide
+example : vermerkErgebnis { elektronischFall true true with ausgestattet := false } .nein .nein = .offen := by decide
+
+/-- § 10: am 1. Jänner 2013 gibt es ein Ergebnis. -/
+example : vermerkNachStichtag ⟨2013, 1, 1⟩ (beispielVidimierung true true) .nein .nein = some .ja := by decide
 
 /-- Nicht-Leerheit: Übersetzerbestätigung ohne Hinweis ist `ja`, wenn kein Verweigerungsgrund besteht. -/
 example : vermerkErgebnis beispielUebersetzer .nein .nein = .ja := by decide
@@ -225,9 +266,11 @@ example : vermerkErgebnis (elektronischFall true false) .nein .nein = .nein := b
 example : vermerkErgebnis (elektronischFall true true) .nein .nein = .ja := by decide
 
 /-- § 10: Vor dem 1. Jänner 2013 gibt das Modell kein Ergebnis. -/
-theorem vor_2013_kein_vermerk (f : Vermerkfall) (z v : Wertung) :
-    vermerkNachStichtag ⟨2012, 12, 31⟩ f z v = none := by
-  simp [vermerkNachStichtag, stichtag2013, abStichtag, Datum.lt]
+theorem vor_2013_kein_vermerk (d : Datum) (f : Vermerkfall) (z v : Wertung) (h : Datum.lt d stichtag2013 = true) :
+    vermerkNachStichtag d f z v = none := by
+  simp [vermerkNachStichtag, abStichtag, h]
+
+example : vermerkNachStichtag ⟨2012, 12, 31⟩ (beispielVidimierung true true) .nein .nein = none := by decide
 
 /-- § 5: Ohne Ausstattung oder ohne Fall der Verordnung ist ein Vermerk auf elektronischen Urkunden ausgeschlossen. -/
 theorem elektronisch_nur_mit_beiden (a v : Bool) :

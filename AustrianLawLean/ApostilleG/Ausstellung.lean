@@ -38,19 +38,19 @@ von § 3 ist hier nicht modelliert.
 
 ## Rechtsprechung
 
-Keine geprüfte Entscheidung. Die Abfrage nach dem Gesetzestitel und „Apostille“ bei Justiz, Vwgh, Vfgh und Lvwg ist im Gang;
-die Treffer stehen im Prüfblatt, sobald sie vorliegen.
+Abfragen vom 29. Dezember 2026: Der Titel ‚Apostillegesetz‘ (Justiz) hat keinen Treffer. Zum Wort ‚Apostille‘ Justiz 24 (zehn
+gelesen), Vwgh 7, Vfgh 2 (nicht gelesen), Lvwg 39 (zehn gelesen): In den gelesenen Entscheidungen keine Auslegung von § 3, § 5
+oder § 6. Die Überbeglaubigung ist nicht abgefragt.
 
 ## Befunde
 
 * Der Präsident des Handelsgerichts Wien ist vom Gesetz ausgenommen (§ 3 Z 3). Für eine Urkunde, die dieses Gericht ausgestellt
   hat, nennt das Gesetz keinen Zuständigen ausdrücklich. Naheliegend ist der Präsident eines anderen Gerichtshofs im Sprengel,
   das ist aber eine Lesart. Das Modell gibt dort `offen` (`zustaendig_handelsgericht_offen`), nicht den Landeshauptmann.
-* Der Stichtag des § 6 Abs 2 ist nur für die Apostille ausdrücklich gesagt: „mit 1. Juli 2017 in Kraft“. Ob er die Apostille oder
-  die Urkunde meint, sagt der Text nicht; das Modell wählt die Apostille (Lesart). Bei der Urkunde fiele eine Apostille aus dem Jahr
-  2017 nach der früheren Fassung, und das Modell gäbe dort `none`, obwohl es umgekehrt wäre.
+* § 6 Abs 2 sagt nicht, woran der 1. Juli 2017 anknüpft. Das Modell nimmt den Tag der Apostille (Lesart). Knüpfte man an den Tag der
+  Urkunde an, wäre für eine ältere Urkunde mit späterer Apostille die frühere Fassung maßgeblich, während das Modell die neue anwendet.
 * Das Ergebnis gilt für die Papier-Apostille nach § 3. Für die elektronische Apostille nach § 4 (und die Urkunden des Abs 2) gibt
-  das Modell kein Ergebnis.
+  das Modell kein Ergebnis. Ob Ausnahmen des Artikels 1 des Übereinkommens greifen, ist nicht geprüft.
 * Ob eine Urkunde „im Sprengel des betreffenden Gerichtshofes“ ausgestellt wurde, ist eine Tatfrage (Eingabe `imSprengel`). Ist sie
   verneint, sagt § 3 Z 3 nichts; das Modell gibt `offen`, weil Z 4 („alle anderen Urkunden“) dann nach dem Wortlaut auch
   greifen könnte (Lesart).
@@ -83,12 +83,13 @@ open AustrianLawLean.Grundlagen.Fassungsstichtag (abStichtag)
 /-! ## Aussteller nach § 3 -/
 
 inductive Aussteller where
-  /-- § 3 Z 1: Bundespräsident, Nationalrat, Bundesrat, Bundesregierung, Bundesminister, Verwaltungsgerichte und
-  Höchstgerichte, OGH und Kommissionen, Rechnungshof. Die Gruppen lit a bis g sind hier zusammengefasst. -/
+  /-- § 3 Z 1: die in lit a bis g genannten Stellen des Bundes (darunter Bundespräsident und Präsidentschaftskanzlei, Oberster
+  Gerichtshof, Verwaltungsgerichte nach dem Wortlaut der Z 1, Rechnungshof), hier zusammengefasst. -/
   | bundesorgan
   /-- § 3 Z 2: Berufsvertretungsbehörde, Auszug aus einem zentralen, von einem Bundesministerium geführten Register. -/
   | berufsvertretungAuszug
-  /-- § 3 Z 3: Gericht, staatsanwaltschaftliche Behörde oder Notar (ohne Handelsgericht Wien). -/
+  /-- § 3 Z 3: anderes Gericht als die in Z 1 lit e und f genannten, staatsanwaltschaftliche Behörde oder Notar (ohne
+  Handelsgericht Wien). -/
   | gericht
   /-- § 3 Z 3 Satz 1 Ausnahme: das Handelsgericht Wien. -/
   | handelsgerichtWien
@@ -128,6 +129,9 @@ structure Urkundenfall where
   imSprengel : Bool
   /-- § 3 Z 3 (Kammern) und § 3 Z 4: in Vollziehung welcher behördlichen Aufgaben die Urkunde ausgestellt worden ist. -/
   vollziehung : Vollziehung
+  /-- § 3 Z 4: die Urkunde ist „in ihrem Bundesland“ ausgestellt worden (in einem österreichischen Bundesland, nicht etwa bei einer
+  Vertretungsbehörde im Ausland). Bei Ausstellern der Z 1 bis 3 ohne Wirkung, außer bei Kammern in Vollziehung des Landes. -/
+  inEinemBundesland : Bool
   deriving DecidableEq, Repr
 
 /-- Zuständigkeit für die Apostille nach § 3 Z 1 bis 4, in der Fassung ab 1. Juli 2017. Die Reihenfolge folgt dem Gesetz:
@@ -141,11 +145,11 @@ def zustaendig (f : Urkundenfall) : Zustaendiger :=
   | .gericht => if f.imSprengel then .praesidentDesGerichtshofs else .offen
   | .kammer => match f.vollziehung with
     | .bund => if f.imSprengel then .praesidentDesGerichtshofs else .offen
-    | .land => .landesregierung
+    | .land => if f.inEinemBundesland then .landesregierung else .offen
     | .keine => .offen
   | .sonstige => match f.vollziehung with
-    | .bund => .landeshauptmann
-    | .land => .landesregierung
+    | .bund => if f.inEinemBundesland then .landeshauptmann else .offen
+    | .land => if f.inEinemBundesland then .landesregierung else .offen
     | .keine => .offen
   | .privat => .nichtErfasst
 
@@ -161,23 +165,23 @@ def stichtag2017 : Datum := ⟨2017, 7, 1⟩
 
 /-- Beispiel: Urkunde des Bundespräsidenten (Z 1 lit a). -/
 def beispielBundespraesident : Urkundenfall :=
-  { aussteller := .bundesorgan, imSprengel := false, vollziehung := .bund }
+  { aussteller := .bundesorgan, imSprengel := false, vollziehung := .bund, inEinemBundesland := true }
 
 /-- Beispiel: Urkunde eines Landesgerichts im Sprengel seines Gerichtshofs. -/
 def beispielLandesgericht : Urkundenfall :=
-  { aussteller := .gericht, imSprengel := true, vollziehung := .bund }
+  { aussteller := .gericht, imSprengel := true, vollziehung := .bund, inEinemBundesland := true }
 
 /-- Beispiel: Urkunde des Handelsgerichts Wien. -/
 def beispielHandelsgericht : Urkundenfall :=
-  { aussteller := .handelsgerichtWien, imSprengel := true, vollziehung := .bund }
+  { aussteller := .handelsgerichtWien, imSprengel := true, vollziehung := .bund, inEinemBundesland := true }
 
 /-- Beispiel: Urkunde einer Landesbehörde in Vollziehung des Landes (Z 4 lit b). -/
 def beispielLandesbehoerde : Urkundenfall :=
-  { aussteller := .sonstige, imSprengel := false, vollziehung := .land }
+  { aussteller := .sonstige, imSprengel := false, vollziehung := .land, inEinemBundesland := true }
 
 /-! ## Sätze -/
 
-/-- Ein Bundesorgan (Z 1) bekommt immer den Bundesminister, unabhängig vom Sprengel und der Vollziehung. -/
+/-- Ein Bundesorgan (Z 1) bekommt immer den Bundesminister, unabhängig vom Sprengel und der Vollziehung (entfaltet die Definition). -/
 theorem bundesorgan_minister (f : Urkundenfall) (ha : f.aussteller = .bundesorgan) :
     zustaendig f = .bundesminister := by
   unfold zustaendig
@@ -186,8 +190,8 @@ theorem bundesorgan_minister (f : Urkundenfall) (ha : f.aussteller = .bundesorga
 /-- Nicht-Leerheit: das Beispiel des Bundespräsidenten bekommt den Bundesminister. -/
 example : zustaendig beispielBundespraesident = .bundesminister := rfl
 
-/-- Ist eine Urkunde eines Gerichts im Sprengel ausgestellt, ist der Präsident des Gerichtshofs zuständig (Z 3). Die
-Gegenrichtung gilt nicht: außerhalb des Sprengels gibt das Modell `offen`, nicht „nein“. -/
+/-- Ist eine Urkunde eines Gerichts im Sprengel ausgestellt, ist der Präsident des Gerichtshofs zuständig (Z 3; entfaltet die
+Definition). Außerhalb des Sprengels gibt das Modell `offen` (Beispiel unten). -/
 theorem gericht_im_sprengel (f : Urkundenfall) (ha : f.aussteller = .gericht) (hs : f.imSprengel = true) :
     zustaendig f = .praesidentDesGerichtshofs := by
   unfold zustaendig
@@ -197,7 +201,7 @@ theorem gericht_im_sprengel (f : Urkundenfall) (ha : f.aussteller = .gericht) (h
 example : zustaendig beispielLandesgericht = .praesidentDesGerichtshofs := rfl
 
 /-- Die Ausnahme des Handelsgerichts Wien in § 3 Z 3 führt nicht zu einem anderen Zuständigen, sondern zu `offen`:
-das Gesetz nennt für seine Urkunden keinen Zuständigen ausdrücklich. -/
+das Gesetz nennt für seine Urkunden keinen Zuständigen ausdrücklich (Lesart, entfaltet die Definition). -/
 theorem zustaendig_handelsgericht_offen (f : Urkundenfall) (ha : f.aussteller = .handelsgerichtWien) :
     zustaendig f = .offen := by
   unfold zustaendig
@@ -212,12 +216,25 @@ example : zustaendig { beispielLandesbehoerde with vollziehung := .bund } = .lan
 example : zustaendig { beispielLandesbehoerde with vollziehung := .keine } = .offen := rfl
 
 /-- Eine Urkunde, die kein öffentliches Dokument ist, fällt nicht unter das Gesetz. -/
-example : zustaendig { aussteller := .privat, imSprengel := false, vollziehung := .keine } = .nichtErfasst := rfl
+example : zustaendig { aussteller := .privat, imSprengel := false, vollziehung := .keine, inEinemBundesland := true } =
+    .nichtErfasst := rfl
+
+/-- Nicht in einem Bundesland ausgestellt (etwa bei einer Vertretungsbehörde im Ausland): `offen`, nicht Landeshauptmann. -/
+example : zustaendig { beispielLandesbehoerde with vollziehung := .bund, inEinemBundesland := false } = .offen := rfl
+
+/-- Weitere Zweige: außerhalb des Sprengels, Registerauszug, Kammern. -/
+example : zustaendig { beispielLandesgericht with imSprengel := false } = .offen := rfl
+example : zustaendig { beispielLandesgericht with aussteller := .berufsvertretungAuszug } = .berufsvertretungsbehoerde := rfl
+example : zustaendig { beispielLandesgericht with aussteller := .kammer } = .praesidentDesGerichtshofs := rfl
+example : zustaendig { beispielLandesgericht with aussteller := .kammer, vollziehung := .land } = .landesregierung := rfl
+example : zustaendig { beispielLandesgericht with aussteller := .kammer, vollziehung := .keine } = .offen := rfl
 
 /-- § 6 Abs 2: Vor dem 1. Juli 2017 gibt das Modell kein Ergebnis, am Stichtag und danach schon. -/
-theorem vor_2017_kein_ergebnis (f : Urkundenfall) :
-    zustaendigAbStichtag stichtag2017 ⟨2017, 6, 30⟩ f = none := by
-  simp [zustaendigAbStichtag, stichtag2017, abStichtag, Datum.lt]
+theorem vor_2017_kein_ergebnis (d : Datum) (f : Urkundenfall) (h : Datum.lt d stichtag2017 = true) :
+    zustaendigAbStichtag stichtag2017 d f = none := by
+  simp [zustaendigAbStichtag, abStichtag, h]
+
+example : zustaendigAbStichtag stichtag2017 ⟨2017, 6, 30⟩ beispielLandesgericht = none := by decide
 
 example : zustaendigAbStichtag stichtag2017 ⟨2017, 7, 1⟩ beispielLandesgericht =
     some .praesidentDesGerichtshofs := by

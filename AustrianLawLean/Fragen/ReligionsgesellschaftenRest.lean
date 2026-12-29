@@ -16,7 +16,7 @@ open AustrianLawLean.Grundlagen
 open AustrianLawLean.EvKircheG.Rechtspersoenlichkeit in
 /-- **Frage:** Eine Gemeinde der Evangelischen Kirche wird gegründet, die ausgefertigte Anzeige der Kirchenleitung geht am 4. Mai 2020
 beim Bundesministerium für Unterricht ein, sie ist vollständig. Hat die Gemeinde am selben Tag Rechtspersönlichkeit des öffentlichen Rechts?
-**Antwort:** Ja, schon am Tag des Einlangens (§ 4 Abs 1: „mit dem Tage des Einlangens“), sofern sie nach kirchlichem Recht besteht. -/
+**Antwort:** Ja, schon am Tag des Einlangens (§ 4 Abs 1: „mit dem Tage des Einlangens“), sofern sie nach kirchlichem Recht errichtet ist. -/
 theorem frage_evk_gemeinde_einlangen :
     paragraph4 (some ⟨2020, 5, 4⟩) ⟨2020, 5, 4⟩ ⟨true, true, true, true⟩ = .ja := by decide
 
@@ -27,10 +27,10 @@ theorem frage_evk_gemeinde_vorher :
     paragraph4 (some ⟨2020, 5, 4⟩) ⟨2020, 5, 3⟩ ⟨true, true, true, true⟩ = .nein := by decide
 
 open AustrianLawLean.OrientOrthodoxG.Kirchenrecht in
-/-- **Frage:** Muss die orientalisch-orthodoxe Kirchenkommission zu einer Entscheidung alle Mitglieder einig haben?
-**Antwort:** Ja, sie muss einstimmig entscheiden (§ 2 Abs 3). Bei sechs Mitgliedern (je zwei Vertreter der drei anerkannten Kirchen),
-die alle zustimmen, ist das gegeben. -/
-theorem frage_oo_einstimmig : kommissionEinstimmig 6 6 0 = some .ja := by decide
+/-- **Frage:** Reicht es bei der orientalisch-orthodoxen Kirchenkommission, wenn alle sechs Mitglieder zustimmen, und scheitert der
+Beschluss an einer Gegenstimme?
+**Antwort:** Ja, beides: Sie fasst ihre Beschlüsse einstimmig (§ 2 Abs 3; je zwei Vertreter der drei anerkannten Kirchen). -/
+theorem frage_oo_einstimmig : kommissionEinstimmig 6 6 0 = some .ja ∧ kommissionEinstimmig 6 5 1 = some .nein := by decide
 
 open AustrianLawLean.OrientOrthodoxG.Kirchenrecht in
 /-- **Frage:** Kann eine Person, die vor fünf Jahren wegen einer vorsätzlichen Tat zu dreizehn Monaten Freiheitsstrafe rechtskräftig
@@ -42,6 +42,7 @@ open AustrianLawLean.OrientOrthodoxG.Kirchenrecht in
 /-- **Frage:** Ab wann kann die Bestellung eines Organs wirken, dessen Anzeige am 10. März 2025 eingelangt ist?
 **Antwort:** Frühestens ab dem 11. März 2025 (§ 5 Abs 4), nicht schon am 10. März. Ob sie tatsächlich wirkt, hängt von Sperre und
 Ablehnung ab, die diese Rechnung nicht prüft. -/
-theorem frage_oo_bestellung : bestellungFruehestens ⟨2025, 3, 10⟩ ⟨2025, 3, 11⟩ = .ja := by decide
+theorem frage_oo_bestellung : bestellungFruehestens ⟨2025, 3, 10⟩ ⟨2025, 3, 10⟩ = .nein ∧
+    bestellungFruehestens ⟨2025, 3, 10⟩ ⟨2025, 3, 11⟩ = .ja := by decide
 
 end AustrianLawLean.Fragen.ReligionsgesellschaftenRest
