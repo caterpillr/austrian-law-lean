@@ -6,7 +6,7 @@ import AustrianLawLean.Grundlagen.Wertung
 # Anti-Doping-Bundesgesetz 2021: Grenzmenge beim Besitz (§ 28 Abs 2), mit Anlage 1 der Grenzmengenverordnung 2015
 
 Fassung: RIS, Anti-Doping-Bundesgesetz 2021 (Gesetzesnummer `20011421`), geltende Fassung am 29. Dezember 2026.
-§ 28 (`NOR40271030`, in der Fassung von 25. Juli 2025; frühere Fassung `NOR40229477`, 1. Jänner 2021 bis 24. Juli 2025; ob Absatz 2 sich dabei geändert hat, ist nicht verglichen: die ältere Fassung ist hier nicht gelesen). § 28 Abs 7 in der Fassung des Informationsfreiheits-Anpassungsgesetzes
+§ 28 (`NOR40271030`, in der Fassung von 25. Juli 2025; frühere Fassung vom 1. Jänner 2021 bis 24. Juli 2025 (Dokumentnummer nicht eingetragen); ob Absatz 2 sich dabei geändert hat, ist nicht verglichen: die ältere Fassung ist hier nicht gelesen). § 28 Abs 7 in der Fassung des Informationsfreiheits-Anpassungsgesetzes
 (BGBl. I Nr. 50/2025, in Kraft mit dem Tag nach der Kundmachung). Übergangsbestimmungen § 36.
 
 Anti-Doping-Grenzmengenverordnung 2015 (Gesetzesnummer `20009052`), § 1 (`NOR40167435`) und Anlage 1 (`NOR40167437`),
