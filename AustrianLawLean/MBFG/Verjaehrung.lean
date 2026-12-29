@@ -7,11 +7,11 @@ import AustrianLawLean.Grundlagen.Wertung
 Keine Rechtsauskunft. Siehe README.
 
 Bund, Gesetzesnummer 20003064. § 13a samt Überschrift tritt mit 30. Juni 2015 in Kraft (§ 14 Abs 4 Z 1 MBFG 2004, eingefügt durch
-BGBl. I Nr. 65/2015); Dokumentnummer der Fassung `NOR40172098`. Eine Vorfassung ohne § 13a gibt es nicht im RIS.
+BGBl. I Nr. 65/2015); Dokumentnummer der Fassung `NOR40172098`. Eine Vorfassung ohne § 13a ist im Themenbestand nicht abgefragt.
 
 ## Geltungsbeginn
 
-§ 13a gilt für Ansprüche, die am oder nach dem 30. Juni 2015 entstanden sind (`geltungsbeginn`). Für frühere Ansprüche und
+Lesart: § 13a gilt für Ansprüche, die am oder nach dem 30. Juni 2015 entstanden sind (`geltungsbeginn`). Für frühere Ansprüche und
 für Entrichtungen vor diesem Tag antwortet das Modell `offen`: das Gesetz regelt Übergangsfälle nicht ausdrücklich, und die
 Verjährung nach allgemeinem Recht ist nicht gerechnet.
 
@@ -25,15 +25,15 @@ Verjährung nach allgemeinem Recht ist nicht gerechnet.
 
 ## Rechtsprechung
 
-Keine Entscheidung zu § 13a MBFG 2004 im Abfragebereich des Themas (siehe Geltungsbeginn); die Regel ist nach dem Wortlaut
-modelliert. Gezielte Abfrage offen (RIS-WANT).
+Keine Entscheidung zu § 13a MBFG 2004 ist abgefragt; die Regel ist nach dem Wortlaut modelliert.
 
 ## Befunde
 
-* **Ein früheres Ereignis genügt für ein „ja“:** Der Anspruch entsteht mit der Leistung oder dem Tatbestand, je nachdem, was zuerst
-  eintritt; die Frist läuft ab dem späteren Ereignis. Das Modell nimmt das frühere Datum als Eingabe `entstanden`. Ist die
-  Geltendmachung innerhalb von drei Jahren nach dem früheren Datum, ist sie auch innerhalb von drei Jahren nach dem späteren
-  Ereignis. Das ist sicher, daher `ja`.
+* **Lesart der Auslösung:** § 13a nennt Leistung und Tatbestand ohne Reihenfolge („nachdem … erbracht … oder … entstanden ist“). Die
+  Eingabe `entstanden` ist das frühere der beiden Daten. Ist die Geltendmachung innerhalb von drei Jahren nach dem früheren Datum, ist
+  sie auch innerhalb von drei Jahren nach dem späteren Ereignis; daher ist ‚ja‘ sicher. Welches Ereignis zählt, fragt das Modell nicht.
+* Eine Geltendmachung vor dem Entstehen oder eine Rückforderung vor der Entrichtung ist unmöglich; das Modell antwortet `offen`, nicht
+  `ja`.
 * Ist die Frist verstrichen, bleibt das Ergebnis `offen`: Hemmung und Unterbrechung nach § 13a Abs 4 und dem bürgerlichen Recht
   (§§ 1494 ff ABGB) sind nicht gerechnet.
 * Die Dreijahresfrist endet mit dem Tag gleicher Zahl drei Jahre später; am 29. Februar zählt der 28. Februar (Lesart; das Gesetz
@@ -44,7 +44,7 @@ modelliert. Gezielte Abfrage offen (RIS-WANT).
 * **Hemmung und Unterbrechung (§ 13a Abs 4 MBFG, §§ 1494 ff ABGB):** Eingabe fehlt; Ergebnis bei Verstreichen `offen`.
 * **Feststellung des ‚anspruchsbegründenden Tatbestandes‘ und der Leistungserbringung:** Eingabe.
 * **§ 13a Abs 3 MBFG** (keine Rückforderung dessen, was trotz Verjährung geleistet worden ist): nicht als Ausgang modelliert.
-  Das Modell rechnet nie „verjährt sicher“, daher greift Abs 3 hier nicht.
+  Das Modell rechnet nie ‚verjährt sicher‘, daher greift Abs 3 hier nicht.
 * **Verjährung nach allgemeinem Recht vor dem 30. Juni 2015:** nicht gerechnet.
 
 ## Fassung und Rechnung
@@ -52,7 +52,7 @@ modelliert. Gezielte Abfrage offen (RIS-WANT).
 Datumsangaben als `Datum` (Jahr, Monat, Tag). Dreijahresfrist mit `Datum.plusJahre`.
 -/
 
--- Modultabelle: § 13a MBFG 2004 (Verjährung, Rückforderung) | `anspruch_ja_fruehere_ereignis`
+-- Modultabelle: § 13a MBFG 2004 (Verjährung, Rückforderung) | `anspruch_ja_in_frist`
 
 namespace AustrianLawLean.MBFG.Verjaehrung
 
@@ -67,12 +67,14 @@ def dreijahresfristEnde (ereignis : Datum) : Datum := Datum.plusJahre ereignis 3
 /-- Anspruch nach § 13a Abs 1 MBFG 2004: geltend gemacht innerhalb von drei Jahren nach dem früheren der beiden Ereignisse (Leistung
     oder Tatbestand, Eingabe `entstanden`). `ja`, wenn rechtzeitig; sonst `offen` (Hemmung nicht gerechnet). Vor dem 30. Juni 2015 `offen`. -/
 def anspruchGeltendGemacht (entstanden geltendGemacht : Datum) : Grundlagen.Wertung.Wertung :=
-  if Datum.le geltungsbeginn entstanden && Datum.le geltendGemacht (dreijahresfristEnde entstanden) then .ja
+  if Datum.le entstanden geltendGemacht && Datum.le geltungsbeginn entstanden &&
+      Datum.le geltendGemacht (dreijahresfristEnde entstanden) then .ja
   else .offen
 
 /-- Rückforderung nach § 13a Abs 2 MBFG 2004: innerhalb von drei Jahren ab Entrichtung. -/
 def rueckforderungRechtzeitig (entrichtet verlangt : Datum) : Grundlagen.Wertung.Wertung :=
-  if Datum.le geltungsbeginn entrichtet && Datum.le verlangt (dreijahresfristEnde entrichtet) then .ja
+  if Datum.le entrichtet verlangt && Datum.le geltungsbeginn entrichtet &&
+      Datum.le verlangt (dreijahresfristEnde entrichtet) then .ja
   else .offen
 
 /-! ## Beispiele -/
@@ -95,12 +97,13 @@ example : rueckforderungRechtzeitig ⟨2017, 2, 1⟩ ⟨2020, 2, 1⟩ = .ja := b
 
 /-! ## Satz -/
 
-/-- **Satz (nicht-trivial):** Wird der Anspruch innerhalb von drei Jahren nach dem früheren der beiden Ereignisse geltend gemacht und
-    liegt das frühere Ereignis in der Fassung, so antwortet das Modell `ja`, unabhängig davon, welches Ereignis die Frist auslöst. -/
-theorem anspruch_ja_fruehere_ereignis (entstanden geltend : Datum) (h1 : Datum.le geltungsbeginn entstanden = true)
+/-- **Satz (nicht-trivial):** Liegt das frühere der beiden Ereignisse in der Fassung, die Geltendmachung danach und innerhalb von drei
+    Jahren nach ihm, so antwortet das Modell `ja`. -/
+theorem anspruch_ja_in_frist (entstanden geltend : Datum) (h0 : Datum.le entstanden geltend = true)
+    (h1 : Datum.le geltungsbeginn entstanden = true)
     (h2 : Datum.le geltend (dreijahresfristEnde entstanden) = true) :
     anspruchGeltendGemacht entstanden geltend = .ja := by
   unfold anspruchGeltendGemacht
-  simp [h1, h2]
+  simp [h0, h1, h2]
 
 end AustrianLawLean.MBFG.Verjaehrung
