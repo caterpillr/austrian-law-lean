@@ -2386,6 +2386,7 @@ import AustrianLawLean.Fragen.Heimopfer
 import AustrianLawLean.Fragen.HeimopferVerfahren
 import AustrianLawLean.Fragen.Heizkosten
 import AustrianLawLean.Fragen.Hinterbliebenenrenten
+import AustrianLawLean.Fragen.HoefeErbe
 import AustrianLawLean.Fragen.HoefeNotwege
 import AustrianLawLean.Fragen.Hunde
 import AustrianLawLean.Fragen.HundefuehrenNoe
@@ -3539,6 +3540,7 @@ import AustrianLawLean.HGG.Gesundheit
 import AustrianLawLean.HGG.Pflichten
 import AustrianLawLean.HGG.Sachleistungen
 import AustrianLawLean.HGG.Verjaehrung
+import AustrianLawLean.Hoefe.Gemeinsam
 import AustrianLawLean.HOG.Anspruch
 import AustrianLawLean.HOG.Rente
 import AustrianLawLean.HOG.Verfahren
@@ -3806,6 +3808,7 @@ import AustrianLawLean.KBGG.ZustaendigkeitVerfahren
 import AustrianLawLean.KBO.Querschnitt
 import AustrianLawLean.KDDG.Strafen
 import AustrianLawLean.KDDG.StrafenAllaussagen
+import AustrianLawLean.KEHG.Erbhof
 import AustrianLawLean.KFFG.Familienzuschuss
 import AustrianLawLean.KFG.Abmeldung
 import AustrianLawLean.KFG.Abschleppen
@@ -5863,6 +5866,7 @@ import AustrianLawLean.TGVG.Erwerber
 import AustrianLawLean.TGVG.Fristen
 import AustrianLawLean.TGVG.Geltung
 import AustrianLawLean.TGVG.Pflichten
+import AustrianLawLean.THRG.Hoefe
 import AustrianLawLean.TiermehlG.Geltung
 import AustrianLawLean.TiermehlG.Strafen
 import AustrianLawLean.TiermehlG.Verfuetterung

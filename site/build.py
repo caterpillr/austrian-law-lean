@@ -1928,6 +1928,7 @@ FRAGEN_GRUPPE = {
     "Tierzucht": 4,  # AustrianLawLean/Fragen/Tierzucht.lean (Landes-Tierzuchtgesetze: Strafparagraphen der sieben Länder)
     "GemeindedienstSbgBezug": 2, "SchischuleAusbildung": 2, "OoeSozialhilfeTraeger": 2,  # Landesrecht: Gem-VBG Salzburg, Tiroler Schischulgesetz, Oö. SHG
     "HoefeNotwege": 1,  # AustrianLawLean/Fragen/HoefeNotwege.lean (Nachbarrecht, Notweg)
+    "HoefeErbe": 1,  # AustrianLawLean/Fragen/HoefeErbe.lean (Höfe, Abfindung, Nachtragserbteilung)
     "Schutzrechte1": 2,  # AustrianLawLean/Fragen/Schutzrechte1.lean (MuSchG § 6, HlSchG § 8)
     "Religionsgesellschaften": 2,  # AustrianLawLean/Fragen/Religionsgesellschaften.lean (RRBG 1998 § 11, Anerkennungsgesetz 1874 §§ 1, 11)
     "SozialbetreuungsberufeLaender": 2,  # AustrianLawLean/Fragen/SozialbetreuungsberufeLaender.lean (NÖ SBBG 2007, S.SBBG)

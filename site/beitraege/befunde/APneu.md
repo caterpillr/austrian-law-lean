@@ -1,0 +1,2 @@
+## Neu, noch nicht eingeordnet
+- **Höfe in Tirol und Kärnten: Stundung, Versorgung und Nachtragserbteilung.** Die Nachtragserbteilung (zehn Jahre nach dem Tod, Erlöschen drei Jahre nach der Einverleibung, gleiche Rechnung für den Mehrbetrag) ist im Tiroler und im Kärntner Gesetz gleich geregelt und steht einmal in `Hoefe/Gemeinsam.lean`. Die Stundung entscheidet das Gericht nur, wenn sich die Miterben nicht einigen. Für Vorgänge vor dem 1. Juni 2019 ist jede Antwort `offen`, weil die früheren Fassungen nicht gelesen sind.
