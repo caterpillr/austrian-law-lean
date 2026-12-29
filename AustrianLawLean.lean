@@ -648,9 +648,13 @@ import AustrianLawLean.ASVG.Entgelt49
 import AustrianLawLean.ASVG.Faelligkeit58
 import AustrianLawLean.ASVG.Formalversicherung21
 import AustrianLawLean.ASVG.FreiwilligeVersicherung16
+import AustrianLawLean.ASVG.Gesamtrente210
 import AustrianLawLean.ASVG.Grundlage44
 import AustrianLawLean.ASVG.Heilbehelfe137
+import AustrianLawLean.ASVG.HinterbliebeneUnfall214
 import AustrianLawLean.ASVG.Inland3
+import AustrianLawLean.ASVG.Integritaetsabgeltung213a
+import AustrianLawLean.ASVG.KinderElternUnfall218
 import AustrianLawLean.ASVG.Kindeseigenschaft
 import AustrianLawLean.ASVG.Kostenerstattung
 import AustrianLawLean.ASVG.Krankenbehandlung133
@@ -667,11 +671,13 @@ import AustrianLawLean.ASVG.Rehabilitationsgeld143a
 import AustrianLawLean.ASVG.RehabilitationUnfall198
 import AustrianLawLean.ASVG.RehaKur154a
 import AustrianLawLean.ASVG.Rentenaenderung183
+import AustrianLawLean.ASVG.Rentenanfall204
 import AustrianLawLean.ASVG.Rezeptgebuehr
 import AustrianLawLean.ASVG.RezeptgebuehrAufwertung
 import AustrianLawLean.ASVG.Rueckforderung69
 import AustrianLawLean.ASVG.Schutzfrist122
 import AustrianLawLean.ASVG.Teilversicherung7
+import AustrianLawLean.ASVG.Uebergangsrente211
 import AustrianLawLean.ASVG.Unfallheilbehandlung189
 import AustrianLawLean.ASVG.Unfallleistungen173
 import AustrianLawLean.ASVG.Unfallverhuetung185
@@ -2768,6 +2774,7 @@ import AustrianLawLean.Fragen.UmlaufvermoegenAllaussagen
 import AustrianLawLean.Fragen.UmwelthaftungLaender
 import AustrianLawLean.Fragen.Umweltinformation
 import AustrianLawLean.Fragen.Unfall
+import AustrianLawLean.Fragen.UnfallHinterbliebene
 import AustrianLawLean.Fragen.Unfallversicherung
 import AustrianLawLean.Fragen.Unionsrecht
 import AustrianLawLean.Fragen.UnlautererWettbewerb

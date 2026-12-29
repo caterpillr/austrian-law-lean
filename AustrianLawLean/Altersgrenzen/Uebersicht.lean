@@ -100,6 +100,7 @@ import AustrianLawLean.ABGB.KindEinwilligung
 import AustrianLawLean.ABGB.Rechtsfaehigkeit
 import AustrianLawLean.APflG.Ausbildungspflicht
 import AustrianLawLean.APG.Pension
+import AustrianLawLean.ASVG.HinterbliebeneUnfall214
 import AustrianLawLean.ASVG.Kindeseigenschaft
 import AustrianLawLean.ASVG.Vorsorge132
 import AustrianLawLean.BPraesWG.Wahlvorschlag
@@ -458,8 +459,10 @@ inductive Zeile
   | schwerarbeit
   | regelpensionFrauen
   | abfertigungSelbstkuendigung
+  | witweUnfallrente
   | korridor
   | regelpensionMaenner
+  | witwerUnfallrente
   | geschworeneEnde
   | laienrichterArbeitEnde
   | beamteRuhestand
@@ -655,6 +658,8 @@ def alter : Zeile → Nat
   | .sterilisation => 25
   | .mitversicherungEnde => 27
   | .waisenpensionEnde => 27
+  | .witweUnfallrente => 60
+  | .witwerUnfallrente => 65
   | .fahrpruefer => 27
   | .mediator => 28
   | .verjaehrung => 28
@@ -741,6 +746,8 @@ def beginn : Zeile → Beginn
   | .jungerErwachsenerEnde => .umGeburtstag
   | .mitversicherungEnde => .umGeburtstag
   | .waisenpensionEnde => .umGeburtstag
+  | .witweUnfallrente => .umGeburtstag
+  | .witwerUnfallrente => .umGeburtstag
   | .studienbeihilfe => .umGeburtstag
   | .zivildienstEnde => .umGeburtstag
   | .grundwehrdienstEnde => .umGeburtstag
@@ -876,6 +883,8 @@ def wirkt : Zeile → Nat → Bool
       decide (FLAG.Familienbeihilfe.anspruch { alter := n, erheblichBehindert := true } (some { studium := false }) = .zuAlt)
   | .mitversicherungEnde, n => decide (ASVG.Kindeseigenschaft.angehoerig (lernend n) nein 0 nein = some nein)
   | .waisenpensionEnde, n => decide (ASVG.Kindeseigenschaft.waisenpension (lernend n) false true nein = nein)
+  | .witweUnfallrente, n => decide (ASVG.HinterbliebeneUnfall214.altersgrenze .frau ≤ n)
+  | .witwerUnfallrente, n => decide (ASVG.HinterbliebeneUnfall214.altersgrenze .mann ≤ n)
   | .alleinflugSegel, n => ZLPV.Mindestalter.euAlterGenuegt .alleinflugSegel n && ZLPV.Mindestalter.euAlterGenuegt .alleinflugBallon n
   | .paragleiter, n => ZLPV.Mindestalter.zlpvAlterGenuegt .haengeParagleiter n && ZLPV.Mindestalter.zlpvAlterGenuegt .fallschirm n
   | .segelschein, n => ZLPV.Mindestalter.euAlterGenuegt .spl n && ZLPV.Mindestalter.euAlterGenuegt .bpl n &&
@@ -1080,7 +1089,15 @@ theorem wirkt_ab (z : Zeile) (h : nurAlter z = true) (n : Nat) : wirkt z n = tru
       simp [Datum.le]
       omega
     by_cases h17 : 17 ≤ n <;> simp [wirkt, alter, MMHmG.Ausbildung.alterW, e, l, ofBool, h17]
-  cases z <;> (try exact absurd rfl hw) <;> (try exact absurd rfl hk) <;> (try exact absurd rfl ha) <;> simp [nurAlter] at h <;> simp [istFlug] at hf <;> simp [istNachgetragen] at hn <;> simp [istFuehrerscheinZusatz] at hm <;> simp only [wirkt, alter] <;> (try exact Altersgrenzen.erreicht_iff_schwelle _ n)
+  by_cases hu : z = .witweUnfallrente
+  · subst hu
+    simp only [wirkt, alter, ASVG.HinterbliebeneUnfall214.altersgrenze]
+    exact decide_eq_true_iff
+  by_cases hv : z = .witwerUnfallrente
+  · subst hv
+    simp only [wirkt, alter, ASVG.HinterbliebeneUnfall214.altersgrenze]
+    exact decide_eq_true_iff
+  cases z <;> (try exact absurd rfl hw) <;> (try exact absurd rfl hk) <;> (try exact absurd rfl ha) <;> (try exact absurd rfl hu) <;> (try exact absurd rfl hv) <;> simp [nurAlter] at h <;> simp [istFlug] at hf <;> simp [istNachgetragen] at hn <;> simp [istFuehrerscheinZusatz] at hm <;> simp only [wirkt, alter] <;> (try exact Altersgrenzen.erreicht_iff_schwelle _ n)
   · simp [RelKEG.Kindererziehung.anzuhoeren]
   · simp [RelKEG.Kindererziehung.umerziehungNurMitWillen]
   · simp [PassG.Ausstellung.ohnePapillarlinien]
@@ -1160,8 +1177,8 @@ def alleZeilen : List Zeile :=
    .motorradADirekt, .bus, .familienbeihilfeEnde, .freifahrtEnde, .fischereiausschussWien, .laienrichterArbeit, .familienbeihilfeBehindert, .waffenbesitzkarte, .adoption,
    .arbeitslosUnter25, .geschworene, .sterilisation, .mitversicherungEnde, .waisenpensionEnde, .fahrpruefer, .mediator, .verjaehrung,
    .studienbeihilfe, .bundespraesident, .zivildienstEnde, .grundwehrdienstEnde, .schulbeihilfe, .jungfamilieTirol, .jungfamilieStmk, .jungfamilieWien, .arbeitslos39,
-   .ivfFrau, .ooeKarenzPflegeKind, .eizellenDritter, .wehrpflichtEnde, .arbeitslos52, .nachtarbeitUntersuchung, .ivfPartner, .schwerarbeit, .regelpensionFrauen, .abfertigungSelbstkuendigung,
-   .korridor, .regelpensionMaenner, .geschworeneEnde, .laienrichterArbeitEnde, .beamteRuhestand, .reserveOoe, .zugskommandantStmk, .reserveKaernten, .fingerabdruckLoeschungAlter]
+   .ivfFrau, .ooeKarenzPflegeKind, .eizellenDritter, .wehrpflichtEnde, .arbeitslos52, .nachtarbeitUntersuchung, .ivfPartner, .schwerarbeit, .regelpensionFrauen, .abfertigungSelbstkuendigung, .witweUnfallrente,
+   .korridor, .regelpensionMaenner, .witwerUnfallrente, .geschworeneEnde, .laienrichterArbeitEnde, .beamteRuhestand, .reserveOoe, .zugskommandantStmk, .reserveKaernten, .fingerabdruckLoeschungAlter]
 
 /-- Jede Zeile steht in `alleZeilen`, und zwar genau einmal. -/
 theorem alleZeilen_vollstaendig (z : Zeile) : z ∈ alleZeilen := by cases z <;> decide
@@ -1217,7 +1234,7 @@ theorem anzahl_mit18 : (zeilenIn .mit18).length = 46 := by decide +kernel
 theorem anzahl_von19bis28 : (zeilenIn .von19bis28).length = 33 := by decide +kernel
 
 /-- Zahl der Einträge im Abschnitt (Sprungleiste der Seite). -/
-theorem anzahl_ab30 : (zeilenIn .ab30).length = 28 := by decide +kernel
+theorem anzahl_ab30 : (zeilenIn .ab30).length = 30 := by decide +kernel
 
 /-- Die Abschnitte hintereinander sind genau die Tabelle: Jede Grenze steht in genau einem Abschnitt, keine fehlt, und die
 Reihenfolge bleibt. -/
@@ -1264,7 +1281,7 @@ def thema : Zeile → Thema
     .familienbeihilfeEnde | .freifahrtEnde | .familienbeihilfeBehindert | .arbeitslosUnter25 | .mitversicherungEnde |
     .waisenpensionEnde | .studienbeihilfe | .schulbeihilfe | .arbeitslos39 | .arbeitslos52 | .schwerarbeit | .jungfamilieTirol | .jungfamilieStmk | .jungfamilieWien |
     .regelpensionFrauen | .korridor | .regelpensionMaenner | .beamteRuhestand | .mindestsicherungTirol |
-    .abfertigungSelbstkuendigung | .selbstPension | .zuschussKaernten => .geldPension
+    .abfertigungSelbstkuendigung | .selbstPension | .zuschussKaernten | .witweUnfallrente | .witwerUnfallrente => .geldPension
 
 /-! ## Zeilen, die noch von anderem abhängen -/
 

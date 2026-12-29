@@ -57,10 +57,6 @@ Abgefragt am 29. Dezember 2026, OGH (Justiz): § 183 (44 Treffer, die ersten 10 
 
 ## Nicht modelliert
 
-* @nicht-modelliert 10008147/p209/abs1/satz1: Wann die Versehrtenrente als vorläufige Rente zu gewähren ist (Entwicklung noch nicht absehbar); die Art der Feststellung ist Eingabe.
-* @nicht-modelliert 10008147/p209/abs2: Gesamtvergütung statt vorläufiger Rente.
-* @nicht-modelliert 10008147/p209/abs2/satz1: Gesamtvergütung in der Höhe des voraussichtlichen Rentenaufwandes (Ermessen und Prognose).
-* @nicht-modelliert 10008147/p209/abs2/satz2: Rente auf Antrag nach Ablauf des abgefundenen Zeitraums.
 * @nicht-modelliert 10008147/p184/abs5/satz1: Berechnung des Abfindungskapitals nach versicherungsmathematischen Grundsätzen, Näheres in einer Verordnung.
 * @nicht-modelliert 10008147/p184/abs5/satz2: Verordnungsermächtigung.
 * @nicht-modelliert 10008147/p184/abs5/satz3: Zustimmung des Hauptausschusses zur Verordnung.
