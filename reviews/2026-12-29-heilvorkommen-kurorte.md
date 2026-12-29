@@ -2,7 +2,7 @@
 
 ## Befunde
 
-1. `SbgHKG/Heilvorkommen.lean`, `fiktionFrueheste` und Kopf („§ 32 bis § 35 … nicht gelesen“). Klasse 1. § 34 (LGBl 20/2010): „Für Anträge, die vor diesem Zeitpunkt [28. 12. 2009] eingebracht worden sind, beginnt die dreimonatige Entscheidungsfrist mit diesem Zeitpunkt zu laufen.“ Das Modell rechnet ab Eingang (1. 10. 2009 → 1. 1. 2010, Fiktion damals noch nicht in Kraft). Vorschlag: Fristbeginn = späterer Tag aus Eingang und 28. 12. 2009; § 34 lesen und nennen.
+1. `SbgHKG/Heilvorkommen.lean`, `fiktionFrueheste` und Kopf („§ 32 bis § 35 … nicht gelesen“). Klasse 1. § 35 Abs 1 (LGBl 20/2010): „Für Anträge, die vor diesem Zeitpunkt [28. 12. 2009] eingebracht worden sind, beginnt die dreimonatige Entscheidungsfrist mit diesem Zeitpunkt zu laufen.“ Das Modell rechnet ab Eingang (1. 10. 2009 → 1. 1. 2010, Fiktion damals noch nicht in Kraft). Vorschlag: Fristbeginn = späterer Tag aus Eingang und 28. 12. 2009; § 35 lesen und nennen.
 2. `SbgHKG`, `fiktionFrueheste`; `Fragen`, `frage_sbg_fiktion`. Klasse 1. § 6 Abs 4a: Fiktion, „wenn nicht binnen einer Entscheidungsfrist von drei Monaten der Bescheid erlassen wird“. Antwort „Frühestens am 30. Juni 2026“ ist der letzte Tag der Frist; die Fiktion kann frühestens nach dessen Ablauf eintreten (1. Juli). Vorschlag: Funktion als Fristende benennen, Text „frühestens nach Ablauf des 30. Juni“.
 3. `OoeHKG`, `werbungStand`, Annahme 3. Klasse 1. § 16 Abs 1: Werbung nur für anerkannte Vorkommen „und muss so gestaltet sein, dass der Werbecharakter der Mitteilung deutlich zum Ausdruck kommt“. Die Voraussetzung fehlt; `werbungStand true false false false = .stehtNichtEntgegen` auch bei getarnter Werbung; das Zitat bricht vorher ab. Vorschlag: Eingabe `werbecharakterDeutlich`.
 4. `SbgHKG`, `nutzungAbs4`. Klasse 1. § 6 Abs 4 lit c gilt nur „bei ortsgebundener Nutzung eines Heilvorkommens mit Inhaltsstoffen flüchtiger oder leicht veränderlicher Natur“, lit d nur, wenn ein Entzug erfolgt. Das Modell verlangt beide immer (nicht ortsgebunden, `mindestgehalt = false` → `.nichtErteilbar`). Vorschlag: Eingaben für die Anwendbarkeit wie in Tirol/Kärnten.
@@ -26,5 +26,20 @@
 
 ## Gegenprüfungen
 
-Geprüft: Jahrestag und Tag danach (alle fünf), 29. 2. (K, Sbg zehn Jahre), 30. 11./31. 3./31. 8. plus Monate, Stichtage der Strafrahmen, Schwellen 999/1000 Kurgäste, 13/14 Tage, 16/40 Stunden, alle zehn Fragen, § 34 Sbg., Anlage K Art II.
+Geprüft: Jahrestag und Tag danach (alle fünf), 29. 2. (K, Sbg zehn Jahre), 30. 11./31. 3./31. 8. plus Monate, Stichtage der Strafrahmen, Schwellen 999/1000 Kurgäste, 13/14 Tage, 16/40 Stunden, alle zehn Fragen, § 35 Sbg., Anlage K Art II.
 Nicht geprüft: Build/Gate; Dokumentnummern nur gegen INDEX.md stichprobenweise; Volltext der LVwG-Entscheidung; Feiertagsverschiebung nach AVG § 33; frühere Fassungen.
+
+## Erledigung
+
+Die Nummer der Sbg. Übergangsbestimmung in Fund 1 wurde nachträglich von § 34 auf § 35 Abs 1 berichtigt.
+
+* 1, 2: behoben (Fristbeginn am 28. Dezember 2009, Eintritt erst nach dem Fristende).
+* 3, 4: behoben (Werbecharakter und Anwendbarkeit von lit c und d sind Eingaben).
+* 5, 6: behoben (Liste „Nicht modelliert“ berichtigt).
+* 7, 8, 9, 10, 11, 12: behoben in den Annahmen, Eingaben, Docstrings und der Frage.
+* 13, 14, 15, 16, 17: behoben (Geltungsbeginn und Listen eingeschränkt, Befunde neu gefasst).
+* 18, 19: behoben („abschließend“ gestrichen, Befunde auf das Bewiesene gerichtet).
+* 20: Fragen angepasst.
+* 21: Annahmen zum Jahrestag und zur Zwei-Wochen-Frist ergänzt, Satzname berichtigt.
+
+Eine zweite Prüfung steht in `reviews/2026-12-29-heilvorkommen-nacharbeit.md`.

@@ -77,8 +77,7 @@ open AustrianLawLean.Heilvorkommen.Fristen
 def geltungsbeginn : Datum := ⟨2021, 4, 1⟩
 
 /-- § 8 Abs 2a K-HKG: Die Nachweise dürfen zum Zeitpunkt der Antragstellung nicht älter als ein Jahr sein.
-Annahme (2): der Nachweis darf am Antragstag nicht vor dem Tag liegen, der ein Jahr früher liegt
-(Grenze eingeschlossen): Der Antrag darf nicht nach dem ersten Jahrestag des Nachweises liegen. Dieselbe Regel gilt nach
+Annahme (2), Grenze eingeschlossen: Der Antrag darf nicht nach dem ersten Jahrestag des Nachweises liegen. Dieselbe Regel gilt nach
 § 9 Abs 2a für die Vertriebsbewilligung. `none`, wenn der Antrag vor der Fassung liegt oder der Nachweis nach dem Antrag datiert ist. -/
 def nachweisAktuell (nachweis antrag : Datum) : Option Bool :=
   if Datum.le geltungsbeginn antrag && Datum.le nachweis antrag then
