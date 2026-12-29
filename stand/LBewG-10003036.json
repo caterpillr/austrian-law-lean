@@ -1,0 +1,78 @@
+{
+  "gesetzesnummer": "10003036",
+  "indizes": [
+    "23/05 Sonstiges Exekutionsrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "LBewG",
+      "gesetzesnummer": "10003036",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR12035982",
+      "hash": "sha256:eabee100d0088ef43b03504f5eb4f1850b21a6f37e01248770fd8e946fa056a3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/LBewG/Kern.lean"
+      ],
+      "notiz": "Geltungsbereich, Abs 1 und 2; ab 1. Juli 1992"
+    },
+    {
+      "kurz": "LBewG",
+      "gesetzesnummer": "10003036",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR12035983",
+      "hash": "sha256:c9f1d422b9da5269461566ae41789bf4de141a7f6bb3e1c8f2d873652f2f9684",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/LBewG/Kern.lean"
+      ],
+      "notiz": "Verkehrswert als Maßstab, Abs 1 und 2"
+    },
+    {
+      "kurz": "LBewG",
+      "gesetzesnummer": "10003036",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR12035990",
+      "hash": "sha256:0c4afc920a076caeca3b8d95d3783bdc312075bd35241bfcf43e200274e8c6c2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/LBewG/Kern.lean"
+      ],
+      "notiz": "Pflichtangaben des Gutachtens, Abs 1 Z 1 bis 3 und Abs 2"
+    },
+    {
+      "kurz": "LBewG",
+      "gesetzesnummer": "10003036",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR12035991",
+      "hash": "sha256:cde57607522d8ad2f9a345156063e09ca80135a1ab74192e710685a7e1a7d44f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/LBewG/Kern.lean"
+      ],
+      "notiz": "Besondere Angaben je Verfahren, Abs 1 bis 5"
+    },
+    {
+      "kurz": "LBewG",
+      "gesetzesnummer": "10003036",
+      "art": "Art",
+      "nummer": "4",
+      "dokumentnummer": "NOR12035994",
+      "hash": "sha256:8d255056bd3832a0a342f8afdd5ed02ec81d8737f47fabe74b0a40344d71cd1b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/LBewG/Kern.lean"
+      ],
+      "notiz": "Inkrafttreten 1. Juli 1992; Anordnung maßgeblich, Abs 2 Z 1 lit a und Z 2"
+    }
+  ]
+}
