@@ -2313,6 +2313,7 @@ import AustrianLawLean.Fragen.CampingplatzBgld
 import AustrianLawLean.Fragen.CampingplatzKtnNoe
 import AustrianLawLean.Fragen.CampingplatzVerfahren
 import AustrianLawLean.Fragen.CampingplatzWeitere
+import AustrianLawLean.Fragen.ChancengleichheitLaender
 import AustrianLawLean.Fragen.Datenschutz
 import AustrianLawLean.Fragen.Denkmalschutz
 import AustrianLawLean.Fragen.DienstgeberabgabeAllgemein
@@ -3513,6 +3514,7 @@ import AustrianLawLean.Grundlagen.HemmungFruehjahr2020
 import AustrianLawLean.Grundlagen.Hoechstdauer
 import AustrianLawLean.Grundlagen.Jugendschutz
 import AustrianLawLean.Grundlagen.Kuendigungstermin
+import AustrianLawLean.Grundlagen.LandesChancengleichheit
 import AustrianLawLean.Grundlagen.Lebensalter
 import AustrianLawLean.Grundlagen.Lesarten
 import AustrianLawLean.Grundlagen.MaterielleFrist
@@ -4206,6 +4208,7 @@ import AustrianLawLean.KtnBStG.Strafen
 import AustrianLawLean.KtnBStG.Totenbeschau
 import AustrianLawLean.KtnBuG.Ausschank
 import AustrianLawLean.KtnBuG.Betrieb
+import AustrianLawLean.KtnChancG.Leistungen
 import AustrianLawLean.KtnCPG.Betrieb
 import AustrianLawLean.KtnCPG.Bewilligung
 import AustrianLawLean.KtnCPG.Strafen
