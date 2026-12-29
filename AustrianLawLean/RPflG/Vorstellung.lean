@@ -57,7 +57,8 @@ Frist entscheidet, bleiben beide Punkte Lesarten.
 * § 12 Abs 3: Die aufschiebende Wirkung und die Sicherungsmaßnahmen des Richters (eine Ermessensentscheidung, kein Fristrecht).
 * § 12 Abs 4 und 5: Die Entscheidung des Richters in der Sache und die Vorrangregel bei gleichzeitigem Rechtsmittel.
 * Die Zustellung selbst (Ausfertigung, Zustellfiktion) ist Eingabe: `zustellung` ist der Tag, an dem die Frist beginnt.
-* Der Feiertagskalender ist der Kalender des Modells (`Grundlagen.Fristende.kalender2026`); die Beispiele liegen in Tagen ohne Feiertag.
+* Der Feiertagskalender ist der Kalender des Modells (`Grundlagen.Fristende.kalender2026`); die Beispiele liegen in Tagen ohne Feiertag. Dieser Kalender kennt die Feiertage
+  erst ab 2026; für frühere Zustellungen übergibt der Aufrufer einen passenden Kalender.
 
 Keine Rechtsauskunft. Siehe README.
 -/

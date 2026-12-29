@@ -48,11 +48,14 @@ Treffer. Die Aufzugspflicht ist im Modell nur durch Wortlaut und Eingaben bestim
 
 ## Nicht modelliert
 
-* § 25 Abs 1 und 2 (Erschließung, Treppen und Rampen); § 31 (Barrierefreiheit).
+* § 25 Abs 1 und 2 (Erschließung, Treppen und Rampen); § 31 (Barrierefreiheit; § 31 Abs 2 verlangt für die dort genannten Gebäude keinen
+  weiteren Aufzug über § 25 Abs 3 hinaus).
+* Was als Geschoß zählt (§ 2: etwa Dachgeschoß und Dachraum): Die Anzahl ist eine Eingabe.
+* Weitere Ausnahmen der Baubehörde bei Altbestand (§ 53 Abs 3 Satz 2).
 * Die Anordnung der Aufzugsstationen in der Ebene des Geschoßes (Satz 1, zweiter Halbsatz).
 * Bauerleichterungen nach § 53 Abs 1 Z 4 (Lage, Niveau und Höhe von Räumen) und Z 6 (barrierefreie Gestaltung) können die Pflicht
   berühren. Das Ergebnis `ja` gilt darum vorbehaltlich einer Ausnahme nach § 53 (nur auf Grund eines Gutachtens, § 53 Abs 4).
-* § 25 Abs 1 und 2 (Erschließung), Abs 3 nur Satz 1 und 2 (gelesen); § 1 Abs 3 (gilt nur, soweit auch die Oö. BauO 1994 gilt) als Annahme.
+* § 1 Abs 3 (gilt nur, soweit auch die Oö. BauO 1994 gilt) als Annahme.
 -/
 
 namespace AustrianLawLean.OoeBauTG.Aufzug

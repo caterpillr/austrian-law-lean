@@ -10,8 +10,8 @@ Keine Rechtsauskunft. Siehe README.
 ## Geltungsbeginn
 
 Art. 1 § 27 Abs 3 in der Fassung der Verordnung BGBl. II Nr. 388/2015 tritt nach dem Text der Verordnung mit dem der Kundmachung folgenden
-Tag in Kraft; das RIS nennt dafür den 28. November 2015 (Gesetzesnummer `10000872`, `NOR40176365`). Die Übergangsbestimmungen der Verordnung
-(§ 53 Abs 1 bis 10) sind gelesen; keine Übergangsregel betrifft die Aufbewahrung; § 53 Abs 5, 6 und 8 nennen § 27 nur beim Inkrafttreten einzelner Änderungen. Ob die übrigen Absätze des § 27 (Abs 1 und 2) 2015 geändert
+Tag in Kraft; das RIS nennt dafür den 28. November 2015 (Gesetzesnummer `10000872`, `NOR40176365`; § 28 steht im Dokument `NOR40094367`). Die Übergangsbestimmungen der Verordnung
+(§ 53 Abs 1 bis 10) sind gelesen; keine Übergangsregel betrifft die Aufbewahrung; § 53 Abs 4, 5, 6 und 8 nennen § 27 nur beim Inkrafttreten einzelner Änderungen. Ob die übrigen Absätze des § 27 (Abs 1 und 2) 2015 geändert
 wurden, ist nicht geprüft. Deshalb gibt das Modell für Stichtage vor dem 28. November 2015 kein Ergebnis aus (`fassungNichtModelliert`,
 `beispiel_fassung_aufbewahrung`). Die Vorfassung vom 1. Oktober 2010 ist nicht gelesen.
 
@@ -49,7 +49,7 @@ Keine Entscheidung im RIS zu dieser Verordnung gefunden: Die Fassung ist eine Ve
 
 ## Nicht modelliert
 
-* § 27 Abs 4 (schriftliche Unterlagen, die elektronisch aufbewahrt werden, sind nicht weiter aufzubewahren; Löschung nach § 75 StPO): nicht modelliert; die Aussagen dieses Moduls gelten nur für Papierunterlagen.
+* § 27 Abs 4 (schriftliche Unterlagen, die elektronisch aufbewahrt werden, sind nicht weiter aufzubewahren; Löschung nach § 75 StPO): nicht modelliert; die Aussagen dieses Moduls gelten nur für schriftliche Unterlagen, die nicht auch elektronisch aufbewahrt werden.
 * § 27 Abs 2 Satz 1 (Personalakten: Beginn mit dem Ausscheiden aus dem Dienst): die Eingabe `beginn` deckt das ab, es gibt keine eigene Regel.
 * § 27 Abs 2 Satz 3 (Unterlagen über bedingte Entlassungen: erst nach der Entlassung an das Aktenlager): ein Beginn-Fall, keine eigene Frist.
 * § 28 Abs 1 Z 2 bis 4 (allgemeine Weisungen, Register, Standesausweise) und § 28 Abs 2 (Fahndungsvermerk: keine Abgabe an das Aktenlager):

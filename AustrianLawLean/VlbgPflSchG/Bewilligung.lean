@@ -8,7 +8,7 @@ Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, Landesrecht Vorarlberg, Pflanzenschutzgesetz (Gesetzesnummer `20001630`), LGBl. Nr. 11/2021, in Kraft seit
 1. April 2021 (§ 33 Abs 1). Dokumentnummern: § 15 `LVB40041458`, § 16 `LVB40041459`. Die Novelle LGBl. Nr. 4/2022 hat diese
-Paragraphen nicht geändert (§ 34 Abs 1 nennt nur die §§ 13, 14, 28 und 29). Vorgängerrecht (LGBl. Nr. 58/2007 in der Fassung
+Paragraphen nicht geändert (§ 34 Abs 2 nennt nur Verfahren nach den §§ 13, 14, 28 und 29). Vorgängerrecht (LGBl. Nr. 58/2007 in der Fassung
 LGBl. Nr. 41/2020) ist nicht modelliert; § 33 Abs 4 und 5 lassen alte Ausweise weiter gelten.
 
 Zitate (wörtlich, Fassung vom 1. 4. 2021):
@@ -53,8 +53,8 @@ Abgefragt am 29. 12. 2026 im RIS (Norm ‚Pflanzenschutzgesetz Vlbg‘ beim Lvwg
   beruflich Verwendenden. Abs 1 gilt zusätzlich.
 * **Ausweis mit Ausnahmen (`Berufsverwender.abs1`):** Ohne Ausweis ist die berufliche Verwendung nur in den zwei Fällen des
   Abs 1 lit a und b erlaubt, jeweils unter Anleitung. Ob diese Fälle vorliegen, ist Eingabe.
-* **Ein Ergebnis bei drei oder mehr Bestrafungen:** das Modell kennt nur die älteste und die jüngste Bestrafung. Liegt die mittlere
-  innerhalb der Frist, die älteste und die jüngste nicht, ändert das nichts; das ist eine offene Stelle des Textes, keine Entscheidung.
+* **Drei oder mehr Bestrafungen:** Das Modell liest die zweitjüngste und die jüngste. Liegt die zweitjüngste in der Frist, sind es zwei
+  Bestrafungen innerhalb von fünf Jahren, und der Grund liegt nach beiden Lesarten vor. Liegt nur die jüngste in der Frist, ist es `offen`.
 * **Verlässlichkeit (`Strafregister.unzuverlaessig`):** Zwei Gründe, jeder kann allein genügen. Lit a verlangt eine gerichtliche
   Verurteilung wegen PSM-Delikten, die nicht getilgt ist. Lit b verlangt mindestens zwei einschlägige Bestrafungen und die
   Frist-Lesart; wo die Lesarten auseinandergehen, ist das Ergebnis `offen`.
@@ -209,8 +209,8 @@ structure Strafregister where
   verurteiltNichtGetilgt : Bool
   /-- Anzahl der einschlägigen Bestrafungen nach § 16 Abs 4 lit b. -/
   anzahlBestrafungen : Nat
-  /-- Tag der ältesten einschlägigen Bestrafung (nur bei zwei oder mehr gelesen). -/
-  aelteste : Datum
+  /-- Tag der zweitjüngsten einschlägigen Bestrafung, bei genau zwei also der älteren (nur bei zwei oder mehr gelesen). -/
+  zweitjuengste : Datum
   /-- Tag der jüngsten einschlägigen Bestrafung. -/
   juengste : Datum
   /-- Tag der Prüfung (Eingabe). -/
@@ -223,24 +223,24 @@ def fuenfJahreSeit (d heute : Datum) : Bool := Datum.le heute (d.plusJahre 5)
 def Strafregister.litA (s : Strafregister) : Wertung :=
   if s.verurteiltNichtGetilgt then .ja else .nein
 
-/-- Lit b mit zwei Lesarten: `ja` nach der ältesten Bestrafung, `offen` wenn nur die jüngste innerhalb der Frist liegt,
-    `nein` sonst; `none` bei unmöglichen Daten (älteste nach jüngster) oder unter zwei Bestrafungen. -/
+/-- Lit b mit zwei Lesarten: `ja`, wenn auch die zweitjüngste in der Frist liegt, `offen` wenn nur die jüngste innerhalb der Frist liegt,
+    `nein` sonst; unter zwei Bestrafungen `nein`; `none` bei unmöglichen Daten (zweitjüngste nach jüngster, jüngste nach heute). -/
 def Strafregister.litB (s : Strafregister) : Option Wertung :=
   if s.anzahlBestrafungen < 2 then some .nein
-  else if !(Datum.le s.aelteste s.juengste) then none
-  else if fuenfJahreSeit s.aelteste s.heute then some .ja
+  else if !(Datum.le s.zweitjuengste s.juengste && Datum.le s.juengste s.heute) then none
+  else if fuenfJahreSeit s.zweitjuengste s.heute then some .ja
   else if fuenfJahreSeit s.juengste s.heute then some .offen
   else some .nein
 
-/-- Unzuverlässig (§ 16 Abs 2 lit b, Abs 4): `ja` heißt, der Grund liegt vor. `none` nur bei unmöglichen Daten. -/
+/-- Unzuverlässig (§ 16 Abs 2 lit b, Abs 4): `ja` heißt, der Grund liegt vor. `none` nur bei unmöglichen Daten, wenn nicht schon lit a entscheidet. -/
 def Strafregister.unzuverlaessig (s : Strafregister) : Option Wertung :=
-  (s.litB).map (fun b => Wertung.oder s.litA b)
+  if s.verurteiltNichtGetilgt then some .ja else s.litB
 
 /-- Eine Verurteilung allein genügt für den Ausschluss (lit a), auch ohne Bestrafungen nach lit b. -/
 example : Strafregister.unzuverlaessig ⟨true, 0, ⟨2024, 1, 1⟩, ⟨2024, 1, 1⟩, ⟨2026, 12, 29⟩⟩ = some .ja := by
   decide
 
-/-- Beispiel: Die Lesarten gehen auseinander (jüngste innerhalb, älteste außerhalb der Frist): offen. -/
+/-- Beispiel: Die Lesarten gehen auseinander (jüngste innerhalb, zweitjüngste außerhalb der Frist): offen. -/
 example : Strafregister.unzuverlaessig ⟨false, 2, ⟨2021, 6, 1⟩, ⟨2025, 6, 1⟩, ⟨2026, 12, 29⟩⟩ = some .offen := by
   decide
 
@@ -248,7 +248,7 @@ example : Strafregister.unzuverlaessig ⟨false, 2, ⟨2021, 6, 1⟩, ⟨2025, 6
 example : Strafregister.unzuverlaessig ⟨false, 2, ⟨2015, 1, 1⟩, ⟨2019, 1, 1⟩, ⟨2026, 12, 29⟩⟩ = some .nein := by
   decide
 
-/-- Beispiel: die älteste Bestrafung innerhalb der Frist: ausgeschlossen. -/
+/-- Beispiel: die zweitjüngste Bestrafung innerhalb der Frist: ausgeschlossen. -/
 example : Strafregister.unzuverlaessig ⟨false, 2, ⟨2022, 1, 10⟩, ⟨2024, 6, 1⟩, ⟨2026, 12, 29⟩⟩ = some .ja := by
   decide
 

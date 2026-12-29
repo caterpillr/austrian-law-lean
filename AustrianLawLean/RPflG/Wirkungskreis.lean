@@ -84,6 +84,9 @@ open AustrianLawLean.AVG.Fristen (Tag tagNr)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.RPflG.Verlassenschaft (Zustaendigkeit)
 
+/-- Die Wertgrenze des § 19 Abs 2 Z 4: 150 000 Euro in Cent. -/
+def vermoegensgrenzeCent : Nat := 15000000
+
 /-- Die Vorbehalte, die in jedem Wirkungskreis gelten (§ 16 Abs 2; Z 2 ist aufgehoben). -/
 structure AllgemeineVorbehalte where
   /-- Ein Bericht an eine vorgesetzte Behörde (Z 1). -/
@@ -156,7 +159,7 @@ def sacheVorbehalten : PflegschaftsSache → Wertung
   | .abstammungOderAdoption => .ja
   | .obsorgeOderKontakte => .ja
   | .vertretungsgenehmigung u => Wertung.ofBool (!u)
-  | .vermoegensueberwachung w => uebersteigt 15000000 w
+  | .vermoegensueberwachung w => uebersteigt vermoegensgrenzeCent w
   | .erwachsenenvertreterOderUngeborenenkurator => .ja
   | .abwesenheitskurator a b => Wertung.ofBool (a || b)
   | .kuratorUnbekannteTeilnehmer => .ja
@@ -322,7 +325,7 @@ theorem vermoegen_ueber_grenze (t : Tag) (w : Nat) (a : Bool) (r : Wertung) (v :
     (h : beginnPflegschaft ≤ t) (hw : 15000000 < w) :
     zustaendigPflegschaft t ⟨.vermoegensueberwachung (some w), a, r, v⟩ = .richter := by
   have hn : ¬ t < beginnPflegschaft := Nat.not_lt.mpr h
-  simp only [zustaendigPflegschaft, ausVorbehalt, sacheVorbehalten, uebersteigt, auslandsVorbehalt, hn, hw, decide_true]
+  simp only [zustaendigPflegschaft, ausVorbehalt, sacheVorbehalten, uebersteigt, vermoegensgrenzeCent, auslandsVorbehalt, hn, hw, decide_true]
   cases v.greift <;> cases a <;> cases r <;> rfl
 
 example : zustaendigPflegschaft (tagNr 2026 6 1) ⟨.vermoegensueberwachung (some 15000001), false, .offen, musterOhneVorbehalt⟩ =
@@ -333,7 +336,7 @@ theorem vermoegen_bis_grenze (t : Tag) (w : Nat) (r : Wertung) (h : beginnPflegs
     zustaendigPflegschaft t ⟨.vermoegensueberwachung (some w), false, r, musterOhneVorbehalt⟩ = .rechtspfleger := by
   have hn : ¬ t < beginnPflegschaft := Nat.not_lt.mpr h
   have hw' : ¬ 15000000 < w := Nat.not_lt.mpr hw
-  simp only [zustaendigPflegschaft, ausVorbehalt, sacheVorbehalten, uebersteigt, auslandsVorbehalt, hn, hw', decide_false]
+  simp only [zustaendigPflegschaft, ausVorbehalt, sacheVorbehalten, uebersteigt, vermoegensgrenzeCent, auslandsVorbehalt, hn, hw', decide_false]
   cases r <;> rfl
 
 example : zustaendigPflegschaft (tagNr 2026 6 1) ⟨.vermoegensueberwachung (some 15000000), false, .offen, musterOhneVorbehalt⟩ =

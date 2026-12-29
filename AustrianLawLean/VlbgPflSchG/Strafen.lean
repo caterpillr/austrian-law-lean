@@ -17,8 +17,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Geltungsbeginn
 
-In Kraft seit 1. April 2021 (§ 33 Abs 1). Die Übergangsbestimmungen des § 33 Abs 2 bis 8 lassen anhängige
-Verwaltungsstrafverfahren nach dem bisherigen Recht weiterlaufen (§ 33 Abs 8). Für Taten vor dem 1. 4. 2021 gilt das alte
+In Kraft seit 1. April 2021 (§ 33 Abs 1). Nach § 33 Abs 8 sind anhängige
+Verwaltungsstrafverfahren nach dem bisherigen Recht weiterzuführen. Für Taten vor dem 1. 4. 2021 gilt das alte
 Gesetz LGBl. Nr. 58/2007 (nicht modelliert); `hoechstbetragAm` gibt dafür nichts aus (`none`), statt die neuen Beträge zu nennen.
 
 Zählweise: Beträge in Cent (Euro × 100). Die Übertretungen werden mit den Buchstaben des Gesetzes benannt.
@@ -40,6 +40,8 @@ Abgefragt am 29. 12. 2026 im RIS (Norm ‚Pflanzenschutzgesetz Vlbg‘ beim Lvwg
 
 ## Nicht modelliert
 
+* **Anwendungsbereich (§ 1 Abs 2 bis 4):** Ob das Gesetz für die Verwendung gilt, wird vorausgesetzt.
+* **Versuch und Verfall (§ 32 Abs 3 bis 5):** nicht modelliert.
 * **Die Tatbestände des § 32 Abs 1 lit a bis k** (Verweise auf die EU-Pflanzenschädlingsverordnung, auf § 11 Abs 1, auf § 15, § 16, § 18, § 19 Abs 1 und § 23 Abs 3). Ob eine Tat darunter fällt, ist Sache der Tatbestandsprüfung in den
   Abschnitten davor.
 * **Verfolgungsverjährung:** Es gilt das Verwaltungsstrafgesetz 1991 (§ 31 Abs 1 VStG: Verfolgung nur, wenn binnen eines
@@ -88,7 +90,7 @@ def geltungsbeginn : Datum := ⟨2021, 4, 1⟩
 def hoechstbetragAm (stichtag : Datum) (u : Uebertretung) (wiederholt : Bool) : Option Nat :=
   if Datum.le geltungsbeginn stichtag then some (hoechstbetrag u wiederholt) else none
 
-/-- Für keine Tat vor dem 1. 4. 2021 gibt das Modell einen Betrag aus (das alte Gesetz ist nicht modelliert). -/
+/-- Am 31. 3. 2021, dem Tag vor dem Inkrafttreten, gibt das Modell keinen Betrag aus (das alte Gesetz ist nicht modelliert). -/
 theorem strafe_vor_geltungsbeginn (u : Uebertretung) (w : Bool) :
     hoechstbetragAm ⟨2021, 3, 31⟩ u w = none := by
   cases u <;> cases w <;> decide

@@ -42,8 +42,10 @@ keine spätere Fassung; das ist die Annahme des Moduls für Abs 9 und 9a.
   Prüftag als Eingabe. Der Zeitraum gilt nach dem Wortlaut für lit a und lit b gleichermaßen.
 * **„Mehr als einmal“ (Abs 4 lit b):** zwei oder mehr Bestrafungen innerhalb der fünf Jahre.
 * **Verhältnismäßigkeit (Abs 4 lit b):** ist eine Wertung, keine Tatsache. Sie wird als Eingabe übergeben und nicht entschieden.
-* **Verlässlichkeit als Voraussetzung (Abs 2 lit b):** Verlängerung und Neuausstellung setzen sie voraus; das Modell nimmt sie als
-  Wertung entgegen und verknüpft sie mit „und“.
+* **Verlängerung kraft Gesetzes (Abs 9):** Die Bescheinigung „verlängert sich“, wenn der Kurs nachgewiesen wird. Die Verlässlichkeit nennt
+  dieser Satz nicht; wer sie verliert, dem ist die Bescheinigung nach Abs 10 mit Bescheid zu entziehen (nicht modelliert).
+* **Verlässlichkeit bei der Neuausstellung (Abs 9a), Lesart:** Die neue Ausstellung setzt wie die erste die Voraussetzungen des Abs 2
+  voraus; das Modell nimmt die Verlässlichkeit als Wertung entgegen und verknüpft sie mit „und“.
 * **Abs 9 und 9a nennen die Voraussetzung einer Verlängerung („wenn“), nicht ausdrücklich ihre einzige Voraussetzung.** Ein
   Ergebnis „nein“ auf einem der beiden Wege sagt nur, dass dieser Weg nicht offensteht; das Modell sagt deshalb nicht „nein“, wo der Text
   keine Folge nennt (Abs 9: `offen`).
@@ -55,8 +57,8 @@ keine spätere Fassung; das ist die Annahme des Moduls für Abs 9 und 9a.
   unverhältnismäßig, ebenfalls (lit b). Die Verhältnismäßigkeit ist eine Wertung; ohne sie bleibt der Befund `offen`.
 * **Fünf Jahre auf den Tag (`innerhalbFuenfJahre`):** Ein Ereignis am selben Tag vor fünf Jahren liegt noch im Zeitraum; einen Tag
   früher nicht mehr.
-* **Verlängerung um sechs Jahre (`verlaengerungAbs9`):** Ein Kurs von mindestens fünf Stunden nicht mehr als vier Jahre vor Ablauf
-  verlängert die Bescheinigung. Liegt der Kurs nach dem Ablauf, ist es offen (der Text sagt „vor Ablauf“).
+* **Verlängerung um sechs Jahre (`verlaengerungAbs9`):** Ein nachgewiesener Kurs von mindestens fünf Stunden nicht mehr als vier Jahre vor Ablauf
+  verlängert die Bescheinigung; eine Entziehung nach Abs 10 bleibt möglich. Liegt der Kurs nach dem Ablauf, ist es offen (der Text sagt „vor Ablauf“).
 * **Neuausstellung nach Ablauf (`neuausstellung`, Abs 9a):** Nach dem Ablauf wird neu ausgestellt, wenn der Kurs nicht mehr als zwei
   Jahre vor dem Antrag liegt. Liegt er länger zurück, ist dieser Weg verschlossen (`nein`), nicht die Bescheinigung insgesamt.
 
@@ -142,24 +144,24 @@ example : innerhalbFuenfJahre ⟨2021, 12, 29⟩ ⟨2026, 12, 29⟩ = true := by
 /-- Einen Tag früher liegt sie nicht mehr darin. -/
 example : innerhalbFuenfJahre ⟨2021, 12, 28⟩ ⟨2026, 12, 29⟩ = false := by decide
 
-/-- Verlängerung nach § 6 Abs 9 (Kurs mit mindestens fünf Stunden, nicht mehr als vier Jahre vor Ablauf absolviert).
-    `ja`: die Bescheinigung verlängert sich, wenn die Person verlässlich ist (Abs 2 lit b, Eingabe). Ohne den Kurs: `offen`
-    (der Text nennt für diesen Weg keine Folge der Nichterfüllung). -/
-def verlaengerungAbs9 (ablauf teilnahme : Datum) (stunden : Nat) (verlaesslich : Wertung) : Wertung :=
-  if 5 ≤ stunden && Datum.le teilnahme ablauf && Datum.le ablauf (teilnahme.plusJahre 4) then Wertung.und .ja verlaesslich
+/-- Verlängerung nach § 6 Abs 9 (Teilnahme nachgewiesen, mindestens fünf Stunden, nicht mehr als vier Jahre vor Ablauf absolviert).
+    `ja`: die Bescheinigung verlängert sich kraft Gesetzes. Ohne einen solchen Kurs: `offen` (der Text nennt für diesen Weg keine
+    Folge der Nichterfüllung). Die Entziehung nach Abs 10 ist nicht modelliert. -/
+def verlaengerungAbs9 (ablauf teilnahme : Datum) (stunden : Nat) : Wertung :=
+  if 5 ≤ stunden && Datum.le teilnahme ablauf && Datum.le ablauf (teilnahme.plusJahre 4) then .ja
   else .offen
 
-/-- Beispiel: Kurs drei Jahre vor Ablauf, sechs Stunden, verlässlich: die Bescheinigung verlängert sich. -/
-example : verlaengerungAbs9 ⟨2030, 6, 1⟩ ⟨2027, 6, 1⟩ 6 .ja = .ja := by decide
+/-- Beispiel: Kurs drei Jahre vor Ablauf, sechs Stunden: die Bescheinigung verlängert sich. -/
+example : verlaengerungAbs9 ⟨2030, 6, 1⟩ ⟨2027, 6, 1⟩ 6 = .ja := by decide
 
 /-- Beispiel: Kurs nach dem Ablauf: offen (der Text sagt „vor Ablauf“). -/
-example : verlaengerungAbs9 ⟨2030, 6, 1⟩ ⟨2030, 7, 1⟩ 6 .ja = .offen := by decide
+example : verlaengerungAbs9 ⟨2030, 6, 1⟩ ⟨2030, 7, 1⟩ 6 = .offen := by decide
 
 /-- Beispiel: vier Stunden genügen nicht. -/
-example : verlaengerungAbs9 ⟨2030, 6, 1⟩ ⟨2027, 6, 1⟩ 4 .ja = .offen := by decide
+example : verlaengerungAbs9 ⟨2030, 6, 1⟩ ⟨2027, 6, 1⟩ 4 = .offen := by decide
 
-/-- Beispiel: eine Person, die nicht verlässlich ist, verlängert nicht. -/
-example : verlaengerungAbs9 ⟨2030, 6, 1⟩ ⟨2027, 6, 1⟩ 6 .nein = .nein := by decide
+/-- Beispiel: genau vier Jahre vor Ablauf genügt, ein Tag mehr nicht. -/
+example : verlaengerungAbs9 ⟨2030, 6, 1⟩ ⟨2026, 6, 1⟩ 5 = .ja ∧ verlaengerungAbs9 ⟨2030, 6, 1⟩ ⟨2026, 5, 31⟩ 5 = .offen := by decide
 
 /-- Neuausstellung nach Ablauf (§ 6 Abs 9a): Antrag nach dem Ablauf, Kurs mit mindestens fünf Stunden, nicht mehr als zwei Jahre
     vor dem Antrag, und Verlässlichkeit (Abs 2 lit b, Eingabe). Ein Antrag vor dem Ablauf oder ein Kurs nach dem Antrag: `offen`.
@@ -185,7 +187,7 @@ example : neuausstellung ⟨2026, 6, 1⟩ ⟨2026, 3, 1⟩ ⟨2025, 6, 1⟩ 5 .j
 /-- Beispiel: nicht verlässlich: die Neuausstellung scheitert. -/
 example : neuausstellung ⟨2026, 1, 1⟩ ⟨2026, 2, 28⟩ ⟨2024, 2, 29⟩ 5 .nein = .nein := by decide
 
-/-- Vor dem Geltungsbeginn wird keine Aussage gemacht. -/
+/-- Am Tag vor dem Geltungsbeginn wird keine Aussage gemacht. -/
 theorem neuausstellung_vor_geltungsbeginn (ablauf antrag teilnahme : Datum) (stunden : Nat) (v : Wertung) :
     neuausstellungAm ⟨2019, 10, 17⟩ ablauf antrag teilnahme stunden v = none := by
   unfold neuausstellungAm geltungsbeginn

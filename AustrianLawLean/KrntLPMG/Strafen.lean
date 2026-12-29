@@ -31,7 +31,7 @@ Abgefragt am 29. 12. 2026 im RIS (Norm ‚Kärntner Landes-Pflanzenschutzmittelg
 
 * **Schlussteil nur bei lit e (`Tat1.ausgang`), Lesart:** Der Satz am Ende des Abs 1 („soweit … in den Angelegenheiten der Gesetzgebung
   des Landes“) hängt grammatisch an lit e: „diese“ sind dort die unmittelbar anwendbaren Bestimmungen, „verstößt“ ist das Prädikat.
-  Die Gliederungsmarke des Textes nennt alle Punkte davor. Das Modell folgt dem Satzbau. Die andere Lesart würde auch für lit a bis d
+  Er steht aber am Ende der ganzen Aufzählung und kann auch auf alle Punkte bezogen werden. Das Modell folgt dem Satzbau. Die andere Lesart würde auch für lit a bis d
   die Zuständigkeit verlangen; dann wäre das Ergebnis für diese Punkte `offen`, wo die Zuständigkeit offen ist.
 * **Der Wiederholungsfall nur bei lit b (`strafe_wiederholung_nur_b`):** Abs 2 nennt ihn nur für den Fall der lit b; die Beträge der
   übrigen Punkte bleiben gleich.
@@ -42,6 +42,7 @@ Abgefragt am 29. 12. 2026 im RIS (Norm ‚Kärntner Landes-Pflanzenschutzmittelg
 
 ## Nicht modelliert
 
+* **Anwendungsbereich (§ 2 K-LPG):** Ob das Gesetz für die Verwendung gilt, wird vorausgesetzt.
 * **Die Tatbestände des Abs 1 lit a bis e** im Einzelnen (etwa lit a aa: Verstoß gegen §§ 5, 6 Abs 1 und 10 und §§ 7 bis 10;
   lit a cc: unrichtige Erklärung nach § 6 Abs 5). Ob eine Tat darunter fällt, ist Sache der Abschnitte davor.
 * **Versuch (Abs 3):** strafbar bei §§ 5 Abs 1 und 2, § 6 Abs 1 und § 12b; nicht modelliert.
@@ -105,13 +106,13 @@ inductive Ausgang where
 structure Tat1 where
   /-- Der Punkt des Abs 1 (lit a bis e). -/
   punkt : Punkt
-  /-- Die Verwendung betrifft die Angelegenheiten der Landesgesetzgebung (Schlussteil für alle Punkte). -/
+  /-- Die Verwendung betrifft die Angelegenheiten der Landesgesetzgebung (Schlussteil; das Modell liest ihn nur bei lit e). -/
   landesgesetzgebung : Wertung
   /-- Wiederholungsfall (Tatsache, Eingabe; das Gesetz definiert ihn nicht). -/
   wiederholt : Bool
 
 /-- Der Ausgang. Lit a bis d haben eigene Verben und sind nicht an die Landeszuständigkeit gebunden. Nur lit e trägt
-    den Satz „soweit … Gesetzgebung des Landes beziehen“: `ja` gibt den Höchstbetrag, `nein` heißt: dieses Gesetz strafft
+    den Satz „soweit … Gesetzgebung des Landes beziehen“: `ja` gibt den Höchstbetrag, `nein` heißt: dieses Gesetz straft
     die Tat nicht, `offen` bleibt offen. -/
 def Tat1.ausgang (t : Tat1) : Ausgang :=
   if t.punkt ≠ .e then .hoechstens (hoechstbetrag1 t.punkt t.wiederholt)
@@ -135,7 +136,7 @@ theorem umwelt_a_niedrigster (u : Umwelt) :
     hoechstbetragUmwelt .a ≤ hoechstbetragUmwelt u := by
   cases u <;> decide
 
-/-- Vor dem Geltungsbeginn gibt das Modell keinen Betrag aus. -/
+/-- Am Tag vor dem Geltungsbeginn gibt das Modell keinen Betrag aus. -/
 theorem strafe_kaernten_vor_geltungsbeginn (p : Punkt) (w : Bool) :
     hoechstbetrag1Am ⟨2019, 10, 17⟩ p w = none := by
   cases p <;> unfold hoechstbetrag1Am geltungsbeginn geltungsbeginnE <;> rfl

@@ -25,7 +25,7 @@ theorem zeileVerlassenschaft : verlassenschaft .j2026 = [20000000] ∧ verlassen
 
 /-- Wertgrenze der Vermögensüberwachung in Cent (§ 19 Abs 2 Z 4 RPflG). -/
 def vermoegen : Jahr → List Nat
-  | _ => [15000000]
+  | _ => [AustrianLawLean.RPflG.Wirkungskreis.vermoegensgrenzeCent]
 
 theorem zeileVermoegen : vermoegen .j2026 = [15000000] ∧ vermoegen .j2027 = [15000000] := by decide
 

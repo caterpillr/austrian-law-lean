@@ -31,8 +31,15 @@ Zitate (wörtlich):
 3. **Höhe und Abstand** sind in cm eingegeben (ganze Zahlen). Die Grenze liegt bei höher als 9 m (900 cm nicht erreicht, 901 cm
    erreicht). Ein Drittel der Höhe steht als Ungleichung `3 · Abstand ≥ Höhe` und wird nicht gerundet.
 3a. **Vorhabensart.** Z 1 gilt nur beim Neu- und Zubau. Andere Änderungen sind `offen`, nicht `unterschritten` (Eingabe `neuOderZubau`).
-3b. **Schutzdach und weitere Ausnahmen.** Schutzdächer (Z 2, eigener Abstand 2 m) und die Ausnahmen Z 4 (Brandschutz), Z 4a (Gewässer,
-   Alm) sind nicht modelliert: liegt eines davon vor (Eingabe), ist das Ergebnis `offen`, wenn der Abstand nicht reicht.
+3b. **Schutzdach und weitere Ausnahmen.** Schutzdächer (§ 40 Z 2, eigener Abstand 2 m) und die Ausnahmen des § 41 Abs 1 Z 4 (Gewässer) und
+   Z 4a (Alm) sind nicht modelliert: liegt eines davon vor (Eingabe), ist das Ergebnis `offen`, wenn der Abstand nicht reicht.
+3c. **Größerer Abstand aus Brandschutz (§ 40 Z 4).** Z 4 ist keine Ausnahme: Die Baubehörde kann auf Grund von Gutachten größere Abstände
+   vorschreiben. Ist das geschehen (Eingabe `groessererAbstandVorgeschrieben`), sagt das Modell weder `eingehalten` noch
+   `keinAbstandNoetig`, sondern `offen`, weil es den vorgeschriebenen Wert nicht kennt.
+3d. **Bauerleichterungen (§ 53 Abs 3).** Bei Zubauten und Änderungen von Anlagen, die am 1. Juli 2013 schon bestanden, kann die Baubehörde
+   im Einzelfall weitere Ausnahmen zulassen. Das Modell kennt diese Bescheide nicht; `unterschritten` gilt vorbehaltlich einer solchen
+   Ausnahme.
+3e. **Geltungsbereich (§ 1 Abs 3).** Vorausgesetzt ist, dass für das Vorhaben auch die Oö. Bauordnung 1994 gilt.
 4. **Bebauungsplan.** Legt er etwas anderes fest, ist das Ergebnis `offen` (`bebauungsplanRegelt`), auch wenn die Zahlen des Gesetzes
    reichen würden: der Plan kann mehr verlangen (Z 4 und Festlegung nach § 40).
 5. **Unterschreitungen nach § 41 Abs 2** (Keller, Außenwandverputz, Erker, Balkone, Vordächer) und die Aufstockung nach § 41 Abs 1 Z 6
@@ -40,7 +47,7 @@ Zitate (wörtlich):
    der Abstand nicht schon reicht.
 6. **Abstand zu öffentlichen Verkehrsflächen und Bahnanlagen** (Z 5, Z 5a) ist nicht modelliert: das Modell beantwortet nur den
    Abstand zu Bauplatz- und Nachbargrundgrenzen.
-7. **Größere Abstände aus Brandschutz** (Z 4) und Grundteilung (Z 7) sind nicht modelliert.
+7. **Grundteilung** (§ 40 Z 7) ist nicht modelliert.
 
 ## Geltungsbeginn
 
@@ -68,7 +75,9 @@ Bauordnung 1994 (§ 31 Abs 4 zur Gebäudehöhe, §§ 24 und 25 zu Antennen); sie
 
 * § 41 Abs 1 Z 4 und Z 4a (Gewässer, Almgebäude; Eingabe `weitereAusnahmen`, Ergebnis offen), Z 6 (Aufstockung: eigene Eingabe,
   Ergebnis offen); § 41 Abs 2 (Unterschreitungen für Bauteile); § 41 Abs 3 bis 7 (Bebauungsplan, Vorbauten, Überbauung von Verkehrsflächen).
-* § 40 Z 2 (Schutzdächer, eigener Mindestabstand 2 m; Eingabe `schutzdach`, Ergebnis offen), Z 4, Z 5, Z 5a, Z 7.
+* § 40 Z 2 (Schutzdächer, eigener Mindestabstand 2 m; Eingabe `schutzdach`, Ergebnis offen), Z 5, Z 5a, Z 7; die Höhe eines nach Z 4
+  vorgeschriebenen größeren Abstands.
+* § 53 Abs 1 bis 4 (Bauerleichterungen, siehe Annahme 3d).
 -/
 
 namespace AustrianLawLean.OoeBauTG.Abstaende
@@ -101,8 +110,10 @@ structure Vorhaben where
   neuOderZubau : Bool
   /-- Ein Schutzdach ist betroffen (§ 40 Z 2, eigener Mindestabstand 2 m; nicht modelliert). -/
   schutzdach : Bool
-  /-- Weitere Ausnahmen nach § 40 Z 4 (Brandschutz) oder § 41 Abs 1 Z 4 und 4a (Gewässer, Alm) liegen vor (nicht modelliert). -/
+  /-- Weitere Ausnahmen nach § 41 Abs 1 Z 4 und 4a (Gewässer, Alm) liegen vor (nicht modelliert). -/
   weitereAusnahmen : Bool
+  /-- Die Baubehörde hat nach § 40 Z 4 (Brandschutz) einen größeren Abstand vorgeschrieben. -/
+  groessererAbstandVorgeschrieben : Bool
   /-- Höhe des Gebäudeteils in cm, nach § 40 Z 6 gemessen (Ausgangspunkt: nächster Punkt des natürlichen Geländes an der Grenze). -/
   hoeheCm : Nat
   /-- Abstand der fertigen Außenwand zur Nachbargrundgrenze in cm (§ 40 Z 1). -/
@@ -172,28 +183,32 @@ def ausnahme (v : Vorhaben) : Wertung :=
 
     Reihenfolge: Fassung vor dem 1. September 2021 und ein Bebauungsplan geben `offen`. Reicht der Abstand nach § 40 Z 1 und Z 3,
     ist das Ergebnis `eingehalten`. Sonst entscheiden die Ausnahmen: ein `ja` gibt `keinAbstandNoetig`, ein `nein` gibt
-    `unterschritten`, und ein `offen` (oder ein Bauteil nach § 41 Abs 2, eine Aufstockung) gibt `offen`. -/
+    `unterschritten`, und ein `offen` (oder ein Bauteil nach § 41 Abs 2, eine Aufstockung) gibt `offen`. Ein nach § 40 Z 4
+    vorgeschriebener größerer Abstand lässt weder `eingehalten` noch `keinAbstandNoetig` zu. -/
 def ergebnis (v : Vorhaben) : Ergebnis :=
   if v.stichtag.lt fassungBeginn then .offen
   else if v.bebauungsplanRegelt then .offen
   else if !v.neuOderZubau || v.schutzdach then .offen
-  else if mindestabstandReicht v then .eingehalten
+  else if mindestabstandReicht v then (if v.groessererAbstandVorgeschrieben then .offen else .eingehalten)
   else if v.unterschreitungAbs2 || v.aufstockung || v.weitereAusnahmen then .offen
   else match ausnahme v with
-    | .ja => .keinAbstandNoetig
+    | .ja => if v.groessererAbstandVorgeschrieben then .offen else .keinAbstandNoetig
     | .nein => .unterschritten
     | .offen => .offen
 
 /-- Muster: ein freistehendes Wohnhaus, Tag im Geltungsbereich, kein Bebauungsplan, keine Ausnahme. Die Werte sind nur Beispiele. -/
 def muster : Vorhaben :=
   { stichtag := ⟨2026, 6, 1⟩, bebauungsplanRegelt := false, neuOderZubau := true, schutzdach := false,
-    weitereAusnahmen := false, hoeheCm := 800, abstandCm := 300, hochhausTatbestand := false,
+    weitereAusnahmen := false, groessererAbstandVorgeschrieben := false, hoeheCm := 800, abstandCm := 300, hochhausTatbestand := false,
     unterschreitungAbs2 := false, aufstockung := false, geschlossenBebaut := .nein, gegenErholungsflaeche := false,
     widmungsneutral := .nein, flaecheCm2 := 0, seiteCm := 0, betriebOderTiere := false, oeffnungUnter2m := false,
     anschlussOeffnungUnter1m := false, laengeSummeCm := 0, traufeCm := 0, gesamthoeheCm := 0, mansarddach := false,
     pultdachFirstCm := none }
 
 /-! ## Sätze -/
+
+/-- **Nicht-Leerheit (§ 40 Z 4):** Hat die Behörde einen größeren Abstand vorgeschrieben, genügen 3 m nicht sicher. -/
+example : ergebnis { muster with groessererAbstandVorgeschrieben := true } = .offen := by decide
 
 /-- **Satz (Drittelregel):** Über 9 m Höhe reicht der Abstand genau dann, wenn er ein Drittel der Höhe erreicht (Z 1 Satz 2). -/
 theorem ooe_drittel_genau (v : Vorhaben) (h : v.hochhausTatbestand = false) (hoch : 900 < v.hoeheCm) (ab : 300 ≤ v.abstandCm) :

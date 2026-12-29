@@ -27,7 +27,7 @@ Rechtsprechung (über den Wortlaut hinaus):
   angrenzenden Nachbargrundstück ist damit gegenüber jedem Nachbargrundstück getrennt« zu beurteilen. Das Modell prüft darum je
   Nachbarseite einen eigenen Fall.
 * VwGH Ra 2025/06/0197 (ECLI:AT:VWGH:2025:RA2025060197.L02, Stammrechtssatz): »ob sich dieser Bau oder Teil des Baus nach der
-  Bauführung als oberirdisch oder unterirdisch darstellt«. Das Modell übernimmt diese Feststellung als Eingabe (`unterirdisch`).
+  Bauführung als oberirdisch oder unterirdisch darstellt«. Das Modell setzt diese Feststellung voraus, wenn `unterirdisch` aufgerufen wird.
 
 ## Annahmen und Lesarten
 
@@ -134,7 +134,7 @@ def grenzabstand (v : Grenzfall) : Ergebnis :=
 /-- § 25 Abs 5 Satz 1: unterirdische Teile haben mindestens 2 m (200 cm) Abstand zur Grenze. Ein kleinerer Abstand ist nur mit
     Bewilligung möglich (Satz 2: wenn der Bau anderswo nicht errichtet werden kann); das Modell gibt dafür `nurMitBewilligung` und
     prüft die Voraussetzungen des Satzes 2 nicht. Der Bebauungsplan, eine andere Vorschrift (Satz 3, größerer Abstand) und die
-    Ausnahmen nach Abs 7 (`ausnahme`) gehen vor. Die Eingabe „unterirdisch“ ist die Feststellung nach der Bauführung (VwGH
+    Ausnahmen nach Abs 7 (`ausnahme`) gehen vor. Ob der Bau oder Teil unterirdisch ist, wird vor dem Aufruf nach der Bauführung festgestellt (VwGH
     Ra 2025/06/0197). -/
 def unterirdisch (stichtag : Datum) (anderesRegelt : Bool) (ausnahme : Wertung) (abstandCm : Nat) : Ergebnis :=
   if stichtag.lt fassungBeginn then .offen
@@ -212,14 +212,14 @@ theorem grenzabstand_unter_vier_meter (a h b : Nat) (ha : a < 400) : grenzabstan
   have hn : ¬ 400 ≤ a := by omega
   simp [grenzabstandReicht, hn]
 
-/-- **Satz (Breite senkt nie unter 4 m, sie hilft aber):** Eine breitere unbebaubare Fläche schwächt die Anforderung ab, sie
-    macht sie nicht strenger. -/
+/-- **Satz (Breite ist monoton):** Reicht der Abstand bei einer Breite der unbebaubaren Fläche, so reicht er auch bei einer um 1 cm
+    größeren. -/
 theorem grenzabstand_breite_monoton (a h b : Nat) (hr : grenzabstandReicht a h b = true) :
     grenzabstandReicht a h (b + 1) = true := by
   simp only [grenzabstandReicht, Bool.and_eq_true, decide_eq_true_eq] at hr ⊢
   omega
 
-/-- **Satz (Unterirdisch):** Ab 2 m ist der Abstand eingehalten, wenn nichts anderes regelt; darunter ist nur eine Bewilligung möglich. -/
+/-- **Satz (Unterirdisch):** Ab 2 m ist der Abstand eingehalten, wenn nichts anderes regelt. -/
 theorem unterirdisch_zwei_meter (stichtag : Datum) (h : stichtag.lt fassungBeginn = false) (a : Nat) (ha : 200 ≤ a) :
     unterirdisch stichtag false .nein a = .eingehalten := by
   simp [unterirdisch, h, ha]
