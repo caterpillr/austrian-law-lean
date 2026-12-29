@@ -90,6 +90,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Nicht modelliert
 
+* § 18 Abs 1 Z 2, 4, 6, 7, 9, 10: die Merkmale selbst (Schwankung, Verderblichkeit, Vermischung, Terminvereinbarung) sind Eingaben.
 * Detailregeln zu digitalen Leistungen mit fortlaufender Bereitstellung (§§ 10 Abs 2, 16–22 VGG) und
   Aktualisierungspflicht (§ 7 VGG).
 * Allgemeine Rücktrittsrechte nach § 3 KSchG, Rücktrittsknopf-Detailtechnik und gerichtliche
@@ -99,7 +100,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 11, 12, 14, 15, 18 FAGG, §§ 3, 10–12 VGG (inkl. Recht auf Reparatur 2026), §§ 922, 924, 932, 933 ABGB, § 9 KSchG, sechs OGH-Rechtssätze | `ohne_belehrung_zweifacher_schutz`, `ruecksendekosten_unabhaengig_von_ruecktrittsbelehrung`, `abhilfe_hinweis_im_mangelfall`, `verbesserung_verlaengert_einmal_auf_36`, `vermutungsfrist_vgg_vs_abgb`
+-- Modultabelle: §§ 11, 12, 14, 15, 18 FAGG, §§ 3, 10–12 VGG (inkl. Recht auf Reparatur 2026), §§ 922, 924, 932, 933 ABGB, § 9 KSchG, sechs OGH-Rechtssätze | `ausnahmen_greifen`, `ausnahmen_ohne_bedingung`, `druck_nimmt_nur_bestimmte_ausnahmen`, `ohne_belehrung_zweifacher_schutz`, `ruecksendekosten_unabhaengig_von_ruecktrittsbelehrung`, `abhilfe_hinweis_im_mangelfall`, `verbesserung_verlaengert_einmal_auf_36`, `vermutungsfrist_vgg_vs_abgb`
 
 namespace AustrianLawLean.FAGG.Verbraucherkauf
 
@@ -115,20 +116,50 @@ inductive AbschlussOrt where
   | geschaeftsraumOderMessestand
   deriving DecidableEq, Repr
 
-/-- Mögliche Ausnahmetatbestände nach § 18 Abs 1 FAGG. -/
+/-- Die Ausnahmetatbestände des § 18 Abs 1 bis 3 FAGG (`NOR40245435`, Stand 29. Dezember 2026). -/
 inductive RuecktrittsAusnahme where
   | keine
-  /-- Z 1: vollständig erbrachte Dienstleistung nach vorheriger Zustimmung & Verlustbestätigung. -/
-  | dienstleistungVollstaendig (zugestimmtUndBestaetigt : Bool)
+  /-- Z 1 lit a: vollständig erbrachte Dienstleistung; bei Zahlungspflicht nach ausdrücklicher Zustimmung zum Beginn und Bestätigung des Rechtsverlusts
+      (`voraussetzungenErfuellt`; ohne Zahlungspflicht genügt die vollständige Erbringung). -/
+  | dienstleistungVollstaendig (voraussetzungenErfuellt : Bool)
+  /-- Z 1 lit b: wie lit a, aber auf ausdrücklich verlangten Reparaturbesuch (§ 18 Abs 4 nimmt diesen Fall nicht zurück). -/
+  | dienstleistungReparaturbesuch (voraussetzungenErfuellt : Bool)
+  /-- Z 2: Preis hängt von Schwankungen am Finanzmarkt ab, auf die der Unternehmer keinen Einfluss hat und die in der Rücktrittsfrist auftreten können. -/
+  | finanzmarktPreis
   /-- Z 3: Ware nach Kundenspezifikation / Maßanfertigung. -/
   | massanfertigung
+  /-- Z 4: Waren, die schnell verderben oder deren Verfallsdatum schnell überschritten würde. -/
+  | verderblich
   /-- Z 5: versiegelte Hygiene- oder Gesundheitsware nach Entfernung der Versiegelung. -/
   | hygieneEntsiegelt
+  /-- Z 6: Waren, die nach der Lieferung untrennbar mit anderen Gütern vermischt wurden. -/
+  | vermischt
+  /-- Z 7: Alkohol, Preis bei Vertragsschluss vereinbart, Lieferung frühestens nach 30 Tagen, Wert abhängig vom Markt (`alleBedingungen`). -/
+  | alkoholTerminlieferung (alleBedingungen : Bool)
   /-- Z 8: versiegelte Software / Ton- oder Videoaufnahmen nach Entsiegelung. -/
   | softwareEntsiegelt
+  /-- Z 9: Zeitungen, Zeitschriften, Illustrierte; nicht bei Abonnements. -/
+  | zeitschrift (abonnement : Bool)
+  /-- Z 10: Beherbergung (nicht zu Wohnzwecken), Warenbeförderung, Kfz-Miete, Speisen und Getränke, Freizeit-Dienstleistungen mit vertraglich
+      vorgesehenem Zeitpunkt oder Zeitraum (`terminVorgesehen`). -/
+  | terminDienstleistung (terminVorgesehen : Bool)
   /-- Z 11: digitale Inhalte (Download/Stream) nach Zustimmung, Verlustbestätigung & Bestätigung. -/
   | digitalerInhalt (voraussetzungenErfuellt : Bool)
+  /-- § 18 Abs 2: dringende Reparatur- oder Instandhaltungsarbeiten auf ausdrückliche Aufforderung; nicht für Leistungen, die nicht verlangt wurden, und Waren,
+      die nicht unbedingt als Ersatzteile nötig sind (`nurVerlangtesUndNoetiges`). -/
+  | dringendeReparatur (ausdruecklichAufgefordert nurVerlangtesUndNoetiges : Bool)
+  /-- § 18 Abs 3: Vertrag auf öffentlicher Versteigerung. -/
+  | oeffentlicheVersteigerung
   deriving DecidableEq, Repr
+
+/-- § 18 Abs 4: Kippt ein unerbetener Besuch (in der Wohnung oder auf einem Ausflug) einen Teil der Ausnahmen? Er hat stattgefunden trotz erkennbaren Widerspruchs (Z 1),
+    zwischen 20 und 7 Uhr oder an Sonn- oder Feiertag (Z 2), mit Zahlung von mehr als 250 € am Tag des Abschlusses im Beisein des Unternehmers (Z 3) oder gegen die GewO (Z 4).
+    * @key 20008847/p18/abs4/z1
+    * @key 20008847/p18/abs4/z2
+    * @key 20008847/p18/abs4/z3
+    * @key 20008847/p18/abs4/z4 -/
+def unterDruck (unerbeten trotzWiderspruch nachtOderFeiertag : Bool) (sofortZahlungCent : Nat) (gegenGewO : Bool) : Bool :=
+  unerbeten && (trotzWiderspruch || nachtOderFeiertag || decide (25000 < sofortZahlungCent) || gegenGewO)
 
 /-- Sachverhalt eines Fernabsatz- oder Auswärtsgeschäfts (§§ 11, 12, 15, 18 FAGG). -/
 structure FernabsatzKauf where
@@ -145,18 +176,47 @@ structure FernabsatzKauf where
   ueberRuecksendekostenBelehrt : Bool
   deriving DecidableEq, Repr
 
-/-- Greift eine wirksame Ausnahme vom Rücktrittsrecht nach § 18 Abs 1 und Abs 4 FAGG?
-    § 18 Abs 4 gilt nur bei außerhalb von Geschäftsräumen geschlossenen Verträgen (unerbetener
-    Besuch in der Wohnung oder Ausflug). -/
+/-- Greift eine wirksame Ausnahme vom Rücktrittsrecht nach § 18 Abs 1 bis 4 FAGG? § 18 Abs 4 nimmt bei unerbetenem Besuch unter Druck (`unterDruck`, nur bei außerhalb von
+    Geschäftsräumen geschlossenen Verträgen) die Ausnahmen Z 1 lit a, Z 2, Z 3 und Z 5 zurück, sonst keine.
+    * @key 20008847/p18/abs1/satz1
+    * @key 20008847/p18/abs1/z1/satz1
+    * @key 20008847/p18/abs1/z1/lita
+    * @key 20008847/p18/abs1/z1/litb
+    * @key 20008847/p18/abs1/z2
+    * @key 20008847/p18/abs1/z3
+    * @key 20008847/p18/abs1/z4
+    * @key 20008847/p18/abs1/z5
+    * @key 20008847/p18/abs1/z6
+    * @key 20008847/p18/abs1/z7
+    * @key 20008847/p18/abs1/z8
+    * @key 20008847/p18/abs1/z9
+    * @key 20008847/p18/abs1/z10
+    * @key 20008847/p18/abs1/z11/satz1
+    * @key 20008847/p18/abs1/z11/lita
+    * @key 20008847/p18/abs1/z11/litb
+    * @key 20008847/p18/abs1/z11/litc
+    * @key 20008847/p18/abs2/satz1
+    * @key 20008847/p18/abs2/satz2
+    * @key 20008847/p18/abs3
+    * @key 20008847/p18/abs4/satz1 -/
 def ausnahmeGreift (k : FernabsatzKauf) : Bool :=
   let druckAusschluss := k.ort == .ausserhalbGeschaeftsraeume && k.unerbetenerBesuchUnterDruck
   match k.ausnahme with
   | .keine => false
   | .dienstleistungVollstaendig ok => ok && !druckAusschluss
+  | .dienstleistungReparaturbesuch ok => ok
+  | .finanzmarktPreis => !druckAusschluss
   | .massanfertigung => !druckAusschluss
+  | .verderblich => true
   | .hygieneEntsiegelt => !druckAusschluss
+  | .vermischt => true
+  | .alkoholTerminlieferung ok => ok
   | .softwareEntsiegelt => true
+  | .zeitschrift abo => !abo
+  | .terminDienstleistung termin => termin
   | .digitalerInhalt ok => ok
+  | .dringendeReparatur aufgefordert nur => aufgefordert && nur
+  | .oeffentlicheVersteigerung => true
 
 /-- Besteht grundsätzlich ein FAGG-Rücktrittsrecht (§§ 11, 18 FAGG, OGH RS0131235, RS0134625)? -/
 def hatRuecktrittsrecht (k : FernabsatzKauf) : Bool :=
@@ -177,13 +237,44 @@ def ruecktrittsfristTage (k : FernabsatzKauf) (beginn : Grundlagen.Datum) : Nat 
 /-- Muss der Verbraucher die Rücksendekosten tragen (§ 15 Abs 2 FAGG)?
     Die Kosten entfallen nur, wenn der Unternehmer sie übernimmt oder die Unterrichtung über die
     Kostentragungspflicht (§ 4 Abs 1 Z 9) unterlassen hat — nicht allein wegen fehlender
-    Rücktrittsbelehrung (§ 4 Abs 1 Z 8). -/
+    Rücktrittsbelehrung (§ 4 Abs 1 Z 8).
+    * @key 20008847/p15/abs2 -/
 def verbraucherTraegtRuecksendekosten (k : FernabsatzKauf) (unternehmerUebernimmt : Bool) : Bool :=
   !unternehmerUebernimmt && k.ueberRuecksendekostenBelehrt
 
-/-- Kann der Verbraucher überhaupt für einen Wertverlust der Ware haften (§ 15 Abs 4 Satz 2 FAGG)? -/
+/-- Kann der Verbraucher überhaupt für einen Wertverlust der Ware haften (§ 15 Abs 4 FAGG)?
+    * @key 20008847/p15/abs4/satz1
+    * @key 20008847/p15/abs4/satz2 -/
 def wertersatzMoeglich (k : FernabsatzKauf) (ueberPruefungHinausGenutzt : Bool) : Bool :=
   k.ueberRuecktrittsrechtBelehrt && ueberPruefungHinausGenutzt
+
+/-- § 14 Abs 1, § 15 Abs 1: letzter rechnerischer Tag, an dem die Ware abzusenden (ab Abgabe der Erklärung) und das Geld zurückzuzahlen ist (ab Zugang der Erklärung): 14 Tage.
+    Die Verschiebung an freien Tagen ist nicht gerechnet.
+    * @key 20008847/p14/abs1/satz1
+    * @key 20008847/p15/abs1/satz1
+    * @key 20008847/p15/abs1/satz2 -/
+def rueckabwicklungEnde (tag : Nat) : Nat := tag + 14
+
+/-- § 15 Abs 1: Muss der Verbraucher die Ware zurückstellen? Nicht, wenn der Unternehmer angeboten hat, sie abzuholen; die Frist ist gewahrt, wenn sie bis zum Ende abgesendet wird. -/
+def rueckstellungGewahrt (abholungAngeboten : Bool) (erklaerung absendung : Nat) : Bool :=
+  abholungAngeboten || decide (absendung ≤ rueckabwicklungEnde erklaerung)
+
+/-- § 14 Abs 3: Der Unternehmer darf die Rückzahlung beim Warenkauf zurückhalten, bis er die Ware hat oder einen Nachweis der Rücksendung.
+    * @key 20008847/p14/abs3 -/
+def rueckzahlungZurueckhaltbar (wareZurueck nachweisRuecksendung : Bool) : Bool := !wareZurueck && !nachweisRuecksendung
+
+/-- § 15 Abs 3: Muss der Unternehmer die Ware selbst abholen? Nur außerhalb von Geschäftsräumen, wenn sie beim Vertragsschluss in die Wohnung geliefert wurde und üblicherweise nicht per Post versandt wird.
+    * @key 20008847/p15/abs3 -/
+def abholpflicht (ort : AbschlussOrt) (inDieWohnungGeliefert nichtPostueblich : Bool) : Bool :=
+  ort == .ausserhalbGeschaeftsraeume && inDieWohnungGeliefert && nichtPostueblich
+
+/-- Befund (§§ 14, 15 FAGG): am 14. Tag gewahrt, am 15. nicht; Abholangebot; Zurückhalten nur ohne Ware und Nachweis; Abholpflicht nur beim Haustürkauf mit sperriger Ware. -/
+theorem rueckabwicklung_grenzen :
+    rueckstellungGewahrt false 100 114 = true ∧ rueckstellungGewahrt false 100 115 = false ∧ rueckstellungGewahrt true 100 200 = true ∧
+    rueckzahlungZurueckhaltbar false false = true ∧ rueckzahlungZurueckhaltbar true false = false ∧ rueckzahlungZurueckhaltbar false true = false ∧
+    abholpflicht .ausserhalbGeschaeftsraeume true true = true ∧ abholpflicht .fernabsatz true true = false ∧
+    abholpflicht .ausserhalbGeschaeftsraeume false true = false ∧ abholpflicht .ausserhalbGeschaeftsraeume true false = false := by
+  decide
 
 /-- Befund zu §§ 12 Abs 1 und 15 Abs 4 Satz 2 FAGG: Unterlässt der Unternehmer die
     Rücktrittsbelehrung (§ 4 Abs 1 Z 8), genießt der Verbraucher zweifachen Schutz:
@@ -227,6 +318,38 @@ theorem unerbetener_besuch_bricht_ausnahme (k : FernabsatzKauf)
     (ha : k.ausnahme = .massanfertigung ∨ k.ausnahme = .hygieneEntsiegelt) :
     hatRuecktrittsrecht k = true := by
   rcases ha with h | h <;> simp [hatRuecktrittsrecht, ausnahmeGreift, hv, ho, he, hd, h]
+
+/-- Befund (§ 18 Abs 1 Z 1 bis 11, Abs 2, 3): Jeder Tatbestand schließt das Recht aus, wenn seine Bedingung erfüllt ist. -/
+theorem ausnahmen_greifen :
+    [RuecktrittsAusnahme.dienstleistungVollstaendig true, .dienstleistungReparaturbesuch true, .finanzmarktPreis, .massanfertigung, .verderblich, .hygieneEntsiegelt, .vermischt,
+      .alkoholTerminlieferung true, .softwareEntsiegelt, .zeitschrift false, .terminDienstleistung true, .digitalerInhalt true, .dringendeReparatur true true,
+      .oeffentlicheVersteigerung].all (fun a => ausnahmeGreift ⟨true, .fernabsatz, true, false, a, true, true⟩) = true := by
+  decide
+
+/-- Befund (§ 18): Fehlt die Bedingung, greift die Ausnahme nicht: keine Zustimmung, keine alle Bedingungen beim Alkohol, Abonnement, kein Termin, keine ausdrückliche
+    Aufforderung oder nicht verlangte Leistung bei der Reparatur. -/
+theorem ausnahmen_ohne_bedingung :
+    [RuecktrittsAusnahme.keine, .dienstleistungVollstaendig false, .dienstleistungReparaturbesuch false, .alkoholTerminlieferung false, .zeitschrift true,
+      .terminDienstleistung false, .digitalerInhalt false, .dringendeReparatur false true, .dringendeReparatur true false].all
+      (fun a => !ausnahmeGreift ⟨true, .fernabsatz, true, false, a, true, true⟩) = true := by
+  decide
+
+/-- Befund (§ 18 Abs 4): Unter Druck fallen genau Z 1 lit a, Z 2, Z 3 und Z 5 weg; Z 1 lit b, Z 4, Z 6 bis Z 11, Abs 2 und 3 bleiben. -/
+theorem druck_nimmt_nur_bestimmte_ausnahmen :
+    [RuecktrittsAusnahme.dienstleistungVollstaendig true, .finanzmarktPreis, .massanfertigung, .hygieneEntsiegelt].all
+      (fun a => !ausnahmeGreift ⟨true, .ausserhalbGeschaeftsraeume, true, true, a, true, true⟩) = true ∧
+    [RuecktrittsAusnahme.dienstleistungReparaturbesuch true, .verderblich, .vermischt, .alkoholTerminlieferung true, .softwareEntsiegelt, .zeitschrift false,
+      .terminDienstleistung true, .digitalerInhalt true, .dringendeReparatur true true, .oeffentlicheVersteigerung].all
+      (fun a => ausnahmeGreift ⟨true, .ausserhalbGeschaeftsraeume, true, true, a, true, true⟩) = true ∧
+    ausnahmeGreift ⟨true, .fernabsatz, true, true, .massanfertigung, true, true⟩ = true := by
+  decide
+
+/-- Befund (§ 18 Abs 4, Grenzen): Ohne unerbetenen Besuch nie, sonst genügt einer der vier Umstände; bei Zahlung erst mehr als 250 €. -/
+theorem druck_grenzen :
+    unterDruck false true true 100000 true = false ∧ unterDruck true false false 25000 false = false ∧ unterDruck true false false 25001 false = true ∧
+    unterDruck true true false 0 false = true ∧ unterDruck true false true 0 false = true ∧ unterDruck true false false 0 true = true ∧
+    unterDruck true false false 0 false = false := by
+  decide
 
 /-- Rechtsprechung (OGH RS0131235, `ECLI:AT:OGH0002:2017:RS0131235`): Auf einem Messestand besteht
     kein FAGG-Rücktrittsrecht. -/

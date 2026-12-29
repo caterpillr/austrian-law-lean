@@ -1915,7 +1915,9 @@ import AustrianLawLean.Faelle.Zivildienst
 import AustrianLawLean.Faelle.ZugangZumAmt
 import AustrianLawLean.Faelle.Zugbegleiterin
 import AustrianLawLean.Faelle.ZweiFuenfer
+import AustrianLawLean.FAGG.DiagrammRuecktritt
 import AustrianLawLean.FAGG.Formgebote
+import AustrianLawLean.FAGG.Geltungsbereich
 import AustrianLawLean.FAGG.OnlineRuecktritt
 import AustrianLawLean.FAGG.Ruecktrittsfrist
 import AustrianLawLean.FAGG.Verbraucherkauf

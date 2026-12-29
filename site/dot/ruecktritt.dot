@@ -1,0 +1,29 @@
+digraph "Online oder an der Haustür gekauft: Kann ich zurücktreten?\nUnsicher bei einer Frage? Erklären Sie vorsorglich den Rücktritt." {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Online oder an der Haustür gekauft: Kann ich zurücktreten?\nUnsicher bei einer Frage? Erklären Sie vorsorglich den Rücktritt."; labelloc=t; fontname="Helvetica";
+  "wer" [label="Haben Sie als Privatperson bei\neinem Unternehmen gekauft?", URL="docs/AustrianLawLean/FAGG/Geltungsbereich.html#AustrianLawLean.FAGG.Geltungsbereich.anwendung", tooltip="Haben Sie als Privatperson bei einem Unternehmen gekauft?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40279239/NOR40279239.html", fillcolor="#dbe9f7"];
+  "ort" [label="Wo haben Sie den Vertrag\ngeschlossen?", URL="docs/AustrianLawLean/FAGG/Verbraucherkauf.html#AustrianLawLean.FAGG.Verbraucherkauf.ausnahmeGreift", tooltip="Wo haben Sie den Vertrag geschlossen?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40162337/NOR40162337.html", fillcolor="#f2f2f2"];
+  "fb" [label="Geht es um Wohnung oder Haus, Reise,\nFahrkarte, Bank, Glücksspiel, Arzt,\nPflege, Automat oder Lieferung von\nLebensmitteln auf festen Fahrten?", URL="docs/AustrianLawLean/FAGG/Geltungsbereich.html#AustrianLawLean.FAGG.Geltungsbereich.anwendung", tooltip="Geht es um Wohnung oder Haus, Reise, Fahrkarte, Bank, Glücksspiel, Arzt, Pflege, Automat oder Lieferung von Lebensmitteln auf festen Fahrten?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40279239/NOR40279239.html", fillcolor="#f2f2f2"];
+  "ab" [label="Geht es um Wohnung oder Haus, Reise,\nFahrkarte, Bank, Glücksspiel, Arzt,\nPflege, Automat oder Lieferung von\nLebensmitteln auf festen Fahrten?", URL="docs/AustrianLawLean/FAGG/Geltungsbereich.html#AustrianLawLean.FAGG.Geltungsbereich.anwendung", tooltip="Geht es um Wohnung oder Haus, Reise, Fahrkarte, Bank, Glücksspiel, Arzt, Pflege, Automat oder Lieferung von Lebensmitteln auf festen Fahrten?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40279239/NOR40279239.html", fillcolor="#f2f2f2"];
+  "50" [label="Zahlen Sie höchstens 50 Euro?", URL="docs/AustrianLawLean/FAGG/Geltungsbereich.html#AustrianLawLean.FAGG.Geltungsbereich.anwendung", tooltip="Zahlen Sie höchstens 50 Euro?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40279239/NOR40279239.html", fillcolor="#f2f2f2"];
+  "andere" [label="Offen: Dafür gelten eigene Regeln.\nSchauen Sie in den Vertrag und\nfragen Sie rasch eine Beratung.", URL="docs/AustrianLawLean/FAGG/Geltungsbereich.html#AustrianLawLean.FAGG.Geltungsbereich.anwendung", tooltip="Offen: Dafür gelten eigene Regeln. Schauen Sie in den Vertrag und fragen Sie rasch eine Beratung.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40279239/NOR40279239.html", fillcolor="#d0d0d0", peripheries=2];
+  "gilt" [label="Das Gesetz gilt. Weiter im zweiten\nBild: Ist Ihr Kauf ausgenommen?", URL="docs/AustrianLawLean/FAGG/Geltungsbereich.html#AustrianLawLean.FAGG.Geltungsbereich.anwendung", tooltip="Das Gesetz gilt. Weiter im zweiten Bild: Ist Ihr Kauf ausgenommen?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40279239/NOR40279239.html", fillcolor="#d0d0d0", peripheries=2];
+  "bagatelle" [label="Offen: Das Fern- und Auswärtsgesetz\ngilt nicht. Bei Haustürgeschäften\nkann § 3 Konsumentenschutz helfen,\nsiehe Seite „Abläufe“.", URL="docs/AustrianLawLean/FAGG/Geltungsbereich.html#AustrianLawLean.FAGG.Geltungsbereich.anwendung", tooltip="Offen: Das Fern- und Auswärtsgesetz gilt nicht. Bei Haustürgeschäften kann § 3 Konsumentenschutz helfen, siehe Seite „Abläufe“.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40279239/NOR40279239.html", fillcolor="#d0d0d0", peripheries=2];
+  "geschaeft" [label="Offen: Dieses Rücktrittsrecht gilt\nnicht im Geschäft. Umtausch ist oft\nnur freiwillig. Bei Mangel gibt es\nGewährleistung.", URL="docs/AustrianLawLean/FAGG/Verbraucherkauf.html#AustrianLawLean.FAGG.Verbraucherkauf.ausnahmeGreift", tooltip="Offen: Dieses Rücktrittsrecht gilt nicht im Geschäft. Umtausch ist oft nur freiwillig. Bei Mangel gibt es Gewährleistung.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40162337/NOR40162337.html", fillcolor="#d0d0d0", peripheries=2];
+  "nachfragen" [label="Offen: Erklären Sie vorsorglich jetzt\nden Rücktritt, schriftlich und mit\nNachweis, und fragen Sie dann eine\nBeratung.", URL="docs/AustrianLawLean/FAGG/Verbraucherkauf.html#AustrianLawLean.FAGG.Verbraucherkauf.ausnahmeGreift", tooltip="Offen: Erklären Sie vorsorglich jetzt den Rücktritt, schriftlich und mit Nachweis, und fragen Sie dann eine Beratung.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40162337/NOR40162337.html", fillcolor="#d0d0d0", peripheries=2];
+  "kein-v" [label="Dieses Rücktrittsrecht gilt nicht.\nZwischen Unternehmen oder zwischen\nPrivaten gelten andere Regeln.", URL="docs/AustrianLawLean/FAGG/Geltungsbereich.html#AustrianLawLean.FAGG.Geltungsbereich.anwendung", tooltip="Dieses Rücktrittsrecht gilt nicht. Zwischen Unternehmen oder zwischen Privaten gelten andere Regeln.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40279239/NOR40279239.html", fillcolor="#d0d0d0", peripheries=2];
+  "wer" -> "ort" [label="ja"];
+  "ort" -> "fb" [label="online,\nTelefon,\nPost"];
+  "fb" -> "andere" [label="ja"];
+  "fb" -> "gilt" [label="nein"];
+  "ort" -> "ab" [label="Haustür,\nStraße,\nAusflug"];
+  "ab" -> "andere" [label="ja"];
+  "ab" -> "50" [label="nein"];
+  "50" -> "bagatelle" [label="ja"];
+  "50" -> "gilt" [label="nein"];
+  "ort" -> "geschaeft" [label="Geschäft\noder Messe"];
+  "ort" -> "nachfragen" [label="weiß nicht"];
+  "wer" -> "kein-v" [label="nein"];
+}
