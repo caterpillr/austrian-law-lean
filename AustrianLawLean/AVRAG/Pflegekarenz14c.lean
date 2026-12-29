@@ -25,7 +25,7 @@ Nicht abgefragt.
 ## Annahmen
 
 * Ob die drei Monate des Abs 1 auch für den Rechtsanspruch des Abs 4a gelten („sinngemäß“), sagt der Wortlaut nicht: unter drei Monaten ist der Anspruch `offen`.
-* Ob der erweiterte Angehörigenkreis des § 14a Abs 1 Satz 2 auch hier „nahe Angehörige im Sinne des § 14a“ sind, sagt der Wortlaut nicht: `offen`.
+* Ob der erweiterte Angehörigenkreis des § 14a Abs 1 Satz 2 auch hier nahe Angehörige im Sinne des § 14a sind, sagt der Wortlaut nicht: `offen`.
 
 ## Nicht modelliert
 
@@ -117,7 +117,7 @@ def erneutVereinbar (bisherVereinbarungen : Nat) (stufeErhoeht : Bool) : Bool :=
 /-- **§ 14c Abs 1 Satz 5, § 14d Abs 1 Satz 5:** Wer Karenz angetreten hat, kann für dieselbe Person keine Teilzeit vereinbaren und umgekehrt.
     @key 10008872/p14c/abs1/satz5
     @key 10008872/p14d/abs1/satz5 -/
-def wechselUnzulaessig (andereSchonAngetreten : Bool) : Bool := andereSchonAngetreten
+def wechselZulaessig (andereSchonAngetreten dieselbePerson : Bool) : Bool := !(andereSchonAngetreten && dieselbePerson)
 
 /-- **§ 14c Abs 3, § 14d Abs 3:** Vorzeitige Rückkehr frühestens zwei Wochen nach der Meldung, bei Heimaufnahme, dauerhafter Übernahme durch andere oder Tod.
     @key 10008872/p14c/abs3/satz1
@@ -147,7 +147,7 @@ theorem pflegekarenz_beispiele :
     rechtsanspruchWochen true = 2 ∧ rechtsanspruchWochen false = 4 ∧ angerechnet 4 12 = 8 ∧
     dauerZulaessig 1 = true ∧ dauerZulaessig 4 = false ∧ teilzeitStundenZulaessig 9 = false ∧
     erneutVereinbar 0 false = true ∧ erneutVereinbar 1 true = true ∧ erneutVereinbar 1 false = false ∧ erneutVereinbar 2 true = false ∧
-    wechselUnzulaessig true = true ∧ rueckkehrFruehestensNachTagen true false false = some 14 ∧ rueckkehrFruehestensNachTagen false false false = none := by
+    wechselZulaessig true true = false ∧ wechselZulaessig false true = true ∧ wechselZulaessig true false = true ∧ rueckkehrFruehestensNachTagen true false false = some 14 ∧ rueckkehrFruehestensNachTagen false false false = none := by
   decide
 
 end AustrianLawLean.AVRAG.Pflegekarenz14c

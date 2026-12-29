@@ -113,7 +113,7 @@ def rehaHoechstWochen : Nat := 4
 
 /-- **§ 14e Abs 2 Satz 1:** Beide Elternteile gleichzeitig nur, wenn therapeutisch notwendig (Wertung).
     @key 10008872/p14e/abs2/satz1 -/
-def beideGleichzeitig (therapeutischNotwendig : Wertung) : Wertung := therapeutischNotwendig
+def gleichzeitigZulaessig (beideZugleich : Bool) (therapeutischNotwendig : Wertung) : Wertung := if beideZugleich then therapeutischNotwendig else .ja
 
 /-- **§ 14e Abs 3:** Die Bewilligung ist spätestens eine Woche nach ihrem Zugang vorzulegen.
     @key 10008872/p14e/abs3 -/
@@ -127,7 +127,7 @@ theorem familienhospiz_beispiele :
     hoechstdauer false = (3, 6) ∧ hoechstdauer true = (5, 9) ∧
     erneutMoeglich true 1 .offen = .offen ∧ erneutMoeglich true 2 .ja = .nein ∧ erneutMoeglich false 0 .ja = .nein ∧
     arbeitstage false = 5 ∧ arbeitstage true = 10 ∧ vorlaeufigZulaessig false = true ∧ vorlaeufigZulaessig true = false ∧
-    rehaAnspruch 13 true = true ∧ rehaAnspruch 14 true = false ∧ rehaHoechstWochen = 4 ∧ beideGleichzeitig .nein = .nein ∧ rehaVorlageTage = 7 := by
+    rehaAnspruch 13 true = true ∧ rehaAnspruch 14 true = false ∧ rehaHoechstWochen = 4 ∧ gleichzeitigZulaessig true .nein = .nein ∧ gleichzeitigZulaessig true .offen = .offen ∧ gleichzeitigZulaessig false .nein = .ja ∧ rehaVorlageTage = 7 := by
   decide
 
 end AustrianLawLean.AVRAG.Familienhospiz14a

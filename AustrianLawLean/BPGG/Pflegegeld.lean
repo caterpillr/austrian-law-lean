@@ -196,8 +196,7 @@ def betrag2026 : Stufe → Nat := betrag betraege2026
 def jahresbetrag2026 (s : Stufe) : Nat := jahresbetrag betraege2026 s
 
 /-- **§ 9 Abs 1 (erster Satz):** Das Pflegegeld gebührt mit Beginn des auf die Antragstellung folgenden
-    Monats. Monate werden fortlaufend gezählt.
-@key p9/abs1 -/
+    Monats. Monate werden fortlaufend gezählt. -/
 def beginnMonat (antragsMonat : Nat) : Nat := antragsMonat + 1
 
 /-- Beispiel: Antrag im Monat 12 wirkt ab Monat 13. -/
