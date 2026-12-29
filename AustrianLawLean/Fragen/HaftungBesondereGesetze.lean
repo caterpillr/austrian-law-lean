@@ -19,8 +19,8 @@ open AustrianLawLean.OrgHG.Haftung in
 /-- **Frage:** Ist der Ersatzanspruch des Bundes am 10. Jänner 2023 verjährt, wenn ein Schaden durch ein Organ am
     1. Juni 2019 entstanden und am 10. Jänner 2020 bekannt geworden ist (Rechtskraft der rechtsverletzenden
     Entscheidung am 1. Juni 2019, keine Straftat)? **Antwort:** Nein, am 10. Jänner 2023 ist er noch
-    nicht verjährt. Die Frist endet mit dem Jahrestag der Kenntnis (Lesart). Am 11. Jänner 2023 ist die Antwort offen,
-    weil die Verschiebung eines Endes auf einen Werktag nicht geklärt ist. -/
+    nicht verjährt. Die Frist endet mit dem Jahrestag der Kenntnis (Lesart). Ab dem 11. Jänner 2023 ist die Antwort offen,
+    weil Hemmung und Unterbrechung nicht modelliert sind (und bei einem Ende am Wochenende auch die Verschiebung). -/
 theorem frage_verjaehrung_jahrestag :
     verjaehrungsWertung false false ⟨2020, 1, 10⟩ ⟨2019, 6, 1⟩ ⟨2019, 6, 1⟩ ⟨2023, 1, 10⟩ = .nein ∧
     verjaehrungsWertung false false ⟨2020, 1, 10⟩ ⟨2019, 6, 1⟩ ⟨2019, 6, 1⟩ ⟨2023, 1, 11⟩ = .offen := by
