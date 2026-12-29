@@ -453,20 +453,21 @@ Gesetz, das schon einen Kern hat, Paragraph für Paragraph bis zur Vollständigk
     Passt neben den vorhandenen Baum zur Kurzzeitvermietung.
 
   **D. Ende der Arbeit**
-  - [ ] Gekündigt: Kann ich anfechten, und bis wann? Weichen: Betriebsrat, Sozialwidrigkeit, verpöntes Motiv, Frist.
+  - [x] Gekündigt: Kann ich anfechten, und bis wann? Weichen: Betriebsrat, Sozialwidrigkeit, verpöntes Motiv, Frist.
     §§ 105, 106 ArbVG (`ArbVG.Kuendigungsanfechtung.ausgang`, `ArbVG.Kuendigungsschutz105`). Module vorhanden; die
     Sozialwidrigkeit ist eine Wertung.
-  - [ ] Darf mein Arbeitgeber mir überhaupt kündigen? Weichen: Schwangerschaft, Karenz, Präsenz- oder Zivildienst, begünstigt
+  - [x] Darf mein Arbeitgeber mir überhaupt kündigen? Weichen: Schwangerschaft, Karenz, Präsenz- oder Zivildienst, begünstigt
     behindert, Betriebsrat, Zustimmung. §§ 10, 12 MSchG, § 7 VKG, §§ 1 bis 13 APSG, § 8 BEinstG (`MSchG`, `VKG`,
     `APSG.Kuendigungsschutz`, `BEinstG.Kuendigung`). Module vorhanden.
-  - [ ] Stimmen Kündigungsfrist und Termin? § 20 AngG, § 1159 ABGB (`AngG.Arbeitsvertrag.gesetzlicheAgFrist`). Module vorhanden.
-  - [ ] Habe ich Anspruch auf Arbeitslosengeld, wie lange, wie viel? Weichen: Anwartschaft, Arbeitslosigkeit, Zuverdienst, Ruhen.
+  - [x] Stimmen Kündigungsfrist und Termin? § 20 AngG, § 1159 ABGB (`AngG.Arbeitsvertrag.gesetzlicheAgFrist`). Module vorhanden.
+  - [x] Habe ich Anspruch auf Arbeitslosengeld, wie lange, wie viel? Weichen: Anwartschaft, Arbeitslosigkeit, Zuverdienst, Ruhen.
     §§ 7, 12, 14, 18, 21 AlVG (`AlVG.Anspruchsvoraussetzungen`, `Arbeitslosengeld`, `Arbeitslosigkeit`, `Ruhen`). Module
     vorhanden. (Im Eintrag zur Sozialversicherung als Kandidat genannt.)
-  - [ ] Sperre vom AMS: Wann und wie lange? §§ 9 bis 11 AlVG (`AlVG.Sanktionen`, `AlVG.Zumutbarkeit`). Module vorhanden;
+  - [x] Sperre vom AMS: Wann und wie lange? §§ 9 bis 11 AlVG (`AlVG.Sanktionen`, `AlVG.Zumutbarkeit`). Module vorhanden;
     berücksichtigungswürdige Gründe sind eine Wertung.
-  - [ ] Schlechter behandelt wegen Geschlecht, Alter, Herkunft oder Behinderung: Was kann ich verlangen, und bis wann? §§ 12, 15, 26,
+  - [x] Schlechter behandelt wegen Geschlecht, Alter, Herkunft oder Behinderung: Was kann ich verlangen, und bis wann? §§ 12, 15, 26,
     29 GlBG, BEinstG (`GlBG.Tatbestaende`, `Rechtsfolgen`, `Fristen`). Module vorhanden; Diskriminierung als Feststellung.
+  - Erledigt 2026-12-29 auf `baum-d`: sechs Seiten unter `diagramme/arbeit.html`, Bericht `reviews/2026-12-29-baum-d.md`.
 
   **E. Todesfall und Erbe** (Ergänzung zur Bestattungsseite und zum vorhandenen Baum zur Testamentsform)
   - [ ] Wer erbt, wenn kein Testament da ist? Weichen: Ehegatte oder Partner, Kinder, Eltern, Geschwister; Quoten. §§ 727 ff, 744

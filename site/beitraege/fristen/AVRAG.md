@@ -1,0 +1,2 @@
+## Arbeit
+| Kündigung wegen Dienstzettel, Nebenjob, Aus- oder Weiterbildung oder Teilzeit für Angehörige: die schriftliche Begründung verlangen | 5 Tage | Zugang der Kündigung | hier nicht geprüft, früher handeln | Die Begründung gibt es dann nicht mehr; die Anfechtung bleibt möglich | [§ 15 AVRAG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40260836/NOR40260836.html) · [Modell](AustrianLawLean/AVRAG/Kuendigungsschutz15.lean) |
