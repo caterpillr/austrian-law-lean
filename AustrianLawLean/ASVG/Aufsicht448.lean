@@ -16,7 +16,11 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abgefragt am 29. Dezember 2026 (Justiz, unter der Norm: § 448 ein, § 453 zwei, § 455 zwei, § 456 zwei Rechtssätze; VwGH und VfGH nicht abgefragt).
+Abgefragt am 29. Dezember 2026 (Justiz, unter der Norm: § 448 ein, § 453 zwei, § 455 zwei, § 456 zwei Rechtssätze; VwGH nicht abgefragt).
+VfGH, abgefragt am 29. Dezember 2026 unter §§ 448, 449 und 456a, nur die Rechtssätze gelesen:
+* **G 78/2019 ua** (13. 12. 2019, `ECLI:AT:VFGH:2019:G78.2019`): In § 449 Abs 2 ist die Wortfolge über Beschlüsse mit Auswirkungen über 10 Millionen Euro aufgehoben, in § 449 Abs 4 der vorletzte und letzte Satz (Vertagung von Tagesordnungspunkten). Die Bindung der Genehmigung nach § 456a Abs 2 an die Mustergeschäftsordnung hält er für verfassungswidrig. Die Bedenken gegen den Einspruch des Finanzvertreters (§ 448 Abs 4 Satz 2) teilt er nicht. Keine dieser aufgehobenen Regeln ist gerechnet.
+* G 95/2021 (4. 10. 2023) betrifft den Vorsitz der Hauptversammlung (§ 430 Abs 3a letzter Satz aF), siehe `Vorsitz430`.
+Die älteren Treffer (B 121/72 zu § 448) sind nicht gelesen.
 * OGH RS0129819 (`ECLI:AT:OGH0002:2014:RS0129819`): Die Krankenordnung hat den Rang einer Verordnung; ein Verstoß kann zum Verlust des Behandlungsanspruchs führen. Leistungsrecht, hier nicht gerechnet.
 * OGH RS0126042 (`ECLI:AT:OGH0002:2010:RS0126042`): Die Verlautbarung der Satzung nach § 455 Abs 1 ist durch die SV-InternetKV näher geregelt. Nicht gerechnet.
 * OGH RS0029693 (`ECLI:AT:OGH0002:1991:RS0029693`): Eine Entlassung ohne die nötige Befassung der Organe ist auch durch nachträgliche Genehmigung nicht sanierbar. Frühere Organisation, als **Lehre** nicht auf § 453 Abs 2 übertragen.
@@ -138,11 +142,13 @@ def wichtigeFrage (angelegenheit432Abs3 : Bool) (sonstWichtig : Wertung) : Wertu
 def aufhebungDurchAufsicht (rechtswidrig wichtigeFrageUnzweckmaessig : Wertung) : Wertung :=
   if oder rechtswidrig wichtigeFrageUnzweckmaessig = nein then nein else offen
 
-/-- § 449 Abs 3 Satz 1 und 2: Vorlage- und Mitteilungspflicht; die Pensionsversicherungsträger auch gegenüber dem Finanzminister.
+/-- § 449 Abs 3 Satz 1 und 2: Ist etwas vorzulegen? Unterlagen und Mitteilungen auf Verlangen; Verlautbarungen auch ohne Verlangen unverzüglich. Gegenüber
+    dem Finanzminister gilt das nach Satz 2 für die Pensionsversicherungsträger (Lesart: „diese Verpflichtung“ meint den ganzen Satz 1). `offen`: diese
+    Sätze verlangen es nicht; andere Normen sind damit nicht beurteilt.
     @key 10008147/p449/abs3/satz1
     @key 10008147/p449/abs3/satz2 -/
-def vorlagepflichtig (empfaenger : Vertreter) (pensionsversicherungstraeger aufVerlangen : Bool) : Bool :=
-  aufVerlangen && (empfaenger == .sozial || pensionsversicherungstraeger)
+def vorlagepflichtig (empfaenger : Vertreter) (pensionsversicherungstraeger aufVerlangen verlautbarung : Bool) : Wertung :=
+  if (aufVerlangen || verlautbarung) && (empfaenger == .sozial || pensionsversicherungstraeger) then ja else offen
 
 /-- § 449 Abs 3 Satz 3 und 4: Darf die Aufsicht die Verfügung von Amts wegen treffen? Wenn das Änderungsverlangen zu Satzung oder Krankenordnung nicht
     binnen drei Monaten erfüllt ist.
@@ -204,12 +210,13 @@ def beiratImVerhaeltnis (dgImAufgeloesten dnImAufgeloesten beiratDg beiratDn : N
     @key 10008147/p451/abs1/satz5 -/
 def neubestellungVerfuegtBis (bestellung : Datum) : Datum := fristendeAvg33 (bestellung.plusTage 56)
 
-/-- § 451 Abs 3: Braucht die Verfügung des vorläufigen Verwalters die Genehmigung? Ja bei den genannten Fällen; im Übrigen, soweit sie über die laufende
-    Geschäftsführung hinausgeht.
+/-- § 451 Abs 3: Braucht die Verfügung des vorläufigen Verwalters die Genehmigung? Ja bei den genannten Fällen (Kündigungsfrist über drei Monate oder
+    Unkündbarkeit nur bei Dienstverträgen); im Übrigen, soweit sie über die laufende Geschäftsführung hinausgeht.
     @key 10008147/p451/abs3 -/
-def verfuegungGenehmigungNoetig (anlageCent vertragBindungMonate kuendigungsfristMonate : Nat) (dauerndeAnlage unkuendbar : Bool)
+def verfuegungGenehmigungNoetig (anlageCent vertragBindungMonate kuendigungsfristMonate : Nat) (dauerndeAnlage dienstvertrag unkuendbar : Bool)
     (ueberLaufendeGeschaeftsfuehrung : Wertung) : Wertung :=
-  if (dauerndeAnlage && decide (1453457 < anlageCent)) || decide (6 < vertragBindungMonate) || decide (3 < kuendigungsfristMonate) || unkuendbar then ja
+  if (dauerndeAnlage && decide (1453457 < anlageCent)) || decide (6 < vertragBindungMonate)
+      || (dienstvertrag && (decide (3 < kuendigungsfristMonate) || unkuendbar)) then ja
   else ueberLaufendeGeschaeftsfuehrung
 
 /-! ## §§ 452, 452a: Kosten und Beschwerde -/
@@ -290,12 +297,14 @@ theorem asvg_au_krankenversicherung_satzung :
 
 /-! ## §§ 456, 456a: Krankenordnung und Geschäftsordnungen -/
 
-/-- § 456 Abs 1: Jeder Krankenversicherungsträger stellt eine Krankenordnung auf (Pflichten im Leistungsfall, Inanspruchnahme, Krankenkontrolle);
-    Genehmigung durch die Sozialministerin.
-    @key 10008147/p456/abs1/satz1
-    @key 10008147/p456/abs1/satz2 -/
+/-- § 456 Abs 1 Satz 1: Was regelt die Krankenordnung jedes Krankenversicherungsträgers insbesondere?
+    @key 10008147/p456/abs1/satz1 -/
 def krankenordnungRegelt : List String :=
   ["Pflichten im Leistungsfall", "Verfahren bei Inanspruchnahme", "Kontrolle der Kranken"]
+
+/-- § 456 Abs 1 Satz 2: Wer genehmigt die Krankenordnung und jede ihrer Änderungen?
+    @key 10008147/p456/abs1/satz2 -/
+def krankenordnungGenehmigtVon : String := aufsichtsbehoerde
 
 /-- § 456a Abs 1: Jeder Verwaltungskörper beschließt eine Geschäftsordnung; Abs 4 Satz 2: bis dahin gilt die Mustergeschäftsordnung (für Verwaltungsrat und
     Hauptversammlung).
@@ -329,8 +338,10 @@ theorem asvg_au_aufsicht_beispiele :
     einspruch .sozial .nein .ja .nein = .ja ∧ einspruch .sozial .nein .nein .ja = .ja ∧ einspruch .sozial .offen .nein .nein = .offen ∧
     entscheidetImEinvernehmenMitBmf .finanzen = true ∧ entscheidetImEinvernehmenMitBmf .sozial = false ∧
     wichtigeFrage true .nein = .ja ∧ wichtigeFrage false .offen = .offen ∧ aufhebungDurchAufsicht .nein .nein = .nein ∧ aufhebungDurchAufsicht .ja .nein = .offen ∧ aufhebungDurchAufsicht .nein .ja = .offen ∧
-    vorlagepflichtig .sozial false true = true ∧ vorlagepflichtig .finanzen false true = false ∧ vorlagepflichtig .finanzen true true = true ∧
-    vorlagepflichtig .sozial true false = false := by decide
+    vorlagepflichtig .sozial false true false = .ja ∧ vorlagepflichtig .finanzen false true false = .offen ∧
+    vorlagepflichtig .finanzen true true false = .ja ∧ vorlagepflichtig .sozial true false false = .offen ∧
+    vorlagepflichtig .sozial false false true = .ja ∧ vorlagepflichtig .finanzen true false true = .ja ∧
+    vorlagepflichtig .finanzen false false true = .offen := by decide
 
 theorem asvg_au_fristen_beispiele :
     amtsVerfuegungZulaessig ⟨2027, 1, 4⟩ false ⟨2027, 4, 5⟩ = false ∧ amtsVerfuegungZulaessig ⟨2027, 1, 4⟩ false ⟨2027, 4, 6⟩ = true ∧
@@ -348,10 +359,11 @@ theorem asvg_au_entscheidung_beispiele :
     beschwerdeBvwg false true = true ∧ beschwerdeBvwg false false = false := by decide
 
 theorem asvg_au_verwalter_beispiele :
-    verfuegungGenehmigungNoetig 1453458 0 0 true false .nein = .ja ∧ verfuegungGenehmigungNoetig 1453457 0 0 true false .nein = .nein ∧
-    verfuegungGenehmigungNoetig 1453458 0 0 false false .nein = .nein ∧ verfuegungGenehmigungNoetig 0 7 0 false false .nein = .ja ∧
-    verfuegungGenehmigungNoetig 0 6 0 false false .nein = .nein ∧ verfuegungGenehmigungNoetig 0 0 4 false false .nein = .ja ∧
-    verfuegungGenehmigungNoetig 0 0 3 false false .offen = .offen ∧ verfuegungGenehmigungNoetig 0 0 0 false true .nein = .ja := by decide
+    verfuegungGenehmigungNoetig 1453458 0 0 true false false .nein = .ja ∧ verfuegungGenehmigungNoetig 1453457 0 0 true false false .nein = .nein ∧
+    verfuegungGenehmigungNoetig 1453458 0 0 false false false .nein = .nein ∧ verfuegungGenehmigungNoetig 0 7 0 false false false .nein = .ja ∧
+    verfuegungGenehmigungNoetig 0 6 0 false false false .nein = .nein ∧ verfuegungGenehmigungNoetig 0 0 4 false true false .nein = .ja ∧
+    verfuegungGenehmigungNoetig 0 0 4 false false false .nein = .nein ∧ verfuegungGenehmigungNoetig 0 0 3 false true false .offen = .offen ∧
+    verfuegungGenehmigungNoetig 0 0 0 false true true .nein = .ja ∧ verfuegungGenehmigungNoetig 0 0 0 false false true .nein = .nein := by decide
 
 theorem asvg_au_satzung_beispiele :
     satzungsInhalt true = ["Form der Kundmachungen", "Aufbringung der Mittel für Verbandszwecke"] ∧ (satzungsInhalt false).length = 3 ∧
@@ -362,7 +374,7 @@ theorem asvg_au_satzung_beispiele :
     rueckwirkungZulaessig ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ = true ∧ rueckwirkungZulaessig ⟨2027, 1, 1⟩ ⟨2026, 12, 31⟩ = false ∧
     satzungWirksam true = .offen ∧ satzungWirksam false = .nein ∧ neubeschlussFaellig 5 true = true ∧ neubeschlussFaellig 4 true = false ∧
     neubeschlussFaellig 5 false = false ∧ mustertexte.length = 2 ∧ konferenzBeschlussGilt none ⟨2027, 1, 1⟩ = true ∧
-    zustaendigkeitAufKonferenz false false = false ∧ krankenordnungRegelt.length = 3 ∧
+    zustaendigkeitAufKonferenz false false = false ∧ krankenordnungRegelt.length = 3 ∧ krankenordnungGenehmigtVon = aufsichtsbehoerde ∧
     geltendeGeschaeftsordnung true false = some "eigene Geschäftsordnung" ∧ geltendeGeschaeftsordnung false true = some "Mustergeschäftsordnung" ∧
     geltendeGeschaeftsordnung false false = none ∧ anhangVollstaendig false false false false = true ∧ anhangVollstaendig true true true true = true ∧
     anhangVollstaendig true false true true = false ∧ anhangVollstaendig true true false true = false ∧ anhangVollstaendig true true true false = false := by

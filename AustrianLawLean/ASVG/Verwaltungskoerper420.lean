@@ -16,7 +16,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0. § 42
 
 ## Rechtsprechung
 
-Abgefragt am 29. Dezember 2026 (Justiz; § 418: 5 Treffer, § 419: 1, § 420: 1; §§ 421 bis 429, 431: 0 unter der Norm; VwGH und VfGH nicht abgefragt).
+Abgefragt am 29. Dezember 2026 (Justiz; § 418: 5 Treffer, § 419: 1, § 420: 1; §§ 421 bis 429, 431: 0 unter der Norm; VwGH nicht abgefragt). VfGH zu § 420, nur Rechtssatz gelesen: G 78/2019 ua (13. 12. 2019, `ECLI:AT:VFGH:2019:G78.2019`) hebt in § 420 Abs 6 Z 5 die Wortfolge über den Eignungstest samt Abs 7 und 8 auf; der Besuch der Informationsveranstaltung bleibt.
 * OGH RS0083753 (`ECLI:AT:OGH0002:1993:RS0083753`): Partei vor dem Arbeits- und Sozialgericht ist der Versicherungsträger, nicht seine Haupt- oder Landesstelle. Nicht modelliert (Verfahrensrecht der Gerichte).
 * OGH RS0085619 (`ECLI:AT:OGH0002:1991:RS0085619`): Die Landesstellen der damaligen Pensionsversicherungsanstalt der Arbeiter haben keine Rechtspersönlichkeit. Frühere Organisation, nicht angewendet.
 * OGH RS0033726 (`ECLI:AT:OGH0002:1983:RS0033726`): Funktion und Entschädigung der Versicherungsvertreter sind öffentlich-rechtlich. Deckt sich mit § 420 Abs 5 Satz 1.
@@ -277,11 +277,12 @@ def entsendefristGenuegt (angemessen : Wertung) (monate : Nat) : Wertung := if m
 def aufsichtBestellt (fristAbgelaufen entsendet : Bool) : Bool := fristAbgelaufen && !entsendet
 
 /-- § 421 Abs 7 Satz 1 und 2: Welche Zahl und welche Vertretung? Ohne bundesweite Vertretung und bei nur ein Land umfassender Wirkung zählt die
-    Gesamtzahl im Bundesgebiet, und die Vertretung mit den meisten Dienstnehmern entsendet (Index in `zahlen`).
+    Gesamtzahl im Bundesgebiet, und die Vertretung mit den meisten Dienstnehmern entsendet (Index in `zahlen`). Gilt in den Fällen der Abs 5 und 6 für
+    die Dienstnehmergruppe; `none`: eine Voraussetzung fehlt, Abs 7 ändert dann nichts.
     @key 10008147/p421/abs7/satz1
     @key 10008147/p421/abs7/satz2 -/
-def abs7Entsendung (zahlen : List Nat) : Nat × Option Nat :=
-  (zahlen.sum, zahlen.max?.bind (fun m => zahlen.findIdx? (· == m)))
+def abs7Entsendung (nurEinLand bundesweiteVertretung : Bool) (zahlen : List Nat) : Option (Nat × Option Nat) :=
+  if nurEinLand && !bundesweiteVertretung then some (zahlen.sum, zahlen.max?.bind (fun m => zahlen.findIdx? (· == m))) else none
 
 /-- § 421 Abs 8 Satz 1: Bei dauerndem Ausscheiden bestellt die Stelle, die bestellt hatte, für den Rest der Amtsdauer.
     @key 10008147/p421/abs8/satz1 -/
@@ -317,7 +318,7 @@ structure Lage where
   enthebungBeantragt : Bool
   nachtraeglicherAusschluss : Bool
   monateSeitEntsendung : Nat
-  informationsveranstaltungNachgewiesen : Bool
+  informationsveranstaltungInZwoelfMonatenNachgewiesen : Bool
 
 /-- § 423 Abs 1 Z 3: Seit mehr als drei Monaten nicht mehr versicherte Dienstnehmerin (lit a) oder nicht mehr Dienstgeber (lit b), außer bei den
     Kreisen des § 420 Abs 2 Z 1 bis 3. Die Entsendungsseite ändert die Frist nicht.
@@ -335,7 +336,7 @@ def zugehoerigkeitVerloren (l : Lage) : Bool := decide (3 < l.monateNichtMehrZug
     @key 10008147/p423/abs1/z6 -/
 def enthebungPflicht (l : Lage) : Wertung :=
   oder (ofBool (l.tatsachenDieBestellungAusschliessen || zugehoerigkeitVerloren l || l.nachtraeglicherAusschluss ||
-      (decide (12 < l.monateSeitEntsendung) && !l.informationsveranstaltungNachgewiesen)))
+      (decide (12 < l.monateSeitEntsendung) && !l.informationsveranstaltungInZwoelfMonatenNachgewiesen)))
     (oder l.pflichtverletzung (und l.wichtigerPersoenlicherGrund (ofBool l.enthebungBeantragt)))
 
 /-- § 423 Abs 1 Schlussteil und Abs 4 Satz 1, Abs 5 Satz 2: Wer wird vor der Enthebung gehört? Bei Z 4 bis 6 die entsendende Stelle; bei Z 1 bis 3
@@ -413,11 +414,12 @@ def aufsichtDarfGeltendMachen (traegerMachtGeltend verzichtGenehmigt : Bool) : B
 def strafeTraegtDerTraeger (inAusuebungDesAmtes : Bool) (rechtskraft : Datum) : Wertung :=
   if rechtskraft.le ⟨2026, 1, 1⟩ then offen else ofBool inAusuebungDesAmtes
 
-/-- § 424 Abs 3: Wie weit zählt eine Übertretung, die ausschließlich in Ausübung der Funktion begangen wurde, bei der beruflichen Zuverlässigkeit?
-    Nur soweit sie Rückschlüsse auf die berufliche Tätigkeit zulässt; für andere Übertretungen regelt der Absatz nichts.
+/-- § 424 Abs 3: Wie weit zählt eine Verwaltungsübertretung, die ausschließlich in Ausübung der Funktion begangen wurde, bei der beruflichen
+    Zuverlässigkeit nach Bundesgesetzen auf Grund der Art 10 oder 11 B-VG (`bundesgesetzlich`)? Nur soweit sie Rückschlüsse auf die berufliche Tätigkeit
+    zulässt; für andere Übertretungen oder Prüfungen regelt der Absatz nichts.
     @key 10008147/p424/abs3 -/
-def uebertretungBeiZuverlaessigkeit (ausschliesslichAlsVertreter : Bool) (rueckschluss : Wertung) : Wertung :=
-  if ausschliesslichAlsVertreter then rueckschluss else offen
+def uebertretungBeiZuverlaessigkeit (bundesgesetzlich ausschliesslichAlsVertreter : Bool) (rueckschluss : Wertung) : Wertung :=
+  if bundesgesetzlich && ausschliesslichAlsVertreter then rueckschluss else offen
 
 /-! ## § 425: Amtsdauer -/
 
@@ -547,7 +549,8 @@ theorem asvg_vk_bestellung_beispiele :
     doppelEntsendung (.verwaltungsrat .oegk) (.hauptversammlungWeiterer .oegk) = .offen ∧
     entsendefristGenuegt .ja 0 = .nein ∧ entsendefristGenuegt .ja 1 = .ja ∧ entsendefristGenuegt .offen 2 = .offen ∧
     aufsichtBestellt true false = true ∧ aufsichtBestellt true true = false ∧ aufsichtBestellt false false = false ∧
-    abs7Entsendung [3, 9, 5] = (17, some 1) ∧ abs7Entsendung [] = (0, none) ∧
+    abs7Entsendung true false [3, 9, 5] = some (17, some 1) ∧ abs7Entsendung true false [] = some (0, none) ∧
+    abs7Entsendung false false [3] = none ∧ abs7Entsendung true true [3] = none ∧
     nachbestellung true "AK" = some "AK" ∧ nachbestellung false "AK" = none ∧
     neubestellungErlischt true true = true ∧ neubestellungErlischt true false = false ∧ neubestellungErlischt false true = false ∧
     ablehnungZulaessig .nein true 24 = .ja ∧ ablehnungZulaessig .nein true 23 = .nein ∧ ablehnungZulaessig .nein false 24 = .nein ∧
@@ -557,14 +560,14 @@ theorem asvg_vk_bestellung_beispiele :
 private def musterLage : Lage :=
   { tatsachenDieBestellungAusschliessen := false, pflichtverletzung := .nein, dienstnehmerVertreter := true, monateNichtMehrZugehoerig := 3,
     funktionaerKreis := false, wichtigerPersoenlicherGrund := .nein, enthebungBeantragt := false, nachtraeglicherAusschluss := false,
-    monateSeitEntsendung := 12, informationsveranstaltungNachgewiesen := false }
+    monateSeitEntsendung := 12, informationsveranstaltungInZwoelfMonatenNachgewiesen := false }
 
 theorem asvg_vk_enthebung_beispiele :
     enthebungPflicht musterLage = .nein ∧
     enthebungPflicht { musterLage with monateNichtMehrZugehoerig := 4 } = .ja ∧
     enthebungPflicht { musterLage with monateNichtMehrZugehoerig := 4, funktionaerKreis := true } = .nein ∧
     enthebungPflicht { musterLage with monateSeitEntsendung := 13 } = .ja ∧
-    enthebungPflicht { musterLage with monateSeitEntsendung := 13, informationsveranstaltungNachgewiesen := true } = .nein ∧
+    enthebungPflicht { musterLage with monateSeitEntsendung := 13, informationsveranstaltungInZwoelfMonatenNachgewiesen := true } = .nein ∧
     enthebungPflicht { musterLage with tatsachenDieBestellungAusschliessen := true } = .ja ∧
     enthebungPflicht { musterLage with nachtraeglicherAusschluss := true } = .ja ∧
     enthebungPflicht { musterLage with pflichtverletzung := .offen } = .offen ∧
@@ -594,7 +597,8 @@ theorem asvg_vk_haftung_beispiele :
     aufsichtDarfGeltendMachen false false = true ∧ aufsichtDarfGeltendMachen true false = false ∧ aufsichtDarfGeltendMachen false true = false ∧
     strafeTraegtDerTraeger true ⟨2026, 1, 2⟩ = .ja ∧ strafeTraegtDerTraeger true ⟨2026, 1, 1⟩ = .offen ∧
     strafeTraegtDerTraeger false ⟨2026, 1, 2⟩ = .nein ∧
-    uebertretungBeiZuverlaessigkeit true .nein = .nein ∧ uebertretungBeiZuverlaessigkeit false .nein = .offen := by decide +kernel
+    uebertretungBeiZuverlaessigkeit true true .nein = .nein ∧ uebertretungBeiZuverlaessigkeit true false .nein = .offen ∧
+    uebertretungBeiZuverlaessigkeit false true .nein = .offen := by decide +kernel
 
 theorem asvg_vk_amtsdauer_beispiele :
     amtsdauerEndeNeu ⟨2029, 12, 31⟩ = ⟨2034, 12, 31⟩ ∧ alterFuehrtWeiter ⟨2029, 12, 31⟩ none ⟨2029, 12, 31⟩ = false ∧

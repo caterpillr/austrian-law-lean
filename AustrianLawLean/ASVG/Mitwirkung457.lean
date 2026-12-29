@@ -43,7 +43,6 @@ Vertauschungen der Konjunktionsglieder sind gleichwertig.
 * @nicht-modelliert 10008147/p459a/abs3: Verfahren der Übermittlung durch Verordnung.
 * @nicht-modelliert 10008147/p459b/abs3: Verfahren der Übermittlung.
 * @nicht-modelliert 10008147/p459c/abs3: Verfahren der Übermittlung.
-* @nicht-modelliert 10008147/p459d/abs1/z3: Aufzählung des Datensatzes wie Z 1 und 2, ohne eigene Rechnung.
 * @nicht-modelliert 10008147/p459e/abs3/satz4: Zugriffsverbot für Dritte, keine eigene Rechnung.
 * @nicht-modelliert 10008147/p459g/abs3/satz1: Verfahren der Übermittlung.
 
@@ -141,6 +140,7 @@ def giltAlsVersicherungstraeger (stelleNach264Abs5 zweckPensionshoehe : Bool) : 
     @key 10008147/p459d/abs1/satz1
     @key 10008147/p459d/abs1/z1
     @key 10008147/p459d/abs1/z2
+    @key 10008147/p459d/abs1/z3
     @key 10008147/p459d/abs1/z4
     @key 10008147/p459d/abs1/z5
     @key 10008147/p459d/abs1/z7
@@ -149,7 +149,7 @@ def giltAlsVersicherungstraeger (stelleNach264Abs5 zweckPensionshoehe : Bool) : 
     @key 10008147/p459d/abs1/z10
     @key 10008147/p459d/abs1/z11 -/
 def kindererziehungDaten : List String :=
-  ["Bezieher", "Kinder", "Beginn", "Ende und Gründe", "ausländische Leistung", "Mehrlingsgeburt", "Alleinerziehende", "Leistungsart", "Drittempfänger"]
+  ["Bezieher", "Kinder", "nicht beziehende Elternteile", "Beginn", "Ende und Gründe", "ausländische Leistung", "Mehrlingsgeburt", "Alleinerziehende", "Leistungsart", "Drittempfänger"]
 
 /-- § 459d Abs 2: Der Dachverband darf an die Pensionsversicherung weiterleiten; Verwendung nur für Leistungen nach ASVG, GSVG und BSVG.
     @key 10008147/p459d/abs2/satz1
@@ -227,13 +227,14 @@ def amsDaten (arbeitslosBeiAntrag beantragtLeistung anordnungNichtEntsprochen be
     (if bescheid367Abs4 then ["Bescheid nach § 367 Abs 4"] else [])
   else []
 
-/-- § 459h Abs 2: Gutachten und Feststellungen: mit dem Bescheid, und bei zurückgezogenem Antrag nach der Begutachtung oder mangels Mitwirkung auch;
-    Feststellungen zumutbarer Rehabilitation samt Berufsfindung ebenso.
+/-- § 459h Abs 2: Gutachten und Feststellungen für Versicherte, die bei Antragstellung arbeitslos waren (Abs 1, auf den Satz 1 verweist; für Satz 2 und 3
+    Lesart): mit dem Bescheid, bei zurückgezogenem Antrag nach der Begutachtung oder mangels Mitwirkung, und Feststellungen zumutbarer Rehabilitation samt
+    Berufsfindung. `false`: Abs 2 verlangt keine Übermittlung.
     @key 10008147/p459h/abs2/satz1
     @key 10008147/p459h/abs2/satz2
     @key 10008147/p459h/abs2/satz3 -/
-def gutachtenAnAms (bescheid zurueckgezogenNachBegutachtung feststellungMangelsMitwirkungUnmoeglich rehaZumutbarFestgestellt : Bool) : Bool :=
-  bescheid || zurueckgezogenNachBegutachtung || feststellungMangelsMitwirkungUnmoeglich || rehaZumutbarFestgestellt
+def gutachtenAnAms (arbeitslosBeiAntrag bescheid zurueckgezogenNachBegutachtung feststellungMangelsMitwirkungUnmoeglich rehaZumutbarFestgestellt : Bool) : Bool :=
+  arbeitslosBeiAntrag && (bescheid || zurueckgezogenNachBegutachtung || feststellungMangelsMitwirkungUnmoeglich || rehaZumutbarFestgestellt)
 
 /-- § 459h Abs 3: Nach dem Ende des Rehabilitationsgeldes auf Anfrage für arbeitslose Versicherte.
     @key 10008147/p459h/abs3/satz1
@@ -289,7 +290,7 @@ theorem asvg_mw_abgaben_beispiele :
     bezugsjahre 2027 true = [2025, 2026] ∧ bezugsjahre 2027 false = [2023, 2024, 2025, 2026] ∧
     verwendbarHinterbliebenenpension true = .offen ∧ verwendbarHinterbliebenenpension false = .nein ∧
     giltAlsVersicherungstraeger true true = true ∧ giltAlsVersicherungstraeger false true = false ∧ giltAlsVersicherungstraeger true false = false ∧
-    kindererziehungDaten.length = 9 ∧ kindererziehungVerwendbar "ASVG" = true ∧ kindererziehungVerwendbar "GSVG" = true ∧
+    kindererziehungDaten.length = 10 ∧ kindererziehungVerwendbar "ASVG" = true ∧ kindererziehungVerwendbar "GSVG" = true ∧
     kindererziehungVerwendbar "BSVG" = true ∧ kindererziehungVerwendbar "B-KUVG" = false := by decide
 
 theorem asvg_mw_gesundheit_beispiele :
@@ -303,8 +304,8 @@ theorem asvg_mw_gesundheit_beispiele :
 theorem asvg_mw_ams_beispiele :
     amsDaten true true false false = ["Antragstellerdaten"] ∧ amsDaten true false true false = ["Daten bei Nichtbefolgung"] ∧
     amsDaten true false false true = ["Bescheid nach § 367 Abs 4"] ∧ amsDaten false true true true = [] ∧
-    gutachtenAnAms true false false false = true ∧ gutachtenAnAms false true false false = true ∧ gutachtenAnAms false false true false = true ∧
-    gutachtenAnAms false false false true = true ∧ gutachtenAnAms false false false false = false ∧
+    gutachtenAnAms true true false false false = true ∧ gutachtenAnAms false true true true true = false ∧ gutachtenAnAms true false true false false = true ∧ gutachtenAnAms true false false true false = true ∧
+    gutachtenAnAms true false false false true = true ∧ gutachtenAnAms true false false false false = false ∧
     nachRehaGeld true true true = true ∧ nachRehaGeld false true true = false ∧ nachRehaGeld true false true = false ∧
     nachRehaGeld true true false = false ∧ amsDarfVerwenden true false = true ∧ amsDarfVerwenden false true = true ∧
     rehaUebermittlung .antrag = ["PV an KV: Feststellung zu Berechnung und Auszahlung", "PV an KV: Gutachten"] ∧

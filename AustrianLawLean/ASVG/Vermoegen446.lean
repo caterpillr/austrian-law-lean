@@ -1,5 +1,4 @@
 import AustrianLawLean.ASVG.Beitragsgrundlage
-import AustrianLawLean.ASVG.Verwaltungskoerper420
 import AustrianLawLean.Grundlagen.Fristende
 
 /-!
@@ -16,19 +15,20 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abgefragt am 29. Dezember 2026 (Justiz, unter der Norm: § 446 zwei, § 447 zwei Rechtssätze; VwGH und VfGH nicht abgefragt).
-* OGH RS0127326 (`ECLI:AT:OGH0002:2011:RS0127326`, 8 Ob 11/11t, zu einem Swap-Geschäft): »§ 446 Abs 3 ASVG normiert keine bloße interne Ordnungsvorschrift.« Eine durch die erforderlichen Genehmigungen nicht gedeckte Willenserklärung bindet den Versicherungsträger nicht (`vertragBindetDenTraeger`).
-* OGH RS0014712 (`ECLI:AT:OGH0002:1993:RS0014712`): dasselbe zu § 447 Abs 1 in der Stammfassung; auf die geltende Fassung mit demselben Wirksamkeitsvorbehalt angewendet (**Analogie**, in 8 Ob 11/11t mitzitiert).
+Abgefragt am 29. Dezember 2026 (Justiz, unter der Norm: § 446 zwei, § 447 zwei Rechtssätze; VwGH und VfGH zu diesen Paragraphen nicht abgefragt).
+* OGH RS0127326 (`ECLI:AT:OGH0002:2011:RS0127326`, 8 Ob 11/11t, zu einem Swap-Geschäft): »§ 446 Abs 3 ASVG normiert keine bloße interne Ordnungsvorschrift.« Eine durch die erforderlichen Genehmigungen nicht gedeckte Willenserklärung bindet den Versicherungsträger nicht (`vertragBindetDenTraeger`). Die Entscheidung wendet die zu § 447 Abs 1 entwickelten Grundsätze auf § 446 Abs 3 an. Der Vertrag ist schwebend unwirksam; die juristische Person muss die Genehmigung beantragen (mit Verweis auf 1 Ob 13/93). Beides ist nicht gerechnet: `.nein` heißt, dass die Erklärung ohne Genehmigung nicht bindet, nicht, dass sie endgültig unwirksam ist.
+* OGH RS0014712 (`ECLI:AT:OGH0002:1993:RS0014712`): dasselbe zu § 447 Abs 1 in der Stammfassung; auf die geltende Fassung mit demselben Wirksamkeitsvorbehalt angewendet (in 8 Ob 11/11t mitzitiert). Für Bestandverträge (§ 447 Abs 1a) ist es **Analogie**.
 * OGH RS0014574 (`ECLI:AT:OGH0002:1993:RS0014574`): Schweigt ein Vertreter der Aufsichtsbehörde bei einer Sitzung, ist das keine Zustimmung. Die Genehmigung ist im Modell eine ausdrückliche Eingabe.
 * OGH RS0127327 (`ECLI:AT:OGH0002:2011:RS0127327`) betrifft den Schadenersatz aus dem unwirksamen Geschäft und ist nicht modelliert.
 
 ## Befunde
 
 * **Die Freigrenzen wachsen mit der Höchstbeitragsgrundlage (`asvg_vm_freigrenzen`):** 2026 braucht ein Liegenschaftsbeschluss bis 693 000 Euro und 2027 bis 741 000 Euro keine Genehmigung.
+* **Dachverband und Pensionsinstitut brauchen die Genehmigung (`asvg_vm_dachverband_genehmigung`):** Eine in § 446 Abs 1 und 2 nicht erwähnte Veranlagung ist bei ihnen wie bei Gesundheitskasse, Unfall- und Pensionsversicherungsanstalt genehmigungspflichtig.
 
 ## Spannungen
 
-* **§ 446 Abs 1 Z 1, 2 und 4: Schuldverschreibungen in fremder Währung.** **Art** Ergänzung (Wortlaut). **Wortlaut:** Z 1 und 2 verlangen Schuldverschreibungen „in Euro“, Z 4 nennt verzinsliche Schuldverschreibungen von Emittenten mit Sitz im EWR ohne Währung. **Rechtsprechung:** keine gefunden. **Modell:** Eine nicht auf Euro lautende Schuldverschreibung eines Staates oder Kreditinstituts aus dem EWR bleibt offen.
+* **§ 446 Abs 1 Z 1, 2 und 4: Schuldverschreibungen in fremder Währung.** **Art** Ergänzung (Wortlaut). **Wortlaut:** Z 1 und 2 verlangen Schuldverschreibungen „in Euro“, Z 4 nennt verzinsliche Schuldverschreibungen von Emittenten mit Sitz im EWR ohne Währung. **Rechtsprechung:** keine gefunden. **Modell:** Eine nicht auf Euro lautende verzinsliche Schuldverschreibung eines Staates oder Kreditinstituts aus dem EWR bleibt offen, ob als Z 1, 2 oder 4 angegeben, solange die Bonität nicht verneint ist; ist sie verneint, passt keine Ziffer (Abs 3).
 
 ## Annahmen und Lesarten
 
@@ -66,13 +66,12 @@ Vertauschungen der Konjunktionsglieder sind gleichwertig.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 443 bis 447i ASVG, OGH RS0127326, RS0014712 | `asvg_vm_freigrenzen`, `asvg_vm_nachrang_nie`
+-- Modultabelle: §§ 443 bis 447i ASVG, OGH RS0127326, RS0014712 | `asvg_vm_freigrenzen`, `asvg_vm_nachrang_nie`, `asvg_vm_dachverband_genehmigung`
 
 set_option autoImplicit false
 
 namespace AustrianLawLean.ASVG.Vermoegen446
 
-open AustrianLawLean.ASVG.Verwaltungskoerper420 (Traeger)
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung
 open AustrianLawLean.Grundlagen.Wertung.Wertung
@@ -119,9 +118,14 @@ def erfolgsrechnungRechtzeitig (beschluss tag : Datum) : Wertung := rechtzeitigA
 
 /-- Eine Vermögensveranlagung. -/
 structure Anlage where
-  /-- Z 1: Schuldverschreibungen von EWR-Staaten oder deren Teilstaaten; Z 2: von EWR-Kreditinstituten; Z 3: Einlagen; Z 4 und 5: sonstige
-      EWR-Emittenten und Unternehmensanleihen; Z 6: Fonds nach InvFG 2011. -/
+  /-- Z 1: verzinsliche Schuldverschreibungen von EWR-Staaten oder deren Teilstaaten; Z 2: von EWR-Kreditinstituten; Z 3: Einlagen; Z 4:
+      verzinsliche Schuldverschreibungen von Emittenten mit Sitz im EWR (nach dem Wortlaut auch Staaten und Kreditinstitute); Z 5:
+      Unternehmensanleihen; Z 6: Fonds nach InvFG 2011. -/
   art : Nat
+  /-- Z 1, 2 und 4 verlangen Verzinslichkeit. -/
+  verzinslich : Bool
+  /-- Emittent ist Staat (oder Teilstaat) oder Kreditinstitut, also ein Fall der Z 1 oder 2. -/
+  emittentStaatOderKreditinstitut : Bool
   inEuro : Bool
   ewrSitz : Bool
   bonitaetZweifelsfrei : Wertung
@@ -137,14 +141,24 @@ inductive Zulaessigkeit where
   | genehmigungNoetig
   /-- Unzulässig (nachrangig). -/
   | unzulaessig
-  /-- Für diesen Träger nennt Abs 3 keine Genehmigung. -/
+  /-- Für diesen Träger nennt Abs 3 keine Genehmigung (andere Normen sind damit nicht beurteilt). -/
   | nichtGeregelt
   /-- Bonität nicht beurteilt. -/
   | offen
   deriving DecidableEq, Repr
 
-/-- § 446 Abs 1 Z 1 bis 6: Erfüllt die Anlage eine Art der Aufzählung? Z 1 bis 3 verlangen Euro und den EWR-Sitz, Z 4 und 5 nur den EWR-Sitz; die Bonität
-    prüft `veranlagung`.
+/-- Für wen veranlagt wird: die in § 446 Abs 3 Satz 1 Genannten, sonst `anderer`. -/
+inductive Anleger where
+  | oegk
+  | auva
+  | pva
+  | pensionsinstitut
+  | dachverband
+  | anderer
+  deriving DecidableEq, Repr
+
+/-- § 446 Abs 1 Z 1 bis 6: Erfüllt die Anlage eine Art der Aufzählung? Z 1 bis 3 verlangen Euro und den EWR-Sitz, Z 4 und 5 nur den EWR-Sitz, Z 1, 2 und 4
+    zudem Verzinslichkeit; die Bonität prüft `veranlagung`.
     @key 10008147/p446/abs1/satz4
     @key 10008147/p446/abs1/z1
     @key 10008147/p446/abs1/z2
@@ -154,18 +168,22 @@ inductive Zulaessigkeit where
     @key 10008147/p446/abs1/z6 -/
 def artErfuellt (a : Anlage) : Bool :=
   match a.art with
-  | 1 | 2 | 3 => a.inEuro && a.ewrSitz
-  | 4 | 5 => a.ewrSitz
+  | 1 | 2 => a.verzinslich && a.inEuro && a.ewrSitz
+  | 3 => a.inEuro && a.ewrSitz
+  | 4 => a.verzinslich && a.ewrSitz
+  | 5 => a.ewrSitz
   | 6 => a.fondsKriterien
   | _ => false
 
 /-- § 446 Abs 1 bis 3: Ist die Veranlagung zulässig? Nachrangige nie; die Arten der Z 1 bis 6 mit zweifelsfreier Bonität frei; andere nur mit
-    Genehmigung, die für Gesundheitskasse, Unfall- und Pensionsversicherung (und Pensionsinstitut, Dachverband) vorgeschrieben ist.
+    Genehmigung, die für Gesundheitskasse, Unfall- und Pensionsversicherungsanstalt, Pensionsinstitut und Dachverband vorgeschrieben ist. Eine nicht auf Euro
+    lautende verzinsliche Schuldverschreibung eines EWR-Staates oder -Kreditinstituts bleibt offen (Spannung), solange die Bonität nicht verneint ist.
     @key 10008147/p446/abs1/s1/satz2
     @key 10008147/p446/abs3/satz1 -/
-def veranlagung (t : Traeger) (a : Anlage) : Zulaessigkeit :=
+def veranlagung (t : Anleger) (a : Anlage) : Zulaessigkeit :=
   if a.nachrangig then .unzulaessig
-  else if (a.art == 1 || a.art == 2) && !a.inEuro && a.ewrSitz then .offen
+  else if (a.art == 1 || a.art == 2 || (a.art == 4 && a.emittentStaatOderKreditinstitut)) && a.verzinslich && !a.inEuro && a.ewrSitz
+      && a.bonitaetZweifelsfrei != .nein then .offen
   else if artErfuellt a then
     match a.bonitaetZweifelsfrei with
     | .ja => .frei
@@ -174,12 +192,12 @@ def veranlagung (t : Traeger) (a : Anlage) : Zulaessigkeit :=
   else if t = .anderer then .nichtGeregelt else .genehmigungNoetig
 
 /-- **Nachrangige Wertpapiere sind nie zulässig**, unabhängig von Art, Bonität und Träger. -/
-theorem asvg_vm_nachrang_nie (t : Traeger) (a : Anlage) (h : a.nachrangig = true) : veranlagung t a = .unzulaessig := by
+theorem asvg_vm_nachrang_nie (t : Anleger) (a : Anlage) (h : a.nachrangig = true) : veranlagung t a = .unzulaessig := by
   simp [veranlagung, h]
 
 /-- § 446 Abs 2: Derivate (Anhang II CRR) nur, wenn sie nachweislich zur Absicherung bestehender Positionen nach Abs 1 dienen.
     @key 10008147/p446/abs2 -/
-def derivat (t : Traeger) (dientNachweislichDerAbsicherung : Bool) : Zulaessigkeit :=
+def derivat (t : Anleger) (dientNachweislichDerAbsicherung : Bool) : Zulaessigkeit :=
   if dientNachweislichDerAbsicherung then .frei else if t = .anderer then .nichtGeregelt else .genehmigungNoetig
 
 /-- § 446 Abs 3 Satz 3: Einvernehmen mit dem Finanzminister für die Genehmigung.
@@ -332,16 +350,36 @@ def zahnueberweisungenGenuegen (imJahr : Nat) : Bool := decide (2 ≤ imJahr)
 
 /-! ## Beispiele -/
 
-private def musterAnlage : Anlage := { art := 1, inEuro := true, ewrSitz := true, bonitaetZweifelsfrei := .ja, nachrangig := false, fondsKriterien := false }
+/-- **Dachverband und Pensionsinstitut brauchen die Genehmigung** für eine in Abs 1 und 2 nicht erwähnte Veranlagung (§ 446 Abs 3 Satz 1); eine Anlage
+    der Aufzählung mit zweifelsfreier Bonität bleibt auch für sie frei. -/
+theorem asvg_vm_dachverband_genehmigung :
+    let andereArt : Anlage := ⟨7, true, false, true, true, .ja, false, false⟩
+    let einlage : Anlage := ⟨3, false, false, false, true, .ja, false, false⟩
+    veranlagung .dachverband andereArt = .genehmigungNoetig ∧ veranlagung .pensionsinstitut andereArt = .genehmigungNoetig ∧
+    veranlagung .anderer andereArt = .nichtGeregelt ∧ veranlagung .dachverband einlage = .genehmigungNoetig ∧
+    veranlagung .dachverband { einlage with inEuro := true } = .frei ∧ derivat .pensionsinstitut false = .genehmigungNoetig := by
+  decide
+
+private def musterAnlage : Anlage :=
+  { art := 1, verzinslich := true, emittentStaatOderKreditinstitut := true, inEuro := true, ewrSitz := true, bonitaetZweifelsfrei := .ja,
+    nachrangig := false, fondsKriterien := false }
 
 theorem asvg_vm_veranlagung_beispiele :
     veranlagung .oegk musterAnlage = .frei ∧ veranlagung .oegk { musterAnlage with art := 2 } = .frei ∧
-    veranlagung .auva { musterAnlage with art := 3 } = .frei ∧ veranlagung .pva { musterAnlage with art := 4, inEuro := false } = .frei ∧
+    veranlagung .auva { musterAnlage with art := 3 } = .frei ∧ veranlagung .pva { musterAnlage with art := 4, inEuro := false, emittentStaatOderKreditinstitut := false } = .frei ∧
     veranlagung .pva { musterAnlage with art := 5, inEuro := false } = .frei ∧ veranlagung .oegk { musterAnlage with art := 5, ewrSitz := false } = .genehmigungNoetig ∧
     veranlagung .oegk { musterAnlage with inEuro := false } = .offen ∧ veranlagung .oegk { musterAnlage with art := 2, inEuro := false } = .offen ∧
     veranlagung .oegk { musterAnlage with art := 3, inEuro := false } = .genehmigungNoetig ∧
     veranlagung .anderer { musterAnlage with art := 3, inEuro := false } = .nichtGeregelt ∧
     veranlagung .oegk { musterAnlage with inEuro := false, ewrSitz := false } = .genehmigungNoetig ∧
+    veranlagung .oegk { musterAnlage with art := 4, inEuro := false, emittentStaatOderKreditinstitut := true } = .offen ∧
+    veranlagung .oegk { musterAnlage with art := 4, inEuro := false, emittentStaatOderKreditinstitut := false } = .frei ∧
+    veranlagung .oegk { musterAnlage with inEuro := false, bonitaetZweifelsfrei := .nein } = .genehmigungNoetig ∧
+    veranlagung .oegk { musterAnlage with inEuro := false, bonitaetZweifelsfrei := .offen } = .offen ∧
+    veranlagung .oegk { musterAnlage with verzinslich := false } = .genehmigungNoetig ∧
+    veranlagung .oegk { musterAnlage with art := 2, verzinslich := false, inEuro := false } = .genehmigungNoetig ∧
+    veranlagung .oegk { musterAnlage with art := 4, verzinslich := false } = .genehmigungNoetig ∧
+    veranlagung .oegk { musterAnlage with art := 3, verzinslich := false } = .frei ∧
     veranlagung .oegk { musterAnlage with art := 6, fondsKriterien := true } = .frei ∧
     veranlagung .oegk { musterAnlage with art := 6 } = .genehmigungNoetig ∧ veranlagung .oegk { musterAnlage with art := 7 } = .genehmigungNoetig ∧
     veranlagung .oegk { musterAnlage with bonitaetZweifelsfrei := .offen } = .offen ∧

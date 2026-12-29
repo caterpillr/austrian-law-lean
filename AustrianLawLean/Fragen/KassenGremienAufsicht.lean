@@ -24,9 +24,11 @@ theorem frage_verwaltungsrat_zusammensetzung :
 
 /-- **Frage:** Darf ein Nationalratsabgeordneter in Österreich für die Krankenkasse Versicherungsvertreter werden?
     **Antwort:** Nein. Mitglieder des Nationalrates, des Bundesrates, der Landtage, der Regierungen und des Europäischen Parlaments sind ausgeschlossen (§ 420 Abs 6 ASVG). Das gilt auch für Bedienstete eines Versicherungsträgers. -/
-theorem frage_abgeordnete_ausgeschlossen (p : Verwaltungskoerper420.Person) (h : p.abgeordneterOderRegierung = true) :
-    Verwaltungskoerper420.bestellbar p = false :=
-  Verwaltungskoerper420.asvg_vk_nie_bei_ausschluss p (by simp [Verwaltungskoerper420.ausgeschlossen, h])
+theorem frage_abgeordnete_ausgeschlossen (p q : Verwaltungskoerper420.Person) (h : p.abgeordneterOderRegierung = true)
+    (hq : q.bediensteterDesTraegersOderDachverbands = true) :
+    Verwaltungskoerper420.bestellbar p = false ∧ Verwaltungskoerper420.bestellbar q = false :=
+  ⟨Verwaltungskoerper420.asvg_vk_nie_bei_ausschluss p (by simp [Verwaltungskoerper420.ausgeschlossen, h]),
+   Verwaltungskoerper420.asvg_vk_nie_bei_ausschluss q (by simp [Verwaltungskoerper420.ausgeschlossen, hq])⟩
 
 /-! ## Wie beschlossen wird -/
 

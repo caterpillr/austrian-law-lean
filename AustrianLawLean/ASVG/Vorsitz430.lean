@@ -14,10 +14,25 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abgefragt am 29. Dezember 2026 (Justiz; §§ 430, 432 bis 435, 437, 441 bis 441g: 0 unter der Norm; § 436: 2 Treffer, beide nicht einschlägig für die hier gerechnete Teilnahme; VwGH und VfGH nicht abgefragt).
+Abgefragt am 29. Dezember 2026 (Justiz; §§ 430, 432 bis 435, 437, 441 bis 441g: 0 unter der Norm; § 436: 2 Treffer, beide nicht einschlägig für die hier gerechnete Teilnahme; VwGH nicht abgefragt).
+VfGH, abgefragt am 29. Dezember 2026 unter §§ 430, 432, 433, 435 und 441f, nur die Rechtssätze gelesen:
+* **G 95/2021** (4. 10. 2023, `ECLI:AT:VFGH:2023:G95.2021`): § 430 Abs 3a letzter Satz in der Fassung BGBl. I Nr. 100/2018 ist aufgehoben (Vorsitzende der Hauptversammlung der Gesundheitskasse durften nicht der wahlwerbenden Gruppe des Obmanns angehören). Die geltende Fassung enthält den Satz nicht.
+* **G 78/2019 ua** (13. 12. 2019, `ECLI:AT:VFGH:2019:G78.2019`): die Weisungsbindung in § 441f Abs 1 und die Weisungsbefugnis in § 444 Abs 5 Z 3 samt letztem Satz sind aufgehoben; nicht gerechnet.
+* G 126/2022 weist einen Individualantrag zurück. Die übrigen Treffer sind nicht gelesen.
+
+## Abweichungen für die Selbständigenanstalt
+
+§ 24 Abs 2 und 2a SVSG: Ein zweiter Stellvertreter oder eine zweite Stellvertreterin des Obmanns ist nicht Mitglied der Konferenz (§ 441a ASVG); der oder die der Vorsitzenden der Hauptversammlung nicht Mitglied der Hauptversammlung des Dachverbandes (§ 441b). Die Zahl der Konferenz (zehn) bleibt.
+
+## Lesarten
+
+* § 433 Abs 3 Satz 2: „Ablehnung der Entlastung“ ist als „keine zwei Drittel“ gelesen (`entlastungEntscheidet`).
+* § 441b Abs 2 Satz 2: Ob bei Stimmengleichheit in der Hauptversammlung des Dachverbandes die Stimme des Vorsitzes entscheidet (§ 435 Abs 3), ist offen (`dachHvAngenommen`).
+* § 441f Abs 2: „spätestens im Dezember“ für das folgende Kalenderjahr ist als Beschlussdatum in einem früheren Jahr als dem Zieljahr gelesen.
 
 ## Befunde
 
+* **Beim Voranschlag entscheidet in der Unfallversicherungsanstalt bei Stimmengleichheit der Vorsitz (`asvg_vs_voranschlag_gleichstand`):** Bei Gesundheitskasse und Pensionsversicherungsanstalt ist dann nichts beschlossen.
 * **Bei Stimmengleichheit ist in Gremien mit wechselndem Vorsitz nichts beschlossen (`asvg_vs_gleichstand_wechselvorsitz`):** In den Verwaltungskörpern der Gesundheitskasse und der Pensionsversicherungsanstalt gibt der Vorsitz bei Stimmengleichheit nicht den Ausschlag; in der Unfallversicherungsanstalt tut er das.
 * **Vier Angelegenheiten brauchen beide Gruppen (`asvg_vs_doppelte_mehrheit`):** Dauernde Vermögensveranlagung, wesentlich belastende Verträge, Richtlinien für den Unterstützungsfonds und Landes-Zielsteuerungsübereinkommen brauchen im Verwaltungsrat die einfache Mehrheit sowohl der Dienstnehmer- als auch der Dienstgebergruppe.
 
@@ -34,7 +49,7 @@ Laut RIS gelten §§ 432 bis 434, 436, 437 und 441 bis 441a, 441d, 441e, 441g se
 
 ## Mutation
 
-Vertauschungen der Konjunktionsglieder sind gleichwertig. Gleichwertig sind außerdem: `0 < nein` statt `0 < ja` in `angenommen` (bei Gleichstand sind beide gleich) und in `entlastungEntscheidet` die Angelegenheit mit derselben Zweidrittelmehrheit (Satzung statt Entlastung).
+Vertauschungen der Konjunktionsglieder sind gleichwertig. Gleichwertig sind außerdem: `0 < nein` statt `0 < ja` in `angenommen` (bei Gleichstand sind beide gleich) und `nein = 0` statt `ja = 0` in `dachHvAngenommen` (dort sind beide gleich).
 
 ## Nicht modelliert
 
@@ -75,6 +90,7 @@ Vertauschungen der Konjunktionsglieder sind gleichwertig. Gleichwertig sind auß
 * @nicht-modelliert 10008147/p441b/abs4/satz1: Vertretung gegenüber den Trägern.
 * @nicht-modelliert 10008147/p441b/abs4/satz2: Aufgaben des Vorsitzes.
 * @nicht-modelliert 10008147/p441b/abs4/satz3: Verweis auf die Geschäftsordnung.
+* @nicht-modelliert 10008147/p441c/abs2: Ermessen der Konferenz, laufende Angelegenheiten dem Büro zu übertragen.
 * @nicht-modelliert 10008147/p441e/abs1/satz2: Anwendung des Stellenbesetzungsgesetzes.
 * @nicht-modelliert 10008147/p441e/abs2: Weisungsbindung und Berichtspflicht der Büroleitung.
 * @nicht-modelliert 10008147/p441f/abs1/satz2: Zielsteuerungssystem als Mittel.
@@ -85,7 +101,7 @@ Vertauschungen der Konjunktionsglieder sind gleichwertig. Gleichwertig sind auß
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 430, 432 bis 437, 441 bis 441g ASVG | `asvg_vs_gleichstand_wechselvorsitz`, `asvg_vs_doppelte_mehrheit`, `asvg_vs_wahl_mehrheit`
+-- Modultabelle: §§ 430, 432 bis 437, 441 bis 441g ASVG | `asvg_vs_gleichstand_wechselvorsitz`, `asvg_vs_doppelte_mehrheit`, `asvg_vs_wahl_mehrheit`, `asvg_vs_voranschlag_gleichstand`
 
 set_option autoImplicit false
 
@@ -326,18 +342,14 @@ def sitzungenGenuegen (imJahr : Nat) : Bool := decide (2 ≤ imJahr)
 def hauptversammlungRollen : List (String × String) :=
   [("Einberufung der Hauptversammlung des Trägers", "Verwaltungsrat"), ("Auftrag an den Wirtschaftsprüfer", "Hauptversammlung")]
 
-/-- § 433 Abs 3 Satz 1: Jahresbericht, Entlastung und Satzung oder Krankenordnung brauchen zwei Drittel der abgegebenen Stimmen, der Voranschlag die
-    Mehrheit der gültigen Stimmen.
+/-- § 433 Abs 3 Satz 1: zwei Drittel der abgegebenen Stimmen.
     @key 10008147/p433/abs3/satz1 -/
-def hvBeschlossen (a : Angelegenheit) (ja abgegeben : Nat) : Bool :=
-  match a with
-  | .jahresbericht | .entlastung | .satzungKrankenordnung => decide (2 * abgegeben ≤ 3 * ja) && decide (0 < abgegeben)
-  | _ => decide (abgegeben < 2 * ja)
+def zweiDrittel (ja abgegeben : Nat) : Bool := decide (2 * abgegeben ≤ 3 * ja) && decide (0 < abgegeben)
 
-/-- § 433 Abs 3 Satz 2: Bei Ablehnung der Entlastung entscheidet die Aufsichtsbehörde.
+/-- § 433 Abs 3 Satz 2: Bei Ablehnung der Entlastung entscheidet die Aufsichtsbehörde (Lesart: keine zwei Drittel).
     @key 10008147/p433/abs3/satz2 -/
 def entlastungEntscheidet (ja abgegeben : Nat) : String :=
-  if hvBeschlossen .entlastung ja abgegeben then "Hauptversammlung" else "Aufsichtsbehörde"
+  if zweiDrittel ja abgegeben then "Hauptversammlung" else "Aufsichtsbehörde"
 
 /-- § 434 Abs 5: Die Landesstellenausschüsse sind an Weisungen gebunden; der Verwaltungsrat kann ihre Beschlüsse aufheben oder ändern.
     @key 10008147/p434/abs5 -/
@@ -374,6 +386,21 @@ theorem asvg_vs_gleichstand_wechselvorsitz (n : Nat) (h : 0 < n) :
     angenommen .oegk n n true = some false ∧ angenommen .pva n n true = some false ∧ angenommen .auva n n true = some true ∧
     angenommen .auva n n false = some false := by
   simp [angenommen, wechselnderVorsitz, h]
+
+/-- § 433 Abs 3 Satz 1 und § 435 Abs 2 Satz 3, Abs 3: Ist in der Hauptversammlung eines Trägers beschlossen? Jahresbericht, Entlastung und Satzung oder
+    Krankenordnung brauchen zwei Drittel der `abgegeben`en Stimmen; der Voranschlag (und anderes) die Mehrheit der gültigen Stimmen, bei Gleichstand mit
+    der Stimme des Vorsitzes nach `angenommen` (`none`, wenn § 430 für den Träger nichts sagt). `ja` und `nein` sind die gültigen Stimmen.
+    @key 10008147/p433/abs3/satz1 -/
+def hvBeschlossen (t : Traeger) (a : Angelegenheit) (ja nein abgegeben : Nat) (vorsitzStimmtJa : Bool) : Option Bool :=
+  match a with
+  | .jahresbericht | .entlastung | .satzungKrankenordnung => some (zweiDrittel ja abgegeben)
+  | _ => angenommen t ja nein vorsitzStimmtJa
+
+/-- **Gleichstand beim Voranschlag:** In der Unfallversicherungsanstalt entscheidet die Stimme des Vorsitzes (§ 435 Abs 3 Satz 2), bei Gesundheitskasse und
+    Pensionsversicherungsanstalt ist nicht beschlossen. -/
+theorem asvg_vs_voranschlag_gleichstand :
+    hvBeschlossen .auva .voranschlag 15 15 30 true = some true ∧ hvBeschlossen .auva .voranschlag 15 15 30 false = some false ∧
+    hvBeschlossen .oegk .voranschlag 15 15 30 true = some false ∧ hvBeschlossen .pva .voranschlag 15 15 30 true = some false := by decide
 
 /-- § 435 Abs 4: Senioren- und Behindertenvertreter nehmen mit beratender Stimme an der Hauptversammlung teil; § 436 Abs 1: zwei Vertreter der
     Betriebsvertretung mit beratender Stimme an allen drei Organen; § 435 Abs 1 Satz 2: leitende Angestellte.
@@ -444,11 +471,14 @@ def konferenzBeschluss (anwesend ja nein : Nat) (weitereSitzungAufAntrag : Bool)
 def konferenzVorsitz (imErstenHalbjahr : Nat) (andere : Nat) (monat : Nat) : Nat := if monat / 6 % 2 = 0 then imErstenHalbjahr else andere
 
 /-- § 441b Abs 2: Die Hauptversammlung des Dachverbandes ist bei Anwesenheit der Hälfte der stimmberechtigten Mitglieder beschlussfähig und beschließt
-    mit Mehrheit der gültigen Stimmen.
+    mit Mehrheit der gültigen Stimmen. Bei Stimmengleichheit offen: Ob die Stimme des Vorsitzes entscheidet (§ 435 Abs 3), sagt § 441b nicht.
     @key 10008147/p441b/abs2/satz1
     @key 10008147/p441b/abs2/satz2 -/
-def dachHvAngenommen (anwesend stimmberechtigte ja nein : Nat) : Bool :=
-  decide (stimmberechtigte ≤ 2 * anwesend) && decide (nein < ja)
+def dachHvAngenommen (anwesend stimmberechtigte ja nein : Nat) : Wertung :=
+  if decide (2 * anwesend < stimmberechtigte) then Wertung.nein
+  else if nein < ja then Wertung.ja
+  else if ja < nein || decide (ja = 0) then Wertung.nein
+  else offen
 
 /-- § 441b Abs 1 Z 1 bis 4 und Abs 2 Satz 3: stimmberechtigt sind die vorsitzführenden Obmänner und die Vorsitzenden samt Stellvertretern der
     Hauptversammlungen; Senioren- und Behindertenvertreter beraten.
@@ -478,11 +508,16 @@ def dachZustaendig (a : Angelegenheit) : String :=
   | .voranschlag | .jahresbericht | .entlastung => "Hauptversammlung"
   | _ => "Konferenz"
 
-/-- § 441d Abs 2 Z 1 und 3: Voranschlag und Entlastung sind der Ministerin zur Kenntnis zu bringen; § 441c Abs 3: Jahresbericht; § 441c Abs 2:
-    laufende Angelegenheiten ans Büro.
-    @key 10008147/p441c/abs2
+/-- § 441d Abs 2 Z 1 und 3: Sagt § 441d Abs 2, dass die Angelegenheit der Ministerin zur Kenntnis zu bringen ist? Für Voranschlag und Entlastung ja;
+    sonst sagt diese Bestimmung nichts (offen). Andere Vorlagen (Rechnungsabschluss und Geschäftsbericht nach § 444 Abs 1, Genehmigung der Satzung nach
+    § 455 Abs 1) bleiben unberührt.
+    @key 10008147/p441d/abs2/z1
+    @key 10008147/p441d/abs2/z3 -/
+def ministerinZurKenntnis (a : Angelegenheit) : Wertung := if a == .voranschlag || a == .entlastung then ja else offen
+
+/-- § 441c Abs 3: Woraus besteht der Jahresbericht des Dachverbandes und der bei ihm errichteten Fonds?
     @key 10008147/p441c/abs3 -/
-def ministerinZurKenntnis (a : Angelegenheit) : Bool := a == .voranschlag || a == .entlastung
+def dachJahresberichtTeile : List String := ["Rechnungsabschluss", "statistische Nachweisungen"]
 
 /-- § 441e Abs 1: Büroleitung und Stellvertretung auf vier Jahre nach öffentlicher Ausschreibung; Wiederbestellung zulässig.
     @key 10008147/p441e/abs1/satz1
@@ -490,14 +525,15 @@ def ministerinZurKenntnis (a : Angelegenheit) : Bool := a == .voranschlag || a =
 def bueroleitungEnde (bestellt : Datum) : Datum := bestellt.plusJahre 4
 
 /-- § 441f Abs 1 und 2 und Abs 4 Satz 2: Die Ziele werden nach Anhörung der Träger spätestens im Dezember für das folgende Jahr und eine mittlere Periode
-    beschlossen und sind vorher mit den Ministerien abzustimmen.
+    beschlossen und sind vorher mit den Ministerien abzustimmen. Rechtzeitig: der Beschluss fällt in einem früheren Jahr als dem Zieljahr
+    (spätestens im Dezember).
     @key 10008147/p441f/abs1/satz1
     @key 10008147/p441f/abs2/satz1
     @key 10008147/p441f/abs2/z1
     @key 10008147/p441f/abs2/z2
     @key 10008147/p441f/abs4/satz2 -/
-def zieleBeschlossenOrdnungsgemaess (monat : Nat) (traegerGehoert abgestimmt folgejahrUndMittelfristig : Bool) : Bool :=
-  decide (monat ≤ 12) && traegerGehoert && abgestimmt && folgejahrUndMittelfristig
+def zieleBeschlossenOrdnungsgemaess (beschluss : Datum) (zieljahr : Nat) (traegerGehoert abgestimmt folgejahrUndMittelfristig : Bool) : Bool :=
+  decide (beschluss.jahr < zieljahr) && traegerGehoert && abgestimmt && folgejahrUndMittelfristig
 
 /-- § 441g: zwei mit einfacher Mehrheit der Betriebsvertretungen gewählte Vertreter nehmen an Konferenz und Hauptversammlung des Dachverbandes beratend
     teil.
@@ -537,9 +573,11 @@ theorem asvg_vs_verwaltungsrat_beispiele :
 
 theorem asvg_vs_hauptversammlung_beispiele :
     sitzungenGenuegen 2 = true ∧ sitzungenGenuegen 1 = false ∧ hauptversammlungRollen.length = 2 ∧
-    hvBeschlossen .jahresbericht 2 3 = true ∧ hvBeschlossen .jahresbericht 19 30 = false ∧ hvBeschlossen .entlastung 20 30 = true ∧
-    hvBeschlossen .satzungKrankenordnung 19 30 = false ∧ hvBeschlossen .voranschlag 16 30 = true ∧ hvBeschlossen .voranschlag 15 30 = false ∧
-    hvBeschlossen .entlastung 0 0 = false ∧ hvBeschlossen .entlastung 1 1 = true ∧ entlastungEntscheidet 2 3 = "Hauptversammlung" ∧ entlastungEntscheidet 1 3 = "Aufsichtsbehörde" ∧
+    hvBeschlossen .oegk .jahresbericht 2 1 3 true = some true ∧ hvBeschlossen .oegk .jahresbericht 19 11 30 true = some false ∧
+    hvBeschlossen .auva .entlastung 20 10 30 false = some true ∧ hvBeschlossen .pva .satzungKrankenordnung 19 11 30 true = some false ∧
+    hvBeschlossen .oegk .voranschlag 16 14 30 false = some true ∧ hvBeschlossen .auva .voranschlag 14 16 30 true = some false ∧
+    hvBeschlossen .anderer .voranschlag 15 15 30 true = none ∧ zweiDrittel 0 0 = false ∧ zweiDrittel 1 1 = true ∧
+    entlastungEntscheidet 2 3 = "Hauptversammlung" ∧ entlastungEntscheidet 1 3 = "Aufsichtsbehörde" ∧
     verwaltungsratKannAendern true = .ja ∧ verwaltungsratKannAendern false = .offen ∧ sitzungOeffentlich = .nein := by decide
 
 theorem asvg_vs_sitzung_beispiele :
@@ -558,15 +596,18 @@ theorem asvg_vs_dachverband_beispiele :
     konferenzBeschluss 6 6 0 false = .nein ∧ konferenzBeschluss 10 10 0 false = .ja ∧ konferenzBeschluss 10 9 1 false = .nein ∧
     konferenzBeschluss 10 9 0 false = .offen ∧ konferenzBeschluss 10 7 3 true = .ja ∧ konferenzBeschluss 10 6 4 true = .nein ∧
     konferenzBeschluss 7 7 0 false = .ja ∧
-    konferenzVorsitz 1 2 5 = 1 ∧ konferenzVorsitz 1 2 6 = 2 ∧ konferenzVorsitz 1 2 12 = 1 ∧ dachHvAngenommen 7 14 7 0 = true ∧
-    dachHvAngenommen 8 15 8 0 = true ∧ dachHvAngenommen 7 15 7 0 = false ∧ dachHvAngenommen 8 15 4 4 = false ∧
+    konferenzVorsitz 1 2 5 = 1 ∧ konferenzVorsitz 1 2 6 = 2 ∧ konferenzVorsitz 1 2 12 = 1 ∧ dachHvAngenommen 7 14 7 0 = .ja ∧
+    dachHvAngenommen 8 15 8 0 = .ja ∧ dachHvAngenommen 7 15 7 0 = .nein ∧ dachHvAngenommen 8 15 4 4 = .offen ∧ dachHvAngenommen 8 15 3 5 = .nein ∧
+    dachHvAngenommen 8 15 0 0 = .nein ∧ dachJahresberichtTeile.length = 2 ∧
     dachHvStimmberechtigte 5 10 = (15, 6) ∧ dachHvVorsitz "PVA" = "Vorsitz der Hauptversammlung: PVA" ∧
     dachZustaendig .voranschlag = "Hauptversammlung" ∧ dachZustaendig .entlastung = "Hauptversammlung" ∧
     dachZustaendig .sonstigeGeschaeftsfuehrung = "Konferenz" ∧
-    ministerinZurKenntnis .voranschlag = true ∧ ministerinZurKenntnis .entlastung = true ∧ ministerinZurKenntnis .jahresbericht = false ∧
-    zieleBeschlossenOrdnungsgemaess 12 true true true = true ∧ zieleBeschlossenOrdnungsgemaess 13 true true true = false ∧
-    zieleBeschlossenOrdnungsgemaess 12 false true true = false ∧ zieleBeschlossenOrdnungsgemaess 12 true false true = false ∧
-    zieleBeschlossenOrdnungsgemaess 12 true true false = false ∧ betriebsvertretungGewaehlt 3 5 = true ∧ betriebsvertretungGewaehlt 2 4 = false := by
+    ministerinZurKenntnis .voranschlag = .ja ∧ ministerinZurKenntnis .entlastung = .ja ∧ ministerinZurKenntnis .jahresbericht = .offen ∧
+    ministerinZurKenntnis .satzungKrankenordnung = .offen ∧
+    zieleBeschlossenOrdnungsgemaess ⟨2026, 12, 31⟩ 2027 true true true = true ∧ zieleBeschlossenOrdnungsgemaess ⟨2027, 1, 1⟩ 2027 true true true = false ∧
+    zieleBeschlossenOrdnungsgemaess ⟨2026, 12, 31⟩ 2027 false true true = false ∧
+    zieleBeschlossenOrdnungsgemaess ⟨2026, 12, 31⟩ 2027 true false true = false ∧
+    zieleBeschlossenOrdnungsgemaess ⟨2026, 12, 31⟩ 2027 true true false = false ∧ betriebsvertretungGewaehlt 3 5 = true ∧ betriebsvertretungGewaehlt 2 4 = false := by
   decide
 
 theorem asvg_vs_buero_beispiel : bueroleitungEnde ⟨2027, 3, 1⟩ = ⟨2031, 3, 1⟩ := by decide +kernel
