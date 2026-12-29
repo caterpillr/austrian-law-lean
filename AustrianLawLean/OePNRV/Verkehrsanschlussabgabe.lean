@@ -50,8 +50,8 @@ Die Zahl 7 Cent je Quadratmeter und Monat steht in § 34 seit 1. Jänner 2002 (`
 Kalendermonat“ (RIS, Abruf am 29. Dezember 2026); sie ist eine andere Zahl in einer anderen Währung und wird hier
 nicht umgerechnet. Für Stichtage vor dem 1. Jänner 2002 liefert `mindestMonatCent` deshalb `none`. §§ 32, 33 und 35
 stehen seit 1. Jänner 2000 unverändert (je eine Fassung im RIS, ohne Änderung in der Liste der Fassungen).
-Das bestätigt § 38 Abs 2: „§ 34 in der Fassung des Bundesgesetzes BGBl. I Nr. 32/2002 treten mit 1. Jänner 2002 in
-Kraft.“ Für § 34 gilt also der 1. Jänner 2002 als Beginn der Fassung.
+Das bestätigt § 38 Abs 2: „§ 24 Abs. 2, § 26 Abs. 3 und § 34 in der Fassung des Bundesgesetzes BGBl. I Nr. 32/2002
+treten mit 1. Jänner 2002 in Kraft.“ Für § 34 gilt also der 1. Jänner 2002 als Beginn der Fassung.
 
 ## Rechtsprechung
 
@@ -124,7 +124,7 @@ def mindestMonatCent (stichtag : Datum) (flaecheM2 : Nat) : Option Nat :=
     none
 
 /-- § 35 Abs 2: Wer den Verkehrsdienst selbst errichtet und durchführt oder errichten und durchführen lässt,
-schuldet die Abgabe nicht. Lesart: „entsprechender Verkehrsdienst“ ist als Tatsache eingegeben (Pflichtfeld). -/
+schuldet die Abgabe nicht. Lesart: ‚entsprechender Verkehrsdienst‘ (Wortlaut: „entsprechenden Verkehrsdienst“) ist als Tatsache eingegeben (Pflichtfeld). -/
 structure Pflichtiger where
   selbstVerkehrsdienst : Bool
 

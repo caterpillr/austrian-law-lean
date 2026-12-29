@@ -104,7 +104,7 @@ def gilt (stichtag : Datum) (s : Strassenart) (fahrstreifen : List Nat) : Option
   else
     none
 
-/-- § 2 Z 5 zweiter Satz: notwendige Bedingung „höchstens drei aneinander grenzende Bundesländer“. -/
+/-- § 2 Z 5 zweiter Satz: notwendige Bedingung ‚höchstens drei aneinander grenzende Bundesländer‘ (Wortlaut oben: „Bundesländern“). -/
 def mehrfachbestellungMoeglich (stichtag : Datum) (anzahlLaender : Nat) (aneinanderGrenzend : Bool) :
     Option Bool :=
   if fassungModelliert stichtag then
