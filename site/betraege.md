@@ -150,12 +150,6 @@ Für Unterhaltsschulden gelten strengere Regeln.
 **Auto zulassen:** Die 65,60 € gelten, bis ein neuer Betrag kundgemacht wird. Damit ist auch das Abmelden bezahlt. Tafeln, Pickerl und Scheckkarte kosten extra, dazu kommen eigene Gebühren.
 Bei Ausweisen zählt das Alter am Tag des Antrags. Einige Länder verlangen zum ORF-Beitrag zusätzlich eine Landesabgabe ([Modell](AustrianLawLean/LandesAbg/Sonderabgaben.lean)).
 
-## Strafen durch Behörden
-
-| Wofür | 2026 | 2027 | Quelle und Modell |
-|---|---|---|---|
-| Verstoß gegen das Tierzuchtgesetz des Landes (Kärnten, Niederösterreich, Oberösterreich, Salzburg, Tirol, Vorarlberg, Wien): Geldstrafe je Übertretung, höchstens | 7 300 € | unverändert | [§ 19 K-TZG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40014851/LKT40014851.html), [§ 22 NÖ TZG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40049498/LNO40049498.html), [§ 20 Oö. TZG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40020637/LOO40020637.html), [§ 25 Sbg. TZG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40025175/LSB40025175.html), [§ 19 Tir. TZG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40042375/LTI40042375.html), [§ 26 Vlbg. TZG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40038695/LVB40038695.html), [§ 19 Wr. TZG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40015620/LWI40015620.html) · [Modell](AustrianLawLean/Tierzucht/Vergleich.lean) |
-
 ## Welche Beträge sich von selbst ändern
 
 * **Mit der Aufwertungszahl** (BGBl. II 386/2026, 1,046): Höchstbeitragsgrundlage (2027 mit 5 € Zuschlag), Rezeptgebühr, Service-Entgelt, Selbstversicherungsbeitrag und die Einkommensgrenze beim Angehörigenbonus.

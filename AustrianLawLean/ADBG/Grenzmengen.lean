@@ -35,7 +35,9 @@ Die Verordnung gilt seit 1. Jänner 2015. § 28 gilt in der jetzigen Fassung sei
 * **Stichtag:** Für Taten vor 1. Jänner 2021 gibt das Modell `offen`: dann gilt das ADBG 2007, dessen Wortlaut hier nicht gelesen ist.
 * **Verordnung gilt:** Die Verordnung von 2015 nennt in § 1 „die Grenzmenge … nach § 22a Abs. 7 des Anti-Doping-Bundesgesetzes 2007“. Dieses Gesetz ist mit Ablauf des 31. Dezember 2020 außer Kraft getreten (§ 35 Abs 1 ADBG 2021). § 22a Abs 7 gibt es im ADBG 2021 nicht; das richtige Ziel ist § 28 Abs 7. Ob die Verordnung auf dieser Grundlage weitergilt, ist eine Lesart, die der Aufrufer als Eingabe `verordnungGilt` setzt. Voreinstellung: `offen`. Das RIS führt die Verordnung als geltend, und § 36 enthält keine Regel dazu. Das Modell rechnet nur, wenn die Eingabe `ja` ist.
 * **Auffangzeile:** „Andere exogene anabol-androgen wirkende Steroide 100 mg“ gilt für nicht genannte exogene anabol-androgene Steroide. Ob ein Stoff dieser Gruppe angehört, ist nicht als Eingabe modelliert; das Modell nennt nur namentlich genannte Stoffe. Für einen nicht genannten Stoff ist das Ergebnis `nichtGeregelt` (nicht „nein“), auch wenn die Auffangzeile gelten könnte.
-* **Vorsatz und strengere Strafe:** Eingaben (Wertungen). Vorsatz zum Inverkehrbringen oder Anwenden ist eine Rechtsfrage am Einzelfall, die Voreinstellung ist `offen`.
+* **Vorsatz:** Eingabe (Wertung) für den ganzen Vorsatz: Die Person weiß vom Besitz und von der übersteigenden Menge (oder hält sie ernstlich für möglich und findet sich damit ab, § 5 Abs 1 und § 7 Abs 1 StGB), und sie will das Mittel in Verkehr setzen oder anwenden. Fehlt ein Teil, ist die Eingabe `nein`; steht ein Teil nicht fest, `offen`.
+* **Anwendung bei sich selbst:** § 28 Abs 2 nennt die Anwendung „bei Sportlerinnen und Sportlern oder anderen“. Ob darunter fällt, wer das Mittel als Sportler nur selbst nehmen will, sagt der Wortlaut nicht ausdrücklich; dann ist der Vorsatz `offen` einzugeben.
+* **Strengere Strafe:** Eingabe (Wertung, § 28 Abs 6).
 
 ## Rechtsprechung
 
@@ -49,6 +51,7 @@ Gesucht am 29. Dezember 2026 nach dem Titel „Anti-Doping-Bundesgesetz“ in Vw
 
 ## Nicht modelliert
 
+* Rechtfertigung und Schuld: nicht geprüft; `ja` heißt nur, dass Abs 2 samt Vorsatz erfüllt ist.
 * § 28 Abs 1 (Inverkehrsetzen, Anwenden, Blutdoping, Gendoping), Abs 3 bis 5 (Schwerfälle): nicht Gegenstand dieses Moduls.
 * Die Verordnung 2010 vor 2015 und ihr Verhältnis zur Tat vor 2015: nicht geprüft.
 * Ester-Umrechnung und Zubereitungen außer Pflaster und Depot: Eingabe des Aufrufers, nicht im Modell.
@@ -90,7 +93,8 @@ def pruefe (name : String) (form : Form) (einheit : Einheit) (menge : Nat) : Erg
 def fassungBeginn : Datum := { jahr := 2021, monat := 1, tag := 1 }
 
 /-- Besitz in einer die Grenzmenge übersteigenden Menge, § 28 Abs 2 (nur dieser Absatz). Der Stichtag ist der Tag der Tat.
-    Die Eingaben: `vorschriftswidrig` (Tatfrage), `inVerbotsliste` (Tatsache), `vorsatz` (Rechtsfrage), `strengerAndere` (§ 28 Abs 6),
+    Die Eingaben: `vorschriftswidrig` (Tatfrage), `inVerbotsliste` (Tatsache), `vorsatz` (der ganze Vorsatz: Besitz,
+    Menge und Verwendungszweck, siehe Kopf), `strengerAndere` (§ 28 Abs 6),
     `verordnungGilt` (Lesart, siehe Kopf). Ergebnis `ja` heißt: Abs 2 ist erfüllt; `nein`: Abs 2 scheidet aus;
     `offen`: die Lage hängt an einer offenen Frage. -/
 def besitzStrafbar (stichtag : Datum) (name : String) (form : Form) (einheit : Einheit) (menge : Nat)
