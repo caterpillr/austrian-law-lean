@@ -18,7 +18,7 @@ Zitate:
 ## Geltungsbeginn
 
 Das Rechtspflegergesetz tritt am 1. Jänner 1986 in Kraft (§ 45 Abs 1). Die Übergangsbestimmungen des § 45 Abs 2 bis 22 nennen § 12 nicht.
-Für Zustellungen vor diesem Tag gibt das Modell `offen` aus (`vorstellungZulaessig`, nach dem Tag der Zustellung); beispiel_vor_1986 zeigt die Grenze.
+Für Zustellungen vor diesem Tag gibt das Modell `offen` aus (`vorstellungZulaessig`; der Stichtag ist der Tag der Zustellung); beispiel_vor_1986 zeigt die Grenze.
 
 Gegenstand: Die Frist des Abs 2 (vierzehn Tage ab Zustellung), ihr Ende und die Frage, ob die Vorstellung rechtzeitig und statthaft ist.
 
@@ -101,10 +101,10 @@ auch dann, wenn die andere Frage offen ist.
 @nicht-modelliert 10002703/p12/abs3: Aufschub und Sicherungsmaßnahmen sind eine Ermessensentscheidung des Richters, keine Frist
 @nicht-modelliert 10002703/p12/abs4: die Entscheidung des Richters in der Sache, eine Verfahrenshandlung nach der Vorstellung
 @nicht-modelliert 10002703/p12/abs5: Vorrang der Vorstellung bei gleichzeitigem Rechtsmittel, keine Frage des Fristendes -/
-def vorstellungZulaessig (k : Fristkalender) (unanfechtbarWegenStreitwert : Wertung) (zustellung eingang : Tag) :
+def vorstellungZulaessig (k : Fristkalender) (unanfechtbarWegenStreitwert : Wertung) (stichtag eingang : Tag) :
     Wertung :=
-  if zustellung < fassungBeginn then .offen
-  else Wertung.und unanfechtbarWegenStreitwert (vorstellungRechtzeitig k zustellung eingang)
+  if stichtag < fassungBeginn then .offen
+  else Wertung.und unanfechtbarWegenStreitwert (vorstellungRechtzeitig k stichtag eingang)
 
 /-! ## Beispiele -/
 

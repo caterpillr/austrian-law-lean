@@ -57,7 +57,7 @@ Suche im RIS (Justiz, Rechtssätze und Entscheidungstexte) nach `RpflG 1985 § 1
 * § 18 Abs 2 Z 2 (Absonderung der Verlassenschaft vom Vermögen des Erben, widersprechende Erbantrittserklärungen): kein Richtervorbehalt aus einem
   Wert oder einer Eigenschaft der Verlassenschaft, deshalb hier nicht geprüft.
 * § 18 Abs 3: die Bewertung nach § 167 AußStrG und dem Liegenschaftsbewertungsgesetz (nicht gelesen), der Wert ist Eingabe.
-* Die Vorgängerfassung vor dem 1. Jänner 2018 (`NOR40173228`, `NOR40070450`, `NOR40047201`): nicht modelliert, Ergebnis `fassungNichtModelliert`.
+* Die Vorgängerfassung vor dem 1. Jänner 2018 (Fassungen 2017, 2007 und 2005): nicht modelliert, Ergebnis `fassungNichtModelliert`.
 * lit d (aufgehoben durch BGBl. I Nr. 98/2016; nach § 46 Abs 4 gilt die Vorfassung mit lit d für ältere Verfahren).
 
 Keine Rechtsauskunft. Siehe README.
