@@ -29,8 +29,8 @@ Abgefragt am 29. Dezember 2026, Justiz, 45 Treffer zu § 213a; die ersten 10 geh
 * **OGH RS0084634** (`ECLI:AT:OGH0002:1995:RS0084634`): Teleologische Reduktion: »§ 213 a Abs 1 ASVG muß daher teleologisch dahin reduziert werden, daß Anspruch auf eine Integritätsabgeltung nur dann besteht, wenn eine vom Verletzten verschiedene Person eine grobfahrlässige Verletzung von Arbeitnehmerschutzvorschriften zu verantworten hat.«
 * **OGH RS0111034** (`ECLI:AT:OGH0002:1998:RS0111034`): Eigenes Mitverschulden neben dem eines anderen schadet nicht.
 * **OGH RS0135532** (`ECLI:AT:OGH0002:2025:RS0135532`): Ein Verstoß des vom Bauherrn bestellten Baustellenkoordinators nach dem BauKG begründet keinen Anspruch.
-* **OGH RS0084412** (`ECLI:AT:OGH0002:1992:RS0084412`): Arbeitnehmerschutzvorschriften sind nur die Normen zum Schutz von Leben, Gesundheit und Sittlichkeit mit Verwaltungsstrafe; die Fahrregeln der Straßenverkehrsordnung gehören nicht dazu.
-* **OGH RS0106719** (`ECLI:AT:OGH0002:1996:RS0106719`): Wer im Betrieb gehandelt hat, muss nicht geklärt werden.
+* **OGH RS0084412** (`ECLI:AT:OGH0002:1992:RS0084412`): Arbeitnehmerschutzvorschriften sind die Normen zum Schutz von Leben, Gesundheit und Sittlichkeit, für die typischerweise eine Verwaltungsstrafe vorgesehen ist; die Fahrregeln der Straßenverkehrsordnung gehören nicht dazu.
+* **OGH RS0106719** (`ECLI:AT:OGH0002:1996:RS0106719`): Nicht welche Person den Unfall grob fahrlässig verursacht hat, ist maßgeblich, sondern »nur, ob Arbeitnehmerschutzvorschriften grob fahrlässig im Rahmen des von Dienstgeber zu vertretenden und ihm zuzuordnenden Bereiches verletzt wurden«. Die Unaufklärbarkeit der Zurechnung geht nicht zu Lasten des Versicherten.
 * **OGH RS0122894** (`ECLI:AT:OGH0002:2007:RS0122894`): Keine analoge Anwendung auf die nach § 176 Abs 1 Z 2 Versicherten.
 * **OGH RS0083675** (`ECLI:AT:OGH0002:1995:RS0083675`): Ohne Anspruch auf Versehrtenrente gibt es keine Abgeltung.
 * **OGH RS0109915** (`ECLI:AT:OGH0002:1998:RS0109915`) und **RS0109916** (`ECLI:AT:OGH0002:1998:RS0109916`): Der Integritätsschaden wird zur erstmaligen Dauerrente und ohne Bindung an den Rentenbescheid festgestellt.
@@ -73,7 +73,8 @@ open AustrianLawLean.Grundlagen AustrianLawLean.Grundlagen.Wertung
 
 /-- Wessen grob fahrlässiger Verstoß gegen Arbeitnehmerschutzvorschriften vorliegt. -/
 inductive Verursacher where
-  /-- Eine vom Versicherten verschiedene Person (Arbeitgeber, Gleichgestellte, Kollegen), allenfalls neben ihm. -/
+  /-- Eine vom Versicherten verschiedene Person (Arbeitgeber, Gleichgestellte, Kollegen), allenfalls neben ihm; ob ihr
+      Verstoß in den Bereich des Dienstgebers fällt, sagt `Fall.imDienstgeberbereich`. -/
   | andere
   /-- Allein der Versicherte selbst. -/
   | nurVersicherter
@@ -96,6 +97,8 @@ structure Fall where
   /-- Ihre Außerachtlassung war grob fahrlässig. -/
   grobFahrlaessig : Wertung
   verursacher : Verursacher
+  /-- Verletzt wurde im Rahmen des vom Dienstgeber zu vertretenden und ihm zuzuordnenden Bereiches (RS0106719). -/
+  imDienstgeberbereich : Wertung
   /-- Der Unfall oder die Krankheit wurde durch den Verstoß verursacht. -/
   ursaechlich : Wertung
   /-- Die Integrität ist erheblich beeinträchtigt. -/
@@ -107,29 +110,30 @@ structure Fall where
   /-- Versicherte nach § 176 Abs 1 Z 2 (RS0122894). -/
   nach176Z2 : Bool
 
-/-- § 213a Abs 1: Gebührt die Integritätsabgeltung? Feststehender Ausschluss schlägt offene Merkmale.
-    @key 10008147/p213a/abs1
-    @key 10008147/p213a/abs2/satz1 -/
+/-- § 213a Abs 1 mit RS0106719: Gebührt die Integritätsabgeltung? Feststehender Ausschluss schlägt offene Merkmale.
+    @key 10008147/p213a/abs1 -/
 def anspruch (tag : Datum) (f : Fall) : Wertung :=
   if Datum.lt tag ⟨2020, 1, 1⟩ then .offen
   else if f.nach176Z2 then .nein
   else Wertung.und f.schutzvorschrift (Wertung.und f.grobFahrlaessig (Wertung.und (verursacherTraegt f.verursacher)
-    (Wertung.und f.ursaechlich (Wertung.und f.erheblich (Wertung.und f.dauernd f.versehrtenrente)))))
+    (Wertung.und f.imDienstgeberbereich (Wertung.und f.ursaechlich (Wertung.und f.erheblich (Wertung.und f.dauernd f.versehrtenrente))))))
 
 /-- Ein Fall, in dem alle Merkmale vorliegen (Beispiel). -/
 def musterfall : Fall :=
-  { schutzvorschrift := .ja, grobFahrlaessig := .ja, verursacher := .andere, ursaechlich := .ja, erheblich := .ja,
+  { schutzvorschrift := .ja, grobFahrlaessig := .ja, verursacher := .andere, imDienstgeberbereich := .ja, ursaechlich := .ja, erheblich := .ja,
     dauernd := .ja, versehrtenrente := .ja, nach176Z2 := false }
 
 /-- § 213a Abs 2 Satz 1 und 2, Abs 3: Hält sich der Betrag (Cent) im Höchstmaß? `hbgVorjahr`, `hbgUnfall`, `hbgZuerkennung`:
     tägliche Höchstbeitragsgrundlagen (Cent) des Jahres vor dem Unfall, des Unfalljahres und des Jahres der Zuerkennung.
-    Wird im Jahr des Versicherungsfalles zuerkannt (`spaeter := false`), zählt kein Faktor.
+    Wird im Jahr des Versicherungsfalles zuerkannt (`spaeter := false`), zählt kein Faktor. Für Versicherungsfälle vor 2020
+    (`versFall`) `offen`.
+    @key 10008147/p213a/abs2/satz1
     @key 10008147/p213a/abs2/satz2
     @key 10008147/p213a/abs3 -/
-def betragZulaessig (spaeter : Bool) (betrag hbgVorjahr hbgUnfall hbgZuerkennung : Nat) : Wertung :=
+def betragZulaessig (versFall : Datum) (spaeter : Bool) (betrag hbgVorjahr hbgUnfall hbgZuerkennung : Nat) : Wertung :=
   let zaehler := if spaeter then hbgZuerkennung else 1
   let nenner := if spaeter then hbgUnfall else 1
-  if nenner = 0 then .offen
+  if Datum.lt versFall ⟨2020, 1, 1⟩ || nenner = 0 then .offen
   else if betrag * nenner ≤ 720 * hbgVorjahr * zaehler then .ja
   else if 840 * hbgVorjahr * zaehler < betrag * nenner then .nein
   else .offen
@@ -147,6 +151,8 @@ theorem asvg_213a_alle :
     anspruch ⟨2026, 1, 1⟩ { musterfall with versehrtenrente := .nein } = .nein ∧
     anspruch ⟨2026, 1, 1⟩ { musterfall with nach176Z2 := true } = .nein ∧
     anspruch ⟨2026, 1, 1⟩ { musterfall with erheblich := .offen } = .offen ∧
+    anspruch ⟨2026, 1, 1⟩ { musterfall with imDienstgeberbereich := .nein } = .nein ∧
+    anspruch ⟨2026, 1, 1⟩ { musterfall with imDienstgeberbereich := .offen } = .offen ∧
     anspruch ⟨2026, 1, 1⟩ { musterfall with grobFahrlaessig := .offen, versehrtenrente := .nein } = .nein ∧
     anspruch ⟨2019, 12, 31⟩ musterfall = .offen ∧ anspruch ⟨2020, 1, 1⟩ musterfall = .ja := by decide
 
@@ -159,10 +165,11 @@ theorem asvg_213a_verursacher :
 /-- § 213a Abs 2 und 3: Bei Grundlage 215 Euro (21 500 Cent) reicht das sichere Höchstmaß bis 154 800 Euro, darüber bis
     180 600 Euro ist es offen; bei Zuerkennung in einem späteren Jahr mit 5 v. H. höherer Grundlage steigt beides mit. -/
 theorem asvg_213a_hoechstbetrag :
-    betragZulaessig false 15480000 21500 0 0 = .ja ∧ betragZulaessig false 15480001 21500 0 0 = .offen ∧
-    betragZulaessig false 18060000 21500 0 0 = .offen ∧ betragZulaessig false 18060001 21500 0 0 = .nein ∧
-    betragZulaessig true 16254000 21500 22000 23100 = .ja ∧ betragZulaessig true 16254001 21500 22000 23100 = .offen ∧
-    betragZulaessig true 18963000 21500 22000 23100 = .offen ∧ betragZulaessig true 18963001 21500 22000 23100 = .nein ∧
-    betragZulaessig true 100 21500 0 23100 = .offen := by decide
+    betragZulaessig ⟨2026, 1, 1⟩ false 15480000 21500 0 0 = .ja ∧ betragZulaessig ⟨2026, 1, 1⟩ false 15480001 21500 0 0 = .offen ∧
+    betragZulaessig ⟨2026, 1, 1⟩ false 18060000 21500 0 0 = .offen ∧ betragZulaessig ⟨2026, 1, 1⟩ false 18060001 21500 0 0 = .nein ∧
+    betragZulaessig ⟨2026, 1, 1⟩ true 16254000 21500 22000 23100 = .ja ∧ betragZulaessig ⟨2026, 1, 1⟩ true 16254001 21500 22000 23100 = .offen ∧
+    betragZulaessig ⟨2026, 1, 1⟩ true 18963000 21500 22000 23100 = .offen ∧ betragZulaessig ⟨2026, 1, 1⟩ true 18963001 21500 22000 23100 = .nein ∧
+    betragZulaessig ⟨2026, 1, 1⟩ true 100 21500 0 23100 = .offen ∧
+    betragZulaessig ⟨2019, 12, 31⟩ false 1 21500 0 0 = .offen ∧ betragZulaessig ⟨2020, 1, 1⟩ false 1 21500 0 0 = .ja := by decide
 
 end AustrianLawLean.ASVG.Integritaetsabgeltung213a

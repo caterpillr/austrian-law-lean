@@ -56,13 +56,15 @@ theorem frage_integritaetsabgeltung :
 
 /-- **Frage:** Mein Mann ist in Österreich bei einem Arbeitsunfall gestorben. Wie hoch ist die Witwenrente, und was ist
     bei einer neuen Heirat?
-    **Antwort:** Sie bekommen 20 Prozent seiner Bemessungsgrundlage, ab 60 oder bei halber
-    Erwerbsunfähigkeit über drei Monate 40 Prozent. Heiraten Sie wieder, endet die Rente, und Sie
-    bekommen als Abfertigung das 35-fache des Monatsbetrags der Rente mit 20 Prozent. Endet die neue
-    Ehe durch Tod oder ohne Ihr überwiegendes Verschulden, kann die Rente auf Antrag wieder aufleben. -/
+    **Antwort:** Grundsätzlich 20 Prozent seiner Bemessungsgrundlage, ab 60 oder wenn Sie länger als drei Monate mindestens
+    halb erwerbsunfähig sind 40 Prozent. Keine Rente gibt es, wenn Sie erst nach dem Unfall geheiratet haben, er im ersten
+    Ehejahr starb, kein gemeinsames Kind da ist und Sie beim Tod nicht schwanger waren. Heiraten Sie wieder, endet die
+    Rente, und Sie bekommen als Abfertigung das 35-fache des Monatsbetrags der Rente mit 20 Prozent. Endet die neue Ehe
+    durch Tod oder ohne Ihr überwiegendes Verschulden, kann die Rente auf Antrag wieder aufleben. -/
 theorem frage_witwenrente :
     HinterbliebeneUnfall214.hundertsatz ⟨2030, 6, 1⟩ ⟨.frau, ⟨1970, 5, 31⟩, .nein, ⟨2026, 1, 1⟩⟩ = some 40 ∧
     HinterbliebeneUnfall214.hundertsatz ⟨2026, 6, 1⟩ ⟨.frau, ⟨1970, 5, 31⟩, .nein, ⟨2026, 1, 1⟩⟩ = some 20 ∧
+    HinterbliebeneUnfall214.ausgeschlossen217 ⟨2026, 9, 1⟩ ⟨2025, 1, 1⟩ ⟨2025, 6, 1⟩ ⟨2026, 3, 1⟩ .frau false false = .ja ∧
     HinterbliebeneUnfall214.abfertigung ⟨2026, 1, 1⟩ 1400000 = some (3500000, 3500000) ∧
     HinterbliebeneUnfall214.wiederaufleben ⟨2027, 1, 1⟩ true .tod = .ja ∧
     HinterbliebeneUnfall214.wiederaufleben ⟨2027, 1, 1⟩ true (.scheidung .ja) = .nein := by
@@ -71,21 +73,25 @@ theorem frage_witwenrente :
 /-- **Frage:** Wer zahlt in Österreich das Begräbnis nach einem tödlichen Arbeitsunfall?
     **Antwort:** Die Unfallversicherung ersetzt einen Teil: ein Fünfzehntel der Bemessungsgrundlage,
     mindestens aber das Eineinhalbfache des Richtsatzes für Alleinstehende. Das Geld bekommt, wer die
-    Kosten getragen hat, höchstens in deren Höhe. Die restlichen Kosten ersetzt diese Leistung nicht. -/
-theorem frage_begraebnis :
+    Kosten getragen hat, höchstens in deren Höhe. Haben Fremde aufgrund einer Verpflichtung gezahlt, bekommen den Ersatz
+    Angehörige, die mit ihm im selben Haushalt gelebt haben. Die restlichen Kosten ersetzt diese Leistung nicht. -/
+theorem frage_begraebnis_arbeitsunfall :
     HinterbliebeneUnfall214.teilersatz ⟨2026, 3, 1⟩ true 3000000 130839 = some (200000, 200000) ∧
     HinterbliebeneUnfall214.empfaenger false [.partner] = .zahler ∧
+    HinterbliebeneUnfall214.empfaenger true [.partner] = .angehoeriger .partner ∧
     HinterbliebeneUnfall214.ueberschuss 200000 150000 [.partner] = (150000, 50000, .angehoeriger .partner) := by
   decide
 
 /-- **Frage:** Wie lange bekommt mein Kind in Österreich nach dem tödlichen Arbeitsunfall des Vaters Waisenrente?
-    **Antwort:** Bis zum 18. Geburtstag. Danach auf besonderen Antrag, zum Beispiel während einer
-    Ausbildung, längstens bis 27. Die Rente beträgt 20 Prozent der Bemessungsgrundlage, für
+    **Antwort:** Bis zum 18. Geburtstag ohne Weiteres, danach nur auf besonderen Antrag, etwa während einer Ausbildung
+    längstens bis 27. Ist Ihr Kind wegen Krankheit oder Gebrechens seit dem 18. Geburtstag oder seit dem Ende der
+    Ausbildung erwerbsunfähig, gibt es keine Altersgrenze. Die Rente beträgt 20 Prozent der Bemessungsgrundlage, für
     Vollwaisen 30 Prozent. Alle Hinterbliebenenrenten zusammen sind begrenzt. -/
 theorem frage_waisenrente :
     KinderElternUnfall218.waisenrente ⟨2026, 1, 1⟩ .ja (Kindeseigenschaft.ohneGrund 17) false false .nein = .ja ∧
     KinderElternUnfall218.waisenrente ⟨2026, 1, 1⟩ .ja (Kindeseigenschaft.lernend 26) false true .nein = .ja ∧
     KinderElternUnfall218.waisenrente ⟨2026, 1, 1⟩ .ja (Kindeseigenschaft.lernend 27) false true .nein = .nein ∧
+    KinderElternUnfall218.waisenrente ⟨2026, 1, 1⟩ .ja { Kindeseigenschaft.ohneGrund 40 with erwerbsunfaehig := .ja } false true .nein = .ja ∧
     KinderElternUnfall218.waisenSatz false = 20 ∧ KinderElternUnfall218.waisenSatz true = 30 := by
   decide
 

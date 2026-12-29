@@ -83,11 +83,12 @@ Abgefragt am 29. Dezember 2026, Justiz (§ 213: 1 Treffer, § 214: 1, § 215: 1,
 
 ## Spannungen
 
-* **Höhe bei Geschiedenen nach Abs 4.** Abs 4 nimmt den Deckel und die Erhöhungsregel weg; welcher Satz dann gilt (20 oder nach Abs 2 40 vom Hundert), sagt der Text nicht ausdrücklich. Gerechnet ist die Rente nach Abs 1 (20 vom Hundert).
+* **Höhe bei Geschiedenen nach Abs 4.** Abs 4 nimmt den Deckel und die Bindung an den Unterhalt weg; welcher Satz dann gilt (20 oder nach Abs 2 40 vom Hundert), sagt der Text nicht ausdrücklich. Gerechnet sind 20 vom Hundert nur, wenn die Voraussetzungen des Abs 2 ausscheiden, sonst ist die Höhe offen.
 * **Bemessungsgrundlage der Beihilfe bei mehreren Renten.** Abs 2 nennt nur den zahlenden Träger (nach der höchsten Grundlage), nicht die Grundlage der Beihilfe; sie ist Eingabe.
 
 ## Annahmen
 
+* Die höhere Rente nennt § 215 Abs 2 so: „wenn die Witwe das 60., der Witwer das 65. Lebensjahr vollendet hat“. Das BVG über unterschiedliche Altersgrenzen (BGBl. Nr. 832/1992) lässt unterschiedliche Altersgrenzen für Versicherte zu (§ 1) und hebt nur die Grenzen für die Alterspensionen schrittweise an (§§ 2, 3); diese Grenzen erfasst die Anhebung nicht.
 * Die Altersgrenzen sind am Tag vor dem Geburtstag offen (`Grundlagen.Vollendung`).
 * Unterhalt ist als Jahresbetrag einzugeben; wie er aus Monatszahlungen gebildet wird, sagt der Text nicht.
 * Gerechnet ab 1. August 2013 (§ 215 idF BGBl. I Nr. 139/2013), § 213 ab 1. Jänner 2010, § 214 ab 1. Jänner 2010, § 215a ab 1. August 1996, § 217 samt § 216 ab 20. Juli 2024.
@@ -222,7 +223,9 @@ def abs4Gilt (ausspruch61 : Bool) (eheMonate : Nat) (vierzig unfallVorRechtskraf
 /-- § 215 Abs 3: die Rente an die geschiedene Person in Cent je Jahr. `unterhaltJahr`: der Anspruch beim Tod (lit a bis c)
     bzw. der durchschnittlich geleistete Unterhalt der letzten höchstens drei Jahre (lit d), als Jahresbetrag;
     `erhoehungJuenger`: der darin enthaltene Teil einer Erhöhung, die weniger als ein Jahr zurückliegt (bei lit a bis c nur
-    eine vertraglich oder durch Vergleich übernommene); `abs4`: `abs4Gilt`; `eheMonate` samt Partnerschaft.
+    eine vertraglich oder durch Vergleich übernommene); `abs4`: `abs4Gilt`; `eheMonate` samt Partnerschaft. Gilt Abs 4, sind
+    Deckel und Bindung an den Unterhalt weg; ob dann die Rente nach Abs 1 (20 v. H.) oder die erhöhte nach Abs 2 gebührt,
+    sagt der Text nicht. Sicher sind 20 v. H. nur, wenn Alter und Minderung nach Abs 2 ausscheiden (`h`), sonst `offen`.
     @key 10008147/p215/abs3/satz1
     @key 10008147/p215/abs3/z1
     @key 10008147/p215/abs3/z2/satz1
@@ -235,7 +238,8 @@ def abs4Gilt (ausspruch61 : Bool) (eheMonate : Nat) (vierzig unfallVorRechtskraf
     @key 10008147/p215/abs3/s2/satz2
     @key 10008147/p215/abs3/s2/satz3 -/
 def geschiedenenRente (tag : Datum) (todDurchVersicherungsfall : Wertung) (grund : Unterhalt)
-    (unterhaltZuLeisten : Bool) (neueEhe abs4 : Bool) (eheMonate bgl unterhaltJahr erhoehungJuenger : Nat) : Rente :=
+    (unterhaltZuLeisten : Bool) (neueEhe abs4 : Bool) (eheMonate bgl unterhaltJahr erhoehungJuenger : Nat)
+    (h : Hinterblieben) : Rente :=
   if Datum.lt tag ⟨2013, 8, 1⟩ then .offen
   else
     let grundTraegt := match grund with
@@ -247,7 +251,8 @@ def geschiedenenRente (tag : Datum) (todDurchVersicherungsfall : Wertung) (grund
       | .nein => .keinAnspruch
       | .offen => .offen
       | .ja =>
-        if abs4 then .jahresbetrag (bgl * 20 / 100)
+        if abs4 then
+          if hundertsatz tag h = some 20 then .jahresbetrag (bgl * 20 / 100) else .offen
         else .jahresbetrag (min (unterhaltJahr - erhoehungJuenger) (bgl * 20 / 100))
 
 /-! ## § 215a: Abfertigung und Wiederaufleben -/
@@ -350,19 +355,19 @@ inductive Empfaenger where
   | zahler
   | angehoeriger (a : Angehoeriger)
   | traeger
-  | nichtGeregelt
   deriving DecidableEq, Repr
 
 /-- § 214 Abs 3 Satz 1 und Abs 4: Wer den Betrag bekommt. `fremderVerpflichtet`: Die Kosten hat auf Grund gesetzlicher,
     satzungsmäßiger oder vertraglicher Pflicht jemand bezahlt, der nicht zu den Angehörigen zählt; dann geht der Teilersatz
-    zur Gänze an die Angehörigen im Haushalt. Fehlt dort jemand, sagt Abs 4 nichts.
+    zur Gänze an die Angehörigen im Haushalt. Lebte keiner von ihnen mit der verstorbenen Person in häuslicher Gemeinschaft,
+    greift Abs 4 nicht; es bleibt die Grundregel des Abs 3 Satz 1: an den, der die Kosten getragen hat.
     @key 10008147/p214/abs3/satz1
     @key 10008147/p214/abs4 -/
 def empfaenger (fremderVerpflichtet : Bool) (haushalt : List Angehoeriger) : Empfaenger :=
   if fremderVerpflichtet then
     match ersterImHaushalt haushalt with
     | some a => .angehoeriger a
-    | none => .nichtGeregelt
+    | none => .zahler
   else .zahler
 
 /-- § 214 Abs 3 Satz 2 und 3: an den Zahler höchstens die getragenen Kosten; der Überschuss geht an die Angehörigen im
@@ -438,19 +443,23 @@ theorem asvg_217_ausschluss :
     schließt aus; nach Abs 4 ohne Deckel die Rente nach Abs 1. -/
 theorem asvg_215_geschieden :
     let t : Datum := ⟨2026, 1, 1⟩
-    geschiedenenRente t .ja .urteil true false false 96 3600000 500000 0 = .jahresbetrag 500000 ∧
-    geschiedenenRente t .ja .urteil true false false 96 3600000 900000 0 = .jahresbetrag 720000 ∧
-    geschiedenenRente t .ja .vergleich true false false 96 3600000 500000 100000 = .jahresbetrag 400000 ∧
-    geschiedenenRente t .ja .urteil false false false 96 3600000 500000 0 = .keinAnspruch ∧
-    geschiedenenRente t .ja .vertragVorAufloesung true true false 96 3600000 500000 0 = .keinAnspruch ∧
-    geschiedenenRente t .ja (.geleistet true) false false false 120 3600000 500000 0 = .jahresbetrag 500000 ∧
-    geschiedenenRente t .ja (.geleistet true) false false false 119 3600000 500000 0 = .keinAnspruch ∧
-    geschiedenenRente t .ja (.geleistet false) false false false 200 3600000 500000 0 = .keinAnspruch ∧
-    geschiedenenRente t .ja .keiner true false false 200 3600000 500000 0 = .keinAnspruch ∧
-    geschiedenenRente t .ja .urteil true false true 200 3600000 100 0 = .jahresbetrag 720000 ∧
-    geschiedenenRente t .nein .urteil true false false 96 3600000 500000 0 = .keinAnspruch ∧
-    geschiedenenRente t .offen .urteil true false false 96 3600000 500000 0 = .offen ∧
-    geschiedenenRente ⟨2013, 7, 31⟩ .ja .urteil true false false 96 3600000 500000 0 = .offen ∧
+    geschiedenenRente t .ja .urteil true false false 96 3600000 500000 0 witwe = .jahresbetrag 500000 ∧
+    geschiedenenRente t .ja .urteil true false false 96 3600000 900000 0 witwe = .jahresbetrag 720000 ∧
+    geschiedenenRente t .ja .vergleich true false false 96 3600000 500000 100000 witwe = .jahresbetrag 400000 ∧
+    geschiedenenRente t .ja .urteil false false false 96 3600000 500000 0 witwe = .keinAnspruch ∧
+    geschiedenenRente t .ja .vertragVorAufloesung true true false 96 3600000 500000 0 witwe = .keinAnspruch ∧
+    geschiedenenRente t .ja (.geleistet true) false false false 120 3600000 500000 0 witwe = .jahresbetrag 500000 ∧
+    geschiedenenRente t .ja (.geleistet true) false false false 119 3600000 500000 0 witwe = .keinAnspruch ∧
+    geschiedenenRente t .ja (.geleistet false) false false false 200 3600000 500000 0 witwe = .keinAnspruch ∧
+    geschiedenenRente t .ja .keiner true false false 200 3600000 500000 0 witwe = .keinAnspruch ∧
+    geschiedenenRente t .ja .urteil true false true 200 3600000 100 0 witwe = .jahresbetrag 720000 ∧
+    geschiedenenRente t .nein .urteil true false false 96 3600000 500000 0 witwe = .keinAnspruch ∧
+    geschiedenenRente t .offen .urteil true false false 96 3600000 500000 0 witwe = .offen ∧
+    geschiedenenRente ⟨2013, 7, 31⟩ .ja .urteil true false false 96 3600000 500000 0 witwe = .offen ∧
+    geschiedenenRente ⟨2031, 1, 1⟩ .ja .urteil true false true 200 3600000 100 0 witwe = .offen ∧
+    geschiedenenRente t .ja .urteil true false true 200 3600000 100 0 { witwe with halbeErwerbsfaehigkeit := .offen } = .offen ∧
+    geschiedenenRente t .ja .urteil true false true 200 3600000 100 0 { witwe with halbeErwerbsfaehigkeit := .ja } = .offen ∧
+    geschiedenenRente ⟨2031, 1, 1⟩ .ja .urteil true false false 200 3600000 500000 0 witwe = .jahresbetrag 500000 ∧
     gemeinsameMonate 100 20 = 120 := by decide
 
 /-- § 215 Abs 4: Ausspruch, 15 Jahre, 40 Jahre (ersetzbar durch Erwerbsunfähigkeit oder Waisenkind) und der schon
@@ -499,7 +508,7 @@ theorem asvg_214_teilersatz :
 /-- § 214 Abs 3 bis 5: Wer das Geld bekommt und wohin der Überschuss geht. -/
 theorem asvg_214_empfaenger :
     empfaenger false [.partner] = .zahler ∧ empfaenger true [.geschwister, .stiefkind] = .angehoeriger .stiefkind ∧
-    empfaenger true [.geschwister, .partner] = .angehoeriger .partner ∧ empfaenger true [] = .nichtGeregelt ∧
+    empfaenger true [.geschwister, .partner] = .angehoeriger .partner ∧ empfaenger true [] = .zahler ∧
     ueberschuss 300000 250000 [.elternteil] = (250000, 50000, .angehoeriger .elternteil) ∧
     ueberschuss 300000 400000 [] = (300000, 0, .traeger) ∧
     ueberfuehrung .ja = .kann ∧ ueberfuehrung .nein = .ausgeschlossen ∧ ueberfuehrung .offen = .offen := by decide
@@ -508,7 +517,7 @@ theorem asvg_214_empfaenger :
 theorem asvg_214_stichtage :
     ausgeschlossen217 ⟨2024, 7, 20⟩ ⟨2020, 1, 1⟩ ⟨2021, 1, 1⟩ ⟨2021, 6, 1⟩ .frau false false = .ja ∧
     hundertsatz ⟨2013, 8, 1⟩ witwe = some 20 ∧
-    geschiedenenRente ⟨2013, 8, 1⟩ .ja .urteil true false false 0 3000000 100000 0 = .jahresbetrag 100000 ∧
+    geschiedenenRente ⟨2013, 8, 1⟩ .ja .urteil true false false 0 3000000 100000 0 witwe = .jahresbetrag 100000 ∧
     wiederaufleben ⟨1996, 8, 1⟩ true .tod = .ja ∧
     beihilfe ⟨2010, 1, 1⟩ true .nein .nein 3000000 = .jahresbetrag 1200000 ∧
     teilersatz ⟨2010, 1, 1⟩ true 3000000 130839 = some (200000, 200000) := by decide

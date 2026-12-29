@@ -44,7 +44,7 @@ Abgefragt am 29. Dezember 2026, Justiz, 24 Treffer zu § 210, die ersten 10 geho
 ## Befunde
 
 * Schwellen 20 und 50 vom Hundert wie bei § 203 (`ASVG.Versehrtenrente.mindestgrad`); gezählt wird die Gesamtminderung aus Versicherungsfällen nach dem ASVG.
-* Ein zweiter Unfall unter der Schwelle wird bei der Gesamtrente rückwirkend entschädigt, wenn er die Gesamtminderung um mindestens fünf Punkte erhöht (`asvg_210_rueckwirkend`).
+* Ein zweiter Unfall unter der Schwelle wird bei der Gesamtrente rückwirkend entschädigt, wenn er die Gesamtminderung um mindestens fünf Punkte erhöht und eine Gesamtrente festzustellen ist (`asvg_210_rueckwirkend`).
 
 ## Spannungen
 
@@ -53,6 +53,7 @@ Abgefragt am 29. Dezember 2026, Justiz, 24 Treffer zu § 210, die ersten 10 geho
 ## Annahmen
 
 * ‚Um mindestens 5%‘ sind fünf Prozentpunkte der Gesamtminderung.
+* § 210 Abs 4 Satz 2 knüpft an die Feststellung der Gesamtrente: Ohne erreichte Schwelle keine rückwirkende Entschädigung; beim Fall des Satzes 3 ist dieselbe Schwelle angenommen.
 * Gerechnet ab 1. September 2010 (BGBl. I Nr. 61/2010) und nur, wenn der letzte Versicherungsfall nach dem 31. Juli 2001 eingetreten ist (§ 545 Abs 3a idF BGBl. I Nr. 99/2001); sonst offen. § 526 (Versicherungsfälle vor 1956) ist nicht gerechnet.
 
 ## Nicht modelliert
@@ -79,9 +80,9 @@ inductive Schaedigung where
   | bkuvg | versorgungsgesetze | verbrechensopfer | strafvollzug | impfschaden | landesUnfallfuersorge | bsvg
   deriving DecidableEq, Repr
 
-/-- Der Tag, ab dem die Gesamtrente spätestens festzustellen ist: ‚Beginn des dritten Jahres‘ nach dem Eintritt des letzten
-    Versicherungsfalles. Offen zwischen dem zweiten Jahrestag und dem Folgetag (`Datum.toTag`). -/
-def spaetestensAb (letzterFall : Datum) : Nat × Nat :=
+/-- ‚Beginn des dritten Jahres‘ nach dem Eintritt eines Versicherungsfalles: offen zwischen dem zweiten Jahrestag und dem
+    Folgetag (`Datum.toTag`). -/
+def beginnDrittesJahr (letzterFall : Datum) : Nat × Nat :=
   let j := Datum.toTag (Datum.plusJahre letzterFall 2)
   (j, j + 1)
 
@@ -96,6 +97,11 @@ def anwendbar (stichtag letzterFall : Datum) : Bool :=
 def gesamtrente (stichtag letzterFall : Datum) (anzahlAsvg gesamt : Nat) (streng : Bool) : Wertung :=
   if !(anwendbar stichtag letzterFall) then .offen
   else Wertung.ofBool (decide (2 ≤ anzahlAsvg) && decide (Versehrtenrente.mindestgrad streng ≤ gesamt))
+
+/-- § 210 Abs 1 Satz 1: Der Tag, ab dem die Gesamtrente spätestens festzustellen ist. Ohne Gesamtrente (`gesamtrente` nicht
+    `ja`) gibt es keinen Beginn (`none`). -/
+def spaetestensAb (stichtag letzterFall : Datum) (anzahlAsvg gesamt : Nat) (streng : Bool) : Option (Nat × Nat) :=
+  if gesamtrente stichtag letzterFall anzahlAsvg gesamt streng = .ja then some (beginnDrittesJahr letzterFall) else none
 
 /-- RS0084362, RS0123199: Ist die Zweijahresfrist zur Bildung versäumt, ist die Gesamtrente nur noch bei einer Änderung der
     Verhältnisse zu bilden; sonst steht der Fristablauf nicht entgegen. -/
@@ -133,8 +139,8 @@ def gestuetzt (stichtag letzterFall : Datum) (andere : List Schaedigung) (ohne m
   else Wertung.ofBool (!andere.isEmpty && decide (ohne < grenze) && decide (grenze ≤ mit_) && antrag)
 
 /-- Der Zeitpunkt, ab dem nach Abs 3 gesondert zu entschädigen ist: als eine Dauerrente spätestens festzustellen gewesen
-    wäre (hier wie `spaetestensAb`). -/
-def gestuetztAb (versFall : Datum) : Nat × Nat := spaetestensAb versFall
+    wäre (hier wie `beginnDrittesJahr`). -/
+def gestuetztAb (versFall : Datum) : Nat × Nat := beginnDrittesJahr versFall
 
 /-- Wie der letzte Versicherungsfall nach Abs 4 zu entschädigen ist. -/
 inductive Zwischen where
@@ -150,7 +156,8 @@ inductive Zwischen where
 /-- § 210 Abs 4: Bis zur Gesamtrente ist der letzte Versicherungsfall gesondert zu entschädigen. `mdeLetzterAllein`: seine
     Minderung für sich allein; `ohne`, `mit`: Gesamtminderung ohne und mit ihm, festgestellt bei der Gesamtrente.
     `vorangegangeneSchaedigung`: eine anerkannte Schädigung nach Abs 3 ging voran (Abs 4 gilt dann auch bei nur einem
-    Versicherungsfall).
+    Versicherungsfall). Die rückwirkende Entschädigung setzt voraus, dass zum Zeitpunkt ‚der Feststellung der Gesamtrente‘
+    die Gesamtschwelle erreicht ist; ohne Gesamtrente gibt es keine (beim Satz 3 wird dieselbe Schwelle verlangt, Annahme).
     @key 10008147/p210/abs4/satz1
     @key 10008147/p210/abs4/satz2
     @key 10008147/p210/abs4/satz3 -/
@@ -159,7 +166,7 @@ def zwischenEntschaedigung (stichtag letzterFall : Datum) (anzahlAsvg : Nat) (vo
   if !(anwendbar stichtag letzterFall) then .offen
   else if !(decide (2 ≤ anzahlAsvg) || (decide (anzahlAsvg = 1) && vorangegangeneSchaedigung)) then .keineAusAbs4
   else if Versehrtenrente.mindestgrad streng ≤ mdeLetzterAllein then .gesondertLaufend
-  else if ohne + 5 ≤ mit_ then .rueckwirkend
+  else if decide (Versehrtenrente.mindestgrad streng ≤ mit_) && decide (ohne + 5 ≤ mit_) then .rueckwirkend
   else .keineAusAbs4
 
 /-! ## Sätze -/
@@ -178,7 +185,9 @@ theorem asvg_210_schwelle :
 
 /-- Der späteste Feststellungstag liegt beim zweiten Jahrestag; die versäumte Frist braucht eine Änderung. -/
 theorem asvg_210_frist :
-    spaetestensAb ⟨2024, 3, 1⟩ = (Datum.toTag ⟨2026, 3, 1⟩, Datum.toTag ⟨2026, 3, 2⟩) ∧
+    spaetestensAb ⟨2026, 1, 1⟩ ⟨2024, 3, 1⟩ 2 20 false = some (Datum.toTag ⟨2026, 3, 1⟩, Datum.toTag ⟨2026, 3, 2⟩) ∧
+    spaetestensAb ⟨2026, 1, 1⟩ ⟨2024, 3, 1⟩ 2 19 false = none ∧
+    spaetestensAb ⟨2026, 1, 1⟩ ⟨2024, 3, 1⟩ 1 40 false = none ∧
     bildungNachFrist .nein .nein = .ja ∧ bildungNachFrist .ja .nein = .nein ∧ bildungNachFrist .ja .ja = .ja ∧
     bildungNachFrist .ja .offen = .offen := by decide
 
@@ -200,17 +209,23 @@ theorem asvg_210_stuetzung :
     gestuetzt s d [.bkuvg] 40 49 true true = .nein ∧
     gestuetzt s d [.bkuvg] 40 50 true true = .ja ∧
     gestuetzt ⟨2010, 8, 31⟩ d [.bkuvg] 15 25 false true = .offen ∧
-    gestuetztAb ⟨2024, 3, 1⟩ = spaetestensAb ⟨2024, 3, 1⟩ := by decide
+    gestuetztAb ⟨2024, 3, 1⟩ = (Datum.toTag ⟨2026, 3, 1⟩, Datum.toTag ⟨2026, 3, 2⟩) := by decide
 
-/-- § 210 Abs 4: gesondert laufend bei eigener Rentenschwelle, sonst rückwirkend ab fünf Punkten Zuwachs. -/
+/-- § 210 Abs 4: gesondert laufend bei eigener Rentenschwelle, sonst rückwirkend ab fünf Punkten Zuwachs und nur bei erreichter
+    Gesamtschwelle. -/
 theorem asvg_210_rueckwirkend :
     let d : Datum := ⟨2024, 1, 1⟩
     let s : Datum := ⟨2026, 1, 1⟩
     zwischenEntschaedigung s d 2 false 20 10 25 false = .gesondertLaufend ∧
-    zwischenEntschaedigung s d 2 false 19 10 15 false = .rueckwirkend ∧
+    zwischenEntschaedigung s d 2 false 19 15 20 false = .rueckwirkend ∧
+    zwischenEntschaedigung s d 2 false 19 10 15 false = .keineAusAbs4 ∧
+    zwischenEntschaedigung s d 2 false 19 16 20 false = .keineAusAbs4 ∧
+    zwischenEntschaedigung s d 2 false 49 44 49 true = .keineAusAbs4 ∧
+    zwischenEntschaedigung s d 2 false 49 44 50 true = .rueckwirkend ∧
     zwischenEntschaedigung s d 2 false 19 10 14 false = .keineAusAbs4 ∧
     zwischenEntschaedigung s d 1 false 19 10 40 false = .keineAusAbs4 ∧
-    zwischenEntschaedigung s d 1 true 19 10 15 false = .rueckwirkend ∧
+    zwischenEntschaedigung s d 1 true 19 15 20 false = .rueckwirkend ∧
+    zwischenEntschaedigung s d 1 true 19 10 15 false = .keineAusAbs4 ∧
     zwischenEntschaedigung s d 0 true 30 0 30 false = .keineAusAbs4 ∧
     zwischenEntschaedigung ⟨2010, 8, 31⟩ d 2 false 30 0 30 false = .offen := by decide
 

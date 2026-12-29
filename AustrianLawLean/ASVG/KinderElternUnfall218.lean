@@ -53,7 +53,7 @@ Abgefragt am 29. Dezember 2026, Justiz (§ 218: 3 Treffer, § 219: 6, § 220: 0)
 
 ## Nicht modelliert
 
-* Die Prüfung der Bedürftigkeit und des überwiegenden Unterhalts (Wertungen als Eingabe), das Ende der Elternrente und die Kindeseigenschaft der Enkel.
+* Die Prüfung der Bedürftigkeit, der Unversorgtheit und des überwiegenden Unterhalts (Wertungen als Eingabe), das Ende der Elternrente und die Kindeseigenschaft der Enkel.
 
 Keine Rechtsauskunft. Siehe README.
 
@@ -80,52 +80,66 @@ def waisenrente (tag : Datum) (todDurchVersicherungsfall : Wertung) (k : Kindese
     @key 10008147/p218/abs2 -/
 def waisenSatz (doppeltVerwaist : Bool) : Nat := if doppeltVerwaist then 30 else 20
 
-/-- § 219 Abs 1: Anspruch auf Eltern- (Großeltern-) bzw. Geschwisterrente. `beduerftig` (Eltern) bzw. `unversorgt`
-    (Geschwister) und `ueberwiegend`: Die verstorbene Person hat den Lebensunterhalt überwiegend bestritten (RS0108297).
+/-- § 219 Abs 2 Satz 2: Welche Gruppe den Vorrang hat. -/
+inductive Gruppe where
+  | eltern | grosseltern | geschwister
+  deriving DecidableEq, Repr
+
+/-- § 219 Abs 1: Anspruch auf Eltern- (Großeltern-) bzw. Geschwisterrente für die Gruppe `g`. Eltern und Großeltern müssen
+    `beduerftig`, Geschwister `unversorgt` sein; `ueberwiegend`: Die verstorbene Person hat den Lebensunterhalt überwiegend bestritten (RS0108297).
     @key 10008147/p219/abs1 -/
-def elternGeschwisterAnspruch (tag : Datum) (todDurchVersicherungsfall beduerftigOderUnversorgt ueberwiegend : Wertung) :
+def elternGeschwisterAnspruch (tag : Datum) (g : Gruppe) (todDurchVersicherungsfall beduerftig unversorgt ueberwiegend : Wertung) :
     Wertung :=
   if Datum.lt tag ⟨1973, 1, 1⟩ then .offen
-  else Wertung.und todDurchVersicherungsfall (Wertung.und beduerftigOderUnversorgt ueberwiegend)
+  else
+    let lage := match g with
+      | .eltern | .grosseltern => beduerftig
+      | .geschwister => unversorgt
+    Wertung.und todDurchVersicherungsfall (Wertung.und lage ueberwiegend)
 
 /-- § 219 Abs 2 Satz 1: Von den zusammen 20 v. H. bleibt nur, was Witwen- und Waisenrenten unter 80 v. H. frei lassen.
     `belegt`: deren Hundertsätze zusammen.
     @key 10008147/p219/abs2/satz1 -/
 def elternSatz (belegt : Nat) : Nat := min 20 (80 - belegt)
 
-/-- § 219 Abs 2 Satz 2: Welche Gruppe den Vorrang hat. -/
-inductive Gruppe where
-  | eltern | grosseltern | geschwister
-  deriving DecidableEq, Repr
-
 /-- § 219 Abs 2 Satz 2: Die Eltern gehen den Großeltern, diese den Geschwistern vor.
     @key 10008147/p219/abs2/satz2 -/
 def vorrang (eltern grosseltern geschwister : Bool) : Option Gruppe :=
   if eltern then some .eltern else if grosseltern then some .grosseltern else if geschwister then some .geschwister else none
 
-/-- § 219 Abs 3: Den Eltern und Großeltern gebührt die Rente, solange sie bedürftig sind; den unversorgten Geschwistern bis
-    zum vollendeten 18. Lebensjahr, darüber hinaus nach § 252 Abs 2 entsprechend.
+/-- § 219 Abs 3: Den Eltern und Großeltern gebührt die Rente, solange sie bedürftig sind; den Geschwistern, solange sie
+    unversorgt sind, bis zum vollendeten 18. Lebensjahr, darüber hinaus nach § 252 Abs 2 entsprechend.
     @key 10008147/p219/abs3/satz1
     @key 10008147/p219/abs3/satz2 -/
-def laeuft (g : Gruppe) (beduerftig : Wertung) (k : Kindeseigenschaft.Kind) (freiwilligendienst : Wertung) : Wertung :=
+def laeuft (g : Gruppe) (beduerftig unversorgt : Wertung) (k : Kindeseigenschaft.Kind) (freiwilligendienst : Wertung) : Wertung :=
   match g with
   | .eltern | .grosseltern => beduerftig
-  | .geschwister => Kindeseigenschaft.kindeseigenschaft k freiwilligendienst
+  | .geschwister => Wertung.und unversorgt (Kindeseigenschaft.kindeseigenschaft k freiwilligendienst)
 
 /-! ## § 220: Höchstausmaß -/
 
-/-- Eine Hinterbliebenenrente mit ihrem Hundertsatz; `geschieden`: Witwen(Witwer)rente nach § 215 Abs 3 und 4. -/
+/-- Eine Hinterbliebenenrente mit ihrem Hundertsatz; `geschieden`: Witwen(Witwer)rente nach § 215 Abs 3 und 4;
+    `nachrangig`: Eltern-, Großeltern- oder Geschwisterrente (§ 219 Abs 2). -/
 structure Anteil where
   prozent : Nat
   geschieden : Bool
+  nachrangig : Bool
   deriving DecidableEq, Repr
 
-/-- § 220 Satz 1 und 3: Die Rente in Cent für jeden Anteil (Reihenfolge wie die Eingabe), verhältnismäßig gekürzt auf
-    höchstens 80 v. H. (abgerundet). `mitGeschiedenen`: Zählt die geschiedene Rente beim Höchstausmaß mit (Lesart)? -/
+/-- § 219 Abs 2 Satz 1 und § 220 Satz 1 und 3: Die Rente in Cent für jeden Anteil (Reihenfolge wie die Eingabe),
+    abgerundet. Witwen(Witwer)- und Waisenrenten werden verhältnismäßig auf höchstens 80 v. H. gekürzt; Eltern-,
+    Großeltern- und Geschwisterrenten bekommen nur, was jene frei lassen (höchstens zusammen 20 v. H., `elternSatz`), unter
+    sich verhältnismäßig. Nach § 219 Abs 2 Satz 2 sind als `nachrangig` nur die Renten der vorrangigen Gruppe einzugeben.
+    `mitGeschiedenen`: Zählt die geschiedene Rente beim Höchstausmaß mit (Lesart)?
+    @key 10008147/p219/abs2/satz1 -/
 def renten (mitGeschiedenen : Bool) (bgl : Nat) (anteile : List Anteil) : List Nat :=
-  let summe := (anteile.filter (fun a => mitGeschiedenen || !a.geschieden)).foldl (fun s a => s + a.prozent) 0
+  let zaehlt := fun (a : Anteil) => mitGeschiedenen || !a.geschieden
+  let summe := (anteile.filter (fun a => zaehlt a && !a.nachrangig)).foldl (fun s a => s + a.prozent) 0
+  let nach := (anteile.filter (·.nachrangig)).foldl (fun s a => s + a.prozent) 0
+  let rest := min nach (elternSatz (min summe 80))
   anteile.map (fun a =>
-    if (mitGeschiedenen || !a.geschieden) && 80 < summe then bgl * a.prozent * 80 / (100 * summe)
+    if a.nachrangig then bgl * a.prozent * rest / (100 * nach)
+    else if zaehlt a && decide (80 < summe) then bgl * a.prozent * 80 / (100 * summe)
     else bgl * a.prozent / 100)
 
 /-- § 220: die Renten, wenn beide Lesarten von ‚Hiebei‘ dasselbe ergeben, sonst `none`; vor 1988 `none`.
@@ -156,43 +170,53 @@ theorem asvg_218_waise :
     waisenrente ⟨1978, 12, 31⟩ .ja k false false .nein = .offen ∧
     waisenSatz false = 20 ∧ waisenSatz true = 30 := by decide
 
-/-- § 219: Alle drei Voraussetzungen; vom Höchstausmaß bleibt nur der Rest; Eltern vor Großeltern vor Geschwistern. -/
+/-- § 219: Alle Voraussetzungen der Gruppe; vom Höchstausmaß bleibt nur der Rest; Eltern vor Großeltern vor Geschwistern. -/
 theorem asvg_219_rest :
-    elternGeschwisterAnspruch ⟨2026, 1, 1⟩ .ja .ja .ja = .ja ∧
-    elternGeschwisterAnspruch ⟨2026, 1, 1⟩ .ja .nein .offen = .nein ∧
-    elternGeschwisterAnspruch ⟨2026, 1, 1⟩ .ja .ja .nein = .nein ∧
-    elternGeschwisterAnspruch ⟨1972, 12, 31⟩ .ja .ja .ja = .offen ∧
+    elternGeschwisterAnspruch ⟨2026, 1, 1⟩ .eltern .ja .ja .nein .ja = .ja ∧
+    elternGeschwisterAnspruch ⟨2026, 1, 1⟩ .grosseltern .ja .nein .ja .offen = .nein ∧
+    elternGeschwisterAnspruch ⟨2026, 1, 1⟩ .geschwister .ja .nein .ja .ja = .ja ∧
+    elternGeschwisterAnspruch ⟨2026, 1, 1⟩ .geschwister .ja .ja .nein .ja = .nein ∧
+    elternGeschwisterAnspruch ⟨2026, 1, 1⟩ .eltern .ja .ja .ja .nein = .nein ∧
+    elternGeschwisterAnspruch ⟨1972, 12, 31⟩ .eltern .ja .ja .ja .ja = .offen ∧
     elternSatz 0 = 20 ∧ elternSatz 60 = 20 ∧ elternSatz 61 = 19 ∧ elternSatz 80 = 0 ∧ elternSatz 100 = 0 ∧
     vorrang true true true = some .eltern ∧ vorrang false true true = some .grosseltern ∧
     vorrang false false true = some .geschwister ∧ vorrang false false false = none ∧
-    laeuft .eltern .ja (Kindeseigenschaft.ohneGrund 40) .nein = .ja ∧
-    laeuft .grosseltern .nein (Kindeseigenschaft.ohneGrund 10) .nein = .nein ∧
-    laeuft .geschwister .ja (Kindeseigenschaft.ohneGrund 17) .nein = .ja ∧
-    laeuft .geschwister .ja (Kindeseigenschaft.ohneGrund 18) .nein = .nein ∧
-    laeuft .geschwister .nein (Kindeseigenschaft.lernend 20) .nein = .ja := by decide
+    laeuft .eltern .ja .nein (Kindeseigenschaft.ohneGrund 40) .nein = .ja ∧
+    laeuft .grosseltern .nein .ja (Kindeseigenschaft.ohneGrund 10) .nein = .nein ∧
+    laeuft .geschwister .nein .ja (Kindeseigenschaft.ohneGrund 17) .nein = .ja ∧
+    laeuft .geschwister .nein .ja (Kindeseigenschaft.ohneGrund 18) .nein = .nein ∧
+    laeuft .geschwister .nein .ja (Kindeseigenschaft.lernend 20) .nein = .ja ∧
+    laeuft .geschwister .ja .nein (Kindeseigenschaft.ohneGrund 17) .nein = .nein := by decide
 
 /-- § 220: 20 und zweimal 30 v. H. sind genau 80 und bleiben; dreimal 30 und 20 (110) werden verhältnismäßig gekürzt. Mit
     einer geschiedenen Rente hängt die Antwort an der Lesart. -/
 theorem asvg_220_kuerzung :
-    gekuerzt ⟨2026, 1, 1⟩ 4400000 [⟨20, false⟩, ⟨30, false⟩, ⟨30, false⟩] = some [880000, 1320000, 1320000] ∧
-    gekuerzt ⟨2026, 1, 1⟩ 4400000 [⟨20, false⟩, ⟨30, false⟩, ⟨30, false⟩, ⟨30, false⟩] =
+    gekuerzt ⟨2026, 1, 1⟩ 4400000 [⟨20, false, false⟩, ⟨30, false, false⟩, ⟨30, false, false⟩] = some [880000, 1320000, 1320000] ∧
+    gekuerzt ⟨2026, 1, 1⟩ 4400000 [⟨20, false, false⟩, ⟨30, false, false⟩, ⟨30, false, false⟩, ⟨30, false, false⟩] =
       some [640000, 960000, 960000, 960000] ∧
-    gekuerzt ⟨2026, 1, 1⟩ 4400000 [⟨20, true⟩, ⟨30, false⟩, ⟨30, false⟩] = some [880000, 1320000, 1320000] ∧
-    gekuerzt ⟨2026, 1, 1⟩ 4400000 [⟨20, true⟩, ⟨40, false⟩, ⟨30, false⟩] = none ∧
-    gekuerzt ⟨1987, 12, 31⟩ 4400000 [⟨20, false⟩] = none ∧
+    gekuerzt ⟨2026, 1, 1⟩ 4400000 [⟨20, true, false⟩, ⟨30, false, false⟩, ⟨30, false, false⟩] = some [880000, 1320000, 1320000] ∧
+    gekuerzt ⟨2026, 1, 1⟩ 4400000 [⟨20, true, false⟩, ⟨40, false, false⟩, ⟨30, false, false⟩] = none ∧
+    gekuerzt ⟨2026, 1, 1⟩ 4400000 [⟨40, false, false⟩, ⟨30, false, false⟩, ⟨20, false, true⟩] = some [1760000, 1320000, 440000] ∧
+    gekuerzt ⟨2026, 1, 1⟩ 4400000 [⟨40, false, false⟩, ⟨40, false, false⟩, ⟨20, false, true⟩] = some [1760000, 1760000, 0] ∧
+    gekuerzt ⟨2026, 1, 1⟩ 4400000 [⟨40, false, false⟩, ⟨40, false, false⟩, ⟨20, false, false⟩, ⟨20, false, true⟩] =
+      some [1408000, 1408000, 704000, 0] ∧
+    gekuerzt ⟨2026, 1, 1⟩ 1000000 [⟨60, false, false⟩, ⟨10, false, true⟩, ⟨20, false, true⟩] =
+      some [600000, 66666, 133333] ∧
+    gekuerzt ⟨2026, 1, 1⟩ 1000000 [⟨10, false, true⟩, ⟨10, false, true⟩] = some [100000, 100000] ∧
+    gekuerzt ⟨1987, 12, 31⟩ 4400000 [⟨20, false, false⟩] = none ∧
     festeGrundlage true = 1705765 ∧ festeGrundlage false = 852818 := by decide
 
 /-- Die ersten gerechneten Tage der §§ 218 bis 220. -/
 theorem asvg_218_stichtage :
     waisenrente ⟨1979, 1, 1⟩ .ja (Kindeseigenschaft.ohneGrund 17) false false .nein = .ja ∧
-    elternGeschwisterAnspruch ⟨1973, 1, 1⟩ .ja .ja .ja = .ja ∧
-    gekuerzt ⟨1988, 1, 1⟩ 1000000 [⟨40, false⟩] = some [400000] := by decide
+    elternGeschwisterAnspruch ⟨1973, 1, 1⟩ .eltern .ja .ja .ja .ja = .ja ∧
+    gekuerzt ⟨1988, 1, 1⟩ 1000000 [⟨40, false, false⟩] = some [400000] := by decide
 
 /-- § 220: Gekürzt wird erst über 80 v. H.; die beiden Lesarten von ‚Hiebei‘ liefern bei einer geschiedenen Witwe
     verschiedene Beträge. -/
 theorem asvg_220_schwelle :
-    renten true 1000000 [⟨41, false⟩, ⟨40, false⟩] = [404938, 395061] ∧
-    renten true 1000000 [⟨40, false⟩, ⟨40, false⟩, ⟨20, true⟩] = [320000, 320000, 160000] ∧
-    renten false 1000000 [⟨40, false⟩, ⟨40, false⟩, ⟨20, true⟩] = [400000, 400000, 200000] := by decide
+    renten true 1000000 [⟨41, false, false⟩, ⟨40, false, false⟩] = [404938, 395061] ∧
+    renten true 1000000 [⟨40, false, false⟩, ⟨40, false, false⟩, ⟨20, true, false⟩] = [320000, 320000, 160000] ∧
+    renten false 1000000 [⟨40, false, false⟩, ⟨40, false, false⟩, ⟨20, true, false⟩] = [400000, 400000, 200000] := by decide
 
 end AustrianLawLean.ASVG.KinderElternUnfall218

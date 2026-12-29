@@ -141,11 +141,12 @@ def waehrendArbeitsunfaehigkeit (tag : Datum) (rentenanspruch arbeitsunfaehig kr
 
 /-- § 212 Abs 2 Satz 1 und 2: das Versehrtengeld je Tag in Cent (untere und obere Rundung): für nach dem ASVG
     Krankenversicherte in der Höhe des Krankengeldes nach § 141 (`krankengeld`), sonst der 60. Teil eines Zwölftels der
-    Bemessungsgrundlage.
+    Bemessungsgrundlage. Vor 2017 `none`.
     @key 10008147/p212/abs2/satz1
     @key 10008147/p212/abs2/satz2 -/
-def taeglich (krankenversichert : Bool) (krankengeld bgl : Nat) : Nat × Nat :=
-  if krankenversichert then (krankengeld, krankengeld) else (bgl / 720, (bgl + 719) / 720)
+def taeglich (tag : Datum) (krankenversichert : Bool) (krankengeld bgl : Nat) : Option (Nat × Nat) :=
+  if Datum.lt tag ⟨2017, 1, 1⟩ then none
+  else if krankenversichert then some (krankengeld, krankengeld) else some (bgl / 720, (bgl + 719) / 720)
 
 /-- § 212 Abs 2 Satz 3: § 208 gilt entsprechend (Ruhen bei Anstaltspflege).
     @key 10008147/p212/abs2/satz3 -/
@@ -183,11 +184,13 @@ def einmaligBetrag (jahr grad : Nat) : Option Nat :=
 
 /-- § 212 Abs 3 Satz 1 mit RS0123299: Anspruch auf das einmalige Versehrtengeld. `teilversichert`: nach § 8 Abs 1 Z 3 lit
     h, i oder l, außer in den Fällen des § 175 Abs 5 Z 2. Die Minderung von mindestens 20 v. H. muss über drei Monate nach
-    dem Eintritt hinaus bestehen (`letzterTag`) und nach Abschluss der Heilbehandlung (`gradNachBehandlung`).
+    dem Eintritt hinaus bestehen (`letzterTag`) und nach Abschluss der Heilbehandlung (`gradNachBehandlung`). Für
+    Versicherungsfälle vor 2017 `offen`.
     @key 10008147/p212/abs3/satz1 -/
-def einmaligAnspruch (teilversichert : Bool) (grad gradNachBehandlung : Nat) (versFall letzterTag : Datum) : Bool :=
-  teilversichert && decide (20 ≤ grad) && Datum.lt (Versehrtenrente.dreiMonateNach versFall) letzterTag &&
-    decide (20 ≤ gradNachBehandlung)
+def einmaligAnspruch (teilversichert : Bool) (grad gradNachBehandlung : Nat) (versFall letzterTag : Datum) : Wertung :=
+  if Datum.lt versFall ⟨2017, 1, 1⟩ then .offen
+  else Wertung.ofBool (teilversichert && decide (20 ≤ grad) && Datum.lt (Versehrtenrente.dreiMonateNach versFall) letzterTag &&
+    decide (20 ≤ gradNachBehandlung))
 
 /-- § 212 Abs 3 Satz 4: Auf eine Versehrtenrente aus demselben Versicherungsfall wird das Versehrtengeld angerechnet,
     soweit es übersteigt, was bei früherem Anfall der Rente bis zum Zeitpunkt des § 204 Abs 4 gebührt hätte
@@ -227,8 +230,9 @@ theorem asvg_212_kann :
 
 /-- § 212 Abs 2: Krankengeldhöhe für Versicherte, sonst Bemessungsgrundlage durch 720; Ruhen wie bei der Rente. -/
 theorem asvg_212_taeglich :
-    taeglich true 5000 3600000 = (5000, 5000) ∧ taeglich false 5000 3600000 = (5000, 5000) ∧
-    taeglich false 0 3600001 = (5000, 5001) ∧
+    taeglich ⟨2026, 1, 1⟩ true 5000 3600000 = some (5000, 5000) ∧ taeglich ⟨2026, 1, 1⟩ false 5000 3600000 = some (5000, 5000) ∧
+    taeglich ⟨2026, 1, 1⟩ false 0 3600001 = some (5000, 5001) ∧
+    taeglich ⟨2016, 12, 31⟩ false 0 3600001 = none ∧ taeglich ⟨2017, 1, 1⟩ true 1 0 = some (1, 1) ∧
     versehrtengeldRuht ⟨2026, 1, 1⟩ true 5000 3000 = some 2000 ∧
     versehrtengeldRuht ⟨2026, 1, 1⟩ false 5000 3000 = none := by decide
 
@@ -243,12 +247,13 @@ theorem asvg_212_stufen :
 
 /-- § 212 Abs 3 Satz 1: Anspruch nur bei Teilversicherung, 20 v. H. über drei Monate und danach. -/
 theorem asvg_212_anspruch :
-    einmaligAnspruch true 20 20 ⟨2026, 1, 15⟩ ⟨2026, 4, 16⟩ = true ∧
-    einmaligAnspruch true 20 20 ⟨2026, 1, 15⟩ ⟨2026, 4, 15⟩ = false ∧
-    einmaligAnspruch true 19 20 ⟨2026, 1, 15⟩ ⟨2026, 8, 1⟩ = false ∧
-    einmaligAnspruch true 20 19 ⟨2026, 1, 15⟩ ⟨2026, 8, 1⟩ = false ∧
-    einmaligAnspruch false 80 80 ⟨2026, 1, 15⟩ ⟨2026, 8, 1⟩ = false ∧
-    einmaligAnspruch true 40 40 ⟨2026, 1, 15⟩ ⟨2026, 8, 1⟩ = true ∧
+    einmaligAnspruch true 20 20 ⟨2026, 1, 15⟩ ⟨2026, 4, 16⟩ = .ja ∧
+    einmaligAnspruch true 20 20 ⟨2026, 1, 15⟩ ⟨2026, 4, 15⟩ = .nein ∧
+    einmaligAnspruch true 19 20 ⟨2026, 1, 15⟩ ⟨2026, 8, 1⟩ = .nein ∧
+    einmaligAnspruch true 20 19 ⟨2026, 1, 15⟩ ⟨2026, 8, 1⟩ = .nein ∧
+    einmaligAnspruch false 80 80 ⟨2026, 1, 15⟩ ⟨2026, 8, 1⟩ = .nein ∧
+    einmaligAnspruch true 40 40 ⟨2026, 1, 15⟩ ⟨2026, 8, 1⟩ = .ja ∧
+    einmaligAnspruch true 40 40 ⟨2016, 12, 31⟩ ⟨2026, 8, 1⟩ = .offen ∧ einmaligAnspruch true 40 40 ⟨2017, 1, 1⟩ ⟨2026, 8, 1⟩ = .ja ∧
     Versehrtenrente.anspruch true 40 12 = false := by decide
 
 /-- § 212 Abs 3 Satz 4: Angerechnet wird nur der Überschuss über das fiktiv Gebührende. -/

@@ -1,6 +1,7 @@
 import AustrianLawLean.ASVG.Rentenaenderung183
 import AustrianLawLean.ASVG.Unfallheilbehandlung189
 import AustrianLawLean.Grundlagen.Fristende
+import AustrianLawLean.Grundlagen.GrundverkehrFrist
 
 /-!
 # Anfall, Ruhen und vorläufige Versehrtenrente (§§ 204, 208, 209 ASVG)
@@ -42,6 +43,7 @@ Abgefragt am 29. Dezember 2026, Justiz (§ 204: 3 Treffer, § 208: 3, § 209: 16
 
 ## Spannungen
 
+* **Frühjahr 2020.** Eine eigene Regel des ASVG zu dieser Antragsfrist habe ich in den §§ 733, 734 und 736 bis 740 nicht gefunden. Ob § 2 1. COVID-19-JuBG oder das COVID-19-VwBG die Zweijahresfrist vom 22. März bis 30. April 2020 gehemmt hat, ist offen; berührte Anträge im Zeitraum der möglichen Verlängerung bleiben ohne Antwort.
 * **Beginn der 27. Woche.** Ob der Unfalltag zur ersten Woche zählt, sagt der Text nicht; der Anfall ist daher an diesem Tag offen (wie bei § 195 Abs 5 in `ASVG.Unfallheilbehandlung189`).
 * **Beginn des dritten Monats.** Ob Kalender- oder Fristmonate gemeint sind, sagt der Text nicht; zwischen dem gleichnamigen Tag zwei Monate nach dem Eintritt und dem 1. des dritten folgenden Kalendermonats ist der Anfall offen.
 
@@ -173,16 +175,20 @@ def ruht (tag : Datum) (anstaltspflegeWegenFolgen : Bool) (rente vorher : Nat) :
 
 /-! ## § 209: vorläufige Rente und Gesamtvergütung -/
 
-/-- § 209 Abs 1 Satz 1: Muss während der ersten zwei Jahre eine vorläufige Rente gewährt werden, weil die Höhe der
+/-- § 209 Abs 1 Satz 1: Muss während der ersten zwei Jahre eine vorläufige Rente gewährt werden? `anspruch203`: Die
+    Versehrtenrente gebührt dem Grunde nach (§ 203: Minderung über drei Monate hinaus mindestens 20 bzw. 50 v. H.); nur dann
+    kommt es darauf an, ob die Höhe der
     Dauerrente wegen noch nicht absehbarer Entwicklung der Folgen noch nicht feststellbar ist? Nach Ablauf der zwei Jahre
     ist eine Dauerrente festzustellen (`ASVG.Rentenaenderung183.neuBemessung`); am Jahrestag offen.
     @key 10008147/p209/abs1/satz1 -/
-def vorlaeufigPflicht (versFall tag : Datum) (nichtAbsehbar : Wertung) : Wertung :=
+def vorlaeufigPflicht (versFall tag : Datum) (anspruch203 nichtAbsehbar : Wertung) : Wertung :=
   if Datum.lt tag ⟨1977, 1, 1⟩ then .offen
-  else match Rentenaenderung183.nachJahrestag versFall 2 tag with
+  else
+    let v := Wertung.und anspruch203 nichtAbsehbar
+    match Rentenaenderung183.nachJahrestag versFall 2 tag with
     | .ja => .nein
-    | .nein => nichtAbsehbar
-    | .offen => if nichtAbsehbar = .nein then .nein else .offen
+    | .nein => v
+    | .offen => if v = .nein then .nein else .offen
 
 /-- Ergebnis einer Befugnis. -/
 inductive Befugnis where
@@ -200,18 +206,29 @@ def gesamtverguetung (nurVorlaeufigZuErwarten : Wertung) : Befugnis :=
   | .nein => .nichtGeregelt
   | .offen => .offen
 
+/-- Läuft eine Frist von `beginn` bis `ende` durch die Zeit vom 22. März bis 30. April 2020 (`Grundlagen.GrundverkehrFrist`)? -/
+def covidBeruehrt (beginn ende : Datum) : Bool :=
+  Datum.le beginn GrundverkehrFrist.covidEnde && Datum.le GrundverkehrFrist.covidBeginn ende
+
 /-- § 209 Abs 2 Satz 2: Ab wann gebührt die Rente nach Ablauf des abgefundenen Zeitraumes (`ende`, letzter Tag)? Bei Antrag
     innerhalb von zwei Jahren ab dem Folgetag, sonst ab dem Antragstag. Die Zweijahresfrist läuft ab dem Ende (Annahme);
-    ob ihr Ende auf einem freien Tag rückt, sagt die Regel `r` mit dem Kalender `k`. `none`: Der Antrag fällt zwischen die
-    beiden möglichen Enden, oder die Voraussetzungen des § 203 sind nicht bejaht.
+    ob ihr Ende auf einem freien Tag rückt, sagt die Regel `r` mit dem Kalender `k`. Lief die Frist durch die Zeit vom
+    22. März bis 30. April 2020, ist offen, ob eine Hemmung (40 Tage) sie verlängert hat (§ 2 1. COVID-19-JuBG, COVID-19-VwBG):
+    Ein Antrag nach dem gewöhnlichen, aber nicht nach dem um 40 Tage verlängerten Ende bleibt `none`. `none` auch: Der Antrag
+    fällt zwischen die beiden möglichen Enden, oder die Voraussetzungen des § 203 sind nicht bejaht.
     @key 10008147/p209/abs2/satz2 -/
 def renteNachVerguetung (r : Regel) (k : Fristkalender) (ende antrag : Datum) (voraussetzungen203 : Wertung) :
     Option Datum :=
   if voraussetzungen203 ≠ .ja then none
-  else match (r.ende k (Datum.toTag (Datum.plusJahre ende 2))).rechtzeitig (Datum.toTag antrag) with
+  else
+    let letzter := Datum.toTag (Datum.plusJahre ende 2)
+    match (r.ende k letzter).rechtzeitig (Datum.toTag antrag) with
     | .ja => some (Datum.folgetag ende)
-    | .nein => some antrag
     | .offen => none
+    | .nein =>
+      if covidBeruehrt ende (Datum.plusJahre ende 2) &&
+          decide ((r.ende k (letzter + 40)).rechtzeitig (Datum.toTag antrag) ≠ .nein) then none
+      else some antrag
 
 /-! ## Sätze -/
 
@@ -289,14 +306,17 @@ theorem asvg_208_ohne_vorbezug :
     ruht ⟨2026, 1, 1⟩ false 80000 0 = none ∧
     ruht ⟨1972, 12, 31⟩ true 80000 0 = none ∧ ruht ⟨1973, 1, 1⟩ true 80000 0 = some 80000 := by decide
 
-/-- § 209 Abs 1 Satz 1: vor dem zweiten Jahrestag zählt die Absehbarkeit, danach gibt es keine vorläufige Rente mehr. -/
+/-- § 209 Abs 1 Satz 1: vor dem zweiten Jahrestag zählen der Anspruch dem Grunde nach und die Absehbarkeit, danach gibt es keine vorläufige Rente mehr. -/
 theorem asvg_209_vorlaeufig :
-    vorlaeufigPflicht ⟨2025, 3, 1⟩ ⟨2027, 2, 28⟩ .ja = .ja ∧
-    vorlaeufigPflicht ⟨2025, 3, 1⟩ ⟨2027, 2, 28⟩ .nein = .nein ∧
-    vorlaeufigPflicht ⟨2025, 3, 1⟩ ⟨2027, 3, 1⟩ .ja = .offen ∧
-    vorlaeufigPflicht ⟨2025, 3, 1⟩ ⟨2027, 3, 1⟩ .nein = .nein ∧
-    vorlaeufigPflicht ⟨2025, 3, 1⟩ ⟨2027, 3, 2⟩ .ja = .nein ∧
-    vorlaeufigPflicht ⟨1975, 3, 1⟩ ⟨1976, 12, 31⟩ .ja = .offen ∧
+    vorlaeufigPflicht ⟨2025, 3, 1⟩ ⟨2027, 2, 28⟩ .ja .ja = .ja ∧
+    vorlaeufigPflicht ⟨2025, 3, 1⟩ ⟨2027, 2, 28⟩ .ja .nein = .nein ∧
+    vorlaeufigPflicht ⟨2025, 3, 1⟩ ⟨2027, 3, 1⟩ .ja .ja = .offen ∧
+    vorlaeufigPflicht ⟨2025, 3, 1⟩ ⟨2027, 3, 1⟩ .ja .nein = .nein ∧
+    vorlaeufigPflicht ⟨2025, 3, 1⟩ ⟨2027, 3, 2⟩ .ja .ja = .nein ∧
+    vorlaeufigPflicht ⟨2025, 3, 1⟩ ⟨2027, 2, 28⟩ .nein .ja = .nein ∧
+    vorlaeufigPflicht ⟨2025, 3, 1⟩ ⟨2027, 2, 28⟩ .offen .ja = .offen ∧
+    vorlaeufigPflicht ⟨2025, 3, 1⟩ ⟨2027, 3, 1⟩ .nein .ja = .nein ∧
+    vorlaeufigPflicht ⟨1975, 3, 1⟩ ⟨1976, 12, 31⟩ .ja .ja = .offen ∧
     gesamtverguetung .ja = .kann ∧ gesamtverguetung .nein = .nichtGeregelt ∧ gesamtverguetung .offen = .offen := by
   decide
 
@@ -308,7 +328,21 @@ theorem asvg_209_antragsfrist :
     renteNachVerguetung .avg33 Fristende.kalender2026 ⟨2024, 4, 30⟩ ⟨2026, 4, 30⟩ .offen = none := by
   decide
 
+set_option maxRecDepth 20000 in
+/-- Fristen durch das Frühjahr 2020: Zeitraum endet am 30. 4. 2019, die Frist rechnerisch am 30. 4. 2021 und läuft damit
+    durch die Zeit; ein Antrag knapp danach ist offen, ein viel späterer wirkt ab dem Antragstag. -/
+theorem asvg_209_covid :
+    renteNachVerguetung .avg33 Fristende.kalender2026 ⟨2019, 4, 30⟩ ⟨2021, 5, 14⟩ .ja = none ∧
+    renteNachVerguetung .avg33 Fristende.kalender2026 ⟨2019, 4, 30⟩ ⟨2021, 8, 2⟩ .ja = some ⟨2021, 8, 2⟩ ∧
+    renteNachVerguetung .avg33 Fristende.kalender2026 ⟨2019, 4, 30⟩ ⟨2021, 4, 30⟩ .ja = some ⟨2019, 5, 1⟩ ∧
+    renteNachVerguetung .avg33 Fristende.kalender2026 ⟨2019, 4, 30⟩ ⟨2021, 6, 9⟩ .ja = none ∧
+    renteNachVerguetung .avg33 Fristende.kalender2026 ⟨2019, 4, 30⟩ ⟨2021, 6, 10⟩ .ja = some ⟨2021, 6, 10⟩ ∧
+    renteNachVerguetung .avg33 Fristende.kalender2026 ⟨2018, 1, 10⟩ ⟨2020, 1, 20⟩ .ja = some ⟨2020, 1, 20⟩ ∧
+    renteNachVerguetung .avg33 Fristende.kalender2026 ⟨2018, 6, 1⟩ ⟨2020, 6, 10⟩ .ja = none ∧
+    covidBeruehrt ⟨2020, 4, 30⟩ ⟨2022, 4, 30⟩ = true ∧ covidBeruehrt ⟨2020, 5, 1⟩ ⟨2022, 5, 1⟩ = false ∧
+    covidBeruehrt ⟨2018, 3, 22⟩ ⟨2020, 3, 22⟩ = true ∧ covidBeruehrt ⟨2018, 3, 21⟩ ⟨2020, 3, 21⟩ = false := by decide
+
 /-- § 209 Abs 1: Der erste gerechnete Tag ist der 1. Jänner 1977. -/
-theorem asvg_209_stichtag : vorlaeufigPflicht ⟨1976, 1, 1⟩ ⟨1977, 1, 1⟩ .ja = .ja := by decide
+theorem asvg_209_stichtag : vorlaeufigPflicht ⟨1976, 1, 1⟩ ⟨1977, 1, 1⟩ .ja .ja = .ja := by decide
 
 end AustrianLawLean.ASVG.Rentenanfall204
