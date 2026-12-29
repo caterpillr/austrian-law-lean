@@ -1,4 +1,4 @@
-import AustrianLawLean.Grundlagen.Fristende
+import AustrianLawLean.Grundlagen.GrundverkehrFrist
 
 /-!
 # Tiroler Jagdgesetz 2004: Auskunft, Mitpächter, Unterverpachtung und Wildabschussvertrag (§§ 18 Abs 2, 19, 20a)
@@ -26,6 +26,12 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 § 18 Abs 2 gilt ab 1. April 2022, § 19 ab 1. Juli 2004, § 20a ab 1. Oktober 2015. Die Übergangsbestimmungen (§ 69)
 enthalten dazu keine Regel. Vor dem jeweiligen Beginn: `none`.
+
+## Frühjahr 2020
+
+Die Vorlage nach Aufforderung (§ 20a Abs 2) und die Vierwochenfrist der Behörde sind Fristen in einem Verwaltungsverfahren:
+§ 1 Abs 1 und § 2 Abs 1 Z 2 COVID-19-VwBG (`NOR40222502`, `NOR40222503`) können sie verlängert haben. Ein sonst verspäteter
+oder abgelaufener Tag bis dahin ist `offen`. Die Auskunft nach § 18 Abs 2 gibt es erst seit 2022.
 
 ## Rechtsprechung
 
@@ -144,22 +150,35 @@ def uebertragungZulaessig (am : Datum) (u : Uebertragung) (ohneEinfluss para11st
     | _ => .nein
 
 /-- @key 10000088/p20a/abs2/satz2 Ist der angeforderte Vertrag rechtzeitig vorgelegt? Binnen einer Woche nach der Aufforderung;
-    Verfahrensfrist nach § 33 Abs 2 AVG. `none` vor dem 1. Oktober 2015. -/
-def vorlageRechtzeitig (aufgefordert vorgelegt : Datum) : Option Bool :=
+    Verfahrensfrist nach § 33 Abs 2 AVG. Lief sie im Frühjahr 2020, ist ein sonst verspäteter Tag bis zum verlängerten Ende
+    `offen` (§ 1 Abs 1 COVID-19-VwBG). `none` vor dem 1. Oktober 2015. -/
+def vorlageRechtzeitig (aufgefordert vorgelegt : Datum) : Option Wertung :=
   if Datum.lt aufgefordert ⟨2015, 10, 1⟩ || Datum.lt vorgelegt aufgefordert then none
-  else some (Datum.le vorgelegt (fristendeAvg33 (aufgefordert.plusTage 7)))
+  else
+    let ende := aufgefordert.plusTage 7
+    some (Grundlagen.GrundverkehrFrist.offenBis (Wertung.ofBool (Datum.le vorgelegt (fristendeAvg33 ende)))
+      (Grundlagen.GrundverkehrFrist.beruehrt2020 aufgefordert ende)
+      (Grundlagen.GrundverkehrFrist.endeAvgOderArt5
+        (Grundlagen.GrundverkehrFrist.spaeter (Grundlagen.GrundverkehrFrist.verlaengertAntrag aufgefordert ende) (Datum.plusTage ⟨2020, 5, 1⟩ 7)))
+      vorgelegt)
 
 /-- @key 10000088/p20a/abs2/satz2 Gilt die Vorlage des Wildabschussvertrags als bestätigt? Keine Versagung bis zum Ablauf von vier
     Wochen nach Einlangen des vollständigen Vertrags; danach ist die Aussetzung nicht mehr zulässig. Bei freiem letzten Tag
-    offen zwischen rechnerischem und verschobenem Ende. `none` vor dem 1. Oktober 2015. -/
+    offen zwischen rechnerischem und verschobenem Ende. Lief die Frist im Frühjahr 2020, ist bis zum verlängerten Ende offen,
+    ob sie abgelaufen war und ob eine Versagung noch rechtzeitig kam (§ 1 Abs 1, § 2 Abs 1 Z 2 COVID-19-VwBG). `none` vor dem
+    1. Oktober 2015. -/
 def alsBestaetigt (einlangen am : Datum) (versagtAm : Option Datum) : Option Wertung :=
   if Datum.lt einlangen ⟨2015, 10, 1⟩ then none
   else
     let ende := einlangen.plusTage 28
+    let inFrist : Datum → Wertung := fun t =>
+      Grundlagen.GrundverkehrFrist.offenBis (rechtzeitigMitOderOhneVerschiebung ende t) (Grundlagen.GrundverkehrFrist.beruehrt2020 einlangen ende)
+        (Grundlagen.GrundverkehrFrist.endeMitOderOhne
+          (Grundlagen.GrundverkehrFrist.spaeter (Grundlagen.GrundverkehrFrist.verlaengertEntscheidung einlangen ende) (Datum.plusTage ⟨2020, 5, 1⟩ 28))) t
     let versagt : Wertung := match versagtAm with
       | none => .nein
-      | some v => rechtzeitigMitOderOhneVerschiebung ende v
-    let abgelaufen : Wertung := (rechtzeitigMitOderOhneVerschiebung ende am).nicht
+      | some v => inFrist v
+    let abgelaufen : Wertung := (inFrist am).nicht
     some (abgelaufen.und versagt.nicht)
 
 /-! ## Sätze -/
@@ -173,9 +192,10 @@ theorem uebertragung_nie_zulaessig (am : Datum) (u : Uebertragung) (h : u ≠ .a
 theorem versagung_hindert (einlangen am v : Datum) (h : Datum.lt einlangen ⟨2015, 10, 1⟩ = false)
     (hv : rechtzeitigMitOderOhneVerschiebung (einlangen.plusTage 28) v = .ja) :
     alsBestaetigt einlangen am (some v) = some .nein := by
+  have hn : ∀ a : Wertung, a.und Wertung.ja.nicht = .nein := by intro a; cases a <;> rfl
   unfold alsBestaetigt
-  simp only [h, hv, Bool.false_eq_true, ↓reduceIte]
-  cases (rechtzeitigMitOderOhneVerschiebung (einlangen.plusTage 28) am).nicht <;> rfl
+  simp only [h, hv, Bool.false_eq_true, ↓reduceIte, Grundlagen.GrundverkehrFrist.offenBis]
+  exact congrArg some (hn _)
 
 /-! ## Beispiele -/
 
@@ -207,7 +227,7 @@ example : uebertragungZulaessig ⟨2026, 1, 1⟩ .jagdschutz false false .nein .
   uebertragung_nie_zulaessig _ _ (by decide) _ _ _ _
 
 /-- Aufforderung Freitag, 5. Juni 2026: Ende Freitag, 12. Juni. -/
-example : vorlageRechtzeitig ⟨2026, 6, 5⟩ ⟨2026, 6, 12⟩ = some true ∧ vorlageRechtzeitig ⟨2026, 6, 5⟩ ⟨2026, 6, 13⟩ = some false ∧
+example : vorlageRechtzeitig ⟨2026, 6, 5⟩ ⟨2026, 6, 12⟩ = some .ja ∧ vorlageRechtzeitig ⟨2026, 6, 5⟩ ⟨2026, 6, 13⟩ = some .nein ∧
     vorlageRechtzeitig ⟨2026, 6, 5⟩ ⟨2026, 6, 4⟩ = none := by decide +kernel
 
 /-- Einlangen Montag, 1. Juni 2026: vier Wochen enden am Montag, 29. Juni (Peter und Paul ist kein Feiertag in Tirol). -/
@@ -218,5 +238,19 @@ example : alsBestaetigt ⟨2026, 6, 1⟩ ⟨2026, 6, 30⟩ none = some .ja ∧ a
 
 example : alsBestaetigt ⟨2026, 6, 1⟩ ⟨2026, 8, 1⟩ (some ⟨2026, 6, 10⟩) = some .nein :=
   versagung_hindert _ _ _ (by decide) (by decide +kernel)
+
+/-- Aufforderung am 16. März 2020: Die Woche endete am 23. März; eine Vorlage am 6. April ist offen, am 11. Mai verspätet. -/
+example : vorlageRechtzeitig ⟨2020, 3, 16⟩ ⟨2020, 4, 6⟩ = some .offen ∧
+    vorlageRechtzeitig ⟨2020, 3, 16⟩ ⟨2020, 5, 11⟩ = some .nein := by decide +kernel
+
+/-- Einlangen am 16. März 2020: Am 20. April ist offen, ob der Vertrag schon als bestätigt gilt, am 2. Juni gilt er so. -/
+example : alsBestaetigt ⟨2020, 3, 16⟩ ⟨2020, 4, 20⟩ none = some .offen ∧
+    alsBestaetigt ⟨2020, 3, 16⟩ ⟨2020, 6, 2⟩ none = some .ja := by decide +kernel
+
+/-- Grenztage 2020 und der Geltungsbeginn am 1. Oktober 2015. -/
+example : vorlageRechtzeitig ⟨2020, 3, 16⟩ ⟨2020, 5, 8⟩ = some .offen ∧ vorlageRechtzeitig ⟨2020, 3, 16⟩ ⟨2020, 5, 9⟩ = some .nein ∧
+    alsBestaetigt ⟨2020, 3, 16⟩ ⟨2020, 5, 29⟩ none = some .offen ∧ alsBestaetigt ⟨2020, 3, 16⟩ ⟨2020, 5, 30⟩ none = some .ja ∧
+    vorlageRechtzeitig ⟨2015, 10, 1⟩ ⟨2015, 10, 1⟩ = some .ja ∧ vorlageRechtzeitig ⟨2015, 9, 30⟩ ⟨2015, 10, 1⟩ = none := by
+  decide +kernel
 
 end AustrianLawLean.TirJagdG.Pachtbindung

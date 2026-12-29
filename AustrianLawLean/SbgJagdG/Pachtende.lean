@@ -1,4 +1,4 @@
-import AustrianLawLean.Grundlagen.Fristende
+import AustrianLawLean.Grundlagen.GrundverkehrFrist
 
 /-!
 # Salzburger Jagdgesetz 1993: Ende der Pacht, Auflösung, frei werdende Jagden und Eigenjagd (§§ 36 bis 40)
@@ -21,6 +21,14 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 § 37 lit j (Mindestabschuss) und die Antragsbefugnis „f bis j“ gelten seit 16. Oktober 2019, davor gab es nur a bis i.
 `aufloesbar` und `eigenjagdZuVersteigern` sagen vor diesem Tag `none`. Verträge vor 1994: § 161 Abs 5.
+
+## Frühjahr 2020
+
+Die Anzeige an die Jagdbehörde nach § 38 Abs 1 kann nach § 1 Abs 1 oder § 2 Abs 1 Z 1 COVID-19-VwBG (`NOR40222502`,
+`NOR40222503`) verlängert worden sein; das ist nicht entschieden, ein sonst verspäteter Tag bis dahin ist offen. Nicht
+geändert: Die Erklärungen nach § 36 Abs 1 und 2 gehen an die Jagdkommission als Verpächterin und sind keine Fristen eines
+Verwaltungsverfahrens oder Anträge an eine Behörde. Die zwei Wochen für den Jagdleiter (§ 38 Abs 1 Satz 2, `jagdleiterBis`)
+sind nur als Kalendertag gerechnet.
 
 ## Rechtsprechung
 
@@ -52,6 +60,7 @@ namespace AustrianLawLean.SbgJagdG.Pachtende
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Fristende (rechtzeitigAvgOderArt5)
+open AustrianLawLean.Grundlagen.GrundverkehrFrist (offenBis beruehrt2020 verlaengertAntrag spaeter)
 
 /-- §§ 37 und 40 in der geltenden Fassung. -/
 def seit2019 : Datum := ⟨2019, 10, 16⟩
@@ -141,13 +150,17 @@ Abrundungs- und Austauschflächen). Versteigert wird, wenn der bestätigte Besch
 vier Monaten (ab Erlöschen bzw. Rechtskraft, `beginn`) angezeigt wird; `beschluss` ist der Tag der Anzeige. Gefragt wird
 nach Ablauf der vier Monate: `none` heißt, dass innerhalb der Frist keine Anzeige erfolgte. `bestaetigt`: Der angezeigte
 Beschluss der Jagdkommission ist von den Grundeigentümern bestätigt (§ 30); ohne Bestätigung wird versteigert. Ergebnis
-`none`: Die Rechtzeitigkeit ist offen. -/
+`none`: Die Rechtzeitigkeit ist offen, auch bei einer sonst verspäteten Anzeige, wenn die vier Monate ins Frühjahr 2020
+fielen (§§ 1 und 2 COVID-19-VwBG). -/
 def nachEnde (beginn : Datum) (beschluss : Option Datum) (bestaetigt : Bool) : Option Verfahren :=
   match beschluss with
   | none => some .versteigerung
   | some b =>
     if !bestaetigt then some .versteigerung else
-    match rechtzeitigAvgOderArt5 (Datum.plusMonate beginn 4) b with
+    let ende := Datum.plusMonate beginn 4
+    match offenBis (rechtzeitigAvgOderArt5 ende b) (beruehrt2020 beginn ende)
+        (AustrianLawLean.Grundlagen.GrundverkehrFrist.endeAvgOderArt5
+          (spaeter (verlaengertAntrag beginn ende) (Datum.plusMonate ⟨2020, 5, 1⟩ 4))) b with
     | .ja => some .uebereinkommen
     | .nein => some .versteigerung
     | .offen => none
@@ -234,5 +247,12 @@ example : eigenjagdZuVersteigern ⟨2026, 1, 1⟩ .g true .ja = some .ja ∧
     eigenjagdZuVersteigern ⟨2026, 1, 1⟩ .g false .nein = some .nein ∧
     eigenjagdZuVersteigern ⟨2026, 1, 1⟩ .d true .ja = some .nein ∧
     eigenjagdZuVersteigern ⟨2019, 10, 15⟩ .g true .ja = none := by decide
+
+/-- § 38 Abs 1: Ende am 10. Jänner 2020. Eine Anzeige am 20. Mai 2020 ist offen (die vier Monate fielen ins Frühjahr 2020),
+eine am 2. September 2020 zu spät. -/
+example : nachEnde ⟨2020, 1, 10⟩ (some ⟨2020, 5, 20⟩) true = none ∧
+    nachEnde ⟨2020, 1, 10⟩ (some ⟨2020, 9, 2⟩) true = some .versteigerung := by decide +kernel
+
+example : nachEnde ⟨2020, 1, 10⟩ (some ⟨2020, 9, 1⟩) true = none := by decide +kernel
 
 end AustrianLawLean.SbgJagdG.Pachtende

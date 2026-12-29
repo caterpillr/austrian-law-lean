@@ -40,7 +40,7 @@ ist hier nicht modelliert.
 
 ## Befunde
 
-* **Enthaltungen kippen Mehrheiten (`enthaltung_zaehlt_als_nein`).**
+* **Enthaltungen kippen Mehrheiten (`enthaltung_zaehlt_als_nein_tir`).**
 * **Eine Viertelstunde ersetzt das Quorum nur mit Hinweis in der Einladung (`ohne_hinweis_kein_quorum`).**
 * **Am dritten Jahrestag der Tat darf die Disziplinarstrafe noch verhängt werden (`verjaehrung_am_jahrestag`).**
 
@@ -59,7 +59,7 @@ ist hier nicht modelliert.
   (bei § 59 Abs 3 die Erweislichkeit der Rechtswidrigkeit und ihr Einfluss auf das Ergebnis).
 -/
 
--- Modultabelle: Tiroler Fischereigesetz 2020 §§ 44, 47, 48, 51, 52, 54 bis 56, 59 (Verband: Quoren, Disziplinarrecht) | `enthaltung_zaehlt_als_nein`, `ohne_hinweis_kein_quorum`
+-- Modultabelle: Tiroler Fischereigesetz 2020 §§ 44, 47, 48, 51, 52, 54 bis 56, 59 (Verband: Quoren, Disziplinarrecht) | `enthaltung_zaehlt_als_nein_tir`, `ohne_hinweis_kein_quorum`
 
 namespace AustrianLawLean.TirFischG
 
@@ -113,7 +113,7 @@ example : bezirksversammlungBekanntgemacht ⟨2026, 3, 1⟩ ⟨2026, 3, 16⟩ �
 /-- § 47 Abs 4: Mehrheit der abgegebenen Stimmen; Enthaltung gilt als Ablehnung, leere Zettel zählen nicht. -/
 def angenommen (ja' nein' enthaltung : Nat) : Bool := decide (nein' + enthaltung < ja')
 
-theorem enthaltung_zaehlt_als_nein : angenommen 5 4 0 = true ∧ angenommen 5 4 1 = false := by decide
+theorem enthaltung_zaehlt_als_nein_tir : angenommen 5 4 0 = true ∧ angenommen 5 4 1 = false := by decide
 
 example : angenommen 5 5 0 = false := by decide
 

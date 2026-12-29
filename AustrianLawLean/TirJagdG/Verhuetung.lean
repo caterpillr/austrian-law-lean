@@ -32,7 +32,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 §§ 52, 52b, 52c und 52d gelten in der modellierten Fassung ab 1. April 2026 (LGBl Nr 17/2026). § 69 Abs 9 lässt ältere
 Verordnungen der Bezirksverwaltungsbehörden nach § 52b Abs 1 außer Kraft treten. Vor dem 1. April 2026: `none`. Die Hilfsprädikate `antragsberechtigt` und
-`befugt` und die Datumsrechnung `beiratFristende` haben keinen Stichtag; sie gehören zur selben Fassung.
+`befugt` und die Datumsrechnung `beiratFristende` haben keinen Stichtag; sie gehören zur selben Fassung. Die Unterbrechungen
+der Fristen im Frühjahr 2020 (COVID-19-VwBG) spielen daher keine Rolle.
 
 ## Rechtsprechung
 

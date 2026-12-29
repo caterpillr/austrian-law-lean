@@ -1,4 +1,4 @@
-import AustrianLawLean.Grundlagen.Fristende
+import AustrianLawLean.Grundlagen.GrundverkehrFrist
 
 /-!
 # Salzburger Jagdgesetz 1993: Neufeststellung, Teilung, Jagdeinschluss, Vorpachtrecht und Abrundung (§§ 15 bis 18)
@@ -28,6 +28,13 @@ Das Gesetz trat am 1. Jänner 1994 in Kraft (§ 161 Abs 1). Jede Funktion mit `s
 zitierten Fassung und sagt davor `none`; die früheren Fassungen (etwa § 17 Abs 3 vor dem 16. Oktober 2019) sind nicht
 modelliert. § 17 Abs 3 einer früheren Fassung hat der VfGH aufgehoben (VfSlg 15.579/1999; VwGH 2000/03/0246).
 
+## Frühjahr 2020
+
+Die Zweimonatsfrist der Behörde nach § 18 Abs 1 kann nach § 1 Abs 1 oder § 2 Abs 1 Z 2 COVID-19-VwBG (`NOR40222502`,
+`NOR40222503`) verlängert worden sein; ein sonst zu später Tag bis dahin ist `offen`. Der Antrag nach § 17 Abs 1 endet am
+30. Juni vor der nächsten Jagdperiode (2024 und 2033) und berührt 2020 nicht. Das Alter des Grundbuchauszugs (§ 15 Abs 2) ist
+keine Frist, in der jemand handeln muss.
+
 ## Rechtsprechung
 
 Abfrage der Rechtssätze des VwGH unter „JagdG Slbg 1993“ am 28. Dezember 2026.
@@ -53,11 +60,11 @@ Wirkung während der laufenden Periode zu, wenn alle betroffenen Jagdgebietsinha
 
 ## Befunde
 
-* **Ein Jagdeinschluss beginnt unter 115 ha** (`einschluss_grenze`), und dieselbe Zahl ist die Untergrenze für die
+* **Ein Jagdeinschluss beginnt unter 115 ha** (`einschluss_grenze_sbg`), und dieselbe Zahl ist die Untergrenze für die
   Abrundung (`abrundung_grenze`).
 * **Zwei gleich starke Bewerber lässt das Modell offen** (`vorpacht_gleichstand`): § 17 Abs 3a entscheidet nach Anteil,
-  dann nach der längeren Grenze; sind beide gleich, löst der Text den Fall nicht eindeutig (auch nicht sein Auffangsatz
-  nach der Länge der Grenze).
+  dann nach der längeren Grenze, und als letzten Maßstab wieder nach der Länge der Grenze. Sind beide gleich, löst auch er
+  nichts. Ob dann ein Dritter mit längerer Grenze zum Zug kommt, der den Anteil nicht erreicht, lässt das Modell offen.
 * **Der Antrag auf Änderung des Vorpachtrechts am 30. Juni 2033** (ein Donnerstag) wirkt für die am 31. Dezember 2033
   endende Periode noch für die
   nächste (`vorpachtantrag_grenze`, **Lesart**: sechs Monate vor Ablauf sind 1. Juli bis 31. Dezember).
@@ -73,13 +80,14 @@ Wirkung während der laufenden Periode zu, wenn alle betroffenen Jagdgebietsinha
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 15 bis 18 Salzburger Jagdgesetz 1993 (Teilung, Jagdeinschluss, Vorpachtrecht, Abrundung) | `einschluss_grenze`, `vorpacht_gleichstand`
+-- Modultabelle: §§ 15 bis 18 Salzburger Jagdgesetz 1993 (Teilung, Jagdeinschluss, Vorpachtrecht, Abrundung) | `einschluss_grenze_sbg`, `vorpacht_gleichstand`
 
 namespace AustrianLawLean.SbgJagdG.Jagdgebiet
 
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Fristende (argKalender Fristfunktion rechtzeitigMitOderOhneVerschiebung)
+open AustrianLawLean.Grundlagen.GrundverkehrFrist (offenBis beruehrt2020 endeMitOderOhne verlaengertEntscheidung spaeter)
 
 /-- Ab wann die Fassungen von 2015 und 2019 gelten. -/
 def seit2015 : Datum := ⟨2015, 3, 1⟩
@@ -180,15 +188,18 @@ def mindestmassGewahrt (gebiete : List (Nat × Nat)) : Bool :=
   gebiete.all fun g => decide (1150000 ≤ g.2) || decide (g.1 ≤ g.2)
 
 /-- § 18 Abs 1: Die Jagdbehörde kann eine angezeigte Vereinbarung bei Verstoß gegen Abs 3 binnen zwei Monaten für
-ungültig erklären (**Lesart**: Beginn mit dem Einlangen der Anzeige). `nein`, wenn kein Verstoß vorliegt. -/
+ungültig erklären (**Lesart**: Beginn mit dem Einlangen der Anzeige). `nein`, wenn kein Verstoß vorliegt. Lief die Frist
+im Frühjahr 2020, ist ein sonst zu später Tag bis zum verlängerten Ende `offen` (§ 1 Abs 1, § 2 Abs 1 Z 2 COVID-19-VwBG). -/
 def ungueltigErklaerungNochMoeglich (angezeigt heute : Datum) (gebiete : List (Nat × Nat)) : Wertung :=
+  let ende := Datum.plusMonate angezeigt 2
   (Wertung.ofBool !(mindestmassGewahrt gebiete)).und
-    (rechtzeitigMitOderOhneVerschiebung (Datum.plusMonate angezeigt 2) heute)
+    (offenBis (rechtzeitigMitOderOhneVerschiebung ende heute) (beruehrt2020 angezeigt ende)
+      (endeMitOderOhne (spaeter (verlaengertEntscheidung angezeigt ende) (Datum.plusMonate ⟨2020, 5, 1⟩ 2))) heute)
 
 /-! ## Sätze und Beispiele -/
 
 /-- § 17 Abs 2: Bei 115 ha ist es kein Einschluss mehr, bei 114 ha schon. -/
-theorem einschluss_grenze : jagdeinschluss 114 true false = true ∧ jagdeinschluss 115 true false = false := by decide
+theorem einschluss_grenze_sbg : jagdeinschluss 114 true false = true ∧ jagdeinschluss 115 true false = false := by decide
 
 /-- Ohne Umschließung und ohne Gemeindegrenze gibt es keinen Einschluss, wie klein die Fläche auch ist. -/
 theorem einschluss_braucht_umgrenzung (ha : Nat) : jagdeinschluss ha false false = false := by simp [jagdeinschluss]
@@ -259,5 +270,12 @@ example : laufendePeriodeOffen ⟨2026, 1, 1⟩ false [true, true] = some .ja �
 example : ungueltigErklaerungNochMoeglich ⟨2026, 1, 9⟩ ⟨2026, 3, 9⟩ [(2000000, 1000000), (4000000, 5000000)] = .ja ∧
     ungueltigErklaerungNochMoeglich ⟨2026, 1, 9⟩ ⟨2026, 3, 10⟩ [(2000000, 1000000), (4000000, 5000000)] = .nein ∧
     ungueltigErklaerungNochMoeglich ⟨2026, 1, 9⟩ ⟨2026, 2, 1⟩ [(3000000, 2000000), (4000000, 5000000)] = .nein := by decide +kernel
+
+/-- § 18 Abs 1: Anzeige am 10. Februar 2020, die zwei Monate endeten am 10. April. Am 20. April ist offen, ob die Behörde
+noch eingreifen kann, am 2. Juli (nach zwei Monaten ab dem 1. Mai) nicht mehr. -/
+example : ungueltigErklaerungNochMoeglich ⟨2020, 2, 10⟩ ⟨2020, 4, 20⟩ [(2000000, 1000000)] = .offen ∧
+    ungueltigErklaerungNochMoeglich ⟨2020, 2, 10⟩ ⟨2020, 7, 2⟩ [(2000000, 1000000)] = .nein := by decide +kernel
+
+example : ungueltigErklaerungNochMoeglich ⟨2020, 2, 10⟩ ⟨2020, 7, 1⟩ [(2000000, 1000000)] = .offen := by decide +kernel
 
 end AustrianLawLean.SbgJagdG.Jagdgebiet

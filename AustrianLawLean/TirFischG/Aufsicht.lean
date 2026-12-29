@@ -33,7 +33,7 @@ Justiz zu ‚FischereiG Tir 2020‘ und ‚Tiroler Fischereigesetz 2020‘).
 
 ## Befunde
 
-* **Getilgte Verurteilung schadet nicht (`getilgt_schadet_nicht`).**
+* **Getilgte Verurteilung schadet nicht (`getilgt_schadet_nicht_tir`).**
 * **§ 39 Abs 2 lit b verlangt die österreichische Staatsbürgerschaft (`ohne_staatsbuergerschaft_nicht`, ausgewiesen);** ob Unionsrecht anderes
   verlangt, ist hier nicht geprüft.
 
@@ -50,7 +50,7 @@ Die Funktionen ohne Datum (§ 43) beschreiben nur das geltende Recht.
 * § 39 Abs 1 (Pflicht zur Bestellung, gemeinsames Organ), Abs 5 (Selbstausübung), Abs 6 und 7; § 40 Abs 2 bis 4 und 6; § 41 (Beauftragte); § 43 Abs 2 bis 6.
 -/
 
--- Modultabelle: Tiroler Fischereigesetz 2020 §§ 39, 40, 43 (Aufsichtsorgan: Eignung, Bestätigung, Befugnisse) | `getilgt_schadet_nicht`
+-- Modultabelle: Tiroler Fischereigesetz 2020 §§ 39, 40, 43 (Aufsichtsorgan: Eignung, Bestätigung, Befugnisse) | `getilgt_schadet_nicht_tir`
 
 namespace AustrianLawLean.TirFischG
 
@@ -95,7 +95,7 @@ def musterOrgan : Aufsichtsbewerber :=
   { geburt := ⟨1980, 1, 1⟩, oesterreicher := true, tirolerKarte := true, ersteHilfe := true, geeignet := ja, pruefung := true, altNachweis := false,
     regelmaessig := ja, strafe := none, aufloesung := none, verurteiltLitC := false, getilgtOderBeschraenkt := false }
 
-theorem getilgt_schadet_nicht :
+theorem getilgt_schadet_nicht_tir :
     aufsichtVoraussetzungen { musterOrgan with verurteiltLitC := true, getilgtOderBeschraenkt := true } ⟨2026, 6, 1⟩ = some ja ∧
     aufsichtVoraussetzungen { musterOrgan with verurteiltLitC := true } ⟨2026, 6, 1⟩ = some nein := by decide +kernel
 

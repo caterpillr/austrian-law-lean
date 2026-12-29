@@ -21,9 +21,8 @@ theorem frage_ktn_verzicht_bedingung :
 
 /-- **Frage:** Ein Gemeinderat in Kärnten hat vom 10. Jänner bis 10. März 2027 ohne triftigen Grund alle Sitzungen versäumt, obwohl
 ihn der Bürgermeister schriftlich unter Hinweis auf die Folgen zum Erscheinen aufgefordert hat. Hat er damit sein Mandat verloren?
-**Antwort:** Nein. Nach dem Modell ist der Grund für einen Mandatsverlust gegeben, verloren ist das Mandat aber erst, wenn es der
-Verfassungsgerichtshof auf Antrag des Gemeinderates für verlustig erklärt (der zweite Teil des Satzes folgt aus der Definition nach
-§ 30 Abs 2). -/
+**Antwort:** Nein. Der Grund für den Verlust liegt vor, das Mandat ist aber erst verloren, wenn der Verfassungsgerichtshof es
+auf Antrag des Gemeinderates für verlustig erklärt. -/
 theorem frage_ktn_fehlen :
     AustrianLawLean.KtnAGO.Mandate.verlustGrund ⟨2027, 3, 11⟩ AustrianLawLean.KtnAGO.Mandate.musterFern = some .ja ∧
     AustrianLawLean.KtnAGO.Mandate.mandatEndet false false false false false = false := by decide +kernel
@@ -37,15 +36,16 @@ theorem frage_ktn_erste_sitzung :
 
 /-- **Frage:** Ist in Kärnten ein Ausschuss mit drei Mitgliedern zulässig, in dem eine Partei mit Anspruch auf einen Sitz im
 Gemeindevorstand nicht vertreten ist, ohne dass er erweitert wird?
-**Antwort:** Nein. Der Ausschuss ist um ein Mitglied dieser Partei zu erweitern, außer es ist der Kontrollausschuss. -/
+**Antwort:** Nein. Der Ausschuss ist um ein Mitglied dieser Partei zu erweitern, außer es ist der Kontrollausschuss. Stand bis
+28. Februar 2027. -/
 theorem frage_ktn_ausschuss_erweitern :
     AustrianLawLean.KtnAGO.Ausschuesse.erweiterung false [1, 2] [1] = [2] ∧
     AustrianLawLean.KtnAGO.Ausschuesse.erweiterung true [1, 2] [1] = [] := by decide
 
 /-- **Frage:** Kann in Kärnten die Partei des Bürgermeisters den Obmann des Kontrollausschusses vorschlagen, wenn noch eine zweite
 Partei im Gemeinderat sitzt?
-**Antwort:** Nein. Sie hat nach § 26 Abs 3 in keinem Fall Anspruch darauf, außer sie ist die einzige Partei. Gilt für die Fassung bis
-28. Februar 2027 (im Modell am 1. Juni 2026). -/
+**Antwort:** Nein. Sie hat nach § 26 Abs 3 in keinem Fall Anspruch darauf, außer sie ist die einzige Partei. Stand bis
+28. Februar 2027. -/
 theorem frage_ktn_obmann_kontrolle (ps : List AustrianLawLean.KtnAGO.Ausschuesse.Partei) (i : Nat) (hn : 2 ≤ ps.length)
     (h : AustrianLawLean.KtnAGO.Ausschuesse.obmann ⟨2026, 6, 1⟩ ps = some (.zusteht i)) :
     ∃ p ∈ ps, p.id = i ∧ p.buergermeisterpartei = false :=
@@ -59,8 +59,8 @@ theorem frage_ktn_haftung_uebertragen :
       { AustrianLawLean.KtnAGO.Ausschuesse.musterAufgabe with art := .haftung } .ja = some .nein := by decide +kernel
 
 /-- **Frage:** Sie sind Gemeinderat in Kärnten und Obmann zweier Ausschüsse. Bekommen Sie dafür das vierfache Sitzungsgeld?
-**Antwort:** Nein. Haben Sie keinen Anspruch auf einen Bezug, bekommen Sie als Obmann das Doppelte (im Modell für die Sitzung Ihres
-Ausschusses), auch wenn Sie mehrere Obmannfunktionen ausüben; mit Anspruch auf einen Bezug gebührt gar kein Sitzungsgeld. -/
+**Antwort:** Nein. Haben Sie keinen Anspruch auf einen Bezug, bekommen Sie als Obmann das Doppelte für die Sitzung Ihres
+Ausschusses, auch wenn Sie mehrere Obmannfunktionen ausüben; mit Anspruch auf einen Bezug gebührt gar kein Sitzungsgeld. -/
 theorem frage_ktn_sitzungsgeld_obmann :
     AustrianLawLean.KtnAGO.Fragerecht.sitzungsgeld ⟨2026, 1, 1⟩ 10000 .ausschussObmann false true = some 20000 := by
   decide +kernel

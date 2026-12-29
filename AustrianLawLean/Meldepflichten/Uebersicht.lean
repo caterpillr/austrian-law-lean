@@ -84,6 +84,7 @@ import AustrianLawLean.SbgGVBG.Freistellung
 import AustrianLawLean.OoeJagdG.Abschuss
 import AustrianLawLean.VbgJagdG.Abschuss
 import AustrianLawLean.SbgFischG.Bewirtschaftung
+import AustrianLawLean.TirFischG.Schutz
 import AustrianLawLean.VbgFischG.Erlaubnis
 import AustrianLawLean.NOeFwG.Rauchfang
 import AustrianLawLean.NOeSHAG.Ansprueche
@@ -905,5 +906,11 @@ theorem haus_pflegeeinrichtung_ooe :
     OoeSHG.Einrichtungen.meldungRechtzeitig .aufnahme ⟨2027, 3, 1⟩ ⟨2027, 1, 5⟩ = some .nein ∧
     OoeSHG.Einrichtungen.meldungRechtzeitig .einstellung ⟨2027, 6, 1⟩ ⟨2027, 3, 9⟩ = some .ja ∧
     OoeSHG.Einrichtungen.meldungRechtzeitig .einstellung ⟨2027, 6, 1⟩ ⟨2027, 3, 10⟩ = some .nein := by decide +kernel
+
+/-- Fangmeldung in Tirol: Wer eine Jahreslizenz hat, meldet die entnommenen Tiere bis 15. Jänner des Folgejahres (§ 20 Abs 4 Tir.
+Fischereigesetz 2020). -/
+theorem fischen_jahreslizenz_tir :
+    TirFischG.jahreslizenzMeldung 2026 ⟨2027, 1, 15⟩ = some .ja ∧
+    TirFischG.jahreslizenzMeldung 2026 ⟨2027, 1, 16⟩ = some .nein := by decide +kernel
 
 end AustrianLawLean.Meldepflichten.Uebersicht

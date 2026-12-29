@@ -1,4 +1,4 @@
-import AustrianLawLean.Grundlagen.Fristende
+import AustrianLawLean.Grundlagen.GrundverkehrFrist
 
 /-!
 # Salzburger Jagdgesetz 1993: Verpachtung der Gemeinschaftsjagd, Versteigerung, freies Übereinkommen, Kaution und Pachtzins (§§ 28 bis 34)
@@ -29,6 +29,20 @@ Funktionen mit `stichtag` rechnen nur ab dem Beginn der zitierten Fassung (1. M�
 wurden, richten sich nach dem Jagdgesetz 1977 (§ 161 Abs 5); das Modell meint nur spätere. Die Fristfunktionen antworten für
 Anlässe vor dem 1. März 2015 mit `offen`: Die früheren Fassungen der §§ 28 und 30 bis 34 wurden nicht gelesen.
 
+## Frühjahr 2020
+
+§ 1 Abs 1 COVID-19-VwBG (`NOR40222502`) unterbrach in anhängigen Verwaltungsverfahren laufende Fristen bis 30. April 2020;
+§ 2 Abs 1 Z 1 (`NOR40222503`) rechnet die Zeit vom 22. März bis 30. April 2020 nicht in Fristen für verfahrenseinleitende
+Anträge ein. Ob die folgenden Schritte darunter fallen, ist nicht entschieden: Widerspruch, Antrag auf Unwirksamerklärung,
+Anzeige des neuen Beschlusses, Vorlage des Vertrags und des geänderten Vertrags, Beschwerde gegen die Anteile. Ein sonst
+verspäteter Tag bis zum verlängerten Ende (spätestens das ab dem 1. Mai neu gerechnete) ist dort `offen`
+(`unterbrechung2020`).
+
+Nicht geändert: Die Kaution (§ 32), der Pachtzins und die Nachzahlung (§ 33) sind Zahlungen an die Jagdkommission als
+Verpächterin, also weder Fristen eines Verwaltungsverfahrens noch Anträge. Die zurückberechneten Termine der §§ 28 Abs 2 und
+30 Abs 1 liegen vor der jeweils nächsten Jagdperiode (1. Jänner 2025 und 2034) und berühren 2020 nicht. Das Begehren der
+kleinen Anteile (§ 34 Abs 3) wird nicht gerechnet, sondern eingegeben.
+
 ## Rechtsprechung
 
 Abfrage der Rechtssätze des VwGH unter „JagdG Slbg 1993“ am 28. Dezember 2026. VwGH 99/03/0012, ECLI:AT:VWGH:1999:1999030012.X01:
@@ -39,10 +53,10 @@ bis 34: keine Treffer.
 ## Befunde
 
 * **Genau die Hälfte reicht zum Verhindern:** Widerspricht die Hälfte der Eigentümer oder gehört den Widersprechenden die
-  Hälfte der Fläche, gilt die Zustimmung nicht als erteilt (`widerspruch_haelfte`).
+  Hälfte der Fläche, gilt die Zustimmung nicht als erteilt (`widerspruch_haelfte_sbg`).
 * **Schweigen ist Zustimmung** (`schweigen_ist_zustimmung`).
 * **Nach einer erfolglosen Versteigerung wird der Ausrufpreis halbiert** (`ausrufpreis_halbiert`).
-* **Seit 2025 verfallen nicht behobene Anteile unter 7 € statt unter 4 €** (`verfall_grenze`).
+* **Seit 2025 verfallen nicht behobene Anteile unter 7 € statt unter 4 €** (`verfall_grenze_sbg`).
 
 ## Nicht modelliert
 
@@ -55,7 +69,7 @@ bis 34: keine Treffer.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 28 bis 34 Salzburger Jagdgesetz 1993 (Versteigerung, freies Übereinkommen, Kaution, Pachtzins) | `widerspruch_haelfte`, `ausrufpreis_halbiert`
+-- Modultabelle: §§ 28 bis 34 Salzburger Jagdgesetz 1993 (Versteigerung, freies Übereinkommen, Kaution, Pachtzins) | `widerspruch_haelfte_sbg`, `ausrufpreis_halbiert`
 
 namespace AustrianLawLean.SbgJagdG.Verpachtung
 
@@ -70,6 +84,15 @@ def seit2025 : Datum := ⟨2025, 1, 1⟩
 
 /-- Für Anlässe vor der gelesenen Fassung sagt das Modell nichts. -/
 def ab2015 (anlass : Datum) (w : Wertung) : Wertung := if Datum.lt anlass seit2015 then .offen else w
+
+open AustrianLawLean.Grundlagen.GrundverkehrFrist (offenBis beruehrt2020 verlaengertAntrag spaeter)
+
+/-- Frühjahr 2020 (§ 1 Abs 1 und § 2 Abs 1 Z 1 COVID-19-VwBG): Läuft eine Frist, die am `ereignis` beginnt und rechnerisch
+am `ende` endet, in den 22. März bis 30. April 2020, wird aus `nein` ein `offen`, solange `tag` nicht nach dem verlängerten
+Ende liegt. `neu` ist das Ende einer ab dem 1. Mai 2020 neu laufenden Frist. -/
+def unterbrechung2020 (ereignis ende neu tag : Datum) (w : Wertung) : Wertung :=
+  offenBis w (beruehrt2020 ereignis ende)
+    (AustrianLawLean.Grundlagen.GrundverkehrFrist.endeAvgOderArt5 (spaeter (verlaengertAntrag ereignis ende) neu)) tag
 
 /-- Frist einer Leistung aus dem Pachtverhältnis: § 903 ABGB bzw. Art 5 EuFrÜb (**Lesart**: zivilrechtliche Frist; beim
 Karfreitag offen). -/
@@ -146,16 +169,19 @@ def zustimmungErteilt (w : Widerspruch) : Bool :=
 /-- § 30 Abs 2 Satz 2 und Abs 3: Widerspruch binnen vier Wochen ab Kundmachung (**Lesart**: Ende nach § 33 AVG oder Art 5
 EuFrÜb). -/
 def widerspruchRechtzeitig (kundmachung eingebracht : Datum) : Wertung :=
-  ab2015 kundmachung (rechtzeitigAvgOderArt5 (Datum.plusTage kundmachung 28) eingebracht)
+  ab2015 kundmachung (unterbrechung2020 kundmachung (Datum.plusTage kundmachung 28) (Datum.plusTage ⟨2020, 5, 1⟩ 28) eingebracht
+    (rechtzeitigAvgOderArt5 (Datum.plusTage kundmachung 28) eingebracht))
 
 /-- § 30 Abs 4 Satz 1 und 2: Antrag auf Unwirksamerklärung: nur ein Grundeigentümer, der Widerspruch erhoben hat (VwGH
 99/03/0012), binnen vier Wochen ab der Kundmachung der Feststellung. -/
 def unwirksamerklaerungAntrag (widersprochen : Bool) (feststellung antrag : Datum) : Wertung :=
-  ab2015 feststellung ((Wertung.ofBool widersprochen).und (rechtzeitigAvgOderArt5 (Datum.plusTage feststellung 28) antrag))
+  ab2015 feststellung ((Wertung.ofBool widersprochen).und (unterbrechung2020 feststellung (Datum.plusTage feststellung 28)
+    (Datum.plusTage ⟨2020, 5, 1⟩ 28) antrag (rechtzeitigAvgOderArt5 (Datum.plusTage feststellung 28) antrag)))
 
 /-- § 30 Abs 4 Satz 3: neuer Beschluss binnen zwölf Wochen nach Rechtskraft des Unwirksamerklärungsbescheids. -/
 def neuerBeschlussRechtzeitig (rechtskraft angezeigt : Datum) : Wertung :=
-  ab2015 rechtskraft (rechtzeitigAvgOderArt5 (Datum.plusTage rechtskraft 84) angezeigt)
+  ab2015 rechtskraft (unterbrechung2020 rechtskraft (Datum.plusTage rechtskraft 84) (Datum.plusTage ⟨2020, 5, 1⟩ 84) angezeigt
+    (rechtzeitigAvgOderArt5 (Datum.plusTage rechtskraft 84) angezeigt))
 
 /-! ## Vertrag, Kaution, Pachtzins (§§ 31 bis 33) -/
 
@@ -166,11 +192,13 @@ def vereinbarungWirksam (stichtag : Datum) (schriftlich : Bool) : Option Wertung
 
 /-- § 31 Abs 2: Vorlage binnen vier Wochen nach Unterfertigung. -/
 def vertragVorgelegtRechtzeitig (unterfertigt vorgelegt : Datum) : Wertung :=
-  ab2015 unterfertigt (rechtzeitigAvgOderArt5 (Datum.plusTage unterfertigt 28) vorgelegt)
+  ab2015 unterfertigt (unterbrechung2020 unterfertigt (Datum.plusTage unterfertigt 28) (Datum.plusTage ⟨2020, 5, 1⟩ 28) vorgelegt
+    (rechtzeitigAvgOderArt5 (Datum.plusTage unterfertigt 28) vorgelegt))
 
 /-- § 31 Abs 4: Ein geänderter Vertrag binnen drei Monaten ab dem Auftrag. -/
 def geaenderterVertragRechtzeitig (auftrag vorgelegt : Datum) : Wertung :=
-  ab2015 auftrag (rechtzeitigAvgOderArt5 (Datum.plusMonate auftrag 3) vorgelegt)
+  ab2015 auftrag (unterbrechung2020 auftrag (Datum.plusMonate auftrag 3) (Datum.plusMonate ⟨2020, 5, 1⟩ 3) vorgelegt
+    (rechtzeitigAvgOderArt5 (Datum.plusMonate auftrag 3) vorgelegt))
 
 /-- § 32 Abs 1: Die Kaution (ein Jahrespachtzins) ist binnen vier Wochen nach Abschluss zu leisten. -/
 def kautionRechtzeitig (abschluss geleistet : Datum) : Wertung :=
@@ -216,12 +244,13 @@ def anteilVerfaellt (stichtag : Datum) (anteilCent : Nat) (begehrtRechtzeitig : 
 
 /-- § 34 Abs 3 Satz 1: Beschwerde gegen die Anteile binnen acht Wochen ab der Kundmachung. -/
 def anteilBeschwerdeRechtzeitig (kundmachung eingebracht : Datum) : Wertung :=
-  ab2015 kundmachung (rechtzeitigAvgOderArt5 (Datum.plusTage kundmachung 56) eingebracht)
+  ab2015 kundmachung (unterbrechung2020 kundmachung (Datum.plusTage kundmachung 56) (Datum.plusTage ⟨2020, 5, 1⟩ 56) eingebracht
+    (rechtzeitigAvgOderArt5 (Datum.plusTage kundmachung 56) eingebracht))
 
 /-! ## Sätze und Beispiele -/
 
 /-- § 30 Abs 2: Schon die Hälfte der Eigentümer oder die Hälfte der Fläche verhindert die Zustimmung, ein Weniger nicht. -/
-theorem widerspruch_haelfte :
+theorem widerspruch_haelfte_sbg :
     zustimmungErteilt ⟨10, 5, 100, 0⟩ = false ∧ zustimmungErteilt ⟨10, 4, 100, 50⟩ = false ∧
     zustimmungErteilt ⟨10, 4, 100, 49⟩ = true := by decide
 
@@ -276,12 +305,44 @@ example : vereinbarungWirksam ⟨2026, 1, 1⟩ false = some .nein ∧ vereinbaru
     rueckstellungFaellig ⟨2026, 12, 31⟩ = ⟨2027, 6, 30⟩ := by decide +kernel
 
 /-- § 34 Abs 3: 6,99 € verfallen (seit 2025), 7 € nicht; 2024 galt die Grenze 4 €. -/
-theorem verfall_grenze :
+theorem verfall_grenze_sbg :
     anteilVerfaellt ⟨2025, 1, 1⟩ 699 false = some true ∧ anteilVerfaellt ⟨2025, 1, 1⟩ 700 false = some false ∧
     anteilVerfaellt ⟨2024, 12, 31⟩ 399 false = some true ∧ anteilVerfaellt ⟨2024, 12, 31⟩ 400 false = some false := by
   decide
 example : anteilVerfaellt ⟨2026, 1, 1⟩ 100 true = some false ∧ anteilVerfaellt ⟨2014, 1, 1⟩ 100 false = none ∧
     anteilBeschwerdeRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 4, 27⟩ = .ja ∧
     anteilBeschwerdeRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 4, 28⟩ = .nein := by decide +kernel
+
+/-- Kundmachung am 2. März 2020: Die vier Wochen endeten am 30. März, mitten im Frühjahr 2020. Ein Widerspruch am 2. April ist
+offen, auch noch am 29. Mai (vier Wochen ab dem 1. Mai), am 2. Juni nicht mehr. Ebenso die anderen Verfahrensschritte. -/
+example : widerspruchRechtzeitig ⟨2020, 3, 2⟩ ⟨2020, 4, 2⟩ = .offen ∧ widerspruchRechtzeitig ⟨2020, 3, 2⟩ ⟨2020, 5, 29⟩ = .offen ∧
+    widerspruchRechtzeitig ⟨2020, 3, 2⟩ ⟨2020, 6, 2⟩ = .nein ∧ unwirksamerklaerungAntrag true ⟨2020, 3, 2⟩ ⟨2020, 4, 2⟩ = .offen ∧
+    unwirksamerklaerungAntrag false ⟨2020, 3, 2⟩ ⟨2020, 4, 2⟩ = .nein ∧ vertragVorgelegtRechtzeitig ⟨2020, 3, 2⟩ ⟨2020, 4, 2⟩ = .offen ∧
+    geaenderterVertragRechtzeitig ⟨2019, 12, 30⟩ ⟨2020, 4, 2⟩ = .offen ∧ neuerBeschlussRechtzeitig ⟨2020, 1, 7⟩ ⟨2020, 4, 2⟩ = .offen ∧
+    anteilBeschwerdeRechtzeitig ⟨2020, 2, 3⟩ ⟨2020, 4, 2⟩ = .offen ∧ kautionRechtzeitig ⟨2020, 3, 2⟩ ⟨2020, 4, 2⟩ = .nein := by
+  decide +kernel
+
+/-- Letzte Tage der neu ab dem 1. Mai 2020 gerechneten Fristen: bis dahin offen, danach verspätet. -/
+example : vertragVorgelegtRechtzeitig ⟨2020, 3, 2⟩ ⟨2020, 5, 29⟩ = .offen ∧ vertragVorgelegtRechtzeitig ⟨2020, 3, 2⟩ ⟨2020, 5, 30⟩ = .nein ∧
+    geaenderterVertragRechtzeitig ⟨2019, 12, 30⟩ ⟨2020, 8, 3⟩ = .offen ∧ geaenderterVertragRechtzeitig ⟨2019, 12, 30⟩ ⟨2020, 8, 4⟩ = .nein ∧
+    neuerBeschlussRechtzeitig ⟨2020, 1, 7⟩ ⟨2020, 7, 24⟩ = .offen ∧ neuerBeschlussRechtzeitig ⟨2020, 1, 7⟩ ⟨2020, 7, 25⟩ = .nein ∧
+    anteilBeschwerdeRechtzeitig ⟨2020, 2, 3⟩ ⟨2020, 6, 26⟩ = .offen ∧ anteilBeschwerdeRechtzeitig ⟨2020, 2, 3⟩ ⟨2020, 6, 27⟩ = .nein := by
+  decide +kernel
+
+/-- Außerhalb 2020: am letzten Tag rechtzeitig, am Tag danach nicht. -/
+example : vertragVorgelegtRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 30⟩ = .ja ∧ vertragVorgelegtRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 31⟩ = .nein ∧
+    geaenderterVertragRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 6, 2⟩ = .ja ∧ geaenderterVertragRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 6, 3⟩ = .nein ∧
+    neuerBeschlussRechtzeitig ⟨2026, 3, 3⟩ ⟨2026, 5, 26⟩ = .ja ∧ neuerBeschlussRechtzeitig ⟨2026, 3, 3⟩ ⟨2026, 5, 27⟩ = .nein ∧
+    anteilBeschwerdeRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 4, 27⟩ = .ja ∧ anteilBeschwerdeRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 4, 28⟩ = .nein := by
+  decide +kernel
+
+/-- Fristen, die an einem Dienstag oder Mittwoch enden: ein Tag weniger oder mehr ändert das Ergebnis. -/
+example : widerspruchRechtzeitig ⟨2026, 3, 3⟩ ⟨2026, 3, 31⟩ = .ja ∧ widerspruchRechtzeitig ⟨2026, 3, 3⟩ ⟨2026, 4, 1⟩ = .nein ∧
+    unwirksamerklaerungAntrag true ⟨2026, 3, 3⟩ ⟨2026, 3, 31⟩ = .ja ∧ unwirksamerklaerungAntrag true ⟨2026, 3, 3⟩ ⟨2026, 4, 1⟩ = .nein ∧
+    vertragVorgelegtRechtzeitig ⟨2026, 3, 3⟩ ⟨2026, 3, 31⟩ = .ja ∧ vertragVorgelegtRechtzeitig ⟨2026, 3, 3⟩ ⟨2026, 4, 1⟩ = .nein ∧
+    neuerBeschlussRechtzeitig ⟨2026, 3, 4⟩ ⟨2026, 5, 27⟩ = .ja ∧ neuerBeschlussRechtzeitig ⟨2026, 3, 4⟩ ⟨2026, 5, 28⟩ = .nein ∧
+    anteilBeschwerdeRechtzeitig ⟨2026, 3, 3⟩ ⟨2026, 4, 28⟩ = .ja ∧ anteilBeschwerdeRechtzeitig ⟨2026, 3, 3⟩ ⟨2026, 4, 29⟩ = .nein ∧
+    unwirksamerklaerungAntrag true ⟨2020, 3, 2⟩ ⟨2020, 5, 29⟩ = .offen ∧ unwirksamerklaerungAntrag true ⟨2020, 3, 2⟩ ⟨2020, 5, 30⟩ = .nein := by
+  decide +kernel
 
 end AustrianLawLean.SbgJagdG.Verpachtung

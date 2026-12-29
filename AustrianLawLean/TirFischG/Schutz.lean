@@ -38,7 +38,7 @@ Justiz zu ‚FischereiG Tir 2020‘ und ‚Tiroler Fischereigesetz 2020‘).
 
 ## Befunde
 
-* **Invasive Arten auch nicht durch Anordnung (`invasiv_nie`,** ausgewiesen: folgt unmittelbar aus der Definition).
+* **Invasive Arten auch nicht durch Anordnung (`invasiv_nie_tir`,** ausgewiesen: folgt unmittelbar aus der Definition).
 * **Die Ausnahme des § 33 Abs 8 erfasst den ganzen Katalog (`untersuchung_nicht_erfasst`):** Sie nimmt die Abs 1 bis 6 aus, also
   auch die Verbote von Sprengstoffen und Giften und eine Verordnung nach Abs 4, nicht aber eine nach Abs 9; ob andere Gesetze sie verbieten, sagt das Modell nicht.
 * **Nach vier Wochen ohne Untersagung darf ausgesetzt werden (`schweigen_erlaubt_besatz`).**
@@ -141,12 +141,12 @@ def musterBesatz : Besatz :=
     zuchtOderAngelteich := false }
 
 /-- § 21 Abs 4: Invasive Arten sind auch bei Anordnung oder Bewilligung unzulässig. -/
-theorem invasiv_nie (b : Besatz) (tag : Datum) (h : b.art = .invasiv) (ht : vorInkrafttreten tag = false) :
+theorem invasiv_nie_tir (b : Besatz) (tag : Datum) (h : b.art = .invasiv) (ht : vorInkrafttreten tag = false) :
     aussetzenErlaubt b tag = some nein := by
   simp [aussetzenErlaubt, ht, h]
 
 example : aussetzenErlaubt { musterBesatz with art := .invasiv, angeordnet := true, bewilligt := true } ⟨2026, 6, 1⟩ =
-    some nein := invasiv_nie _ _ rfl (by decide +kernel)
+    some nein := invasiv_nie_tir _ _ rfl (by decide +kernel)
 
 theorem schweigen_erlaubt_besatz :
     aussetzenErlaubt musterBesatz ⟨2026, 3, 30⟩ = some nein ∧ aussetzenErlaubt musterBesatz ⟨2026, 3, 31⟩ = some ja := by
