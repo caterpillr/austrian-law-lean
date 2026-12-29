@@ -64,3 +64,6 @@ Die dort genannten Funde sind im Diff behoben. 1.1 und 2.1 oben stehen dort nich
 |---|---|
 | Karenz nach vollendeten zehn Jahren dürfte den Termin nicht verschieben | Docstring von `aufzahlungAb`: `nichtZaehlend` zählt nur Monate vor Vollendung der zehn Jahre. |
 | `leitungCent`, `integrationCent` nennen für spätere Jahre die Beträge 2026 | unverändert; der Docstring sagt es. |
+
+Schlussprüfung vor dem PR: Der Docstring von `Erfahrungsanstieg.stufe_zwei_beispiel` nannte den 1. Juli 2030, der Satz beweist den 1. Jänner 2030 (richtig nach
+§ 123 Abs 3 Satz 2); Docstring berichtigt. Das Zitat aus § 86 Abs 1 trägt jetzt seine Dokumentnummer.

@@ -5,8 +5,8 @@ import AustrianLawLean.TirEUBAG.Fristen
 # Fragen: Fristen bei Anerkennung und Dienstleistung in Vorarlberg und Tirol
 
 Beispielfragen an die Module `VbgLDBG.Fristen` und `TirEUBAG.Fristen`. Die Antworten gelten im Modell, Fassung am
-29. Dezember 2026 (Geltungsbeginn je Gesetz im Kopf der Module). Ob § 33 Abs 2 AVG bei Fristen der Behörde das Ende an einem
-freien Tag verschiebt, lässt das Modell offen.
+29. Dezember 2026 (Geltungsbeginn je Gesetz im Kopf der Module). Endet eine
+Entscheidungsfrist an einem Samstag, Sonntag oder Feiertag, zählt der nächste Werktag (§ 33 Abs 2 AVG).
 
 Keine Rechtsauskunft. Siehe README.
 -/

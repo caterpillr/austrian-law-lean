@@ -441,6 +441,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-26",
       "dateien": [
+        "AustrianLawLean/TirGVBG/Erfahrungsanstieg.lean",
         "AustrianLawLean/TirGVBG/Karenz.lean",
         "AustrianLawLean/TirGVBG/Vorrueckung.lean"
       ]

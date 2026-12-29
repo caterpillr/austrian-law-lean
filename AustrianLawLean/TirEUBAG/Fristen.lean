@@ -74,7 +74,7 @@ def entscheidungRechtzeitig (vollstaendig tag : Datum) : Option Wertung :=
 /-- § 8 Abs 6 (Bestätigung des Einlangens „längstens … innerhalb eines Monats“, Frist der Behörde). -/
 def einlangenBestaetigt (einlangen tag : Datum) : Option Wertung :=
   abFassung inkraft einlangen
-    (AustrianLawLean.Grundlagen.GrundverkehrFrist.behoerdenfrist einlangen (einlangen.plusMonate 1) tag)
+    (AustrianLawLean.Berufsanerkennung.verfahrensfrist einlangen (einlangen.plusMonate 1) tag)
 
 /-- § 9 Abs 2: die Behörde hat dem Antragsteller die Gelegenheit zur Ergänzungsprüfung innerhalb von sechs Monaten nach
     der Anerkennung zu geben. Gerechnet als Frist der Behörde (Lesart; `anerkennung` ist der Tag des Bescheids). Ob der
@@ -120,10 +120,10 @@ example : entscheidungRechtzeitig ⟨2026, 1, 15⟩ ⟨2026, 5, 15⟩ = some .ja
     entscheidungRechtzeitig ⟨2026, 1, 15⟩ ⟨2026, 5, 16⟩ = some .nein := by
   decide +kernel
 
-/-- Beispiel (Verschiebung): Vier Monate ab dem 10. Jänner 2026 enden am Sonntag, dem 10. Mai 2026; am 11. Mai bleibt es
-    offen, am 12. Mai ist es verspätet. -/
+/-- Beispiel (Verschiebung): Vier Monate ab dem 10. Jänner 2026 enden am Sonntag, dem 10. Mai 2026; am 11. Mai ist es
+    noch rechtzeitig (§ 33 Abs 2 AVG), am 12. Mai verspätet. -/
 example : entscheidungRechtzeitig ⟨2026, 1, 10⟩ ⟨2026, 5, 10⟩ = some .ja ∧
-    entscheidungRechtzeitig ⟨2026, 1, 10⟩ ⟨2026, 5, 11⟩ = some .offen ∧
+    entscheidungRechtzeitig ⟨2026, 1, 10⟩ ⟨2026, 5, 11⟩ = some .ja ∧
     entscheidungRechtzeitig ⟨2026, 1, 10⟩ ⟨2026, 5, 12⟩ = some .nein := by
   decide +kernel
 

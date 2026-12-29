@@ -62,3 +62,9 @@ Alt 1 (Fiktion ohne Eingabe): als Voraussetzung vertretbar, aber unvollständig 
 | Zweite Verlängerung schloss nicht an ein auf den Werktag gerücktes Ende an (Klasse 2) | `Berufsanerkennung.ausstellungRechtzeitig` verschiebt vor jeder Verlängerung; Beispiel 29. Mai 2026. |
 | Vorgehen nach Fristablauf hätte die Fiktion verneint (Klasse 2) | Eingabe heißt `vorgegangenInFrist` und ist so beschrieben (`ausstellungFiktivVbg`, `ausstellungFiktivTir`). |
 | Modulkopf Vorarlberg nannte eine Voreinstellung, die es nicht gibt | berichtigt |
+
+## Schlussprüfung vor dem PR
+
+| Fund | Was geschah |
+|---|---|
+| Fund 8: Der Kopf nannte Ra 2018/14/0286, das Modell blieb trotzdem `offen`; `WKlG.Verfahren` folgt dem Rechtssatz schon | umgesetzt: `Berufsanerkennung.verfahrensfrist` verschiebt an Samstag, Sonntag und Feiertag; Karfreitag und 24. Dezember bleiben `offen`. Beispiele, Fragenkopf und Befund angepasst. Die beiden Fristen des Tiroler § 9 bleiben bei `behoerdenfrist`. |

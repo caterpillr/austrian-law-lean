@@ -14,12 +14,13 @@ die Stichtage jedes Gesetzes stehen in dessen Modul.
 * **Monate (Annahme).** Gezählt werden vollendete Monate. Die Frist endet am Tag mit derselben Zahl im Zielmonat;
   fehlt er (31. Jänner plus ein Monat), am letzten Tag dieses Monats (`Datum.plusMonate`). Der Tag des Ereignisses
   zählt nicht mit. Die Landesgesetze sagen dazu nichts; ob § 32 AVG gilt, ist nicht geprüft.
-* **Freier Endtag.** Die Landesgesetze schweigen dazu, ob ein Ende auf einen Samstag, Sonntag oder Feiertag nach
-  § 33 Abs 2 AVG auf den nächsten Werktag rückt. Bei Fristen der Behörde (`behoerdenfrist`) rechnet das Modell beides und
-  lässt den Tag dazwischen `offen`. Bei Parteifristen (`antragsfrist`) rücken Samstag, Sonntag und Feiertag nach beiden
-  Regeln auf den Werktag; der Karfreitag und der 24. Dezember bleiben offen.
-  Der VwGH hat für Verfahrensfristen entschieden: Ra 2018/14/0286 (Erkenntnis vom 28. 3. 2019) »Mangels gegenteiliger gesetzlicher Anordnung, gilt diese Bestimmung auch für von der Behörde einzuhaltende Fristen« (Wortlaut im Rechtssatz). Danach rückt auch das Ende einer Behördenfrist. Das Modell setzt das noch nicht um: Es lässt den Tag
-  dazwischen `offen` und gibt dort kein Ergebnis gegen den Rechtssatz aus.
+* **Freier Endtag.** Die Landesgesetze schweigen dazu, ob ein Ende auf einem Samstag, Sonntag oder Feiertag auf den
+  nächsten Werktag rückt. Für Fristen im Verwaltungsverfahren gilt § 33 Abs 2 AVG, nach dem VwGH auch für die Behörde:
+  Ra 2018/14/0286 (Erkenntnis vom 28. 3. 2019, zu einem anderen Verfahren) »Mangels gegenteiliger gesetzlicher Anordnung, gilt diese Bestimmung auch für von der Behörde einzuhaltende Fristen«.
+  Das Modell folgt dem (`verfahrensfrist`, wie `WKlG.Verfahren`): Samstag, Sonntag und Feiertag rücken. Der Karfreitag und
+  der 24. Dezember bleiben `offen`, weil Art 5 EuFrÜb dort anders ausgeht. Dasselbe gilt für Parteifristen (`antragsfrist`).
+  Keine Fristen im Verfahren sind die beiden des Tiroler § 9 (Ergänzungsprüfung, Absolvierung): Dort bleibt die
+  Verschiebung `offen` (`behoerdenfrist`).
 * **Frühjahr 2020.** Das COVID-19-Verwaltungsrechtliche Begleitgesetz verlängert oder unterbricht Fristen um die Zeit vom
   22. März bis 30. April 2020. `Grundlagen.GrundverkehrFrist` gibt in diesen Fällen bis zum spätesten verlängerten Ende `offen`.
 * **Verlängerung.** Ob und wie oft die Behörde verlängert hat, ist eine Tatsache und wird eingegeben. Beim Europäischen
@@ -43,7 +44,6 @@ antwortet vor diesem Tag mit `none`. Die Funktionen hier rechnen nur die Frist a
 
 ## Nicht modelliert
 
-* Die Verschiebung des Endes einer Behördenfrist nach Ra 2018/14/0286 (oben).
 * Wortlaut der Anträge und Mängel (AVG § 13 Abs 3): die Entscheidungsfrist beginnt mit dem mängelfreien Antrag,
   das Modell nimmt dieses Datum als Eingabe.
 
@@ -54,7 +54,7 @@ namespace AustrianLawLean.Berufsanerkennung
 
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
-open AustrianLawLean.Grundlagen.GrundverkehrFrist (behoerdenfrist antragsfrist spaetestesEnde)
+open AustrianLawLean.Grundlagen.GrundverkehrFrist (spaetestesEnde offenBis beruehrt2020 endeMitOderOhne verlaengertEntscheidung)
 
 /-- Die Antwort `x` gilt nur, wenn der Stichtag (der Tag, an dem der Antrag vorliegt oder einlangt) nicht vor dem
     Inkrafttreten der angewendeten Fassung liegt; sonst `none` (kein Modell für diesen Fall). -/
@@ -65,21 +65,29 @@ def abFassung {α : Type} (inkraft stichtag : Datum) (x : α) : Option α :=
 def entscheidungsEnde (vollstaendig : Datum) (monate : Nat) : Datum :=
   vollstaendig.plusMonate monate
 
+/-- Eine Frist der Behörde im Verwaltungsverfahren, die am `ereignis` beginnt und rechnerisch am `ende` abläuft: Ist sie am Tag
+    `tag` noch offen (`ja`)? Samstag, Sonntag und Feiertag rücken auf den nächsten Werktag (§ 33 Abs 2 AVG, VwGH Ra 2018/14/0286);
+    Karfreitag und 24. Dezember bleiben `offen`. Frühjahr 2020 wie in `behoerdenfrist` (§ 2 Abs 1 Z 2 COVID-19-VwBG). -/
+def verfahrensfrist (ereignis ende tag : Datum) : Wertung :=
+  offenBis ((Fristende.endeAvgOderArt5 ende).rechtzeitig tag.toTag) (beruehrt2020 ereignis ende)
+    (endeMitOderOhne (verlaengertEntscheidung ereignis ende)) tag
+
 /-- Ob die Behörde am Tag `tag` rechtzeitig (`ja`) entschieden hat, wenn die Frist von `monate` Monaten ab
     `vollstaendig` läuft. Ist eine Verlängerung ausgesprochen (`verlaengert`), ist das neue Ende nicht festgelegt
-    (Angemessenheit, Begründung): bis zum ursprünglichen Ende `ja`, danach `offen`. Ohne Verlängerung entscheidet
-    `behoerdenfrist`. -/
+    (Angemessenheit, Begründung): bis zum ursprünglichen Ende (samt Verschiebung) `ja`, danach `offen`. Ohne Verlängerung
+    entscheidet `verfahrensfrist`. -/
 def rechtzeitigEntschieden (vollstaendig tag : Datum) (monate : Nat) (verlaengert : Bool) : Wertung :=
   if verlaengert then
-    (if Datum.le tag (entscheidungsEnde vollstaendig monate) then .ja else .offen)
+    (if Datum.le tag (entscheidungsEnde vollstaendig monate) ||
+      verfahrensfrist vollstaendig (entscheidungsEnde vollstaendig monate) tag == .ja then .ja else .offen)
   else
-    behoerdenfrist vollstaendig (entscheidungsEnde vollstaendig monate) tag
+    verfahrensfrist vollstaendig (entscheidungsEnde vollstaendig monate) tag
 
 /-- Gilt die Genehmigung am Tag `tag` als erteilt, weil bis dahin kein Bescheid ergangen ist? Voraussetzung (Tatsache,
     nicht gerechnet): bis zum Tag `tag` ist kein Bescheid erlassen worden. `vorgesehen` ist eine Eingabe: sieht das
     Landesgesetz, das den Beruf regelt, die Fiktion vor? Sieht es sie nicht vor, gilt nichts
     (`nein`). Die Fiktion tritt nur nach dem Ende der Frist ein: Ist die Entscheidung rechtzeitig (`ja`), ist sie `nein`,
-    und zwar auch bei ungeklärter Vorsehung. Dazwischen (Verschiebung, Verlängerung) ist sie `offen`. -/
+    und zwar auch bei ungeklärter Vorsehung. Dazwischen (Verlängerung, Karfreitag, 24. Dezember) ist sie `offen`. -/
 def fiktionEingetreten (vorgesehen : Wertung) (vollstaendig tag : Datum) (monate : Nat) (verlaengert : Bool) : Wertung :=
   Wertung.und vorgesehen (rechtzeitigEntschieden vollstaendig tag monate verlaengert).nicht
 
@@ -99,8 +107,8 @@ def ausstellungRechtzeitig (einlangen tag : Datum) (monate verlaengerungen : Nat
       | 0 => rechnerisch
       | 1 => verlaengere rechnerisch
       | _ => verlaengere (verlaengere rechnerisch)
-    let frueh := behoerdenfrist einlangen rechnerisch tag
-    let spaet := behoerdenfrist einlangen hoechstens tag
+    let frueh := verfahrensfrist einlangen rechnerisch tag
+    let spaet := verfahrensfrist einlangen hoechstens tag
     some (if frueh = spaet then frueh else .offen)
 
 /-- Beispiel (zwei Verlängerungen): Einlangen 30. März 2026, ein Monat. Das erste Ende kann von 30. April auf 14. Mai
@@ -141,10 +149,14 @@ example : entscheidungsEnde ⟨2026, 1, 31⟩ 3 = ⟨2026, 4, 30⟩ ∧
     rechtzeitigEntschieden ⟨2026, 1, 31⟩ ⟨2026, 5, 1⟩ 3 false = .nein := by
   decide +kernel
 
-/-- Beispiel (Verschiebung): Das Ende fiel auf Samstag, den 15. August 2026 (Mariä Himmelfahrt). Ob der Montag, den
-    17. August, noch rechtzeitig ist, lässt das Modell offen; am 16. August ebenso, am 18. August ist es verspätet. -/
+/-- Beispiel (Verschiebung): Das Ende fiel auf Samstag, den 15. August 2026 (Mariä Himmelfahrt). Eine
+    Entscheidung am Montag, dem 17. August, ist noch rechtzeitig, am 18. August verspätet; mit Verlängerung ist es dann offen.
+    Endet die Frist am Karfreitag, dem 3. April 2026, bleibt der Dienstag nach Ostern offen. -/
 example : rechtzeitigEntschieden ⟨2026, 5, 15⟩ ⟨2026, 8, 14⟩ 3 false = .ja ∧
-    rechtzeitigEntschieden ⟨2026, 5, 15⟩ ⟨2026, 8, 16⟩ 3 false = .offen ∧
+    rechtzeitigEntschieden ⟨2026, 5, 15⟩ ⟨2026, 8, 17⟩ 3 false = .ja ∧
+    rechtzeitigEntschieden ⟨2026, 5, 15⟩ ⟨2026, 8, 17⟩ 3 true = .ja ∧
+    rechtzeitigEntschieden ⟨2026, 5, 15⟩ ⟨2026, 8, 18⟩ 3 true = .offen ∧
+    rechtzeitigEntschieden ⟨2026, 1, 3⟩ ⟨2026, 4, 7⟩ 3 false = .offen ∧
     rechtzeitigEntschieden ⟨2026, 5, 15⟩ ⟨2026, 8, 18⟩ 3 false = .nein := by
   decide +kernel
 

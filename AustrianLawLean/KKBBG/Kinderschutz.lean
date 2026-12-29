@@ -83,8 +83,8 @@ def fruehesteFeststellung (eintritt geburt : Datum) : Option Datum :=
   if Datum.lt eintritt sprachBeginn then none
   else some (if Datum.lt eintritt (geburt.plusJahre 3) then geburt.plusJahre 3 else eintritt)
 
-/-- § 3b Abs 1 und Abs 3 Satz 2: Muss in der Einrichtung gefördert werden? Ab dem vierten Geburtstag jedenfalls, bei bei der
-Sprachstandsfeststellung festgestelltem Förderbedarf auch früher. Sonst `offen`: Abs 1 nennt eine Untergrenze, und Abs 2 (Kinder
+/-- § 3b Abs 1 und Abs 3 Satz 2: Muss in der Einrichtung gefördert werden? Ab dem vierten Geburtstag jedenfalls, bei
+festgestelltem Förderbedarf (Sprachstandsfeststellung) auch früher. Sonst `offen`: Abs 1 nennt eine Untergrenze, und Abs 2 (Kinder
 mit mangelnden Deutschkenntnissen, von Beginn der Betreuung an) ist nicht modelliert. -/
 def foerderungPflichtAbAlter (tag geburt : Datum) (inEinrichtung schuleingetreten bedarfFestgestellt : Bool) : Wertung :=
   if !inEinrichtung || schuleingetreten then .nein

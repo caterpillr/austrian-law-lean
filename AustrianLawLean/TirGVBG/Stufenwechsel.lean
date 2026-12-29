@@ -134,7 +134,7 @@ def ohneZustimmungZulaessig (tag : Datum) (z : Zumutbar) (zumutbarSonst : Wertun
 
 /-- § 117 Abs 4: Am Tag `tag` gilt eine Höherstufung von `alt` nach `neu` als befristet, wenn sie mindestens zwei Klassen
     umfasst und das Jahr seit dem `beginn` noch läuft. Ohne neuerliche Verwendungsänderung bis zum Ablauf gilt sie danach als
-    unbefristet. Das Jahr endet mit dem Vortag des Jahrestages (**Lesart**). `some false` heißt nur „nicht kraft Abs 4 befristet“:
+    unbefristet. Das Jahr endet mit dem Vortag des Jahrestages (**Lesart**). `some false` heißt nur ‚nicht kraft Abs 4 befristet‘:
     § 117 Abs 3 erlaubt eine Befristung auch sonst. Vor dem `beginn` und für Wechsel vor 2020: `none`.
     @key 20000488/p117/abs4/satz1
     @key 20000488/p117/abs4/satz2 -/

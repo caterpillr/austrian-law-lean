@@ -99,3 +99,6 @@ beginnen mit Ja/Nein/Offen. StWG-Zeile in site/befunde.md („Drei Monate“) de
 ## Nachkontrolle der Korrekturen
 
 Unanfechtbarkeit des unbekämpften Enteignungsbescheids als Fristbeginn: in `StWG/Enteignung` als Lesart in Analogie gekennzeichnet.
+
+Schlussprüfung vor dem PR: `Strafen.strafrahmen` gab für die unterlassene Fertigstellungsanzeige in Vorarlberg `nichtGenannt`; § 23 Abs 1 lit f bestraft
+aber den Betrieb vor dieser Anzeige. Jetzt `offen`, mit Beispiel.

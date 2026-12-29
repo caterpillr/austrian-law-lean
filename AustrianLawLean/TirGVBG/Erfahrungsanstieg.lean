@@ -171,7 +171,7 @@ def spaeter (a b : Datum) : Datum := if Datum.lt a b then b else a
     Sind die zehn Jahre schon mit den angerechneten Zeiten voll, gebührt sie nicht vor der Anstellung, sondern ab dem
     nächsten Monatsersten (bei Anstellung an einem Ersten: sofort; **Lesart**). Für nach § 159 Übergeführte nicht gedacht.
     `nichtZaehlend` sind die vor Vollendung der zehn Jahre liegenden Monate Karenzurlaub, die für von der Dauer des Dienstverhältnisses abhängende Rechte nicht zählen
-    (§ 86 Abs 1: „Die Zeit eines Karenzurlaubes ist, soweit im Folgenden nichts anderes bestimmt wird, für Rechte, die von der Dauer
+    (§ 86 Abs 1, `LTI40045380`: „Die Zeit eines Karenzurlaubes ist, soweit im Folgenden nichts anderes bestimmt wird, für Rechte, die von der Dauer
     des Dienstverhältnisses abhängen, nicht zu berücksichtigen.“; Abs 2 bis 5 nehmen Zeiten aus). Sie schieben den Jahrestag
     hinaus. Es ist eine eigene Zahl, nicht die Eingabe `nichtWirksam` von `stufeAm`.
     @key 20000488/p122/abs4/satz1
@@ -228,7 +228,7 @@ theorem stichtag_vor_und_nach_anstellung :
       stichtag ⟨2026, 3, 15⟩ 24 30 = some ⟨2025, 9, 15⟩ := by decide +kernel
 
 /-- § 123 Abs 2 und 3: Anstellung am 1. März 2026 ohne Vordienstzeiten bei 24 Monaten Erfahrungszeit: Stichtag 1. März
-    2028, die Stufe 2 ab 1. Juli 2030. -/
+    2028, die Stufe 2 schon ab 1. Jänner 2030 (die zwei Jahre enden vor dem 31. März, Abs 3 Satz 2). -/
 theorem stufe_zwei_beispiel :
     stichtag ⟨2026, 3, 1⟩ 24 0 = some ⟨2028, 3, 1⟩ ∧ terminStufe ⟨2028, 3, 1⟩ 2 = ⟨2030, 1, 1⟩ := by decide +kernel
 

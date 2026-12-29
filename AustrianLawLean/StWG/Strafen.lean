@@ -44,7 +44,7 @@ Vor dem Beginn der modellierten Fassung (`fassungAb`) antwortet jede Funktion mi
 
 Die Strafbemessung; der Verfall (Wien § 15 Abs 2); die Subsidiarität gegenüber strengeren Strafvorschriften als
 Tatbestandsmerkmal; § 33a VStG (Wien § 15 Abs 3); die Dokumentationspflichten aller Gesetze; die Wiener
-Betriebsbeginnsanzeige (§ 8 Satz 2); die übrigen Tatbestände des Vorarlberger § 23 (lit a, c bis h und lit i über
+Betriebsbeginnsanzeige (§ 8 Satz 2); die übrigen Tatbestände des Vorarlberger § 23 (lit a, c bis f, h, von lit g die Betriebsunterbrechung, und lit i über
 Bewilligungsbescheide hinaus).
 
 Keine Rechtsauskunft. Siehe README.
@@ -99,7 +99,8 @@ private def wienRahmen (erschwerend : Bool) : Strafbarkeit := .rahmen ⟨210000,
 
 /-- Die Strafbestimmungen: welcher Rahmen gilt für den Verstoß. `erschwerend` hebt in Vorarlberg den Geldrahmen und erlaubt
     in Wien den Arrest neben der Geldstrafe. Vorarlberg kennt keine gesetzliche Abtragungspflicht: Strafbar ist erst das
-    Zuwiderhandeln gegen einen Auftrag der Behörde (§ 23 Abs 1 lit i), den das Delikt nicht angibt (`offen`). Wien spricht von erschwerenden, Vorarlberg von besonders erschwerenden Umständen; ob sie vorliegen, ist Eingabe. -/
+    Zuwiderhandeln gegen einen Auftrag der Behörde (§ 23 Abs 1 lit i), den das Delikt nicht angibt (`offen`). Ebenso
+    `offen` ist dort die unterlassene Fertigstellungsanzeige: Strafbar ist, wer den Betrieb vor ihr beginnt (lit f). Wien spricht von erschwerenden, Vorarlberg von besonders erschwerenden Umständen; ob sie vorliegen, ist Eingabe. -/
 def strafrahmen (g : Gesetz) (stichtag : Datum) (d : Delikt) (erschwerend : Bool) : Option Strafbarkeit :=
   if giltAm .strafe g stichtag = false then none
   else some (match g, d with
@@ -134,7 +135,7 @@ def strafrahmen (g : Gesetz) (stichtag : Datum) (d : Delikt) (erschwerend : Bool
     | .bgld, .ausserbetriebNichtAngezeigt => ersatz 73000 2
     | .bgld, .abtragungUnterlassen => ersatz 73000 2
     | .vbg, .baubeginnNichtGemeldet => .nichtGenannt
-    | .vbg, .fertigstellungNichtAngezeigt => .nichtGenannt
+    | .vbg, .fertigstellungNichtAngezeigt => .offen
     | .vbg, .abtragungUnterlassen => .offen
     | .vbg, _ => .rahmen ⟨if erschwerend then 700000 else 200000, none, false⟩)
 
@@ -188,6 +189,9 @@ example : strafrahmen .stmk ⟨2026, 3, 2⟩ .bescheidNichtBefolgt false = some 
 example : strafrahmen .wien ⟨2026, 3, 2⟩ .abtragungUnterlassen false = some (.rahmen ⟨210000, some 6, true⟩) := by decide
 example : strafrahmen .wien ⟨2026, 3, 2⟩ .ohneBewilligung true = some (.rahmen ⟨210000, some 6, false⟩) := by decide
 example : strafrahmen .vbg ⟨2026, 3, 2⟩ .abtragungUnterlassen false = some .offen := by decide
+
+/-- Vorarlberg: Ohne Fertigstellungsanzeige hängt die Strafbarkeit davon ab, ob der Betrieb schon begonnen hat (lit f). -/
+example : strafrahmen .vbg ⟨2026, 3, 2⟩ .fertigstellungNichtAngezeigt false = some .offen := by decide
 example : strafrahmen .wien ⟨2026, 3, 2⟩ .bescheidNichtBefolgt false = some .offen := by decide
 example : strafrahmen .bgld ⟨2026, 3, 2⟩ .abtragungUnterlassen false = some (.rahmen ⟨73000, some 2, true⟩) := by decide
 example : strafrahmen .vbg ⟨2026, 3, 2⟩ .ohneBewilligung false = some (.rahmen ⟨200000, none, false⟩) := by decide

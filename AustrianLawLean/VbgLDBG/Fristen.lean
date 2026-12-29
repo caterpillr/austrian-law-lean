@@ -106,7 +106,7 @@ def ausstellungFiktivVbg (einlangen tag : Datum) (monate verlaengerungen : Nat) 
 /-- § 25 Abs 6: Ausstellung oder Abweisung binnen drei Wochen nach Ablauf der Mängelfrist `ablauf` (Lesart, siehe Kopf). -/
 def ausstellungNachMangel (ablauf tag : Datum) : Option Wertung :=
   abFassung inkraftBerufsausweis ablauf
-    (AustrianLawLean.Grundlagen.GrundverkehrFrist.behoerdenfrist ablauf (ablauf.plusTage 21) tag)
+    (AustrianLawLean.Berufsanerkennung.verfahrensfrist ablauf (ablauf.plusTage 21) tag)
 
 /-! ## Sätze -/
 
@@ -139,10 +139,10 @@ example : genehmigungFiktiv .ja ⟨2026, 1, 31⟩ ⟨2026, 5, 1⟩ standardMonat
     genehmigungFiktiv .offen ⟨2026, 1, 31⟩ ⟨2026, 5, 1⟩ standardMonate false = some .offen := by
   decide +kernel
 
-/-- Beispiel (Verschiebung): Das Ende fiel auf Samstag, den 15. August 2026; die Behörde kann noch am 17. August rechtzeitig
-    sein, das bleibt offen. -/
+/-- Beispiel (Verschiebung): Das Ende fiel auf Samstag, den 15. August 2026; am Montag, dem 17. August,
+    entscheidet die Behörde noch rechtzeitig (§ 33 Abs 2 AVG). -/
 example : genehmigungRechtzeitig ⟨2026, 5, 15⟩ ⟨2026, 8, 14⟩ standardMonate false = some .ja ∧
-    genehmigungRechtzeitig ⟨2026, 5, 15⟩ ⟨2026, 8, 16⟩ standardMonate false = some .offen ∧
+    genehmigungRechtzeitig ⟨2026, 5, 15⟩ ⟨2026, 8, 17⟩ standardMonate false = some .ja ∧
     genehmigungRechtzeitig ⟨2026, 5, 15⟩ ⟨2026, 8, 18⟩ standardMonate false = some .nein := by
   decide +kernel
 
@@ -159,9 +159,9 @@ example : ausstellungAbs2 ⟨2026, 3, 10⟩ ⟨2026, 4, 10⟩ 0 false = some .ja
   decide +kernel
 
 /-- Beispiel (Ausstellung nach Abs 3, Verschiebung): Einlangen am 10. März 2026, zwei Monate enden am Sonntag, dem
-    10. Mai 2026; am Montag, dem 11. Mai, bleibt es offen. -/
+    10. Mai 2026; am Montag, dem 11. Mai, ist es noch rechtzeitig. -/
 example : ausstellungAbs3 ⟨2026, 3, 10⟩ ⟨2026, 5, 10⟩ 0 false = some .ja ∧
-    ausstellungAbs3 ⟨2026, 3, 10⟩ ⟨2026, 5, 11⟩ 0 false = some .offen ∧
+    ausstellungAbs3 ⟨2026, 3, 10⟩ ⟨2026, 5, 11⟩ 0 false = some .ja ∧
     ausstellungAbs3 ⟨2026, 3, 10⟩ ⟨2026, 5, 12⟩ 0 false = some .nein := by
   decide +kernel
 
