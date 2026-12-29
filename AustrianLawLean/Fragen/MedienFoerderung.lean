@@ -24,16 +24,16 @@ theorem frage_partei_vier_abgeordnete : AustrianLawLean.PubFG.Foerderung.bezeich
 Ja, nach § 5a Abs 3 Z 6 PubFG ist eine Einzelzuwendung bis 150 Euro keine Spende (Grenze je Zuwendung, siehe Modul); ab
 150,01 Euro wäre sie eine Spende, die sie nicht annehmen darf. -/
 theorem frage_spende_150_euro :
-    AustrianLawLean.PubFG.Foerderung.istSpende (⟨15000, true, false⟩ : AustrianLawLean.PubFG.Foerderung.Zuwendung) = false ∧ AustrianLawLean.PubFG.Foerderung.darfAnnehmen true (⟨15000, true, false⟩ : AustrianLawLean.PubFG.Foerderung.Zuwendung) = some true ∧
-    AustrianLawLean.PubFG.Foerderung.darfAnnehmen true (⟨15001, true, false⟩ : AustrianLawLean.PubFG.Foerderung.Zuwendung) = some false := by decide
+    AustrianLawLean.PubFG.Foerderung.istSpende ⟨15000, true, false⟩ = false ∧
+    AustrianLawLean.PubFG.Foerderung.darfAnnehmen ⟨2026, 3, 3⟩ true ⟨15000, true, false⟩ = some true ∧
+    AustrianLawLean.PubFG.Foerderung.darfAnnehmen ⟨2026, 3, 3⟩ true ⟨15001, true, false⟩ = some false := by decide
 
-/-- **Frage:** Kann der Bund eine im Jahr 2019 gewährte Förderung, die satzungswidrig verwendet wurde, noch im Jahr 2024
-zurückfordern? **Antwort:** Ja, nach der Lesart des § 4 Abs 3 PubFG (Verjährung in fünf Jahren ab Ablauf des Gewährungsjahres,
-fünftes Jahr noch erfasst); der Tag im Jahr 2024 ist nicht geprüft. Ohne Unterbrechung oder Hemmung nach § 209 BAO (die hier
-nicht eingegeben sind) wäre es im Jahr 2025 nein. -/
+/-- **Frage:** Kann der Bund eine 2019 gewährte, satzungswidrig verwendete Förderung am 1. Juni 2024 noch zurückverlangen?
+**Antwort:** Ja, nach der Lesart des § 4 Abs 3 PubFG (Verjährung in fünf Jahren ab Ablauf des Gewährungsjahres, das fünfte
+Jahr noch erfasst); ab 2025 nein. Unterbrechung und Hemmung nach § 209 BAO sind nicht eingegeben. -/
 theorem frage_rueckforderung_2024 :
-    AustrianLawLean.PubFG.Foerderung.rueckforderungNochMoeglich 2019 ⟨2024, 6, 1⟩ = true ∧
-    AustrianLawLean.PubFG.Foerderung.rueckforderungNochMoeglich 2019 ⟨2025, 1, 1⟩ = false := by decide
+    AustrianLawLean.PubFG.Foerderung.rueckforderungNochMoeglich 2019 ⟨2024, 6, 1⟩ = some .ja ∧
+    AustrianLawLean.PubFG.Foerderung.rueckforderungNochMoeglich 2019 ⟨2025, 1, 2⟩ = some .nein := by decide +kernel
 
 /-! ## Presse (PresseFG) -/
 
@@ -44,17 +44,25 @@ Sprache der Volksgruppen (§ 2 Abs 2 PresseFG). -/
 theorem frage_presse_auflage :
     AustrianLawLean.PresseFG.Foerderung.voraussetzungen { AustrianLawLean.PresseFG.Foerderung.beispielTag with auflage := 9999, bundeslandAuflage := 5000 } = AustrianLawLean.PresseFG.Foerderung.Ergebnis.ausgeschlossen := by decide
 
-/-- **Frage:** Erhält der fünfte Titel desselben Verlegers noch Vertriebsförderung? **Antwort:** Ja, aber nur 20 vH des
-gleichen Anteils (§ 6 Abs 2 PresseFG). Bei 1 000 000 Cent und vier Tageszeitungen sind das 50 000 Cent; ab dem sechsten Titel
-gibt es nichts mehr. -/
+/-- **Frage:** Erhält der fünfte Titel desselben Verlegers noch Vertriebsförderung für Tageszeitungen? **Antwort:** Ja, aber
+nur 20 vH des gleichen Anteils (§ 6 Abs 2 PresseFG). Bei 1 000 000 Cent und acht förderungswürdigen Tageszeitungen sind das
+25 000 Cent; ab dem sechsten Titel gibt es nichts mehr. Lesart: Gekürzte Beträge werden nicht umverteilt. -/
 theorem frage_presse_fuenfter_titel :
-    AustrianLawLean.PresseFG.Foerderung.tagesBetrag 1000000 4 5 = some 50000 ∧ AustrianLawLean.PresseFG.Foerderung.tagesBetrag 1000000 4 6 = none := by decide
+    AustrianLawLean.PresseFG.Foerderung.tagesBetrag 1000000 8 5 = .betrag 25000 ∧
+    AustrianLawLean.PresseFG.Foerderung.tagesBetrag 1000000 8 6 = .nichtGefoerdert := by decide
 
-/-- **Frage:** Wie viel Wochenzeitungs-Förderung bekommt eine Wochenzeitung mit 2 000 Abonnementexemplaren je Nummer?
+/-- **Frage:** Steht fest, welchen Rechenwert eine Wochenzeitung mit 2 000 Abonnementexemplaren je Nummer hat?
 **Antwort:** Offen: Der Faktor des § 7 Abs 3 PresseFG lässt zwei Lesarten zu, die 28 000 bzw. 29 000 Milli-Euro je Nummer
-ergeben. Der Text entscheidet nicht, welche gilt. -/
+ergeben. Das ist ein Rechenwert vor der Zahl der Nummern, dem Verteilungsschlüssel und der Kürzung nach § 7 Abs 2, nicht die
+ausgezahlte Förderung. -/
 theorem frage_presse_wochen_offen :
     AustrianLawLean.PresseFG.Foerderung.wertWoche AustrianLawLean.PresseFG.Foerderung.Lesart.gesamtfaktor 2000 ≠ AustrianLawLean.PresseFG.Foerderung.wertWoche AustrianLawLean.PresseFG.Foerderung.Lesart.jePaket 2000 := by decide
+
+/-- **Frage:** Ist ein Ansuchen um Presseförderung für 2026, das am 1. April 2026 einlangt, noch rechtzeitig? **Antwort:**
+Nein, nach § 3 Abs 1 PresseFG sind Ansuchen innerhalb der ersten drei Monate des Kalenderjahres einzubringen; der 31. März
+2026 ist ein Dienstag. -/
+theorem frage_presse_april :
+    AustrianLawLean.PresseFG.Foerderung.ansuchenFristgerecht 2026 ⟨2026, 4, 1⟩ = .nein := by decide +kernel
 
 /-! ## Politische Werbung (PolWerbG) -/
 
@@ -64,11 +72,13 @@ später festgestellter Folgeverstoß an derselben Anzeige ein eigenes Ereignis i
 theorem frage_werbung_stichtag :
     strafeNachZeitpunkt 2026 5 31 = false ∧ strafeNachZeitpunkt 2026 6 1 = true := by decide
 
-/-- **Frage:** Wie hoch kann die Geldstrafe für eine sehr große Online-Plattform sein, die die Archivierung politischer
-Anzeigen nicht sicherstellt? **Antwort:** Ja, bis zu 500 000 Euro nach § 6 Abs 6 Z 2 PolWerbG; ein Herausgeber nach Z 1
-bis zu 100 000 Euro. -/
+/-- **Frage:** Kann eine sehr große Online-Plattform, die die Archivierung politischer Anzeigen nach § 6 Abs 6 Z 2 PolWerbG
+nicht sicherstellt, mit mehr als 100 000 Euro bestraft werden? **Antwort:** Ja, bis zu 500 000 Euro (§ 6 Abs 6 Z 2 PolWerbG).
+Ein gewöhnlicher Herausgeber, der der Archivierungspflicht nicht nachkommt, fällt unter § 6 Abs 3 Z 7 PolWerbG (bis 20 000
+Euro bei Fahrlässigkeit, bis 50 000 Euro bei Vorsatz). -/
 theorem frage_werbung_plattform :
-    hoechstbetragEuro Taeter.plattformAbs6Z23 false = 500000 ∧ hoechstbetragEuro Taeter.herausgeberAbs6Z1 false = 100000 := by
+    hoechstbetragEuro Taeter.plattformAbs6Z23 false = 500000 ∧ hoechstbetragEuro Taeter.herausgeberAbs3 false = 20000 ∧
+    hoechstbetragEuro Taeter.herausgeberAbs3 true = 50000 := by
   decide
 
 end AustrianLawLean.Fragen.MedienFoerderung

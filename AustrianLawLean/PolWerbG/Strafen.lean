@@ -1,3 +1,5 @@
+import AustrianLawLean.Grundlagen.Fristende
+
 /-!
 # Politische-Werbung-Gesetz: Strafrahmen, Zeitpunkt des Inkrafttretens und Zuschüsse (§§ 6, 8, 11 PolWerbG)
 
@@ -34,16 +36,19 @@ Rechtssätze. Justiz und Entscheidungstexte sind nicht abgefragt.
 
 Das Gesetz gilt in der Fassung vom 29. Dezember 2026 seit 1. Mai 2026 (§ 6 seit 15. Mai 2026, nur für Sachverhalte nach dem
 31. Mai 2026). Vor diesen Daten gibt es für die hier gerechneten Bestimmungen keine Fassung; das Modell verlangt deshalb keinen
-Stichtag außer dem Ereignisdatum des § 6.
+Stichtag außer dem Ereignisdatum des § 6 und dem Berichtsjahr.
+
+Die Fristenunterbrechung des Frühjahrs 2020 (22. März bis 30. April 2020) betrifft keine Frist dieses Gesetzes: Es gilt
+erst seit 2026.
+
+## Fristenden
+
+Fällt der letzte Tag auf einen Samstag, Sonntag oder Feiertag, ist offen, ob er sich auf den nächsten Werktag verschiebt
+(§ 903 ABGB, Art 5 EuFrÜb bzw. § 33 Abs 2 AVG): bis zum rechnerischen Tag `ja`, nach dem verschobenen `nein`, dazwischen
+`offen`.
 
 ## Befunde
 
-* `vorsatz_nie_niedriger`: Bei jeder Gruppe, die nach Vorsatz und Fahrlässigkeit unterscheidet, ist die Höchststrafe bei
-  Vorsatz mindestens so hoch wie bei Fahrlässigkeit. Die Gruppen des § 6 Abs 5 und 6 kennen die Unterscheidung nicht.
-* `plattform_fuenffach`: Die Höchststrafe für sehr große Plattformen (§ 6 Abs 6 Z 2 und 3) ist fünfmal so hoch wie für
-  den Herausgeber nach Z 1; die Beträge sind Grenzen („bis zu“), keine festen Strafen.
-* `rtr_drittel`: Der Beitrag an die RTR-GmbH ist ein Drittel der verhängten Summe (fester Anteil). Die Abrundung auf volle Euro
-  ist eine Lesart; der Text sagt dazu nichts. Der Satz `rtr_drittel` beweist nur, dass der Beitrag höchstens ein Drittel ist.
 * `zeitpunkt_6_grenzen`: § 6 gilt nur für Sachverhalte, die sich nach dem 31. Mai 2026 ereignen. Ein Ereignis am 31. Mai 2026
   fällt nicht darunter, auch wenn die Vorschrift am 15. Mai in Kraft getreten ist. Ob ein späterer Verstoß (Archiv, Aufbewahrung)
   an einer früher erschienenen Anzeige ein eigenes Ereignis ist, ist nicht geregelt und nicht gerechnet.
@@ -59,14 +64,17 @@ Stichtag außer dem Ereignisdatum des § 6.
   Regelbeträge.
 * § 6 Abs 1 bis 6: Die Frage, ob eine konkrete Handlung einen Tatbestand erfüllt, ist eine Tatfrage (Eingabe) und keine Rechenregel.
   Die Funktionen rechnen nur den Strafrahmen zu einer gegebenen Gruppe und Vorsatzform.
+* VStG §§ 22 (Zusammentreffen) und 31 (Verjährung) berühren die Strafen; sie sind nicht gerechnet.
 * § 6 Abs 8 Satz 2 wird als Teilbetrag gerechnet; ob die Summe der Geldstrafen eines Jahres schon feststeht, ist eine Tatsache.
-* § 8 Abs 1 (jährlicher Zuschuss des Bundes von 25 000 Euro an die KommAustria, für die Einrichtungen der Selbstkontrolle): eine
-  feste Zahl ohne Rechenschritt, im Modell nicht als Konstante geführt.
 * § 8 Abs 2 und 3 (Verhaltensrichtlinien und Anerkennung der Selbstkontrolle): Wertung und Verwaltung.
 -/
--- Modultabelle: §§ 6, 8 und 11 PolWerbG | `vorsatz_nie_niedriger`, `plattform_fuenffach`, `rtr_drittel`, `zeitpunkt_6_grenzen`, `inkraft_grenzen`
+-- Modultabelle: §§ 6, 8 und 11 PolWerbG | `zeitpunkt_6_grenzen`, `bericht_grenzen`, `zuschuss_grenzen`, `inkraft_grenzen`
 
 namespace AustrianLawLean.PolWerbG.Strafen
+
+open AustrianLawLean.Grundlagen (Datum)
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.Grundlagen.Fristende (rechtzeitigMitOderOhneVerschiebung)
 
 /-- Die Gruppen von Täterinnen und Tätern des § 6, nach dem Absatz, in dem ihr Verstoß steht. -/
 inductive Taeter where
@@ -104,12 +112,12 @@ example : hoechstbetragEuro Taeter.anbieterAbs1 false = 20000 ∧ hoechstbetragE
     hoechstbetragEuro Taeter.sponsorAbs2 true = 100000 ∧ hoechstbetragEuro Taeter.anbieterAbs5 false = 100000 := by
   decide
 
-/-- Satz: Bei Vorsatz ist der Höchstbetrag nie niedriger als bei Fahrlässigkeit. -/
+/-- Ausgewiesen (folgt aus der Tabelle): Bei Vorsatz ist der Höchstbetrag nie niedriger als bei Fahrlässigkeit. -/
 theorem vorsatz_nie_niedriger (t : Taeter) :
     hoechstbetragEuro t false ≤ hoechstbetragEuro t true := by
   cases t <;> decide
 
-/-- Satz: Die Plattform nach Abs 6 Z 2 und 3 ist fünfmal so hoch wie der Herausgeber nach Z 1 (500 000 gegen 100 000). -/
+/-- Ausgewiesen (folgt aus der Tabelle): Die Plattform nach Abs 6 Z 2 und 3 ist fünfmal so hoch wie der Herausgeber nach Z 1 (500 000 gegen 100 000). -/
 theorem plattform_fuenffach :
     hoechstbetragEuro Taeter.plattformAbs6Z23 false = 5 * hoechstbetragEuro Taeter.herausgeberAbs6Z1 false := by
   decide
@@ -118,7 +126,7 @@ theorem plattform_fuenffach :
 volle Euro. -/
 def rtrBeitrag (summeEuro : Nat) : Nat := summeEuro / 3
 
-/-- Satz: Dreimal der Beitrag ist nie mehr als die Summe (der Beitrag ist höchstens ein Drittel). -/
+/-- Ausgewiesen (folgt aus der Division): Dreimal der Beitrag ist nie mehr als die Summe (der Beitrag ist höchstens ein Drittel). -/
 theorem rtr_drittel (s : Nat) : 3 * rtrBeitrag s ≤ s := by
   unfold rtrBeitrag
   omega
@@ -151,13 +159,32 @@ theorem inkraft_grenzen :
     allgemeinInKraft 2026 4 30 = false ∧ allgemeinInKraft 2026 5 1 = true := by
   decide
 
-/-! ## Berichte (§ 8 Abs 4) -/
+/-! ## Zuschuss und Berichte (§ 8 Abs 1 und 4) -/
 
-/-- § 8 Abs 4: Bericht bis 31. März des Folgejahres (Monat 3, Tag 31 noch zulässig, 1. April nicht mehr). -/
-def berichtFristgerecht (monat tag : Nat) : Bool := decide (monat < 3 ∨ (monat = 3 ∧ tag ≤ 31))
+/-- § 8 Abs 1: jährlich 25 000 Euro des Bundes an die KommAustria, in Euro. -/
+def zuschussSelbstkontrolleEuro : Nat := 25000
 
-/-- Grenzen: 31. März noch, 1. April nicht. -/
-theorem bericht_grenzen : berichtFristgerecht 3 31 = true ∧ berichtFristgerecht 4 1 = false := by
-  decide
+/-- § 8 Abs 1: Sind die 25 000 Euro des Jahres `jahr` am Tag `tag` rechtzeitig überwiesen (per 31. Jänner)? `none` vor 2027
+(2026 ist das Gesetz erst seit 1. Mai in Kraft; was für 2026 gilt, sagt der Text nicht). -/
+def zuschussRechtzeitig (jahr : Nat) (tag : Datum) : Option Wertung :=
+  if jahr < 2027 then none else some (rechtzeitigMitOderOhneVerschiebung ⟨jahr, 1, 31⟩ tag)
+
+/-- Grenzen: Der 31. Jänner 2027 ist ein Sonntag. -/
+theorem zuschuss_grenzen :
+    zuschussRechtzeitig 2027 ⟨2027, 1, 31⟩ = some .ja ∧ zuschussRechtzeitig 2027 ⟨2027, 2, 1⟩ = some .offen ∧
+    zuschussRechtzeitig 2027 ⟨2027, 2, 2⟩ = some .nein ∧ zuschussRechtzeitig 2026 ⟨2026, 1, 31⟩ = none := by
+  decide +kernel
+
+/-- § 8 Abs 4: Bericht über das Jahr `jahr` bis 31. März des Folgejahres. `none` für Jahre vor 2026 (noch kein Gesetz). -/
+def berichtFristgerecht (jahr : Nat) (tag : Datum) : Option Wertung :=
+  if jahr < 2026 then none else some (rechtzeitigMitOderOhneVerschiebung ⟨jahr + 1, 3, 31⟩ tag)
+
+/-- Grenzen: über 2026 ist der 31. März 2027 ein Mittwoch; über 2028 ist der 31. März 2029 ein Samstag (bis zum nächsten
+Werktag, dem 3. April nach Ostern, `offen`). -/
+theorem bericht_grenzen :
+    berichtFristgerecht 2026 ⟨2027, 3, 31⟩ = some .ja ∧ berichtFristgerecht 2026 ⟨2027, 4, 1⟩ = some .nein ∧
+    berichtFristgerecht 2028 ⟨2029, 4, 3⟩ = some .offen ∧ berichtFristgerecht 2028 ⟨2029, 4, 4⟩ = some .nein ∧
+    berichtFristgerecht 2025 ⟨2026, 3, 1⟩ = none := by
+  decide +kernel
 
 end AustrianLawLean.PolWerbG.Strafen

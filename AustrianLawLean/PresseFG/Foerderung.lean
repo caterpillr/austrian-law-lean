@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.GrundverkehrFrist
 
 /-!
 # Presseförderungsgesetz 2004: Voraussetzungen, Vertriebsförderung und Besondere Förderung (§§ 1 bis 3, 5 bis 9 PresseFG)
@@ -53,16 +54,23 @@ diesem Gesetz verzeichnet. Entscheidungstexte und Justiz sind nicht abgefragt. D
 
 Die Funktionen rechnen die Fassung von 2026. Die heutige Fassung von § 2 gilt seit dem 1. Jänner 2024 (RIS, `NOR40257607`;
 § 12 Abs 12 für § 2 Abs 8). `voraussetzungenFuer` gibt für davor `offen` zurück, nicht das Ergebnis nach heutigem Text. Die Übergangsregeln des § 12 Abs 1 bis 8a (Förderungen
-2003 bis 2019) und die außer Kraft getretenen §§ 12a bis 17 sind nicht modelliert.
+2003 bis 2019) und die außer Kraft getretenen §§ 12a bis 17 sind nicht modelliert. Das Ansuchen nach § 3 Abs 1 wird ab 2024
+gerechnet, die zweite Rate des § 9 Abs 2 ebenso (davor `offen`).
+
+## Fristenden
+
+Der Text sagt nichts zum Wochenende. Beim Ansuchen (§ 3 Abs 1) rückt ein letzter Tag am Samstag, Sonntag oder Feiertag auf
+den nächsten Werktag (§ 33 Abs 2 AVG oder Art 5 EuFrÜb, beide verschieben). Bei der zweiten Rate (§ 9 Abs 2) ist offen, ob
+das Ende rückt: bis zum 30. November `ja`, nach dem nächsten Werktag `nein`, dazwischen `offen`.
 
 ## Befunde
 
 * `anteile_54_46`: Die Vertriebsmittel teilen sich 54 zu 46 auf; bei Vielfachen von 100 Cent gehen sie genau auf.
 * `tagesBetrag`: Die Kürzung nach § 6 Abs 2 wirkt auf den Betrag des Rangs nach der Exemplarzahl. Ab dem sechsten Titel
-  desselben Verlegers gibt es keine Förderung (`none`), nicht 0.
-* `wochenwert_lesarten`: Der Faktor A des § 7 Abs 3 lässt zwei Lesarten zu (Gesamtfaktor nach dem Tausenderschritt des letzten
-  Exemplars oder Faktor je Tausenderpaket). Sie stimmen bis 1 000 Exemplare überein und gehen ab 2 000 auseinander
-  (`wochenwert_lesarten_verschieden`). Das Modell entscheidet nicht, sondern nimmt die Lesart als Eingabe.
+  desselben Verlegers gibt es keine Förderung (`nichtGefoerdert`); ein Rang über der Zahl der Zeitungen ist `unmoeglich`.
+* `wochenwert_lesarten_verschieden`: Der Faktor A des § 7 Abs 3 lässt zwei Lesarten zu (Gesamtfaktor nach dem Tausenderschritt des letzten
+  Exemplars oder Faktor je Tausenderpaket). Sie stimmen bei 1 000 Exemplaren überein und unterscheiden sich bei 2 000.
+  Das Modell entscheidet nicht, sondern nimmt die Lesart als Eingabe.
 * `restPunkte`: Die Auflage im Hauptverbreitungsgebiet wird bei § 8 Abs 5 Z 2 auf 25 000 gekappt; darüber hinaus wirkt
   sie nicht (Beispiel).
 
@@ -70,7 +78,6 @@ Die Funktionen rechnen die Fassung von 2026. Die heutige Fassung von § 2 gilt s
 
 * Anteile (Auflage, Anzeigen, Gratis) sind ganze Zahlen in Stück oder vH; Bruchteile wie 50,4 vH sind nicht eingegeben (der Text
   sagt dazu nichts; Eingaben sind ganze Zahlen).
-* § 8 Abs 1 (Bedeutung für die politische Meinungs- und Willensbildung): Wertung, nicht eingegeben.
 * § 2 Abs 1 Z 1 (Inhalt über den Kreis der Fachpresse, ‚eigenständig gestaltete Beiträge‘, Kundenzeitschriften, Interessenvertretungen)
   und Z 4 zweiter Halbsatz (Verkaufspreis „nicht erheblich unter“ vergleichbaren): Wertungen, als Eingabe `inhaltWertung` und
   `preisWertung` übernommen.
@@ -86,10 +93,7 @@ Die Funktionen rechnen die Fassung von 2026. Die heutige Fassung von § 2 gilt s
 * § 7 Abs 3 (Verteilungsschlüssel, der die Werte auf den Topf verteilt): die Werte sind vor dem Schlüssel, in Milli-Euro je Nummer.
 * § 7 Abs 2 (Kürzung der Wochenzeitungen desselben Verlegers um dieselben vH wie in § 6 Abs 2): die Tabelle `kuerzungRest` ist
   nur bei den Tageszeitungen angewandt; der Wochenwert wird hier nicht gekürzt.
-* Spring 2020: Die Frist des § 3 Abs 1 (31. März 2020) liegt in der Hemmung der COVID-19-Gesetze (22. März bis 30. April 2020). `ansuchenFristgerecht`
-  rechnet nur die Fassung 2026 und nicht diese Hemmung; für Ansuchen 2020 gibt es hier kein Ergebnis.
-* § 8 Abs 3 Satz 3 (zweitgrößte Zeitung im Bundesland ist auch ausgeschlossen, wenn die nationale Marktführerin regional führt):
-  nicht gerechnet; die Marktführerschaft nach Satz 1 und 2 ist über `besondereFaehig` als Eingabe verknüpft.
+* § 8 Abs 3 und 4: die Marktführerschaft und der Fall des Abs 3 Satz 3 sind Tatsachen-Eingaben von `besondereFoerderung`.
 * § 8 Abs 4 (regionales Hauptverbreitungsgebiet): Eingabe.
 * § 9 Abs 2 Satz 3 (kein Teilbetrag, wenn die Zeitung nicht mehr verlegt wird): eine Tatsache, im Modell nicht als Funktion geführt.
 * § 8 Abs 5 Z 1 (Sockelbetrag 500 000 € je Zeitung): eine Zahl in Euro; sie ist nicht mit den Stück-Werten des Z 2 verrechnet.
@@ -98,7 +102,10 @@ Die Funktionen rechnen die Fassung von 2026. Die heutige Fassung von § 2 gilt s
 
 namespace AustrianLawLean.PresseFG.Foerderung
 
+open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung.Wertung
+open AustrianLawLean.Grundlagen.Fristende (rechtzeitigMitOderOhneVerschiebung)
+open AustrianLawLean.Grundlagen.GrundverkehrFrist (antragsfrist)
 
 /-! ## Abschnitt I: Voraussetzungen (§ 2 Abs 1, 2) -/
 
@@ -132,7 +139,7 @@ structure Presseorgan where
   sechsMonateErfuellt : Bool
   /-- § 2 Abs 1 Z 2: Vertrieb vorwiegend im freien Verkauf oder im Abonnementbezug (Tatsache). -/
   freierVerkaufOderAbo : Bool
-  /-- § 2 Abs 1 Z 7: nicht nur von lokalem Interesse, Verbreitung zumindest in einem Bundesland. -/
+  /-- § 2 Abs 1 Z 7: nicht nur von lokalem Interesse, Verbreitung und Bedeutung zumindest in einem Bundesland. -/
   ueberLokal : Bool
   /-- § 2 Abs 1 Z 1: über den Kreis der reinen Fachpresse hinaus, Information und Meinungsbildung (Wertung). -/
   inhaltWertung : AustrianLawLean.Grundlagen.Wertung.Wertung
@@ -238,19 +245,28 @@ def kuerzungRest (rang : Nat) : Option Nat :=
   | 5 => some 20
   | _ => none
 
-/-- § 6 Abs 2 (Tageszeitungen): gleichmäßige Verteilung des Topfs auf die `anzahl` förderungswürdigen Tageszeitungen (Cent,
-abgerundet), danach die Kürzung des Rangs. `none`, wenn keine Zeitung oder der Rang nicht gefördert wird. Lesart: die
-gekürzten Beträge werden nicht an die anderen Zeitungen verteilt (der Text schweigt dazu). -/
-def tagesBetrag (topf anzahl rang : Nat) : Option Nat :=
-  if anzahl = 0 then none
-  else match kuerzungRest rang with
-    | some vh => some (topf / anzahl * vh / 100)
-    | none => none
+/-- Ergebnis der Vertriebsförderung eines Titels: ein Betrag, keine Förderung mehr (ab dem sechsten Titel des Verlegers) oder
+eine unmögliche Eingabe (Rang 0 oder höher als die Zahl aller förderungswürdigen Tageszeitungen). -/
+inductive Vertrieb where
+  | betrag (cent : Nat)
+  | nichtGefoerdert
+  | unmoeglich
+  deriving DecidableEq, Repr
 
-/-- Beispiel: Topf 1 000 000 Cent, vier Tageszeitungen: 250 000 je Zeitung, im zweiten Rang 200 000, im fünften 50 000, im
-sechsten nichts. -/
-example : tagesBetrag 1000000 4 1 = some 250000 ∧ tagesBetrag 1000000 4 2 = some 200000 ∧
-    tagesBetrag 1000000 4 5 = some 50000 ∧ tagesBetrag 1000000 4 6 = none := by decide
+/-- § 6 Abs 2 (Tageszeitungen): gleichmäßige Verteilung des Topfs auf die `anzahl` förderungswürdigen Tageszeitungen (Cent,
+abgerundet), danach die Kürzung des Rangs unter den Titeln desselben Verlegers. Lesart: die gekürzten Beträge werden nicht an
+die anderen Zeitungen verteilt (der Text schweigt dazu). -/
+def tagesBetrag (topf anzahl rang : Nat) : Vertrieb :=
+  if rang = 0 ∨ anzahl < rang then .unmoeglich
+  else match kuerzungRest rang with
+    | some vh => .betrag (topf / anzahl * vh / 100)
+    | none => .nichtGefoerdert
+
+/-- Beispiel: Topf 1 000 000 Cent, acht Tageszeitungen: 125 000 je Zeitung, im zweiten Rang 100 000, im fünften 25 000, im
+sechsten nichts; bei vier Zeitungen gibt es keinen fünften Titel. -/
+example : tagesBetrag 1000000 8 1 = .betrag 125000 ∧ tagesBetrag 1000000 8 2 = .betrag 100000 ∧
+    tagesBetrag 1000000 8 5 = .betrag 25000 ∧ tagesBetrag 1000000 8 6 = .nichtGefoerdert ∧
+    tagesBetrag 1000000 4 5 = .unmoeglich := by decide
 
 /-- Lesart A des § 7 Abs 3 (‚Faktor je Tausenderschritt des letzten Exemplars‘ bzw. ‚Gesamtfaktor‘): Die Zahl der
 Exemplare wird mit einem einheitlichen Faktor multipliziert, der sich nach dem Tausenderschritt des letzten Exemplars richtet.
@@ -304,10 +320,19 @@ Seitenumfang (vH) und hauptberufliche Journalisten. -/
 def besondereTatsachenOk (auflage anzeigenVH journalisten : Nat) : Bool :=
   decide (auflage ≤ 100000) && decide (anzeigenVH ≤ 50) && decide (12 ≤ journalisten)
 
-/-- § 8 Abs 2 und 3: Besondere Förderung nur, wenn die Tatsachen stimmen und die Zeitung weder national noch regional
-marktführend ist (Abs 3 Satz 1 und 2). Ob sie „besondere Bedeutung“ hat (Abs 1), ist eine Wertung und nicht eingegeben. -/
-def besondereFaehig (auflage anzeigenVH journalisten : Nat) (national regional : Bool) : Bool :=
-  besondereTatsachenOk auflage anzeigenVH journalisten && !national && !regional
+/-- § 8 Abs 1 bis 3: Besondere Förderung. `allgemein` ist das Ergebnis der Voraussetzungen des Abschnitts I (`voraussetzungen`;
+Lesart: sie gelten für jede Förderung), `national`/`regional` die Marktführerschaft, `zweiteNachNationaler` der Fall des
+Abs 3 Satz 3 (zweitgrößte Zeitung im Bundesland, wenn dort die nationale Marktführerin auch regional führt), `bedeutung` die
+Wertung des Abs 1 (besondere Bedeutung für die politische Meinungs- und Willensbildung). -/
+def besondereFoerderung (allgemein : Ergebnis) (auflage anzeigenVH journalisten : Nat)
+    (national regional zweiteNachNationaler : Bool) (bedeutung : AustrianLawLean.Grundlagen.Wertung.Wertung) : Ergebnis :=
+  if !besondereTatsachenOk auflage anzeigenVH journalisten || national || regional || zweiteNachNationaler then
+    Ergebnis.ausgeschlossen
+  else match allgemein, bedeutung with
+    | .ausgeschlossen, _ => Ergebnis.ausgeschlossen
+    | _, nein => Ergebnis.ausgeschlossen
+    | .erfuellt, ja => Ergebnis.erfuellt
+    | _, _ => Ergebnis.offen
 
 /-- § 8 Abs 4 (Lesart, Gleichstand mitgerechnet): Marktführerin ist, wer mindestens so viele verkaufte Exemplare hat wie alle
 anderen Tageszeitungen. Bei Gleichstand gibt es danach mehrere Führende; das ist eine Lesart. -/
@@ -325,8 +350,13 @@ def restPunkte (regionalAuflage nummern : Nat) : Nat := min regionalAuflage 2500
 /-- Beispiel: Auflage 30 000 zählt wie 25 000 (Kappung), bei 52 Nummern 1 300 000. Unter der Kappung zählt die echte Auflage. -/
 example : restPunkte 30000 52 = 1300000 ∧ restPunkte 20000 52 = 1040000 := by decide
 
-/-- Beispiel: Eine Zeitung mit 90 000 Stück, die weder national noch regional führt, ist fähig; führt sie regional, nicht. -/
-example : besondereFaehig 90000 40 15 false false = true ∧ besondereFaehig 90000 40 15 false true = false := by decide
+/-- Beispiel: 90 000 Stück, keine Marktführerin, Bedeutung bejaht: erfüllt; offene Bedeutung: offen; regional führend oder
+zweite hinter der nationalen Marktführerin: ausgeschlossen. -/
+example : besondereFoerderung .erfuellt 90000 40 15 false false false ja = .erfuellt ∧
+    besondereFoerderung .erfuellt 90000 40 15 false false false offen = .offen ∧
+    besondereFoerderung .erfuellt 90000 40 15 false true false ja = .ausgeschlossen ∧
+    besondereFoerderung .erfuellt 90000 40 15 false false true ja = .ausgeschlossen ∧
+    besondereFoerderung .ausgeschlossen 90000 40 15 false false false ja = .ausgeschlossen := by decide
 
 /-- Grenzen § 8 Abs 2: genau 100 000 Stück, genau die Hälfte Anzeigen, genau zwölf Journalisten sind noch zulässig; eins mehr
 bzw. weniger nicht. -/
@@ -337,21 +367,30 @@ theorem besondere_grenzen :
 
 /-! ## Auszahlung und Ansuchen (§ 3 Abs 1, § 9 Abs 2) -/
 
-/-- § 3 Abs 1: Ansuchen innerhalb der ersten drei Monate eines Kalenderjahres (Monat 1 bis 3). -/
-def ansuchenFristgerecht (monat : Nat) : Bool := decide (1 ≤ monat ∧ monat ≤ 3)
+/-- § 3 Abs 1: Ansuchen innerhalb der ersten drei Monate des Kalenderjahres `jahr`. Vor 2024 (frühere Fassung) `offen`; auf
+einem freien Tag rückt das Ende auf den nächsten Werktag. -/
+def ansuchenFristgerecht (jahr : Nat) (tag : Datum) : AustrianLawLean.Grundlagen.Wertung.Wertung :=
+  if jahr < 2024 then offen
+  else if Datum.lt tag ⟨jahr, 1, 1⟩ then nein
+  else antragsfrist ⟨jahr, 1, 1⟩ ⟨jahr, 3, 31⟩ tag
 
 /-- § 9 Abs 2 Satz 1: zwei gleich hohe Teilbeträge. Lesart: bei ungerader Cent-Summe ist der Betrag der ersten Rate
 abgerundet; der Text sagt dazu nichts. -/
 def teilbetrag (gesamt : Nat) : Nat := gesamt / 2
 
-/-- § 9 Abs 2 Satz 2: der zweite Teilbetrag spätestens im November (Monat 11 ist noch zulässig). -/
-def zweiteRateFristgerecht (monat : Nat) : Bool := decide (monat ≤ 11)
+/-- § 9 Abs 2 Satz 2: Der zweite Teilbetrag ist spätestens im November des Jahres `jahr` auszuzahlen. Vor 2024 `offen`;
+auf einem freien Tag offen bis zum nächsten Werktag. -/
+def zweiteRateFristgerecht (jahr : Nat) (tag : Datum) : AustrianLawLean.Grundlagen.Wertung.Wertung :=
+  if jahr < 2024 then offen else rechtzeitigMitOderOhneVerschiebung ⟨jahr, 11, 30⟩ tag
 
-/-- Grenzen: Ansuchen im März gültig, im April nicht; zweite Rate im November gültig, im Dezember nicht. -/
+/-- Grenzen 2026: Der 31. März ist ein Dienstag, der 30. November ein Montag. Eine Zahlung im Jänner des Folgejahres ist zu
+spät. 2024 war der 31. März ein Sonntag und der 1. April Ostermontag: bis 2. April `ja`. -/
 theorem ansuchen_und_rate_grenzen :
-    ansuchenFristgerecht 3 = true ∧ ansuchenFristgerecht 4 = false ∧
-    zweiteRateFristgerecht 11 = true ∧ zweiteRateFristgerecht 12 = false := by
-  decide
+    ansuchenFristgerecht 2026 ⟨2026, 3, 31⟩ = ja ∧ ansuchenFristgerecht 2026 ⟨2026, 4, 1⟩ = nein ∧
+    ansuchenFristgerecht 2024 ⟨2024, 4, 2⟩ = ja ∧ ansuchenFristgerecht 2024 ⟨2024, 4, 3⟩ = nein ∧
+    zweiteRateFristgerecht 2026 ⟨2026, 11, 30⟩ = ja ∧ zweiteRateFristgerecht 2026 ⟨2026, 12, 1⟩ = nein ∧
+    zweiteRateFristgerecht 2026 ⟨2027, 1, 15⟩ = nein := by
+  decide +kernel
 
 /-- Beispiel: Gesamtbetrag 1 000 Cent ergibt zwei Teilbeträge von je 500. -/
 example : teilbetrag 1000 = 500 ∧ 2 * teilbetrag 1000 = 1000 := by decide
