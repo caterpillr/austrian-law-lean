@@ -1,0 +1,55 @@
+{
+  "land": "Steiermark",
+  "gesetzesnummer": "20000137",
+  "normen": [
+    {
+      "kurz": "StUHG",
+      "gesetzesnummer": "20000137",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LST40002154",
+      "dateien": [
+        "AustrianLawLean/StmkUHG/Anwendung.lean",
+        "AustrianLawLean/Umwelthaftung/Anwendung.lean"
+      ]
+    },
+    {
+      "kurz": "StUHG",
+      "gesetzesnummer": "20000137",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "LST40002155",
+      "dateien": [
+        "AustrianLawLean/StmkUHG/Anwendung.lean"
+      ]
+    },
+    {
+      "kurz": "StUHG",
+      "gesetzesnummer": "20000137",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LST40015366",
+      "historisch": [
+        "LST40002152"
+      ],
+      "dateien": [
+        "AustrianLawLean/StmkUHG/Anwendung.lean",
+        "AustrianLawLean/Umwelthaftung/Anwendung.lean"
+      ]
+    },
+    {
+      "kurz": "StUHG",
+      "gesetzesnummer": "20000137",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LST40025285",
+      "dateien": [
+        "AustrianLawLean/StmkUHG/Anwendung.lean"
+      ]
+    }
+  ]
+}

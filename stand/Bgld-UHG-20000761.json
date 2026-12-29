@@ -1,0 +1,37 @@
+{
+  "land": "Burgenland",
+  "gesetzesnummer": "20000761",
+  "normen": [
+    {
+      "kurz": "Bgld. UHG",
+      "gesetzesnummer": "20000761",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LBG40020783",
+      "historisch": [
+        "LBG40015793",
+        "LBG40009891"
+      ],
+      "dateien": [
+        "AustrianLawLean/BgldUHG/Anwendung.lean",
+        "AustrianLawLean/Umwelthaftung/Anwendung.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. UHG",
+      "gesetzesnummer": "20000761",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LBG40015792",
+      "historisch": [
+        "LBG40009889"
+      ],
+      "dateien": [
+        "AustrianLawLean/BgldUHG/Anwendung.lean",
+        "AustrianLawLean/Umwelthaftung/Anwendung.lean"
+      ]
+    }
+  ]
+}
