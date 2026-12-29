@@ -20,6 +20,8 @@ nach einer Mängelfrist (§ 25 Abs 6).
 * **Entscheidungsfrist (§ 10 Abs 2).** Drei Monate, soweit das Gesetz, das den Beruf regelt, nichts anderes bestimmt;
   das Modell nimmt die Monatszahl als Eingabe. Die Frist beginnt mit dem mängelfreien Antrag (Abs 3). Eine Verlängerung
   um angemessene Zeit (einmal, mit Begründung vor Ablauf) ist eine Tatsache der Eingabe; danach ist das Ende offen.
+  **Annahme:** Der Antrag ist schriftlich eingebracht (§ 10 Abs 3 Satz 1); der Tag `maengelfrei` ist der Tag, an dem er
+  schriftlich und mängelfrei vorliegt. Für einen nur mündlichen Antrag rechnen die Funktionen nicht.
 * **Genehmigungsfiktion (§ 10 Abs 1).** Gilt nur, soweit ein anderes Landesgesetz sie vorsieht. Das Modell nimmt das als
   Eingabe (`vorgesehen`, eine `Wertung`).
 * **Ausstellungsfrist (§ 22 Abs 5).** Ein Monat ab Einlangen (Abs 2) oder zwei Monate ab Einlangen (Abs 3); beide
@@ -66,7 +68,8 @@ def inkraftBerufsausweis : Datum := ⟨2016, 5, 13⟩
 /-- § 10 Abs 2 Satz 1: die Frist, soweit das Landesgesetz des Berufs nichts anderes bestimmt. -/
 def standardMonate : Nat := 3
 
-/-- § 10 Abs 2 bis 3: rechtzeitig entschieden am Tag `tag`, Frist ab dem mängelfreien Antrag `maengelfrei`. Vor
+/-- § 10 Abs 2 bis 3: rechtzeitig entschieden am Tag `tag`, Frist ab dem (schriftlichen, § 10 Abs 3 Satz 1) mängelfreien
+    Antrag `maengelfrei`. Vor
     dem 18. Jänner 2012 `none`. -/
 def genehmigungRechtzeitig (maengelfrei tag : Datum) (monate : Nat) (verlaengert : Bool) : Option Wertung :=
   abFassung inkraftGenehmigung maengelfrei (rechtzeitigEntschieden maengelfrei tag monate verlaengert)
@@ -97,10 +100,15 @@ def ausstellungAbs3 (einlangen tag : Datum) (verlaengerungen : Nat) (zweiteBegru
 
 /-- § 22 Abs 6: gilt der Europäische Berufsausweis als ausgestellt, weil die Frist ohne Ausstellung abgelaufen ist?
     `vorgegangenInFrist`: Die Landesregierung ist innerhalb der (verlängerten) Frist sonst nach Abs 3 vorgegangen (etwa mit einer Anerkennung unter Auflagen); dann
-    nicht. Ein Vorgehen erst nach Ablauf der Frist zählt nicht (`false`). Voraussetzung (nicht gerechnet): Sie hat den Ausweis auch nicht ausgestellt. -/
-def ausstellungFiktivVbg (einlangen tag : Datum) (monate verlaengerungen : Nat) (zweiteBegruendet vorgegangenInFrist : Bool) : Option Wertung :=
+    nicht. Ein Vorgehen erst nach Ablauf der Frist zählt nicht (`false`). `abgewiesenInFrist`: Die Landesregierung hat den
+    Antrag innerhalb der (verlängerten) Frist nach Abs 4 Satz 2 mit Bescheid abgewiesen. Abs 6 nennt nur das Ausstellen und
+    das Vorgehen nach Abs 3, nicht die Abweisung; ein fingierter Ausweis neben einem Abweisungsbescheid widerspräche aber dem
+    Bescheid: `offen` (**Lesart**). Voraussetzung (nicht gerechnet): Sie hat den Ausweis auch nicht ausgestellt. -/
+def ausstellungFiktivVbg (einlangen tag : Datum) (monate verlaengerungen : Nat)
+    (zweiteBegruendet vorgegangenInFrist abgewiesenInFrist : Bool) : Option Wertung :=
   if Datum.le inkraftBerufsausweis einlangen then
-    (ausstellungFiktiv einlangen tag monate verlaengerungen zweiteBegruendet).map fun w => if vorgegangenInFrist then .nein else w
+    (ausstellungFiktiv einlangen tag monate verlaengerungen zweiteBegruendet).map fun w =>
+      if vorgegangenInFrist then .nein else if abgewiesenInFrist then Wertung.und w .offen else w
   else none
 
 /-- § 25 Abs 6: Ausstellung oder Abweisung binnen drei Wochen nach Ablauf der Mängelfrist `ablauf` (Lesart, siehe Kopf). -/
@@ -181,9 +189,20 @@ example : bescheidbegehrenRechtzeitig ⟨2020, 3, 6⟩ ⟨2020, 5, 20⟩ = some 
 
 /-- Beispiel (Fiktion der Ausstellung, § 22 Abs 6): Einlangen am 10. März 2026, ein Monat; bis zum 10. April 2026 gilt der
     Ausweis nicht als ausgestellt, ab dem 11. April 2026 schon. -/
-example : ausstellungFiktivVbg ⟨2026, 3, 10⟩ ⟨2026, 4, 10⟩ 1 0 false false = some .nein ∧
-    ausstellungFiktivVbg ⟨2026, 3, 10⟩ ⟨2026, 4, 11⟩ 1 0 false false = some .ja ∧
-    ausstellungFiktivVbg ⟨2026, 3, 10⟩ ⟨2026, 4, 11⟩ 1 0 false true = some .nein := by
+example : ausstellungFiktivVbg ⟨2026, 3, 10⟩ ⟨2026, 4, 10⟩ 1 0 false false false = some .nein ∧
+    ausstellungFiktivVbg ⟨2026, 3, 10⟩ ⟨2026, 4, 11⟩ 1 0 false false false = some .ja ∧
+    ausstellungFiktivVbg ⟨2026, 3, 10⟩ ⟨2026, 4, 11⟩ 1 0 false true false = some .nein ∧
+    ausstellungFiktivVbg ⟨2026, 3, 10⟩ ⟨2026, 4, 11⟩ 1 0 false false true = some .offen ∧
+    ausstellungFiktivVbg ⟨2026, 3, 10⟩ ⟨2026, 4, 10⟩ 1 0 false false true = some .nein ∧
+    ausstellungFiktivVbg ⟨2026, 3, 10⟩ ⟨2026, 4, 11⟩ 1 0 false true true = some .nein := by
+  decide +kernel
+
+/-- Beispiel (Grenzen der Fiktion, § 22 Abs 6): am 13. Mai 2016 eingelangt gibt es eine Antwort, am Tag davor nicht; eine
+    zweite Verlängerung wirkt nur, wenn sie begründet ist. -/
+example : ausstellungFiktivVbg ⟨2016, 5, 13⟩ ⟨2016, 7, 1⟩ 1 0 false false false = some .ja ∧
+    ausstellungFiktivVbg ⟨2016, 5, 12⟩ ⟨2016, 7, 1⟩ 1 0 false false false = none ∧
+    ausstellungFiktivVbg ⟨2026, 3, 10⟩ ⟨2026, 4, 30⟩ 1 2 true false false = some .offen ∧
+    ausstellungFiktivVbg ⟨2026, 3, 10⟩ ⟨2026, 4, 30⟩ 1 2 false false false = none := by
   decide +kernel
 
 end AustrianLawLean.VbgLDBG

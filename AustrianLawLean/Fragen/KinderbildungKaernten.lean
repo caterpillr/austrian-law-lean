@@ -42,9 +42,9 @@ theorem frage_ferien_einzelwochen :
 
 open AustrianLawLean.KKBBG.Versorgung in
 /-- **Frage:** Habe ich in Kärnten einen Anspruch auf einen Krippenplatz für mein einjähriges Kind?
-    **Antwort:** Nein, kein Rechtsanspruch. Die Gemeinde hat für einen Platz ab dem Kindergartenjahr zu sorgen, das auf die Vollendung
-    des ersten Lebensjahres folgt; ein Anspruch lässt sich daraus nur im verpflichtenden Kindergartenjahr nicht ausschließen
-    (§ 19a Abs 1). -/
+    **Antwort:** Nein. Die Gemeinde muss für einen Platz ab dem Kindergartenjahr nach dem ersten Geburtstag sorgen, einen
+    Rechtsanspruch darauf gibt das nicht. Nur für das verpflichtende Kindergartenjahr ist nicht sicher, ob es einen Anspruch
+    gibt (§ 19a Abs 1). -/
 theorem frage_platzanspruch_krippe :
     versorgung 2026 ⟨2025, 3, 1⟩ true false false = .auftragOhneAnspruch := by
   decide
@@ -52,7 +52,7 @@ theorem frage_platzanspruch_krippe :
 open AustrianLawLean.KKBBG.Versorgung in
 /-- **Frage:** Muss eine Kärntner Kindergartengruppe, die bis 14 Uhr offen hat, ein Mittagessen anbieten?
     **Antwort:** Ja, weil sie länger als bis 13 Uhr offen ist (§ 19a Abs 3). -/
-theorem frage_mittagessen : mittagessenPflicht (14 * 60) = true := by
+theorem frage_mittagessen_kaernten : mittagessenPflicht (14 * 60) = true := by
   decide
 
 open AustrianLawLean.KKBBG.Jahr in

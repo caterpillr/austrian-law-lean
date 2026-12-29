@@ -92,10 +92,15 @@ def absolvierungRechtzeitig (anerkennung absolviert : Datum) : Option Wertung :=
     (AustrianLawLean.Grundlagen.GrundverkehrFrist.behoerdenfrist anerkennung (anerkennung.plusJahre 4) absolviert)
 
 /-- § 16 Abs 8: gilt der Europäische Berufsausweis als ausgestellt, weil die Frist ohne Ausstellung abgelaufen ist?
-    `vorgegangenInFrist`: Die Behörde ist innerhalb der (verlängerten) Frist sonst nach Abs 5 lit a oder b vorgegangen; dann nicht. Ein Vorgehen erst nach Ablauf der Frist zählt nicht (`false`). -/
-def ausstellungFiktivTir (einlangen tag : Datum) (monate verlaengerungen : Nat) (zweiteBegruendet vorgegangenInFrist : Bool) : Option Wertung :=
+    `vorgegangenInFrist`: Die Behörde ist innerhalb der (verlängerten) Frist sonst nach Abs 5 lit a oder b vorgegangen; dann
+    nicht. Ein Vorgehen erst nach Ablauf der Frist zählt nicht (`false`). `abgewiesenInFrist`: Die Behörde hat den Antrag
+    innerhalb der (verlängerten) Frist nach Abs 6 abgewiesen. Abs 8 nennt nur das Ausstellen und das Vorgehen nach Abs 5 lit a
+    oder b, nicht die Abweisung; ein fingierter Ausweis neben der Abweisung widerspräche ihr aber: `offen` (**Lesart**). -/
+def ausstellungFiktivTir (einlangen tag : Datum) (monate verlaengerungen : Nat)
+    (zweiteBegruendet vorgegangenInFrist abgewiesenInFrist : Bool) : Option Wertung :=
   if Datum.le inkraft einlangen then
-    (ausstellungFiktiv einlangen tag monate verlaengerungen zweiteBegruendet).map fun w => if vorgegangenInFrist then .nein else w
+    (ausstellungFiktiv einlangen tag monate verlaengerungen zweiteBegruendet).map fun w =>
+      if vorgegangenInFrist then .nein else if abgewiesenInFrist then Wertung.und w .offen else w
   else none
 
 /-- § 16 Abs 7: Ausstellung des Europäischen Berufsausweises binnen `monate` Monaten nach dem Einlangen (1 nach Abs 4,
@@ -153,6 +158,24 @@ example : absolvierungRechtzeitig ⟨2022, 2, 8⟩ ⟨2026, 2, 8⟩ = some .ja �
 example : ausstellungRechtzeitigTir ⟨2026, 3, 10⟩ ⟨2026, 4, 10⟩ 1 0 false = some .ja ∧
     ausstellungRechtzeitigTir ⟨2026, 3, 10⟩ ⟨2026, 4, 11⟩ 1 0 false = some .nein ∧
     ausstellungRechtzeitigTir ⟨2015, 12, 1⟩ ⟨2015, 12, 2⟩ 1 0 false = none := by
+  decide +kernel
+
+/-- Beispiel (Fiktion der Ausstellung, § 16 Abs 8): Einlangen am 10. März 2026, ein Monat. Ohne Vorgehen gilt der Ausweis
+    ab dem 11. April 2026 als ausgestellt; eine Abweisung innerhalb der Frist macht das offen, ein Vorgehen nach Abs 5
+    schließt es aus. -/
+example : ausstellungFiktivTir ⟨2026, 3, 10⟩ ⟨2026, 4, 10⟩ 1 0 false false false = some .nein ∧
+    ausstellungFiktivTir ⟨2026, 3, 10⟩ ⟨2026, 4, 11⟩ 1 0 false false false = some .ja ∧
+    ausstellungFiktivTir ⟨2026, 3, 10⟩ ⟨2026, 4, 11⟩ 1 0 false false true = some .offen ∧
+    ausstellungFiktivTir ⟨2026, 3, 10⟩ ⟨2026, 4, 10⟩ 1 0 false false true = some .nein ∧
+    ausstellungFiktivTir ⟨2026, 3, 10⟩ ⟨2026, 4, 11⟩ 1 0 false true false = some .nein := by
+  decide +kernel
+
+/-- Beispiel (Grenzen der Fiktion, § 16 Abs 8): am 1. Jänner 2016 eingelangt gibt es eine Antwort, am Tag davor nicht; eine
+    zweite Verlängerung wirkt nur, wenn sie begründet ist. -/
+example : ausstellungFiktivTir ⟨2016, 1, 1⟩ ⟨2016, 3, 1⟩ 1 0 false false false = some .ja ∧
+    ausstellungFiktivTir ⟨2015, 12, 31⟩ ⟨2016, 3, 1⟩ 1 0 false false false = none ∧
+    ausstellungFiktivTir ⟨2026, 3, 10⟩ ⟨2026, 4, 30⟩ 1 2 true false false = some .offen ∧
+    ausstellungFiktivTir ⟨2026, 3, 10⟩ ⟨2026, 4, 30⟩ 1 2 false false false = none := by
   decide +kernel
 
 end AustrianLawLean.TirEUBAG

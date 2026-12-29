@@ -420,8 +420,11 @@ import AustrianLawLean.AktG.Zwangsstrafen258
 import AustrianLawLean.AktG.Zweigniederlassung254
 import AustrianLawLean.AlkStG.Steuer
 import AustrianLawLean.AlkStG.Steuerschuld
+import AustrianLawLean.Alltagsfristen.StWG
+import AustrianLawLean.Alltagsfristen.TirEUBAG
 import AustrianLawLean.Alltagsfristen.Uebersicht
 import AustrianLawLean.Alltagsfristen.UrhG
+import AustrianLawLean.Alltagsfristen.VbgLDBG
 import AustrianLawLean.ALSAG.Befreiungen
 import AustrianLawLean.ALSAG.Beitrag
 import AustrianLawLean.Altersgrenzen

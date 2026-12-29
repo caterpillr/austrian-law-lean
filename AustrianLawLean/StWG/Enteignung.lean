@@ -58,7 +58,8 @@ Bescheid der Verwaltungsbehörde enthaltenen Entschädigungsbeträge als vereinb
 **Rechtsprechung:** OGH 1 Ob 62/21f, 21. 4. 2021: »Die Frist nach § 20 lit c StarkstromwegeG von drei Monaten wird nicht
 bereits mit der (erstinstanzlichen) Erlassung des die Entschädigung bestimmenden Bescheids ausgelöst«
 
-**Modell:** folgt für den Bund dem OGH, für die Länder nur, wo beide Lesarten übereinstimmen (`ogh_gegen_wortlaut`).
+**Modell:** folgt für den Bund dem OGH, wenn das Verwaltungsgericht über die Enteignung erkannt hat; ohne Erkenntnis und
+für die Länder nur, wo beide Lesarten übereinstimmen (`ogh_gegen_wortlaut`, `ohne_erkenntnis_offen`).
 
 ## Lesarten
 
@@ -164,25 +165,26 @@ def anrufungNachBeendigung (bescheidErlassen beendet angerufen : Datum) : Wertun
     Verwaltungsgerichts über die Enteignung oder der Wirksamkeit der höchstgerichtlichen Entscheidung (`none`: unbekannt);
     wird der Enteignungsbescheid nicht bekämpft, der Tag, an dem er unanfechtbar wird (Lesart
     in Analogie: 1 Ob 62/21f spricht nur vom Erkenntnis des Verwaltungsgerichts).
-    Zum Bund folgt das Modell dem OGH; für die Länder, zu denen keine Entscheidung vorliegt, gilt nur, worin Wortlaut und
-    diese Auslegung übereinstimmen. -/
-def anrufungRechtzeitig (g : Gesetz) (stichtag bescheidErlassen : Datum) (beendet : Option Datum) (angerufen : Datum) :
-    Option Wertung :=
+    `mitErkenntnis`: Wurde das Verwaltungsgericht über die Enteignung angerufen, sodass es darüber erkannt hat?
+    Zum Bund folgt das Modell mit Erkenntnis dem OGH. Ohne Erkenntnis (keine Entscheidung trägt die Analogie) und für die
+    Länder, zu denen keine Entscheidung vorliegt, gilt nur, worin Wortlaut und diese Auslegung übereinstimmen. -/
+def anrufungRechtzeitig (g : Gesetz) (stichtag bescheidErlassen : Datum) (mitErkenntnis : Bool)
+    (beendet : Option Datum) (angerufen : Datum) : Option Wertung :=
   if giltAm .enteignung g stichtag = false then none
   else some (match beendet with
     | none => .offen
     | some e =>
       let spaet := anrufungNachBeendigung bescheidErlassen e angerufen
-      if g = .bund then spaet
+      if g = .bund && mitErkenntnis then spaet
       else if anrufungNachWortlaut bescheidErlassen angerufen = spaet then spaet else .offen)
 
 /-- § 20 lit b und c: Ergeht der Entschädigungsbescheid gesondert erst nach dem Ende des Enteignungsverfahrens, läuft die
     Frist ab dem Bescheid. -/
 theorem spaeter_bescheid :
-    anrufungRechtzeitig .bund ⟨2026, 3, 2⟩ ⟨2026, 9, 1⟩ (some ⟨2026, 3, 2⟩) ⟨2026, 10, 1⟩ = some .ja ∧
-      anrufungRechtzeitig .ooe ⟨2026, 3, 2⟩ ⟨2026, 9, 1⟩ (some ⟨2026, 3, 2⟩) ⟨2026, 10, 1⟩ = some .ja ∧
-      anrufungRechtzeitig .bund ⟨2026, 3, 2⟩ ⟨2026, 9, 1⟩ (some ⟨2026, 3, 2⟩) ⟨2026, 6, 1⟩ = some .offen ∧
-      anrufungRechtzeitig .bund ⟨2026, 3, 2⟩ ⟨2026, 9, 1⟩ (some ⟨2026, 3, 2⟩) ⟨2026, 12, 2⟩ = some .nein := by
+    anrufungRechtzeitig .bund ⟨2026, 3, 2⟩ ⟨2026, 9, 1⟩ true (some ⟨2026, 3, 2⟩) ⟨2026, 10, 1⟩ = some .ja ∧
+      anrufungRechtzeitig .ooe ⟨2026, 3, 2⟩ ⟨2026, 9, 1⟩ true (some ⟨2026, 3, 2⟩) ⟨2026, 10, 1⟩ = some .ja ∧
+      anrufungRechtzeitig .bund ⟨2026, 3, 2⟩ ⟨2026, 9, 1⟩ true (some ⟨2026, 3, 2⟩) ⟨2026, 6, 1⟩ = some .offen ∧
+      anrufungRechtzeitig .bund ⟨2026, 3, 2⟩ ⟨2026, 9, 1⟩ true (some ⟨2026, 3, 2⟩) ⟨2026, 12, 2⟩ = some .nein := by
   decide
 
 /-- § 20 lit c Satz 3: Darf der Antrag an das Gericht zurückgezogen werden? Nur mit Zustimmung des Antragsgegners. -/
@@ -272,18 +274,26 @@ example : entschaedigungsgericht .bgld ⟨2026, 3, 2⟩ ⟨2025, 1, 1⟩ = some 
     2. Juni, nach dem OGH läuft sie bis 1. Oktober, einem Donnerstag. -/
 theorem ogh_gegen_wortlaut :
     anrufungNachWortlaut ⟨2026, 3, 2⟩ ⟨2026, 8, 3⟩ = .nein ∧
-      anrufungRechtzeitig .bund ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ (some ⟨2026, 7, 1⟩) ⟨2026, 8, 3⟩ = some .ja := by
+      anrufungRechtzeitig .bund ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ true (some ⟨2026, 7, 1⟩) ⟨2026, 8, 3⟩ = some .ja := by
   decide
 
-example : anrufungRechtzeitig .bund ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ (some ⟨2026, 7, 1⟩) ⟨2026, 10, 1⟩ = some .ja := by decide
-example : anrufungRechtzeitig .bund ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ (some ⟨2026, 7, 1⟩) ⟨2026, 10, 2⟩ = some .nein := by decide
+example : anrufungRechtzeitig .bund ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ true (some ⟨2026, 7, 1⟩) ⟨2026, 10, 1⟩ = some .ja := by decide
+example : anrufungRechtzeitig .bund ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ true (some ⟨2026, 7, 1⟩) ⟨2026, 10, 2⟩ = some .nein := by decide
 /-- Vor Beendigung des Verfahrens angerufen. -/
-example : anrufungRechtzeitig .bund ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ (some ⟨2026, 7, 1⟩) ⟨2026, 6, 1⟩ = some .offen := by decide
-example : anrufungRechtzeitig .bund ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ none ⟨2026, 6, 1⟩ = some .offen := by decide
+example : anrufungRechtzeitig .bund ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ true (some ⟨2026, 7, 1⟩) ⟨2026, 6, 1⟩ = some .offen := by decide
+example : anrufungRechtzeitig .bund ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ true none ⟨2026, 6, 1⟩ = some .offen := by decide
+/-- Ohne Erkenntnis des Verwaltungsgerichts: Bescheid unanfechtbar am 1. Juli 2026, angerufen am 3. August. Nach dem
+    Wortlaut verspätet, nach der Analogie rechtzeitig: offen; mit Erkenntnis `ja`. Stimmen beide überein, bleibt es dabei. -/
+theorem ohne_erkenntnis_offen :
+    anrufungRechtzeitig .bund ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ false (some ⟨2026, 7, 1⟩) ⟨2026, 8, 3⟩ = some .offen ∧
+      anrufungRechtzeitig .bund ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ true (some ⟨2026, 7, 1⟩) ⟨2026, 8, 3⟩ = some .ja ∧
+      anrufungRechtzeitig .bund ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ false (some ⟨2026, 3, 2⟩) ⟨2026, 6, 2⟩ = some .ja ∧
+      anrufungRechtzeitig .bund ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ false (some ⟨2026, 7, 1⟩) ⟨2026, 10, 2⟩ = some .nein := by
+  decide
 /-- Länder: Wortlaut und OGH gehen auseinander, daher offen; sie stimmen nach Ablauf beider Fristen überein. -/
-example : anrufungRechtzeitig .ooe ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ (some ⟨2026, 7, 1⟩) ⟨2026, 8, 3⟩ = some .offen := by decide
-example : anrufungRechtzeitig .ooe ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ (some ⟨2026, 7, 1⟩) ⟨2026, 10, 2⟩ = some .nein := by decide
-example : anrufungRechtzeitig .bgld ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ (some ⟨2026, 3, 2⟩) ⟨2026, 6, 2⟩ = some .ja := by decide
+example : anrufungRechtzeitig .ooe ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ true (some ⟨2026, 7, 1⟩) ⟨2026, 8, 3⟩ = some .offen := by decide
+example : anrufungRechtzeitig .ooe ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ true (some ⟨2026, 7, 1⟩) ⟨2026, 10, 2⟩ = some .nein := by decide
+example : anrufungRechtzeitig .bgld ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ true (some ⟨2026, 3, 2⟩) ⟨2026, 6, 2⟩ = some .ja := by decide
 example : rueckziehungZulaessig .wien ⟨2026, 3, 2⟩ false = some false := by decide
 example : rueckziehungZulaessig .wien ⟨2026, 3, 2⟩ true = some true := by decide
 example : bescheidbetraegeGeltenAlsVereinbart .ooe ⟨2026, 3, 2⟩ false = some .ja := by decide
@@ -295,7 +305,7 @@ example : enteignungZahlungErfuellt .wien ⟨2026, 3, 2⟩ true = some .offen :=
 example : rueckuebereignungRechtzeitig .bund ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ ⟨2027, 3, 2⟩ = some .ja := by decide
 example : rueckuebereignungRechtzeitig .bund ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ ⟨2027, 3, 4⟩ = some .nein := by decide
 /-- Verfahren am 2. März 2020 beendet: die drei Monate fielen in das Frühjahr 2020, der 3. Juni 2020 ist offen. -/
-example : anrufungRechtzeitig .bund ⟨2026, 3, 2⟩ ⟨2019, 9, 2⟩ (some ⟨2020, 3, 2⟩) ⟨2020, 6, 3⟩ = some .offen := by decide
+example : anrufungRechtzeitig .bund ⟨2026, 3, 2⟩ ⟨2019, 9, 2⟩ true (some ⟨2020, 3, 2⟩) ⟨2020, 6, 3⟩ = some .offen := by decide
 example : dienstbarkeitenAufzuheben .ooe ⟨2026, 3, 2⟩ .ja true = some .ja := by decide
 example : dienstbarkeitenAufzuheben .ooe ⟨2026, 3, 2⟩ .ja false = some .nein := by decide
 

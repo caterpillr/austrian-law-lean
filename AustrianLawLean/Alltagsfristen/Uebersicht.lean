@@ -3255,8 +3255,8 @@ theorem dauer_passt_orgh_aufrechnung :
 /-- § 20 lit c Starkstromwegegesetz 1968: Verfahren beendet am 1. Juli 2026, Bescheid am 2. März 2026: Die Anrufung am
     1. Oktober 2026 ist rechtzeitig, am Tag danach nicht mehr. -/
 theorem dauer_passt_starkstrom :
-    StWG.anrufungRechtzeitig .bund ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ (some ⟨2026, 7, 1⟩) ((dauer .starkstromAnrufung).ab ⟨2026, 7, 1⟩) = some .ja ∧
-    StWG.anrufungRechtzeitig .bund ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ (some ⟨2026, 7, 1⟩) ⟨2026, 10, 2⟩ = some .nein := by decide +kernel
+    StWG.anrufungRechtzeitig .bund ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ true (some ⟨2026, 7, 1⟩) ((dauer .starkstromAnrufung).ab ⟨2026, 7, 1⟩) = some .ja ∧
+    StWG.anrufungRechtzeitig .bund ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ true (some ⟨2026, 7, 1⟩) ⟨2026, 10, 2⟩ = some .nein := by decide +kernel
 
 /-- Patientenentschädigungsfonds Steiermark (§ 5 Abs 1) und Salzburg (§ 3 Abs 2 Z 2): Bei Kenntnis am 15. Juni 2023 ist der
     Antrag am 15. Juni 2026 rechtzeitig, am Tag danach nicht mehr (ohne Zivilverfahren; Stichtag 29. Dezember 2026). -/

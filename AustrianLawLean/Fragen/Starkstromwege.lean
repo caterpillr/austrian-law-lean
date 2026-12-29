@@ -65,8 +65,8 @@ theorem frage_vbg_unterbrechung :
 
 /-- **Frage:** Auf ein rechtzeitiges Ansuchen hat die steirische Behörde die Frist für den Baubeginn (10. Jänner 2027) um zwei
     Jahre verlängert. Steht fest, ob die Bewilligung am 1. März 2027 erloschen ist?
-    **Antwort:** Offen. Die Behörde darf höchstens um ein Jahr verlängern (§ 9 Abs 3 Stmk); ein Bescheid, der darüber
-    hinausgeht, ist im Modell weder wirksam noch unwirksam. -/
+    **Antwort:** Offen. Die Behörde darf höchstens um ein Jahr verlängern (§ 9 Abs 3 Stmk); ob ein Bescheid, der darüber
+    hinausgeht, trotzdem gilt, ist offen. -/
 theorem frage_stmk_verlaengerung :
     fristStand .stmk .baubeginn beispielAnker ⟨2027, 3, 1⟩ none
       (some ⟨⟨2026, 12, 1⟩, .ja, some ⟨2029, 1, 10⟩⟩) = some .offen := by
@@ -86,9 +86,8 @@ theorem frage_vbg_ausaestung :
       darfSelbstAusaesten .bund ⟨2026, 3, 2⟩ none ⟨2026, 3, 5⟩ .nein true false = some .nein := by
   decide
 
-/-- **Frage:** Kann in Tirol nach diesen Modulen geprüft werden, ob eine Leitung, die nur in Tirol liegt, bewilligt
-    werden muss?
-    **Antwort:** Nein: Das Tiroler Gesetz ist nicht modelliert. -/
+/-- **Frage:** Eine Leitung liegt nur in Tirol. Gilt dafür das Starkstromwegegesetz 1968 des Bundes?
+    **Antwort:** Nein. Bleibt die Leitung in Tirol, gilt das Tiroler Landesrecht; was es verlangt, steht dort. -/
 theorem frage_tirol : anwendung { beispielUeberGrenze with laender := [.tirol] } = some (.nichtModelliert .tirol) := by
   decide
 
@@ -99,7 +98,7 @@ theorem frage_vollstreckbar : enteignungZahlungErfuellt .bund ⟨2026, 3, 2⟩ f
 
 /-- **Frage:** Droht in Oberösterreich für eine ohne Bewilligung errichtete Leitung eine Geldstrafe bis 2 200 Euro?
     **Antwort:** Ja (§ 23 Abs 1 Oö), oder Arrest bis zu sechs Wochen. -/
-theorem frage_ooe_strafe :
+theorem frage_ooe_strafe_leitung :
     strafrahmen .ooe ⟨2026, 3, 2⟩ .ohneBewilligung false = some (.rahmen ⟨220000, some 6, false⟩) := by
   decide
 
@@ -110,9 +109,10 @@ theorem frage_stmk_schuld : verschuldenReicht .stmk ⟨2026, 3, 2⟩ .leichteFah
 /-- **Frage:** Ich habe den Entschädigungsbescheid nach dem Bundesgesetz am 2. März 2026 bekommen, die Enteignung aber
     noch bekämpft; dieses Verfahren war am 1. Juli 2026 beendet. Ist meine Anrufung des Landesgerichts am 3. August 2026
     verspätet?
-    **Antwort:** Nein: Nach OGH 1 Ob 62/21f beginnen die drei Monate erst mit der Beendigung des Enteignungsverfahrens. -/
+    **Antwort:** Nein. Nach der Rechtsprechung des Obersten Gerichtshofs beginnen die drei Monate erst mit dem Ende des
+    Enteignungsverfahrens. -/
 theorem frage_anrufung :
-    anrufungRechtzeitig .bund ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ (some ⟨2026, 7, 1⟩) ⟨2026, 8, 3⟩ = some .ja := by
+    anrufungRechtzeitig .bund ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ true (some ⟨2026, 7, 1⟩) ⟨2026, 8, 3⟩ = some .ja := by
   decide
 
 end AustrianLawLean.Fragen.Starkstromwege

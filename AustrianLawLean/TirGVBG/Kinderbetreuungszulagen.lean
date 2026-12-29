@@ -29,7 +29,8 @@ Gesucht am 29. Dezember 2026 in den Rechtssätzen der Justiz zur Norm ‚G-VBG T
 ## Geltungsbeginn
 
 Die Beträge gelten seit 1. Juli 2026. Für frühere Monate galten andere Beträge; die Funktionen geben dort `none`. Die
-Beträge wurden bisher fast jedes Jahr geändert: Für spätere Monate gilt das Modell nur, solange keine neue Novelle gilt.
+Beträge wurden bisher fast jedes Jahr geändert. Eine Kundmachung der Beträge ab 2027 steht nicht im RIS (abgefragt am
+29. Dezember 2026, Fassung zum 2. Jänner 2027 gleichlautend): Ab 1. Jänner 2027 geben die Funktionen ebenfalls `none`.
 
 ## Befunde
 
@@ -79,11 +80,11 @@ def tabelleKi2 : List (List Nat) :=
     [13470, 14380, 15520]]
 
 /-- § 107 Abs 1, 3 und 4: die monatliche Dienstzulage für Leitungsaufgaben in Cent; ohne Gruppe `none`. Die Stufe 0 gibt es
-    nicht: `none`. `stichtag` ist ein Tag des Monats, für den die Zulage gebührt; vor Juli 2026: `none`. Die Beträge sind jene des
-    Jahres 2026; für spätere Jahre gilt eine Anpassung, die hier nicht nachgeführt ist.
+    nicht: `none`. `stichtag` ist ein Tag des Monats, für den die Zulage gebührt; vor Juli 2026 und ab 2027: `none` (die
+    Beträge sind jene des Jahres 2026).
     @key 20000488/p107/abs1 -/
 def leitungCent (stichtag : Datum) (g : Gruppe) (gruppen stufe : Nat) : Option Nat :=
-  if stufe == 0 || Datum.lt stichtag ⟨2026, 7, 1⟩ then none
+  if stufe == 0 || Datum.lt stichtag ⟨2026, 7, 1⟩ || Datum.le ⟨2027, 1, 1⟩ stichtag then none
   else (dienstzulagengruppe gruppen).bind fun d =>
     (((match g with | .ki1 => tabelleKi1 | .ki2 => tabelleKi2)[d - 1]?).bind fun z => z[spalte stufe]?)
 
@@ -96,14 +97,14 @@ def vertretungTage (tage : Nat) : Nat := tage - 30
 def vertretungCent (monatlich tage : Nat) : Rat := (vertretungTage tage * monatlich : Rat) / 30
 
 /-- § 108 Abs 2 und 3: die Zulage für die Betreuung von Integrationsgruppen in Cent; Stufen 1 bis 5, 6 bis 11, ab 12.
-    `none` vor Juli 2026, ebenso wenn die Voraussetzungen des Abs 1 nicht erfüllt sind oder die Stufe 0 ist. Die Beträge sind jene
-    des Jahres 2026; für spätere Jahre gilt eine Anpassung, die hier nicht nachgeführt ist.
+    `none` vor Juli 2026 und ab 2027 (die Beträge sind jene des Jahres 2026), ebenso wenn die Voraussetzungen des Abs 1 nicht
+    erfüllt sind oder die Stufe 0 ist.
     @key 20000488/p108/abs1
     @key 20000488/p108/abs2
     @key 20000488/p108/abs3 -/
 def integrationCent (stichtag : Datum) (g : Gruppe) (betreutIntegrationsgruppe erfordernisse : Bool) (stufe : Nat) :
     Option Nat :=
-  if !betreutIntegrationsgruppe || !erfordernisse || stufe == 0 || Datum.lt stichtag ⟨2026, 7, 1⟩ then none
+  if !betreutIntegrationsgruppe || !erfordernisse || stufe == 0 || Datum.lt stichtag ⟨2026, 7, 1⟩ || Datum.le ⟨2027, 1, 1⟩ stichtag then none
   else
     let (a, b, c) := match g with | .ki1 => (16370, 22960, 32670) | .ki2 => (13780, 19330, 27440)
     some (if stufe ≤ 5 then a else if stufe ≤ 11 then b else c)
@@ -138,8 +139,9 @@ theorem leitung_monoton_gruppe (g : Gruppe) (s : Nat) (hs : 1 ≤ s) (n : Nat) (
       · exact .inr (.inl rfl)
       · exact .inr (.inr rfl)
   have hd : Datum.lt stand ⟨2026, 7, 1⟩ = false := by decide
+  have he : Datum.le ⟨2027, 1, 1⟩ stand = false := by decide
   unfold leitungCent
-  simp only [h0, hd, Bool.or_self, Bool.false_eq_true, ite_false]
+  simp only [h0, hd, he, Bool.or_self, Bool.false_eq_true, ite_false]
   rcases this with rfl | rfl | rfl | rfl | rfl <;> rcases hsp with h | h | h <;> rw [h] <;> cases g <;> decide
 
 example : (leitungCent stand .ki2 2 12).getD 0 ≤ (leitungCent stand .ki2 3 12).getD 0 :=
@@ -163,17 +165,20 @@ theorem ki1_mehr (n s : Nat) (h1 : 1 ≤ n) (h2 : n ≤ 6) (hs : 1 ≤ s) :
       · exact .inr (.inl rfl)
       · exact .inr (.inr rfl)
   have hd : Datum.lt stand ⟨2026, 7, 1⟩ = false := by decide
+  have he : Datum.le ⟨2027, 1, 1⟩ stand = false := by decide
   unfold leitungCent
-  simp only [h0, hd, Bool.or_self, Bool.false_eq_true, ite_false]
+  simp only [h0, hd, he, Bool.or_self, Bool.false_eq_true, ite_false]
   rcases this with rfl | rfl | rfl | rfl | rfl | rfl <;> rcases hsp with h | h | h <;> rw [h] <;> decide
 
 example : (leitungCent stand .ki2 4 17).getD 0 < (leitungCent stand .ki1 4 17).getD 0 :=
   ki1_mehr 4 17 (by decide) (by decide) (by decide)
 
-/-- §§ 107 und 108: Die Beträge gelten ab Juli 2026; für Juni 2026 rechnet das Modell nicht. -/
+/-- §§ 107 und 108: Die Beträge gelten ab Juli 2026; für Juni 2026 und ab Jänner 2027 rechnet das Modell nicht. -/
 theorem betraege_ab_juli_2026 :
     leitungCent ⟨2026, 7, 1⟩ .ki1 1 1 = some 16180 ∧ leitungCent ⟨2026, 6, 30⟩ .ki1 1 1 = none ∧
-      integrationCent ⟨2026, 7, 1⟩ .ki2 true true 1 = some 13780 ∧ integrationCent ⟨2026, 6, 30⟩ .ki2 true true 1 = none := by
+      integrationCent ⟨2026, 7, 1⟩ .ki2 true true 1 = some 13780 ∧ integrationCent ⟨2026, 6, 30⟩ .ki2 true true 1 = none ∧
+      leitungCent ⟨2026, 12, 31⟩ .ki1 1 1 = some 16180 ∧ leitungCent ⟨2027, 1, 1⟩ .ki1 1 1 = none ∧
+      integrationCent ⟨2026, 12, 31⟩ .ki2 true true 1 = some 13780 ∧ integrationCent ⟨2027, 1, 1⟩ .ki2 true true 1 = none := by
   decide
 
 /-- § 108 Abs 2 und 3: die Grenzen der Stufengruppen. -/
@@ -181,15 +186,16 @@ theorem integrationszulage_grenzen :
     integrationCent stand .ki1 true true 5 = some 16370 ∧ integrationCent stand .ki1 true true 6 = some 22960 ∧
       integrationCent stand .ki1 true true 11 = some 22960 ∧ integrationCent stand .ki1 true true 12 = some 32670 ∧
       integrationCent stand .ki2 true true 12 = some 27440 ∧ integrationCent stand .ki1 true false 12 = none ∧
-      integrationCent stand .ki1 false true 12 = none := by decide
+      integrationCent stand .ki1 false true 12 = none ∧ integrationCent stand .ki2 true true 6 = some 19330 := by decide
 
 /-- § 108: ki1 liegt in jeder Stufe über ki2. -/
 theorem integration_ki1_mehr (s : Nat) (hs : 1 ≤ s) :
     (integrationCent stand .ki2 true true s).getD 0 < (integrationCent stand .ki1 true true s).getD 0 := by
   have h0 : (s == 0) = false := by simp; omega
   have hd : Datum.lt stand ⟨2026, 7, 1⟩ = false := by decide
+  have he : Datum.le ⟨2027, 1, 1⟩ stand = false := by decide
   unfold integrationCent
-  simp only [h0, hd, Bool.not_true, Bool.or_self, Bool.false_eq_true, ite_false, Option.getD_some]
+  simp only [h0, hd, he, Bool.not_true, Bool.or_self, Bool.false_eq_true, ite_false, Option.getD_some]
   split
   · decide
   · split <;> decide

@@ -54,8 +54,7 @@ Vor dem Beginn der modellierten Fassung (`fassungAb`) antwortet jede Funktion mi
 
 ## Nicht modelliert
 
-Die Auflagen und die Übersichtskarten; die Ausweisleistung (Wien § 5 Abs 3); die Schonung; die Höhe der Entschädigung; die schriftliche Verständigung
-der Grundeigentümer (Stmk § 5 Abs 3 Satz 2); die Betriebsbeginnsanzeige (Wien § 8 Satz 2); wer die Entschädigung verlangen
+Die Auflagen und die Übersichtskarten; die Ausweisleistung (Wien § 5 Abs 3); die Schonung; die Höhe der Entschädigung; die Betriebsbeginnsanzeige (Wien § 8 Satz 2); wer die Entschädigung verlangen
 kann (Vbg § 5 Abs 8 nimmt Hypothekargläubiger aus).
 
 Keine Rechtsauskunft. Siehe README.
@@ -101,6 +100,14 @@ def kundmachungRechtzeitig (g : Gesetz) (stichtag kundgemacht beginn : Datum) : 
   else match vorlaufKundmachung g with
     | some tage => some (vorlaufGewahrt tage kundgemacht beginn)
     | none => some .offen
+
+/-- Steiermark § 5 Abs 3 Satz 2: Hat der Bewilligungswerber die Grundeigentümer spätestens vier Wochen vor Aufnahme der
+    Vorarbeiten nachweislich schriftlich von der Erteilung der Bewilligung in Kenntnis gesetzt? `schriftlichNachweislich`:
+    die Form (Tatsache). Für andere Länder gibt es diese Funktion nicht. -/
+def stmkEigentuemerVerstaendigt (stichtag : Datum) (schriftlichNachweislich : Bool) (verstaendigt beginn : Datum) :
+    Option Wertung :=
+  if giltAm .vorarbeiten .stmk stichtag = false || giltAm .vorarbeiten .stmk beginn = false then none
+  else some (if schriftlichNachweislich then vorlaufGewahrt 28 verstaendigt beginn else .nein)
 
 /-- Vorarlberg § 5 Abs 6 (notwendige Bedingung; die Verständigung nach Abs 7 und die Bewilligung prüft diese Funktion nicht):
     Beginn erst nach Ablauf der zweiwöchigen Veröffentlichungsfrist ab `veroeffentlicht`. Vor dem
@@ -205,6 +212,13 @@ example : kundmachungRechtzeitig .bund ⟨2027, 3, 1⟩ ⟨2027, 3, 9⟩ ⟨2027
 example : vorlaufGewahrt 7 ⟨1999, 3, 1⟩ ⟨1999, 3, 20⟩ = .offen := by decide
 example : kundmachungRechtzeitig .wien ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ ⟨2026, 3, 9⟩ = some .offen := by decide
 example : kundmachungRechtzeitig .bund ⟨1960, 1, 1⟩ ⟨2026, 3, 2⟩ ⟨2026, 3, 9⟩ = none := by decide
+/-- Steiermark: Verständigung am 2. März 2026, Beginn vier Wochen später; ohne nachweisliche Schriftform nicht. -/
+theorem stmk_verstaendigung_vier_wochen :
+    stmkEigentuemerVerstaendigt ⟨2026, 3, 2⟩ true ⟨2026, 3, 2⟩ ⟨2026, 3, 30⟩ = some .ja ∧
+      stmkEigentuemerVerstaendigt ⟨2026, 3, 2⟩ true ⟨2026, 3, 3⟩ ⟨2026, 3, 30⟩ = some .nein ∧
+      stmkEigentuemerVerstaendigt ⟨2026, 3, 2⟩ false ⟨2026, 3, 2⟩ ⟨2026, 3, 30⟩ = some .nein ∧
+      stmkEigentuemerVerstaendigt ⟨1960, 1, 1⟩ true ⟨2026, 3, 2⟩ ⟨2026, 3, 30⟩ = none := by decide
+
 /-- Veröffentlicht am Mittwoch, 4. März 2026: der 18. März ist der letzte Tag der Frist. -/
 example : vbgSperreAbgelaufen ⟨2026, 3, 4⟩ ⟨2026, 3, 4⟩ ⟨2026, 3, 18⟩ = some .nein := by decide
 example : vbgSperreAbgelaufen ⟨2026, 3, 4⟩ ⟨2026, 3, 4⟩ ⟨2026, 3, 19⟩ = some .ja := by decide
