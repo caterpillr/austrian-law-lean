@@ -38,15 +38,22 @@ Die Funktionen mit einem Datum nehmen es als `stichtag` und geben ein Ergebnis n
   auf Leistungen nach § 8 (`mindestbetrag`, Beispiel 499 und 500 Cent).
 * **Prozentsätze ohne Rundungsregel** (§ 8 Abs 2). Ergibt ein Prozentsatz keine ganzen Cent, sagt das Gesetz nicht, wie zu runden ist.
   Bei 21 vH und 18 vH trifft das für die meisten echten Netto-Richtsätze zu. `anteil` gibt dann `none` aus, nicht einen gerundeten Betrag (Beispiel: 123,45 Euro zu 21 vH). Das ist ein Befund gegen den Wortlaut,
-  keine Auslegung; `anteil_exakt` zeigt, dass ein Ergebnis genau dem Produkt entspricht.
+  keine Auslegung (die gelesenen Entscheidungen runden ohne Begründung auf ganze Cent); `anteil_exakt` zeigt, dass ein Ergebnis genau
+  dem Produkt entspricht.
 
 ## Rechtsprechung
 
 Stichprobe: Suche nach Gesetzestitel und den Normen § 5, § 6a, § 7 und § 8 (Lvwg und Vwgh, Abfrage vom 29. 12. 2026; nur die
 jüngsten Treffer abgerufen), darunter Entscheidungen des Landesverwaltungsgerichts (etwa KLVwG-533/5/2025, KLVwG-2099/7/2017,
 KLVwG-2100/6/2017) und des Verwaltungsgerichtshofs (Ra 2023/10/0019, Ra 2024/10/0151). Die Volltexte sind für dieses Modell
-nicht einzeln ausgewertet. Ein Rechtssatz zu § 5 Abs 3, § 6a oder § 8 Abs 2 über den Wortlaut hinaus ist in der Stichprobe nicht
-enthalten; Ra 2024/10/0151 betrifft § 6 Abs 4 (Einkommen eines Elternteils), nicht modelliert.
+alle zum Rechtsbestand nach den Fundstellen gelesen; keine der gelesenen Entscheidungen widerspricht der Rechnung des Modells.
+* **LVwG Kärnten KLVwG-533/5/2025:** Das Deutsch-Österreichische Fürsorgeabkommen erweitert § 5 K-ChG. Solche völkerrechtlichen
+  Ansprüche sind nicht modelliert; das Modell antwortet ohne ‚zwingend‘ `offen`, nie ‚nein‘.
+* **KLVwG-2099/7/2017, KLVwG-2100/6/2017:** ergingen zu § 8 in einer früheren Fassung.
+* **VwGH Ra 2023/10/0019:** Taschengeld und Familienbeihilfe, nicht modelliert.
+* **VwGH Ra 2024/10/0151:** Wegfall der Anrechnung des Elterneinkommens nach dem früheren § 6 Abs 1 lit b, nicht modelliert.
+* **VwGH Ra 2024/10/0148** (30. 3. 2026) und **Ra 2024/10/0062** (28. 3. 2025) betreffen § 8 Abs 2 (Zusammenrechnung der
+  Prozentsätze; alleinstehend oder Haushaltsgemeinschaft) und widersprechen dem Modell nicht.
 
 ## Nicht modelliert
 

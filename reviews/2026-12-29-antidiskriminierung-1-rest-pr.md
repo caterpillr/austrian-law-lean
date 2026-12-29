@@ -110,3 +110,11 @@ Ergebnis `offen` bei Nachsicht (§ 5 Abs 6).
 | 16 | Hinweis zu den Netto-Richtsätzen |
 | 17 | `personVoraussetzung` mit Stichtag (Fassung seit 1. 5. 2023) |
 | 18 | Entfaltende Sätze als solche gekennzeichnet |
+
+## Nachtrag: Entscheidungen im Text nachgelesen
+
+Ein weiterer Agent hat die in den Modulen genannten Entscheidungen (K-ChG, Wiener Baulärm, Wegfreiheit, TWFG, K-FLG) in den
+Entscheidungstexten nachgelesen; nur VwGH 86/06/0009 war dort nicht abrufbar. Keine spätere Entscheidung gegen das Modell
+gefunden. Geändert: die Rechtsprechung zu K-ChG (Ra 2024/10/0151 richtig beschrieben, Ra 2024/10/0148 und 0062 ergänzt, Hinweis
+auf das Fürsorgeabkommen und die Rundung der Gerichte), Ro 2020/06/0008 bei der Wegfreiheit, und die Lesart zu § 116 Abs 2 K-FLG
+auf den entschiedenen Fall beschränkt (unklare Eingabe innerhalb der Frist).

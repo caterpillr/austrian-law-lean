@@ -25,6 +25,8 @@ Abfrage mit der RIS-Norm ‚WegFrG Bergland Krnt 1923‘ (29. 12. 2026):
   von der Pflicht nach § 1, einen als unentbehrlich oder besonders wichtig festgestellten Weg offen zu halten.
 * **LVwG Kärnten 4. 3. 2020, KLVwG-123/7/2020** (ECLI:AT:LVWGKA:2020:KLVwG.123.7.2020): Feststellungsverfahren nach § 1, nicht
   modelliert.
+* **VwGH 13. 6. 2023, Ro 2020/06/0008:** hat die Revision gegen KLVwG-123/7/2020 zurückgewiesen (kein tauglicher Revisionspunkt);
+  zu § 2 sagt das Modul daraus nichts.
 
 ## Geltungsbeginn
 
@@ -102,6 +104,7 @@ def treibjagdDauerWertung (beginn ende : Datum) : Wert :=
     einer längeren Jagd, sind zwei Lesarten möglich (die ganze Sperre entfällt, oder die ersten 14 Tage sind gedeckt): `offen`.
     Reicht sie darüber hinaus, ist das Ergebnis `nein`. @key 10000006/p2/abs1/satz2 -/
 def sperrdauerWertung (jagdBeginn jagdEnde sperrEnde : Datum) : Wert :=
+  if vor2000 jagdBeginn || vor2000 sperrEnde then offen else
   match treibjagdDauerWertung jagdBeginn jagdEnde with
   | nein => if Datum.le jagdBeginn jagdEnde && decide (Datum.toTag sperrEnde + 1 - Datum.toTag jagdBeginn ≤ 14) then offen else nein
   | w => w

@@ -59,14 +59,16 @@ Kärnten 5. März 2018 zur Frist (siehe `## Spannungen`).
 
 ## Spannungen
 
-### Zweiwochenfrist im Kostenstreit: verspäteter Antrag nach unklarem Schriftverkehr noch rechtzeitig
+### Zweiwochenfrist im Kostenstreit: ausdrücklicher Antrag nach Fristablauf und unklarer früherer Eingabe noch rechtzeitig
 **Art:** Ergänzung
 
 **Wortlaut:** § 116 Abs 2 Satz 2: „Die Entscheidung kann von der Partei bei der Agrarbehörde binnen zwei Wochen nach Zustellung der Zahlungsaufforderung beantragt werden.“ (`LKT12000665`)
 
 **Rechtsprechung:** LVwG Kärnten 5. März 2018, KLVwG-S4-2066/6/2017, ECLI:AT:LVWGKA:2018:KLVwG.S4.2066.6.2017: »Das Antragsrecht ist grundsätzlich mit zwei Wochen befristet; nachdem die Behörde in ihrem Schriftverkehr keine förmlichen Verbesserungsaufträge (vgl. § 13 Abs. 3 AVG) erteilt und keine Fristen gesetzt hat, ist wohl der letztlich erst 1 ½ Monate später eingebrachte, dezidiert so bezeichnete, Antrag noch als rechtzeitig zu werten gewesen«
 
-**Modell:** `zahlungsstreitAntrag` folgt dem Wortlaut; war der Schriftverkehr der Behörde unklar, antwortet es statt `nein` mit `offen`.
+**Modell:** `zahlungsstreitAntrag` folgt dem Wortlaut. Im entschiedenen Fall lag eine erste, unklare Eingabe innerhalb der Frist
+und die Behörde erteilte keinen Verbesserungsauftrag; nur dann (`fruehereEingabeUnklar`) antwortet es statt `nein` mit `offen`.
+Das Gericht formuliert vorsichtig (‚wohl‘) und wies den Antrag in der Sache ab.
 
 ## Befunde
 
@@ -313,13 +315,14 @@ def planauflageGenuegt (stichtag : Datum) (tage : Nat) : Wertung :=
 /-! ## Streit über die Zahlungspflicht (§ 116) -/
 
 /-- § 116 Abs 2 Satz 2: Antrag auf Entscheidung binnen zwei Wochen nach Zustellung der Zahlungsaufforderung. `antrag` ist der
-Tag, an dem der Antrag als eingebracht gilt (Postlauf nicht gerechnet). `schriftverkehrUnklar`: Der Schriftverkehr der
-Behörde war unklar (LVwG Kärnten KLVwG-S4-2066/6/2017, siehe `## Spannungen`); dann ist ein sonst verspäteter Antrag
-`offen`. -/
-def zahlungsstreitAntrag (zustellung antrag : Datum) (schriftverkehrUnklar : Bool) : Wertung :=
+Tag, an dem der Antrag als eingebracht gilt (Postlauf nicht gerechnet). `fruehereEingabeUnklar`: Die Partei hat sich schon
+innerhalb der zwei Wochen an die Behörde gewendet, ob das ein Antrag war, blieb unklar, und die Behörde hat keinen
+Verbesserungsauftrag erteilt (LVwG Kärnten KLVwG-S4-2066/6/2017, siehe `## Spannungen`); dann ist ein sonst verspäteter
+Antrag `offen`. -/
+def zahlungsstreitAntrag (zustellung antrag : Datum) (fruehereEingabeUnklar : Bool) : Wertung :=
   if Datum.lt zustellung seit1979 || Datum.lt antrag zustellung then .offen
   else match antragsfristAnhaengig zustellung (Datum.plusTage zustellung 14) (Datum.plusTage covidNeubeginn 14) antrag with
-    | .nein => if schriftverkehrUnklar then .offen else .nein
+    | .nein => if fruehereEingabeUnklar then .offen else .nein
     | w => w
 
 /-- § 116 Abs 3: Für rückständige Kostenbeiträge können Verzugszinsen von dem sich aus der Zahlungsaufforderung ergebenden
