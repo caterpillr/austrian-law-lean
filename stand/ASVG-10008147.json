@@ -364,6 +364,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-28",
       "dateien": [
+        "AustrianLawLean/ASVG/Unfallverfahren363.lean",
         "AustrianLawLean/ASchG/Arbeitnehmerpflichten.lean"
       ]
     },
@@ -5800,7 +5801,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-29",
       "dateien": [
-        "AustrianLawLean/ASVG/DiagrammAnmeldung.lean"
+        "AustrianLawLean/ASVG/DiagrammAnmeldung.lean",
+        "AustrianLawLean/ASVG/Verwaltungsverfahren410.lean"
       ]
     },
     {
@@ -5813,7 +5815,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-29",
       "dateien": [
-        "AustrianLawLean/ASVG/DiagrammInvaliditaet.lean"
+        "AustrianLawLean/ASVG/DiagrammInvaliditaet.lean",
+        "AustrianLawLean/ASVG/Leistungsantrag361.lean"
       ]
     },
     {
@@ -6165,6 +6168,422 @@
       "hash_stand": "2026-12-29",
       "dateien": [
         "AustrianLawLean/ASVG/DienstgeberRegress334.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "352",
+      "dokumentnummer": "NOR12093901",
+      "hash": "sha256:9cb12c0d2b02f40c07bb0ee5bc489758c98e67de2b03da4f4bb028d23764fcf3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Verfahrensarten354.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "353",
+      "dokumentnummer": "NOR12093902",
+      "hash": "sha256:1205e5331228bb1377d8d1f4d57e67f118ebe395b154a3711a5f103f8e40e2f2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Verfahrensarten354.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "354",
+      "dokumentnummer": "NOR40211133",
+      "hash": "sha256:246f91e5cf42601f7e295dc43d8f9790a78fcf606859277e5b4e82882d927ad0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Verfahrensarten354.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "355",
+      "dokumentnummer": "NOR40211134",
+      "hash": "sha256:51e09fca3cd064e1448156944dac437346f0f7827656761d70137e3121c47d6a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Verfahrensarten354.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "356",
+      "dokumentnummer": "NOR12093905",
+      "hash": "sha256:d3040d7676133e424b002e0f1f5850bcd81134f9230f4be1f0f79317283400e3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Verfahrensarten354.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "369",
+      "dokumentnummer": "NOR12093918",
+      "hash": "sha256:1ca0cce1b1582408637e939d8fda9dde5bd2b2f6182a65f053a41897608cfda6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Verfahrensarten354.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "358",
+      "dokumentnummer": "NOR40151855",
+      "hash": "sha256:937db4e162cf2e87038fd031a3c3c9a66a98585c51fd2011c73525683604a809",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Leistungsantrag361.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "359",
+      "dokumentnummer": "NOR40151856",
+      "hash": "sha256:eb5f72b791cc9f0f83a7ef4e539994239b6d79d8982a96f18715a993a2e04c3f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Leistungsantrag361.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "360b",
+      "dokumentnummer": "NOR40151866",
+      "hash": "sha256:e250dfe95a3102f8d4aedb34ce0a49da30f71ad8a5b9fde5a21d11454ba1e747",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Leistungsantrag361.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "362",
+      "dokumentnummer": "NOR40167642",
+      "hash": "sha256:012c77894cef7d6c0ff9b29163aa7be70b15ef40dded3005ad07f5932ccdba8b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Leistungsantrag361.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "362a",
+      "dokumentnummer": "NOR40151867",
+      "hash": "sha256:0a56bfc1d6d34382003ab1c7fbe019a23b800c9c6a8d323b7e86aa2251002903",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Unfallverfahren363.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "364",
+      "dokumentnummer": "NOR40049809",
+      "hash": "sha256:a5affbec2822c6a3e6c694e43169e63024c636638dabb1a4a40f6e3203920741",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Unfallverfahren363.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "365",
+      "dokumentnummer": "NOR40264364",
+      "hash": "sha256:5660a28de294eedd3db67d2a708fd8ff76dd9a3e1c9050941c4435a3bf4f2acd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Unfallverfahren363.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "366",
+      "dokumentnummer": "NOR40191780",
+      "hash": "sha256:5c1a1f8ad826093e45e4fc5b5d2095cd1af00818fda5230b114be425e933b765",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Unfallverfahren363.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "367a",
+      "dokumentnummer": "NOR40211137",
+      "hash": "sha256:52add59660a6384f88ff05e27c010080be34b92db838894c55c9e442130caf87",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Entscheidungsfristen368.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "368",
+      "dokumentnummer": "NOR40121057",
+      "hash": "sha256:be2ab4efd19630e83d7a0cee36f5fb57abb0eab9b17a961de826f7ad1d6d2d4a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Entscheidungsfristen368.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "368a",
+      "dokumentnummer": "NOR40191781",
+      "hash": "sha256:807580a619452aea191b5cf8ce126e4e27225310e627b48c4b5da58c151401d5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Entscheidungsfristen368.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "408",
+      "dokumentnummer": "NOR40114503",
+      "hash": "sha256:5506688e2fb8d28eaa00820a0bd0e291294a93b082d271d57da62a75553e8dae",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Entscheidungsfristen368.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "409",
+      "dokumentnummer": "NOR40151858",
+      "hash": "sha256:6b625edd56325c6916d935e1002118d11aed7fd9305b3b1096a9127e722f31bf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Verwaltungsverfahren410.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "411",
+      "dokumentnummer": "NOR40151860",
+      "hash": "sha256:5955448eab6b52e23d261e655f10c74f2dbb326dda3c1bd2fe7010f8ecb8aa7d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Verwaltungsverfahren410.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "412",
+      "dokumentnummer": "NOR40151861",
+      "hash": "sha256:ae511c060a47f13860db3893fdfab5bbe108d46b5575f4698df99e6f0b0eff0b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Verwaltungsverfahren410.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "412a",
+      "dokumentnummer": "NOR40211138",
+      "hash": "sha256:517730ad796cb1aed856afb68619234f17d1aa9e42bc3dd865cee378c1ec6a6d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Verwaltungsverfahren410.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "412b",
+      "dokumentnummer": "NOR40211139",
+      "hash": "sha256:ccac9f7a32fe859c5bf378f2cef752bb0f8875c8a3da931524b003f5a38c7960",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Verwaltungsverfahren410.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "412c",
+      "dokumentnummer": "NOR40218983",
+      "hash": "sha256:eab90da207382a00eda8f9edb4764da0f11cdb40e64eabf1a04755a22d75db3f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Verwaltungsverfahren410.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "412d",
+      "dokumentnummer": "NOR40211141",
+      "hash": "sha256:098d10522ccf55856d07ac4ba680396c490e98c96e88c9f4e7bdddbf7754bcde",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Verwaltungsverfahren410.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "412e",
+      "dokumentnummer": "NOR40196130",
+      "hash": "sha256:824c906af053370e9bcc90c275f866321d6e30debb424280540b2eb088ba6d8c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Verwaltungsverfahren410.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "413",
+      "dokumentnummer": "NOR40211142",
+      "hash": "sha256:4412fd181d8509f25e6b46718f69cd926fda4f857a0f921e260e3d5b48632a91",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Verwaltungsverfahren410.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "414",
+      "dokumentnummer": "NOR40167645",
+      "hash": "sha256:546e35f23fdc18421f24992984ca6b27d36c0aed90b1192a7208533187b3446c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Verwaltungsverfahren410.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "415",
+      "dokumentnummer": "NOR40151864",
+      "hash": "sha256:40d62e14bc320afb6e822988c77026c1e7359e0d893158916f792854379549a0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Verwaltungsverfahren410.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "416",
+      "dokumentnummer": "NOR40151865",
+      "hash": "sha256:e941e4005d1346a1dce83cdbf646ad62128cfd3d2cc39acbea66b4c592db92ce",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Verwaltungsverfahren410.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "360",
+      "dokumentnummer": "NOR40218982",
+      "hash": "sha256:6d7df24fa4c681b7f38b4014ac5fa6f6e01ae4c646cacd88b42f91d8fc737ddc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Verfahrensarten354.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "360a",
+      "dokumentnummer": "NOR40211136",
+      "hash": "sha256:f458f2af0fc0f58b7fb2e95218313f02a0f2c9b1e2cbabbfcc3ab958c98534f2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Verfahrensarten354.lean"
       ]
     },
     {
