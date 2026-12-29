@@ -1,6 +1,9 @@
 {
   "land": "Oberösterreich",
   "gesetzesnummer": "10000048",
+  "indizes": [
+    "50 Gesundheitswesen"
+  ],
   "normen": [
     {
       "kurz": "Oö. HKG",

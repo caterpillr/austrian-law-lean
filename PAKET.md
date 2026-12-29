@@ -107,7 +107,7 @@ Fassungsdatum, Zeile „Fassung:“ mit § und `NOR…`), dann `## Rechtsprechun
 * Sätze zeigen Rechtsregeln. Name und Docstring sagen nicht mehr als der Beweis (`…_gdw` nur bei Äquivalenz, „nie“ nur
   mit Allquantor, `ja` des Namens richtig herum). Folgerungen bekommen eigene Beweise; reine `rfl`-Sätze heißen
   ‚ausgewiesen‘ und stehen nicht in Modultabelle oder Befund. Satznamen projektweit eindeutig.
-* Lean-Kniffe (A 3.2): kein `decide` über große Fallzahlen, kein `omega` mit vielen Divisionen; nie `-/` im
+* Lean-Kniffe (A 3.2): `decide` rechnet nicht mit `Rat` (ganzzahlig in Bruchteilen rechnen), kein `decide` über große Fallzahlen, kein `omega` mit vielen Divisionen; nie `-/` im
   Kommentar (etwa „EU-/EWR“); Datumssätze mit `decide +kernel`.
 
 ## 5. Nachweise und Zitate (A 3.2)
@@ -162,7 +162,8 @@ Fassungsdatum, Zeile „Fassung:“ mit § und `NOR…`), dann `## Rechtsprechun
 ## 7. Stand, Prüfen, Abgeben
 
 1. `python3 tools/integrieren.py --eintraege <Module>`, dann `python3 tools/ris.py stand --hash-nachtragen --gesetz
-   <Kurz>`, dann `python3 tools/module_erzeugen.py`. Erzeugtes und `stand/` nie von Hand ändern. Doppelt vergebene
+   <Kurz>`, dann `python3 tools/module_erzeugen.py`. Erzeugtes und `stand/` nie von Hand ändern (Ausnahme: ein
+   aufgehobener Paragraph ohne Normtext bekommt dort eine `notiz`). Doppelt vergebene
    Paragraphennummern (`verify/test_ris.py`) im Bericht nennen.
 2. Während der Arbeit: `tools/begrenzt.sh lake build <Module> --wfail` (nur eigene und direkte Aufrufer),
    `python3 tools/zitate.py <Module>`, `tools/stellen.py --streng <Module>` (0 Warnungen), `tools/hinweise.py <Module>`,
