@@ -11,7 +11,7 @@ Fassung: RIS, geltende Fassung am 29. Dezember 2026 (Gesetzesnummer `20012101`, 
 Buchpreisbindungsgesetz 2023, in Kraft am 1. Jänner 2023 nach § 10). Dokumentnummern: § 3 `NOR40248856`, § 4 `NOR40248857`,
 § 6 `NOR40248859`, § 7 `NOR40248860`, § 8 `NOR40248861`, § 13 `NOR40248866`, je Fassung ab 1. 1. 2023 (es gibt keine
 frühere Fassung dieses Gesetzes; das Vorgängergesetz BPBG 2000, BGBl. I Nr. 45/2000 in der Fassung BGBl. I Nr. 79/2014,
-ist mit Ablauf des 31. Dezember 2022 außer Kraft; das Modell rechnet es nicht, siehe § 10 und „Nicht modelliert“).
+ist mit Ablauf des 31. Dezember 2022 außer Kraft; das Modell rechnet es nicht, siehe § 10 und ‚Nicht modelliert‘).
 
 Zitate (wörtlich aus dem RIS-Text, Fassung 29. 12. 2026):
 * **§ 7 Abs 1 BPBG** (`NOR40248860`): „Letztverkäuferinnen und Letztverkäufer dürfen bei Veräußerung von Waren im Sinne des § 2 an

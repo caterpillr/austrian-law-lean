@@ -11,8 +11,8 @@ HlSchG ohne weitere Prüfung eingetragen wird. Die Gebühr und die Folgen eines 
 sind nicht Teil dieser Verordnung und nicht gelesen.
 
 Fassung: RIS, Dokumentnummern je Paragraph in Kraft am 29. Dezember 2026: § 1 `NOR12034576`, § 2 `NOR12038775` (seit 21. August 1996),
-§ 3 `NOR12034578`, § 4 `NOR12034579`, § 5 `NOR12034580`, § 6 `NOR12038776` (seit 22. August 1996). Die Fassung von § 9 HlSchG,
-auf die § 2 verweist, gilt seit 1. Juli 2005; frühere Fassungen sind nicht mit dem Modell abgeglichen.
+§ 3 `NOR12034578`, § 4 `NOR12034579`, § 5 `NOR12034580`, § 6 `NOR12038776` (seit 22. August 1996). Die Fassung von § 9 HlSchG (`NOR40059593`,
+mit § 10 `NOR40059594`), auf die § 2 verweist, gilt seit 1. Juli 2005; frühere Fassungen sind nicht mit dem Modell abgeglichen.
 
 Zitat (Wortlaut in Kraft):
 * **§ 1 HlSchV:** der Antrag auf Eintragung „muß … getrennt von den Unterlagen zur Identifizierung oder Veranschaulichung der Topographie“ eingebracht werden.

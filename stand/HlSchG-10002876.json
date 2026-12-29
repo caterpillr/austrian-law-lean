@@ -17,6 +17,26 @@
         "AustrianLawLean/HalblSchG/Schutzbeginn.lean",
         "AustrianLawLean/Fragen/Schutzrechte1.lean"
       ]
+    },
+    {
+      "kurz": "HlSchG",
+      "gesetzesnummer": "10002876",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40059593",
+      "dateien": [
+        "AustrianLawLean/HalblSchV/Anmeldung.lean"
+      ]
+    },
+    {
+      "kurz": "HlSchG",
+      "gesetzesnummer": "10002876",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40059594",
+      "dateien": [
+        "AustrianLawLean/HalblSchV/Anmeldung.lean"
+      ]
     }
   ]
 }
