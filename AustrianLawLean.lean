@@ -509,6 +509,7 @@ import AustrianLawLean.AngG.Zeugnis39
 import AustrianLawLean.APflG.Ausbildungspflicht
 import AustrianLawLean.APG.Pension
 import AustrianLawLean.APG.Pensionskonto
+import AustrianLawLean.ApostilleG.Ausstellung
 import AustrianLawLean.ApothekenG.Betrieb
 import AustrianLawLean.ApothekenG.Hausapotheke
 import AustrianLawLean.ApothekenG.Konzession
@@ -2515,6 +2516,7 @@ import AustrianLawLean.Fragen.Koerperverletzung
 import AustrianLawLean.Fragen.Kohleabgabe
 import AustrianLawLean.Fragen.KollektivvertragUndBetrieb
 import AustrianLawLean.Fragen.KommunalsteuerAllaussagen
+import AustrianLawLean.Fragen.KonsularBeglaubigung
 import AustrianLawLean.Fragen.Konsumentenschutz
 import AustrianLawLean.Fragen.KontrollmeldungAllaussagen
 import AustrianLawLean.Fragen.Konzernabschluss
@@ -3826,6 +3828,7 @@ import AustrianLawLean.KatFG.Einsatzkraefte
 import AustrianLawLean.KatFG.Feuerwehr2024
 import AustrianLawLean.KatFG.Landesmittel
 import AustrianLawLean.KatFG.Verteilung
+import AustrianLawLean.KBeglG.Vermerke
 import AustrianLawLean.KBGG.AuszahlungLeistungen
 import AustrianLawLean.KBGG.Beihilfe
 import AustrianLawLean.KBGG.ElternKindPass
