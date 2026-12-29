@@ -28,7 +28,7 @@ open AustrianLawLean.GebAG.SachverstaendigeAntrag in
 open AustrianLawLean.GebAG.Frist in
 /-- **Frage:** Sie haben als Sachverständige in Österreich Ihre Tätigkeit am Montag, 1. Juni 2026, abgeschlossen. Ist Ihr Gebührenantrag am 29. Juni noch rechtzeitig?
     **Antwort:** Ja, die Frist beträgt vier Wochen nach Abschluss der Tätigkeit, und am 30. Juni ist sie versäumt, womit der Anspruch verloren geht (§ 38 Abs 1 GebAG). -/
-theorem frage_antragsfrist :
+theorem frage_sachverstaendige_vier_wochen :
     rechtzeitig kal (tagNr 2026 6 1) (.ueberreicht (tagNr 2026 6 29)) = some .ja ∧
     rechtzeitig kal (tagNr 2026 6 1) (.ueberreicht (tagNr 2026 6 30)) = some .nein := by
   decide
@@ -45,7 +45,7 @@ theorem frage_mindestsatz :
 open AustrianLawLean.GebAG.Dolmetscher in
 /-- **Frage:** Sie sind in Österreich als zertifizierte Dolmetscherin an einem Sonntag auf Anordnung eine Stunde in einer Gerichtsverhandlung. Wie viel bekommen Sie für die Mühewaltung?
     **Antwort:** Das sind 101 Euro: 40 Euro für die erste und 30 Euro für die zweite halbe Stunde, dazu 25 Prozent ab der zweiten und 30 Prozent für den Sonntag, auf volle Euro gerundet (§ 54 GebAG). -/
-theorem frage_sonntag :
+theorem frage_dolmetsch_sonntag :
     dolmetschGebuehr { beispielStunde with zertifiziert := true, erschwerteZeit := true } = some 10100 := by
   decide
 

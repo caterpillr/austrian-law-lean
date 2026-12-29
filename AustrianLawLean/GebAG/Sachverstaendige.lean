@@ -50,6 +50,13 @@ Zitate:
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
+## Geltungsbeginn
+
+Gelesen: §§ 69 und 69a, Art 4 Z 2 BGBl. Nr. 623/1994, Art 6 BGBl. I Nr. 71/2014, Art 17 §§ 20 und 21 BGBl. I Nr. 111/2007, § 2 der Verordnung
+BGBl. II Nr. 430/2023. Die Beträge gelten für Tätigkeiten ab dem 1. 1. 2024, § 25 Abs 1a für Aufträge ab dem 1. 1. 2008, die Viertelkürzung für
+Aufträge ab dem 1. 1. 2015, §§ 34 und 37 Abs 1 in der Fassung ab 1. 1. 2008 bzw. 1. 1. 1995; davor `none` bzw. `nichtModelliert`. Die Warnpflicht
+ist keine Frist mit Ablauf: Die Unterbrechungen des Frühjahrs 2020 (COVID-19) berühren sie nicht.
+
 ## Rechtsprechung
 
 Abgefragt am 29. 12. 2026 (`ris.py judikatur "GebAG §25"`: beim VwGH 22 Treffer, beim OGH und den Gerichten zweiter Instanz 32 Treffer, je die
@@ -87,7 +94,7 @@ OLG Graz RG0000084: Die Kürzung setzt voraus, dass nach einer (allenfalls auch 
 * **Die Schwelle ist scharf (`bis_richtwert_voll`):** Bis zum Richtwert einschließlich braucht es keinen Hinweis.
 * **Stundensätze seit 2024 sind die mit 45 vH erhöhten Grundbeträge (`saetze_aus_verordnung`):** Die Anmerkungen im RIS stimmen mit der
   Verordnung überein; wo die Verordnung von 2007 die Beträge schon erhöht hatte (§§ 32, 35, 36), mit 17 vH und dann 45 vH.
-* **Ab 2025 kein richterliches Ermessen mehr bei der Kürzung (`viertel_weniger`):** Für Aufträge ab 1. 1. 2015 ist es ein Viertel; davor war die
+* **Ab 2015 kein richterliches Ermessen mehr bei der Kürzung (`viertel_weniger`):** Für Aufträge ab 1. 1. 2015 ist es ein Viertel; davor war die
   Höhe der Kürzung Ermessen (`none`).
 
 ## Nicht modelliert
@@ -115,13 +122,13 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
 /-- Die Beträge der Verordnung BGBl. II Nr. 430/2023 gelten für Tätigkeiten, die ab dem 1. 1. 2024 begonnen wurden (§ 2 Abs 2; Beginn am Tag des
     Inkrafttretens wie in `Zeuge.stufeAm`, Lesart). -/
-def betraegeAb : Tag := tagNr 2024 1 1
+def inkraftBetraege : Tag := tagNr 2024 1 1
 
 /-- § 25 Abs 1a gilt in dieser Gestalt für Aufträge ab dem 1. 1. 2008. -/
-def warnpflichtAb : Tag := tagNr 2008 1 1
+def inkraftWarnpflicht : Tag := tagNr 2008 1 1
 
 /-- § 25 Abs 3 Satz 2 kürzt um ein Viertel bei Aufträgen ab dem 1. 1. 2015 (Art 7 BGBl. I Nr. 71/2014). -/
-def viertelAb : Tag := tagNr 2015 1 1
+def inkraftViertel : Tag := tagNr 2015 1 1
 
 /-! ## § 25 Abs 1a: Warnpflicht -/
 
@@ -168,7 +175,7 @@ inductive Warnergebnis where
 
 /-- **§ 25 Abs 1a:** Bis zum Richtwert keine Folge; darüber kommt es auf den Hinweis an. -/
 def warnpflicht (l : Warnlage) (gebuehrCent : Nat) : Warnergebnis :=
-  if l.auftrag < warnpflichtAb then .nichtModelliert
+  if l.auftrag < inkraftWarnpflicht then .nichtModelliert
   else if gebuehrCent ≤ richtwert l then .voll
   else match l.hinweis with
     | .rechtzeitig n => if gebuehrCent ≤ n then .voll else .offen
@@ -178,19 +185,19 @@ def warnpflicht (l : Warnlage) (gebuehrCent : Nat) : Warnergebnis :=
     | .verspaetet true => .offen
 
 /-- **Bis zum Richtwert einschließlich** braucht es keinen Hinweis. -/
-theorem bis_richtwert_voll (l : Warnlage) (g : Nat) (ha : warnpflichtAb ≤ l.auftrag) (h : g ≤ richtwert l) :
+theorem bis_richtwert_voll (l : Warnlage) (g : Nat) (ha : inkraftWarnpflicht ≤ l.auftrag) (h : g ≤ richtwert l) :
     warnpflicht l g = .voll := by
   unfold warnpflicht
   rw [ite_eq_right (Nat.not_lt.mpr ha), ite_eq_left h]
 
 /-- **Ohne Hinweis** bleibt über dem Richtwert nur der Richtwert. -/
-theorem ohne_hinweis_richtwert (l : Warnlage) (g : Nat) (ha : warnpflichtAb ≤ l.auftrag) (h : richtwert l < g)
+theorem ohne_hinweis_richtwert (l : Warnlage) (g : Nat) (ha : inkraftWarnpflicht ≤ l.auftrag) (h : richtwert l < g)
     (k : l.hinweis = .keiner) : warnpflicht l g = .hoechstens (richtwert l) := by
   unfold warnpflicht
   rw [ite_eq_right (Nat.not_lt.mpr ha), ite_eq_right (Nat.not_le.mpr h), k]
 
 /-- **Verspäteter Hinweis mit Fortführungsauftrag:** die Gerichte gehen auseinander, also `offen`. -/
-theorem verspaetet_mit_auftrag_offen (l : Warnlage) (g : Nat) (ha : warnpflichtAb ≤ l.auftrag) (h : richtwert l < g)
+theorem verspaetet_mit_auftrag_offen (l : Warnlage) (g : Nat) (ha : inkraftWarnpflicht ≤ l.auftrag) (h : richtwert l < g)
     (k : l.hinweis = .verspaetet true) : warnpflicht l g = .offen := by
   unfold warnpflicht
   rw [ite_eq_right (Nat.not_lt.mpr ha), ite_eq_right (Nat.not_le.mpr h), k]
@@ -220,11 +227,11 @@ def unvollendet (ausVerschulden : Bool) (entsprechenderTeilCent : Nat) : Nat :=
     Euro nach § 39 Abs 2 gilt für den Gebührenbetrag, nicht für diesen Zwischenschritt). -/
 def muehewaltungGemindert (auftrag : Tag) (mangel : Bool) (muehewaltungCent : Nat) : Option Nat :=
   if !mangel then some muehewaltungCent
-  else if auftrag < viertelAb then none
+  else if auftrag < inkraftViertel then none
   else if muehewaltungCent % 4 = 0 then some (muehewaltungCent / 4 * 3) else none
 
 /-- **Ein Viertel weniger:** Die gekürzte Gebühr samt Viertel ergibt die volle. -/
-theorem viertel_weniger (t : Tag) (h : viertelAb ≤ t) (m : Nat) (hm : m % 4 = 0) :
+theorem viertel_weniger (t : Tag) (h : inkraftViertel ≤ t) (m : Nat) (hm : m % 4 = 0) :
     ∃ g, muehewaltungGemindert t true m = some g ∧ g + m / 4 = m := by
   refine ⟨m / 4 * 3, ?_, by omega⟩
   unfold muehewaltungGemindert
@@ -241,7 +248,7 @@ example : muehewaltungGemindert (tagNr 2026 1 1) true 40000 = some 30000 ∧
 /-- **§ 31 Abs 1 Z 3** (ab 2024: 2,90 Euro je 1 000 Zeichen der Urschrift, 0,90 Euro je 1 000 Zeichen einer Ausfertigung), nur für Texte.
     `ausfertigungZeichen` zählt alle Ausfertigungen zusammen. `none`: vor 2024 begonnen oder nicht in ganzen Tausendern. -/
 def schreibkosten (beginn : Tag) (urschriftZeichen ausfertigungZeichen : Nat) : Option Nat :=
-  if beginn < betraegeAb then none
+  if beginn < inkraftBetraege then none
   else if urschriftZeichen % 1000 = 0 ∧ ausfertigungZeichen % 1000 = 0 then
     some (urschriftZeichen / 1000 * 290 + ausfertigungZeichen / 1000 * 90)
   else none
@@ -249,7 +256,7 @@ def schreibkosten (beginn : Tag) (urschriftZeichen ausfertigungZeichen : Nat) : 
 /-- **§ 31 Abs 1a** (ab 2024: 13,20 Euro für Gutachten samt Gebührenantrag im elektronischen Rechtsverkehr, 2,30 Euro je weiterer notwendiger
     Übersendung). Übersendungen zum Gebührenbestimmungsantrag zählen nicht mit (Satz 2). -/
 def ervGebuehr (beginn : Tag) (gutachtenPerErv : Bool) (weitereSendungen : Nat) : Option Nat :=
-  if beginn < betraegeAb then none
+  if beginn < inkraftBetraege then none
   else some ((if gutachtenPerErv then 1320 else 0) + weitereSendungen * 230)
 
 example : schreibkosten (tagNr 2026 1 1) 10000 20000 = some (2900 + 1800) ∧ schreibkosten (tagNr 2026 1 1) 10500 0 = none ∧
@@ -262,7 +269,7 @@ example : schreibkosten (tagNr 2026 1 1) 10000 20000 = some (2900 + 1800) ∧ sc
     Zeiten; `nachtVergeben`: Für die Nacht steht ein Schlafwagen oder die Nächtigungsgebühr zu (Z 2). Für Zeiten mit Anspruch auf Mühewaltung (Z 1)
     ist `muehewaltungAnspruch` die Eingabe für die ganze Zeit. -/
 def zeitversaeumnis (beginn : Tag) (muehewaltungAnspruch nachtVergeben : Bool) (minutenAusserNacht minutenNacht : Nat) : Option Nat :=
-  if beginn < betraegeAb then none
+  if beginn < inkraftBetraege then none
   else if muehewaltungAnspruch then some 0
   else some (Zeuge.begonneneStunden (minutenAusserNacht + (if nachtVergeben then 0 else minutenNacht)) * 3290)
 
@@ -293,29 +300,42 @@ structure Verfahrensart where
   verweisAndererVorschrift : Bool
   deriving Repr
 
-/-- **§ 34 Abs 2 Satz 1:** Nach den Tarifen zu bestimmen (sonst nach Abs 1 nach den außergerichtlichen Einkünften). -/
-def nachTarif (v : Verfahrensart) : Bool :=
+/-- § 34 in dieser Fassung seit dem 1. 1. 2008, § 37 Abs 1 seit dem 1. 1. 1995. -/
+def inkraftMuehewaltung : Tag := tagNr 2008 1 1
+def inkraftUeberpruefung : Tag := tagNr 1995 1 1
+
+/-- Die Merkmale des § 34 Abs 2 Satz 1. -/
+def tarifMerkmal (v : Verfahrensart) : Bool :=
   v.verfahrenshilfeEinerPartei || !v.verzichtAufAmtsgelder || v.strafsache || v.arbeitsrechtssacheNach50Abs2 || v.sozialrechtssache ||
     v.insolvenz || (v.ausserStreit && !v.erbrechtsverfahren) || v.verweisAndererVorschrift
 
+/-- **§ 34 Abs 2 Satz 1:** Nach den Tarifen zu bestimmen (sonst nach Abs 1 nach den außergerichtlichen Einkünften). `none` vor 2008. -/
+def nachTarif (stichtag : Tag) (v : Verfahrensart) : Option Bool :=
+  if stichtag < inkraftMuehewaltung then none else some (tarifMerkmal v)
+
 /-- **§ 34 Abs 2 Satz 2:** Bei Leistungen, die nicht nach Tarif zu entlohnen sind, aber in einem Tarifverfahren erbracht werden, ist von der nach
-    Abs 1 bemessenen Gebühr ein Abschlag von 20 vH vorzunehmen. `none`, wenn 20 vH nicht in ganzen Cent sind. -/
-def mitAbschlag (v : Verfahrensart) (gebuehrNachAbs1Cent : Nat) : Option Nat :=
-  if !nachTarif v then some gebuehrNachAbs1Cent
-  else if gebuehrNachAbs1Cent % 5 = 0 then some (gebuehrNachAbs1Cent / 5 * 4) else none
+    Abs 1 bemessenen Gebühr ein Abschlag von 20 vH vorzunehmen. `none` vor 2008 oder wenn 20 vH nicht in ganzen Cent sind. -/
+def mitAbschlag (stichtag : Tag) (v : Verfahrensart) (gebuehrNachAbs1Cent : Nat) : Option Nat :=
+  match nachTarif stichtag v with
+  | none => none
+  | some false => some gebuehrNachAbs1Cent
+  | some true => if gebuehrNachAbs1Cent % 5 = 0 then some (gebuehrNachAbs1Cent / 5 * 4) else none
 
 /-- Der bürgerliche Rechtsstreit ohne Verfahrenshilfe, mit Verzicht auf die Amtsgelder. -/
 def beispielZivil : Verfahrensart := ⟨false, true, false, false, false, false, false, false, false⟩
 
-example : nachTarif beispielZivil = false ∧ nachTarif { beispielZivil with verzichtAufAmtsgelder := false } = true ∧
-    nachTarif { beispielZivil with strafsache := true } = true ∧ nachTarif { beispielZivil with verfahrenshilfeEinerPartei := true } = true ∧
-    nachTarif { beispielZivil with ausserStreit := true } = true ∧
-    nachTarif { beispielZivil with ausserStreit := true, erbrechtsverfahren := true } = false ∧
-    nachTarif { beispielZivil with arbeitsrechtssacheNach50Abs2 := true } = true ∧
-    nachTarif { beispielZivil with sozialrechtssache := true } = true ∧ nachTarif { beispielZivil with insolvenz := true } = true ∧
-    nachTarif { beispielZivil with verweisAndererVorschrift := true } = true ∧
-    mitAbschlag beispielZivil 10000 = some 10000 ∧ mitAbschlag { beispielZivil with strafsache := true } 10000 = some 8000 ∧
-    mitAbschlag { beispielZivil with strafsache := true } 10001 = none := by decide
+example : tarifMerkmal beispielZivil = false ∧ tarifMerkmal { beispielZivil with verzichtAufAmtsgelder := false } = true ∧
+    tarifMerkmal { beispielZivil with strafsache := true } = true ∧ tarifMerkmal { beispielZivil with verfahrenshilfeEinerPartei := true } = true ∧
+    tarifMerkmal { beispielZivil with ausserStreit := true } = true ∧
+    tarifMerkmal { beispielZivil with ausserStreit := true, erbrechtsverfahren := true } = false ∧
+    tarifMerkmal { beispielZivil with arbeitsrechtssacheNach50Abs2 := true } = true ∧
+    tarifMerkmal { beispielZivil with sozialrechtssache := true } = true ∧ tarifMerkmal { beispielZivil with insolvenz := true } = true ∧
+    tarifMerkmal { beispielZivil with verweisAndererVorschrift := true } = true ∧
+    nachTarif (tagNr 2007 12 31) beispielZivil = none ∧ nachTarif (tagNr 2008 1 1) beispielZivil = some false ∧
+    mitAbschlag (tagNr 2026 1 1) beispielZivil 10000 = some 10000 ∧
+    mitAbschlag (tagNr 2026 1 1) { beispielZivil with strafsache := true } 10000 = some 8000 ∧
+    mitAbschlag (tagNr 2026 1 1) { beispielZivil with strafsache := true } 10001 = none ∧
+    mitAbschlag (tagNr 2007 12 31) beispielZivil 10000 = none := by decide
 
 /-- Die Qualifikationsstufen des § 34 Abs 3 (Z 1 bis 3). -/
 inductive Qualifikation where
@@ -333,13 +353,13 @@ def rahmen : Qualifikation → Nat × Nat
 /-- **§ 34 Abs 1 und 3:** Ist ein Stundensatz zulässig? `nein` unter dem Mindestsatz; im Rahmen `ja`; außerhalb des Rahmens nur, soweit anderes
     nachgewiesen ist (`offen`), sonst `nein`. `none` vor 2024. Die Bemessung im Rahmen bleibt richterliches Ermessen. -/
 def satzZulaessig (beginn : Tag) (q : Qualifikation) (nachweisAnderes : Bool) (satzCent : Nat) : Option Wertung :=
-  if beginn < betraegeAb then none
+  if beginn < inkraftBetraege then none
   else if satzCent < 2900 then some .nein
   else if (rahmen q).1 ≤ satzCent ∧ satzCent ≤ (rahmen q).2 then some .ja
   else if nachweisAnderes then some .offen else some .nein
 
 /-- **Der Mindestsatz gilt immer:** Auch mit Nachweis ist ein Satz unter 29 Euro unzulässig. -/
-theorem mindestsatz (t : Tag) (h : betraegeAb ≤ t) (q : Qualifikation) (n : Bool) (s : Nat) (hs : s < 2900) :
+theorem mindestsatz (t : Tag) (h : inkraftBetraege ≤ t) (q : Qualifikation) (n : Bool) (s : Nat) (hs : s < 2900) :
     satzZulaessig t q n s = some .nein := by
   unfold satzZulaessig
   rw [ite_eq_right (Nat.not_lt.mpr h), ite_eq_left hs]
@@ -364,7 +384,7 @@ example : satzZulaessig (tagNr 2026 1 1) .universitaet false 11600 = some .ja �
     Sonntagen und Feiertagen 76,10 bzw. 54,20. `zeitraumErhoeht` gibt an, ob die Stunde in diese Zeit fällt (Stunden, die nur teilweise
     hineinfallen, ordnet der Aufrufer zu). -/
 def teilnahmeSatz (beginn : Tag) (q : Qualifikation) (zeitraumErhoeht : Bool) : Option Nat :=
-  if beginn < betraegeAb then none
+  if beginn < inkraftBetraege then none
   else some (match q, zeitraumErhoeht with
     | .keineQualifizierte, false => 3290
     | .keineQualifizierte, true => 5420
@@ -386,10 +406,10 @@ example : teilnahmeGebuehr (tagNr 2026 1 1) .universitaet false false 90 = some 
 /-- **§ 36** (ab 2024): Rahmen der Gebühr für das Studium von `baende` Aktenbänden in Cent: 11 bis 65,10 Euro für den ersten Band, für jeden
     weiteren bis zu 57,60 Euro mehr. `none` ohne Band oder vor 2024. -/
 def aktenstudium (beginn : Tag) (baende : Nat) : Option (Nat × Nat) :=
-  if beginn < betraegeAb ∨ baende = 0 then none else some (1100, 6510 + (baende - 1) * 5760)
+  if beginn < inkraftBetraege ∨ baende = 0 then none else some (1100, 6510 + (baende - 1) * 5760)
 
 /-- Mehr Bände heben nur die Obergrenze, um genau 57,60 Euro je Band. -/
-theorem aktenstudium_je_band (t : Tag) (h : betraegeAb ≤ t) (n : Nat) (hn : n ≠ 0) :
+theorem aktenstudium_je_band (t : Tag) (h : inkraftBetraege ≤ t) (n : Nat) (hn : n ≠ 0) :
     aktenstudium t (n + 1) = (aktenstudium t n).map (fun p => (p.1, p.2 + 5760)) := by
   unfold aktenstudium
   simp [Nat.not_lt.mpr h, hn]
@@ -401,12 +421,13 @@ example : aktenstudium (tagNr 2026 1 1) 1 = some (1100, 6510) ∧ aktenstudium (
 /-! ## § 37 Abs 1: Überprüfung eines anderen Gutachtens -/
 
 /-- **§ 37 Abs 1:** Doppelte Gebühr des überprüften Gutachtens, bei einander widersprechenden die des höher vergebührten (samt Befund), in Cent.
-    `none` ohne Gutachten. Die Eingaben sind die nach dem Gesetz vorgesehenen Gebühren. -/
-def ueberpruefungsGebuehr (gebuehren : List Nat) : Option Nat :=
-  if gebuehren.isEmpty then none else some (2 * gebuehren.foldl Nat.max 0)
+    `none` ohne Gutachten oder vor 1995. Die Eingaben sind die nach dem Gesetz vorgesehenen Gebühren. -/
+def ueberpruefungsGebuehr (stichtag : Tag) (gebuehren : List Nat) : Option Nat :=
+  if stichtag < inkraftUeberpruefung ∨ gebuehren = [] then none else some (2 * gebuehren.foldl Nat.max 0)
 
-example : ueberpruefungsGebuehr [100000] = some 200000 ∧ ueberpruefungsGebuehr [100000, 150000] = some 300000 ∧
-    ueberpruefungsGebuehr [150000, 100000] = some 300000 ∧ ueberpruefungsGebuehr [] = none := by decide
+example : ueberpruefungsGebuehr (tagNr 2026 1 1) [100000] = some 200000 ∧ ueberpruefungsGebuehr (tagNr 2026 1 1) [100000, 150000] = some 300000 ∧
+    ueberpruefungsGebuehr (tagNr 2026 1 1) [150000, 100000] = some 300000 ∧ ueberpruefungsGebuehr (tagNr 2026 1 1) [] = none ∧
+    ueberpruefungsGebuehr (tagNr 1994 12 31) [100] = none := by decide
 
 /-! ## Die Beträge und die Verordnungen -/
 

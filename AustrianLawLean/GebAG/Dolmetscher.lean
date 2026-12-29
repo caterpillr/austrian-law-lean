@@ -40,6 +40,11 @@ Zitate:
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
+## Geltungsbeginn
+
+Gelesen: § 69a Abs 4 (§§ 53 Abs 1 und 54 in der Fassung BGBl. I Nr. 202/2021: Tätigkeiten nach dem 30. Juni 2022), § 2 der Verordnung BGBl. II
+Nr. 430/2023. Frühere Fassungen des § 54 (ab 1. 7. 2014 und davor) sind nicht modelliert: davor `none`.
+
 ## Rechtsprechung
 
 Abgefragt am 29. 12. 2026 (`ris.py judikatur "GebAG §54"`: beim VwGH 12 Treffer, die ersten zehn gelesen; beim OGH und den Gerichten zweiter
@@ -87,7 +92,7 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 /-! ## Geltungsbeginn -/
 
 /-- § 54 in dieser Fassung gilt für Tätigkeiten, die nach dem 30. 6. 2022 vorgenommen werden (§ 69a Abs 4). -/
-def fassungAb : Tag := tagNr 2022 7 1
+def inkraftFassung : Tag := tagNr 2022 7 1
 
 /-! ## § 54 Abs 1 Z 2, Abs 2 und 3: Vernehmung und Verhandlung -/
 
@@ -123,7 +128,7 @@ def dolmetschHundertstel (z : Zuziehung) : Nat :=
 
 /-- **Die Gebühr in Cent**, kaufmännisch auf volle Euro (§ 39 Abs 2), samt 12 Euro je Rückübersetzung ohne Zuschläge. `none` vor dem 1. 7. 2022. -/
 def dolmetschGebuehr (z : Zuziehung) : Option Nat :=
-  if z.tag < fassungAb then none
+  if z.tag < inkraftFassung then none
   else some ((dolmetschHundertstel z + 5000) / 10000 * 100 + z.rueckuebersetzungen * 1200)
 
 /-- Eine Stunde am Werktag, nicht zertifiziert. -/
@@ -151,7 +156,7 @@ theorem rundung_unterscheidet :
       AustrianLawLean.GebAG.SachverstaendigeAntrag.aufEuro 4062 = 14200) := by decide
 
 /-- **Ohne Dolmetschen** (null Minuten) gibt es keine Mühewaltung. -/
-theorem ohne_dolmetschen_nichts (z : Zuziehung) (h : z.minuten = 0) (hz : fassungAb ≤ z.tag) (hr : z.rueckuebersetzungen = 0) :
+theorem ohne_dolmetschen_nichts (z : Zuziehung) (h : z.minuten = 0) (hz : inkraftFassung ≤ z.tag) (hr : z.rueckuebersetzungen = 0) :
     dolmetschGebuehr z = some 0 := by
   unfold dolmetschGebuehr
   rw [ite_eq_right (Nat.not_lt.mpr hz), hr]
@@ -179,7 +184,7 @@ theorem dolmetschen_monoton (z : Zuziehung) (n : Nat) :
 /-- **§ 54 Abs 1 Z 1 lit a und b, Abs 3:** 1,50 Euro je Zeile, mindestens 20 Euro je Auftrag, 4 Euro je Beurkundung, in erschwerter Zeit 30 vH
     mehr; in Cent, kaufmännisch auf volle Euro. Ohne Zeile keine Übersetzung. `none` vor dem 1. 7. 2022. -/
 def uebersetzungsGebuehr (tag : Tag) (zeilen beurkundungen : Nat) (erschwerteZeit : Bool) : Option Nat :=
-  if tag < fassungAb then none
+  if tag < inkraftFassung then none
   else
     let grund := (if zeilen = 0 then 0 else max 2000 (150 * zeilen)) + 400 * beurkundungen
     let cent10 := if erschwerteZeit then grund * 13 else grund * 10
@@ -192,7 +197,7 @@ example : uebersetzungsGebuehr (tagNr 2026 1 1) 100 0 false = some 15000 ∧ ueb
 
 /-- **§ 54 Abs 4:** Überprüfung von Unterlagen ohne schriftliche Übersetzung: 25 Euro je begonnene halbe Stunde. -/
 def ueberpruefungGebuehr (tag : Tag) (minuten : Nat) : Option Nat :=
-  if tag < fassungAb then none else some (halbeStunden minuten * 2500)
+  if tag < inkraftFassung then none else some (halbeStunden minuten * 2500)
 
 example : ueberpruefungGebuehr (tagNr 2026 1 1) 31 = some 5000 ∧ ueberpruefungGebuehr (tagNr 2026 1 1) 30 = some 2500 ∧
     ueberpruefungGebuehr (tagNr 2022 6 30) 30 = none := by decide
@@ -201,21 +206,25 @@ example : ueberpruefungGebuehr (tagNr 2026 1 1) 31 = some 5000 ∧ ueberpruefung
 
 /-- **§ 53 Abs 1 Z 1** gilt nur, soweit nicht nach Tarif zu bestimmen ist (`Sachverstaendige.nachTarif`). Ist der Satz je Zeile zulässig? Ein
     Satz außerhalb des Rahmens nur mit Nachweis (`offen`). Die Rahmen hat die Verordnung nicht erhöht. -/
-def zeilensatzImRahmen (nachweisAnderes : Bool) (satzCent : Nat) : Wertung :=
-  if 150 ≤ satzCent ∧ satzCent ≤ 210 then .ja else if nachweisAnderes then .offen else .nein
+def zeilensatzImRahmen (stichtag : Tag) (nachweisAnderes : Bool) (satzCent : Nat) : Option Wertung :=
+  if stichtag < inkraftFassung then none
+  else some (if 150 ≤ satzCent ∧ satzCent ≤ 210 then .ja else if nachweisAnderes then .offen else .nein)
 
 /-- Dasselbe für die begonnene Stunde bei Vernehmung oder Verhandlung: 50 bis 150 Euro. -/
-def stundensatzImRahmen (nachweisAnderes : Bool) (satzCent : Nat) : Wertung :=
-  if 5000 ≤ satzCent ∧ satzCent ≤ 15000 then .ja else if nachweisAnderes then .offen else .nein
+def stundensatzImRahmen (stichtag : Tag) (nachweisAnderes : Bool) (satzCent : Nat) : Option Wertung :=
+  if stichtag < inkraftFassung then none
+  else some (if 5000 ≤ satzCent ∧ satzCent ≤ 15000 then .ja else if nachweisAnderes then .offen else .nein)
 
-example : zeilensatzImRahmen false 150 = .ja ∧ zeilensatzImRahmen false 210 = .ja ∧ zeilensatzImRahmen false 149 = .nein ∧
-    zeilensatzImRahmen false 211 = .nein ∧ zeilensatzImRahmen true 250 = .offen ∧ stundensatzImRahmen false 5000 = .ja ∧
-    stundensatzImRahmen false 15000 = .ja ∧ stundensatzImRahmen false 4999 = .nein ∧ stundensatzImRahmen false 15001 = .nein ∧
-    stundensatzImRahmen true 20000 = .offen := by decide
+example : zeilensatzImRahmen (tagNr 2026 1 1) false 150 = some .ja ∧ zeilensatzImRahmen (tagNr 2026 1 1) false 210 = some .ja ∧
+    zeilensatzImRahmen (tagNr 2026 1 1) false 149 = some .nein ∧ zeilensatzImRahmen (tagNr 2026 1 1) false 211 = some .nein ∧
+    zeilensatzImRahmen (tagNr 2026 1 1) true 250 = some .offen ∧ stundensatzImRahmen (tagNr 2026 1 1) false 5000 = some .ja ∧
+    stundensatzImRahmen (tagNr 2026 1 1) false 15000 = some .ja ∧ stundensatzImRahmen (tagNr 2026 1 1) false 4999 = some .nein ∧
+    stundensatzImRahmen (tagNr 2026 1 1) false 15001 = some .nein ∧ stundensatzImRahmen (tagNr 2026 1 1) true 20000 = some .offen ∧
+    zeilensatzImRahmen (tagNr 2022 6 30) false 150 = none ∧ stundensatzImRahmen (tagNr 2022 6 30) false 5000 = none := by decide
 
 /-- **§ 53 Abs 1 Z 3** (ab 2024): 3,30 Euro Erhöhung der ERV-Gebühr je beglaubigter Übersetzung. -/
 def ervZuschlagBeglaubigt (beginn : Tag) (uebersetzungen : Nat) : Option Nat :=
-  if beginn < Sachverstaendige.betraegeAb then none else some (330 * uebersetzungen)
+  if beginn < Sachverstaendige.inkraftBetraege then none else some (330 * uebersetzungen)
 
 /-- Der erhöhte Betrag entspricht der Verordnung: 3 Euro mit 10 vH. -/
 theorem erv_aus_verordnung : Zeuge.aufgewertet 300 10 = 330 ∧ ervZuschlagBeglaubigt (tagNr 2024 1 1) 2 = some 660 ∧

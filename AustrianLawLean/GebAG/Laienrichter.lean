@@ -1,5 +1,6 @@
 import AustrianLawLean.GebAG.Zeuge
 import AustrianLawLean.GebAG.Frist
+import AustrianLawLean.Grundlagen.HemmungFruehjahr2020
 
 /-!
 # Gebühren der Geschworenen und Schöffen (§§ 55 bis 58 GebAG)
@@ -20,10 +21,17 @@ Zitate:
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
+## Geltungsbeginn
+
+Gelesen: §§ 69 und 69a, Art 4 BGBl. Nr. 623/1994. §§ 55 bis 57 in dieser Fassung seit dem 1. 1. 1995, § 58 (Beschwerde an das
+Bundesverwaltungsgericht) seit dem 1. 7. 2014; davor `none`. Die Beträge folgen `GebAG.Zeuge` (vor 2002 `none`).
+
 ## Spannungen
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
+* **Frühjahr 2020:** Wie beim Gebührenantrag der Sachverständigen rechnet § 2 1. COVID-19-JuBG die Zeit vom 22. März bis 30. April 2020 nicht
+  ein; ob der Antrag darunter fällt, ist nicht entschieden (`offen` bis zum verlängerten Ende).
 * **Frist für den Antrag:** § 55 verweist auf die Bestimmungen für Zeugen „entsprechend“, § 56 ersetzt die Vernehmung durch die Teilnahme. Das
   Modell wendet die 14 Tage des § 19 Abs 1 an (**Lesart**).
 
@@ -75,12 +83,25 @@ theorem pflichtverletzung_nichts (t : Tag) (a : Bool) (m b : Nat) : zeitentschae
 example : zeitentschaedigung (tagNr 2026 1 1) true false 90 500 = some 6180 ∧ zeitentschaedigung (tagNr 2026 1 1) true true 90 500 = some 6680 ∧
     zeitentschaedigung (tagNr 2026 1 1) true true 0 0 = some 0 ∧ zeitentschaedigung (tagNr 2001 1 1) true false 60 0 = none := by decide
 
-/-- **§ 55 mit § 19 Abs 1 (Lesart):** Ist der Antrag rechtzeitig? 14 Tage ab der Teilnahme (§ 56). -/
+/-- §§ 55 bis 57 in dieser Fassung seit dem 1. 1. 1995, § 58 seit dem 1. 7. 2014. -/
+def inkraftLaienrichter : Tag := tagNr 1995 1 1
+def inkraftBeschwerde : Tag := tagNr 2014 7 1
+
+/-- **§ 55 mit § 19 Abs 1 (Lesart):** Ist der Antrag rechtzeitig? 14 Tage ab der Teilnahme (§ 56); im Frühjahr 2020 bis zum verlängerten Ende
+    `offen`. `none` vor 1995 oder bei unmöglicher Eingabe. -/
 def rechtzeitig (k : Fristkalender) (teilnahme : Tag) (einbringung : Frist.Einbringung) : Option Wertung :=
-  Frist.rechtzeitig k teilnahme false einbringung
+  if teilnahme < inkraftLaienrichter then none
+  else
+    let verlaengert := (Grundlagen.HemmungFruehjahr2020.ende Grundlagen.Fristende.Regel.avg33 k teilnahme
+      (Frist.rechnerischesEnde teilnahme false)).spaet
+    match Frist.rechtzeitig k teilnahme false einbringung, Frist.massgeblicherTag einbringung with
+    | some .nein, some t => if t ≤ verlaengert ∧ teilnahme ≤ Grundlagen.HemmungFruehjahr2020.bis then some .offen else some .nein
+    | r, _ => r
 
 example : rechtzeitig Frist.kal (tagNr 2026 12 7) (.ueberreicht (tagNr 2026 12 21)) = some .ja ∧
-    rechtzeitig Frist.kal (tagNr 2026 12 7) (.ueberreicht (tagNr 2026 12 22)) = some .nein := by decide
+    rechtzeitig Frist.kal (tagNr 2026 12 7) (.ueberreicht (tagNr 2026 12 22)) = some .nein ∧
+    rechtzeitig Frist.kal (tagNr 2020 3 16) (.ueberreicht (tagNr 2020 4 20)) = some .offen ∧
+    rechtzeitig Frist.kal (tagNr 1994 12 31) (.ueberreicht (tagNr 1995 1 1)) = none := by decide
 
 /-- Wer die Bestimmung der Gebühr bekämpfen will (§ 58). -/
 inductive Person where
@@ -90,11 +111,14 @@ inductive Person where
   deriving DecidableEq, Repr
 
 /-- **§ 58:** Beschwerde an das Bundesverwaltungsgericht gegen die Bestimmung kann nur die oder der Geschworene oder Schöffe erheben. -/
-def beschwerdeBefugt : Person → Bool
-  | .laienrichter => true
-  | .revisor => false
-  | .verfahrenspartei => false
+def beschwerdeBefugt (bestimmung : Tag) (p : Person) : Option Bool :=
+  if bestimmung < inkraftBeschwerde then none
+  else some (match p with
+    | .laienrichter => true
+    | .revisor => false
+    | .verfahrenspartei => false)
 
-example : beschwerdeBefugt .laienrichter = true ∧ beschwerdeBefugt .revisor = false ∧ beschwerdeBefugt .verfahrenspartei = false := by decide
+example : beschwerdeBefugt (tagNr 2026 1 1) .laienrichter = some true ∧ beschwerdeBefugt (tagNr 2026 1 1) .revisor = some false ∧
+    beschwerdeBefugt (tagNr 2026 1 1) .verfahrenspartei = some false ∧ beschwerdeBefugt (tagNr 2014 6 30) .laienrichter = none := by decide
 
 end AustrianLawLean.GebAG.Laienrichter
