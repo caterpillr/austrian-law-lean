@@ -1,0 +1,35 @@
+{
+  "gesetzesnummer": "20009644",
+  "normen": [
+    {
+      "kurz": "GBRG",
+      "gesetzesnummer": "20009644",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40242671",
+      "dateien": [
+        "AustrianLawLean/GBRG/Registrierung.lean"
+      ]
+    },
+    {
+      "kurz": "GBRG",
+      "gesetzesnummer": "20009644",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR40186859",
+      "dateien": [
+        "AustrianLawLean/GBRG/Registrierung.lean"
+      ]
+    },
+    {
+      "kurz": "GBRG",
+      "gesetzesnummer": "20009644",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR40192686",
+      "dateien": [
+        "AustrianLawLean/GBRG/Registrierung.lean"
+      ]
+    }
+  ]
+}

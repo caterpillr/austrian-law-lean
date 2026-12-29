@@ -2343,6 +2343,7 @@ import AustrianLawLean.Fragen.Gesellschafterausschluss
 import AustrianLawLean.Fragen.Gesellschafterdarlehen
 import AustrianLawLean.Fragen.Gesundheitsberufe
 import AustrianLawLean.Fragen.GesundheitsberufePflichten
+import AustrianLawLean.Fragen.GesundheitsberuferegisterZeugnis
 import AustrianLawLean.Fragen.GesundheitsberufeSanKardio
 import AustrianLawLean.Fragen.Gewaehrleistung
 import AustrianLawLean.Fragen.GewaesserReinhalten
@@ -3054,6 +3055,7 @@ import AustrianLawLean.GBG.Vormerkung
 import AustrianLawLean.GBG.Vormerkungsfolgen
 import AustrianLawLean.GBG.Vorrang
 import AustrianLawLean.GBG.Zuschlagsanmerkung
+import AustrianLawLean.GBRG.Registrierung
 import AustrianLawLean.GebAG.Frist
 import AustrianLawLean.GebAG.Zeuge
 import AustrianLawLean.GebBremseG.Zuschuss
@@ -4272,6 +4274,7 @@ import AustrianLawLean.MinStG.Steuersaetze
 import AustrianLawLean.MinStG.Steuerschuld
 import AustrianLawLean.MMHmG.Ausbildung
 import AustrianLawLean.MMHmG.Berechtigung
+import AustrianLawLean.MMHmZV.Zeugnis
 import AustrianLawLean.MRG.AbgabenrechtlicheVorschriften
 import AustrianLawLean.MRG.Abloese
 import AustrianLawLean.MRG.AbrechnungUntermietzins
