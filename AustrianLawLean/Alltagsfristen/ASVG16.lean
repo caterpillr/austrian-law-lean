@@ -44,8 +44,8 @@ def frei : Zeile → Frei
     Zustellung der Beschwerde, am Tag danach nicht mehr. -/
 theorem asvg_widerspruch_und_senat_uebersicht :
     dauer .widerspruchKontoerstgutschrift = .monate 3 ∧ dauer .senatsantrag = .wochen 4 ∧
-    AustrianLawLean.ASVG.Entscheidungsfristen368.widerspruchGueltig ⟨true, true, true, true⟩ ⟨2027, 9, 24⟩ ⟨2027, 12, 27⟩ = some true ∧
-    AustrianLawLean.ASVG.Entscheidungsfristen368.widerspruchGueltig ⟨true, true, true, true⟩ ⟨2027, 9, 24⟩ ⟨2027, 12, 28⟩ = some false ∧
+    AustrianLawLean.ASVG.Entscheidungsfristen368.widerspruchGueltig ⟨true, true, true, true⟩ ⟨2027, 9, 24⟩ ⟨2027, 12, 27⟩ = some ja ∧
+    AustrianLawLean.ASVG.Entscheidungsfristen368.widerspruchGueltig ⟨true, true, true, true⟩ ⟨2027, 9, 24⟩ ⟨2027, 12, 28⟩ = some nein ∧
     AustrianLawLean.ASVG.Verwaltungsverfahren410.senatsantragRechtzeitig false (some ⟨2027, 3, 1⟩) ⟨2027, 3, 30⟩ = ja ∧
     AustrianLawLean.ASVG.Verwaltungsverfahren410.senatsantragRechtzeitig false (some ⟨2027, 3, 1⟩) ⟨2027, 3, 31⟩ = nein := by
   decide +kernel

@@ -24,7 +24,7 @@ der Norm; VwGH und VfGH nicht abgefragt).
 
 ## Befunde
 
-* **Ob selbständig oder angestellt, stellt die Krankenkasse bindend fest (`asvg_zuordnung_bindend`):** Bejaht sie gegen die Sozialversicherungsanstalt der Selbständigen die Versicherung nach dem ASVG, bindet ihr rechtskräftiger Bescheid die Behörden, solange sich der Sachverhalt nicht ändert.
+* **Im Zuordnungsverfahren bindet der rechtskräftige Bescheid der Krankenkasse (`asvg_zuordnung_bindend`):** Stellt sie gegen die Sozialversicherungsanstalt der Selbständigen die Versicherung nach dem ASVG mit Bescheid fest (Beschwerde möglich), bindet der rechtskräftige Bescheid die Behörden, solange sich der Sachverhalt nicht ändert; sind sich beide einig, ergeht kein Bescheid.
 
 ## Annahmen und Lesarten
 
@@ -39,12 +39,13 @@ Vertauschungen der Konjunktionsglieder sind gleichwertig.
 
 ## Geltung
 
-Gerechnet ist die geltende Fassung. Laut RIS gilt: §§ 409 bis 412, 415, 416 seit 1. Jänner 2014, §§ 412a bis 412d und 413 seit 1. Jänner 2020 (§ 412c seit 1. Jänner 2021), § 412e seit 1. Juli 2017, § 414 seit 1. Jänner 2015. Frühere Fassungen sind nicht gelesen; für Zeiten davor gibt das Modul keine Antwort.
+Gerechnet ist die geltende Fassung. Laut RIS gilt: §§ 409 bis 412, 415, 416 seit 1. Jänner 2014, §§ 412a bis 412d und 413 seit 1. Jänner 2020 (§ 412c seit 1. Jänner 2021), § 412e seit 1. Juli 2017, § 414 seit 1. Jänner 2015. Frühere Fassungen sind nicht gelesen. `wirktKv`, `senatsantragRechtzeitig` und `giltAlsBeitragszeit` antworten vor dem Stand der Norm offen; die Funktionen ohne Datum rechnen die geltende Fassung.
 
 Die Fristenunterbrechung 2020 (COVID-19) ist beim Senatsantrag nicht gerechnet.
 
 ## Nicht modelliert
 
+* @nicht-modelliert 10008147/p412/abs4/satz1: Übertragung der vorläufigen Durchführung und Leistungen durch den Bundesminister, ohne eigene Rechnung.
 * @nicht-modelliert 10008147/p412/abs4/satz2: Bedachtnahme auf die voraussichtliche Höhe der vorläufigen Leistung.
 * @nicht-modelliert 10008147/p412/abs5: sinngemäße Geltung für Sonderversicherungen, ohne neue Rechtsfolge.
 * @nicht-modelliert 10008147/p412b/abs1/satz2: Inhalt der Verständigung.
@@ -172,9 +173,10 @@ def ministerEntscheidet (antrag zweifelOderStreit : Bool) : Bool := antrag && zw
 def einvernehmenNoetig (kranken unfall : Bool) : Bool := kranken || unfall
 
 /-- § 412 Abs 2: Die rechtskräftige Entscheidung über die Zuständigkeit wirkt in der Krankenversicherung nur für künftig fällige Beiträge und
-    künftig eintretende Versicherungsfälle.
+    künftig eintretende Versicherungsfälle. Offen bei Rechtskraft vor dem 1. Jänner 2014.
     @key 10008147/p412/abs2 -/
-def wirktKv (rechtskraft faelligOderEingetreten : Datum) : Bool := rechtskraft.lt faelligOderEingetreten
+def wirktKv (rechtskraft faelligOderEingetreten : Datum) : Wertung :=
+  if rechtskraft.lt ⟨2014, 1, 1⟩ then offen else ofBool (rechtskraft.lt faelligOderEingetreten)
 
 /-- § 412 Abs 3: Im Leistungsverfahren wird über Zugehörigkeit oder Zuständigkeit nicht als Vorfrage entschieden; das Verfahren ist auszusetzen und
     die Einleitung beim Minister anzuregen. Gegen die Unterbrechung hat ein Rekurs keine aufschiebende Wirkung.
@@ -183,9 +185,7 @@ def wirktKv (rechtskraft faelligOderEingetreten : Datum) : Bool := rechtskraft.l
     @key 10008147/p412/abs3/satz3 -/
 def aussetzenImLeistungsverfahren (leistungssache strittig : Bool) : Bool := leistungssache && strittig
 
-/-- § 412 Abs 4 Satz 1 und 3: Der Minister überträgt die vorläufige Durchführung; bei anhängigem Gerichtsverfahren ist auch dieser Träger Beklagter,
-    sonst hat der Minister auch die vorläufigen Leistungen zu übertragen.
-    @key 10008147/p412/abs4/satz1
+/-- § 412 Abs 4 Satz 3: Bei anhängigem Gerichtsverfahren ist auch der Träger, dem die vorläufige Durchführung übertragen wurde, Beklagter.
     @key 10008147/p412/abs4/satz3 -/
 def vorlaeufigerTraegerBeklagt (gerichtsverfahrenAnhaengig uebertragen : Bool) : Bool := gerichtsverfahrenAnhaengig && uebertragen
 
@@ -287,30 +287,44 @@ def beschwerdeBvwg (verwaltungssache bescheidOderEntscheidungspflicht : Bool) : 
     @key 10008147/p414/abs2/satz1 -/
 def senat (angelegenheitZ1Z2Oder6Bis9 antragEinerPartei : Bool) : Bool := angelegenheitZ1Z2Oder6Bis9 && antragEinerPartei
 
-/-- § 414 Abs 2 Satz 3: Rechtzeitig mit Beschwerde oder Vorlageantrag, oder binnen vier Wochen ab Zustellung der Beschwerde.
+/-- § 414 Abs 2 Satz 3: Rechtzeitig mit Beschwerde oder Vorlageantrag, oder binnen vier Wochen ab Zustellung der Beschwerde. Offen bei einem Antrag
+    vor dem 1. Jänner 2015.
     @key 10008147/p414/abs2/satz3 -/
 def senatsantragRechtzeitig (mitBeschwerdeOderVorlageantrag : Bool) (zustellungBeschwerde : Option Datum) (antrag : Datum) : Wertung :=
+  if antrag.lt ⟨2015, 1, 1⟩ then offen else
   if mitBeschwerdeOderVorlageantrag then ja else
   match zustellungBeschwerde with
   | none => offen
   | some z => ofBool (antrag.le (fristendeAvg33 (z.plusTage 28)))
 
-/-- § 414 Abs 4: Sind Barauslagen nach § 76 AVG von der beschwerdeführenden Person zu tragen? Nicht in Sachen der Selbstversicherung nach §§ 18a und
-    18b und der Nachtschwerarbeit; sonst bleibt es beim AVG.
+/-- § 414 Abs 4: Sind Barauslagen nach § 76 AVG von der beschwerdeführenden Person zu tragen? Nur im Verfahren gegen Bescheide der
+    Versicherungsträger: nicht in Sachen der Selbstversicherung nach §§ 18a und 18b und der Nachtschwerarbeit; sonst bleibt es beim AVG.
     @key 10008147/p414/abs4/satz1
     @key 10008147/p414/abs4/z1
     @key 10008147/p414/abs4/z2 -/
-def barauslagenVonPartei (selbstversicherung18a18b nachtschwerarbeit : Bool) : Wertung :=
-  if selbstversicherung18a18b || nachtschwerarbeit then nein else offen
+def barauslagenVonPartei (gegenBescheidEinesTraegers selbstversicherung18a18b nachtschwerarbeit : Bool) : Wertung :=
+  if gegenBescheidEinesTraegers && (selbstversicherung18a18b || nachtschwerarbeit) then nein else offen
 
-/-- § 415: Wer kann Revision erheben? Gegen Entscheidungen über die Versicherungspflicht (außer § 11 Abs 2 Satz 1) oder die Berechtigung zur Weiter- oder
-    Selbstversicherung der Minister, bei Kranken- oder Unfallversicherung der Gesundheitsminister.
+/-- Die Ressorts, in deren Wirkungsbereich die Angelegenheit fällt. -/
+inductive Ressort where
+  | sozial
+  /-- Angelegenheit der Kranken- oder Unfallversicherung. -/
+  | gesundheit
+  | beide
+  deriving DecidableEq, Repr
+
+/-- § 415: Welcher Bundesminister kann Revision erheben? Gegen Entscheidungen über die Versicherungspflicht (außer § 11 Abs 2 Satz 1) oder die
+    Berechtigung zur Weiter- oder Selbstversicherung; bei Kranken- oder Unfallversicherung der Gesundheitsminister, bei beiden Wirkungsbereichen der
+    Sozialminister im Einvernehmen. `none` heißt nur, dass keine Ministerrevision nach § 415 besteht.
     @key 10008147/p415/t1/satz1
     @key 10008147/p415/t1/satz2
     @key 10008147/p415/t1/satz3 -/
-def revisionMinister (versicherungspflichtOderBerechtigung fall11Abs2 krankenOderUnfall : Bool) : Option String :=
+def revisionMinister (versicherungspflichtOderBerechtigung fall11Abs2 : Bool) (r : Ressort) : Option String :=
   if versicherungspflichtOderBerechtigung && !fall11Abs2 then
-    some (if krankenOderUnfall then "Gesundheitsminister" else "Sozialminister")
+    some (match r with
+      | .sozial => "Sozialminister"
+      | .gesundheit => "Gesundheitsminister"
+      | .beide => "Sozialminister im Einvernehmen mit dem Gesundheitsminister")
   else none
 
 /-- Worin ein Bescheid widerspricht (§ 416 Abs 1). -/
@@ -331,11 +345,11 @@ def nichtigerklaerungMoeglich : Widersprochen → Wertung
   | _ => ja
 
 /-- § 416 Abs 2: Nach der Nichtigerklärung keine Nachzahlung und kein Rückersatz; Zeiten mit Beiträgen zur Pensionsversicherung bis zur Zustellung gelten
-    als Beitragszeiten.
+    als Beitragszeiten. Offen bei Zustellung vor dem 1. Jänner 2014.
     @key 10008147/p416/abs2/satz1
     @key 10008147/p416/abs2/satz2 -/
-def giltAlsBeitragszeit (zeit zustellung : Datum) (pensionsbeitragGeleistet : Bool) : Bool :=
-  pensionsbeitragGeleistet && zeit.le zustellung
+def giltAlsBeitragszeit (zeit zustellung : Datum) (pensionsbeitragGeleistet : Bool) : Wertung :=
+  if zustellung.lt ⟨2014, 1, 1⟩ then offen else ofBool (pensionsbeitragGeleistet && zeit.le zustellung)
 
 /-! ## Sätze -/
 
@@ -363,7 +377,8 @@ theorem asvg_zustaendigkeitsstreit :
     parteistellung .unfall = some "Unfallversicherungsträger" ∧ parteistellung .pension = some "Pensionsversicherungsträger" ∧
     parteistellung .arbeitslos = some "Landesgeschäftsstelle des Arbeitsmarktservice" ∧ parteistellung .nurKranken = none ∧
     einvernehmenNoetig true false = true ∧ einvernehmenNoetig false true = true ∧ einvernehmenNoetig false false = false ∧
-    wirktKv ⟨2027, 3, 1⟩ ⟨2027, 3, 2⟩ = true ∧ wirktKv ⟨2027, 3, 1⟩ ⟨2027, 3, 1⟩ = false ∧
+    wirktKv ⟨2027, 3, 1⟩ ⟨2027, 3, 2⟩ = ja ∧ wirktKv ⟨2027, 3, 1⟩ ⟨2027, 3, 1⟩ = nein ∧
+    wirktKv ⟨2013, 12, 31⟩ ⟨2027, 3, 1⟩ = offen ∧ wirktKv ⟨2014, 1, 1⟩ ⟨2014, 1, 2⟩ = ja ∧
     aussetzenImLeistungsverfahren true true = true ∧ aussetzenImLeistungsverfahren true false = false ∧
     aussetzenImLeistungsverfahren false true = false ∧ vorlaeufigerTraegerBeklagt true true = true ∧
     vorlaeufigerTraegerBeklagt false true = false ∧ vorlaeufigerTraegerBeklagt true false = false ∧
@@ -374,17 +389,21 @@ theorem asvg_rechtsschutz_verwaltung :
     ministerinUeberStreit false true true = false ∧ ministerinUeberStreit false false false = false ∧ zahlungGehemmtDurch413 = nein ∧
     beschwerdeBvwg true true = true ∧ beschwerdeBvwg false true = false ∧ beschwerdeBvwg true false = false ∧ senat true true = true ∧
     senat true false = false ∧ senat false true = false ∧ senatsantragRechtzeitig true none ⟨2027, 3, 1⟩ = ja ∧
-    senatsantragRechtzeitig false none ⟨2027, 3, 1⟩ = offen ∧
+    senatsantragRechtzeitig false none ⟨2027, 3, 1⟩ = offen ∧ senatsantragRechtzeitig true none ⟨2014, 12, 31⟩ = offen ∧
+    senatsantragRechtzeitig true none ⟨2015, 1, 1⟩ = ja ∧
     senatsantragRechtzeitig false (some ⟨2027, 3, 1⟩) ⟨2027, 3, 30⟩ = ja ∧
     senatsantragRechtzeitig false (some ⟨2027, 3, 1⟩) ⟨2027, 3, 31⟩ = nein ∧
     senatsantragRechtzeitig false (some ⟨2027, 4, 1⟩) ⟨2027, 4, 29⟩ = ja ∧
     senatsantragRechtzeitig false (some ⟨2027, 4, 1⟩) ⟨2027, 4, 30⟩ = nein ∧
-    barauslagenVonPartei true false = nein ∧ barauslagenVonPartei false true = nein ∧ barauslagenVonPartei false false = offen ∧
-    revisionMinister true false true = some "Gesundheitsminister" ∧ revisionMinister true false false = some "Sozialminister" ∧
-    revisionMinister true true true = none ∧ revisionMinister false false true = none ∧ nichtigerklaerungMoeglich .versicherungspflicht = ja ∧
+    barauslagenVonPartei true true false = nein ∧ barauslagenVonPartei true false true = nein ∧ barauslagenVonPartei true false false = offen ∧
+    barauslagenVonPartei false true true = offen ∧
+    revisionMinister true false .gesundheit = some "Gesundheitsminister" ∧ revisionMinister true false .sozial = some "Sozialminister" ∧
+    revisionMinister true false .beide = some "Sozialminister im Einvernehmen mit dem Gesundheitsminister" ∧
+    revisionMinister true true .gesundheit = none ∧ revisionMinister false false .gesundheit = none ∧ nichtigerklaerungMoeglich .versicherungspflicht = ja ∧
     nichtigerklaerungMoeglich .weiterOderSelbstversicherung = ja ∧ nichtigerklaerungMoeglich .zugehoerigkeitOderZustaendigkeit = ja ∧
-    nichtigerklaerungMoeglich .andere = offen ∧ giltAlsBeitragszeit ⟨2027, 3, 1⟩ ⟨2027, 3, 1⟩ true = true ∧
-    giltAlsBeitragszeit ⟨2027, 3, 2⟩ ⟨2027, 3, 1⟩ true = false ∧ giltAlsBeitragszeit ⟨2027, 3, 1⟩ ⟨2027, 3, 1⟩ false = false := by
+    nichtigerklaerungMoeglich .andere = offen ∧ giltAlsBeitragszeit ⟨2027, 3, 1⟩ ⟨2027, 3, 1⟩ true = ja ∧
+    giltAlsBeitragszeit ⟨2027, 3, 2⟩ ⟨2027, 3, 1⟩ true = nein ∧ giltAlsBeitragszeit ⟨2027, 3, 1⟩ ⟨2027, 3, 1⟩ false = nein ∧
+    giltAlsBeitragszeit ⟨2013, 1, 1⟩ ⟨2013, 12, 31⟩ true = offen ∧ giltAlsBeitragszeit ⟨2013, 1, 1⟩ ⟨2014, 1, 1⟩ true = ja := by
   decide +kernel
 
 end AustrianLawLean.ASVG.Verwaltungsverfahren410

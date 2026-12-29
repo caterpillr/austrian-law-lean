@@ -21,6 +21,7 @@ Abgefragt am 29. Dezember 2026 (Justiz; § 358: 6 Treffer, § 361: 25 Treffer un
 unter der Norm; VwGH und VfGH nicht abgefragt).
 * OGH RS0122170 (`ECLI:AT:OGH0002:2007:RS0122170`): Die Sperrfrist läuft ab der Rechtskraft der Entscheidung.
 * OGH RS0116711 (`ECLI:AT:OGH0002:2002:RS0116711`): Haben sich die Zugangsvoraussetzungen durch eine Gesetzesänderung erleichtert, ist für den neuen Antrag keine wesentliche Änderung zu bescheinigen.
+* OGH RS0116712 (`ECLI:AT:OGH0002:2002:RS0116712`): Auch das Gericht verlangt dann keine glaubhaft gemachte Änderung (§ 68 Abs 1 ASGG).
 * OGH RS0131697 (`ECLI:AT:OGH0002:2017:RS0131697`): Die Antragsfiktion des § 361 Abs 1 erfasst das Übergangsgeld nicht.
 * OGH RS0130560 (`ECLI:AT:OGH0002:2015:RS0130560`): Die Sperre nach der Klagsrücknahme soll kurzfristig neue Anträge ohne wesentliche Änderung verhindern.
 * OGH RS0131101 (`ECLI:AT:OGH0002:2016:RS0131101`): Für das Geburtsdatum zählt die erste schriftliche Angabe direkt beim Versicherungsträger, nicht beim Dienstgeber.
@@ -36,11 +37,11 @@ unter der Norm; VwGH und VfGH nicht abgefragt).
 
 **Rechtsprechung:** OGH RS0116711: Gilt nicht, wenn inzwischen erleichterte Voraussetzungen in Kraft getreten sind.
 
-**Modell:** Bei erleichterten Voraussetzungen wird nicht zurückgewiesen (Eingabe).
+**Modell:** Bei den Fällen des Abs 2 wird bei erleichterten Voraussetzungen nicht zurückgewiesen (Eingabe), so auch OGH RS0116712 für das Gerichtsverfahren. Bei Versehrtenrente und Klagsrücknahme bleibt das Ergebnis dann offen: Der Rechtssatz betrifft nur eine Pensionsleistung nach Abs 2.
 
 ## Befunde
 
-* **Sperrfrist (`asvg_sperrfrist_18_monate`):** Nach der Ablehnung einer Invaliditätspension mangels ausreichender Minderung der Arbeitsfähigkeit wird ein neuer Antrag innerhalb von 18 Monaten ohne glaubhaft bescheinigte wesentliche Änderung zurückgewiesen, bei der Versehrtenrente innerhalb eines Jahres.
+* **Sperrfrist (`asvg_sperrfrist_18_monate`):** Nach der Ablehnung einer Invaliditätspension mangels ausreichender Minderung der Arbeitsfähigkeit wird ein neuer Antrag innerhalb von 18 Monaten ohne glaubhaft bescheinigte wesentliche Änderung zurückgewiesen, außer in den Fällen des Abs 4 (Rehabilitationsgeld mit Feststellung, Auffassung des Arbeitsmarktservice) und bei erleichterten Voraussetzungen; bei der Versehrtenrente gilt die Sperre ein Jahr.
 
 ## Annahmen und Lesarten
 
@@ -48,6 +49,8 @@ unter der Norm; VwGH und VfGH nicht abgefragt).
 * Ob die Sperrfrist an einem Samstag, Sonntag oder Feiertag auf den nächsten Werktag rückt, sagt § 362 nicht; dazwischen bleibt es offen. Dasselbe gilt für die zwei Monate des § 361 Abs 4.
 * Geht ein bei der Gemeinde eingebrachter Antrag nach mehr als zwei Monaten beim Träger ein, gilt der Tag des Einlangens beim Träger.
 * Für ein Kind unter 14, das selbst einen Antrag stellt, bleibt die Berechtigung offen: Satz 1 nennt den Anspruchswerber, Satz 2 nur die ab 14.
+* § 669 Abs 5 ASVG: Wer das 50. Lebensjahr vor dem 1. Jänner 2014 vollendet hat, für den gilt Abs 2 in der Fassung bis 31. Dezember 2013 weiter
+  (auch 18 Monate, ohne die medizinische Rehabilitation und ohne die Feststellung nach § 255a). Nicht eigens gerechnet; das Alter ist keine Eingabe.
 * Die Geschäftsfähigkeit Erwachsener (Vertretung durch Erwachsenenvertreter) wird nicht geprüft.
 
 ## Mutation
@@ -56,7 +59,10 @@ Vertauschungen der Konjunktionsglieder sind gleichwertig; sonst hat jeder Mutant
 
 ## Geltung
 
-Gerechnet ist die geltende Fassung. Laut RIS gilt: §§ 358, 359, 360b, 361, 362 seit 1. Jänner 2014. Frühere Fassungen sind nicht gelesen; für Zeiten davor gibt das Modul keine Antwort.
+Gerechnet ist die geltende Fassung. Laut RIS gilt: §§ 358, 359, 360b, 361, 362 seit 1. Jänner 2014. § 362 Abs 2 bis 4 sind laut § 669 Abs 1 Z 2
+ASVG mit diesem Tag in Kraft getreten; § 362 Abs 4 Z 1 wurde rückwirkend mit ihm geändert (§ 688 Abs 1 Z 2 ASVG). Abs 1 steht in der Fassung zum
+1. Juni 2010 gleichlautend. `zurueckweisen` antwortet vor diesen Tagen offen, `eingang` vor dem 1. Jänner 2014 ebenso; die Funktionen ohne Datum
+rechnen die geltende Fassung.
 
 ## Nicht modelliert
 
@@ -280,6 +286,7 @@ inductive Eingang where
     @key 10008147/p361/abs4/s1/satz3 -/
 def eingang (s : Stelle) (dort beiTraeger : Datum) : Option Eingang :=
   if beiTraeger.lt dort then none else
+  if dort.lt ⟨2014, 1, 1⟩ then some .offen else
   some <| match s with
     | .zustaendig => .am beiTraeger
     | .andererTraeger | .allgemeineBehoerde => .am dort
@@ -330,17 +337,28 @@ structure Abs4 where
 def ausnahmeAbs4 (a : Abs4) : Bool :=
   (a.rehageldBezug && (a.berufsRehaZumutbar || a.medRehaNichtRealisierbar)) || a.amsBeruflicheNichtRealisierbar
 
+/-- Ab wann die geltende Regel belegt ist: Abs 1 im Wortlaut der Fassung zum 1. Juni 2010, Abs 2 bis 4 mit 1. Jänner 2014 (§ 669 Abs 1 Z 2). -/
+def stand362 : Fruehere → Datum
+  | .versehrtenrente => ⟨2010, 6, 1⟩
+  | _ => ⟨2014, 1, 1⟩
+
+/-- Die Fälle des Abs 2 (18 Monate). -/
+def istAbs2 (f : Fruehere) : Bool := f == .rehaOderPensionMinderung || f == .feststellungKeineInvaliditaet
+
 /-- § 362 Abs 1 bis 4: Ist der neue Antrag zurückzuweisen? `ab`: Rechtskraft der früheren Entscheidung, bei Abs 3 der Tag der Klagsrückziehung.
     `aenderung`: wesentliche Änderung glaubhaft bescheinigt, auch innerhalb einer vom Träger gesetzten Frist. `erleichtert`: die neue Pension hat
-    durch Gesetzesänderung erleichterte Voraussetzungen (OGH RS0116711). Die Ausnahmen des Abs 4 gelten nur für die 18-Monats-Fälle des Abs 2.
+    durch Gesetzesänderung erleichterte Voraussetzungen (OGH RS0116711, zu Abs 2; in den anderen Fällen dann offen). Die Ausnahmen des Abs 4 gelten nur
+    für die 18-Monats-Fälle des Abs 2. Liegt `ab` oder `antrag` vor `stand362`, ist das Ergebnis offen.
     @key 10008147/p362/abs1
     @key 10008147/p362/abs2/satz1
     @key 10008147/p362/abs2/satz2
     @key 10008147/p362/abs3 -/
 def zurueckweisen (f : Fruehere) (ab antrag : Datum) (aenderung : Wertung) (erleichtert : Bool) (a : Abs4) : Wertung :=
-  let abs4 := (f == .rehaOderPensionMinderung || f == .feststellungKeineInvaliditaet) && ausnahmeAbs4 a
+  if ab.lt (stand362 f) || antrag.lt (stand362 f) then offen else
+  let abs4 := istAbs2 f && ausnahmeAbs4 a
+  let ohneErleichterung : Wertung := if erleichtert then (if istAbs2 f then nein else offen) else ja
   und (rechtzeitigMitOderOhneVerschiebung (ab.plusMonate (sperrfristMonate f)) antrag)
-    (und (nicht aenderung) (ofBool (!erleichtert && !abs4)))
+    (und (nicht aenderung) (und ohneErleichterung (ofBool (!abs4))))
 
 /-! ## Sätze -/
 
@@ -369,7 +387,23 @@ theorem asvg_sperrfrist_ausnahmen :
     zurueckweisen .rehaOderPensionMinderung ⟨2027, 3, 10⟩ ⟨2027, 9, 1⟩ nein false ⟨false, true, true, false⟩ = ja ∧
     zurueckweisen .feststellungKeineInvaliditaet ⟨2027, 3, 10⟩ ⟨2027, 9, 1⟩ nein false ⟨false, false, false, true⟩ = nein ∧
     zurueckweisen .versehrtenrente ⟨2027, 3, 10⟩ ⟨2027, 9, 1⟩ nein false ⟨true, true, true, true⟩ = ja ∧
-    zurueckweisen .klageZurueckgezogen ⟨2027, 3, 10⟩ ⟨2027, 9, 1⟩ nein false ⟨true, true, true, true⟩ = ja := by decide +kernel
+    zurueckweisen .klageZurueckgezogen ⟨2027, 3, 10⟩ ⟨2027, 9, 1⟩ nein false ⟨true, true, true, true⟩ = ja ∧
+    zurueckweisen .feststellungKeineInvaliditaet ⟨2027, 3, 10⟩ ⟨2027, 9, 1⟩ nein true keine = nein ∧
+    zurueckweisen .versehrtenrente ⟨2027, 3, 10⟩ ⟨2027, 9, 1⟩ nein true keine = offen ∧
+    zurueckweisen .klageZurueckgezogen ⟨2027, 3, 10⟩ ⟨2027, 9, 1⟩ nein true keine = offen ∧
+    zurueckweisen .versehrtenrente ⟨2027, 3, 10⟩ ⟨2028, 3, 11⟩ nein true keine = nein := by decide +kernel
+
+/-- Vor dem belegten Stand keine Antwort: ein Tag davor offen, am Stichtag gerechnet. -/
+theorem asvg_sperrfrist_stand :
+    zurueckweisen .versehrtenrente ⟨2010, 5, 31⟩ ⟨2010, 7, 1⟩ nein false keine = offen ∧
+    zurueckweisen .versehrtenrente ⟨2010, 6, 1⟩ ⟨2010, 7, 1⟩ nein false keine = ja ∧
+    zurueckweisen .rehaOderPensionMinderung ⟨2013, 12, 31⟩ ⟨2014, 6, 1⟩ nein false keine = offen ∧
+    zurueckweisen .rehaOderPensionMinderung ⟨2014, 1, 1⟩ ⟨2014, 6, 1⟩ nein false keine = ja ∧
+    zurueckweisen .klageZurueckgezogen ⟨2013, 12, 31⟩ ⟨2014, 6, 1⟩ nein false keine = offen ∧
+    zurueckweisen .feststellungKeineInvaliditaet ⟨2014, 1, 1⟩ ⟨2013, 12, 31⟩ nein false keine = offen ∧
+    stand362 .feststellungKeineInvaliditaet = ⟨2014, 1, 1⟩ ∧
+    eingang .gemeinde ⟨2013, 12, 31⟩ ⟨2014, 1, 1⟩ = some .offen ∧
+    eingang .gemeinde ⟨2014, 1, 1⟩ ⟨2014, 1, 2⟩ = some (.am ⟨2014, 1, 1⟩) := by decide +kernel
 
 /-- Gemeinde: innerhalb von zwei Monaten zählt der Tag dort, danach der Tag beim Träger; bei Behörden und anderen Trägern immer der Tag dort. -/
 theorem asvg_antrag_gemeinde :

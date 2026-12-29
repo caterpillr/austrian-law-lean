@@ -24,6 +24,7 @@ Abgefragt am 29. Dezember 2026 (Justiz; § 354: 22 Treffer, § 355: 17 Treffer, 
 * OGH RS0084076 (`ECLI:AT:OGH0002:1995:RS0084076`): Wiederaufnahme (§ 69 AVG) und rückwirkende Herstellung (§ 101) sind Verwaltungssachen, auch wenn das Verfahren eine Leistung betraf.
 * OGH RS0130078 (`ECLI:AT:OGH0002:2015:RS0130078`): Die Zurückweisung eines Antrags wegen entschiedener Sache ist eine Verwaltungssache.
 * OGH RS0085496 (`ECLI:AT:OGH0002:1990:RS0085496`): Auch die Zurückweisung nach § 362 ist eine Verwaltungssache.
+* OGH RS0116712 (`ECLI:AT:OGH0002:2002:RS0116712`): Das Gericht entscheidet in der Sache, wenn der Träger zu Unrecht keine Sachentscheidung getroffen hat (§ 68 Abs 1 ASGG).
 * OGH RS0084111 (`ECLI:AT:OGH0002:1989:RS0084111`): Die Aufrechnung auf Geldleistungen ist Leistungssache.
 * OGH RS0118868 (`ECLI:AT:OGH0002:2004:RS0118868`): Beiträge sind Verwaltungssachen.
 
@@ -34,13 +35,13 @@ Abgefragt am 29. Dezember 2026 (Justiz; § 354: 22 Treffer, § 355: 17 Treffer, 
 
 **Wortlaut:** § 354 zählt als Leistungssachen etwa die Feststellung eines Anspruches auf eine Versicherungsleistung auf; die Zurückweisung eines Antrags und die Wiederaufnahme nennt er nicht.
 
-**Rechtsprechung:** OGH RS0085496, RS0130078, RS0084076: Diese Entscheidungen sind Verwaltungssachen und nicht vor Gericht anfechtbar.
+**Rechtsprechung:** OGH RS0085496 (Zurückweisung nach § 362), RS0130078 (entschiedene Sache) und RS0084076 (Wiederaufnahme, § 101): Diese Entscheidungen sind Verwaltungssachen. Für § 362 öffnet § 68 Abs 1 ASGG dennoch die Klage, wenn eine wesentliche Änderung des Gesundheitszustands glaubhaft gemacht wird.
 
 **Modell:** Die Zurückweisung und die Wiederaufnahme sind eigene Angelegenheiten mit Ergebnis Verwaltungssache.
 
 ## Befunde
 
-* **Leistung heißt Sozialgericht, Zurückweisung heißt Verwaltungsgericht (`asvg_sperrfrist_bescheid_verwaltung`):** Wird ein Pensionsantrag ohne Sachentscheidung zurückgewiesen, geht der Weg zum Bundesverwaltungsgericht und nicht zum Arbeits- und Sozialgericht.
+* **Wegen der Sperrfrist zurückgewiesen: Klage beim Arbeits- und Sozialgericht (`asvg_zurueckweisung362_klage`):** Wer dort eine wesentliche Änderung des Gesundheitszustands glaubhaft macht, bekommt eine Entscheidung in der Sache. Die Klagefrist beträgt bei Pension und Pflegegeld drei Monate, sonst vier Wochen ab Zustellung.
 
 ## Annahmen und Lesarten
 
@@ -54,7 +55,7 @@ Zuständigkeitsfrage wirkt nach § 65 ASGG nur in Z 1, und die anderen Gegenstä
 
 ## Geltung
 
-Gerechnet ist die geltende Fassung. Laut RIS gilt: § 352 seit 1. Jänner 1992, § 353 seit 1956, §§ 354, 355, 360a seit 1. Jänner 2020, § 356 seit 1987, § 360 seit 1. Jänner 2021, § 369 seit 1980. Frühere Fassungen sind nicht gelesen; für Zeiten davor gibt das Modul keine Antwort.
+Gerechnet ist die geltende Fassung. Laut RIS gilt: § 352 seit 1. Jänner 1992, § 353 seit 1956, §§ 354, 355, 360a seit 1. Jänner 2020, § 356 seit 1987, § 360 seit 1. Jänner 2021, § 369 seit 1980. Frühere Fassungen sind nicht gelesen; die Funktionen haben kein Datum und sind für Zeiten davor nicht zu verwenden.
 
 ## Nicht modelliert
 
@@ -80,7 +81,7 @@ Gerechnet ist die geltende Fassung. Laut RIS gilt: § 352 seit 1. Jänner 1992, 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 352 bis 356, 360, 360a, 369 ASVG, OGH RS0084076, RS0130078, RS0085496, RS0084111, RS0118868 | `asvg_verfahren354_wie_asgg`, `asvg_sperrfrist_bescheid_verwaltung`
+-- Modultabelle: §§ 352 bis 356, 360, 360a, 369 ASVG, OGH RS0084076, RS0130078, RS0085496, RS0084111, RS0118868 | `asvg_verfahren354_wie_asgg`, `asvg_sperrfrist_bescheid_verwaltung`, `asvg_zurueckweisung362_klage`
 
 set_option autoImplicit false
 
@@ -137,7 +138,8 @@ inductive Angelegenheit where
   | ueberweisungen
   /-- Z 5: Streit zwischen Versicherungsträgern oder mit dem Dachverband. -/
   | streitTraeger
-  /-- Zurückweisung wegen entschiedener Sache oder nach § 362, Wiederaufnahme, rückwirkende Herstellung nach § 101 (Rechtsprechung). -/
+  /-- Zurückweisung wegen entschiedener Sache oder nach § 362, Wiederaufnahme, rückwirkende Herstellung nach § 101 (Rechtsprechung). Nach § 362
+      zurückgewiesen, kann trotzdem geklagt werden (§ 68 ASGG, `asvg_zurueckweisung362_klage`). -/
   | verfahrensrechtlich
   /-- § 356: Schadenersatz und Haftung nach Abschnitt IV des Fünften Teiles. -/
   | schadenersatzHaftung
@@ -233,6 +235,15 @@ theorem asvg_verfahren354_wie_asgg :
         decide (art true a = some .leistungssache) ==
           decide (ASGG.Sozialklage67.istSozialrechtssache ⟨2027, 3, 1⟩ s g = ja)
       | none => false) = true := by decide +kernel
+
+/-- § 68 Abs 1 ASGG: Trotz Zurückweisung nach § 362 ASVG (obwohl Verwaltungssache) entscheidet das Gericht in der Sache, wenn die Änderung glaubhaft
+    gemacht wird; die Klagefrist ist drei Monate bei Pension, sonst vier Wochen. Über andere Zurückweisungen sagt § 68 nichts. -/
+theorem asvg_zurueckweisung362_klage :
+    art true .verfahrensrechtlich = some .verwaltungssache ∧
+    ASGG.Sozialklage67.gerichtEntscheidetInDerSache .asvg362 ja = some ja ∧
+    ASGG.Sozialklage67.gerichtEntscheidetInDerSache .asvg362 nein = some nein ∧
+    ASGG.Sozialklage67.gerichtEntscheidetInDerSache .andere ja = none ∧
+    ASGG.Sozialklage67.klagefrist .pension = .monate 3 ∧ ASGG.Sozialklage67.klagefrist .sonstige = .wochen 4 := by decide
 
 /-- Zurückweisung und Wiederaufnahme sind Verwaltungssachen, der Anspruch selbst Leistungssache; Schadenersatz geht an die ordentlichen Gerichte,
     auch wenn der Siebente Teil nicht gilt. -/

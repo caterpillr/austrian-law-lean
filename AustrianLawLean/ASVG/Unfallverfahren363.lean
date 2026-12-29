@@ -25,7 +25,7 @@ Abgefragt am 29. Dezember 2026 (Justiz; § 363: 5 Treffer, § 366: 2, § 364 und
 
 ## Befunde
 
-* **Schulen und Kindergärten melden schon jede Verletzung (`asvg_meldung_schule_jede_verletzung`):** Für Unfälle von Schülern, Studierenden und Kindergartenkindern gibt es keine Schwelle von mehr als drei Tagen wie beim Arbeitsunfall.
+* **Schulen und Kindergärten melden schon jede Verletzung (`asvg_meldung_schule_jede_verletzung`):** Für Unfälle von Schülern, Studierenden und von Kindern im letzten Kindergartenjahr vor der Schulpflicht (ab 16 Stunden) gibt es keine Schwelle von mehr als drei Tagen wie beim Arbeitsunfall.
 
 ## Annahmen und Lesarten
 
@@ -41,7 +41,7 @@ Vertauschungen der Konjunktionsglieder sind gleichwertig.
 
 ## Geltung
 
-Gerechnet ist die geltende Fassung. Laut RIS gilt: § 362a seit 1. Jänner 2014, § 363 seit 1. März 2024, § 364 seit 2004, § 365 seit 1. Juli 2021, § 366 seit 1. Jänner 2017. Frühere Fassungen sind nicht gelesen; für Zeiten davor gibt das Modul keine Antwort.
+Gerechnet ist die geltende Fassung. Laut RIS gilt: § 362a seit 1. Jänner 2014, § 363 seit 1. März 2024, § 364 seit 2004, § 365 seit 1. Juli 2021, § 366 seit 1. Jänner 2017. Frühere Fassungen sind nicht gelesen. `rechtzeitigGemeldet` antwortet für einen Beginn vor dem 1. März 2024 offen; die Funktionen ohne Datum rechnen die geltende Fassung.
 
 ## Nicht modelliert
 
@@ -115,9 +115,10 @@ def meldender (e : Ereignis) (ueberlassen : Bool) : Meldender :=
   | .schulunfall _ | .schulBerufskrankheit => .schuleOderKindergarten
 
 /-- § 363 Abs 1, 2 und 4: Rechtzeitig? Fünf Tage ab `beginn` (Unfall, Beginn der Krankheit, Feststellung des Arztes); beim Arbeitsunfall wie in
-    `ASchG.Arbeitnehmerpflichten`. `none`, wenn die Meldung vor dem Beginn liegt. -/
+    `ASchG.Arbeitnehmerpflichten`. `none`, wenn die Meldung vor dem Beginn liegt; offen bei einem Beginn vor dem 1. März 2024 (Stand des § 363). -/
 def rechtzeitigGemeldet (e : Ereignis) (beginn gemeldet : Datum) : Option Wertung :=
   if gemeldet.lt beginn then none else
+  if beginn.lt ⟨2024, 3, 1⟩ then some offen else
   match e with
   | .arbeitsunfall _ _ => ASchG.Arbeitnehmerpflichten.unfallmeldungRechtzeitig beginn gemeldet
   | _ => some (rechtzeitigMitOderOhneVerschiebung (beginn.plusTage 5) gemeldet)
@@ -277,5 +278,10 @@ theorem asvg_unfallverfahren_weitere :
     weitereErmittlungenPflicht true = ja ∧ weitereErmittlungenPflicht false = offen ∧ berufskundlicheBeurteilung true false = true ∧
     berufskundlicheBeurteilung true true = false ∧ berufskundlicheBeurteilung false false = false ∧
     giltAlsFeststellungsantrag true = ja ∧ giltAlsFeststellungsantrag false = nein := by decide
+
+/-- Vor dem Stand des § 363 (1. März 2024) offen, ab dann gerechnet. -/
+theorem asvg_meldung_stand :
+    rechtzeitigGemeldet .berufskrankheit ⟨2024, 2, 29⟩ ⟨2024, 3, 1⟩ = some offen ∧
+    rechtzeitigGemeldet .berufskrankheit ⟨2024, 3, 1⟩ ⟨2024, 3, 2⟩ = some ja := by decide +kernel
 
 end AustrianLawLean.ASVG.Unfallverfahren363
