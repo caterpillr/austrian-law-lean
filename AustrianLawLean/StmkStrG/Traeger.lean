@@ -66,11 +66,14 @@ Bestimmungen nicht abgefragt. OGH, VfGH und LVwG nicht abgefragt.
 
 * § 14 Abs 2 (Einvernehmen mit der Militärbehörde vor größeren Vorhaben und bei Brücken ab 6 m Lichtweite) ist nicht gerechnet.
 * @nicht-modelliert 20000068/p8/abs4/satz2: Zuführung zu anderen Zwecken oder Überlassung an Gemeinden im Verhandlungsweg (‚können‘)
-* @nicht-modelliert 20000068/p10/satz2-3: Erklärung als selbständiges Straßenbauwerk oder Konkurrenzobjekt (‚können‘)
-* @nicht-modelliert 20000068/p35/satz1: Vorschreibung von Vorschüssen und Anteilen (‚kann‘, Höhe nach Kostenvoranschlag)
+* @nicht-modelliert 20000068/p10/t1/satz2-3: Erklärung als selbständiges Straßenbauwerk oder Konkurrenzobjekt (‚können‘)
+* @nicht-modelliert 20000068/p35/t1/satz1: Vorschreibung von Vorschüssen und Anteilen (‚kann‘, Höhe nach Kostenvoranschlag)
 * @nicht-modelliert 20000068/p38/abs1: Festsetzung von Ausmaß und Umfang im Einvernehmen, ohne Maßstab
 * @nicht-modelliert 20000068/p39/abs1/satz3: vertragliche Beitragsleistung Dritter (‚kann vereinbart werden‘)
 * @nicht-modelliert 20000068/p39/abs2/satz1: Vorbehalt anderweitiger Verpflichtungen und Vereinbarungen
+* @nicht-modelliert 20000068/p10/t1/satz4: Novellenvermerk des RIS, kein Normtext
+* @nicht-modelliert 20000068/p35/t1/satz3: Novellenvermerk des RIS, kein Normtext
+* @nicht-modelliert 20000068/p39/abs2/satz4: Novellenvermerk des RIS, kein Normtext
 * @nicht-modelliert 20000068/p43/abs1: Aufrechterhaltung bestehender Übung und Vereinbarungen
 * @nicht-modelliert 20000068/p45/abs5: Eintreibung rückständiger Genossenschaftsbeiträge nach dem VVG (wie § 57 Abs 2)
 * @nicht-modelliert 20000068/p45/abs6: entfallen
@@ -153,7 +156,7 @@ example : auflassungGemeindestrasseZulaessig nein = offen := by decide
 
 /-- **§ 10 Satz 1**: Ist ein Brücken- oder Straßenbauwerk Teil der Straße? Ja, wenn es in ihrem Zug liegt und nicht ein anderes
     Eigentumsverhältnis nachgewiesen ist; liegt es nicht in ihrem Zug, sagt der Satz nichts (`none`).
-    @key 20000068/p10/satz1 -/
+    @key 20000068/p10/t1/satz1 -/
 def bauwerkTeilDerStrasse (liegtImZugDerStrasse anderesEigentumNachgewiesen : Bool) : Option Bool :=
   if liegtImZugDerStrasse then some (!anderesEigentumNachgewiesen) else none
 
@@ -186,7 +189,7 @@ example : verwaltung .interessentenweg false = some .gemeinde := by decide
 
 /-- **§ 35 Satz 2**: Darf die Landesregierung den Rückstand im Verwaltungsweg einbringen? Nur, wenn er rückständig ist und die Mahnung
     erfolglos war.
-    @key 20000068/p35/satz2 -/
+    @key 20000068/p35/t1/satz2 -/
 def verwaltungswegMoeglich (rueckstaendig mahnungErfolglos : Bool) : Bool := rueckstaendig && mahnungErfolglos
 
 /-- Woraus Kosten und Erhaltung folgen. -/

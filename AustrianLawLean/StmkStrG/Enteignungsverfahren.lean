@@ -77,7 +77,11 @@ gesichtet). OGH, VfGH und LVwG nicht abgefragt.
 * @nicht-modelliert 20000068/p16a/abs5: Ersatzmaßnahmen in der Umgebung (‚können‘)
 * @nicht-modelliert 20000068/p16a/abs6: Bedachtnahme auf Aktionspläne, ohne Maßstab
 * @nicht-modelliert 20000068/p48/abs1/satz2: Anspruch bei übernommenen Bundesstraßen, Übergangsrecht zum Bundesstraßen-Übernahmegesetz 2002
+* @nicht-modelliert 20000068/p48/abs1/satz3: Aufzählung der Rechte, die durch Enteignung beansprucht werden können (‚kann‘)
 * @nicht-modelliert 20000068/p48/abs1/satz4: Aufzählung der Verwendungen der zu erwerbenden Grundstücke
+* @nicht-modelliert 20000068/p48/abs1/strich1-3: die einzelnen Verwendungen dieser Aufzählung
+* @nicht-modelliert 20000068/p48/abs2/satz2: Novellenvermerk des RIS, kein Normtext
+* @nicht-modelliert 20000068/p51/t1/satz3: Novellenvermerk des RIS, kein Normtext
 * @nicht-modelliert 20000068/p47/abs3/satz5: Novellenvermerk des RIS (‚Anm‘), kein Normtext
 * @nicht-modelliert 20000068/p50/abs1: Verfahren nach den genannten Abschnitten des EisbEG (außer den hier gerechneten Punkten)
 * @nicht-modelliert 20000068/p50/abs3: entfallen
@@ -327,7 +331,7 @@ example : flaecheImErforderlichen 201 200 = false := by decide
 
 /-- **§ 51 Satz 1**: Die Bewilligung, fremde Grundstücke für Vorarbeiten zu betreten, kann nur auf Ansuchen der Straßenverwaltung erteilt
     werden.
-    @key 20000068/p51/satz1 -/
+    @key 20000068/p51/t1/satz1 -/
 def betretungErteilbar (ansuchenStrassenverwaltung : Bool) (fuerVorarbeiten : Bool) : Wertung :=
   und (ofBool (ansuchenStrassenverwaltung && fuerVorarbeiten)) offen
 
@@ -337,13 +341,13 @@ def betretungsbehoerde : Gattung → Behoerde
   | .gemeindestrasse | .interessentenweg => .gemeinde
 
 /-- **§ 51 Satz 2**: Wer entscheidet über Einwendungen gegen die Zulässigkeit einer Handlung?
-    @key 20000068/p51/satz2 -/
+    @key 20000068/p51/t1/satz2 -/
 def zulaessigkeitEinwendung : Gattung → Option Behoerde
   | .landesstrasse | .eisenbahnZufahrt | .zufahrt | .konkurrenz => some .bezirksverwaltungsbehoerde
   | _ => none
 
 /-- **§ 51 Satz 2**: Über die Höhe der Schadloshaltung entscheidet die Bezirksverwaltungsbehörde. Ausgewiesen: gibt nur den Satz wieder.
-    @key 20000068/p51/satz2 -/
+    @key 20000068/p51/t1/satz2 -/
 def schadenshoeheBehoerde : Behoerde := .bezirksverwaltungsbehoerde
 
 /-- **§ 51 Satz 1**: Ist der verursachte Schaden zu ersetzen? Ausgewiesen: gibt nur den Satz wieder. -/
@@ -351,7 +355,8 @@ def schadenErsatzpflicht (schadenVerursacht : Bool) : Bool := schadenVerursacht
 
 /-- **§ 51 Satz 3**: Wurde richtig vorgegangen? Dient das Grundstück dem Eisenbahn- oder Luftverkehr oder militärischen Zwecken, braucht es
     das Einvernehmen mit der jeweiligen Behörde.
-    @key 20000068/p51/satz3 -/
+    Im RIS-Text steht dieser Satz ohne Leerzeichen am zweiten und zählt dort mit ihm.
+    @key 20000068/p51/t1/satz2 -/
 def betretungEinvernehmenGewahrt (dientEisenbahnLuftfahrtOderMilitaer einvernehmenHergestellt : Bool) : Bool :=
   !dientEisenbahnLuftfahrtOderMilitaer || einvernehmenHergestellt
 
