@@ -32,7 +32,7 @@ theorem frage_stmk_zwei_fragen : frageZulaessig .ja .ja 2 = .nein := zwei_fragen
 
 /-- **Frage:** Sie möchten in der Steiermark über ein Bauprojekt abstimmen lassen, für das die Gemeinde alles beschlossen hat und alle
     Genehmigungen rechtskräftig sind. Ist eine Volksbefragung noch zulässig?
-    **Antwort:** Nein. Eine Befragung betrifft künftige Entscheidungen und Planungen sowie Fragen der Vollziehung
+    **Antwort:** Nein. Eine Befragung betrifft Künftiges, nach der Rechtsprechung auch bei Fragen der Vollziehung
     (§ 155 Abs 1 Steiermärkisches Volksrechtegesetz). Ist über das Projekt alles beschlossen und rechtskräftig bewilligt, ist sie nach der
     Rechtsprechung des Landesverwaltungsgerichts Steiermark nicht mehr zulässig. -/
 theorem frage_stmk_bauprojekt : befragungGegenstandZulaessig .offen .ja .nein .ja .ja .ja = .nein := fertig_genehmigtes_projekt _ _ _

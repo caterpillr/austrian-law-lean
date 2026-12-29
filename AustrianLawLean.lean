@@ -436,6 +436,7 @@ import AustrianLawLean.Alltagsfristen.OoeAbgG
 import AustrianLawLean.Alltagsfristen.SchFG
 import AustrianLawLean.Alltagsfristen.StmkVolksrechteG
 import AustrianLawLean.Alltagsfristen.StWG
+import AustrianLawLean.Alltagsfristen.TirAbgG
 import AustrianLawLean.Alltagsfristen.TirEUBAG
 import AustrianLawLean.Alltagsfristen.TirFeldSchG
 import AustrianLawLean.Alltagsfristen.Uebersicht
@@ -448,6 +449,7 @@ import AustrianLawLean.ALSAG.Beitrag
 import AustrianLawLean.Altersgrenzen
 import AustrianLawLean.Altersgrenzen.ASVG10
 import AustrianLawLean.Altersgrenzen.ASVG14
+import AustrianLawLean.Altersgrenzen.NOeSportG
 import AustrianLawLean.Altersgrenzen.Uebersicht
 import AustrianLawLean.AlVG.Altersteilzeit82
 import AustrianLawLean.AlVG.Altersteilzeit82Allaussagen

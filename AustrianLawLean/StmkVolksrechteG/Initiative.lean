@@ -62,7 +62,8 @@ LVwG Steiermark 11. 5. 2025, LVwG 41.9-4708/2024, ECLI:AT:LVWGST:2025:LVwG.41.9.
 einen Teil betrifft, richtet sich objektiv nach ihrem Text; das ist eine Wertung und kein verbesserbarer Formmangel. Im Modell ist es die Wahl
 zwischen `genugGemeinde` und `genugTeil`. Zum Beginn der Ergänzungsfrist: »Fristauslösend nach § 121 Abs 2 Stmk VRG ist in Zusammenschau mit
 Abs 1 leg cit die Verlautbarung der Entscheidung durch Anschlag an der Amtstafel der Gemeinde sowie die ortsübliche Bekanntmachung.« Die
-Behörde muss vor Fristbeginn die Zahl der Wahlberechtigten nicht gesondert feststellen.
+Behörde muss vor Fristbeginn die Zahl der Wahlberechtigten nicht gesondert feststellen. Zu § 119 Abs 3 sagt derselbe Rechtssatz:
+»Fristauslösend nach § 119 Abs 3 Stmk VRG ist in Zusammenschau mit Abs 2 leg cit vielmehr die nachweisliche Zustellung der Entscheidung des Bürgermeisters an den Zustellungsbevollmächtigten bzw. überdies die Verlautbarung der Entscheidung durch Anschlag an die Amtstafel der Gemeinde.« (LVwG 41.9-4708/2024). ‚bzw. überdies‘ sagt nicht, welcher Tag bei verschiedenen Tagen zählt; deshalb rechnet das Modell beide.
 
 LVwG Steiermark 6. 6. 2025, LVwG 41.9-4709/2024, ECLI:AT:LVWGST:2025:LVwG.41.9.4709.2024: Wer eine Initiative nur organisatorisch
 unterstützt, hat im Verfahren keine Parteistellung; auch der Stellvertreter des Zustellungsbevollmächtigten hat kein eigenes Recht zur

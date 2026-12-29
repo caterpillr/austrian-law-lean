@@ -122,7 +122,9 @@ inductive Nachweis where
 
 /-- § 42 Abs 1, 2, 4 und 5 (Lesart, siehe Kopf). Die Reihenfolge: Europäischer Berufsausweis, dann die Versicherung (bei der ersten
 Anzeige Abs 1 Z 6, bei der neuerlichen Abs 5 Satz 2), dann bei der ersten Aufnahme alle Nachweise und die Anerkennung; bei einer
-neuerlichen Anzeige ist ein Mangel außer bei der Versicherung `offen` (Kopf, Nr. 4). -/
+neuerlichen Anzeige ist ein Mangel außer bei der Versicherung `offen` (Kopf, Nr. 4). Lesart zur neuerlichen Anzeige ohne wesentliche
+Änderung: Nach Abs 5 ist dann nur die Versicherung nachzuweisen; ob die Anerkennung nach Abs 2 auch diesen Nachweis trifft, sagt der Text
+nicht, deshalb ist ohne `anerkannt = ja` das Ergebnis `offen`. -/
 def nachweis (a : Anzeige) : Nachweis :=
   if !a.anderesLandOderStaat then .nichtAnwendbar
   else if a.europaeischerBerufsausweis then (if a.versicherung || a.erstmalig then .keinePflicht else .offen)

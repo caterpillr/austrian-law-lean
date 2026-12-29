@@ -1,2 +1,2 @@
 ## Neu, noch nicht eingeordnet
-- **Schischule und Bergführer in Niederösterreich: nicht dasselbe Alter.** Für eine Schischulbewilligung verlangt § 15 Abs 2 Z 3 die Vollendung des 24. Lebensjahres, für die Bergführerbefugnis nach § 28 Abs 1 dagegen keine Altersgrenze. Die Helmpflicht unter 15 Jahren trifft die Erziehungsberechtigten und Begleitpersonen, die dafür sorgen müssen, dass das Kind beim Befahren der Piste einen Helm trägt.
+- **Schischule und Bergführer in Niederösterreich: nicht dasselbe Alter.** Eine Schischulbewilligung gibt es erst ab 24 Jahren, für die Bergführerbefugnis nennt § 28 keine Altersgrenze. Erziehungsberechtigte und Begleitpersonen müssen dafür sorgen, dass Kinder unter 15 Jahren auf der Schipiste einen Helm tragen.

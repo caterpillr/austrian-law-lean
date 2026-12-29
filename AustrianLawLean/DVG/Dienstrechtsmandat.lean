@@ -33,9 +33,11 @@ Zitate (Wortlaut der geltenden Fassung):
   ausdrücklich; die Eingabe ist die Zustellung. Eingang ist der Tag des Einlangens bei der Dienstbehörde; die Tage des Dienstweges
   (§ 6 DVG: nicht eingerechnet) sind eine Eingabe `dienstwegTage` (0, wenn der Weg direkt war). Bei Postaufgabe zählt der Tag der
   Übergabe an den Zustelldienst (§ 33 Abs 3 AVG).
-* **Fristende am freien Tag:** Die Verschiebung nach § 33 Abs 2 AVG und Art 5 EuFrÜb ist eine Lesart, die `Grundlagen.GrundverkehrFrist`
-  mit `offen` führt (auch für Karfreitag und 24. Dezember, obwohl § 33 Abs 2 AVG über § 1 Abs 1 DVG gilt). Im Frühjahr 2020 wurde die
-  Vorstellungsfrist als Frist in einem anhängigen Verfahren unterbrochen und lief ab 1. Mai neu (§ 1 Abs 1 COVID-19-VwBG).
+* **Fristende am freien Tag:** Die Vorstellung ist ein Anbringen im Verfahren nach dem AVG (§ 1 Abs 1 DVG). Fällt das Ende auf einen Samstag,
+  Sonntag, gesetzlichen Feiertag, Karfreitag oder 24. Dezember, ist der nächste Werktag der letzte Tag (§ 33 Abs 2 AVG). Für die Frist
+  der Behörde nach § 9 Abs 4 bleibt die Verschiebung offen (`ermittlungRechtzeitig`).
+* **Frühjahr 2020:** Die Vorstellungsfrist wurde als Frist in einem anhängigen Verfahren unterbrochen und lief ab 1. Mai neu (§ 1 Abs 1
+  COVID-19-VwBG). Wäre die Vorstellung sonst verspätet, ist sie bis zum spätesten so gerechneten Ende `offen`.
 * **Nichtigerklärung (§ 13 Abs 4):** Der Text nennt ein Jahr ab Kenntnis, „jedenfalls“, und zehn Jahre seit Erlassung, „längstens“.
   Gelesen als zwei Grenzen: zulässig bis zur früheren, nicht mehr nach der späteren; die Zehnjahresgrenze ist absolut (nach ihr `nein`).
   Dazwischen `offen`; der Text sagt nicht, welche Grenze die andere verdrängt. Die Dreijahresgrenze des § 68 Abs 5 AVG für § 68 Abs 4 Z 1
@@ -50,7 +52,8 @@ Zitate (Wortlaut der geltenden Fassung):
 ## Befunde
 
 * Die Vorstellung gegen ein Dienstrechtsmandat ist binnen zwei Wochen zu erheben; ein Fristende an einem Sonntag rückt auf den
-  nächsten Werktag (Satz `vorstellung_sonntag_montag`), bei Postaufgabe zählt der Tag der Aufgabe (`vorstellung_postlauf`).
+  nächsten Werktag, ebenso am Karfreitag und 24. Dezember (`vorstellung_sonntag_montag`,
+  `vorstellung_heiligabend`), bei Postaufgabe zählt der Tag der Aufgabe (`vorstellung_postlauf`).
 * Ohne fristgerechte Einleitung des Ermittlungsverfahrens tritt das Dienstrechtsmandat außer Kraft. `mandatAusserKraft` gibt `ja`
   erst nach Ablauf der Frist, wenn nicht eingeleitet wurde; vorher `offen`.
 * Die Zuerkennung der aufschiebenden Wirkung ist Pflicht, wenn beide Bedingungen feststehen; fehlt eine sicher, besteht keine Pflicht;
@@ -60,7 +63,7 @@ Zitate (Wortlaut der geltenden Fassung):
 
 Titelsuche „DVG 1984“ beim VwGH (704 Treffer), LVwG (3) und VfGH (25); die 14 neuesten Rechtssätze zu § 9 und § 13 wurden gesichtet. Gelesen für § 13 Abs 1:
 
-* VwGH 24. Juni 2026, Ra 2023/12/0115, ECLI:AT:VWGH:2026:RA2023120115 (Stammrechtssatz): Der Widerspruch zwischen Vorschrift und Bescheid muss
+* VwGH 24. Juni 2026, Ra 2023/12/0115, ECLI:AT:VWGH:2026:RA2023120115 (Rechtssatz »GRS wie Ra 2023/12/0116 E 30. März 2026«): Der Widerspruch zwischen Vorschrift und Bescheid muss
   sich aus dem Bescheid selbst ergeben; Umstände außerhalb des Bescheides verneinen die „hypothetische Kenntnis“ nicht. Das Modell
   übernimmt das für `erkennbar` als Rechtsprechungssatz, nicht als Gesetzeswortlaut.
 * VwGH 15. Juni 2026, Ra 2023/12/0119 (RS 3, Verweis auf Ra 2018/12/0013, 28. Februar 2019): § 13 Abs 1 gilt auch bei für den
@@ -84,16 +87,18 @@ Normsuche.
 
 ## Funktionen
 
-Die Zeitpunkte sind Eingaben. Ein Wertungsergebnis `ja` heißt: der Fall liegt vor; `nein`: er liegt nicht vor; `offen`: nicht entschieden.
+Die Zeitpunkte sind Eingaben. Überlebende Mutanten (`tools/mutiere.py`) sind nur die drei gleichwertigen in `nichtigkeitRechtzeitig`: Die
+Zehnjahresgrenze als spätere Grenze wirkt erst, wenn der erste Zweig sie schon entschieden hat, und bei gleichen Grenzen ist es gleich,
+welche als erste gilt. Ein Wertungsergebnis `ja` heißt: der Fall liegt vor; `nein`: er liegt nicht vor; `offen`: nicht entschieden.
 -/
--- Modultabelle: §§ 9, 13, 14 DVG 1984 (Vorstellung, Ermittlung, Aufhebung, Nichtigerklärung, Wiederaufnahme) | `vorstellung_sonntag_montag`, `mandat_einleitung_grenze`, `nichtigkeit_grenzen`
+-- Modultabelle: §§ 9, 13, 14 DVG 1984 (Vorstellung, Ermittlung, Aufhebung, Nichtigerklärung, Wiederaufnahme) | `vorstellung_sonntag_montag`, `vorstellung_heiligabend`, `mandat_einleitung_grenze`, `nichtigkeit_grenzen`
 
 namespace AustrianLawLean.DVG.Dienstrechtsmandat
 
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Fristende (Ende fristendeAvg33)
-open AustrianLawLean.Grundlagen.GrundverkehrFrist (antragsfristAnhaengig behoerdenfrist beruehrt2020)
+open AustrianLawLean.Grundlagen.GrundverkehrFrist (behoerdenfrist beruehrt2020 offenBis)
 
 /-- Beginn der Fassung von § 9 und § 13 (`NOR40172057`, `NOR40172159`). Für frühere Tage ist die Fassung nicht gelesen. -/
 def geltungsbeginn2015 : Datum := ⟨2015, 6, 18⟩
@@ -102,15 +107,18 @@ def geltungsbeginn2015 : Datum := ⟨2015, 6, 18⟩
     der maßgebliche Tag vor dem Ende der zweiwöchigen Frist liegt. Maßgeblich ist bei Übergabe an einen Zustelldienst der Tag der
     Übergabe (`uebergabeZustelldienst`, § 33 Abs 3 AVG über § 1 Abs 1 DVG; angenommen ist die richtig adressierte Sendung), sonst der
     Tag des Einlangens. Die Frist endet am 14. Tag nach der Zustellung, verlängert um die Tage des Dienstweges
-    (`dienstwegTage`, § 6 DVG). Fristbeginn nach § 32 Abs 2 AVG (Lesart). Verfahrensfrist des Parteiantrags: Verschiebung am freien Tag
-    nach `antragsfristAnhaengig`: Frist in einem anhängigen Verfahren, die im Frühjahr 2020 unterbrochen wurde und ab 1. Mai 2020 neu
-    lief (§ 1 Abs 1 COVID-19-VwBG). Vor der Zustellung `offen`; vor 18. Juni 2015 `offen` (Fassung nicht gelesen). -/
+    (`dienstwegTage`, § 6 DVG). Fristbeginn nach § 32 Abs 2 AVG (Lesart). Ein Ende am Samstag, Sonntag, Feiertag, Karfreitag oder
+    24. Dezember rückt auf den nächsten Werktag (§ 33 Abs 2 AVG). Frist in einem anhängigen Verfahren, die im Frühjahr 2020 unterbrochen
+    wurde und ab 1. Mai 2020 neu lief (§ 1 Abs 1 COVID-19-VwBG): bis zum spätesten so gerechneten Ende `offen` statt `nein`. Vor der Zustellung `offen`; vor 18. Juni 2015 `offen` (Fassung nicht gelesen). -/
 def vorstellungRechtzeitig (zustellung eingang : Datum) (uebergabeZustelldienst : Option Datum) (dienstwegTage : Nat) : Wertung :=
   let tag := uebergabeZustelldienst.getD eingang
   if Datum.lt zustellung geltungsbeginn2015 then .offen
   else if Datum.lt tag zustellung then .offen
-  else antragsfristAnhaengig zustellung (Datum.plusTage zustellung (14 + dienstwegTage))
-    (Datum.plusTage ⟨2020, 5, 1⟩ (14 + dienstwegTage)) tag
+  else
+    let ende := Datum.plusTage zustellung (14 + dienstwegTage)
+    let spaet := Datum.plusTage ⟨2020, 5, 1⟩ (14 + dienstwegTage)
+    offenBis ((Ende.am (fristendeAvg33 ende).toTag).rechtzeitig tag.toTag) (beruehrt2020 zustellung ende)
+      (Ende.am (fristendeAvg33 spaet).toTag) tag
 
 /-- Die Dienstbehörde hat das Ermittlungsverfahren binnen zwei Wochen nach dem Einlangen der Vorstellung einzuleiten (§ 9 Abs 4 Satz 1).
     `beginn` ist der Tag der Einleitung. Die Frist der Behörde: `behoerdenfrist`. -/
@@ -230,6 +238,54 @@ theorem vorstellung_postlauf :
 theorem vorstellung_fruehjahr_2020 :
     vorstellungRechtzeitig ⟨2020, 4, 1⟩ ⟨2020, 5, 15⟩ none 0 ≠ .nein ∧
       vorstellungRechtzeitig ⟨2020, 3, 20⟩ ⟨2020, 5, 15⟩ none 0 ≠ .nein := by decide +kernel
+
+/-- Karfreitag und 24. Dezember: Nach Zustellung am 10. Dezember 2026 endet die Frist rechnerisch am 24. Dezember und rückt auf Montag,
+    den 28. Dezember; nach Zustellung am 20. März 2026 endet sie am Karfreitag, 3. April, und rückt auf Dienstag, den 7. April. -/
+theorem vorstellung_heiligabend :
+    vorstellungRechtzeitig ⟨2026, 12, 10⟩ ⟨2026, 12, 28⟩ none 0 = .ja ∧
+      vorstellungRechtzeitig ⟨2026, 12, 10⟩ ⟨2026, 12, 29⟩ none 0 = .nein ∧
+      vorstellungRechtzeitig ⟨2026, 3, 20⟩ ⟨2026, 4, 7⟩ none 0 = .ja ∧
+      vorstellungRechtzeitig ⟨2026, 3, 20⟩ ⟨2026, 4, 8⟩ none 0 = .nein := by decide +kernel
+
+/-- Frühjahr 2020 beidseitig: Zustellung am 10. März 2020; die neu laufende Frist endet am Freitag, 15. Mai (`offen`), am 16. Mai ist die
+    Vorstellung verspätet. -/
+theorem vorstellung_fruehjahr_2020_ende :
+    vorstellungRechtzeitig ⟨2020, 3, 10⟩ ⟨2020, 5, 15⟩ none 0 = .offen ∧
+      vorstellungRechtzeitig ⟨2020, 3, 10⟩ ⟨2020, 5, 16⟩ none 0 = .nein := by decide +kernel
+
+/-- Ränder des Fassungsbeginns (18. Juni 2015), der Behördenfrist nach § 9 Abs 4 und der zehn Jahre nach § 14 Abs 4. -/
+theorem dvg_raender :
+    ermittlungRechtzeitig ⟨2015, 6, 17⟩ ⟨2015, 6, 18⟩ = .offen ∧ ermittlungRechtzeitig ⟨2015, 6, 18⟩ ⟨2015, 6, 18⟩ = .ja ∧
+      mandatAusserKraft .ja ⟨2015, 6, 18⟩ (some ⟨2015, 6, 18⟩) ⟨2015, 6, 19⟩ = .nein ∧
+      mandatAusserKraft .offen ⟨2026, 3, 2⟩ (some ⟨2026, 3, 17⟩) ⟨2026, 3, 20⟩ = .offen ∧
+      mandatAusserKraft .ja ⟨2026, 3, 2⟩ none ⟨2026, 3, 16⟩ = .offen ∧
+      mandatAusserKraft .ja ⟨2026, 3, 2⟩ none ⟨2026, 3, 17⟩ = .ja ∧
+      mandatAusserKraft .ja ⟨2026, 3, 3⟩ none ⟨2026, 3, 17⟩ = .offen ∧
+      vorstellungRechtzeitig ⟨2015, 6, 17⟩ ⟨2015, 6, 18⟩ none 0 = .offen ∧
+      vorstellungRechtzeitig ⟨2015, 6, 18⟩ ⟨2015, 6, 18⟩ none 0 = .ja ∧
+      vorstellungRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 1⟩ none 0 = .offen ∧
+      vorstellungRechtzeitig ⟨2020, 3, 10⟩ ⟨2020, 5, 18⟩ none 2 = .offen ∧
+      (antragsfristEndeZehnJahre ⟨1991, 7, 10⟩).isNone = true ∧ (antragsfristEndeZehnJahre ⟨1991, 7, 11⟩).isSome = true := by
+  decide +kernel
+
+/-- Offene Wertungen bleiben offen und ein feststehender Fall trägt (§ 9 Abs 3 Satz 3, § 13 Abs 1 und 2). -/
+theorem dvg_offene_wertungen :
+    zuerkennungPflicht .nein .offen = .offen ∧ zuerkennungPflicht .offen .offen = .offen ∧
+      aufhebungTrotzKenntnis .offen .ja .ja = .offen ∧ aufhebungTrotzKenntnis .ja .nein .ja = .ja ∧
+      obersteBehoerdeZustaendig .offen false .ja .ja = .offen := by decide
+
+/-- Ränder der Nichtigerklärung: Kenntnis vor dem 18. Juni 2015 und Tage vor der Erlassung sind `offen`, der Tag der Erlassung zählt; der
+    zehnte Jahrestag zählt noch. Berührt das eine Jahr ab Kenntnis das Frühjahr 2020, bleibt es `offen`, ein erst im zweiten Jahr
+    berührtes nicht. -/
+theorem nichtigkeit_raender :
+    nichtigkeitRechtzeitig ⟨2015, 6, 17⟩ ⟨2015, 1, 1⟩ ⟨2015, 7, 1⟩ = .offen ∧
+      nichtigkeitRechtzeitig ⟨2015, 6, 18⟩ ⟨2015, 1, 1⟩ ⟨2015, 7, 1⟩ = .ja ∧
+      nichtigkeitRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ ⟨2026, 3, 1⟩ = .offen ∧
+      nichtigkeitRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ = .ja ∧
+      nichtigkeitRechtzeitig ⟨2026, 1, 5⟩ ⟨2016, 3, 2⟩ ⟨2026, 1, 10⟩ = .ja ∧
+      nichtigkeitRechtzeitig ⟨2026, 1, 5⟩ ⟨2016, 3, 2⟩ ⟨2026, 3, 2⟩ = .ja ∧
+      nichtigkeitRechtzeitig ⟨2018, 6, 1⟩ ⟨2018, 1, 1⟩ ⟨2018, 7, 1⟩ = .ja ∧
+      nichtigkeitRechtzeitig ⟨2019, 6, 1⟩ ⟨2019, 1, 1⟩ ⟨2019, 7, 1⟩ = .offen := by decide +kernel
 
 /-- Dienstweg: Zwei Tage auf dem Dienstweg verlängern die Frist um zwei Tage: Frist bis 17. März (Dienstag). Am 17. März `ja`,
     am 18. März `nein`. -/

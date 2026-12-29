@@ -35,6 +35,9 @@ bezeichneten Funktionen geben vor dem jeweils modellierten Tag `none`.
 ## Lesarten
 
 * **Schwellen:** wie bei der Initiative (`schwelleGemeinde`, `schwelleTeil`).
+* **Künftige Fragen der Vollziehung:** § 155 Abs 1 nennt ‚künftige‘ Entscheidungen und Planungen „sowie Fragen der Vollziehung“. Gelesen
+  wie im Rechtssatz LVwG 41.18-3300/2016: »sowie künftiger Fragen der Vollziehung«. Die Eingabe `kuenftig` gilt daher auch für
+  Vollziehungsfragen. Gegenlesart nach dem bloßen Gesetzeswortlaut: ‚künftig‘ nur für Entscheidungen und Planungen.
 * **Mehrere Fragen:** Fragen, die zueinander nicht im Verhältnis von Frage und Unterfrage stehen, sind unzulässig (Anwendung des Rechtssatzes
   VwGH Ra 2017/01/0118).
 * **Bauprojekt:** Bei einem Bauprojekt (Eingabe `bauprojekt`) gilt: Sind alle Beschlüsse gefasst und die Bescheide rechtskräftig, ist die Befragung nicht mehr zulässig (LVwG-Rechtssatz, unten).
@@ -96,7 +99,8 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
 /-! ## Gegenstand und Frage (§§ 155, 156) -/
 
-/-- § 155 Abs 1 und 3 mit LVwG 41.18-3300/2016: künftige Entscheidung oder Planung oder Frage der Vollziehung im eigenen Wirkungsbereich,
+/-- § 155 Abs 1 und 3 mit LVwG 41.18-3300/2016: künftige Entscheidung, Planung oder Frage der Vollziehung (`kuenftig` gilt für alle drei;
+    für die Vollziehung ist das die Lesart des Rechtssatzes, nicht der Gesetzeswortlaut) im eigenen Wirkungsbereich,
     keine Personalfrage oder Wahl; nicht mehr über ein fertig beschlossenes und rechtskräftig bewilligtes Bauprojekt.
     @key 20000542/p155/abs1
     @key 20000542/p155/abs3 -/

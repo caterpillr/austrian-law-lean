@@ -45,19 +45,19 @@ theorem frage_tirol_nachsicht :
     verkuerzungBewirkt false true true false true = true ∧ verkuerzungBewirkt false true false false false = false := by
   decide
 
-/-- **Frage:** Ein Wasserverband im Triestingtal verlangt für einen Wasserzähler mit 25 m³/h Durchfluss 1,80 Euro je m³/h. Ist das zulässig, und was ist die Gebühr im Jahr?
-    **Antwort:** Der Mindestbetrag ist eingehalten: 1,80 Euro je m³/h ist der gesetzliche Mindestbetrag (§ 24 Abs 2 des Gesetzes über den Verband). Bei einem Zähler mit 25 m³/h sind das 45 Euro im Jahr. Ob der Betrag insgesamt zulässig ist, entscheidet auch die Grenze, dass die Gebühren höchstens 25 % des Jahresaufwands einbringen; die prüft das Modell nicht. -/
+/-- **Frage:** Niederösterreich: Ein Wasserverband im Triestingtal verlangt für einen Wasserzähler mit 25 m³/h Durchfluss 1,80 Euro je m³/h. Ist das zulässig, und was ist die Gebühr im Jahr?
+    **Antwort:** Der Mindestbetrag ist eingehalten: 1,80 Euro je m³/h ist der gesetzliche Mindestbetrag (§ 24 Abs 2 des Gesetzes über den Verband). Bei einem Zähler mit 25 m³/h sind das 45 Euro im Jahr. Ob der Betrag insgesamt zulässig ist, entscheidet auch die Grenze, dass der Jahresertrag der Bereitstellungsgebühren höchstens 25 % des Jahresaufwands ausmacht; die prüft das Modell nicht. -/
 theorem frage_triesting_bereitstellung :
     bereitstellungsgebuehr true 250 180 = some 4500 ∧ mindestbetragEingehalten 180 = true := by
   decide
 
-/-- **Frage:** Eine Wohnhausanlage mit vier Wohnungen soll im Triestingtal angeschlossen werden. Die Tarifpost für den kleinsten Anschluss beträgt 3.000 Euro. Wie hoch ist die Anschlussgebühr?
+/-- **Frage:** Eine Wohnhausanlage mit vier Wohnungen soll in Niederösterreich im Triestingtal angeschlossen werden. Die Tarifpost für den kleinsten Anschluss beträgt 3.000 Euro. Wie hoch ist die Anschlussgebühr?
     **Antwort:** Die Anschlussgebühr beträgt 6.000 Euro: die erste Wohnung 3.000 Euro, jede weitere ein Drittel davon, also 1.000 Euro (§ 21 Abs 5). -/
 theorem frage_triesting_wohnhausanlage :
     wohnhausanlage 300000 4 = some 600000 := by
   decide
 
-/-- **Frage:** Sie haben im Triestingtal eine Änderung der Wohneinheiten erst nach 15 Tagen gemeldet. Ist die Frist versäumt?
+/-- **Frage:** Sie haben in Niederösterreich im Triestingtal eine Änderung der Wohneinheiten erst nach 15 Tagen gemeldet. Ist die Frist versäumt?
     **Antwort:** Ja, wenn der 14. Tag ein Werktag war und die Frist nicht verlängert wurde; fiel er auf einen Samstag, Sonntag, Feiertag, Karfreitag oder 24. Dezember, ist es bis zum nächsten Werktag offen (§ 29 Abs 1 und 3). Strafbar ist das, wenn Sie als Liegenschaftseigentümer ein Verschulden trifft und die Tat nicht gerichtlich strafbar ist (§ 33 lit c des Gesetzes über den Verband). -/
 theorem frage_triesting_anzeige :
     AustrianLawLean.NOeWVTriesting.Strafen.anzeigeVerpasst 15 false 0 false = .ja ∧

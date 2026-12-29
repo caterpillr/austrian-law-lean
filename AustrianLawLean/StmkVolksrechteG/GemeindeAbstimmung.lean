@@ -43,7 +43,8 @@ bezeichneten Funktionen nehmen als `stichtag` den Tag der Einleitung und geben d
 
 Bis 31. August 2025 gab es daneben den Abschnitt ‚Initiative mit nachfolgender Volksabstimmung‘ (§§ 124 bis 129, außer Kraft nach
 § 195 Abs 12). Sein Text ist nicht gelesen und nicht modelliert. Ohne gleichzeitigen Beschluss gibt `abstimmungFindetStattAb` deshalb
-für einen `stichtag` vor dem 1. September 2025 `none`.
+für einen `stichtag` vor dem 1. September 2025 `none`. § 195 Abs 12 (gelesen am 29. Dezember 2026) enthält dazu keine
+Übergangsbestimmung; was mit Initiativen nach §§ 124 bis 129 geschieht, die am 1. September 2025 anhängig waren, ist nicht gerechnet.
 
 ## Lesarten
 
