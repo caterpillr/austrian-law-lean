@@ -221,7 +221,7 @@ def nichtigkeitImRekursverfahren526 (einflussAufDieErledigung : Wertung) : Ausga
 def wertausspruchBeiZurueckweisung526 (streitgegenstandInGeld : Bool) : Ausgang :=
   if streitgegenstandInGeld then .nichtGeregelt else .besteht
 
-/-- Fehlt ein für die Anfechtbarkeit notwendiger Ausspruch in der angefochtenen Entscheidung, hat ihn das Gericht zweiter Instanz in sinngemäßer Anwendung des § 423 nachzutragen (OGH RS0041371): `besteht`, wenn er fehlt; sonst ‚nicht geregelt‘.
+/-- Fehlt ein für die Anfechtbarkeit notwendiger Ausspruch in der angefochtenen Entscheidung, hat ihn das Gericht zweiter Instanz in sinngemäßer Anwendung des § 420 (bis 23. Dezember 2026 § 423) nachzutragen (OGH RS0041371): `besteht`, wenn er fehlt; sonst ‚nicht geregelt‘.
     * Keine Stelle des Gesetzes; Rechtsprechung zu § 526. -/
 def fehlenderAusspruchNachtragen526 (ausspruchFehlt : Bool) : Ausgang :=
   if ausspruchFehlt then .besteht else .nichtGeregelt

@@ -1,9 +1,10 @@
 import AustrianLawLean.ZPO.Klage226
+import AustrianLawLean.ZPO.AntiSlapp
 
 /-!
 # Klagebeantwortung und Einrede der Unzuständigkeit (§§ 239, 240 ZPO)
 
-Fassung: RIS, geltende Fassung vom 16. Dezember 2026, CC BY 4.0, ZPO (Gesetzesnummer `10001699`): § 239 (`NOR40030218`), § 240 (`NOR40030220`).
+Fassung: RIS, geltende Fassung vom 29. Dezember 2026, CC BY 4.0, ZPO (Gesetzesnummer `10001699`): § 239 (`NOR40283024`), § 240 (`NOR40030220`).
 
 Zitate:
 * **§ 239 ZPO:**
@@ -12,8 +13,9 @@ Zitate:
   * § 239 Abs 2: „In dem Schriftsatz kann der Beklagte auch einen oder mehrere der im § 229 angeführten Anträge stellen.“
   * § 239 Abs 3 Satz 1: „Die Klagebeantwortung dient weiters“
   * § 239 Abs 3 Z 1: „zur Anmeldung der Einreden des Fehlens der inländischen Gerichtsbarkeit, der Unzulässigkeit des Rechtsweges, des Fehlens der sachlichen oder örtlichen Zuständigkeit, der Streitanhängigkeit, der rechtskräftig entschiedenen Streitsache und des Fehlens sonstiger Prozessvoraussetzungen,“
+  * § 239 Abs 3 Z 1a (Klagen ab 24. Dezember 2026): „zur Stellung des Antrages auf gänzliche oder teilweise Klagsabweisung bei offensichtlich unbegründeten Klagen gegen öffentliche Beteiligung,“
   * § 239 Abs 3 Z 2: „zur Benennung des Auktors,“
-  * § 239 Abs 3 Z 3: „zur Stellung des Antrages auf Sicherheitsleistung für Prozesskosten und“
+  * § 239 Abs 3 Z 3: „zur Stellung des Antrages auf Sicherheitsleistung für Prozesskosten, zur Stellung des Antrages auf Sicherheitsleistung für Prozesskosten wegen offensichtlich unbegründeter Klage oder missbräuchlicher Klageerhebung gegen öffentliche Beteiligung, zur Stellung des Antrages auf Sicherheitsleistung für Entschädigung wegen offensichtlich unbegründeter Klage oder missbräuchlicher Klageerhebung gegen öffentliche Beteiligung und“
   * § 239 Abs 3 Z 4: „zur Abgabe eines Anerkenntnisses.“
 * **§ 240 ZPO:**
   * § 240: „Wird die Einrede der sachlichen oder örtlichen Unzuständigkeit des Gerichtes nicht in der Klagebeantwortung geltend gemacht, so kann deren Fehlen nur noch berücksichtigt werden, wenn das Gericht auch durch ausdrückliche Vereinbarung der Parteien nicht zuständig gemacht werden könnte und die Unzuständigkeit noch nicht geheilt ist (§ 104 JN).“
@@ -43,7 +45,7 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer je Paragraph:
 ## Befunde
 
 * **Inhalt der Klagebeantwortung (`beantwortung_form_beispiele`, `inhalt_beispiele`, `inhalt_wie_klage`, `inhalt_monoton_tatsachen`, `inhalt_monoton_beweismittel`, `begehren_schlaegt_offen`, `ohne_bestreiten_genuegt_begehren`, `antrag_beispiele`):** Die aufgetragene Beantwortung geschieht durch vorbereitenden Schriftsatz, mit einem bestimmten Begehren und, soweit bestritten oder beantragt wird, mit kurzen vollständigen Tatsachenangaben und genau bezeichneten Beweismitteln; das entspricht dem Inhalt der Klage nach § 226 (Satz `inhalt_wie_klage`). Ein feststehend fehlendes Begehren schlägt offene Wertungen.
-* **Einreden und weitere Zwecke (`zweck_beispiele`, `einrede_beispiele`, `anerkenntnis_beispiele`):** Die Klagebeantwortung dient weiters der Anmeldung von Prozesseinreden, der Benennung des Auktors, dem Antrag auf Sicherheitsleistung und dem Anerkenntnis; „weiters“ ist nicht abschließend (andere Zwecke: nicht geregelt). Das Anerkenntnis über Grund und Höhe führt zum Endurteil, über den Grund allein zum Zwischenurteil.
+* **Einreden und weitere Zwecke (`zweck_beispiele`, `einrede_beispiele`, `anerkenntnis_beispiele`):** Die Klagebeantwortung dient weiters der Anmeldung von Prozesseinreden, der Benennung des Auktors, dem Antrag auf Sicherheitsleistung und dem Anerkenntnis, bei Klagen ab 24. Dezember 2026 auch dem Antrag auf frühe Klagsabweisung und auf Sicherheit wegen Unbegründetheit oder Missbrauch; „weiters“ ist nicht abschließend (andere Zwecke: nicht geregelt). Das Anerkenntnis über Grund und Höhe führt zum Endurteil, über den Grund allein zum Zwischenurteil.
 * **Rüge der Unzuständigkeit (`unzustaendigkeit_beispiele`, `rechtzeitige_ruege_unbeschraenkt`, `unzustaendigkeit_endgueltig`):** Wurde die Unzuständigkeit nicht in der Klagebeantwortung geltend gemacht, kann sie nur noch berücksichtigt werden, wenn das Gericht auch durch ausdrückliche Vereinbarung nicht zuständig gemacht werden könnte und die Unzuständigkeit nicht geheilt ist (§ 104 JN); die beiden Bedingungen sind notwendig, nicht hinreichend.
 
 **Annahmen:**
@@ -104,23 +106,29 @@ inductive Beantwortungszweck where
   | einredeAnmelden
   /-- Benennung des Auktors (Z 2). -/
   | auktorBenennen
-  /-- Antrag auf Sicherheitsleistung für Prozesskosten (Z 3). -/
+  /-- Antrag auf Sicherheitsleistung für Prozesskosten (Z 3, 1. Fall). -/
   | sicherheitsleistungBeantragen
+  /-- Antrag auf frühe Klagsabweisung (Z 1a, Klagen ab 24. Dezember 2026). -/
+  | fruehabweisungBeantragen
+  /-- Antrag auf Sicherheit für Prozesskosten oder Entschädigung wegen Unbegründetheit oder Missbrauch (Z 3, 2. und 3. Fall, Klagen ab 24. Dezember 2026). -/
+  | sicherheitSlappBeantragen
   /-- Abgabe eines Anerkenntnisses (Z 4). -/
   | anerkenntnisAbgeben
   /-- Ein anderer Zweck als die in Abs 3 genannten. -/
   | andererZweck
   deriving DecidableEq, Repr
 
-/-- Dient die Klagebeantwortung dem Zweck? Ja (`besteht`) für die vier Zwecke des Abs 3 Z 1 bis 4 („dient weiters“); für jeden anderen Zweck regelt der Text nichts (`nichtGeregelt`), „weiters“ ist keine abschließende Aufzählung und kein Ausschluss.
+/-- Dient die Klagebeantwortung dem Zweck? Ja (`besteht`) für die Zwecke des Abs 3 Z 1 bis 4 („dient weiters“), die Zwecke nach Z 1a und Z 3 2. und 3. Fall nur bei Klagen nach dem 23. Dezember 2026; für jeden anderen Zweck regelt der Text nichts (`nichtGeregelt`), „weiters“ ist keine abschließende Aufzählung und kein Ausschluss.
     * @key p239/abs3/satz1
     * @key p239/abs3/z2
     * @key p239/abs3/z3
     * @key p239/abs3/z4 -/
-def dientDerBeantwortung : Beantwortungszweck → Ausgang
+def dientDerBeantwortung (klageEingebracht : AustrianLawLean.AVG.Fristen.Tag) : Beantwortungszweck → Ausgang
   | .einredeAnmelden => .besteht
   | .auktorBenennen => .besteht
   | .sicherheitsleistungBeantragen => .besteht
+  | .fruehabweisungBeantragen => if AustrianLawLean.ZPO.AntiSlapp.neuesRecht klageEingebracht then .besteht else .nichtGeregelt
+  | .sicherheitSlappBeantragen => if AustrianLawLean.ZPO.AntiSlapp.neuesRecht klageEingebracht then .besteht else .nichtGeregelt
   | .anerkenntnisAbgeben => .besteht
   | .andererZweck => .nichtGeregelt
 
@@ -245,10 +253,16 @@ theorem antrag_beispiele :
   decide
 
 theorem zweck_beispiele :
-    dientDerBeantwortung .einredeAnmelden = .besteht ∧ dientDerBeantwortung .auktorBenennen = .besteht ∧
-    dientDerBeantwortung .sicherheitsleistungBeantragen = .besteht ∧ dientDerBeantwortung .anerkenntnisAbgeben = .besteht ∧
-    dientDerBeantwortung .andererZweck = .nichtGeregelt := by
-  decide
+    dientDerBeantwortung (AustrianLawLean.AVG.Fristen.tagNr 2027 1 1) .einredeAnmelden = .besteht ∧
+    dientDerBeantwortung (AustrianLawLean.AVG.Fristen.tagNr 2027 1 1) .auktorBenennen = .besteht ∧
+    dientDerBeantwortung (AustrianLawLean.AVG.Fristen.tagNr 2027 1 1) .sicherheitsleistungBeantragen = .besteht ∧
+    dientDerBeantwortung (AustrianLawLean.AVG.Fristen.tagNr 2027 1 1) .anerkenntnisAbgeben = .besteht ∧
+    dientDerBeantwortung (AustrianLawLean.AVG.Fristen.tagNr 2027 1 1) .andererZweck = .nichtGeregelt ∧
+    dientDerBeantwortung (AustrianLawLean.AVG.Fristen.tagNr 2026 12 24) .fruehabweisungBeantragen = .besteht ∧
+    dientDerBeantwortung (AustrianLawLean.AVG.Fristen.tagNr 2026 12 23) .fruehabweisungBeantragen = .nichtGeregelt ∧
+    dientDerBeantwortung (AustrianLawLean.AVG.Fristen.tagNr 2026 12 24) .sicherheitSlappBeantragen = .besteht ∧
+    dientDerBeantwortung (AustrianLawLean.AVG.Fristen.tagNr 2026 12 23) .sicherheitSlappBeantragen = .nichtGeregelt := by
+  decide +kernel
 
 theorem einrede_beispiele :
     einredeAnmeldbar .inlaendischeGerichtsbarkeit = .besteht ∧ einredeAnmeldbar .rechtsweg = .besteht ∧

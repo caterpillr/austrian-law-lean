@@ -342,7 +342,7 @@ def beschraenkungNachRechtsprechung (g : Grund496) (u : Umfang496) : Ausgang :=
   | .z3, .vomMangelBetroffeneTeile => .besteht
   | _, _ => beschraenkungNachWortlaut g u
 
-/-- Wird die Nichterledigung eines Sachantrags weder durch Ergänzungsantrag nach § 423 noch durch Berufung nach Abs 1 Z 1 gerügt, scheidet der Anspruch aus dem Verfahren aus (OGH RS0041490): `besteht`, sonst ‚nicht geregelt‘.
+/-- Wird die Nichterledigung eines Sachantrags weder durch Ergänzungsantrag nach § 420 (früher § 423) noch durch Berufung nach Abs 1 Z 1 gerügt, scheidet der Anspruch aus dem Verfahren aus (OGH RS0041490): `besteht`, sonst ‚nicht geregelt‘.
     * Keine Stelle des Gesetzes; Rechtsprechung zu § 496 Abs 1 Z 1. -/
 def ausscheidenAusDemVerfahren (sachantragNichtErledigt ergaenzungsantragGestellt berufungNachZ1Erhoben : Bool) : Ausgang :=
   if sachantragNichtErledigt && !ergaenzungsantragGestellt && !berufungNachZ1Erhoben then .besteht else .nichtGeregelt

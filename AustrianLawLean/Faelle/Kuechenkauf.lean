@@ -54,7 +54,7 @@ Studio sie klagen? Muss sie das Entgelt für den Kostenvoranschlag zahlen? Wann 
 RIS, geltende Fassung am 4. Dezember 2026, CC BY 4.0. Der Wortlaut steht in den importierten Modulen:
 KSchG § 1 (`NOR12041200`), § 3 (`NOR40204682`), § 3a (`NOR40204683`), § 5 (`NOR12031487`), § 6
 (`NOR40274264`), § 9 (`NOR40237225`), § 14 (`NOR12039869`), § 15 (`NOR12031497`); JN §§ 88 (`NOR40070368`),
-104 (`NOR12039784`) in `JN/Zustaendigkeit.lean`.
+104 (`NOR40283013`) in `JN/Zustaendigkeit.lean`.
 
 ## Nicht modelliert
 
