@@ -1,0 +1,279 @@
+import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Wertung
+
+/-!
+# Bundes-Umwelthaftungsgesetz: Anwendungsbereich, Kostenbefreiung, Strafrahmen, Übergang
+
+Fassung: RIS, Bundes-Umwelthaftungsgesetz (Gesetzesnummer `20006304`), Gesamttext in Kraft am 29. Dezember 2026
+(Abruf 29. 12. 2026, 01:51, Zwischenspeicher `state/topics/bundes-gleichstellung-senioren-1/Bund-20006304.txt`).
+Fassung: § 2 (`NOR40134812`), seit 29. Dezember 2011
+Fassung: § 3 (`NOR40105864`), seit 20. Juni 2009
+Fassung: § 8 (`NOR40151695`), seit 1. Jänner 2014 (Abs 3 gleich wie seit 20. Juni 2009, siehe unten)
+Fassung: § 14 (`NOR40105875`), seit 20. Juni 2009
+Fassung: § 18 (`NOR40209169`), seit 23. November 2018 (Z 1 bis 3 gleich wie in der Vorfassung `NOR40105879`, bis 22. November 2018)
+
+## Geltungsbeginn
+
+Das Gesetz gilt seit 20. Juni 2009: Der Leserbericht zur Vorfassung (`NOR40105879`, Kopf) nennt BGBl. I Nr. 55/2009 mit
+Inkrafttreten 20. Juni 2009. Für Schäden durch Emissionen vor diesem Tag sagt § 18 Z 1, dass das Gesetz nicht anzuwenden ist.
+Die Strafbestimmung § 14 steht im RIS ohne frühere Fassung. Der Wortlaut von § 8 Abs 3 (Z 1, Z 2 und Schlussteil) ist in den
+Fassungen 2009 bis 2011 (`NOR40105869`), 2011 bis 2013 (`NOR40134813`) und seit 2014 (`NOR40151695`) gleich, geprüft durch
+Vergleich der Texte; geändert hat sich nur § 8 Abs 5 (Rechtsnachfolger). § 18 Z 1 bis 3 sind gleich wie in der Vorfassung
+bis 22. November 2018 (Leserbericht). Der Schlussteil des § 18 ist in der Vorfassung nicht verglichen.
+
+## Was der Text sagt
+
+§ 2 Abs 2: Ist die Verschmutzung nicht klar abgegrenzt, ist das Gesetz „nur dann anzuwenden, wenn ein ursächlicher
+Zusammenhang zwischen dem Schaden und den Tätigkeiten einzelner Betreiber festgestellt werden kann“. Das ist eine
+notwendige Bedingung: Fehlt sie, ist das Gesetz nicht anzuwenden; ist sie erfüllt, folgt daraus noch nichts.
+
+§ 3 Abs 1 und 2 und 3: Ausgenommen sind Schäden durch „bewaffnete Konflikte, Feindseligkeiten, Bürgerkrieg, Aufstände oder
+terroristische Angriffe“ oder durch „ein außergewöhnliches, unabwendbares und nicht beeinflussbares Naturereignis“, soweit das
+Atomhaftungsgesetz 1999 gilt, und Tätigkeiten, deren Hauptzweck die Landesverteidigung oder die internationale Sicherheit ist,
+oder deren alleiniger Zweck der Schutz vor Naturkatastrophen ist.
+
+§ 8 Abs 3: Der Betreiber hat die Kosten nicht zu tragen, wenn er nachweist, dass der Schaden oder die unmittelbare Gefahr
+Z 1 „durch einen Dritten … verursacht wurden und eingetreten sind, obwohl geeignete Sicherheitsvorkehrungen getroffen wurden“
+und er weiters nachweist, dass ohne die Voraussetzungen des § 2 Abs 1 Z 1 auch keine dem § 31 WRG 1959 unterliegende
+Gewässerverunreinigung vorliegt, oder Z 2 „auf die Befolgung von Aufträgen oder Anordnungen einer Behörde zurückzuführen sind, sofern es
+sich nicht um Aufträge oder Anordnungen infolge von Emissionen oder Vorfällen handelt, die durch die eigenen Tätigkeiten des Betreibers
+verursacht wurden“. Der Schlussteil fügt an, dass der Betreiber „unter denselben Voraussetzungen“ Anspruch auf Ersatz seiner Kosten hat.
+
+§ 14 Abs 1 bis 3: Verwaltungsübertretungen mit Geldstrafe „bis zu 3 500 €“ (Abs 1 Z 1 und 2), „bis zu 15 000 €“ (Abs 2),
+„bis zu 35 000 €“ (Abs 3 Z 1 bis 4). Abs 4: „Eine Übertretung nach Abs. 1 bis 3 ist nicht zu bestrafen, wenn sie den Tatbestand
+einer gerichtlich strafbaren Handlung erfüllt.“ Die Beträge sind Höchstbeträge, keine festen Strafen.
+
+§ 18 Z 1 bis 3: Das Gesetz ist nicht anzuwenden auf Schäden durch Emissionen, Ereignisse oder Vorfälle „vor dem Inkrafttreten“
+(Z 1); auf Schäden durch Vorfälle nach dem Inkrafttreten, „sofern sie auf eine Tätigkeit zurückzuführen sind, die unzweifelhaft vor dem
+Inkrafttreten dieses Bundesgesetzes beendet war“ (Z 2); und auf Schäden, „wenn seit den schadensverursachenden Emissionen, Ereignissen
+oder Vorfällen mehr als 30 Jahre vergangen sind“ (Z 3).
+
+## Annahmen (Lesarten)
+
+* **Inkrafttreten:** 20. Juni 2009 (Fassungsdatum des RIS). Eingabe ist das Datum der Emission, nicht das des Schadens.
+* **„Mehr als 30 Jahre“:** Am Jahrestag selbst sind 30 Jahre noch nicht „mehr als 30 Jahre vergangen“. Gezählt wird mit
+  `Datum.plusJahre` (gleicher Monat und Tag, Schaltjahr-Regel des Grundlagenmoduls). Das ist eine Zählweise, kein Wortlaut.
+* **„Unzweifelhaft beendet“** (§ 18 Z 2) ist eine Tatfrage mit Beweismaß: Eingabe `Wertung`, Voreinstellung `offen`.
+* **Nachweis** (§ 8 Abs 3) ist eine Eingabe mit Beweisergebnis: `ja` heißt „nachgewiesen“, `offen` heißt „noch nicht entschieden“.
+* **Behördenauftrag** (§ 8 Abs 3 Z 2) ist eine Tatsache: Ein Auftrag oder eine Anordnung liegt vor, wenn die Eingabe `ja` ist.
+* **Höchstbeträge** (§ 14): Die Beträge gelten in der Fassung seit 2009 unverändert (kein Fassungseintrag im RIS).
+* **Tatzeit** (VStG § 31): Die Verfolgung hängt an der Tatzeit; das Modell hat keine Tatzeit als Eingabe und rechnet keine Verfolgungsfrist.
+
+## Rechtsprechung
+
+Gesucht am 29. Dezember 2026 nach dem Titel „Bundes-Umwelthaftungsgesetz“ in Vwgh, Lvwg und Vfgh (vorab, Titelsuche): kein
+Treffer. In der Justiz (Leserbericht vom 29. 12. 2026, Nr. 7 und 8): kein Treffer zum Titel und keiner zu „Umwelthaftung Übergangsbestimmung“.
+Ein Treffer (OGH 11 Ob 214/22k, 20. 9. 2023) nennt das Wort „Umwelthaftungsgesetz“ nur für ein Landesgesetz, nicht für dieses Bundesgesetz.
+Nicht gesucht: Bvwg; Vwgh und Vfgh mit „UHG § 18“. Ein Rechtssatz wird in diesem Modul nicht angeführt.
+
+## Befunde
+
+* § 2 Abs 2 ist eine Voraussetzung, keine Befugnis: Ein `ja` für den Zusammenhang macht das Gesetz nicht schon anwendbar (Satz `zusammenhang_nie_ja`).
+* Die Ausnahme nach § 3 Abs 1 Z 2 (Naturereignis) gilt nur für ein ‚außergewöhnliches, unabwendbares und nicht beeinflussbares‘ Ereignis:
+  Die Eingabe muss alle drei Merkmale zusammen erfüllen. Dieses Modell rechnet nur mit der Eingabe, es prüft den Begriff nicht.
+* Die Kostenbefreiung nach § 8 Abs 3 Z 1 braucht drei Dinge zugleich, Z 2 braucht zwei: Ein Dritter allein, ohne die Vorkehrungen, befreit nicht (Beispiel `kostenbefreit`, erstes Beispiel).
+* § 14 nennt Höchstbeträge. Die Strafe im Einzelfall bestimmt die Behörde nach dem VStG (§ 19, nicht gelesen); das Modell gibt nur den Höchstbetrag an.
+* § 14 Abs 4 verdrängt die Strafbarkeit nach diesem Gesetz, sobald ein gerichtlich strafbarer Tatbestand erfüllt ist (Satz `gerichtlich_nicht_nach_gesetz`).
+* § 18 Z 3 schließt Schäden aus, die seit über 30 Jahren verursacht wurden. Am Jahrestag bleibt es anwendbar (Satz `dreissig_jahre_am_jahrestag`).
+
+## Nicht modelliert
+
+* § 1, § 4 (Begriffe: Umweltschaden, Gefahr, Betreiber, Kosten), § 5 bis § 7 (Vermeidungs- und Sanierungspflichten, Anhänge 2 und 3): kein Ergebnis über einen Betrag oder eine Frist; `unverzüglich` ist keine Zahl.
+* Anhang 1 (Tätigkeiten nach § 2 Abs 1): eine Liste, an der die Anwendung hängt; Eingabe des Aufrufers, nicht als Liste modelliert.
+* § 2 Abs 1 Z 2 (Boden) mit der Einschränkung auf Anhang 1 Z 1 bis 11 und 15: nicht modelliert, § 2 Abs 1 bleibt Eingabe.
+* § 3 Abs 2 (Atomhaftung): „soweit“ bedeutet eine Teilmenge; das Modell nimmt nur ein Gesamtergebnis (Eingabe) auf.
+* § 8 Abs 1 und 2 (Kostenumfang, Verordnungsermächtigung, Sicherheitsleistung in Höhe des geschätzten Aufwands): kein Betrag im Gesetz.
+* § 8 Abs 5 bis 7 (Kostenhaftung des Eigentümers, Rechtsnachfolge, Parteistellung des Bundes): nicht modelliert.
+* § 9 bis § 11 und § 13 (Behörde, Umweltbeschwerde, Rechtsschutz): Verfahrensregeln; keine Frist, die hier gerechnet wird. § 12 Z 2 (Parteistellung: „innerhalb von zwei Wochen nach Veröffentlichung“ nach § 7 Abs 3) ist eine Frist, die hier nicht gerechnet wird; ihr Ende ist `offen`.
+* § 18 Schlussteil (Wasserkörper nach der Richtlinie 2000/60/EG): nicht modelliert.
+* Verfolgung der Verwaltungsübertretung (VStG § 31 Abs 1): seit 1. Juli 2013 unzulässig, wenn binnen einem Jahr keine Verfolgungshandlung
+  vorgenommen wurde (geltende Fassung `NOR40205633`, seit 1. Jänner 2019 gültig; Fassung 1. 7. 2013 bis 31. 12. 2018 `NOR40147716`). Für Taten
+  vor dem 1. Juli 2013 gilt eine andere Frist (Fassung bis 30. Juni 2013, `NOR40104721`). Nicht gerechnet, weil keine Tatzeit eingegeben wird.
+* VStG § 22 (Zusammentreffen strafbarer Handlungen, `NOR40147707`): Trifft ein Tatbestand des § 14 mit einem anderen zusammen, rechnet das Modell
+  jeden Tatbestand für sich. Die Strafe bei Zusammentreffen ist nicht modelliert.
+* Strafbemessung (VStG § 19): nicht gelesen, nicht modelliert.
+* Schuld und Rechtfertigung bei § 14: nicht modelliert; ein `ja` ist nur der Tatbestand als Eingabe.
+
+Keine Rechtsauskunft. Siehe README.
+-/
+-- Modultabelle: §§ 2, 3, 8, 14, 18 Bundes-Umwelthaftungsgesetz (BUHG) | `dreissig_jahre_am_jahrestag`, `zusammenhang_nie_ja`, `gerichtlich_nicht_nach_gesetz`
+
+namespace AustrianLawLean.BUHG
+
+open AustrianLawLean.Grundlagen
+open AustrianLawLean.Grundlagen.Wertung
+open AustrianLawLean.Grundlagen.Wertung.Wertung
+
+/-- Inkrafttreten des Gesetzes (Fassungsdatum des RIS, siehe Kopf). -/
+def inkrafttreten : Datum := ⟨2009, 6, 20⟩
+
+/-- § 18 Z 3: „mehr als 30 Jahre vergangen“ seit der Emission (Jahrestag zählt noch nicht). -/
+def mehrAlsDreissigJahre (emission heute : Datum) : Bool :=
+  Datum.lt (emission.plusJahre 30) heute
+
+/-- § 18 Z 1 bis 3 zusammen. Der Schlussteil (Wasserkörper) ist nicht modelliert.
+    @key 20006304/p18/t1
+    @nicht-modelliert 20006304/p18/s1: Wasserkörper nach Richtlinie 2000/60/EG; Ausgangszustand 30. April 2007, kein Betrag oder Frist `ja`: anwendbar, `nein`: ausgeschlossen, `offen`: die Tatfrage in Z 2 ist offen.
+    @key 20006304/p18/z1
+    @key 20006304/p18/z2
+    @key 20006304/p18/z3 -/
+def uebergangsausschluss (emission heute : Datum) (taetigkeitVorInkraftBeendet : Wertung) : Wertung :=
+  if Datum.lt emission inkrafttreten then nein
+  else if mehrAlsDreissigJahre emission heute then nein
+  else nicht taetigkeitVorInkraftBeendet
+
+/-- Satz: Eine Emission vor dem Inkrafttreten schließt das Gesetz aus, unabhängig von allen anderen Eingaben.
+    @key 20006304/p18/z1 -/
+theorem vor_inkraft_ausgeschlossen (emission heute : Datum) (t : Wertung)
+    (h : Datum.lt emission inkrafttreten = true) :
+    uebergangsausschluss emission heute t = nein := by
+  simp [uebergangsausschluss, h]
+
+/-- Satz: Am Jahrestag der Emission ist die 30-Jahre-Grenze des § 18 Z 3 noch nicht überschritten,
+    am Tag danach schon (Zählweise: Annahme im Kopf). Beispiel: Emission am 1. März 2010.
+    @key 20006304/p18/z3 -/
+theorem dreissig_jahre_am_jahrestag :
+    mehrAlsDreissigJahre ⟨2010, 3, 1⟩ ⟨2040, 3, 1⟩ = false ∧
+    mehrAlsDreissigJahre ⟨2010, 3, 1⟩ ⟨2040, 3, 2⟩ = true := by
+  decide
+
+/-- Beispiel (nicht leer): Eine Emission am 1. März 2010, Stand 2. März 2040, Tätigkeit beendet ist `offen`:
+    das Ergebnis ist `nein`, weil Z 3 feststeht. -/
+example : uebergangsausschluss ⟨2010, 3, 1⟩ ⟨2040, 3, 2⟩ offen = nein := by
+  decide
+
+/-- Beispiel (nicht leer): Emission 1. Juli 2012, Tätigkeit nachweislich vor dem 20. Juni 2009 beendet, Stand 2026: `nein`. -/
+example : uebergangsausschluss ⟨2012, 7, 1⟩ ⟨2026, 12, 29⟩ ja = nein := by
+  decide
+
+/-- Beispiel (nicht leer): Emission 1. Juli 2012, Tätigkeit nicht beendet, Stand 2026: `ja`. -/
+example : uebergangsausschluss ⟨2012, 7, 1⟩ ⟨2026, 12, 29⟩ nein = ja := by
+  decide
+
+/-- § 2 Abs 2: Ohne festgestellten Zusammenhang ist das Gesetz bei unklar abgegrenzter Verschmutzung nicht anzuwenden.
+    Mit ihm ist das Gesetz nicht schon anzuwenden: die übrigen Voraussetzungen fehlen noch (`offen`).
+    @key 20006304/p2/abs2
+    @nicht-modelliert 20006304/p2/abs1: Anwendungsbereich nach Anhang 1; Eingabe des Aufrufers, keine Liste
+    @nicht-modelliert 20006304/p2/abs3: weitergehende Verpflichtungen nach Unionsrecht und Verordnungen; kein Rechenergebnis
+    @nicht-modelliert 20006304/p2/abs4: Schadenersatzrecht bleibt unberührt; Zivilrecht nicht modelliert -/
+def zusammenhangNoetig (festgestellt : Wertung) : Wertung :=
+  match festgestellt with
+  | nein => nein
+  | _ => offen
+
+/-- Satz: „Nur wenn“ ist eine notwendige Bedingung; `ja` ergibt nie ein `ja` für die Anwendung.
+    @key 20006304/p2/abs2 -/
+theorem zusammenhang_nie_ja (w : Wertung) : zusammenhangNoetig w ≠ ja := by
+  cases w <;> decide
+
+/-- § 3 Abs 1 bis 3: Ausnahmen vom Anwendungsbereich. `ja` heißt „ausgenommen“. Die Eingaben sind Tatsachen mit Beweisergebnis.
+    @key 20006304/p3/abs1
+    @key 20006304/p3/abs2
+    @key 20006304/p3/abs3 -/
+def ausgenommen (kriegOderTerror naturereignis atomhaftung landesverteidigungOderKatastrophen : Wertung) : Wertung :=
+  oder (oder (oder kriegOderTerror naturereignis) atomhaftung) landesverteidigungOderKatastrophen
+
+/-- Beispiel (nicht leer): Ein Naturereignis allein genügt für die Ausnahme; keine der anderen Ausnahmen ist nötig. -/
+example : ausgenommen nein ja nein nein = ja := by
+  decide
+
+/-- § 8 Abs 3: Der Betreiber trägt die Kosten nicht, wenn er nachweist, dass Z 1 oder Z 2 vorliegt.
+    `drittVerursacht` und `vorkehrungGetroffen` und `ohneGewaesserverunreinigung` bilden Z 1 zusammen;
+    `behoerdenAuftrag` und `nichtEigeneEmission` bilden Z 2 zusammen. `ja` heißt „Kosten nicht zu tragen“.
+    @key 20006304/p8/abs3/z1
+    @key 20006304/p8/abs3/z2
+    @nicht-modelliert 20006304/p8/abs1: Kostenumfang nach § 4 Z 12 und Verordnungsermächtigung; kein Betrag im Gesetz
+    @nicht-modelliert 20006304/p8/abs2: Sicherheitsleistung in Höhe des geschätzten Aufwands; kein Ergebnis über eine Schwelle
+    @nicht-modelliert 20006304/p8/abs4: Rechtsnachfolge bei Gesamtrechtsnachfolge; Rechtsfolge ohne Schwelle
+    @nicht-modelliert 20006304/p8/abs5: Eigentümer als Kostenschuldner; Voraussetzungen als Eingaben nicht modelliert
+    @nicht-modelliert 20006304/p8/abs6: Zivilrechtlicher Anspruch Dritten gegenüber bleibt unberührt
+    @nicht-modelliert 20006304/p8/abs7: Parteistellung des Bundes; Verfahrensregel -/
+def kostenbefreit (drittVerursacht vorkehrungGetroffen ohneGewaesserverunreinigung
+    behoerdenAuftrag nichtEigeneEmission : Wertung) : Wertung :=
+  let z1 := und (und drittVerursacht vorkehrungGetroffen) ohneGewaesserverunreinigung
+  let z2 := und behoerdenAuftrag nichtEigeneEmission
+  oder z1 z2
+
+/-- Beispiel (nicht leer): Ein Dritter allein, ohne getroffene Vorkehrungen, befreit nicht (Z 1 fehlt; Z 2 ist nicht gegeben).
+    @key 20006304/p8/abs3/z1 -/
+example : kostenbefreit ja nein ja nein nein = nein := by
+  decide
+
+/-- Beispiel (nicht leer): Eine Behördenanordnung, die nicht auf eigenen Emissionen beruht, befreit (Z 2). -/
+example : kostenbefreit nein nein nein ja ja = ja := by
+  decide
+
+/-- Beispiel (nicht leer): Ein Auftrag wegen eigener Emission befreit nicht (Z 2 fehlt, Z 1 ist nicht nachgewiesen). Ergebnis `nein`. -/
+example : kostenbefreit nein nein nein ja nein = nein := by
+  decide
+
+/-- Strafgruppen des § 14 Abs 1 bis 3 (eine Verwaltungsübertretung je Tatbestand).
+    @key 20006304/p14/abs1/z1
+    @key 20006304/p14/abs1/z2
+    @key 20006304/p14/abs2
+    @key 20006304/p14/abs3/z1
+    @key 20006304/p14/abs3/z2
+    @key 20006304/p14/abs3/z3
+    @key 20006304/p14/abs3/z4 -/
+inductive Tatbestand where
+  /-- § 14 Abs 1 Z 1: Verständigung der Behörde nicht oder nicht unverzüglich (§ 5 Abs 2, § 6 Abs 1 Z 1). -/
+  | verstaendigung
+  /-- § 14 Abs 1 Z 2: Duldungspflichten verletzt (§ 5 Abs 5, § 6 Abs 4, § 7 Abs 4). -/
+  | duldung
+  /-- § 14 Abs 2: Auskünfte nicht erteilt oder Kontrollen behindert (§ 5 Abs 3, § 6 Abs 2). -/
+  | auskunft
+  /-- § 14 Abs 3 Z 1: Vermeidungsmaßnahmen nicht unverzüglich ergriffen (§ 5 Abs 1). -/
+  | vermeidung
+  /-- § 14 Abs 3 Z 2: Vorkehrungen nach § 6 Abs 1 Z 2 nicht unverzüglich getroffen. -/
+  | vorkehrung
+  /-- § 14 Abs 3 Z 3: Sanierungsmaßnahmen nicht unverzüglich ermittelt oder angezeigt (§ 6 Abs 1 Z 3, § 7 Abs 1). -/
+  | anzeige
+  /-- § 14 Abs 3 Z 4: Sanierungsmaßnahmen nach § 7 nicht ergriffen. -/
+  | sanierung
+  deriving DecidableEq, Repr
+
+/-- Höchstbetrag der Geldstrafe in Cent (`bis zu`): 3 500 Euro, 15 000 Euro, 35 000 Euro (§ 14 Abs 1, 2, 3).
+    Die Fassung seit 2009 ist im RIS ohne frühere Fassung. -/
+def hoechststrafeCent : Tatbestand → Nat
+  | .verstaendigung => 350000
+  | .duldung => 350000
+  | .auskunft => 1500000
+  | .vermeidung => 3500000
+  | .vorkehrung => 3500000
+  | .anzeige => 3500000
+  | .sanierung => 3500000
+
+/-- Satz: Die Auskunftspflicht nach Abs 2 hat einen anderen Höchstbetrag als die Vermeidungs- und Sanierungspflichten (Abs 3).
+    Ausgewiesen: beide Werte stehen im Gesetz, der Satz rechnet sie nur gegeneinander aus.
+    @key 20006304/p14/abs2 -/
+theorem auskunft_unter_vermeidung : hoechststrafeCent .auskunft < hoechststrafeCent .vermeidung := by
+  decide
+
+/-- § 14 Abs 4: Ein gerichtlich strafbarer Tatbestand schließt die Strafbarkeit nach diesem Gesetz aus.
+    `gerichtlichStrafbar` ist eine Eingabe. `offen` bleibt `offen`.
+    @key 20006304/p14/abs4 -/
+def strafbarNachGesetz (gerichtlichStrafbar : Wertung) : Wertung :=
+  nicht gerichtlichStrafbar
+
+/-- Satz: Erfüllt die Tat einen gerichtlichen Tatbestand, ist sie nach diesem Gesetz nicht zu bestrafen.
+    @key 20006304/p14/abs4 -/
+theorem gerichtlich_nicht_nach_gesetz : strafbarNachGesetz ja = nein := rfl
+
+/-- Satz: Solange offen ist, ob die Tat gerichtlich strafbar ist, bleibt die Verwaltungsstrafe offen.
+    @key 20006304/p14/abs4 -/
+theorem gerichtlich_offen_bleibt_offen : strafbarNachGesetz offen = offen := rfl
+
+/-- Randtag (nach dem Modell nachgerechnet): Die Emission am letzten Tag vor dem Inkrafttreten ist ausgeschlossen, am ersten Tag nicht. -/
+example : uebergangsausschluss ⟨2009, 6, 19⟩ ⟨2026, 12, 29⟩ nein = nein := by
+  decide
+
+/-- Randtag (nach dem Modell nachgerechnet): Die Emission am Tag des Inkrafttreten ist nicht ausgeschlossen. -/
+example : uebergangsausschluss ⟨2009, 6, 20⟩ ⟨2026, 12, 29⟩ nein = ja := by
+  decide
+
+/-- Randtag (nach dem Modell nachgerechnet): Am 30. Jahrestag (20. Juni 2039) ist die Frist des § 18 Z 3 noch nicht überschritten, am 21. Juni 2039 schon. -/
+example : uebergangsausschluss ⟨2009, 6, 20⟩ ⟨2039, 6, 20⟩ nein = ja ∧
+    uebergangsausschluss ⟨2009, 6, 20⟩ ⟨2039, 6, 21⟩ nein = nein := by
+  decide
+
+end AustrianLawLean.BUHG
