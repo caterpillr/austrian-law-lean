@@ -13,7 +13,7 @@ Art. 1 § 27 Abs 3 in der Fassung der Verordnung BGBl. II Nr. 388/2015 tritt nac
 Tag in Kraft; das RIS nennt dafür den 28. November 2015 (Gesetzesnummer `10000872`, `NOR40176365`). Die Übergangsbestimmungen der Verordnung
 (§ 53 Abs 1 bis 10) sind gelesen; keine Übergangsregel betrifft die Aufbewahrung; § 53 Abs 5, 6 und 8 nennen § 27 nur beim Inkrafttreten einzelner Änderungen. Ob die übrigen Absätze des § 27 (Abs 1 und 2) 2015 geändert
 wurden, ist nicht geprüft. Deshalb gibt das Modell für Stichtage vor dem 28. November 2015 kein Ergebnis aus (`fassungNichtModelliert`,
-`beispiel_fassung_aufbewahrung`). Die Vorfassung vom 1. Oktober 2010 (`NOR40122387`) ist nicht gelesen.
+`beispiel_fassung_aufbewahrung`). Die Vorfassung vom 1. Oktober 2010 ist nicht gelesen.
 
 Fassung: RIS, in Kraft am 30. Dezember 2026.
 
