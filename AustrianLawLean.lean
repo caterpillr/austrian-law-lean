@@ -1719,6 +1719,7 @@ import AustrianLawLean.EuWO.Wahlhandlung
 import AustrianLawLean.EuWO.Wahlkarte
 import AustrianLawLean.EuWO.Wahlrecht
 import AustrianLawLean.EuWO.Wahlvorschlag
+import AustrianLawLean.EvKircheG.Rechtspersoenlichkeit
 import AustrianLawLean.EWG.Begriffe
 import AustrianLawLean.EWG.Fernwaerme
 import AustrianLawLean.EWG.Verbot
@@ -2702,6 +2703,7 @@ import AustrianLawLean.Fragen.Register
 import AustrianLawLean.Fragen.RehabilitationUnfall
 import AustrianLawLean.Fragen.Reisepass
 import AustrianLawLean.Fragen.Religionsgesellschaften
+import AustrianLawLean.Fragen.ReligionsgesellschaftenRest
 import AustrianLawLean.Fragen.Rettungsdienst
 import AustrianLawLean.Fragen.Rettungsdienst3
 import AustrianLawLean.Fragen.Rettungsdienst4
@@ -4801,6 +4803,7 @@ import AustrianLawLean.ORFBeitrG.Beitragspflicht
 import AustrianLawLean.ORFBeitrG.Meldung
 import AustrianLawLean.ORFBeitrG.Verfahren
 import AustrianLawLean.OrgHG.Haftung
+import AustrianLawLean.OrientOrthodoxG.Kirchenrecht
 import AustrianLawLean.Ortsbild.Anzeige
 import AustrianLawLean.Ortsbild.Fristablauf
 import AustrianLawLean.Ortsbild.Verjaehrung
