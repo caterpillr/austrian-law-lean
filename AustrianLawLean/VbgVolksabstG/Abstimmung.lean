@@ -95,6 +95,14 @@ ferner LVwG-375-1/2020-R11 (ECLI:AT:LVWGVO:2020:LVwG.375.1.2020.R11, zu § 60 Ab
 (ECLI:AT:VFGH:2006:V17.2005) zu § 60 Abs 2: alle Gemeindeebene, nicht modelliert.
 Für die modellierten Landesbestimmungen wurde damit keine Entscheidung gefunden, die eine Lesart beantwortet. Eine Abfrage beim Justiz entfällt.
 
+Nachabfrage (Leser, 29. Dezember 2026, Stichwortsuche nach Norm und Begriff, Vfgh, Vwgh, Lvwg): zu § 9 (Kaution) wurden Entscheidungstexte
+gefunden, die den Wortlaut bestätigen, ohne neue Lesart: VfGH WI-11/04 (29. September 2005; „Gesamtzahl der Eintragungen nicht wenigstens die Hälfte
+der für ein Volksbegehren erforderlichen Eintragungen“, Kaution nicht zurückzuerstatten), VfGH B1262/01 (4. Dezember 2001; Rückerstattung zur Hälfte
+bei Abweisung nach § 9 Abs 2 L-VAG), VfGH B1304/98 (28. Juni 2001) und VfGH B482/09 (22. September 2009, Fassung 2008, § 59). Zu § 39 Abs 4 und § 49
+Abs 3 (Stimmkarte) gibt es keinen Treffer außer dem Erkenntnis G166/2020 und WI-11/04 (Abstimmungstag, Eingabe gegen das Ergebnis, nicht die Frist).
+Die Entscheidungen sind Quellen für den Wortlaut, keine Rechtssätze im Sinne des Hausstils. ECLI fehlt für die Entscheidungen 2001, 2005 und 2009
+auf der Seite. Zu § 39 Abs 5 (Wahltag) und § 49 Abs 3 keine Entscheidung.
+
 ## Befunde
 
 * **Verweis ins Leere (§ 9 Abs 2):** § 9 Abs 2 verweist auf die Entscheidung „gemäß § 18 Abs. 1“. Im Volltext der Gesamtfassung gibt es keinen § 18
@@ -131,7 +139,7 @@ Für die modellierten Landesbestimmungen wurde damit keine Entscheidung gefunden
   Abstimmungssprengel), § 45 (Zulassung), § 46 bis § 48 (Stimmzettel, Ausfüllen: Form), § 50 (Abgabe mit Stimmkarte, Briefwahl, Fristen am Freitag),
   § 52 (ungültige Stimmzettel, nur vereinfacht als `gueltig`), § 53 (Verlängerung der Abstimmungshandlung), § 54 bis § 56 (Ermittlung, Niederschrift, Feststellung).
 * § 39 Abs 4 Satz 3 (außerordentliche Verhältnisse, Zwölf-Wochen-Regel) nur als Eingabe `ausserordentlich`; § 39 Abs 5 (Wahltag) nur als Eingabe `wahltag`
-  mit dem Wortlaut „allgemeiner Vertretungskörper oder Europäisches Parlament“.
+  mit dem Wortlaut ‚allgemeiner Vertretungskörper oder Europäisches Parlament‘.
 * § 49 Abs 4 bis 12 (Ausfolgung, Zentrales Wählerregister, Auslandsverständigung, Zustellung der Stimmkarte an Anstalten), die Uhrzeit des Freitags.
 * § 58 bis § 99 (Gemeindeebene, Volksbefragung nach der Landesverfassung, Kosten, Strafen, Übergangsbestimmungen): nicht modelliert.
 * Landesverfassung (Art 33 Abs 5, Art 35): nicht gelesen; die Zahlen der Volksbegehren-Schwelle und der Mehrheit bei der Volksabstimmung sind Eingaben.
