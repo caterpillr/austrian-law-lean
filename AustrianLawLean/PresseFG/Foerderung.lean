@@ -77,7 +77,7 @@ das Ende rückt: bis zum 30. November `ja`, nach dem nächsten Werktag `nein`, d
 ## Nicht modelliert
 
 * Anteile (Auflage, Anzeigen, Gratis) sind ganze Zahlen in Stück oder vH; Bruchteile wie 50,4 vH sind nicht eingegeben (der Text
-  sagt dazu nichts; Eingaben sind ganze Zahlen).
+  sagt dazu nichts; Eingaben sind ganze Zahlen, Bruchteile über einer Höchstgrenze werden aufgerundet).
 * § 2 Abs 1 Z 1 (Inhalt über den Kreis der Fachpresse, ‚eigenständig gestaltete Beiträge‘, Kundenzeitschriften, Interessenvertretungen)
   und Z 4 zweiter Halbsatz (Verkaufspreis „nicht erheblich unter“ vergleichbaren): Wertungen, als Eingabe `inhaltWertung` und
   `preisWertung` übernommen.
@@ -168,7 +168,7 @@ def tatsachenOk (p : Presseorgan) : Bool :=
       | Art.tages => (decide (10000 ≤ p.auflage) || decide (6000 ≤ p.bundeslandAuflage)) && decide (6 ≤ p.journalisten)
       | Art.woche => decide (5000 ≤ p.auflage) && decide (2 ≤ p.journalisten)))
 
-/-- § 2 Abs 1 und 2: feststehende Tatsachen schlagen offene Wertungen. Der Verkaufspreis (Z 4, 5) entfällt wie Auflage und
+/-- § 2 Abs 1 und 2 (Abs 8b: eine rechtskräftige Verurteilung schließt trotz `erfuellt` aus): feststehende Tatsachen schlagen offene Wertungen. Der Verkaufspreis (Z 4, 5) entfällt wie Auflage und
 Journalisten bei Volksgruppen-Sprache (§ 2 Abs 2); dann ist die Preiswertung `ja`. -/
 def voraussetzungen (p : Presseorgan) : Ergebnis :=
   if tatsachenOk p = false then Ergebnis.ausgeschlossen
@@ -320,13 +320,13 @@ Seitenumfang (vH) und hauptberufliche Journalisten. -/
 def besondereTatsachenOk (auflage anzeigenVH journalisten : Nat) : Bool :=
   decide (auflage ≤ 100000) && decide (anzeigenVH ≤ 50) && decide (12 ≤ journalisten)
 
-/-- § 8 Abs 1 bis 3: Besondere Förderung. `allgemein` ist das Ergebnis der Voraussetzungen des Abschnitts I (`voraussetzungen`;
+/-- § 8 Abs 1 bis 3: Besondere Förderung, nur für Tageszeitungen (`art`). `allgemein` ist das Ergebnis der Voraussetzungen des Abschnitts I (`voraussetzungen`;
 Lesart: sie gelten für jede Förderung), `national`/`regional` die Marktführerschaft, `zweiteNachNationaler` der Fall des
 Abs 3 Satz 3 (zweitgrößte Zeitung im Bundesland, wenn dort die nationale Marktführerin auch regional führt), `bedeutung` die
 Wertung des Abs 1 (besondere Bedeutung für die politische Meinungs- und Willensbildung). -/
-def besondereFoerderung (allgemein : Ergebnis) (auflage anzeigenVH journalisten : Nat)
+def besondereFoerderung (art : Art) (allgemein : Ergebnis) (auflage anzeigenVH journalisten : Nat)
     (national regional zweiteNachNationaler : Bool) (bedeutung : AustrianLawLean.Grundlagen.Wertung.Wertung) : Ergebnis :=
-  if !besondereTatsachenOk auflage anzeigenVH journalisten || national || regional || zweiteNachNationaler then
+  if art == Art.woche || !besondereTatsachenOk auflage anzeigenVH journalisten || national || regional || zweiteNachNationaler then
     Ergebnis.ausgeschlossen
   else match allgemein, bedeutung with
     | .ausgeschlossen, _ => Ergebnis.ausgeschlossen
@@ -352,11 +352,12 @@ example : restPunkte 30000 52 = 1300000 ∧ restPunkte 20000 52 = 1040000 := by 
 
 /-- Beispiel: 90 000 Stück, keine Marktführerin, Bedeutung bejaht: erfüllt; offene Bedeutung: offen; regional führend oder
 zweite hinter der nationalen Marktführerin: ausgeschlossen. -/
-example : besondereFoerderung .erfuellt 90000 40 15 false false false ja = .erfuellt ∧
-    besondereFoerderung .erfuellt 90000 40 15 false false false offen = .offen ∧
-    besondereFoerderung .erfuellt 90000 40 15 false true false ja = .ausgeschlossen ∧
-    besondereFoerderung .erfuellt 90000 40 15 false false true ja = .ausgeschlossen ∧
-    besondereFoerderung .ausgeschlossen 90000 40 15 false false false ja = .ausgeschlossen := by decide
+example : besondereFoerderung .tages .erfuellt 90000 40 15 false false false ja = .erfuellt ∧
+    besondereFoerderung .tages .erfuellt 90000 40 15 false false false offen = .offen ∧
+    besondereFoerderung .tages .erfuellt 90000 40 15 false true false ja = .ausgeschlossen ∧
+    besondereFoerderung .tages .erfuellt 90000 40 15 false false true ja = .ausgeschlossen ∧
+    besondereFoerderung .tages .ausgeschlossen 90000 40 15 false false false ja = .ausgeschlossen ∧
+    besondereFoerderung .woche .erfuellt 5000 40 12 false false false ja = .ausgeschlossen := by decide
 
 /-- Grenzen § 8 Abs 2: genau 100 000 Stück, genau die Hälfte Anzeigen, genau zwölf Journalisten sind noch zulässig; eins mehr
 bzw. weniger nicht. -/

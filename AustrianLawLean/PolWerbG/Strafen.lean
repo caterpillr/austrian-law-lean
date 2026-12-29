@@ -175,7 +175,8 @@ theorem zuschuss_grenzen :
     zuschussRechtzeitig 2027 ⟨2027, 2, 2⟩ = some .nein ∧ zuschussRechtzeitig 2026 ⟨2026, 1, 31⟩ = none := by
   decide +kernel
 
-/-- § 8 Abs 4: Bericht über das Jahr `jahr` bis 31. März des Folgejahres. `none` für Jahre vor 2026 (noch kein Gesetz). -/
+/-- § 8 Abs 4: Bericht über das Jahr `jahr` bis 31. März des Folgejahres. Anders als ein Förderansuchen ist der Bericht eine
+Pflicht ohne eigenes Verfahren; ob das Ende rückt, ist deshalb `offen` geführt (Lesart). `none` für Jahre vor 2026 (noch kein Gesetz). -/
 def berichtFristgerecht (jahr : Nat) (tag : Datum) : Option Wertung :=
   if jahr < 2026 then none else some (rechtzeitigMitOderOhneVerschiebung ⟨jahr + 1, 3, 31⟩ tag)
 
