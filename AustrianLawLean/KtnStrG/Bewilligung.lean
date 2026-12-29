@@ -55,6 +55,7 @@ Abs 9) wird erst für Kundmachungen ab dem 1. Jänner 2025 gerechnet.
 Zuordnung der übrigen Stellen:
 * @nicht-modelliert 20000303/p13/abs6: Verfahrensschritt Augenschein
 * @nicht-modelliert 20000303/p13/abs8/s1: Pflicht der Behörde zur Kundmachung auf ihrer Homepage
+* @nicht-modelliert 20000303/p13/abs9/satz2: Akteneinsicht ab der Kundmachung, ohne Rechnung
 * @nicht-modelliert 20000303/p13/abs7: Verfahren nach dem Kärntner Naturschutzgesetz 2002, eigenes Gesetz
 -/
 
@@ -305,6 +306,7 @@ inductive Ruege where
   deriving DecidableEq, Repr
 
 /-- **§ 13 Abs 8:** Gibt dieser Absatz das Beschwerderecht?
+    @key 20000303/p13/abs8/satz1
     @key 20000303/p13/abs8/z1
     @key 20000303/p13/abs8/z2 -/
 def beschwerderechtAus8 (stichtag : Datum) (wer : Beschwerdefuehrer) (ruege : Ruege) : Option Bool :=
