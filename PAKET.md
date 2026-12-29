@@ -21,7 +21,7 @@ Bestimmung schlicht modellieren, Schwieriges wird Eingabe oder „Nicht modellie
 ## 2. Modul (A 3.2)
 
 `AustrianLawLean/<Gesetz>/<Thema>.lean`, ohne Umlaute. Kopf `/-! … -/`: Titel, wörtliche Zitate (RIS, CC BY 4.0,
-Fassungsdatum, Zeile „Fassung:“ mit § und `NOR…`), dann `## Rechtsprechung`, `## Spannungen`, `## Befunde`,
+Fassungsdatum, Zeile „Fassung:“ mit § und `NOR…`, genau in der Form „§ 51 (`NOR40250135`)“ ohne Zusatz in der Klammer, sonst fehlt der Eintrag in `stand/`), dann `## Rechtsprechung`, `## Spannungen`, `## Befunde`,
 `## Annahmen`, `## Nicht modelliert`, Schluss „Keine Rechtsauskunft. Siehe README.“. Definitionen nennen im Docstring die Stelle. Unter dem Kopf die Zeile
 ``-- Modultabelle: §§ … GESETZ, OGH RS… | `satz_a`, `satz_b` ``.
 

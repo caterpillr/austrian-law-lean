@@ -56,9 +56,9 @@ das Modell nichts.
 ## Nicht modelliert
 
 * Die ausländisch zugelassenen Fahrzeuge (§ 101 Abs 1 Z 1 und 2, Abs 2 und 3), Probekennzeichen und Erprobung (§ 101 Abs 6, § 104),
-  die Zulassung auf Antrag nach Abs 5, die Befristung und Auflagen (§ 102 Abs 2 bis 5, 7 bis 9), die Urkunden (§ 103) und die
-  Änderungsanzeigen (§ 105).
-* Die Untersuchung (§§ 107 bis 112) und die Zuständigkeit (§ 113).
+  die Zulassung auf Antrag nach Abs 5, die Befristung und Auflagen (§ 102 Abs 2 bis 5, 7 bis 9) und die Urkunden (§ 103). Die
+  Änderungsanzeigen (§ 105) stehen in `SchFG.Untersuchung`.
+* Die Untersuchung (§§ 107, 108 und 110 bis 112; § 109 in `SchFG.Untersuchung`) und die Zuständigkeit (§ 113).
 * Die Fahrtauglichkeit selbst (§ 107, Eingabe).
 * Übergangsrecht und frühere Fassungen.
 
