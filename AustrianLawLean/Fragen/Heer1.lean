@@ -23,22 +23,22 @@ theorem frage_einleitung_halbjahr :
     einleitungRechtzeitig ⟨2020, 1, 10⟩ ⟨2019, 12, 1⟩ ⟨2020, 7, 10⟩ = Grundlagen.Wertung.Wertung.ja := by
   decide
 
-/-- **Frage:** Kann in Österreich ein Soldat mit einem Ausgangsverbot von 15 Tagen bestraft werden?
+/-- **Frage:** Kann in Österreich ein Soldat im Grundwehrdienst außerhalb eines Einsatzes mit einem Ausgangsverbot von 15 Tagen bestraft werden?
     **Antwort:** Nein. Nach § 48 Abs 1 HDG 2014 ist ein Ausgangsverbot mindestens für einen Tag und höchstens für 14 Tage zu verhängen. -/
 theorem frage_ausgang_fuenfzehn :
-    ausgangsverbotTage 15 = Grundlagen.Wertung.Wertung.nein ∧ ausgangsverbotTage 14 = Grundlagen.Wertung.Wertung.ja := by
+    ausgangsverbotTage .grundwehr 15 = Grundlagen.Wertung.Wertung.nein ∧ ausgangsverbotTage .grundwehr 14 = Grundlagen.Wertung.Wertung.ja := by
   decide
 
-/-- **Frage:** In Österreich wird im Oktober 2024 gegen einen Soldaten eine Geldbuße von 150 Euro verhängt, seine Bemessungsgrundlage
+/-- **Frage:** In Österreich wird im Oktober 2024 gegen einen Soldaten im Grundwehrdienst außerhalb eines Einsatzes eine Geldbuße von 150 Euro verhängt, seine Bemessungsgrundlage
     beträgt 1.000 Euro. Ist das zulässig?
     **Antwort:** Ja. Nach § 47 Abs 1 HDG 2014 darf die Geldbuße höchstens 15 vH der Bemessungsgrundlage betragen. Bei 150,01 Euro wäre es nein. -/
 theorem frage_geldbusse_oktober_2024 :
-    geldbusseZulaessig ⟨2024, 10, 15⟩ 100000 15000 = Grundlagen.Wertung.Wertung.ja ∧
-      geldbusseZulaessig ⟨2024, 10, 15⟩ 100000 15001 = Grundlagen.Wertung.Wertung.nein := by
+    geldbusseZulaessig .grundwehr ⟨2024, 10, 15⟩ 100000 15000 = Grundlagen.Wertung.Wertung.ja ∧
+      geldbusseZulaessig .grundwehr ⟨2024, 10, 15⟩ 100000 15001 = Grundlagen.Wertung.Wertung.nein := by
   decide
 
 /-- **Frage:** Wie hoch ist die Beihilfe in Österreich nach dem Militärberufsförderungsgesetz, wenn der letzte Monatsbezug 2.000 Euro war?
-    **Antwort:** 1.500 Euro im Monat, das sind 75 vH nach § 6 Abs 1 MBFG 2004. Ein Zuschuss von 20 vH (400 Euro) kommt nur bei mehr als 50 km
+    **Antwort:** 1.500 Euro im Monat, das sind 75 vH nach § 6 Abs 1 MBFG 2004, solange die Berufsförderung läuft und kein entgeltliches Dienstverhältnis besteht; Erhöhungen nach § 6 Abs 4 sind nicht berücksichtigt. Ein Zuschuss von 20 vH (400 Euro) kommt nur bei mehr als 50 km
     Entfernung und regelmäßiger Fahrt oder Wohnen am Ort hinzu (§ 6 Abs 2). -/
 theorem frage_beihilfe_2000 :
     beihilfe 200000 = some 150000 ∧ zuschuss 200000 = some 40000 := by

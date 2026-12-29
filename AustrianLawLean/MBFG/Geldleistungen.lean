@@ -30,17 +30,17 @@ geprüft; ein Altfall mit Berufsförderung vor 2004 ist nicht Gegenstand dieses 
 
 ## Rechtsprechung
 
-Für dieses Gesetz gibt es in der Nachtabfrage des Themas keinen Entscheidungsbestand; eine gezielte Abfrage zu § 6 ist offen
-(RIS-WANT). Die Rechnung folgt dem Wortlaut.
+Keine Entscheidung zu § 6 MBFG 2004 ist abgefragt; die Rechnung folgt dem Wortlaut.
 
 ## Befunde
 
 * Die Beihilfe (75 vH) und der Zuschuss (20 vH) sind Prozentsätze des letzten Monatsbezuges. Das Gesetz rundet nicht. Wenn der
   Prozentsatz nicht in ganzen Cent aufgeht, ist der Betrag `none` (nicht gerundet): `beihilfe 1001 = none`.
-* Der Zuschuss nach Abs 2 setzt drei Voraussetzungen voraus: Entfernung über 50 km **und** (regelmäßige Strecke **oder**
-  Wohnen am Ort). Die Verknüpfung ist `und` mit einem `oder` innerhalb (Kleene-Logik, `offen` bleibt `offen`).
+* Der Zuschuss nach Abs 2 setzt drei Voraussetzungen voraus: Entfernung über 50 km **und** (regelmäßige Strecke **oder** Wohnen am
+  Ort). Er gebührt „neben der Beihilfe“, also nur bei einem Anspruch nach Abs 1. Die Verknüpfung ist `und` mit einem `oder` innerhalb
+  (Kleene-Logik, `offen` bleibt `offen`).
 * Der Anspruch nach Abs 1 und 2 erlischt bei einem entgeltlichen Dienstverhältnis (Abs 5). Das Modell rechnet den Anspruch als
-  „Berufsförderung läuft“ und ‚kein entgeltliches Dienstverhältnis‘.
+  ‚Berufsförderung läuft‘ und ‚kein entgeltliches Dienstverhältnis‘.
 
 ## Nicht modelliert
 
@@ -50,7 +50,9 @@ Für dieses Gesetz gibt es in der Nachtabfrage des Themas keinen Entscheidungsbe
   ist eine Eingabe; die Beträge sind nicht als Tabelle modelliert.
 * **Begriff der Einkünfte nach § 5 Abs 2 ASVG** (Geringfügigkeitsgrenze): Eingabe als `Wertung`, nicht als Betrag.
 * **Entfernung über 50 km** (§ 6 Abs 2): Eingabe, nicht aus Wegstrecken berechnet.
-* **§ 7 bis § 11 MBFG** (Übergenüsse, Verhinderung, Sozialversicherung, Überbrückungshilfe, Bundesrechenzentrum): nicht modelliert.
+* **§ 3 Abs 3 und § 8 Abs 2 MBFG** (Anspruchsverlust bei Abbruch der Berufsförderung; Einstellung der Geldleistung bei Verhinderung):
+  nicht modelliert. Ein Anspruch kann danach ruhen oder erlöschen, auch wenn die Eingaben ihn bejahen.
+* **§ 7 MBFG** (Übergenüsse), **§ 9 bis § 11 MBFG** (Sozialversicherung, Überbrückungshilfe, Bundesrechenzentrum): nicht modelliert.
 
 ## Fassung und Rechnung
 
@@ -72,14 +74,18 @@ def beihilfe (bezug : Nat) : Option Nat :=
 def zuschuss (bezug : Nat) : Option Nat :=
   if (20 * bezug) % 100 = 0 then some (20 * bezug / 100) else none
 
-/-- Anspruch auf den Zuschuss nach § 6 Abs 2 MBFG 2004: Entfernung über 50 km **und** (regelmäßige Strecke **oder** Wohnen am Ort). -/
-def zuschussAnspruch (entfernung regelmaessig wohnt : Grundlagen.Wertung.Wertung) : Grundlagen.Wertung.Wertung :=
-  Grundlagen.Wertung.Wertung.und entfernung (Grundlagen.Wertung.Wertung.oder regelmaessig wohnt)
 
 /-- Anspruch auf die Beihilfe nach § 6 Abs 1 MBFG 2004 (und Abs 5): Berufsförderung nach § 3 läuft, und sie wird nicht im Rahmen
     eines entgeltlichen Dienstverhältnisses durchgeführt. -/
 def beihilfeAnspruch (berufsfoerderung entgeltlich : Grundlagen.Wertung.Wertung) : Grundlagen.Wertung.Wertung :=
   Grundlagen.Wertung.Wertung.und berufsfoerderung (Grundlagen.Wertung.Wertung.nicht entgeltlich)
+
+/-- Anspruch auf den Zuschuss nach § 6 Abs 2 MBFG 2004: ein Anspruch nach Abs 1 (der Zuschuss gebührt „neben der Beihilfe“, Abs 5),
+    und Entfernung über 50 km **und** (regelmäßige Strecke **oder** Wohnen am Ort). -/
+def zuschussAnspruch (berufsfoerderung entgeltlich entfernung regelmaessig wohnt : Grundlagen.Wertung.Wertung) :
+    Grundlagen.Wertung.Wertung :=
+  Grundlagen.Wertung.Wertung.und (beihilfeAnspruch berufsfoerderung entgeltlich)
+    (Grundlagen.Wertung.Wertung.und entfernung (Grundlagen.Wertung.Wertung.oder regelmaessig wohnt))
 
 /-- Geltungsbeginn des § 6 MBFG 2004: 1. Jänner 2004 (§ 14 Abs 1). -/
 def geltungsbeginn : Datum := ⟨2004, 1, 1⟩
@@ -106,9 +112,10 @@ example : beihilfe 1001 = none := by decide
 /-- Beispiel: Zuschuss bei Bezug 1.000 Cent ist 200 Cent. -/
 example : zuschuss 1000 = some 200 := by decide
 
-/-- Beispiel Zuschussanspruch: alle drei Eingaben `ja` oder die Entfernung allein mit regelmäßiger Strecke. -/
-example : zuschussAnspruch .ja .ja .nein = .ja ∧ zuschussAnspruch .ja .nein .nein = .nein ∧
-    zuschussAnspruch .nein .ja .ja = .nein ∧ zuschussAnspruch .offen .ja .nein = .offen := by decide
+/-- Beispiel Zuschussanspruch: Berufsförderung läuft, kein entgeltliches Dienstverhältnis, Entfernung über 50 km und regelmäßige Strecke
+    ergibt `ja`; ein entgeltliches Dienstverhältnis lässt ihn erlöschen; ohne Strecke oder Wohnen am Ort `nein`. -/
+example : zuschussAnspruch .ja .nein .ja .ja .nein = .ja ∧ zuschussAnspruch .ja .ja .ja .ja .nein = .nein ∧
+    zuschussAnspruch .ja .nein .ja .nein .nein = .nein ∧ zuschussAnspruch .ja .nein .offen .ja .nein = .offen := by decide
 
 /-- Beispiel Beihilfeanspruch: ein entgeltliches Dienstverhältnis lässt den Anspruch erlöschen. -/
 example : beihilfeAnspruch .ja .nein = .ja ∧ beihilfeAnspruch .ja .ja = .nein := by decide

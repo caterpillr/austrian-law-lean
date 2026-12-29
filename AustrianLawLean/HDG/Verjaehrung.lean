@@ -29,23 +29,23 @@ es ändert an § 3 nichts, ist aber für Altverfahren zu prüfen.
 
 ## Rechtsprechung
 
-Aus der Nachtabfrage des Themas (`Bund-20008766-cases.txt`, VwGH zu HDG 2014). Gefunden: **VwGH Ra 2021/09/0040, 26. 3. 2021,
-ECLI:AT:VWGH:2021:RA2021090040.L01** (Rechtssatz): »Durch die rechtzeitige Einleitung des Kommandantenverfahrens wird die
-Verjährungsfrist des § 3 Abs. 1 Z 1 HDG 2014 gewahrt, wenn dieses Verfahren in Folge aufgrund der Erstattung einer Disziplinaranzeige
-gemäß § 62 Abs. 4 HDG 2014 ex lege als eingestellt gilt, weil von einer Kontinuität des einmal eingeleiteten Disziplinarverfahrens
-auszugehen ist …«. Das Modell nimmt das Datum der Einleitung als gegeben hin und rechnet die Kontinuität nicht selbst nach: der
-Rechtssatz betrifft die Einleitung im Kommandantenverfahren, nicht den Wortlaut der Fristen; er ist Auslegung und in der Eingabe
-`einleitung` zu berücksichtigen.
-Weitere Entscheidung zu § 3 (VwGH Ra 2026/09/0024, 13. 5. 2026, ECLI:AT:VWGH:2026:RA2026090024.L05) betrifft die Suspendierung und
-ist hier nicht modelliert.
+Gefunden (VwGH, HDG 2014 § 3): **VwGH Ra 2016/09/0113, 23. 2. 2017, ECLI:AT:VWGH:2017:RA2016090113.L01** und **VwGH Ra 2017/09/0050,
+22. 2. 2018, ECLI:AT:VWGH:2018:RA2017090050.L01** (gleichlautender Rechtssatz): Durch einen rechtskräftig ergangenen und bezüglich der
+Vorwürfe ausreichend konkreten Einleitungsbeschluss wird ungeachtet seiner allfälligen Fehlerhaftigkeit die Verjährungsfrist im
+Disziplinarverfahren wirksam unterbrochen. Das Modell nimmt dies nicht vorweg: `einleitung` ist das Datum, das die Eingabe liefert.
+**VwGH Ra 2021/09/0040, 26. 3. 2021, ECLI:AT:VWGH:2021:RA2021090040.L01** (Rechtssatz): Die rechtzeitige Einleitung des
+Kommandantenverfahrens wahrt die Frist des § 3 Abs 1 Z 1, wenn es ex lege als eingestellt gilt (§ 62 Abs 4); das Modell nimmt das Datum
+der Einleitung als gegeben hin und rechnet die Kontinuität nicht selbst nach.
+Weitere Entscheidung VwGH Ra 2026/09/0024 (13. 5. 2026) betrifft die Suspendierung und ist nicht modelliert. Eine gezielte Abfrage nach
+§ 3 ist nicht gemacht; die Entscheidungen stammen aus der Abfrage des Themas.
 
 ## Befunde
 
 * Die Fristen des § 3 Abs 1 Z 1 und Z 2 sind **kumulativ** („und“): Eine Einleitung ist nur rechtzeitig, wenn sie innerhalb
   beider Fristen liegt (`einleitungRechtzeitig_ja_wenn`).
-* Das Modell antwortet nie `nein`: Hemmung (§ 3 Abs 4), die Verlängerung durch eine strafgerichtliche Frist (§ 3 Abs 3) und eine
-  Verschiebung des Fristendes (siehe unten) können jede Frist verlängern. Eine Frist, die verstrichen ist, ist daher `offen`, nicht
-  `nein`.
+* Die Fristen allein antworten nie `nein`: Hemmung (§ 3 Abs 4), die Verlängerung durch eine strafgerichtliche Frist (§ 3 Abs 3) und
+  eine Verschiebung des Fristendes (siehe unten) können jede Frist verlängern. Eine verstrichene Frist ist daher `offen`, nicht `nein`.
+  Ein `nein` gibt es nur dort, wo der Text eine Voraussetzung nennt, die feststeht: eine Bestrafung vor der Einleitung.
 * Die sechsmonatige Frist (Z 1) entfällt nach § 3 Abs 3 Satz 2, wenn eine längere strafrechtliche Verjährung gilt. Das Modell
   nimmt Abs 3 nicht an; daher bleibt ein Verstoß gegen Z 1 `offen`.
 
@@ -57,11 +57,16 @@ ist hier nicht modelliert.
   Strafverfahren; PVG § 28; EuGH-Vorabentscheidung). Keine Tageszählung, daher `offen`.
 * **Ende der Frist an einem Sonntag oder Feiertag:** § 3 HDG enthält keine Verschiebungsregel. Ob § 903 ABGB für die
   Verjährungsfrist gilt (vgl. ABGB-Modul), ist nicht gerechnet: nach dem rechnerischen Ende ist das Ergebnis `offen`.
-* **§ 3 Abs 2 HDG, Einstellungsfolge:** die Rechtsfolge „gilt als eingestellt“ ist nicht als eigener Ausgang modelliert.
+* **§ 3 Abs 2 HDG, Einstellungsfolge:** die Rechtsfolge ‚gilt als eingestellt‘ ist nicht als eigener Ausgang modelliert.
 * **Vorfassung vom 22. Jänner 2014 bis 8. Juli 2019** (`NOR40160826`): nicht gelesen, Ergebnis `offen`.
-* **Zeitraum 22. März bis 30. April 2020 (COVID-19-Fristenregeln):** § 3 regelt eine Verfolgungsfrist des materiellen Rechts, keine
-  Verfahrensfrist. Nach Lesart wirken die Fristenregeln der COVID-19-Gesetze darauf nicht; das ist nicht am Wortlaut geprüft, und das Modell
-  gibt deshalb nie `nein`, sondern `offen`, wo eine Frist verstrichen ist.
+* **Zeitraum 22. März bis 30. April 2020 (COVID-19-Fristenregeln):** nicht geprüft. Ob die Fristenregeln der COVID-19-Gesetze die
+  Verfolgungsfrist des § 3 berühren, ist an keiner Quelle nachgelesen; das Modell gibt deshalb nie `nein`, sondern `offen`, wo eine Frist
+  verstrichen ist.
+* **Einsatz (§ 82 Abs 1 HDG):** Während eines Einsatzes ist die Einleitung nicht zulässig, und die Frist ist gehemmt. Die Eingabe
+  `einsatz` (§ 79) setzt das Ergebnis auf `offen`, wenn der Einsatz nicht sicher verneint ist. Die Regeln selbst sind nicht modelliert.
+* **Verfahrensfristen (§ 23 HDG, AVG §§ 32 und 33):** Ob die Fristenregeln des AVG für die Frist des § 3 gelten, ist eine offene Lesart;
+  das Modell rechnet nur Kalendertage ohne Verschiebung.
+* **Einleitung mit Wiederaufnahme (§ 36 Abs 6 HDG):** nicht modelliert.
 * **§ 31 HDG (Dienstweg):** die Tage des Dienstweges laufen nicht in die Frist; sie sind als Eingabe nicht modelliert.
 
 ## Fassung und Rechnung
@@ -105,16 +110,23 @@ def einleitungRechtzeitig (kenntnis beendigung einleitung : Datum) : Grundlagen.
       (eingehalten (dreijahresfristEnde beendigung) einleitung)
   else .offen
 
-/-- Bestrafung nach § 3 Abs 2 HDG 2014: nur innerhalb von drei Jahren nach Einleitung. Vor `geltungsbeginn` `offen`. -/
+/-- Bestrafung nach § 3 Abs 2 HDG 2014: nur nach der Einleitung und innerhalb von drei Jahren danach. Bestrafung vor der Einleitung
+    ist `nein` (das Gesetz verlangt die Einleitung als Voraussetzung). Vor `geltungsbeginn` `offen`. -/
 def bestrafungRechtzeitig (einleitung bestrafung : Datum) : Grundlagen.Wertung.Wertung :=
-  if inFassung [einleitung, bestrafung] then eingehalten (bestrafungsfristEnde einleitung) bestrafung
+  if inFassung [einleitung, bestrafung] then
+    if Datum.le einleitung bestrafung then eingehalten (bestrafungsfristEnde einleitung) bestrafung
+    else .nein
   else .offen
 
-/-- Darf wegen der Pflichtverletzung bestraft werden (§ 3 Abs 1 und 2 HDG 2014, Fristen allein)? Antwort `ja`, wenn beide Einleitungsfristen
-    und die Bestrafungsfrist eingehalten sind; sonst `offen`. Das Modell rechnet nicht mit Hemmung oder Abs 3. -/
-def bestrafungZulaessig (kenntnis beendigung einleitung bestrafung : Datum) : Grundlagen.Wertung.Wertung :=
-  Grundlagen.Wertung.Wertung.und (einleitungRechtzeitig kenntnis beendigung einleitung)
-    (bestrafungRechtzeitig einleitung bestrafung)
+/-- Darf wegen der Pflichtverletzung bestraft werden (§ 3 Abs 1 und 2 HDG 2014, Fristen allein)? Eingabe `einsatz` (Pflichtverletzung
+    während eines Einsatzes, § 82 Abs 1): `ja` nur bei festgestelltem `nein` (kein Einsatz) und eingehaltenen Fristen; sonst `offen`.
+    Das Modell rechnet nicht mit Hemmung oder Abs 3. -/
+def bestrafungZulaessig (kenntnis beendigung einleitung bestrafung : Datum) (einsatz : Grundlagen.Wertung.Wertung) :
+    Grundlagen.Wertung.Wertung :=
+  match einsatz with
+  | .nein => Grundlagen.Wertung.Wertung.und (einleitungRechtzeitig kenntnis beendigung einleitung)
+      (bestrafungRechtzeitig einleitung bestrafung)
+  | _ => .offen
 
 /-! ## Beispiele und Sätze -/
 
@@ -132,7 +144,13 @@ example : einleitungRechtzeitig ⟨2019, 7, 8⟩ ⟨2019, 7, 8⟩ ⟨2019, 8, 1�
 
 /-- Beispiel: Kenntnis und Ende am 1. Februar 2021, Einleitung am 1. März 2021, Bestrafung am 1. März 2022 (§ 3 Abs 1 und 2 HDG,
     alle Fristen eingehalten). -/
-example : bestrafungZulaessig ⟨2021, 2, 1⟩ ⟨2021, 2, 1⟩ ⟨2021, 3, 1⟩ ⟨2022, 3, 1⟩ = .ja := by decide
+example : bestrafungZulaessig ⟨2021, 2, 1⟩ ⟨2021, 2, 1⟩ ⟨2021, 3, 1⟩ ⟨2022, 3, 1⟩ .nein = .ja := by decide
+
+/-- Beispiel: Bestrafung vor der Einleitung (1. 1. 2021 bei Einleitung 1. 3. 2021) ist `nein`. -/
+example : bestrafungRechtzeitig ⟨2021, 3, 1⟩ ⟨2021, 1, 1⟩ = .nein := by decide
+
+/-- Beispiel: Einsatz nicht festgestellt `offen`. -/
+example : bestrafungZulaessig ⟨2021, 2, 1⟩ ⟨2021, 2, 1⟩ ⟨2021, 3, 1⟩ ⟨2022, 3, 1⟩ .offen = .offen := by decide
 
 /-- **Satz (nicht-trivial):** Liegt die Einleitung innerhalb beider Fristen des § 3 Abs 1 HDG und sind alle Daten in der Fassung, so antwortet das Modell `ja`. -/
 theorem einleitungRechtzeitig_ja_wenn (kenntnis beendigung einleitung : Datum)
