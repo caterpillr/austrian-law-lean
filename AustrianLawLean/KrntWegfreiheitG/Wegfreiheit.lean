@@ -17,8 +17,14 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abgefragt mit dem Titel ‚Gesetz über die Wegfreiheit im Berglande‘ bei VwGH, LVwG und VfGH: keine Entscheidung mit einem
-Rechtssatz zu diesem Gesetz gefunden (Stand 29. Dezember 2026).
+Abfrage mit der RIS-Norm ‚WegFrG Bergland Krnt 1923‘ (29. 12. 2026):
+
+* **VwGH 13. 2. 1986, 86/06/0009** (ECLI:AT:VWGH:1986:1986060009.X01): zu §§ 4 und 7 (Bestimmtheit, Enteignung); § 2 nicht
+  berührt.
+* **LVwG Kärnten 14. 4. 2021, KLVwG-2483/29/2019** (ECLI:AT:LVWGKA:2021:KLVwG.2483.29.2019): liest § 2 Abs 1 und 2 als Ausnahmen
+  von der Pflicht nach § 1, einen als unentbehrlich oder besonders wichtig festgestellten Weg offen zu halten.
+* **LVwG Kärnten 4. 3. 2020, KLVwG-123/7/2020** (ECLI:AT:LVWGKA:2020:KLVwG.123.7.2020): Feststellungsverfahren nach § 1, nicht
+  modelliert.
 
 ## Geltungsbeginn
 
@@ -28,6 +34,9 @@ Die Bestimmung gilt seit 16. Mai 1923 (LGBl. Nr. 18/1923) und wurde im RIS nicht
 
 ## Annahmen
 
+* **Verhältnis zu § 1:** Nach der Lesart von KLVwG-2483/29/2019 betrifft § 2 Wege, die die Bezirksverwaltungsbehörde nach § 1
+  Abs 2 als unentbehrlich oder besonders wichtig festgestellt hat; die Eingabe zum offenen Privatweg ist so zu verstehen. Für andere
+  Wege sagt das Modell nichts.
 * **Anwendungsbereich:** Die Eingaben sagen, ob der Weg ein Privatweg ist, der dem Touristen- oder Fremdenverkehr offen steht,
   und ob die Sperre aus Rücksicht auf Waldwirtschaft oder Jagd erfolgt. Ist eine dieser Angaben nicht erfüllt, regelt § 2 Abs 1
   die Sperre nicht: das Ergebnis ist offen, nicht nein.

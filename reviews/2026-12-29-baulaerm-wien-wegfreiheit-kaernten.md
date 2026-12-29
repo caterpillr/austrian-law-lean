@@ -76,3 +76,12 @@ Independent review against the RIS texts. All three files compile (exit 0). File
 
 Offen geblieben: Befund 7 (Bewilligung ohne Grund) und Befund 8 (Geltung der Bewilligung für Ort und Zeit) sind als Lesart
 ausgewiesen, nicht entschieden. Befund 15 bleibt als Lesart stehen. Die Prüfblatt-Tabellen fehlen (Schreibvorgang abgelehnt).
+
+## Nachtrag vor der Einreichung (Durchsicht aller Paragraphen)
+
+| Fund | Erledigung |
+|---|---|
+| Arbeit über Mitternacht galt als zulässig | `beruehrtNachtzeit` erfasst `ende < beginn`; Beispiel ergänzt |
+| Rechtsprechung zum Kärntner Gesetz fehlte | VwGH 86/06/0009, KLVwG-2483/29/2019 und KLVwG-123/7/2020 im Kopf; Verhältnis zu § 1 genannt |
+| § 3 Abs 7 falsch begründet, Einstellung nach § 5 fehlte | Abschnitt „Nicht modelliert“ berichtigt |
+| Fragen zu 5.30 und 6.00 Uhr zu weit formuliert | Antworten eingeschränkt |

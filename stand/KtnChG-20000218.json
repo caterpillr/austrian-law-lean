@@ -16,7 +16,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-29",
       "dateien": [
-        "AustrianLawLean/Grundlagen/LandesChancengleichheit.lean",
+        "AustrianLawLean/KtnChancG/Verlegung.lean",
         "AustrianLawLean/KtnChancG/Leistungen.lean"
       ]
     },

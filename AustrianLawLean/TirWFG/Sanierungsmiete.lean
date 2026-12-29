@@ -28,18 +28,38 @@ Zitate (wörtlich, Auszüge in „…“):
 
 ## Rechtsprechung
 
-Für § 28 wurde keine eigene Abfrage gemacht.
+Abfrage „TWFG §28“ (Justiz, 29. 12. 2026): ein Rechtssatz.
+
+* **OGH 14. 1. 2021, 5 Ob 10/20m, RS0133478** (ECLI:AT:OGH0002:2021:RS0133478): »Eine wirksame Vereinbarung nach § 28 Abs 2 TWFG ist
+  erst nach Prüfung des Förderungsbegehrens durch das Land möglich.«
+
+## Spannungen
+
+### Drei Viertel allein genügen nicht, wenn das Land das Förderungsbegehren noch nicht geprüft hat
+**Art:** Ergänzung
+
+**Wortlaut:** § 28 Abs 2 TWFG 1991 „wenn der Vereinbarung mindestens drei Viertel der Mieter des Gebäudes, berechnet nach der Anzahl der
+im Zeitpunkt des Abschlusses der Vereinbarung vermieteten Mietgegenstände, zustimmen“ (LTI40034915)
+
+**Rechtsprechung:** OGH 5 Ob 10/20m, 14. 1. 2021, RS0133478: »Eine wirksame Vereinbarung nach § 28 Abs 2 TWFG ist erst nach Prüfung des
+Förderungsbegehrens durch das Land möglich.«
+
+**Modell:** folgt dem Rechtssatz (`nachPruefungDurchDasLand`, Satz `vor_pruefung_keine_bindung`).
 
 ## Befunde
 
 * **Drei Viertel der vermieteten Mietgegenstände genügen, gezählt beim Abschluss** (`drei_viertel_genau`): Bei 8 Mietgegenständen reichen 6,
   5 nicht.
 * **Die Bindung aller braucht auch eine Aufteilung nach den Gesamtkosten** (`ohne_aufteilung_keine_bindung`).
+* **Vor der Prüfung des Förderungsbegehrens durch das Land bindet die Mehrheit niemanden sonst** (`vor_pruefung_keine_bindung`,
+  RS0133478).
 
 ## Annahmen und Lesarten
 
 * Abs 3: Sind mehrere im Wesentlichen selbständige Trakte vorhanden und das Vorhaben nur für einen, zählen die Mietgegenstände dieses Trakts;
   der Aufrufer nennt die Zahl des betroffenen Trakts.
+* `some false` heißt: Die Vereinbarung bindet nicht alle Mieter über Abs 2. Haben alle zugestimmt, ist jeder schon an seine eigene
+  Vereinbarung gebunden (Abs 1, nicht modelliert); fehlen dann Voraussetzungen des Abs 2, ist das Ergebnis `none`.
 * Die Zahl der zustimmenden Mieter wird wie im Text nach vermieteten Mietgegenständen gezählt, nicht nach Personen.
 
 * Abs 4: „unter Berücksichtigung“ der Reserve wird als voller Abzug von den Kosten gerechnet.
@@ -81,6 +101,8 @@ structure Vereinbarung where
   zustimmend : Nat
   /-- Alle Mieter werden entsprechend der Aufteilung der Gesamtkosten belastet. -/
   belastungNachAufteilung : Bool
+  /-- RS0133478: Abgeschlossen erst nach Prüfung des Förderungsbegehrens durch das Land. -/
+  nachPruefungDurchDasLand : Bool
 
 /-- § 28 Abs 2: Sind alle Mieter gebunden? `none`, wenn die Angaben unmöglich sind (mehr Zustimmungen als Mietgegenstände, keiner
     vermietet), ohne geförderte Sanierung, bei alter Förderung (§ 28 sagt dazu nichts) oder vor dem 1. Jänner 2014.
@@ -88,9 +110,12 @@ structure Vereinbarung where
     @key 20000205/p28/abs3/satz1 -/
 def alleGebunden (v : Vereinbarung) : Option Bool :=
   if Datum.lt v.stichtag fassung28 || v.altesGesetz || !v.sanierungGefoerdert || v.vermietet == 0 || decide (v.vermietet < v.zustimmend) then none
-  else some (v.vorhabenLitAbisE && v.gemeinsameTeile && decide (3 * v.vermietet ≤ 4 * v.zustimmend) && v.belastungNachAufteilung)
+  else
+    let bindet := v.vorhabenLitAbisE && v.gemeinsameTeile && decide (3 * v.vermietet ≤ 4 * v.zustimmend) &&
+      v.belastungNachAufteilung && v.nachPruefungDurchDasLand
+    if !bindet && v.zustimmend == v.vermietet then none else some bindet
 
-/-- § 28 Abs 4 Satz 1: Obergrenze der Erhöhung in Cent: die Kosten abzüglich der Mietzinsreserve bzw. Rückstellung, nie unter 0; `none` vor
+/-- § 28 Abs 4 Satz 1: Obergrenze der Erhöhung in Cent: die Kosten abzüglich der Mietzinsreserve bzw. Rückstellung, nie unter 0 (setzt eine Vereinbarung nach Abs 1 oder 2 voraus); `none` vor
     dem 1. Jänner 2014.
     @key 20000205/p28/abs4 -/
 def erhoehungHoechstens (stichtag : Datum) (kostenCent reserveCent : Nat) : Option Nat :=
@@ -99,7 +124,7 @@ def erhoehungHoechstens (stichtag : Datum) (kostenCent reserveCent : Nat) : Opti
 /-- Acht Mietgegenstände, sechs stimmen zu. -/
 def musterVereinbarung : Vereinbarung :=
   { sanierungGefoerdert := true, altesGesetz := false, stichtag := ⟨2026, 3, 1⟩, vorhabenLitAbisE := true, gemeinsameTeile := true, vermietet := 8, zustimmend := 6,
-    belastungNachAufteilung := true }
+    belastungNachAufteilung := true, nachPruefungDurchDasLand := true }
 
 /-- Genau drei Viertel binden, einer weniger nicht. -/
 theorem drei_viertel_genau :
@@ -114,12 +139,35 @@ theorem mehr_zustimmung_bindet (v : Vereinbarung) (z : Nat) (h : v.zustimmend �
   · rename_i hc
     simp only [Bool.or_eq_true, not_or, decide_eq_true_eq] at hc
     have h3 : ¬ v.vermietet < z := by omega
-    simp only [hc.1.1, hc.1.2, h3, decide_false, Bool.or_false, ite_false, Bool.false_eq_true, Option.some.injEq,
-      Bool.and_eq_true, decide_eq_true_eq] at hb ⊢
-    exact ⟨⟨⟨hb.1.1.1, hb.1.1.2⟩, by omega⟩, hb.2⟩
+    have hbind : (v.vorhabenLitAbisE && v.gemeinsameTeile && decide (3 * v.vermietet ≤ 4 * v.zustimmend) &&
+        v.belastungNachAufteilung && v.nachPruefungDurchDasLand) = true := by
+      dsimp only at hb
+      split at hb
+      · contradiction
+      · exact Option.some.inj hb
+    simp only [Bool.and_eq_true, decide_eq_true_eq] at hbind
+    have h4 : 3 * v.vermietet ≤ 4 * z := by omega
+    have hbind' : (v.vorhabenLitAbisE && v.gemeinsameTeile && decide (3 * v.vermietet ≤ 4 * z) &&
+        v.belastungNachAufteilung && v.nachPruefungDurchDasLand) = true := by
+      simp [hbind.1.1.1.1, hbind.1.1.1.2, hbind.1.2, hbind.2, h4]
+    have hc' : ¬ (Datum.lt v.stichtag fassung28 || v.altesGesetz || !v.sanierungGefoerdert || v.vermietet == 0 ||
+        decide (v.vermietet < z)) = true := by
+      simp only [Bool.or_eq_true, not_or, decide_eq_true_eq]
+      exact ⟨hc.1, h3⟩
+    dsimp only
+    rw [ite_eq_right hc', hbind']
+    simp
 
 /-- Ohne Belastung aller Mieter nach der Aufteilung der Gesamtkosten bindet die Vereinbarung nicht alle. -/
 theorem ohne_aufteilung_keine_bindung (v : Vereinbarung) (h : v.belastungNachAufteilung = false) : alleGebunden v ≠ some true := by
+  unfold alleGebunden
+  split
+  · simp
+  · simp [h]
+
+/-- Rechtsprechungssatz (RS0133478, ECLI:AT:OGH0002:2021:RS0133478): Ohne vorherige Prüfung durch das Land bindet die
+    Vereinbarung nicht alle, gleich wie viele zustimmen. -/
+theorem vor_pruefung_keine_bindung (v : Vereinbarung) (h : v.nachPruefungDurchDasLand = false) : alleGebunden v ≠ some true := by
   unfold alleGebunden
   split
   · simp
@@ -142,5 +190,9 @@ example : alleGebunden { musterVereinbarung with sanierungGefoerdert := false } 
 
 example : erhoehungHoechstens ⟨2026, 1, 1⟩ 100000 30000 = some 70000 ∧ erhoehungHoechstens ⟨2026, 1, 1⟩ 100000 100000 = some 0 ∧
     erhoehungHoechstens ⟨2026, 1, 1⟩ 100000 130000 = some 0 ∧ erhoehungHoechstens ⟨2013, 12, 31⟩ 1 0 = none := by decide
+
+example : alleGebunden { musterVereinbarung with nachPruefungDurchDasLand := false } = some false ∧
+    alleGebunden { musterVereinbarung with zustimmend := 8 } = some true ∧
+    alleGebunden { musterVereinbarung with zustimmend := 8, vorhabenLitAbisE := false } = none := by decide
 
 end AustrianLawLean.TirWFG.Sanierungsmiete

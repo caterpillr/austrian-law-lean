@@ -239,7 +239,8 @@ inductive Zeitraum where
   deriving DecidableEq, Repr
 
 /-- § 19 Abs 5: Darf von diesem Zeitraum ausgegangen werden? Eine Befugnis, keine Pflicht: `some true` heißt nur, dass Abs 5 ihn nicht
-    ausschließt. Die letzten drei Monate nennt Abs 5 nur für Nachweise nach Abs 4 lit a; für andere sagt er nichts (`none`).
+    ausschließt. Abs 5 nennt beide Zeiträume nur für Nachweise nach Abs 4 lit a und b; `nachweisNachLitA` trennt die drei Monate (nur
+    lit a). Für die drei Jahre ist vorausgesetzt, dass ein Nachweis nach lit a oder b vorliegt.
     @key p19/abs5 -/
 def zeitraumZulaessig (z : Zeitraum) (nachweisNachLitA fuerBeihilfe notwendig : Bool) : Option Bool :=
   if z == .letzteDreiMonate && !nachweisNachLitA then none
@@ -247,7 +248,7 @@ def zeitraumZulaessig (z : Zeitraum) (nachweisNachLitA fuerBeihilfe notwendig : 
 
 /-! ## Zusicherung (§ 20) -/
 
-/-- § 20 Abs 3: Höchstbetrag der zusätzlichen Rückzahlung bei Wohnungen für Dienstnehmer („bis zur halben Höhe“); `none` vor dem
+/-- § 20 Abs 3 (`stichtag`: Tag der Zusicherung): Höchstbetrag der zusätzlichen Rückzahlung bei Wohnungen für Dienstnehmer („bis zur halben Höhe“); `none` vor dem
     1. Juli 2012 oder wenn nicht alle drei Voraussetzungen vorliegen: Wohnung für Dienstnehmer, Kündigung oder Fälligstellung, wegen
     zweckwidriger Verwendung.
     @key p20/abs3 -/

@@ -1,10 +1,10 @@
 import AustrianLawLean.KtnChancG.Leistungen
-import AustrianLawLean.Grundlagen.LandesChancengleichheit
+import AustrianLawLean.KtnChancG.Verlegung
 
 /-!
 # Fragen: Chancengleichheit für Menschen mit Behinderung in Kärnten
 
-Beispielfragen an `KtnChancG.Leistungen` und `LandesChancengleichheit`. Die Antworten gelten im Modell (Fassung am
+Beispielfragen an `KtnChancG.Leistungen` und `KtnChancG.Verlegung`. Die Antworten gelten im Modell (Fassung am
 29. Dezember 2026; Beträge in Cent). Keine Rechtsauskunft. Siehe README.
 -/
 
@@ -20,14 +20,15 @@ theorem frage_kchg_mindestbetrag :
     AustrianLawLean.KtnChancG.mindestbetrag ⟨2025, 6, 1⟩ 400 = some .nein := by
   decide
 
-/-- **Frage (Kärnten):** Ich ziehe am 10. Mai 2027 aus Kärnten nach Tirol und arbeite auf einem Einzelarbeitsplatz. Tirol zahlt erst ab
-1. Dezember 2027. Bekomme ich bis dahin noch Hilfe in Kärnten?
-    **Antwort:** Ja, bis einschließlich 9. November 2027. Die Leistung läuft höchstens sechs Monate weiter, wenn das andere Land
-    erst danach leistet und Gegenseitigkeit besteht (§ 5 Abs 9 und 13 K-ChG). -/
+/-- **Frage (Kärnten):** Ich arbeite auf einem Einzelarbeitsplatz in geschützter Arbeit und ziehe am 10. Mai 2027 nach Tirol; der
+Umzug ist nicht durch die Leistung bedingt, Gegenseitigkeit besteht. Tirol zahlt erst ab 1. Dezember 2027. Wie lange zahlt
+Kärnten noch?
+    **Antwort:** Nur bis einschließlich 10. November 2027: höchstens weitere sechs Monate (§ 5 Abs 9 und 13 K-ChG; Zählung als
+    Lesart). Vom 11. bis 30. November zahlt nach diesem Gesetz niemand aus Kärnten. -/
 theorem frage_kchg_verlegung :
-    LandesChancengleichheit.wegzug ⟨2023, 5, 1⟩ ⟨2027, 5, 10⟩
+    AustrianLawLean.KtnChancG.Verlegung.wegzug ⟨2023, 5, 1⟩ ⟨2027, 5, 10⟩
       ⟨⟨2027, 5, 10⟩, some ⟨2027, 12, 1⟩, true, .nein, .ja⟩ =
-    some (.bisTag ⟨2027, 11, 9⟩) := by
+    some (.bisTag ⟨2027, 11, 10⟩) := by
   decide
 
 end AustrianLawLean.Fragen.ChancengleichheitLaender

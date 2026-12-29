@@ -23,13 +23,13 @@ theorem frage_nachts_21_uhr :
   decide
 
 /-- **Frage:** Eine Baustelle in Wien beginnt um 5.30 Uhr früh. Ist das erlaubt?
-    **Antwort:** Nein, wenn keine Ausnahme vorliegt. Um 5.30 Uhr ist die Nachtzeit noch nicht vorbei; die Arbeit berührt sie, und das Verbot gilt für die ganze Arbeit (§ 4 Abs 1 Wr BaulärmG). -/
+    **Antwort:** Nein, wenn keine Ausnahme vorliegt. Um 5.30 Uhr ist die Nachtzeit noch nicht vorbei; in den Nachtstunden ist die Bauarbeit verboten, so wie geplant darf sie also nicht stattfinden (§ 4 Abs 1 Wr BaulärmG). -/
 theorem frage_beginn_530 :
     nachtarbeitStehtNichtEntgegen ⟨330, 400, false, nein, nein, nein⟩ = nein := by
   decide
 
 /-- **Frage:** Eine Baustelle in Wien beginnt um 6.00 Uhr früh. Darf sie beginnen?
-    **Antwort:** Ja, nach dem Wortlaut endet die Nachtzeit um 6.00 Uhr früh (§ 4 Abs 1 Wr BaulärmG). Ob die Minute 6.00 Uhr selbst noch zur Nacht zählt, sagt der Text nicht ausdrücklich. -/
+    **Antwort:** Ja, was die Nachtregel betrifft: Nach dem Wortlaut endet die Nachtzeit um 6.00 Uhr früh (§ 4 Abs 1 Wr BaulärmG); andere Vorschriften des Gesetzes und eine Einstellung durch die Behörde können entgegenstehen. Ob die Minute 6.00 Uhr selbst noch zur Nacht zählt, sagt der Text nicht ausdrücklich. -/
 theorem frage_beginn_sechs_uhr :
     nachtarbeitStehtNichtEntgegen ⟨360, 400, false, nein, nein, nein⟩ = ja := by
   decide

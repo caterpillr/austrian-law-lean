@@ -48,3 +48,13 @@ und die beiden Antworten um einen Tag nachziehen; in NÖ ein Grenzbeispiel an ei
 | Klasse 4: `schadenFristEingehalten` mit Nachweis nach verpasster Frist | Gewollt (§ 23 Abs 2 Satz 2); Doku unverändert. |
 | Klasse 4: Eingang oder Absendung | Offen; Eingabe ist der Tag des Einlangens (Lesart, im Kopf benannt, Stmk-Anmeldung ebenso). |
 | Klasse 4: NÖ-Frage „Bis wann“ beginnt mit „Ja“ | Gewollt: Antwort beginnt mit Ja, Frist nennt den Tag. |
+
+## Nachtrag vor der Einreichung (Durchsicht aller Paragraphen)
+
+| Fund | Erledigung |
+|---|---|
+| NÖ § 10 Abs 2: Entschädigung auch für die Duldung von Signalanlagen | Docstring von `anspruch` und Befund erfassen den Fall |
+| NÖ § 17 Abs 5: kostenlose Überlassung | Docstring von `anspruch` und Befund nennen die Ausnahme |
+| Kopf der NÖ-Strafen nennt „interne Notfallpläne“ | berichtigt |
+| Wien: VfGH nicht abgefragt | aus den Köpfen gestrichen |
+| Wien `gerichtsweg` ohne Verschiebung am freien Tag | als Lesart benannt |

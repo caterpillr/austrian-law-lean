@@ -51,7 +51,9 @@ nicht untersucht.
 
 Abgefragt am 29. Dezember 2026: `ris.py judikatur "FlVfLG Krnt 1979 §N" --gericht Vwgh` für § 11, § 17, § 20a und § 20b: je
 0 Rechtssätze; für § 116: fünf, davon zu § 116 Abs 2 die Rechtssätze zu VwGH 2012/07/0114
-(ECLI:AT:VWGH:2013:2012070114.X01 und .X02: Grundlage eines Stundensatzes, Sachverständige), keiner zur Frist. LVwG Kärnten
+(ECLI:AT:VWGH:2013:2012070114.X01 und .X02: Grundlage eines Stundensatzes, Sachverständige), keiner zur Frist. Die Rechtssätze zu VwGH 87/07/0074 und 87/07/0075 (ECLI:AT:VWGH:1987:1987070074.X01) begrenzen § 116:
+Bürgerlichrechtliche Nutzungsentgelte und deren Verzugszinsen sind keine Kosten im Sinn des § 116 in Verbindung mit § 114;
+die Regeln hier gelten für Kostenbeiträge. LVwG Kärnten
 6. Februar 2025, KLVwG-S4-2289/11/2024, wendet § 116 Abs 2 auf einen rechtzeitigen Antrag an, ohne die Frist auszulegen. Abgefragt auch `--gericht Lvwg --text`: LVwG
 Kärnten 5. März 2018 zur Frist (siehe `## Spannungen`).
 
@@ -62,7 +64,7 @@ Kärnten 5. März 2018 zur Frist (siehe `## Spannungen`).
 
 **Wortlaut:** § 116 Abs 2 Satz 2: „Die Entscheidung kann von der Partei bei der Agrarbehörde binnen zwei Wochen nach Zustellung der Zahlungsaufforderung beantragt werden.“ (`LKT12000665`)
 
-**Rechtsprechung:** LVwG Kärnten 5. März 2018, KLVwG-S4-2066/6/2017, ECLI:AT:LVWGKA:2018:KLVwG.S4.2066.6.2017: »Das Antragsrecht ist grundsätzlich mit zwei Wochen befristet; nachdem die Behörde in ihrem Schriftverkehr keine förmlichen Verbesserungsaufträge«
+**Rechtsprechung:** LVwG Kärnten 5. März 2018, KLVwG-S4-2066/6/2017, ECLI:AT:LVWGKA:2018:KLVwG.S4.2066.6.2017: »Das Antragsrecht ist grundsätzlich mit zwei Wochen befristet; nachdem die Behörde in ihrem Schriftverkehr keine förmlichen Verbesserungsaufträge (vgl. § 13 Abs. 3 AVG) erteilt und keine Fristen gesetzt hat, ist wohl der letztlich erst 1 ½ Monate später eingebrachte, dezidiert so bezeichnete, Antrag noch als rechtzeitig zu werten gewesen«
 
 **Modell:** `zahlungsstreitAntrag` folgt dem Wortlaut; war der Schriftverkehr der Behörde unklar, antwortet es statt `nein` mit `offen`.
 
@@ -79,13 +81,16 @@ Kärnten 5. März 2018 zur Frist (siehe `## Spannungen`).
 
 * § 11 Abs 1 Satz 3 zweiter Halbsatz und Satz 4 (Nachrücken des Ersatzmanns, Gültigkeit früherer Beschlüsse), Abs 2 lit a,
   b (Ausschreibung, Wahlkörper, Wahlleitung), Abs 3 (Aufgaben).
-* § 17 Abs 3 Satz 1 wird nur als Tatsache geführt (`ausgeschlossenAbs3`), Abs 4 (wer die Entschädigung trägt) nicht.
+* § 17 Abs 3 Satz 1 wird nur als Tatsache geführt (`ausgeschlossenAbs3`), Abs 4 Satz 1 und 2 (wer die Entschädigung trägt) nicht.
+* § 45 Z 3: Bei der Flurbereinigung gibt es keinen Vorstand; Wahl und Genehmigungsfiktion betreffen nur die Zusammenlegung.
+* Übergangsbestimmungen zu §§ 20a, 20b (nicht auf Verfahren mit abgeschlossenem Planverfahren) und zu § 20b Abs 8 bis 10
+  (auf noch nicht abgeschlossene Verfahren).
 * § 20a Abs 5 und 6, § 20b Abs 1, 2, 6, 8 und 9 (Inhalt der Erklärung, Beteiligte, Parteistellung).
 * Die Aufforderung der Parteien nach § 17 Abs 5 Satz 2: Das Gesetz knüpft daran keine Folge für die Frist.
 * § 116 Abs 1 und 4 (Mahnung, Vollstreckung), die Höhe der Zinsen.
 -/
 
--- Modultabelle: § 11 Abs 1, 2, 4, § 17 Abs 2, 3, 5, § 20a Abs 4, § 20b Abs 3 bis 7, 10, § 116 Abs 2, 3 K-FLG | `ktnflg_schweigen_genehmigt`, `antrag17_grenze`, `ohne_antrag_uebergang`, `stellungnahme_band`
+-- Modultabelle: § 11 Abs 1, 2, 4, § 17 Abs 2, 3, 5, § 20a Abs 4, § 20b Abs 3 bis 5, 7, 10, § 116 Abs 2, 3 K-FLG | `ktnflg_schweigen_genehmigt`, `antrag17_grenze`, `ohne_antrag_uebergang`, `stellungnahme_band`
 
 namespace AustrianLawLean.KtnFLG.Fristen
 
@@ -102,7 +107,8 @@ def seit2014 : Datum := ⟨2014, 1, 1⟩
 /-! ## Wahl des Vorstands (§ 11 Abs 1 und 2) -/
 
 /-- § 11 Abs 2 lit c: Jedes Mitglied hat eine Stimme, Miteigentümer haben gemeinsam eine. `alleineigentuemer` zählt die
-Alleineigentümer, `gemeinschaften` die Miteigentümergemeinschaften (die Zahl ihrer Köpfe ist unerheblich). -/
+Alleineigentümer, `gemeinschaften` die Miteigentümergemeinschaften (die Zahl ihrer Köpfe ist unerheblich). Annahme: Niemand ist in
+beiden Zahlen enthalten; wer allein und zugleich als Miteigentümer beteiligt ist, hat als Mitglied nur eine Stimme. -/
 def stimmen (alleineigentuemer gemeinschaften : Nat) : Nat := alleineigentuemer + gemeinschaften
 
 /-- Ergebnis zwischen zwei Bewerbern um den letzten Sitz. -/
@@ -244,12 +250,14 @@ def entschaedigung17 (g : Gegenstand) (vereinbart ausgeschlossenAbs3 : Bool) (an
     | .nein => if g == .baeume || g == .bestandteile then .entschaedigungslos else .nichtGeregelt
 
 /-- § 17 Abs 2 lit b: Der neue Eigentümer hat die Gegenstände der lit b und die Belastungen der lit c und e zu
-übernehmen (mangels anderer Vereinbarung). Zu lit a und d sagt lit b nichts. -/
+übernehmen (mangels anderer Vereinbarung). Gegenstände der lit d muss er nicht übernehmen: Was er „nicht übernehmen will“,
+beseitigt die Gemeinschaft (Abs 4 Satz 3). Zu lit a sagt das Gesetz dazu nichts. -/
 def neuerEigentuemerUebernimmt (g : Gegenstand) (vereinbart : Bool) : Wertung :=
   if vereinbart then .offen
   else match g with
     | .baeume | .belastungen | .vorrichtungen => .ja
-    | .voruebergehend | .bestandteile => .offen
+    | .bestandteile => .nein
+    | .voruebergehend => .offen
 
 /-! ## Umweltverträglichkeitsprüfung (§§ 20a, 20b) -/
 
@@ -277,23 +285,26 @@ def stellungnahme4Wochen (fertigstellung zugang tag : Datum) : Wertung :=
 
 /-- § 20b Abs 4 Satz 3: Schriftliche Stellungnahme von jedermann innerhalb der Auflagefrist. `beginn` und `ende` sind
 erster und letzter Tag der Auflage. Eine nicht schriftliche oder verfrühte Stellungnahme ist `nein`; eine Auflage von weniger
-als sechs Wochen ist `offen`, ebenso eine Auflage, die den Zeitraum vom 22. März bis 30. April 2020 berührt. Endet die
+als sechs Wochen ist `offen`. Berührt die Auflage den Zeitraum vom 22. März bis 30. April 2020, bleibt eine rechtzeitige
+Stellungnahme rechtzeitig, eine sonst verspätete ist `offen`. Vor der Fassung 2014 ist alles `offen`. Endet die
 Auflage an einem freien Tag, wird mit beiden Regeln gerechnet (`GrundverkehrFrist.endeAvgOderArt5`, **Lesart**). -/
 def stellungnahmeAuflage (beginn ende tag : Datum) (schriftlich : Bool) : Wertung :=
-  if !schriftlich || Datum.lt tag beginn then .nein
-  else if Datum.lt beginn seit2014 || ende.jahr < 2000 || ende.toTag - beginn.toTag + 1 < 42 then .offen
-  else if GrundverkehrFrist.beruehrt2020 beginn ende then .offen
+  if Datum.lt beginn seit2014 then .offen
+  else if !schriftlich || Datum.lt tag beginn then .nein
+  else if ende.jahr < 2000 || ende.toTag - beginn.toTag + 1 < 42 then .offen
+  else if GrundverkehrFrist.beruehrt2020 beginn ende then
+    (if (GrundverkehrFrist.endeAvgOderArt5 ende).rechtzeitig tag.toTag = .ja then .ja else .offen)
   else (GrundverkehrFrist.endeAvgOderArt5 ende).rechtzeitig tag.toTag
 
 /-- § 20b Abs 10 Satz 1: Eine Umweltorganisation darf Umweltschutzvorschriften geltend machen, soweit sie während der
 Auflagefrist schriftliche Einwendungen erhoben hat. `parteistellung` ist die Anerkennung nach Abs 8. -/
-def umweltorganisationRuegt (parteistellung : Bool) (einwendungInDerFrist : Wertung) : Wertung :=
-  (Wertung.ofBool parteistellung).und einwendungInDerFrist
+def umweltorganisationRuegt (stichtag : Datum) (parteistellung : Bool) (einwendungInDerFrist : Wertung) : Wertung :=
+  if Datum.lt stichtag seit2014 then .offen else (Wertung.ofBool parteistellung).und einwendungInDerFrist
 
 /-- § 20b Abs 5 Satz 1: Vor Abschluss der UVP darf der Plan nicht erlassen werden. `ja` heißt nur, dass diese Vorschrift
 nicht entgegensteht. -/
-def planNichtGesperrt (uvpPflichtig : Wertung) (abgeschlossen : Bool) : Wertung :=
-  if abgeschlossen then .ja else uvpPflichtig.nicht
+def planNichtGesperrt (stichtag : Datum) (uvpPflichtig : Wertung) (abgeschlossen : Bool) : Wertung :=
+  if Datum.lt stichtag seit2014 then .offen else if abgeschlossen then .ja else uvpPflichtig.nicht
 
 /-- § 20b Abs 7: Der fertige Plan liegt mindestens zwei Wochen (14 Tage) auf. -/
 def planauflageGenuegt (stichtag : Datum) (tage : Nat) : Wertung :=
@@ -322,7 +333,7 @@ def zinsenBerechenbar (rueckstaendig : Bool) (zahlungstermin tag : Datum) : Bool
 theorem miteigentum_eine_stimme (a g : Nat) : stimmen a (g + 1) = stimmen (a + 1) g := by
   unfold stimmen; omega
 
-/-- § 11 Abs 2 lit d: Die Reihenfolge der Bewerber ist gleichgültig: Gewinnt der erste, gewinnt nach Vertauschen der zweite. -/
+/-- § 11 Abs 2 lit d, ohne Stichwahl: Gewinnt der erste, gewinnt nach Vertauschen der zweite. -/
 theorem wahl_tausch (a b : Nat) (h : wahl a b none = .erster) : wahl b a none = .zweiter := by
   unfold wahl at h ⊢
   split at h
@@ -347,7 +358,7 @@ example : neubestellung .ja false .nein = .neuwahl ∧ neubestellung .nein true 
     ∧ neubestellung .offen false .nein = .offen := by decide
 
 /-- Beispiele zu § 17 Abs 2 lit b. -/
-example : neuerEigentuemerUebernimmt .baeume false = .ja ∧ neuerEigentuemerUebernimmt .bestandteile false = .offen
+example : neuerEigentuemerUebernimmt .baeume false = .ja ∧ neuerEigentuemerUebernimmt .bestandteile false = .nein
     ∧ neuerEigentuemerUebernimmt .baeume true = .offen := by decide
 
 /-- Ein einziger Versagungsgrund genügt, auch wenn die anderen offen sind. -/
@@ -427,7 +438,8 @@ theorem auflage_stellungnahme :
     ∧ stellungnahmeAuflage ⟨2026, 9, 1⟩ ⟨2026, 10, 12⟩ ⟨2026, 10, 13⟩ true = .nein
     ∧ stellungnahmeAuflage ⟨2026, 9, 1⟩ ⟨2026, 10, 12⟩ ⟨2026, 9, 1⟩ false = .nein
     ∧ stellungnahmeAuflage ⟨2026, 9, 1⟩ ⟨2026, 10, 11⟩ ⟨2026, 9, 2⟩ true = .offen
-    ∧ stellungnahmeAuflage ⟨2020, 3, 2⟩ ⟨2020, 4, 30⟩ ⟨2020, 3, 3⟩ true = .offen
+    ∧ stellungnahmeAuflage ⟨2020, 3, 2⟩ ⟨2020, 4, 30⟩ ⟨2020, 3, 3⟩ true = .ja
+    ∧ stellungnahmeAuflage ⟨2020, 3, 2⟩ ⟨2020, 4, 30⟩ ⟨2020, 6, 30⟩ true = .offen
     ∧ stellungnahmeAuflage ⟨2020, 3, 2⟩ ⟨2020, 4, 30⟩ ⟨2020, 3, 3⟩ false = .nein := by decide +kernel
 
 /-- Endet die Auflage an einem Samstag (17. Oktober 2026), ist eine Stellungnahme am Montag rechtzeitig, am Dienstag
@@ -437,9 +449,11 @@ theorem ktnflg_auflage_wochenende :
     ∧ stellungnahmeAuflage ⟨2026, 9, 5⟩ ⟨2026, 10, 17⟩ ⟨2026, 10, 20⟩ true = .nein := by decide +kernel
 
 /-- Beispiele zu § 20b Abs 5, 7 und 10. -/
-example : umweltorganisationRuegt true .ja = .ja ∧ umweltorganisationRuegt false .ja = .nein
-    ∧ umweltorganisationRuegt true .offen = .offen ∧ planNichtGesperrt .ja false = .nein
-    ∧ planNichtGesperrt .ja true = .ja ∧ planNichtGesperrt .nein false = .ja ∧ planNichtGesperrt .offen false = .offen
+example : umweltorganisationRuegt ⟨2026, 9, 1⟩ true .ja = .ja ∧ umweltorganisationRuegt ⟨2026, 9, 1⟩ false .ja = .nein
+    ∧ umweltorganisationRuegt ⟨2026, 9, 1⟩ true .offen = .offen ∧ umweltorganisationRuegt ⟨2013, 9, 1⟩ true .ja = .offen
+    ∧ planNichtGesperrt ⟨2026, 9, 1⟩ .ja false = .nein ∧ planNichtGesperrt ⟨2026, 9, 1⟩ .ja true = .ja
+    ∧ planNichtGesperrt ⟨2026, 9, 1⟩ .nein false = .ja ∧ planNichtGesperrt ⟨2026, 9, 1⟩ .offen false = .offen
+    ∧ planNichtGesperrt ⟨2013, 9, 1⟩ .nein false = .offen
     ∧ planauflageGenuegt ⟨2026, 9, 1⟩ 14 = .ja ∧ planauflageGenuegt ⟨2026, 9, 1⟩ 13 = .nein
     ∧ planauflageGenuegt ⟨2013, 9, 1⟩ 14 = .offen := by decide +kernel
 

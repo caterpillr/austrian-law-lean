@@ -27,7 +27,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abfragen am 29. Dezember 2026 beim RIS nach ‚Wiener Katastrophenhilfe- und Krisenmanagementgesetz‘ (Rechtssätze und Entscheidungstexte bei
-VwGH, Landesverwaltungsgerichten, VfGH und Justiz) ohne Treffer. Das Modul stützt sich auf keine Entscheidung.
+VwGH, Landesverwaltungsgerichten, Justiz) ohne Treffer. Das Modul stützt sich auf keine Entscheidung.
 
 ## Befunde
 
@@ -37,7 +37,7 @@ VwGH, Landesverwaltungsgerichten, VfGH und Justiz) ohne Treffer. Das Modul stüt
 * **Ende der sechs Monate (`schadenFristEingehalten`, `gerichtsweg`)**: Das Ende ist der gleichnamige Tag im sechsten Monat danach (`Datum.plusMonate`),
   ein freier Endtag rückt nach `antragsfrist` (§ 33 Abs 2 AVG oder Art 5 EuFrÜb). Lesart: Das Landesgesetz ordnet die Verschiebung nicht ausdrücklich
   an. Berührt die Frist die Zeit vom 22. März bis 30. April 2020, ist das Ergebnis bis zum verlängerten Ende `offen` (COVID-19-VwBG § 2).
-* **Gericht nur ohne Einigung nach sechs Monaten (`gerichtsweg`)**: Der Gerichtsweg setzt voraus, dass keine Vereinbarung zustande kommt. Ohne Einigung
+* **Gericht nur ohne Einigung nach sechs Monaten (`gerichtsweg`)** (ein bloßer Zeitablauf: der Endtag rückt hier nicht, Lesart): Der Gerichtsweg setzt voraus, dass keine Vereinbarung zustande kommt. Ohne Einigung
   und bis einschließlich zum Endtag der sechs Monate ist das Ergebnis `offen`, weil noch eine Einigung möglich ist; eine Einigung schließt den Gerichtsweg aus.
 * **Schaden muss nachweisbar sein (§ 18)**: Der Anspruch für Schäden nach § 18 setzt einen nachweisbaren Schaden voraus. Das Modell prüft das nicht
   (Eingabe, nicht modelliert).

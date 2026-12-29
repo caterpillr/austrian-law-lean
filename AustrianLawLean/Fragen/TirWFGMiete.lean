@@ -43,7 +43,8 @@ theorem frage_grundkosten_2015 :
 
 /-- **Frage:** Ihr Vermieter in Tirol will nach einer geförderten Sanierung die Miete erhöhen. Sechs von acht Mietern stimmen zu. Sind Sie gebunden?
 **Antwort:** Ja, wenn die Sanierung gefördert wurde, zu den in § 2 Abs 8 lit a bis e genannten Arten gehört, gemeinsame Teile des Hauses betrifft und
-alle Mieter nach der Aufteilung der Gesamtkosten belastet werden (§ 28 Abs 2). -/
+alle Mieter nach der Aufteilung der Gesamtkosten belastet werden (§ 28 Abs 2) und die Vereinbarung erst nach der Prüfung des
+Förderungsbegehrens durch das Land geschlossen wurde (OGH RS0133478). -/
 theorem frage_drei_viertel : Sanierungsmiete.alleGebunden Sanierungsmiete.musterVereinbarung = some true := by decide
 
 end AustrianLawLean.Fragen.TirWFGMiete

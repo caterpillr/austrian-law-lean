@@ -43,7 +43,7 @@ Die Tatbestände und der Höchstbetrag gelten seit dem 2. September 2016 (`inkra
   fasst sie zu einem Tatbestand zusammen, weil alle denselben Höchstbetrag haben und dieselbe Frage (Verschulden) stellen. Ob im Einzelfall
   eine dieser Pflichten besteht, ist nicht Teil des Moduls.
 * Die Ersatzfreiheitsstrafe (bis zu einer Woche) und die Strafbemessung innerhalb des Rahmens.
-* § 22 Abs 1 Z 2 verweist auf § 10 Abs 2 und 3 (interne Notfallpläne): die Pflichten selbst stehen in keinem Modul.
+* § 22 Abs 1 Z 2 verweist auf § 10 Abs 2 und 3 (Duldung von Signalanlagen, Befolgen der Anweisungen bei Warnung): die Pflichten selbst stehen in keinem Modul.
 * Die Zuständigkeit der Bezirksverwaltungsbehörde und das Verwaltungsstrafverfahren (VStG): nur als Zitat.
 
 Keine Rechtsauskunft. Siehe README.

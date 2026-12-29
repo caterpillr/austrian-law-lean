@@ -40,15 +40,16 @@ Abgefragt mit der Norm ‚BaulärmG Wr 1973‘: VwGH 2 Treffer, LVwG Wien 6 Tref
 
 Das Gesetz gilt seit 1. Juni 1973 (§ 9 Abs 1). Das Modell gilt für die Fassung ab 1. Jänner 2002 (RIS); das RIS verzeichnet für
 die Bestimmungen, die das Modell nennt, keine frühere Fassung. Für eine Bauarbeit vor dem 1. Jänner 2002 gibt
-`nachtarbeitMitStichtag` `offen` aus, nie die heutige Regel.
+`nachtarbeitMitStichtag` `offen` aus, nie die heutige Regel. Die übrigen Funktionen und die Fragen rechnen die geltende Fassung.
 
 ## Annahmen
 
 * Die Bauarbeit erzeugt Baulärm im Sinne des § 1 Abs 1 (Eingabe, keine Prüfung im Modell).
 * **Nachtzeit (Lesart):** 20.00 Uhr gehört zur Nacht, 6.00 Uhr früh nicht mehr. Der Text grenzt mit „zwischen … und …“ ab, die
   Endpunkte sind die Lesart; `beruehrtNachtzeit` zeigt sie mit Beispielen.
-* **Zeitraum:** Die Arbeit läuft von `beginn` bis `ende` am selben Tag. Berührt sie irgendeine Minute der Nacht, gilt das Verbot
-  für die ganze Arbeit (§ 4 Abs 1 „jede … Bauarbeit“; Abs 3 „begonnen oder fortgesetzt“).
+* **Zeitraum:** Die Arbeit läuft von `beginn` bis `ende`; ist `ende` kleiner als `beginn`, läuft sie über Mitternacht. Berührt sie
+  irgendeine Minute der Nacht, ist sie so, wie geplant, ohne Ausnahme nicht zulässig (Lesart; verboten ist nach § 4 Abs 1 die
+  Arbeit während der Nachtstunden, der Tagesteil ist für sich nicht verboten).
 * Beträge in Cent (Gesamtkosten, Belastung). Die Schätzung der Gesamtkosten ist eine Eingabe (§ 2 Abs 4 Satz 3 und 4).
 * Die Bewilligung nach § 4 Abs 1 gilt nur für die Arbeiten, die sie nennt; die Auflagen des § 4 Abs 2 sind nicht geprüft.
 * **Bewilligung ohne Grund (Lesart):** Ist eine Ausnahme rechtskräftig, aber keiner der Gründe lit a bis c nachgewiesen, sagt der
@@ -74,13 +75,16 @@ die Bestimmungen, die das Modell nennt, keine frühere Fassung. Für eine Bauarb
   Verordnungsvorbehalt; die Wertungen sind nicht als Eingabe geführt. § 2 Abs 4 Satz 2 (5 vH) ist modelliert, § 2 Abs 4 Satz 1 und 3 nicht.
 * § 2 Abs 5 (Verantwortung bei fehlendem Bauführer): Zuordnung der Person, nicht die Zulässigkeit.
 * § 3 Abs 1 bis 4 (Emissions- und Immissionsgrenzwerte, Messverfahren): Die Werte stehen in Verordnungen der Landesregierung.
-* § 3 Abs 7: Ein Verbot, vor rechtskräftiger Erteilung der Ausnahme zu beginnen oder fortzusetzen; nach § 6 strafbar. Nicht als
-  Eingabe geführt, weil `bewilligtRechtskraeftig` in der Nacht schon das Verbot des § 4 Abs 3 abbildet; tagsüber ist es nicht modelliert.
+* § 3 Abs 7: Vor rechtskräftiger Erteilung der Ausnahme von den Grenzwerten (Abs 5) darf nicht begonnen oder fortgesetzt
+  werden, auch tagsüber; nach § 6 strafbar. Nicht modelliert: `grenzwertAusnahmeNichtAusgeschlossen` `ja` sagt nichts über eine
+  erteilte Bewilligung.
 * § 3 Abs 8 und § 4 Abs 4 (Entscheidung „in der Regel binnen 4 Wochen“): Ordnungsfrist ohne Rechtsfolge.
 * § 4 Abs 2 (Auflagen, Bedingungen, Befristungen zum Schutz der Nachbarschaft): Ermessen; die Einhaltung ist nicht geprüft.
 * § 4a (Schutzmaßnahmen für Schulen, Kirchen und Krankenanstalten): Ermessen der Behörde, keine Eingabe rechenbar.
 * § 5 Abs 1 bis 3 (Einstellung der Bauarbeiten und der Maschinen, Betretungsrecht): Die Behörde verfügt die Einstellung binnen drei
-  Tagen; das folgt aus einem Verstoß gegen § 4 oder gegen die Ausnahmebewilligung, nicht aus dem Modell.
+  Tagen; das folgt aus einem Verstoß gegen § 4 oder gegen die Ausnahmebewilligung, nicht aus dem Modell. Nach einer Einstellung
+  darf nur so weit und ab dem Zeitpunkt weitergearbeitet werden, wie die Behörde es zulässt; `nachtarbeitStehtNichtEntgegen`
+  kennt diese Einschränkung nicht.
 * § 6 (Geldstrafe bis 21 000 Euro, Arrest bis drei Monate): Höhe steht im Gesetz; Bemessung nach VStG nicht modelliert; die
   Verjährung (§ 31 VStG) gilt allgemein.
 * § 7 und § 8 (Partei, Behörde und eigener Wirkungsbereich der Gemeinde): Zuständigkeit.
@@ -89,7 +93,7 @@ die Bestimmungen, die das Modell nennt, keine frühere Fassung. Für eine Bauarb
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: §§ 2 bis 4 und § 6 Wiener Baulärmgesetz 1973 | `nacht_ohne_bewilligung_und_gefahr_verboten`, `fuenf_prozent_genau_offen`, `grenzwert_entgegen_nein`
+-- Modultabelle: §§ 2 bis 4 Wiener Baulärmgesetz 1973 | `nacht_ohne_bewilligung_und_gefahr_verboten`, `fuenf_prozent_genau_offen`, `grenzwert_entgegen_nein`
 
 namespace AustrianLawLean.WrBaulaermG.Baulaerm
 
@@ -99,11 +103,11 @@ open AustrianLawLean.Grundlagen.Wertung.Wertung
 /-- Eine Wertung, Typ aus `Grundlagen.Wertung`. -/
 abbrev Wert := AustrianLawLean.Grundlagen.Wertung.Wertung
 
-/-- Die Arbeit läuft von `beginn` bis `ende` (Minuten nach Mitternacht, `beginn < ende ≤ 1440`) und berührt die Nachtstunden
+/-- Die Arbeit läuft von `beginn` bis `ende` (Minuten nach Mitternacht, höchstens 1440; `ende < beginn`: über Mitternacht) und berührt die Nachtstunden
     nach § 4 Abs 1 Satz 1 (20.00 Uhr bis 6.00 Uhr früh). Die Minute 360 (6.00 Uhr) gehört nicht zur Nacht, 1200 (20.00 Uhr)
     schon (Lesart, siehe Annahmen). @key 20000056/p4/abs1/satz1 -/
 def beruehrtNachtzeit (beginn ende : Nat) : Bool :=
-  decide (beginn < 360) || decide (1200 < ende)
+  decide (beginn < 360) || decide (1200 < ende) || decide (ende < beginn)
 
 /-- Eingaben zu einer Bauarbeit. Alle Felder sind Pflicht: Tatsachen als Eingabe, Wertungen ohne Voreinstellung. -/
 structure NachtFall where
@@ -214,6 +218,9 @@ theorem grenzwert_entgegen_nein (g : Wert) : grenzwertAusnahmeNichtAusgeschlosse
 /-- Ohne Grund nach § 3 Abs 5 ist die Ausnahme ausgeschlossen. -/
 theorem grenzwert_ohne_grund_nein : grenzwertAusnahmeNichtAusgeschlossen nein offen = nein := by
   decide
+
+/-- Arbeit über Mitternacht (22.00 bis 2.00 Uhr) berührt die Nacht. -/
+example : beruehrtNachtzeit 1320 120 = true ∧ nachtarbeitStehtNichtEntgegen ⟨1320, 120, false, nein, nein, nein⟩ = nein := by decide
 
 /-- Beispiel: 5.59 Uhr früh ist Nacht, 6.00 Uhr früh nicht mehr (Arbeit von 5.59 bis 6.30 Uhr berührt die Nacht). -/
 example : beruehrtNachtzeit 359 400 = true ∧ beruehrtNachtzeit 360 400 = false := by decide

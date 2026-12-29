@@ -33,7 +33,7 @@ VwGH, Landesverwaltungsgerichten, VfGH und Justiz) ohne Treffer. Das Modul stüt
 
 ## Befunde
 
-* **Kein Anspruch ohne Verpflichtung (`anspruch`)**: Nach § 21 Abs 1 gebührt die Entschädigung nur den Leistungs- und Duldungsverpflichteten der §§ 16
+* **Kein Anspruch ohne Verpflichtung (`anspruch`)** (§§ 16, 17; nach § 10 Abs 2 sinngemäß auch bei der Duldung von Signalanlagen; nicht für die kostenlose Überlassung nach § 17 Abs 5): Nach § 21 Abs 1 gebührt die Entschädigung nur den Leistungs- und Duldungsverpflichteten der §§ 16
   und 17. Das Modell antwortet für andere Personen `nein`, aber nur für diesen Anspruch; eine Leistung nach § 20 Abs 3 (Schaden an Leben oder
   Gesundheit) ist ein eigener Anspruch und hier nicht gerechnet.
 * **Eigenschutz schließt aus (`anspruch`)**: „ausschließlich oder überwiegend“ ist eine Wertung (Eingabe). Ist sie `offen`, bleibt die Antwort
@@ -60,7 +60,7 @@ RIS-Volltext; die RIS-Liste führt für §§ 20 und 21 keine frühere Fassung (b
   als Zitat.
 * § 20 Abs 3 Satz 1 (der Anspruch selbst; Höhe und Umfang des Schadens): `landSchadenersatz` prüft nur die Nachrangigkeit. Die übrigen
   Voraussetzungen (tätige Person, Verpflichtung nach dem Gesetz, Schaden an Leben oder Gesundheit) sind nicht modelliert; ein teilweises
-  Abgelten ist `offen`. Das Ergebnis `ja` heißt daher nur „Nachrang steht nicht entgegen“.
+  Abgelten ist `offen`. Das Ergebnis `ja` heißt daher nur ‚Nachrang steht nicht entgegen‘.
 * § 21 Abs 1 („angemessene Entschädigung“): Höhe nicht berechnet, es gibt keine Rechnungsregel im Gesetz.
 * § 21 Abs 2 Satz 2 („anzustreben“): der Einigungsversuch hat keine Rechtsfolge, das Modell rechnet ihn nicht.
 * § 21 Abs 3 (Beitrag des Landes zu den Einsatzkosten, Richtlinie der Landesregierung): nicht gerechnet.
@@ -84,7 +84,10 @@ def inkrafttreten : Datum := ⟨2016, 9, 2⟩
 
 /-- Anspruch auf angemessene Entschädigung nach § 21 Abs 1. `verpflichtet` (Tatsache, Eingabe): die Person ist Leistungs- oder Duldungsverpflichtete
     nach §§ 16 und 17; ohne diese Eigenschaft gibt § 21 Abs 1 keinen Anspruch (`nein`). `eigenschutz` (Wertung, Eingabe): die Maßnahme diente
-    ausschließlich oder überwiegend der Abwehr von Schäden der Verpflichteten oder ihrer Angehörigen. Dann besteht kein Anspruch. -/
+    ausschließlich oder überwiegend der Abwehr von Schäden der Verpflichteten oder ihrer Angehörigen. Dann besteht kein Anspruch.
+    `verpflichtet` umfasst auch die Duldungspflicht für Signalanlagen nach § 10 Abs 2 (Anspruch gegen die Gemeinde; „§ 21 Abs. 1 und 2 gilt
+    sinngemäß“). Für Einrichtungen, die Gemeinden, Gemeindeverbände und das Land nach § 17 Abs 5 kostenlos zur Verfügung stellen, ist
+    `false` einzugeben. -/
 def anspruch (verpflichtet : Bool) (eigenschutz : Wertung) : Wertung :=
   if verpflichtet then Wertung.nicht eigenschutz else .nein
 

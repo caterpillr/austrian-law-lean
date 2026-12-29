@@ -66,6 +66,8 @@ beim VwGH keinen.
 
 ## Nicht modelliert
 
+* Geschäftsräume: `Lage` ist eine Wohnung (Abs 3 Satz 2 und Abs 6 sprechen von Wohnungen).
+
 * Die Höhe des Mietzinses nach § 46 MRG.
 * @nicht-modelliert 20000205/p27/abs2: Absetzbarkeit der Beträge in der Hauptmietzinsabrechnung.
 * § 27 Abs 4 Satz 2 (Zuführung zur Rückstellung).
@@ -147,7 +149,8 @@ structure Lage where
   stichtag : Datum
   /-- § 2 Abs 3. -/
   gefoerdert : Bool
-  /-- § 27 Abs 1: Gefördert wurde die Errichtung oder der Erwerb (nicht nur die Sanierung). -/
+  /-- § 27 Abs 1: Gefördert wurde die Errichtung oder der Erwerb (nicht nur die Sanierung). Bei Förderungen nach den früheren
+      Gesetzen des § 45 Abs 9 ohne Bedeutung. -/
   errichtungOderErwerb : Bool
   /-- § 27 Abs 7: Die Wohnung unterliegt dem Wohnungsgemeinnützigkeitsgesetz. -/
   wgg : Bool
@@ -221,19 +224,19 @@ def hauptmietzins (l : Lage) : Ergebnis :=
   if Datum.lt l.stichtag fassung2012 then .offenAlt
   else if !abs3bis7Gelten l.altesGesetz then .altesRecht
   else if !l.gefoerdert then .nichtGefoerdert
-  else if !l.errichtungOderErwerb then .keinErrichtungsfall
+  else if l.altesGesetz.isNone && !l.errichtungOderErwerb then .keinErrichtungsfall
   else if l.wgg then .wgg
   else if l.neuvermietungOderEintritt then .mrg46
   else if l.altesGesetz.isSome then .altesRecht
   else if kreditteil l < 0 then .offen
   else .hoechstens ((kreditteil l : Rat) + l.eigenmittelCent + grundkostenAnteil l + l.ruecklageCent)
 
-/-- Nicht mehr gefördert: § 27 Abs 1 bis 5 gelten nicht, gleich was sonst vorliegt. -/
+/-- Nicht mehr gefördert (bei Förderungen, für die § 27 Abs 3 bis 7 gelten, ab der geltenden Fassung): § 27 Abs 1 bis 5 gelten nicht. -/
 theorem nicht_mehr_gefoerdert (l : Lage) (h : l.gefoerdert = false) (h2 : Datum.lt l.stichtag fassung2012 = false)
     (h3 : abs3bis7Gelten l.altesGesetz = true) : hauptmietzins l = .nichtGefoerdert := by
   simp [hauptmietzins, h, h2, h3]
 
-/-- Neuvermietung einer geförderten Wohnung außerhalb des WGG: § 46 MRG, nicht die Summe des Abs 1. -/
+/-- Neuvermietung einer geförderten Wohnung (Errichtung oder Erwerb) außerhalb des WGG: § 46 MRG, nicht die Summe des Abs 1. -/
 theorem neuvermietung_mrg (l : Lage) (h0 : abs3bis7Gelten l.altesGesetz = true) (h5 : l.errichtungOderErwerb = true)
     (h1 : l.gefoerdert = true) (h2 : Datum.lt l.stichtag fassung2012 = false) (h3 : l.wgg = false)
     (h4 : l.neuvermietungOderEintritt = true) : hauptmietzins l = .mrg46 := by
@@ -284,6 +287,11 @@ def musterLage : Lage :=
   { stichtag := ⟨2026, 6, 1⟩, gefoerdert := true, wgg := false, neuvermietungOderEintritt := false, altesGesetz := none,
     kreditdienstCent := 200000, zuschussCent := 50000, zuschussRueckzahlungCent := 10000, eigenmittelCent := 40000, errichtungOderErwerb := true, baurechtszinsCent := none,
     grundkostenCent := 45000, ruecklageCent := 20000, gefoerdertAm := ⟨2015, 3, 1⟩, neuVergeben := none, basisCent := 1000000 }
+
+/-- § 45 Abs 9: Bei einer alten Wohnhaussanierungs-Förderung kommt es auf Errichtung oder Erwerb nicht an. -/
+example :
+    hauptmietzins { musterLage with altesGesetz := some Altfoerderungen.Gesetz.wohnhaussanierung, errichtungOderErwerb := false, neuvermietungOderEintritt := true } = Ergebnis.mrg46 := by
+  decide +kernel
 
 /-- 160 000 (lit a) + 40 000 + 30 000 (gekappt) + 20 000 = 250 000 Cent. -/
 example : hauptmietzins musterLage = .hoechstens 250000 := by decide +kernel
