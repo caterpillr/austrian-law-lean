@@ -166,6 +166,11 @@ def geschichte(hoechstens: int = 10) -> dict | None:
 
 # --- Tabellen für die Webseite -------------------------------------------------------------------------
 
+def wort(w: str) -> str:
+    """Ein Wort der Sprache Lean. Mit Klasse, damit `site/build.py` darin keinen Namen aus der API-Dokumentation sucht."""
+    return f'<code class="lean-wort">{w}</code>'
+
+
 ERKLAERUNG_ARTEN = {
     "theorem": "Ein bewiesener Satz mit Namen. Andere Beweise können ihn verwenden.",
     "example": "Eine Probe ohne Namen: Lean rechnet nach, dass das Ergebnis stimmt.",
@@ -177,12 +182,12 @@ ERKLAERUNG_ARTEN = {
     "class": "Eine allgemeine Eigenschaft, die mehrere Typen haben können.",
 }
 ERKLAERUNG_BEWEISE = {
-    "decide": ("Ausrechnen (`decide`)", "Lean rechnet die Aussage selbst aus oder geht alle Möglichkeiten durch."),
+    "decide": (f"Ausrechnen ({wort('decide')})", "Lean rechnet die Aussage selbst aus oder geht alle Möglichkeiten durch."),
     "schritte": ("Mehrere Schritte", "Der Beweis verbindet verschiedene Schritte, etwa Fallunterscheidung und Umformung."),
-    "simp": ("Vereinfachen (`simp`)", "Lean vereinfacht die Aussage mit bekannten Regeln, bis nichts mehr zu zeigen ist."),
+    "simp": (f"Vereinfachen ({wort('simp')})", "Lean vereinfacht die Aussage mit bekannten Regeln, bis nichts mehr zu zeigen ist."),
     "term": ("Direkt angegeben", "Der Beweis steht als Ausdruck da, oft als Verweis auf einen anderen Satz."),
-    "rfl": ("Gleich nach Definition (`rfl`)", "Beide Seiten sind nach dem Einsetzen der Definitionen dasselbe."),
-    "omega": ("Rechnen mit ganzen Zahlen (`omega`)", "Ein Verfahren für Gleichungen und Ungleichungen mit ganzen Zahlen."),
+    "rfl": (f"Gleich nach Definition ({wort('rfl')})", "Beide Seiten sind nach dem Einsetzen der Definitionen dasselbe."),
+    "omega": (f"Rechnen mit ganzen Zahlen ({wort('omega')})", "Ein Verfahren für Gleichungen und Ungleichungen mit ganzen Zahlen."),
 }
 
 
@@ -202,9 +207,9 @@ def tabelle(kopf: str, zeilen: list[tuple[str, int]], einheit: str = "Anzahl") -
 def deklarationen_md(mod: tuple[Modul, ...]) -> str:
     arten = summe("arten", mod)
     aus = ["| In Lean | Anzahl | Was das ist |", "|---|---:|---|"]
-    aus += [f"| `{a}` | {zahl(n)} | {ERKLAERUNG_ARTEN.get(a, '')} |" for a, n in arten.most_common() if a != "axiom"]
-    aus.append(f"| `axiom` | {zahl(arten['axiom'])} | Eine Behauptung ohne Beweis. Hier nicht erlaubt. |")
-    aus.append(f"| `sorry`, `admit`, `native_decide` | {zahl(sum(m.verboten for m in mod))} | Beweislücken und Abkürzungen. Hier nicht erlaubt. |")
+    aus += [f"| {wort(a)} | {zahl(n)} | {ERKLAERUNG_ARTEN.get(a, '')} |" for a, n in arten.most_common() if a != "axiom"]
+    aus.append(f"| {wort('axiom')} | {zahl(arten['axiom'])} | Eine Behauptung ohne Beweis. Hier nicht erlaubt. |")
+    aus.append(f"| {wort('sorry')}, {wort('admit')}, {wort('native_decide')} | {zahl(sum(m.verboten for m in mod))} | Beweislücken und Abkürzungen. Hier nicht erlaubt. |")
     return "\n".join(aus)
 
 
@@ -224,7 +229,7 @@ def allgemein_md(mod: tuple[Modul, ...]) -> str:
 
 
 def taktiken_md(mod: tuple[Modul, ...], anzahl: int = 12) -> str:
-    return tabelle("Befehl im Beweis", [(f"`{t}`", n) for t, n in summe("taktiken", mod).most_common(anzahl)], "Vorkommen")
+    return tabelle("Befehl im Beweis", [(wort(t), n) for t, n in summe("taktiken", mod).most_common(anzahl)], "Vorkommen")
 
 
 def groesse_md(mod: tuple[Modul, ...]) -> str:
