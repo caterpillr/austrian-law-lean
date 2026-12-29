@@ -87,6 +87,7 @@ import AustrianLawLean.SbgFischG.Bewirtschaftung
 import AustrianLawLean.TirFischG.Schutz
 import AustrianLawLean.VbgFischG.Erlaubnis
 import AustrianLawLean.NOeFwG.Rauchfang
+import AustrianLawLean.OoeLuftEG.Kehrpflicht
 import AustrianLawLean.NOeSHAG.Ansprueche
 import AustrianLawLean.KtnAG.Betriebskontrolle
 import AustrianLawLean.OoeSHG.Einrichtungen
@@ -856,6 +857,12 @@ theorem haus_rauchfang_bekanntgabe_noe :
     NOeFwG.Rauchfang.bekanntgabeErfuellt ⟨2027, 1, 1⟩ true false .nein = some .nein ∧
     NOeFwG.Rauchfang.bekanntgabeErfuellt ⟨2027, 1, 1⟩ false true .ja = some .ja ∧
     NOeFwG.Rauchfang.bekanntgabeErfuellt ⟨2027, 1, 1⟩ false false .nein = some .ja := by decide +kernel
+
+/-- Rauchfangkehrer in Oberösterreich erstmals beauftragt oder gewechselt: der Behörde unverzüglich bekannt geben (§ 36
+Abs 1 Oö. LuftEG 2002). -/
+theorem haus_rauchfang_bekanntgabe_ooe :
+    OoeLuftEG.Kehrpflicht.anzeigePflicht true false = true ∧ OoeLuftEG.Kehrpflicht.anzeigePflicht false true = true ∧
+    OoeLuftEG.Kehrpflicht.anzeigePflicht false false = false := by decide +kernel
 
 /-- Länger als ein Jahr unbenützte Feuerstätte in Niederösterreich: dem Rauchfangkehrer schriftlich anzeigen (§ 18 Abs 2
 NÖ FG 2015). -/

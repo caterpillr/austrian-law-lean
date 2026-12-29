@@ -1,0 +1,23 @@
+{
+  "land": "Burgenland",
+  "gesetzesnummer": "20001217",
+  "indizes": [
+    "8100 Immission, Luftreinhaltung, Schwefelgehalt im Heizöl, Smogalarm"
+  ],
+  "normen": [
+    {
+      "kurz": "Bgld. HKG",
+      "gesetzesnummer": "20001217",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "36a",
+      "dokumentnummer": "LBG40029805",
+      "hash": "sha256:06febe51893a7791d1ef5d69fbb291f51ec00b085c7ca197cb4cb6660f9a657d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/BgldHKV/Ueberpruefung.lean"
+      ]
+    }
+  ]
+}
