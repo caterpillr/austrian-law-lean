@@ -43,3 +43,7 @@ Keine an Rechtsmodellen. Nur Bäume: neues Bild `erbe-eigentum`, neue Lagefelder
 Bau der Baum-Module und ihrer Abhängigkeiten, `dot_export.sh` und `--pruefen`, `alle.sh ABGB` mit den geänderten Modulen (69 Prüfungen, alle grün), `vorpruefung.py --gegen origin/main`. Alle Bilder unter 800 pt, mehrere als PNG (Graphviz) angesehen.
 
 Nicht gelaufen: Mutation (keine Modellfunktion geändert), `check_snapshots.sh` (keine Prüfungsseite betroffen), Gate, Vollbau, npm-Bau, Ansicht der gebauten Seite im Browser.
+
+## Kontrolle vor dem PR (Stand mit `main`, nichts Neues seit dem Einmischen)
+- Bilder und Seitentexte gegen das Review gelesen. Zwei Texte geändert: Die Frage zu § 782 Abs 2 nennt jetzt ‚die verstorbene Person‘ (‚die Person‘ stand direkt nach einer Frage zur beschenkten Person und war verwechselbar). Der Kasten zur Ehewohnung sagt, dass bei neuer Ehe das **Wohnrecht** endet; RS0134927 sagt nichts zum Hausrat.
+- Danach neu gebaut: die drei Baum-Module, der Hausrat und alle Bild-Module, ohne Fehler und Warnungen. `dot_export.sh --pruefen` OK, breitestes Bild 780 pt. `alle.sh ABGB`: 69 Prüfungen, alle 0. `vorpruefung.py`: fünf Hinweise (gleiche Satznamen wie in anderen Baum-Modulen; zwei Baum-Module mit Fristen, die die Fristenseite aus den Modellmodulen führt).

@@ -158,7 +158,7 @@ def schenkBaum : Baum Lage Blatt :=
     (.blatt .ausnahme)
     (.fragen3 "g-beide" "War die beschenkte\nPerson beim Schenken und\nbeim Tod Kind, Enkel\noder Ehe- oder\nPartnerperson?" Lage.beideBerechtigt "NOR40172997" (linkSchenk `pruefeHinzurechnungPflichtteil)
       (.blatt .zaehltImmer)
-      (sicherNein "g-damals" "Hatte die Person beim\nSchenken schon ein Kind\n(für Ehe- und Partner-\npersonen: waren Sie\nschon verheiratet oder\nverpartnert)?" Lage.damals "NOR40172996" (linkSchenk `pruefeHinzurechnungPflichtteil)
+      (sicherNein "g-damals" "Hatte die verstorbene\nPerson beim Schenken\nschon ein Kind (für Ehe-\nund Partnerpersonen:\nwaren Sie da schon\nverheiratet oder\nverpartnert)?" Lage.damals "NOR40172996" (linkSchenk `pruefeHinzurechnungPflichtteil)
         (.blatt .nichtDamals)
         (.fragen3 "g-zwei" "Ging das Geschenk sicher\nmehr als zwei Jahre vor\ndem Tod endgültig über,\nohne Recht auf\nRückholung?" Lage.ueberZwei "NOR40172996" (linkSchenk `VermoegensopferLage)
           (.blatt .zuAlt) (.blatt .zaehlt) (.blatt .schenkOffen)))
