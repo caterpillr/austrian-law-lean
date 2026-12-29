@@ -1104,6 +1104,7 @@ import AustrianLawLean.BgldLTWO.Verzeichnis
 import AustrianLawLean.BgldLTWO.Vorschlag
 import AustrianLawLean.BgldLTWO.Wahlrecht
 import AustrianLawLean.BgldNG.Draussen
+import AustrianLawLean.BgldPatAnwG.Entschaedigung
 import AustrianLawLean.BgldRDG.Anerkennung
 import AustrianLawLean.BgldRDG.Beirat
 import AustrianLawLean.BgldRDG.Beitrag
@@ -2666,6 +2667,7 @@ import AustrianLawLean.Fragen.Parken
 import AustrianLawLean.Fragen.Parteienfinanzierung
 import AustrianLawLean.Fragen.ParteienMeldung
 import AustrianLawLean.Fragen.ParteienSpendenGrenzen
+import AustrianLawLean.Fragen.PatientenEntschaedigungAnwaltschaften
 import AustrianLawLean.Fragen.PatientenEntschaedigungLaender
 import AustrianLawLean.Fragen.Patientenrechte
 import AustrianLawLean.Fragen.PensionImHeimUndRegress
@@ -4594,6 +4596,7 @@ import AustrianLawLean.NOeNSchG.Draussen
 import AustrianLawLean.NOeOeffnV.Ergaenzung
 import AustrianLawLean.NOeOeffnV.Offenhaltezeiten
 import AustrianLawLean.NOePolStG.Draussen
+import AustrianLawLean.NOePPAG.Entschaedigung
 import AustrianLawLean.NOeProstG.Querschnitt
 import AustrianLawLean.NOeProstG.Verfahren
 import AustrianLawLean.NoeRDG.Beitrag
@@ -6733,6 +6736,7 @@ import AustrianLawLean.VKG.Karenz
 import AustrianLawLean.VKG.Meldungen
 import AustrianLawLean.VKrG.Verbraucherkredit
 import AustrianLawLean.VKrG.Vertragsform
+import AustrianLawLean.VlbgPKSG.Entschaedigung
 import AustrianLawLean.VlbgTZG.Strafen
 import AustrianLawLean.VoBG.Einleitung
 import AustrianLawLean.VoBG.Eintragung

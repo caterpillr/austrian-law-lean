@@ -1,0 +1,39 @@
+{
+  "land": "Burgenland",
+  "gesetzesnummer": "20000054",
+  "normen": [
+    {
+      "kurz": "Bgld PatAnwG",
+      "gesetzesnummer": "20000054",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "6g",
+      "dokumentnummer": "LBG40028445",
+      "dateien": [
+        "AustrianLawLean/BgldPatAnwG/Entschaedigung.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld PatAnwG",
+      "gesetzesnummer": "20000054",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "6i",
+      "dokumentnummer": "LBG40028447",
+      "dateien": [
+        "AustrianLawLean/BgldPatAnwG/Entschaedigung.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld PatAnwG",
+      "gesetzesnummer": "20000054",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LBG40028501",
+      "dateien": [
+        "AustrianLawLean/BgldPatAnwG/Entschaedigung.lean"
+      ]
+    }
+  ]
+}

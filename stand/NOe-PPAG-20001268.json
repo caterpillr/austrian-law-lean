@@ -1,0 +1,39 @@
+{
+  "land": "Niederösterreich",
+  "gesetzesnummer": "20001268",
+  "normen": [
+    {
+      "kurz": "NÖ PPAG",
+      "gesetzesnummer": "20001268",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LNO40044830",
+      "dateien": [
+        "AustrianLawLean/NOePPAG/Entschaedigung.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ PPAG",
+      "gesetzesnummer": "20001268",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LNO40044835",
+      "dateien": [
+        "AustrianLawLean/NOePPAG/Entschaedigung.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ PPAG",
+      "gesetzesnummer": "20001268",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LNO40044836",
+      "dateien": [
+        "AustrianLawLean/NOePPAG/Entschaedigung.lean"
+      ]
+    }
+  ]
+}

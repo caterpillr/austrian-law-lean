@@ -1,0 +1,28 @@
+{
+  "land": "Vorarlberg",
+  "gesetzesnummer": "20000393",
+  "normen": [
+    {
+      "kurz": "Vlbg PKSG",
+      "gesetzesnummer": "20000393",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "5a",
+      "dokumentnummer": "LVB40005522",
+      "dateien": [
+        "AustrianLawLean/VlbgPKSG/Entschaedigung.lean"
+      ]
+    },
+    {
+      "kurz": "Vlbg PKSG",
+      "gesetzesnummer": "20000393",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LVB40005528",
+      "dateien": [
+        "AustrianLawLean/VlbgPKSG/Entschaedigung.lean"
+      ]
+    }
+  ]
+}
