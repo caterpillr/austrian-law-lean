@@ -106,6 +106,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 import rechtsprechung_seite  # noqa: E402  (Rechtsprechung als Tabelle und Detailseiten)
 import codezeilen  # noqa: E402  (Codezeilen je Sprache)
 import laendervertraege  # noqa: E402  (Verträge mit anderen Ländern)
+import uebersicht_beitraege  # noqa: E402  (Beiträge je Gesetz zu den Übersichtsseiten)
 from koerperschaften import (KOERPER_GRUPPEN, koerper_ist_mindestens, koerper_laden, koerper_summen, koerper_zahl,
                              link_zahlen, ziele, zuordnung)  # noqa: E402
 REPO = "https://github.com/haraldschilly/austrian-law-lean"
@@ -3555,7 +3556,7 @@ def main() -> None:
     steuer_zeilen = steuern_laden()
     modul_seiten = {d: s["rel_url"] for s in inhalt_liste for d in s["dateien"]}
     nor_seiten = nor_seiten_aus(gesetze_liste)
-    _, befunde_liste, befunde_listen = befunde_seiten((ROOT / "site" / "befunde.md").read_text(encoding="utf-8"),
+    _, befunde_liste, befunde_listen = befunde_seiten(uebersicht_beitraege.lies(ROOT, "site/befunde.md"),
                                                       modul_seiten, nor_seiten)
     DATEN_STEUERN.extend(steuern_daten(steuer_zeilen, modul_seiten))
 
@@ -3563,10 +3564,9 @@ def main() -> None:
         """Der Markdown-Text einer Hauptseite mit allen Platzhaltern gefüllt; Übersichten, Tabellen und Karten setzen dabei
         Einschübe (`einschub`)."""
         if quelle == "site/befunde.md":
-            text = befunde_seiten((ROOT / "site" / "befunde.md").read_text(encoding="utf-8"), modul_seiten,
-                                  nor_seiten)[0]
+            text = befunde_seiten(uebersicht_beitraege.lies(ROOT, quelle), modul_seiten, nor_seiten)[0]
         else:
-            text = (ROOT / quelle).read_text(encoding="utf-8")
+            text = uebersicht_beitraege.lies(ROOT, quelle)
         # Übersichten nur erzeugen, wo ihr Platzhalter steht (jede erzeugte Übersicht setzt Einschübe)
         if "<!-- INHALT -->" in text:
             text = text.replace("<!-- INHALT -->", inhalt_seiten()[0])

@@ -237,6 +237,7 @@ selbsttest test_uebersicht_nationalratswahl.py
 selbsttest test_uebersicht_bestattung.py
 selbsttest test_uebersicht_abgaben.py
 selbsttest test_uebersicht_betraege.py
+selbsttest test_uebersicht_beitraege.py
 selbsttest test_uebersicht_wahlen.py
 selbsttest test_uebersicht_schutzgebiete.py
 selbsttest test_uebersicht_gerichte.py

@@ -64,15 +64,23 @@ def deklarationen(src: str):
         yield m["art"], m["name"], m["doc"] or "", sig, rumpf, zeile(src, m.start("art"))
 
 
+def ist_beitrag(rel: str) -> bool:
+    """Modul mit Zeilen einer Übersichtsseite (Beitrag je Gesetz)."""
+    return rel.split("/")[1:2] in (["Alltagsfristen"], ["Meldepflichten"], ["Betraege"], ["Altersgrenzen"], ["Aufbewahrung"])
+
+
 @functools.cache
 def seitentext(wurzel: Path) -> str:
     teile = [wurzel / "site" / f"{s}.md" for s in SEITEN]
-    teile += [wurzel / "AustrianLawLean" / s.capitalize() / "Uebersicht.lean" for s in SEITEN]
+    for s in SEITEN:  # Beiträge je Gesetz (tools/uebersicht_beitraege.py) und ihre Module
+        teile += sorted((wurzel / "site/beitraege" / s).glob("*.md"))
+        ordner = "Alltagsfristen" if s == "fristen" else s.capitalize()
+        teile += sorted((wurzel / "AustrianLawLean" / ordner).glob("*.lean"))
     return "\n".join(p.read_text(encoding="utf-8") for p in teile if p.is_file())
 
 
 def uebersicht(rel: str, src: str, wurzel: Path):
-    if "/Fragen/" in rel or "/Faelle/" in rel or rel.endswith("Uebersicht.lean"):
+    if "/Fragen/" in rel or "/Faelle/" in rel or rel.endswith("Uebersicht.lean") or ist_beitrag(rel):
         return
     modul = rel.removesuffix(".lean").replace("/", ".")
     alle = seitentext(wurzel)
@@ -86,7 +94,7 @@ def uebersicht(rel: str, src: str, wurzel: Path):
 
 
 def covid(rel: str, src: str, wurzel: Path):
-    if "/Fragen/" in rel or rel.endswith("Uebersicht.lean") or COVID.search(src):
+    if "/Fragen/" in rel or rel.endswith("Uebersicht.lean") or ist_beitrag(rel) or COVID.search(src):
         return
     for art, name, _, _, rumpf, z in deklarationen(src):
         if art in ("def", "abbrev") and HANDLUNG.search(name) and ENDE.search(rumpf):
