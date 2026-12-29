@@ -1,5 +1,5 @@
-import AustrianLawLean.Grundlagen.Datum
-import AustrianLawLean.Grundlagen.Vollendung
+import AustrianLawLean.Grundlagen.Lebensalter
+
 import AustrianLawLean.Grundlagen.Wertung
 
 /-!
@@ -21,9 +21,7 @@ Keine Rechtsauskunft. Siehe README.
 
 ## Geltungsbeginn
 
-Die Funktionen rechnen nur für Stichtage ab dem 22. August 2017. Davor steht `offen` bzw. `none`, weil die Fassungen
-von § 2, § 10a, § 14, § 17 und Anlage 4 vorher andere waren (die früheren Dokumentnummern stehen in `stand/`, nicht
-gelesen).
+Die Funktionen mit Datum (`altersErfuellt`, `darfFuehren`, `fortbildungPflicht`) rechnen nur für Stichtage ab dem 22. August 2017; davor steht `offen` bzw. `none`, weil die Fassungen von § 2, § 10a, § 14, § 17 und Anlage 4 vorher andere waren (frühere Fassungen nicht gelesen). Die Tabellen (Stunden, Beträge) haben kein Datum: sie sind Werte der Fassung seit 2017 (§§ 10a, 14) bzw. seit 1. Jänner 2015 (§§ 11 bis 13, 19, Anlage 1).
 
 ## Ausbildung und Fortbildung (Zahlen)
 
@@ -35,18 +33,13 @@ Schwerpunkt nicht sicher hervorgeht; hier bleibt es bei den Gesamtzahlen aus §�
 ## Befunde
 
 * **Mindestalter nach Stufe (§ 17):** Heimhelferin und Alltagsbegleiterin 18, Fach-Sozialbetreuerin 19, Diplom-Sozialbetreuerin
-  20 Jahre. Ob das Lebensjahr am Geburtstag oder erst mit dem Ablauf des Vortags vollendet ist, gibt der Text nicht
-  her (VwGH 95/08/0240 und 84/03/0354 führen zu verschiedenen Tagen); dort, wo beide Lesarten auseinanderfallen, gibt
-  die Funktion `offen` (`altersErfuellt`, Beispiel am Vortag des Geburtstags).
-* **Eine Bedingung der Berufsbezeichnung ist keine Erlaubnis:** Das Gesetz nennt nur, wer das Führen der Bezeichnung
-  nicht darf. `darfFuehren` gibt deshalb nie `ja`; `darfFuehren_nie_ja` beweist das für alle Eingaben.
+  20 Jahre. Für einen Stichtag ist das Lebensjahr am Geburtstag vollendet, am Vortag noch nicht; beide VwGH-Entscheidungen (95/08/0240, 84/03/0354) führen für einen Tag zu diesem Ergebnis (`altersErfuellt`, Beispiel am Vortag: nein).
+* **Eine Bedingung der Berufsbezeichnung ist keine Erlaubnis:** Das Gesetz sagt „darf nur von Personen geführt werden, die …“: das nennt notwendige Bedingungen. `darfFuehren` gibt deshalb nie `ja`; `darfFuehren_nie_ja` beweist das für alle Eingaben.
 * **Vorbestraft ist nicht gleich untauglich:** Die Vertrauenswürdigkeit verlangt beide Teile von § 18 Abs 4 („und“).
   Ist die Verurteilung nicht fest (oder getilgt), steht die Prognose nicht von selbst entgegen (`nichtVertrauenswuerdig`).
 * **Fortbildung:** Heimhelferinnen und Alltagsbegleiterinnen 16 Stunden, Fach- und Diplom-Sozialbetreuerinnen 32 Stunden
-  je zwei Jahre (§ 14). Die Hälfte für Heimhelferinnen ist ein Beispiel für die Stufen (`fortbildung_halb`).
-* **Strafen (§ 19 Abs 2):** Führen der Bezeichnung ohne Berechtigung oder Verwechslungsgefahr bis 5 000 €, Betrieb einer
-  Ausbildungseinrichtung ohne Berechtigung bis 10 000 €. Die Strafe der Verwaltungsübertretung unterliegt § 22 VStG
-  (`offen` bei Zuständigkeitsfragen; nicht modelliert).
+  je zwei Jahre (§ 14). Das Doppelte der Heimhelferinnen-Stunden ergibt die Fach-Stunden (`fortbildung_halb`).
+* **Strafen (§ 19 Abs 2):** Führen der Bezeichnung trotz Untersagung (Z 1) und eine verwechslungsfähige Bezeichnung ohne Berechtigung (Z 2) bis 5 000 €; Betrieb einer Ausbildungseinrichtung oder Ausstellen von Zeugnissen ohne Berechtigung (Z 3) bis 10 000 €. Das Ermessen innerhalb des Rahmens und die Verfahrensregeln des VStG sind nicht modelliert.
 
 ## Rechtsprechung
 
@@ -60,6 +53,10 @@ Schwerpunkt nicht sicher hervorgeht; hier bleibt es bei den Gesamtzahlen aus §�
 ## Nicht modelliert
 
 * § 2 (Berufsbezeichnungen und Schwerpunkte, nur als Stufen modelliert), §§ 3 bis 10 (Berufsbilder und Tätigkeitsbereiche).
+* § 11 Abs 1 (Ausbildungsort), §§ 12 und 13 (Mindestjahre der Ausbildung), § 19 Abs 1 (Vorrang gerichtlicher Strafbarkeit),
+  § 19 Abs 2 (Ersatzfreiheitsstrafe von zwei bzw. vier Wochen), § 19 Abs 3 (Versuch ist strafbar).
+* § 21 (Übergangsrechte, zum Beispiel Familienhelferin und Altenfachbetreuer): ein Recht aus § 21 wird nicht gerechnet;
+  deshalb gibt `darfFuehren` bei fehlendem Ausbildungsnachweis `offen`, nicht `nein`.
 * § 16 (Anerkennung ausländischer Qualifikationen) und § 15 (gleichwertige Ausbildungen): nur der Rahmen, keine Wertung.
 * § 17 Abs 1 Z 4 (Einrichtung mit Qualitätssicherung) und § 17 Abs 4 Z 4 (Tätigkeit nach Anordnung); Eingaben fehlen.
 * § 18 Abs 2 (Nachweise nicht älter als drei Monate) und § 18 Abs 3 (Nachweis aus dem Herkunftsstaat): Verfahrensfragen.
@@ -127,12 +124,11 @@ theorem anlage1_deckt_theorie : summe anlage1 = theorieUE .heimhelfer := by deci
 
 theorem anlage4_deckt_theorie : summe anlage4 = theorieUE .alltagsbegleiter := by decide
 
-/-- Ist das Mindestalter am `stichtag` vollendet? Lesart nach `Grundlagen/Vollendung`: Stimmen die beiden Lesarten
-(Vollendung am Geburtstag oder mit Ablauf des Vortags) überein, `ja` oder `nein`, sonst `offen`. -/
+/-- Ist das Mindestalter am `stichtag` vollendet? Am Geburtstag `ja`, am Tag davor `nein` (`vollendetAmAnfang`; beide Lesarten VwGH 95/08/0240 und 84/03/0354 führen für einen Tag zum selben Ergebnis). Vor dem `geltungsbeginn` `offen`. -/
 def altersErfuellt (s : Stufe) (geburt stichtag : Datum) : Wertung :=
-  Vollendung.einig (fun l => match l with
-    | .ablaufVortag => Datum.vollendetBisAblauf geburt stichtag (mindestalter s)
-    | .geburtstag => Datum.vollendetAmAnfang geburt stichtag (mindestalter s))
+  if !Datum.le geltungsbeginn stichtag then .offen
+  else if Datum.vollendetAmAnfang geburt stichtag (mindestalter s) then .ja
+  else .nein
 
 /-- Tatsachen aus dem Strafregister (Pflichtfelder, keine Voreinstellung; § 18 Abs 4 Z 1). -/
 structure Strafakte where
@@ -153,14 +149,11 @@ def nichtVertrauenswuerdig (a : Strafakte) (prognose : Wertung) : Wertung :=
   if verurteilungTatbestand a then prognose else .nein
 
 /-- Darf die Berufsbezeichnung geführt werden (§ 17)? Der Text nennt nur notwendige Bedingungen („darf nur von
-Personen geführt werden, die …“). Darum gibt die Funktion `nein` (eine Bedingung fehlt) oder `offen` (keine fehlt;
-ob das Führen dann zulässig ist, sagt der Text damit nicht). `ja` kommt nie vor (`darfFuehren_nie_ja`). Vor dem
-`geltungsbeginn` steht `offen`. Eingaben: Ausbildungsnachweis (§ 17 Z 3), gesundheitliche Eignung (§ 17 Z 2,
-Nachweis nach § 18 Abs 2). -/
+Personen geführt werden, die …“). Darum gibt die Funktion `nein` (Alter nicht erreicht oder Vorbestraft mit Prognose) oder `offen` (sonst; ob das Führen zulässig ist, sagt der Text damit nicht). `ja` kommt nie vor (`darfFuehren_nie_ja`). Ein fehlender Ausbildungsnachweis (§ 17 Z 3) oder eine nicht nachgewiesene Eignung (§ 17 Z 2) gibt `offen`, nicht `nein`: die Übergangs- und Anerkennungswege (§§ 15, 16, 21) sind Eingaben, die das Modell nicht ersetzt. Vor dem `geltungsbeginn` steht `offen`. -/
 def darfFuehren (s : Stufe) (geburt stichtag : Datum) (ausbildung gesundheit : Bool)
     (a : Strafakte) (prognose : Wertung) : Wertung :=
-  if !Datum.le geltungsbeginn stichtag then .offen
-  else if !ausbildung || !gesundheit then .nein
+    if !Datum.le geltungsbeginn stichtag then .offen
+  else if !ausbildung || !gesundheit then .offen
   else if altersErfuellt s geburt stichtag = .nein then .nein
   else if nichtVertrauenswuerdig a prognose = .ja then .nein
   else .offen
@@ -177,8 +170,7 @@ def fortbildungPflicht (s : Stufe) (stichtag : Datum) : Option Nat :=
 
 theorem fortbildung_halb : 2 * fortbildungStunden .heimhelfer = fortbildungStunden .fach := by decide
 
-/-- Die Tat nach § 19 Abs 1: Berufsbezeichnung ohne Berechtigung (Z 1, 2) oder Ausbildungseinrichtung ohne
-Berechtigung (Z 3). -/
+/-- Die Tat nach § 19 Abs 1: Führen trotz Untersagung (Z 1), verwechslungsfähige Bezeichnung (Z 2) oder Ausbildungseinrichtung ohne Berechtigung (Z 3). `bezeichnung` steht für Z 1 und 2, `einrichtung` für Z 3. -/
 inductive Tat where
   | bezeichnung
   | einrichtung
@@ -193,13 +185,13 @@ theorem strafe_einrichtung_hoeher : hoechstbetragCent .bezeichnung < hoechstbetr
 
 /-! ## Beispiele (nicht leer) -/
 
-/-- Am Geburtstag ist das Mindestalter der Heimhelferin erreicht (Lesarten einig). -/
+/-- Am Geburtstag ist das Mindestalter der Heimhelferin erreicht. -/
 example : altersErfuellt .heimhelfer ⟨2008, 3, 1⟩ ⟨2026, 3, 1⟩ = .ja := by decide
 
-/-- Am Vortag des 18. Geburtstags ist es nach der einen Lesart erreicht, nach der anderen nicht: `offen`. -/
-example : altersErfuellt .heimhelfer ⟨2008, 3, 1⟩ ⟨2026, 2, 28⟩ = .offen := by decide
+/-- Am Vortag des 18. Geburtstags noch nicht erreicht: `nein`. -/
+example : altersErfuellt .heimhelfer ⟨2008, 3, 1⟩ ⟨2026, 2, 28⟩ = .nein := by decide
 
-/-- Am 27. Februar 2026 (Geburtstag am 1. März): nach beiden Lesarten nicht erreicht. -/
+/-- Am 27. Februar 2026 (Geburtstag am 1. März): nicht erreicht. -/
 example : altersErfuellt .heimhelfer ⟨2008, 3, 1⟩ ⟨2026, 2, 27⟩ = .nein := by decide
 
 /-- Eine Fach-Sozialbetreuerin braucht 19 Jahre: mit 18 am Geburtstag nicht genug. -/
@@ -223,8 +215,8 @@ example : nichtVertrauenswuerdig ⟨true, false, false⟩ .ja = .nein := by deci
 /-- Alle Bedingungen erfüllt, die Prognose offen: nicht `ja`, sondern `offen`. -/
 example : darfFuehren .heimhelfer ⟨2008, 3, 1⟩ ⟨2026, 3, 1⟩ true true ⟨false, false, true⟩ .offen = .offen := by decide
 
-/-- Ohne Ausbildungsnachweis: nein. -/
-example : darfFuehren .heimhelfer ⟨2008, 3, 1⟩ ⟨2026, 3, 1⟩ false true ⟨false, false, true⟩ .offen = .nein := by decide
+/-- Ohne Ausbildungsnachweis: offen (ein Übergangsweg ist nicht ausgeschlossen). -/
+example : darfFuehren .heimhelfer ⟨2008, 3, 1⟩ ⟨2026, 3, 1⟩ false true ⟨false, false, true⟩ .offen = .offen := by decide
 
 /-- Vor dem Geltungsbeginn: offen. -/
 example : darfFuehren .heimhelfer ⟨2008, 3, 1⟩ ⟨2017, 8, 21⟩ true true ⟨false, false, true⟩ .offen = .offen := by decide
