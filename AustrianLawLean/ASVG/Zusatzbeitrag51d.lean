@@ -23,7 +23,7 @@ Nicht abgefragt.
 
 ## Annahmen
 
-* Der Richtsatz nach § 293 Abs 1 lit a sublit aa ist 2026 2.064,12 € (`Beitragsgrundlage.richtsatzPaar2026`); für andere Jahre rechnet das Modell nicht.
+* Der Richtsatz nach § 293 Abs 1 lit a sublit aa ist 2026 2.064,12 € (`Beitragsgrundlage.richtsatzPaar2026`), 2027 2.132,24 € (`richtsatzPaar2027`); für andere Jahre rechnet das Modell nicht.
 * Die Richtlinien des Dachverbandes zum Absehen oder Herabsetzen sind nicht gerechnet: Bei Schutzbedürftigkeit ist das Ergebnis ‚erlassen oder herabgesetzt‘.
 
 ## Nicht modelliert
@@ -77,6 +77,13 @@ def folge2026 (l : Lage) : Folge :=
   else if l.nettoCent ≤ Beitragsgrundlage.richtsatzPaar2026 then .erlassenOderHerabgesetzt
   else .voll
 
+/-- § 51d Abs 1, 3 und 4: Folge für das Jahr 2027 (Richtsatz nach BGBl. II Nr. 386/2026).
+    @key 10008147/p51d/abs4/satz2 -/
+def folge2027 (l : Lage) : Folge :=
+  if befreit l then .keiner
+  else if l.nettoCent ≤ Beitragsgrundlage.richtsatzPaar2027 then .erlassenOderHerabgesetzt
+  else .voll
+
 /-- § 51d Abs 1: 3,4 Prozent, in Cent, abgerundet.
     @key 10008147/p51d/abs1/satz1 -/
 def betrag (beitragsgrundlageCent : Nat) : Nat := beitragsgrundlageCent * 34 / 1000
@@ -84,6 +91,11 @@ def betrag (beitragsgrundlageCent : Nat) : Nat := beitragsgrundlageCent * 34 / 1
 /-- **Satz:** Für Kinder, Enkel und Pflegende fällt nie ein Zusatzbeitrag an. -/
 theorem asvg_zusatz_kinder_nie (e : Bool) (j s n : Nat) : folge2026 ⟨true, e, j, s, n⟩ = .keiner := by
   simp [folge2026, befreit]
+
+/-- **Satz:** 2027 gilt die Grenze 2.132,24 €. -/
+theorem asvg_zusatz_richtsatz_2027 :
+    folge2027 ⟨false, false, 0, 0, 213224⟩ = .erlassenOderHerabgesetzt ∧ folge2027 ⟨false, false, 0, 0, 213225⟩ = .voll ∧
+    folge2027 ⟨true, false, 0, 0, 300000⟩ = .keiner := by decide +kernel
 
 /-- **Satz:** Die Grenzen: Vier Erziehungsjahre und Stufe 3 befreien, drei und Stufe 2 nicht; bis 2.064,12 € netto gibt es den Erlass oder die Herabsetzung. -/
 theorem asvg_zusatz_richtsatz_grenze :

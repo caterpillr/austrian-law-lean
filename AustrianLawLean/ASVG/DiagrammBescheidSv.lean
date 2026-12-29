@@ -4,12 +4,15 @@ import AustrianLawLean.ASVG.Verfahrensarten354
 import AustrianLawLean.ASVG.Bescheid367
 import AustrianLawLean.ASVG.Verwaltungsverfahren410
 import AustrianLawLean.VwGVG.Beschwerde
+import AustrianLawLean.ASVG.Entscheidungsfristen368
+import AustrianLawLean.ASVG.Leistungsantrag361
+import AustrianLawLean.ZPO.DiagrammWiedereinsetzung
 
 /-!
 # Entscheidungsbaum ‚Bescheid der ÖGK oder PVA, oder keiner: Was jetzt?‘
 
 Fassung: RIS, geltende Fassung am 29. Dezember 2026, CC BY 4.0, ASVG (Gesetzesnummer `10008147`): § 101 (`NOR12093565`), § 354 (`NOR40211133`), § 355 (`NOR40211134`),
-§ 362 (`NOR40167642`), § 367 (`NOR40190825`), § 367a (`NOR40211137`), § 410 (`NOR40151859`), § 414 (`NOR40167645`); ASGG: § 67 (`NOR40150743`); VwGVG: § 7 (`NOR40235305`),
+§ 362 (`NOR40167642`), § 367 (`NOR40190825`), § 367a (`NOR40211137`), § 410 (`NOR40151859`), § 414 (`NOR40167645`); AVG: § 33 (`NOR40254631`), § 61 (`NOR40148226`); ASGG: § 67 (`NOR40150743`); VwGVG: § 7 (`NOR40235305`),
 § 8 (`NOR40147921`), § 33 (`NOR40235311`); ZPO: § 146 (`NOR12020279`), § 148 (`NOR12020281`).
 
 Drei Bilder: (1) Welche Sache ist es und was tun ohne Bescheid (§§ 354, 355, 367 ASVG, § 367a, § 67 ASGG), (2) Versicherung und Beiträge (§§ 410, 414 ASVG, § 7 VwGVG), (3) Frist versäumt
@@ -33,7 +36,7 @@ Keine eigenen.
 
 Zurückweisung nach § 362 im Einzelnen, Verfahren der Zugehörigkeit (§ 412), Wiedereinsetzung gegen die Widerspruchsfrist des § 367a.
 
-Mutation (29. Dezember 2026, `-j 1`): 81 gültige Mutanten, 43 getötet, 38 überlebt. Die Überlebenden sind vertauschte Verweisziele und Kastentexte (kein Satz hält sie fest), eine zusätzliche, nie gewählte Antwortnummer und Testdaten der Proben (Felder, die der Weg nicht erreicht).
+Mutation (29. Dezember 2026, `-j 1`, nach der Nacharbeit): 83 gültige Mutanten, 46 getötet, 37 überlebt. Die Überlebenden sind vertauschte Verweisziele und Kastentexte (kein Satz hält sie fest), Zahlen in nie gewählten Antworten und Testdaten der Proben (Felder, die der Weg nicht erreicht); die Textzahlen der Fragen mit Beträgen hält seither ein eigener Satz fest.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -90,6 +93,7 @@ inductive Blatt where
   | wiedereinsetzung
   | endgueltig
   | offen
+  | offenVersaeumt
   deriving DecidableEq, Repr
 
 def lA (n : Lean.Name) : String := docs `AustrianLawLean.ASVG.Verfahrensarten354 (`AustrianLawLean.ASVG.Verfahrensarten354 ++ n)
@@ -100,7 +104,7 @@ def lS (n : Lean.Name) : String := docs `AustrianLawLean.VwGVG.Beschwerde (`Aust
 
 def themaFrage : Frage Lage :=
   { id := "thema", text := "Worum geht es in dem\nSchreiben oder Antrag?", zahl := 4
-    antwort := fun i => if i = 0 then "Geld oder\nLeistung" else if i = 1 then "Versicherung\noder Beiträge" else if i = 2 then "Pensions-\nkonto" else "weiß\nnicht"
+    antwort := fun i => if i = 0 then "Geld oder\nLeistung" else if i = 1 then "Versicherung,\nBeiträge,\nPensionssplitting" else if i = 2 then "Kontoerst-\ngutschrift" else "weiß\nnicht"
     wert := fun l => match l.thema with | .leistung => 0 | .versicherung => 1 | .pensionskonto => 2 | .unbekannt => 3
     nor := "NOR40211133", url := lA `art }
 
@@ -119,7 +123,7 @@ def artBaum : Baum Lage Blatt :=
 
 def verwaltungBaum : Baum Lage Blatt :=
   .fragen3 "vda" "Haben Sie dazu schon einen\nBescheid?" Lage.bescheidDa "NOR40151859" (lV `bescheidPflicht)
-    (.fragen2 "vier" "Sind seit der Zustellung\nschon vier Wochen\nvergangen?" Lage.fristVorbei "NOR40235305" (lS `beschwerdefristEnde) .offen
+    (.fragen2 "vier" "Ist der letzte Tag der Frist\nschon vorbei? (4 Wochen ab\nZustellung; Wochenende und\nFeiertag verschieben; die\nBelehrung kann mehr nennen)" Lage.fristVorbei "NOR40235305" (lS `beschwerdefristEnde) .offen
       (.blatt .spaet) (.blatt .beschwerde))
     (.blatt .verlangenVerw)
     (.blatt .offen)
@@ -127,21 +131,22 @@ def verwaltungBaum : Baum Lage Blatt :=
 def versaeumtBaum : Baum Lage Blatt :=
   .fragen3 "ereignis" "Hat Sie ein unvorhergesehenes\noder unabwendbares Ereignis\ngehindert (z. B. Zustellung nicht\nbemerkt), und trifft Sie höchstens\nein kleines Versehen?" Lage.entschuldigt "NOR12020279" (lK `fristEndeKlage)
     (.blatt .wiedereinsetzung) (.blatt .endgueltig)
-    (.blatt .offen)
+    (.blatt .offenVersaeumt)
 
 def Blatt.kasten : Blatt → Kasten
-  | .klage => ⟨"klage", "Klage beim Arbeits- und Sozialgericht,\nab Zustellung: Pension und Pflegegeld\n3 Monate, sonst meist 4 Wochen (nennt\ndie Belehrung mehr Zeit, gilt diese).\nFrist vorbei? Siehe das dritte Bild.", .ende, "NOR40150743", lK `klagefrist⟩
+  | .klage => ⟨"klage", "Klage beim Arbeits- und Sozialgericht,\nab Zustellung: Pension und Pflegegeld\n3 Monate, sonst meist 4 Wochen (nennt\ndie Belehrung mehr Zeit, gilt diese).\nEndet die Frist an Wochenende oder\nFeiertag, zählt der nächste Werktag.\nVorbei? Siehe das dritte Bild.", .ende, "NOR40150743", lK `klagefrist⟩
   | .rueckOhne => ⟨"rueck-ohne", "Verlangen Sie einen Bescheid. Klagen\nkönnen Sie erst, wenn er da ist. Zahlen\nSie nichts, ohne ihn gelesen zu haben.", .ende, "NOR40190825", lB `bescheidBeiFolge⟩
   | .saeumnisSechs => ⟨"saeumnis-sechs", "Warten Sie auf den Bescheid. Sechs\nMonate nach dem Antrag ohne Bescheid\nkönnen Sie klagen (Säumnisklage).", .ende, "NOR40150743", lK `wartezeitMonate⟩
   | .verlangen => ⟨"verlangen", "Verlangen Sie den Bescheid schriftlich.\nOhne Bescheid klagen: Krankenkasse\nnach 3 Monaten, sonst nach 6 Monaten\nab dem Verlangen (oder dem Antrag,\nwenn der Bescheid von selbst kommt).", .ende, "NOR40190825", lB `bescheid⟩
   | .verwaltung => ⟨"verwaltung", "Verwaltungssache: nicht das Arbeits-\ngericht. Siehe das zweite Bild.", .ende, "NOR40211134", lA `art⟩
-  | .widerspruch => ⟨"widerspruch", "Pensionskonto: binnen 3 Monaten ab\nZustellung schriftlich Widerspruch mit\nBegründung beim Versicherungsträger.\nKlage erst nach dem Widerspruchs-\nbescheid oder nach einem Jahr ohne.", .ende, "NOR40211137", lA `art⟩
+  | .widerspruch => ⟨"widerspruch", "Kontoerstgutschrift (§ 15 APG):\nbinnen 3 Monaten ab Zustellung\nschriftlich Widerspruch mit Begründung\nbeim Versicherungsträger. Danach\nKlage binnen 3 Monaten ab dem Wider-\nspruchsbescheid (oder nach einem\nJahr ohne ihn).", .ende, "NOR40211137", lA `art⟩
   | .verlangenVerw => ⟨"verlangen-v", "Verlangen Sie einen Bescheid. Kommt\ner 6 Monate nicht: Säumnisbeschwerde\nan das Bundesverwaltungsgericht, bei\nder Kasse einbringen.", .ende, "NOR40151859", lV `bescheidPflicht⟩
   | .beschwerde => ⟨"beschwerde", "Beschwerde an das Bundesverwaltungs-\ngericht, binnen 4 Wochen ab Zustellung\nbei der Stelle einbringen, die den\nBescheid erlassen hat.", .ende, "NOR40167645", lS `beschwerdefristEnde⟩
   | .spaet => ⟨"spaet", "Die Beschwerde kommt zu spät. Prüfen\nSie das dritte Bild; war die Zustellung\nmangelhaft, fragen Sie sofort.", .ende, "NOR40235305", lS `beschwerdefristEnde⟩
-  | .wiedereinsetzung => ⟨"wieder", "Wiedereinsetzung beantragen, binnen\n14 Tagen ab Wegfall des Hindernisses,\nKlage oder Beschwerde gleich mit. Bei\nLeistungen beim Gericht, bei Beiträgen\nbei der Kasse.", .ende, "NOR12020281", lK `fristEndeKlage⟩
-  | .endgueltig => ⟨"endg", "Wohl zu spät. Prüfen Sie trotzdem:\nZustellung mangelhaft? Belehrung falsch?\nIrrtum oder Versehen der Kasse bei Geld\n(§ 101)? Neuer Antrag möglich? In\nUnfall- und Pensionssachen oft erst\nspäter oder bei Verschlechterung.", .ende, "NOR12093565", lK `klageRechtzeitig⟩
+  | .wiedereinsetzung => ⟨"wieder", "Wiedereinsetzung beantragen, binnen\n14 Tagen ab Wegfall des Hindernisses\n(Wochenende, Feiertag verschieben),\nKlage oder Beschwerde gleich mit.\nKlage: beim Gericht. Versicherung und\nBeiträge: bei der Kasse. Widerspruch:\nbeim Versicherungsträger fragen.", .ende, "NOR12020281", lK `fristEndeKlage⟩
+  | .endgueltig => ⟨"endg", "Wohl zu spät. Prüfen Sie trotzdem:\nZustellung mangelhaft? Belehrung falsch?\nWesentlicher Irrtum über den Sachverhalt\noder offenkundiges Versehen bei Geld\n(§ 101)? Neuer Antrag: Versehrtenrente\nnach 1 Jahr, Pension wegen geminderter\nArbeitsfähigkeit nach 18 Monaten, früher\nnur bei wesentlicher Änderung.", .ende, "NOR12093565", lK `klageRechtzeitig⟩
   | .offen => ⟨"offen", "Offen: Lassen Sie sich sofort beraten\n(Kasse, Arbeiterkammer) und handeln\nSie noch innerhalb der Frist.", .ende, "NOR40150743", lK `klagefrist⟩
+  | .offenVersaeumt => ⟨"offen-v", "Offen: Stellen Sie den Antrag\nsicherheitshalber binnen 14 Tagen\nund lassen Sie sich beraten (Kasse,\nArbeiterkammer).", .ende, "NOR12020281", lK `fristEndeKlage⟩
 
 def artDiagramm : Diagramm :=
   zeichnen "Bescheid der ÖGK oder PVA, oder keiner: was jetzt?\nDie Belehrung am Ende des Bescheides zuerst lesen." Blatt.kasten artBaum
@@ -187,6 +192,22 @@ theorem bs_fristen_wie_modell :
     ASVG.Verwaltungsverfahren410.bescheidPflicht .verlangt false = .ja := by
   decide
 
+/-- **Satz:** Die Kontoerstgutschrift, und nur sie, führt zum Widerspruch (§ 367a Abs 1); Schadenersatz und Haftung bleiben offen. -/
+theorem bs_thema_wie_modell (a : Angelegenheit) :
+    (auswerten (lage (themaZu a)) artBaum = .widerspruch ↔ a = .kontoerstgutschrift) ∧ (a = .schadenersatzHaftung → auswerten (lage (themaZu a)) artBaum = .offen) := by
+  cases a with
+  | leistungsanspruch s => cases s <;> decide
+  | _ => decide
+
+/-- **Satz:** Die übrigen Zahlen in den Kästen sind die der Modelle: ohne Verlangen kein Bescheid beim Rückersatz in der Krankenversicherung, Widerspruch drei Monate und Entscheidung binnen eines Jahres (§ 367a), Säumnisbeschwerde nach sechs
+    Monaten, Wiedereinsetzung vierzehn Tage, Sperre für den neuen Antrag zwölf Monate (Versehrtenrente) und 18 Monate (geminderte Arbeitsfähigkeit). -/
+theorem bs_zahlen_wie_modell :
+    ASVG.Bescheid367.bescheidBeiFolge (.krankenversicherung false) false = .nein ∧ ASVG.Bescheid367.bescheidBeiFolge (.krankenversicherung false) true = .ja ∧
+    ASVG.Entscheidungsfristen368.widerspruchBis ⟨2027, 1, 4⟩ = ⟨2027, 4, 5⟩ ∧ ASVG.Entscheidungsfristen368.widerspruchsbescheidBis ⟨2027, 3, 1⟩ 0 = ⟨2028, 3, 1⟩ ∧
+    VwGVG.Beschwerde.entscheidungsfristMonate none = 6 ∧ ZPO.DiagrammWiedereinsetzung.wiedereinsetzungsfristTage = 14 ∧
+    ASVG.Leistungsantrag361.sperrfristMonate .versehrtenrente = 12 ∧ ASVG.Leistungsantrag361.sperrfristMonate .rehaOderPensionMinderung = 18 := by
+  decide +kernel
+
 theorem bs_offen_sichtbar : offeneGezeichnet Blatt.kasten [artBaum] = true ∧ offeneGezeichnet Blatt.kasten [verwaltungBaum] = true ∧
     offeneGezeichnet Blatt.kasten [versaeumtBaum] = true := by decide +kernel
 
@@ -210,24 +231,16 @@ def probenS : List Lage := werte.map fun e => ⟨.leistung, .nein, .nein, .nein,
 
 /-- **Satz:** Jede Probe endet in dem hier genannten Kasten. -/
 theorem bs_proben :
-    (proben.map fun l => auswerten l artBaum) = [.klage, .klage, .klage, .klage, .klage, .klage, .klage, .klage, .klage, .rueckOhne, .rueckOhne, .rueckOhne, .saeumnisSechs, .verlangen, .offen, .offen, .offen, .offen,
-      .offen, .offen, .offen, .offen, .offen, .offen, .offen, .offen, .offen, .verwaltung, .verwaltung, .verwaltung, .verwaltung, .verwaltung, .verwaltung, .verwaltung,
-      .verwaltung, .verwaltung, .verwaltung, .verwaltung, .verwaltung, .verwaltung, .verwaltung, .verwaltung, .verwaltung, .verwaltung, .verwaltung, .verwaltung, .verwaltung,
-      .verwaltung, .verwaltung, .verwaltung, .verwaltung, .verwaltung, .verwaltung, .verwaltung, .widerspruch, .widerspruch, .widerspruch, .widerspruch, .widerspruch,
-      .widerspruch, .widerspruch, .widerspruch, .widerspruch, .widerspruch, .widerspruch, .widerspruch, .widerspruch, .widerspruch, .widerspruch, .widerspruch, .widerspruch,
-      .widerspruch, .widerspruch, .widerspruch, .widerspruch, .widerspruch, .widerspruch, .widerspruch, .widerspruch, .widerspruch, .widerspruch, .offen, .offen, .offen,
-      .offen, .offen, .offen, .offen, .offen, .offen, .offen, .offen, .offen, .offen, .offen, .offen, .offen, .offen, .offen, .offen, .offen, .offen, .offen, .offen, .offen,
-      .offen, .offen, .offen] ∧
+    (proben.map fun l => auswerten l artBaum) = [.klage, .klage, .klage, .klage, .klage, .klage, .klage, .klage, .klage, .rueckOhne, .rueckOhne, .rueckOhne, .saeumnisSechs, .verlangen, .offen, .offen, .offen, .offen, .offen, .offen, .offen, .offen, .offen, .offen, .offen, .offen, .offen, .verwaltung, .verwaltung, .verwaltung, .verwaltung, .verwaltung, .verwaltung, .verwaltung, .verwaltung, .verwaltung, .verwaltung, .verwaltung, .verwaltung, .verwaltung, .verwaltung, .verwaltung, .verwaltung, .verwaltung, .verwaltung, .verwaltung, .verwaltung, .verwaltung, .verwaltung, .verwaltung, .verwaltung, .verwaltung, .verwaltung, .verwaltung, .widerspruch, .widerspruch, .widerspruch, .widerspruch, .widerspruch, .widerspruch, .widerspruch, .widerspruch, .widerspruch, .widerspruch, .widerspruch, .widerspruch, .widerspruch, .widerspruch, .widerspruch, .widerspruch, .widerspruch, .widerspruch, .widerspruch, .widerspruch, .widerspruch, .widerspruch, .widerspruch, .widerspruch, .widerspruch, .widerspruch, .widerspruch, .offen, .offen, .offen, .offen, .offen, .offen, .offen, .offen, .offen, .offen, .offen, .offen, .offen, .offen, .offen, .offen, .offen, .offen, .offen, .offen, .offen, .offen, .offen, .offen, .offen, .offen, .offen] ∧
     (probenV.map fun l => auswerten l verwaltungBaum) = [.spaet, .beschwerde, .offen, .verlangenVerw, .verlangenVerw, .verlangenVerw, .offen, .offen, .offen] ∧
-    (probenS.map fun l => auswerten l versaeumtBaum) = [.wiedereinsetzung, .endgueltig, .offen] := by
+    (probenS.map fun l => auswerten l versaeumtBaum) = [.wiedereinsetzung, .endgueltig, .offenVersaeumt] := by
   decide +kernel
 
 /-- **Satz:** Die Pfeile der Bilder, je Ausgang, Antwort und Ziel. -/
 theorem bs_kanten :
-    (artDiagramm.kanten.map fun k => k.von ++ "|" ++ k.beschriftung ++ "|" ++ k.nach) = ["thema|Geld oder\nLeistung|da", "da|ja|klage", "da|nein|rueck", "rueck|ja|rueck-ohne", "rueck|nein|art", "art|ja|saeumnis-sechs", "art|nein|verlangen",
-      "thema|Versicherung\noder Beiträge|verwaltung", "thema|Pensions-\nkonto|widerspruch", "thema|weiß\nnicht|offen"] ∧
+    (artDiagramm.kanten.map fun k => k.von ++ "|" ++ k.beschriftung ++ "|" ++ k.nach) = ["thema|Geld oder\nLeistung|da", "da|ja|klage", "da|nein|rueck", "rueck|ja|rueck-ohne", "rueck|nein|art", "art|ja|saeumnis-sechs", "art|nein|verlangen", "thema|Versicherung,\nBeiträge,\nPensionssplitting|verwaltung", "thema|Kontoerst-\ngutschrift|widerspruch", "thema|weiß\nnicht|offen"] ∧
     (verwaltungDiagramm.kanten.map fun k => k.von ++ "|" ++ k.beschriftung ++ "|" ++ k.nach) = ["vda|ja|vier", "vier|ja|spaet", "vier|nein|beschwerde", "vda|nein|verlangen-v", "vda|unklar|offen"] ∧
-    (versaeumtDiagramm.kanten.map fun k => k.von ++ "|" ++ k.beschriftung ++ "|" ++ k.nach) = ["ereignis|ja|wieder", "ereignis|nein|endg", "ereignis|unklar|offen"] := by
+    (versaeumtDiagramm.kanten.map fun k => k.von ++ "|" ++ k.beschriftung ++ "|" ++ k.nach) = ["ereignis|ja|wieder", "ereignis|nein|endg", "ereignis|unklar|offen-v"] := by
   decide +kernel
 
 end AustrianLawLean.ASVG.DiagrammBescheidSv

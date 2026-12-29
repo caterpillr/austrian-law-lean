@@ -9,7 +9,7 @@ import AustrianLawLean.AlVG.KrankenversicherungLeistungsbezug
 # Entscheidungsbaum ‚Job zu Ende: Bin ich noch krankenversichert?‘
 
 Fassung: RIS, geltende Fassung am 29. Dezember 2026, CC BY 4.0, ASVG (Gesetzesnummer `10008147`): § 11 (`NOR40275033`), § 16 (`NOR40275015`), § 120 (`NOR40264344`),
-§ 122 (`NOR40190883`), § 123 (`NOR40275019`), § 124 (`NOR40178768`), § 134 (`NOR40276434`); AlVG: Art. 2 § 40 (`NOR40210705`).
+§ 122 (`NOR40190883`), § 123 (`NOR40275019`), § 124 (`NOR40178768`), § 134 (`NOR40276434`); AlVG: Art. 2 § 21a (`NOR40053737`), § 40 (`NOR40210705`), § 43 (`NOR40198284`).
 
 Drei Bilder: (1) Läuft die Versicherung weiter (§ 11 Abs 2, § 122 Abs 1 und 2 Z 1 ASVG, § 40 AlVG), (2) Schutzfrist bei einer neuen Krankheit (§ 122 Abs 2 Z 2, Abs 3a und 4), (3) danach:
 Mitversicherung oder Selbstversicherung (§§ 16, 124 ASVG). Die Weichen kommen aus `ASVG.Schutzfrist122`, `ASVG.VersicherungsEnde11`, `ASVG.FreiwilligeVersicherung16`, `ASVG.Wartezeit124` und
@@ -33,7 +33,7 @@ Keine eigenen.
 
 Mutterschaft nach § 122 Abs 3, Bezieher von Pensionen, Ausland (EU-Recht, Abkommen), Beamte und Selbständige.
 
-Mutation (29. Dezember 2026, `-j 1`): 42 gültige Mutanten, 18 getötet, 24 überlebt. Die Überlebenden sind vertauschte Verweisziele und Kastentexte (kein Satz hält sie fest), eine zusätzliche, nie gewählte Antwortnummer und Testdaten der Proben (Felder, die der Weg nicht erreicht).
+Mutation (29. Dezember 2026, `-j 1`, nach der Nacharbeit): 57 gültige Mutanten, 18 getötet, 39 überlebt. Die Überlebenden sind vertauschte Verweisziele und Kastentexte (kein Satz hält sie fest), Zahlen in nie gewählten Antworten und Testdaten der Proben (Felder, die der Weg nicht erreicht); die Textzahlen der Fragen mit Beträgen hält seither ein eigener Satz fest.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -91,13 +91,23 @@ def weiterBaum : Baum LageW BlattW :=
 
 def BlattW.kasten : BlattW → Kasten
   | .neu => ⟨"neu-j", "Sie bleiben versichert, ohne Lücke.\nNur bei mehr als geringfügigem Job.", .ende, "NOR40190883", lS `gedecktAbs1⟩
-  | .ersatz => ⟨"ersatz-j", "Die Pflichtversicherung läuft so lange\nweiter. Danach dieses Bild neu lesen.", .ende, "NOR40275033", lE `endeBeschaeftigung⟩
-  | .krank => ⟨"krank-j", "Die Leistungen laufen weiter, solange\ndie Voraussetzungen vorliegen. Die\nsechs Wochen Schutz beginnen erst\ndanach. Bei der Kasse melden.", .ende, "NOR40190883", lS `gedecktZ1⟩
+  | .ersatz => ⟨"ersatz-j", "Die Pflichtversicherung läuft so lange\nweiter. Danach dieses Bild neu lesen.\nBauarbeiter mit Urlaubsabfindung\n(BUAG): andere Regel, Kasse fragen.", .ende, "NOR40275033", lE `endeBeschaeftigung⟩
+  | .krank => ⟨"krank-j", "Die Leistungen laufen weiter, solange\ndie Voraussetzungen vorliegen. Ein\nSchutz von 6 Wochen (Bild 2, nur mit\ngenug Versicherungszeit) beginnt erst\ndanach. Bei der Kasse melden.", .ende, "NOR40190883", lS `gedecktZ1⟩
   | .ams => ⟨"ams-j", "Während des Bezugs sind Sie bei der\nÖGK versichert. Sofort beim AMS\nmelden; bis zum Geld zählt Bild 2.", .ende, "NOR40210705", lN `nachwirkungTage⟩
   | .schutz => ⟨"schutz-j", "Die Versicherung endet mit dem Job.\nSchutz bei neuer Krankheit: zweites\nBild. Danach: drittes Bild.", .ende, "NOR40190883", lS `gedecktAbs1⟩
   | .offen => ⟨"w-offen", "Offen: Fragen Sie die Kasse, bis wann\nSie versichert sind.", .ende, "NOR40190883", lS `gedecktAbs1⟩
 
 /-! ## Zweites Bild: Schutz bei neuer Krankheit -/
+
+/-- Ein Cent-Betrag mit zwei Nachkommastellen. -/
+def euroGenau (c : Nat) : String := Grundlagen.DiagrammLinks.tausender (c / 100) ++ "," ++ (if c % 100 < 10 then "0" else "") ++ toString (c % 100) ++ " €"
+
+/-- Die Zuverdienstgrenze eines Jahres aus dem Modell. -/
+def grenze (jahr : Nat) : Nat := (ASVG.Schutzfrist122.zuverdienstgrenze jahr).getD 0
+
+/-- Die Frage nach der Erwerbslosigkeit mit den Grenzen aus dem Modell. -/
+def frageLos : String :=
+  "Danach sofort ohne Arbeit\n(dazu höchstens im Monat\n" ++ euroGenau (grenze 2026) ++ " (2026) oder\n" ++ euroGenau (grenze 2027) ++ " (2027))?"
 
 structure LageS where
   /-- 26 Wochen in den letzten zwölf Monaten oder sechs Wochen unmittelbar davor versichert? -/
@@ -115,8 +125,8 @@ inductive BlattS where
   deriving DecidableEq, Repr
 
 def schutzBaum : Baum LageS BlattS :=
-  .fragen3 "vor" "Aus dem Job versichert:\n26 Wochen in den letzten\n12 Monaten oder 6 Wochen\ndirekt vor dem Ende?" LageS.vorversichert "NOR40190883" (lS `vorversicherung)
-    (.fragen2 "los" "Danach sofort ohne Arbeit\n(höchstens 708,74 Euro im\nMonat dazu, Wert 2026)?" LageS.erwerbslos "NOR40190883" (lS `erwerbslos) .offen
+  .fragen3 "vor" "Ausgeschieden aus Job, Lehre\noder AMS-Bezug: 26 Wochen\nversichert in 12 Monaten oder\n6 Wochen direkt davor?" LageS.vorversichert "NOR40190883" (lS `vorversicherung)
+    (.fragen2 "los" frageLos LageS.erwerbslos "NOR40190883" (lS `erwerbslos) .offen
       (.blatt .schutz)
       (.fragen2 "anderes" "Haben Sie eine andere Kranken-\nversicherung (neu, auch als\nAngehörige)?" LageS.anderes "NOR40190883" (lS `gedecktDreia) .offen
         (.blatt .andereDeckt) (.blatt .dreia)))
@@ -154,8 +164,8 @@ def danachBaum : Baum LageD BlattD :=
 
 def BlattD.kasten : BlattD → Kasten
   | .mit => ⟨"d-mit", "Bei der Kasse als Angehörige anmelden.\nMöglich ist ein Zusatzbeitrag.", .ende, "NOR40275019", lS `gedecktDreia⟩
-  | .lueckenlos => ⟨"d-lueckenlos", "Die Selbstversicherung beginnt ohne\nLücke. Sofort Leistungen nur mit\n26 Wochen in 12 Monaten oder 6 Wochen\nunmittelbar davor, sonst meist 3 Monate\nWartezeit. Antrag bei der ÖGK.", .ende, "NOR40178768", lW `wartezeitEntfaellt⟩
-  | .spaeter => ⟨"d-spaeter", "Die Selbstversicherung beginnt erst am\nTag nach dem Antrag: Lücke. Jetzt\nstellen (ÖGK). Meist 3 Monate Wartezeit,\nnicht nach genug Vorversicherung.", .ende, "NOR40275015", lF `beginnKv⟩
+  | .lueckenlos => ⟨"d-lueckenlos", "Die Selbstversicherung beginnt ohne\nLücke. Sofort Leistungen nur mit\n26 Wochen in 12 Monaten oder 6 Wochen\nunmittelbar davor, sonst meist 3 Monate\nWartezeit (keine für Studierende mit\nbegünstigtem Beitrag). Antrag bei der ÖGK.", .ende, "NOR40178768", lW `wartezeitEntfaellt⟩
+  | .spaeter => ⟨"d-spaeter", "Die Selbstversicherung beginnt erst am\nTag nach dem Antrag: Lücke. Jetzt\nstellen (ÖGK). Meist 3 Monate Wartezeit\n(nicht nach genug Vorversicherung oder\nals Studierender mit günstigem Beitrag).", .ende, "NOR40275015", lF `beginnKv⟩
   | .offen => ⟨"d-offen", "Offen: Fragen Sie die Kasse noch in\nden 6 Wochen nach dem Ende.", .ende, "NOR40275015", lF `beginnKv⟩
 
 def weiterDiagramm : Diagramm :=
@@ -165,7 +175,7 @@ def schutzDiagramm : Diagramm :=
   zeichnen "Nach dem Job: Schutz bei neuer Krankheit\nSchwanger? Dann gelten eigene Regeln." BlattS.kasten schutzBaum
 
 def danachDiagramm : Diagramm :=
-  zeichnen "Nach dem Job: wie versichere ich mich?\nFrist: 6 Wochen nach dem Ende." BlattD.kasten danachBaum
+  zeichnen "Nach dem Job: wie versichere ich mich?\nFrist: 6 Wochen nach dem Ende. Selbstversicherung nur mit Wohnsitz in Österreich." BlattD.kasten danachBaum
 
 /-! ## Vergleich mit dem Modell -/
 
@@ -177,11 +187,26 @@ theorem je_vorversicherung_wie_modell (a : Ausscheiden) (los anderes : Wertung) 
   · rw [h]; rfl
   · rw [h]; cases anderes <;> cases los <;> decide
 
-/-- **Satz:** Die Erwerbslosigkeit in der zweiten Frage ist die des § 122 Abs 4: 708,74 € 2026 zählen noch, ein Cent mehr nicht. -/
+/-- **Satz:** Die Erwerbslosigkeit in der zweiten Frage ist die des § 122 Abs 4: 708,74 € 2026 und 741,34 € 2027 zählen noch, ein Cent mehr nicht. Die Frage nennt diese Werte. -/
 theorem je_zuverdienst_wie_modell :
-    auswerten ⟨.ja, ASVG.Schutzfrist122.erwerbslos 2026 70874, .nein⟩ schutzBaum = .schutz ∧
-    auswerten ⟨.ja, ASVG.Schutzfrist122.erwerbslos 2026 70875, .nein⟩ schutzBaum = .dreia := by
+    grenze 2026 = 70874 ∧ grenze 2027 = 74134 ∧
+    auswerten ⟨.ja, ASVG.Schutzfrist122.erwerbslos 2026 (grenze 2026), .nein⟩ schutzBaum = .schutz ∧
+    auswerten ⟨.ja, ASVG.Schutzfrist122.erwerbslos 2026 (grenze 2026 + 1), .nein⟩ schutzBaum = .dreia ∧
+    auswerten ⟨.ja, ASVG.Schutzfrist122.erwerbslos 2027 (grenze 2027), .nein⟩ schutzBaum = .schutz ∧
+    auswerten ⟨.ja, ASVG.Schutzfrist122.erwerbslos 2027 (grenze 2027 + 1), .nein⟩ schutzBaum = .dreia := by
   decide
+
+/-- **Satz:** Die Kästen des ersten Bildes passen zu den Modellen: Die alte Versicherung deckt nur bis vor dem nächsten Arbeitstag (`gedecktAbs1`, darum die Frage nach dem neuen Job), Ende mit Urlaubsersatz (`endeBeschaeftigung`), Bauarbeiter erst ab dem achten Tag (`buakBeginn`), Anspruch beim
+    Ende (`gedecktZ1`), AMS-Bezug krankenversichert (`krankenversichertNach40`) und sonst Schutzfrist; im zweiten zählt eine neue Versicherung (`entfaellt`). -/
+theorem je_erstes_bild_wie_modell :
+    ASVG.Schutzfrist122.gedecktAbs1 ⟨2026, 1, 1⟩ ⟨2026, 3, 31⟩ ⟨2026, 3, 31⟩ = .ja ∧ ASVG.Schutzfrist122.gedecktAbs1 ⟨2026, 1, 1⟩ ⟨2026, 3, 31⟩ ⟨2026, 4, 1⟩ = .nein ∧
+    auswerten ⟨.ja, .nein, .nein, .nein⟩ weiterBaum = .neu ∧
+    ASVG.VersicherungsEnde11.buakBeginn ⟨2026, 3, 31⟩ = some ⟨2026, 4, 8⟩ ∧
+    auswerten ⟨.nein, .nein, .ofBool (ASVG.Schutzfrist122.gedecktZ1 true false .geldanspruch), .nein⟩ weiterBaum = .krank ∧
+    auswerten ⟨.nein, .nein, .nein, .ofBool (AlVG.KrankenversicherungLeistungsbezug.krankenversichertNach40 .arbeitslosengeld)⟩ weiterBaum = .ams ∧
+    auswerten ⟨.nein, .nein, .nein, .nein⟩ weiterBaum = .schutz ∧
+    auswerten ⟨.ja, .nein, .ofBool (ASVG.Schutzfrist122.entfaellt .abs2z2 .andere false)⟩ schutzBaum = .andereDeckt := by
+  decide +kernel
 
 /-- **Satz:** Binnen sechs Wochen (42 Tagen) beginnt die Selbstversicherung nach dem Modell am Folgetag des Endes, danach erst nach dem Antrag; der Baum führt je zum passenden Kasten. -/
 theorem je_antrag_wie_modell :
@@ -189,6 +214,10 @@ theorem je_antrag_wie_modell :
     ASVG.FreiwilligeVersicherung16.beginnKv .andere ende ⟨2026, 5, 12⟩ false = some ende.folgetag ∧
     ASVG.FreiwilligeVersicherung16.beginnKv .andere ende ⟨2026, 5, 13⟩ false = some (⟨2026, 5, 13⟩ : Datum).folgetag ∧
     auswerten ⟨.nein, .ja⟩ danachBaum = .lueckenlos ∧ auswerten ⟨.nein, .nein⟩ danachBaum = .spaeter := by
+  decide +kernel
+
+/-- **Satz:** Die Erwerbslosigkeitsfrage nennt die Zuverdienstgrenzen 2026 und 2027 aus dem Modell, mit zwei Nachkommastellen. -/
+theorem je_frage_text : frageLos = "Danach sofort ohne Arbeit\n(dazu höchstens im Monat\n708,74 € (2026) oder\n741,34 € (2027))?" ∧ euroGenau 5 = "0,05 €" := by
   decide +kernel
 
 theorem je_offen_sichtbar : offeneGezeichnet BlattW.kasten [weiterBaum] = true ∧ offeneGezeichnet BlattS.kasten [schutzBaum] = true ∧ offeneGezeichnet BlattD.kasten [danachBaum] = true := by decide +kernel
