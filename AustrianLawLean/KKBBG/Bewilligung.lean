@@ -42,7 +42,7 @@ Das Modell antwortet für Stichtage ab dem 1. September 2024 (`none` davor). § 
 
 ## Rechtsprechung
 
-Suchen im RIS am 29. Dezember 2026 (Justiz nach Norm K-KBBG §§ 6 und 8; Justiz, VwGH, VfGH, LVwG nach dem Wort ‚K-KBBG‘)
+Suchen im RIS am 29. Dezember 2026 (Justiz nach Norm K-KBBG §§ 6 und 8; Justiz, VwGH, VfGH, LVwG nach den Wörtern ‚K-KBBG‘ und ‚K-KBG‘, dem früheren Kurztitel,)
 ergaben keine Entscheidung zu diesem Gesetz.
 
 ## Lesart
