@@ -1,31 +1,43 @@
-import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Heilvorkommen.Fristen
 
 /-!
-# Kärntner Heilvorkommen- und Kurortegesetz (K-HKG): Nutzungsbewilligung, Nachweise, Meldefrist, Kurort-Arzt, Sperre, Strafe
+# Kärntner Heilvorkommen- und Kurortegesetz (K-HKG): Nutzungsbewilligung, Nachweise, Fristen, Analysen, Kurort-Arzt, Sperre, Strafe
 
 Fassung: RIS, Landesrecht Kärnten, Gesetzesnummer `10000024` (K-HKG), Stand der Abfrage 29. Dezember 2026.
 Dokumentnummern der hier zitierten Bestimmungen (Fassung seit 1. April 2021, LGBl. Nr. 31/2021):
-§ 7 `LKT40015499`, § 8 `LKT40015500`, § 21 `LKT40009312` (seit 1. Januar 2014), § 23 `LKT40015507`, § 28 `LKT40015510`.
+§ 3 `LKT40015497`, § 7 `LKT40015499`, § 8 `LKT40015500`, § 10 `LKT40015502`, § 18a `LKT40015505`, § 21 `LKT40009312`
+(seit 1. Januar 2014), § 23 `LKT40015507`, § 24a `LKT40015509`, § 28 `LKT40015510`; seit 1. Januar 1963 unverändert: § 12
+`LKT12000072`, § 20 `LKT12000080`; § 13 `LKT40009308` (seit 1. Januar 2014).
 
 Zitate (wörtlich nach dem RIS-Text):
 * **§ 8 Abs 2 K-HKG:** „Die Nutzungsbewilligung ist zu erteilen, wenn 1. die Erklärung zum Heilvorkommen ausgesprochen worden ist, 2. die hygienisch und technisch einwandfreie Gewinnung beziehungsweise Aufbereitung der Produkte des Heilvorkommens gewährleistet ist, 3. bei ortsgebundener Nutzung […] auch am Ort der Anwendung das Vorhandensein des Mindestgehaltes im Sinne des § 2 Abs. 1 Z 2 gewährleistet ist.“
 * **§ 8 Abs 2a K-HKG:** „Die Nachweise dürfen zum Zeitpunkt der Antragstellung nicht älter als ein Jahr sein.“
 * **§ 7 Abs 1 K-HKG:** Bekanntgabe der Indikationen „binnen sechs Monaten nach Zustellung der Entscheidung“.
 * **§ 7 Abs 4 K-HKG:** „Erfolgt die Untersagung nicht binnen sechs Monaten nach Einlangen der Meldung, gelten die gemeldeten Indikationen und therapeutischen Anwendungsformen als anerkannt.“
-* **§ 23 Abs 1 lit d K-HKG:** „die dauernde Anwesenheit mindestens eines Arztes im Kurort oder, bei einer jährlichen Frequenz von weniger als 1000 Kurgästen, das Vorhandensein eines Arztes in angemessener Entfernung“.
+* **§ 8 Abs 2 Z 3 K-HKG, zweiter Satz:** „Bei Säuerlingen für Badekuren genügt eine Menge von 700 mg/kg freies Kohlendioxyd als Mindestwert am Nutzungsort.“
+* **§ 3 Abs 1 Z 4 K-HKG:** „eine Analyse des Vorkommens, die nicht älter als ein Jahr sein darf“
+* **§ 10 Abs 1 K-HKG:** „mindestens alle zwanzig Jahre eine Vollanalyse und mindestens alle fünf Jahre eine Kontrollanalyse“
+* **§ 12 Abs 1 K-HKG:** „auch nicht binnen zwei Jahren nach entsprechender Aufforderung durch die Landesregierung mit einer zureichenden Ausnützung begonnen wird“
+* **§ 13 Z 3 K-HKG:** „innerhalb eines Jahres nach Entscheidung der Landesregierung die Feststellung des Entschädigungsbetrages bei jenem Bezirksgericht zu begehren“
+* **§ 18a Abs 4 K-HKG:** „Wenn binnen vier Wochen ab dem Einlangen der Kuranstaltsordnung bei der Bezirksverwaltungsbehörde von dieser keine Bedenken vorgebracht werden, gilt die Kuranstaltsordnung oder deren Änderung als bedenkenfrei.“
+* **§ 20 Abs 3 K-HKG:** „ein geeigneter Stellvertreter binnen einer Frist von acht Wochen, gerechnet vom Zeitpunkt des Todes des bisher Berechtigten, nicht bestellt“
+* **§ 24a Abs 1 und 2 K-HKG:** „Binnen sechs Monaten nach der Erklärung eines Gebietes zum heilklimatischen Kurort hat die Gemeinde die Indikationen der Landesregierung bekanntzugeben.“ „Kurorte haben mindestens alle zehn Jahre den schriftlichen Nachweis zu erbringen, dass die Voraussetzungen gemäß § 23 noch vorliegen.“
+* **§ 23 Abs 1 Z 3 lit d K-HKG** (Voraussetzung der Erklärung zum Kurort, „Ein Gebiet darf nur dann zum Kurort erklärt werden, wenn“): „die dauernde Anwesenheit mindestens eines Arztes im Kurort oder, bei einer jährlichen Frequenz von weniger als 1000 Kurgästen, das Vorhandensein eines Arztes in angemessener Entfernung“.
 * **§ 21 Abs 1 K-HKG:** „die Sperre von Kuranstalten und Kureinrichtungen zu verfügen, wenn“ a) der Betrieb ohne Bewilligung nach § 14 oder § 19 erfolgt, b) der Betrieb entgegen § 20 erfolgt, c) Auflagen nicht erfüllt sind und dadurch der gesicherte Betrieb nicht mehr gewährleistet ist.
 * **§ 28 Abs 1 K-HKG:** „mit Geldstrafe bis zu 5.000 Euro zu bestrafen. Der Versuch ist strafbar. Eine Ersatzfreiheitsstrafe darf nicht verhängt werden.“
 
 Annahmen (Lesarten):
 (1) Monate und Jahre werden kalendarisch gerechnet, mit der Klemmregel des Grundlagenmoduls (fehlt der Tag im Zielmonat, gilt der letzte Tag dieses Monats).
 (2) „Nicht älter als ein Jahr“ zum Zeitpunkt der Antragstellung: Ein Nachweis vom selben Tag des Vorjahres ist noch nicht älter als ein Jahr (Grenze eingeschlossen). Das ist eine Lesart; der Text entscheidet den Jahrestag selbst nicht.
-(3) Die Fassung gilt seit dem 1. April 2021. Die Nachweis- und Strafefunktionen geben für Anträge und Taten davor `none` aus („nicht geprüft“). Die übrigen Funktionen haben keinen Stichtag und gelten nur für die heutige Fassung.
-(4) Die Verschiebung eines Fristendes auf den nächsten Werktag ist im K-HKG nicht geregelt. Das Modell rechnet das Fristende rechnerisch; einen Tag nach dem Ende gilt die Fiktion des § 7 Abs 4 Satz 2 als eingetreten (Lesart: keine Verschiebung).
+(3) Die Nachweis- und Strafefunktionen geben für Anträge und Taten vor dem 1. April 2021 `none` aus („nicht geprüft“). § 7 Abs 1 und 4 hatte schon in der Fassung seit 1. Januar 2014 (`LKT40009305`) dieselben sechs Monate; die Funktionen dazu rechnen ab diesem Tag.
+(4) Fristenden an freien Tagen und das Frühjahr 2020 behandelt `Heilvorkommen.Fristen` (dort Annahmen 1 und 2): In beiden Fällen ist das Ergebnis `offen` bzw. `fraglich`, nicht „abgelaufen“. Das Nachweisalter ist keine laufende Frist und wird nicht verschoben.
 (5) § 8 Abs 2 sagt, wann die Bewilligung zu erteilen ist, nicht, dass sie bei fehlenden Voraussetzungen versagt werden muss. Fehlt eine Voraussetzung, ergibt das Modell daher „nicht belegt“ und nie „nein“.
 
 ## Geltungsbeginn
 
-Die geprüften Bestimmungen (§ 7, § 8 Abs 2 und 2a, § 23 Abs 1 lit d, § 28 Abs 1) gelten in der Fassung seit 1. April 2021 (LGBl. Nr. 31/2021, Artikel I); § 21 gilt seit 1. Januar 2014 (LKT40009312) und ist für frühere Fassungen nicht geprüft. Für Anträge und Taten vor diesem Tag gibt das Modell `none` aus, nie den heutigen Wert. Anlage 1 Artikel II Abs 4: die Strafe nach dem Schlussteil des § 28 Abs 1 gilt für Übertretungen nach dem Inkrafttreten. Abs 3 derselben Anlage betrifft Kuranstalten des II. Teils (Anpassung bis 1. Jänner 2030, nicht modelliert).
+§ 3, § 7, § 8, § 10, § 18a, § 23, § 24a und § 28 gelten in der heutigen Fassung seit 1. April 2021 (LGBl. Nr. 31/2021); § 13 und § 21 seit 1. Januar 2014; § 12 und § 20 seit 1. Januar 1963. Für Sachverhalte vor dem jeweiligen Tag geben die Funktionen `none` aus (bei § 7 ab 1. Januar 2014, Annahme 3; bei § 12 und § 20 ab 1. Januar 1963). Anlage 1 Artikel II Abs 4: die Strafe nach dem Schlussteil des § 28 Abs 1 gilt für Übertretungen nach dem Inkrafttreten.
+
+**Altbestand (§ 29):** Vor 1930 bzw. nach dem Gesetz LGBl. Nr. 43/1930 anerkannte Quellen gelten unter den Bedingungen des § 29 Abs 1 als Heilvorkommen; ihre Nutzung und Kuranstalten brauchen nach § 29 Abs 2 keine neue Bewilligung, wenn eine alte besteht und bis 1. Jänner 1963 nicht widerrufen wurde. „Ohne Bewilligung“ bei `sperreZuVerfuegen` meint daher eine nach dem Gesetz erforderliche Bewilligung.
 
 ## Rechtsprechung
 
@@ -33,27 +45,30 @@ Im RIS unter dem Titel des Gesetzes abgefragt (Vwgh, Lvwg, Vfgh): kein Rechtssat
 
 ## Befunde
 
-* **Ein Nachweis, der am Antragstag über ein Jahr alt ist, erfüllt § 8 Abs 2a nicht und damit nicht den Anspruch nach Abs 2.** Ob die Behörde dann versagen muss, sagt der Text nicht. Die Grenze liegt am Jahrestag: der Nachweis vom 1. März 2026 trägt noch den Antrag vom 1. März 2027, nicht den vom 2. März 2027 (`nachweisAktuell_grenze`).
-* **Meldefrist (§ 7 Abs 1, ab Zustellung, nur bei Antrag) und Untersagungsfrist (§ 7 Abs 4, ab Einlangen) sind beide sechs Monate, beginnen aber an verschiedenen Tagen** (`meldefrist_zustellung_grenze`, `untersagung_nach_frist_ohne_wirkung`).
-* **Das Kurort-Ärzte-Erfordernis hat eine Schwelle bei 1000 Kurgästen im Jahr** (`arztRegel_grenze`): Darunter genügt ein Arzt in angemessener Entfernung, was „angemessen“ ist, sagt der Text nicht (offen).
-* **Die Strafe ist seit 1. April 2021 bis 5.000 Euro; für frühere Taten gibt das Modell `none` aus**, weil die frühere Fassung nicht gelesen ist (`strafrahmen_vor_fassung`).
+* **Ein Nachweis, der am Antragstag über ein Jahr alt ist, erfüllt § 8 Abs 2a nicht und damit nicht den Anspruch nach Abs 2.** Ob die Behörde dann versagen muss, sagt der Text nicht. Die Grenze liegt am Jahrestag (`nachweisAktuell_grenze`).
+* **Die Untersagung nach § 7 Abs 4 wirkt nur innerhalb von sechs Monaten;** eine Untersagung einen Monat danach ändert nichts daran, dass die Indikationen als anerkannt gelten (`untersagung_nach_frist_ohne_wirkung`). Fällt das Ende auf ein Wochenende oder in die Zeit des Frühjahrs 2020, ist das offen (`indikationen_2020_offen`).
+* **Die Erklärung zum Kurort setzt ab 1000 Kurgästen im Jahr einen dauernd anwesenden Arzt im Ort voraus** (`arztRegel_grenze`); darunter genügt ein Arzt in angemessener Entfernung, was „angemessen“ ist, sagt der Text nicht.
+* **Die Strafe ist seit 1. April 2021 bis 5.000 Euro; für frühere Taten gibt das Modell `none` aus** (`strafrahmen_vor_fassung`).
 
 ## Nicht modelliert
 
-* § 1 bis § 6 (Anerkennung, Gutachten, Kennzeichnung), § 9 bis § 11 (Vertrieb, Analysen, Werbung): Tatsachen und Verfahren, nicht modelliert. § 3 und § 10 enthalten nach der Durchsicht Fristen oder Mengen, die nicht modelliert sind.
-* § 16 Abs 1 (zehn Voraussetzungen der Kuranstalt-Bewilligung): Wertungen (Zuverlässigkeit, Ausreichend, angemessen); nicht modelliert.
-* § 22 bis § 25 (Kurorte, klimatische Faktoren, Kontrolle alle zehn Jahre nach § 24a): nur § 23 Abs 1 lit d ist hier modelliert; der übrige Katalog des § 23 Abs 1 und die Zehn-Jahres-Frist des § 24a Abs 2 fehlen.
-* § 26 (Widerruf): Voraussetzung „weggefallen“ und „schwerwiegende Mängel“ sind Wertungen, nicht modelliert.
-* § 28 Abs 1 Satz 1 (Subsidiarität: „sofern die Tat nicht nach anderen Bestimmungen mit strengerer Strafe bedroht ist“) und § 28 Abs 2 (Verantwortung bei Prospekten): nicht modelliert.
-* Anlage 1 (Artikel II, Übergangsbestimmungen 2001, 2003): historisch; die Beträge 2180 Euro und S 30.000 gelten nicht mehr.
-* Die Fassungen vor 2021 (§ 7, § 8, § 21, § 28) sind nicht gelesen.
+* § 1, § 2 (Begriffe und Mindestgehalte: Analysen als Tatsachen), § 4 bis § 6 (Erklärung von Amts wegen, Gutachten, Bezeichnung), § 9 und § 11 (Vertrieb, Werbung: Verbote und Wertungen ohne Zahl).
+* § 7 Abs 2 (Meldung bei Erklärung von Amts wegen spätestens mit dem Antrag nach § 8): an einen Antrag geknüpft, keine eigene Frist; § 7 Abs 3 (Gutachten): Verfahren.
+* § 14 bis § 19a außer § 18a Abs 4 (Betriebsbewilligung, Voraussetzungen, Verfahren, Hygiene, Änderungen, Verschwiegenheit): Voraussetzungen sind Wertungen oder Tatsachen ohne Zahl.
+* § 20 Abs 1 und 2 (Anzeige des Übergangs, Stellvertreter); § 22, § 23 Abs 1 Z 1 bis 3 außer lit d, § 24 (Kurort: Voraussetzungen als Wertungen), § 25 (überholt).
+* § 26, § 27 (Widerruf, Verständigung): Wertungen und Behördenpflicht.
+* § 28 Abs 1 Satz 1 (Subsidiarität gegenüber strengerer Strafdrohung) und § 28 Abs 2 (Verantwortung bei Prospekten).
+* § 29 (Übergang, oben beschrieben) und § 30 (Inkrafttreten); Anlage 1 (Beträge 2180 Euro und S 30.000 überholt).
+* Die Fassungen vor den genannten Daten sind, außer § 7, nicht gelesen.
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: § 7 Abs 1 und 4, § 8 Abs 2 und 2a, § 21 Abs 1, § 23 Abs 1 lit d, § 28 Abs 1 K-HKG | `nachweisAktuell_grenze`, `arztRegel_grenze`
+-- Modultabelle: §§ 3, 7, 8, 10, 12, 13, 18a, 20, 21, 23, 24a, 28 K-HKG | `nachweisAktuell_grenze`, `untersagung_nach_frist_ohne_wirkung`
 
 namespace AustrianLawLean.KHKG.Heilvorkommen
 
 open AustrianLawLean.Grundlagen
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.Heilvorkommen.Fristen
 
 /-- Geltungsbeginn der Fassung, aus der dieses Modul liest (LGBl. Nr. 31/2021). -/
 def geltungsbeginn : Datum := ⟨2021, 4, 1⟩
@@ -114,50 +129,89 @@ example : nutzungsanspruch ⟨true, true, true, false⟩ true = .nichtBelegt := 
 /-- Nicht ortsgebunden: der Mindestgehalt am Ort (Z 3) gilt nicht, der Anspruch besteht trotzdem. -/
 example : nutzungsanspruch ⟨true, true, false, false⟩ true = .besteht := by decide
 
-/-- § 7 Abs 1 K-HKG: Bekanntgabe binnen sechs Monaten nach Zustellung der Entscheidung.
-Rechnerisches Ende (Annahme 1). Nur bei Erklärung auf Antrag (Eingabe `aufAntrag`); von Amts wegen gilt Abs 2 (nicht modelliert). -/
-def meldefristEnde (zustellung : Datum) (aufAntrag : Bool) : Option Datum :=
-  if aufAntrag then some (Datum.plusMonate zustellung 6) else none
+/-- Geltungsbeginn der Fassung, ab der § 7 Abs 1 und 4 dieselben sechs Monate enthält (`LKT40009305`). -/
+def geltungsbeginnIndikationen : Datum := ⟨2014, 1, 1⟩
 
-/-- Grenzfall (Zustellung 31. August, Klemmregel): das rechnerische Ende ist der 28. Februar des Folgejahres. -/
+/-- § 7 Abs 1 K-HKG: Ist die Bekanntgabe am Tag `meldetag` rechtzeitig (binnen sechs Monaten nach Zustellung der
+Entscheidung)? Nur bei Erklärung auf Antrag (`aufAntrag`); von Amts wegen gilt Abs 2. -/
+def meldungRechtzeitig (zustellung : Datum) (aufAntrag : Bool) (meldetag : Datum) : Option Wertung :=
+  if aufAntrag && Datum.le geltungsbeginnIndikationen zustellung then monatsfrist zustellung 6 meldetag else none
+
+/-- Zustellung am 31. August 2026 (Klemmregel): das Ende ist Sonntag, 28. Februar 2027; am Montag danach ist es offen,
+am Dienstag zu spät. -/
 theorem meldefrist_zustellung_grenze :
-    meldefristEnde ⟨2026, 8, 31⟩ true = some ⟨2027, 2, 28⟩ ∧
-    meldefristEnde ⟨2026, 8, 15⟩ true = some ⟨2027, 2, 15⟩ ∧
-    meldefristEnde ⟨2026, 8, 31⟩ false = none := by decide
+    meldungRechtzeitig ⟨2026, 8, 31⟩ true ⟨2027, 2, 28⟩ = some .ja ∧
+    meldungRechtzeitig ⟨2026, 8, 31⟩ true ⟨2027, 3, 1⟩ = some .offen ∧
+    meldungRechtzeitig ⟨2026, 8, 31⟩ true ⟨2027, 3, 2⟩ = some .nein ∧
+    meldungRechtzeitig ⟨2026, 8, 31⟩ false ⟨2027, 2, 1⟩ = none := by decide +kernel
 
-/-- Ergebnis des § 7 Abs 4 K-HKG. Die Fiktion ist nur nach dem rechnerischen Ende ausgegeben (Lesart). -/
-inductive IndikationsStand where
-  | untersagt
-  | nochOffen
-  | galtAlsAnerkannt
-  deriving DecidableEq, Repr
+/-- § 7 Abs 4 K-HKG: Untersagt die Landesregierung nicht binnen sechs Monaten nach Einlangen der Meldung, gelten die
+Indikationen als anerkannt (`Stand.fiktion`); `Stand.erledigt` heißt rechtzeitig untersagt. `none` vor 2014 und bei
+unmöglichen Eingaben. -/
+def indikationsStand (einlangen : Datum) (untersagungAm : Option Datum) (pruefTag : Datum) : Option Stand :=
+  if Datum.le geltungsbeginnIndikationen einlangen then monatsFiktion einlangen 6 untersagungAm pruefTag else none
 
-/-- § 7 Abs 4 K-HKG: Untersagung binnen sechs Monaten nach Einlangen der Meldung. Eine Untersagung nach dem
-rechnerischen Fristende ist ohne Wirkung. Lesart (Annahme 4): das rechnerische Ende ist das Ende; danach gelten die
-Indikationen als anerkannt (`galtAlsAnerkannt`), vorher bleibt es offen. `pruefTag` ist der Tag der Prüfung. -/
-def indikationsStand (einlangen : Datum) (untersagungAm : Option Datum) (pruefTag : Datum) : IndikationsStand :=
-  let ende := Datum.plusMonate einlangen 6
-  match untersagungAm with
-  | some u => if Datum.le u ende then .untersagt else (if Datum.lt ende pruefTag then .galtAlsAnerkannt else .nochOffen)
-  | none => if Datum.lt ende pruefTag then .galtAlsAnerkannt else .nochOffen
-
-/-- Eine Untersagung nach dem rechnerischen Fristende hat keine Wirkung: am Ende selbst bleibt es offen. -/
+/-- Eine Untersagung nach dem Fristende wirkt nicht: Meldung am 10. Jänner 2026, Frist bis Freitag, 10. Juli; Untersagung
+am 11. August, geprüft am 1. September. -/
 theorem untersagung_nach_frist_ohne_wirkung :
-    indikationsStand ⟨2026, 1, 10⟩ (some ⟨2026, 8, 11⟩) ⟨2026, 7, 10⟩ = .nochOffen := by decide
+    indikationsStand ⟨2026, 1, 10⟩ (some ⟨2026, 8, 11⟩) ⟨2026, 9, 1⟩ = some .fiktion := by decide +kernel
 
-/-- Beispiel: Untersagung am letzten Tag der Frist ist noch rechtzeitig. -/
-example : indikationsStand ⟨2026, 1, 10⟩ (some ⟨2026, 7, 10⟩) ⟨2026, 8, 11⟩ = .untersagt := by decide
+/-- Am letzten Tag der Frist untersagt ist rechtzeitig; ohne Untersagung tritt die Fiktion am nächsten Tag ein. -/
+example : indikationsStand ⟨2026, 1, 10⟩ (some ⟨2026, 7, 10⟩) ⟨2026, 8, 11⟩ = some .erledigt ∧
+    indikationsStand ⟨2026, 1, 10⟩ none ⟨2026, 7, 10⟩ = some .nochOffen ∧
+    indikationsStand ⟨2026, 1, 10⟩ none ⟨2026, 7, 11⟩ = some .fiktion := by decide +kernel
 
-/-- Beispiel: ohne Untersagung gilt die Anerkennung einen Tag nach dem Ende als eingetreten (Lesart). -/
-example : indikationsStand ⟨2026, 1, 10⟩ none ⟨2026, 7, 11⟩ = .galtAlsAnerkannt := by decide
+/-- Meldung am 1. Oktober 2019: Am 10. April 2020 ist wegen des Frühjahrs 2020 offen, ob die Frist abgelaufen ist. -/
+theorem indikationen_2020_offen :
+    indikationsStand ⟨2019, 10, 1⟩ none ⟨2020, 4, 10⟩ = some .fraglich := by decide +kernel
 
-/-- Ergebnis des Kurort-Arzt-Erfordernisses nach § 23 Abs 1 lit d K-HKG. -/
+/-- § 24a Abs 1 K-HKG: Die Gemeinde hat die Indikationen binnen sechs Monaten nach der Erklärung zum heilklimatischen
+Kurort bekanntzugeben (§ 7 Abs 3 und 4 gelten sinngemäß). `none` vor dem 1. April 2021. -/
+def gemeindeMeldungRechtzeitig (erklaerung meldetag : Datum) : Option Wertung :=
+  if Datum.le geltungsbeginn erklaerung then monatsfrist erklaerung 6 meldetag else none
+
+/-- § 24a Abs 2 K-HKG: spätester Tag des nächsten Nachweises (Kurorte) und Gutachtens (heilklimatische Kurorte und
+Luftkurorte), zehn Jahre nach dem letzten (**Lesart**: gerechnet ab dem letzten Nachweis). -/
+def kurortNachweisSpaetestens (letzter : Datum) : Datum := Datum.plusJahre letzter 10
+
+/-- § 18a Abs 4 K-HKG: Die Kuranstaltsordnung gilt als bedenkenfrei, wenn die Bezirksverwaltungsbehörde binnen vier
+Wochen ab Einlangen keine Bedenken vorbringt. -/
+def kuranstaltsordnungStand (einlangen : Datum) (bedenkenAm : Option Datum) (pruefTag : Datum) : Option Stand :=
+  if Datum.le geltungsbeginn einlangen then wochenFiktion einlangen 4 bedenkenAm pruefTag else none
+
+/-- § 20 Abs 3 K-HKG: Ist der Stellvertreter am Tag `bestellung` rechtzeitig bestellt (binnen acht Wochen ab dem Tod)? -/
+def stellvertreterRechtzeitig (tod bestellung : Datum) : Option Wertung :=
+  if Datum.le ⟨1963, 1, 1⟩ tod then wochenfrist tod 8 bestellung else none
+
+/-- § 12 Abs 1 K-HKG: Ist der Beginn einer zureichenden Ausnützung am Tag `beginn` noch binnen zwei Jahren nach der
+Aufforderung? Ein „nein“ ist eine der Voraussetzungen der Enteignung, nicht schon die Enteignung. -/
+def ausnuetzungRechtzeitig (aufforderung beginn : Datum) : Option Wertung :=
+  if Datum.le ⟨1963, 1, 1⟩ aufforderung then monatsfrist aufforderung 24 beginn else none
+
+/-- § 13 Z 3 K-HKG: Feststellung des Entschädigungsbetrages beim Bezirksgericht innerhalb eines Jahres nach der
+Entscheidung der Landesregierung. -/
+def entschaedigungBegehrenRechtzeitig (entscheidung begehren : Datum) : Option Wertung :=
+  if Datum.le geltungsbeginnIndikationen entscheidung then monatsfrist entscheidung 12 begehren else none
+
+/-- Beispiele zu §§ 12, 13, 18a, 20 und 24a: letzter Tag und der Tag danach. -/
+example : ausnuetzungRechtzeitig ⟨2024, 3, 4⟩ ⟨2026, 3, 4⟩ = some .ja ∧
+    ausnuetzungRechtzeitig ⟨2024, 3, 4⟩ ⟨2026, 3, 5⟩ = some .nein ∧
+    entschaedigungBegehrenRechtzeitig ⟨2025, 3, 4⟩ ⟨2026, 3, 4⟩ = some .ja ∧
+    entschaedigungBegehrenRechtzeitig ⟨2025, 3, 4⟩ ⟨2026, 3, 5⟩ = some .nein ∧
+    kuranstaltsordnungStand ⟨2026, 3, 2⟩ none ⟨2026, 3, 30⟩ = some .nochOffen ∧
+    kuranstaltsordnungStand ⟨2026, 3, 2⟩ none ⟨2026, 3, 31⟩ = some .fiktion ∧
+    stellvertreterRechtzeitig ⟨2026, 1, 5⟩ ⟨2026, 3, 2⟩ = some .ja ∧
+    stellvertreterRechtzeitig ⟨2026, 1, 5⟩ ⟨2026, 3, 3⟩ = some .nein ∧
+    gemeindeMeldungRechtzeitig ⟨2026, 1, 28⟩ ⟨2026, 7, 29⟩ = some .nein ∧
+    kurortNachweisSpaetestens ⟨2026, 3, 2⟩ = ⟨2036, 3, 2⟩ := by decide +kernel
+
+/-- Ergebnis des Kurort-Arzt-Erfordernisses nach § 23 Abs 1 Z 3 lit d K-HKG. -/
 inductive ArztRegel where
   | arztImKurort
   | arztInAngemessenerEntfernung
   deriving DecidableEq, Repr
 
-/-- § 23 Abs 1 lit d K-HKG: bei einer jährlichen Frequenz von weniger als 1000 Kurgästen genügt ein Arzt in
+/-- § 23 Abs 1 Z 3 lit d K-HKG (Voraussetzung der Erklärung zum Kurort): bei einer jährlichen Frequenz von weniger als 1000 Kurgästen genügt ein Arzt in
 angemessener Entfernung; was angemessen ist, regelt der Text nicht (offen, nicht modelliert). -/
 def arztRegel (gaeste : Nat) : ArztRegel :=
   if gaeste < 1000 then .arztInAngemessenerEntfernung else .arztImKurort

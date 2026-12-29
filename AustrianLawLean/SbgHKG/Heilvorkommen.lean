@@ -1,11 +1,12 @@
-import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Heilvorkommen.Fristen
 
 /-!
-# Salzburger Heilvorkommen- und Kurortegesetz 1997 (Sbg. HKG): Nutzungsbewilligung, Nachweise, Fiktion, Klimagutachten, Strafe
+# Salzburger Heilvorkommen- und Kurortegesetz 1997 (Sbg. HKG): Nutzungsbewilligung, Nachweise, Fiktion, Fristen, Klimagutachten, Strafe
 
 Fassung: RIS, Landesrecht Salzburg, Gesetzesnummer `10001039`, Stand der Abfrage 29. Dezember 2026.
-Dokumentnummern: § 6 `LSB40011362` (seit 28. Dezember 2009), § 16 `LSB12012274` (seit 31. Dezember 1997),
-§ 31 `LSB40008457` (seit 1. Juni 2007).
+Dokumentnummern: § 6 `LSB40011362` (seit 28. Dezember 2009), § 9 `LSB40008456` (seit 1. Juni 2007), § 10 `LSB40004892`,
+§ 12 `LSB40004894`, § 13 `LSB40004895`, § 26 `LSB40004899` (alle seit 1. Mai 2003), § 16 `LSB12012274`, § 33
+`LSB12012291` (seit 31. Dezember 1997), § 31 `LSB40008457` (seit 1. Juni 2007).
 
 Zitate (wörtlich nach dem RIS-Text):
 * **§ 6 Abs 3 Sbg. HKG:** „Die Nachweise dürfen nicht älter als ein Jahr sein.“
@@ -13,49 +14,57 @@ Zitate (wörtlich nach dem RIS-Text):
 * **§ 6 Abs 4a Sbg. HKG:** „Die Nutzungsbewilligung gilt als erteilt, wenn nicht binnen einer Entscheidungsfrist von drei Monaten der Bescheid erlassen wird.“
 * **§ 16 Abs 1 Sbg. HKG:** „haben alle zehn Jahre ein Gutachten vorzulegen, aus dem ersichtlich ist, daß sich die klimatischen Faktoren (§ 14 Abs. 2 und 3) nicht wesentlich geändert haben.“
 * **§ 31 Abs 1 Sbg. HKG:** „sind als Verwaltungsübertretungen mit Geld bis zu 7.300 € zu bestrafen.“
+* **§ 9 Abs 1 und 2 Sbg. HKG:** „mindestens alle 20 Jahre eine Vollanalyse (Anhänge 3, 4 und 6) und mindestens alle fünf Jahre eine Kontrollanalyse“; Große Heilwasseranalyse, „wenn die Nächtigungsziffer in dem betreffenden Heilbad (Kurort) jährlich 100.000 erreicht oder überschreitet“ oder „500.000 Liter oder mehr jährlich abgefüllt werden“.
+* **§ 10 Abs 1 und 2 Sbg. HKG:** Anzeige „binnen sechs Monaten nach Erhalt des Bescheides über die Anerkennung“; „gelten als anerkannt, wenn die Landesregierung nicht binnen sechs Monaten nach Einlangen der Anzeige ihre Anführung oder Anwendung untersagt.“
+* **§ 12 Abs 4 Sbg. HKG:** „Die Wiederaufnahme der Ausübung der Vertriebsbewilligung ist der Landesregierung binnen drei Wochen anzuzeigen.“
+* **§ 26 Abs 3 Sbg. HKG:** „ein geeigneter Stellvertreter binnen einer Frist von drei Monaten, gerechnet vom Tod des bisher Berechtigten, nicht bestellt“
 
 Annahmen (Lesarten):
 (1) § 6 Abs 3 nennt keinen Zeitpunkt für „nicht älter als ein Jahr“. Der Bezugstag ist daher eine Eingabe ohne Voreinstellung (wie im Oö. HKG).
 (2) § 6 Abs 4 nennt die Voraussetzungen mit „insbesondere“. Eine nicht genannte Voraussetzung kann also hinzukommen. Fehlt eine genannte, darf die Bewilligung nicht erteilt werden; sind alle genannten erfüllt, folgt daraus nur, dass aus diesen Punkten kein Hindernis besteht.
-(3) § 6 Abs 4a (Fiktion nach drei Monaten) und § 6 Abs 4 (darf nur erteilt werden) stehen nebeneinander. Der Text sagt nicht, ob die Fiktion die Voraussetzungen des Abs 4 ersetzt. Das Modell gibt deshalb nur den frühesten Zeitpunkt der Fiktion an, nie einen Ausgang „erteilt“ (Spannung zum Text, offen).
+(3) § 6 Abs 4a sagt, die Bewilligung „gilt als erteilt“, wenn der Bescheid nicht binnen drei Monaten erlassen wird; das Modell folgt diesem Wortlaut (`Stand.fiktion`). Ob die Fiktion auch eintritt, wenn eine Voraussetzung des Abs 4 fehlt, regelt der Text nicht; die Funktion fragt nicht danach.
 (4) Monate und Jahre sind kalendarisch gerechnet (Klemmregel des Grundlagenmoduls); die Entscheidungsfrist beginnt mit dem Eingang des Antrags (Annahme). Der Jahrestag zählt noch als aktuell (Grenze eingeschlossen; Lesart).
 (5) § 16 Abs 1 nennt keinen Anfangszeitpunkt der Zehn-Jahres-Frist. Der Bezugstag ist eine Eingabe.
-(6) Die Nachweis- und Strafefunktionen geben für Anträge und Taten vor den Fassungsdaten `none` aus; die übrigen Funktionen haben keinen Stichtag.
+(6) Frist-, Nachweis- und Strafefunktionen geben für Sachverhalte vor den Fassungsdaten `none` aus; die übrigen Funktionen haben keinen Stichtag.
+(7) Fristenden an freien Tagen und das Frühjahr 2020 behandelt `Heilvorkommen.Fristen`; die Entscheidungsfrist des § 6 Abs 4a kann sich im Frühjahr 2020 nach § 2 Abs 1 COVID-19-VwBG verlängert haben. Das Nachweisalter ist keine laufende Frist.
 
 ## Geltungsbeginn
 
-§ 6 gilt in der Fassung seit 28. Dezember 2009 (LSB40011362), § 16 seit 31. Dezember 1997 (LSB12012274), § 31 seit 1. Juni 2007 (LSB40008457). Nachweis (über den Bezugstag, `nachweisAktuell`) und Strafe (`strafrahmen`) prüfen den Stichtag und geben für ältere Fälle `none` aus; die Zehn-Jahres-Frist des § 16 (`klimagutachtenFaellig`) hat keinen Stichtag, sie rechnet nur ab der Eingabe.
+§ 6 gilt in der Fassung seit 28. Dezember 2009, § 9 und § 31 seit 1. Juni 2007, § 10, § 12, § 13 und § 26 seit 1. Mai 2003, § 16 und § 33 seit 31. Dezember 1997. Frist-, Nachweis- und Strafefunktionen geben für ältere Sachverhalte `none` aus; die Zehn-Jahres-Frist des § 16 (`klimagutachtenFaellig`) rechnet nur ab der Eingabe.
+
+**Altbestand (§ 33 Abs 1 und 2):** Am 1. Oktober 1960 anerkannte Vorkommen und Kurorte brauchen keine neue Anerkennung, Nutzung und Betriebe unter den dort genannten Bedingungen keine neue Bewilligung; ihre Zurücknahme ist eine Befugnis („kann“).
 
 ## Rechtsprechung
 
-Im RIS unter dem Titel des Gesetzes abgefragt (Stand 29. Dezember 2026): keine Entscheidung, auf die ein Satz dieses Moduls gestützt ist.
+SBG_JUDIKATUR
 
 ## Befunde
 
-* **Die Fiktion des § 6 Abs 4a ist frühestens nach drei Monaten ab Eingang denkbar, aber das Modell gibt keinen Ausgang an**, weil der Text ihr Verhältnis zu den Voraussetzungen des Abs 4 offen lässt (`fiktionFrueheste_grenze`).
-* **„Darf nur erteilt werden, wenn insbesondere“ ist eine notwendige Bedingung, keine vollständige Liste** (`nutzung_ohne_anerkennung`, `nutzung_anerkennung_notwendig`).
+* **Ergeht drei Monate lang kein Bescheid, gilt die Nutzungsbewilligung nach dem Wortlaut als erteilt** (`fiktion_grenze`); wie das zu den Voraussetzungen des Abs 4 steht, sagt der Text nicht. Im Frühjahr 2020 ist der Ablauf offen (`fiktion_2020`).
+* **Die genannten Punkte des § 6 Abs 4 sind notwendig: ohne Anerkennung darf nicht bewilligt werden** (`nutzung_ohne_anerkennung`, `nutzung_anerkennung_notwendig`). „Insbesondere“ lässt weitere Voraussetzungen offen.
 * **Die Strafe für den Betrieb ohne Bewilligung ist bis 7.300 Euro, das Modell gibt für frühere Taten `none` aus** (`strafrahmen_vor_fassung`).
 
 ## Nicht modelliert
 
 * § 1 bis § 5 (Anerkennung von Heilquelle, Peloid, sonstigem Vorkommen, Anhänge 1 bis 7): Analysen und Tatsachen, nicht modelliert.
 * § 6 Abs 4 lit c und d: als Eingaben modelliert (Annahme 2); die Analysen des § 9 sind nicht modelliert.
-* § 6 Abs 5 und 6, § 11 (Vertrieb), § 12 (Zurücknahme): nicht gelesen oder nicht modelliert.
-* § 7 (Regelung des Thermalwasserbezugs in Bad Hofgastein und Bad Gastein), § 8 bis § 10 (Bezeichnung, Analysen, Indikationen): nicht modelliert.
-* § 11 bis § 15 (Kurorte, Anerkennung, Bezeichnung, Kurbezirk): nicht modelliert; für die Anerkennung als heilklimatischer Kurort fehlt der Klimanachweis des § 14.
+* § 6 Abs 1, 2, 5 und 6, § 11 (Vertrieb), § 12 Abs 1 bis 3 (Zurücknahme): Wertungen, Verbote und Verfahren ohne Frist.
+* § 7 (Thermalwasserbezug in Bad Hofgastein und Bad Gastein), § 8 (Bezeichnung), § 9 Abs 3 und 4, § 10 Abs 3 und 4 (Zulassung, Werbung mit angezeigten Indikationen).
+* § 13 außer Arzt- und Apotheken-Schwelle, § 14, § 15 (Kurorte, Klimanachweis, Bezeichnung): Wertungen (`Heilvorkommen.Fristen.arztGanzjaehrig`, `Heilvorkommen.Fristen.apothekeGenuegt`).
 * § 16 außer der Zehn-Jahres-Frist: das Gutachten selbst ist Wertung.
-* § 17 bis § 23 (Kurfonds, Kurkommission, Kurordnung, Schutz des Kurortes): nicht modelliert. Die Sperre nach § 25 Abs 2 ff. ist nicht gelesen.
-* § 24 (Zurücknahme der Kurort-Anerkennung mit Auflösung des Kurfonds): nicht modelliert.
-* § 25 Abs 1 bis 3 (Betriebsbewilligung, Pläne): nicht modelliert, Sperre nicht gelesen.
+* § 17 bis § 24 (Kurfonds, Kurkommission, Kurordnung, Schutz des Kurortes, Zurücknahme der Kurort-Anerkennung): Organisation und Wertungen.
+* § 25, § 26 Abs 1 und 2, § 27 bis § 30 (Betriebsbewilligung, Anzeige des Übergangs, Kuranstaltsordnung, Aufsicht, Enteignung): Voraussetzungen als Wertungen.
 * § 31 Abs 1 Tatbestände (Verweise auf §§ 6 Abs 5, 8, 11, 15, 21, 23, 25, 26, 28) und Abs 2 (2.200 Euro für Verordnungen): nicht modelliert; Abs 3 (Verfall) ebenso.
-* § 32 bis § 33a und § 34 (Übergangsbestimmungen zu Änderungen): nicht gelesen. § 35 Abs 1 (Fiktion ab 28. Dezember 2009) ist gelesen und modelliert.
+* § 32, § 33a (Behörden, Verfahren); § 33 Abs 3 (Indikationen, angezeigt 1960/61: abgelaufen); § 34 (Inkrafttreten; Abs 4 und 5: am 1. Mai 2003 anhängige Verfahren nach altem Recht, alte Bewilligungen bleiben). § 35 Abs 1 (Fiktion ab 28. Dezember 2009) ist modelliert.
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: § 6 Abs 3, 4 und 4a, § 16 Abs 1, § 31 Abs 1 Sbg. HKG | `fiktionFrueheste_grenze`, `nutzung_anerkennung_notwendig`
+-- Modultabelle: §§ 6, 9, 10, 12, 13, 16, 26, 31, 35 Sbg. HKG | `fiktion_2020`, `nutzung_anerkennung_notwendig`
 
 namespace AustrianLawLean.SbgHKG.Heilvorkommen
 
 open AustrianLawLean.Grundlagen
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.Heilvorkommen.Fristen
 
 /-- Geltungsbeginn der Fassung der Nachweisregel (Dokumentnummer und Fassungsdatum siehe Dateikopf). -/
 def geltungsbeginnNachweis : Datum := ⟨2009, 12, 28⟩
@@ -108,22 +117,78 @@ example : nutzungAbs4 true true true false false false = .nichtErteilbar := by d
 läuft die Entscheidungsfrist ab diesem Tag. -/
 def geltungsbeginnFiktion : Datum := ⟨2009, 12, 28⟩
 
-/-- § 6 Abs 4a Sbg. HKG: die Nutzungsbewilligung gilt als erteilt, wenn nicht binnen drei Monaten der Bescheid
-erlassen wird. Das Modell gibt nur an, ab wann die Fiktion frühestens eintreten kann: am Tag nach dem letzten Tag der
-Entscheidungsfrist (Lesart: keine Verschiebung). Ein Ausgang „erteilt“ entfällt (Annahme 3). -/
-def fiktionFrueheste (eingang : Datum) : Datum :=
-  Datum.folgetag (Datum.plusMonate (if Datum.le geltungsbeginnFiktion eingang then eingang else geltungsbeginnFiktion) 3)
+/-- § 6 Abs 4a Sbg. HKG: Die Nutzungsbewilligung gilt als erteilt, wenn nicht binnen drei Monaten der Bescheid erlassen
+wird. Bei Anträgen vor dem 28. Dezember 2009 läuft die Frist ab diesem Tag (§ 35 Abs 1). `Stand.erledigt` heißt: der
+Bescheid erging rechtzeitig (mit welchem Inhalt, sagt das Ergebnis nicht). -/
+def fiktionStand (eingang : Datum) (bescheidAm : Option Datum) (pruefTag : Datum) : Option Stand :=
+  monatsFiktion (if Datum.le geltungsbeginnFiktion eingang then eingang else geltungsbeginnFiktion) 3 bescheidAm pruefTag
 
-/-- Letzter Tag der Frist 30. Juni 2026 (Antrag 31. März); Fiktion frühestens am 1. Juli. Antrag vor dem 28. Dezember 2009 läuft ab diesem Tag. -/
-theorem fiktionFrueheste_grenze :
-    fiktionFrueheste ⟨2026, 3, 31⟩ = ⟨2026, 7, 1⟩ ∧
-    fiktionFrueheste ⟨2009, 10, 1⟩ = ⟨2010, 3, 29⟩ := by decide
+/-- Antrag am 31. März 2026: am 30. Juni läuft die Frist noch, ab 1. Juli gilt die Bewilligung als erteilt; ein Antrag
+vom 1. Oktober 2009 läuft ab dem 28. Dezember 2009; das Ende ist Sonntag, 28. März 2010, am Montag ist es offen. -/
+theorem fiktion_grenze :
+    fiktionStand ⟨2026, 3, 31⟩ none ⟨2026, 6, 30⟩ = some .nochOffen ∧
+    fiktionStand ⟨2026, 3, 31⟩ none ⟨2026, 7, 1⟩ = some .fiktion ∧
+    fiktionStand ⟨2009, 10, 1⟩ none ⟨2010, 3, 29⟩ = some .fraglich ∧
+    fiktionStand ⟨2009, 10, 1⟩ none ⟨2010, 3, 30⟩ = some .fiktion := by decide +kernel
+
+/-- Antrag am 15. Jänner 2020: Ende März bis in den Sommer 2020 ist offen, ob die Fiktion eingetreten ist. -/
+theorem fiktion_2020 :
+    fiktionStand ⟨2020, 1, 15⟩ none ⟨2020, 4, 16⟩ = some .fraglich ∧
+    fiktionStand ⟨2020, 1, 15⟩ none ⟨2020, 5, 28⟩ = some .fraglich := by decide +kernel
+
+/-- § 16 Abs 1 Sbg. HKG: Art des Kurorts. -/
+inductive Kurortart where
+  | heilklimatisch
+  | luftkurort
+  | sonstiger
+  deriving DecidableEq, Repr
+
+/-- § 16 Abs 1 Sbg. HKG: Heilklimatische Kurorte und Luftkurorte haben alle zehn Jahre ein Gutachten vorzulegen.
+`none` für andere Kurorte: Diese Bestimmung sagt zu ihnen nichts. -/
+def klimagutachtenPflicht : Kurortart → Option Bool
+  | .heilklimatisch => some true
+  | .luftkurort => some true
+  | .sonstiger => none
 
 /-- § 16 Abs 1 Sbg. HKG: Gutachten alle zehn Jahre; der Bezugstag ist eine Eingabe (Annahme 5). -/
 def klimagutachtenFaellig (bezugstag : Datum) : Datum := Datum.plusJahre bezugstag 10
 
 /-- Schaltjahr: vom 29. Februar 2016 sind zehn Jahre später der 28. Februar 2026 (Klemmregel). -/
 theorem klimagutachten_schaltjahr : klimagutachtenFaellig ⟨2016, 2, 29⟩ = ⟨2026, 2, 28⟩ := by decide
+
+/-- § 10 Abs 1 Sbg. HKG: Ist die Anzeige der Indikationen am Tag `anzeige` rechtzeitig (binnen sechs Monaten nach Erhalt
+des Anerkennungsbescheides)? -/
+def indikationenAnzeigeRechtzeitig (bescheidErhalten anzeige : Datum) : Option Wertung :=
+  if Datum.le ⟨2003, 5, 1⟩ bescheidErhalten then monatsfrist bescheidErhalten 6 anzeige else none
+
+/-- § 10 Abs 1 Sbg. HKG: Das Gutachten zur Anzeige „nicht älter als ein Jahr“. -/
+def indikationsgutachtenAktuell (gutachten anzeige : Datum) : Option Bool :=
+  if Datum.le ⟨2003, 5, 1⟩ anzeige && Datum.le gutachten anzeige then
+    some (Datum.le anzeige (Datum.plusJahre gutachten 1))
+  else none
+
+/-- § 10 Abs 2 Sbg. HKG: Die Indikationen gelten als anerkannt, wenn die Landesregierung nicht binnen sechs Monaten nach
+Einlangen der Anzeige untersagt. -/
+def indikationsStand (einlangen : Datum) (untersagungAm : Option Datum) (pruefTag : Datum) : Option Stand :=
+  if Datum.le ⟨2003, 5, 1⟩ einlangen then monatsFiktion einlangen 6 untersagungAm pruefTag else none
+
+/-- § 12 Abs 4 Sbg. HKG: Ist die Wiederaufnahme der Vertriebsbewilligung rechtzeitig angezeigt (binnen drei Wochen)? -/
+def wiederaufnahmeAnzeigeRechtzeitig (wiederaufnahme anzeige : Datum) : Option Wertung :=
+  if Datum.le ⟨2003, 5, 1⟩ wiederaufnahme then wochenfrist wiederaufnahme 3 anzeige else none
+
+/-- § 26 Abs 3 Sbg. HKG: Ist der Stellvertreter rechtzeitig bestellt (binnen drei Monaten ab dem Tod)? -/
+def stellvertreterRechtzeitig (tod bestellung : Datum) : Option Wertung :=
+  if Datum.le ⟨2003, 5, 1⟩ tod then monatsfrist tod 3 bestellung else none
+
+/-- Beispiele zu §§ 10, 12 und 26: letzter Tag und der Tag danach. -/
+example : indikationenAnzeigeRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 9, 2⟩ = some .ja ∧
+    indikationenAnzeigeRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 9, 3⟩ = some .nein ∧
+    indikationsgutachtenAktuell ⟨2026, 3, 2⟩ ⟨2027, 3, 2⟩ = some true ∧
+    indikationsgutachtenAktuell ⟨2026, 3, 2⟩ ⟨2027, 3, 3⟩ = some false ∧
+    indikationsStand ⟨2026, 3, 2⟩ none ⟨2026, 9, 3⟩ = some .fiktion ∧
+    wiederaufnahmeAnzeigeRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 23⟩ = some .ja ∧
+    wiederaufnahmeAnzeigeRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 24⟩ = some .nein ∧
+    stellvertreterRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 6, 3⟩ = some .nein := by decide +kernel
 
 /-- § 31 Abs 1 Sbg. HKG: Geld bis zu 7.300 Euro (in Cent) für Taten ab dem 1. Juni 2007; davor `none`. -/
 def strafrahmen (tat : Datum) : Option Nat :=
