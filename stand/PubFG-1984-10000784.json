@@ -88,6 +88,9 @@
       "art": "§",
       "nummer": "7",
       "dokumentnummer": "NOR40263217",
+      "historisch": [
+        "NOR40162277"
+      ],
       "hash": "sha256:bb5e13ad8782f97bdeafe7c08b1b5aa90936dd193a1d5aa267b9408f57d27b1d",
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-29",
