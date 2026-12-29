@@ -25,7 +25,7 @@ Drei Bilder: (1) Anspruch (§ 7 AlVG, `NOR40223006`; § 14, `NOR40210695`; § 17
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 7, 14, 18, 12 AlVG (Entscheidungsbaum zum Arbeitslosengeld) | `alg_jedes_blatt`, `anwartschaft_wie_modell`, `dauer_wie_modell`, `zuverdienst_wie_modell`
+-- Modultabelle: §§ 7, 14, 18, 12 AlVG (Entscheidungsbaum zum Arbeitslosengeld) | `alg_jedes_blatt`, `anwartschaft_wie_modell`, `dauer_wie_modell`, `zuverdienst_wie_modell`, `neben_wie_modell`
 
 set_option autoImplicit false
 
@@ -56,6 +56,8 @@ def sicherNein {L B : Type} (id text : String) (wert : L → Wertung) (nor url :
 structure LageA where
   /-- Ist das Arbeitsverhältnis beendet (oder nur mehr geringfügig)? -/
   beendet : Wertung := .offen
+  /-- Sicher nirgends mehr beschäftigt, auch nicht geringfügig? -/
+  keinJob : Wertung := .offen
   /-- Können und dürfen Sie arbeiten, sind Sie arbeitsfähig und arbeitswillig? -/
   verfuegbar : Wertung := .offen
   /-- Ist es der erste Antrag? -/
@@ -69,6 +71,7 @@ structure LageA where
 
 inductive BlattA where
   | nichtArbeitslos
+  | geringWeiter
   | nichtVerfuegbar
   | wochenFehlen
   | beantragen
@@ -79,18 +82,21 @@ def ruhenOderAntrag : Baum LageA BlattA :=
   sicherJa "antrag" "Haben Sie beim AMS schon\nbeantragt?" LageA.beantragt "NOR40262563" linkRuh (.blatt .pruefen) (.blatt .beantragen)
 
 def anspruchBaum : Baum LageA BlattA :=
-  sicherNein "beendet" "Ist Ihre Beschäftigung zu\nEnde (höchstens noch\ngeringfügig)?" LageA.beendet "NOR40273685" linkArbl (.blatt .nichtArbeitslos)
-    (sicherNein "verf" "Können Sie arbeiten,\nmindestens 20 Stunden pro\nWoche (16 mit Kind ohne\nlängere Betreuung), und\nsind Sie bereit?" LageA.verfuegbar "NOR40223006" linkArbl (.blatt .nichtVerfuegbar)
+  sicherNein "beendet" "Ist Ihre Beschäftigung\n(über geringfügig) zu\nEnde?" LageA.beendet "NOR40273685" linkArbl (.blatt .nichtArbeitslos)
+    (sicherJa "nirg" "Arbeiten Sie sicher\nnirgends mehr, auch nicht\ngeringfügig?" LageA.keinJob "NOR40273685" linkGer
+    (sicherNein "verf" "Können Sie arbeiten,\nmindestens 20 Stunden pro\nWoche (16 mit Kind bis 10\noder behindert, ohne\nlängere Betreuung), und\nsind Sie bereit?" LageA.verfuegbar "NOR40223006" linkArbl (.blatt .nichtVerfuegbar)
       (sicherJa "erst" "Stellen Sie zum ersten\nMal den Antrag?" LageA.erstmalig "NOR40210695" linkAnw
         (sicherNein "w1" "52 Wochen versichert in\nden letzten 2 Jahren?\n(Unter 25: auch 26 im\nletzten Jahr.)" LageA.genugErst "NOR40210695" linkAnw (.blatt .wochenFehlen) ruhenOderAntrag)
         (sicherNein "w2" "28 Wochen versichert im\nletzten Jahr, oder 52 in\n2 Jahren?" LageA.genugWieder "NOR40210695" linkAnw (.blatt .wochenFehlen) ruhenOderAntrag)))
+    (.blatt .geringWeiter))
 
 def BlattA.kasten : BlattA → Kasten
-  | .nichtArbeitslos => { id := "a-nicht", text := "Solange Sie mehr als\ngeringfügig beschäftigt\nsind, gibt es kein\nArbeitslosengeld.", nor := "NOR40273685", url := linkArbl }
-  | .nichtVerfuegbar => { id := "a-verf", text := "Dann kein\nArbeitslosengeld. Bei\nKrankheit: fragen Sie die\nKrankenkasse. Sonst das\nAMS.", nor := "NOR40223006", url := linkArbl }
-  | .wochenFehlen => { id := "a-wochen", text := "Offen: Manche Zeiten (z.\nB. Krankengeld, Karenz,\nPräsenzdienst) verlängern\nden Zeitraum. Trotzdem\nbeantragen und das AMS\nrechnen lassen.", nor := "NOR40210695", url := linkAnw }
-  | .beantragen => { id := "a-jetzt", text := "Sofort beantragen, am\nersten Tag ohne Arbeit\n(fällt er auf ein\nWochenende: am nächsten\nWerktag). Vorher gibt es\nkein Geld.", nor := "NOR40262563", url := linkRuh }
-  | .pruefen => { id := "a-ruht", text := "Anspruch da. Geld ruht z.\nB. solange\nKündigungsentschädigung\noder Urlaubsersatz läuft.\nBescheid prüfen.", nor := "NOR40262563", url := linkRuh }
+  | .nichtArbeitslos => { id := "a-nicht", text := "Solange Sie mehr als\ngeringfügig beschäftigt\nsind, gibt es kein\nArbeitslosengeld (Zuverdienst:\nBild 3).", nor := "NOR40273685", url := linkArbl }
+  | .geringWeiter => { id := "a-ger", text := "Offen: Ein geringfügiger\nJob, der weiterläuft, ist\nnur in Ausnahmen erlaubt\n(Bild 3). Trotzdem sofort\nbeantragen und den Job\ndem AMS melden.", nor := "NOR40273685", url := linkGer }
+  | .nichtVerfuegbar => { id := "a-verf", text := "Dann kein\nArbeitslosengeld. Bei\nKrankheit: fragen Sie die\nKrankenkasse. Sonst das\nAMS. Gegen einen Bescheid:\nBeschwerde in 4 Wochen.", nor := "NOR40223006", url := linkArbl }
+  | .wochenFehlen => { id := "a-wochen", text := "Offen: Manche Zeiten (z.\nB. Krankengeld, Karenz,\nPräsenzdienst) verlängern\nden Zeitraum. Trotzdem\nbeantragen und das AMS\nrechnen lassen. Bescheid:\n4 Wochen Beschwerdefrist.", nor := "NOR40210695", url := linkAnw }
+  | .beantragen => { id := "a-jetzt", text := "Sofort beantragen, am\nersten Tag ohne Arbeit\n(Wochenende oder\nFeiertag: am nächsten\nWerktag). Vorher gibt es\nkein Geld.", nor := "NOR40262563", url := linkRuh }
+  | .pruefen => { id := "a-ruht", text := "Das AMS entscheidet. Läuft\nnoch Kündigungsentschädigung\noder Urlaubsersatz, ruht das\nGeld; ist das strittig oder\nnicht bezahlt, gibt es einen\nVorschuss. Bescheid: 4\nWochen Beschwerdefrist.", nor := "NOR40262563", url := linkRuh }
 
 /-! ## Zweites Bild: Bezugsdauer -/
 
@@ -135,9 +141,9 @@ structure LageZ where
   gering : Wertung := .offen
   /-- Z 1: seit 26 Wochen neben einer vollversicherten Beschäftigung und fortgeführt? -/
   nebenVoll : Wertung := .offen
-  /-- Z 2: nach 365 Bezugstagen aufgenommen (höchstens 26 Wochen)? -/
+  /-- Z 2: erst nach 365 Bezugstagen begonnen (höchstens 26 Wochen)? -/
   nachJahr : Wertung := .offen
-  /-- Z 3: nach 365 Bezugstagen, 50 oder begünstigt behindert? -/
+  /-- Z 3: erst nach 365 Bezugstagen begonnen und 50, begünstigt behindert oder mit Behindertenpass? -/
   nachJahr50 : Wertung := .offen
   /-- Z 4: nach 52 Wochen Krankheit (höchstens 26 Wochen)? -/
   krank : Wertung := .offen
@@ -151,9 +157,9 @@ inductive BlattZ where
 def zuverdienstBaum : Baum LageZ BlattZ :=
   sicherNein "gering" "Verdienen Sie höchstens\n551,10 € im Monat?" LageZ.gering "NOR40273685" linkGer (.blatt .zuViel)
     (sicherJa "z1" "Hatten Sie den Nebenjob\nschon 26 Wochen neben\nIhrer Hauptstelle und\nführen ihn weiter?" LageZ.nebenVoll "NOR40273685" linkGer (.blatt .okNeben)
-      (sicherJa "z3" "Schon 365 Tage\nArbeitslosengeld bezogen\nund 50 oder älter oder\nbegünstigt behindert?" LageZ.nachJahr50 "NOR40273685" linkGer (.blatt .ok50)
-        (sicherJa "z2" "Schon 365 Tage\nArbeitslosengeld bezogen?" LageZ.nachJahr "NOR40273685" linkGer (.blatt .ok26)
-          (sicherJa "z4" "Davor 52 Wochen krank\n(mit Krankengeld oder\nReha-Geld)?" LageZ.krank "NOR40273685" linkGer (.blatt .ok26)
+      (sicherJa "z3" "Job erst nach 365 Tagen\nArbeitslosengeld begonnen\nund 50 oder älter,\nbegünstigt behindert oder\nmit Behindertenpass?" LageZ.nachJahr50 "NOR40273685" linkGer (.blatt .ok50)
+        (sicherJa "z2" "Job erst nach 365 Tagen\nArbeitslosengeld\nbegonnen?" LageZ.nachJahr "NOR40273685" linkGer (.blatt .ok26)
+          (sicherJa "z4" "Job erst nach 52 Wochen\nKrankheit (Kranken- oder\nReha-Geld) begonnen?" LageZ.krank "NOR40273685" linkGer (.blatt .ok26)
             (sicherJa "z5" "AMS-Schulung von mind. 4\nMonaten und 25 Stunden pro\nWoche?" LageZ.schulung "NOR40273685" linkGer (.blatt .okSchulung) (.blatt .nein))))))
 
 def BlattZ.kasten : BlattZ → Kasten
@@ -172,7 +178,7 @@ def zuverdienstDiagramm : Diagramm := zeichnen "Arbeitslos und dazuverdienen?" B
 
 /-- **Satz:** Hat alles andere ein sicheres Ja, führt der Weg genau dann zum Antrag, wenn die Anwartschaft des Modells erfüllt ist, für jedes Alter und jede Beschäftigungszeit. -/
 theorem anwartschaft_wie_modell (erstmalig : Bool) (alter : Nat) (z : Zeiten) :
-    auswerten { beendet := .ja, verfuegbar := .ja, erstmalig := Wertung.ofBool erstmalig, beantragt := .nein,
+    auswerten { beendet := .ja, keinJob := .ja, verfuegbar := .ja, erstmalig := Wertung.ofBool erstmalig, beantragt := .nein,
                 genugErst := Wertung.ofBool (anwartschaft true alter z), genugWieder := Wertung.ofBool (anwartschaft false alter z) } anspruchBaum =
       (if anwartschaft erstmalig alter z then .beantragen else .wochenFehlen) := by
   cases erstmalig <;> cases h1 : anwartschaft true alter z <;> cases h2 : anwartschaft false alter z <;>
@@ -185,16 +191,33 @@ theorem dauer_wie_modell (v : Vorzeiten) : (auswerten (LageD.aus v) dauerBaum).w
     by_cases h3 : 312 ≤ v.wochen10Jahre ∧ 40 ≤ v.alter <;> by_cases h4 : 156 ≤ v.wochenGesamt <;>
     simp [h1, h2, h3, h4, dauerBaum, sicherJa, auswerten, Wertung.ofBool, BlattD.wochen]
 
-/-- **Satz:** Die Zuverdienst-Kästen folgen den Schwellen des Modells (26 Wochen neben der Hauptstelle, 365 Bezugstage, 52 Wochen Krankheit, vier Monate Schulung), und die Grenze ist 551,10 Euro. -/
-theorem zuverdienst_wie_modell :
+/-- Die Lage des dritten Bildes für einen Job, der nach `bt` Bezugstagen begonnen hat. -/
+def lageNachBezug (bt alter : Nat) (beguenstigtOderPass : Bool) : LageZ :=
+  { gering := .ja, nebenVoll := .nein, nachJahr50 := Wertung.ofBool (decide (365 ≤ bt) && (decide (50 ≤ alter) || beguenstigtOderPass)),
+    nachJahr := Wertung.ofBool (decide (365 ≤ bt)), krank := .nein, schulung := .nein }
+
+/-- **Satz:** Bild 3 sagt ‚ohne Grenze‘ genau dann, wenn das Modell die Ausnahme der Z 3 kennt (erst nach 365 Bezugstagen begonnen, 50 oder begünstigt behindert oder mit Pass);
+der Kasten ‚26 Wochen‘ gehört zur Z 2; ein früher begonnener Job führt zum Kasten ‚offen‘. -/
+theorem zuverdienst_wie_modell (bt alter : Nat) (b : Bool) :
+    (auswerten (lageNachBezug bt alter b) zuverdienstBaum = .ok50 ↔
+      AustrianLawLean.AlVG.Arbeitslosigkeit.geringfuegigVereinbar (.nachBezugBesonders bt alter b) = true) ∧
+    (auswerten (lageNachBezug bt alter b) zuverdienstBaum = .ok26 →
+      AustrianLawLean.AlVG.Arbeitslosigkeit.geringfuegigVereinbar (.nachBezug bt 26) = true) ∧
+    (bt < 365 → auswerten (lageNachBezug bt alter b) zuverdienstBaum = .nein) := by
+  by_cases h1 : 365 ≤ bt <;> by_cases h2 : 50 ≤ alter <;> cases b <;>
+    simp [lageNachBezug, zuverdienstBaum, sicherNein, sicherJa, auswerten, Wertung.ofBool, AustrianLawLean.AlVG.Arbeitslosigkeit.geringfuegigVereinbar, h1, h2] <;> omega
+
+/-- **Satz:** ‚Erlaubt‘ wegen des Nebenjobs neben der Hauptstelle steht in Bild 3 genau dann, wenn das Modell die 26 Wochen erfüllt sieht; die Grenze ist 551,10 Euro,
+und die Schwellen der Z 4 und 5 stehen im Modell. -/
+theorem neben_wie_modell (w : Nat) :
+    (auswerten { gering := .ja, nebenVoll := Wertung.ofBool (decide (26 ≤ w)) } zuverdienstBaum = .okNeben ↔
+      AustrianLawLean.AlVG.Arbeitslosigkeit.geringfuegigVereinbar (.nebenVollversicherung w) = true) ∧
     AustrianLawLean.ASVG.Pflichtversicherung.grenze2026 = 55110 ∧
-    AustrianLawLean.AlVG.Arbeitslosigkeit.geringfuegigVereinbar (.nebenVollversicherung 26) = true ∧
-    AustrianLawLean.AlVG.Arbeitslosigkeit.geringfuegigVereinbar (.nachBezug 365 26) = true ∧
-    AustrianLawLean.AlVG.Arbeitslosigkeit.geringfuegigVereinbar (.nachBezug 365 27) = false ∧
-    AustrianLawLean.AlVG.Arbeitslosigkeit.geringfuegigVereinbar (.nachBezugBesonders 365 50 false) = true ∧
     AustrianLawLean.AlVG.Arbeitslosigkeit.geringfuegigVereinbar (.nachErkrankung 52 26) = true ∧
     AustrianLawLean.AlVG.Arbeitslosigkeit.geringfuegigVereinbar (.waehrendSchulung 4 25) = true := by
-  decide
+  refine ⟨?_, by decide, by decide, by decide⟩
+  by_cases h : 26 ≤ w <;>
+    simp [zuverdienstBaum, sicherNein, sicherJa, auswerten, Wertung.ofBool, AustrianLawLean.AlVG.Arbeitslosigkeit.geringfuegigVereinbar, h]
 
 /-- **Satz:** Die Höhe: mindestens ein Dreißigstel des Richtsatzes 2026 (1 308,39 €), das sind 43,61 € am Tag, soweit die Obergrenze es zulässt. -/
 theorem mindesttag_2026 : AustrianLawLean.AlVG.Arbeitslosengeld.mindestTag 130839 = 4361 := by decide

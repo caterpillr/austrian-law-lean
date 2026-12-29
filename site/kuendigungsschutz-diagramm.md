@@ -8,19 +8,27 @@ Manche Menschen darf der Arbeitgeber nur kündigen, wenn vorher ein Gericht oder
 
 ## Bild 1: Schwangerschaft und Geburt
 
-<!-- SVG:kschutz-mutter|Entscheidungsbaum: Kündigungsschutz bei Schwangerschaft und nach der Geburt -->
+<!-- SVG:kschutz-mutter|Entscheidungsbaum: Kündigungsschutz bei Schwangerschaft, Probezeit und freiem Dienstvertrag -->
 
-## Bild 2: Karenz und Elternteilzeit
+## Bild 2: Entlassung, Zustimmung, Meldung
+
+<!-- SVG:kschutz-mutter2|Entscheidungsbaum: Entlassung, Zustimmung des Gerichts, Fehlgeburt und Kenntnis des Arbeitgebers -->
+
+## Bild 3: Karenz und Elternteilzeit
 
 <!-- SVG:kschutz-karenz|Entscheidungsbaum: Kündigungsschutz bei Karenz und Elternteilzeit -->
 
 Das Bild gilt für Mütter. Für Väter in Karenz oder Elternteilzeit gilt nach § 7 und den weiteren Regeln des Väter-Karenzgesetzes ein ähnlicher Schutz: ab der Bekanntgabe, frühestens vier Monate vor dem Antritt und nicht vor der Geburt, bis vier Wochen nach dem Ende.
 
-## Bild 3: Heer, Zivildienst, Betriebsrat, Sterbebegleitung
+## Bild 4: Heer und Zivildienst
 
-<!-- SVG:kschutz-dienst|Entscheidungsbaum: Kündigungsschutz bei Präsenz- und Zivildienst, Betriebsrat und Sterbebegleitung -->
+<!-- SVG:kschutz-dienst|Entscheidungsbaum: Kündigungsschutz bei Präsenz- und Zivildienst -->
 
-## Bild 4: Begünstigte Behinderte
+## Bild 5: Betriebsrat und Sterbebegleitung
+
+<!-- SVG:kschutz-betrieb|Entscheidungsbaum: Kündigungsschutz für Betriebsrat und bei Sterbebegleitung -->
+
+## Bild 6: Begünstigte Behinderte
 
 <!-- SVG:kschutz-behindert|Entscheidungsbaum: Kündigungsschutz für begünstigte behinderte Personen -->
 
@@ -28,6 +36,8 @@ Das Bild gilt für Mütter. Für Väter in Karenz oder Elternteilzeit gilt nach 
 
 ## Was Sie wissen sollten
 
+* **Befristeter Vertrag.** Läuft er nach der Meldung der Schwangerschaft aus, kann sich das Ende bis zum Beginn des Mutterschutzes hinausschieben. Das gilt nicht, wenn die Befristung sachlich gerechtfertigt oder gesetzlich vorgesehen ist, etwa zur Vertretung, Ausbildung oder Saison. Die Bilder behandeln das nicht.
+* **Behinderung erst beantragen.** Die Begünstigung wirkt frühestens ab dem Tag, an dem der Antrag beim Sozialministeriumservice einlangt. Wurde er unverzüglich nach Eintritt der Behinderung gestellt, wirkt sie ab dem Ersten dieses Monats. Was das für eine schon ausgesprochene Kündigung heißt, klären Sie mit der Arbeiterkammer.
 * **Schwangerschaft melden.** Weiß der Arbeitgeber nichts davon, melden Sie binnen fünf Arbeitstagen nach Zugang der Kündigung, mit ärztlicher Bestätigung, am besten schriftlich und eingeschrieben. Warten Sie nicht auf den letzten Tag.
 * **Unwirksam heißt nicht erledigt.** Sie müssen sich wehren und zeigen, dass Sie arbeiten wollen. Reden Sie mit der Arbeiterkammer, bevor Sie Geld von der Firma annehmen, das an ein Ende des Arbeitsverhältnisses anknüpft.
 * **Keine Unterschrift ohne Beratung.** Eine einvernehmliche Auflösung ist keine Kündigung. Für manche geschützte Personen braucht sie eigene Formen, zum Beispiel Schriftlichkeit und eine Belehrung.
@@ -41,4 +51,11 @@ Lehrlinge, öffentlicher Dienst mit eigenem Dienstrecht, Bildungskarenz und Pfle
 
 ## Was bewiesen ist
 
-Die [Sätze zum Baum](AustrianLawLean/MSchG/DiagrammKuendigungsschutz.lean) vergleichen einzelne Wege mit den Modellen: Wirkung der Kündigung bei Schwangerschaft, die Vier-Wochen- und Vier-Monats-Grenzen bei Karenz und Teilzeit, die fehlende Zustimmung bei Heer, Betriebsrat und Sterbebegleitung sowie Wartezeit, Zustimmung und die sechs Wochen Beschwerdefrist bei begünstigten Behinderten. Ob Sie in eine dieser Gruppen fallen, geben Sie ein. Nicht bewiesen ist, dass die Texte in den Kästen das Gesetz richtig wiedergeben.
+Die [Sätze zum Baum](AustrianLawLean/MSchG/DiagrammKuendigungsschutz.lean) werten die Bilder für bestimmte Antworten aus und vergleichen das Ergebnis mit den Modellen:
+
+* Schwangerschaft in der Schutzzeit: „unwirksam“ oder „heute melden“ je nach Kenntnis, Fehlgeburt und Zustimmung; Probezeit und freier Dienstvertrag.
+* Nach der Karenz: „Schutz“ oder „vorbei“ je nach dem Tag der Kündigung. Für die Vier-Monats-Grenze und die Höchstdauer der Teilzeit zeigen die Sätze den Weg im Bild und je ein Beispiel aus dem Modell.
+* Betriebsrat und Sterbebegleitung: der Weg im Bild und dazu, dass das Modell ohne Zustimmung Unwirksamkeit annimmt.
+* Begünstigte Behinderte: „keine Zustimmung nötig“ und „unwirksam“ für alle Angaben des Modells (beim zweiten ohne Arbeitsunfall).
+
+Nicht verglichen sind die Wege bei Heer und Zivildienst (dafür gibt es nur ein Beispiel im Modell) und die Fristen, die in den Kästen stehen. Ob Sie in eine dieser Gruppen fallen, geben Sie ein. Nicht bewiesen ist, dass die Texte in den Kästen das Gesetz richtig wiedergeben.

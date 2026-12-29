@@ -4,7 +4,7 @@
 
 Im Arbeitsleben darf niemand wegen des Geschlechts, der Herkunft, der Religion oder Weltanschauung, des Alters, der sexuellen Ausrichtung oder einer Behinderung benachteiligt werden. Wer benachteiligt wird, kann Schadenersatz verlangen oder sich gegen die Kündigung wehren. Grundlage sind das Gleichbehandlungsgesetz und das Behinderteneinstellungsgesetz. Stand 29. Dezember 2026.
 
-**Die Fristen sind sehr verschieden.** Die kürzeste ist 14 Tage ab der Kündigung.
+**Die Fristen sind sehr verschieden.** Die kürzeste ist 14 Tage ab der Kündigung, bei einer nicht verlängerten Befristung ab ihrem Ende.
 
 ## Bild 1: Gleichbehandlungsgesetz
 
@@ -19,7 +19,7 @@ Im Arbeitsleben darf niemand wegen des Geschlechts, der Herkunft, der Religion o
 ## Was Sie wissen sollten
 
 * **Beweise sammeln.** Schreiben Sie Datum, Ort, Worte und Zeugen sofort auf. Sie müssen die Benachteiligung nur glaubhaft machen, dann muss der Arbeitgeber zeigen, dass es andere Gründe gab.
-* **Gleichbehandlungskommission.** Ein Antrag dort oder das Tätigwerden der Gleichbehandlungsanwaltschaft hält die Fristen an. Die Kommission entscheidet nicht verbindlich; klagen müssen Sie trotzdem selbst.
+* **Was die Fristen anhält.** Ein förmlicher Antrag auf Prüfung bei der Gleichbehandlungskommission oder ihr Tätigwerden von sich aus; bei Benachteiligung wegen Herkunft, Religion, Weltanschauung, Alter oder sexueller Ausrichtung auch ein förmliches Verlangen der Gleichbehandlungsanwaltschaft auf Prüfung. Eine Beratung bei der Anwaltschaft oder der Arbeiterkammer hält nichts an. Nach der Zustellung des Ergebnisses bleiben meist mindestens drei Monate; war die Frist von vornherein kürzer, etwa 14 Tage, nur diese. Die Kommission entscheidet nicht verbindlich; klagen müssen Sie selbst.
 * **Behinderung:** Vor der Klage muss das Schlichtungsverfahren beim Sozialministeriumservice stattfinden. Das gilt auch, wenn noch ein anderer Grund dazukommt. Der Antrag muss innerhalb der Frist gestellt werden.
 * **Gegen die Kündigung** gibt es daneben die Anfechtung nach dem Arbeitsverfassungsgesetz: [Kann ich anfechten?](kuendigung-anfechten-diagramm.md) und den besonderen Kündigungsschutz: [Darf er kündigen?](kuendigungsschutz-diagramm.md)
 * **Gleichbehandlungsanwaltschaft, Arbeiterkammer und Gewerkschaft** beraten kostenlos.

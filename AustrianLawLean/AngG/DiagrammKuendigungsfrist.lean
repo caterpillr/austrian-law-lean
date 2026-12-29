@@ -119,16 +119,16 @@ def agBildBaum : Baum LageF BlattF := obenBaum (.blatt .weiter)
 def BlattF.kasten : BlattF → Kasten
   | .sonder => { id := "f-sonder", text := "Offen: Hier gelten\neigene Gesetze. Sofort\nzur AK oder\nPersonalvertretung,\nFristen können kurz\nsein.", nor := "NOR40198599", url := linkAg }
   | .weiter => { id := "f-weiter", text := "Sonst zählen die\nDienstjahre: Bild 2.", nor := "NOR40198599", url := linkAg }
-  | .befristet => { id := "f-befr", text := "Er darf nicht kündigen.\nKündigt er doch, endet\nes trotzdem:\nEntschädigung bis zum\nEnde der Befristung\n(Bild 4).", nor := "NOR12092388", url := linkEnt }
-  | .probe => { id := "f-probe", text := "Jederzeit lösbar, ohne\nFrist und ohne Termin.\nVerbotene Gründe (z. B.\nDiskriminierung) bleiben\nverboten.", nor := "NOR12092388", url := linkAg }
+  | .befristet => { id := "f-befr", text := "Er darf nicht kündigen.\nKündigt er doch, endet\nes trotzdem:\nEntschädigung bis zum\nEnde der Befristung,\nbinnen 6 Monaten klagen\n(Bild 4).", nor := "NOR12092388", url := linkEnt }
+  | .probe => { id := "f-probe", text := "Jederzeit lösbar, ohne\nFrist und ohne Termin.\nVerbotene Gründe (z. B.\nDiskriminierung) bleiben\nverboten: Klage binnen\n14 Tagen.", nor := "NOR12092388", url := linkAg }
   | .frei => { id := "f-frei", text := "4 Wochen, nach 2 Jahren\n6 Wochen, zum 15. oder\nMonatsletzten. Ältere\nVereinbarungen (vor\n2026) können weiter\ngelten.", nor := "NOR40273789", url := linkAg }
   | .bedarf => { id := "f-bedarf", text := "Eine Woche Frist,\njederzeit (erster\nMonat).", nor := "NOR40198599", url := linkAg }
   | .saison => { id := "f-saison", text := "Offen: Der\nKollektivvertrag\nentscheidet, mindestens\neine Woche. Zur AK. War\nes zu kurz: 6 Monate für\ndas Geld.", nor := "NOR40273789", url := linkAg }
   | .j0 => { id := "f-j0", text := "Mindestens 6 Wochen zum\nQuartalsende (Vertrag\nkann 15. oder Letzten\nerlauben). Unsicher bei\nden Jahren? Dann kann es\nmehr sein.", nor := "NOR40198599", url := linkAg }
-  | .j2 => { id := "f-j2", text := "Mindestens 2 Monate zum\nQuartalsende (Vertrag\nkann 15. oder\nMonatsletzten erlauben).", nor := "NOR40198599", url := linkAg }
-  | .j5 => { id := "f-j5", text := "Mindestens 3 Monate zum\nQuartalsende (Vertrag\nkann 15. oder\nMonatsletzten erlauben).", nor := "NOR40198599", url := linkAg }
-  | .j15 => { id := "f-j15", text := "Mindestens 4 Monate zum\nQuartalsende (Vertrag\nkann 15. oder\nMonatsletzten erlauben).", nor := "NOR40198599", url := linkAg }
-  | .j25 => { id := "f-j25", text := "Mindestens 5 Monate zum\nQuartalsende (Vertrag\nkann 15. oder\nMonatsletzten erlauben).", nor := "NOR40198599", url := linkAg }
+  | .j2 => { id := "f-j2", text := "Mindestens 2 Monate zum\nQuartalsende (Vertrag\nkann 15. oder\nMonatsletzten erlauben).\nSind es mehr Jahre? Dann\nlänger.", nor := "NOR40198599", url := linkAg }
+  | .j5 => { id := "f-j5", text := "Mindestens 3 Monate zum\nQuartalsende (Vertrag\nkann 15. oder\nMonatsletzten erlauben).\nSind es mehr Jahre? Dann\nlänger.", nor := "NOR40198599", url := linkAg }
+  | .j15 => { id := "f-j15", text := "Mindestens 4 Monate zum\nQuartalsende (Vertrag\nkann 15. oder\nMonatsletzten erlauben).\nSind es mehr Jahre? Dann\nlänger.", nor := "NOR40198599", url := linkAg }
+  | .j25 => { id := "f-j25", text := "Mindestens 5 Monate zum\nQuartalsende (Vertrag\nkann 15. oder\nMonatsletzten erlauben).\nSind es mehr Jahre? Dann\nlänger.", nor := "NOR40198599", url := linkAg }
 
 /-! ## Zweites Bild: Sie kündigen selbst -/
 
@@ -181,7 +181,7 @@ def zuKurzBaum : Baum LageZ BlattZ :=
 def BlattZ.kasten : BlattZ → Kasten
   | .richtig => { id := "z-richtig", text := "Aus Frist und Termin\ngibt es nichts. Prüfen\nSie die Anfechtung:\nmeist nur zwei Wochen ab\nZugang.", nor := "NOR40198599", url := linkAg }
   | .schutz => { id := "z-schutz", text := "Dann ist die Kündigung\noft unwirksam: Baum\n‚Darf er kündigen?‘.\nSofort widersprechen, am\nbesten schriftlich.", nor := "NOR40198599", url := linkEnt }
-  | .verfallen => { id := "z-verf", text := "Offen: Nach § 34 meist\nzu spät. Mögliche\nAusnahme: Teile, die\nerst später fällig\nwurden. Sofort zur AK.", nor := "NOR12092403", url := linkVerfall }
+  | .verfallen => { id := "z-verf", text := "Offen: Meist zu spät.\nMögliche Ausnahme:\nTeile, die erst später\nfällig wurden. Sofort zur\nAK.", nor := "NOR12092403", url := linkVerfall }
   | .ersatz => { id := "z-ersatz", text := "Das Ende steht, aber Sie\nbekommen Entgelt bis zum\nrichtigen Termin (erste\n3 Monate ohne Abzug).\nBinnen 6 Monaten ab Ende\nklagen.", nor := "NOR12092403", url := linkEnt }
 
 def agDiagramm : Diagramm := zeichnen "Arbeitgeber kündigt: welche Frist, welcher Termin?" BlattF.kasten agBildBaum

@@ -24,6 +24,7 @@ Das AMS kann das Arbeitslosengeld für einige Wochen nicht auszahlen. Das passie
 
 * **Zumutbar** ist nur eine Stelle, die Ihrem Körper und Ihrer Gesundheit entspricht und mindestens nach Kollektivvertrag bezahlt ist. Der Weg hin und zurück darf jedenfalls eineinhalb Stunden dauern, bei Vollzeit zwei. In den ersten 100 Tagen ist auch der bisherige Beruf geschützt.
 * **Krankenversicherung.** Fragen Sie beim AMS und bei der Krankenkasse, ob Sie während der Sperre versichert sind.
+* **Antwort auf Ihre Beschwerde.** Entscheidet das AMS selbst über die Beschwerde (Beschwerdevorentscheidung), verlangen Sie binnen zwei Wochen ab Zustellung, dass das Gericht entscheidet (Vorlageantrag).
 * **Mitteilung statt Bescheid.** Kommt nur eine Mitteilung und Sie sind nicht einverstanden, verlangen Sie binnen drei Monaten einen Bescheid.
 * **Hilfe beim Schreiben** gibt es bei der Arbeiterkammer, kostenlos.
 
@@ -33,4 +34,4 @@ Streik und Aussperrung, versäumte Kontrolltermine, Weigerung tageweise bei Schu
 
 ## Was bewiesen ist
 
-Die [Sätze zum Baum](AustrianLawLean/AlVG/DiagrammSperre.lean) zeigen, dass die Zahlen der Kästen (28 Tage, sechs und acht Wochen, vier Wochen Beschwerdefrist) dem [Modell](AustrianLawLean/AlVG/Sanktionen.lean) entsprechen und dass „keine Sperre“ und „zu spät“ nie aus einem „weiß nicht“ folgen. Ob ein wichtiger Grund vorliegt, geben Sie ein. Nicht bewiesen ist, dass die Texte das Gesetz richtig wiedergeben.
+Die [Sätze zum Baum](AustrianLawLean/AlVG/DiagrammSperre.lean) zeigen, dass die Zahlen der Kästen (28 Tage, sechs und acht Wochen, vier Wochen Beschwerdefrist) dem [Modell](AustrianLawLean/AlVG/Sanktionen.lean) entsprechen, dass nach der Antwort auf die Beschwerde der Vorlageantrag mit zwei Wochen genannt wird und dass „keine Sperre“ und „zu spät“ nie aus einem „weiß nicht“ folgen. Ob ein wichtiger Grund vorliegt, geben Sie ein. Nicht bewiesen ist, dass die Texte das Gesetz richtig wiedergeben.

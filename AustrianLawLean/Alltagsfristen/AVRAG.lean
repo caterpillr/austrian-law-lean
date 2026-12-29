@@ -2,9 +2,9 @@ import AustrianLawLean.Alltagsfristen.Uebersicht
 import AustrianLawLean.AVRAG.Kuendigungsschutz15
 
 /-!
-# Fristen aus dem AVRAG für die Übersicht (§ 15 Abs 2 AVRAG)
+# Fristen aus dem AVRAG für die Übersicht (§ 15 Abs 1 AVRAG)
 
-Die Zeile der Fristen-Seite: die schriftliche Begründung der Kündigung verlangen. Die Dauer kommt aus `AVRAG.Kuendigungsschutz15.begruendungVerlangenRechtzeitig`.
+Die Zeile der Fristen-Seite: die schriftliche Begründung der Kündigung schriftlich verlangen (§ 15 Abs 1 AVRAG verlangt ein schriftliches Verlangen). Die Dauer kommt aus `AVRAG.Kuendigungsschutz15.begruendungVerlangenRechtzeitig`.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -17,7 +17,7 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
 /-- Die Zeilen dieses Gesetzes. -/
 inductive Zeile where
-  /-- Schriftliche Begründung der Kündigung verlangen (§ 15 Abs 2). -/
+  /-- Schriftliche Begründung der Kündigung schriftlich verlangen (§ 15 Abs 1). -/
   | begruendungVerlangen
   deriving DecidableEq, Repr
 
