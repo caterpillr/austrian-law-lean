@@ -52,8 +52,9 @@ Tage ist das Ergebnis `none`.
 ## Annahmen
 
 * **§ 2a Abs 1 (nicht gerechnet):** Ein Förderungsprogramm aus Bundesmitteln darf von den Bestimmungen dieses Gesetzes abweichen,
-  soweit erforderlich, möglicherweise auch von den §§ 43 und 44. Die Antworten gelten ohne eine solche Abweichung.
-  § 2a tritt mit Ablauf des 31. Dezember 2026 außer Kraft (Art. II Abs 2 LGBl Nr 46/2024); zu früheren Zusicherungen § 50 Abs 16.
+  soweit erforderlich, möglicherweise auch von den §§ 43 und 44. Die Antworten gelten ohne eine solche Abweichung; für eine
+  Förderung aus einem solchen Programm rechnet `baubeginnMitProgramm` im Zeitraum 27. Juni 2024 bis 31. Dezember 2026 (und
+  danach bei früherer Zusicherung) `offen` statt ‚verboten‘. § 2a tritt mit Ablauf des 31. Dezember 2026 außer Kraft (Art. II Abs 2 LGBl Nr 46/2024); zu früheren Zusicherungen § 50 Abs 16.
 * **Antrag vor 2023, Baubeginn ab 2023:** Die Funktion richtet sich nach dem Tag des Baubeginns (**Lesart**). Gegenlesart: Die mit dem
   Antrag nach dem früheren Abs 6 entstandene Befugnis zum Beginn bleibt. Eine Übergangsregel dazu ist im RIS-Wortlaut nicht zu sehen.
 * **§ 44a Abs 2** (betraute Dritte) und **§ 50 Abs 9 Satz 2** (das am 1. Jänner 2018 geltende Wohnbauprogramm gilt als Programm nach
@@ -213,6 +214,30 @@ def baubeginn (v : Vorhaben) (u : Unterlagen) (zusicherungAngenommen : Bool) (zu
       | .ja => .nachRichtlinie
       | .offen => .offen
       | .nein => if erteilt && (unterAbs2 v || unterAbs3 v) then .offen else .verboten
+
+/-- § 2a Abs 1 (seit 27. Juni 2024, außer Kraft mit Ablauf des 31. Dezember 2026): Kann für eine Förderung aus einem Programm aus
+    Bundesmitteln eine abweichende Regel gelten? Ja ab dem 27. Juni 2024 bis zum 31. Dezember 2026; danach nur, wenn die Förderung
+    nach § 50 Abs 16 vor dem Außerkrafttreten zugesichert wurde (`zugesichert`). -/
+def programmAbweichungMoeglich (zugesichert : Option Datum) (stichtag : Datum) : Bool :=
+  !Datum.lt stichtag ⟨2024, 6, 27⟩ &&
+    (Datum.le stichtag ⟨2026, 12, 31⟩ || zugesichert.any (fun t => Datum.le t ⟨2026, 12, 31⟩))
+
+/-- `baubeginn` für eine Förderung, die aus einem Programm nach § 2a stammt (`ausProgramm`): Wo das Gesetz den Beginn verbietet, kann
+    das Programm ihn zulassen; sein Inhalt ist nicht gerechnet, daher `offen`, solange eine Abweichung möglich ist. -/
+def baubeginnMitProgramm (ausProgramm : Bool) (zugesichert : Option Datum) (v : Vorhaben) (u : Unterlagen)
+    (zusicherungAngenommen : Bool) (zustimmungVom : Option Datum) (antragGestellt : Bool) (richtlinieErlaubt : Wertung)
+    (gilt : Bool) (stichtag : Datum) : Option Baubeginn :=
+  match baubeginn v u zusicherungAngenommen zustimmungVom antragGestellt richtlinieErlaubt gilt stichtag with
+  | some .verboten => some (if ausProgramm && programmAbweichungMoeglich zugesichert stichtag then .offen else .verboten)
+  | x => x
+
+/-- § 2a als Zeitraum: am 26. Juni 2024 noch nicht, am 27. Juni 2024 und am 31. Dezember 2026 möglich, am 1. Jänner 2027 nur mit
+    früher zugesicherter Förderung. -/
+theorem programm_zeitraum :
+    programmAbweichungMoeglich none ⟨2024, 6, 26⟩ = false ∧ programmAbweichungMoeglich none ⟨2024, 6, 27⟩ = true ∧
+    programmAbweichungMoeglich none ⟨2026, 12, 31⟩ = true ∧ programmAbweichungMoeglich none ⟨2027, 1, 1⟩ = false ∧
+    programmAbweichungMoeglich (some ⟨2026, 12, 31⟩) ⟨2027, 1, 1⟩ = true ∧
+    programmAbweichungMoeglich (some ⟨2027, 1, 1⟩) ⟨2027, 1, 1⟩ = false := by decide
 
 /-- § 43 Abs 4: Kann aus der Zustimmung zum vorzeitigen Baubeginn ein Anspruch auf Förderung abgeleitet werden? Nein. Ohne
     Zustimmung sagt der Absatz nichts (`none`). Dass die Zustimmung darauf hinweisen muss (Satz 2), ist eine Vorgabe an die Behörde
@@ -404,5 +429,29 @@ theorem ktnwbfg_zugriff_grenzen :
     zugriffMoeglich .exekutionDurchDritte true ⟨2018, 1, 1⟩ = some false ∧
     zugriffMoeglich .verfuegungVonTodesWegen true ⟨2026, 1, 1⟩ = none ∧
     zugriffMoeglich .abtretung true ⟨2017, 12, 31⟩ = none ∧ zugriffMoeglich .abtretung false ⟨2026, 1, 1⟩ = none := by decide
+
+example : baubeginnMitProgramm true none .abschnittZwei musterUnterlagen false none true .nein true ⟨2026, 5, 4⟩ = some .offen ∧
+    baubeginnMitProgramm false none .abschnittZwei musterUnterlagen false none true .nein true ⟨2026, 5, 4⟩ = some .verboten ∧
+    baubeginnMitProgramm true none .abschnittZwei musterUnterlagen false none true .nein true ⟨2027, 1, 4⟩ = some .verboten ∧
+    baubeginnMitProgramm true none .abschnittZwei musterUnterlagen true none true .nein true ⟨2026, 5, 4⟩ = some .nachAnnahme := by
+  decide
+
+/-- `baubeginnMitProgramm` reicht die Eingaben an `baubeginn` durch: vor 2023 erlaubt die Antragstellung den Beginn nach Abs 6. -/
+example : baubeginnMitProgramm true none (.sanierung 2 false) musterUnterlagen false none true .nein true ⟨2022, 5, 4⟩ =
+    baubeginn (.sanierung 2 false) musterUnterlagen false none true .nein true ⟨2022, 5, 4⟩ ∧
+    baubeginn (.sanierung 2 false) musterUnterlagen false none true .nein true ⟨2022, 5, 4⟩ ≠
+    baubeginn (.sanierung 2 false) musterUnterlagen false none false .nein true ⟨2022, 5, 4⟩ := by decide
+
+/-- Ränder aus der Mutationsprüfung: § 43 Abs 3 (Sanierungsziffer 7 mit Mehrbedarf und 9), Zustimmung am Tag des Baubeginns,
+    Richtlinie erst ab 2023, erster Tag der Fassung. -/
+example : unterAbs3 (.sanierung 7 true) = true ∧ unterAbs3 (.sanierung 9 false) = true ∧ unterAbs3 (.sanierung 7 false) = false ∧
+    unterAbs3 (.sanierung 8 true) = false ∧ unterAbs3 (.sanierung 6 true) = false ∧
+    baubeginn .abschnittZwei { musterUnterlagen with baurechtlichGedeckt := false } false (some ⟨2026, 5, 4⟩) true .nein true
+      ⟨2026, 5, 4⟩ = some .offen ∧
+    baubeginn (.sanierung 2 false) musterUnterlagen false none false .ja true ⟨2021, 5, 4⟩ = some .verboten ∧
+    baubeginn (.sanierung 2 false) musterUnterlagen false none false .ja true ⟨2023, 1, 1⟩ = some .nachRichtlinie ∧
+    anspruchAusZustimmung true true ⟨2018, 1, 1⟩ = some false ∧ ausfuehrungGedeckt true false true ⟨2018, 1, 1⟩ = some true ∧
+    widerrufMoeglich false false true ⟨2018, 1, 1⟩ = some true := by
+  decide
 
 end AustrianLawLean.KtnWBFG.Baubeginn

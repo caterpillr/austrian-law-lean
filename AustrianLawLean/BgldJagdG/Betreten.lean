@@ -54,8 +54,7 @@ des § 162. Die Formen `…Am` geben für frühere Tage `none`.
 
 * § 96 Abs 1, 3 und 4 (Voraussetzungen und Kundmachung der Sperre; ob sie besteht, ist Eingabe), § 100 Abs 2 (Abnahme der Geräte),
   die Pflicht, die Jagd nicht zu stören, und die Pflicht, die Jagdausübungsberechtigten rechtzeitig vom Aufenthalt zur land-
-  oder forstwirtschaftlichen Arbeit in Kenntnis zu setzen (§ 100 Abs 3), die Meldepflicht für in Besitz gelangtes Wild (§ 101
-  Abs 2), Ausnahmen durch Verordnung oder Bescheid gegen Wildkrankheiten (§ 94 Abs 2 und 3), die Hinweistafeln und das Platzverbot nach § 100 Abs 3, § 101 Abs 3 (Fasanerien) und Abs 7 (Fischerei), § 97.
+  oder forstwirtschaftlichen Arbeit in Kenntnis zu setzen (§ 100 Abs 3), Ausnahmen durch Verordnung oder Bescheid gegen Wildkrankheiten (§ 94 Abs 2 und 3), die Hinweistafeln und das Platzverbot nach § 100 Abs 3, § 101 Abs 3 (Fasanerien) und Abs 7 (Fischerei), § 97.
 * Ob Straßen oder Wege vorliegen, ist Eingabe. Andere Betretungsregeln (Forstgesetz, Naturschutz, Privatrecht des Grundeigentums).
 * Die Tötung wildernder Hunde und streunender Katzen nach § 70 Abs 3 bis 5 steht in `Jagdschutz`.
 * Verschulden, Rechtfertigung, Strafbemessung, Verjährung.
@@ -168,6 +167,18 @@ def fremdVerboten (jagdfremd : Bool) (h : Handlung) : Wertung :=
     | .vertreibenVomEigenenGrund h => Wertung.ofBool h
     | _ => .ja
 
+/-- § 101 Abs 2: Muss eine Person, in deren Besitz lebendes oder verendetes Wild kommt, dies unverzüglich dem
+    Jagdausübungsberechtigten, dem Jagdschutzorgan oder der nächsten Polizeiinspektion melden (und das Wild zur Verfügung stellen)?
+    `false` heißt nur: nicht nach diesem Absatz. -/
+def wildMeldepflicht (jagdfremd imBesitz : Bool) : Bool := jagdfremd && imBesitz
+
+/-- `wildMeldepflicht` zum Tattag. -/
+def wildMeldepflichtAm (tattag : Datum) (jagdfremd imBesitz : Bool) : Option Bool :=
+  amStichtag tattag (wildMeldepflicht jagdfremd imBesitz)
+
+example : wildMeldepflichtAm ⟨2017, 5, 1⟩ true true = some true ∧ wildMeldepflichtAm ⟨2017, 4, 30⟩ true true = none ∧
+    wildMeldepflicht false true = false ∧ wildMeldepflicht true false = false := by decide
+
 /-- § 101 Abs 4: Hasen oder wilde Kaninchen in einer Baumschule oder Intensivobstanlage. -/
 structure Baumschule where
   /-- Es handelt sich um Hasen oder wilde Kaninchen. -/
@@ -214,6 +225,8 @@ def strafrahmenDurchstreifen : Nat × Nat := (360, 3600)
 
 /-- § 162 Abs 3: Höchstbetrag der Geldstrafe in Euro (Z 10 bis 14). -/
 def strafeBisEuro : Nat := 1100
+
+example : strafrahmenDurchstreifen = (360, 3600) ∧ strafeBisEuro = 1100 := by decide
 
 /-- § 100 Abs 1: Wer ohne Gewehr, Falle oder Fanggerät unterwegs ist, verstößt nie gegen diesen Absatz. -/
 theorem ohne_geraet_nicht_verboten (d : Durchstreifen) (h : d.mitGeraet = false) : durchstreifenVerboten d = false := by
@@ -272,5 +285,7 @@ example : imHofErlaubt true true .fuchsSteinmarderIltisWiesel .ja .nein = .ja �
 
 example : durchstreifenVerbotenAm ⟨2017, 4, 30⟩ ⟨false, true, false, false⟩ = none ∧
     durchstreifenVerbotenAm ⟨2017, 5, 1⟩ ⟨false, true, false, false⟩ = some true := by decide
+
+/-! **Mutation:** Vertauschen der beiden Argumente der Konjunktion in `imHofErlaubt` bleibt unentdeckt und ist gleichwertig. -/
 
 end AustrianLawLean.BgldJagdG.Betreten

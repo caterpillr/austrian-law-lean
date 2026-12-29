@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.GrundverkehrFrist
 
 /-!
 # Bundes-Umwelthaftungsgesetz: Anwendungsbereich, Kostenbefreiung, Strafrahmen, Übergang
@@ -9,6 +10,7 @@ Fassung: RIS, Bundes-Umwelthaftungsgesetz (Gesetzesnummer `20006304`), Gesamttex
 Fassung: § 2 (`NOR40134812`), seit 29. Dezember 2011
 Fassung: § 3 (`NOR40105864`), seit 20. Juni 2009
 Fassung: § 8 (`NOR40151695`), seit 1. Jänner 2014 (Abs 3 gleich wie seit 20. Juni 2009, siehe unten)
+Fassung: § 12 (`NOR40105873`), seit 20. Juni 2009
 Fassung: § 14 (`NOR40105875`), seit 20. Juni 2009
 Fassung: § 18 (`NOR40209169`), seit 23. November 2018 (Z 1 bis 3 gleich wie in der Vorfassung bis 22. November 2018)
 
@@ -80,7 +82,7 @@ Entscheidungen zu B-UHG (VwGH, Lvwg 2019). Bvwg: kein Treffer (Abfrage am 29. 12
   Die Eingabe muss alle drei Merkmale zusammen erfüllen. Dieses Modell rechnet nur mit der Eingabe, es prüft den Begriff nicht.
 * Die Kostenbefreiung nach § 8 Abs 3 Z 1 braucht drei Dinge zugleich, Z 2 braucht zwei: Ein Dritter allein, ohne die Vorkehrungen, befreit nicht (Beispiel `kostenbefreit`, erstes Beispiel).
 * § 14 nennt Höchstbeträge. Die Strafe im Einzelfall bestimmt die Behörde nach dem VStG (§ 19, nicht gelesen); das Modell gibt nur den Höchstbetrag an.
-* § 14 Abs 4 verdrängt die Strafbarkeit nach diesem Gesetz, sobald ein gerichtlich strafbarer Tatbestand erfüllt ist (Satz `gerichtlich_nicht_nach_gesetz`).
+* § 14 Abs 4 verdrängt die Strafbarkeit nach diesem Gesetz, sobald ein gerichtlich strafbarer Tatbestand erfüllt ist (Satz `gerichtlich_nicht_nach_gesetz`, `buhg_erklaerung_grenzen`).
 * § 18 Z 3 schließt Schäden aus, die seit über 30 Jahren verursacht wurden. Am Jahrestag bleibt es anwendbar (Satz `dreissig_jahre_am_jahrestag`).
 
 ## Nicht modelliert
@@ -91,7 +93,7 @@ Entscheidungen zu B-UHG (VwGH, Lvwg 2019). Bvwg: kein Treffer (Abfrage am 29. 12
 * § 3 Abs 2 (Atomhaftung): „soweit“ bedeutet eine Teilmenge; das Modell nimmt nur ein Gesamtergebnis (Eingabe) auf.
 * § 8 Abs 1 und 2 (Kostenumfang, Verordnungsermächtigung, Sicherheitsleistung in Höhe des geschätzten Aufwands): kein Betrag im Gesetz.
 * § 8 Abs 5 bis 7 (Kostenhaftung des Eigentümers, Rechtsnachfolge, Parteistellung des Bundes): nicht modelliert.
-* § 9 bis § 11 und § 13 (Behörde, Umweltbeschwerde, Rechtsschutz): Verfahrensregeln; keine Frist, die hier gerechnet wird. § 12 Z 2 (Parteistellung: Erklärung binnen zwei Wochen ab der Veröffentlichung nach § 7 Abs 3) ist eine Frist, die hier nicht gerechnet wird; ihr Ende ist `offen`.
+* § 9 bis § 11 und § 13 (Behörde, Umweltbeschwerde, Rechtsschutz): Verfahrensregeln ohne Frist, die hier gerechnet wird.
 * § 18 Schlussteil (Wasserkörper nach der Richtlinie 2000/60/EG): nicht modelliert.
 * Verfolgung der Verwaltungsübertretung (VStG § 31 Abs 1): seit 1. Juli 2013 unzulässig, wenn binnen einem Jahr keine Verfolgungshandlung
   vorgenommen wurde (geltende Fassung `NOR40205633`, seit 1. Jänner 2019 gültig; Fassung 1. 7. 2013 bis 31. 12. 2018 `NOR40147716`). Für Taten
@@ -103,7 +105,7 @@ Entscheidungen zu B-UHG (VwGH, Lvwg 2019). Bvwg: kein Treffer (Abfrage am 29. 12
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: §§ 2, 3, 8, 14, 18 Bundes-Umwelthaftungsgesetz (BUHG) | `dreissig_jahre_am_jahrestag`, `zusammenhang_nie_ja`, `gerichtlich_nicht_nach_gesetz`
+-- Modultabelle: §§ 2, 3, 8, 12, 14, 18 Bundes-Umwelthaftungsgesetz (BUHG) | `dreissig_jahre_am_jahrestag`, `zusammenhang_nie_ja`, `gerichtlich_nicht_nach_gesetz`
 
 namespace AustrianLawLean.BUHG
 
@@ -165,6 +167,9 @@ example : uebergangAnwendbar ⟨2005, 1, 1⟩ ⟨2026, 12, 29⟩ true nein = off
     uebergangAnwendbar ⟨2027, 1, 1⟩ ⟨2026, 12, 29⟩ false nein = offen := by
   decide
 
+/-- Eine andauernde Emission, die mehr als 30 Jahre zurückreicht, bleibt offen. -/
+example : uebergangAnwendbar ⟨2010, 3, 1⟩ ⟨2040, 3, 2⟩ true nein = offen := by decide
+
 /-- § 2 Abs 2: Ohne festgestellten Zusammenhang ist das Gesetz bei nicht klar abgegrenzter Verschmutzung (`nichtKlarAbgegrenzt`) nicht anzuwenden.
     Mit ihm ist das Gesetz nicht schon anzuwenden: die übrigen Voraussetzungen fehlen noch (`offen`).
     @key 20006304/p2/abs2
@@ -203,6 +208,7 @@ example : ausgenommen nein nein nein nein = nein ∧ ausgenommen nein offen nein
 /-- § 8 Abs 3: Der Betreiber trägt die Kosten nicht, wenn er nachweist, dass Z 1 oder Z 2 vorliegt.
     `drittVerursacht` und `vorkehrungGetroffen` und `ohneGewaesserverunreinigung` bilden Z 1 zusammen;
     `behoerdenAuftrag` und `nichtEigeneEmission` bilden Z 2 zusammen. `ja` heißt „Kosten nicht zu tragen“.
+    @key 20006304/p8/abs3/satz1
     @key 20006304/p8/abs3/z1
     @key 20006304/p8/abs3/z2
     @nicht-modelliert 20006304/p8/abs3/s1: Ersatzanspruch des Betreibers und Entscheidung mit Bescheid; das Modell gibt nur die Befreiung
@@ -236,6 +242,8 @@ example : kostenbefreit ja ja ja nein nein = ja := by
   decide
 
 /-- Strafgruppen des § 14 Abs 1 bis 3 (eine Verwaltungsübertretung je Tatbestand).
+    @key 20006304/p14/abs1/satz1
+    @key 20006304/p14/abs3/satz1
     @key 20006304/p14/abs1/z1
     @key 20006304/p14/abs1/z2
     @key 20006304/p14/abs2
@@ -277,24 +285,71 @@ def hoechststrafeCent : Tatbestand → Nat
 theorem auskunft_unter_vermeidung : hoechststrafeCent .auskunft < hoechststrafeCent .vermeidung := by
   decide
 
-/-- § 14 Abs 4: Ein gerichtlich strafbarer Tatbestand schließt die Strafbarkeit nach diesem Gesetz aus.
+/-- Die Höchstbeträge je Tatbestand: 3 500, 15 000 und 35 000 Euro. -/
+example : [Tatbestand.verstaendigung, .duldung, .auskunft, .vermeidung, .vorkehrung, .anzeige, .sanierung].map hoechststrafeCent =
+    [350000, 350000, 1500000, 3500000, 3500000, 3500000, 3500000] := by decide
+
+/-- § 14 Abs 4: Ein gerichtlich strafbarer Tatbestand verdrängt den Tatbestand dieses Gesetzes. `ja` heißt nur: der Tatbestand ist nicht
+    verdrängt, nicht: die Person wird bestraft (Schuld und Rechtfertigung sind nicht modelliert).
     `tatbestand` sagt, ob ein Tatbestand des § 14 Abs 1 bis 3 erfüllt ist, `gerichtlichStrafbar`, ob die Tat zugleich gerichtlich
-    strafbar ist. Schuld und Rechtfertigung sind nicht modelliert.
+    strafbar ist.
     @key 20006304/p14/abs4 -/
-def strafbarNachGesetz (tatbestand gerichtlichStrafbar : Wertung) : Wertung :=
+def tatbestandNichtVerdraengt (tatbestand gerichtlichStrafbar : Wertung) : Wertung :=
   und tatbestand (nicht gerichtlichStrafbar)
 
 /-- Satz: Erfüllt die Tat einen gerichtlichen Tatbestand, ist sie nach diesem Gesetz nicht zu bestrafen.
     @key 20006304/p14/abs4 -/
-theorem gerichtlich_nicht_nach_gesetz (t : Wertung) : strafbarNachGesetz t ja = nein := by
+theorem gerichtlich_nicht_nach_gesetz (t : Wertung) : tatbestandNichtVerdraengt t ja = nein := by
   cases t <;> rfl
 
 /-- Satz: Solange offen ist, ob die Tat gerichtlich strafbar ist, bleibt die Verwaltungsstrafe offen. Ausgewiesen: entfaltet nur die Definition.
     @key 20006304/p14/abs4 -/
-theorem gerichtlich_offen_bleibt_offen : strafbarNachGesetz ja offen = offen := rfl
+theorem gerichtlich_offen_bleibt_offen : tatbestandNichtVerdraengt ja offen = offen := rfl
 
 /-- Beispiel (nicht leer): Tatbestand erfüllt und nicht gerichtlich strafbar. -/
-example : strafbarNachGesetz ja nein = ja := rfl
+example : tatbestandNichtVerdraengt ja nein = ja := rfl
+
+/-! ## Parteistellung durch Erklärung (§ 12 Z 2) -/
+
+/-- § 12 Z 2: Die Erklärung, am Verfahren als Partei teilzunehmen, ist binnen zwei Wochen nach der Veröffentlichung nach § 7 Abs 3
+    (`veroeffentlicht`) abzugeben. Ein Ende an einem freien Tag rückt nach § 33 Abs 2 AVG oder Art 5 EuFrÜb (**Lesart**: die
+    Verfahrensfrist läuft im Verwaltungsverfahren; unterscheiden sich beide, `offen`); im Frühjahr 2020 unterbrochene Fristen
+    beginnen am 1. Mai 2020 neu (§ 1 Abs 1 COVID-19-VwBG). Vor dem 20. Juni 2009 und vor der Veröffentlichung `offen`.
+    `tag` ist der Tag, an dem die Erklärung rechtzeitig abgegeben sein muss (Eingang oder Postaufgabe, § 33 Abs 3 AVG: Eingabe). -/
+def erklaerungFrist (veroeffentlicht tag : Datum) : Wertung :=
+  if Datum.lt veroeffentlicht inkrafttreten || Datum.lt tag veroeffentlicht then offen
+  else GrundverkehrFrist.antragsfristAnhaengig veroeffentlicht (veroeffentlicht.plusTage 14)
+    (GrundverkehrFrist.covidNeubeginn.plusTage 14) tag
+
+/-- § 12 Z 2: Parteistellung in den Verfahren nach § 6 und § 7 Abs 2 haben die in § 11 Abs 1 genannten Personen und Organisationen,
+    die fristgerecht schriftlich erklärt haben, teilzunehmen. `imVerfahren` sagt, ob es ein solches Verfahren ist, `imKreis`, ob die
+    Person in § 11 Abs 1 genannt ist. `ja` heißt: Parteistellung nach Z 2; `nein`: nicht nach Z 2 (Z 1 bleibt möglich).
+    @key 20006304/p12/z2
+    @nicht-modelliert 20006304/p12/t1: Einleitungssatz; Parteistellung neben dem Betreiber
+    @nicht-modelliert 20006304/p12/z1: Umweltbeschwerde nach § 11 Abs 1; Eingabe, keine Frist -/
+def parteistellungZ2 (imVerfahren imKreis : Wertung) (schriftlich : Bool) (veroeffentlicht tag : Datum) : Wertung :=
+  und (und imVerfahren (und imKreis (Wertung.ofBool schriftlich))) (erklaerungFrist veroeffentlicht tag)
+
+/-- Zwei Wochen ab Samstag, 6. Juni 2026: Das Ende ist Samstag, 20. Juni, die Erklärung am Montag, 22. Juni, noch rechtzeitig.
+    Am 24. Dezember 2026 (Donnerstag) als Ende unterscheiden sich die Regeln. Vor der Veröffentlichung `offen`.
+    @key 20006304/p12/z2 -/
+theorem buhg_erklaerung_grenzen :
+    erklaerungFrist ⟨2026, 6, 6⟩ ⟨2026, 6, 22⟩ = ja ∧ erklaerungFrist ⟨2026, 6, 6⟩ ⟨2026, 6, 23⟩ = nein ∧
+    erklaerungFrist ⟨2026, 12, 10⟩ ⟨2026, 12, 24⟩ = ja ∧ erklaerungFrist ⟨2026, 12, 10⟩ ⟨2026, 12, 28⟩ = offen ∧
+    erklaerungFrist ⟨2026, 12, 10⟩ ⟨2026, 12, 29⟩ = nein ∧ erklaerungFrist ⟨2026, 6, 6⟩ ⟨2026, 6, 5⟩ = offen ∧
+    erklaerungFrist ⟨2009, 6, 19⟩ ⟨2009, 6, 22⟩ = offen ∧ erklaerungFrist ⟨2009, 6, 20⟩ ⟨2009, 7, 4⟩ = ja ∧
+    erklaerungFrist ⟨2020, 3, 20⟩ ⟨2020, 5, 15⟩ = offen ∧ erklaerungFrist ⟨2020, 3, 20⟩ ⟨2020, 6, 30⟩ = nein := by
+  decide +kernel
+
+/-- Am Tag der Veröffentlichung selbst ist die Erklärung rechtzeitig; im Frühjahr 2020 endet die neue Frist am 15. Mai 2020. -/
+example : erklaerungFrist ⟨2026, 6, 6⟩ ⟨2026, 6, 6⟩ = ja ∧ erklaerungFrist ⟨2020, 3, 20⟩ ⟨2020, 5, 16⟩ = nein := by
+  decide +kernel
+
+/-- Parteistellung nach Z 2 nur mit allen Voraussetzungen. -/
+example : parteistellungZ2 ja ja true ⟨2026, 6, 6⟩ ⟨2026, 6, 19⟩ = ja ∧ parteistellungZ2 ja ja false ⟨2026, 6, 6⟩ ⟨2026, 6, 19⟩ = nein ∧
+    parteistellungZ2 ja nein true ⟨2026, 6, 6⟩ ⟨2026, 6, 19⟩ = nein ∧ parteistellungZ2 nein ja true ⟨2026, 6, 6⟩ ⟨2026, 6, 19⟩ = nein ∧
+    parteistellungZ2 ja offen true ⟨2026, 6, 6⟩ ⟨2026, 6, 19⟩ = offen ∧ parteistellungZ2 ja ja true ⟨2026, 6, 6⟩ ⟨2026, 6, 23⟩ = nein := by
+  decide +kernel
 
 /-- Randtag (nach dem Modell nachgerechnet): Die Emission am letzten Tag vor dem Inkrafttreten ist ausgeschlossen, am ersten Tag nicht. -/
 example : uebergangAnwendbar ⟨2009, 6, 19⟩ ⟨2026, 12, 29⟩ false nein = nein := by

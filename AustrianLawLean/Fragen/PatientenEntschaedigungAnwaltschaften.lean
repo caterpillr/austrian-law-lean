@@ -63,10 +63,11 @@ theorem frage_vlbg_rueckzahlung :
     VlbgPKSG.Entschaedigung.rueckzahlungCent 4000000 1000000 = 1000000 := by
   decide +kernel
 
-/-- **Frage (Burgenland):** Ein Patient aus dem Burgenland möchte aus der gemeinnützigen Klinik 30 000 Euro Entschädigung. Es gibt keinen
-Härtefall. Ist das möglich?
+/-- **Frage (Burgenland):** Heute soll im Burgenland über Ihren Antrag auf 30 000 Euro Patientenentschädigung entschieden werden. Es gibt
+keinen Härtefall. Ist das möglich?
 **Antwort:** Nein. Die Höchstgrenze von 25 000 Euro gilt; nur bei einem besonders gelagerten Härtefall darf sie überschritten werden
-(§ 6g Abs 2). Die Novelle LGBl. Nr. 61/2025 ist am 30. Juli 2025 kundgemacht, sie gilt für Ihren Fall. -/
+(§ 6g Abs 2 in der Fassung der am 30. Juli 2025 kundgemachten Novelle LGBl. Nr. 61/2025). Entscheidungen nach dem früheren § 22
+Bgld. Gesundheitswesengesetz 2017, die vor 2024 erledigt wurden, bleiben wirksam (§ 10 Abs 3). -/
 theorem frage_bgld_hoechstbetrag :
     BgldPatAnwG.Entschaedigung.hoechstbetragSteht ⟨2026, 12, 29⟩ (some ⟨2025, 7, 30⟩) 3000000 .nein = .nein := by
   decide +kernel

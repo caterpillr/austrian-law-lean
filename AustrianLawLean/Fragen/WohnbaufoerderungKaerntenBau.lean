@@ -5,7 +5,8 @@ import AustrianLawLean.KtnWBFG.Baubeginn
 
 Alltagsfragen zu den §§ 1, 8, 11, 43 und 44 des Kärntner Wohnbauförderungsgesetzes 2017. Die Antworten gelten im Modell (siehe die
 Dateiköpfe) und für Vorhaben, deren Förderung nach dem 1. Jänner 2018 beantragt wurde. Keine Rechtsauskunft. Siehe README.
-Abweichungen eines Förderungsprogramms aus Bundesmitteln (§ 2a Abs 1) sind nicht berücksichtigt.
+Abweichungen eines Förderungsprogramms aus Bundesmitteln (§ 2a Abs 1, vom 27. Juni 2024 bis 31. Dezember 2026) sind nicht
+berücksichtigt.
 -/
 
 namespace AustrianLawLean.Fragen.WohnbaufoerderungKaerntenBau

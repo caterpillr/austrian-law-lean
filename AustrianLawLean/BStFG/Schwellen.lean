@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.GrundverkehrFrist
 
 /-!
 # Bundes-Stiftungs- und Fondsgesetz 2015: Vermögensgrenzen, Prüfer, Aufsichtsorgan, Umwandlung und Auflösung
@@ -8,6 +9,7 @@ Fassung: RIS, Bundes-Stiftungs- und Fondsgesetz 2015 (Gesetzesnummer `20009435`)
 (Abruf 29. 12. 2026, Gesamttext).
 Fassung: § 2 (`NOR40178239`), seit 1. Jänner 2016
 Fassung: § 8 (`NOR40178245`), seit 1. Jänner 2016
+Fassung: § 9 (`NOR40217556`), seit 1. Jänner 2021
 Fassung: § 19 (`NOR40178256`), seit 1. Jänner 2016
 Fassung: § 20 (`NOR40189396`), seit 1. Jänner 2017 (Vorfassung bis 31. Dezember 2016)
 Fassung: § 21 (`NOR40178258`), seit 1. Jänner 2016
@@ -63,6 +65,9 @@ Sinne des § 71 Abs. 2 der Insolvenzordnung, RGBl. Nr. 337/1914, ist“.
 * **Arbeitnehmer** (§ 21 Abs 2 Z 2): Lesart Jahresdurchschnitt, weil § 21 Abs 4 die Zahl ausdrücklich nur für Z 3 regelt. Die Eingabe ist die
   Zahl, die der Aufrufer nach Z 2 zugrunde legt.
 * **Einheitliche Leitung** (§ 21 Abs 2 Z 3 lit a): `leitung` ist eine Wertung, weil Abs 3 nur „jedenfalls dann“ eine Mehrheit des Rechts nennt.
+* **Fristen** (§ 9 Abs 2, § 20 Abs 1, 2, 5 und 7, § 21 Abs 5, § 27 Abs 7): Gleicher Tag des Monats (`Datum.plusMonate`) bzw. 42 Tage für
+  sechs Wochen. Die Verschiebung eines Endes an einem freien Tag steht nicht im Gesetz: dazwischen `offen` (`fristBis`).
+  Berührt eine Frist den Zeitraum vom 22. März bis 30. April 2020, bleibt sie bis zum verlängerten Ende `offen`.
 * **Stiftung oder Fonds** (§ 2): eine Tatsache, Pflichtfeld `istStiftung`. Der Zusatz „bei Stiftungen“ (§ 8 Abs 1 Z 3) und Z 4 des § 27 gelten nur für Stiftungen.
 
 ## Rechtsprechung
@@ -90,11 +95,9 @@ als Fundstelle genannt. Ein Rechtssatz wird in diesem Modul nicht angeführt.
 * § 7 (Gründungserklärung, Inhalt): Der Ausschluss des § 7 Abs 2 Z 7 ist nur Eingabe in § 2.
 * § 8 Abs 2 (Sacheinlagen: Bestätigung des Wirtschaftsprüfers): nicht modelliert; das Vermögen gilt als Eingabe bereits nachgewiesen.
 * § 8 Abs 1 Z 4 und Z 5 (Vermögensbindung für gemeinnützige Zwecke, Anlage nach § 446 ASVG): Wertungen, nicht als Schwelle berechnet.
-* § 9 und § 10 (Anzeige, Frist von sechs Wochen beim Finanzamt, Bescheid der Behörde): Fristen mit Verweis auf § 41 BAO und Verbesserungsaufträge; die Verschiebung ist im Gesetz nicht geregelt und wird nicht gerechnet.
-* § 20 Abs 1 und 7 (Fristen von fünf und neun Monaten nach dem Rechnungsjahr): nicht gerechnet, weil die Verschiebung von Fristenden im Gesetz nicht steht (offen); Fassung 2017 ist geändert.
-* § 20 Abs 2 bis 5 und 8 (Prüfung innerhalb von vier Monaten, Mängelbeseitigung in sechs Monaten, Übermittlung an das Register): Fristen ohne Rechtsfolge bei Ablauf im Gesetz.
-* § 21 Abs 5 (Frist von sechs Monaten für die Bestellung eines Aufsichtsorgans durch den Kurator): nicht gerechnet, aus demselben Grund.
-* § 25 Abs 4 und § 27 Abs 6 bis 7 (Eintragung im Register, Gläubigeraufruf mit Frist von einem Monat nach Veröffentlichung): Frist nicht gerechnet (Verschiebung offen).
+* § 10 (Bescheid der Behörde, Verfahren): nicht modelliert.
+* § 20 Abs 3, 4 und 8 (Inhalt des Prüfberichts, Mängelbeseitigung ohne Frist, Register): keine Frist mit eigener Rechtsfolge.
+* § 25 Abs 4 und § 27 Abs 6 (Eintragung im Register): kein Ergebnis.
 * § 28 Abs 2 (Satzungsänderung binnen 24 Monaten ab 1. Jänner 2016): abgelaufen; nicht modelliert.
 * § 28 Abs 2 Satz 3 (für beim Inkrafttreten anhängige Verfahren und für anhängige Verfahren über die Errichtung von Stiftungen oder Fonds
   von Todes wegen, die vorher letztwillig angeordnet wurden, gilt das Gesetz von 1975; in der Fassung bis 31. Dezember 2016 für jede so
@@ -106,7 +109,7 @@ als Fundstelle genannt. Ein Rechtssatz wird in diesem Modul nicht angeführt.
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: §§ 2, 8, 19, 20, 21, 25, 27 Bundes-Stiftungs- und Fondsgesetz 2015 (BStFG) | `knapp_unter_50000`, `ein_jahr_genuegt_nicht`, `z3_bis_300_nein`, `vier_jahre_keine_umwandlungspflicht`
+-- Modultabelle: §§ 2, 8, 19, 20, 21, 25, 27 Bundes-Stiftungs- und Fondsgesetz 2015 (BStFG) | `knapp_unter_50000`, `ein_jahr_genuegt_nicht`, `z3_bis_300_nein`, `vier_jahre_keine_umwandlungspflicht`, `bstfg_rechnung_grenzen`, `bstfg_uebermittlung_grenzen`
 
 namespace AustrianLawLean.BStFG
 
@@ -125,6 +128,7 @@ def grenzeAufsichtCent : Nat := 1000000000
 
 /-- § 8 Abs 1 Z 3: Vermögen mindestens 50.000 Euro, sofort und unbelastet verfügbar, bei Stiftungen dauerhaft dem Zweck gewidmet.
     Der Zusatz „bei Stiftungen“ gilt nicht für Fonds, dort zählt nur die Verfügbarkeit.
+    @key 20009435/p8/abs1/satz1
     @key 20009435/p8/abs1/z3
     @nicht-modelliert 20009435/p8/abs1/z1: Gründungserklärung nach § 7 und Prüfung durch das Finanzamt (§ 9); Verfahren, keine Schwelle
     @nicht-modelliert 20009435/p8/abs1/z2: Gemeinnützigkeit oder Mildtätigkeit nach §§ 35, 37 BAO; Eingabe
@@ -168,31 +172,19 @@ theorem genau_50000_reicht : errichtungsvermoegen true 5000000 ja ja = ja := by
 example : errichtungsvermoegen false 6000000 ja offen = ja := by
   decide
 
-/-- Verwendungsklausel, falls Vermögen verwendet wird (§ 2 Abs 1 Satz 2): `ja` nur ohne Ausschluss in der Gründungserklärung und bei
-    sichergestelltem Vermögen; sonst `offen`, denn der Text ordnet für den Ausschlussfall keine Folge an.
-    `ausschluss` ist § 7 Abs 2 Z 7, `sichergestellt` die Wertung zu „zu keiner Zeit“. -/
-def verwendungUnschaedlich (ausschluss sichergestellt : Wertung) : Wertung :=
-  match ausschluss, sichergestellt with
-  | nein, ja => ja
-  | _, _ => offen
-
-/-- § 2 Abs 1 Satz 2: Die Verwendung schadet der Stiftung nicht. `verwendet` ist die Tatsache, ob Vermögen verwendet wird
-    (ohne Verwendung schadet nichts). `ja` heißt: die Stiftung bleibt eine Stiftung.
+/-- Verwendungsklausel (§ 2 Abs 1 Satz 2): Schadet die Verwendung des Vermögens der Eigenschaft als Stiftung? `ja` heißt: sie schadet nicht,
+    ohne Ausschluss in der Gründungserklärung und bei sichergestelltem Vermögen; sonst `offen`, denn der Text ordnet für den
+    Ausschlussfall keine Folge an. Ob die Stiftung aus anderen Gründen endet (§§ 25, 27), sagt die Funktion nicht.
+    `ausschluss` ist § 7 Abs 2 Z 7, `sichergestellt` die Wertung zu „zu keiner Zeit“.
     @key 20009435/p2/abs1/satz2
     @nicht-modelliert 20009435/p2/abs1/satz1: Begriff der Stiftung nach dem Zweck; Eingabe, nicht modelliert
     @nicht-modelliert 20009435/p2/abs2: Kirchen und Religionsgesellschaften; Eingabe, keine Schwelle
     @nicht-modelliert 20009435/p2/abs3: Gemeinnützigkeit nach § 35 BAO; Begriff nicht modelliert
     @nicht-modelliert 20009435/p2/abs4: Mildtätigkeit nach § 37 BAO; Begriff nicht modelliert -/
-def stiftungBleibt (verwendet ausschluss sichergestellt : Wertung) : Wertung :=
-  oder (nicht verwendet) (verwendungUnschaedlich ausschluss sichergestellt)
-
-/-- Beispiel (nicht leer): Ohne Verwendung bleibt die Stiftung auch bei Ausschluss. -/
-example : stiftungBleibt nein ja nein = ja := by
-  decide
-
-/-- Beispiel (nicht leer): Bei einem Ausschluss in der Gründungserklärung sagt der Text nicht, was die Verwendung bewirkt. -/
-example : stiftungBleibt ja ja ja = offen := by
-  decide
+def verwendungUnschaedlich (ausschluss sichergestellt : Wertung) : Wertung :=
+  match ausschluss, sichergestellt with
+  | nein, ja => ja
+  | _, _ => offen
 
 /-- Schwelle für zwei aufeinanderfolgende Jahre, jeweils „übersteigen“ (strikt). `ja` heißt: die Schwelle ist in beiden Jahren überschritten.
     Ein Jahr allein genügt nicht; die Folgeprüfung über weitere Jahre bleibt `offen`, weil der Text sie nicht ausschließt.
@@ -217,12 +209,8 @@ def pruefpflicht (gleicheArt : Wertung) (hoechsterBetragJahr1 hoechsterBetragJah
     @key 20009435/p20/abs6/satz1
     @key 20009435/p20/abs6/satz3
     @nicht-modelliert 20009435/p20/abs6/satz2: sinngemäße Anwendung von Bestimmungen des UGB; kein Rechenergebnis
-    @nicht-modelliert 20009435/p20/abs1: Frist von fünf Monaten nach dem Rechnungsjahr; nicht gerechnet, die Verschiebung steht nicht im Text (offen)
-    @nicht-modelliert 20009435/p20/abs2: Prüfung innerhalb von vier Monaten; Frist ohne Rechtsfolge im Text
     @nicht-modelliert 20009435/p20/abs3: Inhalt des Prüfberichts und Bestätigungsvermerk
     @nicht-modelliert 20009435/p20/abs4: Mängelbeseitigung und Überwachung durch das Aufsichtsorgan; Verfahren
-    @nicht-modelliert 20009435/p20/abs5: Abberufung bei groben Pflichtverletzungen (Frist sechs Monate); Verfahren
-    @nicht-modelliert 20009435/p20/abs7: Übermittlung binnen neun Monaten; Frist nicht gerechnet (offen)
     @nicht-modelliert 20009435/p20/abs8: Übermittlung an das Register; kein Ergebnis -/
 def jahresabschlussPflicht (gleicheArt : Wertung) (ausgabenOderAusschuettungJahr1 ausgabenOderAusschuettungJahr2 : Nat) : Wertung :=
   if ausgabenOderAusschuettungJahr1 ≤ grenzePruefungCent ∧ ausgabenOderAusschuettungJahr2 ≤ grenzePruefungCent then nein
@@ -259,6 +247,128 @@ theorem ein_jahr_genuegt_nicht_pruefer (w : Wertung) (j1 j2 : Nat) (h : j2 ≤ g
 /-- Beispiel: zweites Jahr genau 1 Million Euro. -/
 example : pruefpflicht ja 100000001 100000000 = offen := ein_jahr_genuegt_nicht_pruefer ja _ _ (by decide)
 
+/-! ## Fristen (§§ 9, 20, 21 und 27) -/
+
+/-- Fristen dieses Gesetzes: Ist eine Handlung am Tag `tag` noch in der Frist, die am `ereignis` beginnt und rechnerisch am `ende`
+    abläuft? Ob ein Ende an einem freien Tag auf den nächsten Werktag rückt, sagt das Gesetz nicht: zwischen rechnerischem und
+    verschobenem Ende `offen`. Berührt die Frist den Zeitraum vom 22. März bis 30. April 2020, bleibt sie bis zum spätesten
+    verlängerten Ende `offen` (**Lesart**, `Grundlagen.GrundverkehrFrist.behoerdenfrist`). Ein Tag vor dem Ereignis ist `offen`. -/
+def fristBis (ereignis ende tag : Datum) : Wertung :=
+  if Datum.lt tag ereignis then offen else GrundverkehrFrist.behoerdenfrist ereignis ende tag
+
+/-- Ab diesem Tag gilt § 20 Abs 1, 5 und 7 in der gerechneten Fassung (§ 32 Abs 3). -/
+def fassung2017 : Datum := ⟨2017, 1, 1⟩
+
+/-- § 20 Abs 1: Einnahmen- und Ausgabenrechnung samt Vermögensübersicht oder Jahresabschluss innerhalb von fünf Monaten nach dem Ende
+    des Rechnungsjahres. `ja` heißt: am Tag `tag` erstellt, ist die Rechnung rechtzeitig. Rechnungsjahre, die vor dem 1. Jänner 2017
+    enden, bleiben `offen` (Vorfassung nicht gelesen).
+    @key 20009435/p20/abs1/satz3
+    @nicht-modelliert 20009435/p20/abs1/satz1: Sorge für die Erkennbarkeit der Finanzlage; keine Schwelle, keine Frist
+    @nicht-modelliert 20009435/p20/abs1/satz2: Einrichtung eines Rechnungswesens; keine Schwelle, keine Frist -/
+def rechnungFrist (jahresende tag : Datum) : Wertung :=
+  if Datum.lt jahresende fassung2017 then offen else fristBis jahresende (jahresende.plusMonate 5) tag
+
+/-- § 20 Abs 7: Übermittlung an die Stiftungs- und Fondsbehörde bis spätestens neun Monate nach Abschluss des Rechnungsjahres. `ja`
+    heißt: am Tag `tag` übermittelt, ist rechtzeitig. Rechnungsjahre vor 2017 wie oben `offen`.
+    @key 20009435/p20/abs7 -/
+def uebermittlungFrist (jahresende tag : Datum) : Wertung :=
+  if Datum.lt jahresende fassung2017 then offen else fristBis jahresende (jahresende.plusMonate 9) tag
+
+/-- § 20 Abs 2: Die Prüfung innerhalb von vier Monaten ab Erstellung der Rechnung (`erstellt`). Rechnungen vor 2016 `offen`.
+    @key 20009435/p20/abs2/satz1
+    @nicht-modelliert 20009435/p20/abs2/satz2: Vorlage der Unterlagen durch den Vorstand; keine Frist -/
+def pruefungFrist (erstellt tag : Datum) : Wertung :=
+  if Datum.lt erstellt geltungsbeginn then offen else fristBis erstellt (erstellt.plusMonate 4) tag
+
+/-- § 20 Abs 5: Mängel sind binnen sechs Monaten ab Benachrichtigung zu beseitigen; wird dem nicht entsprochen, folgt die Mitteilung an
+    die Behörde. `ja` heißt: am Tag `tag` beseitigt, ist rechtzeitig. Benachrichtigung vor 2017 `offen`.
+    @key 20009435/p20/abs5/satz1
+    @nicht-modelliert 20009435/p20/abs5/satz2: Mitteilung an die Behörde bei Nichtbefolgung; Folge des Fristablaufs, Verfahren
+    @nicht-modelliert 20009435/p20/abs5/satz3: Abberufung und Neubestellung; Verfahren
+    @nicht-modelliert 20009435/p20/abs5/satz4: keine aufschiebende Wirkung eines Rechtsmittels; keine Frist -/
+def maengelFrist (benachrichtigt tag : Datum) : Wertung :=
+  if Datum.lt benachrichtigt fassung2017 then offen else fristBis benachrichtigt (benachrichtigt.plusMonate 6) tag
+
+/-- § 9 Abs 2: Das Finanzamt stellt innerhalb von sechs Wochen nach Erfüllung aller Verbesserungsaufträge (`erfuellt`) bescheidmäßig
+    fest. Erfüllt vor dem 1. Jänner 2021 (Zuständigkeit des Finanzamts für Großbetriebe) `offen`.
+    @key 20009435/p9/abs2/satz2
+    @nicht-modelliert 20009435/p9/abs1: Anzeige der Errichtung; keine Frist
+    @nicht-modelliert 20009435/p9/abs2/satz1: Prüfung nach § 41 BAO; Begriff nicht modelliert
+    @nicht-modelliert 20009435/p9/abs2/satz3: Übermittlung an die Behörde; kein Ergebnis
+    @nicht-modelliert 20009435/p9/abs3: Bescheid bei Nichtentsprechen; Verfahren
+    @nicht-modelliert 20009435/p9/abs4: Verweis auf die BAO; kein Ergebnis -/
+def finanzamtFrist (erfuellt tag : Datum) : Wertung :=
+  if Datum.lt erfuellt ⟨2021, 1, 1⟩ then offen else fristBis erfuellt (erfuellt.plusTage 42) tag
+
+/-- § 21 Abs 5: Kommen die Gründer der Pflicht zur Bestellung eines Aufsichtsorgans nicht innerhalb von sechs Monaten nach, bestellt
+    der Kurator. `pflichtSeit` ist der Tag, ab dem die Pflicht besteht (**Lesart**: der Text nennt den Beginn nicht). `ja` heißt: am
+    Tag `tag` bestellt, ist rechtzeitig.
+    @key 20009435/p21/abs5 -/
+def aufsichtsorganFrist (pflichtSeit tag : Datum) : Wertung :=
+  if Datum.lt pflichtSeit geltungsbeginn then offen else fristBis pflichtSeit (pflichtSeit.plusMonate 6) tag
+
+/-- § 27 Abs 7: Gläubiger melden ihre Ansprüche spätestens innerhalb eines Monats nach Veröffentlichung der Aufforderung
+    (`veroeffentlicht`) an. `ja` heißt: die Anmeldung am Tag `tag` ist rechtzeitig.
+    @key 20009435/p27/abs7/satz1
+    @nicht-modelliert 20009435/p27/abs7/satz3: Verweis auf § 213 Aktiengesetz; nicht modelliert
+    @nicht-modelliert 20009435/p27/abs7/satz4: Vermögen an den Letztbegünstigten; Eingabe
+    @nicht-modelliert 20009435/p27/abs7/satz5: Teilung bei mehreren Letztbegünstigten; Gestaltung der Gründungserklärung -/
+def glaeubigerFrist (veroeffentlicht tag : Datum) : Wertung :=
+  if Datum.lt veroeffentlicht geltungsbeginn then offen else fristBis veroeffentlicht (veroeffentlicht.plusMonate 1) tag
+
+/-- § 20 Abs 1: Rechnungsjahr bis 31. Dezember 2025 (Ende der fünf Monate ist Sonntag, 31. Mai 2026): am Sonntag rechtzeitig, am
+    Montag `offen`, am Dienstag zu spät.
+    @key 20009435/p20/abs1/satz3 -/
+theorem bstfg_rechnung_grenzen :
+    rechnungFrist ⟨2025, 12, 31⟩ ⟨2026, 5, 31⟩ = ja ∧ rechnungFrist ⟨2025, 12, 31⟩ ⟨2026, 6, 1⟩ = offen ∧
+    rechnungFrist ⟨2025, 12, 31⟩ ⟨2026, 6, 2⟩ = nein ∧ rechnungFrist ⟨2025, 12, 31⟩ ⟨2025, 12, 30⟩ = offen ∧
+    rechnungFrist ⟨2016, 12, 31⟩ ⟨2017, 1, 2⟩ = offen ∧ rechnungFrist ⟨2017, 1, 1⟩ ⟨2017, 6, 1⟩ = ja := by
+  decide +kernel
+
+/-- § 20 Abs 7: Rechnungsjahr bis 31. Dezember 2022, neun Monate enden am Samstag, 30. September 2023.
+    @key 20009435/p20/abs7 -/
+theorem bstfg_uebermittlung_grenzen :
+    uebermittlungFrist ⟨2022, 12, 31⟩ ⟨2023, 9, 30⟩ = ja ∧ uebermittlungFrist ⟨2022, 12, 31⟩ ⟨2023, 10, 2⟩ = offen ∧
+    uebermittlungFrist ⟨2022, 12, 31⟩ ⟨2023, 10, 3⟩ = nein ∧ uebermittlungFrist ⟨2016, 12, 31⟩ ⟨2017, 1, 2⟩ = offen ∧
+    uebermittlungFrist ⟨2017, 1, 1⟩ ⟨2017, 10, 1⟩ = ja := by
+  decide +kernel
+
+/-- Fünf Monate nach dem 31. Dezember 2019 fallen ins Frühjahr 2020: nach dem 31. Mai 2020 bleibt es zunächst `offen`, später
+    ist die Frist verstrichen. -/
+theorem rechnung_fruehjahr2020 :
+    rechnungFrist ⟨2019, 12, 31⟩ ⟨2020, 6, 30⟩ = offen ∧ rechnungFrist ⟨2019, 12, 31⟩ ⟨2020, 12, 31⟩ = nein := by
+  decide +kernel
+
+/-- § 20 Abs 2 und 5: vier Monate ab Erstellung, sechs Monate ab Benachrichtigung.
+    @key 20009435/p20/abs2/satz1
+    @key 20009435/p20/abs5/satz1 -/
+theorem pruefung_und_maengel_grenzen :
+    pruefungFrist ⟨2026, 5, 4⟩ ⟨2026, 9, 4⟩ = ja ∧ pruefungFrist ⟨2026, 5, 4⟩ ⟨2026, 9, 7⟩ = nein ∧
+    pruefungFrist ⟨2015, 12, 31⟩ ⟨2016, 1, 4⟩ = offen ∧ pruefungFrist ⟨2016, 1, 1⟩ ⟨2016, 5, 2⟩ = offen ∧
+    maengelFrist ⟨2026, 5, 4⟩ ⟨2026, 11, 4⟩ = ja ∧ maengelFrist ⟨2026, 5, 4⟩ ⟨2026, 11, 5⟩ = nein ∧
+    maengelFrist ⟨2016, 12, 31⟩ ⟨2017, 1, 2⟩ = offen ∧ maengelFrist ⟨2017, 1, 1⟩ ⟨2017, 7, 1⟩ = ja := by
+  decide +kernel
+
+/-- § 9 Abs 2, § 21 Abs 5 und § 27 Abs 7 mit Ende an einem Samstag: rechnerisches Ende `ja`, Montag `offen`, Dienstag `nein`.
+    @key 20009435/p9/abs2/satz2
+    @key 20009435/p21/abs5
+    @key 20009435/p27/abs7/satz1 -/
+theorem weitere_fristen_grenzen :
+    finanzamtFrist ⟨2026, 5, 2⟩ ⟨2026, 6, 13⟩ = ja ∧ finanzamtFrist ⟨2026, 5, 2⟩ ⟨2026, 6, 15⟩ = offen ∧
+    finanzamtFrist ⟨2026, 5, 2⟩ ⟨2026, 6, 16⟩ = nein ∧ finanzamtFrist ⟨2020, 12, 31⟩ ⟨2021, 1, 4⟩ = offen ∧
+    aufsichtsorganFrist ⟨2025, 11, 30⟩ ⟨2026, 5, 30⟩ = ja ∧ aufsichtsorganFrist ⟨2025, 11, 30⟩ ⟨2026, 6, 1⟩ = offen ∧
+    aufsichtsorganFrist ⟨2025, 11, 30⟩ ⟨2026, 6, 2⟩ = nein ∧ aufsichtsorganFrist ⟨2015, 12, 31⟩ ⟨2016, 1, 4⟩ = offen ∧
+    glaeubigerFrist ⟨2026, 5, 6⟩ ⟨2026, 6, 6⟩ = ja ∧ glaeubigerFrist ⟨2026, 5, 6⟩ ⟨2026, 6, 8⟩ = offen ∧
+    glaeubigerFrist ⟨2026, 5, 6⟩ ⟨2026, 6, 9⟩ = nein ∧ glaeubigerFrist ⟨2015, 12, 31⟩ ⟨2016, 1, 4⟩ = offen := by
+  decide +kernel
+
+/-- Ränder der Stichtage der Fristfunktionen: am ersten Tag gerechnet, die Sechs-Wochen-Frist endet genau nach 42 Tagen (Montag,
+    15. Juni 2026). -/
+example : pruefungFrist ⟨2016, 1, 1⟩ ⟨2016, 4, 29⟩ = ja ∧ finanzamtFrist ⟨2021, 1, 1⟩ ⟨2021, 2, 12⟩ = ja ∧
+    finanzamtFrist ⟨2026, 5, 4⟩ ⟨2026, 6, 15⟩ = ja ∧ finanzamtFrist ⟨2026, 5, 4⟩ ⟨2026, 6, 16⟩ = nein ∧
+    aufsichtsorganFrist ⟨2016, 1, 1⟩ ⟨2016, 7, 1⟩ = ja ∧ glaeubigerFrist ⟨2016, 1, 1⟩ ⟨2016, 2, 1⟩ = ja := by
+  decide +kernel
+
 /-- § 21 Abs 2 Z 1: Ausschüttungen bei nicht operativen Tätigkeiten über 10 Millionen Euro in zwei aufeinanderfolgenden Jahren.
     @key 20009435/p21/abs2/z1 -/
 def aufsichtZ1 (ausschuettungJahr1 ausschuettungJahr2 : Nat) : Wertung :=
@@ -281,7 +391,6 @@ def aufsichtZ3 (leitung : Wertung) (arbeitnehmerSumme : Nat) : Wertung :=
     @nicht-modelliert 20009435/p21/abs1: Gründer können ein Aufsichtsorgan vorsehen; Gestaltung, kein Ergebnis
     @nicht-modelliert 20009435/p21/abs3: Einheitliche Leitung als Begriff; Eingabe `leitung`, nicht berechnet
     @nicht-modelliert 20009435/p21/abs4: Arbeitnehmerzahl an den Monatsletzten; Eingabe, Lesart in Z 2
-    @nicht-modelliert 20009435/p21/abs5: Bestellung durch den Kurator nach sechs Monaten; Frist nicht gerechnet
     @nicht-modelliert 20009435/p21/abs6: Zusammensetzung des Aufsichtsorgans (mindestens drei Personen); Eingabe
     @nicht-modelliert 20009435/p21/abs7: Abberufung des Aufsichtsorgans durch den Vorstand; Verfahren
     @nicht-modelliert 20009435/p21/abs8: Mitteilung an das Stiftungs- und Fondsregister; kein Ergebnis
@@ -331,6 +440,7 @@ example : umwandlungspflichtAbs1 true ja 48 nein = nein := vier_jahre_keine_umwa
 /-- § 27 Abs 1 Z 4: Auflösung auf Antrag, wenn das Vermögen einer Stiftung (nicht eines Fonds) unter 50.000 Euro gesunken ist
     und die Stiftung kostendeckend im Sinne des § 71 Abs 2 IO ist. `tiefstwertCent` ist der niedrigste Stand, den das Vermögen je hatte
     (Lesart zu „hat unterschritten“). Lag der Tiefstwert nicht unter 50.000 Euro, ist Z 4 `nein`.
+    @key 20009435/p27/abs1/satz1
     @key 20009435/p27/abs1/z4
     @nicht-modelliert 20009435/p27/abs1/z1: Ablauf der Dauer eines Fonds; Tatsache, nicht gerechnet
     @nicht-modelliert 20009435/p27/abs1/z2: Zweck nicht mehr erreichbar; Wertung, nicht modelliert
@@ -340,7 +450,7 @@ example : umwandlungspflichtAbs1 true ja 48 nein = nein := vier_jahre_keine_umwa
     @nicht-modelliert 20009435/p27/abs4: Parteistellung der Finanzprokuratur; Verfahren
     @nicht-modelliert 20009435/p27/abs5: Abwicklung nach der Gründungserklärung; Eingabe
     @nicht-modelliert 20009435/p27/abs6: Eintragung im Register; kein Ergebnis
-    @nicht-modelliert 20009435/p27/abs7: Gläubigeraufruf mit Frist von einem Monat nach Veröffentlichung; Frist nicht gerechnet (offen), Letztbegünstigter nicht modelliert -/
+    @nicht-modelliert 20009435/p27/abs7/satz2: Veröffentlichung im Amtsblatt; Verfahren -/
 def aufloesungZ4 (istStiftung : Bool) (tiefstwertCent : Nat) (kostendeckend : Wertung) : Wertung :=
   if !istStiftung then nein
   else if grenzeStiftungCent ≤ tiefstwertCent then nein
@@ -389,7 +499,19 @@ example : errichtungsvermoegen false 4500000 ja ja = nein := by
 /-- Beispiele (nicht leer): die übrigen Ausgänge. -/
 example : aufsichtZ2 ja 1000000001 1000000001 41 = ja ∧ aufsichtsorganPflicht nein nein nein = nein ∧
     aufsichtsorganPflicht offen nein nein = offen ∧ aufloesungZ4 true 100 offen = offen ∧
-    stiftungBleibt ja nein offen = offen := by
+    verwendungUnschaedlich nein offen = offen ∧ verwendungUnschaedlich nein ja = ja ∧ verwendungUnschaedlich ja ja = offen := by
   decide
+
+/-- Ränder und Verknüpfungen (aus der Mutationsprüfung): gleiche Grenze 10 Millionen Euro, beide Voraussetzungen der Errichtung und
+    der Umwandlung, gemischte Betragsarten, Tag des Ereignisses. -/
+example : aufsichtZ1 1000000000 1000000000 = offen ∧ aufsichtZ1 200000000 200000000 = offen ∧
+    aufsichtZ2 ja 200000000 200000000 41 = offen ∧ errichtungsvermoegen true 6000000 ja nein = nein ∧
+    errichtungsvermoegenAm ⟨2016, 3, 1⟩ nein false 6000000 ja nein = ja ∧
+    errichtungsvermoegenAm ⟨2016, 3, 1⟩ nein true 6000000 ja nein = nein ∧ pruefpflicht nein 200000000 200000000 = offen ∧
+    umwandlungspflichtAbs1 true nein 60 nein = nein ∧ rechnungFrist ⟨2025, 12, 31⟩ ⟨2025, 12, 31⟩ = ja := by
+  decide +kernel
+
+/-! **Mutation:** Vertauschen der beiden Jahre (§§ 19 Abs 2, 20 Abs 6, 21 Abs 2 Z 1 und 2) bleibt unentdeckt und ist gleichwertig:
+    Beide Jahre gehen gleich in die Bedingung ein. -/
 
 end AustrianLawLean.BStFG

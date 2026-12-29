@@ -146,7 +146,7 @@ structure Sachverhalt where
 (Abs 2) verlangen eine Umgehungsvorrichtung und Gewerbsmäßigkeit; Erwerben und Innehaben (Abs 2) zusätzlich den Vorsatz der
 Weitergabe oder Zugangsverschaffung. Das bloße Sich-Verschaffen steht in keinem der beiden Absätze (`nein`). `ja` heißt strafbar,
 `nein` nicht strafbar, `offen` nicht entschieden. Die Verfolgung setzt ein Verlangen voraus (§ 10 Abs 5); fehlt es (`nein`), ist
-die Frage `offen`, weil es noch gestellt werden kann (ergeben Grundtatbestand oder Ausnahme schon `nein`, bleibt es `nein`). Beteiligung (§ 12 StGB) rechnet die Funktion nicht. -/
+die Frage `offen`, weil es noch gestellt werden kann (ergeben Grundtatbestand oder Ausnahme schon `nein`, bleibt es `nein`). Beteiligung (§ 12 StGB) rechnet die Funktion nicht. Den Vorsatz zur Tat selbst setzt `ja` voraus (er ist keine Eingabe). -/
 def strafbar (s : Sachverhalt) : Wertung :=
   let grund :=
     match s.tat with

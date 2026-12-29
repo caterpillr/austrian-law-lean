@@ -1,5 +1,8 @@
 {
   "gesetzesnummer": "20006304",
+  "indizes": [
+    "83 Natur-, Umwelt- und Klimaschutz"
+  ],
   "normen": [
     {
       "kurz": "BUHG",
@@ -69,6 +72,19 @@
         "AustrianLawLean/BUHG/Anwendung.lean"
       ],
       "notiz": "Z 1 bis 3 modelliert; Vorfassung NOR40105879 (bis 22. 11. 2018) mit gleichem Wortlaut der Z 1 bis 3, nur zum Vergleich"
+    },
+    {
+      "kurz": "BUHG",
+      "gesetzesnummer": "20006304",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40105873",
+      "hash": "sha256:4f110c4a9c716eab36183357a475e05ed5d778285a41f959dc7ca9c54257298b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/BUHG/Anwendung.lean"
+      ]
     }
   ]
 }

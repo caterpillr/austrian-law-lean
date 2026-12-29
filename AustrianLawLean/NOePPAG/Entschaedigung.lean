@@ -16,8 +16,8 @@ ihren Stichtag 1. Jänner 2020 (kein Übergang aus einer älteren Fassung im RIS
 kommen. Der Abstand von der Rückzahlung nach § 12 Abs 2 ist eine Befugnis mit Empfehlung der Kommission und wird nicht gerechnet. Die
 Anwaltschaft (§§ 2 bis 5) ist Organisation und Verfahren, keine Rechenregel.
 
-**Zählweise (Annahmen).** Die Frist „innerhalb eines Jahres nach Abschluss der außergerichtlichen Abklärung“ (§ 11 Abs 3 Satz 1)
-endet am Jahrestag des Abschlusstages (`Datum.plusJahre`). Die Verschiebung eines Fristendes an einem Samstag, Sonntag oder Feiertag
+**Zählweise (Annahmen).** Die Frist „innerhalb eines Jahres nach Abschluss der außergerichtlichen Abklärung“ (§ 11 Abs 3 Satz 1;
+nach Satz 2 ebenso ab Rechtskraft eines Schadenersatzprozesses) endet am Jahrestag des Abschlusstages (`Datum.plusJahre`). Die Verschiebung eines Fristendes an einem Samstag, Sonntag oder Feiertag
 ist offen (`fristOffen`): Zwischen dem rechnerischen Ende und dem nächsten Werktag steht `offen`.
 Der Verfall nach § 11 Abs 4 läuft ab dem Tag der Zuerkennung (Lesart: der Text nennt den Beginn nicht).
 

@@ -1,5 +1,8 @@
 {
   "gesetzesnummer": "20009435",
+  "indizes": [
+    "41/05 Stiftungen, Fonds"
+  ],
   "normen": [
     {
       "kurz": "BStFG 2015",
@@ -98,6 +101,19 @@
         "AustrianLawLean/BStFG/Schwellen.lean"
       ],
       "notiz": "Abs 1 Z 4 modelliert (aufloesungZ4); übrige Absätze nicht modelliert"
+    },
+    {
+      "kurz": "BStFG 2015",
+      "gesetzesnummer": "20009435",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40217556",
+      "hash": "sha256:8f50ed0fbb22a7e2a26bf974bdca2c673ce0b0f6b744453dd4b8ab0db042fe2f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/BStFG/Schwellen.lean"
+      ]
     }
   ]
 }

@@ -3,8 +3,8 @@ import AustrianLawLean.BgldJagdG.Verbote
 /-!
 # Burgenländisches Jagdgesetz 2017: Wildfütterung, Kirrung und Abhalten des Wildes (§§ 88, 104)
 
-Fassung: RIS, Landesrecht Burgenland, Burgenländisches Jagdgesetz 2017, Gesetzesnummer 20001124, abgefragt am 29. Dezember 2026:
-§ 88 (`LBG40023402`), § 89 (`LBG40026692`), § 104 (`LBG40018992`), § 162 (`LBG40026696`).
+Fassung: RIS, Landesrecht Burgenland, Burgenländisches Jagdgesetz 2017, (Gesetzesnummer `20001124`), abgefragt am 29. Dezember 2026:
+§ 3 (`LBG40026681`), § 88 (`LBG40023402`), § 89 (`LBG40026692`), § 104 (`LBG40018992`), § 105 (`LBG40018993`), § 162 (`LBG40026696`).
 
 Zitate:
 * **§ 88 Abs 1:** „In der Zeit von 1. April bis 30. September besteht ein generelles Fütterungsverbot für Schalenwild.“
@@ -44,6 +44,16 @@ Abschussplanung wieder, ohne ihn auszulegen. Keine auslegende Entscheidung zu §
   verboten ist, sagt der Absatz nicht; das Modell antwortet dort „nicht geregelt“.
 * **Ablenkungsfütterung im Sommer:** Abs 8 nennt das Verhältnis zum Sommerverbot des Abs 1 nicht; gerechnet werden nur die
   Voraussetzungen des Abs 8.
+
+## Spannungen
+
+**Welche Zustimmung § 105 Abs 3 Satz 2 meint.** § 105 Abs 3 Satz 2: „erfolgen Kirrungen ohne schriftliche Zustimmung gemäß § 88
+Abs. 1, so hat der oder die Jagdausübungsberechtigte den Wildschaden zur Gänze zu tragen“.
+
+* § 88 Abs 1 nennt keine Zustimmung, er regelt das Fütterungsverbot und das Winterfutter.
+* Eine schriftliche Zustimmung nennt § 88 Abs 3 (Bewirtschafter beim Unterschreiten von 200 m); die Zustimmung der
+  Grundeigentümerin oder des Grundeigentümers zu Kirrungen verlangt § 89 Abs 1, ohne Schriftform. Welche gemeint ist, sagt der
+  Text nicht; die Rechtsfolge rechnet `Wildschaden` mit der Eingabe, ob schriftlich zugestimmt wurde.
 
 ## Lesarten
 

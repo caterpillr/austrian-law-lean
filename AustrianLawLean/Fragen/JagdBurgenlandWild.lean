@@ -20,7 +20,7 @@ open BgldJagdG.Betreten in
 /-- **Frage:** Sie wollen im Burgenland abseits der Wege durch ein Jagdgebiet spazieren, ohne Waffe oder Falle. Verbietet Ihnen das
     Jagdrecht das an einem gewöhnlichen Tag?
     **Antwort:** Nein, das Gehen allein ist nicht verboten. Verboten ist es abseits öffentlicher oder allgemein als Verbindung benützter
-    Wege mit Gewehr, Fallen oder Fanggeräten. Das Wild dürfen Sie dabei aber nicht verfolgen oder beunruhigen. Anders ist es in einem gesperrten
+    Wege mit Gewehr, Fallen oder Fanggeräten, und das Wild dürfen Sie dabei nicht verfolgen oder beunruhigen. Anders ist es in einem gesperrten
     Wildschutzgebiet und während einer Treib-, Riegel- oder Drückjagd. Ob Sie den Grund betreten dürfen, richtet sich außerdem nach
     anderen Regeln, etwa dem Forstrecht und dem Eigentum. (§§ 100 Abs 1 und 101 Abs 1 Bgld. Jagdgesetz 2017) -/
 theorem frage_spazieren_abseits : durchstreifenVerboten ⟨false, false, false, false⟩ = false := by decide
