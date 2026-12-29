@@ -91,10 +91,14 @@ inductive BlattT where
   | eintritt
   deriving DecidableEq, Repr
 
-/-- Die Fragen nach dem Lebensgefährten, die vor allem anderen gestellt werden, wenn er einer ist (Bild 1b). -/
+/-- Die Frage nach der Ablehnung binnen 14 Tagen; danach `weiter`. -/
+def ablehnFrage (weiter : Baum LageT BlattT) : Baum LageT BlattT :=
+  nurJa "verz" "Haben Sie dem Vermieter\nbinnen 14 Tagen gesagt\noder geschrieben, dass\nSie nicht bleiben?" (fun l => l.verzichtet = .ja) "NOR40080536" (linkE `ablehnung_verhindert_eintritt) (.blatt .verzichtet) weiter
+
+/-- Die letzten Fragen für alle außer Lebensgefährten: betreute Seniorenwohnung (nur Kinder und Enkel), dann die Ablehnung. -/
 def rest (weiter : Baum LageT BlattT) : Baum LageT BlattT :=
   nurJa "senior" "Sind Sie Kind oder Enkel\nund es war eine betreute\nSeniorenwohnung (Mieter\nbeim Vertrag schon 60)?" (fun l => l.senioren = .ja && l.verhaeltnis = .verwandterAbsteigend) "NOR40080536" (linkE `seniorenwohnung_absteigende_ausgeschlossen) (.blatt .ausgeschlossen)
-    (nurJa "verz" "Haben Sie dem Vermieter\nbinnen 14 Tagen gesagt\noder geschrieben, dass\nSie nicht bleiben?" (fun l => l.verzichtet = .ja) "NOR40080536" (linkE `ablehnung_verhindert_eintritt) (.blatt .verzichtet) weiter)
+    (ablehnFrage weiter)
 
 def haushaltFragen (weiter : Baum LageT BlattT) : Baum LageT BlattT :=
   sicherNein "haus" "Haben Sie bis zuletzt\nmit dem Verstorbenen in\nder Wohnung gelebt? (Ein\nSpitalsaufenthalt\nbeendet das meist\nnicht.)" LageT.haushalt "NOR40080536" (linkE `eintritt_braucht_wohnbeduerfnis_und_haushalt) (.blatt .keinHaushalt)
@@ -117,7 +121,7 @@ def geltungKern (weiter : Baum LageT BlattT) : Baum LageT BlattT :=
 def lgBaum : Baum LageT BlattT :=
   sicherNein "drei" "Haben Sie mindestens\ndrei Jahre in der\nWohnung zusammengelebt,\noder sind Sie gemeinsam\neingezogen?" LageT.dreiJahre "NOR40080536" (linkE `istLebensgefaehrte) (.blatt .keinKreis)
     (sicherNein "wirt" "Haben Sie wie ein\nEhepaar zusammen\ngewirtschaftet\n(Alltagskosten\ngemeinsam)?" LageT.wirtschaft "NOR40080536" (linkE `istLebensgefaehrte) (.blatt .keinKreis)
-      (rest (.blatt .eintritt)))
+      (ablehnFrage (.blatt .eintritt)))
 
 /-- Der ganze Baum aus den Bildern 1, 2 und 2b. -/
 def eintrittBaum : Baum LageT BlattT := geltungKern (kreisFragen lgBaum)
@@ -128,7 +132,7 @@ def BlattT.kasten : BlattT → Kasten
   | .nichtHier => ⟨"t-nichthier", "Offen: Dieses Bild passt\ndann nicht. Wer selbst\nim Vertrag steht, bleibt\nMieter. Nach dem Tod von\nUntermietern gibt es\nkeinen Eintritt. Lassen\nSie klären, wer kündigen\ndarf.", .ende, "NOR40080536", linkE `eintrittsfrage⟩
   | .weiter => ⟨"t-weiter", "Weiter mit Bild 2: Darf\nich bleiben?", .ende, "NOR40080536", linkE `eintrittsberechtigt⟩
   | .ausnahme => ⟨"t-ausnahme", "Offen: Gilt eine\nAusnahme, gibt es keinen\nEintritt; Erben und\nVermieter können\nkündigen. Gilt keine,\nsind Sie von selbst\nMieter und haften.\nWollen Sie das nicht:\nbinnen 14 Tagen ab dem\nTod dem Vermieter sagen\n(Nachweis). Sofort\nberaten lassen.", .ende, "NOR12018846", linkT⟩
-  | .keinKreis => ⟨"t-kreis", "Sie treten nicht ein.\nTritt niemand sonst ein,\ngeht der Vertrag an die\nErben; der Vermieter\nkann über das Gericht\nkündigen. Im Zweifel\nbinnen 14 Tagen\nablehnen. Nichts\nunterschreiben.", .ende, "NOR40080536", linkE `eintrittsberechtigt⟩
+  | .keinKreis => ⟨"t-kreis", "Sie treten nicht ein.\nTritt niemand sonst ein,\ngeht der Vertrag an die\nErben; der Vermieter\nkann über das Gericht\nkündigen. Nichts\nunterschreiben. Wollen\nSie nicht bleiben:\ntrotzdem binnen 14 Tagen\nablehnen.", .ende, "NOR40080536", linkE `eintrittsberechtigt⟩
   | .keinHaushalt => ⟨"t-haushalt", "Offen: Ohne gemeinsamen\nHaushalt kein Eintritt.\nIm Zweifel beraten\nlassen; wollen Sie nicht\nbleiben, trotzdem binnen\n14 Tagen ablehnen.", .ende, "NOR40080536", linkE `eintritt_braucht_wohnbeduerfnis_und_haushalt⟩
   | .keinBedarf => ⟨"t-bedarf", "Offen: Ohne dringendes\nWohnbedürfnis kein\nEintritt. Prüfen Sie, ob\ndie andere Wohnung\nwirklich gesichert und\nzumutbar ist. Wollen Sie\nnicht bleiben: trotzdem\nbinnen 14 Tagen\nablehnen.", .ende, "NOR40080536", linkE `eintritt_braucht_wohnbeduerfnis_und_haushalt⟩
   | .lgBild => ⟨"t-lg", "Weiter mit Bild 2b:\nLebensgefährten.", .ende, "NOR40080536", linkE `istLebensgefaehrte⟩
@@ -167,9 +171,9 @@ def mieteBaum : Baum LageM BlattM :=
 def BlattM.kasten : BlattM → Kasten
   | .keineErhoehung => ⟨"e-keine", "Wegen des Eintritts oder\nder Abtretung darf der\nVermieter nicht erhöhen.\nDie Wertsicherung laut\nVertrag gilt weiter.", .ende, "NOR40080544", linkB⟩
   | .gleich => ⟨"e-gleich", "Die Miete bleibt.\nErhöhen darf er erst,\nwenn Ehe- oder\nPartnerperson und\nLebensgefährte\nausgezogen sind und\nKinder ausgezogen oder\nvolljährig geworden\nsind.", .ende, "NOR40080544", linkB⟩
-  | .eigeneGrenze => ⟨"e-gbv", "Offen: Bei\nGenossenschaften gilt\neine eigene Grenze, die\nauch höher sein kann.\nEin Verlangen prüfen\nlassen; Einspruch beim\nGericht oder\nSchlichtungsstelle\nbinnen 3 Jahren ab dem\nSchreiben.", .ende, "NOR40244831", linkGeltung⟩
+  | .eigeneGrenze => ⟨"e-gbv", "Offen: Bei\nGenossenschaften gilt\neine eigene Grenze, die\nauch höher sein kann.\nEin Verlangen prüfen\nlassen; Einspruch bei\nGericht oder\nSchlichtungsstelle\nbinnen 3 Jahren ab dem\nSchreiben.", .ende, "NOR40244831", linkGeltung⟩
   | .ersatz => ⟨"e-ersatz", "Offen: Solange der\nErsatz offen ist, darf\ner nicht anheben.\nBeraten lassen.", .ende, "NOR40080544", linkB⟩
-  | .erhoehung => ⟨"e-hoch", "Offen: Er darf anheben\n(auch bis 3 Jahre\nrückwirkend), bis zur\nzulässigen Miete,\nhöchstens 4,51 € je m²\n(Stand 2026), nur wenn\ndie alte Miete niedriger\nist, mit schriftlichem\nVerlangen. Prüfen; zu\nhoch: binnen 3 Jahren ab\ndem Schreiben beim\nGericht oder\nSchlichtungsstelle.", .ende, "NOR40080544", linkB⟩
+  | .erhoehung => ⟨"e-hoch", "Offen: Er darf anheben\n(auch bis 3 Jahre\nrückwirkend), bis zur\nzulässigen Miete,\nhöchstens 4,51 € je m²\n(Stand 2026), nur wenn\ndie alte Miete niedriger\nist, mit schriftlichem\nVerlangen. Prüfen; zu\nhoch: binnen 3 Jahren ab\ndem Schreiben bei\nGericht oder\nSchlichtungsstelle.", .ende, "NOR40080544", linkB⟩
 
 /-! ## Drittes Bild: Zu Lebzeiten weitergeben -/
 
@@ -318,8 +322,8 @@ theorem nachfolge_jedes_blatt :
     [({ imKreis := .nein } : LageT), { haushalt := .nein }, { wohnbeduerfnis := .nein }, { verhaeltnis := .lebensgefaehrte },
       { senioren := .ja, verhaeltnis := .verwandterAbsteigend }, { verzichtet := .ja }, {}].map (auswerten · eintrittBildBaum) =
         [.keinKreis, .keinHaushalt, .keinBedarf, .lgBild, .ausgeschlossen, .verzichtet, .eintritt] ∧
-    [({ dreiJahre := .nein } : LageT), { senioren := .ja, verhaeltnis := .verwandterAbsteigend }, { verzichtet := .ja }, {}].map (auswerten · lgBaum) =
-        [.keinKreis, .ausgeschlossen, .verzichtet, .eintritt] ∧
+    [({ dreiJahre := .nein } : LageT), { wirtschaft := .nein }, { verzichtet := .ja }, {}].map (auswerten · lgBaum) =
+        [.keinKreis, .keinKreis, .verzichtet, .eintritt] ∧
     [({ altvertrag := .nein } : LageM), { naheGenannt := .ja }, { gbv := .ja }, { gbv := .nein, ersatzOffen := .ja }, { gbv := .nein }].map (auswerten · mieteBaum) =
         [.keineErhoehung, .gleich, .eigeneGrenze, .ersatz, .erhoehung] ∧
     [({ zieht := .nein } : LageA), { }, { litC := .nein, voll := .ja, verhaeltnis := .ehegatte, dauer := .ja }, { litC := .nein, voll := .ja, verhaeltnis := .ehegatte },

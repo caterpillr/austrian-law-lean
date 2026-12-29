@@ -70,3 +70,12 @@ die Wohnung vorher weiterzugeben (Kündigungsgefahr).
   des § 13 Abs 6 die Deckelung nicht gilt. Das Bild nennt keinen Betrag.
 * „Bekanntgeben“ binnen 14 Tagen heißt nach eigener Auslegung: rechtzeitiger Zugang (keine Entscheidung gefunden).
 * Höhe der Mietminderung und Verjährung der Rückforderung: nicht geklärt.
+
+## Kontrolle vor dem PR
+
+* Alle Bilder, Seitentexte und Modelländerungen gegen das Review gelesen. Drei Korrekturen in `MRG/DiagrammNachfolge.lean`:
+  * Kasten „Sie treten nicht ein“: „Im Zweifel binnen 14 Tagen ablehnen“ hätte auch Leute, die bleiben wollen, zum Ablehnen gebracht. Jetzt: „Wollen Sie nicht bleiben: trotzdem binnen 14 Tagen ablehnen.“
+  * Bild 2b fragt Lebensgefährten nicht mehr, ob sie Kind oder Enkel sind (`ablehnFrage` statt `rest`); die Vergleichssätze mit dem Modell gelten unverändert.
+  * „bei Gericht“ statt „beim Gericht oder Schlichtungsstelle“.
+* `origin/main` (51c371da8, PR #1546) ohne Konflikt eingemischt.
+* Danach neu gelaufen: Bau der geänderten Module, ihrer direkten Verwender und aller Bild-Module (ohne `Fragen.lean` und `Aenderungen.lean`), 68 von 68 Prüfungen, `dot_export.sh --pruefen`, `module_erzeugen.py --pruefen`, `vorpruefung.py` (dieselben 5 Hinweise). Keine neue Mutation.
