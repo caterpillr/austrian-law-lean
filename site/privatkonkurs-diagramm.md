@@ -29,7 +29,6 @@ Wer seine Schulden nicht mehr bezahlen kann, kann von ihnen frei werden. Der üb
 * **Unterhalt:** Laufender Unterhalt für die Zeit nach der Eröffnung ist von Plan und Befreiung nicht erfasst.
 * **Dauer:** Zahlungsplan bis sieben Jahre Zahlungszeit. Abschöpfungsplan fünf Jahre. Den Tilgungsplan mit drei Jahren gibt es für Verbraucher nur noch bei Anträgen, die bis 16. Juli 2026 eingelangt sind.
 * **Wenn das Gehalt schon gepfändet wird:** Mit der Eröffnung enden ältere Rechte am Lohn nach einer Frist (§ 12a IO), und neu gepfändet werden kann nichts, was zur Insolvenzmasse gehört (§ 10 IO).
-* **Neue Zahlungsschwierigkeiten im Zahlungsplan:** Sie haben nach einer Mahnung nur 14 Tage für einen neuen Antrag (§ 198 IO).
 * **Während der Abtretung** gelten Pflichten, etwa zu arbeiten oder Arbeit zu suchen, Erbschaften herauszugeben und keine neuen Schulden zu machen. Verletzen Sie sie, kann das Verfahren eingestellt werden.
 * **Hilfe:** Anerkannte Schuldenberatungen beraten kostenlos und dürfen Sie vor Gericht vertreten.
 

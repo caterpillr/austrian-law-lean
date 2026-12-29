@@ -52,3 +52,9 @@ Die zwei Schulden-Bilder, die über 800 pt lagen (Schreiben, Konto), und der Pri
 * `vorpruefung.py --gegen origin/main`: 1 Hinweis aus dem Bestand (doppelte Satznamen).
 * Keine neuen Modell-Definitionen, daher keine weitere Mutation. Nichts unter `Pruefungen/` geändert.
 * Kein Vollbau, kein npm-Bau, kein Gate.
+
+## Kontrolle vor dem PR (29. Dezember 2026)
+
+* Bild 4 der Pfändung: Die Frage zum Zeitpunkt der Zahlung nennt jetzt auch das Ende der Einspruchsfrist, sonst fehlte der Fall des Zahlungsbefehls.
+* Privatkonkurs-Seite: doppelten Punkt zur 14-Tage-Frist des § 198 IO gestrichen; er steht schon bei „Zahlungsplan nicht erfüllt?“.
+* Danach neu gebaut: alle Bild-Module und die drei Fristen-Module grün, `dot_export.sh --pruefen` OK, `alle.sh` 69 Prüfungen alle 0, `vorpruefung.py` 1 Hinweis aus dem Bestand.

@@ -200,7 +200,7 @@ def wehrBaum : Baum LageWehr BlattWehr :=
     (.fragen2 "verzicht" "Hat der Gläubiger auf die\nExekution verzichtet (auch\nnur für eine Zeit)?" LageWehr.verzicht "NOR40234033" (linkW `klage36) .nachfragen
       (.blatt .verzicht)
       (.fragen2 "bezahlt" "Ist schon bezahlt, erlassen\noder Aufschub gewährt?" LageWehr.bezahlt "NOR40233549" (linkW `einwendung35) .nachfragen
-        (.fragen2 "danach" "Geschah das erst, als Sie es\nnicht mehr vorbringen konnten\n(nach der letzten Verhandlung;\nBescheid, Vergleich: nach ihm)?" LageWehr.danach "NOR40233549" (linkW `einwendung35) .nachfragen (.blatt .klage) (.blatt .davor))
+        (.fragen2 "danach" "Geschah das erst, als Sie es\nnicht mehr vorbringen konnten\n(nach der letzten Verhandlung\noder der Einspruchsfrist;\nBescheid, Vergleich: nach ihm)?" LageWehr.danach "NOR40233549" (linkW `einwendung35) .nachfragen (.blatt .klage) (.blatt .davor))
         (.fragen2 "vollzug" "Macht der Vollzieher\neinen Fehler?" LageWehr.vollzug "NOR40233586" (linkR `beschwerde68) .nachfragen
           (.blatt .beschwerde)
           (.fragen2 "knapp" "Können Sie gerade\nnicht zahlen?" LageWehr.knapp "NOR40233791" (linkW `einwendung35) .nachfragen (.blatt .knapp) (.blatt .nachfragen)))))
