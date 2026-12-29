@@ -8150,6 +8150,10 @@
       "hash_stand": "2026-12-29",
       "dateien": [
         "AustrianLawLean/ASVG/DachverbandRichtlinien.lean"
+      ],
+      "notiz": "NOR40275025 (ab 2030-01-01, BGBl. I Nr. 20/2025): Abs 1 Z 39 tritt außer Kraft; im Modell mit Datumsweiche.",
+      "bekannt": [
+        "NOR40275025"
       ]
     },
     {
@@ -8268,6 +8272,10 @@
       "hash_stand": "2026-12-29",
       "dateien": [
         "AustrianLawLean/ASVG/Ecard31a.lean"
+      ],
+      "notiz": "NOR40279629 (ab 2027-01-01, BGBl. I Nr. 62/2026): neuer Abs 4 (Kontrollbericht); im Modell mit Datumsweiche.",
+      "bekannt": [
+        "NOR40279629"
       ]
     },
     {
@@ -8281,6 +8289,10 @@
       "hash_stand": "2026-12-29",
       "dateien": [
         "AustrianLawLean/ASVG/Ecard31a.lean"
+      ],
+      "notiz": "NOR40279576 (ab 2027-01-01, BGBl. I Nr. 64/2026): Honorarnoten auch Zahnmedizin, eigene Einrichtungen, Ambulatorien; im Modell mit Datumsweiche.",
+      "bekannt": [
+        "NOR40279576"
       ]
     },
     {

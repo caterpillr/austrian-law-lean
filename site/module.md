@@ -1075,6 +1075,7 @@
 | [`Bestattung/Uebersicht.lean`](AustrianLawLean/Bestattung/Uebersicht.lean) | Bestattung aller neun Länder im Überblick (Übersichtsseite) | `frist_oberoesterreich`, `entscheidet_tabelle`, `ogh_ohne_sicheren_willen` |
 | [`Betraege/ASVG11.lean`](AustrianLawLean/Betraege/ASVG11.lean) | Übersichtsseite Beträge: Bonusgrenzen und Höchstbeträge 2026 und 2027 (§ 299a ASVG) | `zeileBonusGrenze`, `zeileBonusHoechstens` |
 | [`Betraege/ASVG12.lean`](AustrianLawLean/Betraege/ASVG12.lean) | Übersichtsseite Beträge: Säumniszuschlag, Geldstrafe und Beitragszuschlag bei versäumter Anmeldung (§§ 111, 113, 114 ASVG) | `zeileAsvgSaeumnis` |
+| [`Betraege/ASVG18.lean`](AustrianLawLean/Betraege/ASVG18.lean) | Übersichtsseite Beträge: Höchststrafe nach § 31a Abs 6 ASVG | `zeileAsvgEcardStrafe` |
 | [`Betraege/ASVGLuecken.lean`](AustrianLawLean/Betraege/ASVGLuecken.lean) | Übersichtsseite Beträge: freie Station bei der Ausgleichszulage 2026 und 2027 (§ 292 ASVG) | `zeileFreieStation` |
 | [`Betraege/BgldJagdG.lean`](AustrianLawLean/Betraege/BgldJagdG.lean) | Übersichtsseite Beträge: Burgenland, Wild beunruhigen oder ankirren als Nichtjäger (§ 162 Bgld. JagdG) | `zeileJagdfremdBgld` |
 | [`Betraege/EUVollstrAHG.lean`](AustrianLawLean/Betraege/EUVollstrAHG.lean) | Übersichtsseite Beträge: Schwelle der Vollstreckungsamtshilfe in der EU (§ 15 Abs 3 EU-VollstrAHG) | `zeileAmtshilfeSchwelle` |

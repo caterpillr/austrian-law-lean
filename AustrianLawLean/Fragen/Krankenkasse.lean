@@ -23,7 +23,7 @@ open AustrianLawLean.ASVG
 /-! ## Welche Kasse -/
 
 /-- **Frage:** Sie sind in Österreich nach dem ASVG versichert und arbeiten im selben Job ein paar Wochen so, dass eigentlich eine andere Kasse zuständig wäre. Wechseln Sie?
-    **Antwort:** Nein. Dauert das vorübergehend nicht länger als drei Monate, bleibt Ihr bisheriger Träger zuständig (§ 26 Abs 2 ASVG). Sonst ist für die Krankenversicherung nach dem ASVG die Österreichische Gesundheitskasse zuständig. -/
+    **Antwort:** Nein. Dauert das vorübergehend nicht länger als drei Monate, bleibt Ihr bisheriger Träger zuständig (§ 26 Abs 2 ASVG). Dauert es länger, hilft diese Regel nicht; dann zählt die neue Tätigkeit. -/
 theorem frage_kurzer_wechsel :
     Traegerzustaendigkeit.abs2Haelt true ja ⟨2027, 3, 15⟩ ⟨2027, 6, 14⟩ = ja ∧
     Traegerzustaendigkeit.abs2Haelt true ja ⟨2027, 3, 15⟩ ⟨2027, 6, 15⟩ = nein ∧
@@ -31,8 +31,8 @@ theorem frage_kurzer_wechsel :
 
 /-! ## Unfallversicherung -/
 
-/-- **Frage:** Sie sind in Österreich als Bäuerin oder Bauer in der Unfallversicherung pflichtversichert. Ist die AUVA für Ihren Arbeitsunfall zuständig?
-    **Antwort:** Nein, in der Regel die Sozialversicherungsanstalt der Selbständigen. Für die Teilversicherung nach § 8 Abs 1 Z 3 lit h, i und l gilt das nicht. Einen Anspruch gegen den falschen Träger können Sie nicht durchsetzen (§ 28 ASVG). -/
+/-- **Frage:** Sie sind in Österreich als Bäuerin oder Bauer pflichtversichert und verunglücken auf Ihrem Hof. Ist die AUVA für den Arbeitsunfall zuständig?
+    **Antwort:** Nein, in der Regel die Sozialversicherungsanstalt der Selbständigen. Für Schüler, Studierende und Kinder im letzten Kindergartenjahr, die nur deshalb teilversichert sind, gilt das nicht. Ein Antrag bei der falschen Anstalt wird weitergeleitet und wahrt den Tag (§ 361 Abs 4 ASVG). Klagen müssen Sie gegen die zuständige Anstalt. Wenn Sie nebenbei angestellt sind und dort verunglücken, ist es anders. -/
 theorem frage_unfall_landwirt :
     Traegerzustaendigkeit.uvTraeger (.bsvgPflicht false) = some .svs ∧
     Traegerzustaendigkeit.uvTraeger (.bsvgPflicht true) = some .auva ∧
@@ -41,7 +41,7 @@ theorem frage_unfall_landwirt :
 /-! ## Medikamente außerhalb des Erstattungskodex -/
 
 /-- **Frage:** Ihr Medikament steht in Österreich nicht im Erstattungskodex. Kann die Kasse trotzdem zahlen?
-    **Antwort:** Ja, im begründeten Einzelfall: Die Behandlung muss aus zwingenden therapeutischen Gründen nötig sein und darf mit Medikamenten aus dem Kodex nicht möglich sein. Es braucht dann die Bewilligung des ärztlichen Dienstes (§ 30b Abs 1 Z 4 ASVG). Ist das Mittel nicht notwendig, zahlt die Kasse nicht. Sonst ist es ohne diese Gründe offen, denn die Gerichte sehen den Kodex nicht als Grenze des Anspruchs auf notwendige Heilmittel. -/
+    **Antwort:** Ja, im begründeten Einzelfall: Die Behandlung muss aus zwingenden therapeutischen Gründen nötig sein und darf mit Medikamenten aus dem Kodex nicht möglich sein. Es braucht dann die Bewilligung des ärztlichen Dienstes (§ 30b Abs 1 Z 4 ASVG). Ist das Mittel nicht notwendig, zahlt die Kasse nicht. Fehlen diese Gründe, ist es offen: Die Gerichte sehen den Kodex nicht als Grenze des Anspruchs auf notwendige Heilmittel. -/
 theorem frage_ausserhalb_kodex :
     Erstattungsfaehigkeit30b.ausserhalbDesKodex ja ja ja = ja ∧
     Erstattungsfaehigkeit30b.bewilligungAusserhalb false = ja ∧
@@ -59,12 +59,15 @@ theorem frage_ecard_entgelt :
 
 /-! ## Foto auf der e-card -/
 
-/-- **Frage:** Braucht Ihre neue e-card in Österreich ein Foto?
-    **Antwort:** Ja, wenn Sie mindestens 14 Jahre alt sind, außer eine Verordnung nimmt Sie aus gesundheitlichen Gründen aus. Liegt noch kein Foto bei Pass, Führerschein oder anderen Registern vor, müssen Sie selbst eines bringen: österreichische Staatsbürger zum Beispiel bei der Kasse, andere bei der Landespolizeidirektion (§ 31a Abs 8 und 9 ASVG). -/
+/-- **Frage:** Braucht Ihre neue e-card in Österreich ein Foto, und müssen Sie eines bringen?
+    **Antwort:** Ab 14 kommt ein Foto auf die Karte. Liegt eines bei Pass, E-ID, Führerschein oder Fremdenregister vor, wird dieses verwendet. Sonst müssen Sie eines bringen (österreichische Staatsbürger zum Beispiel bei der Kasse, andere bei der Landespolizeidirektion). Befreit sind Sie, wenn Sie bis 2031 im Jahr der Ausgabe 70 werden oder schon sind, oder wenn es Ihnen aus schweren gesundheitlichen Gründen nicht möglich ist, etwa mit Pflegegeld ab Stufe 4 oder im Krankenhaus (§ 31a Abs 8, 9 und 12 ASVG, § 2 der Verordnung BGBl. II Nr. 231/2019). -/
 theorem frage_ecard_foto :
-    Ecard31a.lichtbildNoetig ⟨2027, 1, 1⟩ 14 nein = ja ∧
+    Ecard31a.lichtbildNoetig ⟨2027, 1, 1⟩ 14 none nein = ja ∧
+    Ecard31a.lichtbildNoetig ⟨2027, 1, 1⟩ 75 (some .passbehoerden) ja = ja ∧
     Ecard31a.beibringungspflicht none 14 nein = ja ∧
+    Ecard31a.beibringungspflicht none 75 (Ecard31a.befreitVomBeibringen ⟨2027, 1, 1⟩ 1952 nein) = nein ∧
+    Ecard31a.gesundheitlichBefreit ⟨4, false, none, nein⟩ ⟨2027, 1, 1⟩ = ja ∧
     Ecard31a.beibringungsstelle true = .sozialversicherungstraeger ∧
-    Ecard31a.beibringungsstelle false = .landespolizeidirektion := by decide
+    Ecard31a.beibringungsstelle false = .landespolizeidirektion := by decide +kernel
 
 end AustrianLawLean.Fragen.Krankenkasse

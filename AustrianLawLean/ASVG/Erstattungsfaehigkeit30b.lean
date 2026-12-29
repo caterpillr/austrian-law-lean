@@ -29,8 +29,9 @@ gelesen), VfGH (‚ASVG §30b‘: 2), VwGH (‚ASVG §30b‘: 0).
 * **OGH 10ObS75/06m** (2006, `ECLI:AT:OGH0002:2006:010OBS00075.06M.0627.000`): Auch der Erstattungskodex schränkt den Anspruch
   auf notwendige Heilmittel nicht ein (dort mit Verweis auf 10 ObS 12/06x und 10 ObS 22/06t); ein im Kodex stehendes Mittel,
   das wirkte, schloss den Ersatz des teureren Mittels aus.
-* **OGH 10ObS104/12k** (2012, `ECLI:AT:OGH0002:2012:010OBS00104.12K.1023.000`): Die Pflicht zur ärztlichen Bewilligung bei
-  Mitteln außerhalb des Kodex sei grundsätzlich gesetzlich verankert. Dort zu § 31 Abs 3 Z 12 (alt), gleicher Wortlaut.
+* **OGH 10ObS104/12k** (2012, `ECLI:AT:OGH0002:2012:010OBS00104.12K.1023.000`): Der OGH selbst (Pkt 1, `ECLI:AT:OGH0002:2012:010OBS00104.12K.1023.000`): »auf Kosten der Sozialversicherung nur nach ärztlicher Bewilligung des ärztlichen (vormals chef- und kontrollärztlichen) Dienstes der Sozialversicherungsträger verschrieben werden«.
+  So für Arzneispezialitäten außerhalb des Kodex. Das Fehlen der Bewilligung kostet den Anspruch auf eine notwendige Leistung
+  aber nicht. Dort zu § 31 Abs 3 Z 12 (alt), gleicher Wortlaut.
 * **OGH 2Ob67/26f** (7. 10. 2026, `ECLI:AT:OGH0002:2026:0020OB00067.26F.1007.000`): Der Kodex regelt die Abgabe auf Kosten der
   Kassen nicht abschließend; außerhalb wird bei zwingenden therapeutischen Gründen erstattet. Der Fall selbst betrifft die
   Preisgrenze des § 351c Abs 9a.
@@ -66,6 +67,8 @@ offen (`ausserhalbDesKodex`).
 
 ## Nicht modelliert
 
+* Was der Versicherte gegen eine verweigerte Bewilligung tun kann (Kostenersatz beantragen, Leistungsklage beim Sozialgericht,
+  so RS0115257 zur Hauskrankenpflege), ist nicht modelliert.
 * @nicht-modelliert 10008147/p30b/abs1/z4/satz2: Ordnung nach ATC-Code.
 * @nicht-modelliert 10008147/p30b/abs1/z4/satz3: Einleitung zur Zuordnung zu den Bereichen.
 * @nicht-modelliert 10008147/p30b/abs1/z4/lita/satz1: Befristete Zuordnung zum roten Bereich; die Aufnahme rechnet `ASVG.Erstattungskodex351c.aufnahmeRot`.

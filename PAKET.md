@@ -93,7 +93,7 @@ Die Schlussbestimmungen des eigenen Gesetzes nach Befristungen, Außerkrafttrete
   wenn es die Bestimmung nicht gab (der RIS-Geltungsbeginn ist oft nur die älteste Fassung): sonst `offen` oder
   Vorfassung rechnen. Gab es sie nicht, das eigens ausgeben.
 * Vorfassungen einzeln und Absatz für Absatz vergleichen; Bekanntes rechnen, Unbelegtes `offen`; vor dem ältesten
-  gelesenen Stand keine Antwort. Künftige, schon kundgemachte Fassungen beachten. Verschiebt eine Verordnung ein
+  gelesenen Stand keine Antwort. Künftige, schon kundgemachte Fassungen beachten. Verweist das Gesetz für Ausnahmen auf eine Verordnung, diese lesen; sonst `offen`. Verschiebt eine Verordnung ein
   Inkrafttreten, prüfen, welche Paragraphen sie nennt.
 * Valorisierte Beträge mit Geltungstag, aus der Kundmachung, nie selbst hochgerechnet (dann Parameter); Grundbetrag und
   geltender Wert getrennt. ‚Nicht gefunden‘ ist nicht ‚gibt es nicht‘.

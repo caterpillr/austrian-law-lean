@@ -1,3 +1,4 @@
+import AustrianLawLean.AngG.Aufloesung19
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
 
@@ -39,14 +40,13 @@ Rechtssatz (gelesen). VfGH zu ‚ASVG §23‘: 11 Treffer (davon G 95/2021 geles
 
 ## Spannungen
 
-### § 28 Z 2 lit f: Tätigkeiten nach § 176 Abs 1 Z 7
+**Reine Wortlautfragen**
 
-**Art:** Ergänzung
-**Wortlaut:** „jedoch nur, wenn es sich nicht um Tätigkeiten als Mitglied einer der dort genannten Körperschaften
-(Vereinigungen) handelt und diese Personen in der Zusatzversicherung nach § 22a versichert sind“
-**Rechtsprechung:** nicht abgefragt unter § 28 lit f; keine Entscheidung gelesen.
-**Modell:** Zwei Lesarten (beides zusammen verlangt: kein Mitglied und Zusatzversicherung; oder nur die Kombination aus
-Mitglied und Zusatzversicherung schließt aus). Wo sie auseinandergehen, ist die Zuständigkeit offen (`svsBeiTaetigkeit`).
+* **§ 28 Z 2 lit f, Tätigkeiten nach § 176 Abs 1 Z 7:** „jedoch nur, wenn es sich nicht um Tätigkeiten als Mitglied einer der
+  dort genannten Körperschaften (Vereinigungen) handelt und diese Personen in der Zusatzversicherung nach § 22a versichert sind“.
+  Lesart A verlangt beides (kein Mitglied und Zusatzversicherung), Lesart B schließt nur die Verbindung aus. Grammatisch liegt A
+  näher; da § 22a aber nur Mitglieder versichert (Abs 1 Z 1 bis 3, Abs 3 Satz 2), ist A praktisch leer. Das Modell lässt die
+  Fälle, in denen die Lesarten auseinandergehen, offen (`svsBeiTaetigkeit`). Entscheidungen zu lit f sind nicht gelesen.
 
 ## Befunde
 
@@ -57,12 +57,15 @@ Mitglied und Zusatzversicherung schließt aus). Wo sie auseinandergehen, ist die
 
 ## Annahmen
 
-* Dauer ‚nicht länger als drei Monate‘: gerechnet wird mit Monaten vom Beginn an; der letzte Tag ist der Vortag desselben
-  Monatstags drei Monate später (Beginn mitgezählt, **Lesart**).
+* Dauer ‚nicht länger als drei Monate‘: Monate vom Beginn an, Beginn mitgezählt: der letzte Tag ist der Vortag desselben
+  Monatstags drei Monate später, fehlt dieser Tag, der letzte Tag des Monats (§ 902 Abs 2 ABGB, **Lesart**;
+  `AngG.Aufloesung19.monateLetzterTag`).
 * vorbehalt bei § 29 Abs 1: Weiterversicherung (§ 17 Abs 3) oder Leistungszugehörigkeit (§ 245) greifen; dann rechnet das
   Modell nicht, welche Anstalt zuständig ist.
-* svsNachAbisC: die Sozialversicherungsanstalt der Selbständigen ist nach § 28 Z 2 lit a bis c zuständig, soweit lit f und i
-  das verlangen.
+* svsNachAbisC (lit f): die Sozialversicherungsanstalt der Selbständigen ist für die Person nach § 28 Z 2 lit a bis c zur
+  Unfallversicherung zuständig.
+* svsKvUvPv (lit i): sie ist für die Person nach § 28 Z 2 lit a bis c in Verbindung mit § 3 SVSG zur Kranken-, Unfall- oder
+  Pensionsversicherung sachlich zuständig.
 
 ## Nicht modelliert
 
@@ -81,7 +84,8 @@ Mitglied und Zusatzversicherung schließt aus). Wo sie auseinandergehen, ist die
 * @nicht-modelliert 10008147/p29/abs2/satz1: Einleitungssatz.
 
 Mutationsprüfung (`tools/mutiere.py`): 108 von 109 gültigen Mutanten getötet (ein Überlebender war eine fehlende Probe und ist
-ergänzt). Gleichwertig: Ziffer 1 statt 0 in den Probedaten grund (Z 1 ist nicht ausgenommen).
+ergänzt). Gleichwertig: Ziffer 1 statt 0 in den Probedaten grund (Z 1 ist nicht ausgenommen). Die nach dem Review geänderten
+Funktionen erneut geprüft, alle 16 gültigen getötet.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -131,8 +135,8 @@ def krankenanstaltBetriebspflicht (betriebAm30Juni1994 : Bool) : Wertung := if b
 
 example : krankenanstaltBetriebspflicht true = ja ∧ krankenanstaltBetriebspflicht false = offen := by decide
 
-/-- Letzter Tag der drei Monate ab `beginn` (Beginn mitgezählt). -/
-def letzterTagDreiMonate (beginn : Datum) : Datum := (beginn.plusMonate 3).vortag
+/-- Letzter Tag der drei Monate ab `beginn` (Beginn mitgezählt; fehlt der Tag im Zielmonat, dessen letzter Tag). -/
+def letzterTagDreiMonate (beginn : Datum) : Datum := AngG.Aufloesung19.monateLetzterTag beginn 3
 
 /-- § 26 Abs 2: Hält die vorübergehende andere Beschäftigung die Zuständigkeit des bisherigen Trägers? nein heißt nur, dass Abs 2
     nicht hilft; welcher Träger dann zuständig ist, sagt er nicht.
@@ -149,6 +153,10 @@ def ausbildungKvTraeger (ausbildungsleistung : Bool) (zuletzt : Traeger) : Optio
 example : abs2Haelt true ja ⟨2027, 3, 15⟩ ⟨2027, 6, 14⟩ = ja ∧ abs2Haelt true ja ⟨2027, 3, 15⟩ ⟨2027, 6, 15⟩ = nein ∧
     abs2Haelt false ja ⟨2027, 3, 15⟩ ⟨2027, 4, 1⟩ = nein ∧ abs2Haelt true offen ⟨2027, 3, 15⟩ ⟨2027, 4, 1⟩ = offen ∧
     abs2Haelt true nein ⟨2027, 3, 15⟩ ⟨2027, 4, 1⟩ = nein := by decide +kernel
+
+/- Monatsende: Beginn 30. 11. 2026 hält bis 28. 2. 2027, Beginn 31. 1. 2027 bis 30. 4. 2027. -/
+example : abs2Haelt true ja ⟨2026, 11, 30⟩ ⟨2027, 2, 28⟩ = ja ∧ abs2Haelt true ja ⟨2026, 11, 30⟩ ⟨2027, 3, 1⟩ = nein ∧
+    abs2Haelt true ja ⟨2027, 1, 31⟩ ⟨2027, 4, 30⟩ = ja ∧ abs2Haelt true ja ⟨2027, 1, 31⟩ ⟨2027, 5, 1⟩ = nein := by decide +kernel
 
 example : ausbildungKvTraeger true .bvaeb = some .bvaeb ∧ ausbildungKvTraeger false .bvaeb = none := by decide
 
@@ -187,7 +195,7 @@ inductive UvKreis where
   /-- lit h: Organe und Mitglieder von Kollektivorganen der Kammern und Berufsvereinigungen. -/
   | kammerorgan
   /-- lit i: nach § 8 Abs 1 Z 3 lit c Teilversicherte in einer Rehabilitations- oder Vorsorgeeinrichtung. -/
-  | teil8Z3cInEinrichtung (inEinrichtung svsNachAbisC : Bool)
+  | teil8Z3cInEinrichtung (inEinrichtung svsKvUvPv : Bool)
   /-- lit j: nach § 8 Abs 1 Z 3 lit j Teilversicherte. -/
   | teil8Z3j
   /-- lit k: nach § 19 Abs 1 Z 1 und 2 Selbstversicherte und nach § 20 Abs 1 Höherversicherte. -/
@@ -261,6 +269,10 @@ example : uvTraeger .sonstige = some .auva ∧ uvTraeger (.bsvgPflicht false) = 
     uvTraeger .selbstOderHoeher = some .svs := by decide
 
 example : svsZustaendig (.taetigkeit 7 true false true) = ja ∧ svsZustaendig (.taetigkeit 7 true true false) = offen := by decide
+
+/- Wer gewerblich nur kranken- und pensionsversichert ist (SVS nach lit i zuständig) und in einer Reha-Einrichtung liegt, gehört
+   zur SVS. -/
+example : uvTraeger (.teil8Z3cInEinrichtung true true) = some .svs := by decide
 
 /-- **Satz:** Ist niemand aus § 28 Z 2 betroffen, ist die AUVA zuständig, und nie die Gesundheitskasse. -/
 theorem asvg_auva_ausser_z2 :

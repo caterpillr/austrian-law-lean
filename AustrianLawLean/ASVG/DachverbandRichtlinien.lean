@@ -9,6 +9,8 @@ Fassung: RIS, geltende Fassung am 29. Dezember 2026, CC BY 4.0, ASVG (Gesetzesnu
 (`NOR40269462`), § 30b (`NOR40259062`), § 30c (`NOR40250349`), § 30d (`NOR40264334`), § 31 (`NOR40210885`).
 Die Schlussbestimmung § 809 Abs 4 (Obergrenze der Rezeptgebühren) ist in `ASVG.RezeptgebuehrAufwertung` gerechnet.
 
+Künftig, ab 1. Jänner 2030: § 30a (`NOR40275025`), ohne Abs 1 Z 39.
+
 Geltung: die am 29. Dezember 2026 geltende Fassung; frühere Tage (§ 31 alt, Hauptverband) sind nicht gerechnet.
 
 Zitate:
@@ -94,6 +96,7 @@ gelesen), VfGH (‚ASVG §30‘: 3, §30a: 1, §30b: 2; G 78/2019 und G 105/2025
 
 Mutationsprüfung (`tools/mutiere.py`): alle 105 gültigen Mutanten getötet (ein Überlebender in `zuwendungenUnterDeckel` durch
 die Probe mit 2 500 und 2 501 ergänzt). `verbindlichAb` hat keinen gültigen Mutanten; die Beispiele zu `verbindlichAm` prüfen sie.
+Die nach dem Review geänderten Funktionen erneut geprüft, alle 46 gültigen getötet.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -107,6 +110,9 @@ namespace AustrianLawLean.ASVG.DachverbandRichtlinien
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung
 open AustrianLawLean.Grundlagen.Wertung.Wertung
+
+/-- Stand der Beispiele. -/
+private def heute : Datum := ⟨2026, 12, 29⟩
 
 /-! ## Verbindlichkeit -/
 
@@ -124,6 +130,9 @@ inductive Adressat where
   | gericht
   deriving DecidableEq, Repr
 
+/-- § 30a Abs 1 Z 39 tritt mit Ablauf des 31. Dezember 2029 außer Kraft (`NOR40275025`, BGBl. I Nr. 20/2025). -/
+def z39Gilt (tag : Datum) : Bool := tag.le ⟨2029, 12, 31⟩
+
 /-- § 30 Abs 3, § 30a Abs 1 Z 9, 12 und 39: Bindet die Richtlinie nach Z ziffer den Adressaten? offen, wo weder der Text noch
     die gelesene Rechtsprechung es sagt.
     @key p30/abs3
@@ -131,25 +140,27 @@ inductive Adressat where
     @key p30a/abs1/z12
     @key p30a/abs1/z39
     @key p30a/abs1/z24 -/
-def verbindlichFuer (ziffer : Nat) : Adressat → Wertung
+def verbindlichFuer (tag : Datum) (ziffer : Nat) : Adressat → Wertung
   | .versicherungstraeger => ja
   | .vertragspartner => if ziffer = 9 ∨ ziffer = 12 then ja else offen
-  | .apotheke => if ziffer = 39 then ja else offen
+  | .apotheke => if ziffer = 39 ∧ z39Gilt tag then ja else offen
   | .versicherte => if ziffer = 24 then nein else offen
   | .gericht => if ziffer = 24 then nein else offen
 
-example : verbindlichFuer 9 .vertragspartner = ja ∧ verbindlichFuer 12 .vertragspartner = ja ∧
-    verbindlichFuer 39 .vertragspartner = offen ∧ verbindlichFuer 39 .apotheke = ja ∧ verbindlichFuer 9 .apotheke = offen ∧
-    verbindlichFuer 24 .versicherte = nein ∧ verbindlichFuer 24 .gericht = nein ∧ verbindlichFuer 15 .versicherte = offen ∧
-    verbindlichFuer 15 .gericht = offen ∧ verbindlichFuer 24 .versicherungstraeger = ja := by decide
+example : verbindlichFuer heute 9 .vertragspartner = ja ∧ verbindlichFuer heute 12 .vertragspartner = ja ∧
+    verbindlichFuer heute 39 .vertragspartner = offen ∧ verbindlichFuer heute 39 .apotheke = ja ∧
+    verbindlichFuer ⟨2029, 12, 31⟩ 39 .apotheke = ja ∧ verbindlichFuer ⟨2030, 1, 1⟩ 39 .apotheke = offen ∧
+    verbindlichFuer heute 9 .apotheke = offen ∧ verbindlichFuer heute 24 .versicherte = nein ∧
+    verbindlichFuer heute 24 .gericht = nein ∧ verbindlichFuer heute 15 .versicherte = offen ∧
+    verbindlichFuer heute 15 .gericht = offen ∧ verbindlichFuer heute 24 .versicherungstraeger = ja := by decide
 
 /-- **Satz (Träger):** Jede Richtlinie bindet die Träger des Dachverbands. -/
-theorem asvg_richtlinien_traeger_gebunden (ziffer : Nat) : verbindlichFuer ziffer .versicherungstraeger = ja := rfl
+theorem asvg_richtlinien_traeger_gebunden (tag : Datum) (ziffer : Nat) : verbindlichFuer tag ziffer .versicherungstraeger = ja := rfl
 
 /-- **Satz (Vertragspartner):** Nur bei den Richtlinien über die Krankenbehandlung und die Verschreibweise steht die Bindung der
     Vertragspartner im Text. -/
-theorem asvg_vertragspartner_bei_z9_z12 (ziffer : Nat) :
-    verbindlichFuer ziffer .vertragspartner = ja ↔ ziffer = 9 ∨ ziffer = 12 := by
+theorem asvg_vertragspartner_bei_z9_z12 (tag : Datum) (ziffer : Nat) :
+    verbindlichFuer tag ziffer .vertragspartner = ja ↔ ziffer = 9 ∨ ziffer = 12 := by
   unfold verbindlichFuer
   by_cases h : ziffer = 9 ∨ ziffer = 12 <;> simp [h]
 
@@ -157,9 +168,11 @@ theorem asvg_vertragspartner_bei_z9_z12 (ziffer : Nat) :
 
 /-- § 30a Abs 1 Z 9, 12, 24, 39: Richtlinien im übertragenen Wirkungsbereich; der Dachverband ist an Weisungen gebunden.
     @key p30a/abs1/z9/satz2 -/
-def uebertragenerWirkungsbereich (ziffer : Nat) : Bool := decide (ziffer = 9 ∨ ziffer = 12 ∨ ziffer = 24 ∨ ziffer = 39)
+def uebertragenerWirkungsbereich (tag : Datum) (ziffer : Nat) : Bool :=
+  decide (ziffer = 9 ∨ ziffer = 12 ∨ ziffer = 24) || (decide (ziffer = 39) && z39Gilt tag)
 
-example : [8, 9, 12, 13, 24, 39, 40].map uebertragenerWirkungsbereich = [false, true, true, false, true, true, false] := by decide
+example : [8, 9, 12, 13, 24, 39, 40].map (uebertragenerWirkungsbereich heute) = [false, true, true, false, true, true, false] ∧
+    uebertragenerWirkungsbereich ⟨2030, 1, 1⟩ 39 = false ∧ uebertragenerWirkungsbereich ⟨2030, 1, 1⟩ 9 = true := by decide
 
 /-- § 30a Abs 1 Z 9 Satz 4 und Z 12: Die Richtlinien dürfen den Zweck der Krankenbehandlung (den Heilzweck) nicht gefährden.
     Die Beurteilung der Gefährdung ist eine Wertung.
@@ -171,21 +184,31 @@ def inhaltlichZulaessig (gefaehrdetZweck : Wertung) : Wertung :=
 
 example : inhaltlichZulaessig ja = nein ∧ inhaltlichZulaessig nein = offen ∧ inhaltlichZulaessig offen = offen := by decide
 
-/-- § 30a Abs 2, § 30b Abs 3, § 30c Abs 3: Kann die Konferenz die Vorbereitung (bei § 30b und § 30c auch die Aufgabe) auf Träger
-    übertragen? paragraph 301 meint § 30a Abs 2, 302 § 30b Abs 1 Z ziffer, 303 § 30c Abs 1 Z ziffer.
+/-- Welche Vorbereitung oder Aufgabe übertragen werden soll. -/
+inductive Uebertragung where
+  /-- § 30a Abs 2: Vorbereitung von Richtlinien. -/
+  | richtlinie
+  /-- § 30b Abs 1 Z ziffer. -/
+  | aufgabe30b (ziffer : Nat)
+  /-- § 30c Abs 1 Z ziffer. -/
+  | aufgabe30c (ziffer : Nat)
+  deriving DecidableEq, Repr
+
+/-- § 30a Abs 2, § 30b Abs 3, § 30c Abs 3: Kann die Konferenz die Vorbereitung (bei § 30b und § 30c auch die Aufgabe) auf
+    Träger übertragen? Nicht bei § 30b Abs 1 Z 4 und 6 und bei § 30c Abs 1 Z 4.
     @key p30a/abs2
     @key p30b/abs3
     @key p30c/abs3 -/
-def uebertragbar (paragraph ziffer : Nat) (beschlussDerKonferenz : Bool) : Wertung :=
+def uebertragbar (was : Uebertragung) (beschlussDerKonferenz : Bool) : Wertung :=
   if !beschlussDerKonferenz then nein
-  else if paragraph = 301 then ja
-  else if paragraph = 302 then ofBool (decide (ziffer ≠ 4 ∧ ziffer ≠ 6))
-  else if paragraph = 303 then ofBool (decide (ziffer ≠ 4))
-  else offen
+  else match was with
+    | .richtlinie => ja
+    | .aufgabe30b z => ofBool (decide (z ≠ 4 ∧ z ≠ 6))
+    | .aufgabe30c z => ofBool (decide (z ≠ 4))
 
-example : uebertragbar 301 0 true = ja ∧ uebertragbar 301 0 false = nein ∧ uebertragbar 302 4 true = nein ∧
-    uebertragbar 302 6 true = nein ∧ uebertragbar 302 5 true = ja ∧ uebertragbar 303 4 true = nein ∧
-    uebertragbar 303 6 true = ja ∧ uebertragbar 99 1 true = offen := by decide
+example : uebertragbar .richtlinie true = ja ∧ uebertragbar .richtlinie false = nein ∧ uebertragbar (.aufgabe30b 4) true = nein ∧
+    uebertragbar (.aufgabe30b 6) true = nein ∧ uebertragbar (.aufgabe30b 5) true = ja ∧ uebertragbar (.aufgabe30c 4) true = nein ∧
+    uebertragbar (.aufgabe30c 6) true = ja ∧ uebertragbar (.aufgabe30c 1) false = nein := by decide
 
 /-- § 30a Abs 1 Z 2: Freiwillige soziale Zuwendungen: höchstens 2,5 % der laufenden Bezüge aller Sozialversicherungsbediensteten im
     abgelaufenen Geschäftsjahr. Nur die Obergrenze; der Dachverband kann einen niedrigeren Satz festsetzen.
