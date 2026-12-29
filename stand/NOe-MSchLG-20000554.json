@@ -1,0 +1,90 @@
+{
+  "land": "Niederösterreich",
+  "gesetzesnummer": "20000554",
+  "normen": [
+    {
+      "kurz": "NÖ MSchLG",
+      "gesetzesnummer": "20000554",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LNO40057622",
+      "dateien": [
+        "AustrianLawLean/NoeMSchLG/Mutterschutz.lean"
+      ],
+      "historisch": [
+        "LNO40003715"
+      ]
+    },
+    {
+      "kurz": "NÖ MSchLG",
+      "gesetzesnummer": "20000554",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LNO40003717",
+      "dateien": [
+        "AustrianLawLean/NoeMSchLG/Mutterschutz.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ MSchLG",
+      "gesetzesnummer": "20000554",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LNO40003724",
+      "dateien": [
+        "AustrianLawLean/NoeMSchLG/Mutterschutz.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ MSchLG",
+      "gesetzesnummer": "20000554",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LNO40003728",
+      "dateien": [
+        "AustrianLawLean/NoeMSchLG/Mutterschutz.lean"
+      ],
+      "notiz": "nur als Verweisziel von § 4 Abs 1 zitiert (Verweis ins Leere)"
+    },
+    {
+      "kurz": "NÖ MSchLG",
+      "gesetzesnummer": "20000554",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LNO40003731",
+      "dateien": [
+        "AustrianLawLean/NoeMSchLG/Mutterschutz.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ MSchLG",
+      "gesetzesnummer": "20000554",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "15b",
+      "dokumentnummer": "LNO40003733",
+      "dateien": [
+        "AustrianLawLean/NoeMSchLG/Mutterschutz.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ MSchLG",
+      "gesetzesnummer": "20000554",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "15f",
+      "dokumentnummer": "LNO40057644",
+      "dateien": [
+        "AustrianLawLean/NoeMSchLG/Mutterschutz.lean"
+      ],
+      "historisch": [
+        "LNO40003737"
+      ]
+    }
+  ]
+}

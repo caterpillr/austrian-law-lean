@@ -3631,6 +3631,7 @@
 | [`NOeMSchG/Foerderung2027.lean`](AustrianLawLean/NOeMSchG/Foerderung2027.lean) | §§ 12, 13 und 15 NÖ MSchG 2000 ab 2027 (Altersgrenze 24, Fördersätze 30 und 15 %, Übergang 2027 bis 2030) | `foerderung_hoechstens_45`, `uebergang_kleine_hoechstens_2026` |
 | [`NOeMSchG/Schulgeld.lean`](AustrianLawLean/NOeMSchG/Schulgeld.lean) | § 6 NÖ MSchG 2000 (Schulgeld, erhöhtes Schulgeld, Ermäßigung bis 50 %), Rechtsprechung: keine Treffer | `ermaessigung_hoechst_genau` |
 | [`NOeMSchG/Statut.lean`](AustrianLawLean/NOeMSchG/Statut.lean) | §§ 5, 8 und 10 NÖ MSchG 2000 (Aufnahme, Abmeldung, Statut mit Genehmigungsfiktion, Musikschulplan) | `seit_september_2026_ohne_statutform`, `ohne_untersagung_genehmigt`, `genehmigung_2020` |
+| [`NoeMSchLG/Mutterschutz.lean`](AustrianLawLean/NoeMSchLG/Mutterschutz.lean) | §§ 2, 4 Abs 1, 9 Abs 1, 15 Abs 2 bis 6, 15b Abs 1, 15f Abs 2 und 3 NÖ MSchLG (Mutter, Karenz, Teilzeit), keine Entscheidung | `schutzEnde_beispiele`, `karenzEndeSpaetestens`, `aufschubZulaessig` |
 | [`NOeNSchG/Draussen.lean`](AustrianLawLean/NOeNSchG/Draussen.lean) | NÖ NSchG: Wohnmobile im Grünland (§ 6 Z 3), Baumschutz durch Gemeinderatsverordnung (§ 15) | `noe_zelt_nicht_genannt`, `noe_baum_verordnung_gilt` |
 | [`NOeOeffnV/Ergaenzung.lean`](AustrianLawLean/NOeOeffnV/Ergaenzung.lean) | § 2 Abs 5 und 6, §§ 4 und 6 NÖ Öffnungszeitenverordnung 2003 | `noe_fruehe_stunde_zaehlt`, `noe_suesswaren_drei_stunden_mehr` |
 | [`NOeOeffnV/Offenhaltezeiten.lean`](AustrianLawLean/NOeOeffnV/Offenhaltezeiten.lean) | §§ 2, 3 und 5 NÖ Öffnungszeitenverordnung 2003 (Zeiten je Ort und Tag, Fläche am Flughafen) | `noe_verordnung_nie_nein` |
@@ -3840,6 +3841,7 @@
 | [`OoeTanzG/Bewilligung.lean`](AustrianLawLean/OoeTanzG/Bewilligung.lean) | §§ 3, 4, 7 Oö. Tanzschulgesetz 2010 (§ 10 zitiert) | `ooe_berechtigung_grenze`, `ooe_berechtigt_gdw`, `ausschlussNachSatz1`, `nicht_in_auskunft_nie_ausschluss` |
 | [`OoeTourismusG/Campieren.lean`](AustrianLawLean/OoeTourismusG/Campieren.lean) | Campieren: Verordnung der Gemeinde, Duldung ohne Gewinnabsicht (§ 76 Oö. TourismusG) | `ooe_duldung` |
 | [`OoeTZG/Strafen.lean`](AustrianLawLean/OoeTZG/Strafen.lean) | § 20 Oö. TZG 2019 (Strafrahmen, Behörde) | `strafparagraph` |
+| [`OoeVaeKG/Karenz.lean`](AustrianLawLean/OoeVaeKG/Karenz.lean) | §§ 2, 3, 4 Abs 1, 12 Abs 1 Oö. VKG (Väter-Karenz), keine Entscheidung | `frueheste_beispiele`, `karenzEnde_beispiele`, `aufschubZulaessig` |
 | [`OoeWBFG/Beihilfe.lean`](AustrianLawLean/OoeWBFG/Beihilfe.lean) | §§ 23 bis 25, 27 Abs 1 und 2 Oö. WBFG 1993 | `aenderung_pflicht_seit_2021`, `ohne_einkommen_unzulaessig`, `hoehe_nie_ueber_anrechenbar` |
 | [`OoeWBFG/FoerderbarePerson.lean`](AustrianLawLean/OoeWBFG/FoerderbarePerson.lean) | § 2 Z 12 und 13, § 6 Abs 9 bis 14 Oö. WBFG 1993 | `gleichbehandelt_ohne_nachweise`, `ausnahmen_nicht_fuer_hauptwohnsitz` |
 | [`OoeWBFG/Foerderungswerber.lean`](AustrianLawLean/OoeWBFG/Foerderungswerber.lean) | § 7 Abs 1, 1a Oö. WBFG 1993 | `ergebnis_nie_ja`, `verwandter_eigentumserwerb_ohne_grenze` |

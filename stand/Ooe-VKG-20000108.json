@@ -1,0 +1,74 @@
+{
+  "land": "Oberösterreich",
+  "gesetzesnummer": "20000108",
+  "normen": [
+    {
+      "kurz": "Oö. VKG",
+      "gesetzesnummer": "20000108",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LOO40025391",
+      "dateien": [
+        "AustrianLawLean/OoeVaeKG/Karenz.lean"
+      ],
+      "historisch": [
+        "LOO40011759"
+      ]
+    },
+    {
+      "kurz": "Oö. VKG",
+      "gesetzesnummer": "20000108",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LOO40025392",
+      "dateien": [
+        "AustrianLawLean/OoeVaeKG/Karenz.lean"
+      ],
+      "historisch": [
+        "LOO40011760"
+      ]
+    },
+    {
+      "kurz": "Oö. VKG",
+      "gesetzesnummer": "20000108",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LOO40025393",
+      "dateien": [
+        "AustrianLawLean/OoeVaeKG/Karenz.lean"
+      ],
+      "historisch": [
+        "LOO40002685"
+      ]
+    },
+    {
+      "kurz": "Oö. VKG",
+      "gesetzesnummer": "20000108",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LOO40025395",
+      "dateien": [
+        "AustrianLawLean/OoeVaeKG/Karenz.lean"
+      ],
+      "historisch": [
+        "LOO40002693"
+      ]
+    },
+    {
+      "kurz": "Oö. VKG",
+      "gesetzesnummer": "20000108",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LOO40000876",
+      "dateien": [
+        "AustrianLawLean/OoeVaeKG/Karenz.lean"
+      ],
+      "notiz": "Geltungsbeginn, § 14 Abs 2 gerechnet"
+    }
+  ]
+}
