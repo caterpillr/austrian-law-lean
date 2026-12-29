@@ -19,13 +19,13 @@ Zitate (wörtlich nach dem RIS-Text):
 Annahmen (Lesarten):
 (1) Monate und Jahre werden kalendarisch gerechnet, mit der Klemmregel des Grundlagenmoduls (fehlt der Tag im Zielmonat, gilt der letzte Tag dieses Monats).
 (2) „Nicht älter als ein Jahr“ zum Zeitpunkt der Antragstellung: Ein Nachweis vom selben Tag des Vorjahres ist noch nicht älter als ein Jahr (Grenze eingeschlossen). Das ist eine Lesart; der Text entscheidet den Jahrestag selbst nicht.
-(3) Die Fassung der Bestimmungen gilt seit dem 1. April 2021. Für Anträge und Taten vor diesem Tag ist die frühere Fassung nicht gelesen; die Funktionen geben dann `none` aus („nicht geprüft“), nie den heutigen Wert.
-(4) Die Verschiebung eines Fristendes auf den nächsten Werktag ist im K-HKG nicht geregelt. Das Modell rechnet das Fristende rechnerisch und gibt daher nie die Fiktion des § 7 Abs 4 als feststehend aus.
+(3) Die Fassung gilt seit dem 1. April 2021. Die Nachweis- und Strafefunktionen geben für Anträge und Taten davor `none` aus („nicht geprüft“). Die übrigen Funktionen haben keinen Stichtag und gelten nur für die heutige Fassung.
+(4) Die Verschiebung eines Fristendes auf den nächsten Werktag ist im K-HKG nicht geregelt. Das Modell rechnet das Fristende rechnerisch; einen Tag nach dem Ende gilt die Fiktion des § 7 Abs 4 Satz 2 als eingetreten (Lesart: keine Verschiebung).
 (5) § 8 Abs 2 sagt, wann die Bewilligung zu erteilen ist, nicht, dass sie bei fehlenden Voraussetzungen versagt werden muss. Fehlt eine Voraussetzung, ergibt das Modell daher „nicht belegt“ und nie „nein“.
 
 ## Geltungsbeginn
 
-Die geprüften Bestimmungen (§ 7, § 8 Abs 2 und 2a, § 21, § 23 Abs 1 lit d, § 28 Abs 1) gelten in der Fassung seit 1. April 2021 (LGBl. Nr. 31/2021, Artikel I). Für Anträge und Taten vor diesem Tag gibt das Modell `none` aus, nie den heutigen Wert. Anlage 1 Artikel II Abs 4: die Strafe nach dem Schlussteil des § 28 Abs 1 gilt für Übertretungen nach dem Inkrafttreten. Abs 3 derselben Anlage: bestehende Bewilligungen sind bis 1. Jänner 2030 auf Antrag anzupassen, sonst zu widerrufen (nicht modelliert).
+Die geprüften Bestimmungen (§ 7, § 8 Abs 2 und 2a, § 23 Abs 1 lit d, § 28 Abs 1) gelten in der Fassung seit 1. April 2021 (LGBl. Nr. 31/2021, Artikel I); § 21 gilt seit 1. Januar 2014 (LKT40009312) und ist für frühere Fassungen nicht geprüft. Für Anträge und Taten vor diesem Tag gibt das Modell `none` aus, nie den heutigen Wert. Anlage 1 Artikel II Abs 4: die Strafe nach dem Schlussteil des § 28 Abs 1 gilt für Übertretungen nach dem Inkrafttreten. Abs 3 derselben Anlage betrifft Kuranstalten des II. Teils (Anpassung bis 1. Jänner 2030, nicht modelliert).
 
 ## Rechtsprechung
 
@@ -33,18 +33,18 @@ Im RIS unter dem Titel des Gesetzes abgefragt (Vwgh, Lvwg, Vfgh): kein Rechtssat
 
 ## Befunde
 
-* **Ein Nachweis, der am Antragstag über ein Jahr alt ist, hält die Nutzungsbewilligung nicht auf, er macht sie nur nicht geboten.** Das Modell zeigt die Grenze am Jahrestag: Der Nachweis vom 1. März 2026 trägt noch den Antrag vom 1. März 2027, nicht den vom 2. März 2027 (`nachweisAktuell_grenze`).
-* **Die Meldefrist des § 7 Abs 1 läuft ab Zustellung, die Fiktion des § 7 Abs 4 ab Einlangen.** Beide sind sechs Monate, aber nicht vom gleichen Tag (`meldefrist_zustellung_grenze`, `untersagung_nach_frist_ohne_wirkung`).
+* **Ein Nachweis, der am Antragstag über ein Jahr alt ist, erfüllt § 8 Abs 2a nicht und damit nicht den Anspruch nach Abs 2.** Ob die Behörde dann versagen muss, sagt der Text nicht. Die Grenze liegt am Jahrestag: der Nachweis vom 1. März 2026 trägt noch den Antrag vom 1. März 2027, nicht den vom 2. März 2027 (`nachweisAktuell_grenze`).
+* **Meldefrist (§ 7 Abs 1, ab Zustellung, nur bei Antrag) und Untersagungsfrist (§ 7 Abs 4, ab Einlangen) sind beide sechs Monate, beginnen aber an verschiedenen Tagen** (`meldefrist_zustellung_grenze`, `untersagung_nach_frist_ohne_wirkung`).
 * **Das Kurort-Ärzte-Erfordernis hat eine Schwelle bei 1000 Kurgästen im Jahr** (`arztRegel_grenze`): Darunter genügt ein Arzt in angemessener Entfernung, was „angemessen“ ist, sagt der Text nicht (offen).
 * **Die Strafe ist seit 1. April 2021 bis 5.000 Euro; für frühere Taten gibt das Modell `none` aus**, weil die frühere Fassung nicht gelesen ist (`strafrahmen_vor_fassung`).
 
 ## Nicht modelliert
 
-* § 1 bis § 6 (Anerkennung als Heilvorkommen, Gutachten, Kennzeichnung), § 9 bis § 11 (Vertrieb, Analysen, Werbung), § 12 bis § 14 (Enteignung, Kuranstalten allgemein), § 15 bis § 20 (Analysen, Betriebsbewilligung, Verpachtung, Fortbetriebsrecht; die Frist von acht Wochen für einen Stellvertreter nach § 20 Abs 3), § 18a bis § 18c (Kuranstaltsordnung, Hygiene, Sicherheitsbeauftragte), § 19a (Verschwiegenheit): keine Rechenregel, sondern Verfahren und Pflichten; nicht geprüft.
+* § 1 bis § 6 (Anerkennung, Gutachten, Kennzeichnung), § 9 bis § 11 (Vertrieb, Analysen, Werbung): Tatsachen und Verfahren, nicht modelliert. § 3 und § 10 enthalten nach der Durchsicht Fristen oder Mengen, die nicht modelliert sind.
 * § 16 Abs 1 (zehn Voraussetzungen der Kuranstalt-Bewilligung): Wertungen (Zuverlässigkeit, Ausreichend, angemessen); nicht modelliert.
 * § 22 bis § 25 (Kurorte, klimatische Faktoren, Kontrolle alle zehn Jahre nach § 24a): nur § 23 Abs 1 lit d ist hier modelliert; der übrige Katalog des § 23 Abs 1 und die Zehn-Jahres-Frist des § 24a Abs 2 fehlen.
 * § 26 (Widerruf): Voraussetzung „weggefallen“ und „schwerwiegende Mängel“ sind Wertungen, nicht modelliert.
-* § 28 Abs 2: Strafbarkeit einzelner Übertretungen nach Abs 1, Verfall nach Abs 3; nicht modelliert.
+* § 28 Abs 1 Satz 1 (Subsidiarität: „sofern die Tat nicht nach anderen Bestimmungen mit strengerer Strafe bedroht ist“) und § 28 Abs 2 (Verantwortung bei Prospekten): nicht modelliert.
 * Anlage 1 (Artikel II, Übergangsbestimmungen 2001, 2003): historisch; die Beträge 2180 Euro und S 30.000 gelten nicht mehr.
 * Die Fassungen vor 2021 (§ 7, § 8, § 21, § 28) sind nicht gelesen.
 Keine Rechtsauskunft. Siehe README.
@@ -115,34 +115,41 @@ example : nutzungsanspruch ⟨true, true, true, false⟩ true = .nichtBelegt := 
 example : nutzungsanspruch ⟨true, true, false, false⟩ true = .besteht := by decide
 
 /-- § 7 Abs 1 K-HKG: Bekanntgabe binnen sechs Monaten nach Zustellung der Entscheidung.
-Rechnerisches Ende (Annahme 1). -/
-def meldefristEnde (zustellung : Datum) : Datum := Datum.plusMonate zustellung 6
+Rechnerisches Ende (Annahme 1). Nur bei Erklärung auf Antrag (Eingabe `aufAntrag`); von Amts wegen gilt Abs 2 (nicht modelliert). -/
+def meldefristEnde (zustellung : Datum) (aufAntrag : Bool) : Option Datum :=
+  if aufAntrag then some (Datum.plusMonate zustellung 6) else none
 
 /-- Grenzfall (Zustellung 31. August, Klemmregel): das rechnerische Ende ist der 28. Februar des Folgejahres. -/
 theorem meldefrist_zustellung_grenze :
-    meldefristEnde ⟨2026, 8, 31⟩ = ⟨2027, 2, 28⟩ ∧
-    meldefristEnde ⟨2026, 8, 15⟩ = ⟨2027, 2, 15⟩ := by decide
+    meldefristEnde ⟨2026, 8, 31⟩ true = some ⟨2027, 2, 28⟩ ∧
+    meldefristEnde ⟨2026, 8, 15⟩ true = some ⟨2027, 2, 15⟩ ∧
+    meldefristEnde ⟨2026, 8, 31⟩ false = none := by decide
 
-/-- Ergebnis des § 7 Abs 4 K-HKG. Eine Fiktion ist nur als Frühestens-Zeitpunkt ausgegeben, nie als feststehend. -/
+/-- Ergebnis des § 7 Abs 4 K-HKG. Die Fiktion ist nur nach dem rechnerischen Ende ausgegeben (Lesart). -/
 inductive IndikationsStand where
   | untersagt
   | nochOffen
+  | galtAlsAnerkannt
   deriving DecidableEq, Repr
 
-/-- § 7 Abs 4 K-HKG: Untersagung binnen sechs Monaten nach Einlangen der Meldung.
-Eine Untersagung nach Fristende ist ohne Wirkung; ein Ende ohne Untersagung ist „nochOffen“, weil die
-Fiktion des Satzes 2 erst nach einer nicht geregelten Verschiebung des Fristendes feststeht (Annahme 4). -/
-def indikationsStand (einlangen : Datum) (untersagungAm : Option Datum) : IndikationsStand :=
+/-- § 7 Abs 4 K-HKG: Untersagung binnen sechs Monaten nach Einlangen der Meldung. Eine Untersagung nach dem
+rechnerischen Fristende ist ohne Wirkung. Lesart (Annahme 4): das rechnerische Ende ist das Ende; danach gelten die
+Indikationen als anerkannt (`galtAlsAnerkannt`), vorher bleibt es offen. `pruefTag` ist der Tag der Prüfung. -/
+def indikationsStand (einlangen : Datum) (untersagungAm : Option Datum) (pruefTag : Datum) : IndikationsStand :=
+  let ende := Datum.plusMonate einlangen 6
   match untersagungAm with
-  | some u => if Datum.le u (Datum.plusMonate einlangen 6) then .untersagt else .nochOffen
-  | none => .nochOffen
+  | some u => if Datum.le u ende then .untersagt else (if Datum.lt ende pruefTag then .galtAlsAnerkannt else .nochOffen)
+  | none => if Datum.lt ende pruefTag then .galtAlsAnerkannt else .nochOffen
 
-/-- Eine Untersagung nach dem rechnerischen Fristende hat keine Wirkung (Ergebnis bleibt „nochOffen“). -/
+/-- Eine Untersagung nach dem rechnerischen Fristende hat keine Wirkung: am Ende selbst bleibt es offen. -/
 theorem untersagung_nach_frist_ohne_wirkung :
-    indikationsStand ⟨2026, 1, 10⟩ (some ⟨2026, 8, 11⟩) = .nochOffen := by decide
+    indikationsStand ⟨2026, 1, 10⟩ (some ⟨2026, 8, 11⟩) ⟨2026, 7, 10⟩ = .nochOffen := by decide
 
 /-- Beispiel: Untersagung am letzten Tag der Frist ist noch rechtzeitig. -/
-example : indikationsStand ⟨2026, 1, 10⟩ (some ⟨2026, 7, 10⟩) = .untersagt := by decide
+example : indikationsStand ⟨2026, 1, 10⟩ (some ⟨2026, 7, 10⟩) ⟨2026, 8, 11⟩ = .untersagt := by decide
+
+/-- Beispiel: ohne Untersagung gilt die Anerkennung einen Tag nach dem Ende als eingetreten (Lesart). -/
+example : indikationsStand ⟨2026, 1, 10⟩ none ⟨2026, 7, 11⟩ = .galtAlsAnerkannt := by decide
 
 /-- Ergebnis des Kurort-Arzt-Erfordernisses nach § 23 Abs 1 lit d K-HKG. -/
 inductive ArztRegel where

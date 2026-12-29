@@ -14,8 +14,8 @@ Zitate (wörtlich nach dem RIS-Text):
 * **§ 25 Abs 1 Tir. HKG:** „ist von der Bezirksverwaltungsbehörde mit einer Geldstrafe bis zu 5.000,- Euro zu bestrafen. Der Versuch ist strafbar.“
 
 Annahmen (Lesarten):
-(1) Monate und Jahre sind kalendarisch gerechnet (Klemmregel des Grundlagenmoduls).
-(2) § 6 Abs 5 nennt die Voraussetzungen als abschließende Liste („darf nur erteilt werden, wenn“ mit a) bis d)). Die Liste ist notwendig; ob sie für die Bewilligung genügt, hängt von § 6 Abs 3 und Abs 4 ab, die das Modell nicht vollständig abbildet. Das Ergebnis ist daher nur „kein Hindernis aus Abs 5“.
+(1) Monate und Jahre sind kalendarisch gerechnet (Klemmregel des Grundlagenmoduls). Der Jahrestag zählt noch als aktuell (Grenze eingeschlossen; Lesart).
+(2) § 6 Abs 5 nennt die Voraussetzungen mit „darf nur erteilt werden, wenn“ und den Punkten a) bis d). Sie sind notwendig; dass sie genügen, sagt der Text nicht (§ 6 Abs 4 verlangt „die Voraussetzungen nach diesem Gesetz“). Das Ergebnis ist daher nur „kein Hindernis aus Abs 5“.
 (3) § 6 Abs 5 lit c und d gelten nur bei ortsgebundener Nutzung; bei anderer Nutzung entfallen sie.
 (4) § 17 Abs 1 Satz 1 („zu verfügen“) verlangt die Sperre; Satz 2 („kann“) gibt eine Befugnis. Die Befugnis ist nicht die Pflicht.
 (5) Die Fassung von § 25 gilt seit 1. Januar 2024; für frühere Taten gibt das Modell `none` aus.
@@ -30,7 +30,7 @@ Im RIS unter dem Titel des Gesetzes abgefragt (Stand 29. Dezember 2026): keine E
 
 ## Befunde
 
-* **Das Tiroler Gesetz hat keine offene Liste:** Die vier Punkte des § 6 Abs 5 sind abschließend genannt. Fehlt einer, darf die Nutzungsbewilligung nicht erteilt werden; sind alle erfüllt, ist nur das Hindernis aus Abs 5 ausgeräumt (`nutzung_tirol_hindernis_nur_bei_fehlen`).
+* **Fehlt einer der vier Punkte des § 6 Abs 5, darf die Nutzungsbewilligung nicht erteilt werden; sind alle erfüllt, ist nur das Hindernis aus Abs 5 ausgeräumt** (`nutzung_tirol_ohne_anerkennung`, `nutzung_tirol_behindertengerecht`).
 * **Die Sperre ist nach § 17 bei einer Kuranstalt ohne Bewilligung Pflicht, bei Mängeln nur eine Befugnis** (`sperre_ohne_bewilligung_pflicht`, `sperre_maengel_nur_kann`).
 * **Strafe bis 5.000 Euro seit 1. Januar 2024; davor gibt das Modell `none` aus** (`strafrahmen_vor_fassung`).
 
@@ -48,7 +48,7 @@ Im RIS unter dem Titel des Gesetzes abgefragt (Stand 29. Dezember 2026): keine E
 * Die Fassungen vor den genannten Daten (§ 6 seit 2014, § 17 und § 25 seit 2024) sind nicht gelesen.
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: § 6 Abs 3 und 5, § 17 Abs 1, § 25 Abs 1 Tir. HKG | `nutzung_tirol_hindernis_nur_bei_fehlen`, `sperre_maengel_nur_kann`
+-- Modultabelle: § 6 Abs 3 und 5, § 17 Abs 1, § 25 Abs 1 Tir. HKG | `nutzung_tirol_ohne_anerkennung`, `sperre_maengel_nur_kann`
 
 namespace AustrianLawLean.TirHKG.Heilvorkommen
 
@@ -83,7 +83,7 @@ def nutzungAbs5 (anerkannt hygiene ortsgebunden mindestgehalt behindertengerecht
   else .nichtErteilbar
 
 /-- Fehlt die Anerkennung (lit a), darf die Nutzungsbewilligung nicht erteilt werden. -/
-theorem nutzung_tirol_hindernis_nur_bei_fehlen :
+theorem nutzung_tirol_ohne_anerkennung :
     ∀ x y z w : Bool, nutzungAbs5 false x y z w = .nichtErteilbar := by decide
 
 /-- Fehlt der behindertengerechte Betrieb bei ortsgebundener Nutzung (lit d), ist die Erteilung ausgeschlossen. -/
