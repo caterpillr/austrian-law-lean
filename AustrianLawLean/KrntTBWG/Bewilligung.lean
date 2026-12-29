@@ -25,7 +25,9 @@ Zitate (wörtlich, gekürzt mit …):
 * **Die Sammelgrenze in § 5 Abs 1a ist zweideutig.** „Der Betrag gemäß Abs. 1 lit. b … gemeinsam … begrenzt“ kann heißen, dass die Summe
   der Kreditrahmen aller Bewilligungen 500 000 Euro nicht übersteigt (Lesart des Modells, `gesamtRahmen`), oder dass der Betrag je
   Bewilligung gedeckelt ist. Außerdem lässt „und/oder“ offen, ob eine Zahl der Bewilligungen oder der Anträge genügt. Das Modell
-  nimmt die Zahl als Eingabe. Die Lesart ist im Befund genannt, nicht im Ergebnis.
+  nimmt die Zahl als Eingabe. Die Lesart ist im Befund genannt; der Code legt mit `gesamtRahmen` eine Lesart fest. Die Zahl der
+  Bewilligungen und die Zahl der beantragten Standorte sind zwei verschiedene Größen; das Modell führt nur eine. Lesart: ‚im Kalenderjahr‘
+  in § 1 Abs 4 gilt für beide Grenzen; das Modell nimmt die Zahl der Tage ohne Kalenderjahr-Bezug.
 
 ## Lesarten
 
@@ -45,7 +47,7 @@ Das Modell nimmt kein Datum an: die Funktionen gelten für die Fassung von 2018 
   wurde aufgehoben. Die Vorschriften (§ 1 Abs 1 und 4, § 2 Abs 1 lit b, § 12 Abs 1 Z 1 und 2, Abs 2) sind darin zitiert, die
   zwei Wochen und die Veranstaltungen nicht ausgelegt. Kein Rechtssatz zu § 1 Abs 4 gefunden. Die Suche lautete nach dem Titel
   des Gesetzes und den Normen.
-* **§ 5**: In den fünf neuesten Entscheidungen des Zwischenspeichers kommt § 5 nicht vor; die Suche nach dem Titel ‚Totalisateur
+* **§ 5**: In den Normlisten der fünf neuesten Entscheidungen des Zwischenspeichers kommt § 5 nicht vor; im Text von zwei Entscheidungen (LVwG Kärnten 24. Jänner 2024 und 5. Juni 2015, KLVwG-130/6/2015) wird ‚gemäß § 5‘ zitiert, ohne Auslegung der Lesarten (die Entscheidung von 2015 ist nicht geprüft, ob sie das K-TBWG betrifft); die Suche nach dem Titel ‚Totalisateur
   BuchmacherwettenG Krnt 1996‘ ergab bei Vwgh 0, bei Lvwg 5 Treffer (Stand 29. Dezember 2026). Zu den Lesarten in § 5 gibt es
   damit keine Entscheidung, die das Modell stützt oder widerlegt.
 

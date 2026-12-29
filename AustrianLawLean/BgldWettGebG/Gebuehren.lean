@@ -44,11 +44,12 @@ Stand am 29. Dezember 2026. Ein Betrag zu einem früheren Zeitpunkt ist nicht mo
 
 ## Befunde
 
-* **Anlage 1 Anmerkung 3 ist mit dem Tarif selbst nicht erfüllbar.** Bei 1 000 Heller Einsatz und 1 000 Heller Gewinn
+* **Anlage 1 Anmerkung 3 wird vom Tarifsatz allein verletzt.** Bei 1 000 Heller Einsatz und 1 000 Heller Gewinn
   (Quote 2, Stufe 5 Prozent, Gebühr 50 Heller) bleiben 1 950 Heller übrig. Bei 1 001 Heller Gewinn (Quote 2,001,
   Stufe 10 Prozent, Gebühr 110 Heller) bleiben nur 1 891 Heller. Die Regel verlangt, dass die höhere Stufe nicht
   weniger erübrigen darf. Das Gesetz sagt nicht, wie das auszugleichen ist. Deshalb steht im Modell nur der Tarif;
-  die Regel wird nicht umgesetzt (`verteilungsregel_verletzt`).
+  die Regel wird nicht umgesetzt (`verteilungsregel_verletzt`). Liest man Anmerkung 3 als Deckel der Gebühr, darf die Gebühr
+  bei 1 001 Heller Gewinn höchstens 51 Heller betragen (2 001 − 1 950). Diese Lesart ist `offen` und nicht im Tarif umgesetzt.
 * **Die Beträge in Heller sind nicht in Euro umgerechnet.** Siehe „Einheiten“.
 
 ## Nicht modelliert
@@ -56,8 +57,8 @@ Stand am 29. Dezember 2026. Ein Betrag zu einem früheren Zeitpunkt ist nicht mo
 * § 1 bis § 2i (Bewilligung, Geldwäsche): eigene Dateien, nicht in dieser Datei.
 * § 3 Abs 3 (Außerkrafttreten des § 6 des Gesetzes von 1890 für Buchmacherwetten): Rechtsfolge nur für den
   Wortlaut vor 1920; nicht als Rechnung modelliert.
-* § 4 (Gewinnstgebühr nach der Anlage): hier als `gewinstGebuehr` modelliert, aber ohne Abzüge (§ 5 Abs 2 Standgeld,
-  erwiesene Wettgewinne). Die Gewinnberechnung nach § 5 Abs 2 ist eine Lesart (Kalenderjahr,
+* § 4 (Gewinnstgebühr nach der Anlage): hier als `gewinstGebuehr` modelliert, aber ohne die Abzüge, die § 5 Abs 2 (Standgeld)
+  und § 5 Abs 4 (erwiesene Wettgewinne) vorsehen. Die Gewinnberechnung nach § 5 Abs 2 ist eine Lesart (Kalenderjahr,
   Gutschrift) und nicht im Modell.
 * § 5 Abs 3 und 4 (Rückgängigmachung, Abzugsfähigkeit der Gewinne nach § 4 der Gebühreneinrichtung): nicht modelliert.
 * § 13a (Belohnung der Anzeiger): Anteil 20 Prozent, Gebühr-Erhöhung und Ordnungsstrafe; nicht modelliert.
@@ -106,7 +107,7 @@ def einsatzGebuehr (einsatz : Nat) : Nat :=
 def totalisatorGebuehr (gesamtEinsatz : Nat) : Nat :=
   aufrunden (gesamtEinsatz * 6) 100
 
-/-- Pauschalgebühr des Buchmachers (§ 5 Abs 1): 20 Prozent des Gesamtgewinns des Kalenderjahres.
+/-- Pauschalgebühr des Buchmachers (§ 5 Abs 1): 20 Prozent des Gesamtgewinns des Kalenderjahres. Die Aufrundung ist wie oben eine Lesart.
     Ein negativer Gesamtgewinn ergibt `none`: das Gesetz regelt diesen Fall nicht (`offen`). -/
 def pauschalGebuehr (gesamtGewinn : Int) : Option Nat :=
   if gesamtGewinn < 0 then none

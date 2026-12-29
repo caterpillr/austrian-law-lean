@@ -71,7 +71,8 @@ def schwerLesartB (gewinn : Option Nat) : Nat :=
   | some g => max (2 * g) 1000000
   | none => 1000000
 
-/-- § 11 Abs 2 gilt nach dem RIS-Fassungsdatum ab dem 3. August 2019 (LBG40021183). -/
+/-- § 11 Abs 2 gilt nach dem RIS-Fassungsdatum ab dem 3. August 2019 (LBG40021183). Die Zitate im Kopf stammen aus der
+    Fassung ab 26. Mai 2020 (LBG40022531); die Fassung von 2019 ist nicht Wortlaut-geprüft. Die Funktion setzt Lesart A. -/
 def schwerAb : Datum := { jahr := 2019, monat := 8, tag := 3 }
 
 /-- Höchstbetrag nach § 11 Abs 2 in Lesart A am Tag `stichtag`; `none` vor dem 3. August 2019 (keine Aussage). -/

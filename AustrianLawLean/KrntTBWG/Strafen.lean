@@ -27,9 +27,9 @@ Zitate (wörtlich, gekürzt mit …):
 
 ## Geltungsbeginn
 
-§ 12e (Geldwäscheprävention) gilt in der Fassung ab 17. Dezember 2019 (LKT40014411). Vorher galten Pflichten nach
-dem Gesetz in anderer Fassung (§ 12e gibt es in dieser Nummer erst seit 2019; eine frühere Fassung ist im Zwischenspeicher
-nicht geprüft). Das Modell macht daher keine Aussage über Taten vor dem 17. Dezember 2019.
+§ 12e (Geldwäscheprävention) gilt in der Fassung ab 17. Dezember 2019 (LKT40014411). Für die Zeit davor
+hat der Zwischenspeicher keine Fassung von § 12e (die Fassungsliste zeigt keine frühere Nummer); das Modell macht daher keine Aussage
+über Taten vor dem 17. Dezember 2019.
 
 ## Befunde
 

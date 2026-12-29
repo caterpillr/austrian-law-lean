@@ -12,7 +12,7 @@ Zitate (wörtlich, gekürzt mit …):
 * **§ 21 Abs 1**: „Für aufgestellte oder in Betrieb genommene Wettterminals gemäß § 11 ist eine Wettterminalabgabe zu entrichten.“
 * **§ 22 Abs 1**: „Die Wettterminalabgabe beträgt pro Wettterminal für jeden Kalendermonat € 175,-- .“
 * **§ 22 Abs 2**: „Der im Abs. 1 genannte Betrag verändert sich jährlich mit dem Beginn eines neuen Kalenderjahres, erstmals mit Beginn des Jahres 2022 …“
-* **§ 22 Abs 2 letzter Satz**: „Dabei ist der valorisierte Betrag kaufmännisch auf ganze Euro zu runden und von der Landesregierung im Landesgesetzblatt kundzumachen.“
+* **§ 22 Abs 2 zweiter Satz**: „Dabei ist der valorisierte Betrag kaufmännisch auf ganze Euro zu runden und von der Landesregierung im Landesgesetzblatt kundzumachen.“
 * **§ 22 Abs 3**: „Zur Entrichtung der Wettterminalabgabe ist die Wettunternehmerin oder der Wettunternehmer verpflichtet …“
 * **§ 23 Abs 2**: „Ist das Wettterminal zumindest die Hälfte der Kalendertage eines Monats aufgestellt oder in Betrieb genommen, ist die Wettterminalabgabe für den gesamten Kalendermonat zu entrichten.“ Und: „Ist das Wettterminal an weniger als der Hälfte der Kalendertage eines Monats aufgestellt oder in Betrieb genommen, ist die Wettterminalabgabe dem Anteil der Kalendertage entsprechend anteilig zu entrichten.“
 * **§ 23 Abs 3**: „… bis zum 15. Des zweitfolgenden Kalendermonats dem Landesabgabenamt eine Abrechnung samt einem Verzeichnis … vorzulegen und die Wettterminalabgabe hiefür auf Grund eigener Bemessung bis zu diesem Zeitpunkt … zu entrichten.“
@@ -53,7 +53,7 @@ die vor 2021 aufgestellt waren (die Übergangsregel des § 31 Abs 1 bis 7 ist ni
 * § 21 Abs 2 bis 4 (Zweckbindung, Aufteilung zwischen Land und Gemeinden durch Verordnung, Anrechnung, Verordnung mit rückwirkender Kraft):
   Verteilung des Ertrags, keine Rechtsfolge für die Abgabepflichtigen.
 * § 22 Abs 4 (Haftung der Inhaberin oder des Inhabers der Räumlichkeiten zur ungeteilten Hand): eine Haftungsregel, nicht modelliert.
-* § 23 Abs 3 Satz 2 (Frist-Verschiebung): siehe „Lesarten“.
+* § 23 Abs 3 (Frist, Verschiebung bei Wochenende oder Feiertag): siehe ‚Lesarten‘.
 * § 31 (Übergangsbestimmungen, 18 Monate, Bekanntgabe bis 15. November 2020): Vorgänge vor 2021, nicht modelliert.
 
 Keine Rechtsauskunft. Siehe README.
@@ -63,14 +63,14 @@ namespace AustrianLawLean.NOeWettG
 
 open AustrianLawLean.Grundlagen
 
-/-- Der Abgabe gilt ab dem 1. Jänner 2021 (§ 30 Abs 2). -/
+/-- Die Abgabe gilt ab dem 1. Jänner 2021 (§ 30 Abs 2). -/
 def abgabeAb : Datum := { jahr := 2021, monat := 1, tag := 1 }
 
 /-- Gilt die Abgabe am Tag `d`? Nur ab dem 1. Jänner 2021 (§ 30 Abs 2). -/
 def abgabeGilt (d : Datum) : Bool := Datum.le abgabeAb d
 
-/-- Anmerkungen des RIS zu § 22 (Euro, je Kalenderjahr). Keine Rechtsfolge: nicht gegen die Kundmachung im
-    Landesgesetzblatt geprüft. Die Eingabe der Funktionen bleibt der Betrag. -/
+/-- Beträge je Kalenderjahr: 2021 (§ 22 Abs 1, Gesetzestext) und ab 2022 die Anmerkungen des RIS zu § 22 (keine Rechtsfolge,
+    nicht gegen die Kundmachung im Landesgesetzblatt geprüft). Die Eingabe der Funktionen bleibt der Betrag. -/
 def anmerkungsBetrag : Nat → Option Nat
   | 2021 => some 175
   | 2022 => some 181
@@ -81,7 +81,9 @@ def anmerkungsBetrag : Nat → Option Nat
   | 2027 => some 233
   | _ => none
 
-/-- Abgabe für einen Kalendermonat und ein Terminal in Cent (§ 23 Abs 2).
+/-- Eingaben mit mehr Tagen als im Monat (`tage > monatsTage`) sind unmöglich; die Funktion prüft das nicht und gibt dann den
+    vollen Betrag aus (`offen`, der Aufrufer muss es ausschließen).
+    Abgabe für einen Kalendermonat und ein Terminal in Cent (§ 23 Abs 2).
     `betragCent`: Monatsbetrag in Cent (Eingabe, siehe Kopf); `tage`: Kalendertage in Betrieb;
     `monatsTage`: Kalendertage des Monats. Zumindest die Hälfte der Tage (`monatsTage ≤ 2 * tage`):
     voller Betrag. Sonst anteilig, abgeschnitten (Lesart der Rundung, siehe Kopf). -/
@@ -92,9 +94,8 @@ def monatsAbgabeCent (betragCent tage monatsTage : Nat) : Nat :=
 def monatsAbgabeAm (stichtag : Datum) (betragCent tage monatsTage : Nat) : Option Nat :=
   if abgabeGilt stichtag then some (monatsAbgabeCent betragCent tage monatsTage) else none
 
-/-- Frist der Abrechnung (§ 23 Abs 3): der 15. des zweitfolgenden Kalendermonats. Der Eingabemonat
-    zählt mit seinem Jahr und Monat; der Tag ist egal. Ob ein Wochenende oder ein Feiertag verschiebt,
-    ist nicht geregelt im Modell (siehe Kopf). -/
+/-- Frist der Abrechnung (§ 23 Abs 3): der 15. des zweitfolgenden Kalendermonats, also der Tag des Wortlauts, nicht ein Fristende.
+    Ob ein Wochenende oder ein Feiertag verschiebt, ist nicht geregelt und daher `offen`; das Modell gibt keine Verschiebung an. -/
 def abrechnungsFrist (monat : Datum) : Datum :=
   let e := Datum.plusMonate { monat with tag := 1 } 2
   { e with tag := 15 }

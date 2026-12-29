@@ -40,7 +40,9 @@ für Verfahren aus der Übergangszeit macht das Modell keine Aussage. `schwerGel
 * **Lesart A ergibt bei 100 Euro Gewinn 200 Euro Höchstbetrag, bei 50 000 Euro Gewinn 100 000 Euro.** Die Lesarten
   unterscheiden sich erst oberhalb von 10 000 Euro Gewinn. Die Entscheidung zwischen ihnen ist im Code nicht getroffen: die Funktion
   heißt `schwerGeldstrafe` und zeigt Lesart A, der Kopf nennt B.
-* **Keine Aussage über eine Strafe, wenn nichts bezifferbar ist und der Fall nicht schwer ist**: dann gilt der Betrag des Abs 2, und nur der.
+* **Lesart C** (nicht im Code): die Höchststrafe ist das Größere aus 20 000 Euro und dem Zweifachen des Gewinns. Auch sie ist `offen`.
+* Die datierte Funktion `schwerGeldstrafeAm` und `schwerGeldstrafe` setzen Lesart A; die Lesarten B und C sind nur im Text genannt.
+* Ohne schwere Übertretung gilt nur der Betrag des Abs 2 (20 000 Euro).
 
 ## Nicht modelliert
 
