@@ -1,0 +1,22 @@
+digraph "Muss ich trotz Beschwerde zahlen? Unklar? Dann nachfragen." {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Muss ich trotz Beschwerde zahlen? Unklar? Dann nachfragen."; labelloc=t; fontname="Helvetica";
+  "z-beschwerde" [label="Haben Sie gegen den Bescheid\nBeschwerde erhoben?", URL="docs/AustrianLawLean/BAO/Aussetzung212a.html#AustrianLawLean.BAO.Aussetzung212a.antragPruefen", tooltip="Haben Sie gegen den Bescheid Beschwerde erhoben?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40246309/NOR40246309.html", fillcolor="#dbe9f7"];
+  "z-nachf" [label="Verlangt das Amt mehr als nach\nIhrer Erklärung (oder gab es\nkeine Erklärung)?", URL="docs/AustrianLawLean/BAO/Aussetzung212a.html#AustrianLawLean.BAO.Aussetzung212a.antragPruefen", tooltip="Verlangt das Amt mehr als nach Ihrer Erklärung (oder gab es keine Erklärung)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40246309/NOR40246309.html", fillcolor="#f2f2f2"];
+  "z-gefahr" [label="Tun Sie etwas, damit das Amt\ndas Geld schwer bekommt?", URL="docs/AustrianLawLean/BAO/Aussetzung212a.html#AustrianLawLean.BAO.Aussetzung212a.aussetzung", tooltip="Tun Sie etwas, damit das Amt das Geld schwer bekommt?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40246309/NOR40246309.html", fillcolor="#f2f2f2"];
+  "z-aussicht" [label="Ist Ihre Beschwerde klar\naussichtslos?", URL="docs/AustrianLawLean/BAO/Aussetzung212a.html#AustrianLawLean.BAO.Aussetzung212a.aussetzung", tooltip="Ist Ihre Beschwerde klar aussichtslos?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40246309/NOR40246309.html", fillcolor="#f2f2f2"];
+  "z-keine" [label="Aussetzung wird nicht bewilligt.\nZahlen Sie, oder fragen Sie nach\nRaten oder Stundung.", URL="docs/AustrianLawLean/BAO/Aussetzung212a.html#AustrianLawLean.BAO.Aussetzung212a.aussetzung", tooltip="Aussetzung wird nicht bewilligt. Zahlen Sie, oder fragen Sie nach Raten oder Stundung.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40246309/NOR40246309.html", fillcolor="#d0d0d0", peripheries=2];
+  "z-antrag" [label="Aussetzung der Einhebung beantragen,\nmit dem Betrag und wie Sie rechnen.\nAm besten gleich mit der Beschwerde.\nLehnt das Amt ab, haben Sie noch\neinen Monat zum Zahlen.", URL="docs/AustrianLawLean/BAO/Aussetzung212a.html#AustrianLawLean.BAO.Aussetzung212a.aussetzung", tooltip="Aussetzung der Einhebung beantragen, mit dem Betrag und wie Sie rechnen. Am besten gleich mit der Beschwerde. Lehnt das Amt ab, haben Sie noch einen Monat zum Zahlen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40246309/NOR40246309.html", fillcolor="#d0d0d0", peripheries=2];
+  "z-nonach" [label="Aussetzung geht nicht. Zahlen Sie,\noder fragen Sie beim Amt nach\nRaten oder Stundung.", URL="docs/AustrianLawLean/BAO/Aussetzung212a.html#AustrianLawLean.BAO.Aussetzung212a.antragPruefen", tooltip="Aussetzung geht nicht. Zahlen Sie, oder fragen Sie beim Amt nach Raten oder Stundung.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40246309/NOR40246309.html", fillcolor="#d0d0d0", peripheries=2];
+  "z-nobesch" [label="Ohne Beschwerde gibt es keine\nAussetzung. Zahlen Sie rechtzeitig.", URL="docs/AustrianLawLean/BAO/Aussetzung212a.html#AustrianLawLean.BAO.Aussetzung212a.antragPruefen", tooltip="Ohne Beschwerde gibt es keine Aussetzung. Zahlen Sie rechtzeitig.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40246309/NOR40246309.html", fillcolor="#d0d0d0", peripheries=2];
+  "z-beschwerde" -> "z-nachf" [label="ja"];
+  "z-nachf" -> "z-gefahr" [label="ja"];
+  "z-gefahr" -> "z-keine" [label="ja"];
+  "z-gefahr" -> "z-aussicht" [label="nein"];
+  "z-aussicht" -> "z-keine" [label="ja"];
+  "z-aussicht" -> "z-antrag" [label="nein"];
+  "z-nachf" -> "z-nonach" [label="nein"];
+  "z-beschwerde" -> "z-nobesch" [label="nein"];
+}

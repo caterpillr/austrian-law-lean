@@ -303,6 +303,7 @@ DIAGRAMM_SEITEN = [
     ("site/bescheid-diagramm.md", "diagramme/bescheid.html"),
     ("site/hinterlegung-diagramm.md", "diagramme/hinterlegung.html"),
     ("site/saeumnis-diagramm.md", "diagramme/saeumnis.html"),
+    ("site/finanzamt-diagramm.md", "diagramme/finanzamt.html"),
     ("site/hoechstgericht-diagramm.md", "diagramme/hoechstgericht.html"),
     ("site/abfertigung-diagramm.md", "diagramme/abfertigung.html"),
     ("site/schwanger-arbeit-diagramm.md", "diagramme/schwanger-arbeit.html"),

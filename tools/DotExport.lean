@@ -13,6 +13,7 @@ import AustrianLawLean.VStG.DiagrammStrafzettel
 import AustrianLawLean.AVG.DiagrammBescheid
 import AustrianLawLean.ZustG.DiagrammHinterlegung
 import AustrianLawLean.VwGVG.DiagrammSaeumnis
+import AustrianLawLean.BAO.DiagrammFinanzamt
 import AustrianLawLean.VwGG.DiagrammHoechstgericht
 import AustrianLawLean.BMSVG.DiagrammAbfertigung
 import AustrianLawLean.MSchG.DiagrammSchwangerArbeit
@@ -118,6 +119,8 @@ def beispiele : List (String × Diagramm) :=
     ("saeumnis", VwGVG.DiagrammSaeumnis.behoerdeDiagramm),
     ("saeumnis-finanzamt", VwGVG.DiagrammSaeumnis.abgabenDiagramm),
     ("fristsetzung", VwGVG.DiagrammSaeumnis.gerichtDiagramm),
+    ("finanzamt", BAO.DiagrammFinanzamt.bescheidDiagramm),
+    ("finanzamt-zahlen", BAO.DiagrammFinanzamt.zahlenDiagramm),
     ("hoechstgericht", VwGG.DiagrammHoechstgericht.diagramm),
     ("bescheid", AVG.DiagrammBescheid.bescheidDiagramm),
     ("bescheid-vorentscheidung", AVG.DiagrammBescheid.vorentscheidungDiagramm),

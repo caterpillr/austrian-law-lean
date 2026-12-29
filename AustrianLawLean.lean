@@ -876,6 +876,7 @@ import AustrianLawLean.BAO.Beschwerdewirkung254
 import AustrianLawLean.BAO.Beweise166
 import AustrianLawLean.BAO.Coronarecht323c
 import AustrianLawLean.BAO.Datenschutz48e
+import AustrianLawLean.BAO.DiagrammFinanzamt
 import AustrianLawLean.BAO.Einbringung222
 import AustrianLawLean.BAO.Einhebungsverjaehrung238
 import AustrianLawLean.BAO.Entscheidung278
