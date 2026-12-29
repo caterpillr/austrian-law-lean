@@ -234,8 +234,10 @@ SOLL = [
     ("schwerarbeit", "§ 4 Pensionsgesetz (APG)", "NOR40269794", "APG/Pension", "71c932e16b"),
     ("regelpensionFrauen", "§ 16 Abs 6 APG", "NOR40274909", "APG/Pension", "a3777a047d"),
     ("abfertigungSelbstkuendigung", "§ 56 Oö. Landes-Vertragsbedienstetengesetz + § 70 Salzburger Landes-Vertragsbedienstetengesetz", "LOO40015984 LSB40024180", "OoeLVBG/Abfertigung SbgLVBG/Abfertigung", "7df68e570e"),
+    ("witweUnfallrente", "§ 215 ASVG", "NOR40154301", "ASVG/HinterbliebeneUnfall214", "027eb787d6"),
     ("korridor", "§ 38 Pensionsgesetz (APG)", "NOR40269795", "APG/Pension", "2c99290fc6"),
     ("regelpensionMaenner", "§ 253 ASVG", "NOR40043193", "APG/Pension", "320243bcbd"),
+    ("witwerUnfallrente", "§ 215 ASVG", "NOR40154301", "ASVG/HinterbliebeneUnfall214", "bd5eca0457"),
     ("geschworeneEnde", "§ 1 Geschworenen- und Schöffengesetz", "NOR12035404", "GSchG/Berufung", "d2b9eadd39"),
     ("laienrichterArbeitEnde", "§ 24 Arbeits- und Sozialgerichtsgesetz", "NOR40078768", "ASGG/Laienrichter15", "808dd0cf69"),
     ("beamteRuhestand", "§ 13 Beamten-Dienstrechtsgesetz", "NOR40185489", "BDG/Ruhestand", "0466c6cd8d"),
@@ -249,7 +251,7 @@ ZAHLEN = "13 drei 12 vier 207 16 18 18 212 16 0 250 9 31 18 21 18 170 24 27 18 2
 
 # Prüfsumme der Seite ohne die Tabellen der Abschnitte: Einleitung, Sprungleiste, Überschriften, Ländertabelle, Hinweise,
 # Verweise. Wer sie ändert, trägt den neuen Wert ein.
-REST = "48b581c3937116a4"
+REST = "e4783c83c4d27d15"
 
 # Die Abschnitte der Seite: Kennung im Modul, Überschrift, Text in der Sprungleiste, Anker
 ABSCHNITTE = [("bis13", "Bis 13 Jahre", "Bis 13", "bis-13-jahre"), ("mit14", "14 Jahre", "14", "14-jahre"),

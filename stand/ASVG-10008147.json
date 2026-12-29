@@ -3299,7 +3299,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-29",
       "dateien": [
-        "AustrianLawLean/ASVG/Rentenaenderung183.lean"
+        "AustrianLawLean/ASVG/Rentenaenderung183.lean",
+        "AustrianLawLean/ASVG/Rentenanfall204.lean"
       ]
     },
     {
@@ -3586,6 +3587,201 @@
       "hash_stand": "2026-12-29",
       "dateien": [
         "AustrianLawLean/ASVG/RehabilitationUnfall198.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "210",
+      "dokumentnummer": "NOR40121024",
+      "hash": "sha256:644e1f46327365c3d94d0c4f3816cced88e8ff4296908e4c320c886cd0bd5a16",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Gesamtrente210.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "213",
+      "dokumentnummer": "NOR40114492",
+      "hash": "sha256:547bb346a7d294fa24a66bf6f3895b09ad5bd4109f41ec202bbfc33027299189",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/HinterbliebeneUnfall214.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "214",
+      "dokumentnummer": "NOR40121026",
+      "hash": "sha256:5a6fd9d67e2db34eaaf1ba11b048282835ff927f824199cf808bd33a47269cb5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/HinterbliebeneUnfall214.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "215",
+      "dokumentnummer": "NOR40154301",
+      "hash": "sha256:81b2459c8b90b2effb1ec2f109febf706188ab5831a5238867d148c5a43056e1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/HinterbliebeneUnfall214.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "215a",
+      "dokumentnummer": "NOR12093711",
+      "hash": "sha256:97b8c20d18d3ac613c36514f56a8fc6aeaf6c1c4d77b8b1f8d51b9dafa17c7f8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/HinterbliebeneUnfall214.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "216",
+      "dokumentnummer": "NOR40264350",
+      "hash": "sha256:556239d4e9c03f2c9c9a3fa0ddd2002dfff8d98ed31cce312ff36dab4fc9c396",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/HinterbliebeneUnfall214.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "217",
+      "dokumentnummer": "NOR40264351",
+      "hash": "sha256:b4326a74ff67d2d09c94dfbc2afaa672bd9bd6b0c50dfef8bbf7c33fc095f465",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/HinterbliebeneUnfall214.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "213a",
+      "dokumentnummer": "NOR40211078",
+      "hash": "sha256:5b828a65fbd5024c717f3d3a06bb6fabafd5f7670b487d7576ff44423a228cf6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Integritaetsabgeltung213a.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "218",
+      "dokumentnummer": "NOR12093714",
+      "hash": "sha256:00a29618dac719ef213b9e84f7ba989f1f3522b266d5f76571c1d030d6ee35e7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/KinderElternUnfall218.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "219",
+      "dokumentnummer": "NOR12093715",
+      "hash": "sha256:a81a5ac837520ea9de6ee694984f221ad1010dd9b3530f49cbe6259e21559915",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/KinderElternUnfall218.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "220",
+      "dokumentnummer": "NOR12093716",
+      "hash": "sha256:8cc312af1df51806d4be0e3e951492649cefa82786d4eb74ab145d619f9d2c2e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/KinderElternUnfall218.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "204",
+      "dokumentnummer": "NOR40206230",
+      "hash": "sha256:428355a8e13cb9c8c0670897a28bab28907d0953adcd5ae758c1ff42e9894cf0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Rentenanfall204.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "208",
+      "dokumentnummer": "NOR12093702",
+      "hash": "sha256:7b970cf609c58e8313c9957baac33df084dda0377d4c25fb2095a4f845134ba2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Rentenanfall204.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "211",
+      "dokumentnummer": "NOR12093705",
+      "hash": "sha256:bbda47f2f3ca38f844e3009b557ef5620e44b16062666056bd4a17d4d1e3aefc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Uebergangsrente211.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "212",
+      "dokumentnummer": "NOR40188792",
+      "hash": "sha256:1fefe86c1860ae06511ec0e455707c1b4b8fc6d00b91b7b5c72c4decf37d7961",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Uebergangsrente211.lean"
       ]
     }
   ],

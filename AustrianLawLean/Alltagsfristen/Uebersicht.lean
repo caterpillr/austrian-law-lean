@@ -1,4 +1,5 @@
 import AustrianLawLean.ASVG.Faelligkeit58
+import AustrianLawLean.ASVG.Rentenanfall204
 import AustrianLawLean.ASVG.Rueckforderung69
 import AustrianLawLean.ASVG.Eintreibung64
 import AustrianLawLean.SbgCampG.Uebergang
@@ -408,6 +409,7 @@ inductive Zeile
   | versHaftpflicht
   | kovgKrankengeld
   | kovgRuhen
+  | unfallGesamtverguetung
   | mieterKuendigung
   | aufkuendigungEinwendungen
   | mietzinsUeberpruefung
@@ -605,6 +607,7 @@ def dauer : Zeile → Dauer
   | .kuendigungsanfechtung => .wochen 2
   | .kovgKrankengeld => .wochen 6
   | .kovgRuhen => .monate 3
+  | .unfallGesamtverguetung => .jahre 2
   | .krankenschutzNachJob => .wochen 6
   | .krankenschutzNachVersicherung => .wochen 6
   | .wochengeldNachJob => .wochen 32
@@ -1022,6 +1025,7 @@ inductive Beginn
   | rueckwaertsAnspruchsende
   | bekanntwerdenVeraenderung
   | wegfallRuhensgrund
+  | ablaufGesamtverguetung
   | todPflege
   | beginnPflegekarenz
   | unterkunftnahme
@@ -1086,6 +1090,7 @@ def beginn : Zeile → Beginn
   | .campAltbestandSbg | .campMobilheimAnteilSbg => .novelle2022Camping
   | .kovgKrankengeld => .endeLeistungKasse
   | .kovgRuhen => .wegfallRuhensgrund
+  | .unfallGesamtverguetung => .ablaufGesamtverguetung
   | .bescheidbeschwerde => .zustellungOderVerkuendung
   | .polizeibeschwerde => .kenntnisOderFreiheit
   | .einspruchStrafverfuegung | .vorstellung | .vorlageantrag | .sozialhilfeBeschwerdeBgld => .zustellung
@@ -1357,7 +1362,7 @@ def frei : Zeile → Frei
   | .noeVaterKarenzMeldung | .sbgKinderzulageMeldung => .offen
   | .noeVaterKarenzSpaeter | .noeVaterKarenzNachMutter | .bgldKlimaErstpruefung => .offen
   | .fezgBefristung => .keine
-  | .kovgKrankengeld | .kovgRuhen => .offen
+  | .kovgKrankengeld | .kovgRuhen | .unfallGesamtverguetung => .offen
   | .campVerzeichnisSbg | .campWohnmobilSbg | .campAltbestandSbg | .campMobilheimAnteilSbg => .offen
   | .stmkStrafregisterauskunft => .keine
   | .bescheidbeschwerde | .polizeibeschwerde | .einspruchStrafverfuegung | .anonymverfuegung | .organmandat | .vorstellung | .vorlageantrag
@@ -1622,6 +1627,15 @@ theorem dauer_passt_kovg :
       some ⟨2026, 8, 12⟩ ∧
     KOVG.Ruhen.bescheidAufAntrag ⟨2027, 1, 12⟩ ((dauer .kovgRuhen).ab ⟨2027, 1, 12⟩) = some .ja ∧
     KOVG.Ruhen.bescheidAufAntrag ⟨2027, 1, 12⟩ (((dauer .kovgRuhen).ab ⟨2027, 1, 12⟩).plusTage 1) = some .nein := by
+  decide +kernel
+
+/-- Versehrtenrente nach einer Gesamtvergütung (§ 209 Abs 2 ASVG): zwei Jahre ab dem Ende des abgefundenen Zeitraums für den
+Antrag, mit dem die Rente ab dem Folgetag gebührt. Die Regel für das Fristende ist im Modell Eingabe. -/
+theorem dauer_passt_unfall_gesamtverguetung :
+    ASVG.Rentenanfall204.renteNachVerguetung .avg33 Grundlagen.Fristende.kalender2026 ⟨2024, 4, 30⟩
+      ((dauer .unfallGesamtverguetung).ab ⟨2024, 4, 30⟩) .ja = some ⟨2024, 5, 1⟩ ∧
+    ASVG.Rentenanfall204.renteNachVerguetung .avg33 Grundlagen.Fristende.kalender2026 ⟨2024, 4, 30⟩
+      (((dauer .unfallGesamtverguetung).ab ⟨2024, 4, 30⟩).plusTage 1) .ja = some ⟨2026, 5, 1⟩ := by
   decide +kernel
 
 /-- Camping in Salzburg: ein Monat für das Mobilheim-Verzeichnis (§ 7c Abs 1a), vier Wochen Wartezeit nach der Anzeige eines
