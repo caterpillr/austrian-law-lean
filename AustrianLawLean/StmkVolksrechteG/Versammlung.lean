@@ -28,8 +28,11 @@ Wortlaut (Auszug):
 
 ## Geltungsbeginn
 
-Nach dem RIS gelten § 177 seit 19. Oktober 1995, § 178 seit 1. September 2017, §§ 179 und 182 seit 1. Jänner 1987, §§ 181, 185 und 186 seit
-1. September 2025 (LGBl. Nr. 69/2025, § 195 Abs 12). Die mit `…Ab` bezeichneten Funktionen geben davor `none`.
+Nach dem RIS gelten § 177 seit 19. Oktober 1995, § 178 seit 1. September 2017, §§ 179 und 182 seit 1. Jänner 1987. Die Dokumente der §§ 181,
+185 und 186 gelten seit 1. September 2025 (LGBl. Nr. 69/2025, § 195 Abs 12). Die früheren Fassungen wurden verglichen: § 181
+(`LST40009144`, seit 1. Jänner 1987) und § 185 Abs 1 und 2 (`LST40009148`) lauten gleich, ebenso § 186 Abs 5 seit 12. Oktober 1990
+(`LST40009149`); dort stand in § 186 Abs 1 die ‚Amtsverschwiegenheit‘ statt der Geheimhaltungspflichten. Die mit `…Ab` bezeichneten Funktionen
+geben vor dem jeweils ersten dieser Tage `none`.
 
 ## Lesarten
 
@@ -221,18 +224,18 @@ theorem erlaeuterung_beschwerde_grenze :
 
 /-! ## Fassungsgrenzen -/
 
-/-- § 181 in der Fassung seit 1. September 2025. -/
+/-- § 181 Abs 2, gleichlautend seit 1. Jänner 1987. -/
 def eingabeZuBehandelnAb (stichtag : Datum) (nameUndAdresse : Bool) (begehrenErkennbar allgemeineArt : Wertung) : Option Wertung :=
-  mitFassung ⟨2025, 9, 1⟩ stichtag (eingabeZuBehandeln nameUndAdresse begehrenErkennbar allgemeineArt)
+  mitFassung ⟨1987, 1, 1⟩ stichtag (eingabeZuBehandeln nameUndAdresse begehrenErkennbar allgemeineArt)
 
-/-- § 186 Abs 5 in der Fassung seit 1. September 2025. -/
+/-- § 186 Abs 5, gleichlautend seit 12. Oktober 1990. -/
 def beschwerdeBehandlungEntfaelltAb (stichtag : Datum) (erforderlich eingeladen mitHinweis erlaeutert : Bool) (fristTage : Nat)
     (angemessen : Wertung) : Option Wertung :=
-  mitFassung ⟨2025, 9, 1⟩ stichtag (beschwerdeBehandlungEntfaellt erforderlich eingeladen mitHinweis erlaeutert fristTage angemessen)
+  mitFassung ⟨1990, 10, 12⟩ stichtag (beschwerdeBehandlungEntfaellt erforderlich eingeladen mitHinweis erlaeutert fristTage angemessen)
 
 theorem eingaben_fassung_grenze :
-    eingabeZuBehandelnAb ⟨2025, 8, 31⟩ true .ja .ja = none ∧ eingabeZuBehandelnAb ⟨2025, 9, 1⟩ true .ja .ja = some .ja ∧
-    beschwerdeBehandlungEntfaelltAb ⟨2025, 8, 31⟩ true true true false 14 .ja = none ∧
-    beschwerdeBehandlungEntfaelltAb ⟨2025, 9, 1⟩ true true true false 14 .ja = some .ja := by decide +kernel
+    eingabeZuBehandelnAb ⟨1986, 12, 31⟩ true .ja .ja = none ∧ eingabeZuBehandelnAb ⟨1987, 1, 1⟩ true .ja .ja = some .ja ∧
+    beschwerdeBehandlungEntfaelltAb ⟨1990, 10, 11⟩ true true true false 14 .ja = none ∧
+    beschwerdeBehandlungEntfaelltAb ⟨1990, 10, 12⟩ true true true false 14 .ja = some .ja := by decide +kernel
 
 end AustrianLawLean.StmkVolksrechteG
