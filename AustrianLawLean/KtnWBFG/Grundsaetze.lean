@@ -38,6 +38,12 @@ Zitate (wörtlich, Auszüge in „…“):
   möglich oder zweckmäßig ist, genügt als Sicherstellung zwischenzeitig die Treuhanderklärung eines öffentlichen Notars oder
   Rechtsanwaltes“.
 
+## Geltungsbeginn
+
+Das Gesetz gilt seit 1. Jänner 2018 (§ 50 Abs 1) und nur für Vorhaben, deren Förderung danach beantragt wurde (Abs 6; III. Abschnitt:
+Abs 7). §§ 8 und 11 sind seither unverändert, § 2 in den Abs 2, 3, 5 und 7; das Verbot in § 1 Abs 2 Z 11 gilt ab 1. Jänner 2025.
+Für frühere Tage und ältere Vorhaben ist das Ergebnis `none`.
+
 ## Annahmen
 
 * **Anwendungsbereich (§ 50):** Die Funktionen rechnen nur für Vorhaben, deren Förderung nach dem 1. Jänner 2018 beantragt wurde
@@ -300,7 +306,7 @@ theorem ohne_antrag (a : Antrag) (s : Datum) (hs : Datum.lt s fassung2018 = fals
 example : stehtEntgegen { musterAntrag with antragGestellt := false, mittelVerfuegbar := .offen } true ⟨2026, 3, 1⟩ = some .ja :=
   ohne_antrag _ _ (by decide) rfl
 
-theorem entgegen_beispiele :
+theorem ktnwbfg_entgegen_beispiele :
     stehtEntgegen musterAntrag true ⟨2018, 1, 1⟩ = some .nein ∧
     stehtEntgegen musterAntrag true ⟨2017, 12, 31⟩ = none ∧
     stehtEntgegen musterAntrag false ⟨2026, 1, 1⟩ = none ∧
@@ -312,7 +318,7 @@ theorem entgegen_beispiele :
     stehtEntgegen { musterAntrag with auslaendischVorrechte := true, diplomatischGenutzt := true } true ⟨2026, 1, 1⟩ = some .ja := by
   decide
 
-theorem anwendbar_grenzen :
+theorem ktnwbfg_anwendbar_grenzen :
     anwendbar false none ⟨2018, 1, 1⟩ = some false ∧ anwendbar false none ⟨2018, 1, 2⟩ = some true ∧
     anwendbar true (some 2017) ⟨2026, 1, 1⟩ = some false ∧ anwendbar true (some 2018) ⟨2016, 1, 1⟩ = some true ∧
     anwendbar true none ⟨2026, 1, 1⟩ = none ∧ anwendbar true none ⟨2017, 1, 1⟩ = some false := by decide
@@ -332,7 +338,7 @@ theorem abgaben_faelle :
     abgabenbefreit .landesverwaltungsabgabe false ⟨2026, 1, 1⟩ = none ∧
     abgabenbefreit .landesverwaltungsabgabe true ⟨2017, 12, 31⟩ = none := by decide
 
-theorem kredit_beispiele :
+theorem ktnwbfg_kredit_beispiele :
     kreditCent (.hundertsatz 4000 20000000) 0 true ⟨2026, 1, 1⟩ = some 8000000 ∧
     kreditCent (.hundertsatz 3350 20000000) 500000 true ⟨2026, 1, 1⟩ = some 7200000 ∧
     kreditCent (.hundertsatz 3300 101) 0 true ⟨2026, 1, 1⟩ = none ∧
@@ -340,7 +346,7 @@ theorem kredit_beispiele :
     kreditCent (.fixbetrag 50000 80) 0 true ⟨2017, 12, 31⟩ = none ∧
     kreditCent (.fixbetrag 50000 80) 0 false ⟨2026, 1, 1⟩ = none := by decide
 
-theorem auszahlung_grenzen :
+theorem ktnwbfg_auszahlung_grenzen :
     auszahlungGehindert true true true true ⟨2026, 1, 1⟩ = some false ∧
     auszahlungGehindert false true true true ⟨2026, 1, 1⟩ = some true ∧
     auszahlungGehindert true false true true ⟨2026, 1, 1⟩ = some true ∧
@@ -359,7 +365,7 @@ theorem teilbetrag_genau (k g : Nat) (s : Datum) (hs : Datum.lt s fassung2018 = 
 example : teilbetragCent 8000000 30000000 30000000 true ⟨2026, 1, 1⟩ = some 8000000 :=
   teilbetrag_genau 8000000 30000000 ⟨2026, 1, 1⟩ (by decide) (by decide)
 
-theorem teilbetrag_beispiele :
+theorem ktnwbfg_teilbetrag_beispiele :
     teilbetragCent 8000000 5000000 20000000 true ⟨2026, 1, 1⟩ = some 2000000 ∧
     teilbetragCent 100 1 3 true ⟨2026, 1, 1⟩ = none ∧
     teilbetragCent 100 4 3 true ⟨2026, 1, 1⟩ = none ∧
@@ -373,12 +379,12 @@ theorem rang_faelle :
     rang .fuenf true ⟨2026, 1, 1⟩ = some .nichtGeregelt ∧ rang .zwei true ⟨2017, 12, 31⟩ = none ∧
     rang .zwei false ⟨2026, 1, 1⟩ = none := by decide
 
-theorem haftung_grenzen :
+theorem ktnwbfg_haftung_grenzen :
     haftungsbefreiung 0 true true ⟨2026, 1, 1⟩ = some (true, true) ∧
     haftungsbefreiung 0 false true ⟨2026, 1, 1⟩ = some (true, false) ∧ haftungsbefreiung 1 true true ⟨2026, 1, 1⟩ = none ∧
     haftungsbefreiung 0 true true ⟨2017, 12, 31⟩ = none ∧ haftungsbefreiung 0 true false ⟨2026, 1, 1⟩ = none := by decide
 
-theorem treuhand_faelle :
+theorem ktnwbfg_treuhand_faelle :
     treuhandGenuegt .ja .notar true true ⟨2026, 1, 1⟩ = some .ja ∧
     treuhandGenuegt .ja .rechtsanwalt true true ⟨2018, 1, 1⟩ = some .ja ∧
     treuhandGenuegt .offen .notar true true ⟨2026, 1, 1⟩ = some .offen ∧
