@@ -67,7 +67,7 @@ Kärnten 5. März 2018 zur Frist (siehe `## Spannungen`).
 **Rechtsprechung:** LVwG Kärnten 5. März 2018, KLVwG-S4-2066/6/2017, ECLI:AT:LVWGKA:2018:KLVwG.S4.2066.6.2017: »Das Antragsrecht ist grundsätzlich mit zwei Wochen befristet; nachdem die Behörde in ihrem Schriftverkehr keine förmlichen Verbesserungsaufträge (vgl. § 13 Abs. 3 AVG) erteilt und keine Fristen gesetzt hat, ist wohl der letztlich erst 1 ½ Monate später eingebrachte, dezidiert so bezeichnete, Antrag noch als rechtzeitig zu werten gewesen«
 
 **Modell:** `zahlungsstreitAntrag` folgt dem Wortlaut. Im entschiedenen Fall lag eine erste, unklare Eingabe innerhalb der Frist
-und die Behörde erteilte keinen Verbesserungsauftrag; nur dann (`fruehereEingabeUnklar`) antwortet es statt `nein` mit `offen`.
+und die Behörde erteilte keinen Verbesserungsauftrag; nur dann antwortet es statt `nein` mit `offen`.
 Das Gericht formuliert vorsichtig (‚wohl‘) und wies den Antrag in der Sache ab.
 
 ## Befunde
