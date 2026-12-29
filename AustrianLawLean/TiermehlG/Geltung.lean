@@ -81,7 +81,7 @@ def kundmachung2002 : Datum := ⟨2002, 6, 20⟩
 /-- Kundmachung der Anpassungsverordnung 2004 (BGBl. II Nr. 294/2004, BgblAuth). -/
 def kundmachung2004 : Datum := ⟨2004, 7, 21⟩
 
-/-- Die Fassung, die vor dem angeordneten, aber vor der Kundmachung liegenden Inkrafttreten galt: vom Tag des angeordneten
+/-- Die vorher kundgemachte Fassung, solange eine Anpassung zwar angeordnet, aber noch nicht kundgemacht war: vom Tag des angeordneten
 Inkrafttretens bis einschließlich zum Tag der Kundmachung; sonst `none`. -/
 def rueckwirkend (stichtag : Datum) : Option Stand :=
   if !stichtag.lt anpassung2002Tag && !kundmachung2002.lt stichtag then some .grundfassung
