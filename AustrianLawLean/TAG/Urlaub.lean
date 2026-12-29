@@ -100,7 +100,7 @@ theorem urlaub_ab_siebtem_jahr (b : Datum) (n : Nat) (hn : 7 ≤ n) (hb : Datum.
   simp only [Nat.min_def]
   split <;> omega
 
-/-- Der Anspruch wächst nicht ab, je später das Arbeitsjahr ist: monoton in `n` (ab dem ersten Jahr). -/
+/-- Je später das Arbeitsjahr, desto nicht weniger Werktage: monoton in `n` (ab dem ersten Jahr). -/
 theorem urlaub_monoton (b : Datum) (m n : Nat) (hm : 1 ≤ m) (hmn : m ≤ n) (hb : Datum.lt ⟨2010, 12, 31⟩ b = true)
     (x y : Nat) (hx : urlaubWerktage b m = some x) (hy : urlaubWerktage b n = some y) : x ≤ y := by
   rw [urlaub_formel b m hm hb] at hx

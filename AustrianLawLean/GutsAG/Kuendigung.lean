@@ -13,13 +13,15 @@ ausgesprochen werden; die Vorfassung `NOR12092520` vom 1. 1. 1994 bis 31. 12. 20
 Zitate (Wortlaut der Fassung):
 * **§ 17 Abs 2 Satz 1 und 2:** „Mangels einer für den Dienstnehmer günstigeren Vereinbarung kann der Dienstgeber das Dienstverhältnis mit
   Ablauf eines jeden Kalendervierteljahres durch vorgängige Kündigung lösen. Die Kündigungsfrist beträgt sechs Wochen und erhöht sich
-  nach dem vollendeten zweiten Dienstjahr auf zwei Monate, nach dem vollendeten fünfundzwanzigsten Dienstjahr auf fünf Monate.“
+  nach dem vollendeten zweiten Dienstjahr auf zwei Monate, nach dem vollendeten fünften Dienstjahr auf drei, nach dem vollendeten
+  fünfzehnten Dienstjahr auf vier, nach dem vollendeten fünfundzwanzigsten Dienstjahr auf fünf Monate.“
 * **§ 17 Abs 4 Satz 1 und 2:** „kann der Dienstnehmer das Dienstverhältnis mit dem letzten Tage eines Kalendermonats unter Einhaltung einer
-  einmonatigen Kündigungsfrist lösen. Diese Kündigungsfrist kann durch Vereinbarung bis zu einem halben Jahr ausgedehnt werden“
+  einmonatigen Kündigungsfrist lösen. Diese Kündigungsfrist kann durch Vereinbarung bis zu einem halben Jahr ausgedehnt werden“.
 * **§ 18:** „Ein für die Lebenszeit einer Person oder für länger als fünf Jahre vereinbartes Dienstverhältnis kann von dem Dienstnehmer
   nach Ablauf von fünf Jahren unter Einhaltung einer Kündigungsfrist von sechs Monaten gekündigt werden.“
 
-Die Dauer des Dienstverhältnisses ist in vollen Monaten eingegeben (24 Monate sind das zweite Dienstjahr, 60 das fünfte usw.). Die
+Annahmen: Das Dienstverhältnis ist unbefristet (§ 17 Abs 1) und es gibt keine für den Dienstnehmer günstigere Vereinbarung
+(§ 17 Abs 2 erster Satz, Abs 4). Die Dauer des Dienstverhältnisses ist in vollen Monaten eingegeben (24 Monate sind das zweite Dienstjahr, 60 das fünfte usw.). Die
 Länge der Frist ist gerechnet; ihr Ende (Kalendervierteljahr, Monatsende) ist nicht gerechnet: Das gehört zur Datumsrechnung, die hier
 nicht eingegeben wird.
 
@@ -38,6 +40,7 @@ Abfrage im RIS (28. 12. 2026, Textliste der Rechtssätze zum Gutsangestelltenges
 * § 17 Abs 3 (Vereinbarung über das Ende am 15. oder am letzten Tag des Monats; keine kürzere Dienstgeberfrist als das Gesetz vorsieht):
   Der Vergleich zweier Fristen mit verschiedenen Einheiten (Wochen gegen Monate) ist nicht festgelegt.
 * § 17 Abs 4 zweiter Satz (Frist des Dienstgebers nicht kürzer als die des Dienstnehmers): derselbe Vergleich.
+* § 17 Abs 1 erster Satz und Abs 2 erster Satz (befristete Dienstverhältnisse, günstigere Vereinbarung): Annahme, siehe oben.
 * § 17 Abs 5 (befristetes Dienstverhältnis zur Deckung eines vorübergehenden Bedarfs, erster Monat, eine Woche): nicht modelliert; die
   Voraussetzung „vorübergehender Bedarf“ ist eine Wertung.
 * § 16 Abs 2 (Dienstverhältnis auf Probe, höchstens ein Monat): ein Rechtssatz des VwGH (2000/08/0180) beschreibt den Probedienst, die Regel selbst ist nicht modelliert.
@@ -52,7 +55,7 @@ Abfrage im RIS (28. 12. 2026, Textliste der Rechtssätze zum Gutsangestelltenges
   sind sechs Wochen, 24 Monate zwei Monate. 59 Monate zwei Monate, 60 drei. Für die Länge gilt ‚vollendet‘: ein halbes Dienstjahr
   verlängert nichts.
 * **Der Dienstnehmer hat eine eigene Frist, die nur verlängert werden kann (`dienstnehmerVereinbarungZulaessig`):** Ein Monat ist die
-  gesetzliche Frist; die Vereinbarung darf bis zu sechs Monate ausdehnen, nicht darüber, und nicht unter einen Monat.
+  gesetzliche Frist; die Vereinbarung darf bis zu sechs Monate ausdehnen, nicht darüber. Eine kürzere Frist ist günstiger.
 * **Kündigung nach fünf Jahren nur bei Lebenszeit oder längerer Vereinbarung (`fuenfJahresRecht`):** Ein Vertrag von genau fünf Jahren
   gehört nicht dazu; `none` bedeutet, dass dieser Paragraph hier kein Recht gibt, nicht „nein“ für eine Kündigung nach anderen Regeln.
 * **Die Freizeit ist ein Fünftel, aufgerundet auf die Minute (`freizeitMinuten`):** Bei einer Woche von 40 Stunden (2400 Minuten) sind es
@@ -84,10 +87,11 @@ def dienstgeberFrist (stichtag : Datum) (dauerMonate : Nat) : Option Frist :=
   else if 24 ≤ dauerMonate then some (.monate 2)
   else some (.wochen 6)
 
-/-- Vereinbarte Kündigungsfrist des Dienstnehmers (§ 17 Abs 4 Satz 2): zulässig sind ein bis sechs Monate (ein halbes Jahr).
-Kürzer als ein Monat ist nicht günstiger als die gesetzliche Frist und daher nicht zulässig; länger als ein halbes Jahr auch nicht. -/
+/-- Vereinbarte Kündigungsfrist des Dienstnehmers (§ 17 Abs 4 Satz 2): die gesetzliche Frist von einem Monat kann durch Vereinbarung
+bis zu einem halben Jahr ausgedehnt werden, also höchstens sechs Monate. Eine kürzere Frist ist für den Dienstnehmer günstiger
+(§ 17 Abs 4 Satz 1: „günstigeren Vereinbarung“) und wird hier nicht als unzulässig geprüft; ihre Länge ist nicht gerechnet. -/
 def dienstnehmerVereinbarungZulaessig (monate : Nat) : Bool :=
-  decide (1 ≤ monate) && decide (monate ≤ 6)
+  decide (monate ≤ 6)
 
 /-- Kündigung des Dienstnehmers nach Ablauf von fünf Jahren (§ 18): nur bei einem Vertrag für die Lebenszeit oder für länger als fünf
 Jahre (`lebenszeitOderLaenger`, Pflichtfeld) und erst, wenn mindestens 60 Monate verstrichen sind (`bisherMonate`); dann sechs Monate
@@ -110,7 +114,7 @@ example : dienstgeberFrist ⟨2024, 5, 1⟩ 300 = some (.monate 5) := by decide
 /-- Kündigung am 31. 12. 2017 ist nach der Vorfassung zu beurteilen (`none`). -/
 example : dienstgeberFrist ⟨2017, 12, 31⟩ 24 = none := by decide
 
-example : dienstnehmerVereinbarungZulaessig 0 = false := by decide
+example : dienstnehmerVereinbarungZulaessig 0 = true := by decide
 example : dienstnehmerVereinbarungZulaessig 1 = true := by decide
 example : dienstnehmerVereinbarungZulaessig 6 = true := by decide
 example : dienstnehmerVereinbarungZulaessig 7 = false := by decide

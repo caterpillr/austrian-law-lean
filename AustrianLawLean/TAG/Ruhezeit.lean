@@ -31,9 +31,9 @@ Abfrage im RIS (28. 12. 2026): kein Rechtssatz zum Theaterarbeitsgesetz (Vwgh, L
 
 ## Geltungsbeginn
 
-Die Paragraphen gelten in der Fassung vom 1. 1. 2011 (§ 46 Abs 1). Nach § 46 Abs 3 gilt das Gesetz auch für Schauspielerinnen und
-Schauspieler mit einem vertraglichen Beginn vor 2011; ob dort die Wochenruhe nach diesem Gesetz oder nach dem Schauspielergesetz
-gilt, ist nicht geprüft. Die Funktionen hier setzen keinen Beginn voraus: Der Anwendungsbereich ist ein Parameter der Anwendung.
+Die Paragraphen gelten in der Fassung vom 1. 1. 2011 (§ 46 Abs 1) für Verträge, deren vertraglicher Beginn nach dem 31. 12. 2010 liegt.
+Nach § 46 Abs 3 gilt das Gesetz auch für Schauspielerinnen und Schauspieler mit einem Beginn vor 2011; ob dafür die Wochenruhe
+dieses Gesetzes oder die des Schauspielergesetzes gilt, ist nicht geprüft. Deshalb gibt `wochenruheZu` vor 2011 `none`.
 
 ## Nicht modelliert
 
@@ -50,7 +50,8 @@ gilt, ist nicht geprüft. Die Funktionen hier setzen keinen Beginn voraus: Der A
 ## Befunde
 
 * **Die 36 Stunden müssen einen ganzen Wochentag einschließen (`wochenruheEingehalten`):** Eine Ruhe von 36 Stunden von
-  Montag 18 Uhr bis Mittwoch 6 Uhr reicht nicht, weil kein ganzer Tag darin liegt. Beides ist eine Bedingung.
+  Montag 4 Uhr bis Dienstag 16 Uhr reicht nicht, weil kein ganzer Tag darin liegt. Beides ist eine Bedingung für die einzelne Woche;
+  eine kürzere Ruhe in einer einzelnen Woche ist nur im Ausgleich über 14 Tage möglich (`durchrechnungEingehalten`).
 * **Kurze Ruhezeiten zählen beim Ausgleich nicht (`durchrechnungEingehalten`):** Eine Ruhe von 23 Stunden zählt gar nicht,
   auch nicht zu einer langen Ruhe hinzu. Nur Ruhezeiten von mindestens 24 Stunden gehen in die Summe ein.
 * **Beschäftigung in der Ruhezeit: keine Ausnahme nach einer Zusammenfassung (`beschaeftigungInRuhezeit`):** Bei einer
@@ -66,12 +67,13 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen (Datum)
 
 /-- Wochenruhe in einer Kalenderwoche: 36 Stunden ununterbrochen und ein ganzer Wochentag darin (§ 17 Abs 3 Satz 1,
-§ 44 Abs 1 Satz 1). `stunden` ist die längste ununterbrochene Ruhe der Woche. -/
+§ 44 Abs 1 Satz 1). `stunden` ist die längste ununterbrochene Ruhe der Woche. Ob eine Woche gekürzt werden darf, sagt die
+Durchrechnung über 14 Tage (`durchrechnungEingehalten`), nicht diese Funktion. -/
 def wochenruheEingehalten (stunden : Nat) (ganzerWochentag : Bool) : Bool :=
   decide (36 ≤ stunden) && ganzerWochentag
 
 /-- Wochenruhe für Verträge mit vertraglichem Beginn nach dem 31. 12. 2010 (§ 46 Abs 1; `stichtag` ist der Beginn). `none` davor:
-die frühere Rechtslage ist hier nicht modelliert. -/
+das Gesetz gilt dort nur über § 46 Abs 3 (Schauspielerverträge, nicht geprüft). -/
 def wochenruheZu (stichtag : Datum) (stunden : Nat) (ganzerWochentag : Bool) : Option Bool :=
   if Datum.lt ⟨2010, 12, 31⟩ stichtag = true then some (wochenruheEingehalten stunden ganzerWochentag) else none
 
@@ -86,15 +88,17 @@ def achtStundenGrenzeEingehalten (minuten : Nat) : Bool :=
 
 /-- Beschäftigung eines Mitglieds in der vorgesehenen Wochenruhe (§ 17 Abs 7). `zusammengefasst`: die Ruhezeit ist nach
 Abs 6 zusammengefasst (dann ist jede Beschäftigung unzulässig: Schlussteil). Sonst ist die Beschäftigung nur zulässig, wenn
-ein Einspringen vereinbart ist oder eine Programmänderung unbedingt erforderlich ist. Das Ergebnis `offen`, wenn einer der
-beiden Gründe vorliegt: ob er „unbedingt“ erforderlich ist, ist eine Wertung. -/
+ein Einspringen vereinbart ist oder eine Programmänderung unbedingt erforderlich ist. Die Gründe sind notwendige Bedingungen:
+wer einen erfüllt, ist nicht schon zulässig. Deshalb `offen`, wenn einer der beiden Gründe vorliegt; „unbedingt“ ist eine Wertung. -/
 def beschaeftigungInRuhezeit (zusammengefasst einspringen programmaenderung : Bool) : Wertung :=
   if zusammengefasst then .nein
   else if einspringen || programmaenderung then .offen
   else .nein
 
 /-- Beschäftigung anderer Theaterarbeitnehmer/innen in der Wochenruhe (§ 44 Abs 4): nur zur Abwendung einer unmittelbaren
-Gefahr oder Notstand (Z 1) oder zur Behebung einer Betriebsstörung mit unvorhergesehenen Gründen (Z 2). Keiner der beiden
+Gefahr für Leben oder Gesundheit oder bei Notstand, sofort vorzunehmen (Z 1), oder zur Behebung einer Betriebsstörung oder eines
+unverhältnismäßigen wirtschaftlichen Schadens, wenn unvorhergesehene und nicht zu verhindernde Gründe vorliegen und andere zumutbare
+Maßnahmen nicht möglich sind (Z 2). Die Wertungen „unmittelbar“, „unvorhergesehen“ und „zumutbar“ sind nicht geprüft. Keiner der beiden
 Gründe: `nein`; einer: `offen` (die Wertung „unmittelbar“ und „unvorhergesehen“ ist nicht geprüft). -/
 def beschaeftigungAnderer (gefahr betriebsstoerung : Bool) : Wertung :=
   if gefahr || betriebsstoerung then .offen else .nein

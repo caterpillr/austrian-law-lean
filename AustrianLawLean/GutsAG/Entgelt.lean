@@ -10,7 +10,7 @@ Dokumentnummer: § 8 `NOR40216912` (seit 1. 9. 2019; die Abs 1 bis 2a stammen au
 1. 7. 2018, § 42 Abs 13; die Fassung 1. 7. 2018 bis 31. 8. 2019 ist `NOR40198610`). Die Vorfassung bis 30. 6. 2018 (`NOR12092511`) ist nicht gelesen.
 
 Zitate (Wortlaut der Fassung):
-* **§ 8 Abs 1 (Satz 1 und 2):** „Der Anspruch auf das Entgelt beträgt, wenn das Dienstverhältnis ein Jahr gedauert hat, jedenfalls acht
+* **§ 8 Abs 1 (Satz 2):** „Der Anspruch auf das Entgelt beträgt, wenn das Dienstverhältnis ein Jahr gedauert hat, jedenfalls acht
   Wochen; es erhöht sich auf die Dauer von zehn Wochen, wenn es fünfzehn Jahre, und auf zwölf Wochen, wenn es fünfundzwanzig Jahre
   ununterbrochen gedauert hat.“
 * **§ 8 Abs 2a (Satz 1 und 2):** „so behält er seinen Anspruch auf das Entgelt ohne Rücksicht auf andere Zeiten einer Dienstverhinderung
@@ -19,7 +19,8 @@ Zitate (Wortlaut der Fassung):
 
 Die Dauer des Dienstverhältnisses ist eine Eingabe in vollen Monaten (zwölf Monate sind ein Jahr, 180 Monate fünfzehn Jahre, 300
 Monate fünfundzwanzig Jahre): Die Schwellen gelten für ununterbrochene Dauer, und Monate sind die kleinste Einheit des Textes.
-Eine Woche sind sieben Kalendertage (Lesart).
+Eine Woche sind sieben Kalendertage (Lesart). Ein Anspruch besteht nur ohne Vorsatz und grobe Fahrlässigkeit an der Verhinderung
+(§ 8 Abs 1 und 2a); das ist eine Tatsache, die der Aufrufer prüft, und sie steht in keiner Funktion.
 
 ## Rechtsprechung
 
@@ -29,8 +30,9 @@ Lesarten.
 ## Geltungsbeginn
 
 Die Abs 1 bis 2a gelten für Dienstverhinderungen, die in nach dem 30. 6. 2018 begonnenen Arbeitsjahren eintreten (§ 42 Abs 13). Die
-Funktionen `vollWochen` und `unfallWochen` geben für ein Arbeitsjahr davor `none`. Die Zeile „Durch je weitere vier Wochen …“ (halber
-Bezug) ist nicht gerechnet (siehe unten).
+Funktionen `vollWochen` und `unfallWochen` geben für ein Arbeitsjahr davor `none`. Nach § 42 Abs 13 Satz 2 gilt das neue Recht auch für
+Verhinderungen, die am 1. 7. 2018 laufen, ab Beginn ihres Arbeitsjahres; dieser Fall ist nicht gerechnet (`none`). Die Zeile „Durch je
+weitere vier Wochen …“ (halber Bezug) ist nicht gerechnet (siehe unten).
 
 ## Nicht modelliert
 
@@ -104,7 +106,7 @@ example : vollWochen ⟨2018, 7, 1⟩ 12 = some 8 := by decide
 example : restVollTage ⟨2020, 1, 1⟩ 12 30 = some 26 := by decide
 example : restVollTage ⟨2020, 1, 1⟩ 12 60 = some 0 := by decide
 
-/-- Die volle Dauer wächst nicht mit weniger Monaten: monoton in der Dauer. -/
+/-- Mehr Monate Dienstzeit bringen nie weniger volle Wochen (monoton in der Dauer). -/
 theorem vollWochenFormel_monoton (m n : Nat) (h : m ≤ n) : vollWochenFormel m ≤ vollWochenFormel n := by
   unfold vollWochenFormel
   repeat' split
