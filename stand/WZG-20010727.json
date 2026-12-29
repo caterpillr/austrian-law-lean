@@ -1,0 +1,45 @@
+{
+  "gesetzesnummer": "20010727",
+  "normen": [
+    {
+      "kurz": "WZG",
+      "gesetzesnummer": "20010727",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40216384",
+      "dateien": [
+        "AustrianLawLean/WZG/Barrierefreiheit.lean"
+      ]
+    },
+    {
+      "kurz": "WZG",
+      "gesetzesnummer": "20010727",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40216385",
+      "dateien": [
+        "AustrianLawLean/WZG/Barrierefreiheit.lean"
+      ]
+    },
+    {
+      "kurz": "WZG",
+      "gesetzesnummer": "20010727",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40216386",
+      "dateien": [
+        "AustrianLawLean/WZG/Barrierefreiheit.lean"
+      ]
+    },
+    {
+      "kurz": "WZG",
+      "gesetzesnummer": "20010727",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40216392",
+      "dateien": [
+        "AustrianLawLean/WZG/Barrierefreiheit.lean"
+      ]
+    }
+  ]
+}

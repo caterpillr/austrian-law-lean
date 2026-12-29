@@ -1126,6 +1126,7 @@ import AustrianLawLean.BMSVG.Veranlagung28
 import AustrianLawLean.BMSVG.Vorsorgekasse18
 import AustrianLawLean.BoerseG.Beteiligungen
 import AustrianLawLean.BoerseG.Strafen
+import AustrianLawLean.BPBG.Preisbindung
 import AustrianLawLean.BPGG.Angehoerigenbonus
 import AustrianLawLean.BPGG.Anpassung
 import AustrianLawLean.BPGG.AnrechnungRuhenRueckforderung
@@ -2822,6 +2823,7 @@ import AustrianLawLean.Fragen.VeranstaltungenTirolVorarlberg
 import AustrianLawLean.Fragen.VeranstaltungsBetrieb
 import AustrianLawLean.Fragen.VeranstaltungTirolVbgVollzug
 import AustrianLawLean.Fragen.Verband
+import AustrianLawLean.Fragen.Verbraucherpreise
 import AustrianLawLean.Fragen.Verbrechensopfer
 import AustrianLawLean.Fragen.VerbrechensopferAntrag
 import AustrianLawLean.Fragen.VereinsbetriebUndSteuervertretung
@@ -7032,6 +7034,7 @@ import AustrianLawLean.WWFSG.Mietzins
 import AustrianLawLean.WWFSG.Neubau
 import AustrianLawLean.WWFSG.Sanierung
 import AustrianLawLean.WWFSG.Veraeusserung
+import AustrianLawLean.WZG.Barrierefreiheit
 import AustrianLawLean.ZaDiG.NichtAutorisiert
 import AustrianLawLean.ZDG.Aenderung
 import AustrianLawLean.ZDG.Aufschub

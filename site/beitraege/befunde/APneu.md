@@ -1,0 +1,2 @@
+## Neu, noch nicht eingeordnet
+- **Buchpreise und Barrierefreiheit im Bund.** Der Mindestpreis des Buchpreisbindungsgesetzes darf nur um 5 % unterschritten werden; die Ausnahme für Lagerware braucht zwei Zeitbedingungen, eine ausdrückliche Ankündigung und den Nachweis. Die Pflicht zur Barrierefreiheit von Bundeswebsites beginnt je nach Veröffentlichungsdatum am 23. September 2019, 2020 oder 23. Juni 2021.
