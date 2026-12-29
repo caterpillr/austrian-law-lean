@@ -8,5 +8,6 @@ Kündigung, Befristung, Miethöhe, Ablöse: Mit wenigen Fragen sehen Sie, was gi
 
 <div class="entry">
   <a class="entry-card" href="diagramme/kuendigung-miete.html"><b>Der Vermieter kündigt</b><span>Muss ich raus? Brief oder Gericht, Fristen, Nachzahlen, Räumungsaufschub.</span></a>
+  <a class="entry-card" href="diagramme/befristung.html"><b>Befristeter Vertrag</b><span>Endet er wirklich? Weiterwohnen und früher ausziehen.</span></a>
   <a class="entry-card" href="diagramme/kurzzeitvermietung.html"><b>Kurzzeitvermietung der Eigentumswohnung</b><span>Darf ich meine Wohnung in Wien über Airbnb vermieten?</span></a>
 </div>

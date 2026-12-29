@@ -37,7 +37,7 @@ Ein Schreiben vom Vermieter oder vom Gericht? Hier sehen Sie, was Sie sofort tun
 
 ## Nicht im Baum
 
-Kündigung durch Sie selbst, Tod des Mieters, Untermiete, Geschäftsräume im Besonderen, Pacht, Zusatzgründe gemeinnütziger Bauvereinigungen, Zahlungsbefehl über Miete. Ob Ihre Befristung wirksam ist, sagt der Baum nicht. Als Ausnahme vom Mietrecht zählen außerdem Zimmer in Hotels und Heimen und betreutes Wohnen. Gemeinnützige Genossenschaftswohnungen haben den Kündigungsschutz.
+Kündigung durch Sie selbst, Tod des Mieters, Untermiete, Geschäftsräume im Besonderen, Pacht, Zusatzgründe gemeinnütziger Bauvereinigungen, Zahlungsbefehl über Miete. Ob Ihre Befristung wirksam ist, zeigt [Befristeter Vertrag](befristung-diagramm.md). Als Ausnahme vom Mietrecht zählen außerdem Zimmer in Hotels und Heimen und betreutes Wohnen. Gemeinnützige Genossenschaftswohnungen haben den Kündigungsschutz.
 
 ## Was bewiesen ist
 

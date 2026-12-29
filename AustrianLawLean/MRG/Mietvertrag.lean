@@ -1,4 +1,6 @@
 import AustrianLawLean.MRG.Uebergang5Milg
+import AustrianLawLean.Grundlagen.Kuendigungstermin
+import AustrianLawLean.Grundlagen.Wertung
 
 /-!
 # Wohnungsmietvertrag: Prüfung gegen MRG, ABGB, KSchG und OGH-Rechtsprechung
@@ -99,6 +101,18 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 * **OGH RS0112440** (5Ob224/99y; 3Ob268/09x, `ECLI:AT:OGH0002:1999:RS0112440`): Die Überwälzung von
   Vertragserrichtungskosten auf den Mieter ist im MRG-Vollanwendungsbereich unzulässig.
 
+* **OGH RS0134890** (6Ob68/24d, `ECLI:AT:OGH0002:2024:RS0134890`): Das Kündigungsrecht des Mieters nach
+  § 29 Abs 2 MRG ist weder verzichtbar noch beschränkbar.
+* **OGH RS0134093** (8Ob79/22h, `ECLI:AT:OGH0002:2022:RS0134093`, Entscheidung am 29. Dezember 2026 im
+  Volltext gelesen): Kündigt der Mieter vor Ablauf des ersten Jahres, endet der Vertrag zum
+  frühestmöglichen Zeitpunkt (§ 33 Abs 1 MRG analog), bei monatlicher Kündigung also frühestens nach
+  16 Monaten.
+* **OGH RS0109759** (`ECLI:AT:OGH0002:1998:RS0109759`): Ist die Befristung nicht durchsetzbar, bleiben die
+  Parteien doch bis zum vereinbarten Ende an den Ausschluss der ordentlichen Kündigung gebunden, wenn keine
+  vorzeitige Kündigung vereinbart ist.
+* **OGH RS0032952** (`ECLI:AT:OGH0002:1992:RS0032952`): Eine eindeutige Ablehnung der Erneuerung, die im
+  unmittelbaren zeitlichen Zusammenhang mit dem Ablauf zugeht, verhindert die stillschweigende Erneuerung.
+
 ## Befunde
 
 * **Neue Mindestbefristung seit 1. Jänner 2026 (§ 29 Abs 1 Z 3 lit b MRG):** Für Unternehmer-Vermieter
@@ -128,6 +142,9 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
   Voll-, Teil- oder Ausnahmebereich des § 1 MRG (diese Einordnung ist Parameter `bereich`).
 * Im Einzelfall ausgehandelte Klauseln im Voll- oder Teilanwendungsbereich jenseits von Formblättern
   (im Modell durch `formblatt : Bool` für § 879 Abs 3 ABGB und § 6 Abs 3 KSchG gesteuert).
+
+* § 29 Abs 2: Frist bei verlängertem Vertrag (ob das erste Jahr neu zu laufen beginnt) und die
+  gerichtliche Aufkündigung; Abs 4 nur über die Mindestdauer.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -433,5 +450,60 @@ theorem vertragserrichtungskosten_im_vollanwendungsbereich_unwirksam (v : Wohnun
   have hm : Mangel.vertragserrichtungskostenUnzulaessig ∈ pruefe v := by
     simp [pruefe, klauselMaengel, wenn, hb, hk]
   exact ⟨hm, not_zulaessig_of_mem hm⟩
+
+/-! ## Vorzeitige Kündigung durch den Mieter und Ablauf (§ 29 Abs 2 und 3 MRG) -/
+
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.Grundlagen (Datum)
+
+/-- § 29 Abs 2 MRG (wirksam befristete Wohnungsmiete): Die Kündigung wirkt zum ersten Monatsletzten, für den
+    die dreimonatige Frist ab dem Zugang noch offen war und der nicht vor dem sechzehnten Monat liegt (ein
+    Jahr Bestand, dann drei Monate Frist; vor Ablauf des Jahres zugegangene Kündigungen wirken zu diesem
+    frühesten Termin, OGH RS0134093, § 33 Abs 1 analog). `beginn` ist der Beginn der ursprünglich
+    vereinbarten Vertragsdauer.
+
+    * @key p29/abs2 -/
+def endeKuendigungBefristet29 (beginn zugang : Datum) : Datum :=
+  let a := zugang.plusMonate 3
+  let b := beginn.plusMonate 15
+  AustrianLawLean.Grundlagen.Kuendigungstermin.monatsende (if Datum.le a b then b else a)
+
+/-- Folge des Ablaufs eines wirksam befristeten Wohnungsmietvertrags, wenn der Mieter weiter wohnt. -/
+inductive NachAblauf where
+  /-- Aufgelöst: Der Vermieter hat die Fortsetzung rechtzeitig abgelehnt oder Klage erhoben. -/
+  | beendet
+  /-- Einmalig erneuert (fünf oder drei Jahre); der Mieter kann jederzeit mit drei Monaten Frist kündigen. -/
+  | erneuert
+  /-- Unbefristet. -/
+  | unbefristet
+  /-- Von den Umständen abhängig. -/
+  | offen
+  deriving DecidableEq, Repr
+
+/-- § 29 Abs 3 lit b MRG: Wird der Vertrag nach Ablauf weder verlängert noch aufgelöst, gilt er einmalig als
+    erneuert; läuft auch diese Zeit ab, ohne dass er aufgelöst wird, als unbefristet. `aufgeloest` ist die
+    Wertung, ob rechtzeitig abgelehnt oder geklagt wurde (§ 569 ZPO, OGH RS0032952).
+
+    * @key p29/abs3/litb/satz1
+    * @key p29/abs3/litb/satz2 -/
+def nachAblauf29 (aufgeloest : Wertung) (schonEinmalErneuert : Bool) : NachAblauf :=
+  match aufgeloest with
+  | .ja => .beendet
+  | .offen => .offen
+  | .nein => if schonEinmalErneuert then .unbefristet else .erneuert
+
+/-- Grenzfälle zu § 29 Abs 2: Beginn 1. Dezember 2018 (Fall 8 Ob 79/22h): Kündigung vom 23. März 2019
+    wirkt erst zum 31. März 2020; ebenso bei Zugang am 30. November 2019, ein Tag später zum selben Termin,
+    im Jänner 2020 zum 30. April 2020. -/
+theorem kuendigungBefristet29_grenzen :
+    endeKuendigungBefristet29 ⟨2018, 12, 1⟩ ⟨2019, 3, 23⟩ = ⟨2020, 3, 31⟩ ∧
+    endeKuendigungBefristet29 ⟨2018, 12, 1⟩ ⟨2019, 11, 30⟩ = ⟨2020, 3, 31⟩ ∧
+    endeKuendigungBefristet29 ⟨2018, 12, 1⟩ ⟨2019, 12, 1⟩ = ⟨2020, 3, 31⟩ ∧
+    endeKuendigungBefristet29 ⟨2018, 12, 1⟩ ⟨2020, 1, 2⟩ = ⟨2020, 4, 30⟩ := by decide
+
+/-- § 29 Abs 3 lit b: Die Erneuerung erfolgt genau einmal; danach ist der Vertrag unbefristet. -/
+theorem nachAblauf29_einmalig :
+    nachAblauf29 .nein false = .erneuert ∧ nachAblauf29 .nein true = .unbefristet ∧
+    nachAblauf29 .ja false = .beendet ∧ nachAblauf29 .ja true = .beendet := by decide
 
 end AustrianLawLean.MRG.Mietvertrag
