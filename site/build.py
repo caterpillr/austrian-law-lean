@@ -301,6 +301,13 @@ DIAGRAMM_SEITEN = [
     ("site/ohne-bewilligung-am-wasser-diagramm.md", "diagramme/ohne-bewilligung-am-wasser.html"),
     ("site/oelunfall-diagramm.md", "diagramme/oelunfall.html"),
     ("site/fristlos-diagramm.md", "diagramme/fristlos.html"),
+    ("site/arbeit-diagramme.md", "diagramme/arbeit.html"),
+    ("site/kuendigung-anfechten-diagramm.md", "diagramme/kuendigung-anfechten.html"),
+    ("site/kuendigungsschutz-diagramm.md", "diagramme/kuendigungsschutz.html"),
+    ("site/kuendigungsfrist-diagramm.md", "diagramme/kuendigungsfrist.html"),
+    ("site/arbeitslosengeld-diagramm.md", "diagramme/arbeitslosengeld.html"),
+    ("site/sperre-diagramm.md", "diagramme/sperre.html"),
+    ("site/diskriminierung-diagramm.md", "diagramme/diskriminierung.html"),
     ("site/polizeikontrolle-diagramm.md", "diagramme/polizeikontrolle.html"),
     ("site/behoerde-diagramme.md", "diagramme/behoerde.html"),
     ("site/strafzettel-diagramm.md", "diagramme/strafzettel.html"),
@@ -1946,6 +1953,7 @@ FRAGEN_ZU_DATEI = {"Wohnungseigentum": "Wohnungseigentum", "Mietrecht": "Miete"}
 FRAGEN_GRUPPE = {
     "StiftungUmwelthaftung": 4,  # AustrianLawLean/Fragen/StiftungUmwelthaftung.lean (BUHG §§ 2 bis 18, BStFG §§ 8 bis 27)
     "VerfahrenSozialversicherung": 2,  # AustrianLawLean/Fragen/VerfahrenSozialversicherung.lean (ASVG §§ 361 bis 416)
+    "KassenGremienAufsicht": 2,  # AustrianLawLean/Fragen/KassenGremienAufsicht.lean (ASVG §§ 418 bis 459i)
     "PensionImHeimUndRegress": 2,  # AustrianLawLean/Fragen/PensionImHeimUndRegress.lean (ASVG §§ 105, 324, 332 bis 336)
     "Landesabgaben": 5,  # AustrianLawLean/Fragen/Landesabgaben.lean (Oö. und Tir. AbgG, Triestingtal-Verband)
     "AusgleichszulageSelbstversicherung": 2,  # AustrianLawLean/Fragen/AusgleichszulageSelbstversicherung.lean (ASVG §§ 18b, 19a, 31c, 292, 293, 367)

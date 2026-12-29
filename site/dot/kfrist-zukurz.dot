@@ -1,0 +1,19 @@
+digraph "Zu kurz gekündigt: was dann?" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Zu kurz gekündigt: was dann?"; labelloc=t; fontname="Helvetica";
+  "richtig" [label="Waren Frist und Termin\nsicher richtig?", URL="docs/AustrianLawLean/AngG/Arbeitsvertrag.html#AustrianLawLean.AngG.Arbeitsvertrag.gesetzlicheAgFrist", tooltip="Waren Frist und Termin sicher richtig?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40198599/NOR40198599.html", fillcolor="#dbe9f7"];
+  "schutz" [label="Stehen Sie unter\nbesonderem\nKündigungsschutz?", URL="docs/AustrianLawLean/AngG/Aufloesung19.html#AustrianLawLean.AngG.Aufloesung19.kuendigungsentschaedigung", tooltip="Stehen Sie unter besonderem Kündigungsschutz?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40198599/NOR40198599.html", fillcolor="#f2f2f2"];
+  "spaet" [label="Sind seit dem Ende schon\nmehr als sechs Monate\nvorbei?", URL="docs/AustrianLawLean/AngG/Aufloesung19.html#AustrianLawLean.AngG.Aufloesung19.rechtzeitig34", tooltip="Sind seit dem Ende schon mehr als sechs Monate vorbei?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12092403/NOR12092403.html", fillcolor="#f2f2f2"];
+  "z-richtig" [label="Aus Frist und Termin\ngibt es nichts. Prüfen\nSie die Anfechtung:\nmeist nur zwei Wochen ab\nZugang.", URL="docs/AustrianLawLean/AngG/Arbeitsvertrag.html#AustrianLawLean.AngG.Arbeitsvertrag.gesetzlicheAgFrist", tooltip="Aus Frist und Termin gibt es nichts. Prüfen Sie die Anfechtung: meist nur zwei Wochen ab Zugang.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40198599/NOR40198599.html", fillcolor="#d0d0d0", peripheries=2];
+  "z-schutz" [label="Dann ist die Kündigung\noft unwirksam: Baum\n‚Darf er kündigen?‘.\nSofort widersprechen, am\nbesten schriftlich.", URL="docs/AustrianLawLean/AngG/Aufloesung19.html#AustrianLawLean.AngG.Aufloesung19.kuendigungsentschaedigung", tooltip="Dann ist die Kündigung oft unwirksam: Baum ‚Darf er kündigen?‘. Sofort widersprechen, am besten schriftlich.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40198599/NOR40198599.html", fillcolor="#d0d0d0", peripheries=2];
+  "z-verf" [label="Offen: Meist zu spät.\nMögliche Ausnahme:\nTeile, die erst später\nfällig wurden. Sofort zur\nAK.", URL="docs/AustrianLawLean/AngG/Aufloesung19.html#AustrianLawLean.AngG.Aufloesung19.rechtzeitig34", tooltip="Offen: Meist zu spät. Mögliche Ausnahme: Teile, die erst später fällig wurden. Sofort zur AK.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12092403/NOR12092403.html", fillcolor="#d0d0d0", peripheries=2];
+  "z-ersatz" [label="Das Ende steht, aber Sie\nbekommen Entgelt bis zum\nrichtigen Termin (erste\n3 Monate ohne Abzug).\nBinnen 6 Monaten ab Ende\nklagen.", URL="docs/AustrianLawLean/AngG/Aufloesung19.html#AustrianLawLean.AngG.Aufloesung19.kuendigungsentschaedigung", tooltip="Das Ende steht, aber Sie bekommen Entgelt bis zum richtigen Termin (erste 3 Monate ohne Abzug). Binnen 6 Monaten ab Ende klagen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12092403/NOR12092403.html", fillcolor="#d0d0d0", peripheries=2];
+  "richtig" -> "z-richtig" [label="ja, sicher"];
+  "richtig" -> "schutz" [label="nein oder\nweiß nicht"];
+  "schutz" -> "z-schutz" [label="ja, sicher"];
+  "schutz" -> "spaet" [label="nein oder\nweiß nicht"];
+  "spaet" -> "z-verf" [label="ja, sicher"];
+  "spaet" -> "z-ersatz" [label="nein oder\nweiß nicht"];
+}

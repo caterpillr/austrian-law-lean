@@ -44,13 +44,15 @@ Keine eigene. Die Sätze sind Aussagen über das Modell (Rechnung in Minuten und
 * **Bei voraussichtlich sechsmonatigem Bedarf über 180 Stunden entscheidet nur das Merkmal:** Mit Bewegungsunfähigkeit ist es dann immer Stufe 7, auch bei gleichzeitig unkoordinierbarer Betreuung (`stufe_s7_gdw`); ohne den sechsmonatigen Bedarf gibt es nie eine Stufe (`keine_stufe_gdw`); beide ausgewiesen: Umschreibung der Definition, deren Rangfolge eine Modellwahl ist (siehe unten). Die Rangfolge
   7 vor 6 vor 5 vor 4 ist eine Eigenschaft der Modelldefinition `ueber180`; das Gesetz nennt für jede Stufe ihre Voraussetzungen (Wortlaut oben) und regelt den Fall, dass
   die Merkmale mehrerer Stufen zugleich zutreffen, nicht ausdrücklich. Die Lesart, dass die höchste Stufe gilt, deren Voraussetzungen vorliegen, liegt dem Modell zugrunde.
-* **Wer bis 180 Stunden braucht, hat nie mehr als Stufe 4** (`stufe_ab_5_nur_ueber_180`), gleich welche Merkmale vorliegen. Das folgt aus dem Wortlaut „mehr als 180 Stunden“ in allen drei Stufen 5 bis 7.
+* **Wer bis 180 Stunden braucht, hat nach § 4 Abs 2 allein nie mehr als Stufe 4** (`stufe_ab_5_nur_ueber_180`), gleich welche Merkmale vorliegen. Das folgt aus dem Wortlaut „mehr als 180 Stunden“ in allen drei Stufen 5 bis 7.
+  Höher führen kann die Mindesteinstufung nach § 4a (mindestens Stufe 5: Abs 3 bei Rollstuhlfahrern nach Abs 1 mit deutlichem Ausfall der oberen Extremitäten, Abs 6 bei Taubblinden).
 * **Mehr Bedarf und mehr Merkmale bringen nie weniger Pflegegeld** (`pflegegeld_monoton`): Das gilt für beliebige Betragstabellen mit nicht fallenden Beträgen; „nicht weniger“, nicht „mehr“, denn bei gleichen Beträgen zweier Stufen bleibt das Geld gleich. Streng mehr gibt es bei der Treppe (`betrag_streng_mono_stufe`). Dass die Beträge der Jahre
   tatsächlich so gestaffelt sind, ist eine Tatsache der Verordnungen (hier 2026, `pflegegeld_2026_monoton`), im Gesetzestext § 5 Abs 1 aber nicht als Regel formuliert.
 
 ## Nicht modelliert
 
 * Alles, was in `BPGG/Pflegegeld.lean` unter »Nicht modelliert« steht (Personenkreis, Hilfe und Erschwerniszuschlag in `BPGG/Einstufung.lean`, Anrechnung, Ruhen, Verfahren).
+* Die Mindesteinstufungen des § 4a (Rollstuhl, Sehbehinderung, Blindheit, Taubblindheit): Alle Sätze hier gelten nur für die Einstufung nach § 4 Abs 2.
 * Die Gleichung der Stufen mit den Stundenwerten der Einstufungsverordnung (Richtwerte); hier zählen nur die Minutenwerte des § 4 Abs 2.
 
 Keine Rechtsauskunft. Siehe README.
