@@ -3403,6 +3403,30 @@
       "dateien": [
         "AustrianLawLean/KtnAGO/Fragerecht.lean"
       ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "SHG OÖ 1998 §41",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/OoeSHG/Traegerersatz.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "SHG OÖ 1998 §43",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/OoeSHG/Traegerersatz.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "SHG OÖ 1998 §44",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/OoeSHG/Traegerersatz.lean"
+      ]
     }
   ]
 }

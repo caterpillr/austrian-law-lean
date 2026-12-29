@@ -1,0 +1,60 @@
+{
+  "gesetzesnummer": "20009160",
+  "indizes": [
+    "67 Versorgungsrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "CHlG",
+      "gesetzesnummer": "20009160",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40170470",
+      "hash": "sha256:4c9083e11715ac3c70f16eb9e17e08bdd04ec677dbace944d778136577de9d72",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/CHlG/Hilfeleistungen.lean"
+      ]
+    },
+    {
+      "kurz": "CHlG",
+      "gesetzesnummer": "20009160",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40170471",
+      "hash": "sha256:9955d7a56aa837458fdb938b95d9b07ec552047109ab21987c9090104f47c5fa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/CHlG/Hilfeleistungen.lean"
+      ]
+    },
+    {
+      "kurz": "CHlG",
+      "gesetzesnummer": "20009160",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40170472",
+      "hash": "sha256:686507ecb994a5d5dee5b3786cdd03af4f0ebea73392ea703f2e7fb85c026d7e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/CHlG/Hilfeleistungen.lean"
+      ]
+    },
+    {
+      "kurz": "CHlG",
+      "gesetzesnummer": "20009160",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40170477",
+      "hash": "sha256:1bbdaaaea2684b80e9f94eb4d07293466ac76e1f7bc192a3fb133ece30876d0e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/CHlG/Hilfeleistungen.lean"
+      ]
+    }
+  ]
+}

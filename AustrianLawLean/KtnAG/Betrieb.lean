@@ -74,10 +74,9 @@ gefunden. VwGH (Suchworte ‚Aufzug UND Sperre‘): kein Treffer.
 
 ## Nicht modelliert
 
-* §§ 1 bis 7 (Geltungsbereich, Begriffe, Vor- und Abnahmeprüfung, wesentliche Änderung).
-* § 9 Abs 1 (Behebungsbestätigung), Abs 2 Satz 3 (wesentliche Änderung), Abs 3 (Auftrag der Behörde).
-* § 11a (Betriebskontrolle; Intervalle nach der HBV 2009 des Bundes), § 12 Abs 2 bis 5, § 13 bis § 15, § 15b.
-* § 16 Abs 2 lit b bis f im Einzelnen (nur die Stufe ist modelliert) und Abs 5 (Widmung der Strafgelder), § 31 VStG.
+* §§ 1 bis 7 stehen in `KtnAG.Geltung` und `KtnAG.Verfahren`, § 11a in `KtnAG.Betriebskontrolle`, die §§ 12 bis 15 in
+  `KtnAG.Personen`, die Tatbestände des § 16 in `KtnAG.Strafen`.
+* § 16 Abs 5 (Widmung der Strafgelder), § 31 VStG.
 
 Keine Rechtsauskunft. Siehe README.
 -/
