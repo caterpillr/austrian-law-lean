@@ -1,0 +1,164 @@
+{
+  "gesetzesnummer": "10001907",
+  "indizes": [
+    "20/12 Urkunden"
+  ],
+  "normen": [
+    {
+      "kurz": "KraftlG",
+      "gesetzesnummer": "10001907",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40046959",
+      "hash": "sha256:458f110600dfd76102f939817720b81783af944d91fbc77374bb915cb5d60e0b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KraftlG/Aufgebot.lean"
+      ]
+    },
+    {
+      "kurz": "KraftlG",
+      "gesetzesnummer": "10001907",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR12025220",
+      "hash": "sha256:d759edca9056c72098a377726b8846f770e3c81f4b20d52eadd40f3b1a422bcc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KraftlG/Aufgebot.lean"
+      ]
+    },
+    {
+      "kurz": "KraftlG",
+      "gesetzesnummer": "10001907",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40046960",
+      "hash": "sha256:da00b9affdc6bc902be5ce7d626873c34f39aba2be45c2eed6f549cb3975f307",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KraftlG/Aufgebot.lean"
+      ]
+    },
+    {
+      "kurz": "KraftlG",
+      "gesetzesnummer": "10001907",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR12025225",
+      "hash": "sha256:5b0386cb987886bde2a2be502658b9b01f640ecd7699b4062ce4f47f1544a750",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KraftlG/Aufgebot.lean"
+      ]
+    },
+    {
+      "kurz": "KraftlG",
+      "gesetzesnummer": "10001907",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40046961",
+      "hash": "sha256:9e23eefb4fd69b99c87c823a342a53d0c1b00114de455296154db19cf39c05fa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KraftlG/Aufgebot.lean"
+      ]
+    },
+    {
+      "kurz": "KraftlG",
+      "gesetzesnummer": "10001907",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR12025227",
+      "hash": "sha256:fd94fe5b13963537b503668763ed618b53baf74dbeca01c9ef555dfdbb7eb9a4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KraftlG/Aufgebot.lean"
+      ]
+    },
+    {
+      "kurz": "KraftlG",
+      "gesetzesnummer": "10001907",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR12025228",
+      "hash": "sha256:0b1412c89935b80b6557f0102487b70bad04d7db3a80977c8cfa9c8840cc8a03",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KraftlG/Aufgebot.lean"
+      ]
+    },
+    {
+      "kurz": "KraftlG",
+      "gesetzesnummer": "10001907",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40046962",
+      "hash": "sha256:15fc4b65a7ce550af3737a5e1ec1f353ba8d3bd2e619d4ee2398f047429b0555",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KraftlG/Aufgebot.lean"
+      ]
+    },
+    {
+      "kurz": "KraftlG",
+      "gesetzesnummer": "10001907",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40046963",
+      "hash": "sha256:74614f403acbffc37ff08886be678f2ac1d884295d214472f33790ccb72f94f1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KraftlG/Aufgebot.lean"
+      ]
+    },
+    {
+      "kurz": "KraftlG",
+      "gesetzesnummer": "10001907",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR12025232",
+      "hash": "sha256:d3ba7aa547b9d02c2d3c30da9723ca6f5945164a1022e71bc1fd03d8e18464cb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KraftlG/Aufgebot.lean"
+      ]
+    },
+    {
+      "kurz": "KraftlG",
+      "gesetzesnummer": "10001907",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR12025235",
+      "hash": "sha256:93677ed8a72a3b05e4526c49dfc035ff3c095719069378d827498f053af253e4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KraftlG/Aufgebot.lean"
+      ]
+    },
+    {
+      "kurz": "KraftlG",
+      "gesetzesnummer": "10001907",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR40046964",
+      "hash": "sha256:53e6e9fcb72c2d903ba76fd2c969f3b4b582c55791375d67aee949479c65e084",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KraftlG/Aufgebot.lean"
+      ]
+    }
+  ]
+}
