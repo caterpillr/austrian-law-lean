@@ -1911,6 +1911,7 @@ def sortier_schluessel(titel: str) -> tuple:
 FRAGEN_ZU_DATEI = {"Wohnungseigentum": "Wohnungseigentum", "Mietrecht": "Miete"}
 FRAGEN_GRUPPE = {
     "InvaliditaetWitwenpension": 2,  # AustrianLawLean/Fragen/InvaliditaetWitwenpension.lean (ASVG §§ 253e, 254, 255, 258)
+    "KinderbildungKaerntenPersonal": 2,  # AustrianLawLean/Fragen/KinderbildungKaerntenPersonal.lean (K-KBBG: Anstellung, Bewilligung, Aufsicht)
     "Heilvorkommen": 5,  # AustrianLawLean/Fragen/Heilvorkommen.lean
     "MedienFoerderung": 7,  # AustrianLawLean/Fragen/MedienFoerderung.lean (PubFG, PresseFG, PolWerbG)
     "PatientenEntschaedigungLaender": 2,  # AustrianLawLean/Fragen/PatientenEntschaedigungLaender.lean
@@ -1918,6 +1919,7 @@ FRAGEN_GRUPPE = {
     "Berufspruefungen": 7,  # AustrianLawLean/Fragen/Berufspruefungen.lean (NPG, ABAG)
     "Rechtsanwaltspruefung": 7,  # AustrianLawLean/Fragen/Rechtsanwaltspruefung.lean (RAPG)
     "UmwelthaftungLaender": 7,  # AustrianLawLean/Fragen/UmwelthaftungLaender.lean (Bgld. UHG, Stmk. UHG: § 16 Abs 2, § 14, § 15, § 17)
+    "FeldschutzBoden": 7,  # AustrianLawLean/Fragen/FeldschutzBoden.lean (TirFeldSchG, BgldBodSchG)
     "GrundversorgungLand": 7,  # AustrianLawLean/Fragen/GrundversorgungLand.lean (Grundversorgungsgesetze der Länder)
     "LohndumpingHinweise": 2,  # AustrianLawLean/Fragen/LohndumpingHinweise.lean (HSchG §§ 9, 11, 13, 24, 28; FWBG Anhang I, § 5a; SBBG § 5, § 8a)
     "UebergangArbeitslosigkeitPension": 2,  # AustrianLawLean/Fragen/UebergangArbeitslosigkeitPension.lean (SUG, ÜHG)
@@ -2066,6 +2068,7 @@ FRAGEN_GRUPPE = {
     "PflegeverhaeltnisseStmkTirol": 1,  # AustrianLawLean/Fragen/PflegeverhaeltnisseStmkTirol.lean (Kinder- und Jugendhilfe, Pflege)
     "KinderJugendhilfeStmkHilfen": 1,  # AustrianLawLean/Fragen/KinderJugendhilfeStmkHilfen.lean (Kinder- und Jugendhilfe)
     "PflegeverhaeltnisseWienKaernten": 1,  # AustrianLawLean/Fragen/PflegeverhaeltnisseWienKaernten.lean (Kinder- und Jugendhilfe, Pflege)
+    "KtnStrassenErhaltung": 3,  # AustrianLawLean/Fragen/KtnStrassenErhaltung.lean (Winterdienst, Kreuzungen, Trassenverfahren in Kärnten)
     "StrassenKosten": 3,  # AustrianLawLean/Fragen/StrassenKosten.lean (Straßenkosten, Tunnelvideo)
     "LandesdienstOoeKarenzPraktikum": 2,  # AustrianLawLean/Fragen/LandesdienstOoeKarenzPraktikum.lean (Oö. LVBG §§ 9a bis 72c)
     "StrassenLaermMaut": 3,  # AustrianLawLean/Fragen/StrassenLaermMaut.lean (Umgebungslärm Vbg und Ktn, Maut Vbg)
@@ -2164,6 +2167,7 @@ FRAGEN_GRUPPE = {
     "VersicherungTierTransport": 4,  # AustrianLawLean/Fragen/VersicherungTierTransport.lean
     "Versicherungsvertrag": 4,  # AustrianLawLean/Fragen/Versicherungsvertrag.lean
     "Schifffahrt": 6,  # AustrianLawLean/Fragen/Schifffahrt.lean
+    "SchifffahrtAnlagen": 6,  # AustrianLawLean/Fragen/SchifffahrtAnlagen.lean
     "Behindertengremien": 2,  # AustrianLawLean/Fragen/Behindertengremien.lean
     "Genossenschaften": 5,  # AustrianLawLean/Fragen/Genossenschaften.lean
     "OoeUferschutz": 4, "WasserAnschluss": 4, "Nachbarn": 3, "Fahrgastrechte": 4, "WasserWald": 4, "Abfall": 4, "Raumordnung": 3, "Schadenersatz": 4, "Schulden": 4, "Schule": 2, "Sozialbeitraege": 2, "Bauernbeitraege": 2, "Arbeitslosenversicherung": 2, "AltersteilzeitUebergang": 2, "KontrollmeldungAllaussagen": 2, "KrankenversicherungLeistungsbezugAllaussagen": 2, "LeistungshoeheAllaussagen": 2, "NotstandshilfeAllaussagen": 2, "PensionsleistungenAllaussagen": 2, "PflegekarenzVersicherung": 2, "RueckforderungAllaussagen": 2, "Kammerumlagen": 5, "Sozialversicherung": 2, "Studium": 2, "PaedagogischeHochschule": 2, "PaedagogischeHochschuleStudium": 2, "Integration": 7, "FischereiSteiermark": 4, "FreieBerufeZugang": 5, "Fachhochschule": 2, "FHGOrganisation": 2, "Schischulen": 2, "OehBeitrag": 2, "Schuelerbeihilfe": 2, "SchuelerbeihilfeBezuege": 2, "SchuelerbeihilfeVerfahren": 2, "Berufsreifepruefung": 2, "BerufsreifepruefungAnerkennung": 2, "Zeitkarte": 4, "BauenGrenzen": 3, "Gesundheitsberufe": 1, "GesundheitsberufePflichten": 1, "ErstattungGesamt": 2, "MietAltvertraege": 3,

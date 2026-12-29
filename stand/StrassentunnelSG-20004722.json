@@ -1,0 +1,52 @@
+{
+  "gesetzesnummer": "20004722",
+  "normen": [
+    {
+      "kurz": "StraßentunnelSG",
+      "gesetzesnummer": "20004722",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40077252",
+      "hash": "sha256:6caf58c68b2369cba5ba3f40ca6d65bb5be35479fdfcbf0c6a58ea44ef2936cd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StrassentunnelSG/Geltung.lean"
+      ]
+    },
+    {
+      "kurz": "StraßentunnelSG",
+      "gesetzesnummer": "20004722",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40125575",
+      "hash": "sha256:457d360648cdf3af9d1475a054174b8673f5549d3b7cff5c0a5ab0c1a7a8eec7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "historisch": [
+        "NOR40077253"
+      ],
+      "notiz": "Fassung seit 31. 12. 2010; Altfassung 2006 bis 2010 ohne „unvorhersehbares“ in Z 6",
+      "dateien": [
+        "AustrianLawLean/StrassentunnelSG/Geltung.lean"
+      ]
+    },
+    {
+      "kurz": "StraßentunnelSG",
+      "gesetzesnummer": "20004722",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40125583",
+      "hash": "sha256:55cfc31332b820b3727b580c782068ffd4e44fbdb8fbcc2955ea9b2a021fcbdd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "historisch": [
+        "NOR40077265"
+      ],
+      "notiz": "Fassung seit 31. 12. 2010; Altfassung 2006 bis 2010 mit sieben Tatbeständen",
+      "dateien": [
+        "AustrianLawLean/StrassentunnelSG/Strafen.lean"
+      ]
+    }
+  ]
+}
