@@ -270,7 +270,7 @@ theorem aufhebung_trotz_kenntnis :
 
 /-- Zuständigkeit: Aktive zählen nach der Erlassung (Z 1); bei Ausgeschiedenen mit verschiedenen Ressorts bleibt es `offen`; in den übrigen
     Pensionssachen ist die oberste Dienstbehörde nicht zuständig. -/
-theorem zustaendigkeit_faelle :
+theorem dvg_zustaendigkeit_faelle :
     obersteBehoerdeZustaendig .nein false .ja .nein = .ja ∧ obersteBehoerdeZustaendig .nein true .nein .ja = .offen ∧
       obersteBehoerdeZustaendig .nein true .ja .ja = .ja ∧ obersteBehoerdeZustaendig .nein true .nein .nein = .nein ∧
       obersteBehoerdeZustaendig .ja false .ja .ja = .nein := by decide

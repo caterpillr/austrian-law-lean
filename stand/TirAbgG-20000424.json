@@ -12,9 +12,12 @@
       "hash": "sha256:060d32139ed8183a7de0270985499312673a7ecf9b99201f1cc17a7395a8d844",
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-29",
-      "notiz": "Strafsatz ab 1. 5. 2017; frühere Fassung LTI40034755 nicht gelesen",
+      "notiz": "Strafsatz ab 1. 5. 2017; frühere Fassung LTI40034755 gelesen",
       "dateien": [
         "AustrianLawLean/TirAbgG/Strafen.lean"
+      ],
+      "historisch": [
+        "LTI40034755"
       ]
     },
     {
@@ -27,9 +30,12 @@
       "hash": "sha256:994ce38e4c23dfc51a1f9c25567214925375c1626b3ed16dd12978a210c240e8",
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-29",
-      "notiz": "Strafsatz ab 1. 1. 2020; frühere Fassungen nicht gelesen",
+      "notiz": "Strafsatz ab 1. 1. 2020; frühere Fassungen gelesen",
       "dateien": [
         "AustrianLawLean/TirAbgG/Strafen.lean"
+      ],
+      "historisch": [
+        "LTI40039740"
       ]
     },
     {
@@ -42,9 +48,12 @@
       "hash": "sha256:4683d6010f893c695914c647cb52d42033b9471c487b184a51a7f4344a6111a4",
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-29",
-      "notiz": "Strafsatz ab 7. 4. 2020; frühere Fassung LTI40039741 nicht gelesen",
+      "notiz": "Strafsatz ab 7. 4. 2020; frühere Fassung LTI40039741 gelesen",
       "dateien": [
         "AustrianLawLean/TirAbgG/Strafen.lean"
+      ],
+      "historisch": [
+        "LTI40039741"
       ]
     },
     {

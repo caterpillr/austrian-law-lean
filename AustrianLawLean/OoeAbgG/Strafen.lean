@@ -12,7 +12,7 @@ Dokumente: § 10 `LOO40010135`, § 11 `LOO40010136`, § 12 `LOO40010137`, § 14 
 
 §§ 10 bis 12 und 14 gelten seit 1. Jänner 2010 in dieser Fassung. `hoechstbetragFuer` liefert für Taten vor diesem Tag `none`.
 § 9 ist seit 1. September 2026 entfallen. Bis 31. August 2026 regelte er die Verletzung der abgabenrechtlichen
-Geheimhaltungspflicht, die das Gericht nach § 310 bzw. § 121 StGB zu bestrafen hatte (`LOO40010134`); das ist nicht modelliert.
+Geheimhaltungspflicht, die das Gericht nach § 310 bzw. § 121 StGB zu bestrafen hatte; das ist nicht modelliert.
 Ebenso stehen die Landes- und Gemeindeverwaltungsabgaben (§ 1 Abs 1) außerhalb; ob eine Abgabe darunter fällt, prüft das
 Modell nicht.
 
