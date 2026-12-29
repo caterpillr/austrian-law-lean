@@ -358,12 +358,12 @@ def nachbarBeitrag (stichtag : Datum) (erklaert : Bool) (uebereinkommen : Option
     | none, .offen => none
 
 /-- Das Übereinkommen geht jedem Schlüssel vor. -/
-theorem uebereinkommen_geht_vor (stichtag : Datum) (h : Datum.lt stichtag ab2017 = false) (v b f k : Rat) (w : Wertung) :
+theorem ktnstrg_uebereinkommen_geht_vor (stichtag : Datum) (h : Datum.lt stichtag ab2017 = false) (v b f k : Rat) (w : Wertung) :
     nachbarBeitrag stichtag true (some v) w b f k = some v := by
   simp [nachbarBeitrag, h]
 
 example : nachbarBeitrag ⟨2026, 12, 29⟩ true (some 7) .offen (1 / 4) (1 / 2) 800 = some 7 :=
-  uebereinkommen_geht_vor _ (by decide) _ _ _ _ _
+  ktnstrg_uebereinkommen_geht_vor _ (by decide) _ _ _ _ _
 example : nachbarBeitrag ⟨2026, 12, 29⟩ true none .ja (1 / 4) (1 / 2) 800 = some 200 ∧
     nachbarBeitrag ⟨2026, 12, 29⟩ true none .nein (1 / 4) (1 / 2) 800 = some 400 ∧
     nachbarBeitrag ⟨2026, 12, 29⟩ true none .offen (1 / 4) (1 / 2) 800 = none ∧

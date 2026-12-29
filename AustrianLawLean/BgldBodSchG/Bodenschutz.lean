@@ -50,7 +50,7 @@ Nicht abgefragt.
   Müllkompost unabhängig von der Mahd-Frist verboten (§ 7 Abs 3; die Frist aus lit b kommt dazu).
 * `energiewald_nicht_verboten` und `kompost_frost_nicht_verboten`: Die Ausnahme für Energiewald gilt nur
   für lit f; das Verbot bei durchgefrorenen Böden in Abs 2 gilt nur für Klärschlamm, nicht für Müllkompost.
-* `strafe_grenzen`: Die Geldstrafe nach § 15 Abs 1 liegt zwischen 145 und 7.300 Euro, nach Abs 2 zwischen 36
+* `bgldbodschg_strafe_grenzen`: Die Geldstrafe nach § 15 Abs 1 liegt zwischen 145 und 7.300 Euro, nach Abs 2 zwischen 36
   und 2.200 Euro; die Grenzen sind beidseitig gesetzt (14 500 Cent ja, 14 499 nein; 730 000 Cent ja,
   730 001 nein; Abs 2: 3 600 Cent ja, 3 599 nein; 220 000 Cent ja, 220 001 nein).
 
@@ -78,7 +78,7 @@ Nicht abgefragt.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 5, 7, 15 Burgenländisches Bodenschutzgesetz | `befristung_drei_jahre`, `wiese_ohne_hygienisierung_verboten`, `kompost_frost_nicht_verboten`, `strafe_grenzen`
+-- Modultabelle: §§ 5, 7, 15 Burgenländisches Bodenschutzgesetz | `befristung_drei_jahre`, `wiese_ohne_hygienisierung_verboten`, `kompost_frost_nicht_verboten`, `bgldbodschg_strafe_grenzen`
 
 namespace AustrianLawLean.BgldBodSchG.Bodenschutz
 
@@ -198,7 +198,7 @@ theorem strafe_grenzen_abs2 :
       strafeImRahmen rahmenAbs2 220000 = true ∧ strafeImRahmen rahmenAbs2 220001 = false := by
   decide
 
-theorem strafe_grenzen :
+theorem bgldbodschg_strafe_grenzen :
     strafeImRahmen rahmenAbs1 14500 = true ∧ strafeImRahmen rahmenAbs1 14499 = false ∧
       strafeImRahmen rahmenAbs1 730000 = true ∧ strafeImRahmen rahmenAbs1 730001 = false := by
   decide

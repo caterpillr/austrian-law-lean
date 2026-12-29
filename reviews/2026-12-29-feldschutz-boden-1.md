@@ -9,7 +9,7 @@ T = `AustrianLawLean/TirFeldSchG/Feldschutz.lean`, B = `AustrianLawLean/BgldBodS
 5. **Klasse 2**, T:14–16. „Für Vorgänge davor gibt das Modell kein Ergebnis (`none`)“: Das tut nur `hoechstCentAb`; `mindestabstandVerletzt` (§ 6 ab 2014) und `strafbarLitC` haben keine Stichtagseingabe.
 6. **Klasse 2**, T:57–58. „Ist der Auftrag nach § 7 Abs 4 ausgeschlossen, bleibt er es“: `auftrag_ausschluss_bleibt` zeigt nur lit a am Muster, nicht lit b und c (lit c siehe 3).
 7. **Klasse 2**, T:75–76. „die Frist zur Entfernung ist nicht geregelt“: § 9 sagt „innerhalb einer angemessen festzusetzenden Frist“.
-8. **Klasse 2**, B:53–55 und B:192–195. Der Befund nennt unter `strafe_grenzen` auch 36 und 2.200 Euro; der Satz prüft nur `rahmenAbs1`. `rahmenAbs2` ist durch keinen Satz gesichert.
+8. **Klasse 2**, B:53–55 und B:192–195. Der Befund nennt unter `bgldbodschg_strafe_grenzen` auch 36 und 2.200 Euro; der Satz prüft nur `rahmenAbs1`. `rahmenAbs2` ist durch keinen Satz gesichert.
 9. **Klasse 2**, B:71. „§ 10 bis § 13 (… Ausnahme-Befugnisse …)“: Solche gibt es nicht; § 11 regelt Befehls- und Zwangsgewalt und Unterstützung durch den Sicherheitsdienst.
 10. **Klasse 2**, F:17–20. „Ja“ ohne die Bedingung, dass der Nachbargrund fremde landwirtschaftliche Grundfläche ist (in der Frage steht nur „Grenze des Nachbarn“; die Wiese ist die eigene).
 11. **Klasse 2**, F:26–28 und F:43–45. Auf „Wie lange“ und „Wie hoch“ antworten „Nein“ bzw. „Ja“; die Antwort passt nicht zur Frage (etwa „Kann die Behörde nach 61 Monaten noch …?“, „Kann die Strafe mehr als 7.300 Euro sein? Nein“).
@@ -26,7 +26,7 @@ Die Offen-Markierung zu § 7 Abs 1 lit b (B:59–62) und zu den früheren Fassun
 * Zehn-Meter-Streifen eingehalten, `strafbarLitC (!auftragAusgeschlossen …)`: nicht strafbar; Modell: true.
 ## Fragen
 * `frage_zehn_meter`: Ja, sofern fremde landwirtschaftliche Fläche angrenzt, bisher kein Wald und keine Ausnahme; Satz stimmt für das Muster (Befund 1, 10).
-* `frage_fuenf_jahre`: Nach 61 Monaten kein Auftrag mehr (auch früher möglich nach lit b, c); Satz stimmt, Antwortform siehe 11.
+* `frage_feldschutzboden_fuenf_jahre`: Nach 61 Monaten kein Auftrag mehr (auch früher möglich nach lit b, c); Satz stimmt, Antwortform siehe 11.
 * `frage_wiese_klaerschlamm`: Nein; Satz stimmt.
 * `frage_strafe_abs1`: 145 bis 7.300 Euro; Satz stimmt, Antwortform siehe 11.
 ## Grenzfälle

@@ -26,7 +26,7 @@ open AustrianLawLean.TirFeldSchG.Feldschutz in
 /-- **Frage:** Darf die Bezirksverwaltungsbehörde, wenn die Aufforstung 61 Monate zurückliegt, noch die
 Beseitigung des Bewuchses anordnen? (Tirol, § 7 Abs 4 lit a)
 **Antwort:** Nein, nach 60 vollendeten Monaten darf kein Beseitigungsauftrag mehr erteilt werden. -/
-theorem frage_fuenf_jahre :
+theorem frage_feldschutzboden_fuenf_jahre :
     auftragAusgeschlossen { musterBewuchsstand with aufforstungMonate := some 61 } = true := by
   decide
 
