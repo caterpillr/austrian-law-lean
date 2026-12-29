@@ -1,0 +1,2 @@
+## Wohnen
+| Tirol: als Nachbar durchsetzen, dass eine zu nahe an der Grenze gesetzte Aufforstung entfernt wird (der Auftrag muss vorher ergehen; bei Naturverjüngung zählt der Überschirmungsgrad) | 5 Jahre | Aufforstung | hier nicht geprüft, früher handeln | Ein Beseitigungsauftrag darf nicht mehr erteilt werden | [§ 7 Tiroler FSchG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40007983/LTI40007983.html) · [Modell](AustrianLawLean/TirFeldSchG/Feldschutz.lean) |

@@ -1,0 +1,2 @@
+### Wahlen, Zivildienst, Gewerbe und Weiteres
+| Bewilligten Steg oder andere Schifffahrtsanlage nach einer Zerstörung wieder benützen (gilt nur, wenn eine Bewilligung nötig ist) | 3 Jahre | Unterbrechung der Benützung durch die Zerstörung | rückt nicht | Bei mehr als drei Jahren Unterbrechung erlischt die Bewilligung | [§ 55 SchFG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40170216/NOR40170216.html) · [Modell](AustrianLawLean/SchFG/Anlagen.lean) |
