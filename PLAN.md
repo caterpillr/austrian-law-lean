@@ -344,6 +344,17 @@ Gesetz, das schon einen Kern hat, Paragraph für Paragraph bis zur Vollständigk
 - **Jagen und Fischen trennen (28. 12. 2026): erledigt.** Zwei Seiten, „Fischen“ und „Jagen“; beim Fischen Behinderung, Strafen,
   fremde Grundstücke und Jugend-Ausweis aus vorhandenen Modellen ergänzt. Lücken (auch beim Jagen) im Bericht
   [reviews/2026-12-28-fischen-jagen.md](reviews/2026-12-28-fischen-jagen.md). Befugnisse der Aufseher nicht aufgenommen.
+- **TODO: Entscheidungsbäume zur Sozialversicherung (Haralds Auftrag, 29. 12. 2026):** Eine eigene Übersichtsseite „Entscheidungsbäume:
+  Sozialversicherung“, verlinkt von „Entscheidungsbäume“, je Baum eine eigene Unterseite mit Erklärung (keine Sprungmarken).
+  Wertungen (Invalidität, Minderung der Erwerbsfähigkeit) fragt der Baum als Feststellung ab, sonst endet er mit ‚offen‘ und dem
+  nächsten Schritt. Jeder Pfad ist durch einen Satz im Modell gedeckt.
+  - Erste Runde (nach ASVG Paket 8 und 9): 1 Arbeitsunfall: Was steht mir zu? 2 Krankengeld: ab wann, wie lange? 3 Tödlicher
+    Arbeitsunfall: Wer in der Familie bekommt was? 4 Nicht oder falsch angemeldet: Bin ich versichert? 5 Invaliditätspension: Reha oder
+    Pension? 6 Witwen- und Witwerpension: befristet oder auf Dauer?
+  - Mit den Verfahrensteilen (ab Paket 16): 7 Bescheid der ÖGK oder PVA: Was jetzt?
+  - Kandidaten, am Text zu prüfen: Mitversicherung von Angehörigen; Krankenversicherung nach dem Ende der Arbeit; geringfügig oder
+    mehrere Beschäftigungen; Wahlarzt und Kostenerstattung; Wochengeld; Wiedereingliederungsteilzeit; Selbstversicherung bei Pflege von
+    Angehörigen; Rückforderung zu viel bezahlter Leistungen; Reha und Kur; Arbeitslosengeld (AlVG) und Pflegegeld (BPGG).
 - **Idee für später, zurückgestellt: Schilling-Beträge (28. 12. 2026):** Eine kleine Liste von Beträgen, die im geltenden Recht noch in
   Schilling stehen und heute noch wirken (Freigrenzen, Strafrahmen), mit Umrechnung in Euro. Ohne Gedenkmünzen, alte Budgets und
   Übergangsrecht. Der Nutzen ist derzeit nicht zu sehen, daher nicht begonnen. Anlass: das Register von Offenes Recht.
