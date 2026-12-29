@@ -700,9 +700,7 @@ den betroffenen Bestimmungen und den Beweisen. Die Aussagen gelten im Modell, ke
 
 - **Jugendschutz in Österreich: Bier und Wein ab 16, Spirituosen und Tabak ab 18, bei den Ausgehzeiten gibt es Unterschiede.** Bei den Grund-Altersgrenzen im öffentlichen Raum stimmen alle
   neun Bundesländer überein (Bier/Wein ab 16, Spirituosen und Tabak ab 18 — daneben gibt es echte
-  Landesunterschiede wie Kärntens 0,5-Promille-Grenze oder Rauschverbote in Salzburg und der Steiermark) (`alkohol_tabak_oeffentlich_einheitlich`). Zu
-  Hause aber verbieten Wien, Niederösterreich und das Burgenland nach dem Jugendschutzgesetz nichts — die
-  anderen sechs Länder kennen keine Ortsbeschränkung (`privat_ostregion_vs_rest`). Bei den Ausgehzeiten ist Salzburg das einzige Land mit
+  Landesunterschiede wie Kärntens 0,5-Promille-Grenze oder Rauschverbote in Salzburg und der Steiermark) (`alkohol_tabak_oeffentlich_einheitlich`). Zu Hause greifen die Verbote in Wien, Niederösterreich und im Burgenland nicht; in den anderen sechs Ländern beschränkt das Gesetz sie nicht auf öffentliche Orte, sie gelten also auch zu Hause (`privat_ostregion_vs_rest`). Bei den Ausgehzeiten ist Salzburg das einzige Land mit
   21 Uhr unter 12 (`salzburg_einziges_land_ab_21_uhr`), Oberösterreich als einziges eine Stunde strenger (22 bzw. 24 Uhr) (`oberoesterreich_einziges_land_13_um_2230`, `oberoesterreich_einziges_land_15_um_0030`).
 - **Geburtstag ist nicht gleich Geburtstag.** Im Zivilrecht wird man mit *Beginn* des Geburtstags älter (§ 903
   Satz 1 ABGB; wer am 29. Februar geboren ist, im Nicht-Schaltjahr am 28. Februar, § 902 Abs 2 ABGB, `schaltjahr_29_februar`). Die
