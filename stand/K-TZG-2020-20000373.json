@@ -1,0 +1,24 @@
+{
+  "land": "Kärnten",
+  "gesetzesnummer": "20000373",
+  "indizes": [
+    "74 Pflanzen- und Tierzucht"
+  ],
+  "normen": [
+    {
+      "kurz": "K-TZG 2020",
+      "gesetzesnummer": "20000373",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LKT40014851",
+      "hash": "sha256:25983bd2093f2e35ab7dced07e873438b8691ddfa814b0814ff34b52e145d7a9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KTZG/Strafen.lean"
+      ],
+      "notiz": "Strafbestimmung; Fassung seit dem Tag in der Modulkopf-Zeile „Geltungsbeginn“"
+    }
+  ]
+}

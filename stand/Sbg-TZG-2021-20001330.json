@@ -1,0 +1,39 @@
+{
+  "land": "Salzburg",
+  "gesetzesnummer": "20001330",
+  "indizes": [
+    "5 Land- und Forstwirtschaft"
+  ],
+  "normen": [
+    {
+      "kurz": "Sbg. TZG 2021",
+      "gesetzesnummer": "20001330",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "LSB40025175",
+      "hash": "sha256:2173d14505e8442a8f66d4ee45044fe87e56b2eadc0c97718a515a2c8dff97b5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/SlbgTZG/Strafen.lean"
+      ],
+      "notiz": "Strafbestimmung; Fassung seit dem Tag in der Modulkopf-Zeile „Geltungsbeginn“"
+    },
+    {
+      "kurz": "Sbg. TZG 2021",
+      "gesetzesnummer": "20001330",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LSB40025169",
+      "hash": "sha256:290a458bb032cea78190f9e4e31cbacdca71c62560ee2e7df329b1ca02198e94",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/SlbgTZG/Strafen.lean"
+      ],
+      "notiz": "Behörde (Lesart zur Strafbehörde offen)"
+    }
+  ]
+}

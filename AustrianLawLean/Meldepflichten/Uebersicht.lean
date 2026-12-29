@@ -112,6 +112,7 @@ import AustrianLawLean.KtnBStG.Totenbeschau
 import AustrianLawLean.StmkLBG.Totenbeschau
 import AustrianLawLean.OoeLVBG.KarenzurlaubPflege
 import AustrianLawLean.KKJHG.Pflege
+import AustrianLawLean.BgldWettGebG.Sorgfalt
 
 /-!
 # Meldepflichten im Überblick: die Zeilen der Übersichtsseite
@@ -965,5 +966,11 @@ theorem kind_pflegekind_anzeige_ktn :
     Rahmen bis 3 500 Euro (Bgld. § 14 Abs 1, Stmk. § 15 Abs 1), wenn das Gesetz gilt und die Tat nicht gerichtlich strafbar ist. -/
 theorem arbeit_umweltschaden :
     Umwelthaftung.strafeMitGericht .zeitlichNichtAusgeschlossen .verstaendigung .nein = .rahmenBisZu 3500 := by decide +kernel
+
+/-- Burgenland, § 9 Abs 1 Wettgebührengesetz: Die Anzeige genügt 48 Stunden vor der Veranstaltung, eine Minute weniger nicht. -/
+theorem arbeit_bgld_buchmacher_anzeige :
+    BgldWettGebG.anzeigeRechtzeitig ⟨2026, 12, 29⟩ (48 * 60) = some true ∧
+    BgldWettGebG.anzeigeRechtzeitig ⟨2026, 12, 29⟩ (48 * 60 - 1) = some false := by
+  decide
 
 end AustrianLawLean.Meldepflichten.Uebersicht

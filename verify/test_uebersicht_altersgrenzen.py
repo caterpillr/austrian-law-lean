@@ -170,7 +170,7 @@ SOLL = [
     ("solarium", "§ 1 Solarien-Verordnung", "NOR40116925", "GewO/Koerper", "d49fc9480c"),
     ("landtagWaehlbar", "Art 95 B-VG + Wählen in Land und Gemeinde", "NOR40180898", "Landesverfassung/Wahlrecht", "8d1ac2a5d4"),
     ("gemeindeWaehlbar", "Gemeindewahlordnungen der Länder", "", "Wahlen/Uebersicht", "8461c11039"),
-    ("wetten", "§ 19 Wiener Wettengesetz + § 25 Wiener Wettengesetz", "LWI40012705 LWI40012683", "WrWettG/Spielerschutz", "235c6475b7"),
+    ("wetten", "§ 19 Wiener Wettengesetz + § 25 Wiener Wettengesetz + § 8 NÖ Wettgesetz + § 9b K-TBWG", "LWI40012705 LWI40012683 LNO40049313 LKT40014418", "WrWettG/Spielerschutz NOeWettG/Wettschutz KrntTBWG/Wettschutz", "bd9a2ea18c"),
     ("bordellZutritt", "§ 8 Kärntner Prostitutionsgesetz + § 8 Oö. Sexualdienstleistungsgesetz + § 10 Steiermärkisches Prostitutionsgesetz", "LKT40008312 LOO40018709 LST40033178", "KtnProstG/Betrieb", "e6129802c5"),
     ("ausbildungspflichtEnde", "§ 3 Ausbildungspflichtgesetz", "NOR40262640", "APflG/Ausbildungspflicht", "ecddad03a1"),
     ("freiwilligesJahrOhneAbschluss", "§ 32 Schulunterrichtsgesetz", "NOR40212102", "SchUG/Schuldauer", "4b0422da66"),
@@ -234,8 +234,10 @@ SOLL = [
     ("schwerarbeit", "§ 4 Pensionsgesetz (APG)", "NOR40269794", "APG/Pension", "71c932e16b"),
     ("regelpensionFrauen", "§ 16 Abs 6 APG", "NOR40274909", "APG/Pension", "a3777a047d"),
     ("abfertigungSelbstkuendigung", "§ 56 Oö. Landes-Vertragsbedienstetengesetz + § 70 Salzburger Landes-Vertragsbedienstetengesetz", "LOO40015984 LSB40024180", "OoeLVBG/Abfertigung SbgLVBG/Abfertigung", "7df68e570e"),
+    ("witweUnfallrente", "§ 215 ASVG", "NOR40154301", "ASVG/HinterbliebeneUnfall214", "027eb787d6"),
     ("korridor", "§ 38 Pensionsgesetz (APG)", "NOR40269795", "APG/Pension", "2c99290fc6"),
     ("regelpensionMaenner", "§ 253 ASVG", "NOR40043193", "APG/Pension", "320243bcbd"),
+    ("witwerUnfallrente", "§ 215 ASVG", "NOR40154301", "ASVG/HinterbliebeneUnfall214", "bd5eca0457"),
     ("geschworeneEnde", "§ 1 Geschworenen- und Schöffengesetz", "NOR12035404", "GSchG/Berufung", "d2b9eadd39"),
     ("laienrichterArbeitEnde", "§ 24 Arbeits- und Sozialgerichtsgesetz", "NOR40078768", "ASGG/Laienrichter15", "808dd0cf69"),
     ("beamteRuhestand", "§ 13 Beamten-Dienstrechtsgesetz", "NOR40185489", "BDG/Ruhestand", "0466c6cd8d"),
@@ -249,7 +251,7 @@ ZAHLEN = "13 drei 12 vier 207 16 18 18 212 16 0 250 9 31 18 21 18 170 24 27 18 2
 
 # Prüfsumme der Seite ohne die Tabellen der Abschnitte: Einleitung, Sprungleiste, Überschriften, Ländertabelle, Hinweise,
 # Verweise. Wer sie ändert, trägt den neuen Wert ein.
-REST = "48b581c3937116a4"
+REST = "e4783c83c4d27d15"
 
 # Die Abschnitte der Seite: Kennung im Modul, Überschrift, Text in der Sprungleiste, Anker
 ABSCHNITTE = [("bis13", "Bis 13 Jahre", "Bis 13", "bis-13-jahre"), ("mit14", "14 Jahre", "14", "14-jahre"),
