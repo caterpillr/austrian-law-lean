@@ -2731,6 +2731,7 @@ import AustrianLawLean.Fragen.SchulVerfahren
 import AustrianLawLean.Fragen.Schulversuche
 import AustrianLawLean.Fragen.Schutzgebiete
 import AustrianLawLean.Fragen.Schutzrechte1
+import AustrianLawLean.Fragen.SchutzrechteRest
 import AustrianLawLean.Fragen.SchwangerArbeiten
 import AustrianLawLean.Fragen.SeBetriebsrat
 import AustrianLawLean.Fragen.SeilbahnBetrieb
@@ -3505,6 +3506,7 @@ import AustrianLawLean.GuKG.Kompetenz
 import AustrianLawLean.GuKG.Pflichten
 import AustrianLawLean.HAG.Hundeabgabe
 import AustrianLawLean.HalblSchG.Schutzbeginn
+import AustrianLawLean.HalblSchV.Anmeldung
 import AustrianLawLean.HBeG.Betreuung
 import AustrianLawLean.HBeG.Foerderung
 import AustrianLawLean.HbG.Beendigung
@@ -4852,6 +4854,7 @@ import AustrianLawLean.PRG.Begriff
 import AustrianLawLean.PRG.Gewaehrleistung
 import AustrianLawLean.PRG.Preis
 import AustrianLawLean.PRG.Ruecktritt
+import AustrianLawLean.ProdPiratG2020.Kosten
 import AustrianLawLean.Pruefungen.Abgabenliste
 import AustrianLawLean.Pruefungen.Arbeitsvertrag
 import AustrianLawLean.Pruefungen.Arbeitsvertragscheck
