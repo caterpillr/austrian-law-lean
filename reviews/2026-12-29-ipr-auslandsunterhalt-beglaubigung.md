@@ -45,3 +45,17 @@ Geprüft: `AUG/Verfahren.lean`, `ApostilleG/Ausstellung.lean`, `KonsBeglG/Vermer
 - „KonsBeglG § 1 ohne Wirkung“: vertretbar (Gegenstand des Gesetzes; die Funktionen setzen Konsularbehörden voraus).
 - Abschnitt 4, Zeilen zu `zustaendig` („Urkunde am 30. 6. 2017“): falsch angeknüpft (Fund 2).
 - Wiederholte Abfrage (`--suchworte "Apostille" --gericht Vwgh --entscheidungstexte`): **7 Treffer**, 7 gezeigt, keiner nennt das Apostillegesetz in den Normen; deckt sich mit dem Prüfblatt.
+
+## Erledigung
+
+| Fund | Was geschehen ist |
+| --- | --- |
+| 1, 2, 3, 4, 5, 6, 8, 12, 13, 14, 16, 17, 18 | ApostilleG und KonsBeglG sind aus dem Paket genommen (Entwürfe außerhalb des Branches); das Paket enthält nur das Auslandsunterhaltsgesetz. |
+| 7 | Feld `antragstellerNach6Abs1` eingeführt; `ohneEinkommenspruefungNachAbs2` (umbenannt) verlangt es; Beispiele gesetzt. |
+| 9 | Doc-Kommentar von `einbehaltZulaessig` nennt den nach § 9 Abs 2 beigegebenen Rechtsanwalt im Verfahren über einen Antrag aus dem Ausland; die Frage nennt das ebenso. |
+| 10 | Name gegen „allgemein“ ersetzt (`…NachAbs2`); der Doc-Kommentar nennt Abs 1 als nicht modelliert. |
+| 11 | `verfahrensweg` gibt `beide`, wenn Übereinkommen und Gegenseitigkeit zugleich gelten; der Satz `uebereinkommen_immer_weg` behauptet keinen Vorrang mehr. |
+| 15 | Abschnitt „Rechtsprechung“ nennt nur die tatsächlich abgefragten Stellen (Justiz); Vwgh, Vfgh, Lvwg nicht abgefragt. |
+| 19 | Frage nennt Eltern-Kind-Beziehung und „nicht offenbar mutwillig oder aussichtslos“; die Antwort nennt die Annahmen. |
+| 20 | „ein Viertel“ statt „unter einem Viertel“ (der Satz beweist `≤`); „aus einer fehlenden Angabe“. |
+| 19 (Prüfblatt) | Zeile `§ 1 ApostilleG` betrifft den Entwurf, nicht das Paket. |
