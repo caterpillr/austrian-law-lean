@@ -1,0 +1,86 @@
+{
+  "gesetzesnummer": "10008193",
+  "indizes": [
+    "63/04 Bundesbedienstetenschutz"
+  ],
+  "normen": [
+    {
+      "kurz": "ÜHG",
+      "gesetzesnummer": "10008193",
+      "art": "Art",
+      "nummer": "1 § 1",
+      "dokumentnummer": "NOR40160154",
+      "hash": "sha256:0df56fa74692abc59a00b79efe2a81096ca0a8159de268c0e4c2b88c2b480681",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/UeberbrG/Anspruch.lean"
+      ]
+    },
+    {
+      "kurz": "ÜHG",
+      "gesetzesnummer": "10008193",
+      "art": "Art",
+      "nummer": "1 § 2",
+      "dokumentnummer": "NOR40120392",
+      "hash": "sha256:45ccc08a17754a66ef64ee3f64f8041ccb2fb46d4bc49461ef34be921b93a24a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/UeberbrG/Anspruch.lean"
+      ]
+    },
+    {
+      "kurz": "ÜHG",
+      "gesetzesnummer": "10008193",
+      "art": "Art",
+      "nummer": "1 § 3",
+      "dokumentnummer": "NOR40022420",
+      "hash": "sha256:6cb9d5179000724443634a067e4238a545f956132dbb69fd05764db768390f2e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/UeberbrG/Anspruch.lean"
+      ]
+    },
+    {
+      "kurz": "ÜHG",
+      "gesetzesnummer": "10008193",
+      "art": "Art",
+      "nummer": "1 § 6",
+      "dokumentnummer": "NOR12113814",
+      "hash": "sha256:fbe76d4b19a5520f0433416403c9c9b8064b3394d17ed02e6388262c65b5f8af",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/UeberbrG/Anspruch.lean"
+      ]
+    },
+    {
+      "kurz": "ÜHG",
+      "gesetzesnummer": "10008193",
+      "art": "Art",
+      "nummer": "1 § 7",
+      "dokumentnummer": "NOR40120393",
+      "hash": "sha256:a6d3846a36c69b0005213bf3987f5bbc70ba09efaa5a577c9fc1c8ac8aa5e3fa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/UeberbrG/Anspruch.lean"
+      ]
+    },
+    {
+      "kurz": "ÜHG",
+      "gesetzesnummer": "10008193",
+      "art": "Art",
+      "nummer": "3 § 13",
+      "dokumentnummer": "NOR40160155",
+      "hash": "sha256:d82429b2c2c07c76c08c753e133363eba6b6ce2913eb4804dee16f8f7b07b641",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/UeberbrG/Anspruch.lean"
+      ]
+    }
+  ]
+}

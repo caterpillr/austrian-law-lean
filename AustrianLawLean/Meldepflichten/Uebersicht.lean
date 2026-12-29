@@ -105,6 +105,7 @@ import AustrianLawLean.SbgLBG.Totenbeschau
 import AustrianLawLean.BgldLBG.Anlagen
 import AustrianLawLean.StmkLBG.Anzeige
 import AustrianLawLean.StWUG.Wohnunterstuetzung
+import AustrianLawLean.KFFG.Familienzuschuss
 import AustrianLawLean.KtnBStG.Anzeige
 import AustrianLawLean.KtnBStG.Totenbeschau
 import AustrianLawLean.StmkLBG.Totenbeschau
@@ -571,6 +572,12 @@ theorem aenderung_buag_ueberbrueckung :
     BUAG.Ueberbrueckungsgeld.unterbrechungsMeldungRechtzeitig ⟨2026, 7, 6⟩ ⟨2026, 7, 1⟩ = some true ∧
     BUAG.Ueberbrueckungsgeld.neuerlicherBezugRechtzeitig ⟨2026, 8, 31⟩ ⟨2026, 8, 17⟩ = some true ∧
     BUAG.Ueberbrueckungsgeld.neuerlicherBezugRechtzeitig ⟨2026, 8, 31⟩ ⟨2026, 8, 18⟩ = some false := by decide +kernel
+
+/-- Kärntner Familienzuschuss (§ 9 K-FFG): Änderungen spätestens vier Wochen nach der Kenntnis; 11. Jänner 2027: der 8. Februar
+    wahrt die Höchstfrist, der 9. nicht. -/
+theorem aenderung_kffg :
+    KFFG.Familienzuschuss.meldungHoechstfristGewahrt ⟨2027, 1, 11⟩ ⟨2027, 2, 8⟩ = some .ja ∧
+    KFFG.Familienzuschuss.meldungHoechstfristGewahrt ⟨2027, 1, 11⟩ ⟨2027, 2, 9⟩ = some .nein := by decide +kernel
 
 /-! ## Todesfall -/
 

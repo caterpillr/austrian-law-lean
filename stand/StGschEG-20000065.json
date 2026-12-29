@@ -1,0 +1,51 @@
+{
+  "land": "Steiermark",
+  "gesetzesnummer": "20000065",
+  "indizes": [
+    "9290 Gewaltschutz"
+  ],
+  "normen": [
+    {
+      "kurz": "StGschEG",
+      "gesetzesnummer": "20000065",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LST40000873",
+      "hash": "sha256:39eb69c5e0e7665139379f7baed858950ae3ce15bfbef076b9fcdfb4a6898c7d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/StGschEG/Hilfe.lean"
+      ]
+    },
+    {
+      "kurz": "StGschEG",
+      "gesetzesnummer": "20000065",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LST40000875",
+      "hash": "sha256:3e83f2d05f7621ff6b2d2f63b06957dc3775231b989e9457368b484fec06fe51",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/StGschEG/Hilfe.lean"
+      ]
+    },
+    {
+      "kurz": "StGschEG",
+      "gesetzesnummer": "20000065",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LST40025986",
+      "hash": "sha256:7a00ad440af3ccfe2bc7b574dd004008d90931e405e3c963e7cdaaa4e39892af",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/StGschEG/Hilfe.lean"
+      ]
+    }
+  ]
+}

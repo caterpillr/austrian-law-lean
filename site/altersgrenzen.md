@@ -5,7 +5,7 @@ Voraussetzungen erfüllen.
 
 <p class="hinweiszeile">Inoffiziell, keine Rechtsauskunft. Stand 26. Dezember 2026. Verbindlich ist nur der kundgemachte Text.</p>
 
-**Nach Alter:** [Bis 13 (31)](#bis-13-jahre) · [14 (28)](#14-jahre) · [15 bis 17 (53)](#15-bis-17-jahre) · [18 (43)](#18-jahre) · [19 bis 28 (31)](#19-bis-28-jahre) · [Ab 30 (27)](#ab-30-jahren)
+**Nach Alter:** [Bis 13 (32)](#bis-13-jahre) · [14 (28)](#14-jahre) · [15 bis 17 (53)](#15-bis-17-jahre) · [18 (43)](#18-jahre) · [19 bis 28 (31)](#19-bis-28-jahre) · [Ab 30 (27)](#ab-30-jahren)
 
 **Weiter unten:** [Außerdem wissen](#was-sie-auerdem-wissen-sollten) · [Feuerwehr, Jagd, Fischerei](#feuerwehr-jagd-und-fischerei) · [„Mit 18“](#was-heit-mit-18) · [Pensionsalter der Frauen](#regelpensionsalter-der-frauen) · [Alkohol und Tabak](#jugendschutz-alkohol-und-tabak)
 
@@ -33,6 +33,7 @@ Voraussetzungen erfüllen.
 | 10 | Familie und Recht | Entscheidet das Gericht bei Uneinigkeit der Eltern über die religiöse Erziehung, sind Sie anzuhören. | am Geburtstag | [§ 2 Kindererziehungsgesetz](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12121494/NOR12121494.html) · [Modell](AustrianLawLean/RelKEG/Kindererziehung.lean) |
 | 10 | Arbeit | Pflegefreistellung zur Begleitung ins Spital gibt es nur, solange Ihr Kind noch keine 10 ist. | um den Geburtstag | [§ 16 Urlaubsgesetz](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40255835/NOR40255835.html) · [Modell](AustrianLawLean/UrlG/Pflegefreistellung.lean) |
 | 10 | Arbeit | Steirischer Gemeindedienst: Pflegefreistellung zur Begleitung ins Spital gibt es nur, solange Ihr Kind noch keine 10 ist; für ein behindertes Kind mit erhöhter Familienbeihilfe gilt keine Altersgrenze. | um den Geburtstag | [§ 30b Steiermärkisches Gemeinde-Vertragsbedienstetengesetz](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40030908/LST40030908.html) · [Modell](AustrianLawLean/StmkGVBG/Freistellung.lean) |
+| 10 | Geld und Pension | Kärnten: Den Familienzuschuss des Landes gibt es nur für ein Kind unter 10; der Monat des 10. Geburtstags ist der letzte. | Monatsende | [§ 8 Kärntner Familienförderungsgesetz](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40019945/LKT40019945.html) · [Modell](AustrianLawLean/KFFG/Familienzuschuss.lean) |
 | 12 | Familie und Recht | Sie können nicht gegen Ihren Willen in einem anderen Bekenntnis als bisher erzogen werden. | am Geburtstag | [§ 5 Kindererziehungsgesetz](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12121497/NOR12121497.html) · [Modell](AustrianLawLean/RelKEG/Kindererziehung.lean) |
 | 12 | Wählen und Staat | Ein ab diesem Alter ausgestellter Reisepass enthält Fingerabdrücke. | am Geburtstag | [§ 8 Passgesetz](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40105904/NOR40105904.html) · [Modell](AustrianLawLean/PassG/Ausstellung.lean) |
 | 12 | Verkehr | Sie dürfen ohne Aufsicht Rad und E-Scooter fahren; vorher ohne Aufsicht nur mit Radfahrausweis. | am Geburtstag | [§ 65](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40276988/NOR40276988.html) und [§ 68a Straßenverkehrsordnung](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40276991/NOR40276991.html) · [Modell](AustrianLawLean/StVO/Alter.lean) |
