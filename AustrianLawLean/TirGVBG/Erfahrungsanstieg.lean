@@ -64,6 +64,8 @@ anzuwenden.
 * @nicht-modelliert 20000488/p122/abs1: Einstufung als Begriff; die Klasse ist Eingabe, die Stufe rechnet `stufeAm`.
 * @nicht-modelliert 20000488/p122/abs2: Aufbau des Schemas und Punktespannen der Klassen.
 * @nicht-modelliert 20000488/p122/abs3: Beginn mit Stufe 1; in `stufeAm` enthalten.
+* @nicht-modelliert 20000488/p122/abs4/satz4: Bei einer Verwendungsänderung ist die Aufzahlung „entsprechend anzupassen“: Sie
+  wird mit der neuen Klasse neu gerechnet (`aufzahlungCent`).
 * @nicht-modelliert 20000488/p122/abs5: Für Wechsel nach § 45a zählen die nach § 44 berücksichtigten Zeiten: Sie sind in
   die Eingabe `vordienstMonate` von `aufzahlungAb` einzurechnen.
 * @nicht-modelliert 20000488/p124/abs1: Ob eine Zeit zweckdienliche und bedeutsame Berufserfahrung darstellt, ist eine
@@ -124,6 +126,7 @@ def stichtag (anstellung : Datum) (erfahrung angerechnet : Nat) : Option Datum :
     gesetzlichen Leistungspflicht, Entwicklungshilfe, soweit sie davon befreit hat, und Zeiten der Kindererziehung innerhalb
     der ersten beiden Lebensjahre (höchstens 24 Monate je Kind, hier für ein Kind). Dass sich die Zeiten nicht überschneiden
     (§ 124 Abs 3), ist vorausgesetzt.
+    @key 20000488/p125/t1
     @key 20000488/p125/lita
     @key 20000488/p125/litb
     @key 20000488/p125/litc -/

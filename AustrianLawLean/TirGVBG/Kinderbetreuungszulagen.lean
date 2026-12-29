@@ -80,10 +80,10 @@ def tabelleKi2 : List (List Nat) :=
     [13470, 14380, 15520]]
 
 /-- § 107 Abs 1, 3 und 4: die monatliche Dienstzulage für Leitungsaufgaben in Cent; ohne Gruppe `none`. Die Stufe 0 gibt es
-    nicht: `none`. `monat` ist der Monat, für den die Zulage gebührt; vor Juli 2026: `none`.
+    nicht: `none`. `stichtag` ist ein Tag des Monats, für den die Zulage gebührt; vor Juli 2026: `none`.
     @key 20000488/p107/abs1 -/
-def leitungCent (monat : Datum) (g : Gruppe) (gruppen stufe : Nat) : Option Nat :=
-  if stufe == 0 || Datum.lt monat ⟨2026, 7, 1⟩ then none
+def leitungCent (stichtag : Datum) (g : Gruppe) (gruppen stufe : Nat) : Option Nat :=
+  if stufe == 0 || Datum.lt stichtag ⟨2026, 7, 1⟩ then none
   else (dienstzulagengruppe gruppen).bind fun d =>
     (((match g with | .ki1 => tabelleKi1 | .ki2 => tabelleKi2)[d - 1]?).bind fun z => z[spalte stufe]?)
 
@@ -100,9 +100,9 @@ def vertretungCent (monatlich tage : Nat) : Rat := (vertretungTage tage * monatl
     @key 20000488/p108/abs1
     @key 20000488/p108/abs2
     @key 20000488/p108/abs3 -/
-def integrationCent (monat : Datum) (g : Gruppe) (betreutIntegrationsgruppe erfordernisse : Bool) (stufe : Nat) :
+def integrationCent (stichtag : Datum) (g : Gruppe) (betreutIntegrationsgruppe erfordernisse : Bool) (stufe : Nat) :
     Option Nat :=
-  if !betreutIntegrationsgruppe || !erfordernisse || stufe == 0 || Datum.lt monat ⟨2026, 7, 1⟩ then none
+  if !betreutIntegrationsgruppe || !erfordernisse || stufe == 0 || Datum.lt stichtag ⟨2026, 7, 1⟩ then none
   else
     let (a, b, c) := match g with | .ki1 => (16370, 22960, 32670) | .ki2 => (13780, 19330, 27440)
     some (if stufe ≤ 5 then a else if stufe ≤ 11 then b else c)
