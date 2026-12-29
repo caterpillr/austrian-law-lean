@@ -7,3 +7,7 @@ der Erhebung steht je Abgabe in `site/steuern.json`, Gruppe „Abgeschaffte Abga
 Seite „Steuern und Abgaben“, deren Abschnitt zur Zählung ebenfalls ohne die Behauptung auskommt. `PAKET.md` hält die Regel fest.
 
 Offen: Einzelne weitere Befunde beschreiben eher das Projekt als das Recht; eine Durchsicht folgt.
+
+## Gate
+
+Volles Gate am 29. Dezember 2026 auf `49771c2a9`: alle Spalten 0 (Negativkontrollen nicht nötig, Prüfcode unverändert).
