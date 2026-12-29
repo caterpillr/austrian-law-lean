@@ -94,7 +94,8 @@ example : versuchErfasst KTZG.strafparagraph fassungsstand true true false = som
 /-- Der Verfall steht in Kärnten und Tirol; nur in Tirol erfasst er auch rechtmäßig verwendeten Samen mit Erbfehlern. -/
 theorem verfall_erbfehler :
     alle.map (fun r => pruefeVerfall r fassungsstand .samen false true) =
-      [.nichtErfasst, .nichtGeregelt, .nichtGeregelt, .nichtGeregelt, .imErmessen, .nichtGeregelt, .nichtGeregelt] := by
+      [.nichtErfasst, .nichtVorgesehen, .nichtVorgesehen, .nichtVorgesehen, .imErmessen, .nichtVorgesehen,
+        .nichtVorgesehen] := by
   decide
 
 /-- Rechtmäßig verwendete Eizellen und andere Gegenstände sind nicht erfasst; rechtswidrig verwendete Embryonen schon. -/

@@ -156,7 +156,9 @@ inductive Verfall where
   | imErmessen
   /-- Der Verfall nach dem Strafparagraphen erfasst den Gegenstand nicht. -/
   | nichtErfasst
-  /-- Der Paragraph sieht keinen Verfall vor, oder die Tat liegt vor dem Beginn der Fassung. -/
+  /-- Der Strafparagraph sieht keinen Verfall vor. -/
+  | nichtVorgesehen
+  /-- Die Tat liegt vor dem Beginn der Fassung. -/
   | nichtGeregelt
   deriving DecidableEq, Repr
 
@@ -165,7 +167,7 @@ gebracht, abgegeben oder verwendet werden (`rechtswidrig`), in Tirol auch Samen 
 def pruefeVerfall (r : Strafparagraph) (tat : Datum) (g : Gegenstand) (rechtswidrig erbfehler : Bool) : Verfall :=
   if tat.lt r.inkraft then .nichtGeregelt else
   match r.verfall with
-  | .schweigt _ => .nichtGeregelt
+  | .schweigt _ => .nichtVorgesehen
   | .wert u =>
     if (g != .sonstiges && rechtswidrig) ||
         (u == .rechtswidrigOderErbfehlerSamen && g == .samen && erbfehler) then .imErmessen
