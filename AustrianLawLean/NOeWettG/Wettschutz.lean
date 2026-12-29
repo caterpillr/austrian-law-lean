@@ -17,11 +17,11 @@ Die genannten Fassungen gelten ab dem 1. August 2020. Jede Funktion nimmt den St
 Zitate (wörtlich, gekürzt mit …):
 * **§ 4 Abs 1**: „Die Bewilligung ist für eine oder mehrere Betriebsstätten für die Dauer von längstens 10 Jahren zu erteilen.“
 * **§ 4 Abs 2**: „… muss mehr als 100 m Gehweg (gemessen von der Mitte der Ein- und Ausgänge) betragen.“ Und: „Wettannahmestellen im Rahmen eines Tabakfachgeschäftes sind davon ausgenommen bzw. nicht zu berücksichtigen.“
-* **§ 5 Abs 1 Z 3**: „… in der Höhe von € 150.000,-- mit einer Gültigkeitsdauer von zumindest einem Jahr nachweist …“
-* **§ 8 Abs 1 Z 1 und 2**: „Wetten mit Personen, die das 18. Lebensjahr noch nicht vollendet haben, 2. Wetten mit einem Wetteinsatz von mehr als € 500,-- pro Wettabschluss …“
+* **§ 5 Abs 1 Z 3**: „… in der Höhe von € 150.000“ … „mit einer Gültigkeitsdauer von zumindest einem Jahr nachweist …“
+* **§ 8 Abs 1 Z 1 und 2**: „Wetten mit Personen, die das 18. Lebensjahr noch nicht vollendet haben, 2. Wetten mit einem Wetteinsatz von mehr als € 500“ … „pro Wettabschluss …“
 * **§ 8 Abs 2**: „Live-Wetten sind unzulässig; davon ausgenommen sind lediglich Wetten auf ein (numerisches) Zwischen- oder Endergebnis oder auf ein davon abgeleitetes Ergebnis oder darauf, welche Person bzw. welche Mannschaft als nächste ihren Wertungsstand verbessert …“
-* **§ 13 Abs 2**: „Wetteinsätze an einem Wettterminal oder Wetteinsätze, die pro Wette den Betrag von € 100,-- übersteigen, dürfen nur von Personen geleistet werden, die über eine gültige Wettkundenkarte …“
-* **§ 15 Abs 1 Z 2 und 3**: „bei Wetteinsätzen als auch bei der Auszahlung von Wettgewinnen, die jeweils einen Geldbetrag von € 2.000,-- übersteigen“ und „bei Geldtransfers im Sinne des Art. 3 Z 9 der Verordnung (EU) 2015/847 von mehr als € 1.000,--“.
+* **§ 13 Abs 2**: „Wetteinsätze an einem Wettterminal oder Wetteinsätze, die pro Wette den Betrag von € 100“ … „übersteigen, dürfen nur von Personen geleistet werden, die über eine gültige Wettkundenkarte …“
+* **§ 15 Abs 1 Z 2 und 3**: „bei Wetteinsätzen als auch bei der Auszahlung von Wettgewinnen, die jeweils einen Geldbetrag von € 2.000“ … „übersteigen“ und „bei Geldtransfers im Sinne des Art. 3 Z 9 der Verordnung (EU) 2015/847 von mehr als € 1.000,--“.
 
 ## Lesarten
 
