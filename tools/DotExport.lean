@@ -28,6 +28,7 @@ import AustrianLawLean.MRG.DiagrammUmbau
 import AustrianLawLean.VStG.DiagrammStrafzettel
 import AustrianLawLean.AVG.DiagrammBescheid
 import AustrianLawLean.ZustG.DiagrammHinterlegung
+import AustrianLawLean.EO.DiagrammPfaendung
 import AustrianLawLean.VwGVG.DiagrammSaeumnis
 import AustrianLawLean.BAO.DiagrammFinanzamt
 import AustrianLawLean.VwGG.DiagrammHoechstgericht
@@ -190,6 +191,10 @@ def beispiele : List (String × Diagramm) :=
     ("strafverfuegung", VStG.DiagrammStrafzettel.verfuegungDiagramm),
     ("hinterlegung", ZustG.DiagrammHinterlegung.hinterlegungDiagramm),
     ("zustellung-andere", ZustG.DiagrammHinterlegung.andereDiagramm),
+    ("exekution-lohn", EO.DiagrammPfaendung.lohnDiagramm),
+    ("exekution-konto", EO.DiagrammPfaendung.kontoDiagramm),
+    ("exekution-sachen", EO.DiagrammPfaendung.sachenDiagramm),
+    ("exekution-wehr", EO.DiagrammPfaendung.wehrDiagramm),
     ("saeumnis", VwGVG.DiagrammSaeumnis.behoerdeDiagramm),
     ("saeumnis-finanzamt", VwGVG.DiagrammSaeumnis.abgabenDiagramm),
     ("fristsetzung", VwGVG.DiagrammSaeumnis.gerichtDiagramm),

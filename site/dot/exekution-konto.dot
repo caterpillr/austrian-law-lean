@@ -1,0 +1,23 @@
+digraph "Geld am Konto und Beihilfen\nUnsicher? Gericht oder Schuldenberatung fragen." {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Geld am Konto und Beihilfen\nUnsicher? Gericht oder Schuldenberatung fragen."; labelloc=t; fontname="Helvetica";
+  "konto" [label="Ist das Geld schon auf\nIhrem gepfändeten Konto?", URL="docs/AustrianLawLean/EO/Kontenschutz292i.html#AustrianLawLean.EO.Kontenschutz292i.aufhebung292i", tooltip="Ist das Geld schon auf Ihrem gepfändeten Konto?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40233796/NOR40233796.html", fillcolor="#dbe9f7"];
+  "geschuetzt" [label="Kommt dorthin Lohn,\nPension oder eine\nBeihilfe?", URL="docs/AustrianLawLean/EO/Kontenschutz292i.html#AustrianLawLean.EO.Kontenschutz292i.aufhebung292i", tooltip="Kommt dorthin Lohn, Pension oder eine Beihilfe?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40233796/NOR40233796.html", fillcolor="#f2f2f2"];
+  "beihilfe" [label="Ist es Familienbeihilfe,\nPflegegeld oder\nWohnbeihilfe?", URL="docs/AustrianLawLean/EO/Forderungen289.html#AustrianLawLean.EO.Forderungen289.unpfaendbar290", tooltip="Ist es Familienbeihilfe, Pflegegeld oder Wohnbeihilfe?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40233791/NOR40233791.html", fillcolor="#f2f2f2"];
+  "zweck" [label="Wird genau für das gepfändet,\nwofür sie gedacht ist?", URL="docs/AustrianLawLean/EO/Forderungen289.html#AustrianLawLean.EO.Forderungen289.unpfaendbar290", tooltip="Wird genau für das gepfändet, wofür sie gedacht ist?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40233791/NOR40233791.html", fillcolor="#f2f2f2"];
+  "kontoantrag" [label="Sofort beim Exekutionsgericht\ndie Freigabe beantragen.\nDringendes gibt es vorweg.\nDie Bank zahlt erst 14 Tage\nnach Zustellung an sie.", URL="docs/AustrianLawLean/EO/Kontenschutz292i.html#AustrianLawLean.EO.Kontenschutz292i.aufhebung292i", tooltip="Sofort beim Exekutionsgericht die Freigabe beantragen. Dringendes gibt es vorweg. Die Bank zahlt erst 14 Tage nach Zustellung an sie.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40233796/NOR40233796.html", fillcolor="#d0d0d0", peripheries=2];
+  "kontosonst" [label="Offen: Dieser Schutz hilft\nnicht. Andere Einwände:\nBild 4. Meist 14 Tage\nab Zustellung.", URL="docs/AustrianLawLean/EO/Kontenschutz292i.html#AustrianLawLean.EO.Kontenschutz292i.aufhebung292i", tooltip="Offen: Dieser Schutz hilft nicht. Andere Einwände: Bild 4. Meist 14 Tage ab Zustellung.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40233796/NOR40233796.html", fillcolor="#d0d0d0", peripheries=2];
+  "zw-schuld" [label="Offen: Für diese Schuld ist\nsie nicht geschützt. Andere\nEinwände: Bild 4. Meist 14 Tage\nab Zustellung.", URL="docs/AustrianLawLean/EO/Forderungen289.html#AustrianLawLean.EO.Forderungen289.unpfaendbar290", tooltip="Offen: Für diese Schuld ist sie nicht geschützt. Andere Einwände: Bild 4. Meist 14 Tage ab Zustellung.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40233791/NOR40233791.html", fillcolor="#d0d0d0", peripheries=2];
+  "unpf" [label="Unpfändbar. Wird trotzdem\ngepfändet: binnen 14 Tagen\nab Kenntnis Abhilfe beim\nExekutionsgericht verlangen.", URL="docs/AustrianLawLean/EO/Forderungen289.html#AustrianLawLean.EO.Forderungen289.unpfaendbar290", tooltip="Unpfändbar. Wird trotzdem gepfändet: binnen 14 Tagen ab Kenntnis Abhilfe beim Exekutionsgericht verlangen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40233791/NOR40233791.html", fillcolor="#d0d0d0", peripheries=2];
+  "nichtsvon" [label="Für Lohn und Pension: Bild 1.\nAndere Einkünfte: beim Gericht\nfragen. Rechtsmittel: 14 Tage.", URL="docs/AustrianLawLean/EO/Forderungen289.html#AustrianLawLean.EO.Forderungen289.unpfaendbar290", tooltip="Für Lohn und Pension: Bild 1. Andere Einkünfte: beim Gericht fragen. Rechtsmittel: 14 Tage.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40233791/NOR40233791.html", fillcolor="#d0d0d0", peripheries=2];
+  "konto" -> "geschuetzt" [label="ja"];
+  "geschuetzt" -> "kontoantrag" [label="ja"];
+  "geschuetzt" -> "kontosonst" [label="nein"];
+  "konto" -> "beihilfe" [label="nein"];
+  "beihilfe" -> "zweck" [label="ja"];
+  "zweck" -> "zw-schuld" [label="ja"];
+  "zweck" -> "unpf" [label="nein"];
+  "beihilfe" -> "nichtsvon" [label="nein"];
+}

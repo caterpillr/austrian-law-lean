@@ -1,0 +1,21 @@
+digraph "Sachen in der Wohnung: was darf weg?\nUnsicher? Gericht oder Schuldenberatung fragen." {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Sachen in der Wohnung: was darf weg?\nUnsicher? Gericht oder Schuldenberatung fragen."; labelloc=t; fontname="Helvetica";
+  "fremd" [label="Gehört die Sache jemand\nanderem (Partnerin, Eltern,\nLeasing, geliehen)?", URL="docs/AustrianLawLean/EO/Einwendungen35.html#AustrianLawLean.EO.Einwendungen35.widerspruch37", tooltip="Gehört die Sache jemand anderem (Partnerin, Eltern, Leasing, geliehen)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40237068/NOR40237068.html", fillcolor="#dbe9f7"];
+  "haushalt" [label="Ist es eine Sache für\nden Haushalt oder für\nSie persönlich?", URL="docs/AustrianLawLean/EO/Unpfaendbar250.html#AustrianLawLean.EO.Unpfaendbar250.unpfaendbar250", tooltip="Ist es eine Sache für den Haushalt oder für Sie persönlich?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40233760/NOR40233760.html", fillcolor="#f2f2f2"];
+  "bescheiden" [label="Braucht ein bescheidener\nHaushalt sie, oder brächte\nder Verkauf fast nichts?", URL="docs/AustrianLawLean/EO/Unpfaendbar250.html#AustrianLawLean.EO.Unpfaendbar250.unpfaendbar250", tooltip="Braucht ein bescheidener Haushalt sie, oder brächte der Verkauf fast nichts?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40233760/NOR40233760.html", fillcolor="#f2f2f2"];
+  "noetig" [label="Nötig für Beruf, Schule,\nBehinderung oder Therapie?\nOder Haustier, Essen, Heiz-\nstoff, Bargeld fürs Nötige?", URL="docs/AustrianLawLean/EO/Unpfaendbar250.html#AustrianLawLean.EO.Unpfaendbar250.unpfaendbar250", tooltip="Nötig für Beruf, Schule, Behinderung oder Therapie? Oder Haustier, Essen, Heiz- stoff, Bargeld fürs Nötige?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40233760/NOR40233760.html", fillcolor="#f2f2f2"];
+  "dritter" [label="Die andere Person kann klagen,\ndamit die Sache nicht verkauft\nwird. Sofort, mit Belegen,\nund Aufschiebung beantragen.", URL="docs/AustrianLawLean/EO/Einwendungen35.html#AustrianLawLean.EO.Einwendungen35.widerspruch37", tooltip="Die andere Person kann klagen, damit die Sache nicht verkauft wird. Sofort, mit Belegen, und Aufschiebung beantragen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40237068/NOR40237068.html", fillcolor="#d0d0d0", peripheries=2];
+  "schutz" [label="Unpfändbar. Ist es doch\ngepfändet: binnen 14 Tagen\nab Kenntnis Abhilfe beim\nExekutionsgericht verlangen.", URL="docs/AustrianLawLean/EO/Unpfaendbar250.html#AustrianLawLean.EO.Unpfaendbar250.unpfaendbar250", tooltip="Unpfändbar. Ist es doch gepfändet: binnen 14 Tagen ab Kenntnis Abhilfe beim Exekutionsgericht verlangen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40233760/NOR40233760.html", fillcolor="#d0d0d0", peripheries=2];
+  "sonst" [label="Offen: Diese Regel schützt\nnicht. Fehler beim Vollzug:\nAbhilfe binnen 14 Tagen\nab Kenntnis.", URL="docs/AustrianLawLean/EO/Unpfaendbar250.html#AustrianLawLean.EO.Unpfaendbar250.unpfaendbar250", tooltip="Offen: Diese Regel schützt nicht. Fehler beim Vollzug: Abhilfe binnen 14 Tagen ab Kenntnis.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40233760/NOR40233760.html", fillcolor="#d0d0d0", peripheries=2];
+  "fremd" -> "dritter" [label="ja"];
+  "fremd" -> "haushalt" [label="nein"];
+  "haushalt" -> "bescheiden" [label="ja"];
+  "bescheiden" -> "schutz" [label="ja"];
+  "bescheiden" -> "sonst" [label="nein"];
+  "haushalt" -> "noetig" [label="nein"];
+  "noetig" -> "schutz" [label="ja"];
+  "noetig" -> "sonst" [label="nein"];
+}

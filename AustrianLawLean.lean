@@ -1521,6 +1521,7 @@ import AustrianLawLean.EO.Bewilligung7
 import AustrianLawLean.EO.Bewilligungsverfahren54b
 import AustrianLawLean.EO.Buechereintragung350
 import AustrianLawLean.EO.Datenabfrage427
+import AustrianLawLean.EO.DiagrammPfaendung
 import AustrianLawLean.EO.Dienstbarkeit224
 import AustrianLawLean.EO.Drittschuldner292f
 import AustrianLawLean.EO.Drittschuldnererklaerung300a
