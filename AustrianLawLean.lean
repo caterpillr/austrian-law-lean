@@ -642,6 +642,7 @@ import AustrianLawLean.ASVG.Beitragshaftung67
 import AustrianLawLean.ASVG.Beitragssaetze51
 import AustrianLawLean.ASVG.Bemessung181a
 import AustrianLawLean.ASVG.BemessungKrankengeld
+import AustrianLawLean.ASVG.Bemessungsgrundlage242
 import AustrianLawLean.ASVG.BemessungUnfall
 import AustrianLawLean.ASVG.Dienstgeber35
 import AustrianLawLean.ASVG.Dienstgeberhaftung
@@ -655,8 +656,11 @@ import AustrianLawLean.ASVG.Gesamtrente210
 import AustrianLawLean.ASVG.Grundlage44
 import AustrianLawLean.ASVG.Heilbehelfe137
 import AustrianLawLean.ASVG.HinterbliebeneUnfall214
+import AustrianLawLean.ASVG.Hoeherversicherung248
 import AustrianLawLean.ASVG.Inland3
 import AustrianLawLean.ASVG.Integritaetsabgeltung213a
+import AustrianLawLean.ASVG.Invaliditaet255
+import AustrianLawLean.ASVG.Invaliditaetspension254
 import AustrianLawLean.ASVG.KinderElternUnfall218
 import AustrianLawLean.ASVG.Kindeseigenschaft
 import AustrianLawLean.ASVG.Kostenerstattung
@@ -694,6 +698,7 @@ import AustrianLawLean.ASVG.Vollversicherung4
 import AustrianLawLean.ASVG.Vorsorge132
 import AustrianLawLean.ASVG.Wartezeit124
 import AustrianLawLean.ASVG.Wiedereingliederung143d
+import AustrianLawLean.ASVG.Witwenpension258
 import AustrianLawLean.ASVG.Wochengeld
 import AustrianLawLean.ASVG.Zahn153
 import AustrianLawLean.AsylG.Aufenthaltsberechtigung
@@ -2394,6 +2399,7 @@ import AustrianLawLean.Fragen.InsolvenzVertraegeAnfechtung
 import AustrianLawLean.Fragen.InsolvenzVerwalterKosten
 import AustrianLawLean.Fragen.InsolvenzWirkungen
 import AustrianLawLean.Fragen.Integration
+import AustrianLawLean.Fragen.InvaliditaetWitwenpension
 import AustrianLawLean.Fragen.Jagd
 import AustrianLawLean.Fragen.Jagdabgaben
 import AustrianLawLean.Fragen.JagdAbschuss

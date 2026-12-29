@@ -3783,6 +3783,318 @@
       "dateien": [
         "AustrianLawLean/ASVG/Uebergangsrente211.lean"
       ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "241",
+      "dokumentnummer": "NOR12093743",
+      "hash": "sha256:62534248ae0d623ac5fd709bce22bead99d72854ad22df3df922e67c18e5b32a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Bemessungsgrundlage242.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "242",
+      "dokumentnummer": "NOR40060054",
+      "hash": "sha256:ab9a915a20785794d7d178d9285c36db41f49b01949012eeaddd20abc0b5b633",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Bemessungsgrundlage242.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "243",
+      "dokumentnummer": "NOR40211081",
+      "hash": "sha256:2115d531c9e10cde361d0dc41407c79cc1bf057d924a130d493a0843a5b2886a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Bemessungsgrundlage242.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "244",
+      "dokumentnummer": "NOR40021978",
+      "hash": "sha256:aaa7504d31680b2314eb4afc613c1a32de506b3b655153a1b713b7c6500feef9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Bemessungsgrundlage242.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "245",
+      "dokumentnummer": "NOR40034257",
+      "hash": "sha256:cdc5aa7fba2a27e8d73011e9ad30869ae7a2e760001d30ae5bc6d0644bef3502",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Bemessungsgrundlage242.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "246",
+      "dokumentnummer": "NOR12115905",
+      "hash": "sha256:a5774c8383d094ca85e5c3ffdecd17577f4577676c96d7c3e6cf27f0e71a0133",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Bemessungsgrundlage242.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "247a",
+      "dokumentnummer": "NOR40080728",
+      "hash": "sha256:662a88ed809d16196778e859415140709500f9489ba7483c979b76657c899fce",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Bemessungsgrundlage242.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "251",
+      "dokumentnummer": "NOR40021981",
+      "hash": "sha256:e1b7d7f0e0d86c424fc2f410ed4496608b02708397dc13d7c7d457484e4e8306",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Bemessungsgrundlage242.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "251a",
+      "dokumentnummer": "NOR40147017",
+      "hash": "sha256:1cd8900e3c2880f53419deb24d83d11ea3d1f8c42e0742a95936303d20c0808f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Bemessungsgrundlage242.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "248",
+      "dokumentnummer": "NOR40043191",
+      "hash": "sha256:dbafa4b67e0a92b77c1c9f6bd03886188735e670bd5a8f7befec07dc0a523544",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Hoeherversicherung248.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "248a",
+      "dokumentnummer": "NOR40167626",
+      "hash": "sha256:5c2f50e46f1e0c23d11a3c1eb592a3b3d5d020616897d5fde96e675666de8148",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Hoeherversicherung248.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "248b",
+      "dokumentnummer": "NOR12115907",
+      "hash": "sha256:37d9deff03593016f0610b835c8266f3810fb4706cfde16a9b4ee386a3bca769",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Hoeherversicherung248.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "248c",
+      "dokumentnummer": "NOR40167627",
+      "hash": "sha256:304bba43e9c53b8c9c844be42c6f6b9bd46d33a45a7cd5509f500a3d90fb5fa2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Hoeherversicherung248.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "249",
+      "dokumentnummer": "NOR40021979",
+      "hash": "sha256:b496372fcef036d9e9f170894322da30d2e2dda2e04a53b7b695d835b5d1bdb6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Hoeherversicherung248.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "250",
+      "dokumentnummer": "NOR40021980",
+      "hash": "sha256:731a8fd2843ccf8875b47a1b970ed2abfce809ce37c84c7ae9b69ef827f65487",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Hoeherversicherung248.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "255a",
+      "dokumentnummer": "NOR40190816",
+      "hash": "sha256:51cad3b8e81f202b3f44744c5085daf1a0ae18ba238182571487972b72e25ede",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Invaliditaet255.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "253e",
+      "dokumentnummer": "NOR40191772",
+      "hash": "sha256:71daade6b36bf55a4f83b995b12a01ef56c3acfc03ac224e69bb15bbdfb5f3b5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Invaliditaetspension254.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "253f",
+      "dokumentnummer": "NOR40147040",
+      "hash": "sha256:fd5f565af6150b716347f2b45385f04e635b6ea8b8cf1974da97c244e17146c7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Invaliditaetspension254.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "257",
+      "dokumentnummer": "NOR40121031",
+      "hash": "sha256:9f4fa6bc6b0b3001d43acf6bab7012ae2bf478bc31df524150058724a5bb2df4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Witwenpension258.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "261",
+      "dokumentnummer": "NOR40218687",
+      "hash": "sha256:0e48326234e6d5f73328815fbdd616a50359307fd3f8325379834388a2385eea",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Witwenpension258.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "255",
+      "dokumentnummer": "NOR40178781",
+      "hash": "sha256:73945d295ee8e0af6bef9e9ae661bc33898785e6a723022e0d9db33890ccd20b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Invaliditaet255.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "254",
+      "dokumentnummer": "NOR40275020",
+      "hash": "sha256:7f8da1eebf1bcf121fbba716699bcb7d2d018604f1ac96bcd86c639dae5bf206",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Invaliditaetspension254.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "258",
+      "dokumentnummer": "NOR40264355",
+      "hash": "sha256:ff1c2b5d37717fe6644eaff800e29f9b490a4e9bcb191432f4ec397061fada9c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Witwenpension258.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "261c",
+      "dokumentnummer": "NOR40275021",
+      "hash": "sha256:deeb970bd81779c5f8e462cad0fa8f579ff2da4ca690b2f31ec0fec3f6e014ae",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Witwenpension258.lean"
+      ]
     }
   ],
   "judikatur": [

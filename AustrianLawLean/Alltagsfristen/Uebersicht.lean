@@ -7,6 +7,7 @@ import AustrianLawLean.SbgPatEG.Entschaedigung
 import AustrianLawLean.ASVG.Faelligkeit58
 import AustrianLawLean.ASVG.Rentenanfall204
 import AustrianLawLean.ASVG.Rueckforderung69
+import AustrianLawLean.ASVG.Witwenpension258
 import AustrianLawLean.ASVG.Eintreibung64
 import AustrianLawLean.SbgCampG.Uebergang
 import AustrianLawLean.SbgCampG.Verfahren
@@ -422,6 +423,7 @@ inductive Zeile
   | kovgKrankengeld
   | kovgRuhen
   | unfallGesamtverguetung
+  | witwenpensionWeitergewaehrung
   | mieterKuendigung
   | aufkuendigungEinwendungen
   | mietzinsUeberpruefung
@@ -626,6 +628,7 @@ def dauer : Zeile → Dauer
   | .kovgKrankengeld => .wochen 6
   | .kovgRuhen => .monate 3
   | .unfallGesamtverguetung => .jahre 2
+  | .witwenpensionWeitergewaehrung => .monate 3
   | .krankenschutzNachJob => .wochen 6
   | .krankenschutzNachVersicherung => .wochen 6
   | .wochengeldNachJob => .wochen 32
@@ -894,6 +897,7 @@ def Zusatz.hoechst : Zusatz → Option Dauer
 /-- Womit die Frist beginnt. -/
 inductive Beginn
   | verlangenBehoerde
+  | wegfallBefristetePension
   | aufgebotsEdikt
   | aufforderungVerwahrnis
   | erlag
@@ -1117,6 +1121,7 @@ def beginn : Zeile → Beginn
   | .kovgKrankengeld => .endeLeistungKasse
   | .kovgRuhen => .wegfallRuhensgrund
   | .unfallGesamtverguetung => .ablaufGesamtverguetung
+  | .witwenpensionWeitergewaehrung => .wegfallBefristetePension
   | .bescheidbeschwerde => .zustellungOderVerkuendung
   | .polizeibeschwerde => .kenntnisOderFreiheit
   | .einspruchStrafverfuegung | .vorstellung | .vorlageantrag | .sozialhilfeBeschwerdeBgld => .zustellung
@@ -1420,7 +1425,7 @@ def frei : Zeile → Frei
   | .bgldRettungEntschaedigung => .offen
   | .schulwiderspruch | .schugbkvWiderspruch | .schugbkvFernbleiben | .jagdKautionSbg => .ohneHeiligabend
   | .beihilfeMelden => .auchHeiligabend
-  | .stmkWohnbelege | .lenkerauskunft | .abschleppen | .kennzeichenHinterlegt | .auslandskennzeichen | .pickerlMangel | .karenzMelden | .karenzNachAblehnung | .papamonat | .sicherheitsvertrauensperson | .arbeitsunfallMelden | .sozialversicherungEinzahlen | .sozialversicherungMahnung | .sozialversicherungZurueckfordern | .ersthelferAuffrischung | .nachschulung | .zweitePhaseB | .zweitePhaseMotorrad | .stufenAnordnung | .theoriepruefung | .grundverkehrAntrag | .feststellungsbescheid | .kontrollbefund | .spitalRueckstandTirol | .spitalZinsen | .vbgBauschaden | .schulbeschwerde | .heeresFuehrerschein | .heeresFahrlehrer | .fahrtschreiberPruefen | .kraftstoffprobe | .buagUeberbrueckung | .pruefungsabsage | .code111Anrechnung | .wunschkennzeichenZahlen | .wunschkennzeichenVerlaengern | .jagdpachtBgld | .stmkBezug | .stmkHausstand | .stmkJagdschutzKurs | .tirJagdschutzFortbildung | .gemeindegutBeitrag | .sozialhilfeBescheidBgld | .jagdWiderspruchSbg => .offen
+  | .stmkWohnbelege | .lenkerauskunft | .abschleppen | .kennzeichenHinterlegt | .auslandskennzeichen | .pickerlMangel | .karenzMelden | .karenzNachAblehnung | .papamonat | .sicherheitsvertrauensperson | .arbeitsunfallMelden | .sozialversicherungEinzahlen | .sozialversicherungMahnung | .sozialversicherungZurueckfordern | .ersthelferAuffrischung | .nachschulung | .zweitePhaseB | .zweitePhaseMotorrad | .stufenAnordnung | .theoriepruefung | .grundverkehrAntrag | .feststellungsbescheid | .kontrollbefund | .spitalRueckstandTirol | .spitalZinsen | .vbgBauschaden | .schulbeschwerde | .heeresFuehrerschein | .heeresFahrlehrer | .fahrtschreiberPruefen | .kraftstoffprobe | .buagUeberbrueckung | .pruefungsabsage | .code111Anrechnung | .wunschkennzeichenZahlen | .wunschkennzeichenVerlaengern | .jagdpachtBgld | .stmkBezug | .stmkHausstand | .stmkJagdschutzKurs | .tirJagdschutzFortbildung | .gemeindegutBeitrag | .sozialhilfeBescheidBgld | .jagdWiderspruchSbg | .witwenpensionWeitergewaehrung => .offen
   | .baoAnzeige | .schenkungsmeldung | .abrechnungsbescheid | .alvgBescheidEinstellung | .alvgBescheidAnspruch | .alvgMeldung | .nagVerspaetet => .auchHeiligabend
   | .grestEhewohnung | .dsgBeschwerde | .gewoRuhen | .gewoGeschaeftsfuehrer | .ioEroeffnung | .ioZahlungsplan | .ioRekurs | .tkgRufnummer | .abgbRueckgriff | .versPolizze | .versGruppe | .versHaftpflicht | .mrgGemeinde | .mrgUntermiete | .mrgEintritt | .mrgVeraenderung | .heizNachzahlung | .heizEinwendungen | .wggKaufangebot | .wggErsatz | .avragWiderspruch | .sbgGemVordienstMitteilen | .sbgGemVordienstNachweis | .sbgGemAnspruch | .sbgGemKlage | .glbgBewerbung | .glbgSexBelaestigung | .glbgBelaestigung | .glbgKuendigung | .alvgSteuerbescheid | .alvgUmschulungsgeld | .alvgPensionsvorschuss | .kbggWahl | .kbggDauer | .kbggMeldung | .bpggMeldung | .bpggRuhen | .bpggNachlass | .bpggKarenzgeld | .bpggBescheid | .studMeldung | .studAusland | .abgbNichtabstammung | .abgbObsorgeWiderruf | .eheAufhebung | .epgAufteilung | .meldeAnmeldung | .meldeAbmeldung | .meldeUmmeldung | .nagAnmeldung | .nagAufenthaltskarte | .nagBehebung | .stbgAnzeige | .vogAntrag | .ugbEinspruch | .gmbhAnfechtung => .offen
   | .karenzVerlaengern => .offen
@@ -1901,6 +1906,12 @@ theorem wirkt_sozialversicherungZurueckfordern :
     ASVG.Rueckforderung69.rueckforderungOffen (Grundlagen.Fristende.argKalender .offen) ⟨2027, 3, 1⟩ none
       ((dauer .sozialversicherungZurueckfordern).ab ⟨2027, 3, 1⟩) = .ja ∧
     ASVG.Rueckforderung69.rueckforderungOffen (Grundlagen.Fristende.argKalender .offen) ⟨2027, 3, 1⟩ none ⟨2032, 3, 2⟩ = .nein := by
+  decide +kernel
+
+/-- Befristete Witwen(Witwer)pension: Die Weitergewährung ist drei Monate nach dem Wegfall beantragbar (§ 258 Abs 2 ASVG). -/
+theorem wirkt_witwenpensionWeitergewaehrung :
+    ASVG.Witwenpension258.weitergewaehrung ⟨2028, 7, 31⟩ .ja ((dauer .witwenpensionWeitergewaehrung).ab ⟨2028, 7, 31⟩) = .ja ∧
+    ASVG.Witwenpension258.weitergewaehrung ⟨2028, 7, 31⟩ .ja ⟨2028, 11, 3⟩ = .nein := by
   decide +kernel
 
 /-- Ersthelfer: Auffrischung alle vier Jahre (§ 40 Abs 3 der Arbeitsstättenverordnung). -/

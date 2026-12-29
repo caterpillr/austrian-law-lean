@@ -222,6 +222,7 @@ SOLL = [
     ("schulbeihilfe", "§ 2 Schülerbeihilfengesetz", "NOR40153546", "SchBG/Anspruch", "4c5315e148"),
     ("jungfamilieTirol", "§ 2 Tiroler Wohnbauförderungsgesetz", "LTI40051020", "TirWFG/Gleichstellung", "feedf8cf65"),
     ("jungfamilieStmk", "§ 2 Steiermärkisches Wohnbauförderungsgesetz", "LST40034350", "StmkWFG/Beguenstigte", "868076e84a"),
+    ("witwenpensionBefristung", "§ 258 ASVG", "NOR40264355", "ASVG/Witwenpension258", "e6bf22f49b"),
     ("jungfamilieWien", "§ 2 Wiener Wohnbauförderungsgesetz", "LWI40017738", "WWFSG/Grundbegriffe", "082c156cba"),
     ("arbeitslos39", "§ 18 Arbeitslosenversicherungsgesetz", "NOR40262564", "AlVG/Arbeitslosengeld", "0ee3a17300"),
     ("ivfFrau", "§ 4 IVF-Fonds-Gesetz", "NOR40235176", "IVFFondsG/Anspruch", "53801099bf"),
@@ -231,10 +232,12 @@ SOLL = [
     ("arbeitslos52", "§ 18 Arbeitslosenversicherungsgesetz", "NOR40262564", "AlVG/Arbeitslosengeld", "da04f9a724"),
     ("nachtarbeitUntersuchung", "§ 12b Arbeitszeitgesetz", "NOR40034220", "AZG/Nachtarbeit12a", "414af3c5de"),
     ("ivfPartner", "§ 4 IVF-Fonds-Gesetz", "NOR40235176", "IVFFondsG/Anspruch", "2f1e188008"),
+    ("haertefallInvaliditaet", "§ 255 ASVG", "NOR40178781", "ASVG/Invaliditaet255", "34ba3454bb"),
     ("schwerarbeit", "§ 4 Pensionsgesetz (APG)", "NOR40269794", "APG/Pension", "71c932e16b"),
     ("regelpensionFrauen", "§ 16 Abs 6 APG", "NOR40274909", "APG/Pension", "a3777a047d"),
     ("abfertigungSelbstkuendigung", "§ 56 Oö. Landes-Vertragsbedienstetengesetz + § 70 Salzburger Landes-Vertragsbedienstetengesetz", "LOO40015984 LSB40024180", "OoeLVBG/Abfertigung SbgLVBG/Abfertigung", "7df68e570e"),
     ("witweUnfallrente", "§ 215 ASVG", "NOR40154301", "ASVG/HinterbliebeneUnfall214", "027eb787d6"),
+    ("taetigkeitsschutz", "§ 255 ASVG", "NOR40178781", "ASVG/Invaliditaet255", "b5ae2c5f79"),
     ("korridor", "§ 38 Pensionsgesetz (APG)", "NOR40269795", "APG/Pension", "2c99290fc6"),
     ("regelpensionMaenner", "§ 253 ASVG", "NOR40043193", "APG/Pension", "320243bcbd"),
     ("witwerUnfallrente", "§ 215 ASVG", "NOR40154301", "ASVG/HinterbliebeneUnfall214", "bd5eca0457"),
@@ -251,7 +254,7 @@ ZAHLEN = "13 drei 12 vier 207 16 18 18 212 16 0 250 9 31 18 21 18 170 24 27 18 2
 
 # Prüfsumme der Seite ohne die Tabellen der Abschnitte: Einleitung, Sprungleiste, Überschriften, Ländertabelle, Hinweise,
 # Verweise. Wer sie ändert, trägt den neuen Wert ein.
-REST = "e4783c83c4d27d15"
+REST = "61ecab850fdf4600"
 
 # Die Abschnitte der Seite: Kennung im Modul, Überschrift, Text in der Sprungleiste, Anker
 ABSCHNITTE = [("bis13", "Bis 13 Jahre", "Bis 13", "bis-13-jahre"), ("mit14", "14 Jahre", "14", "14-jahre"),

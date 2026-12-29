@@ -103,6 +103,8 @@ import AustrianLawLean.ABGB.Rechtsfaehigkeit
 import AustrianLawLean.APflG.Ausbildungspflicht
 import AustrianLawLean.APG.Pension
 import AustrianLawLean.ASVG.HinterbliebeneUnfall214
+import AustrianLawLean.ASVG.Invaliditaet255
+import AustrianLawLean.ASVG.Witwenpension258
 import AustrianLawLean.ASVG.Kindeseigenschaft
 import AustrianLawLean.ASVG.Vorsorge132
 import AustrianLawLean.BPraesWG.Wahlvorschlag
@@ -449,6 +451,7 @@ inductive Zeile
   | schulbeihilfe
   | jungfamilieTirol
   | jungfamilieStmk
+  | witwenpensionBefristung
   | jungfamilieWien
   | arbeitslos39
   | ivfFrau
@@ -458,10 +461,12 @@ inductive Zeile
   | arbeitslos52
   | nachtarbeitUntersuchung
   | ivfPartner
+  | haertefallInvaliditaet
   | schwerarbeit
   | regelpensionFrauen
   | abfertigungSelbstkuendigung
   | witweUnfallrente
+  | taetigkeitsschutz
   | korridor
   | regelpensionMaenner
   | witwerUnfallrente
@@ -661,6 +666,7 @@ def alter : Zeile → Nat
   | .mitversicherungEnde => 27
   | .waisenpensionEnde => 27
   | .witweUnfallrente => 60
+  | .taetigkeitsschutz => 60
   | .witwerUnfallrente => 65
   | .fahrpruefer => 27
   | .mediator => 28
@@ -672,6 +678,7 @@ def alter : Zeile → Nat
   | .schulbeihilfe => 35
   | .jungfamilieTirol => 35
   | .jungfamilieStmk => 35
+  | .witwenpensionBefristung => 35
   | .jungfamilieWien => 40
   | .arbeitslos39 => 40
   | .ivfFrau => 40
@@ -680,6 +687,7 @@ def alter : Zeile → Nat
   | .arbeitslos52 => 50
   | .nachtarbeitUntersuchung => 50
   | .ivfPartner => 50
+  | .haertefallInvaliditaet => 50
   | .schwerarbeit => 60
   | .selbstPension => 15
   | .heilbehelfeFrei => 15
@@ -803,10 +811,14 @@ def beginn : Zeile → Beginn
   | .abfertigungSelbstkuendigung => .umGeburtstag
   | .unterhaltsvorschuss => .umGeburtstag
   | .jugendlichenuntersuchung => .umGeburtstag
+  | .witwenpensionBefristung => .umGeburtstag
+  | .haertefallInvaliditaet => .umGeburtstag
+  | .taetigkeitsschutz => .umGeburtstag
   | _ => .geburtstag
 
 /-- Die Zeilen, die nur vom Alter abhängen. -/
 def nurAlter : Zeile → Bool
+  | .witwenpensionBefristung | .haertefallInvaliditaet | .taetigkeitsschutz
   | .ungeboren | .kindergartenpflicht | .schulbeginn | .grundwehrdienstEnde | .behandlung | .schutz207b | .wehrpflicht | .schulpflichtEnde | .ausbildungspflichtEnde | .freiwilligesJahrOhneAbschluss
   | .selbstPension | .alkohol | .waehlenEU | .waehlenLandtag | .gemeindeWaehlen | .gemeindeWaehlbar | .adoption | .bundespraesident | .zivildienstEnde | .wehrpflichtEnde | .schwerarbeit
   | .korridor | .regelpensionFrauen | .regelpensionMaenner | .waffenbesitzkarte | .waffeMitBewilligung
@@ -1178,8 +1190,8 @@ def alleZeilen : List Zeile :=
    .berufsreife, .sozialbetreuungNoeFach, .motorradAVorbesitz, .alkoholKlasseF, .mopedGutachten, .mopedAlkohol, .studienberechtigungFH, .sozialbetreuungNoeDiplom, .jungerErwachsenerEnde, .lkw, .dreiradB, .waffenKategorieC, .linienpilot, .jugendhilfeEnde, .schischuleKaernten, .jugendvertrauensrat,
    .motorradADirekt, .bus, .familienbeihilfeEnde, .freifahrtEnde, .fischereiausschussWien, .laienrichterArbeit, .familienbeihilfeBehindert, .waffenbesitzkarte, .adoption,
    .arbeitslosUnter25, .geschworene, .sterilisation, .mitversicherungEnde, .waisenpensionEnde, .fahrpruefer, .mediator, .verjaehrung,
-   .studienbeihilfe, .bundespraesident, .zivildienstEnde, .grundwehrdienstEnde, .schulbeihilfe, .jungfamilieTirol, .jungfamilieStmk, .jungfamilieWien, .arbeitslos39,
-   .ivfFrau, .ooeKarenzPflegeKind, .eizellenDritter, .wehrpflichtEnde, .arbeitslos52, .nachtarbeitUntersuchung, .ivfPartner, .schwerarbeit, .regelpensionFrauen, .abfertigungSelbstkuendigung, .witweUnfallrente,
+   .studienbeihilfe, .bundespraesident, .zivildienstEnde, .grundwehrdienstEnde, .schulbeihilfe, .jungfamilieTirol, .jungfamilieStmk, .witwenpensionBefristung, .jungfamilieWien, .arbeitslos39,
+   .ivfFrau, .ooeKarenzPflegeKind, .eizellenDritter, .wehrpflichtEnde, .arbeitslos52, .nachtarbeitUntersuchung, .ivfPartner, .haertefallInvaliditaet, .schwerarbeit, .regelpensionFrauen, .abfertigungSelbstkuendigung, .witweUnfallrente, .taetigkeitsschutz,
    .korridor, .regelpensionMaenner, .witwerUnfallrente, .geschworeneEnde, .laienrichterArbeitEnde, .beamteRuhestand, .reserveOoe, .zugskommandantStmk, .reserveKaernten, .fingerabdruckLoeschungAlter]
 
 /-- Jede Zeile steht in `alleZeilen`, und zwar genau einmal. -/
@@ -1236,7 +1248,7 @@ theorem anzahl_mit18 : (zeilenIn .mit18).length = 46 := by decide +kernel
 theorem anzahl_von19bis28 : (zeilenIn .von19bis28).length = 33 := by decide +kernel
 
 /-- Zahl der Einträge im Abschnitt (Sprungleiste der Seite). -/
-theorem anzahl_ab30 : (zeilenIn .ab30).length = 30 := by decide +kernel
+theorem anzahl_ab30 : (zeilenIn .ab30).length = 33 := by decide +kernel
 
 /-- Die Abschnitte hintereinander sind genau die Tabelle: Jede Grenze steht in genau einem Abschnitt, keine fehlt, und die
 Reihenfolge bleibt. -/
@@ -1283,7 +1295,8 @@ def thema : Zeile → Thema
     .familienbeihilfeEnde | .freifahrtEnde | .familienbeihilfeBehindert | .arbeitslosUnter25 | .mitversicherungEnde |
     .waisenpensionEnde | .studienbeihilfe | .schulbeihilfe | .arbeitslos39 | .arbeitslos52 | .schwerarbeit | .jungfamilieTirol | .jungfamilieStmk | .jungfamilieWien |
     .regelpensionFrauen | .korridor | .regelpensionMaenner | .beamteRuhestand | .mindestsicherungTirol |
-    .abfertigungSelbstkuendigung | .selbstPension | .zuschussKaernten | .witweUnfallrente | .witwerUnfallrente => .geldPension
+    .abfertigungSelbstkuendigung | .selbstPension | .zuschussKaernten | .witweUnfallrente | .witwerUnfallrente |
+    .witwenpensionBefristung | .haertefallInvaliditaet | .taetigkeitsschutz => .geldPension
 
 /-! ## Zeilen, die noch von anderem abhängen -/
 
@@ -2377,6 +2390,24 @@ theorem schulbeihilfe_hoechstens (a : SchBG.Anspruch.Alter) (h : SchBG.Anspruch.
     unfold SchBG.Anspruch.erhoehungHalbmonate; split <;> omega
   simp [SchBG.Anspruch.altersgrenzeEingehalten] at h
   simp only [alter]; omega
+
+/-- § 258 Abs 2 ASVG: Wer beim Tod 35 ist, bekommt die Pension im Muster unbefristet, ein paar Tage davor befristet. -/
+theorem witwenpension_befristung_alter :
+    ASVG.Witwenpension258.befristet { ASVG.Witwenpension258.musterEhe with
+      geburtUeberlebend := ⟨2026 - alter .witwenpensionBefristung, 1, 14⟩ } = .nein ∧
+    ASVG.Witwenpension258.befristet { ASVG.Witwenpension258.musterEhe with
+      geburtUeberlebend := ⟨2026 - alter .witwenpensionBefristung, 1, 17⟩ } = .ja := by decide +kernel
+
+/-- § 255 Abs 3a ASVG: Die Härtefallregel braucht am Stichtag 50 Jahre. -/
+theorem haertefall_alter :
+    ASVG.Invaliditaet255.haertefall ⟨2026, 5, 1⟩ { ASVG.Invaliditaet255.musterHaertefall with
+      geburtstag := ⟨2026 - alter .haertefallInvaliditaet, 4, 1⟩ } = .ja ∧
+    ASVG.Invaliditaet255.haertefall ⟨2026, 5, 1⟩ { ASVG.Invaliditaet255.musterHaertefall with
+      geburtstag := ⟨2026 - alter .haertefallInvaliditaet, 5, 3⟩ } = .nein := by decide +kernel
+
+/-- §§ 255 Abs 4 und 666 Abs 4 ASVG: Seit 2017 gilt der Tätigkeitsschutz ab 60. -/
+theorem taetigkeitsschutz_alter :
+    ASVG.Invaliditaet255.schutzalter 2026 = some (alter .taetigkeitsschutz) := by decide
 
 /-- Vorzeiten mit `w10` Wochen in zehn und `w15` in 15 Jahren. -/
 def vorzeiten (w10 w15 alter : Nat) : AlVG.Arbeitslosengeld.Vorzeiten :=
