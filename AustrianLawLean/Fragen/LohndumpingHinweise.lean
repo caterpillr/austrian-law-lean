@@ -21,7 +21,7 @@ theorem frage_interne_stelle_120 :
 open AustrianLawLean.HSchG.Hinweisgeber in
 /-- **Frage:** Ich habe meinen Missstand am 1. Dezember 2026 schriftlich gemeldet. Reicht es, wenn die Stelle den Eingang am 9. Dezember
     bestätigt? **Antwort:** Ja, die äußerste Frist läuft bis zum 9. Dezember, weil der siebte Tag (8. Dezember) ein Feiertag ist; unverzüglich
-    muss sie aber ohnehin bestätigen (HSchG § 9 Abs 1; Art 5 EuFrÜb). -/
+    muss sie aber ohnehin bestätigen (HSchG § 9 Abs 1; die Verschiebung nach Art 5 EuFrÜb ist eine Lesart). -/
 theorem frage_bestaetigung_frist :
     bestaetigungRechtzeitig ⟨2026, 12, 1⟩ ⟨2026, 12, 9⟩ = .ja ∧
     bestaetigungRechtzeitig ⟨2026, 12, 1⟩ ⟨2026, 12, 10⟩ = .nein := by decide +kernel
@@ -53,7 +53,8 @@ theorem frage_storno :
 
 open AustrianLawLean.FWBG.Wettbewerb in
 /-- **Frage:** Gilt der Abschnitt über unlautere Handelspraktiken, wenn der Lieferant 2 Millionen Euro und der Käufer ebenfalls 2 Millionen Euro Jahresumsatz hat?
-    **Antwort:** Nein, der Käufer muss mehr als 2 Millionen Euro umsetzen (FWBG § 5a Abs 2 Z 1; die Aufzählung ist nach dem Modell abschließend, Lesart). -/
+    **Antwort:** Nein, der Käufer muss mehr als 2 Millionen Euro umsetzen (FWBG § 5a Abs 2 Z 1; die Aufzählung ist nach dem Modell abschließend,
+    Lesart). Angenommen ist, dass der Käufer keine Behörde oder öffentliche Einrichtung ist; für diese gilt eine eigene Regel (§ 5a Abs 4). -/
 theorem frage_anwendungsbereich_gleich :
     abschnittAnwendbar true false 200000000 200000000 = false ∧
     abschnittAnwendbar true false 200000000 200000001 = true := by decide +kernel

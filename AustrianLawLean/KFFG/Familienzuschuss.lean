@@ -5,7 +5,7 @@ Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, Landesrecht Kärnten, Gesetzesnummer 10000132, abgerufen am 28. Dezember 2026.
 Die Bestimmungen sind in den Fassungen vom 1. März 2022 (§ 2, § 5), 1. Jänner 2025 (§ 3, § 6, § 8,
-§ 9, § 9a, § 13a, § 18) und 1. September 2025 (§ 11, Anlage 1) in Kraft gewesen; die Dokumentnummern
+§ 9, § 9a, § 13a, § 18) und 1. September 2025 (§ 11, Anlage 1) in Kraft getreten; die Dokumentnummern
 (LKT…): § 2 LKT40016566, § 3 LKT40019942, § 5 LKT40016568, § 6 LKT40019943, § 8 LKT40019945,
 § 9a LKT40019947. Der Familienzuschuss ist Gegenstand dieses Moduls; Familienkarte (§ 13a),
 Familienförderungsbeirat (§§ 10 bis 12), Datenschutz (§ 15) und Abgabenfreiheit (§ 16) sind nicht

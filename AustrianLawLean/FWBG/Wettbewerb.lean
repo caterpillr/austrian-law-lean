@@ -54,7 +54,7 @@ Der Anwendungsbereich ohne Z 6 (außer Kraft seit Ablauf des 30. Dezember 2025) 
 * `abschnitt_grenzen`: Die Umsatzgrenzen sind genau gezogen (Lieferant 2 Mio. Euro und Käufer 2 Mio. Euro: nicht erfasst; ein Cent mehr
   beim Käufer: erfasst). Sind weder Lieferant noch Käufer in der EU niedergelassen (Eingabe), gilt der Abschnitt nicht.
 * `verbot_nie_offen`: Das Verbot nach § 5c Abs 1 ist für die Praktiken der Anhänge nie `offen`, sobald die Tatfrage (entspricht dem
-  Anhang) beantwortet ist.
+  Anhang) beantwortet ist (ausgewiesen: folgt unmittelbar aus der Definition).
 * `zahlung_monatsfiktion`: Ein vereinbarter Lieferzeitraum von zwei Monaten ab 1. Mai gilt als am 31. Mai beendet.
 * `auskunft_strafe`: Ohne Bescheid nach Abs 7 ist nur eine unrichtige oder irreführende Auskunft strafbar (25 000 Euro); nach einem
   Bescheid jede fehlende, unvollständige oder unrichtige (75 000 Euro).

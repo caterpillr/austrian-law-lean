@@ -111,12 +111,15 @@
       "gesetzesnummer": "20012184",
       "art": "§",
       "nummer": "28",
-      "dokumentnummer": "NOR40263634",
+      "dokumentnummer": "NOR40283208",
       "hash": "sha256:f29227b14956d77e2101782c721a122a964cea8535c1e1b653901674b1ca1c5c",
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-29",
       "dateien": [
         "AustrianLawLean/HSchG/Hinweisgeber.lean"
+      ],
+      "historisch": [
+        "NOR40263634"
       ]
     }
   ]

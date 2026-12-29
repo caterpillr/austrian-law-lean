@@ -7,10 +7,11 @@ Keine Rechtsauskunft. Siehe README.
 
 Quelle: RIS, Gesetzesnummer 20012184, Fassung vom 28. Dezember 2026 (Abruf für diese Sitzung), CC BY 4.0. Dokumentnummern (NOR):
 § 0 `NOR40251224`, § 8 `NOR40251203`, § 9 `NOR40251204`, § 11 `NOR40251206`, § 13 `NOR40251208`, § 17 `NOR40251212`,
-§ 23 `NOR40251218`, § 24 `NOR40251219`, § 28 `NOR40263634`. Der RIS-Kopf nennt als Beginn des Gesetzes den 25. Februar 2023;
+§ 23 `NOR40251218`, § 24 `NOR40251219`, § 28 `NOR40283208` (ab 24. Dezember 2026). Der RIS-Kopf nennt als Beginn des Gesetzes den 25. Februar 2023;
 § 28 Abs 2 setzt die §§ 11 bis 13 für Unternehmen und juristische Personen mit weniger als 250 Beschäftigten auf den 17. Dezember 2023.
 Die RIS-Liste führt die modellierten Bestimmungen (§§ 8, 9, 11, 13, 17, 23, 24) in der Fassung ab dem 25. Februar 2023; die
-Novelle BGBl. I Nr. 111/2024 betrifft § 5 Z 13 und § 28 Abs 2a und ist hier nicht berührt.
+Novelle BGBl. I Nr. 111/2024 betrifft § 5 Z 13 und § 28 Abs 2a, die Novelle BGBl. I Nr. 109/2026 § 3 Abs 3 Z 12, § 26 und § 28 Abs 3;
+beide ändern nichts an den modellierten Bestimmungen, § 28 Abs 1 und 2 sind unverändert.
 
 ## Rechtsprechung
 
@@ -88,7 +89,7 @@ bleibt die Vergeltung glaubhaft zu machen. Der Text macht sie nie allein durch d
   Unternehmen; nicht modelliert.
 * § 19 Abs 2 (Jahresübersichten 31. März, Gesamtstatistik 31. Mai): Fristen für Behörden ohne Wirkung auf die Stellung der Hinweisgeberin.
 * § 9 Abs 1 „unverzüglich“: nur die äußerste Grenze (sieben Tage) ist modelliert.
-* § 28 Abs 3 (Evaluierung 2026): keine Rechtsfolge für Betroffene.
+* § 28 Abs 4 (Evaluierung 2026): keine Rechtsfolge für Betroffene.
 
 Keine Rechtsauskunft. Siehe README.
 -/
