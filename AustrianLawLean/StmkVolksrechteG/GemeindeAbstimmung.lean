@@ -46,13 +46,15 @@ bezeichneten Funktionen nehmen als `stichtag` den Tag der Einleitung und geben d
 * **§ 145 Abs 2:** Mehrere Zettel zählen als einer, wenn alle gleich beantwortet sind (lit a) oder genau ein Zettel gültig ist und alle anderen
   ungültig sind (lit b). Widersprechen sich gültige Zettel, ist die Stimme ungültig. Sind mehrere Zettel gleich gültig ausgefüllt und
   daneben ein ungültiger, passt weder lit a noch lit b dem Wortlaut nach: `offen`.
-* **Vier Wochen Auflage (§ 138):** Die Auflage beginnt spätestens am 28. Tag vor dem Tag der Abstimmung.
+* **Vier Wochen Auflage (§ 138):** Die Auflage beginnt spätestens am 28. Tag vor dem Tag der Abstimmung. Die Vorlaufzeit wird rückwärts
+  gerechnet und nicht verschoben, auch wenn der 28. Tag davor ein Samstag, Sonntag oder Feiertag ist.
 * **„Spätestens am 21. Tag“ (§ 142 Abs 2):** Die fünf Tage der Auflage beginnen spätestens am 21. Tag (wie § 67 Abs 2, `auflageRechtzeitig`).
 * **Gleichstand (§ 130 Abs 1):** weder angenommen noch abgelehnt; ob der Beschluss gilt, ist `offen`.
 
 ## Rechtsprechung
 
-Zu §§ 130 bis 154 keine Rechtssätze in der Abfrage vom 28. Dezember 2026.
+VwGH 22. 2. 1995, 93/01/1002 (zwei Rechtssätze, zu § 130 und zu § 133 Abs 3), ergangen zur früheren Fassung vor dem 14. Oktober 2005;
+nicht gelesen. Weitere Rechtssätze zu §§ 130 bis 154 führte die Abfrage vom 28. Dezember 2026 nicht.
 
 ## Befunde
 
@@ -71,7 +73,10 @@ Zu §§ 130 bis 154 keine Rechtssätze in der Abfrage vom 28. Dezember 2026.
 
 * § 132 (Bekanntmachung der abstimmungspflichtigen Beschlüsse), § 137 Abs 1 (unverzügliche Anordnung) und Abs 3, § 140, § 142 Abs 3
   (Verweise auf die Gemeindewahlordnungen), § 143 Abs 1 lit a und c und Abs 2, § 144, § 145 Abs 1 (eindeutiger Zettel: `gueltig`) und Abs 3,
-  §§ 147 bis 151 (Wahlhandlung, Ermittlung, Niederschrift, Verlautbarung), § 153 Abs 1.
+  §§ 147 bis 151 (Wahlhandlung, Ermittlung, Niederschrift, Verlautbarung), § 153 Abs 1. Bei § 138 prüft das Modell nur den Beginn der Auflage
+  und die Lokale am Tag, nicht, ob die Unterlagen bis zum Tag durchgehend auflagen.
+* Rechtsfolgen ohne Rechnung, nicht modelliert: § 189 (kein Widerspruchsrecht nach Art 21 DSGVO), § 191 (Rechtsmittelbelehrung), § 192
+  (keine Verwaltungsabgaben).
 * @nicht-modelliert 20000542/p137/abs1: unverzügliche Anordnung durch Verordnung, ohne Frist in Zahlen.
 * @nicht-modelliert 20000542/p137/abs3: Verlautbarung der Verordnung.
 * @nicht-modelliert 20000542/p141/abs2: eine Stimme je Person, ohne Rechenregel im Modell (Stimmzahlen sind Eingaben).
@@ -118,8 +123,10 @@ theorem beschluss_gilt_grenze : beschlussGilt 101 100 = .ja ∧ beschlussGilt 10
     @key 20000542/p137/abs2 -/
 def verordnungVollstaendig (frage wortlaut tag : Bool) : Bool := frage && wortlaut && tag
 
-/-- § 138 (ebenso § 160): Auflage während der letzten vier Wochen vor dem Tag. Liegt der Beginn der Auflage am oder vor dem 28. Tag davor.
-    @key 20000542/p138/t1/satz1 -/
+/-- § 138 (ebenso § 160): Auflage während der letzten vier Wochen vor dem Tag. `true`, wenn die Auflage spätestens am 28. Tag davor
+    beginnt (ihr Ende prüft die Funktion nicht).
+    @key 20000542/p138/t1/satz1
+    @key 20000542/p160 -/
 def auflageVorTagRechtzeitig (beginn tag : Datum) : Bool := decide (beginn.toTag + 28 ≤ tag.toTag)
 
 /-- § 138 (ebenso § 160): am Tag selbst müssen Verordnung und Information in jedem Lokal aufliegen.
