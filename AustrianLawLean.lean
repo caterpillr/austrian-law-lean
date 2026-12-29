@@ -2936,6 +2936,7 @@ import AustrianLawLean.Fragen.VolksanwaltschaftAllaussagen
 import AustrianLawLean.Fragen.Volksbegehren
 import AustrianLawLean.Fragen.Volksrechte
 import AustrianLawLean.Fragen.VolksrechteLaender
+import AustrianLawLean.Fragen.VolksrechteSteiermarkGemeinde
 import AustrianLawLean.Fragen.Vormerkungen
 import AustrianLawLean.Fragen.Vorsorgekasse
 import AustrianLawLean.Fragen.VwGGAufwandersatzAllaussagen
@@ -5619,6 +5620,10 @@ import AustrianLawLean.StmkVAG.Geltung
 import AustrianLawLean.StmkVAG.Verfahren
 import AustrianLawLean.StmkVergRSG.Gebuehren
 import AustrianLawLean.StmkVergRSG.Nachpruefung
+import AustrianLawLean.StmkVolksrechteG.GemeindeAbstimmung
+import AustrianLawLean.StmkVolksrechteG.GemeindeBefragung
+import AustrianLawLean.StmkVolksrechteG.Initiative
+import AustrianLawLean.StmkVolksrechteG.Versammlung
 import AustrianLawLean.StmkVolksrechteG.Volksrechte
 import AustrianLawLean.StmkWFG.Beguenstigte
 import AustrianLawLean.StmkWFG.Eigentum
