@@ -11,6 +11,8 @@
       "nummer": "1",
       "dokumentnummer": "NOR40259332",
       "dateien": [
+        "AustrianLawLean/GebAG/Dolmetscher.lean",
+        "AustrianLawLean/GebAG/Sachverstaendige.lean",
         "AustrianLawLean/GebAG/Zeuge.lean"
       ],
       "hash": "sha256:4040ad699bdd7eae68bf3968b86b65779782c300158e7a750874005e25de5b50",
@@ -24,6 +26,7 @@
       "nummer": "2",
       "dokumentnummer": "NOR40259333",
       "dateien": [
+        "AustrianLawLean/GebAG/Sachverstaendige.lean",
         "AustrianLawLean/GebAG/Zeuge.lean"
       ],
       "hash": "sha256:a2e508c8a4754e0b3849d7235c460bb86b01578a39c138efd8470957a60dd402",

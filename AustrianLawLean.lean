@@ -2808,6 +2808,7 @@ import AustrianLawLean.Fragen.RettungsdienstVertiefung
 import AustrianLawLean.Fragen.RueckforderungAllaussagen
 import AustrianLawLean.Fragen.RuecktrittFreieTage
 import AustrianLawLean.Fragen.RufbereitschaftUndStundenaufzeichnung
+import AustrianLawLean.Fragen.SachverstaendigenGebuehr
 import AustrianLawLean.Fragen.Sammlungen
 import AustrianLawLean.Fragen.SammlungenPflichten
 import AustrianLawLean.Fragen.Sanitaetsberufe
@@ -3214,7 +3215,11 @@ import AustrianLawLean.GBG.Vormerkungsfolgen
 import AustrianLawLean.GBG.Vorrang
 import AustrianLawLean.GBG.Zuschlagsanmerkung
 import AustrianLawLean.GBRG.Registrierung
+import AustrianLawLean.GebAG.Dolmetscher
 import AustrianLawLean.GebAG.Frist
+import AustrianLawLean.GebAG.Laienrichter
+import AustrianLawLean.GebAG.Sachverstaendige
+import AustrianLawLean.GebAG.SachverstaendigeAntrag
 import AustrianLawLean.GebAG.Zeuge
 import AustrianLawLean.GebBremseG.Zuschuss
 import AustrianLawLean.GebG.Eingaben
