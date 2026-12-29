@@ -1,0 +1,235 @@
+import AustrianLawLean.StmkVolksrechteG.Initiative
+
+/-!
+# Steiermärkisches Volksrechtegesetz: Gemeindeversammlung, Eingaben und Beschwerden (§§ 177 bis 186)
+
+Keine Rechtsauskunft. Siehe README.
+
+Quelle: RIS, Steiermärkisches Volksrechtegesetz (Gesetzesnummer 20000542), Gesamtfassung am 29. Dezember 2026, CC BY 4.0. Fassung je
+Bestimmung: § 177 `LST40009139`, § 178 `LST40021361`, § 179 `LST40009141`, § 181 `LST40035194`, § 182 `LST40009145`, § 185 `LST40035199`,
+§ 186 `LST40035196`.
+
+Wortlaut (Auszug):
+
+* § 177 Abs 2: „Gemeindeversammlungen sind mindestens jährlich und jedenfalls auf Antrag von mindestens 5 v.H. der für die Wahl zum Gemeinderat
+  Stimmberechtigten vom Bürgermeister abzuhalten.“
+* § 177 Abs 3: „Der Antrag muß von mindestens 5 v.H., jedoch nicht weniger als 15 der für die Wahl zum Gemeinderat Stimmberechtigten gestellt
+  werden, die im betroffenen Teil der Gemeinde ihren Hauptwohnsitz haben.“
+* § 179 Abs 1: „Liegt ein hinreichend unterstützter Antrag der Gemeindebürger vor, ist die Gemeindeversammlung innerhalb von vier Wochen
+  abzuhalten.“
+* § 181 Abs 2: „Die Eingabe muß ein Begehren oder eine Anregung allgemeiner Art zum Gegenstand haben. Hiebei sind Name und Adresse anzugeben.
+  Anonyme Eingaben und solche, die ein Begehren nicht erkennen lassen, sind nicht zu behandeln.“
+* § 182 Abs 2: „Bei schriftlichen Eingaben, die nicht umgehend behandelt werden können, ist dem Unterzeichner der Eingabe innerhalb von zwei
+  Wochen schriftlich mitzuteilen, daß seine Eingabe eingelangt ist, wer der Sachbearbeiter ist und wo dieser erreicht werden kann.“
+* § 185 Abs 2: „Beschwerden können schriftlich oder mündlich vorgebracht werden. Hiebei sind Name und Adresse anzugeben. Anonyme Beschwerden
+  sind nicht zu behandeln.“
+* § 186 Abs 5: „Gibt der Beschwerdeführer binnen einer von dem mit der Beschwerde befaßten Organ festzusetzenden, angemessenen, mindestens aber
+  zweiwöchigen Frist keine Erläuterung, so ist das Organ nicht verpflichtet, die Beschwerde weiter zu behandeln.“
+
+## Geltungsbeginn
+
+Nach dem RIS gelten § 177 seit 19. Oktober 1995, § 178 seit 1. September 2017, §§ 179 und 182 seit 1. Jänner 1987, §§ 181, 185 und 186 seit
+1. September 2025 (LGBl. Nr. 69/2025, § 195 Abs 12). Die mit `…Ab` bezeichneten Funktionen geben davor `none`.
+
+## Lesarten
+
+* **„Mindestens jährlich“ (§ 177 Abs 2):** Kalenderjahr oder Abstand von höchstens einem Jahr. Im Abstand bis zu einem Jahr ist die Pflicht
+  nach beiden Lesarten nicht verletzt, ab einem ganz verstrichenen Kalenderjahr nach beiden, dazwischen `offen`.
+* **Vier Wochen (§ 179 Abs 1):** ab dem Tag, an dem der hinreichend unterstützte Antrag vorliegt.
+* **Ergänzung (§ 178 Abs 5):** Der Text nennt keinen Beginn der sechs Wochen; er ist eine Eingabe.
+* **Frist zur Erläuterung (§ 182 Abs 3):** Für Eingaben nennt der Text keine Mindestfrist.
+* **Frist kürzer als zwei Wochen (§ 186 Abs 5):** Die Befreiung des Organs setzt eine mindestens zweiwöchige Frist voraus; ohne sie bleibt die
+  Pflicht bestehen.
+* **Fehlender Hinweis (§ 182 Abs 3 Satz 3, § 186 Abs 5 Satz 3):** Die Folge eines fehlenden Hinweises nennt der Text nicht: `offen`.
+
+## Rechtsprechung
+
+Zu §§ 177 bis 186 keine Rechtssätze in der Abfrage vom 28. Dezember 2026.
+
+## Befunde
+
+* **Versammlung im Ortsteil:** In einem Ortsteil reichen 15 Unterschriften erst ab 15 Stimmberechtigten dort; bis 300 sind es genau 15
+  (`versammlung_teil_bis_300`).
+* **Anonym:** Eine anonyme Eingabe ist nie zu behandeln, gleich was sie begehrt (`anonym_nie`).
+
+## Nicht modelliert
+
+* § 180 (Vorsitz), § 180a (Kinder und Jugendliche, Soll-Bestimmung ohne Rechtsfolge), § 181 Abs 3, § 182 Abs 1 („umgehend“), § 183
+  (Jahresbericht), § 186 Abs 1 Satz 2 und 3 (Weiterleitung), Abs 2 und 3 (Hinweis auf Maßnahmen, keine Gemeindeverwaltungsabgaben).
+
+Keine Rechtsauskunft. Siehe README.
+-/
+
+-- Modultabelle: §§ 177 bis 179, 181, 182, 185 und 186 Stmk VolksrechteG (Gemeindeversammlung, Eingaben, Beschwerden) | `versammlung_teil_bis_300`, `anonym_nie`, `erlaeuterung_beschwerde_grenze`
+
+namespace AustrianLawLean.StmkVolksrechteG
+
+open AustrianLawLean.Grundlagen (Datum)
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
+
+/-! ## Gemeindeversammlung (§§ 177 bis 179) -/
+
+/-- § 177 Abs 2: 5 v.H. der Wahlberechtigten, aufgerundet.
+    @key 20000542/p177/abs2 -/
+def versammlungSchwelle (stimmberechtigte : Nat) : Nat := (stimmberechtigte + 19) / 20
+
+/-- § 177 Abs 3 Satz 2: im Teil 5 v.H., mindestens 15.
+    @key 20000542/p177/abs3 -/
+def versammlungSchwelleTeil (stimmberechtigteImTeil : Nat) : Nat := Nat.max (versammlungSchwelle stimmberechtigteImTeil) 15
+
+def versammlungAntragGenug (stimmberechtigte unterschriften : Nat) : Option Bool :=
+  if stimmberechtigte = 0 ∨ stimmberechtigte < unterschriften then none
+  else some (decide (versammlungSchwelle stimmberechtigte ≤ unterschriften))
+
+def versammlungAntragTeilGenug (stimmberechtigteImTeil unterschriften : Nat) : Option Bool :=
+  if stimmberechtigteImTeil = 0 ∨ stimmberechtigteImTeil < unterschriften then none
+  else some (decide (versammlungSchwelleTeil stimmberechtigteImTeil ≤ unterschriften))
+
+/-- Bis 300 Wahlberechtigte im Teil entscheidet die Untergrenze 15. -/
+theorem versammlung_teil_bis_300 (n : Nat) (h : n ≤ 300) : versammlungSchwelleTeil n = 15 := by
+  simp only [versammlungSchwelleTeil, versammlungSchwelle, Nat.max_def]
+  split <;> omega
+
+/-- Eine Versammlung verlangt nie mehr Unterschriften als eine Befragung oder Initiative derselben Größe, solange 10.000 nicht greifen. -/
+theorem versammlung_leichter_als_initiative (n : Nat) (h : n ≤ 100000) : versammlungSchwelle n ≤ schwelleGemeinde n := by
+  simp only [versammlungSchwelle, schwelleGemeinde, zehnProzent, Nat.min_def]
+  split <;> omega
+
+theorem versammlung_schwellen_grenze :
+    versammlungAntragGenug 3000 150 = some true ∧ versammlungAntragGenug 3000 149 = some false ∧
+    versammlungSchwelle 3001 = 151 ∧ versammlungAntragTeilGenug 100 15 = some true ∧ versammlungAntragTeilGenug 100 14 = some false ∧
+    versammlungAntragTeilGenug 400 20 = some true ∧ versammlungAntragTeilGenug 400 19 = some false ∧
+    versammlungAntragTeilGenug 14 14 = some false ∧ versammlungAntragGenug 100 101 = none ∧
+    versammlungAntragTeilGenug 0 0 = none := by decide
+
+/-- § 177 Abs 2 Halbsatz 1: „mindestens jährlich“: seit der letzten Versammlung.
+    @key 20000542/p177/abs2 -/
+def jaehrlichErfuellt (letzte heute : Datum) : Wertung :=
+  if Datum.le heute (Datum.plusJahre letzte 1) then .ja
+  else if letzte.jahr + 1 < heute.jahr then .nein
+  else .offen
+
+/-- Ein Jahr Abstand genügt, ein ganzes Kalenderjahr ohne Versammlung nicht, dazwischen offen. -/
+theorem jaehrlich_grenze :
+    jaehrlichErfuellt ⟨2027, 3, 1⟩ ⟨2028, 3, 1⟩ = .ja ∧ jaehrlichErfuellt ⟨2027, 3, 1⟩ ⟨2028, 3, 2⟩ = .offen ∧
+    jaehrlichErfuellt ⟨2027, 3, 1⟩ ⟨2028, 12, 31⟩ = .offen ∧ jaehrlichErfuellt ⟨2027, 3, 1⟩ ⟨2029, 1, 1⟩ = .nein := by
+  decide +kernel
+
+/-- § 178 Abs 1: der Antrag nennt den Gegenstand und erklärt das Verlangen.
+    @key 20000542/p178/abs1 -/
+def versammlungsantragVollstaendig (gegenstand erklaerung : Bool) : Bool := gegenstand && erklaerung
+
+/-- § 178 Abs 5: Ergänzung innerhalb von sechs Wochen ab `beginn` (Eingabe), wenn aus formalen Gründen Unterstützungen fehlten.
+    @key 20000542/p178/abs5 -/
+def versammlungErgaenzung (formalZuWenig : Wertung) (beginn einbringung : Datum) : Wertung :=
+  Wertung.und formalZuWenig (binnen beginn 42 einbringung)
+
+/-- § 179 Abs 1: Abhaltung innerhalb von vier Wochen.
+    @key 20000542/p179/abs1 -/
+def versammlungRechtzeitig (antragLiegtVor versammlung : Datum) : Wertung := binnenBehoerde antragLiegtVor 28 versammlung
+
+/-- § 179 Abs 2 und 3: Verlautbarung spätestens eine Woche vorher, Verständigung der Gemeinderatsmitglieder mindestens 48 Stunden vorher und
+    „rechtzeitig“.
+    @key 20000542/p179/abs2
+    @key 20000542/p179/abs3 -/
+def versammlungAngekuendigt (verlautbarung versammlung : Datum) (stundenGemeinderat : Nat) (rechtzeitig : Wertung) : Wertung :=
+  Wertung.und (Wertung.ofBool (decide (verlautbarung.toTag + 7 ≤ versammlung.toTag)))
+    (verstaendigungGenuegt stundenGemeinderat rechtzeitig)
+
+theorem versammlung_fristen_grenze :
+    versammlungRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 2, 1⟩ = .ja ∧ versammlungRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 2, 2⟩ = .nein ∧
+    versammlungAngekuendigt ⟨2027, 1, 4⟩ ⟨2027, 1, 11⟩ 48 .ja = .ja ∧ versammlungAngekuendigt ⟨2027, 1, 5⟩ ⟨2027, 1, 11⟩ 48 .ja = .nein ∧
+    versammlungAngekuendigt ⟨2027, 1, 4⟩ ⟨2027, 1, 11⟩ 47 .ja = .nein ∧
+    versammlungErgaenzung .ja ⟨2027, 1, 4⟩ ⟨2027, 2, 15⟩ = .ja ∧ versammlungErgaenzung .ja ⟨2027, 1, 4⟩ ⟨2027, 2, 16⟩ = .nein ∧
+    versammlungErgaenzung .nein ⟨2027, 1, 4⟩ ⟨2027, 2, 15⟩ = .nein ∧ versammlungsantragVollstaendig true false = false := by
+  decide +kernel
+
+/-! ## Eingaben (§§ 181, 182) -/
+
+/-- § 181 Abs 2: zu behandeln ist eine Eingabe mit Name und Adresse, die ein Begehren oder eine Anregung allgemeiner Art erkennen lässt.
+    @key 20000542/p181/abs2 -/
+def eingabeZuBehandeln (nameUndAdresse : Bool) (begehrenErkennbar allgemeineArt : Wertung) : Wertung :=
+  Wertung.und (Wertung.ofBool nameUndAdresse) (Wertung.und begehrenErkennbar allgemeineArt)
+
+/-- § 182 Abs 2: Mitteilung über das Einlangen innerhalb von zwei Wochen; `none` heißt, dass keine solche Mitteilung geschuldet ist
+    (mündlich oder umgehend behandelt).
+    @key 20000542/p182/abs2 -/
+def eingangsmitteilung (schriftlich umgehendBehandelt : Bool) (eingang mitteilung : Datum) : Option Wertung :=
+  if schriftlich && !umgehendBehandelt then some (binnenBehoerde eingang 14 mitteilung) else none
+
+/-- § 182 Abs 3: Ohne Erläuterung trotz Einladung mit Hinweis ist das Organ nicht verpflichtet, weiterzubehandeln. `ja` heißt: nicht mehr
+    verpflichtet.
+    @key 20000542/p182/abs3 -/
+def eingabeBehandlungEntfaellt (erforderlich eingeladen mitHinweis erlaeutert : Bool) : Wertung :=
+  if !(erforderlich && eingeladen) || erlaeutert then .nein
+  else if mitHinweis then .ja else .offen
+
+/-- Eine anonyme Eingabe ist nie zu behandeln. -/
+theorem anonym_nie (b a : Wertung) : eingabeZuBehandeln false b a = .nein := by cases b <;> cases a <;> rfl
+
+theorem eingabe_grenze :
+    eingabeZuBehandeln true .ja .ja = .ja ∧ eingabeZuBehandeln true .nein .ja = .nein ∧
+    eingangsmitteilung false false ⟨2027, 1, 4⟩ ⟨2027, 1, 18⟩ = none ∧ eingangsmitteilung true true ⟨2027, 1, 4⟩ ⟨2027, 1, 18⟩ = none ∧
+    eingangsmitteilung true false ⟨2027, 1, 4⟩ ⟨2027, 1, 18⟩ = some .ja ∧
+    eingangsmitteilung true false ⟨2027, 1, 4⟩ ⟨2027, 1, 19⟩ = some .nein ∧
+    eingabeBehandlungEntfaellt true true true false = .ja ∧ eingabeBehandlungEntfaellt true true false false = .offen ∧
+    eingabeBehandlungEntfaellt true true true true = .nein ∧ eingabeBehandlungEntfaellt false true true false = .nein := by
+  decide +kernel
+
+/-! ## Beschwerden (§§ 185, 186) -/
+
+/-- § 185 Abs 1 und 2: eine Beschwerde in Angelegenheiten des selbständigen Wirkungsbereiches, mit Name und Adresse, ist zu behandeln;
+    schriftlich oder mündlich.
+    @key 20000542/p185 -/
+def beschwerdeZuBehandeln (nameUndAdresse : Bool) (selbstaendigerWirkungsbereich : Wertung) : Wertung :=
+  Wertung.und (Wertung.ofBool nameUndAdresse) selbstaendigerWirkungsbereich
+
+/-- § 186 Abs 1 Satz 1: aufzuklären, soweit keine Geheimhaltungspflicht oder andere Bestimmung entgegensteht.
+    @key 20000542/p186/abs1/satz1 -/
+def beschwerdeAufzuklaeren (entgegenstehend : Wertung) : Wertung := Wertung.nicht entgegenstehend
+
+/-- § 186 Abs 4: Mitteilung innerhalb von zwei Wochen, wenn nicht umgehend aufgeklärt wird; `none` heißt: keine Mitteilung geschuldet.
+    @key 20000542/p186/abs4 -/
+def beschwerdeMitteilung (umgehendAufgeklaert : Bool) (eingang mitteilung : Datum) : Option Wertung :=
+  if umgehendAufgeklaert then none else some (binnenBehoerde eingang 14 mitteilung)
+
+/-- § 186 Abs 5: `ja` heißt, das Organ ist nicht mehr verpflichtet: Erläuterung war erforderlich, eingeladen mit Hinweis, Frist von
+    mindestens 14 Tagen (und angemessen), keine Erläuterung.
+    @key 20000542/p186/abs5 -/
+def beschwerdeBehandlungEntfaellt (erforderlich eingeladen mitHinweis erlaeutert : Bool) (fristTage : Nat) (angemessen : Wertung) :
+    Wertung :=
+  if !(erforderlich && eingeladen) || erlaeutert || decide (fristTage < 14) then .nein
+  else Wertung.und angemessen (if mitHinweis then .ja else .offen)
+
+/-- Mit einer Frist unter zwei Wochen entfällt die Pflicht nie. -/
+theorem kurze_frist_keine_befreiung (e v h x : Bool) (t : Nat) (a : Wertung) (ht : t < 14) :
+    beschwerdeBehandlungEntfaellt e v h x t a = .nein := by
+  unfold beschwerdeBehandlungEntfaellt
+  simp [ht]
+
+theorem erlaeuterung_beschwerde_grenze :
+    beschwerdeBehandlungEntfaellt true true true false 14 .ja = .ja ∧ beschwerdeBehandlungEntfaellt true true true false 13 .ja = .nein ∧
+    beschwerdeBehandlungEntfaellt true true false false 14 .ja = .offen ∧ beschwerdeBehandlungEntfaellt true true true true 14 .ja = .nein ∧
+    beschwerdeBehandlungEntfaellt true false true false 14 .ja = .nein ∧
+    beschwerdeZuBehandeln false .ja = .nein ∧ beschwerdeZuBehandeln true .ja = .ja ∧ beschwerdeAufzuklaeren .ja = .nein ∧
+    beschwerdeMitteilung true ⟨2027, 1, 4⟩ ⟨2027, 2, 1⟩ = none ∧
+    beschwerdeMitteilung false ⟨2027, 1, 4⟩ ⟨2027, 1, 18⟩ = some .ja ∧
+    beschwerdeMitteilung false ⟨2027, 1, 4⟩ ⟨2027, 1, 19⟩ = some .nein := by decide +kernel
+
+/-! ## Fassungsgrenzen -/
+
+/-- § 181 in der Fassung seit 1. September 2025. -/
+def eingabeZuBehandelnAb (stichtag : Datum) (nameUndAdresse : Bool) (begehrenErkennbar allgemeineArt : Wertung) : Option Wertung :=
+  mitFassung ⟨2025, 9, 1⟩ stichtag (eingabeZuBehandeln nameUndAdresse begehrenErkennbar allgemeineArt)
+
+/-- § 186 Abs 5 in der Fassung seit 1. September 2025. -/
+def beschwerdeBehandlungEntfaelltAb (stichtag : Datum) (erforderlich eingeladen mitHinweis erlaeutert : Bool) (fristTage : Nat)
+    (angemessen : Wertung) : Option Wertung :=
+  mitFassung ⟨2025, 9, 1⟩ stichtag (beschwerdeBehandlungEntfaellt erforderlich eingeladen mitHinweis erlaeutert fristTage angemessen)
+
+theorem eingaben_fassung_grenze :
+    eingabeZuBehandelnAb ⟨2025, 8, 31⟩ true .ja .ja = none ∧ eingabeZuBehandelnAb ⟨2025, 9, 1⟩ true .ja .ja = some .ja ∧
+    beschwerdeBehandlungEntfaelltAb ⟨2025, 8, 31⟩ true true true false 14 .ja = none ∧
+    beschwerdeBehandlungEntfaelltAb ⟨2025, 9, 1⟩ true true true false 14 .ja = some .ja := by decide +kernel
+
+end AustrianLawLean.StmkVolksrechteG
