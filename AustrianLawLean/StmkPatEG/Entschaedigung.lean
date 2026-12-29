@@ -10,7 +10,7 @@ Keine Rechtsauskunft. Siehe README.
 Fassung: RIS, geltende Fassung am 29. Dezember 2026 (Gesetzesnummer `20000022`): § 3 (`LST40020014`, seit 9. Juni 2016), § 5
 (`LST40020016`, seit 9. Juni 2016), § 11 (`LST40022818`, seit 10. Juli 2018). Die Vorfassungen bis 8. Juni 2016 (§ 3 `LST40000188`,
 § 5 `LST40000190`) sind gelesen, aber nicht modelliert: § 3 Abs 2 nannte 22.000 Euro, § 5 Abs 3 erklärte den Antrag bei anhängigem
-Verfahren für ‚unzulässig‘. Für Tage davor antwortet jede Funktion `offen`. Quelle: Rechtsinformationssystem des Bundes (RIS) bzw. Landesrecht Steiermark, CC BY 4.0.
+Verfahren für ‚unzulässig‘. Für Tage davor antworten die Funktionen mit Stichtag `offen` (die Rechenfunktionen ohne Stichtag, `rueckzahlungCent` und `abdeckungRestanspruch`, rechnen nur Beträge). Quelle: Rechtsinformationssystem des Bundes (RIS) bzw. Landesrecht Steiermark, CC BY 4.0.
 
 **Was nicht modelliert ist.** Die Entscheidung über die Höhe nach schadenersatzrechtlichen Grundsätzen (§ 3 Abs 2 Satz 2) und die
 Härtefall-Frage selbst (Satz 3) sind Wertungen, die von außen kommen. Die Rückzahlung nach § 5 Abs 5 wird nur der Höhe nach gerechnet
@@ -182,7 +182,7 @@ def behandlungJetzt (stichtag : Datum) (anhaengig : Bool) : Wertung :=
 Folgemonats“ zu überweisen. `ja` bis dahin, `nein` nach dem verschobenen Tag, dazwischen `offen`. Unmöglicher Monat oder ein Tag
 vor der Fassung vom 10. Juli 2018: `offen`. -/
 def ueberweisungRechtzeitig (stichtag : Datum) (jahr monat : Nat) (ueberwiesen : Datum) : Wertung :=
-  if Datum.lt stichtag ⟨2018, 7, 10⟩ || jahr < 2000 || monat < 1 || 12 < monat then .offen
+  if Datum.lt stichtag ⟨2018, 7, 10⟩ || jahr < 2001 || monat < 1 || 12 < monat then .offen
   else
     let ende := Datum.ofTag ((Datum.plusMonate ⟨jahr, monat, 1⟩ 2).toTag - 1)
     Fristende.rechtzeitigMitOderOhneVerschiebung ende ueberwiesen

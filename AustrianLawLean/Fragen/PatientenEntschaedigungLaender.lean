@@ -62,12 +62,14 @@ theorem frage_tir_aufgabe :
     TirPatEG.Entschaedigung.voraussetzung ⟨2026, 12, 29⟩ true .ja .nein .nein .nein = .nein := by
   decide +kernel
 
-/-- **Frage (Tirol):** Die Entschädigungskommission beschließt im Umlauf. Eines von drei Mitgliedern schweigt bis zum Ende der
-gesetzten Frist, eines stimmt zu, eines lehnt ab. Ist der Antrag angenommen?
-**Antwort:** Nein. Schweigen gilt als Ablehnung (§ 9 Abs 4), damit steht eine Zustimmung gegen zwei. -/
+/-- **Frage (Tirol):** Der Vorsitz der Entschädigungskommission leitet einen dringenden Antrag den zwei übrigen Mitgliedern zu.
+Eines stimmt schriftlich und rechtzeitig zu, eines schweigt. Ist der Antrag angenommen?
+**Antwort:** Nein, wenn der Vorsitz nicht zustimmt: Schweigen gilt als Ablehnung (§ 9 Abs 4). Stimmt er zu, ist es offen, weil
+der Text nicht sagt, ob seine Stimme im Umlauf zählt. -/
 theorem frage_tir_umlauf :
-    TirPatEG.Entschaedigung.umlaufAngenommen ⟨2026, 12, 1⟩ ⟨2026, 12, 10⟩
-      [⟨true, some ⟨2026, 12, 3⟩⟩, ⟨false, some ⟨2026, 12, 3⟩⟩, ⟨false, none⟩] = some false := by
+    let stimmen : List TirPatEG.Entschaedigung.Stimme := [⟨true, some ⟨2026, 12, 3⟩, true⟩, ⟨false, none, false⟩]
+    TirPatEG.Entschaedigung.umlaufAngenommen ⟨2026, 12, 1⟩ ⟨2026, 12, 10⟩ .ja .nein stimmen = .nein
+    ∧ TirPatEG.Entschaedigung.umlaufAngenommen ⟨2026, 12, 1⟩ ⟨2026, 12, 10⟩ .ja .ja stimmen = .offen := by
   decide +kernel
 
 end AustrianLawLean.Fragen.PatientenEntschaedigungLaender

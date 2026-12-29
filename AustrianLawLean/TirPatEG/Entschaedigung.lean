@@ -11,7 +11,7 @@ Fassung: RIS, geltende Fassung am 29. Dezember 2026 (Gesetzesnummer `20000122`):
 § 17 (`LTI40041796`, seit 1. Jänner 2019), § 3 (`LTI40015488`, seit 12. September 2001),
 § 9 (`LTI40049866`, seit 1. Jänner 2024), § 14 (`LTI40049867`, seit 1. Jänner 2024). Die Vorfassung des § 2 (bis 29. Dezember 2025, `LTI40015487`) ist gelesen, aber
 nicht modelliert: Sie kannte nur die nicht eindeutig gegebene Haftung, nicht den Fall der seltenen, schwerwiegenden Komplikation.
-Für Tage davor antwortet jede Funktion `offen`. Quelle: Rechtsinformationssystem des Bundes (RIS) bzw. Landesrecht Tirol,
+Für Tage davor antwortet `voraussetzung` `offen`. Quelle: Rechtsinformationssystem des Bundes (RIS) bzw. Landesrecht Tirol,
 CC BY 4.0.
 
 **Kein Höchstbetrag und keine Antragsfrist im Gesetz.** Die Höchstleistung und die Voraussetzungen im Einzelnen stehen in den
@@ -26,7 +26,7 @@ Das Gesetz tritt mit dem Ablauf des Tages der Kundmachung in Kraft (§ 17 Abs 1)
 (`LTI40053869`), die des § 17 seit 1. Jänner 2019 (`LTI40041796`). Davor antworten die Funktionen mit Stichtag
 `offen`. Die Übergangsregel des § 17 Abs 2 (Schäden nach dem 31. Dezember 2000) gilt für alle Fälle; sie steht in `schadenNachStichtag`.
 § 3 gilt seit dem 12. September 2001, §§ 9 und 14 seit dem 1. Jänner 2024; davor antworten die
-Funktionen mit Stichtag `offen` bzw. `none`. Gelesen: §§ 2, 3, 9, 14, 17 samt Anmerkungen.
+Funktionen mit Stichtag `offen`. Gelesen: §§ 2, 3, 9, 14, 17 samt Anmerkungen.
 
 Die Funktionen antworten ab dem 30. Dezember 2025 (`fassungStichtag2`) bzw. ab dem 1. Jänner 2019 (`fassungStichtag17`).
 
@@ -105,26 +105,39 @@ structure Stimme where
   zustimmung : Bool
   /-- Einlangen; `none`: keine Stimme. -/
   abgegeben : Option Datum
+  /-- § 9 Abs 4 Satz 3: „schriftlich mit Angabe des Datums der Entscheidung“. -/
+  schriftlichMitDatum : Bool
 
 /-- § 9 Abs 4: „Erfolgt keine Stimmabgabe binnen offener Frist, so gilt dies als Ablehnung.“ Die Stimme ist eine Zustimmung nur,
 wenn sie zustimmt und bis zum Fristende `ende` (vom Vorsitzenden gesetzt, ein Tag) einlangt. -/
 def Stimme.zaehltAlsZustimmung (s : Stimme) (ende : Datum) : Bool :=
-  s.zustimmung && (match s.abgegeben with
+  s.zustimmung && s.schriftlichMitDatum && (match s.abgegeben with
     | none => false
     | some t => Datum.le t ende)
 
-/-- § 9 Abs 3 Satz 2 und Abs 4: Der Umlaufbeschluss ist mit einfacher Mehrheit angenommen; Schweigen gilt als Ablehnung, eine
-Enthaltung gibt es nicht (Lesart: Mehrheit aller Mitglieder, denen der Antrag zugeleitet wurde). `none`: keine Mitglieder, ein
-Fall vor dem 1. Jänner 2024. -/
-def umlaufAngenommen (stichtag ende : Datum) (stimmen : List Stimme) : Option Bool :=
-  if Datum.lt stichtag ⟨2024, 1, 1⟩ || stimmen.isEmpty then none
-  else some (stimmen.length < 2 * (stimmen.filter (·.zaehltAlsZustimmung ende)).length)
+/-- § 9 Abs 3 Satz 2 und Abs 4: Im Umlauf, nur „In dringenden Fällen“ (`dringend`), gilt die einfache Mehrheit; Schweigen ist
+Ablehnung, eine Enthaltung gibt es nicht. `stimmen` sind die „übrigen Mitglieder“, denen der Vorsitz den Antrag zuleitet. Ob der
+Vorsitz selbst mitstimmt, sagt der Text nicht: Gerechnet wird ohne und mit seiner Stimme (`vorsitz`), bei Abweichung `offen`.
+Angenommen ist die Zuleitung mit Fristsetzung per technischem Kommunikationsmittel. Vor dem 1. Jänner 2024 und ohne Mitglieder
+`offen`. -/
+def umlaufAngenommen (stichtag ende : Datum) (dringend vorsitz : Wertung) (stimmen : List Stimme) : Wertung :=
+  if Datum.lt stichtag ⟨2024, 1, 1⟩ || stimmen.isEmpty then .offen
+  else
+    let k := (stimmen.filter (·.zaehltAlsZustimmung ende)).length
+    let ohne : Bool := stimmen.length < 2 * k
+    let mitJa : Bool := stimmen.length + 1 < 2 * (k + 1)
+    let mitNein : Bool := stimmen.length + 1 < 2 * k
+    let mit : Wertung := match vorsitz with
+      | .ja => if mitJa then .ja else .nein
+      | .nein => if mitNein then .ja else .nein
+      | .offen => if mitJa == mitNein then (if mitJa then .ja else .nein) else .offen
+    Wertung.und dringend (if mit == (if ohne then .ja else .nein) then mit else .offen)
 
 /-- § 3 Abs 2: Die in einem Monat (`jahr`, `monat`) eingehobenen Beträge sind „bis spätestens zum Ende des jeweiligen
 Folgemonats“ zu überweisen. `ja` bis dahin, `nein` nach dem verschobenen Tag, dazwischen `offen`. Unmöglicher Monat oder ein Tag
 vor der Fassung vom 12. September 2001: `offen`. -/
 def ueberweisungRechtzeitig (stichtag : Datum) (jahr monat : Nat) (ueberwiesen : Datum) : Wertung :=
-  if Datum.lt stichtag ⟨2001, 9, 12⟩ || jahr < 2000 || monat < 1 || 12 < monat then .offen
+  if Datum.lt stichtag ⟨2001, 9, 12⟩ || jahr < 2001 || monat < 1 || 12 < monat then .offen
   else
     let ende := Datum.ofTag ((Datum.plusMonate ⟨jahr, monat, 1⟩ 2).toTag - 1)
     Fristende.rechtzeitigMitOderOhneVerschiebung ende ueberwiesen
@@ -132,7 +145,7 @@ def ueberweisungRechtzeitig (stichtag : Datum) (jahr monat : Nat) (ueberwiesen :
 /-- § 14 Abs 3: Rechnungsabschluss und Tätigkeitsbericht über das Jahr `jahr` sind „spätestens sechs Monate nach dem Ablauf eines
 Kalenderjahres“ zu übermitteln, also bis 30. Juni des Folgejahres (Lesart). Vor dem 1. Jänner 2024 `offen`. -/
 def berichtRechtzeitig (stichtag : Datum) (jahr : Nat) (uebermittelt : Datum) : Wertung :=
-  if Datum.lt stichtag ⟨2024, 1, 1⟩ then .offen
+  if Datum.lt stichtag ⟨2024, 1, 1⟩ || jahr < 2001 then .offen
   else Fristende.rechtzeitigMitOderOhneVerschiebung ⟨jahr + 1, 6, 30⟩ uebermittelt
 
 /-! ## Beispiele und Sätze -/
@@ -164,25 +177,31 @@ theorem haftung_eindeutig_nicht_erfasst (s : Datum) (d : Wertung) (hs : Datum.lt
 example : voraussetzung ⟨2026, 1, 1⟩ true .offen .nein .nein .nein = .nein :=
   haftung_eindeutig_nicht_erfasst _ _ (by decide +kernel)
 
-/-- Gibt niemand rechtzeitig eine Stimme ab, ist der Antrag nicht angenommen, gleich wie die verspäteten Stimmen lauten. -/
-theorem schweigen_ist_ablehnung (s ende : Datum) (stimmen : List Stimme)
+/-- Gibt niemand rechtzeitig eine Zustimmung ab und stimmt der Vorsitz nicht zu, ist der Antrag nie angenommen. -/
+theorem schweigen_ist_ablehnung (s ende : Datum) (d : Wertung) (stimmen : List Stimme)
     (h : ∀ st ∈ stimmen, st.zaehltAlsZustimmung ende = false) :
-    umlaufAngenommen s ende stimmen ≠ some true := by
+    umlaufAngenommen s ende d .nein stimmen ≠ .ja := by
   unfold umlaufAngenommen
   have : stimmen.filter (·.zaehltAlsZustimmung ende) = [] := by
     rw [List.filter_eq_nil_iff]
     intro st hst
     simp [h st hst]
-  split <;> simp [this]
+  split
+  · simp
+  · cases d <;> simp [this, Wertung.und]
 
-/-- Zwei rechtzeitige Zustimmungen von drei nehmen an; eine verspätete dritte Zustimmung zählt nicht. -/
-example : umlaufAngenommen ⟨2026, 3, 1⟩ ⟨2026, 3, 10⟩
-      [⟨true, some ⟨2026, 3, 9⟩⟩, ⟨true, some ⟨2026, 3, 10⟩⟩, ⟨false, none⟩] = some true
-    ∧ umlaufAngenommen ⟨2026, 3, 1⟩ ⟨2026, 3, 10⟩
-      [⟨true, some ⟨2026, 3, 9⟩⟩, ⟨true, some ⟨2026, 3, 11⟩⟩, ⟨false, none⟩] = some false
-    ∧ umlaufAngenommen ⟨2026, 3, 1⟩ ⟨2026, 3, 10⟩ [⟨true, some ⟨2026, 3, 9⟩⟩, ⟨false, none⟩] = some false
-    ∧ umlaufAngenommen ⟨2026, 3, 1⟩ ⟨2026, 3, 10⟩ [] = none
-    ∧ umlaufAngenommen ⟨2023, 12, 31⟩ ⟨2026, 3, 10⟩ [⟨true, some ⟨2026, 3, 9⟩⟩] = none := by decide +kernel
+/-- Zwei rechtzeitige Zustimmungen von zwei nehmen an, gleich wie der Vorsitz stimmt; eine verspätete zählt nicht. Bei einer
+Zustimmung und einem Schweigen hängt es am Vorsitz. Ohne Dringlichkeit kein Umlauf. -/
+example : umlaufAngenommen ⟨2026, 3, 1⟩ ⟨2026, 3, 10⟩ .ja .offen
+      [⟨true, some ⟨2026, 3, 9⟩, true⟩, ⟨true, some ⟨2026, 3, 10⟩, true⟩] = .ja
+    ∧ umlaufAngenommen ⟨2026, 3, 1⟩ ⟨2026, 3, 10⟩ .ja .ja
+      [⟨true, some ⟨2026, 3, 9⟩, true⟩, ⟨true, some ⟨2026, 3, 11⟩, true⟩] = .offen
+    ∧ umlaufAngenommen ⟨2026, 3, 1⟩ ⟨2026, 3, 10⟩ .ja .nein
+      [⟨true, some ⟨2026, 3, 9⟩, true⟩, ⟨true, some ⟨2026, 3, 9⟩, false⟩] = .nein
+    ∧ umlaufAngenommen ⟨2026, 3, 1⟩ ⟨2026, 3, 10⟩ .nein .ja
+      [⟨true, some ⟨2026, 3, 9⟩, true⟩, ⟨true, some ⟨2026, 3, 9⟩, true⟩] = .nein
+    ∧ umlaufAngenommen ⟨2023, 12, 31⟩ ⟨2026, 3, 10⟩ .ja .ja [⟨true, some ⟨2026, 3, 9⟩, true⟩] = .offen := by
+  decide +kernel
 
 /-- § 3 Abs 2: Beträge aus Jänner 2026 bis 28. Februar (Samstag). -/
 example : ueberweisungRechtzeitig ⟨2026, 12, 29⟩ 2026 1 ⟨2026, 2, 28⟩ = .ja
