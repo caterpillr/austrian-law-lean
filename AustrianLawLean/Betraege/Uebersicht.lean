@@ -9,6 +9,7 @@ import AustrianLawLean.KFG.Autoimport
 import AustrianLawLean.KFG.Einzelgenehmigung
 import AustrianLawLean.ASVG.Beitragsgrundlage
 import AustrianLawLean.ASVG.Entgelt49
+import AustrianLawLean.ASVG.Invaliditaetspension254
 import AustrianLawLean.ASVG.Pensionsanpassung2027
 import AustrianLawLean.ASVG.Pflichtversicherung
 import AustrianLawLean.ASVG.RezeptgebuehrAufwertung
@@ -275,6 +276,11 @@ def richtsatzKind : Jahr → List Nat
   | .j2026 => [richtsatzKind2026]
   | .j2027 => [richtsatzKind2027]
 
+/-- Anteilspension (§ 254 Abs 7 ASVG): Gesamteinkommen aus Pension und Erwerb im Monat, bis zu dem nichts angerechnet wird, in Cent. -/
+def anteilspensionFrei : Jahr → List Nat
+  | .j2026 => (ASVG.Invaliditaetspension254.grenzen 2026).toList.map (·.erste)
+  | .j2027 => (ASVG.Invaliditaetspension254.grenzen 2027).toList.map (·.erste)
+
 /-- Pflegegeld Stufe 1 je Monat, in Cent. -/
 def pflegegeldStufe1 : Jahr → List Nat
   | .j2026 => [BPGG.Pflegegeld.betrag BPGG.Pflegegeld.betraege2026 .s1]
@@ -507,6 +513,7 @@ theorem zeileStudienbeitrag : studienbeitrag .j2026 = [36336, 72672] ∧ studien
 theorem zeileRichtsatzAlleinstehend : richtsatzAlleinstehend .j2026 = [130839] ∧ richtsatzAlleinstehend .j2027 = [135157] := by decide
 theorem zeileRichtsatzPaar : richtsatzPaar .j2026 = [206412] ∧ richtsatzPaar .j2027 = [213224] := by decide
 theorem zeileRichtsatzKind : richtsatzKind .j2026 = [20188] ∧ richtsatzKind .j2027 = [20854] := by decide
+theorem zeileAnteilspensionFrei : anteilspensionFrei .j2026 = [159999] ∧ anteilspensionFrei .j2027 = [165439] := by decide
 theorem zeilePflegegeldStufe1 : pflegegeldStufe1 .j2026 = [20620] ∧ pflegegeldStufe1 .j2027 = [21320] := by decide
 theorem zeilePflegegeldStufe2 : pflegegeldStufe2 .j2026 = [38030] ∧ pflegegeldStufe2 .j2027 = [39320] := by decide
 theorem zeilePflegegeldStufe3 : pflegegeldStufe3 .j2026 = [59260] ∧ pflegegeldStufe3 .j2027 = [61270] := by decide

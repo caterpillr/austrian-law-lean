@@ -109,7 +109,10 @@ prüfbar und aussagekräftig** ist:
 
 1. **Abgrenzung:** Ein Gesetz oder ein eng zusammengehöriges Themenpaket (z. B. „StGB: Notwehr,
    Versuch, Verjährung & Eigentums-/Körperverletzungsdelikte“ oder „FAGG & Gewährleistung +
-   Dokumentenprüfung Online-AGB“).
+   Dokumentenprüfung Online-AGB“). Seit 29. 12. 2026 gilt: ein ganzes kleineres Gesetz oder ein zusammenhängender Teil
+   eines großen (Abschnitt, Hauptstück; Richtwert 20 bis 40 Bestimmungen ohne Lücken), keine einzelnen Paragraphen aus
+   vielen Gesetzen. Bei großen Gesetzen steht zuerst die Aufteilung fest. Vorrang haben Kerngesetze und angefangene
+   Gesetze. Klein bleiben dürfen Korrekturen, neue Fassungen, Rechtsprechung zu erfassten Stellen und einzelne Issues.
 2. **Mindestumfang eines fertigen Pakets:**
    * Mindestens ein neues oder substanziell ausgebautes Modul mit wortgetreu aus dem RIS
      verifizierten Zitaten, Fassungsdatum, Dokumentnummern (`NOR…`/`L??…`), `## Rechtsprechung`
@@ -616,7 +619,24 @@ prüfbar und aussagekräftig** ist:
      Andere Bedeutungen von „Dokument“ (Vertrag, PDF, API-Dokumentation) und der Fachbegriff „Dokumentnummer“ bleiben; Code-Bezeichner (`dokumente`) auch.
    * **Übersichtsseiten mitziehen:** Enthält ein neues Paket eine Frist, Altersgrenze, Meldepflicht oder einen Betrag, den Menschen im Alltag
      brauchen, kommt im selben Paket die Zeile auf `site/fristen.md`, `site/altersgrenzen.md`, `site/meldepflichten.md` oder `site/betraege.md`
-     (samt Satz im Übersichtsmodul und Test `verify/test_uebersicht_*.py`). Der Paketbericht sagt, was ergänzt wurde oder warum nichts.
+     (samt Satz und Test). Der Paketbericht sagt, was ergänzt wurde oder warum nichts.
+     **Neue Einträge kommen in eigene Dateien je Gesetz**, nicht in die Seite, ihr Übersichtsmodul oder ihren Test; so ändern zwei
+     Beiträge zu verschiedenen Gesetzen nie dieselben Zeilen (`<seite>` ist `fristen`, `meldepflichten`, `altersgrenzen`,
+     `aufbewahrung`, `betraege` oder `befunde`; `<Ordner>` das Modulverzeichnis, für Fristen `Alltagsfristen`):
+     * `site/beitraege/<seite>/<Gesetz>.md`: eine Zeile mit der Überschrift der Seite (`### Steuer`), darunter die Tabellenzeilen
+       oder Listenpunkte. Der Seitenbau hängt sie an die erste Tabelle bzw. letzte Liste des Abschnitts an (Altersgrenzen: nach dem Alter eingereiht) und zählt die
+       Sprungleiste hoch (`tools/uebersicht_beitraege.py`); eingecheckt wird nichts Erzeugtes. Eine neue Überschrift, ein neuer
+       Abschnitt oder der Fließtext am Seitenanfang gehören weiter in `site/<seite>.md`.
+     * `AustrianLawLean/<Ordner>/<Gesetz>.lean` (außer bei `befunde`): eigener Namensraum mit `inductive Zeile` und den
+       Funktionen wie im Übersichtsmodul (Fristen: `dauer`, `beginn`, `frei`, bei Bedarf `zusatz`; Altersgrenzen: `alter`,
+       `beginn`, `thema`; Aufbewahrung: `jahre`, `monateDazu`, `art`; Meldepflichten: die Sätze; Beträge: `theorem zeile…`),
+       mit den Typen des Übersichtsmoduls und Sätzen, die an die Fachfunktionen binden.
+     * `verify/beitraege/<seite>/<Gesetz>.json` (außer bei `befunde`): Modul und je Zeile Kennung und Prüfsumme; Aufbau und
+       Zusätze im Kopf von `verify/test_uebersicht_beitraege.py`, Prüfsummen mit `--summen` (erst nach Prüfung gegen die Quelle).
+     Bestehende Einträge werden dort geändert, wo sie stehen. **Branches in alter Form** (neue Zeilen direkt in Seite, Modul und
+     Test) mergen wie bisher; stoßen zwei aufeinander, löst im angehaltenen Merge `python3 tools/uebersicht_nachziehen.py` die
+     Anfügungen und Zähler, bildet Nummern und Prüfsummen neu und lässt die Tests laufen. Was es offen lässt oder was rot
+     bleibt (etwa die Reihenfolge von Modul und Seite), ist von Hand zu richten.
    * **Liste vor Text:** Eine Übersichtsseite beginnt mit höchstens zwei kurzen Absätzen, dann kommt die Liste oder Tabelle der Unterseiten.
      Erklärungen (Zählweise, Quellen, Aufbau) stehen darunter, mit einem Link dorthin in der Einleitung.
    * **Aufbau einer Seite (28. 12. 2026):** Rückweg über der Überschrift (`rueckweg` in `site/build.py`; Alltagsseiten zu `uebersichten.html`), Titel wie im
@@ -681,7 +701,7 @@ Reviews und Vertiefung später zu machen. Die Arbeit läuft so:
    Subagenten die Dateien, die ihm gehören, und die Dateien der anderen Agenten.
 2. **Subagenten (Sonnet)**, einer pro Paket, lesen zuerst `PAKET.md` und arbeiten danach. Sie legen
    nur eigene neue Dateien an (Module, `AustrianLawLean/Fragen/<Thema>.lean`, Fall, Prüfung). Alles
-   Gemeinsame übergeben sie in `paket/APnn.json`. Sie bauen nur ihre eigenen Module, prüfen Zitate
+   Gemeinsame übergeben sie in `paket/APnn.json` (Format: Kopf von `tools/integrieren.py`). Sie bauen nur ihre eigenen Module, prüfen Zitate
    mit `tools/zitate.py` und committen nicht.
 3. **Hauptagent integriert** jedes fertige Paket: `python3 tools/integrieren.py paket/APnn.json`
    (Stand in `stand/`, Tabellenzeilen in die Modulköpfe, dann `AustrianLawLean.lean` und `site/module.md` erzeugt; 3d), PLAN abhaken, Befund in `site/befunde.md`, ganzer Gate
@@ -848,7 +868,7 @@ Hier notiert jeder Agent, was ihm an diesem Ablauf auffällt (neueste oben, mit 
   Unterrichtsjahr. Fragen müssen die Fachbegriffe des Gesetzes verwenden, auch wenn der Alltag sie
   vermischt. Außerdem: Ein Agent nannte eine Altfassung als zweiten `normen`-Eintrag derselben Norm und
   gab `bekannt` als String an. `integrieren.py` trägt so etwas jetzt als `historisch` ein und macht
-  aus dem String eine Liste; `PAKET.md` beschreibt beide Felder.
+  aus dem String eine Liste; der Kopf von `tools/integrieren.py` beschreibt beide Felder.
 * 2026-12-04 (GrEStG, wieder aus der Gegenprüfung): `aufteilen_lohnt_nicht` bewies zuerst die
   falsche Richtung. Der Beweis ging durch, nur sagte der Docstring „nie niedriger“, während die
   Ungleichung „nie höher“ hieß; auch die Rundung wirkte anders als behauptet. Ein grüner Beweis

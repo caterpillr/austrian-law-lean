@@ -6,14 +6,14 @@ Aufruf (aus dem Repo-Wurzelverzeichnis):
     python3 tools/integrieren.py paket/AP06.json [AustrianLawLean/Fragen/Nachbarn.lean …]
 
 Subagenten, die parallel an verschiedenen Paketen arbeiten, ändern nur ihre eigenen neuen Dateien
-und beschreiben alles Gemeinsame in einer Übergabedatei `paket/APnn.json` (Format in `PAKET.md`).
+und beschreiben alles Gemeinsame in einer Übergabedatei `paket/APnn.json` (Format unten, „Format der Übergabedatei“).
 Dieses Skript übernimmt daraus:
 
 * `normen` und `judikatur` in den Stand `stand/` (doppelte Einträge werden zusammengeführt; `tools/stand_daten.py`),
 * `readme`-Zeilen der Modultabelle in die Köpfe ihrer Module (`-- Modultabelle: …`, wenn dort noch keine steht); danach
   erzeugt `tools/module_erzeugen.py` `AustrianLawLean.lean` (alle Dateien unter `AustrianLawLean/`) und `site/module.md`,
 * im PLAN die Zeile des Pakets als erledigt markieren (mit `offen`),
-* `befund` als Punkt auf der Seite „Befunde“ (`site/befunde.md`, Abschnitt „Neu, noch nicht eingeordnet“).
+* `befund` als Punkt auf der Seite „Befunde“ (`site/beitraege/befunde/AP<nn>.md`, Abschnitt „Neu, noch nicht eingeordnet“).
 
 Danach meldet es zitierte Dokumentnummern, die noch im Stand (`stand/`) fehlen.
 
@@ -39,6 +39,39 @@ danach `python3 tools/module_erzeugen.py`).
         # site/module-text.md, uebergaben/ entfernt. Dann AustrianLawLean.lean und site/module.md erzeugen, `git add`.
 
 Das Einpflegen ist idempotent und von der Reihenfolge der Pakete unabhängig (gleiche Einträge werden zusammengeführt).
+
+**Format der Übergabedatei:**
+
+    {
+      "ap": 7,
+      "titel": "Immobilienkauf, Grundbuch & Nebenkosten",
+      "normen": [
+        {"kurz": "GBG 1955", "gesetzesnummer": "10001941", "art": "§", "nummer": "32",
+         "dokumentnummer": "NOR…", "dateien": ["AustrianLawLean/GBG/Eintragung.lean"]}
+      ],
+      "judikatur": [
+        {"norm": "GBG 1955 §32", "gericht": "Justiz", "dateien": ["AustrianLawLean/GBG/Eintragung.lean"]}
+      ],
+      "befund": "**Kurzer Titel.** Ein bis zwei Sätze für die Startseite: der interessanteste Befund des Pakets, verständlich formuliert.",
+      "commit": "Commit-Nachricht auf Deutsch: erste Zeile ≤ 72 Zeichen, Leerzeile, dann was formalisiert ist und welche Befunde.",
+      "offen": "Was vom Paket offen bleibt (für PLAN.md).",
+      "hinweise": "Nötige Änderungen an fremden Dateien, Zweifel, Auffälligkeiten im RIS."
+    }
+
+    * `normen`: **jede** Dokumentnummer, die in deinen Dateien vorkommt, genau ein Eintrag. `kurz` ist
+      die Abkürzung aus dem RIS (Feld `Abkuerzung`, z. B. „GBG“; steht schon ein Eintrag desselben
+      Gesetzes in `stand/`, nimm dessen `kurz`), `gesetzesnummer` aus dem RIS, für Landesrecht
+      zusätzlich `"land": "Wien"`. Optional `"notiz"` (etwa „nur Abs 2 zitiert“), `"bekannt"` (Liste der
+      Dokumentnummern schon kundgemachter künftiger Fassungen) und `"historisch"` (Liste der
+      Dokumentnummern älterer Fassungen, die du zum Vergleich zitierst). Eine Norm steht nur einmal in
+      `normen`, mit der geltenden Fassung als `dokumentnummer`.
+    * `judikatur`: je Norm, zu der du Rechtsprechung zitierst, ein Eintrag (Gericht `Justiz`, `Vwgh`,
+      `Vfgh`).
+    * Die Zeile für die Tabelle der Module (`site/module.md`) steht nicht in der Übergabedatei, sondern in deinem Modul,
+      direkt unter dem Modulkopf: ``-- Modultabelle: §§ 4, 8, 9, 26, 31, 32 GBG, OGH RS… | `satz_a`, `satz_b` `` (Spalte
+      „Bestimmungen“, ` | `, Spalte „Beispiele für Sätze“), eine je Modul, Fall oder Prüfung (Fragen-Dateien brauchen
+      keine). `AustrianLawLean.lean` und `site/module.md` erzeugt der Hauptagent daraus (`tools/module_erzeugen.py`).
+      Ein altes Feld `readme` übernimmt `tools/integrieren.py` noch in die Köpfe.
 """
 
 from __future__ import annotations
@@ -53,6 +86,7 @@ if str(ROOT / "tools") not in sys.path:
     sys.path.insert(0, str(ROOT / "tools"))
 import module_erzeugen  # noqa: E402
 import stand_daten  # noqa: E402
+import uebersicht_beitraege  # noqa: E402
 
 
 TROCKEN = False
@@ -259,20 +293,17 @@ def plan(paket: dict, dateien: list[str]) -> None:
     p.write_text(t[:m.start()] + neu + t[m.end():], encoding="utf-8")
 
 
-def befund(text: str) -> None:
-    """Hängt einen Befund an `site/befunde.md` an, unter „Neu, noch nicht eingeordnet“ (zum späteren
-    Einordnen in die Themengruppen)."""
+def befund(text: str, ap: str) -> None:
+    """Legt den Befund des Pakets als Beitrag ab (`site/beitraege/befunde/AP<nn>.md`, Überschrift „Neu, noch nicht
+    eingeordnet“; zum späteren Einordnen in die Themengruppen). So ändern zwei Pakete nie dieselbe Datei."""
     if not text:
         return
-    p = ROOT / "site" / "befunde.md"
-    t = p.read_text(encoding="utf-8")
-    if text in t:
+    if text in uebersicht_beitraege.lies(ROOT, "site/befunde.md"):
         return
-    kopf = "## Neu, noch nicht eingeordnet"
-    if kopf not in t:
-        t = t.rstrip() + f"\n\n{kopf}\n\n"
-    p.write_text(t.rstrip() + f"\n- {text}\n" if not t.endswith("\n\n") else t + f"- {text}\n",
-                 encoding="utf-8")
+    p = ROOT / uebersicht_beitraege.ORDNER / "befunde" / f"AP{ap}.md"
+    p.parent.mkdir(parents=True, exist_ok=True)
+    t = p.read_text(encoding="utf-8") if p.is_file() else uebersicht_beitraege.NEU + "\n"
+    p.write_text(t + f"- {text}\n", encoding="utf-8")
 
 
 def fehlende_nummern(dateien: list[str]) -> list[str]:
@@ -476,7 +507,7 @@ def main(argv: list[str]) -> int:
     if not TROCKEN:
         module_erzeugen.schreiben(ROOT)
         plan(paket, dateien)
-        befund(paket.get("befund", ""))
+        befund(paket.get("befund", ""), str(paket.get("ap") or paket.get("paket") or "neu"))
     print(f"{'(trocken) ' if TROCKEN else ''}{paket.get('paket') or 'AP ' + str(paket.get('ap'))}: "
           f"{len(paket.get('normen', []))} Normen, {len(paket.get('judikatur', []))} Judikatur-Einträge, "
           f"{len(neu)} neue Importe, {len(zeilen)} neue Tabellenzeilen (in Modulköpfen; AustrianLawLean.lean und "
