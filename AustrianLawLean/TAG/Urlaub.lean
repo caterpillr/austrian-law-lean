@@ -21,8 +21,7 @@ zurückgelegten Arbeitszeit“): Das Modell sagt nichts darüber, wie viel vom J
 
 ## Rechtsprechung
 
-Abfrage im RIS (28. 12. 2026) nach „Theaterarbeitsgesetz“: kein Rechtssatz zu diesem Gesetz gefunden (Vwgh, Lvwg, Vfgh).
-Die Lesarten unten sind eigene Lesarten, keine Rechtsprechung.
+Abfrage im RIS (29. 12. 2026, Nachtabruf und Leser): OGH-Wortsuche „Theaterarbeitsgesetz“ 15 Treffer (ein Rechtssatz, RS0008979, 1990, und 14 Entscheidungen von 2008 bis 2025), VwGH und VfGH 0, BVwG 8 und LVwG 40 (nur gezählt). Normsuche OGH für § 9, 15, 17, 25, 26, 27 und 44: je 0 Treffer. Die Entscheidungen sind nicht inhaltlich ausgewertet; sie können zu den Lesarten dieses Moduls etwas sagen und werden vor dem Merge gelesen. Die Lesarten sind eigene Lesarten.
 
 ## Geltungsbeginn
 

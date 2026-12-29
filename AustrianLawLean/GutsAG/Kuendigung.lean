@@ -7,7 +7,7 @@ Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, Gutsangestelltengesetz (Gesetzesnummer `10008073`), Stand 29. Dezember 2026, abgerufen am 28. Dezember 2026.
 Dokumentnummern: § 17 `NOR40198612` (seit 1. 1. 2018; § 42 Abs 15: anzuwenden auf Beendigungen, die nach dem 31. 12. 2017
-ausgesprochen werden; die Vorfassung `NOR12092520` vom 1. 1. 1994 bis 31. 12. 2017 ist nicht gelesen), § 18 `NOR12092521`
+ausgesprochen werden; die Vorfassung vom 1. 1. 1994 bis 31. 12. 2017 ist nicht gelesen), § 18 `NOR12092521`
 (seit 1. 11. 1923), § 20 `NOR40210103` (seit 23. 12. 2018; die Vorfassung bis 22. 12. 2018 ist nicht gelesen).
 
 Zitate (Wortlaut der Fassung):
@@ -27,8 +27,7 @@ nicht eingegeben wird.
 
 ## Rechtsprechung
 
-Abfrage im RIS (28. 12. 2026, Textliste der Rechtssätze zum Gutsangestelltengesetz): kein Rechtssatz zu § 17 Abs 2 bis 4, § 18 oder § 20. Die Lesarten sind eigene Lesarten.
-
+Abfrage im RIS (29. 12. 2026): OGH-Wortsuche „Gutsangestelltengesetz“ 19 Treffer (zwei Rechtssätze aus 1955 und 1961, Entscheidungen 1947 bis 2020); Normsuche OGH: § 8 ein Treffer (2 Ob 805/50), § 17 ein Treffer (4 Ob 35/50), § 18, § 20, § 22 und § 41 je 0. Diese sind nicht gelesen. Die Lesarten sind eigene Lesarten.
 ## Geltungsbeginn
 
 § 17 Abs 1 (die Einleitung, auf die sich Abs 2 bis 5 beziehen) ist in der Fassung vom 1. 1. 2018 gültig für Beendigungen, die nach dem
