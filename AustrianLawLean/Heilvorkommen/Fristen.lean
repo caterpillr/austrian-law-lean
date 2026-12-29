@@ -15,9 +15,8 @@ Entscheidungsfristen, Neubeginn am 1. Mai 2020) offen, ob sie abgelaufen ist. We
 gilt, entscheidet das Modell nicht.
 (3) Monate werden kalendarisch gerechnet (Klemmregel des Grundlagenmoduls).
 
-## Geltungsbeginn
-
-Dieses Modul hat keine eigene Fassung. Den Stichtag der jeweiligen Bestimmung prüfen die Module der Länder.
+(4) Das Modul hat keine eigene Fassung: Den Stichtag der jeweiligen Bestimmung prüfen die Module der Länder. Die
+Schwellen ohne Frist (Analysen, Arzt, Apotheke, Säuerlinge) geben den am 29. Dezember 2026 geltenden Text wieder.
 
 Keine Rechtsauskunft. Siehe README.
 -/
