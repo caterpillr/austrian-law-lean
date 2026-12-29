@@ -2281,6 +2281,7 @@ FRAGEN_GRUPPE = {
     "ArbeitAmSamstag": 2,  # AustrianLawLean/Fragen/ArbeitAmSamstag.lean (Arbeitsruhegesetz)
     "SonntagsarbeitBranchen": 2,  # AustrianLawLean/Fragen/SonntagsarbeitBranchen.lean (ARG-Verordnung)
     "JagdBurgenlandOrganisation": 4,  # AustrianLawLean/Fragen/JagdBurgenlandOrganisation.lean
+    "JagdBurgenlandWild": 4,  # AustrianLawLean/Fragen/JagdBurgenlandWild.lean
     "KtnGemeindehaushalt": 7,  # AustrianLawLean/Fragen/KtnGemeindehaushalt.lean
     "Leistungsbezug": 2,  # AustrianLawLean/Fragen/Leistungsbezug.lean (ASVG §§ 89 bis 111)
 }
