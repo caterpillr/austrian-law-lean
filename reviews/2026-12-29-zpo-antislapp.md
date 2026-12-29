@@ -83,3 +83,7 @@ Alle elf Funde aus `2026-12-29-zpo-antislapp-review.md` eingearbeitet, keiner ab
 
 Geprüft: `--wfail` für die geänderten Module und Fragen, `mutiere.py -j 1` (AntiSlapp, AntiSlappUrteil, JN-Wahlgerichtsstände: alle Überlebenden gleichwertig),
 `check_sources.sh`, Übersichtstests, `zpo_verweise.py --pruefen`, `stellen.py`. Kein Gate.
+
+## Gate
+
+Volles Gate am 29. Dezember 2026 auf `e2f120d3e` (gemeinsam mit PR #1550, PR #1551, ASVG Paket 18: §§ 23 bis 32h): alle Spalten 0, auch die Negativkontrollen (gelaufen und grün).
