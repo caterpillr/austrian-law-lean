@@ -16,28 +16,29 @@ namespace AustrianLawLean.Fragen.FiakerGelaende
 open AustrianLawLean.SlbgFiakerG.Unternehmen AustrianLawLean.StmkGelaendefahrzeugG.Verwendung
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung
 
-/-- **Frage:** Sie haben eine Fiaker-Bewilligung in Oberösterreich und möchten in Salzburg an höchstens zwei Wochen im Kalenderjahr
-Gäste mit Ihrem Fuhrwerk gegen Entgelt befördern. Brauchen Sie eine Salzburger Bewilligung, wenn Gegenseitigkeit besteht?
-    **Antwort:** Nein. Nach § 3 Abs 2 des Salzburger Fiakergesetzes genügt Ihre auswärtige Bewilligung, wenn Gegenseitigkeit besteht
-    und die Tätigkeit höchstens zwei Wochen dauert. Eine Anzeige spätestens eine Woche vorher ist dabei zu erstatten (§ 3 Abs 2 Satz 2);
-    ihr Fehlen hat nach dem Gesetz keine Folge für die Ausnahme. Ist die Gegenseitigkeit ungeklärt, ist das offen. -/
+/-- **Frage:** Sie haben eine Fiaker-Bewilligung in Oberösterreich und möchten in Salzburg an höchstens zwei Wochen am Stück im
+    Kalenderjahr Gäste gegen Entgelt befördern. Brauchen Sie eine Salzburger Bewilligung, wenn Gegenseitigkeit besteht?
+    **Antwort:** Nein (§ 3 Abs 2 des Salzburger Fiakergesetzes). Sie müssen die Fahrten spätestens eine Woche vorher anzeigen und
+    die Regeln über die Lenker einhalten (§ 5). Eine Folge für die Ausnahme, wenn die Anzeige fehlt, ordnet das Gesetz nicht
+    ausdrücklich an. -/
 theorem frage_fiaker_gastfahrt :
-    gastregelGreift ⟨ja, ja, 14⟩ = ja ∧ gastregelGreift ⟨ja, offen, 14⟩ = offen ∧
-    gastregelGreift ⟨ja, ja, 15⟩ = nein := by
+    gastregelGreift ⟨ja, ja, 14, true⟩ = ja ∧ gastregelGreift ⟨ja, offen, 14, true⟩ = offen ∧
+    gastregelGreift ⟨ja, ja, 15, true⟩ = nein := by
   decide
 
-/-- **Frage:** Sie haben in Salzburg eine Fiakerbewilligung, aber keine Gegenseitigkeit mit dem anderen Bundesland, und fahren
-an zwei Wochen im Jahr dort Gäste. Ist das erlaubt?
-    **Antwort:** Nein. Ohne Gegenseitigkeit greift die Ausnahme des § 3 Abs 2 nicht; dann braucht es eine Bewilligung nach § 4
-    des Salzburger Fiakergesetzes. -/
+/-- **Frage:** Sie haben die Fiaker-Bewilligung eines anderen Bundeslandes, mit dem keine Gegenseitigkeit besteht, und wollen zwei
+    Wochen im Jahr in Salzburg Gäste gegen Entgelt befördern. Brauchen Sie eine Salzburger Bewilligung?
+    **Antwort:** Ja. Ohne Gegenseitigkeit greift die Ausnahme nicht; dann braucht es eine Bewilligung nach § 4 des Salzburger
+    Fiakergesetzes (§ 3 Abs 1 und 2). -/
 theorem frage_fiaker_ohne_gegenseitigkeit :
-    gastregelGreift ⟨ja, nein, 14⟩ = nein := by
+    gastregelGreift ⟨ja, nein, 14, true⟩ = nein := by
   decide
 
-/-- **Frage:** Ihnen wurden als Fiakerlenker in Salzburg zwei Verwaltungsstrafen wegen schwerer Verkehrsübertretungen rechtskräftig
-auferlegt. Darf die Behörde Ihnen das Lenken untersagen?
-    **Antwort:** Ja. Nach § 5 Abs 3 lit a des Salzburger Fiakergesetzes ist die Untersagung zu verhängen, wenn mindestens zwei solche
-    Strafen vorliegen. Bei nur einer Strafe steht nach dem Gesetz nichts fest: das ist offen. -/
+/-- **Frage:** Gegen Sie als Fiakerlenker in Salzburg wurden zwei Verwaltungsstrafen wegen schwerwiegender Übertretungen der
+    Verkehrs- oder Tierschutzregeln rechtskräftig verhängt, die Sie als Lenker eines Fuhrwerks begangen haben. Muss die Behörde
+    Ihnen das Lenken untersagen?
+    **Antwort:** Ja (§ 5 Abs 3 lit a des Salzburger Fiakergesetzes). Ob sie es auch nach nur einer Strafe darf, ist aus dieser
+    Bestimmung offen. -/
 theorem frage_fiaker_lenker :
     untersagungVorgeschrieben ⟨2, false⟩ = ja ∧ untersagungVorgeschrieben ⟨1, false⟩ = offen := by
   decide
@@ -49,8 +50,8 @@ theorem frage_fiaker_dauer :
     untersagungsDauer false nein = .befristet := by
   decide
 
-/-- **Frage:** Wie hoch darf die Geldstrafe für eine Fiakerfahrt ohne Bewilligung in Salzburg höchstens sein?
-    **Antwort:** Ja, die Obergrenze ist 3.700 Euro (§ 12 Abs 2 des Salzburger Fiakergesetzes). Mehr ist nicht vorgesehen. -/
+/-- **Frage:** Darf die Geldstrafe für eine Fiakerfahrt ohne Bewilligung in Salzburg mehr als 3.700 Euro betragen?
+    **Antwort:** Nein, 3.700 Euro sind die Obergrenze (§ 12 Abs 2 des Salzburger Fiakergesetzes). -/
 theorem frage_fiaker_strafe :
     geldstrafeFiakerInRahmen 370000 = true ∧ geldstrafeFiakerInRahmen 370001 = false := by
   decide
@@ -62,10 +63,12 @@ theorem frage_gelaende_motorschlitten :
     verbotGreiftNicht true false .motorschlitten (.abs3 (.anrainer true)) = nein := by
   decide
 
-/-- **Frage:** Darf ich in der Steiermark mit einem Geländewagen auf dem Feldweg zu meinem Wohnhaus fahren?
-    **Antwort:** Ja, wenn der Weg zu Wohn- und Wirtschaftsgebäuden führt und nicht öffentlich befahrbar ist: Anrainer dürfen dann
-    fahren (§ 2 Abs 3 lit c des Steiermärkischen Geländefahrzeugegesetzes). Führt der Weg nicht dorthin, gilt das Verbot. Auf
-    öffentlichen Straßen gilt das Gesetz nicht (§ 1 Abs 1). -/
+/-- **Frage:** Dürfen Sie als Anrainer in der Steiermark mit einem Geländewagen auf einem unbefestigten Weg im freien Gelände zu
+    Ihrem Wohnhaus fahren?
+    **Antwort:** Ja, wenn der Weg zu Wohn- und Wirtschaftsgebäuden führt: Dann greift das Verbot nicht (§ 2 Abs 3 lit c des
+    Steiermärkischen Geländefahrzeugegesetzes); andere Pflichten, etwa die Anzeige eines nicht zugelassenen Fahrzeugs, bleiben
+    (§ 5). Führt er nicht dorthin, hilft diese Ausnahme nicht. Auf öffentlichen Straßen und befestigten Fahrwegen gilt das Gesetz
+    nicht (§ 1 Abs 1). -/
 theorem frage_gelaende_wagen :
     verbotGreiftNicht true false .sonstiges (.abs3 (.anrainer true)) = ja ∧
     verbotGreiftNicht true false .sonstiges (.abs3 (.anrainer false)) = nein ∧

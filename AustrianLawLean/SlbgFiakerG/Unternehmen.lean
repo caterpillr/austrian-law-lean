@@ -1,4 +1,4 @@
-import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.WertungSchnittstelle
 import AustrianLawLean.Grundlagen.Datum
 
 /-!
@@ -25,7 +25,8 @@ nicht besondere Umstände anzunehmen sind.
 ## Lesarten
 
 * **Zwei Wochen (Lesart):** Alle Tage der Tätigkeit im Kalenderjahr zählen, auch Sonn- und Feiertage; `tageImJahr ≤ 14`
-  ist die Grenze „höchstens zwei Wochen“.
+  ist die Grenze „höchstens zwei Wochen“. „Durch einen Zeitraum“ kann auch einen einzigen zusammenhängenden Zeitraum meinen: Bei
+  verstreuten Tagen (`einZeitraum` falsch) ist ein sonst mögliches „ja“ deshalb `offen` (`fiaker_gast_verstreut`).
 * **Begünstigte (Lesart):** § 3 Abs 3 erstreckt Abs 2 auf begünstigte Staatsangehörige. Die aufrechte Bewilligung eines anderen
   Bundeslandes bleibt Voraussetzung; ob der Kreis der Begünstigten sie ersetzt, sagt der Text nicht. Das Modell nimmt die
   Bewilligung als Eingabe, die für beide Gruppen gleich gilt.
@@ -50,6 +51,7 @@ nicht besondere Umstände anzunehmen sind.
   und § 8 (fachliche Befähigung), § 5 Abs 1 und 2 (Kenntnisse, Prüfung), § 6 (Stellvertretung), § 7 (Erlöschen, Fortbetrieb),
   § 9 (Standplätze), § 10 (Betriebs- und Beförderungsordnung, Höchsttarife; Fassung seit 1. Juni 2026), § 11 (Pferdemietwagen),
   § 13 und § 13a.
+* § 14 Abs 2 (Lenker beim Inkrafttreten) und § 15 Abs 7 (Wirkung rechtskräftiger Bescheide seit 2014).
 * § 5 Abs 3 Satz 2 (Nachschulung als Bedingung des Fristablaufs) und die Länge der Frist.
 * § 12 Abs 1 (Tatbestände der Verwaltungsübertretung) und die Verjährung; nur die Obergrenze des Abs 2 ist modelliert.
 * § 14 (Berechtigungen nach dem Gelegenheitsverkehrs-Gesetz 1952 und der Gewerbeordnung 1973 gelten als Unternehmerbewilligungen).
@@ -72,20 +74,21 @@ Das Modell folgt dem Wortlaut.
 
 * **Gastfahrt nur mit auswärtiger Bewilligung:** Ohne aufrechte auswärtige Bewilligung greift die Ausnahme nie (`nein`).
   Über 14 Tage greift sie nie (`nein`), auch wenn die Gegenseitigkeit offen ist. Nur mit Bewilligung, Gegenseitigkeit und
-  höchstens 14 Tagen greift sie (`ja`).
-* **Untersagung nur bei hinreichendem Grund:** Zwei rechtskräftige Strafen als Lenker oder eine Verurteilung als Lenker machen
+  höchstens 14 zusammenhängenden Tagen greift sie (`ja`).
+* **Zwei Gründe verlangen die Untersagung:** Zwei rechtskräftige Strafen als Lenker oder eine Verurteilung als Lenker machen
   die Untersagung vorgeschrieben (`ja`). Bei einer Strafe allein steht nichts fest (`offen`).
 * **Befristung:** Die erstmalige Untersagung ist befristet. Nach neuerlicher Bestrafung ist sie unbefristet, nur wenn besondere
   Umstände ausdrücklich nicht anzunehmen sind (`wiedererlangt = nein`); bei `ja` oder `offen` bleibt die Dauer offen.
 -/
 
--- Modultabelle: § 3 Abs 2 und 3 Salzburger Fiakergesetz (vorübergehende Tätigkeit), § 4 Abs 2 (Ausschluss der Verlässlichkeit), § 5 Abs 3 (Untersagung des Lenkens), § 12 Abs 2 (Geldstrafe bis 3.700 Euro) | `gastregelGreift`, `verlaesslichkeitAusgeschlossen`, `untersagungVorgeschrieben`, `untersagungsDauer`, `geldstrafeFiakerInRahmen`
+-- Modultabelle: § 3 Abs 2 und 3 Salzburger Fiakergesetz (vorübergehende Tätigkeit), § 4 Abs 2 (Ausschluss der Verlässlichkeit), § 5 Abs 3 (Untersagung des Lenkens), § 12 Abs 2 (Geldstrafe bis 3.700 Euro) | `fiaker_gast_grenze_14_15`, `gast_ueber_14_nie`, `verl_getilgt_kein_ausschluss`, `fiaker_untersagung_grenze`, `fiaker_geldstrafe_grenze`
 
 namespace AustrianLawLean.SlbgFiakerG.Unternehmen
 
 open AustrianLawLean.Grundlagen.Wertung
 open AustrianLawLean.Grundlagen.Wertung.Wertung
 open AustrianLawLean.Grundlagen (Datum)
+open AustrianLawLean.Grundlagen.WertungSchnittstelle
 
 /-- Tatsachen und Wertungen für die vorübergehende Tätigkeit nach § 3 Abs 2 und 3. Alle Felder sind Pflicht, es gibt keine Voreinstellung. -/
 structure Gastfall where
@@ -95,29 +98,50 @@ structure Gastfall where
   gegenseitigkeit : Wertung
   /-- Tage der Tätigkeit im Kalenderjahr (Lesart: alle Tage zählen). -/
   tageImJahr : Nat
+  /-- Die Tage bilden einen zusammenhängenden Zeitraum. -/
+  einZeitraum : Bool
 
 /-- § 3 Abs 2 und 3: Greift die Ausnahme von der Bewilligungspflicht nach § 4 Abs 1? `nein`: die Ausnahme greift nicht (die
 Bewilligung bleibt nötig, soweit nichts anderes gilt). Feststehende Gründe gehen vor: über 14 Tage ist es `nein`; sonst gilt
-die Konjunktion aus auswärtiger Bewilligung und Gegenseitigkeit. -/
+die Konjunktion aus auswärtiger Bewilligung und Gegenseitigkeit; bei nicht zusammenhängenden Tagen höchstens `offen`. -/
 def gastregelGreift (g : Gastfall) : Wertung :=
   if 14 < g.tageImJahr then nein
-  else und g.auswaertigeBewilligung g.gegenseitigkeit
+  else if g.einZeitraum then und g.auswaertigeBewilligung g.gegenseitigkeit
+  else und (und g.auswaertigeBewilligung g.gegenseitigkeit) offen
 
 /-- Beidseitige Grenze der zwei Wochen: 14 Tage mit Bewilligung und Gegenseitigkeit greifen, 15 Tage nicht mehr. -/
 theorem fiaker_gast_grenze_14_15 :
-    gastregelGreift ⟨ja, ja, 14⟩ = ja ∧ gastregelGreift ⟨ja, ja, 15⟩ = nein := by
+    gastregelGreift ⟨ja, ja, 14, true⟩ = ja ∧ gastregelGreift ⟨ja, ja, 15, true⟩ = nein := by
   decide
 
 /-- Feststehend schlägt offen: über 14 Tage ist die Ausnahme ausgeschlossen, auch wenn die Gegenseitigkeit offen ist. -/
 theorem fiaker_gast_feststehend_schlaegt_offen :
-    gastregelGreift ⟨ja, offen, 15⟩ = nein := by
+    gastregelGreift ⟨ja, offen, 15, true⟩ = nein := by
   decide
 
-/-- Beispiele: Ohne auswärtige Bewilligung greift die Ausnahme nie, auch bei Gegenseitigkeit; fehlt die Gegenseitigkeit,
+/-- Verstreute Tage: kein sicheres „ja“, aber ein feststehendes „nein“ bleibt. -/
+theorem fiaker_gast_verstreut :
+    gastregelGreift ⟨ja, ja, 14, false⟩ = offen ∧ gastregelGreift ⟨ja, nein, 14, false⟩ = nein := by
+  decide
+
+/-- Über 14 Tage greift die Ausnahme nie. -/
+theorem gast_ueber_14_nie (g : Gastfall) (h : 14 < g.tageImJahr) : gastregelGreift g = nein := by
+  simp [gastregelGreift, h]
+
+example : gastregelGreift ⟨ja, ja, 30, true⟩ = nein := gast_ueber_14_nie _ (by decide)
+
+/-- Ohne auswärtige Bewilligung greift die Ausnahme nie. -/
+theorem gast_ohne_bewilligung_nie (g : Wertung) (t : Nat) (z : Bool) : gastregelGreift ⟨nein, g, t, z⟩ = nein := by
+  unfold gastregelGreift
+  cases g <;> cases z <;> simp [und]
+
+example : gastregelGreift ⟨nein, ja, 3, true⟩ = nein := gast_ohne_bewilligung_nie ja 3 true
+
+/-- Beispiele: Ohne auswärtige Bewilligung greift die Ausnahme nie, auch bei Gegenseitigkeit; ist die Gegenseitigkeit ungeklärt,
 bleibt es offen; ist die Bewilligung offen, bleibt es offen. -/
 theorem fiaker_gast_beispiele :
-    gastregelGreift ⟨nein, ja, 3⟩ = nein ∧ gastregelGreift ⟨ja, offen, 3⟩ = offen ∧
-    gastregelGreift ⟨offen, ja, 3⟩ = offen := by
+    gastregelGreift ⟨nein, ja, 3, true⟩ = nein ∧ gastregelGreift ⟨ja, offen, 3, true⟩ = offen ∧
+    gastregelGreift ⟨offen, ja, 3, true⟩ = offen := by
   decide
 
 /-- Tatsachen nach § 4 Abs 2 lit a bis d. Alle Felder sind Pflicht. -/
@@ -162,6 +186,8 @@ oder tierschutzrechtlichen Vorschriften als Lenker (lit a; Lesart der Zählung, 
 Abs 2 lit a (lit b) ist eine Tatsache. -/
 structure Lenkerfall where
   verwaltungsstrafen : Nat
+  /-- Verurteilung im Sinne des § 4 Abs 2 lit a (Schwellen erfüllt, weder getilgt noch beschränkte Auskunft) wegen einer als Lenker
+  begangenen Tat; wer die Eingabe setzt, hat das geprüft. -/
   verurteilungAlsLenker : Bool
 
 /-- § 5 Abs 3: Die Untersagung ist vorgeschrieben (`ja`), wenn lit a oder lit b vorliegt. Das ist nur ein hinreichender Grund
@@ -185,6 +211,8 @@ inductive Dauer where
   | offen
   deriving DecidableEq
 
+instance : Verfeinerbar Dauer := Verfeinerbar.flach .offen
+
 /-- § 5 Abs 3 Schlussteil: Die erstmalige Untersagung ist zu befristen. Nach einer neuerlichen Bestrafung ist sie unbefristet,
 wenn nicht besondere Umstände anzunehmen sind, dass die Person wieder zuverlässig wird. `wiedererlangt` ist diese Wertung:
 nur `nein` (es ist nicht anzunehmen) ergibt „unbefristet“; `ja` oder `offen` lassen die Dauer offen. -/
@@ -193,6 +221,12 @@ def untersagungsDauer (neuerlicheBestrafung : Bool) (wiedererlangt : Wertung) : 
   else match wiedererlangt with
     | nein => .unbefristet
     | _ => .offen
+
+/-- Eine entschiedene Wertung ändert nie ein schon entschiedenes Ergebnis. -/
+theorem untersagungsDauer_monoton (n : Bool) : Monoton (untersagungsDauer n) := by
+  intro x y h
+  simp only [Verfeinerbar.Verfeinert, Wertung.Verfeinert] at *
+  rcases h with h | h <;> subst h <;> cases n <;> simp [untersagungsDauer]
 
 /-- Beispiele: Die erste Untersagung ist befristet; nach neuerlicher Bestrafung ohne besondere Umstände unbefristet; mit
 besonderen Umständen offen. -/
@@ -213,7 +247,7 @@ theorem fiaker_geldstrafe_grenze : geldstrafeFiakerInRahmen 370000 = true ∧ ge
 
 Vor dem Geltungsbeginn der geprüften Fassung steht nichts fest (`offen`), nicht die heutige Regel. -/
 
-/-- § 3 Abs 2 und 3 in der Fassung seit 1. August 2010 (siehe Kopf). -/
+/-- § 3 Abs 2 in der Fassung seit 1. August 2010 (siehe Kopf; § 3 Abs 3 wurde 2017 neu gefasst, die Funktion hängt nicht davon ab). -/
 def gastregelGreiftAm (stichtag : Datum) (g : Gastfall) : Wertung :=
   if Datum.lt stichtag ⟨2010, 8, 1⟩ then offen else gastregelGreift g
 
@@ -225,14 +259,20 @@ def verlaesslichkeitAusgeschlossenAm (stichtag : Datum) (f : Verlaesslichkeitsfa
 def untersagungVorgeschriebenAm (stichtag : Datum) (f : Lenkerfall) : Wertung :=
   if Datum.lt stichtag ⟨1995, 6, 1⟩ then offen else untersagungVorgeschrieben f
 
+/-- § 5 Abs 3 Schlussteil (Dauer) seit dem Inkrafttreten am 1. Juni 1995. -/
+def untersagungsDauerAm (stichtag : Datum) (neuerlicheBestrafung : Bool) (wiedererlangt : Wertung) : Dauer :=
+  if Datum.lt stichtag ⟨1995, 6, 1⟩ then .offen else untersagungsDauer neuerlicheBestrafung wiedererlangt
+
+example : untersagungsDauerAm ⟨1995, 5, 31⟩ false nein = .offen ∧ untersagungsDauerAm ⟨1995, 6, 1⟩ false nein = .befristet := by decide
+
 /-- § 12 Abs 2 in der Fassung seit 1. Jänner 2002 (Geldstrafe bis 3.700 Euro). -/
 def geldstrafeFiakerAm (stichtag : Datum) (cent : Nat) : Wertung :=
   if Datum.lt stichtag ⟨2002, 1, 1⟩ then offen else ofBool (geldstrafeFiakerInRahmen cent)
 
 /-- Beispiele: am 31. Juli 2010 steht nichts fest, am 1. August 2010 gilt die Regel; die Geldstrafe vor 2002 ist offen. -/
 theorem fiaker_geltungsbeginn :
-    gastregelGreiftAm ⟨2010, 7, 31⟩ ⟨ja, ja, 3⟩ = offen ∧
-    gastregelGreiftAm ⟨2010, 8, 1⟩ ⟨ja, ja, 3⟩ = ja ∧
+    gastregelGreiftAm ⟨2010, 7, 31⟩ ⟨ja, ja, 3, true⟩ = offen ∧
+    gastregelGreiftAm ⟨2010, 8, 1⟩ ⟨ja, ja, 3, true⟩ = ja ∧
     verlaesslichkeitAusgeschlossenAm ⟨2010, 7, 31⟩ ⟨false, false, false, false, false, nein, nein⟩ = offen ∧
     untersagungVorgeschriebenAm ⟨1995, 5, 31⟩ ⟨2, false⟩ = offen ∧
     geldstrafeFiakerAm ⟨2001, 12, 31⟩ 370000 = offen ∧

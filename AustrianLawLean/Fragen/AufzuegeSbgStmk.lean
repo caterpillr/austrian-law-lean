@@ -20,10 +20,11 @@ open AustrianLawLean.StmkHebAG.Pruefintervalle
     **Antwort:** Ja. Die Salzburger Hebeanlagenverordnung verlangt eine regelmäßige Überprüfung mindestens einmal jährlich (§ 5 Abs 1).
     Bis drei Monate nach dem Stichtag bleibt die Überprüfung rechtzeitig (§ 5 Abs 3). -/
 theorem frage_slbg_jaehrlich :
+    SbgHebV.Pruefintervalle.intervallMonate .jaehrlich = some 12 ∧
     rechtzeitig .jaehrlich ⟨2026, 8, 10⟩ ⟨2026, 11, 10⟩ = .ja ∧ rechtzeitig .jaehrlich ⟨2026, 8, 10⟩ ⟨2026, 11, 11⟩ = .nein := by
   decide +kernel
 
-/-- **Frage:** In Salzburg ist mein Aufzug 1983 gebaut worden, er ist kein CE-Aufzug, und er wurde nie sicherheitstechnisch geprüft.
+/-- **Frage:** In Salzburg ist mein Aufzug 1983 gebaut worden, er ist kein CE-Aufzug, er wurde nicht umgebaut und nie sicherheitstechnisch geprüft.
     Ist eine Prüfung heute noch rechtzeitig?
     **Antwort:** Nein. Die Frist war zwei Jahre ab dem 20. Oktober 2016 (§ 8 Abs 2 und § 17 Abs 1). Sie endete am Samstag, dem
     20. Oktober 2018; ob sie auf Montag, den 22. Oktober 2018 verschoben wird, sagt der Text nicht. Heute ist sie in jedem Fall

@@ -17,6 +17,7 @@ Zitate:
   jedoch um einen Kleingüteraufzug handelt zumindest einmal alle drei Jahre durchzuführen.“
 * **§ 5 Abs 3:** „Die in Abs 1 und 2 genannten Fristen dürfen höchstens um drei Monate überschritten werden, wobei jedoch der
   Stichtag für die regelmäßige Überprüfung, der sich nach der Abnahmeprüfung richtet, unberührt bleibt.“
+* **§ 7** (Ziele des 2. Abschnitts, `erfasst`): Prüfung und Nachrüstung „von bestehenden Aufzügen und Hebeeinrichtungen für Personen“.
 * **§ 8 Abs 1:** Erfasst sind die Hebeanlagen, die „nicht nach den Bestimmungen der Aufzüge-Sicherheitsverordnung 1996 – ASV 1996,
   der ASV 2008 oder der ASV 2015 in Verkehr gebracht worden sind“.
 * **§ 8 Abs 2 (Tabelle, Zeilen 1 bis 4):** „bis 1966“: „innerhalb eines Jahres ab Inkrafttreten dieser Verordnung“; „1967 bis 1983“:
@@ -46,9 +47,10 @@ ohne Hemmung, und das ist eine Lesart, die im Paket offen benannt ist.
   Ergebnis `offen`.
 * **Kleingüteraufzug (§ 5 Abs 2).** Der Begriff steht in dieser Verordnung nicht; das Bundesrecht (HebeAnlG) ist hier nicht gelesen.
   Die Einstufung ist eine Eingabe (`kleingueter`).
-* **Erfassung durch § 8 Abs 1 (Eingabe `erfasst`).** Die Erstprüfung gilt nur für Anlagen, die nicht nach ASV 1996, ASV 2008 oder ASV 2015
-  in Verkehr gebracht worden sind. Das ist eine Tatfrage. Ist sie verneint, gibt das Modell `offen`: Für diese Anlage verlangt § 8
-  keine Erstprüfung, und was dann gilt, steht in den nicht modellierten Vorschriften für CE-Aufzüge.
+* **Erfassung durch §§ 7 und 8 Abs 1 (Eingabe `erfasst`).** Der 2. Abschnitt gilt für Aufzüge und Hebeeinrichtungen für Personen
+  (§ 7), und die Erstprüfung nur für Anlagen, die nicht nach ASV 1996, ASV 2008 oder ASV 2015 in Verkehr gebracht worden sind
+  (§ 8 Abs 1). `erfasst` ist wahr, wenn beides feststeht. Ob ein Güteraufzug zu den „Aufzügen“ des § 7 gehört oder das „für
+  Personen“ auch sie einschränkt, lässt der Satz offen; dann ist `erfasst` nicht zu setzen. Ohne `erfasst` gibt das Modell `offen`.
 * **Umbau (§ 8 Abs 2, Eingabe `umgebaut`).** Ein Umbau nach den ÖNORM-Positionen fällt in die Umbau-Zeile (drei Jahre); ob er auch
   die Baujahr-Zeile ersetzt, sagt der Text nicht. Das Modell rechnet beide Lesarten. Stimmen sie überein, gilt das Ergebnis; sonst
   ist es `offen`.
@@ -70,8 +72,8 @@ die Titelsuche im Zwischenspeicher ergab ebenfalls nichts. Keine Rechtssätze zi
 ## Nicht modelliert
 
 * § 4 und § 6 (Betriebskontrolle nach § 7 HBV 2009, nicht gelesen; Befreiung von Personen mit der Frist von 30 Minuten nach dem Notruf),
-  § 3 (wesentliche Änderung), § 7 und § 9 bis § 16 (sicherheitstechnische Prüfung, Prüfbereich, Abhilfemaßnahmen, Prüfstellen,
-  Übergang, Strafen). Die Abhilfefristen des § 10 (sechs Monate nach Aushändigung des Prüfberichts, Nachfristen von zwei Monaten)
+  § 3 (wesentliche Änderung), § 9 bis § 16 (sicherheitstechnische Prüfung, Prüfbereich, Abhilfemaßnahmen, Prüfstellen,
+  Übergang). Die Abhilfefristen des § 10 (sechs Monate nach Aushändigung des Prüfberichts, Nachfristen von zwei Monaten)
   sind nicht formalisiert; sie sind im Paket offen benannt. Die Vorschriften für CE-gekennzeichnete Aufzüge (§ 8 Abs 1) sind nicht
   modelliert.
 * § 1 und § 2 (Stand der Technik, Brandschutz, Triebwerksräume): keine Fristen.
@@ -112,7 +114,7 @@ def intervallMonate : Anlage → Option Nat
     `offen`; sonst bis drei Monate nach dem Stichtag „ja“ (§ 5 Abs 3), nach dem rechnerischen Ende „nein“ und dazwischen `offen`,
     wenn die Verschiebung auf den Werktag eine Lesart ist (`Grundlagen/Fristende`). -/
 def rechtzeitig (anlage : Anlage) (stichtag tag : Datum) : Wertung :=
-  if stichtag.lt fassungAb then .offen
+  if stichtag.lt fassungAb || tag.lt fassungAb then .offen
   else match intervallMonate anlage with
     | none => .offen
     | some _ => rechtzeitigZumStichtag stichtag tag
@@ -131,7 +133,7 @@ def fristBaujahr (baujahr : Nat) : Option Datum :=
 /-- Frist der Umbau-Zeile von § 8 Abs 2 (drei Jahre ab dem Inkrafttreten). -/
 def fristUmbau : Datum := fassungAb.plusJahre 3
 
-/-- Ist die Erstprüfung nach § 8 Abs 2 am Tag `tag` rechtzeitig? `erfasst` ist § 8 Abs 1 (keine CE-Anlage nach ASV; sonst `offen`),
+/-- Ist die Erstprüfung nach § 8 Abs 2 am Tag `tag` rechtzeitig? `erfasst` sind §§ 7 und 8 Abs 1 (Aufzug oder Hebeeinrichtung für Personen ohne CE-Inverkehrbringen nach ASV; sonst `offen`),
     `umgebaut` der Umbau nach den ÖNORM-Positionen. Gibt es zwei Lesarten mit verschiedenem Ergebnis, ist es `offen`. Vor dem
     Inkrafttreten `offen`; ohne Frist im Text (Baujahr ab 2000 ohne Umbau) `offen`. -/
 def erstpruefungRechtzeitig (baujahr : Nat) (umgebaut erfasst : Bool) (tag : Datum) : Wertung :=
@@ -156,14 +158,14 @@ theorem sbg_hubtisch_nur_gueter_offen (s t : Datum) : rechtzeitig .hubtischNurGu
 
 /-- Die Dreimonatsfrist gilt für jede Gruppe mit Abstand: bis drei Monate nach dem Stichtag gibt es kein „nein“. -/
 theorem dreimonatsfrist_nie_nein (a : Anlage) (s t : Datum) (hm : intervallMonate a ≠ none)
-    (h : t.toTag ≤ (s.plusMonate toleranzMonate).toTag) (hs : s.lt fassungAb = false) :
-    rechtzeitig a s t ≠ .nein := by
+    (h : t.toTag ≤ (s.plusMonate toleranzMonate).toTag) (hs : s.lt fassungAb = false)
+    (ht : t.lt fassungAb = false) : rechtzeitig a s t ≠ .nein := by
   unfold rechtzeitig
-  rw [hs]
+  rw [hs, ht]
   cases hi : intervallMonate a with
   | none => exact absurd hi hm
   | some _ =>
-    simp only [Bool.false_eq_true, ↓reduceIte]
+    simp only [Bool.or_self, Bool.false_eq_true, ↓reduceIte]
     exact nie_nein_bis_zum_rechnerischen_ende s t h
 
 /-- Beispiel jährliche Überprüfung: Stichtag 10. August 2026 (Montag); bis 10. November 2026 „ja“, danach „nein“. -/
@@ -182,6 +184,20 @@ example : rechtzeitig .kleingueter ⟨2026, 8, 10⟩ ⟨2026, 11, 11⟩ = .nein 
 
 /-- Vor dem Inkrafttreten ist nichts entschieden. -/
 example : rechtzeitig .jaehrlich ⟨2016, 10, 19⟩ ⟨2016, 10, 19⟩ = .offen := by decide +kernel
+
+/-- Ein Prüftag vor dem Inkrafttreten ist nicht entschieden, auch bei späterem Stichtag. -/
+example : rechtzeitig .jaehrlich ⟨2016, 11, 1⟩ ⟨2016, 10, 1⟩ = .offen := by decide +kernel
+
+/-- Folgestichtage: Der zweite jährliche Stichtag liegt zwei Jahre nach dem ersten. -/
+example : folgeStichtag .jaehrlich ⟨2026, 8, 10⟩ 2 = some ⟨2028, 8, 10⟩ := by decide +kernel
+
+/-- Zeilengrenzen der Tabelle: Baujahr 1967 (zwei Jahre), 1984 und 1999 (drei Jahre; Ende Sonntag, 20. Oktober 2019). -/
+example : erstpruefungRechtzeitig 1967 false true ⟨2018, 10, 20⟩ = .ja ∧
+    erstpruefungRechtzeitig 1967 false true ⟨2018, 10, 23⟩ = .nein := by decide +kernel
+example : erstpruefungRechtzeitig 1984 false true ⟨2019, 10, 20⟩ = .ja ∧
+    erstpruefungRechtzeitig 1999 false true ⟨2019, 10, 21⟩ = .offen ∧
+    erstpruefungRechtzeitig 1999 false true ⟨2019, 10, 22⟩ = .nein ∧
+    erstpruefungRechtzeitig 2000 false true ⟨2019, 10, 22⟩ = .offen := by decide +kernel
 
 /-- Erstprüfung, Baujahr 1966, kein Umbau, erfasst: bis 20. Oktober 2017 (Freitag) „ja“, am Montag danach „nein“. -/
 example : erstpruefungRechtzeitig 1966 false true ⟨2017, 10, 20⟩ = .ja := by decide +kernel

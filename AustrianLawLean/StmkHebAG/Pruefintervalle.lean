@@ -43,15 +43,17 @@ keine solche ist (Annahme, keine Eingabe).
   Sätzen überprüft werden. Sechs Monate erfüllen beide; das Modell gibt deshalb den kürzeren Abstand. Das folgt aus dem Wortlaut
   und ist keine Auslegung.
 * **Dreimonatsfrist (§ 9 Abs 4).** Sie gilt nur für die Fristen in Abs 1 und 2. Für nichtbetretbare Güteraufzüge (Abs 3) gibt es keine
-  Verlängerung; nach dem Stichtag ist die Überprüfung verspätet (`nein`). Das folgt aus § 9 Abs 4 und der Strafnorm § 23 Abs 1 Z 6.
+  Verlängerung; nach dem Stichtag (und dem verschobenen Ende, siehe unten) ist die Überprüfung verspätet (`nein`). Das folgt aus
+  § 9 Abs 4 und der Strafnorm § 23 Abs 1 Z 6.
 * **Verschiebung des rechnerischen Endes.** Die gemeinsame Regel der Aufzugsmodule (`Grundlagen/Pruefabstand`, `Grundlagen/Fristende`)
   verschiebt ein Ende, das auf einen Samstag, Sonntag oder Feiertag fällt, auf den nächsten Werktag, mit § 33 Abs 2 AVG als
   Maßstab. Der Text dieses Gesetzes sagt dazu nichts; zwischen rechnerischem und verschobenem Ende ist das Ergebnis `offen`.
 * **Kleingüteraufzug (§ 9 Abs 3, Eingabe `kleingueter`).** § 2 Abs 2 Z 4 knüpft den Begriff an Maße und Ausführung des Lastträgers.
   Das Modell kennt diese nicht und übernimmt die Einstufung als Eingabe.
-* **Zwei Gruppen für nichtbetretbare Güteraufzüge.** § 2 Abs 2 Z 3 (Güteraufzug) macht den Lastträger nicht betretbar; die Gruppe
-  der zwei Jahre (§ 9 Abs 3, erster Halbsatz) ist deshalb schmal und nur für Güteraufzüge gedacht, die keine Kleingüteraufzüge sind.
-  Ob es solche Anlagen gibt, ist eine offene Frage des Begriffs; das Modell führt beide Gruppen als Eingabe.
+* **Güteraufzüge (§ 2 Abs 2 Z 3 und 4).** Ein Güteraufzug nach Z 3 hat seine Steuereinrichtungen nicht im Lastträger; über die
+  Betretbarkeit sagt Z 3 nichts. Ist der Lastträger betretbar, gilt § 9 Abs 1 (jährlich, `betretbarerGueteraufzug`); die
+  Halbjahresfrist des Abs 2 erfasst nur Z 1 und Z 2. Nicht betretbare fallen unter Abs 3, die Kleingüteraufzüge (Z 4) mit drei
+  Jahren. Betretbarkeit und Einstufung sind Eingaben.
 * **Anzeige (§ 8 Abs 2 Satz 3).** Der Satz verpflichtet den Betreiber zu keiner Frist. Er löst nur aus, dass die Behörde eine
   Inspektionsstelle betrauen muss, wenn bis zum Ende der sechs Monate nichts angezeigt ist (`behoerdeMussBetrauen`).
 
@@ -62,8 +64,8 @@ Zwischenspeicher ergab ebenfalls nichts. Keine Rechtssätze zitiert. Für § 8 A
 
 ## Befunde
 
-* **Nach dem Stichtag für nichtbetretbare Güteraufzüge gibt es keine Verlängerung:** Die Dreimonatsfrist des § 9 Abs 4 erfasst Abs 3
-  nicht. Die Funktion sagt deshalb für jeden Tag nach dem Stichtag „nein“.
+* **Für nichtbetretbare Güteraufzüge gibt es keine Verlängerung:** Die Dreimonatsfrist des § 9 Abs 4 erfasst Abs 3
+  nicht. Ihr Ende ist der Stichtag, nur ein freier Tag verschiebt es (Lesart); danach ist die Antwort „nein“.
 * **Hubtisch nur für Güter ohne Frist:** § 9 nennt Hubtische nur für die Beförderung von Personen. Für Güter-Hubtische gibt es in diesem
   Gesetz keine regelmäßige Frist (`offen`).
 * **Die kürzere Frist bei einem Tragmittel:** Ein Aufzug mit einem Tragmittel braucht eine Überprüfung im Abstand von sechs Monaten; die
@@ -83,7 +85,7 @@ Zwischenspeicher ergab ebenfalls nichts. Keine Rechtssätze zitiert. Für § 8 A
   Die Zeilen unterscheiden sich von der Salzburger Verordnung (dort 1967 bis 1983) und sind deshalb nicht übernommen.
 * § 23 (Geldstrafen bis 20.000 und 10.000 Euro), § 17 (Inspektionsstellen, Akkreditierung).
 -/
--- Modultabelle: §§ 8, 9, 26 StHebAG (Prüfintervalle, Anzeige, Inkrafttreten) | `nicht_betretbar_nach_stichtag_nein`, `stmk_hubtisch_nur_gueter_offen`
+-- Modultabelle: §§ 8, 9, 26 StHebAG (Prüfintervalle, Anzeige, Inkrafttreten) | `nicht_betretbar_ohne_verlaengerung`, `stmk_hubtisch_nur_gueter_offen`
 
 namespace AustrianLawLean.StmkHebAG.Pruefintervalle
 
@@ -95,8 +97,10 @@ open AustrianLawLean.Grundlagen.Fristende
 /-- Die Gruppen nach § 9 und die Lücken des Gesetzes. Der Lastträger an einem Tragmittel betrifft nur Aufzüge und Hebeeinrichtungen
     für Personen (§ 9 Abs 2). -/
 inductive Anlage where
-  /-- Aufzug nach § 2 Abs 2 Z 1 (auch betretbarer Güteraufzug): jährlich, mit einem Tragmittel alle sechs Monate. -/
+  /-- Aufzug nach § 2 Abs 2 Z 1 (auch nur zur Güterbeförderung nach lit c): jährlich, mit einem Tragmittel alle sechs Monate. -/
   | aufzug (einTragmittel : Bool)
+  /-- Betretbarer Güteraufzug nach § 2 Abs 2 Z 3 (§ 9 Abs 1): jährlich; § 9 Abs 2 erfasst ihn nicht. -/
+  | betretbarerGueteraufzug
   /-- Hebeeinrichtung für Personen nach § 2 Abs 2 Z 2: wie Aufzug. -/
   | hebeeinrichtungPersonen (einTragmittel : Bool)
   /-- Hubtisch für die Beförderung von Personen (§ 9 Abs 1): jährlich. -/
@@ -115,18 +119,18 @@ def fassungAb : Datum := ⟨2016, 5, 1⟩
 /-- Abstand der regelmäßigen Überprüfung in Monaten nach § 9; `none`: keine Gruppe des Paragraphen. -/
 def intervallMonate : Anlage → Option Nat
   | .aufzug e | .hebeeinrichtungPersonen e => some (if e then 6 else 12)
-  | .hubtischPersonen | .fahrtreppeOderFahrsteig => some 12
+  | .betretbarerGueteraufzug | .hubtischPersonen | .fahrtreppeOderFahrsteig => some 12
   | .gueterNichtBetretbar k => some (if k then 36 else 24)
   | .hubtischNurGueter => none
 
 /-- Ist die regelmäßige Überprüfung am Tag `tag` zum Stichtag `stichtag` rechtzeitig? Vor dem Inkrafttreten `offen`; Hubtische nur
-    für Güter `offen`; nichtbetretbare Güteraufzüge: am Stichtag oder davor „ja“, danach „nein“ (§ 9 Abs 4 gilt für sie nicht);
+    für Güter `offen`; nichtbetretbare Güteraufzüge: keine Verlängerung (§ 9 Abs 4 gilt für sie nicht), Ende ist der Stichtag, mit derselben Verschiebung;
     sonst bis drei Monate nach dem Stichtag „ja“, nach dem rechnerischen Ende „nein“ und dazwischen `offen` (Verschiebung). -/
 def rechtzeitig (anlage : Anlage) (stichtag tag : Datum) : Wertung :=
-  if stichtag.lt fassungAb then .offen
+  if stichtag.lt fassungAb || tag.lt fassungAb then .offen
   else match anlage with
     | .hubtischNurGueter => .offen
-    | .gueterNichtBetretbar _ => if tag.le stichtag then .ja else .nein
+    | .gueterNichtBetretbar _ => rechtzeitigMitOderOhneVerschiebung stichtag tag
     | _ => rechtzeitigZumStichtag stichtag tag
 
 /-- Der `k`-te Folgestichtag, vom ersten Stichtag an gerechnet (der Stichtag bleibt unberührt). -/
@@ -146,9 +150,9 @@ def behoerdeMussBetrauen (abnahme tag : Datum) (angezeigt : Bool) : Wertung :=
 
 /-! ## Sätze und Beispiele -/
 
-/-- Für nichtbetretbare Güteraufzüge ist nach dem Stichtag „nein“, weil der Text keine Verlängerung gibt. -/
-theorem nicht_betretbar_nach_stichtag_nein (k : Bool) (s t : Datum) (hs : s.lt fassungAb = false) (ht : t.le s = false) :
-    rechtzeitig (.gueterNichtBetretbar k) s t = .nein := by
+/-- Keine Verlängerung für nichtbetretbare Güteraufzüge: Ihr Ende ist der Stichtag selbst, nur mit der Verschiebung eines freien Tages. -/
+theorem nicht_betretbar_ohne_verlaengerung (k : Bool) (s t : Datum) (hs : s.lt fassungAb = false) (ht : t.lt fassungAb = false) :
+    rechtzeitig (.gueterNichtBetretbar k) s t = rechtzeitigMitOderOhneVerschiebung s t := by
   unfold rechtzeitig
   simp [hs, ht]
 
@@ -178,6 +182,20 @@ example : rechtzeitig (.gueterNichtBetretbar false) ⟨2026, 8, 10⟩ ⟨2026, 8
 /-- Kleingüteraufzug (drei Jahre): Stichtag 10. August 2026, Ende am 11. August 2026 ist verspätet. -/
 example : intervallMonate (.gueterNichtBetretbar true) = some 36 := by decide
 example : rechtzeitig (.gueterNichtBetretbar true) ⟨2026, 8, 10⟩ ⟨2026, 8, 11⟩ = .nein := by decide +kernel
+
+/-- Stichtag Samstag, 15. August 2026 (Feiertag): am Stichtag „ja“, am Montag, 17. August, `offen`, am Dienstag „nein“. -/
+example : rechtzeitig (.gueterNichtBetretbar false) ⟨2026, 8, 15⟩ ⟨2026, 8, 15⟩ = .ja ∧
+    rechtzeitig (.gueterNichtBetretbar false) ⟨2026, 8, 15⟩ ⟨2026, 8, 17⟩ = .offen ∧
+    rechtzeitig (.gueterNichtBetretbar false) ⟨2026, 8, 15⟩ ⟨2026, 8, 18⟩ = .nein := by decide +kernel
+
+/-- Betretbarer Güteraufzug nach Z 3: jährlich. -/
+example : intervallMonate .betretbarerGueteraufzug = some 12 := by decide
+
+/-- Der erste Folgestichtag bei einem Tragmittel liegt sechs Monate nach dem ersten. -/
+example : folgeStichtag (.aufzug true) ⟨2026, 8, 10⟩ 1 = some ⟨2027, 2, 10⟩ := by decide +kernel
+
+/-- Ein Prüftag vor dem Inkrafttreten ist nicht entschieden, auch bei späterem Stichtag. -/
+example : rechtzeitig (.aufzug false) ⟨2016, 6, 1⟩ ⟨2016, 4, 1⟩ = .offen := by decide +kernel
 
 /-- Vor dem Inkrafttreten ist nichts entschieden. -/
 example : rechtzeitig (.aufzug false) ⟨2016, 4, 30⟩ ⟨2016, 4, 30⟩ = .offen := by decide +kernel

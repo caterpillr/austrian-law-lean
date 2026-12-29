@@ -27,13 +27,16 @@ Voraussetzungen kann das Geländefahrzeug auch für verfallen erklärt werden.�
 ## Lesarten
 
 * **Abschließende Zweckliste (Lesart):** Die Ausnahmen in § 2 Abs 2 und 3 sind abschließend. Ein Zweck, der nicht darin steht,
-  fällt unter das Verbot (`nein`). Das ist die Lesart; der Text sagt es nicht ausdrücklich.
+  fällt unter das Verbot (`nein`). § 2 Abs 1 verbietet die Verwendung, „soweit“ die Abs 2, 3 und § 10 nichts anderes bestimmen; daneben
+  steht die Ausnahmebewilligung nach § 4 (Eingabe `bewilligt`).
 * **Motorschlitten (Wortlaut):** § 2 Abs 3 nimmt die Motorschlitten ausdrücklich aus; für sie gilt die Ausnahme des Abs 3
   nie, die des Abs 2 aber schon.
 * **Freies Gelände (Eingabe):** Ob die Fahrt außerhalb öffentlicher Straßen und befestigter Fahrwege stattfindet, ist eine
   Tatsache der Eingabe. Außerhalb dieses Anwendungsbereichs regelt das Gesetz nichts: `offen`, nicht `nein`.
 * **Bewilligung (Eingabe):** Eine Ausnahmebewilligung nach § 4 (oder nach § 10 für Veranstaltungen) hebt das Verbot für die
-  von ihr gedeckte Fahrt auf. Ob sie diese Fahrt deckt (Ort, Zeit, Zweck), ist Tatsache der Eingabe.
+  von ihr gedeckte Fahrt auf. Ob sie diese Fahrt deckt (Ort, Zeit, Zweck) und noch aufrecht ist (§ 9), ist Tatsache der Eingabe.
+* **„ja“ heißt nur: das Verbot des § 2 Abs 1 greift nicht.** Die Anzeige für nicht zugelassene Fahrzeuge (§ 5), die Regeln für den
+  Betrieb (§ 7) und ein Lenkverbot (§ 8 Abs 2) bleiben daneben zu beachten und sind nicht geprüft.
 * **„sowie“ in § 12 Abs 2 (Lesart):** Der Wortlaut lässt offen, ob „mehr als zweimal“ und „besonders erschwerender Umstände“
   beide vorliegen müssen (kumulativ) oder eines genügt (alternativ). Die Verknüpfung ist deshalb eine Eingabe, nicht
   festgelegt. Nicht erfüllt, steht die Nebenstrafe nicht fest: `offen`, nicht `nein` (der Satz ist eine Befugnis: „können“).
@@ -42,7 +45,7 @@ Voraussetzungen kann das Geländefahrzeug auch für verfallen erklärt werden.�
 
 ## Nicht modelliert
 
-* § 2 Abs 1 „soweit … § 10“: Sportveranstaltungen und Trainingsfahrten (§ 10) sind nicht modelliert.
+* § 10 (Sportveranstaltungen und Trainingsfahrten): nur über die Eingabe `bewilligt`, die Voraussetzungen sind nicht modelliert.
 * § 3 (Ansuchen und Unterlagen), § 4 (Ausnahmebewilligungen: Voraussetzungen, Befristung), § 5 (Anzeige, Zulassungsbescheinigung,
   Kennummer), § 6 (Evidenz), § 7 (Betrieb), § 8 (Verwendung durch den Lenker), § 9 (Aufhebung der Ausnahmebewilligung),
   § 11 (Anhörung der Gemeinde), § 13 (Mitwirkung), § 14 bis § 14b (Übergangsbestimmungen, Bezeichnungen).
@@ -56,26 +59,27 @@ Voraussetzungen kann das Geländefahrzeug auch für verfallen erklärt werden.�
 ## Geltungsbeginn
 
 Die Funktionen mit `…Am` nehmen einen `stichtag` und geben vor dem Beginn der geprüften Fassung `offen`, nie die heutige Regel.
-Die geprüfte Fassung von § 2 gilt seit 1. Februar 2020 (LGBl. Nr. 4/2020, im Anmerkungsteil zu § 2 Abs 3 genannt). Die Fassung
+Die RIS-Fassung von § 2 gilt seit 1. Februar 2020 (LGBl. Nr. 4/2020; § 16 Abs 7 nennt dafür § 2 Abs 2 lit h und i). Die Fassung
 von § 12 gilt seit 1. Jänner 2014 (LST40014939). Frühere Fassungen von § 2 (1989, 2006) und § 12 (2002, 2013) sind nicht
 gelesen und nicht verglichen.
 
 ## Rechtsprechung
 
 Die Suche im RIS nach „GeländefahrzeugeG Stmk“ ergab 13 Treffer des VwGH, einen des LVwG Steiermark, keinen des VfGH und keinen
-der Justiz (Stand 29. Dezember 2026). Die Volltexte der zwölf neuesten Entscheidungen liegen beim Recherche-Zwischenspeicher, sind
-aber **nicht gelesen**; daher ist hier kein Rechtssatz übernommen und keine Entscheidung zitiert. Das Modell folgt dem Wortlaut.
+der Justiz (Stand 29. Dezember 2026). Die Volltexte sind nicht gelesen, nur Leitsätze
+gesichtet; keiner davon entscheidet § 2 oder § 12 anders als das Modell. Es ist keine Entscheidung zitiert. Das Modell folgt dem Wortlaut.
 
 ## Befunde
 
+* **Die Ausnahme ist kein Freibrief:** `ja` sagt nur, dass das Verbot des § 2 Abs 1 nicht greift; §§ 5, 7 und 8 bleiben.
 * **Anrainer auf Gebäudewegen:** Nach § 2 Abs 3 lit c darf ein Anrainer ein Geländefahrzeug (kein Motorschlitten) auf einem Weg
   verwenden, der zu Wohn- und Wirtschaftsgebäuden führt (`anrainer`). Das sagt nichts über öffentliche Straßen (§ 1), über
   Bewilligungen (§ 4) oder über andere Ausnahmen.
 * **Motorschlitten:** Die Ausnahme des Abs 3 gilt für Motorschlitten nie (`motorschlitten_nie_abs3`); der Abs 2 gilt auch für sie.
-* **Verfall:** Die Nebenstrafe ist erst mit der Bedingung des Abs 2 eine Befugnis (`ja`), sonst `offen`.
+* **Verfall:** Ist die Bedingung des Abs 2 erfüllt, besteht die Befugnis (`ja`), sonst `offen`.
 -/
 
--- Modultabelle: § 2 Abs 1 bis 3 Steiermärkisches Geländefahrzeugegesetz (Verwendungsverbot, Zwecke und Ausnahmen), § 12 Abs 1 und 2 (Geldstrafe bis 1.453 Euro, Nebenstrafe bei Wiederholung oder erschwerenden Umständen) | `verbotGreiftNicht`, `nebenstrafeMoeglich`, `geldstrafeGelaendeInRahmen`
+-- Modultabelle: § 2 Abs 1 bis 3 Steiermärkisches Geländefahrzeugegesetz (Verwendungsverbot, Zwecke und Ausnahmen), § 12 Abs 1 und 2 (Geldstrafe bis 1.453 Euro, Nebenstrafe bei Wiederholung oder erschwerenden Umständen) | `motorschlitten_nie_abs3`, `nebenstrafe_grenze_zwei_drei`, `gelaende_geldstrafe_grenze`
 
 namespace AustrianLawLean.StmkGelaendefahrzeugG.Verwendung
 
@@ -169,9 +173,7 @@ theorem motorschlitten_nie_abs3 (a : Abs3Zweck) : gesetzlicheAusnahme .motorschl
 theorem sonstig_keine_ausnahme (f : Fahrzeug) : gesetzlicheAusnahme f .sonstig = nein := by
   cases f <;> rfl
 
-/-- § 12 Abs 2: Die Nebenstrafe (Geld und Arrest nebeneinander, Verfall) ist eine Befugnis („können“). Sie gilt, wenn die
-Bedingung erfüllt ist. Die Verknüpfung ist eine Lesart (siehe Kopf); `vorherige` ist die Zahl der bereits begangenen gleichen
-Übertretungen, `erschwerend` die Wertung über besonders erschwerende Umstände. `ja`: die Befugnis steht fest. Sonst `offen`. -/
+/-- Verknüpfung der beiden Voraussetzungen des § 12 Abs 2 („sowie“), eine Lesart. -/
 inductive Verknuepfung where
   /-- Lesart: eine der beiden Voraussetzungen genügt. -/
   | alternativ
@@ -179,6 +181,9 @@ inductive Verknuepfung where
   | kumulativ
   deriving DecidableEq
 
+/-- § 12 Abs 2: Die Nebenstrafe (Geld und Arrest nebeneinander, Verfall) ist eine Befugnis („können“). Sie gilt, wenn die
+Bedingung erfüllt ist. Die Verknüpfung ist eine Lesart (siehe Kopf); `vorherige` ist die Zahl der bereits begangenen gleichen
+Übertretungen, `erschwerend` die Wertung über besonders erschwerende Umstände. `ja`: die Befugnis steht fest. Sonst `offen`. -/
 def nebenstrafeMoeglich (v : Verknuepfung) (vorherige : Nat) (erschwerend : Wertung) : Wertung :=
   let wiederholt := decide (2 < vorherige)
   let bedingung := match v with
@@ -221,6 +226,9 @@ def geldstrafeGelaendeAm (stichtag : Datum) (cent : Nat) : Wertung :=
 /-- § 12 Abs 2 (Nebenstrafe) in der Fassung seit 1. Jänner 2014. -/
 def nebenstrafeGelaendeAm (stichtag : Datum) (v : Verknuepfung) (vorherige : Nat) (erschwerend : Wertung) : Wertung :=
   if Datum.lt stichtag ⟨2014, 1, 1⟩ then offen else nebenstrafeMoeglich v vorherige erschwerend
+
+example : nebenstrafeGelaendeAm ⟨2013, 12, 31⟩ .alternativ 3 nein = offen ∧
+    nebenstrafeGelaendeAm ⟨2014, 1, 1⟩ .alternativ 3 nein = ja := by decide
 
 /-- Beispiele: Vor 1. Februar 2020 steht das Verbot nicht fest; am 1. Februar 2020 gilt die Regel. -/
 theorem gelaende_geltungsbeginn :
