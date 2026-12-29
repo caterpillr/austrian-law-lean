@@ -429,6 +429,7 @@ import AustrianLawLean.Alltagsfristen.FAGG
 import AustrianLawLean.Alltagsfristen.KKBBG
 import AustrianLawLean.Alltagsfristen.KSchG
 import AustrianLawLean.Alltagsfristen.KtnStrG
+import AustrianLawLean.Alltagsfristen.NOePPAG
 import AustrianLawLean.Alltagsfristen.SchFG
 import AustrianLawLean.Alltagsfristen.StWG
 import AustrianLawLean.Alltagsfristen.TirEUBAG
@@ -442,6 +443,7 @@ import AustrianLawLean.ALSAG.Befreiungen
 import AustrianLawLean.ALSAG.Beitrag
 import AustrianLawLean.Altersgrenzen
 import AustrianLawLean.Altersgrenzen.ASVG10
+import AustrianLawLean.Altersgrenzen.BgldJagdG
 import AustrianLawLean.Altersgrenzen.Uebersicht
 import AustrianLawLean.AlVG.Altersteilzeit82
 import AustrianLawLean.AlVG.Altersteilzeit82Allaussagen
@@ -1027,6 +1029,7 @@ import AustrianLawLean.Betraege.ASVG10
 import AustrianLawLean.Betraege.ASVG11
 import AustrianLawLean.Betraege.ASVG12
 import AustrianLawLean.Betraege.ASVGLuecken
+import AustrianLawLean.Betraege.PatientenEntschaedigung
 import AustrianLawLean.Betraege.Uebersicht
 import AustrianLawLean.BewHG.Anordnung
 import AustrianLawLean.BewHG.Bewaehrungshelfer
