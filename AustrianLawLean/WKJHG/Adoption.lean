@@ -58,11 +58,15 @@ keiner nennt § 49. Keine Rechtsprechung zu § 49 im Modell.
 einsichtsfähigen Kinder ausüben, beschränkt durch die Interessen nach § 12. Das Modell entscheidet das nicht und gibt für
 Obsorgebetraute aus § 12 `offen`.
 
-**Aufhebung durch den VfGH:** VwGH 30. 6. 2026, Ra 2024/11/0053 (ECLI:AT:VWGH:2026:RA2024110053.L01), Rechtssatz: Der VfGH hat
-(17. 3. 2026, G 155/2025 und G 209/2025) § 12 und § 15 Abs 4 zweiter Satz WKJHG 2013, LGBl. Nr. 51/2013, aufgehoben; die
-Aufhebung tritt mit Ablauf des 30. April 2027 in Kraft (LGBl. für Wien Nr. 7/2026). Das Erkenntnis des VfGH selbst ist nicht
-gelesen, ebenso nicht, ob die Fassung LGBl. Nr. 32/2026 daran etwas ändert oder eine Neuregelung folgt. Ab 1. Mai 2027 gibt
-`auskunft` darum aus § 12 nichts mehr her (`offen`, soweit § 49 nicht trägt).
+**Aufhebung durch den VfGH:** VfGH 17. 3. 2026, G 155/2025 und G 209/2025 (ECLI:AT:VFGH:2026:G155.2025), Spruch: »§12 und §15 Abs4
+zweiter Satz des Wiener Kinder- und Jugendhilfegesetzes 2013, LGBl Nr 51/2013, werden als verfassungswidrig aufgehoben.« Die Aufhebung
+tritt mit Ablauf des 30. April 2027 in Kraft, frühere Bestimmungen treten nicht wieder in Kraft; einen Ausspruch nach Art 140 Abs 7
+B-VG zu früheren Tatbeständen enthält der Spruch nicht. Damit bleibt das Gesetz auf vor dem Fristablauf verwirklichte Tatbestände,
+ausgenommen den Anlassfall, weiter anzuwenden (`Grundlagen.Stufenbau.anwendbarOhneUnionsrecht`). Ob eine nach dem 30. April 2027
+gestellte Anfrage an einen solchen Tatbestand anknüpft, ist offen; `auskunft` nimmt den angegebenen Tag als Tag der Anfrage. VwGH 30. 6. 2026,
+Ra 2024/11/0053 (ECLI:AT:VWGH:2026:RA2024110053.L01) nennt die Kundmachung (LGBl. für Wien Nr. 7/2026); im Anlassfall waren die
+Bestimmungen nicht mehr anzuwenden. Ob die Fassung LGBl. Nr. 32/2026 von der Aufhebung erfasst ist oder eine Neuregelung folgt, ist
+nicht geklärt. Ab 1. Mai 2027 gibt `auskunft` darum aus § 12 nichts mehr her (`offen`, soweit § 49 nicht trägt).
 
 ## Geltungsbeginn
 
@@ -78,6 +82,8 @@ gelten nach § 57 Abs 1 schon ab 16. 12. 2013; für § 49 führt das RIS keine F
 ## Nicht modelliert
 
 * Abs 1 Satz 2 und 5 (Aussicht auf eine Eltern-Kind-Beziehung, Vorrang der Interessen), Abs 2 und 3, §§ 50 bis 52.
+* Der Anlassfall der Aufhebung des § 12 (Art 140 Abs 7 B-VG): für ihn ist § 12 nicht mehr anzuwenden, auch für Tage bis zum
+  30. April 2027; `auskunft` kennt ihn nicht.
 * § 12 Abs 4 (Eltern und Pflegepersonen), Zumutbarkeit und Einsichtsfähigkeit nach § 12 Abs 1 und 2, Datenschutzrechte.
 
 Keine Rechtsauskunft. Siehe README.

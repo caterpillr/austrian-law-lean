@@ -184,7 +184,9 @@ theorem kaernten_frueher :
 
 /-- **§ 69 Abs 4**: Ist die `n`-te Überprüfung am `tag` noch rechtzeitig? Spätestens `5 · n` Jahre nach `anker`, dem Tag der Erstellung
     (bis 4. 11. 2020) oder der Genehmigung (seither, Art 8 Abs 5 der Richtlinie). Die Fassung richtet sich nach dem `anker` (**Lesart**:
-    Für ältere Pläne gilt die alte Zählweise; ob die neue sie erfasst, sagt der Text nicht; die Schritte zählen ab dem `anker`). `none`
+    Für ältere Pläne gilt die alte Zählweise; ob die neue sie erfasst, sagt der Text nicht; die Schritte zählen ab dem `anker`). Art 8
+    Abs 5 zählt ab der Genehmigung des bestehenden Plans: eine spätere als die erste Überprüfung ab einem alten Tag stimmt nur,
+    wenn seither nicht neu genehmigt wurde; nach einer neuen Genehmigung zählt deren Tag. `none`
     für `n = 0` oder wenn die Überprüfung vor dem 10. 3. 2017 fällig war. Eine bedeutsame Entwicklung kann eine frühere Überprüfung
     verlangen (nicht Teil dieser Funktion).
     Fällt der Tag in das Jahr 2023, gilt der Aufschub bis 18. 7. 2024 (dazwischen offen).
@@ -196,7 +198,8 @@ def ueberpruefungRechtzeitig (k : Fristkalender) (anker : Datum) (n : Nat) (tag 
     some (if Datum.le tag faellig then .ja else if Datum.le tag ⟨2024, 7, 18⟩ then .offen else .nein)
   else some (bisSpaetestens k faellig tag)
 
-/-- **§ 69 Abs 5**: Sind Maßnahmen zur Lärmminderung vorzusehen? Wenn schädliche Auswirkungen auf die Gesundheit möglich sind, eine
+/-- **§ 69 Abs 5**: Sind Maßnahmen zur Lärmminderung vorzusehen? Wenn sich aufgrund der Schwellenwerte ergibt, dass schädliche
+    Auswirkungen auf die Gesundheit möglich sind, eine
     unzumutbare Belästigung möglich ist oder die Einhaltung geltender Grenzwerte nicht gewährleistet erscheint.
     @key 20000303/p69/abs5 -/
 def massnahmenVorzusehen (stichtag : Datum) (gesundheit belaestigung grenzwertUnsicher : Wertung) : Option Wertung :=

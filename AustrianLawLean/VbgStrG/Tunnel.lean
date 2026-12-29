@@ -38,10 +38,9 @@ Verwendung im Gefahrenfall (Abs 4 bis 6); sie sprach von ‚verwenden‘ statt �
 
 ## Nicht modelliert
 
-* § 40 Abs 2 (Zweckbindung), Abs 4 (Einsatzdienste, wie Kärnten), Abs 6 (Sicherung, Protokoll), Abs 7 (Erkennbarmachung).
+* § 40 Abs 4 (Einsatzdienste, wie Kärnten), Abs 6 (Sicherung, Protokoll), Abs 7 (Erkennbarmachung).
 
 Zuordnung der übrigen Stellen:
-* @nicht-modelliert 20000752/p40/abs2: Zweckbindung ohne eigene Rechnung
 * @nicht-modelliert 20000752/p40/abs4: Übermittlung bei Gefahr; inhaltlich wie § 63a Abs 5 Kärnten
 * @nicht-modelliert 20000752/p40/abs6: Sicherungs- und Protokollpflicht
 * @nicht-modelliert 20000752/p40/abs7: Erkennbarmachung
@@ -88,14 +87,20 @@ def speicherung (stichtag : Datum) (minuten : Nat) (verarbeitet : Bool) (nochErf
       | .nein => if minuten ≤ fristMinuten then .offen else .loeschen
       | .offen => .offen)
 
-/-- **§ 40 Abs 3 Satz 2:** Darf der Erhalter die Aufzeichnung verarbeiten? Nur, wenn anzunehmen ist, dass eine Gefahrensituation
-    besteht.
+/-- **§ 40 Abs 2 und 3 Satz 2:** Darf der Erhalter die Aufzeichnung verarbeiten? Nur, wenn anzunehmen ist, dass eine
+    Gefahrensituation besteht, die Überwachung nach Abs 1 erlaubt ist (`ueberwachenErlaubt`) und die Verarbeitung dem Zweck des
+    Abs 1 dient.
+    @key 20000752/p40/abs2
     @key 20000752/p40/abs3/satz2 -/
-def aufzeichnungVerarbeiten (stichtag : Datum) (gefahrAnzunehmen : Wertung) : Option Wertung :=
-  if Datum.lt stichtag ab2013 then none else some gefahrAnzunehmen
+def aufzeichnungVerarbeiten (stichtag : Datum) (art : Strassenart) (erforderlich gefahrAnzunehmen zweckDesAbs1 : Wertung) :
+    Option Wertung :=
+  (ueberwachenErlaubt stichtag art erforderlich).map fun erlaubt => und erlaubt (und gefahrAnzunehmen zweckDesAbs1)
 
-example : aufzeichnungVerarbeiten ⟨2026, 6, 1⟩ .nein = some .nein := by decide
-example : aufzeichnungVerarbeiten ⟨2012, 6, 1⟩ .ja = none := by decide
+example : aufzeichnungVerarbeiten ⟨2026, 6, 1⟩ .gemeindestrasse .ja .ja .ja = some .ja := by decide
+example : aufzeichnungVerarbeiten ⟨2026, 6, 1⟩ .landesstrasse .ja .nein .ja = some .nein := by decide
+example : aufzeichnungVerarbeiten ⟨2026, 6, 1⟩ .landesstrasse .ja .ja .nein = some .nein := by decide
+example : aufzeichnungVerarbeiten ⟨2026, 6, 1⟩ .sonstige .ja .ja .ja = some .offen := by decide
+example : aufzeichnungVerarbeiten ⟨2012, 6, 1⟩ .landesstrasse .ja .ja .ja = none := by decide
 
 /-! ## Sätze -/
 

@@ -30,9 +30,9 @@ theorem frage_ktn_bewilligung :
 
 /-- **Frage:** Sie nehmen in Kärnten am 16. Dezember 2026 ein Kind vorläufig auf, weil sein Wohl es dringend verlangt. Reicht der
 Antrag auf die Pflegebewilligung am 28. Dezember noch?
-**Antwort:** Offen. Der Antrag ist ehestmöglich, spätestens acht Tage nach der Übernahme zu stellen (§ 29 Abs 2 K-KJHG). Der
-achte Tag ist der 24. Dezember; ob die Frist erst am 28. endet, hängt davon ab, ob sie als Verfahrensfrist gilt. Bis 24.
-Dezember ist der Antrag sicher in der Frist, am 29. zu spät (`KKJHG.Pflege.frist_ueber_weihnachten`). Angenommen ist, dass er so früh wie möglich gestellt wurde. -/
+**Antwort:** Offen. In Kärnten ist der Antrag ehestmöglich, spätestens acht Tage nach der Übernahme zu stellen (§ 29 Abs 2 K-KJHG), und
+der achte Tag ist der 24. Dezember. Ob die Frist erst am 28. endet, hängt davon ab, ob sie als Verfahrensfrist gilt. Bis 24. Dezember
+sind Sie sicher in der Frist, am 29. zu spät. -/
 theorem frage_ktn_frist :
     AustrianLawLean.KKJHG.Pflege.antragRechtzeitig ⟨2026, 12, 16⟩ ⟨2026, 12, 28⟩ .ja = some .offen
     ∧ AustrianLawLean.KKJHG.Pflege.antragRechtzeitig ⟨2026, 12, 16⟩ ⟨2026, 12, 24⟩ .ja = some .ja := by
@@ -57,16 +57,16 @@ theorem frage_ktn_lager :
   decide +kernel
 
 /-- **Frage:** Ihr fachlicher Lagerleiter in Kärnten ist bei Lagerbeginn 20 Jahre alt. Muss die Behörde das Lager untersagen?
-**Antwort:** Ja, wenn die Leitung das 21. Lebensjahr noch nicht vollendet hat, muss die Bezirksverwaltungsbehörde in Kärnten
-binnen sechs Wochen untersagen (§ 38 Abs 4 K-KJHG). -/
+**Antwort:** Ja, in Kärnten muss die Bezirksverwaltungsbehörde binnen sechs Wochen untersagen, wenn die Leitung das 21. Lebensjahr
+noch nicht vollendet hat (§ 38 Abs 4 K-KJHG). -/
 theorem frage_ktn_lagerleiter :
     AustrianLawLean.KKJHG.Einrichtungen.untersagenWegenAlters ⟨2007, 3, 1⟩ ⟨2027, 5, 3⟩ ⟨2027, 7, 12⟩ = some .ja := by
   decide +kernel
 
 /-- **Frage:** Sie haben in Kärnten ohne die nötige Bewilligung ein Kind unter 14 in Pflege genommen. Wie hoch kann die Geldstrafe
 sein?
-**Antwort:** Offen ist die genaue Höhe; höchstens 7500 Euro, sofern die Tat nicht anderswo strenger bedroht ist (§ 66 Abs 2
-K-KJHG). -/
+**Antwort:** Höchstens 7500 Euro in Kärnten, sofern die Tat nicht anderswo strenger bedroht ist (§ 66 Abs 2 K-KJHG). Die genaue Höhe
+legt die Behörde fest. -/
 theorem frage_ktn_strafe :
     AustrianLawLean.KKJHG.Strafen.hoechststrafe .pflegekindOhneBewilligung false ⟨2027, 1, 4⟩ = some (7500 * 100) := by
   decide

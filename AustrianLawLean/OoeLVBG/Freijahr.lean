@@ -158,7 +158,7 @@ theorem alle_voraussetzungen_nur_ermessen (t : Datum) (a : Ansuchen) (h : Datum.
 example : gewaehrbar ⟨2026, 3, 1⟩ musterSabbatical = some .imErmessen := by decide
 
 /-- Die Grenzen der Rahmenzeit (3 und 72 Monate) und der Dauer (1 und 12 Monate), auf beiden Seiten. -/
-theorem grenzen :
+theorem freijahr_grenzen :
     gewaehrbar ⟨2026, 3, 1⟩ { musterSabbatical with rahmenMonate := 2, freiMonate := 1, antrittNachMonaten := 1 } =
       some (.ausgeschlossen .rahmenzeit) ∧
     gewaehrbar ⟨2026, 3, 1⟩ { musterSabbatical with rahmenMonate := 3, freiMonate := 1, antrittNachMonaten := 1 } =
@@ -179,7 +179,7 @@ theorem drittel :
   decide
 
 /-- **Die übrigen Ausschlussgründe.** -/
-theorem uebrige_ausschluesse :
+theorem freijahr_uebrige_ausschluesse :
     gewaehrbar ⟨2026, 3, 1⟩ { musterSabbatical with unbefristet := false } = some (.ausgeschlossen .befristet) ∧
     gewaehrbar ⟨2026, 3, 1⟩ { musterSabbatical with antrittNachMonaten := 37 } = some (.ausgeschlossen .nichtInRahmen) ∧
     gewaehrbar ⟨2026, 3, 1⟩ { musterSabbatical with dienstlicheGruende := .ja } =
@@ -201,7 +201,7 @@ theorem ansuchen_sonntag :
     ansuchenFristgerecht ⟨2027, 8, 2⟩ ⟨2027, 11, 1⟩ = some .nein := by decide +kernel
 
 /-- **Die Hemmung verlängert die Rahmenzeit** genau um die gehemmten Monate. -/
-theorem hemmung_verlaengert (r h : Nat) : rahmenEnde r h = r + h ∧ r ≤ rahmenEnde r h := by
+theorem freijahr_hemmung_verlaengert (r h : Nat) : rahmenEnde r h = r + h ∧ r ≤ rahmenEnde r h := by
   unfold rahmenEnde; omega
 
 example : rahmenEnde 48 12 = 60 := by decide

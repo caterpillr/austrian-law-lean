@@ -1,6 +1,7 @@
 import AustrianLawLean.Grundlagen.WertungSchnittstelle
 import AustrianLawLean.Grundlagen.Lebensalter
 import AustrianLawLean.Grundlagen.Fristende
+import AustrianLawLean.Grundlagen.Meldefrist
 
 /-!
 # Kärntner Kinder- und Jugendhilfegesetz (K-KJHG): Pflegekinder und private Pflege (§§ 24, 27 bis 29)
@@ -108,20 +109,21 @@ Jugendwohlfahrtsgesetz ist nicht modelliert. Nach § 69 Abs 8 gelten alte Pflege
 
 ## Befunde
 
-* **Ein Ausschlussgrund entscheidet auch bei offener Eignung** (`ausschluss_schlaegt_offen`).
+* **Ein Ausschlussgrund entscheidet auch bei offener Eignung** (`kkjhg_ausschluss_schlaegt_offen`).
 * **Nahe Angehörige ohne volle Erziehung sind keine Pflegeeltern** und brauchen keine Bewilligung (`angehoerige_ohne_bewilligung`).
 * **Teil des Tages** ist nach § 28 Z 4 immer ausgenommen (`teil_des_tages_immer_ausgenommen`).
 
 ## Nicht modelliert
 
 * Ob eine Person „nicht nur vorübergehend“ pflegt, ob ein Ausschlussgrund vorliegt und ob die Eignung besteht: Eingaben.
-* § 27 Abs 3 (Auflagen), Abs 6 (Anzeige der Übernahme), § 29 Abs 3 (Maßnahmen der Behörde), §§ 25, 26, 30 bis 35.
+* @nicht-modelliert 20000255/p27/abs3: Auflagen, Bedingungen und Befristungen ohne Maß.
+* § 27 Abs 3 (Auflagen), § 29 Abs 3 (Maßnahmen der Behörde), §§ 25, 26, 30 bis 35.
 * Die Tilgung (Tilgungsgesetz) wird nicht berechnet; `getilgt` ist eine Eingabe.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 24, 27 bis 29 K-KJHG | `ausschluss_schlaegt_offen`, `teil_des_tages_immer_ausgenommen`, `frist_ueber_weihnachten`
+-- Modultabelle: §§ 24, 27 bis 29 K-KJHG | `kkjhg_ausschluss_schlaegt_offen`, `teil_des_tages_immer_ausgenommen`, `frist_ueber_weihnachten`
 
 namespace AustrianLawLean.KKJHG.Pflege
 
@@ -175,17 +177,26 @@ def ausgenommen (a : Ausnahme) (voruebergehend : Wertung) : Wertung :=
     (ofBool (a.lehrberechtigter || a.gerichtlicheUebertragung || a.teilDesTages || a.auswaertigerSchulbesuch))
 
 /-- § 27 Abs 1: Braucht die private Pflege eine Bewilligung? Nur für Pflegekinder bis 14 außerhalb der vollen Erziehung,
-die nicht unter § 28 fallen. -/
+die nicht unter § 28 fallen.
+@key 20000255/p27/abs1 -/
 def bewilligungErforderlich (b : Betreuung) (a : Ausnahme) (tag : Datum) : Option Wertung :=
   (pflegekind b tag).map fun p =>
     und (und p (ofBool (!b.volleErziehung && !vollendetAmAnfang b.geburt tag 14)))
       (und (nicht (ausgenommen a (nicht b.nichtNurVoruebergehend))) (if b.krisenpflegeplatz then .offen else .ja))
 
-/-- § 29 Abs 1: Darf ein Kind bis 14 ohne Bewilligung vorläufig übernommen werden? `.nein` heißt nur, dass § 29 es nicht
-erlaubt; ob überhaupt eine Bewilligung nötig ist, sagen §§ 27 und 28. `none` vor dem Inkrafttreten und für
-Kinder ab 14, für die § 27 keine Bewilligung verlangt. -/
-def vorlaeufigErlaubt (geburt tag : Datum) (dringend : Wertung) : Option Wertung :=
-  if tag.lt giltAb || vollendetAmAnfang geburt tag 14 then none else some dringend
+/-- § 29 Abs 1: Darf ein Kind bis 14 ohne Bewilligung vorläufig als Pflegekind übernommen werden? `.nein` heißt nur, dass § 29 es
+nicht erlaubt; ob überhaupt eine Bewilligung nötig ist, sagen §§ 27 und 28. `none` vor dem Inkrafttreten, für Kinder ab 14
+und wo keine Bewilligung in Frage steht: bei den Eltern oder Betrauten, bei nahen Angehörigen außerhalb der vollen Erziehung
+(keine Pflegekinder, § 24) und in der vollen Erziehung. -/
+def vorlaeufigErlaubt (b : Betreuung) (tag : Datum) (dringend : Wertung) : Option Wertung :=
+  if tag.lt giltAb || vollendetAmAnfang b.geburt tag 14 || b.elternOderBetraute || b.naheAngehoerige || b.volleErziehung then none
+  else some dringend
+
+/-- **§ 27 Abs 6:** Die Übernahme des Pflegekindes gemäß der Bewilligung ist der Bezirksverwaltungsbehörde unverzüglich anzuzeigen.
+`none` vor dem Inkrafttreten und ohne Übernahme auf Grund einer Bewilligung nach Abs 1.
+@key 20000255/p27/abs6 -/
+def uebernahmeAnzeige (aufBewilligung : Bool) (tag : Datum) : Option Meldefrist :=
+  if tag.lt giltAb || !aufBewilligung then none else some .unverzueglich
 
 /-- § 29 Abs 2: Das Ende der Acht-Tage-Frist für den Antrag, offen zwischen § 33 Abs 2 AVG und Art 5 EuFrÜb. -/
 def antragsFristEnde (uebernahme : Datum) : Option Ende :=
@@ -219,29 +230,33 @@ structure Gruende where
   /-- Z 3: Geeignete Räumlichkeiten stehen nicht zur Verfügung. -/
   keineRaeume : Wertung
 
-/-- § 27 Abs 4: Liegt ein Versagungsgrund vor? -/
+/-- § 27 Abs 4: Liegt ein Versagungsgrund vor?
+@key 20000255/p27/abs4 -/
 def versagungsgrund (g : Gruende) : Wertung :=
   oder g.krankheitOderSucht
     (oder (und (oder g.verurteiltMitVermutung (ofBool g.sexualdelikt)) (ofBool (!g.getilgt)))
       (oder (ofBool g.wegweisung) (oder g.betreuungsdefizite g.keineRaeume)))
 
-/-- § 27 Abs 1, 2 und 4: Ist die Bewilligung zu erteilen? `eignung` ist die Prüfung nach Abs 2. -/
+/-- § 27 Abs 1, 2 und 4: Ist die Bewilligung zu erteilen? `eignung` ist die Prüfung nach Abs 2.
+@key 20000255/p27/abs2 -/
 def bewilligungZuErteilen (eignung : Wertung) (g : Gruende) (tag : Datum) : Option Wertung :=
   if tag.lt giltAb then none else some (und eignung (nicht (versagungsgrund g)))
 
 /-- § 27 Abs 5: Muss das Pflegekind angehört werden? Unter 10 darf davon abgesehen werden, wenn das Wohl gefährdet wäre oder
-keine Äußerung zu erwarten ist. -/
+keine Äußerung zu erwarten ist.
+@key 20000255/p27/abs5 -/
 def anhoerungNoetig (geburt tag : Datum) (wohlGefaehrdet keineAeusserung : Wertung) : Wertung :=
   if vollendetAmAnfang geburt tag 10 then .ja else nicht (oder wohlGefaehrdet keineAeusserung)
 
-/-- § 27 Abs 7: Ist die Bewilligung zu entziehen? -/
+/-- § 27 Abs 7: Ist die Bewilligung zu entziehen?
+@key 20000255/p27/abs7 -/
 def zuEntziehen (eignung : Wertung) (g : Gruende) (kindeswohlVerlangt aufsichtWiederholtVerweigert : Wertung)
     (tag : Datum) : Option Wertung :=
   if tag.lt giltAb then none
   else some (oder (nicht eignung) (oder (versagungsgrund g) (oder kindeswohlVerlangt aufsichtWiederholtVerweigert)))
 
 /-- Ein Versagungsgrund, der feststeht, schließt die Bewilligung aus, auch wenn die Eignung offen ist. -/
-theorem ausschluss_schlaegt_offen (e : Wertung) (g : Gruende) (tag : Datum) (h : tag.lt giltAb = false)
+theorem kkjhg_ausschluss_schlaegt_offen (e : Wertung) (g : Gruende) (tag : Datum) (h : tag.lt giltAb = false)
     (hg : versagungsgrund g = .ja) : bewilligungZuErteilen e g tag = some .nein := by
   simp [bewilligungZuErteilen, h, hg, nicht]
   cases e <;> rfl
@@ -322,7 +337,7 @@ example : bewilligungErforderlich { musterBetreuung with krisenpflegeplatz := tr
     = some .offen := by decide +kernel
 
 example : bewilligungZuErteilen .offen { musterGruende with wegweisung := true } ⟨2027, 1, 4⟩ = some .nein :=
-  ausschluss_schlaegt_offen _ _ _ (by decide) (by decide)
+  kkjhg_ausschluss_schlaegt_offen _ _ _ (by decide) (by decide)
 example : bewilligungZuErteilen .ja musterGruende ⟨2027, 1, 4⟩ = some .ja := geeignet_ohne_grund _ _ (by decide) (by decide)
 example : bewilligungZuErteilen .offen musterGruende ⟨2027, 1, 4⟩ = some .offen := by decide
 example : versagungsgrund { musterGruende with sexualdelikt := true } = .ja := by decide
@@ -345,9 +360,18 @@ example : antragsFristEnde ⟨2013, 12, 30⟩ = none := by decide +kernel
 example : anhoerungNoetig ⟨2017, 1, 4⟩ ⟨2027, 1, 4⟩ .ja .ja = .ja := by decide +kernel
 example : anhoerungNoetig ⟨2017, 1, 5⟩ ⟨2027, 1, 4⟩ .ja .nein = .nein := by decide +kernel
 example : anhoerungNoetig ⟨2019, 1, 5⟩ ⟨2027, 1, 4⟩ .nein .nein = .ja := by decide +kernel
-example : vorlaeufigErlaubt ⟨2019, 3, 1⟩ ⟨2027, 1, 4⟩ .ja = some .ja := by decide +kernel
-example : vorlaeufigErlaubt ⟨2019, 3, 1⟩ ⟨2027, 1, 4⟩ .nein = some .nein := by decide +kernel
-example : vorlaeufigErlaubt ⟨2010, 3, 1⟩ ⟨2027, 1, 4⟩ .ja = none := by decide +kernel
+example : uebernahmeAnzeige true ⟨2027, 1, 4⟩ = some .unverzueglich := by decide +kernel
+example : uebernahmeAnzeige false ⟨2027, 1, 4⟩ = none := by decide +kernel
+example : uebernahmeAnzeige true ⟨2013, 12, 30⟩ = none := by decide +kernel
+example : vorlaeufigErlaubt musterBetreuung ⟨2027, 1, 4⟩ .ja = some .ja := by decide +kernel
+example : vorlaeufigErlaubt musterBetreuung ⟨2027, 1, 4⟩ .nein = some .nein := by decide +kernel
+example : vorlaeufigErlaubt { musterBetreuung with geburt := ⟨2010, 3, 1⟩ } ⟨2027, 1, 4⟩ .ja = none := by decide +kernel
+-- Grenze 14: am 14. Geburtstag nicht mehr, am Tag davor noch.
+example : vorlaeufigErlaubt { musterBetreuung with geburt := ⟨2013, 1, 4⟩ } ⟨2027, 1, 4⟩ .ja = none := by decide +kernel
+example : vorlaeufigErlaubt { musterBetreuung with geburt := ⟨2013, 1, 5⟩ } ⟨2027, 1, 4⟩ .ja = some .ja := by decide +kernel
+example : vorlaeufigErlaubt { musterBetreuung with elternOderBetraute := true } ⟨2027, 1, 4⟩ .ja = none := by decide +kernel
+example : vorlaeufigErlaubt { musterBetreuung with naheAngehoerige := true } ⟨2027, 1, 4⟩ .ja = none := by decide +kernel
+example : vorlaeufigErlaubt { musterBetreuung with volleErziehung := true } ⟨2027, 1, 4⟩ .ja = none := by decide +kernel
 example : zuEntziehen .ja musterGruende .nein .nein ⟨2027, 1, 4⟩ = some .nein := by decide
 example : zuEntziehen .ja musterGruende .nein .ja ⟨2027, 1, 4⟩ = some .ja := by decide
 example : zuEntziehen .nein musterGruende .nein .nein ⟨2027, 1, 4⟩ = some .ja := by decide

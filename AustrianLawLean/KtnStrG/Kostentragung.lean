@@ -43,8 +43,8 @@ Gemeinde die Erhaltung im Ortsgebiet ganz trägt. `haltestelleGemeinde` ist für
 
 * **Ohne Einigung zahlt die Gemeinde beim überregionalen Radweg (nicht über Straßen anderer Kategorien) ein Drittel, bei der Herstellung der Haltestelle die Hälfte
   (`radweg_ohne_einigung`, `haltestelle_ohne_einigung`).**
-* **Seit 1. Juli 2023 trägt die Gemeinde die Mehrkosten der Ortsbedürfnisse bei Herstellung und Grunderwerb zur Hälfte, vorher ganz (ausgenommen schmale
-  Brückengehsteige)
+* **Seit 1. Juli 2023 trägt die Gemeinde die Mehrkosten der Ortsbedürfnisse bei Herstellung und Grunderwerb zur Hälfte; vorher hatte sie
+  für die Mehrkosten ganz aufzukommen, ohne dass der Text den Grunderwerb eigens nannte (ausgenommen schmale Brückengehsteige)
   (`ortsmehrkosten_vor_2023_ganz`, `ortsmehrkosten_seit_2023_halb`).** Wer die andere Hälfte trägt, sagt § 26 Abs 2 nicht ausdrücklich.
 
 ## Nicht modelliert
@@ -91,12 +91,14 @@ def ab2017 : Datum := ⟨2017, 3, 10⟩
 def abJuli2023 : Datum := ⟨2023, 7, 1⟩
 
 /-- **§ 16 Abs 1 Satz 2:** Darf die Landesregierung Gemeinden und Interessenten zu diesen Beiträgen (in Cent, alle zusammen) verhalten?
-    Vorausgesetzt ist ein dauernder und hervorragender besonderer Nutzen und eine Summe von höchstens 30 vH der Gesamtkosten. Das `ja`
-    heißt nur: § 16 steht nicht entgegen; „ausnahmsweise“ und „angemessen“ prüft das Modell nicht.
+    Vorausgesetzt sind ein dauernder und hervorragender besonderer Nutzen, ein Ausnahmefall („ausnahmsweise“), eine angemessene
+    Höhe und eine Summe von höchstens 30 vH der Gesamtkosten.
     @key 20000303/p16/abs1/satz2 -/
-def beitragSteht16 (stichtag : Datum) (nutzen : Wertung) (beitraege : List Nat) (gesamtkosten : Nat) : Option Wertung :=
+def beitragSteht16 (stichtag : Datum) (nutzen ausnahmefall angemessen : Wertung) (beitraege : List Nat) (gesamtkosten : Nat) :
+    Option Wertung :=
   if Datum.lt stichtag ab2017 then none
-  else some (Wertung.und nutzen (Wertung.ofBool (decide (10 * beitraege.sum ≤ 3 * gesamtkosten))))
+  else some (Wertung.und nutzen (Wertung.und ausnahmefall (Wertung.und angemessen
+    (Wertung.ofBool (decide (10 * beitraege.sum ≤ 3 * gesamtkosten))))))
 
 /-- **§ 16 Abs 2 Satz 2** (ab 1. 7. 2023): Anteil der Gemeinde an den Errichtungskosten eines überregionalen Radverkehrsweges in Cent.
     Mit Einigung der vereinbarte Betrag, sonst ein Drittel. Davor (`LKT40011350`) trug das Land, soweit sich niemand verpflichtete.
@@ -117,12 +119,13 @@ def haltestelleGemeinde (stichtag : Datum) (schluessel : Option Rat) (kosten : R
   if Datum.lt stichtag abJuli2023 then none
   else some (schluessel.getD (kosten / 2))
 
-/-- **§ 16 Abs 5:** Trägt die Gemeinde die Kosten eines Gehwegs oder Radwegs (kein Radverkehrsweg) außerhalb des Ortsgebiets, der auf ihr
-    Verlangen errichtet wird? Ohne Verlangen regelt Abs 5 nichts (`offen`). Der Absatz gilt ab 1. 7. 2023.
+/-- **§ 16 Abs 5:** Trägt die Gemeinde die Kosten eines Gehwegs oder Radwegs, der auf ihr Verlangen außerhalb des Ortsgebiets
+    errichtet wird? Für Radverkehrswege, innerhalb des Ortsgebiets und ohne Verlangen sagt Abs 5 nichts (`offen`). Der Absatz gilt ab
+    1. 7. 2023.
     @key 20000303/p16/abs5 -/
-def gehwegZahltGemeinde (stichtag : Datum) (aufVerlangen : Bool) : Option Wertung :=
+def gehwegZahltGemeinde (stichtag : Datum) (radverkehrsweg imOrtsgebiet aufVerlangen : Bool) : Option Wertung :=
   if Datum.lt stichtag abJuli2023 then none
-  else some (if aufVerlangen then .ja else .offen)
+  else some (if !radverkehrsweg && !imOrtsgebiet && aufVerlangen then .ja else .offen)
 
 /-- Wer die Erhaltung des Teilstücks eines überregionalen Radwegs im Gemeindegebiet bezahlt. Die Pflicht zur Erhaltung bleibt bei der
     Gemeinde (§ 16 Abs 7 Satz 1); die Wiederinstandsetzung nach Abs 6 ist hier nicht erfasst. -/
@@ -149,7 +152,8 @@ def anliegerHeranziehbar (stichtag : Datum) (bedarfUebersteigtOeffentlichen wirt
 
 /-- **§ 26 Abs 2** (ab 1. 7. 2023): Anteil der Gemeinde an den Mehrkosten der Herstellung und des Grunderwerbes durch die besonderen
     Erfordernisse der Ortsbewohner einschließlich Nebenkosten (nicht der Erhaltung): die Hälfte. Die alte Fassung nimmt Gehsteige auf
-    Brücken bis 1,5 m Breite aus (`schmalerBrueckengehsteig`, dann `none`). Davor (`LKT40011358`) hatte die Gemeinde für sie ganz aufzukommen; ein Beitrag des Landes war Ermessen
+    Brücken bis 1,5 m Breite aus (`schmalerBrueckengehsteig`, dann `none`). Davor (`LKT40011358`) hatte die Gemeinde für sie ganz aufzukommen (den Grunderwerb nennt jene Fassung nicht eigens); ein Beitrag
+    des Landes war Ermessen
     (`landesbeitragAlt`).
     @key 20000303/p26/abs2 -/
 def ortsMehrkostenGemeinde (stichtag : Datum) (schmalerBrueckengehsteig : Bool) (mehrkosten : Rat) : Option Rat :=
@@ -162,10 +166,14 @@ def landesbeitragAlt (stichtag : Datum) (beitrag baukostenEinfach : Nat) : Optio
   if Datum.lt stichtag ab2017 || !Datum.lt stichtag abJuli2023 then none
   else some (decide (2 * beitrag ≤ baukostenEinfach))
 
-/-- **§ 26 Abs 3:** Mehrkosten durch eine besondere Bauausführung auf Verlangen einer Gemeinde trägt diese ganz.
+/-- **§ 26 Abs 3:** Mehrkosten durch eine besondere Bauausführung einer Landesstraße auf Verlangen einer Gemeinde trägt diese
+    ganz. Außen `none` vor dem 1. 7. 2023; innen `none`, wenn § 26 Abs 3 nicht entscheidet (kein Verlangen, keine oder eine offene
+    besondere Bauausführung).
     @key 20000303/p26/abs3 -/
-def sonderausfuehrungGemeinde (stichtag : Datum) (mehrkosten : Rat) : Option Rat :=
-  if Datum.lt stichtag abJuli2023 then none else some mehrkosten
+def sonderausfuehrungGemeinde (stichtag : Datum) (aufVerlangen : Bool) (besondereAusfuehrung : Wertung) (mehrkosten : Rat) :
+    Option (Option Rat) :=
+  if Datum.lt stichtag abJuli2023 then none
+  else some (if aufVerlangen && besondereAusfuehrung = .ja then some mehrkosten else none)
 
 /-- **§ 26 Abs 4** (ab 1. 7. 2023): Anteil des Landes (der Landesstraßenverwaltung) an den Errichtungskosten einer Straßenbeleuchtung auf
     Landesstraßen: die Hälfte, wenn die Errichtung aufgrund der Verkehrssicherheit bei Ortseinfahrten und Querungen aus besonderem
@@ -278,25 +286,28 @@ theorem ortsmehrkosten_vor_2023_ganz (m : Rat) :
   have h2 : Datum.lt ⟨2023, 6, 30⟩ abJuli2023 = true := by decide
   simp [ortsMehrkostenGemeinde, h1, h2]
 
-/-- Für jede Liste von Beiträgen über 30 vH der Gesamtkosten steht § 16 Abs 1 entgegen, auch bei feststehendem Nutzen. -/
-theorem beitrag_ueber_deckel (stichtag : Datum) (nutzen : Wertung) (b : List Nat) (g : Nat)
+/-- Für jede Liste von Beiträgen über 30 vH der Gesamtkosten steht § 16 Abs 1 entgegen, auch wenn alles andere feststeht. -/
+theorem beitrag_ueber_deckel (stichtag : Datum) (nutzen ausnahmefall angemessen : Wertung) (b : List Nat) (g : Nat)
     (ht : Datum.lt stichtag ab2017 = false) (h : 3 * g < 10 * b.sum) :
-    beitragSteht16 stichtag nutzen b g = some .nein := by
+    beitragSteht16 stichtag nutzen ausnahmefall angemessen b g = some .nein := by
   have hn : decide (10 * b.sum ≤ 3 * g) = false := by simp; omega
-  cases nutzen <;> simp [beitragSteht16, ht, hn, Wertung.und, Wertung.ofBool]
+  cases nutzen <;> cases ausnahmefall <;> cases angemessen <;> simp [beitragSteht16, ht, hn, Wertung.und, Wertung.ofBool]
 
 /-- Anwendung: zwei Beiträge von zusammen 31 vH. -/
-example : beitragSteht16 ⟨2026, 6, 1⟩ .ja [2_000, 1_100] 10_000 = some .nein :=
-  beitrag_ueber_deckel _ _ _ _ (by decide) (by decide)
+example : beitragSteht16 ⟨2026, 6, 1⟩ .ja .ja .ja [2_000, 1_100] 10_000 = some .nein :=
+  beitrag_ueber_deckel _ _ _ _ _ _ (by decide) (by decide)
 
 /-- Genau 30 vH sind noch zulässig. -/
-example : beitragSteht16 ⟨2026, 6, 1⟩ .ja [2_000, 1_000] 10_000 = some .ja := by decide
-example : beitragSteht16 ⟨2026, 6, 1⟩ .offen [2_000] 10_000 = some .offen := by decide
-example : beitragSteht16 ⟨2026, 6, 1⟩ .nein [] 10_000 = some .nein := by decide
-example : beitragSteht16 ⟨2017, 3, 9⟩ .ja [] 10_000 = none := by decide
+example : beitragSteht16 ⟨2026, 6, 1⟩ .ja .ja .ja [2_000, 1_000] 10_000 = some .ja := by decide
+/-- Nutzen und Deckel allein genügen nicht: Offene Angemessenheit oder fehlender Ausnahmefall. -/
+example : beitragSteht16 ⟨2026, 6, 1⟩ .ja .ja .offen [2_000] 10_000 = some .offen := by decide
+example : beitragSteht16 ⟨2026, 6, 1⟩ .ja .nein .ja [2_000] 10_000 = some .nein := by decide
+example : beitragSteht16 ⟨2026, 6, 1⟩ .offen .ja .ja [2_000] 10_000 = some .offen := by decide
+example : beitragSteht16 ⟨2026, 6, 1⟩ .nein .ja .ja [] 10_000 = some .nein := by decide
+example : beitragSteht16 ⟨2017, 3, 9⟩ .ja .ja .ja [] 10_000 = none := by decide
 
 /-- Die Erhaltungsvergütung übersteigt nie den Durchschnitt und nie die tatsächlichen Kosten. -/
-theorem verguetung_gedeckelt (stichtag : Datum) (t d v : Nat) (h : erhaltungsVerguetung stichtag t d = some v) : v ≤ t ∧ v ≤ d := by
+theorem ktnstrg_verguetung_gedeckelt (stichtag : Datum) (t d v : Nat) (h : erhaltungsVerguetung stichtag t d = some v) : v ≤ t ∧ v ≤ d := by
   unfold erhaltungsVerguetung at h
   split at h
   · simp at h
@@ -308,7 +319,7 @@ example : erhaltungsVerguetung ⟨2026, 6, 1⟩ 500 700 = some 500 := by decide
 example : erhaltungsVerguetung ⟨2016, 6, 1⟩ 500 700 = none := by decide
 
 /-- Anwendung des Deckels auf einen Fall. -/
-example : (700 : Nat) ≤ 900 ∧ (700 : Nat) ≤ 700 := verguetung_gedeckelt ⟨2026, 6, 1⟩ 900 700 700 (by decide)
+example : (700 : Nat) ≤ 900 ∧ (700 : Nat) ≤ 700 := ktnstrg_verguetung_gedeckelt ⟨2026, 6, 1⟩ 900 700 700 (by decide)
 
 /-! ## Beispiele -/
 
@@ -319,9 +330,13 @@ example : radwegGemeinde ⟨2026, 6, 1⟩ true none 90 = none := by decide +kern
 example : radwegGemeinde ⟨2016, 1, 1⟩ false none 90 = none := by decide
 example : haltestelleGemeinde ⟨2023, 7, 1⟩ none 90 = some 45 := by decide +kernel
 example : haltestelleGemeinde ⟨2023, 6, 30⟩ none 90 = none := by decide
-example : gehwegZahltGemeinde ⟨2026, 6, 1⟩ true = some .ja := by decide
-example : gehwegZahltGemeinde ⟨2026, 6, 1⟩ false = some .offen := by decide
-example : gehwegZahltGemeinde ⟨2022, 6, 1⟩ true = none := by decide
+example : gehwegZahltGemeinde ⟨2026, 6, 1⟩ false false true = some .ja := by decide
+/-- Radverkehrsweg, Ortsgebiet oder fehlendes Verlangen: Abs 5 entscheidet nichts. -/
+example : gehwegZahltGemeinde ⟨2026, 6, 1⟩ true false true = some .offen := by decide
+example : gehwegZahltGemeinde ⟨2026, 6, 1⟩ false true true = some .offen := by decide
+example : gehwegZahltGemeinde ⟨2026, 6, 1⟩ false false false = some .offen := by decide
+example : gehwegZahltGemeinde ⟨2023, 7, 1⟩ false false true = some .ja := by decide
+example : gehwegZahltGemeinde ⟨2022, 6, 1⟩ false false true = none := by decide
 example : radwegErhaltung ⟨2026, 6, 1⟩ true = some .nachVereinbarung := by decide
 example : radwegErhaltung ⟨2026, 6, 1⟩ false = some .gemeinde := by decide
 example : radwegErhaltung ⟨2022, 6, 1⟩ true = some .gemeinde := by decide
@@ -335,8 +350,11 @@ example : ortsMehrkostenGemeinde ⟨2023, 6, 30⟩ true 100 = none := by decide
 example : landesbeitragAlt ⟨2023, 6, 30⟩ 50 100 = some true := by decide
 example : landesbeitragAlt ⟨2023, 6, 30⟩ 51 100 = some false := by decide
 example : landesbeitragAlt ⟨2023, 7, 1⟩ 50 100 = none := by decide
-example : sonderausfuehrungGemeinde ⟨2026, 6, 1⟩ 100 = some 100 := by decide
-example : sonderausfuehrungGemeinde ⟨2023, 6, 30⟩ 100 = none := by decide
+example : sonderausfuehrungGemeinde ⟨2026, 6, 1⟩ true .ja 100 = some (some 100) := by decide
+example : sonderausfuehrungGemeinde ⟨2026, 6, 1⟩ false .ja 100 = some none := by decide
+example : sonderausfuehrungGemeinde ⟨2026, 6, 1⟩ true .offen 100 = some none := by decide
+example : sonderausfuehrungGemeinde ⟨2023, 7, 1⟩ true .ja 100 = some (some 100) := by decide
+example : sonderausfuehrungGemeinde ⟨2023, 6, 30⟩ true .ja 100 = none := by decide
 example : beleuchtungLand ⟨2026, 6, 1⟩ .ja 100 = some 50 := by decide +kernel
 example : beleuchtungLand ⟨2026, 6, 1⟩ .nein 100 = some 0 := by decide
 example : beleuchtungLand ⟨2026, 6, 1⟩ .offen 100 = none := by decide

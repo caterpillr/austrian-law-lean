@@ -37,6 +37,10 @@ Abgefragt am 28. 12. 2026 (‚Oö. LVBG §49‘ bei Justiz und VwGH, nur Rechtss
 * „bis zur Vollendung des 40. Lebensjahres“: Am 40. Geburtstag besteht der Anspruch nicht mehr.
 * Abs 2 sagt, wann die Arbeitskraft gänzlich beansprucht ist, je nach Abschnitt des Alters. Für Abs 1a ist die gänzliche
   Beanspruchung eine Wertung.
+* Abs 2 Z 2 („wegen Schulunfähigkeit … entweder von der allgemeinen Schulpflicht befreit ist oder ständiger persönlicher Hilfe und
+  Pflege bedarf“): Die Schulunfähigkeit steht vor ‚entweder‘ und gilt nach dem Satzbau für beide Alternativen. **Gegenlesart:** sie
+  begründet nur die Befreiung, ein schulpflichtiges, ständig pflegebedürftiges Kind genügt auch ohne sie. Wo beide Lesarten
+  auseinandergehen, sagt das Modell `offen`.
 * Abs 4 (Meldung binnen zwei Wochen): Der Fristlauf beginnt mit dem Wegfall. Welche Regel ein Fristende am Wochenende oder
   Feiertag verschiebt, sagt das Gesetz nicht; sie ist Eingabe (`regel`, etwa Art 5 EuFrÜb oder § 903 ABGB).
 
@@ -68,11 +72,18 @@ inductive Lebensphase where
   /-- Z 3: nach Vollendung der Schulpflicht; dauernd bettlägerig oder ständig pflegebedürftig. -/
   | nachSchulpflicht (bettlaegerig staendigePflege : Wertung)
 
+/-- § 49 Abs 2 Z 2 in zwei Lesarten: ‚wegen Schulunfähigkeit‘ gilt für beide Alternativen, oder nur für die Befreiung. Wo sie
+auseinandergehen, ist das Ergebnis `offen`. -/
+def waehrendPflicht (schulunfaehig befreit staendigePflege : Wertung) : Wertung :=
+  let beide := Wertung.und schulunfaehig (Wertung.oder befreit staendigePflege)
+  let nurBefreiung := Wertung.oder (Wertung.und schulunfaehig befreit) staendigePflege
+  if beide = nurBefreiung then beide else .offen
+
 /-- § 49 Abs 2: gänzliche Beanspruchung der Arbeitskraft.
 @key 10000420/p49/abs2 -/
 def gaenzlichBeansprucht : Lebensphase → Wertung
   | .vorSchulpflicht p => p
-  | .waehrendSchulpflicht u b p => Wertung.und u (Wertung.oder b p)
+  | .waehrendSchulpflicht u b p => waehrendPflicht u b p
   | .nachSchulpflicht b p => Wertung.oder b p
 
 /-- Ob das Kind am Tag `tag` das 40. Lebensjahr noch nicht vollendet hat. -/
@@ -140,11 +151,12 @@ def vorzeitigBeendbar (antrag grundWeg haerte keineInteressen : Wertung) : Wertu
 /-- Muster: ein Kind, 8 Jahre alt, in der Schulpflicht, schulunfähig und befreit. -/
 def musterPhase : Lebensphase := .waehrendSchulpflicht .ja .ja .nein
 
-/-- **Die Phasen:** nur Schulunfähigkeit reicht nicht, Befreiung oder Pflege dazu; nach der Schulpflicht reicht eines der beiden. -/
-theorem phasen :
+/-- **Die Phasen:** nur Schulunfähigkeit reicht nicht, Befreiung oder Pflege dazu (ohne Schulunfähigkeit, aber mit Pflege offen); nach der Schulpflicht reicht eines der beiden. -/
+theorem karenzpflege_phasen :
     gaenzlichBeansprucht (.vorSchulpflicht .ja) = .ja ∧ gaenzlichBeansprucht (.vorSchulpflicht .nein) = .nein ∧
     gaenzlichBeansprucht musterPhase = .ja ∧ gaenzlichBeansprucht (.waehrendSchulpflicht .ja .nein .nein) = .nein ∧
-    gaenzlichBeansprucht (.waehrendSchulpflicht .nein .ja .ja) = .nein ∧
+    gaenzlichBeansprucht (.waehrendSchulpflicht .nein .ja .ja) = .offen ∧
+    gaenzlichBeansprucht (.waehrendSchulpflicht .nein .ja .nein) = .nein ∧
     gaenzlichBeansprucht (.nachSchulpflicht .nein .ja) = .ja ∧ gaenzlichBeansprucht (.nachSchulpflicht .nein .nein) = .nein := by
   decide
 
@@ -174,7 +186,7 @@ theorem nahe_stufe_drei :
     anspruchAngehoerige ⟨2012, 7, 1⟩ .ja .eingetragenerPartner 4 .ja .ja = some .ja := by decide
 
 /-- **Der Stufe nach:** was mit Stufe `s` zusteht, steht auch mit jeder höheren zu. -/
-theorem stufe_monoton (t : Datum) (a w : Wertung) (x : Angehoeriger) (h b : Wertung) (s s' : Nat) (hs : s ≤ s')
+theorem pflegestufe_monoton_ooe (t : Datum) (a w : Wertung) (x : Angehoeriger) (h b : Wertung) (s s' : Nat) (hs : s ≤ s')
     (hz : anspruchAngehoerige t a x s h b = some w) (hw : w = .ja) : anspruchAngehoerige t a x s' h b = some .ja := by
   unfold anspruchAngehoerige at hz ⊢
   subst hw
@@ -189,10 +201,10 @@ theorem stufe_monoton (t : Datum) (a w : Wertung) (x : Angehoeriger) (h b : Wert
       cases a <;> cases h' : nahe t x <;> simp_all [Wertung.und]
 
 example : anspruchAngehoerige ⟨2026, 1, 1⟩ .ja .ehegatte 5 .ja .ja = some .ja :=
-  stufe_monoton _ _ .ja _ _ _ 3 5 (by omega) (by decide) rfl
+  pflegestufe_monoton_ooe _ _ .ja _ _ _ 3 5 (by omega) (by decide) rfl
 
 /-- **Antrag zwei Monate davor**, zum Beispiel für den 1. September 2027 bis 1. Juli 2027 (Donnerstag). -/
-theorem antragsfrist :
+theorem karenzpflege_antragsfrist :
     antragFristgerecht ⟨2027, 7, 1⟩ ⟨2027, 9, 1⟩ = some .ja ∧
     antragFristgerecht ⟨2027, 7, 2⟩ ⟨2027, 9, 1⟩ = some .nein ∧
     antragFristgerecht ⟨2027, 8, 1⟩ ⟨2027, 10, 1⟩ = some .offen := by decide +kernel
@@ -200,7 +212,7 @@ theorem antragsfrist :
 /-- **Meldung binnen zwei Wochen:** Wegfall am Montag, 1. März 2027: rechtzeitig am 15. März, verspätet am 16. März. Wegfall am
 Samstag, 6. März: Das Ende am Samstag, 20. März, rückt nach Art 5 EuFrÜb auf Montag, 22. März; nach § 903 ABGB (Samstag ist
 Werktag) bleibt es stehen. -/
-theorem meldefrist :
+theorem karenzpflege_meldefrist :
     meldungRechtzeitig .art5 ⟨2027, 3, 1⟩ ⟨2027, 3, 15⟩ = some .ja ∧
     meldungRechtzeitig .art5 ⟨2027, 3, 1⟩ ⟨2027, 3, 16⟩ = some .nein ∧
     meldungRechtzeitig .art5 ⟨2027, 3, 6⟩ ⟨2027, 3, 22⟩ = some .ja ∧

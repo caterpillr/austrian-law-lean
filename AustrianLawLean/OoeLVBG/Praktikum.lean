@@ -74,7 +74,7 @@ def aufnehmbar (stichtag : Datum) (universitaet : Wertung) (monate : Nat) : Opti
   else some (Wertung.und universitaet (Wertung.und (Wertung.ofBool (decide (monate ≤ 9))) .offen))
 
 /-- Universitätsabschluss und höchstens neun Monate, sonst ausgeschlossen. -/
-theorem aufnahme_grenzen :
+theorem praktikum_aufnahme_grenzen :
     aufnehmbar ⟨2026, 1, 1⟩ .ja 9 = some .offen ∧ aufnehmbar ⟨2026, 1, 1⟩ .ja 10 = some .nein ∧
     aufnehmbar ⟨2026, 1, 1⟩ .nein 6 = some .nein ∧ aufnehmbar ⟨2005, 5, 31⟩ .ja 6 = none := by decide
 
@@ -127,7 +127,7 @@ def urlaubTage (stichtag : Datum) (karenziert : Bool) (begonnenMonate : Nat) : O
 
 /-- Zwei Tage je begonnenem Monat in den ersten vier, danach 20; vom vierten auf den fünften Monat springt der Anspruch von 8 auf
 20. -/
-theorem urlaub_grenzen :
+theorem praktikum_urlaub_grenzen :
     urlaubTage ⟨2026, 1, 1⟩ false 1 = some 2 ∧ urlaubTage ⟨2026, 1, 1⟩ false 4 = some 8 ∧
     urlaubTage ⟨2026, 1, 1⟩ false 5 = some 20 ∧ urlaubTage ⟨2026, 1, 1⟩ true 5 = none := by decide
 
@@ -169,7 +169,7 @@ def anrechnungBeiWiederantritt (karenziert : Bool) (monate : Nat) : Option Nat :
   if karenziert then some monate else none
 
 /-- Acht Monate Praktikum zählen für Karenzierte voll; für andere sagt Abs 6 nichts. -/
-theorem anrechnung_beispiel :
+theorem praktikum_anrechnung_beispiel :
     anrechnungBeiWiederantritt true 8 = some 8 ∧ anrechnungBeiWiederantritt false 8 = none := by decide
 
 /-- Wer erklärt. -/

@@ -110,6 +110,7 @@ import AustrianLawLean.KtnBStG.Anzeige
 import AustrianLawLean.KtnBStG.Totenbeschau
 import AustrianLawLean.StmkLBG.Totenbeschau
 import AustrianLawLean.OoeLVBG.KarenzurlaubPflege
+import AustrianLawLean.KKJHG.Pflege
 
 /-!
 # Meldepflichten im Überblick: die Zeilen der Übersichtsseite
@@ -954,5 +955,9 @@ theorem fischen_jahreslizenz_tir :
 theorem arbeit_karenz_pflege_ooe :
     OoeLVBG.KarenzurlaubPflege.meldungRechtzeitig .art5 ⟨2027, 3, 1⟩ ⟨2027, 3, 15⟩ = some .ja ∧
     OoeLVBG.KarenzurlaubPflege.meldungRechtzeitig .art5 ⟨2027, 3, 1⟩ ⟨2027, 3, 16⟩ = some .nein := by decide +kernel
+
+/-- Kärnten: Die Übernahme eines Pflegekindes auf Grund der Bewilligung ist unverzüglich anzuzeigen (§ 27 Abs 6 K-KJHG). -/
+theorem kind_pflegekind_anzeige_ktn :
+    KKJHG.Pflege.uebernahmeAnzeige true ⟨2027, 1, 4⟩ = some .unverzueglich := by decide +kernel
 
 end AustrianLawLean.Meldepflichten.Uebersicht

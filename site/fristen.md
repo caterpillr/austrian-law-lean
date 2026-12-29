@@ -460,6 +460,8 @@ oder Zulagen können dann lange vor drei Jahren verloren sein.
 | Belästigung wegen des Geschlechts: Ansprüche bei Gericht geltend machen | 1 Jahr | Belästigung (Beginn nicht genannt) | nicht sicher, früher handeln | Der Anspruch geht verloren | [§ 15 GlBG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40151377/NOR40151377.html) · [Modell](AustrianLawLean/GlBG/Fristen.lean) |
 | Kündigung oder Entlassung wegen des Geschlechts (nach § 12 Abs 7 GlBG): bei Gericht anfechten | 14 Tage | Zugang der Kündigung | nicht sicher, früher handeln | Die Kündigung kann nicht mehr angefochten werden | [§ 15 GlBG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40151377/NOR40151377.html) · [Modell](AustrianLawLean/GlBG/Fristen.lean) |
 | Salzburger Landesdienst (Vertragsbedienstete): Pflegekarenz von mehr als drei Monaten für ein Kind mit Behinderung oder Angehörige ab Pflegestufe 3 beantragen (bis 30. Juni 2027) | 2 Monate | rückwärts vom gewollten Beginn | nicht sicher, früher handeln | Das Gesetz nennt keine Folge; ob der gewünschte Beginn bleibt, ist offen | [§ 38 L-VBG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40020227/LSB40020227.html) · [Modell](AustrianLawLean/SbgLVBG/Karenz.lean) |
+| Oberösterreichischer Landesdienst (Vertragsbedienstete): Karenzurlaub zur Pflege eines behinderten Kindes oder naher Angehöriger ab Pflegestufe 3 beantragen | 2 Monate | rückwärts vom gewollten Beginn | nicht sicher, früher handeln | Das Gesetz nennt keine Folge; ob der gewünschte Beginn bleibt, ist offen | [§ 49 Oö. LVBG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40011662/LOO40011662.html) · [Modell](AustrianLawLean/OoeLVBG/KarenzurlaubPflege.lean) |
+| Oberösterreichischer Landesdienst (Vertragsbedienstete): eine Freistellung gegen gekürzte Bezüge (Freijahr) ansuchen | 3 Monate | rückwärts vom gewollten Beginn | nicht sicher, früher handeln | Das Gesetz nennt keine Folge; ob der gewünschte Beginn bleibt, ist offen | [§ 25b Oö. LVBG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40015967/LOO40015967.html) · [Modell](AustrianLawLean/OoeLVBG/Freijahr.lean) |
 
 * **Kündigung anfechten:** Die zwei Wochen gelten, wenn der Betriebsrat geschwiegen oder zugestimmt hat, und auch, wenn es keinen gibt,
   obwohl einer zu wählen wäre ([§ 107 ArbVG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40123098/NOR40123098.html)). Hat er widersprochen, verlangen Sie sofort, dass er anfechtet; tut er
@@ -518,6 +520,9 @@ oder Zulagen können dann lange vor drei Jahren verloren sein.
   gerechtfertigt werden und Sie müssen am Tag nach seinem Wegfall antreten, spätestens am zwölften Arbeitstag, sonst gilt die
   Zulassung nicht mehr. Unterbrechen oder früher beenden Sie die Praxis, muss die schriftliche Erklärung spätestens zehn Arbeitstage
   vorher beim Gericht eingebracht sein ([§ 3 RPG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12034228/NOR12034228.html), [§ 14](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12039977/NOR12039977.html) · [Modell](AustrianLawLean/RPG/Dauer.lean)).
+* **Verwaltungspraktikum im Land Oberösterreich:** Wollen Sie es früher beenden, geben Sie das spätestens zehn Arbeitstage vor dem
+  gewünschten Ende schriftlich bekannt; in der Probezeit gilt das nicht. Was bei späterer Bekanntgabe geschieht, sagt das Gesetz nicht
+  ([§ 72c Oö. LVBG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40000936/LOO40000936.html) · [Modell](AustrianLawLean/OoeLVBG/Praktikum.lean)).
 
 **Beispiel:** Ihr Urlaubsjahr endete am 31. Dezember 2024. Am Donnerstag, 31. Dezember 2026, ist der Urlaub noch nicht verjährt, am
 1. Jänner 2027 schon.

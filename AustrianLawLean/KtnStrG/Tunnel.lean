@@ -31,11 +31,10 @@ VwGH-Rechtssätze, RIS-Normsuche vom 28. 12. 2026: `LStG Krnt 2017` § 63a 0 Tre
 
 ## Nicht modelliert
 
-* § 63a Abs 2 (Zweckbindung), Abs 7 (Sicherung und Protokoll), Abs 8 (Erkennbarmachung), Abs 9 (Übertragung an Dritte).
+* § 63a Abs 7 (Sicherung und Protokoll), Abs 8 (Erkennbarmachung), Abs 9 (Übertragung an Dritte).
 * Datenschutzrecht außerhalb des § 63a (DSGVO, DSG).
 
 Zuordnung der übrigen Stellen:
-* @nicht-modelliert 20000303/p63a/abs2: Zweckbindung ohne eigene Rechnung
 * @nicht-modelliert 20000303/p63a/abs7: Sicherungs- und Protokollpflicht ohne Zahl
 * @nicht-modelliert 20000303/p63a/abs8: Erkennbarmachung durch geeignete Maßnahmen
 * @nicht-modelliert 20000303/p63a/abs9: Übertragung an Dritte mit Gewährleistungspflichten
@@ -88,21 +87,25 @@ def speicherung (stichtag : Datum) (minuten : Nat) (verarbeitet : Bool) (nochErf
       | .nein => if minuten ≤ fristMinuten then .offen else .loeschen
       | .offen => .offen)
 
-/-- **§ 63a Abs 4 Satz 2:** Darf der Erhalter die Aufzeichnung ansehen oder sonst verarbeiten? Nur, wenn anzunehmen ist, dass eine
-    Gefahrensituation besteht.
+/-- **§ 63a Abs 2 und 4 Satz 2:** Darf der Erhalter die Aufzeichnung ansehen oder sonst verarbeiten? Nur, wenn anzunehmen ist, dass
+    eine Gefahrensituation besteht, die Überwachung nach Abs 1 erlaubt ist (`ueberwachenErlaubt`) und die Verarbeitung dem Zweck des
+    Abs 1 dient.
+    @key 20000303/p63a/abs2
     @key 20000303/p63a/abs4 -/
-def aufzeichnungVerarbeiten (stichtag : Datum) (gefahrAnzunehmen : Wertung) : Option Wertung :=
-  if Datum.lt stichtag abJuli2023 then none else some gefahrAnzunehmen
+def aufzeichnungVerarbeiten (stichtag : Datum) (landesstrasse : Bool) (erforderlich gefahrAnzunehmen zweckDesAbs1 : Wertung) :
+    Option Wertung :=
+  (ueberwachenErlaubt stichtag landesstrasse erforderlich).map fun erlaubt => und erlaubt (und gefahrAnzunehmen zweckDesAbs1)
 
 /-- **§ 63a Abs 4 Satz 1:** Die Echtzeitüberwachung ist jederzeit erlaubt, soweit die Überwachung nach Abs 1 erlaubt ist. -/
 def echtzeit (stichtag : Datum) (landesstrasse : Bool) (erforderlich : Wertung) : Option Wertung :=
   ueberwachenErlaubt stichtag landesstrasse erforderlich
 
-/-- **§ 63a Abs 5:** Dürfen Daten den Einsatzdiensten übermittelt werden? Nur, wenn im Tunnel eine Gefahrensituation besteht; bloße
-    Annahme reicht nach dem Wortlaut nicht (vgl. Abs 4).
+/-- **§ 63a Abs 5:** Dürfen die Daten den Einsatzdiensten übermittelt werden? Abs 5 erlaubt es, wenn im Tunnel eine
+    Gefahrensituation besteht und die Überwachung nach Abs 1 erlaubt ist; ohne Gefahrensituation sagt Abs 5 nichts (`offen`).
     @key 20000303/p63a/abs5 -/
-def anEinsatzdienste (stichtag : Datum) (gefahrBesteht : Wertung) : Option Wertung :=
-  if Datum.lt stichtag abJuli2023 then none else some gefahrBesteht
+def anEinsatzdienste (stichtag : Datum) (landesstrasse : Bool) (erforderlich gefahrBesteht : Wertung) : Option Wertung :=
+  (ueberwachenErlaubt stichtag landesstrasse erforderlich).map fun erlaubt =>
+    und erlaubt (if gefahrBesteht = .ja then .ja else .offen)
 
 /-! ## Sätze -/
 
@@ -137,10 +140,16 @@ example : speicherung ⟨2026, 6, 1⟩ (72 * 60 + 1) true .nein = some .loeschen
 example : speicherung ⟨2026, 6, 1⟩ 60 true .offen = some .offen := by decide
 example : speicherung ⟨2026, 6, 1⟩ 100000 true .offen = some .offen := by decide
 example : speicherung ⟨2023, 6, 30⟩ 0 false .ja = none := by decide
-example : aufzeichnungVerarbeiten ⟨2026, 6, 1⟩ .nein = some .nein := by decide
-example : aufzeichnungVerarbeiten ⟨2023, 6, 30⟩ .ja = none := by decide
+example : aufzeichnungVerarbeiten ⟨2026, 6, 1⟩ true .ja .ja .ja = some .ja := by decide
+example : aufzeichnungVerarbeiten ⟨2026, 6, 1⟩ true .ja .nein .ja = some .nein := by decide
+example : aufzeichnungVerarbeiten ⟨2026, 6, 1⟩ true .ja .ja .nein = some .nein := by decide
+example : aufzeichnungVerarbeiten ⟨2026, 6, 1⟩ true .nein .ja .ja = some .nein := by decide
+example : aufzeichnungVerarbeiten ⟨2026, 6, 1⟩ false .ja .ja .ja = some .offen := by decide
+example : aufzeichnungVerarbeiten ⟨2023, 6, 30⟩ true .ja .ja .ja = none := by decide
 example : echtzeit ⟨2026, 6, 1⟩ true .ja = some .ja := by decide
-example : anEinsatzdienste ⟨2026, 6, 1⟩ .ja = some .ja := by decide
-example : anEinsatzdienste ⟨2023, 6, 30⟩ .ja = none := by decide
+example : anEinsatzdienste ⟨2026, 6, 1⟩ true .ja .ja = some .ja := by decide
+example : anEinsatzdienste ⟨2026, 6, 1⟩ true .ja .nein = some .offen := by decide
+example : anEinsatzdienste ⟨2026, 6, 1⟩ true .nein .ja = some .nein := by decide
+example : anEinsatzdienste ⟨2023, 6, 30⟩ true .ja .ja = none := by decide
 
 end AustrianLawLean.KtnStrG.Tunnel

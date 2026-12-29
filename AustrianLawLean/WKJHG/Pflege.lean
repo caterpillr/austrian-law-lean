@@ -67,8 +67,10 @@ Besichtigung von Räumlichkeiten zuzulassen.“
   oder Z 4, für Verwandte wie für vorübergehende Betreuung.
 * **Teil des Tages.** § 38 Abs 1 nimmt nur ‚vorübergehende Betreuungen‘ aus; ob Betreuung für einen Teil des Tages (etwa
   durch Nachbarn oder die Tagesbetreuung nach § 45, die nach § 45 Abs 2 eigene Bewilligungen kennt) eine Pflege im Sinne des
-  § 44a ist, sagt der Text nicht; das Modell gibt dort `offen`.
+  § 44a ist, sagt der Text nicht; das Modell gibt dort `offen` (bei der Frage nach dem Pflegeverhältnis und nach der Bewilligung).
 * **§ 41 Abs 5** (Altersunterschied) und die Ausnahme für das Kindeswohl sind Wertungen; eine Zahl nennt das Gesetz nicht.
+  Die Ausnahmen sind nur „möglich“: Passt der Altersunterschied nicht und erfordert das Kindeswohl eine Ausnahme, sagt das Modell
+  `offen`, nicht `ja`. **Gegenlesart:** die Behörde müsse sie dann gewähren.
 * **§ 44a Abs 3** verweist auf § 41 Abs 3 bis 5 und befreit von der Ausbildung nach § 43 Abs 1.
 
 ## Rechtsprechung
@@ -91,7 +93,7 @@ solche hat, braucht keine neue, das prüft das Modell nicht.
 * **Die Ausbildung** ist bei Verwandten- und Naheverhältnispflege nicht verlangt, bei der Krisenpflege schon
   (`krise_braucht_ausbildung`).
 * **Ein feststehender Ausschlussumstand** nach § 41 Abs 4 führt zu „nein“, auch wenn die übrige Eignung offen ist
-  (`ausschluss_schlaegt_offen`).
+  (`wkjhg_ausschluss_schlaegt_offen`).
 
 ## Nicht modelliert
 
@@ -102,7 +104,7 @@ solche hat, braucht keine neue, das prüft das Modell nicht.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 38, 41, 44a WKJHG 2013 | `verwandte_ohne_bewilligung`, `krise_braucht_ausbildung`, `ausschluss_schlaegt_offen`
+-- Modultabelle: §§ 38, 41, 44a WKJHG 2013 | `verwandte_ohne_bewilligung`, `krise_braucht_ausbildung`, `wkjhg_ausschluss_schlaegt_offen`
 
 namespace AustrianLawLean.WKJHG.Pflege
 
@@ -134,12 +136,21 @@ def pflegekind (b : Betreuung) (tag : Datum) : Option Bool :=
   if tag.lt giltAb then none
   else some (!b.elternOderBetraute && !vollendetAmAnfang b.geburt tag 18)
 
-/-- § 38 Abs 1 Satz 3: Ist die Betreuung ein Pflegeverhältnis? -/
+/-- § 39 Z 2 und Z 3: Verwandtenpflege setzt Verwandtschaft bis zum dritten Grad voraus, die Pflege mit besonderem
+    Naheverhältnis schließt sie aus. Nur bei voller Erziehung geprüft, weil die Art nur dort etwas bedeutet. -/
+def artUnmoeglich (b : Betreuung) : Bool :=
+  b.volleErziehung && ((b.art == .verwandte && !b.verwandtBisDrittenGrad)
+    || (b.art == .naheverhaeltnis && b.verwandtBisDrittenGrad))
+
+/-- § 38 Abs 1 Satz 3: Ist die Betreuung ein Pflegeverhältnis? Außerhalb der vollen Erziehung ist offen, ob Betreuung für einen
+    Teil des Tages Pflege ist. `none` vor dem Geltungsbeginn und bei einer Art, die § 39 ausschließt (`artUnmoeglich`). -/
 def pflegeverhaeltnis (b : Betreuung) (tag : Datum) : Option Wertung :=
-  (pflegekind b tag).map fun p =>
+  if artUnmoeglich b then none
+  else (pflegekind b tag).map fun p =>
     let ausnahme := b.volleErziehung && (b.art == .verwandte || b.art == .krise)
     und (ofBool p)
-      (oder (ofBool ausnahme) (und (ofBool (!b.verwandtBisDrittenGrad)) (nicht b.voruebergehend)))
+      (und (oder (ofBool ausnahme) (und (ofBool (!b.verwandtBisDrittenGrad)) (nicht b.voruebergehend)))
+        (if b.teilDesTages && !b.volleErziehung then .offen else .ja))
 
 /-- § 44a Abs 1: Braucht die private Pflege eine bescheidmäßige Bewilligung? -/
 def bewilligungErforderlich (b : Betreuung) (tag : Datum) : Option Wertung :=
@@ -172,11 +183,13 @@ structure Eignung where
 def ausschluss (e : Eignung) : Wertung :=
   oder e.gesundheit (oder e.verurteilung (oder e.betreuungsmaengel e.sonstige))
 
-/-- § 41 Abs 3 bis 5: Eignung. `ohneAusbildung` steht für Verwandte, Naheverhältnis und die private Pflege. -/
+/-- § 41 Abs 3 bis 5: Eignung. `ohneAusbildung` steht für Verwandte, Naheverhältnis und die private Pflege. Passt der
+    Altersunterschied nicht, sind Ausnahmen nach Abs 5 Satz 2 nur „möglich“ (Ermessen): Kommt eine in Betracht, ist das Ergebnis
+    höchstens `offen`. -/
 def geeignetOhneAusbildung (ohneAusbildung : Bool) (e : Eignung) : Wertung :=
   und e.vermittlungsVoraussetzungen
     (und (ofBool (ohneAusbildung || e.ausbildung))
-      (und e.faehigkeiten (und (nicht (ausschluss e)) (oder e.altersunterschied e.altersausnahme))))
+      (und e.faehigkeiten (und (nicht (ausschluss e)) (oder e.altersunterschied (und e.altersausnahme .offen)))))
 
 /-- § 41 Abs 3: Eignung in der vollen Erziehung; Verwandte (§ 39 Z 2) und Naheverhältnis (§ 39 Z 3) brauchen keine Ausbildung. -/
 def geeignetVolleErziehung (art : Art) (e : Eignung) (tag : Datum) : Option Wertung :=
@@ -217,7 +230,7 @@ theorem krise_braucht_ausbildung (e : Eignung) (tag : Datum) (h : tag.lt giltAb 
   cases e.vermittlungsVoraussetzungen <;> rfl
 
 /-- Ein feststehender Ausschlussumstand entscheidet. -/
-theorem ausschluss_schlaegt_offen (ohne : Bool) (e : Eignung) (h : ausschluss e = .ja) :
+theorem wkjhg_ausschluss_schlaegt_offen (ohne : Bool) (e : Eignung) (h : ausschluss e = .ja) :
     geeignetOhneAusbildung ohne e = .nein := by
   unfold geeignetOhneAusbildung
   rw [h]
@@ -256,6 +269,21 @@ example : pflegeverhaeltnis { musterBetreuung with verwandtBisDrittenGrad := tru
 example : pflegeverhaeltnis { musterBetreuung with voruebergehend := .ja, volleErziehung := true, art := .krise }
     ⟨2027, 1, 4⟩ = some .ja := by decide +kernel
 example : pflegeverhaeltnis { musterBetreuung with voruebergehend := .ja } ⟨2027, 1, 4⟩ = some .nein := by decide +kernel
+example : pflegeverhaeltnis { musterBetreuung with teilDesTages := true } ⟨2027, 1, 4⟩ = some .offen := by decide +kernel
+example : pflegeverhaeltnis { musterBetreuung with teilDesTages := true, voruebergehend := .ja } ⟨2027, 1, 4⟩ = some .nein := by
+  decide +kernel
+example : pflegeverhaeltnis { musterBetreuung with volleErziehung := true, art := .verwandte } ⟨2027, 1, 4⟩ = none := by
+  decide +kernel
+example : pflegeverhaeltnis
+    { musterBetreuung with volleErziehung := true, art := .naheverhaeltnis, verwandtBisDrittenGrad := true } ⟨2027, 1, 4⟩ = none := by
+  decide +kernel
+example : pflegeverhaeltnis { musterBetreuung with teilDesTages := true, volleErziehung := true, art := .krise }
+    ⟨2027, 1, 4⟩ = some .ja := by decide +kernel
+-- Die Ausnahme gilt nur in der vollen Erziehung.
+example : pflegeverhaeltnis { musterBetreuung with verwandtBisDrittenGrad := true, art := .verwandte } ⟨2027, 1, 4⟩ = some .nein := by
+  decide +kernel
+example : pflegeverhaeltnis { musterBetreuung with voruebergehend := .ja, volleErziehung := true } ⟨2027, 1, 4⟩ = some .nein := by
+  decide +kernel
 example : pflegekind musterBetreuung ⟨2037, 3, 1⟩ = some false := by decide +kernel
 example : pflegekind musterBetreuung ⟨2037, 2, 28⟩ = some true := by decide +kernel
 example : geeignetVolleErziehung .krise { musterEignung with ausbildung := false } ⟨2027, 1, 4⟩ = some .nein :=
@@ -263,11 +291,11 @@ example : geeignetVolleErziehung .krise { musterEignung with ausbildung := false
 example : geeignetVolleErziehung .verwandte { musterEignung with ausbildung := false } ⟨2027, 1, 4⟩ = some .ja := by decide
 example : geeignetVolleErziehung .allgemein { musterEignung with ausbildung := false } ⟨2027, 1, 4⟩ = some .nein := by decide
 example : geeignetPrivat { musterEignung with ausbildung := false } ⟨2027, 1, 4⟩ = some .ja := by decide
-example : geeignetPrivat { musterEignung with altersunterschied := .nein, altersausnahme := .ja } ⟨2027, 1, 4⟩ = some .ja := by
+example : geeignetPrivat { musterEignung with altersunterschied := .nein, altersausnahme := .ja } ⟨2027, 1, 4⟩ = some .offen := by
   decide
 example : geeignetPrivat { musterEignung with altersunterschied := .nein } ⟨2027, 1, 4⟩ = some .nein := by decide
 example : geeignetOhneAusbildung true { musterEignung with faehigkeiten := .offen, verurteilung := .ja } = .nein :=
-  ausschluss_schlaegt_offen _ _ (by decide)
+  wkjhg_ausschluss_schlaegt_offen _ _ (by decide)
 example : zuWiderrufen .nein ⟨2027, 1, 4⟩ = some .ja := by decide
 example : zuWiderrufen .ja ⟨2027, 1, 4⟩ = some .nein := by decide
 example : anhoerung ⟨2017, 1, 4⟩ ⟨2027, 1, 4⟩ = some .persoenlich := by decide +kernel

@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.Fristende
+import AustrianLawLean.Grundlagen.GrundverkehrFrist
 
 /-!
 # Kärntner Straßengesetz 2017: Einreihung von Gemeindestraßen und Feststellung der Öffentlichkeit (§§ 4, 60)
@@ -32,6 +33,12 @@ Zu § 4 `LStG Krnt 2017`: 0 Treffer. Die Rechtsprechung zum Vorgänger (`LStG Kr
 
 Die Funktionen nehmen den Tag, an dem die Frist zu laufen beginnt, und sagen vor dem 10. 3. 2017 `none`; `auflageAusreichend` und `abloeseVerlangbar` kennen keinen Tag.
 
+## Lesarten
+
+* **§ 2 Abs 1 COVID-19-VwBG:** „Die Zeit vom 22. März 2020 bis zum Ablauf des 30. April 2020 wird nicht eingerechnet“ in
+  Entscheidungsfristen (Z 2), und „Im Anwendungsbereich der Z 2 verlängert sich die jeweilige Entscheidungsfrist um sechs Wochen“.
+  Ob die sechs Wochen zur nicht eingerechneten Zeit hinzukommen, lässt das Modell offen: Bis zum weitesten Ende sagt es `offen`.
+
 ## Befunde
 
 * **Der Bescheid über die Öffentlichkeit muss längstens sechs Monate nach Einlangen des Antrags erlassen werden
@@ -40,8 +47,9 @@ Die Funktionen nehmen den Tag, an dem die Frist zu laufen beginnt, und sagen vor
 
 ## Nicht modelliert
 
-* Die Unterbrechung und Hemmung von Fristen durch die COVID-19-Gesetzgebung 2020 ist nicht gerechnet; Fristen, die in diese Zeit fallen,
-  können anders enden.
+* Die Unterbrechung und Hemmung von Fristen durch die COVID-19-Gesetzgebung 2020 ist nur bei der Entscheidungsfrist des § 60 Abs 1
+  (§ 2 Abs 1 Z 2 und Schlussteil COVID-19-VwBG, `NOR40222503`) berücksichtigt, und dort nur als `offen`; die übrigen Fristen dieses
+  Moduls sind keine Entscheidungsfristen und bleiben ungeprüft.
 * § 4 Abs 2, 5 und 6 (Darstellung, Übermittlung, Verordnung über die Form), Abs 3 im Übrigen (Kundmachung, Vorschläge).
 * § 60 Abs 2 Satz 3 und 4 (Bemessung der Entschädigung nach § 37, Streit um das Eigentum), Abs 3 (wer die Ablöse trägt).
 * Was bei Versäumnis der Behörde geschieht (Säumnisbeschwerde nach dem VwGVG): § 60 sagt dazu nichts.
@@ -93,11 +101,18 @@ def stellungnahmeFristgerecht (uebermittelt tag : Datum) : Option Wertung :=
   else some (rechtzeitigMitOderOhneVerschiebung (Datum.plusMonate uebermittelt 3) tag)
 
 /-- **§ 60 Abs 1 Satz 2:** Wird der Bescheid am Tag `erlassen` noch binnen sechs Monaten nach Einlangen des Antrags erlassen? Das ist
-    die äußerste Grenze; ‚ohne unnötigen Aufschub‘ verlangt mehr und ist nicht gerechnet.
+    die äußerste Grenze; ‚ohne unnötigen Aufschub‘ verlangt mehr und ist nicht gerechnet. Berührt die Frist den Zeitraum vom 22. März
+    bis 30. April 2020 (§ 2 Abs 1 Z 2 COVID-19-VwBG), ist ein sonst verspäteter Bescheid `offen`, solange er noch in der um diese Zeit
+    und um sechs Wochen verlängerten Frist liegt.
     @key 20000303/p60/abs1/satz2 -/
 def bescheidInHoechstfrist (einlangen erlassen : Datum) : Option Wertung :=
   if Datum.lt einlangen ab2017 then none
-  else some (rechtzeitigMitOderOhneVerschiebung (Datum.plusMonate einlangen 6) erlassen)
+  else
+    let ende := Datum.plusMonate einlangen 6
+    -- Nichteinrechnung und Verlängerung um sechs Wochen zusammen; ob beides gilt, lässt das Modell offen (weiteste Spanne).
+    let spaet := Grundlagen.GrundverkehrFrist.verlaengertEntscheidung einlangen (Grundlagen.GrundverkehrFrist.verlaengertAntrag einlangen ende)
+    some (Grundlagen.GrundverkehrFrist.offenBis (rechtzeitigMitOderOhneVerschiebung ende erlassen)
+      (Grundlagen.GrundverkehrFrist.beruehrt2020 einlangen ende) (Grundlagen.GrundverkehrFrist.endeMitOderOhne spaet) erlassen)
 
 /-- **§ 60 Abs 4:** Ist die Privatstraße mit Öffentlichkeitscharakter am Tag `tag` noch binnen eines Jahres nach Rechtskraft
     eingereiht?
@@ -136,6 +151,15 @@ theorem bescheid_zwei_tage_spaeter : bescheidInHoechstfrist ⟨2026, 6, 1⟩ ⟨
 theorem keine_abloese_ohne_feststellung (e : Bool) : abloeseVerlangbar false e = false := rfl
 
 /-! ## Beispiele -/
+
+/-- Antrag am 1. Dezember 2019, sechs Monate bis 1. Juni 2020: am 9. Juni 2020 wegen des Frühjahrs 2020 offen, nicht verspätet; am
+    Jahresende 2020 verspätet. -/
+example : bescheidInHoechstfrist ⟨2019, 12, 1⟩ ⟨2020, 6, 9⟩ = some .offen := by decide +kernel
+example : bescheidInHoechstfrist ⟨2019, 12, 1⟩ ⟨2020, 12, 31⟩ = some .nein := by decide +kernel
+/-- Fristende vor dem 22. März 2020: keine Verlängerung. -/
+example : bescheidInHoechstfrist ⟨2019, 9, 1⟩ ⟨2020, 3, 9⟩ = some .nein := by decide +kernel
+-- Erster Geltungstag.
+example : bescheidInHoechstfrist ⟨2017, 3, 10⟩ ⟨2017, 9, 1⟩ = some .ja := by decide +kernel
 
 example : ueberpruefungFristgerecht ⟨2021, 4, 1⟩ ⟨2022, 4, 1⟩ = some .ja := by decide +kernel
 example : ueberpruefungFristgerecht ⟨2021, 4, 1⟩ ⟨2022, 4, 5⟩ = some .nein := by decide +kernel

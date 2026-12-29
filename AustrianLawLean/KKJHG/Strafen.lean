@@ -58,7 +58,7 @@ den Wortlaut der Z 1.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 66 K-KJHG | `zehntausend_nur_z_2_5_6`, `strengere_strafe_geht_vor`
+-- Modultabelle: § 66 K-KJHG | `zehntausend_nur_z_2_5_6`, `kkjhg_strengere_strafe_geht_vor`
 
 namespace AustrianLawLean.KKJHG.Strafen
 
@@ -103,7 +103,7 @@ theorem zehntausend_nur_z_2_5_6 (u : Uebertretung) (tattag : Datum) (h : tattag.
   cases u <;> simp [hoechststrafe, h, ziffer]
 
 /-- Bei strengerer Strafdrohung anderswo ist § 66 nicht anzuwenden. -/
-theorem strengere_strafe_geht_vor (u : Uebertretung) (tattag : Datum) : hoechststrafe u true tattag = none := by
+theorem kkjhg_strengere_strafe_geht_vor (u : Uebertretung) (tattag : Datum) : hoechststrafe u true tattag = none := by
   simp [hoechststrafe]
 
 /-! ## Beispiele -/
@@ -112,7 +112,7 @@ example : hoechststrafe .adoptionsvermittlung false ⟨2027, 1, 4⟩ = some 1000
 example : hoechststrafe .pflegekindOhneBewilligung false ⟨2027, 1, 4⟩ = some 750000 := by decide
 example : hoechststrafe .ferienlager false ⟨2017, 2, 4⟩ = some 750000 := by decide
 example : hoechststrafe .ferienlager false ⟨2017, 2, 3⟩ = none := by decide
-example : hoechststrafe .geheimhaltung true ⟨2027, 1, 4⟩ = none := strengere_strafe_geht_vor _ _
+example : hoechststrafe .geheimhaltung true ⟨2027, 1, 4⟩ = none := kkjhg_strengere_strafe_geht_vor _ _
 example : (hoechststrafe .behinderungEignung false ⟨2027, 1, 4⟩ = some (10000 * 100)) :=
   (zehntausend_nur_z_2_5_6 _ _ (by decide)).mpr (Or.inl rfl)
 example : entgeltVerfaellt .pflegeplatzVermittlung = true ∧ entgeltVerfaellt .adoptionsvermittlung = true
