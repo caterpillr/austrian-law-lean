@@ -49,6 +49,7 @@ Die Abfrage nach dem Gesetzestitel (Vwgh, Lvwg, Vfgh) ergab keinen Rechtssatz zu
 
 Keine Rechtsauskunft. Siehe README.
 -/
+-- Modultabelle: §§ 14 und 16 Bgld. Umwelthaftungsgesetz (zeitlicher Anwendungsbereich, Strafrahmen, Gerichtsvorbehalt) | `BgldUHG.Anwendung.anwendung`, `BgldUHG.Anwendung.strafe`
 
 namespace AustrianLawLean.BgldUHG.Anwendung
 

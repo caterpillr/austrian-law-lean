@@ -1048,6 +1048,7 @@ import AustrianLawLean.BgldStrG.Baulast
 import AustrianLawLean.BgldStrG.Benuetzung
 import AustrianLawLean.BgldStrG.Enteignung
 import AustrianLawLean.BgldStrG.Gueterweg
+import AustrianLawLean.BgldUHG.Anwendung
 import AustrianLawLean.BgldVergRSG.Gebuehren
 import AustrianLawLean.BgldVergRSG.Nachpruefung
 import AustrianLawLean.BgldVolksabstG.Abstimmung
@@ -2738,6 +2739,7 @@ import AustrianLawLean.Fragen.Testament
 import AustrianLawLean.Fragen.TestamentZerstoerung
 import AustrianLawLean.Fragen.Teuerungszuschuesse
 import AustrianLawLean.Fragen.TeureMedikamenteImSpital
+import AustrianLawLean.Fragen.TiermehlG
 import AustrianLawLean.Fragen.Tierrecht
 import AustrianLawLean.Fragen.Tiertransport
 import AustrianLawLean.Fragen.Tierversuche
@@ -2754,6 +2756,7 @@ import AustrianLawLean.Fragen.Tourismusabgaben
 import AustrianLawLean.Fragen.UebergangArbeitslosigkeitPension
 import AustrianLawLean.Fragen.Umgruendung
 import AustrianLawLean.Fragen.UmlaufvermoegenAllaussagen
+import AustrianLawLean.Fragen.UmwelthaftungLaender
 import AustrianLawLean.Fragen.Umweltinformation
 import AustrianLawLean.Fragen.Unfall
 import AustrianLawLean.Fragen.Unfallversicherung
@@ -5432,6 +5435,7 @@ import AustrianLawLean.StmkTanzG.Anerkennung
 import AustrianLawLean.StmkTanzG.Betrieb
 import AustrianLawLean.StmkTanzG.Bewilligung
 import AustrianLawLean.StmkTanzG.Fortbetrieb
+import AustrianLawLean.StmkUHG.Anwendung
 import AustrianLawLean.StmkVAG.Anzeige
 import AustrianLawLean.StmkVAG.Betrieb
 import AustrianLawLean.StmkVAG.Geltung
@@ -5785,6 +5789,9 @@ import AustrianLawLean.TGVG.Erwerber
 import AustrianLawLean.TGVG.Fristen
 import AustrianLawLean.TGVG.Geltung
 import AustrianLawLean.TGVG.Pflichten
+import AustrianLawLean.TiermehlG.Geltung
+import AustrianLawLean.TiermehlG.Strafen
+import AustrianLawLean.TiermehlG.Verfuetterung
 import AustrianLawLean.TilgG.Anschluss
 import AustrianLawLean.TilgG.Auskunft
 import AustrianLawLean.TilgG.Tilgungsfrist
@@ -6223,6 +6230,7 @@ import AustrianLawLean.UmgrStG.UebertragungUndGruendung
 import AustrianLawLean.UmgrStG.Umwandlung
 import AustrianLawLean.UmgrStG.Verschmelzung
 import AustrianLawLean.UmgrStG.Zusammenschluss
+import AustrianLawLean.Umwelthaftung.Anwendung
 import AustrianLawLean.UmwG.Ablauf
 import AustrianLawLean.UmwG.Errichtung
 import AustrianLawLean.UmwG.Uebergang

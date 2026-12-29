@@ -80,6 +80,7 @@ des Stmk. UHG, nicht die Übergangsregel.
 
 Keine Rechtsauskunft. Siehe README.
 -/
+-- Modultabelle: Gemeinsame Übergangsregel und Strafrahmen beider Umwelthaftungsgesetze | `Umwelthaftung.hoechstbetrag_stufen`
 
 namespace AustrianLawLean.Umwelthaftung
 

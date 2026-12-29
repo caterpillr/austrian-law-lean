@@ -50,6 +50,7 @@ Keine Entscheidung zu § 15 oder § 17 Stmk. UHG gefunden (siehe Umwelthaftung/A
 
 Keine Rechtsauskunft. Siehe README.
 -/
+-- Modultabelle: §§ 15, 17 bis 19 Stmk. Umwelthaftungsgesetz (zeitlicher Anwendungsbereich, Strafrahmen, Gerichtsvorbehalt) | `StmkUHG.Anwendung.anwendung`, `StmkUHG.Anwendung.strafe`
 
 namespace AustrianLawLean.StmkUHG.Anwendung
 
