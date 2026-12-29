@@ -1,7 +1,6 @@
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.GrundverkehrFrist
-import AustrianLawLean.BekenntnisgemeinschaftenG.Rechtspersoenlichkeit
 
 /-!
 # Gesetzliche Anerkennung von Religionsgesellschaften (Gesetz RGBl. Nr. 68/1874, Gesetzesnummer 10009173): §§ 1, 5, 10, 11
@@ -34,16 +33,15 @@ Rechtsprechung (Quelle, kein weiterer Rechtssatz): Der VwGH 2016-04-27, 2013/10/
 der Voraussetzungen komme eine Anerkennung grundsätzlich in Betracht. Der VfGH hat Anerkennungsbescheide und die Frage des Islam
 behandelt (E 1. Dezember 2010, VfSlg. 19240, im VwGH-Rechtssatz zitiert). Ein Vorabentscheidungsersuchen (EU-Register EU 2021/0003,
 EuGH-Zahl C-372/21, VwGH Ro 2020/10/0018, 1. Juni 2021, ECLI:AT:VWGH:2021:RO2020100018.J01) betrifft die Vereinbarkeit der
-Anerkennung als Voraussetzung für Subventionen mit Art 56 AEUV; eine Entscheidung haben wir nicht gelesen. Es steht als Spannung
-offen und ist nicht im Modell entschieden.
+Anerkennung als Voraussetzung für Subventionen mit Art 56 AEUV. Die späteren Entscheidungen (VwGH 25. April 2023,
+Ro 2020/10/0018) sind nicht gelesen; die Frage betrifft Subventionen und ist nicht modelliert.
 
 Lesarten des Modells:
 * **Merkmale des § 1 Z 1** sind vier Wertungen (Religionslehre, Gottesdienst, Verfassung, Benennung); sie werden mit „und“ verbunden,
   weil der Text jedes Merkmal gleichermaßen verlangt.
-* **§ 1 Z 2** verlangt wenigstens eine Cultusgemeinde; die Zahl ist eine Tatsache (`0` heißt nein).
 * **§ 1 Einleitung** gilt nur für ein bisher nicht anerkanntes Bekenntnis (Eingabe `neu`); für ein schon anerkanntes ist die Anerkennung nach diesem Paragraphen `nein`.
 * **§ 1 Z 2** verlangt, dass die Errichtung und der Bestand einer Cultusgemeinde „gesichert ist“. Das ist eine Wertung (Eingabe `cultusgemeinde`), kein Zählwert: Eine schon bestehende Gemeinde ist nicht verlangt.
-* **Die Einwendungsfrist** (§ 11 Satz 3): 30 Tage ab der Anzeige. Die Anzeige ist der Tag des Einlangens bei der Behörde (Eingabe). Der Tag der Anzeige zählt nicht mit; das Ende ist der Tag 30 danach. Ob ein Ende auf einem freien Tag rückt, ist offen (Lesart, `GrundverkehrFrist.endeMitOderOhne`; § 33 Abs 2 AVG oder Art 5 EuFrÜb, nicht entschieden). Fällt die Frist in die Zeit vom 22. März bis 30. April 2020, ist das Ergebnis `offen`: Ob die Frühjahrshemmung eine Entscheidungsfrist (§ 2 COVID-19-VwBG) oder eine Frist im anhängigen Verfahren (§ 1) betrifft, ist nicht entschieden.
+* **Die Einwendungsfrist** (§ 11 Satz 3): 30 Tage ab der Anzeige. Die Anzeige ist der Tag des Einlangens bei der Behörde (Eingabe). Der Tag der Anzeige zählt nicht mit; das Ende ist der Tag 30 danach. Ob ein Ende auf einem freien Tag rückt, ist offen (Lesart, `GrundverkehrFrist.endeMitOderOhne`; § 33 Abs 2 AVG oder Art 5 EuFrÜb, nicht entschieden). Berührt die Frist die Zeit vom 22. März bis 30. April 2020, ist offen, ob die Frühjahrshemmung sie als Entscheidungsfrist (§ 2 COVID-19-VwBG) oder als Frist im anhängigen Verfahren (§ 1) erfasst: Bis zum spätesten so verlängerten Ende ist das Ergebnis `offen` (`GrundverkehrFrist.leistungsfristAnhaengig`).
 * **Ohne fristgerechte Einwendung** (Eingabe: nur eine innerhalb der Frist erhobene Einwendung zählt) steht die Anstellung frei, sobald die Frist abgelaufen ist. Während der Frist ist das Ergebnis offen, weil die
   Behörde noch einwenden kann.
 * **Eine Einwendung mit Berufung**: Wird der Berufung nicht Folge gegeben, darf die Anstellung nicht stattfinden (`nein`). Wird die
@@ -54,7 +52,7 @@ Lesarten des Modells:
 ## Geltungsbeginn
 
 Das Gesetz gilt seit der Kundmachung im Mai 1874 (RGBl. Nr. 68/1874; das RIS führt die Gesamtfassung ab 27. Mai 1874). Die Fristen
-sind Behördenfristen des geltenden Verfahrensrechts, die Zeitrechnung nach dem Datummodul. Für Fristen, die in die Zeit vom 22. März bis 30. April 2020 fallen, ist das Ergebnis offen (siehe Lesarten).
+sind Behördenfristen des geltenden Verfahrensrechts, die Zeitrechnung nach dem Datummodul. Zu Fristen, die das Frühjahr 2020 berühren, siehe Lesarten.
 
 ## Nicht modelliert
 
@@ -64,7 +62,7 @@ sind Behördenfristen des geltenden Verfahrensrechts, die Zeitrechnung nach dem 
 * **§ 3** (Zugehörigkeit nach der Verfassung), **§ 4** (Genehmigung der Cultusgemeinden und Bezirke), **§ 6** (Statute), **§ 7** (Beitrittserklärung vor der politischen Behörde, mit der Wirkung eines Austritts), **§ 8** (Mitglieder), **§ 9** (Vorstand): Organisations- und Verfahrensregeln ohne Rechtsfolge, die mit
   Eingaben gerechnet würde; die Zuständigkeit des Ministers zur Bestätigung (§ 9 Satz 3) ist nicht modelliert.
 * **§ 5 Satz 1** (hinreichende Mittel für die Cultusgemeinde): Wertung, die der Aufrufer mitbringt; keine Rechenregel im Text.
-* **§ 10 zur Anstellung auch bei mehr als einer Gemeinde**, § 11 Satz 5 (Bestätigung durch den Minister): nicht modelliert.
+* **§ 11 Satz 6** (Bestätigung durch den Minister bei mehr als einer Gemeinde): nicht modelliert.
 * **§ 12** (Entfernung des Seelsorgers, Ersatz durch die Regierung): Verfahrensregel mit Wertungen (verbrecherische oder strafbare
   Handlungen, Gefährdung der öffentlichen Ordnung); nicht modelliert.
 * **§ 13** (Vereinigung mehrerer Cultusgemeinden), **§ 14** (staatlicher Beistand bei Umlagen), **§ 15** (Aufsicht und Zwangsmittel): nicht
@@ -116,13 +114,13 @@ def seelsorgerBedingungErfuellt (staatsbuerger gymnasium : Bool) (vorwurfsfrei :
 /-- § 11 Satz 3 bis 5: Ergebnis für den Tag `heute` nach der Anzeige am Tag `anzeige`. Die Frist ist 30 Tage nach der Anzeige, als
 Behördenfrist (`GrundverkehrFrist.behoerdenfrist`). Ohne fristgerechte Einwendung: `offen` während der Frist, danach `ja`
 (nur ‚keine Einwendung steht entgegen‘). Mit einer Einwendung: `nein`, wenn die Berufung abgewiesen ist, sonst `offen`.
-In der Zeit vom 22. März bis 30. April 2020 ist das Ergebnis `offen` (Lesart nicht entschieden, siehe Kopf). -/
+Berührt die Frist das Frühjahr 2020, bleibt es bis zum spätesten verlängerten Ende `offen` (siehe Kopf). -/
 def anstellungFrei (anzeige heute : Datum) (einwendung berufungAbgewiesen : Bool) : Wertung.Wertung :=
   if einwendung then
     (if berufungAbgewiesen then .nein else .offen)
-  else if GrundverkehrFrist.beruehrt2020 anzeige (anzeige.plusTage 30) then .offen
   else
-    match GrundverkehrFrist.behoerdenfrist anzeige (anzeige.plusTage 30) heute with
+    match GrundverkehrFrist.leistungsfristAnhaengig anzeige (anzeige.plusTage 30) (GrundverkehrFrist.covidNeubeginn.plusTage 30)
+      heute with
     | .ja => .offen
     | .nein => .ja
     | .offen => .offen
@@ -134,10 +132,11 @@ theorem anerkennung_ja_braucht_b11 (neu : Bool) (m : Merkmale1) (c b : Wertung.W
   unfold anerkennung at h
   cases hp : paragraph1 neu m c <;> cases b <;> simp_all [Wertung.Wertung.und]
 
-/-- Ohne Cultusgemeinde (Wertung `nein`) ist das Ergebnis `nein`, auch wenn alle Merkmale bejaht und § 11 offen ist (§ 1 Z 2). -/
-theorem und_nein_rechts (x : Wertung.Wertung) : Wertung.Wertung.und x .nein = .nein := by
+/-- Hilfssatz: eine Konjunktion mit `nein` ist `nein`. -/
+private theorem und_nein_rechts (x : Wertung.Wertung) : Wertung.Wertung.und x .nein = .nein := by
   cases x <;> rfl
 
+/-- Ohne Cultusgemeinde (Wertung `nein`) ist das Ergebnis `nein`, auch wenn alle Merkmale bejaht und § 11 offen ist (§ 1 Z 2). -/
 theorem anerkennung_ohne_cultusgemeinde (neu : Bool) (m : Merkmale1) (b : Wertung.Wertung) : anerkennung neu m .nein b = .nein := by
   cases neu
   · rfl
@@ -168,9 +167,10 @@ example :
   decide
 
 /-- Frühjahrshemmung 2020: Anzeige am 10. März 2020, rechnerisches Ende am 9. April 2020. Die Frist fällt in die Zeit vom 22. März bis
-30. April 2020; das Ergebnis bleibt bis zur Klärung der Lesart `offen` (am 11. und am 12. Mai 2020). -/
-example : anstellungFrei ⟨2020, 3, 10⟩ ⟨2020, 5, 11⟩ false false = .offen ∧ anstellungFrei ⟨2020, 3, 10⟩ ⟨2020, 5, 12⟩ false false = .offen := by
-  decide
+30. April 2020: bis zum spätesten verlängerten Ende (2. Juni 2020) `offen`, danach ohne Einwendung frei. -/
+example : anstellungFrei ⟨2020, 3, 10⟩ ⟨2020, 5, 12⟩ false false = .offen ∧ anstellungFrei ⟨2020, 3, 10⟩ ⟨2020, 6, 2⟩ false false = .offen
+    ∧ anstellungFrei ⟨2020, 3, 10⟩ ⟨2020, 6, 3⟩ false false = .ja := by
+  decide +kernel
 
 /-- Beispiele § 5 Satz 2 und § 10. -/
 example :

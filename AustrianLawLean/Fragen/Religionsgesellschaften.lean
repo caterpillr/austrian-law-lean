@@ -32,10 +32,11 @@ theorem frage_grundeinstellung_offen :
     voraussetzungen11 ⟨2026, 12, 29⟩ ⟨⟨240, 120, 60⟩, ⟨false, 0, 0⟩, 18000, 9000000, true⟩ .offen .ja = .offen := by
   decide
 
-/-- **Frage:** Ein Mitglied erklärt seinen Austritt aus einer religiösen Bekenntnisgemeinschaft schriftlich gegenüber der Gemeinschaft, nicht vor der Bezirksverwaltungsbehörde.
+/-- **Frage:** Ein religionsmündiges, selbst erklärungsberechtigtes Mitglied erklärt seinen Austritt aus einer religiösen Bekenntnisgemeinschaft schriftlich gegenüber der Gemeinschaft, nicht vor der Bezirksverwaltungsbehörde.
 Ist der Austritt damit wirksam?
-    **Antwort:** Offen. § 8 Abs 1 nennt „jedenfalls“ die Erklärung vor der Bezirksverwaltungsbehörde. Andere Wege schließt der Text nicht aus, und er regelt
-    sie nicht. Ob dieser Weg genügt, ist deshalb nicht entschieden. Eine Erklärung vor der Behörde ist dagegen ein Austritt (`austrittVorBVB true = .ja`). -/
+    **Antwort:** Offen. § 8 Abs 1 nennt „jedenfalls“ die Erklärung vor der Bezirksverwaltungsbehörde. Andere Wege regeln die Statuten
+    (§ 4 Abs 1 Z 4); sie sind nicht geprüft. Eine Erklärung vor der Behörde durch eine erklärungsberechtigte Person ist dagegen
+    ein Austritt (`austrittVorBVB true = .ja`). -/
 theorem frage_austritt_gegenueber_gemeinschaft :
     austrittVorBVB false = .offen ∧ austrittVorBVB true = .ja := by
   decide
@@ -57,12 +58,13 @@ theorem frage_seelsorge_ohne_einwendung :
     anstellungFrei ⟨2026, 3, 2⟩ ⟨2026, 4, 1⟩ false false = .offen ∧ anstellungFrei ⟨2026, 3, 2⟩ ⟨2026, 4, 2⟩ false false = .ja := by
   decide
 
-/-- **Frage:** Die Anzeige ist am 10. März 2020 eingelangt. Darf die Seelsorgerin am 11. Mai 2020 angestellt werden, wenn keine Einwendung erhoben wurde?
+/-- **Frage:** Die Anzeige ist am 10. März 2020 eingelangt. Darf die Seelsorgerin am 12. Mai 2020 angestellt werden, wenn keine Einwendung erhoben wurde?
     **Antwort:** Offen. Die Frist fällt in die Zeit vom 22. März bis 30. April 2020. Ob die Frühjahrshemmung eine Entscheidungsfrist (§ 2 COVID-19-VwBG) oder eine
-    Frist im anhängigen Verfahren (§ 1) betrifft, ist nicht entschieden und führt zu verschiedenen Enden. Das Modell gibt deshalb für diesen Zeitraum nichts an, das ein „ja“ wäre. -/
+    Frist im anhängigen Verfahren (§ 1) betrifft, ist nicht entschieden und führt zu verschiedenen Enden; das späteste ist der
+    2. Juni 2020. Ab dem 3. Juni 2020 steht ohne Einwendung nichts im Wege. -/
 theorem frage_seelsorge_fruehjahr_2020 :
-    anstellungFrei ⟨2020, 3, 10⟩ ⟨2020, 5, 11⟩ false false = .offen ∧ anstellungFrei ⟨2020, 3, 10⟩ ⟨2020, 5, 12⟩ false false = .offen := by
-  decide
+    anstellungFrei ⟨2020, 3, 10⟩ ⟨2020, 5, 12⟩ false false = .offen ∧ anstellungFrei ⟨2020, 3, 10⟩ ⟨2020, 6, 3⟩ false false = .ja := by
+  decide +kernel
 
 /-- **Frage:** Eine Cultusgemeinde will einen Seelsorger anstellen, der österreichischer Staatsbürger ist, aber kein Gymnasium abgeschlossen hat. Ist das möglich?
     **Antwort:** Nein. Nach § 10 darf nur angestellt werden, wer Staatsbürger ist und das Gymnasialstudium vollendet hat; mit beiden ist nur diese Bedingung erfüllt,

@@ -17,7 +17,7 @@ Zitate (wörtlich, RIS):
   gemeinnützige und mildtätige Zwecke zählen, verwendet werden.“
 * **§ 11a Abs 1 Z 2:** „die Religionsgesellschaft durch mindestens ein Jahr keine handlungsfähigen statutengemäß vertretungsbefugten Organe für den staatlichen Bereich besitzt“.
 * **§ 8 Abs 1:** „Die Beendigung der Mitgliedschaft zu einer religiösen Bekenntnisgemeinschaft erfolgt jedenfalls durch die Erklärung des Austrittes vor der Bezirksverwaltungsbehörde.“
-* **§ 5 Abs 1:** „hat den Erwerb der Rechtspersönlichkeit zu versagen, wenn“ und „2. die Statuten dem § 4 nicht entsprechen.“ (Z 1 wie oben, Wertung „notwendig“.)
+* **§ 5 Abs 1:** „hat den Erwerb der Rechtspersönlichkeit zu versagen, wenn“ und „2. die Statuten dem § 4 nicht entsprechen.“ (§ 5 Abs 1 Z 1 ist eine Wertung „notwendig“.)
 
 Rechtsprechung (Rechtssätze, die über den Wortlaut hinausgehen):
 * VwGH 2016-04-27, 2013/10/0256, ECLI:AT:VWGH:2016:2013100256.X05 (zu § 11 Z 1 lit d, Rechtssatz): Die bloße Berufung auf eine Zahl von
@@ -36,7 +36,8 @@ Lesarten des Modells:
 * **„Davon 10 Jahre in organisierter Form“** (lit a): als zwei Mindestdauern in Österreich gelesen, nicht als Teilmenge geprüft.
 * **Jahresfrist** (§ 9 Abs 2 Z 2, § 11a Abs 1 Z 2): Jahrestag des Beginns der Organlosigkeit; ein 29. Februar wird zum 28. Februar
   (Klemmregel des Datummoduls). Ist die Organlosigkeit unterbrochen, zählt die Frist ab der neuen Unterbrechung.
-* **Die Austrittserklärung** (§ 8 Abs 1) ist nach „jedenfalls“ ein Weg, kein ausschließlicher: Andere Wege werden nicht ausgeschlossen.
+* **Die Austrittserklärung** (§ 8 Abs 1) ist nach „jedenfalls“ ein Weg, kein ausschließlicher: Andere Wege regeln die Statuten (§ 4 Abs 1 Z 4); sie sind nicht
+  geprüft. Wer erklären darf (Alter, Vertretung nach dem Gesetz über die religiöse Kindererziehung), ist nicht geprüft.
 * **Nachweis** (§ 11 Z 1 lit d letzter Satz): Die „andere geeignete Form“ gilt nur, wenn die Volkszählung den Nachweis nicht erlaubt; das Modell nimmt die Zahl als Eingabe und prüft den Nachweis nicht.
 * **Wertungen** (§ 11 Z 3 „positive Grundeinstellung“, Z 4 „keine gesetzwidrige Störung“, § 5 Abs 1 Z 1 „notwendig“) sind Wertungen
   und werden nicht entschieden: Sie kommen als Eingabe vom Aufrufer.
@@ -44,9 +45,10 @@ Lesarten des Modells:
 ## Geltungsbeginn
 
 Das Gesetz trat am Tag nach seiner Kundmachung in Kraft (§ 12 Abs 1; die Fassung ab 10. Jänner 1998 gilt für § 1 und § 3, wie das RIS sie ausweist).
-Die Fassung vom 19. August 2011 (§§ 5, 9, 11, 11a) und die Fassungen vom 1. Jänner 2014 (§ 2 Abs 1), 24. Mai 2013 (§ 12) und 27. Juli
-2021 (§§ 0, 11b, 12, Titel) sind unterschiedlich. Dieses Modul rechnet mit dem Wortlaut der Fassung, die am 29. Dezember 2026 gilt. Vor
-dem 19. August 2011 galten andere Zahlen in § 11 (Fassung 1998); das Modell rechnet sie nicht.
+Die Fassung vom 19. August 2011 (§§ 5, 9, 11, 11a) und dazu kommen Fassungen vom 1. Jänner 2014 (§ 2 Abs 1), 24. Mai 2013 (§ 12) und
+27. Juli 2021 (§§ 0, 11b, 12, Titel). Dieses Modul rechnet mit dem Wortlaut der Fassung, die am 29. Dezember 2026 gilt. Vor
+dem 19. August 2011 galt eine andere, nicht gelesene Fassung des § 11; das Modell rechnet sie nicht. Die Jahresfrist der §§ 9
+und 11a ist als materielle Frist ohne Verschiebung und ohne Hemmung im Frühjahr 2020 gerechnet (Lesart).
 
 ## Nicht modelliert
 
@@ -129,8 +131,8 @@ def organlosJahr (seit : Option Datum) (heute : Datum) : Wertung.Wertung :=
   | none => .nein
   | some s => if Datum.le (s.plusJahre 1) heute then .ja else .nein
 
-/-- § 8 Abs 1: Der Austritt erfolgt „jedenfalls“ durch Erklärung vor der Bezirksverwaltungsbehörde. Eine Erklärung dort ist
-ein Austritt (`ja`). Ohne sie bleibt es `offen`, weil „jedenfalls“ andere Wege nicht ausschließt. -/
+/-- § 8 Abs 1: Der Austritt erfolgt „jedenfalls“ durch Erklärung vor der Bezirksverwaltungsbehörde. Eine Erklärung dort durch
+eine erklärungsberechtigte Person (Alter und Vertretung nicht geprüft) ist ein Austritt (`ja`). Ohne sie bleibt es `offen`, weil „jedenfalls“ andere Wege nicht ausschließt. -/
 def austrittVorBVB (erklaerungVorBVB : Bool) : Wertung.Wertung :=
   if erklaerungVorBVB then .ja else .offen
 
@@ -156,7 +158,7 @@ theorem voraussetzungen11_ohne_zweck (s : Datum) (t : Tatsachen11) (z3 z4 : Wert
   unfold voraussetzungen11
   simp [hs, h]
 
-/-- Ohne Wertung „ja“ kein Ergebnis „ja“ (§ 11): `ja` setzt voraus, dass Z 3 und Z 4 bejaht sind und die Tatsachen gelten. -/
+/-- Ohne Wertung „ja“ kein Ergebnis „ja“ (§ 11): `ja` setzt voraus, dass Z 3 und Z 4 bejaht sind. -/
 theorem voraussetzungen11_ja_nur_mit_wertungen (s : Datum) (t : Tatsachen11) (z3 z4 : Wertung.Wertung)
     (h : voraussetzungen11 s t z3 z4 = .ja) : z3 = .ja ∧ z4 = .ja := by
   unfold voraussetzungen11 at h
