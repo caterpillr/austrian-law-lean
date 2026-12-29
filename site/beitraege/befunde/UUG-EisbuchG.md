@@ -1,0 +1,2 @@
+## Neu, noch nicht eingeordnet
+- **Die Anmeldefrist eines Edicts lässt sich nicht verlängern.** Das Eisenbahnbuchanlegungsgesetz lässt die Anmeldung bis zu dem Kalendertag zu, den das Edict nennt; eine Erstreckung gibt es nicht (§ 25 Abs 1). Ob ein Wochenendtag den Endpunkt verschiebt, sagt das Gesetz nicht; das Modell lässt es offen. **Ein schwerer Unfall im Bereich Schiene ist jedenfalls zu untersuchen**, schon bei einem Todesopfer innerhalb von 30 Tagen bei einer Zugkollision (§ 5 Abs 3, § 9 Abs 2); die Fassung ist die seit 23. 12. 2020.

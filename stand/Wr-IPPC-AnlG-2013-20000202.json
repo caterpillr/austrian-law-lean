@@ -1,0 +1,24 @@
+{
+  "land": "Wien",
+  "gesetzesnummer": "20000202",
+  "indizes": [
+    "50/10 Wiener Umweltschutzrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "Wr. IPPC-AnlG 2013",
+      "gesetzesnummer": "20000202",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LWI40015304",
+      "hash": "sha256:3cced7ffb97d396b83fed0876517311cc195c4bd941709487e32d7bb9cc24128",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/WrIPPC/Strafen.lean",
+        "AustrianLawLean/Fragen/AnlagenStrafen.lean"
+      ]
+    }
+  ]
+}

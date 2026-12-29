@@ -1,0 +1,38 @@
+{
+  "land": "Burgenland",
+  "gesetzesnummer": "20000607",
+  "indizes": [
+    "8060 IPPC-Anlagen, Seveso-II-Anlagen"
+  ],
+  "normen": [
+    {
+      "kurz": "Bgld. IAG",
+      "gesetzesnummer": "20000607",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "LBG40023575",
+      "hash": "sha256:0e62cce7566aba06f51b15a85c4b6385dffc9a513be2617785024abb700a5c84",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/BgldIPPC/Strafen.lean",
+        "AustrianLawLean/Fragen/AnlagenStrafen.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. IAG",
+      "gesetzesnummer": "20000607",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "LBG40028926",
+      "hash": "sha256:013a246d91d18e3bf02d8a9675627d24440234959e26121197eba6d4fbea3adc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/BgldIPPC/Strafen.lean"
+      ]
+    }
+  ]
+}

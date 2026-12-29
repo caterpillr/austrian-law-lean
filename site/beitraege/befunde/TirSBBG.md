@@ -1,0 +1,2 @@
+## Neu, noch nicht eingeordnet
+- **Tirol: Wer sich Heimhelferin, Fach-Sozialbetreuer oder Diplom-Sozialbetreuerin nennen will, muss mindestens 18 Jahre alt, persönlich und fachlich geeignet und vertrauenswürdig sein.** Diese Bedingungen allein genügen noch nicht, denn das Gesetz verlangt auch die Nachweise der Ausbildung (§§ 5, 8, 11 Tiroler SBBG). Die Ausbildungsverordnung verteilt die Theorie so, dass sich genau die 1 200, 600 und 1 800 Unterrichtseinheiten des Gesetzes ergeben.

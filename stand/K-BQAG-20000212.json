@@ -1,0 +1,65 @@
+{
+  "land": "Kärnten",
+  "gesetzesnummer": "20000212",
+  "indizes": [
+    "81 Regelung von Wirtschaftstätigkeiten"
+  ],
+  "normen": [
+    {
+      "kurz": "K-BQAG",
+      "gesetzesnummer": "20000212",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LKT40015068",
+      "hash": "sha256:2573b0eff471dd5b0db063c7f8e0e22c2ecbbf4762bb73b4bc9d0a1e5bf879dc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KBQAG/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "K-BQAG",
+      "gesetzesnummer": "20000212",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "12a",
+      "dokumentnummer": "LKT40012573",
+      "hash": "sha256:d18aba03b07dff17e37b360adbcb8ab01a236aa3f7b0f0d89f65d6717f09b744",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KBQAG/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "K-BQAG",
+      "gesetzesnummer": "20000212",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LKT40010612",
+      "hash": "sha256:1d7e89ea5ae37d02665342f789555549a8d0b9789d6f4db9ef54582a4f8cc91d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KBQAG/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "K-BQAG",
+      "gesetzesnummer": "20000212",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "16a",
+      "dokumentnummer": "LKT40012574",
+      "hash": "sha256:39c47da5c55f7bfc4fb9ebcf95e5094a25a7b3da64e2bb36d01752a8e3227603",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KBQAG/Fristen.lean"
+      ]
+    }
+  ]
+}
