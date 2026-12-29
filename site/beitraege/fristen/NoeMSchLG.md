@@ -1,0 +1,2 @@
+## Arbeit
+| Niederösterreich, Landesbedienstete: Beschäftigungsverbot nach der Geburt (bei Früh-, Mehrlings- oder Kaiserschnittgeburt mindestens 12 Wochen) | 8 Wochen, höchstens 16 Wochen | Geburt | rückt nicht | Kein Fristversäumnis: Arbeit ist in dieser Zeit verboten | [§ 4 NÖ MSchLG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40003717/LNO40003717.html) · [Modell](AustrianLawLean/NoeMSchLG/Mutterschutz.lean) |

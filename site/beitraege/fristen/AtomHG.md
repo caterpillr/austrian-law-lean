@@ -1,0 +1,2 @@
+## Schaden und Verjährung
+| Ersatz für einen Schaden durch ionisierende Strahlung nach dem Atomhaftungsgesetz geltend machen (spätestens 30 Jahre nach dem Schaden) | 3 Jahre | Kenntnis vom Schaden | nächster Werktag, der 24.12. zählt | Der Anspruch kann verjährt sein | [§ 20 AtomHG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12040244/NOR12040244.html) · [Modell](AustrianLawLean/AtomHG/Haftung.lean) |
