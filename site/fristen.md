@@ -266,6 +266,7 @@ Sie bis spätestens 31. Dezember 2027 ein Kinderschutzkonzept und eine Ansprechp
 | Bei Gericht Hinterlegtes wurde für den Bund eingezogen (Beschluss ab Mai 2011): Ersatz in Geld verlangen, wenn Sie Anspruch auf Ausfolgung hatten | 30 Jahre | Eintritt der Rechtskraft | nicht sicher, früher handeln | Der Anspruch ist verjährt | [§ 13 VEG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40124407/NOR40124407.html) · [Modell](AustrianLawLean/VEG/Einziehung.lean) |
 | Bei Gericht hinterlegte Sache nach Aufforderung abholen oder die Übersendung verlangen (Österreich) | 4 Wochen | Aufforderung des Gerichtsvorstehers | nicht sicher, früher handeln | Die Sache kann verwertet oder vernichtet werden, auch ohne Einziehung | [§ 15 VEG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40124409/NOR40124409.html) + [§ 17](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40124411/NOR40124411.html) · [Modell](AustrianLawLean/VEG/Einziehung.lean) |
 | Bei Gericht Hinterlegtes ausfolgen lassen, bevor der Bund es einzieht (Wert bis 10 000 Euro: 1 Jahr ab der Hinterlegung; darüber 5 Jahre) | 1 Jahr | Tag der Hinterlegung bei Gericht | nicht sicher, früher handeln | Der Bund kann es einziehen; dann bleibt meist nur Ersatz in Geld | [§ 7 VEG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40124401/NOR40124401.html) + [§ 8](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40124402/NOR40124402.html) · [Modell](AustrianLawLean/VEG/Einziehung.lean) |
+| Enteignung für eine Starkstromleitung: die Entschädigung vom Gericht feststellen lassen | 3 Monate | Erlassung des Bescheids über die Entschädigung; beim Bundesgesetz laut OGH erst nach Ende des Enteignungsverfahrens | nicht sicher, früher handeln | Das Gericht kann nicht mehr angerufen werden | [§ 20 StWG 1968](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40048277/NOR40048277.html) · [Modell](AustrianLawLean/StWG/Enteignung.lean) |
 
 * **Urteil in Ihrer Anwesenheit verkündet:** Waren beide Parteien dabei, muss die Berufung im Zivilprozess zuerst angemeldet werden: sofort
   oder binnen 14 Tagen ab Zustellung der Protokollsabschrift ([§ 461 Abs 2 ZPO](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40124567/NOR40124567.html)).
@@ -276,7 +277,8 @@ Sie bis spätestens 31. Dezember 2027 ein Kinderschutzkonzept und eine Ansprechp
   Versäumungs- und Anerkenntnisurteilen und in einigen weiteren Verfahren.
 * **Anwalt:** Die Berufung geht an ein höheres Gericht; dort brauchen Sie in der Regel eine Rechtsanwältin oder einen Rechtsanwalt, was
   Geld kostet ([§ 27 ZPO](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40106053/NOR40106053.html); in Arbeits- und Sozialsachen gelten andere Regeln).
-* Revision und Beschwerden an den Verfassungsgerichtshof haben eigene Fristen; sie sind hier nicht erfasst.
+* Die Revision an den Obersten Gerichtshof und Anträge an den Verfassungsgerichtshof nach dem Urteil haben eigene Regeln; sie sind hier nicht
+  erfasst. Die Fristen für Revision und Beschwerde gegen Entscheidungen der Verwaltungsgerichte stehen oben unter „Bescheide und Strafen“.
 * Manche Rekurse haben vier Wochen statt 14 Tage; das steht in [§ 521 ZPO](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40105052/NOR40105052.html).
 * **Exekution:** Beim Einspruch gegen eine vereinfacht bewilligte Exekution können Sie nur vorbringen, dass ein passender vollstreckbarer
   Titel fehlt oder nicht mit dem Antrag übereinstimmt ([§ 54c EO](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40234037/NOR40234037.html)). Im Exekutionsverfahren gibt es keine Pause im

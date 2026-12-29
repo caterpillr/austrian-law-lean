@@ -3,6 +3,7 @@ import AustrianLawLean.Grundlagen.WertungSchnittstelle
 import AustrianLawLean.AVG.Fristen
 import AustrianLawLean.AVG.Bescheid
 import AustrianLawLean.AVG.Erlassung
+import AustrianLawLean.BVG.Gemeinde
 
 
 /-!
@@ -104,6 +105,39 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.WertungSchnittstelle (Verfeinerbar Monoton)
 open AustrianLawLean.AVG.Fristen
 open AustrianLawLean.AVG.Erlassung (Pruefung)
+
+/-! ## Welches Rechtsmittel zuerst: Berufung in der Gemeinde oder Beschwerde (Art 118 Abs 4, 132 Abs 5 B-VG, § 63 Abs 1 AVG) -/
+
+/-- Das erste Rechtsmittel gegen einen Bescheid einer Verwaltungsbehörde. -/
+inductive ErstesRechtsmittel where
+  /-- Berufung im Instanzenzug der Gemeinde. -/
+  | berufung
+  /-- Beschwerde an das Verwaltungsgericht. -/
+  | beschwerde
+  /-- Nicht entscheidbar: Rechtsmittelbelehrung des Bescheides lesen. -/
+  | offen
+  deriving DecidableEq, Repr
+
+/-- Art 118 Abs 4 Satz 2 B-VG: Im eigenen Wirkungsbereich der Gemeinde gibt es einen zweistufigen Instanzenzug, den das Gesetz ausschließen kann; Art 132 Abs 5 B-VG: Beschwerde erst nach
+    seiner Erschöpfung. `eigenerWirkungsbereich`: Hat eine Gemeindebehörde in einer Angelegenheit des eigenen Wirkungsbereiches entschieden? `ausgeschlossen`: Hat der Bundes- oder Landesgesetzgeber
+    den Instanzenzug ausgeschlossen (nicht am Bescheid prüfbar außer über seine Belehrung)? Lesart: Außerhalb des eigenen Wirkungsbereiches der Gemeinde gibt es nach diesem Modell keine Berufung,
+    sondern sogleich die Beschwerde (Art 130 Abs 1 Z 1 B-VG). Besondere Instanzenzüge, etwa bei Selbstverwaltungskörpern, sind nicht berücksichtigt. -/
+def erstesRechtsmittel (eigenerWirkungsbereich ausgeschlossen : Wertung) : ErstesRechtsmittel :=
+  match Wertung.und eigenerWirkungsbereich (Wertung.nicht ausgeschlossen) with
+  | .ja => .berufung
+  | .nein => .beschwerde
+  | .offen => .offen
+
+/-- **Beispiele (alle Ausgänge):** Gemeinde in eigener Sache ohne Ausschluss: Berufung. Mit Ausschluss oder außerhalb des eigenen Wirkungsbereiches: Beschwerde. Offen, wenn die entscheidende Frage offen ist. -/
+theorem erstesRechtsmittel_beispiele :
+    erstesRechtsmittel .ja .nein = .berufung ∧ erstesRechtsmittel .ja .ja = .beschwerde ∧ erstesRechtsmittel .nein .nein = .beschwerde ∧
+    erstesRechtsmittel .nein .offen = .beschwerde ∧ erstesRechtsmittel .offen .ja = .beschwerde ∧ erstesRechtsmittel .offen .nein = .offen ∧
+    erstesRechtsmittel .ja .offen = .offen := by decide
+
+/-- **Satz:** Bei bekanntem Ausschluss stimmt das Ergebnis mit dem Instanzenzug des Art 118 Abs 4 (`BVG.Gemeinde.instanzenzug`) überein. -/
+theorem erstesRechtsmittel_wie_art118 (ausgeschlossen : Bool) :
+    (erstesRechtsmittel .ja (.ofBool ausgeschlossen) = .berufung ↔ BVG.Gemeinde.instanzenzug ausgeschlossen = .zweistufig) := by
+  cases ausgeschlossen <;> decide
 
 /-! ## § 63 AVG: Zulässigkeit, Inhalt, Verzicht und Frist -/
 

@@ -137,6 +137,7 @@
         "AustrianLawLean/Faelle/Lebensmittel.lean",
         "AustrianLawLean/KFG/Zulassungsbesitzer.lean",
         "AustrianLawLean/LMSVG/Verfolgung.lean",
+        "AustrianLawLean/StWG/Strafen.lean",
         "AustrianLawLean/VStG/Strafverfahren.lean"
       ],
       "historisch": [

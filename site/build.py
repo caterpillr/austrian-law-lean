@@ -299,6 +299,13 @@ DIAGRAMM_SEITEN = [
     ("site/oelunfall-diagramm.md", "diagramme/oelunfall.html"),
     ("site/fristlos-diagramm.md", "diagramme/fristlos.html"),
     ("site/polizeikontrolle-diagramm.md", "diagramme/polizeikontrolle.html"),
+    ("site/behoerde-diagramme.md", "diagramme/behoerde.html"),
+    ("site/strafzettel-diagramm.md", "diagramme/strafzettel.html"),
+    ("site/bescheid-diagramm.md", "diagramme/bescheid.html"),
+    ("site/hinterlegung-diagramm.md", "diagramme/hinterlegung.html"),
+    ("site/saeumnis-diagramm.md", "diagramme/saeumnis.html"),
+    ("site/finanzamt-diagramm.md", "diagramme/finanzamt.html"),
+    ("site/hoechstgericht-diagramm.md", "diagramme/hoechstgericht.html"),
     ("site/abfertigung-diagramm.md", "diagramme/abfertigung.html"),
     ("site/schwanger-arbeit-diagramm.md", "diagramme/schwanger-arbeit.html"),
     ("site/elternteilzeit-diagramm.md", "diagramme/elternteilzeit.html"),
@@ -1910,6 +1917,7 @@ def sortier_schluessel(titel: str) -> tuple:
 # deren Seite. Die Gruppen sind dieselben wie bei den Fällen.
 FRAGEN_ZU_DATEI = {"Wohnungseigentum": "Wohnungseigentum", "Mietrecht": "Miete"}
 FRAGEN_GRUPPE = {
+    "Starkstromwege": 4,  # AustrianLawLean/Fragen/Starkstromwege.lean (Starkstromwegegesetze: Leitungsrechte, Enteignung, Fristen)
     "InvaliditaetWitwenpension": 2,  # AustrianLawLean/Fragen/InvaliditaetWitwenpension.lean (ASVG §§ 253e, 254, 255, 258)
     "KinderbildungKaerntenPersonal": 2,  # AustrianLawLean/Fragen/KinderbildungKaerntenPersonal.lean (K-KBBG: Anstellung, Bewilligung, Aufsicht)
     "Heilvorkommen": 5,  # AustrianLawLean/Fragen/Heilvorkommen.lean
@@ -1917,6 +1925,7 @@ FRAGEN_GRUPPE = {
     "PatientenEntschaedigungLaender": 2,  # AustrianLawLean/Fragen/PatientenEntschaedigungLaender.lean
     "AntidiskriminierungLaender": 2,  # AustrianLawLean/Fragen/AntidiskriminierungLaender.lean (Bgld. GADG, K-LGlBG 2022, ADG Vbg, Tir. GlBG: Entschädigung, Fristen, Beweislast)
     "Berufspruefungen": 7,  # AustrianLawLean/Fragen/Berufspruefungen.lean (NPG, ABAG)
+    "DienstleistungBerufe": 7,  # AustrianLawLean/Fragen/DienstleistungBerufe.lean (Vbg. LDBG, Tir. EU-BAG: Fristen der Berufsanerkennung)
     "Rechtsanwaltspruefung": 7,  # AustrianLawLean/Fragen/Rechtsanwaltspruefung.lean (RAPG)
     "UmwelthaftungLaender": 7,  # AustrianLawLean/Fragen/UmwelthaftungLaender.lean (Bgld. UHG, Stmk. UHG: § 16 Abs 2, § 14, § 15, § 17)
     "FeldschutzBoden": 7,  # AustrianLawLean/Fragen/FeldschutzBoden.lean (TirFeldSchG, BgldBodSchG)
@@ -2103,6 +2112,7 @@ FRAGEN_GRUPPE = {
     "GemeindeBediensteteTirol": 2,  # AustrianLawLean/Fragen/GemeindeBediensteteTirol.lean
     "TirGemeindedienst": 2,  # AustrianLawLean/Fragen/TirGemeindedienst.lean
     "TirGVBGBesoldung": 2,  # AustrianLawLean/Fragen/TirGVBGBesoldung.lean
+    "TirGVBGEntlohnungssystem": 2,  # AustrianLawLean/Fragen/TirGVBGEntlohnungssystem.lean
     "Todeserklaerung": 1,  # AustrianLawLean/Fragen/Todeserklaerung.lean
     "Gemeindevorstand": 7,  # AustrianLawLean/Fragen/Gemeindevorstand.lean
     "OoeGemeindeMandat": 7,  # AustrianLawLean/Fragen/OoeGemeindeMandat.lean (Landesrecht: Gemeindeorgane)
@@ -2135,6 +2145,7 @@ FRAGEN_GRUPPE = {
      "OoeLandesdienstBezuege": 2, "JugendschutzLaender": 2, "JugendschutzAusgehzeiten": 2, "OoeJugendschutzAllaussagen": 2, "Kleingartengesetz": 3, "ElternKindPass": 1, "KinderbildungEinrichtung": 2, "KinderbildungInklusion": 2, "SozialhilfeLaender": 2, "SozialhilfeBurgenland": 2, "SozialhilfeLaender3": 2, "SozialhilfeAnsprueche": 2, "KinderbildungAusnahmen": 2, "KinderbetreuungVorarlberg": 2, "MindestsicherungTirol": 2, "WohnbaufoerderungVier": 3, "Kinderzuschlag": 2, "Altersteilzeitgeld": 2, "PraemienAllaussagen": 5, "Lebensalter": 1, "VersicherungBeendigung": 4, "JugendschutzGrenzminute": 2, "Verkehrsrecht": 6, "AuslegungWortlaut": 7, "WohnbauBestand": 3, "SchlechtwetterVerfahren": 2, "WohnbaufoerderungSalzburg": 3, "WohnbaufoerderungKaernten": 3, "PsychotherapiePatienten": 1, "PsychotherapieAnerkennung": 1, "Gemeindeorgane": 7, "GemeindedienstZeitTeilzeit": 2,
     "Kinderbetreuungsplatz": 2,  # AustrianLawLean/Fragen/Kinderbetreuungsplatz.lean
     "SozialhilfeSalzburg": 2,  # AustrianLawLean/Fragen/SozialhilfeSalzburg.lean
+    "KinderbildungKaernten": 2,  # AustrianLawLean/Fragen/KinderbildungKaernten.lean
     "SozialhilfeNiederoesterreichVerfahren": 2,  # AustrianLawLean/Fragen/SozialhilfeNiederoesterreichVerfahren.lean
     "KtnHeimAufsicht": 2,  # AustrianLawLean/Fragen/KtnHeimAufsicht.lean (K-HG §§ 14, 14a, 15, 18a, 19, 22)
     "KinderJugendhilfeTirolEinrichtungen": 1,  # AustrianLawLean/Fragen/KinderJugendhilfeTirolEinrichtungen.lean (Kinder- und Jugendhilfe)

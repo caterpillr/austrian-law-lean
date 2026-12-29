@@ -1,0 +1,20 @@
+digraph "Klage beim Arbeits- und Sozialgericht: bis wann?\nUnsicher bei einer Frage? Binnen vier Wochen klagen." {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Klage beim Arbeits- und Sozialgericht: bis wann?\nUnsicher bei einer Frage? Binnen vier Wochen klagen."; labelloc=t; fontname="Helvetica";
+  "leistung" [label="Worum geht es?", URL="docs/AustrianLawLean/ASGG/Sozialklage67.html#AustrianLawLean.ASGG.Sozialklage67.klagefrist", tooltip="Worum geht es?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40150743/NOR40150743.html", fillcolor="#dbe9f7"];
+  "k-drei" [label="Sind seit der Zustellung schon\ndrei Monate vergangen?", URL="docs/AustrianLawLean/ASGG/Sozialklage67.html#AustrianLawLean.ASGG.Sozialklage67.klageRechtzeitig", tooltip="Sind seit der Zustellung schon drei Monate vergangen?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40150743/NOR40150743.html", fillcolor="#f2f2f2"];
+  "k-vier" [label="Sind seit der Zustellung schon\nvier Wochen vergangen?", URL="docs/AustrianLawLean/ASGG/Sozialklage67.html#AustrianLawLean.ASGG.Sozialklage67.klageRechtzeitig", tooltip="Sind seit der Zustellung schon vier Wochen vergangen?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40150743/NOR40150743.html", fillcolor="#f2f2f2"];
+  "klage-z" [label="Die Klage kommt zu spät. War die\nZustellung mangelhaft oder die\nBelehrung falsch, fragen Sie sofort.", URL="docs/AustrianLawLean/ASGG/Sozialklage67.html#AustrianLawLean.ASGG.Sozialklage67.klageRechtzeitig", tooltip="Die Klage kommt zu spät. War die Zustellung mangelhaft oder die Belehrung falsch, fragen Sie sofort.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40150743/NOR40150743.html", fillcolor="#d0d0d0", peripheries=2];
+  "klage-d" [label="Klage beim Arbeits- und Sozialgericht\nbinnen drei Monaten ab Zustellung.\nDie Frist kann nicht verlängert werden.", URL="docs/AustrianLawLean/ASGG/Sozialklage67.html#AustrianLawLean.ASGG.Sozialklage67.klagefrist", tooltip="Klage beim Arbeits- und Sozialgericht binnen drei Monaten ab Zustellung. Die Frist kann nicht verlängert werden.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40150743/NOR40150743.html", fillcolor="#d0d0d0", peripheries=2];
+  "klage-o" [label="Offen: Klagen Sie beim Arbeits- und\nSozialgericht binnen vier Wochen ab\nZustellung. So sind Sie sicher.", URL="docs/AustrianLawLean/ASGG/Sozialklage67.html#AustrianLawLean.ASGG.Sozialklage67.klagefrist", tooltip="Offen: Klagen Sie beim Arbeits- und Sozialgericht binnen vier Wochen ab Zustellung. So sind Sie sicher.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40150743/NOR40150743.html", fillcolor="#d0d0d0", peripheries=2];
+  "klage-v" [label="Klage beim Arbeits- und Sozialgericht\nbinnen vier Wochen ab Zustellung.\nDie Frist kann nicht verlängert werden.", URL="docs/AustrianLawLean/ASGG/Sozialklage67.html#AustrianLawLean.ASGG.Sozialklage67.klagefrist", tooltip="Klage beim Arbeits- und Sozialgericht binnen vier Wochen ab Zustellung. Die Frist kann nicht verlängert werden.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40150743/NOR40150743.html", fillcolor="#d0d0d0", peripheries=2];
+  "leistung" -> "k-drei" [label="Pension oder\nPflegegeld"];
+  "k-drei" -> "klage-z" [label="ja"];
+  "k-drei" -> "klage-d" [label="nein"];
+  "leistung" -> "klage-o" [label="Rehabilitations-\ngeld, unsicher"];
+  "leistung" -> "k-vier" [label="etwas\nanderes"];
+  "k-vier" -> "klage-z" [label="ja"];
+  "k-vier" -> "klage-v" [label="nein"];
+}

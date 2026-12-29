@@ -1,0 +1,15 @@
+digraph "Die Behörde hat neu entschieden: Vorlageantrag?\nUnsicher bei einer Frage? Lesen Sie die Belehrung am Ende." {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Die Behörde hat neu entschieden: Vorlageantrag?\nUnsicher bei einer Frage? Lesen Sie die Belehrung am Ende."; labelloc=t; fontname="Helvetica";
+  "vfrist" [label="Sind seit der Zustellung schon\nzwei Wochen vergangen?", URL="docs/AustrianLawLean/VwGVG/Vorverfahren.html#AustrianLawLean.VwGVG.Vorverfahren.vorlageantragRechtzeitig", tooltip="Sind seit der Zustellung schon zwei Wochen vergangen?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40235309/NOR40235309.html", fillcolor="#dbe9f7"];
+  "vart" [label="Ist es eine Berufungsvorentscheidung\n(Gemeinde, nach Ihrer Berufung)?", URL="docs/AustrianLawLean/AVG/Berufung.html#AustrianLawLean.AVG.Berufung.vorlageantragRechtzeitig", tooltip="Ist es eine Berufungsvorentscheidung (Gemeinde, nach Ihrer Berufung)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12066818/NOR12066818.html", fillcolor="#f2f2f2"];
+  "vorlage-z" [label="Der Vorlageantrag kommt zu spät.\nDie Vorentscheidung bleibt. War die\nZustellung mangelhaft, fragen Sie\nsofort nach.", URL="docs/AustrianLawLean/VwGVG/Vorverfahren.html#AustrianLawLean.VwGVG.Vorverfahren.vorlageantragRechtzeitig", tooltip="Der Vorlageantrag kommt zu spät. Die Vorentscheidung bleibt. War die Zustellung mangelhaft, fragen Sie sofort nach.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40235309/NOR40235309.html", fillcolor="#d0d0d0", peripheries=2];
+  "vorlage-b" [label="Vorlageantrag binnen zwei Wochen\nbei der Behörde. Dann entscheidet\ndie Berufungsbehörde der Gemeinde.", URL="docs/AustrianLawLean/AVG/Berufung.html#AustrianLawLean.AVG.Berufung.vorlageantragRechtzeitig", tooltip="Vorlageantrag binnen zwei Wochen bei der Behörde. Dann entscheidet die Berufungsbehörde der Gemeinde.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12066818/NOR12066818.html", fillcolor="#d0d0d0", peripheries=2];
+  "vorlage-v" [label="Vorlageantrag binnen zwei Wochen\nbei der Behörde. Dann entscheidet\ndas Verwaltungsgericht.", URL="docs/AustrianLawLean/VwGVG/Vorverfahren.html#AustrianLawLean.VwGVG.Vorverfahren.vorlageantragRechtzeitig", tooltip="Vorlageantrag binnen zwei Wochen bei der Behörde. Dann entscheidet das Verwaltungsgericht.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40235309/NOR40235309.html", fillcolor="#d0d0d0", peripheries=2];
+  "vfrist" -> "vorlage-z" [label="ja"];
+  "vfrist" -> "vart" [label="nein"];
+  "vart" -> "vorlage-b" [label="ja"];
+  "vart" -> "vorlage-v" [label="nein"];
+}

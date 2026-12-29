@@ -1,6 +1,9 @@
 {
   "land": "Niederösterreich",
   "gesetzesnummer": "20000627",
+  "indizes": [
+    "76 Heilvorkommen und Kurorte"
+  ],
   "normen": [
     {
       "kurz": "NÖ HKG",
