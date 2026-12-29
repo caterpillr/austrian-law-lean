@@ -1,0 +1,12 @@
+# Entscheidungsbäume: Mietwohnung
+
+[← Alle Entscheidungsbäume](diagramme.md)
+
+Kündigung, Befristung, Miethöhe, Ablöse: Mit wenigen Fragen sehen Sie, was gilt und was Sie als Nächstes tun.
+
+<p class="hinweiszeile">Keine Rechtsauskunft (<a href="index.html#haftungsausschluss">Haftungsausschluss</a>).</p>
+
+<div class="entry">
+  <a class="entry-card" href="diagramme/kuendigung-miete.html"><b>Der Vermieter kündigt</b><span>Muss ich raus? Brief oder Gericht, Fristen, Nachzahlen, Räumungsaufschub.</span></a>
+  <a class="entry-card" href="diagramme/kurzzeitvermietung.html"><b>Kurzzeitvermietung der Eigentumswohnung</b><span>Darf ich meine Wohnung in Wien über Airbnb vermieten?</span></a>
+</div>

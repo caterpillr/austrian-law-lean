@@ -4339,6 +4339,7 @@ import AustrianLawLean.MRG.Ausserkrafttreten
 import AustrianLawLean.MRG.BestimmungenBestehendeMietvertraege
 import AustrianLawLean.MRG.BestimmungenBestehendeMietvertraegeAllaussagen
 import AustrianLawLean.MRG.BetriebskostenUmstellungVerteilungsschluessel
+import AustrianLawLean.MRG.DiagrammKuendigung
 import AustrianLawLean.MRG.Eintritt
 import AustrianLawLean.MRG.ExekutionPfandrecht
 import AustrianLawLean.MRG.Gemeinschaftsanlagen
