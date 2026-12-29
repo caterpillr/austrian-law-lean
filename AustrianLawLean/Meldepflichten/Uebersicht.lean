@@ -113,6 +113,10 @@ import AustrianLawLean.StmkLBG.Totenbeschau
 import AustrianLawLean.OoeLVBG.KarenzurlaubPflege
 import AustrianLawLean.KKJHG.Pflege
 import AustrianLawLean.BgldWettGebG.Sorgfalt
+import AustrianLawLean.KHKG.Heilvorkommen
+import AustrianLawLean.NoeHKG.Heilvorkommen
+import AustrianLawLean.SbgHKG.Heilvorkommen
+import AustrianLawLean.TirHKG.Heilvorkommen
 
 /-!
 # Meldepflichten im Überblick: die Zeilen der Übersichtsseite
@@ -972,5 +976,16 @@ theorem arbeit_bgld_buchmacher_anzeige :
     BgldWettGebG.anzeigeRechtzeitig ⟨2026, 12, 29⟩ (48 * 60) = some true ∧
     BgldWettGebG.anzeigeRechtzeitig ⟨2026, 12, 29⟩ (48 * 60 - 1) = some false := by
   decide
+
+/-- Heilvorkommen (§ 7 Abs 1 K-HKG, § 16 Abs 1 NÖ HKG, § 10 Abs 1 Sbg. HKG): Indikationen binnen sechs Monaten anzeigen. -/
+theorem arbeit_heilvorkommen_indikationen :
+    KHKG.Heilvorkommen.meldungRechtzeitig ⟨2027, 1, 12⟩ true ⟨2027, 7, 12⟩ = some .ja ∧
+    NoeHKG.Heilvorkommen.indikationenAnzeigeRechtzeitig ⟨2027, 1, 12⟩ ⟨2027, 7, 13⟩ = some .nein ∧
+    SbgHKG.Heilvorkommen.indikationenAnzeigeRechtzeitig ⟨2027, 1, 12⟩ ⟨2027, 7, 13⟩ = some .nein := by decide +kernel
+
+/-- Heilvorkommen in Tirol (§ 2 Abs 7 Tir. HKG): neue Indikationen mindestens sechs Monate vorher anzeigen. -/
+theorem arbeit_heilvorkommen_indikationen_tir :
+    TirHKG.Heilvorkommen.indikationenAnzeigeRechtzeitig ⟨2027, 3, 2⟩ ⟨2027, 9, 2⟩ = some .ja ∧
+    TirHKG.Heilvorkommen.indikationenAnzeigeRechtzeitig ⟨2027, 3, 3⟩ ⟨2027, 9, 2⟩ = some .nein := by decide +kernel
 
 end AustrianLawLean.Meldepflichten.Uebersicht
