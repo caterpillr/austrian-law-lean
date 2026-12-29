@@ -36,6 +36,7 @@ import AustrianLawLean.FamZeitbG.Hoehe
 import AustrianLawLean.GebG.Reisedokumente
 import AustrianLawLean.KBGG.Kinderbetreuungsgeld
 import AustrianLawLean.ORFBeitrG.Beitragspflicht
+import AustrianLawLean.VVG.Zwangsmittel
 import AustrianLawLean.FeZGV.Hoehe
 import AustrianLawLean.SbgSHG.Heim
 import AustrianLawLean.SchBG.Hoehe
@@ -54,7 +55,7 @@ Warum 2027 bei manchen Zeilen wie 2026 ist:
   Die jährliche Anpassung ist für 2026 bis 2028 ausgesetzt (§ 55 Abs 68 FLAG, § 124b Z 475 EStG, § 51
   Abs 1 KBGG, § 12 Abs 10 FamZeitbG).
 * Geringfügigkeitsgrenze: § 824 Abs 2a ASVG.
-* Familienbonus Plus, Pendlereuro, Passgebühren, ORF-Beitrag: keine Änderung
+* Familienbonus Plus, Pendlereuro, Passgebühren, ORF-Beitrag, Zwangsgeld nach § 5 VVG: keine Änderung
   kundgemacht; der Familienbonus und der Pendlereuro werden nicht jährlich angepasst.
 
 Die Fachfunktionen mit Jahr (`…ImJahr…`) geben für Jahre außerhalb des belegten Zeitraums `none`: Die Zeile
@@ -468,6 +469,11 @@ def fuehrerscheinVerlaengerung : Jahr → List Nat
   | .j2026 => (FSGDV.Codes2.kostenbeitragCent ⟨2026, 7, 1⟩ true false).toList
   | .j2027 => (FSGDV.Codes2.kostenbeitragCent ⟨2027, 7, 1⟩ true false).toList
 
+/-- Höchstbetrag eines Zwangsgelds je Fall (§ 5 Abs 3 VVG), in Cent. -/
+def zwangsgeld : Jahr → List Nat
+  | .j2026 => (VVG.Zwangsmittel.zwangsgeldHoechstCent ⟨2026, 7, 1⟩).toList
+  | .j2027 => (VVG.Zwangsmittel.zwangsgeldHoechstCent ⟨2027, 7, 1⟩).toList
+
 /-- Gebühr je Kurseinheit beim Verkehrscoaching (§ 15 Abs 6 FSG-DV): Gruppe und Einzelkurs, in Cent. -/
 def verkehrscoaching : Jahr → List Nat
   | .j2026 => [false, true].filterMap (fun einzeln => (FSGDV.Verkehrscoaching14.gebuehr ⟨2026, 7, 1⟩ einzeln 1).map (· * 100))
@@ -541,6 +547,8 @@ theorem zeileVerkehrspsychologie : verkehrspsychologie .j2026 = [48000] ∧ verk
 theorem zeileFuehrerscheinPruefung : fuehrerscheinPruefung .j2026 = [550, 6000, 9000, 18000] ∧ fuehrerscheinPruefung .j2027 = [550, 6000, 9000, 18000] := by decide
 theorem zeileFuehrerscheinVerlaengerung : fuehrerscheinVerlaengerung .j2026 = [1600] ∧ fuehrerscheinVerlaengerung .j2027 = [1600] := by decide
 theorem zeileVerkehrscoaching : verkehrscoaching .j2026 = [3300, 6600] ∧ verkehrscoaching .j2027 = [3300, 6600] := by decide
+
+theorem zeileZwangsgeld : zwangsgeld .j2026 = [200000] ∧ zwangsgeld .j2027 = [200000] := by decide
 
 /-- § 10 Abs 3 Bgld. SHG 2024: Das Schonvermögen ist das Sechsfache des Höchstsatzes (hier Eingabe 1 000 Euro): 6 000 Euro bleiben
     frei, darüber wird gezählt, und erst seit dem 30. Dezember 2025. -/
