@@ -139,6 +139,7 @@
       "dateien": [
         "AustrianLawLean/TirFischG/Fischkarte.lean",
         "AustrianLawLean/TirFischG/Gastkarte.lean",
+        "AustrianLawLean/TirFischG/Revier.lean",
         "AustrianLawLean/TirFischG/Versagung.lean"
       ]
     },
@@ -154,7 +155,537 @@
       "hash_stand": "2026-12-22",
       "dateien": [
         "AustrianLawLean/TirFischG/Gastkarte.lean",
+        "AustrianLawLean/TirFischG/Pacht.lean",
+        "AustrianLawLean/TirFischG/Revier.lean",
         "AustrianLawLean/TirFischG/Versagung.lean"
+      ]
+    },
+    {
+      "kurz": "Fischereigesetz 2020, Tiroler",
+      "gesetzesnummer": "20000855",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LTI40045308",
+      "hash": "sha256:8b50673bcc4f016c2df073726d23e9674119df1cb50b1102d93df393662ff269",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/TirFischG/Revier.lean"
+      ]
+    },
+    {
+      "kurz": "Fischereigesetz 2020, Tiroler",
+      "gesetzesnummer": "20000855",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LTI40045309",
+      "hash": "sha256:db40f375fb821a20931d08ff96425175b4b6ddd63da7ea6be5572af7b180a0a6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/TirFischG/Revier.lean"
+      ]
+    },
+    {
+      "kurz": "Fischereigesetz 2020, Tiroler",
+      "gesetzesnummer": "20000855",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LTI40050110",
+      "hash": "sha256:1e92d03887d6b5594d7a9089ee7e66f263223fd5ee1c567c619ee15bcb173a0e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/TirFischG/Revier.lean"
+      ]
+    },
+    {
+      "kurz": "Fischereigesetz 2020, Tiroler",
+      "gesetzesnummer": "20000855",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LTI40045311",
+      "hash": "sha256:a25e99ed0ca37291142c9e6e562666edaa964b7033586755f7c606b9678e22d2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/TirFischG/Revier.lean"
+      ]
+    },
+    {
+      "kurz": "Fischereigesetz 2020, Tiroler",
+      "gesetzesnummer": "20000855",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LTI40045312",
+      "hash": "sha256:6736f83bde7371dd212d5bef883cf5ecbc9e5f9ce0a31259c29676f1b428faf9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/TirFischG/Revier.lean"
+      ]
+    },
+    {
+      "kurz": "Fischereigesetz 2020, Tiroler",
+      "gesetzesnummer": "20000855",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LTI40045313",
+      "hash": "sha256:366fcf4160f494ad375f93c970cdd220bd8dd2799e1cd05e35885950daa78a50",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/TirFischG/Revier.lean"
+      ]
+    },
+    {
+      "kurz": "Fischereigesetz 2020, Tiroler",
+      "gesetzesnummer": "20000855",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LTI40045315",
+      "hash": "sha256:f52186e9f5ce3033886d306c2807be232d8a2cc6b2b481bb9c5d58b2d8059332",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/TirFischG/Revier.lean"
+      ]
+    },
+    {
+      "kurz": "Fischereigesetz 2020, Tiroler",
+      "gesetzesnummer": "20000855",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LTI40050111",
+      "hash": "sha256:cec327223cf3e7a04077bbb0893f5e495e3693739b4b3cb87214d8dfcc555016",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/TirFischG/Pacht.lean"
+      ]
+    },
+    {
+      "kurz": "Fischereigesetz 2020, Tiroler",
+      "gesetzesnummer": "20000855",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LTI40045317",
+      "hash": "sha256:373ea3cab3ec3621f54cbf2d2f9a5b7093e5ff7ae9594d1af5b04042e1aec2a8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/TirFischG/Pacht.lean"
+      ]
+    },
+    {
+      "kurz": "Fischereigesetz 2020, Tiroler",
+      "gesetzesnummer": "20000855",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LTI40045318",
+      "hash": "sha256:0a897de55a06996d620939d58a33876e181ba6b03b9b1702ba3526a90279a41e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/TirFischG/Pacht.lean"
+      ]
+    },
+    {
+      "kurz": "Fischereigesetz 2020, Tiroler",
+      "gesetzesnummer": "20000855",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LTI40045319",
+      "hash": "sha256:050e794492df1c510f32e7cb04d02a50045375a8229a1e57f448bf526bf60c26",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/TirFischG/Pacht.lean"
+      ]
+    },
+    {
+      "kurz": "Fischereigesetz 2020, Tiroler",
+      "gesetzesnummer": "20000855",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LTI40045320",
+      "hash": "sha256:5c00b6c41a3d8663bcdbc9bca19e8b7c77dab860f80cff98aa867c083685e0a2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/TirFischG/Pacht.lean"
+      ]
+    },
+    {
+      "kurz": "Fischereigesetz 2020, Tiroler",
+      "gesetzesnummer": "20000855",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LTI40050112",
+      "hash": "sha256:89280604b4d0e12777c0c10b0ef576bc77da4a148a338fc0feb19403dcdf81f4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/TirFischG/Karte.lean"
+      ]
+    },
+    {
+      "kurz": "Fischereigesetz 2020, Tiroler",
+      "gesetzesnummer": "20000855",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LTI40045325",
+      "hash": "sha256:869ece1cc2a367b1e2610c92c74c11fbeff706de1e01ce4a52f52c4a2d2190f6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/TirFischG/Revier.lean"
+      ]
+    },
+    {
+      "kurz": "Fischereigesetz 2020, Tiroler",
+      "gesetzesnummer": "20000855",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "LTI40045326",
+      "hash": "sha256:e284638b761e3fe3395d8f8f3dab74f765da55d7fc52020da4d62b0cee1f6411",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/TirFischG/Schutz.lean"
+      ]
+    },
+    {
+      "kurz": "Fischereigesetz 2020, Tiroler",
+      "gesetzesnummer": "20000855",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "LTI40045327",
+      "hash": "sha256:3e73225277555f57007a1df407d13b2b5042358591b07c14a2671b17d939a582",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/TirFischG/Schutz.lean"
+      ]
+    },
+    {
+      "kurz": "Fischereigesetz 2020, Tiroler",
+      "gesetzesnummer": "20000855",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "LTI40045328",
+      "hash": "sha256:5f43f946cca672a292deef15f140a5ca680af599a77a07268692d65486732da4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/TirFischG/Schutz.lean"
+      ]
+    },
+    {
+      "kurz": "Fischereigesetz 2020, Tiroler",
+      "gesetzesnummer": "20000855",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "LTI40045335",
+      "hash": "sha256:2d99074ffa86043045160f8ee5a4a9f5c76957205a652281569f56ee86fd7f7a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/TirFischG/Lizenz.lean"
+      ]
+    },
+    {
+      "kurz": "Fischereigesetz 2020, Tiroler",
+      "gesetzesnummer": "20000855",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "LTI40046285",
+      "hash": "sha256:842890a9ab4f889edbdff9902b20af16247215a4b335612959e0de39916dd0a2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/TirFischG/Lizenz.lean"
+      ]
+    },
+    {
+      "kurz": "Fischereigesetz 2020, Tiroler",
+      "gesetzesnummer": "20000855",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "LTI40045339",
+      "hash": "sha256:c3138bf3f96ff34afbcda72d0d721eb143eab739da1ee51c2115488848a542ac",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/TirFischG/Schutz.lean"
+      ]
+    },
+    {
+      "kurz": "Fischereigesetz 2020, Tiroler",
+      "gesetzesnummer": "20000855",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "LTI40050114",
+      "hash": "sha256:132da9d7ef36b30db399ab4f2158b68d35c2c84c39bb97f6f6d0af0d023cb3a7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/TirFischG/Anlagen.lean"
+      ]
+    },
+    {
+      "kurz": "Fischereigesetz 2020, Tiroler",
+      "gesetzesnummer": "20000855",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "LTI40045341",
+      "hash": "sha256:01be0544ac65f7d565f0f9e29e64d33edc204b3cc9820787497afb57b3675826",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/TirFischG/Anlagen.lean"
+      ]
+    },
+    {
+      "kurz": "Fischereigesetz 2020, Tiroler",
+      "gesetzesnummer": "20000855",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "LTI40045342",
+      "hash": "sha256:7ab651de8fafee4ca29ccbd74ebf479704ec37f0e88e9ec5293fcc1588ee7268",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/TirFischG/Anlagen.lean"
+      ]
+    },
+    {
+      "kurz": "Fischereigesetz 2020, Tiroler",
+      "gesetzesnummer": "20000855",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "LTI40045343",
+      "hash": "sha256:94ceced9afaafde3ad695a71ec65e47b060c8bca282d4e1f7f3d019a489a9c9a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/TirFischG/Anlagen.lean"
+      ]
+    },
+    {
+      "kurz": "Fischereigesetz 2020, Tiroler",
+      "gesetzesnummer": "20000855",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "39",
+      "dokumentnummer": "LTI40050115",
+      "hash": "sha256:fd3698119e932a637a23be0359711dd7b41318c5c115a399b6cd1e5f119e2fdd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/TirFischG/Aufsicht.lean"
+      ]
+    },
+    {
+      "kurz": "Fischereigesetz 2020, Tiroler",
+      "gesetzesnummer": "20000855",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "40",
+      "dokumentnummer": "LTI40045346",
+      "hash": "sha256:26862812fbdb112e693f05e94fa921512f4bd5710748cc4a3fb1ba6973d34222",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/TirFischG/Aufsicht.lean"
+      ]
+    },
+    {
+      "kurz": "Fischereigesetz 2020, Tiroler",
+      "gesetzesnummer": "20000855",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "41",
+      "dokumentnummer": "LTI40046287",
+      "hash": "sha256:04c18fc02088089922017b94d2277a792592d782f94df53fd0d74a32d1e2fe69",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/TirFischG/Aufsicht.lean"
+      ]
+    },
+    {
+      "kurz": "Fischereigesetz 2020, Tiroler",
+      "gesetzesnummer": "20000855",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "43",
+      "dokumentnummer": "LTI40045349",
+      "hash": "sha256:2ea63f7363e6a6d7feefe30b5235b1ccc735fe72a34f70bb8b5dc2615fe9ade7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/TirFischG/Aufsicht.lean"
+      ]
+    },
+    {
+      "kurz": "Fischereigesetz 2020, Tiroler",
+      "gesetzesnummer": "20000855",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "44",
+      "dokumentnummer": "LTI40045350",
+      "hash": "sha256:5bc20bb51980ec2aab52ec593946a25a5f31ac347e659785a33ca19e8e638f8c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/TirFischG/Verband.lean"
+      ]
+    },
+    {
+      "kurz": "Fischereigesetz 2020, Tiroler",
+      "gesetzesnummer": "20000855",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "47",
+      "dokumentnummer": "LTI40045353",
+      "hash": "sha256:731aa7f07d4846f4f3573df854d2da588ded1fbffeb1cb7bfa7644e76c81147c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/TirFischG/Verband.lean"
+      ]
+    },
+    {
+      "kurz": "Fischereigesetz 2020, Tiroler",
+      "gesetzesnummer": "20000855",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "48",
+      "dokumentnummer": "LTI40050116",
+      "hash": "sha256:2852f037ee2cfea6a89c1fba36bf8ad299b9c3ecc9049909f3590b5b4f7918a0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/TirFischG/Verband.lean"
+      ]
+    },
+    {
+      "kurz": "Fischereigesetz 2020, Tiroler",
+      "gesetzesnummer": "20000855",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "51",
+      "dokumentnummer": "LTI40045357",
+      "hash": "sha256:89516a5b7bc04f7e863a1784c54deba7826ae05b9539b6be7f766d6655e6abcb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/TirFischG/Verband.lean"
+      ]
+    },
+    {
+      "kurz": "Fischereigesetz 2020, Tiroler",
+      "gesetzesnummer": "20000855",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "52",
+      "dokumentnummer": "LTI40050117",
+      "hash": "sha256:a39cfb912a74f884e5fce359019ea06289ab7edc43720a5ad428772e8d60e09f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/TirFischG/Verband.lean"
+      ]
+    },
+    {
+      "kurz": "Fischereigesetz 2020, Tiroler",
+      "gesetzesnummer": "20000855",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "54",
+      "dokumentnummer": "LTI40045360",
+      "hash": "sha256:d2ee78fb18f1a5e5124957cbeae04ac30d90845bed82be3c4a8f344fd9b1a6d1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/TirFischG/Verband.lean"
+      ]
+    },
+    {
+      "kurz": "Fischereigesetz 2020, Tiroler",
+      "gesetzesnummer": "20000855",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "55",
+      "dokumentnummer": "LTI40050118",
+      "hash": "sha256:b76e95193a3de6d122aa2e158d3d0f64e63142ec6088031606d696500d26df13",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/TirFischG/Verband.lean"
+      ]
+    },
+    {
+      "kurz": "Fischereigesetz 2020, Tiroler",
+      "gesetzesnummer": "20000855",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "56",
+      "dokumentnummer": "LTI40045362",
+      "hash": "sha256:57df8ebce367c4fa6c7535de81352ef9e2966b9858f27f42b38b83fbd9a0ec60",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/TirFischG/Verband.lean"
+      ]
+    },
+    {
+      "kurz": "Fischereigesetz 2020, Tiroler",
+      "gesetzesnummer": "20000855",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "59",
+      "dokumentnummer": "LTI40045365",
+      "hash": "sha256:930b4a6359a07e1af46bd8246b28c8c68d41ccedd47d2b72b042bedd50f747e5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/TirFischG/Verband.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "Fischereigesetz 2020, Tiroler §10",
+      "gericht": "Lvwg",
+      "dateien": [
+        "AustrianLawLean/TirFischG/Pacht.lean"
       ]
     }
   ]

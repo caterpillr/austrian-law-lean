@@ -1,6 +1,30 @@
 {
   "judikatur": [
     {
+      "gesichtet": [],
+      "norm": "RPG 2019 §22e",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Windkraft.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "RPG 2019 §22e",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Windkraft.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "RPG 2019 §22e",
+      "gericht": "Lvwg",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Windkraft.lean"
+      ]
+    },
+    {
       "norm": "NÖ BestattungsG 2007",
       "gericht": "Lvwg",
       "dateien": [
@@ -3370,6 +3394,38 @@
       "gericht": "Lvwg",
       "dateien": [
         "AustrianLawLean/WrKGG/Aufsicht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GdO Allg Krnt 1998 §21",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KtnAGO/Mandate.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GdO Allg Krnt 1998 §34",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KtnAGO/Ausschuesse.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GdO Allg Krnt 1998 §34",
+      "gericht": "Lvwg",
+      "dateien": [
+        "AustrianLawLean/KtnAGO/Ausschuesse.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GdO Allg Krnt 1998 §50",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KtnAGO/Fragerecht.lean"
       ]
     },
     {

@@ -36,6 +36,7 @@ import AustrianLawLean.FamZeitbG.Hoehe
 import AustrianLawLean.GebG.Reisedokumente
 import AustrianLawLean.KBGG.Kinderbetreuungsgeld
 import AustrianLawLean.ORFBeitrG.Beitragspflicht
+import AustrianLawLean.FeZGV.Hoehe
 import AustrianLawLean.SbgSHG.Heim
 import AustrianLawLean.SchBG.Hoehe
 
@@ -442,6 +443,11 @@ def orfBeitrag : Jahr → List Nat
   | .j2026 => (ORFBeitrG.Beitragspflicht.beitragMonatImJahr 2026).toList
   | .j2027 => (ORFBeitrG.Beitragspflicht.beitragMonatImJahr 2027).toList
 
+/-- Zuschuss zum Fernsprechentgelt je Monat (§ 1 FeZGV), in Cent; seit 2017 unverändert. -/
+def telefonzuschuss : Jahr → List Nat
+  | .j2026 => [FeZGV.monatlichCent]
+  | .j2027 => [FeZGV.monatlichCent]
+
 /-- Ärztliches Gutachten für den Führerschein beim sachverständigen Arzt (§ 23 Abs 1 FSG-GV): Gruppe 1 und Gruppe 2, in Cent. -/
 def fuehrerscheinGutachten : Jahr → List Nat
   | .j2026 => [FSGGV.Eignung.Gruppe.eins, .zwei].filterMap (FSGGV.AerzteKosten22.honorarArzt ⟨2026, 7, 1⟩ · false false)
@@ -529,6 +535,7 @@ theorem zeileAuslaufmodellAusnahme : auslaufmodellAusnahme .j2026 = [5000] ∧ a
 theorem zeileReisepass : reisepass .j2026 = [11200, 4400] ∧ reisepass .j2027 = [11200, 4400] := by decide
 theorem zeilePersonalausweis : personalausweis .j2026 = [9100, 3900] ∧ personalausweis .j2027 = [9100, 3900] := by decide
 theorem zeileOrfBeitrag : orfBeitrag .j2026 = [1530] ∧ orfBeitrag .j2027 = [1530] := by decide
+theorem zeileTelefonzuschuss : telefonzuschuss .j2026 = [1000] ∧ telefonzuschuss .j2027 = [1000] := by decide
 theorem zeileFuehrerscheinGutachten : fuehrerscheinGutachten .j2026 = [3500, 5000] ∧ fuehrerscheinGutachten .j2027 = [3500, 5000] := by decide
 theorem zeileVerkehrspsychologie : verkehrspsychologie .j2026 = [48000] ∧ verkehrspsychologie .j2027 = [48000] := by decide
 theorem zeileFuehrerscheinPruefung : fuehrerscheinPruefung .j2026 = [550, 6000, 9000, 18000] ∧ fuehrerscheinPruefung .j2027 = [550, 6000, 9000, 18000] := by decide

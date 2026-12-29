@@ -1,0 +1,79 @@
+{
+  "gesetzesnummer": "10002800",
+  "indizes": [
+    "27/04 Sonstiges Rechtspflege"
+  ],
+  "normen": [
+    {
+      "kurz": "RPG",
+      "gesetzesnummer": "10002800",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR12034228",
+      "hash": "sha256:2e274d6d99e05348811d25836fbd65c463a893ce032a448bcd493bddf0db2b64",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/RPG/Dauer.lean"
+      ]
+    },
+    {
+      "kurz": "RPG",
+      "gesetzesnummer": "10002800",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR12039977",
+      "hash": "sha256:cbffc0bbccf500de8bac781a8a40f52855c5dce3a60bfaf688848ac4898c8d36",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/RPG/Dauer.lean"
+      ]
+    },
+    {
+      "kurz": "RPG",
+      "gesetzesnummer": "10002800",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40152221",
+      "hash": "sha256:64c92ac2bdf1448228b1a090fa799c8503586c4006b0492bc01a7335f9eec80d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/RPG/Dauer.lean"
+      ],
+      "historisch": [
+        "NOR12034240"
+      ]
+    },
+    {
+      "kurz": "RPG",
+      "gesetzesnummer": "10002800",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR40257423",
+      "hash": "sha256:c1c3d6215c021201114e3a9275e68ca386e14c9c2a408c739c0828210a85d865",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/RPG/Ausbildungsbeitrag.lean"
+      ],
+      "historisch": [
+        "NOR40249250"
+      ]
+    },
+    {
+      "kurz": "RPG",
+      "gesetzesnummer": "10002800",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR40106150",
+      "hash": "sha256:6913be409cc0e41e7ecff4600d018b511a86194adcfedb68853e29f508237ea9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/RPG/Ausbildungsbeitrag.lean"
+      ]
+    }
+  ]
+}

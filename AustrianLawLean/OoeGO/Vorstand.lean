@@ -74,9 +74,9 @@ Gemeindeorganen (98/14/0083, 2009/12/0188), nicht zur Zusammensetzung.
 
 * Befristete Sonderregeln der Länder zu den Fristen und Sitzungen während der COVID-19-Pandemie (2020 und danach): nicht geprüft und
   nicht gerechnet; die Fristfunktionen rechnen auch für diese Tage mit den allgemeinen Fristen.
-* Die Wahlen (§§ 25 bis 29), die Nachbesetzung (§ 32), die Kundmachung der Volksabstimmung binnen vier Wochen (§ 31 Abs 4), der Grund des Einspruchs, die Vertretung, die Aufsicht durch die Landesregierung und die Durchführung
+* Die Nachbesetzung (§ 32; die Wahlen nach §§ 25 bis 29 stehen in `OoeGO.Vorstandswahl`), die Kundmachung der Volksabstimmung binnen vier Wochen (§ 31 Abs 4), der Grund des Einspruchs, die Vertretung, die Aufsicht durch die Landesregierung und die Durchführung
   der Volksabstimmung im Einzelnen (§ 31a Abs 2 bis 4 und 6).
-* Verzicht und Verlust des Mandats nach § 30.
+* Verzicht auf das Vorstandsmandat (§ 30 Abs 2); Verlust und Wirkung nach § 30 Abs 3 bis 5 stehen in `OoeGO.Mandat`.
 
 -/
 

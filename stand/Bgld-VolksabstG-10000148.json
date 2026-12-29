@@ -1,0 +1,189 @@
+{
+  "land": "Burgenland",
+  "gesetzesnummer": "10000148",
+  "indizes": [
+    "0060 Volksabstimmung, Volksbefragung, Volksbegehren"
+  ],
+  "normen": [
+    {
+      "kurz": "Bgld VolksabstG",
+      "gesetzesnummer": "10000148",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LBG40005536",
+      "hash": "sha256:4dd0b2668889262be7b5e29d537cb7a9fcfced2a9b06d8f05d0f4d199692cb58",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/BgldVolksabstG/Abstimmung.lean"
+      ],
+      "notiz": "modelliert oder zitiert; Fassung seit RIS-Angabe, siehe Modulkopf"
+    },
+    {
+      "kurz": "Bgld VolksabstG",
+      "gesetzesnummer": "10000148",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LBG40005539",
+      "hash": "sha256:cfded702a7a7cf9f75757f23fe0c37680036549499c49f9a75ac9b7a7905f2e7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/BgldVolksabstG/Abstimmung.lean"
+      ],
+      "notiz": "modelliert oder zitiert; Fassung seit RIS-Angabe, siehe Modulkopf"
+    },
+    {
+      "kurz": "Bgld VolksabstG",
+      "gesetzesnummer": "10000148",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LBG40005541",
+      "hash": "sha256:e56e06d0727fdf7b51ad489fab736b5a2a3793c5de2d7c7be58ec0de5be7287a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/BgldVolksabstG/Abstimmung.lean"
+      ],
+      "notiz": "modelliert oder zitiert; Fassung seit RIS-Angabe, siehe Modulkopf"
+    },
+    {
+      "kurz": "Bgld VolksabstG",
+      "gesetzesnummer": "10000148",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LBG40024219",
+      "hash": "sha256:ae674ef05d321d4a4e73d5d57f57ccb7de652e3cb5241aeeeaa4c518bbf68eb7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/BgldVolksabstG/Abstimmung.lean"
+      ],
+      "notiz": "modelliert oder zitiert; Fassung seit RIS-Angabe, siehe Modulkopf"
+    },
+    {
+      "kurz": "Bgld VolksabstG",
+      "gesetzesnummer": "10000148",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LBG12002570",
+      "hash": "sha256:a8aebd2ef948615f12dd5a9654342c4e1ff69c852014beafddf225a3b5d22408",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/BgldVolksabstG/Abstimmung.lean"
+      ],
+      "notiz": "modelliert oder zitiert; Fassung seit RIS-Angabe, siehe Modulkopf"
+    },
+    {
+      "kurz": "Bgld VolksabstG",
+      "gesetzesnummer": "10000148",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LBG40005542",
+      "hash": "sha256:03853aa31b755906cc40168d67d9a477936eef56f2c10cd60f92f1ddb677c201",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/BgldVolksabstG/Abstimmung.lean"
+      ],
+      "notiz": "modelliert oder zitiert; Fassung seit RIS-Angabe, siehe Modulkopf"
+    },
+    {
+      "kurz": "Bgld VolksabstG",
+      "gesetzesnummer": "10000148",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LBG40024220",
+      "hash": "sha256:353aaabccbd299783a32dbc0709e08c462ae3114d2d6ae22bc5201d158659e91",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/BgldVolksabstG/Abstimmung.lean"
+      ],
+      "notiz": "modelliert oder zitiert; Fassung seit RIS-Angabe, siehe Modulkopf"
+    },
+    {
+      "kurz": "Bgld VolksabstG",
+      "gesetzesnummer": "10000148",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LBG40005545",
+      "hash": "sha256:1b63002f198335dc8fbc25fda2af22e9cdec2be7c87b51a9270f6e027d8e54e8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/BgldVolksabstG/Abstimmung.lean"
+      ],
+      "notiz": "modelliert oder zitiert; Fassung seit RIS-Angabe, siehe Modulkopf"
+    },
+    {
+      "kurz": "Bgld VolksabstG",
+      "gesetzesnummer": "10000148",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LBG40005548",
+      "hash": "sha256:466b91777f1536e38be5e2b657b849b31ba3216215412c66c4437b23d9355143",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/BgldVolksabstG/Abstimmung.lean"
+      ],
+      "notiz": "modelliert oder zitiert; Fassung seit RIS-Angabe, siehe Modulkopf"
+    },
+    {
+      "kurz": "Bgld VolksabstG",
+      "gesetzesnummer": "10000148",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LBG40005549",
+      "hash": "sha256:4b007c3ac33a6c45d50fc88244b4dec315df6d2635ed8c1735a0030ddb41a6b2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/BgldVolksabstG/Abstimmung.lean"
+      ],
+      "notiz": "modelliert oder zitiert; Fassung seit RIS-Angabe, siehe Modulkopf"
+    },
+    {
+      "kurz": "Bgld VolksabstG",
+      "gesetzesnummer": "10000148",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "LBG40005551",
+      "hash": "sha256:64607b2abfbdd3608f9e3a3886cfc5ad5f14e27f0d79b5a0ef9eb36024653580",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/BgldVolksabstG/Abstimmung.lean"
+      ],
+      "notiz": "modelliert oder zitiert; Fassung seit RIS-Angabe, siehe Modulkopf"
+    },
+    {
+      "kurz": "Bgld VolksabstG",
+      "gesetzesnummer": "10000148",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "LBG40005552",
+      "hash": "sha256:541a4d410c8832b317c86010acd794b7f3ecd86b12345461ab54f563f2edd970",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/BgldVolksabstG/Abstimmung.lean"
+      ],
+      "notiz": "modelliert oder zitiert; Fassung seit RIS-Angabe, siehe Modulkopf"
+    }
+  ]
+}

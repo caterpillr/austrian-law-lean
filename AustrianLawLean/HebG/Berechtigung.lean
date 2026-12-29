@@ -19,8 +19,8 @@ Zitate (am 20. Dezember 2026 gegen den RIS-Text gelesen):
   führt, ohne hiezu berechtigt zu sein, […]“ (Die Auslassungen sind Z 1, 2, 4 und 5.)
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0. Die Berechtigung selbst
-(§§ 9 bis 10 HebG, Qualifikationsnachweis, Ausbildung) ist nicht modelliert und geht als Tatsache
-in das Modell ein.
+(§ 10 HebG) und die Qualifikationsnachweise stehen in `HebG.Zugang`; dieses Modul nimmt die
+Berechtigung als Tatsache.
 
 ## Strafrahmen gelesen
 
@@ -53,11 +53,10 @@ Modellierung allein.
 
 * Frühere Fassungen und ein Bezugstag: Das Modell rechnet nur die am 13. Dezember 2026 geltende Fassung; Inkrafttreten und
   Übergang des HebG (BGBl. Nr. 310/1994) sind für die Titelführung nicht gelesen und nicht Gegenstand.
-* Ausbildungsbezeichnungen (§ 1 Abs 2 HebG) und Anerkennung aus dem EWR (§ 12 HebG).
-* Der partielle Berufszugang mit eigener Bezeichnung (§ 12 Abs 2b Z 1 HebG).
+* Ausbildungsbezeichnungen (§ 1 Abs 2 HebG), Qualifikationsnachweise und der partielle Berufszugang stehen in `HebG.Zugang`.
 * Die verwechselbaren Bezeichnungen des § 1 Abs 3 HebG: nur die Hauptbezeichnung „Hebamme“ ist erfasst.
-* Die Tätigkeit unter der Berufsbezeichnung (§ 54a Abs 1 Z 3 erste Alternative: „eine Tätigkeit unter der … Berufsbezeichnung … ausübt“) und die Tatbestände der Z 1, 2, 4 und 5 (Anordnungen nach § 4 bis § 6 HebG).
-* Versuch (Abs 2) und Zuweisung der Geldstrafe (Abs 3): nicht modelliert. Eine Mindeststrafe nennt § 54a nicht; das Modell nimmt keine an.
+* Die Tätigkeit unter der Berufsbezeichnung (§ 54a Abs 1 Z 3 erste Alternative: „eine Tätigkeit unter der … Berufsbezeichnung … ausübt“) und die Tatbestände der Z 1, 2, 4 und 5: in `HebG.Strafen`.
+* Versuch (Abs 2) steht in `HebG.Strafen`, die Zuweisung der Geldstrafe (Abs 3) ist nicht modelliert. Eine Mindeststrafe nennt § 54a nicht; das Modell nimmt keine an.
 
 Keine Rechtsauskunft. Siehe README.
 -/
