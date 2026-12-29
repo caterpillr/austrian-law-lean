@@ -1,0 +1,31 @@
+digraph "Arbeitgeber kündigt: welche Frist, welcher Termin?" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Arbeitgeber kündigt: welche Frist, welcher Termin?"; labelloc=t; fontname="Helvetica";
+  "sonder" [label="Sind Sie Lehrling oder\nim öffentlichen Dienst?", URL="docs/AustrianLawLean/AngG/Arbeitsvertrag.html#AustrianLawLean.AngG.Arbeitsvertrag.gesetzlicheAgFrist", tooltip="Sind Sie Lehrling oder im öffentlichen Dienst?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40198599/NOR40198599.html", fillcolor="#dbe9f7"];
+  "befr" [label="Ist Ihr Vertrag\nbefristet und steht\nkeine Kündigung darin?", URL="docs/AustrianLawLean/AngG/Arbeitsvertrag.html#AustrianLawLean.AngG.Arbeitsvertrag.gesetzlicheAgFrist", tooltip="Ist Ihr Vertrag befristet und steht keine Kündigung darin?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12092388/NOR12092388.html", fillcolor="#f2f2f2"];
+  "probe" [label="Probezeit vereinbart und\nnoch im ersten Monat?", URL="docs/AustrianLawLean/AngG/Arbeitsvertrag.html#AustrianLawLean.AngG.Arbeitsvertrag.gesetzlicheAgFrist", tooltip="Probezeit vereinbart und noch im ersten Monat?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12092388/NOR12092388.html", fillcolor="#f2f2f2"];
+  "frei" [label="Sind Sie freie\nDienstnehmerin oder\nfreier Dienstnehmer?", URL="docs/AustrianLawLean/AngG/Arbeitsvertrag.html#AustrianLawLean.AngG.Arbeitsvertrag.gesetzlicheAgFrist", tooltip="Sind Sie freie Dienstnehmerin oder freier Dienstnehmer?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273789/NOR40273789.html", fillcolor="#f2f2f2"];
+  "bedarf" [label="Nur für vorübergehenden\nBedarf eingestellt und\nnoch im ersten Monat?", URL="docs/AustrianLawLean/AngG/Arbeitsvertrag.html#AustrianLawLean.AngG.Arbeitsvertrag.gesetzlicheAgFrist", tooltip="Nur für vorübergehenden Bedarf eingestellt und noch im ersten Monat?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40198599/NOR40198599.html", fillcolor="#f2f2f2"];
+  "saison" [label="Arbeiter in einer\nSaisonbranche mit altem\nKollektivvertrag mit\nkürzeren Fristen?", URL="docs/AustrianLawLean/AngG/Arbeitsvertrag.html#AustrianLawLean.AngG.Arbeitsvertrag.gesetzlicheAgFrist", tooltip="Arbeiter in einer Saisonbranche mit altem Kollektivvertrag mit kürzeren Fristen?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273789/NOR40273789.html", fillcolor="#f2f2f2"];
+  "f-sonder" [label="Offen: Hier gelten\neigene Gesetze. Sofort\nzur AK oder\nPersonalvertretung,\nFristen können kurz\nsein.", URL="docs/AustrianLawLean/AngG/Arbeitsvertrag.html#AustrianLawLean.AngG.Arbeitsvertrag.gesetzlicheAgFrist", tooltip="Offen: Hier gelten eigene Gesetze. Sofort zur AK oder Personalvertretung, Fristen können kurz sein.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40198599/NOR40198599.html", fillcolor="#d0d0d0", peripheries=2];
+  "f-befr" [label="Er darf nicht kündigen.\nKündigt er doch, endet\nes trotzdem:\nEntschädigung bis zum\nEnde der Befristung,\nbinnen 6 Monaten klagen\n(Bild 4).", URL="docs/AustrianLawLean/AngG/Aufloesung19.html#AustrianLawLean.AngG.Aufloesung19.kuendigungsentschaedigung", tooltip="Er darf nicht kündigen. Kündigt er doch, endet es trotzdem: Entschädigung bis zum Ende der Befristung, binnen 6 Monaten klagen (Bild 4).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12092388/NOR12092388.html", fillcolor="#d0d0d0", peripheries=2];
+  "f-probe" [label="Jederzeit lösbar, ohne\nFrist und ohne Termin.\nVerbotene Gründe (z. B.\nDiskriminierung) bleiben\nverboten: Klage binnen\n14 Tagen.", URL="docs/AustrianLawLean/AngG/Arbeitsvertrag.html#AustrianLawLean.AngG.Arbeitsvertrag.gesetzlicheAgFrist", tooltip="Jederzeit lösbar, ohne Frist und ohne Termin. Verbotene Gründe (z. B. Diskriminierung) bleiben verboten: Klage binnen 14 Tagen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12092388/NOR12092388.html", fillcolor="#d0d0d0", peripheries=2];
+  "f-frei" [label="4 Wochen, nach 2 Jahren\n6 Wochen, zum 15. oder\nMonatsletzten. Ältere\nVereinbarungen (vor\n2026) können weiter\ngelten.", URL="docs/AustrianLawLean/AngG/Arbeitsvertrag.html#AustrianLawLean.AngG.Arbeitsvertrag.gesetzlicheAgFrist", tooltip="4 Wochen, nach 2 Jahren 6 Wochen, zum 15. oder Monatsletzten. Ältere Vereinbarungen (vor 2026) können weiter gelten.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273789/NOR40273789.html", fillcolor="#d0d0d0", peripheries=2];
+  "f-bedarf" [label="Eine Woche Frist,\njederzeit (erster\nMonat).", URL="docs/AustrianLawLean/AngG/Arbeitsvertrag.html#AustrianLawLean.AngG.Arbeitsvertrag.gesetzlicheAgFrist", tooltip="Eine Woche Frist, jederzeit (erster Monat).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40198599/NOR40198599.html", fillcolor="#d0d0d0", peripheries=2];
+  "f-saison" [label="Offen: Der\nKollektivvertrag\nentscheidet, mindestens\neine Woche. Zur AK. War\nes zu kurz: 6 Monate für\ndas Geld.", URL="docs/AustrianLawLean/AngG/Arbeitsvertrag.html#AustrianLawLean.AngG.Arbeitsvertrag.gesetzlicheAgFrist", tooltip="Offen: Der Kollektivvertrag entscheidet, mindestens eine Woche. Zur AK. War es zu kurz: 6 Monate für das Geld.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273789/NOR40273789.html", fillcolor="#d0d0d0", peripheries=2];
+  "f-weiter" [label="Sonst zählen die\nDienstjahre: Bild 2.", URL="docs/AustrianLawLean/AngG/Arbeitsvertrag.html#AustrianLawLean.AngG.Arbeitsvertrag.gesetzlicheAgFrist", tooltip="Sonst zählen die Dienstjahre: Bild 2.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40198599/NOR40198599.html", fillcolor="#d0d0d0", peripheries=2];
+  "sonder" -> "f-sonder" [label="ja, sicher"];
+  "sonder" -> "befr" [label="nein oder\nweiß nicht"];
+  "befr" -> "f-befr" [label="ja, sicher"];
+  "befr" -> "probe" [label="nein oder\nweiß nicht"];
+  "probe" -> "f-probe" [label="ja, sicher"];
+  "probe" -> "frei" [label="nein oder\nweiß nicht"];
+  "frei" -> "f-frei" [label="ja, sicher"];
+  "frei" -> "bedarf" [label="nein oder\nweiß nicht"];
+  "bedarf" -> "f-bedarf" [label="ja, sicher"];
+  "bedarf" -> "saison" [label="nein oder\nweiß nicht"];
+  "saison" -> "f-saison" [label="ja, sicher"];
+  "saison" -> "f-weiter" [label="nein oder\nweiß nicht"];
+}

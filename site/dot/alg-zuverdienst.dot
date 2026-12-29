@@ -1,0 +1,30 @@
+digraph "Arbeitslos und dazuverdienen?" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Arbeitslos und dazuverdienen?"; labelloc=t; fontname="Helvetica";
+  "gering" [label="Verdienen Sie höchstens\n551,10 € im Monat?", URL="docs/AustrianLawLean/AlVG/Arbeitslosigkeit.html#AustrianLawLean.AlVG.Arbeitslosigkeit.geringfuegigVereinbar", tooltip="Verdienen Sie höchstens 551,10 € im Monat?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273685/NOR40273685.html", fillcolor="#dbe9f7"];
+  "z1" [label="Hatten Sie den Nebenjob\nschon 26 Wochen neben\nIhrer Hauptstelle und\nführen ihn weiter?", URL="docs/AustrianLawLean/AlVG/Arbeitslosigkeit.html#AustrianLawLean.AlVG.Arbeitslosigkeit.geringfuegigVereinbar", tooltip="Hatten Sie den Nebenjob schon 26 Wochen neben Ihrer Hauptstelle und führen ihn weiter?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273685/NOR40273685.html", fillcolor="#f2f2f2"];
+  "z3" [label="Job erst nach 365 Tagen\nArbeitslosengeld begonnen\nund 50 oder älter,\nbegünstigt behindert oder\nmit Behindertenpass?", URL="docs/AustrianLawLean/AlVG/Arbeitslosigkeit.html#AustrianLawLean.AlVG.Arbeitslosigkeit.geringfuegigVereinbar", tooltip="Job erst nach 365 Tagen Arbeitslosengeld begonnen und 50 oder älter, begünstigt behindert oder mit Behindertenpass?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273685/NOR40273685.html", fillcolor="#f2f2f2"];
+  "z2" [label="Job erst nach 365 Tagen\nArbeitslosengeld\nbegonnen?", URL="docs/AustrianLawLean/AlVG/Arbeitslosigkeit.html#AustrianLawLean.AlVG.Arbeitslosigkeit.geringfuegigVereinbar", tooltip="Job erst nach 365 Tagen Arbeitslosengeld begonnen?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273685/NOR40273685.html", fillcolor="#f2f2f2"];
+  "z4" [label="Job erst nach 52 Wochen\nKrankheit (Kranken- oder\nReha-Geld) begonnen?", URL="docs/AustrianLawLean/AlVG/Arbeitslosigkeit.html#AustrianLawLean.AlVG.Arbeitslosigkeit.geringfuegigVereinbar", tooltip="Job erst nach 52 Wochen Krankheit (Kranken- oder Reha-Geld) begonnen?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273685/NOR40273685.html", fillcolor="#f2f2f2"];
+  "z5" [label="AMS-Schulung von mind. 4\nMonaten und 25 Stunden pro\nWoche?", URL="docs/AustrianLawLean/AlVG/Arbeitslosigkeit.html#AustrianLawLean.AlVG.Arbeitslosigkeit.geringfuegigVereinbar", tooltip="AMS-Schulung von mind. 4 Monaten und 25 Stunden pro Woche?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273685/NOR40273685.html", fillcolor="#f2f2f2"];
+  "z-viel" [label="Dann sind Sie nicht\narbeitslos. Kein\nArbeitslosengeld. Sofort\ndem AMS melden.", URL="docs/AustrianLawLean/AlVG/Arbeitslosigkeit.html#AustrianLawLean.AlVG.Arbeitslosigkeit.arbeitslos", tooltip="Dann sind Sie nicht arbeitslos. Kein Arbeitslosengeld. Sofort dem AMS melden.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273685/NOR40273685.html", fillcolor="#d0d0d0", peripheries=2];
+  "z-neben" [label="Erlaubt. Dem AMS melden.", URL="docs/AustrianLawLean/AlVG/Arbeitslosigkeit.html#AustrianLawLean.AlVG.Arbeitslosigkeit.geringfuegigVereinbar", tooltip="Erlaubt. Dem AMS melden.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273685/NOR40273685.html", fillcolor="#d0d0d0", peripheries=2];
+  "z-50" [label="Erlaubt. Dem AMS melden.\n(Ohne zeitliche Grenze.)", URL="docs/AustrianLawLean/AlVG/Arbeitslosigkeit.html#AustrianLawLean.AlVG.Arbeitslosigkeit.geringfuegigVereinbar", tooltip="Erlaubt. Dem AMS melden. (Ohne zeitliche Grenze.)", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273685/NOR40273685.html", fillcolor="#d0d0d0", peripheries=2];
+  "z-26" [label="Erlaubt für höchstens 26\nWochen. Dem AMS melden.\nDanach endet die Ausnahme.", URL="docs/AustrianLawLean/AlVG/Arbeitslosigkeit.html#AustrianLawLean.AlVG.Arbeitslosigkeit.geringfuegigVereinbar", tooltip="Erlaubt für höchstens 26 Wochen. Dem AMS melden. Danach endet die Ausnahme.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273685/NOR40273685.html", fillcolor="#d0d0d0", peripheries=2];
+  "z-sch" [label="Während der Schulung\nerlaubt. Dem AMS melden.", URL="docs/AustrianLawLean/AlVG/Arbeitslosigkeit.html#AustrianLawLean.AlVG.Arbeitslosigkeit.geringfuegigVereinbar", tooltip="Während der Schulung erlaubt. Dem AMS melden.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273685/NOR40273685.html", fillcolor="#d0d0d0", peripheries=2];
+  "z-nein" [label="Offen: Seit 2026 nur noch\nin diesen Fällen erlaubt.\nSonst Geld weg, auch\nRückforderung. Vorher das\nAMS fragen.", URL="docs/AustrianLawLean/AlVG/Arbeitslosigkeit.html#AustrianLawLean.AlVG.Arbeitslosigkeit.geringfuegigVereinbar", tooltip="Offen: Seit 2026 nur noch in diesen Fällen erlaubt. Sonst Geld weg, auch Rückforderung. Vorher das AMS fragen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273685/NOR40273685.html", fillcolor="#d0d0d0", peripheries=2];
+  "gering" -> "z-viel" [label="sicher nein"];
+  "gering" -> "z1" [label="ja oder\nweiß nicht"];
+  "z1" -> "z-neben" [label="ja, sicher"];
+  "z1" -> "z3" [label="nein oder\nweiß nicht"];
+  "z3" -> "z-50" [label="ja, sicher"];
+  "z3" -> "z2" [label="nein oder\nweiß nicht"];
+  "z2" -> "z-26" [label="ja, sicher"];
+  "z2" -> "z4" [label="nein oder\nweiß nicht"];
+  "z4" -> "z-26" [label="ja, sicher"];
+  "z4" -> "z5" [label="nein oder\nweiß nicht"];
+  "z5" -> "z-sch" [label="ja, sicher"];
+  "z5" -> "z-nein" [label="nein oder\nweiß nicht"];
+}
