@@ -1,4 +1,5 @@
 import AustrianLawLean.GSG.Anwender
+import AustrianLawLean.Umwelthaftung.Anwendung
 import AustrianLawLean.TBG.Meldeverordnung
 import AustrianLawLean.AIDSG.AIDS
 import AustrianLawLean.SbgLVBG.Karenz
@@ -959,5 +960,10 @@ theorem arbeit_karenz_pflege_ooe :
 /-- Kärnten: Die Übernahme eines Pflegekindes auf Grund der Bewilligung ist unverzüglich anzuzeigen (§ 27 Abs 6 K-KJHG). -/
 theorem kind_pflegekind_anzeige_ktn :
     KKJHG.Pflege.uebernahmeAnzeige true ⟨2027, 1, 4⟩ = some .unverzueglich := by decide +kernel
+
+/-- Umweltschaden im Betrieb (Bgld. und Stmk. UHG, §§ 5 und 6): Wer die Behörde nicht oder nicht unverzüglich verständigt, riskiert den
+    Rahmen bis 3 500 Euro (Bgld. § 14 Abs 1, Stmk. § 15 Abs 1), wenn das Gesetz gilt und die Tat nicht gerichtlich strafbar ist. -/
+theorem arbeit_umweltschaden :
+    Umwelthaftung.strafeMitGericht .zeitlichNichtAusgeschlossen .verstaendigung .nein = .rahmenBisZu 3500 := by decide +kernel
 
 end AustrianLawLean.Meldepflichten.Uebersicht

@@ -1,0 +1,119 @@
+{
+  "gesetzesnummer": "10010098",
+  "indizes": [
+    "74/01 Gesetzliche Anerkennung, äußere Rechtsverhältnisse"
+  ],
+  "normen": [
+    {
+      "kurz": "RRBG 1998",
+      "gesetzesnummer": "10010098",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40150835",
+      "hash": "sha256:3f40474393423a0c6104f0a9f674f367471178dbf9a45f2b9630f8322662066b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/BekenntnisgemeinschaftenG/Rechtspersoenlichkeit.lean"
+      ],
+      "notiz": "nur die Fassung für Abs 1 genannt (Verweis in der Kopfzeile)"
+    },
+    {
+      "kurz": "RRBG 1998",
+      "gesetzesnummer": "10010098",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR12127740",
+      "hash": "sha256:012e55a0bc652e623ba9ab9bdbc054fa2b6c42fb9aefbf1b9e99c0a5ab8a2978",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/BekenntnisgemeinschaftenG/Rechtspersoenlichkeit.lean"
+      ]
+    },
+    {
+      "kurz": "RRBG 1998",
+      "gesetzesnummer": "10010098",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40129895",
+      "hash": "sha256:a40c6ae2b04ac0df867a154e17463a1716cd22d98a620977daf3a3bcf60b3056",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/BekenntnisgemeinschaftenG/Rechtspersoenlichkeit.lean"
+      ]
+    },
+    {
+      "kurz": "RRBG 1998",
+      "gesetzesnummer": "10010098",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR12127745",
+      "hash": "sha256:2acc6a01635e5f899ba1c921ae25b1a4674adef4a05670dd0fd056f547b2a4a4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/BekenntnisgemeinschaftenG/Rechtspersoenlichkeit.lean"
+      ]
+    },
+    {
+      "kurz": "RRBG 1998",
+      "gesetzesnummer": "10010098",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40129896",
+      "hash": "sha256:b5504d29183904e90ddbe4457f37219c168ef4d41ea0f5520b62907825dd1760",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/BekenntnisgemeinschaftenG/Rechtspersoenlichkeit.lean"
+      ]
+    },
+    {
+      "kurz": "RRBG 1998",
+      "gesetzesnummer": "10010098",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40129897",
+      "hash": "sha256:688f2d05213b9a4a1af986ddc223ef4252488bb385678dd9eb9010fa665758b1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/BekenntnisgemeinschaftenG/Rechtspersoenlichkeit.lean"
+      ]
+    },
+    {
+      "kurz": "RRBG 1998",
+      "gesetzesnummer": "10010098",
+      "art": "§",
+      "nummer": "11a",
+      "dokumentnummer": "NOR40129898",
+      "hash": "sha256:7a0157ff2ac21eb2a8ee2eb1ac15d541c995d1510eeff8623ec9cca60a76a5f1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/BekenntnisgemeinschaftenG/Rechtspersoenlichkeit.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "RRBG 1998 §11",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BekenntnisgemeinschaftenG/Rechtspersoenlichkeit.lean",
+        "AustrianLawLean/AnerkennungG1874/Anerkennung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "RRBG 1998 §3",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BekenntnisgemeinschaftenG/Rechtspersoenlichkeit.lean"
+      ]
+    }
+  ]
+}

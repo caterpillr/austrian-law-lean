@@ -1,0 +1,37 @@
+{
+  "gesetzesnummer": "20003819",
+  "indizes": [
+    "26/02 Marken- und Musterschutz"
+  ],
+  "normen": [
+    {
+      "kurz": "PAG",
+      "gesetzesnummer": "20003819",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "NOR40125537",
+      "hash": "sha256:ce20d2c994af89388e3bd79980dfa46698497d04952c414146da32c26020e81e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "historisch": [
+        "NOR40059728"
+      ],
+      "dateien": [
+        "AustrianLawLean/MusterSchG/Schutzdauer.lean"
+      ]
+    },
+    {
+      "kurz": "PAG",
+      "gesetzesnummer": "20003819",
+      "art": "§",
+      "nummer": "40",
+      "dokumentnummer": "NOR40209616",
+      "hash": "sha256:4eb649521505bbc96f50d10857d4adb4a246b4909550d3c48f01a07f513c4a6e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/MusterSchG/Schutzdauer.lean"
+      ]
+    }
+  ]
+}

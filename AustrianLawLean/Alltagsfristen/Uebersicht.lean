@@ -201,6 +201,10 @@ import AustrianLawLean.BgldHKV.Ueberpruefung
 import AustrianLawLean.FeZG.Zuschuss
 import AustrianLawLean.SbgGVBG.Zulagen
 import AustrianLawLean.VbgStrG.Pflichten
+import AustrianLawLean.RHPG.Haftung
+import AustrianLawLean.MusterSchG.Schutzdauer
+import AustrianLawLean.HalblSchG.Schutzbeginn
+import AustrianLawLean.OrgHG.Haftung
 import AustrianLawLean.KKJHG.Pflege
 import AustrianLawLean.KKJHG.Einrichtungen
 import AustrianLawLean.OoeLVBG.KarenzurlaubPflege
@@ -263,7 +267,7 @@ Gelesen am 25. Dezember 2026 (RIS Justiz).
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Zeilen der Übersichtsseite Fristen im Alltag | `dauer_passt_ktn_pflege_lager`, `dauer_passt_ooe_karenzurlaub_pflege`, `dauer_passt_ooe_freijahr`, `dauer_passt_katastrophenhilfe`, `dauer_passt_landesbewerbung`, `dauer_passt_ooeWasserAusnahme`, `dauer_passt_notweg`, `dauer_passt_sbg_tageseltern`, `dauer_passt_jagd_widerspruch`, `dauer_passt_jagd_kaution`, `dauer_passt_stmk_wohnbelege`, `sbg_kinderschutzkonzept_bestand`, `dauer_passt_vertragsbedienstete_laender`, `frei_passt_vertragsbedienstete_laender`, `dauer_passt_vbgBauschaden`, `dauer_passt_verwaltung`, `dauer_passt_gericht`, `dauer_passt_neue`, `frei_passt_verwaltung`, `frei_passt_gericht`, `frei_passt_privatrecht`, `grenze_neue_zeilen`, `grenze_privatrecht`, `dauer_passt_firma`, `dauer_passt_elternschaft`, `dauer_passt_familienbeihilfe`, `wirkt_karenz_ablehnung`, `frei_passt_elternschaft`, `frei_passt_firma`, `jahresabschluss_covid_tabelle`, `jahresabschluss_covid_dauer`, `dauer_passt_behoerde_gericht`, `dauer_passt_versicherung`, `dauer_passt_wohnen`, `dauer_passt_arbeit_familie`, `dauer_passt_hinterbliebene`, `frei_passt_nachhol_behoerde`, `frei_passt_nachhol_privat`, `beispiel_voranmeldung`, `arbeitszeit_hinweise`, `wirkt_grundverkehr`, `frei_passt_grundverkehr`, `dauer_passt_schulwiderspruch`, `dauer_passt_schugbkvWiderspruch`, `dauer_passt_schugbkvFernbleiben`, `wirkt_theoriepruefung`, `wirkt_code111Anrechnung`, `wirkt_pruefungsabsage`, `dauer_passt_spital_tirol`, `dauer_passt_spital_zinsen`, `dauer_passt_wahl`, `wirkt_verlustbestaetigung`, `wirkt_auslandsfuehrerschein`, `wirkt_einreise`, `wirkt_internationaler_fuehrerschein`, `sozialversicherung_klage`, `dauer_passt_zivildienst_wetten_zufahrt`, `dauer_passt_stmk_bgld`, `dauer_passt_jagdschutz_gemeindegut`, `dauer_passt_strassenrecht`, `dauer_passt_sozialversicherung`, `dauer_passt_stmk_gemeindedienst`, `dauer_passt_karenz_kinderzulage`, `dauer_passt_karenz_spaeter_klima_zuschuss`, `beispiel_arbeitslosKind`, `beispiel_wohnsitz`, `dauer_passt_landeskuendigung`
+-- Modultabelle: Zeilen der Übersichtsseite Fristen im Alltag | `dauer_passt_ktn_pflege_lager`, `dauer_passt_landeskuendigung`, `dauer_passt_ooe_karenzurlaub_pflege`, `dauer_passt_ooe_freijahr`, `dauer_passt_katastrophenhilfe`, `dauer_passt_landesbewerbung`, `dauer_passt_ooeWasserAusnahme`, `dauer_passt_sbg_tageseltern`, `dauer_passt_jagd_widerspruch`, `dauer_passt_jagd_kaution`, `dauer_passt_karenz_kinderzulage`, `dauer_passt_karenz_spaeter_klima_zuschuss`, `dauer_passt_stmk_wohnbelege`, `sbg_kinderschutzkonzept_bestand`, `dauer_passt_vertragsbedienstete_laender`, `frei_passt_vertragsbedienstete_laender`, `dauer_passt_vbgBauschaden`, `dauer_passt_verwaltung`, `dauer_passt_gericht`, `dauer_passt_notweg`, `dauer_passt_neue`, `frei_passt_verwaltung`, `frei_passt_gericht`, `frei_passt_privatrecht`, `grenze_neue_zeilen`, `grenze_privatrecht`, `dauer_passt_firma`, `dauer_passt_elternschaft`, `dauer_passt_familienbeihilfe`, `wirkt_karenz_ablehnung`, `frei_passt_elternschaft`, `frei_passt_firma`, `jahresabschluss_covid_tabelle`, `jahresabschluss_covid_dauer`, `dauer_passt_behoerde_gericht`, `dauer_passt_versicherung`, `dauer_passt_wohnen`, `dauer_passt_arbeit_familie`, `dauer_passt_hinterbliebene`, `frei_passt_nachhol_behoerde`, `frei_passt_nachhol_privat`, `beispiel_voranmeldung`, `arbeitszeit_hinweise`, `wirkt_grundverkehr`, `frei_passt_grundverkehr`, `dauer_passt_schulwiderspruch`, `dauer_passt_schugbkvWiderspruch`, `dauer_passt_schugbkvFernbleiben`, `wirkt_theoriepruefung`, `wirkt_code111Anrechnung`, `wirkt_pruefungsabsage`, `dauer_passt_spital_tirol`, `dauer_passt_spital_zinsen`, `dauer_passt_wahl`, `wirkt_verlustbestaetigung`, `wirkt_auslandsfuehrerschein`, `wirkt_einreise`, `wirkt_internationaler_fuehrerschein`, `sozialversicherung_klage`, `dauer_passt_zivildienst_wetten_zufahrt`, `dauer_passt_stmk_bgld`, `dauer_passt_jagdschutz_gemeindegut`, `dauer_passt_strassenrecht`, `dauer_passt_sozialversicherung`, `dauer_passt_stmk_gemeindedienst`, `dauer_passt_rhpg`, `dauer_passt_muster`, `dauer_passt_halbl`, `dauer_passt_orgh_aufrechnung`, `beispiel_arbeitslosKind`, `beispiel_wohnsitz`
 
 namespace AustrianLawLean.Alltagsfristen.Uebersicht
 
@@ -361,6 +365,8 @@ inductive Zeile
   | seilbahnPruefung
   | seilbahnPruefungVerlaengerung
   | fezgBefristung
+  | musterErneuern
+  | halblAnmelden
   | zahlungsbefehl
   | klagebeantwortung
   | versaeumungWiderspruch
@@ -526,6 +532,8 @@ inductive Zeile
   | nagVerspaetet
   | stbgAnzeige
   | schadenersatz
+  | rhpgVerjaehrung
+  | orghAufrechnung
   | vbgBauschaden
   | bgldKatastrophe
   | vbgKatastrophe
@@ -635,6 +643,10 @@ def dauer : Zeile → Dauer
   | .anfechtungIrrtum => .jahre 3
   | .rekursAusserstreit => .tage 14
   | .schadenersatz => .jahre 3
+  | .rhpgVerjaehrung => .jahre 3
+  | .musterErneuern => .monate 6
+  | .halblAnmelden => .jahre 2
+  | .orghAufrechnung => .wochen 2
   | .rechnungen => .jahre 3
   | .allgemeineVerjaehrung => .jahre 30
   | .jahresabschlussAufstellen => .monate 5
@@ -839,7 +851,7 @@ inductive Zusatz
 
 def zusatz : Zeile → Zusatz
   | .gewaehrleistungWare | .gewaehrleistungImmobilie | .gewaehrleistungSonstige => .danach (.monate 3)
-  | .pflichtteil | .schadenersatz => .hoechstens (.jahre 30)
+  | .pflichtteil | .schadenersatz | .rhpgVerjaehrung => .hoechstens (.jahre 30)
   | .vbgBauschaden => .danach (.jahre 1)
   | .scheidungVerschulden | .tirRueckuebereignung => .hoechstens (.jahre 10)
   | .dsgBeschwerde => .hoechstens (.jahre 3)
@@ -913,6 +925,12 @@ inductive Beginn
   | kenntnisScheidungsgrund
   | vertragsabschluss
   | kenntnisSchaden
+  /-- Kenntnis von Schaden und Schädiger; für Unterhaltsberechtigte eines Getöteten der Tod (§ 8 Satz 2 RHPG). -/
+  | kenntnisOderTod
+  /-- Monatsletzter des Anmeldemonats, in dem die Schutzdauer endet. -/
+  | endeAnmeldemonat
+  /-- Erste nicht nur vertrauliche Verwertung. -/
+  | ersteVerwertung
   | rechnung
   | nichtgebrauch
   | jahresende
@@ -1118,6 +1136,10 @@ def beginn : Zeile → Beginn
   | .scheidungVerschulden => .kenntnisScheidungsgrund
   | .anfechtungIrrtum | .grundverkehrAntrag => .vertragsabschluss
   | .schadenersatz => .kenntnisSchaden
+  | .rhpgVerjaehrung => .kenntnisOderTod
+  | .musterErneuern => .endeAnmeldemonat
+  | .halblAnmelden => .ersteVerwertung
+  | .orghAufrechnung => .zustellung
   | .rechnungen => .rechnung
   | .allgemeineVerjaehrung => .nichtgebrauch
   | .jahresabschlussAufstellen | .jahresabschlussVersammlung | .jahresabschlussEinreichen => .geschaeftsjahrEnde
@@ -1324,6 +1346,7 @@ inductive Frei
   deriving DecidableEq, Repr
 
 def frei : Zeile → Frei
+  | .rhpgVerjaehrung | .musterErneuern | .halblAnmelden | .orghAufrechnung => .offen
   | .ktnPflegekindAntrag | .ktnFerienlagerAnzeige
   | .landesBewerbung | .ooeWasserAusnahme | .landesKuendigung | .vbgKuendigung | .vbgDiskriminierung | .bgldKatastrophe | .vbgKatastrophe
   | .tirKatastrophe => .offen
@@ -3045,5 +3068,31 @@ theorem beispiel_arbeitslosKind :
 theorem beispiel_wohnsitz :
     MeldeG.Meldepflicht.ummeldungQualitaetRechtzeitig argKalender (beispiel .wohnsitz).1 (beispiel .wohnsitz).2 = .ja ∧
     (dauer .meldeUmmeldung).zahl = 1 := by decide +kernel
+
+/-- Reichshaftpflichtgesetz (§ 8): drei Jahre ab der Kenntnis oder, für Unterhaltsberechtigte, ab dem Tod, höchstens dreißig Jahre
+    ab dem Unfall. Der Jahrestag, der 12. Jänner 2030, ist ein Samstag: Das Modell verschiebt auf Montag, den 14. Jänner. -/
+theorem dauer_passt_rhpg :
+    (RHPG.Haftung.verjaehrungsEnde argKalender (.kenntnis ⟨2027, 1, 12⟩) ⟨2027, 1, 12⟩) =
+      .am (Datum.toTag ⟨2030, 1, 14⟩) ∧
+    (RHPG.Haftung.verjaehrungsEnde argKalender (.todUnterhaltsberechtigt ⟨2027, 1, 12⟩) ⟨2027, 1, 12⟩) =
+      .am (Datum.toTag ⟨2030, 1, 14⟩) ∧
+    (dauer .rhpgVerjaehrung).ab ⟨2027, 1, 12⟩ = ⟨2030, 1, 12⟩ ∧
+    (zusatz .rhpgVerjaehrung).hoechst = some (.jahre 30) ∧
+    RHPG.Haftung.verjaehrungsWertung argKalender (.kenntnis ⟨2027, 1, 12⟩) ⟨2027, 1, 12⟩ ⟨2030, 1, 14⟩ = .nein ∧
+    RHPG.Haftung.verjaehrungsWertung argKalender (.kenntnis ⟨2027, 1, 12⟩) ⟨2027, 1, 12⟩ ⟨2030, 1, 15⟩ = .offen := by decide +kernel
+
+/-- Musterschutz: Die sechs Monate laufen ab dem Monatsletzten (§ 21 Abs 2 PAG). -/
+theorem dauer_passt_muster :
+    MusterSchG.Schutzdauer.nachfristEnde ⟨2027, 3, 31⟩ = (dauer .musterErneuern).ab ⟨2027, 3, 31⟩ := by decide
+
+/-- Halbleiter-Topographie: Anmeldung bis zum Jahrestag nach zwei Jahren gibt Schutz ab der Verwertung, einen Tag später keinen. -/
+theorem dauer_passt_halbl :
+    HalblSchG.Schutzbeginn.beginn (.handlung .keine) argKalender (.oeffentlich ⟨2027, 1, 12⟩) ((dauer .halblAnmelden).ab ⟨2027, 1, 12⟩) =
+      .mitVerwertung ⟨2027, 1, 12⟩ ∧
+    HalblSchG.Schutzbeginn.beginn (.handlung .keine) argKalender (.oeffentlich ⟨2027, 1, 12⟩) ⟨2029, 1, 13⟩ = .keinSchutz := by decide +kernel
+
+/-- Organhaftpflicht (§ 6 Abs 1): Widerspruch innerhalb von zwei Wochen ab Zustellung. -/
+theorem dauer_passt_orgh_aufrechnung :
+    OrgHG.Haftung.aufrechnungFristEnde ⟨2027, 1, 12⟩ = (dauer .orghAufrechnung).ab ⟨2027, 1, 12⟩ := by decide
 
 end AustrianLawLean.Alltagsfristen.Uebersicht
