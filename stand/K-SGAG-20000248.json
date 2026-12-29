@@ -1,0 +1,60 @@
+{
+  "land": "Kärnten",
+  "gesetzesnummer": "20000248",
+  "normen": [
+    {
+      "kurz": "K-SGAG",
+      "gesetzesnummer": "20000248",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LKT40009891",
+      "dateien": [
+        "AustrianLawLean/KrntSpAG/Spielautomaten.lean"
+      ]
+    },
+    {
+      "kurz": "K-SGAG",
+      "gesetzesnummer": "20000248",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LKT40012722",
+      "dateien": [
+        "AustrianLawLean/KrntSpAG/Spielautomaten.lean"
+      ]
+    },
+    {
+      "kurz": "K-SGAG",
+      "gesetzesnummer": "20000248",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LKT40019967",
+      "dateien": [
+        "AustrianLawLean/KrntSpAG/Spielautomaten.lean"
+      ]
+    },
+    {
+      "kurz": "K-SGAG",
+      "gesetzesnummer": "20000248",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LKT40019970",
+      "dateien": [
+        "AustrianLawLean/KrntSpAG/Spielerschutz.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "K-SGAG §12",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KrntSpAG/Spielautomaten.lean"
+      ]
+    }
+  ]
+}

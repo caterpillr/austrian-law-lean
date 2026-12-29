@@ -1940,13 +1940,20 @@ FRAGEN_GRUPPE = {
     "LohndumpingHinweise": 2,  # AustrianLawLean/Fragen/LohndumpingHinweise.lean (HSchG §§ 9, 11, 13, 24, 28; FWBG Anhang I, § 5a; SBBG § 5, § 8a)
     "UebergangArbeitslosigkeitPension": 2,  # AustrianLawLean/Fragen/UebergangArbeitslosigkeitPension.lean (SUG, ÜHG)
     "HaftungBesondereGesetze": 4,  # AustrianLawLean/Fragen/HaftungBesondereGesetze.lean (OrgHG, RHPG, LuftEG)
+    "HaftungBesondereGesetzeRest": 4,  # AustrianLawLean/Fragen/HaftungBesondereGesetzeRest.lean (AtomHG, HEG)
     "SozialunterstuetzungLaender": 2,  # AustrianLawLean/Fragen/SozialunterstuetzungLaender.lean (StWUG § 4, StWUG-DVO §§ 4, 5)
     "Seuchen": 1,  # AustrianLawLean/Fragen/Seuchen.lean (CHlG, TBG, TBG-MeldeV, AIDS-G, GeschlKG)
     "AuslandBeglaubigung": 1,  # AustrianLawLean/Fragen/AuslandBeglaubigung.lean (AUG)
     "Tierzucht": 4,  # AustrianLawLean/Fragen/Tierzucht.lean (Landes-Tierzuchtgesetze: Strafparagraphen der sieben Länder)
     "GemeindedienstSbgBezug": 2, "SchischuleAusbildung": 2, "OoeSozialhilfeTraeger": 2,  # Landesrecht: Gem-VBG Salzburg, Tiroler Schischulgesetz, Oö. SHG
+    "Verbraucherpreise": 4,  # AustrianLawLean/Fragen/Verbraucherpreise.lean (BPBG 2023, WZG)
+    "VolksrechteVbg": 3,  # AustrianLawLean/Fragen/VolksrechteVbg.lean (Vorarlberger Landes-Volksabstimmungsgesetz)
+    "LandesbedienstetenKarenz": 2,  # AustrianLawLean/Fragen/LandesbedienstetenKarenz.lean (NÖ MSchLG, Oö. VKG)
+    "GlueckspielLaender": 6,  # AustrianLawLean/Fragen/GlueckspielLaender.lean (K-SGAG, S.WuG)
     "HoefeNotwege": 1,  # AustrianLawLean/Fragen/HoefeNotwege.lean (Nachbarrecht, Notweg)
+    "HoefeErbe": 1,  # AustrianLawLean/Fragen/HoefeErbe.lean (Höfe, Abfindung, Nachtragserbteilung)
     "Schutzrechte1": 2,  # AustrianLawLean/Fragen/Schutzrechte1.lean (MuSchG § 6, HlSchG § 8)
+    "SchutzrechteRest": 2,  # AustrianLawLean/Fragen/SchutzrechteRest.lean (HlSchV §§ 1 bis 4, 6; PPG 2020 §§ 3, 4, 5, 8)
     "Religionsgesellschaften": 2,  # AustrianLawLean/Fragen/Religionsgesellschaften.lean (RRBG 1998 § 11, Anerkennungsgesetz 1874 §§ 1, 11)
     "SozialbetreuungsberufeLaender": 2,  # AustrianLawLean/Fragen/SozialbetreuungsberufeLaender.lean (NÖ SBBG 2007, S.SBBG)
     "Pflichtversicherung": 2,  # AustrianLawLean/Fragen/Pflichtversicherung.lean (ASVG §§ 1 bis 22a)
@@ -1975,6 +1982,7 @@ FRAGEN_GRUPPE = {
     "Volksrechte": 3,  # AustrianLawLean/Fragen/Volksrechte.lean (Volksbegehren und Volksabstimmung in Burgenland und Steiermark)
     "MutterschutzOeffentlicherDienst": 2,  # AustrianLawLean/Fragen/MutterschutzOeffentlicherDienst.lean (MSchG §§ 16 bis 37)
     "ArbeitBesondereBerufe": 2,  # AustrianLawLean/Fragen/ArbeitBesondereBerufe.lean (KA-AZG §§ 3, 4, 6, 7; BäckAG §§ 2 bis 9; BZG §§ 2, 4)
+    "ArbeitBesondereBerufeRest": 2,  # AustrianLawLean/Fragen/ArbeitBesondereBerufeRest.lean (TAG §§ 9, 15, 17, 25 bis 27, 44; GutsAngG §§ 8, 17, 18, 20, 22, 41)
     "ArbeitszeitImAlltag": 2,  # AustrianLawLean/Fragen/ArbeitszeitImAlltag.lean (§§ 1 bis 12d AZG)
     "AmSteuerArbeiten": 2,  # AustrianLawLean/Fragen/AmSteuerArbeiten.lean (§§ 13 bis 17c AZG)
     "TeilzeitUndDienstplan": 2,  # AustrianLawLean/Fragen/TeilzeitUndDienstplan.lean (§§ 19b bis 19g AZG)
@@ -2189,6 +2197,7 @@ FRAGEN_GRUPPE = {
     "Behindertengremien": 2,  # AustrianLawLean/Fragen/Behindertengremien.lean
     "Genossenschaften": 5,  # AustrianLawLean/Fragen/Genossenschaften.lean
     "OoeUferschutz": 4, "WasserAnschluss": 4, "Nachbarn": 3, "Fahrgastrechte": 4, "WasserWald": 4, "Abfall": 4, "Raumordnung": 3, "Schadenersatz": 4, "Schulden": 4, "Schule": 2, "Sozialbeitraege": 2, "Bauernbeitraege": 2, "Arbeitslosenversicherung": 2, "AltersteilzeitUebergang": 2, "KontrollmeldungAllaussagen": 2, "KrankenversicherungLeistungsbezugAllaussagen": 2, "LeistungshoeheAllaussagen": 2, "NotstandshilfeAllaussagen": 2, "PensionsleistungenAllaussagen": 2, "PflegekarenzVersicherung": 2, "RueckforderungAllaussagen": 2, "Kammerumlagen": 5, "Sozialversicherung": 2, "Studium": 2, "PaedagogischeHochschule": 2, "PaedagogischeHochschuleStudium": 2, "Integration": 7, "FischereiSteiermark": 4, "FreieBerufeZugang": 5, "Fachhochschule": 2, "FHGOrganisation": 2, "Schischulen": 2, "OehBeitrag": 2, "Schuelerbeihilfe": 2, "SchuelerbeihilfeBezuege": 2, "SchuelerbeihilfeVerfahren": 2, "Berufsreifepruefung": 2, "BerufsreifepruefungAnerkennung": 2, "Zeitkarte": 4, "BauenGrenzen": 3, "Gesundheitsberufe": 1, "GesundheitsberufePflichten": 1, "ErstattungGesamt": 2, "MietAltvertraege": 3,
+    "GesundheitsberuferegisterZeugnis": 1,  # AustrianLawLean/Fragen/GesundheitsberuferegisterZeugnis.lean (Register, Fristen, Zeugnisse der Masseure)
     "GesundheitsberufeSanKardio": 1,  # AustrianLawLean/Fragen/GesundheitsberufeSanKardio.lean (Sanitäter, Kardiotechniker: Befristung, Ausbildung, Strafen)
     "Hebammengremium": 1,  # AustrianLawLean/Fragen/Hebammengremium.lean
     "StrassenPflichten": 3,  # AustrianLawLean/Fragen/StrassenPflichten.lean (Anrainerpflichten, Maut, Enteignungsverfahren)

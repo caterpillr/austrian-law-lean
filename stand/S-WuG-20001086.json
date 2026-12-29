@@ -1,0 +1,68 @@
+{
+  "land": "Salzburg",
+  "gesetzesnummer": "20001086",
+  "normen": [
+    {
+      "kurz": "S.WuG",
+      "gesetzesnummer": "20001086",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LSB40019367",
+      "dateien": [
+        "AustrianLawLean/SlbgWettUG/Wettunternehmer.lean"
+      ]
+    },
+    {
+      "kurz": "S.WuG",
+      "gesetzesnummer": "20001086",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LSB40019378",
+      "dateien": [
+        "AustrianLawLean/SlbgWettUG/Wettunternehmer.lean"
+      ]
+    },
+    {
+      "kurz": "S.WuG",
+      "gesetzesnummer": "20001086",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "LSB40027229",
+      "dateien": [
+        "AustrianLawLean/SlbgWettUG/Wettunternehmer.lean"
+      ]
+    },
+    {
+      "kurz": "S.WuG",
+      "gesetzesnummer": "20001086",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "LSB40027235",
+      "dateien": [
+        "AustrianLawLean/SlbgWettUG/Strafen.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "S.WuG §34",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/SlbgWettUG/Strafen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "S.WuG §18",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/SlbgWettUG/Strafen.lean"
+      ]
+    }
+  ]
+}

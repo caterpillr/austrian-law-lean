@@ -1,0 +1,65 @@
+{
+  "gesetzesnummer": "20012101",
+  "normen": [
+    {
+      "kurz": "BPBG",
+      "gesetzesnummer": "20012101",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40248856",
+      "dateien": [
+        "AustrianLawLean/BPBG/Preisbindung.lean"
+      ]
+    },
+    {
+      "kurz": "BPBG",
+      "gesetzesnummer": "20012101",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40248857",
+      "dateien": [
+        "AustrianLawLean/BPBG/Preisbindung.lean"
+      ]
+    },
+    {
+      "kurz": "BPBG",
+      "gesetzesnummer": "20012101",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40248859",
+      "dateien": [
+        "AustrianLawLean/BPBG/Preisbindung.lean"
+      ]
+    },
+    {
+      "kurz": "BPBG",
+      "gesetzesnummer": "20012101",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40248860",
+      "dateien": [
+        "AustrianLawLean/BPBG/Preisbindung.lean"
+      ]
+    },
+    {
+      "kurz": "BPBG",
+      "gesetzesnummer": "20012101",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40248861",
+      "dateien": [
+        "AustrianLawLean/BPBG/Preisbindung.lean"
+      ]
+    },
+    {
+      "kurz": "BPBG",
+      "gesetzesnummer": "20012101",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40248866",
+      "dateien": [
+        "AustrianLawLean/BPBG/Preisbindung.lean"
+      ]
+    }
+  ]
+}

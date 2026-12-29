@@ -64,10 +64,10 @@ namespace AustrianLawLean.HalblSchV.Anmeldung
 open Grundlagen.Wertung Grundlagen.Wertung.Wertung
 
 /-- Beginn der geltenden Fassung von § 2 Abs 1 und 4 (RIS `NOR12038775`, § 6 Abs 2 verweist auf die Novelle BGBl. Nr. 428/1996).
-    Vorher gilt eine andere Fassung (`NOR12034577`), die nicht gelesen ist. -/
+    Vorher gilt eine andere Fassung, die nicht gelesen ist. -/
 def fassung2Von : Grundlagen.Datum := ⟨1996, 8, 21⟩
 
-/-- Beginn der Fassung von § 9 HlSchG, auf den § 2 verweist (RIS `NOR40059593`, seit 1. Juli 2005). -/
+/-- Beginn der Fassung von § 9 HlSchG, auf den § 2 verweist, seit 1. Juli 2005. -/
 def fassung9HlSchGVon : Grundlagen.Datum := ⟨2005, 7, 1⟩
 
 /-- Die geltenden Fassungen gelten für eine Anmeldung am Tag `anmeldetag` (Lesart: die Fassung am Tag der Anmeldung).
