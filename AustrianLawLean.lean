@@ -44,6 +44,7 @@ import AustrianLawLean.ABGB.BuergschaftVertrag
 import AustrianLawLean.ABGB.Darlehen
 import AustrianLawLean.ABGB.Deliktsunfaehigkeit
 import AustrianLawLean.ABGB.DiagrammErbfolge
+import AustrianLawLean.ABGB.DiagrammPflichtteil
 import AustrianLawLean.ABGB.DienstbarkeitArtenEinteilung
 import AustrianLawLean.ABGB.Dienstbarkeiten
 import AustrianLawLean.ABGB.DienstbarkeitErwerbTitelModus
