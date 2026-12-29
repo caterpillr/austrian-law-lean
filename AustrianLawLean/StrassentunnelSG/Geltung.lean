@@ -51,7 +51,8 @@ am 29. Dezember 2026): keine Treffer. Dieses Modul zitiert keinen Rechtssatz.
 * Der längste Fahrstreifen entscheidet: Zwei Röhren mit 499 m und 500 m sind zusammen nicht erfasst (`gilt_499_500`),
   zwei mit 480 m und 520 m schon (`gilt_480_520`).
 * `erheblicheStoerung`: Eine Sperre von weniger als 60 Minuten oder für Wartung und Reinigung ist keine erhebliche
-  Störung, allgemein für alle Ereignisse (`kurze_sperre_nie`, `wartungssperre_nie`; Beispiele `stoerung_59`, `stoerung_wartung`); bei 60 Minuten
+  Störung, allgemein für alle Ereignisse (`kurze_sperre_nie`, `wartungssperre_nie`; Beispiele `stoerung_59`, `stoerung_wartung`);
+  bei einer Wartungssperre kommt es auf die Dauer nicht an, auch wenn sie nicht angegeben ist; bei 60 Minuten
   hängt es an den Wertungen (`stoerung_60`). Ein Ereignis, das nicht unvorhersehbar ist, ist nie erhebliche Störung
   (`keine_stoerung_ohne_unvorhersehbar`).
 * `mehrfachbestellungMoeglich`: Höchstens drei aneinander grenzende Länder sind die Grenze (`mehrfach_3`, `mehrfach_4`).
@@ -132,8 +133,8 @@ unvorhersehbaren Ereignisse“ und scheiden deshalb aus (nein, feststehend). Son
 (Auswirkung oder Eingreifen). -/
 def erheblicheStoerung (stichtag : Datum) (e : Ereignis) : Option Wertung.Wertung :=
   if fassungModelliert stichtag then
-    some (if (match e.sperreMinuten with
-        | some d => e.wartungOderReinigung || decide (d < 60)
+    some (if e.wartungOderReinigung || (match e.sperreMinuten with
+        | some d => decide (d < 60)
         | none => false) then Wertung.Wertung.nein
       else Wertung.Wertung.und e.unvorhersehbar (Wertung.Wertung.oder e.verkehrsflussAuswirkung e.eingriffNoetig))
   else
@@ -193,6 +194,16 @@ theorem stoerung_wartung :
     erheblicheStoerung d (ereignis .ja .ja .ja true (some 300)) = some .nein := by
   decide
 
+/-- § 2 Z 6: ohne Sperre und ohne Wartung entscheiden die Wertungen. -/
+theorem stoerung_ohne_sperre :
+    erheblicheStoerung d (ereignis .ja .ja .nein false none) = some .ja := by
+  decide
+
+/-- § 2 Z 6: eine Wartungssperre ohne Angabe der Dauer scheidet ebenso aus. -/
+theorem stoerung_wartung_ohne_dauer :
+    erheblicheStoerung d (ereignis .ja .ja .ja true none) = some .nein := by
+  decide
+
 /-- § 2 Z 6: Unvorhersehbarkeit offen, Auswirkung bejaht: offen. -/
 theorem stoerung_offen :
     erheblicheStoerung d (ereignis .offen .ja .nein false (some 120)) = some .offen := by
@@ -213,10 +224,10 @@ theorem keine_stoerung_ohne_unvorhersehbar (stichtag : Datum) (e : Ereignis)
   cases e.wartungOderReinigung <;> cases e.sperreMinuten <;> simp [Wertung.Wertung.und]
 
 /-- § 2 Z 6: Eine Sperre für Wartung oder Reinigung ist, gleich wie lang, keine erhebliche Störung. -/
-theorem wartungssperre_nie (stichtag : Datum) (e : Ereignis) (d : Nat) (hs : e.sperreMinuten = some d)
+theorem wartungssperre_nie (stichtag : Datum) (e : Ereignis)
     (hw : e.wartungOderReinigung = true) (hf : fassungModelliert stichtag = true) :
     erheblicheStoerung stichtag e = some .nein := by
   unfold erheblicheStoerung
-  simp [hf, hs, hw]
+  simp [hf, hw]
 
 end AustrianLawLean.StrassentunnelSG.Geltung

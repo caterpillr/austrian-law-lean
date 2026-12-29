@@ -25,6 +25,10 @@ der folgenden Ausbildungsabschlüsse:“ (lit a bis i; bis 31. August 2026, `LKT
 § 30 Abs 1, `LKT40019737`: „Fachliches Anstellungserfordernis für Kleinkinderzieherinnen ist eine facheinschlägige Ausbildung
 im Rahmen von zumindest 430 Unterrichtseinheiten.“ Lit h: „ein Praktikum im Ausmaß von zumindest 160 Unterrichtseinheiten.“
 
+§ 30 Abs 3, `LKT40019737`: „Der Ausbildung nach Abs. 1 ist der erfolgreiche Abschluss des zweiten Semesters des Kollegs der
+Bildungsanstalt für Elementarpädagogik, wenn die Ausbildung zielstrebig weiter verfolgt wird, oder der erfolgreiche Abschluss
+der Fachschule für pädagogische Assistenzberufe gleichzuhalten.“
+
 § 30a, `LKT40017862`: „In Förderkindergärten oder Inklusionsgruppen kann anstelle einer Kleinkinderzieherin nach § 30 auch eine
 Fach-Sozialbetreuerin BA oder BB im Sinne des Kärntner Sozialbetreuungsberufegesetzes eingesetzt werden.“
 
@@ -55,13 +59,16 @@ Das Modell antwortet für Stichtage ab dem 1. September 2024 (`none` davor). §�
 geändert (LGBl. Nr. 54/2026); der Stichtag wählt die Fassung. Stichtag ist der Tag der Anstellung, der Verwendung oder der
 Entscheidung.
 
-## Offene Frage zum Außerkrafttreten
+## Befristete Novellenteile
 
-Anlage 1 (`LKT40021380`) sagt zur LGBl. Nr. 14/2022, sie trete mit Ablauf des 31. Dezember 2026 außer Kraft (Abs 2 betrifft
-§ 34 Abs 3 und 5), und ebenso zu Art. I Z 2, 4 und 5 einer weiteren Novelle (LGBl. Nr. 88/2022). Die geltenden Fassungen der
-§§ 28 und 34 (`LKT40021370`, `LKT40021371`) haben im RIS kein Außerkrafttretensdatum und keine Nachfolgefassung ab 2027
-wurde gefunden. Welche Stellen jene Anordnungen treffen, ist nicht geprüft; die Funktionen zu § 34 Abs 3 und 5 antworten deshalb ab
-1. Jänner 2027 mit `offen` bzw. `none`, die übrigen gelten unter diesem Vorbehalt.
+* LGBl. Nr. 88/2022, Art. III Abs 2: „Art. I Z 2, 4 und 5 treten am 31. Dezember 2026 außer Kraft.“ Z 2 hat den ganzen
+  § 27 Abs 1 neu gefasst, Z 4 hat § 30 Abs 3 angefügt (und in Abs 1 eine für das Modell unerhebliche Wortfolge
+  gestrichen), Z 5 hat in § 31 den Satz zum Bachelorstudium angefügt (und ein Wort ersetzt).
+* LGBl. Nr. 14/2022 hat § 34 Abs 3 bis 5 angefügt (und § 47 ergänzt). Sein Art. II Abs 1 lautete ‚mit Ablauf des
+  31. Dezember 2022‘; LGBl. Nr. 88/2022, Art. II, hat das Datum durch den 31. Dezember 2026 ersetzt.
+* In den Kärntner LGBl. bis LGBl. Nr. 88/2026 (Volltextsuche nach ‚Kinderbildungs‘ am 29. Dezember 2026) wurde keine
+  Verlängerung oder Aufhebung dieser Befristungen gefunden. Die RIS-Fassungen der §§ 27, 30, 31 und 34 (`LKT40017882`,
+  `LKT40019737`, `LKT40017883`, `LKT40021371`) zeigen kein Außerkrafttretensdatum.
 
 ## Rechtsprechung
 
@@ -70,6 +77,15 @@ Suchen im RIS am 29. Dezember 2026 (Justiz nach Norm K-KBBG §§ 26a, 27, 30, 34
 
 ## Lesart
 
+* **Der 31. Dezember 2026** (LGBl. Nr. 88/2022). Ob dieser Tag bei ‚am 31. Dezember 2026 außer Kraft‘ noch dazugehört,
+  ist eine Lesart: an diesem Tag `offen`.
+* **Ab dem 31. Dezember 2026** (§§ 27, 30 Abs 3, 31). Ob danach alter Text wieder auflebt, ist nicht entschieden. Deshalb
+  gilt: Der Entfall des Leitungslehrganges durch ein Bachelorstudium und die Gleichhaltung nach § 30 Abs 3 sind `offen`.
+  Bei Kindergarten, Kindertagesstätte und Förderkindergarten (§ 27 Abs 1 wurde als Ganzes neu gefasst) ist jedes Ergebnis
+  außer `ja` `offen`; `ja` setzt Abschluss, Dienstzeit und absolvierten Lehrgang voraus, wie sie auch die Fassung vor der
+  LGBl. Nr. 88/2022 (`LKT40011285`) verlangte. Bei Hort und Förderhort bleiben die übrigen Erfordernisse des § 31, die
+  nicht befristet sind.
+* **Ab 2027** (§ 34 Abs 3 und 5, LGBl. Nr. 14/2022, ‚mit Ablauf des 31. Dezember 2026‘): `offen` bzw. `none`.
 * **Kombinierte Prüfung.** Ob die Befähigungsprüfung ‚für Kindergärtnerinnen und Horterzieherinnen‘ (§ 32 Abs 1 lit b) auch
   die ‚für Kindergärtnerinnen‘ nach § 28 Abs 1 lit c ist, sagt der Text nicht (`offen`).
 * **Lehramtsstudium.** § 32 Abs 1 lit c nennt eine ‚Lehrbefähigungs- oder Lehramtsprüfung‘; ob ein abgeschlossenes
@@ -89,6 +105,8 @@ Suchen im RIS am 29. Dezember 2026 (Justiz nach Norm K-KBBG §§ 26a, 27, 30, 34
 
 * **Bachelor Elementarpädagogik erst seit September 2026 als Abschluss genannt** (`bachelor_erst_ab_september_2026`): Die
   Aufzählung des § 28 Abs 1 nannte ihn davor nicht, obwohl § 27 Abs 1 Satz 3 ihn schon kannte.
+* **Der Entfall des Leitungslehrganges durch ein Bachelorstudium ist befristet** (`bachelor_dispens_befristet`): Ein
+  Bachelorstudium ersetzt den Lehrgang sicher nur bis 30. Dezember 2026.
 * **Die Ausnahme für die Leitung wurde von zwei auf drei Jahre verlängert** (`leitung_ausnahme_stufen`).
 
 ## Nicht modelliert
@@ -105,7 +123,7 @@ Suchen im RIS am 29. Dezember 2026 (Justiz nach Norm K-KBBG §§ 26a, 27, 30, 34
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 26a bis 35 K-KBBG (Kärnten): Anstellung in Kindergarten, Kindertagesstätte und Hort, Leitung, Ersatzerfordernisse, Zeugnisse | `bachelor_erst_ab_september_2026`, `leitung_ausnahme_stufen`, `hort_ohne_paed_ausbildung`
+-- Modultabelle: §§ 26a bis 35 K-KBBG (Kärnten): Anstellung in Kindergarten, Kindertagesstätte und Hort, Leitung, Ersatzerfordernisse, Zeugnisse | `bachelor_erst_ab_september_2026`, `bachelor_dispens_befristet`, `leitung_ausnahme_stufen`, `hort_ohne_paed_ausbildung`
 
 namespace AustrianLawLean.KKBBG.Anstellung
 
@@ -122,6 +140,10 @@ def novelle2026 : Datum := ⟨2026, 9, 1⟩
 
 /-- Inkrafttreten der LGBl. Nr. 63/2019 (Lesart, siehe Kopf). -/
 def novelle2019 : Datum := ⟨2019, 7, 30⟩
+
+/-- Ab diesem Tag ist offen, was aus Art. I Z 2, 4 und 5 der LGBl. Nr. 88/2022 wird (§ 27 Abs 1, § 30 Abs 3, § 31 Satz 3; Art. III
+Abs 2: „am 31. Dezember 2026 außer Kraft“; der Tag selbst ist als Lesart mitgerechnet). -/
+def befristung2022 : Datum := ⟨2026, 12, 31⟩
 
 /-! ## Persönliche Erfordernisse (§ 26a) -/
 
@@ -261,18 +283,21 @@ inductive Nachweis30 where
   /-- Art. II Abs. 5 LGBl. Nr. 63/2019: vor dem Inkrafttreten abgeschlossene Ausbildung. -/
   | altausbildung (abschluss : Datum) (praxisMonate : Nat) (praktikumNachgewiesen : Bool)
 
-/-- § 30: Ist das fachliche Erfordernis erfüllt? `praxisMonate` zählt die praktische Tätigkeit, die beim Inkrafttreten der
+/-- § 30: Ist das fachliche Erfordernis erfüllt? `none` vor dem 1. September 2024. Die Gleichhaltung nach § 30 Abs 3 ist ab
+`befristung2022` `offen`. `praxisMonate` zählt die praktische Tätigkeit, die beim Inkrafttreten der
 LGBl. Nr. 63/2019 vorzuweisen war. Bei der Altausbildung ohne drei Monate Praxis und ohne nachgeholtes
 Praktikum sagt der Text nichts über den Stand während der zehn Jahre (`offen`). Die Altausbildung nach dem Inkrafttreten fällt
 nicht unter die Übergangsregel (`nein`; maßgeblich ist dann § 30 Abs 1). -/
-def nach30 : Nachweis30 → Wertung
-  | .ausbildung einschlaegig inhalte einheiten praktikum =>
-    und einschlaegig (und inhalte (ofBool (decide (430 ≤ einheiten) && decide (160 ≤ praktikum))))
-  | .kollegZweitesSemester z => z
-  | .fachschule => .ja
-  | .altausbildung abschluss monate nachgewiesen =>
-    if !Datum.lt abschluss novelle2019 then .nein
-    else if decide (3 ≤ monate) || nachgewiesen then .ja else .offen
+def nach30 (stichtag : Datum) (nachweis : Nachweis30) : Option Wertung :=
+  if Datum.lt stichtag modellBeginn then none
+  else some (match nachweis with
+    | .ausbildung einschlaegig inhalte einheiten praktikum =>
+      und einschlaegig (und inhalte (ofBool (decide (430 ≤ einheiten) && decide (160 ≤ praktikum))))
+    | .kollegZweitesSemester z => if Datum.lt stichtag befristung2022 then z else und z .offen
+    | .fachschule => if Datum.lt stichtag befristung2022 then .ja else .offen
+    | .altausbildung abschluss monate nachgewiesen =>
+      if !Datum.lt abschluss novelle2019 then .nein
+      else if decide (3 ≤ monate) || nachgewiesen then .ja else .offen)
 
 /-- § 30a: Fach-Sozialbetreuerin BA oder BB anstelle einer Kleinkinderzieherin, nur in Förderkindergärten und
 Inklusionsgruppen. -/
@@ -304,17 +329,27 @@ def grundabschluss (stichtag : Datum) : Leitungsart → Abschluss → Wertung
   | .foerderhort => nach33
 
 /-- § 27 Abs 1 Satz 3, § 31 Satz 3: Der Leitungslehrgang (mindestens 160 Unterrichtseinheiten, § 27 Abs 2) entfällt bei
-abgeschlossenem Bachelorstudium. Ob der Bachelor Professional dazu zählt, ist `offen`. -/
-def lehrgangErfuellt (b : Bewerberin) : Wertung :=
+abgeschlossenem Bachelorstudium. Ob der Bachelor Professional dazu zählt, ist `offen`; ab `befristung2022` ist der Entfall
+auch beim Bachelorstudium `offen`. -/
+def lehrgangErfuellt (stichtag : Datum) (b : Bewerberin) : Wertung :=
   oder (ofBool (decide (160 ≤ b.lehrgangEinheiten)))
-    (if .bachelor ∈ b.abschluesse then .ja else if .bachelorProfessional ∈ b.abschluesse then .offen else .nein)
+    (if .bachelor ∈ b.abschluesse then (if Datum.lt stichtag befristung2022 then .ja else .offen)
+     else if .bachelorProfessional ∈ b.abschluesse then .offen else .nein)
+
+/-- Hat § 27 Abs 1 die Leitungsart als Ganzes geregelt (befristete Neufassung der LGBl. Nr. 88/2022)? -/
+def nach27Abs1 : Leitungsart → Bool
+  | .kindergartenOderTagesstaette | .foerderkindergarten => true
+  | .hort | .foerderhort => false
 
 /-- §§ 27, 31: Darf die Bewerberin als Leiterin angestellt werden, soweit es um die fachlichen Erfordernisse geht? `nein`,
-wenn eines fehlt; `ja` heißt: die fachlichen Voraussetzungen sind erfüllt. -/
+wenn eines fehlt; `ja` heißt: die fachlichen Voraussetzungen sind erfüllt. Ab `befristung2022` ist bei den Leitungsarten nach
+§ 27 Abs 1 jedes Ergebnis außer `ja` `offen`. -/
 def leitungFachlich (stichtag : Datum) (art : Leitungsart) (b : Bewerberin) : Option Wertung :=
   if Datum.lt stichtag modellBeginn then none
-  else some (und (einer (grundabschluss stichtag art) b.abschluesse)
-    (und (ofBool (decide (24 ≤ b.dienstmonate))) (lehrgangErfuellt b)))
+  else
+    let ergebnis := und (einer (grundabschluss stichtag art) b.abschluesse)
+      (und (ofBool (decide (24 ≤ b.dienstmonate))) (lehrgangErfuellt stichtag b))
+    some (if nach27Abs1 art && !Datum.lt stichtag befristung2022 && ergebnis != .ja then .offen else ergebnis)
 
 /-! ## Ersatzerfordernisse (§ 34 Abs 1) -/
 
@@ -360,8 +395,8 @@ def ersatz (stichtag : Datum) (geeigneteVerfuegbar : Wertung) (v : Verwendung) (
 Elementarpädagogin nur in einem kündbaren Dienstverhältnis zulässig. -/
 def dienstverhaeltnisZulaessig (oeffentlicherDienstgeber kuendbar : Bool) : Bool := !oeffentlicherDienstgeber || kuendbar
 
-/-- Ab diesem Tag ist offen, was aus den Regeln des § 34 Abs 3 und 5 wird: Die LGBl. Nr. 14/2022 tritt mit Ablauf des 31. Dezember 2026
-außer Kraft (siehe Dateikopf). -/
+/-- Ab diesem Tag ist offen, was aus den Regeln des § 34 Abs 3 und 5 wird: LGBl. Nr. 14/2022, der diese Absätze angefügt hat,
+tritt mit Ablauf des 31. Dezember 2026 außer Kraft (Art. II Abs 1 in der Fassung der LGBl. Nr. 88/2022). -/
 def ausserKraft2027 : Datum := ⟨2027, 1, 1⟩
 
 /-- § 34 Abs 3: höchste Dauer der Ausnahme für die Leitung in Jahren. `none` vor dem 1. September 2024 und ab 2027. -/
@@ -416,25 +451,43 @@ theorem ersatz_nur_ohne_geeignete (stichtag : Datum) (v : Verwendung) (p : Ersat
     (h : Datum.lt stichtag modellBeginn = false) : ersatz stichtag .ja v p = some .nein := by
   simp [ersatz, h, Wertung.und, Wertung.nicht]
 
+/-- Ohne absolvierten Lehrgang ersetzt das Bachelorstudium ihn bis 30. Dezember 2026; ab 31. Dezember 2026 ist die Antwort
+`offen`. -/
+theorem bachelor_dispens_befristet :
+    leitungFachlich ⟨2026, 12, 30⟩ .kindergartenOderTagesstaette ⟨[.bachelor], 24, 0⟩ = some .ja ∧
+      leitungFachlich ⟨2026, 12, 31⟩ .kindergartenOderTagesstaette ⟨[.bachelor], 24, 0⟩ = some .offen ∧
+      leitungFachlich ⟨2027, 1, 1⟩ .kindergartenOderTagesstaette ⟨[.bachelor], 24, 0⟩ = some .offen := by decide
+
 /-! ## Beispiele -/
 
 /-- Eine Bewerberin mit Diplomprüfung für Elementarpädagogik, zwei Jahren Dienst und Lehrgang. -/
 def musterBewerberin : Bewerberin := ⟨[.diplomElementar false], 24, 160⟩
 
 example : leitungFachlich ⟨2027, 1, 1⟩ .kindergartenOderTagesstaette musterBewerberin = some .ja := by decide
-example : leitungFachlich ⟨2027, 1, 1⟩ .kindergartenOderTagesstaette { musterBewerberin with dienstmonate := 23 }
+/- § 27: Vor dem 31. Dezember 2026 fehlt die Dienstzeit bzw. der Lehrgang mit `nein`, danach `offen`. -/
+example : leitungFachlich ⟨2026, 12, 30⟩ .kindergartenOderTagesstaette { musterBewerberin with dienstmonate := 23 }
+    = some .nein := by decide
+example : leitungFachlich ⟨2026, 12, 31⟩ .kindergartenOderTagesstaette { musterBewerberin with dienstmonate := 23 }
+    = some .offen := by decide
+example : leitungFachlich ⟨2026, 12, 30⟩ .kindergartenOderTagesstaette { musterBewerberin with lehrgangEinheiten := 159 }
     = some .nein := by decide
 example : leitungFachlich ⟨2027, 1, 1⟩ .kindergartenOderTagesstaette { musterBewerberin with lehrgangEinheiten := 159 }
-    = some .nein := by decide
-example : leitungFachlich ⟨2027, 1, 1⟩ .kindergartenOderTagesstaette ⟨[.bachelor], 24, 0⟩ = some .ja := by decide
+    = some .offen := by decide
 example : leitungFachlich ⟨2026, 8, 31⟩ .kindergartenOderTagesstaette ⟨[.bachelor], 24, 0⟩ = some .nein := by decide
-example : leitungFachlich ⟨2027, 1, 1⟩ .kindergartenOderTagesstaette ⟨[.bachelorProfessional], 24, 0⟩ = some .offen := by
+example : leitungFachlich ⟨2026, 9, 1⟩ .kindergartenOderTagesstaette ⟨[.bachelorProfessional], 24, 0⟩ = some .offen := by
   decide
-example : leitungFachlich ⟨2027, 1, 1⟩ .foerderkindergarten musterBewerberin = some .nein := by decide
+example : leitungFachlich ⟨2026, 9, 1⟩ .foerderkindergarten musterBewerberin = some .nein := by decide
+example : leitungFachlich ⟨2027, 1, 1⟩ .foerderkindergarten musterBewerberin = some .offen := by decide
+example : leitungFachlich ⟨2027, 1, 1⟩ .foerderkindergarten ⟨[.lehrgangInklusive90], 24, 160⟩ = some .ja := by decide
+/- § 31: Die übrigen Erfordernisse bleiben auch 2027. -/
 example : leitungFachlich ⟨2027, 1, 1⟩ .hort ⟨[.diplomElementar true], 24, 160⟩ = some .ja := by decide
 example : leitungFachlich ⟨2027, 1, 1⟩ .hort musterBewerberin = some .nein := by decide
+example : leitungFachlich ⟨2026, 12, 30⟩ .hort ⟨[.diplomElementar true, .bachelor], 24, 0⟩ = some .ja := by decide
+example : leitungFachlich ⟨2027, 1, 1⟩ .hort ⟨[.diplomElementar true, .bachelor], 24, 0⟩ = some .offen := by decide
+example : leitungFachlich ⟨2027, 1, 1⟩ .hort ⟨[.diplomElementar true], 24, 0⟩ = some .nein := by decide
 example : leitungFachlich ⟨2027, 1, 1⟩ .foerderhort ⟨[.lehramtSonderschule], 30, 200⟩ = some .ja := by decide
 example : leitungFachlich ⟨2024, 8, 31⟩ .hort musterBewerberin = none := by decide
+example : leitungFachlich ⟨2024, 9, 1⟩ .hort ⟨[.diplomElementar true], 24, 160⟩ = some .ja := by decide
 
 example : persoenlich ⟨2027, 1, 1⟩ true .ja [] true true = some .ja := by decide
 example : persoenlich ⟨2027, 1, 1⟩ false .ja [] true true = some .nein := by decide
@@ -455,12 +508,23 @@ example : zeugnisTauglich .inlandSchule = .ja ∧ zeugnisTauglich .inlandSonstig
     zeugnisTauglich (.drittstaat false false true) = .nein ∧ zeugnisTauglich (.drittstaat false true false) = .nein ∧
     zeugnisTauglich (.drittstaat false true true) = .ja ∧ zeugnisTauglich (.drittstaat true false false) = .ja := by decide
 
-example : nach30 (.ausbildung .ja .ja 430 160) = .ja ∧ nach30 (.ausbildung .ja .ja 429 160) = .nein ∧
-    nach30 (.ausbildung .ja .ja 430 159) = .nein ∧ nach30 (.ausbildung .offen .ja 430 160) = .offen ∧
-    nach30 (.kollegZweitesSemester .nein) = .nein ∧ nach30 .fachschule = .ja := by decide
+example : nach30 ⟨2027, 1, 1⟩ (.ausbildung .ja .ja 430 160) = some .ja ∧
+    nach30 ⟨2027, 1, 1⟩ (.ausbildung .ja .ja 429 160) = some .nein ∧
+    nach30 ⟨2027, 1, 1⟩ (.ausbildung .ja .ja 430 159) = some .nein ∧
+    nach30 ⟨2027, 1, 1⟩ (.ausbildung .offen .ja 430 160) = some .offen ∧
+    nach30 ⟨2024, 8, 31⟩ (.ausbildung .ja .ja 430 160) = none ∧
+    nach30 ⟨2024, 9, 1⟩ (.ausbildung .ja .ja 430 160) = some .ja := by decide
 
-example : nach30 (.altausbildung ⟨2019, 7, 29⟩ 3 false) = .ja ∧ nach30 (.altausbildung ⟨2019, 7, 29⟩ 2 false) = .offen ∧
-    nach30 (.altausbildung ⟨2019, 7, 29⟩ 0 true) = .ja ∧ nach30 (.altausbildung ⟨2019, 7, 30⟩ 3 false) = .nein := by decide
+/- § 30 Abs 3: bis 30. Dezember 2026 gleichgehalten, ab 31. Dezember 2026 `offen`. -/
+example : nach30 ⟨2026, 12, 30⟩ .fachschule = some .ja ∧ nach30 ⟨2026, 12, 31⟩ .fachschule = some .offen ∧
+    nach30 ⟨2027, 1, 1⟩ .fachschule = some .offen ∧ nach30 ⟨2026, 12, 30⟩ (.kollegZweitesSemester .ja) = some .ja ∧
+    nach30 ⟨2026, 12, 31⟩ (.kollegZweitesSemester .ja) = some .offen ∧
+    nach30 ⟨2027, 1, 1⟩ (.kollegZweitesSemester .nein) = some .nein := by decide
+
+example : nach30 ⟨2027, 1, 1⟩ (.altausbildung ⟨2019, 7, 29⟩ 3 false) = some .ja ∧
+    nach30 ⟨2027, 1, 1⟩ (.altausbildung ⟨2019, 7, 29⟩ 2 false) = some .offen ∧
+    nach30 ⟨2027, 1, 1⟩ (.altausbildung ⟨2019, 7, 29⟩ 0 true) = some .ja ∧
+    nach30 ⟨2027, 1, 1⟩ (.altausbildung ⟨2019, 7, 30⟩ 3 false) = some .nein := by decide
 
 example : anstelle30a true true = true ∧ anstelle30a false true = false ∧ anstelle30a true false = false := by decide
 

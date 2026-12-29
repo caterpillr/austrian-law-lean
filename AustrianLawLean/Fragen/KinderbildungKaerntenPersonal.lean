@@ -12,11 +12,13 @@ Dateikopf der Module). Keine Rechtsauskunft. Siehe README.
 namespace AustrianLawLean.Fragen.KinderbildungKaerntenPersonal
 
 open AustrianLawLean.KKBBG.Anstellung in
-/-- **Frage:** Kann jemand mit Bachelor Elementarpädagogik und zwei ununterbrochenen Dienstjahren in Kärnten ohne Leitungslehrgang
-Kindergartenleiterin werden (ab September 2026)?
-**Antwort:** Ja, soweit es die fachlichen Erfordernisse betrifft (§§ 27 und 28 K-KBBG). -/
+/-- **Frage:** Können Sie in Kärnten mit Bachelor Elementarpädagogik und zwei ununterbrochenen Dienstjahren ohne
+Leitungslehrgang Kindergartenleiterin werden, wenn Sie am 30. Dezember 2026 angestellt werden?
+**Antwort:** Ja, soweit es die fachlichen Erfordernisse betrifft (§§ 27 und 28 K-KBBG). Ab dem 31. Dezember 2026 ist das
+offen. Diese Erleichterung ist im Kärntner Gesetz befristet. -/
 theorem frage_kaernten_bachelor_leitung :
-    leitungFachlich ⟨2026, 9, 1⟩ .kindergartenOderTagesstaette ⟨[.bachelor], 24, 0⟩ = some .ja := by decide
+    leitungFachlich ⟨2026, 12, 30⟩ .kindergartenOderTagesstaette ⟨[.bachelor], 24, 0⟩ = some .ja ∧
+      leitungFachlich ⟨2026, 12, 31⟩ .kindergartenOderTagesstaette ⟨[.bachelor], 24, 0⟩ = some .offen := by decide
 
 open AustrianLawLean.KKBBG.Anstellung in
 /-- **Frage:** Galt das in Kärnten auch schon im August 2026?
@@ -33,10 +35,10 @@ theorem frage_kaernten_hort_allein :
     ersatz ⟨2027, 1, 1⟩ .nein (.hort false .nein) musterErsatz = some .nein := by decide
 
 open AustrianLawLean.KKBBG.Bewilligung in
-/-- **Frage:** Ist in Kärnten nach einem angezeigten Umbau der abweichende Betrieb zulässig, wenn die Landesregierung drei Monate lang nicht auf die Anzeige reagiert?
-**Antwort:** Ja, wenn die drei Monate ab dem Einlangen der Anzeige unverändert gelaufen sind (§ 8 Abs 4 K-KBBG). Steht das nicht
-fest, etwa weil Unterlagen fehlten oder die Frist verlängert wurde, bleibt es offen. Ob der Umbau baurechtlich erlaubt ist, ist damit nicht gesagt. Am Stichtag nach Ablauf der Frist:
-Anzeige am 8. Februar 2027, geprüft am 11. Mai 2027. -/
+/-- **Frage:** Dürfen Sie in Kärnten nach der Anzeige eines Umbaus den geänderten Betrieb führen, wenn die Landesregierung drei
+Monate lang nicht reagiert?
+**Antwort:** Ja, wenn Ihre Anzeige rechtzeitig und mängelfrei eingelangt ist und die Frist nicht verlängert wurde (§ 8 Abs 4
+K-KBBG). Steht das nicht fest, bleibt es offen. Ob der Umbau baurechtlich erlaubt ist, ist damit nicht gesagt. -/
 theorem frage_kaernten_schweigen_umbau :
     abweichenderBetrieb ⟨2027, 1, 1⟩ (some ⟨2027, 2, 8⟩) .ja .keine ⟨2027, 5, 11⟩ = some .ja ∧
       abweichenderBetrieb ⟨2027, 1, 1⟩ (some ⟨2027, 2, 8⟩) .offen .keine ⟨2027, 5, 11⟩ = some .offen := by decide +kernel

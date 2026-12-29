@@ -50,12 +50,16 @@ ergaben keine Entscheidung zu diesem Gesetz.
 * **Vier Monate und vier Wochen ‚vorher‘.** Rückwärts berechnet: vier Monate vor dem 1. Jänner ist der 1. September (fehlt der
   Tag im Zielmonat, der letzte Tag des Monats). Fällt der so berechnete Tag auf einen freien Tag, ist eine Einbringung
   zwischen dem vorangehenden Werktag und diesem Tag `offen`. Der Text nennt für eine verspätete Einbringung keine Folge.
+* **Fristenunterbrechung 2020** (2. COVID-19-JuBG und COVID-19-VwBG): nicht modelliert; das Modell antwortet erst ab September
+  2024.
 * **Drei Monate nach § 8 Abs 2.** Ende am gleich bezeichneten Tag des dritten Monats (§ 32 Abs 2 AVG), bei freiem Tag bis
   zum nächsten Werktag `offen`. Eine Reaktion nach Ablauf wirkt nach dem Wortlaut nicht mehr als Untersagung; was sie als
   Bescheid bewirkt, ist `offen`.
-* **§ 8 Abs 4 Satz 2 (Kärntner Dienstleistungsgesetz sinngemäß).** Der Wortlaut der §§ 8 und 9 jenes Gesetzes ist nicht gelesen.
-  Annahme: Danach kann die Frist später beginnen oder verlängert werden (etwa bei unvollständigen Unterlagen), nicht früher
-  enden. Ob sie unverändert lief, ist deshalb eine Eingabe (`fristUnveraendert`); nur bei `ja` wirkt das Schweigen.
+* **§ 8 Abs 4 Satz 2 (Kärntner Dienstleistungsgesetz sinngemäß).** K-DLG § 9 Abs 3 (`LKT40007287`): „Die in Abs. 2 geregelte
+  Frist beginnt erst mit rechtzeitigem Einlangen eines mängelfreien Antrages.“ Nach § 9 Abs 2 kann die Behörde die Frist einmal
+  angemessen verlängern. § 8 K-DLG (`LKT40015076`) betrifft die Vorlage von Dokumenten. Sinngemäß angewendet: Die Frist läuft ab
+  dem Einlangen nur, wenn die Anzeige rechtzeitig (vier Monate vor der Durchführung, § 8 Abs 1) und mängelfrei eingelangt und die
+  Frist nicht verlängert wurde. Das ist eine Eingabe (`fristUnveraendert`); nur bei `ja` wirkt das Schweigen.
 * **§ 7 Abs 2 ‚§§ 10 bis 14‘.** Gelesen samt §§ 14a und 14b.
 * **§ 6 Abs 3.** Der Ablauf der drei Monate ohne Entscheidung ersetzt die Bewilligung nicht; anders als § 8 Abs 4 sagt § 6 das
   nicht.
@@ -74,7 +78,8 @@ ergaben keine Entscheidung zu diesem Gesetz.
 * Sonderformen (§ 17a, eigene Bewilligung mit Abweichungen von §§ 5, 10 und 11 Abs 2), Kleingruppen (§ 51a, eigene
   Bewilligung) und Tagesmütter und Tagesväter (§ 45; § 49 wendet §§ 4 und 9 sinngemäß an).
 * Die Verordnung nach § 5 Abs 4 und die Anforderungen an Gebäude (§ 5).
-* §§ 8 und 9 des Kärntner Dienstleistungsgesetzes (§ 8 Abs 4 Satz 2); ihre Wirkung auf die Frist ist nur eine Eingabe.
+* §§ 8 und 9 des Kärntner Dienstleistungsgesetzes (§ 8 Abs 4 Satz 2) werden nicht gerechnet; ob die Frist ab dem Einlangen
+  lief, ist Eingabe.
 * Die Auflagen nach § 6 Abs 4, die Entscheidungsfrist des § 6 Abs 3 (ohne eigene Rechtsfolge) und § 8 Abs 1 Satz 2 (Angabe,
   ob der Betrieb aufrechterhalten werden soll).
 * Die Antragsunterlagen nach § 7 Abs 1 lit a bis e nur als Vollständigkeit.
@@ -201,9 +206,8 @@ def binnenFrist (anzeige am : Datum) : Wertung := rechtzeitigMitOderOhneVerschie
 /-- § 8 Abs 4: Ist am Tag `heute` ein von der Bewilligung abweichender Betrieb zulässig? `anzeige`: Tag des Einlangens. Ohne
 Anzeige nicht; nach Ablauf der Frist ohne Äußerung ja; während der Frist nur mit Genehmigung. Eine Reaktion, die am Tag
 `heute` noch nicht ergangen ist, zählt nicht. Eine Äußerung binnen der Frist, die weder untersagt noch genehmigt, schließt
-das Schweigen aus; was dann gilt, sagt der Text nicht (`offen`). `fristUnveraendert` (§ 8 Abs 4 Satz 2, §§ 8 und 9 des Kärntner
-Dienstleistungsgesetzes sinngemäß): Die Frist lief ab dem Einlangen und wurde nicht verlängert, etwa weil die Unterlagen
-vollständig waren. Nur bei `ja` trägt das Schweigen nach drei Monaten, sonst bleibt es `offen`. -/
+das Schweigen aus; was dann gilt, sagt der Text nicht (`offen`). `fristUnveraendert` (§ 8 Abs 4 Satz 2, § 9 Abs 2 und 3 des Kärntner
+Dienstleistungsgesetzes sinngemäß): Die Anzeige ist rechtzeitig und mängelfrei eingelangt und die Frist wurde nicht verlängert. Nur bei `ja` trägt das Schweigen nach drei Monaten, sonst bleibt es `offen`. -/
 def abweichenderBetrieb (stichtag : Datum) (anzeige : Option Datum) (fristUnveraendert : Wertung) (reaktion : Reaktion)
     (heute : Datum) : Option Wertung :=
   if Datum.lt stichtag modellBeginn then none

@@ -1,3 +1,5 @@
+import AustrianLawLean.Grundlagen.Datum
+
 /-!
 # Tiroler Feldschutzgesetz 2000 (Ausschnitt: Waldbewuchs an der Grenze, Beseitigungsauftrag, Strafen)
 
@@ -12,8 +14,8 @@ Daten wieder; für früher begangene Fälle sind sie nicht beurteilt.
 § 13 (`LTI40039547`) Abs 1: das Gesetz tritt „mit dem Ablauf des Tages der Kundmachung“ in Kraft (in der Fassung ab 13. 9.
 2000; § 13 Abs 2 hebt das Tiroler Feldschutzgesetz, LGBl. Nr. 8/1989, auf). Übergangsregeln für Fälle davor
 gibt es im Gesetz nicht. Die Pflicht des § 6 gilt in der Fassung ab 1. 1. 2014, die Strafdrohung des § 10 in
-der Fassung ab 1. 5. 2017. Die Höchstbeträge geben für Taten davor `none` (`hoechstCentAb`); für § 6 und § 10
-lit c ist das Modell für Vorgänge davor nicht beurteilt.
+der Fassung ab 1. 5. 2017. Die Funktionen nehmen den maßgeblichen Tag als Datum und geben davor `none`: § 6 vor dem
+1. 1. 2014, § 7 Abs 4 vor dem 13. 9. 2000, § 10 vor dem 1. 5. 2017.
 
 § 6 Abs 1: „Grundflächen, die bisher nicht Wald waren, sind bei der Umwandlung in Wald […] entlang der
 Grenze zu fremden landwirtschaftlichen Grundflächen in einer Breite von zehn Metern von forstlichem
@@ -88,6 +90,17 @@ Keine Rechtsauskunft. Siehe README.
 
 namespace AustrianLawLean.TirFeldSchG.Feldschutz
 
+open AustrianLawLean.Grundlagen (Datum)
+
+/-- Ab diesem Tag gilt die gelesene Fassung des § 6. -/
+def beginn6 : Datum := ⟨2014, 1, 1⟩
+
+/-- Ab diesem Tag gilt die gelesene Fassung des § 7 (Kundmachung des Gesetzes). -/
+def beginn7 : Datum := ⟨2000, 9, 13⟩
+
+/-- Ab diesem Tag gilt die gelesene Fassung des § 10. -/
+def beginn10 : Datum := ⟨2017, 5, 1⟩
+
 /-! ## Mindestabstand zum Wald (§ 6) -/
 
 /-- § 6 Abs 1: die freizuhaltende Breite von zehn Metern, in Zentimetern gezählt. -/
@@ -125,55 +138,56 @@ def musterGrundflaeche : Grundflaeche :=
 /-- § 6 Abs 1 und 2: die Verpflichtung zur Freihaltung trifft eine bisher nicht bewaldete Grundfläche an
 fremdem landwirtschaftlichem Grund, die durch Aufforstung oder Naturverjüngung umgewandelt wird. Die
 Ausnahme des Abs 2 gilt nur für eine Aufforstung in Erfüllung einer Pflicht, die keine Ersatzaufforstung
-ist; die Naturverjüngung ist nicht befreit. -/
-def verpflichtetNach6 (g : Grundflaeche) : Bool :=
-  g.bisherKeinWald && g.umwandlungDurchBewuchs && g.grenzeZuFremderLandwirtschaft &&
-    !(g.aufforstung && g.pflichtDurchGesetzOderBescheid && !g.ersatzaufforstung)
+ist; die Naturverjüngung ist nicht befreit. `none` vor dem 1. Jänner 2014. -/
+def verpflichtetNach6 (stichtag : Datum) (g : Grundflaeche) : Option Bool :=
+  if Datum.lt stichtag beginn6 then none
+  else some (g.bisherKeinWald && g.umwandlungDurchBewuchs && g.grenzeZuFremderLandwirtschaft &&
+    !(g.aufforstung && g.pflichtDurchGesetzOderBescheid && !g.ersatzaufforstung))
 
 /-- § 6 Abs 1: die Verpflichtung besteht und der Bewuchs steht näher als zehn Meter an der Grenze. -/
-def mindestabstandVerletzt (g : Grundflaeche) : Bool :=
-  verpflichtetNach6 g && decide (g.abstandCm < freihaltebreiteCm)
+def mindestabstandVerletzt (stichtag : Datum) (g : Grundflaeche) : Option Bool :=
+  (verpflichtetNach6 stichtag g).map fun p => p && decide (g.abstandCm < freihaltebreiteCm)
 
 /-- Lesart (zehn Meter sind frei): bei 999 cm verletzt, bei 1000 cm nicht. -/
 theorem mindestabstand_grenze :
-    mindestabstandVerletzt { musterGrundflaeche with abstandCm := 999 } = true ∧
-      mindestabstandVerletzt { musterGrundflaeche with abstandCm := 1000 } = false := by
+    mindestabstandVerletzt ⟨2026, 1, 1⟩ { musterGrundflaeche with abstandCm := 999 } = some true ∧
+      mindestabstandVerletzt ⟨2026, 1, 1⟩ { musterGrundflaeche with abstandCm := 1000 } = some false := by
   decide
 
 /-- § 6 Abs 2: eine Pflichtaufforstung ist ausgenommen, eine Ersatzaufforstung nicht, eine
 Naturverjüngung in Erfüllung einer Pflicht ebenfalls nicht (Abs 2 nennt nur die Aufforstung). -/
 theorem pflicht_ausgenommen :
-    verpflichtetNach6 { musterGrundflaeche with pflichtDurchGesetzOderBescheid := true, abstandCm := 500 }
-      = false := by
+    verpflichtetNach6 ⟨2026, 1, 1⟩ { musterGrundflaeche with pflichtDurchGesetzOderBescheid := true, abstandCm := 500 }
+      = some false := by
   decide
 
 theorem naturverjuengung_nicht_ausgenommen :
-    verpflichtetNach6
+    verpflichtetNach6 ⟨2026, 1, 1⟩
       { musterGrundflaeche with
         pflichtDurchGesetzOderBescheid := true
         aufforstung := false
-        abstandCm := 500 } = true := by
+        abstandCm := 500 } = some true := by
   decide
 
 theorem nicht_fremde_grenze_frei :
-    mindestabstandVerletzt
+    mindestabstandVerletzt ⟨2026, 1, 1⟩
       { musterGrundflaeche with
         grenzeZuFremderLandwirtschaft := false
-        abstandCm := 500 } = false := by
+        abstandCm := 500 } = some false := by
   decide
 
 theorem ersatz_nicht_ausgenommen :
-    verpflichtetNach6
+    verpflichtetNach6 ⟨2026, 1, 1⟩
       { musterGrundflaeche with
         pflichtDurchGesetzOderBescheid := true
         ersatzaufforstung := true
-        abstandCm := 500 } = true := by
+        abstandCm := 500 } = some true := by
   decide
 
 /-- Wenn der Bewuchs unter zehn Metern steht und die Pflicht gilt, ist der Abstand verletzt. Nicht die
 Aufforstung allein, sondern das Zusammentreffen beider Voraussetzungen bewirkt das. -/
-theorem verletzt_unter_grenze (g : Grundflaeche) (hp : verpflichtetNach6 g = true)
-    (ha : g.abstandCm < freihaltebreiteCm) : mindestabstandVerletzt g = true := by
+theorem verletzt_unter_grenze (stichtag : Datum) (g : Grundflaeche) (hp : verpflichtetNach6 stichtag g = some true)
+    (ha : g.abstandCm < freihaltebreiteCm) : mindestabstandVerletzt stichtag g = some true := by
   simp [mindestabstandVerletzt, hp, ha]
 
 /-! ## Beseitigungsauftrag und Ausschluss (§ 7 Abs 4) -/
@@ -198,31 +212,33 @@ def musterBewuchsstand : Bewuchsstand :=
     ueberschirmungZehntel := 0
     alsWaldGilt := false }
 
-/-- § 7 Abs 4: der Auftrag darf nicht mehr erteilt werden, wenn eine der drei Bedingungen erfüllt ist. -/
-def auftragAusgeschlossen (b : Bewuchsstand) : Bool :=
-  (match b.aufforstungMonate with
+/-- § 7 Abs 4: der Auftrag darf nicht mehr erteilt werden, wenn eine der drei Bedingungen erfüllt ist. `none` vor dem
+13. September 2000. -/
+def auftragAusgeschlossen (stichtag : Datum) (b : Bewuchsstand) : Option Bool :=
+  if Datum.lt stichtag beginn7 then none
+  else some ((match b.aufforstungMonate with
     | some m => decide (60 ≤ m)
     | none => false) ||
   b.alsWaldGilt ||
-  (b.naturverjuengung && decide (5 ≤ b.ueberschirmungZehntel))
+  (b.naturverjuengung && decide (5 ≤ b.ueberschirmungZehntel)))
 
 theorem auftrag_fuenf_jahre :
-    auftragAusgeschlossen { musterBewuchsstand with aufforstungMonate := some 59 } = false ∧
-      auftragAusgeschlossen { musterBewuchsstand with aufforstungMonate := some 60 } = true := by
+    auftragAusgeschlossen ⟨2026, 1, 1⟩ { musterBewuchsstand with aufforstungMonate := some 59 } = some false ∧
+      auftragAusgeschlossen ⟨2026, 1, 1⟩ { musterBewuchsstand with aufforstungMonate := some 60 } = some true := by
   decide
 
 theorem auftrag_ueberschirmung :
-    auftragAusgeschlossen
-        { musterBewuchsstand with naturverjuengung := true, ueberschirmungZehntel := 4 } = false ∧
-      auftragAusgeschlossen
-        { musterBewuchsstand with naturverjuengung := true, ueberschirmungZehntel := 5 } = true := by
+    auftragAusgeschlossen ⟨2026, 1, 1⟩
+        { musterBewuchsstand with naturverjuengung := true, ueberschirmungZehntel := 4 } = some false ∧
+      auftragAusgeschlossen ⟨2026, 1, 1⟩
+        { musterBewuchsstand with naturverjuengung := true, ueberschirmungZehntel := 5 } = some true := by
   decide
 
 /-- Für lit a: der Ausschluss bleibt bei jeder späteren Frist bestehen; ist die Frist von fünf Jahren
 erreicht, bleibt der Auftrag ausgeschlossen, wie lang der Zeitraum auch wird. -/
-theorem auftrag_ausschluss_bleibt (m : Nat) (h : 60 ≤ m) :
-    auftragAusgeschlossen { musterBewuchsstand with aufforstungMonate := some m } = true := by
-  simp [auftragAusgeschlossen, musterBewuchsstand, h]
+theorem auftrag_ausschluss_bleibt (stichtag : Datum) (hs : Datum.lt stichtag beginn7 = false) (m : Nat) (h : 60 ≤ m) :
+    auftragAusgeschlossen stichtag { musterBewuchsstand with aufforstungMonate := some m } = some true := by
+  simp [auftragAusgeschlossen, musterBewuchsstand, hs, h]
 
 /-! ## Verwaltungsübertretungen und Strafrahmen (§ 10) -/
 
@@ -252,30 +268,30 @@ def hoechstCent : Tat → Nat
 
 /-- Die Höchststrafe gilt nur für Taten nach der Fassung ab 1. 5. 2017; für frühere Taten gibt das Modell
 kein Ergebnis (`none`), weil die frühere Fassung nicht gelesen ist. -/
-def hoechstCentAb (nachStichtag2017 : Bool) (t : Tat) : Option Nat :=
-  if nachStichtag2017 then some (hoechstCent t) else none
+def hoechstCentAb (tattag : Datum) (t : Tat) : Option Nat :=
+  if Datum.lt tattag beginn10 then none else some (hoechstCent t)
 
 theorem hoechst_stichtag :
-    hoechstCentAb true Tat.feldfrevel = some 220000 ∧ hoechstCentAb false Tat.feldfrevel = none := by
+    hoechstCentAb ⟨2017, 5, 1⟩ Tat.feldfrevel = some 220000 ∧ hoechstCentAb ⟨2017, 4, 30⟩ Tat.feldfrevel = none := by
   decide
 
 /-- § 10 Abs 1 lit c: strafbar ist der Verstoß gegen die Freihaltung nach § 6 Abs 1, und zwar nur, solange
-ein Beseitigungsauftrag nach § 7 Abs 1 erteilt werden darf (Eingaben: Verstoß und „nicht ausgeschlossen“). -/
-def strafbarLitC (verstossGegen6 : Bool) (auftragNochMoeglich : Bool) : Bool :=
-  verstossGegen6 && auftragNochMoeglich
+ein Beseitigungsauftrag nach § 7 Abs 1 erteilt werden darf (Eingaben: Verstoß und „nicht ausgeschlossen“). `none` vor
+dem 1. Mai 2017. -/
+def strafbarLitC (tattag : Datum) (verstossGegen6 : Bool) (auftragNochMoeglich : Bool) : Option Bool :=
+  if Datum.lt tattag beginn10 then none else some (verstossGegen6 && auftragNochMoeglich)
 
 /-- Die Strafbarkeit nach lit c verlangt den Verstoß und, dass der Auftrag noch möglich ist (ausgewiesen: entfaltet die Definition). -/
-theorem c_strafbar_nur_solange (v a : Bool) :
-    strafbarLitC v (!a) = true ↔ (v = true ∧ a = false) := by
-  cases v <;> cases a <;> simp [strafbarLitC]
+theorem c_strafbar_nur_solange (tattag : Datum) (hs : Datum.lt tattag beginn10 = false) (v a : Bool) :
+    strafbarLitC tattag v (!a) = some true ↔ (v = true ∧ a = false) := by
+  cases v <;> cases a <;> simp [strafbarLitC, hs]
 
 theorem c_strafbar_beispiele :
-    strafbarLitC (mindestabstandVerletzt { musterGrundflaeche with abstandCm := 500 })
-        (!auftragAusgeschlossen { musterBewuchsstand with aufforstungMonate := some 59 }) = true ∧
-      strafbarLitC (mindestabstandVerletzt { musterGrundflaeche with abstandCm := 500 })
-        (!auftragAusgeschlossen { musterBewuchsstand with aufforstungMonate := some 60 }) = false ∧
-      strafbarLitC (mindestabstandVerletzt musterGrundflaeche)
-        (!auftragAusgeschlossen { musterBewuchsstand with aufforstungMonate := some 59 }) = false := by
+    strafbarLitC ⟨2026, 1, 1⟩ true true = some true ∧ strafbarLitC ⟨2026, 1, 1⟩ true false = some false ∧
+      strafbarLitC ⟨2026, 1, 1⟩ false true = some false ∧ strafbarLitC ⟨2017, 4, 30⟩ true true = none ∧
+      strafbarLitC ⟨2017, 5, 1⟩ true true = some true ∧
+      mindestabstandVerletzt ⟨2026, 1, 1⟩ { musterGrundflaeche with abstandCm := 500 } = some true ∧
+      auftragAusgeschlossen ⟨2026, 1, 1⟩ { musterBewuchsstand with aufforstungMonate := some 59 } = some false := by
   decide
 
 theorem strafe_klaerschlamm_hoechst :
@@ -290,13 +306,16 @@ theorem hoechst_stufen :
   decide
 
 /-- § 7 Abs 4 lit b: Gilt die Fläche als Wald, ist der Auftrag ausgeschlossen. -/
-example : auftragAusgeschlossen { musterBewuchsstand with alsWaldGilt := true } = true := by decide
+example : auftragAusgeschlossen ⟨2000, 9, 13⟩ { musterBewuchsstand with alsWaldGilt := true } = some true ∧
+    auftragAusgeschlossen ⟨2000, 9, 12⟩ { musterBewuchsstand with alsWaldGilt := true } = none ∧
+    verpflichtetNach6 ⟨2013, 12, 31⟩ musterGrundflaeche = none ∧
+    verpflichtetNach6 ⟨2014, 1, 1⟩ musterGrundflaeche = some true := by decide
 
 /-- § 6 Abs 1: War die Fläche schon Wald oder entsteht kein Bewuchs, besteht die Pflicht nicht. -/
-example : verpflichtetNach6 { musterGrundflaeche with bisherKeinWald := false } = false ∧
-    verpflichtetNach6 { musterGrundflaeche with umwandlungDurchBewuchs := false } = false := by decide
+example : verpflichtetNach6 ⟨2026, 1, 1⟩ { musterGrundflaeche with bisherKeinWald := false } = some false ∧
+    verpflichtetNach6 ⟨2026, 1, 1⟩ { musterGrundflaeche with umwandlungDurchBewuchs := false } = some false := by decide
 
 /-- § 7 Abs 4 lit c: Ohne Naturverjüngung schließt die Überschirmung allein nicht aus. -/
-example : auftragAusgeschlossen { musterBewuchsstand with ueberschirmungZehntel := 5 } = false := by decide
+example : auftragAusgeschlossen ⟨2026, 1, 1⟩ { musterBewuchsstand with ueberschirmungZehntel := 5 } = some false := by decide
 
 end AustrianLawLean.TirFeldSchG.Feldschutz

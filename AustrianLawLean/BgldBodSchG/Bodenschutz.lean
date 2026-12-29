@@ -1,3 +1,5 @@
+import AustrianLawLean.Grundlagen.Datum
+
 /-!
 # Burgenländisches Bodenschutzgesetz (Ausschnitt: Befristung, Klärschlamm-Verbote, Strafrahmen)
 
@@ -5,7 +7,8 @@ Quelle: RIS, Gesamttext in Kraft am 29. Dezember 2026, Lizenz CC BY 4.0. Dokumen
 zitierten Bestimmungen: § 5 `LBG40021512` (seit 25. 10. 2019; die frühere Fassung bis 24. 10. 2019 ist nicht gelesen), § 7
 `LBG40001078` (seit 16. 12. 2000; die Fassung bis 15. 12. 2000 ist nicht gelesen), § 15 `LBG40021513`
 (seit 25. 10. 2019; ältere Fassungen nicht gelesen).
-Die Funktionen geben die Rechtslage ab diesen Daten wieder.
+Die Funktionen geben die Rechtslage ab diesen Daten wieder; sie nehmen den maßgeblichen Tag als Datum und geben davor
+`none`.
 
 ## Geltungsbeginn
 
@@ -85,6 +88,14 @@ Keine Rechtsauskunft. Siehe README.
 
 namespace AustrianLawLean.BgldBodSchG.Bodenschutz
 
+open AustrianLawLean.Grundlagen (Datum)
+
+/-- Ab diesem Tag gilt die gelesene Fassung des § 5. -/
+def beginn5 : Datum := ⟨2019, 10, 25⟩
+
+/-- Ab diesem Tag gilt die gelesene Fassung des § 7. -/
+def beginn7 : Datum := ⟨2000, 12, 16⟩
+
 /-! ## Befristung der Bewirtschaftungsauflage (§ 5 Abs 3) -/
 
 /-- § 5 Abs 3: die Befristung ist höchstens drei Jahre (in Monaten). 36 Monate sind erlaubt, 37 nicht. -/
@@ -92,12 +103,12 @@ def befristungZulaessig (monate : Nat) : Bool := decide (monate ≤ 36)
 
 /-- Die Obergrenze gilt nur für Bescheide nach der Fassung ab 25. 10. 2019; für frühere Bescheide gibt das
 Modell kein Ergebnis (`none`), weil die frühere Fassung nicht gelesen ist. -/
-def befristungErgebnis (nachStichtag2019 : Bool) (monate : Nat) : Option Bool :=
-  if nachStichtag2019 then some (befristungZulaessig monate) else none
+def befristungErgebnis (bescheidtag : Datum) (monate : Nat) : Option Bool :=
+  if Datum.lt bescheidtag beginn5 then none else some (befristungZulaessig monate)
 
 theorem befristung_drei_jahre :
-    befristungErgebnis true 36 = some true ∧ befristungErgebnis true 37 = some false ∧
-      befristungErgebnis false 48 = none := by
+    befristungErgebnis ⟨2019, 10, 25⟩ 36 = some true ∧ befristungErgebnis ⟨2019, 10, 25⟩ 37 = some false ∧
+      befristungErgebnis ⟨2019, 10, 24⟩ 48 = none := by
   decide
 
 /-! ## Aufbringen von Klärschlamm und Müllkompost (§ 7) -/
@@ -147,52 +158,56 @@ def musterFlaeche : Flaeche :=
     hanglageAbschwemmung := false }
 
 /-- § 7 Abs 1 (für beide Stoffe) oder Abs 2 (nur Klärschlamm) oder Abs 3 (Wiesen nur hygienisiert). `false` heißt nur,
-dass § 7 nicht entgegensteht, nicht dass das Aufbringen erlaubt ist (§ 6 ist nicht gerechnet). -/
-def aufbringungVerboten (s : Stoff) (hygienisiert : Bool) (f : Flaeche) : Bool :=
-  f.gemuese ||
+dass § 7 nicht entgegensteht, nicht dass das Aufbringen erlaubt ist (§ 6 ist nicht gerechnet). `none` vor dem
+16. Dezember 2000. -/
+def aufbringungVerboten (stichtag : Datum) (s : Stoff) (hygienisiert : Bool) (f : Flaeche) : Option Bool :=
+  if Datum.lt stichtag beginn7 then none else some (f.gemuese ||
   (f.wiese && f.mahdFensterAktiv) ||
   f.wassergesaettigtOderSchnee ||
   f.feldfutter ||
   f.naturschutzOderFeucht ||
   (f.holzgewaechs && !f.energiewald) ||
   (decide (s = Stoff.klaerschlamm) && (f.durchgefroren || f.hanglageAbschwemmung)) ||
-  (f.wiese && !hygienisiert)
+  (f.wiese && !hygienisiert))
 
 theorem energiewald_nicht_verboten :
-    aufbringungVerboten .klaerschlamm true { musterFlaeche with holzgewaechs := true, energiewald := true }
-      = false := by
+    aufbringungVerboten ⟨2026, 1, 1⟩ .klaerschlamm true { musterFlaeche with holzgewaechs := true, energiewald := true }
+      = some false := by
   decide
 
 theorem holz_ohne_energiewald_verboten :
-    aufbringungVerboten .muellkompost true { musterFlaeche with holzgewaechs := true } = true := by
+    aufbringungVerboten ⟨2026, 1, 1⟩ .muellkompost true { musterFlaeche with holzgewaechs := true } = some true := by
   decide
 
 /-- Die Frost-Regel des Abs 2 trifft Klärschlamm, nicht Müllkompost: derselbe Boden, andere Auskunft. -/
 theorem kompost_frost_nicht_verboten :
-    aufbringungVerboten .muellkompost true { musterFlaeche with durchgefroren := true } = false ∧
-      aufbringungVerboten .klaerschlamm true { musterFlaeche with durchgefroren := true } = true := by
+    aufbringungVerboten ⟨2026, 1, 1⟩ .muellkompost true { musterFlaeche with durchgefroren := true } = some false ∧
+      aufbringungVerboten ⟨2026, 1, 1⟩ .klaerschlamm true { musterFlaeche with durchgefroren := true } = some true := by
   decide
 
 /-- Abs 3: auf Wiesen und Weiden nur hygienisiert, gleich ob die Frist aus lit b läuft. -/
-theorem wiese_ohne_hygienisierung_verboten (s : Stoff) (f : Flaeche) (h : f.wiese = true) :
-    aufbringungVerboten s false f = true := by
-  simp [aufbringungVerboten, h]
+theorem wiese_ohne_hygienisierung_verboten (stichtag : Datum) (hs : Datum.lt stichtag beginn7 = false) (s : Stoff)
+    (f : Flaeche) (h : f.wiese = true) : aufbringungVerboten stichtag s false f = some true := by
+  simp [aufbringungVerboten, h, hs]
 
-example : aufbringungVerboten .klaerschlamm false { musterFlaeche with wiese := true } = true ∧
-    aufbringungVerboten .klaerschlamm true { musterFlaeche with wiese := true } = false := by decide
+example : aufbringungVerboten ⟨2000, 12, 15⟩ .klaerschlamm false { musterFlaeche with wiese := true } = none ∧
+    aufbringungVerboten ⟨2000, 12, 16⟩ .klaerschlamm false { musterFlaeche with wiese := true } = some true := by decide
+
+example : aufbringungVerboten ⟨2026, 1, 1⟩ .klaerschlamm false { musterFlaeche with wiese := true } = some true ∧
+    aufbringungVerboten ⟨2026, 1, 1⟩ .klaerschlamm true { musterFlaeche with wiese := true } = some false := by decide
 
 /-- § 7 Abs 1 lit a bis e und Abs 2: jeder Umstand verbietet für sich. -/
-example : aufbringungVerboten .muellkompost true { musterFlaeche with gemuese := true } = true ∧
-    aufbringungVerboten .muellkompost true { musterFlaeche with wiese := true, mahdFensterAktiv := true } = true ∧
-    aufbringungVerboten .muellkompost true { musterFlaeche with wassergesaettigtOderSchnee := true } = true ∧
-    aufbringungVerboten .muellkompost true { musterFlaeche with feldfutter := true } = true ∧
-    aufbringungVerboten .muellkompost true { musterFlaeche with naturschutzOderFeucht := true } = true ∧
-    aufbringungVerboten .klaerschlamm true { musterFlaeche with hanglageAbschwemmung := true } = true ∧
-    aufbringungVerboten .muellkompost true { musterFlaeche with hanglageAbschwemmung := true } = false := by decide
+example : aufbringungVerboten ⟨2026, 1, 1⟩ .muellkompost true { musterFlaeche with gemuese := true } = some true ∧
+    aufbringungVerboten ⟨2026, 1, 1⟩ .muellkompost true { musterFlaeche with wiese := true, mahdFensterAktiv := true } = some true ∧
+    aufbringungVerboten ⟨2026, 1, 1⟩ .muellkompost true { musterFlaeche with wassergesaettigtOderSchnee := true } = some true ∧
+    aufbringungVerboten ⟨2026, 1, 1⟩ .muellkompost true { musterFlaeche with feldfutter := true } = some true ∧
+    aufbringungVerboten ⟨2026, 1, 1⟩ .muellkompost true { musterFlaeche with naturschutzOderFeucht := true } = some true ∧
+    aufbringungVerboten ⟨2026, 1, 1⟩ .klaerschlamm true { musterFlaeche with hanglageAbschwemmung := true } = some true ∧
+    aufbringungVerboten ⟨2026, 1, 1⟩ .muellkompost true { musterFlaeche with hanglageAbschwemmung := true } = some false := by decide
 
 /-- Die Ausnahme für Energiewald hilft nicht gegen lit d. -/
-example : aufbringungVerboten .muellkompost true
-    { musterFlaeche with holzgewaechs := true, energiewald := true, feldfutter := true } = true := by decide
+example : aufbringungVerboten ⟨2026, 1, 1⟩ .muellkompost true
+    { musterFlaeche with holzgewaechs := true, energiewald := true, feldfutter := true } = some true := by decide
 
 /-! ## Strafrahmen (§ 15) -/
 
