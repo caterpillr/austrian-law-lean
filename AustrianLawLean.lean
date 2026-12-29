@@ -2328,6 +2328,7 @@ import AustrianLawLean.Fragen.GrundverkehrAusnahmen
 import AustrianLawLean.Fragen.GrundverkehrDrei
 import AustrianLawLean.Fragen.GrundverkehrVerfahren
 import AustrianLawLean.Fragen.Haftentschaedigung
+import AustrianLawLean.Fragen.HaftungBesondereGesetze
 import AustrianLawLean.Fragen.HaltenParkenAllgemein
 import AustrianLawLean.Fragen.Hausbesorger
 import AustrianLawLean.Fragen.Hebammengremium
@@ -4145,6 +4146,7 @@ import AustrianLawLean.LMSVG.Verfolgung
 import AustrianLawLean.LPachtG.Kern
 import AustrianLawLean.LTWO.Ausschluss
 import AustrianLawLean.LTWO.Mandate
+import AustrianLawLean.LuftEG.Entschaedigung
 import AustrianLawLean.LWKammer.Landarbeiterkammer
 import AustrianLawLean.LWKammer.Umlage
 import AustrianLawLean.MaklerG.Allgemein
@@ -4604,6 +4606,7 @@ import AustrianLawLean.ORFBeitrG.Befreiung
 import AustrianLawLean.ORFBeitrG.Beitragspflicht
 import AustrianLawLean.ORFBeitrG.Meldung
 import AustrianLawLean.ORFBeitrG.Verfahren
+import AustrianLawLean.OrgHG.Haftung
 import AustrianLawLean.Ortsbild.Anzeige
 import AustrianLawLean.Ortsbild.Fristablauf
 import AustrianLawLean.Ortsbild.Verjaehrung
@@ -4759,6 +4762,7 @@ import AustrianLawLean.Raumordnung.Plan
 import AustrianLawLean.Raumordnung.Vorbehalt
 import AustrianLawLean.Raumordnung.Zulaessigkeit
 import AustrianLawLean.RelKEG.Kindererziehung
+import AustrianLawLean.RHPG.Haftung
 import AustrianLawLean.RichtWG.Richtwert
 import AustrianLawLean.RUG.Religionsunterricht
 import AustrianLawLean.Rundfunkabgabe
