@@ -69,10 +69,11 @@ Zitate (Wortlaut des RIS):
 * OGH 9 ObA 2300/96t (Rechtssatz RS0108014, ECLI:AT:OGH0002:1997:RS0108014) zu § 7: Die Nichteinhaltung des
   Aufforderungsverfahrens begründet die Unzulässigkeit des Rechtsweges. Eine Prozessvoraussetzung, die das Modell
   nicht abbildet (siehe „Nicht modelliert“).
-* OGH 9 ObA 2300/96t (Rechtssatz RS0108017, ECLI:AT:OGH0002:1997:RS0108017) zu § 1 und § 5: Ein unmittelbar Geschädigter
-  ist der Bund, wenn er Kosten trägt, die uneinbringlich erscheinen; die Verjährung beginnt, wenn feststeht, dass der
-  Schaden wirksam und unabwendbar ist. Das Modell setzt den Tag der Kenntnis als Eingabe und prüft die Frage nicht.
-* OGH 9 ObA 2300/96t (Rechtssatz RS0050301, ECLI:AT:OGH0002:1991:RS0050301) zu § 5: Die Anforderungen an den Beginn der
+* OGH 9 ObA 2300/96t (Rechtssatz RS0108017, ECLI:AT:OGH0002:1997:RS0108017) zu § 1 und § 5, für Kosten, die dem Bund
+  aus notstandspolizeilichen Maßnahmen nach § 31 WRG entstehen und uneinbringlich erscheinen: Er ist dann unmittelbar
+  Geschädigter; der Schaden ist mit dem Kostenaufwand eingetreten, ab dann beginnt auch die Verjährung. Das Modell
+  nimmt Entstehung und Kenntnis als Eingaben.
+* OGH 9 ObA 29/91 (Rechtssatz RS0050301, ECLI:AT:OGH0002:1991:RS0050301) zu § 5: Die Anforderungen an den Beginn der
   Verjährung nach AHG und OrgHG sind eher geringer als im allgemeinen Schadenersatzrecht; der Lauf beginnt nicht erst
   mit Eintritt aller Schadensfolgen. Das Modell übernimmt den Tag der Kenntnis als Eingabe.
 
@@ -146,10 +147,13 @@ def verjaehrungsEnde (unbekannt strafbar : Bool) (kenntnis rechtskraft entstehun
 
 /-- Verjährung nach § 5. Bis zum Jahrestag des Endes „nein“ (nicht verjährt; dieser Schluss hängt nicht von einer
     Verschiebung ab, denn eine Verschiebung kann das Ende nur hinausschieben). Danach „offen“, bis die Verschiebung
-    geklärt ist. Für Schäden vor dem `fassungStichtag` „offen“. -/
+    geklärt ist. Ebenso „offen“ nach den zehn Jahren ab Entstehung, auch wenn die Dreijahresfrist wegen später Kenntnis
+    noch liefe: Ob Satz 2 sie dann abschneidet, sagt der Wortlaut nicht (Lesart). Für Schäden vor dem
+    `fassungStichtag` „offen“. -/
 def verjaehrungsWertung (unbekannt strafbar : Bool) (kenntnis rechtskraft entstehung t : Datum) : Wertung :=
   if entstehung.lt fassungStichtag then .offen
   else if (verjaehrungsEnde unbekannt strafbar kenntnis rechtskraft entstehung).lt t then .offen
+  else if (langesEnde entstehung).lt t then .offen
   else .nein
 
 /-- Die Frist des § 6 Abs 1: zwei Wochen ab Zustellung. Lesart: der 14. Tag danach ist der letzte Tag. -/
@@ -212,6 +216,21 @@ theorem verjaehrung_grenze_organhaftung :
     verjaehrungsWertung false false ⟨2020, 1, 10⟩ ⟨2019, 6, 1⟩ ⟨2019, 6, 1⟩ ⟨2023, 1, 10⟩ = .nein ∧
     verjaehrungsWertung false false ⟨2020, 1, 10⟩ ⟨2019, 6, 1⟩ ⟨2019, 6, 1⟩ ⟨2023, 1, 11⟩ = .offen := by
   decide
+
+/-- Späte Kenntnis: Nach den zehn Jahren ab Entstehung sagt das Modell nicht mehr „nicht verjährt“. -/
+theorem spaete_kenntnis_nach_zehn_jahren :
+    verjaehrungsWertung false false ⟨2030, 1, 1⟩ ⟨2015, 1, 1⟩ ⟨2015, 1, 1⟩ ⟨2025, 1, 1⟩ = .nein ∧
+    verjaehrungsWertung false false ⟨2030, 1, 1⟩ ⟨2015, 1, 1⟩ ⟨2015, 1, 1⟩ ⟨2025, 1, 2⟩ = .offen := by
+  decide
+
+/-- Die Belehrung ändert das Ergebnis der Aufrechnung nicht (keine genannte Rechtsfolge). -/
+theorem belehrung_unerheblich (z : Datum) (w : Option Datum) :
+    aufrechnungWertung (.erklaerung z true w) = aufrechnungWertung (.erklaerung z false w) := by
+  cases w <;> rfl
+
+/-- Der Tag des bloßen Widerspruchs ändert die Antwort zur Klage nicht (§ 7 Satz 4). -/
+theorem widerspruchstag_unerheblich (a t x y : Datum) :
+    klageWertung a t (.nurWiderspruchAufrechnung x) = klageWertung a t (.nurWiderspruchAufrechnung y) := rfl
 
 /-- Bei unbekanntem Schaden gilt die Zehnjahresfrist ab Entstehung, nicht die Dreijahresfrist ab Kenntnis. -/
 theorem zehn_jahre_statt_drei :

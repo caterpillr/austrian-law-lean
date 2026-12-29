@@ -39,11 +39,14 @@ Zitate (Wortlaut des RIS):
 * **Zählweise der Verjährung (§ 8).** Die drei Jahre laufen ab dem Tag der Kenntnis. Lesart: Das Ende ist der
   Jahrestag; verjährt ist der Tag danach. Die dreißig Jahre ab dem Unfall sind eine Höchstfrist: Es gilt, was früher
   endet. Die Verschiebung eines Endes auf einen Werktag ist nicht entschieden (siehe „Nicht modelliert“).
+* **Beträge nach Kürzungen (§§ 7a, 7b).** Die Eingaben sind die Entschädigungen, die ohne den Höchstbetrag zu leisten
+  wären, also nach Mitverschulden (§ 1a Abs 4) und Anrechnung von Versicherungsleistungen (§ 4). Dass zuerst gekürzt
+  und dann gedeckelt wird, ist eine Lesart („Entschädigungen zu leisten“, § 7b Abs 2).
 * **Verhältnisrechnung (§ 7b Abs 2).** Das Wort ‚im Verhältnis‘ ist als Anteil am Höchstbetrag gelesen, mit
   Rundung auf ganze Cent nach unten. Der Wortlaut regelt die Rundung nicht.
 * **Summe nur über Sachschäden (§ 7b Abs 2 mit Abs 3).** Abs 3 nimmt Grundstücke aus Abs 1 und 2 aus. Die Summe, nach der
   verhältnismäßig gekürzt wird, bilden deshalb nur die Sachschäden ohne Grundstücke. Das ist eine Lesart aus Abs 3.
-* **Mehrere Unterhaltsberechtigte (§ 7a).** Nach RS0072317 teilen sie sich den Höchstbetrag. Wie sie ihn teilen, sagt
+* **Mehrere Unterhaltsberechtigte (§ 7a).** Nach RS0072317 teilen sie sich den Höchstbetrag. Er erging 1993 zu früheren Beträgen. Wie sie ihn teilen, sagt
   der Rechtssatz nicht; das Modell gibt nur die Summe, die der Haftpflichtige für diese eine Person höchstens als
   Jahresrente leistet.
 * **Notwendige und hinreichende Bedingungen (§ 1a Abs 3).** „ist ausgeschlossen, … wenn“ nennt hinreichende
@@ -52,15 +55,15 @@ Zitate (Wortlaut des RIS):
 
 ## Spannungen
 
-### Zwischen zwei Anlageninhabern gelten die Ausschlüsse für das eigene Gebäude nicht
+### Bei Stromeinleitung in die Leitung eines anderen Inhabers gelten Z 1 und Z 2 nicht
 **Art:** Einschränkung
 
 **Wortlaut:** § 1a Abs 3 Z 1 und 2 RHPG (`NOR40013092`) nennen die Ausschlussgründe ohne Unterschied danach, wer
 geschädigt ist.
 
-**Rechtsprechung:** OGH 6 Ob 617/85, Rechtssatz RS0072362, ECLI:AT:OGH0002:1987:RS0072362: Sind an einem Schadensfall
+**Rechtsprechung:** OGH 6 Ob 617/85, Rechtssatz RS0072362, ECLI:AT:OGH0002:1987:RS0072362 (sinngemäß): Sind an einem Schadensfall
 ausschließlich zwei Inhaber von Anlagen beteiligt, ohne Stromabnehmer und Stromabgeber zu sein, und entsteht der Schaden
-durch Einleitung von Strom in eine andere Leitung im Gebäude eines von ihnen, sind Z 1 und Z 2 nicht anwendbar.
+weil ein Gebrechen an einer Leitung Strom in eine andere Leitung einleitet, im Gebäude eines von ihnen, sind Z 1 und Z 2 nicht anwendbar.
 
 **Modell:** `ausschlussWertung` hat dafür die Eingabe `zwischenAnlagen`; bei ihr schließen Z 1 und Z 2 nicht aus
 (`zwischen_anlagen_kein_ausschluss`). Der Rechtssatz erging zu einer früheren Fassung des § 1a; Z 1 und Z 2 kannte auch
@@ -113,7 +116,9 @@ Zusammenfassende Wiedergabe der Rechtssätze, keine wörtliche Übernahme.
 * **§ 1a Abs 4 und § 1304 ABGB**: Mitverschulden des Geschädigten; Verweis auf das allgemeine Recht.
 * **§ 2** (Bergwerk, Steinbruch, Fabrik): nur als Begriff „Unternehmer“ im Modell.
 * **§ 3** (Verweis auf §§ 12 und 13 EKHG über den Gegenstand des Ersatzes): nicht modelliert.
-* **§ 4** (Anrechnung von Versicherungsleistungen, Drittelgrenze): nicht modelliert.
+* **§ 4** (Anrechnung von Versicherungsleistungen, Drittelgrenze): nicht modelliert; er mindert die Entschädigung, die
+  Eingabe von `jahresrenteDeckel` und `sachschadenDeckel` ist der Betrag danach.
+* **Art. 3 Z 3** (BGBl. I S 489/1943): Mehrere Haftpflichtige haften zur ungeteilten Hand; nicht modelliert.
 * **§ 5 Satz 2** (Vertragsbestimmungen ohne rechtliche Wirkung, wenn sie die §§ 1a bis 3 zum Nachteil des
   Geschädigten ausschließen): eine Folge, die das Modell nicht prüft.
 * **§ 7 Abs 2** (Rente monatlich im Voraus, Abfindung in Kapital): nicht modelliert.
@@ -196,7 +201,7 @@ def ersatzpflichtAusgeschlossen (inGebaeudeAnlage imBefriedetem energieGeraet ho
 
 /-- Ausschluss nach § 1a Abs 3: „nein“, wenn ein Ausschlussgrund feststeht. Sonst „offen“ (die übrigen Voraussetzungen
     des Abs 1 sind nicht geprüft). `zwischenAnlagen`: der Fall von RS0072362 (nur zwei Anlageninhaber beteiligt, nicht
-    Stromabnehmer und Stromabgeber, Einleitung von Strom in die andere Leitung, Schaden im Gebäude eines von ihnen);
+    Stromabnehmer und Stromabgeber, Einleitung von Strom durch ein Gebrechen an einer Leitung in eine andere, Schaden im Gebäude eines von ihnen);
     dann wirken Z 1 und Z 2 nicht. Vor dem Stichtag der Fassung von § 1a „offen“. -/
 def ausschlussWertung (ereignis : Datum) (zwischenAnlagen inGebaeudeAnlage imBefriedetem energieGeraet hoehereGewalt
     leitungsdraht : Bool) : Wertung :=
