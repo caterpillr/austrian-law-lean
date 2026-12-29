@@ -6,7 +6,8 @@ import AustrianLawLean.Grundlagen.Datum
 
 Fassung: RIS, geltende Fassung am 29. Dezember 2026. Medizinischer Masseur- und Heilmasseurgesetz (MMHmG),
 Gesetzesnummer `20002351`. Dokumentnummern: § 8 `NOR40204907` (in Kraft seit 1. 7. 2018), § 19 `NOR40078492`; Übergangsrecht
-§ 80 `NOR40037490`, § 85 `NOR40168338`.
+§ 80 `NOR40037490`, § 85 `NOR40168338`; § 39 Medizinische
+Assistenzberufe-Gesetz (MABG, Gesetzesnummer `20007997`) `NOR40142512`.
 
 Zitate (am 29. Dezember 2026 gegen den RIS-Text gelesen):
 * **§ 8 Abs 1 (Eingang):** „Zur Ausübung des Berufs des medizinischen Masseurs sind Personen berechtigt, die“
@@ -17,6 +18,7 @@ Zitate (am 29. Dezember 2026 gegen den RIS-Text gelesen):
   verurteilt wurde, solange die Verurteilung nicht getilgt ist“.
 * **§ 8 Abs 5 Z 2:** „wenn nach der Eigenart der strafbaren Handlung und nach der Persönlichkeit des Verurteilten die
   Begehung der gleichen oder ähnlichen strafbaren Handlung bei Ausübung des Berufs des medizinischen Masseurs zu befürchten ist.“
+* **§ 39 Abs 1 MABG:** „sofern und soweit sie über die erforderlichen Kenntnisse und Fertigkeiten verfügen“.
 * **§ 8 Abs 3 und 4:** ‚aufgehoben durch BGBl. I Nr. 90/2006‘ (Anmerkung des RIS; der Text fehlt in der geltenden Fassung).
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0. Keine Rechtsauskunft. Siehe README.
@@ -25,7 +27,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0. Keine
 
 § 8 gilt in der Fassung seit 1. 7. 2018 (`NOR40204907`). Die Fassung vom 24. 6. 2006 bis 30. 6. 2018 (`NOR40078489`, am
 2017-06-01 gelesen) sprach von „eigenberechtigt“ und verlangte „gesundheitliche Eignung und Vertrauenswürdigkeit“ in einer Z 2;
-Abs 3 und 4 waren schon seit 2006 aufgehoben. Das Modell wertet deshalb nur die Fassung seit 1. 7. 2018 aus; `voraussetzungenAm`
+Abs 3 und 4 waren schon seit 2006 aufgehoben. Das Modell wertet deshalb nur die Fassung seit 1. 7. 2018 aus; `berechtigtW`
 gibt für einen früheren Stichtag `offen` zurück.
 
 ## Rechtsprechung
@@ -42,6 +44,10 @@ Masseur‘ in den Entscheidungstexten bei Vwgh (3 Treffer) und Lvwg (1 Treffer):
   andere Gründe als eigene Wertung `sonstUnvertrauenswuerdig`, die der Aufrufer ausdrücklich setzt (*Lesart* offen).
 * **Weitere Berechtigte (§ 8 Abs 2, § 80 Abs 1, § 85 Abs 1):** Sie sind nach dem Wortlaut berechtigt, ohne dass Abs 1 wiederholt
   wird. `berechtigtW` sagt für sie „ja“; eine Entziehung nach §§ 15 und 16 ist nicht modelliert.
+* **Fachdienst (§ 39 MABG):** Wer beim Inkrafttreten des MABG im medizinisch-technischen Fachdienst berechtigt war (oder die
+  Ausbildung bis 31. 12. 2012 begonnen und später abgeschlossen hat), ist nur berechtigt, „sofern und soweit“ die Kenntnisse
+  vorliegen. Das ist die Eingabe des Weges `fachdienstNach39`. Wer schon 2003 berechtigt war, fällt unter § 85 (Weg
+  `uebergang`), der keinen solchen Vorbehalt macht.
 
 ## Befunde
 
@@ -111,6 +117,9 @@ inductive Weg where
   /-- § 80 Abs 1 (Heilbademeister und Heilmasseur nach dem MTF-SHD-G) und § 85 Abs 1 (diplomierte medizinisch-technische
   Fachkraft), jeweils mit Berechtigung beim Inkrafttreten des Gesetzes. -/
   | uebergang
+  /-- § 39 Abs 1 und 4 MABG: medizinisch-technischer Fachdienst; die Eingabe sagt, ob die erforderlichen Kenntnisse und
+  Fertigkeiten vorliegen. -/
+  | fachdienstNach39 (kenntnisse : Wertung)
   deriving DecidableEq, Repr
 
 /-- Inkrafttreten der gelesenen Fassung des § 8 (`NOR40204907`). -/
@@ -125,6 +134,7 @@ def berechtigtW (stichtag : Datum) (w : Weg) (p : Person) : Wertung :=
     | .qualifikation => voraussetzungenW p
     | .physiotherapieOderHeilmasseur => ja
     | .uebergang => ja
+    | .fachdienstNach39 k => k
   else offen
 
 /-- Vor dem Inkrafttreten der gelesenen Fassung gibt das Modell kein „ja“ und kein „nein“ aus. -/
@@ -150,6 +160,10 @@ example : berechtigtW ⟨2018, 6, 30⟩ .qualifikation musterErfuellt = offen �
 example : berechtigtW ⟨2026, 12, 29⟩ .physiotherapieOderHeilmasseur { musterErfuellt with qualifikationsnachweis := false } = ja ∧
     berechtigtW ⟨2026, 12, 29⟩ .uebergang { musterErfuellt with qualifikationsnachweis := false } = ja ∧
     berechtigtW ⟨2026, 12, 29⟩ .qualifikation { musterErfuellt with qualifikationsnachweis := false } = nein := by decide
+
+example : berechtigtW ⟨2026, 12, 29⟩ (.fachdienstNach39 ja) musterErfuellt = ja ∧
+    berechtigtW ⟨2026, 12, 29⟩ (.fachdienstNach39 nein) musterErfuellt = nein ∧
+    berechtigtW ⟨2026, 12, 29⟩ (.fachdienstNach39 offen) musterErfuellt = offen := by decide
 
 /-- Eine Verurteilung ohne Befürchtung und ohne andere Gründe macht nicht vertrauensunwürdig. -/
 theorem verurteilung_allein_genuegt_nicht (p : Person) (h1 : p.wiederholungBefuerchtet = nein)
