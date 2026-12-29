@@ -1,0 +1,2 @@
+## Schaden und Verjährung
+| Als Dienstgeber: Regress der Sozialversicherung nach einem grob fahrlässig oder vorsätzlich verursachten Arbeitsunfall (danach ist er verjährt) | 3 Jahre | Erste rechtskräftige Feststellung der Entschädigungspflicht | nicht sicher, früher handeln | Der Anspruch gegen Sie ist verjährt, wenn Sie sich darauf berufen | [§ 337 ASVG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12093875/NOR12093875.html) · [Modell](AustrianLawLean/ASVG/DienstgeberRegress334.lean) |
