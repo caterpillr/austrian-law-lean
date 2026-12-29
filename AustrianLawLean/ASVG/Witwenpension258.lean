@@ -6,8 +6,9 @@ import AustrianLawLean.Grundlagen.Fristende
 
 Fassung: RIS, geltende Fassung vom 29. Dezember 2026, CC BY 4.0, ASVG (Gesetzesnummer `10008147`): § 257 (`NOR40121031`), § 258
 (`NOR40264355`), § 261 (`NOR40218687`), § 261c (`NOR40275021`). § 258 gilt in dieser Fassung seit 20. Juli 2024, § 261c seit 1. Jänner 2026. § 259 wendet die §§ 258, 264 und
-265 sinngemäß auf eingetragene Partner an; das Modell rechnet Ehen. Geburtsjahrgänge ab 1955 haben eine Pension mit Pensionskonto (APG,
-`APG.Pensionskonto`); § 261 ist vor allem für die älteren Jahrgänge und als Rechengröße für die Anteilspension (§ 254) von Bedeutung.
+265 sinngemäß auf eingetragene Partner an; die Eingaben zur Ehedauer und Heirat gelten dort für die Partnerschaft. Die §§ 261 und 261c
+rechnet das Modell nur für vor dem 1. Jänner 1955 Geborene: Auf sie ist das APG nicht anzuwenden (§ 1 Abs 3 APG, ‚mit Ausnahme des § 4
+Abs. 2 und 3, des § 7 Z 3 und des § 9‘); für Jüngere ist das Ergebnis `none` (Ausmaß nach dem APG, `APG.Pensionskonto`).
 
 Zitate:
 * **§ 257 ASVG:** „Für diese Leistungen gilt die Wartezeit jedenfalls als erfüllt, wenn der Versicherte bis zum Tod Anspruch auf Pension
@@ -22,9 +23,13 @@ Zitate:
 * **§ 261 Abs 4 ASVG:** „Das Höchstausmaß der Verminderung beträgt 15% der genannten Leistung.“ „so beträgt das Höchstausmaß der
   Verminderung 13,8% der Leistung.“
 * **§ 261c Abs 1 ASVG:** „eine Erhöhung um 5,1% der nach § 261 errechneten Leistung.“ „darf höchstens 94,28% der höchsten zur Anwendung
-  kommenden Bemessungsgrundlage“
+  kommenden Bemessungsgrundlage“ (Fassung `NOR40275021`; 5,1 % seit der Fassung vom 1. Jänner 2024, `NOR40259024`; die Fassung am 1. Juni
+  2023, `NOR40049423`, nannte 4,2 % und 91,76 %. Übergangsrecht nicht geprüft: vor 2024 `none`.)
+* **§ 100 Abs 1 lit b ASVG:** Der Anspruch erlischt ‚mit der Verheiratung oder mit der Begründung einer eingetragenen Partnerschaft der
+  renten(pensions)berechtigten Witwe‘ (sinngemäße Wiedergabe, mit Witwer und hinterbliebenen Partnern).
 * **§ 607 Abs 15 ASVG** (zu § 261 Abs 2): Für Stichtage 2004 bis 2008 ersetzen 1,96, 1,92, 1,88, 1,84 und 1,80 Steigerungspunkte die 1,78
-  (sinngemäße Wiedergabe).
+  (sinngemäße Wiedergabe); die Leistung ohne besonderen Steigerungsbetrag höchstens 80 % der höchsten Bemessungsgrundlage, bei mehr als
+  45 Versicherungsjahren das Ausmaß nach § 261 Abs 2 (1,78 Punkte je Jahr).
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
@@ -47,6 +52,8 @@ VwGH und VfGH nicht abgefragt.
 * Die Frist zur Weitergewährung ist ein Antrag beim Träger; ob sich ihr Ende an einem freien Tag verschiebt, lässt das Modell an solchen
   Tagen `offen`.
 * Eine befristete Unterhaltspflicht befristet in der Regel die Pension (RS0117014); das rechnet das Modell nicht.
+* Die 30-Monats-Befristung mit den drei Fällen ist im gelesenen Stand ab 31. Dezember 2003 belegt (`NOR12115916`); für frühere Todesfälle
+  ist `befristet` `offen`.
 * Abs 3 Z 1: Das gemeinsame Kind vor der Ehe steht seit 20. Juli 2024 im Text (vorher ‚durch die Ehe ein Kind legitimiert‘); für frühere
   Todesfälle ist das `offen`.
 * Gerundet werden die Steigerungspunkte, wie § 261 Abs 2 es verlangt; `mitDeckel60` schneidet 60 vH auf volle Cent ab. Sonst werden Beträge
@@ -81,12 +88,15 @@ def wartezeitGilt (erfuellt pensionBisZumTod : Bool) : Bool := erfuellt || pensi
 theorem asvg_wartezeit_fiktion :
     wartezeitGilt false true = true ∧ wartezeitGilt true false = true ∧ wartezeitGilt false false = false := by decide
 
-/-- § 258 Abs 1: Witwe oder Witwer nach dem Tod der versicherten Person, die verheiratet war (Lebensgefährten nie, RS0085158).
-    @key 10008147/p258/abs1 -/
-def grundanspruch (verheiratet wartezeit : Bool) : Bool := verheiratet && wartezeit
+/-- § 258 Abs 1 mit § 259: Anspruch der Witwe oder des Witwers und hinterbliebener eingetragener Partner nach dem Tod der versicherten
+    Person (Lebensgefährten nie, RS0085158). Frühere Ehegatten: § 258 Abs 4 (`geschiedenAnspruch`).
+    @key 10008147/p258/abs1
+    @key 10008147/p259/t1 -/
+def grundanspruch (verheiratet eingetragenePartnerschaft wartezeit : Bool) : Bool := (verheiratet || eingetragenePartnerschaft) && wartezeit
 
-theorem asvg_witwenpension_nur_ehe :
-    grundanspruch false true = false ∧ grundanspruch true false = false ∧ grundanspruch true true = true := by decide
+theorem asvg_witwenpension_ehe_oder_partner :
+    grundanspruch false false true = false ∧ grundanspruch false true true = true ∧ grundanspruch true false false = false ∧
+    grundanspruch true false true = true := by decide
 
 /-- Eingaben zur Dauer des Anspruchs (§ 258 Abs 2 und 3). -/
 structure Ehe where
@@ -157,7 +167,8 @@ def ausnahme (e : Ehe) : Wertung :=
 /-- § 258 Abs 2 und 3: Ist die Pension befristet?
     @key 10008147/p258/abs2/satz1 -/
 def befristet (e : Ehe) : Wertung :=
-  und (oder (fallJung e) (oder (fallPensionistenehe e) (fallSpaeteEhe e))) (nicht (ausnahme e))
+  if e.tod.lt ⟨2003, 12, 31⟩ then offen
+  else und (oder (fallJung e) (oder (fallPensionistenehe e) (fallSpaeteEhe e))) (nicht (ausnahme e))
 
 /-- Muster: 30-jährige Witwe, verheiratet 4 Jahre, ohne Kinder. -/
 def musterEhe : Ehe :=
@@ -212,21 +223,28 @@ theorem asvg_befristung_ende :
     befristungsende ⟨2026, 1, 15⟩ = ⟨2028, 7, 31⟩ ∧ befristungsende ⟨2026, 1, 31⟩ = ⟨2028, 7, 31⟩ ∧
     befristungsende ⟨2026, 8, 1⟩ = ⟨2029, 2, 28⟩ := by decide
 
-/-- § 258 Abs 2 Schlussteil Satz 1: Weitergewährung, wenn beim Ablauf invalid (sinngemäß §§ 254 Abs 1 Z 1 und 255 Abs 3) und spätestens
-    drei Monate nach dem Wegfall beantragt. `antrag` ist der Tag des Antrags.
+/-- § 258 Abs 2 Schlussteil Satz 1: Weitergewährung, wenn beim Ablauf invalid (sinngemäß §§ 254 Abs 1 Z 1 und 255 Abs 3, also auch
+    voraussichtlich dauerhaft) und spätestens drei Monate nach dem Wegfall beantragt. `antrag` ist der Tag des Antrags.
     @key 10008147/p258/abs2/s1/satz1 -/
-def weitergewaehrung (ende : Datum) (invalidBeimAblauf : Wertung) (antrag : Datum) : Wertung :=
-  und invalidBeimAblauf (rechtzeitigMitOderOhneVerschiebung (monatsletzter ende 3) antrag)
+def weitergewaehrung (ende : Datum) (invalidBeimAblauf voraussichtlichDauerhaft : Wertung) (antrag : Datum) : Wertung :=
+  und (und invalidBeimAblauf voraussichtlichDauerhaft) (rechtzeitigMitOderOhneVerschiebung (monatsletzter ende 3) antrag)
 
 theorem asvg_weitergewaehrung_frist :
-    weitergewaehrung ⟨2028, 7, 31⟩ ja ⟨2028, 10, 31⟩ = ja ∧ weitergewaehrung ⟨2028, 7, 31⟩ ja ⟨2028, 11, 3⟩ = nein ∧
-    weitergewaehrung ⟨2028, 7, 31⟩ nein ⟨2028, 10, 2⟩ = nein := by decide +kernel
+    weitergewaehrung ⟨2028, 7, 31⟩ ja ja ⟨2028, 10, 31⟩ = ja ∧ weitergewaehrung ⟨2028, 7, 31⟩ ja ja ⟨2028, 11, 3⟩ = nein ∧
+    weitergewaehrung ⟨2028, 7, 31⟩ nein ja ⟨2028, 10, 2⟩ = nein := by decide +kernel
 
-/-- § 258 Abs 2 Schlussteil Satz 2: Die befristete oder weitergewährte Pension erlischt mit Wiederverehelichung.
+/-- Vorübergehende Invalidität genügt nicht. -/
+theorem asvg_weitergewaehrung_dauerhaft :
+    weitergewaehrung ⟨2028, 7, 31⟩ ja nein ⟨2028, 10, 31⟩ = nein ∧ weitergewaehrung ⟨2028, 7, 31⟩ ja offen ⟨2028, 10, 31⟩ = offen := by
+  decide +kernel
+
+/-- § 100 Abs 1 lit b und § 258 Abs 2 Schlussteil Satz 2: Der Anspruch, befristet oder nicht, erlischt mit der Verheiratung oder mit der
+    Begründung einer eingetragenen Partnerschaft. Die Abfertigung nach § 265 (nicht für die befristete Pension) ist nicht modelliert.
     @key 10008147/p258/abs2/s1/satz2 -/
-def erlischt (befristetOderWeitergewaehrt wiederverehelicht : Bool) : Bool := befristetOderWeitergewaehrt && wiederverehelicht
+def erlischt (verheiratet eingetragenePartnerschaft : Bool) : Bool := verheiratet || eingetragenePartnerschaft
 
-theorem asvg_erlischt_bei_heirat : erlischt true true = true ∧ erlischt false true = false ∧ erlischt true false = false := by decide
+theorem asvg_erlischt_bei_heirat_oder_partnerschaft :
+    erlischt true false = true ∧ erlischt false true = true ∧ erlischt false false = false := by decide
 
 /-- Rechtstitel nach § 258 Abs 4 lit a bis c. -/
 inductive Titel where
@@ -274,6 +292,11 @@ theorem asvg_geschiedene_titel :
     geschiedenAnspruch { musterGeschieden with titel := none, regelmaessigGeleistetImLetztenJahr := ja, ehemonate := 120 } = ja ∧
     geschiedenAnspruch { musterGeschieden with geschuldetOderGeleistet := nein } = nein := by decide
 
+/-- § 1 Abs 3 APG: Das Ausmaß nach den §§ 261 und 261c gilt für vor dem 1. Jänner 1955 Geborene. -/
+def altesAusmass (geburt : Datum) : Bool := geburt.lt ⟨1955, 1, 1⟩
+
+theorem asvg_altes_ausmass_jahrgang : altesAusmass ⟨1954, 12, 31⟩ = true ∧ altesAusmass ⟨1955, 1, 1⟩ = false := by decide
+
 /-- § 261 Abs 2 Satz 2 und § 607 Abs 15: Steigerungspunkte je zwölf Monate in Tausendstel, nach dem Stichtagsjahr (vor 2004: `none`). -/
 def punkteJeJahr (jahr : Nat) : Option Nat :=
   if jahr < 2004 then none
@@ -285,17 +308,40 @@ def punkteJeJahr (jahr : Nat) : Option Nat :=
     | 2008 => 1800
     | _ => 1780)
 
-/-- § 261 Abs 2: Steigerungspunkte in Tausendstel, Rest je Monat ein Zwölftel, auf drei Stellen (kaufmännisch) gerundet.
+/-- Punkte für `monate` Monate bei `r` Tausendstel je zwölf Monate, auf drei Stellen (kaufmännisch) gerundet. -/
+def punkte (r monate : Nat) : Nat := (2 * r * monate + 12) / 24
+
+/-- § 261 Abs 2: Steigerungspunkte in Tausendstel, Rest je Monat ein Zwölftel; `none` für ab 1955 Geborene und Stichtage vor 2004.
     @key 10008147/p261/abs2/satz1
     @key 10008147/p261/abs2/satz2
     @key 10008147/p261/abs2/satz3
     @key 10008147/p261/abs2/satz4 -/
-def steigerungspunkte (jahr monate : Nat) : Option Nat := (punkteJeJahr jahr).map (fun r => (2 * r * monate + 12) / 24)
+def steigerungspunkte (geburt : Datum) (jahr monate : Nat) : Option Nat :=
+  if altesAusmass geburt then (punkteJeJahr jahr).map (fun r => punkte r monate) else none
+
+/-- Muster: vor 1955 geboren. -/
+def musterAlt : Datum := ⟨1950, 4, 4⟩
 
 theorem asvg_steigerungspunkte :
-    steigerungspunkte 2026 12 = some 1780 ∧ steigerungspunkte 2026 480 = some 71200 ∧ steigerungspunkte 2026 1 = some 148 ∧
-    steigerungspunkte 2026 5 = some 742 ∧ steigerungspunkte 2004 12 = some 1960 ∧ steigerungspunkte 2003 12 = none ∧
-    steigerungspunkte 2008 12 = some 1800 ∧ steigerungspunkte 2009 12 = some 1780 := by decide
+    steigerungspunkte musterAlt 2026 12 = some 1780 ∧ steigerungspunkte musterAlt 2026 480 = some 71200 ∧
+    steigerungspunkte musterAlt 2026 1 = some 148 ∧ steigerungspunkte musterAlt 2026 5 = some 742 ∧
+    steigerungspunkte musterAlt 2004 12 = some 1960 ∧ steigerungspunkte musterAlt 2003 12 = none ∧
+    steigerungspunkte musterAlt 2008 12 = some 1800 ∧ steigerungspunkte musterAlt 2009 12 = some 1780 ∧
+    steigerungspunkte ⟨1955, 1, 1⟩ 2026 12 = none := by decide
+
+/-- § 607 Abs 15: Stichtage 2004 bis 2008: höchstens 80 % der höchsten Bemessungsgrundlage (ohne besonderen Steigerungsbetrag); bei
+    mehr als 45 Versicherungsjahren das Ausmaß nach § 261 Abs 2 (1,78 Punkte je Jahr). Beträge in Cent mal 100 000; außerhalb
+    dieser Jahre unverändert. -/
+def deckel607 (stichtagsjahr versicherungsmonate leistungCent100000 bemessungsgrundlage : Nat) : Nat :=
+  if 2004 ≤ stichtagsjahr ∧ stichtagsjahr ≤ 2008 then
+    if 540 < versicherungsmonate then bemessungsgrundlage * punkte 1780 versicherungsmonate
+    else min leistungCent100000 (bemessungsgrundlage * 80000)
+  else leistungCent100000
+
+theorem asvg_deckel_achtzig :
+    deckel607 2006 540 9000000 100 = 8000000 ∧ deckel607 2006 541 9000000 100 = 100 * 80248 ∧
+    deckel607 2004 480 9000000 100 = 8000000 ∧ deckel607 2008 480 9000000 100 = 8000000 ∧
+    deckel607 2009 480 9000000 100 = 9000000 ∧ deckel607 2003 480 9000000 100 = 9000000 := by decide
 
 /-- Monatsnummer des Monatsersten ab einem Tag (er selbst, wenn er ein Monatserster ist). -/
 def monatsersterNach (d : Datum) : Nat := d.jahr * 12 + (d.monat - 1) + (if d.tag = 1 then 0 else 1)
@@ -312,7 +358,7 @@ theorem asvg_zurechnung_bis_60 :
     zurechnungsmonate ⟨1980, 3, 2⟩ (2026 * 12 + 0) = none := by decide +kernel
 
 /-- § 261 Abs 4 und 4a: Verminderung in Basispunkten: 4,2 vH je zwölf Monate, 0,35 vH je Restmonat, höchstens 15 vH, bei der
-    Invaliditätspension 13,8 vH; beim Sonderruhegeld keine.
+    Invaliditätspension 13,8 vH; beim Sonderruhegeld keine. `none` für ab 1955 Geborene.
     @key 10008147/p261/abs4/satz1
     @key 10008147/p261/abs4/satz2
     @key 10008147/p261/abs4/satz3
@@ -321,13 +367,16 @@ theorem asvg_zurechnung_bis_60 :
     @key 10008147/p261/abs4/satz6
     @key 10008147/p261/abs4a/satz1
     @key 10008147/p261/abs4a/satz2 -/
-def verminderung (monateFrueher : Nat) (invaliditaetspension sonderruhegeld : Bool) : Nat :=
-  if sonderruhegeld then 0 else min (35 * monateFrueher) (if invaliditaetspension then 1380 else 1500)
+def verminderung (geburt : Datum) (monateFrueher : Nat) (invaliditaetspension sonderruhegeld : Bool) : Option Nat :=
+  if !altesAusmass geburt then none
+  else some (if sonderruhegeld then 0 else min (35 * monateFrueher) (if invaliditaetspension then 1380 else 1500))
 
 theorem asvg_verminderung_deckel :
-    verminderung 12 false false = 420 ∧ verminderung 13 false false = 455 ∧ verminderung 42 false false = 1470 ∧
-    verminderung 43 false false = 1500 ∧ verminderung 39 true false = 1365 ∧ verminderung 40 true false = 1380 ∧
-    verminderung 100 true false = 1380 ∧ verminderung 100 true true = 0 := by decide
+    verminderung musterAlt 12 false false = some 420 ∧ verminderung musterAlt 13 false false = some 455 ∧
+    verminderung musterAlt 42 false false = some 1470 ∧ verminderung musterAlt 43 false false = some 1500 ∧
+    verminderung musterAlt 39 true false = some 1365 ∧ verminderung musterAlt 40 true false = some 1380 ∧
+    verminderung musterAlt 100 true false = some 1380 ∧ verminderung musterAlt 100 true true = some 0 ∧
+    verminderung ⟨1960, 1, 1⟩ 12 false false = none := by decide
 
 /-- § 261 Abs 1: Leistung in Cent mal 100 000: Steigerungsbetrag (Prozentsatz der Gesamtbemessungsgrundlage) und besonderer
     Steigerungsbetrag (§ 248).
@@ -358,13 +407,16 @@ theorem asvg_aufschub_ohne_vorpension :
     aufschubAnspruch true false = true ∧ aufschubAnspruch true true = false ∧ aufschubAnspruch false false = false := by decide
 
 /-- § 261c Abs 1 Satz 2 und 3: Erhöhung in Tausendstelprozent: 5,1 vH je zwölf Monate, Rest monatlich ein Zwölftel, erst ab erfüllter
-    Wartezeit.
+    Wartezeit; `none` für ab 1955 Geborene und Stichtage vor 2024.
     @key 10008147/p261c/abs1/satz2
     @key 10008147/p261c/abs1/satz3 -/
-def erhoehung (monateSpaeter davonVorWartezeit : Nat) : Nat := 425 * (monateSpaeter - davonVorWartezeit)
+def erhoehung (geburt stichtag : Datum) (monateSpaeter davonVorWartezeit : Nat) : Option Nat :=
+  if altesAusmass geburt && !stichtag.lt ⟨2024, 1, 1⟩ then some (425 * (monateSpaeter - davonVorWartezeit)) else none
 
 theorem asvg_erhoehung_je_jahr :
-    erhoehung 12 0 = 5100 ∧ erhoehung 13 0 = 5525 ∧ erhoehung 24 12 = 5100 ∧ erhoehung 6 6 = 0 := by decide
+    erhoehung musterAlt ⟨2024, 1, 1⟩ 12 0 = some 5100 ∧ erhoehung musterAlt ⟨2026, 1, 1⟩ 13 0 = some 5525 ∧
+    erhoehung musterAlt ⟨2026, 1, 1⟩ 24 12 = some 5100 ∧ erhoehung musterAlt ⟨2026, 1, 1⟩ 6 6 = some 0 ∧
+    erhoehung musterAlt ⟨2023, 12, 31⟩ 12 0 = none ∧ erhoehung ⟨1955, 1, 1⟩ ⟨2026, 1, 1⟩ 12 0 = none := by decide
 
 /-- § 261c Abs 1 Satz 4: erhöhte Leistung (ohne besonderen Steigerungsbetrag), höchstens 94,28 vH der höchsten Bemessungsgrundlage;
     Ergebnis in Cent mal 100 000.
@@ -404,6 +456,11 @@ theorem asvg_befristung_alter_bei_heirat :
     befristet { musterSpaeteEhe with geburtVerstorben := ⟨1963, 12, 30⟩, verstorbeneMaennlich := false } = ja ∧
     befristet { musterSpaeteEhe with geburtVerstorben := ⟨1964, 1, 3⟩, verstorbeneMaennlich := false } = nein := by decide +kernel
 
+/-- Vor dem 31. Dezember 2003 ist die Fassung nicht gelesen. -/
+theorem asvg_befristung_altes_recht :
+    befristet { musterEhe with tod := ⟨2003, 12, 30⟩ } = offen ∧ befristet { musterEhe with tod := ⟨2003, 12, 31⟩, geburtUeberlebend := ⟨1960, 1, 1⟩ } = nein := by
+  decide +kernel
+
 /-- § 258 Abs 3 Z 1 und 2: die beiden Stichtage. -/
 theorem asvg_befristung_stichtage :
     befristet { musterSpaeteEhe with gemeinsamesKindVorEhe := true, tod := ⟨2024, 7, 20⟩ } = nein ∧
@@ -414,7 +471,8 @@ theorem asvg_befristung_ende_schaltjahr :
     befristungsende ⟨2029, 8, 15⟩ = ⟨2032, 2, 29⟩ ∧ befristungsende ⟨2018, 8, 15⟩ = ⟨2021, 2, 28⟩ := by decide
 
 theorem asvg_steigerungspunkte_uebergang :
-    steigerungspunkte 2005 12 = some 1920 ∧ steigerungspunkte 2006 12 = some 1880 ∧ steigerungspunkte 2007 12 = some 1840 := by decide
+    steigerungspunkte musterAlt 2005 12 = some 1920 ∧ steigerungspunkte musterAlt 2006 12 = some 1880 ∧
+    steigerungspunkte musterAlt 2007 12 = some 1840 := by decide
 
 theorem asvg_monatserster :
     monatsersterNach ⟨2026, 3, 1⟩ = 2026 * 12 + 2 ∧ monatsersterNach ⟨2026, 3, 2⟩ = 2026 * 12 + 3 := by decide

@@ -1,10 +1,11 @@
+import AustrianLawLean.ASVG.VersicherungsfallPension223
 import AustrianLawLean.Grundlagen.Wertung
 
 /-!
 # Bemessungs- und Beitragsgrundlagen der Pensionsversicherung, Wanderversicherung (§§ 241 bis 247a, 251, 251a ASVG)
 
 Fassung: RIS, geltende Fassung vom 29. Dezember 2026, CC BY 4.0, ASVG (Gesetzesnummer `10008147`): § 241 (`NOR12093743`), § 242
-(`NOR40060054`), § 243 (`NOR40211081`), § 244 (`NOR40021978`), § 245 (`NOR40034257`), § 246 (`NOR12115905`), § 247a (`NOR40080728`),
+(`NOR40060054`), § 243 (`NOR40211081`), § 244 (`NOR40021978`), § 245 (`NOR40034257`), § 246 (`NOR12115905`), § 247 (`NOR40196110`), § 247a (`NOR40080728`),
 § 251 (`NOR40021981`), § 251a (`NOR40147017`).
 
 Diese Regeln gehören zur Bemessung nach dem alten System; wer ab 1. Jänner 1955 geboren ist, hat ein Pensionskonto nach dem APG
@@ -20,6 +21,8 @@ Zitate:
   Geltung gestandenen Höchstbeitragsgrundlage in der Pensionsversicherung nicht übersteigen.“
 * **§ 242 Abs 11 ASVG:** „gilt die jeweils höhere Höchstbeitragsgrundlage für das ganze Jahr.“
 * **§ 243 Abs 2 ASVG:** „ist eine Beitragsgrundlage nicht festzustellen.“
+* **§ 247 ASVG:** „Versicherungszeiten festzustellen, wenn dies der (die) Versicherte beantragt.“ „wenn die versicherte Person dies frühestens
+  zehn Jahre vor Vollendung des Anfallsalters“ „beantragt und auf Grund der bisher erworbenen Versicherungsmonate anzunehmen ist“
 * **§ 247a ASVG:** „infolge eines wesentlichen Irrtums über den Sachverhalt oder eines offenkundigen Versehens zum Nachteil des Versicherten
   unrichtig war, so ist mit Wirkung vom Tage der Auswirkung des Irrtums oder Versehens der gesetzliche Zustand herzustellen.“
 
@@ -230,21 +233,56 @@ def aufgewertet (monatlich : Bruch) (faktorTausendstel : Nat) : Bruch :=
 
 theorem asvg_aufwertung : aufgewertet ⟨42000, 12⟩ 1100 = ⟨46200000, 12000⟩ := by decide
 
-/-- § 243 Abs 2: Für die genannten Zeiten ist keine Beitragsgrundlage festzustellen.
+/-- Die Versicherungszeit, für die eine Beitragsgrundlage gefragt ist (§ 243 Abs 2). -/
+inductive Zeitart where
+  /-- Zeit nach § 226 Abs 2 lit c. -/
+  | p226Abs2litc
+  /-- Zeit der freiwilligen Versicherung nach § 229b. -/
+  | freiwillig229b
+  | andere
+  deriving DecidableEq, Repr
+
+/-- § 243 Abs 2: Für die beiden genannten Zeiten ist keine Beitragsgrundlage festzustellen; die übrigen regelt Abs 1 (nicht
+    modelliert).
     @key 10008147/p243/abs2 -/
-def beitragsgrundlageFestzustellen (zeitNach226Abs2litcOderFreiwilligNach229b : Bool) : Bool :=
-  !zeitNach226Abs2litcOderFreiwilligNach229b
+def beitragsgrundlageFestzustellen : Zeitart → Wertung
+  | .andere => offen
+  | _ => nein
 
-theorem asvg_keine_grundlage_229b : beitragsgrundlageFestzustellen true = false ∧ beitragsgrundlageFestzustellen false = true := by decide
+theorem asvg_keine_grundlage_229b :
+    beitragsgrundlageFestzustellen .freiwillig229b = nein ∧ beitragsgrundlageFestzustellen .p226Abs2litc = nein ∧
+    beitragsgrundlageFestzustellen .andere = offen := by decide
 
-/-- § 247a: Nachträgliche Berichtigung einer bescheidmäßig festgestellten Versicherungs- und Schwerarbeitszeit: nur bei wesentlichem
-    Irrtum über den Sachverhalt oder offenkundigem Versehen und zum Nachteil; Wirkung ab der Auswirkung des Fehlers.
+/-- § 247 Abs 1: Stichtag, zu dem die Versicherungszeiten auf Antrag festzustellen sind (§ 223 Abs 2 entsprechend); `none`, solange
+    kein Antrag gestellt ist oder der Stichtag nicht bestimmt werden kann.
+    @key 10008147/p247/abs1/satz1
+    @key 10008147/p247/abs1/satz2 -/
+def feststellungStichtag (antrag : Option Grundlagen.Datum) : Option Grundlagen.Datum :=
+  antrag.bind (fun t => VersicherungsfallPension223.stichtag (.antragAlterOderMinderung t))
+
+theorem asvg_feststellung_stichtag :
+    feststellungStichtag none = none ∧ feststellungStichtag (some ⟨2027, 3, 2⟩) = some ⟨2027, 4, 1⟩ := by decide
+
+/-- § 247 Abs 2: Schwerarbeitszeiten sind auf Antrag festzustellen, der frühestens zehn Jahre vor der Vollendung des Anfallsalters
+    (§ 607 Abs 12 ASVG oder frühestmöglich nach § 4 Abs 3 APG, `anfallsalterVollendet`) gestellt wird, wenn anzunehmen ist, dass die
+    Voraussetzungen vor dem Regelpensionsalter erfüllt werden (`prognose`).
+    @key 10008147/p247/abs2 -/
+def schwerarbeitFeststellen (antrag anfallsalterVollendet : Grundlagen.Datum) (prognose : Wertung) : Wertung :=
+  und (ofBool (anfallsalterVollendet.le (antrag.plusJahre 10))) prognose
+
+theorem asvg_schwerarbeit_zehn_jahre :
+    schwerarbeitFeststellen ⟨2027, 3, 1⟩ ⟨2037, 3, 1⟩ ja = ja ∧ schwerarbeitFeststellen ⟨2027, 2, 28⟩ ⟨2037, 3, 1⟩ ja = nein ∧
+    schwerarbeitFeststellen ⟨2027, 3, 1⟩ ⟨2037, 3, 1⟩ nein = nein ∧ schwerarbeitFeststellen ⟨2027, 3, 1⟩ ⟨2037, 3, 1⟩ offen = offen := by
+  decide
+
+/-- § 247a: Berichtigung einer bescheidmäßig festgestellten Versicherungs- und Schwerarbeitszeit: nur bei wesentlichem Irrtum über den
+    Sachverhalt oder offenkundigem Versehen (Bewertungen) und zum Nachteil; Wirkung ab der Auswirkung des Fehlers.
     @key 10008147/p247a/t1 -/
-def berichtigen (bescheidFestgestellt irrtumSachverhaltWesentlich versehenOffenkundig zumNachteil : Bool) : Bool :=
-  bescheidFestgestellt && (irrtumSachverhaltWesentlich || versehenOffenkundig) && zumNachteil
+def berichtigen (bescheidFestgestellt : Bool) (irrtumWesentlich versehenOffenkundig : Wertung) (zumNachteil : Bool) : Wertung :=
+  und (ofBool (bescheidFestgestellt && zumNachteil)) (oder irrtumWesentlich versehenOffenkundig)
 
 theorem asvg_berichtigung_voraussetzungen :
-    berichtigen true true false true = true ∧ berichtigen true false true true = true ∧ berichtigen true false false true = false ∧
-    berichtigen true true true false = false ∧ berichtigen false true true true = false := by decide
+    berichtigen true ja nein true = ja ∧ berichtigen true nein ja true = ja ∧ berichtigen true nein nein true = nein ∧
+    berichtigen true ja ja false = nein ∧ berichtigen false ja ja true = nein ∧ berichtigen true offen nein true = offen := by decide
 
 end AustrianLawLean.ASVG.Bemessungsgrundlage242

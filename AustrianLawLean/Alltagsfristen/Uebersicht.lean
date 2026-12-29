@@ -11,6 +11,7 @@ import AustrianLawLean.ASVG.VersicherungsmonatPension231
 import AustrianLawLean.ASVG.Rentenanfall204
 import AustrianLawLean.ASVG.Rueckforderung69
 import AustrianLawLean.ASVG.Witwenpension258
+import AustrianLawLean.ASVG.Pensionsanfall86
 import AustrianLawLean.ASVG.Eintreibung64
 import AustrianLawLean.SbgCampG.Uebergang
 import AustrianLawLean.SbgCampG.Verfahren
@@ -430,6 +431,8 @@ inductive Zeile
   | kovgRuhen
   | unfallGesamtverguetung
   | witwenpensionWeitergewaehrung
+  | hinterbliebenenpensionAntrag
+  | pensionAntrag
   | mieterKuendigung
   | aufkuendigungEinwendungen
   | mietzinsUeberpruefung
@@ -635,6 +638,8 @@ def dauer : Zeile → Dauer
   | .kovgRuhen => .monate 3
   | .unfallGesamtverguetung => .jahre 2
   | .witwenpensionWeitergewaehrung => .monate 3
+  | .hinterbliebenenpensionAntrag => .monate 6
+  | .pensionAntrag => .monate 1
   | .krankenschutzNachJob => .wochen 6
   | .krankenschutzNachVersicherung => .wochen 6
   | .wochengeldNachJob => .wochen 32
@@ -907,6 +912,8 @@ def Zusatz.hoechst : Zusatz → Option Dauer
 inductive Beginn
   | verlangenBehoerde
   | wegfallBefristetePension
+  | todVersicherten
+  | erfuellungPensionsvoraussetzungen
   | aufgebotsEdikt
   | aufforderungVerwahrnis
   | erlag
@@ -1134,6 +1141,8 @@ def beginn : Zeile → Beginn
   | .kovgRuhen => .wegfallRuhensgrund
   | .unfallGesamtverguetung => .ablaufGesamtverguetung
   | .witwenpensionWeitergewaehrung => .wegfallBefristetePension
+  | .hinterbliebenenpensionAntrag => .todVersicherten
+  | .pensionAntrag => .erfuellungPensionsvoraussetzungen
   | .bescheidbeschwerde => .zustellungOderVerkuendung
   | .polizeibeschwerde => .kenntnisOderFreiheit
   | .einspruchStrafverfuegung | .vorstellung | .vorlageantrag | .sozialhilfeBeschwerdeBgld => .zustellung
@@ -1401,6 +1410,7 @@ inductive Frei
 def frei : Zeile → Frei
   | .kraftlosAnmeldung => .ohneHeiligabend
   | .einziehungErsatz => .offen
+  | .hinterbliebenenpensionAntrag | .pensionAntrag => .offen
   | .verwahrnisAbholen | .verwahrnisEinziehung => .offen
   | .rhpgVerjaehrung | .musterErneuern | .halblAnmelden | .orghAufrechnung | .stmkPatientenfonds | .sbgPatientenfonds => .offen
   | .ktnPflegekindAntrag | .ktnFerienlagerAnzeige
@@ -1925,9 +1935,23 @@ theorem wirkt_sozialversicherungZurueckfordern :
 
 /-- Befristete Witwen(Witwer)pension: Die Weitergewährung ist drei Monate nach dem Wegfall beantragbar (§ 258 Abs 2 ASVG). -/
 theorem wirkt_witwenpensionWeitergewaehrung :
-    ASVG.Witwenpension258.weitergewaehrung ⟨2028, 7, 31⟩ .ja ((dauer .witwenpensionWeitergewaehrung).ab ⟨2028, 7, 31⟩) = .ja ∧
-    ASVG.Witwenpension258.weitergewaehrung ⟨2028, 7, 31⟩ .ja ⟨2028, 11, 3⟩ = .nein := by
+    ASVG.Witwenpension258.weitergewaehrung ⟨2028, 7, 31⟩ .ja .ja ((dauer .witwenpensionWeitergewaehrung).ab ⟨2028, 7, 31⟩) = .ja ∧
+    ASVG.Witwenpension258.weitergewaehrung ⟨2028, 7, 31⟩ .ja .ja ⟨2028, 11, 3⟩ = .nein := by
   decide +kernel
+
+/-- Hinterbliebenenpension: binnen sechs Monaten nach dem Tod beantragt fällt sie ab dem Folgetag an, später erst ab dem Antrag
+    (§ 86 Abs 3 Z 1 ASVG). -/
+theorem wirkt_hinterbliebenenpensionAntrag :
+    ASVG.Pensionsanfall86.hinterbliebenenAnfall ⟨2027, 1, 12⟩ ⟨2027, 1, 12⟩
+      ((dauer .hinterbliebenenpensionAntrag).ab ⟨2027, 1, 12⟩) = some ⟨2027, 1, 13⟩ ∧
+    ASVG.Pensionsanfall86.hinterbliebenenAnfall ⟨2027, 1, 12⟩ ⟨2027, 1, 12⟩ ⟨2027, 7, 13⟩ = some ⟨2027, 7, 13⟩ := by
+  decide +kernel
+
+/-- Pension: binnen einem Monat nach Erfüllung der Voraussetzungen beantragt, fällt sie rückwirkend ab dem Monatsersten an, sonst erst
+    ab dem Stichtag (§ 86 Abs 3 Z 2 ASVG). -/
+theorem wirkt_pensionAntrag :
+    ASVG.Pensionsanfall86.pensionsAnfall ⟨2027, 1, 12⟩ ((dauer .pensionAntrag).ab ⟨2027, 1, 12⟩) = some ⟨2027, 2, 1⟩ ∧
+    ASVG.Pensionsanfall86.pensionsAnfall ⟨2027, 1, 12⟩ ⟨2027, 2, 16⟩ = some ⟨2027, 3, 1⟩ := by decide +kernel
 
 /-- Ersthelfer: Auffrischung alle vier Jahre (§ 40 Abs 3 der Arbeitsstättenverordnung). -/
 theorem wirkt_ersthelferAuffrischung :

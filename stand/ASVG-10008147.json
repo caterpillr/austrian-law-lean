@@ -72,6 +72,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
+        "AustrianLawLean/ASVG/Bemessungsgrundlage242.lean",
         "AustrianLawLean/Aufbewahrung/DiagrammDarfDasWeg.lean"
       ]
     },
@@ -325,7 +326,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/APG/Pension.lean"
+        "AustrianLawLean/APG/Pension.lean",
+        "AustrianLawLean/ASVG/Alterspension253.lean"
       ],
       "notiz": "Abs 1 zitiert"
     },
@@ -4082,6 +4084,9 @@
       "hash_stand": "2026-12-29",
       "dateien": [
         "AustrianLawLean/ASVG/Witwenpension258.lean"
+      ],
+      "historisch": [
+        "NOR12115916"
       ]
     },
     {
@@ -4095,6 +4100,10 @@
       "hash_stand": "2026-12-29",
       "dateien": [
         "AustrianLawLean/ASVG/Witwenpension258.lean"
+      ],
+      "historisch": [
+        "NOR40049423",
+        "NOR40259024"
       ]
     },
     {
@@ -4381,6 +4390,19 @@
       "hash_stand": "2026-12-29",
       "dateien": [
         "AustrianLawLean/ASVG/WartezeitPension236.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "86",
+      "dokumentnummer": "NOR40264341",
+      "hash": "sha256:2edab1099753930d50dc005d7811cb2054e4ae261b4f25a2ee308c9d987e80d9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Pensionsanfall86.lean"
       ]
     }
   ],

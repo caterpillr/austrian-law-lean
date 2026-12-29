@@ -9,9 +9,12 @@ Fassung: RIS, geltende Fassung vom 29. Dezember 2026, CC BY 4.0, ASVG (Gesetzesn
 § 254 gilt in dieser Fassung seit 1. Jänner 2026, davor stand derselbe Inhalt unter dem Namen ‚Teilpension‘.
 § 669 Abs 5: Wer das 50. Lebensjahr vor dem 1. Jänner 2014 vollendet hat, für den gelten §§ 253e und 254 Abs 1 Z 1 und 2 ‚in der am
 31. Dezember 2013 geltenden Fassung weiterhin‘ (nicht modelliert, Ergebnis `offen`, die Ausschlüsse nach Z 3, Z 4 und Abs 3 wirken auch
-dort). Die Invalidität selbst: `ASVG.Invaliditaet255`. Höhe nach § 261: `ASVG.Witwenpension258`.
+dort). Die Invalidität selbst: `ASVG.Invaliditaet255`. Wann die Pension anfällt (§ 86 Abs 3, mit der Aufgabe der Tätigkeit): `ASVG.Pensionsanfall86`;
+`anspruch` rechnet den Anfall nicht. Höhe nach § 261: `ASVG.Witwenpension258`.
 
 Zitate:
+* **§ 253e Abs 4 Satz 1 ASVG:** „Die Maßnahmen nach Abs. 1 sind der versicherten Person nur dann zumutbar, wenn“ … (notwendig, nicht
+  hinreichend: das Modell antwortet nie `ja`).
 * **§ 254 Abs 1 ASVG:** „die Invalidität (§ 255) auf Grund des körperlichen oder geistigen Zustandes voraussichtlich dauerhaft vorliegt,“
   „kein Rechtsanspruch auf zumutbare und zweckmäßige Maßnahmen im Sinne des § 253e besteht,“ „die Wartezeit erfüllt ist (§ 236) und“
   „noch nicht die Voraussetzungen für eine Alterspension nach diesem oder einem anderen Bundesgesetz, mit Ausnahme der Alterspension nach
@@ -38,6 +41,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 OGH (Justiz) abgefragt am 29. Dezember 2026 (‚ASVG §254‘: 31 Treffer, die ersten zehn gelesen). VwGH und VfGH nicht abgefragt.
 * **OGH RS0130217** (`ECLI:AT:OGH0002:2015:RS0130217`): »Eine Berufsunfähigkeit liegt voraussichtlich dauerhaft dann vor, wenn eine Besserung des Gesundheitszustands des Versicherten nicht zu erwarten ist.« Er muss nicht ausschließen, dass sie möglich ist (zu § 271, gleiche Worte wie § 254 Abs 1 Z 1; **Analogie**).
+* **OGH RS0127739** (`ECLI:AT:OGH0002:2012:RS0127739`): »Eine zum Zeitpunkt des Antrags auf Weitergewährung der Invaliditätspension mittlerweile aufgenommene Tätigkeit ist nicht unter dem Blickwinkel des § 86 Abs 3 Z 2 ASVG (Anfallshemmung), sondern nach § 254 Abs 6 ASVG (Teilpension) zu prüfen.«
 * **OGH RS0115250** (`ECLI:AT:OGH0002:2001:RS0115250`): »Eine Erwerbstätigkeit mit einem Einkommen bis zur Geringfügigkeitsgrenze kann ohne Einfluss auf die Pension ausgeübt werden.«
 
 ## Annahmen und Lesarten
@@ -172,10 +176,28 @@ def anrechnung (g : Grenzen) (pension einkommen : Nat) : Nat :=
   if pension + einkommen ≤ g.erste then 0
   else min (stufenbetrag g (pension + einkommen)) (min (50 * pension) (100 * einkommen))
 
-/-- § 254 Abs 7: die Anteilspension in Hundertstelcent, `none` ohne belegte Beträge für das Jahr.
+/-- § 254 Abs 6: die Geringfügigkeitsgrenze nach § 5 Abs 2 in Cent je Monat (`Pflichtversicherung`), `none` für nicht belegte Jahre. -/
+def geringfuegig : Nat → Option Nat
+  | 2025 => some Pflichtversicherung.geringfuegigkeitsgrenze2025
+  | 2026 => some Pflichtversicherung.grenze2026
+  | 2027 => some Pflichtversicherung.grenze2027
+  | _ => none
+
+/-- § 254 Abs 6 und 7: die Pension im Kalendermonat in Hundertstelcent: bis zur Geringfügigkeitsgrenze die volle Pension, darüber die
+    Anteilspension; `none` ohne belegte Beträge für das Jahr.
     @key 10008147/p254/abs7/s1 -/
 def anteilspension (jahr pension einkommen : Nat) : Option Nat :=
-  (grenzen jahr).map (fun g => 100 * pension - anrechnung g pension einkommen)
+  (geringfuegig jahr).bind (fun grenze => (grenzen jahr).map (fun g =>
+    if istAnteilspension einkommen grenze then 100 * pension - anrechnung g pension einkommen else 100 * pension))
+
+/-- Bis zur Grenze keine Kürzung, auch bei hoher Pension; ein Cent darüber kürzt. -/
+theorem asvg_anteilspension_nur_ueber_grenze :
+    anteilspension 2026 400000 100 = some 40000000 ∧
+    anteilspension 2026 400000 Pflichtversicherung.grenze2026 = some 40000000 ∧
+    anteilspension 2026 400000 (Pflichtversicherung.grenze2026 + 1) = some 34488900 ∧
+    anteilspension 2026 400000 (Pflichtversicherung.grenze2026 - 1) = some 40000000 ∧
+    anteilspension 2025 400000 Pflichtversicherung.geringfuegigkeitsgrenze2025 = some 40000000 ∧
+    anteilspension 2027 400000 Pflichtversicherung.grenze2027 = some 40000000 := by decide
 
 theorem asvg_anteilspension_stufen :
     anteilspension 2026 100000 59999 = some 10000000 ∧
@@ -194,7 +216,7 @@ theorem asvg_anteilspension_deckel :
     anteilspension 2026 200000 1000000 = some 10000000 ∧
     -- Erwerbseinkommen
     anrechnung ⟨159999, 240009, 319999⟩ 400000 100 = 10000 ∧
-    anteilspension 2026 400000 100 = some 39990000 := by decide
+    anteilspension 2026 400000 55111 = some 34488900 := by decide
 
 /-- § 254 Abs 8 Z 1 bis 3: Anlässe der Neufeststellung des Prozentsatzes; andere nennt der Absatz nicht. -/
 inductive Anlass where
@@ -231,34 +253,39 @@ theorem asvg_reha_monate :
     monateFuerRehabilitation 0 0 35 0 = false ∧ monateFuerRehabilitation 0 0 36 0 = true ∧ monateFuerRehabilitation 0 0 24 12 = true ∧
     monateFuerRehabilitation 0 0 23 20 = false := by decide
 
-/-- § 253e Abs 1 Satz 1: Gesundheitszustand erfüllt die Voraussetzungen (ohne § 254 Abs 1 Z 2), wahrscheinlich oder in absehbarer Zeit
-    (eine Bewertung); Anspruch nur für Personen nach dem neuen Recht (§ 669 Abs 5; für Ältere gilt das Recht vom 31. Dezember 2013, `offen`).
+/-- § 253e Abs 1 Satz 1 und 2: Anspruch, wenn die Voraussetzungen erfüllt sind oder werden (`voraussetzungen`, eine Bewertung; die
+    Versicherungsmonate stecken darin, soweit sie die Invalidität tragen) oder wenn nur die Pflichtversicherungsmonate nach § 255 Abs 2 und
+    § 273 Abs 1 fehlen (`ohneMonate`: die Voraussetzungen im Übrigen) und der Ersatzweg offensteht (`monateFuerRehabilitation`). Nur für
+    Personen nach dem neuen Recht (§ 669 Abs 5; für Ältere gilt das Recht vom 31. Dezember 2013, `offen`).
     @key 10008147/p253e/abs1/satz1 -/
-def beruflicheRehabilitation (geburtstag : Datum) (voraussetzungenErfuelltOderBald : Wertung) (monateNachAbs2 : Bool)
-    (ersatzweg : Bool) : Wertung :=
+def beruflicheRehabilitation (geburtstag : Datum) (voraussetzungen ohneMonate : Wertung) (ersatzweg : Bool) : Wertung :=
   match Rehabilitationsgeld143a.neuesRecht geburtstag with
-  | ja => und voraussetzungenErfuelltOderBald (if monateNachAbs2 || ersatzweg then ja else offen)
+  | ja => oder voraussetzungen (und ohneMonate (ofBool ersatzweg))
   | _ => offen
 
 theorem asvg_reha_anspruch_jahrgang :
-    beruflicheRehabilitation ⟨1975, 1, 1⟩ ja true false = ja ∧ beruflicheRehabilitation ⟨1975, 1, 1⟩ ja false true = ja ∧
-    beruflicheRehabilitation ⟨1975, 1, 1⟩ ja false false = offen ∧ beruflicheRehabilitation ⟨1975, 1, 1⟩ nein false true = nein ∧
-    beruflicheRehabilitation ⟨1962, 1, 1⟩ ja true true = offen := by decide
+    beruflicheRehabilitation ⟨1975, 1, 1⟩ ja nein false = ja ∧ beruflicheRehabilitation ⟨1975, 1, 1⟩ nein ja true = ja ∧
+    beruflicheRehabilitation ⟨1975, 1, 1⟩ nein ja false = nein ∧ beruflicheRehabilitation ⟨1975, 1, 1⟩ nein nein true = nein ∧
+    beruflicheRehabilitation ⟨1975, 1, 1⟩ offen nein false = offen ∧ beruflicheRehabilitation ⟨1962, 1, 1⟩ ja ja true = offen := by decide
 
-/-- § 253e Abs 2 und 3 Satz 1: Zulässige Maßnahmen beseitigen oder verhindern die Invalidität mit hoher Wahrscheinlichkeit auf Dauer,
-    sichern so die Wiedereingliederung, sind ausreichend, zweckmäßig und nicht mehr als notwendig.
+/-- § 253e Abs 2 und 3 Satz 1: notwendige Merkmale einer Maßnahme (beseitigt oder vermeidet die Invalidität mit hoher
+    Wahrscheinlichkeit auf Dauer, sichert die Wiedereingliederung, ausreichend und zweckmäßig, nicht über das Notwendige hinaus,
+    zumutbar). Fehlt eines, ist sie ausgeschlossen; sind alle da, folgt daraus allein kein `ja`.
     @key 10008147/p253e/abs2
     @key 10008147/p253e/abs3/satz1 -/
-def geeigneteMassnahme (invaliditaetVermieden wiedereingliederung ausreichendZweckmaessig ueberDasNotwendige : Wertung) : Wertung :=
-  und invaliditaetVermieden (und wiedereingliederung (und ausreichendZweckmaessig (nicht ueberDasNotwendige)))
+def geeigneteMassnahme (invaliditaetVermieden wiedereingliederung ausreichendZweckmaessig ueberDasNotwendige zumutbarkeit : Wertung) : Wertung :=
+  und (und invaliditaetVermieden (und wiedereingliederung (und ausreichendZweckmaessig (und (nicht ueberDasNotwendige) zumutbarkeit)))) offen
 
 theorem asvg_massnahme_alle_merkmale :
-    geeigneteMassnahme ja ja ja nein = ja ∧ geeigneteMassnahme nein ja ja nein = nein ∧ geeigneteMassnahme ja nein ja nein = nein ∧
-    geeigneteMassnahme ja ja nein nein = nein ∧ geeigneteMassnahme ja ja ja ja = nein ∧ geeigneteMassnahme ja offen ja nein = offen := by decide
+    geeigneteMassnahme ja ja ja nein ja = offen ∧ geeigneteMassnahme nein ja ja nein ja = nein ∧
+    geeigneteMassnahme ja nein ja nein ja = nein ∧ geeigneteMassnahme ja ja nein nein ja = nein ∧
+    geeigneteMassnahme ja ja ja ja ja = nein ∧ geeigneteMassnahme ja ja ja nein nein = nein ∧
+    geeigneteMassnahme ja ja ja nein offen = offen := by decide
 
 /-- § 253e Abs 4: Zumutbar nur bei Berücksichtigung von Neigung, Eignung, bisheriger Tätigkeit, Ausbildung, Alter, Gesundheit und
-    Pensionsdauer (`nurDann`); Ausbildung auf wesentlich niedrigeres Niveau nur mit Zustimmung; wer qualifiziert war, darf auf Tätigkeiten
-    ohne gleichwertige Ausbildung nie rehabilitiert werden.
+    Pensionsdauer (`beruecksichtigt`); Ausbildung auf wesentlich niedrigeres Niveau nur mit Zustimmung; wer qualifiziert war, darf auf
+    Tätigkeiten ohne gleichwertige Ausbildung nie rehabilitiert werden. Die drei Sätze sind notwendig oder Verbote: Ergebnis `nein`
+    oder `offen`, nie `ja`.
     @key 10008147/p253e/abs4/satz1
     @key 10008147/p253e/abs4/satz2
     @key 10008147/p253e/abs4/satz3 -/
@@ -266,15 +293,15 @@ def zumutbar (beruecksichtigt : Bool) (qualifiziertBisher gleichwertigeAusbildun
     (zustimmung : Bool) : Wertung :=
   if !beruecksichtigt then nein
   else if qualifiziertBisher && !gleichwertigeAusbildung then nein
-  else if zustimmung then ja
+  else if zustimmung then offen
   else match wesentlichUnterschritten with
     | ja => nein
-    | nein => ja
-    | offen => offen
+    | _ => offen
 
 theorem asvg_reha_zumutbarkeit :
-    zumutbar true true false nein true = nein ∧ zumutbar true false false ja false = nein ∧ zumutbar true false false ja true = ja ∧
-    zumutbar true true true nein false = ja ∧ zumutbar true true true offen false = offen ∧ zumutbar false true true nein true = nein := by decide
+    zumutbar true true false nein true = nein ∧ zumutbar true false false ja false = nein ∧ zumutbar true false false ja true = offen ∧
+    zumutbar true true true nein false = offen ∧ zumutbar true true true offen false = offen ∧ zumutbar false true true nein true = nein := by
+  decide
 
 /-- § 253f Abs 1 und 2 Satz 1: Anspruch auf medizinische Rehabilitation bei bescheidmäßig festgestellter vorübergehender Invalidität von
     mindestens sechs Monaten, wenn notwendig und zweckmäßig; vor 2014 antwortet das Modell `offen`. Maßnahmen ausreichend, zweckmäßig und
