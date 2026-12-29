@@ -1,0 +1,132 @@
+import AustrianLawLean.TiermehlG.Geltung
+import AustrianLawLean.Grundlagen.Wertung
+
+/-!
+# Tiermehl-Gesetz: Strafrahmen des § 8 (Fassung ab 1. Jänner 2002)
+
+Keine Rechtsauskunft. Siehe README.
+
+Fassung: RIS, Tiermehl-Gesetz (Gesetzesnummer 20001064), § 8 in der Fassung `NOR40019343` (in Kraft 1. 1. 2002 nach § 9 Abs 2).
+Wortlaut des § 8: „Wer verarbeitete tierische Proteine 1. entgegen § 3 verfüttert, 2. entgegen § 4 Abs. 1, 2 oder 4 in Verkehr
+bringt, handelt, aus Drittländern einführt oder in Drittländer ausführt, 3. entgegen § 4 Abs. 3 herstellt, 4. entgegen einer auf
+diesem Bundesgesetz beruhenden Verordnung in Verkehr bringt, handelt, aus Drittländern einführt, in Drittländer ausführt, herstellt,
+verfüttert oder verwendet, begeht, sofern die Tat nicht den Tatbestand einer in die Zuständigkeit der Gerichte fallenden strafbaren
+Handlung bildet, eine Verwaltungsübertretung und ist von der Bezirksverwaltungsbehörde im Falle der Z 1 mit einer Geldstrafe bis zu
+4 360 € und im Falle der Z 2, 3 und 4 mit einer Geldstrafe bis zu 7 270 € zu bestrafen. Der Versuch ist strafbar.“
+
+## Geltungsbeginn
+
+Der Rahmen gilt ab dem 1. Jänner 2002 (§ 9 Abs 2: die Fassung des § 8 tritt am 1. Jänner 2002 in Kraft).
+Für Taten davor antwortet `strafeAm` mit `none`. Übergangsbestimmungen zu § 8 enthält das Gesetz nicht; § 9 regelt nur das
+Inkrafttreten (Abs 1) und die Fassung des § 8 (Abs 2).
+
+## Was modelliert ist
+
+* Vier Tatbestände (Z 1 bis Z 4) und ihre Höchstbeträge „bis zu“ in ganzen Cent (4 360 € und 7 270 €). Die Beträge sind Grenzen,
+  keine festen Strafen (`hoechstbetrag`).
+* Der Vorrang der gerichtlich strafbaren Handlung: „sofern die Tat nicht den Tatbestand einer in die Zuständigkeit der Gerichte
+  fallenden strafbaren Handlung bildet“. Das ist eine Wertung, die die Eingabe trägt (`gerichtlich : Wertung`); `ja` nimmt den Fall aus § 8,
+  `offen` bleibt offen (`ausgang`).
+* Die Fassung: Der Strafrahmen gilt nach dem Stichtag 1. Jänner 2002 (§ 9 Abs 2). Für Taten davor gibt das Modell keine Antwort
+  (`strafeAm` = `none`): Die Fassung des § 8 vom 7. März bis 31. Dezember 2001 (frühere Fassung, nicht gelesen) und die erste Fassung vom
+  1. Jänner bis 6. März 2001 (frühere Fassung, nicht gelesen) sind nicht gelesen.
+
+## Lesarten und Annahmen
+
+* **Versuch:** „Der Versuch ist strafbar.“ Das Modell führt den Versuch nicht als eigene Stufe. Ob der Höchstbetrag des vollendeten
+  Delikts auch für den Versuch gilt, ist nicht entschieden und nicht modelliert.
+* **Verwaltungsübertretung:** Die Zuständigkeit der Bezirksverwaltungsbehörde steht im Wortlaut; das Modell rechnet sie nicht.
+* Die Tatbestände verlangen einen Verstoß gegen § 3 oder § 4. Ob der Verstoß vorliegt, ist Tatsache der Eingabe (`Tat`), nicht
+  berechnet; die Ausnahmen des § 3 Abs 2 stehen im Modul `Verfuetterung`.
+
+## Nicht modelliert
+
+* Das Verwaltungsstrafgesetz 1991 gilt für die Taten des § 8. § 22 Abs 1 VStG (‚nur dann strafbar, wenn sie nicht den Tatbestand einer in die
+  Zuständigkeit der Gerichte fallenden strafbaren Handlung bildet‘) deckt sich mit dem Vorrang des § 8. Nicht modelliert sind § 22 Abs 2
+  (Kumulation mehrerer Strafen) und § 31 VStG (Verfolgungsverjährung: ein Jahr ohne Verfolgungshandlung; Verjährung der Strafbarkeit
+  drei Jahre; Fassung ab 1. 1. 2019). Strafbemessung nach § 19 VStG nicht modelliert.
+* Vorsatz und Fahrlässigkeit (§ 5 VStG): § 8 nennt keine Schuldform; das Modell trifft dazu keine Aussage.
+* Die Fassungen von § 8 vor dem 1. Jänner 2002 (Schilling-Beträge oder andere Rahmen; nicht gelesen).
+
+## Beispiele und Sätze
+
+Jede Aussage wird an einem Beispiel gezeigt: Verfüttern kostet höchstens 4 360 €, die übrigen Tatbestände 7 270 €
+(`hoechstbetrag_beispiele`). Gerichtlich strafbare Taten fallen aus § 8 heraus (`gerichtlich_nicht_vu`). Die Grenzen sind
+„bis zu“, also Obergrenzen, keine festen Strafen.
+-/
+-- Modultabelle: § 8 Tiermehl-Gesetz (Strafrahmen 4 360 € und 7 270 €, gerichtlich strafbare Taten) | `hoechstbetrag_beispiele`, `strafe_grenze_2002`
+
+namespace AustrianLawLean.TiermehlG.Strafen
+
+open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen AustrianLawLean.TiermehlG.Geltung
+
+/-- Die Tatbestände des § 8 Tiermehl-Gesetz (Fassung ab 1. 1. 2002). -/
+inductive Tat where
+  /-- § 8 Z 1: entgegen § 3 verfüttert. -/
+  | verfuettern
+  /-- § 8 Z 2: entgegen § 4 Abs 1, 2 oder 4 in Verkehr bringt, handelt, einführt oder ausführt. -/
+  | inVerkehr
+  /-- § 8 Z 3: entgegen § 4 Abs 3 herstellt. -/
+  | herstellen
+  /-- § 8 Z 4: entgegen einer auf diesem Bundesgesetz beruhenden Verordnung handelt. -/
+  | verordnung
+  deriving DecidableEq, Repr
+
+/-- Höchstbetrag der Geldstrafe „bis zu“ in Cent: Z 1 4 360 €, Z 2 bis 4 7 270 €. -/
+def hoechstbetrag : Tat → Nat
+  | .verfuettern => 436000
+  | .inVerkehr => 727000
+  | .herstellen => 727000
+  | .verordnung => 727000
+
+/-- Ausgang des § 8 für einen Tatbestand. -/
+inductive Ausgang where
+  /-- Verwaltungsübertretung, Geldstrafe bis zum angegebenen Höchstbetrag (Cent). -/
+  | verwaltungsuebertretung (hoechstCent : Nat)
+  /-- Gerichtlich strafbare Handlung: § 8 greift nicht. -/
+  | gerichtlichStrafbar
+  /-- Nicht entschieden. -/
+  | offen
+  deriving DecidableEq, Repr
+
+/-- Der Ausgang nach § 8: Der Vorrang der gerichtlich strafbaren Handlung ist eine Tatsache (`gerichtlich`); `ja` nimmt die Tat
+aus § 8, `nein` lässt die Verwaltungsübertretung, `offen` bleibt offen. -/
+def ausgang (t : Tat) (gerichtlich : Wertung) : Ausgang :=
+  match gerichtlich with
+  | .ja => .gerichtlichStrafbar
+  | .nein => .verwaltungsuebertretung (hoechstbetrag t)
+  | .offen => .offen
+
+/-- Der Höchstbetrag am Tag `d`; `none`, wenn für diesen Tag die Fassung des § 8 nicht gelesen ist (vor 1. 1. 2002). -/
+def strafeAm (stichtag : Datum) (t : Tat) : Option Nat :=
+  if stichtag.lt strafFassung then none else some (hoechstbetrag t)
+
+/-- Die Höchstbeträge sind genau die Beträge des Wortlauts: 4 360 € (Z 1) und 7 270 € (Z 2 bis 4), in Cent. -/
+theorem hoechstbetrag_beispiele :
+    hoechstbetrag .verfuettern = 436000 ∧ hoechstbetrag .inVerkehr = 727000 ∧
+    hoechstbetrag .herstellen = 727000 ∧ hoechstbetrag .verordnung = 727000 := by
+  decide
+
+/-- Nicht-Trivial: Das Verfüttern hat den niedrigeren Höchstbetrag als die übrigen Tatbestände (Wortlaut: „im Falle der Z 1 … 4 360 €“). -/
+theorem verfuettern_niedriger : ∀ t : Tat, t ≠ .verfuettern → hoechstbetrag .verfuettern < hoechstbetrag t := by
+  intro t ht
+  cases t <;> first | exact absurd rfl ht | decide
+
+/-- Gerichtlich strafbare Taten fallen aus § 8 heraus, unabhängig vom Tatbestand. -/
+theorem gerichtlich_nicht_vu (t : Tat) : ausgang t .ja = .gerichtlichStrafbar := by
+  rfl
+
+/-- Beispiel (Grenzfall 1. Jänner 2002): ab diesem Tag gilt der Rahmen des § 8; am Vortag ist er nicht gelesen. -/
+theorem strafe_grenze_2002 :
+    strafeAm ⟨2001, 12, 31⟩ .verfuettern = none ∧ strafeAm ⟨2002, 1, 1⟩ .verfuettern = some 436000 := by
+  decide
+
+/-- Beispiel: Ist nicht festgestellt, ob die Tat gerichtlich strafbar ist, bleibt der Ausgang offen. -/
+theorem beispiel_offen : ausgang .inVerkehr .offen = .offen := by
+  rfl
+
+/-- Beispiel: Verwaltungsübertretung mit Höchstbetrag 7 270 € für das Inverkehrbringen (Z 2). -/
+theorem beispiel_inverkehr : ausgang .inVerkehr .nein = .verwaltungsuebertretung 727000 := by
+  rfl
+
+end AustrianLawLean.TiermehlG.Strafen
