@@ -423,14 +423,14 @@ Gesetz, das schon einen Kern hat, Paragraph für Paragraph bis zur Vollständigk
     `BAO.Aussetzung212a`). Module vorhanden.
 
   **B. Kaufen und reklamieren**
-  - [ ] Die Ware ist mangelhaft: Reparatur, Preis mindern, Geld zurück, und bis wann? Weichen: Verbraucher, Frist, Vermutung,
+  - [x] Die Ware ist mangelhaft: Reparatur, Preis mindern, Geld zurück, und bis wann? Weichen: Verbraucher, Frist, Vermutung,
     Rangfolge der Behelfe; Garantie als Nebenweg. §§ 6, 7, 10 bis 15 VGG, §§ 9a bis 9c KSchG (`VGG.Behelfe`, `VGG.Frist`,
     `VGG.Mangel`, `VGG.Garantie`). Module vorhanden. Kauf zwischen Privaten (§§ 922 ff ABGB, `ABGB.Gewaehrleistung`) als Zweig.
-  - [ ] Online oder an der Haustür gekauft: Kann ich zurücktreten? Weichen: Vertriebsweg, Ausnahmen, Belehrung, Fristende,
+  - [x] Online oder an der Haustür gekauft: Kann ich zurücktreten? Weichen: Vertriebsweg, Ausnahmen, Belehrung, Fristende,
     Rückabwicklung. §§ 11 bis 13 FAGG, §§ 3, 3a KSchG (`FAGG.Ruecktrittsfrist`, `FAGG.OnlineRuecktritt`, `KSchG.Ruecktritt`).
     Die Ausnahmen des § 18 FAGG (`FAGG.Verbraucherkauf`) sind
     beim Bau auf Vollständigkeit zu prüfen. Der vorhandene Baum zu § 3 KSchG („Abläufe“) kommt darunter.
-  - [ ] Die Lieferung kommt nicht oder ist am Weg kaputt: Wann darf ich zurücktreten, wer trägt das Risiko? §§ 7a bis 7d KSchG,
+  - [x] Die Lieferung kommt nicht oder ist am Weg kaputt: Wann darf ich zurücktreten, wer trägt das Risiko? §§ 7a bis 7d KSchG,
     § 918 ABGB (`KSchG.Verzug`). Module vorhanden; der Baum zu § 918 ABGB („Abläufe“) kommt darunter.
 
   **C. Mietwohnung**

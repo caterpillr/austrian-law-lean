@@ -11,6 +11,7 @@ import AustrianLawLean.ZPO.DiagrammWiedereinsetzung
 import AustrianLawLean.SPG.DiagrammAusweis
 import AustrianLawLean.VGG.DiagrammMangel
 import AustrianLawLean.FAGG.DiagrammRuecktritt
+import AustrianLawLean.KSchG.DiagrammLieferung
 import AustrianLawLean.VStG.DiagrammStrafzettel
 import AustrianLawLean.AVG.DiagrammBescheid
 import AustrianLawLean.ZustG.DiagrammHinterlegung
@@ -117,6 +118,8 @@ def beispiele : List (String × Diagramm) :=
     ("kaufen-maengel", VGG.DiagrammMangel.fristDiagramm),
     ("kaufen-behelfe", VGG.DiagrammMangel.behelfDiagramm),
     ("kaufen-privat", VGG.DiagrammMangel.privatDiagramm),
+    ("lieferung", KSchG.DiagrammLieferung.diagramm),
+    ("lieferung-gefahr", KSchG.DiagrammLieferung.gefahrDiagramm),
     ("ruecktritt", FAGG.DiagrammRuecktritt.diagramm),
     ("ruecktritt-ausnahme", FAGG.DiagrammRuecktritt.ausnahmeDiagramm),
     ("ruecktritt-frist", FAGG.DiagrammRuecktritt.fristDiagramm),

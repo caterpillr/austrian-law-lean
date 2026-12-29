@@ -3983,6 +3983,7 @@ import AustrianLawLean.KryptowaehrungsVO.Anschaffungskosten
 import AustrianLawLean.KSchG.Angeld
 import AustrianLawLean.KSchG.Anmerkungsartikel
 import AustrianLawLean.KSchG.Auslandsbezug
+import AustrianLawLean.KSchG.DiagrammLieferung
 import AustrianLawLean.KSchG.Geltungsbereich
 import AustrianLawLean.KSchG.GemischterZweck
 import AustrianLawLean.KSchG.Gerichtsstand
