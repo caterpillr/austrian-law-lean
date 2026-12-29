@@ -432,6 +432,7 @@ import AustrianLawLean.Alltagsfristen.VwGG
 import AustrianLawLean.ALSAG.Befreiungen
 import AustrianLawLean.ALSAG.Beitrag
 import AustrianLawLean.Altersgrenzen
+import AustrianLawLean.Altersgrenzen.ASVG10
 import AustrianLawLean.Altersgrenzen.Uebersicht
 import AustrianLawLean.AlVG.Altersteilzeit82
 import AustrianLawLean.AlVG.Altersteilzeit82Allaussagen
@@ -654,6 +655,7 @@ import AustrianLawLean.ASVG.Bemessung181a
 import AustrianLawLean.ASVG.BemessungKrankengeld
 import AustrianLawLean.ASVG.Bemessungsgrundlage242
 import AustrianLawLean.ASVG.BemessungUnfall
+import AustrianLawLean.ASVG.Berufsunfaehigkeit273
 import AustrianLawLean.ASVG.Dienstgeber35
 import AustrianLawLean.ASVG.Dienstgeberhaftung
 import AustrianLawLean.ASVG.Dienstgebermeldung34
@@ -666,6 +668,7 @@ import AustrianLawLean.ASVG.FreiwilligeVersicherung16
 import AustrianLawLean.ASVG.Gesamtrente210
 import AustrianLawLean.ASVG.Grundlage44
 import AustrianLawLean.ASVG.Heilbehelfe137
+import AustrianLawLean.ASVG.HinterbliebeneAbfindung266
 import AustrianLawLean.ASVG.HinterbliebeneUnfall214
 import AustrianLawLean.ASVG.Hoeherversicherung248
 import AustrianLawLean.ASVG.Inland3
@@ -673,7 +676,9 @@ import AustrianLawLean.ASVG.Integritaetsabgeltung213a
 import AustrianLawLean.ASVG.Invaliditaet255
 import AustrianLawLean.ASVG.Invaliditaetspension254
 import AustrianLawLean.ASVG.KinderElternUnfall218
+import AustrianLawLean.ASVG.Kinderzuschuss262
 import AustrianLawLean.ASVG.Kindeseigenschaft
+import AustrianLawLean.ASVG.Knappschaft275
 import AustrianLawLean.ASVG.Kostenerstattung
 import AustrianLawLean.ASVG.Krankenbehandlung133
 import AustrianLawLean.ASVG.Krankengeld
@@ -715,6 +720,7 @@ import AustrianLawLean.ASVG.Wartezeit124
 import AustrianLawLean.ASVG.WartezeitPension236
 import AustrianLawLean.ASVG.Wiedereingliederung143d
 import AustrianLawLean.ASVG.Witwenpension258
+import AustrianLawLean.ASVG.Witwenpensionsausmass264
 import AustrianLawLean.ASVG.Wochengeld
 import AustrianLawLean.ASVG.Zahn153
 import AustrianLawLean.AsylG.Aufenthaltsberechtigung
@@ -983,6 +989,7 @@ import AustrianLawLean.BekenntnisgemeinschaftenG.Rechtspersoenlichkeit
 import AustrianLawLean.Berufsanerkennung.Fristen
 import AustrianLawLean.Bestattung.Diagramm
 import AustrianLawLean.Bestattung.Uebersicht
+import AustrianLawLean.Betraege.ASVG10
 import AustrianLawLean.Betraege.Uebersicht
 import AustrianLawLean.BewHG.Anordnung
 import AustrianLawLean.BewHG.Bewaehrungshelfer
@@ -2173,6 +2180,7 @@ import AustrianLawLean.Fragen.Berufspruefungen
 import AustrianLawLean.Fragen.Berufsreifepruefung
 import AustrianLawLean.Fragen.BerufsreifepruefungAnerkennung
 import AustrianLawLean.Fragen.BerufsreifepruefungLehrgang
+import AustrianLawLean.Fragen.BerufsunfaehigkeitHinterbliebene
 import AustrianLawLean.Fragen.BeschwerdeGegenSteuerbescheid
 import AustrianLawLean.Fragen.Bestattung
 import AustrianLawLean.Fragen.BestattungGrabStmkKtn

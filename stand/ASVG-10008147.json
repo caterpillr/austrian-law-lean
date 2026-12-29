@@ -99,6 +99,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-26",
       "dateien": [
+        "AustrianLawLean/ASVG/HinterbliebeneAbfindung266.lean",
         "AustrianLawLean/Meldepflichten/Uebersicht.lean"
       ]
     },
@@ -894,6 +895,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/ASVG/HinterbliebeneAbfindung266.lean",
         "AustrianLawLean/PKG/Standardprodukt.lean"
       ],
       "notiz": "nur als Parallelnorm zitiert (Waisenpension, Bezugsgröße; Issue #326, Analogie)"
@@ -4070,7 +4072,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-29",
       "dateien": [
-        "AustrianLawLean/ASVG/Invaliditaetspension254.lean"
+        "AustrianLawLean/ASVG/Invaliditaetspension254.lean",
+        "AustrianLawLean/ASVG/Knappschaft275.lean"
       ]
     },
     {
@@ -4403,6 +4406,439 @@
       "hash_stand": "2026-12-29",
       "dateien": [
         "AustrianLawLean/ASVG/Pensionsanfall86.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "264",
+      "dokumentnummer": "NOR40270818",
+      "hash": "sha256:5c971a8a9634e2901d2e154df6387db974af59e0acf19409a71996969b07532c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Witwenpensionsausmass264.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "269",
+      "dokumentnummer": "NOR40114494",
+      "hash": "sha256:f1d5e862b1faef24aa6eaf3fce53b85c08edb4e92dbda21ee3d888cca30a4944",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/HinterbliebeneAbfindung266.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "262",
+      "dokumentnummer": "NOR40021985",
+      "hash": "sha256:6ffe71c17cb0ba559a086ccd9adabbfa3fd491755fdc7b4ff1511b44ffd35a24",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Kinderzuschuss262.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "262a",
+      "dokumentnummer": "NOR40264356",
+      "hash": "sha256:64027191acb723d0b78677c2c35260dba33908f30f1f665a8d529d3a29796f04",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Kinderzuschuss262.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "286",
+      "dokumentnummer": "NOR40276444",
+      "hash": "sha256:04b3270a5b45f448d04b03a1532b29dff0331c2b1c45689f7d64761a2dad452a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Kinderzuschuss262.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "286a",
+      "dokumentnummer": "NOR40264357",
+      "hash": "sha256:f73dd0e68e95223fb85940bb5108594e761b237b60a1e23b7e6d7b0d47dc4cc9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Kinderzuschuss262.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "270",
+      "dokumentnummer": "NOR40043198",
+      "hash": "sha256:34c1c2f4cf2f38d0adb786d95db80fcec559fa812c6013069720eba83e80d51a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Berufsunfaehigkeit273.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "270a",
+      "dokumentnummer": "NOR40191773",
+      "hash": "sha256:0d59d23f6b36f3205cbcb86f0744e48c85a429d5d379078da512af64856581da",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Berufsunfaehigkeit273.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "270b",
+      "dokumentnummer": "NOR40147042",
+      "hash": "sha256:1a08564462f94ae35d2b8cec349532a7bedc1689401401a899a58b7ee5956c33",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Berufsunfaehigkeit273.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "271",
+      "dokumentnummer": "NOR40276439",
+      "hash": "sha256:7f507c3d327a85b479ac866dd6b7e45594c066db0521cff3f5b6250228bbf1e5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Berufsunfaehigkeit273.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "273",
+      "dokumentnummer": "NOR40134260",
+      "hash": "sha256:f632f6ba5589e8ed0b0bf87627f7147b475404ba1e71ec71add0bc64b6d54f57",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Berufsunfaehigkeit273.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "273a",
+      "dokumentnummer": "NOR40190818",
+      "hash": "sha256:3a72919d8383c501141cca4fd39f74c4a24d66f9ea987181b47c1bcd64b66189",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Berufsunfaehigkeit273.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "273b",
+      "dokumentnummer": "NOR40206243",
+      "hash": "sha256:1402584482fd071176c2d3a8fcb977046efb978a7ecfe85c9cea54f6fb5872f8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Berufsunfaehigkeit273.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "274",
+      "dokumentnummer": "NOR12113495",
+      "hash": "sha256:b8166c55c67b17b441a4add3dfb331f1985c8091b36e5c9c0f4c24ace40f48d1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Berufsunfaehigkeit273.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "275",
+      "dokumentnummer": "NOR40027903",
+      "hash": "sha256:7ef0ae87751fa49a97f7c7636a3065c2ccb12dc6e2e6474a8a2f506948a3b502",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Knappschaft275.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "276",
+      "dokumentnummer": "NOR40043200",
+      "hash": "sha256:1e4162911383a6a8d15125c1dbbb85886ad13e19aaa9db5b8d861e0fbcee6aeb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Knappschaft275.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "276e",
+      "dokumentnummer": "NOR40191774",
+      "hash": "sha256:e353b543cad83bfb1f6c8e0ae331d5f9e19e5577f14b9fb724230df1b5aa10f2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Knappschaft275.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "276f",
+      "dokumentnummer": "NOR40147044",
+      "hash": "sha256:fd5f565af6150b716347f2b45385f04e635b6ea8b8cf1974da97c244e17146c7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Knappschaft275.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "277",
+      "dokumentnummer": "NOR40276440",
+      "hash": "sha256:b0a87dd8f5d4d95560942f194ef9bc29e2278abb8203196379af3020b891e148",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Knappschaft275.lean"
+      ],
+      "historisch": [
+        "NOR12093769"
+      ],
+      "notiz": "§ 256 in der Fassung vom 31.12.2013 (NOR12093769) für den Verweis in § 277 Abs 2 zitiert."
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "278",
+      "dokumentnummer": "NOR12115998",
+      "hash": "sha256:4a124666da9d8115b7492ab96c1dbe38005e1849da885bc896a080e70f37affb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Knappschaft275.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "279",
+      "dokumentnummer": "NOR40276441",
+      "hash": "sha256:e67d3921d7e7d5fdd6fb49d056df93275b0eea41498cfd68ceee167956f79d91",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Knappschaft275.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "280",
+      "dokumentnummer": "NOR12093802",
+      "hash": "sha256:3eb532541d4014f57e881cfc7f054c67f71ba40981d4fbdcb9607bdade63ca4b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Knappschaft275.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "280a",
+      "dokumentnummer": "NOR40190820",
+      "hash": "sha256:51cad3b8e81f202b3f44744c5085daf1a0ae18ba238182571487972b72e25ede",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Knappschaft275.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "280b",
+      "dokumentnummer": "NOR40206244",
+      "hash": "sha256:367b98faec29d0c44f50cae90ff01476f8f1af2929192f0571b3a616ee5042fa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Knappschaft275.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "281",
+      "dokumentnummer": "NOR40276442",
+      "hash": "sha256:218e18eff54471288e6633bc7952f45efb0add4a95468cdf812c80cd22a82f81",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Knappschaft275.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "282",
+      "dokumentnummer": "NOR40276443",
+      "hash": "sha256:06061bac370362390efade2311490b43e87b5007f8b0b2865e07de7c54bbfa8b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Knappschaft275.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "283",
+      "dokumentnummer": "NOR40188795",
+      "hash": "sha256:9fa29a6f1ed64b17ed2626f0e2c60393fec90d7f927623a32a258f81b2de0151",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Knappschaft275.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "284",
+      "dokumentnummer": "NOR40125001",
+      "hash": "sha256:cbf147146f564fe9c0b6204b85842bc3b2c22ead87803b7f63869d0b9997b613",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Knappschaft275.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "284c",
+      "dokumentnummer": "NOR40049750",
+      "hash": "sha256:472d6329fcc81586db6ff521e2cb3f746fafcff587fa2245ca36ee1850b5cc1d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Knappschaft275.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "285",
+      "dokumentnummer": "NOR40018093",
+      "hash": "sha256:381b4321e0bf6b6cd11c4880bca30e50dd1c801e3d9c3c2268a890373c58eef5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Knappschaft275.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "288",
+      "dokumentnummer": "NOR40188796",
+      "hash": "sha256:4afdf746ae619403cc44b90e643ba32c9d55bf8f2dbf5294affd61a6dcd9e82d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Knappschaft275.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "289",
+      "dokumentnummer": "NOR40043203",
+      "hash": "sha256:ed87ad8c5dd2832a8c3fcca590d293e8b96c7bcaf68b940f4db77a55ee70d9bf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Knappschaft275.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "607",
+      "dokumentnummer": "NOR40196120",
+      "hash": "sha256:0fc1eabe453c555fac1cce8581dd8d654bedaf49fdfcf4751e7d5489144b206b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Knappschaft275.lean"
       ]
     }
   ],
