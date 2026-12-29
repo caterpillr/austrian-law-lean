@@ -6,7 +6,9 @@ import AustrianLawLean.Grundlagen.Lebensalter
 # Kassenvertrag eines Arztes: Aufnahme, Erlöschen, Kündigung (§§ 342c, 343 ASVG)
 
 Fassung: RIS, geltende Fassung am 29. Dezember 2026 (mit `--datum 2027-07-01` für §§ 342, 343 derselbe Text), CC BY 4.0,
-ASVG (Gesetzesnummer `10008147`): § 342c (`NOR40259073`), § 343 (`NOR40264361`). Vorfassungen wurden nicht gelesen.
+ASVG (Gesetzesnummer `10008147`): § 342c (`NOR40259073`), § 343 (`NOR40264361`), § 709 (`NOR40196137`). Vorfassungen wurden nicht gelesen.
+* **§ 709 Abs 2 Satz 1 ASVG:** „Die im § 342c Abs. 12 genannte Frist von drei Jahren verlängert sich auf fünf Jahre, wenn die
+  Invertragnahme spätestens zum 31. Dezember 2025 erfolgt ist.“
 
 Zitate:
 * **§ 343 Abs 1 Satz 3 ASVG:** „Mit approbierten Ärztinnen/Ärzten (§ 44 Abs. 1 ÄrzteG 1998) kann kein Einzelvertrag
@@ -94,7 +96,11 @@ gelesen).
 * @nicht-modelliert 10008147/p343/abs4/satz7: Aufschiebende Wirkung der Beschwerde nur mit Zustimmung der Kasse; die Zustimmung entscheidet
   allein, es gibt nichts zu rechnen.
 
-Mutationsprüfung (`tools/mutiere.py`): alle 158 gültigen Mutanten getötet.
+* @nicht-modelliert 10008147/p709/abs1: Inkrafttreten.
+* @nicht-modelliert 10008147/p709/abs2/satz2: Die Altersgrenze ist anzuwenden; gerechnet in `altersende`.
+* @nicht-modelliert 10008147/p709/abs3: Übergangsweise pauschale Honorierung, Vertragsinhalt und Berichtspflicht.
+
+Mutationsprüfung (`tools/mutiere.py`): alle 166 gültigen Mutanten getötet.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -106,7 +112,7 @@ namespace AustrianLawLean.ASVG.Einzelvertrag343
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung
 open AustrianLawLean.Grundlagen.Wertung.Wertung
-open AustrianLawLean.Grundlagen.Fristende (argKalender Regel rechtzeitigAvgOderArt5)
+open AustrianLawLean.Grundlagen.Fristende (argKalender Regel rechtzeitigAvgOderArt5 rechtzeitigMitOderOhneVerschiebung)
 
 /-! ## Vertragsfähigkeit (§ 343 Abs 1 Satz 3) -/
 
@@ -386,12 +392,13 @@ example : vertragBestehtWegenEinspruch ja false = ja ∧ vertragBestehtWegenEins
     vertragBestehtWegenEinspruch nein false = nein := by decide
 
 /-- § 343 Abs 4 Satz 4: Die Landesschiedskommission ist säumig, wenn sie nicht binnen sechs Monaten nach Einlangen entscheidet.
+    Fällt das Fristende auf einen freien Tag, ist bis zum nächsten Werktag offen, ob sie schon säumig ist.
     @key p343/abs4/satz4 -/
-def lskSaeumig (einlangen heute : Datum) (entschieden : Bool) : Bool :=
-  !entschieden && !(heute.le (Datum.plusMonate einlangen 6))
+def lskSaeumig (einlangen heute : Datum) (entschieden : Bool) : Wertung :=
+  und (ofBool (!entschieden)) (nicht (rechtzeitigMitOderOhneVerschiebung (Datum.plusMonate einlangen 6) heute))
 
-example : lskSaeumig ⟨2026, 3, 2⟩ ⟨2026, 9, 2⟩ false = false ∧ lskSaeumig ⟨2026, 3, 2⟩ ⟨2026, 9, 3⟩ false = true ∧
-    lskSaeumig ⟨2026, 3, 2⟩ ⟨2027, 1, 1⟩ true = false := by decide +kernel
+example : lskSaeumig ⟨2026, 3, 2⟩ ⟨2026, 9, 2⟩ false = nein ∧ lskSaeumig ⟨2026, 3, 2⟩ ⟨2026, 9, 3⟩ false = ja ∧
+    lskSaeumig ⟨2026, 3, 2⟩ ⟨2027, 1, 1⟩ true = nein ∧ lskSaeumig ⟨2027, 3, 4⟩ ⟨2027, 9, 6⟩ false = offen := by decide +kernel
 
 /-- § 343 Abs 4 Satz 6 und § 342c Abs 8 Schlussteil Satz 4: Eine Gruppenpraxis (Primärversorgungseinheit) wendet die
     Kündigung ab, wenn sie binnen acht Wochen ab Rechtskraft den ausschließlich Verantwortlichen ausschließt. `none`: kein
@@ -479,19 +486,29 @@ example : pveZusageKuendigung true true true 4 none = some true ∧ pveZusageKue
     pveZusageKuendigung true false true 1 none = none ∧ pveZusageKuendigung true true false 1 none = none := by decide
 
 /-- § 342c Abs 12: Beim Zusammenschluss erlöschen die bisherigen Einzelverträge; sie leben wieder auf bei Kündigung nach Abs 8
-    Z 4, bei Auflösung oder Ausscheiden innerhalb von drei Jahren ab Invertragnahme. `none`: kein Zusammenschluss.
+    Z 4, bei Auflösung oder Ausscheiden innerhalb von drei Jahren ab Invertragnahme, bei Invertragnahme bis 31. Dezember 2025
+    innerhalb von fünf Jahren (§ 709 Abs 2). `none`: kein Zusammenschluss, oder das Ereignis liegt vor der Invertragnahme.
     @key p342c/abs5
     @key p342c/abs12/satz1
     @key p342c/abs12/satz2
-    @key p342c/abs12/satz3 -/
+    @key p342c/abs12/satz3
+    @key p709/abs2/satz1 -/
 def fruehererEinzelvertragLebtAuf (zusammengeschlossen kuendigungZ4 aufloesungOderAusscheiden : Bool)
-    (jahreSeitVertrag : Nat) : Option Bool :=
-  if !zusammengeschlossen then none
-  else some (kuendigungZ4 || (aufloesungOderAusscheiden && decide (jahreSeitVertrag < 3)))
+    (invertragnahme ereignis : Datum) : Option Bool :=
+  if !zusammengeschlossen || ereignis.lt invertragnahme then none
+  else
+    let jahre := if invertragnahme.le ⟨2025, 12, 31⟩ then 5 else 3
+    some (kuendigungZ4 || (aufloesungOderAusscheiden && ereignis.le (Datum.plusJahre invertragnahme jahre)))
 
-example : fruehererEinzelvertragLebtAuf true true false 7 = some true ∧ fruehererEinzelvertragLebtAuf true false true 2 = some true ∧
-    fruehererEinzelvertragLebtAuf true false true 3 = some false ∧ fruehererEinzelvertragLebtAuf true false false 1 = some false ∧
-    fruehererEinzelvertragLebtAuf false true true 1 = none := by decide
+example : fruehererEinzelvertragLebtAuf true true false ⟨2027, 3, 1⟩ ⟨2034, 3, 1⟩ = some true ∧
+    fruehererEinzelvertragLebtAuf true false true ⟨2027, 3, 1⟩ ⟨2030, 3, 1⟩ = some true ∧
+    fruehererEinzelvertragLebtAuf true false true ⟨2027, 3, 1⟩ ⟨2030, 3, 2⟩ = some false ∧
+    fruehererEinzelvertragLebtAuf true false true ⟨2025, 12, 31⟩ ⟨2030, 12, 31⟩ = some true ∧
+    fruehererEinzelvertragLebtAuf true false true ⟨2025, 12, 31⟩ ⟨2031, 1, 1⟩ = some false ∧
+    fruehererEinzelvertragLebtAuf true false true ⟨2026, 1, 1⟩ ⟨2029, 1, 2⟩ = some false ∧
+    fruehererEinzelvertragLebtAuf true false false ⟨2027, 3, 1⟩ ⟨2027, 4, 1⟩ = some false ∧
+    fruehererEinzelvertragLebtAuf true true true ⟨2027, 3, 1⟩ ⟨2027, 2, 28⟩ = none ∧
+    fruehererEinzelvertragLebtAuf false true true ⟨2027, 3, 1⟩ ⟨2027, 4, 1⟩ = none := by decide +kernel
 
 /-- § 342c Abs 7 Satz 2: Die Kündigung mit der Österreichischen Gesundheitskasse löst auch die Verträge mit den übrigen
     Krankenversicherungsträgern auf. `none`: die Kündigung eines anderen Trägers sagt darüber nichts.

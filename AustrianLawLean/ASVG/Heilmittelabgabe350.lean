@@ -1,11 +1,12 @@
 import AustrianLawLean.ASVG.Rezeptgebuehr
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.Datum
 
 /-!
 # Heilmittel auf Kassenrezept (§§ 136 Abs 1 und 2, 350 ASVG)
 
 Fassung: RIS, geltende Fassung am 29. Dezember 2026, CC BY 4.0, ASVG (Gesetzesnummer `10008147`): § 136 (`NOR40269464`), § 350
-(`NOR40259100`), § 351a (`NOR40211123`), § 351b (`NOR40121052`). Vorfassungen wurden nicht gelesen. Die Rezeptgebühr (§ 136
+(`NOR40259100`), § 351a (`NOR40211123`), § 351b (`NOR40121052`), § 792 (`NOR40275030`). Vorfassungen wurden nicht gelesen. Die Rezeptgebühr (§ 136
 Abs 3 bis 6) rechnet `ASVG.Rezeptgebuehr`.
 
 Zitate:
@@ -20,6 +21,12 @@ Zitate:
 * **§ 350 Abs 3 Satz 2 ASVG:** „Die Einholung der Bewilligung darf nicht auf den Patienten (die Patientin) übertragen werden.“
 * **§ 350 Abs 4 ASVG:** „Die Wahl der Apotheke nach Abs. 1 obliegt dem (der) Anspruchsberechtigten; die Zuweisung an eine
   bestimmte Apotheke ist unzulässig.“
+
+* **§ 792 Abs 2 ASVG** (Auszug): „350 Abs. 1 Z 2 lit. c und Z 3 und 4 in der Fassung des Bundesgesetzes BGBl. I Nr.
+  200/2023 treten mit 1. Jänner 2024 in Kraft und mit Ablauf des 31. Dezember 2029 außer Kraft.“
+
+Geltung je Modul: § 350 Abs 1 Z 2 lit c, Z 3 und 4 von 1. Jänner 2024 bis 31. Dezember 2029; der Tag der Abgabe ist Eingabe,
+außerhalb `none`. Für die übrigen Stellen wurde keine Befristung gefunden.
 
 ## Rechtsprechung
 
@@ -59,7 +66,7 @@ RIS Justiz abgefragt am 29. Dezember 2026 (‚ASVG §350‘: 6 Treffer; § 351a:
 * @nicht-modelliert 10008147/p351b: Verträge über medizinische Begutachtung zwischen Pensionsversicherung und Körperschaften, Verfahren.
 * @nicht-modelliert 10008147/p136/abs3-6: Rezeptgebühr, Befreiungen und Obergrenze; gerechnet in `ASVG.Rezeptgebuehr`.
 
-Mutationsprüfung (`tools/mutiere.py`): alle 52 gültigen Mutanten getötet.
+Mutationsprüfung (`tools/mutiere.py`): alle 81 gültigen Mutanten getötet.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -70,6 +77,7 @@ namespace AustrianLawLean.ASVG.Heilmittelabgabe350
 
 open AustrianLawLean.Grundlagen.Wertung
 open AustrianLawLean.Grundlagen.Wertung.Wertung
+open AustrianLawLean.Grundlagen (Datum)
 
 /-! ## Was ein Heilmittel ist (§ 136 Abs 1) -/
 
@@ -110,26 +118,38 @@ inductive Verordner where
   | wahlarzt (anspruchsberechtigt oekonomisch bestaetigt : Bool)
   deriving DecidableEq, Repr
 
-/-- § 350 Abs 1 Z 2 und Abs 2: Erfüllt die Verordnung die Voraussetzung?
-    @key p350/abs1/z2 -/
-def verordnungZulaessig : Verordner → Bool
-  | .vertragsarzt b v => b && v
-  | .spitalsarzt e v ent nwf un => e && v && (ent || (nwf && un))
-  | .pflege b => b
-  | .wahlarzt a o best => a && o && best
+/-- § 350 Abs 1 Z 2 lit c, Z 3 und 4 in der Fassung BGBl. I Nr. 200/2023 gelten von 1. Jänner 2024 bis 31. Dezember 2029
+    (§ 792 Abs 2 ASVG).
+    @key p792/abs2 -/
+def befristeteFassung (tag : Datum) : Bool := (⟨2024, 1, 1⟩ : Datum).le tag && tag.le ⟨2029, 12, 31⟩
 
-example : verordnungZulaessig (.vertragsarzt true true) = true ∧ verordnungZulaessig (.vertragsarzt true false) = false ∧
-    verordnungZulaessig (.spitalsarzt true true true false false) = true ∧
-    verordnungZulaessig (.spitalsarzt true true false true true) = true ∧
-    verordnungZulaessig (.spitalsarzt true true false true false) = false ∧
-    verordnungZulaessig (.spitalsarzt true false true false false) = false ∧ verordnungZulaessig (.pflege true) = true ∧
-    verordnungZulaessig (.wahlarzt true true true) = true := by decide
+example : befristeteFassung ⟨2023, 12, 31⟩ = false ∧ befristeteFassung ⟨2024, 1, 1⟩ = true ∧
+    befristeteFassung ⟨2029, 12, 31⟩ = true ∧ befristeteFassung ⟨2030, 1, 1⟩ = false := by decide
+
+/-- § 350 Abs 1 Z 2 und Abs 2: Erfüllt die Verordnung die Voraussetzung? `none`: die Verordnung durch die Pflege (lit c) außerhalb
+    ihrer Geltungszeit.
+    @key p350/abs1/z2 -/
+def verordnungZulaessig (tag : Datum) : Verordner → Option Bool
+  | .vertragsarzt b v => some (b && v)
+  | .spitalsarzt e v ent nwf un => some (e && v && (ent || (nwf && un)))
+  | .pflege b => if befristeteFassung tag then some b else none
+  | .wahlarzt a o best => some (a && o && best)
+
+example : verordnungZulaessig ⟨2027, 3, 1⟩ (.vertragsarzt true true) = some true ∧
+    verordnungZulaessig ⟨2027, 3, 1⟩ (.vertragsarzt true false) = some false ∧
+    verordnungZulaessig ⟨2027, 3, 1⟩ (.spitalsarzt true true true false false) = some true ∧
+    verordnungZulaessig ⟨2027, 3, 1⟩ (.spitalsarzt true true false true true) = some true ∧
+    verordnungZulaessig ⟨2027, 3, 1⟩ (.spitalsarzt true true false true false) = some false ∧
+    verordnungZulaessig ⟨2027, 3, 1⟩ (.spitalsarzt true false true false false) = some false ∧
+    verordnungZulaessig ⟨2027, 3, 1⟩ (.pflege true) = some true ∧ verordnungZulaessig ⟨2030, 1, 1⟩ (.pflege true) = none ∧
+    verordnungZulaessig ⟨2027, 3, 1⟩ (.wahlarzt true true true) = some true := by decide
 
 /-- § 350 Abs 2: Rezept eines Wahlarztes gilt nur mit Bestätigung des Trägers.
     @key p350/abs2 -/
-theorem asvg_wahlarztrezept_nur_mit_bestaetigung (a o : Bool) :
-    verordnungZulaessig (.wahlarzt a o false) = false ∧ verordnungZulaessig (.wahlarzt true true true) = true := by
-  cases a <;> cases o <;> decide
+theorem asvg_wahlarztrezept_nur_mit_bestaetigung (tag : Datum) (a o : Bool) :
+    verordnungZulaessig tag (.wahlarzt a o false) = some false ∧
+    verordnungZulaessig tag (.wahlarzt true true true) = some true := by
+  cases a <;> cases o <;> exact ⟨rfl, rfl⟩
 
 /-- Voraussetzungen der Abgabe auf Kassenrechnung. -/
 structure Abgabe where
@@ -142,22 +162,27 @@ structure Abgabe where
   parallelimportErfuellt : Bool
   deriving DecidableEq, Repr
 
-/-- § 350 Abs 1: Die Abgabe ist ohne jede der Voraussetzungen ausgeschlossen.
+/-- § 350 Abs 1: Die Abgabe ist ohne jede der Voraussetzungen ausgeschlossen. `none`: außerhalb der Geltungszeit von Z 3 und
+    4 (und lit c), wenn Vertrag und Verordnung nicht schon ausschließen.
     @key p350/abs1/satz1
     @key p350/abs1/z1
     @key p350/abs1/z3
     @key p350/abs1/z4 -/
-def abgabeAusgeschlossen (a : Abgabe) : Bool :=
-  !(a.abgebendeStelleInVertrag && verordnungZulaessig a.verordner && a.verschreibbar && a.parallelimportErfuellt)
+def abgabeAusgeschlossen (tag : Datum) (a : Abgabe) : Option Bool :=
+  if !a.abgebendeStelleInVertrag || verordnungZulaessig tag a.verordner == some false then some true
+  else if befristeteFassung tag then some (!(a.verschreibbar && a.parallelimportErfuellt))
+  else none
 
 /-- Eine vollständige Abgabe. -/
 def abgabeBeispiel : Abgabe := ⟨true, .vertragsarzt true true, true, true⟩
 
-example : abgabeAusgeschlossen abgabeBeispiel = false ∧
-    abgabeAusgeschlossen { abgabeBeispiel with abgebendeStelleInVertrag := false } = true ∧
-    abgabeAusgeschlossen { abgabeBeispiel with verordner := .pflege false } = true ∧
-    abgabeAusgeschlossen { abgabeBeispiel with verschreibbar := false } = true ∧
-    abgabeAusgeschlossen { abgabeBeispiel with parallelimportErfuellt := false } = true := by decide
+example : abgabeAusgeschlossen ⟨2027, 3, 1⟩ abgabeBeispiel = some false ∧
+    abgabeAusgeschlossen ⟨2027, 3, 1⟩ { abgabeBeispiel with abgebendeStelleInVertrag := false } = some true ∧
+    abgabeAusgeschlossen ⟨2027, 3, 1⟩ { abgabeBeispiel with verordner := .pflege false } = some true ∧
+    abgabeAusgeschlossen ⟨2027, 3, 1⟩ { abgabeBeispiel with verschreibbar := false } = some true ∧
+    abgabeAusgeschlossen ⟨2027, 3, 1⟩ { abgabeBeispiel with parallelimportErfuellt := false } = some true ∧
+    abgabeAusgeschlossen ⟨2030, 1, 1⟩ abgabeBeispiel = none ∧
+    abgabeAusgeschlossen ⟨2030, 1, 1⟩ { abgabeBeispiel with abgebendeStelleInVertrag := false } = some true := by decide
 
 /-! ## Chefärztliche Bewilligung (§ 350 Abs 3) -/
 
@@ -193,15 +218,17 @@ def dokumentationsSanktion (verstoesse : Nat) : Sanktion :=
   if verstoesse == 0 then .keine else if verstoesse == 1 then .verwarnung else .kostenersatz
 
 /-- § 350 Abs 3 Satz 5: Zulässig ist die ausnahmslose Bewilligungspflicht für höchstens drei Jahre, wenn der Ersatz nicht
-    stattfindet oder nach wiederholtem Verstoß.
+    stattfindet oder nach wiederholtem Verstoß. `none`: unterbliebener Ersatz ohne jeden Verstoß ist nicht möglich.
     @key p350/abs3/satz5 -/
-def bewilligungspflichtZulaessig (ersatzUnterblieben : Bool) (verstoesse jahre : Nat) : Bool :=
-  (ersatzUnterblieben || decide (2 ≤ verstoesse)) && decide (jahre ≤ 3)
+def bewilligungspflichtZulaessig (ersatzUnterblieben : Bool) (verstoesse jahre : Nat) : Option Bool :=
+  if ersatzUnterblieben && verstoesse == 0 then none
+  else some ((ersatzUnterblieben || decide (2 ≤ verstoesse)) && decide (jahre ≤ 3))
 
 example : dokumentationsSanktion 0 = .keine ∧ dokumentationsSanktion 1 = .verwarnung ∧
-    dokumentationsSanktion 2 = .kostenersatz ∧ bewilligungspflichtZulaessig false 2 3 = true ∧
-    bewilligungspflichtZulaessig false 2 4 = false ∧ bewilligungspflichtZulaessig false 1 3 = false ∧
-    bewilligungspflichtZulaessig true 0 1 = true := by decide
+    dokumentationsSanktion 2 = .kostenersatz ∧ bewilligungspflichtZulaessig false 2 3 = some true ∧
+    bewilligungspflichtZulaessig false 2 4 = some false ∧ bewilligungspflichtZulaessig false 1 3 = some false ∧
+    bewilligungspflichtZulaessig true 1 1 = some true ∧ bewilligungspflichtZulaessig true 0 1 = none ∧
+    bewilligungspflichtZulaessig false 0 1 = some false := by decide
 
 /-! ## Freie Apothekenwahl (§ 350 Abs 4) -/
 

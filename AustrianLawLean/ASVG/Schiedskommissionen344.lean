@@ -50,10 +50,16 @@ RIS Justiz abgefragt am 29. Dezember 2026 (‚ASVG §344‘: 9 Treffer, § 345: 
 
 ## Befunde
 
-* **Kommt nichts zustande, erlöschen die Einzelverträge** (`asvg_ohne_gesamtvertrag_erloschen`): Läuft der aufgekündigte
-  Gesamtvertrag ohne Antrag bei der Bundesschiedskommission ab, so enden mit ihm die Einzelverträge; mit Antrag bleibt er bis
-  zur Entscheidung in Kraft, dann höchstens drei Monate.
+* **Nach einer Festsetzung erlöschen die Einzelverträge** (`asvg_nach_festsetzung_erloschen`): Mit fristgerechtem Antrag bleibt
+  der Gesamtvertrag bis zur Entscheidung in Kraft, dann höchstens drei Monate; mit dem Ablauf enden die Einzelverträge.
 * **Die Bundesschiedskommission verlängert höchstens um drei Monate** (`asvg_festsetzung_hoechstens_drei_monate`).
+
+## Spannungen
+
+* § 348 Abs 3 nennt nur den nach Abs 1 festgesetzten oder nach Abs 2 verlängerten Gesamtvertrag. Ob die Einzelverträge auch
+  erlöschen, wenn niemand die Bundesschiedskommission anruft, sagt die Stelle nicht, und § 343 Abs 2 (nach VfGH B390/2012
+  abschließend) nennt den Fall ebenfalls nicht. RIS abgefragt am 29. Dezember 2026 (Justiz und VfGH), keine einschlägige
+  Entscheidung gefunden; das Modell lässt den Fall offen.
 
 ## Annahmen
 
@@ -90,14 +96,14 @@ RIS Justiz abgefragt am 29. Dezember 2026 (‚ASVG §344‘: 9 Treffer, § 345: 
 * @nicht-modelliert 10008147/p348g: Elektronische Abrechnung, Frist 2004 abgelaufen.
 * @nicht-modelliert 10008147/p351/t1/satz2: Hebammenvertretung statt Ärztekammer bei Beisitzern und Vorschlagsrecht, Organisation.
 
-Mutationsprüfung (`tools/mutiere.py`): 114 von 119 gültigen Mutanten getötet. Gleichwertig: Tag 0 statt 1 in `ubernaechsterMonatsletzter` (wird geklemmt), `<` statt `≤`
+Mutationsprüfung (`tools/mutiere.py`): 118 von 123 gültigen Mutanten getötet. Gleichwertig: Tag 0 statt 1 in `ubernaechsterMonatsletzter` (wird geklemmt), `<` statt `≤`
 in `geltungsende` (bei Gleichheit derselbe Tag), andere Tage im Beispielwert `teilBeispiel`, `getD 1` in `sperreZulaessig`
 (höchstens 5 bleibt 5). `einzelvertraegeErloschen` hat keinen gültigen Mutanten.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 344 bis 348g, 351 ASVG, OGH RS0085454, RS0116985 | `asvg_ohne_gesamtvertrag_erloschen`, `asvg_festsetzung_hoechstens_drei_monate`
+-- Modultabelle: §§ 344 bis 348g, 351 ASVG, OGH RS0085454, RS0116985 | `asvg_nach_festsetzung_erloschen`, `asvg_festsetzung_hoechstens_drei_monate`
 
 namespace AustrianLawLean.ASVG.Schiedskommissionen344
 
@@ -241,19 +247,23 @@ example : geltungsende ⟨2027, 6, 30⟩ false none none = some ⟨2027, 6, 30�
     geltungsende ⟨2027, 6, 30⟩ true (some ⟨⟨2027, 8, 10⟩, 3⟩) (some ⟨some ⟨2027, 8, 20⟩⟩) = some ⟨2027, 11, 10⟩ ∧
     geltungsende ⟨2027, 6, 30⟩ true (some ⟨⟨2027, 8, 10⟩, 3⟩) (some ⟨none⟩) = none := by decide +kernel
 
-/-- § 348 Abs 3: Mit dem Ablauf erlöschen die erfassten Einzelverträge. `none`: das Ende der Geltung steht noch nicht fest.
+/-- § 348 Abs 3: Mit dem Ablauf des nach Abs 1 festgesetzten oder nach Abs 2 verlängerten Gesamtvertrags erlöschen die
+    erfassten Einzelverträge; beides setzt einen fristgerechten Antrag voraus. `none`: ohne Antrag (der Satz nennt diesen Fall
+    nicht) oder das Ende der Geltung steht noch nicht fest.
     @key p348/abs3 -/
-def einzelvertraegeErloschen (ende : Option Datum) (heute : Datum) : Option Bool :=
-  ende.map (fun e => e.lt heute)
+def einzelvertraegeErloschen (antragFristgerecht : Bool) (ende : Option Datum) (heute : Datum) : Option Bool :=
+  if antragFristgerecht then ende.map (fun e => e.lt heute) else none
 
-example : einzelvertraegeErloschen (some ⟨2027, 6, 30⟩) ⟨2027, 6, 30⟩ = some false ∧
-    einzelvertraegeErloschen (some ⟨2027, 6, 30⟩) ⟨2027, 7, 1⟩ = some true ∧
-    einzelvertraegeErloschen none ⟨2027, 7, 1⟩ = none := by decide +kernel
+example : einzelvertraegeErloschen true (some ⟨2027, 6, 30⟩) ⟨2027, 6, 30⟩ = some false ∧
+    einzelvertraegeErloschen true (some ⟨2027, 6, 30⟩) ⟨2027, 7, 1⟩ = some true ∧
+    einzelvertraegeErloschen true none ⟨2027, 7, 1⟩ = none ∧
+    einzelvertraegeErloschen false (some ⟨2027, 6, 30⟩) ⟨2027, 7, 1⟩ = none := by decide +kernel
 
-/-- Befund (Abs 3): Ohne Antrag bei der Bundesschiedskommission erlöschen die Einzelverträge mit dem Ablauf des Gesamtvertrags. -/
-theorem asvg_ohne_gesamtvertrag_erloschen :
-    einzelvertraegeErloschen (geltungsende ⟨2027, 6, 30⟩ false none none) ⟨2027, 7, 1⟩ = some true ∧
-    einzelvertraegeErloschen (geltungsende ⟨2027, 6, 30⟩ true none none) ⟨2027, 7, 1⟩ = none := by decide +kernel
+/-- Befund (Abs 1 und 3): Nach einer Festsetzung erlöschen die Einzelverträge mit ihrem Ablauf; ohne Antrag sagt Abs 3
+    nichts. -/
+theorem asvg_nach_festsetzung_erloschen :
+    einzelvertraegeErloschen true (geltungsende ⟨2027, 6, 30⟩ true (some ⟨⟨2027, 8, 10⟩, 3⟩) none) ⟨2027, 11, 11⟩ = some true ∧
+    einzelvertraegeErloschen false (geltungsende ⟨2027, 6, 30⟩ false none none) ⟨2027, 7, 1⟩ = none := by decide +kernel
 
 /-- Befund (Abs 1): Keine Festsetzung trägt über drei Monate ab der Entscheidung hinaus. -/
 theorem asvg_festsetzung_hoechstens_drei_monate (f : Festsetzung) (h : 3 ≤ f.monate) :

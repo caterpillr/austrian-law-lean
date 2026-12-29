@@ -6705,6 +6705,85 @@
       "dateien": [
         "AustrianLawLean/ASVG/Erstattungskodex351c.lean"
       ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "709",
+      "dokumentnummer": "NOR40196137",
+      "hash": "sha256:ad4335895d9d611383ee4c1fdafba44cb8e681ff3de0bc945193e1d7c87268ec",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Einzelvertrag343.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "792",
+      "dokumentnummer": "NOR40275030",
+      "hash": "sha256:9d0f25852ab756c3ba64ae6b2036f890e70a011d4d8fc37c62474761fb066464",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Erstattungskodex351c.lean",
+        "AustrianLawLean/ASVG/Heilmittelabgabe350.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "705",
+      "dokumentnummer": "NOR40275029",
+      "hash": "sha256:823b95c14e88cada89b6ebeb95a3c306fbdd2e92f03016ce2eeb3f213978befa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Erstattungskodex351c.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "740",
+      "dokumentnummer": "NOR40225991",
+      "hash": "sha256:42da494cee759b4d6f3acecaa659f6b0fec7f79fdff246eece76657a5975353b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Erstattungskodex351c.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "766",
+      "dokumentnummer": "NOR40242779",
+      "hash": "sha256:88dd705cd1a68596c8948b0b1753bdbdb7237c213a10d20a62c30cb818125967",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Erstattungskodex351c.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "820",
+      "dokumentnummer": "NOR40275031",
+      "hash": "sha256:5ba8fe0ef4421ed96abdfdecc27ec205eabb1ca3e8d1b0607e9f9d46d88227b0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Erstattungskodex351c.lean"
+      ]
     }
   ],
   "judikatur": [

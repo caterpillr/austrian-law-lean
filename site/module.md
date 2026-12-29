@@ -729,7 +729,7 @@
 | [`ASVG/Richtsatz293.lean`](AustrianLawLean/ASVG/Richtsatz293.lean) | § 293 Abs 1 bis 3 ASVG, OGH RS0106543, RS0106544, RS0084854, RS0117967, RS0085269 | `asvg_kind_nur_eigene_pension`, `asvg_richtsatz_2027_aus_2026` |
 | [`ASVG/Rueckforderung69.lean`](AustrianLawLean/ASVG/Rueckforderung69.lean) | §§ 69 bis 70b ASVG (Rückforderung und Erstattung) | `asvg_rueckforderungsfrist69`, `asvg_pvErstattung70` |
 | [`ASVG/Ruhen89.lean`](AustrianLawLean/ASVG/Ruhen89.lean) | §§ 89 bis 96 ASVG (Ruhen bei Haft, Ausland, Wehrdienst, Krankengeld), OGH RS0086755, RS0108630 | `asvg_haft_ruhen_matrix`, `asvg_ruhen_reihenfolge_nie_mehr_als_krankengeld` |
-| [`ASVG/Schiedskommissionen344.lean`](AustrianLawLean/ASVG/Schiedskommissionen344.lean) | §§ 344 bis 348g, 351 ASVG, OGH RS0085454, RS0116985 | `asvg_ohne_gesamtvertrag_erloschen`, `asvg_festsetzung_hoechstens_drei_monate` |
+| [`ASVG/Schiedskommissionen344.lean`](AustrianLawLean/ASVG/Schiedskommissionen344.lean) | §§ 344 bis 348g, 351 ASVG, OGH RS0085454, RS0116985 | `asvg_nach_festsetzung_erloschen`, `asvg_festsetzung_hoechstens_drei_monate` |
 | [`ASVG/Schutzfrist122.lean`](AustrianLawLean/ASVG/Schutzfrist122.lean) | § 122 ASVG (Schutzfristen nach Ende der Versicherung), OGH RS0111539, RS0119270, RS0126441 | `asvg_schutz_grenze_sechs_wochen`, `asvg_dreia_selbstversicherung_beendet` |
 | [`ASVG/Selbstversicherung77.lean`](AustrianLawLean/ASVG/Selbstversicherung77.lean) | §§ 18b, 77 ASVG, VwGH Ro 2014/08/0084, Ro 2014/08/0085 | `asvg_pflege_kostet_nichts`, `asvg_pflege_rueckwirkung` |
 | [`ASVG/Sozialhilfeersatz324.lean`](AustrianLawLean/ASVG/Sozialhilfeersatz324.lean) | §§ 324 bis 331 ASVG, OGH RS0125165, RS0133876 | `rest_mindestens_ein_fuenftel`, `uebergang_hoechstens_kosten`, `abzug329_hoechstens_haelfte` |

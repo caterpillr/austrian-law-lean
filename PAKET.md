@@ -25,6 +25,7 @@ Bestimmung schlicht modellieren, Schwieriges wird Eingabe oder „Nicht modellie
 Fassungsdatum, Zeile „Fassung:“ mit § und `NOR…`, genau in der Form „§ 51 (`NOR40250135`)“ ohne Zusatz in der Klammer, sonst fehlt der Eintrag in `stand/`), dann `## Rechtsprechung`, `## Spannungen`, `## Befunde`,
 `## Annahmen`, `## Nicht modelliert`, Schluss „Keine Rechtsauskunft. Siehe README.“. Definitionen nennen im Docstring die Stelle. Unter dem Kopf die Zeile
 ``-- Modultabelle: §§ … GESETZ, OGH RS… | `satz_a`, `satz_b` ``.
+Die Schlussbestimmungen des eigenen Gesetzes nach Befristungen, Außerkrafttreten und verlängerten Fristen durchsuchen.
 
 * Lean-4-Core ohne Mathlib. Verboten: `sorry`, `axiom`, `native_decide`, `#exit`, `debug.`,
   `implemented_by`. Geld in Cent, Quoten ganzzahlig oder `Rat`. Verweise sind Imports.
@@ -158,6 +159,7 @@ Fassungsdatum, Zeile „Fassung:“ mit § und `NOR…`, genau in der Form „§
   (Form: A 3 „Übersichtsseiten mitziehen“; Vorlage zum Kopieren: `UrhG.md`/`.json` unter `fristen`, dazu
   `Alltagsfristen/UrhG.lean`). Erst nach `integrieren.py` (die Dokumente müssen in `stand/` stehen)
   `python3 verify/test_uebersicht_beitraege.py --summen` für die Prüfsummen, dann ohne Schalter prüfen.
+  Beitragsdateien enthalten nur Datenzeilen, keinen Tabellenkopf.
   Links ab Wurzel; Fragenseiten-Namen aus der ganzen Überschrift.
 * Neues Gesetz: Gesetzesseite (`site/gesetze/liste.json`, `gesetze_gliederung.py abholen`, A 3 „Gesetzesseiten“) und
   `THEMA_GESETZ` in `site/build.py`. Neue ZPO- oder StPO-Module ändern die Verweisdiagramme (A 3d, 3.3).
