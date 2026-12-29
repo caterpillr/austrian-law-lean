@@ -462,6 +462,7 @@ import AustrianLawLean.Altersgrenzen
 import AustrianLawLean.Altersgrenzen.ASVG10
 import AustrianLawLean.Altersgrenzen.ASVG14
 import AustrianLawLean.Altersgrenzen.ASVG16
+import AustrianLawLean.Altersgrenzen.ASVG18
 import AustrianLawLean.Altersgrenzen.BgldJagdG
 import AustrianLawLean.Altersgrenzen.NOeSportG
 import AustrianLawLean.Altersgrenzen.Uebersicht
@@ -694,6 +695,7 @@ import AustrianLawLean.ASVG.Bemessungsgrundlage242
 import AustrianLawLean.ASVG.BemessungUnfall
 import AustrianLawLean.ASVG.Berufsunfaehigkeit273
 import AustrianLawLean.ASVG.Bescheid367
+import AustrianLawLean.ASVG.DachverbandRichtlinien
 import AustrianLawLean.ASVG.DiagrammAnmeldung
 import AustrianLawLean.ASVG.DiagrammArbeitsunfall
 import AustrianLawLean.ASVG.DiagrammHinterbliebene
@@ -704,6 +706,7 @@ import AustrianLawLean.ASVG.Dienstgeber35
 import AustrianLawLean.ASVG.Dienstgeberhaftung
 import AustrianLawLean.ASVG.Dienstgebermeldung34
 import AustrianLawLean.ASVG.DienstgeberRegress334
+import AustrianLawLean.ASVG.Ecard31a
 import AustrianLawLean.ASVG.Eintreibung64
 import AustrianLawLean.ASVG.Einzelvertrag343
 import AustrianLawLean.ASVG.Entgelt49
@@ -711,6 +714,7 @@ import AustrianLawLean.ASVG.Entscheidungsfristen368
 import AustrianLawLean.ASVG.Entziehung99
 import AustrianLawLean.ASVG.ErsatzVersicherungstraeger315
 import AustrianLawLean.ASVG.Ersatzzeiten227
+import AustrianLawLean.ASVG.Erstattungsfaehigkeit30b
 import AustrianLawLean.ASVG.Erstattungskodex351c
 import AustrianLawLean.ASVG.Faelligkeit58
 import AustrianLawLean.ASVG.Formalversicherung21
@@ -765,6 +769,7 @@ import AustrianLawLean.ASVG.Schutzfrist122
 import AustrianLawLean.ASVG.Selbstversicherung77
 import AustrianLawLean.ASVG.Sozialhilfeersatz324
 import AustrianLawLean.ASVG.Teilversicherung7
+import AustrianLawLean.ASVG.Traegerzustaendigkeit
 import AustrianLawLean.ASVG.Uebergangsrente211
 import AustrianLawLean.ASVG.Ueberweisungsbetrag308
 import AustrianLawLean.ASVG.Unfallheilbehandlung189
@@ -2622,6 +2627,7 @@ import AustrianLawLean.Fragen.KrankenanstaltenPatienten
 import AustrianLawLean.Fragen.KrankenanstaltenTirol
 import AustrianLawLean.Fragen.Krankenbehandlung
 import AustrianLawLean.Fragen.KrankengeldUndSpital
+import AustrianLawLean.Fragen.Krankenkasse
 import AustrianLawLean.Fragen.Krankenstand
 import AustrianLawLean.Fragen.Krankenversicherung
 import AustrianLawLean.Fragen.KrankenversicherungLeistungsbezugAllaussagen
