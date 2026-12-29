@@ -9,6 +9,9 @@ import AustrianLawLean.ZPO.DiagrammVerfahrensgang
 import AustrianLawLean.ZPO.DiagrammVerweise
 import AustrianLawLean.ZPO.DiagrammWiedereinsetzung
 import AustrianLawLean.SPG.DiagrammAusweis
+import AustrianLawLean.VGG.DiagrammMangel
+import AustrianLawLean.FAGG.DiagrammRuecktritt
+import AustrianLawLean.KSchG.DiagrammLieferung
 import AustrianLawLean.VStG.DiagrammStrafzettel
 import AustrianLawLean.AVG.DiagrammBescheid
 import AustrianLawLean.ZustG.DiagrammHinterlegung
@@ -112,6 +115,16 @@ def beispiele : List (String × Diagramm) :=
     ("urne-zuhause", Bestattung.Diagramm.diagramm),
     ("wahlen-gemeinde", Wahlen.DiagrammGemeinde.diagramm),
     ("polizeikontrolle", SPG.DiagrammAusweis.diagramm),
+    ("kaufen-art", VGG.DiagrammMangel.artDiagramm),
+    ("kaufen-maengel", VGG.DiagrammMangel.fristDiagramm),
+    ("kaufen-behelfe", VGG.DiagrammMangel.behelfDiagramm),
+    ("kaufen-privat", VGG.DiagrammMangel.privatDiagramm),
+    ("lieferung", KSchG.DiagrammLieferung.diagramm),
+    ("lieferung-gefahr", KSchG.DiagrammLieferung.gefahrDiagramm),
+    ("ruecktritt", FAGG.DiagrammRuecktritt.diagramm),
+    ("ruecktritt-ausnahme", FAGG.DiagrammRuecktritt.ausnahmeDiagramm),
+    ("ruecktritt-frist", FAGG.DiagrammRuecktritt.fristDiagramm),
+    ("ruecktritt-kosten", FAGG.DiagrammRuecktritt.kostenDiagramm),
     ("strafzettel", VStG.DiagrammStrafzettel.zettelDiagramm),
     ("strafverfuegung", VStG.DiagrammStrafzettel.verfuegungDiagramm),
     ("hinterlegung", ZustG.DiagrammHinterlegung.hinterlegungDiagramm),

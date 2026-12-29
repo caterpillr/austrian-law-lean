@@ -424,7 +424,9 @@ import AustrianLawLean.Alltagsfristen.ASVG11
 import AustrianLawLean.Alltagsfristen.ASVG12
 import AustrianLawLean.Alltagsfristen.AVG
 import AustrianLawLean.Alltagsfristen.BAO
+import AustrianLawLean.Alltagsfristen.FAGG
 import AustrianLawLean.Alltagsfristen.KKBBG
+import AustrianLawLean.Alltagsfristen.KSchG
 import AustrianLawLean.Alltagsfristen.KtnStrG
 import AustrianLawLean.Alltagsfristen.SchFG
 import AustrianLawLean.Alltagsfristen.StWG
@@ -1946,7 +1948,9 @@ import AustrianLawLean.Faelle.Zivildienst
 import AustrianLawLean.Faelle.ZugangZumAmt
 import AustrianLawLean.Faelle.Zugbegleiterin
 import AustrianLawLean.Faelle.ZweiFuenfer
+import AustrianLawLean.FAGG.DiagrammRuecktritt
 import AustrianLawLean.FAGG.Formgebote
+import AustrianLawLean.FAGG.Geltungsbereich
 import AustrianLawLean.FAGG.OnlineRuecktritt
 import AustrianLawLean.FAGG.Ruecktrittsfrist
 import AustrianLawLean.FAGG.Verbraucherkauf
@@ -4031,6 +4035,7 @@ import AustrianLawLean.KryptowaehrungsVO.Anschaffungskosten
 import AustrianLawLean.KSchG.Angeld
 import AustrianLawLean.KSchG.Anmerkungsartikel
 import AustrianLawLean.KSchG.Auslandsbezug
+import AustrianLawLean.KSchG.DiagrammLieferung
 import AustrianLawLean.KSchG.Geltungsbereich
 import AustrianLawLean.KSchG.GemischterZweck
 import AustrianLawLean.KSchG.Gerichtsstand
@@ -6702,6 +6707,7 @@ import AustrianLawLean.VfGG.WahlanfechtungVerfahrenVfGH
 import AustrianLawLean.VfGG.WahlanfechtungVfGH
 import AustrianLawLean.VfGG.Zusammensetzung
 import AustrianLawLean.VGG.Behelfe
+import AustrianLawLean.VGG.DiagrammMangel
 import AustrianLawLean.VGG.Digital
 import AustrianLawLean.VGG.Frist
 import AustrianLawLean.VGG.Garantie

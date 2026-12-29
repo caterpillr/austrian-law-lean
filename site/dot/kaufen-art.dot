@@ -1,0 +1,23 @@
+digraph "Die Ware ist mangelhaft: Welcher Kauf war es?\nUnsicher bei einer Frage? Melden Sie den Mangel sofort schriftlich." {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Die Ware ist mangelhaft: Welcher Kauf war es?\nUnsicher bei einer Frage? Melden Sie den Mangel sofort schriftlich."; labelloc=t; fontname="Helvetica";
+  "von" [label="Wer hat an wen verkauft?", URL="docs/AustrianLawLean/VGG/Geltungsbereich.html#AustrianLawLean.VGG.Geltungsbereich.anwendung", tooltip="Wer hat an wen verkauft?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40237862/NOR40237862.html", fillcolor="#dbe9f7"];
+  "sache" [label="Was haben Sie gekauft?", URL="docs/AustrianLawLean/VGG/Geltungsbereich.html#AustrianLawLean.VGG.Geltungsbereich.anwendung", tooltip="Was haben Sie gekauft?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40237862/NOR40237862.html", fillcolor="#f2f2f2"];
+  "weiter" [label="Weiter im\nzweiten Bild.", URL="docs/AustrianLawLean/VGG/Geltungsbereich.html#AustrianLawLean.VGG.Geltungsbereich.anwendung", tooltip="Weiter im zweiten Bild.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40237862/NOR40237862.html", fillcolor="#d0d0d0", peripheries=2];
+  "digital" [label="Offen: Für App,\nDownload, Abo gilt\nein eigener Ab-\nschnitt. Melden Sie\nden Fehler sofort\nschriftlich.\nArbeiterkammer.", URL="docs/AustrianLawLean/VGG/Geltungsbereich.html#AustrianLawLean.VGG.Geltungsbereich.anwendung", tooltip="Offen: Für App, Download, Abo gilt ein eigener Ab- schnitt. Melden Sie den Fehler sofort schriftlich. Arbeiterkammer.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40237877/NOR40237877.html", fillcolor="#d0d0d0", peripheries=2];
+  "tier" [label="Offen: Bei Tieren\ngilt das ABGB, nicht\ndas Verbraucher-\ngesetz (meist 2\nJahre, manche Vieh-\nmängel 6 Wochen).\nSofort melden.", URL="docs/AustrianLawLean/VGG/Geltungsbereich.html#AustrianLawLean.VGG.Geltungsbereich.anwendung", tooltip="Offen: Bei Tieren gilt das ABGB, nicht das Verbraucher- gesetz (meist 2 Jahre, manche Vieh- mängel 6 Wochen). Sofort melden.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40237220/NOR40237220.html", fillcolor="#d0d0d0", peripheries=2];
+  "liegenschaft" [label="Offen: Für Haus und\nWohnung gilt das\nVerbrauchergesetz\nnicht. Meist 3 Jahre\nFrist. Fragen Sie\nrasch einen Anwalt.", URL="docs/AustrianLawLean/ABGB/VerjaehrungHemmung.html#AustrianLawLean.ABGB.VerjaehrungHemmung.gewaehrleistungEnde", tooltip="Offen: Für Haus und Wohnung gilt das Verbrauchergesetz nicht. Meist 3 Jahre Frist. Fragen Sie rasch einen Anwalt.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40237220/NOR40237220.html", fillcolor="#d0d0d0", peripheries=2];
+  "nachfragen" [label="Offen: Schreiben Sie dem Verkäufer\nsofort, was fehlt, und heben Sie den\nBeleg auf. Fragen Sie die Beratung\nder Arbeiterkammer.", URL="docs/AustrianLawLean/VGG/Frist.html#AustrianLawLean.VGG.Frist.verjaehrungEnde", tooltip="Offen: Schreiben Sie dem Verkäufer sofort, was fehlt, und heben Sie den Beleg auf. Fragen Sie die Beratung der Arbeiterkammer.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40237889/NOR40237889.html", fillcolor="#d0d0d0", peripheries=2];
+  "privat" [label="Siehe das\nvierte Bild:\nKauf unter\nPrivaten.", URL="docs/AustrianLawLean/ABGB/Gewaehrleistung.html#AustrianLawLean.ABGB.Gewaehrleistung.regelwerk", tooltip="Siehe das vierte Bild: Kauf unter Privaten.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40018128/NOR40018128.html", fillcolor="#d0d0d0", peripheries=2];
+  "anderes" [label="Offen: Das Bild gilt\nnicht. Zwischen Unter-\nnehmen gelten kurze\nRügefristen. Fragen\nSie rasch Ihre\nKammer oder einen\nAnwalt.", URL="docs/AustrianLawLean/VGG/Geltungsbereich.html#AustrianLawLean.VGG.Geltungsbereich.anwendung", tooltip="Offen: Das Bild gilt nicht. Zwischen Unter- nehmen gelten kurze Rügefristen. Fragen Sie rasch Ihre Kammer oder einen Anwalt.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40237862/NOR40237862.html", fillcolor="#d0d0d0", peripheries=2];
+  "von" -> "sache" [label="Unternehmen\nan Sie privat"];
+  "sache" -> "weiter" [label="eine beweg-\nliche Sache\n(auch mit\nSoftware)"];
+  "sache" -> "digital" [label="nur App,\nDownload, Abo"];
+  "sache" -> "tier" [label="ein Tier"];
+  "sache" -> "liegenschaft" [label="Haus, Woh-\nnung, Grund"];
+  "sache" -> "nachfragen" [label="anderes,\nweiß nicht"];
+  "von" -> "privat" [label="privat\nan privat"];
+  "von" -> "anderes" [label="anderes"];
+}

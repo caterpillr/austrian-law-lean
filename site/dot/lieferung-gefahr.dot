@@ -1,0 +1,26 @@
+digraph "Unterwegs kaputt oder verloren: Wer trägt das Risiko?\nUnsicher bei einer Frage? Sofort melden und Fotos machen." {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Unterwegs kaputt oder verloren: Wer trägt das Risiko?\nUnsicher bei einer Frage? Sofort melden und Fotos machen."; labelloc=t; fontname="Helvetica";
+  "vb" [label="Haben Sie als Privatperson bei\neinem Unternehmen bestellt, und\nwurde die Ware verschickt?", URL="docs/AustrianLawLean/KSchG/Verzug.html#AustrianLawLean.KSchG.Verzug.gefahrenuebergang", tooltip="Haben Sie als Privatperson bei einem Unternehmen bestellt, und wurde die Ware verschickt?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40162143/NOR40162143.html", fillcolor="#dbe9f7"];
+  "wer" [label="Wer hat den Paketdienst oder\ndie Spedition beauftragt?", URL="docs/AustrianLawLean/KSchG/Verzug.html#AustrianLawLean.KSchG.Verzug.gefahrenuebergang", tooltip="Wer hat den Paketdienst oder die Spedition beauftragt?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40162143/NOR40162143.html", fillcolor="#f2f2f2"];
+  "an1" [label="Kam die Ware bei Ihnen oder bei\neiner von Ihnen benannten Person an?", URL="docs/AustrianLawLean/KSchG/Verzug.html#AustrianLawLean.KSchG.Verzug.gefahrenuebergang", tooltip="Kam die Ware bei Ihnen oder bei einer von Ihnen benannten Person an?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40162143/NOR40162143.html", fillcolor="#f2f2f2"];
+  "an2" [label="Kam die Ware bei Ihnen oder bei\neiner von Ihnen benannten Person an?", URL="docs/AustrianLawLean/KSchG/Verzug.html#AustrianLawLean.KSchG.Verzug.gefahrenuebergang", tooltip="Kam die Ware bei Ihnen oder bei einer von Ihnen benannten Person an?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40162143/NOR40162143.html", fillcolor="#f2f2f2"];
+  "g-haendler" [label="War der Schaden schon beim\nAnkommen da, trägt ihn der Händler.\nSofort melden und Fotos machen.", URL="docs/AustrianLawLean/KSchG/Verzug.html#AustrianLawLean.KSchG.Verzug.gefahrenuebergang", tooltip="War der Schaden schon beim Ankommen da, trägt ihn der Händler. Sofort melden und Fotos machen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40162143/NOR40162143.html", fillcolor="#d0d0d0", peripheries=2];
+  "g-unterwegs" [label="Der Händler trägt das Risiko. Fordern\nSie Lieferung oder Ersatz, sonst\nNachfrist und Rücktritt (erstes Bild).", URL="docs/AustrianLawLean/KSchG/Verzug.html#AustrianLawLean.KSchG.Verzug.gefahrenuebergang", tooltip="Der Händler trägt das Risiko. Fordern Sie Lieferung oder Ersatz, sonst Nachfrist und Rücktritt (erstes Bild).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40162143/NOR40162143.html", fillcolor="#d0d0d0", peripheries=2];
+  "g-sie" [label="Sie tragen das Risiko ab Übergabe an\nden Beförderer. Melden Sie den Schaden\ndort sofort. War die Ware schon vorher\nkaputt, haftet der Händler.", URL="docs/AustrianLawLean/KSchG/Verzug.html#AustrianLawLean.KSchG.Verzug.gefahrenuebergang", tooltip="Sie tragen das Risiko ab Übergabe an den Beförderer. Melden Sie den Schaden dort sofort. War die Ware schon vorher kaputt, haftet der Händler.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40162143/NOR40162143.html", fillcolor="#d0d0d0", peripheries=2];
+  "g-nachfragen" [label="Offen: Fotografieren Sie alles,\nmelden Sie den Schaden sofort beim\nHändler und beim Beförderer.", URL="docs/AustrianLawLean/KSchG/Verzug.html#AustrianLawLean.KSchG.Verzug.gefahrenuebergang", tooltip="Offen: Fotografieren Sie alles, melden Sie den Schaden sofort beim Händler und beim Beförderer.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40162143/NOR40162143.html", fillcolor="#d0d0d0", peripheries=2];
+  "g-anderes" [label="Offen: Das Bild gilt nicht. Fragen\nSie den Verkäufer und eine Beratung.", URL="docs/AustrianLawLean/KSchG/Verzug.html#AustrianLawLean.KSchG.Verzug.gefahrenuebergang", tooltip="Offen: Das Bild gilt nicht. Fragen Sie den Verkäufer und eine Beratung.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40162143/NOR40162143.html", fillcolor="#d0d0d0", peripheries=2];
+  "vb" -> "wer" [label="ja"];
+  "wer" -> "an1" [label="der\nHändler"];
+  "an1" -> "g-haendler" [label="ja"];
+  "an1" -> "g-unterwegs" [label="nein"];
+  "wer" -> "an2" [label="ich, aus\nseinen Vor-\nschlägen"];
+  "an2" -> "g-haendler" [label="ja"];
+  "an2" -> "g-unterwegs" [label="nein"];
+  "wer" -> "g-sie" [label="ich, ohne\nseine Vor-\nschläge"];
+  "wer" -> "g-sie" [label="ich, er bot\nkeine an"];
+  "wer" -> "g-nachfragen" [label="weiß\nnicht"];
+  "vb" -> "g-anderes" [label="nein"];
+}
