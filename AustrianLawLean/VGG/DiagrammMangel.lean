@@ -2,6 +2,7 @@ import AustrianLawLean.Grundlagen.Entscheidungsbaum
 import AustrianLawLean.VGG.Behelfe
 import AustrianLawLean.VGG.Geltungsbereich
 import AustrianLawLean.ABGB.Gewaehrleistung
+import AustrianLawLean.ABGB.VerjaehrungHemmung
 import AustrianLawLean.ABGB.GewaehrleistungFaelle
 import AustrianLawLean.KSchG.Herstellerreparatur
 
@@ -10,7 +11,7 @@ import AustrianLawLean.KSchG.Herstellerreparatur
 
 Drei Bilder: (1) Kauf beim Unternehmer, ob es noch Gewährleistung gibt und wer beweisen muss (§§ 10, 11, 28 VGG, `NOR40279639`, `NOR40237872`, `NOR40237889`); (2) was Sie verlangen können (§ 12 VGG, `NOR40279640`);
 (3) Kauf zwischen Privaten (§§ 922, 924, 928, 929, 932, 933 ABGB, `NOR40018128`, `NOR40018129`, `NOR12018653`, `NOR12018654`, `NOR40237219`, `NOR40237220`). Stand 29. Dezember 2026.
-Die Weichen kommen aus `VGG.Frist`, `VGG.Behelfe`, `VGG.Geltungsbereich`, `ABGB.Gewaehrleistung` und `ABGB.GewaehrleistungFaelle`; die Vergleichssätze stehen unten.
+Die Weichen kommen aus `VGG.Frist`, `VGG.Behelfe`, `VGG.Geltungsbereich`, `ABGB.Gewaehrleistung`, `ABGB.VerjaehrungHemmung` und `ABGB.GewaehrleistungFaelle`; die Vergleichssätze stehen unten.
 
 ## Befunde
 
@@ -99,6 +100,7 @@ def linkFrist (n : Lean.Name) : String := docs `AustrianLawLean.VGG.Frist (`Aust
 def linkGeltung : String := docs `AustrianLawLean.VGG.Geltungsbereich `AustrianLawLean.VGG.Geltungsbereich.anwendung
 def linkBehelf : String := docs `AustrianLawLean.VGG.Behelfe `AustrianLawLean.VGG.Behelfe.behelfeW
 def linkAbgb (n : Lean.Name) : String := docs `AustrianLawLean.ABGB.Gewaehrleistung (`AustrianLawLean.ABGB.Gewaehrleistung ++ n)
+def linkVerj (n : Lean.Name) : String := docs `AustrianLawLean.ABGB.VerjaehrungHemmung (`AustrianLawLean.ABGB.VerjaehrungHemmung ++ n)
 def linkFaelle (n : Lean.Name) : String := docs `AustrianLawLean.ABGB.GewaehrleistungFaelle (`AustrianLawLean.ABGB.GewaehrleistungFaelle ++ n)
 
 def fragVerkaeufer : Frage Lage :=
@@ -229,8 +231,8 @@ def privatBaum : Baum LageP BlattP :=
     (zusageFrage "zusage1" (.blatt .ausgeschlossen))
     (.fragen2 "sichtbar" "War der Mangel beim Anschauen\nvor dem Kauf offensichtlich?" LageP.sichtbar "NOR12018653" (linkFaelle `gewaehrleistung928) .nachfragen
       (zusageFrage "zusage2" (.blatt .ausgeschlossen))
-      (.fragen2 "infrist" "Trat der Mangel innerhalb von zwei\nJahren ab Übergabe auf? (Kürzer,\nwenn Sie das vereinbart haben.)" LageP.inFrist "NOR40237220" (linkAbgb `fristMonate933) .nachfragen
-        (.fragen2 "pverj" "Ist diese Frist schon mehr als\ndrei Monate abgelaufen?" LageP.verjaehrt "NOR40237220" (linkAbgb `verjaehrungEnde933) .nachfragen
+      (.fragen2 "infrist" "Trat der Mangel innerhalb von zwei\nJahren ab Übergabe auf? (Kürzer,\nwenn Sie das vereinbart haben.)" LageP.inFrist "NOR40237220" (linkVerj `gewaehrleistungEnde) .nachfragen
+        (.fragen2 "pverj" "Ist diese Frist schon mehr als\ndrei Monate abgelaufen?" LageP.verjaehrt "NOR40237220" (linkVerj `verjaehrungEnde) .nachfragen
           (.blatt .verjaehrtOffen)
           (.fragen2 "sechs" "Trat er in den ersten sechs\nMonaten auf?" LageP.sechs "NOR40018129" (linkAbgb `uebergabelage) .nachfragen
             (.blatt .vermutet) (.blatt .beweisen)))
@@ -240,11 +242,11 @@ def privatBaum : Baum LageP BlattP :=
 def BlattP.kasten : BlattP → Kasten
   | .ausgeschlossen => ⟨"p-aus", "Keine Gewährleistung. Ausnahmen kann\nes geben, etwa bei Täuschung. Fragen\nSie bei großem Schaden eine Beratung.", .ende, "NOR12018654", linkFaelle `anspruch929⟩
   | .zusageOffen => ⟨"p-zusage", "Offen: Der Ausschluss wirkt vielleicht\nnicht. Schreiben Sie dem Verkäufer\nund sichern Sie die Zusage (Chat,\nInserat, Zeugen).", .ende, "NOR12018653", linkFaelle `gewaehrleistung928⟩
-  | .vorbei => ⟨"p-vorbei", "Keine Gewährleistung mehr. Bei\nabsichtlicher Täuschung gibt es\nandere Ansprüche.", .ende, "NOR40237220", linkAbgb `fristMonate933⟩
-  | .verjaehrtOffen => ⟨"p-verj", "Offen: meist verjährt. Haben Sie den\nMangel rechtzeitig gemeldet, müssen\nSie eine offene Rechnung vielleicht\nnicht zahlen. Fragen Sie sofort.", .ende, "NOR40237220", linkAbgb `verjaehrungEnde933⟩
+  | .vorbei => ⟨"p-vorbei", "Keine Gewährleistung mehr. Bei\nabsichtlicher Täuschung gibt es\nandere Ansprüche.", .ende, "NOR40237220", linkVerj `gewaehrleistungEnde⟩
+  | .verjaehrtOffen => ⟨"p-verj", "Offen: meist verjährt. Haben Sie den\nMangel rechtzeitig gemeldet, müssen\nSie eine offene Rechnung vielleicht\nnicht zahlen. Fragen Sie sofort.", .ende, "NOR40237220", linkVerj `verjaehrungEnde⟩
   | .vermutet => ⟨"p-vermutet", "Ja. Vermutet wird, dass der Mangel\nschon da war. Zuerst Reparatur oder\nAustausch verlangen. Klappt das\nnicht, Preis mindern oder Geld zurück.", .ende, "NOR40237219", linkAbgb `stehtZu⟩
   | .beweisen => ⟨"p-beweisen", "Ja, aber Sie müssen beweisen, dass\nder Mangel schon bei Übergabe da war.\nZuerst Reparatur oder Austausch, erst\ndann Preis mindern oder Geld zurück.", .ende, "NOR40237219", linkAbgb `stehtZu⟩
-  | .nachfragen => ⟨"p-nachfragen", "Offen: Schreiben Sie dem Verkäufer\nsofort, was fehlt, und heben Sie\nInserat und Nachrichten auf.", .ende, "NOR40237220", linkAbgb `verjaehrungEnde933⟩
+  | .nachfragen => ⟨"p-nachfragen", "Offen: Schreiben Sie dem Verkäufer\nsofort, was fehlt, und heben Sie\nInserat und Nachrichten auf.", .ende, "NOR40237220", linkVerj `verjaehrungEnde⟩
 
 def fristDiagramm : Diagramm :=
   zeichnen "Beim Unternehmen gekauft: Gibt es noch Gewährleistung?\nUnsicher bei einer Frage? Melden Sie den Mangel sofort schriftlich." Blatt.kasten fristBaum
@@ -361,9 +363,9 @@ theorem privat_verzicht_wie_modell :
     auswerten ⟨.nein, .ja, .ja, .ja, .nein, .ja⟩ privatBaum = .zusageOffen := by
   refine ⟨by decide, rfl, rfl, by decide, rfl, rfl⟩
 
-/-- **Satz:** Privatkauf: Zwei Jahre nach § 933 ohne Vereinbarung, und zuerst Reparatur oder Austausch (§ 932). -/
+/-- **Satz:** Privatkauf: Zwei Jahre nach § 933 ohne Vereinbarung (bewegliche Sache), und zuerst Reparatur oder Austausch (§ 932). -/
 theorem privat_frist_und_behelf :
-    ABGB.Gewaehrleistung.fristMonate933 false none = 24 ∧
+    ABGB.VerjaehrungHemmung.Sache.jahre .beweglich = 2 ∧
     ABGB.Gewaehrleistung.stehtZu ABGB.MangelSchadenersatz.keinGrund .nein .verbesserung = .ja ∧
     ABGB.Gewaehrleistung.stehtZu ABGB.MangelSchadenersatz.keinGrund .nein .preisminderung = .nein := by
   decide

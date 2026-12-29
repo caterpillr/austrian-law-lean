@@ -60,7 +60,7 @@
 <!-- p&#45;nachfragen -->
 <g id="node14" class="node">
 <title>p&#45;nachfragen</title>
-<g id="a_node14"><a xlink:href="docs/AustrianLawLean/ABGB/Gewaehrleistung.html#AustrianLawLean.ABGB.Gewaehrleistung.verjaehrungEnde933" xlink:title="Offen: Schreiben Sie dem Verkäufer sofort, was fehlt, und heben Sie Inserat und Nachrichten auf.">
+<g id="a_node14"><a xlink:href="docs/AustrianLawLean/ABGB/VerjaehrungHemmung.html#AustrianLawLean.ABGB.VerjaehrungHemmung.verjaehrungEnde" xlink:title="Offen: Schreiben Sie dem Verkäufer sofort, was fehlt, und heben Sie Inserat und Nachrichten auf.">
 <path fill="#d0d0d0" stroke="black" d="M686.62,-506C686.62,-506 498.88,-506 498.88,-506 492.88,-506 486.88,-500 486.88,-494 486.88,-494 486.88,-469.5 486.88,-469.5 486.88,-463.5 492.88,-457.5 498.88,-457.5 498.88,-457.5 686.62,-457.5 686.62,-457.5 692.62,-457.5 698.62,-463.5 698.62,-469.5 698.62,-469.5 698.62,-494 698.62,-494 698.62,-500 692.62,-506 686.62,-506"/>
 <path fill="none" stroke="black" d="M690.62,-510C690.62,-510 494.88,-510 494.88,-510 488.88,-510 482.88,-504 482.88,-498 482.88,-498 482.88,-465.5 482.88,-465.5 482.88,-459.5 488.88,-453.5 494.88,-453.5 494.88,-453.5 690.62,-453.5 690.62,-453.5 696.62,-453.5 702.62,-459.5 702.62,-465.5 702.62,-465.5 702.62,-498 702.62,-498 702.62,-504 696.62,-510 690.62,-510"/>
 <text xml:space="preserve" text-anchor="middle" x="592.75" y="-491.55" font-family="Helvetica,sans-Serif" font-size="11.00">Offen: Schreiben Sie dem Verkäufer</text>
@@ -136,7 +136,7 @@
 <!-- infrist -->
 <g id="node5" class="node">
 <title>infrist</title>
-<g id="a_node5"><a xlink:href="docs/AustrianLawLean/ABGB/Gewaehrleistung.html#AustrianLawLean.ABGB.Gewaehrleistung.fristMonate933" xlink:title="Trat der Mangel innerhalb von zwei Jahren ab Übergabe auf? (Kürzer, wenn Sie das vereinbart haben.)">
+<g id="a_node5"><a xlink:href="docs/AustrianLawLean/ABGB/VerjaehrungHemmung.html#AustrianLawLean.ABGB.VerjaehrungHemmung.gewaehrleistungEnde" xlink:title="Trat der Mangel innerhalb von zwei Jahren ab Übergabe auf? (Kürzer, wenn Sie das vereinbart haben.)">
 <path fill="#f2f2f2" stroke="black" d="M696.5,-404.75C696.5,-404.75 511,-404.75 511,-404.75 505,-404.75 499,-398.75 499,-392.75 499,-392.75 499,-368.25 499,-368.25 499,-362.25 505,-356.25 511,-356.25 511,-356.25 696.5,-356.25 696.5,-356.25 702.5,-356.25 708.5,-362.25 708.5,-368.25 708.5,-368.25 708.5,-392.75 708.5,-392.75 708.5,-398.75 702.5,-404.75 696.5,-404.75"/>
 <text xml:space="preserve" text-anchor="middle" x="603.75" y="-390.3" font-family="Helvetica,sans-Serif" font-size="11.00">Trat der Mangel innerhalb von zwei</text>
 <text xml:space="preserve" text-anchor="middle" x="603.75" y="-376.8" font-family="Helvetica,sans-Serif" font-size="11.00">Jahren ab Übergabe auf? (Kürzer,</text>
@@ -168,7 +168,7 @@
 <!-- pverj -->
 <g id="node6" class="node">
 <title>pverj</title>
-<g id="a_node6"><a xlink:href="docs/AustrianLawLean/ABGB/Gewaehrleistung.html#AustrianLawLean.ABGB.Gewaehrleistung.verjaehrungEnde933" xlink:title="Ist diese Frist schon mehr als drei Monate abgelaufen?">
+<g id="a_node6"><a xlink:href="docs/AustrianLawLean/ABGB/VerjaehrungHemmung.html#AustrianLawLean.ABGB.VerjaehrungHemmung.verjaehrungEnde" xlink:title="Ist diese Frist schon mehr als drei Monate abgelaufen?">
 <path fill="#f2f2f2" stroke="black" d="M678.38,-290.5C678.38,-290.5 525.12,-290.5 525.12,-290.5 519.12,-290.5 513.12,-284.5 513.12,-278.5 513.12,-278.5 513.12,-266.5 513.12,-266.5 513.12,-260.5 519.12,-254.5 525.12,-254.5 525.12,-254.5 678.38,-254.5 678.38,-254.5 684.38,-254.5 690.38,-260.5 690.38,-266.5 690.38,-266.5 690.38,-278.5 690.38,-278.5 690.38,-284.5 684.38,-290.5 678.38,-290.5"/>
 <text xml:space="preserve" text-anchor="middle" x="601.75" y="-275.55" font-family="Helvetica,sans-Serif" font-size="11.00">Ist diese Frist schon mehr als</text>
 <text xml:space="preserve" text-anchor="middle" x="601.75" y="-262.05" font-family="Helvetica,sans-Serif" font-size="11.00">drei Monate abgelaufen?</text>
@@ -185,7 +185,7 @@
 <!-- p&#45;vorbei -->
 <g id="node13" class="node">
 <title>p&#45;vorbei</title>
-<g id="a_node13"><a xlink:href="docs/AustrianLawLean/ABGB/Gewaehrleistung.html#AustrianLawLean.ABGB.Gewaehrleistung.fristMonate933" xlink:title="Keine Gewährleistung mehr. Bei absichtlicher Täuschung gibt es andere Ansprüche.">
+<g id="a_node13"><a xlink:href="docs/AustrianLawLean/ABGB/VerjaehrungHemmung.html#AustrianLawLean.ABGB.VerjaehrungHemmung.gewaehrleistungEnde" xlink:title="Keine Gewährleistung mehr. Bei absichtlicher Täuschung gibt es andere Ansprüche.">
 <path fill="#d0d0d0" stroke="black" d="M891.5,-296.75C891.5,-296.75 724,-296.75 724,-296.75 718,-296.75 712,-290.75 712,-284.75 712,-284.75 712,-260.25 712,-260.25 712,-254.25 718,-248.25 724,-248.25 724,-248.25 891.5,-248.25 891.5,-248.25 897.5,-248.25 903.5,-254.25 903.5,-260.25 903.5,-260.25 903.5,-284.75 903.5,-284.75 903.5,-290.75 897.5,-296.75 891.5,-296.75"/>
 <path fill="none" stroke="black" d="M895.5,-300.75C895.5,-300.75 720,-300.75 720,-300.75 714,-300.75 708,-294.75 708,-288.75 708,-288.75 708,-256.25 708,-256.25 708,-250.25 714,-244.25 720,-244.25 720,-244.25 895.5,-244.25 895.5,-244.25 901.5,-244.25 907.5,-250.25 907.5,-256.25 907.5,-256.25 907.5,-288.75 907.5,-288.75 907.5,-294.75 901.5,-300.75 895.5,-300.75"/>
 <text xml:space="preserve" text-anchor="middle" x="807.75" y="-282.3" font-family="Helvetica,sans-Serif" font-size="11.00">Keine Gewährleistung mehr. Bei</text>
@@ -221,7 +221,7 @@
 <!-- p&#45;verj -->
 <g id="node10" class="node">
 <title>p&#45;verj</title>
-<g id="a_node10"><a xlink:href="docs/AustrianLawLean/ABGB/Gewaehrleistung.html#AustrianLawLean.ABGB.Gewaehrleistung.verjaehrungEnde933" xlink:title="Offen: meist verjährt. Haben Sie den Mangel rechtzeitig gemeldet, müssen Sie eine offene Rechnung vielleicht nicht zahlen. Fragen Sie sofort.">
+<g id="a_node10"><a xlink:href="docs/AustrianLawLean/ABGB/VerjaehrungHemmung.html#AustrianLawLean.ABGB.VerjaehrungHemmung.verjaehrungEnde" xlink:title="Offen: meist verjährt. Haben Sie den Mangel rechtzeitig gemeldet, müssen Sie eine offene Rechnung vielleicht nicht zahlen. Fragen Sie sofort.">
 <path fill="#d0d0d0" stroke="black" d="M766.62,-184.75C766.62,-184.75 566.88,-184.75 566.88,-184.75 560.88,-184.75 554.88,-178.75 554.88,-172.75 554.88,-172.75 554.88,-134.75 554.88,-134.75 554.88,-128.75 560.88,-122.75 566.88,-122.75 566.88,-122.75 766.62,-122.75 766.62,-122.75 772.62,-122.75 778.62,-128.75 778.62,-134.75 778.62,-134.75 778.62,-172.75 778.62,-172.75 778.62,-178.75 772.62,-184.75 766.62,-184.75"/>
 <path fill="none" stroke="black" d="M770.62,-188.75C770.62,-188.75 562.88,-188.75 562.88,-188.75 556.88,-188.75 550.88,-182.75 550.88,-176.75 550.88,-176.75 550.88,-130.75 550.88,-130.75 550.88,-124.75 556.88,-118.75 562.88,-118.75 562.88,-118.75 770.62,-118.75 770.62,-118.75 776.62,-118.75 782.62,-124.75 782.62,-130.75 782.62,-130.75 782.62,-176.75 782.62,-176.75 782.62,-182.75 776.62,-188.75 770.62,-188.75"/>
 <text xml:space="preserve" text-anchor="middle" x="666.75" y="-170.3" font-family="Helvetica,sans-Serif" font-size="11.00">Offen: meist verjährt. Haben Sie den</text>

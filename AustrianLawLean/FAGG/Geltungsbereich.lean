@@ -27,7 +27,7 @@ Nicht abgefragt: Das Modul rechnet den Wortlaut.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 1 FAGG (Geltungsbereich: Zahlung oder Daten, Ausnahmen, 50-Euro-Grenze, Personenbeförderung) | `bagatelle_grenze`, `ausnahme_schliesst_aus`
+-- Modultabelle: § 1 FAGG (Geltungsbereich: Zahlung oder Daten, Ausnahmen, 50-Euro-Grenze, Personenbeförderung) | `fagg_bagatellgrenze`, `ausnahme_schliesst_aus`
 
 set_option autoImplicit false
 
@@ -108,7 +108,7 @@ def anwendung (v : Vertrag) : Anwendung :=
 def haustuer (cent : Nat) : Vertrag := ⟨true, true, true, true, false, cent, .keine, false⟩
 
 /-- **Befund (Abs 2 Z 1):** Außerhalb von Geschäftsräumen sind 50 € noch ausgenommen, 50,01 € nicht; im Fernabsatz gibt es keine Grenze. -/
-theorem bagatelle_grenze :
+theorem fagg_bagatellgrenze :
     anwendung (haustuer 5000) = .nicht ∧ anwendung (haustuer 5001) = .ganz ∧ anwendung { haustuer 100 with auswaerts := false } = .ganz := by
   decide
 
@@ -119,7 +119,7 @@ theorem ausnahme_schliesst_aus (v : Vertrag) (h : v.ausnahme ≠ .keine) : anwen
   simp [h']
 
 /-- **Befund (Abs 1 und 3):** Ohne Zahlung und Daten kein Gesetz; Daten genügen; bei Personenbeförderung nur § 8; ohne Verbrauchergeschäft oder Fern- oder Auswärtsvertrag nichts. -/
-theorem anwendung_beispiele :
+theorem fagg_anwendung_beispiele :
     anwendung { haustuer 9000 with zahlungspflicht := false } = .nicht ∧
     anwendung { haustuer 0 with zahlungspflicht := false, digitalGegenDaten := true } = .ganz ∧
     anwendung { haustuer 9000 with personenbefoerderung := true } = .nurParagraph8 ∧

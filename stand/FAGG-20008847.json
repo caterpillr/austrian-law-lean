@@ -130,6 +130,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-18",
       "dateien": [
+        "AustrianLawLean/FAGG/Geltungsbereich.lean",
         "AustrianLawLean/TNG/Abgrenzung.lean"
       ]
     },
