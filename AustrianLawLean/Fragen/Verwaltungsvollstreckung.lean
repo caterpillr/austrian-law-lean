@@ -30,13 +30,13 @@ theorem frage_haft_2021 : haftAlsZwangsmittelVorgesehen ⟨2021, 1, 15⟩ .unter
 
 open AustrianLawLean.VEG.Einziehung in
 /-- **Frage:** Ein Gericht hat am 1. Mai 2025 Bargeld von 10 000 Euro verwahrt, das Edikt wurde am 1. Februar 2026 kundgemacht.
-    Darf der Bund es am 2. Mai 2026 einziehen?
+    Darf der Bund es am 5. Mai 2026 einziehen?
     **Antwort:** Offen. Die Frist von einem Jahr (§ 7 Abs 1 VEG) ist abgelaufen, sofern sie nicht nach § 8 gehemmt war, und die drei
     Monate seit der Kundmachung im Edikt (§ 11 Abs 4) sind vorbei. Beides genügt nicht für ein Ja: Die weiteren Voraussetzungen, etwa
     nach § 11 Abs 1 bis 3 und 5, prüft das Modell nicht. -/
 theorem frage_einziehung_ein_jahr :
-    einziehungFristErfuellt ⟨2025, 5, 1⟩ ⟨2026, 5, 2⟩ 1000000 false = .ja ∧
-    einziehungAusgesprochenZulaessig ⟨2026, 2, 1⟩ ⟨2026, 5, 2⟩ = .offen := by decide
+    einziehungFristErfuellt ⟨2025, 5, 1⟩ ⟨2026, 5, 5⟩ 1000000 false = .ja ∧
+    einziehungAusgesprochenZulaessig ⟨2026, 2, 1⟩ ⟨2026, 5, 5⟩ = .offen := by decide
 
 open AustrianLawLean.VEG.Einziehung in
 /-- **Frage:** Die Verwahrung besteht aus zwei Teilen zu je 5 000 Euro. Gilt die Einjahresfrist?

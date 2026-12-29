@@ -55,6 +55,9 @@ bildet keinen Rechtssatz ab.
   `offen`, danach erfüllt (`ja`); die Einziehung braucht zusätzlich § 11 Abs 4.
   Für die Dreimonatsfrist des § 11 Abs 4 gilt: bis zum Ende des dritten Monats `nein` (der Ablauf ist am Ende des Tages).
   Für die Verjährung des § 13 Abs 1 gilt die Jahrestag-Lesart.
+* **Kein Verschieben der Einziehungsfrist.** Sie ist eine Wartezeit, in der niemand etwas tun muss. Fällt der Jahrestag auf einen
+  freien Tag, bleibt er im Modell stehen (`einziehungFristErfuellt`). Gegenlesart: Das Ende rückt auf den nächsten Werktag; dann
+  wäre die Frist in den Tagen dazwischen noch nicht abgelaufen.
 * **Der Erlagstag** zählt nicht mit (Lesart nach § 32 Abs 2 AVG; der Text sagt nur „beginnt mit dem Erlagstag“).
 * **Vierzehn Tage** (§ 3 Abs 2) und **vier Wochen** (§ 15 Abs 1) sind Fristen im Verfahren außer Streitsachen (§ 1 Abs 1): § 23
   Abs 1 AußStrG verweist auf die §§ 125 und 126 ZPO, ein Ende an einem Samstag, Sonntag, Feiertag oder Karfreitag rückt auf den
