@@ -2895,6 +2895,7 @@ import AustrianLawLean.Fragen.SteuerbescheidUndBuecher
 import AustrianLawLean.Fragen.SteuererklaerungUndBetriebspruefung
 import AustrianLawLean.Fragen.SteuerschuldUndRatenzahlung
 import AustrianLawLean.Fragen.StiftungUmwelthaftung
+import AustrianLawLean.Fragen.StmkStrassenOeffentlich
 import AustrianLawLean.Fragen.Strafprozess
 import AustrianLawLean.Fragen.StrafregisterAuskunft
 import AustrianLawLean.Fragen.Strafvollzug
@@ -5719,9 +5720,12 @@ import AustrianLawLean.StmkStrG.Anrainer
 import AustrianLawLean.StmkStrG.Bauabstand
 import AustrianLawLean.StmkStrG.Beitraege
 import AustrianLawLean.StmkStrG.Enteignung
+import AustrianLawLean.StmkStrG.Enteignungsverfahren
 import AustrianLawLean.StmkStrG.Kosten
+import AustrianLawLean.StmkStrG.Oeffentlichkeit
 import AustrianLawLean.StmkStrG.Pflichten
 import AustrianLawLean.StmkStrG.Strafen
+import AustrianLawLean.StmkStrG.Traeger
 import AustrianLawLean.StmkTanzG.Anerkennung
 import AustrianLawLean.StmkTanzG.Betrieb
 import AustrianLawLean.StmkTanzG.Bewilligung

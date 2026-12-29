@@ -1,0 +1,2 @@
+## Neu, noch nicht eingeordnet
+- **Ein Weg wird nicht durch bloße Benützung öffentlich.** Nach dem steirischen Straßengesetz und dem Verwaltungsgerichtshof braucht es auch nach Jahrzehnten ein dringendes Verkehrsbedürfnis; ist der Weg die einzige Zufahrt zu bebauten oder landwirtschaftlich genutzten Grundstücken, liegt es vor, außer ihn brauchen so nur Leute, die ohnehin ein privates Wegerecht haben.
