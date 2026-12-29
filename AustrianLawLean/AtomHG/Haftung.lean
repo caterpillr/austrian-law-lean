@@ -98,9 +98,19 @@ Nicht geprüft. Ob Gerichte den Wortlaut anders auslegen, ist offen, weil die En
 
 ## Rechtsprechung
 
-Der Reader hat am 29. Dezember 2026 Trefferlisten geliefert: Justiz mit dem Stichwort „AtomHG“ (14 Geschäftszahlen), Vwgh, Lvwg
-und Vfgh ohne Treffer zum Titel. Die Entscheidungstexte sind nicht gelesen, und welche Norm sie betreffen, ist nicht geprüft. Bis
-dahin ist kein Rechtssatz zu einem Paragraphen dieses Moduls belegt.
+* **OGH 4 Ob 178/20k vom 26. November 2020, Rn 42 (Justiz, ohne Rechtssatznummer):** »Auch bei § 20 AtomHG (30 Jahre seit dem Eintritt des
+  Schadens) handelt es sich um eine Spezialbestimmung, die mit § 1489 ABGB nicht vergleichbar ist.« Der Gerichtshof setzt auch voraus,
+  dass der Schaden bereits entstanden ist (»§ 6 Abs 1 AHG und § 20 AtomHG ausdrücklich davon aus, dass der Schaden bereits entstanden sei.«).
+  Das sind Aussagen zur Stellung der Norm, kein Rechtssatz über die Lesart der Wendung „ohne Rücksicht auf diese Kenntnis … aber in
+  30 Jahren“.
+* **OGH 6 Ob 239/20w vom 15. März 2021 (Justiz, ohne Rechtssatznummer):** »die § 1489 Satz 2 Fall 2 ABGB entsprechende spezielle
+  Verjährungsanordnung des § 20 Satz 1 AtomHG 1999, die auf Haftungsansprüche gegen den Betriebsunternehmer einer Kernanlage abzielt«.
+  Auch dies bestätigt den Wortlaut und entscheidet die Lesart nicht.
+* **Suche:** Titel „Atomhaftungsgesetz“ und Kürzel „AtomHG“: Vwgh, Lvwg, Vfgh ohne Treffer; Justiz 14 Geschäftszahlen zum Stichwort. Gelesen
+  sind die beiden genannten Entscheidungen (und die Zitate aus dem Text anderer Entscheidungen). Die übrigen Justiz-Treffer sind nicht
+  gelesen; ob sie §§ 6, 7, 10, 11 oder 25 betreffen, ist nicht geprüft.
+* Die Wendung „ohne Rücksicht auf diese Kenntnis … aber in 30 Jahren“ und die Frage, ob § 11 Abs 4 Verdienstentgang nach 2002 deckelt,
+  sind nach diesen Quellen offen.
 
 ## Befunde
 
