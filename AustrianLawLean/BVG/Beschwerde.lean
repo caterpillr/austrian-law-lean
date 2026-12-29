@@ -214,7 +214,7 @@ def beschwerdeNachVerkuendungZulaessig (muendlichVerkuendet antragVonBerechtigte
 
 /-- **Beispiele:** Zustellung am Montag 2. Februar 2026 (Tag 6 der Woche ist kein freier Tag): sechs Wochen enden am Montag 16. März; an diesem Tag rechtzeitig, am 17. März nicht. Ohne Entscheidung über den rechtzeitigen Antrag auf Verfahrenshilfe steht
 kein Beginn fest; nach mündlicher Verkündung ohne Antrag unzulässig. -/
-theorem beschwerdefrist_beispiele :
+theorem beschwerdefrist82_beispiele :
     beschwerdefristBeginn 100 false none = some 100 ∧ beschwerdefristBeginn 100 true none = none ∧ beschwerdefristBeginn 100 true (some 120) = some 120 ∧
     beschwerdefristGewahrt {} (AustrianLawLean.AVG.Fristen.tagNr 2026 2 2) ⟨false, 0, AustrianLawLean.AVG.Fristen.tagNr 2026 3 16⟩ = .ja ∧
     beschwerdefristGewahrt {} (AustrianLawLean.AVG.Fristen.tagNr 2026 2 2) ⟨false, 0, AustrianLawLean.AVG.Fristen.tagNr 2026 3 17⟩ = .nein ∧
