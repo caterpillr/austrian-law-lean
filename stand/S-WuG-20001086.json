@@ -9,6 +9,9 @@
       "art": "§",
       "nummer": "8",
       "dokumentnummer": "LSB40019367",
+      "hash": "sha256:90dca5f11e1d837b24c4e5a244cf519fde563de067202d8e27ed4e557c16e604",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
       "dateien": [
         "AustrianLawLean/SlbgWettUG/Wettunternehmer.lean"
       ]
@@ -20,6 +23,9 @@
       "art": "§",
       "nummer": "19",
       "dokumentnummer": "LSB40019378",
+      "hash": "sha256:9e3449918c27c0cec4086a5e2540dbb2a28c8ab8c8ec4a8e1724472745ad832e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
       "dateien": [
         "AustrianLawLean/SlbgWettUG/Wettunternehmer.lean"
       ]
@@ -31,6 +37,9 @@
       "art": "§",
       "nummer": "21",
       "dokumentnummer": "LSB40027229",
+      "hash": "sha256:e7b2d8b00dd826a8772953ccdec6c49ff44b0885968e7c57badf4713d4b38881",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
       "dateien": [
         "AustrianLawLean/SlbgWettUG/Wettunternehmer.lean"
       ]
@@ -42,6 +51,9 @@
       "art": "§",
       "nummer": "34",
       "dokumentnummer": "LSB40027235",
+      "hash": "sha256:bb573d08ae8705465e52c8bd329102d8265a968182b3e3fe6e0316ad772c69de",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
       "dateien": [
         "AustrianLawLean/SlbgWettUG/Strafen.lean"
       ]

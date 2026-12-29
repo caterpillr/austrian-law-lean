@@ -7,6 +7,9 @@
       "art": "§",
       "nummer": "15",
       "dokumentnummer": "NOR40242671",
+      "hash": "sha256:97d9053b257caa45024e4c3d4f2e59747d92276ba694d45096f103587595a2f0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
       "dateien": [
         "AustrianLawLean/GBRG/Registrierung.lean"
       ]
@@ -17,6 +20,9 @@
       "art": "§",
       "nummer": "17",
       "dokumentnummer": "NOR40186859",
+      "hash": "sha256:4fdcdafc39eb103b6ef182c27266309d10169c1a7862fed3e5ddbf0f23de6396",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
       "dateien": [
         "AustrianLawLean/GBRG/Registrierung.lean"
       ]
@@ -27,6 +33,9 @@
       "art": "§",
       "nummer": "18",
       "dokumentnummer": "NOR40192686",
+      "hash": "sha256:24394af6d7bd3775024104578341fcaa880dda384d89a6e1dff11ddd0afd5584",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
       "dateien": [
         "AustrianLawLean/GBRG/Registrierung.lean"
       ]
@@ -37,6 +46,9 @@
       "art": "§",
       "nummer": "24",
       "dokumentnummer": "NOR40186866",
+      "hash": "sha256:fed9aa5f24edbb718b154c690743e3bc1b31182e3b835fd420a844237464e067",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
       "dateien": [
         "AustrianLawLean/GBRG/Registrierung.lean"
       ]

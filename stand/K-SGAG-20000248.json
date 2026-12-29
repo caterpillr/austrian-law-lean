@@ -9,6 +9,9 @@
       "art": "§",
       "nummer": "8",
       "dokumentnummer": "LKT40009891",
+      "hash": "sha256:e5b6a3c9d5241a8ef08e9e23228f9f0484818a427eb0e978db797bc5e05f94f1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
       "dateien": [
         "AustrianLawLean/KrntSpAG/Spielautomaten.lean"
       ]
@@ -20,6 +23,9 @@
       "art": "§",
       "nummer": "10",
       "dokumentnummer": "LKT40012722",
+      "hash": "sha256:46ef2bcaabfcda52ff6bd89f33c424c3a5ebe74bd2ca7b733141c52ca2f51ee3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
       "dateien": [
         "AustrianLawLean/KrntSpAG/Spielautomaten.lean"
       ]
@@ -31,6 +37,9 @@
       "art": "§",
       "nummer": "12",
       "dokumentnummer": "LKT40019967",
+      "hash": "sha256:6dee47b0d3ba3336b477b42b0f298ceb2da4f481dc614ce4f4b8a505899bd59e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
       "dateien": [
         "AustrianLawLean/KrntSpAG/Spielautomaten.lean"
       ]
@@ -42,6 +51,9 @@
       "art": "§",
       "nummer": "15",
       "dokumentnummer": "LKT40019970",
+      "hash": "sha256:6b3d31380642be62012aa75ba35925c71c1df10e407befaa3b8e17843a257716",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
       "dateien": [
         "AustrianLawLean/KrntSpAG/Spielerschutz.lean"
       ]
