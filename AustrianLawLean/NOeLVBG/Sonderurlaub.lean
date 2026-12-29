@@ -52,8 +52,8 @@ Kinder, die bis zum 3. September 2004 geboren sind, § 49 Abs 4 in der früheren
 * **§ 27 Abs 1 Satz 2** („ist … zu gewähren“): Bei Sorge für ein minderjähriges Kind oder einen pflegebedürftigen nahen Angehörigen ist
   die Freistellung bis auf die Hälfte zu gewähren; die Voraussetzungen des Satz 1 (wichtige dienstliche Interessen) prüft das Modell dann
   nicht. ‚Bis auf die Hälfte‘ heißt: Es bleibt mindestens die Hälfte der regelmäßigen Wochenarbeitszeit.
-* **„Ein Jahr“ (§ 49 Abs 2):** Das Modell zählt bei § 49 Abs 2 Tage, ein Jahr sind 365 Tage, auch bei einem einzelnen Urlaub (in einem
-  Schaltjahr ist das einen Tag früher als das Kalenderjahr).
+* **„Ein Jahr“ (§ 49 Abs 2):** Das Modell zählt Tage. Ab 366 Tagen ist ein Jahr sicher erreicht, bis 364 Tage sicher nicht; bei genau 365
+  Tagen ist das Ergebnis `offen`, weil ein Zeitraum mit 29. Februar 366 Tage hat.
 * **§ 49 Abs 6:** ‚zwei Monate vor dem Geburtstermin‘ und ‚eine Woche vor dem Antritt‘: spätestens der Tag zwei Monate (bzw. sieben
   Tage) davor. Fällt dieser Tag auf einen Sonntag oder Feiertag, ist zwischen dem vorangehenden Werktag und dem rechnerischen Tag
   `offen`, ob die Bekanntgabe noch rechtzeitig ist (Verschiebung zurückgerechneter Fristen: offene Lesart).
@@ -73,7 +73,8 @@ Niederösterreich‘ samt Stichwort (Vorrückung 0, Sonderurlaub 1 je Gericht, b
 
 * § 27 Abs 2 (Bezugskürzung außer dem Kinderzuschuss-Grenzfall), Abs 3 und 4 (Lage der Zeiten, vorzeitige Änderung), Abs 5
   (Pflegeteilzeit, Verweis auf § 51a NÖ LBG), Abs 6 (Wiedereingliederungsteilzeit).
-* § 49 Abs 3 (Karenzen mit Rechtsanspruch zählen für die Dienstzeit), Abs 4 (weiterer Sonderurlaub bis zum Kindergartenjahr), Abs 7 bis 9.
+* § 49 Abs 3 (Karenzen mit Rechtsanspruch zählen für die Dienstzeit), Abs 4 (weiterer Sonderurlaub bis zum Kindergartenjahr), Abs 7 (nur als
+  Teil der Eingabe zu Abs 8) und Abs 9.
 * § 49 Abs 6 Satz 3 (Ende der Frühkarenz bei Aufhebung des gemeinsamen Haushalts).
 * Ob die Gründe nach § 49 Abs 1 berücksichtigungswürdig sind (Ermessen).
 -/
@@ -119,7 +120,7 @@ inductive Lage where
   | offen
   deriving DecidableEq, Repr
 
-/-- § 27 Abs 1: Lage des Antrags. `none`, wenn nichts freigestellt wird (`verbleibend` nicht unter `vollzeit`). -/
+/-- § 27 Abs 1: Lage des Antrags. Ohne Datum: Abs 1 gilt in dieser Form seit 2015, für frühere Anträge ist das Modell nicht gedacht. `none`, wenn nichts freigestellt wird (`verbleibend` nicht unter `vollzeit`). -/
 def lage (a : Antrag) : Option Lage :=
   if decide (a.vollzeit ≤ a.verbleibend) then none
   else if a.sorge && decide (a.vollzeit ≤ 2 * a.verbleibend) then some .zuGewaehren
@@ -186,7 +187,9 @@ Kette ein Jahr erreicht hat, die weitere Beurlaubung nicht im Interesse des Land
 Abs 3, 4 oder 9 voll wirksam bleibt. Frühere voll wirksame Urlaube zählen in der Kette mit (Lesart: Satz 3 nimmt keinen aus). -/
 def unberuecksichtigtZuVerfuegen (abschnitte : List Urlaubsabschnitt) (interesseLand : Wertung) : Wertung :=
   if abschnitte.getLast?.any (·.vollWirksam) then .nein
-  else (Wertung.ofBool (decide (365 ≤ kette 0 abschnitte))).und interesseLand.nicht
+  else
+    let n := kette 0 abschnitte
+    (if 366 ≤ n then Wertung.ja else if 365 ≤ n then Wertung.offen else Wertung.nein).und interesseLand.nicht
 
 /-- Eine Dienstleistung von mindestens der halben Länge des vorangegangenen Urlaubs beginnt die Zählung neu. -/
 theorem halbe_dienstzeit_unterbricht (bisher : Nat) (a b : Urlaubsabschnitt) (h : a.urlaub ≤ 2 * a.dienst) :
@@ -195,7 +198,8 @@ theorem halbe_dienstzeit_unterbricht (bisher : Nat) (a b : Urlaubsabschnitt) (h 
 
 example : kette 0 [⟨200, 100, false⟩, ⟨200, 0, false⟩] = 200 := by decide
 example : kette 0 [⟨200, 99, false⟩, ⟨200, 0, false⟩] = 400 := by decide
-example : unberuecksichtigtZuVerfuegen [⟨200, 99, false⟩, ⟨165, 0, false⟩] .nein = .ja := by decide
+example : unberuecksichtigtZuVerfuegen [⟨200, 99, false⟩, ⟨166, 0, false⟩] .nein = .ja := by decide
+example : unberuecksichtigtZuVerfuegen [⟨200, 99, false⟩, ⟨165, 0, false⟩] .nein = .offen := by decide
 example : unberuecksichtigtZuVerfuegen [⟨200, 99, false⟩, ⟨164, 0, false⟩] .nein = .nein := by decide
 example : unberuecksichtigtZuVerfuegen [⟨400, 0, false⟩] .offen = .offen := by decide
 example : unberuecksichtigtZuVerfuegen [⟨400, 0, false⟩] .ja = .nein := by decide
@@ -216,30 +220,47 @@ structure Fruehkarenz where
   bis : Nat
   /-- Gemeinsamer Haushalt mit Kind und Mutter. -/
   haushalt : Bool
+  /-- § 49 Abs 8: Nimmt eine andere Person den Frühkarenzurlaub (Abs 5 oder 7) für dasselbe Kind, oder geht ihr Ersuchen als das der
+  älteren Bediensteten vor? `none`: unbekannt. -/
+  andereNimmt : Option Bool
   /-- Stehen wichtige dienstliche Interessen entgegen? -/
   interessenEntgegen : Wertung := .offen
 
 /-- § 49 Abs 5: Anspruch auf den beantragten Frühkarenzurlaub: zwischen Geburt und Ende des Beschäftigungsverbots, höchstens vier Wochen
-(28 Tage), im gemeinsamen Haushalt, ohne entgegenstehende wichtige Interessen. `none` für Urlaube vor dem 30. 1. 2018. -/
+(28 Tage), im gemeinsamen Haushalt, ohne entgegenstehende wichtige Interessen. Nach Abs 8 darf nur eine Person den Urlaub für dasselbe
+Kind nehmen: nimmt ihn eine andere oder geht ihr Ersuchen vor, `nein`; ist das unbekannt, höchstens `offen`. `none` für Urlaube vor dem
+30. 1. 2018. -/
 def fruehkarenz (f : Fruehkarenz) : Option Wertung :=
   if decide (f.von < Datum.toTag seit2018) then none
   else some <|
     if f.haushalt && decide (f.geburt ≤ f.von) && decide (f.von ≤ f.bis) && decide (f.bis ≤ f.verbotEnde) && decide (f.bis - f.von < 28)
-    then f.interessenEntgegen.nicht
+    then match f.andereNimmt with
+      | some true => .nein
+      | some false => f.interessenEntgegen.nicht
+      | none => f.interessenEntgegen.nicht.und .offen
     else .nein
 
 /-- Beispiel: Geburt am 1. März 2027, Verbot bis 26. April (Tag 56), Urlaub ab `von` bis `bis` Tage nach der Geburt. -/
-def beispielFruehkarenz (von bis : Nat) (haushalt : Bool) (entgegen : Wertung) : Fruehkarenz :=
+def beispielFruehkarenz (von bis : Nat) (haushalt : Bool) (entgegen : Wertung) (andere : Option Bool := none) : Fruehkarenz :=
   let g := Datum.toTag ⟨2027, 3, 1⟩
-  ⟨g, g + 56, g + von, g + bis, haushalt, entgegen⟩
+  ⟨g, g + 56, g + von, g + bis, haushalt, andere, entgegen⟩
 
-example : fruehkarenz (beispielFruehkarenz 0 27 true .nein) = some .ja := by decide +kernel
+example : fruehkarenz (beispielFruehkarenz 0 27 true .nein (some false)) = some .ja := by decide +kernel
+/-- § 49 Abs 8: Nimmt schon eine andere Person den Urlaub, `nein`; ist das unbekannt, `offen`. -/
+example : fruehkarenz (beispielFruehkarenz 0 27 true .nein (some true)) = some .nein := by decide +kernel
+example : fruehkarenz (beispielFruehkarenz 0 27 true .nein) = some .offen := by decide +kernel
 example : fruehkarenz (beispielFruehkarenz 0 28 true .nein) = some .nein := by decide +kernel
 example : fruehkarenz { beispielFruehkarenz 0 10 true .nein with von := Datum.toTag ⟨2027, 2, 28⟩ } = some .nein := by decide +kernel
 example : fruehkarenz (beispielFruehkarenz 40 57 true .nein) = some .nein := by decide +kernel
 example : fruehkarenz (beispielFruehkarenz 0 10 false .nein) = some .nein := by decide +kernel
 example : fruehkarenz (beispielFruehkarenz 0 10 true .offen) = some .offen := by decide +kernel
 example : fruehkarenz { beispielFruehkarenz 0 10 true .nein with von := Datum.toTag ⟨2018, 1, 29⟩ } = none := by decide +kernel
+
+/-- Grenztage: Der erste Tag der Fassung (30. 1. 2018) zählt; ein einzelner Tag und das Ende am letzten Tag des Beschäftigungsverbots
+sind zulässig. -/
+example : fruehkarenz ⟨Datum.toTag ⟨2018, 1, 30⟩, Datum.toTag ⟨2018, 3, 30⟩, Datum.toTag ⟨2018, 1, 30⟩, Datum.toTag ⟨2018, 1, 30⟩,
+    true, some false, .nein⟩ = some .ja := by decide +kernel
+example : fruehkarenz (beispielFruehkarenz 40 56 true .nein (some false)) = some .ja := by decide +kernel
 
 /-- Rechtzeitigkeit einer Bekanntgabe, deren letzter rechnerischer Tag `letzter` ist: bis zum vorangehenden Werktag `ja`, nach dem
 rechnerischen Tag `nein`, dazwischen `offen` (ob sich eine zurückgerechnete Frist verschiebt, sagt das Gesetz nicht). -/

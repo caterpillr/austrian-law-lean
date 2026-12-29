@@ -55,7 +55,7 @@ Euro-Beträgen (`NOR40021262`); `strafrahmenAm` gibt für Verstöße davor `none
 * **Kosten gelten nur für anzeigepflichtige Krankheiten.** Bei einer anzeigepflichtigen Krankheit folgen sie der Krankenversicherung,
   nicht der Mittellosigkeit allein: ein krankenversicherter Angehöriger wird vom Träger der Sozialversicherung versorgt, auch ohne
   Anspruch im Einzelfall; der Fürsorgeverband trägt nur bei Mittellosigkeit und fehlender Versicherung (`kosten_versichert_sv`,
-  `kosten_mittellos_fuersorge`). Nicht mittellos und nicht versichert: der Text sagt nichts (`kosten_nicht_geregelt`). Nicht
+  `kosten_mittellos_fuersorge`). Nicht mittellos und nicht versichert: der Text sagt nichts (`geschlkg_kosten_nicht_geregelt`). Nicht
   anzeigepflichtig: `kosten_nicht_anzeigepflichtig`.
 * **Strafen nach § 12 hängen am Verbot.** Verstöße gegen § 9 Abs 1 bis 360 Euro, sonstige Verstöße bis 70 Euro
   (`strafrahmen_verbot_hoeher`); Arrest in beiden Fällen höchstens sechs Wochen (§ 12 VStG).
@@ -154,7 +154,7 @@ theorem kosten_versichert_sv : kostentraeger true true true = .sozialversicherun
 theorem kosten_mittellos_fuersorge : kostentraeger true false true = .fuersorgeverband := rfl
 
 /-- § 10: anzeigepflichtig, nicht mittellos und nicht versichert: der Text sagt nichts (Beispiel). -/
-theorem kosten_nicht_geregelt : kostentraeger true false false = .nichtGeregelt := rfl
+theorem geschlkg_kosten_nicht_geregelt : kostentraeger true false false = .nichtGeregelt := rfl
 
 /-- § 10 Abs 1 nennt nur die anzeigepflichtige Krankheit: ist sie es nicht, sagt der Text nichts (Beispiel). -/
 theorem kosten_nicht_anzeigepflichtig : kostentraeger false true true = .nichtGeregelt := rfl
@@ -185,7 +185,7 @@ theorem strafrahmen_verbot_hoeher :
   decide
 
 /-- § 12 (Fassung ab 1. Januar 2002): vor dem Stichtag kein Rahmen im Modell, danach der des Verbots. -/
-theorem strafrahmen_stichtag :
+theorem geschlkg_strafrahmen_stichtag :
     strafrahmenAm ⟨2001, 12, 31⟩ strafrahmenVerbot = none ∧
     strafrahmenAm ⟨2002, 1, 1⟩ strafrahmenVerbot = some strafrahmenVerbot := by
   decide

@@ -147,7 +147,8 @@ inductive Untersuchungsergebnis where
   deriving DecidableEq, Repr
 
 /-- § 4 Abs 1 AIDSG: gewerbsmäßige sexuelle Handlungen sind verboten, wenn eine HIV-Infektion nachgewiesen wurde oder das Ergebnis
-der Untersuchung nicht eindeutig negativ ist. Keine Untersuchung reicht für das Verbot nicht. -/
+der Untersuchung nicht eindeutig negativ ist. Keine Untersuchung reicht für dieses Verbot nicht; erlaubt ist die Tätigkeit damit nicht:
+ohne die Untersuchung nach § 4 Abs 2 ist sie nach § 9 Abs 1 Z 2 strafbar. -/
 def gewerblichVerboten (hivNachgewiesen : Bool) (u : Untersuchungsergebnis) : Bool :=
   hivNachgewiesen || (u == .nichtEindeutig)
 

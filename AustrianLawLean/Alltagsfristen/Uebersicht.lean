@@ -358,6 +358,7 @@ inductive Zeile
   | tkgRufnummer
   | abgbRueckgriff
   | landpachtVerlaengerung
+  | landpachtNachKuendigung
   | versRuecktritt
   | erstpraemie
   | folgepraemie
@@ -707,6 +708,7 @@ def dauer : Zeile → Dauer
   | .tkgRufnummer => .monate 1
   | .abgbRueckgriff => .monate 3
   | .landpachtVerlaengerung => .monate 2
+  | .landpachtNachKuendigung => .tage 14
   | .versPolizze => .monate 1
   | .versGruppe => .monate 1
   | .versHaftpflicht => .wochen 1
@@ -1117,6 +1119,7 @@ def beginn : Zeile → Beginn
   | .sbgPflegekarenzAntrag => .rueckwaertsGewollterBeginn
   | .papamonat | .noeFruehkarenz => .geburtstermin
   | .landpachtVerlaengerung => .rueckwaertsPachtende
+  | .landpachtNachKuendigung => .zustellung
   | .aufteilung => .rechtskraftScheidung
   | .kjhtMassnahme => .beginnMassnahme
   | .kjhtMassnahmeBeendet => .endeMassnahme
@@ -1224,7 +1227,7 @@ inductive Frei
 
 def frei : Zeile → Frei
   | .sbgTageselternBeginn => .offen
-  | .landpachtVerlaengerung | .noeFruehkarenz => .offen
+  | .landpachtVerlaengerung | .landpachtNachKuendigung | .noeFruehkarenz => .offen
   | .stmkDienstantritt | .stmkDienstpruefung => .offen
   | .kovgKrankengeld | .kovgRuhen => .offen
   | .campVerzeichnisSbg | .campWohnmobilSbg | .campAltbestandSbg | .campMobilheimAnteilSbg => .offen
@@ -2454,6 +2457,13 @@ theorem dauer_passt_pacht_und_fruehkarenz :
     (dauer .noeFruehkarenz).ab ⟨2027, 4, 15⟩ = ⟨2027, 6, 15⟩ ∧
     NOeLVBG.Sonderurlaub.absichtRechtzeitig argKalender ⟨2027, 6, 15⟩ ⟨2027, 4, 15⟩ = some .ja ∧
     NOeLVBG.Sonderurlaub.absichtRechtzeitig argKalender ⟨2027, 6, 15⟩ ⟨2027, 4, 16⟩ = some .nein := by decide +kernel
+
+/-- Landpacht nach Kündigung, Übergabsauftrag oder Klage (§ 10 Abs 1 Z 2 LPachtG): Zustellung am 1. März 2027, der 15. März ist
+    rechtzeitig, der 16. März nicht. -/
+theorem dauer_passt_pacht_nach_kuendigung :
+    (dauer .landpachtNachKuendigung).ab ⟨2027, 3, 1⟩ = ⟨2027, 3, 15⟩ ∧
+    LPachtG.antragZ2 (.handlung .keine) ⟨2027, 3, 1⟩ ⟨2027, 3, 15⟩ = .ja ∧
+    LPachtG.antragZ2 (.handlung .keine) ⟨2027, 3, 1⟩ ⟨2027, 3, 16⟩ = .nein := by decide +kernel
 
 /-! ## Ein Beispiel je Lebensbereich -/
 

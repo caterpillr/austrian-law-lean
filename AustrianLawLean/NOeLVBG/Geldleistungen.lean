@@ -234,21 +234,39 @@ def wirksamerEintritt (frueher : Option Verhinderung) (neu : Verhinderung) : Nat
 
 /-- § 25 Abs 4: Ruht die pauschalierte Mehrdienstleistungsentschädigung am `tag`? Eine frühere Verhinderung „nur Erhaltung“, die vor
 dem 6. 1. 2026 begann, war damals kein Grund und beginnt keine Kette (Lesart). `none` bei einem Dienstunfall (§ 40 gilt sinngemäß,
-hier nicht modelliert). -/
+hier nicht modelliert) und für Tage vor 2015 (ältere Fassungen nicht gelesen). -/
 def ruht (frueher : Option Verhinderung) (v : Verhinderung) (tag : Nat) : Option Bool :=
-  if v.dienstunfall then none
+  if v.dienstunfall || decide (tag < Datum.toTag seit2015) then none
   else if v.nurErhaltung && decide (tag < Datum.toTag ⟨2026, 1, 6⟩) then some false
   else
     let frueher := frueher.filter (fun f => !(f.nurErhaltung && decide (f.eintritt < Datum.toTag ⟨2026, 1, 6⟩)))
     some (decide (v.eintritt ≤ tag) && decide (wirksamerEintritt frueher v + 28 ≤ tag) && decide (tag < v.wiederantritt))
 
-example : ruht none ⟨1000, 1100, false, false⟩ 1027 = some false := rfl
-example : ruht none ⟨1000, 1100, false, false⟩ 1028 = some true := rfl
-example : ruht none ⟨1000, 1100, false, false⟩ 1100 = some false := rfl
-example : ruht (some ⟨900, 972, false, false⟩) ⟨1000, 1100, false, false⟩ 1000 = some true := rfl
-example : ruht (some ⟨900, 971, false, false⟩) ⟨1000, 1100, false, false⟩ 1000 = some false := rfl
-example : ruht none ⟨1000, 1100, true, false⟩ 1050 = none := rfl
-example : ruht none ⟨1000, 1100, false, true⟩ 1050 = some false := by decide +kernel
+/-- Beispieltag 1. Jänner 2027 als Tageszahl. -/
+def ruhtBasis : Nat := Datum.toTag ⟨2027, 1, 1⟩
+
+example : ruht none ⟨(ruhtBasis + 1000), (ruhtBasis + 1100), false, false⟩ (ruhtBasis + 1027) = some false := by decide +kernel
+example : ruht none ⟨(ruhtBasis + 1000), (ruhtBasis + 1100), false, false⟩ (ruhtBasis + 1028) = some true := by decide +kernel
+example : ruht none ⟨(ruhtBasis + 1000), (ruhtBasis + 1100), false, false⟩ (ruhtBasis + 1100) = some false := by decide +kernel
+example : ruht (some ⟨(ruhtBasis + 900), (ruhtBasis + 972), false, false⟩) ⟨(ruhtBasis + 1000), (ruhtBasis + 1100), false, false⟩ (ruhtBasis + 1000) = some true := by decide +kernel
+example : ruht (some ⟨(ruhtBasis + 900), (ruhtBasis + 971), false, false⟩) ⟨(ruhtBasis + 1000), (ruhtBasis + 1100), false, false⟩ (ruhtBasis + 1000) = some false := by decide +kernel
+example : ruht none ⟨(ruhtBasis + 1000), (ruhtBasis + 1100), true, false⟩ (ruhtBasis + 1050) = none := by decide +kernel
+example : ruht none ⟨Datum.toTag ⟨2025, 10, 1⟩, Datum.toTag ⟨2025, 12, 31⟩, false, true⟩ (Datum.toTag ⟨2025, 11, 20⟩) = some false := by decide +kernel
+example : ruht none ⟨Datum.toTag ⟨2014, 11, 1⟩, Datum.toTag ⟨2015, 3, 1⟩, false, false⟩ (Datum.toTag ⟨2014, 12, 31⟩) = none := by decide +kernel
+/-- Grenztage: Die Erhaltungskur zählt erst ab dem 6. 1. 2026, eine frühere beginnt auch keine Kette; eine Krankheit zählt schon davor. Vor
+2015 keine Antwort. -/
+example : ruht none ⟨Datum.toTag ⟨2025, 11, 1⟩, Datum.toTag ⟨2026, 3, 1⟩, false, true⟩ (Datum.toTag ⟨2026, 1, 5⟩) = some false ∧
+    ruht none ⟨Datum.toTag ⟨2025, 11, 1⟩, Datum.toTag ⟨2026, 3, 1⟩, false, true⟩ (Datum.toTag ⟨2026, 1, 6⟩) = some true ∧
+    ruht none ⟨Datum.toTag ⟨2025, 11, 1⟩, Datum.toTag ⟨2026, 3, 1⟩, false, false⟩ (Datum.toTag ⟨2026, 1, 5⟩) = some true := by
+  decide +kernel
+example : ruht (some ⟨Datum.toTag ⟨2026, 1, 5⟩, Datum.toTag ⟨2026, 1, 31⟩, false, true⟩)
+      ⟨Datum.toTag ⟨2026, 2, 10⟩, Datum.toTag ⟨2026, 4, 1⟩, false, false⟩ (Datum.toTag ⟨2026, 2, 10⟩) = some false ∧
+    ruht (some ⟨Datum.toTag ⟨2026, 1, 6⟩, Datum.toTag ⟨2026, 1, 31⟩, false, true⟩)
+      ⟨Datum.toTag ⟨2026, 2, 10⟩, Datum.toTag ⟨2026, 4, 1⟩, false, false⟩ (Datum.toTag ⟨2026, 2, 10⟩) = some true ∧
+    ruht (some ⟨Datum.toTag ⟨2025, 12, 1⟩, Datum.toTag ⟨2025, 12, 31⟩, false, false⟩)
+      ⟨Datum.toTag ⟨2026, 1, 10⟩, Datum.toTag ⟨2026, 3, 1⟩, false, false⟩ (Datum.toTag ⟨2026, 1, 15⟩) = some true ∧
+    ruht none ⟨Datum.toTag ⟨2014, 11, 1⟩, Datum.toTag ⟨2015, 3, 1⟩, false, false⟩ (Datum.toTag ⟨2015, 1, 1⟩) = some true := by
+  decide +kernel
 -- Eine Erhaltungskur vom Dezember 2025 beginnt keine Kette.
 example : ruht (some ⟨Datum.toTag ⟨2025, 12, 1⟩, Datum.toTag ⟨2025, 12, 31⟩, false, true⟩)
     ⟨Datum.toTag ⟨2026, 1, 10⟩, Datum.toTag ⟨2026, 3, 1⟩, false, false⟩ (Datum.toTag ⟨2026, 1, 15⟩) = some false := by decide +kernel

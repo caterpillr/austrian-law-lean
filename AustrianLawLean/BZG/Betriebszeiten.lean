@@ -19,7 +19,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abfrage im RIS (28. 12. 2026, „Sonn- und Feiertags-Betriebszeitengesetz“, Rechtssätze zu §§ 2 und 4): 12 Einträge
+Abfrage im RIS (28. 12. 2026, ‚Sonn- und Feiertags-Betriebszeitengesetz‘, Rechtssätze zu §§ 2 und 4): 12 Einträge
 (Rechtssätze, Hinweise und Einträge ohne Rechtssatz) aus weniger Entscheidungen. Verwendet oder gesichtet:
 * **VwGH 1992-05-25, 92/18/0155** (ECLI:AT:VWGH:1992:1992180155.X01; RS, Ausübung außerhalb der Betriebsstätte): Nach § 2 Abs 1 Z 4 lit b darf der
   Gewerbetreibende außerhalb der Betriebsstätte nur persönliche Tätigkeiten ausüben, die für unbeteiligte Dritte nicht als

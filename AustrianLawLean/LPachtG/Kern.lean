@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.Fristende
+import AustrianLawLean.Grundlagen.HemmungFruehjahr2020
 
 /-!
 # Landpachtgesetz: Richtpachtzeiten, Verlängerung der Pacht, Antragsfristen und Pachtzins (§§ 5 bis 7, 10, 11, 17 LPachtG)
@@ -52,9 +53,15 @@ Die Fassung des § 12 (`NOR40204980`, 1. August 2018) ist nicht modelliert. Rech
   nur Nummer 2 (tatsächliche Dauer erreicht) übrig bleibt. Für einen einmal verlängerten Altvertrag mit erreichter Richtpachtzeit ist die weitere
   Verlängerung darum `nein`.
 * **Zählweise der Frist (§ 10 Abs 1 Z 1).** „Spätestens zwei Monate vor dem Ablauf der Vertragsdauer“: Annahme des Modells ist die
-  Kalenderrechnung, gleicher Tag zwei Monate früher; fehlt der Tag im Zielmonat, dessen letzter Tag. Der Text regelt die Zählweise nicht, das Modell nennt sie als Annahme. Ob ein Wochenend- oder Feiertagsende
-  verschoben wird, sagt der Text nicht; das Ende ist darum `offen` zwischen dem rechnerischen Tag und dem vorangehenden Werktag
-  (`Fristfunktion.rueckwaerts`).
+  Kalenderrechnung, gleicher Tag zwei Monate früher; fehlt der Tag im Zielmonat, dessen letzter Tag. Endet die Pacht am Monatsletzten, ist
+  nach einer zweiten Zählweise (Monatsletzter zu Monatsletztem) auch noch der Letzte des zweiten Monats davor rechtzeitig; dazwischen ist das
+  Ergebnis `offen` (Ende 30. September: 30. Juli sicher, 31. Juli offen). Der Text regelt die Zählweise nicht. Ob ein Wochenend- oder
+  Feiertagsende verschoben wird, sagt der Text auch nicht; das Ende ist darum `offen` zwischen dem rechnerischen Tag und dem vorangehenden
+  Werktag (`Fristfunktion.rueckwaerts`).
+* **Frühjahr 2020 (§ 2 1. COVID-19-Justiz-Begleitgesetz).** Die Zeit vom 22. März bis 30. April 2020 wird in Fristen für Anträge bei Gericht
+  nicht eingerechnet (`Grundlagen.HemmungFruehjahr2020`). Für die 14 Tage nach Z 2 ist offen, ob ein Antrag nach dem ungehemmten und bis zum
+  gehemmten Ende noch rechtzeitig ist. Für die rückwärts gerechnete Frist der Z 1 sagt der Text nicht, ob und in welche Richtung sie sich
+  verschiebt; ein Ergebnis steht nur, wenn es um 40 Tage in beide Richtungen gleich bleibt, sonst `offen`.
 * **Vorwärts berechnete Frist (§ 10 Abs 1 Z 2).** „innerhalb von 14 Tagen nach der Zustellung“: der Tag der Zustellung zählt nicht mit; das
   Ende ist der 14. Tag danach (Annahme). Die Verschiebung ist ein Parameter (`Fristfunktion`), keine feste Regel.
 * **„insbesondere dann nicht“ (§ 6 Abs 2 Satz 2).** Liegt ein Fall der Z 1 bis 5 vor, überwiegen die Interessen des Pächters nach dem
@@ -76,6 +83,7 @@ Die Fassung des § 12 (`NOR40204980`, 1. August 2018) ist nicht modelliert. Rech
 
 * **Die Sperre wirkt, wo die Befristung die Richtpachtzeit erreicht.** Ein Vertrag, der auf die Richtpachtzeit befristet ist, kann nicht mehr
   verlängert werden (§ 6 Abs 3). Für eine kürzere Befristung bleibt die Verlängerung in der Abwägung offen; das Modell entscheidet sie nicht.
+* **Am Monatsletzten gibt es zwei Zählweisen.** Für ein Vertragsende am 30. September ist der 31. Juli offen (`landpacht_antrag_monatsletzter`).
 * **Der Antrag muss spätestens zwei Monate vor dem Ablauf gestellt sein.** Für das Vertragsende 31. März 2027 liegt die Grenze beim
   30. Jänner 2027 (Samstag); am Sonntag, dem 31. Jänner, ist es offen, am 1. Februar zu spät (`antragZ1`, Beispiel).
 * **Altverträge verlieren die Befristungssperre, nicht die Sperre nach Abs 4.** Für einen einmal verlängerten Altvertrag mit erreichter
@@ -102,7 +110,7 @@ Die Fassung des § 12 (`NOR40204980`, 1. August 2018) ist nicht modelliert. Rech
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 5, 6 Abs 3 und 4, 7, 10 Abs 1, 11 Abs 1, 17 Abs 1 LPachtG, OGH 7 Ob 565/76 | `richtpacht_beispiele`, `befristungsperre_gleich`, `antrag_zwei_monate`, `pachtzins_anpassung`
+-- Modultabelle: §§ 5, 6 Abs 3 und 4, 7, 10 Abs 1, 11 Abs 1, 17 Abs 1 LPachtG, OGH 7 Ob 565/76 | `richtpacht_beispiele`, `befristungsperre_gleich`, `landpacht_zwei_monate`, `landpacht_antrag_monatsletzter`, `landpacht_antrag_fruehjahr_2020`, `pachtzins_anpassung`
 
 namespace AustrianLawLean.LPachtG
 
@@ -202,11 +210,25 @@ def zweiMonateVor (e : Datum) : Datum :=
   let m := gm % 12 + 1
   ⟨j, m, min e.tag (Datum.tageImMonat j m)⟩
 
+/-- Die zweite Zählweise am Monatsende: Endet die Pacht am Monatsletzten, der Letzte des zweiten Monats davor; sonst wie `zweiMonateVor`. -/
+def zweiMonateVorSpaet (e : Datum) : Datum :=
+  let z := zweiMonateVor e
+  if e.tag == Datum.tageImMonat e.jahr e.monat then ⟨z.jahr, z.monat, Datum.tageImMonat z.jahr z.monat⟩ else z
+
+/-- Kann die Hemmung vom 22. März bis 30. April 2020 die rückwärts gerechnete Frist berühren? Ja, wenn die Pacht am 22. März 2020 noch nicht
+    abgelaufen war und die Frist höchstens 40 Tage nach dem 30. April endet. -/
+def hemmungMoeglichZ1 (ablauf : Datum) : Bool :=
+  Datum.le ⟨2020, 3, 22⟩ ablauf && Datum.le (zweiMonateVor ablauf) ⟨2020, 6, 9⟩
+
 /-- Das Ende des Antrags nach § 10 Abs 1 Z 1: rückwärts vom zweiten Monat vor dem Ablauf (`Fristfunktion.rueckwaerts`; offen zwischen dem
-    rechnerischen Tag und dem vorangehenden Werktag). Vor dem Jahr 2000 nicht gerechnet (`none`). -/
+    rechnerischen Tag und dem vorangehenden Werktag, am Monatsletzten bis zum Letzten des Zielmonats). Im Frühjahr 2020 in beide Richtungen
+    um die 40 nicht eingerechneten Tage offen (§ 2 1. COVID-19-JuBG). Vor dem Jahr 2000 nicht gerechnet (`none`). -/
 def fristZ1 (ablauf : Datum) : Option Ende :=
   if ablauf.jahr < 2000 then none
-  else some (Fristfunktion.rueckwaerts.ende (argKalender) (Datum.toTag (zweiMonateVor ablauf)))
+  else
+    let frueh := (Fristfunktion.rueckwaerts.ende (argKalender) (Datum.toTag (zweiMonateVor ablauf))).frueh
+    let spaet := (Fristfunktion.rueckwaerts.ende (argKalender) (Datum.toTag (zweiMonateVorSpaet ablauf))).spaet
+    some (if hemmungMoeglichZ1 ablauf then Ende.aus (frueh - 40) (spaet + 40) else Ende.aus frueh spaet)
 
 /-- Ist der Antrag nach § 10 Abs 1 Z 1 rechtzeitig? `offen`, wo das Modell nicht rechnet (vor 2000). -/
 def antragZ1 (ablauf antrag : Datum) : Wertung :=
@@ -215,10 +237,16 @@ def antragZ1 (ablauf antrag : Datum) : Wertung :=
   | some e => if antrag.jahr < 2000 then .offen else e.rechtzeitig (Datum.toTag antrag)
 
 /-- § 10 Abs 1 Z 2: „innerhalb von 14 Tagen nach der Zustellung“. Das Ende ist der vierzehnte Tag nach der Zustellung (der Zustellungstag zählt
-    nicht; Annahme). Die Verschiebung ist ein Parameter `f` (Handlung mit einer Regel oder Zeitablauf). Vor dem Jahr 2000 nicht gerechnet. -/
+    nicht; Annahme). Die Verschiebung ist ein Parameter `f` (Handlung mit einer Regel oder Zeitablauf). Reicht die Frist in die Zeit vom
+    22. März bis 30. April 2020, liegt das späteste Ende um die nach § 2 1. COVID-19-JuBG nicht eingerechneten Tage später; dazwischen offen.
+    Vor dem Jahr 2000 nicht gerechnet. -/
 def fristZ2 (f : Fristfunktion) (zustellung : Datum) : Option Ende :=
   if zustellung.jahr < 2000 then none
-  else some (f.ende (argKalender) (Datum.toTag (Datum.plusTage zustellung 14)))
+  else
+    let letzter := Datum.toTag (Datum.plusTage zustellung 14)
+    let basis := f.ende (argKalender) letzter
+    let n := AustrianLawLean.Grundlagen.HemmungFruehjahr2020.tageMit .zivilrecht argKalender false true (Datum.toTag zustellung) letzter
+    some (if n == 0 then basis else Ende.aus basis.frueh (f.ende (argKalender) (letzter + n)).spaet)
 
 /-- Ist der Antrag nach § 10 Abs 1 Z 2 rechtzeitig? `offen`, wo das Modell nicht rechnet. -/
 def antragZ2 (f : Fristfunktion) (zustellung antrag : Datum) : Wertung :=
@@ -274,7 +302,7 @@ theorem befristungsperre_gleich :
   decide
 
 /-- Zählweise an Grenzfällen (Annahme, siehe Kopf): Der Stichtag ist der gleiche Tag zwei Monate früher; im Zielmonat ohne diesen Tag der letzte. -/
-theorem antrag_zwei_monate :
+theorem landpacht_zwei_monate :
     zweiMonateVor ⟨2027, 3, 31⟩ = ⟨2027, 1, 31⟩ ∧
     zweiMonateVor ⟨2027, 4, 30⟩ = ⟨2027, 2, 28⟩ ∧
     zweiMonateVor ⟨2027, 2, 15⟩ = ⟨2026, 12, 15⟩ := by
@@ -283,7 +311,7 @@ theorem antrag_zwei_monate :
 /-- Der Antrag zu einem Vertragsende am 31. März 2027: Am Samstag, 30. Jänner, ist er rechtzeitig (`ja`), am Sonntag, 31. Jänner, `offen`,
     am 1. Februar `nein`. Zustellung am Sonntag, 10. Jänner 2027: ohne Verschiebung (`keine`) ist ein Antrag am 25. Jänner zu spät; mit
     Art 5 EuFrÜb als Parameter rückt das Ende auf den 25. Jänner und der Antrag ist rechtzeitig. Vor 2000 liefert das Modell `offen`. -/
-theorem antrag_beispiele :
+theorem landpacht_antrag_beispiele :
     antragZ1 ⟨2027, 3, 31⟩ ⟨2027, 1, 30⟩ = .ja ∧
     antragZ1 ⟨2027, 3, 31⟩ ⟨2027, 1, 31⟩ = .offen ∧
     antragZ1 ⟨2027, 3, 31⟩ ⟨2027, 2, 1⟩ = .nein ∧
@@ -292,8 +320,49 @@ theorem antrag_beispiele :
     antragZ1 ⟨1999, 3, 31⟩ ⟨1999, 1, 30⟩ = .offen := by
   decide
 
+/-- Am Monatsletzten: Ende 30. September 2026 (30. Juli sicher, 31. Juli offen, 1. August zu spät), 28. Februar 2027 (28. Dezember 2026
+    sicher, bis 31. Dezember offen), 29. Februar 2028 (29. Dezember 2027 sicher, danach offen bis 31. Dezember). Mitten im Monat, Ende
+    15. September 2026: 15. Juli sicher, 16. Juli zu spät. -/
+theorem landpacht_antrag_monatsletzter :
+    antragZ1 ⟨2026, 9, 30⟩ ⟨2026, 7, 30⟩ = .ja ∧ antragZ1 ⟨2026, 9, 30⟩ ⟨2026, 7, 31⟩ = .offen ∧
+    antragZ1 ⟨2026, 9, 30⟩ ⟨2026, 8, 1⟩ = .nein ∧
+    antragZ1 ⟨2027, 2, 28⟩ ⟨2026, 12, 28⟩ = .ja ∧ antragZ1 ⟨2027, 2, 28⟩ ⟨2026, 12, 31⟩ = .offen ∧
+    antragZ1 ⟨2027, 2, 28⟩ ⟨2027, 1, 1⟩ = .nein ∧
+    antragZ1 ⟨2028, 2, 29⟩ ⟨2027, 12, 29⟩ = .ja ∧ antragZ1 ⟨2028, 2, 29⟩ ⟨2027, 12, 30⟩ = .offen ∧
+    antragZ1 ⟨2028, 2, 29⟩ ⟨2028, 1, 1⟩ = .nein ∧
+    antragZ1 ⟨2026, 9, 15⟩ ⟨2026, 7, 15⟩ = .ja ∧ antragZ1 ⟨2026, 9, 15⟩ ⟨2026, 7, 16⟩ = .nein := by
+  decide +kernel
+
+/-- Frühjahr 2020: Zustellung am 10. März 2020 (14 Tage bis 24. März): Am 24. März sicher rechtzeitig, am 25. März offen, am 5. Mai zu
+    spät. Ein Vertragsende am 30. Juni 2020 lässt den Antrag am 30. April 2020 offen. -/
+theorem landpacht_antrag_fruehjahr_2020 :
+    antragZ2 (.handlung .zivilrecht) ⟨2020, 3, 10⟩ ⟨2020, 3, 24⟩ = .ja ∧
+    antragZ2 (.handlung .zivilrecht) ⟨2020, 3, 10⟩ ⟨2020, 3, 25⟩ = .offen ∧
+    antragZ2 (.handlung .zivilrecht) ⟨2020, 3, 10⟩ ⟨2020, 5, 5⟩ = .nein ∧
+    antragZ1 ⟨2020, 6, 30⟩ ⟨2020, 4, 30⟩ = .offen := by
+  decide +kernel
+
+/-- Die Grenzen der Rechnung: ab dem Jahr 2000; die Hemmung des Frühjahrs 2020 kommt für ein Pachtende vom 22. März bis 9. August 2020 in
+    Betracht. -/
+theorem landpacht_grenzen :
+    fristZ1 ⟨1999, 12, 31⟩ = none ∧ (fristZ1 ⟨2000, 1, 31⟩).isSome = true ∧
+    fristZ2 (.handlung .keine) ⟨1999, 12, 31⟩ = none ∧ (fristZ2 (.handlung .keine) ⟨2000, 1, 1⟩).isSome = true ∧
+    antragZ1 ⟨2000, 3, 31⟩ ⟨1999, 12, 30⟩ = .offen ∧ antragZ1 ⟨2000, 3, 31⟩ ⟨2000, 1, 28⟩ = .ja ∧
+    hemmungMoeglichZ1 ⟨2020, 3, 21⟩ = false ∧ hemmungMoeglichZ1 ⟨2020, 3, 22⟩ = true ∧
+    hemmungMoeglichZ1 ⟨2020, 8, 9⟩ = true ∧ hemmungMoeglichZ1 ⟨2020, 8, 10⟩ = false := by
+  decide +kernel
+
+/-- Vierzig Tage in beide Richtungen: Pachtende 30. Juni 2020 (zwei Monate davor: 30. April). Bis zum 21. März sicher rechtzeitig, ab dem
+    22. März offen, nach dem 9. Juni zu spät. Zustellung am 7. März 2020 (14. Tag ein Samstag): am 25. März noch offen. -/
+theorem landpacht_hemmung_grenzen :
+    antragZ1 ⟨2020, 6, 30⟩ ⟨2020, 3, 21⟩ = .ja ∧ antragZ1 ⟨2020, 6, 30⟩ ⟨2020, 3, 22⟩ = .offen ∧
+    antragZ1 ⟨2020, 6, 30⟩ ⟨2020, 6, 9⟩ = .offen ∧ antragZ1 ⟨2020, 6, 30⟩ ⟨2020, 6, 10⟩ = .nein ∧
+    antragZ2 (.handlung .zivilrecht) ⟨2020, 3, 7⟩ ⟨2020, 3, 25⟩ = .offen ∧
+    antragZ2 (.handlung .zivilrecht) ⟨2020, 4, 29⟩ ⟨2020, 5, 14⟩ = .offen := by
+  decide +kernel
+
 /-- Ohne Antrag ist die Anpassung für jede Eingabe `nein`. -/
-theorem ohne_antrag_nein (p : Pachtzins) (h : p.antrag = false) : anpassungVoraussetzung p = .nein := by
+theorem landpacht_ohne_antrag_nein (p : Pachtzins) (h : p.antrag = false) : anpassungVoraussetzung p = .nein := by
   unfold anpassungVoraussetzung
   simp [h]
 

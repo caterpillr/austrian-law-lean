@@ -80,7 +80,7 @@ Niederösterreich‘ samt Stichwort (Vorrückung 0, Sonderurlaub 1 je Gericht, b
 * § 31 Abs 1 bis 5 (Einstufung bei Überstellung: Eingaben bzw. Stichtag).
 -/
 
--- Modultabelle: §§ 23 Abs 3, 29, 30, 31 Abs 6 bis 8 NÖ LVBG (Vorrückung, Höchststufenzulage, Ergänzungszulage) | `stufe_monoton`, `termin_nach_vortag`
+-- Modultabelle: §§ 23 Abs 3, 29, 30, 31 Abs 6 bis 8 NÖ LVBG (Vorrückung, Höchststufenzulage, Ergänzungszulage) | `noe_stufe_monoton`, `termin_nach_vortag`
 
 namespace AustrianLawLean.NOeLVBG.Vorrueckung
 
@@ -102,14 +102,14 @@ def stufeNachJahren (stufeNull : Bool) (jahre : Nat) : Nat :=
 def stufe (stufeNull : Bool) (hoechst jahre : Nat) : Nat := min (stufeNachJahren stufeNull jahre) hoechst
 
 /-- Mehr berücksichtigte Jahre ergeben nie eine niedrigere Stufe. -/
-theorem stufe_monoton (n : Bool) (h : Nat) {a b : Nat} (hab : a ≤ b) : stufe n h a ≤ stufe n h b := by
+theorem noe_stufe_monoton (n : Bool) (h : Nat) {a b : Nat} (hab : a ≤ b) : stufe n h a ≤ stufe n h b := by
   unfold stufe stufeNachJahren
   cases n <;> simp <;> split <;> split <;> omega
 
 example : stufe true 20 2 = 0 ∧ stufe true 20 3 = 1 ∧ stufe true 20 4 = 1 ∧ stufe true 20 5 = 2 := by decide
 example : stufe false 20 0 = 1 ∧ stufe false 20 4 = 1 ∧ stufe false 20 5 = 2 ∧ stufe false 20 7 = 3 := by decide
 example : stufe true 4 40 = 4 := by decide
-example : stufe true 20 3 ≤ stufe true 20 11 := stufe_monoton _ _ (by decide)
+example : stufe true 20 3 ≤ stufe true 20 11 := noe_stufe_monoton _ _ (by decide)
 
 /-- § 29 Abs 3: Der Tag der Vorrückung zum maßgebenden Zeitpunkt `d`. `none` vor dem Geltungsbeginn. -/
 def vorrueckungsTermin (d : Datum) : Option Datum :=

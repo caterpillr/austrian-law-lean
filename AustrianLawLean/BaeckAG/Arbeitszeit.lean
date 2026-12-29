@@ -24,7 +24,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abfrage im RIS (28. 12. 2026, „Bäckereiarbeiter/innengesetz“): kein Rechtssatz zu diesem Gesetz (Vwgh, Lvwg, Vfgh).
+Abfrage im RIS (28. 12. 2026, ‚Bäckereiarbeiter/innengesetz‘): kein Rechtssatz zu diesem Gesetz (Vwgh, Lvwg, Vfgh).
 Die Lesarten unten sind eigene Lesarten, keine Rechtsprechung.
 
 ## Geltungsbeginn
@@ -75,9 +75,9 @@ namespace AustrianLawLean.BaeckAG
 
 open AustrianLawLean.Grundlagen
 
-/-- Tagesgrenze nach § 2 Abs 1 (8 Stunden). Neun Stunden (`neunStunden`) durch Kollektivvertrag nach § 2 Abs 2 oder 3, oder kraft
+/-- Normale Tagesgrenze nach § 2 Abs 1 (8 Stunden). Neun Stunden (`neunStunden`) durch Kollektivvertrag nach § 2 Abs 2 oder 3, oder kraft
     Gesetzes bei mehrschichtiger Arbeitsweise (Abs 5; nicht für Jugendliche). Die bis zu zwölf Stunden aus Anlass des
-    Schichtwechsels sind nicht modelliert. -/
+    Schichtwechsels (Abs 5 Satz 2) und die Ausnahmen des § 3 Abs 2 sind nicht modelliert. -/
 def tagesgrenzeMin (neunStunden : Bool) : Nat := if neunStunden then 540 else 480
 
 /-- Tagesarbeitszeit mit Überstunden nach § 3 Abs 1 (erhöhter Arbeitsbedarf, nicht geprüft): die Grenze plus zwei Stunden,
@@ -108,7 +108,8 @@ def nachtNach8a (minuteAmTag : Nat) : Bool := 1320 ≤ minuteAmTag ∨ minuteAmT
 /-- Nacht nach § 8b Abs 2 Z 1 (nur für die Untersuchungsansprüche): 22 bis 6 Uhr. -/
 def nachtNach8b (minuteAmTag : Nat) : Bool := 1320 ≤ minuteAmTag ∨ minuteAmTag < 360
 
-/-- Nachtarbeitnehmer/in nach § 8a Abs 2 (ohne abweichenden Kollektivvertrag): `regelmaessig` oder `naechte`, die Anzahl der
+/-- Nachtarbeitnehmer/in nach § 8a Abs 2 (ohne abweichenden Kollektivvertrag): `regelmaessig` (regelmäßig während der Nacht mindestens
+    drei Stunden Arbeit; der Schlussteil gilt auch für Z 1) oder `naechte`, die Anzahl der
     Nächte im Kalenderjahr mit mindestens drei Stunden Arbeit während der Nacht (Eingaben), mindestens 48. -/
 def istNachtarbeitnehmer (regelmaessig : Bool) (naechte : Nat) : Bool := regelmaessig || 48 ≤ naechte
 
