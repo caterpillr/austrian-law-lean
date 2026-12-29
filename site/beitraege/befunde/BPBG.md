@@ -1,0 +1,2 @@
+## Neu, noch nicht eingeordnet
+- **Bücher: Fünf Prozent Rabatt sind erlaubt, mehr nur mit „Lagerabverkauf“.** Dafür muss der Mindestpreis vor mehr als 24 Monaten zum ersten Mal bekannt gemacht worden sein und die Lieferung länger als sechs Monate zurückliegen. Beides muss der Händler nachweisen (§ 7 Abs 1, 3 und 4 Buchpreisbindungsgesetz 2023). Für Bibliotheken, Hörerscheine und Mängelexemplare gibt es eigene Ausnahmen.

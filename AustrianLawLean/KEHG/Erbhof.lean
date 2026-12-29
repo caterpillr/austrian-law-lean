@@ -80,9 +80,9 @@ Bezug zu § 2 und § 21 stehen unten.
 **Rechtsprechung:** OGH 6 Ob 24/99v, RS0111735 (ECLI:AT:OGH0002:1999:RS0111735): Mit der Untergrenze von fünf Hektar liegt ein Erbhof vor, ohne dass es auf
 einen erzielbaren Ertrag ankäme. Der Rechtssatz betrifft den Betrieb ab fünf Hektar, und die Obergrenze des Ertrags ist in der damaligen Fassung dieselbe.
 
-**Modell:** `istErbhof` verlangt beides: die Fläche (500 Ar) und die Ertragsgrenze. Folgt man dem Rechtssatz, wäre die Ertragsgrenze ohne Wirkung und das
-Modell gäbe für einen Betrieb von fünf Hektar mit zu hohem Ertrag ein zu enges `nein`. Der Wortlaut spricht für die Grenze. Offen, ob der Rechtssatz auch
-die Obergrenze meint; das ist nicht gelesen.
+**Modell:** `istErbhof` folgt dem Wortlaut und verlangt beides: die Fläche (500 Ar) und die Ertragsgrenze. `istErbhofW` gibt für einen Betrieb ab fünf
+Hektar mit höherem Ertrag `offen` (Beispiel unten), weil der Rechtssatz auf den Ertrag nicht abstellt. Ob er auch die Obergrenze meint, sagt er nicht; die
+Entscheidungstexte sind nicht gelesen.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -100,13 +100,17 @@ def flaecheReicht (flaecheAr : Nat) : Bool := 500 ≤ flaecheAr
 /-- Der Durchschnittsertrag übersteigt nicht das Sechsfache des zur Erhaltung einer fünfköpfigen Familie Erforderlichen (§ 2 Abs 1; Beträge in Cent). -/
 def ertragReicht (ertragCent bedarfCent : Int) : Bool := ertragCent ≤ 6 * bedarfCent
 
-/-- Erbhof nach § 2 Abs 1 Satz 1: Hofstelle, land- oder forstwirtschaftlicher Betrieb (Abs 2 zählt Obst- und Gemüsebau dazu), Fläche und Ertrag. -/
+/-- Erbhof nach dem Wortlaut des § 2 Abs 1 Satz 1 (den Rechtssatz zur Ertragsgrenze berücksichtigt erst `istErbhofW`): Hofstelle, land- oder forstwirtschaftlicher Betrieb (Abs 2 zählt Obst- und Gemüsebau dazu), Fläche und Ertrag. -/
 def istErbhof (hofstelle landForstlich : Bool) (flaecheAr : Nat) (ertragCent bedarfCent : Int) : Bool :=
   hofstelle && landForstlich && flaecheReicht flaecheAr && ertragReicht ertragCent bedarfCent
 
-/-- Ist es ein Erbhof (§ 2 Abs 1)? Die Fassung 2019 gilt für Erbfälle nach dem 31. Mai 2019 (§ 24 Abs 6), davor `offen`; `tod` ist der Todestag. -/
+/-- Ist es ein Erbhof (§ 2 Abs 1)? Die Fassung 2019 gilt für Erbfälle nach dem 31. Mai 2019 (§ 24 Abs 6), davor `offen`; `tod` ist der Todestag.
+    Übersteigt nur der Ertrag die Grenze, ist das Ergebnis `offen`: Nach RS0111735 kommt es ab fünf Hektar nicht auf den Ertrag an. -/
 def istErbhofW (tod : Datum) (hofstelle landForstlich : Bool) (flaecheAr : Nat) (ertragCent bedarfCent : Int) : Wertung :=
-  mitFassung tod (Wertung.ofBool (istErbhof hofstelle landForstlich flaecheAr ertragCent bedarfCent))
+  mitFassung tod
+    (if istErbhof hofstelle landForstlich flaecheAr ertragCent bedarfCent then .ja
+     else if hofstelle && landForstlich && flaecheReicht flaecheAr then .offen
+     else .nein)
 
 /-- Geltung für die gesetzliche Erbteilung (§ 1 Abs 1 und 3, § 24 Abs 2): Der Erbhof liegt in Kärnten, sich zur Übernahme bereit erklärt jemand, und der
     Verstorbene ist nach dem Inkrafttreten (1. 1. 1990) verstorben. Der Verstorbene muss allein oder gemeinsam mit Ehegatte, Elternteil oder Kind
@@ -158,6 +162,9 @@ example : istErbhof true true 499 600000 100000 = false := by decide
 example : istErbhof true false 800 100000 100000 = false := by decide
 example : istErbhofW ⟨2019, 5, 31⟩ true true 500 600000 100000 = .offen := by decide
 example : istErbhofW ⟨2026, 1, 1⟩ true true 500 600000 100000 = .ja := by decide
+/-- Fünf Hektar, aber ein Ertrag über der Grenze: nach dem Wortlaut kein Erbhof, mit RS0111735 `offen`. Unter fünf Hektar bleibt es bei `nein`. -/
+example : istErbhof true true 500 600001 100000 = false ∧ istErbhofW ⟨2026, 1, 1⟩ true true 500 600001 100000 = .offen := by decide
+example : istErbhofW ⟨2026, 1, 1⟩ true true 499 600000 100000 = .nein := by decide
 example : istErbhofW ⟨2018, 1, 1⟩ true true 1000 600000 100000 = .offen := by decide
 
 example : geltungsbereichW true true true true ⟨1990, 1, 1⟩ = .ja := by decide

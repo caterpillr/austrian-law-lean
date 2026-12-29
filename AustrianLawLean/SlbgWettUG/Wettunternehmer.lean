@@ -132,7 +132,7 @@ example : kreditNachweisGenuegt .totalisateurOderVermittler 100000 12 .ja .offen
 
 /-! ## § 19: Betriebszeiten der Wettannahmestelle -/
 
-/-- Beginn der Schließzeit in Minuten seit Mitternacht (00:00 bis 06:00 Uhr, § 19 Abs 1; 06:00 Uhr nicht erfasst, Lesart). -/
+/-- Ende der Schließzeit in Minuten seit Mitternacht (00:00 bis 06:00 Uhr, § 19 Abs 1; 06:00 Uhr nicht erfasst, Lesart). -/
 def schliesszeitEnde : Nat := 360
 
 /-- Muss die Wettannahmestelle zu einer Uhrzeit geschlossen sein (§ 19 Abs 1)? Außerhalb eines Gastgewerbebetriebs
@@ -166,7 +166,7 @@ def grossereignisOeffnung (grossereignis gastgewerbeZeitErlaubt : Wertung) (zeit
   else if grossereignisZusatzMinuten < minutenVorher ∨ grossereignisZusatzMinuten < minutenNachher then .nein
   else Wertung.und grossereignis gastgewerbeZeitErlaubt
 
-/-- Bei genau drei Stunden Zeitunterschied gilt die Befugnis nicht, bei vier Stunden schon, und nur innerhalb von 30 Minuten. -/
+/-- Bei genau drei Stunden Zeitunterschied gilt die Befugnis nicht, bei dreieinhalb Stunden schon, und nur innerhalb von 30 Minuten. -/
 theorem slbg_grossereignis_drei_und_vier_stunden :
     grossereignisOeffnung .ja .ja 180 30 30 = .nein ∧ grossereignisOeffnung .ja .ja 210 30 30 = .ja ∧
     grossereignisOeffnung .ja .ja 240 31 0 = .nein := by

@@ -68,7 +68,7 @@ die Übergangsfälle selbst sind nicht modelliert.
   (`karenzEndeSpaetestens`). Die Grenzen des § 15b gelten für den Karenzurlaub vor dem Aufschub, nicht für den aufgeschobenen Teil selbst.
 * **Aufschub (§ 15b Abs 1): Die Grenze hängt daran, ob auch der Vater aufschiebt.** Für ein Kind vom 1. März 2027 erlaubt eine Karenz, die am
   30. November 2028 (21. Monat) endet, den aufgeschobenen Teil. Schiebt auch der Vater auf, ist eine Karenz bis zum 31. August 2028
-  (18. Monat) `ja`, bis zum 30. November 2028 `offen`, danach `nein` (`aufschubZulaessig`, Beispiele). Die Lesart ist dieselbe wie beim
+  (18. Monat) `ja`, danach `nein` (`aufschubZeitlichMoeglich`, Beispiele). Die Lesart ist dieselbe wie beim
   Oö. Väter-Karenzgesetz.
 * **Teilzeit (§ 15f Abs 2 und 3):** Eine Herabsetzung um zwei Fünftel (16 von 40 Stunden) reicht; 15 Stunden nicht. Die Teilzeit endet am
   Ende des dritten Lebensjahres, wenn ein Karenzurlaub genommen wird (`teilzeitEnde`), sonst am Ende des vierten, jeweils ohne die
@@ -89,7 +89,7 @@ die Übergangsfälle selbst sind nicht modelliert.
 * § 13 (Entlassungsschutz, gerichtliche Zustimmung): nicht modelliert; § 13 Abs 5 nimmt Landes- und Gemeindebeamte aus.
 * § 14 (Weiterzahlung des Entgelts, Durchschnittsverdienst, einmalige Bezüge): nicht modelliert.
 * § 15 Abs 2 Z 2 (Gebührenurlaub, Krankheit vor dem Karenzbeginn) und § 15 Abs 5 (Verlängerung, Bekanntgabe): nicht gerechnet.
-* § 15a Abs 2 (gemeinsamer Monat: der Anspruch endet einen Monat früher): keine Eingabe. `aufschubZulaessig` und `karenzEndeSpaetestens`
+* § 15a Abs 2 (gemeinsamer Monat: der Anspruch endet einen Monat früher): keine Eingabe. `aufschubZeitlichMoeglich` und `karenzEndeSpaetestens`
   gelten nur ohne diesen Monat.
 * § 15 Abs 1 und 5 (Verlangen, Bekanntgabe): die Bekanntgabe der Dauer bis zum Ende der Frist nach § 4 Abs 1 ist nicht gerechnet.
   Versäumte Fristen: Der Karenzurlaub kann gewährt werden, sofern nicht zwingende dienstliche Gründe entgegenstehen; wie der Dienstgeber
@@ -104,7 +104,7 @@ die Übergangsfälle selbst sind nicht modelliert.
 * § 17 (Zuwiderhandlungen), § 19 (eigener Wirkungsbereich der Gemeinde), § 20 (umgesetzte Richtlinien): keine Rechtsfolge für die Rechnung.
 -/
 
--- Modultabelle: §§ 2, 4 Abs 1, 9 Abs 1, 15 Abs 3, 4, 6, 15b Abs 1, 15f Abs 2 und 3 NÖ MSchLG (Mutter, Karenz, Teilzeit), keine Entscheidung | `schutzEnde_beispiele`, `karenzEndeSpaetestens`, `aufschubZulaessig`
+-- Modultabelle: §§ 2, 4 Abs 1, 9 Abs 1, 15 Abs 3, 4, 6, 15b Abs 1, 15f Abs 2 und 3 NÖ MSchLG (Mutter, Karenz, Teilzeit), keine Entscheidung | `schutzEnde_beispiele`, `karenzEndeSpaetestens`, `aufschubZeitlichMoeglich`
 
 namespace AustrianLawLean.NoeMSchLG.Mutterschutz
 
@@ -171,21 +171,22 @@ def mindestdauerErfuellt (beginn ende : Datum) : Bool :=
 example : mindestdauerErfuellt ⟨2027, 3, 1⟩ ⟨2027, 4, 30⟩ = true ∧
     mindestdauerErfuellt ⟨2027, 3, 1⟩ ⟨2027, 4, 29⟩ = false := by decide +kernel
 
-/-- § 15b Abs 1: Der aufgeschobene Teil ist nach dem Karenzurlaub möglich, der am `karenzEndeTag` endete, wenn dieser spätestens mit
+/-- § 15b Abs 1, nur die zeitliche Voraussetzung („nur … wenn“: `ja` heißt nicht, dass der Aufschub schon zusteht):
+Der aufgeschobene Teil ist nach dem Karenzurlaub möglich, der am `karenzEndeTag` endete, wenn dieser spätestens mit
 dem 21. Monat endete (Z 1). Schiebt auch der Vater auf, gilt die Grenze des 18. Monats (Z 2). Lesart: Z 2 ersetzt für diesen Fall
 die spätere Grenze der Z 1, obwohl der Wortlaut beide ohne Rangfolge nennt; als bloße Alternative hätte Z 2 keinen Anwendungsfall.
 `offen` für Geburten vor dem 1. 1. 2015. -/
-def aufschubZulaessig (geburt karenzEndeTag : Datum) (vaterAuchAufschub : Bool) : Wertung.Wertung :=
+def aufschubZeitlichMoeglich (geburt karenzEndeTag : Datum) (vaterAuchAufschub : Bool) : Wertung.Wertung :=
   if Datum.lt geburt ⟨2015, 1, 1⟩ then .offen
   else if Datum.le karenzEndeTag (NOeVKG.Karenzurlaub.fristEnde geburt (if vaterAuchAufschub then 18 else 21)) then .ja
   else .nein
 
-example : aufschubZulaessig ⟨2027, 3, 1⟩ ⟨2028, 11, 30⟩ false = .ja ∧
-    aufschubZulaessig ⟨2027, 3, 1⟩ ⟨2028, 12, 1⟩ false = .nein := by decide +kernel
+example : aufschubZeitlichMoeglich ⟨2027, 3, 1⟩ ⟨2028, 11, 30⟩ false = .ja ∧
+    aufschubZeitlichMoeglich ⟨2027, 3, 1⟩ ⟨2028, 12, 1⟩ false = .nein := by decide +kernel
 
-example : aufschubZulaessig ⟨2027, 3, 1⟩ ⟨2028, 8, 31⟩ true = .ja ∧
-    aufschubZulaessig ⟨2027, 3, 1⟩ ⟨2028, 9, 30⟩ true = .nein ∧
-    aufschubZulaessig ⟨2027, 3, 1⟩ ⟨2028, 12, 1⟩ true = .nein := by decide +kernel
+example : aufschubZeitlichMoeglich ⟨2027, 3, 1⟩ ⟨2028, 8, 31⟩ true = .ja ∧
+    aufschubZeitlichMoeglich ⟨2027, 3, 1⟩ ⟨2028, 9, 30⟩ true = .nein ∧
+    aufschubZeitlichMoeglich ⟨2027, 3, 1⟩ ⟨2028, 12, 1⟩ true = .nein := by decide +kernel
 
 /-! ## Teilzeit (§ 15f Abs 2 und 3) -/
 

@@ -75,7 +75,7 @@ an Monatsenden; 28 Tage mit Ostermontag 29. 3. 2027. Erneut gelesen und ohne Wir
 | 10 Befund zum Antrag im Fenster | behoben: Satz und Befund nennen beide Grenzen |
 | 11 Antrag vor dem Fenster | behoben: während der Gültigkeit `nein` |
 | 12 Stichtag, COVID-19-Lesart | behoben |
-| 13 Beginn der Nachfrist | unverändert: die Lesart steht im Kopf |
+| 13 Beginn der Nachfrist | behoben: mehr als einen Monat nach dem Abschluss ist das Ergebnis `offen`, weil der Text keinen Beginn nennt |
 | 14 Meldefrist in § 10 Abs 5 | unter „Nicht modelliert“ genannt |
 | 15 `gbrg_wochenende_offen` | behoben: der Satz prüft `entscheidungRechtzeitigW` |
 | 16 ältere Fassung des § 3, Rechtssatz des VwGH | Köpfe berichtigt; die verkürzte Ausbildung bleibt davor vorsichtig offen |

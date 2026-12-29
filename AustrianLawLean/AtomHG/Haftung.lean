@@ -243,7 +243,7 @@ def ersatzBegrenzt (ereignis : Datum) (anspruch : Nat) : Begrenzung :=
 
 /-! ## § 6 Abs 1: Zehn Jahre nach Betriebsende -/
 
-/-- § 6 Abs 1 Satz 1: Die Haftpflichtversicherung ist mindestens bis zum Ablauf von zehn Jahren nach Beendigung des Betriebs
+/-- § 6 Abs 1 Satz 2: Die Haftpflichtversicherung ist mindestens bis zum Ablauf von zehn Jahren nach Beendigung des Betriebs
     aufrechtzuerhalten. Ob sich das Ende nach der Regel `r` verschiebt, ist offen: Ergebnis ist der rechnerische Tag, oder beide
     Tage, wenn sie verschieden sind. Vor dem 1. Jänner 2000 rechnet das Modell nicht: `none`. -/
 def nachhaftungEnde (r : Regel) (kal : Fristkalender) (betriebsEnde : Datum) : Option Ende :=

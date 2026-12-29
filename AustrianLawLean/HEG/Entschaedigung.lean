@@ -57,7 +57,8 @@ nicht.
   nicht mit (Annahme). Die Verschiebung ist eine Eingabe (`Regel`), weil der Text keine Verschiebungsregel nennt.
 * **Frühjahr 2020 bei § 37.** Die Anzeige ist keine Klage- oder Antragsfrist vor einem Gericht. Liegt die Frist im Zeitraum vom
   22. März bis 30. April 2020, ist das Ergebnis `offen`; das Modell rechnet die Hemmung nicht (Lesart, ob sie hier gilt).
-* **Rentenbeginn (§ 1 Abs 7 Satz 4).** Ob sich das Ende der zwei Jahre an einem Samstag, Sonntag oder Feiertag verschiebt, sagt der
+* **Rentenbeginn (§ 1 Abs 7 Satz 4).** Der Text sagt „frühestens mit Beginn des Kalendermonats nach dem Eintritt der Schädigung“. Das
+  Modell gibt deshalb bei rechtzeitigem Antrag nur den frühesten Monat an; ob die Rente nach § 204 ASVG später anfällt, rechnet es nicht. Ob sich das Ende der zwei Jahre an einem Samstag, Sonntag oder Feiertag verschiebt, sagt der
   Text nicht: Ein Antrag zwischen dem rechnerischen und dem verschobenen Tag ergibt `none`. Eine Hemmung im Frühjahr 2020 wird nicht
   angesetzt, weil die zwei Jahre nur den Beginn der Leistung bestimmen (Lesart).
 
@@ -107,8 +108,8 @@ modellierten Stellen. Ein Rechtssatz ist daher nicht belegt.
   (`erhoehung_grenze_heg`).
 * Die Anzeigefrist von zwei Wochen ist mit dem Kalender gerechnet; liegt sie in der Frühjahrszeit 2020, ist es offen
   (`anzeige_frist_heg`).
-* Der Rentenbeginn nach § 1 Abs 7 Satz 4 liegt im Kalendermonat nach der Schädigung, wenn der Antrag innerhalb von zwei Jahren kam,
-  sonst im Monat nach dem Antrag (`rentenbeginn_monat`).
+* Die Versehrtenrente fällt nach § 1 Abs 7 Satz 4 frühestens mit dem Kalendermonat nach der Schädigung an, wenn der Antrag innerhalb von
+  zwei Jahren kam, sonst mit dem Monat nach dem Antrag (`rentenbeginn_monat`).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -140,8 +141,8 @@ def rentenBemessung (anfall : Datum) (grundlage : Nat) : Option Nat :=
 def monatNach (d : Datum) : Nat × Nat :=
   if decide (d.monat = 12) then (d.jahr + 1, 1) else (d.jahr, d.monat + 1)
 
-/-- Beginn der Versehrtenrente nach § 1 Abs 7 Satz 4 (als Jahr und Monat): der Kalendermonat nach der Schädigung, wenn der Antrag
-    innerhalb von zwei Jahren nach der Schädigung gestellt ist; sonst der Kalendermonat nach der Antragstellung. `none`: Schädigung
+/-- Frühester Beginn der Versehrtenrente nach § 1 Abs 7 Satz 4 (als Jahr und Monat): der Kalendermonat nach der Schädigung, wenn der
+    Antrag innerhalb von zwei Jahren nach der Schädigung gestellt ist („frühestens“, ein späterer Anfall ist nicht gerechnet); sonst der Kalendermonat nach der Antragstellung. `none`: Schädigung
     vor dem 1. Juli 2016 (§ 13, HVG), oder der Antrag liegt nach dem rechnerischen Ende der zwei Jahre, aber nicht nach dem nach
     der Regel `r` verschobenen (Lesart, siehe Kopf). -/
 def rentenbeginnMonat (r : Regel) (kal : Fristkalender) (schaedigung antrag : Datum) : Option (Nat × Nat) :=
@@ -214,9 +215,9 @@ theorem mindest_2016 :
     rentenBemessung ⟨2017, 1, 1⟩ 1000000 = none := by
   decide
 
-/-- Rentenbeginn: Schädigung am 10. März 2017, Antrag am Freitag, 8. März 2019: Beginn im April 2017. Die zwei Jahre enden
+/-- Rentenbeginn: Schädigung am 10. März 2017, Antrag am Freitag, 8. März 2019: Beginn frühestens im April 2017. Die zwei Jahre enden
     rechnerisch am Sonntag, 10. März 2019; ein Antrag am Montag, 11. März, ist offen (`none`), einer am 12. März führt zum Beginn im
-    April 2019. Schädigung am 5. Dezember 2017, Antrag am 5. Dezember 2019: Beginn Jänner 2018. Schädigung vor dem 1. Juli 2016:
+    April 2019. Schädigung am 5. Dezember 2017, Antrag am 5. Dezember 2019: Beginn frühestens im Jänner 2018. Schädigung vor dem 1. Juli 2016:
     `none`. -/
 theorem rentenbeginn_monat :
     rentenbeginnMonat Regel.zivilrecht argKalender ⟨2017, 3, 10⟩ ⟨2019, 3, 8⟩ = some (2017, 4) ∧

@@ -19,7 +19,7 @@ Zitate (wörtlich, gekürzt mit …):
 * **„besteht … wenn“.** Die Bedingungen a bis g sind nach dem Wortlaut alle zu erfüllen; das Modell verknüpft sie mit „und“.
 * **Lit d, Ausnahme für Gewinnlinien.** Der Satz erlaubt Einsätze auf mehreren Gewinnlinien, wenn der Einsatz je Spiel
   den Höchsteinsatz nach lit a nicht übersteigt und der Höchstgewinn nach lit b nicht überschritten wird. Das Modell nimmt
-  „keine parallel laufenden Spiele“ als Eingabe, ohne die Ausnahme zu prüfen; sie ist unter ‚Nicht modelliert‘ genannt.
+  „keine parallel laufenden Spiele“ als Eingabe; wer sie beantwortet, berücksichtigt die Ausnahme (nicht berechnet).
 * **Lit g, Zeitpunkt.** „nach zwei Stunden ununterbrochener Spieldauer“: Ab 120 Minuten wird das nächste Spiel nicht mehr
   zugelassen (das laufende Spiel wird zu Ende gespielt). Das Modell rechnet die Dauer in ganzen Minuten.
 * **§ 15 Abs 3, „innerhalb einer Bandbreite von 85 % bis 95 %“.** Beide Grenzen gehören dazu; die Quote wird in
@@ -111,7 +111,8 @@ structure Spielverlauf where
   sekunden : Nat
   /-- Jedes Spiel wird vom Spieler gesondert ausgelöst (lit c, zweiter Teil; Eingabe). -/
   gesondertAusgeloest : Wertung
-  /-- Keine parallel laufenden Spiele auf einem Automaten (lit d, ohne die Ausnahme für Gewinnlinien). -/
+  /-- Lit d ist erfüllt: keine parallel laufenden Spiele auf einem Automaten. Einsätze auf mehreren Gewinnlinien innerhalb der Grenzen der lit a und b
+  sind erlaubt und kein Grund für `nein` (Eingabe). -/
   keineParallelSpiele : Wertung
   /-- Keine Einsatz- oder Gewinnsteigerung über die Höchstgrenzen (lit e). -/
   keineSteigerung : Wertung

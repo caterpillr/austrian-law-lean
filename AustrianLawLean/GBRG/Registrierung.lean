@@ -83,7 +83,8 @@ Zu § 18 (Gültigkeit, Toleranzfrist) und zu § 15 Abs 9 gibt es in den abgerufe
   verschobenen Ende `offen`. Ruhen und Toleranzfrist rechnen wie die Behörde (`offen` zwischen den Enden).
 * **Fristen in Monaten (§ 15 Abs 9, 10, § 17 Abs 1):** „innerhalb von drei Monaten nach …“ und „binnen eines Monats“ zählen ab dem Tag
   der Vorlage bzw. der Änderung über `plusMonate` (Klemmregel am Monatsende, § 32 Abs 2 AVG).
-* **Nachreichen (§ 15 Abs 10 Satz 3):** Der Text nennt keinen Beginn; das Modell zählt ab dem Abschluss der österreichischen Ausbildung.
+* **Nachreichen (§ 15 Abs 10 Satz 3):** Der Text nennt keinen Beginn. Das Modell zählt ab dem Abschluss der österreichischen Ausbildung (der
+  Antrag folgt ihm, Annahme) und gibt danach `offen`, nicht `nein`: Beginnt die Frist erst mit dem Antrag, endet sie später.
   Die Nachfrist gilt nur für Personen, die unmittelbar nach dem Abschluss arbeiten wollen. Für alle anderen sagt der Text nichts zu einer
   Nachfrist; das Modell gibt `offen` aus, nicht `nein`.
 * **Alter der Nachweise (§ 15 Abs 3, 4):** Der Text nennt keine Zählrichtung. Das Modell zählt zwei Richtungen: rückwärts vom Antrag
@@ -236,10 +237,14 @@ def entscheidungRechtzeitigW (vollstaendig entscheidung : Datum) : Wertung :=
 
 /-- @key 20009644/p15/abs10
 Nachreichen des Qualifikationsnachweises binnen eines Monats nach dem Abschluss der österreichischen Ausbildung. Nur für Personen, die
-unmittelbar nach dem Abschluss arbeiten wollen (`unmittelbarNachAbschluss`); sonst `offen` (keine Nachfrist im Text). -/
+unmittelbar nach dem Abschluss arbeiten wollen (`unmittelbarNachAbschluss`); sonst `offen` (keine Nachfrist im Text). Der Text nennt
+keinen Beginn der Frist: Nach einem Monat ab dem Abschluss ist das Ergebnis deshalb `offen`, nie `nein`; sie könnte erst mit dem Antrag beginnen. -/
 def nachreichenRechtzeitigW (unmittelbarNachAbschluss : Bool) (abschluss nachreichung : Datum) : Wertung :=
   if unmittelbarNachAbschluss then
-    (if Datum.lt abschluss fassung15Ab then offen else rechtzeitigAvgOderArt5 (abschluss.plusMonate 1) nachreichung)
+    (if Datum.lt abschluss fassung15Ab then offen
+     else match rechtzeitigAvgOderArt5 (abschluss.plusMonate 1) nachreichung with
+      | .ja => ja
+      | _ => offen)
   else offen
 
 /-- @key 20009644/p17/abs1
@@ -302,6 +307,8 @@ example : meldungRechtzeitigW ⟨2027, 1, 14⟩ ⟨2027, 2, 16⟩ = nein := by d
 
 /-- Nachreichen nur für den unmittelbaren Berufseinstieg; ein anderer Weg hat keine Nachfrist im Text (`offen`). -/
 example : nachreichenRechtzeitigW true ⟨2027, 1, 14⟩ ⟨2027, 2, 14⟩ = ja := by decide
+/-- Mehr als einen Monat nach dem Abschluss: `offen`, weil der Text den Beginn der Frist nicht nennt. -/
+example : nachreichenRechtzeitigW true ⟨2027, 1, 14⟩ ⟨2027, 2, 16⟩ = offen := by decide
 example : nachreichenRechtzeitigW false ⟨2027, 1, 14⟩ ⟨2027, 2, 14⟩ = offen := by decide
 
 /-- Nachweis zum Antrag am 15. 3. 2027: am 15. 12. 2026 ausgestellt `ja`, am 14. 12. 2026 `nein`. Antrag am 31. 5. 2027, Ausstellung am

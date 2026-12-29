@@ -42,12 +42,12 @@ theorem frage_oo_vater_teilung :
 
 /-- **Frage:** Ich möchte drei Monate meiner Karenz aufschieben. Meine Karenz endet am 30. September 2028, das Kind ist am 1. März 2027
 geboren, und meine Frau schiebt nicht auf.
-    **Antwort:** Ja, das ist innerhalb des 19. Lebensmonats (§ 4 Abs 1 Z 1), sofern nicht wichtige dienstliche Erfordernisse entgegenstehen.
+    **Antwort:** Zeitlich ja, das ist innerhalb des 19. Lebensmonats (§ 4 Abs 1 Z 1), sofern nicht wichtige dienstliche Erfordernisse entgegenstehen.
     Ende ich später, etwa am 1. Oktober 2028, ist der Aufschub nicht möglich, außer ich bin alleinerziehend, habe geteilt oder § 2 Abs 5a gilt;
     dann gilt der 21. Monat. -/
 theorem frage_oo_vater_aufschub :
-    aufschubZulaessig ⟨2027, 3, 1⟩ ⟨2028, 9, 30⟩ false false = .ja ∧
-    aufschubZulaessig ⟨2027, 3, 1⟩ ⟨2028, 10, 1⟩ false false = .nein := by
+    aufschubZeitlichMoeglich ⟨2027, 3, 1⟩ ⟨2028, 9, 30⟩ false false = .ja ∧
+    aufschubZeitlichMoeglich ⟨2027, 3, 1⟩ ⟨2028, 10, 1⟩ false false = .nein := by
   decide +kernel
 
 /-! ## Niederösterreich: Mutterschutz und Karenz der Landesbediensteten -/

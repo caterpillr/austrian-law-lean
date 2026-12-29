@@ -12,10 +12,10 @@ und fällt deshalb nicht unter diese Regel. Gleich ist der Wortlaut dieser Regel
 
 * **Versorgung minderjähriger Abkömmlinge** „längstens bis zur Volljährigkeit“: THRG § 23 Abs 1 („längstens aber bis zum Eintritt der Volljährigkeit“),
   AnerbG § 13 Abs 1 („längstens bis zur Volljährigkeit“). Das KEHG (§ 16 Abs 1) ist anders gefasst und hier nicht eingeordnet (siehe dort).
-* **Nachtragserbteilung**: „binnen zehn Jahren nach dem Tod des Verstorbenen oder, falls er minderjährig ist, nach dem Eintritt der Volljährigkeit“
-  (THRG § 25 Abs 1; KEHG § 21 Abs 1). Der Mehrbetrag ist der Erlös über den Übernahmswert, abzüglich der Verbesserungen
+* **Nachtragserbteilung**: „innerhalb von zehn Jahren nach dem Tod des Verstorbenen oder, falls er minderjährig ist, nach dem Eintritt der
+  Volljährigkeit“ (THRG § 25 Abs 1; KEHG § 21 Abs 1 mit „binnen zehn Jahren“, sonst inhaltsgleich). Der Mehrbetrag ist der Erlös über den Übernahmswert, abzüglich der Verbesserungen
   (THRG § 25 Abs 1; KEHG § 21 Abs 1). Das Antragsrecht „erlischt drei Jahre nach der Einverleibung des Eigentumsrechts des
-  Erwerbers“ (THRG § 25 Abs 5; KEHG § 22 Abs 2). Die Ausnahme für den Erwerb durch Ehegatten, Elternteil oder Kind des
+  Erwerbers“ (KEHG § 22 Abs 2; THRG § 25 Abs 5 sagt „des Eigentums des Erwerbers“). Die Ausnahme für den Erwerb durch Ehegatten, Elternteil oder Kind des
   Anerben (THRG § 25 Abs 3; KEHG § 21 Abs 3).
 * **Stundung der Abfindung** „um höchstens drei Jahre ab der Rechtskraft der Einantwortung“ (THRG § 22 Abs 1), „höchstens drei Jahren ab Rechtskraft
   der Einantwortung“ (KEHG § 13 Abs 1); beide nur, wenn sich die Miterben nicht einigen. Bei Veräußerung vor Ablauf der Frist werden die Ansprüche in Tirol sogleich fällig (THRG § 22 Abs 3), in Kärnten
@@ -85,9 +85,10 @@ werden nur die Rechtssätze, die über den Wortlaut hinausgehen; sie stehen unte
 ## Spannungen
 
 ### Nachtragserbteilung braucht nach der Rechtsprechung eine Verkürzung des weichenden Miterben
-**Art:** Höchstgericht
+**Art:** Ergänzung
 
-**Wortlaut:** § 21 Abs 1 KEHG (Fassung 2019)
+**Wortlaut:** § 21 Abs 1 KEHG: „so hat er jenen Betrag zur Nachtragserbteilung herauszugeben, um den der bei einem Verkauf erzielbare
+Erlös den Übernahmswert übersteigt“ (`NOR40173219`). Eine Verkürzung des Miterben nennt der Text nicht.
 
 **Rechtsprechung:** OGH 6 Ob 11/93 und 6 Ob 275/07w, RS0050443 (ECLI:AT:OGH0002:1994:RS0050443): Voraussetzung einer Nachtragsabhandlung ist eine Verkürzung des
 weichenden Miterben gegenüber der nichtbäuerlichen Erbfolge.

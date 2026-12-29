@@ -63,7 +63,7 @@ geboren wurden.
 * **Aufschub: Die Grenze liegt je nach Art der Karenz und nach dem Aufschub der Mutter an einem anderen Monat.** Für ein Kind vom 1. März
   2027 ist eine Karenz am 30. September 2028 ein `ja` nach Z 1 (19. Monat), am 1. Oktober 2028 ein `nein`. Schiebt auch die Mutter auf,
   ist nur eine Karenz bis zum 18. Monat ein `ja` (Lesart: Z 3 ersetzt die Grenze nach Z 1)
-  (`aufschubZulaessig`, Beispiele).
+  (`aufschubZeitlichMoeglich`, Beispiele).
 * **Mindestdauer zwei Monate** (§ 2 Abs 4): Der Karenzurlaub bis zum 30. April 2027 reicht für einen Beginn am 1. März 2027, der bis zum
   29. April 2027 nicht (`dauerZweiMonateReicht`, aus dem NÖ Vater-Karenzurlaub übernommen).
 * **Kündigungsschutz nach § 12 Abs 1** endet vier Wochen nach der Karenz (`kuendigungsschutzEnde`), und setzt ein provisorisches Dienstverhältnis voraus.
@@ -73,7 +73,7 @@ geboren wurden.
 * § 2 Abs 2 und 3 mit Betriebshilfe (§ 102a GSVG, § 98 BSVG) und der verkürzten Achtwochenfrist: nicht gerechnet, es gibt dafür keine Eingabe.
 * § 1 (Landeslehrer ausgenommen) und § 2 Abs 1 (gemeinsamer Haushalt, kein gleichzeitiger Karenzanspruch der Mutter): nicht gerechnet.
 * § 2 Abs 5 Satz 2 (Verlängerung ankündigen) und § 3 Abs 2 (gleichzeitige Karenz eines Monats): der Monat wird nicht abgezogen, so dass die
-  Ergebnisse von `karenzEnde`, `karenzEndeGeteilt` und `aufschubZulaessig` nur ohne einen solchen gemeinsamen Monat gelten.
+  Ergebnisse von `karenzEnde`, `karenzEndeGeteilt` und `aufschubZeitlichMoeglich` nur ohne einen solchen gemeinsamen Monat gelten.
 * § 2 Abs 1a Z 1 und 2 (Alleinerziehung zum Zeitpunkt der Meldung): Die Voraussetzung ist eine Eingabe, die schriftliche Bestätigung nicht geprüft.
 * § 2 Abs 5a (Verlängerung bei später Meldung der Karenz ohne Mutter-Anspruch): nicht gerechnet.
 * § 2 Abs 6 und 7 (Bestätigung, Ende bei Aufhebung des Haushalts oder Tod des Kindes): nicht als Rechnung; § 2 Abs 7 ist eine Eingabe.
@@ -94,7 +94,7 @@ geboren wurden.
 * Das Oö. Mutterschutzgesetz (Beschäftigungsverbot der Mutter, § 4 Abs 1): Dessen Ende ist eine Eingabe (`mutterVerbotEnde`).
 -/
 
--- Modultabelle: §§ 2, 3, 4 Abs 1, 12 Abs 1 Oö. VKG (Väter-Karenz), keine Entscheidung | `frueheste_beispiele`, `karenzEnde_beispiele`, `aufschubZulaessig`
+-- Modultabelle: §§ 2, 3, 4 Abs 1, 12 Abs 1 Oö. VKG (Väter-Karenz), keine Entscheidung | `frueheste_beispiele`, `karenzEnde_beispiele`, `aufschubZeitlichMoeglich`
 
 namespace AustrianLawLean.OoeVaeKG.Karenz
 
@@ -181,22 +181,23 @@ example : teileZulaessig 2 = .ja ∧ teileZulaessig 3 = .nein := by decide +kern
 /-- § 4 Abs 1: Der aufgeschobene Teil ist bis zum Ablauf des siebenten Lebensjahres verbrauchbar (84 Monate). -/
 def aufschubBis (geburt : Datum) : Datum := NOeVKG.Karenzurlaub.fristEnde geburt 84
 
-/-- § 4 Abs 1 Z 1 bis 3: Die Grenze ist der 19. Monat (Z 1), der 21. Monat (Z 2: Alleinerziehende, § 2 Abs 1a und 5a, Teilung nach
+/-- § 4 Abs 1 Z 1 bis 3, nur die zeitliche Voraussetzung (`ja` heißt nicht, dass der Aufschub schon zusteht; wichtige dienstliche
+Erfordernisse können entgegenstehen): Die Grenze ist der 19. Monat (Z 1), der 21. Monat (Z 2: Alleinerziehende, § 2 Abs 1a und 5a, Teilung nach
 § 3 Abs 1) oder der 18. Monat, wenn auch die Mutter aufschiebt (Z 3). Lesart: Z 3 ersetzt für diesen Fall die spätere Grenze, obwohl
 der Wortlaut die Ziffern mit ‚oder‘ verbindet; als bloße Alternative hätte Z 3 keinen Anwendungsfall. `offen` für Geburten vor dem
 1. 10. 2024. -/
-def aufschubZulaessig (geburt karenzEndeTag : Datum) (alleinOderGeteilt mutterAuch : Bool) : Wertung.Wertung :=
+def aufschubZeitlichMoeglich (geburt karenzEndeTag : Datum) (alleinOderGeteilt mutterAuch : Bool) : Wertung.Wertung :=
   if Datum.lt geburt fassungsbeginn then .offen
   else if Datum.le karenzEndeTag (NOeVKG.Karenzurlaub.fristEnde geburt
       (if mutterAuch then 18 else if alleinOderGeteilt then 21 else 19)) then .ja
   else .nein
 
-example : aufschubZulaessig ⟨2027, 3, 1⟩ ⟨2028, 9, 30⟩ false false = .ja ∧
-    aufschubZulaessig ⟨2027, 3, 1⟩ ⟨2028, 10, 1⟩ false false = .nein := by decide +kernel
+example : aufschubZeitlichMoeglich ⟨2027, 3, 1⟩ ⟨2028, 9, 30⟩ false false = .ja ∧
+    aufschubZeitlichMoeglich ⟨2027, 3, 1⟩ ⟨2028, 10, 1⟩ false false = .nein := by decide +kernel
 
-example : aufschubZulaessig ⟨2027, 3, 1⟩ ⟨2028, 8, 31⟩ false true = .ja ∧
-    aufschubZulaessig ⟨2027, 3, 1⟩ ⟨2028, 9, 30⟩ false true = .nein ∧
-    aufschubZulaessig ⟨2027, 3, 1⟩ ⟨2028, 10, 1⟩ false true = .nein := by decide +kernel
+example : aufschubZeitlichMoeglich ⟨2027, 3, 1⟩ ⟨2028, 8, 31⟩ false true = .ja ∧
+    aufschubZeitlichMoeglich ⟨2027, 3, 1⟩ ⟨2028, 9, 30⟩ false true = .nein ∧
+    aufschubZeitlichMoeglich ⟨2027, 3, 1⟩ ⟨2028, 10, 1⟩ false true = .nein := by decide +kernel
 
 /-! ## Kündigungsschutz (§ 12 Abs 1) -/
 
