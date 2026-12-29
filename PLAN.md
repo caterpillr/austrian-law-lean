@@ -356,152 +356,243 @@ Gesetz, das schon einen Kern hat, Paragraph für Paragraph bis zur Vollständigk
     10 Geringfügig oder mehrere Beschäftigungen; 11 Wahlarzt und Kostenerstattung; 12 Wochengeld; 13 Wiedereingliederungsteilzeit;
     14 Pflege von Angehörigen: Selbstversicherung; 15 Zu viel bekommen: Rückforderung; 16 Reha und Kur.
   - Kandidaten: Arbeitslosengeld (AlVG) und Pflegegeld (BPGG).
-- **TODO: Entscheidungsbäume in anderen Gebieten (Haralds Auftrag, 29. 12. 2026):** *Vorschlag, dem Harald noch zustimmt.*
+- **TODO: Entscheidungsbäume in anderen Gebieten (Haralds Auftrag, 29. 12. 2026):** *Von Harald am 29. 12. 2026 freigegeben: alle Bäume, niedrige Priorität, zwischendurch.*
   Aufbau wie bei der Sozialversicherung: je Thema eine Übersichtsseite „Entscheidungsbäume: …“, verlinkt von „Entscheidungsbäume“,
   je Frage eine eigene Unterseite mit einem oder wenigen Diagrammen und Erklärung (keine Sprungmarken). Ein Thema darf mehrere
   Gesetze umfassen. Wertungen werden als Feststellung abgefragt, sonst endet der Pfad mit „offen“ und dem nächsten Schritt.
   Vor dem Bau ist je Baum zu prüfen, dass jeder Pfad durch einen Satz im Modell gedeckt ist: „Module vorhanden“ heißt, dass die
   tragenden Definitionen da sind, nicht, dass jede Weiche schon einzeln geprüft wurde. Pfade ohne Weiterleitungen.
   - **Empfohlene ersten zehn:** 1 Strafzettel oder Strafverfügung; 2 Bescheid bekommen: Rechtsmittel; 3 Brief bei der Post
-    hinterlegt: Ab wann läuft die Frist; 4 Ware mangelhaft; 5 Online oder an der Haustür gekauft: Rücktritt; 6 Vermieter kündigt;
-    7 Kündigung durch den Arbeitgeber: anfechten; 8 Arbeitslosengeld und Sperre; 9 Wer erbt ohne Testament; 10 Was darf gepfändet werden.
+    hinterlegt; 4 Ware mangelhaft; 5 Vermieter kündigt; 6 Kündigung durch den Arbeitgeber anfechten; 7 Wer erbt ohne Testament;
+    8 Arbeitslosengeld und Sperre; 9 Nicht genügend im Zeugnis: aufsteigen oder wiederholen; 10 Haus oder Wohnung verkauft:
+    Immobilienertragsteuer. Danach Rücktritt vom Online- oder Haustürkauf (erst die fehlenden Ausnahmen modellieren) und Pfändung.
+  - **Weichen der ersten zehn am Code (Stand 29. 12. 2026).** Genannt ist die tragende Definition, „fehlt“ heißt nicht im Modell:
+    - Strafzettel: Art der Erledigung und Rechtsbehelf (`VStG.Strafverfahren.rechtsbehelf`, `anonymverfuegungMoeglich`,
+      `organstrafverfuegungMoeglich`), Höhe (`hoechstbetrag`), Frist (`einspruchRechtzeitig`), Form (`einspruchFormZulaessig`),
+      nicht bezahlt (`anonymStatus`, `verfolgungUnterlassen`), Folge des Einspruchs (`strafeNachEinspruch`, `ausserKraftZuSetzen`),
+      Verjährung (`VStG.Verjaehrung.pruefe`), Lenkerauskunft (`KFG`, § 103 Abs 2). Keine Lücke gefunden.
+    - Bescheid: Frist (`VwGVG.Beschwerde.beschwerdefristEnde`, `AVG.Berufung.berufungRechtzeitig`), Beschwerdevorentscheidung und
+      Vorlageantrag (`VwGVG.Vorverfahren.bveMoeglich`, `vorlageantragRechtzeitig`), aufschiebende Wirkung (`aufschiebendeWirkung`).
+      Die erste Weiche, ob Berufung (Instanzenzug, etwa in der Gemeinde) oder gleich Beschwerde offensteht: fehlt.
+    - Hinterlegung: Ersatzempfänger (`ZustG.Ersatzzustellung.pruefe`), Hinterlegung, Abholfrist und Rückkehr
+      (`ZustG.Zustellung.zustellungHinterlegung`, `Hinterlegung.abholfristEnde`), Fristende (`AVG.Fristen.fristEndeWochen`).
+      Offene Rechtsfrage zur Abholfrist bei später Rückkehr (§ 17 Abs 3, siehe Modulkopf): Pfad endet mit „offen“.
+    - Ware mangelhaft: Verbraucher (`VGG.Geltungsbereich.anwendung`), Mangel (`VGG.Mangel.befund`), Behelfe (`behelfeW`), Frist
+      und Vermutung (`VGG.Frist.fristEnde`, `beweislage`), Garantie (`VGG.Garantie.folge`), Reparaturpflicht des Herstellers
+      (`KSchG.Herstellerreparatur`), Privatkauf (`ABGB.Gewaehrleistung`). Keine Lücke gefunden.
+    - Vermieter kündigt: Geltung (`MRG.Anwendungsbereich.gilt`), Grund (`MRG.Kuendigung.ausgang`), Form (`formWirksam`),
+      Einwendungsfrist (`ZPO.Aufkuendigung560.einwendungsfristEnde562`), Räumungsfrist und Aufschiebung
+      (`MRG.TeilkuendigungRaeumung.raeumungsfristVerlaengerbar`, `aufschiebungMoeglich`). Nachzahlen beim Rückstand
+      (§ 33 Abs 2 MRG): fehlt als eigene Rechnung.
+    - Kündigung anfechten: Betriebsrat vorhanden oder zu bilden (`ArbVG.Kuendigungsverfahren.brLage`), Motiv
+      (`Kuendigungsanfechtung.motivErfolgreich`), Sozialwidrigkeit (`sozialAusgang`, Wertung), Frist (`anfechtungsfrist`),
+      Entlassung (`Kuendigungsschutz105.entlassungAnfechtbar`). Keine Lücke gefunden; Betriebe unter fünf Arbeitnehmern enden mit
+      dem Hinweis, dass §§ 105, 107 nicht gelten.
+    - Erben: Linien der Verwandten (`ABGB.Erbrecht.verteileStaemme` bis `verteileVierteLinie`), Ehegatte oder Partner
+      (`erbquoteVon`), Lebensgefährte (`erbberechtigt748`), Vorausvermächtnis (`pruefeVorausvermaechtnisWohnrecht`, nur das
+      Wohnrecht; der Hausrat ist beim Bau zu prüfen). Testament vorhanden: Verweis auf den Baum zur Testamentsform.
+    - Arbeitslosengeld: Anwartschaft, Dauer, Höhe (`AlVG.Arbeitslosengeld.anwartschaft`, `bezugsdauer`, `tagessatz`),
+      Verfügbarkeit (`Anspruchsvoraussetzungen.verfuegbar`), arbeitslos (`Arbeitslosigkeit.arbeitslos`), Ruhen (`Ruhen.ruht`),
+      Antragstag (`ZustaendigkeitAntragVerfahren.antragGestelltAm`), Sperre (`Sanktionen.mindestdauerWochen`, `sperrfristEnde`,
+      `Zumutbarkeit.zumutbar`). Keine Lücke gefunden.
+    - Aufsteigen: Noten und Aufsteigen mit einem Nicht genügend, Wiederholungsprüfung (`SchUG.Aufsteigen.aufsteigen`,
+      `nachPruefung`, `wiederholung`), Sonderfälle (`AufsteigenSonderfaelle`). Ermessen der Klassenkonferenz als Feststellung.
+    - Immobilienertragsteuer: Hauptwohnsitzbefreiung, Alt- oder Neuvermögen, Steuerbetrag
+      (`EStG.Immobilienertragsteuer.hauptwohnsitzBefreit`, `beurteile`, `steuerbetrag`). Die Befreiung für selbst hergestellte
+      Gebäude (§ 30 Abs 2 Z 2): fehlt. Die übrigen Weichen beim Bau prüfen.
+    - Zurückgestellt aus den zehn, Rücktritt: `FAGG.Verbraucherkauf.RuecktrittsAusnahme` kennt nur § 18 Abs 1 Z 1, 3, 5, 8
+      und 11; Z 2, 4, 6, 7, 9, 10 sowie Abs 2 und 3 fehlen. Vertriebsweg, Frist (`FAGG.Ruecktrittsfrist`), Online-Knopf
+      (`OnlineRuecktritt`) sind da.
 
   **A. Strafe, Bescheid, Behörde** (Reihung der Themen nach Nutzen)
-  - Strafzettel, Anonymverfügung, Strafverfügung: zahlen, einspruchen oder ignorieren? Weichen: Art der Erledigung, Höhe, Frist,
+  - [ ] Strafzettel, Anonymverfügung, Strafverfügung: zahlen, einspruchen oder ignorieren? Weichen: Art der Erledigung, Höhe, Frist,
     Verjährung. §§ 47, 49, 49a, 50, 31 VStG (`VStG.Strafverfahren.rechtsbehelf`, `rechtsbehelfsfristWochen`, `VStG.Verjaehrung`).
     Module vorhanden.
-  - Bescheid bekommen: Berufung, Beschwerde, Vorlageantrag? Weichen: Gemeinde oder andere Behörde, Beschwerdevorentscheidung,
+  - [ ] Bescheid bekommen: Berufung, Beschwerde, Vorlageantrag? Weichen: Gemeinde oder andere Behörde, Beschwerdevorentscheidung,
     aufschiebende Wirkung. §§ 63 bis 67 AVG, §§ 7, 14, 15 VwGVG (`AVG.Berufung`, `VwGVG.Beschwerde.beschwerdefristEnde`,
     `VwGVG.Vorverfahren`). Module vorhanden.
-  - Brief bei der Post hinterlegt: Ab wann gilt er als zugestellt? Weichen: Ersatzempfänger, Abwesenheit, Abholfrist, Fristende.
+  - [ ] Brief bei der Post hinterlegt: Ab wann gilt er als zugestellt? Weichen: Ersatzempfänger, Abwesenheit, Abholfrist, Fristende.
     §§ 13 bis 17 ZustG, §§ 32, 33 AVG (`ZustG.Zustellung.zustellungHinterlegung`, `ZustG.Ersatzzustellung.pruefe`,
     `AVG.Fristen`). Module vorhanden.
-  - Das Gericht hat entschieden: Kann ich noch zum Verfassungs- oder Verwaltungsgerichtshof? Weichen: Grundrecht oder
+  - [ ] Das Gericht hat entschieden: Kann ich noch zum Verfassungs- oder Verwaltungsgerichtshof? Weichen: Grundrecht oder
     Rechtsfrage, Frist, Kosten. §§ 26, 28 VwGG, §§ 82, 87 VfGG (`VwGG.Revisionsfrist`, `VfGG.BeschwerdeVerfahrenVfGH`).
     Module vorhanden; die Zulässigkeit nach Art 133 B-VG ist eine Wertung.
-  - Die Behörde tut nichts: Ab wann Säumnisbeschwerde oder Fristsetzungsantrag? § 73 AVG, § 8 VwGVG
+  - [ ] Die Behörde tut nichts: Ab wann Säumnisbeschwerde oder Fristsetzungsantrag? § 73 AVG, § 8 VwGVG
     (`VwGVG.Entscheidungspflicht.saeumig`, `AVG.Entscheidungsfrist`, `VwGG.Fristsetzungsantrag`). Module vorhanden.
-  - Bescheid vom Finanzamt: Beschwerde und muss ich trotzdem zahlen? §§ 244 bis 253, 262, 264, 212a BAO (`BAO.Beschwerde246`,
+  - [ ] Bescheid vom Finanzamt: Beschwerde und muss ich trotzdem zahlen? §§ 244 bis 253, 262, 264, 212a BAO (`BAO.Beschwerde246`,
     `BAO.Aussetzung212a`). Module vorhanden.
 
   **B. Kaufen und reklamieren**
-  - Die Ware ist mangelhaft: Reparatur, Preis mindern, Geld zurück, und bis wann? Weichen: Verbraucher, Frist, Vermutung,
+  - [ ] Die Ware ist mangelhaft: Reparatur, Preis mindern, Geld zurück, und bis wann? Weichen: Verbraucher, Frist, Vermutung,
     Rangfolge der Behelfe; Garantie als Nebenweg. §§ 6, 7, 10 bis 15 VGG, §§ 9a bis 9c KSchG (`VGG.Behelfe`, `VGG.Frist`,
     `VGG.Mangel`, `VGG.Garantie`). Module vorhanden. Kauf zwischen Privaten (§§ 922 ff ABGB, `ABGB.Gewaehrleistung`) als Zweig.
-  - Online oder an der Haustür gekauft: Kann ich zurücktreten? Weichen: Vertriebsweg, Ausnahmen, Belehrung, Fristende,
+  - [ ] Online oder an der Haustür gekauft: Kann ich zurücktreten? Weichen: Vertriebsweg, Ausnahmen, Belehrung, Fristende,
     Rückabwicklung. §§ 11 bis 13 FAGG, §§ 3, 3a KSchG (`FAGG.Ruecktrittsfrist`, `FAGG.OnlineRuecktritt`, `KSchG.Ruecktritt`).
     Die Ausnahmen des § 18 FAGG (`FAGG.Verbraucherkauf`) sind
     beim Bau auf Vollständigkeit zu prüfen. Der vorhandene Baum zu § 3 KSchG („Abläufe“) kommt darunter.
-  - Die Lieferung kommt nicht oder ist am Weg kaputt: Wann darf ich zurücktreten, wer trägt das Risiko? §§ 7a bis 7d KSchG,
+  - [ ] Die Lieferung kommt nicht oder ist am Weg kaputt: Wann darf ich zurücktreten, wer trägt das Risiko? §§ 7a bis 7d KSchG,
     § 918 ABGB (`KSchG.Verzug`). Module vorhanden; der Baum zu § 918 ABGB („Abläufe“) kommt darunter.
 
   **C. Mietwohnung**
-  - Der Vermieter kündigt: Muss ich raus? Weichen: Geltung des MRG, Kündigungsgrund, Form, Räumungsaufschub. §§ 1, 30, 33, 35 MRG,
-    §§ 560 ff ZPO (`MRG.Kuendigung`, `MRG.Anwendungsbereich`, `ZPO.Aufkuendigung560`). Module vorhanden; Gründe mit
+  - [ ] Der Vermieter kündigt: Muss ich raus? Weichen: Geltung des MRG, Kündigungsgrund, Form, Räumungsaufschub. §§ 1, 30, 33 bis 35 MRG,
+    §§ 560 bis 564, 567 bis 572 ZPO (`MRG.Kuendigung`, `MRG.Anwendungsbereich`, `ZPO.Aufkuendigung560`, `Bestandverfahren568`). Module vorhanden; Gründe mit
     Interessenabwägung enden mit „offen“.
-  - Befristeter Vertrag: Endet er wirklich, und darf ich früher gehen? § 29 MRG (Fassung ab 1. 1. 2026; `MRG.Mietvertrag`).
+  - [ ] Befristeter Vertrag: Endet er wirklich, und darf ich früher gehen? § 29 MRG (Fassung ab 1. 1. 2026; `MRG.Mietvertrag`).
     Module vorhanden.
-  - Gilt für meine Wohnung das Mietrechtsgesetz, und wie hoch darf die Miete sein? Weichen: Voll-, Teil-, Ausnahmebereich,
+  - [ ] Gilt für meine Wohnung das Mietrechtsgesetz, und wie hoch darf die Miete sein? Weichen: Voll-, Teil-, Ausnahmebereich,
     Richtwert, Kategorie, Befristungsabschlag. §§ 1, 15a, 16 MRG (`MRG.Anwendungsbereich`, `MRG.Mietzins`). Module vorhanden;
     Lagezuschlag bleibt Eingabe.
-  - Ablöse verlangt: erlaubt oder verboten, und bis wann zurückfordern? § 27 MRG (`MRG.Abloese`). Vollständig im Modell für § 27.
-  - Schimmel oder Heizung kaputt: Darf ich weniger zahlen? §§ 1096, 1104, 1105 ABGB (`ABGB.BestandErhaltungZinsbefreiung`,
+  - [ ] Ablöse verlangt: erlaubt oder verboten, und bis wann zurückfordern? § 27 MRG (`MRG.Abloese`). Vollständig im Modell für § 27.
+  - [ ] Schimmel oder Heizung kaputt: Darf ich weniger zahlen? §§ 1096, 1104, 1105 ABGB (`ABGB.BestandErhaltungZinsbefreiung`,
     `ABGB.BestandZinsErlass`, `MRG.Mietvertrag`). Die Höhe der Minderung ist eine Wertung.
-  - Mieter gestorben oder Wohnung weitergeben: Wer darf bleiben? §§ 12, 14 MRG (`MRG.Eintritt.eintrittsberechtigt`). Module
+  - [ ] Mieter gestorben oder Wohnung weitergeben: Wer darf bleiben? §§ 12, 14 MRG (`MRG.Eintritt.eintrittsberechtigt`). Module
     vorhanden.
-  - Umbauen, Untervermieten: Brauche ich die Zustimmung? §§ 9, 11 MRG, § 16 WEG (`MRG.VeraenderungErsatz`, `WEG.Aenderung`).
+  - [ ] Umbauen, Untervermieten: Brauche ich die Zustimmung? §§ 9, 11 MRG, § 16 WEG (`MRG.VeraenderungErsatz`, `WEG.Aenderung`).
     Passt neben den vorhandenen Baum zur Kurzzeitvermietung.
 
   **D. Ende der Arbeit**
-  - Gekündigt: Kann ich anfechten, und bis wann? Weichen: Betriebsrat, Sozialwidrigkeit, verpöntes Motiv, Frist.
+  - [ ] Gekündigt: Kann ich anfechten, und bis wann? Weichen: Betriebsrat, Sozialwidrigkeit, verpöntes Motiv, Frist.
     §§ 105, 106 ArbVG (`ArbVG.Kuendigungsanfechtung.ausgang`, `ArbVG.Kuendigungsschutz105`). Module vorhanden; die
     Sozialwidrigkeit ist eine Wertung.
-  - Darf mein Arbeitgeber mir überhaupt kündigen? Weichen: Schwangerschaft, Karenz, Präsenz- oder Zivildienst, begünstigt
+  - [ ] Darf mein Arbeitgeber mir überhaupt kündigen? Weichen: Schwangerschaft, Karenz, Präsenz- oder Zivildienst, begünstigt
     behindert, Betriebsrat, Zustimmung. §§ 10, 12 MSchG, § 7 VKG, §§ 1 bis 13 APSG, § 8 BEinstG (`MSchG`, `VKG`,
     `APSG.Kuendigungsschutz`, `BEinstG.Kuendigung`). Module vorhanden.
-  - Stimmen Kündigungsfrist und Termin? § 20 AngG, § 1159 ABGB (`AngG.Arbeitsvertrag.gesetzlicheAgFrist`). Module vorhanden.
-  - Habe ich Anspruch auf Arbeitslosengeld, wie lange, wie viel? Weichen: Anwartschaft, Arbeitslosigkeit, Zuverdienst, Ruhen.
+  - [ ] Stimmen Kündigungsfrist und Termin? § 20 AngG, § 1159 ABGB (`AngG.Arbeitsvertrag.gesetzlicheAgFrist`). Module vorhanden.
+  - [ ] Habe ich Anspruch auf Arbeitslosengeld, wie lange, wie viel? Weichen: Anwartschaft, Arbeitslosigkeit, Zuverdienst, Ruhen.
     §§ 7, 12, 14, 18, 21 AlVG (`AlVG.Anspruchsvoraussetzungen`, `Arbeitslosengeld`, `Arbeitslosigkeit`, `Ruhen`). Module
     vorhanden. (Im Eintrag zur Sozialversicherung als Kandidat genannt.)
-  - Sperre vom AMS: Wann und wie lange? §§ 9 bis 11 AlVG (`AlVG.Sanktionen`, `AlVG.Zumutbarkeit`). Module vorhanden;
+  - [ ] Sperre vom AMS: Wann und wie lange? §§ 9 bis 11 AlVG (`AlVG.Sanktionen`, `AlVG.Zumutbarkeit`). Module vorhanden;
     berücksichtigungswürdige Gründe sind eine Wertung.
-  - Schlechter behandelt wegen Geschlecht, Alter, Herkunft oder Behinderung: Was kann ich verlangen, und bis wann? §§ 12, 15, 26,
+  - [ ] Schlechter behandelt wegen Geschlecht, Alter, Herkunft oder Behinderung: Was kann ich verlangen, und bis wann? §§ 12, 15, 26,
     29 GlBG, BEinstG (`GlBG.Tatbestaende`, `Rechtsfolgen`, `Fristen`). Module vorhanden; Diskriminierung als Feststellung.
 
   **E. Todesfall und Erbe** (Ergänzung zur Bestattungsseite und zum vorhandenen Baum zur Testamentsform)
-  - Wer erbt, wenn kein Testament da ist? Weichen: Ehegatte oder Partner, Kinder, Eltern, Geschwister; Quoten. §§ 727 ff, 744
+  - [ ] Wer erbt, wenn kein Testament da ist? Weichen: Ehegatte oder Partner, Kinder, Eltern, Geschwister; Quoten. §§ 727 ff, 744
     ABGB (`ABGB.Erbrecht`). Module vorhanden; mehrere Bilder nach Familienlage.
-  - Enterbt oder nur wenig bekommen: Was ist mein Pflichtteil, und bis wann? §§ 756 bis 771, 1487a ABGB (Module
+  - [ ] Enterbt oder nur wenig bekommen: Was ist mein Pflichtteil, und bis wann? §§ 756 bis 771, 1487a ABGB (Module
     `ABGB.Pflichtteil…`, `Schenkungsanrechnung`). Module vorhanden; die Schenkungsanrechnung ist ein zweiter Baum.
-  - Erbschaft annehmen oder ausschlagen: Hafte ich für die Schulden? §§ 797 bis 809 ABGB (`ABGB.Erbantritt`,
+  - [ ] Erbschaft annehmen oder ausschlagen: Hafte ich für die Schulden? §§ 797 bis 809 ABGB (`ABGB.Erbantritt`,
     `ErbantrittBindungInventar`, `AussStrG.Erbantrittsverfahren`). Module vorhanden.
 
   **F. Schulden**
-  - Exekution: Was darf gepfändet werden, wie viel bleibt vom Lohn? §§ 250, 251, 290 bis 291d EO (`EO.Existenzminimum`,
+  - [ ] Exekution: Was darf gepfändet werden, wie viel bleibt vom Lohn? §§ 250, 251, 290 bis 291d EO (`EO.Existenzminimum`,
     `Freibetrag291a`, `Unpfaendbar250`). Module vorhanden.
-  - Zahlungsbefehl bekommen: Was tun? §§ 244, 248 ZPO, Wiedereinsetzung §§ 146 ff (`ZPO.Zahlungsbefehl244`). Module
+  - [ ] Zahlungsbefehl bekommen: Was tun? §§ 244, 248 ZPO, Wiedereinsetzung §§ 146 ff (`ZPO.Zahlungsbefehl244`). Module
     vorhanden; Ergänzung der Bilder unter „Zivilprozess“ aus Sicht der beklagten Partei.
-  - Privatkonkurs: Welcher Weg führt zur Restschuldbefreiung? §§ 183 bis 216 IO (`IO.Schuldenregulierung`, `Abschoepfung`,
+  - [ ] Privatkonkurs: Welcher Weg führt zur Restschuldbefreiung? §§ 183 bis 216 IO (`IO.Schuldenregulierung`, `Abschoepfung`,
     `AbschoepfungObliegenheiten`, `Restschuldbefreiung`, `PrivatinsolvenzVerlauf`). Module vorhanden.
 
   **G. Pflege und Vorsorge**
-  - Welche Pflegegeldstufe steht mir zu? § 4 BPGG mit Einstufungsverordnung (`BPGG.Einstufung`, `BPGG.Pflegegeld.stufe`).
+  - [ ] Welche Pflegegeldstufe steht mir zu? § 4 BPGG mit Einstufungsverordnung (`BPGG.Einstufung`, `BPGG.Pflegegeld.stufe`).
     Module vorhanden; Stundenbedarf als Eingabe.
-  - Jemand kann nicht mehr selbst entscheiden: Vollmacht, gesetzliche oder gerichtliche Erwachsenenvertretung? §§ 240 ff ABGB
-    (`ABGB.Erwachsenenschutz`, `ErwachsenenvertretungBestellung`). Patientenverfügung als Nebenbaum (§§ 2 bis 11 PatVG,
+  - [ ] Jemand kann nicht mehr selbst entscheiden: Vollmacht, gesetzliche oder gerichtliche Erwachsenenvertretung? §§ 239 bis 276 ABGB, Vorsorgevollmacht §§ 260 ff,
+    gesetzliche Vertretung §§ 268 ff, gerichtliche §§ 271 ff (`ABGB.Erwachsenenschutz`, `ErwachsenenvertretungBestellung`). Patientenverfügung als Nebenbaum (§§ 2 bis 11 PatVG,
     `PatVG.Patientenverfuegung`).
-  - Im Heim oder Spital festgehalten: Ist das erlaubt, wer prüft? §§ 2 bis 7, 11 ff HeimAufG, §§ 3 ff UbG (`HeimAufG`, `UbG`).
+  - [ ] Im Heim oder Spital festgehalten: Ist das erlaubt, wer prüft? §§ 2 bis 7, 11, 12, 19a HeimAufG, §§ 3, 8, 10, 18, 20 UbG (`HeimAufG`, `UbG`).
     Module vorhanden; Gefahr ist eine Feststellung.
-  - Angehörige pflegen: Pflegekarenz, Teilzeit, Familienhospiz; welches Geld? §§ 14a bis 14d AVRAG, §§ 21c bis 21f
+  - [ ] Angehörige pflegen: Pflegekarenz, Teilzeit, Familienhospiz; welches Geld? §§ 14a bis 14d AVRAG, §§ 21c bis 21f
     BPGG (`BPGG.Pflegekarenzgeld`). Es fehlen die §§ 14a bis 14d AVRAG selbst (Anspruch gegen den Arbeitgeber).
 
   **H. Kind, Trennung, Unterhalt**
-  - Welches Kinderbetreuungsgeld passt, was schließt aus? Weichen: Konto oder einkommensabhängig, Zuverdienst, Teilung,
-    Beihilfe. KBGG §§ 2 ff, 24 ff (`KBGG.Leistungsarten`, `Kinderbetreuungsgeld`, `WahlLeistungsart`). Module vorhanden.
-  - Unterhalt kommt nicht: Vorschuss vom Staat? §§ 2 bis 4 UVG (`UVG.Voraussetzungen`, `Hoehe`), § 231 ABGB
+  - [ ] Welches Kinderbetreuungsgeld passt, was schließt aus? Weichen: Konto oder einkommensabhängig, Zuverdienst, Teilung,
+    Beihilfe. §§ 2 bis 5b, 24 bis 24b, 26a, 27 KBGG (`KBGG.Leistungsarten`, `Kinderbetreuungsgeld`, `WahlLeistungsart`). Module vorhanden.
+  - [ ] Unterhalt kommt nicht: Vorschuss vom Staat? §§ 2 bis 4 UVG (`UVG.Voraussetzungen`, `Hoehe`), § 231 ABGB
     (`ABGB.Unterhalt.kindesunterhaltCent`). Module vorhanden.
-  - Trennung: Einvernehmlich oder strittig, was wird aufgeteilt, wer bekommt Unterhalt? §§ 49 bis 96 EheG, EPG (`EheG.Scheidung`,
-    `Aufteilung`). Verschulden und Aufteilung sind Wertungen.
-  - Nach der Trennung: Obsorge und Kontakt. §§ 177 bis 189 ABGB (`ABGB.Obsorge`, `KontakteInformation`). Das Kindeswohl bleibt
+  - [ ] Trennung: Einvernehmlich oder strittig, was wird aufgeteilt, wer bekommt Unterhalt? §§ 49, 55, 55a, 66, 69, 81 bis 96 EheG, EPG (`EheG.Scheidung`,
+    `Aufteilung`, `UnterhaltGrundsatz`). Verschulden und Aufteilung sind Wertungen.
+  - [ ] Nach der Trennung: Obsorge und Kontakt. §§ 177 bis 189 ABGB (`ABGB.Obsorge`, `KontakteInformation`). Das Kindeswohl bleibt
     offen, der Baum zeigt Wege und Zuständigkeit.
 
   **I. Schaden und Haftung**
-  - Jemand hat mir Schaden zugefügt: Wer haftet? Weichen: Verschulden, Tier, Gebäude, Weg, Kraftfahrzeug, Produkt, Amt.
+  - [ ] Jemand hat mir Schaden zugefügt: Wer haftet? Weichen: Verschulden, Tier, Gebäude, Weg, Kraftfahrzeug, Produkt, Amt.
     §§ 1295, 1319, 1319a, 1320 ABGB, EKHG, PHG, AHG (`ABGB.HaftungDritte`, `EKHG.Haftung`, `PHG.Haftung`, `AHG.Haftung`).
     Mehrere Bäume (Hund, Weg, Autounfall).
-  - Bis wann muss ich klagen? §§ 1486, 1489 ABGB (`ABGB.VerjaehrungSchadenersatz`, `VerjaehrungHemmung`). Module vorhanden.
-  - Unfall: Kann ich direkt die Haftpflichtversicherung des anderen belangen, und wann zahlt meine nicht? §§ 24 ff KHVG, § 11
+  - [ ] Bis wann muss ich klagen? §§ 1486, 1489 ABGB (`ABGB.VerjaehrungSchadenersatz`, `VerjaehrungHemmung`). Module vorhanden.
+  - [ ] Unfall: Kann ich direkt die Haftpflichtversicherung des anderen belangen, und wann zahlt meine nicht? §§ 24 ff KHVG, § 11
     VersVG (`KHVG.Direktanspruch`, `KHVG.Obliegenheit`, `VersVG.Faelligkeit`). Module vorhanden.
 
   **J. Bauen und Nachbarn**
-  - Braucht mein Gartenhaus, Pool, Carport, Zaun oder meine Solaranlage eine Bewilligung? Weichen: Bundesland, Größe, Widmung.
+  - [ ] Braucht mein Gartenhaus, Pool, Carport, Zaun oder meine Solaranlage eine Bewilligung? Weichen: Bundesland, Größe, Widmung.
     Bauordnungen der neun Länder (`Bauordnung.verfahren`). Rechnung vorhanden; es fehlt nur die Darstellung je Land.
-  - Nachbars Baum, Äste, Rauch, Lärm: Was darf ich? §§ 364, 364a, 421, 422 ABGB (`ABGB.Nachbarrecht`, `BaumEigentum`).
+  - [ ] Nachbars Baum, Äste, Rauch, Lärm: Was darf ich? §§ 364, 364a, 421, 422 ABGB (`ABGB.Nachbarrecht`, `BaumEigentum`).
     Ortsüblichkeit ist eine Wertung. Passt zu „Bäume am eigenen Grund“.
 
   **K. Selbstständig**
-  - Brauche ich eine Gewerbeberechtigung, und welche? §§ 3, 94, 339 bis 341 GewO (`GewO.Ausnahmen3`, `Befaehigung17`,
+  - [ ] Brauche ich eine Gewerbeberechtigung, und welche? §§ 3, 94, 339 bis 341 GewO (`GewO.Ausnahmen3`, `Befaehigung17`,
     `Anmeldung339`). Module vorhanden; § 2 (was nicht unter die Gewerbeordnung fällt) beim Bau prüfen.
-  - Kleinunternehmer: Muss ich Umsatzsteuer verrechnen, lohnt der Verzicht? § 6 UStG (`UStG.Kleinunternehmer.befreit`).
+  - [ ] Kleinunternehmer: Muss ich Umsatzsteuer verrechnen, lohnt der Verzicht? § 6 UStG (`UStG.Kleinunternehmer.befreit`).
     Module vorhanden für die Befreiung; die Einkommensteuer-Seite ist eigens zu prüfen.
-  - Werkstatt oder Gastgarten: Brauche ich eine Betriebsanlagengenehmigung? §§ 74 bis 76a GewO
+  - [ ] Werkstatt oder Gastgarten: Brauche ich eine Betriebsanlagengenehmigung? §§ 74 bis 76a GewO
     (`GewO.Genehmigungspflicht74`, `Gastgarten76a`). Es fehlt das vereinfachte Verfahren nach § 359b.
 
   **L. Beschuldigt oder Opfer**
-  - Wann ist meine Vorstrafe getilgt, und muss ich sie angeben? §§ 1 bis 6 TilgG (`TilgG.Tilgungsfrist`). Module vorhanden;
+  - [ ] Wann ist meine Vorstrafe getilgt, und muss ich sie angeben? §§ 1 bis 6 TilgG (`TilgG.Tilgungsfrist`). Module vorhanden;
     das Angeben-Müssen ist beim Bau zu prüfen.
-  - Steuer nicht gemeldet: Wirkt die Selbstanzeige noch? § 29 FinStrG (`FinStrG.Selbstanzeige`). Module vorhanden.
-  - Opfer einer Straftat: Welche Hilfe vom Staat? VOG (`VOG.Anspruch`, `Leistungen`), Opferrechte nach der StPO
+  - [ ] Steuer nicht gemeldet: Wirkt die Selbstanzeige noch? § 29 FinStrG (`FinStrG.Selbstanzeige`). Module vorhanden.
+  - [ ] Opfer einer Straftat: Welche Hilfe vom Staat? VOG (`VOG.Anspruch`, `Leistungen`), Opferrechte nach der StPO
     (`StPO.OpferSchutzInformation`). Module vorhanden.
+
+  **M. Schule und Studium**
+  - [ ] Nicht genügend im Zeugnis: Darf ich aufsteigen, muss ich wiederholen? §§ 18, 19, 22, 23, 25, 27 SchUG
+    (`SchUG.Aufsteigen`, `AufsteigenSonderfaelle`). Module vorhanden.
+  - [ ] Studienbeihilfe: Bekomme ich sie, und was passiert beim Studienwechsel? §§ 6, 7, 17, 18, 20, 26, 30 bis 32, 48, 50, 51
+    StudFG (`StudFG.Beihilfe`, `Studienwechsel`). Module vorhanden.
+  - [ ] Muss ich Studienbeitrag zahlen? §§ 62, 91, 92 UG (`UG.Studienbeitrag`). Module vorhanden.
+
+  **N. Steuern** (neben den Seiten „Steuern“)
+  - [ ] Haus oder Wohnung verkauft: Fällt Immobilienertragsteuer an? §§ 30, 30a EStG (`EStG.Immobilienertragsteuer`). Module vorhanden.
+  - [ ] Muss ich eine Steuererklärung machen, oder lohnt sich der Antrag? §§ 40 bis 46 EStG (`EStG.Veranlagung`,
+    `Veranlagungsverfahren`). Module vorhanden.
+  - [ ] Haus geerbt, geschenkt oder gekauft: Wie viel Grunderwerbsteuer? §§ 3, 7 GrEStG (`GrEStG.Tarif`, `Befreiungen`,
+    `Ehewohnung`). Module vorhanden.
+  - [ ] Auto aus dem Ausland: Was muss ich tun, fällt NoVA an? §§ 28a bis 28d, 31a KFG, §§ 1 bis 6 NoVAG (`KFG.Autoimport`,
+    `NoVAG.Abgabe`). Module vorhanden.
+  - [ ] ORF-Beitrag: Muss ich zahlen, kann ich befreit werden? §§ 2 bis 6, 15 ORF-Beitrags-Gesetz (`ORFBeitrG.Beitragspflicht`,
+    `Befreiung`). Module vorhanden.
+
+  **O. Aufenthalt, Staatsbürgerschaft, Wehrdienst**
+  - [ ] Kann ich österreichischer Staatsbürger werden? §§ 10, 10a, 11a, 12, 15 StbG (`StbG.Verleihung`, `Lebensunterhalt`). Module
+    vorhanden; die Wege sind eigene Zweige.
+  - [ ] Verliere ich die Staatsbürgerschaft, wenn ich eine zweite annehme? § 27 StbG (`StbG.Verlust`). Module vorhanden.
+  - [ ] Zivildienst statt Wehrdienst, Aufschub: Bis wann, was gilt? §§ 1, 5, 5a, 13, 14 ZDG (`ZDG.Zivildiensterklaerung`, `Aufschub`).
+    Module vorhanden.
+
+  **P. Wahlen und Versammlung**
+  - [ ] Wahlkarte: Wie bekomme ich sie, und bis wann muss sie zurück? (`Wahlen.Wahlkarte`, Landtags- und Gemeinderatswahlen).
+    Module vorhanden; Nationalratswahl beim Bau ergänzen. Passt zu den vorhandenen Wahlbäumen.
+  - [ ] Demonstration: Muss ich anmelden, darf sie untersagt werden? §§ 2, 6 VersG (`VersG.Anzeige`, `Untersagung`). Module
+    vorhanden; die Untersagungsgründe sind Wertungen.
+
+  **Q. Verein, Unternehmen, Veranstaltung**
+  - [ ] Muss ich meine Veranstaltung anmelden? Veranstaltungsgesetze von Wien, Niederösterreich, Steiermark, Kärnten, Salzburg,
+    Tirol, Vorarlberg (`WrVG.Anmeldung`, `…VAG.Anzeige` bzw. `Anmeldung`, `VbgVAG.Verfahren`). Module vorhanden; Burgenland und
+    Oberösterreich fehlen.
+  - [ ] Ware als Unternehmer gekauft: Muss ich rügen, und bis wann? §§ 377 bis 381 UGB (`UGB.Maengelruege`,
+    `RuegeAliudAufbewahrung`). Module vorhanden.
+  - [ ] Muss ich Bücher führen und bilanzieren? §§ 189, 221 UGB (`UGB.Rechnungslegung`). Module vorhanden.
+
+  **R. Grund und Jagd**
+  - [ ] Grundstück kaufen: Brauche ich eine Genehmigung? Grundverkehrsgesetze der Länder (`BglGVG`, `KGVG`, `NoeGVG`, `OoeGVG`
+    Genehmigung und Ausländer; `TGVG.Pflichten`; `SbgGVG`, `StmkGVG`, `VGVG.Genehmigung`). Module vorhanden, Umfang je Land
+    verschieden (für Salzburg nur die land- und forstwirtschaftlichen Grundstücke); für Wien fehlt ein Modul.
+  - [ ] Wildschaden auf meinem Grund: Wer zahlt, bis wann melden? Jagdgesetze der Länder (`…JagdG.Wildschaden`, `NOeJagdG.Wild`,
+    `OoeJagdG.Wild`, `Jagd.wildschadenErsetzt`). Module vorhanden; Fristen je Land beim Bau prüfen.
+
+  **S. Ergänzungen zu den Themen C und H**
+  - [ ] Beschluss der Eigentümergemeinschaft: Kann ich ihn anfechten, bis wann? (zu C) §§ 24, 29 WEG (`WEG.Frist.anfechtungInFrist`,
+    `aufhebungsantragRechtzeitig`). Module vorhanden.
+  - [ ] Muss ich mich anmelden, Haupt- oder Nebenwohnsitz? (zu H) §§ 1 bis 5 MeldeG (`MeldeG.Meldepflicht`). Module vorhanden.
 
   **Vorhandene Bäume unter neue Themenübersichten:** Abläufe (§ 918 ABGB, § 3 KSchG) zu B; Kurzzeitvermietung zu C; Fristlos,
   Abfertigung, Krank im Urlaub zu D bzw. einer Übersicht „Arbeit“; Testamentsform zu E; Zivilprozess-Bilder (Mahnverfahren,
   Wiedereinsetzung) zu F; Familienbeihilfe zu H; Bäume am eigenen Grund zu J. Die Führerschein-, Polizei- und Wasserbäume
   bilden schon eigene Themen.
 
-  **Schwächer oder zurückgestellt:** Insolvenz-Entgelt (im Modell nur der IESG-Zuschlag, die Ansprüche fehlen); Sozialhilfe je
+  **Schwächer oder zurückgestellt (ohne Kästchen):** Wohnbeihilfe (Rechenmodul nur für Wien); Punkte für die
+  Rot-Weiß-Rot-Karte (eher Rechner als Baum); Jugendschutz, Hundeabgabe und übrige Landesabgaben (Tabellen, keine Wege);
+  Vereinsgründung und GmbH-Haftung (wenig Weichen oder Ermessen); Insolvenz-Entgelt (im Modell nur der IESG-Zuschlag, die Ansprüche fehlen); Sozialhilfe je
   Land (`Sozialhilfe` rechnet Anrechnung und Richtsätze, die Zugangsfragen je Land wären zu prüfen); Informationszugang nach
-  dem IFG und Auskunft nach der DSGVO; Einbürgerung und Aufenthaltstitel (viele Voraussetzungen, hoher Prüfaufwand).
+  dem IFG und Auskunft nach der DSGVO; Aufenthaltstitel (viele Voraussetzungen, hoher Prüfaufwand).
 - **Idee für später, zurückgestellt: Schilling-Beträge (28. 12. 2026):** Eine kleine Liste von Beträgen, die im geltenden Recht noch in
   Schilling stehen und heute noch wirken (Freigrenzen, Strafrahmen), mit Umrechnung in Euro. Ohne Gedenkmünzen, alte Budgets und
   Übergangsrecht. Der Nutzen ist derzeit nicht zu sehen, daher nicht begonnen. Anlass: das Register von Offenes Recht.
