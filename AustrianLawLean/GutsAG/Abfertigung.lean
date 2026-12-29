@@ -7,8 +7,8 @@ import AustrianLawLean.Grundlagen.Wertung
 Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, Gutsangestelltengesetz (Gesetzesnummer `10008073`), Stand 29. Dezember 2026, abgerufen am 28. Dezember 2026.
-Dokumentnummern: § 22 `NOR40052742` (seit 1. 7. 2004; die Vorfassung vom 1. 7. 1990 bis 30. 6. 2004 `NOR12092525` ist nicht gelesen),
-§ 41 `NOR40033075` (seit 1. 7. 2002; Abs 2 in der Fassung BGBl. I Nr. 100/2002). § 22a `NOR40210104` ist hier nur als Tatbestand
+Dokumentnummern: § 22 `NOR40052742` (seit 1. 7. 2004; die Vorfassung vom 1. 7. 1990 bis 30. 6. 2004 ist nicht gelesen),
+§ 41 `NOR40033075` (seit 1. 7. 2002; Abs 2 in der Fassung BGBl. I Nr. 100/2002). § 22a ist hier nur als Tatbestand
 eingegeben (nicht geprüft).
 
 Zitate (Wortlaut der Fassung):

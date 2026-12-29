@@ -6,7 +6,7 @@ import AustrianLawLean.Grundlagen.Datum
 Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, Theaterarbeitsgesetz (Gesetzesnummer `20007012`), Stand 29. Dezember 2026, abgerufen am 28. Dezember 2026.
-Dokumentnummer: § 9 `NOR40157322` (seit 1. 6. 2014; die Fassung vom 1. 1. 2011 bis 31. 5. 2014 mit `NOR40123160` ist nicht gelesen).
+Dokumentnummer: § 9 `NOR40157322` (seit 1. 6. 2014; die Fassung vom 1. 1. 2011 bis 31. 5. 2014 ist nicht gelesen).
 
 Zitate (Wortlaut der Fassung):
 * **§ 9 Abs 1 (Auszug):** „behält es seinen Anspruch auf die festen Bezüge bis zur Dauer von sechs Wochen.“
@@ -19,7 +19,7 @@ wiederkehren (§ 9 Abs 3), ist nicht gerechnet: Das Modell kennt nur eine Verhin
 
 ## Rechtsprechung
 
-Abfrage im RIS (28. 12. 2026): kein Rechtssatz zum Theaterarbeitsgesetz (Vwgh, Lvwg, Vfgh). Die Lesarten sind eigene Lesarten.
+Abfrage im RIS (29. 12. 2026, Nachtabruf und Leser): OGH-Wortsuche „Theaterarbeitsgesetz“ 15 Treffer (ein Rechtssatz, RS0008979, 1990, und 14 Entscheidungen von 2008 bis 2025), VwGH und VfGH 0, BVwG 8 und LVwG 40 (nur gezählt). Normsuche OGH für § 9, 15, 17, 25, 26, 27 und 44: je 0 Treffer. Die Entscheidungen sind nicht inhaltlich ausgewertet; sie können zu den Lesarten dieses Moduls etwas sagen und werden vor dem Merge gelesen. Die Lesarten sind eigene Lesarten.
 
 ## Geltungsbeginn
 

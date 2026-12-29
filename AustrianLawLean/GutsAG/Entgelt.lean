@@ -7,7 +7,7 @@ Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, Gutsangestelltengesetz (Gesetzesnummer `10008073`), Stand 29. Dezember 2026, abgerufen am 28. Dezember 2026.
 Dokumentnummer: § 8 `NOR40216912` (seit 1. 9. 2019; die Abs 1 bis 2a stammen aus der Fassung BGBl. I Nr. 153/2017, in Kraft
-1. 7. 2018, § 42 Abs 13; die Fassung 1. 7. 2018 bis 31. 8. 2019 ist `NOR40198610`). Die Vorfassung bis 30. 6. 2018 (`NOR12092511`) ist nicht gelesen.
+1. 7. 2018, § 42 Abs 13; die Fassung 1. 7. 2018 bis 31. 8. 2019 ist nicht gelesen). Die Vorfassung bis 30. 6. 2018 ist nicht gelesen.
 
 Zitate (Wortlaut der Fassung):
 * **§ 8 Abs 1 (Satz 2):** „Der Anspruch auf das Entgelt beträgt, wenn das Dienstverhältnis ein Jahr gedauert hat, jedenfalls acht
@@ -24,8 +24,7 @@ Eine Woche sind sieben Kalendertage (Lesart). Ein Anspruch besteht nur ohne Vors
 
 ## Rechtsprechung
 
-Abfrage im RIS (28. 12. 2026, Textliste der Rechtssätze zum Gutsangestelltengesetz): kein Rechtssatz zu § 8. Die Lesarten sind eigene
-Lesarten.
+Abfrage im RIS (29. 12. 2026): OGH-Wortsuche „Gutsangestelltengesetz“ 19 Treffer (zwei Rechtssätze aus 1955 und 1961, Entscheidungen 1947 bis 2020); Normsuche OGH: § 8 ein Treffer (2 Ob 805/50), § 17 ein Treffer (4 Ob 35/50), § 18, § 20, § 22 und § 41 je 0. Diese sind nicht gelesen. Die Lesarten sind eigene Lesarten.
 
 ## Geltungsbeginn
 
@@ -39,7 +38,7 @@ weitere vier Wochen …“ (halber Bezug) ist nicht gerechnet (siehe unten).
 * § 8 Abs 1 Satz 3 (halbes Entgelt „durch je weitere vier Wochen“): Der Wortlaut lässt offen, ob es eine Stufe von vier Wochen oder
   mehrere sind, wenn der volle Anspruch erschöpft ist. Deshalb keine Rechnung.
 * § 8 Abs 3 (Naturalbezüge bleiben ungeschmälert): Bewertung der Wohnung und Verköstigung ist nicht eingegeben.
-* § 8 Abs 4 und 4a (andere wichtige Gründe, Katastrophenhilfe): Der Grund „verhältnismäßig kurze Zeit“ ist eine Wertung.
+* § 8 Abs 4 und 4a (andere wichtige Gründe, Katastrophenhilfe): Der Grund „verhältnismäßig kurzen Zeit“ ist eine Wertung.
 * § 8 Abs 5 (öffentlich-rechtliche Versicherungsleistungen werden nicht angerechnet): keine Zahl.
 * § 8 Abs 6 (Anzeige und Bestätigung; bei Säumnis verliert man das Entgelt für die Dauer der Säumnis): Verfahren.
 * § 8 Abs 7 (Kollektivvertrag oder Betriebsvereinbarung: Kalenderjahr statt Arbeitsjahr): ein Kollektivvertrag ist nicht eingegeben.
