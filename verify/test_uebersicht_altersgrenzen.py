@@ -158,6 +158,9 @@ SOLL = [
     ("wanderfuehrerVbg", "§ 23 Vorarlberger Bergführergesetz", "LVB40039724", "VbgBergfG/Wanderfuehrer", "fff46590fb"),
     ("konzessionBergfuehrerVbg", "§ 4 Vorarlberger Bergführergesetz", "LVB40039721", "VbgBergfG/Bergfuehrer", "ead0c6f8cf"),
     ("assistenzKinderbetreuungVbg", "§ 14 Vorarlberger Kinderbildungs- und -betreuungsgesetz", "LVB40043017", "VbgKBBG/Personal", "2ed064e9e2"),
+    ("sozialbetreuungSbg", "§ 23 Salzburger Sozialbetreuungsberufegesetz", "LSB40029458", "SbgSBG/Zulassung", "b445275a0e"),
+    ("sozialbetreuungNoeHeimhilfe", "§ 17 NÖ Sozialbetreuungsberufegesetz", "LNO40025377", "NOeSBG/Zulassung", "4f5e5bbbbd"),
+    ("bergsportfuehrerTirol", "§ 4 Tiroler Bergsportführergesetz", "LTI40046073", "TirBSFG/Befugnis", "8806ddc021"),
     ("bergsportfuehrerSbg", "§ 9 + § 10 Salzburger Bergsportführergesetz", "LSB40015805 LSB40015806", "SbgBSFG/Ausbildung", "ff075a54bd"),
     ("lebendspende", "§ 8 Organtransplantationsgesetz", "NOR40144657", "OTPG/Lebendspende", "d386ef9399"),
     ("sterbeverfuegung", "§ 6 Sterbeverfügungsgesetz", "NOR40279540", "StVfG/Errichtung", "b546ed8da4"),
@@ -180,11 +183,13 @@ SOLL = [
     ("hundGefaehrlich", "§ 19 Salzburger Landessicherheitsgesetz + § 22 Burgenländisches Landes-Sicherheitsgesetz", "LSB40014148 LBG40020813", "SbgLSG/Hundehaltung BgldLSG/Hundehaltung", "86e818e98f"),
     ("bestattung", "§ 13 + § 14 Kärntner Bestattungsgesetz + § 15 Salzburger + § 17 Steiermärkisches Leichenbestattungsgesetz", "LKT40013037 LKT40017354 LSB40020416 LST40000218", "KtnBStG/Bestimmung SbgLBG/Bestimmung StmkLBG/Angehoerige", "5ffcc3bfee"),
     ("berufsreife", "§ 4 Berufsreifeprüfungsgesetz", "NOR40192070", "BRPG/Zugang", "501d19c6aa"),
+    ("sozialbetreuungNoeFach", "§ 17 NÖ Sozialbetreuungsberufegesetz", "LNO40025377", "NOeSBG/Zulassung", "acee2b1705"),
     ("motorradAVorbesitz", "§ 6 Führerscheingesetz", "NOR40188561", "FSG/Mindestalter", "6f2a068578"),
     ("alkoholKlasseF", "§ 6 Führerscheingesetz", "NOR40188561", "FSG/Mindestalter6", "a8094c6ec3"),
     ("mopedGutachten", "§ 18 Führerscheingesetz", "NOR40277408", "FSG/Moped18", "fafc536ceb"),
     ("mopedAlkohol", "§ 18 Führerscheingesetz", "NOR40277408", "FSG/Moped18", "213c416bc5"),
     ("studienberechtigungFH", "§ 5 Fachhochschulgesetz", "NOR40196358", "FHG/Studienberechtigung", "036822d8f6"),
+    ("sozialbetreuungNoeDiplom", "§ 17 NÖ Sozialbetreuungsberufegesetz", "LNO40025377", "NOeSBG/Zulassung", "f572218619"),
     ("jungerErwachsenerEnde", "§ 1 Jugendgerichtsgesetz", "NOR40221713", "JGG/Strafmuendigkeit", "72832d14f3"),
     ("lkw", "§ 6 Führerscheingesetz", "NOR40188561", "FSG/Mindestalter", "fbdfb21eb1"),
     ("dreiradB", "§ 2 Führerscheingesetz", "NOR40277331", "FSG/Anhaenger2", "bdb4d5774f"),
@@ -244,7 +249,7 @@ ZAHLEN = "13 drei 12 vier 207 16 18 18 212 16 0 250 9 31 18 21 18 170 24 27 18 2
 
 # Prüfsumme der Seite ohne die Tabellen der Abschnitte: Einleitung, Sprungleiste, Überschriften, Ländertabelle, Hinweise,
 # Verweise. Wer sie ändert, trägt den neuen Wert ein.
-REST = "1a957e5815634cbe"
+REST = "48b581c3937116a4"
 
 # Die Abschnitte der Seite: Kennung im Modul, Überschrift, Text in der Sprungleiste, Anker
 ABSCHNITTE = [("bis13", "Bis 13 Jahre", "Bis 13", "bis-13-jahre"), ("mit14", "14 Jahre", "14", "14-jahre"),

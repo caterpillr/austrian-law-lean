@@ -1,0 +1,82 @@
+{
+  "gesetzesnummer": "10000442",
+  "indizes": [
+    "10/13 Amtshaftung, Organhaftpflicht, Polizeibefugnis-Entschädigung"
+  ],
+  "normen": [
+    {
+      "kurz": "OrgHG",
+      "gesetzesnummer": "10000442",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40147757",
+      "hash": "sha256:5c1c6708361d2ed7da8e1d3cb58f23c42e7f8765ab5d23318c7f2bb8210ed62c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/OrgHG/Haftung.lean"
+      ],
+      "historisch": [
+        "NOR12006798"
+      ]
+    },
+    {
+      "kurz": "OrgHG",
+      "gesetzesnummer": "10000442",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR12006799",
+      "hash": "sha256:a080651f19f317f0d138c47dd7f727dab1163a7c331ff9ec70703a9183874dde",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/OrgHG/Haftung.lean"
+      ]
+    },
+    {
+      "kurz": "OrgHG",
+      "gesetzesnummer": "10000442",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR12006800",
+      "hash": "sha256:445bf1bcf3f042f357819021f97835090101b73fb00c5b5f13834a8dabbd41c1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/OrgHG/Haftung.lean",
+        "AustrianLawLean/Fragen/HaftungBesondereGesetze.lean"
+      ]
+    },
+    {
+      "kurz": "OrgHG",
+      "gesetzesnummer": "10000442",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40270765",
+      "hash": "sha256:c73cecbdfe9150ec7c9edc742599a362c651ad5373b33318f6ec4e1fba2cad50",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/OrgHG/Haftung.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "OrgHG §5",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/OrgHG/Haftung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "OrgHG §7",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/OrgHG/Haftung.lean"
+      ]
+    }
+  ]
+}

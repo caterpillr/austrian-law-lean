@@ -1,0 +1,112 @@
+{
+  "land": "Salzburg",
+  "gesetzesnummer": "20000616",
+  "indizes": [
+    "12 Sozialwesen und Jugendschutz"
+  ],
+  "normen": [
+    {
+      "kurz": "S.SBBG",
+      "gesetzesnummer": "20000616",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LSB40029456",
+      "hash": "sha256:02bb91504befddbe473bd684500f17bd3ecf363f730289e31f82147b44f7a20c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/SbgSBG/Zulassung.lean"
+      ]
+    },
+    {
+      "kurz": "S.SBBG",
+      "gesetzesnummer": "20000616",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LSB40010383",
+      "hash": "sha256:23b7dfc80755bc60b8d657f1a11b1cd5c82044b80e0c75cb4c8f3b57ff9cf82e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/SbgSBG/Zulassung.lean"
+      ]
+    },
+    {
+      "kurz": "S.SBBG",
+      "gesetzesnummer": "20000616",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "LSB40010384",
+      "hash": "sha256:cec31157d0ec6a07e70dc6fd4bf7365498647c78ee3facf04b67ab8ae1620ef2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/SbgSBG/Zulassung.lean"
+      ]
+    },
+    {
+      "kurz": "S.SBBG",
+      "gesetzesnummer": "20000616",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "LSB40010388",
+      "hash": "sha256:b1e76949e5215bcc7893d5d76ff691c30235652cd11db01da17f7c7412fb66da",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/SbgSBG/Zulassung.lean",
+        "AustrianLawLean/Fragen/SozialbetreuungsberufeLaender.lean"
+      ]
+    },
+    {
+      "kurz": "S.SBBG",
+      "gesetzesnummer": "20000616",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "LSB40029458",
+      "hash": "sha256:858a5fff69761b6ffbce517c7e00aed97c1e070ad3d6e920b382e351f2a33df4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/SbgSBG/Zulassung.lean",
+        "AustrianLawLean/Fragen/SozialbetreuungsberufeLaender.lean"
+      ],
+      "historisch": [
+        "LSB40010389"
+      ]
+    },
+    {
+      "kurz": "S.SBBG",
+      "gesetzesnummer": "20000616",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "LSB40010392",
+      "hash": "sha256:22e378ea7b46163f29d4a719cb29244bc49e295e05363aea6df5c4a07cedbfeb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/SbgSBG/Zulassung.lean"
+      ]
+    },
+    {
+      "kurz": "S.SBBG",
+      "gesetzesnummer": "20000616",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "LSB40029461",
+      "hash": "sha256:02e84ea6e193e469214911bd8ad5d365714f6d2f7c9171f6fc2c09ed660a8fb9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/SbgSBG/Zulassung.lean"
+      ]
+    }
+  ]
+}
