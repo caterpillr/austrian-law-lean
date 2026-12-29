@@ -1,0 +1,241 @@
+import AustrianLawLean.Grundlagen.Entscheidungsbaum
+import AustrianLawLean.IO.Abschoepfung
+import AustrianLawLean.IO.Restschuldbefreiung
+import AustrianLawLean.IO.Eroeffnungsantrag
+
+/-!
+# Entscheidungsbaum ‚Privatkonkurs: Welcher Weg führt zur Restschuldbefreiung?‘
+
+Der Baum folgt §§ 63, 69, 183, 193, 194, 199 bis 201, 214, 215 und 283 Abs 9 IO, Stand 29. Dezember 2026. Drei Bilder: welcher Weg, was tun wenn der Zahlungsplan scheitert, und welche Schulden bleiben.
+
+Die Pläne und Laufzeiten rechnet `IO.Abschoepfung`, die Sperren und das Angebot `IO.Schuldenregulierung`, die Befreiung `IO.Restschuldbefreiung`; die Sätze hier vergleichen den Baum mit diesen Funktionen.
+
+## Befunde
+
+* **Tilgungsplan nur noch für Unternehmer:innen:** Wer seit dem 17. Juli 2026 als Verbraucher:in beantragt, hat nur den Abschöpfungsplan mit fünf Jahren (`plan_wie_modell`).
+* **Der Antrag auf das Abschöpfungsverfahren hat eine Frist:** Er muss spätestens mit dem Zahlungsplan kommen (§ 199 Abs 1, `antrag_wie_modell`).
+
+## Zweifel
+
+* **Ohne pfändbares Einkommen:** Ob das Abschöpfungsverfahren ganz ohne Zahlungsplan eingeleitet werden kann, ist nach den Materialien offen. Der Baum rät, trotzdem einen Plan vorzulegen.
+* **Ehemals Unternehmer:in:** Ob jemand, der kein Unternehmen mehr führt, noch den Tilgungsplan wählen kann, richtet sich danach, wer „Verbraucher“ ist (§ 283 Abs 9). Das ist nicht entschieden.
+* **Zahlungsplan und Unterhalt:** Ob Unterhaltsrückstände erfasst sind, hängt am Einzelfall (§ 51 IO); der Baum fragt nicht danach.
+
+## Nicht modelliert
+
+* Ablauf der Tagsatzung, Kosten und Entlohnung, Vertretung, Obliegenheiten während der Abtretung (§§ 210, 211), Widerruf (§ 216), Sanierungsplan und Konkurs eines Unternehmens.
+
+Keine Rechtsauskunft. Siehe README.
+-/
+
+-- Modultabelle: Entscheidungsbaum Privatkonkurs nach §§ 183, 193 bis 201, 214, 215 IO: Weg, gescheiterter Zahlungsplan, Schulden, die bleiben | `weg_wie_modell`, `plan_wie_modell`, `antrag_wie_modell`, `rest_wie_modell`, `privat_jedes_blatt`, `privat_wohlgeformt`, `privat_anfang`, `privat_offene_gezeichnet`
+
+namespace AustrianLawLean.IO.DiagrammPrivatkonkurs
+
+open Grundlagen.Diagramm
+open Grundlagen.DiagrammLinks (docs alleKnotenVerlinkt)
+open Grundlagen.Wertung (Wertung)
+open Grundlagen.Entscheidungsbaum
+
+/-! ## Die Lagen -/
+
+/-- Bild 1: welcher Weg. -/
+structure LageWeg where
+  /-- Alle Gläubiger stimmen einer Einigung ohne Gericht zu. -/
+  einig : Wertung
+  /-- Sie führen ein Unternehmen. -/
+  unternehmen : Wertung
+  /-- In den letzten zehn Jahren lief ein Abschöpfungsverfahren, das mit Befreiung oder Abbruch endete. -/
+  frueher : Wertung
+  /-- Sie verdienen deutlich mehr als das Existenzminimum. -/
+  einkommen : Wertung
+
+inductive BlattWeg where
+  | aussergericht
+  | unternehmen
+  | sperre
+  | zahlungsplan
+  | ohneEinkommen
+  | nachfragen
+  deriving DecidableEq, Repr
+
+/-- Bild 2: Der Zahlungsplan ist nicht angenommen. -/
+structure LagePlan where
+  /-- Der Antrag auf das Abschöpfungsverfahren kam spätestens mit dem Zahlungsplan. -/
+  beantragt : Wertung
+  /-- In den letzten zwanzig Jahren lief schon ein Abschöpfungsverfahren, das mit Befreiung oder Abbruch endete. -/
+  frueher : Wertung
+  /-- Ein Gläubiger kann ein Hindernis nach § 201 glaubhaft machen. -/
+  vorwurf : Wertung
+  /-- Sie führen ein Unternehmen. -/
+  unternehmer : Wertung
+
+inductive BlattPlan where
+  | zuSpaet
+  | sperre
+  | hindernis
+  | tilgung
+  | abschoepfung
+  | nachfragen
+  deriving DecidableEq, Repr
+
+/-- Bild 3: eine einzelne Schuld. -/
+structure LageRest where
+  /-- Es ist eine Geldstrafe. -/
+  strafe : Wertung
+  /-- Sie stammt aus einer vorsätzlichen Schädigung. -/
+  vorsatz : Wertung
+  /-- Das Verfahren endet mit dem Abschöpfungsverfahren, nicht mit dem Zahlungsplan. -/
+  abschoepfung : Wertung
+  /-- Sie blieb nur durch Ihr Verschulden unberücksichtigt. -/
+  verschwiegen : Wertung
+  /-- Jemand bürgt oder haftet mit. -/
+  buerge : Wertung
+
+inductive BlattRest where
+  | strafe
+  | vorsatz
+  | vergessen
+  | buerge
+  | erlassen
+  | nachfragen
+  deriving DecidableEq, Repr
+
+def linkA (n : Lean.Name) : String := docs `AustrianLawLean.IO.Abschoepfung (`AustrianLawLean.IO.Abschoepfung ++ n)
+def linkS (n : Lean.Name) : String := docs `AustrianLawLean.IO.Schuldenregulierung (`AustrianLawLean.IO.Schuldenregulierung ++ n)
+def linkR (n : Lean.Name) : String := docs `AustrianLawLean.IO.Restschuldbefreiung (`AustrianLawLean.IO.Restschuldbefreiung ++ n)
+def linkE (n : Lean.Name) : String := docs `AustrianLawLean.IO.Eroeffnungsantrag (`AustrianLawLean.IO.Eroeffnungsantrag ++ n)
+
+/-! ## Bild 1: Welcher Weg? -/
+
+def wegBaum : Baum LageWeg BlattWeg :=
+  .fragen2 "einig" "Stimmen alle Gläubiger\neinem Nachlass oder\nRaten ohne Gericht zu?" LageWeg.einig "NOR40236931" (linkE `antragspflichtig) .nachfragen
+    (.blatt .aussergericht)
+    (.fragen2 "unternehmen" "Führen Sie derzeit\nein Unternehmen?" LageWeg.unternehmen "NOR40236984" (linkA `offenePlaene) .nachfragen
+      (.blatt .unternehmen)
+      (.fragen2 "frueher" "Lief in den letzten 10\nJahren schon ein Abschöpfungs-\nverfahren (Befreiung oder\nAbbruch)?" LageWeg.frueher "NOR40236981" (linkS `inZehnJahren) .nachfragen
+        (.blatt .sperre)
+        (.fragen2 "einkommen" "Verdienen Sie deutlich\nmehr als das\nExistenzminimum?" LageWeg.einkommen "NOR40236981" (linkS `Angebot.genuegt) .nachfragen
+          (.blatt .zahlungsplan) (.blatt .ohneEinkommen))))
+
+def BlattWeg.kasten : BlattWeg → Kasten
+  | .aussergericht => ⟨"aussergericht", "Einigung schriftlich\nfesthalten. Sie bindet\nnur, wer zustimmt.\nSchuldenberatung hilft.", .ende, "NOR40236931", linkE `antragspflichtig⟩
+  | .unternehmen => ⟨"unternehmen-b", "Offen: Anderes Verfahren\nbeim Landesgericht.\nBei Zahlungsunfähigkeit\nAntrag ohne Zögern,\nspätestens nach 60 Tagen.", .ende, "NOR40236931", linkE `antragspflichtig⟩
+  | .sperre => ⟨"sperre", "Offen: Ein neuer\nZahlungsplan ist wohl\nunzulässig. Andere Wege\nmit Schuldenberatung prüfen.", .ende, "NOR40236981", linkS `inZehnJahren⟩
+  | .zahlungsplan => ⟨"zahlungsplan", "Antrag beim Bezirksgericht\nmit Zahlungsplan: Quote nach\ndrei Jahren Einkommen, bis\nsieben Jahre Zeit. Zugleich\ndas Abschöpfungsverfahren\nbeantragen.", .ende, "NOR40236981", linkS `Angebot.genuegt⟩
+  | .ohneEinkommen => ⟨"ohneEinkommen", "Zahlungsplan auch ohne\nZahlungen möglich.\nZugleich das Abschöpfungs-\nverfahren beantragen.", .ende, "NOR40236981", linkS `Angebot.genuegt⟩
+  | .nachfragen => ⟨"nachfragen", "Unklar: Zur Schulden-\nberatung. Den Antrag beim\nGericht nicht aufschieben.", .ende, "NOR40236931", linkE `antragspflichtig⟩
+
+/-! ## Bild 2: Der Zahlungsplan scheitert -/
+
+def planBaum : Baum LagePlan BlattPlan :=
+  .fragen2 "beantragt" "Haben Sie das Abschöpfungs-\nverfahren spätestens mit dem\nZahlungsplan beantragt?" LagePlan.beantragt "NOR40236984" (linkA `rechtzeitig) .nachfragen
+    (.fragen2 "frueher20" "Lief in den letzten 20\nJahren schon eines\n(Befreiung oder Abbruch)?" LagePlan.frueher "NOR40236985" (linkA `verbraucher_heute_fuenf_jahre) .nachfragen
+      (.blatt .sperre)
+      (.fragen2 "vorwurf" "Kann ein Gläubiger etwas\nvorwerfen (falsche Angaben,\nVerschleudern, Arbeit\nabgelehnt, Verurteilung)?" LagePlan.vorwurf "NOR40236985" (linkA `Hindernis.liegtVor) .nachfragen
+        (.blatt .hindernis)
+        (.fragen2 "unternehmer" "Führen Sie ein\nUnternehmen?" LagePlan.unternehmer "NOR40236984" (linkA `offenePlaene) .nachfragen
+          (.blatt .tilgung) (.blatt .abschoepfung))))
+    (.blatt .zuSpaet)
+
+def BlattPlan.kasten : BlattPlan → Kasten
+  | .zuSpaet => ⟨"zuSpaet", "Offen: Der Antrag muss\nspätestens mit dem Plan\nkommen. Ob ein neuer Plan\ndas heilt, ist unklar.\nSofort zur Beratung, vor\nVerfahrensende.", .ende, "NOR40236984", linkA `rechtzeitig⟩
+  | .sperre => ⟨"sperre", "Offen: Ein Gläubiger kann\ndie Abweisung verlangen.\nMit der Schuldenberatung\nprüfen.", .ende, "NOR40236985", linkA `Hindernis.liegtVor⟩
+  | .hindernis => ⟨"hindernis", "Offen: Abgewiesen wird nur,\nwenn ein Gläubiger das\nbeantragt und glaubhaft\nmacht. Nehmen Sie Stellung.", .ende, "NOR40236985", linkA `Hindernis.liegtVor⟩
+  | .tilgung => ⟨"tilgung", "Tilgungsplan (drei Jahre)\noder Abschöpfungsplan\n(fünf Jahre) wählen.\nDann Restschuldbefreiung.", .ende, "NOR40236984", linkA `offenePlaene⟩
+  | .abschoepfung => ⟨"abschoepfung", "Abschöpfungsplan: fünf Jahre\npfändbaren Teil an einen\nTreuhänder, Pflichten\nerfüllen. Dann Rest-\nschuldbefreiung.", .ende, "NOR40236984", linkA `offenePlaene⟩
+  | .nachfragen => ⟨"nachfragen", "Unklar: Beschluss und\nAkt ansehen. Schulden-\nberatung fragen.", .ende, "NOR40236984", linkA `rechtzeitig⟩
+
+/-! ## Bild 3: Was bleibt trotz Befreiung? -/
+
+def restEnde : Baum LageRest BlattRest :=
+  .fragen2 "verschwiegen" "Haben Sie diesen Gläubiger\nnicht angegeben, und wusste\ner vom Verfahren nichts?" LageRest.verschwiegen "NOR12037296" (linkR `befreit) .nachfragen
+    (.blatt .vergessen)
+    (.fragen2 "buerge" "Bürgt jemand oder haftet\njemand mit?" LageRest.buerge "NOR40118534" (linkR `Verlangen.moeglich) .nachfragen
+      (.blatt .buerge) (.blatt .erlassen))
+
+def restBaum : Baum LageRest BlattRest :=
+  .fragen2 "strafe" "Ist die Schuld eine\nGeldstrafe?" LageRest.strafe "NOR40118534" (linkR `befreit) .nachfragen
+    (.blatt .strafe)
+    (.fragen2 "vorsatz" "Haben Sie jemandem\nvorsätzlich geschadet\n(zum Beispiel Betrug)?" LageRest.vorsatz "NOR12037296" (linkR `befreit) .nachfragen
+      (.fragen2 "abschoepfung" "Endet es mit dem\nAbschöpfungsverfahren?" LageRest.abschoepfung "NOR12037296" (linkR `befreit) .nachfragen
+        (.blatt .vorsatz) restEnde)
+      restEnde)
+
+def BlattRest.kasten : BlattRest → Kasten
+  | .strafe => ⟨"strafe-b", "Sie bleibt. Geldstrafen\nfallen nicht weg.\nÜber Raten mit der\nBehörde sprechen.", .ende, "NOR40118534", linkR `befreit⟩
+  | .vorsatz => ⟨"vorsatz-b", "Offen: Nach dem\nAbschöpfungsverfahren\nbleibt sie. Mit der\nSchuldenberatung prüfen.", .ende, "NOR12037296", linkR `befreit⟩
+  | .vergessen => ⟨"vergessen", "Sie bleibt wahrscheinlich.\nGläubiger sofort\nnachmelden.", .ende, "NOR12037296", linkR `befreit⟩
+  | .buerge => ⟨"buerge-b", "Sie werden befreit, der\nBürge haftet weiter und\nkann nichts von Ihnen\nzurückholen.", .ende, "NOR40118534", linkR `Verlangen.moeglich⟩
+  | .erlassen => ⟨"erlassen", "Der unbezahlte Rest\nfällt mit der Befreiung\nbzw. dem erfüllten\nZahlungsplan weg.", .ende, "NOR40118534", linkR `befreit⟩
+  | .nachfragen => ⟨"nachfragen", "Unklar: Schulden-\nberatung fragen.", .ende, "NOR40118534", linkR `befreit⟩
+
+/-! ## Der Vergleich mit dem Modell -/
+
+/-- Der erste Weg: Ohne Einigung und ohne Unternehmen zählt die Sperre nach zehn Jahren, sonst das Einkommen.
+    * @key p194/abs2/z4 -/
+theorem weg_wie_modell :
+    auswerten ⟨.nein, .nein, .ja, .nein⟩ wegBaum = .sperre ∧ (Schuldenregulierung.inZehnJahren (some (⟨2020, 3, 1⟩, .restschuldbefreiung)) ⟨2027, 1, 4⟩ ⟨2027, 2, 1⟩) = .ja ∧
+    auswerten ⟨.nein, .nein, .nein, .nein⟩ wegBaum = .ohneEinkommen ∧ (⟨0, 36000, .ja⟩ : Schuldenregulierung.Angebot).genuegt = .ja ∧
+    auswerten ⟨.nein, .nein, .nein, .ja⟩ wegBaum = .zahlungsplan ∧ auswerten ⟨.nein, .ja, .nein, .ja⟩ wegBaum = .unternehmen ∧ auswerten ⟨.ja, .nein, .nein, .ja⟩ wegBaum = .aussergericht := by
+  decide +kernel
+
+/-- Verbraucher:innen haben am 29. Dezember 2026 nur den Abschöpfungsplan, Unternehmer:innen auch den Tilgungsplan. -/
+theorem plan_wie_modell :
+    Abschoepfung.offenePlaene true ⟨2026, 12, 29⟩ = [.abschoepfungsplan] ∧ Abschoepfung.offenePlaene false ⟨2026, 12, 29⟩ = [.tilgungsplan, .abschoepfungsplan] ∧
+    auswerten ⟨.ja, .nein, .nein, .nein⟩ planBaum = .abschoepfung ∧ auswerten ⟨.ja, .nein, .nein, .ja⟩ planBaum = .tilgung ∧
+    auswerten ⟨.ja, .ja, .nein, .nein⟩ planBaum = .sperre ∧ auswerten ⟨.ja, .nein, .ja, .nein⟩ planBaum = .hindernis ∧
+    Abschoepfung.Plan.laufzeitJahre .abschoepfungsplan = 5 ∧ Abschoepfung.Plan.laufzeitJahre .tilgungsplan = 3 := by
+  decide +kernel
+
+/-- Wer den Antrag erst nach dem Zahlungsplan stellt, ist ausgeschlossen; gezeichnet ist das als offen. -/
+theorem antrag_wie_modell :
+    Abschoepfung.rechtzeitig [⟨2027, 3, 1⟩] none ⟨2027, 3, 1⟩ = .besteht ∧ Abschoepfung.rechtzeitig [⟨2027, 3, 1⟩] none ⟨2027, 3, 2⟩ = .ausgeschlossen ∧
+    auswerten ⟨.nein, .nein, .nein, .nein⟩ planBaum = .zuSpaet := by
+  decide +kernel
+
+/-- Was bleibt: wie in `Restschuldbefreiung.befreit`. -/
+theorem rest_wie_modell :
+    auswerten ⟨.ja, .nein, .ja, .nein, .nein⟩ restBaum = .strafe ∧ Restschuldbefreiung.befreit true .strafeOderSchenkung ⟨.nein, .nein, .nein⟩ = .ausgeschlossen ∧
+    auswerten ⟨.nein, .ja, .ja, .nein, .nein⟩ restBaum = .vorsatz ∧ Restschuldbefreiung.befreit true .insolvenzforderung ⟨.ja, .nein, .nein⟩ = .ausgeschlossen ∧
+    auswerten ⟨.nein, .ja, .nein, .nein, .nein⟩ restBaum = .erlassen ∧ Restschuldbefreiung.befreit false .insolvenzforderung ⟨.ja, .nein, .nein⟩ = .besteht ∧
+    auswerten ⟨.nein, .nein, .ja, .ja, .nein⟩ restBaum = .vergessen ∧ Restschuldbefreiung.befreit true .insolvenzforderung ⟨.nein, .ja, .nein⟩ = .ausgeschlossen ∧
+    auswerten ⟨.nein, .nein, .ja, .nein, .ja⟩ restBaum = .buerge ∧ Restschuldbefreiung.Verlangen.moeglich .bankVonBuergin = true ∧ Restschuldbefreiung.Verlangen.moeglich .buerginVonSchuldner = false := by
+  decide +kernel
+
+theorem privat_jedes_blatt :
+    [(⟨.ja, .nein, .nein, .ja⟩ : LageWeg), ⟨.nein, .ja, .nein, .ja⟩, ⟨.nein, .nein, .ja, .ja⟩, ⟨.nein, .nein, .nein, .ja⟩, ⟨.nein, .nein, .nein, .nein⟩, ⟨.offen, .nein, .nein, .nein⟩].map (auswerten · wegBaum) =
+      [.aussergericht, .unternehmen, .sperre, .zahlungsplan, .ohneEinkommen, .nachfragen] ∧
+    [(⟨.nein, .nein, .nein, .nein⟩ : LagePlan), ⟨.ja, .ja, .nein, .nein⟩, ⟨.ja, .nein, .ja, .nein⟩, ⟨.ja, .nein, .nein, .ja⟩, ⟨.ja, .nein, .nein, .nein⟩, ⟨.offen, .nein, .nein, .nein⟩].map (auswerten · planBaum) =
+      [.zuSpaet, .sperre, .hindernis, .tilgung, .abschoepfung, .nachfragen] ∧
+    [(⟨.ja, .nein, .nein, .nein, .nein⟩ : LageRest), ⟨.nein, .ja, .ja, .nein, .nein⟩, ⟨.nein, .nein, .nein, .ja, .nein⟩, ⟨.nein, .nein, .nein, .nein, .ja⟩, ⟨.nein, .nein, .nein, .nein, .nein⟩, ⟨.offen, .nein, .nein, .nein, .nein⟩].map (auswerten · restBaum) =
+      [.strafe, .vorsatz, .vergessen, .buerge, .erlassen, .nachfragen] := by
+  decide +kernel
+
+/-! ## Die Zeichnungen -/
+
+def wegDiagramm : Diagramm :=
+  zeichnen "Schulden: welcher Weg?\nKostenlos beraten: Schuldenberatung." BlattWeg.kasten wegBaum
+
+def planDiagramm : Diagramm :=
+  zeichnen "Der Zahlungsplan wird abgelehnt\nDann entscheidet das Gericht über die Abschöpfung." BlattPlan.kasten planBaum
+
+def restDiagramm : Diagramm :=
+  zeichnen "Was bleibt trotz Restschuldbefreiung?\nFür jede Schuld einzeln prüfen." BlattRest.kasten restBaum
+
+theorem privat_wohlgeformt :
+    wegDiagramm.Wohlgeformt ∧ planDiagramm.Wohlgeformt ∧ restDiagramm.Wohlgeformt ∧
+    alleKnotenVerlinkt wegDiagramm = true ∧ alleKnotenVerlinkt planDiagramm = true ∧ alleKnotenVerlinkt restDiagramm = true := by
+  decide +kernel
+
+theorem privat_anfang :
+    (wegDiagramm.knoten.filter (fun k => decide (k.art = .anfang))).map (·.id) = ["einig"] ∧
+    (planDiagramm.knoten.filter (fun k => decide (k.art = .anfang))).map (·.id) = ["beantragt"] ∧
+    (restDiagramm.knoten.filter (fun k => decide (k.art = .anfang))).map (·.id) = ["strafe"] := by
+  decide +kernel
+
+theorem privat_offene_gezeichnet :
+    offeneGezeichnet BlattWeg.kasten [wegBaum] = true ∧ offeneGezeichnet BlattPlan.kasten [planBaum] = true ∧ offeneGezeichnet BlattRest.kasten [restBaum] = true := by
+  decide +kernel
+
+end AustrianLawLean.IO.DiagrammPrivatkonkurs

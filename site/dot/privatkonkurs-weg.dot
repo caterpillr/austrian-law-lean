@@ -1,0 +1,23 @@
+digraph "Schulden: welcher Weg?\nKostenlos beraten: Schuldenberatung." {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Schulden: welcher Weg?\nKostenlos beraten: Schuldenberatung."; labelloc=t; fontname="Helvetica";
+  "einig" [label="Stimmen alle Gläubiger\neinem Nachlass oder\nRaten ohne Gericht zu?", URL="docs/AustrianLawLean/IO/Eroeffnungsantrag.html#AustrianLawLean.IO.Eroeffnungsantrag.antragspflichtig", tooltip="Stimmen alle Gläubiger einem Nachlass oder Raten ohne Gericht zu?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40236931/NOR40236931.html", fillcolor="#dbe9f7"];
+  "unternehmen" [label="Führen Sie derzeit\nein Unternehmen?", URL="docs/AustrianLawLean/IO/Abschoepfung.html#AustrianLawLean.IO.Abschoepfung.offenePlaene", tooltip="Führen Sie derzeit ein Unternehmen?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40236984/NOR40236984.html", fillcolor="#f2f2f2"];
+  "frueher" [label="Lief in den letzten 10\nJahren schon ein Abschöpfungs-\nverfahren (Befreiung oder\nAbbruch)?", URL="docs/AustrianLawLean/IO/Schuldenregulierung.html#AustrianLawLean.IO.Schuldenregulierung.inZehnJahren", tooltip="Lief in den letzten 10 Jahren schon ein Abschöpfungs- verfahren (Befreiung oder Abbruch)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40236981/NOR40236981.html", fillcolor="#f2f2f2"];
+  "einkommen" [label="Verdienen Sie deutlich\nmehr als das\nExistenzminimum?", URL="docs/AustrianLawLean/IO/Schuldenregulierung.html#AustrianLawLean.IO.Schuldenregulierung.Angebot.genuegt", tooltip="Verdienen Sie deutlich mehr als das Existenzminimum?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40236981/NOR40236981.html", fillcolor="#f2f2f2"];
+  "aussergericht" [label="Einigung schriftlich\nfesthalten. Sie bindet\nnur, wer zustimmt.\nSchuldenberatung hilft.", URL="docs/AustrianLawLean/IO/Eroeffnungsantrag.html#AustrianLawLean.IO.Eroeffnungsantrag.antragspflichtig", tooltip="Einigung schriftlich festhalten. Sie bindet nur, wer zustimmt. Schuldenberatung hilft.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40236931/NOR40236931.html", fillcolor="#d0d0d0", peripheries=2];
+  "unternehmen-b" [label="Offen: Anderes Verfahren\nbeim Landesgericht.\nBei Zahlungsunfähigkeit\nAntrag ohne Zögern,\nspätestens nach 60 Tagen.", URL="docs/AustrianLawLean/IO/Eroeffnungsantrag.html#AustrianLawLean.IO.Eroeffnungsantrag.antragspflichtig", tooltip="Offen: Anderes Verfahren beim Landesgericht. Bei Zahlungsunfähigkeit Antrag ohne Zögern, spätestens nach 60 Tagen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40236931/NOR40236931.html", fillcolor="#d0d0d0", peripheries=2];
+  "sperre" [label="Offen: Ein neuer\nZahlungsplan ist wohl\nunzulässig. Andere Wege\nmit Schuldenberatung prüfen.", URL="docs/AustrianLawLean/IO/Schuldenregulierung.html#AustrianLawLean.IO.Schuldenregulierung.inZehnJahren", tooltip="Offen: Ein neuer Zahlungsplan ist wohl unzulässig. Andere Wege mit Schuldenberatung prüfen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40236981/NOR40236981.html", fillcolor="#d0d0d0", peripheries=2];
+  "zahlungsplan" [label="Antrag beim Bezirksgericht\nmit Zahlungsplan: Quote nach\ndrei Jahren Einkommen, bis\nsieben Jahre Zeit. Zugleich\ndas Abschöpfungsverfahren\nbeantragen.", URL="docs/AustrianLawLean/IO/Schuldenregulierung.html#AustrianLawLean.IO.Schuldenregulierung.Angebot.genuegt", tooltip="Antrag beim Bezirksgericht mit Zahlungsplan: Quote nach drei Jahren Einkommen, bis sieben Jahre Zeit. Zugleich das Abschöpfungsverfahren beantragen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40236981/NOR40236981.html", fillcolor="#d0d0d0", peripheries=2];
+  "ohneEinkommen" [label="Zahlungsplan auch ohne\nZahlungen möglich.\nZugleich das Abschöpfungs-\nverfahren beantragen.", URL="docs/AustrianLawLean/IO/Schuldenregulierung.html#AustrianLawLean.IO.Schuldenregulierung.Angebot.genuegt", tooltip="Zahlungsplan auch ohne Zahlungen möglich. Zugleich das Abschöpfungs- verfahren beantragen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40236981/NOR40236981.html", fillcolor="#d0d0d0", peripheries=2];
+  "einig" -> "aussergericht" [label="ja"];
+  "einig" -> "unternehmen" [label="nein"];
+  "unternehmen" -> "unternehmen-b" [label="ja"];
+  "unternehmen" -> "frueher" [label="nein"];
+  "frueher" -> "sperre" [label="ja"];
+  "frueher" -> "einkommen" [label="nein"];
+  "einkommen" -> "zahlungsplan" [label="ja"];
+  "einkommen" -> "ohneEinkommen" [label="nein"];
+}

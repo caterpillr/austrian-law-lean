@@ -3729,6 +3729,7 @@ import AustrianLawLean.IO.AusschussBeschluesse
 import AustrianLawLean.IO.AussonderungSondermasse
 import AustrianLawLean.IO.Bekanntmachung
 import AustrianLawLean.IO.BestandArbeitsvertrag
+import AustrianLawLean.IO.DiagrammPrivatkonkurs
 import AustrianLawLean.IO.Eigenverwaltung
 import AustrianLawLean.IO.Entlohnung
 import AustrianLawLean.IO.Entlohnungsverfahren

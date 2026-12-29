@@ -30,6 +30,7 @@ import AustrianLawLean.AVG.DiagrammBescheid
 import AustrianLawLean.ZustG.DiagrammHinterlegung
 import AustrianLawLean.EO.DiagrammPfaendung
 import AustrianLawLean.ZPO.DiagrammEinspruch
+import AustrianLawLean.IO.DiagrammPrivatkonkurs
 import AustrianLawLean.VwGVG.DiagrammSaeumnis
 import AustrianLawLean.BAO.DiagrammFinanzamt
 import AustrianLawLean.VwGG.DiagrammHoechstgericht
@@ -194,6 +195,9 @@ def beispiele : List (String × Diagramm) :=
     ("zustellung-andere", ZustG.DiagrammHinterlegung.andereDiagramm),
     ("zahlungsbefehl-schreiben", ZPO.DiagrammEinspruch.schreibenDiagramm),
     ("zahlungsbefehl-einspruch", ZPO.DiagrammEinspruch.befehlDiagramm),
+    ("privatkonkurs-weg", IO.DiagrammPrivatkonkurs.wegDiagramm),
+    ("privatkonkurs-plan", IO.DiagrammPrivatkonkurs.planDiagramm),
+    ("privatkonkurs-rest", IO.DiagrammPrivatkonkurs.restDiagramm),
     ("zahlungsbefehl-vorbei", ZPO.DiagrammEinspruch.vorbeiDiagramm),
     ("exekution-lohn", EO.DiagrammPfaendung.lohnDiagramm),
     ("exekution-konto", EO.DiagrammPfaendung.kontoDiagramm),
