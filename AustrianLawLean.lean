@@ -420,6 +420,7 @@ import AustrianLawLean.AktG.Zwangsstrafen258
 import AustrianLawLean.AktG.Zweigniederlassung254
 import AustrianLawLean.AlkStG.Steuer
 import AustrianLawLean.AlkStG.Steuerschuld
+import AustrianLawLean.Alltagsfristen.ASVG11
 import AustrianLawLean.Alltagsfristen.Uebersicht
 import AustrianLawLean.Alltagsfristen.UrhG
 import AustrianLawLean.ALSAG.Befreiungen
@@ -636,6 +637,8 @@ import AustrianLawLean.ASVG.Angehoerige123
 import AustrianLawLean.ASVG.Anstaltspflege144
 import AustrianLawLean.ASVG.Arbeitsunfall
 import AustrianLawLean.ASVG.Auftraggeberhaftung67a
+import AustrianLawLean.ASVG.AusgleichszulageAnspruch
+import AustrianLawLean.ASVG.AusgleichszulageFeststellung
 import AustrianLawLean.ASVG.Auskunft42
 import AustrianLawLean.ASVG.BeitraegeFreiwillig76
 import AustrianLawLean.ASVG.Beitragsgrundlage
@@ -677,8 +680,10 @@ import AustrianLawLean.ASVG.Lohnabzug60
 import AustrianLawLean.ASVG.Meldungen
 import AustrianLawLean.ASVG.Mutterschaft157
 import AustrianLawLean.ASVG.NeutraleZeiten234
+import AustrianLawLean.ASVG.PensionRehabilitation300
 import AustrianLawLean.ASVG.Pensionsanfall86
 import AustrianLawLean.ASVG.Pensionsanpassung2027
+import AustrianLawLean.ASVG.Pensionsbonus299a
 import AustrianLawLean.ASVG.Pflichtversicherung
 import AustrianLawLean.ASVG.Rehabilitationsgeld143a
 import AustrianLawLean.ASVG.RehabilitationUnfall198
@@ -691,6 +696,7 @@ import AustrianLawLean.ASVG.Rueckforderung69
 import AustrianLawLean.ASVG.Schutzfrist122
 import AustrianLawLean.ASVG.Teilversicherung7
 import AustrianLawLean.ASVG.Uebergangsrente211
+import AustrianLawLean.ASVG.Ueberweisungsbetrag308
 import AustrianLawLean.ASVG.Unfallheilbehandlung189
 import AustrianLawLean.ASVG.Unfallleistungen173
 import AustrianLawLean.ASVG.Unfallverhuetung185
@@ -973,6 +979,7 @@ import AustrianLawLean.BEinstG.TaxeAllaussagen
 import AustrianLawLean.BekenntnisgemeinschaftenG.Rechtspersoenlichkeit
 import AustrianLawLean.Bestattung.Diagramm
 import AustrianLawLean.Bestattung.Uebersicht
+import AustrianLawLean.Betraege.ASVG11
 import AustrianLawLean.Betraege.Uebersicht
 import AustrianLawLean.BewHG.Anordnung
 import AustrianLawLean.BewHG.Bewaehrungshelfer
@@ -2121,6 +2128,7 @@ import AustrianLawLean.Fragen.Aufzuege
 import AustrianLawLean.Fragen.AufzuegeKaernten
 import AustrianLawLean.Fragen.AufzuegeVerfahren
 import AustrianLawLean.Fragen.Aufzugsbetrieb
+import AustrianLawLean.Fragen.Ausgleichszulage
 import AustrianLawLean.Fragen.AuslandBeglaubigung
 import AustrianLawLean.Fragen.AuslBGPunkte
 import AustrianLawLean.Fragen.Auslegung

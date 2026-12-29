@@ -1,0 +1,2 @@
+## Versicherung
+| Jahresausgleich zur Ausgleichszulage beantragen (Nebeneinkünfte kamen weniger als 14-mal oder unregelmäßig) | 3 Monate | Ende des Kalenderjahres | nicht sicher, früher handeln | Kein Ausgleich auf Antrag; der Träger kann ihn von sich aus machen | [§ 296 ASVG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40270822/NOR40270822.html) · [Modell](AustrianLawLean/ASVG/AusgleichszulageFeststellung.lean) |
