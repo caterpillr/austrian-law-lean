@@ -619,7 +619,24 @@ prüfbar und aussagekräftig** ist:
      Andere Bedeutungen von „Dokument“ (Vertrag, PDF, API-Dokumentation) und der Fachbegriff „Dokumentnummer“ bleiben; Code-Bezeichner (`dokumente`) auch.
    * **Übersichtsseiten mitziehen:** Enthält ein neues Paket eine Frist, Altersgrenze, Meldepflicht oder einen Betrag, den Menschen im Alltag
      brauchen, kommt im selben Paket die Zeile auf `site/fristen.md`, `site/altersgrenzen.md`, `site/meldepflichten.md` oder `site/betraege.md`
-     (samt Satz im Übersichtsmodul und Test `verify/test_uebersicht_*.py`). Der Paketbericht sagt, was ergänzt wurde oder warum nichts.
+     (samt Satz und Test). Der Paketbericht sagt, was ergänzt wurde oder warum nichts.
+     **Neue Einträge kommen in eigene Dateien je Gesetz**, nicht in die Seite, ihr Übersichtsmodul oder ihren Test; so ändern zwei
+     Beiträge zu verschiedenen Gesetzen nie dieselben Zeilen (`<seite>` ist `fristen`, `meldepflichten`, `altersgrenzen`,
+     `aufbewahrung`, `betraege` oder `befunde`; `<Ordner>` das Modulverzeichnis, für Fristen `Alltagsfristen`):
+     * `site/beitraege/<seite>/<Gesetz>.md`: eine Zeile mit der Überschrift der Seite (`### Steuer`), darunter die Tabellenzeilen
+       oder Listenpunkte. Der Seitenbau hängt sie an die erste Tabelle bzw. letzte Liste des Abschnitts an und zählt die
+       Sprungleiste hoch (`tools/uebersicht_beitraege.py`); eingecheckt wird nichts Erzeugtes. Eine neue Überschrift, ein neuer
+       Abschnitt oder der Fließtext am Seitenanfang gehören weiter in `site/<seite>.md`.
+     * `AustrianLawLean/<Ordner>/<Gesetz>.lean` (außer bei `befunde`): eigener Namensraum mit `inductive Zeile` und den
+       Funktionen wie im Übersichtsmodul (Fristen: `dauer`, `beginn`, `frei`, bei Bedarf `zusatz`; Altersgrenzen: `alter`,
+       `beginn`, `thema`; Aufbewahrung: `jahre`, `monateDazu`, `art`; Meldepflichten: die Sätze; Beträge: `theorem zeile…`),
+       mit den Typen des Übersichtsmoduls und Sätzen, die an die Fachfunktionen binden.
+     * `verify/beitraege/<seite>/<Gesetz>.json` (außer bei `befunde`): Modul und je Zeile Kennung und Prüfsumme; Aufbau und
+       Zusätze im Kopf von `verify/test_uebersicht_beitraege.py`, Prüfsummen mit `--summen` (erst nach Prüfung gegen die Quelle).
+     Bestehende Einträge werden dort geändert, wo sie stehen. **Branches in alter Form** (neue Zeilen direkt in Seite, Modul und
+     Test) mergen wie bisher; stoßen zwei aufeinander, löst im angehaltenen Merge `python3 tools/uebersicht_nachziehen.py` die
+     Anfügungen und Zähler, bildet Nummern und Prüfsummen neu und lässt die Tests laufen. Was es offen lässt oder was rot
+     bleibt (etwa die Reihenfolge von Modul und Seite), ist von Hand zu richten.
    * **Liste vor Text:** Eine Übersichtsseite beginnt mit höchstens zwei kurzen Absätzen, dann kommt die Liste oder Tabelle der Unterseiten.
      Erklärungen (Zählweise, Quellen, Aufbau) stehen darunter, mit einem Link dorthin in der Einleitung.
    * **Aufbau einer Seite (28. 12. 2026):** Rückweg über der Überschrift (`rueckweg` in `site/build.py`; Alltagsseiten zu `uebersichten.html`), Titel wie im

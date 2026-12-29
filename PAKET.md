@@ -144,12 +144,14 @@ Fassungsdatum, Zeile „Fassung:“ mit § und `NOR…`), dann `## Rechtsprechun
   (Ja, Nein oder ‚Das ist offen‘), höchstens fünf kurze Sätze, Alltagssprache mit den Begriffen des Gesetzes, Land
   genannt, nichts über das Modell, keine Geschäftszahlen, auch den Auslandsfall bedenken. Durch den Satz gedeckt (‚immer‘ braucht einen Allsatz, sonst ‚zum Beispiel‘). Neue Datei: Eintrag in `FRAGEN_GRUPPE` in
   `site/build.py`.
-* **Befunde** (`site/befunde.md`): zwei bis drei kurze Aussagesätze ohne Lean-Namen, nicht mit „Ja:“ oder „Nein:“
+* **Befunde** (`site/beitraege/befunde/<Gesetz>.md`, erste Zeile die Überschrift aus `site/befunde.md`): zwei bis drei kurze Aussagesätze ohne Lean-Namen, nicht mit „Ja:“ oder „Nein:“
   beginnend, nur Bewiesenes, mit Bedingungen und Lesart schon beim ersten Lesen.
 * **Übersichtsseiten mitziehen** (A 3b/3c): Frist, Altersgrenze, Meldepflicht, Betrag oder Aufbewahrungsdauer, die
   Privatpersonen oder kleine Betriebe im Alltag brauchen (keine Behördenfristen), kommt im selben Paket auf
   `site/fristen.md`, `altersgrenzen.md`, `meldepflichten.md`, `betraege.md`, `aufbewahrung.md`, samt Ausnahmen, mit
-  Satz im Übersichtsmodul und Test `verify/test_uebersicht_*.py`. Der Bericht sagt, was ergänzt wurde oder warum nichts.
+  Satz. Der Bericht sagt, was ergänzt wurde oder warum nichts. Nicht in diese Dateien schreiben, sondern je Gesetz
+  `site/beitraege/<seite>/<Gesetz>.md`, ein Modul im Übersichtsordner und `verify/beitraege/<seite>/<Gesetz>.json`
+  (Form: A 3 „Übersichtsseiten mitziehen“; Prüfung `verify/test_uebersicht_beitraege.py`).
   Links ab Wurzel; Fragenseiten-Namen aus der ganzen Überschrift.
 * Neues Gesetz: Gesetzesseite (`site/gesetze/liste.json`, `gesetze_gliederung.py abholen`, A 3 „Gesetzesseiten“) und
   `THEMA_GESETZ` in `site/build.py`. Neue ZPO- oder StPO-Module ändern die Verweisdiagramme (A 3d, 3.3).
