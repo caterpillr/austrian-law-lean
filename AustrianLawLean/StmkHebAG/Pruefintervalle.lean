@@ -83,6 +83,7 @@ Zwischenspeicher ergab ebenfalls nichts. Keine Rechtssätze zitiert. Für § 8 A
   Die Zeilen unterscheiden sich von der Salzburger Verordnung (dort 1967 bis 1983) und sind deshalb nicht übernommen.
 * § 23 (Geldstrafen bis 20.000 und 10.000 Euro), § 17 (Inspektionsstellen, Akkreditierung).
 -/
+-- Modultabelle: §§ 8, 9, 26 StHebAG (Prüfintervalle, Anzeige, Inkrafttreten) | `nicht_betretbar_nach_stichtag_nein`, `stmk_hubtisch_nur_gueter_offen`
 
 namespace AustrianLawLean.StmkHebAG.Pruefintervalle
 

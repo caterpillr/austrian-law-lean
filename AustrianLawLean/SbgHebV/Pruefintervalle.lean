@@ -76,6 +76,7 @@ die Titelsuche im Zwischenspeicher ergab ebenfalls nichts. Keine Rechtssätze zi
   modelliert.
 * § 1 und § 2 (Stand der Technik, Brandschutz, Triebwerksräume): keine Fristen.
 -/
+-- Modultabelle: §§ 5, 8, 17 Salzburger Hebeanlagenverordnung (Prüfintervalle, Erstprüfung) | `dreimonatsfrist_nie_nein`, `sbg_hubtisch_nur_gueter_offen`
 
 namespace AustrianLawLean.SbgHebV.Pruefintervalle
 
