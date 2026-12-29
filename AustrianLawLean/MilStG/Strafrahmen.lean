@@ -33,8 +33,8 @@ nicht gerechnet: Die Eingabe `unter21` führt zu `offen`, wo eine Tatsache für 
 ## Zitate
 
 * **§ 7 Abs 1 MilStG (Ausschnitt):** „Wer der Einberufung zum Grundwehrdienst … nicht Folge leistet, ist mit Freiheitsstrafe bis zu drei Monaten
-  oder mit Geldstrafe bis zu 180 Tagessätzen zu bestrafen.“ (Der Wortlaut lautet genauer: „… oder mit Geldstrafe bis zu 180 Tagessätzen“;
-  die Aufzählung der Einberufungen steht vor dem Schlussteil „zu allen Punkten davor“.)
+  oder mit Geldstrafe bis zu 180 Tagessätzen zu bestrafen.“ (Ausgelassen ist die Aufzählung der übrigen
+  Einberufungen; die Strafdrohung gilt für alle.)
 * **§ 7 Abs 2 MilStG:** „Wer der Einberufung zum Grundwehrdienst länger als 30 Tage nicht Folge leistet, ist mit Freiheitsstrafe bis zu einem Jahr zu bestrafen.“
 * **§ 7 Abs 3 MilStG:** „Wer der Einberufung … zu einer Milizübung oder … länger als acht Tage nicht Folge leistet, ist mit Freiheitsstrafe bis zu einem Jahr zu bestrafen.“
 * **§ 8 MilStG:** „… entzieht er sich aber dem Dienst für länger als acht Tage, mit Freiheitsstrafe bis zu einem Jahr zu bestrafen.“ (Der erste Satz
@@ -117,14 +117,15 @@ Rechtssätze RS0087207, RS0087218 und RS0087180 oben.
 * **§ 13, 15, 16, 18 bis 37** (Fahrlässigkeit, Verabredung, Meuterei, Körperverletzung von Vorgesetzten, Wachen, Geheimnis, Diebstahl,
   Fürsorgepflichten, Eingaben): nicht modelliert. Die Strafdrohungen stehen im Gesetz; keine ist in diesem Modul gerechnet.
 * **Art. 12, Art. 24 und § 39** (Übergangs- und Inkrafttretensbestimmungen): siehe Geltungsbeginn.
-* **§ 5 und § 6 Abs 2 im Verhältnis zu Verwaltungsverfahren**: keine Wirkung im Modell.
+* **§ 5** (Weisungen und Erziehungsmaßnahmen): nicht modelliert.
 * **Fristen des § 9 Abs 2 und des § 7**: nicht gerechnet; Eingaben. Die Verschiebung an Samstag, Sonntag oder Feiertag (§ 903 ABGB, § 33 AVG) ist nicht geprüft.
-* **COVID-19-Fristenregeln (22. 3. bis 30. 4. 2020)**: nicht geprüft; für Strafrecht ohne Frist betroffen.
+* **COVID-19-Fristenregeln (22. 3. bis 30. 4. 2020)**: nicht geprüft; sie könnten nur die sechs Wochen des § 9 Abs 2 berühren, die Eingabe sind.
 
 ## Fassung und Rechnung
 
 Monate in ganzen Zahlen. „Mehr als zwölf Monate“ ist `12 < monate`; eine bedingt nachgesehene Strafe von genau einem Jahr löst die
-Wirkungen nicht aus, eine unbedingte schon (sechs Monate übersteigend). Stunden bei § 8 in ganzen Stunden, angebrochene nicht gerechnet.
+Wirkungen nicht aus, eine unbedingte schon (sechs Monate übersteigend). Angebrochene Monate und Stunden sind
+aufzurunden: 24 Stunden und 30 Minuten sind als 25 einzugeben, zwölf Monate und eine Woche als 13. So bleiben die Schwellen genau.
 -/
 
 namespace AustrianLawLean.MilStG.Strafrahmen
@@ -153,7 +154,7 @@ inductive Ergebnis where
   | nachParagraph8
   /-- Der Paragraph erfasst die Tat nicht, weil eine Tatsache fehlt. Andere Paragraphen bleiben offen. -/
   | keinTatbestand
-  /-- Offen: Tat oder Verurteilung vor dem Geltungsbeginn. -/
+  /-- Offen: Tat vor dem Geltungsbeginn oder Täter unter 21. -/
   | offen
   deriving DecidableEq, Repr
 
@@ -176,7 +177,7 @@ def einberufungRahmen (tat : Datum) (art : Einberufung) (tage dauer : Nat) (wirk
   else .bisZu (einberufungHoechstMonate art tage dauer)
 
 /-- § 8 unerlaubte Abwesenheit. `verlassen`: der Soldat hat die Truppe oder den Aufenthaltsort verlassen oder ist ferngeblieben
-    (Tatsache); `vorsaetzlich`: das geschieht vorsätzlich; `unter21`: Täter unter 21 (dann `offen`). `stunden`: Dauer der Entziehung vom Dienst in ganzen Stunden (Lesart: ein Tag hat 24 Stunden).
+    (Tatsache); `vorsaetzlich`: das geschieht vorsätzlich; `unter21`: Täter unter 21 (dann `offen`). `stunden`: Dauer der Entziehung vom Dienst in Stunden, angebrochene aufgerundet (Lesart: ein Tag hat 24 Stunden).
     Länger als 24 Stunden: bis zu sechs Monate; länger als acht Tage (192 Stunden): bis zu einem Jahr. -/
 def abwesenheitRahmen (tat : Datum) (verlassen vorsaetzlich unter21 : Bool) (stunden : Nat) : Ergebnis :=
   if Datum.lt tat geltungsbeginn then .offen
@@ -198,7 +199,7 @@ def desertionRahmen (tat : Datum) (zuEntziehenSucht aufWeiseDesParagraph8 erstma
   else if erstmals && ohneEinsatzBezug && gestelltInSechsWochen && bereit then .nachParagraph8
   else .vonBis 6 60
 
-/-- Tatsachen einer Verurteilung, die § 6 Abs 1 anspricht. `freiheitsstrafeMonate` in ganzen Monaten; `unbedingt`: nicht bedingt
+/-- Tatsachen einer Verurteilung, die § 6 Abs 1 anspricht. `freiheitsstrafeMonate` in Monaten, angebrochene aufgerundet; `unbedingt`: nicht bedingt
     nachgesehen; `vorsaetzlich`: die Tat ist mit Vorsatz begangen; `autoritaetsmissbrauch`: Verurteilung auch oder ausschließlich
     wegen des Vergehens nach § 212 StGB. -/
 structure Verurteilung where
@@ -352,7 +353,7 @@ theorem wirkung_ueber_zwoelf (v : Verurteilung) (hv : v.vorsaetzlich = true) (hm
     wirkungsausloesend v = true := by
   simp [wirkungsausloesend, hv, hm]
 
-/-- Ein Befehl, der die Menschenwürde verletzt, bleibt straflos: der Paragraph erfasst die Tat nicht (§ 17 Z 1). -/
+/-- Wer einen Befehl nicht befolgt, der die Menschenwürde verletzt, bleibt straflos (§ 17 Z 1). -/
 theorem ungehorsam_befehl_menschenwuerde (tat : Datum) (hT : Datum.lt tat geltungsbeginn = false) (u g j : Bool) (m : BefehlMangel)
     (h : m.menschenwuerdeVerletzt = true) :
     ungehorsamRahmen tat u g j m = .keinTatbestand := by
