@@ -1,0 +1,3 @@
+{"modul": "AustrianLawLean/Alltagsfristen/ASVG12.lean",
+ "ab_wann": {"eintrittEreignis": "Entstehen des Anspruchs", "leistungOderAufwand": "Inanspruchnahme der Leistung"},
+ "zeilen": [{"summe": "e0652559a8", "id": "kvLeistung"}, {"summe": "31b6314263", "id": "kostenerstattung"}, {"summe": "656885972b", "id": "pensionsrate"}]}
