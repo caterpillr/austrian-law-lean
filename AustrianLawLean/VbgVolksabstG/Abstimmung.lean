@@ -56,24 +56,25 @@ Wortlaut (Auszug):
 ## Geltungsbeginn
 
 Modelliert ist die Fassung vom 29. Dezember 2026. Die Daten je Bestimmung (RIS, Gesamtfassung): § 2 seit 1. Jänner 2019; § 6 seit 21. Mai 2008;
-§ 7, § 15 und § 32 seit 1. Juli 2022; § 9 seit 1. Jänner 2002; § 11, § 13 und § 34 seit 14. Mai 2014; § 35 und § 36 seit 31. Dezember 1987;
+§ 7, § 15 und § 32 seit 1. Juli 2022; § 9 seit 1. Jänner 2002; § 10 seit 1. Jänner 2019; § 11, § 13 und § 34 seit 14. Mai 2014; § 35 und § 36 seit 31. Dezember 1987;
 § 37 seit 1. Jänner 2019; § 39 seit 17. August 2012; § 41 seit 1. Juli 2022; § 49 und § 52 seit 1. Jänner 2025; § 51 seit 31. Dezember 1987;
 § 57 seit 20. Jänner 2012. Die Fassungen davor sind nicht verglichen. Die Funktionen ohne Zusatz `…Ab` gelten für jedes Datum, also auch für
 Verfahren vor den Fassungsdaten; nur die `…Ab`-Funktionen geben vor ihrem Fassungsdatum `none`. Für Volksbegehren und Abstimmungen vor einem
 Fassungsdatum sagt das Modell daher nichts, außer über die `…Ab`-Funktionen.
 
-Übergangsrecht: Nach § 97 Abs 2 (Novelle LGBl. Nr. 4/2022) sind Auflagen zur öffentlichen Einsicht nach § 41 in der Fassung vor dem 1. Juli 2022, die
+Übergangsrecht: Nach § 97 Abs 2 (Novelle LGBl. Nr. 4/2022) sind Kundmachungen, Verlautbarungen bzw. Auflagen zur öffentlichen Einsicht nach § 41 in der Fassung vor dem 1. Juli 2022, die
 vor diesem Tag begonnen wurden, nach altem Recht zu beenden; `veroeffentlichungRechtzeitigAb` gibt daher erst ab diesem Tag eine Antwort. § 96 Abs 1
 (Inkrafttreten 1. Jänner 2014, ohne § 40), § 98 Abs 3 (§ 60 Gemeindeebene) und § 99 Abs 2 (Verweise §§ 43 und 44) betreffen das Modell nicht.
 
 ## Lesarten
 
-* **Fristberechnung (§ 6 Abs 1, § 6 Abs 2, § 7):** Nach § 6 Abs 1 gelten für Fristen die Regeln des AVG. § 6 Abs 2 verschiebt das Ende einer
+* **Fristberechnung (§ 6 Abs 1, § 6 Abs 2, § 7):** Nach § 6 Abs 1 gelten für Fristen die Regeln des AVG; „Die Tage des Postenlaufes sind jedoch in die Frist einzurechnen.“ (Satz 2) ist nicht modelliert: Eine Einbringung mit Post am letzten Tag ist im Modell nicht gesondert geprüft. § 6 Abs 2 verschiebt das Ende einer
   Rechtsmittelfrist vom Sonntag oder dienstfreien Tag auf den nächsten Werktag; die hier modellierten Fristen (Entscheidung, Eintragung, Antrag,
   Stimmkarte) sind keine Rechtsmittelfristen. § 7 sagt für sie das Gegenteil nahe: Fallen andere Fristen auf einen Sonntag oder dienstfreien Tag,
   sind dafür Amtsstunden festzusetzen, was für ein Ende an diesem Tag spricht. Ob dann verschoben wird, sagt der Text nicht eindeutig. Das Modell
   rechnet deshalb mit `rechtzeitigMitOderOhneVerschiebung`: Fällt das rechnerische Ende auf einen Tag, an dem die Verschiebung das Ergebnis
-  ändert, gibt es `offen`. Der Tag des Ereignisses (Überreichung, Zustellung, Beschluss, Anordnung) zählt nicht mit (Lesart).
+  ändert, gibt es `offen`. Der Tag des Ereignisses (Überreichung, Zustellung, Beschluss, Anordnung) zählt nicht mit (Lesart). Für die
+  Eintragungsfrist (§ 11) und die Stimmkarte (§ 49) rechnet das Modell ohne Verschiebung.
 * **Frist der Eintragung (§ 11 Abs 1):** Acht Wochen sind 56 Tage; der erste Tag der Eintragungsfrist zählt mit, das Ende ist der 56. Tag ab Beginn
   (Lesart). Die Vier-Monats-Grenze wird nach `Datum.plusMonate` vom Zustellungstag gerechnet.
 * **Mehrheit der Landtagsmitglieder (§ 36):** absolute Mehrheit der Mitglieder (mehr als die Hälfte der Gesamtzahl), Lesart.
@@ -96,8 +97,8 @@ ferner LVwG-375-1/2020-R11 (ECLI:AT:LVWGVO:2020:LVwG.375.1.2020.R11, zu § 60 Ab
 Für die modellierten Landesbestimmungen wurde damit keine Entscheidung gefunden, die eine Lesart beantwortet. Eine Abfrage beim Justiz entfällt.
 
 Nachabfrage (Leser, 29. Dezember 2026, Stichwortsuche nach Norm und Begriff, Vfgh, Vwgh, Lvwg): zu § 9 (Kaution) wurden Entscheidungstexte
-gefunden, die den Wortlaut bestätigen, ohne neue Lesart: VfGH WI-11/04 (29. September 2005; „Gesamtzahl der Eintragungen nicht wenigstens die Hälfte
-der für ein Volksbegehren erforderlichen Eintragungen“, Kaution nicht zurückzuerstatten), VfGH B1262/01 (4. Dezember 2001; Rückerstattung zur Hälfte
+gefunden, die den Wortlaut bestätigen, ohne neue Lesart: VfGH WI-11/04 (29. September 2005; »Gesamtzahl der Eintragungen nicht wenigstens die Hälfte
+der für ein Volksbegehren erforderlichen Eintragungen«, Kaution nicht zurückzuerstatten), VfGH B1262/01 (4. Dezember 2001; Rückerstattung zur Hälfte
 bei Abweisung nach § 9 Abs 2 L-VAG), VfGH B1304/98 (28. Juni 2001) und VfGH B482/09 (22. September 2009, Fassung 2008, § 59). Zu § 39 Abs 4 und § 49
 Abs 3 (Stimmkarte) gibt es keinen Treffer außer dem Erkenntnis G166/2020 und WI-11/04 (Abstimmungstag, Eingabe gegen das Ergebnis, nicht die Frist).
 Die Entscheidungen sind Quellen für den Wortlaut, keine Rechtssätze im Sinne des Hausstils. ECLI fehlt für die Entscheidungen 2001, 2005 und 2009
@@ -132,11 +133,19 @@ auf der Seite. Zu § 39 Abs 5 (Wahltag) und § 49 Abs 3 keine Entscheidung.
 
 * § 1 (Geltungsbereich), § 3 bis § 5 (Behörden, Vertrauenspersonen), § 7a (Anbringen), § 8 (Antrag, Bevollmächtigte) und § 12 bis § 14 (Veröffentlichung,
   Eintragung, Abschluss; Bestätigung der Eintragung: Form).
-* § 16 bis § 18 (im Volltext nicht enthalten, siehe Befunde), § 19 bis § 31 (Volksbegehren auf Antrag von Gemeinden, Gemeindeebene).
+* § 16 bis § 18 (im Volltext nicht enthalten, siehe Befunde), § 19 bis § 31 (Vorlage an Landesregierung und Landtag, Volksbegehren nach dem
+  Gemeindegesetz, Anordnung nach der Landesverfassung; nicht Gegenstand des Modells).
+* § 15 Abs 1 Satz 1: die Landeswahlbehörde entscheidet innerhalb von zwei Wochen nach Einlangen aller Niederschriften (Verfahrensfrist, nicht modelliert).
+* § 39 Abs 1 bis 3 und 6, § 39 Abs 4 letzter Satz (Stichtag = Tag der Anordnung); § 57 Abs 1 und 3 (Amtsblatt, Mitteilung an den Landtag).
+* § 2 Abs 2 (Antragsberechtigung: Wählerkartei, 16 Jahre) und § 49 Abs 1 (Anspruch nur bei voraussichtlicher Verhinderung).
+* § 37 Abs 2: innerhalb eines Monats nach Verständigung können neue Unterstützungserklärungen derselben Personen vorgelegt werden; das Modell
+  kennt diese Nachreichung nicht und gibt für neue Erklärungen nach der Antragsfrist `nein`.
+* § 49 Abs 3: telefonische Beantragung ist unzulässig; die Funktion `stimmkarteMuendlich` setzt einen persönlichen Antrag voraus.
+* § 50 Abs 4: die Frist für die Wähler endet mit dem Schließen des letzten Abstimmungslokals (nicht Freitag 12.00 Uhr, der nur für die Auswertung gilt).
 * § 2 Abs 1 mit der Staatsbürgerschaft und dem Wahlausschluss: `auslandsfristLandesbuerger` prüft nur die Landesbürger-, Wohnsitz- und Zehn-Jahre-Teilbedingung.
 * § 32 Abs 1 (Dringlichkeit des Gesetzesbeschlusses) und § 37 Abs 1 (Zulässigkeit der Volksabstimmung) als Voraussetzungen der Antragsfrist.
 * § 33 (Anträge allgemein), § 38, § 40 (Bundesregierung: Zuwarten), § 42 (Abstimmungsbroschüre), § 43 und § 44 (Wählerverzeichnis,
-  Abstimmungssprengel), § 45 (Zulassung), § 46 bis § 48 (Stimmzettel, Ausfüllen: Form), § 50 (Abgabe mit Stimmkarte, Briefwahl, Fristen am Freitag),
+  Abstimmungssprengel), § 45 (Zulassung), § 46 bis § 48 (Stimmzettel, Ausfüllen: Form), § 50 (Abgabe mit Stimmkarte, Briefwahl),
   § 52 (ungültige Stimmzettel, nur vereinfacht als `gueltig`), § 53 (Verlängerung der Abstimmungshandlung), § 54 bis § 56 (Ermittlung, Niederschrift, Feststellung).
 * § 39 Abs 4 Satz 3 (außerordentliche Verhältnisse, Zwölf-Wochen-Regel) nur als Eingabe `ausserordentlich`; § 39 Abs 5 (Wahltag) nur als Eingabe `wahltag`
   mit dem Wortlaut ‚allgemeiner Vertretungskörper oder Europäisches Parlament‘.
@@ -157,7 +166,7 @@ open AustrianLawLean.Grundlagen.Fristende (rechtzeitigMitOderOhneVerschiebung)
 /-- § 9 Abs 1: Kaution in Euro. -/
 def kaution : Nat := 720
 
-/-- § 15 Abs 1, Feststellung: wenigstens 10 % der Stimmberechtigten (Eingabe: Stimmberechtigte und gültige Eintragungen). Die Schwelle, ab der ein
+/-- § 15 Abs 1, Feststellung (nur bei Volksbegehren in Angelegenheiten der Gesetzgebung): wenigstens 10 % der Stimmberechtigten (Eingabe: Stimmberechtigte und gültige Eintragungen). Die Schwelle, ab der ein
     Volksbegehren vorliegt, steht in der Landesverfassung und ist hier nicht geführt. -/
 def zehnProzentErreicht (stimmberechtigte eintragungen : Nat) : Bool := decide (stimmberechtigte ≤ 10 * eintragungen)
 
@@ -174,7 +183,8 @@ def kautionErstattung (vorliegt zurueckgezogen abgewiesen halbe : Bool) : Nat :=
 
 /-- § 10 Abs 1 und § 37 Abs 1 (vier Wochen nach Überreichung; drei Wochen nach Ablauf der Antragsfrist): Entscheidung der Behörde innerhalb einer
     Frist, Lesart: der Tag des Ereignisses zählt nicht mit; Verschiebung nach § 6 Abs 1 offen, wo sie das Ergebnis ändert. Die Hemmung durch die
-    COVID-19-Gesetze (22. März bis 30. April 2020) rechnet `behoerdenfrist` mit, sodass ein Verfahren in dieser Zeit `offen` ergibt. -/
+    COVID-19-Gesetze (22. März bis 30. April 2020) rechnet `behoerdenfrist` mit; nur wenn die Frist in diesen Zeitraum fällt, wird das Ergebnis `offen`
+    (eine Entscheidung innerhalb der Regelfrist bleibt `ja`). -/
 def entscheidungInnerhalb (ereignis entscheid : AustrianLawLean.Grundlagen.Datum) (tage : Nat) : Wertung :=
   AustrianLawLean.Grundlagen.GrundverkehrFrist.behoerdenfrist ereignis (AustrianLawLean.Grundlagen.Datum.plusTage ereignis tage) entscheid
 
@@ -196,7 +206,9 @@ def antragsfristRechtzeitig (beschluss einreichung : AustrianLawLean.Grundlagen.
 def antragQuorumErreicht (antragsberechtigte gemeinden landtagsmitglieder gesamtzahl : Nat) : Bool :=
   decide (10000 ≤ antragsberechtigte) || decide (10 ≤ gemeinden) || decide (gesamtzahl < 2 * landtagsmitglieder)
 
-/-- § 39 Abs 4 und 5: Der Abstimmungstag ist ein Sonntag, er liegt nach der Kenntnis (§ 30 oder § 38) und höchstens 112 Tage (16 Wochen) danach.
+/-- § 39 Abs 4 und 5: Der Abstimmungstag ist ein Sonntag, er liegt ab der Kenntnis (einschließlich des Kenntnistages; Kenntnis durch Beschluss
+    nach § 31 Abs 2, Verordnung, Entscheidung nach § 37, § 30 oder § 38 als Eingabe) und höchstens 112 Tage (16 Wochen) danach. Mit einer
+    außerordentlichen Lage (`ausserordentlich` nicht `.nein`) ist auch ein Sonntag vor der Kenntnis `offen`.
     Ein Wahltag (§ 39 Abs 5, Eingabe `wahltag`) ist ausgeschlossen. Ist eine außerordentliche Lage möglich (Eingabe `ausserordentlich`, Satz 3 nicht
     modelliert), gibt es `offen`, sofern die Grenze nicht eingehalten ist. -/
 def abstimmungstagVbg (kenntnis tag : AustrianLawLean.Grundlagen.Datum) (wahltag ausserordentlich : Wertung) : Wertung :=
@@ -243,7 +255,8 @@ def auslandsfristLandesbuerger (vorVerlegungLandesbuerger hauptwohnsitzAusland :
     (Wertung.und hauptwohnsitzAusland
       (Wertung.ofBool (AustrianLawLean.Grundlagen.Datum.le stichtag (AustrianLawLean.Grundlagen.Datum.plusJahre verlegung 10))))
 
-/-- § 57 Abs 2: Die Kundmachung nach einer Volksabstimmung über ein Gesetz. Lesart A: Mehrheit der gültigen Stimmen, Lesart B: Mehrheit der
+/-- § 57 Abs 2: Die Kundmachung im Landesgesetzblatt nach einer Volksabstimmung über ein Gesetz (das Ergebnis selbst ist nach Abs 1 immer im
+    Amtsblatt kundzumachen). Lesart A: Mehrheit der gültigen Stimmen, Lesart B: Mehrheit der
     Stimmberechtigten. Gehen beide gleich aus, ist das Ergebnis gleich; sonst `offen`. -/
 def kundmachungVbg (stimmberechtigte ja nein : Nat) : Wertung :=
   let mehrheitA := decide (nein < ja)
