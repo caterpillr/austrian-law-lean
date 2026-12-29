@@ -1,0 +1,187 @@
+import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Fristende
+import AustrianLawLean.Grundlagen.HemmungFruehjahr2020
+import AustrianLawLean.Grundlagen.Wertung
+
+/-!
+# Heeresentschädigungsgesetz: Mindestbemessungsgrundlage, Besitzstand, Erhöhungsbetrag und Anzeige (§§ 3, 18, 26, 37 HEG)
+
+Keine Rechtsauskunft. Siehe README.
+
+Fassung: RIS, geltende Fassung am 29. Dezember 2026, Gesetzesnummer 20009440, CC BY 4.0. Dokumentnummern (alle seit dem
+Inkrafttreten am 1. Juli 2016, § 46 Abs 1): § 3 `NOR40178391`, § 18 `NOR40178406`, § 26 `NOR40178414`, § 37 `NOR40178425`.
+
+Zitate (Wortlaut des RIS):
+* **§ 3 Abs 1:** „Liegt die Bemessungsgrundlage für die Rente nach den Bestimmungen der gesetzlichen Unfallversicherung unter der zum
+  Zeitpunkt des Rentenanfalles geltenden Mindestbemessungsgrundlage, so ist der Rentenbemessung die Mindestbemessungsgrundlage
+  zugrunde zu legen.“
+* **§ 3 Abs 2:** „Die Mindestbemessungsgrundlage für das Kalenderjahr 2016 beträgt 10 206,00 €. An die Stelle dieses Betrages treten
+  ab 1. Jänner eines jeden Jahres die unter Bedachtnahme auf § 108 Abs. 6 ASVG mit dem jeweiligen Anpassungsfaktor (§ 108f ASVG)
+  vervielfachten Beträge.“
+* **§ 18 Abs 1 (Satz 1 und 2):** „Bei einer Neufeststellung einer von der Allgemeinen Unfallversicherungsanstalt übernommenen
+  Beschädigtenrente (§ 15) besteht der Anspruch jedenfalls in der Höhe der zuletzt bestehenden rechtskräftig zuerkannten Leistung
+  weiter, sofern die neu festgestellte Rente samt Zusatzrente geringer ist als der aktuelle Betrag der aus dem HVG übergeleiteten
+  Versehrtenrente (§ 15 Abs. 1 Z 1) zusammen mit der Schwerstbeschädigtenzulage. Ist sie höher oder gleich hoch gebührt die neue
+  Rente samt Zusatzrente anstelle der bisherigen Rente und Schwerstbeschädigtenzulage.“
+* **§ 18 Abs 2:** „Abs. 1 gilt nicht, wenn der Neufeststellung eine Besserung des Gesundheitszustandes zugrunde liegt.“
+* **§ 26 Abs 2:** „Der Erhöhungsbetrag gemäß § 23 Abs. 5 HVG ist einzustellen, sofern die Minderung der Erwerbsfähigkeit unter
+  50 vH sinkt.“
+* **§ 37 Satz 1:** „Die Bezieher von einkommensabhängigen Leistungen sind verpflichtet, jede ihnen bekannte Veränderung in den
+  Einkommensverhältnissen binnen zwei Wochen der Allgemeinen Unfallversicherungsanstalt anzuzeigen.“
+
+Beträge sind in Cent, Anteile in Prozent (ganze Zahlen). Die Anpassung nach § 3 Abs 2 (Anpassungsfaktor) steht nicht im Gesetz:
+für andere Jahre als 2016 ist die Mindestbemessungsgrundlage `none`.
+
+## Geltungsbeginn
+
+Das Gesetz gilt ab dem 1. Juli 2016 (§ 46 Abs 1, `inkrafttreten`). Für Rentenanfälle, Neufeststellungen und Anzeigen davor liefern
+die Funktionen `none`, `nichtGeregelt` oder `offen`: es gilt das HVG, dessen Fassung hier nicht modelliert ist. Die Fassung des § 3 ist
+die von 2016; der Anpassungsfaktor ab 2017 steht nicht im Gesetz.
+
+## Lesarten (nicht im Wortlaut entschieden)
+
+* **Rentenanfall im Jahr (§ 3 Abs 1).** Maßgeblich ist das Kalenderjahr des Rentenanfalls; die Mindestbemessungsgrundlage 2016 gilt
+  nur für Anfälle im Jahr 2016.
+* **Besitzstand bei Neufeststellung (§ 18 Abs 1).** Der Vergleich ist der Betrag der neu festgestellten Rente samt Zusatzrente gegen
+  den aktuellen Betrag der übergeleiteten Versehrtenrente samt Schwerstbeschädigtenzulage, beide in Cent. Die „der zuletzt bestehenden rechtskräftig zuerkannten Leistung“ ist eine Eingabe.
+* **„Sinkt unter 50 vH“ (§ 26 Abs 2).** Das Wort „sinkt“ setzt eine frühere Minderung von mindestens 50 vH voraus. War sie schon vorher
+  darunter, ist es offen, ob die Vorschrift greift (Lesart; kein Fall des Wortlauts).
+* **Zählweise der zwei Wochen (§ 37).** Die Frist beginnt mit dem Tag, an dem die Veränderung bekannt wird. Der Tag der Kenntnis zählt
+  nicht mit (Annahme). Die Verschiebung ist eine Eingabe (`Regel`), weil der Text keine Verschiebungsregel nennt.
+
+## Nicht modelliert
+
+* **§ 1 (Anspruchsberechtigte, Dienstbeschädigung, Wegunfälle, Abs 3 bis 15 und Abs 7 mit ASVG-Verweisen).** Die Anerkennung als
+  Dienstbeschädigung folgt aus den ASVG-Kriterien; die Verweise ins ASVG sind nicht gerechnet.
+* **§ 3 für Rentenanfälle außerhalb des Jahres 2016.** Die Anpassungsfaktoren des § 108f ASVG stehen nicht im Gesetz; siehe `none`.
+* **§ 18 Abs 3 und 4 (Herabsetzung der Minderung bei Beschädigten über 50 Jahre; berufskundliche Einschätzung).** Die Voraussetzungen
+  (Rentenbezugsdauer, Lebensalter) und die Minderung sind Eingaben, die hier nicht geprüft werden.
+* **§ 19 (Zusatzrente bei mindestens 70 vH), § 20 bis § 22, § 23 bis § 25 (Valorisierung, Einkommensprüfung, Richtsätze).** Die
+  Richtsätze nach § 293 ASVG und die Valorisierung stehen nicht im Gesetz; sie sind nicht gerechnet.
+* **§ 25 Abs 2 (Einstellung der einkommensabhängigen Leistung bei Überschreiten des Richtsatzes für sechs Monate).** Die Beträge der
+  Richtsätze stehen im ASVG und ändern sich jährlich: nicht gerechnet.
+* **§ 2, § 4 bis § 6, § 8 bis § 9 (Verfahren, Kostenersatz, Datenschutz, Steuerfreiheit, Zusammentreffen).** Zuständigkeiten und
+  Verfahrensregeln ohne Rechenregel.
+* **§ 10 bis § 17, § 27 bis § 36, § 38 bis § 43a (Übergangsrecht ab 1. Juli 2016).** Übergangsregeln für Altfälle des HVG; sie betreffen
+  bestehende Rechte und sind hier nicht als eigene Rechtsfolge modelliert.
+* **§ 44 bis § 46 (Außerkrafttreten des HVG, Vollziehung, Inkrafttreten).** Keine Rechtsfolge für die Entscheidung im Einzelfall.
+
+## Spannungen
+
+Keine. Die Rechtsprechung zum Gesetz ist nicht abgefragt (siehe `RIS-WANT.md` der Arbeit); kein Rechtssatz ist belegt.
+
+## Befunde
+
+* Eine Mindestbemessungsgrundlage gilt nur für den Rentenanfall im Jahr 2016 und ist für andere Jahre nicht gerechnet
+  (`mindest_2016`).
+* Die neu festgestellte Rente bleibt im Besitzstand, wenn sie unter dem übergeleiteten Betrag liegt; keine Besserung vorausgesetzt
+  (`besitzstand_grenze`).
+* Der Erhöhungsbetrag ist nach § 26 Abs 2 nur einzustellen, wenn die Minderung unter 50 vH sinkt (`erhoehung_grenze`).
+* Die Anzeigefrist von zwei Wochen ist mit dem Kalender gerechnet, die Verschiebung nach der gewählten Regel (`anzeige_frist`).
+
+Keine Rechtsauskunft. Siehe README.
+-/
+-- Modultabelle: §§ 3, 18, 26, 37 HEG, Mindestbemessung, Besitzstand, Erhöhungsbetrag, Anzeige | `mindest_2016`, `besitzstand_grenze`, `erhoehung_grenze_heg`, `anzeige_frist_heg`
+
+namespace AustrianLawLean.HEG.Entschaedigung
+
+open AustrianLawLean.Grundlagen (Datum)
+open AustrianLawLean.Grundlagen.Fristende (Fristkalender Ende Regel)
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
+
+/-- Inkrafttreten des Gesetzes (§ 46 Abs 1): 1. Juli 2016. Davor gilt das HVG, nicht geregelt. -/
+def inkrafttreten : Datum := ⟨2016, 7, 1⟩
+
+/-- Mindestbemessungsgrundlage nach § 3 Abs 2 für das Kalenderjahr: 10 206,00 Euro (1 020 600 Cent) für 2016. Für andere Jahre
+    steht im Gesetz nur der Vervielfältigungsweg über den Anpassungsfaktor: `none`. -/
+def mindestBemessung (jahr : Nat) : Option Nat :=
+  if jahr = 2016 then some 1020600 else none
+
+/-- Rentenbemessung nach § 3 Abs 1 (in Cent): liegt die Bemessungsgrundlage unter der Mindestbemessungsgrundlage des Jahres des
+    Rentenanfalls, zählt die Mindestbemessungsgrundlage. Vor dem 1. Juli 2016 oder ohne Mindestbetrag: `none`. -/
+def rentenBemessung (anfall : Datum) (grundlage : Nat) : Option Nat :=
+  if anfall.lt inkrafttreten then none
+  else match mindestBemessung anfall.jahr with
+    | none => none
+    | some m => some (max grundlage m)
+
+/-- Ergebnis der Neufeststellung nach § 18 Abs 1 und 2. -/
+inductive Neufeststellung where
+  /-- Die zuletzt rechtskräftig zuerkannte Leistung bleibt (in Cent). -/
+  | bisherige (cent : Nat)
+  /-- Die neu festgestellte Rente samt Zusatzrente gilt (in Cent). -/
+  | neue (cent : Nat)
+  /-- Nicht geregelt: vor dem 1. Juli 2016, oder bei Besserung des Gesundheitszustandes (§ 18 Abs 2: Abs 1 gilt nicht). -/
+  | nichtGeregelt
+  deriving DecidableEq, Repr
+
+/-- § 18 Abs 1 bis 2: Ist die neue Rente samt Zusatzrente (`neu`) geringer als der aktuelle Betrag der übergeleiteten Versehrtenrente
+    samt Schwerstbeschädigtenzulage (`aktuell`), bleibt die bisherige Leistung (`bisher`). Ist sie höher oder gleich hoch, gilt die
+    neue. Bei Besserung (Abs 2) oder vor dem Inkrafttreten: `nichtGeregelt`. Alle Beträge in Cent. -/
+def neufeststellungRente (tag : Datum) (bisher neu aktuell : Nat) (besserung : Bool) : Neufeststellung :=
+  if tag.lt inkrafttreten then .nichtGeregelt
+  else if besserung then .nichtGeregelt
+  else if decide (neu < aktuell) then .bisherige bisher
+  else .neue neu
+
+/-- § 26 Abs 2: Der Erhöhungsbetrag „ist einzustellen, sofern die Minderung der Erwerbsfähigkeit unter 50 vH sinkt“. Vorher
+    mindestens 50 vH und jetzt unter 50 vH: „ja“. Jetzt mindestens 50 vH: „nein“, diese Vorschrift verlangt keine Einstellung.
+    War schon vorher unter 50 vH: „offen“ (Lesart, siehe Kopf). Prozent als ganze Zahlen. -/
+def erhoehungVerlangtEinstellung (vorher jetzt : Nat) : Wertung :=
+  if decide (50 ≤ jetzt) then .nein
+  else if decide (50 ≤ vorher) then .ja
+  else .offen
+
+/-- Die Rechtsfolge des § 37: Die Frist von zwei Wochen ab dem Tag der Kenntnis ist mit dem Kalender zu rechnen. Die Regel für
+    Samstage, Sonntage und Feiertage ist eine Eingabe (`Regel`), weil der Text keine nennt. -/
+def anzeigeEnde (r : Regel) (kal : Fristkalender) (kenntnis : Datum) : Option Ende :=
+  if kenntnis.lt ⟨2000, 1, 1⟩ then none
+  else some (AustrianLawLean.Grundlagen.HemmungFruehjahr2020.ende r kal kenntnis.toTag (kenntnis.toTag + 14))
+
+/-- Rechtzeitig nach § 37: die Anzeige am Tag `anzeige` ist vor dem Ende der Frist (Ende.rechtzeitig). Die Hemmung im Frühjahr 2020
+    (COVID-19-Fristen, `HemmungFruehjahr2020.ende`) wird auf diese Frist als Lesart angewandt: der Text nennt sie nicht. -/
+def anzeigeRechtzeitig (r : Regel) (kal : Fristkalender) (kenntnis anzeige : Datum) : Wertung :=
+  match anzeigeEnde r kal kenntnis with
+  | none => .offen
+  | some e => e.rechtzeitig anzeige.toTag
+
+end AustrianLawLean.HEG.Entschaedigung
+
+namespace AustrianLawLean.HEG.Entschaedigung
+
+open AustrianLawLean.Grundlagen (Datum)
+open AustrianLawLean.Grundlagen.Fristende (Fristkalender Ende Regel argKalender)
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
+
+/-- Mindestbemessungsgrundlage 2016: 10 206,00 Euro. Ein Rentenanfall am 1. Juli 2016 mit 10 000 Euro Grundlage zählt 10 206,00 Euro;
+    mit 10 206,01 Euro die Grundlage selbst. Ein Anfall 2017 ist nicht gerechnet. -/
+theorem mindest_2016 :
+    rentenBemessung ⟨2016, 7, 1⟩ 1000000 = some 1020600 ∧
+    rentenBemessung ⟨2016, 7, 1⟩ 1020601 = some 1020601 ∧
+    rentenBemessung ⟨2017, 1, 1⟩ 1000000 = none := by
+  decide
+
+/-- Besitzstand: Die neue Rente von 500 Euro liegt unter den übergeleiteten 520 Euro, also bleiben 540 Euro. Bei 520 Euro gilt die neue
+    Rente (gleich hoch). Bei Besserung gilt die Regel nicht. -/
+theorem besitzstand_grenze :
+    neufeststellungRente ⟨2017, 3, 1⟩ 54000 50000 52000 false = .bisherige 54000 ∧
+    neufeststellungRente ⟨2017, 3, 1⟩ 54000 52000 52000 false = .neue 52000 ∧
+    neufeststellungRente ⟨2017, 3, 1⟩ 54000 50000 52000 true = .nichtGeregelt := by
+  decide
+
+/-- Erhöhungsbetrag: Sinkt die Minderung von 60 vH auf 49 vH, ist er einzustellen; von 60 auf 50 vH nicht. Ist die Minderung schon
+    unter 50 vH, ist es offen (Lesart). -/
+theorem erhoehung_grenze_heg :
+    erhoehungVerlangtEinstellung 60 49 = .ja ∧
+    erhoehungVerlangtEinstellung 60 50 = .nein ∧
+    erhoehungVerlangtEinstellung 40 45 = .offen := by
+  decide
+
+/-- Anzeigefrist: Kenntnis am 3. März 2017 (ein Freitag), vierzehn Tage später der 17. März 2017 (ein Freitag). Die Anzeige am
+    17. März ist rechtzeitig, am 18. März nicht. -/
+theorem anzeige_frist_heg :
+    anzeigeRechtzeitig Regel.zivilrecht argKalender ⟨2017, 3, 3⟩ ⟨2017, 3, 17⟩ = .ja ∧
+    anzeigeRechtzeitig Regel.zivilrecht argKalender ⟨2017, 3, 3⟩ ⟨2017, 3, 18⟩ = .nein := by
+  decide
+
+end AustrianLawLean.HEG.Entschaedigung
