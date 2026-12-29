@@ -72,6 +72,13 @@ Zu §§ 130 bis 154 keine Rechtssätze in der Abfrage vom 28. Dezember 2026.
 * § 132 (Bekanntmachung der abstimmungspflichtigen Beschlüsse), § 137 Abs 1 (unverzügliche Anordnung) und Abs 3, § 140, § 142 Abs 3
   (Verweise auf die Gemeindewahlordnungen), § 143 Abs 1 lit a und c und Abs 2, § 144, § 145 Abs 1 (eindeutiger Zettel: `gueltig`) und Abs 3,
   §§ 147 bis 151 (Wahlhandlung, Ermittlung, Niederschrift, Verlautbarung), § 153 Abs 1.
+* @nicht-modelliert 20000542/p137/abs1: unverzügliche Anordnung durch Verordnung, ohne Frist in Zahlen.
+* @nicht-modelliert 20000542/p137/abs3: Verlautbarung der Verordnung.
+* @nicht-modelliert 20000542/p141/abs2: eine Stimme je Person, ohne Rechenregel im Modell (Stimmzahlen sind Eingaben).
+* @nicht-modelliert 20000542/p142/abs3: Verweis auf die Gemeindewahlordnungen.
+* @nicht-modelliert 20000542/p145/abs1: eindeutiger amtlicher Stimmzettel: dieselbe Regel wie § 70 Abs 1 (`gueltig`).
+* @nicht-modelliert 20000542/p145/abs3: Beilagen und Zusätze bleiben ohne Wirkung.
+* @nicht-modelliert 20000542/p153/abs1: Zuständigkeit des Gemeinderates und Begründungspflicht.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -112,11 +119,11 @@ theorem beschluss_gilt_grenze : beschlussGilt 101 100 = .ja ∧ beschlussGilt 10
 def verordnungVollstaendig (frage wortlaut tag : Bool) : Bool := frage && wortlaut && tag
 
 /-- § 138 (ebenso § 160): Auflage während der letzten vier Wochen vor dem Tag. Liegt der Beginn der Auflage am oder vor dem 28. Tag davor.
-    @key 20000542/p138/satz1 -/
+    @key 20000542/p138/t1/satz1 -/
 def auflageVorTagRechtzeitig (beginn tag : Datum) : Bool := decide (beginn.toTag + 28 ≤ tag.toTag)
 
 /-- § 138 (ebenso § 160): am Tag selbst müssen Verordnung und Information in jedem Lokal aufliegen.
-    @key 20000542/p138/satz2 -/
+    @key 20000542/p138/t1/satz2 -/
 def lokaleErfuellt (lokale lokaleMitUnterlagen : Nat) : Option Bool :=
   if lokale = 0 ∨ lokale < lokaleMitUnterlagen then none else some (lokale == lokaleMitUnterlagen)
 

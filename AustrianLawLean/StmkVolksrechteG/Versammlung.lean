@@ -62,6 +62,15 @@ Zu §§ 177 bis 186 keine Rechtssätze in der Abfrage vom 28. Dezember 2026.
 
 * § 180 (Vorsitz), § 180a (Kinder und Jugendliche, Soll-Bestimmung ohne Rechtsfolge), § 181 Abs 3, § 182 Abs 1 („umgehend“), § 183
   (Jahresbericht), § 186 Abs 1 Satz 2 und 3 (Weiterleitung), Abs 2 und 3 (Hinweis auf Maßnahmen, keine Gemeindeverwaltungsabgaben).
+* @nicht-modelliert 20000542/p177/abs1: Zweck der Gemeindeversammlung.
+* @nicht-modelliert 20000542/p178/abs2: Form der einzelnen Eintragung.
+* @nicht-modelliert 20000542/p178/abs3: einmal eintragen; dieselbe Zählregel wie `unterstuetzungen`.
+* @nicht-modelliert 20000542/p178/abs4: Adressat des Antrags (Bürgermeister).
+* @nicht-modelliert 20000542/p181/abs1: Eingaberecht für jedermann, ohne Voraussetzung.
+* @nicht-modelliert 20000542/p181/abs3: Verwaltungsrecht bleibt unberührt.
+* @nicht-modelliert 20000542/p182/abs1: „umgehend“ ohne Frist in Zahlen.
+* @nicht-modelliert 20000542/p186/abs2: Hinweis auf getroffene Maßnahmen in der Aufklärung.
+* @nicht-modelliert 20000542/p186/abs3: keine Gemeindeverwaltungsabgaben, ohne Rechenregel.
 
 Keine Rechtsauskunft. Siehe README.
 -/
