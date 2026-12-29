@@ -4,7 +4,7 @@ import AustrianLawLean.BgldJagdG.Verbote
 # Burgenländisches Jagdgesetz 2017: Wildfütterung, Kirrung und Abhalten des Wildes (§§ 88, 104)
 
 Fassung: RIS, Landesrecht Burgenland, Burgenländisches Jagdgesetz 2017, Gesetzesnummer 20001124, abgefragt am 29. Dezember 2026:
-§ 88 (`LBG40023402`), § 104 (`LBG40018992`), § 162 (`LBG40026696`).
+§ 88 (`LBG40023402`), § 89 (`LBG40026692`), § 104 (`LBG40018992`), § 162 (`LBG40026696`).
 
 Zitate:
 * **§ 88 Abs 1:** „In der Zeit von 1. April bis 30. September besteht ein generelles Fütterungsverbot für Schalenwild.“
@@ -13,6 +13,9 @@ Zitate:
   Mindestabstand von 200 m zu landwirtschaftlich genutzten Flächen betrieben werden.“
 * **§ 88 Abs 7:** „Verboten ist das Verabreichen von Futter und Salz in Niederwaldbeständen unter zehn Jahren und in Hochwaldbeständen
   unter 30 Jahren.“
+* **§ 88 Abs 7:** „Die Vorlage auf Kirrungen hat derart zu erfolgen, dass eine Aufnahme des Futters durch Wildwiederkäuer nicht möglich
+  ist.“
+* **§ 89 Abs 1:** „nur mit Zustimmung der Grundeigentümerin oder des Grundeigentümers gestattet“
 * **§ 88 Abs 8:** „im Umkreis von 200 m kein Hochstand errichtet sein darf“
 * **§ 88 Abs 9:** „Die Bestimmungen des Abs. 1 bis 8 gelten nicht für umfriedete Eigenjagdgebiete und Wildgehege.“
 * **§ 104 Abs 1:** „wobei die Verwendung von Stacheldraht verboten ist“
@@ -30,8 +33,9 @@ Abschussplanung wieder, ohne ihn auszulegen. Keine auslegende Entscheidung zu §
 
 ## Befunde
 
-* **Sommerverbot (`sommer_kein_schalenwildfutter`):** Von April bis September darf Schalenwild außerhalb der Kirrung für Schwarzwild
-  nicht gefüttert werden.
+* **Sommerverbot (`sommer_nie_zugelassen`):** Von April bis September lässt § 88 Abs 1 keine Fütterung von Schalenwild zu. Daneben
+  stehen die Kirrung für Schwarzwild (Abs 3), die Ablenkungsfütterung im Wald (Abs 8), die Notzeit (Abs 4) und die umfriedeten
+  Gebiete (Abs 9).
 * **Kirrungen je Fläche (`kirrungen_je_angefangene_100ha`):** Schon ein angefangenes Hundert Hektar zählt voll: 101 ha erlauben sechs
   Kirrungen.
 * **Winter ohne Aufzählung:** § 88 Abs 1 erlaubt von Oktober bis März bestimmtes Futter für Wildwiederkäuer. Ob anderes Futter dann
@@ -39,22 +43,28 @@ Abschussplanung wieder, ohne ihn auszulegen. Keine auslegende Entscheidung zu §
 * **Ablenkungsfütterung im Sommer:** Abs 8 nennt das Verhältnis zum Sommerverbot des Abs 1 nicht; gerechnet werden nur die
   Voraussetzungen des Abs 8.
 
+## Lesarten
+
+* Der Satz des § 88 Abs 7 zur Vorlage auf Kirrungen ist wörtlich allgemein gefasst und wird für jede Kirrung verlangt, nicht nur
+  im jungen Waldbestand.
+
 ## Geltungsbeginn
 
 § 88 gilt in der gerechneten Fassung seit 27. Februar 2021 (LGBl. Nr. 8/2021); die Fassung davor regelte die Fütterung anders und
-wird nicht gerechnet. § 104 gilt seit 1. Mai 2017, wird hier aber mit demselben Tag geführt wie das Modul. Der Strafrahmen ist der
+wird nicht gerechnet. Die Sätze des § 89 Abs 1 zu Zustimmung und Bewilligung lauten in allen Fassungen seit 1. Mai 2017 gleich. § 104 gilt seit 1. Mai 2017, wird hier aber mit demselben Tag geführt wie das Modul. Der Strafrahmen ist der
 der seit 4. Juli 2024 geltenden Fassung des § 162. Die Formen `…Am` geben für frühere Tage `none`.
 
 ## Nicht modelliert
 
 * § 88 Abs 2 außer der Höchstmenge je Haufen, Abs 4 (Notzeit: die Verordnung der Bezirksverwaltungsbehörde ist Eingabe, ihr Inhalt
   nicht), Abs 5 und 6, die Vorlageart in Trommeln über die Wertung der Lockmenge hinaus; § 104 Abs 2 und 3, Wildschaden.
-* Verordnungen nach § 88 Abs 5. Verschulden, Strafbemessung, Verjährung.
+* § 89 Abs 2 bis 4 (Wege, Einsprünge, Entfernung); ob eine Zustimmung nach § 89 Abs 1 auch für eine bloße Ablenkungsfütterung
+  nötig ist. Verordnungen nach § 88 Abs 5. Verschulden, Strafbemessung, Verjährung.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 88, 104 Burgenländisches Jagdgesetz 2017: Sommerverbot, Kirrung 1 kg und drei je 100 ha, Jungwald, Ablenkungsfütterung, Vertreiben ohne Hunde | `sommer_kein_schalenwildfutter`, `kirrungen_je_angefangene_100ha`
+-- Modultabelle: §§ 88, 89, 104 Burgenländisches Jagdgesetz 2017: Sommerverbot, Kirrung 1 kg und drei je 100 ha, Jungwald, Ablenkungsfütterung, Vertreiben ohne Hunde | `sommer_nie_zugelassen`, `kirrungen_je_angefangene_100ha`
 
 namespace AustrianLawLean.BgldJagdG.Fuetterung
 
@@ -140,26 +150,32 @@ structure Kirrung where
   anzahl : Nat
   /-- Wald-, Schilf- und unproduktive Fläche in Hektar. -/
   hektar : Nat
-  /-- Niederwald unter zehn oder Hochwald unter 30 Jahren. -/
-  jungbestand : Bool
-  /-- Wildwiederkäuer können das Futter nicht aufnehmen. -/
+  /-- Wildwiederkäuer können das Futter nicht aufnehmen (§ 88 Abs 7). -/
   wiederkaeuerSicher : Bool
+  /-- § 89 Abs 1: Zustimmung der Grundeigentümerin oder des Grundeigentümers zur Kirrung. -/
+  grundeigentuemerZustimmt : Bool
+  /-- § 89 Abs 1: Bewilligung der Bezirksverwaltungsbehörde an Stelle der Zustimmung. -/
+  behoerdlichBewilligt : Bool
+  /-- Umfriedetes Eigenjagdgebiet oder Wildgehege (§ 88 Abs 9). -/
+  umfriedet : Bool
 
-/-- § 88 Abs 3 und 7: Ist die Kirrung zulässig? Steht ein Mangel fest, `nein`, auch wenn eine Wertung offen ist. -/
-def kirrungZulaessig (k : Kirrung) : Wertung :=
-  Wertung.und
+/-- §§ 88 Abs 3 und 7, 89 Abs 1: Ist die Kirrung zulässig? Steht ein Mangel fest, `nein`, auch wenn eine Wertung offen ist.
+    `none`: umfriedetes Gebiet, § 88 gilt dort nicht (Abs 9). -/
+def kirrungZulaessig (k : Kirrung) : Option Wertung :=
+  if k.umfriedet then none else some (Wertung.und
     (Wertung.ofBool (decide (k.grammJeTag ≤ 1000) && !k.aufLandwirtschaftlicherFlaeche &&
       (decide (200 ≤ k.abstandMeter) || k.zustimmung) && decide (k.anzahl ≤ kirrungenHoechstens k.hektar) &&
-      (!k.jungbestand || k.wiederkaeuerSicher)))
-    (Wertung.und k.artgerecht (if k.inTrommelOderKiste then k.nurLockmenge else .ja))
+      k.wiederkaeuerSicher && (k.grundeigentuemerZustimmt || k.behoerdlichBewilligt)))
+    (Wertung.und k.artgerecht (if k.inTrommelOderKiste then k.nurLockmenge else .ja)))
 
 /-- § 88 Abs 7: Bestand, in dem Futter und Salz verboten sind. -/
 def jungbestand (niederwald : Bool) (bestandsalter : Nat) : Bool :=
   if niederwald then decide (bestandsalter < 10) else decide (bestandsalter < 30)
 
-/-- § 88 Abs 7: Ist Futter oder Salz im Bestand verboten? Ausgenommen sind Kirrungen (dann `kirrungZulaessig`) und Salz allein. -/
-def imWaldVerboten (niederwald : Bool) (bestandsalter : Nat) (kirrung nurSalz : Bool) : Bool :=
-  jungbestand niederwald bestandsalter && !kirrung && !nurSalz
+/-- § 88 Abs 7 und 9: Ist Futter oder Salz im Bestand verboten? Ausgenommen sind Kirrungen (dann `kirrungZulaessig`), Salz allein
+    und umfriedete Gebiete. `false` heißt nur: nicht nach diesem Verbot. -/
+def imWaldVerboten (umfriedet niederwald : Bool) (bestandsalter : Nat) (kirrung nurSalz : Bool) : Bool :=
+  !umfriedet && jungbestand niederwald bestandsalter && !kirrung && !nurSalz
 
 /-- § 88 Abs 8: Ablenkungsfütterung. -/
 structure Ablenkung where
@@ -173,14 +189,18 @@ structure Ablenkung where
   nebenWegen : Wertung
   /-- Der Bezirksverwaltungsbehörde vor der Errichtung lagegenau benannt. -/
   vorabBenannt : Bool
+  /-- Niederwald unter zehn oder Hochwald unter 30 Jahren (§ 88 Abs 7). -/
+  imJungbestand : Bool
+  /-- Umfriedetes Eigenjagdgebiet oder Wildgehege (§ 88 Abs 9). -/
+  umfriedet : Bool
 
-/-- § 88 Abs 8: die Voraussetzungen der Ablenkungsfütterung. Ein Hochstand in genau 200 m ist offen. `nein` heißt: keine
-    Ablenkungsfütterung nach Abs 8. -/
-def ablenkungNachAbs8 (a : Ablenkung) : Wertung :=
-  Wertung.und
+/-- § 88 Abs 7 bis 9: die Voraussetzungen der Ablenkungsfütterung, mit dem Futterverbot im jungen Bestand. Ein Hochstand in genau
+    200 m ist offen. `nein` heißt: keine Ablenkungsfütterung nach Abs 8. `none`: umfriedetes Gebiet (Abs 9). -/
+def ablenkungNachAbs8 (a : Ablenkung) : Option Wertung :=
+  if a.umfriedet then none else some (Wertung.und
     (Wertung.ofBool (a.tag.gueltig && decide (3 ≤ a.tag.monat ∧ a.tag.monat ≤ 10) && a.imWald && decide (a.grammJeTag ≤ 1000) && a.vorabBenannt &&
-      decide (200 ≤ a.hochstandMeter)))
-    (Wertung.und (if a.hochstandMeter = 200 then .offen else .ja) (Wertung.nicht a.nebenWegen))
+      !a.imJungbestand && decide (200 ≤ a.hochstandMeter)))
+    (Wertung.und (if a.hochstandMeter = 200 then .offen else .ja) (Wertung.nicht a.nebenWegen)))
 
 /-- § 88 Abs 2: flächige Vorlage von Kleinmengen in Haufen bis drei Kilogramm, ausschließlich für Feldhasen. -/
 def haufenFuerHasen (gramm : Nat) (nurFeldhasen : Bool) : Bool := nurFeldhasen && decide (gramm ≤ 3000)
@@ -210,7 +230,7 @@ def strafrahmenFuetterung : Nat × Nat := (36, 1800)
 def beispieltag (m : Nat) : Datum := ⟨2027, m, 1⟩
 
 /-- § 88 Abs 1: Von April bis September ist Futter für Schalenwild außerhalb von Kirrung und Ablenkungsfütterung nie zugelassen. -/
-theorem sommer_kein_schalenwildfutter (umfriedet notzeit : Bool) (tag : Datum) (w : Wild) (f : Futter) (e : Bool)
+theorem sommer_nie_zugelassen (umfriedet notzeit : Bool) (tag : Datum) (w : Wild) (f : Futter) (e : Bool)
     (h : sommer tag = true) : schalenwildFuettern umfriedet notzeit tag w f e ≠ some .zugelassen := by
   unfold schalenwildFuettern
   split
@@ -241,41 +261,50 @@ example : kirrungenHoechstens 0 = 0 ∧ kirrungenHoechstens 1 = 3 ∧ kirrungenH
 /-- Muster: eine zulässige Kirrung. -/
 def musterKirrung : Kirrung :=
   { grammJeTag := 1000, artgerecht := .ja, inTrommelOderKiste := false, nurLockmenge := .offen, aufLandwirtschaftlicherFlaeche := false,
-    abstandMeter := 200, zustimmung := false, anzahl := 3, hektar := 100, jungbestand := false, wiederkaeuerSicher := false }
+    abstandMeter := 200, zustimmung := false, anzahl := 3, hektar := 100, wiederkaeuerSicher := true, grundeigentuemerZustimmt := true,
+    behoerdlichBewilligt := false, umfriedet := false }
 
 /-- § 88 Abs 3: Auf landwirtschaftlich genutzter Fläche ist die Kirrung nie zulässig, auch mit Zustimmung. -/
-theorem kirrung_nie_auf_acker (k : Kirrung) (h : k.aufLandwirtschaftlicherFlaeche = true) : kirrungZulaessig k = .nein := by
+theorem kirrung_nie_auf_acker (k : Kirrung) (h : k.aufLandwirtschaftlicherFlaeche = true) (hu : k.umfriedet = false) :
+    kirrungZulaessig k = some .nein := by
   unfold kirrungZulaessig
-  simp only [h]
-  simp [Wertung.ofBool, Wertung.und]
+  simp [h, hu, Wertung.ofBool, Wertung.und]
 
-example : kirrungZulaessig musterKirrung = .ja ∧
-    kirrungZulaessig { musterKirrung with grammJeTag := 1001 } = .nein ∧
-    kirrungZulaessig { musterKirrung with abstandMeter := 199 } = .nein ∧
-    kirrungZulaessig { musterKirrung with abstandMeter := 199, zustimmung := true } = .ja ∧
-    kirrungZulaessig { musterKirrung with anzahl := 4 } = .nein ∧
-    kirrungZulaessig { musterKirrung with inTrommelOderKiste := true } = .offen ∧
-    kirrungZulaessig { musterKirrung with artgerecht := .offen } = .offen ∧
-    kirrungZulaessig { musterKirrung with jungbestand := true } = .nein ∧
-    kirrungZulaessig { musterKirrung with jungbestand := true, wiederkaeuerSicher := true } = .ja := by decide
+example : kirrungZulaessig musterKirrung = some .ja ∧
+    kirrungZulaessig { musterKirrung with grammJeTag := 1001 } = some .nein ∧
+    kirrungZulaessig { musterKirrung with abstandMeter := 199 } = some .nein ∧
+    kirrungZulaessig { musterKirrung with abstandMeter := 199, zustimmung := true } = some .ja ∧
+    kirrungZulaessig { musterKirrung with anzahl := 4 } = some .nein ∧
+    kirrungZulaessig { musterKirrung with inTrommelOderKiste := true } = some .offen ∧
+    kirrungZulaessig { musterKirrung with artgerecht := .offen } = some .offen ∧
+    kirrungZulaessig { musterKirrung with wiederkaeuerSicher := false } = some .nein ∧
+    kirrungZulaessig { musterKirrung with grundeigentuemerZustimmt := false } = some .nein ∧
+    kirrungZulaessig { musterKirrung with grundeigentuemerZustimmt := false, behoerdlichBewilligt := true } = some .ja ∧
+    kirrungZulaessig { musterKirrung with umfriedet := true } = none := by decide
 
-example : imWaldVerboten true 9 false false = true ∧ imWaldVerboten true 10 false false = false ∧
-    imWaldVerboten false 29 false false = true ∧ imWaldVerboten false 30 false false = false ∧
-    imWaldVerboten false 5 false true = false ∧ imWaldVerboten false 5 true false = false := by decide
+example : imWaldVerboten false true 9 false false = true ∧ imWaldVerboten false true 10 false false = false ∧
+    imWaldVerboten false false 29 false false = true ∧ imWaldVerboten false false 30 false false = false ∧
+    imWaldVerboten false false 5 false true = false ∧ imWaldVerboten false false 5 true false = false ∧
+    imWaldVerboten true false 5 false false = false := by decide
 
 /-- Muster: eine Ablenkungsfütterung nach Abs 8. -/
 def musterAblenkung : Ablenkung :=
-  { tag := ⟨2027, 3, 1⟩, imWald := true, hochstandMeter := 201, grammJeTag := 1000, nebenWegen := .nein, vorabBenannt := true }
+  { tag := ⟨2027, 3, 1⟩, imWald := true, hochstandMeter := 201, grammJeTag := 1000, nebenWegen := .nein, vorabBenannt := true,
+    imJungbestand := false, umfriedet := false }
 
-example : ablenkungNachAbs8 musterAblenkung = .ja ∧ ablenkungNachAbs8 { musterAblenkung with tag := ⟨2027, 2, 28⟩ } = .nein ∧
-    ablenkungNachAbs8 { musterAblenkung with tag := ⟨2027, 10, 31⟩ } = .ja ∧ ablenkungNachAbs8 { musterAblenkung with tag := ⟨2027, 11, 1⟩ } = .nein ∧
-    ablenkungNachAbs8 { musterAblenkung with hochstandMeter := 200 } = .offen ∧
-    ablenkungNachAbs8 { musterAblenkung with hochstandMeter := 199 } = .nein ∧
-    ablenkungNachAbs8 { musterAblenkung with grammJeTag := 1001 } = .nein ∧
-    ablenkungNachAbs8 { musterAblenkung with imWald := false } = .nein ∧
-    ablenkungNachAbs8 { musterAblenkung with vorabBenannt := false } = .nein ∧
-    ablenkungNachAbs8 { musterAblenkung with nebenWegen := .ja } = .nein ∧
-    ablenkungNachAbs8 { musterAblenkung with nebenWegen := .offen } = .offen := by decide
+example : ablenkungNachAbs8 musterAblenkung = some .ja ∧
+    ablenkungNachAbs8 { musterAblenkung with tag := ⟨2027, 2, 28⟩ } = some .nein ∧
+    ablenkungNachAbs8 { musterAblenkung with tag := ⟨2027, 10, 31⟩ } = some .ja ∧
+    ablenkungNachAbs8 { musterAblenkung with tag := ⟨2027, 11, 1⟩ } = some .nein ∧
+    ablenkungNachAbs8 { musterAblenkung with hochstandMeter := 200 } = some .offen ∧
+    ablenkungNachAbs8 { musterAblenkung with hochstandMeter := 199 } = some .nein ∧
+    ablenkungNachAbs8 { musterAblenkung with grammJeTag := 1001 } = some .nein ∧
+    ablenkungNachAbs8 { musterAblenkung with imWald := false } = some .nein ∧
+    ablenkungNachAbs8 { musterAblenkung with vorabBenannt := false } = some .nein ∧
+    ablenkungNachAbs8 { musterAblenkung with imJungbestand := true } = some .nein ∧
+    ablenkungNachAbs8 { musterAblenkung with umfriedet := true } = none ∧
+    ablenkungNachAbs8 { musterAblenkung with nebenWegen := .ja } = some .nein ∧
+    ablenkungNachAbs8 { musterAblenkung with nebenWegen := .offen } = some .offen := by decide
 
 example : haufenFuerHasen 3000 true = true ∧ haufenFuerHasen 3001 true = false ∧ haufenFuerHasen 100 false = false := by decide
 

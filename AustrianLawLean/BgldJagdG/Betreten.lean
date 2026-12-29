@@ -20,6 +20,8 @@ Zitate:
 * **§ 101 Abs 4:** „Kommt die oder der Jagdausübungsberechtigte dieser Aufforderung innerhalb von 48 Stunden nicht nach“
 * **§ 101 Abs 6:** „Das Füttern und Kirren von Wild jedweder Art sowie das Betreten von Hochständen, Ansitzen, Futterstellen und
   Kirrstellen ist jagdfremden Personen verboten.“
+* **§ 162 Abs 1:** „mit einer Geldstrafe von 360 Euro bis 3 600 Euro, im Falle ihrer Uneinbringlichkeit mit Freiheitsstrafe von vier Tagen
+  bis sechs Wochen zu bestrafen“ (Z 13: unbefugtes Durchstreifen mit Gerät, § 100 Abs 1 und 2)
 * **§ 162 Abs 3:** „mit einer Geldstrafe bis 1 100 Euro, im Falle ihrer Uneinbringlichkeit mit Freiheitsstrafe bis zu zwei Wochen“
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
@@ -32,7 +34,8 @@ Volltext ‚Jagdgebiet durchstreifen Burgenland‘ 0 Treffer). Das belegt nicht,
 ## Befunde
 
 * **Spazieren ist nicht verboten (`ohne_geraet_nicht_verboten`):** § 100 Abs 1 verbietet das Durchstreifen abseits der Wege nur mit
-  Gewehr, Fallen oder Fanggeräten. Ohne solche Geräte ergibt sich ein Verbot erst aus einer Sperre (§ 96), einer Treib-, Riegel- oder
+  Gewehr, Fallen oder Fanggeräten. Jagdfremde dürfen dabei das Wild weder verfolgen noch beunruhigen (§ 101 Abs 1). Ohne solche Geräte ergibt sich ein
+  Betretungsverbot erst aus einer Sperre (§ 96), einer Treib-, Riegel- oder
   Drückjagd (§ 100 Abs 3) oder aus anderen Vorschriften.
 * **Hase in der Baumschule (`baumschule_erst_nach_48_stunden`):** Selbst erlegen darf die Besitzerin oder der Besitzer erst, wenn die
   Frist von 48 Stunden nach der Aufforderung abgelaufen ist.
@@ -48,7 +51,7 @@ des § 162. Die Formen `…Am` geben für frühere Tage `none`.
 ## Nicht modelliert
 
 * § 96 Abs 1, 3 und 4 (Voraussetzungen und Kundmachung der Sperre; ob sie besteht, ist Eingabe), § 100 Abs 2 (Abnahme der Geräte),
-  die Hinweistafeln und das Platzverbot nach § 100 Abs 3, § 101 Abs 3 (Fasanerien) und Abs 7 (Fischerei), § 97.
+  die Pflicht, die Jagd nicht zu stören (§ 100 Abs 3), die Hinweistafeln und das Platzverbot nach § 100 Abs 3, § 101 Abs 3 (Fasanerien) und Abs 7 (Fischerei), § 97.
 * Ob Straßen oder Wege vorliegen, ist Eingabe. Andere Betretungsregeln (Forstgesetz, Naturschutz, Privatrecht des Grundeigentums).
 * Die Tötung wildernder Hunde und streunender Katzen nach § 70 Abs 3 bis 5 steht in `Jagdschutz`.
 * Verschulden, Rechtfertigung, Strafbemessung, Verjährung.
@@ -146,15 +149,18 @@ inductive Handlung where
   | fuettern
   /-- § 101 Abs 6: Hochstand, Ansitz, Futterstelle oder Kirrstelle betreten. -/
   | jagdeinrichtungBetreten
+  /-- § 104 Abs 4: Wild vom eigenen Grundstück vertreiben. -/
+  | vertreibenVomEigenenGrund (mitHunden : Bool)
   deriving DecidableEq, Repr
 
 /-- § 101 Abs 1 und 6: Ist die Handlung für eine Person verboten? Wer zur Jagd zugelassen ist oder dabei verwendet wird, fällt
-    nicht darunter (`nein` heißt nur: nicht nach diesen Absätzen). Das Fernhalten nach § 104 Abs 4 ist ausgenommen und steht in
-    `Fuetterung`. -/
+    nicht darunter (`nein` heißt nur: nicht nach diesen Absätzen). Das Vertreiben nach § 104 Abs 4 (ohne Hunde) ist von Abs 1
+    ausgenommen. -/
 def fremdVerboten (jagdfremd : Bool) (h : Handlung) : Wertung :=
   if !jagdfremd then .nein
   else match h with
     | .stoerhandlung s => s
+    | .vertreibenVomEigenenGrund h => Wertung.ofBool h
     | _ => .ja
 
 /-- § 101 Abs 4: Hasen oder wilde Kaninchen in einer Baumschule oder Intensivobstanlage. -/
@@ -197,6 +203,9 @@ def imHofErlaubt (besitzer imHofOderGarten : Bool) (t : Tier) (voraussetzungen78
     | .habichtBussardSperberElsterAaskraehe => voraussetzungen78
     | .anderes => .nein
 
+/-- § 162 Abs 1 Z 13: Strafrahmen in Euro `(mindest, höchst)` für das unbefugte Durchstreifen mit Gerät. -/
+def strafrahmenDurchstreifen : Nat × Nat := (360, 3600)
+
 /-- § 162 Abs 3: Höchstbetrag der Geldstrafe in Euro (Z 10 bis 14). -/
 def strafeBisEuro : Nat := 1100
 
@@ -205,6 +214,8 @@ theorem ohne_geraet_nicht_verboten (d : Durchstreifen) (h : d.mitGeraet = false)
   simp [durchstreifenVerboten, h]
 
 example : durchstreifenVerboten ⟨false, false, false, false⟩ = false := by decide
+example : fremdVerboten true (.vertreibenVomEigenenGrund false) = .nein ∧ fremdVerboten true (.vertreibenVomEigenenGrund true) = .ja := by
+  decide
 example : durchstreifenVerboten ⟨false, true, false, false⟩ = true := by decide
 example : durchstreifenVerboten ⟨true, true, false, false⟩ = false ∧ durchstreifenVerboten ⟨false, true, true, false⟩ = false ∧
     durchstreifenVerboten ⟨false, true, false, true⟩ = false := by decide

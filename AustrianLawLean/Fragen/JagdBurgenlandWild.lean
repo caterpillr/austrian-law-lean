@@ -19,16 +19,17 @@ open AustrianLawLean.Grundlagen.Wertung.Wertung
 open BgldJagdG.Betreten in
 /-- **Frage:** Sie wollen im Burgenland abseits der Wege durch ein Jagdgebiet spazieren, ohne Waffe oder Falle. Verbietet Ihnen das
     Jagdrecht das an einem gewöhnlichen Tag?
-    **Antwort:** Nein. Verboten ist es abseits der Wege mit Gewehr, Fallen oder Fanggeräten. Anders ist es in einem gesperrten
+    **Antwort:** Nein, das Gehen allein ist nicht verboten. Verboten ist es abseits öffentlicher oder allgemein als Verbindung benützter
+    Wege mit Gewehr, Fallen oder Fanggeräten. Das Wild dürfen Sie dabei aber nicht verfolgen oder beunruhigen. Anders ist es in einem gesperrten
     Wildschutzgebiet und während einer Treib-, Riegel- oder Drückjagd. Ob Sie den Grund betreten dürfen, richtet sich außerdem nach
-    anderen Regeln, etwa dem Forstrecht und dem Eigentum. (§ 100 Abs 1 Bgld. Jagdgesetz 2017) -/
+    anderen Regeln, etwa dem Forstrecht und dem Eigentum. (§§ 100 Abs 1 und 101 Abs 1 Bgld. Jagdgesetz 2017) -/
 theorem frage_spazieren_abseits : durchstreifenVerboten ⟨false, false, false, false⟩ = false := by decide
 
 open BgldJagdG.Betreten in
 /-- **Frage:** Im Burgenland läuft gerade eine Treibjagd. Dürfen Sie als Spaziergängerin oder Spaziergänger abseits von Straßen und
     Wegen durch das bejagte Gebiet gehen?
-    **Antwort:** Nein. Während der Jagd dürfen Sie das Gebiet abseits der Straßen und Wege nicht betreten, und auf Aufforderung des
-    Jagdschutzes müssen Sie sofort gehen. Sonst droht eine Geldstrafe bis 1 100 Euro. Land- und forstwirtschaftliche Arbeit bleibt
+    **Antwort:** Nein. Während der Jagd dürfen Sie das Gebiet abseits öffentlicher oder allgemein als Verbindung benützter Wege nicht
+    betreten und die Jagd nicht stören. Auf Aufforderung des Jagdschutzes müssen Sie sofort gehen. Sonst droht eine Geldstrafe bis 1 100 Euro. Land- und forstwirtschaftliche Arbeit bleibt
     erlaubt. (§§ 100 Abs 3 und 162 Abs 3 Bgld. Jagdgesetz 2017) -/
 theorem frage_treibjagd : beiJagdVerboten ⟨.treibjagd, true, false, false, false⟩ = ja ∧ strafeBisEuro = 1100 := by decide
 
@@ -84,9 +85,11 @@ theorem frage_hund_vertreiben :
     abhaltenErlaubt (.zaunGitterMauer false) false = ja := by decide
 
 open BgldJagdG.Fuetterung in
-/-- **Frage:** Sie üben im Burgenland die Jagd aus und wollen im Juli Heu für Rehe vorlegen. Ist das erlaubt?
+/-- **Frage:** Sie üben im Burgenland die Jagd aus und wollen im Juli wie im Winter eine Heufütterung für Rehe beschicken. Ist das
+    erlaubt?
     **Antwort:** Nein. Von April bis September gilt ein Fütterungsverbot für Schalenwild. Anders ist es bei einer von der Behörde
-    festgestellten Notzeit und in umfriedeten Eigenjagdgebieten und Wildgehegen. (§ 88 Abs 1, 4 und 9 Bgld. Jagdgesetz 2017) -/
+    festgestellten Notzeit und in umfriedeten Eigenjagdgebieten und Wildgehegen. Daneben gibt es eine kleine Ablenkungsfütterung im
+    Wald gegen Wildschäden, mit eigenen strengen Bedingungen. (§ 88 Abs 1, 4, 8 und 9 Bgld. Jagdgesetz 2017) -/
 theorem frage_heu_im_juli : schalenwildFuettern false false ⟨2027, 7, 15⟩ .wiederkaeuer .heu true = some .verboten := by decide
 
 /-! ## Nachsuche -/
@@ -95,9 +98,10 @@ open BgldJagdG.Wildfolge in
 /-- **Frage:** Sie haben im Burgenland ein Reh angeschossen, und es ist in das Nachbarrevier gewechselt. Es gibt keinen
     Wildfolgevertrag. Dürfen Sie dort weiterjagen?
     **Antwort:** Nein. Verfolgen und erlegen darf es dort nur, wer im Nachbarrevier jagdberechtigt ist. Markieren Sie Anschuss,
-    Fluchtrichtung und Übertritt und sorgen Sie dafür, dass der Nachbar rasch verständigt wird. (§ 91 Abs 1 und 2 Bgld. Jagdgesetz
+    Fluchtrichtung und möglichst den Übertritt. Die jagdausübungsberechtigte Person muss dafür sorgen, dass der Nachbar rasch
+    verständigt wird und jemand bei der Nachsuche hilft. (§ 91 Abs 1 und 2 Bgld. Jagdgesetz
     2017) -/
-theorem frage_wildfolge : weiterbejagen .keiner = nein ∧ pflicht .keiner false true = .kennzeichnenUndVerstaendigen := by decide
+theorem frage_wildfolge : weiterbejagen .keiner = nein ∧ pflicht .keiner false true = .kennzeichnen := by decide
 
 /-! ## Jagdprüfung -/
 
