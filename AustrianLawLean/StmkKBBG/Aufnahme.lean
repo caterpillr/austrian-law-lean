@@ -157,8 +157,9 @@ inductive Ferienbetrieb where
   | heilpaedagogisch
   deriving DecidableEq, Repr
 
-/-- § 33: Teilbeträge und zusätzliche Wochenbeiträge. `none` vor dem 14. September 2026, ohne Beitrag (`eingehoben = false`,
-der Erhalter „kann“) und für die Z 5, die auf besondere Bestimmungen verweist. Z 1 gilt „in der Regel“.
+/-- § 33: Teilbeträge und zusätzliche Wochenbeiträge. `none` vor dem 14. September 2026 und für die Z 5, die auf besondere
+Bestimmungen verweist. Ohne Beitrag (der Erhalter „kann“ ihn einheben) sind es null Teilbeträge und null Wochen. Z 1 gilt
+„in der Regel“.
 @key 20001503/p33 -/
 def teilbetraege (stichtag : Datum) (eingehoben : Bool) (b : Ferienbetrieb) : Option (Nat × Nat) :=
   if Datum.lt stichtag ⟨2026, 9, 14⟩ then none

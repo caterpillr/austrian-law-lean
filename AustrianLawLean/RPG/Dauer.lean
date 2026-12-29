@@ -15,6 +15,8 @@ Wortlaut:
   innerhalb einer Woche gerechtfertigt (§ 10) und die Gerichtspraxis am Tag nach Wegfall des Hinderungsgrundes, spätestens aber
   am zwölften Arbeitstag nach dem im Zulassungsbescheid festgesetzten Tag angetreten wird.“
 * **§ 14 Abs 3 RPG:** „Ist eine Gerichtspraxis 27 Monate unterbrochen, so gilt sie als beendet.“
+* **§ 14 Abs 1 RPG:** „Die schriftliche Erklärung ist spätestens zehn Arbeitstage vor der beabsichtigten Unterbrechung oder
+  Beendigung beim Vorsteher des Gerichtes, dem der Rechtspraktikant zur Ausbildung zugewiesen ist, einzubringen.“
 * **§ 15 RPG:** „Ist eine Rechtspraktikantin oder ein Rechtspraktikant aus anderen Gründen als wegen Freistellung insgesamt
   länger als zwölf Arbeitstage von der Gerichtspraxis abwesend, so gilt ihre oder seine Gerichtspraxis als unterbrochen.“
 
@@ -70,7 +72,7 @@ Rechtssätze zum Bundesgesetz. Die Modelle folgen dem Wortlaut.
 * § 5 Abs 2 (fünf Monate beim Bezirks- und Landesgericht), § 6 Abs 3 (Verwendung bei anderen Stellen) und § 5 Abs 1 (Ausbildungsplan).
 * § 13 (Freistellung von 25 Arbeitstagen je Ausbildungsjahr, Beschränkung in den ersten drei Monaten und Ersatzleistung);
   die Beschränkung ist eine Frage der Zählweise, die der Text nicht festlegt.
-* § 14 Abs 1 und 2 (Erklärung zehn Arbeitstage vorher, Fortsetzung einer unterbrochenen Gerichtspraxis) und die
+* § 14 Abs 2 (Fortsetzung einer unterbrochenen Gerichtspraxis), die Weiterleitung nach Abs 1 Satz 3 und die
   Zulassungsausschlüsse nach § 2 Abs 2 und § 12 Abs 3 und 3a (Ausschluss für eine Frist oder dauerhaft).
 * § 28a und Art XXXIV (Übergangsrecht zu älteren Zulassungen), § 29 Abs 2e (§ 18 Abs 4 nur für Anträge nach dem Inkrafttreten)
   sowie das übrige Inkrafttreten nach § 29.
@@ -124,6 +126,15 @@ theorem angetreten_bleibt (g : Wertung) (t : Bool) (a : Nat) :
 theorem ausnahme_braucht_alles (g : Wertung) (t : Bool) (a : Nat) :
     ausserKraft false false g t a = nein ↔ (g = ja ∧ t = true ∧ a ≤ 12) := by
   cases g <;> cases t <;> by_cases h : a ≤ 12 <;> simp [ausserKraft, und, ofBool, nicht, h]
+
+/-- § 14 Abs 1 RPG: Ist die Erklärung, die Gerichtspraxis zu unterbrechen oder früher zu beenden, schriftlich und spätestens zehn
+    Arbeitstage vorher eingebracht? Die Zahl der Arbeitstage zwischen Einbringung und Unterbrechung oder Beendigung ist Eingabe. -/
+def unterbrechungserklaerungEingehalten (schriftlich : Bool) (arbeitstageVorher : Nat) : Bool :=
+  schriftlich && decide (10 ≤ arbeitstageVorher)
+
+/-- Am zehnten Arbeitstag vorher genügt es, am neunten nicht; mündlich nie. -/
+example : unterbrechungserklaerungEingehalten true 10 = true ∧ unterbrechungserklaerungEingehalten true 9 = false ∧
+    unterbrechungserklaerungEingehalten false 30 = false := by decide
 
 /-- § 14 Abs 3 RPG: Ist eine Gerichtspraxis 27 Monate unterbrochen, gilt sie als beendet. `beginn` ist der Tag des Beginns der
     Unterbrechung, `pruefung` der Tag, an dem beurteilt wird (Eingaben; Annahme 3). -/

@@ -22,7 +22,7 @@ Wortlaut (Auszug):
   Sonderzahlungen.“
 * **§ 18 Abs 4 RPG:** „haben keinen Anspruch auf den Ausbildungsbeitrag.“ (Bezug eines Ruhegenusses, einer Pension aus dem
   Alter oder Erfüllung der Anspruchsvoraussetzungen dafür. Der Satz „Das gilt auch bei Bezug vergleichbarer ausländischer
-  Leistungen“ erweitert den Ausschluss; er ist nicht modelliert.)
+  Leistungen“ erweitert den Ausschluss; `auslandsLeistungSchliesstAus`.)
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
@@ -47,7 +47,7 @@ Ausbildungsbeitrags wurde kein Rechtssatz gefunden. Die Modelle folgen dem Wortl
 ## Befunde
 
 * **Erst ab dem achten Monat voll (`prozentsatz_grenze`):** Im siebten Ausbildungsmonat gibt es 50 vH, im achten 100 vH des
-  Monatsentgelts. Der Satz `prozentsatz_monoton` zeigt, dass der Satz nie fällt.
+  Monatsentgelts. Der Satz `prozentsatz_monoton_rpg` zeigt, dass der Satz nie fällt.
 * **Teilbetrag nach Tagen (`teilbetrag_30`):** 30 Tage ergeben den vollen Monatsbetrag; für mehr als 30 Tage gibt das Modell
   keinen Betrag (`teilbetrag_ueber_30`, Annahme 4).
 * **Strafsachen zur Hälfte (`kuerzungStrafsachen`):** Solange die Fähigkeiten fehlen, halbiert sich der Beitrag für die Zeit
@@ -83,7 +83,8 @@ Ausbildungsbeitrags wurde kein Rechtssatz gefunden. Die Modelle folgen dem Wortl
 ## Nicht modelliert
 
 * § 18 Abs 1 zweiter Satz (Teilbetrag der Sonderzahlung, „ein Neunzigstel der Sonderzahlung“ je Tag).
-* § 18 Abs 4 zweiter Satz (ausländische Leistungen, Richtsatz nach § 293 Abs 1 lit a ASVG).
+* Die Höhe des Ausgleichszulagenrichtsatzes (§ 293 Abs 1 lit a ASVG) und ob eine ausländische Leistung vergleichbar oder
+  gleichgestellt ist: Eingaben (`auslandsLeistungSchliesstAus`).
 * § 17 Abs 1 in der Fassung vor dem 1. Jänner 2024 (die Beträge des Modells gelten für Kalendermonate ab diesem Tag) und die
   alte Rechtslage nach § 28a.
 * Die Kinderzulage (§ 17 Abs 2, § 19 Abs 1) und der Fahrtkostenzuschuss und die Aufwandsentschädigung (§ 19 Abs 2 und 3).
@@ -108,7 +109,7 @@ theorem prozentsatz_grenze : prozentsatz 7 = 50 ∧ prozentsatz 8 = 100 := by
   decide
 
 /-- **Satz (nie fallend):** Der Prozentsatz fällt von Monat zu Monat nie. -/
-theorem prozentsatz_monoton (m : Nat) : prozentsatz m ≤ prozentsatz (m + 1) := by
+theorem prozentsatz_monoton_rpg (m : Nat) : prozentsatz m ≤ prozentsatz (m + 1) := by
   unfold prozentsatz
   split <;> split <;> omega
 
@@ -166,47 +167,68 @@ example : teilbetrag 150000 20 = some 100000 ∧ teilbetrag 150000 19 = some 950
 def kuerzungStrafsachen (faehig : Bool) (betrag : Nat) : Nat :=
   if faehig then betrag else betrag / 2
 
-/-- Voller Kalendermonat ohne die Kürzungen nach § 12 Abs 2 und § 18 Abs 1 und 3. § 18 Abs 4 (inländische Leistungen; die
-    Erstreckung auf ausländische ist nicht modelliert): Ein Ruhegenuss, eine Pensionsleistung aus dem Alter oder die Erfüllung der
-    Voraussetzungen dafür schließen den Anspruch aus (0 Cent). `pensionOderAnspruch` ist eine Tatsache der Eingabe. `strafsachen`:
+/-- § 18 Abs 4 zweiter Satz: Schließt eine ausländische Leistung den Anspruch aus? Sie muss vergleichbar sein und entweder
+    hinsichtlich der Ausgleichszulage inländischen Leistungen gleichgestellt sein oder insgesamt monatlich mindestens den
+    Ausgleichszulagenrichtsatz des § 293 Abs 1 lit a ASVG erreichen. Die Beträge (Cent) sind Eingaben; fehlt einer, zählt nur
+    die Gleichstellung. -/
+def auslandsLeistungSchliesstAus (vergleichbar gleichgestellt : Wertung) (monatlichCent richtsatzCent : Option Nat) : Wertung :=
+  let richtsatz : Wertung := match monatlichCent, richtsatzCent with
+    | some m, some r => Wertung.ofBool (decide (r ≤ m))
+    | _, _ => .offen
+  Wertung.und vergleichbar (Wertung.oder gleichgestellt richtsatz)
+
+/-- Gleichgestellt genügt; sonst entscheidet die Höhe, auf den Cent an der Grenze; ohne Vergleichbarkeit kein Ausschluss. -/
+example : auslandsLeistungSchliesstAus .ja .ja none none = .ja ∧
+    auslandsLeistungSchliesstAus .ja .nein (some 100000) (some 100000) = .ja ∧
+    auslandsLeistungSchliesstAus .ja .nein (some 99999) (some 100000) = .nein ∧
+    auslandsLeistungSchliesstAus .ja .nein none (some 100000) = .offen ∧
+    auslandsLeistungSchliesstAus .nein .ja none none = .nein := by decide
+
+/-- Voller Kalendermonat ohne die Kürzungen nach § 12 Abs 2 und § 18 Abs 1 und 3. § 18 Abs 4: Ein Ruhegenuss, eine
+    Pensionsleistung aus dem Alter oder die Erfüllung der Voraussetzungen dafür (inländisch, Eingabe als Tatsache) schließen den
+    Anspruch aus (0 Cent), ebenso die ausländische Leistung des Satzes 2 (siehe
+    `auslandsLeistungSchliesstAus`; ist sie offen, ist es auch der Betrag). `strafsachen`:
     der Monat ist ein Monat der Ausbildung in Strafsachen; nur dann greift § 18 Abs 2. `strafsachenFaehig`: Fähigkeiten nach § 9
     Abs 5; `behinderung`: durch eine körperliche Behinderung beeinträchtigt (dann ohne Fähigkeiten offen, Annahme 8). `stichtag`:
     Jahr des Kalendermonats. `none` heißt: vor 2024 nicht modelliert, sonst offen. -/
-def monatsanspruch (stichtag : Nat) (pensionOderAnspruch strafsachen strafsachenFaehig behinderung : Bool) (entgelt m : Nat) :
-    Option Nat :=
+def monatsanspruch (stichtag : Nat) (pensionOderAnspruch : Bool) (auslaendisch : Wertung)
+    (strafsachen strafsachenFaehig behinderung : Bool) (entgelt m : Nat) : Option Nat :=
   if stichtag < 2024 then none
-  else if pensionOderAnspruch then some 0
+  else if pensionOderAnspruch || auslaendisch == .ja then some 0
+  else if auslaendisch == .offen then none
   else if strafsachen then
     if !strafsachenFaehig && behinderung then none
     else some (kuerzungStrafsachen strafsachenFaehig (monatsbetrag entgelt m))
   else some (monatsbetrag entgelt m)
 
 /-- **Satz (Pension schließt aus):** Mit Pension oder Anspruch ist der Betrag ab 2024 immer 0. -/
-theorem monatsanspruch_pension (j : Nat) (hj : 2024 ≤ j) (s f b : Bool) (e m : Nat) :
-    monatsanspruch j true s f b e m = some 0 := by
+theorem monatsanspruch_pension (j : Nat) (hj : 2024 ≤ j) (a : Wertung) (s f b : Bool) (e m : Nat) :
+    monatsanspruch j true a s f b e m = some 0 := by
   simp [monatsanspruch, Nat.not_lt.mpr hj]
 
 /-- **Satz (Halbierung nur in Strafsachen):** Ohne Ausbildung in Strafsachen bleibt es ab 2024 beim vollen Betrag, auch ohne
     Fähigkeiten. -/
 theorem monatsanspruch_zivil (j : Nat) (hj : 2024 ≤ j) (f b : Bool) (e m : Nat) :
-    monatsanspruch j false false f b e m = some (monatsbetrag e m) := by
+    monatsanspruch j false .nein false f b e m = some (monatsbetrag e m) := by
   simp [monatsanspruch, Nat.not_lt.mpr hj]
 
 /-- Beispiele: Im siebten Monat mit 3 000 Euro: volle 1 500 Euro (Zivilsache), 750 Euro in Strafsachen ohne Fähigkeiten, 1 500
     Euro mit Fähigkeiten; im achten Monat in Strafsachen ohne Fähigkeiten 1 500 Euro. Mit Behinderung ohne Fähigkeiten offen.
     2023 gibt es keine Antwort. -/
-example : monatsanspruch 2024 false false false false 300000 7 = some 150000
-    ∧ monatsanspruch 2024 false true false false 300000 7 = some 75000
-    ∧ monatsanspruch 2024 false true true false 300000 7 = some 150000
-    ∧ monatsanspruch 2024 false true false false 300000 8 = some 150000
-    ∧ monatsanspruch 2024 false true false true 300000 7 = none
-    ∧ monatsanspruch 2023 false true false false 300000 7 = none := by
+example : monatsanspruch 2024 false .nein false false false 300000 7 = some 150000
+    ∧ monatsanspruch 2024 false .nein true false false 300000 7 = some 75000
+    ∧ monatsanspruch 2024 false .nein true true false 300000 7 = some 150000
+    ∧ monatsanspruch 2024 false .nein true false false 300000 8 = some 150000
+    ∧ monatsanspruch 2024 false .nein true false true 300000 7 = none
+    ∧ monatsanspruch 2023 false .nein true false false 300000 7 = none
+    ∧ monatsanspruch 2024 false .ja false false false 300000 7 = some 0
+    ∧ monatsanspruch 2024 false .offen false false false 300000 7 = none := by
   decide
 
 /-- Sonderzahlung auf den Anspruch: 750 Euro bei vollem Beitrag von 1 500 Euro, 375 Euro bei halbiertem, 0 ohne Anspruch. -/
-example : (monatsanspruch 2024 false false false false 300000 7).map sonderzahlung = some 75000
-    ∧ (monatsanspruch 2024 false true false false 300000 7).map sonderzahlung = some 37500
-    ∧ (monatsanspruch 2024 true false false false 300000 7).map sonderzahlung = some 0 := by
+example : (monatsanspruch 2024 false .nein false false false 300000 7).map sonderzahlung = some 75000
+    ∧ (monatsanspruch 2024 false .nein true false false 300000 7).map sonderzahlung = some 37500
+    ∧ (monatsanspruch 2024 true .nein false false false 300000 7).map sonderzahlung = some 0 := by
   decide
 
 end AustrianLawLean.RPG.Ausbildungsbeitrag

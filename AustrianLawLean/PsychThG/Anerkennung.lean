@@ -54,7 +54,7 @@ Vorgängergesetz wurde nur zu § 13 (Titel) im Modul `PsychThG.Berechtigung` her
 
 ## Befunde
 
-* **Berechtigt erst mit Eintragung (`berechtigt_erst_mit_eintragung`):** Weder die Anerkennung noch die bestandene
+* **Berechtigt erst mit Eintragung (`PsychThG.Eintragung.ohne_eintragung_nein`):** Weder die Anerkennung noch die bestandene
   Ausgleichsmaßnahme berechtigt.
 * **Höchstens drei Versuche (`hoechstens_drei_versuche`):** Ein Antritt und zwei Wiederholungen; die Approbationsprüfung erlaubt
   dagegen drei Wiederholungen (§ 18 Abs 5, `PsychThG.Ausbildung`).
@@ -75,7 +75,7 @@ Vorgängergesetz wurde nur zu § 13 (Titel) im Modul `PsychThG.Berechtigung` her
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 28, 29, 31, 32, 33, 35 PThG 2024 | `berechtigt_erst_mit_eintragung`, `hoechstens_drei_versuche`, `aussetzung_sechs_monate`
+-- Modultabelle: §§ 28, 29, 31, 32, 33, 35 PThG 2024 | `hoechstens_drei_versuche`, `aussetzung_sechs_monate`
 
 open AustrianLawLean.Grundlagen AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Fristende
 open AustrianLawLean.PsychThG.Eintragung (nichtAelterAlsDreiMonate)
@@ -128,11 +128,9 @@ def einzustellen (aussetzungsantrag tag : Datum) (antrag : Option Datum) : Wertu
   | some a => Wertung.nicht (rechtzeitigMitOderOhneVerschiebung ende (if Datum.lt tag a then tag else a))
   | none => Wertung.nicht (rechtzeitigMitOderOhneVerschiebung ende tag)
 
-/-- § 28 Abs 6: Berechtigt ist erst, wer eingetragen ist; die erfüllte Ausgleichsmaßnahme eröffnet nur den Antrag.
+/-- § 28 Abs 6 Satz 1 und 2: Antrag auf Eintragung möglich: ohne Ausgleichsmaßnahme ohnehin, sonst nach ihrer Erfüllung. Die
+    Berechtigung selbst entsteht erst mit der Eintragung (Satz 3); sie rechnet `PsychThG.Eintragung.berechtigt`.
     @key 20012578/p28/abs6 -/
-def berechtigtZurAusuebung (_ausgleichErfuellt eingetragen : Bool) : Bool := eingetragen
-
-/-- § 28 Abs 6: Antrag auf Eintragung möglich: ohne Ausgleichsmaßnahme ohnehin, sonst nach ihrer Erfüllung. -/
 def antragNachAusgleichMoeglich (ausgleichVorgeschrieben erfuellt : Bool) : Bool := !ausgleichVorgeschrieben || erfuellt
 
 /-! ## Anpassungslehrgang und Eignungsprüfung (§§ 29, 31) -/
@@ -190,12 +188,13 @@ def sprachkenntnisseNachgewiesen (s : Sprache) : Wertung :=
 /-! ## Partieller Berufszugang (§ 33) -/
 
 /-- § 33 Abs 1 und 2: Die Behörde „hat“ zu gewähren, wenn alle Voraussetzungen erfüllt sind. Nach Abs 2 gelten die §§ 27 bis 31,
-    daher auch die vollständigen Unterlagen des § 28 Abs 1.
+    daher auch die vollständigen Unterlagen des § 28 Abs 1. Fehlende Unterlagen sind nur ein Verfahrensstand (§ 28 Abs 3 lässt
+    die Behörde mitteilen, was fehlt): dann `offen`, nicht `nein`.
     @key 20012578/p33/abs1
     @key 20012578/p33/abs2 -/
 def partiellerZugang (u : Unterlagen) (teilQualifikationVollDort : Bool)
     (ausgleichWaereVolleAusbildung taetigkeitenTrennbar keineAllgemeininteressen : Wertung) : Wertung :=
-  Wertung.und (Wertung.ofBool (vollstaendig u && teilQualifikationVollDort))
+  Wertung.und (Wertung.und (if vollstaendig u then .ja else .offen) (Wertung.ofBool teilQualifikationVollDort))
     (Wertung.und ausgleichWaereVolleAusbildung (Wertung.und taetigkeitenTrennbar keineAllgemeininteressen))
 
 /-- § 33 Abs 3: unter der Bezeichnung des Herkunftsstaats mit Hinweis, gegebenenfalls zusätzlich der deutschen Bezeichnung laut
@@ -240,10 +239,6 @@ example : zugangAm ⟨2024, 12, 31⟩ .masterPsychotherapie true = none ∧
 
 /-! ## Sätze -/
 
-/-- Berechtigt ist, wer eingetragen ist, gleich was sonst erfüllt ist (entfaltet nur die Definition). -/
-theorem berechtigt_erst_mit_eintragung (a : Bool) :
-    berechtigtZurAusuebung a false = false ∧ berechtigtZurAusuebung a true = true := ⟨rfl, rfl⟩
-
 /-- Ein Antritt und zwei Wiederholungen. -/
 theorem hoechstens_drei_versuche : nochEinAntritt 0 = true ∧ nochEinAntritt 2 = true ∧ nochEinAntritt 3 = false := by
   decide
@@ -260,7 +255,7 @@ theorem einstellung_zwei_jahre :
     einzustellen ⟨2027, 1, 15⟩ ⟨2030, 1, 1⟩ (some ⟨2029, 1, 16⟩) = .ja := by decide +kernel
 
 /-- Vier Monate ab den vollständigen Unterlagen: 1. März bis 1. Juli 2027. -/
-theorem vier_monate :
+theorem vier_monate_psychth :
     entscheidungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 7, 1⟩ = some .ja ∧
     entscheidungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 7, 2⟩ = some .nein ∧
     entscheidungRechtzeitig ⟨2024, 3, 1⟩ ⟨2024, 7, 1⟩ = none := by decide +kernel
@@ -279,7 +274,8 @@ example : sprachkenntnisseNachgewiesen ⟨true, .nein, false⟩ = .ja ∧ sprach
 
 example : partiellerZugang ⟨true, true, true, true, true, true⟩ true .ja .ja .ja = .ja ∧ partiellerZugang ⟨true, true, true, true, true, true⟩ true .ja .nein .ja = .nein ∧
     partiellerZugang ⟨true, true, true, true, true, true⟩ false .ja .ja .ja = .nein ∧
-    partiellerZugang ⟨true, true, false, true, true, true⟩ true .ja .ja .ja = .nein := by decide
+    partiellerZugang ⟨true, true, false, true, true, true⟩ true .ja .ja .ja = .offen ∧
+    partiellerZugang ⟨true, true, false, true, true, true⟩ true .ja .nein .ja = .nein := by decide
 example : partiellPflichtenErfuellt true true false false true = true ∧ partiellPflichtenErfuellt true true true false true = false := by
   decide
 

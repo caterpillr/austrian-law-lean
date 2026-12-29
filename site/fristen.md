@@ -505,6 +505,11 @@ oder Zulagen können dann lange vor drei Jahren verloren sein.
   Ablauf des zwölften Kalendermonats nach dem Stichtag nachholen. Sonst ruht Ihre Berechtigung. Wie weit die Nachfrist genau reicht, ist
   nicht eindeutig; erledigen Sie es deshalb früh ([§ 14](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40221519/NOR40221519.html), [§ 15](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40027456/NOR40027456.html), [§ 26](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40221520/NOR40221520.html), [§ 51 SanG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40027492/NOR40027492.html), [Modell](AustrianLawLean/SanG/Berufsberechtigung.lean)).
 
+* **Gerichtspraxis (Rechtspraktikum):** Treten Sie am festgesetzten Monatsersten nicht an, muss der Grund innerhalb einer Woche
+  gerechtfertigt werden und Sie müssen am Tag nach seinem Wegfall antreten, spätestens am zwölften Arbeitstag, sonst gilt die
+  Zulassung nicht mehr. Unterbrechen oder früher beenden Sie die Praxis, muss die schriftliche Erklärung spätestens zehn Arbeitstage
+  vorher beim Gericht eingebracht sein ([§ 3 RPG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12034228/NOR12034228.html), [§ 14](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12039977/NOR12039977.html) · [Modell](AustrianLawLean/RPG/Dauer.lean)).
+
 **Beispiel:** Ihr Urlaubsjahr endete am 31. Dezember 2024. Am Donnerstag, 31. Dezember 2026, ist der Urlaub noch nicht verjährt, am
 1. Jänner 2027 schon.
 

@@ -74,6 +74,19 @@
       "kurz": "NWG",
       "gesetzesnummer": "10001701",
       "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40046875",
+      "hash": "sha256:e52a426d034985fbed0436b68fe3c51b9a77b081a4e78b2a3780a49eea882fe2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/NWG/Notweg.lean"
+      ]
+    },
+    {
+      "kurz": "NWG",
+      "gesetzesnummer": "10001701",
+      "art": "§",
       "nummer": "16",
       "dokumentnummer": "NOR40046876",
       "hash": "sha256:1e701cc1a2ce3f65908b0d1c27c5f6e7ee8dfb4b827fa1d23aa24c1909776304",

@@ -49,6 +49,7 @@ Gesetzen) und `--suchworte Tanzlehrer --gericht Vwgh` (1 Treffer: VwGH 2013/02/0
 * *Lesart (§ 6 Abs 2):* Ein Sechservorschlag bringt zwei der drei weiteren Mitglieder, ein Dreiervorschlag das dritte; die Berufung des Vorsitzes folgt
   keinem Vorschlag. Der Wortlaut des Satzes zum Vorsitz ist verstümmelt (er endet nach ‚Anhörung‘ ohne Angabe, wer gehört wird).
 * *Lesart (§ 6 Abs 2, Fristbeginn):* Das Gesetz nennt keinen Beginn der vier Wochen; das Modell zählt ab einer Aufforderung zum Vorschlag.
+* *Frühjahr 2020:* Die Fristen rechnet `GrundverkehrFrist.behoerdenfrist`; sie bleibt bis zum verlängerten Ende `offen`.
 * *Fristen:* Ob das Ende der Vier-Wochen-, Sechs-Monats- und Drei-Monats-Frist auf den nächsten Werktag rückt, sagt das Gesetz nicht: Zwischen
   rechnerischem und verschobenem Ende ist offen (`GrundverkehrFrist.behoerdenfrist`).
 * *Lesart (§ 20 Abs 2 Z 1):* ‚ein Jahr in Vollzeit oder in Teilzeit entsprechend‘ = mindestens zwölf Vollzeitmonate.

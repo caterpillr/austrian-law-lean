@@ -307,7 +307,7 @@ theorem berechtigt_nicht_strafbar (b g : Wertung) (t : Tat) (tag : Datum) (v : B
 example : strafbar .unbefugteAusuebung ⟨.ja, .ja, .nein⟩ ⟨2027, 3, 1⟩ false = some .nein := by decide
 
 /-- Gerichtliche Strafbarkeit verdrängt die Verwaltungsstrafe (§ 22 Abs 1 VStG). -/
-theorem gericht_verdraengt :
+theorem gericht_verdraengt_psychth :
     strafbar .berufspflicht { gerichtlichStrafbar := .ja } ⟨2027, 3, 1⟩ false = some .nein ∧
     strafbar .berufspflicht { gerichtlichStrafbar := .nein } ⟨2027, 3, 1⟩ false = some .ja ∧
     strafbar .berufspflicht { gerichtlichStrafbar := .offen } ⟨2027, 3, 1⟩ false = some .offen := by

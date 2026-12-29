@@ -117,11 +117,13 @@ def alleZweiDrittel (beschluesse : List (Nat × Nat)) : Wertung :=
   beschluesse.foldl (fun w b => Wertung.und w (zweiDrittel b.1 b.2)) (if beschluesse.isEmpty then .offen else .ja)
 
 /-- §§ 7 bis 10: Weg der Gebietsänderung. `gegenWillen`: eine beteiligte Gemeinde lehnt die Änderung ab. Bei der Trennung (§ 9)
-steht in `beschluesse` nur der Beschluss der zu trennenden Gemeinde. -/
+steht in `beschluesse` nur der Beschluss der zu trennenden Gemeinde; die übrigen Arten setzen mindestens zwei beteiligte
+Gemeinden voraus (§§ 7, 8, 9a, 10), mit weniger Beschlüssen bleibt das Ergebnis `offen`. -/
 def weg (stichtag : Datum) (art : Art) (gegenWillen : Bool) (beschluesse : List (Nat × Nat)) (planEnthalten : Bool) :
     Option Weg :=
   seit beginn stichtag
     (if gegenWillen then .landesgesetzNoetig
+     else if art != .trennung && beschluesse.length < 2 then .offen
      else match Wertung.und (alleZweiDrittel beschluesse) (Wertung.ofBool (!art.brauchtPlan || planEnthalten)) with
        | .ja => .verordnungNichtAusgeschlossen
        | .nein => .verordnungUnzulaessig
@@ -230,7 +232,9 @@ example : weg ⟨2026, 1, 1⟩ .vereinigung false [(20, 30), (13, 19)] false = s
     weg ⟨2026, 1, 1⟩ .vereinigung true [(20, 30), (0, 19)] false = some .landesgesetzNoetig ∧
     weg ⟨2026, 1, 1⟩ .aufteilung false [(25, 30), (19, 19)] false = some .verordnungUnzulaessig ∧
     weg ⟨2026, 1, 1⟩ .aufteilung false [(25, 30), (19, 19)] true = some .verordnungNichtAusgeschlossen ∧
-    weg ⟨2026, 1, 1⟩ .grenzaenderung false [] false = some .offen := by decide +kernel
+    weg ⟨2026, 1, 1⟩ .grenzaenderung false [] false = some .offen ∧
+    weg ⟨2026, 1, 1⟩ .vereinigung false [(20, 30)] false = some .offen ∧
+    weg ⟨2026, 1, 1⟩ .trennung false [(20, 30)] true = some .verordnungNichtAusgeschlossen := by decide +kernel
 
 /-- § 7 Abs 3: Inkrafttreten am 1. März 2027, der Antrag am 1. März 2028 (Mittwoch) ist rechtzeitig, am 2. März nicht. -/
 example : antragAuseinandersetzung ⟨2027, 3, 1⟩ ⟨2027, 3, 1⟩ ⟨2028, 3, 1⟩ = some .ja ∧

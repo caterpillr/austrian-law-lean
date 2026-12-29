@@ -87,6 +87,7 @@ import AustrianLawLean.UrlG.Verjaehrung
 import AustrianLawLean.EheG.Scheidung
 import AustrianLawLean.ZPO.Besitzstoerung454
 import AustrianLawLean.NWG.Notweg
+import AustrianLawLean.RPG.Dauer
 import AustrianLawLean.StPO.Beendigung
 import AustrianLawLean.KSchG.Immobiliengeschaefte
 import AustrianLawLean.ABGB.DienstvertragAufloesung
@@ -1308,6 +1309,13 @@ def frei : Zeile → Frei
 /-- Notweg (§ 14 Satz 1 Notwegegesetz): Bei Rechtskraft am 12. Jänner 2027 rechnet das Modul das Ende mit der Dauer der Tabelle. -/
 theorem dauer_passt_notweg :
     NWG.Notweg.vierWochenEnde ⟨2027, 1, 12⟩ = .am ((dauer .notwegEntschaedigung).ab ⟨2027, 1, 12⟩).toTag := by decide +kernel
+
+/-- Gerichtspraxis (§§ 3 Abs 1, 14 Abs 1 RPG): Wer nicht antritt, behält die Zulassung nur mit Rechtfertigung und Antritt spätestens
+am zwölften Arbeitstag; die schriftliche Erklärung zur Unterbrechung oder Beendigung braucht zehn Arbeitstage Vorlauf. -/
+theorem gerichtspraxis_rpg :
+    RPG.Dauer.ausserKraft false false .ja true 12 = .nein ∧ RPG.Dauer.ausserKraft false false .ja true 13 = .ja ∧
+    RPG.Dauer.unterbrechungserklaerungEingehalten true 10 = true ∧
+    RPG.Dauer.unterbrechungserklaerungEingehalten true 9 = false := by decide
 
 /-- Führerschein: Nachschulung und zweite Ausbildungsphase rechnen mit der Dauer der Tabelle. -/
 theorem wirkt_fuehrerschein (k : Grundlagen.Fristende.Fristkalender) (a e t : Datum) :

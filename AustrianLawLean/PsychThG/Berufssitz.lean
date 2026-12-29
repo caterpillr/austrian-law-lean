@@ -45,8 +45,8 @@ steht in `PsychThG.Pflichten`.
 
 ## Lesarten
 
-* **„fernmündlich jeweils synchron audio- und videobasiert“ (§ 39 Abs 1):** Ob ein Telefonat ohne Bild genügt, ergibt der
-  Wortlaut nicht sicher; die Antwort für ein bloßes Telefonat ist `offen`.
+* **„fernmündlich jeweils synchron audio- und videobasiert“ (§ 39 Abs 1):** „jeweils“ bezieht „audio- und videobasiert“ auf
+  beide Wege, auch auf das Fernmündliche. Ein Telefonat ohne Bild ist daher nicht zulässig (`nein`).
 * **Drei Berufssitze:** „nur zwei“ ist eine Höchstzahl; Arbeitsorte (in einem Arbeitsverhältnis) zählen nicht dazu.
 * **Altbestand (§ 59 Abs 2):** Der Verweis auf § 37 Abs 1 meint offenbar § 37 Abs 2 (Seite „Fehler“); das Modell liest ihn so.
   „diese … behalten“ deckt höchstens so viele Sitze wie am 31. Dezember 2024. Ob nach Aufgabe eines alten Sitzes ein neuer an
@@ -173,7 +173,7 @@ structure Online where
 def onlineZulaessig (o : Online) : Wertung :=
   let form : Wertung := match o.art with
     | .videoSynchron => .ja
-    | .telefon => .offen
+    | .telefon => .nein
     | .schriftlichOderZeitversetzt => .nein
   Wertung.und form (Wertung.und o.notwendig (Wertung.und (Wertung.ofBool o.einvernehmen) o.pflichtenGewahrt))
 
@@ -206,7 +206,7 @@ def onlineZulaessigAm (stichtag : Datum) (o : Online) : Option Wertung :=
 example : ortsZahlZulaessigAm ⟨2024, 12, 31⟩ ⟨1, 0, 0, false, false⟩ = none ∧
     ortsZahlZulaessigAm ⟨2025, 1, 1⟩ ⟨1, 0, 0, false, false⟩ = some .ja ∧
     onlineZulaessigAm ⟨2024, 12, 31⟩ ⟨.telefon, .ja, true, .ja⟩ = none ∧
-    onlineZulaessigAm ⟨2025, 1, 1⟩ ⟨.telefon, .ja, true, .ja⟩ = some .offen := by decide
+    onlineZulaessigAm ⟨2025, 1, 1⟩ ⟨.telefon, .ja, true, .ja⟩ = some .nein := by decide
 
 /-! ## Sätze -/
 
@@ -232,10 +232,10 @@ theorem online_ohne_notwendigkeit (o : Online) (h : o.notwendig = .nein ∨ o.ei
   obtain ⟨a, n, e, p⟩ := o
   cases a <;> cases n <;> cases e <;> cases p <;> simp at h <;> rfl
 
-/-- Video ja, Telefon offen, Schriftliches nein. -/
+/-- Video ja, Telefon und Schriftliches nein. -/
 theorem online_formen :
     onlineZulaessig ⟨.videoSynchron, .ja, true, .ja⟩ = .ja ∧
-    onlineZulaessig ⟨.telefon, .ja, true, .ja⟩ = .offen ∧
+    onlineZulaessig ⟨.telefon, .ja, true, .ja⟩ = .nein ∧
     onlineZulaessig ⟨.schriftlichOderZeitversetzt, .ja, true, .ja⟩ = .nein := by decide
 
 example : giltAlsBeendet ⟨0, 0, 0, false, false⟩ true false = true ∧ giltAlsBeendet ⟨0, 0, 0, false, false⟩ false false = false ∧

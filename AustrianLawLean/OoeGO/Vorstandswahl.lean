@@ -44,6 +44,7 @@ nur die Kundmachung in Abs 6 geändert). Ältere Fassungen sind nicht gelesen.
 
 ## Lesarten
 
+* **Beschlussfähigkeit.** `nachWahlgang` verlangt sie als Eingabe (§ 50 Abs 1); `stichwahl` setzt sie voraus.
 * **Gleichstand nach § 26 Abs 2.** „so sind der Berechnung die Parteisummen … zugrunde zu legen“ lässt zwei Lesarten: die ganze
   Verteilung neu nach den Parteisummen rechnen, oder die Parteisummen nur zwischen den gleich hohen Zahlen entscheiden lassen.
   `vorstandsmandate` gibt das Ergebnis nur, wenn beide übereinstimmen; sonst `offen` (`ooe_parteisummen_lesarten`).
@@ -93,10 +94,13 @@ inductive Schritt where
   deriving DecidableEq, Repr
 
 /-- § 25 Abs 3 und 6: `stimmen` sind die Stimmen des vorne liegenden Bewerbers, `zweiterWahlgang` sagt, ob es der zweite war,
-`einVorschlag`, ob beim zweiten nur ein Wahlvorschlag erstattet wurde. -/
-def nachWahlgang (stichtag : Datum) (stimmen anwesend : Nat) (zweiterWahlgang einVorschlag : Bool) : Option (Option Schritt) :=
+`einVorschlag`, ob beim zweiten nur ein Wahlvorschlag erstattet wurde. Ein Wahlgang setzt die Beschlussfähigkeit des
+Gemeinderats voraus (§ 50 Abs 1, Eingabe, etwa aus `OoeGO.Gemeinderat.beschlussfaehig`); steht sie nicht fest oder fehlt sie,
+sagt das Modell nichts (`some none`). -/
+def nachWahlgang (stichtag : Datum) (beschlussfaehig : Wertung) (stimmen anwesend : Nat) (zweiterWahlgang einVorschlag : Bool) :
+    Option (Option Schritt) :=
   seit beginn stichtag
-    (if anwesend = 0 ∨ anwesend < stimmen then none
+    (if beschlussfaehig ≠ .ja ∨ anwesend = 0 ∨ anwesend < stimmen then none
      else if anwesend < 2 * stimmen then some .gewaehlt
      else if !zweiterWahlgang then some .zweiteWahl
      else if einVorschlag then some .dritteWahl
@@ -226,7 +230,7 @@ inductive Weg where
   deriving DecidableEq, Repr
 
 /-- § 28 Abs 1 bis 3: Ist die Person in den Gemeindevorstand wählbar? `enthoben` ist der Tag der Wirksamkeit einer
-Enthebung nach § 61 Abs 4, `wahlNach26` sagt, ob es eine Wahl nach § 26 ist. -/
+Enthebung nach § 61 Abs 4 (vor diesem Tag sperrt sie nicht), `wahlNach26` sagt, ob es eine Wahl nach § 26 ist. -/
 def waehlbar (stichtag : Datum) (mitgliedDesGemeinderats oesterreicher : Bool) (weg : Weg) (wahlNach26 : Bool)
     (enthoben : Option Datum) : Option Wertung :=
   seit beginn stichtag
@@ -238,7 +242,8 @@ def waehlbar (stichtag : Datum) (mitgliedDesGemeinderats oesterreicher : Bool) (
      let sperre : Wertung := match enthoben with
       | none => .ja
       | some e =>
-        if Datum.lt stichtag (e.plusMonate 60) then .nein
+        if Datum.lt stichtag e then .ja
+        else if Datum.lt stichtag (e.plusMonate 60) then .nein
         else if stichtag = e.plusMonate 60 then .offen else .ja
      Wertung.und (Wertung.ofBool (mitgliedDesGemeinderats && oesterreicher && wegOk)) sperre)
 
@@ -280,15 +285,23 @@ def rechtGehtUeber (stichtag : Datum) (alleinVorschlagsberechtigt vorschlagEinge
 /-! ## Sätze und Beispiele -/
 
 /-- § 25: absolute Mehrheit der Anwesenden; nach dem zweiten Wahlgang engere oder dritte Wahl. -/
-example : nachWahlgang ⟨2027, 1, 1⟩ 13 25 false false = some (some .gewaehlt) ∧
-    nachWahlgang ⟨2027, 1, 1⟩ 12 25 false false = some (some .zweiteWahl) ∧
-    nachWahlgang ⟨2027, 1, 1⟩ 12 24 true false = some (some .engereWahl) ∧
-    nachWahlgang ⟨2027, 1, 1⟩ 12 24 true true = some (some .dritteWahl) ∧
-    nachWahlgang ⟨2027, 1, 1⟩ 0 0 true true = some none ∧
+example : nachWahlgang ⟨2027, 1, 1⟩ .ja 13 25 false false = some (some .gewaehlt) ∧
+    nachWahlgang ⟨2027, 1, 1⟩ .ja 12 25 false false = some (some .zweiteWahl) ∧
+    nachWahlgang ⟨2027, 1, 1⟩ .ja 12 24 true false = some (some .engereWahl) ∧
+    nachWahlgang ⟨2027, 1, 1⟩ .ja 12 24 true true = some (some .dritteWahl) ∧
+    nachWahlgang ⟨2027, 1, 1⟩ .ja 0 0 true true = some none ∧
     stichwahl ⟨2027, 1, 1⟩ 12 12 10 8 900 1000 = some .erster ∧
     stichwahl ⟨2027, 1, 1⟩ 12 12 9 9 900 1000 = some .zweiter ∧
     stichwahl ⟨2027, 1, 1⟩ 12 12 9 9 900 900 = some .los ∧
     stichwahl ⟨2001, 12, 31⟩ 1 0 1 1 1 1 = none := by decide +kernel
+
+/-- Stimmen alle Anwesenden zu, ist gewählt; ein Vorschlag außerhalb der Wege des § 28 Abs 1 macht nicht wählbar. -/
+example : nachWahlgang ⟨2027, 1, 1⟩ .ja 25 25 false false = some (some .gewaehlt) ∧
+    waehlbar ⟨2027, 1, 4⟩ true true .anders true none = some .nein := by decide +kernel
+
+/-- § 50 Abs 1: Zwei Stimmen von zwei Anwesenden wählen in einem Gemeinderat mit 37 Mitgliedern niemanden. -/
+example : nachWahlgang ⟨2027, 1, 1⟩ .nein 2 2 false false = some none ∧
+    nachWahlgang ⟨2027, 1, 1⟩ .offen 2 2 false false = some none := by decide +kernel
 
 /-- § 26: Fraktionen mit 15, 9, 4 und 3 von 31 Sitzen, sieben Vorstandsmandate: nach d'Hondt 4, 2, 1, 0. -/
 example : vorstandsmandate ⟨2027, 1, 1⟩ [⟨15, 1⟩, ⟨9, 1⟩, ⟨4, 1⟩, ⟨3, 1⟩] 7 = some (some [4, 2, 1, 0]) ∧
@@ -319,6 +332,10 @@ example : vizebuergermeister ⟨2027, 1, 1⟩ [⟨15, 900⟩, ⟨10, 500⟩] 25 
     vizebuergermeister ⟨2027, 1, 1⟩ [⟨31, 900⟩, ⟨6, 500⟩] 37 3 = some (some ⟨[3, 0], 0⟩) ∧
     vizebuergermeister ⟨2027, 1, 1⟩ [⟨11, 500⟩, ⟨20, 900⟩] 31 1 = some none ∧
     vizebuergermeister ⟨2027, 1, 1⟩ [⟨20, 900⟩] 31 4 = some none := by decide +kernel
+
+/-- § 28 Abs 3: Vor der Wirksamkeit der Enthebung besteht die Sperre noch nicht, ab ihr schon. -/
+example : waehlbar ⟨2027, 1, 4⟩ true true .eigeneFraktion false (some ⟨2027, 1, 5⟩) = some .ja ∧
+    waehlbar ⟨2027, 1, 4⟩ true true .eigeneFraktion false (some ⟨2027, 1, 4⟩) = some .nein := by decide +kernel
 
 /-- § 28: Österreichische Staatsbürgerschaft und Weg; die Sperre von fünf Jahren nach einer Enthebung. -/
 example : waehlbar ⟨2027, 1, 4⟩ true true .eigeneFraktion false none = some .ja ∧

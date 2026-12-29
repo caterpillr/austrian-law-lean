@@ -37,27 +37,32 @@ theorem frage_wien_dienstleistung :
     dienstleistungZulaessig ⟨2027, 1, 1⟩ .ja true false 10 = some .nein := by decide
 
 open WrTanzG.Erloeschen in
-/-- **Frage:** In Wien behebt eine Tanzschule wesentliche Mängel im Saal trotz Aufforderung der Behörde nicht. Muss die Befugnis entzogen werden?
-**Antwort:** Offen. Ein Entziehungsgrund liegt vor (§ 12 Abs 2 Z 5 Wiener Tanzschulgesetz 1996); die Behörde kann die Ausübung aber stattdessen auf
-Zeit untersagen, wenn das für künftig einwandfreies Verhalten genügt (§ 12 Abs 5). -/
+/-- **Frage:** Sie führen eine Tanzschule in Wien und beheben wesentliche Mängel im Saal trotz Aufforderung der Behörde nicht. Muss Ihnen
+die Befugnis entzogen werden?
+**Antwort:** Nicht unbedingt. Ein Entziehungsgrund liegt vor, die Behörde kann aber stattdessen den Betrieb auf Zeit untersagen, wenn
+das für künftig korrektes Verhalten genügt (§ 12 Wiener Tanzschulgesetz 1996). -/
 theorem frage_wien_maengel :
     entziehungsgrundVorliegt ⟨2027, 1, 1⟩ { unauffaellig with wesentlicheMaengel := .ja, trotzAufforderungNichtBehoben := true } = some .ja ∧
     WrTanzG.Betrieb.zeitweiseUntersagbar .z5 .ja = .ja := by decide
 
 open StmkTanzG.Anerkennung in
-/-- **Frage:** Sie sind geprüfte Tanzlehrerin in der Steiermark, arbeiten in keiner Tanzschule und haben keinen Antrag an den Verband gestellt. Haben Sie Stimmrecht im Verband?
-**Antwort:** Offen. Das Gesetz zählt alle Tanzlehrerinnen zu den ordentlichen Mitgliedern, führt jene ohne Tanzschule aber auf Antrag als außerordentliche ohne Stimmrecht (§ 20 Abs 2 und 3 Steiermärkisches Tanzschulgesetz 2014). -/
+/-- **Frage:** Sie sind geprüfte Tanzlehrerin in der Steiermark, arbeiten in keiner Tanzschule und haben beim Verband keinen Antrag
+gestellt. Haben Sie Stimmrecht?
+**Antwort:** Nicht sicher. Einerseits sind alle Tanzlehrerinnen ordentliche Mitglieder, andererseits wird man ohne Tanzschule auf Antrag
+außerordentliches Mitglied ohne Stimmrecht (§ 20 Abs 2 und 3 Steiermärkisches Tanzschulgesetz 2014). -/
 theorem frage_stmk_verband :
     (mitgliedsart ⟨2027, 1, 1⟩ lehrerOhneSchule).map stimmrecht = some .offen := by decide
 
 open StmkTanzG.Anerkennung in
-/-- **Frage:** Zählt in der Steiermark ein Fortbildungslehrgang, den Sie als Tanzlehrer in München besucht haben?
-**Antwort:** Ja, Lehrgänge in EU-, EWR-Staaten oder der Schweiz gelten; Sie müssen ihn dem Verband melden (§ 12 Abs 2 Steiermärkisches Tanzschulgesetz 2014). -/
+/-- **Frage:** Sie sind Tanzlehrer in der Steiermark und haben einen Fortbildungslehrgang in München besucht. Zählt er?
+**Antwort:** Ja, Lehrgänge in EU-, EWR-Staaten oder der Schweiz gelten, Sie müssen ihn aber dem Verband melden (§ 12 Abs 2
+Steiermärkisches Tanzschulgesetz 2014). -/
 theorem frage_stmk_lehrgang : lehrgangZaehlt ⟨2027, 1, 1⟩ true = some .ja := by decide +kernel
 
 open StmkTanzG.Fortbetrieb in
-/-- **Frage:** Ein Verein in der Steiermark, der keine Tanzschule betreibt, will sich geschäftlich „Tanzschule“ nennen. Darf er das?
-**Antwort:** Nein, die Bezeichnung ist im geschäftlichen Verkehr den Inhaberinnen und Inhabern von Tanzschulen vorbehalten (§ 8 Steiermärkisches Tanzschulgesetz 2014). -/
+/-- **Frage:** Ihr Verein in der Steiermark betreibt keine Tanzschule. Darf er sich geschäftlich „Tanzschule“ nennen?
+**Antwort:** Nein, die Bezeichnung ist im geschäftlichen Verkehr den Inhaberinnen und Inhabern von Tanzschulen vorbehalten (§ 8
+Steiermärkisches Tanzschulgesetz 2014). -/
 theorem frage_stmk_bezeichnung : bezeichnungZulaessig ⟨2027, 1, 1⟩ false true = some .nein := by decide
 
 open OoeTanzG.Befugnis in

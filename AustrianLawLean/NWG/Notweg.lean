@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Fristende
+import AustrianLawLean.Grundlagen.GrundverkehrFrist
 
 /-!
 # Notwegegesetz: Anspruch, Ausschlüsse, Leistungsfrist und Pfandrecht (RGBl. Nr. 140/1896)
@@ -7,7 +8,7 @@ import AustrianLawLean.Grundlagen.Fristende
 Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, geltende Fassung am 28. Dezember 2026, CC BY 4.0, Gesetzesnummer 10001701. Modelliert: § 1 (`NOR40046868`, im RIS in der Fassung ab 1. Jänner 2005 geführt),
-§ 2 (`NOR12021360`), § 4 (`NOR12021362`), § 8 (`NOR12021366`), § 14 (`NOR40046874`), § 16 (`NOR40046876`), § 29 Abs 2 (`NOR40046885`). Die Fassung des Bundesgesetzes
+§ 2 (`NOR12021360`), § 4 (`NOR12021362`), § 8 (`NOR12021366`), § 14 (`NOR40046874`), § 15 (`NOR40046875`), § 16 (`NOR40046876`), § 29 Abs 2 (`NOR40046885`). Die Fassung des Bundesgesetzes
 BGBl. I Nr. 112/2003 gilt für Anträge, die nach dem 31. Dezember 2004 eingebracht wurden (§ 29 Abs 2); ältere Verfahren sind nicht modelliert.
 
 ## Geltungsbeginn
@@ -30,6 +31,9 @@ und `ortW` (§§ 1, 2, 4) sind ohne Stichtag modelliert, weil § 29 an ihnen kei
   Hofräume“; „ist ausgeschlossen“.
 * § 14: „Die Leistungsfrist für die Zahlung der Entschädigung beträgt vier Wochen ab Rechtskraft des Beschlusses“; „auf bis zu drei Jahre ab Rechtskraft des
   Beschlusses verlängern“; „besondere Härte“.
+* § 15: „Nach Ablauf von vier Wochen nach Rechtskraft des Beschlusses über die Einräumung des Notwegs hat das Gericht von
+  Amts wegen die Eintragung des Notwegs in das Grundbuch zu veranlassen.“ „Die Eintragung des Notwegs ist jedoch sogleich
+  nach Rechtskraft des Beschlusses zu veranlassen, wenn dafür keine Entschädigung bestimmt worden ist.“
 * § 16: „innerhalb von vier Wochen nach Rechtskraft“.
 * § 8: „unterliegt nicht der Verjährung“ (Rechtsfolge; im Modell ohne Zeitrechnung, siehe „Nicht modelliert“).
 
@@ -41,6 +45,7 @@ und `ortW` (§§ 1, 2, 4) sind ohne Stichtag modelliert, weil § 29 an ihnen kei
 * `begehrbarW`: alle drei zusammen (Kleene-Verknüpfung: ein feststehendes „nein“ schlägt ein offenes).
 * `vierWochenEnde` und `leistungsfristEndeFuer`: das Ende der Leistungsfrist des § 14 Satz 1 und das Ende der Frist des § 16 (Wortlaut: vier Wochen).
 * `verlaengerungNichtAusgeschlossenW`: die Verlängerung des § 14 Satz 2 (nur auf Antrag, höchstens drei Jahre, besondere Härte).
+* `eintragungZuVeranlassenW`: der Zeitpunkt der Eintragung des Notwegs nach § 15.
 * `pfandrechtW`: das Pfandrecht des § 16 (Entschädigung festgesetzt und nicht rechtzeitig nachgewiesen).
 
 ## Annahmen
@@ -49,6 +54,8 @@ und `ortW` (§§ 1, 2, 4) sind ohne Stichtag modelliert, weil § 29 an ihnen kei
   (Annahme; im Modell `Datum.plusTage 28`).
 * **Antragsteller als Eigentümer:** § 1 gibt den Anspruch dem Eigentümer der Liegenschaft, die den Weg braucht (`Eigenthümer`). Das Modell prüft nicht,
   ob der Antragsteller Eigentümer ist; das ist eine Annahme.
+* **§ 15:** Ob eine gerichtliche Wartefrist an einem freien Tag später abläuft, sagt das Gesetz nicht: Zwischen dem
+  rechnerischen und dem verschobenen Ende ist `offen`.
 * **Verschiebung des Fristendes:** Die Leistungsfrist des § 14 ist eine gesetzliche Frist von vier Wochen, die an die Rechtskraft des Beschlusses anknüpft
   und an deren Ende eine Zahlung steht. Es gilt Art 5 EuFrÜb
   (`Grundlagen.Fristende.Regel.zivilrecht`), wie in `Grundlagen/Fristende.lean` für Fristen dieser Art festgelegt. Das ist eine Lesart: § 14 selbst sagt
@@ -59,6 +66,14 @@ und `ortW` (§§ 1, 2, 4) sind ohne Stichtag modelliert, weil § 29 an ihnen kei
   im Jahr 2026.
 * **Drei Jahre:** „auf bis zu drei Jahre“ wird mit `Datum.plusJahre 3` gerechnet, der Jahrestag zählt noch (Lesart).
 * **Wegebedarf:** „gänzlich“ mangelnde Wegeverbindung (`fehlt`) ist eine Tatsache; „unzulänglich“ ist eine Wertung (`unzulaenglich`).
+
+## Frühjahr 2020
+
+Die Leistungsfrist des § 14 ist eine Leistungsfrist; § 1 Abs 1 letzter Satz des 1. COVID-19-Justiz-Begleitgesetzes
+(BGBl. I Nr. 16/2020) nimmt sie von der Unterbrechung aus, die Hemmung des § 2 betrifft nur Klagen, Anträge und Erklärungen.
+Die Wartefrist des § 15 könnte unterbrochen gewesen sein: Ein `ja` für Tage bis zum neu gerechneten Ende (29. Mai 2020) ist
+deshalb `offen`. Ob der Nachweis nach § 16 im Frühjahr 2020 rechtzeitig war, ist nicht geprüft; `pfandrechtW` nimmt ihn als
+Eingabe.
 
 ## Befunde
 
@@ -110,7 +125,6 @@ Abfragen nach Norm (Justiz, Rechtssätze): `NWG §1` 40 Treffer, `NWG §2` 34 Tr
 * § 9 bis § 13 (Verfahren vor dem Bezirksgericht, Antragsinhalt, Verhandlung, Stellungnahme der Verwaltungsbehörde, Einbeziehung weiterer
   Liegenschaften, Entscheidungsinhalt): Verfahrensrecht nach dem Außerstreitgesetz, nicht modelliert.
 * § 14 Satz 3 (Verzinsung der Entschädigung bei Verlängerung).
-* § 15 (Eintragung des Notwegs in das Grundbuch erst nach Ablauf von vier Wochen nach Rechtskraft, ohne bestimmte Entschädigung sogleich).
 * § 17 bis § 19 (Eigentumswechsel während des Verfahrens und danach): Rechtsnachfolge ohne Rechenregel.
 * § 20 (Übernahme bei Zwangsversteigerung ohne Anrechnung), § 21 (Vorrang vor Steuern und Abgaben): Rangfragen, nicht modelliert.
 * § 22 (gerichtlicher Erlag bei dinglichen Rechten Dritter, Sicherheitsbestätigung): Wertung der Sicherheit.
@@ -128,7 +142,8 @@ namespace AustrianLawLean.NWG.Notweg
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Wertung.Wertung (und nicht)
-open AustrianLawLean.Grundlagen.Fristende (Ende Fristfunktion argKalender)
+open AustrianLawLean.Grundlagen.Fristende (Ende Fristfunktion argKalender rechtzeitigMitOderOhneVerschiebung)
+open AustrianLawLean.Grundlagen.GrundverkehrFrist (beruehrt2020 spaeter spaetestesEnde)
 
 /-! ## Fassung nach dem Antragsdatum (§ 29 Abs 2) -/
 
@@ -254,7 +269,8 @@ example : begehrbarW ⟨true, .ja, .nein, .offen, .ja⟩ ⟨false, .ja, false, .
 /-! ## Fristen (§ 14 Satz 1, § 16) -/
 
 /-- „Vier Wochen ab Rechtskraft“: der Tag 28 nach der Rechtskraft (Zählweise als Annahme im Kopf), verschoben nach Art 5 EuFrÜb, wenn er auf einen
-    freien Tag fällt (`Fristfunktion.zivilrecht`). Das Ergebnis ist `am` oder `offen` zwischen zwei Tagen (Karfreitag). -/
+    freien Tag fällt (`Fristfunktion.zivilrecht`). Das Ergebnis ist `am` oder `offen` zwischen zwei Tagen (Karfreitag). Die
+    Leistungsfrist wurde im Frühjahr 2020 nicht unterbrochen; für die Nachweisfrist des § 16 ist das nicht geprüft. -/
 def vierWochenEnde (rechtskraft : Datum) : Ende :=
   Fristfunktion.ende Fristfunktion.zivilrecht (argKalender .offen) (rechtskraft.plusTage 28).toTag
 
@@ -296,6 +312,42 @@ theorem verlaengerung_ueber_drei_jahre (a : Bool) (h : Wertung) (rechtskraft end
   unfold verlaengerungNichtAusgeschlossenW
   have h2 : Datum.le ende (rechtskraft.plusJahre 3) = false := Datum.le_eq_false_of_lt ende (rechtskraft.plusJahre 3) hende
   simp [h2]
+
+/-! ## Eintragung in das Grundbuch (§ 15) -/
+
+/-- Der spätestmögliche Ablauf der Wartefrist des § 15, wenn sie im Frühjahr 2020 neu begonnen hat: 28 Tage ab dem 1. Mai 2020. -/
+def wartefristNeubeginnEnde : Datum := ⟨2020, 5, 29⟩
+
+/-- § 15: Hat das Gericht am Tag `tag` die Eintragung des Notwegs zu veranlassen (die Wartefrist ist abgelaufen)? Ohne bestimmte
+    Entschädigung sogleich ab Rechtskraft, sonst nach Ablauf von vier Wochen; der erste Tag ist der des Antrags auf den Notweg
+    (ältere Verfahren `offen`). Im Frühjahr 2020 siehe Dateikopf. -/
+def eintragungZuVeranlassenW (antrag : Datum) (entschaedigungBestimmt : Bool) (rechtskraft tag : Datum) : Wertung :=
+  match fassung antrag with
+  | .vorher => .offen
+  | .neu =>
+    if Datum.lt tag rechtskraft then .nein
+    else if !entschaedigungBestimmt then .ja
+    else
+      let ende := rechtskraft.plusTage 28
+      match nicht (rechtzeitigMitOderOhneVerschiebung ende tag) with
+      | .ja =>
+        if beruehrt2020 rechtskraft ende && Datum.le tag (spaetestesEnde (spaeter ende wartefristNeubeginnEnde)) then .offen
+        else .ja
+      | w => w
+
+/-- Vier Wochen nach dem 1. März 2027 (Ostermontag, 29. März): an diesem Tag noch nicht, am 30. März offen, am 31. März ja;
+    ohne Entschädigung schon am Tag der Rechtskraft. -/
+example : eintragungZuVeranlassenW (tagDatum 2026 1 1) true ⟨2027, 3, 1⟩ ⟨2027, 3, 29⟩ = .nein
+    ∧ eintragungZuVeranlassenW (tagDatum 2026 1 1) true ⟨2027, 3, 1⟩ ⟨2027, 3, 30⟩ = .offen
+    ∧ eintragungZuVeranlassenW (tagDatum 2026 1 1) true ⟨2027, 3, 1⟩ ⟨2027, 3, 31⟩ = .ja
+    ∧ eintragungZuVeranlassenW (tagDatum 2026 1 1) false ⟨2027, 3, 1⟩ ⟨2027, 3, 1⟩ = .ja
+    ∧ eintragungZuVeranlassenW (tagDatum 2026 1 1) false ⟨2027, 3, 1⟩ ⟨2027, 2, 28⟩ = .nein
+    ∧ eintragungZuVeranlassenW (tagDatum 2004 12 31) true ⟨2027, 3, 1⟩ ⟨2027, 4, 30⟩ = .offen := by decide +kernel
+
+/-- Frühjahr 2020: Rechtskraft am 2. März, die vier Wochen enden rechnerisch am 30. März; bis 29. Mai 2020 offen, danach ja. -/
+example : eintragungZuVeranlassenW (tagDatum 2019 1 1) true ⟨2020, 3, 2⟩ ⟨2020, 4, 15⟩ = .offen
+    ∧ eintragungZuVeranlassenW (tagDatum 2019 1 1) true ⟨2020, 3, 2⟩ ⟨2020, 5, 29⟩ = .offen
+    ∧ eintragungZuVeranlassenW (tagDatum 2019 1 1) true ⟨2020, 3, 2⟩ ⟨2020, 5, 30⟩ = .ja := by decide +kernel
 
 /-- § 16: Das Pfandrecht für die Entschädigung ist einzutragen, wenn die Entschädigung festgesetzt ist und der Nachweis der Berichtigung oder
     Hinterlegung der Entschädigung samt Zinsen nicht innerhalb von vier Wochen nach Rechtskraft erbracht ist. `nachweisRechtzeitig` (`ja`: innerhalb dieser Frist erbracht; verspätet ist `nein`) ist eine Tatsache, die der Aufrufer feststellt; `offen`, solange sie nicht feststeht. Die Frist ist im Wortlaut

@@ -1,4 +1,5 @@
 import AustrianLawLean.GemeindeOrdnung.Sitzungsfristen
+import AustrianLawLean.OoeGO.Gemeinderat
 import AustrianLawLean.OoeGO.Name
 
 /-!
@@ -105,9 +106,11 @@ def gemeinderatGroesse (wahljahr einwohner : Nat) : Option Nat :=
     else if einwohner ≤ 7300 then 31
     else 37)
 
-/-- § 19 Abs 2: Selbstauflösung des Gemeinderats. -/
-def selbstaufloesung (stichtag : Datum) (ja anwesend : Nat) : Option Wertung :=
-  seit beginn stichtag (zweiDrittel ja anwesend)
+/-- § 19 Abs 2: Selbstauflösung des Gemeinderats. Sie ist ein Beschluss und setzt daher die Beschlussfähigkeit (§ 50 Abs 1) und
+die Zweidrittelmehrheit der in beschlussfähiger Anzahl Anwesenden (§ 51 Abs 1) voraus. Die Beschlussfähigkeit ist Eingabe
+(etwa aus `OoeGO.Gemeinderat.beschlussfaehig`); ist sie unbekannt, bleibt das Ergebnis `offen`. -/
+def selbstaufloesung (stichtag : Datum) (beschlussfaehig : Wertung) (ja anwesend : Nat) : Option Wertung :=
+  seit beginn stichtag (Wertung.und beschlussfaehig (zweiDrittel ja anwesend))
 
 /-! ## § 20: Konstituierende Sitzung -/
 
@@ -312,7 +315,13 @@ example : beschlussfaehigKonstituierend ⟨2027, 1, 1⟩ 19 25 false = some .ja 
     vizebuergermeisterZahlAendern ⟨2027, 1, 1⟩ 16 24 25 = some .ja ∧
     vizebuergermeisterZahlAendern ⟨2027, 1, 1⟩ 15 24 25 = some .nein ∧
     vizebuergermeisterZahlAendern ⟨2027, 1, 1⟩ 13 18 25 = some .nein ∧
-    selbstaufloesung ⟨2027, 1, 1⟩ 16 24 = some .ja ∧ selbstaufloesung ⟨2027, 1, 1⟩ 15 24 = some .nein ∧
-    selbstaufloesung ⟨2018, 12, 31⟩ 25 25 = none := by decide +kernel
+    selbstaufloesung ⟨2027, 1, 1⟩ .ja 16 24 = some .ja ∧ selbstaufloesung ⟨2027, 1, 1⟩ .ja 15 24 = some .nein ∧
+    selbstaufloesung ⟨2018, 12, 31⟩ .ja 25 25 = none := by decide +kernel
+
+/-- § 19 Abs 2 mit § 50 Abs 1: Zwei Zustimmungen von zwei Anwesenden reichen in einem Gemeinderat mit 37 Mitgliedern nicht, weil er
+nicht beschlussfähig ist; unbekannte Beschlussfähigkeit lässt das Ergebnis offen. -/
+example : selbstaufloesung ⟨2027, 1, 1⟩ (Gemeinderat.beschlussfaehig 2 37 true) 2 2 = some .nein ∧
+    selbstaufloesung ⟨2027, 1, 1⟩ (Gemeinderat.beschlussfaehig 19 37 true) 13 19 = some .ja ∧
+    selbstaufloesung ⟨2027, 1, 1⟩ .offen 13 19 = some .offen := by decide +kernel
 
 end AustrianLawLean.OoeGO.Mandat

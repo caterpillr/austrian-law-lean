@@ -71,7 +71,7 @@ Abgefragt am 28. Dezember 2026 beim OGH und beim VwGH mit ‚PThG 2024 §34‘: 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 34, 36 PThG 2024 | `ohne_meldung_kein_beginn`, `schweigen_offen`, `bescheinigung_zwoelf_monate`
+-- Modultabelle: §§ 34, 36 PThG 2024 | `ohne_meldung_kein_beginn`, `schweigen_offen`, `bescheinigung_zwoelf_monate_psychth`
 
 open AustrianLawLean.Grundlagen AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Fristende
 
@@ -173,10 +173,20 @@ def entscheidungRechtzeitig (unterlagenVollstaendig entschieden : Datum) : Wertu
 def eignungspruefungAnzubieten (unterschiedGefaehrdet nichtAusgleichbar : Wertung) : Wertung :=
   Wertung.und unterschiedGefaehrdet nichtAusgleichbar
 
-/-- § 34 Abs 5: binnen eines Monats ab Zustellung der Entscheidung; bei Nichtbestehen ist die Tätigkeit zu untersagen.
-    @key 20012578/p34/abs5/satz2 -/
+/-- § 34 Abs 5 Satz 1: Die Möglichkeit ist binnen eines Monats ab Zustellung der Entscheidung zu geben.
+    @key 20012578/p34/abs5/satz1 -/
 def eignungspruefungRechtzeitig (zustellung angeboten : Datum) : Wertung :=
   rechtzeitigMitOderOhneVerschiebung (zustellung.plusMonate 1) angeboten
+
+/-- § 34 Abs 5 Satz 2: Ist die Ausübung bescheidmäßig zu untersagen? Nur wenn eine Eignungsprüfung nach Satz 1 anzubieten war
+    und die Person die fehlenden Kenntnisse darin nicht nachweisen kann. Solange das nicht feststeht, `offen`.
+    @key 20012578/p34/abs5/satz2 -/
+def untersagungGeboten (unterschiedGefaehrdet nichtAusgleichbar kenntnisseNachgewiesen : Wertung) : Wertung :=
+  Wertung.und (eignungspruefungAnzubieten unterschiedGefaehrdet nichtAusgleichbar) (Wertung.nicht kenntnisseNachgewiesen)
+
+/-- Nicht nachgewiesen: untersagen; nachgewiesen oder keine Prüfung anzubieten: nicht; noch offen: offen. -/
+example : untersagungGeboten .ja .ja .nein = .ja ∧ untersagungGeboten .ja .ja .ja = .nein ∧
+    untersagungGeboten .ja .nein .nein = .nein ∧ untersagungGeboten .ja .ja .offen = .offen := by decide
 
 /-- `beginnZulaessig` für einen Beginn am Tag `stichtag`; `none` vor dem Inkrafttreten. -/
 def beginnZulaessigAm (stichtag : Datum) (b : Beginn) : Option Wertung :=
@@ -231,7 +241,7 @@ theorem ohne_aufenthalt_nie_sicher (n : Nachpruefung) : beginnZulaessig ⟨false
   cases n <;> rfl
 
 /-- Zwölf Monate: am Jahrestag noch, am Tag darauf nicht mehr. -/
-theorem bescheinigung_zwoelf_monate :
+theorem bescheinigung_zwoelf_monate_psychth :
     bescheinigungFrisch ⟨2026, 3, 2⟩ ⟨2027, 3, 2⟩ = some .ja ∧
     bescheinigungFrisch ⟨2026, 3, 2⟩ ⟨2027, 3, 3⟩ = some .nein ∧
     bescheinigungFrisch ⟨2023, 3, 2⟩ ⟨2024, 3, 2⟩ = none := by decide +kernel
