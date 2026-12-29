@@ -29,6 +29,7 @@ import AustrianLawLean.ZDG.Erloeschen
 import AustrianLawLean.ZDG.Zivildiensterklaerung
 import AustrianLawLean.WrWettG.Spielerschutz
 import AustrianLawLean.KrntTBWG.Wettschutz
+import AustrianLawLean.NOeWettG.Wettterminalabgabe
 import AustrianLawLean.BgldStrG.Benuetzung
 import AustrianLawLean.OoeStrG.Bauwerksverfahren
 import AustrianLawLean.SbgStrG.Enteignung
@@ -2218,10 +2219,10 @@ theorem dauer_passt_zivildienst_wetten_zufahrt :
     BgldStrG.Benuetzung.anschlussFristTage = 7 * (dauer .zufahrtBurgenland).zahl := by
   decide +kernel
 
-/-- § 9b Abs 5 K-TBWG: Am zweiten Jahrestag der Selbstsperre ist die Aufhebung im Modell noch offen, am Tag danach möglich. -/
+/-- § 9b Abs 5 K-TBWG: Vor dem zweiten Jahrestag des Einlangens ist die Aufhebung ausgeschlossen, ab dem Jahrestag offen. -/
 theorem dauer_passt_wetten_kaernten :
-    KrntTBWG.aufhebungMoeglich ⟨2027, 3, 1⟩ ((dauer .wettenSelbstsperreKtn).ab ⟨2027, 3, 1⟩) true = some .offen ∧
-    KrntTBWG.aufhebungMoeglich ⟨2027, 3, 1⟩ (Datum.plusTage ((dauer .wettenSelbstsperreKtn).ab ⟨2027, 3, 1⟩) 1) true = some .ja := by
+    KrntTBWG.aufhebungMoeglich ⟨2027, 3, 1⟩ ⟨2029, 2, 28⟩ true = some .nein ∧
+    KrntTBWG.aufhebungMoeglich ⟨2027, 3, 1⟩ ((dauer .wettenSelbstsperreKtn).ab ⟨2027, 3, 1⟩) true = some .offen := by
   decide +kernel
 
 /-- Nationalratswahl 2024 (Stichtag 9. Juli): Berichtigung bis zum 30. Tag danach, Beschwerde zwei Tage ab Zustellung,
@@ -2505,6 +2506,10 @@ theorem frei_passt_nachhol_privat :
 
 /-- Umsatzsteuer-Voranmeldung für Jänner 2027: der 15. Tag des zweitfolgenden Monats, Montag, 15. März 2027 (§ 21 Abs 1 UStG). -/
 theorem beispiel_voranmeldung : (UStG.Veranlagung.faelligkeitstag 2027 1).toTag = tagNr 2027 3 15 := by decide +kernel
+
+/-- Niederösterreich, Wettterminalabgabe für März 2027 (§ 23 Abs 3 NÖ Wettgesetz): Der 15. Mai 2027 ist ein Samstag, die Frist
+    endet (Lesart § 108 Abs 3 BAO) am Dienstag, 18. Mai 2027. -/
+theorem beispiel_wettterminalabgabe : NOeWettG.abrechnungsFrist ⟨2027, 3, 1⟩ = some ⟨2027, 5, 18⟩ := by decide +kernel
 
 /-- Vertragsbedienstete in Niederösterreich (§ 61 Abs 3, § 63 Abs 6), Oberösterreich (§ 51 Abs 6) und Salzburg (§ 66 Abs 4, mit
     Personalvertretungsgesetz): Bei Zugang am 12. Jänner 2027 ist der letzte Tag der Frist die Dauer der Tabelle. -/

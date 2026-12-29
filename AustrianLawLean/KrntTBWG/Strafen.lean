@@ -24,7 +24,7 @@ Zitate (wörtlich, gekürzt mit …):
   - **Lesart N (wie NÖ Wettgesetz, § 28 Abs 3):** das Zweifache des bezifferten Nutzens, und nur wenn er sich nicht beziffern
     lässt, eine Million Euro; bei 100 Euro also 200 Euro.
   Das Gesetz entscheidet nicht. `schwerHoechstbetrag` gibt einen Betrag nur an, wo beide Lesarten übereinstimmen
-  (ohne bezifferbaren Nutzen oder ab 500 000 Euro Nutzen, `lesarten_gleich_gdw`), sonst `none`.
+  (ohne bezifferbaren Nutzen oder ab 500 000 Euro Nutzen, `krnt_lesarten_gleich_gdw`), sonst `none`.
 
 * **Liste in § 12e Abs 2.** Der höhere Rahmen gilt nur für die dort aufgezählten Bestimmungen des FM-GwG. `gelistet` sagt, ob die
   verletzte Bestimmung darunter fällt; sonst bleibt es bei 22 000 Euro (Abs 1). Die Risikoanalyse nach § 4 FM-GwG (§ 9c Abs 1
@@ -98,7 +98,7 @@ def schwerHoechstbetrag (stichtag : Datum) (gelistet : Bool) (nutzen : Option Na
   else if schwerLesartM nutzen = schwerLesartN nutzen then some (schwerLesartM nutzen) else none
 
 /-- Bei beziffertem Nutzen stimmen die Lesarten genau ab 500 000 Euro überein. -/
-theorem lesarten_gleich_gdw (n : Nat) : schwerLesartM (some n) = schwerLesartN (some n) ↔ 500000 ≤ n := by
+theorem krnt_lesarten_gleich_gdw (n : Nat) : schwerLesartM (some n) = schwerLesartN (some n) ↔ 500000 ≤ n := by
   simp only [schwerLesartM, schwerLesartN]
   omega
 

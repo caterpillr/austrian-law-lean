@@ -1062,7 +1062,7 @@
 | [`BgldVolksabstG/Abstimmung.lean`](AustrianLawLean/BgldVolksabstG/Abstimmung.lean) | §§ 1, 4, 6, 7 Abs 1 bis 3, 8, 9, 12, 15, 16, 21, 22, 24 Bgld VolksabstG, keine Rechtssätze | `spannung_beispiel`, `gleichstand_nein`, `entscheidung_grenze_bgld_abst` |
 | [`BgldWettGebG/Gebuehren.lean`](AustrianLawLean/BgldWettGebG/Gebuehren.lean) | §§ 3 bis 5, Anlage 1 Bgld. Wettgebührengesetz | `anmerkung3_eingehalten`, `verteilungsregel_verletzt` |
 | [`BgldWettGebG/Sorgfalt.lean`](AustrianLawLean/BgldWettGebG/Sorgfalt.lean) | §§ 2a, 2b, 2e, 2g, 9, 10 Bgld. Gesetz 20000338 | `ausweis_auch_sorgfalt` |
-| [`BgldWettGebG/Strafen.lean`](AustrianLawLean/BgldWettGebG/Strafen.lean) | § 11 Bgld. Gesetz 20000338 | `lesarten_gleich_gdw` |
+| [`BgldWettGebG/Strafen.lean`](AustrianLawLean/BgldWettGebG/Strafen.lean) | § 11 Bgld. Gesetz 20000338 | `bgld_lesarten_gleich_gdw` |
 | [`BgldWFG/Foerderungswerber.lean`](AustrianLawLean/BgldWFG/Foerderungswerber.lean) | §§ 3 Z 10, 13, 14, 18 Bgld. WFG 2018 | `fuenf_jahre_einkuenfte_genuegen`, `beispiel_interessensgemeinschaft_offen` |
 | [`BgldWFG/Grundsaetze.lean`](AustrianLawLean/BgldWFG/Grundsaetze.lean) | § 4 Abs 1 Z 1, 5, 6 Bgld. WFG 2018 | `eigenmittel_grenze`, `darlehen_grenze` |
 | [`BgldWFG/Rueckforderung.lean`](AustrianLawLean/BgldWFG/Rueckforderung.lean) | §§ 6, 17 Abs 5 und 6, 19, 24 Abs 4 Bgld. WFG 2018 | `ohne_mahnung_kein_grund`, `altrecht_1954_ungeregelt`, `tilgung_gesperrt_in_kuendigungsfrist` |
@@ -3638,7 +3638,7 @@
 | [`NOeVAG/Geltung.lean`](AustrianLawLean/NOeVAG/Geltung.lean) | §§ 1, 2, 13 NÖ Veranstaltungsgesetz | `ausnahme`, `verboten`, `filmbesuch`, `begleitung_grenze_14` |
 | [`NOeVAG/Verfahren.lean`](AustrianLawLean/NOeVAG/Verfahren.lean) | §§ 3, 7, 8, 8a, 10, 12 NÖ Veranstaltungsgesetz | `unterbrechungspflicht`, `untersagungZulaessig`, `verlaesslich7`, `staetteBewilligungsfrei` |
 | [`NOeVKG/Karenzurlaub.lean`](AustrianLawLean/NOeVKG/Karenzurlaub.lean) | §§ 2, 3, 4, 5 Abs 1, 6, 7, 10 NÖ VKUG (Vater-Karenzurlaub), keine Entscheidung | `frueheste_karenz_beispiele`, `dauer_grenze_zwei_monate`, `aufschub_frist_beispiele` |
-| [`NOeWettG/Strafen.lean`](AustrianLawLean/NOeWettG/Strafen.lean) | § 28 NÖ Wettgesetz | `lesarten_AB_verschieden` |
+| [`NOeWettG/Strafen.lean`](AustrianLawLean/NOeWettG/Strafen.lean) | § 28 NÖ Wettgesetz | `schwer_hoeher_gdw` |
 | [`NOeWettG/Wettschutz.lean`](AustrianLawLean/NOeWettG/Wettschutz.lean) | §§ 4, 5, 8, 13, 15, 31 NÖ Wettgesetz | `ohne_karte_unter_hoechsteinsatz` |
 | [`NOeWettG/Wettterminalabgabe.lean`](AustrianLawLean/NOeWettG/Wettterminalabgabe.lean) | §§ 21 bis 23, 30 NÖ Wettgesetz | `monatsAbgabe_voll`, `monatsAbgabe_le` |
 | [`NOeWLAG/Anschlusszwang.lean`](AustrianLawLean/NOeWLAG/Anschlusszwang.lean) | §§ 1, 2 NÖ WLAG | `grenze_50m_zwang`, `feststehend_schlaegt_offen_noeAnschluss` |

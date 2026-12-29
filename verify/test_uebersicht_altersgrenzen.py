@@ -170,7 +170,7 @@ SOLL = [
     ("solarium", "§ 1 Solarien-Verordnung", "NOR40116925", "GewO/Koerper", "d49fc9480c"),
     ("landtagWaehlbar", "Art 95 B-VG + Wählen in Land und Gemeinde", "NOR40180898", "Landesverfassung/Wahlrecht", "8d1ac2a5d4"),
     ("gemeindeWaehlbar", "Gemeindewahlordnungen der Länder", "", "Wahlen/Uebersicht", "8461c11039"),
-    ("wetten", "§ 19 Wiener Wettengesetz + § 25 Wiener Wettengesetz + § 8 NÖ Wettgesetz + § 9b K-TBWG", "LWI40012705 LWI40012683 LNO40049313 LKT40014418", "WrWettG/Spielerschutz", "b898591c8d"),
+    ("wetten", "§ 19 Wiener Wettengesetz + § 25 Wiener Wettengesetz + § 8 NÖ Wettgesetz + § 9b K-TBWG", "LWI40012705 LWI40012683 LNO40049313 LKT40014418", "WrWettG/Spielerschutz NOeWettG/Wettschutz KrntTBWG/Wettschutz", "bd9a2ea18c"),
     ("bordellZutritt", "§ 8 Kärntner Prostitutionsgesetz + § 8 Oö. Sexualdienstleistungsgesetz + § 10 Steiermärkisches Prostitutionsgesetz", "LKT40008312 LOO40018709 LST40033178", "KtnProstG/Betrieb", "e6129802c5"),
     ("ausbildungspflichtEnde", "§ 3 Ausbildungspflichtgesetz", "NOR40262640", "APflG/Ausbildungspflicht", "ecddad03a1"),
     ("freiwilligesJahrOhneAbschluss", "§ 32 Schulunterrichtsgesetz", "NOR40212102", "SchUG/Schuldauer", "4b0422da66"),

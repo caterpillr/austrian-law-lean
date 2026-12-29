@@ -22,7 +22,7 @@ Der Satz in § 11 Abs 2 nennt zwei Höchstbeträge, verbindet sie mit „oder“
 * **Lesart B:** die Geldstrafe darf bis zum größeren der beiden Beträge reichen (eine Million oder der Zweifache des Gewinns).
 
 Beide Lesarten sind im Modell angelegt. `schwerHoechstbetrag` gibt einen Betrag nur an, wo beide übereinstimmen, sonst `none`.
-Übereinstimmung besteht ohne bezifferbaren Gewinn und bei einem Gewinn ab 500 000 Euro (`lesarten_gleich_gdw`).
+Übereinstimmung besteht ohne bezifferbaren Gewinn und bei einem Gewinn ab 500 000 Euro (`bgld_lesarten_gleich_gdw`).
 
 ## Geltungsbeginn
 
@@ -52,7 +52,7 @@ nicht geprüft; vor diesem Tag macht das Modell keine Aussage.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 11 Bgld. Gesetz 20000338 | `lesarten_gleich_gdw`
+-- Modultabelle: § 11 Bgld. Gesetz 20000338 | `bgld_lesarten_gleich_gdw`
 
 namespace AustrianLawLean.BgldWettGebG
 
@@ -84,7 +84,7 @@ def schwerHoechstbetrag (stichtag : Datum) (gewinn : Option Nat) : Option Nat :=
   else if schwerLesartA gewinn = schwerLesartB gewinn then some (schwerLesartA gewinn) else none
 
 /-- Bei bezifferbarem Gewinn stimmen die Lesarten genau ab 500 000 Euro überein. -/
-theorem lesarten_gleich_gdw (g : Nat) : schwerLesartA (some g) = schwerLesartB (some g) ↔ 500000 ≤ g := by
+theorem bgld_lesarten_gleich_gdw (g : Nat) : schwerLesartA (some g) = schwerLesartB (some g) ↔ 500000 ≤ g := by
   simp only [schwerLesartA, schwerLesartB]
   omega
 

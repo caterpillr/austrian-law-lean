@@ -25,7 +25,9 @@ Zitate (wörtlich, gekürzt mit …):
 
 ## Lesarten
 
-* **Bankgarantie.** „in der Höhe von € 150.000“ wird als Mindesthöhe gelesen.
+* **Bankgarantie.** „in der Höhe von € 150.000“ wird als Mindesthöhe gelesen. § 5 Abs 1 Z 3 verlangt außerdem die
+  Garantie „eines in der Europäischen Union oder in einem nach dem Recht der Europäischen Union gleichgestellten Staates gelegenen
+  Geldinstitutes“; ob das zutrifft, ist Eingabe.
 * **Dauer.** „längstens 10 Jahren“ und „zumindest einem Jahr“ werden vom ersten Tag bis zum Jahrestag gerechnet. Ob der
   Jahrestag selbst noch bzw. erst der Vortag zählt, ist `offen`.
 * **„darf nur“.** § 13 Abs 2 nennt eine notwendige Bedingung. Die Funktionen sagen deshalb, ob eine Regel entgegensteht oder
@@ -43,6 +45,9 @@ Zitate (wörtlich, gekürzt mit …):
 
 ## Nicht modelliert
 
+* §§ 1 bis 3 (Geltungsbereich mit Ausnahmen, Verweise auf Bundesgesetze, Begriffsbestimmungen): Die Funktionen setzen voraus,
+  dass eine Tätigkeit unter das Gesetz fällt.
+* § 6 (Erlöschen der Bewilligung, etwa durch Zeitablauf, Verzicht, Tod oder Ablauf der Bankgarantie): nicht gerechnet.
 * § 4 Abs 3 bis 10 (Bescheidinhalt, Anzeigen, Frist von sechs Wochen), § 5 Abs 1 Z 1, 2 und 4 bis 6, Abs 2 und 3
   (persönliche Voraussetzungen und Verlässlichkeit), § 8 Abs 1 Z 3 bis 9 (verbotene Gegenstände), § 13 Abs 1 und 3 bis 6
   (Ausweis, Karteninhalt, Sperren), § 15 Abs 1 Z 1, 4 und 5 und Abs 2.
@@ -106,10 +111,11 @@ def abstandGewahrt (stichtag : Datum) (gehwegCm : Nat) (amVeranstaltungsort taba
   else some (amVeranstaltungsort || altbestand || tabakfachgeschaeft || decide (10000 < gehwegCm))
 
 /-- § 5 Abs 1 Z 3: Reicht eine Bankgarantie (150 000 Euro, Gültigkeit von `von` bis `ende` zumindest ein Jahr)?
-    Geprüft sind nur Betrag und Dauer, nicht das Geldinstitut. -/
-def garantieReicht (stichtag : Datum) (betragCent : Nat) (von ende : Datum) : Option Wertung :=
+    Das Geldinstitut muss in der EU oder in einem nach EU-Recht gleichgestellten Staat liegen. -/
+def garantieReicht (stichtag : Datum) (betragCent : Nat) (institutInEuOderGleichgestellt : Bool) (von ende : Datum) :
+    Option Wertung :=
   if Datum.lt stichtag schutzAb ∨ Datum.lt ende von then none
-  else some (if betragCent < 15000000 then .nein
+  else some (if betragCent < 15000000 ∨ institutInEuOderGleichgestellt = false then .nein
     else if Datum.le (von.plusJahre 1) ende then .ja
     else if Datum.lt (ende.plusTage 1) (von.plusJahre 1) then .nein else .offen)
 
@@ -143,10 +149,15 @@ example : abstandGewahrt ⟨2026, 12, 29⟩ 10000 false false false = some false
     abstandGewahrt ⟨2026, 12, 29⟩ 0 false true false = some true ∧
     abstandGewahrt ⟨2026, 12, 29⟩ 0 false false true = some true := by decide
 
-example : garantieReicht ⟨2027, 1, 1⟩ 15000000 ⟨2027, 1, 1⟩ ⟨2028, 1, 1⟩ = some .ja ∧
-    garantieReicht ⟨2027, 1, 1⟩ 14999999 ⟨2027, 1, 1⟩ ⟨2030, 1, 1⟩ = some .nein ∧
-    garantieReicht ⟨2027, 1, 1⟩ 15000000 ⟨2027, 1, 1⟩ ⟨2027, 12, 31⟩ = some .offen ∧
-    garantieReicht ⟨2027, 1, 1⟩ 15000000 ⟨2027, 1, 1⟩ ⟨2027, 12, 30⟩ = some .nein := by decide
+/-- Dieselbe Garantie über 150 000 Euro: mit einer Bank in der EU ja, mit einer Bank außerhalb nein. -/
+example : garantieReicht ⟨2027, 1, 1⟩ 15000000 true ⟨2027, 1, 1⟩ ⟨2028, 1, 1⟩ = some .ja ∧
+    garantieReicht ⟨2027, 1, 1⟩ 15000000 false ⟨2027, 1, 1⟩ ⟨2028, 1, 1⟩ = some .nein ∧
+    garantieReicht ⟨2027, 1, 1⟩ 14999999 true ⟨2027, 1, 1⟩ ⟨2030, 1, 1⟩ = some .nein ∧
+    garantieReicht ⟨2027, 1, 1⟩ 15000000 true ⟨2027, 1, 1⟩ ⟨2027, 12, 31⟩ = some .offen ∧
+    garantieReicht ⟨2027, 1, 1⟩ 15000000 true ⟨2027, 1, 1⟩ ⟨2027, 12, 30⟩ = some .nein := by decide
+
+/-- Am 1. August 2020 gilt die Fassung schon; eine Garantie von nur einem Tag reicht nicht. -/
+example : garantieReicht ⟨2020, 8, 1⟩ 15000000 true ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ = some .nein := by decide
 
 /-- Wer am Schalter ohne Karte setzt, liegt jedenfalls unter dem Verbotsbetrag von 500 Euro. -/
 theorem ohne_karte_unter_hoechsteinsatz (s : Datum) (alter e : Nat) (ha : 18 ≤ alter)

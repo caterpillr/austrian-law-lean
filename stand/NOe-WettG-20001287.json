@@ -1,6 +1,9 @@
 {
   "land": "Niederösterreich",
   "gesetzesnummer": "20001287",
+  "indizes": [
+    "70 Regelungen des Gewerbes und anderer Wirtschaftstätigkeiten"
+  ],
   "normen": [
     {
       "kurz": "NÖ WettG",
@@ -140,6 +143,20 @@
       "hash_stand": "2026-12-29",
       "dateien": [
         "AustrianLawLean/NOeWettG/Strafen.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ WettG",
+      "gesetzesnummer": "20001287",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "LNO40049336",
+      "hash": "sha256:e5cf86268dbb88cc20a5dde0ef6c2b5f617dec2368081a99d802adb8ae753293",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/NOeWettG/Wettschutz.lean"
       ]
     }
   ]

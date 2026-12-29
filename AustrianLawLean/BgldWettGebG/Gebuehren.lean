@@ -27,10 +27,10 @@ Euro ist `offen` (keine Umrechnung im Modell). Im Modell sind Beträge `Nat`, oh
 
 ## Lesarten
 
-* **Brüche von Hellern.** Der Tarif ergibt oft einen Bruchteil eines Hellers. Das Gesetz regelt nur
-  Beträge „in Hellern ausgedrückt“. Lesart: Ein Bruchteil wird zuerst auf den vollen Heller
-  aufgerundet, dann auf den nächsten durch 10 teilbaren Betrag (`aufrunden`). Ohne Aufrundung auf
-  den vollen Heller wäre das Ergebnis nicht anders, wenn der Betrag schon ganzzahlig ist.
+* **Brüche von Hellern.** Nur für die Gewinstgebühr ordnet Anlage 1 Anmerkung 2 ein Aufrunden an (auf den durch 10 teilbaren
+  Betrag). Lesart dort: Ein Bruchteil eines Hellers wird zuerst auf den vollen Heller aufgerundet (`aufrunden`). Für die
+  Einsatz-, Totalisator- und Pauschalgebühr (§§ 3 und 5) nennt das Gesetz keine Rundung: Geht die Rechnung nicht in ganzen
+  Hellern auf, geben diese Funktionen `none`.
 * **Quote.** Nach Anlage 1 ist die Quote der Betrag ‚Gewinst zuzüglich des Wetteinsatzes‘ im Verhältnis
   zum Wetteinsatz: `Quote = (Gewinn + Einsatz) / Einsatz`. Die Stufen sind geschlossen oben
   („bis zum 2fachen“): Eine Quote von genau 2 fällt in die erste Stufe.
@@ -124,20 +124,22 @@ def gewinstGebuehr (gewinn einsatz : Nat) : Option Nat :=
     | none => some (tarifBetrag gewinn p)
     | some d => if tarifBetrag gewinn p ≤ d then some (tarifBetrag gewinn p) else none
 
-/-- Einsatzgebühr für Wetten des Buchmachers (§ 3 Abs 2): 5 Prozent des Einsatzes, mindestens 10 Heller.
-    Lesart der Aufrundung wie oben. -/
-def einsatzGebuehr (einsatz : Nat) : Nat :=
-  max (aufrunden (einsatz * 5) 100) 10
+/-- Einsatzgebühr für Wetten des Buchmachers (§ 3 Abs 2): 5 Prozent des Einsatzes, mindestens 10 Heller. Über dem
+    Mindestbetrag `none`, wenn 5 Prozent keine ganzen Heller ergeben (das Gesetz nennt keine Rundung). -/
+def einsatzGebuehr (einsatz : Nat) : Option Nat :=
+  if einsatz * 5 ≤ 1000 then some 10
+  else if einsatz * 5 % 100 = 0 then some (einsatz * 5 / 100) else none
 
-/-- Totalisatorgebühr vom Gesamtbetrag der Wetteinsätze (§ 3 Abs 1, Satz von 6 Prozent). -/
-def totalisatorGebuehr (gesamtEinsatz : Nat) : Nat :=
-  aufrunden (gesamtEinsatz * 6) 100
+/-- Totalisatorgebühr vom Gesamtbetrag der Wetteinsätze (§ 3 Abs 1, Satz von 6 Prozent); `none`, wenn 6 Prozent keine
+    ganzen Heller ergeben. -/
+def totalisatorGebuehr (gesamtEinsatz : Nat) : Option Nat :=
+  if gesamtEinsatz * 6 % 100 = 0 then some (gesamtEinsatz * 6 / 100) else none
 
-/-- Pauschalgebühr des Buchmachers (§ 5 Abs 1): 20 Prozent des Gesamtgewinns des Kalenderjahres. Die Aufrundung ist wie oben eine Lesart.
-    Ein negativer Gesamtgewinn ergibt `none`: das Gesetz regelt diesen Fall nicht (`offen`). -/
+/-- Pauschalgebühr des Buchmachers (§ 5 Abs 1): 20 Prozent des Gesamtgewinns des Kalenderjahres. `none` bei negativem
+    Gesamtgewinn (das Gesetz regelt diesen Fall nicht) und wenn 20 Prozent keine ganzen Heller ergeben. -/
 def pauschalGebuehr (gesamtGewinn : Int) : Option Nat :=
   if gesamtGewinn < 0 then none
-  else some (aufrunden (gesamtGewinn.toNat * 20) 100)
+  else if gesamtGewinn.toNat * 20 % 100 = 0 then some (gesamtGewinn.toNat * 20 / 100) else none
 
 /-- Anlage 1 und § 3 Abs 2 gelten nach dem RIS-Fassungsdatum ab dem 4. Mai 1920 (LBG40005343, LBG40010419). Vor diesem
     Tag gibt das Modell keine Gebühr an (die Fassung von 1919 ist nicht geprüft). -/
@@ -152,11 +154,11 @@ def pauschaleAb : Datum := ⟨2017, 7, 26⟩
 
 /-- Einsatzgebühr (§ 3 Abs 2) am Tag `stichtag`; `none` vor dem Beginn der modellierten Fassung und ohne Einsatz. -/
 def einsatzGebuehrAm (stichtag : Datum) (einsatz : Nat) : Option Nat :=
-  if Datum.lt stichtag fassungAb ∨ einsatz = 0 then none else some (einsatzGebuehr einsatz)
+  if Datum.lt stichtag fassungAb ∨ einsatz = 0 then none else einsatzGebuehr einsatz
 
 /-- Totalisatorgebühr (§ 3 Abs 1) am Tag `stichtag`; `none` vor dem Beginn der modellierten Fassung. -/
 def totalisatorGebuehrAm (stichtag : Datum) (gesamtEinsatz : Nat) : Option Nat :=
-  if Datum.lt stichtag fassungAb then none else some (totalisatorGebuehr gesamtEinsatz)
+  if Datum.lt stichtag fassungAb then none else totalisatorGebuehr gesamtEinsatz
 
 /-- Pauschalgebühr (§ 5 Abs 1) am Tag `stichtag`; `none` vor dem Beginn der modellierten Fassung. -/
 def pauschalGebuehrAm (stichtag : Datum) (gesamtGewinn : Int) : Option Nat :=
@@ -166,6 +168,11 @@ example : einsatzGebuehrAm ⟨2026, 12, 29⟩ 100 = some 10 ∧ totalisatorGebue
     pauschalGebuehrAm ⟨2017, 7, 25⟩ 1000 = none ∧ pauschalGebuehrAm ⟨2017, 7, 26⟩ 1000 = some 200 := by decide
 
 /-! ## Sätze und Beispiele -/
+
+/-- Glatte Beträge werden ohne Rundung berechnet. -/
+example : einsatzGebuehr 199 = some 10 ∧ einsatzGebuehr 10000 = some 500 ∧ totalisatorGebuehr 50 = some 3 ∧
+    totalisatorGebuehr 10000 = some 600 ∧ pauschalGebuehr 0 = some 0 ∧ pauschalGebuehr 5 = some 1 ∧
+    pauschalGebuehr 10000 = some 2000 := by decide
 
 /-- Jede Tarifstufe und der unmögliche Einsatz von 0. -/
 example : gewinstSatz 3000 1000 = some 15 ∧ gewinstSatz 8000 1000 = some 20 ∧ gewinstSatz 15000 1000 = some 30 ∧
@@ -190,15 +197,17 @@ example : gewinstGebuehrAm { jahr := 1919, monat := 12, tag := 31 } 1000 1000 = 
 example : gewinstGebuehrAm { jahr := 1920, monat := 5, tag := 4 } 1000 1000 = some 50 := by decide
 
 /-- Beispiel Einsatzgebühr: der Mindestbetrag von 10 Heller greift bei kleinen Einsätzen. -/
-example : einsatzGebuehr 100 = 10 := by decide
-example : einsatzGebuehr 1000 = 50 := by decide
+example : einsatzGebuehr 100 = some 10 ∧ einsatzGebuehr 200 = some 10 := by decide
+example : einsatzGebuehr 1000 = some 50 := by decide
+/-- 201 Heller Einsatz: 5 Prozent sind 10,05 Heller; eine Rundung nennt das Gesetz nicht. -/
+example : einsatzGebuehr 201 = none ∧ einsatzGebuehr 220 = some 11 := by decide
 
 /-- Beispiel Totalisator: 6 Prozent von 1 000 Heller Gesamteinsatz. -/
-example : totalisatorGebuehr 1000 = 60 := by decide
+example : totalisatorGebuehr 1000 = some 60 ∧ totalisatorGebuehr 1001 = none := by decide
 
 /-- Beispiel Pauschale: 20 Prozent von 1 000 Heller Gesamtgewinn; ein Verlust ergibt keine Pauschale im Modell. -/
 example : pauschalGebuehr 1000 = some 200 := by decide
-example : pauschalGebuehr (-5) = none := by decide
+example : pauschalGebuehr (-5) = none ∧ pauschalGebuehr 1001 = none := by decide
 
 /-- Befund Anlage 1 Anmerkung 3: Bei Quote 2 bleiben 1 950 Heller übrig. Bei Quote 2,001 ließe der Tarifbetrag von
     110 Heller nur 1 891; der Deckel ist 51 Heller, das Modell gibt keine Gebühr an. -/

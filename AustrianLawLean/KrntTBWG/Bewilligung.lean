@@ -61,6 +61,9 @@ Die Funktionen mit `…Am` nehmen den Stichtag und geben davor `none`.
 * § 3 Abs 1 lit d, soweit er die Unwiderruflichkeit und die Dauer von mindestens einem Jahr verlangt.
 * § 3 Abs 1 lit a bis c und e sowie Abs 1a (Geschäftsfähigkeit, Staatsbürgerschaft, Zuverlässigkeit, fachliche Befähigung,
   Wettreglement, Präventionsbeauftragter): eigene Voraussetzungen, nicht in dieser Datei.
+* §§ 2, 4, 6 und 7 (Arten der Bewilligung, Zuverlässigkeit, fachliche Befähigung und Ausnahmen davon) und § 8 (Wettreglement):
+  persönliche und inhaltliche Voraussetzungen, die kein Ergebnis dieser Funktionen ändern.
+* § 11 (Anwendung der Gewerbeordnung, auch auf Endigung und Ruhen der Bewilligung): nicht gerechnet.
 * § 5 Abs 2 (Erlöschen mit dem Auslaufen der Bestätigung, Erneuerung um mindestens ein Jahr): Fristrechnung über Kalenderdaten,
   nicht modelliert.
 

@@ -29,8 +29,12 @@ Zitate (wörtlich, gekürzt mit …):
 
 * **Sperrzeit.** „von 2 Uhr bis 8 Uhr“: ab 2:00 gesperrt, ab 8:00 wieder offen.
 * **‚Minderjährig‘** heißt unter 18 Jahren (§ 21 Abs 2 ABGB).
-* **Jahrestag der Sperre.** ‚Frühestens nach zwei Jahren‘: Am zweiten Jahrestag selbst ist es offen, ob die zwei Jahre schon
-  um sind; danach ist die Aufhebung möglich (`aufhebungMoeglich`). Beginn ist der Tag der Selbstsperre.
+* **Aufhebung der Sperre.** „frühestens nach zwei Jahren und nur auf schriftliches Verlangen“ sind notwendige Bedingungen.
+  `aufhebungMoeglich` sagt deshalb nur `nein` (vor dem zweiten Jahrestag oder ohne Verlangen) oder `offen`. Ob danach
+  aufgehoben wird, regelt Abs 5 nicht; das Unternehmen kann Personen ohne Angabe von Gründen ausschließen (Abs 5 Satz 3), und wer
+  die Annahme der Gefährdung nicht widerlegt, ist zu sperren (Abs 8).
+* **Beginn der Sperre.** Das Gesetz sagt nicht, ab wann die zwei Jahre zählen. Lesart: ab dem Tag, an dem die schriftliche
+  Mitteilung beim Wettunternehmen einlangt.
 * **Erstbewilligung.** „höchstens drei Jahren“: Ob der dritte Jahrestag selbst noch zählt, ist `offen`.
 
 ## Rechtsprechung
@@ -45,6 +49,7 @@ Zitate (wörtlich, gekürzt mit …):
 
 ## Nicht modelliert
 
+* § 9b Abs 8 und Abs 5 Satz 3 (Sperre durch das Unternehmen): kein Rechenergebnis, siehe ‚Lesarten‘.
 * § 9a Abs 1 bis 5 im Übrigen (Terminalbegriff, Anzeige, Gutachten, Genehmigungsfiktion), § 9b Abs 2 bis 6 im Übrigen
   (Karteninhalt, Verzeichnisse, Fortbildung), § 9b Abs 7 bis 10, § 9c im Übrigen (Verweise auf das FM-GwG), § 10 Satz 2 und 3 (Auflagen),
   § 10a Abs 1 (verbotene Ereignisse), § 12g (Verjährung von drei und fünf Jahren: Fristrechnung nach § 31 VStG).
@@ -74,13 +79,12 @@ def ausschlussWegenAlter (stichtag : Datum) (alter : Nat) : Option Bool :=
 def karteNoetigKaernten (stichtag : Datum) (einsatzCent : Nat) : Option Bool :=
   if Datum.lt stichtag schutzAb then none else some (decide (7000 < einsatzCent))
 
-/-- § 9b Abs 5: Ist am Tag `stichtag` die Aufhebung einer Selbstsperre möglich? Nur auf schriftliches Verlangen und
-    frühestens nach zwei Jahren; am zweiten Jahrestag selbst offen (siehe Kopf). -/
+/-- § 9b Abs 5: Steht am Tag `stichtag` die Aufhebung einer Selbstsperre entgegen? `nein` vor dem zweiten Jahrestag des
+    Einlangens oder ohne schriftliches Verlangen; sonst `offen`, nie `ja` (siehe Kopf). -/
 def aufhebungMoeglich (sperreAm stichtag : Datum) (schriftlichesVerlangen : Bool) : Option Wertung :=
   if Datum.lt stichtag schutzAb then none
   else some (if !schriftlichesVerlangen then .nein
     else if Datum.lt stichtag (sperreAm.plusJahre 2) then .nein
-    else if Datum.lt (sperreAm.plusJahre 2) stichtag then .ja
     else .offen)
 
 /-- § 9a Abs 4 Z 6: Liegt die Uhrzeit in der Sperrzeit der Wettterminals? `minute`: Minuten seit Mitternacht; `none`
@@ -120,11 +124,15 @@ example : ausschlussWegenAlter ⟨2026, 12, 29⟩ 17 = some true ∧ ausschlussW
 example : karteNoetigKaernten ⟨2026, 12, 29⟩ 7000 = some false ∧ karteNoetigKaernten ⟨2026, 12, 29⟩ 7001 = some true := by
   decide
 
-/-- Sperre vom 1. März 2027: vor dem 1. März 2029 nicht, am Jahrestag offen, danach möglich; ohne Verlangen nie. -/
+/-- Die Fassung gilt ab dem 17. Dezember 2019. -/
+example : aufhebungMoeglich ⟨2017, 1, 1⟩ ⟨2019, 12, 17⟩ true = some .offen ∧
+    aufhebungMoeglich ⟨2017, 1, 1⟩ ⟨2019, 12, 16⟩ true = none := by decide
+
+/-- Sperre vom 1. März 2027: vor dem 1. März 2029 nicht, ab dem Jahrestag offen; ohne Verlangen nie. -/
 example :
     aufhebungMoeglich ⟨2027, 3, 1⟩ ⟨2029, 2, 28⟩ true = some .nein ∧
     aufhebungMoeglich ⟨2027, 3, 1⟩ ⟨2029, 3, 1⟩ true = some .offen ∧
-    aufhebungMoeglich ⟨2027, 3, 1⟩ ⟨2029, 3, 2⟩ true = some .ja ∧
+    aufhebungMoeglich ⟨2027, 3, 1⟩ ⟨2029, 3, 2⟩ true = some .offen ∧
     aufhebungMoeglich ⟨2027, 3, 1⟩ ⟨2035, 1, 1⟩ false = some .nein := by decide
 
 example : terminalSperrzeit ⟨2026, 12, 29⟩ 119 = some false ∧ terminalSperrzeit ⟨2026, 12, 29⟩ 120 = some true ∧

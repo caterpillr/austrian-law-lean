@@ -1,6 +1,9 @@
 {
   "land": "Burgenland",
   "gesetzesnummer": "20000338",
+  "indizes": [
+    "7030 Buchmacher, Totalisateur, Wetten"
+  ],
   "normen": [
     {
       "kurz": "Bgld WettGebG",
@@ -117,6 +120,20 @@
       "hash_stand": "2026-12-29",
       "dateien": [
         "AustrianLawLean/BgldWettGebG/Sorgfalt.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld WettGebG",
+      "gesetzesnummer": "20000338",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LBG40005328",
+      "hash": "sha256:82e98d23d37f413bc95e9e439f82592114f7ab2542e494d078f9f4e49f761f59",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/BgldWettGebG/Gebuehren.lean"
       ]
     },
     {
