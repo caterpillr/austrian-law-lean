@@ -1,6 +1,9 @@
 {
   "land": "Niederösterreich",
   "gesetzesnummer": "20000652",
+  "indizes": [
+    "57 Sport, Camping"
+  ],
   "normen": [
     {
       "kurz": "SportG NÖ 1997",

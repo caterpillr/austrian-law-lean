@@ -3403,6 +3403,7 @@
 | [`KtnWBFG/Rueckzahlung.lean`](AustrianLawLean/KtnWBFG/Rueckzahlung.lean) | §§ 31, 32, 46 K-WBFG 2017 | `nachlass`, `beihilfe_frisst_nachlass`, `loeschung` |
 | [`KtnWBFG/Sanierung.lean`](AustrianLawLean/KtnWBFG/Sanierung.lean) | §§ 25 bis 29 K-WBFG 2017 (Sanierungsförderung) | `alter_ausnahmen`, `flaeche_200_bis_2022`, `beratung_bis_2019` |
 | [`KtnWBFG/Vergabe.lean`](AustrianLawLean/KtnWBFG/Vergabe.lean) | § 20 K-WBFG 2017 (Übertragung und Vermietung geförderter Wohnungen) | `miete_ohne_toleranz`, `ausnahme_nie_bedarf` |
+| [`KtnWBHG/Beihilfe.lean`](AustrianLawLean/KtnWBHG/Beihilfe.lean) | §§ 6 bis 9 K-WBHG (Wohnbeihilfe, Betriebskostenunterstützung, Fünf-Euro-Grenze) | `wbAusBetrag_bereich`, `zumutbarWohnBK` |
 | [`KTZG/Strafen.lean`](AustrianLawLean/KTZG/Strafen.lean) | § 19 K-TZG 2020 (Strafrahmen, Behörde, Verfall) | `strafparagraph` |
 | [`LAG/Abfertigung.lean`](AustrianLawLean/LAG/Abfertigung.lean) | § 111 LAG (Abfertigung alt), § 95 LAG in beiden Fassungen (bis 31. 12. 2027, ab 1. 1. 2028, BGBl. I Nr. 88/2026), OGH RS0028953 (Vorgänger) | `prozent_monoton`, `anspruch_ausgaenge`, `faellig_plus_raten`, `fassung_2028_mehr`, `verfuegungsfrist_grenzen`, `verfuegungMoeglichW`, `verfuegungMoeglichW_offen_gdw` |
 | [`LAG/Arbeitszeit.lean`](AustrianLawLean/LAG/Arbeitszeit.lean) | §§ 153, 155, 159, 160 LAG (Normalarbeitszeit, Überstunden, Höchstgrenzen), Rechtsnatur des LAG (Art 11 und 12 B-VG, § 430 LAG, OGH RS0133121) | `grenzen_regel`, `ueberstunden_ist_maximum`, `keine_ueberstunden_in_den_grenzen`, `hoechstgrenzen_grenzen`, `regel_verstoss_hat_ursache` |
@@ -3986,6 +3987,7 @@
 | [`OoeWBFG/Foerderungswerber.lean`](AustrianLawLean/OoeWBFG/Foerderungswerber.lean) | § 7 Abs 1, 1a Oö. WBFG 1993 | `ergebnis_nie_ja`, `verwandter_eigentumserwerb_ohne_grenze` |
 | [`OoeWBFG/Kuendigung.lean`](AustrianLawLean/OoeWBFG/Kuendigung.lean) | §§ 28, 29, 30, 34 Abs 2 und 3 Oö. WBFG 1993 | `verbot_nur_darlehen`, `mindestanteil_partner_ohne_gleichstellung`, `bauzuschuss_nur_bei_auflagen` |
 | [`OoeWBFG/Voraussetzungen.lean`](AustrianLawLean/OoeWBFG/Voraussetzungen.lean) | § 6 Abs 2, 3, 6, §§ 11 bis 13, 16 Abs 1, 17 Oö. WBFG 1993 | `eigenheim_ohne_flaechengrenze`, `beispiel_traeger_unterschied` |
+| [`OoeWBVO/Beihilfe.lean`](AustrianLawLean/OoeWBVO/Beihilfe.lean) | §§ 2 bis 4 Oö. Wohnbeihilfen-VO 2012 (Höhe, Sieben-Euro-Grenze, anrechenbarer und zumutbarer Aufwand) | `ausBetrag_bereich`, `hoehe` |
 | [`OoeWVG/Anschluss.lean`](AustrianLawLean/OoeWVG/Anschluss.lean) | §§ 5, 6 Oö. WVG 2015 | `grenze_50m`, `genossenschaft_befreit` |
 | [`OoeWVG/Ausnahmen.lean`](AustrianLawLean/OoeWVG/Ausnahmen.lean) | §§ 5 Abs 5, 6 Abs 2, 7 Oö. WVG 2015 | `antragsfrist_grenze_ooeAusnahme`, `erloeschen_grenze_ooeAusnahme` |
 | [`ORFBeitrG/Befreiung.lean`](AustrianLawLean/ORFBeitrG/Befreiung.lean) | §§ 5, 6, 15 ORFBeitrG | `mehr_einkommen_nie_besser`, `pauschale_2028_kleiner`, `grenze_2026` |
