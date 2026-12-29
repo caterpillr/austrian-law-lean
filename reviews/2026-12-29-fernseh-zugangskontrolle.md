@@ -73,3 +73,6 @@ benannt.
 
 Offen bleiben: die Zitate sind nicht gegen den RIS-Zwischenspeicher geprüft (Fenster zu, `RIS-WANT.md`); die Judikatur ist nur nach dem
 Titel abgefragt; die Verordnung nach § 4 FernsehExklG ist nicht abgerufen.
+
+Nachtrag: Die zweite Prüfung (`reviews/2026-12-29-fernseh-zugangskontrolle-pr.md`) hat gezeigt, dass Z9, Z10, F7, F8 und Q1 oben
+nur teilweise erledigt waren; die dortige Tabelle gilt.

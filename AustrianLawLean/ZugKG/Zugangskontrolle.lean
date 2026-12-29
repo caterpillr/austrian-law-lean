@@ -30,7 +30,7 @@ Zitate (Wortlaut der geltenden Fassung, gekürzt mit „[…]“):
 ## Geltungsbeginn
 
 Die Bestimmungen des § 13 Abs 5 und des § 17 in der Fassung BGBl. I Nr. 32/2001 gelten seit 1. 4. 2001. Die Fassung des § 13 bis
-31. 3. 2001 (frühere Dokumentnummer, nicht im Kopf geführt) ist nicht abgerufen und nicht gerechnet; die Funktionen unten rechnen mit der geltenden
+31. 3. 2001 (frühere Dokumentnummer, nicht im Kopf geführt) ist nicht verglichen und nicht gerechnet; die Funktionen unten rechnen mit der geltenden
 Fassung. Für Taten vor dem 1. 4. 2001 gibt `verwaltungsuebertretungAm` `none` (offen), weil das Modell die alte Fassung nicht kennt;
 `verwaltungsuebertretung` selbst rechnet nur mit der geltenden Fassung.
 
@@ -41,11 +41,13 @@ Abfrage im RIS nach dem Titel (Vwgh, Lvwg, Vfgh): keine Rechtssätze. Keine Rech
 ## Befunde
 
 * Eine Handlung im Ausland erfasst dieses Verbot nach § 4 Abs 3 nicht (`verboten` gibt `none`, ‚nicht erfasst‘, nicht ‚nein‘).
-  Ob der Handelnde im Inland niedergelassen ist, geht nicht in das Ergebnis ein (`verboten_egal_wo_niedergelassen`; das Modell
-  kennt die Niederlassung nicht).
-* Der private Erwerb ist nicht strafbar, wenn er ausschließlich privat ist (§ 10 Abs 3). Ist er es nicht, gilt Abs 2: Strafbar ist er
-  nur bei Gewerbsmäßigkeit und dem Vorsatz der Weitergabe.
-* Ein Verfolgungsverlangen fehlt, bis es gestellt ist (§ 10 Abs 5): Das Modell macht daraus `offen`, nicht `nein`.
+  Die Niederlassung des Handelnden ist keine Eingabe (§ 4 Abs 3).
+* Als unmittelbarer Täter ist nach § 10 Abs 1 und 2 nur strafbar, wer gewerbsmäßig handelt (`ohne_gewerbsmaessigkeit_nein`).
+  Erwerben und Innehaben verlangen zusätzlich den Vorsatz der Weitergabe; Herstellen und Einführen nicht.
+* Wer ausschließlich zum privaten Gebrauch einführt, erwirbt oder sich verschafft, ist nicht als Beteiligter zu bestrafen
+  (§ 10 Abs 3, `beteiligterAusgenommen`).
+* Ein Verfolgungsverlangen fehlt, bis es gestellt ist (§ 10 Abs 5): Das Modell macht daraus `offen`, nicht `nein`, sofern die Tat nicht
+  schon aus anderem Grund straflos ist.
 * Die Verwaltungsübertretung des § 13 Abs 1 setzt Gewerbsmäßigkeit, Wissentlichkeit, eine der Tätigkeiten Z 1 oder Z 2 und eine
   Umgehungsvorrichtung voraus; sie entfällt bei Straflosigkeit nach § 13 Abs 3 mit § 10 Abs 4 und bei Subsidiarität (§ 13 Abs 5).
 
@@ -57,9 +59,12 @@ Abfrage im RIS nach dem Titel (Vwgh, Lvwg, Vfgh): keine Rechtssätze. Keine Rech
   Abs 1 (Umgehungsvorrichtung, gewerblich, Inland). Ob eine Werbemaßnahme unter „Maßnahmen zur Förderung“ fällt, ist nicht geprüft.
 * § 5 bis § 9 (Unterlassung, Beseitigung, Schadenersatz, Gewinnherausgabe, Rechnungslegung, einstweilige Verfügung): Zivilrecht, nicht
   berechnet. § 6 Abs 3 (Entschädigung statt Vernichtung) und § 7 Abs 3 (doppeltes Entgelt) enthalten Beträge, die vom Einzelfall abhängen.
-* § 10 Abs 4 (Bedienstete auf Anordnung): nur als Eingabe `ausnahmeAbhaengigkeit` übernommen; die wirtschaftliche Abhängigkeit ist eine
+* § 10 Abs 4 (Bedienstete auf Anordnung): nur als Eingabe `ausnahme` übernommen; die wirtschaftliche Abhängigkeit ist eine
   Wertung und wird nicht entschieden.
-* § 11 (Einziehung) und § 12 (Beschlagnahme): Verfahrensrecht, ausgenommen die Verweise auf die StPO.
+* § 11 (Einziehung der Vorrichtungen) und § 12 (Beschlagnahme, mit Frist in Abs 2): nicht modelliert.
+* Allgemeines Verwaltungsstrafrecht für § 13 (außerordentliche Milderung § 20, Absehen und Ermahnung § 45 Abs 1, Verfolgungs- und
+  Strafbarkeitsverjährung § 31 VStG): nicht geprüft.
+* Beteiligung (§ 12 StGB) über den Ausschluss des § 10 Abs 3 hinaus.
 * § 13 Abs 2: Inhaber eines Unternehmens, der eine Handlung nicht verhindert (vorsätzlich), ist nicht modelliert.
 * § 13 Abs 4: Anstiftung oder Beihilfe bei rein privatem Gebrauch (§ 7 VStG) ist nicht modelliert.
 * § 13 Abs 3 ist mit der Eingabe `ausnahme` (§ 10 Abs 4) modelliert.
@@ -74,7 +79,7 @@ Abfrage im RIS nach dem Titel (Vwgh, Lvwg, Vfgh): keine Rechtssätze. Keine Rech
 
 -/
 
--- Modultabelle: §§ 4, 10 und 13 ZugKG | `verboten`, `strafbar`, `verwaltungsuebertretung`
+-- Modultabelle: §§ 4, 10 und 13 ZugKG | `verboten`, `strafbar`, `herstellen_einfuehren_ohne_vorsatz`, `verwaltungsuebertretung`
 
 namespace AustrianLawLean.ZugKG
 
@@ -109,65 +114,90 @@ example : verboten { inland := true, erfasst := true, umgehungsvorrichtung := .j
 example : verboten { inland := true, erfasst := false, umgehungsvorrichtung := .ja, gewerblich := .ja } = some .nein := by decide
 example : verboten { inland := false, erfasst := true, umgehungsvorrichtung := .ja, gewerblich := .ja } = none := by decide
 
-/-- § 4 Abs 3: Eine Handlung außerhalb des Inlands wird von diesem Verbot nicht erfasst, egal welche Eigenschaften sie sonst hat. -/
-theorem verboten_egal_wo_niedergelassen (h : Handlung) (hA : h.inland = false) : verboten h = none := by
+/-- § 4 Abs 3: Eine Handlung außerhalb des Inlands wird von diesem Verbot nicht erfasst, egal welche Eigenschaften sie sonst hat
+(`none`, ‚nicht erfasst‘). Die Niederlassung des Handelnden ist keine Eingabe. -/
+theorem verboten_ausland_nicht_erfasst (h : Handlung) (hA : h.inland = false) : verboten h = none := by
   simp [verboten, hA]
 
-/-- Die Tat nach § 10: Abs 1 (gewerbsmäßiges Vertreiben, Verkaufen, Vermieten, Verpachten), Abs 2 (gewerbsmäßiges Herstellen,
-Einführen, Erwerben oder Innehaben mit dem Vorsatz der Weitergabe), Abs 3 (Einführen, Erwerben oder sich Verschaffen für den privaten
-Gebrauch). -/
+/-- Die Handlung des unmittelbaren Täters: Abs 1 (vertreiben, verkaufen, vermieten, verpachten), Abs 2 (herstellen, einführen,
+erwerben, innehaben) und das in Abs 3 genannte Sich-sonst-Verschaffen, das in Abs 1 und 2 nicht vorkommt. -/
 inductive Tat where
   | vertrieb
-  | beteiligung
-  | privat
+  | herstellen
+  | einfuehren
+  | erwerben
+  | innehaben
+  | sichVerschaffen
   deriving DecidableEq, Repr
 
-/-- Ein Sachverhalt nach § 10. Tatsachen sind Pflichtfelder (`tat`, `ausschliesslichPrivat`). Wertungen haben die Voreinstellung
-`offen`: `umgehung` (§ 2 Z 8), `gewerblich` („gewerbsmäßig (§ 70 StGB)“), `vorsatzWeitergabe` (§ 10 Abs 2: Vorsatz, dass die Vorrichtung
-in Verkehr gebracht oder zum Zugang anderer genutzt wird), `verlangt` (§ 10 Abs 5) und `ausnahme` (§ 10 Abs 4: Bedienstete auf
-Anordnung mit wirtschaftlicher Abhängigkeit; wer sie bejaht, ist straffrei). -/
+/-- Ein Sachverhalt nach § 10. `tat` ist eine Tatsache. Wertungen haben die Voreinstellung `offen`: `umgehung` (§ 2),
+`gewerbsmaessig` („gewerbsmäßig (§ 70 StGB)“), `vorsatzWeitergabe` (§ 10 Abs 2, nur bei Erwerben und Innehaben verlangt),
+`verlangt` (§ 10 Abs 5) und `ausnahme` (§ 10 Abs 4: Bedienstete auf Anordnung mit wirtschaftlicher Abhängigkeit; wer sie bejaht,
+ist straffrei). -/
 structure Sachverhalt where
   tat : Tat
-  /-- § 10 Abs 3: ausschließlich zum privaten Gebrauch (Tatsache). -/
-  ausschliesslichPrivat : Bool
   umgehung : Wertung := .offen
-  gewerblich : Wertung := .offen
+  gewerbsmaessig : Wertung := .offen
   vorsatzWeitergabe : Wertung := .offen
   verlangt : Wertung := .offen
   ausnahme : Wertung := .offen
 
-/-- Strafbarkeit nach § 10 Abs 1 bis 5 (Gericht). `ja` heißt strafbar, `nein` nicht strafbar, `offen` nicht entschieden.
-Die Verfolgung setzt ein Verlangen voraus (§ 10 Abs 5); fehlt es (`nein`), ist die Frage `offen`, weil es noch gestellt werden kann. -/
+/-- Strafbarkeit des unmittelbaren Täters nach § 10 Abs 1, 2, 4 und 5 (Gericht). Vertreiben (Abs 1), Herstellen und Einführen
+(Abs 2) verlangen eine Umgehungsvorrichtung und Gewerbsmäßigkeit; Erwerben und Innehaben (Abs 2) zusätzlich den Vorsatz der
+Weitergabe oder Zugangsverschaffung. Das bloße Sich-Verschaffen steht in keinem der beiden Absätze (`nein`). `ja` heißt strafbar,
+`nein` nicht strafbar, `offen` nicht entschieden. Die Verfolgung setzt ein Verlangen voraus (§ 10 Abs 5); fehlt es (`nein`), ist
+die Frage `offen`, weil es noch gestellt werden kann (ergeben Grundtatbestand oder Ausnahme schon `nein`, bleibt es `nein`). Beteiligung (§ 12 StGB) rechnet die Funktion nicht. -/
 def strafbar (s : Sachverhalt) : Wertung :=
   let grund :=
     match s.tat with
-    | .vertrieb => und s.umgehung s.gewerblich
-    | .beteiligung => und (und s.umgehung s.gewerblich) s.vorsatzWeitergabe
-    | .privat =>
-        if s.ausschliesslichPrivat then .nein
-        else und (und s.umgehung s.gewerblich) s.vorsatzWeitergabe
+    | .vertrieb | .herstellen | .einfuehren => und s.umgehung s.gewerbsmaessig
+    | .erwerben | .innehaben => und (und s.umgehung s.gewerbsmaessig) s.vorsatzWeitergabe
+    | .sichVerschaffen => .nein
   let verfolgbar := if s.verlangt == .nein then .offen else s.verlangt
   und (und grund verfolgbar) (nicht s.ausnahme)
 
-example : strafbar { tat := .vertrieb, ausschliesslichPrivat := false, umgehung := .ja, gewerblich := .ja, verlangt := .ja, ausnahme := .nein } = .ja := by decide
-example : strafbar { tat := .vertrieb, ausschliesslichPrivat := false, umgehung := .ja, gewerblich := .nein, verlangt := .ja, ausnahme := .nein } = .nein := by decide
-example : strafbar { tat := .vertrieb, ausschliesslichPrivat := false, umgehung := .ja, gewerblich := .ja, verlangt := .ja, ausnahme := .ja } = .nein := by decide
-example : strafbar { tat := .vertrieb, ausschliesslichPrivat := false, umgehung := .ja, gewerblich := .ja, verlangt := .nein, ausnahme := .nein } = .offen := by decide
-example : strafbar { tat := .privat, ausschliesslichPrivat := true, umgehung := .ja, gewerblich := .ja, vorsatzWeitergabe := .ja, verlangt := .ja, ausnahme := .nein } = .nein := by decide
-example : strafbar { tat := .privat, ausschliesslichPrivat := false, umgehung := .ja, gewerblich := .ja, vorsatzWeitergabe := .nein, verlangt := .ja, ausnahme := .nein } = .nein := by decide
-example : strafbar { tat := .privat, ausschliesslichPrivat := false, umgehung := .ja, gewerblich := .ja, vorsatzWeitergabe := .ja, verlangt := .ja, ausnahme := .nein } = .ja := by decide
+example : strafbar { tat := .vertrieb, umgehung := .ja, gewerbsmaessig := .ja, verlangt := .ja, ausnahme := .nein } = .ja := by decide
+example : strafbar { tat := .vertrieb, umgehung := .ja, gewerbsmaessig := .nein, verlangt := .ja, ausnahme := .nein } = .nein := by decide
+example : strafbar { tat := .vertrieb, umgehung := .ja, gewerbsmaessig := .ja, verlangt := .ja, ausnahme := .ja } = .nein := by decide
+example : strafbar { tat := .vertrieb, umgehung := .ja, gewerbsmaessig := .ja, verlangt := .nein, ausnahme := .nein } = .offen := by decide
+example : strafbar { tat := .einfuehren, umgehung := .ja, gewerbsmaessig := .ja, vorsatzWeitergabe := .nein, verlangt := .ja, ausnahme := .nein } = .ja := by decide
+example : strafbar { tat := .herstellen, umgehung := .ja, gewerbsmaessig := .ja, verlangt := .ja, ausnahme := .nein } = .ja := by decide
+example : strafbar { tat := .erwerben, umgehung := .ja, gewerbsmaessig := .ja, vorsatzWeitergabe := .nein, verlangt := .ja, ausnahme := .nein } = .nein := by decide
+example : strafbar { tat := .innehaben, umgehung := .ja, gewerbsmaessig := .ja, vorsatzWeitergabe := .ja, verlangt := .ja, ausnahme := .nein } = .ja := by decide
+example : strafbar { tat := .sichVerschaffen, umgehung := .ja, gewerbsmaessig := .ja, verlangt := .ja, ausnahme := .nein } = .nein := by decide
 
-/-- § 10 Abs 3: Ist die Tat ausschließlich zum privaten Gebrauch begangen, ist sie nicht strafbar, unabhängig von Gewerblichkeit,
-Vorsatz und Verlangen. -/
-theorem privat_ausschliesslich_nein (s : Sachverhalt) (h : s.tat = .privat) (hp : s.ausschliesslichPrivat = true) :
-    strafbar s = .nein := by
-  simp [strafbar, h, hp, und]
+/-- § 10 Abs 2: Beim Herstellen und Einführen ist der Vorsatz der Weitergabe ohne Einfluss; er gehört nur zum Erwerben und
+Innehaben. -/
+theorem herstellen_einfuehren_ohne_vorsatz (s : Sachverhalt) (h : s.tat = .herstellen ∨ s.tat = .einfuehren) (v w : Wertung) :
+    strafbar { s with vorsatzWeitergabe := v } = strafbar { s with vorsatzWeitergabe := w } := by
+  rcases h with h | h <;> simp [strafbar, h]
+
+example : ({ tat := .einfuehren } : Sachverhalt).tat = .herstellen ∨ ({ tat := .einfuehren } : Sachverhalt).tat = .einfuehren :=
+  Or.inr rfl
+
+/-- § 10 Abs 3: Wer Umgehungsvorrichtungen ausschließlich zum privaten Gebrauch einführt, erwirbt oder sich sonst verschafft, ist
+nicht als Beteiligter zu bestrafen. `true` heißt: diese Ausnahme greift. Über die unmittelbare Täterschaft sagt sie nichts
+(dafür `strafbar`). -/
+def beteiligterAusgenommen (tat : Tat) (ausschliesslichPrivat : Bool) : Bool :=
+  ausschliesslichPrivat && (tat == .einfuehren || tat == .erwerben || tat == .sichVerschaffen)
+
+example : beteiligterAusgenommen .erwerben true = true := by decide
+example : beteiligterAusgenommen .erwerben false = false := by decide
+example : beteiligterAusgenommen .vertrieb true = false := by decide
+
+/-- § 10 Abs 1 und 2: Wer nicht gewerbsmäßig handelt, ist als unmittelbarer Täter nicht strafbar, bei jeder Handlung. -/
+theorem ohne_gewerbsmaessigkeit_nein (s : Sachverhalt) (h : s.gewerbsmaessig = .nein) : strafbar s = .nein := by
+  rcases s with ⟨tat, umg, gew, vor, verl, ausn⟩
+  subst h
+  cases tat <;> cases umg <;> cases vor <;> cases verl <;> cases ausn <;> decide
+
+example : ({ tat := .einfuehren, gewerbsmaessig := .nein } : Sachverhalt).gewerbsmaessig = .nein := rfl
 
 /-- § 10 Abs 5: Ohne Verlangen des Diensteanbieters ist nicht sicher strafbar: die Frage bleibt `offen`, kein `ja`. -/
 theorem ohne_verlangen_nicht_ja (s : Sachverhalt) (h : s.verlangt = .nein) : strafbar s ≠ .ja := by
-  rcases s with ⟨tat, priv, umg, gew, vor, verl, ausn⟩
+  rcases s with ⟨tat, umg, gew, vor, verl, ausn⟩
   subst h
-  cases tat <;> cases umg <;> cases gew <;> cases vor <;> cases ausn <;> cases priv <;> decide
+  cases tat <;> cases umg <;> cases gew <;> cases vor <;> cases ausn <;> decide
 
 /-- Strafrahmen § 10 Abs 1 (Gericht): Freiheitsstrafe bis zu zwei Jahren (24 Monate). -/
 def freiheitsstrafeMonateMax : Nat := 24
