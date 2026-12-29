@@ -18,6 +18,9 @@ import AustrianLawLean.ASVG.DiagrammInvaliditaet
 import AustrianLawLean.ASVG.DiagrammWitwenpension
 import AustrianLawLean.FAGG.DiagrammRuecktritt
 import AustrianLawLean.KSchG.DiagrammLieferung
+import AustrianLawLean.ABGB.DiagrammErbfolge
+import AustrianLawLean.ABGB.DiagrammPflichtteil
+import AustrianLawLean.ABGB.DiagrammErbschaft
 import AustrianLawLean.ArbVG.DiagrammAnfechtung
 import AustrianLawLean.MSchG.DiagrammKuendigungsschutz
 import AustrianLawLean.AngG.DiagrammKuendigungsfrist
@@ -103,6 +106,21 @@ def beispiele : List (String × Diagramm) :=
     ("emrk-eingriff", EMRK.EingriffAblauf.pfadBeispiel),
     ("darf-das-weg", Aufbewahrung.DiagrammDarfDasWeg.diagramm),
     ("baum-faellen", Draussen.DiagrammBaum.diagramm),
+    ("erbe-start", ABGB.DiagrammErbfolge.startDiagramm),
+    ("erbe-partner", ABGB.DiagrammErbfolge.partnerDiagramm),
+    ("erbe-ohne-partner", ABGB.DiagrammErbfolge.ohneDiagramm),
+    ("erbe-ferner", ABGB.DiagrammErbfolge.fernDiagramm),
+    ("erbe-eigentum", ABGB.DiagrammErbfolge.eigentumDiagramm),
+    ("erbe-wohnung", ABGB.DiagrammErbfolge.wohnDiagramm),
+    ("pflichtteil-wer", ABGB.DiagrammPflichtteil.werDiagramm),
+    ("pflichtteil-enterbt", ABGB.DiagrammPflichtteil.enterbtDiagramm),
+    ("pflichtteil-frist", ABGB.DiagrammPflichtteil.fristDiagramm),
+    ("pflichtteil-schenkung", ABGB.DiagrammPflichtteil.schenkDiagramm),
+    ("erbschaft-erklaeren", ABGB.DiagrammErbschaft.erklaerDiagramm),
+    ("erbschaft-ausschlagen", ABGB.DiagrammErbschaft.ausDiagramm),
+    ("erbschaft-frist", ABGB.DiagrammErbschaft.fristDiagramm),
+    ("erbschaft-vorher", ABGB.DiagrammErbschaft.vorherDiagramm),
+    ("erbschaft-geld", ABGB.DiagrammErbschaft.geldDiagramm),
     ("testament-form", Formvorschriften.DiagrammTestament.diagramm),
     ("fischen-darf-ich", JagdFischerei.DiagrammFischen.diagramm),
     ("stufenbau", Grundlagen.StufenbauDiagramm.stufenbau),

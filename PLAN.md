@@ -470,11 +470,11 @@ Gesetz, das schon einen Kern hat, Paragraph für Paragraph bis zur Vollständigk
   - Erledigt 2026-12-29 auf `baum-d`: sechs Seiten unter `diagramme/arbeit.html`, Bericht `reviews/2026-12-29-baum-d.md`.
 
   **E. Todesfall und Erbe** (Ergänzung zur Bestattungsseite und zum vorhandenen Baum zur Testamentsform)
-  - [ ] Wer erbt, wenn kein Testament da ist? Weichen: Ehegatte oder Partner, Kinder, Eltern, Geschwister; Quoten. §§ 727 ff, 744
+  - [x] Wer erbt, wenn kein Testament da ist? Weichen: Ehegatte oder Partner, Kinder, Eltern, Geschwister; Quoten. §§ 727 ff, 744
     ABGB (`ABGB.Erbrecht`). Module vorhanden; mehrere Bilder nach Familienlage.
-  - [ ] Enterbt oder nur wenig bekommen: Was ist mein Pflichtteil, und bis wann? §§ 756 bis 771, 1487a ABGB (Module
+  - [x] Enterbt oder nur wenig bekommen: Was ist mein Pflichtteil, und bis wann? §§ 756 bis 771, 1487a ABGB (Module
     `ABGB.Pflichtteil…`, `Schenkungsanrechnung`). Module vorhanden; die Schenkungsanrechnung ist ein zweiter Baum.
-  - [ ] Erbschaft annehmen oder ausschlagen: Hafte ich für die Schulden? §§ 797 bis 809 ABGB (`ABGB.Erbantritt`,
+  - [x] Erbschaft annehmen oder ausschlagen: Hafte ich für die Schulden? §§ 797 bis 809 ABGB (`ABGB.Erbantritt`,
     `ErbantrittBindungInventar`, `AussStrG.Erbantrittsverfahren`). Module vorhanden.
 
   **F. Schulden**
