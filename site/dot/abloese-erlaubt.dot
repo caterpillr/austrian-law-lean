@@ -1,0 +1,15 @@
+digraph "Ablöse: gilt das Verbot?" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Ablöse: gilt das Verbot?"; labelloc=t; fontname="Helvetica";
+  "gilt" [label="Gilt das Mietrechtsgesetz\nvoll, oder ist es eine\ngemeinnützige Wohnung? (siehe\nMiethöhe, Bild 1)", URL="docs/AustrianLawLean/MRG/Anwendungsbereich.html#AustrianLawLean.MRG.Anwendungsbereich.gilt", tooltip="Gilt das Mietrechtsgesetz voll, oder ist es eine gemeinnützige Wohnung? (siehe Miethöhe, Bild 1)", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40021888/NOR40021888.html", fillcolor="#dbe9f7"];
+  "gilt-n" [label="Sicher Neubau-Teilbereich oder\nAusnahme vom Mietrecht?", URL="docs/AustrianLawLean/MRG/Anwendungsbereich.html#AustrianLawLean.MRG.Anwendungsbereich.gilt", tooltip="Sicher Neubau-Teilbereich oder Ausnahme vom Mietrecht?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40021888/NOR40021888.html", fillcolor="#f2f2f2"];
+  "n-moebel" [label="Weiter mit Bild 1b: Möbel\nund Einbauten.", URL="docs/AustrianLawLean/MRG/Abloese.html#AustrianLawLean.MRG.Abloese.verbotenerBetrag", tooltip="Weiter mit Bild 1b: Möbel und Einbauten.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40021888/NOR40021888.html", fillcolor="#d0d0d0", peripheries=2];
+  "n-nicht" [label="Offen: Das Ablöseverbot gilt\nhier nicht. Eine krass\nüberhöhte Zahlung kann\nanfechtbar sein. Die\nMaklerregel gilt auch hier:\nZahlen muss meist nur, wer den\nMakler zuerst beauftragt hat.\nPrüfen lassen.", URL="docs/AustrianLawLean/MRG/Anwendungsbereich.html#AustrianLawLean.MRG.Anwendungsbereich.gilt", tooltip="Offen: Das Ablöseverbot gilt hier nicht. Eine krass überhöhte Zahlung kann anfechtbar sein. Die Maklerregel gilt auch hier: Zahlen muss meist nur, wer den Makler zuerst beauftragt hat. Prüfen lassen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40021888/NOR40021888.html", fillcolor="#d0d0d0", peripheries=2];
+  "n-goffen" [label="Offen: Klären Sie zuerst, ob\ndas Mietrechtsgesetz voll gilt\n(Miethöhe, Bild 1). Lassen Sie\nsich die Zahlung bis dahin\nquittieren.", URL="docs/AustrianLawLean/MRG/Anwendungsbereich.html#AustrianLawLean.MRG.Anwendungsbereich.gilt", tooltip="Offen: Klären Sie zuerst, ob das Mietrechtsgesetz voll gilt (Miethöhe, Bild 1). Lassen Sie sich die Zahlung bis dahin quittieren.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40021888/NOR40021888.html", fillcolor="#d0d0d0", peripheries=2];
+  "gilt" -> "n-moebel" [label="ja"];
+  "gilt" -> "gilt-n" [label="nein oder\nweiß nicht"];
+  "gilt-n" -> "n-nicht" [label="ja"];
+  "gilt-n" -> "n-goffen" [label="nein oder\nweiß nicht"];
+}
