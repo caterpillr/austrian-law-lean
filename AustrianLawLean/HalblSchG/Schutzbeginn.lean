@@ -76,7 +76,7 @@ inductive Verwertung where
   deriving DecidableEq, Repr
 
 /-- Der Schutzbeginn nach § 8 Abs 1 und das Ergebnis, wenn der Text schweigt, die Bedingung fehlt oder die Frage offen ist. -/
-inductive Beginn where
+inductive Schutzanfang where
   /-- § 8 Abs 1 erster Teil: der Tag der Verwertung. -/
   | mitVerwertung (tag : Datum)
   /-- § 8 Abs 1 zweiter Teil: der Tag der Anmeldung (keine oder nur vertrauliche Verwertung vor der Anmeldung). -/
@@ -94,7 +94,7 @@ inductive Beginn where
 def inkrafttreten : Datum := ⟨1988, 10, 1⟩
 
 /-- Der Schutzbeginn für die Anmeldung `anmeldung` nach der Regel `f` für die Zwei-Jahres-Frist im Kalender `kal`. -/
-def beginn (f : Fristfunktion) (kal : Fristkalender) (v : Verwertung) (anmeldung : Datum) : Beginn :=
+def beginn (f : Fristfunktion) (kal : Fristkalender) (v : Verwertung) (anmeldung : Datum) : Schutzanfang :=
   if anmeldung.toTag < inkrafttreten.toTag then .nichtGeregelt else
   match v with
   | .keine => .mitAnmeldung anmeldung
