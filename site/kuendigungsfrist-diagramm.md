@@ -39,4 +39,4 @@ Die Regeln für Lehrlinge und den öffentlichen Dienst, Hausbesorger, Land- und 
 
 ## Was bewiesen ist
 
-Die [Sätze zum Baum](AustrianLawLean/AngG/DiagrammKuendigungsfrist.lean) zeigen, dass die ersten beiden Bilder für jede Zahl an Dienstjahren genau die Frist des [Modells](AustrianLawLean/AngG/Arbeitsvertrag.lean) nennt, dass das dritte Bild mit dem Modell übereinstimmt und dass ein „weiß nicht“ im vierten Bild nie zu „Frist passt“ oder „zu spät“ führt. Die sechs Monate prüfen Beispiele. Die Frist zum Termin im Beispiel oben rechnet der Baum nicht. Nicht bewiesen ist, dass die Texte in den Kästen das Gesetz richtig wiedergeben.
+Die [Sätze zum Baum](AustrianLawLean/AngG/DiagrammKuendigungsfrist.lean) zeigen, dass die ersten beiden Bilder für jede Zahl an Dienstjahren genau die Frist des [Modells](AustrianLawLean/AngG/Arbeitsvertrag.lean) nennen, dass das dritte Bild mit dem Modell übereinstimmt und dass ein „weiß nicht“ im vierten Bild nie zu „Frist passt“ oder „zu spät“ führt. Die sechs Monate prüfen Beispiele. Die Frist zum Termin im Beispiel oben rechnet der Baum nicht. Nicht bewiesen ist, dass die Texte in den Kästen das Gesetz richtig wiedergeben.

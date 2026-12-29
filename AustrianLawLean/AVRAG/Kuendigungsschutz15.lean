@@ -126,8 +126,8 @@ theorem anfechtung15_beispiele :
     ersatzBeiHinnahme .dienstzettel true = true ∧ ersatzBeiHinnahme .dienstzettel false = false ∧ ersatzBeiHinnahme .andererGrund true = false := by
   decide
 
-/-- **Beispiele:** Zugang Dienstag, 1. 12. 2026. Der fünfte Tag danach ist ein Sonntag (6. 12.): bis dahin `ja`, am Montag offen, am Dienstag (8. 12., Feiertag) offen,
-am Mittwoch `nein`. -/
+/-- **Beispiele:** Zugang Montag, 30. 11. 2026. Der fünfte Tag danach ist ein Samstag (5. 12.): bis dahin `ja`, am Sonntag und am Montag (7. 12., nächster Werktag) offen,
+ab Dienstag (8. 12.) `nein`. -/
 theorem begruendung15_beispiele :
     begruendungAusstellungRechtzeitig ⟨2026, 11, 30⟩ ⟨2026, 12, 5⟩ = ja ∧ begruendungAusstellungRechtzeitig ⟨2026, 11, 30⟩ ⟨2026, 12, 8⟩ = nein ∧
     begruendungAusstellungRechtzeitig ⟨2026, 11, 30⟩ ⟨2026, 12, 6⟩ = offen ∧
