@@ -32,7 +32,7 @@ Gibt es kein Testament, verteilt das Gesetz das Vermögen. Grundlage sind die §
 * **Geschenke zu Lebzeiten** können den Anteil verändern. Sagen Sie dem Notar, was Sie bekommen haben. Auch was Ehegatten aus einem Ehe- oder Erbvertrag erhalten, wird angerechnet.
 * **Erbunwürdig oder enterbt?** Dann treten die Kinder der betroffenen Person an ihre Stelle, auch wenn diese noch lebt.
 * **Ausgeschlagen oder verzichtet?** Wer ausschlägt, gilt als nie Erbe: Der Anteil fällt an die nächsten, oft an die eigenen Kinder. Ein Erbverzicht zu Lebzeiten gilt im Zweifel auch für die Kinder.
-* **Mietwohnung:** Wer in die Miete der verstorbenen Person eintritt, ist im [Mietrechtsgesetz](gesetze/mrg.html) eigens geregelt. Wer nicht bleiben will, hat dafür nur 14 Tage ([Fristen](fristen.md)).
+* **Mietwohnung:** Wer in die Miete der verstorbenen Person eintritt, ist im [Mietrechtsgesetz](gesetze/mrg.html) eigens geregelt. Wer nicht bleiben will, hat dafür nur 14 Tage ([Fristen](fristen.md)). Ein paar Fragen dazu: [Mieter gestorben](nachfolge-diagramm.md).
 * **Ehe- oder Partnerperson:** Neben dem Erbteil kann ein Anspruch auf Unterhalt bestehen. Das prüft ein Anwalt oder der Notar.
 
 ## Nicht im Baum
