@@ -707,6 +707,7 @@
 | [`ASVG/BemessungUnfall.lean`](AustrianLawLean/ASVG/BemessungUnfall.lean) | §§ 178 bis 182, 205 ASVG, Kundmachung BGBl. II Nr. 263/2025, OGH RS0084400, RS0110072, RS0110094 | `festbetraege_2026_aus_2025`, `bemessung_le_hoechst`, `kappung_reihenfolge`, `abs2_hat_vorrang`, `unter_sechs_wochen_vergleichsperson`, `schueler_monoton` |
 | [`ASVG/Berufsunfaehigkeit273.lean`](AustrianLawLean/ASVG/Berufsunfaehigkeit273.lean) | §§ 270 bis 274 ASVG (Berufsunfähigkeit, Pension, Rehabilitation), OGH RS0084962, RS0130217 | `asvg_berufsschutz_angestellte`, `asvg_berufsunfaehig_wege` |
 | [`ASVG/Bescheid367.lean`](AustrianLawLean/ASVG/Bescheid367.lean) | § 367 ASVG, OGH RS0130606, RS0085557, RS0135222 | `asvg_bescheid_kasse`, `asvg_bescheid_medrehab` |
+| [`ASVG/DachverbandRichtlinien.lean`](AustrianLawLean/ASVG/DachverbandRichtlinien.lean) | §§ 30a, 30b, 30d, 31 ASVG (Richtlinien, Verlautbarung, Haftung), OGH RS0113499, RS0106385 | `asvg_richtlinien_traeger_gebunden`, `asvg_vertragspartner_bei_z9_z12`, `asvg_verlautbarung_ab_folgetag` |
 | [`ASVG/DiagrammAnmeldung.lean`](AustrianLawLean/ASVG/DiagrammAnmeldung.lean) | Nicht angemeldet als Entscheidungsbaum (§§ 4, 5, 10, 60, 68 ASVG) | `am_grenze_wie_modell`, `am_frei_wie_modell`, `am_beginn_wie_modell`, `am_abzug_wie_modell`, `am_verjaehrung_wie_modell` |
 | [`ASVG/DiagrammArbeitsunfall.lean`](AustrianLawLean/ASVG/DiagrammArbeitsunfall.lean) | Arbeitsunfall als Entscheidungsbaum (§§ 175, 176, 189, 191, 203 ASVG) | `au_weg_wie_modell`, `au_pause_wie_modell`, `au_tele_wie_modell`, `au_rente_wie_modell`, `au_schwelle_wie_modell`, `au_heilbehandlung_wie_modell` |
 | [`ASVG/DiagrammHinterbliebene.lean`](AustrianLawLean/ASVG/DiagrammHinterbliebene.lean) | Tödlicher Arbeitsunfall als Entscheidungsbaum (§§ 214 bis 219 ASVG) | `ht_partner_wie_modell`, `ht_ausschluss_wie_modell`, `ht_kind_wie_modell`, `ht_antrag_wie_modell`, `ht_eltern_wie_modell` |
@@ -717,6 +718,7 @@
 | [`ASVG/Dienstgeberhaftung.lean`](AustrianLawLean/ASVG/Dienstgeberhaftung.lean) | § 333 ASVG, OGH RS0085236, RS0031306, RS0085140 | `personenschaden_nur_bei_vorsatz`, `sachschaden_bleibt`, `verkehrsmittel_begrenzt_ohne_vorsatz` |
 | [`ASVG/Dienstgebermeldung34.lean`](AustrianLawLean/ASVG/Dienstgebermeldung34.lean) | §§ 33, 34, 41, 41a ASVG | `asvg_mbgm_frist_beispiele`, `asvg_meldefristen34_sieben_tage` |
 | [`ASVG/DienstgeberRegress334.lean`](AustrianLawLean/ASVG/DienstgeberRegress334.lean) | §§ 334, 335, 337 Abs 1 ASVG, OGH RS0131898, RS0085010 | `grob_haftet_trotz_kein_ersatz_fuer_verletzte`, `kein_verzicht_bei_vorsatz`, `regress334_verjaehrt_nach_drei_jahren` |
+| [`ASVG/Ecard31a.lean`](AustrianLawLean/ASVG/Ecard31a.lean) | §§ 31a bis 32b ASVG (e-card, Lichtbild, Notfalldaten, Kontrolle) | `asvg_notfalldaten_hoechstens_18890`, `asvg_kontrolle_nur_bei_verdacht_oder_plan`, `asvg_lichtbild_ab_14` |
 | [`ASVG/Eintreibung64.lean`](AustrianLawLean/ASVG/Eintreibung64.lean) | §§ 64 bis 66 ASVG (Rückstandsausweis, Mahnung, Kostenersatz, Insolvenz) | `asvg_kostenersatz64`, `asvg_anfechtung65` |
 | [`ASVG/Einzelvertrag343.lean`](AustrianLawLean/ASVG/Einzelvertrag343.lean) | §§ 342c, 343 ASVG, VwGH Ro 2018/08/0002, VfGH B390/2012 | `asvg_kasse_nie_ohne_grund`, `asvg_befristung_kein_grund`, `asvg_altersgrenze_quartalsende` |
 | [`ASVG/Entgelt49.lean`](AustrianLawLean/ASVG/Entgelt49.lean) | § 49 ASVG, VwGH 2013/08/0085 | `asvg_entgelt49_grenzen`, `asvg_entgelt49_bindung` |
@@ -724,6 +726,7 @@
 | [`ASVG/Entziehung99.lean`](AustrianLawLean/ASVG/Entziehung99.lean) | §§ 97 bis 101 ASVG (Wirksamkeit, Übertragung, Entziehung, Erlöschen, Irrtum), OGH RS0083941, RS0083949, VwGH Ra 2023/08/0088 | `asvg_nachtraegliche_erkenntnis_keine_entziehung`, `asvg_herstellung_nur_bei_bescheid` |
 | [`ASVG/ErsatzVersicherungstraeger315.lean`](AustrianLawLean/ASVG/ErsatzVersicherungstraeger315.lean) | §§ 315 bis 323 ASVG | `kv_traegt_bis_tag_28`, `ersatz_ohne_unfall_gedeckelt`, `oegk_auva_nicht_verrechnet` |
 | [`ASVG/Ersatzzeiten227.lean`](AustrianLawLean/ASVG/Ersatzzeiten227.lean) | §§ 227, 227a ASVG (Ersatzzeiten, Kindererziehung), OGH RS0130112, RS0130605, RS0116272 | `asvg_studium_ohne_nachkauf`, `asvg_kindererziehung_48_60` |
+| [`ASVG/Erstattungsfaehigkeit30b.lean`](AustrianLawLean/ASVG/Erstattungsfaehigkeit30b.lean) | § 30b Abs 1 Z 4 ASVG (Erstattungskodex), OGH RS0083806, 10ObS75/06m | `asvg_ausserhalb_kodex_bei_zwingenden_gruenden` |
 | [`ASVG/Erstattungskodex351c.lean`](AustrianLawLean/ASVG/Erstattungskodex351c.lean) | §§ 351c bis 351j ASVG, VwGH Ra 2016/08/0090, OGH RS0133208 | `asvg_preisband_nie_unter_rezeptgebuehr`, `asvg_umsatzschwelle_ueber_750000` |
 | [`ASVG/Faelligkeit58.lean`](AustrianLawLean/ASVG/Faelligkeit58.lean) | §§ 54a bis 59 ASVG, VwGH Ra 2022/08/0146 | `asvg_einzahlungsfrist58`, `asvg_beitragsschuldner58` |
 | [`ASVG/Formalversicherung21.lean`](AustrianLawLean/ASVG/Formalversicherung21.lean) | §§ 21, 22 ASVG | `asvg_formalversicherung_vier_bedingungen` |
@@ -778,6 +781,7 @@
 | [`ASVG/Selbstversicherung77.lean`](AustrianLawLean/ASVG/Selbstversicherung77.lean) | §§ 18b, 77 ASVG, VwGH Ro 2014/08/0084, Ro 2014/08/0085 | `asvg_pflege_kostet_nichts`, `asvg_pflege_rueckwirkung` |
 | [`ASVG/Sozialhilfeersatz324.lean`](AustrianLawLean/ASVG/Sozialhilfeersatz324.lean) | §§ 324 bis 331 ASVG, OGH RS0125165, RS0133876 | `rest_mindestens_ein_fuenftel`, `uebergang_hoechstens_kosten`, `abzug329_hoechstens_haelfte` |
 | [`ASVG/Teilversicherung7.lean`](AustrianLawLean/ASVG/Teilversicherung7.lean) | §§ 7, 8 ASVG | `asvg_selbstaendige_nur_unfall`, `asvg_kindererziehung_48_monate` |
+| [`ASVG/Traegerzustaendigkeit.lean`](AustrianLawLean/ASVG/Traegerzustaendigkeit.lean) | §§ 23 bis 30 ASVG (Träger, Zuständigkeit, Dachverband), OGH RS0083755, RS0083753 | `asvg_krankenkasse_oegk`, `asvg_drei_monate_bleibt`, `asvg_auva_ausser_z2` |
 | [`ASVG/Uebergangsrente211.lean`](AustrianLawLean/ASVG/Uebergangsrente211.lean) | §§ 211, 212 ASVG, OGH RS0123299, RS0083675 | `asvg_211_deckel`, `asvg_212_stufen`, `asvg_212_anrechnung` |
 | [`ASVG/Ueberweisungsbetrag308.lean`](AustrianLawLean/ASVG/Ueberweisungsbetrag308.lean) | §§ 308 bis 314a ASVG | `asvg_ueberweisung_satz`, `asvg_monate_erloschen`, `asvg_leistungswirksam_61_monate` |
 | [`ASVG/Unfallheilbehandlung189.lean`](AustrianLawLean/ASVG/Unfallheilbehandlung189.lean) | §§ 189 bis 197 ASVG, OGH RS0084242, RS0084257, RS0083624 | `asvg_subsidiaer`, `asvg_192_dritter_monat`, `asvg_familiengeld_hoechstens`, `asvg_versagung_braucht_hinweis` |
@@ -1079,6 +1083,7 @@
 | [`Bestattung/Uebersicht.lean`](AustrianLawLean/Bestattung/Uebersicht.lean) | Bestattung aller neun Länder im Überblick (Übersichtsseite) | `frist_oberoesterreich`, `entscheidet_tabelle`, `ogh_ohne_sicheren_willen` |
 | [`Betraege/ASVG11.lean`](AustrianLawLean/Betraege/ASVG11.lean) | Übersichtsseite Beträge: Bonusgrenzen und Höchstbeträge 2026 und 2027 (§ 299a ASVG) | `zeileBonusGrenze`, `zeileBonusHoechstens` |
 | [`Betraege/ASVG12.lean`](AustrianLawLean/Betraege/ASVG12.lean) | Übersichtsseite Beträge: Säumniszuschlag, Geldstrafe und Beitragszuschlag bei versäumter Anmeldung (§§ 111, 113, 114 ASVG) | `zeileAsvgSaeumnis` |
+| [`Betraege/ASVG18.lean`](AustrianLawLean/Betraege/ASVG18.lean) | Übersichtsseite Beträge: Höchststrafe nach § 31a Abs 6 ASVG | `zeileAsvgEcardStrafe` |
 | [`Betraege/ASVGLuecken.lean`](AustrianLawLean/Betraege/ASVGLuecken.lean) | Übersichtsseite Beträge: freie Station bei der Ausgleichszulage 2026 und 2027 (§ 292 ASVG) | `zeileFreieStation` |
 | [`Betraege/BgldJagdG.lean`](AustrianLawLean/Betraege/BgldJagdG.lean) | Übersichtsseite Beträge: Burgenland, Wild beunruhigen oder ankirren als Nichtjäger (§ 162 Bgld. JagdG) | `zeileJagdfremdBgld` |
 | [`Betraege/EUVollstrAHG.lean`](AustrianLawLean/Betraege/EUVollstrAHG.lean) | Übersichtsseite Beträge: Schwelle der Vollstreckungsamtshilfe in der EU (§ 15 Abs 3 EU-VollstrAHG) | `zeileAmtshilfeSchwelle` |

@@ -8033,6 +8033,280 @@
       "dateien": [
         "AustrianLawLean/ASVG/Mitwirkung457.lean"
       ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "NOR40211021",
+      "hash": "sha256:168389e9cb2298b00d28d7acaa3ee1d99fb9309da7694f764f59f4fd9be32475",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Traegerzustaendigkeit.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "NOR40211022",
+      "hash": "sha256:ac858c1e01e7dd3e52542da2286ffd4802f85c74f6287a7d529cf37d6ea3e4f4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Traegerzustaendigkeit.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "NOR40211023",
+      "hash": "sha256:6ec18a2216469e267167169dd1f92b20e55e7d33022dad296be693dc9afe0b0c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Traegerzustaendigkeit.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "NOR40211024",
+      "hash": "sha256:d9e6b4e507a8e3a9d0509e9bb5b58a03cd7db5631319513b6cf15da79e6ee182",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Traegerzustaendigkeit.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "NOR40264332",
+      "hash": "sha256:a164735c19f28832ce1f456bc017342775db0bcb38cef75756c82ff2f9fd8441",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Traegerzustaendigkeit.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "NOR40264333",
+      "hash": "sha256:7031473ac23f8da5802437ea0a5e8db0238607cc74537da4e75539c63dbbf58a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Traegerzustaendigkeit.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "NOR40211027",
+      "hash": "sha256:4f4e572958b9c22d7d6795926b0738588dc950a348d81ff03119f4f76cd48a7f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Traegerzustaendigkeit.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "NOR40211028",
+      "hash": "sha256:0895f9b91c0a5534b3e7dbb295b2a18f78743d395b7dfd35c7f266532402100c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/DachverbandRichtlinien.lean",
+        "AustrianLawLean/ASVG/Traegerzustaendigkeit.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "30a",
+      "dokumentnummer": "NOR40269462",
+      "hash": "sha256:f765f9e7001da82f38302bedc569979c7a2bc1666e3c985551d0ba41aef06875",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/DachverbandRichtlinien.lean"
+      ],
+      "notiz": "NOR40275025 (ab 2030-01-01, BGBl. I Nr. 20/2025): Abs 1 Z 39 tritt außer Kraft; im Modell mit Datumsweiche.",
+      "bekannt": [
+        "NOR40275025"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "30b",
+      "dokumentnummer": "NOR40259062",
+      "hash": "sha256:2f9fea9af8c0a8de9a8cf78abc0765b32ae571c44f2d6a11449aef2cad443662",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/DachverbandRichtlinien.lean",
+        "AustrianLawLean/ASVG/Erstattungsfaehigkeit30b.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "30c",
+      "dokumentnummer": "NOR40250349",
+      "hash": "sha256:fb62de41de39fca8f7c651dd6d691f84727b62c457145de92a42597d975ad40e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/DachverbandRichtlinien.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "30d",
+      "dokumentnummer": "NOR40264334",
+      "hash": "sha256:fc3aac0d638ad7344ad119885c49430f83a3a12c631b0e25c29dcbe7fee03913",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/DachverbandRichtlinien.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "NOR40210885",
+      "hash": "sha256:ff6840fa7a7085bac2034e52315a2697bc90a42188359d57cf02e21c0eaf339d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/DachverbandRichtlinien.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "31a",
+      "dokumentnummer": "NOR40272339",
+      "hash": "sha256:78f716b0b3d2f5f148443a2aa046ee613cf99fc3adc398bf4da9eb50985e1ee1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Ecard31a.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "31b",
+      "dokumentnummer": "NOR40264335",
+      "hash": "sha256:7bfccbd4c4373518da2fef6be62aacc35c8d4832f93fe91578c06f00ad434eac",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Ecard31a.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "31d",
+      "dokumentnummer": "NOR40272331",
+      "hash": "sha256:d02f46d84aad1448f23bd20e46dec580961725a3e7df8886b06f652141ba0ac3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Ecard31a.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "NOR40211033",
+      "hash": "sha256:3b7a4a5aac4070e3cc8ca3d49ee1eb1289cdaede2cdf92fd33ea8baa35af54f2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Ecard31a.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "32a",
+      "dokumentnummer": "NOR40211034",
+      "hash": "sha256:0e3c56ede87a2ec8811dfc83a723846d893ec57fce56c4e736ad9661f292776c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Ecard31a.lean"
+      ],
+      "notiz": "NOR40279629 (ab 2027-01-01, BGBl. I Nr. 62/2026): neuer Abs 4 (Kontrollbericht); im Modell mit Datumsweiche.",
+      "bekannt": [
+        "NOR40279629"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "32b",
+      "dokumentnummer": "NOR40259065",
+      "hash": "sha256:d8ac7791554a8aebc6bac70b46be0063cfaab3d61566c9c33b6ab6a542719366",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Ecard31a.lean"
+      ],
+      "notiz": "NOR40279576 (ab 2027-01-01, BGBl. I Nr. 64/2026): Honorarnoten auch Zahnmedizin, eigene Einrichtungen, Ambulatorien; im Modell mit Datumsweiche.",
+      "bekannt": [
+        "NOR40279576"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "32h",
+      "dokumentnummer": "NOR40174088",
+      "hash": "sha256:dca779e431aa0a187f043164b543e450dc4fb849785effd27db56b74d02549e3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Ecard31a.lean"
+      ]
     }
   ],
   "judikatur": [
