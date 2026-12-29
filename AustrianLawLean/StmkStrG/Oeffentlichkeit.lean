@@ -22,6 +22,8 @@ Zitate (RIS, Landesrecht Steiermark, Gesetzesnummer 20000068):
 
 Keine Rechtsauskunft. Siehe README.
 
+Annahme aller Funktionen: Die Straße ist keine Bundesstraße (§ 1 Abs 1 nimmt Bundesstraßen aus).
+
 ## Geltungsbeginn
 
 Die modellierte Fassung gilt seit 5. 7. 2008 (LGBl. Nr. 60/2008). `oeffentlichAm` nimmt den Stichtag der Beurteilung und sagt `none`
@@ -32,8 +34,13 @@ Das Gesetz hat in diesen Bestimmungen keine Fristen; die COVID-Fristenunterbrech
 
 * **Zehn Jahre:** Das Gesetz sagt ‚langjährig‘. Das Modell verlangt nach der Rechtsprechung des VwGH mindestens 120 Monate
   ununterbrochener Übung unmittelbar vor der Einleitung des Feststellungsverfahrens.
-* **Einzige Zufahrt:** Ist der Weg die einzige Zufahrt zu bebauten Grundstücken, liegt das dringende Verkehrsbedürfnis vor; sonst ist es
-  eine Wertung der Eingabe.
+* **Einzige Zufahrt:** Ist der Weg die einzige Zufahrt zu landwirtschaftlich genutzten oder zu bebauten Grundstücken, liegt das dringende
+  Verkehrsbedürfnis vor. Die Benützung durch zivilrechtlich Berechtigte bleibt aber außer Betracht: Braucht den Weg so nur, wer ein
+  privates Recht daran hat, trägt die einzige Zufahrt nichts bei. Sonst ist das Bedürfnis eine Wertung der Eingabe, ebenfalls ohne die
+  privatrechtlich Berechtigten.
+* **Gehsteig:** VwGH 82/06/0159 stammt von 1985. Seit 20. 8. 2002 verlangt § 25a Abs 1 für das Anlegen und Abändern von Zu- und Abfahrten
+  eine Zustimmung (`AustrianLawLean.StmkStrG.Anrainer`). `gehsteigUeberfahrenBestimmungsgemaess` betrifft deshalb nur das Ein- und
+  Ausfahren mit dem PKW als Benützung nach § 54, nicht die Zufahrt selbst.
 * **§ 6 Abs 1:** Das Wort ‚kann‘ gibt der Behörde Ermessen: Sind die Voraussetzungen erfüllt, ist das Ergebnis offen, fehlt eine, ist es
   nein.
 
@@ -49,6 +56,8 @@ VwGH-Rechtssätze, RIS-Normsuche vom 29. 12. 2026: § 2 91 Treffer (die 50 neues
   Feststellungsverfahrens erfolgt sein.
 * **VwGH 28. 11. 2014, 2011/06/0096** (`ECLI:AT:VWGH:2014:2011060096.X05`): Die einzige Zufahrt zu anrainenden bebauten Grundstücken
   begründet bereits ein dringendes Verkehrsbedürfnis.
+* **VwGH 20. 9. 2012, 2009/06/0092** (`ECLI:AT:VWGH:2012:2009060092.X05`): Die einzige Zufahrt zu landwirtschaftlich genutzten oder
+  bebauten Grundstücken genügt, »wobei aber die Benützung durch zivilrechtlich Berechtigte außer Betracht zu bleiben hat«.
 * **VwGH 5. 11. 2026, Ra 2026/06/0183** (`ECLI:AT:VWGH:2026:RA2026060183.L01`): Niemand hat einen Rechtsanspruch auf die Feststellung der
   Öffentlichkeit einer Straße, sofern das Gesetz nichts Abweichendes regelt.
 * **VwGH 30. 6. 1994, 91/06/0244** (`ECLI:AT:VWGH:1994:1991060244.X02`): Das Feststellungsverfahren setzt voraus, dass die Frage nicht
@@ -63,17 +72,20 @@ VwGH-Rechtssätze, RIS-Normsuche vom 29. 12. 2026: § 2 91 Treffer (die 50 neues
 
 * **Benützung allein genügt nicht (`uebung_braucht_bedarf`):** Auch jahrzehntelange Benützung macht eine nicht gewidmete Straße nicht
   öffentlich, wenn kein dringendes Verkehrsbedürfnis besteht.
+* **Wer ein privates Recht hat, zählt nicht (`privatberechtigte_zaehlen_nicht`):** Brauchen die einzige Zufahrt nur privatrechtlich
+  Berechtigte, wirkt sie wie keine einzige Zufahrt.
 * **Unter zehn Jahren hilft die Übung nicht (`unter_zehn_jahren`).**
 
 ## Nicht modelliert
 
 * @nicht-modelliert 20000068/p2/abs2: Aufzählung der Bestandteile einer Straße (Katalog)
 * @nicht-modelliert 20000068/p2/abs3: Verweis auf das Baugesetz für baurechtliche Begriffe, ohne eigene Rechtsfolge
-* Nicht gerechnet ist, ob Anrainer mit privatrechtlichem Benützungsrecht beim Bedarf mitzählen (nach VwGH 2009/06/0092 nicht) und ob eine
-  Öffentlichkeit nur für einen Längsteil einer Straße möglich ist (nach VwGH 87/17/0185 nicht); beides steckt in der Eingabe zum Bedarf.
+* Nicht gerechnet ist, ob eine Öffentlichkeit nur für einen Längsteil einer Straße möglich ist (nach VwGH 87/17/0185 nicht).
+* @nicht-modelliert 20000068/p6/abs1/satz2: entsprechende Anwendung der §§ 50 und 51 (die Regeln selbst stehen in
+  `AustrianLawLean.StmkStrG.Enteignungsverfahren`; was ‚entsprechend‘ für Behörden und Verfahren heißt, ist nicht gerechnet)
 -/
 
--- Modultabelle: §§ 2 bis 6, 54 Stmk. Landes-Straßenverwaltungsgesetz 1964 (Öffentlichkeit von Straßen, Gemeingebrauch, Öffentlicherklärung von Privatstraßen) | `uebung_braucht_bedarf`, `unter_zehn_jahren`
+-- Modultabelle: §§ 2 bis 6, 54 Stmk. Landes-Straßenverwaltungsgesetz 1964 (Öffentlichkeit von Straßen, Gemeingebrauch, Öffentlicherklärung von Privatstraßen) | `uebung_braucht_bedarf`, `unter_zehn_jahren`, `privatberechtigte_zaehlen_nicht`
 
 namespace AustrianLawLean.StmkStrG.Oeffentlichkeit
 
@@ -98,13 +110,16 @@ structure Strasse where
   ohneEinschraenkung : Wertung
   /-- Die Benützung ist vom Willen des Grundeigentümers und dritter Personen unabhängig. -/
   unabhaengigVomWillen : Wertung
-  /-- Die Straße ist die einzige Zufahrt zu anrainenden bebauten Grundstücken. -/
-  einzigeZufahrtBebaut : Bool
-  /-- Dringendes Verkehrsbedürfnis aus anderen Gründen. -/
+  /-- Die Straße ist die einzige Zufahrt zu landwirtschaftlich genutzten oder zu anrainenden bebauten Grundstücken. -/
+  einzigeZufahrt : Bool
+  /-- Als einzige Zufahrt brauchen sie nur Personen, die zivilrechtlich dazu berechtigt sind (etwa mit verbüchertem Wegerecht). -/
+  nurPrivatBerechtigte : Bool
+  /-- Dringendes Verkehrsbedürfnis aus anderen Gründen, ohne die zivilrechtlich Berechtigten gemessen. -/
   dringenderBedarf : Wertung
 
-/-- **§ 2 Abs 1**: Das dringende Verkehrsbedürfnis; die einzige Zufahrt zu bebauten Grundstücken genügt (Rechtsprechung). -/
-def bedarf (s : Strasse) : Wertung := oder (ofBool s.einzigeZufahrtBebaut) s.dringenderBedarf
+/-- **§ 2 Abs 1**: Das dringende Verkehrsbedürfnis; die einzige Zufahrt genügt, wenn nicht nur zivilrechtlich Berechtigte sie brauchen
+    (VwGH 2009/06/0092). -/
+def bedarf (s : Strasse) : Wertung := oder (ofBool (s.einzigeZufahrt && !s.nurPrivatBerechtigte)) s.dringenderBedarf
 
 /-- **§ 2 Abs 1 zweiter Fall**: öffentlich kraft langjähriger Übung.
     @key 20000068/p2/abs1 -/
@@ -123,11 +138,11 @@ def oeffentlichAm (tag : Datum) (s : Strasse) : Option Wertung :=
 /-- Ein seit zwanzig Jahren von allen benützter Zufahrtsweg zu Häusern, nicht gewidmet. -/
 def musterZufahrt : Strasse :=
   { gewidmet := false, uebungMonate := 240, allgemein := ja, ohneEinschraenkung := ja, unabhaengigVomWillen := ja,
-    einzigeZufahrtBebaut := true, dringenderBedarf := offen }
+    einzigeZufahrt := true, nurPrivatBerechtigte := false, dringenderBedarf := offen }
 
 example : oeffentlich musterZufahrt = ja := by decide
-example : oeffentlich { musterZufahrt with einzigeZufahrtBebaut := false, dringenderBedarf := nein } = nein := by decide
-example : oeffentlich { musterZufahrt with einzigeZufahrtBebaut := false } = offen := by decide
+example : oeffentlich { musterZufahrt with einzigeZufahrt := false, dringenderBedarf := nein } = nein := by decide
+example : oeffentlich { musterZufahrt with einzigeZufahrt := false } = offen := by decide
 example : oeffentlich { musterZufahrt with uebungMonate := 119 } = nein := by decide
 example : oeffentlich { musterZufahrt with uebungMonate := 120 } = ja := by decide
 example : oeffentlich { musterZufahrt with unabhaengigVomWillen := nein } = nein := by decide
@@ -137,24 +152,35 @@ example : oeffentlichAm ⟨2008, 7, 5⟩ musterZufahrt = some ja := by decide
 
 /-- Ohne Widmung genügt die Benützung allein nie: Fehlt das dringende Verkehrsbedürfnis, ist die Straße nicht öffentlich
     (VwGH 2007/06/0248). -/
-theorem uebung_braucht_bedarf (s : Strasse) (hw : s.gewidmet = false) (hz : s.einzigeZufahrtBebaut = false)
+theorem uebung_braucht_bedarf (s : Strasse) (hw : s.gewidmet = false) (hz : s.einzigeZufahrt = false)
     (hb : s.dringenderBedarf = nein) : oeffentlich s = nein := by
-  obtain ⟨g, m, a, e, u, z, b⟩ := s
+  obtain ⟨g, m, a, e, u, z, p, b⟩ := s
   subst hw hz hb
   cases h : decide (120 ≤ m) <;> cases a <;> cases e <;> cases u <;> simp [oeffentlich, kraftUebung, bedarf, h, oder, und, ofBool]
 
-example : oeffentlich { musterZufahrt with uebungMonate := 600, einzigeZufahrtBebaut := false, dringenderBedarf := nein } = nein :=
+example : oeffentlich { musterZufahrt with uebungMonate := 600, einzigeZufahrt := false, dringenderBedarf := nein } = nein :=
   uebung_braucht_bedarf _ rfl rfl rfl
 
 /-- Ohne Widmung und unter zehn Jahren Übung ist die Straße nicht öffentlich, wie immer die Wertungen ausgehen (VwGH 97/06/0184). -/
 theorem unter_zehn_jahren (s : Strasse) (hw : s.gewidmet = false) (hm : s.uebungMonate < 120) : oeffentlich s = nein := by
-  obtain ⟨g, m, a, e, u, z, b⟩ := s
+  obtain ⟨g, m, a, e, u, z, p, b⟩ := s
   subst hw
   have h : decide (120 ≤ m) = false := decide_eq_false (Nat.not_le.mpr hm)
-  cases a <;> cases e <;> cases u <;> cases z <;> cases b <;>
+  cases a <;> cases e <;> cases u <;> cases z <;> cases p <;> cases b <;>
     simp [oeffentlich, kraftUebung, bedarf, h, oder, und, ofBool]
 
 example : oeffentlich { musterZufahrt with uebungMonate := 60 } = nein := unter_zehn_jahren _ rfl (by decide)
+
+/-- Brauchen die Zufahrt nur zivilrechtlich Berechtigte, ändert es nichts, dass sie die einzige ist (VwGH 2009/06/0092,
+    `ECLI:AT:VWGH:2012:2009060092.X05`). -/
+theorem privatberechtigte_zaehlen_nicht (s : Strasse) (h : s.nurPrivatBerechtigte = true) :
+    oeffentlich s = oeffentlich { s with einzigeZufahrt := false } := by
+  obtain ⟨g, m, a, e, u, z, p, b⟩ := s
+  subst h
+  simp [oeffentlich, kraftUebung, bedarf]
+
+example : oeffentlich { musterZufahrt with nurPrivatBerechtigte := true, dringenderBedarf := nein } = nein := by decide
+example : oeffentlich { musterZufahrt with nurPrivatBerechtigte := true } = offen := by decide
 
 /-! ## §§ 3 und 4: Feststellung der Öffentlichkeit -/
 
@@ -164,7 +190,8 @@ example : oeffentlich { musterZufahrt with uebungMonate := 60 } = nein := unter_
 def feststellungsverfahrenMoeglich (zweifel antrag vonAmtsWegen : Bool) : Bool := zweifel && (antrag || vonAmtsWegen)
 
 /-- **§ 3**: Hat jemand einen Anspruch darauf, dass die Gemeinde die Öffentlichkeit feststellt? Nein, ein Antrag ist nur eine Anregung
-    (VwGH Ra 2026/06/0183); Gesetzestext: keine Regel über einen Anspruch. -/
+    (VwGH Ra 2026/06/0183); Gesetzestext: keine Regel über einen Anspruch.
+    Ausgewiesen: gibt nur den Rechtssatz wieder, keine Rechnung. -/
 def anspruchAufFeststellung : Bool := false
 
 /-- **§ 4 Abs 1**: Ist das Verfahren vor der Entscheidung vollständig: Verhandlung mit Augenschein, ortsüblich verlautbart, alle bekannten
@@ -228,7 +255,7 @@ def verpflichtet (mitBewilligungVerbunden benuetztBeguenstigteLiegenschaft : Boo
     @key 20000068/p54/abs2/satz2 -/
 def vonEinemForderbar (offenCent verpflichtete : Nat) : Option Nat := if verpflichtete = 0 then none else some offenCent
 
-/-- **§ 54 Abs 1** (VwGH 82/06/0159): Ist das Überfahren des Gehsteigs zur Ein- und Ausfahrt des Anliegers mit einem PKW bestimmungsgemäß?
+/-- **§ 54 Abs 1** (VwGH 82/06/0159, vor § 25a; die Zufahrt selbst braucht die Zustimmung nach § 25a Abs 1): Ist das Überfahren des Gehsteigs zur Ein- und Ausfahrt des Anliegers mit einem PKW bestimmungsgemäß?
     Ohne ausdrückliches Verbot ja; mit einem solchen sagt der Rechtssatz nichts (`none`).
     @key 20000068/p54/abs1/satz1 -/
 def gehsteigUeberfahrenBestimmungsgemaess (ausdruecklichesVerbot : Bool) : Option Bool :=
@@ -268,7 +295,7 @@ structure Erklaerung where
 
 /-- **§ 6 Abs 1**: Darf die Behörde die Privatstraße durch Enteignung als öffentlich erklären? Fehlt eine Voraussetzung, nein; sonst offen
     (‚kann‘, Ermessen). Ein gesonderter Bescheid über das Bedürfnis ist nicht nötig (VwGH 81/06/0041).
-    @key 20000068/p6/abs1 -/
+    @key 20000068/p6/abs1/satz1 -/
 def erklaerbar (e : Erklaerung) : Wertung :=
   und (ofBool (e.privatstrasse && e.antragGemeindeOderLandesregierung && e.berechtigteAngehoert && e.beduerfnisMitAugenschein))
     (und (oder e.anderweitigUnverhaeltnismaessig e.umlegungNotwendig) offen)
@@ -279,7 +306,7 @@ inductive Behoerde where
   deriving DecidableEq, Repr
 
 /-- **§ 6 Abs 1**: zuständig ist die Bezirksverwaltungsbehörde, bei mehreren politischen Bezirken die Landesregierung.
-    @key 20000068/p6/abs1 -/
+    @key 20000068/p6/abs1/satz1 -/
 def zustaendig (politischeBezirke : Nat) : Option Behoerde :=
   if politischeBezirke = 0 then none
   else if politischeBezirke = 1 then some .bezirksverwaltungsbehoerde else some .landesregierung
