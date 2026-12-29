@@ -1971,6 +1971,7 @@ FRAGEN_GRUPPE = {
     "JagdpachtSalzburg": 4,  # AustrianLawLean/Fragen/JagdpachtSalzburg.lean
     "Feiertage": 2,  # AustrianLawLean/Fragen/Feiertage.lean
     "Verwaltungsstrafverfahren": 6,  # AustrianLawLean/Fragen/Verwaltungsstrafverfahren.lean (wie Verwaltungsverfahren)
+    "Verwaltungsvollstreckung": 6,  # AustrianLawLean/Fragen/Verwaltungsvollstreckung.lean (VVG, VEG, KraftlG)
     "Aufbewahren": 5,  # AustrianLawLean/Fragen/Aufbewahren.lean (Aufheben und Löschen)
     "Alltagsfristen": 6,  # AustrianLawLean/Fragen/Alltagsfristen.lean
     "Opferfuersorge": 2,  # AustrianLawLean/Fragen/Opferfuersorge.lean
