@@ -91,3 +91,4 @@ Geltende Verordnungen, soweit mit einer Suche zu finden: [Salzburg, Wild](https:
 * [Jagd auf dem eigenen Grund und Gastkarten](AustrianLawLean/Fragen/JagdGrundstueck.lean)
 * [Jagd in den Bundesländern](AustrianLawLean/Fragen/JagdLaender.lean)
 * [Wildschaden in Salzburg, Kärnten und Wien](AustrianLawLean/Fragen/WildschadenSbgKtnWien.lean)
+* [Unterwegs im Jagdgebiet, Wild füttern, Nachsuche und Jagdprüfung im Burgenland](AustrianLawLean/Fragen/JagdBurgenlandWild.lean)

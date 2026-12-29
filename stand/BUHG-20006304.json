@@ -1,0 +1,90 @@
+{
+  "gesetzesnummer": "20006304",
+  "indizes": [
+    "83 Natur-, Umwelt- und Klimaschutz"
+  ],
+  "normen": [
+    {
+      "kurz": "BUHG",
+      "gesetzesnummer": "20006304",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40134812",
+      "hash": "sha256:95649e2d8adc6e8eb07551dbd1bc7893c0a329633db26ff872144dfb5439f85f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/BUHG/Anwendung.lean"
+      ],
+      "notiz": "Abs 2 modelliert; Abs 1 als Eingabe (Anhang 1), Abs 3 und 4 nicht modelliert"
+    },
+    {
+      "kurz": "BUHG",
+      "gesetzesnummer": "20006304",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40105864",
+      "hash": "sha256:201de0ab6eda38f2329379b26f395ac8aff94a1f8717407913644481f6d589de",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/BUHG/Anwendung.lean"
+      ]
+    },
+    {
+      "kurz": "BUHG",
+      "gesetzesnummer": "20006304",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40151695",
+      "hash": "sha256:c307e4803bf80c2ce43704aa2e1fa0991a49a5b8e5b369e4ff1494385b33af1f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/BUHG/Anwendung.lean"
+      ],
+      "notiz": "Abs 3 modelliert; Wortlaut Abs 3 gleich seit 20. 6. 2009 (Vorfassungen NOR40105869, NOR40134813 verglichen); Vorfassung nicht eingetragen"
+    },
+    {
+      "kurz": "BUHG",
+      "gesetzesnummer": "20006304",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40105875",
+      "hash": "sha256:2c1def12654f1a05d9349bf00daa14e3dec99d0328daeadc9c068cea87ec861f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/BUHG/Anwendung.lean"
+      ],
+      "notiz": "Strafrahmen je Tatbestand; keine frühere Fassung im RIS"
+    },
+    {
+      "kurz": "BUHG",
+      "gesetzesnummer": "20006304",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR40209169",
+      "hash": "sha256:f5cb76d4ab83b7de9209b6c3cebcf94ba9c422026898b52a94bf613bbab92ed4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/BUHG/Anwendung.lean"
+      ],
+      "notiz": "Z 1 bis 3 modelliert; Vorfassung NOR40105879 (bis 22. 11. 2018) mit gleichem Wortlaut der Z 1 bis 3, nur zum Vergleich"
+    },
+    {
+      "kurz": "BUHG",
+      "gesetzesnummer": "20006304",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40105873",
+      "hash": "sha256:4f110c4a9c716eab36183357a475e05ed5d778285a41f959dc7ca9c54257298b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/BUHG/Anwendung.lean"
+      ]
+    }
+  ]
+}
