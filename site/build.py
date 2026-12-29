@@ -2123,6 +2123,7 @@ FRAGEN_GRUPPE = {
      "OoeLandesdienstBezuege": 2, "JugendschutzLaender": 2, "JugendschutzAusgehzeiten": 2, "OoeJugendschutzAllaussagen": 2, "Kleingartengesetz": 3, "ElternKindPass": 1, "KinderbildungEinrichtung": 2, "KinderbildungInklusion": 2, "SozialhilfeLaender": 2, "SozialhilfeBurgenland": 2, "SozialhilfeLaender3": 2, "SozialhilfeAnsprueche": 2, "KinderbildungAusnahmen": 2, "KinderbetreuungVorarlberg": 2, "MindestsicherungTirol": 2, "WohnbaufoerderungVier": 3, "Kinderzuschlag": 2, "Altersteilzeitgeld": 2, "PraemienAllaussagen": 5, "Lebensalter": 1, "VersicherungBeendigung": 4, "JugendschutzGrenzminute": 2, "Verkehrsrecht": 6, "AuslegungWortlaut": 7, "WohnbauBestand": 3, "SchlechtwetterVerfahren": 2, "WohnbaufoerderungSalzburg": 3, "WohnbaufoerderungKaernten": 3, "PsychotherapiePatienten": 1, "PsychotherapieAnerkennung": 1, "Gemeindeorgane": 7, "GemeindedienstZeitTeilzeit": 2,
     "Kinderbetreuungsplatz": 2,  # AustrianLawLean/Fragen/Kinderbetreuungsplatz.lean
     "SozialhilfeSalzburg": 2,  # AustrianLawLean/Fragen/SozialhilfeSalzburg.lean
+    "KinderbildungKaernten": 2,  # AustrianLawLean/Fragen/KinderbildungKaernten.lean
     "SozialhilfeNiederoesterreichVerfahren": 2,  # AustrianLawLean/Fragen/SozialhilfeNiederoesterreichVerfahren.lean
     "KtnHeimAufsicht": 2,  # AustrianLawLean/Fragen/KtnHeimAufsicht.lean (K-HG §§ 14, 14a, 15, 18a, 19, 22)
     "KinderJugendhilfeTirolEinrichtungen": 1,  # AustrianLawLean/Fragen/KinderJugendhilfeTirolEinrichtungen.lean (Kinder- und Jugendhilfe)
