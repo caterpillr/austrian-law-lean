@@ -2344,6 +2344,7 @@ import AustrianLawLean.Fragen.Hebammengremium
 import AustrianLawLean.Fragen.HebammenZugang
 import AustrianLawLean.Fragen.Heeresgebuehren
 import AustrianLawLean.Fragen.HeeresgebuehrenLeistungen
+import AustrianLawLean.Fragen.Heilvorkommen
 import AustrianLawLean.Fragen.Heimarbeit
 import AustrianLawLean.Fragen.HeimarbeitTarife
 import AustrianLawLean.Fragen.Heime
@@ -3442,6 +3443,7 @@ import AustrianLawLean.HebG.Strafen
 import AustrianLawLean.HebG.Uebergang
 import AustrianLawLean.HebG.Wahl
 import AustrianLawLean.HebG.Zugang
+import AustrianLawLean.Heilvorkommen.Fristen
 import AustrianLawLean.HeimarbG.Aufloesung
 import AustrianLawLean.HeimarbG.Ausgabe
 import AustrianLawLean.HeimarbG.Entgelt
@@ -3848,6 +3850,7 @@ import AustrianLawLean.KGVG.Erwerber
 import AustrianLawLean.KGVG.Genehmigung
 import AustrianLawLean.KGVG.Verfahren
 import AustrianLawLean.KGVG.Zwangsversteigerung
+import AustrianLawLean.KHKG.Heilvorkommen
 import AustrianLawLean.KHVG.Direktanspruch
 import AustrianLawLean.KHVG.Laufzeit
 import AustrianLawLean.KHVG.LaufzeitAllaussagen
@@ -4425,6 +4428,7 @@ import AustrianLawLean.NOeHHG.Fuehren
 import AustrianLawLean.NOeHHG.FuehrenAllaussagen
 import AustrianLawLean.NOeHHG.Gefaehrlichkeit
 import AustrianLawLean.NOeHHG.Nachweise
+import AustrianLawLean.NoeHKG.Heilvorkommen
 import AustrianLawLean.NOeJagdG.Abschuss
 import AustrianLawLean.NOeJagdG.Grund
 import AustrianLawLean.NOeJagdG.Jagdkarte
@@ -4580,6 +4584,7 @@ import AustrianLawLean.OoeGVG.Genehmigung
 import AustrianLawLean.OoeGVG.Verfahren
 import AustrianLawLean.OoeGVG.Zwangsversteigerung
 import AustrianLawLean.OoeHHG.Hundehaltung
+import AustrianLawLean.OoeHKG.Heilvorkommen
 import AustrianLawLean.OoeJagdG.Abschuss
 import AustrianLawLean.OoeJagdG.Grund
 import AustrianLawLean.OoeJagdG.Jagdkarte
@@ -4886,6 +4891,7 @@ import AustrianLawLean.SbgGVG.Genehmigung
 import AustrianLawLean.SbgGWO.Wahlrecht
 import AustrianLawLean.SbgGWO.Wahlvorschlag
 import AustrianLawLean.SbgHeizV.Inspektion
+import AustrianLawLean.SbgHKG.Heilvorkommen
 import AustrianLawLean.SbgJagdG.Abschuss
 import AustrianLawLean.SbgJagdG.Grund
 import AustrianLawLean.SbgJagdG.Jagdgebiet
@@ -5847,6 +5853,7 @@ import AustrianLawLean.TirGVBG.Vorrueckung
 import AustrianLawLean.TirGVBG.Zulagen
 import AustrianLawLean.TirGVBG.Zuwendungen
 import AustrianLawLean.TirGWO.Wahlrecht
+import AustrianLawLean.TirHKG.Heilvorkommen
 import AustrianLawLean.TirHPG.Anwendungsbereich
 import AustrianLawLean.TirHPG.Anzeige
 import AustrianLawLean.TirHPG.Betrieb
