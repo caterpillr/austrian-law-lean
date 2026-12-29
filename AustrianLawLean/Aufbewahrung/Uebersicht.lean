@@ -28,6 +28,7 @@ import AustrianLawLean.KFG.HistorischeFahrzeuge
 import AustrianLawLean.KFG.TachoUndKilometerstand
 import AustrianLawLean.ASchG.Arbeitnehmerpflichten
 import AustrianLawLean.GSG.Anwender
+import AustrianLawLean.HSchG.Hinweisgeber
 
 /-!
 # Aufbewahren und Löschen: die Zeilen der Übersichtsseite
@@ -71,7 +72,7 @@ Sache.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Zeilen der Übersichtsseite Aufbewahren und Löschen | `zahl_steuer`, `zahl_gewaehrleistung`, `zahl_verjaehrung`, `zahl_gesundheit`, `beispiel_rechnung`
+-- Modultabelle: Zeilen der Übersichtsseite Aufbewahren und Löschen | `zahl_steuer`, `zahl_gewaehrleistung`, `zahl_verjaehrung`, `zahl_gesundheit`, `zahl_hinweisdaten`, `beispiel_rechnung`
 
 namespace AustrianLawLean.Aufbewahrung.Uebersicht
 
@@ -110,6 +111,7 @@ inductive Zeile
   | oldtimer
   | fahrtschreiberPruefung
   | arbeitsunfall
+  | hinweisdaten
   | arzt
   | spital
   | pflege
@@ -161,6 +163,7 @@ def jahre : Zeile → Nat
   | .oldtimer => 3
   | .fahrtschreiberPruefung => 5
   | .arbeitsunfall => 5
+  | .hinweisdaten => 5
   | .arzt => 10
   | .spital => 30
   | .pflege => 10
@@ -298,6 +301,12 @@ theorem zahl_oldtimer_pruefnachweis :
 theorem zahl_arbeitsunfall :
     ASchG.Arbeitnehmerpflichten.nochAufheben ⟨2026, 3, 10⟩ (Datum.ofTag ((Datum.plusJahre ⟨2026, 3, 10⟩ (jahre .arbeitsunfall)).toTag - 1)) = some .ja ∧
     ASchG.Arbeitnehmerpflichten.nochAufheben ⟨2026, 3, 10⟩ (tagDanach (Datum.plusJahre ⟨2026, 3, 10⟩ (jahre .arbeitsunfall))) = some .nein := by
+  decide +kernel
+
+/-- § 8 Abs 11 HSchG: Daten aus Hinweisen fünf Jahre ab der letzten Verarbeitung, länger nur für schon eingeleitete Verfahren. -/
+theorem zahl_hinweisdaten :
+    HSchG.Hinweisgeber.aufbewahrungPflicht ⟨2026, 3, 10⟩ (Datum.plusJahre ⟨2026, 3, 10⟩ (jahre .hinweisdaten)) false = true ∧
+    HSchG.Hinweisgeber.aufbewahrungPflicht ⟨2026, 3, 10⟩ (tagDanach (Datum.plusJahre ⟨2026, 3, 10⟩ (jahre .hinweisdaten))) false = false := by
   decide +kernel
 
 /-- §§ 3e und 3f KAKuG: Unterlagen über den Weg eines gespendeten Organs mindestens 30 Jahre. Wann die Zeit beginnt und ob sie danach weg dürfen, sagt das Gesetz nicht. -/

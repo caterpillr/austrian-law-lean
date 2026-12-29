@@ -1,0 +1,51 @@
+{
+  "land": "Vorarlberg",
+  "gesetzesnummer": "20000269",
+  "indizes": [
+    "25 Hilfs- und Rettungswesen"
+  ],
+  "normen": [
+    {
+      "kurz": "Vbg. KHG",
+      "land": "Vorarlberg",
+      "gesetzesnummer": "20000269",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "LVB40003753",
+      "hash": "sha256:cd2b98fbbf843d0d9e2a07c6d5417e4c16a5ebe8d80152840ca510677cb6bb67",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/VbgKHG/Entschaedigung.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. KHG",
+      "land": "Vorarlberg",
+      "gesetzesnummer": "20000269",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "LVB40003746",
+      "hash": "sha256:5a5b8ad3edcfe5169b90bad98d469bce3b169028636f29157dd2394d8319b2aa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/VbgKHG/Entschaedigung.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. KHG",
+      "land": "Vorarlberg",
+      "gesetzesnummer": "20000269",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "LVB40003764",
+      "hash": "sha256:ab73aae3202de3b3d73c89c1a19400692c82fc172d80b7a5d0c50289bc5a0268",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/VbgKHG/Strafen.lean"
+      ]
+    }
+  ]
+}

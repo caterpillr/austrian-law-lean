@@ -1,0 +1,160 @@
+{
+  "land": "Tirol",
+  "gesetzesnummer": "20001057",
+  "indizes": [
+    "2200 LBedienstete",
+    "2400 Gemeindebedienstete"
+  ],
+  "normen": [
+    {
+      "kurz": "Tir. GlBG",
+      "gesetzesnummer": "20001057",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LTI40056124",
+      "hash": "sha256:3a297b4c9437ea2309db0906dbffa9d4cc6193bc3dc8fe000ce229201aaa51fe",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/TirGlBG/Entschaedigung.lean"
+      ],
+      "historisch": [
+        "LTI40054462"
+      ]
+    },
+    {
+      "kurz": "Tir. GlBG",
+      "gesetzesnummer": "20001057",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "LTI40054470",
+      "hash": "sha256:4f54ff32105cc611fb16a0261359e7df0d3b158e96818bbb4e5742793d768057",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/TirGlBG/Entschaedigung.lean"
+      ]
+    },
+    {
+      "kurz": "Tir. GlBG",
+      "gesetzesnummer": "20001057",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "LTI40056127",
+      "hash": "sha256:21b8089e5301187e6e9733c07b1a6fee18b97e2dfb2e73ce1558930c45d862a3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/TirGlBG/Entschaedigung.lean"
+      ],
+      "historisch": [
+        "LTI40054473"
+      ]
+    },
+    {
+      "kurz": "Tir. GlBG",
+      "gesetzesnummer": "20001057",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "LTI40056128",
+      "hash": "sha256:e732d8d55aad581513293ad797bb1b70431a54f855f130bf49126c8b604de021",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/TirGlBG/Entschaedigung.lean"
+      ],
+      "historisch": [
+        "LTI40054474"
+      ]
+    },
+    {
+      "kurz": "Tir. GlBG",
+      "gesetzesnummer": "20001057",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "55",
+      "dokumentnummer": "LTI40054505",
+      "hash": "sha256:391de92f46429bc0b62a85b76c673a9427e0494345021736eb2d760238a3b25e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/TirGlBG/Entschaedigung.lean"
+      ]
+    },
+    {
+      "kurz": "Tir. GlBG",
+      "gesetzesnummer": "20001057",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "56",
+      "dokumentnummer": "LTI40056147",
+      "hash": "sha256:0da099eba7c0ea8579a5e00ca932a9aa837fc5a0c4604c7b4e9855ec79371649",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/TirGlBG/Entschaedigung.lean"
+      ]
+    },
+    {
+      "kurz": "Tir. GlBG",
+      "gesetzesnummer": "20001057",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "67",
+      "dokumentnummer": "LTI40054517",
+      "hash": "sha256:431ed3b4411f4bca37b4243b8e50b34d5f8ea2ab7a5449047c314631be8deff9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/TirGlBG/Entschaedigung.lean"
+      ]
+    },
+    {
+      "kurz": "Tir. GlBG",
+      "gesetzesnummer": "20001057",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "69",
+      "dokumentnummer": "LTI40054519",
+      "hash": "sha256:cf6275502da7c06494cc0194ad7470466b4a06f847c93fc634be91e2b014fc2a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/TirGlBG/Entschaedigung.lean"
+      ]
+    },
+    {
+      "kurz": "Tir. GlBG",
+      "gesetzesnummer": "20001057",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "70",
+      "dokumentnummer": "LTI40054520",
+      "hash": "sha256:526ef751f5c343d549588dbf19a2910d72e638c70dc861197b0900fd770df60b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/TirGlBG/Entschaedigung.lean"
+      ]
+    },
+    {
+      "kurz": "Tir. GlBG",
+      "gesetzesnummer": "20001057",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "88",
+      "dokumentnummer": "LTI40056157",
+      "hash": "sha256:1e91f4291919777a74566b4d65f27af28ed9dc62d7d00ee51c1a796b5d797b85",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/TirGlBG/Entschaedigung.lean"
+      ],
+      "notiz": "nur Inkrafttreten genannt"
+    }
+  ]
+}

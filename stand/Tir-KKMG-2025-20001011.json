@@ -1,0 +1,43 @@
+{
+  "land": "Tirol",
+  "gesetzesnummer": "20001011",
+  "indizes": [
+    "4450 Alarm, Katastrophenhilfe, Warnung"
+  ],
+  "normen": [
+    {
+      "kurz": "Tir. KKMG 2025",
+      "land": "Tirol",
+      "gesetzesnummer": "20001011",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "LTI40052607",
+      "hash": "sha256:e3e48058651ace8b90b2c04f4ee88f0e44d5cceb8f34d2ce7886839a9542c655",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "historisch": [
+        "LTI40052139"
+      ],
+      "dateien": [
+        "AustrianLawLean/TirKKMG/Verguetung.lean"
+      ]
+    },
+    {
+      "kurz": "Tir. KKMG 2025",
+      "land": "Tirol",
+      "gesetzesnummer": "20001011",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "LTI40052608",
+      "hash": "sha256:ed6e0eccf9a81ad8a6c3886c3c86b1a265d7184557646db6ea3f64c76ae27890",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "historisch": [
+        "LTI40052141"
+      ],
+      "dateien": [
+        "AustrianLawLean/TirKKMG/Strafen.lean"
+      ]
+    }
+  ]
+}

@@ -115,10 +115,7 @@ Fassung ebenso entscheidet, ist offen.
 * Zusatzbezeichnungen nach Ausrichtung oder Weiterbildung (§ 8 Abs 2 und 3, auch der Vorbehalt für Berechtigte in Abs 6) und die Bezeichnung für
   Fachausbildung unter Lehrsupervision (§ 8 Abs 8).
 * Ausbildungsbezeichnungen aus dem EWR (§ 8 Abs 5) und die übrigen Übergangsbestimmungen (§§ 60 bis 63; § 59 Abs 1 geht als Berechtigung ein).
-* Die übrigen Tatbestände des § 55 (unbefugte Ausübung, Heranziehung, Meldepflicht beim Ausscheiden aus der Fachausbildung,
-  die Abs 4 Z 2 mit „§ 17 Abs. 5“ bezeichnet, obwohl sie in § 17 Abs 4 steht, und Pflichten nach §§ 40 bis 50) und die höheren
-  Rahmen des Abs 1 und 2 (bis 15 000, 25 000, 10 000 und 20 000 Euro).
-* Versuch (Abs 6) und örtliche Zuständigkeit (Abs 7): nicht modelliert.
+* Die übrigen Tatbestände des § 55, die höheren Rahmen des Abs 1 und 2 und der Versuch: `PsychThG.Strafen`.
 * Wann eine Bezeichnung verwechselbar ist (§ 8 Abs 7 erste Hälfte) und wann sie täuscht: Wertungen, nicht geprüft.
 * Die Pflicht des Abs 1 (Berechtigte „haben … die Berufsbezeichnung … zu führen“) und Abs 8: nicht modelliert.
 * Wer „Berufsangehörige“ ist (Eintragung in die Berufsliste, §§ 22 ff): Tatsache in der Stellung, nicht geprüft.

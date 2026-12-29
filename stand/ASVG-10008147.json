@@ -8,6 +8,19 @@
       "kurz": "ASVG",
       "gesetzesnummer": "10008147",
       "art": "§",
+      "nummer": "105",
+      "dokumentnummer": "NOR40270808",
+      "hash": "sha256:30a041cfed6fb4dc389c879019c0fd7113132ab8d78b41ec2ab935091eeb619c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/SUG/Leistung.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
       "nummer": "4",
       "dokumentnummer": "NOR40242654",
       "hash": "sha256:07daf4c56fd49e287e55decbb8a4247afdbf1245c54d8c65ad3157d4d711bbfe",

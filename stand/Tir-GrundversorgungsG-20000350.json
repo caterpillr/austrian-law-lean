@@ -1,0 +1,147 @@
+{
+  "land": "Tirol",
+  "gesetzesnummer": "20000350",
+  "indizes": [
+    "9200 Altenheime, Pflegeheime, Sozialhilfe"
+  ],
+  "normen": [
+    {
+      "kurz": "Tir. GrundversorgungsG",
+      "gesetzesnummer": "20000350",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LTI40055362",
+      "hash": "sha256:835b59756c48a3ce5ba75780aa11c4482bb6c2744499d3af67cf8b0c2fb02dcd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/TirGrvG/Gesetz.lean"
+      ]
+    },
+    {
+      "kurz": "Tir. GrundversorgungsG",
+      "gesetzesnummer": "20000350",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LTI40055363",
+      "hash": "sha256:74689273443c84e382784c1bf01c0d53f2c79a0589101cb218eac36623cdd5c4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/TirGrvG/Gesetz.lean"
+      ]
+    },
+    {
+      "kurz": "Tir. GrundversorgungsG",
+      "gesetzesnummer": "20000350",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LTI40055365",
+      "hash": "sha256:2989e0f0713c20ccfe51921f294941eba8c92c08854deb4d6c449766a1c60204",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/TirGrvG/Gesetz.lean"
+      ]
+    },
+    {
+      "kurz": "Tir. GrundversorgungsG",
+      "gesetzesnummer": "20000350",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LTI40055367",
+      "hash": "sha256:a3e786dfb9acbdbce98fc8dd1beaf2af26f085fb3edd42c3499bf90c969b4447",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/TirGrvG/Gesetz.lean"
+      ]
+    },
+    {
+      "kurz": "Tir. GrundversorgungsG",
+      "gesetzesnummer": "20000350",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LTI40017649",
+      "hash": "sha256:1cf827c20e476110b1cb8536b71a215cde209b5f241733c6377378dbfc8b1722",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/TirGrvG/Gesetz.lean"
+      ]
+    },
+    {
+      "kurz": "Tir. GrundversorgungsG",
+      "gesetzesnummer": "20000350",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LTI40017653",
+      "hash": "sha256:5eeb2f9bc7a799c07392d51b05638020a1dce153eec3004dedc04b9fcadcd7e8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/TirGrvG/Gesetz.lean"
+      ]
+    },
+    {
+      "kurz": "Tir. GrundversorgungsG",
+      "gesetzesnummer": "20000350",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "21a",
+      "dokumentnummer": "LTI40055371",
+      "hash": "sha256:0780f454e34d1263501de18cff6f2050c155dc64933d1366d9ddb77118511251",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/TirGrvG/Gesetz.lean"
+      ]
+    },
+    {
+      "kurz": "Tir. GrundversorgungsG",
+      "gesetzesnummer": "20000350",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "LTI40055370",
+      "hash": "sha256:1fc171b30ed1175dc5a0f8284a9c07ecf0c2b3c8a94cbbbad53dcda9a946f7a4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/TirGrvG/Gesetz.lean"
+      ]
+    },
+    {
+      "kurz": "Tir. GrundversorgungsG",
+      "gesetzesnummer": "20000350",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "LTI40050173",
+      "hash": "sha256:aba0aa3c95e88eb705efd08715025490223a4867d990e7c6491ed36e65b8c93f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/TirGrvG/Gesetz.lean"
+      ]
+    },
+    {
+      "kurz": "Tir. GrundversorgungsG",
+      "gesetzesnummer": "20000350",
+      "land": "Tirol",
+      "dateien": [
+        "AustrianLawLean/TirGrvG/Gesetz.lean"
+      ],
+      "art": "§",
+      "nummer": "0",
+      "dokumentnummer": "LTI30000352",
+      "ohne_normtext": "2026-12-29"
+    }
+  ]
+}

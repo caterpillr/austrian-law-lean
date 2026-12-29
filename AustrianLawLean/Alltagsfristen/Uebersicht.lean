@@ -43,6 +43,14 @@ import AustrianLawLean.HG.Pruefungen
 import AustrianLawLean.VwGVG.Beschwerde
 import AustrianLawLean.BgldSHG.Verfahren
 import AustrianLawLean.BUAG.Todesfall
+import AustrianLawLean.BgldGlBG.Entschaedigung
+import AustrianLawLean.KtnLGlBG.Entschaedigung
+import AustrianLawLean.TirGlBG.Entschaedigung
+import AustrianLawLean.OoeWVG.Ausnahmen
+import AustrianLawLean.VbgADG.Entschaedigung
+import AustrianLawLean.BgldKHG.Entschaedigung
+import AustrianLawLean.VbgKHG.Entschaedigung
+import AustrianLawLean.TirKKMG.Verguetung
 import AustrianLawLean.LPachtG.Kern
 import AustrianLawLean.NOeLVBG.Sonderurlaub
 import AustrianLawLean.StmkGVBG.Aufnahme
@@ -86,6 +94,8 @@ import AustrianLawLean.ArbVG.Kuendigungsverfahren
 import AustrianLawLean.UrlG.Verjaehrung
 import AustrianLawLean.EheG.Scheidung
 import AustrianLawLean.ZPO.Besitzstoerung454
+import AustrianLawLean.NWG.Notweg
+import AustrianLawLean.RPG.Dauer
 import AustrianLawLean.StPO.Beendigung
 import AustrianLawLean.KSchG.Immobiliengeschaefte
 import AustrianLawLean.ABGB.DienstvertragAufloesung
@@ -250,7 +260,7 @@ Gelesen am 25. Dezember 2026 (RIS Justiz).
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Zeilen der Übersichtsseite Fristen im Alltag | `dauer_passt_ktn_pflege_lager`, `dauer_passt_sbg_tageseltern`, `dauer_passt_jagd_widerspruch`, `dauer_passt_jagd_kaution`, `dauer_passt_stmk_wohnbelege`, `sbg_kinderschutzkonzept_bestand`, `dauer_passt_vertragsbedienstete_laender`, `frei_passt_vertragsbedienstete_laender`, `dauer_passt_vbgBauschaden`, `dauer_passt_verwaltung`, `dauer_passt_gericht`, `dauer_passt_neue`, `frei_passt_verwaltung`, `frei_passt_gericht`, `frei_passt_privatrecht`, `grenze_neue_zeilen`, `grenze_privatrecht`, `dauer_passt_firma`, `dauer_passt_elternschaft`, `dauer_passt_familienbeihilfe`, `wirkt_karenz_ablehnung`, `frei_passt_elternschaft`, `frei_passt_firma`, `jahresabschluss_covid_tabelle`, `jahresabschluss_covid_dauer`, `dauer_passt_behoerde_gericht`, `dauer_passt_versicherung`, `dauer_passt_wohnen`, `dauer_passt_arbeit_familie`, `dauer_passt_hinterbliebene`, `frei_passt_nachhol_behoerde`, `frei_passt_nachhol_privat`, `beispiel_voranmeldung`, `arbeitszeit_hinweise`, `wirkt_grundverkehr`, `frei_passt_grundverkehr`, `dauer_passt_schulwiderspruch`, `dauer_passt_schugbkvWiderspruch`, `dauer_passt_schugbkvFernbleiben`, `wirkt_theoriepruefung`, `wirkt_code111Anrechnung`, `wirkt_pruefungsabsage`, `dauer_passt_spital_tirol`, `dauer_passt_spital_zinsen`, `dauer_passt_wahl`, `wirkt_verlustbestaetigung`, `wirkt_auslandsfuehrerschein`, `wirkt_einreise`, `wirkt_internationaler_fuehrerschein`, `sozialversicherung_klage`, `dauer_passt_zivildienst_wetten_zufahrt`, `dauer_passt_stmk_bgld`, `dauer_passt_jagdschutz_gemeindegut`, `dauer_passt_strassenrecht`, `dauer_passt_sozialversicherung`, `dauer_passt_stmk_gemeindedienst`, `dauer_passt_karenz_kinderzulage`, `dauer_passt_karenz_spaeter_klima_zuschuss`, `beispiel_arbeitslosKind`, `beispiel_wohnsitz`
+-- Modultabelle: Zeilen der Übersichtsseite Fristen im Alltag | `dauer_passt_ktn_pflege_lager`, `dauer_passt_katastrophenhilfe`, `dauer_passt_landesbewerbung`, `dauer_passt_ooeWasserAusnahme`, `dauer_passt_notweg`, `dauer_passt_sbg_tageseltern`, `dauer_passt_jagd_widerspruch`, `dauer_passt_jagd_kaution`, `dauer_passt_stmk_wohnbelege`, `sbg_kinderschutzkonzept_bestand`, `dauer_passt_vertragsbedienstete_laender`, `frei_passt_vertragsbedienstete_laender`, `dauer_passt_vbgBauschaden`, `dauer_passt_verwaltung`, `dauer_passt_gericht`, `dauer_passt_neue`, `frei_passt_verwaltung`, `frei_passt_gericht`, `frei_passt_privatrecht`, `grenze_neue_zeilen`, `grenze_privatrecht`, `dauer_passt_firma`, `dauer_passt_elternschaft`, `dauer_passt_familienbeihilfe`, `wirkt_karenz_ablehnung`, `frei_passt_elternschaft`, `frei_passt_firma`, `jahresabschluss_covid_tabelle`, `jahresabschluss_covid_dauer`, `dauer_passt_behoerde_gericht`, `dauer_passt_versicherung`, `dauer_passt_wohnen`, `dauer_passt_arbeit_familie`, `dauer_passt_hinterbliebene`, `frei_passt_nachhol_behoerde`, `frei_passt_nachhol_privat`, `beispiel_voranmeldung`, `arbeitszeit_hinweise`, `wirkt_grundverkehr`, `frei_passt_grundverkehr`, `dauer_passt_schulwiderspruch`, `dauer_passt_schugbkvWiderspruch`, `dauer_passt_schugbkvFernbleiben`, `wirkt_theoriepruefung`, `wirkt_code111Anrechnung`, `wirkt_pruefungsabsage`, `dauer_passt_spital_tirol`, `dauer_passt_spital_zinsen`, `dauer_passt_wahl`, `wirkt_verlustbestaetigung`, `wirkt_auslandsfuehrerschein`, `wirkt_einreise`, `wirkt_internationaler_fuehrerschein`, `sozialversicherung_klage`, `dauer_passt_zivildienst_wetten_zufahrt`, `dauer_passt_stmk_bgld`, `dauer_passt_jagdschutz_gemeindegut`, `dauer_passt_strassenrecht`, `dauer_passt_sozialversicherung`, `dauer_passt_stmk_gemeindedienst`, `dauer_passt_karenz_kinderzulage`, `dauer_passt_karenz_spaeter_klima_zuschuss`, `beispiel_arbeitslosKind`, `beispiel_wohnsitz`, `dauer_passt_landeskuendigung`
 
 namespace AustrianLawLean.Alltagsfristen.Uebersicht
 
@@ -354,6 +364,7 @@ inductive Zeile
   | rekurs
   | wiedereinsetzung
   | besitzstoerung
+  | notwegEntschaedigung
   | strafurteil
   | exekutionEinspruch
   | exekutionRekurs
@@ -402,6 +413,7 @@ inductive Zeile
   | mrgUntermiete
   | mrgEintritt
   | mrgVeraenderung
+  | ooeWasserAusnahme
   | heizNachzahlung
   | heizEinwendungen
   | wggKaufangebot
@@ -456,6 +468,10 @@ inductive Zeile
   | selbstErklaerung
   | avragWiderspruch
   | glbgBewerbung
+  | landesBewerbung
+  | landesKuendigung
+  | vbgKuendigung
+  | vbgDiskriminierung
   | glbgSexBelaestigung
   | glbgBelaestigung
   | glbgKuendigung
@@ -505,6 +521,9 @@ inductive Zeile
   | stbgAnzeige
   | schadenersatz
   | vbgBauschaden
+  | bgldKatastrophe
+  | vbgKatastrophe
+  | tirKatastrophe
   | sbgVorarbeitenSchaden
   | sbgVorarbeitenGericht
   | noeWiederherstellung
@@ -554,6 +573,7 @@ def dauer : Zeile → Dauer
   | .rekurs => .tage 14
   | .wiedereinsetzung => .tage 14
   | .besitzstoerung => .tage 30
+  | .notwegEntschaedigung => .wochen 4
   | .strafurteil => .tage 3
   | .onlineKauf => .tage 14
   | .ruecktrittUmstaende => .wochen 1
@@ -593,6 +613,9 @@ def dauer : Zeile → Dauer
   | .buagWinterfeiertage => .jahre 3
   | .buagUeberbrueckung => .monate 2
   | .vbgBauschaden => .jahre 2
+  | .bgldKatastrophe => .monate 3
+  | .vbgKatastrophe => .jahre 2
+  | .tirKatastrophe => .wochen 8
   | .sbgVorarbeitenSchaden | .sbgVorarbeitenGericht => .monate 6
   | .noeWiederherstellung => .monate 3
   | .tirRueckuebereignung => .jahre 2
@@ -749,6 +772,11 @@ def dauer : Zeile → Dauer
   | .wggErsatz => .tage 14
   | .avragWiderspruch => .monate 1
   | .glbgBewerbung => .monate 6
+  | .landesBewerbung => .monate 6
+  | .landesKuendigung => .tage 14
+  | .vbgKuendigung => .monate 1
+  | .vbgDiskriminierung => .monate 6
+  | .ooeWasserAusnahme => .wochen 4
   | .glbgSexBelaestigung => .jahre 3
   | .glbgBelaestigung => .jahre 1
   | .glbgKuendigung => .tage 14
@@ -993,6 +1021,11 @@ inductive Beginn
   | aufloesungOderKuendigung
   | ablehnungUebernahme
   | ablehnungBewerbung
+  | kenntnisAblehnung
+  | kenntnisKuendigung
+  | kenntnisDiskriminierung
+  | anforderung
+  | einsatzende
   | belaestigung
   | kenntnisAbstammung
   | wirksamkeitBestimmung
@@ -1036,6 +1069,7 @@ def beginn : Zeile → Beginn
   | .berufung => .zustellungUrteil
   | .wiedereinsetzung => .wegfallHindernis
   | .besitzstoerung => .kenntnisStoerung
+  | .notwegEntschaedigung => .rechtskraft
   | .strafurteil => .verkuendung
   | .onlineKauf => .erhaltWare
   | .ruecktrittUmstaende => .erkennenUndBelehrung
@@ -1059,6 +1093,9 @@ def beginn : Zeile → Beginn
   | .fezgBefristung => .zuerkennungZuschuss
   | .sbgKinderzulageMeldung => .eintrittOderKenntnis
   | .vbgBauschaden => .kenntnisEintritt
+  | .bgldKatastrophe => .kenntnisVomSchaden
+  | .vbgKatastrophe => .anforderung
+  | .tirKatastrophe => .einsatzende
   | .urlaubVerjaehrt => .urlaubsjahrEnde
   | .kuendigungsentschaedigung => .anspruchErhebbar
   | .teilzeitAnkuendigen => .teilzeitBeginn
@@ -1216,6 +1253,11 @@ def beginn : Zeile → Beginn
   | .wggErsatz => .aufloesungOderKuendigung
   | .avragWiderspruch => .ablehnungUebernahme
   | .glbgBewerbung => .ablehnungBewerbung
+  | .landesBewerbung => .kenntnisAblehnung
+  | .landesKuendigung => .zugangKuendigung
+  | .vbgKuendigung => .kenntnisKuendigung
+  | .vbgDiskriminierung => .kenntnisDiskriminierung
+  | .ooeWasserAusnahme => .zustellung
   | .glbgSexBelaestigung => .belaestigung
   | .glbgBelaestigung => .belaestigung
   | .glbgKuendigung => .zugangKuendigung
@@ -1270,7 +1312,9 @@ inductive Frei
   deriving DecidableEq, Repr
 
 def frei : Zeile → Frei
-  | .ktnPflegekindAntrag | .ktnFerienlagerAnzeige => .offen
+  | .ktnPflegekindAntrag | .ktnFerienlagerAnzeige
+  | .landesBewerbung | .ooeWasserAusnahme | .landesKuendigung | .vbgKuendigung | .vbgDiskriminierung | .bgldKatastrophe | .vbgKatastrophe
+  | .tirKatastrophe => .offen
   | .sbgTageselternBeginn => .offen
   | .landpachtVerlaengerung | .landpachtNachKuendigung | .noeFruehkarenz => .offen
   | .stmkDienstantritt | .stmkDienstpruefung => .offen
@@ -1283,7 +1327,7 @@ def frei : Zeile → Frei
   | .bescheidbeschwerde | .polizeibeschwerde | .einspruchStrafverfuegung | .anonymverfuegung | .organmandat | .vorstellung | .vorlageantrag
   | .finanzamtBeschwerde | .finanzamtVorlage | .kuendigungsanfechtung | .sozialhilfeBeschwerdeBgld => .auchHeiligabend
   | .zahlungsbefehl | .klagebeantwortung | .wiedereinsetzung | .aufkuendigungEinwendungen | .besitzstoerung | .strafurteil
-  | .rekursAusserstreit => .ohneHeiligabend
+  | .rekursAusserstreit | .notwegEntschaedigung => .ohneHeiligabend
   | .kjhtMassnahme | .kjhtMassnahmeBeendet => .ohneHeiligabend
   | .berufung | .rekurs => .ruht
   | .onlineKauf | .ruecktrittUmstaende | .gewaehrleistungWare | .gewaehrleistungImmobilie | .gewaehrleistungSonstige
@@ -1311,6 +1355,17 @@ def frei : Zeile → Frei
   | .karenzVerlaengern => .offen
 
 /-! ## Die Fristen der Zeilen sind die der Fachfunktionen -/
+
+/-- Notweg (§ 14 Satz 1 Notwegegesetz): Bei Rechtskraft am 12. Jänner 2027 rechnet das Modul das Ende mit der Dauer der Tabelle. -/
+theorem dauer_passt_notweg :
+    NWG.Notweg.vierWochenEnde ⟨2027, 1, 12⟩ = .am ((dauer .notwegEntschaedigung).ab ⟨2027, 1, 12⟩).toTag := by decide +kernel
+
+/-- Gerichtspraxis (§§ 3 Abs 1, 14 Abs 1 RPG): Wer nicht antritt, behält die Zulassung nur mit Rechtfertigung und Antritt spätestens
+am zwölften Arbeitstag; die schriftliche Erklärung zur Unterbrechung oder Beendigung braucht zehn Arbeitstage Vorlauf. -/
+theorem gerichtspraxis_rpg :
+    RPG.Dauer.ausserKraft false false .ja true 12 = .nein ∧ RPG.Dauer.ausserKraft false false .ja true 13 = .ja ∧
+    RPG.Dauer.unterbrechungserklaerungEingehalten true 10 = true ∧
+    RPG.Dauer.unterbrechungserklaerungEingehalten true 9 = false := by decide
 
 /-- Führerschein: Nachschulung und zweite Ausbildungsphase rechnen mit der Dauer der Tabelle. -/
 theorem wirkt_fuehrerschein (k : Grundlagen.Fristende.Fristkalender) (a e t : Datum) :
@@ -2423,6 +2478,41 @@ theorem dauer_passt_sbg_tageseltern :
 
 /-- Kinderschutzkonzept Salzburg (§ 80 Abs 4 S. KBBG): Vor 2026 genehmigte Einrichtungen haben bis Ende 2027 Zeit. -/
 theorem sbg_kinderschutzkonzept_bestand : SbgKBBG.Bewilligung.kinderschutzkonzeptBis ⟨2015, 9, 1⟩ true = ⟨2027, 12, 31⟩ := by decide
+
+/-- Bewerbung beim Land Burgenland, Kärnten oder Tirol (§ 32 Abs 1 Bgld. GADG, § 32 Abs 2 K-LGlBG 2022, § 23 Abs 1 Tir. GlBG): Die
+    Fachmodule nennen dieselbe Dauer wie die Zeile. Das Fristende wird dort nicht berechnet. -/
+theorem dauer_passt_landesbewerbung :
+    BgldGlBG.fristFuer .bewerbung = some (.monate (dauer .landesBewerbung).zahl) ∧
+    KtnLGlBG.fristFuer .bewerbung = .monate (dauer .landesBewerbung).zahl ∧
+    TirGlBG.fristFuer .bewerbung = some (.monate (dauer .landesBewerbung).zahl) := by decide +kernel
+
+/-- Kündigung wegen Diskriminierung (§ 32 Abs 4 Bgld. GADG, § 32 Abs 2 Z 2 K-LGlBG, § 23 Abs 4 Tir. GlBG, § 9 Abs 4 Vbg. ADG) und
+    Ersatz in Vorarlberg (§ 7 Abs 7 Vbg. ADG): Die Fachmodule nennen dieselbe Dauer wie die Zeilen. -/
+theorem dauer_passt_landeskuendigung :
+    BgldGlBG.fristFuer .anfechtungKuendigung = some (.tage (dauer .landesKuendigung).zahl) ∧
+    KtnLGlBG.fristFuer .anfechtungKuendigung = .tage (dauer .landesKuendigung).zahl ∧
+    TirGlBG.fristFuer .anfechtungKuendigung = some (.tage (dauer .landesKuendigung).zahl) ∧
+    VbgADG.fristFuer .kuendigung = .monate (dauer .vbgKuendigung).zahl ∧
+    VbgADG.fristFuer .diskriminierung = .monate (dauer .vbgDiskriminierung).zahl := by decide +kernel
+
+/-- Katastrophenhilfe (§ 29 Abs 3 Bgld. KHG, § 25 Abs 4 Vbg. KHG, § 26 Abs 4 Tir. KKMG): Am Ende der Dauer der Zeile ist der Antrag
+    rechtzeitig, am Tag danach nicht mehr. -/
+theorem dauer_passt_katastrophenhilfe :
+    BgldKHG.Entschaedigung.anmeldungRechtzeitig ⟨2027, 1, 30⟩ ((dauer .bgldKatastrophe).ab ⟨2027, 1, 30⟩) = .ja ∧
+    BgldKHG.Entschaedigung.anmeldungRechtzeitig ⟨2027, 1, 30⟩ (((dauer .bgldKatastrophe).ab ⟨2027, 1, 30⟩).plusTage 1) = .nein ∧
+    VbgKHG.Entschaedigung.geltendmachungRechtzeitig ⟨2027, 3, 1⟩ ((dauer .vbgKatastrophe).ab ⟨2027, 3, 1⟩) = .ja ∧
+    VbgKHG.Entschaedigung.geltendmachungRechtzeitig ⟨2027, 3, 1⟩ (((dauer .vbgKatastrophe).ab ⟨2027, 3, 1⟩).plusTage 1) = .nein ∧
+    TirKKMG.Verguetung.antragAchtWochenRechtzeitig ⟨2027, 3, 1⟩ ((dauer .tirKatastrophe).ab ⟨2027, 3, 1⟩) = .ja ∧
+    TirKKMG.Verguetung.antragAchtWochenRechtzeitig ⟨2027, 3, 1⟩ (((dauer .tirKatastrophe).ab ⟨2027, 3, 1⟩).plusTage 1) = .nein := by
+  decide +kernel
+
+/-- Oö. Wasserversorgung (§ 6 Oö. WVG): Vier Wochen nach der Zustellung am 1. Juni 2027 ist der Antrag auf Ausnahme noch
+    rechtzeitig, am Tag danach nicht mehr. -/
+theorem dauer_passt_ooeWasserAusnahme :
+    OoeWVG.Ausnahmen.antragRechtzeitig true ⟨2027, 6, 1⟩ none
+      (Grundlagen.Datum.plusTage ⟨2027, 6, 1⟩ (7 * (dauer .ooeWasserAusnahme).zahl)) = some true ∧
+    OoeWVG.Ausnahmen.antragRechtzeitig true ⟨2027, 6, 1⟩ none
+      (Grundlagen.Datum.plusTage ⟨2027, 6, 1⟩ (7 * (dauer .ooeWasserAusnahme).zahl + 1)) = some false := by decide +kernel
 
 /-- Gemeindedienst Steiermark (§ 2 Abs 1a, § 7 Abs 2, § 9b Abs 3 GVBG): Am Ende der Dauer ist die Rechtfertigung bzw. die Wiederholung
     rechtzeitig und die Strafregisterauskunft noch aktuell, am Tag danach nicht mehr (hier ohne Verschiebung gerechnet; ob das Ende bei
