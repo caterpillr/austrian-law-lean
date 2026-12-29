@@ -478,12 +478,13 @@ Gesetz, das schon einen Kern hat, Paragraph für Paragraph bis zur Vollständigk
     `ErbantrittBindungInventar`, `AussStrG.Erbantrittsverfahren`). Module vorhanden.
 
   **F. Schulden**
-  - [ ] Exekution: Was darf gepfändet werden, wie viel bleibt vom Lohn? §§ 250, 251, 290 bis 291d EO (`EO.Existenzminimum`,
+  - [x] Exekution: Was darf gepfändet werden, wie viel bleibt vom Lohn? §§ 250, 251, 290 bis 291d EO (`EO.Existenzminimum`,
     `Freibetrag291a`, `Unpfaendbar250`). Module vorhanden.
-  - [ ] Zahlungsbefehl bekommen: Was tun? §§ 244, 248 ZPO, Wiedereinsetzung §§ 146 ff (`ZPO.Zahlungsbefehl244`). Module
+  - [x] Zahlungsbefehl bekommen: Was tun? §§ 244, 248 ZPO, Wiedereinsetzung §§ 146 ff (`ZPO.Zahlungsbefehl244`). Module
     vorhanden; Ergänzung der Bilder unter „Zivilprozess“ aus Sicht der beklagten Partei.
-  - [ ] Privatkonkurs: Welcher Weg führt zur Restschuldbefreiung? §§ 183 bis 216 IO (`IO.Schuldenregulierung`, `Abschoepfung`,
+  - [x] Privatkonkurs: Welcher Weg führt zur Restschuldbefreiung? §§ 183 bis 216 IO (`IO.Schuldenregulierung`, `Abschoepfung`,
     `AbschoepfungObliegenheiten`, `Restschuldbefreiung`, `PrivatinsolvenzVerlauf`). Module vorhanden.
+  - Erledigt 2026-12-29 auf `baum-f`: drei Seiten unter `diagramme/schulden.html`, Bericht `reviews/2026-12-29-baum-f.md`.
 
   **G. Pflege und Vorsorge**
   - [ ] Welche Pflegegeldstufe steht mir zu? § 4 BPGG mit Einstufungsverordnung (`BPGG.Einstufung`, `BPGG.Pflegegeld.stufe`).
