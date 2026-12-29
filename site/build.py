@@ -83,6 +83,7 @@ Das Verzeichnis von `--daten` wird bei jedem Lauf neu angelegt. Braucht die Pake
 """
 
 import argparse
+import collections
 import functools
 import datetime
 import html
@@ -105,6 +106,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 import rechtsprechung_seite  # noqa: E402  (Rechtsprechung als Tabelle und Detailseiten)
 import codezeilen  # noqa: E402  (Codezeilen je Sprache)
+import statistik  # noqa: E402  (Zahlen der Seite „Statistik“)
 import laendervertraege  # noqa: E402  (Verträge mit anderen Ländern)
 import uebersicht_beitraege  # noqa: E402  (Beiträge je Gesetz zu den Übersichtsseiten)
 from koerperschaften import (KOERPER_GRUPPEN, koerper_ist_mindestens, koerper_laden, koerper_summen, koerper_zahl,
@@ -272,6 +274,7 @@ MENUE = [
         ]),
         ("Der Lean-Code", [
             ("was-lean-beweist.html", "Was Lean beweist", "Was bewiesen ist, was geprüft wird und was offen bleibt."),
+            ("statistik.html", "Statistik", "Wie viele Sätze, Beispiele und Bestimmungen es gibt und wie bewiesen wird."),
             ("docs/AustrianLawLean.html", "API-Dokumentation", "Alle Definitionen und Sätze zum Nachschlagen."),
             ("leanviz/", "Karte der Sätze", "Welcher Satz auf welchem anderen aufbaut."),
             (REPO, "GitHub", "Quellcode, Issues und Beiträge."),
@@ -317,6 +320,9 @@ DIAGRAMM_SEITEN = [
     ("site/befristung-diagramm.md", "diagramme/befristung.html"),
     ("site/miethoehe-diagramm.md", "diagramme/miethoehe.html"),
     ("site/abloese-diagramm.md", "diagramme/abloese.html"),
+    ("site/schimmel-diagramm.md", "diagramme/schimmel.html"),
+    ("site/nachfolge-diagramm.md", "diagramme/nachfolge.html"),
+    ("site/umbau-diagramm.md", "diagramme/umbau.html"),
     ("site/bescheid-diagramm.md", "diagramme/bescheid.html"),
     ("site/hinterlegung-diagramm.md", "diagramme/hinterlegung.html"),
     ("site/saeumnis-diagramm.md", "diagramme/saeumnis.html"),
@@ -355,6 +361,7 @@ VERWANDTE_SEITEN = [
 # Einzelne Leserseiten (im Menü unter „Projekt“).
 LESER_SEITEN = [
     ("site/was-lean-beweist.md", "was-lean-beweist.html", "was-lean-beweist.html"),
+    ("site/statistik.md", "statistik.html", "statistik.html"),
 ]
 MIT_INHALTSVERZEICHNIS = ("inhalt.html", "gesetze.html", "grundrechte.html", "befunde.html", "spannungen.html", "fehler.html", "ris-abweichungen.html", "fragen.html", "faelle.html",
                           "praxisfaelle.html", "steuern.html", "koerperschaften.html", "richtlinien.html", "pruefungen.html", "ausprobieren.html", "plan.html",
@@ -1933,6 +1940,7 @@ def sortier_schluessel(titel: str) -> tuple:
 # deren Seite. Die Gruppen sind dieselben wie bei den Fällen.
 FRAGEN_ZU_DATEI = {"Wohnungseigentum": "Wohnungseigentum", "Mietrecht": "Miete"}
 FRAGEN_GRUPPE = {
+    "StiftungUmwelthaftung": 4,  # AustrianLawLean/Fragen/StiftungUmwelthaftung.lean (BUHG §§ 2 bis 18, BStFG §§ 8 bis 27)
     "VerfahrenSozialversicherung": 2,  # AustrianLawLean/Fragen/VerfahrenSozialversicherung.lean (ASVG §§ 361 bis 416)
     "KassenGremienAufsicht": 2,  # AustrianLawLean/Fragen/KassenGremienAufsicht.lean (ASVG §§ 418 bis 459i)
     "PensionImHeimUndRegress": 2,  # AustrianLawLean/Fragen/PensionImHeimUndRegress.lean (ASVG §§ 105, 324, 332 bis 336)
@@ -1945,7 +1953,9 @@ FRAGEN_GRUPPE = {
     "Ausgleichszulage": 2,  # AustrianLawLean/Fragen/Ausgleichszulage.lean (ASVG §§ 292 bis 307h)
     "Heilvorkommen": 5,  # AustrianLawLean/Fragen/Heilvorkommen.lean
     "MedienFoerderung": 7,  # AustrianLawLean/Fragen/MedienFoerderung.lean (PubFG, PresseFG, PolWerbG)
+    "MedienZugang": 7,  # AustrianLawLean/Fragen/MedienZugang.lean (FernsehExklG, ZugKG)
     "PatientenEntschaedigungLaender": 2,  # AustrianLawLean/Fragen/PatientenEntschaedigungLaender.lean
+    "PatientenEntschaedigungAnwaltschaften": 2,  # AustrianLawLean/Fragen/PatientenEntschaedigungAnwaltschaften.lean
     "AntidiskriminierungLaender": 2,  # AustrianLawLean/Fragen/AntidiskriminierungLaender.lean (Bgld. GADG, K-LGlBG 2022, ADG Vbg, Tir. GlBG: Entschädigung, Fristen, Beweislast)
     "Berufspruefungen": 7,  # AustrianLawLean/Fragen/Berufspruefungen.lean (NPG, ABAG)
     "DienstleistungBerufe": 7,  # AustrianLawLean/Fragen/DienstleistungBerufe.lean (Vbg. LDBG, Tir. EU-BAG: Fristen der Berufsanerkennung)
@@ -2178,7 +2188,7 @@ FRAGEN_GRUPPE = {
     "Veranstaltungen": 6, "Grundverkehr": 3, "Rettungsdienst": 2, "Nachtschwerarbeit": 2, "Zeugengebuehr": 7, "Volksanwaltschaft": 7, "Kuenstler": 2,
     "Kraftfahrlinien": 6,
     "GrundverkehrAusnahmen": 3, "ZiviltechnikerAusuebung": 5, "TirWFGAlt": 3, "BestattungStmkKtnRest": 1, "TaxiFahrdienst": 6, "NotariatstarifWeitere": 1, "KleingartenFristen": 3, "KleingartenRueckforderung": 3, "BPGGAnspruchsuebergang": 2, "PflegegeldUeberleitung1993": 2, "SozialhilfeKaernten": 2, "Jahresfrist": 2, "JahresfristObergrenze": 2, "VwGGAufwandersatzAllaussagen": 7, "KorruptionAllaussagen": 6, "UnterlassungVerhinderungAllaussagen": 6, "VolksanwaltschaftAllaussagen": 7, "RechnungshofPruefung": 7, "VerbrechensopferAntrag": 6, "Staatsbuergerschaft": 7, "Landtagswahl": 7, "Meldepflicht": 7, "Dienstrecht": 2, "Strafvollzug": 6, "Rechtsberufe": 7, "Gelegenheitsverkehr": 6, "Taxi": 6, "Beamtengehalt": 2, "Beamtenversicherung": 2, "Bauen": 3, "BauenZaunPv": 3, "Kleingarten": 3, "Datenschutz": 7, "Testament": 1, "TestamentZerstoerung": 1, "Notargebuehren": 1, "Notariatstarif": 1, "Teuerungszuschuesse": 2, "Studentenheim": 3, "GrundverkehrDrei": 3, "Arbeitsvertragscheck": 2, "Unionsrecht": 7, "Stufenbau": 7, "Abgabenarten": 5, "Einfuhrabgaben": 5, "Flugabgabe": 5, "Kraftstoff": 5, "Kfzsteuern": 5, "KfzsteuernAllaussagen": 5, "Energieabgaben": 5, "Genussmittelsteuern": 5, "Biersteuer": 5, "Gluecksspielabgaben": 5, "GemischterZweck": 4, "Mietvertragscheck": 3, "Kundgebung": 7, "KennzeichenMiete": 6, "Verjaehrungsfristen": 4, "FahrlaessigeToetung": 6, "ErbeUndStiften": 1, "Koerperverletzung": 6, "Mutterschutz": 1, "Bemessung": 2, "Zulassung": 6, "Pickerl": 6, "Drohnen": 6, "Vermoegen": 3, "Wegzug": 5, "Wertpapiere": 5, "Denkmalschutz": 3, "Volksbegehren": 7, "Bundespraesidentenwahl": 7, "BPraesWahlTag": 7, "Waehlerevidenz": 7, "WaehlerevidenzVerlegung": 7, "Europawahl": 7, "EuropawahlAblauf": 7, "FundUndVerjaehrung": 4, "Adoption": 1, "Unfallversicherung": 2, "Krankenversicherung": 2, "Maut": 6, "Amtshaftung": 7, "Produkthaftung": 4, "Zahlungsdienste": 4, "BankenEinlagen": 4, "Verbrechensopfer": 6, "Gluecksspiel": 6, "Organspende": 1, "Asyl": 7, "Arbeitnehmerschutz": 2, "Oeffnungszeiten": 5, "Basiskonto": 4, "Wehrpflicht": 7, "Informationsfreiheit": 7, "Genossenschaftswohnung": 3, "Schenkung": 1, "Kindergarten": 2, "Kinderbildung": 2, "Hausbesorger": 2, "BundesbahnPensionen": 2, "BundesbahnHinterbliebene": 2, "WienFischfang": 4, "Heimarbeit": 2, "Schlechtwetter": 2, "WienerKindergarten": 2, "WienKindergartenBetrieb": 2, "WohnPflegeheimeWien": 2, "Grundsteuer": 3, "Kfzversicherung": 4, "Tilgung": 6, "Namensrecht": 1, "EingetragenePartnerschaft": 1, "Unterhaltsvorschuss": 1, "Weiterbildung": 2, "Freiwilligendienst": 2, "Freiwilligenorganisation": 2, "Dienstleistungsscheck": 2, "Behinderung": 2, "Behindertenpass": 2, "GlBG": 2, "AVRAG": 2, "Finanzstrafrecht": 5, "Abgabenverfahren": 5, "BeschwerdeGegenSteuerbescheid": 5, "Reisepass": 7, "Jagd": 4, "Pflege": 2, "Pflegegeld": 2, "AutoAbgaben": 6, "Telekom": 4, "Heizkosten": 3, "Energieausweis": 3, "Energiegemeinschaften": 3, "Parteienfinanzierung": 7, "ParteienMeldung": 7, "ParteienSpendenGrenzen": 7, "LandesParteienfoerderung": 7, "Krypto": 5, "Suchtmittel": 6, "ORFBeitrag": 7, "Konsumentenschutz": 4, "KuendigungDauerschuld": 4, "Gewaehrleistung": 4, "Urlaub": 2, "Fischerei": 4, "Waffen": 6, "Strom": 3, "Verband": 5, "Leiharbeit": 2, "Hunde": 6, "HundeLaender": 6, "HundefuehrenNoe": 6, "Sozialhilfe": 2, "WMGZeitreihe": 2, "WMGMindeststandards": 2, "Wohnbaufoerderungsbeitrag": 3, "Aufenthalt": 7, "AuslBGPunkte": 7, "Lohnsteuer": 2, "Absetzbetraege": 2, "Wettbewerb": 5, "Kartellrecht": 5, "Kapitalmarkt": 5, "VersicherungReise": 4, "Zivilprozess": 7, "Urheberrecht": 7, "Gewaltschutz": 6, "Strafprozess": 6, "Schoeffen": 6, "Erwachsenenschutz": 1, "Familie": 1, "KinderbetreuungsgeldAllaussagen": 1, "Gesellschaften": 5, "Gewerbe": 5, "GmbH": 5, "GmbHGruendung": 5, "GleichbehandlungRahmen": 2, "Digitales": 7, "Landesverfassungen": 7, "Freiheit": 7, "FairesVerfahren": 7, "Meinung": 7, "VersammlungUndVerein": 7, "WohnungUndGeheimnis": 7, "FamilieUndEhe": 7, "GlaubeUndBildung": 7, "Kopftuchverbot": 7, "Minderheitenrechte": 7, "EigentumErwerbFreizuegigkeit": 7, "Campingplatz": 3, "CampingplatzWeitere": 3, "CampingplatzVerfahren": 3, "SammlungenPflichten": 6, "LandesAbfall": 4, "CampingplatzKtnNoe": 3, "CampingplatzBgld": 3,  # AustrianLawLean/Fragen/LandesAbfall.lean (Landesrecht: Abfallwirtschaft)
-     "OoeLandesdienstBezuege": 2, "JugendschutzLaender": 2, "JugendschutzAusgehzeiten": 2, "OoeJugendschutzAllaussagen": 2, "Kleingartengesetz": 3, "ElternKindPass": 1, "KinderbildungEinrichtung": 2, "KinderbildungInklusion": 2, "SozialhilfeLaender": 2, "SozialhilfeBurgenland": 2, "SozialhilfeLaender3": 2, "SozialhilfeAnsprueche": 2, "KinderbildungAusnahmen": 2, "KinderbetreuungVorarlberg": 2, "MindestsicherungTirol": 2, "WohnbaufoerderungVier": 3, "Kinderzuschlag": 2, "Altersteilzeitgeld": 2, "PraemienAllaussagen": 5, "Lebensalter": 1, "VersicherungBeendigung": 4, "JugendschutzGrenzminute": 2, "Verkehrsrecht": 6, "AuslegungWortlaut": 7, "WohnbauBestand": 3, "SchlechtwetterVerfahren": 2, "WohnbaufoerderungSalzburg": 3, "WohnbaufoerderungKaernten": 3, "PsychotherapiePatienten": 1, "PsychotherapieAnerkennung": 1, "Gemeindeorgane": 7, "GemeindedienstZeitTeilzeit": 2,
+     "OoeLandesdienstBezuege": 2, "JugendschutzLaender": 2, "JugendschutzAusgehzeiten": 2, "OoeJugendschutzAllaussagen": 2, "Kleingartengesetz": 3, "ElternKindPass": 1, "KinderbildungEinrichtung": 2, "KinderbildungInklusion": 2, "SozialhilfeLaender": 2, "SozialhilfeBurgenland": 2, "SozialhilfeLaender3": 2, "SozialhilfeAnsprueche": 2, "KinderbildungAusnahmen": 2, "KinderbetreuungVorarlberg": 2, "MindestsicherungTirol": 2, "WohnbaufoerderungVier": 3, "Kinderzuschlag": 2, "Altersteilzeitgeld": 2, "PraemienAllaussagen": 5, "Lebensalter": 1, "VersicherungBeendigung": 4, "JugendschutzGrenzminute": 2, "Verkehrsrecht": 6, "AuslegungWortlaut": 7, "WohnbauBestand": 3, "SchlechtwetterVerfahren": 2, "WohnbaufoerderungSalzburg": 3, "WohnbaufoerderungKaernten": 3, "WohnbaufoerderungKaerntenBau": 3, "PsychotherapiePatienten": 1, "PsychotherapieAnerkennung": 1, "Gemeindeorgane": 7, "GemeindedienstZeitTeilzeit": 2,
     "Kinderbetreuungsplatz": 2,  # AustrianLawLean/Fragen/Kinderbetreuungsplatz.lean
     "SozialhilfeSalzburg": 2,  # AustrianLawLean/Fragen/SozialhilfeSalzburg.lean
     "KinderbildungKaernten": 2,  # AustrianLawLean/Fragen/KinderbildungKaernten.lean
@@ -2313,6 +2323,7 @@ FRAGEN_GRUPPE = {
     "ArbeitAmSamstag": 2,  # AustrianLawLean/Fragen/ArbeitAmSamstag.lean (Arbeitsruhegesetz)
     "SonntagsarbeitBranchen": 2,  # AustrianLawLean/Fragen/SonntagsarbeitBranchen.lean (ARG-Verordnung)
     "JagdBurgenlandOrganisation": 4,  # AustrianLawLean/Fragen/JagdBurgenlandOrganisation.lean
+    "JagdBurgenlandWild": 4,  # AustrianLawLean/Fragen/JagdBurgenlandWild.lean
     "KtnGemeindehaushalt": 7,  # AustrianLawLean/Fragen/KtnGemeindehaushalt.lean
     "Leistungsbezug": 2,  # AustrianLawLean/Fragen/Leistungsbezug.lean (ASVG §§ 89 bis 111)
 }
@@ -2653,17 +2664,12 @@ def einstieg(hat_docs: bool, hat_leanviz: bool) -> str:
     return '<div class="wege">' + "".join(gruppe(*g) for g in gruppen) + "</div>"
 
 
-# Zählung der bewiesenen Sätze: dieselbe wie in tools/paper_zahlen.py (auch `private theorem` und `@[simp] theorem`),
-# damit Startseite, die Seite „Was Lean hier beweist“ und das Paper dieselbe Zahl nennen.
-SATZ_RE = re.compile(r"^\s*(?:@\[[^\]]*\]\s*)?(?:(?:private|protected)\s+)*(?:theorem|lemma)\s", re.M)
-
-
-@functools.cache
 def _lean_module_und_saetze() -> tuple[int, int]:
-    """(Zahl der Lean-Module, Zahl der bewiesenen Sätze): `kennzahlen` wird für jede Seite mit der Kennzahl gerufen (je Lauf 24-mal),
-    die rund 3 000 Dateien müssen dafür nur einmal gelesen werden."""
-    lean_dateien = list((ROOT / "AustrianLawLean").rglob("*.lean"))
-    return len(lean_dateien), sum(len(SATZ_RE.findall(f.read_text(encoding="utf-8"))) for f in lean_dateien)
+    """(Zahl der Lean-Module, Zahl der bewiesenen Sätze), für Startseite und Seite „Statistik“ dieselbe Zählung (`tools/statistik.py`,
+    gecacht). `tools/paper_zahlen.py` zählt am Commit des Papers für sich."""
+    mod = statistik.module()
+    arten = statistik.summe("arten", mod)
+    return len(mod), arten["theorem"] + arten["lemma"]
 
 
 @functools.cache
@@ -2806,46 +2812,47 @@ def _zahl(n: int) -> str:
     return f"{n:,}".replace(",", " ")
 
 
-def codezeilen_tabelle() -> list[str]:
-    """Codezeilen je Sprache ohne Leerzeilen und Kommentare (`tools/codezeilen.py`). Bei Lean zählen auch die Kommentarzeilen, weil
-    dort steht, welche Bestimmung der Code wiedergibt."""
-    z = codezeilen.zaehle()
-    return [
-        f"| Zeilen Lean-Code | {_zahl(z['Lean'].code)} |",
-        f"| Kommentarzeilen im Lean-Code (Wortlaut, Fundstellen, Erklärungen, Zweifel) | {_zahl(z['Lean'].kommentar)} |",
-        f"| Zeilen Python-Code (Prüfungen, Werkzeuge, Bau der Webseite) | {_zahl(z['Python'].code)} |",
-        f"| Zeilen TypeScript, JavaScript und Astro (Webseite, Rechner) | {_zahl(z['TypeScript, JavaScript und Astro'].code)} |",
-        f"| Zeilen CSS und Shell | {_zahl(z['CSS'].code + z['Shell'].code)} |",
-    ]
-
-
-def was_lean_beweist_zahlen(praxisfaelle: list[dict], spannung_liste: list[dict], fehler_liste: list[dict]) -> str:
-    """Tabelle für `<!-- WAS_LEAN_BEWEIST_ZAHLEN -->`: Kennzahlen direkt aus den Quellen gezählt."""
-    lean_dateien = list((ROOT / "AustrianLawLean").rglob("*.lean"))
-    satz_re = SATZ_RE
-    beispiel_re = re.compile(r"^\s*example\b", re.M)
-    saetze = beispiele = 0
-    for f in lean_dateien:
-        t = f.read_text(encoding="utf-8")
-        saetze += len(satz_re.findall(t))
-        beispiele += len(beispiel_re.findall(t))
-    stand = stand_gesamt()
-    normen = stand.get("normen", [])
-    gesetze = {(n.get("land"), n["kurz"]) for n in normen}
-    reviews = list((ROOT / "reviews").glob("*.md"))
-    zeilen = [
-        "| | Anzahl |",
-        "|---|---:|",
-        f"| Bewiesene Sätze | {_zahl(saetze)} |",
-        f"| Nachgerechnete Beispiele | {_zahl(beispiele)} |",
-        f"| Zitierte Bestimmungen (aus {_zahl(len(gesetze))} Gesetzen und Verordnungen) | {_zahl(len(normen))} |",
-        f"| Berichte vom Gegenlesen | {_zahl(len(reviews))} |",
-        f"| Nachgerechnete [Praxisfälle](praxisfaelle.html) | {_zahl(len(praxisfaelle))} |",
-        f"| Offene [Spannungen](spannungen.html) | {_zahl(len(spannung_liste))} |",
-        f"| Mutmaßliche [Fehler im Gesetz](fehler.html) | {_zahl(len(fehler_liste))} |",
-        *codezeilen_tabelle(),
-    ]
-    return "\n".join(zeilen)
+def statistik_bloecke(praxisfaelle: list[dict], spannung_liste: list[dict], fehler_liste: list[dict],
+                      befunde_liste: list[dict], pruefungen: list[dict]) -> dict[str, str]:
+    """Die Tabellen der Seite „Statistik“ je Platzhalter `<!-- STATISTIK_… -->`, direkt aus den Quellen gezählt (`tools/statistik.py`)."""
+    mod = statistik.module()
+    arten = statistik.summe("arten", mod)
+    normen = stand_normen()
+    laender = collections.Counter(n.get("land") or "Bund" for n in normen)
+    reviews = len(list((ROOT / "reviews").glob("*.md")))
+    lean_text = "\n".join((ROOT / m.pfad).read_text(encoding="utf-8") for m in mod)
+    eclis = set(re.findall(r"ECLI:AT:[A-Z0-9]+:\d{4}:[A-Z0-9.]*[A-Z0-9]", lean_text))
+    return {
+        "UEBERBLICK": statistik.tabelle("", [
+            ("Bewiesene Sätze", _lean_module_und_saetze()[1]),
+            ("Nachgerechnete Beispiele", arten["example"]),
+            ("Lean-Module (Dateien)", len(mod)),
+            (f"Zitierte Bestimmungen (aus {_zahl(_gesetze_zahl())} Gesetzen und Verordnungen)", len(normen)),
+            ("[Fragen](fragen.html) mit bewiesener Antwort", len(re.findall(r"\*\*Frage:\*\*", lean_text))),
+            ("[Befunde](befunde.html)", len(befunde_liste)),
+            ("Nachgerechnete [Praxisfälle](praxisfaelle.html)", len(praxisfaelle)),
+            ("[Prüfungen](pruefungen.html) von Verträgen und Schreiben", len(pruefungen)),
+            ("[Entscheidungsbäume](diagramme.html) und andere Diagramme", len(list((ROOT / "site" / "dot").glob("*.svg")))),
+            ("Offene [Spannungen](spannungen.html)", len(spannung_liste)),
+            ("Mutmaßliche [Fehler im Gesetz](fehler.html)", len(fehler_liste)),
+            ("Berichte vom Gegenlesen", reviews),
+        ]),
+        "LAENDER": statistik.tabelle("", laender.most_common(), "Bestimmungen"),
+        "DEKLARATIONEN": statistik.deklarationen_md(mod),
+        "ALLGEMEIN": statistik.allgemein_md(mod),
+        "BEWEISE": statistik.beweise_md(mod),
+        "TAKTIKEN": statistik.taktiken_md(mod),
+        "VERMERKE": statistik.tabelle("", [
+            ("Zuordnungen einer Definition oder eines Satzes zu einer Stelle im Gesetz (`@key`)", sum(m.schluessel for m in mod)),
+            ("Stellen, die ein Modul ausdrücklich nicht abbildet (`@nicht-modelliert`)", sum(m.nicht_modelliert for m in mod)),
+            ("Definitionen, die mit ja, nein oder **offen** antworten", sum(m.wertung for m in mod)),
+            ("Zitierte Rechtssätze des OGH (RS-Nummern)", len(set(re.findall(r"\bRS\d{7}\b", lean_text)))),
+            ("Mit ECLI zitierte Entscheidungen österreichischer Gerichte", sum(":RS" not in e for e in eclis)),
+        ]),
+        "SPRACHEN": statistik.sprachen_md(mod, codezeilen.zaehle(ohne=("Lean",))),
+        "GROESSE": statistik.groesse_md(mod),
+        "GESCHICHTE": statistik.geschichte_md(mod, statistik.geschichte(), lambda t: datum_text(datetime.date.fromisoformat(t))),
+    }
 
 
 # Jede Seite als Datensatz für den Bau mit Astro (`web/`, konzepte/astro-umstieg.md). `art` sagt, wer die Seite in Astro baut:
@@ -3755,11 +3762,9 @@ def main() -> None:
         l_text = (ROOT / quelle).read_text(encoding="utf-8")
         l_text = l_text.replace("<!-- KENNZAHLEN -->", kennzahlen())
         l_text = l_text.replace("<!-- STAND -->", rechtsstand())
-        if "<!-- WAS_LEAN_BEWEIST_ZAHLEN -->" in l_text:
-            l_text = l_text.replace(
-                "<!-- WAS_LEAN_BEWEIST_ZAHLEN -->",
-                was_lean_beweist_zahlen(praxisfaelle, spannung_liste, fehler_liste),
-            )
+        if "<!-- STATISTIK_" in l_text:
+            for name, block in statistik_bloecke(praxisfaelle, spannung_liste, fehler_liste, befunde_liste, pruefungen).items():
+                l_text = l_text.replace(f"<!-- STATISTIK_{name} -->", block)
         titel, body = md_zu_html(l_text, toc=True, seite=ausgabe)
         eintragen(titel, aktuell, body=body)
 

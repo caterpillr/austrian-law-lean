@@ -642,6 +642,7 @@ table.richtlinien td code { white-space: nowrap; }
 /* Seiten „Gesetze“ (tools/gesetze_seite.py): Anteilsbalken, Gliederung, Tabellen der Paragraphen */
 .balken { display: block; height: 0.55rem; background: var(--rule); border-radius: 3px; overflow: hidden; margin: 0.35rem 0; max-width: 28rem; }
 .balken i { display: block; height: 100%; min-width: 2px; }
+td .balken.wachstum { width: 10rem; max-width: 100%; margin: 0; }
 p.gz .balken { display: inline-block; width: 12rem; vertical-align: middle; margin: 0 0.4rem 0 0; }
 /* Gliederung eines Gesetzes: links die Hierarchie (eingerückt nach `--t`), rechts Zahl und ein schmaler Fortschrittsbalken */
 .gl { display: grid; grid-template-columns: minmax(0, 1fr) auto 5.5rem; align-items: center; column-gap: .9rem;
