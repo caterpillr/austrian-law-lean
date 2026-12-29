@@ -31,10 +31,10 @@ Zitate (wörtlich aus dem RIS-Text, Fassung 29. 12. 2026):
   `mindestCent` liegen. Die Rechnung `95 · mindest ≤ 100 · verkauf` (Cent, Umsatzsteuer inklusive, § 3 Z 5) ist exakt; das Gesetz
   rundet nicht, und ein Bruchteil eines Cents wird nicht gerundet (Lesart).
 * **Bekanntmachung (§ 5 Abs 1, § 7 Abs 1):** Ohne bekanntgemachten Mindestpreis fehlt der Bezugspunkt des § 7 Abs 1. Das Modell
-  gibt dann `nichtGeregelt` (nie `erlaubt`).
+  gibt dann `offen` (nie `erlaubt`): § 7 Abs 1 knüpft an den festgesetzten Preis, und ob die fehlende Bekanntmachung ihn unwirksam macht, sagt der Text nicht (Lesart).
 * **Monate zurück (§ 7 Abs 3):** „vor mehr als 24 Monaten“ und „länger als sechs Monate zurückliegt“ zählen Kalendermonate zurück
-  (`DatumZurueck.monateZurueck`, das am Monatsende klemmt). Die Beispiele unten liegen nicht am Monatsende; dort (etwa 31. August
-  minus sechs Monate) ist die Grenze eine Zählfrage, und das Modell legt sie nicht fest (Lesart).
+  (`DatumZurueck.monateZurueck`). Fällt der Stichtag auf einen Tag, den der Zielmonat nicht hat (31. August minus sechs Monate),
+  ist ein Tag im Zielmonat `offen`, davor `ja`, danach `nein` (Lesart: gleiche Tagzahl oder Monatsende, § 902 Abs 2 ABGB; das Gesetz sagt nichts).
 * **Ausnahme und Nachweis (§ 7 Abs 3 Satz 2 und Abs 4):** Die Ausnahme berufen kann sich nur, wer die Ankündigung „Lagerabverkauf“
   gemacht hat. Das Vorliegen der Voraussetzungen muss die Letztverkäuferin oder der Letztverkäufer nachweisen (Abs 4). Die Eingabe
   `nachweis` ist `ja`, wenn der Nachweis gelingt, `nein`, wenn er scheitert, und `offen`, wenn er noch nicht geprüft ist.
@@ -44,6 +44,11 @@ Zitate (wörtlich aus dem RIS-Text, Fassung 29. 12. 2026):
 * **Eigene Festsetzungspflicht (§ 7 Abs 3 Satz 3):** `selbstVerpflichtet` ist wahr, wenn die Letztverkäuferin oder der Letztverkäufer
   selbst Verlegerin, Verleger, Importeurin oder Importeur des Buches ist. Dann gilt die Ausnahme nicht.
 
+* **Reichweite (§ 2, § 8):** `preisRegel` und `preisErlaubt` beantworten nur § 7 (Unterschreitung bis 5 % und Lagerabverkauf). Ein
+  Verkauf an Bibliotheken, Hörer, Eigenbedarf oder als Mängelexemplar ist nach den Funktionen des § 8 zu beurteilen; `verboten` heißt
+  dann nur: nicht nach § 7 zulässig. Der Anwendungsbereich des § 2 (deutschsprachige Bücher, E-Books, Musikalien) ist vorausgesetzt,
+  nicht eingegeben; fremdsprachige Bücher sind nicht geregelt.
+
 ## Modell
 
 Die Tatsachen (`lagerabverkaufAngekuendigt`, `selbstVerpflichtet`, `altesRecht`, die Daten, die Beträge) sind Pflichtfelder ohne
@@ -51,7 +56,7 @@ Voreinstellung. Die Wertung `nachweis` hat keine Voreinstellung. Feststehende Au
 Voraussetzung der Ausnahme aus den Tatsachen, ist das Ergebnis `verboten`, auch wenn der Nachweis offen ist.
 
 Die Ergebnisse: `erlaubt` (im Rahmen des § 7 Abs 1 oder durch die Ausnahme des Abs 3 nachgewiesen), `verboten` (weder noch),
-`nichtGeregelt` (kein bekanntgemachter Mindestpreis), `offen` (Nachweis oder altes Recht entscheidet noch).
+`nichtGeregelt` (Vorgängergesetz, Schulbuchaktion), `offen` (Nachweis, altes Recht, fehlende Bekanntmachung oder Monatsende).
 
 ## Geltungsbeginn
 
@@ -97,9 +102,9 @@ inductive Preisergebnis where
   | erlaubt
   /-- Der Preis ist unzulässig: weder die Unterschreitung bis 5 % noch die Ausnahme greift. -/
   | verboten
-  /-- Das Gesetz regelt den Fall nicht: kein bekanntgemachter Mindestpreis. -/
+  /-- Das Gesetz regelt den Fall nicht (Vorgängergesetz, Schulbuchaktion). -/
   | nichtGeregelt
-  /-- Die Antwort hängt an einer offenen Frage (Nachweis, altes Recht). -/
+  /-- Die Antwort hängt an einer offenen Frage (Nachweis, altes Recht, Bekanntmachung, Monatsende). -/
   | offen
   deriving DecidableEq, Repr
 
@@ -135,23 +140,30 @@ structure Lagerfall where
   /-- Nachweis der Voraussetzungen (§ 7 Abs 4): `ja` gelungen, `nein` gescheitert, `offen` noch nicht geprüft. -/
   nachweis : Wertung
 
-/-- Die Zeitbedingungen des § 7 Abs 3 Satz 1: „vor mehr als 24 Monaten“ bekannt gemacht und „länger als sechs Monate“
-    zurückliegende Lieferung (Kalendermonate, `DatumZurueck.monateZurueck`). -/
-def Lagerfall.zeitlich (l : Lagerfall) : Bool :=
-  Datum.lt l.erstBekanntAm (AustrianLawLean.Grundlagen.DatumZurueck.monateZurueck l.heute 24) &&
-    Datum.lt l.lieferung (AustrianLawLean.Grundlagen.DatumZurueck.monateZurueck l.heute 6)
+/-- Ob der Tag `x` mehr als `n` Monate vor `heute` liegt (§ 7 Abs 3: „vor mehr als 24 Monaten“, „länger als sechs Monate“).
+    Hat der Zielmonat den Tag von `heute` nicht (31. August minus sechs Monate), gilt: `x` vor dem ersten Tag des Zielmonats `ja`,
+    im Zielmonat `offen`, danach `nein` (Lesart). -/
+def vorNMonaten (x heute : Datum) (n : Nat) : Wertung :=
+  let g := AustrianLawLean.Grundlagen.DatumZurueck.monateZurueck heute n
+  if heute.tag ≤ Datum.tageImMonat g.jahr g.monat then
+    (if Datum.lt x g then .ja else .nein)
+  else if Datum.lt x ⟨g.jahr, g.monat, 1⟩ then .ja
+  else if Datum.le x g then .offen
+  else .nein
 
-/-- Ob die Ausnahme des § 7 Abs 3 greift. `nein`, wenn eine Tatsache sie ausschließt oder der Nachweis scheitert; `offen`
-    bei altem Recht (§ 13), sonst der Nachweis. Ein feststehender Ausschluss geht vor der offenen Frage. -/
+/-- Ob die Ausnahme des § 7 Abs 3 greift: die Zeitbedingungen (`vorNMonaten`) und die Ankündigung. Ein feststehender Ausschluss
+    (keine Ankündigung, eigene Verpflichtung, Zeitbedingung nicht erfüllt, Nachweis gescheitert) gibt `nein`. Bei altem Recht (§ 13) `offen`. -/
 def Lagerfall.ausnahme (l : Lagerfall) : Wertung :=
-  if (l.zeitlich && l.lagerabverkaufAngekuendigt && !l.selbstVerpflichtet) = false then .nein
+  let z := Wertung.und (vorNMonaten l.erstBekanntAm l.heute 24) (vorNMonaten l.lieferung l.heute 6)
+  if (l.lagerabverkaufAngekuendigt && !l.selbstVerpflichtet) = false then .nein
+  else if z = .nein then .nein
   else if l.nachweis = .nein then .nein
   else if l.altesRecht then .offen
-  else l.nachweis
+  else Wertung.und z l.nachweis
 
-/-- § 7 Abs 1 und 3 zusammen: darf der Verkaufspreis unterschritten werden? Ohne bekanntgemachten Mindestpreis: `nichtGeregelt`. -/
+/-- § 7 Abs 1 und 3 zusammen: darf der Verkaufspreis unterschritten werden? Ohne bekanntgemachten Mindestpreis: `offen`. Nur § 7; die Ausnahmen des § 8 sind gesondert zu prüfen. -/
 def preisRegel (bekannt : Bool) (mindestCent verkaufCent : Nat) (l : Lagerfall) : Preisergebnis :=
-  if bekannt = false then .nichtGeregelt
+  if bekannt = false then .offen
   else if hoechstens5Prozent mindestCent verkaufCent then .erlaubt
   else match l.ausnahme with
     | .ja => .erlaubt
@@ -163,8 +175,8 @@ def bibliothekZulaessig (mindestCent verkaufCent : Nat) : Bool := decide (90 * m
 
 /-- § 8 Abs 1 Z 2: Hörerschein, nur wenn für das Buch ein Hörerscheinpreis festgelegt ist, „im Ausmaß von maximal 20%“, und der
     Hörerschein vorgelegt wird (Tatsache, Vorlage). -/
-def hoererscheinZulaessig (festgelegt vorgelegt : Bool) (mindestCent verkaufCent : Nat) : Bool :=
-  festgelegt && vorgelegt && decide (80 * mindestCent ≤ 100 * verkaufCent)
+def hoererscheinZulaessig (festgelegt vorgelegt eigenbedarf : Bool) (mindestCent verkaufCent : Nat) : Bool :=
+  festgelegt && vorgelegt && eigenbedarf && decide (80 * mindestCent ≤ 100 * verkaufCent)
 
 /-- Empfängerkreis des § 8 Abs 2 (freies Ermessen). -/
 inductive Empfaenger where
@@ -177,7 +189,8 @@ inductive Empfaenger where
   | anderer
   deriving DecidableEq, Repr
 
-/-- § 8 Abs 2: ohne Grenze („nach freiem Ermessen“) für die genannten Kreise und nur für den Eigenbedarf. -/
+/-- § 8 Abs 2: ohne Grenze („nach freiem Ermessen“) für die genannten Kreise und nur für den Eigenbedarf. Lesart: „für deren
+    Eigenbedarf“ gilt für alle Kreise; der Text ließe auch zu, dass nur die Arbeitnehmer gemeint sind. -/
 def freiesErmessenZulaessig (e : Empfaenger) (eigenbedarf : Bool) : Bool :=
   eigenbedarf && (e = .handel || e = .autor)
 
@@ -192,12 +205,12 @@ def geltungsfall (verkaufAm : Datum) (schulbuchaktion : Bool) : Geltung :=
 def preisErlaubt (verkaufAm : Datum) (schulbuchaktion bekannt : Bool) (mindestCent verkaufCent : Nat) (l : Lagerfall) :
     Preisergebnis :=
   match geltungsfall verkaufAm schulbuchaktion with
-  | .gilt => preisRegel bekannt mindestCent verkaufCent l
+  | .gilt => preisRegel bekannt mindestCent verkaufCent { l with heute := verkaufAm }
   | _ => .nichtGeregelt
 
-/-- Ausgewiesen (entfaltet nur die Definition): ohne Bekanntmachung des Mindestpreises gibt es kein `erlaubt` (Lesart, siehe Kopf). -/
-theorem ohne_bekanntmachung_nicht_geregelt (mindestCent verkaufCent : Nat) (l : Lagerfall) :
-    preisRegel false mindestCent verkaufCent l = .nichtGeregelt := rfl
+/-- Ausgewiesen (entfaltet nur die Definition): ohne Bekanntmachung des Mindestpreises ist der Fall `offen`, nie `erlaubt` (Lesart, siehe Kopf). -/
+theorem ohne_bekanntmachung_offen (mindestCent verkaufCent : Nat) (l : Lagerfall) :
+    preisRegel false mindestCent verkaufCent l = .offen := rfl
 
 /-- Die Preisgrenze ist scharf: mit einem Preis, der mehr als 5 % unter dem Mindestpreis liegt, ist der Preis ohne Ausnahme
     nicht erlaubt. -/
@@ -242,7 +255,7 @@ example : (beispielLager ⟨2024, 9, 14⟩ ⟨2026, 3, 14⟩ true false .nein).a
 example : (beispielLager ⟨2024, 9, 14⟩ ⟨2026, 3, 14⟩ true true .ja).ausnahme = .nein := by decide
 
 /-- Beispiel: Bei altem Recht (§ 13) bleibt die Ausnahme offen. Preis 80 Euro bei 100 Euro Mindestpreis: `offen`, nicht `verboten`. -/
-example : preisRegel true 10000 8000 { (beispielLager ⟨2024, 9, 14⟩ ⟨2026, 3, 14⟩ true false .ja) with altesRecht := true } = .offen := by
+example : preisRegel true 10000 8000 { (beispielLager ⟨2020, 1, 1⟩ ⟨2026, 3, 14⟩ true false .ja) with altesRecht := true } = .offen := by
   decide
 
 /-- Beispiel: Preis 80 Euro bei 100 Euro Mindestpreis, Ausnahme scheitert: `verboten`. Mit gelungenem Nachweis: `erlaubt`. -/
@@ -254,9 +267,10 @@ example : bibliothekZulaessig 10000 9000 = true := by decide
 example : bibliothekZulaessig 10000 8999 = false := by decide
 
 /-- Beispiel: Hörerschein ohne festgelegten Hörerscheinpreis: nie; mit Preis und Vorlage 80 Euro bei 100 Euro: ja. -/
-example : hoererscheinZulaessig false true 10000 8000 = false := by decide
-example : hoererscheinZulaessig true true 10000 8000 = true := by decide
-example : hoererscheinZulaessig true true 10000 7999 = false := by decide
+example : hoererscheinZulaessig false true true 10000 8000 = false := by decide
+example : hoererscheinZulaessig true true true 10000 8000 = true := by decide
+example : hoererscheinZulaessig true true true 10000 7999 = false := by decide
+example : hoererscheinZulaessig true true false 10000 8000 = false := by decide
 
 /-- Beispiel: Freies Ermessen nur für Handel und Autoren und nur für den Eigenbedarf. -/
 example : freiesErmessenZulaessig .handel true = true := by decide
@@ -268,5 +282,10 @@ example : freiesErmessenZulaessig .autor false = false := by decide
 example : geltungsfall ⟨2022, 12, 31⟩ false = .nichtGeregelt := by decide
 example : geltungsfall ⟨2023, 1, 1⟩ false = .gilt := by decide
 example : geltungsfall ⟨2024, 6, 1⟩ true = .giltNicht := by decide
+
+/-- Beispiel: Das Monatsende ist `offen`, nicht `nein`. Heute der 31. August 2026, Lieferung am 28. Februar 2026: im Zielmonat, `offen`.
+    Lieferung am 1. März 2026: nach dem Zielmonat, `nein`. -/
+example : ({ (beispielLager ⟨2024, 8, 30⟩ ⟨2026, 2, 28⟩ true false .ja) with heute := ⟨2026, 8, 31⟩ }).ausnahme = .offen := by decide
+example : ({ (beispielLager ⟨2024, 8, 30⟩ ⟨2026, 3, 1⟩ true false .ja) with heute := ⟨2026, 8, 31⟩ }).ausnahme = .nein := by decide
 
 end AustrianLawLean.BPBG

@@ -18,13 +18,13 @@ open AustrianLawLean.WZG
     Lagerabverkauf. Darf sie das?
     **Antwort:** Nein. Der Preis darf höchstens 5 % unter dem Mindestpreis liegen (§ 7 Abs 1 BPBG). 94 Euro sind 6 % darunter. -/
 theorem frage_unterschreitung_94 :
-    preisErlaubt ⟨2026, 1, 1⟩ false true 10000 9400
+    preisErlaubt ⟨2026, 9, 15⟩ false true 10000 9400
       (beispielLager ⟨2026, 1, 1⟩ ⟨2026, 1, 1⟩ false false .nein) = .verboten := by decide
 
 /-- **Frage:** Dasselbe Buch kostet bei der Buchhandlung 95 Euro. Ist das erlaubt?
     **Antwort:** Ja. 95 Euro sind genau 5 % unter 100 Euro; die Grenze des § 7 Abs 1 BPBG ist eingehalten. -/
 theorem frage_unterschreitung_95 :
-    preisErlaubt ⟨2026, 1, 1⟩ false true 10000 9500
+    preisErlaubt ⟨2026, 9, 15⟩ false true 10000 9500
       (beispielLager ⟨2026, 1, 1⟩ ⟨2026, 1, 1⟩ false false .nein) = .erlaubt := by decide
 
 /-- **Frage:** Ein Buch ist seit mehr als 24 Monaten bekannt gemacht und seit mehr als sechs Monaten geliefert. Die Buchhandlung
@@ -33,14 +33,14 @@ theorem frage_unterschreitung_95 :
     **Antwort:** Nein. Die Ausnahme für Lagerware setzt die ausdrückliche Ankündigung als „Lagerabverkauf“ voraus (§ 7 Abs 3
     Satz 2 BPBG). Die Preisbindung gilt dann unverändert. -/
 theorem frage_lagerabverkauf_ohne_ankuendigung :
-    preisErlaubt ⟨2026, 1, 1⟩ false true 10000 8000
+    preisErlaubt ⟨2026, 9, 15⟩ false true 10000 8000
       (beispielLager ⟨2024, 9, 14⟩ ⟨2026, 3, 14⟩ false false .offen) = .verboten := by decide
 
 /-- **Frage:** Die Buchhandlung kündigt den Lagerabverkauf an, das Buch ist seit mehr als 24 Monaten bekannt gemacht und seit mehr als
     sechs Monaten geliefert. Der Nachweis ist noch nicht geprüft. Darf sie das Buch zu 80 Euro verkaufen?
     **Antwort:** Das ist offen, solange der Nachweis nach § 7 Abs 4 BPBG nicht geprüft ist. -/
 theorem frage_lagerabverkauf_offen :
-    preisErlaubt ⟨2026, 1, 1⟩ false true 10000 8000
+    preisErlaubt ⟨2026, 9, 15⟩ false true 10000 8000
       (beispielLager ⟨2024, 9, 14⟩ ⟨2026, 3, 14⟩ true false .offen) = .offen := by decide
 
 /-- **Frage:** Dürfen öffentliche Bibliotheken ein Buch mit Mindestpreis 100 Euro um bis zu 10 % billiger bekommen?
@@ -51,19 +51,19 @@ theorem frage_bibliothek :
 
 /-- **Frage:** Muss eine Website des Bundes, die im Oktober 2019 neu veröffentlicht wurde, barrierefrei sein?
     **Antwort:** Ja. Für Websites, die beim Inkrafttreten noch nicht veröffentlicht waren, gelten die Anforderungen ab dem
-    23. September 2019 (§ 10 Z 1 WZG); die Ausnahmen des § 2 Abs 3 greifen hier nicht. -/
+    23. September 2019 (§ 10 Z 1 WZG); nach den Angaben greift keine Ausnahme des § 2 Abs 3 (Karten, Inhalte Dritter, Kulturerbe, Schulen und unverhältnismäßige Belastung sind verneint). -/
 theorem frage_website_neu :
     (beispielInhalt ⟨2019, 10, 1⟩ ⟨2019, 10, 1⟩).pflicht ⟨2026, 12, 29⟩ = .ja := by decide
 
-/-- **Frage:** Das Archiv einer Behörde mit Dateien, die vor dem 23. September 2019 veröffentlicht und zuletzt im Jahr 2019 geändert
+/-- **Frage:** Das Archiv einer Behörde mit Dateien, die vor dem 23. September 2019 veröffentlicht und zuletzt bis zum 23. September 2019 geändert
     wurden, muss nicht barrierefrei sein, solange die Dateien nicht für laufende Verfahren gebraucht werden.
     **Antwort:** Nein, es muss nicht barrierefrei sein. Das ist eine Ausnahme nach § 2 Abs 3 lit i WZG (Archiv, nach dem 23. September
     2019 nicht mehr geändert). -/
 theorem frage_archiv :
     (({ beispielInhalt ⟨2019, 1, 1⟩ ⟨2019, 9, 1⟩ with archiv := true })).pflicht ⟨2026, 12, 29⟩ = .nein := by decide
 
-/-- **Frage:** Ein Bürger schreibt einer Behörde am 29. Dezember 2026 wegen eines Barrierefreiheitsmangels. Bis wann muss die
-    Behörde antworten?
+/-- **Frage:** Ein Bürger schreibt einer Stelle des Bundes am 29. Dezember 2026 wegen eines Barrierefreiheitsmangels. Bis wann muss die
+    Stelle des Bundes antworten (§ 2 Abs 1 WZG)?
     **Antwort:** Binnen zwei Monaten (§ 4 Abs 3 WZG), also bis 28. Februar 2027. Ob der Tag, weil er ein Sonntag ist, auf den 1. März
     rückt, regelt das Gesetz nicht; das ist offen. Eine Antwort am 28. Februar 2027 ist rechtzeitig. -/
 theorem frage_antwortfrist :
