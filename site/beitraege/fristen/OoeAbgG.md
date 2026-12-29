@@ -1,0 +1,2 @@
+### Steuer
+| Oberösterreich: selbst zu berechnende Landes- oder Gemeindeabgabe zahlen (vorsätzlich versäumt ist das strafbar, außer Sie geben der Abgabenbehörde die Höhe bis dahin bekannt) | 5 Tage | Fälligkeit der Abgabe | nicht sicher, früher handeln | Verwaltungsstrafe bis 5.000 Euro möglich | [§ 12 Oö. AbgG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40010137/LOO40010137.html) · [Modell](AustrianLawLean/OoeAbgG/Strafen.lean) |

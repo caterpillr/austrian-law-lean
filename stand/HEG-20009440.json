@@ -1,0 +1,72 @@
+{
+  "gesetzesnummer": "20009440",
+  "normen": [
+    {
+      "kurz": "HEG",
+      "gesetzesnummer": "20009440",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40190437",
+      "hash": "sha256:736f312207ddfe3f51e6b93851fb9d9e9806bbd1debee9e84cfdbaacefb9ae53",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/HEG/Entschaedigung.lean"
+      ]
+    },
+    {
+      "kurz": "HEG",
+      "gesetzesnummer": "20009440",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40178391",
+      "hash": "sha256:f8ae3cc82735f05007e99c4b83e9949071527a68c597019ce1a824acda5e683e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/HEG/Entschaedigung.lean"
+      ]
+    },
+    {
+      "kurz": "HEG",
+      "gesetzesnummer": "20009440",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR40178406",
+      "hash": "sha256:034e99ae974c8154461a4e110c44bb9402eaae9bf51cfae950872712b07370cb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/HEG/Entschaedigung.lean",
+        "AustrianLawLean/Fragen/HaftungBesondereGesetzeRest.lean"
+      ]
+    },
+    {
+      "kurz": "HEG",
+      "gesetzesnummer": "20009440",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "NOR40178414",
+      "hash": "sha256:30f18ec016dd5ab4fc4952c5e0f3499f3d3cb8b1b758e2f06360badf073fee0a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/HEG/Entschaedigung.lean"
+      ]
+    },
+    {
+      "kurz": "HEG",
+      "gesetzesnummer": "20009440",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "NOR40178425",
+      "hash": "sha256:7fe79c8dcd3f8f78248dde1fe30c9eb4f4b73b8734f3dbf70292ad4222537039",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/HEG/Entschaedigung.lean",
+        "AustrianLawLean/Fragen/HaftungBesondereGesetzeRest.lean"
+      ]
+    }
+  ]
+}

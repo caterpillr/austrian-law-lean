@@ -1,0 +1,105 @@
+{
+  "land": "Steiermark",
+  "gesetzesnummer": "20001769",
+  "normen": [
+    {
+      "kurz": "StBSpG-DVO 2023",
+      "gesetzesnummer": "20001769",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LST40031398",
+      "hash": "sha256:2322a041a43ccf25e3d251ea9d8a1e8334fe586b9208fd8e3ac57277cc650e32",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StBSpGDVO/Nachweise.lean"
+      ]
+    },
+    {
+      "kurz": "StBSpG-DVO 2023",
+      "gesetzesnummer": "20001769",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LST40031403",
+      "hash": "sha256:8d9d0b54241a8f83deb8362559ec40d23177c3c833dfc78e8c80518cad10f515",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StBSpGDVO/Ausbildung.lean"
+      ]
+    },
+    {
+      "kurz": "StBSpG-DVO 2023",
+      "gesetzesnummer": "20001769",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LST40031404",
+      "hash": "sha256:58f764157a8025b55d46b8fef5bf681e5790cfed08492bf686a0951526bbae6d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StBSpGDVO/Ausbildung.lean"
+      ]
+    },
+    {
+      "kurz": "StBSpG-DVO 2023",
+      "gesetzesnummer": "20001769",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LST40031408",
+      "hash": "sha256:3922b25394287308a086218a70a012ff4adaa151bef8039445b838ed036bc036",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StBSpGDVO/Ausbildung.lean"
+      ]
+    },
+    {
+      "kurz": "StBSpG-DVO 2023",
+      "gesetzesnummer": "20001769",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "42",
+      "dokumentnummer": "LST40031438",
+      "hash": "sha256:470e6ac1dc6f5a424229e3b64a4205d0d07e8dfa3e14da2d558bf7bfdfb8c212",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StBSpGDVO/Nachweise.lean"
+      ]
+    },
+    {
+      "kurz": "StBSpG-DVO 2023",
+      "gesetzesnummer": "20001769",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "43",
+      "dokumentnummer": "LST40031439",
+      "hash": "sha256:0a5c3e6968e18ec49a1a0633c59c0959e033b60cdb630fc3e187db4f8e0d3d5d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StBSpGDVO/Nachweise.lean"
+      ]
+    },
+    {
+      "kurz": "StBSpG-DVO 2023",
+      "gesetzesnummer": "20001769",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "45",
+      "dokumentnummer": "LST40031441",
+      "hash": "sha256:71a73a145cdb907568bc6b323e3144c13252da747709152a1396ec65b26ac2ff",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StBSpGDVO/Ausbildung.lean",
+        "AustrianLawLean/StBSpGDVO/Nachweise.lean"
+      ]
+    }
+  ]
+}

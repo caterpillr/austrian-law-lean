@@ -68,7 +68,7 @@ Die Schlussbestimmungen des eigenen Gesetzes nach Befristungen, Außerkrafttrete
   Text (andere Formel, Verfahren), braucht es Äquivalenzsatz oder Vergleichsbeispiele. Gleichartige Verordnungen als
   Schema und Instanzen (A 3.2 „Gruppen“).
 * **Abwandlung durch andere Gesetze:** Vor dem Modellieren suchen, ob ein anderes Gesetz den Paragraphen ändert („§ N ASVG ist
-  so anzuwenden, dass …“; etwa § 7 APG für Jahrgänge ab 1955). Sonst rechnet das Modell für viele Personen falsch.
+  so anzuwenden, dass …“; etwa § 7 APG für Jahrgänge ab 1955). Sonst rechnet das Modell für viele Personen falsch. Auch Gesetze suchen, die an den Paragraphen Rechtsfolgen knüpfen (‚in den Fällen des § N‘, etwa § 68 ASGG zu § 362 ASVG).
 
 **Fristen (A 3.2)**
 
@@ -160,7 +160,8 @@ Die Schlussbestimmungen des eigenen Gesetzes nach Befristungen, Außerkrafttrete
   (Form: A 3 „Übersichtsseiten mitziehen“; Vorlage zum Kopieren: `UrhG.md`/`.json` unter `fristen`, dazu
   `Alltagsfristen/UrhG.lean`). Erst nach `integrieren.py` (die Dokumente müssen in `stand/` stehen)
   `python3 verify/test_uebersicht_beitraege.py --summen` für die Prüfsummen, dann ohne Schalter prüfen.
-  Beitragsdateien enthalten nur Datenzeilen, keinen Tabellenkopf.
+  Beitragsdateien enthalten nur Datenzeilen, keinen Tabellenkopf. Fristen-Beiträge brauchen die genaue ###-Unterüberschrift mit Tabelle; ‚Ab wann‘ hat je
+  `Beginn`-Wert festen Wortlaut. Nach jeder Textänderung an einem Beitrag die Prüfsumme nachziehen.
   Links ab Wurzel; Fragenseiten-Namen aus der ganzen Überschrift.
 * Neues Gesetz: Gesetzesseite (`site/gesetze/liste.json`, `gesetze_gliederung.py abholen`, A 3 „Gesetzesseiten“) und
   `THEMA_GESETZ` in `site/build.py`. Neue ZPO- oder StPO-Module ändern die Verweisdiagramme (A 3d, 3.3).
