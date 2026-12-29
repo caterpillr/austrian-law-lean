@@ -309,6 +309,11 @@ def selbsttest() -> list[str]:
             ("Überschrift fehlt", lauf(kopf="## B"))):
         if not ergebnis:
             f.append(f"Selbsttest: {was} nicht erkannt")
+    alter = "## A\n\n| Alter | b |\n|---|---|\n| 30 | x |\n| 50 | y |\n| 65 | z |\n"
+    for a, folge in ((29, "29 30 50 65"), (50, "30 50 50 65"), (70, "30 50 65 70")):
+        t = ub.zusammen(alter, [("T.md", f"## A\n| {a} | neu |\n")], "altersgrenzen")
+        if re.findall(r"^\| (\d+) ", t, re.M) != folge.split() or (a == 50 and t.index("| 50 | y") > t.index("| 50 | neu")):
+            f.append(f"Selbsttest: Alter {a} falsch eingereiht")
     return f
 
 

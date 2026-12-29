@@ -101,6 +101,12 @@ def anker(kopf: str) -> str:
     return re.sub(r"[-\s]+", "-", s)
 
 
+def _alter(zeile: str) -> int:
+    """Alter in der ersten Spalte, -1 bei Tabellenkopf und Zeilen ohne Zahl."""
+    m = re.match(r"\|\s*(\d+)\s*\|", zeile)
+    return int(m.group(1)) if m else -1
+
+
 def zusammen(text: str, beitraege: list[tuple[str, str]], seite: str = "") -> str:
     """Seitentext mit den Beiträgen [(Dateiname, Text)]. Ohne Beiträge unverändert."""
     if not beitraege:
@@ -114,6 +120,9 @@ def zusammen(text: str, beitraege: list[tuple[str, str]], seite: str = "") -> st
                     zeilen.pop()
                 zeilen += ["", NEU, "", ""]
             i = _stelle(zeilen, kopf, art)
+            if seite == "altersgrenzen" and art == "tabelle":   # nach dem Alter einreihen, hinter Gleichaltrige
+                while _alter(zeilen[i - 1]) > _alter(block[0]) >= 0:
+                    i -= 1
             vor = [""] if art == "liste" and i and zeilen[i - 1].startswith("#") else []
             zeilen[i:i] = vor + block
             if art == "tabelle":

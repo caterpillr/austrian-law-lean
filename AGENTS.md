@@ -624,7 +624,7 @@ prüfbar und aussagekräftig** ist:
      Beiträge zu verschiedenen Gesetzen nie dieselben Zeilen (`<seite>` ist `fristen`, `meldepflichten`, `altersgrenzen`,
      `aufbewahrung`, `betraege` oder `befunde`; `<Ordner>` das Modulverzeichnis, für Fristen `Alltagsfristen`):
      * `site/beitraege/<seite>/<Gesetz>.md`: eine Zeile mit der Überschrift der Seite (`### Steuer`), darunter die Tabellenzeilen
-       oder Listenpunkte. Der Seitenbau hängt sie an die erste Tabelle bzw. letzte Liste des Abschnitts an und zählt die
+       oder Listenpunkte. Der Seitenbau hängt sie an die erste Tabelle bzw. letzte Liste des Abschnitts an (Altersgrenzen: nach dem Alter eingereiht) und zählt die
        Sprungleiste hoch (`tools/uebersicht_beitraege.py`); eingecheckt wird nichts Erzeugtes. Eine neue Überschrift, ein neuer
        Abschnitt oder der Fließtext am Seitenanfang gehören weiter in `site/<seite>.md`.
      * `AustrianLawLean/<Ordner>/<Gesetz>.lean` (außer bei `befunde`): eigener Namensraum mit `inductive Zeile` und den
