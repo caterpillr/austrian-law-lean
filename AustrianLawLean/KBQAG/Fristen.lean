@@ -14,13 +14,13 @@ Dienstleistung (§ 16a Abs 1 und 2) und die Entscheidung über die Überprüfung
 Gerechnet wird nach den Fassungen laut RIS (Stand 29. Dezember 2026). Die Fristen haben in allen Fassungen, die im Zwischenspeicher
 des RIS vorliegen, denselben Wortlaut gehabt (gelesen, nicht nur verglichen):
 
-* § 12 Abs 1 und 2 (Verfahrensvorschriften für die Anerkennung): seit 1. März 2009 (`LKT40005316`, bis 30. Oktober 2020) und seit
+* § 12 Abs 1 und 2 (Verfahrensvorschriften für die Anerkennung): seit 1. März 2009 (bis 30. Oktober 2020) und seit
   31. Oktober 2020 (`LKT40015068`); beide Fassungen: „längstens innerhalb eines Monats“ und „innerhalb von vier Monaten“.
-* § 12a Abs 1, 2, 3, 5 und 6 (Europäischer Berufsausweis-Niederlassung): seit 18. Jänner 2016 (`LKT40010608`); die Fassung seit
+* § 12a Abs 1, 2, 3, 5 und 6 (Europäischer Berufsausweis-Niederlassung): seit 18. Jänner 2016 (im RIS nachgelesen); die Fassung seit
   1. Dezember 2018 (`LKT40012573`) hat dieselben Fristen.
-* § 16a Abs 1 und 2 (Europäischer Berufsausweis-Dienstleistung): seit 18. Jänner 2016 (`LKT40010613`); die Fassung seit
+* § 16a Abs 1 und 2 (Europäischer Berufsausweis-Dienstleistung): seit 18. Jänner 2016 (im RIS nachgelesen); die Fassung seit
   1. Dezember 2018 (`LKT40012574`) hat dieselben Fristen.
-* § 16 Abs 3 (Überprüfung der Berufsqualifikation): seit 18. Jänner 2016 (`LKT40010612`). Die Fassung vom 1. März 2009 (`LKT40005320`)
+* § 16 Abs 3 (Überprüfung der Berufsqualifikation): seit 18. Jänner 2016 (`LKT40010612`). Die Fassung vom 1. März 2009
   ist nicht gelesen; für Verfahren davor gibt es keine Antwort (`none`).
 
 Vor dem jeweiligen Stichtag antwortet die Funktion mit `none`. Die Stichtage stehen in den Funktionen (`inkraft…`).
@@ -93,13 +93,13 @@ open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Berufsanerkennung
 
-/-- Fassung des § 12 Abs 1 und 2 seit dem 1. März 2009; der Wortlaut ist bis heute gleich (RIS, `LKT40005316`, `LKT40015068`). -/
+/-- Fassung des § 12 Abs 1 und 2 seit dem 1. März 2009; der Wortlaut ist bis heute gleich (RIS, `LKT40015068`). -/
 def inkraftAnerkennung : Datum := ⟨2009, 3, 1⟩
 
-/-- Fassung des § 12a seit dem 18. Jänner 2016; die Fristen sind bis heute gleich (`LKT40010608`, `LKT40012573`). -/
+/-- Fassung des § 12a seit dem 18. Jänner 2016; die Fristen sind bis heute gleich (im RIS nachgelesen). -/
 def inkraftAusweisNiederlassung : Datum := ⟨2016, 1, 18⟩
 
-/-- Fassung des § 16a seit dem 18. Jänner 2016; die Fristen sind bis heute gleich (`LKT40010613`, `LKT40012574`). -/
+/-- Fassung des § 16a seit dem 18. Jänner 2016; die Fristen sind bis heute gleich (im RIS nachgelesen). -/
 def inkraftAusweisDienstleistung : Datum := ⟨2016, 1, 18⟩
 
 /-- Fassung des § 16 seit dem 18. Jänner 2016 (`LKT40010612`); die Fassung 2009 ist nicht gelesen. -/
