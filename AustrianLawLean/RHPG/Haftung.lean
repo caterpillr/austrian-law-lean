@@ -337,7 +337,8 @@ example : verjaehrungsEnde (argKalender .offen) (.kenntnis ⟨2022, 4, 18⟩) �
 
 example : verjaehrungsWertung argKalender (.todUnterhaltsberechtigt ⟨2021, 5, 31⟩) ⟨2021, 6, 1⟩ ⟨2022, 1, 1⟩ = .offen := by decide +kernel
 
-/-- Die dreißig Jahre ab dem Unfall sind eine Höchstfrist (hier Montag, 1. Jänner 2029, Feiertag: 2. Jänner 2029). -/
+/-- Die dreißig Jahre ab dem Unfall sind eine Höchstfrist (hier 1. Jänner 2029; mit den 40 Tagen des Frühjahrs 2020
+    Samstag, 10. Februar, verschoben auf Montag, 12. Februar 2029). -/
 theorem dreissig_jahre_hoechstfrist :
     (verjaehrungsEnde argKalender (.kenntnis ⟨2040, 1, 1⟩) ⟨1999, 1, 1⟩).frueh = (Datum.toTag ⟨2029, 2, 12⟩) := by
   decide
