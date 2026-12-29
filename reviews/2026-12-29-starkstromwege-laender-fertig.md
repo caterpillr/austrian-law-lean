@@ -16,7 +16,20 @@ Jeder Fund wurde gegen Code und Gesetzestext geprüft und behoben oder unter „
 * B: 1.1 bis 1.6, 1.8 und 1.9 im Code behoben; 1.7 Frage umgestellt; 2.1 und 2.2 berichtigt; Klassen 3 und 4 in
   Docstrings, Fragen und „Nicht modelliert“ nachgezogen.
 
-Die Korrekturen selbst wurden nicht noch einmal fremd geprüft; sie bauen und bestehen das Gate.
+Ein dritter frischer Agent hat danach die Korrekturen und drei Zeilen des Prüfblatts stichprobenartig geprüft (nicht die
+Diffs von `Gesetze`, `Geltung`, `Vorarbeiten` und `Fragen`, keine Rechtsprechung). Funde und Erledigung:
+
+| Fund | Erledigung |
+|---|---|
+| Burgenland: sicher rechtzeitiges offenes Ansuchen ergab `offen` | behoben, Beispiel |
+| Steiermark: nach dem Höchstjahr `offen` statt `erloschen` | behoben, Beispiel |
+| Verspätetes Ansuchen mit Bescheid blieb auch nach dem bewilligten Ende `offen` | behoben, Beispiel |
+| Vorarlberg: verspätet anhängige Streitfrage hob die Frist auf | Eingabe verlangt jetzt Rechtzeitigkeit |
+| Vorarlberg: offenes Verlängerungsansuchen bei Unterbrechung nicht darstellbar | Eingabe `ansuchenOffen`, Beispiel |
+| Vorarlberg: über sechs Monate bewilligte Frist blieb ewig `offen` | nach sechs Monaten `nein` |
+| Bund § 22 und Vbg § 7 Abs 6 als „ohne Wirkung“ geführt | unter „Nicht modelliert“ genannt |
+
+Diese letzten Korrekturen sind nicht mehr fremd geprüft; sie bauen und bestehen das Gate.
 
 ## Review A
 

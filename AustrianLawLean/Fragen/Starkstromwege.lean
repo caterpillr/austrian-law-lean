@@ -56,11 +56,11 @@ theorem frage_bgld_erloschen :
 
 /-- **Frage:** Eine Vorarlberger Leitung steht seit 10. Jänner 2024 still, die Behörde hat nie festgestellt, ob das
     begründet ist. Ist die Bewilligung am 12. Jänner 2027 erloschen?
-    **Antwort:** Ja, sofern keine Verlängerung erteilt wurde: In Vorarlberg genügt eine Unterbrechung von mehr als drei
+    **Antwort:** Ja, sofern keine Verlängerung erteilt oder rechtzeitig beantragt wurde: In Vorarlberg genügt eine Unterbrechung von mehr als drei
     Jahren (§ 10 Abs 1 lit e). Nach dem Bundesgesetz braucht es die Feststellung der Behörde. -/
 theorem frage_vbg_unterbrechung :
-    unterbrechungErloschen .vbg beispielAnker ⟨2027, 1, 12⟩ none .nein none = some .ja ∧
-      unterbrechungErloschen .bund beispielAnker ⟨2027, 1, 12⟩ none .nein none = some .nein := by
+    unterbrechungErloschen .vbg beispielAnker ⟨2027, 1, 12⟩ none .nein none .nein = some .ja ∧
+      unterbrechungErloschen .bund beispielAnker ⟨2027, 1, 12⟩ none .nein none .nein = some .nein := by
   decide
 
 /-- **Frage:** Die steirische Behörde hat die Frist für den Baubeginn (10. Jänner 2027) rechtzeitig angesucht um zwei Jahre
