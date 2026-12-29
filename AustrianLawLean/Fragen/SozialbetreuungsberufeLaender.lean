@@ -23,8 +23,7 @@ theorem frage_noe_fach_mit_18 :
 
 /-- **Frage (Niederösterreich):** Ist eine Person nicht vertrauenswürdig, deren Verurteilung zu mehr als einem Jahr
     Freiheitsstrafe getilgt ist?
-    **Antwort:** Nein. Nach § 18 Abs 4 NÖ SBBG 2007 bleibt die Verurteilung nur, solange sie nicht getilgt ist; ist
-    sie getilgt, fehlt Z 1 und die Person gilt nicht als nicht vertrauenswürdig. -/
+    **Antwort:** Nein. Nach § 18 Abs 4 Z 1 NÖ SBBG 2007 ist nicht vertrauenswürdig, wer wegen einer vorsätzlichen Tat zu mehr als einem Jahr Freiheitsstrafe verurteilt wurde, solange die Verurteilung nicht getilgt ist. Ist sie getilgt, fehlt diese Voraussetzung, und das Modell gibt deshalb nein. -/
 theorem frage_noe_getilgt :
     AustrianLawLean.NOeSBG.nichtVertrauenswuerdig ⟨true, true, true⟩ .ja = .nein := by decide
 
@@ -43,8 +42,7 @@ theorem frage_sbg_fortbildung :
 
 /-- **Frage (Salzburg):** Reicht in Salzburg für die Fach-Sozialbetreuerin das Alter von 18 Jahren?
     **Antwort:** Ja, für das Alter. Das Mindestalter beträgt in Salzburg seit 22. Juli 2025 einheitlich 18 Jahre
-    (§ 23 Abs 2). Ob die Bezeichnung zulässig ist, entscheidet das Alter nicht allein: Der Qualifikationsnachweis und
-    die gesundheitliche Eignung verlangt das Gesetz ebenfalls (§ 23 Abs 1); ohne diese Eingaben bleibt es offen. -/
+    (§ 23 Abs 2). Ob die Bezeichnung zulässig ist, entscheidet das Alter nicht allein: Qualifikationsnachweis, gesundheitliche Eignung und Vertrauenswürdigkeit verlangt das Gesetz ebenfalls (§ 23 Abs 1 Z 2 und 3); ohne diese Eingaben bleibt es offen. -/
 theorem frage_sbg_alter_18 :
     AustrianLawLean.SbgSBG.altersErfuellt .fach ⟨2008, 3, 1⟩ ⟨2026, 3, 1⟩ = .ja := by decide
 

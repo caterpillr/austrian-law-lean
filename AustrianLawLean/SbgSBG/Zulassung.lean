@@ -1,5 +1,4 @@
-import AustrianLawLean.Grundlagen.Datum
-import AustrianLawLean.Grundlagen.Vollendung
+import AustrianLawLean.Grundlagen.Lebensalter
 import AustrianLawLean.Grundlagen.Wertung
 
 /-!
@@ -23,24 +22,27 @@ Keine Rechtsauskunft. Siehe README.
 
 ## Geltungsbeginn
 
-Die Funktionen für Mindestalter, Berufsbezeichnung und Ausbildung rechnen nur für Stichtage ab dem 22. Juli 2025; davor
-steht `offen`. Die Fortbildung (§ 22) gilt seit dem Inkrafttreten am 1. März 2009 unverändert und ist ab dort gerechnet.
+Die Funktionen mit Datum (`altersErfuellt`, `darfFuehren`) rechnen nur ab dem 22. Juli 2025; davor steht `offen`. Die
+Ausbildungstabellen haben kein Datum: sie stammen aus der Fassung seit 22. Juli 2025 (§ 16, LSB40029456) bzw. aus der
+Fassung seit 1. März 2009 (§§ 17, 18). Die Fortbildung (§ 22) gilt seit dem Inkrafttreten am 1. März 2009 unverändert
+und ist ab dort gerechnet.
 
 ## Befunde
 
 * **Mindestalter einheitlich 18 (§ 23 Abs 2):** Die Heimhelferin, die Fach- und die Diplom-Sozialbetreuerin brauchen
-  dasselbe Alter. Das unterscheidet Salzburg von Niederösterreich (19 und 20 Jahre) (`mindestalter_einheitlich`).
-  Maßgeblich ist die Fassung seit dem 22. Juli 2025; die Vorfassung ist hier nicht gerechnet.
-* **Ob das Lebensjahr am Geburtstag oder mit Ablauf des Vortags vollendet ist,** gibt der Text nicht vor (VwGH 95/08/0240
-  und 84/03/0354). Am Vortag des 18. Geburtstags ist das Ergebnis deshalb `offen` (`altersErfuellt`).
+  dasselbe Alter. Das unterscheidet Salzburg von Niederösterreich (19 und 20 Jahre); der Satz `mindestalter_einheitlich`
+  beweist das nur für dieses Modell. Maßgeblich ist die Fassung seit dem 22. Juli 2025; die Vorfassung ist hier nicht gerechnet.
+* **Vollendung des Lebensjahrs:** Für einen Stichtag ist das Lebensjahr am Geburtstag vollendet, am Vortag noch nicht;
+  beide VwGH-Entscheidungen (95/08/0240, 84/03/0354) führen für einen Tag zu diesem Ergebnis (`altersErfuellt`, Vortag: nein).
 * **Vorbestraft ist nicht von selbst untauglich:** § 23 Abs 5 verlangt beide Teile („und“). Wie in Niederösterreich
   gibt `nichtVertrauenswuerdig` ohne feste Verurteilung `nein` und sonst die Prognose.
-* **Eine Bedingung ist keine Erlaubnis:** § 23 Abs 1 nennt drei Bedingungen für die Führung der Bezeichnung. `darfFuehren`
-  gibt deshalb nie `ja` (`darfFuehren_nie_ja`).
+* **Berechtigung mit Lesart offen:** § 23 Abs 1 sagt „sind Personen berechtigt, die …“. Der Wortlaut kann so gelesen
+  werden, dass die drei Bedingungen hinreichen; dann wäre `ja` richtig, außer bei einer Untersagung nach § 24. Das Modell
+  entscheidet diese Lesart nicht und gibt `offen` (`darfFuehren_nie_ja`).
 * **Keine Alltagsbegleiterin:** Salzburg kennt die Soziale Alltagsbegleiterin nicht (§ 2); sie steht nur im NÖ-Gesetz.
-* **Strafe höher als in Niederösterreich für die Bezeichnung:** § 26 Abs 1 bis 10 000 € für beide Taten (Z 1 Führen
-  ohne Berechtigung, Z 2 Ausbildung ohne Berechtigung); in Niederösterreich sind es für die Bezeichnung 5 000 €
-  (`strafe_gleich`).
+* **Höhere Strafe als in Niederösterreich für das Führen:** § 26 Abs 1 bis 10 000 € für beide Taten (Z 1 Führen ohne
+  Berechtigung, Z 2 Ausbildung ohne Berechtigung); in Niederösterreich sind es für das Führen trotz Untersagung oder bei
+  Verwechslungsgefahr 5 000 €. Der Satz `strafe_gleich` gilt nur für dieses Modell.
 
 ## Rechtsprechung
 
@@ -52,12 +54,15 @@ steht `offen`. Die Fortbildung (§ 22) gilt seit dem Inkrafttreten am 1. März 2
 
 * § 2 (Berufsbezeichnungen, Schwerpunkte, nur als Stufen modelliert), §§ 3 bis 14 (Berufsbilder, Tätigkeitsbereiche,
   Berufspflichten, Verschwiegenheit und Geschenkannahme nach §§ 4 und 5).
-* § 15 und § 19 (gleichwertige Ausbildungen, Ausbildungsnachweise nach den Vorschriften anderer Länder).
+* § 15 Abs 3 (Modul Basisversorgung und Pflegeassistenzausbildung als Bestandteil der Ausbildung; wirkt über die
+  Eingabe `qualifikation`).
+* § 16 Abs 3 (120 Stunden ambulant, 80 stationär), §§ 17 und 18 (Mindestjahre der Ausbildung; Klausur und mündliche
+  Prüfung in § 18 Abs 1).
+* § 19 (gleichwertige Ausbildungen nach den Vorschriften anderer Länder).
 * § 20 (Anerkennung ausländischer Ausbildungen): nur ein Verweis auf das BQ-AnerG; Verfahren nicht modelliert.
 * § 21 (Ausbildungseinrichtungen und Leitungsjahre), § 23 Abs 4 (Nachweis durch ärztliches Zeugnis, Unionsbürger),
-  § 24 (Untersagung mit Nachweisfrist), § 25 (Dienstgeberpflichten).
-* § 30 (Übergangsbestimmungen für Altausbildungen; Heimhelferin, Behindertenpädagogin, Familienhelferin): eigene
-  Fassung, Verfahren nicht modelliert. Ihre Berufsbezeichnungsrechte sind nicht Gegenstand dieses Moduls.
+  § 23 Abs 6 (im Ausland zulässige Bezeichnungen), § 24 (Untersagung mit Nachweisfrist), § 25 (Dienstgeberpflichten).
+* § 26 Abs 1 (Vorrang gerichtlicher Strafbarkeit) und § 26 Abs 2 (Versuch ist strafbar).
 * § 27 (Verweisungen auf GuKG und GuK-BAV in den jeweiligen Fassungen).
 * Anlage 1 (im RIS-Text leer, nichts zu rechnen).
 * Die Nachweise sind nur als Eingabe (Ausbildung, gesundheitliche Eignung) erfasst; die Dreimonatsfrist fehlt.
@@ -139,14 +144,11 @@ theorem diplom_a_module_decken_theorie : summe modulDiplomA = theorieUE .diplom 
 
 theorem diplom_bb_module_decken_theorie : summe modulDiplomBB = theorieUE .diplom := by decide
 
-/-- Ist das Mindestalter am `stichtag` vollendet? Lesart nach `Grundlagen/Vollendung`: Stimmen die beiden Lesarten
-(Vollendung am Geburtstag oder mit Ablauf des Vortags) überein, `ja` oder `nein`, sonst `offen`. Vor dem
-`geltungsbeginn` `offen`. -/
+/-- Ist das Mindestalter am `stichtag` vollendet? Am Geburtstag `ja`, am Tag davor `nein` (`vollendetAmAnfang`; beide Lesarten VwGH 95/08/0240 und 84/03/0354 führen für einen Tag zum selben Ergebnis). Vor dem `geltungsbeginn` `offen`. -/
 def altersErfuellt (s : Stufe) (geburt stichtag : Datum) : Wertung :=
   if !Datum.le geltungsbeginn stichtag then .offen
-  else Vollendung.einig (fun l => match l with
-    | .ablaufVortag => Datum.vollendetBisAblauf geburt stichtag (mindestalter s)
-    | .geburtstag => Datum.vollendetAmAnfang geburt stichtag (mindestalter s))
+  else if Datum.vollendetAmAnfang geburt stichtag (mindestalter s) then .ja
+  else .nein
 
 /-- Tatsachen aus dem Strafregister (Pflichtfelder, keine Voreinstellung; § 23 Abs 5 Z 1). -/
 structure Strafakte where
@@ -166,14 +168,11 @@ entscheidet die Prognose nach Z 2. -/
 def nichtVertrauenswuerdig (a : Strafakte) (prognose : Wertung) : Wertung :=
   if verurteilungTatbestand a then prognose else .nein
 
-/-- Darf die Berufsbezeichnung geführt werden (§ 23 Abs 1)? Der Text nennt drei notwendige Bedingungen (Mindestalter,
-Qualifikationsnachweis, gesundheitliche Eignung und Vertrauenswürdigkeit). Darum gibt die Funktion `nein` (eine
-Bedingung fehlt) oder `offen` (keine fehlt; ob das Führen dann zulässig ist, sagt der Text damit nicht). `ja`
-kommt nie vor (`darfFuehren_nie_ja`). Vor dem `geltungsbeginn` steht `offen`. -/
+/-- Darf die Berufsbezeichnung geführt werden (§ 23 Abs 1)? Der Wortlaut „sind Personen berechtigt, die …“ kann als hinreichend gelesen werden (Lesart, hier nicht entschieden). Darum gibt die Funktion `nein` (Alter nicht erreicht oder Vorbestraft mit Prognose) oder `offen` (sonst). `ja` kommt nie vor (`darfFuehren_nie_ja`). Ein fehlender Qualifikationsnachweis oder eine nicht nachgewiesene Eignung gibt `offen`, nicht `nein`: die Übergangswege (§ 30) und die Anerkennung (§ 20) sind Eingaben, die das Modell nicht ersetzt. Vor dem `geltungsbeginn` steht `offen`. -/
 def darfFuehren (s : Stufe) (geburt stichtag : Datum) (qualifikation gesundheit : Bool)
     (a : Strafakte) (prognose : Wertung) : Wertung :=
   if !Datum.le geltungsbeginn stichtag then .offen
-  else if !qualifikation || !gesundheit then .nein
+  else if !qualifikation || !gesundheit then .offen
   else if altersErfuellt s geburt stichtag = .nein then .nein
   else if nichtVertrauenswuerdig a prognose = .ja then .nein
   else .offen
@@ -210,10 +209,10 @@ theorem strafe_gleich : ∀ t, hoechstbetragCent t = 1000000 := by
 /-- Am Geburtstag ist das Mindestalter erreicht: `ja`. -/
 example : altersErfuellt .fach ⟨2008, 3, 1⟩ ⟨2026, 3, 1⟩ = .ja := by decide
 
-/-- Am Vortag des 18. Geburtstags: nach der einen Lesart erreicht, nach der anderen nicht: `offen`. -/
-example : altersErfuellt .heimhelfer ⟨2008, 3, 1⟩ ⟨2026, 2, 28⟩ = .offen := by decide
+/-- Am Vortag des 18. Geburtstags noch nicht erreicht: `nein`. -/
+example : altersErfuellt .heimhelfer ⟨2008, 3, 1⟩ ⟨2026, 2, 28⟩ = .nein := by decide
 
-/-- Am 27. Februar 2026 (Geburtstag am 1. März): nach beiden Lesarten nicht erreicht, `nein`. -/
+/-- Am 27. Februar 2026 (Geburtstag am 1. März): nicht erreicht, `nein`. -/
 example : altersErfuellt .diplom ⟨2008, 3, 1⟩ ⟨2026, 2, 27⟩ = .nein := by decide
 
 /-- Vor dem Geltungsbeginn: `offen`. -/
@@ -231,8 +230,8 @@ example : nichtVertrauenswuerdig ⟨true, true, false⟩ .offen = .offen := by d
 /-- Alle Bedingungen erfüllt, die Prognose offen: nicht `ja`, sondern `offen`. -/
 example : darfFuehren .diplom ⟨2008, 3, 1⟩ ⟨2026, 3, 1⟩ true true ⟨false, false, true⟩ .offen = .offen := by decide
 
-/-- Ohne Qualifikationsnachweis: nein. -/
-example : darfFuehren .heimhelfer ⟨2008, 3, 1⟩ ⟨2026, 3, 1⟩ false true ⟨false, false, true⟩ .offen = .nein := by decide
+/-- Ohne Qualifikationsnachweis: offen (ein Übergangsweg ist nicht ausgeschlossen). -/
+example : darfFuehren .heimhelfer ⟨2008, 3, 1⟩ ⟨2026, 3, 1⟩ false true ⟨false, false, true⟩ .offen = .offen := by decide
 
 /-- Verurteilung nicht getilgt und Prognose ja: nein. -/
 example : darfFuehren .fach ⟨2008, 3, 1⟩ ⟨2026, 3, 1⟩ true true ⟨true, true, false⟩ .ja = .nein := by decide
