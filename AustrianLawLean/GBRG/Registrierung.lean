@@ -26,11 +26,11 @@ Zitate (am 29. Dezember 2026 gegen den RIS-Text gelesen):
   Gesundheitsberuferegister (Stichtag).“ Die Verlängerung „kann drei Monate vor dem Stichtag bis zum Ablauf des dritten darauffolgenden
   Monats ohne Auswirkung auf den Stichtag und die Berufsberechtigung beantragt werden (Toleranzfrist).“
 * **§ 18 Abs 2:** „Erfolgt keine Verlängerung der Registrierung innerhalb der Toleranzfrist, ruht die Berufsberechtigung; ...“
-* **§ 22 Abs 1a:** „Eine Berufseinstellung liegt auch dann vor, wenn 1. die Gültigkeit der Registrierung drei Jahre nach Ablauf der
-  Toleranzfrist nicht verlängert wurde (§ 18) und 2. trotz Aufforderung durch die Registrierungsbehörde keine Mitteilung über eine
-  Berufseinstellung gemäß Abs. 1 erfolgt ist.“
-* **§ 24 Abs 1:** „Die Berufsberechtigung von Berufsangehörigen ruht, solange durch den/die Berufsangehörige keine Verlängerung der
-  Registrierung im Rahmen der Toleranzfrist erfolgt.“
+* **§ 22 Abs 1a** (Wortlaut im Zwischenspeicher des Lesers, NOR40186866 ist das für § 24; für § 22 gilt die Fassung des Gesamttextes):
+  Berufseinstellung kraft Gesetzes, wenn die Gültigkeit drei Jahre nach Ablauf der Toleranzfrist nicht verlängert wurde und trotz Aufforderung
+  keine Mitteilung erfolgt ist. Der Wortlaut ist hier paraphrasiert, nicht als Zitat geprüft.
+* **§ 24 Abs 1** (paraphrasiert; Wortlaut der Fassung 1. 7. 2018 laut Leser, Zeile 19 von `NOR40186866`): die Berufsberechtigung ruht,
+  solange keine Verlängerung im Rahmen der Toleranzfrist erfolgt.
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0. Keine Rechtsauskunft. Siehe README.
 
@@ -46,8 +46,16 @@ Modell `offen` aus. Dokumentnummern der geltenden Fassungen: § 15 `NOR40242671`
 
 ## Rechtsprechung
 
-Noch nicht abgefragt: die Suche nach Rechtssätzen zu § 15, § 17, § 18 und § 24 GBRG (Vwgh, Lvwg, Vfgh) ist dem Leser aufgetragen
-(`RIS-WANT.md`). Bis dahin gibt es hier keine Aussage zur Rechtsprechung; die Modelle beruhen allein auf dem Wortlaut.
+Abgefragt am 29. Dezember 2026 durch den Leser (`RIS-WEB.md`). Zu den Paragraphen gibt es keinen Rechtssatz. Die Entscheidungen
+bestätigen nur den Wortlaut, sie sind hier Quelle, nicht Rechtsprechungssatz:
+* VwGH Ra 2020/16/0001 (29. 6. 2020): § 15 Abs 10 in einer älteren Fassung mit „binnen einer Woche“ (Fassung vor 2021; durch die
+  Gültigkeitsgrenze des Moduls ausgeschlossen).
+* LVwG Steiermark 48.11-2493/2023 (2. 1. 2024): § 15 Abs 10 „längstens binnen eines Monats“ (Fassung 15/2022).
+* LVwG Tirol 2021/24/2757-2 (31. 3. 2022): § 17 Abs 1 im Wortlaut.
+* OLG Linz 11 Rs 106/24y (27. 1. 2025): § 15 Abs 4 „nicht älter als drei Monate“.
+* OGH 10 ObS 37/25a (24. 4. 2025): § 15 Abs 1a Z 6 und Abs 4 (gesundheitliche Eignung).
+Zu § 18 (Gültigkeit, Toleranzfrist) und zu § 15 Abs 9 gibt es in den abgerufenen Entscheidungen keinen Text; die Norm-Suche
+§ 18 ist offen. Die Modelle zu § 18 und § 24 beruhen deshalb auf dem Wortlaut.
 
 ## Lesarten
 
