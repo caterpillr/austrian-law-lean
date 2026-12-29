@@ -4,7 +4,12 @@ import AustrianLawLean.Grundlagen.Bundesland
 /-!
 # Starkstromwege: welches Gesetz gilt und wann eine Bewilligung entfällt (§§ 1 bis 3)
 
-FASSUNGEN
+**Fassungen** (RIS, abgerufen am 28. und 29. Dezember 2026; wo keine Dokumentnummer steht, nach der Gesamtfassung):
+
+* Bund: § 1 `NOR12069352`, § 2 `NOR12069353` (gültig ab 1. März 1968), § 3 `NOR40236759` (ab 28. Juli 2021).
+* Wien: § 1 `LWI40001639` (ab 1. Jänner 2014), § 3 `LWI40015446` (ab 13. Juli 2022).
+* § 3: Oö `LOO40023505` (ab 20. April 2022), Stmk `LST40028988` (ab 12. März 2022), Bgld `LBG40024603` (ab 21. April
+  2022), Vbg `LVB40042494` (ab 23. Februar 2022 bis 31. Dezember 2026).
 
 **Wortlaut** (Bund, § 1 Abs 1): „Den Vorschriften dieses Bundesgesetzes unterliegen elektrische Leitungsanlagen für
 Starkstrom, die sich auf zwei oder mehrere Bundesländer erstrecken.“ § 2 Abs 3: „Starkstrom im Sinne dieses

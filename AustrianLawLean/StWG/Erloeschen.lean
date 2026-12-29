@@ -3,7 +3,11 @@ import AustrianLawLean.StWG.Gesetze
 /-!
 # Starkstromwege: Erlöschen der Bewilligung (§ 10, Wien und Steiermark § 9)
 
-FASSUNGEN
+**Fassungen** (RIS, abgerufen am 28. und 29. Dezember 2026; wo keine Dokumentnummer steht, nach der Gesamtfassung):
+
+* Bund: § 9 `NOR12069360`, § 10 `NOR12069361` (ab 1. März 1968). Wien: § 9 `LWI40001647` (ab 2014).
+* Oö: § 10 `LOO12001050`. Stmk: § 9 `LST40005890`. Bgld: § 10 `LBG40022440` (ab 1. Jänner 2022; außer Kraft getretene
+  Fassungen `LBG40022356` und `LBG40023135`). Vbg: § 9 `LVB40033066` (ab 2018), § 10 `LVB40008751` (ab 1978).
 
 **Wortlaut** (Bund § 10 Abs 1): „Die Baubewilligung erlischt, wenn a) mit dem Bau nicht innerhalb von drei Jahren ab
 Rechtskraft der Baubewilligung begonnen wird oder b) die Fertigstellungsanzeige (§ 9 Abs. 1) nicht innerhalb von fünf
@@ -17,8 +21,8 @@ ihren weiteren Bestand sprechen. Eine Fristverlängerung ist nur möglich, wenn 
 
 ## Rechtsprechung
 
-Zum Erlöschen der Bewilligung selbst wurde keine Entscheidung gefunden (RIS-Suchen „Starkstromwegegesetz Erlöschen
-Bewilligung“ bei OGH und VwGH, 28. Dezember 2026: fünf Treffer, keiner legt die Fristen aus).
+Zum Erlöschen der Bewilligung selbst wurde keine Entscheidung gefunden (RIS-Suchen ‚Starkstromwegegesetz Erlöschen
+Bewilligung‘ bei OGH und VwGH, 28. Dezember 2026: fünf Treffer, keiner legt die Fristen aus).
 
 ## Befunde
 
@@ -28,6 +32,8 @@ Bewilligung“ bei OGH und VwGH, 28. Dezember 2026: fünf Treffer, keiner legt d
   Unterbrechung als unbegründet feststellt; in Vorarlberg genügt die Dauer (`unterbrechung_vbg_ohne_feststellung`).
 * In der Steiermark kann die Frist höchstens um ein Jahr verlängert werden: Ist dieses Jahr vorbei, rettet ein
   offenes Ansuchen nicht mehr (`stmk_nach_einem_jahr_erloschen`).
+* Burgenland: Fristen, die durch das Frühjahr 2020 oder 2021 liefen, können um die Hemmung nach dem befristeten § 10
+  Abs 6 später geendet haben; kurz nach dem rechnerischen Ende antwortet das Modell `offen` (`bgld_hemmung_offen`).
 * Ein Ansuchen nach Fristablauf verlängert nichts (`ansuchen_zu_spaet_erloschen`).
 
 ## Lesarten
@@ -38,7 +44,12 @@ Die Feststellung des Erlöschens durch Bescheid (Burgenland § 10 Abs 4, Vorarlb
 gelesen: Das Erlöschen tritt nach dem Wortlaut „erlischt, wenn“ von Gesetzes wegen ein.
 
 Die Fristen sind materiellrechtlich (Baubeginn, Anzeige, Betrieb); die Unterbrechung der Verfahrensfristen im Frühjahr 2020
-durch die COVID-19-Gesetze wird nicht eingerechnet.
+durch die COVID-19-Gesetze des Bundes wird nicht eingerechnet.
+
+Burgenland hatte in § 10 Abs 6 eine eigene Hemmung (LGBl 25/2020, `LBG40022356`: „In anhängigen behördlichen Verfahren wird
+der Fortlauf aller materiell-rechtlichen Fristen“; verlängert durch LGBl 83/2020, `LBG40023135`). Ob Baubeginn, Anzeige und
+Betrieb Fristen „in anhängigen behördlichen Verfahren“ sind, ist offen; deshalb nie `erloschen`, solange die Hemmung den
+Ausgang ändern könnte. Die Verordnungsermächtigung nach Abs 7 ist nicht geprüft.
 
 ## Geltungsbeginn
 
@@ -51,7 +62,7 @@ Fassungen; die Vorhaben der Energiewende (Vbg § 10a ff).
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: § 10 (Wien, Stmk § 9) Starkstromwegegesetze (Erlöschen, Fristen, Abtragung) | `ansuchen_zu_spaet_erloschen`, `stmk_nach_einem_jahr_erloschen`, `unterbrechung_vbg_ohne_feststellung`, `frist_eingehalten`
+-- Modultabelle: § 10 (Wien, Stmk § 9) Starkstromwegegesetze (Erlöschen, Fristen, Abtragung) | `ansuchen_zu_spaet_erloschen`, `stmk_nach_einem_jahr_erloschen`, `unterbrechung_vbg_ohne_feststellung`, `frist_eingehalten`, `bgld_hemmung_offen`
 
 namespace AustrianLawLean.StWG
 
@@ -118,6 +129,24 @@ def massgeblichesEnde (g : Gesetz) (ende : Datum) (a : Option Ansuchen) : Option
 def rettet (g : Gesetz) (ende stichtag : Datum) : Bool :=
   g != .stmk || Datum.le stichtag (ende.plusJahre 1)
 
+/-- Berührt eine Frist von `von` bis `bis` den Zeitraum von `ab` bis `zum`? -/
+def beruehrt (von bis ab zum : Datum) : Bool := Datum.le von zum && Datum.le ab bis
+
+/-- Bgld § 10 Abs 6 in den Fassungen LGBl 25/2020 und 83/2020 (außer Kraft): In anhängigen behördlichen Verfahren war der
+    Fortlauf materiellrechtlicher Fristen vom 17. April bis 31. Mai 2020 (45 Tage) und vom 1. Jänner bis 31. Mai 2021
+    (151 Tage) gehemmt. Ergebnis: um wie viele Tage sich ein Fristende höchstens verschoben hat. Ob die Fristen des § 10
+    in einem anhängigen Verfahren laufen, sagt der Text nicht. -/
+def bgldHemmungHoechstens (anker ende : Datum) : Nat :=
+  let erste := if beruehrt anker ende ⟨2020, 4, 17⟩ ⟨2020, 5, 31⟩ then 45 else 0
+  let zweite := if beruehrt anker (ende.plusTage erste) ⟨2021, 1, 1⟩ ⟨2021, 5, 31⟩ then 151 else 0
+  erste + zweite
+
+/-- Im Burgenland kann die Hemmung 2020 und 2021 das Fristende hinausgeschoben haben: Liegt `tag` höchstens so weit nach
+    dem Ende, steht der Ablauf nicht fest. -/
+def vielleichtGehemmt (g : Gesetz) (anker ende tag : Datum) : Bool :=
+  g = .bgld && bgldHemmungHoechstens anker ende != 0 &&
+    Datum.le tag (ende.plusTage (bgldHemmungHoechstens anker ende))
+
 /-- § 10 Abs 1 lit a und b, Abs 2 lit a: der Stand einer Frist ab `anker` am Tag `stichtag`. `ereignis` ist der Tag der
     Handlung (Baubeginn, Fertigstellungsanzeige, Betriebsaufnahme), falls gesetzt. -/
 def fristStand (g : Gesetz) (f : Frist) (anker stichtag : Datum) (ereignis : Option Datum) (ansuchen : Option Ansuchen) :
@@ -133,6 +162,7 @@ def fristStand (g : Gesetz) (f : Frist) (anker stichtag : Datum) (ereignis : Opt
       | .ja => some (if ereignis.isSome then .eingehalten else .laeuft)
       | .offen => some .offen
       | .nein =>
+        if vielleichtGehemmt g anker e pruefTag then some .offen else
         match ansuchen with
         | some a =>
           if anhaengig ende a && rettet g ende pruefTag then some .verlaengerungAnhaengig else some .erloschen
@@ -147,8 +177,10 @@ def unterbrechungErloschen (g : Gesetz) (beginn stichtag : Datum) (wiederaufnahm
   else
     let bis := wiederaufnahme.getD stichtag
     let mehrAlsDrei := Wertung.nicht (fristOffen (beginn.plusJahre 3) bis)
-    if g = .vbg then some (Wertung.und mehrAlsDrei (Wertung.nicht verlaengert))
-    else some (Wertung.und mehrAlsDrei unbegruendetFestgestellt)
+    let ergebnis :=
+      if g = .vbg then Wertung.und mehrAlsDrei (Wertung.nicht verlaengert)
+      else Wertung.und mehrAlsDrei unbegruendetFestgestellt
+    if ergebnis == .ja && vielleichtGehemmt g beginn (beginn.plusJahre 3) bis then some .offen else some ergebnis
 
 /-- § 10 Abs 2 lit b (Vbg § 10 Abs 1 lit d): Mit der Anzeige der dauernden Außerbetriebnahme erlischt die
     Betriebsbewilligung. -/
@@ -181,14 +213,15 @@ theorem frist_eingehalten (g : Gesetz) (f : Frist) (anker stichtag e : Datum) (h
     fristStand g f anker stichtag (some e) none = some .eingehalten := by
   simp [fristStand, hs, massgeblichesEnde, fristOffen_bis_ende _ _ h]
 
-/-- Ein Ansuchen nach dem Fristende (samt möglicher Verschiebung) verlängert nichts: Die Bewilligung ist erloschen. -/
-theorem ansuchen_zu_spaet_erloschen (g : Gesetz) (f : Frist) (anker stichtag : Datum) (a : Ansuchen)
+/-- Ein Ansuchen nach dem Fristende (samt möglicher Verschiebung) verlängert nichts: Die Bewilligung ist erloschen. Nicht
+    für das Burgenland, wo die Hemmung 2020 und 2021 das Ende verschoben haben kann. -/
+theorem ansuchen_zu_spaet_erloschen (g : Gesetz) (f : Frist) (anker stichtag : Datum) (a : Ansuchen) (hg : g ≠ .bgld)
     (hs : giltAm .erloeschen g stichtag = true) (hz : fristOffen (anker.plusJahre (jahre f)) a.gestellt = .nein)
     (hh : fristOffen (anker.plusJahre (jahre f)) stichtag = .nein) :
     fristStand g f anker stichtag none (some a) = some .erloschen := by
   have hm : massgeblichesEnde g (anker.plusJahre (jahre f)) (some a) = some (anker.plusJahre (jahre f)) := by
     cases hb : a.bewilligtBis <;> simp [massgeblichesEnde, hb, hz]
-  simp [fristStand, hs, hm, hh, anhaengig, hz]
+  simp [fristStand, hs, hm, hh, anhaengig, hz, vielleichtGehemmt, hg]
 
 /-- Steiermark: Ist ein Jahr nach dem Fristende vorbei, rettet auch ein rechtzeitiges, unerledigtes Ansuchen nicht. -/
 theorem stmk_nach_einem_jahr_erloschen (f : Frist) (anker stichtag : Datum) (a : Ansuchen)
@@ -196,14 +229,27 @@ theorem stmk_nach_einem_jahr_erloschen (f : Frist) (anker stichtag : Datum) (a :
     (hh : fristOffen (anker.plusJahre (jahre f)) stichtag = .nein)
     (hj : Datum.le stichtag ((anker.plusJahre (jahre f)).plusJahre 1) = false) :
     fristStand .stmk f anker stichtag none (some a) = some .erloschen := by
-  simp [fristStand, hs, massgeblichesEnde, hb, hh, rettet, hj]
+  simp [fristStand, hs, massgeblichesEnde, hb, hh, rettet, hj, vielleichtGehemmt]
 
 /-- Vorarlberg: Eine Unterbrechung von mehr als drei Jahren ohne Verlängerung beendet die Bewilligung ohne Feststellung
     der Behörde. -/
 theorem unterbrechung_vbg_ohne_feststellung (beginn stichtag : Datum) (feststellung : Wertung)
     (hs : giltAm .erloeschen .vbg stichtag = true) (hh : fristOffen (beginn.plusJahre 3) stichtag = .nein) :
     unterbrechungErloschen .vbg beginn stichtag none feststellung .nein = some .ja := by
-  simp [unterbrechungErloschen, hs, hh, Wertung.nicht, Wertung.und]
+  simp [unterbrechungErloschen, hs, hh, vielleichtGehemmt, Wertung.nicht, Wertung.und]
+
+/-- Burgenland: Baubewilligung am 1. März 2019, Dreijahresfrist bis 1. März 2022. Beide Hemmungen (45 und 151 Tage) fielen
+    in den Lauf; am 2. Mai 2022 ist offen, was nach dem Bundesgesetz erloschen wäre. -/
+theorem bgld_hemmung_offen :
+    fristStand .bgld .baubeginn ⟨2019, 3, 1⟩ ⟨2022, 5, 2⟩ none none = some .offen ∧
+      fristStand .bund .baubeginn ⟨2019, 3, 1⟩ ⟨2022, 5, 2⟩ none none = some .erloschen := by
+  decide +kernel
+
+/-- 196 Tage nach dem Ende ist auch mit Hemmung Schluss. -/
+example : fristStand .bgld .baubeginn ⟨2019, 3, 1⟩ ⟨2022, 9, 13⟩ none none = some .offen := by decide +kernel
+example : fristStand .bgld .baubeginn ⟨2019, 3, 1⟩ ⟨2022, 9, 14⟩ none none = some .erloschen := by decide +kernel
+/-- Eine Frist, die erst nach dem 31. Mai 2021 begann, war nicht gehemmt. -/
+example : bgldHemmungHoechstens ⟨2021, 6, 1⟩ ⟨2024, 6, 1⟩ = 0 := by decide +kernel
 
 /-- Baubewilligung rechtskräftig am Mittwoch, 10. Jänner 2024: Frist für den Baubeginn bis 10. Jänner 2027 (Sonntag),
     für den 11. Jänner offen, ab 12. Jänner erloschen. -/

@@ -62,10 +62,10 @@ inductive Teil where
 def fassungAb : Teil → Gesetz → Datum
   | .bewilligung, .bund => ⟨2021, 7, 28⟩
   | .bewilligung, .wien => ⟨2022, 7, 13⟩
-  | .bewilligung, .ooe => ⟨2024, 12, 1⟩
+  | .bewilligung, .ooe => ⟨2022, 4, 20⟩
   | .bewilligung, .stmk => ⟨2022, 3, 12⟩
-  | .bewilligung, .bgld => ⟨2022, 1, 1⟩
-  | .bewilligung, .vbg => ⟨2022, 7, 1⟩
+  | .bewilligung, .bgld => ⟨2022, 4, 21⟩
+  | .bewilligung, .vbg => ⟨2022, 2, 23⟩
   | .vorarbeiten, .bund => ⟨1968, 3, 1⟩
   | .vorarbeiten, .wien => ⟨2014, 1, 1⟩
   | .vorarbeiten, .ooe => ⟨2023, 1, 1⟩
@@ -77,7 +77,7 @@ def fassungAb : Teil → Gesetz → Datum
   | .erloeschen, .ooe => ⟨1971, 1, 26⟩
   | .erloeschen, .stmk => ⟨1971, 3, 5⟩
   | .erloeschen, .bgld => ⟨2022, 1, 1⟩
-  | .erloeschen, .vbg => ⟨1978, 1, 1⟩
+  | .erloeschen, .vbg => ⟨2018, 1, 1⟩
   | .einraeumung, .bund => ⟨1968, 3, 1⟩
   | .einraeumung, .wien => ⟨2014, 1, 1⟩
   | .einraeumung, .ooe => ⟨1971, 1, 26⟩
@@ -89,13 +89,13 @@ def fassungAb : Teil → Gesetz → Datum
   | .leitungsrecht, .ooe => ⟨1971, 1, 26⟩
   | .leitungsrecht, .stmk => ⟨1971, 3, 5⟩
   | .leitungsrecht, .bgld => ⟨1971, 3, 16⟩
-  | .leitungsrecht, .vbg => ⟨1978, 1, 1⟩
+  | .leitungsrecht, .vbg => ⟨2014, 1, 1⟩
   | .enteignung, .bund => ⟨2005, 1, 1⟩
   | .enteignung, .wien => ⟨2018, 12, 1⟩
   | .enteignung, .ooe => ⟨2022, 4, 20⟩
   | .enteignung, .stmk => ⟨2007, 4, 21⟩
   | .enteignung, .bgld => ⟨2014, 1, 1⟩
-  | .enteignung, .vbg => ⟨2007, 7, 13⟩
+  | .enteignung, .vbg => ⟨2025, 4, 1⟩
   | .strafe, .bund => ⟨2002, 1, 1⟩
   | .strafe, .wien => ⟨2019, 1, 1⟩
   | .strafe, .ooe => ⟨2022, 4, 20⟩
@@ -103,10 +103,11 @@ def fassungAb : Teil → Gesetz → Datum
   | .strafe, .bgld => ⟨2014, 1, 1⟩
   | .strafe, .vbg => ⟨2025, 4, 1⟩
 
-/-- Letzter Tag, für den die modellierte Fassung gilt. Vorarlberg § 11 gilt laut RIS nur bis 31. Dezember 2026 (ab 2027
-    neue Fassung, LGBl 58/2026, nicht modelliert). -/
+/-- Letzter Tag, für den die modellierte Fassung gilt. Vorarlberg § 3 erhält mit 1. Jänner 2027 einen neuen Abs 3
+    (LGBl 58/2026, Ausnahme für Anlagen nach dem Erneuerbaren-Ausbau-Beschleunigungsgesetz), der nicht modelliert ist; die
+    übrigen modellierten Paragraphen sind in der Fassung ab 2027 gleichlautend. -/
 def fassungBis : Teil → Gesetz → Option Datum
-  | .einraeumung, .vbg => some ⟨2026, 12, 31⟩
+  | .bewilligung, .vbg => some ⟨2026, 12, 31⟩
   | _, _ => none
 
 /-- Gilt die modellierte Fassung am `stichtag`? -/

@@ -3,7 +3,10 @@ import AustrianLawLean.StWG.Gesetze
 /-!
 # Starkstromwege: Verwaltungsstrafen (§ 26 Bund, § 15 Wien, § 23 Oö, § 22 Stmk, § 23 Bgld, § 23 Vbg)
 
-FASSUNGEN
+**Fassungen** (RIS, abgerufen am 28. und 29. Dezember 2026; wo keine Dokumentnummer steht, nach der Gesamtfassung):
+
+* Bund § 26 `NOR40023560` (ab 1. Jänner 2002). Wien § 15 `LWI40013223` (ab 2019). Oö § 23 `LOO40023507` (ab 20. April
+  2022). Stmk § 22 `LST40005903` (ab 2002). Bgld § 23 `LBG40015490` (ab 2014). Vbg § 23 `LVB40044986` (ab 1. April 2025).
 
 **Wortlaut** (Bund § 26 Abs 1): „Wer vorsätzlich oder grobfahrlässig der Bestimmung des § 3 zuwiderhandelt, begeht,
 sofern die Tat nicht nach anderen Vorschriften einer strengeren Strafe unterliegt, eine Verwaltungsübertretung.“ Abs 3:
