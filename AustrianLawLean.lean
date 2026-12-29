@@ -712,9 +712,12 @@ import AustrianLawLean.ASVG.Bescheid367
 import AustrianLawLean.ASVG.DachverbandRichtlinien
 import AustrianLawLean.ASVG.DiagrammAnmeldung
 import AustrianLawLean.ASVG.DiagrammArbeitsunfall
+import AustrianLawLean.ASVG.DiagrammBescheidSv
 import AustrianLawLean.ASVG.DiagrammHinterbliebene
 import AustrianLawLean.ASVG.DiagrammInvaliditaet
+import AustrianLawLean.ASVG.DiagrammJobEnde
 import AustrianLawLean.ASVG.DiagrammKrankengeld
+import AustrianLawLean.ASVG.DiagrammMitversicherung
 import AustrianLawLean.ASVG.DiagrammWitwenpension
 import AustrianLawLean.ASVG.Dienstgeber35
 import AustrianLawLean.ASVG.Dienstgeberhaftung
@@ -813,6 +816,7 @@ import AustrianLawLean.ASVG.Witwenpension258
 import AustrianLawLean.ASVG.Witwenpensionsausmass264
 import AustrianLawLean.ASVG.Wochengeld
 import AustrianLawLean.ASVG.Zahn153
+import AustrianLawLean.ASVG.Zusatzbeitrag51d
 import AustrianLawLean.ASVG.Zuschlaege113
 import AustrianLawLean.AsylG.Aufenthaltsberechtigung
 import AustrianLawLean.AsylG.Familienverfahren
@@ -1088,6 +1092,7 @@ import AustrianLawLean.Betraege.ASVG10
 import AustrianLawLean.Betraege.ASVG11
 import AustrianLawLean.Betraege.ASVG12
 import AustrianLawLean.Betraege.ASVG18
+import AustrianLawLean.Betraege.ASVG51d
 import AustrianLawLean.Betraege.ASVGLuecken
 import AustrianLawLean.Betraege.BgldJagdG
 import AustrianLawLean.Betraege.EUVollstrAHG

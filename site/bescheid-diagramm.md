@@ -34,7 +34,7 @@ Ein Bescheid ist ein amtliches Schreiben, mit dem eine Behörde über Sie entsch
 
 ## Nicht im Baum
 
-Andere Rechtswege vor Kammern und anderen Selbstverwaltungen, Einspruch oder Widerspruch in der Sozialversicherung, Abgaben der Gemeinde (dort gelten eigene Regeln), Bundesabgaben (siehe [Bescheid vom Finanzamt](finanzamt-diagramm.md)), Gesetze, nach denen ein Bescheid trotz Rechtsmittel gilt, Beschwerden gegen Zwangsmaßnahmen oder gegen Untätigkeit, Strafen (siehe [Strafe bekommen](strafzettel-diagramm.md)).
+Andere Rechtswege vor Kammern und anderen Selbstverwaltungen, Widerspruch und Verwaltungssachen in der Sozialversicherung (siehe [Bescheid der ÖGK oder PVA](sv-bescheid-diagramm.md)), Abgaben der Gemeinde (dort gelten eigene Regeln), Bundesabgaben (siehe [Bescheid vom Finanzamt](finanzamt-diagramm.md)), Gesetze, nach denen ein Bescheid trotz Rechtsmittel gilt, Beschwerden gegen Zwangsmaßnahmen oder gegen Untätigkeit, Strafen (siehe [Strafe bekommen](strafzettel-diagramm.md)).
 
 ## Was bewiesen ist
 

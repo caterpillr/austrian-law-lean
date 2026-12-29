@@ -396,6 +396,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
+        "AustrianLawLean/ASVG/DiagrammJobEnde.lean",
         "AustrianLawLean/AlVG/Leistungshoehe.lean",
         "AustrianLawLean/AlVG/LeistungshoeheAllaussagen.lean"
       ]
@@ -661,6 +662,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
+        "AustrianLawLean/ASVG/DiagrammJobEnde.lean",
         "AustrianLawLean/AlVG/KrankenversicherungLeistungsbezug.lean"
       ]
     },
@@ -717,6 +719,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
+        "AustrianLawLean/ASVG/DiagrammJobEnde.lean",
         "AustrianLawLean/AlVG/KrankenversicherungLeistungsbezug.lean"
       ]
     },
