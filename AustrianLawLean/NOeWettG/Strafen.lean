@@ -18,14 +18,14 @@ Zitate (wörtlich, gekürzt mit …):
 ## Lesarten
 
 * **Ersetzung.** § 28 Abs 3 sagt „beträgt die Geldstrafe bis …“ und setzt damit einen eigenen Höchstbetrag für die Übertretungen
-  Z 15 bis 18. Lesart A (im Modell `schwerGeldstrafe`): dieser Betrag ersetzt den Höchstbetrag des Abs 2. Dann ist bei einem Gewinn
+  Z 15 bis 18. Lesart A (im Modell `schwerGeldstrafeLesartA`): dieser Betrag ersetzt den Höchstbetrag des Abs 2. Dann ist bei einem Gewinn
   von 1 000 Euro die Höchststrafe 2 000 Euro, und bei einem Gewinn von 50 000 Euro sind es 100 000 Euro. Lesart B: der Höchstbetrag des
   Abs 2 (20 000 Euro) bleibt daneben als Obergrenze, dann wären es bei 50 000 Euro Gewinn nur 20 000 Euro. Bei beziffertem Gewinn unterscheiden sich
   A und B erst ab mehr als 10 000 Euro (ohne bezifferbaren Gewinn immer: 1 000 000 gegen 20 000 Euro). Lesart B würde den Betrag von einer Million Euro
   wirkungslos machen (der Höchstbetrag des Abs 2 ist immer niedriger), das spricht für A, beweist es aber nicht. Das Gesetz
   entscheidet die Frage nicht; deshalb `offen`. Das Modell rechnet nur mit Lesart A.
 * **Schwere.** Ob eine Übertretung ‚schwerwiegend, wiederholt oder systematisch‘ ist, ist eine Wertung und keine Tatsache.
-  Das Modell nimmt sie nicht als Bool, sondern trennt die Höchstbeträge nach den Fällen (`schwerGeldstrafe`), die Wertung
+  Das Modell nimmt sie nicht als Bool, sondern trennt die Höchstbeträge nach den Fällen (`schwerGeldstrafeLesartA`), die Wertung
   bleibt beim Aufrufer.
 * **Gewinn.** ‚Erzielte Gewinne, soweit sich diese beziffern lassen‘: Das Modell nimmt den Gewinn als `Option Nat` an (`none`: nicht bezifferbar).
 
@@ -39,9 +39,9 @@ für Verfahren aus der Übergangszeit macht das Modell keine Aussage. `schwerGel
 
 * **Lesart A ergibt bei 100 Euro Gewinn 200 Euro Höchstbetrag, bei 50 000 Euro Gewinn 100 000 Euro.** Bei beziffertem
   Gewinn unterscheiden sich A und B erst oberhalb von 10 000 Euro. Die Entscheidung zwischen ihnen ist im Code nicht getroffen: die Funktion
-  heißt `schwerGeldstrafe` und zeigt Lesart A, der Kopf nennt B.
+  heißt `schwerGeldstrafeLesartA` und zeigt Lesart A, der Kopf nennt B.
 * **Lesart C** (nicht im Code): die Höchststrafe ist das Größere aus 20 000 Euro und dem Zweifachen des Gewinns. Auch sie ist `offen`; sie weicht auch unter 10 000 Euro von A ab.
-* Die datierte Funktion `schwerGeldstrafeLesartAAm` und `schwerGeldstrafe` setzen Lesart A; die Lesarten B und C sind nur im Text genannt.
+* Die datierte Funktion `schwerGeldstrafeLesartAAm` und `schwerGeldstrafeLesartA` setzen Lesart A; die Lesarten B und C sind nur im Text genannt.
 * Ohne schwere Übertretung gilt nur der Betrag des Abs 2 (20 000 Euro).
 
 ## Nicht modelliert
@@ -57,7 +57,7 @@ für Verfahren aus der Übergangszeit macht das Modell keine Aussage. `schwerGel
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 28 NÖ Wettgesetz | `NOeWettG.schwerGeldstrafe`
+-- Modultabelle: § 28 NÖ Wettgesetz | `NOeWettG.schwerGeldstrafeLesartAAm` (Lesart A)
 
 namespace AustrianLawLean.NOeWettG
 
@@ -68,7 +68,7 @@ def geldstrafeAllgemein : Nat := 20000
 
 /-- Höchstbetrag nach § 28 Abs 3 in Euro für Übertretungen Z 15 bis 18 bei schwerer Begehung: das Zweifache des beziffert
     erzielten Gewinns, sonst eine Million Euro. Die Ersetzung des Abs 2 ist eine Lesart (siehe Kopf). -/
-def schwerGeldstrafe (gewinn : Option Nat) : Nat :=
+def schwerGeldstrafeLesartA (gewinn : Option Nat) : Nat :=
   match gewinn with
   | some g => 2 * g
   | none => 1000000
@@ -79,7 +79,7 @@ def fassungAb : Datum := { jahr := 2020, monat := 8, tag := 1 }
 
 /-- Höchstbetrag nach § 28 Abs 3 in Lesart A am Tag `stichtag`; `none` vor dem 1. August 2020. -/
 def schwerGeldstrafeLesartAAm (stichtag : Datum) (gewinn : Option Nat) : Option Nat :=
-  if Datum.lt stichtag fassungAb then none else some (schwerGeldstrafe gewinn)
+  if Datum.lt stichtag fassungAb then none else some (schwerGeldstrafeLesartA gewinn)
 
 /-- Höchstbetrag nach § 28 Abs 2 am Tag `stichtag`; `none` vor dem Beginn der modellierten Fassung. -/
 def geldstrafeAllgemeinAm (stichtag : Datum) : Option Nat :=
@@ -98,11 +98,11 @@ example : geldstrafeAllgemein = 20000 := by decide
 
 /-- Beispiel Lesart A: bei einem Gewinn von 100 Euro beträgt die Höchststrafe nach Abs 3 200 Euro. Bei einem Gewinn
     von 50 000 Euro (Lesart A) 100 000 Euro, über dem Betrag des Abs 2. -/
-example : schwerGeldstrafe (some 50000) = 100000 := by decide
-example : schwerGeldstrafe (some 100) = 200 := by decide
-example : schwerGeldstrafe (some 100) < geldstrafeAllgemein := by decide
+example : schwerGeldstrafeLesartA (some 50000) = 100000 := by decide
+example : schwerGeldstrafeLesartA (some 100) = 200 := by decide
+example : schwerGeldstrafeLesartA (some 100) < geldstrafeAllgemein := by decide
 
 /-- Beispiel: nicht bezifferbarer Gewinn, schwere Übertretung: eine Million Euro. -/
-example : schwerGeldstrafe none = 1000000 := by decide
+example : schwerGeldstrafeLesartA none = 1000000 := by decide
 
 end AustrianLawLean.NOeWettG
