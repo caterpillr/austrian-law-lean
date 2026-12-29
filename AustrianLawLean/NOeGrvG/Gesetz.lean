@@ -81,11 +81,14 @@ nicht verglichen. Die Übergangsregeln des § 27 Abs 3 bis 5 (laufende Fristen d
 * **Fremde sind keine EU- oder EWR-Bürger (`eu_nicht_fremd`):** § 2 Abs 1 Z 1; Schweizer nennt die Bestimmung nicht.
 * **Nicht abschiebbar:** Ohne Feststellung der Fremdenpolizei oder bei schuldhafter Herbeiführung ausgeschlossen (§ 3 Abs 2 Z 4).
 * **Verpflichtung eines anderen (`verpflichtung_ausser_mindestsicherung`):** Sie nimmt die Hilfsbedürftigkeit, ausgenommen Leistungen
-  nach dem NÖ Mindestsicherungsgesetz.
+  nach dem NÖ Mindestsicherungsgesetz. Dieses Gesetz ist nicht mehr in Geltung; ob die Ausnahme auf die Leistungen nach seinem
+  Nachfolger passt, ist nicht geklärt.
 * **Ermessensgruppe:** Wer nur ein Aufenthaltsrecht aus berücksichtigungswürdigen Gründen hat, kann Leistungen bekommen (§ 4 Abs 3);
   das Modell sagt `offen`, nicht `nein`.
 * **Verweigerungsgründe:** § 8 ist eine Befugnis („können“), § 3 Abs 1 Z 3 verlangt aber, dass „keine Gründe … vorliegen“. Das Modell
-  liest das so, dass ein Grund den Anspruch ausschließt (Lesart).
+  liest das so, dass erst ein Grund, der nach Ermessen und § 9 zur Maßnahme führt, den Anspruch ausschließt (Lesart,
+  Eingabe `verweigerungsgrund`). Nach der Gegenlesart hindert schon jeder Grund des § 8 den Anspruch; ein Beispiel bei `anspruch`
+  zeigt den Unterschied.
 * **Pflicht nach § 8 Abs 3 (`abs3_pflicht`):** Fehlt der Wohnsitz oder eine Voraussetzung (bewiesen für den Wohnsitz), muss verweigert, eingestellt oder eingeschränkt
   werden.
 * **Kürzung (`kuerzung_mindestens_drei_monate`, `gehindert_keine_kuerzung`):** Sie trifft nur subsidiär Schutzberechtigte und
@@ -168,10 +171,14 @@ structure Fall where
       Ermessen und § 9 (Verhältnismäßigkeit) zur Verweigerung führt; die Gegenlesart, dass schon jeder Grund des § 8 den
       Anspruch hindert, wird nicht verwendet. -/
   verweigerungsgrund : Wertung
-  /-- § 16 Abs 1: Die Leistungen werden nur auf Antrag gewährt. -/
+  /-- § 16 Abs 1: Die Leistungen werden nur auf Antrag gewährt. Kommt die Person der Zuweisung nach, gilt das als Antrag (Abs 1
+      Satz 3); nach einer Unterbrechung ist ein neuer Antrag nötig (Abs 2). Beides gehört in diese Eingabe. -/
   antrag : Bool
   /-- § 10: Die Leistungen ruhen während einer Haft. -/
   inHaft : Bool
+  /-- § 10 Satz 2: Nach dem Ende der Anhaltung ist die Person noch nicht persönlich bei der Landesregierung erschienen; bis
+      dahin wird die Grundversorgung nicht fortgeführt. `false`, wenn es keine Anhaltung gab. -/
+  nachHaftNichtErschienen : Bool
 
 /-- § 2 Abs 1 Z 1 und § 3 Abs 2 Z 1 bis 3: Ausschluss aus den Tatsachen. -/
 def ausschlussFeststeht (f : Fall) : Bool :=
@@ -205,7 +212,8 @@ def heute : Datum := ⟨2026, 12, 28⟩
     Wertungen. -/
 def anspruch (stichtag : Datum) (f : Fall) : Wertung :=
   if Datum.lt stichtag stand2und8 then offen
-  else if ausschlussFeststeht f || verpflichtungFeststeht f || !f.wohnsitzOderBegruendung || !f.antrag || f.inHaft then nein
+  else if ausschlussFeststeht f || verpflichtungFeststeht f || !f.wohnsitzOderBegruendung || !f.antrag || f.inHaft
+      || f.nachHaftNichtErschienen then nein
   else if f.schutz = .ermessensgruppe then und offen (und (nicht f.verweigerungsgrund) f.hilfsbeduerftig)
   else if !schutzFeststehend f.schutz then nein
   else und (nicht (nichtAbschiebbarAusschluss f)) (und (nicht f.verweigerungsgrund) f.hilfsbeduerftig)
@@ -226,7 +234,8 @@ theorem verpflichtung_ausser_mindestsicherung (stichtag : Datum) (ht : Datum.lt 
 def beispielAsylwerber : Fall :=
   { fremd := true, wohnsitzOderBegruendung := true, schutz := .asylverfahren, betreuungAnders := false,
     zugewiesenAnders := false, ohneZuweisung := false, keineFeststellung := false, schuldhaftNichtabschiebbar := nein,
-    hilfsbeduerftig := ja, verpflichtetAnderer := false, nurMindestsicherung := false, verweigerungsgrund := nein, antrag := true, inHaft := false }
+    hilfsbeduerftig := ja, verpflichtetAnderer := false, nurMindestsicherung := false, verweigerungsgrund := nein, antrag := true, inHaft := false,
+    nachHaftNichtErschienen := false }
 
 example : anspruch heute beispielAsylwerber = ja := by decide
 example : anspruch ⟨2024, 8, 2⟩ beispielAsylwerber = offen ∧ anspruch ⟨2024, 8, 3⟩ beispielAsylwerber = ja := by decide
@@ -237,6 +246,7 @@ example : anspruch heute { beispielAsylwerber with antrag := false } = nein ∧
 example : anspruch heute { beispielAsylwerber with verpflichtetAnderer := true, nurMindestsicherung := true } = ja := by decide
 example : anspruch heute { beispielAsylwerber with verpflichtetAnderer := true } = nein := by decide
 example : anspruch heute { beispielAsylwerber with verweigerungsgrund := offen } = offen := by decide
+example : anspruch heute { beispielAsylwerber with nachHaftNichtErschienen := true } = nein := by decide
 example : anspruch heute { beispielAsylwerber with schutz := .ermessensgruppe } = offen ∧
     anspruch heute { beispielAsylwerber with schutz := .keiner } = nein := by decide
 
@@ -275,8 +285,8 @@ structure Verhalten where
   landVerlassen : Wertung
   /-- Z 9 zweiter Fall: Wohnsitz außerhalb Niederösterreichs begründet. -/
   wohnsitzAusserhalb : Bool
-  /-- Z 10: meldepflichtige Krankheit mit Gefahr für die öffentliche Gesundheit: Untersuchung verweigert oder der
-      Heilungsverlauf durch das Verhalten gefährdet. -/
+  /-- Z 10: eine die öffentliche Gesundheit gefährdende Krankheit: Untersuchung verweigert oder der Heilungsverlauf durch das
+      Verhalten gefährdet. -/
   krankheitUntersuchung : Bool
   /-- Z 11: Waffen oder Munition entgegen dem WaffG 1996. -/
   waffen : Bool
@@ -314,6 +324,13 @@ example : befugnisAusloeser heute ohneGrund = nein ∧ befugnisAusloeser heute {
     befugnisAusloeser heute { ohneGrund with verfahrenEingestellt := true } = ja ∧
     befugnisAusloeser heute { ohneGrund with landVerlassen := offen } = offen ∧
     befugnisAusloeser ⟨2024, 8, 2⟩ ohneGrund = offen := by decide
+
+/-- Die zwei Lesarten zu § 3 Abs 1 Z 3 am Beispiel „Auflage nicht befolgt“: Der Grund des § 8 liegt vor. Führt er nach Ermessen
+    und § 9 nicht zur Maßnahme, bleibt der Anspruch (Lesart des Modells); nach der Gegenlesart, die jeden Grund genügen lässt,
+    wäre `verweigerungsgrund` mit `ja` einzugeben, und er fiele weg. -/
+example : befugnisAusloeser heute { ohneGrund with auflageNichtBefolgt := true } = ja ∧
+    anspruch heute { beispielAsylwerber with verweigerungsgrund := nein } = ja ∧
+    anspruch heute { beispielAsylwerber with verweigerungsgrund := ja } = nein := by decide
 
 /-- § 8 Abs 3: Sind die Leistungsvoraussetzungen des § 3 Abs 1 Z 1 oder 2 nicht oder nicht mehr gegeben, ist zu verweigern,
     einzustellen oder einzuschränken (eine dieser Maßnahmen ist Pflicht). `ja`: die Pflicht steht fest. -/

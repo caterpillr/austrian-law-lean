@@ -17,17 +17,23 @@ ab dem 1. Jänner 2027 eine neue Fassung von § 5 Abs 2, § 7, § 9 und § 9a; d
 
 ## Rechtsprechung
 
-Die Abfrage „SBBG“ in den Entscheidungstexten des VwGH ergab vier Treffer: Ra 2025/13/0086 (2. Juli 2026, ECLI:AT:VWGH:2026:RA2025130086.L00),
-Ra 2023/13/0022 (26. März 2025, ECLI:AT:VWGH:2025:RA2023130022.L00), Ra 2020/13/0065 (18. Jänner 2021,
-ECLI:AT:VWGH:2021:RA2020130065.L00; betrifft § 8 Abs 12 in Verbindung mit der BAO) und Ro 2019/08/0016 (20. November 2019,
-ECLI:AT:VWGH:2019:RO2019080016.J00; betrifft § 8 und § 9 neben dem ASVG). Die Entscheidungstexte wurden in dieser Sitzung nicht
-gelesen; deshalb stützt sich keine Aussage dieses Moduls auf sie. Justiz: die Abfrage warnte, dass in der Justiz-Suche neuere
-Entscheidungen fehlen; nicht ausgewertet.
+Die Abfrage ‚SBBG‘ in den Entscheidungstexten des VwGH ergab vier Treffer; keiner ändert ein hier modelliertes Ergebnis.
+
+* Ra 2025/13/0086 (2. Juli 2026, ECLI:AT:VWGH:2026:RA2025130086.L00): Zurückweisung einer Revision zur Wiedereinsetzung nach versäumtem
+  Widerspruch. Das Bundesfinanzgericht hatte einen schriftlich überreichten Widerspruch für nicht gesetzmäßig gehalten.
+* Ra 2023/13/0022 (26. März 2025, ECLI:AT:VWGH:2025:RA2023130022.L00): zur Feststellung nach § 8.
+* Ra 2020/13/0065 (18. Jänner 2021, ECLI:AT:VWGH:2021:RA2020130065.L00): beiläufig zu § 8 Abs 12 (keine Verlängerung der Rechtsmittelfrist).
+* Ro 2019/08/0016 (20. November 2019, ECLI:AT:VWGH:2019:RO2019080016.J00): Pflichtversicherung nach dem ASVG (§ 35a ASVG).
+
+Justiz: die Abfrage warnte, dass in der Justiz-Suche neuere Entscheidungen fehlen; nicht ausgewertet.
 
 ## Lesarten
 
-* Widerspruch gegen die Mitteilung (§ 8 Abs 4 und 7, Satz 1): „binnen einer Woche ab Zustellung“. Das Gesetz verweist in § 8 Abs 12 auf die
-  BAO „sinngemäß“. Ob die Verschiebung nach § 108 Abs 3 BAO auf den nächsten Werktag gilt, ist eine Lesart. Das Modell rechnet beide Enden.
+* Widerspruch gegen die Mitteilung (§ 8 Abs 4 und 7): ‚binnen einer Woche ab Zustellung‘. § 8 Abs 12 erklärt die BAO für sinngemäß
+  anwendbar und nimmt § 108 Abs 3 BAO nicht aus; das Modell verschiebt deshalb ein Ende an einem freien Tag auf den nächsten Werktag.
+* Form (§ 8 Abs 7 Satz 2 und 3): Der Widerspruch kann nur durch persönliche Vorsprache des Rechtsträgers oder organschaftlichen
+  Vertreters erfolgen, nicht durch den Insolvenzverwalter. `widerspruchRechtzeitig` prüft nur die Zeit. Bei versäumter Frist gibt es die
+  Wiedereinsetzung (§ 8 Abs 12 Z 3, § 308 BAO); sie ist nicht modelliert.
 * Die Frist des § 8 Abs 12 Z 2 (Beschwerde nach § 243 BAO) ist nicht modelliert.
 * Ablauf einer Frist nach fünf Jahren (§ 5 Abs 7, § 8 Abs 10): Lesart, dass der Jahrestag selbst noch zählt und die Löschung ab dem Tag
   danach zu erfolgen hat.
@@ -40,10 +46,10 @@ Entscheidungen fehlen; nicht ausgewertet.
 
 * `nichtAbwicklung_grenze`: Eine Nicht-Abwicklung nach § 8a Abs 1 Z 2 (Vermögen, das aus einem festgestellten oder mitgeteilten Unternehmen
   stammt) darf 30 Tage nicht überschreiten. Nur nach Z 1 (die Transaktion betrifft das rechtskräftig festgestellte Unternehmen selbst)
-  ist eine Verlängerung auf höchstens 90 Tage möglich. Der 30. und der 31. Tag liegen je auf einer Seite der Grenze.
+  kann die Dauer auf höchstens 90 Tage verlängert werden (ohne Verlängerung bleibt es bei 30). Der 30. und der 31. Tag liegen je auf einer Seite der Grenze.
 * `nichtAbwicklung_fassung`: Ein Bescheid vor dem 1. September 2024 ist ohne Antwort (`none`), nicht „nicht zulässig“.
-* `widerspruch_bao_grenze`: Fällt der siebte Tag nach der Zustellung auf den Feiertag 8. Dezember, endet der Widerspruch nach der
-  BAO-Lesart am 9. Dezember: am 8. Dezember `ja`, am 9. Dezember `offen`, am 10. Dezember `nein`.
+* `widerspruch_bao_grenze`: Fällt der siebte Tag nach der Zustellung auf den Feiertag 8. Dezember, endet die Frist am 9. Dezember:
+  am 9. Dezember `ja`, am 10. Dezember `nein`.
 * `verdachtsdaten_grenze`, `verurteiltendaten_grenze`: Die Aufbewahrung ist bis zum Jahrestag zulässig, danach nicht mehr. Ein nicht
   bestätigter Verdacht ist sofort zu löschen (`unbestaetigt`, Eingabe).
 
@@ -84,31 +90,34 @@ inductive Grund where
 /-- Der Tag, ab dem die Regeln dieses Moduls in der heutigen Fassung gelten (§ 12 Abs 5 BGBl. I Nr. 108/2024). -/
 def stichtag2024 : Datum := ⟨2024, 9, 1⟩
 
-/-- § 8a Abs 2: höchstens 30 Tage; nach Z 1 auf höchstens 90 Tage verlängerbar. -/
-def nichtAbwicklungHoechstTage : Grund → Nat
-  | .transaktion => 90
-  | .herkunft => 30
+/-- § 8a Abs 2: höchstens 30 Tage; nur nach Z 1 auf höchstens 90 Tage verlängerbar. `verlaengert`: Das Amt hat nach Beurteilung der
+    Notwendigkeit und Verhältnismäßigkeit verlängert (Eingabe). -/
+def nichtAbwicklungHoechstTage : Grund → Bool → Nat
+  | .transaktion, true => 90
+  | .transaktion, false => 30
+  | .herkunft, _ => 30
 
 /-- § 8a Abs 2 für einen Bescheid vom Tag `bescheidTag`: `some true`, wenn die Dauer von `tage` innerhalb der Grenze liegt. `none`,
     wenn § 8a an dem Tag noch nicht in dieser Fassung galt (das heißt nicht ‚nicht zulässig‘). -/
-def nichtAbwicklungZulaessig (bescheidTag : Datum) (g : Grund) (tage : Nat) : Option Bool :=
+def nichtAbwicklungZulaessig (bescheidTag : Datum) (g : Grund) (verlaengert : Bool) (tage : Nat) : Option Bool :=
   if Datum.lt bescheidTag stichtag2024 then none
-  else some (decide (tage ≤ nichtAbwicklungHoechstTage g))
+  else some (decide (tage ≤ nichtAbwicklungHoechstTage g verlaengert))
 
-/-- § 8 Abs 7 Satz 1: Widerspruch binnen einer Woche ab Zustellung der Mitteilung (der siebte Tag nach der Zustellung ist der letzte).
-    Lesart: ob § 108 Abs 3 BAO den Tag verschiebt, ist offen (beide Enden, dazwischen `offen`). Zustellungen vor dem 1. September 2024: `none`. -/
+/-- § 8 Abs 7 Satz 1: Widerspruch binnen einer Woche ab Zustellung der Mitteilung (der siebte Tag nach der Zustellung ist der letzte),
+    mit der Verschiebung nach § 108 Abs 3 BAO (§ 8 Abs 12). Geprüft wird nur die Zeit; die Form (persönliche Vorsprache, Satz 2) ist
+    vorausgesetzt. Zustellungen vor dem 1. September 2024: `none`. -/
 def widerspruchRechtzeitig (zustellung tag : Datum) : Option Wertung :=
   if Datum.lt zustellung stichtag2024 then none
-  else some (Fristende.rechtzeitigMitOderOhneVerschiebungBao (Datum.plusTage zustellung 7) tag)
+  else some (Wertung.ofBool (Datum.le tag (Fristende.fristendeBao108 (Datum.plusTage zustellung 7))))
 
-/-- § 5 Abs 7 Satz 2, erster Halbsatz: Verdachtsdaten sind fünf Jahre nach der ersten Verarbeitung zu löschen. Lesart: Der Jahrestag
+/-- § 5 Abs 7 Satz 1: Verdachtsdaten sind fünf Jahre nach der ersten Verarbeitung zu löschen. Lesart: Der Jahrestag
     zählt noch. Ein nicht bestätigter Verdacht (`unbestaetigt`, Eingabe) ist sofort zu löschen (Satz 3). -/
 def verdachtsdatenAufbewahrt (ersteVerarbeitung tag : Datum) (unbestaetigt : Bool) : Option Bool :=
   if Datum.lt tag stichtag2024 then none
   else if unbestaetigt then some false
   else some (Datum.le tag (Datum.plusJahre ersteVerarbeitung 5))
 
-/-- § 5 Abs 7 Satz 2, zweiter Halbsatz: Daten von Verurteilten sind zehn Jahre ab der Verurteilung zu löschen (gleiche Lesart). -/
+/-- § 5 Abs 7 Satz 2: Daten von Verurteilten sind zehn Jahre ab der Verurteilung zu löschen (gleiche Lesart). -/
 def verurteiltendatenAufbewahrt (verurteilung tag : Datum) : Option Bool :=
   if Datum.lt tag stichtag2024 then none
   else some (Datum.le tag (Datum.plusJahre verurteilung 10))
@@ -120,25 +129,26 @@ def veroeffentlichungZulaessig (veroeffentlicht tag : Datum) (natuerlichePerson 
   else if !natuerlichePerson then none
   else some (Datum.le tag (Datum.plusJahre veroeffentlicht 5))
 
-/-- § 8a Abs 2: Der 30. Tag ist noch zulässig, der 31. nicht; nach Z 1 ist der 90. Tag der letzte. Vor dem 1. September 2024 gibt es keine Antwort. -/
+/-- § 8a Abs 2: Der 30. Tag ist noch zulässig, der 31. ohne Verlängerung nicht; nach Z 1 mit Verlängerung ist der 90. Tag der letzte.
+    Nach Z 2 hilft auch eine Verlängerung nicht. -/
 theorem nichtAbwicklung_grenze :
-    nichtAbwicklungZulaessig ⟨2026, 3, 2⟩ .herkunft 30 = some true ∧
-    nichtAbwicklungZulaessig ⟨2026, 3, 2⟩ .herkunft 31 = some false ∧
-    nichtAbwicklungZulaessig ⟨2026, 3, 2⟩ .transaktion 90 = some true ∧
-    nichtAbwicklungZulaessig ⟨2026, 3, 2⟩ .transaktion 91 = some false := by decide
+    nichtAbwicklungZulaessig ⟨2026, 3, 2⟩ .herkunft false 30 = some true ∧
+    nichtAbwicklungZulaessig ⟨2026, 3, 2⟩ .herkunft true 31 = some false ∧
+    nichtAbwicklungZulaessig ⟨2026, 3, 2⟩ .transaktion false 31 = some false ∧
+    nichtAbwicklungZulaessig ⟨2026, 3, 2⟩ .transaktion true 90 = some true ∧
+    nichtAbwicklungZulaessig ⟨2026, 3, 2⟩ .transaktion true 91 = some false := by decide +kernel
 
 /-- Vor dem 1. September 2024 ist die Antwort `none`, nicht „nicht zulässig“. -/
 theorem nichtAbwicklung_fassung :
-    nichtAbwicklungZulaessig ⟨2024, 8, 31⟩ .herkunft 30 = none ∧
-    nichtAbwicklungZulaessig ⟨2024, 9, 1⟩ .herkunft 30 = some true := by decide
+    nichtAbwicklungZulaessig ⟨2024, 8, 31⟩ .herkunft false 30 = none ∧
+    nichtAbwicklungZulaessig ⟨2024, 9, 1⟩ .herkunft false 30 = some true := by decide +kernel
 
-/-- Eine Zustellung am 1. Dezember 2026: der siebte Tag ist der 8. Dezember, ein Feiertag. Die BAO-Lesart verschiebt auf den
-    9. Dezember: am 8. Dezember `ja`, am 9. Dezember `offen`, am 10. Dezember `nein`. -/
+/-- Eine Zustellung am 1. Dezember 2026: der siebte Tag ist der 8. Dezember, ein Feiertag. Nach § 108 Abs 3 BAO endet die Frist am
+    9. Dezember: am 9. Dezember `ja`, am 10. Dezember `nein`. -/
 theorem widerspruch_bao_grenze :
-    widerspruchRechtzeitig ⟨2026, 12, 1⟩ ⟨2026, 12, 8⟩ = some .ja ∧
-    widerspruchRechtzeitig ⟨2026, 12, 1⟩ ⟨2026, 12, 9⟩ = some .offen ∧
+    widerspruchRechtzeitig ⟨2026, 12, 1⟩ ⟨2026, 12, 9⟩ = some .ja ∧
     widerspruchRechtzeitig ⟨2026, 12, 1⟩ ⟨2026, 12, 10⟩ = some .nein ∧
-    widerspruchRechtzeitig ⟨2024, 8, 31⟩ ⟨2024, 8, 31⟩ = none := by decide
+    widerspruchRechtzeitig ⟨2024, 8, 31⟩ ⟨2024, 8, 31⟩ = none := by decide +kernel
 
 /-- Verdachtsdaten: aufbewahrt bis zum Jahrestag der ersten Verarbeitung, danach nicht mehr (Lesart); ein nicht bestätigter Verdacht
     ist sofort zu löschen. -/
@@ -146,18 +156,18 @@ theorem verdachtsdaten_grenze :
     verdachtsdatenAufbewahrt ⟨2026, 1, 10⟩ ⟨2031, 1, 10⟩ false = some true ∧
     verdachtsdatenAufbewahrt ⟨2026, 1, 10⟩ ⟨2031, 1, 11⟩ false = some false ∧
     verdachtsdatenAufbewahrt ⟨2026, 1, 10⟩ ⟨2026, 6, 1⟩ true = some false ∧
-    verdachtsdatenAufbewahrt ⟨2026, 1, 10⟩ ⟨2023, 1, 1⟩ false = none := by decide
+    verdachtsdatenAufbewahrt ⟨2026, 1, 10⟩ ⟨2023, 1, 1⟩ false = none := by decide +kernel
 
 /-- Verurteiltendaten: zehn Jahre ab der Verurteilung. -/
 theorem verurteiltendaten_grenze :
     verurteiltendatenAufbewahrt ⟨2026, 1, 10⟩ ⟨2036, 1, 10⟩ = some true ∧
     verurteiltendatenAufbewahrt ⟨2026, 1, 10⟩ ⟨2036, 1, 11⟩ = some false ∧
-    verurteiltendatenAufbewahrt ⟨2026, 1, 10⟩ ⟨2031, 1, 11⟩ = some true := by decide
+    verurteiltendatenAufbewahrt ⟨2026, 1, 10⟩ ⟨2031, 1, 11⟩ = some true := by decide +kernel
 
 /-- Veröffentlichungen über natürliche Personen fallen nach fünf Jahren weg; über juristische Personen sagt der Text nichts (`none`). -/
 theorem veroeffentlichung_juristisch :
     veroeffentlichungZulaessig ⟨2026, 1, 10⟩ ⟨2040, 1, 1⟩ false = none ∧
     veroeffentlichungZulaessig ⟨2026, 1, 10⟩ ⟨2040, 1, 1⟩ true = some false ∧
-    veroeffentlichungZulaessig ⟨2026, 1, 10⟩ ⟨2030, 1, 1⟩ true = some true := by decide
+    veroeffentlichungZulaessig ⟨2026, 1, 10⟩ ⟨2030, 1, 1⟩ true = some true := by decide +kernel
 
 end AustrianLawLean.SBBG.Sozialbetrug

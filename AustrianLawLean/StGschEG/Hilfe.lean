@@ -56,18 +56,17 @@ gesehenen Treffer sind offen; Verwaltungsgerichtshof: ‚Gewaltschutzeinrichtung
 * **Die Höchstdauer ist sechs Monate, aber nur mit einer Ermessensentscheidung.** Der dritte Schritt
   nach § 4 Abs 3 ist eine Ermessensentscheidung; ohne ihn sind es vier Monate
   (`obergrenze_grenzen`, `hoechstens_sechs`).
-* **Die Antragsfrist für eine Verlängerung ist nicht eindeutig.** Nach § 4 Abs 4 ist der Antrag „längstens zwei
-  Wochen vor Fristablauf“ einzubringen. Das lässt zwei Lesarten: nicht früher als zwei Wochen vor Fristablauf
-  (der Abstand ist höchstens zwei Wochen), oder spätestens zwei Wochen vor Fristablauf. Das Modell gibt keine Frist
-  vor. Offen.
+* **Der Verlängerungsantrag ist spätestens zwei Wochen vor Fristablauf zu stellen** (§ 4 Abs 4, ‚längstens zwei
+  Wochen vor Fristablauf‘, gelesen als ‚spätestens‘): 14 Tage davor sind rechtzeitig (`antrag_grenze_14`). Fällt
+  dieser Tag auf einen arbeitsfreien Tag, sagt der Text nicht, ob ein späterer Antrag noch genügt: offen.
 * **Die Tagsätze enden nur bei einer Feststellung innerhalb von 14 Tagen.** Stellt das Land später fest,
   dass die Voraussetzungen fehlen, schweigt der Text; das Ergebnis ist dann offen
   (`tagsatz_nach_14_tagen_offen`). Ab wann die 14 Tage laufen, sagt der Text nicht.
 
 ## Nicht modelliert
 
-* **Verlängerungsantrag und Frist** (§ 4 Abs 4): „längstens zwei Wochen vor Fristablauf“ ist offen (Befund).
-  Die Kostentragung bis zur Rechtskraft der Entscheidung (§ 4 Abs 4 zweiter Satz, § 9 StSPFLG) ist kein Betrag im Modell.
+* **Kosten bis zur Rechtskraft** der Entscheidung über die Verlängerung (§ 4 Abs 4 zweiter Satz, § 9): kein Betrag
+  im Modell.
 * **Verlängerungen nach § 4 Abs 2 und 3:** die Voraussetzungen nach § 3 Abs 1 Z 3 für Abs 2 sind eine Eingabe.
 * **Glaubhaftmachung bei der Aufnahme** (§ 3 Abs 3): die Voraussetzungen der Ziffern 1 bis 3 sind glaubhaft zu machen;
   das Modell nimmt sie als festgestellt an (Eingabe).
@@ -96,7 +95,7 @@ inductive Person where
 /-- § 3 Abs 1: die Tatsachen der vier Ziffern. Pflichtangaben, keine Voreinstellung. -/
 structure Tatsachen where
   /-- § 3 Abs 1 Z 1: gewöhnlicher Aufenthalt in der Steiermark. -/
-  wohnsitzSteiermark : Bool
+  gewoehnlicherAufenthaltSteiermark : Bool
   /-- § 3 Abs 1 Z 2: akute Gewalt durch einen nahen Angehörigen. -/
   akuteGewalt : Bool
   /-- § 3 Abs 1 Z 3: Aufenthalt in einer sicheren Umgebung wird angestrebt. -/
@@ -107,7 +106,7 @@ structure Tatsachen where
 /-- § 1 und § 3 Abs 1: der Anspruch auf Hilfe steht fest, wenn die Person unter § 1 fällt und alle vier
 Ziffern erfüllt sind. -/
 def anspruchFestgestellt (p : Person) (t : Tatsachen) : Bool :=
-  p != .andere && t.wohnsitzSteiermark && t.akuteGewalt && t.sicherAufenthaltAngestrebt
+  p != .andere && t.gewoehnlicherAufenthaltSteiermark && t.akuteGewalt && t.sicherAufenthaltAngestrebt
     && t.einrichtungVereinbart
 
 /-- § 4 Abs 1 bis 3: höchstens Monate der Hilfe. `v2`: Verlängerung nach Abs 2 bewilligt; `v3`:
@@ -129,6 +128,12 @@ def tagsatzStopp (feststellung : Option Nat) (voraussetzungenFehlen : Bool) : We
   | none => .offen
   | some tage =>
     if voraussetzungenFehlen then (if tage ≤ 14 then .ja else .offen) else .nein
+
+/-- § 4 Abs 4: der Antrag auf Verlängerung ist spätestens zwei Wochen vor Fristablauf einzubringen (Lesart zu
+‚längstens‘). `fristtagFrei`: der 14. Tag davor ist arbeitsfrei; dann ist ein späterer Antrag offen, der Text
+regelt die Verschiebung nicht. -/
+def antragRechtzeitig (tageVorFristablauf : Nat) (fristtagFrei : Bool) : Wertung :=
+  if 14 ≤ tageVorFristablauf then .ja else if fristtagFrei then .offen else .nein
 
 /-- Datum als Zahl Jahr·10000 + Monat·100 + Tag, für den Vergleich mit dem Inkrafttreten. -/
 def datumKey (jahr monat tag : Nat) : Nat := jahr * 10000 + monat * 100 + tag
@@ -178,6 +183,10 @@ example : tagsatzStopp (some 5) false = .nein := by decide
 /-- Stichtag: vor dem 1. Jänner 2023 keine Aussage, danach sechs Monate mit beiden Verlängerungen. -/
 theorem obergrenze_stichtag : obergrenzeAm (datumKey 2022 12 31) true true = none ∧
     obergrenzeAm (datumKey 2023 1 1) true true = some 6 := by decide
+
+/-- § 4 Abs 4: 14 Tage vor Fristablauf sind rechtzeitig, 13 nicht; bei arbeitsfreiem Stichtag offen. -/
+theorem antrag_grenze_14 : antragRechtzeitig 14 false = .ja ∧ antragRechtzeitig 13 false = .nein ∧
+    antragRechtzeitig 13 true = .offen := by decide
 
 end AustrianLawLean.StGschEG.Hilfe
 

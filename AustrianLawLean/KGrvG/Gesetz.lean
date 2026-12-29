@@ -57,7 +57,22 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abgefragt am 28. Dezember 2026 in der Normsuche der RIS-Judikatur (VwGH, VfGH, LVwG) mit ‚K-GrvG‘: keine Treffer. Null Treffer heißen nur, dass das RIS unter dieser Abfrage nichts verzeichnet.
+Abgefragt am 29. Dezember 2026 in der Normsuche der RIS-Judikatur mit ‚GrundversorgungsG Krnt‘: VwGH 19 Treffer (zehn
+Rechtssätze gezeigt und gelesen), VfGH 1 (B 1298/09, zur Beschwerdelegitimation der Landesregierung), LVwG 22 (Entscheidungstexte,
+nur einzeln und auszugsweise angesehen; der gelesene Auszug betrifft Geldersatz für vorenthaltene Leistungen, nicht modelliert).
+
+* **VwGH Ra 2018/21/0013, 3. Juli 2018:** Der Fremde ist über seine Obliegenheiten zu informieren, erst daran knüpft die
+  Einstellung an (zur damaligen Fassung; `massnahmeGeboten` prüft die Information nicht). Die Ausreise nach § 2 Abs 6 ist ein
+  eigener Einstellungsgrund ohne Abwägung nach § 5a Abs 3; so liest es auch `anspruch`.
+* **VwGH 2011/01/0005, 27. Februar 2013** (Fassung vor LGBl. Nr. 32/2010): Die Unterstützungswürdigkeit fehlt nur bei besonders
+  schwerem Fehlverhalten (Wertung `unterstuetzungswuerdig`); lit b und d stellen allein auf die Nichtabschiebbarkeit ab.
+
+## Spannungen
+
+**Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
+
+* § 2 Abs 1 gewährt der Zielgruppe Leistungen als Anspruch, § 9 Abs 2 gibt einen Rechtsanspruch „nur für Fremde gemäß § 2
+  Abs. 3 lit. a.“ Das Modell trennt `anspruch` (Zielgruppe nach § 2) und `rechtsanspruch` (§ 9 Abs 2).
 
 ## Geltungsbeginn
 
@@ -85,6 +100,7 @@ Bereitschaft annehmen; das ist nicht modelliert und gehört in die Wertung `inte
 
 ## Nicht modelliert
 
+* Die Information über die Obliegenheiten (§ 3 Abs 7) als Voraussetzung der Einstellung.
 * Umfang, Mitwirkung, Rückerstattung (§ 3), unbegleitete Minderjährige und besondere Bedürfnisse (§§ 4, 4a), Höchstsätze (§ 6).
 * Die Ausnahme der organisatorisch nötigen Verlegung (§ 5a Abs 4), Rechtsberatung (§ 9 Abs 6).
 * Die Verschiebung der zweiwöchigen Frist des § 9 Abs 2 (Eingabe `verlangtInFrist`).
@@ -177,7 +193,7 @@ def stand9 : Datum := ⟨2024, 1, 1⟩
 /-- Ein Tag im geltenden Stand, für die Beispiele. -/
 def heute : Datum := ⟨2026, 12, 28⟩
 
-/-- § 2 Abs 1 bis 6, § 9 Abs 2 erster Satz: Anspruch auf Grundversorgung nach den Zielgruppen. Ein feststehender Ausschluss,
+/-- § 2 Abs 1 bis 6: Anspruch auf Grundversorgung nach den Zielgruppen (den Rechtsanspruch des § 9 Abs 2 prüft `rechtsanspruch`). Ein feststehender Ausschluss,
     das Ruhen, eine Ausreise ohne Rücknahmepflicht oder eine fehlende Schutzgruppe ergibt `nein`. Eine Ausreise mit
     Rücknahmepflicht sagt der Text nicht; das ergibt `offen`, soweit nicht eine andere Voraussetzung feststehend fehlt. Fehlt im
     Zulassungsverfahren die Zuweisung, ist offen, ob die Aufnahme nach Abs 5a auch diesen Ausschluss verdrängt. -/
@@ -266,7 +282,9 @@ structure Verhalten where
   sicherheitGefaehrdet : Wertung
   /-- § 5a Abs 1 Z 6: Waffen oder Munition entgegen dem Waffengesetz. -/
   waffen : Bool
-  /-- § 5a Abs 1 Z 7: beharrlich nicht zur Teilnahme an integrationsfördernden Maßnahmen bereit (Wertung). -/
+  /-- § 5a Abs 1 Z 7: beharrlich nicht zur Teilnahme an integrationsfördernden Maßnahmen bereit (Wertung). Nach Art. II Abs 2
+      LGBl. Nr. 32/2026 darf das bis zum erstmaligen Angebot der Integrationserklärung nicht angenommen werden (dann `nein`
+      eingeben). -/
   integrationVerweigert : Wertung
   /-- § 5a Abs 1 Z 8: schuldhaft Pflichten nach § 6 Abs 1 oder § 16c Abs 1 Integrationsgesetz verletzt (Wertung). -/
   pflichtSchuldhaft : Wertung

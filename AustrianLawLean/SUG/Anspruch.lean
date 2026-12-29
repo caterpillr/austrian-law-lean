@@ -34,7 +34,9 @@ Ansprüche auf Sonderunterstützung, die erstmals für Zeitraume nach Ablauf des
 geschrieben im RIS). **Lesart:** Die Sonderunterstützung gebührt ab dem Antragstag (§ 4 Abs 1), also entscheidet der
 Antragstag: vor dem 1. Jänner 2011 antwortet das Modell `offen`. Die Fassung davor (bis Ende 2010) verlangte in Z 1
 das 52. Lebensjahr, bei Beendigung bis Ende 1995 das 51. (`NOR40059378`); sie wird nicht gerechnet. Ansprüche nach
-Art. IV Abs 3 und Art. V Abs 7 (Übergang 1995/1996) sind nicht modelliert.
+Art. IV Abs 3 und Art. V Abs 7 (Übergang 1995/1996) sind nicht modelliert. Vor 2011 antwortet `anspruch` auch dann
+`offen`, wenn eine Voraussetzung der geltenden Fassung fehlt: Die früheren Fassungen und diese Übergangsfälle sind nicht
+durchgeprüft.
 
 ## Lesarten
 * **Altersgrenze nach § 1a.** Der Text sagt nicht, ob das Jahr der Beendigung oder das des Antrags zählt. Das Modell
@@ -49,7 +51,7 @@ Art. IV Abs 3 und Art. V Abs 7 (Übergang 1995/1996) sind nicht modelliert.
 Abfragen (29. Dezember 2026, Rechtssätze): VwGH „SUG §1“ 1 und „SUG §4“ 13 Treffer (davon gelesen 10): sie betreffen die
 Sozialunterstützungsgesetze der Länder, nicht dieses Gesetz. OGH „SUG §1“ 5 Treffer, zur Arbeitslosigkeit von
 Gemeinderatsmitgliedern (RS0086758, RS0050693, zur früheren Z 2) und zum Zweck der Leistung (RS0072833). Keine
-Entscheidung zur Zählweise des § 1a gefunden.
+Entscheidung zur Zählweise des § 1a gefunden. OGH „SUG §4“ und „SUG §13“ je 0 Treffer; zu § 5 siehe `SUG/Leistung`.
 
 ## Befunde
 * `spaeter_beantragt_offen`: Beispiel, in dem die Grenze nach dem Jahr der Beendigung erreicht ist, nach dem Jahr des
@@ -129,6 +131,9 @@ def alter (geburt ende antrag : Datum) : Wertung :=
 
 /-- Geltungsbeginn der geltenden Fassung des § 1 Abs 1 (Art. V Abs 25). -/
 def geltungsbeginn2011 : Datum := { jahr := 2011, monat := 1, tag := 1 }
+
+/-- § 4 Abs 1 in der geltenden Fassung gilt für Anfallstage nach dem 31. Dezember 2009 (Art. V Abs 22). -/
+def geltungsbeginn2010 : Datum := { jahr := 2010, monat := 1, tag := 1 }
 
 /-- Die Tatsachen zu § 1 Abs 1 SUG. Alle Felder sind Pflichtfelder. -/
 structure Fakten where
@@ -227,7 +232,7 @@ theorem spaeter_beantragt_offen :
 def vorschuss (f : Fakten) (leistungFestgestellt : Bool) : Wertung :=
   if leistungFestgestellt then nein else anspruch { f with wartezeit := true }
 
-/-- Der Vorschuss hängt nicht an der Wartezeit. -/
+/-- Der Vorschuss hängt nicht an der Wartezeit (ausgewiesen: folgt unmittelbar aus der Definition). -/
 theorem vorschuss_ohne_wartezeit (f : Fakten) (b w : Bool) :
     vorschuss { f with wartezeit := w } b = vorschuss f b := rfl
 
@@ -242,13 +247,13 @@ def vorEnde (tag : Datum) : Option Datum → Wertung
 /-- § 4 Abs 1: Läuft die Leistung am Tag `tag`? `beginnTag` ist der Tag, ab dem sie gebührt (`beginn`, § 4 Abs 2),
     `invaliditaetspension` der Anfall einer Pension wegen geminderter Arbeitsfähigkeit (nicht Knappschaftspension) oder
     dauernder Erwerbsunfähigkeit, `alterspension` der Tag, an dem die Voraussetzungen einer Alterspension (nicht
-    Knappschaftssold) erfüllt sind; `none`, wenn nicht eingetreten. Beginnt die Leistung vor 2011, `offen` (§ 4 Abs 1
-    galt in dieser Fassung nach Art. V Abs 22 erst für Anfallstage nach 2009; die Fassung davor ist nicht gerechnet).
+    Knappschaftssold) erfüllt sind; `none`, wenn nicht eingetreten. Beginnt die Leistung vor 2010, `offen` (§ 4 Abs 1
+    gilt in dieser Fassung nach Art. V Abs 22 erst für Anfallstage nach 2009; die Fassung davor ist nicht gerechnet).
     Der Anspruch selbst (§ 1) und das Ruhen (§ 2) sind nicht mitgeprüft.
     @key 10008279/p4/abs1 -/
 def laeuftAm (beginnTag : Datum) (invaliditaetspension alterspension : Option Datum) (tag : Datum) : Wertung :=
   if lt tag beginnTag then nein
-  else if lt beginnTag geltungsbeginn2011 then offen
+  else if lt beginnTag geltungsbeginn2010 then offen
   else Wertung.und (vorEnde tag invaliditaetspension) (vorEnde tag alterspension)
 
 private def d (j m t : Nat) : Datum := { jahr := j, monat := m, tag := t }
@@ -260,14 +265,18 @@ example : laeuftAm (d 2024 3 1) none (some (d 2027 5 1)) (d 2027 5 1) = offen :=
 example : laeuftAm (d 2024 3 1) none (some (d 2027 5 1)) (d 2027 5 2) = nein := by decide
 example : laeuftAm (d 2024 3 1) (some (d 2025 1 1)) (some (d 2027 5 1)) (d 2025 1 2) = nein := by decide
 example : laeuftAm (d 2009 3 1) none none (d 2012 1 1) = offen := by decide
+example : laeuftAm (d 2009 12 31) none none (d 2010 4 1) = offen := by decide
+example : laeuftAm (d 2010 1 1) none none (d 2010 4 1) = ja := by decide
 
 /-- § 4 Abs 2: Ab welchem Tag die Leistung gebührt, wenn die Voraussetzungen ab `seit` erfüllt sind und am
     `antragstag` geltend gemacht wird. Rückwirkend ab `seit` nur, wenn `seit` ein Samstag, Sonntag oder gesetzlicher
     Feiertag ist, der Anspruch an diesem Tag nicht geruht hat und am darauffolgenden Werktag geltend gemacht wurde
-    (ob das der Tag des Antrags ist, sagt die Eingabe).
+    (ob das der Tag des Antrags ist, sagt die Eingabe). **Lesart:** Ein Antrag vor `seit` wirkt erst ab `seit`, denn
+    vorher gebührt nichts (§ 1).
     @key 10008279/p4/abs2 -/
 def beginn (seit antragstag : Datum) (feiertag geruht amFolgendenWerktag : Bool) : Datum :=
-  if (wochentag seit ≥ 5 || feiertag) && !geruht && amFolgendenWerktag then seit else antragstag
+  if lt antragstag seit then seit
+  else if (wochentag seit ≥ 5 || feiertag) && !geruht && amFolgendenWerktag then seit else antragstag
 
 /-- 6. und 7. Jänner 2024 sind Samstag und Sonntag; Antrag am Montag, dem 8. -/
 example : beginn (d 2024 1 6) (d 2024 1 8) false false true = d 2024 1 6 := by decide
@@ -275,6 +284,8 @@ example : beginn (d 2024 1 6) (d 2024 1 8) false true true = d 2024 1 8 := by de
 example : beginn (d 2024 1 6) (d 2024 1 9) false false false = d 2024 1 9 := by decide
 /-- Ein Werktag ohne Feiertag: keine Rückwirkung. -/
 example : beginn (d 2024 1 8) (d 2024 1 9) false false true = d 2024 1 9 := by decide
+/-- Antrag vor Ende des Dienstverhältnisses: die Leistung gebührt erst ab Erfüllung der Voraussetzungen. -/
+example : beginn (d 2024 3 1) (d 2024 2 1) false false false = d 2024 3 1 := by decide
 /-- Feiertag an einem Montag (1. Jänner 2024). -/
 example : beginn (d 2024 1 1) (d 2024 1 2) true false true = d 2024 1 1 := by decide
 

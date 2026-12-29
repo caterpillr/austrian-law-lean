@@ -57,10 +57,9 @@ der Betrag des Abs 1 ist danach nicht neu gefasst. §§ 5, 6 und 13 gelten laut 
 ## Rechtsprechung
 
 Abgefragt am 28. Dezember 2026 (Landesverwaltungsgericht Steiermark). ‚Pflichtjahr UND Beitragsersatz‘: ein Treffer,
-ECLI:AT:LVWGST:2022:LVwG.41.25.7341.2022 (7. November 2022): Die Beschwerde gegen die Ablehnung einer Kostenerstattung für
-das Kindergartenjahr wird abgewiesen; die Entscheidung beschreibt den Beitragsersatz des StKBFG 2019 »pro vollem Betreuungsmonat
-für höchstens zehn Monate«. Sie bestätigt die Obergrenze von § 8 Abs 2, entscheidet aber keine der offenen Lesarten; ihr
-Gegenstand ist ein Anspruch der Eltern nach dem StKBBG, kein Anspruch der Erhalterin auf Beitragsersatz. ‚Baukosten UND
+ECLI:AT:LVWGST:2022:LVwG.41.25.7341.2022 (7. November 2022): Die Beschwerde betraf die Rückerstattung des
+Elternbeitrags nach § 8 Abs 6 in der damaligen Fassung (seit 1. Jänner 2024 außer Kraft); zu § 8 Abs 1 bis 5 in der
+modellierten Fassung entscheidet das Erkenntnis nichts. ‚Baukosten UND
 Rückzahlung UND Steiermark‘ (ein Treffer, Tirol, nicht einschlägig) und ‚Kinderbildungs- UND -betreuungseinrichtung UND
 Steiermark‘ (10 Treffer, Normen des StKBBG, des BehindertenG und des SUG, keine zu § 13 StKBFG) geben zur Rückzahlung nichts her;
 § 13 Abs 3 und 4 bleibt bei den Lesarten im Befund.
@@ -74,12 +73,14 @@ Steiermark‘ (10 Treffer, Normen des StKBBG, des BehindertenG und des SUG, kein
   schweigt § 5 Abs 2 (`ganztag_heilpaed_nicht_geregelt`).
 * **Integrationsgruppen brauchen beide Zahlen.** Vier Kinder mit besonderen Erziehungsansprüchen allein
   genügen nicht; es müssen sechs ohne solche Ansprüche hinzukommen (`integration_beide_zahlen`).
-* **Eine zu kurze Öffnung senkt die Förderform, sie beendet sie nicht** (§ 6 Abs 2). Eine erweiterte
-  Ganztagsgruppe mit elf Stunden am Tag gilt als Ganztagsgruppe (`oeffnung_naechstniedriger`).
+* **Eine zu kurze Öffnung senkt die Förderform** (§ 6 Abs 2). Eine erweiterte Ganztagsgruppe mit elf Stunden am Tag
+  gilt als Ganztagsgruppe (`oeffnung_naechstniedriger`); unter fünf Stunden gebührt nichts. Heilpädagogische
+  Kindergärten und Horte (kooperativ, Integration) brauchen nach lit d sechs Stunden (`heilpaed_sechs_stunden`).
 * **Der Pflichtjahr-Beitragsersatz ist bei höchstens zehn Monaten gedeckelt.** Die Summe bleibt auch bei
   mehr Betriebsmonaten bei zehn Monatsbeträgen (`pflichtjahr_hoechstens_zehn`).
-* **Unter 30 Wochenstunden regelt § 8 die Kostenfrage nicht.** Das Modell sagt dort ‚nicht geregelt‘
-  und nicht ‚erlaubt‘ (`kostenbeitrag_grenze_30`).
+* **Kein Kostenbeitrag für die ersten 30 Wochenstunden** (§ 8 Abs 1 Z 2, Lesart zu ‚Betreuungsausmaß von mindestens
+  30 Wochenstunden‘): bis 30 Stunden ist der Besuch außerhalb der Hauptferien beitragsfrei, darüber verlangt § 8 nur
+  die ersten 30 Stunden frei (`kostenbeitrag_grenze_30`). Gegenlesart: ab 30 Stunden gar kein Beitrag.
 * **Die Rückzahlung der Baukosten ist offen, wo der Text schweigt.** Mit zehn Betriebsjahren wird nichts
   zurückgezahlt, bis zwei Stilllegungsjahre bleiben es so (`rueckzahlung_grenze`, `rueckzahlung_stilllegung_bis_zwei`).
   Für eine Stilllegung von mehr als zwei Jahren schweigt der Text (`rueckzahlung_stilllegung_offen`). Unter zehn
@@ -95,8 +96,9 @@ Steiermark‘ (10 Treffer, Normen des StKBBG, des BehindertenG und des SUG, kein
 * **Wertsicherung** der Beträge (§ 2 Abs 3, § 3 Abs 2, § 8 Abs 4, § 28 Abs 3): alle Beträge gelten
   nominal, wie im Gesetzestext genannt; Anpassungen sind nicht geprüft.
 * **Einnahmen-Ausgaben-Prüfung und Bedarf** (§ 4 Abs 1 lit a und d); **Ausnahmegenehmigungen** der Landesregierung
-  (§ 4 Abs 1 lit b, Abs 4) sind eine Eingabe, das Modell rechnet ohne sie. Dazu die Voraussetzungen des StKBBG
-  (Personalausstattung, § 50 Abs 1 lit b, Heilpädagogische Gruppen mit sechs Stunden).
+  (§ 4 Abs 1 lit b, Abs 4) sind nicht modelliert. Ebenso die Voraussetzungen des StKBBG
+  (Personalausstattung, § 50 Abs 1 lit b) und die Stufen der Öffnungsform für Heilpädagogische Gruppen (§ 6 Abs 1 lit d
+  nennt nur sechs Stunden).
 * **Überbrückungshilfe** der Tagesmütter (§ 3 Abs 5 und 6: 5,69 Euro je Stunde, 100 bis 407 Betreuungsstunden im Monat),
   **Nachmittagsbetreuung** (§ 1 Abs 7: 190 Euro monatlich) und **Ausschluss, Rückzahlung und Kürzung** (§ 4 Abs 2 bis 5).
 * **Baukosten-Förderung** (§§ 12 bis 15 ohne Rückzahlung): ohne Rechtsanspruch, nach Richtlinien.
@@ -171,11 +173,16 @@ def gebuehrtGanztag (stunden : Nat) : Option Form :=
 def gebuehrtErweitert (stunden : Nat) : Option Form :=
   if 12 ≤ stunden then some .erweitert else gebuehrtGanztag stunden
 
-/-- § 6 Abs 1 und 2: die Form, für die die Förderung gebührt; `none`: unter fünf Stunden. -/
+/-- § 6 Abs 1 lit a bis c und Abs 2: die Form, für die die Förderung gebührt; `none`: unter fünf Stunden. Nicht für
+die heilpädagogischen Gruppen der lit d (`heilpaedMindestzeitErfuellt`), Tageseltern und Nachmittagsbetreuung. -/
 def gebuehrt : Form → Nat → Option Form
   | .halbtag, stunden => gebuehrtHalbtag stunden
   | .ganztag, stunden => gebuehrtGanztag stunden
   | .erweitert, stunden => gebuehrtErweitert stunden
+
+/-- § 6 Abs 1 lit d: heilpädagogische Kindergärten und Horte (kooperative Gruppe, Integrationsgruppe) brauchen
+sechs Stunden. -/
+def heilpaedMindestzeitErfuellt (stunden : Nat) : Bool := decide (6 ≤ stunden)
 
 /-- § 2 Abs 1: Zuzahlung zum Personalaufwand (300 Euro je Monat und Gruppe, in Cent) für Ganztags-
 und erweiterte Ganztagsgruppen. Für Halbtagsgruppen regelt § 2 nichts (`none`). Grundbetrag ohne
@@ -191,23 +198,24 @@ def nachmittagZulaessig (wochenstunden : Nat) : Bool := decide (10 ≤ wochenstu
 /-- § 8 Abs 1: Ergebnis der Kostenfrage für ein Kind im Pflichtjahr. -/
 inductive Kostenbeitrag where
   | frei
+  | ersteDreissigFrei
   | befugtInHauptferien
   | nichtVonDerRegelErfasst
-  | nichtGeregelt
   deriving DecidableEq
 
-/-- § 8 Abs 1 Z 2: ab 30 Wochenstunden wird kein Kostenbeitrag eingehoben, außer in den Hauptferien
-(dort können Beiträge für jedes Ausmaß eingehoben werden). Ohne Pflichtjahr gilt § 8 nicht. Unter
-30 Wochenstunden schweigt § 8: ‚nicht geregelt‘, nicht ‚erlaubt‘. -/
+/-- § 8 Abs 1 Z 2: außerhalb der Hauptferien wird für ein Betreuungsausmaß von mindestens 30 Wochenstunden kein
+Kostenbeitrag eingehoben. Lesart: die ersten 30 Stunden sind frei, also bis 30 Stunden `frei`, darüber
+`ersteDreissigFrei` (für den Rest sagt § 8 nichts; die Gegenlesart, gar kein Beitrag ab 30 Stunden, wird nicht
+behauptet). In den Hauptferien dürfen Beiträge eingehoben werden; ohne Pflichtjahr gilt § 8 nicht. -/
 def kostenbeitrag (imPflichtjahr : Bool) (wochenstunden : Nat) (hauptferien : Bool) : Kostenbeitrag :=
   if !imPflichtjahr then .nichtVonDerRegelErfasst
   else if hauptferien then .befugtInHauptferien
-  else if 30 ≤ wochenstunden then .frei
-  else .nichtGeregelt
+  else if wochenstunden ≤ 30 then .frei
+  else .ersteDreissigFrei
 
-/-- § 8 Abs 1 Z 1: Anspruch auf Förderung für die Gruppe, oder die Förderung scheitert nur an zu
-geringen Kinderzahlen. -/
-def pflichtjahrAnspruch (gruppeFoerdert nurWegenKinderzahl : Bool) : Bool :=
+/-- § 8 Abs 1 Z 1: Förderanspruch der Gruppe nach § 1, oder er scheitert nur an zu geringen Kinderzahlen.
+Nur Z 1; Z 2 ist `kostenbeitrag`. -/
+def pflichtjahrZifferEinsErfuellt (gruppeFoerdert nurWegenKinderzahl : Bool) : Bool :=
   gruppeFoerdert || nurWegenKinderzahl
 
 /-- § 8 Abs 1: monatlicher Pflichtjahr-Beitragsersatz je Kind, 150,54 Euro in Cent. Das ist der Grundbetrag
@@ -233,16 +241,20 @@ Jahre ohne Betrieb, `vorzeitigVonAussen`: Schließung, die nicht im Einflussbere
 Mit zehn Betriebsjahren gibt es nach Abs 3 keine Rückzahlung; bis zwei Stilllegungsjahre ändert das nichts, über zwei
 schweigt der Text (`offen`). Unter zehn Betriebsjahren ist anteilig zurückzuzahlen, jedes fehlende Betriebsjahr ein
 Zehntel (Lesart: ‚abgestuft nach Jahren aliquot‘). Bei vorzeitiger Schließung von außen entfällt die Rückzahlung nur
-insoweit, als die Liegenschaft nicht anderweitig genutzt werden kann; den Anteil nennt der Text nicht (`offen`). -/
+insoweit, als die Liegenschaft nicht anderweitig genutzt werden kann; den Anteil nennt der Text nicht (`offen`).
+Nur für Förderungen nach diesem Gesetz (in Kraft ab 14. September 2020; das Vorgängergesetz ist nicht gelesen) und
+nicht für Tageseltern (§ 12 Abs 2). -/
 def rueckzahlung (betriebsJahre stilllegungJahre : Nat) (vorzeitigVonAussen : Bool) : Rueckzahlung :=
   if 10 ≤ betriebsJahre then (if 2 < stilllegungJahre then .offen else .keine)
   else if vorzeitigVonAussen then .offen
   else .anteilig (10 - betriebsJahre)
 
-/-- § 3 Abs 1: Förderung der Arbeitgeberin oder des Arbeitgebers von Tageseltern. -/
+/-- § 3 Abs 1: Stunden- und Betreuungsgrenze für die Förderung der Arbeitgeberin oder des Arbeitgebers von
+Tageseltern. `traegerNachStKBBG`: die Arbeitgeberseite ist nach § 50 Abs 1 lit b StKBBG tätig (§ 3 Abs 3). Die
+Voraussetzungen des § 4 sind nicht geprüft. -/
 def tagesmutterFoerderungFestgestellt (stundenProMonat kleinsteWochenstunden : Nat)
-    (erhalterOeffentlichOderPrivat : Bool) : Bool :=
-  decide (100 ≤ stundenProMonat) && decide (5 ≤ kleinsteWochenstunden) && erhalterOeffentlichOderPrivat
+    (traegerNachStKBBG : Bool) : Bool :=
+  decide (100 ≤ stundenProMonat) && decide (5 ≤ kleinsteWochenstunden) && traegerNachStKBBG
 
 /-- § 3 Abs 2: 3,88 Euro je volle Betreuungsstunde, in Cent (Grundbetrag ohne Wertsicherung). -/
 def tagesmutterBetragCent (stunden : Nat) : Nat := 388 * stunden
@@ -293,9 +305,15 @@ theorem pflichtjahr_hoechstens_zehn (m : Nat) : pflichtjahrSumme m ≤ 150540 :=
 /-- § 8 Abs 2: neun Monate bleiben neun, elf Monate werden zehn. -/
 theorem pflichtjahr_monate_grenze : pflichtjahrMonate 9 = 9 ∧ pflichtjahrMonate 11 = 10 := by decide
 
-/-- § 8 Abs 1 Z 2: 30 Wochenstunden sind frei, 29 nicht geregelt, in den Hauptferien befugt. -/
-theorem kostenbeitrag_grenze_30 : kostenbeitrag true 29 false = .nichtGeregelt ∧
-    kostenbeitrag true 30 false = .frei ∧ kostenbeitrag true 29 true = .befugtInHauptferien := by decide
+/-- § 8 Abs 1 Z 2 (Lesart): 29 und 30 Wochenstunden sind frei, bei 31 nur die ersten 30; in den Hauptferien befugt. -/
+theorem kostenbeitrag_grenze_30 : kostenbeitrag true 29 false = .frei ∧ kostenbeitrag true 30 false = .frei ∧
+    kostenbeitrag true 31 false = .ersteDreissigFrei ∧ kostenbeitrag true 29 true = .befugtInHauptferien := by decide
+
+/-- § 6 Abs 1 lit d: fünf Stunden genügen heilpädagogischen Gruppen nicht, sechs schon. -/
+theorem heilpaed_sechs_stunden : heilpaedMindestzeitErfuellt 5 = false ∧ heilpaedMindestzeitErfuellt 6 = true := by decide
+
+/-- § 8 Abs 1 Z 1: eine nur an der Kinderzahl gescheiterte Gruppe erfüllt Z 1. -/
+example : pflichtjahrZifferEinsErfuellt false true = true ∧ pflichtjahrZifferEinsErfuellt false false = false := by decide
 
 /-- § 8 Abs 1: ohne Kinderbetreuungsjahr gilt § 8 nicht. -/
 example : kostenbeitrag false 40 false = .nichtVonDerRegelErfasst := by decide

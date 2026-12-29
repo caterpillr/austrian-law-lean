@@ -38,14 +38,16 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Das Modell gibt die Fassungen wieder, die das RIS am 28. Dezember 2026 ausweist: § 5 Abs 1 ab 1. März 2022,
 § 3, § 6, § 8, § 9 und § 9a ab 1. Jänner 2025. Die Beträge des § 6 Abs 3 gelten in dieser Fassung; für einen Monat
-vor dem 1. Jänner 2025 ist das Modell nicht geprüft. Das Alter des Kindes (§ 5 Abs 1 lit a) wird je Monat geprüft.
+vor dem 1. Jänner 2025 ist das Modell nicht geprüft. Seit dem 1. Jänner 2026 gilt die Kärntner Familienzuschussverordnung
+2026 (Gesetzesnummer 20001016, LGBl. Nr. 95/2025) nach § 6 Abs 4. Die konsolidierte Fassung im RIS zeigt
+nur ihren Langtitel, die neuen Beträge sind daher nicht gelesen: `monatsbetragAm` gibt ab diesem Tag `none`. Das Alter des Kindes (§ 5 Abs 1 lit a) wird je Monat geprüft.
 
 ## Rechtsprechung
 
 Abgefragt am 28. Dezember 2026: Landesverwaltungsgericht Kärnten, Suchworte ‚Familienzuschuss UND Kärnten‘ (7 Treffer,
 keiner mit einer Norm des K-FFG), ‚Familienförderungsgesetz UND Kärnten‘ (0); Verwaltungsgerichtshof ‚Familienzuschuss
-UND Kärnten‘ (0). Keine Entscheidung zu § 6, § 8 Abs 6 oder § 9a. Die Verordnung nach § 6 Abs 4 blieb ohne Treffer
-(`ris.py gesetz`, Titel ‚Familienzuschuss‘: mehrere oder keine Gesetze), ist also ungeprüft.
+UND Kärnten‘ (0). Keine Entscheidung zu § 6, § 8 Abs 6 oder § 9a. Zur Verordnung nach § 6 Abs 4 (abgefragt am 29. Dezember 2026, Verwaltungsgerichtshof, Landesverwaltungsgericht,
+Verfassungsgerichtshof unter ihrem Titel) kein Rechtssatz.
 
 ## Befunde
 
@@ -63,8 +65,8 @@ UND Kärnten‘ (0). Keine Entscheidung zu § 6, § 8 Abs 6 oder § 9a. Die Vero
   des Monats Geburtstag hat; Eingabe `vollendetInMonat`; `monat_zahlbar_grenze`).
 * **Die Gesamtdauer ist 48 Monate, die Antragsdauer sechs Monate.** Beide Grenzen gelten getrennt
   (`dauer_grenzen`).
-* **Die Stufenbeträge sind Stand des Gesetzestextes (Fassung 1. Jänner 2025).** Ob die Verordnung nach
-  § 6 Abs 4 neuere Beträge festgesetzt hat, ist nicht geprüft; das Modell rechnet mit dem Gesetzestext.
+* **Die Stufenbeträge sind die des Gesetzestextes (Stand 2025).** Ab dem 1. Jänner 2026 gelten die Beträge der
+  Verordnung nach § 6 Abs 4; sie sind nicht modelliert (`monatsbetragAm` gibt dort `none`).
 
 ## Spannungen
 
@@ -76,8 +78,8 @@ Keine.
   Lohnsteuer, Sonderausgaben): das anrechenbare Jahreseinkommen wird als Eingabe übergeben.
 * **Verweis § 5 Abs 1 lit c auf § 7 Abs 2:** § 7 Abs 2 ist entfallen; das gewichtete Pro-Kopf-Einkommen
   ist in § 6 Abs 1 und 2 bestimmt. Das Modell folgt § 6.
-* **Verordnung nach § 6 Abs 4** (Valorisierung der Beträge über den Verbraucherpreisindex): nicht
-  abgefragt; die Beträge sind Stand des Gesetzes.
+* **Verordnung nach § 6 Abs 4** (Kärntner Familienzuschussverordnung 2026, ab 1. Jänner 2026): die neu
+  festgesetzten Beträge und Einkommensgrenzen.
 * **Pflege und Erziehung im gemeinsamen Haushalt** (§ 4 erster Satz): die Voraussetzung wird durch die Eingaben
   `foerderungswerber` (§ 2) und `ueberwiegendBetreut` (§ 5 Abs 1 lit g) abgebildet, nicht als eigene Prüfung.
 * **Förderungsgrundsätze** (§ 3): Abs 1 ist ein Ziel ohne Rechtsfolge; Abs 2 gewährt den Zuschuss nur auf Antrag
@@ -164,7 +166,8 @@ def voraussetzungenFestgestellt (t : Tatsachen) (p : Nat) : Bool :=
 
 /-- § 6 Abs 1 bis 3 mit § 5 Abs 1: Monatsbetrag des Familienzuschusses für einen Monat, in dem
 das Kind noch zahlbar ist (siehe `alterZahlbar`). `none`: keine Förderung, auch ohne Kind im Haushalt
-(§ 2 Abs 1: Förderungswerber mit mindestens einem Kind). -/
+(§ 2 Abs 1: Förderungswerber mit mindestens einem Kind). Die Beträge sind die des Gesetzestextes (2025).
+`none` heißt: kein Anspruch nach der Regel des § 5 Abs 1; der Zuschuss in Härtefällen (§ 5 Abs 2) ist nicht modelliert. -/
 def monatsbetrag (h : Haushalt) (kinder jahrCent : Nat) (t : Tatsachen) : Option Nat :=
   let p := proKopfEuro jahrCent (gewichtung h kinder)
   if kinder = 0 then none
@@ -198,9 +201,11 @@ def rueckforderungVerjaehrt (letzteAuszahlungsjahr jetzt : Nat) : Bool :=
 /-- Datum als Zahl Jahr·10000 + Monat·100 + Tag, für den Vergleich mit dem Inkrafttreten. -/
 def datumKey (jahr monat tag : Nat) : Nat := jahr * 10000 + monat * 100 + tag
 
-/-- Stichtag (§ 6 Abs 3 in der Fassung ab 1. Jänner 2025): vor diesem Tag keine Aussage, `none`. -/
+/-- Stichtag (Schlüssel aus `datumKey`): vor dem 1. Jänner 2025 (ältere Fassung) und ab dem 1. Jänner 2026
+(Beträge der Verordnung nach § 6 Abs 4, nicht gelesen) keine Aussage, `none`. -/
 def monatsbetragAm (stichtag : Nat) (h : Haushalt) (kinder jahrCent : Nat) (t : Tatsachen) : Option Nat :=
-  if stichtag < datumKey 2025 1 1 then none else monatsbetrag h kinder jahrCent t
+  if stichtag < datumKey 2025 1 1 ∨ datumKey 2026 1 1 ≤ stichtag then none
+  else monatsbetrag h kinder jahrCent t
 
 /-! ## Sätze und Beispiele -/
 
@@ -271,6 +276,10 @@ example : monatsbetragAm (datumKey 2024 12 1) .zweiErwachsene 2 3600000 ⟨true,
 
 /-- Stichtag: am 1. Jänner 2025 gilt die Fassung, der Betrag ist 60 Euro. -/
 example : monatsbetragAm (datumKey 2025 1 1) .zweiErwachsene 2 3600000 ⟨true, true, true, true, true, true, true⟩ = some 60 := by decide
+
+/-- Stichtag: am 31. Dezember 2025 noch der Gesetzesbetrag, ab dem 1. Jänner 2026 (Verordnung) keine Aussage. -/
+example : monatsbetragAm (datumKey 2025 12 31) .zweiErwachsene 2 3600000 ⟨true, true, true, true, true, true, true⟩ = some 60
+    ∧ monatsbetragAm (datumKey 2026 1 1) .zweiErwachsene 2 3600000 ⟨true, true, true, true, true, true, true⟩ = none := by decide
 
 end AustrianLawLean.KFFG.Familienzuschuss
 

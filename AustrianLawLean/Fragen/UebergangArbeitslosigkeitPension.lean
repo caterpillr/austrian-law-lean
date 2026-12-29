@@ -21,8 +21,9 @@ open AustrianLawLean.UeberbrG.Anspruch
 
 /-- **Frage:** Ich war beim Bund beschäftigt, nach § 1 Abs 2 lit a oder b AlVG von der
     Arbeitslosenversicherungspflicht ausgenommen, bin am 30. Juni 2025 ohne Ruhebezug
-    ausgeschieden, arbeitslos, arbeitsfähig und arbeitswillig, hätte Anwartschaft und Bezugsdauer für Arbeitslosengeld
-    bin nicht gesperrt und habe einen Antrag gestellt. Ist mir Überbrückungshilfe zu gewähren?
+    ausgeschieden, arbeitslos, arbeitsfähig und arbeitswillig, kann und darf eine Beschäftigung aufnehmen, hätte
+    Anwartschaft und Bezugsdauer für Arbeitslosengeld, bin nicht gesperrt, habe weder eine Altersleistung noch die
+    Voraussetzungen einer Alterspension und habe einen Antrag gestellt. Ist mir Überbrückungshilfe zu gewähren?
     **Antwort:** Ja, dem Grunde nach (§ 1 Abs 1 ÜHG), solange noch kein AlVG-Anspruch erworben ist (§ 3). -/
 theorem frage_ueberbrueckung : anspruch beispiel (d 2025 7 1) = .zuGewaehren := by decide
 
@@ -39,18 +40,19 @@ theorem frage_ueberbrueckung_alvg :
 
 /-- **Frage:** Ich war bei einem Arbeitgeber beschäftigt, den weder § 1 noch § 6 ÜHG nennt, etwa einem privaten
     Unternehmen. Steht nach dem ÜHG fest, dass ich nichts bekomme?
-    **Antwort:** Offen: Das Gesetz regelt diesen Dienstgeber nicht; das Modell sagt ‚nicht geregelt‘, nicht ‚nein‘. -/
+    **Antwort:** Offen: Das ÜHG nennt diesen Dienstgeber nicht und gibt daraus nichts; ob anderes Recht, etwa das AlVG,
+    etwas gibt, prüft das Modell nicht. -/
 theorem frage_ueberbrueckung_sonst :
     anspruch { beispiel with dienstgeber := .sonst } (d 2025 7 1) = .nichtGeregelt := by decide
 
 /-- **Frage:** Meine letzte öffentlich-rechtliche Dienstzeit beim Bund dauerte 363 Tage, ich brauche 364 für die Anwartschaft und war davor
-    100 Tage arbeitslosenversichert. Zählen die 100 Tage mit?
+    100 Tage arbeitslosenversichert. Zählen die 100 Tage mit, wenn alles in die Rahmenfrist des § 14 AlVG fällt?
     **Antwort:** Ja: Die Zeit beträgt dann 463 Tage (§ 2 Abs 2 ÜHG). -/
 theorem frage_zurechnung : anwartschaftsZeit 363 100 364 = 463 := by decide
 
 /-- **Frage:** Ich habe die Überbrückungshilfe ausgeschöpft und würde jetzt Notstandshilfe bekommen. Ist mir die
     erweiterte Hilfe zu gewähren?
-    **Antwort:** Offen: Sie „kann“ gewährt werden; das ist Ermessen (§ 1 Abs 2 ÜHG). -/
+    **Antwort:** Offen: Sie „kann“ gewährt werden, darüber entscheidet die Stelle im Ermessen (§ 1 Abs 2 ÜHG). -/
 theorem frage_erweitert : erweitert true true ja ja = .ermessen := by decide
 
 end UeberbrG

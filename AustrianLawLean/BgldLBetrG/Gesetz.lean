@@ -262,7 +262,8 @@ theorem mehr_als_drei_tage : abwesenheitBefugnis heute 3 nein = nein ∧ abwesen
 
 /-- § 5a Abs 6: Für Fremde im Sinne des § 2 Abs 1 Z 1 (Asylwerber) sind Leistungen nach zweimaliger Verweigerung gemeinnütziger
     Hilfstätigkeiten einzustellen. Abs 5 gilt sinngemäß: `abs5Gewahrt` steht dafür, dass die Einstellung verhältnismäßig ist und
-    die medizinische Notversorgung wahrt. `ja` heißt: Diese Pflicht besteht. -/
+    die medizinische Notversorgung wahrt. `ja` heißt: Diese Pflicht besteht. `nein` wegen `abs5Gewahrt` betrifft nur die geplante
+    Art der Einstellung; eine Einstellung, die Abs 5 wahrt, bleibt nach Abs 6 Pflicht. -/
 def einstellungPflicht (stichtag : Datum) (asylwerber : Bool) (verweigerungen : Nat) (abs5Gewahrt : Wertung) : Wertung :=
   if Datum.lt stichtag stand5a then offen else und (ofBool (asylwerber && decide (verweigerungen ≥ 2))) abs5Gewahrt
 

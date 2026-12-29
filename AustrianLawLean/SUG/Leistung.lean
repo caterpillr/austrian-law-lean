@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.AlVG.Leistungshoehe
 
 /-!
 # Sonderunterstützung: Ruhen, Anrechnung, Sonderzahlung, Beiträge (§§ 2, 5, 7, 10, 13, 18 SUG)
@@ -40,7 +41,11 @@ Abs 26). Diese Verordnung ist nicht gelesen: Der Stand ist eine Eingabe, und unb
 in den geltenden Sätzen ab 1. Jänner 2011 (Art. V Abs 24); für frühere Zeiten nicht modelliert.
 
 ## Rechtsprechung
-Keine Entscheidung zu einer der hier gerechneten Zahlen gelesen; die Trefferlisten stehen in `SUG/Anspruch`.
+Abfrage (29. Dezember 2026, Rechtssätze): OGH „SUG §5“ 3 Treffer. RS0109688 (10ObS75/98x): § 292 ASVG ist bei der
+Ermittlung des Ausmaßes analog anzuwenden, die nach dem Ausgleichszulagenrecht anzurechnenden Einkünfte sind auch hier
+anzurechnen. RS0072837 (10ObS12/88): § 292 Abs 8 ASVG (bzw. die Parallelbestimmungen des GSVG und BSVG) ist beim
+anzurechnenden Einkommen immer anzuwenden. RS0050739 betrifft die Rückforderung (§ 25 AlVG), nichts Modelliertes. Zu den
+übrigen hier gerechneten Bestimmungen ist keine Entscheidung gelesen.
 
 ## Befunde
 * `jahresbetrag`: Bei durchgehendem Bezug und gleichbleibender Leistung ergeben sich im Jahr vierzehn Monatsbeträge
@@ -89,37 +94,44 @@ inductive Einkommen where
   | unfallversicherung
   | witwenpension
   | sonderzahlungAusVoruebergehenderBeschaeftigung
-  /-- Nettoeinkommen aus vorübergehender Erwerbstätigkeit (§ 21a AlVG, über § 13 Satz 1), mit der
-      Geringfügigkeitsgrenze des Kalendermonats in Cent. -/
-  | voruebergehend (geringfuegigkeitsgrenze : Nat)
   | sonstiges
   deriving DecidableEq, Repr
 
-/-- Anzurechnender Betrag eines Kalendermonats in Zehntel-Cent. `beiFestsetzung`: schon bei der Festsetzung nach Abs 2
-    berücksichtigt. Vorübergehende Erwerbstätigkeit: 90 vH des Nettoeinkommens über der Geringfügigkeitsgrenze
-    (§ 21a Abs 3 AlVG).
+/-- Anzurechnender Betrag eines Kalendermonats in Cent. `beiFestsetzung`: schon bei der Festsetzung nach Abs 2
+    berücksichtigt. Ein nach § 292 Abs 8 ASVG pauschal anzusetzendes Einkommen aus einem übergebenen land- und
+    forstwirtschaftlichen Betrieb (RS0072837) muss in `cent` schon enthalten sein. Einkommen aus vorübergehender
+    Erwerbstätigkeit: `anrechnungVoruebergehend`.
     @key 10008279/p5/abs3
-    @key 10008279/p13
     @nicht-modelliert 10008279/p5/abs1: Höhe nach fiktiver Pension, Versicherungsverlauf keine Eingabe
     @nicht-modelliert 10008279/p5/abs2: Ausgleichszulage nach §§ 292 bis 296 ASVG
     @nicht-modelliert 10008279/p5/abs5: Anpassungsfaktor nach § 108h ASVG
     @nicht-modelliert 10008279/p5/abs6: Familienbeihilfe, wirkt auf das FLAG -/
 def anrechnung (cent : Nat) (art : Einkommen) (beiFestsetzung : Bool) : Nat :=
   if beiFestsetzung then 0 else match art with
-    | .sonstiges => cent * 10
-    | .voruebergehend grenze => (cent - grenze) * 9
+    | .sonstiges => cent
     | _ => 0
 
-example : anrechnung 50000 .sonstiges false = 500000 := by decide
+example : anrechnung 50000 .sonstiges false = 50000 := by decide
 example : anrechnung 50000 .sonstiges true = 0 := by decide
 example : anrechnung 50000 .witwenpension false = 0 := by decide
 example : anrechnung 50000 .unfallversicherung false = 0 := by decide
 example : anrechnung 50000 .nach292Abs4Asvg false = 0 := by decide
 example : anrechnung 50000 .sonderzahlungAusVoruebergehenderBeschaeftigung false = 0 := by decide
-/-- Unter der Grenze bleibt das Einkommen frei, darüber zählen 90 vH des Rests. -/
-example : anrechnung 30000 (.voruebergehend 55110) false = 0 := by decide
-example : anrechnung 55110 (.voruebergehend 55110) false = 0 := by decide
-example : anrechnung 65110 (.voruebergehend 55110) false = 90000 := by decide
+/-- § 13 Satz 1 mit § 21a Abs 1 und 3 AlVG: Anrechnung von Nettoeinkommen aus vorübergehender Erwerbstätigkeit. Der
+    tägliche Anrechnungsbetrag (`AlVG.Leistungshoehe.anrechnungTag`: 90 vH des Einkommens über der
+    Geringfügigkeitsgrenze, geteilt durch die Tage des Kalendermonats) wird an den verbleibenden Anspruchstagen
+    angerechnet. Ergebnis als Bruch (Zähler, Nenner) in Cent; der Text nennt keine Rundung. Die Deckelung je Tag auf
+    die Höhe der Leistung ist nicht gerechnet.
+    @key 10008279/p13 -/
+def anrechnungVoruebergehend (netto geringfuegigkeitsgrenze jahr monat resttage : Nat) : Nat × Nat :=
+  let tag := AustrianLawLean.AlVG.Leistungshoehe.anrechnungTag netto geringfuegigkeitsgrenze jahr monat
+  (tag.1 * resttage, tag.2)
+
+/-- 100 Euro über der Grenze, April, 20 verbleibende Anspruchstage: 60 Euro (180 000 / 30 Cent je 100). -/
+example : anrechnungVoruebergehend 65110 55110 2026 4 20 = (18000000, 3000) := by decide
+/-- An der Grenze und darunter bleibt nichts anzurechnen. -/
+example : (anrechnungVoruebergehend 55110 55110 2026 4 20).1 = 0 := by decide
+example : (anrechnungVoruebergehend 30000 55110 2026 4 20).1 = 0 := by decide
 
 /-- Sonderzahlung eines April oder Oktober. -/
 inductive Sonderzahlung where
@@ -234,15 +246,15 @@ def arbeitgeberBeitrag (cent : Nat) : Nat := cent * 1255
 def nachAbzug (cent kvHundertstelProzent : Nat) : Nat :=
   cent * 10000 - pvEinbehalt cent - cent * kvHundertstelProzent
 
-/-- Bei einem Beitragssatz bis 94 vH zehren die Abzüge die Leistung nie auf, die Summe geht genau auf. -/
+/-- Bei einem Beitragssatz bis 94 vH übersteigen die Abzüge die Leistung nie, die Summe geht genau auf. -/
 theorem abzuege_hoechstens_brutto (cent kv : Nat) (h : kv ≤ 9400) :
     nachAbzug cent kv + pvEinbehalt cent + cent * kv = cent * 10000 := by
   have h1 : cent * kv ≤ cent * 9400 := Nat.mul_le_mul_left _ h
   unfold nachAbzug pvEinbehalt
   omega
 
-/-- 1 000 Euro, 5,10 vH: 889 Euro. -/
-example : nachAbzug 100000 510 = 88900 * 10000 := by decide
+/-- 1 000 Euro, 6 vH (Pensionistensatz des § 73 Abs 1 ASVG ab 1. Juni 2025): 880 Euro. -/
+example : nachAbzug 100000 600 = 88000 * 10000 := by decide
 example : arbeitgeberBeitrag 100000 = 12550 * 10000 := by decide
 
 /-- § 10 Abs 2: Gebührt wegen einer versäumten Kontrollmeldung am Tag `tag` nichts? Vorausgesetzt sind die Belehrung

@@ -38,7 +38,9 @@ theorem frage_bgld_eu : anspruch heute { beispielAsylwerber with euStaat := true
 open AustrianLawLean.KGrvG.Gesetz in
 /-- **Frage:** Ich bin Asylwerber in Kärnten. Habe ich einen Rechtsanspruch auf Grundversorgung, wenn alle Voraussetzungen erfüllt sind?
     **Antwort:** Ja, nur die Asylwerber nach § 2 Abs 3 lit a haben einen Rechtsanspruch (§ 9 Abs 2). Ob er im Einzelfall besteht, hängt
-    von der Hilfsbedürftigkeit und der Unterstützungswürdigkeit ab, die das Modell als Eingabe führt. -/
+    von der Hilfsbedürftigkeit und der Unterstützungswürdigkeit ab, die das Modell als Eingabe führt. Kein Anspruch besteht
+    insbesondere im Zulassungsverfahren (außer das Land nimmt die Person nach § 2 Abs 5a auf), ohne Zuweisung durch den Bund oder
+    bei Versorgung durch den Bund oder ein anderes Land (§ 2 Abs 5). -/
 theorem frage_ktn_asylwerber : rechtsanspruch heute beispielAsylwerber = ja := by decide
 
 open AustrianLawLean.KGrvG.Gesetz in
@@ -75,7 +77,8 @@ open AustrianLawLean.OOeGrvG.Gesetz in
 /-- **Frage:** Ich gehöre in Oberösterreich zum Personenkreis der Grundversorgungsvereinbarung, bin aber weder asylberechtigt noch
     nach § 8 AsylG aufenthaltsberechtigt. Habe ich Anspruch auf Leistungen nach dem Oö. Sozialhilfegesetz 1998 oder dem Oö.
     Mindestsicherungsgesetz?
-    **Antwort:** Nein (§ 7 Abs 1). Was für die späteren Sozialhilfegesetze gilt, sagt diese Bestimmung nicht. -/
+    **Antwort:** Nein (§ 7 Abs 1). Beide Gesetze sind inzwischen abgelöst; wer heute Sozialhilfe bekommt, regelt § 4 Oö.
+    Sozialhilfe-Ausführungsgesetz selbst, das hier nicht modelliert ist. -/
 theorem frage_ooe_sozialhilfe : sozialhilfeAusgeschlossen heute beispiel = ja := by decide
 
 /-! ## Grundversorgung in Salzburg -/
@@ -86,7 +89,7 @@ open AustrianLawLean.SbgGrvG.Gesetz in
 theorem frage_sbg_verpflichtung : anspruch heute { beispielAntragsteller with verpflichtetAnderer := true } = nein := by decide
 
 open AustrianLawLean.SbgGrvG.Gesetz in
-/-- **Frage:** Ich habe ausreichend eigene Mittel. Bekomme ich in Salzburg trotzdem die kostenlose Rechtsberatung?
+/-- **Frage:** Ich habe einen Antrag auf internationalen Schutz gestellt und ausreichend eigene Mittel. Bekomme ich in Salzburg trotzdem die kostenlose Rechtsberatung?
     **Antwort:** Nein, bei ausreichenden eigenen Mitteln kommt sie nicht in Betracht (§ 15a Abs 2 Z 1). -/
 theorem frage_sbg_beratung : beratungAusgeschlossen heute true offen = ja := by decide
 
@@ -112,7 +115,7 @@ theorem frage_stmk_hilfstaetigkeit : einstellungPflicht heute false false 2 = ja
 open AustrianLawLean.TirGrvG.Gesetz in
 /-- **Frage:** Ich habe in Tirol als Minderjährige Grundversorgung bekommen und verdiene jetzt gut. Muss ich sie zurückzahlen?
     **Antwort:** Nein, Kosten der Grundversorgung vor der Volljährigkeit sind nicht zu ersetzen (§ 10 Abs 3). -/
-theorem frage_tir_minderjaehrig : kostenersatzPflicht heute .abgeschlossenSchutz true true false true = nein := by decide
+theorem frage_tir_minderjaehrig : kostenersatzPflicht heute .abgeschlossenSchutz true true true false = nein := by decide
 
 open AustrianLawLean.TirGrvG.Gesetz in
 /-- **Frage:** Ich war in Tirol vier Tage ohne Abmeldung nicht in meiner Unterkunft. Liegt weiterhin eine Notlage vor?

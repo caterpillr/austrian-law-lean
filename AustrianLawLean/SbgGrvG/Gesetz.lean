@@ -57,8 +57,9 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abgefragt am 28. Dezember 2026 in der Normsuche der RIS-Judikatur (VwGH, VfGH, LVwG) mit ‚GrundversorgungsG Slbg‘: bei VwGH, VfGH und LVwG keine Treffer. Null Treffer heißen nur, dass das RIS unter dieser Abfrage
-nichts verzeichnet.
+Abgefragt am 28. Dezember 2026 in der Normsuche der RIS-Judikatur (VwGH, VfGH, LVwG) mit ‚GrundversorgungsG Slbg‘ und am 29. Dezember 2026 mit ‚GrundversorgungsG Slbg 2007‘: keine Treffer; eine Volltextsuche
+nach dem Gesetzestitel nennt nur eine Entscheidung des LVwG zum Mindestsicherungsgesetz. Null Treffer heißen nur, dass das RIS
+unter diesen Abfragen nichts verzeichnet.
 
 ## Geltungsbeginn
 
@@ -165,7 +166,8 @@ def stand138 : Datum := ⟨2026, 12, 23⟩
 def heute : Datum := ⟨2026, 12, 28⟩
 
 /-- § 5 Abs 1 bis 3: Anspruch auf Grundversorgung. Feststehende Ausschlüsse, eine Verpflichtung eines anderen, fehlender Wohnsitz,
-    fehlende Schutzgruppe oder fehlende Fremdeneigenschaft ergeben `nein`; sonst entscheidet die Hilfsbedürftigkeit. -/
+    fehlende Schutzgruppe oder fehlende Fremdeneigenschaft ergeben `nein`; sonst entscheidet die Hilfsbedürftigkeit. `nein` gibt es
+    auch für die Dauer einer Anhaltung: Dann ruht die Grundversorgung nur, sie endet nicht (§ 10). -/
 def anspruch (stichtag : Datum) (f : Fall) : Wertung :=
   if Datum.lt stichtag stand138 then offen
   else if !f.fremd || !f.salzburgWohnsitz || ausschlussFeststeht f || f.verpflichtetAnderer || f.angehalten then nein

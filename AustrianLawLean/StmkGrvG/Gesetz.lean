@@ -57,8 +57,26 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abgefragt am 28. Dezember 2026 in der Normsuche der RIS-Judikatur (VwGH, VfGH, LVwG) mit ‚Stmk Grundversorgungsgesetz‘: beim VwGH und VfGH keine Treffer. Die LVwG-Abfrage nennt LVwG Steiermark 70.36-7278/2022
-vom 8. August 2023; der Text wurde nicht gelesen und wird nicht zitiert.
+Abgefragt am 29. Dezember 2026 in der Normsuche der RIS-Judikatur mit ‚GrundversorgungsG Stmk 2016‘: VwGH 7 Rechtssätze (aus
+Ra 2021/17/0047 und Ra 2022/17/0071, gelesen), VfGH keine, LVwG 13 Treffer (nur auszugsweise angesehen). LVwG Steiermark
+70.36-7278/2022 betrifft Behindertenhilfe für eine Person in Grundversorgung und zitiert dieses Gesetz nur.
+
+* **VwGH Ra 2021/17/0047, 13. November 2024:** Asylberechtigte gehören während der ersten vier Monate nach Asylgewährung zum
+  Personenkreis; das bestätigt die Grenze von `schutzFeststehend`. Zum Einkommen siehe „Spannungen“.
+
+## Spannungen
+
+### Familienbeihilfe zählt in den ersten vier Monaten nicht zum Einkommen
+**Art:** Unionsrecht
+
+**Wortlaut:** § 6 Abs 7 StGVG (LST40035939) stellt auf das Einkommen und Vermögen der Leistungsberechtigten ab, § 11 Abs 1 Z 1
+(LST40035944) verlangt Rückerstattung bei nicht berücksichtigtem Einkommen.
+
+**Rechtsprechung:** VwGH Ra 2021/17/0047, 13. November 2024 (ebenso Ra 2022/17/0071): Nach unionsrechtskonformer Auslegung führt
+der Bezug von Familienbeihilfe durch Asylberechtigte in den ersten vier Monaten zu keiner Kürzung oder Rückforderung. Die
+Entscheidung erging zur Fassung vor LGBl. Nr. 43/2026.
+
+**Modell:** Einkommensbegriff und Rückerstattung sind nicht modelliert; kein Ergebnis hängt davon ab.
 
 ## Geltungsbeginn
 
@@ -77,7 +95,8 @@ verglichen.
 * **Einstellung oder Einschränkung (`zweimal_einstellung`):** § 7 Abs 1 verlangt bei jedem Grund eine der beiden Maßnahmen bei den
   Zuwendungen; alle weiteren Leistungen sind nach Abs 2 nur bei Z 5, Z 12 und zweimaliger Verweigerung einzustellen.
 * **Verjährung (`verjaehrung_fuenf_jahre`):** Mehr als fünf Jahre seit Ablauf des Leistungsjahres; Wochenende am 31. Dezember: `offen`
-  bis zum nächsten Werktag.
+  bis zum nächsten Werktag. Für Leistungen vor dem 12. Juni 2026 (damals drei Jahre) steht das Ergebnis nur fest, solange drei
+  Jahre nicht oder sobald fünf Jahre verstrichen sind.
 * **Anzeige (`anzeige_drei_werktage`):** „umgehend, jedoch längstens“ in drei Werktagen; am dritten Tag ist sie nicht schon deshalb
   rechtzeitig.
 
@@ -165,7 +184,7 @@ def stand43 : Datum := ⟨2026, 6, 12⟩
 /-- Ein Tag im geltenden Stand, für die Beispiele. -/
 def heute : Datum := ⟨2026, 12, 28⟩
 
-/-- § 2 bis § 3: Anspruch. Feststehende Ausschlüsse, eine Verpflichtung eines anderen, fehlende Fremdeneigenschaft, fehlender
+/-- § 2 bis § 3: Anspruch (das Ruhen während einer Anhaltung, § 8, geht nicht ein; siehe `ruhenAusloeser`). Feststehende Ausschlüsse, eine Verpflichtung eines anderen, fehlende Fremdeneigenschaft, fehlender
     Wohnsitz oder fehlender Schutz ergeben `nein`; sonst entscheidet die Hilfsbedürftigkeit. -/
 def anspruch (stichtag : Datum) (f : Fall) : Wertung :=
   if Datum.lt stichtag stand43 then offen
@@ -213,15 +232,18 @@ theorem abwesenheit_24_stunden : abwesenheitAusloeser heute 1440 false = nein �
 
 /-- § 7 Abs 2: Sind alle weiteren materiellen Leistungen einzustellen? Ja in den Fällen des Abs 1 Z 5 (`ordnung`) und Z 12
     (`wegweisung`) sowie nach zweimaliger Verweigerung in den Fällen Z 13 und 14; in den übrigen Fällen ist einzuschränken
-    (`nein`). Vor `stand43` offen. -/
+    (`nein`). Vor `stand43` offen. Lesart: Die Verweigerungen nach Z 13 und 14 werden zusammen gezählt; der Text lässt auch eine
+    Zählung je Ziffer zu. `nein` heißt „einschränken“ nur, wenn überhaupt ein Grund nach Abs 1 vorliegt. -/
 def einstellungPflicht (stichtag : Datum) (ordnung wegweisung : Bool) (verweigerungen : Nat) : Wertung :=
   if Datum.lt stichtag stand43 then offen else ofBool (ordnung || wegweisung || decide (verweigerungen ≥ 2))
 
 /-- **Satz (Zweimal Einstellung):** Die erste Verweigerung führt nicht zur Einstellung aller weiteren Leistungen, die zweite
     schon; die Wegweisung führt immer dazu. -/
 theorem zweimal_einstellung : einstellungPflicht heute false false 1 = nein ∧ einstellungPflicht heute false false 2 = ja ∧
-    einstellungPflicht heute false true 0 = ja ∧ einstellungPflicht ⟨2026, 6, 11⟩ false true 0 = offen := by
-  decide
+    (∀ n, einstellungPflicht heute false true n = ja) ∧ einstellungPflicht ⟨2026, 6, 11⟩ false true 0 = offen := by
+  have h : Datum.lt heute stand43 = false := by decide
+  refine ⟨by decide, by decide, fun n => ?_, by decide⟩
+  simp [einstellungPflicht, h, ofBool]
 
 /-- § 7 Abs 3: Darf eine Einstellung oder Einschränkung jetzt verfügt werden? Verlangt sind ein Auslöser, Verhältnismäßigkeit und
     die vorangehende Anhörung (soweit ohne Aufschub möglich). `nein` bei fehlender Anhörung heißt nur: noch nicht; die Pflicht
@@ -245,17 +267,26 @@ theorem ruhen_ab_24_stunden : ruhenAusloeser heute 23 = nein ∧ ruhenAusloeser 
   decide
 
 /-- § 11 Abs 2: Rückersatzansprüche verjähren, wenn seit Ablauf des Kalenderjahres der Leistung mehr als fünf Jahre verstrichen
-    sind. Bis zum 31. Dezember des fünften Folgejahres `nein`, nach dem nächsten Werktag `ja`, dazwischen `offen`. Bei
-    Unterbrechung (§ 1497 ABGB) `offen`. Für Leistungen vor dem 12. Juni 2026 `offen`: Damals stand in Abs 2 eine Frist von drei
-    Jahren (LST40020357), und eine Übergangsregel dazu fehlt. -/
+    sind. Bis zum 31. Dezember des dritten Folgejahres `nein` (nach keiner der beiden Fassungen verjährt), auch bei Unterbrechung;
+    bei Unterbrechung (§ 1497 ABGB) sonst `offen`. Für Leistungen vor dem 12. Juni 2026 stand in Abs 2 eine Frist von drei Jahren
+    (LST40020357) ohne Übergangsregel: `ja` erst, wenn auch die fünf Jahre verstrichen sind, sonst `offen`. Für spätere Leistungen
+    `nein` bis zum 31. Dezember des fünften Folgejahres, `ja` nach dem nächsten Werktag, dazwischen `offen`. Leistungen vor dem
+    10. September 2016 (früheres Gesetz) `offen`. -/
 def verjaehrt (leistung heute : Datum) (unterbrochen : Bool) : Wertung :=
-  if Datum.lt leistung stand43 || unterbrochen then offen
-  else nicht (rechtzeitigMitOderOhneVerschiebung ⟨leistung.jahr + 5, 12, 31⟩ heute)
+  if Datum.lt leistung ⟨2016, 9, 10⟩ then offen
+  else if rechtzeitigMitOderOhneVerschiebung ⟨leistung.jahr + 3, 12, 31⟩ heute = ja then nein
+  else if unterbrochen then offen
+  else
+    let fuenf := rechtzeitigMitOderOhneVerschiebung ⟨leistung.jahr + 5, 12, 31⟩ heute
+    if Datum.lt leistung stand43 then (if fuenf = nein then ja else offen) else nicht fuenf
 
 /-- **Satz (Verjährung nach fünf Jahren):** Leistung am 1. Juli 2026: am 31. Dezember 2031 nicht verjährt, am 1. Februar 2032
-    verjährt; eine Leistung von 2025 ist offen. -/
+    verjährt. Eine Leistung von 2025 ist nach fünf Jahren jedenfalls verjährt, zwischen drei und fünf Jahren offen, eine von 2020
+    im Dezember 2026 verjährt. -/
 theorem verjaehrung_fuenf_jahre : verjaehrt ⟨2026, 7, 1⟩ ⟨2031, 12, 31⟩ false = nein ∧
-    verjaehrt ⟨2026, 7, 1⟩ ⟨2032, 2, 1⟩ false = ja ∧ verjaehrt ⟨2025, 7, 1⟩ ⟨2032, 2, 1⟩ false = offen := by
+    verjaehrt ⟨2026, 7, 1⟩ ⟨2032, 2, 1⟩ false = ja ∧ verjaehrt ⟨2025, 7, 1⟩ ⟨2032, 2, 1⟩ false = ja ∧
+    verjaehrt ⟨2025, 7, 1⟩ ⟨2029, 6, 1⟩ false = offen ∧ verjaehrt ⟨2025, 7, 1⟩ ⟨2026, 12, 28⟩ false = nein ∧
+    verjaehrt ⟨2020, 5, 1⟩ ⟨2026, 12, 28⟩ false = ja ∧ verjaehrt ⟨2026, 7, 1⟩ ⟨2027, 1, 1⟩ true = nein := by
   decide
 
 /-- § 15: Änderungen sind „umgehend“, längstens binnen drei Werktagen ab Kenntnis anzuzeigen. `werktage` zählt die Werktage
@@ -263,10 +294,15 @@ theorem verjaehrung_fuenf_jahre : verjaehrt ⟨2026, 7, 1⟩ ⟨2031, 12, 31⟩ 
 def anzeigeRechtzeitig (stichtag : Datum) (werktage : Nat) (umgehend : Wertung) : Wertung :=
   if Datum.lt stichtag stand43 then offen else und (ofBool (decide (werktage ≤ 3))) umgehend
 
-/-- **Satz (Drei Werktage):** Am vierten Werktag ist die Anzeige nie rechtzeitig, am dritten kann sie es sein. -/
-theorem anzeige_drei_werktage : anzeigeRechtzeitig heute 3 ja = ja ∧ anzeigeRechtzeitig heute 4 ja = nein ∧
+/-- **Satz (Drei Werktage):** Nach dem dritten Werktag ist die Anzeige nie rechtzeitig, am dritten kann sie es sein. -/
+theorem anzeige_drei_werktage : anzeigeRechtzeitig heute 3 ja = ja ∧ (∀ w u, 3 < w → anzeigeRechtzeitig heute w u = nein) ∧
     anzeigeRechtzeitig heute 3 offen = offen := by
-  decide
+  refine ⟨by decide, fun w u hw => ?_, by decide⟩
+  have h1 : Datum.lt heute stand43 = false := by decide
+  have h2 : decide (w ≤ 3) = false := by simp; omega
+  unfold anzeigeRechtzeitig
+  rw [h1, h2]
+  cases u <;> rfl
 
 /-- § 14 Abs 1: Unentgeltliche Rechtsberatung und -vertretung nur bei einer Beschwerde gegen einen Bescheid nach § 13 Abs 3 Z 1
     und wenn keine ausreichenden Mittel vorhanden sind. -/

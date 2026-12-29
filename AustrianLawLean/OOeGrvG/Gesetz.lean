@@ -44,14 +44,30 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abgefragt am 28. Dezember 2026 in der Normsuche der RIS-Judikatur (VwGH, VfGH, LVwG) mit ‚Oö. Grundversorgungsgesetz 2006‘: bei VwGH, VfGH und LVwG keine Treffer. Null Treffer heißen nur, dass das RIS unter dieser
-Abfrage nichts verzeichnet.
+Abgefragt am 29. Dezember 2026 in der Normsuche der RIS-Judikatur mit ‚GrundversorgungsG OÖ 2006‘: VwGH 16 Treffer (zehn
+Rechtssätze gezeigt und gelesen), VfGH und LVwG keine. Die übrigen sechs Treffer und die Entscheidungstexte wurden nicht gelesen.
+
+* **VwGH Ra 2018/21/0154, 20. Dezember 2018:** Leistungen sind bei Vorliegen der Voraussetzungen vorläufig zu erbringen, bis ein
+  Bescheid sie verweigert, einschränkt oder entzieht; wer sie nicht erhalten hat, kann Ersatz verlangen. § 6 (Massenzustrom) meint
+  nur den durch Ratsbeschluss festgestellten Massenzustrom. Beides ist nicht modelliert und widerspricht keinem Ergebnis.
+* **VwGH Ro 2019/21/0015, 21. Dezember 2021, und Ro 2024/17/0002, 23. März 2026:** Höhe von Geldleistungen anstelle
+  vorenthaltener Sachleistungen (nicht modelliert).
 
 ## Geltungsbeginn
 
 §§ 1, 4 und 7 gelten in der modellierten Fassung seit 28. Oktober 2016, § 2 seit 1. Jänner 2020, § 3 seit 1. April 2017, § 5 seit
 1. Jänner 2014; vorher `offen`. Die früheren Fassungen sind nicht verglichen. § 3 Abs 2a und § 7 nennen das Oö.
-Mindestsicherungsgesetz und das Oö. Sozialhilfegesetz 1998; ob und wie diese Verweise auf spätere Gesetze gehen, ist nicht geprüft.
+Mindestsicherungsgesetz und das Oö. Sozialhilfegesetz 1998. Das Oö. Mindestsicherungsgesetz ist mit dem Inkrafttreten des Oö.
+Sozialhilfe-Ausführungsgesetzes am 1. Jänner 2020 außer Kraft getreten; dieses regelt in § 4 selbst, wer Sozialhilfe bekommt
+(nicht modelliert). Wie die Verweise seither zu lesen sind, ist nicht geklärt.
+
+## Spannungen
+
+**Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
+
+* § 3 Abs 2a verlangt die Integrationserklärung nach § 11a Oö. Mindestsicherungsgesetz, das seit 1. Jänner 2020 nicht mehr gilt. Ob
+  der Verweis die alte Fassung festhält oder leer geworden ist, sagt der Text nicht; `integrationPflicht` gibt ab 2020 dort `offen`,
+  wo sonst die Pflicht feststünde.
 
 ## Befunde
 
@@ -63,7 +79,8 @@ Mindestsicherungsgesetz und das Oö. Sozialhilfegesetz 1998; ob und wie diese Ve
   Abs 1 der Grundversorgungsvereinbarung und ist Eingabe. Für Asylwerber sieht § 4 bei Verweigerung, Einschränkung und Entzug
   Bescheid und Beschwerde vor.
 * **Sozialhilfe (`sozialhilfe_ausschluss`):** Ausschluss für den Personenkreis, außer Asylberechtigte und § 8 AsylG.
-* **Integrationserklärung (`integration_nur_nach_ermahnung`):** Pflicht zur Maßnahme nur nach nachweislicher Ermahnung.
+* **Integrationserklärung (`integration_nur_nach_ermahnung`):** Pflicht zur Maßnahme nur nach nachweislicher Ermahnung; seit 2020
+  ist auch dann `offen`, ob es die verlangte Erklärung noch gibt.
 * **Medizinische Versorgung (`massnahme_medizin_zuerst`):** Ohne sie ist eine Maßnahme nicht zulässig (§ 3 Abs 7).
 * **Rechtsberatung:** Nur gegen Bescheide nach § 4 Abs 1 und soweit erforderlich; nicht bei ausreichenden Mitteln oder ohne
   konkrete Aussicht.
@@ -140,7 +157,8 @@ example : pflichtDesLandes heute beispiel = ja ∧ pflichtDesLandes heute { beis
 
 /-- § 7 Abs 1: Sind Leistungen nach dem Oö. Sozialhilfegesetz 1998 und dem Oö. Mindestsicherungsgesetz für den Personenkreis
     ausgeschlossen? Ausgenommen sind Asylberechtigte und Personen mit Aufenthaltsrecht nach § 8 AsylG 2005. Über andere
-    (spätere) Sozialhilfegesetze sagt die Bestimmung nichts. -/
+    (spätere) Sozialhilfegesetze sagt die Bestimmung nichts. `nein` heißt nur: diese Bestimmung schließt nicht aus, nicht, dass ein
+    Anspruch besteht; heute regelt § 4 Oö. Sozialhilfe-Ausführungsgesetz den Zugang selbst (nicht modelliert). -/
 def sozialhilfeAusgeschlossen (stichtag : Datum) (f : Fall) : Wertung :=
   if Datum.lt stichtag stand1und7 then offen else ofBool (f.personenkreisGvV && !f.asylOderAufenthalt8)
 
@@ -155,20 +173,27 @@ example : sozialhilfeAusgeschlossen heute beispiel = ja ∧
     sozialhilfeAusgeschlossen ⟨2016, 10, 27⟩ beispiel = offen := by decide
 
 /-- § 3 Abs 2a: Leistungen sind zu verweigern, einzuschränken oder zu entziehen, wenn Fremde mit Aufenthaltsrecht nach § 8 AsylG
-    trotz nachweislicher vorheriger Ermahnung die Integrationserklärung nicht unterzeichnen oder nicht einhalten. -/
+    trotz nachweislicher vorheriger Ermahnung die Integrationserklärung nicht unterzeichnen oder nicht einhalten. Seit dem
+    1. Jänner 2020 ist das Gesetz außer Kraft, auf das der Text für die Erklärung verweist: Stünde die Pflicht sonst fest, gibt das
+    Modell `offen`. -/
 def integrationPflicht (stichtag : Datum) (aufenthaltAsyl8 ermahnt nichtUnterzeichnetOderEingehalten : Bool) : Wertung :=
-  if Datum.lt stichtag stand3 then offen else ofBool (aufenthaltAsyl8 && ermahnt && nichtUnterzeichnetOderEingehalten)
+  if Datum.lt stichtag stand3 then offen
+  else if !(aufenthaltAsyl8 && ermahnt && nichtUnterzeichnetOderEingehalten) then nein
+  else if Datum.lt stichtag stand2 then ja
+  else offen
 
 /-- **Satz (Integration nur nach Ermahnung):** Ohne vorherige nachweisliche Ermahnung besteht die Pflicht nach § 3 Abs 2a nicht. -/
 theorem integration_nur_nach_ermahnung (stichtag : Datum) (ht : Datum.lt stichtag stand3 = false) (a n : Bool) :
     integrationPflicht stichtag a false n = nein := by
-  simp [integrationPflicht, ofBool, ht]
+  simp [integrationPflicht, ht]
 
-example : integrationPflicht heute true true true = ja ∧ integrationPflicht ⟨2017, 3, 31⟩ true true true = offen := by decide
+example : integrationPflicht ⟨2019, 12, 31⟩ true true true = ja ∧ integrationPflicht heute true true true = offen ∧
+    integrationPflicht heute true true false = nein ∧ integrationPflicht ⟨2017, 3, 31⟩ true true true = offen := by decide
 
 /-- § 3 Abs 6 und 7: Voraussetzungen einer Maßnahme nach Abs 2 oder 2a, soweit dort genannt: Zugang zur medizinischen Versorgung
     gewährleistet, Anhörung (wenn sie ohne Aufschub möglich war) und Verhältnismäßigkeit. `nein`, wenn eine fehlt; `ja` sagt nur,
-    dass diese Voraussetzungen erfüllt sind, ein Grund nach Abs 2 oder 2a muss dazukommen. -/
+    dass diese Voraussetzungen erfüllt sind, ein Grund nach Abs 2 oder 2a muss dazukommen. `nein` betrifft die geplante Maßnahme (so
+    ist sie nicht zulässig); die Pflicht des Abs 2a, eine zulässige Maßnahme zu treffen, bleibt. -/
 def verfahrenErfuellt (stichtag : Datum) (medizinGewaehrleistet angehoertOderUnmoeglich : Bool) (verhaeltnismaessig : Wertung) : Wertung :=
   if Datum.lt stichtag stand3 then offen
   else und (ofBool medizinGewaehrleistet) (und (ofBool angehoertOderUnmoeglich) verhaeltnismaessig)

@@ -38,8 +38,9 @@ antwortet das Modell `offen`: Die frühere Fassung wird nicht gerechnet. Die Üb
 
 ## Lesarten
 * „das Arbeitslosengeld erhalten würde“ verweist auf das AlVG (§ 2 Abs 1 wendet es mit Ausnahmen an). Arbeitslos,
-  arbeitsfähig und arbeitswillig sind Tatsachen; Anwartschaft, Bezugsdauer sowie Sperre und Ruhen (§§ 9 bis 11, 16
-  AlVG) werden als Wertungen übernommen.
+  arbeitsfähig und arbeitswillig sind Tatsachen; Anwartschaft, Bezugsdauer, die Verfügbarkeit (§ 7 Abs 2 und 3 AlVG),
+  der Ausschluss bei Altersleistungen (§ 22 AlVG) sowie Sperre und Ruhen (§§ 9 bis 11, 16 AlVG) werden als Wertungen
+  übernommen.
 * § 3: Vor dem Tag, an dem der AlVG-Anspruch erworben wird, gilt § 1; am Tag selbst `offen`, danach nicht mehr.
 * Ohne Antrag gewährt der Text nichts („auf Antrag“); eine Antragsfrist nennt er nicht, § 2 Abs 1 wendet aber
   Vorschriften des AlVG an (Geltendmachung), die hier nicht geprüft sind. Das Ergebnis heißt `antragNoetig`.
@@ -96,6 +97,13 @@ structure Fakten where
   arbeitslos : Bool
   arbeitsfaehig : Bool
   arbeitswillig : Bool
+  /-- § 7 Abs 2 und 3 AlVG (§ 2 Abs 1): kann und darf eine Beschäftigung aufnehmen (bereit zu einer zumutbaren
+      versicherungspflichtigen Beschäftigung, berechtigter Aufenthalt). -/
+  kannUndDarfAufnehmen : Wertung
+  /-- § 22 AlVG (§ 2 Abs 1): bezieht eine Alterspension, ein Sonderruhegeld, einen Ruhegenuss oder eine vergleichbare
+      ausländische Leistung oder erfüllt die Voraussetzungen einer Alterspension, ohne dass die Ausnahme zur
+      Korridorpension (Abs 1 Satz 2) greift. -/
+  altersleistung : Wertung
   /-- Anwartschaft, wie sie bei Versicherungspflicht bestünde (mit der Zurechnung nach § 2 Abs 2). -/
   anwartschaft : Wertung
   /-- Der Tag liegt in der Zeit, für die das gedachte Arbeitslosengeld gebührte (Bezugsdauer). -/
@@ -140,7 +148,9 @@ def anspruch (f : Fakten) (tag : Datum) : Ergebnis :=
   else if lt f.ausscheiden geltungsbeginn2013 then .offen
   else if !f.ausgenommen || f.ruhebezug || !f.arbeitslos || !f.arbeitsfaehig || !f.arbeitswillig then
     .nichtZuGewaehren
-  else match Wertung.und (Wertung.und (Wertung.und f.anwartschaft f.inBezugsdauer) (Wertung.nicht f.gesperrtOderRuhend))
+  else match Wertung.und
+      (Wertung.und (Wertung.und (Wertung.und f.anwartschaft f.inBezugsdauer) (Wertung.nicht f.gesperrtOderRuhend))
+        (Wertung.und f.kannUndDarfAufnehmen (Wertung.nicht f.altersleistung)))
       (vorAlvg tag f.alvgAnspruchAb) with
     | .nein => .nichtZuGewaehren
     | .offen => .offen
@@ -151,7 +161,7 @@ private def d (j m t : Nat) : Datum := { jahr := j, monat := m, tag := t }
 /-- Beispiel: ausgeschieden am 30. Juni 2025, alles erfüllt, Antrag gestellt. -/
 def beispiel : Fakten :=
   { dienstgeber := .bund, ausgenommen := true, ausscheiden := d 2025 6 30, ruhebezug := false, arbeitslos := true,
-    arbeitsfaehig := true, arbeitswillig := true, anwartschaft := ja, inBezugsdauer := ja, antrag := true,
+    arbeitsfaehig := true, arbeitswillig := true, kannUndDarfAufnehmen := ja, altersleistung := nein, anwartschaft := ja, inBezugsdauer := ja, antrag := true,
     gesperrtOderRuhend := nein, alvgAnspruchAb := none }
 
 example : anspruch beispiel (d 2025 7 1) = .zuGewaehren := by decide
@@ -163,6 +173,10 @@ example : anspruch { beispiel with arbeitslos := false } (d 2025 7 1) = .nichtZu
 example : anspruch { beispiel with arbeitsfaehig := false } (d 2025 7 1) = .nichtZuGewaehren := by decide
 example : anspruch { beispiel with arbeitswillig := false } (d 2025 7 1) = .nichtZuGewaehren := by decide
 example : anspruch { beispiel with anwartschaft := .offen } (d 2025 7 1) = .offen := by decide
+example : anspruch { beispiel with altersleistung := ja } (d 2025 7 1) = .nichtZuGewaehren := by decide
+example : anspruch { beispiel with altersleistung := .offen } (d 2025 7 1) = .offen := by decide
+example : anspruch { beispiel with kannUndDarfAufnehmen := nein } (d 2025 7 1) = .nichtZuGewaehren := by decide
+example : anspruch { beispiel with kannUndDarfAufnehmen := .offen } (d 2025 7 1) = .offen := by decide
 example : anspruch { beispiel with inBezugsdauer := nein } (d 2025 7 1) = .nichtZuGewaehren := by decide
 example : anspruch { beispiel with gesperrtOderRuhend := ja } (d 2025 7 1) = .nichtZuGewaehren := by decide
 example : anspruch { beispiel with gesperrtOderRuhend := .offen } (d 2025 7 1) = .offen := by decide
@@ -216,7 +230,8 @@ example : erweitert true true ja nein = .nicht := by decide
 
 /-- § 2 Abs 2: Zeit für Anwartschaft und Bezugsdauer in Tagen: Erfüllt die letzte öffentlich-rechtliche Dienstzeit
     allein die Anwartschaft nicht, kommen die früheren versicherungspflichtigen Beschäftigungen dazu.
-    `noetig` ist die nach § 14 AlVG nötige Zeit (Eingabe).
+    `noetig` ist die nach § 14 AlVG nötige Zeit (Eingabe). Gezählt wird nur, was in die Rahmenfrist des § 14 AlVG
+    fällt; `dienstTage` und `vorherTage` sind schon so beschränkt (Eingaben).
     @key 10008193/art1p2/abs2 -/
 def anwartschaftsZeit (dienstTage vorherTage noetig : Nat) : Nat :=
   if noetig ≤ dienstTage then dienstTage else dienstTage + vorherTage

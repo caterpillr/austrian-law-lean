@@ -17,12 +17,12 @@ namespace AustrianLawLean.Fragen.FamilieJugendLand
 
 open AustrianLawLean.KFFG.Familienzuschuss in
 /-- **Frage:** Kann in Kärnten eine Familie mit zwei Erwachsenen, zwei Kindern und 36 000 Euro
-Jahreseinkommen einen Familienzuschuss erhalten, und wie hoch ist er im Monat?
+Jahreseinkommen für das Jahr 2025 einen Familienzuschuss erhalten, und wie hoch ist er im Monat?
 **Antwort:** Ja, er kann gewährt werden (§ 2 Abs 1 und § 5 Abs 1 K-FFG); nach § 6 Abs 3 K-FFG (Stufe bis 1 143 Euro
-pro Kopf) sind es 60 Euro im Monat. Annahmen: alle Voraussetzungen des § 5 Abs 1 sind erfüllt; die Beträge sind die
-des Gesetzestextes, eine Verordnung nach § 6 Abs 4 ist nicht geprüft; ob der Betrag je Haushalt oder je Kind gilt,
-sagt der Text nicht, das Modell rechnet je Haushalt. -/
-theorem frage_kaernten_zuschuss_familie : monatsbetrag .zweiErwachsene 2 3600000
+pro Kopf) waren es 60 Euro im Monat. Seit 2026 gelten die Beträge einer Verordnung nach § 6 Abs 4, die nicht
+modelliert sind. Annahmen: alle Voraussetzungen des § 5 Abs 1 sind erfüllt; ob der Betrag je Haushalt oder je Kind
+gilt, sagt der Text nicht, das Modell rechnet je Haushalt. -/
+theorem frage_kaernten_zuschuss_familie : monatsbetragAm (datumKey 2025 6 1) .zweiErwachsene 2 3600000
     ⟨true, true, true, true, true, true, true⟩ = some 60 := by decide
 
 open AustrianLawLean.KFFG.Familienzuschuss in
@@ -69,8 +69,8 @@ open AustrianLawLean.StKBFG.Betreuung in
 Wochenstunden außerhalb der Hauptferien kein Kostenbeitrag eingehoben werden, damit der Pflichtjahr-Beitragsersatz
 gewährt wird?
 **Antwort:** Ja, nach § 8 Abs 1 Z 2 StKBFG 2019 ist das eine Voraussetzung des Beitragsersatzes, keine Erlaubnis
-oder Verbot außerhalb der Förderung. Annahme: das Kind besucht einen Kindergarten in der kooperativen oder
-Integrationsform. -/
+oder Verbot außerhalb der Förderung. Annahme: das Kind besucht eine in § 8 Abs 1 genannte Einrichtung (keine
+Krippe, keine Tageseltern). -/
 theorem frage_stmk_kostenbeitrag : kostenbeitrag true 30 false = .frei := by decide
 
 open AustrianLawLean.StKBFG.Betreuung in
@@ -97,7 +97,8 @@ open AustrianLawLean.StGschEG.Hilfe in
 /-- **Frage:** Kann eine Frau in der Steiermark länger als vier Monate in einer Frauenschutzeinrichtung
 bleiben?
 **Antwort:** Ja, bis zu sechs Monate, wenn nach § 4 Abs 2 und Abs 3 StGschEG zwei Verlängerungen bewilligt
-werden; die zweite Verlängerung (§ 4 Abs 3) ist eine Ermessensentscheidung. -/
+werden; die zweite Verlängerung (§ 4 Abs 3) ist eine Ermessensentscheidung. Annahme: beide Anträge sind
+rechtzeitig (§ 4 Abs 4). -/
 theorem frage_stmk_gewaltschutz_dauer : obergrenzeMonate true true = 6 ∧
     obergrenzeMonate true false = 4 := by decide
 

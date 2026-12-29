@@ -40,19 +40,19 @@ Checked against the RIS texts of 28.12.2026. Not checked: any Verordnung (K-FFG 
 
 ## Erledigung
 
-Stand 28. 12. 2026, Branch `fleet/familien-jugend-land-1`. Jeder Fund ist gegen den Code und die Texte in
-`/root/leanmaxxing/fleet/state/topics/familien-jugend-1/` geprüft. Die Rechtsprechung ist nachgeholt (Abschnitt
+Stand 28. 12. 2026. Jeder Fund ist gegen den Code und die Texte in
+den abgerufenen RIS-Fassungen geprüft. Die Rechtsprechung ist nachgeholt (Abschnitt
 „Rechtsprechung“ im Modul). Nicht erledigt: Verordnungen nach K-FFG § 6 Abs 4 und StKBFG (Valorisierung).
 
 | Fund | Erledigung |
 | --- | --- |
-| K1 | Schon in b27dbe5b4 erledigt: der Verweis auf den fehlenden Satz ist entfernt, der Befund sagt „kein eigener Satz im Modell“. |
+| K1 | Schon vor der Gegenprüfung erledigt: der Verweis auf den fehlenden Satz ist entfernt, der Befund sagt „kein eigener Satz im Modell“. |
 | K2 | Befund korrigiert: 210 statt 310 bei einem Kind (vorher 260); der Pro-Kopf-Betrag sinkt, der Zuschuss steigt eher. `alleinerzieher_nicht_summe` unverändert. |
 | K3 | `alterZahlbar` nimmt `vollendetInMonat`: nach § 8 Abs 6 ist der Monat der Vollendung der letzte zahlbare, auch bei 120 Monaten zu Monatsbeginn. Satz `monat_zahlbar_grenze` erweitert, Frage angepasst. |
 | K4 | Frage: „Ja, er kann gewährt werden“ (§ 2 Abs 1, § 5 Abs 1). Ob der Betrag je Haushalt oder je Kind gilt, sagt § 6 Abs 1 nicht; als Annahme genannt. |
-| K5 | Schon in b27dbe5b4 erledigt (3 600 Euro im Jahr). |
+| K5 | Schon vor der Gegenprüfung erledigt (3 600 Euro im Jahr). |
 | K6 | „Nicht modelliert“ ergänzt: § 3 (Antrag, Unpfändbarkeit), § 8 (Frist mindestens zwei Wochen), § 9 (vier Wochen), § 9a Abs 2. `monatsbetrag` gibt ohne Kind `none` (Beispiel `monatsbetrag … 0 …`). |
-| S1 | `rueckzahlung`: zuerst der Zehn-Jahres-Fall, dann die vorzeitige Schließung. Satz `rueckzahlung_vorzeitig_offen` (mit 12 Betriebsjahren: keine). Der Teil „4 Jahre, 3 Stilllegung“ war schon in b27dbe5b4 erledigt. |
+| S1 | `rueckzahlung`: zuerst der Zehn-Jahres-Fall, dann die vorzeitige Schließung. Satz `rueckzahlung_vorzeitig_offen` (mit 12 Betriebsjahren: keine). Der Teil „4 Jahre, 3 Stilllegung“ war schon erledigt. |
 | S2 | `pflichtjahrSummeAm` heißt `pflichtjahrGrundbetragAm`; der Docstring sagt Grundbetrag, nominal, ohne Wertsicherung nach Abs 4. |
 | S3 | Stichtag 11. 9. 2023 (§ 29a Abs 1 Z 1, LGBl. Nr. 71/2023). Die Fassung 2026 nennt nach § 29a Abs 7 nur § 8 Abs 3. Kopf und „Geltungsbeginn“ korrigiert. |
 | S4 | Frage: „Ja“, die Einhebung entfällt als Voraussetzung des Beitragsersatzes (§ 8 Abs 1 Z 2). `kostenbeitrag` unverändert. |
@@ -60,7 +60,7 @@ Stand 28. 12. 2026, Branch `fleet/familien-jugend-land-1`. Jeder Fund ist gegen 
 | S6 | Befund zur Rückzahlung benennt die vorzeitige Schließung und den Abs 4. Ganztag-Befund: nur der Kindergarten (fünf statt zehn), Satz `ganztag_fuenf`. |
 | S7 | `erfuelltGanztag` nimmt die Gruppe und gibt `Option Bool` (heilpädagogische Gruppen: `none`, Satz `ganztag_heilpaed_nicht_geregelt`). |
 | S8 | „Nicht modelliert“ ergänzt: § 3 Abs 5 (5,69 Euro je Stunde, 100 bis 407 Stunden), § 1 Abs 7 (190 Euro), § 4 Abs 2 bis 5. Modultabelle „§ 3 Abs 1 und 2“. Eigene Wörter in ‚…‘. „§ 6 Abs 1 Z 4“ entfernt, weil nicht am Text geprüft. |
-| G1 | Schon in b27dbe5b4 erledigt: die Frage nennt die zweite Verlängerung (§ 4 Abs 3) als Ermessen. |
+| G1 | Schon vor der Gegenprüfung erledigt: die Frage nennt die zweite Verlängerung (§ 4 Abs 3) als Ermessen. |
 | G2 | Offen, mit beiden Lesarten im Befund („nicht früher als zwei Wochen vor“ oder „spätestens zwei Wochen vor“), wörtlich aus § 4 Abs 4. |
 | G3 | `tagsatzStopp`: der Start der 14 Tage fehlt im Text, benannt. `verstaendigungRechtzeitig`: keine Verschiebung, als Lesart benannt. Nicht modelliert: § 3 Abs 3 (Glaubhaftmachung), 3. und 4. Abschnitt. „erwachsene Männer“ statt „Männer“. |
 | W1 bis W9 | Nicht im Paket: das Wiener Tagesbetreuungsgesetz ist entfernt (`git rm -r AustrianLawLean/WienTBG`). Es hat fünf Befunde der Klasse 1 (Bewilligung, Monate statt Tage, Verlängerung, Alter am Monatsanfang), die einen Umbau brauchen. W9 ist damit erledigt; der Ordner `WTBG/` gehört dem Wirtschaftstreuhandberufsgesetz. Begründung in `PR.md`. |
