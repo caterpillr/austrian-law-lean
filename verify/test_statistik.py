@@ -59,8 +59,8 @@ class Statistik(unittest.TestCase):
 
     def test_tabellen(self) -> None:
         mod = (self.m,)
-        self.assertIn("| `theorem` | 5 |", s.deklarationen_md(mod))
-        self.assertIn("| `axiom` | 0 |", s.deklarationen_md(mod))
+        self.assertIn(f"| {s.wort('theorem')} | 5 |", s.deklarationen_md(mod))
+        self.assertIn(f"| {s.wort('axiom')} | 0 |", s.deklarationen_md(mod))
         self.assertIn("4 (80 %) allgemein", s.allgemein_md(mod))
         self.assertIn("nicht vor", s.geschichte_md(mod, None, str))
         verlauf = s.geschichte_md(mod, {"commits": 2, "seit": "a", "wochen": [("a", 1, 1), ("b", 9, 99)]}, str)
