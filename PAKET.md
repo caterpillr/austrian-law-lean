@@ -62,11 +62,11 @@ Fassungsdatum, Zeile „Fassung:“ mit § und `NOR…`), dann `## Rechtsprechun
   seiner Mitglieder‘, ‚je Kind‘) sind Eingaben. Rollen je Fall am Text prüfen; Instanz als Eingabe, wo nötig. ‚Nicht zu ermitteln‘ und ‚noch nicht beurteilt‘ sind verschiedene Eingaben.
 * Text eines Schlussteils nach einer Aufzählung gilt für alle Glieder (Auszeichnung ansehen, `…/s1`). Hat der Text eine
   Definition, geht sie der Rechtsprechung zur alten Fassung vor. Bei gleichem Tag oder Zeitpunkt eigens entscheiden.
-* **Abwandlung durch andere Gesetze:** Vor dem Modellieren suchen, ob ein anderes Gesetz den Paragraphen ändert („§ N ASVG ist
-  so anzuwenden, dass …“; etwa § 7 APG für Jahrgänge ab 1955). Sonst rechnet das Modell für viele Personen falsch.
   Ist der Vorrang einer anderen Rechtsordnung offen, ist das ganze Ergebnis offen. Rechnet das Modell anders als der
   Text (andere Formel, Verfahren), braucht es Äquivalenzsatz oder Vergleichsbeispiele. Gleichartige Verordnungen als
   Schema und Instanzen (A 3.2 „Gruppen“).
+* **Abwandlung durch andere Gesetze:** Vor dem Modellieren suchen, ob ein anderes Gesetz den Paragraphen ändert („§ N ASVG ist
+  so anzuwenden, dass …“; etwa § 7 APG für Jahrgänge ab 1955). Sonst rechnet das Modell für viele Personen falsch.
 
 **Fristen (A 3.2)**
 
