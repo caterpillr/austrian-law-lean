@@ -43,14 +43,14 @@ ab 16. 7. 1964, 27. 11. 1969 und 1. 4. 2002, nicht ausgewertet).
 * @nicht-modelliert 20000068/p52/abs1: Verordnungserlassung (Voraussetzungen, Anhörung), in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
 * Die Voraussetzungen der Verordnung (Abs 1), Anhörung und Verständigung; Bedingungen und Auflagen einer Ausnahme (Abs 2).
 * @nicht-modelliert 10001929/p37: Rückübereignung nach dem EisbEG, als Anspruch in der Steiermark nicht modelliert (Lesart der Verweisung, siehe unten)
-* @nicht-modelliert 20000068/p50: Enteignungsverfahren und Entschädigung; § 50 Abs 1 verweist auf das Eisenbahn-Enteignungsentschädigungsgesetz, dessen Verfahren nicht gerechnet wird
 * @nicht-modelliert 20000068/p58b: Verweisungsbestimmung ohne eigene Rechtsfolge (Abs 2: Fassungsklausel für das EisbEG, oben ausgewertet)
 * **Rückübereignung:** Das Gesetz hat keine eigene Regel; der Anspruch besteht nach dem VfGH dennoch (oben) und ist **nicht
   modelliert**: Eine Funktion gibt es nicht, und kein Ergebnis hier heißt ‚keine Rückübereignung‘. **Lesart:** § 50 Abs 1 wendet
   sinngemäß Abschnitt IV des EisbEG an, der mit § 37 die Rückübereignung regelt, und § 58b Abs 2 verweist statisch auf das EisbEG in der
   Fassung BGBl. I Nr. 111/2010, die § 37 in der heutigen Fassung (BGBl. I Nr. 112/2003) enthält. Keine Entscheidung dazu ist
   gefunden oder ausgewertet; das Erkenntnis von 1992 ist älter als diese Fassung des § 37.
-* §§ 47 bis 51 (Enteignung, Verfahren, Entschädigung, Betretung).
+* §§ 47 bis 51 (Bewilligung, Enteignung, Entschädigung, Betretung) stehen in `AustrianLawLean.StmkStrG.Enteignungsverfahren` und
+  `AustrianLawLean.StmkStrG.Pflichten`.
 * @nicht-modelliert 20000068/p52/abs2/satz3: Ermessen (‚kann‘) zu Bedingungen und Auflagen ohne Maßstab
 * @nicht-modelliert 20000068/p52/abs3/satz3: Novellenvermerk des RIS (‚Anm‘), kein Normtext
 -/
