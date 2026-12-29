@@ -29,7 +29,7 @@ Lesarten:
 ## Geltungsbeginn
 
 Das Modell folgt der Fassung seit 31. Dezember 2010. Die Fassung 2006 bis 2010 (`NOR40077265`, RIS, Abruf am
-29. Dezember 2026) hatte sieben Tatbestände statt acht: Den Tatbestand „Änderung ohne Genehmigung nach § 7a“ (heute
+29. Dezember 2026) hatte sieben Tatbestände statt acht: Den Tatbestand ‚Änderung ohne Genehmigung nach § 7a‘ (heute
 Z 3) gab es nicht, die Nummern verschieben sich. Die Höchstbeträge 3 000, 1 500 und 1 000 Euro und die Ersatz-
 freiheitsstrafen (sechs und drei Wochen) sind gleich. Für Stichtage vor dem 31. Dezember 2010 liefern die
 Funktionen `nichtModelliert`, weil die Tatbestandsliste der Fassung 2006 bis 2010 hier nicht modelliert ist.
