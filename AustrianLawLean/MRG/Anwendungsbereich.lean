@@ -48,7 +48,7 @@ Zitate:
 
 * **§ 49d Abs 2 MRG (`NOR40026138`):** „§ 1 Abs. 2 und 4, § 16 und § 30 Abs. 2 jeweils in der Fassung der Mietrechtsnovelle 2001, BGBl. I Nr. 161/2001, gelten für Mietverträge, die nach dem 31. Dezember 2001 geschlossen wurden.“
 * **§ 1 Abs 4 Z 2 MRG, Fassung bis 31. Dezember 2001 (`NOR12037203`):** „Wohnungen in einem Wohnhaus mit nicht mehr als zwei selbständigen Wohnungen, wobei Wohnräume, die nachträglich durch einen Ausbau des Dachbodens neu geschaffen wurden oder werden, nicht zählen,“
-  Für solche Verträge gilt also die Teilanwendung mit Kündigungsschutz; die Vollausnahme des heutigen Abs 2 Z 5 gibt es nicht. Gezählt werden nur Wohnungen (Parameter `geschaeftsraeume`).
+  Für solche Verträge gilt also die Teilanwendung mit Kündigungsschutz; die Vollausnahmen des heutigen Abs 2 Z 1a und 5 gibt es nicht. Gezählt werden nur Wohnungen (Parameter `geschaeftsraeume`).
 * **§ 20 Abs 1 Z 1 lit b WGG (`NOR40244831`):** Die §§ 25 bis 42a MRG (darunter Kündigungsschutz und § 29) sind „auch in den Fällen anzuwenden, in denen § 1 des Mietrechtsgesetzes anderes bestimmt“. Deshalb geht die Zuordnung zur gemeinnützigen Bauvereinigung der Vollausnahme vor.
 
 ## Rechtsprechung
@@ -261,9 +261,10 @@ def zweiwohnungshausAlt (o : Objekt) : Bool :=
   !nachNovelle2001 o && o.wohnung && decide (o.selbstaendigeObjekte - o.geschaeftsraeume ≤ 2)
 
 /-- Abs 2: Liegt eine der Vollausnahmen Z 1, 1a, 2, 3, 4, 5 vor? Z 1a, 2 und 4 nennen „Wohnungen“ (oder
-    Wohnräume) und gelten daher nur für Wohnungen, nicht für Geschäftsräumlichkeiten. Z 5 gilt nur für Verträge ab 2002 (§ 49d Abs 2). -/
+    Wohnräume) und gelten daher nur für Wohnungen, nicht für Geschäftsräumlichkeiten. Z 1a und 5
+    kamen erst mit der Mietrechtsnovelle 2001 und gelten nur für Verträge ab 2002 (§ 49d Abs 2). -/
 def vollausnahmeGilt (o : Objekt) : Bool :=
-  o.betriebsRaum || (o.wohnung && o.karitativ) || (o.wohnung && o.dienstwohnung) || ausnahmeZ3 o ||
+  o.betriebsRaum || (nachNovelle2001 o && o.wohnung && o.karitativ) || (o.wohnung && o.dienstwohnung) || ausnahmeZ3 o ||
     (o.wohnung && o.freizeitzweitwohnung && o.gewoehnlicherAufenthaltAnderswo) ||
     (nachNovelle2001 o && decide (o.selbstaendigeObjekte ≤ 2))
 
@@ -476,6 +477,8 @@ theorem beispiel_stichtage :
     bereich { selbstaendigeObjekte := 2, vertragsschluss := ⟨2002, 1, 1⟩ } = .vollausnahme ∧
     bereich { selbstaendigeObjekte := 3, vertragsschluss := ⟨1998, 1, 1⟩ } = .voll ∧
     bereich { betriebsRaum := true } = .vollausnahme ∧
+    bereich { karitativ := true, vertragsschluss := ⟨2001, 12, 31⟩ } = .voll ∧
+    bereich { karitativ := true, vertragsschluss := ⟨2002, 1, 1⟩ } = .vollausnahme ∧
     bereich { entstehung := .dachbodenausbauOderAufbau, baubewilligungAusbau := ⟨2001, 12, 31⟩ } = .voll ∧
     bereich { entstehung := .dachbodenausbauOderAufbau, baubewilligungAusbau := ⟨2002, 1, 1⟩ } = .teil ∧
     bereich { entstehung := .zubau, baubewilligungAusbau := ⟨2006, 9, 30⟩ } = .voll ∧
