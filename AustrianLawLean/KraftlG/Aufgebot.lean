@@ -5,8 +5,7 @@ import AustrianLawLean.Grundlagen.Fristende
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0. Gesamtfassung des Kraftloserklärungsgesetzes 1951
 (Gesetzesnummer 10001907) in der Fassung, die am 29. Dezember 2026 gilt. Die Fassung der §§ 1, 6, 8, 11 und 12 gilt seit 1. Jänner
-2005 (§ 19 Abs 3 und 4, BGBl. I Nr. 112/2003); davor gelten andere Fassungen (`NOR12025219`, `NOR12025224`, `NOR12025226`,
-`NOR12025229`, `NOR12025230`, nicht gelesen). Dokumentnummern der zitierten Bestimmungen: § 1 `NOR40046959`, § 2 `NOR12025220`,
+2005 (§ 19 Abs 3 bis 5, BGBl. I Nr. 112/2003); davor gelten andere Fassungen, die nicht gelesen sind. Dokumentnummern der zitierten Bestimmungen: § 1 `NOR40046959`, § 2 `NOR12025220`,
 § 6 `NOR40046960`, § 7 `NOR12025225`, § 8 `NOR40046961`, § 9 `NOR12025227`, § 10 `NOR12025228`, § 11 `NOR40046962`, § 12 `NOR40046963`,
 § 14 `NOR12025232`, § 19 `NOR40046964`.
 
@@ -36,7 +35,9 @@ Zitate (Wortlaut der geltenden Fassung):
 
 ## Geltungsbeginn
 
-* Die Aufgebotsfrist des § 7 ist seit 1951 unverändert. Die Regeln über Beginn und Edikt (§ 6, § 8) gelten seit 1. Jänner 2005.
+* Die Aufgebotsfrist des § 7 ist seit 1951 unverändert. Die Regeln über Beginn und Edikt (§ 6, § 8) gelten seit 1. Jänner 2005, nach § 19 Abs 5 für Edikte, deren Entscheidungsdatum nach
+  dem 31. Dezember 2004 liegt; §§ 1, 11 und 12 nach § 19 Abs 4 für Anträge nach diesem Tag. Das Modell nimmt den Beginn (Tag des Edikts)
+  als Entscheidungsdatum (Lesart).
   Das Modell rechnet nur Aufgebote, deren Beginn ab diesem Tag liegt; davor ist das Ergebnis `offen`.
 * Die Verlustanzeige (§ 14) ist in der geltenden Fassung gerechnet; der Stichtag der Fassung von § 14 ist nicht geprüft.
 
@@ -63,9 +64,8 @@ keinen Rechtssatz ab.
 
 * **Die Frist hängt an der Urkundenart, nicht am Wert.** Inhaberpapiere und Scheine mit Zins- oder Rentenscheinen haben zwölf Monate,
   Lagerscheine zwei, alle anderen sechs (`inhaber_laengste`). Das Modell rechnet die Frist nicht aus dem Wert der Urkunde.
-* **Eine Anmeldung nach Fristablauf** ist nicht fristgerecht; das Gesetz gibt aber keine Wiedereinsetzung und sagt nicht, ob die
-  Anmeldung dennoch geprüft wird: § 10 Abs 2 sagt, sie „sind zu prüfen“. Das Modell bildet nur die Rechtzeitigkeit nach, nicht die
-  Folge.
+* **Eine Anmeldung nach Fristablauf** ist nicht fristgerecht. § 10 Abs 2 sagt, verspätete Anmeldungen seien trotzdem zu prüfen, und
+  schließt nur die Wiedereinsetzung aus. Das Modell bildet die Rechtzeitigkeit nach, nicht die Prüfung und nicht die Folge.
 * **Der Beschluss kommt erst nach dem Ablauf.** Ein Tag innerhalb der Frist macht die Kraftloserklärung unzulässig (`nein`), ein Tag
   nach beiden möglichen Enden zulässig (`ja`), dazwischen `offen`. Das Modell verlangt nicht die Zustellung der Ediktsdatei an alle
   Beteiligten (§ 6), nur den Ablauf.
@@ -113,15 +113,15 @@ def aufgebotsfristMonate : Urkundenart → Nat
 def lagerFristBeginn (edikt lagerEnde : Datum) : Datum :=
   if Datum.le edikt lagerEnde then lagerEnde.folgetag else edikt
 
-/-- Stichtag 1. Jänner 2005: Die Regeln des § 6 und des § 8 gelten für Beginne ab diesem Tag (§ 19 Abs 3 und 4). -/
+/-- Stichtag 1. Jänner 2005 (§ 19 Abs 5 für §§ 6 und 8; Lesart: der Beginn gilt als Entscheidungsdatum). -/
 def geltungAb2005 (stichtag : Datum) : Bool :=
   Datum.le ⟨2005, 1, 1⟩ stichtag
 
-/-- COVID-19: Die Fristen waren vom 22. März bis 30. April 2020 gehemmt (COVID-19-Verwaltungsrechtliches Begleitgesetz, für die
-    Gerichte das COVID-19-Justiz-Begleitgesetz; Lesart, hier nicht gegen die Fassung geprüft). Berührt eine Frist diesen Zeitraum,
-    ist das Ergebnis `offen`. -/
-def covidHemmungBeruehrt (beginn ende : Datum) : Bool :=
-  Datum.le beginn ⟨2020, 4, 30⟩ && Datum.le ⟨2020, 3, 22⟩ ende
+/-- COVID-19: Die Fristen waren vom 22. März bis 30. April 2020 gehemmt (COVID-19-Justiz-Begleitgesetz für die Gerichte;
+    Lesart, hier nicht gegen die Fassung geprüft). Berührt eine Frist diesen Zeitraum, verschiebt sich ihr Ende um höchstens
+    die Dauer der Hemmung (Lesart: 40 Tage); ein `ja` nach dem Ende wird dann `offen`, ein `nein` vor dem Ende bleibt. -/
+def covidHemmungBeruehrt (beginn tag ende : Datum) : Bool :=
+  Datum.le beginn ⟨2020, 4, 30⟩ && Datum.le ⟨2020, 3, 22⟩ ende && Datum.le tag (ende.plusTage 40)
 
 /-- § 7 in Verbindung mit § 8: der rechnerische letzte Tag der Aufgebotsfrist (Monatsrechnung ab dem Beginn). -/
 def aufgebotsfristRechnerisch (u : Urkundenart) (beginn : Datum) : Datum :=
@@ -132,22 +132,24 @@ def aufgebotsfristRechnerisch (u : Urkundenart) (beginn : Datum) : Datum :=
 def anmeldungFristgerecht (u : Urkundenart) (beginn tag : Datum) : Wertung :=
   if geltungAb2005 beginn then
     let w := Fristende.rechtzeitigAvgOderArt5 (aufgebotsfristRechnerisch u beginn) tag
-    if covidHemmungBeruehrt beginn (aufgebotsfristRechnerisch u beginn) && w = .nein then .offen else w
+    if covidHemmungBeruehrt beginn tag (aufgebotsfristRechnerisch u beginn) && w = .nein then .offen else w
   else .offen
 
-/-- § 12 Abs 2 (fruchtloser Ablauf): ob der Beschluss über die Kraftloserklärung am Tag `tag` ergehen darf. `ja`, wenn der Tag nach
+/-- § 12 Abs 2 (fruchtloser Ablauf), nur die Frist: ob der Ablauf der Aufgebotsfrist am Tag `tag` vorüber ist; Klage und Einstellung (§ 10, § 12 Abs 1) sind nicht berücksichtigt. `ja`, wenn der Tag nach
     dem spätesten möglichen Ende liegt; `nein`, wenn er bis zum frühesten möglichen Ende fällt; dazwischen `offen`. Vor 2005 `offen`. -/
-def kraftloserklaerungZulaessig (u : Urkundenart) (beginn tag : Datum) : Wertung :=
+def kraftloserklaerungFristAbgelaufen (u : Urkundenart) (beginn tag : Datum) : Wertung :=
   if geltungAb2005 beginn then
     let e := Fristende.endeAvgOderArt5 (aufgebotsfristRechnerisch u beginn)
     let w : Wertung :=
       if e.spaet < tag.toTag then .ja
       else if tag.toTag ≤ e.frueh then .nein
       else .offen
-    if covidHemmungBeruehrt beginn (aufgebotsfristRechnerisch u beginn) && w = .ja then .offen else w
+    if covidHemmungBeruehrt beginn tag (aufgebotsfristRechnerisch u beginn) && w = .ja then .offen else w
   else .offen
 
-/-- § 9 Abs 2: Die Zahlungssperre wirkt nach Ablauf des Tages der Zustellung des Edikts (Lesart: ab dem folgenden Tag). -/
+/-- § 9 Abs 2: Die Zahlungssperre wirkt nach Ablauf des Tages der Zustellung des Edikts (Lesart: ab dem folgenden Tag). Nur der Beginn
+    ist modelliert: Das Ende der Sperre (Einstellung, Kraftloserklärung; § 9 Abs 2 Satz 2) und die Ausnahmen (§ 9 Abs 2 Satz 3, § 17 Abs 1)
+    sind nicht gerechnet. -/
 def zahlungssperreWirkt (zustellung tag : Datum) : Bool :=
   Datum.lt zustellung tag
 
@@ -164,7 +166,7 @@ def verlustanzeigeLaeuft (beginn tag : Datum) : Wertung :=
   if Datum.lt (verlustanzeigeLetzterTag beginn) tag then .nein else .offen
 
 /-- § 2 Abs 2: Urkundengattungen, die nicht für kraftlos erklärt werden können (Nummern 1 bis 4), und die Gattung, die das Gesetz
-    mit „ähnliches“ offen lässt. -/
+    mit „ähnliches“ nennt (Lesart: `nein`). -/
 inductive Urkundengattung where
   | staatsOderBanknote
   | lotterieEinlageOderLos
@@ -174,14 +176,14 @@ inductive Urkundengattung where
   | sonstige
   deriving DecidableEq, Repr
 
-/-- § 2 Abs 2 Z 1 bis 4: `nein` für die genannten Gattungen; „ähnliches“ und die übrigen Urkunden sind `offen`
-    (§ 2 Abs 1: bestehende Vorschriften bleiben in Geltung). -/
+/-- § 2 Abs 2 Z 1 bis 4: `nein` für die genannten Gattungen. Lesart: „und ähnliches“ bezieht sich auf die Karten und Marken des täglichen
+    Verkehrs, also auch `nein`. Andere Urkunden sind `offen` (§ 1 Abs 1 erlaubt es, § 2 Abs 1 lässt bestehende Vorschriften gelten). -/
 def kraftloserklaerbar : Urkundengattung → Wertung
   | .staatsOderBanknote => .nein
   | .lotterieEinlageOderLos => .nein
   | .talon => .nein
   | .verkehrskarte => .nein
-  | .aehnlicheMarke => .offen
+  | .aehnlicheMarke => .nein
   | .sonstige => .offen
 
 /-- § 1 Abs 1: Die Urkunde muss abhanden gekommen oder vernichtet sein (notwendige Bedingung, Eingabe `verloren`), und die Gattung
@@ -219,11 +221,11 @@ theorem anmeldung_covid_offen :
 
 /-- § 12 Abs 2 an der Grenze: am letzten Tag der Frist (15. September 2026) ist die Kraftloserklärung `nein`, am 16. September `ja`. -/
 theorem kraftlos_grenze :
-    kraftloserklaerungZulaessig .sonstige ⟨2026, 3, 15⟩ ⟨2026, 9, 15⟩ = .nein ∧
-    kraftloserklaerungZulaessig .sonstige ⟨2026, 3, 15⟩ ⟨2026, 9, 16⟩ = .ja := by decide
+    kraftloserklaerungFristAbgelaufen .sonstige ⟨2026, 3, 15⟩ ⟨2026, 9, 15⟩ = .nein ∧
+    kraftloserklaerungFristAbgelaufen .sonstige ⟨2026, 3, 15⟩ ⟨2026, 9, 16⟩ = .ja := by decide
 
 /-- Am Samstag, dem 1. August 2026, ist die Kraftloserklärung `nein`: die Frist läuft nach beiden Lesarten bis zum Montag, dem 3. August. -/
-theorem kraftlos_samstag_nein : kraftloserklaerungZulaessig .sonstige ⟨2026, 2, 1⟩ ⟨2026, 8, 1⟩ = .nein := by decide
+theorem kraftlos_samstag_nein : kraftloserklaerungFristAbgelaufen .sonstige ⟨2026, 2, 1⟩ ⟨2026, 8, 1⟩ = .nein := by decide
 
 /-- § 9 Abs 2: Am Tag der Zustellung gilt die Zahlungssperre noch nicht, am folgenden Tag schon. -/
 theorem zahlungssperre_grenze :
@@ -249,7 +251,7 @@ theorem lager_beginn :
 /-- § 2 Abs 2 Z 1 bis 4 sind ausgeschlossen (`nein`); „ähnliches“ bleibt offen. -/
 theorem nicht_kraftloserklaerbar :
     kraftloserklaerbar .staatsOderBanknote = .nein ∧ kraftloserklaerbar .talon = .nein ∧
-    kraftloserklaerbar .aehnlicheMarke = .offen := by decide
+    kraftloserklaerbar .aehnlicheMarke = .nein ∧ kraftloserklaerbar .sonstige = .offen := by decide
 
 /-- Feststehend schlägt offen: eine ausgeschlossene Gattung bleibt `nein`, auch wenn der Verlust offen ist. Eine zulässige Gattung
     ohne geklärten Verlust bleibt `offen`, nicht `ja`. -/

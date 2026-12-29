@@ -44,10 +44,13 @@ nicht abgefragt, obwohl das Verfahren nach § 1 Abs 1 außer Streitsachen läuft
 
 * **Jahresfrist am Jahrestag.** Die Frist „nach einem Jahr“ ist mit dem Jahrestag des Erlagstages abgelaufen. Ob die Einziehung
   am Jahrestag selbst zulässig ist, sagt der Text nicht. Vor dem Jahrestag ist sie `nein`, am Jahrestag `offen`, danach zulässig.
-  Dieselbe Lesart gilt für die Dreimonatsfrist des § 11 Abs 4 und für die Verjährung des § 13 Abs 1.
+  Für die Dreimonatsfrist des § 11 Abs 4 gilt: bis zum Ende des dritten Monats `nein` (der Ablauf ist am Ende des Tages).
+  Für die Verjährung des § 13 Abs 1 gilt die Jahrestag-Lesart.
 * **Der Erlagstag** zählt nicht mit (Lesart nach § 32 Abs 2 AVG; der Text sagt nur „beginnt mit dem Erlagstag“).
 * **Vierzehn Tage** (§ 3 Abs 2) und **vier Wochen** (§ 15 Abs 1) als Kalendertage ab dem Beginn, mit der Verschiebung nach
-  § 33 Abs 2 AVG über `Fristende` (das Gesetz verweist nicht ausdrücklich auf das AVG; das ist eine Lesart).
+  § 33 Abs 2 AVG über `Fristende` (das Gesetz verweist nicht ausdrücklich auf das AVG; das ist eine Lesart). Die Alternative ist
+  der Rahmen der Außerstreitverfahren (§ 126 Abs 2 ZPO), der das Ende am 24. Dezember nicht verschiebt; dort bleibt das Ergebnis
+  `offen`.
 * **Wert bei Einleitung** (§ 9): Die Grenze gilt für den Wert im Zeitpunkt der Einleitung, bei mehreren Teilen für deren Summe (§ 7
   Abs 1 Satz 2). „Unter die Grenze fällt“ (§ 9) verstehen wir als unterhalb der Grenze, nicht als gleich: Ein Wert genau bei 10 000
   Euro ist `offen`.
@@ -57,9 +60,9 @@ nicht abgefragt, obwohl das Verfahren nach § 1 Abs 1 außer Streitsachen läuft
 * **Die Grenze gilt für die Summe.** Zwei Teile zu je 5 000 Euro ergeben 10 000 Euro und damit die Einjahresfrist; ein Teil mit einem
   Cent mehr die Fünfjahresfrist (`teile_zusammen`).
 * **Vorzeitige Einziehung ist eine Befugnis.** § 7 Abs 2 sagt „kann“; das Modell nennt sie zulässig (`ja`), wenn einer der Gründe
-  vorliegt, und erst dann, wenn keine Hemmung nach § 8 besteht.
-* **Ein Wert unter der Grenze nach einem Jahr** macht die sofortige Einziehung zulässig (§ 9), genau bis 10 000 Euro ist es `offen`
-  (`wertNachFristSofort`).
+  vorliegt. Die Hemmung nach § 8 ist dort nicht berücksichtigt.
+* **Ein Wert unter der Grenze nach einem Jahr** macht die sofortige Einziehung zulässig (§ 9), wenn der Wert bei Einleitung darüber
+  lag; genau an der Grenze (10 000 Euro) ist es `offen` (`wertNachFristSofort`).
 * **Vor 2011** ist das Ergebnis `offen` (Übergangsregel des § 18 Abs 2 nicht gelesen).
 
 ## Nicht modelliert
@@ -68,7 +71,7 @@ nicht abgefragt, obwohl das Verfahren nach § 1 Abs 1 außer Streitsachen läuft
   und Verwahrungskosten, mit Verweis auf die Insolvenzordnung), § 10 (Zuständigkeit), § 11 Abs 1 bis 3 und 5 (Edikt, Zustellung,
   Wertermittlung), § 12 (Eigentum des Bundes und Verwertung), § 13 Abs 2 und 3 (Antrag an den Vorsteher und Klage nach drei Monaten),
   § 14 bis § 17 (Ausfolgung, Verwahrungskosten, Säumnis), § 18 Abs 2 bis 4 (Übergangsrecht) und § 19 (Vollziehung).
-* Die Hemmung nach § 8 als Tatbestand: das Modell nimmt sie als Eingabe (`gehemmt`), nicht als Liste von Rechtsgründen.
+* Die Hemmung nach § 8 als Tatbestand: das Modell nimmt sie als Eingabe (`verlaengert`), nicht als Liste von Rechtsgründen.
 * Die Fristen des § 13 Abs 1 als Verjährung im Sinn der ABGB (§ 1494 ff); hier nur die Zählung ab Rechtskraft.
 
 Keine Rechtsauskunft. Siehe README.
@@ -106,56 +109,60 @@ def fristStufe (frist tag : Datum) (verlaengert : Bool) : Wertung :=
   else if verlaengert then .offen
   else .ja
 
-/-- COVID-19: Die Fristen waren vom 22. März bis 30. April 2020 gehemmt (COVID-19-Verwaltungsrechtliches Begleitgesetz, für die
-    Gerichte das COVID-19-Justiz-Begleitgesetz; Lesart, hier nicht gegen die Fassung geprüft). Berührt eine Frist diesen Zeitraum,
-    ist das Ergebnis `offen`. -/
-def covidHemmungBeruehrt (beginn ende : Datum) : Bool :=
-  Datum.le beginn ⟨2020, 4, 30⟩ && Datum.le ⟨2020, 3, 22⟩ ende
+/-- COVID-19: Die Fristen waren vom 22. März bis 30. April 2020 gehemmt (COVID-19-Justiz-Begleitgesetz für die Gerichte;
+    Lesart, hier nicht gegen die Fassung geprüft). Berührt eine Frist diesen Zeitraum, verschiebt sich ihr Ende um höchstens
+    die Dauer der Hemmung (Lesart: 40 Tage); ein Ergebnis `ja` nach dem Ende wird dann `offen`, ein `nein` vor dem Ende bleibt. -/
+def covidHemmungBeruehrt (beginn tag ende : Datum) : Bool :=
+  Datum.le beginn ⟨2020, 4, 30⟩ && Datum.le ⟨2020, 3, 22⟩ ende && Datum.le tag (ende.plusTage 40)
 
-/-- § 7 Abs 1 und § 8: Die Einziehung ist nach Ablauf der Frist zulässig. Mit `verlaengert = true` (Hemmung oder Beweisgegenstand)
+/-- § 7 Abs 1 und § 8, nur die Frist: Die Einziehungsfrist ist erfüllt (`ja`), die Einziehung selbst braucht zusätzlich § 11 Abs 4 (drei Monate nach dem Edikt). Mit `verlaengert = true` (Hemmung oder Beweisgegenstand)
     bleibt das Ergebnis nach der Frist `offen`. Vor 2011 `offen` (§ 18). -/
-def einziehungZulaessig (erlag tag : Datum) (wertCent : Nat) (verlaengert : Bool) : Wertung :=
+def einziehungFristErfuellt (erlag tag : Datum) (wertCent : Nat) (verlaengert : Bool) : Wertung :=
   if Datum.lt erlag inKraft then .offen
   else fristStufe (einziehungsfristEnde erlag wertCent) tag
-    (verlaengert || covidHemmungBeruehrt erlag (einziehungsfristEnde erlag wertCent))
+    (verlaengert || covidHemmungBeruehrt erlag tag (einziehungsfristEnde erlag wertCent))
 
 /-- § 7 Abs 2: Die vorzeitige Einziehung ist zulässig, wenn ein Grund vorliegt (verderblich, erhebliche Wertminderung, Kosten
-    übersteigen den Wert). „Kann“: eine Befugnis, keine Pflicht. Ergebnis `ja` bei einem der drei Gründe, sonst `offen`. -/
+    übersteigen den Wert). „Kann“: eine Befugnis, keine Pflicht. Ergebnis `ja` bei einem der drei Gründe, sonst `offen`. Die Hemmung
+    nach § 8 ist hier nicht berücksichtigt (Lesart: die Befugnis besteht unabhängig von der Frist). -/
 def vorzeitigEinziehbar (verderblich wertminderung kostenUebersteigen : Wertung) : Wertung :=
   Wertung.oder (Wertung.oder verderblich wertminderung) kostenUebersteigen
 
 /-- § 9 Satz 2: Fällt der Wert nach Ablauf der Frist von einem Jahr unter die Grenze des § 7 Abs 1, kann das Verwahrnis sofort
-    eingezogen werden. `wertNachJahr` in Cent. Genau an der Grenze (10 000 Euro) `offen`: „unter die Grenze fällt“ ist als
-    „unterhalb“ gelesen. Darüber `nein`. -/
-def wertNachFristSofort (wertNachJahr : Nat) : Wertung :=
-  if wertNachJahr < 1000000 then .ja
+    eingezogen werden. Gilt nur für ein Verwahrnis, dessen Wert bei Einleitung über der Grenze lag (`einleitungsWertCent`; sonst
+    gilt § 7 Abs 1 unmittelbar, `offen`). `wertNachJahr` in Cent, der Wert nach Ablauf eines Jahres. Genau an der Grenze (10 000 Euro)
+    `offen`: „unter die Grenze fällt“ ist als „unterhalb“ gelesen. Darüber `nein`. -/
+def wertNachFristSofort (einleitungsWertCent wertNachJahr : Nat) : Wertung :=
+  if einleitungsWertCent ≤ 1000000 then .offen
+  else if wertNachJahr < 1000000 then .ja
   else if wertNachJahr = 1000000 then .offen
   else .nein
 
 /-- § 11 Abs 4: Die Einziehung darf erst nach Ablauf von drei Monaten ab der Kundmachung in der Ediktsdatei ausgesprochen werden.
-    Notwendige Bedingung: vor dem Ende des dritten Monats `nein`; am Tag des Endes `offen` (Lesart wie oben); danach `offen`,
-    weil weitere Voraussetzungen fehlen können. -/
+    Notwendige Bedingung: bis zum Tag des Ablaufs des dritten Monats (Lesart: der Ablauf ist am Ende des Tages) `nein`; danach
+    `offen`, weil weitere Voraussetzungen fehlen können. -/
 def einziehungAusgesprochenZulaessig (edikt tag : Datum) : Wertung :=
   let frist := edikt.plusMonate 3
-  if Datum.lt tag frist then .nein else .offen
+  if Datum.le tag frist then .nein else .offen
 
 /-- § 3 Abs 2: Der Vorschuss ist binnen vierzehn Tagen zu erlegen. Das Modell rechnet ab einem gegebenen Tag `beginn` (der Text
-    sagt nicht, ab wann); Fristende nach § 33 Abs 2 AVG (Lesart). -/
+    sagt nicht, ab wann); Fristende nach § 33 Abs 2 AVG (Lesart). Die Verschiebung auf den nächsten Werktag ist offen gegen den
+    Rahmen der Außerstreitverfahren (§ 126 Abs 2 ZPO, Lesart), weil das Gesetz keinen Rahmen nennt. -/
 def vorschussRechtzeitig (beginn tag : Datum) : Wertung :=
   let w := Fristende.rechtzeitigMitOderOhneVerschiebung (beginn.plusTage 14) tag
-  if covidHemmungBeruehrt beginn (beginn.plusTage 14) && w = .nein then .offen else w
+  if covidHemmungBeruehrt beginn tag (beginn.plusTage 14) && w = .nein then .offen else w
 
 /-- § 15 Abs 1: Der Empfangsberechtigte hat binnen vier Wochen ab der Aufforderung das Sachverwahrnis zu beheben oder die Übersendung
     zu verlangen. Lesart wie bei § 3 Abs 2. -/
 def sachverwahrnisRechtzeitig (aufforderung tag : Datum) : Wertung :=
   let w := Fristende.rechtzeitigMitOderOhneVerschiebung (aufforderung.plusTage 28) tag
-  if covidHemmungBeruehrt aufforderung (aufforderung.plusTage 28) && w = .nein then .offen else w
+  if covidHemmungBeruehrt aufforderung tag (aufforderung.plusTage 28) && w = .nein then .offen else w
 
 /-- § 13 Abs 1: Der Anspruch auf Ausfolgung verjährt in 30 Jahren ab Rechtskraft des Einziehungsbeschlusses. `ja`: verjährt
     (nach dem Jahrestag, Lesart wie oben), `offen` am Jahrestag, `nein` davor. -/
 def anspruchVerjaehrt (rechtskraft tag : Datum) : Wertung :=
   let w := fristStufe (rechtskraft.plusJahre 30) tag false
-  if covidHemmungBeruehrt rechtskraft (rechtskraft.plusJahre 30) && w = .ja then .offen else w
+  if covidHemmungBeruehrt rechtskraft tag (rechtskraft.plusJahre 30) && w = .ja then .offen else w
 
 /-! ## Beispiele und Sätze -/
 
@@ -168,33 +175,35 @@ theorem teile_zusammen :
 
 /-- § 9 Satz 2: Unter der Grenze sofort einziehbar, an der Grenze `offen`, darüber nicht. -/
 theorem sofort_stufen :
-    wertNachFristSofort 999999 = .ja ∧ wertNachFristSofort 1000000 = .offen ∧ wertNachFristSofort 1000001 = .nein := by decide
+    wertNachFristSofort 1500000 999999 = .ja ∧ wertNachFristSofort 1500000 1000000 = .offen ∧
+    wertNachFristSofort 1500000 1000001 = .nein ∧ wertNachFristSofort 500000 500000 = .offen := by decide
 
 /-- Erlag am 1. März 2025, Wert 5 000 Euro: am 28. Februar 2026 `nein`, am Jahrestag (1. März 2026) `offen`, am 2. März 2026 `ja`. -/
 theorem einziehung_zeitpunkte :
-    einziehungZulaessig ⟨2025, 3, 1⟩ ⟨2026, 2, 28⟩ 500000 false = .nein ∧
-    einziehungZulaessig ⟨2025, 3, 1⟩ ⟨2026, 3, 1⟩ 500000 false = .offen ∧
-    einziehungZulaessig ⟨2025, 3, 1⟩ ⟨2026, 3, 2⟩ 500000 false = .ja := by decide
+    einziehungFristErfuellt ⟨2025, 3, 1⟩ ⟨2026, 2, 28⟩ 500000 false = .nein ∧
+    einziehungFristErfuellt ⟨2025, 3, 1⟩ ⟨2026, 3, 1⟩ 500000 false = .offen ∧
+    einziehungFristErfuellt ⟨2025, 3, 1⟩ ⟨2026, 3, 2⟩ 500000 false = .ja := by decide
 
 /-- Eine Hemmung nach § 8 hält das Ergebnis nach dem Jahrestag `offen`; sie verkürzt die Frist nicht (vor dem Jahrestag bleibt `nein`). -/
 theorem hemmung_haelt_offen :
-    einziehungZulaessig ⟨2025, 3, 1⟩ ⟨2026, 3, 2⟩ 500000 true = .offen ∧
-    einziehungZulaessig ⟨2025, 3, 1⟩ ⟨2026, 2, 28⟩ 500000 true = .nein := by decide
+    einziehungFristErfuellt ⟨2025, 3, 1⟩ ⟨2026, 3, 2⟩ 500000 true = .offen ∧
+    einziehungFristErfuellt ⟨2025, 3, 1⟩ ⟨2026, 2, 28⟩ 500000 true = .nein := by decide
 
 /-- Ein Verwahrnis mit mehr als 10 000 Euro braucht fünf Jahre: nach einem Jahr noch `nein`. -/
-theorem fuenf_jahre_nein : einziehungZulaessig ⟨2025, 3, 1⟩ ⟨2026, 3, 2⟩ 1000001 false = .nein := by decide
+theorem fuenf_jahre_nein : einziehungFristErfuellt ⟨2025, 3, 1⟩ ⟨2026, 3, 2⟩ 1000001 false = .nein := by decide
 
 /-- § 7 Abs 2: „kann“ ist eine Befugnis; ein zutreffender Grund macht die vorzeitige Einziehung zulässig, auch wenn die beiden anderen offen sind. -/
 theorem vorzeitig_befugnis : vorzeitigEinziehbar .offen .ja .offen = .ja ∧ vorzeitigEinziehbar .nein .nein .offen = .offen := by decide
 
-/-- § 11 Abs 4: Edikt am 15. Jänner 2026 kundgemacht. Am 14. April 2026 `nein` (die Frist läuft noch), am 15. April `offen`
-    (Jahrestag-Lesart), danach nicht mehr durch diese Regel ausgeschlossen. -/
+/-- § 11 Abs 4: Edikt am 15. Jänner 2026 kundgemacht. Am 15. April 2026 (Ende des dritten Monats) und davor `nein`, am 16. April
+    `offen` (die Einziehung ist dann nicht mehr durch diese Regel ausgeschlossen). -/
 theorem edikt_drei_monate :
-    einziehungAusgesprochenZulaessig ⟨2026, 1, 15⟩ ⟨2026, 4, 15⟩ = .offen ∧
-    einziehungAusgesprochenZulaessig ⟨2026, 1, 15⟩ ⟨2026, 4, 14⟩ = .nein := by decide
+    einziehungAusgesprochenZulaessig ⟨2026, 1, 15⟩ ⟨2026, 4, 15⟩ = .nein ∧
+    einziehungAusgesprochenZulaessig ⟨2026, 1, 15⟩ ⟨2026, 4, 14⟩ = .nein ∧
+    einziehungAusgesprochenZulaessig ⟨2026, 1, 15⟩ ⟨2026, 4, 16⟩ = .offen := by decide
 
-/-- § 3 Abs 2 über ein Wochenende: Beginn am 24. Juni 2026 (Mittwoch); der 14. Tag ist der 8. Juli (Mittwoch) und nicht frei: `ja`
-    bis zum 8. Juli, danach `nein`. -/
+/-- § 3 Abs 2: Beginn am 24. Juni 2026 (Mittwoch); der 14. Tag ist der 8. Juli (Mittwoch), kein freier Tag, also keine Verschiebung:
+    `ja` bis zum 8. Juli, danach `nein`. -/
 theorem vorschuss_frist :
     vorschussRechtzeitig ⟨2026, 6, 24⟩ ⟨2026, 7, 8⟩ = .ja ∧ vorschussRechtzeitig ⟨2026, 6, 24⟩ ⟨2026, 7, 9⟩ = .nein := by decide
 
@@ -208,6 +217,6 @@ theorem verjaehrung_stufen :
 theorem verjaehrung_ohne_covid : anspruchVerjaehrt ⟨1980, 6, 1⟩ ⟨2010, 6, 2⟩ = .ja := by decide
 
 /-- Vor dem Inkrafttreten (§ 18 Abs 1) ist das Ergebnis nicht geprüft: `offen`. -/
-theorem vor_inkrafttreten_offen : einziehungZulaessig ⟨2010, 6, 1⟩ ⟨2030, 1, 1⟩ 500000 false = .offen := by decide
+theorem vor_inkrafttreten_offen : einziehungFristErfuellt ⟨2010, 6, 1⟩ ⟨2030, 1, 1⟩ 500000 false = .offen := by decide
 
 end AustrianLawLean.VEG.Einziehung
