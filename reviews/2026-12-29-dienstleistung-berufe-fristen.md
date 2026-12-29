@@ -46,3 +46,29 @@ gleich bezeichneten Tag (sonst Monatsletzter), der Ereignistag zählt nicht; fre
 - Ob §§ 32, 33 AVG für die behördlichen Entscheidungsfristen gelten; ob eine Verlängerung am rechnerischen oder am verschobenen Ende anschließt.
 - Ob eine Abweisung nach Vbg § 22 Abs 4 bzw. Tir § 16 Abs 6 die Fiktion hindert (der Text nennt nur das Vorgehen nach Abs 3 bzw. Abs 5 lit a oder b).
 - Ob das COVID-19-VwBG die Fristen des § 9 Tir überhaupt erfasst (Gesetzestext nicht Teil der Prüfung).
+
+## Erledigung
+
+| Befund | Erledigung |
+| --- | --- |
+| 1 Fiktion ohne Bescheid-Eingabe | Voraussetzung „bis zum Tag kein Bescheid“ steht im Docstring von `fiktionEingetreten` und `ausstellungFiktiv` als Tatsache des Aufrufers; die Funktion selbst prüft sie nicht. Nicht als Eingabe umgebaut. |
+| 2 Verlängerung als 14 Tage | `ausstellungRechtzeitig` rechnet jetzt die Spanne (frühestes Ende ohne Verlängerung, spätestes mit 14 Tagen je Verlängerung); stimmt das Ergebnis an beiden Grenzen überein, steht es fest, sonst `offen`. Beispiele angepasst. |
+| 3 § 9 Abs 2 als Frist des Antragstellers | Als Frist der Behörde gerechnet (`behoerdenfrist`), Bindung des Antragstellers ausdrücklich offen; Frage angepasst. |
+| 4 § 9 Abs 4 ohne Ergänzungsprüfung | `anpassungRechtzeitig` heißt jetzt `absolvierungRechtzeitig` und deckt Lehrgang und Ergänzungsprüfung; Erlöschen als Pflicht der Behörde benannt, nicht gerechnet. |
+| 5 Vorsehung `offen` vor Fristende | `fiktionEingetreten` ist `und(vorgesehen, nicht rechtzeitig)`: ist die Entscheidung rechtzeitig, ist die Fiktion `nein` auch bei ungeklärter Vorsehung. Beweis `fiktion_nur_nach_frist` angepasst. |
+| 6 „Verschiebung offen“ auch bei Parteifristen | Im Modulkopf getrennt: Behördenfristen offen, Parteifristen nach `antragsfrist` (Werktag sicher, nur Karfreitag offen). `bescheidbegehren` als Werktagsregel benannt. |
+| 7 § 16 Abs 8 ohne Name in Tirol | `ausstellungFiktivTir` ergänzt. |
+| 8 § 17 Abs 3 | Nicht gerechnet, im Modulkopf genannt; das Ende hängt davon ab, welche Frist § 15 Abs 2 setzt. Die Ein-Wochen-Lesart wird nicht festgelegt. |
+| 9 „rechnet“ zu viel | Nicht umformuliert; der Baustein liefert `offen` bis zum spätesten Ende und entscheidet die Einordnung nicht. Offen gelassen. |
+| 10 `monate` frei | `ausstellungRechtzeitig` gibt `none` für mehr als zwei Monate. |
+| 11 „unverzüglich“ bei § 8 Abs 6 | Im Modulkopf vermerkt, Mängelbehebungsauftrag nicht gerechnet. |
+| 12 § 10 Abs 4 „soweit nichts anderes bestimmt“ | Annahme im Docstring von `bescheidbegehrenRechtzeitig` genannt. |
+| 13 keine Beispiele für zwei Funktionen | Beispiele ergänzt (`bescheidbegehrenRechtzeitig`, `ausstellungFiktivVbg`). |
+| 14 AVG-Bezeichnung | Auf „Abänderung und Wiederaufnahme von Bescheiden“ geändert. |
+| 15 § 16 Abs 9 als Monatsfrist | Aus der Liste gestrichen. |
+| 16 § 22 Abs 2 bis 4 mit Warnung | Ersetzt durch § 26 Abs 1 (Zweijahres-Erinnerung), nicht gerechnet. |
+| 17 „letzter Satz“ | Umbenannt in „§ 8 Abs 6 (Bestätigung des Einlangens)“. |
+| 18 Definitionen als Beispielsätze | Modultabellen-Zeile nennt nur noch den Satz `fiktion_nur_nach_frist` bzw. `entscheidung_vor_inkraft_keine_antwort`. |
+| 19 „Ja, bis zum …“ / Wochen und Jahre | Nicht geändert: die Antworten beginnen mit Ja/Nein/Offen, die Fristarten (Wochen, Jahre) sind im Modulkopf genannt. |
+| Zitate (RIS-WEB, zitate.py) | Vier Zitate an den RIS-Wortlaut angepasst (§ 8 Abs 7, § 8 Abs 6, § 9 Abs 2 Tirol, § 25 Abs 6 Vorarlberg). |
+| Rechtsprechung (RIS-WEB) | Abschnitt `## Rechtsprechung` im Gemeinsamen Baustein; Ra 2018/14/0286 als Hinweis zum freien Endtag, Ergebnis bleibt `offen`. |

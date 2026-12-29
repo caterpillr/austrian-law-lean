@@ -24,7 +24,7 @@ nach einer Mängelfrist (§ 25 Abs 6).
   Eingabe (`vorgesehen`, Voreinstellung `offen`).
 * **Ausstellungsfrist (§ 22 Abs 5).** Ein Monat ab Einlangen (Abs 2) oder zwei Monate ab Einlangen (Abs 3); beide
   Zeitpunkte sind das Einlangen. Verlängerung um höchstens zwei Wochen, die zweite nur aus besonderen Gründen.
-* **Mängelfrist (§ 25 Abs 6).** Der Satz nennt „die, allenfalls verlängerte Frist nach Abs 4“. Abs 4 setzt keine eigene
+* **Mängelfrist (§ 25 Abs 6).** Der Satz nennt „der, allenfalls verlängerten Frist nach Abs. 4“. Abs 4 setzt keine eigene
   Frist außer der Bestätigung binnen einer Woche; gemeint ist die Frist, die die Behörde mit dem Mängelbehebungsauftrag
   (§ 13 Abs 3 AVG) setzt. Das Modell nimmt deren Ablauf als Eingabe (**Lesart**).
 * **Frühjahr 2020.** Nach dem COVID-19-Verwaltungsrechtlichen Begleitgesetz (`Berufsanerkennung.Fristen`).

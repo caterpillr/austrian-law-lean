@@ -15,13 +15,13 @@ eingelangt oder beantragt sind, gibt es nach diesem Gesetz keine Antwort: `none`
 
 ## Lesarten
 
-* **Entscheidung (§ 8 Abs 7).** „Spätestens innerhalb von vier Monaten nach Vorliegen der vollständigen Unterlagen“:
+* **Entscheidung (§ 8 Abs 7).** „spätestens aber innerhalb von vier Monaten nach Vorliegen der vollständigen Unterlagen“:
   vier Monate ab dem Tag, an dem sie vollständig vorliegen (`Berufsanerkennung.entscheidungsEnde`). Das Gesetz kennt
   keine Verlängerung dieser Frist; das Modell lässt keine zu.
-* **Bestätigung des Einlangens (§ 8 Abs 6).** „Längstens innerhalb eines Monats“ zu bestätigen: eine Frist der Behörde
+* **Bestätigung des Einlangens (§ 8 Abs 6).** „längstens jedoch innerhalb eines Monats“ zu bestätigen: eine Frist der Behörde
   ab dem Einlangen. Ob die Behörde sie einhält, ist keine Rechtsfolge des Gesetzes; das Modell rechnet nur die Frist.
 * **Ergänzungsprüfung (§ 9 Abs 2).** „Dem Antragsteller ist die Gelegenheit zu geben, die Ergänzungsprüfung innerhalb
-  von sechs Monaten nach der Anerkennung abzulegen.“ Der Wortlaut verpflichtet die Behörde, die Gelegenheit in diesem
+  von sechs Monaten nach der Anerkennung der beruflichen Qualifikation abzulegen.“ Der Wortlaut verpflichtet die Behörde, die Gelegenheit in diesem
   Zeitraum zu geben. Ob der Antragsteller daran gebunden ist, sagt der Text nicht. Das Modell rechnet die sechs Monate
   als Frist der Behörde (`behoerdenfrist`, **Lesart**; Tag des Bescheids als Eingabe) und lässt die Frage der Bindung
   des Antragstellers offen.

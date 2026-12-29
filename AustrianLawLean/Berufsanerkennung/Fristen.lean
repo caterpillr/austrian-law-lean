@@ -18,6 +18,7 @@ die Stichtage jedes Gesetzes stehen in dessen Modul.
   § 33 Abs 2 AVG auf den nächsten Werktag rückt. Bei Fristen der Behörde (`behoerdenfrist`) rechnet das Modell beides und
   lässt den Tag dazwischen `offen`. Bei Parteifristen (`antragsfrist`) rücken Samstag, Sonntag und Feiertag nach beiden
   Regeln auf den Werktag; nur der Karfreitag bleibt offen.
+  Der VwGH hat für Verfahrensfristen entschieden: Ra 2018/14/0286 (Erkenntnis vom 28. 3. 2019) »Mangels gegenteiliger gesetzlicher Anordnung, gilt diese Bestimmung auch für von der Behörde einzuhaltende Fristen« (Wortlaut im Rechtssatz). Das Modell lässt das Ende der Behördenfrist trotzdem `offen`: Dort wäre die Verschiebung nach dem Rechtssatz die naheliegende Lesart, aber die Landesgesetze sagen es nicht selbst, und der Rechtssatz ist ein Erkenntnis zu einem anderen Verfahren (Analogie).
 * **Frühjahr 2020.** Die Frist ist um die Zeit vom 22. März bis 30. April 2020 zu verlängern, wie es das COVID-19-
   Verwaltungsrechtliche Begleitgesetz anordnet; das rechnet `Grundlagen.GrundverkehrFrist`.
 * **Verlängerung.** Ob und wie oft die Behörde verlängert hat, ist eine Tatsache und wird eingegeben. Die Länge
@@ -29,6 +30,15 @@ die Stichtage jedes Gesetzes stehen in dessen Modul.
 Die Bausteine haben keine eigene Fassung und kein eigenes Inkrafttreten. Jedes Gesetzesmodul gibt den Stichtag der
 angewendeten Bestimmung selbst an (`VbgLDBG.inkraftGenehmigung`, `VbgLDBG.inkraftBerufsausweis`, `TirEUBAG.inkraft`) und
 antwortet vor diesem Tag mit `none`. Die Funktionen hier rechnen nur die Frist ab einem gegebenen Tag.
+
+## Rechtsprechung
+
+* Zu den Landesgesetzen selbst (Titel, Stichwörter „Anpassungslehrgang“ und „Berufsausweis“ im Landesverwaltungsgericht
+  Vorarlberg und Tirol): kein Erkenntnis, das diese Fristen auslegt. Nicht abgefragt: „Genehmigungsfiktion“,
+  „Entscheidungsfrist“ und der Vwgh und Vfgh für diese Gesetze. Deshalb kein Rechtssatz zu den Fristen in den Modulen.
+* Zur Fristberechnung: Ra 2018/14/0286 (oben, Verschiebung nach § 33 Abs 2 AVG) und Ro 2015/02/0003 (5. 3. 2015:
+  »Die für die Berechnung der Frist des § 43 Abs 1 VwGVG 2014 sind die §§ 32 und 33 AVG … maßgeblich«, Verwaltungsgericht,
+  anderes Verfahren; nur als Hinweis).
 
 ## Nicht modelliert
 
