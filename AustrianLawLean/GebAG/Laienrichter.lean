@@ -1,6 +1,7 @@
 import AustrianLawLean.GebAG.Zeuge
 import AustrianLawLean.GebAG.Frist
 import AustrianLawLean.Grundlagen.HemmungFruehjahr2020
+import AustrianLawLean.Grundlagen.GerichtsfristFruehjahr2020
 
 /-!
 # Gebühren der Geschworenen und Schöffen (§§ 55 bis 58 GebAG)
@@ -44,7 +45,8 @@ Bundesverwaltungsgericht) seit dem 1. 7. 2014; davor `none`. Die Beträge folgen
 ## Nicht modelliert
 
 * Reise- und Aufenthaltskosten (nach den Zeugenbestimmungen, `AustrianLawLean.GebAG.Zeuge`), die Entschädigung des tatsächlich entgangenen
-  Verdienstes (§ 18 Abs 1 Z 2 und Abs 2), die Zuständigkeit für die Bestimmung (§§ 20, 21) und § 64 (Verordnungsermächtigung).
+  Verdienstes (§ 18 Abs 1 Z 2 und Abs 2) samt den Beiträgen nach § 55 Abs 2 (bei Lohnentgang gibt `zeitentschaedigung` `none`; **Lesart**,
+  dass die Beiträge den Verdienstersatz ergänzen, nicht die Pauschale), die Zuständigkeit für die Bestimmung (§§ 20, 21) und § 64 (Verordnungsermächtigung).
 * Beträge für Tätigkeiten vor dem 1. 1. 2002 (`none`).
 
 Keine Rechtsauskunft. Siehe README.
@@ -60,28 +62,29 @@ open AustrianLawLean.Grundlagen.Fristende (Fristkalender)
 
 /-! ## Geltungsbeginn -/
 
-/-- Die Stufe der Beträge folgt `Zeuge.stufeAm` (Beginn der Tätigkeit; vor 2002 `none`). -/
+/-- **§ 55 Abs 1:** die um die Hälfte erhöhte Pauschale je Stunde in Cent, ungerundet; gerundet wird der Gebührenbetrag (§ 20 Abs 3). -/
 def pauschaleJeStunde (beginn : Tag) : Option Nat :=
-  (Zeuge.stufeAm beginn).map (fun s => Zeuge.runde10 (Zeuge.betrag s .zeit * 3 / 2))
+  (Zeuge.stufeAm beginn).map (fun s => Zeuge.betrag s .zeit * 3 / 2)
 
 /-- **§ 55 Abs 1:** ab 2024 30,90 Euro je begonnene Stunde, ab 1. 7. 2007 21,30, gegenüber 20,60 und 14,20 Euro der Zeugen. -/
 theorem pauschale_um_die_haelfte :
     pauschaleJeStunde (tagNr 2024 1 1) = some 3090 ∧ Zeuge.betrag .ab2024 .zeit = 2060 ∧
     pauschaleJeStunde (tagNr 2023 12 31) = some 2130 ∧ pauschaleJeStunde (tagNr 2001 12 31) = none := by decide
 
-/-- **§§ 55 bis 57:** Entschädigung für Zeitversäumnis in Cent: die Pauschale je begonnene Stunde und, bei entgangenem Lohn oder Gehalt eines
-    Arbeitnehmers, die bescheinigten Beiträge zur Sozial- und Arbeitslosenversicherung. Nichts bei Pflichtverletzung (§ 57). -/
-def zeitentschaedigung (beginn : Tag) (pflichtenErfuellt arbeitnehmerMitLohnentgang : Bool) (minuten bescheinigteBeitraegeCent : Nat) :
-    Option Nat :=
+/-- **§§ 55 bis 57:** Entschädigung für Zeitversäumnis in Cent: die Pauschale je begonnene Stunde, der Betrag auf volle 10 Cent gerundet. Nichts bei
+    Pflichtverletzung (§ 57). Entgeht einem Arbeitnehmer Lohn oder Gehalt, `none`: Dann ist der Verdienstentgang samt den Beiträgen nach Abs 2
+    maßgeblich, den das Modell nicht rechnet. -/
+def zeitentschaedigung (beginn : Tag) (pflichtenErfuellt arbeitnehmerMitLohnentgang : Bool) (minuten : Nat) : Option Nat :=
   if !pflichtenErfuellt then some 0
-  else (pauschaleJeStunde beginn).map
-    (fun p => p * Zeuge.begonneneStunden minuten + if arbeitnehmerMitLohnentgang then bescheinigteBeitraegeCent else 0)
+  else if arbeitnehmerMitLohnentgang then none
+  else (pauschaleJeStunde beginn).map (fun p => Zeuge.runde10 (p * Zeuge.begonneneStunden minuten))
 
 /-- **§ 57:** Pflichtverletzung, keine Gebühr. -/
-theorem pflichtverletzung_nichts (t : Tag) (a : Bool) (m b : Nat) : zeitentschaedigung t false a m b = some 0 := rfl
+theorem pflichtverletzung_nichts (t : Tag) (a : Bool) (m : Nat) : zeitentschaedigung t false a m = some 0 := rfl
 
-example : zeitentschaedigung (tagNr 2026 1 1) true false 90 500 = some 6180 ∧ zeitentschaedigung (tagNr 2026 1 1) true true 90 500 = some 6680 ∧
-    zeitentschaedigung (tagNr 2026 1 1) true true 0 0 = some 0 ∧ zeitentschaedigung (tagNr 2001 1 1) true false 60 0 = none := by decide
+example : zeitentschaedigung (tagNr 2026 1 1) true false 90 = some 6180 ∧ zeitentschaedigung (tagNr 2026 1 1) true true 90 = none ∧
+    zeitentschaedigung (tagNr 2026 1 1) true false 0 = some 0 ∧ zeitentschaedigung (tagNr 2006 1 1) true false 120 = some 3630 ∧
+    zeitentschaedigung (tagNr 2001 1 1) true false 60 = none := by decide
 
 /-- §§ 55 bis 57 in dieser Fassung seit dem 1. 1. 1995, § 58 seit dem 1. 7. 2014. -/
 def inkraftLaienrichter : Tag := tagNr 1995 1 1
@@ -92,8 +95,11 @@ def inkraftBeschwerde : Tag := tagNr 2014 7 1
 def rechtzeitig (k : Fristkalender) (teilnahme : Tag) (einbringung : Frist.Einbringung) : Option Wertung :=
   if teilnahme < inkraftLaienrichter then none
   else
-    let verlaengert := (Grundlagen.HemmungFruehjahr2020.ende Grundlagen.Fristende.Regel.avg33 k teilnahme
+    let hemmung := (Grundlagen.HemmungFruehjahr2020.ende Grundlagen.Fristende.Regel.avg33 k teilnahme
       (Frist.rechnerischesEnde teilnahme false)).spaet
+    let neubeginn := Grundlagen.GerichtsfristFruehjahr2020.letzterTag
+      (fun a => Grundlagen.Fristende.Regel.zpo126.verschiebe k false (Frist.rechnerischesEnde a false)) teilnahme
+    let verlaengert := Nat.max hemmung neubeginn
     match Frist.rechtzeitig k teilnahme false einbringung, Frist.massgeblicherTag einbringung with
     | some .nein, some t => if t ≤ verlaengert ∧ teilnahme ≤ Grundlagen.HemmungFruehjahr2020.bis then some .offen else some .nein
     | r, _ => r

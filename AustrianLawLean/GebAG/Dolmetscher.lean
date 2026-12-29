@@ -45,6 +45,11 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Gelesen: § 69a Abs 4 (§§ 53 Abs 1 und 54 in der Fassung BGBl. I Nr. 202/2021: Tätigkeiten nach dem 30. Juni 2022), § 2 der Verordnung BGBl. II
 Nr. 430/2023. Frühere Fassungen des § 54 (ab 1. 7. 2014 und davor) sind nicht modelliert: davor `none`.
 
+## Anwendungsbereich des § 54
+
+Die festen Gebühren des § 54 gelten, wenn nach Tarif zu bestimmen ist (Eingabe `nachTarif`, etwa in Strafsachen). Sonst, etwa im Zivilprozess
+ohne Verfahrenshilfe bei Verzicht auf Amtsgelder, gilt der Rahmen des § 53 Abs 1 Z 1.
+
 ## Rechtsprechung
 
 Abgefragt am 29. 12. 2026 (`ris.py judikatur "GebAG §54"`: beim VwGH 12 Treffer, die ersten zehn gelesen; beim OGH und den Gerichten zweiter
@@ -111,6 +116,8 @@ structure Zuziehung where
   erschwerteZeit : Bool
   /-- Schriftstücke der Rückübersetzung. -/
   rueckuebersetzungen : Nat
+  /-- Ist die Gebühr nach Tarif zu bestimmen (§ 53 Abs 1 mit § 34 Abs 2, `Sachverstaendige.nachTarif`)? -/
+  nachTarif : Bool
   deriving Repr
 
 /-- Die Grundgebühr der halben Stunden in Hundertstelcent: erste 40 Euro, zweite 30, jede weitere 25; die zweite und weitere mit dem Faktor
@@ -126,13 +133,14 @@ def dolmetschHundertstel (z : Zuziehung) : Nat :=
   let h := grundHundertstel (if z.zertifiziert then 125 else 100) (halbeStunden z.minuten)
   if z.erschwerteZeit then h / 100 * 130 else h
 
-/-- **Die Gebühr in Cent**, kaufmännisch auf volle Euro (§ 39 Abs 2), samt 12 Euro je Rückübersetzung ohne Zuschläge. `none` vor dem 1. 7. 2022. -/
+/-- **Die Gebühr in Cent**, kaufmännisch auf volle Euro (§ 39 Abs 2), samt 12 Euro je Rückübersetzung ohne Zuschläge. `none` vor dem 1. 7. 2022 und wenn nicht nach Tarif
+    zu bestimmen ist (dann der Rahmen des § 53 Abs 1 Z 1). -/
 def dolmetschGebuehr (z : Zuziehung) : Option Nat :=
-  if z.tag < inkraftFassung then none
+  if z.tag < inkraftFassung ∨ z.nachTarif = false then none
   else some ((dolmetschHundertstel z + 5000) / 10000 * 100 + z.rueckuebersetzungen * 1200)
 
 /-- Eine Stunde am Werktag, nicht zertifiziert. -/
-def beispielStunde : Zuziehung := ⟨tagNr 2026 6 1, 60, false, false, 0⟩
+def beispielStunde : Zuziehung := ⟨tagNr 2026 6 1, 60, false, false, 0, true⟩
 
 example : dolmetschGebuehr beispielStunde = some 7000 ∧ dolmetschGebuehr { beispielStunde with minuten := 61 } = some 9500 ∧
     dolmetschGebuehr { beispielStunde with minuten := 30 } = some 4000 ∧ dolmetschGebuehr { beispielStunde with minuten := 31 } = some 7000 ∧
@@ -141,6 +149,7 @@ example : dolmetschGebuehr beispielStunde = some 7000 ∧ dolmetschGebuehr { bei
     dolmetschGebuehr { beispielStunde with rueckuebersetzungen := 1 } = some 8200 ∧
     dolmetschGebuehr { beispielStunde with erschwerteZeit := true, rueckuebersetzungen := 1 } = some 10300 ∧
     dolmetschGebuehr { beispielStunde with tag := tagNr 2022 6 30 } = none ∧
+    dolmetschGebuehr { beispielStunde with nachTarif := false } = none ∧
     dolmetschGebuehr { beispielStunde with tag := tagNr 2022 7 1 } = some 7000 := by decide
 
 /-- **Beide Zuschläge:** zertifiziert, eine Stunde, erschwerte Zeit: (40 + 30 mal 1,25) mal 1,3 = 100,75 Euro, gerundet 101 Euro. -/
@@ -156,10 +165,11 @@ theorem rundung_unterscheidet :
       AustrianLawLean.GebAG.SachverstaendigeAntrag.aufEuro 4062 = 14200) := by decide
 
 /-- **Ohne Dolmetschen** (null Minuten) gibt es keine Mühewaltung. -/
-theorem ohne_dolmetschen_nichts (z : Zuziehung) (h : z.minuten = 0) (hz : inkraftFassung ≤ z.tag) (hr : z.rueckuebersetzungen = 0) :
+theorem ohne_dolmetschen_nichts (z : Zuziehung) (h : z.minuten = 0) (hz : inkraftFassung ≤ z.tag) (hr : z.rueckuebersetzungen = 0)
+    (ht : z.nachTarif = true) :
     dolmetschGebuehr z = some 0 := by
   unfold dolmetschGebuehr
-  rw [ite_eq_right (Nat.not_lt.mpr hz), hr]
+  rw [ite_eq_right (show ¬(z.tag < inkraftFassung ∨ z.nachTarif = false) by rw [ht]; simp; omega), hr]
   have h0 : dolmetschHundertstel z = 0 := by
     unfold dolmetschHundertstel
     rw [h]
@@ -183,24 +193,25 @@ theorem dolmetschen_monoton (z : Zuziehung) (n : Nat) :
 
 /-- **§ 54 Abs 1 Z 1 lit a und b, Abs 3:** 1,50 Euro je Zeile, mindestens 20 Euro je Auftrag, 4 Euro je Beurkundung, in erschwerter Zeit 30 vH
     mehr; in Cent, kaufmännisch auf volle Euro. Ohne Zeile keine Übersetzung. `none` vor dem 1. 7. 2022. -/
-def uebersetzungsGebuehr (tag : Tag) (zeilen beurkundungen : Nat) (erschwerteZeit : Bool) : Option Nat :=
-  if tag < inkraftFassung then none
+def uebersetzungsGebuehr (tag : Tag) (nachTarif : Bool) (zeilen beurkundungen : Nat) (erschwerteZeit : Bool) : Option Nat :=
+  if tag < inkraftFassung ∨ nachTarif = false then none
   else
     let grund := (if zeilen = 0 then 0 else max 2000 (150 * zeilen)) + 400 * beurkundungen
     let cent10 := if erschwerteZeit then grund * 13 else grund * 10
     some ((cent10 + 500) / 1000 * 100)
 
-example : uebersetzungsGebuehr (tagNr 2026 1 1) 100 0 false = some 15000 ∧ uebersetzungsGebuehr (tagNr 2026 1 1) 13 0 false = some 2000 ∧
-    uebersetzungsGebuehr (tagNr 2026 1 1) 14 0 false = some 2100 ∧ uebersetzungsGebuehr (tagNr 2026 1 1) 100 1 false = some 15400 ∧
-    uebersetzungsGebuehr (tagNr 2026 1 1) 100 0 true = some 19500 ∧ uebersetzungsGebuehr (tagNr 2026 1 1) 0 0 false = some 0 ∧
-    uebersetzungsGebuehr (tagNr 2022 6 30) 100 0 false = none := by decide
+example : uebersetzungsGebuehr (tagNr 2026 1 1) true 100 0 false = some 15000 ∧ uebersetzungsGebuehr (tagNr 2026 1 1) true 13 0 false = some 2000 ∧
+    uebersetzungsGebuehr (tagNr 2026 1 1) true 14 0 false = some 2100 ∧ uebersetzungsGebuehr (tagNr 2026 1 1) true 100 1 false = some 15400 ∧
+    uebersetzungsGebuehr (tagNr 2026 1 1) true 100 0 true = some 19500 ∧ uebersetzungsGebuehr (tagNr 2026 1 1) true 0 0 false = some 0 ∧
+    uebersetzungsGebuehr (tagNr 2022 6 30) true 100 0 false = none ∧
+    uebersetzungsGebuehr (tagNr 2026 1 1) false 100 0 false = none := by decide
 
 /-- **§ 54 Abs 4:** Überprüfung von Unterlagen ohne schriftliche Übersetzung: 25 Euro je begonnene halbe Stunde. -/
-def ueberpruefungGebuehr (tag : Tag) (minuten : Nat) : Option Nat :=
-  if tag < inkraftFassung then none else some (halbeStunden minuten * 2500)
+def ueberpruefungGebuehr (tag : Tag) (nachTarif : Bool) (minuten : Nat) : Option Nat :=
+  if tag < inkraftFassung ∨ nachTarif = false then none else some (halbeStunden minuten * 2500)
 
-example : ueberpruefungGebuehr (tagNr 2026 1 1) 31 = some 5000 ∧ ueberpruefungGebuehr (tagNr 2026 1 1) 30 = some 2500 ∧
-    ueberpruefungGebuehr (tagNr 2022 6 30) 30 = none := by decide
+example : ueberpruefungGebuehr (tagNr 2026 1 1) true 31 = some 5000 ∧ ueberpruefungGebuehr (tagNr 2026 1 1) true 30 = some 2500 ∧
+    ueberpruefungGebuehr (tagNr 2022 6 30) true 30 = none ∧ ueberpruefungGebuehr (tagNr 2026 1 1) false 30 = none := by decide
 
 /-! ## § 53 Abs 1: außerhalb des Tarifs und elektronischer Rechtsverkehr -/
 

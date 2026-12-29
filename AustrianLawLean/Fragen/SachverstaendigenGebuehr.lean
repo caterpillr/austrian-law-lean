@@ -35,25 +35,26 @@ theorem frage_sachverstaendige_vier_wochen :
 
 open AustrianLawLean.GebAG.Sachverstaendige in
 /-- **Frage:** Sie sind in Österreich als Sachverständiger mit Universitätsstudium tätig. Darf das Gericht Ihnen weniger als 29 Euro je Stunde zusprechen?
-    **Antwort:** Nein, unter 29 Euro je begonnener Stunde geht es nie, und für Ihre Stufe liegt der übliche Rahmen bei 116 bis 217,50 Euro (§ 34 Abs 1 und 3 GebAG, Werte seit 2024). -/
+    **Antwort:** Das ist offen: Grundsätzlich sind 29 Euro je begonnener Stunde das Mindeste (Werte seit 2024), in Strafsachen und anderen Verfahren mit Tarifbindung werden aber bei Leistungen ohne eigenen Tarif 20 Prozent abgezogen, und ob es dadurch unter 29 Euro gehen darf, sagt das Gesetz nicht (§ 34 Abs 1 und 2 GebAG). -/
 theorem frage_mindestsatz :
-    satzZulaessig (tagNr 2026 1 1) .universitaet true 2899 = some .nein ∧ satzZulaessig (tagNr 2026 1 1) .universitaet false 11600 = some .ja := by
+    satzZulaessig (tagNr 2026 1 1) .universitaet false true 2899 = some .nein ∧
+    satzZulaessig (tagNr 2026 1 1) .keineQualifizierte true true 2320 = some .offen := by
   decide
 
 /-! ## Dolmetscher -/
 
 open AustrianLawLean.GebAG.Dolmetscher in
-/-- **Frage:** Sie sind in Österreich als zertifizierte Dolmetscherin an einem Sonntag auf Anordnung eine Stunde in einer Gerichtsverhandlung. Wie viel bekommen Sie für die Mühewaltung?
+/-- **Frage:** Sie sind in Österreich als zertifizierte Dolmetscherin an einem Sonntag auf Anordnung eine Stunde in einer Strafverhandlung. Wie viel bekommen Sie für die Mühewaltung?
     **Antwort:** Das sind 101 Euro: 40 Euro für die erste und 30 Euro für die zweite halbe Stunde, dazu 25 Prozent ab der zweiten und 30 Prozent für den Sonntag, auf volle Euro gerundet (§ 54 GebAG). -/
 theorem frage_dolmetsch_sonntag :
     dolmetschGebuehr { beispielStunde with zertifiziert := true, erschwerteZeit := true } = some 10100 := by
   decide
 
 open AustrianLawLean.GebAG.Dolmetscher in
-/-- **Frage:** Sie übersetzen für ein österreichisches Gericht ein kurzes Schreiben mit 10 Zeilen. Bekommen Sie nur 15 Euro?
+/-- **Frage:** Sie übersetzen in Österreich für eine Strafsache ein kurzes Schreiben mit 10 Zeilen. Bekommen Sie nur 15 Euro?
     **Antwort:** Nein, je Auftrag stehen mindestens 20 Euro zu (§ 54 Abs 1 Z 1 GebAG). -/
 theorem frage_mindestuebersetzung :
-    uebersetzungsGebuehr (tagNr 2026 1 1) 10 0 false = some 2000 := by
+    uebersetzungsGebuehr (tagNr 2026 1 1) true 10 0 false = some 2000 := by
   decide
 
 /-! ## Geschworene und Schöffen -/
@@ -62,7 +63,7 @@ open AustrianLawLean.GebAG.Laienrichter in
 /-- **Frage:** Sie sind in Österreich als Schöffin in einer Verhandlung. Ist Ihre Pauschale für die versäumte Zeit höher als die eines Zeugen?
     **Antwort:** Ja, um die Hälfte: 30,90 statt 20,60 Euro je begonnener Stunde; wer die Pflichten nicht erfüllt, bekommt aber nichts (§§ 55 und 57 GebAG). -/
 theorem frage_schoeffen :
-    pauschaleJeStunde (tagNr 2026 1 1) = some 3090 ∧ zeitentschaedigung (tagNr 2026 1 1) false false 120 0 = some 0 := by
+    pauschaleJeStunde (tagNr 2026 1 1) = some 3090 ∧ zeitentschaedigung (tagNr 2026 1 1) false false 120 = some 0 := by
   decide
 
 end AustrianLawLean.Fragen.SachverstaendigenGebuehr
