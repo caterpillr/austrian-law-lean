@@ -1,0 +1,87 @@
+{
+  "land": "Tirol",
+  "gesetzesnummer": "10000261",
+  "indizes": [
+    "7051 Bergführer, Schiführer"
+  ],
+  "normen": [
+    {
+      "kurz": "BergsportführerG Tir 1998",
+      "gesetzesnummer": "10000261",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LTI40046070",
+      "hash": "sha256:6500bb39cf58fdb161f760445574f746991d4423e65f821b05ab01e98f9a91ab",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/TirBSFG/Befugnis.lean"
+      ]
+    },
+    {
+      "kurz": "BergsportführerG Tir 1998",
+      "gesetzesnummer": "10000261",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LTI40046071",
+      "hash": "sha256:71b22a688e9ec7f58d6cd638e2898686a25c3f8b8732daa350b23f5f2bbc807e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/TirBSFG/Befugnis.lean"
+      ],
+      "historisch": [
+        "LTI40039589"
+      ]
+    },
+    {
+      "kurz": "BergsportführerG Tir 1998",
+      "gesetzesnummer": "10000261",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LTI40046073",
+      "hash": "sha256:4e1902565a6c66cecbd9284e97376bb1f243023082d5e0627551f3ce3f766b2a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/Fragen/TirBSFG.lean",
+        "AustrianLawLean/TirBSFG/Befugnis.lean"
+      ],
+      "historisch": [
+        "LTI40037653",
+        "LTI40043242"
+      ]
+    },
+    {
+      "kurz": "BergsportführerG Tir 1998",
+      "gesetzesnummer": "10000261",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LTI40046077",
+      "hash": "sha256:4ecfa603bde29739d2b94803697c0885d8092bf62d938c5fc3327bd337847d2e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/Fragen/TirBSFG.lean",
+        "AustrianLawLean/TirBSFG/Befugnis.lean"
+      ],
+      "historisch": [
+        "LTI40036513"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "BergsportführerG Tir 1998 §4",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/TirBSFG/Befugnis.lean"
+      ]
+    }
+  ]
+}
