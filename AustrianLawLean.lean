@@ -2102,6 +2102,7 @@ import AustrianLawLean.Fragen.AntidiskriminierungLaender
 import AustrianLawLean.Fragen.AntiDoping
 import AustrianLawLean.Fragen.ArbeitAmSamstag
 import AustrianLawLean.Fragen.ArbeitBesondereBerufe
+import AustrianLawLean.Fragen.ArbeitBesondereBerufeRest
 import AustrianLawLean.Fragen.ArbeitgebererklaerungAllaussagen
 import AustrianLawLean.Fragen.Arbeitnehmerschutz
 import AustrianLawLean.Fragen.Arbeitsgericht
@@ -3469,6 +3470,9 @@ import AustrianLawLean.GSVG.Meldung
 import AustrianLawLean.GuetbefG.Gueltigkeitsdauer
 import AustrianLawLean.GuKG.Kompetenz
 import AustrianLawLean.GuKG.Pflichten
+import AustrianLawLean.GutsAG.Abfertigung
+import AustrianLawLean.GutsAG.Entgelt
+import AustrianLawLean.GutsAG.Kuendigung
 import AustrianLawLean.HAG.Hundeabgabe
 import AustrianLawLean.HalblSchG.Schutzbeginn
 import AustrianLawLean.HBeG.Betreuung
@@ -5841,6 +5845,10 @@ import AustrianLawLean.TabMG.Handelsspanne
 import AustrianLawLean.TabStG.Steuer
 import AustrianLawLean.TabStG.Steuerschuld
 import AustrianLawLean.TAeG.Berufsberechtigung
+import AustrianLawLean.TAG.Entgelt
+import AustrianLawLean.TAG.Kuendigung
+import AustrianLawLean.TAG.Ruhezeit
+import AustrianLawLean.TAG.Urlaub
 import AustrianLawLean.Tanzschulen.Gemeinsam
 import AustrianLawLean.TaxiNOe.Betrieb
 import AustrianLawLean.TaxiNOe.Fahrdienst
