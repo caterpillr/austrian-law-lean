@@ -1,0 +1,17 @@
+digraph "Ab wann gibt es die Rente? Bescheid ablehnend: Klage binnen 4 Wochen." {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Ab wann gibt es die Rente? Bescheid ablehnend: Klage binnen 4 Wochen."; labelloc=t; fontname="Helvetica";
+  "zwei" [label="Ist der Unfall weniger als 2 Jahre her,\noder wurde die Rente in den ersten\n2 Jahren beantragt oder von Amts\nwegen festgestellt?", URL="docs/AustrianLawLean/ASVG/Verwirkung88.html#AustrianLawLean.ASVG.Verwirkung88.unfallAnfall", tooltip="Ist der Unfall weniger als 2 Jahre her, oder wurde die Rente in den ersten 2 Jahren beantragt oder von Amts wegen festgestellt?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40264341/NOR40264341.html", fillcolor="#dbe9f7"];
+  "meld" [label="Ist in den ersten 2 Jahren eine\nUnfallmeldung bei der Versicherung\neingelangt?", URL="docs/AustrianLawLean/ASVG/Verwirkung88.html#AustrianLawLean.ASVG.Verwirkung88.unfallAnfall", tooltip="Ist in den ersten 2 Jahren eine Unfallmeldung bei der Versicherung eingelangt?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40264341/NOR40264341.html", fillcolor="#f2f2f2"];
+  "ab-tod" [label="Antrag jetzt stellen. Die Rente läuft ab\ndem Beginn des Anspruchs.", URL="docs/AustrianLawLean/ASVG/Verwirkung88.html#AustrianLawLean.ASVG.Verwirkung88.unfallAnfall", tooltip="Antrag jetzt stellen. Die Rente läuft ab dem Beginn des Anspruchs.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40264341/NOR40264341.html", fillcolor="#d0d0d0", peripheries=2];
+  "ab-meldung" [label="Sofort beantragen. Die Rente läuft erst\nab dem Einlangen der Meldung, die Zeit\ndavor ist verloren. Nur wenn jetzt noch\nein Rentenanspruch besteht.", URL="docs/AustrianLawLean/ASVG/Verwirkung88.html#AustrianLawLean.ASVG.Verwirkung88.unfallAnfall", tooltip="Sofort beantragen. Die Rente läuft erst ab dem Einlangen der Meldung, die Zeit davor ist verloren. Nur wenn jetzt noch ein Rentenanspruch besteht.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40264341/NOR40264341.html", fillcolor="#d0d0d0", peripheries=2];
+  "ab-antrag" [label="Die Rente läuft meist erst ab dem\nAntrag. Sofort stellen.", URL="docs/AustrianLawLean/ASVG/Verwirkung88.html#AustrianLawLean.ASVG.Verwirkung88.unfallAnfall", tooltip="Die Rente läuft meist erst ab dem Antrag. Sofort stellen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40264341/NOR40264341.html", fillcolor="#d0d0d0", peripheries=2];
+  "a-offen" [label="Offen: Stellen Sie den Antrag sofort\nbei der Unfallversicherung.", URL="docs/AustrianLawLean/ASVG/Verwirkung88.html#AustrianLawLean.ASVG.Verwirkung88.unfallAnfall", tooltip="Offen: Stellen Sie den Antrag sofort bei der Unfallversicherung.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40264341/NOR40264341.html", fillcolor="#d0d0d0", peripheries=2];
+  "zwei" -> "ab-tod" [label="ja"];
+  "zwei" -> "meld" [label="nein"];
+  "meld" -> "ab-meldung" [label="ja"];
+  "meld" -> "ab-antrag" [label="nein"];
+  "zwei" -> "a-offen" [label="unklar"];
+}

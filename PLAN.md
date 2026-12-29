@@ -351,6 +351,8 @@ Gesetz, das schon einen Kern hat, Paragraph für Paragraph bis zur Vollständigk
   - Erste Runde (nach ASVG Paket 8 und 9): 1 Arbeitsunfall: Was steht mir zu? 2 Krankengeld: ab wann, wie lange? 3 Tödlicher
     Arbeitsunfall: Wer in der Familie bekommt was? 4 Nicht oder falsch angemeldet: Bin ich versichert? 5 Invaliditätspension: Reha oder
     Pension? 6 Witwen- und Witwerpension: befristet oder auf Dauer?
+    **Erledigt 29. 12. 2026 (Branch `baum-sv`):** 1 bis 6, Seite `site/sozialversicherung-diagramme.md`, Bericht
+    `reviews/2026-12-29-baum-sv.md`.
   - Mit den Verfahrensteilen (ab Paket 16): 7 Bescheid der ÖGK oder PVA: Was jetzt?
   - Zweite Runde (alle beauftragt, 29. 12. 2026): 8 Mitversicherung von Angehörigen; 9 Job zu Ende: Bin ich noch krankenversichert?
     10 Geringfügig oder mehrere Beschäftigungen; 11 Wahlarzt und Kostenerstattung; 12 Wochengeld; 13 Wiedereingliederungsteilzeit;
