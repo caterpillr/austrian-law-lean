@@ -1,0 +1,2 @@
+## Wohnen
+| Aufzug in Salzburg regelmäßig überprüfen lassen (jährliche Gruppe) | 1 Jahr | Stichtag der Abnahmeprüfung | nicht sicher, früher handeln | Höchstens drei Monate länger; danach ist die Überprüfung nicht rechtzeitig | [§ 5 Salzburger Hebeanlagenverordnung](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40018856/LSB40018856.html) · [Modell](AustrianLawLean/SbgHebV/Pruefintervalle.lean) |

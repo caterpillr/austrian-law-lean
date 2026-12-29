@@ -19,6 +19,7 @@
         "AustrianLawLean/KtnSHG/Anspruch.lean",
         "AustrianLawLean/KtnSHG/Antrag.lean",
         "AustrianLawLean/KtnSHG/Ersatz.lean",
+        "AustrianLawLean/KtnSHG/Personenkreis.lean",
         "AustrianLawLean/KtnSHG/Sonderleistungen.lean"
       ],
       "historisch": [

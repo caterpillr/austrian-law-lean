@@ -1,0 +1,23 @@
+{
+  "land": "Kärnten",
+  "gesetzesnummer": "20000475",
+  "indizes": [
+    "45 Sozialrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "K-PBG",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000475",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LKT40017307",
+      "hash": "sha256:dbcb331ff8e0a524a400c9694c55412b89a658a07905e48f75ebcfe540904943",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KtnSHG/Personenkreis.lean"
+      ]
+    }
+  ]
+}
