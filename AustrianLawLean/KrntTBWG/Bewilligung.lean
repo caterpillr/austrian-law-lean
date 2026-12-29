@@ -1,0 +1,156 @@
+import AustrianLawLean.Grundlagen.Datum
+
+/-!
+# Kärnten: Kärntner Totalisateur- und Buchmacherwettengesetz (K-TBWG), Bewilligung, Kreditrahmen und vorübergehende Tätigkeit
+
+Keine Rechtsauskunft. Siehe README.
+
+Fassung: RIS, Landesrecht Kärnten, Gesetzesnummer 10000213 (K-TBWG), geltende Fassung am 29. Dezember 2026.
+Dokumentnummern: § 1 Abs 3 und 4 LKT40011976 (Fassung ab 1. Jänner 2018), § 3 LKT40014410 (ab 17. Dezember 2019),
+§ 5 LKT40011978 (ab 1. Jänner 2018). Vor 2018 galten für § 5 andere Fassungen (LKT40011241 und LKT12004140, 1996 bis 2017); nicht
+Wortlaut-geprüft, deshalb in diesem Modell nicht als Rechtsfolge angesetzt.
+
+Zitate (wörtlich, gekürzt mit …):
+* **§ 1 Abs 4** (LKT40011976): „Die Ausübung einer Tätigkeit im Sinne des Abs. 3 ist bloß vorübergehend, wenn sie durch einen Zeitraum von höchstens zwei Wochen oder bei höchstens drei Veranstaltungen im Kalenderjahr erfolgt.“
+* **§ 3 Abs 1 lit d** (LKT40014410): „… die Bestätigung einer Bank darüber erbringt, daß er für einen Zeitraum von mindestens einem Jahr unwiderruflich über einen bestimmten Kreditrahmen verfügen kann (§ 5) …“
+* **§ 5 Abs 1** (LKT40011978): „Die Höhe des verfügbaren Kreditrahmens … muß a) bei einem Antrag aus Anlaß einer bestimmten Veranstaltung oder Veranstaltungsreihe (§ 2 Abs. 1 lit. a) wenigstens 7260 Euro und b) bei einem Antrag für einen festen Standort (§ 2 Abs. 1 lit. b) wenigstens 72.600 Euro übersteigen.“
+* **§ 5 Abs 1a** (LKT40011978): „Der Betrag gemäß Abs. 1 lit. b ist für alle Bewilligungen gemeinsam mit 500.000 Euro begrenzt, wenn der Bewilligungsinhaber in Kärnten über mehr als sechs Bewilligungen verfügt und/oder der Antragsteller mehr als sechs Bewilligungen gemäß § 2 Abs. 1 lit. b beantragt.“
+
+## Befunde
+
+* **§ 5 Abs 1 sagt „wenigstens“ und „übersteigen“ zugleich.** Ein Kreditrahmen von genau 72 600 Euro für einen festen Standort
+  erfüllt „wenigstens 72 600 Euro“, erfüllt aber nicht „übersteigen 72 600 Euro“. Das Gesetz entscheidet nicht, welche
+  Lesart gilt. Das Modell führt beide Lesarten (`Vergleich`) und stellt sie einander gegenüber (`lesart_bank_grenze`). Die
+  Frage ist `offen`.
+* **Die Sammelgrenze in § 5 Abs 1a ist zweideutig.** „Der Betrag gemäß Abs. 1 lit. b … gemeinsam … begrenzt“ kann heißen, dass die Summe
+  der Kreditrahmen aller Bewilligungen 500 000 Euro nicht übersteigt (Lesart des Modells, `gesamtRahmen`), oder dass der Betrag je
+  Bewilligung gedeckelt ist. Außerdem lässt „und/oder“ offen, ob eine Zahl der Bewilligungen oder der Anträge genügt. Das Modell
+  nimmt die Zahl als Eingabe. Die Lesart ist im Befund genannt, nicht im Ergebnis.
+
+## Lesarten
+
+* **Zwei Wochen.** § 1 Abs 4 zählt „höchstens zwei Wochen“. Lesart: 14 Kalendertage (`voruebergehend`). Ob Werktage oder
+  Wochen mit Sonntagen gemeint sind, sagt das Gesetz nicht.
+* **Veranstaltungen.** „Oder“ in § 1 Abs 4 heißt: Eine der beiden Grenzen genügt (Disjunktion). Das ist die Lesart des Modells;
+  die Gesetzesmaterialien sind nicht gelesen.
+
+## Geltungsbeginn
+
+§ 5 gilt in der Fassung ab 1. Jänner 2018 (LKT40011978). Die Kreditrahmen-Beträge der Fassung vor 2018 sind nicht geprüft.
+Das Modell nimmt kein Datum an: die Funktionen gelten für die Fassung von 2018 bis heute.
+
+## Rechtsprechung
+
+* **§ 1 und § 12**: LVwG Kärnten, 24. Jänner 2024, KLVwG-688-689/9/2023 (ECLI:AT:LVWGKA:2024:KLVwG.688.689.9.2023): Das Straferkenntnis
+  wurde aufgehoben. Die Vorschriften (§ 1 Abs 1 und 4, § 2 Abs 1 lit b, § 12 Abs 1 Z 1 und 2, Abs 2) sind darin zitiert, die
+  zwei Wochen und die Veranstaltungen nicht ausgelegt. Kein Rechtssatz zu § 1 Abs 4 gefunden. Die Suche lautete nach dem Titel
+  des Gesetzes und den Normen.
+* **§ 5**: In den fünf neuesten Entscheidungen des Zwischenspeichers kommt § 5 nicht vor; die Suche nach dem Titel ‚Totalisateur
+  BuchmacherwettenG Krnt 1996‘ ergab bei Vwgh 0, bei Lvwg 5 Treffer (Stand 29. Dezember 2026). Zu den Lesarten in § 5 gibt es
+  damit keine Entscheidung, die das Modell stützt oder widerlegt.
+
+## Nicht modelliert
+
+* § 1 Abs 3 Nr 1 und 2 (Befugnisse anderer Bewilligungsinhaber und EWR-Staatsangehöriger): nur die Dauer und die Zahl der
+  Veranstaltungen sind modelliert; die Herkunft der Befugnis ist eine Voraussetzung, die der Aufrufer prüft.
+* § 1 Abs 4 zweiter Satz (Anzeige ‚spätestens eine Woche vor Beginn‘ mit Bewilligung, Bestätigung, Zustimmung des Veranstalters):
+  eine Rückwärtsfrist, die das Modell nicht rechnet. Ob ein Wochenende oder ein Feiertag sie vorverlegt, ist nicht geregelt und daher `offen`.
+* § 3 Abs 1 lit a bis c und e sowie Abs 1a (Geschäftsfähigkeit, Staatsbürgerschaft, Zuverlässigkeit, fachliche Befähigung,
+  Wettreglement, Präventionsbeauftragter): eigene Voraussetzungen, nicht in dieser Datei.
+* § 5 Abs 2 (Erlöschen mit dem Auslaufen der Bestätigung, Erneuerung um mindestens ein Jahr): Fristrechnung über Kalenderdaten,
+  nicht modelliert.
+
+Keine Rechtsauskunft. Siehe README.
+-/
+
+namespace AustrianLawLean.KrntTBWG
+
+open AustrianLawLean.Grundlagen
+
+/-- Antragsart nach § 2 Abs 1: lit a Veranstaltung (oder Veranstaltungsreihe), lit b fester Standort. -/
+inductive Antragsart where
+  | veranstaltung
+  | festerStandort
+  deriving DecidableEq, Repr
+
+/-- Die zwei Lesarten des § 5 Abs 1 („wenigstens“ gegenüber „übersteigen“). -/
+inductive Vergleich where
+  /-- Lesart 1: der Kreditrahmen muss mindestens den Betrag erreichen. -/
+  | wenigstens
+  /-- Lesart 2: der Kreditrahmen muss den Betrag übersteigen. -/
+  | uebersteigen
+  deriving DecidableEq, Repr
+
+/-- Mindestbetrag des Kreditrahmens in Euro nach § 5 Abs 1 (lit a 7 260 Euro, lit b 72 600 Euro). -/
+def mindest : Antragsart → Nat
+  | .veranstaltung => 7260
+  | .festerStandort => 72600
+
+/-- Reicht eine Bankbestätigung über `betrag` Euro? Nach der gewählten Lesart. -/
+def reicht (art : Antragsart) (v : Vergleich) (betrag : Nat) : Bool :=
+  match v with
+  | .wenigstens => decide (mindest art ≤ betrag)
+  | .uebersteigen => decide (mindest art < betrag)
+
+/-- § 5 gilt nach dem RIS-Fassungsdatum ab dem 1. Jänner 2018 (LKT40011978). Vor diesem Tag keine Aussage des Modells. -/
+def fassungAb : Datum := { jahr := 2018, monat := 1, tag := 1 }
+
+/-- Bankbestätigung am Tag `stichtag`: `none` vor dem 1. Jänner 2018 (die Beträge vor 2018 sind nicht geprüft). -/
+def reichtAm (stichtag : Datum) (art : Antragsart) (v : Vergleich) (betrag : Nat) : Option Bool :=
+  if Datum.lt stichtag fassungAb then none else some (reicht art v betrag)
+
+/-- Sammelgrenze des § 5 Abs 1a: wer mehr als sechs Bewilligungen hat (Zahl als Eingabe, siehe Kopf),
+    für den begrenzt die Summe aller Kreditrahmen bei festen Standorten 500 000 Euro. -/
+def sammelgrenze (anzahl : Nat) : Option Nat :=
+  if 6 < anzahl then some 500000 else none
+
+/-- Summe der Kreditrahmen für `anzahl` feste Standorte in Euro (Lesart der Sammelgrenze, siehe Kopf):
+    `72 600 · anzahl`, begrenzt auf 500 000 Euro, wenn die Sammelgrenze gilt. -/
+def gesamtRahmen (anzahl : Nat) : Nat :=
+  match sammelgrenze anzahl with
+  | some c => min (mindest .festerStandort * anzahl) c
+  | none => mindest .festerStandort * anzahl
+
+/-- Vorübergehende Tätigkeit nach § 1 Abs 4: höchstens 14 Kalendertage („zwei Wochen“) oder höchstens drei
+    Veranstaltungen im Kalenderjahr; eine der beiden Grenzen genügt. -/
+def voruebergehend (tage veranstaltungen : Nat) : Bool :=
+  decide (tage ≤ 14) || decide (veranstaltungen ≤ 3)
+
+/-! ## Sätze und Beispiele -/
+
+/-- Beispiel Stichtag: vor dem 1. Jänner 2018 keine Aussage, danach die Lesart. -/
+example : reichtAm { jahr := 2017, monat := 12, tag := 31 } .festerStandort .wenigstens 80000 = none := by decide
+example : reichtAm { jahr := 2018, monat := 1, tag := 1 } .festerStandort .wenigstens 80000 = some true := by decide
+
+/-- Beispiel Mindestbetrag: 72 600 Euro für einen festen Standort. -/
+example : mindest .festerStandort = 72600 := by decide
+
+/-- Beispiel: 80 000 Euro reichen für einen festen Standort (beide Lesarten). -/
+example : reicht .festerStandort .wenigstens 80000 = true := by decide
+example : reicht .festerStandort .uebersteigen 80000 = true := by decide
+
+/-- Befund § 5 Abs 1: bei genau 72 600 Euro entscheiden die Lesarten verschieden. -/
+theorem lesart_bank_grenze :
+    reicht .festerStandort .wenigstens 72600 = true ∧
+      reicht .festerStandort .uebersteigen 72600 = false := by
+  decide
+
+/-- Beispiel Veranstaltung: 7 260 Euro reichen nach der Lesart „wenigstens“. -/
+example : reicht .veranstaltung .wenigstens 7260 = true := by decide
+
+/-- Beispiel Sammelgrenze: bei sechs Bewilligungen keine Grenze, bei sieben die Grenze 500 000 Euro. -/
+example : sammelgrenze 6 = none := by decide
+example : sammelgrenze 7 = some 500000 := by decide
+
+/-- Beispiel Summe: sieben feste Standorte ergeben 500 000 Euro (7 · 72 600 = 508 200, begrenzt). -/
+example : gesamtRahmen 7 = 500000 := by decide
+
+/-- Beispiel Summe ohne Grenze: sechs feste Standorte ergeben 435 600 Euro. -/
+example : gesamtRahmen 6 = 435600 := by decide
+
+/-- Beispiel § 1 Abs 4: 14 Tage oder drei Veranstaltungen sind vorübergehend; 15 Tage und vier Veranstaltungen nicht. -/
+example : voruebergehend 14 0 = true := by decide
+example : voruebergehend 15 3 = true := by decide
+example : voruebergehend 15 4 = false := by decide
+
+end AustrianLawLean.KrntTBWG
