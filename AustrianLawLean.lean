@@ -2242,6 +2242,7 @@ import AustrianLawLean.Fragen.Aufbewahren
 import AustrianLawLean.Fragen.Aufenthalt
 import AustrianLawLean.Fragen.Aufzuege
 import AustrianLawLean.Fragen.AufzuegeKaernten
+import AustrianLawLean.Fragen.AufzuegeSbgStmk
 import AustrianLawLean.Fragen.AufzuegeVerfahren
 import AustrianLawLean.Fragen.Aufzugsbetrieb
 import AustrianLawLean.Fragen.Ausgleichszulage
@@ -5166,6 +5167,7 @@ import AustrianLawLean.SbgGVBG.Zulagen
 import AustrianLawLean.SbgGVG.Genehmigung
 import AustrianLawLean.SbgGWO.Wahlrecht
 import AustrianLawLean.SbgGWO.Wahlvorschlag
+import AustrianLawLean.SbgHebV.Pruefintervalle
 import AustrianLawLean.SbgHeizV.Inspektion
 import AustrianLawLean.SbgHKG.Heilvorkommen
 import AustrianLawLean.SbgJagdG.Abschuss
@@ -5674,6 +5676,7 @@ import AustrianLawLean.StmkGVBG.Zulagen
 import AustrianLawLean.StmkGVG.Genehmigung
 import AustrianLawLean.StmkGWO.Wahlrecht
 import AustrianLawLean.StmkGWO.Wahlvorschlag
+import AustrianLawLean.StmkHebAG.Pruefintervalle
 import AustrianLawLean.StmkJagdG.Abschuss
 import AustrianLawLean.StmkJagdG.Grund
 import AustrianLawLean.StmkJagdG.Jagdgebiet
