@@ -36,25 +36,26 @@ Zitate (Wortlaut des RIS):
 ## Lesarten (nicht im Wortlaut entschieden)
 
 * **Zählweise.** „Nach Ablauf des Tages“ und „binnen drei Monaten“ werden als Jahrestag bzw. Monatstag gezählt: Die
-  Frist endet mit dem Jahrestag (Monatstag) selbst; verjährt ist erst der Tag danach. Der Ende-Tag selbst ist im
-  Modell nicht verschoben (siehe „Nicht modelliert“).
+  Frist endet mit dem Jahrestag (Monatstag) selbst; verjährt ist erst der Tag danach. Eine Verschiebung des Endes auf
+  einen Werktag ist nicht entschieden (siehe „Nicht modelliert“).
 * **Zwei Wochen (§ 6 Abs 1).** Gerechnet ab dem Tag der Zustellung: Der 14. Tag danach ist der letzte Tag.
 * **Notwendige Bedingung.** § 6 Abs 1 sagt „nur zulässig, wenn …“: Die Nichtwiderspruch-Bedingung ist notwendig,
-  nicht hinreichend. Ist sie erfüllt, bleibt das Ergebnis „offen“, weil der Wortlaut die übrigen Voraussetzungen
-  einer Aufrechnung (Gegenforderung, Fälligkeit) nicht nennt.
-* **Belehrung (§ 6 Abs 1 Satz 2).** Der Wortlaut sagt, was die Erklärung „zu enthalten hat“, aber nicht, welche
-  Rechtsfolge eine fehlende Belehrung hat. Ohne Belehrung ist das Ergebnis deshalb „offen“, nie „nein“.
+  nicht hinreichend. Ist sie erfüllt, bleibt das Ergebnis „offen“. Andere Voraussetzungen einer Aufrechnung (etwa
+  eine Gegenforderung oder deren Fälligkeit) stehen nicht in § 6 Abs 1 und sind nicht modelliert.
+* **Belehrung (§ 6 Abs 1 Satz 2).** Der Wortlaut sagt, dass die Erklärung die Belehrung „zu enthalten hat“, nennt
+  aber keine Rechtsfolge einer fehlenden Belehrung. Sie ändert das Ergebnis nicht: Ein fristgerechter Widerspruch
+  macht die Aufrechnung nach dem Wortlaut unzulässig, ohne Widerspruch bleibt es offen.
 
 ## Befunde
 
-* **Bei § 5 Satz 2 ist die Zehnjahresfrist die maßgebliche.** Fällt der Schaden unter Satz 2 (unbekannt oder
+* **Die Zehnjahresfrist ist bei § 5 Satz 2 die maßgebliche (Lesart).** Fällt der Schaden unter Satz 2 (unbekannt oder
   vorsätzlich strafbar), gilt die Zehnjahresfrist ab Entstehung; die Dreijahresfrist ab Kenntnis wird nicht angesetzt.
-* **Die Mindestfrist nach der Rechtskraft wirkt nur auf die Dreijahresfrist.** Ist die Rechtskraft spät, verschiebt
-  sie das Ende; ist der Schaden früh bekannt, bleibt sie ohne Wirkung.
-* **Der Widerspruch gegen die Aufrechnung hat keine Rechtsfolge außerhalb der Frist.** Nach den zwei Wochen ist ein
-  Widerspruch für die Zulässigkeit der Aufrechnung unerheblich; das Modell sagt dann nur „offen“, nicht „ja“.
-* **Ein Klagerecht entsteht erst mit dem Ablauf der Dreimonatsfrist.** Der Wortlaut lässt eine frühere Klage nur
-  nach einer Verweigerung innerhalb der Frist zu; das ist im Modell mit einem Tag für die Verweigerung abgebildet.
+* **Die Mindestfrist nach der Rechtskraft wirkt nur auf die Dreijahresfrist (Lesart).** Der Satz „keinesfalls aber vor
+  einem Jahr nach Eintritt der Rechtskraft“ steht in Satz 1; ob er auch für Satz 2 gilt, ist nicht angesetzt.
+* **Der Widerspruch nach den zwei Wochen hat keine Wirkung auf die Zulässigkeit der Aufrechnung.** Das Modell sagt dann
+  „offen“, nicht „ja“, weil die übrigen Voraussetzungen nicht geprüft sind.
+* **Ein Klagerecht entsteht mit dem Ablauf der Dreimonatsfrist, außer bei einer Verweigerung innerhalb der Frist.**
+  Nach dem Ablauf ist die Antwort „offen“, weil das Ende am Wochenende oder an einem Feiertag verschoben sein kann.
 
 ## Rechtsprechung
 
@@ -85,6 +86,11 @@ Zusammenfassende Wiedergabe der Rechtssätze, keine wörtliche Übernahme.
 
 ## Nicht modelliert
 
+* **Die Verjährung ist nie „ja“.** Nach dem Jahrestag bleibt die Antwort „offen“, bis Verschiebung und Hemmung geklärt
+  sind; das Modell sagt nicht, dass der Anspruch verjährt ist.
+* **Rechtskraft noch nicht eingetreten** (dann kein Lauf nach Satz 1; die Eingabe `rechtskraft` steht dafür, ohne
+  Sonderfall), **Geldleistungen aus der Organstellung** und **Schriftform** der Aufrechnung (§ 6 Abs 1) sind nicht modelliert.
+* **Anerkennung des Anspruchs** durch das Organ (kein Klagerecht nach § 7) ist kein eigener Fall des Modells.
 * **§ 1 (Haftungsgrund)** und **§ 2** (Ausschluss bei Rechtsmittel-Möglichkeit, Weisung, Rechtsprechungsentscheid):
   Tatbestandsfragen, keine Frist.
 * **§ 3 (Billigkeit, Mäßigung oder Erlass)**: eine Wertung des Gerichts. Im Modell nicht entschieden.
@@ -149,9 +155,9 @@ inductive Aufrechnung where
       ist der Tag eines Widerspruchs des Organs, `none` für keinen. -/
   | erklaerung (zustellung : Datum) (belehrt : Bool) (widerspruch : Option Datum)
 
-/-- Ergebnis der Prüfung nach § 6. Die Belehrung ist Pflichtinhalt ohne genannte Rechtsfolge: fehlt sie, bleibt es
-    `offen`. Ein fristgerechter Widerspruch macht die Aufrechnung nicht zulässig („nein“); ohne ihn ist die notwendige
-    Bedingung erfüllt, aber nicht hinreichend („offen“). -/
+/-- Ergebnis der Prüfung nach § 6. Ein fristgerechter Widerspruch macht die Aufrechnung nicht zulässig („nein“); ohne
+    ihn ist die notwendige Bedingung erfüllt, aber nicht hinreichend („offen“). Die Belehrung ändert das Ergebnis nicht
+    (keine genannte Rechtsfolge). -/
 def aufrechnungWertung : Aufrechnung → Wertung
   | .rechtskraeftig => .offen
   | .erklaerung _ _ none => .offen
@@ -167,12 +173,16 @@ inductive Antwort where
   /-- Nur Widerspruch gegen die Aufrechnung am `am`. -/
   | nurWiderspruchAufrechnung (am : Datum)
 
-/-- Die Klage nach § 7 ist möglich, wenn die Voraussetzungen des Satzes 3 oder 4 erfüllt sind. Das Modell prüft nur
-    die Fristen; Verfahrensvoraussetzungen (Rechtsweg, siehe Rechtsprechung oben) stehen nicht darin. -/
-def klageMoeglich (aufforderung t : Datum) : Antwort → Bool
-  | .keineErklaerung => (aufforderung.plusMonate 3).lt t
-  | .verweigert am => !((aufforderung.plusMonate 3).lt am) && !(t.lt am)
-  | .nurWiderspruchAufrechnung _ => (aufforderung.plusMonate 3).lt t
+/-- Die Klage nach § 7 (Lesart: Befugnis nach Satz 3 oder 4). Eine Verweigerung innerhalb der Frist gibt die Klage ab
+    dem Tag der Verweigerung („ja“). Nach dem Ablauf der Dreimonatsfrist ist die Antwort „offen“, weil ein verschobenes
+    Ende nicht geklärt ist; vorher „nein“. Verfahrensvoraussetzungen (Rechtsweg) stehen nicht darin. -/
+def klageWertung (aufforderung t : Datum) : Antwort → Wertung
+  | .keineErklaerung => if (aufforderung.plusMonate 3).lt t then .offen else .nein
+  | .verweigert am =>
+      if (aufforderung.plusMonate 3).lt am then
+        (if (aufforderung.plusMonate 3).lt t then .offen else .nein)
+      else if t.lt am then .nein else .ja
+  | .nurWiderspruchAufrechnung _ => if (aufforderung.plusMonate 3).lt t then .offen else .nein
 
 end AustrianLawLean.OrgHG.Haftung
 
@@ -222,14 +232,22 @@ theorem belehrung_ohne_rechtsfolge :
     aufrechnungWertung (.erklaerung ⟨2024, 3, 1⟩ false none) = .offen := by
   decide
 
-/-- Der § 7-Fall: nach drei Monaten ohne Erklärung ist die Klage möglich, am Monatstag selbst nicht. -/
+/-- Der § 7-Fall: vor dem Ablauf der drei Monate ohne Erklärung „nein“, danach „offen“ (Verschiebung offen). -/
 theorem klage_nach_dreimonatsfrist :
-    klageMoeglich ⟨2024, 3, 1⟩ ⟨2024, 6, 1⟩ .keineErklaerung = false ∧
-    klageMoeglich ⟨2024, 3, 1⟩ ⟨2024, 6, 2⟩ .keineErklaerung = true := by
+    klageWertung ⟨2024, 3, 1⟩ ⟨2024, 6, 1⟩ .keineErklaerung = .nein ∧
+    klageWertung ⟨2024, 3, 1⟩ ⟨2024, 6, 2⟩ .keineErklaerung = .offen := by
+  decide
+
+/-- Eine Verweigerung nach den drei Monaten zählt wie keine Erklärung. -/
+example : klageWertung ⟨2024, 3, 1⟩ ⟨2024, 6, 3⟩ (.verweigert ⟨2024, 6, 2⟩) = .offen := by
+  decide
+
+/-- Eine Verweigerung innerhalb der Frist gibt die Klage ab dem Tag der Verweigerung. -/
+example : klageWertung ⟨2024, 3, 1⟩ ⟨2024, 3, 20⟩ (.verweigert ⟨2024, 3, 10⟩) = .ja := by
   decide
 
 /-- Nur ein Widerspruch gegen die Aufrechnung: auch hier erst nach den drei Monaten. -/
-example : klageMoeglich ⟨2024, 3, 1⟩ ⟨2024, 5, 1⟩ (.nurWiderspruchAufrechnung ⟨2024, 4, 1⟩) = false := by
+example : klageWertung ⟨2024, 3, 1⟩ ⟨2024, 5, 1⟩ (.nurWiderspruchAufrechnung ⟨2024, 4, 1⟩) = .nein := by
   decide
 
 end AustrianLawLean.OrgHG.Haftung

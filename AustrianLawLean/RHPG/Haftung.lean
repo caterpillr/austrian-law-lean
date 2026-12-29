@@ -12,7 +12,7 @@ BGBl. I Nr. 245/2021), § 8 `NOR12039769` (seit 1. Juli 1998), § 9g `NOR4024135
 Anwendungsbereich der Fassung 2021), Art. 32 Z 5 `NOR12160345` (Anwendungsbereich der Änderungen von 1998).
 
 Zitate (Wortlaut des RIS):
-* **§ 1a Abs 3 (Einleitung):** „Die Ersatzpflicht nach Abs. 1 ist ausgeschlossen, 1. wenn der Schaden innerhalb eines
+* **§ 1a Abs 3 (vollständig):** „Die Ersatzpflicht nach Abs. 1 ist ausgeschlossen, 1. wenn der Schaden innerhalb eines
   Gebäudes entstanden und auf eine darin befindliche Anlage (Abs. 1) zurückzuführen oder wenn er innerhalb eines im
   Besitz des Inhabers der Anlage stehenden befriedeten Grundstücks entstanden ist; 2. wenn ein Energieverbrauchsgerät
   beschädigt oder durch ein solches Gerät ein Schaden verursacht worden ist; 3. wenn der Schaden durch höhere Gewalt
@@ -52,14 +52,14 @@ Zitate (Wortlaut des RIS):
 * **Die Jahresrente ist nur für Anlageninhaber und Unternehmer gedeckelt.** § 7a begrenzt den Inhaber einer Anlage
   (§ 1a) und den Unternehmer (§ 2). Für andere Haftpflichtige sagt dieses Gesetz nichts; das Modell gibt dort
   „nicht geregelt“ (`none`), nie eine Zahl.
-* **Eine einzelne Sachschadenforderung über dem Höchstbetrag wird auf ihn gekürzt.** § 7b Abs 1 gilt auch ohne
-  Mehrheit von Gläubigern (Satz „auch wenn durch dasselbe Ereignis mehrere Sachen beschädigt werden“ zeigt, dass die
-  Summe der Sachen zählt; bei einer einzigen Sache ist sie die Forderung selbst).
-* **Mehrere Forderungen aus demselben Ereignis werden alle im selben Verhältnis gekürzt.** Das folgt aus § 7b Abs 2
-  („in dem Verhältnis, in dem ihr Gesamtbetrag zu dem Höchstbetrag steht“). Eine Forderung kürzt sich deshalb auch dann,
-  wenn sie für sich unter dem Höchstbetrag liegt, sobald die Summe darüber liegt.
-* **Die Fassung von 2022 gilt nur für Ereignisse ab dem 1. April 2022.** Davor gelten ältere Beträge; sie sind hier
-  nicht modelliert, deshalb gibt das Modell für ältere Ereignisse keine Zahl.
+* **Eine einzelne Sachschadenforderung über dem Höchstbetrag wird auf ihn gekürzt (Beispiel `sach_einzel_grenze`).**
+  Die Lesart setzt voraus, dass alle Forderungen aus demselben Ereignis stammen; § 7b Abs 2 spricht von „desselben
+  Ereignisses“. Ob mehrere Ereignisse getrennt zu behandeln sind, ist eine Eingabe und nicht geprüft.
+* **Mehrere Forderungen aus demselben Ereignis werden im selben Verhältnis gekürzt (Beispiel `sach_zwei_gleiche`).**
+  § 7b Abs 2 nennt das „in dem Verhältnis, in dem ihr Gesamtbetrag zu dem Höchstbetrag steht“. Ein allgemeiner Beweis
+  ist nicht geführt; das Modell zeigt nur Beispiele.
+* **Die Fassung von 2022 gilt nur für Ereignisse ab dem 1. April 2022.** Für frühere Ereignisse gilt eine ältere
+  Fassung, deren Beträge hier nicht gelesen sind; das Modell gibt dort keine Zahl.
 
 ## Rechtsprechung
 
@@ -92,6 +92,7 @@ Rechtssatz; die Lesarten oben sind nicht durch Rechtsprechung gedeckt.
   Hemmung.
 * **Art. 32 Z 5 und Art. 10 und 41** (Übergangsbestimmungen der früheren Änderungen): nur soweit in „Geltungsbeginn“
   genannt.
+* **§ 8 Satz 2** (Beginn mit dem Tod des Unterhaltsberechtigten): nur als Eingabe `kenntnisOderTod`; wann welches Datum gilt, ist nicht geregelt im Modell, und ein fehlender Kenntnisstand (nur die Dreißigjahresfrist) ist nicht ausdrückbar.
 * **Kenntnis.** Der Tag der Kenntnis von Schaden und Person des Ersatzpflichtigen ist eine Eingabe; das Modell prüft
   ihn nicht, auch nicht den späteren der beiden Tage.
 -/
@@ -146,7 +147,7 @@ def sachSumme : List (Nat × Bool) → Nat
 def kuerzen (summe a : Nat) : Nat :=
   if summe ≤ sachHoechstbetrag then a else a * sachHoechstbetrag / summe
 
-/-- § 7b: die Ansprüche nach Abzug der Kürzung. Jeder Anspruch trägt `true` für ein Grundstück. Vor dem Stichtag
+/-- § 7b: die Ansprüche nach Abzug der Kürzung. Die Liste enthält nur Ansprüche aus demselben Ereignis (Eingabe, nicht geprüft). Jeder Anspruch trägt `true` für ein Grundstück. Vor dem Stichtag
     `none`; nur für den Anlageninhaber geregelt. -/
 def sachschadenDeckel (h : Haftpflichtiger) (ereignis : Datum) (ansprueche : List (Nat × Bool)) :
     Option (List (Nat × Bool)) :=

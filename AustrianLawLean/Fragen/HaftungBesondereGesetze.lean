@@ -16,10 +16,10 @@ namespace AustrianLawLean.Fragen.HaftungBesondereGesetze
 /-! ## Organhaftpflichtgesetz -/
 
 open AustrianLawLean.OrgHG.Haftung in
-/-- **Frage:** Hat der Bund einen Schaden durch sein Organ am 1. Juni 2019 entstanden, am 10. Jänner 2020 bemerkt und
-    ist der Ersatzanspruch am 10. Jänner 2023 noch nicht verjährt? **Antwort:** Nein, er ist noch nicht verjährt. Die
-    Frist endet mit dem Jahrestag der Kenntnis (Lesart). Am 11. Jänner 2023 ist die Antwort offen, weil die Verschiebung
-    eines Endes auf einen Werktag nicht geklärt ist. -/
+/-- **Frage:** Ist der Ersatzanspruch des Bundes am 10. Jänner 2023 verjährt, wenn ein Schaden durch ein Organ am
+    1. Juni 2019 entstanden und am 10. Jänner 2020 bekannt geworden ist? **Antwort:** Nein, am 10. Jänner 2023 ist er noch
+    nicht verjährt. Die Frist endet mit dem Jahrestag der Kenntnis (Lesart). Am 11. Jänner 2023 ist die Antwort offen,
+    weil die Verschiebung eines Endes auf einen Werktag nicht geklärt ist. -/
 theorem frage_verjaehrung_jahrestag :
     verjaehrungsWertung false false ⟨2020, 1, 10⟩ ⟨2019, 6, 1⟩ ⟨2019, 6, 1⟩ ⟨2023, 1, 10⟩ = .nein ∧
     verjaehrungsWertung false false ⟨2020, 1, 10⟩ ⟨2019, 6, 1⟩ ⟨2019, 6, 1⟩ ⟨2023, 1, 11⟩ = .offen := by
@@ -38,15 +38,16 @@ open AustrianLawLean.OrgHG.Haftung in
 /-- **Frage:** Darf der Bund das Organ nach zwei Monaten verklagen, wenn es auf die Aufforderung zur Anerkennung nicht
     geantwortet hat? **Antwort:** Nein. Die Klage ist erst nach Ablauf von drei Monaten ab Zustellung möglich. -/
 theorem frage_klage_zwei_monate :
-    klageMoeglich ⟨2024, 3, 1⟩ ⟨2024, 5, 1⟩ .keineErklaerung = false := by
+    klageWertung ⟨2024, 3, 1⟩ ⟨2024, 5, 1⟩ .keineErklaerung = .nein := by
   decide
 
 /-! ## Reichshaftpflichtgesetz -/
 
 open AustrianLawLean.RHPG.Haftung in
-/-- **Frage:** Verursacht ein Stromanlagen-Inhaber am 1. Mai 2023 zwei Sachschäden von je einer Million Euro, muss er
-    dann mehr als 1 340 000 Euro ersetzen? **Antwort:** Nein. Jeder Schaden wird im Verhältnis auf 670 000 Euro
-    gekürzt (Lesart: Rundung nach unten). -/
+/-- **Frage:** Verursacht ein Stromanlagen-Inhaber am 1. Mai 2023 durch ein Ereignis zwei Sachschäden von je einer
+    Million Euro, muss er dann nach diesem Gesetz mehr als 1 340 000 Euro ersetzen? **Antwort:** Nein. Jeder Schaden wird
+    im Verhältnis auf 670 000 Euro gekürzt (Lesart: Rundung nach unten). § 9a lässt eine weitergehende Haftung nach dem
+    ABGB unberührt; diese Antwort gilt nur für das Reichshaftpflichtgesetz. -/
 theorem frage_sachschaden_zwei :
     sachschadenDeckel .anlageninhaber ⟨2023, 5, 1⟩ [(100000000, false), (100000000, false)] =
       some [(67000000, false), (67000000, false)] := by
