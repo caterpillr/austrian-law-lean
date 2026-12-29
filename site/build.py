@@ -1958,6 +1958,7 @@ FRAGEN_GRUPPE = {
     "InvaliditaetWitwenpension": 2,  # AustrianLawLean/Fragen/InvaliditaetWitwenpension.lean (ASVG §§ 253e, 254, 255, 258)
     "KinderbildungKaerntenPersonal": 2,  # AustrianLawLean/Fragen/KinderbildungKaerntenPersonal.lean (K-KBBG: Anstellung, Bewilligung, Aufsicht)
     "Ausgleichszulage": 2,  # AustrianLawLean/Fragen/Ausgleichszulage.lean (ASVG §§ 292 bis 307h)
+    "JustizOrganisation": 2,  # AustrianLawLean/Fragen/JustizOrganisation.lean (RPflG; StAG-DV)
     "Heilvorkommen": 5,  # AustrianLawLean/Fragen/Heilvorkommen.lean
     "MedienFoerderung": 7,  # AustrianLawLean/Fragen/MedienFoerderung.lean (PubFG, PresseFG, PolWerbG)
     "MedienZugang": 7,  # AustrianLawLean/Fragen/MedienZugang.lean (FernsehExklG, ZugKG)

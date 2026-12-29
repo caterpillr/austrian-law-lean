@@ -2567,6 +2567,7 @@ import AustrianLawLean.Fragen.JugendschutzUebersicht
 import AustrianLawLean.Fragen.Jugendstrafrecht
 import AustrianLawLean.Fragen.JungeErwachsene
 import AustrianLawLean.Fragen.JungeErwachsene2
+import AustrianLawLean.Fragen.JustizOrganisation
 import AustrianLawLean.Fragen.KaerntnerJugendschutz
 import AustrianLawLean.Fragen.Kammerumlagen
 import AustrianLawLean.Fragen.KapitalertragsteuerAbfuhr
@@ -5108,6 +5109,9 @@ import AustrianLawLean.Raumordnung.Zulaessigkeit
 import AustrianLawLean.RelKEG.Kindererziehung
 import AustrianLawLean.RHPG.Haftung
 import AustrianLawLean.RichtWG.Richtwert
+import AustrianLawLean.RPflG.Verlassenschaft
+import AustrianLawLean.RPflG.Vorstellung
+import AustrianLawLean.RPflG.Wirkungskreis
 import AustrianLawLean.RPG.Ausbildungsbeitrag
 import AustrianLawLean.RPG.Dauer
 import AustrianLawLean.RUG.Religionsunterricht
@@ -5454,6 +5458,7 @@ import AustrianLawLean.SPG.VorbeugenderSchutz
 import AustrianLawLean.SPG.Wegweisung
 import AustrianLawLean.SPG.Zwang
 import AustrianLawLean.StabAbgG.Abgabe
+import AustrianLawLean.StAGDV.Aufbewahrung
 import AustrianLawLean.StartWG.Kern
 import AustrianLawLean.StbG.Lebensunterhalt
 import AustrianLawLean.StbG.Verleihung
