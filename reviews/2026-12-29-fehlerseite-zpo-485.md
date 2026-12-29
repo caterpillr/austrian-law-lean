@@ -6,3 +6,7 @@ Neue Seite `site/fehler/zpo-485-verweis-423.md` zu Issue #1553. Kein Modell geä
   11b im BGBl. I Nr. 110/2026.
 - **Vermutung, so gekennzeichnet:** warum die Ersetzung nicht durchführbar war („§. 423“ mit Punkt); das RIS nennt keinen Grund.
 - **Nicht gelesen:** die Materialien zu Z 11b.
+
+## Gate
+
+Volles Gate am 29. Dezember 2026 auf `27a5722ad` (gemeinsam mit Entscheidungsbäume Sozialversicherung: Bescheid, Mitversicherung, Job zu Ende): alle Spalten 0, auch die Negativkontrollen (gelaufen und grün).
