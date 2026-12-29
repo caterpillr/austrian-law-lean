@@ -2719,6 +2719,7 @@ import AustrianLawLean.Fragen.Tiertransport
 import AustrianLawLean.Fragen.Tierversuche
 import AustrianLawLean.Fragen.Tilgung
 import AustrianLawLean.Fragen.TimesharingDokument
+import AustrianLawLean.Fragen.TirBSFG
 import AustrianLawLean.Fragen.TirGemeindedienst
 import AustrianLawLean.Fragen.TirGemeindeVerband
 import AustrianLawLean.Fragen.TirGVBGBesoldung
@@ -5715,6 +5716,7 @@ import AustrianLawLean.TirAWG.Feststellung
 import AustrianLawLean.TirAWG.Sammlung
 import AustrianLawLean.TirAWG.Strafen
 import AustrianLawLean.TirAWG.Tarif
+import AustrianLawLean.TirBSFG.Befugnis
 import AustrianLawLean.TirBWG.Bienenstand
 import AustrianLawLean.TirBWG.Strafen
 import AustrianLawLean.TirBWG.Wanderung
