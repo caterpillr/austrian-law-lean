@@ -91,8 +91,8 @@ theorem frage_rpfl_kindesvermoegen :
   decide
 
 /-- **Frage:** Sie gründen in Österreich eine GmbH mit 35 000 Euro Stammkapital. Trägt sie ein Rechtspfleger in das Firmenbuch ein?
-    **Antwort:** Ja, grundsätzlich; erst ab 100 000 Euro Stammkapital ist die erste Eintragung der Richterin oder dem Richter vorbehalten (§ 22 Abs 2 Z 1 lit b
-    RPflG).
+    **Antwort:** Ja, bei einer gewöhnlichen Gründung. Die Richterin oder der Richter ist zuständig ab 100 000 Euro Stammkapital, aber auch etwa dann,
+    wenn die GmbH durch eine Umwandlung oder Spaltung entsteht (§ 22 Abs 2 Z 1 lit b und Z 4 RPflG).
 -/
 theorem frage_rpfl_gmbh :
     zustaendigFirmenbuch (tagNr 2026 6 1) (.ersteEintragungGmbH (some 3500000)) musterOhneVorbehalt = .rechtspfleger ∧

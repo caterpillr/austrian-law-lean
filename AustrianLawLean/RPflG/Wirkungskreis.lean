@@ -39,6 +39,9 @@ Zitate:
 
 ## Lesarten
 
+* **Eine Sache je Aufruf.** Ein Geschäft kann unter mehrere Sachen fallen (etwa die erste Eintragung einer GmbH, die durch Spaltung oder
+  Umwandlung entsteht, § 22 Abs 2 Z 1 lit b und Z 4). Dann entscheidet der Richter, sobald eine davon vorbehalten ist; das Modell prüft je
+  Aufruf nur eine.
 * **„Richter“ heißt: nicht im Wirkungskreis.** Fällt ein Geschäft nicht in den Wirkungskreis des Rechtspflegers, gibt das Modell `richter` aus.
 * **Stammkapital bei Änderungen (§ 22 Abs 2 Z 2 lit a).** Der Text sagt nicht, ob das Stammkapital vor oder nach der Änderung zählt. Liegen
   beide Werte auf derselben Seite der Grenze, ist das gleichgültig; liegen sie auf verschiedenen Seiten, ist die Antwort `offen`.
@@ -180,8 +183,12 @@ def auslandsVorbehalt (f : Pflegschaftsfall) : Wertung :=
 /-- Wer in einer Pflegschaftssache zuständig ist; `stichtag` ist der Tag des verfahrenseinleitenden Antrags oder des Beschlusses von Amts
 wegen (§ 46 Abs 4 und 5).
 
-@key 10002703/p19/abs1
-@key 10002703/p19/abs2 -/
+@key 10002703/p19/abs1/z1
+@key 10002703/p19/abs1/z4
+@key 10002703/p19/abs2
+@nicht-modelliert 10002703/p19/abs1/z2: Exekution zur Sicherstellung
+@nicht-modelliert 10002703/p19/abs1/z3: einstweilige Verfügungen, mit eigener Bedingung
+@nicht-modelliert 10002703/p19/abs1/z5: Anträge nach den §§ 35 und 36 EO -/
 def zustaendigPflegschaft (stichtag : Tag) (f : Pflegschaftsfall) : Zustaendigkeit :=
   ausVorbehalt stichtag beginnPflegschaft
     (Wertung.oder (Wertung.oder (Wertung.ofBool f.vorbehalte.greift) (sacheVorbehalten f.sache)) (auslandsVorbehalt f))
@@ -279,8 +286,10 @@ def zustaendigInsolvenz (stichtag : Tag) (vorBezirksgericht : Bool) (v : Allgeme
 def zustaendigVerwahrnis (eingeleitet : Tag) (wertCent : Option Nat) (v : AllgemeineVorbehalte) : Zustaendigkeit :=
   ausVorbehalt eingeleitet (tagNr 2011 5 1) (Wertung.oder (Wertung.ofBool v.greift) (uebersteigt 1000000 wertCent))
 
-/-- Grundbuchssachen: Dem Richter bleiben die Anträge nach § 6b GUG.
+/-- Geschäfte des Grundbuchsverfahrens und der Urkundenhinterlegung (§ 21 Abs 1 Z 1): Dem Richter bleiben die Anträge nach § 6b GUG
+(Abs 3). Das Anlegungs- und Ergänzungsverfahren (Abs 1 Z 2) ist nicht erfasst.
 
+@key 10002703/p21/abs1/satz1
 @key 10002703/p21/abs1/z1
 @key 10002703/p21/abs3
 @nicht-modelliert 10002703/p21/abs1/z2: Anlegung und Ergänzung des Grundbuchs, mit eigener Bedingung
@@ -290,7 +299,8 @@ def zustaendigGrundbuch (stichtag : Tag) (antragNach6bGUG : Bool) (v : Allgemein
 
 /-! ## Sätze und Beispiele -/
 
-/-- Ein Vorbehalt des § 16 Abs 2 gilt in jedem Wirkungskreis: Ab dem Beginn der jeweiligen Fassung entscheidet der Richter. -/
+/-- Ein Vorbehalt des § 16 Abs 2 gilt in jedem dieser Wirkungskreise: Ab dem spätesten der Beginntage aller fünf Funktionen entscheidet
+jeweils der Richter. -/
 theorem allgemeiner_vorbehalt (t : Tag) (f : Pflegschaftsfall) (s : FirmenbuchSache) (b : Bool) (w : Option Nat)
     (v : AllgemeineVorbehalte) (hv : v.greift = true) (hf : f.vorbehalte = v) (h1 : beginnPflegschaft ≤ t)
     (h2 : beginnFirmenbuch s ≤ t) (h3 : tagNr 2024 9 1 ≤ t) (h4 : tagNr 2019 5 23 ≤ t) (h5 : tagNr 2011 5 1 ≤ t) :
@@ -335,7 +345,8 @@ theorem kapital_ab_grenze (t : Tag) (k : Nat) (v : AllgemeineVorbehalte) (h : ta
   simp only [zustaendigFirmenbuch, beginnFirmenbuch, ausVorbehalt, firmenbuchVorbehalten, abKapitalGrenze, hn, hk, decide_true]
   cases v.greift <;> rfl
 
-/-- Unter 100 000 Euro Stammkapital ist es der Rechtspfleger, wenn kein Vorbehalt des § 16 Abs 2 greift. -/
+/-- Unter 100 000 Euro Stammkapital ist die erste Eintragung für sich genommen nicht vorbehalten: Der Rechtspfleger ist zuständig, wenn kein
+Vorbehalt des § 16 Abs 2 greift und die Eintragung nicht zugleich eine Maßnahme nach einer anderen Ziffer ist (etwa Z 4). -/
 theorem kapital_unter_grenze (t : Tag) (k : Nat) (h : tagNr 2024 1 1 ≤ t) (hk : k < kapitalGrenzeCent) :
     zustaendigFirmenbuch t (.ersteEintragungGmbH (some k)) musterOhneVorbehalt = .rechtspfleger := by
   have hn : ¬ t < tagNr 2024 1 1 := Nat.not_lt.mpr h
