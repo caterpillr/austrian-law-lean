@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Selbsttest für `tools/statistik.py`: Was zählt als Satz, was als allgemein, welche Art Beweis?"""
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -67,6 +68,16 @@ class Statistik(unittest.TestCase):
         self.assertIn("width:20%", verlauf)
         self.assertIn("| b | 1 | 5 |", verlauf)
         self.assertEqual(s.prozent(1, 1000), "unter 1 %")
+
+    def test_ohne_git(self) -> None:
+        """In einer Kopie ohne Git-Geschichte bricht der Seitenbau nicht ab."""
+        wurzel = s.ROOT
+        with tempfile.TemporaryDirectory() as ordner:
+            try:
+                s.ROOT = Path(ordner)
+                self.assertIsNone(s.geschichte())
+            finally:
+                s.ROOT = wurzel
 
     def test_erklaerungen(self) -> None:
         """Jede Beweisart, die gezählt wird, hat eine Erklärung."""

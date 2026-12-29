@@ -144,8 +144,10 @@ def _am_commit(commit: str) -> tuple[int, int]:
 
 
 def geschichte(hoechstens: int = 10) -> dict | None:
-    """Commits und Wachstum je Woche (letzter Commit jeder Kalenderwoche). None, wenn die Geschichte fehlt (flacher Klon)."""
-    if _git("rev-parse", "--is-shallow-repository").strip() != "false":
+    """Commits und Wachstum je Woche (letzter Commit jeder Kalenderwoche). None, wenn die Geschichte fehlt (flacher Klon oder
+    Kopie ohne Git wie in `verify/check_negative.sh`)."""
+    flach = subprocess.run(["git", "rev-parse", "--is-shallow-repository"], cwd=ROOT, capture_output=True, text=True)
+    if flach.returncode != 0 or flach.stdout.strip() != "false":
         return None
     tage: dict[tuple[int, int], tuple[str, str]] = {}   # Kalenderwoche: (Commit, Tag)
     commits = 0
