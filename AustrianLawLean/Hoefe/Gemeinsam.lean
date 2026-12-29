@@ -102,7 +102,7 @@ es bleibt eine Lücke, die beim Aufruf zu füllen ist. Wortlaut und Rechtssatz g
 des Anerben führt nicht zur Nachtragserbteilung; überträgt der Angehörige das erworbene Eigentum innerhalb der Frist an einen anderen, kommt es zu ihr.
 
 **Modell:** Der Wortlaut nennt nur Ehegatte, Elternteil und Kind, der Rechtssatz alle Verwandten in gerader Linie. Für einen Erwerb durch Enkel oder
-Großeltern (Eingabe `weitereGeradeLinie`) gibt das Modell deshalb `offen`, wo sonst eine Pflicht bestünde. Die weitere Übertragung durch den Angehörigen
+Großeltern (Eingabe für weitere Verwandte in gerader Linie) gibt das Modell deshalb `offen`, wo sonst eine Pflicht bestünde. Die weitere Übertragung durch den Angehörigen
 regeln THRG § 25 Abs 3 und KEHG § 21 Abs 3 ausdrücklich („wohl aber“); sie ist hier nicht als eigene Rechnung modelliert.
 
 Keine Rechtsauskunft. Siehe README.
