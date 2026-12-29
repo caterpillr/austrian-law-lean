@@ -976,6 +976,7 @@ inductive Beginn
   | aufloesungOderKuendigung
   | ablehnungUebernahme
   | ablehnungBewerbung
+  | kenntnisAblehnung
   | belaestigung
   | kenntnisAbstammung
   | wirksamkeitBestimmung
@@ -1189,7 +1190,7 @@ def beginn : Zeile → Beginn
   | .wggErsatz => .aufloesungOderKuendigung
   | .avragWiderspruch => .ablehnungUebernahme
   | .glbgBewerbung => .ablehnungBewerbung
-  | .landesBewerbung => .ablehnungBewerbung
+  | .landesBewerbung => .kenntnisAblehnung
   | .ooeWasserAusnahme => .zustellung
   | .glbgSexBelaestigung => .belaestigung
   | .glbgBelaestigung => .belaestigung

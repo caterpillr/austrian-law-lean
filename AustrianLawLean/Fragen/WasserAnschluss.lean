@@ -63,7 +63,7 @@ theorem frage_ooe_anschluss_45m :
   decide
 
 open AustrianLawLean.OoeWVG.Anschluss in
-/-- **Frage:** Ich bin Mitglied einer Wassergenossenschaft, die mein Haus schon versorgt. Muss ich zusätzlich an die Gemeinde
+/-- **Frage:** Ich bin in Oberösterreich Mitglied einer Wassergenossenschaft, die mein Haus schon versorgt. Muss ich zusätzlich an die Gemeinde
     anschließen?
     **Antwort:** Nein, Objekte, die bereits tatsächlich durch eine Wassergenossenschaft versorgt werden, sind ausgenommen
     (§ 6 Abs 1 Z 2 Oö. WVG 2015). -/

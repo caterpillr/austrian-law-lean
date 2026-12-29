@@ -16,8 +16,8 @@ namespace AustrianLawLean.Fragen.AntidiskriminierungLaender
 /-- **Frage (Burgenland):** Eine Bewerberin wurde bei einer Landesstelle wegen ihres Alters nicht eingestellt. Bei
 diskriminierungsfreier Auswahl hätte sie die Stelle erhalten; der Monatsbezug beträgt 3 000 Euro. Kann sie mindestens
 9 000 Euro verlangen?
-    **Antwort:** Ja, mindestens 9 000 Euro (§ 22 Abs 2 Ziffer 1 Bgld. GADG: drei Monatsbezüge), dazu eine Entschädigung für die
-    persönliche Beeinträchtigung, deren Höhe das Gesetz nicht festlegt. Ob der Monatsbezug der Stelle oder der Betrag der
+    **Antwort:** Ja, mindestens 9 000 Euro (§ 22 Abs 2 Ziffer 1 Bgld. GADG: drei Monatsbezüge). Ob die Entschädigung für die
+    persönliche Beeinträchtigung darin schon enthalten ist oder dazukommt, sagt der Wortlaut nicht. Ob der Monatsbezug der Stelle oder der Betrag der
     Gehaltsstufe 2 gemeint ist, sagt der Wortlaut nicht (Lesart). Die Klage muss binnen sechs Monaten nach Kenntnis der Ablehnung
     erhoben werden (§ 32 Abs 1); ob eine Hemmung nach § 32 Abs 11 greift, ist nicht geprüft. -/
 theorem frage_bgld_bewerbung :
@@ -68,7 +68,7 @@ theorem frage_vbg_bewerbung :
     AustrianLawLean.VbgADG.bewerbungsersatz .ja .offen 300000 = .offen := by
   decide
 
-/-- **Frage (Vorarlberg):** Kann eine Gemeindebedienstete (Vertragsverhältnis), die nach einer Beschwerde über Diskriminierung gekündigt wurde, die
+/-- **Frage (Vorarlberg):** Kann eine Gemeindebedienstete (Vertragsverhältnis), die wegen ihrer Herkunft gekündigt wurde, die
 Unwirksamkeit der Kündigung noch zwei Monate nach Kenntnis gerichtlich geltend machen?
     **Antwort:** Nein. Die Frist beträgt einen Monat ab Kenntnis von der Kündigung (§ 9 Abs 4 Satz 2 Vbg. ADG). Die Hemmung des
     § 7 Abs 7 Satz 2 gilt für diesen Anspruch nach dem Wortlaut nicht; das Modell rechnet sie nicht. -/
@@ -80,8 +80,8 @@ theorem frage_vbg_kuendigung :
 diskriminierungsfreier Auswahl hätte sie die Stelle erhalten. Der Betrag der Gehaltsstufe 2 der Dienstklasse V beträgt
 3 000 Euro. Kann sie mindestens 9 000 Euro verlangen?
     **Antwort:** Ja, mindestens drei Beträge dieser Gehaltsstufe (§ 12 Abs 2 lit a Tir. GlBG). Nach dem letzten Satz des § 12
-    Abs 2 ist dieser Betrag in beiden Fällen maßgeblich, nicht der Monatsbezug der Stelle. Dazu kommt eine Entschädigung für die
-    persönliche Beeinträchtigung, die das Gesetz nicht beziffert. Die Frist ist sechs Monate ab Kenntnis (§ 23 Abs 1). -/
+    Abs 2 ist dieser Betrag in beiden Fällen maßgeblich, nicht der Monatsbezug der Stelle. Ob die Entschädigung für die
+    persönliche Beeinträchtigung darin schon enthalten ist oder dazukommt, sagt der Wortlaut nicht. Die Frist ist sechs Monate ab Kenntnis (§ 23 Abs 1). -/
 theorem frage_tirol_bewerbung :
     AustrianLawLean.TirGlBG.ersatzBewerbung .haetteStelleErhalten 300000 = .mindestens 900000 ∧
     AustrianLawLean.TirGlBG.fristFuer .bewerbung = some (.monate 6) := by
