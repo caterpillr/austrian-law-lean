@@ -85,8 +85,7 @@ def inkrafttreten : Datum := ⟨2016, 9, 2⟩
 /-- Anspruch auf angemessene Entschädigung nach § 21 Abs 1. `verpflichtet` (Tatsache, Eingabe): die Person ist Leistungs- oder Duldungsverpflichtete
     nach §§ 16 und 17; ohne diese Eigenschaft gibt § 21 Abs 1 keinen Anspruch (`nein`). `eigenschutz` (Wertung, Eingabe): die Maßnahme diente
     ausschließlich oder überwiegend der Abwehr von Schäden der Verpflichteten oder ihrer Angehörigen. Dann besteht kein Anspruch.
-    `verpflichtet` umfasst auch die Duldungspflicht für Signalanlagen nach § 10 Abs 2 (Anspruch gegen die Gemeinde; „§ 21 Abs. 1 und 2 gilt
-    sinngemäß“). Für Einrichtungen, die Gemeinden, Gemeindeverbände und das Land nach § 17 Abs 5 kostenlos zur Verfügung stellen, ist
+    `verpflichtet` umfasst auch die Duldungspflicht für Signalanlagen nach § 10 Abs 2 (Anspruch gegen die Gemeinde; ‚§ 21 Abs. 1 und 2 gilt sinngemäß‘). Für Einrichtungen, die Gemeinden, Gemeindeverbände und das Land nach § 17 Abs 5 kostenlos zur Verfügung stellen, ist
     `false` einzugeben. -/
 def anspruch (verpflichtet : Bool) (eigenschutz : Wertung) : Wertung :=
   if verpflichtet then Wertung.nicht eigenschutz else .nein
