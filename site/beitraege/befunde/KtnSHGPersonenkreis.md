@@ -1,0 +1,2 @@
+## Neu, noch nicht eingeordnet
+- **Sozialhilfe in Kärnten: Gewaltschutz auch ohne die übrigen Voraussetzungen.** Beratung und vorübergehendes Wohnen (§§ 18 bis 20 K-SHG 2021) können im Einzelfall auch Asylwerber, subsidiär Schutzberechtigte und Menschen ohne Kärntner Hauptwohnsitz bekommen, wenn sie sich rechtmäßig in Österreich aufhalten und Härte oder Gewaltbedrohung es gebieten; für den Lebensunterhalt gilt diese weite Ausnahme nicht.
