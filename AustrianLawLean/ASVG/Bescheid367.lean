@@ -42,6 +42,7 @@ ASVG.«
 
 ## Annahmen und Lesarten
 
+* Abs 2 ‚entsprechend‘: Entziehung, Ruhen usw. stehen an der Stelle der Ablehnung; in der Krankenversicherung braucht es das Verlangen.
 * Die Zuordnung eines Antrags zu einer `Sache` ist Eingabe; ‚Unfallheilbehandlung‘ usw. und die ‚sonstigen‘ Leistungen der
   Unfallversicherung werden danach getrennt.
 * Grenzüberschreitende Gesundheitsversorgung mit Vorabgenehmigung (Abs 1 Z 3) ist ein Merkmal der Sache der Krankenversicherung.
@@ -52,8 +53,6 @@ Vertauschungen der Konjunktionsglieder sind gleichwertig.
 
 ## Nicht modelliert
 
-* @nicht-modelliert 10008147/p367/abs4/s1/satz1: Amtswegige Feststellungen bei voraussichtlich nicht dauerhafter Invalidität; wie Abs 4
-  Satz 1 nach §§ 255a, 273a, 280a.
 * @nicht-modelliert 10008147/p367/abs4/s1/satz2: Zeitpunkt der Feststellungen bei Rehabilitationsgeld.
 * Was der Bescheid enthält und wie er bekämpft wird (§§ 368 ff, ASGG).
 
@@ -121,23 +120,11 @@ def bescheid (s : Sache) (v : Verlauf) : Wertung :=
 def gesonderteEntscheidung (antragMinderungArbeitsfaehigkeit wartezeitErfuellt : Bool) : Bool :=
   antragMinderungArbeitsfaehigkeit && wartezeitErfuellt
 
-/-- Weitere Entscheidungen, für die Abs 1 entsprechend gilt (§ 367 Abs 2). -/
-inductive Folgeentscheidung where
-  | entziehung
-  | versagung
-  | neufeststellung
-  | widerruf
-  | abfindung
-  | abfertigung
-  | ruhen
-  | rueckersatz
-  | aufrechnung
-  | zurueckhaltungAusgleichszulage
-  deriving DecidableEq, Repr
-
-/-- § 367 Abs 2: Für die Folgeentscheidung gilt Abs 1 entsprechend, mit derselben Sache.
+/-- § 367 Abs 2: Entziehung, Versagung, Neufeststellung, Widerruf, Abfindung, Abfertigung, Ruhen, Rückersatz, Aufrechnung und
+    Zurückhaltung der Ausgleichszulage folgen Abs 1 entsprechend. Lesart: Die Entscheidung tritt an die Stelle der Ablehnung; bei der
+    Krankenversicherung braucht es daher das Verlangen (`verlangt`).
     @key 10008147/p367/abs2 -/
-def bescheidBeiFolge (_e : Folgeentscheidung) (s : Sache) (v : Verlauf) : Wertung := bescheid s v
+def bescheidBeiFolge (s : Sache) (verlangt : Bool) : Wertung := bescheid s ⟨false, true, verlangt⟩
 
 /-- § 367 Abs 3: Über Anpassungen und Vervielfachungen nur auf Verlangen bis zum Ablauf des Kalenderjahres.
     @key 10008147/p367/abs3 -/
@@ -146,16 +133,19 @@ def bescheidUeberAnpassung (verlangtImJahr anpassungsJahr : Option Nat) : Bool :
   | some v, some a => decide (v ≤ a)
   | _, _ => false
 
-/-- § 367 Abs 4 Satz 1: Wird eine Leistung wegen geminderter Arbeitsfähigkeit abgelehnt, weil die Invalidität nicht dauerhaft ist,
-    stellt der Träger von Amts wegen fest, ob und seit wann Invalidität vorliegt, ob sie mindestens sechs Monate andauert und ob
-    Rehabilitationsgeld gebührt.
+/-- § 367 Abs 4: Wird eine Leistung wegen geminderter Arbeitsfähigkeit abgelehnt, weil die Invalidität nicht dauerhaft ist, stellt der
+    Träger von Amts wegen die Punkte der Z 1, 2 und 4 fest. Wird nach § 255a (§§ 273a, 280a) festgestellt, dass die Invalidität
+    voraussichtlich nicht dauerhaft vorliegt, sind es die der Z 1 und 2.
     @key 10008147/p367/abs4/satz1
     @key 10008147/p367/abs4/z1
     @key 10008147/p367/abs4/z2
-    @key 10008147/p367/abs4/z4 -/
-def amtswegigeFeststellungen (abgelehntWeilNichtDauerhaft : Bool) : List String :=
-  if abgelehntWeilNichtDauerhaft then
-    ["ob und seit wann", "voraussichtlich sechs Monate", "Rehabilitationsgeld"]
+    @key 10008147/p367/abs4/z4
+    @key 10008147/p367/abs4/s1/satz1 -/
+def amtswegigeFeststellungen (abgelehntWeilNichtDauerhaft festgestelltNach255a : Bool) : List String :=
+  let z1 := ["ob und seit wann", "Anspruch auf berufliche Rehabilitation", "Berufsfeld"]
+  let z2 := ["voraussichtlich sechs Monate"]
+  if abgelehntWeilNichtDauerhaft then z1 ++ z2 ++ ["Rehabilitationsgeld"]
+  else if festgestelltNach255a then z1 ++ z2
   else []
 
 /-- Befund: Über eine abgelehnte Leistung der Krankenversicherung gibt es den Bescheid nur, wenn er ausdrücklich verlangt wird; bei
@@ -177,13 +167,13 @@ theorem asvg_bescheid_medrehab :
     bescheid (.medizinischeRehaPv true) ⟨false, true, false⟩ = nein := by decide
 
 theorem asvg_bescheid_weitere :
-    bescheidBeiFolge .ruhen .pension ⟨false, false, false⟩ = ja ∧
-    bescheidBeiFolge .entziehung (.krankenversicherung false) ⟨false, true, true⟩ = ja ∧
-    bescheidBeiFolge .aufrechnung (.krankenversicherung false) ⟨false, true, false⟩ = nein ∧
+    bescheidBeiFolge .pension false = ja ∧ bescheidBeiFolge (.krankenversicherung false) true = ja ∧
+    bescheidBeiFolge (.krankenversicherung false) false = nein ∧ bescheidBeiFolge (.medizinischeRehaPv false) true = offen ∧
     gesonderteEntscheidung true true = true ∧ gesonderteEntscheidung true false = false ∧
     gesonderteEntscheidung false true = false ∧
     bescheidUeberAnpassung (some 2027) (some 2027) = true ∧ bescheidUeberAnpassung (some 2028) (some 2027) = false ∧
     bescheidUeberAnpassung none (some 2027) = false ∧ bescheidUeberAnpassung (some 2027) none = false ∧
-    (amtswegigeFeststellungen true).length = 3 ∧ amtswegigeFeststellungen false = [] := by decide
+    (amtswegigeFeststellungen true false).length = 5 ∧ (amtswegigeFeststellungen false true).length = 4 ∧
+    amtswegigeFeststellungen false false = [] := by decide
 
 end AustrianLawLean.ASVG.Bescheid367

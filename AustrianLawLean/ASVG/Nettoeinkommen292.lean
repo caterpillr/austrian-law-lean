@@ -1,5 +1,6 @@
 import AustrianLawLean.ASVG.Richtsatz293
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.Datum
 
 /-!
 # Nettoeinkommen für die Ausgleichszulage (§ 292 Abs 3 bis 13 ASVG)
@@ -107,7 +108,7 @@ def freieStation : Nat → Option Nat
   | 2027 => some 39957
   | _ => none
 
-/-- § 292 Abs 3 Satz 3: Bei Hinterbliebenenpension, wenn beim Verstorbenen Abs 8 galt (oder gegolten hätte), die
+/-- § 292 Abs 3 Satz 3 (letzter Halbsatz: gilt entsprechend für sonstige Sachbezüge; `wert` ist dann deren Geldwert): Bei Hinterbliebenenpension, wenn beim Verstorbenen Abs 8 galt (oder gegolten hätte), die
     hinterbliebene Person nicht (Mit-)Eigentümer war und der Einheitswert unter 4 400 Euro liegt, im Verhältnis des Einheitswerts
     zu 4 400 Euro, auf Cent gerundet.
     @key 10008147/p292/abs3/satz3 -/
@@ -225,7 +226,7 @@ def angerechnet (jahr : Nat) (art : Einkunftsart) (betrag : Nat) : Option Nat :=
   | .verbrechensopfer => some 0
   | .kinderbetreuungsgeld => some 0
   | .versehrtenrente => some 0
-  | .kapitalertrag j => (zinsSchwelle jahr).map (fun s => if j ≤ s then 0 else betrag)
+  | .kapitalertrag j => if j < betrag then none else (zinsSchwelle jahr).map (fun s => if j ≤ s then 0 else betrag)
   | .freiwilligenTaschengeld => some 0
   | .pensionsbonus => some 0
   | .svRueckerstattung => some 0
@@ -271,7 +272,8 @@ theorem asvg_ausnahmen_faelle :
 
 /-- Befund: Zinsen bis 82 Euro im Jahr (2027; 2026: 78 Euro) zählen gar nicht, ein Cent mehr, und sie zählen ganz. -/
 theorem asvg_zinsen_schwelle :
-    angerechnet 2027 (.kapitalertrag 8200) 683 = some 0 ∧ angerechnet 2027 (.kapitalertrag 8201) 683 = some 683 ∧
+    angerechnet 2027 (.kapitalertrag 8200) 683 = some 0 ∧ angerechnet 2027 (.kapitalertrag 683) 683 = some 0 ∧
+    angerechnet 2027 (.kapitalertrag 682) 683 = none ∧ angerechnet 2027 (.kapitalertrag 8201) 683 = some 683 ∧
     angerechnet 2026 (.kapitalertrag 7800) 650 = some 0 ∧ angerechnet 2026 (.kapitalertrag 7801) 650 = some 650 ∧
     angerechnet 2028 (.kapitalertrag 1) 0 = none := by decide
 
@@ -320,7 +322,8 @@ theorem asvg_einheitswert_faktor :
 
 /-- § 292 Abs 11: Einheitswert eines Monats: eigener Wert zuzüglich verpachteter, ohne zugepachtete Flächen.
     @key 10008147/p292/abs11 -/
-def monatsEinheitswert (eigen verpachtet zugepachtet : Nat) : Nat := eigen + verpachtet - zugepachtet
+def monatsEinheitswert (eigen verpachtet zugepachtet : Nat) : Option Nat :=
+  if eigen + verpachtet < zugepachtet then none else some (eigen + verpachtet - zugepachtet)
 
 /-- § 292 Abs 10: Durchschnittlicher Einheitswert: Summe der Monatswerte der letzten 120 Monate vor dem Stichtag durch die Zahl der
     Monate, in denen noch nicht (ganz) übergeben war; `none` ohne solche Monate.
@@ -329,7 +332,8 @@ def durchschnittEinheitswert (summeMonatswerte monateNichtUebergeben : Nat) : Op
   if monateNichtUebergeben = 0 then none else some ((summeMonatswerte + monateNichtUebergeben / 2) / monateNichtUebergeben)
 
 theorem asvg_einheitswert_durchschnitt :
-    monatsEinheitswert 500000 20000 30000 = 490000 ∧ durchschnittEinheitswert 60000000 120 = some 500000 ∧
+    monatsEinheitswert 500000 20000 30000 = some 490000 ∧ monatsEinheitswert 10 5 16 = none ∧
+    monatsEinheitswert 10 5 15 = some 0 ∧ durchschnittEinheitswert 60000000 120 = some 500000 ∧
     durchschnittEinheitswert 10 4 = some 3 ∧ durchschnittEinheitswert 10 0 = none := by decide
 
 /-- § 292 Abs 13: Nach § 100 Abs 2 erster Satz (bzw. bei Hinterbliebenen, die Eigentümer des übergebenen Betriebs waren) bleibt
@@ -373,9 +377,9 @@ inductive Abs8 where
     @key 10008147/p292/abs8/s1/satz1
     @key 10008147/p292/abs8/s1/satz2
     @key 10008147/p292/abs9 -/
-def uebergabeEinkommen (monateVorStichtag einheitswert : Nat) (alleinstehend : Bool) (richtsatzCent : Nat)
+def uebergabeEinkommen (uebergabe stichtag : Grundlagen.Datum) (einheitswert : Nat) (alleinstehend : Bool) (richtsatzCent : Nat)
     (ausgeschlossen : Bool) (zugerechnet : Wertung) : Abs8 :=
-  if 120 < monateVorStichtag then .nicht
+  if !Grundlagen.Datum.le stichtag (Grundlagen.Datum.plusJahre uebergabe 10) then .nicht
   else
     let voll := (richtsatzCent * 75 + 500) / 1000
     let schwelle := if alleinstehend then 3900 else 5600
@@ -391,29 +395,29 @@ def uebergabeEinkommen (monateVorStichtag einheitswert : Nat) (alleinstehend : B
 def richtsatzAbs8 (jahr : Nat) (alleinstehend : Bool) : Option Nat :=
   Richtsatz293.grundrichtsatz jahr (.eigene (!alleinstehend))
 
-/-- Befund: Übergabe zählt nur zehn Jahre lang (120 Monate vor dem Stichtag); 2027 sind es bei Alleinstehenden ab 3 900 Euro
+/-- Befund: Übergabe zählt nur zehn Jahre lang (auf den Tag genau, gerechnet vom Stichtag); 2027 sind es bei Alleinstehenden ab 3 900 Euro
     Einheitswert 101,37 Euro im Monat (7,5 vH von 1 351,57 Euro), darunter anteilig. -/
 theorem asvg_uebergabe_zehn_jahre :
     richtsatzAbs8 2027 true = some 135157 ∧ richtsatzAbs8 2027 false = some 213224 ∧
-    uebergabeEinkommen 120 3900 true 135157 false nein = .pauschal 10137 ∧
-    uebergabeEinkommen 121 3900 true 135157 false nein = .nicht ∧
-    uebergabeEinkommen 0 1950 true 135157 false nein = .pauschal 5069 ∧
-    uebergabeEinkommen 0 5600 false 213224 false nein = .pauschal 15992 ∧
-    uebergabeEinkommen 0 5599 false 213224 false nein = .pauschal 15989 ∧
-    uebergabeEinkommen 0 5000 true 135157 false nein = .pauschal 10137 := by decide
+    uebergabeEinkommen ⟨2017, 1, 1⟩ ⟨2027, 1, 1⟩ 3900 true 135157 false nein = .pauschal 10137 ∧
+    uebergabeEinkommen ⟨2016, 12, 31⟩ ⟨2027, 1, 1⟩ 3900 true 135157 false nein = .nicht ∧
+    uebergabeEinkommen ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ 1950 true 135157 false nein = .pauschal 5069 ∧
+    uebergabeEinkommen ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ 5600 false 213224 false nein = .pauschal 15992 ∧
+    uebergabeEinkommen ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ 5599 false 213224 false nein = .pauschal 15989 ∧
+    uebergabeEinkommen ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ 5000 true 135157 false nein = .pauschal 10137 := by decide
 
 theorem asvg_ausgedinge_unterbleibt :
-    uebergabeEinkommen 0 5000 true 135157 true nein = .unterbleibt ∧
-    uebergabeEinkommen 0 5000 true 135157 true ja = .pauschal 10137 ∧
-    uebergabeEinkommen 0 5000 true 135157 true offen = .offenBleibt ∧
-    uebergabeEinkommen 121 5000 true 135157 true nein = .nicht ∧
+    uebergabeEinkommen ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ 5000 true 135157 true nein = .unterbleibt ∧
+    uebergabeEinkommen ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ 5000 true 135157 true ja = .pauschal 10137 ∧
+    uebergabeEinkommen ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ 5000 true 135157 true offen = .offenBleibt ∧
+    uebergabeEinkommen ⟨2016, 12, 31⟩ ⟨2027, 1, 1⟩ 5000 true 135157 true nein = .nicht ∧
     einheitswertAbs8 true 1 2 = 1 ∧ einheitswertAbs8 false 1 2 = 2 := by decide
 
 /-- Halbe Cent werden aufgerundet, weniger als halbe nicht. -/
 theorem asvg_rundung_292 :
     freieStationHinterbliebene 2199 1 true true false = 0 ∧ landwirtschaftEinkommen 5 1 1 = some 4 ∧
     landwirtschaftEinkommen 7 1 10 = some 0 ∧ landwirtschaftEinkommen 8 1 10 = some 1 ∧
-    landwirtschaftEinkommen 100000 2 4 = some 35000 ∧ einheitswertAufgewertet 200 true = 232 ∧
-    uebergabeEinkommen 0 3900 true 20 false nein = .pauschal 2 := by decide
+    landwirtschaftEinkommen 100000 2 4 = some 35000 ∧ einheitswertAufgewertet 200 true = 232 ∧ freieStationHinterbliebene 10000 2200 true true false = 5000 ∧
+    uebergabeEinkommen ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ 3900 true 20 false nein = .pauschal 2 := by decide
 
 end AustrianLawLean.ASVG.Nettoeinkommen292

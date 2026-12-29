@@ -105,10 +105,10 @@ theorem asvg_pflege_rueckwirkung :
 /-! ## § 77: Beiträge der Weiter- und Selbstversicherten -/
 
 /-- § 77 Abs 1: Beitrag der in der Krankenversicherung Selbstversicherten (nicht § 19a) von 7,55 % der Beitragsgrundlage; Zahlungen
-    einer Selbsthilfeeinrichtung für die Gruppe werden angerechnet. Rundung abwärts auf Cent (nicht geregelt).
+    einer Selbsthilfeeinrichtung für die Gruppe werden angerechnet. Die Rundung ist nicht geregelt: Ergebnis in Zehntausendsteln eines Cents; `bgl` und `gruppenzahlung` in Cent.
     @key 10008147/p77/abs1/satz1
     @key 10008147/p77/abs1/satz3 -/
-def kvBeitrag (bgl gruppenzahlung : Nat) : Nat := bgl * 755 / 10000 - gruppenzahlung
+def kvBeitrag (bgl gruppenzahlung : Nat) : Nat := bgl * 755 - gruppenzahlung * 10000
 
 /-- § 77 Abs 2 Satz 1: Weiter- und Selbstversicherte in der Pensionsversicherung (nicht § 19a) zahlen den Satz des § 51 Abs 1 Z 3
     (22,8 %).
@@ -183,7 +183,7 @@ theorem asvg_pflege_kostet_nichts : tragung .pflege = (0, 0, 3) := by decide
 
 
 theorem asvg_beitraege_77 :
-    kvBeitrag 100000 0 = 7550 ∧ kvBeitrag 100000 8000 = 0 ∧ pvBeitrag 100000 = 22800 ∧
+    kvBeitrag 100000 0 = 75500000 ∧ kvBeitrag 100000 8000 = 0 ∧ kvBeitrag 100000 1000 = 65500000 ∧ pvBeitrag 100000 = 22800 ∧
     hoeherPvZulaessig (60 * 24700) 24700 = true ∧ hoeherPvZulaessig (60 * 24700 + 1) 24700 = false ∧
     hoeherUv 2027 false = some (1763761, 16265) ∧ hoeherUv 2027 true = some (2658662, 24435) ∧
     hoeherUv 2026 false = some (1705765, 15550) ∧ hoeherUv 2026 true = some (2571240, 23360) ∧ hoeherUv 2028 true = none := by
@@ -191,6 +191,6 @@ theorem asvg_beitraege_77 :
 
 /-- Aufteilung des Monatsbeitrags 2027 und ein großer Beitrag nach Abs 1. -/
 theorem asvg_aufteilung_und_satz :
-    aufteilung19a 8733 = (2384109, 6348891) ∧ kvBeitrag 100000000 0 = 7550000 := by decide
+    aufteilung19a 8733 = (2384109, 6348891) ∧ kvBeitrag 100000000 0 = 75500000000 := by decide
 
 end AustrianLawLean.ASVG.Selbstversicherung77

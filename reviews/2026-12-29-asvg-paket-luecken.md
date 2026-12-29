@@ -68,3 +68,46 @@ Bau der geänderten Module und direkten Aufrufer mit `--wfail`; `stellen --stren
 Zitate in `Arbeitsunfall` und `BemessungUnfall` an Stellen, die dieses Paket nicht geschrieben hat.
 
 Nicht gelaufen: Gate, Vollbau, Link-Prüfung (`ApiIndex` braucht den Vollbau, `site/build.py` hier ohne Paket `markdown`).
+
+## Nacharbeit zum Review
+
+Jeder Fund wurde am Normtext geprüft. Bericht eines KI-Agenten, keine Rechtsauskunft.
+
+| Fund | Erledigung |
+|---|---|
+| K1.1 Bescheid der Kasse | Antwort neu: auf Verlangen; Säumnisklage drei Monate ab Eingang des Verlangens; Klagefrist vier Wochen, bei Pension und Pflegegeld drei Monate (`ASGG/Sozialklage67`). |
+| K1.2 Pflege der Mutter | Wohnsitz, häusliche Pflege und die Ausschlüsse genannt; Gegenbeispiele im Satz. |
+| K1.3 Pause | `pause (ort, aufDemWeg)`: in der Wohnung nur der Weg (`asvg_pause_wohnung`). |
+| K1.4 Telearbeit im weiteren Sinn | Eingabe `Arbeitsort`; Abs 2 greift dort nicht (`asvg_abs2_nicht_bei_weiter_telearbeit`). |
+| K1.5 Familienrichtsatz | Neue Eingabe `Antragspension`; Paar folgt aus dem Haushaltspartner mit rechtmäßigem Aufenthalt (`asvg_familienrichtsatz_braucht_partner`). |
+| K2.1 `zusammenhang` | Parameter entfällt; nur Z 5 und 6 tragen ihn. Abweichung: Z 4 nennt keine Bekanntgabe an den Dienstgeber; die gehört zu Z 2 erster Fall. |
+| K2.2 Folgeentscheidungen | `bescheidBeiFolge (sache, verlangt)`: Lesart ‚an der Stelle der Ablehnung‘; Scheinparameter und Typ entfallen. |
+| K2.3 Personenkreis | Eingabe `Personenkreis`; außerhalb `none`. |
+| K2.4 zehn Jahre | `uebergabeEinkommen` rechnet mit Übergabe- und Stichtagsdatum. |
+| K2.5 unmögliche Eingaben | `none` bei leerer Richtsatzliste, bei mehr zugepachtet als vorhanden und bei Monatszins über Jahreszins. |
+| K3.1 Satz nach Zeitraum | 5,1 % vom 1.1.2020 bis 31.5.2025 (`NOR40216116`), 6 % seit 1.6.2025; davor `none`. |
+| K3.2 amtswegig | Rehabilitation und Berufsfeld ergänzt; Abs 4 Schlussteil Satz 1 gerechnet. |
+| K3.3 Doppelung | `KAKuG.Kostenbeitrag.einhebbareTage` importiert. |
+| K3.4 § 31c | Annahme zu Angehörigen und § 810 Abs 4. |
+| K3.5 sonstige Sachbezüge | `freieStationHinterbliebene` gilt mit deren Geldwert; Docstring und Beispiel. |
+| K3.6 Summe der Grade | Als Lesart unter den Annahmen. |
+| K3.7 Fristenseite | Satz beim Hinweis Sozialversicherung, Beleg in `sozialversicherung_klage`; `SOLL_REST` nachgezogen. |
+| K4.1 bis K4.4 | Befund ohne ‚oft‘; Mindestpension mit Aufenthalt des Partners und Waisenpensionen; `kvBeitrag` ungerundet; § 74 Z 2 in drei Gruppen mit je eigenem Träger. |
+
+Dazu § 207 Abs 2 (`kinderzuschussNurAufAntrag`).
+
+**Geänderte Signaturen** (alle nur im Paket oder neu): `sondertatbestand`, `anspruchMitRichtsatz`, `bescheidBeiFolge`,
+`amtswegigeFeststellungen`, `einbehalt`, `beitragstraeger` (Gruppen), `kvBeitrag` (Einheit), `uebergabeEinkommen`,
+`monatsEinheitswert`, `hoechsterRichtsatz`. Kein veröffentlichtes Ergebnis geändert.
+
+**Mutation** der geänderten Definitionen: Überlebende alle gleichwertig: `abs2Anwendbar` (`wegregelnBeiTelearbeit` rechnet dasselbe),
+`anspruchMitRichtsatz` (Verluste und Abzüge vertauscht), `uebergabeEinkommen` (zwei, wie im Modul begründet). Zwei echte Lücken
+(`kvBeitrag`, Zinsgrenze) mit Beispielen geschlossen.
+
+**Prüfungen:** geänderte Module und Aufrufer mit `--wfail`, `module_erzeugen --pruefen`, `check_sources --ohne-tests`, `zitate_gate`,
+`test_ris`, `test_gesetze`, `hash_gate`, `kernlogik`, `test_uebersicht_*`, `hinweise --nur-fehler`, `stellen --streng` OK.
+`vorpruefung` meldet `kinderzuschussNurAufAntrag`, `kvBeitrag`, `beitragstraeger` ohne Übersichtsseite: Antragsvoraussetzung ohne Frist
+bzw. keine Alltagsbeträge. Kein Gate, kein Vollbau.
+
+**Offen:** § 136 Abs 1 und 2 (Begriff der Heilmittel, Abrechnung mit Apotheken) nicht modelliert. §§ 179, 181 und 333 sind in
+`BemessungUnfall` und `Dienstgeberhaftung` modelliert, aber ohne Schlüssel.

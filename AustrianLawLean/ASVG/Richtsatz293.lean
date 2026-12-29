@@ -175,7 +175,7 @@ theorem asvg_haushalt_faelle :
 
 /-- § 293 Abs 3 Satz 1: Bei mehreren Pensionen gilt der höchste in Betracht kommende Richtsatz.
     @key 10008147/p293/abs3/satz1 -/
-def hoechsterRichtsatz (richtsaetze : List Nat) : Nat := richtsaetze.foldl max 0
+def hoechsterRichtsatz (richtsaetze : List Nat) : Option Nat := richtsaetze.max?
 
 /-- Eine von zwei Pensionen: Höhe und ob vor Anfall der anderen Anspruch auf Ausgleichszulage zu ihr bestand. -/
 structure PensionMitZulage where
@@ -194,7 +194,7 @@ def zulageZurZweiten (a b : PensionMitZulage) : Option Bool :=
   else none
 
 theorem asvg_mehrere_pensionen :
-    hoechsterRichtsatz [48123, 130839, 72258] = 130839 ∧ hoechsterRichtsatz [] = 0 ∧
+    hoechsterRichtsatz [48123, 130839, 72258] = some 130839 ∧ hoechsterRichtsatz [] = none ∧
     zulageZurZweiten ⟨100000, true⟩ ⟨120000, false⟩ = some false ∧
     zulageZurZweiten ⟨100000, false⟩ ⟨80000, true⟩ = some true ∧
     zulageZurZweiten ⟨100000, false⟩ ⟨80000, false⟩ = some false ∧

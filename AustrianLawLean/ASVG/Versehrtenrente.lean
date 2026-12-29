@@ -83,6 +83,7 @@ das Modul baut auf diesem auf, daher hier kein Import und `bemessungsgrundlage` 
 Höchstbeitragsgrundlage ist Parameter und gilt nach dem Gesetz für das letzte Kalenderjahr **vor**
 dem Versicherungsfall (für einen Unfall im Jahr 2027 also die von 2026: 231 Euro, siehe
 `ASVG/Beitragsgrundlage.lean`). (3) Die Rente ist ein ganzzahlig abgerundeter Jahresbetrag (Cent).
+(4) § 205a Abs 1: Maß der Minderung bei mehreren Renten ist die Summe der Grade (Lesart, § 205a nennt kein eigenes Maß).
 
 ## Nicht modelliert
 
@@ -186,6 +187,11 @@ def zusatzrente (grade : List Nat) (rente : Nat) : Nat :=
     also nie `ja`; ohne diese Voraussetzung nicht. -/
 def erhoehungArbeitslos (unverschuldetArbeitslosWegenFolgen : Bool) : AustrianLawLean.Grundlagen.Wertung.Wertung :=
   if unverschuldetArbeitslosWegenFolgen then .offen else .nein
+
+/-- § 207 Abs 2: Ab dem vollendeten 18. Lebensjahr gibt es den Kinderzuschuss nur auf besonderen Antrag. -/
+def kinderzuschussNurAufAntrag (alterDesKindes : Nat) : Bool := decide (18 ≤ alterDesKindes)
+
+theorem asvg_kinderzuschuss_ab_18 : kinderzuschussNurAufAntrag 17 = false ∧ kinderzuschussNurAufAntrag 18 = true := by decide
 
 theorem asvg_zusatzrente_schwelle :
     zusatzrente [50] 1000000 = 200000 ∧ zusatzrente [69] 1000000 = 200000 ∧ zusatzrente [70] 1000000 = 500000 ∧

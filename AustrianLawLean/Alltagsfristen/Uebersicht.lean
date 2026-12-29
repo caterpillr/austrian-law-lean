@@ -80,6 +80,7 @@ import AustrianLawLean.BUAG.Winterfeiertage
 import AustrianLawLean.BUAG.Ueberbrueckungsgeld
 import AustrianLawLean.ASGG.Feststellung54
 import AustrianLawLean.ASGG.Sozialklage67
+import AustrianLawLean.ASVG.Bescheid367
 import AustrianLawLean.BMSVG.KassenZuweisung27a
 import AustrianLawLean.VwGVG.Vorverfahren
 import AustrianLawLean.SPG.Beschwerde
@@ -3152,11 +3153,13 @@ theorem ph_studienbeitrag_hinweis :
   decide +kernel
 
 /-- **Klage gegen den Bescheid der Sozialversicherung** (§ 67 ASGG), so wie der Hinweis auf der Seite: vier Wochen, bei Pension und
-    Pflegegeld drei Monate; ohne Bescheid nach sechs Monaten, in der Krankenversicherung nach drei. -/
+    Pflegegeld drei Monate; ohne Bescheid nach sechs Monaten, in der Krankenversicherung nach drei. Den Bescheid über die Anpassung gibt es nur auf Verlangen
+    bis zum Ende ihres Kalenderjahres (§ 367 Abs 3 ASVG). -/
 theorem sozialversicherung_klage :
     ASGG.Sozialklage67.klagefrist .sonstige = .wochen 4 ∧ ASGG.Sozialklage67.klagefrist .pension = .monate 3 ∧
     ASGG.Sozialklage67.klagefrist .pflegegeld = .monate 3 ∧ ASGG.Sozialklage67.wartezeitMonate false = 6 ∧
-    ASGG.Sozialklage67.wartezeitMonate true = 3 := by
+    ASGG.Sozialklage67.wartezeitMonate true = 3 ∧ ASVG.Bescheid367.bescheidUeberAnpassung (some 2027) (some 2027) = true ∧
+    ASVG.Bescheid367.bescheidUeberAnpassung (some 2028) (some 2027) = false := by
   decide
 
 /-- Grabstein nach dem Erlöschen: in Niederösterreich vier Monate ab der Kundmachung, in Vorarlberg drei Monate ab dem Erlöschen

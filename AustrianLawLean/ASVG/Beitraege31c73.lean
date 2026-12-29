@@ -1,5 +1,6 @@
 import AustrianLawLean.ASVG.RezeptgebuehrAufwertung
 import AustrianLawLean.ASVG.Beitragsgrundlage
+import AustrianLawLean.KAKuG.Kostenbeitrag
 
 /-!
 # Beiträge und Entgelte der Versicherten: e-card, Pensionsbeitrag, Spitalsbeitrag für Angehörige (§§ 31c, 73, 74, 447f ASVG)
@@ -39,7 +40,10 @@ Keine abgefragt.
 
 * Das Modell rechnet das Service-Entgelt nur für Kalenderjahre ab 2027, deren Fälligkeit (15. November 2026) in die gelesene Fassung
   fällt; für frühere Jahre `none`.
-* § 73: Die Rundung des Einbehalts ist nicht geregelt; das Ergebnis ist in Hundertsteln eines Cents.
+* § 73: Die Rundung des Einbehalts ist nicht geregelt; das Ergebnis ist in Tausendsteln eines Cents. Maßgebend ist der Hundertsatz am
+  Auszahlungstag.
+* § 31c Abs 2: Das Entgelt ist ‚vom Versicherten‘ zu zahlen; `serviceEntgelt` gilt nicht für Angehörige. § 810 Abs 4 (2026 kein Entgelt
+  für Pensionsbeziehende) liegt vor dem gerechneten Zeitraum.
 * § 447f Abs 7: Der Betrag je Tag (10 vH der Pflegegebührenersätze von 1996, jährlich angepasst) steht nicht im Gesetz und ist Eingabe.
 
 ## Mutation
@@ -176,8 +180,8 @@ inductive Befreiung where
   | versichert8Z1c
   deriving DecidableEq, Repr
 
-/-- § 31c Abs 2: Service-Entgelt in Cent für das Kalenderjahr; befreit (`befreiung` gesetzt) zahlt nichts. `none`, wenn für das Jahr
-    kein Betrag belegt ist (vor 2027 und nach 2027).
+/-- § 31c Abs 2: Service-Entgelt der versicherten Person in Cent für das Kalenderjahr; befreit (`befreiung` gesetzt) zahlt nichts.
+    `none`, wenn für das Jahr kein Betrag belegt ist (vor 2027 und nach 2027). Für 2026 sagt § 810 Abs 4: Pensionsbeziehende zahlen keines.
     @key 10008147/p31c/abs2/satz1
     @key 10008147/p31c/abs2/satz4
     @key 10008147/p31c/abs2/z1
@@ -291,32 +295,61 @@ inductive Aufenthalt where
     @key 10008147/p73/abs1/s1/satz2 -/
 def bemessung (pension kinderzuschuss bonus ausgleichszulage : Nat) : Nat := pension + kinderzuschuss + bonus + ausgleichszulage
 
-/-- § 73 Abs 1 und 3: Einbehalt von 6 % in Hundertsteln eines Cents von der Leistung samt Zuschüssen; nichts bei Waisenpensionen und
-    ohne Aufenthalt im Inland oder in einem Abkommensstaat. Für die vom Landesrecht bestimmte Höhe der Krankenfürsorge (§ 2
-    Abs 1 Z 2 B-KUVG) ist `none`.
+/-- § 73 Abs 1: Der Personenkreis. -/
+inductive Personenkreis where
+  /-- Z 1: §§ 8 Abs 1 Z 1 lit a, 572 Abs 4 oder 600 Abs 5 ASVG. -/
+  | asvg
+  /-- Z 2: § 1 Abs 1 Z 18 oder § 19 Abs 2 Z 2 B-KUVG; `krankenfuersorge`: nach § 2 Abs 1 Z 2 B-KUVG ausgenommen. -/
+  | bkuvg (krankenfuersorge : Bool)
+  /-- Keiner der beiden. -/
+  | anderer
+  deriving DecidableEq, Repr
+
+/-- Der Hundertsatz in Promille am Auszahlungstag: 5,1 % vom 1. Jänner 2020 bis 31. Mai 2025 (RIS `NOR40216116`), 6 % seit
+    1. Juni 2025 (`NOR40269463`); davor `none`. -/
+def einbehaltPromille (tag : Grundlagen.Datum) : Option Nat :=
+  if Grundlagen.Datum.lt tag ⟨2020, 1, 1⟩ then none
+  else if Grundlagen.Datum.lt tag ⟨2025, 6, 1⟩ then some 51
+  else some 60
+
+/-- § 73 Abs 1 und 3: Einbehalt in Tausendsteln eines Cents von der Leistung samt Zuschüssen am Auszahlungstag `tag`; nichts bei
+    Waisenpensionen und ohne Aufenthalt im Inland oder in einem Abkommensstaat. `none`: vor 2020, außerhalb des Personenkreises oder
+    für die vom Landesrecht bestimmte Höhe der Krankenfürsorge.
     @key 10008147/p73/abs1/satz1
     @key 10008147/p73/abs1/z1
     @key 10008147/p73/abs1/z2
     @key 10008147/p73/abs1/s1/satz1
     @key 10008147/p73/abs1/s1/satz3
     @key 10008147/p73/abs3 -/
-def einbehalt (l : Leistung) (bemessungCent : Nat) (a : Aufenthalt) (krankenfuersorge : Bool) : Option Nat :=
-  if l = .waisenpension then some 0
-  else
-    match a with
-    | .sonstwo => some 0
-    | .abkommensstaat true => some 0
-    | _ => if krankenfuersorge then none else some (bemessungCent * 6)
+def einbehalt (l : Leistung) (bemessungCent : Nat) (a : Aufenthalt) (kreis : Personenkreis) (tag : Grundlagen.Datum) : Option Nat :=
+  match einbehaltPromille tag with
+  | none => none
+  | some p =>
+    if l = .waisenpension then some 0
+    else
+      match a with
+      | .sonstwo => some 0
+      | .abkommensstaat true => some 0
+      | _ =>
+        match kreis with
+        | .asvg => some (bemessungCent * p)
+        | .bkuvg false => some (bemessungCent * p)
+        | _ => none
 
 theorem asvg_pension_beitrag :
-    einbehalt .pensionOderUebergangsgeld (bemessung 100000 2907 3000 20000) .inland false = some 755442 ∧
-    einbehalt .pensionOderUebergangsgeld 100000 (.abkommensstaat false) false = some 600000 ∧
-    einbehalt .waisenpension 100000 .inland false = some 0 ∧
-    einbehalt .pensionOderUebergangsgeld 100000 (.abkommensstaat true) false = some 0 ∧
-    einbehalt .pensionOderUebergangsgeld 100000 .inland true = none := by decide
+    einbehalt .pensionOderUebergangsgeld (bemessung 100000 2907 3000 20000) .inland .asvg ⟨2027, 1, 1⟩ = some 7554420 ∧
+    einbehalt .pensionOderUebergangsgeld 100000 (.abkommensstaat false) (.bkuvg false) ⟨2025, 6, 1⟩ = some 6000000 ∧
+    einbehalt .pensionOderUebergangsgeld 100000 .inland .asvg ⟨2025, 5, 31⟩ = some 5100000 ∧
+    einbehalt .pensionOderUebergangsgeld 100000 .inland .asvg ⟨2020, 1, 1⟩ = some 5100000 ∧
+    einbehalt .pensionOderUebergangsgeld 100000 .inland .asvg ⟨2019, 12, 31⟩ = none ∧
+    einbehalt .waisenpension 100000 .inland .asvg ⟨2027, 1, 1⟩ = some 0 ∧
+    einbehalt .pensionOderUebergangsgeld 100000 (.abkommensstaat true) .asvg ⟨2027, 1, 1⟩ = some 0 ∧
+    einbehalt .pensionOderUebergangsgeld 100000 .inland (.bkuvg true) ⟨2027, 1, 1⟩ = none ∧
+    einbehalt .pensionOderUebergangsgeld 100000 .inland .anderer ⟨2027, 1, 1⟩ = none := by decide
 
 /-- Befund: Ohne ständigen Aufenthalt im Inland und ohne Übereinkommen wird nichts einbehalten. -/
-theorem asvg_pension_ohne_abkommen (l : Leistung) (b : Nat) (kf : Bool) : einbehalt l b .sonstwo kf = some 0 := by
+theorem asvg_pension_ohne_abkommen (l : Leistung) (b : Nat) (k : Personenkreis) :
+    einbehalt l b .sonstwo k ⟨2027, 1, 1⟩ = some 0 := by
   cases l <;> rfl
 
 /-! ## § 74: Beiträge mit Satzung in der Unfallversicherung -/
@@ -335,8 +368,12 @@ theorem asvg_grundlage_74 :
 inductive Teilversicherte where
   /-- Z 1: selbständig erwerbstätig nach lit a. -/
   | selbstaendig
-  /-- Z 2: Teilnehmer und Lehrende von Lehrgängen, Volontäre, Rehabilitationsaufenthalte (lit c). -/
-  | lehrgangVolontaerReha
+  /-- Z 2: Teilnehmer und Lehrende beruflicher Ausbildungslehrgänge (lit c). -/
+  | lehrgang
+  /-- Z 2: Volontäre (lit c). -/
+  | volontaer
+  /-- Z 2: in einer Einrichtung der medizinischen Rehabilitation oder Gesundheitsvorsorge Untergebrachte (lit c). -/
+  | rehaEinrichtung
   /-- Z 3: Versicherungsvertreter, Senioren- und Behindertenvertreter (lit e). -/
   | versicherungsvertreter
   /-- Z 4: Organe der beruflichen Vertretungen (lit g). -/
@@ -350,7 +387,8 @@ inductive Teilversicherte where
 /-- Wer den Beitrag zur Gänze trägt. -/
 inductive Traeger where
   | versicherter
-  | veranstalterOderBetriebOderEinrichtung
+  | lehrgangsveranstalter
+  | betriebsinhaber
   | versicherungstraeger
   | interessenvertretung
   | bund
@@ -366,14 +404,17 @@ inductive Traeger where
     @key 10008147/p74/abs3/z6 -/
 def beitragstraeger : Teilversicherte → Traeger
   | .selbstaendig => .versicherter
-  | .lehrgangVolontaerReha => .veranstalterOderBetriebOderEinrichtung
+  | .lehrgang => .lehrgangsveranstalter
+  | .volontaer => .betriebsinhaber
+  | .rehaEinrichtung => .einrichtungstraeger
   | .versicherungsvertreter => .versicherungstraeger
   | .organeInteressenvertretung => .interessenvertretung
   | .litJ => .bund
   | .beschaeftigungstherapie => .einrichtungstraeger
 
 theorem asvg_beitragstraeger_74 :
-    beitragstraeger .selbstaendig = .versicherter ∧ beitragstraeger .lehrgangVolontaerReha = .veranstalterOderBetriebOderEinrichtung ∧
+    beitragstraeger .selbstaendig = .versicherter ∧ beitragstraeger .lehrgang = .lehrgangsveranstalter ∧
+    beitragstraeger .volontaer = .betriebsinhaber ∧ beitragstraeger .rehaEinrichtung = .einrichtungstraeger ∧
     beitragstraeger .versicherungsvertreter = .versicherungstraeger ∧
     beitragstraeger .organeInteressenvertretung = .interessenvertretung ∧ beitragstraeger .litJ = .bund ∧
     beitragstraeger .beschaeftigungstherapie = .einrichtungstraeger := by decide
@@ -402,7 +443,7 @@ structure Aufnahme where
     @key 10008147/p447f/abs7/z4 -/
 def beitragstage (a : Aufnahme) (schonTage tage : Nat) : Nat :=
   if a.angehoerigerOderBsvg && !a.ambulant && !a.mutterschaft && !a.organspende && decide (18 ≤ a.alter) then
-    min tage (28 - schonTage)
+    KAKuG.Kostenbeitrag.einhebbareTage tage schonTage
   else 0
 
 /-- § 447f Abs 7: Beitrag in Cent: beitragspflichtige Tage mal Tagessatz (Eingabe, auf volle 10 Cent gerundet). -/

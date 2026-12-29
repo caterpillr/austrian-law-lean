@@ -128,22 +128,49 @@ def anspruch (pension netto unterhalt richtsatz : Nat) (aufenthaltImInland : Wer
   if richtsatz ≤ pension + netto + unterhalt + partnerAnzurechnen partner then nein
   else Wertung.und aufenthaltImInland (anspruchHier partner)
 
-/-- § 292 Abs 1 mit §§ 292 Abs 3 und 4 und 293: Anspruch aus Pensionsart, Kinderzahl und den einzelnen Einkunftsposten; `none` für
+/-- Die Art der Pension für den Richtsatz; ob Paar oder allein, folgt aus dem Haushaltspartner. -/
+inductive Antragspension where
+  | eigene
+  /-- Witwen-, Witwerpension oder Pension nach § 259. -/
+  | witwe
+  | waise (ab24 vollwaise : Bool)
+  deriving DecidableEq, Repr
+
+/-- § 293 Abs 1 lit a sublit aa: Den Familienrichtsatz gibt es nur mit Ehegatten oder eingetragenem Partner im gemeinsamen Haushalt,
+    der sich rechtmäßig im Inland aufhält.
+    @key 10008147/p293/abs1/lita -/
+def pensionsart : Antragspension → Haushaltspartner → Richtsatz293.Pensionsart
+  | .eigene, .imHaushalt true _ _ _ => .eigene true
+  | .eigene, _ => .eigene false
+  | .witwe, _ => .witwe
+  | .waise a v, _ => .waise a v
+
+/-- § 292 Abs 1 mit §§ 292 Abs 3 und 4 und 293: Anspruch aus Pension, Kinderzahl und den einzelnen Einkunftsposten; `none` für
     Jahre ohne belegte Beträge. -/
-def anspruchMitRichtsatz (jahr : Nat) (art : Richtsatz293.Pensionsart) (kinder pension : Nat)
+def anspruchMitRichtsatz (jahr : Nat) (art : Antragspension) (kinder pension : Nat)
     (posten : List Nettoeinkommen292.Posten) (verluste abzuege unterhalt : Nat) (aufenthaltImInland : Wertung)
     (partner : Haushaltspartner) : Option Wertung :=
-  match Richtsatz293.richtsatz jahr art kinder, Nettoeinkommen292.nettoeinkommen jahr posten verluste abzuege with
+  match Richtsatz293.richtsatz jahr (pensionsart art partner) kinder,
+      Nettoeinkommen292.nettoeinkommen jahr posten verluste abzuege with
   | some r, some n => some (anspruch pension n unterhalt r aufenthaltImInland partner)
   | _, _ => none
+
+/-- Befund: Allein lebend gilt bei 1 500 Euro Pension 2027 der Einzelrichtsatz (keine Zulage); mit einem Partner im Haushalt ohne
+    eigenes Einkommen der Familienrichtsatz. Hält sich der Partner nicht rechtmäßig im Inland auf, bleibt es beim Einzelrichtsatz. -/
+theorem asvg_familienrichtsatz_braucht_partner :
+    anspruchMitRichtsatz 2027 .eigene 0 150000 [] 0 0 0 ja .keiner = some nein ∧
+    anspruchMitRichtsatz 2027 .eigene 0 150000 [] 0 0 0 ja (.imHaushalt true (some 0) 24700 .keine) = some ja ∧
+    anspruchMitRichtsatz 2027 .eigene 0 150000 [] 0 0 0 ja (.imHaushalt false (some 0) 24700 .keine) = some nein ∧
+    anspruchMitRichtsatz 2027 .witwe 0 150000 [] 0 0 0 ja (.imHaushalt true (some 0) 24700 .keine) = some nein ∧
+    anspruchMitRichtsatz 2027 (.waise false false) 0 40000 [] 0 0 0 ja .keiner = some ja := by decide
 
 /-- Befund: 2027 bekommt eine alleinstehende Person mit 900 Euro Pension, Pflegegeld und 300 Euro Miete die Zulage, mit 500 Euro
     Miete nicht mehr; ein Kind hebt die Grenze um 208,54 Euro. -/
 theorem asvg_ausgleichszulage_mit_richtsatz :
-    anspruchMitRichtsatz 2027 (.eigene false) 0 90000 [⟨.sonstige, 30000⟩, ⟨.koerperlich, 60000⟩] 0 0 0 ja .keiner = some ja ∧
-    anspruchMitRichtsatz 2027 (.eigene false) 0 90000 [⟨.sonstige, 50000⟩] 0 0 0 ja .keiner = some nein ∧
-    anspruchMitRichtsatz 2027 (.eigene false) 1 90000 [⟨.sonstige, 50000⟩] 0 0 0 ja .keiner = some ja ∧
-    anspruchMitRichtsatz 2028 (.eigene false) 0 90000 [] 0 0 0 ja .keiner = none := by decide
+    anspruchMitRichtsatz 2027 .eigene 0 90000 [⟨.sonstige, 30000⟩, ⟨.koerperlich, 60000⟩] 0 0 0 ja .keiner = some ja ∧
+    anspruchMitRichtsatz 2027 .eigene 0 90000 [⟨.sonstige, 50000⟩] 0 0 0 ja .keiner = some nein ∧
+    anspruchMitRichtsatz 2027 .eigene 1 90000 [⟨.sonstige, 50000⟩] 0 0 0 ja .keiner = some ja ∧
+    anspruchMitRichtsatz 2028 .eigene 0 90000 [] 0 0 0 ja .keiner = none := by decide
 
 /-- Befund: Ob ein längerer Auslandsaufenthalt den gewöhnlichen Aufenthalt beendet, bleibt offen; ohne rechtmäßigen, gewöhnlichen
     Aufenthalt gibt es nie eine Ausgleichszulage. -/
