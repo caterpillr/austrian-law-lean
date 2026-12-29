@@ -54,7 +54,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Gelesen: §§ 69 und 69a, Art 4 Z 2 BGBl. Nr. 623/1994, Art 6 BGBl. I Nr. 71/2014, Art 17 §§ 20 und 21 BGBl. I Nr. 111/2007, § 2 der Verordnung
 BGBl. II Nr. 430/2023. Die Beträge gelten für Tätigkeiten ab dem 1. 1. 2024, § 25 Abs 1a für Aufträge ab dem 1. 1. 2008, die Viertelkürzung für
-Aufträge ab dem 1. 1. 2015, Die Befreiung von der Warnpflicht durch das Gericht gibt es nur für Aufträge bis 31. 12. 2014. §§ 34 und 37 Abs 1 in der Fassung ab 1. 1. 2008 bzw. 1. 1. 1995; davor `none` bzw. `nichtModelliert`. Die Warnpflicht
+Aufträge ab dem 1. 1. 2015. Die Befreiung von der Warnpflicht durch das Gericht gibt es nur für Aufträge bis 31. 12. 2014. §§ 34 und 37 Abs 1 in der Fassung ab 1. 1. 2008 bzw. 1. 1. 1995; davor `none` bzw. `nichtModelliert`. Die Warnpflicht
 ist keine Frist mit Ablauf: Die Unterbrechungen des Frühjahrs 2020 (COVID-19) berühren sie nicht.
 
 ## Rechtsprechung
@@ -63,7 +63,7 @@ Abgefragt am 29. 12. 2026 (`ris.py judikatur "GebAG §25"`: beim VwGH 22 Treffer
 ersten zehn gelesen).
 
 * RW0000967 (OLG Wien 10Rs13/20k) und RL0000180 (OLG Linz 12Rs31/17s): Wird das Gutachten elektronisch übermittelt, sind Ausfertigungen nicht zu
-  ersetzen; in `schreibkosten` sind dann keine Zeichen für Ausfertigungen einzugeben.
+  ersetzen (RL0000180 erging zur früheren Fassung des § 31 Abs 1 Z 3); in `schreibkosten` sind dann keine Zeichen für Ausfertigungen einzugeben.
 * RS0059145 (OGH 15Os75/03 u. a.): Die Zeitversäumnisse eines Sachverständigen in einer Rechtssache innerhalb eines Tages werden zusammengerechnet und
   erst dann auf begonnene Stunden aufgerundet; die Eingabe von `zeitversaeumnis` ist diese Tagessumme.
 * VwGH Ra 2021/16/0075 (29. 6. 2022, `ECLI:AT:VWGH:2022:RA2021160075.L01`): »Es kommt nach § 25 Abs. 1a GebAG 1975 zunächst auf die Höhe eines
@@ -103,6 +103,8 @@ OLG Graz RG0000084: Die Kürzung setzt voraus, dass nach einer (allenfalls auch 
 
 ## Nicht modelliert
 
+* RWZ0000200 (LG für ZRS Wien 46R118/16t): keine Warnpflicht bei der Schätzung im Zwangsversteigerungsverfahren, wenn die betreibende Partei
+  Verfahrenshilfe genießt; `warnpflicht` kennt diese Ausnahme nicht.
 * Die Tarife der §§ 43 bis 51 (ärztliche, anthropologische und andere Leistungen) und die Vorschüsse (§ 26).
 * Die Reise- und Aufenthaltskosten (§§ 27 bis 29, sinngemäß nach den Zeugenbestimmungen, `AustrianLawLean.GebAG.Zeuge`), die Hilfskräfte (§ 30)
   und die Kosten nach § 31 Abs 1 Z 1, 2, 4, 5 (Ersatz der tatsächlichen Kosten) und Z 6 (Umsatzsteuer).
@@ -159,6 +161,8 @@ structure Warnlage where
   hinweis : Hinweis
   /-- Hat das Gericht beim Auftrag von der Warnpflicht befreit? Wirkt nur für Aufträge vor dem 1. 1. 2015. -/
   befreit : Bool
+  /-- Entfällt der Betrag über dem Richtwert auf unaufschiebbare Tätigkeiten, die vor der Warnung begonnen wurden (Satz 3)? -/
+  dringend : Bool
   deriving Repr
 
 /-- **Der Richtwert** (Reihenfolge nach VwGH Ra 2021/16/0075): Vorschuss, sonst Streitwert, sonst 2 000 bzw. 4 000 Euro. -/
@@ -188,7 +192,7 @@ def warnpflicht (l : Warnlage) (gebuehrCent : Nat) : Warnergebnis :=
     | .rechtzeitig n => if gebuehrCent ≤ n then .voll else .offen
     | .keiner => .hoechstens (richtwert l)
     | .ohneBetrag => .hoechstens (richtwert l)
-    | .verspaetet false => .hoechstens (richtwert l)
+    | .verspaetet false => if l.dringend then .offen else .hoechstens (richtwert l)
     | .verspaetet true => .offen
 
 /-- **Bis zum Richtwert einschließlich** braucht es keinen Hinweis. -/
@@ -210,7 +214,7 @@ theorem verspaetet_mit_auftrag_offen (l : Warnlage) (g : Nat) (ha : inkraftWarnp
   rw [ite_eq_right (Nat.not_lt.mpr ha), ite_eq_right (show ¬(g ≤ richtwert l ∨ (l.auftrag < inkraftViertel ∧ l.befreit = true)) by rw [hb]; simp; omega), k]
 
 /-- Landesgericht ohne Vorschuss und Streitwert: 4 000 Euro, Grenze auf den Cent. -/
-def beispielLandesgericht : Warnlage := ⟨none, none, true, tagNr 2026 3 1, .keiner, false⟩
+def beispielLandesgericht : Warnlage := ⟨none, none, true, tagNr 2026 3 1, .keiner, false, false⟩
 
 example : warnpflicht beispielLandesgericht 400000 = .voll ∧ warnpflicht beispielLandesgericht 400001 = .hoechstens 400000 ∧
     warnpflicht { beispielLandesgericht with landesgerichtOderErmittlung := false } 200001 = .hoechstens 200000 ∧
@@ -220,6 +224,7 @@ example : warnpflicht beispielLandesgericht 400000 = .voll ∧ warnpflicht beisp
     warnpflicht { beispielLandesgericht with hinweis := .rechtzeitig 600000 } 600001 = .offen ∧
     warnpflicht { beispielLandesgericht with hinweis := .ohneBetrag } 400001 = .hoechstens 400000 ∧
     warnpflicht { beispielLandesgericht with hinweis := .verspaetet false } 400001 = .hoechstens 400000 ∧
+    warnpflicht { beispielLandesgericht with hinweis := .verspaetet false, dringend := true } 400001 = .offen ∧
     warnpflicht { beispielLandesgericht with hinweis := .verspaetet true } 400001 = .offen ∧
     warnpflicht { beispielLandesgericht with auftrag := tagNr 2007 12 31 } 100 = .nichtModelliert ∧
     warnpflicht { beispielLandesgericht with auftrag := tagNr 2014 12 31, befreit := true } 400001 = .voll ∧
@@ -283,7 +288,7 @@ def zeitversaeumnis (beginn : Tag) (muehewaltungAnspruch nachtVergeben : Bool) (
   else some (Zeuge.begonneneStunden (minutenAusserNacht + (if nachtVergeben then 0 else minutenNacht)) * 3290)
 
 /-- **§ 32 Abs 3:** Bei `faelle` Verhandlungen an einem Tag in Zusammenhang wird die versäumte Zeit zu gleichen Teilen aufgeteilt; je Fall zählt
-    die begonnene Stunde. -/
+    die begonnene Stunde (**Lesart**: erst teilen, dann je Fall aufrunden). -/
 def stundenJeFall (gesamtMinuten faelle : Nat) : Option Nat :=
   if faelle = 0 then none else some ((gesamtMinuten + (60 * faelle - 1)) / (60 * faelle))
 
@@ -359,33 +364,46 @@ def rahmen : Qualifikation → Nat × Nat
   | .hoeherSchule => (7250, 14500)
   | .universitaet => (11600, 21750)
 
-/-- **§ 34 Abs 1 und 3:** Ist ein Stundensatz zulässig? `nein` unter dem Mindestsatz; im Rahmen `ja`; außerhalb des Rahmens nur, soweit anderes
-    nachgewiesen ist (`offen`), sonst `nein`. `none` vor 2024. Die Bemessung im Rahmen bleibt richterliches Ermessen. -/
-def satzZulaessig (beginn : Tag) (q : Qualifikation) (nachweisAnderes : Bool) (satzCent : Nat) : Option Wertung :=
+/-- **§ 34 Abs 1 bis 3:** Ist ein Stundensatz zulässig? `abschlag`: In einem Tarifverfahren wird eine nicht tarifierte Leistung nach Abs 1 bemessen
+    und um 20 vH gekürzt (Abs 2 Satz 2; VwGH 2012/03/0061). Ohne Abschlag: `nein` unter dem Mindestsatz; im Rahmen `ja`; außerhalb nur mit Nachweis
+    (`offen`), sonst `nein`. Mit Abschlag gelten Rahmen und Mindestsatz zu 80 vH; ob der Abschlag unter 29 Euro führen darf, ist **offen**.
+    `none` vor 2024. Die Bemessung im Rahmen bleibt richterliches Ermessen. -/
+def satzZulaessig (beginn : Tag) (q : Qualifikation) (abschlag nachweisAnderes : Bool) (satzCent : Nat) : Option Wertung :=
   if beginn < inkraftBetraege then none
+  else if abschlag then
+    if satzCent * 5 < 2900 * 4 then some .nein
+    else if satzCent < 2900 then some .offen
+    else if (rahmen q).1 * 4 ≤ satzCent * 5 ∧ satzCent * 5 ≤ (rahmen q).2 * 4 then some .ja
+    else if nachweisAnderes then some .offen else some .nein
   else if satzCent < 2900 then some .nein
   else if (rahmen q).1 ≤ satzCent ∧ satzCent ≤ (rahmen q).2 then some .ja
   else if nachweisAnderes then some .offen else some .nein
 
-/-- **Der Mindestsatz gilt immer:** Auch mit Nachweis ist ein Satz unter 29 Euro unzulässig. -/
+/-- **Ohne Abschlag** ist auch mit Nachweis ein Satz unter 29 Euro unzulässig. -/
 theorem mindestsatz (t : Tag) (h : inkraftBetraege ≤ t) (q : Qualifikation) (n : Bool) (s : Nat) (hs : s < 2900) :
-    satzZulaessig t q n s = some .nein := by
+    satzZulaessig t q false n s = some .nein := by
   unfold satzZulaessig
-  rw [ite_eq_right (Nat.not_lt.mpr h), ite_eq_left hs]
+  rw [ite_eq_right (Nat.not_lt.mpr h), ite_eq_right (by decide), ite_eq_left hs]
+
+example : satzZulaessig (tagNr 2026 1 1) .universitaet true false 9280 = some .ja ∧
+    satzZulaessig (tagNr 2026 1 1) .universitaet true false 17401 = some .nein ∧
+    satzZulaessig (tagNr 2026 1 1) .universitaet true true 17401 = some .offen ∧
+    satzZulaessig (tagNr 2026 1 1) .keineQualifizierte true false 2320 = some .offen ∧
+    satzZulaessig (tagNr 2026 1 1) .keineQualifizierte true true 2319 = some .nein := by decide
 
 /-- Die Rahmen überlappen sich nicht rückwärts: Die höhere Stufe beginnt und endet höher. -/
 theorem rahmen_steigt : (rahmen .keineQualifizierte).1 < (rahmen .hoeherSchule).1 ∧
     (rahmen .hoeherSchule).1 < (rahmen .universitaet).1 ∧ (rahmen .keineQualifizierte).2 < (rahmen .hoeherSchule).2 ∧
     (rahmen .hoeherSchule).2 < (rahmen .universitaet).2 := by decide
 
-example : satzZulaessig (tagNr 2026 1 1) .universitaet false 11600 = some .ja ∧
-    satzZulaessig (tagNr 2026 1 1) .universitaet false 21750 = some .ja ∧
-    satzZulaessig (tagNr 2026 1 1) .universitaet false 21751 = some .nein ∧
-    satzZulaessig (tagNr 2026 1 1) .universitaet true 21751 = some .offen ∧
-    satzZulaessig (tagNr 2026 1 1) .universitaet false 11599 = some .nein ∧
-    satzZulaessig (tagNr 2026 1 1) .keineQualifizierte false 2900 = some .ja ∧
-    satzZulaessig (tagNr 2026 1 1) .keineQualifizierte false 2899 = some .nein ∧
-    satzZulaessig (tagNr 2023 12 31) .universitaet false 12000 = none := by decide
+example : satzZulaessig (tagNr 2026 1 1) .universitaet false false 11600 = some .ja ∧
+    satzZulaessig (tagNr 2026 1 1) .universitaet false false 21750 = some .ja ∧
+    satzZulaessig (tagNr 2026 1 1) .universitaet false false 21751 = some .nein ∧
+    satzZulaessig (tagNr 2026 1 1) .universitaet false true 21751 = some .offen ∧
+    satzZulaessig (tagNr 2026 1 1) .universitaet false false 11599 = some .nein ∧
+    satzZulaessig (tagNr 2026 1 1) .keineQualifizierte false false 2900 = some .ja ∧
+    satzZulaessig (tagNr 2026 1 1) .keineQualifizierte false false 2899 = some .nein ∧
+    satzZulaessig (tagNr 2023 12 31) .universitaet false false 12000 = none := by decide
 
 /-! ## § 35: Teilnahme an der Verhandlung und § 36: Aktenstudium -/
 
@@ -449,6 +467,14 @@ theorem saetze_aus_verordnung :
     Zeuge.aufgewertet (Zeuge.aufgewertet 1940 17) 45 = 3290 ∧ Zeuge.aufgewertet (Zeuge.aufgewertet 2890 17) 45 = 4900 ∧
     Zeuge.aufgewertet (Zeuge.aufgewertet 4490 17) 45 = 7610 ∧ Zeuge.aufgewertet (Zeuge.aufgewertet 3200 17) 45 = 5420 ∧
     Zeuge.aufgewertet (Zeuge.aufgewertet 650 17) 45 = 1100 ∧ Zeuge.aufgewertet (Zeuge.aufgewertet 3840 17) 45 = 6510 ∧
-    Zeuge.aufgewertet (Zeuge.aufgewertet 3390 17) 45 = 5760 := by decide
+    Zeuge.aufgewertet (Zeuge.aufgewertet 3390 17) 45 = 5760 ∧
+    rahmen .keineQualifizierte = (Zeuge.aufgewertet 2000 45, Zeuge.aufgewertet 6000 45) ∧
+    rahmen .hoeherSchule = (Zeuge.aufgewertet 5000 45, Zeuge.aufgewertet 10000 45) ∧
+    rahmen .universitaet = (Zeuge.aufgewertet 8000 45, Zeuge.aufgewertet 15000 45) ∧
+    teilnahmeSatz (tagNr 2026 1 1) .universitaet false = some (Zeuge.aufgewertet (Zeuge.aufgewertet 2890 17) 45) ∧
+    teilnahmeSatz (tagNr 2026 1 1) .universitaet true = some (Zeuge.aufgewertet (Zeuge.aufgewertet 4490 17) 45) ∧
+    teilnahmeSatz (tagNr 2026 1 1) .keineQualifizierte false = some (Zeuge.aufgewertet (Zeuge.aufgewertet 1940 17) 45) ∧
+    teilnahmeSatz (tagNr 2026 1 1) .keineQualifizierte true = some (Zeuge.aufgewertet (Zeuge.aufgewertet 3200 17) 45) ∧
+    aktenstudium (tagNr 2026 1 1) 1 = some (Zeuge.aufgewertet (Zeuge.aufgewertet 650 17) 45, Zeuge.aufgewertet (Zeuge.aufgewertet 3840 17) 45) := by decide
 
 end AustrianLawLean.GebAG.Sachverstaendige
