@@ -17,6 +17,8 @@ Zitate:
 * **§ 101 Abs 1:** „Auch ist es untersagt, Jungwild zu berühren oder aufzunehmen oder Wild durch Aufstöbern, Fotografieren, Verwenden
   von Blitzlicht oder sonstigen Lichtquellen, Filmen, Lärmen oder ähnliche Handlungen zu stören.“
 * **§ 101 Abs 2:** „unverzüglich davon Mitteilung zu machen“
+* **§ 101 Abs 5:** „Zum Schutze des Eigentums ist den Besitzerinnen und Besitzern von Häusern, Gehöften und dazugehörenden Höfen und
+  Hausgärten gestattet“
 * **§ 101 Abs 4:** „Kommt die oder der Jagdausübungsberechtigte dieser Aufforderung innerhalb von 48 Stunden nicht nach“
 * **§ 101 Abs 6:** „Das Füttern und Kirren von Wild jedweder Art sowie das Betreten von Hochständen, Ansitzen, Futterstellen und
   Kirrstellen ist jagdfremden Personen verboten.“
@@ -36,7 +38,7 @@ Volltext ‚Jagdgebiet durchstreifen Burgenland‘ 0 Treffer). Das belegt nicht,
 * **Spazieren ist nicht verboten (`ohne_geraet_nicht_verboten`):** § 100 Abs 1 verbietet das Durchstreifen abseits der Wege nur mit
   Gewehr, Fallen oder Fanggeräten. Jagdfremde dürfen dabei das Wild weder verfolgen noch beunruhigen (§ 101 Abs 1). Ohne solche Geräte ergibt sich ein
   Betretungsverbot erst aus einer Sperre (§ 96), einer Treib-, Riegel- oder
-  Drückjagd (§ 100 Abs 3) oder aus anderen Vorschriften.
+  Drückjagd (§ 100 Abs 3) oder aus anderen Vorschriften. Eine Verordnung gegen Wildkrankheiten kann Ausnahmen von § 100 Abs 1 anordnen (§ 94 Abs 2).
 * **Hase in der Baumschule (`baumschule_erst_nach_48_stunden`):** Selbst erlegen darf die Besitzerin oder der Besitzer erst, wenn die
   Frist von 48 Stunden nach der Aufforderung abgelaufen ist.
 * **Treibjagd in der Strafbestimmung:** § 100 Abs 3 nennt Treib-, Riegel- und Drückjagden, § 162 Abs 3 Z 11 nur Riegel- und
@@ -51,7 +53,9 @@ des § 162. Die Formen `…Am` geben für frühere Tage `none`.
 ## Nicht modelliert
 
 * § 96 Abs 1, 3 und 4 (Voraussetzungen und Kundmachung der Sperre; ob sie besteht, ist Eingabe), § 100 Abs 2 (Abnahme der Geräte),
-  die Pflicht, die Jagd nicht zu stören (§ 100 Abs 3), die Hinweistafeln und das Platzverbot nach § 100 Abs 3, § 101 Abs 3 (Fasanerien) und Abs 7 (Fischerei), § 97.
+  die Pflicht, die Jagd nicht zu stören, und die Pflicht, die Jagdausübungsberechtigten rechtzeitig vom Aufenthalt zur land-
+  oder forstwirtschaftlichen Arbeit in Kenntnis zu setzen (§ 100 Abs 3), die Meldepflicht für in Besitz gelangtes Wild (§ 101
+  Abs 2), Ausnahmen durch Verordnung oder Bescheid gegen Wildkrankheiten (§ 94 Abs 2 und 3), die Hinweistafeln und das Platzverbot nach § 100 Abs 3, § 101 Abs 3 (Fasanerien) und Abs 7 (Fischerei), § 97.
 * Ob Straßen oder Wege vorliegen, ist Eingabe. Andere Betretungsregeln (Forstgesetz, Naturschutz, Privatrecht des Grundeigentums).
 * Die Tötung wildernder Hunde und streunender Katzen nach § 70 Abs 3 bis 5 steht in `Jagdschutz`.
 * Verschulden, Rechtfertigung, Strafbemessung, Verjährung.
@@ -112,7 +116,8 @@ structure BeiJagd where
   aufWeg : Bool
   /-- Allen Verkehrsteilnehmern ist die Benützung der Straße durch Verordnung nach § 43 Abs 1 lit b StVO untersagt. -/
   strassenverbot : Bool
-  /-- Zur Verrichtung land- oder forstwirtschaftlicher Arbeit dort. -/
+  /-- Zur Verrichtung land- oder forstwirtschaftlicher Arbeit dort (die Verständigung der Jagdausübungsberechtigten nach § 100
+      Abs 3 wird nicht geprüft). -/
   lufwArbeit : Bool
 
 /-- § 100 Abs 3: Ist der Aufenthalt während der Jagd verboten? Auf Wegen bei einem Straßenverbot offen: Das Verbot „kann“ sie
@@ -195,12 +200,13 @@ inductive Tier where
   deriving DecidableEq, Repr
 
 /-- § 101 Abs 5: Darf die Besitzerin oder der Besitzer eines Hauses oder Gehöfts das Tier in Hof oder Hausgarten fangen und töten?
-    Für die Greif- und Rabenvögel gelten die Voraussetzungen des § 78 Abs 4 und 5 (Eingabe). `nein` heißt nur: nicht nach Abs 5. -/
-def imHofErlaubt (besitzer imHofOderGarten : Bool) (t : Tier) (voraussetzungen78 : Wertung) : Wertung :=
+    `zumSchutz`: Es geschieht zum Schutz des Eigentums. Für die Greif- und Rabenvögel gelten außerdem die Voraussetzungen des § 78
+    Abs 4 und 5 (Eingabe). `nein` heißt nur: nicht nach Abs 5. -/
+def imHofErlaubt (besitzer imHofOderGarten : Bool) (t : Tier) (zumSchutz voraussetzungen78 : Wertung) : Wertung :=
   if !(besitzer && imHofOderGarten) then .nein
   else match t with
-    | .fuchsSteinmarderIltisWiesel => .ja
-    | .habichtBussardSperberElsterAaskraehe => voraussetzungen78
+    | .fuchsSteinmarderIltisWiesel => zumSchutz
+    | .habichtBussardSperberElsterAaskraehe => Wertung.und zumSchutz voraussetzungen78
     | .anderes => .nein
 
 /-- § 162 Abs 1 Z 13: Strafrahmen in Euro `(mindest, höchst)` für das unbefugte Durchstreifen mit Gerät. -/
@@ -257,9 +263,12 @@ example : selbstErlegen ⟨true, true, true, some 2881, false⟩ = true ∧ selb
     selbstErlegen ⟨true, true, false, some 5000, false⟩ = false ∧ selbstErlegen ⟨false, true, true, some 5000, false⟩ = false ∧
     selbstErlegen ⟨true, false, true, some 5000, false⟩ = false := by decide
 
-example : imHofErlaubt true true .fuchsSteinmarderIltisWiesel .nein = .ja ∧
-    imHofErlaubt true true .habichtBussardSperberElsterAaskraehe .offen = .offen ∧
-    imHofErlaubt true true .anderes .ja = .nein ∧ imHofErlaubt true false .fuchsSteinmarderIltisWiesel .ja = .nein := by decide
+example : imHofErlaubt true true .fuchsSteinmarderIltisWiesel .ja .nein = .ja ∧
+    imHofErlaubt true true .fuchsSteinmarderIltisWiesel .nein .ja = .nein ∧
+    imHofErlaubt true true .fuchsSteinmarderIltisWiesel .offen .ja = .offen ∧
+    imHofErlaubt true true .habichtBussardSperberElsterAaskraehe .ja .offen = .offen ∧
+    imHofErlaubt true true .habichtBussardSperberElsterAaskraehe .ja .ja = .ja ∧
+    imHofErlaubt true true .anderes .ja .ja = .nein ∧ imHofErlaubt true false .fuchsSteinmarderIltisWiesel .ja .ja = .nein := by decide
 
 example : durchstreifenVerbotenAm ⟨2017, 4, 30⟩ ⟨false, true, false, false⟩ = none ∧
     durchstreifenVerbotenAm ⟨2017, 5, 1⟩ ⟨false, true, false, false⟩ = some true := by decide

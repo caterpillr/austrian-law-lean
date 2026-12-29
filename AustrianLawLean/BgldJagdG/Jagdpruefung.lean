@@ -34,6 +34,8 @@ belegt nicht, dass es keine gibt.
 
 ## Lesarten
 
+* § 63 Abs 1 Z 2 verweist auf die Verweigerungsgründe des § 64. Z 1 dieses Absatzes (es fehlen die Voraussetzungen des § 61) wird
+  bei der Zulassung zur Prüfung nicht angewandt, weil § 61 die Prüfung selbst voraussetzt und erst für die Karte gilt.
 * „frühestens nach drei Monaten“: Am Tag, der dem letzten Prüfungstag drei Monate später entspricht, läuft die Frist noch
   (Zählweise wie bei Monatsfristen), dort also `nein`.
 
@@ -110,9 +112,9 @@ def fristEnde (k : Fristkalender) (d : Datum) (n : Nat) : Datum × Ende :=
   (t, Regel.avg33.ende k t.toTag)
 
 /-- § 63 Abs 8 letzter Satz: Ist eine Wiederholung am Tag `termin` zulässig (höchstens dreimal, frühestens nach drei Monaten)?
-    `none`: Der Termin liegt nicht nach der letzten Prüfung; `offen`: Prüfung vor dem Jahr 2000. -/
+    `none`: kein Kalendertag, ein Termin vor `geltungAb` oder nicht nach der letzten Prüfung; `offen`: Prüfung vor dem Jahr 2000. -/
 def wiederholung (k : Fristkalender) (v : Vorpruefung) (termin : Datum) : Option Wertung :=
-  if Datum.le termin v.tag then none
+  if !termin.gueltig || !v.tag.gueltig || !Datum.le geltungAb termin || Datum.le termin v.tag then none
   else if 3 ≤ v.wiederholungen then some .nein
   else if !zaehlbar v.tag then some .offen
   else
@@ -124,7 +126,7 @@ def wiederholung (k : Fristkalender) (v : Vorpruefung) (termin : Datum) : Option
     Frist, wenn nur dieser Teil nicht entsprochen hat; danach `offen` (der Text schweigt); `nein`, wenn der mündliche Teil nicht
     entsprochen hat (voller Stoff). -/
 def nurPraktischerTeil (v : Vorpruefung) (termin : Datum) : Option Wertung :=
-  if Datum.le termin v.tag then none
+  if !termin.gueltig || !v.tag.gueltig || !Datum.le geltungAb termin || Datum.le termin v.tag then none
   else if !v.nurPraktisch then some .nein
   else if Datum.le termin (Datum.plusMonate v.tag 12) ||
       (match v.verlaengertBis with | some b => Datum.le termin b | none => false) then some .ja
@@ -182,6 +184,10 @@ example : nurPraktischerTeil musterVorpruefung ⟨2028, 3, 15⟩ = some .ja ∧
     nurPraktischerTeil musterVorpruefung ⟨2028, 3, 16⟩ = some .offen ∧
     nurPraktischerTeil { musterVorpruefung with verlaengertBis := some ⟨2028, 6, 1⟩ } ⟨2028, 6, 1⟩ = some .ja ∧
     nurPraktischerTeil { musterVorpruefung with nurPraktisch := false } ⟨2027, 9, 1⟩ = some .nein := by decide +kernel
+
+example : wiederholung argKalender ⟨⟨2019, 1, 10⟩, 0, true, none⟩ ⟨2019, 9, 1⟩ = none ∧
+    nurPraktischerTeil ⟨⟨2019, 1, 10⟩, 0, true, some ⟨2020, 6, 1⟩⟩ ⟨2019, 9, 1⟩ = none ∧
+    wiederholung argKalender musterVorpruefung ⟨2027, 13, 1⟩ = none := by decide +kernel
 
 example : zulassungAm ⟨2024, 7, 3⟩ (Jagdkarte.beispiel 30) musterNachweise = none ∧
     zulassungAm ⟨2024, 7, 4⟩ (Jagdkarte.beispiel 30) musterNachweise = some .ja := by decide

@@ -21,13 +21,14 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Keine Entscheidung zu § 91 gefunden (abgefragt am 29. Dezember 2026: VwGH und LVwG, Suche nach der Norm je 0 Treffer;
-Volltext ‚Wildfolge Burgenland‘: Entscheidungen zum Burgenländischen Jagdgesetz 2004 über die Abrundung von Jagdgebieten, nicht
-zur Wildfolge selbst). Das belegt nicht, dass es keine gibt.
+Volltext ‚Wildfolge Burgenland‘: Entscheidungen über die Abrundung von Jagdgebieten, meist zum Burgenländischen Jagdgesetz 2004,
+eine (LVwG Burgenland E 025/10/2022.003/007) zu § 13 Abs 5 des Gesetzes 2017; keine zur Wildfolge selbst). Das belegt nicht, dass es keine gibt.
 
 ## Befunde
 
 * **Nicht weiterjagen (`ohne_vertrag_nie_weiterbejagen`):** Ohne Wildfolgevertrag darf die Schützin oder der Schütze das
-  übergewechselte Stück im fremden Revier nicht weiter bejagen.
+  übergewechselte Stück im fremden Revier nicht weiter bejagen. Eine Verordnung gegen Wildkrankheiten kann davon Ausnahmen
+  anordnen (§ 94 Abs 2).
 * **Wildbret und Trophäe (`erfolgreiche_nachsuche_teilt`):** Bringt die Schützin oder der Schütze das Schalenwild selbst zustande,
   gehört das Wildbret dem Revier, in dem es gefallen ist, die Trophäe aber der Schützin oder dem Schützen.
 
@@ -39,7 +40,8 @@ zur Wildfolge selbst). Das belegt nicht, dass es keine gibt.
 ## Nicht modelliert
 
 * Der Inhalt eines besonderen Wildfolgevertrags (er geht vor), § 91 Abs 2 zur Verständigung im Einzelnen, Abs 3 Z 6 (§ 20 Abs 4
-  und 5, Flächen mit ruhender Jagd). Verschulden, Strafbemessung, Verjährung.
+  und 5, Flächen mit ruhender Jagd). Ausnahmen von § 91 Abs 1 durch Verordnung oder Bescheid gegen Wildkrankheiten (§ 94 Abs 2
+  und 3). Verschulden, Strafbemessung, Verjährung.
 
 Keine Rechtsauskunft. Siehe README.
 -/

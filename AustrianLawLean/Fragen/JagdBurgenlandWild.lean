@@ -30,7 +30,7 @@ open BgldJagdG.Betreten in
     Wegen durch das bejagte Gebiet gehen?
     **Antwort:** Nein. Während der Jagd dürfen Sie das Gebiet abseits öffentlicher oder allgemein als Verbindung benützter Wege nicht
     betreten und die Jagd nicht stören. Auf Aufforderung des Jagdschutzes müssen Sie sofort gehen. Sonst droht eine Geldstrafe bis 1 100 Euro. Land- und forstwirtschaftliche Arbeit bleibt
-    erlaubt. (§§ 100 Abs 3 und 162 Abs 3 Bgld. Jagdgesetz 2017) -/
+    erlaubt; die jagdausübungsberechtigte Person müssen Sie davon rechtzeitig verständigen. (§§ 100 Abs 3 und 162 Abs 3 Bgld. Jagdgesetz 2017) -/
 theorem frage_treibjagd : beiJagdVerboten ⟨.treibjagd, true, false, false, false⟩ = ja ∧ strafeBisEuro = 1100 := by decide
 
 open BgldJagdG.Betreten in
@@ -56,9 +56,9 @@ theorem frage_rehkitz : fremdVerboten true .jungwildBeruehren = ja := by decide
 
 open BgldJagdG.Betreten in
 /-- **Frage:** Ein Fuchs sitzt in Ihrem Hausgarten im Burgenland. Verbietet Ihnen das Jagdrecht, ihn dort zu fangen und zu töten?
-    **Antwort:** Nein. Als Besitzerin oder Besitzer von Haus und Garten dürfen Sie Füchse, Steinmarder, Iltisse und Wiesel dort fangen
-    und töten. Für die Art und Weise gelten andere Gesetze, vor allem der Tierschutz. (§ 101 Abs 5 Bgld. Jagdgesetz 2017) -/
-theorem frage_fuchs_im_garten : imHofErlaubt true true .fuchsSteinmarderIltisWiesel nein = ja := by decide
+    **Antwort:** Nein, soweit es dem Schutz Ihres Eigentums dient. Als Besitzerin oder Besitzer von Haus und Garten dürfen Sie zu
+    diesem Zweck Füchse, Steinmarder, Iltisse und Wiesel dort fangen und töten. Für die Art und Weise gelten andere Gesetze, vor allem der Tierschutz. (§ 101 Abs 5 Bgld. Jagdgesetz 2017) -/
+theorem frage_fuchs_im_garten : imHofErlaubt true true .fuchsSteinmarderIltisWiesel ja nein = ja := by decide
 
 open BgldJagdG.Betreten in
 /-- **Frage:** Hasen sind trotz hasendichtem Zaun in Ihre Baumschule im Burgenland eingedrungen. Sie haben die jagdberechtigte Person
@@ -88,7 +88,8 @@ open BgldJagdG.Fuetterung in
 /-- **Frage:** Sie üben im Burgenland die Jagd aus und wollen im Juli wie im Winter eine Heufütterung für Rehe beschicken. Ist das
     erlaubt?
     **Antwort:** Nein. Von April bis September gilt ein Fütterungsverbot für Schalenwild. Anders ist es bei einer von der Behörde
-    festgestellten Notzeit und in umfriedeten Eigenjagdgebieten und Wildgehegen. Daneben gibt es eine kleine Ablenkungsfütterung im
+    festgestellten Notzeit und in umfriedeten Eigenjagdgebieten und Wildgehegen. Ausnahmen kann auch eine Verordnung gegen
+    Wildkrankheiten anordnen. Daneben gibt es eine kleine Ablenkungsfütterung im
     Wald gegen Wildschäden, mit eigenen strengen Bedingungen. (§ 88 Abs 1, 4, 8 und 9 Bgld. Jagdgesetz 2017) -/
 theorem frage_heu_im_juli : schalenwildFuettern false false ⟨2027, 7, 15⟩ .wiederkaeuer .heu true = some .verboten := by decide
 

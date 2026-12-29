@@ -15,6 +15,8 @@ Zitate:
   unter 30 Jahren.“
 * **§ 88 Abs 7:** „Die Vorlage auf Kirrungen hat derart zu erfolgen, dass eine Aufnahme des Futters durch Wildwiederkäuer nicht möglich
   ist.“
+* **§ 3 Abs 6:** „Eine Kirrung dient der punktuellen Anlockung von Wild außerhalb von Fütterungen durch Vorlage geringer Mengen
+  artgerechter Futtermittel, um das Wild zu beobachten oder zu erlegen.“
 * **§ 89 Abs 1:** „nur mit Zustimmung der Grundeigentümerin oder des Grundeigentümers gestattet“
 * **§ 88 Abs 8:** „im Umkreis von 200 m kein Hochstand errichtet sein darf“
 * **§ 88 Abs 9:** „Die Bestimmungen des Abs. 1 bis 8 gelten nicht für umfriedete Eigenjagdgebiete und Wildgehege.“
@@ -35,7 +37,7 @@ Abschussplanung wieder, ohne ihn auszulegen. Keine auslegende Entscheidung zu §
 
 * **Sommerverbot (`sommer_nie_zugelassen`):** Von April bis September lässt § 88 Abs 1 keine Fütterung von Schalenwild zu. Daneben
   stehen die Kirrung für Schwarzwild (Abs 3), die Ablenkungsfütterung im Wald (Abs 8), die Notzeit (Abs 4) und die umfriedeten
-  Gebiete (Abs 9).
+  Gebiete (Abs 9). Eine Verordnung gegen Wildkrankheiten kann Ausnahmen von § 88 anordnen (§ 94 Abs 2).
 * **Kirrungen je Fläche (`kirrungen_je_angefangene_100ha`):** Schon ein angefangenes Hundert Hektar zählt voll: 101 ha erlauben sechs
   Kirrungen.
 * **Winter ohne Aufzählung:** § 88 Abs 1 erlaubt von Oktober bis März bestimmtes Futter für Wildwiederkäuer. Ob anderes Futter dann
@@ -47,11 +49,13 @@ Abschussplanung wieder, ohne ihn auszulegen. Keine auslegende Entscheidung zu §
 
 * Der Satz des § 88 Abs 7 zur Vorlage auf Kirrungen ist wörtlich allgemein gefasst und wird für jede Kirrung verlangt, nicht nur
   im jungen Waldbestand.
+* `nachAbs1Zugelassen` sagt nur, dass § 88 Abs 1 das Futter nennt. Das Verbot im jungen Waldbestand (§ 88 Abs 7, `imWaldVerboten`)
+  und die Zustimmung oder Bewilligung für Futterstellen (§ 89 Abs 1) sind damit nicht geprüft.
 
 ## Geltungsbeginn
 
 § 88 gilt in der gerechneten Fassung seit 27. Februar 2021 (LGBl. Nr. 8/2021); die Fassung davor regelte die Fütterung anders und
-wird nicht gerechnet. Die Sätze des § 89 Abs 1 zu Zustimmung und Bewilligung lauten in allen Fassungen seit 1. Mai 2017 gleich. § 104 gilt seit 1. Mai 2017, wird hier aber mit demselben Tag geführt wie das Modul. Der Strafrahmen ist der
+wird nicht gerechnet. `kirrungZulaessig` hat keinen Tag und gilt für die Fassung ab diesem Tag. Die Sätze des § 89 Abs 1 zu Zustimmung und Bewilligung lauten in allen Fassungen seit 1. Mai 2017 gleich. § 104 gilt seit 1. Mai 2017, wird hier aber mit demselben Tag geführt wie das Modul. Der Strafrahmen ist der
 der seit 4. Juli 2024 geltenden Fassung des § 162. Die Formen `…Am` geben für frühere Tage `none`.
 
 ## Nicht modelliert
@@ -59,7 +63,8 @@ der seit 4. Juli 2024 geltenden Fassung des § 162. Die Formen `…Am` geben fü
 * § 88 Abs 2 außer der Höchstmenge je Haufen, Abs 4 (Notzeit: die Verordnung der Bezirksverwaltungsbehörde ist Eingabe, ihr Inhalt
   nicht), Abs 5 und 6, die Vorlageart in Trommeln über die Wertung der Lockmenge hinaus; § 104 Abs 2 und 3, Wildschaden.
 * § 89 Abs 2 bis 4 (Wege, Einsprünge, Entfernung); ob eine Zustimmung nach § 89 Abs 1 auch für eine bloße Ablenkungsfütterung
-  nötig ist. Verordnungen nach § 88 Abs 5. Verschulden, Strafbemessung, Verjährung.
+  nötig ist. Verordnungen nach § 88 Abs 5; Verordnungen und Bescheide gegen Wildkrankheiten (§ 94 Abs 2 und 3), die
+  Ausnahmen von §§ 88 und 89 Abs 3 anordnen können; die Notzeit nach § 3 Abs 7 (Eingabe). Verschulden, Strafbemessung, Verjährung.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -106,14 +111,15 @@ def sommer (tag : Datum) : Bool := decide (4 ≤ tag.monat ∧ tag.monat ≤ 9)
 /-- Ergebnis für eine Fütterung von Schalenwild außerhalb von Kirrung und Ablenkungsfütterung. -/
 inductive Fuetterung where
   | verboten
-  /-- Von § 88 Abs 1 ausdrücklich zugelassen. -/
-  | zugelassen
+  /-- Von § 88 Abs 1 für den Winter genannt; § 88 Abs 7 und § 89 Abs 1 sind gesondert zu prüfen. -/
+  | nachAbs1Zugelassen
   /-- Die Verordnung nach Abs 4 schreibt Futter und Vorlage vor. -/
   | notzeitVerordnung
   | nichtGeregelt
   deriving DecidableEq, Repr
 
-/-- § 88 Abs 1, 4 und 9: Darf Schalenwild gefüttert werden? `none`: umfriedetes Eigenjagdgebiet oder Wildgehege (Abs 9, die Regeln
+/-- § 88 Abs 1, 4 und 9: Wie behandelt § 88 Abs 1 die Fütterung von Schalenwild? `notzeit`: eine Notzeit (§ 3 Abs 7) mit
+    Verordnung nach Abs 4. `none`: umfriedetes Eigenjagdgebiet oder Wildgehege (Abs 9, die Regeln
     gelten nicht) oder kein Kalendertag. Gemeint ist die Fütterung durch die Jagdausübungsberechtigten; Jagdfremden ist jedes Füttern
     verboten (§ 101 Abs 6, `Betreten`). -/
 def schalenwildFuettern (umfriedet notzeit : Bool) (tag : Datum) (w : Wild) (f : Futter) (geeigneteEinrichtung : Bool) :
@@ -121,7 +127,7 @@ def schalenwildFuettern (umfriedet notzeit : Bool) (tag : Datum) (w : Wild) (f :
   if umfriedet || !tag.gueltig then none
   else if notzeit then some .notzeitVerordnung
   else if sommer tag then some .verboten
-  else if w == .wiederkaeuer && winterfutter f && geeigneteEinrichtung then some .zugelassen
+  else if w == .wiederkaeuer && winterfutter f && geeigneteEinrichtung then some .nachAbs1Zugelassen
   else some .nichtGeregelt
 
 /-- `schalenwildFuettern` zum Tag der Fütterung; `none` auch für Tage vor `geltungAb`. -/
@@ -158,15 +164,17 @@ structure Kirrung where
   behoerdlichBewilligt : Bool
   /-- Umfriedetes Eigenjagdgebiet oder Wildgehege (§ 88 Abs 9). -/
   umfriedet : Bool
+  /-- § 3 Abs 6: punktuelle Anlockung durch Vorlage geringer Mengen, um das Wild zu beobachten oder zu erlegen. -/
+  zweckNachAbs6 : Wertung
 
-/-- §§ 88 Abs 3 und 7, 89 Abs 1: Ist die Kirrung zulässig? Steht ein Mangel fest, `nein`, auch wenn eine Wertung offen ist.
+/-- §§ 3 Abs 6, 88 Abs 3 und 7, 89 Abs 1: Ist die Kirrung zulässig? Steht ein Mangel fest, `nein`, auch wenn eine Wertung offen ist.
     `none`: umfriedetes Gebiet, § 88 gilt dort nicht (Abs 9). -/
 def kirrungZulaessig (k : Kirrung) : Option Wertung :=
   if k.umfriedet then none else some (Wertung.und
     (Wertung.ofBool (decide (k.grammJeTag ≤ 1000) && !k.aufLandwirtschaftlicherFlaeche &&
       (decide (200 ≤ k.abstandMeter) || k.zustimmung) && decide (k.anzahl ≤ kirrungenHoechstens k.hektar) &&
       k.wiederkaeuerSicher && (k.grundeigentuemerZustimmt || k.behoerdlichBewilligt)))
-    (Wertung.und k.artgerecht (if k.inTrommelOderKiste then k.nurLockmenge else .ja)))
+    (Wertung.und k.zweckNachAbs6 (Wertung.und k.artgerecht (if k.inTrommelOderKiste then k.nurLockmenge else .ja))))
 
 /-- § 88 Abs 7: Bestand, in dem Futter und Salz verboten sind. -/
 def jungbestand (niederwald : Bool) (bestandsalter : Nat) : Bool :=
@@ -195,10 +203,11 @@ structure Ablenkung where
   umfriedet : Bool
 
 /-- § 88 Abs 7 bis 9: die Voraussetzungen der Ablenkungsfütterung, mit dem Futterverbot im jungen Bestand. Ein Hochstand in genau
-    200 m ist offen. `nein` heißt: keine Ablenkungsfütterung nach Abs 8. `none`: umfriedetes Gebiet (Abs 9). -/
+    200 m ist offen. `nein` heißt: keine Ablenkungsfütterung nach Abs 8. `none`: umfriedetes Gebiet (Abs 9), kein Kalendertag oder ein
+    Tag vor `geltungAb` (die frühere Fassung nannte den 1. März bis 1. November). -/
 def ablenkungNachAbs8 (a : Ablenkung) : Option Wertung :=
-  if a.umfriedet then none else some (Wertung.und
-    (Wertung.ofBool (a.tag.gueltig && decide (3 ≤ a.tag.monat ∧ a.tag.monat ≤ 10) && a.imWald && decide (a.grammJeTag ≤ 1000) && a.vorabBenannt &&
+  if a.umfriedet || !a.tag.gueltig || !Datum.le geltungAb a.tag then none else some (Wertung.und
+    (Wertung.ofBool (decide (3 ≤ a.tag.monat ∧ a.tag.monat ≤ 10) && a.imWald && decide (a.grammJeTag ≤ 1000) && a.vorabBenannt &&
       !a.imJungbestand && decide (200 ≤ a.hochstandMeter)))
     (Wertung.und (if a.hochstandMeter = 200 then .offen else .ja) (Wertung.nicht a.nebenWegen)))
 
@@ -231,7 +240,7 @@ def beispieltag (m : Nat) : Datum := ⟨2027, m, 1⟩
 
 /-- § 88 Abs 1: Von April bis September ist Futter für Schalenwild außerhalb von Kirrung und Ablenkungsfütterung nie zugelassen. -/
 theorem sommer_nie_zugelassen (umfriedet notzeit : Bool) (tag : Datum) (w : Wild) (f : Futter) (e : Bool)
-    (h : sommer tag = true) : schalenwildFuettern umfriedet notzeit tag w f e ≠ some .zugelassen := by
+    (h : sommer tag = true) : schalenwildFuettern umfriedet notzeit tag w f e ≠ some .nachAbs1Zugelassen := by
   unfold schalenwildFuettern
   split
   · simp
@@ -241,8 +250,8 @@ theorem sommer_nie_zugelassen (umfriedet notzeit : Bool) (tag : Datum) (w : Wild
 
 example : schalenwildFuettern false false (beispieltag 4) .wiederkaeuer .heu true = some .verboten ∧
     schalenwildFuettern false false (beispieltag 9) .schwarzwild .anderes true = some .verboten ∧
-    schalenwildFuettern false false (beispieltag 10) .wiederkaeuer .heu true = some .zugelassen ∧
-    schalenwildFuettern false false (beispieltag 3) .wiederkaeuer (.kraftfutter true) true = some .zugelassen ∧
+    schalenwildFuettern false false (beispieltag 10) .wiederkaeuer .heu true = some .nachAbs1Zugelassen ∧
+    schalenwildFuettern false false (beispieltag 3) .wiederkaeuer (.kraftfutter true) true = some .nachAbs1Zugelassen ∧
     schalenwildFuettern false false (beispieltag 1) .wiederkaeuer (.kraftfutter false) true = some .nichtGeregelt ∧
     schalenwildFuettern false false (beispieltag 1) .wiederkaeuer .heu false = some .nichtGeregelt ∧
     schalenwildFuettern false false (beispieltag 1) .schwarzwild .maissilage true = some .nichtGeregelt ∧
@@ -262,7 +271,7 @@ example : kirrungenHoechstens 0 = 0 ∧ kirrungenHoechstens 1 = 3 ∧ kirrungenH
 def musterKirrung : Kirrung :=
   { grammJeTag := 1000, artgerecht := .ja, inTrommelOderKiste := false, nurLockmenge := .offen, aufLandwirtschaftlicherFlaeche := false,
     abstandMeter := 200, zustimmung := false, anzahl := 3, hektar := 100, wiederkaeuerSicher := true, grundeigentuemerZustimmt := true,
-    behoerdlichBewilligt := false, umfriedet := false }
+    behoerdlichBewilligt := false, umfriedet := false, zweckNachAbs6 := .ja }
 
 /-- § 88 Abs 3: Auf landwirtschaftlich genutzter Fläche ist die Kirrung nie zulässig, auch mit Zustimmung. -/
 theorem kirrung_nie_auf_acker (k : Kirrung) (h : k.aufLandwirtschaftlicherFlaeche = true) (hu : k.umfriedet = false) :
@@ -280,6 +289,8 @@ example : kirrungZulaessig musterKirrung = some .ja ∧
     kirrungZulaessig { musterKirrung with wiederkaeuerSicher := false } = some .nein ∧
     kirrungZulaessig { musterKirrung with grundeigentuemerZustimmt := false } = some .nein ∧
     kirrungZulaessig { musterKirrung with grundeigentuemerZustimmt := false, behoerdlichBewilligt := true } = some .ja ∧
+    kirrungZulaessig { musterKirrung with zweckNachAbs6 := .offen } = some .offen ∧
+    kirrungZulaessig { musterKirrung with zweckNachAbs6 := .nein } = some .nein ∧
     kirrungZulaessig { musterKirrung with umfriedet := true } = none := by decide
 
 example : imWaldVerboten false true 9 false false = true ∧ imWaldVerboten false true 10 false false = false ∧
@@ -303,6 +314,10 @@ example : ablenkungNachAbs8 musterAblenkung = some .ja ∧
     ablenkungNachAbs8 { musterAblenkung with vorabBenannt := false } = some .nein ∧
     ablenkungNachAbs8 { musterAblenkung with imJungbestand := true } = some .nein ∧
     ablenkungNachAbs8 { musterAblenkung with umfriedet := true } = none ∧
+    ablenkungNachAbs8 { musterAblenkung with tag := ⟨2019, 11, 1⟩ } = none ∧
+    ablenkungNachAbs8 { musterAblenkung with tag := ⟨2021, 2, 26⟩ } = none ∧
+    ablenkungNachAbs8 { musterAblenkung with tag := ⟨2021, 2, 27⟩ } = some .nein ∧
+    ablenkungNachAbs8 { musterAblenkung with tag := ⟨2027, 13, 1⟩ } = none ∧
     ablenkungNachAbs8 { musterAblenkung with nebenWegen := .ja } = some .nein ∧
     ablenkungNachAbs8 { musterAblenkung with nebenWegen := .offen } = some .offen := by decide
 
@@ -313,6 +328,6 @@ example : abhaltenErlaubt .hunde true = .nein ∧ abhaltenErlaubt (.zaunGitterMa
     abhaltenErlaubt .schreckschuss true = .ja ∧ abhaltenErlaubt .schreckschuss false = .offen := by decide
 
 example : schalenwildFuetternAm ⟨2021, 2, 26⟩ false false .wiederkaeuer .heu true = none ∧
-    schalenwildFuetternAm ⟨2021, 2, 27⟩ false false .wiederkaeuer .heu true = some .zugelassen := by decide
+    schalenwildFuetternAm ⟨2021, 2, 27⟩ false false .wiederkaeuer .heu true = some .nachAbs1Zugelassen := by decide
 
 end AustrianLawLean.BgldJagdG.Fuetterung
