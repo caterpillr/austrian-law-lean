@@ -7,13 +7,15 @@ import AustrianLawLean.Grundlagen.Datum
 Fassung: RIS, geltende Fassung am 29. Dezember 2026. Medizinischer Masseur- und Heilmasseurgesetz (MMHmG),
 Gesetzesnummer `20002351`. Dokumentnummern: § 8 `NOR40204907` (in Kraft seit 1. 7. 2018), § 19 `NOR40078492`; Übergangsrecht
 § 80 `NOR40037490`, § 85 `NOR40168338`; § 39 Medizinische
-Assistenzberufe-Gesetz (MABG, Gesetzesnummer `20007997`) `NOR40142512`.
+Assistenzberufe-Gesetz (MABG, Gesetzesnummer `20007997`) `NOR40142512`; § 15 (Entziehung) `NOR40204908`.
 
 Zitate (am 29. Dezember 2026 gegen den RIS-Text gelesen):
 * **§ 8 Abs 1 (Eingang):** „Zur Ausübung des Berufs des medizinischen Masseurs sind Personen berechtigt, die“
   mit den Z 1 bis 4: „handlungsfähig in allen Belangen im Hinblick auf die Berufsausübung sind“,
   „die für die Erfüllung der Berufspflichten erforderliche gesundheitliche Eignung und Vertrauenswürdigkeit besitzen“,
   „über die für die Berufsausübung erforderlichen Sprachkenntnisse verfügen“ und „einen Qualifikationsnachweis (§§ 9, 10 und 11) erbringen“.
+* **§ 15 Abs 1:** „hat die Berechtigung zur Berufsausübung zu entziehen, wenn eine oder mehrere Voraussetzungen gemäß § 8
+  Abs. 1 bereits anfänglich nicht gegeben waren oder weggefallen sind“.
 * **§ 8 Abs 5 Z 1:** „wer wegen einer oder mehrerer mit Vorsatz begangener strafbarer Handlungen zu einer Freiheitsstrafe
   verurteilt wurde, solange die Verurteilung nicht getilgt ist“.
 * **§ 8 Abs 5 Z 2:** „wenn nach der Eigenart der strafbaren Handlung und nach der Persönlichkeit des Verurteilten die
@@ -43,7 +45,10 @@ Masseur‘ in den Entscheidungstexten bei Vwgh (3 Treffer) und Lvwg (1 Treffer):
 * **Andere Gründe:** Ob § 8 Abs 5 abschließend ist, sagt der Wortlaut nicht (er hat kein „jedenfalls“). Das Modell führt
   andere Gründe als eigene Wertung `sonstUnvertrauenswuerdig`, die der Aufrufer ausdrücklich setzt (*Lesart* offen).
 * **Weitere Berechtigte (§ 8 Abs 2, § 80 Abs 1, § 85 Abs 1):** Sie sind nach dem Wortlaut berechtigt, ohne dass Abs 1 wiederholt
-  wird. `berechtigtW` sagt für sie „ja“; eine Entziehung nach §§ 15 und 16 ist nicht modelliert.
+  wird. `berechtigtW` sagt für sie nur dann „ja“, wenn die persönlichen Voraussetzungen des § 8 Abs 1 Z 1 bis 3 vorliegen; fehlt
+  eine, ist offen, weil § 15 Abs 1 dann die Entziehung verlangt, ein Bescheid aber noch fehlen kann (*Lesart*). Eine
+  ausgesprochene und nicht aufgehobene Entziehung (§ 15) gibt „nein“ auf jedem Weg. Ein Ruhen kennt das Gesetz nicht. Die
+  Einschränkung bei Erblindung (§ 16) begrenzt nur den Umfang und ist nicht modelliert.
 * **Berechtigt ist nicht überall tätig:** Nach § 14 darf der Beruf nur im Rahmen eines Dienstverhältnisses zu den dort genannten
   Stellen ausgeübt werden. `berechtigtW` sagt darüber nichts.
 * **Weitere Übergangsfälle:** Auch §§ 82 und 82a eröffnen den Beruf aus früheren Berechtigungen (Blinde, laufende Ausbildungen);
@@ -58,7 +63,7 @@ Masseur‘ in den Entscheidungstexten bei Vwgh (3 Treffer) und Lvwg (1 Treffer):
 * **Verurteilung allein schließt nicht aus (`verurteilung_allein_genuegt_nicht`):** Ohne Befürchtung einer Wiederholung und ohne
   andere Gründe macht eine nicht getilgte Verurteilung nach § 8 Abs 5 nicht vertrauensunwürdig.
 * **Befürchtung ohne Verurteilung zählt hier nicht (`befuerchtung_ohne_verurteilung_unerheblich`).**
-* **Ein fehlendes Tatsachenmerkmal (Handlungsfähigkeit, Eignung, Sprache, Nachweis) entscheidet allein (`fehlend_schlaegt_offen`).**
+* **Ein fehlendes Tatsachenmerkmal (Handlungsfähigkeit, Eignung, Sprache, Nachweis) entscheidet allein (`fehlend_schlaegt_offen_mmhm`).**
 
 ## Nicht modelliert
 
@@ -69,14 +74,14 @@ Masseur‘ in den Entscheidungstexten bei Vwgh (3 Treffer) und Lvwg (1 Treffer):
 * @nicht-modelliert 20007997/p39/abs2: Spezialqualifikation Hydro- und Balneotherapie.
 * @nicht-modelliert 20007997/p39/abs3: Spezialqualifikation Elektrotherapie.
 * @nicht-modelliert 20002351/p9: Qualifikationsnachweis nach Inland, EWR und Nostrifikation (§§ 9 bis 13): Eingabe.
-* @nicht-modelliert 20002351/p15: Entziehung der Berufsberechtigung (Verfahren, Behörde).
+* @nicht-modelliert 20002351/p15: Verfahren, Behörde und Wiedererteilung der Entziehung; ob eine Entziehung vorliegt, ist Eingabe.
 * @nicht-modelliert 20002351/p16: Einschränkung der Berufsberechtigung bei Erblindung.
 * Berufsbild, Berufspflichten und Fortbildung (§§ 2 bis 7), Heilmasseur (§§ 29 ff.), Spezialqualifikationen, Strafen (§ 78).
 * **Verweis im Gesetz:** § 19 Abs 1 Z 2 verweist auf „§ 8 Abs. 3“, der 2006 aufgehoben wurde, ebenso § 51 Abs 1 Z 2; beide sind nicht modelliert.
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: § 8 Abs 1, 2 und 5, §§ 80 und 85 Medizinischer Masseur- und Heilmasseurgesetz | `verurteilung_allein_genuegt_nicht`, `befuerchtung_ohne_verurteilung_unerheblich`, `fehlend_schlaegt_offen`
+-- Modultabelle: § 8 Abs 1, 2 und 5, §§ 80 und 85 Medizinischer Masseur- und Heilmasseurgesetz | `verurteilung_allein_genuegt_nicht`, `befuerchtung_ohne_verurteilung_unerheblich`, `fehlend_schlaegt_offen_mmhm`
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung
 open AustrianLawLean.Grundlagen
@@ -99,6 +104,8 @@ structure Person where
   wiederholungBefuerchtet : Wertung
   /-- Andere Gründe fehlender Vertrauenswürdigkeit (Lesart, siehe Kopf). -/
   sonstUnvertrauenswuerdig : Wertung
+  /-- § 15: Die Berufsberechtigung ist entzogen und nicht wieder erteilt. -/
+  entzogen : Bool
 
 /-- @key 20002351/p8/abs5
 
@@ -117,6 +124,11 @@ def voraussetzungenW (p : Person) : Wertung :=
     (und (ofBool p.gesundheitlichGeeignet)
       (und (ofBool p.sprachkenntnisse)
         (und (ofBool p.qualifikationsnachweis) (vertrauenswuerdigW p))))
+
+/-- § 8 Abs 1 Z 1 bis 3 (ohne Qualifikationsnachweis), für die Wege, die Abs 1 nicht wiederholen. -/
+def persoenlicheVoraussetzungenW (p : Person) : Wertung :=
+  und (ofBool p.handlungsfaehig)
+    (und (ofBool p.gesundheitlichGeeignet) (und (ofBool p.sprachkenntnisse) (vertrauenswuerdigW p)))
 
 /-- Auf welchem Weg jemand den Beruf ausüben will. -/
 inductive Weg where
@@ -142,18 +154,20 @@ def fassungAb : Datum := ⟨2018, 7, 1⟩
 @key 20007997/p39/abs1
 @key 20007997/p39/abs4
 
-Berechtigung zu einem Stichtag. Vor dem 1. 7. 2018 `offen` (ältere Fassung). -/
+Berechtigung zu einem Stichtag. Vor dem 1. 7. 2018 `offen` (ältere Fassung); nach einer Entziehung `nein`. Auf den Wegen, die
+§ 8 Abs 1 nicht wiederholen, ist ein `ja` nur bei erfüllten persönlichen Voraussetzungen möglich, sonst `offen`. -/
 def berechtigtW (stichtag : Datum) (w : Weg) (p : Person) : Wertung :=
   if Datum.le fassungAb stichtag then
-    match w with
-    | .qualifikation => voraussetzungenW p
-    | .physiotherapieOderHeilmasseur => ja
-    | .uebergang => ja
-    | .fachdienstNach39 k => k
+    if p.entzogen then nein
+    else match w with
+      | .qualifikation => voraussetzungenW p
+      | .physiotherapieOderHeilmasseur => if persoenlicheVoraussetzungenW p = ja then ja else offen
+      | .uebergang => if persoenlicheVoraussetzungenW p = ja then ja else offen
+      | .fachdienstNach39 k => k
   else offen
 
 /-- Vor dem Inkrafttreten der gelesenen Fassung gibt das Modell kein „ja“ und kein „nein“ aus. -/
-theorem vor_fassung_offen (d : Datum) (w : Weg) (p : Person) (h : Datum.lt d fassungAb = true) :
+theorem vor_fassung_offen_mmhm (d : Datum) (w : Weg) (p : Person) (h : Datum.lt d fassungAb = true) :
     berechtigtW d w p = offen := by
   simp [berechtigtW, Datum.le_eq_false_of_lt fassungAb d h]
 
@@ -161,7 +175,7 @@ theorem vor_fassung_offen (d : Datum) (w : Weg) (p : Person) (h : Datum.lt d fas
 def musterErfuellt : Person :=
   { handlungsfaehig := true, gesundheitlichGeeignet := true, sprachkenntnisse := true,
     qualifikationsnachweis := true, verurteiltNichtGetilgt := false, wiederholungBefuerchtet := nein,
-    sonstUnvertrauenswuerdig := nein }
+    sonstUnvertrauenswuerdig := nein, entzogen := false }
 
 /-- Verurteilt und Wiederholung zu befürchten. -/
 def musterVerurteiltMitGefahr : Person :=
@@ -175,6 +189,12 @@ example : berechtigtW ⟨2018, 6, 30⟩ .qualifikation musterErfuellt = offen �
 example : berechtigtW ⟨2026, 12, 29⟩ .physiotherapieOderHeilmasseur { musterErfuellt with qualifikationsnachweis := false } = ja ∧
     berechtigtW ⟨2026, 12, 29⟩ .uebergang { musterErfuellt with qualifikationsnachweis := false } = ja ∧
     berechtigtW ⟨2026, 12, 29⟩ .qualifikation { musterErfuellt with qualifikationsnachweis := false } = nein := by decide
+
+/-- Eine Entziehung nimmt die Berechtigung auf jedem Weg; ohne Entziehung, aber ohne Handlungsfähigkeit ist sie auf dem Weg
+    des § 8 Abs 2 offen. -/
+example : berechtigtW ⟨2026, 12, 29⟩ .uebergang { musterErfuellt with entzogen := true } = nein ∧
+    berechtigtW ⟨2026, 12, 29⟩ .physiotherapieOderHeilmasseur { musterErfuellt with entzogen := true } = nein ∧
+    berechtigtW ⟨2026, 12, 29⟩ .physiotherapieOderHeilmasseur { musterErfuellt with handlungsfaehig := false } = offen := by decide
 
 example : berechtigtW ⟨2026, 12, 29⟩ (.fachdienstNach39 ja) musterErfuellt = ja ∧
     berechtigtW ⟨2026, 12, 29⟩ (.fachdienstNach39 nein) musterErfuellt = nein ∧
@@ -199,7 +219,7 @@ example : vertrauenswuerdigW { musterErfuellt with wiederholungBefuerchtet := ja
   befuerchtung_ohne_verurteilung_unerheblich _ rfl
 
 /-- Ausgewiesen (folgt aus der Definition). Fehlt eines der vier Tatsachenmerkmale, ist das Ergebnis „nein“, auch bei offenen Wertungen. -/
-theorem fehlend_schlaegt_offen (p : Person) (h : p.handlungsfaehig = false ∨ p.gesundheitlichGeeignet = false ∨
+theorem fehlend_schlaegt_offen_mmhm (p : Person) (h : p.handlungsfaehig = false ∨ p.gesundheitlichGeeignet = false ∨
     p.sprachkenntnisse = false ∨ p.qualifikationsnachweis = false) : voraussetzungenW p = nein := by
   cases hf : p.handlungsfaehig <;> cases hg : p.gesundheitlichGeeignet <;>
     cases hs : p.sprachkenntnisse <;> cases hq : p.qualifikationsnachweis <;>
@@ -207,6 +227,14 @@ theorem fehlend_schlaegt_offen (p : Person) (h : p.handlungsfaehig = false ∨ p
     simp [voraussetzungenW, und, ofBool, hf, hg, hs, hq, hv] <;> simp [hf, hg, hs, hq] at h
 
 example : voraussetzungenW { musterVerurteiltMitGefahr with sprachkenntnisse := false, wiederholungBefuerchtet := offen } = nein :=
-  fehlend_schlaegt_offen _ (Or.inr (Or.inr (Or.inl rfl)))
+  fehlend_schlaegt_offen_mmhm _ (Or.inr (Or.inr (Or.inl rfl)))
+
+/-- Fehlt eine persönliche Voraussetzung, gibt es auf den Wegen ohne eigene Qualifikationsprüfung kein `ja`, sondern `offen`. -/
+theorem persoenliche_voraussetzungen_noetig :
+    berechtigtW fassungAb .uebergang musterErfuellt = ja ∧
+    berechtigtW fassungAb .uebergang { musterErfuellt with handlungsfaehig := false } = offen ∧
+    berechtigtW fassungAb .uebergang { musterErfuellt with gesundheitlichGeeignet := false } = offen ∧
+    berechtigtW fassungAb .uebergang { musterErfuellt with sprachkenntnisse := false } = offen ∧
+    berechtigtW fassungAb .physiotherapieOderHeilmasseur { musterErfuellt with sprachkenntnisse := false } = offen := by decide
 
 end AustrianLawLean.MMHmG.Berechtigung

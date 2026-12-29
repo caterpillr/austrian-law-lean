@@ -24,6 +24,32 @@
       "kurz": "MusThG",
       "gesetzesnummer": "20005868",
       "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40261844",
+      "hash": "sha256:44afe1906ac12ad2fd4d2f5b1ab652af668559d989ac0e1b8e1d8bcceacb540e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/MusThG/Berechtigung.lean"
+      ]
+    },
+    {
+      "kurz": "MusThG",
+      "gesetzesnummer": "20005868",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40261845",
+      "hash": "sha256:e8d1a0769ce690f6e0672fd52db82b326bdad88b44aeff9b941986f6cf873b81",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/MusThG/Berechtigung.lean"
+      ]
+    },
+    {
+      "kurz": "MusThG",
+      "gesetzesnummer": "20005868",
+      "art": "§",
       "nummer": "15",
       "dokumentnummer": "NOR40261848",
       "hash": "sha256:8860eb1c5f093f0fc5d55e68f1ab79e5f24997eff1331f791f1e69fc083659a3",
@@ -53,6 +79,32 @@
       "nummer": "16a",
       "dokumentnummer": "NOR40261859",
       "hash": "sha256:853f1c38ef05eeebf55e2b658f23e62a578b9dfe6c345ec97371e13df20a319b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/MusThG/Berechtigung.lean"
+      ]
+    },
+    {
+      "kurz": "MusThG",
+      "gesetzesnummer": "20005868",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR40261849",
+      "hash": "sha256:8d7923319eabe20bae05950dac5a51064fa35f44b1e92abefb306c966efd2234",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/MusThG/Berechtigung.lean"
+      ]
+    },
+    {
+      "kurz": "MusThG",
+      "gesetzesnummer": "20005868",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "NOR40261761",
+      "hash": "sha256:229d97afa8fe2b71bcf305967ab7f04190b5bb3c262a223124e9648179dcdce4",
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-29",
       "dateien": [

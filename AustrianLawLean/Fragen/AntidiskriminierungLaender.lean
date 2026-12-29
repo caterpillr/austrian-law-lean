@@ -13,85 +13,97 @@ Monatsentgelte sind Eingaben). Keine Rechtsauskunft. Siehe README.
 
 namespace AustrianLawLean.Fragen.AntidiskriminierungLaender
 
-/-- **Frage (Burgenland):** Eine Bewerberin wurde bei einer Landesstelle wegen ihres Alters nicht eingestellt. Bei
-diskriminierungsfreier Auswahl hätte sie die Stelle erhalten; der Monatsbezug beträgt 3 000 Euro. Kann sie mindestens
-9 000 Euro verlangen?
-    **Antwort:** Ja, mindestens 9 000 Euro (§ 22 Abs 2 Ziffer 1 Bgld. GADG: drei Monatsbezüge). Ob die Entschädigung für die
-    persönliche Beeinträchtigung darin schon enthalten ist oder dazukommt, sagt der Wortlaut nicht. Ob der Monatsbezug der Stelle oder der Betrag der
-    Gehaltsstufe 2 gemeint ist, sagt der Wortlaut nicht (Lesart). Die Klage muss binnen sechs Monaten nach Kenntnis der Ablehnung
-    erhoben werden (§ 32 Abs 1); ob eine Hemmung nach § 32 Abs 11 greift, ist nicht geprüft. -/
+/-- **Frage (Burgenland):** Ich wurde bei einer Landesstelle im Burgenland wegen meines Alters nicht eingestellt, obwohl ich die
+Stelle sonst bekommen hätte. Die Stelle bringt 3 000 Euro im Monat, die Gehaltsstufe 2 der Dienstklasse V 1 200 Euro. Wie
+viel steht mir mindestens zu?
+    **Antwort:** Mindestens 3 600 Euro, nicht 9 000 Euro. Im Burgenland zählt der Betrag der Gehaltsstufe 2 der Dienstklasse V,
+    nicht der Monatsbezug der Stelle (§ 22 Abs 2 Bgld. GADG). Die Klage müssen Sie binnen sechs Monaten ab Ablauf des Tages
+    einbringen, an dem Sie von der Ablehnung erfahren haben (§ 32 Abs 1). Ein Schlichtungsverfahren oder die Prüfung bei der
+    Gleichbehandlungsbeauftragten oder -kommission hemmt diese Frist. -/
 theorem frage_bgld_bewerbung :
-    AustrianLawLean.BgldGlBG.ersatzBewerbung .haetteStelleErhalten 300000 120000 = .mindestens 900000 ∧
-    AustrianLawLean.BgldGlBG.fristFuer .bewerbung = some (.monate 6) := by
+    AustrianLawLean.BgldGlBG.ersatzBewerbung .haetteStelleErhalten 120000 = .mindestens 360000 ∧
+    AustrianLawLean.BgldGlBG.fristFuer .bewerbung = some (.monate 6) ∧
+    AustrianLawLean.BgldGlBG.beginnFuer .bewerbung = some .ablaufDesTagesDerKenntnis := by
   decide
 
-/-- **Frage (Burgenland):** Ein Bediensteter wurde belästigt und hat nur einen Vermögensschaden von 800 Euro, keine
-persönliche Beeinträchtigung. Hat er Anspruch auf 1 500 Euro Entschädigung?
-    **Antwort:** Nein. Der Mindestbetrag von 1 500 Euro gilt nur, soweit der Nachteil nicht in einer Vermögenseinbuße besteht
-    (§ 30 Abs 3 Bgld. GADG). Hat er aber auch eine persönliche Beeinträchtigung, gilt der Mindestbetrag. -/
+/-- **Frage (Burgenland):** Ich wurde als Bedienstete im Burgenland belästigt und habe nur einen Geldschaden von 800 Euro, keine
+persönliche Beeinträchtigung. Bekomme ich 1 500 Euro Entschädigung?
+    **Antwort:** Nein. Die mindestens 1 500 Euro gibt es nur, soweit der Nachteil nicht in einem Vermögensschaden besteht
+    (§ 30 Abs 3 Bgld. GADG). Sind Sie auch persönlich beeinträchtigt, stehen Ihnen mindestens 1 500 Euro zu. -/
 theorem frage_bgld_belaestigung :
     AustrianLawLean.BgldGlBG.mindestEntschaedigung .belaestigungDienst .nein = .nichtFaellig ∧
     AustrianLawLean.BgldGlBG.mindestEntschaedigung .belaestigungDienst .ja = .cent 150000 := by
   decide
 
-/-- **Frage (Kärnten):** Eine Bewerberin wäre wegen der besseren Eignung einer anderen Person auch ohne Diskriminierung nicht
-eingestellt worden, wurde aber im Aufnahmeverfahren diskriminiert. Der Monatsbezug der Gehaltsstufe 2 der Dienstklasse V
-beträgt 2 500 Euro. Hat sie Anspruch auf mindestens 2 500 Euro?
-    **Antwort:** Ja, mindestens ein Monatsbezug dieser Gehaltsstufe (§ 18 Abs 2 Ziffer 2 K-LGlBG 2022). Die Frist von sechs
-    Monaten gilt (§ 32 Abs 2 Ziffer 1). Die Entschädigung für die persönliche Beeinträchtigung hat nach § 30 mindestens
-    1 000 Euro, wenn eine persönliche Beeinträchtigung vorliegt; ob sie neben dem Betrag des § 18 Abs 2 steht, ist
-    offen. Die Beträge sind Eingaben. -/
+/-- **Frage (Kärnten):** Ich wurde in Kärnten im Aufnahmeverfahren diskriminiert, hätte die Stelle aber auch sonst nicht
+bekommen, weil jemand anderes besser geeignet war. Die Gehaltsstufe 2 der Dienstklasse V beträgt 2 500 Euro. Bekomme ich
+mindestens 2 500 Euro?
+    **Antwort:** Ja, mindestens einen Monatsbezug dieser Gehaltsstufe (§ 18 Abs 2 K-LGlBG 2022). Die Klage müssen Sie binnen sechs
+    Monaten ab Ablauf des Tages einbringen, an dem Sie von der Ablehnung erfahren haben. Ein Gutachtensantrag bei der
+    Gleichbehandlungskommission hemmt diese Frist. Ob die mindestens 1 000 Euro für die persönliche Beeinträchtigung zusätzlich
+    zustehen, sagt das Gesetz nicht. -/
 theorem frage_ktn_bewerbung :
-    AustrianLawLean.KtnLGlBG.ersatzBewerbungMindestCent .bessereEignungAnderer 0 250000 = 250000 ∧
+    AustrianLawLean.KtnLGlBG.ersatzBewerbungMindestCent .bessereEignungAnderer 250000 = 250000 ∧
     AustrianLawLean.KtnLGlBG.fristFuer .bewerbung = .monate 6 ∧
     AustrianLawLean.KtnLGlBG.mindestSchadenersatz .ja = .cent 100000 := by
   decide
 
-/-- **Frage (Kärnten):** Kann eine vertragliche Dienstnehmerin in Kärnten eine Belästigung noch ein Jahr nach deren Ende gerichtlich geltend
-machen?
-    **Antwort:** Ja, ein Jahr ab Beendigung der Belästigung (§ 32 Abs 2 Ziffer 3, zweite Ziffer 3, für Ansprüche nach § 27).
-    Für Beamtinnen gelten eigene Wege (§ 34), die hier nicht modelliert sind.
-    Die Hemmung durch ein Gutachten der Gleichbehandlungskommission (§ 35) ist nicht berücksichtigt. -/
-theorem frage_ktn_belaestigung :
-    AustrianLawLean.KtnLGlBG.fristFuer .belaestigung = .monate 12 := by
+/-- **Frage (Kärnten):** Meine Stelle bei einer Kärntner Gemeinde wurde gekündigt. Ab wann läuft die Frist, wenn ich Ersatz wegen
+Diskriminierung verlange?
+    **Antwort:** Ab dem Zugang der Kündigung, nicht erst ab dem Ende des Dienstverhältnisses. Bei einem befristeten
+    Dienstverhältnis, das durch Zeitablauf endet, läuft sie ab diesem Ende. Für den Ersatz haben Sie sechs Monate, für die
+    Anfechtung 14 Tage (§ 32 Abs 2 K-LGlBG 2022). -/
+theorem frage_ktn_kuendigung_beginn :
+    AustrianLawLean.KtnLGlBG.beginnFuer .kuendigungSonstige = .zugangOderZeitablauf ∧
+    AustrianLawLean.KtnLGlBG.fristFuer .kuendigungSonstige = .monate 6 ∧
+    AustrianLawLean.KtnLGlBG.fristFuer .anfechtungKuendigung = .tage 14 := by
   decide
 
-/-- **Frage (Vorarlberg):** Eine Gemeinde hat eine Bewerberin für eine Gemeindestelle wegen ihrer Herkunft abgelehnt. Bei
-diskriminierungsfreier Auswahl hätte sie die Stelle erhalten; das Monatsentgelt beträgt 3 000 Euro. Die Gemeinde kann nicht
-nachweisen, dass nur die Verweigerung der Berücksichtigung einen Schaden verursacht hat. Muss sie mindestens 6 000 Euro zahlen?
-    **Antwort:** Ja, nach § 9 Abs 1 lit a Vbg. ADG mindestens zwei Monatsentgelte (§ 9 gilt nur im Landes- und Gemeindedienst).
-    Gelingt der Nachweis nach lit b, obwohl sie die Stelle erhalten hätte, sagt der Wortlaut nicht, welcher Betrag gilt: im Modell
-    offen, ebenso, solange der Nachweis offen ist. -/
+/-- **Frage (Kärnten):** Ich bin Vertragsbedienstete in Kärnten und wurde belästigt. Kann ich ein Jahr nach dem Ende der
+Belästigung noch klagen?
+    **Antwort:** Ja, Sie haben ein Jahr ab dem Ende der Belästigung (§ 32 Abs 2 K-LGlBG 2022). Ein Gutachtensantrag bei der
+    Gleichbehandlungskommission hemmt die Frist. Für Beamtinnen gelten andere Wege. -/
+theorem frage_ktn_belaestigung :
+    AustrianLawLean.KtnLGlBG.fristFuer .belaestigung = .monate 12 ∧
+    AustrianLawLean.KtnLGlBG.beginnFuer .belaestigung = .beendigungDerBelaestigung := by
+  decide
+
+/-- **Frage (Vorarlberg):** Eine Vorarlberger Gemeinde hat meine Bewerbung wegen meiner Herkunft abgelehnt, obwohl ich die
+Stelle sonst bekommen hätte. Das Monatsentgelt beträgt 3 000 Euro. Muss die Gemeinde mindestens 6 000 Euro zahlen?
+    **Antwort:** Ja, mindestens zwei Monatsentgelte, wenn die Gemeinde nicht nachweist, dass nur die Ablehnung selbst einen
+    Schaden verursacht hat (§ 9 Abs 1 Vbg. ADG). Die Regel gilt nur für Bewerbungen im Landes- und Gemeindedienst. Gelingt
+    der Nachweis, obwohl Sie die Stelle bekommen hätten, sagt das Gesetz nicht, welcher Betrag gilt. -/
 theorem frage_vbg_bewerbung :
     AustrianLawLean.VbgADG.bewerbungsersatz .ja .nein 300000 = .mindestens 600000 ∧
     AustrianLawLean.VbgADG.bewerbungsersatz .ja .ja 300000 = .offen ∧
     AustrianLawLean.VbgADG.bewerbungsersatz .ja .offen 300000 = .offen := by
   decide
 
-/-- **Frage (Vorarlberg):** Kann eine Gemeindebedienstete (Vertragsverhältnis), die wegen ihrer Herkunft gekündigt wurde, die
-Unwirksamkeit der Kündigung noch zwei Monate nach Kenntnis gerichtlich geltend machen?
-    **Antwort:** Nein. Die Frist beträgt einen Monat ab Kenntnis von der Kündigung (§ 9 Abs 4 Satz 2 Vbg. ADG). Die Hemmung des
-    § 7 Abs 7 Satz 2 gilt für diesen Anspruch nach dem Wortlaut nicht; das Modell rechnet sie nicht. -/
+/-- **Frage (Vorarlberg):** Ich bin Vertragsbedienstete einer Vorarlberger Gemeinde und wurde wegen meiner Herkunft gekündigt.
+Kann ich die Kündigung zwei Monate später noch bei Gericht bekämpfen?
+    **Antwort:** Nein. Sie haben nur einen Monat ab Kenntnis von der Kündigung (§ 9 Abs 4 Vbg. ADG). Die sechs Monate für den
+    Schadenersatz gelten dafür nicht. -/
 theorem frage_vbg_kuendigung :
-    AustrianLawLean.VbgADG.fristFuer .kuendigung = .monate 1 := by
+    AustrianLawLean.VbgADG.fristFuer .kuendigung = .monate 1 ∧
+    AustrianLawLean.VbgADG.beginnFuer .kuendigung = .kenntnis := by
   decide
 
-/-- **Frage (Tirol):** Eine Bewerberin wurde wegen ihres Geschlechts bei einer Landesstelle in Tirol nicht eingestellt; bei
-diskriminierungsfreier Auswahl hätte sie die Stelle erhalten. Der Betrag der Gehaltsstufe 2 der Dienstklasse V beträgt
-3 000 Euro. Kann sie mindestens 9 000 Euro verlangen?
-    **Antwort:** Ja, mindestens drei Beträge dieser Gehaltsstufe (§ 12 Abs 2 lit a Tir. GlBG). Nach dem letzten Satz des § 12
-    Abs 2 ist dieser Betrag in beiden Fällen maßgeblich, nicht der Monatsbezug der Stelle. Ob die Entschädigung für die
-    persönliche Beeinträchtigung darin schon enthalten ist oder dazukommt, sagt der Wortlaut nicht. Die Frist ist sechs Monate ab Kenntnis (§ 23 Abs 1). -/
+/-- **Frage (Tirol):** Ich wurde bei einer Landesstelle in Tirol wegen meines Geschlechts nicht eingestellt, obwohl ich die
+Stelle sonst bekommen hätte. Die Gehaltsstufe 2 der Dienstklasse V beträgt 3 000 Euro. Kann ich mindestens 9 000 Euro verlangen?
+    **Antwort:** Ja, mindestens drei Beträge dieser Gehaltsstufe (§ 12 Abs 2 Tir. GlBG). Der Monatsbezug der Stelle spielt dafür
+    keine Rolle. Sie müssen binnen sechs Monaten ab Ablauf des Tages klagen, an dem Sie von der Ablehnung erfahren haben
+    (§ 23 Abs 1). Ein Schlichtungsverfahren oder die Prüfung bei der Gleichbehandlungskommission hemmt diese Frist. -/
 theorem frage_tirol_bewerbung :
     AustrianLawLean.TirGlBG.ersatzBewerbung .haetteStelleErhalten 300000 = .mindestens 900000 ∧
-    AustrianLawLean.TirGlBG.fristFuer .bewerbung = some (.monate 6) := by
+    AustrianLawLean.TirGlBG.fristFuer .bewerbung = some (.monate 6) ∧
+    AustrianLawLean.TirGlBG.beginnFuer .bewerbung = some .ablaufDesTagesDerKenntnis := by
   decide
 
-/-- **Frage (Tirol):** Eine Person wurde außerhalb eines Dienstverhältnisses belästigt. Der Nachteil besteht nur in einem
-Vermögensschaden. Hat sie Anspruch auf eine Entschädigung von 1 000 Euro?
-    **Antwort:** Nein, im Modell: Der Mindestbetrag von 1 000 Euro gilt nach § 67 Abs 2 nur, wenn der Nachteil nicht nur in einer
-    Vermögenseinbuße besteht. Hat die Person eine persönliche Beeinträchtigung, ist die Entschädigung mindestens 1 000 Euro.
-    Die Frist ist drei Jahre ab Beendigung der Belästigung (§ 69 Abs 2). -/
+/-- **Frage (Tirol):** Ich wurde in Tirol außerhalb eines Dienstverhältnisses belästigt und habe nur einen Geldschaden. Stehen
+mir 1 000 Euro Entschädigung zu?
+    **Antwort:** Nein. Die mindestens 1 000 Euro gibt es nur, soweit der Nachteil nicht in einem Vermögensschaden besteht
+    (§ 67 Abs 2 Tir. GlBG). Den Vermögensschaden selbst können Sie trotzdem verlangen. Sie müssen binnen drei Jahren ab dem
+    Ende der Belästigung klagen (§ 69 Abs 2). -/
 theorem frage_tirol_belaestigung :
     AustrianLawLean.TirGlBG.mindestEntschaedigung .belaestigungAllgemein .nein = .nichtFaellig ∧
     AustrianLawLean.TirGlBG.mindestEntschaedigung .belaestigungAllgemein .ja = .cent 100000 ∧

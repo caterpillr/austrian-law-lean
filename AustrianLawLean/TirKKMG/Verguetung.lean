@@ -27,7 +27,7 @@ Entscheidung.
 
 * **Feuerwehrschäden bei überschreitenden Katastrophen: nicht geregelt (`Anspruch.besteht`, Beispiel)**: § 26 Abs 1 lit c nennt die Gemeinde als Zahlerin, Abs 3 nur die Verdienstentgänge und Anordnungsschäden (lit a und b). Das Gesetz schweigt für gemeindeüberschreitende Katastrophen. Das Modell antwortet dort `offen`, nicht `nein`: Schweigen ist keine Verneinung.
 * **Der Verdienstentgang nach lit a ist nur für die aufgezählten Personen (`anspruch_verdienstentgang`)**: Abs 1 lit a und Abs 3 lit a sind abschließende Aufzählungen. Wer nicht dazugehört, hat keinen Anspruch nach diesem Satz, `nein`. Bei einer Beschlagnahme umfasst die Vergütung nach Abs 6 Satz 3 außerdem den Verdienstentgang durch den Entzug der Benützung; das ist ein Anordnungsschaden, nicht lit a.
-* **Achtwöchige Antragsfrist (`antragAchtWochenRechtzeitig`)**: Die Frist nach Abs 4 Satz 2 rechnet das Modell mit 56 Tagen ab dem Tag der Beendigung des Einsatzes (`Datum.plusTage`, Lesart: der Beendigungstag zählt nicht mit). Ob ein Samstag, Sonntag oder Feiertag das Ende verschiebt, sagt das Gesetz nicht: dazwischen `offen`. Die Jahresfrist des Abs 4 Satz 3 (Abs 2, Barauslagen) rechnet das Modell nicht.
+* **Achtwöchige Antragsfrist (`antragAchtWochenRechtzeitig`)**: Die Frist nach Abs 4 Satz 2 rechnet das Modell mit 56 Tagen ab dem Tag der Beendigung des Einsatzes (`Datum.plusTage`, Lesart: der Beendigungstag zählt nicht mit). Fällt das Ende auf einen Samstag, Sonntag oder Feiertag, rückt es auf den nächsten Werktag (§ 33 Abs 2 AVG oder Art 5 EuFrÜb, VwGH 95/18/0786, gleich; am 24. Dezember und am Karfreitag `offen`). Eingabe ist der Tag des Einlangens. Die Jahresfrist des Abs 4 Satz 3 (Abs 2, Barauslagen) rechnet das Modell nicht.
 * **Vor dem 1. September 2025 (`antragAchtWochenRechtzeitig`)**: Für Einsätze, die vor dem 1. September 2025 endeten, gilt die frühere Fassung. Das Modell antwortet dort `offen`.
 
 ## Geltungsbeginn
@@ -46,13 +46,13 @@ Entscheidung.
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: § 26 Tiroler Krisen- und Katastrophenmanagementgesetz 2025 | `anspruch_verdienstentgang`, `antrag_grenze`
+-- Modultabelle: § 26 Tiroler Krisen- und Katastrophenmanagementgesetz 2025 | `anspruch_verdienstentgang`, `antrag_grenze_tirKKMG`
 
 namespace AustrianLawLean.TirKKMG.Verguetung
 
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung
-open AustrianLawLean.Grundlagen.Fristende (rechtzeitigMitOderOhneVerschiebung)
+open AustrianLawLean.Grundlagen.Fristende (rechtzeitigAvgOderArt5)
 
 /-- Wer die Vergütung schuldet: die Gemeinde bei örtlichen Katastrophen (Abs 1), das Land bei gemeindeüberschreitenden oder
     bezirksüberschreitenden (Abs 3). Tatsache, Eingabe. -/
@@ -111,21 +111,25 @@ example : Anspruch.besteht ⟨.ortlich, .verdienstentgang, true, false⟩ = .ja 
 def stichtag : Datum := ⟨2025, 9, 1⟩
 
 /-- Ob der Antrag nach § 26 Abs 4 Satz 2 („binnen acht Wochen nach der Beendigung des Einsatzes“) rechtzeitig ist. Rechnerisches Ende: 56 Tage
-    nach dem Tag der Beendigung (`Datum.plusTage`). Ob ein freier Tag das Ende verschiebt, sagt das Gesetz nicht: dazwischen `offen`.
+    nach dem Tag der Beendigung (`Datum.plusTage`); ein freier Endtag rückt auf den nächsten Werktag (§ 33 Abs 2 AVG oder Art 5 EuFrÜb).
     Einsätze, die vor dem Stichtag endeten, gibt das Modell `offen`. -/
 def antragAchtWochenRechtzeitig (einsatzEnde antrag : Datum) : Wertung :=
   if Datum.lt einsatzEnde stichtag then .offen
-  else rechtzeitigMitOderOhneVerschiebung (einsatzEnde.plusTage 56) antrag
+  else rechtzeitigAvgOderArt5 (einsatzEnde.plusTage 56) antrag
 
 /-- Grenze: Einsatzende am 1. März 2027, acht Wochen sind 56 Tage, das Ende ist der 26. April 2027 (Montag). Am 26. April rechtzeitig, am 27. April nicht. -/
-theorem antrag_grenze :
+theorem antrag_grenze_tirKKMG :
     antragAchtWochenRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 4, 26⟩ = .ja ∧
     antragAchtWochenRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 4, 27⟩ = .nein := by decide +kernel
 
-/-- Freier letzter Tag: Einsatzende am 6. März 2027, das rechnerische Ende (1. Mai 2027) ist ein Samstag und Feiertag; am 3. Mai 2027 `offen`. -/
-example : antragAchtWochenRechtzeitig ⟨2027, 3, 6⟩ ⟨2027, 5, 3⟩ = .offen := by decide +kernel
+/-- Freier letzter Tag: Einsatzende am 6. März 2027, das rechnerische Ende (1. Mai 2027) ist ein Samstag und Feiertag; am Montag, 3. Mai 2027, noch rechtzeitig. -/
+example : antragAchtWochenRechtzeitig ⟨2027, 3, 6⟩ ⟨2027, 5, 3⟩ = .ja ∧
+    antragAchtWochenRechtzeitig ⟨2027, 3, 6⟩ ⟨2027, 5, 4⟩ = .nein := by decide +kernel
 
 /-- Nicht-Leerheit: ein Einsatz, der vor dem 1. September 2025 endete, bleibt `offen`, auch bei einem frühen Antrag. -/
 example : antragAchtWochenRechtzeitig ⟨2025, 8, 31⟩ ⟨2025, 8, 31⟩ = .offen := by decide +kernel
+
+/-- Ein Einsatzende genau am 1. September 2025 ist schon erfasst. -/
+example : antragAchtWochenRechtzeitig ⟨2025, 9, 1⟩ ⟨2025, 9, 1⟩ = .ja := by decide +kernel
 
 end AustrianLawLean.TirKKMG.Verguetung

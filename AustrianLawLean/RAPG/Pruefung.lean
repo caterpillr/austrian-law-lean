@@ -419,7 +419,7 @@ def ergebnis (bestanden : Bool) (betraechtlich aussergewoehnlich : Wertung) : Er
 instance : WertungSchnittstelle.Verfeinerbar Ergebnis := WertungSchnittstelle.Verfeinerbar.flach Ergebnis.offen
 
 /-- Das Ergebnis ist in den beiden Wertungen monoton. -/
-theorem ergebnis_monoton (b : Bool) :
+theorem ergebnis_monoton_rapg (b : Bool) :
     WertungSchnittstelle.Monoton (fun w : Wertung × Wertung => ergebnis b w.1 w.2) := by
   intro ⟨x1, x2⟩ ⟨y1, y2⟩ ⟨h1, h2⟩
   change Wertung.Verfeinert x1 y1 at h1

@@ -24,6 +24,19 @@
       "kurz": "MMHmG",
       "gesetzesnummer": "20002351",
       "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40204908",
+      "hash": "sha256:37334969067bc62b8bca5890bbe2500f60ca1292c9238253792c6b3098289149",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/MMHmG/Berechtigung.lean"
+      ]
+    },
+    {
+      "kurz": "MMHmG",
+      "gesetzesnummer": "20002351",
+      "art": "§",
       "nummer": "17",
       "dokumentnummer": "NOR40037427",
       "hash": "sha256:7345a0a7f0e9370a7e5f673ad030de0e4b91be931e28e9aac2ee910ec0f1e3c0",

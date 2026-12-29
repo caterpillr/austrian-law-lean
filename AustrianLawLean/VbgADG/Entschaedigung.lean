@@ -43,8 +43,8 @@ nicht für private Arbeitsverhältnisse.
 * **Frist sechs Monate, Monat bei Kündigung.** § 7 Abs 7 Satz 1 setzt sechs Monate ab Kenntnis für die Ersatzansprüche
   nach § 7 Abs 1 und 2; § 9 Abs 1 und 2 nennen Ersatzansprüche nach § 7 Abs 1, daher gilt dort dieselbe Frist (Lesart).
   § 9 Abs 4 Satz 2 setzt für die gerichtliche Geltendmachung der Unwirksamkeit einer Kündigung einen Monat ab Kenntnis.
-  Die Hemmung durch das Verfahren vor der Antidiskriminierungsstelle (§ 7 Abs 7 Satz 2, höchstens sechs Monate) ist
-  nicht modelliert: `fristFuer` gilt ohne sie.
+  Den Beginn gibt `beginnFuer`. Solange die Antidiskriminierungsstelle auf Beschwerde prüft, ist der Lauf der Frist des § 7 Abs 7
+  Satz 1 höchstens sechs Monate gehemmt (§ 7 Abs 7 Satz 2); diese Hemmung ist nicht gerechnet: `fristFuer` gilt ohne sie.
 
 ## Nicht modelliert
 
@@ -100,8 +100,8 @@ inductive Frist where
   deriving DecidableEq, Repr
 
 /-- Frist zur Geltendmachung ab Kenntnis. § 7 Abs 7 Satz 1 (sechs Monate) für § 7 Abs 1 und 2; für § 9 Abs 1 und 2
-die Lesart, dass deren Ersatzansprüche solche nach § 7 Abs 1 sind; § 9 Abs 4 Satz 2 (ein Monat) für die Kündigung. Die Hemmung des
-§ 7 Abs 7 Satz 2 ist nicht berücksichtigt; für § 9 Abs 4 gilt sie nach dem Wortlaut ohnehin nicht (§ 9 Abs 4 verweist nur auf § 7
+die Lesart, dass deren Ersatzansprüche solche nach § 7 Abs 1 sind; § 9 Abs 4 Satz 2 (ein Monat) für die Kündigung. Die Hemmung
+(Prüfung durch die Antidiskriminierungsstelle) des § 7 Abs 7 Satz 2 ist nicht berücksichtigt; für § 9 Abs 4 gilt sie nach dem Wortlaut ohnehin nicht (§ 9 Abs 4 verweist nur auf § 7
 Abs 5 und 6). -/
 def fristFuer : Anspruch → Frist
   | .belaestigung => .monate 6
@@ -109,6 +109,33 @@ def fristFuer : Anspruch → Frist
   | .bewerbung => .monate 6
   | .aufstieg => .monate 6
   | .kuendigung => .monate 1
+
+/-- Womit eine Frist beginnt (gleiche Werte in den vier Ländermodulen). -/
+inductive Fristbeginn where
+  /-- Mit Ablauf des Tages der Kenntnis. -/
+  | ablaufDesTagesDerKenntnis
+  /-- Ab Kenntnis (der Text nennt keinen Ablauf des Tages). -/
+  | kenntnis
+  /-- Ab Zugang der Kündigung, Entlassung oder Auflösung. -/
+  | zugang
+  /-- Ab Zugang; beim befristeten Dienstverhältnis, das durch Zeitablauf endet, ab dieser Beendigung. -/
+  | zugangOderZeitablauf
+  /-- Ab der Beendigung der Belästigung. -/
+  | beendigungDerBelaestigung
+  /-- Das Gesetz nennt keinen Beginn (Verjährung nach § 1486 ABGB oder Antragsfrist ohne Beginn). -/
+  | imGesetzNichtGenannt
+  deriving DecidableEq, Repr
+
+/-- Beginn der Frist: § 7 Abs 7 Satz 1 und § 9 Abs 4 Satz 2 knüpfen an die Kenntnis. -/
+def beginnFuer : Anspruch → Fristbeginn
+  | .belaestigung => .kenntnis
+  | .diskriminierung => .kenntnis
+  | .bewerbung => .kenntnis
+  | .aufstieg => .kenntnis
+  | .kuendigung => .kenntnis
+
+/-- Auch bei der Kündigung zählt die Kenntnis, nicht die Beendigung des Dienstverhältnisses. -/
+example : beginnFuer .kuendigung = .kenntnis := rfl
 
 /-- Ausgewiesen (Entfaltung der Tabelle): § 9 Abs 4 Satz 2 setzt für die Kündigung einen Monat, § 7 Abs 7 für die
 übrigen Ansprüche sechs Monate. -/
@@ -228,5 +255,13 @@ def mindestAm (stichtag : Grundlagen.Datum) (a : Anspruch) (w : Wertung) : Optio
 example : fristAm ⟨2017, 2, 21⟩ .kuendigung = none := by decide
 example : fristAm ⟨2017, 2, 22⟩ .kuendigung = some (.monate 1) := by decide
 example : mindestAm ⟨2017, 2, 22⟩ .belaestigung .ja = some (.cent 100000) := by decide
+
+/-- Der Fristbeginn je Anspruch, wie er im Gesetz steht. -/
+theorem beginn_tabelle_vbg :
+    beginnFuer .belaestigung = .kenntnis ∧
+    beginnFuer .diskriminierung = .kenntnis ∧
+    beginnFuer .bewerbung = .kenntnis ∧
+    beginnFuer .aufstieg = .kenntnis ∧
+    beginnFuer .kuendigung = .kenntnis := by decide
 
 end AustrianLawLean.VbgADG

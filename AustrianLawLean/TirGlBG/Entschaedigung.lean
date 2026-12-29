@@ -42,16 +42,22 @@ ist nicht modelliert.
   geringfügigem Ausmaß nicht nachgekommen ist; dann ist der Anspruch im Sinn des Abs 1 glaubhaft zu machen (Satz 2): die Person
   muss ihn also erst glaubhaft machen. Der Nachweis
   dieser Ausnahme ist daher eine Eingabe (`ausnahmeNachgewiesen`).
-* **Fristen mit verschiedenem Beginn.** Die Fristen nach § 23 laufen ab Kenntnis (Ablauf des Tages), ab Zugang oder ab dem
-  Zeitpunkt der Beendigung, je nach Absatz. Die Verjährungsfristen von drei Jahren (§ 23 Abs 2, § 69 Abs 1 und 2) gelten nur für
+* **Fristen mit verschiedenem Beginn.** Die Fristen nach § 23 laufen ab Kenntnis (Ablauf des Tages), ab Zugang oder ab der
+  Beendigung der Belästigung, je nach Absatz (`beginnFuer`). Ein Antrag auf ein Schlichtungsverfahren oder auf Prüfung bei der
+  Gleichbehandlungskommission hemmt die Fristen des § 23 Abs 1 bis 9 (Abs 11); für § 69 nennt das Gesetz keine Hemmung. Die Verjährungsfristen von drei Jahren (§ 23 Abs 2, § 69 Abs 1 und 2) gelten nur für
   die dort genannten Ansprüche. Ansprüche aus der Hoheitsverwaltung (§ 69 Abs 1) haben im Gesetz keine Frist: `none` bedeutet
   ‚das Gesetz nennt keine Frist‘, nicht ‚keine Frist läuft‘.
+
+## Anwendungsbereich
+
+Das 1. Hauptstück gilt für den Landesdienst (§ 1); im Gemeindedienst und bei Gemeindeverbänden gilt es nach §§ 55 und 56
+(LTI40054505, LTI40056147) sinngemäß, mit Abweichungen, die hier nicht geprüft sind.
 
 ## Nicht modelliert
 
 * Die Diskriminierungsverbote selbst, die Rechtfertigungsgründe, das Benachteiligungsverbot und die Rechtsfolgen der Beendigung: modelliert sind nur Entschädigung, Bewerbungsersatz, Fristdauern und Beweislast.
-* Die Hemmung nach § 23 Abs 11 (Antrag auf Schlichtungsverfahren oder auf Prüfung bei der Gleichbehandlungskommission hemmt die
-  Fristen der Abs 1 bis 9). Die Fristen hier gelten ohne Hemmung.
+* Die Rechnung der Hemmung nach § 23 Abs 11 (Antrag auf Schlichtungsverfahren oder auf Prüfung bei der
+  Gleichbehandlungskommission; nur Abs 1 bis 9). Die Dauern hier gelten ohne Hemmung.
 * Der Zusatzbeweis bei Belästigung: Der Rechtsträger muss beweisen, dass eine Abhilfe nicht schuldhaft unterlassen wurde
   (§ 24 Abs 3 Satz 3, § 70 Abs 2 Satz 3).
 * Die Ansprüche der Beamtinnen und Beamten (§ 23 Abs 6 bis 10) mit der Dienstbehörde und dem Antrag: die Fristen sind hier nicht
@@ -110,8 +116,8 @@ inductive Frist where
   deriving DecidableEq, Repr
 
 /-- Dauer der Frist oder Verjährungsfrist nach § 23 und § 69. `none`: das Gesetz nennt für diesen Anspruch keine Frist
-(kein ‚nein‘, siehe Befunde). Der Beginn richtet sich nach dem jeweiligen Absatz: Kenntnis (Ablauf des Tages), Zugang oder
-Zeitpunkt der Beendigung. Die Hemmung nach § 23 Abs 11 ist nicht berücksichtigt. -/
+(kein ‚nein‘, siehe Befunde). Den Beginn gibt `beginnFuer`. Die Hemmung nach § 23 Abs 11 (Schlichtungsstelle oder
+Gleichbehandlungskommission; nur § 23) ist nicht berücksichtigt. -/
 def fristFuer : Anspruch → Option Frist
   | .bewerbung => some (.monate 6)
   | .aufstiegVertrag => some (.monate 6)
@@ -122,6 +128,38 @@ def fristFuer : Anspruch → Option Frist
   | .diskriminierungAllgemein => some (.jahre 3)
   | .belaestigungAllgemein => some (.jahre 3)
   | .hoheitsverwaltung => none
+
+/-- Womit eine Frist beginnt (gleiche Werte in den vier Ländermodulen). -/
+inductive Fristbeginn where
+  /-- Mit Ablauf des Tages der Kenntnis. -/
+  | ablaufDesTagesDerKenntnis
+  /-- Ab Kenntnis (der Text nennt keinen Ablauf des Tages). -/
+  | kenntnis
+  /-- Ab Zugang der Kündigung, Entlassung oder Auflösung. -/
+  | zugang
+  /-- Ab Zugang; beim befristeten Dienstverhältnis, das durch Zeitablauf endet, ab dieser Beendigung. -/
+  | zugangOderZeitablauf
+  /-- Ab der Beendigung der Belästigung. -/
+  | beendigungDerBelaestigung
+  /-- Das Gesetz nennt keinen Beginn (Verjährung nach § 1486 ABGB oder Antragsfrist ohne Beginn). -/
+  | imGesetzNichtGenannt
+  deriving DecidableEq, Repr
+
+/-- Beginn der Frist nach § 23 und § 69. `none`: das Gesetz nennt keine Frist. -/
+def beginnFuer : Anspruch → Option Fristbeginn
+  | .bewerbung => some .ablaufDesTagesDerKenntnis
+  | .aufstiegVertrag => some .ablaufDesTagesDerKenntnis
+  | .arbeitsbedingungenVertrag => some .imGesetzNichtGenannt
+  | .anfechtungKuendigung => some .zugang
+  | .kuendigungSonstige => some .zugang
+  | .belaestigungDienst => some .beendigungDerBelaestigung
+  | .diskriminierungAllgemein => some .imGesetzNichtGenannt
+  | .belaestigungAllgemein => some .beendigungDerBelaestigung
+  | .hoheitsverwaltung => none
+
+/-- Die Anfechtung läuft ab Zugang der Kündigung, die Belästigung ab ihrem Ende. -/
+example : beginnFuer .anfechtungKuendigung = some .zugang ∧ beginnFuer .belaestigungDienst = some .beendigungDerBelaestigung :=
+  ⟨rfl, rfl⟩
 
 /-- Ausgewiesen (Entfaltung der Tabelle): Bewerbung sechs Monate, Anfechtung einer Kündigung 14 Tage. -/
 example : fristFuer .bewerbung = some (.monate 6) ∧ fristFuer .anfechtungKuendigung = some (.tage 14) := ⟨rfl, rfl⟩
@@ -284,5 +322,17 @@ theorem gegenbeweis_nur_bei_glaubhaft_tirol (w : Wertung)
 /-- Nicht-Leerheit: die Beweisarten führen zu verschiedenen Folgen, wenn die Glaubhaftmachung gelingt. -/
 example : beweisfolge .dienst .ja ≠ beweisfolge .belaestigung .ja := by decide
 example : beweisfolge .dienst .offen = .offen := rfl
+
+/-- Der Fristbeginn je Anspruch, wie er im Gesetz steht. -/
+theorem beginn_tabelle_tirol :
+    beginnFuer .bewerbung = some .ablaufDesTagesDerKenntnis ∧
+    beginnFuer .aufstiegVertrag = some .ablaufDesTagesDerKenntnis ∧
+    beginnFuer .arbeitsbedingungenVertrag = some .imGesetzNichtGenannt ∧
+    beginnFuer .anfechtungKuendigung = some .zugang ∧
+    beginnFuer .kuendigungSonstige = some .zugang ∧
+    beginnFuer .belaestigungDienst = some .beendigungDerBelaestigung ∧
+    beginnFuer .diskriminierungAllgemein = some .imGesetzNichtGenannt ∧
+    beginnFuer .belaestigungAllgemein = some .beendigungDerBelaestigung ∧
+    beginnFuer .hoheitsverwaltung = none := by decide
 
 end AustrianLawLean.TirGlBG

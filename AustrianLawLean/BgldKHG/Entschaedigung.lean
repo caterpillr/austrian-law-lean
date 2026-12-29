@@ -1,6 +1,6 @@
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Datum
-import AustrianLawLean.Grundlagen.Fristende
+import AustrianLawLean.Grundlagen.GrundverkehrFrist
 
 /-!
 # Burgenländisches Katastrophenhilfegesetz: Entschädigung und Anmeldung (§§ 25, 26, 29)
@@ -23,11 +23,11 @@ Landesverwaltungsgerichten; Stand Dezember 2026): keine Treffer. Das Modul stüt
 
 ## Befunde
 
-* **Entgangener Gewinn ist nach Abs 1 nie zu ersetzen (`anspruch_entgangener_gewinn_nie`)**: § 29 Abs 1 Satz 2 schließt ihn für die Leistungsverpflichteten nach §§ 25, 26 aus. Für den Personenschaden nach Abs 2 sagt der Text dazu nichts. Bei den Leistungsverpflichteten nach §§ 25 und 26 bleibt nur die „angemessene Entschädigung“ (Schadloshaltung), deren Höhe das Modell nicht berechnet.
+* **Entgangener Gewinn ist nach Abs 1 nie zu ersetzen (`anspruch_entgangener_gewinn_nie`)**: § 29 Abs 1 Satz 2 schließt ihn für die Leistungsverpflichteten nach §§ 25, 26 aus. Für den Personenschaden nach Abs 2 sagt der Text zum Verdienstausfall nichts: `offen`, außer der Schaden ist ganz abgegolten. Bei den Leistungsverpflichteten nach §§ 25 und 26 bleibt nur die „angemessene Entschädigung“ (Schadloshaltung), deren Höhe das Modell nicht berechnet.
 * **Eigenschutz schließt den Schaden aus (`anspruch_eigenschutz_schliesst_aus`)**: Diente die Maßnahme ausschließlich oder überwiegend der Abwehr von Schäden vom Verpflichteten selbst oder seinen Angehörigen, besteht der Anspruch nach Abs 1 nicht. Das Gesetz sagt „überwiegend“; ob das im Einzelfall zutrifft, ist eine Eingabe.
 * **Abgeltung bei Personenschaden (`Anspruch.besteht`, Beispiel)**: Das Land ersetzt den Schaden an Leben oder Gesundheit „nur insoweit“ (Abs 2), als er nicht anderweitig abgegolten ist. Ist er ganz abgegolten, ist es `nein`; ist er teilweise abgegolten, antwortet das Modell `offen`, weil der Rest nicht berechnet wird.
 * **Eigenschutz als Ganzes (Lesart)**: Abs 1 schließt den Anspruch aus, „insoweit“ die Maßnahme ausschließlich oder überwiegend dem Eigenschutz diente. Das Modell nimmt die Feststellung, dass das für den ganzen geltend gemachten Schaden gilt, als Eingabe; eine Aufteilung rechnet es nicht.
-* **Anmeldefrist (`anmeldungRechtzeitig`)**: Die Anmeldung ist binnen drei Monaten ab Kenntnis zu machen, „bei sonstigem Verlust“. Das Modell rechnet das Ende als gleichnamigen Tag des dritten Monats danach (Lesart: Klemmregel wie in § 32 Abs 2 AVG, `Datum.plusMonate`). Ob ein Samstag, Sonntag oder Feiertag das Ende auf den nächsten Werktag verschiebt, sagt das Gesetz nicht. Dazwischen ist das Ergebnis `offen`, nie ein einzelner Tag.
+* **Anmeldefrist (`anmeldungRechtzeitig`)**: Die Anmeldung ist binnen drei Monaten ab Kenntnis zu machen, „bei sonstigem Verlust“. Das Modell rechnet das Ende als gleichnamigen Tag des dritten Monats danach (Lesart: Klemmregel wie in § 32 Abs 2 AVG, `Datum.plusMonate`). Fällt das Ende auf einen Samstag, Sonntag oder Feiertag, rückt es auf den nächsten Werktag: nach § 33 Abs 2 AVG für verfahrensrechtliche Fristen und nach Art 5 EuFrÜb für materiellrechtliche (VwGH 95/18/0786) gleich. Am 24. Dezember und am Karfreitag, wo beide Regeln auseinandergehen, bleibt es `offen`. Eingabe ist der Tag, an dem die Anmeldung beim Land einlangt (Lesart: materiellrechtliche Frist, der Postlauf zählt mit). Berührt die Frist die Zeit vom 22. März bis 30. April 2020, ist bis zum so verlängerten Ende `offen` (COVID-19-VwBG § 2).
 * **Weg zur Bezirksverwaltungsbehörde (`bvbWegOffen`)**: Erst nach sechs Monaten ab Anmeldung ohne Übereinkunft ist der Weg zur Bezirksverwaltungsbehörde eröffnet. Ist eine Übereinkunft erzielt, ist der Weg nicht eröffnet; vor Ablauf der sechs Monate ohne Übereinkunft bleibt es `offen`.
 
 ## Geltungsbeginn
@@ -54,6 +54,7 @@ namespace AustrianLawLean.BgldKHG.Entschaedigung
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung
 open AustrianLawLean.Grundlagen.Fristende (rechtzeitigMitOderOhneVerschiebung)
+open AustrianLawLean.Grundlagen.GrundverkehrFrist (antragsfrist)
 
 /-! ## § 29 Abs 1 und 2: Anspruch dem Grunde nach -/
 
@@ -61,8 +62,10 @@ open AustrianLawLean.Grundlagen.Fristende (rechtzeitigMitOderOhneVerschiebung)
 inductive Posten where
   /-- Schaden des Leistungsverpflichteten nach §§ 25 und 26 (§ 29 Abs 1 Satz 1). -/
   | schaden
-  /-- Entgangener Gewinn: nie zu ersetzen (§ 29 Abs 1 Satz 2). -/
-  | entgangenerGewinn
+  /-- Entgangener Gewinn eines Leistungsverpflichteten nach §§ 25 und 26: nie zu ersetzen (§ 29 Abs 1 Satz 2). -/
+  | entgangenerGewinnVerpflichtete
+  /-- Verdienstausfall oder entgangener Gewinn aus einem Personenschaden nach § 29 Abs 2: das Gesetz sagt dazu nichts. -/
+  | entgangenerGewinnPersonenschaden
   /-- Schaden an Leben oder Gesundheit einer im Katastrophenhilfsdienst tätigen oder aufgebotenen Person (§ 29 Abs 2). -/
   | personenschaden
   deriving DecidableEq, Repr
@@ -82,15 +85,18 @@ structure Anspruch where
       selbst oder seinen Angehörigen (§ 29 Abs 1 Satz 3). Gilt nur für `schaden`. -/
   eigenschutz : Wertung
   /-- Der Schaden an Leben oder Gesundheit ist auf Grund anderer gesetzlicher Bestimmungen oder privatrechtlicher
-      Vereinbarungen abgegolten (§ 29 Abs 2). Gilt nur für `personenschaden`. -/
+      Vereinbarungen abgegolten (§ 29 Abs 2). Gilt nur für den Personenschaden. -/
   abgegolten : Abgeltung
 
 /-- Ob der Anspruch dem Grunde nach besteht (§ 29 Abs 1 und 2). `ja` heißt nur „dem Grunde nach“; die Höhe rechnet das Modell
-    nicht. Entgangener Gewinn ist `nein`. Eigenschutz schließt den Schaden nach Abs 1 aus (`nein`, `offen` bei offenem Eigenschutz). Bei Abs 2
+    nicht. Entgangener Gewinn eines Verpflichteten ist `nein`; beim Personenschaden `offen`, ganz abgegolten `nein`. Eigenschutz schließt den Schaden nach Abs 1 aus (`nein`, `offen` bei offenem Eigenschutz). Bei Abs 2
     ist nach ganzer Abgeltung `nein`, nach teilweiser `offen` (der Rest wird nicht berechnet). -/
 def Anspruch.besteht (a : Anspruch) : Wertung :=
   match a.posten with
-  | .entgangenerGewinn => .nein
+  | .entgangenerGewinnVerpflichtete => .nein
+  | .entgangenerGewinnPersonenschaden => match a.abgegolten with
+    | .ganz => .nein
+    | _ => .offen
   | .schaden => match a.eigenschutz with
     | .ja => .nein
     | .nein => .ja
@@ -100,9 +106,14 @@ def Anspruch.besteht (a : Anspruch) : Wertung :=
     | .teilweise => .offen
     | .ganz => .nein
 
-/-- § 29 Abs 1 Satz 2: Entgangener Gewinn ist bei keinem Eigenschutz- oder Abgeltungsstand zu ersetzen. Der Ausschluss steht in Abs 1 für die Leistungsverpflichteten nach §§ 25, 26; Abs 2 nennt den Gewinn nicht, das Modell rechnet für ihn nichts anderes. Ausgewiesen (Entfaltung der Definition). -/
+/-- § 29 Abs 1 Satz 2: Den Leistungsverpflichteten nach §§ 25, 26 wird entgangener Gewinn bei keinem Eigenschutz- oder Abgeltungsstand
+    ersetzt. Ausgewiesen (Entfaltung der Definition). -/
 theorem anspruch_entgangener_gewinn_nie (e : Wertung) (ab : Abgeltung) :
-    Anspruch.besteht ⟨.entgangenerGewinn, e, ab⟩ = .nein := rfl
+    Anspruch.besteht ⟨.entgangenerGewinnVerpflichtete, e, ab⟩ = .nein := rfl
+
+/-- Ein verletzter Helfer mit Verdienstausfall bekommt kein `nein` aus dem Ausschluss des Abs 1. -/
+example : Anspruch.besteht ⟨.entgangenerGewinnPersonenschaden, .nein, .keine⟩ = .offen ∧
+    Anspruch.besteht ⟨.entgangenerGewinnPersonenschaden, .nein, .ganz⟩ = .nein := by decide
 
 /-- § 29 Abs 1 Satz 3: Eigenschutz schließt den Schaden aus, unabhängig von einer Abgeltung; ohne Eigenschutz besteht er. -/
 theorem anspruch_eigenschutz_schliesst_aus (ab : Abgeltung) :
@@ -124,12 +135,13 @@ example : Anspruch.besteht ⟨.personenschaden, .nein, .ganz⟩ = .nein ∧
 def stichtag : Datum := ⟨2013, 12, 31⟩
 
 
-/-- Ob die Anmeldung am Tag `anmeldung` rechtzeitig ist (Stichtag 31. Dezember 2013): § 29 Abs 3 Satz 1 („binnen drei Monaten ab Kenntnis“, „bei sonstigem
-    Verlust“). Rechnerisches Ende ist der gleichnamige Tag des dritten Monats nach der Kenntnis (`Datum.plusMonate`, Klemmregel).
-    Ob ein freier Tag das Ende verschiebt, sagt das Gesetz nicht (§ 33 Abs 2 AVG ist nicht ausdrücklich anwendbar): dazwischen `offen`. -/
+/-- Ob die Anmeldung, die am Tag `anmeldung` beim Land einlangt, rechtzeitig ist (Stichtag 31. Dezember 2013): § 29 Abs 3 Satz 1 („binnen
+    drei Monaten ab Kenntnis“, „bei sonstigem Verlust“). Rechnerisches Ende ist der gleichnamige Tag des dritten Monats nach der Kenntnis
+    (`Datum.plusMonate`, Klemmregel). Ein freier Endtag rückt auf den nächsten Werktag (§ 33 Abs 2 AVG oder Art 5 EuFrÜb); wo beide
+    auseinandergehen und bei Fristen, die das Frühjahr 2020 berühren, `offen`. -/
 def anmeldungRechtzeitig (kenntnis anmeldung : Datum) : Wertung :=
   if Datum.le kenntnis stichtag then .offen
-  else rechtzeitigMitOderOhneVerschiebung (kenntnis.plusMonate 3) anmeldung
+  else antragsfrist kenntnis (kenntnis.plusMonate 3) anmeldung
 
 /-- Vor dem 1. Jänner 2014 gilt die Fassung von § 29 Abs 3 nicht, die hier gerechnet ist (§ 36 Abs 4 in der Fassung LGBl. Nr. 79/2013):
     für Kenntnis bis 31. Dezember 2013 antwortet das Modell `offen`. -/
@@ -155,12 +167,13 @@ theorem anmeldung_grenze_april_2027 :
 /-- Klemmregel: Kenntnis am 31. Jänner 2027, das Ende ist der 30. April 2027 (Freitag). -/
 example : anmeldungRechtzeitig ⟨2027, 1, 31⟩ ⟨2027, 4, 30⟩ = .ja := by decide +kernel
 
-/-- Rechnerisches Ende auf einem Sonntag (9. Mai 2027, Kenntnis 9. Februar 2027): nach § 33 Abs 2 AVG, wenn das gilt, am
-    Montag, 10. Mai. Ob das Gesetz das anwendet, ist offen; deshalb am 10. Mai `offen`, am 9. Mai `ja`, am 11. Mai `nein`. -/
+/-- Rechnerisches Ende auf einem Sonntag (9. Mai 2027, Kenntnis 9. Februar 2027): das Ende rückt auf Montag, 10. Mai. -/
 theorem anmeldung_sonntag_ende :
-    anmeldungRechtzeitig ⟨2027, 2, 9⟩ ⟨2027, 5, 9⟩ = .ja ∧
-    anmeldungRechtzeitig ⟨2027, 2, 9⟩ ⟨2027, 5, 10⟩ = .offen ∧
+    anmeldungRechtzeitig ⟨2027, 2, 9⟩ ⟨2027, 5, 10⟩ = .ja ∧
     anmeldungRechtzeitig ⟨2027, 2, 9⟩ ⟨2027, 5, 11⟩ = .nein := by decide +kernel
+
+/-- Kenntnis am 20. Jänner 2020: die drei Monate hätten am 20. April 2020 geendet; im Mai 2020 ist das Ergebnis `offen`. -/
+example : anmeldungRechtzeitig ⟨2020, 1, 20⟩ ⟨2020, 5, 4⟩ = .offen := by decide +kernel
 
 /-- Nicht-Leerheit für die Weg-Frage: ohne Übereinkunft, nach sechs Monaten: ja; mit Übereinkunft: nein; davor: offen. -/
 example : bvbWegOffen ⟨2027, 1, 10⟩ ⟨2027, 7, 13⟩ false = .ja ∧

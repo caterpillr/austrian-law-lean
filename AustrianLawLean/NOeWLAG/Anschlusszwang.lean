@@ -49,7 +49,7 @@ Zwischenspeicher liegen die Texte von 14 Einträgen; nur diese sind gelesen. Fü
 ## Befunde
 
 * `grenze_50m_zwang` und `grenze_50m_plus_1cm_befreit`: Genau 50 m ergibt Anschlusszwang, 50 m und ein Zentimeter nicht.
-* `feststehend_schlaegt_offen`: Zum Beispiel ergeben 60 m „kein Zwang“, auch wenn die Ausnahme Z 1 ungeklärt ist.
+* `feststehend_schlaegt_offen_noeAnschluss`: Zum Beispiel ergeben 60 m „kein Zwang“, auch wenn die Ausnahme Z 1 ungeklärt ist.
 * `ausnahme_wirkt_ohne_wertung`: Zum Beispiel befreit die feststehende Ausnahme Z 4, auch wenn Z 1 und Z 2 ungeklärt
   sind. Z 5 befreit nur „soweit“, Z 2 nur ohne Bedrohung des Unternehmens, Z 6 nur den Betriebsbedarf.
 * `betriebsausnahme_nicht_fuer_haushalt`: Z 6 befreit den Haushaltsbedarf nicht.
@@ -70,7 +70,7 @@ Zwischenspeicher liegen die Texte von 14 Einträgen; nur diese sind gelesen. Fü
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: §§ 1, 2 NÖ WLAG | `grenze_50m_zwang`, `feststehend_schlaegt_offen`
+-- Modultabelle: §§ 1, 2 NÖ WLAG | `grenze_50m_zwang`, `feststehend_schlaegt_offen_noeAnschluss`
 
 namespace AustrianLawLean.NOeWLAG.Anschlusszwang
 
@@ -174,12 +174,12 @@ theorem grenze_50m_plus_1cm_befreit : abstandBefreit (Liegenschaft.muster 5001) 
   decide
 
 /-- Feststehend schlägt offen: über 50 m, eine Wertung ungeklärt, Ergebnis „kein Zwang“. -/
-theorem feststehend_schlaegt_offen :
+theorem feststehend_schlaegt_offen_noeAnschluss :
     anschlusszwang { Liegenschaft.muster 6000 with z1 := none } = .nichtBesteht := by
   decide
 
 /-- Ungeklärte Wertung, Entfernung im Rahmen: das Ergebnis ist offen. -/
-theorem ungeklaert_offen :
+theorem ungeklaert_offen_noeAnschluss :
     anschlusszwang { Liegenschaft.muster 4000 with z2 := none } = .offen := by
   decide
 

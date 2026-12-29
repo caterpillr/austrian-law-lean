@@ -33,7 +33,7 @@ die Funktionen gelten für Ausbildungen, die danach beginnen (`stichtag` ist der
 
 ## Rechtsprechung
 
-Abgefragt am 29. Dezember 2026: `ris.py judikatur "MABG §20"` bei Vwgh, je als Rechtssatz und als Entscheidungstext: 0 Treffer. Titelsuche „Medizinische Assistenzberufe-Gesetz“ bei Vwgh, Lvwg und Vfgh: kein Rechtssatz. Zu den Stundenzahlen (§ 20) und der Fachassistenz (§ 21) keine Entscheidung, die eine Lesart trägt oder widerlegt.
+Abgefragt am 29. Dezember 2026: `ris.py judikatur "MABG §20"` bei Vwgh, je als Rechtssatz und als Entscheidungstext: 0 Treffer. Titelsuche ‚Medizinische Assistenzberufe-Gesetz‘ bei Vwgh, Lvwg und Vfgh: kein Rechtssatz. Zu den Stundenzahlen (§ 20) und der Fachassistenz (§ 21) keine Entscheidung, die eine Lesart trägt oder widerlegt.
 
 ## Lesarten
 

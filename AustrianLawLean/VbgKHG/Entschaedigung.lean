@@ -1,6 +1,6 @@
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Datum
-import AustrianLawLean.Grundlagen.Fristende
+import AustrianLawLean.Grundlagen.GrundverkehrFrist
 
 /-!
 # Vorarlberger Katastrophenhilfegesetz: Entschädigung und Geltendmachung (§ 25)
@@ -28,7 +28,10 @@ Entscheidung.
   für jede volle Stunde ab Beginn der elften Stunde, je 0,5 Prozent des Gehalts. Ob die Stunde voll ist, zählt das Modell in Minuten (659
   Minuten: keine Stunde; 660 Minuten: eine Stunde). Das Gesetz nennt eine Obergrenze („bis zu jenem Höchstbetrag“), keinen festen Betrag.
 * **Zwei Auslöser der Zweijahresfrist (`geltendmachung_grenze`)**: Der Satz nennt „Erlass der Verordnung bzw. nach Rechtskraft der Entscheidung“. Welches Ereignis gilt, hängt davon ab, wie die Anforderung erging. Das Modell verlangt das Datum des Auslösers als
-  Eingabe; das Ende ist der gleichnamige Tag nach zwei Jahren (`Datum.plusJahre`), am Werktag ist es Lesart.
+  Eingabe; das Ende ist der gleichnamige Tag nach zwei Jahren (`Datum.plusJahre`), am Werktag ist es Lesart. Fällt es auf einen Samstag,
+  Sonntag oder Feiertag, rückt es auf den nächsten Werktag (§ 33 Abs 2 AVG oder Art 5 EuFrÜb, VwGH 95/18/0786, gleich; am 24. Dezember und am
+  Karfreitag `offen`). Eingabe ist der Tag des Einlangens. Berührt die Frist die Zeit vom 22. März bis 30. April 2020, ist bis zum so
+  verlängerten Ende `offen` (COVID-19-VwBG § 2).
 * **Festsetzungsantrag (`festsetzungRechtzeitig`)**: „innerhalb eines Jahres nach Einbringung des Antrags“. Das Gesetz sagt nicht, welcher
   Antrag gemeint ist. Das Modell rechnet vom Antrag auf Entschädigung; das ist eine Lesart.
 
@@ -56,7 +59,7 @@ namespace AustrianLawLean.VbgKHG.Entschaedigung
 
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung
-open AustrianLawLean.Grundlagen.Fristende (rechtzeitigMitOderOhneVerschiebung)
+open AustrianLawLean.Grundlagen.GrundverkehrFrist (antragsfrist)
 
 /-! ## § 25 Abs 1: Höchstbetrag für Dienstleistungen über zehn Stunden -/
 
@@ -83,21 +86,24 @@ def stichtag : Datum := ⟨2013, 12, 31⟩
 
 /-- Ob der Anspruch rechtzeitig geltend gemacht ist (Stichtag 31. Dezember 2013; § 25 Abs 4 Satz 2: „innerhalb von zwei Jahren nach Erlass der Verordnung bzw. nach
     Rechtskraft der Entscheidung“). `ausloesung` ist das Datum des Erlasses oder der Rechtskraft (Eingabe). Das Ende ist der gleichnamige
-    Tag nach zwei Jahren (`Datum.plusJahre`, Klemmregel am 29. Februar). Ob ein freier Tag das Ende verschiebt, sagt das Gesetz nicht:
-    dazwischen `offen`. -/
+    Tag nach zwei Jahren (`Datum.plusJahre`, Klemmregel am 29. Februar); ein freier Endtag rückt auf den nächsten Werktag. -/
 def geltendmachungRechtzeitig (ausloesung geltend : Datum) : Wertung :=
   if Datum.le ausloesung stichtag then .offen
-  else rechtzeitigMitOderOhneVerschiebung (ausloesung.plusJahre 2) geltend
+  else antragsfrist ausloesung (ausloesung.plusJahre 2) geltend
 
 /-- Der Festsetzungsantrag bei der Bezirkshauptmannschaft (§ 25 Abs 4 Satz 3; Stichtag wie bei `geltendmachungRechtzeitig`) ist binnen eines Jahres nach der Einbringung des Antrags zu stellen.
-    Lesart: „des Antrags“ meint den Antrag auf Entschädigung (`einbringung`); das Gesetz nennt ihn nicht ausdrücklich. -/
+    Lesart: „des Antrags“ meint den Antrag auf Entschädigung (`einbringung`); das Gesetz nennt ihn nicht ausdrücklich. Ein freier Endtag
+    rückt auf den nächsten Werktag. -/
 def festsetzungRechtzeitig (einbringung festsetzung : Datum) : Wertung :=
   if Datum.le einbringung stichtag then .offen
-  else rechtzeitigMitOderOhneVerschiebung (einbringung.plusJahre 1) festsetzung
+  else antragsfrist einbringung (einbringung.plusJahre 1) festsetzung
 
-/-- Freier letzter Tag: Erlass am 8. Mai 2027, rechnerisches Ende Dienstag, 8. Mai 2029 (Werktag); Erlass am 5. Mai 2027, Ende Samstag, 5. Mai 2029:
-    am Montag, 7. Mai 2029, `offen` (ob sich das Ende verschiebt, sagt das Gesetz nicht). -/
-example : geltendmachungRechtzeitig ⟨2027, 5, 5⟩ ⟨2029, 5, 7⟩ = .offen := by decide +kernel
+/-- Freier letzter Tag: Erlass am 5. Mai 2027, rechnerisches Ende Samstag, 5. Mai 2029: am Montag, 7. Mai 2029, noch rechtzeitig. -/
+example : geltendmachungRechtzeitig ⟨2027, 5, 5⟩ ⟨2029, 5, 7⟩ = .ja ∧
+    geltendmachungRechtzeitig ⟨2027, 5, 5⟩ ⟨2029, 5, 8⟩ = .nein := by decide +kernel
+
+/-- Erlass am 10. April 2018: die zwei Jahre hätten am 10. April 2020 geendet; im April 2020 ist das Ergebnis `offen`. -/
+example : geltendmachungRechtzeitig ⟨2018, 4, 10⟩ ⟨2020, 4, 20⟩ = .offen := by decide +kernel
 
 /-- Grenze der Zweijahresfrist: Erlass am 1. März 2027 (kein Schalttag), Ende 1. März 2029; am 1. März 2029 rechtzeitig, am 2. März nicht. -/
 theorem geltendmachung_grenze :
@@ -109,8 +115,14 @@ example : geltendmachungRechtzeitig ⟨2028, 2, 29⟩ ⟨2030, 2, 28⟩ = .ja �
     geltendmachungRechtzeitig ⟨2028, 2, 29⟩ ⟨2030, 3, 1⟩ = .nein := by decide +kernel
 
 /-- Die Festsetzung muss innerhalb eines Jahres beantragt werden: am 1. März 2028 ist es noch rechtzeitig, am 2. März nicht. -/
-theorem festsetzung_grenze :
+theorem festsetzung_grenze_vbgKatastrophe :
     festsetzungRechtzeitig ⟨2027, 3, 1⟩ ⟨2028, 3, 1⟩ = .ja ∧
     festsetzungRechtzeitig ⟨2027, 3, 1⟩ ⟨2028, 3, 2⟩ = .nein := by decide +kernel
+
+/-- Bis 31. Dezember 2013 ausgelöst: `offen`; ab 1. Jänner 2014 antwortet das Modell. -/
+example : geltendmachungRechtzeitig ⟨2013, 12, 31⟩ ⟨2014, 6, 2⟩ = .offen ∧
+    geltendmachungRechtzeitig ⟨2014, 1, 1⟩ ⟨2014, 6, 2⟩ = .ja ∧
+    festsetzungRechtzeitig ⟨2013, 12, 31⟩ ⟨2014, 6, 2⟩ = .offen ∧
+    festsetzungRechtzeitig ⟨2014, 1, 1⟩ ⟨2014, 6, 2⟩ = .ja := by decide +kernel
 
 end AustrianLawLean.VbgKHG.Entschaedigung

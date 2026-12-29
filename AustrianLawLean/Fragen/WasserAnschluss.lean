@@ -18,27 +18,27 @@ namespace AustrianLawLean.Fragen.WasserAnschluss
 /-! ## Niederösterreich: Anschluss und Strafe -/
 
 open AustrianLawLean.NOeWLAG.Anschlusszwang in
-/-- **Frage:** Ich wohne in Niederösterreich in einem Haus mit Aufenthaltsräumen im Versorgungsbereich eines gemeinnützigen
-    öffentlichen Wasserversorgungsunternehmens. Die Grenze meines Grundstücks liegt 30 m vom nächsten Wasserhauptrohr, und es
-    gibt keine Ausnahme. Muss ich mein Trinkwasser von dort beziehen?
-    **Antwort:** Ja, der Anschlusszwang besteht nach § 1 Abs 1 NÖ WLAG, weil 30 m nicht mehr als 50 m sind (§ 2 Abs 1 Z 3). -/
+/-- **Frage:** Ich wohne in Niederösterreich in einem Haus mit Aufenthaltsräumen im Versorgungsbereich eines gemeinnützigen öffentlichen
+    Wasserversorgers, meine Grundstücksgrenze liegt 30 m vom nächsten Hauptrohr, und keine Ausnahme passt. Muss ich mein
+    Trinkwasser von dort beziehen?
+    **Antwort:** Ja, Sie müssen sich anschließen, weil 30 m nicht mehr als 50 m sind (§ 1 Abs 1 und § 2 Abs 1 Z 3 NÖ WLAG). -/
 theorem frage_noe_anschluss_30m :
     anschlusszwang (Liegenschaft.muster 3000) = .besteht := by
   decide
 
 open AustrianLawLean.NOeWLAG.Anschlusszwang in
-/-- **Frage:** Die Grenze meines Grundstücks in Niederösterreich liegt 60 m vom nächsten Wasserhauptrohr entfernt, und ich habe
-    einen eigenen Brunnen. Muss ich mich trotzdem anschließen?
-    **Antwort:** Nein, eine Grundstücksgrenze mehr als 50 m vom Hauptrohr befreit vom Anschlusszwang (§ 2 Abs 1 Z 3 NÖ WLAG), zum Beispiel auch dann, wenn die Ausnahmen
-    Z 1 und Z 2 noch ungeklärt sind. -/
+/-- **Frage:** Meine Grundstücksgrenze in Niederösterreich liegt 60 m vom nächsten Hauptrohr, und ich habe einen eigenen Brunnen. Muss ich
+    mich trotzdem anschließen?
+    **Antwort:** Nein, bei mehr als 50 m bis zum Hauptrohr sind Sie vom Anschlusszwang befreit (§ 2 Abs 1 Z 3 NÖ WLAG). Ob die
+    anderen Ausnahmen auch passen, ist dann gleichgültig. -/
 theorem frage_noe_anschluss_60m :
     anschlusszwang { Liegenschaft.muster 6000 with z1 := none, z2 := none } = .nichtBesteht := by
   decide
 
 open AustrianLawLean.NOeWLAG.Strafen in
-/-- **Frage:** Ich habe in Niederösterreich die Anzeige nach § 4 Abs 1 NÖ WLAG nicht erstattet. Kann die Bezirksverwaltungsbehörde mehr als 730 Euro Strafe verhängen?
-    **Antwort:** Nein, bei § 12 Abs 1 Z 3 ist der Höchstbetrag 730 Euro (Gruppe a), die Ersatzfreiheitsstrafe höchstens
-    10 Tage. -/
+/-- **Frage:** Ich habe in Niederösterreich die Anzeige nach § 4 Abs 1 NÖ WLAG nicht erstattet. Kann die Bezirksverwaltungsbehörde mehr
+    als 730 Euro Strafe verhängen?
+    **Antwort:** Nein, höchstens 730 Euro, ersatzweise höchstens 10 Tage Freiheitsstrafe (§ 12 NÖ WLAG). -/
 theorem frage_noe_strafe_anzeige :
     hoechstbetrag (gruppe .z3) = 730 ∧ ersatzstrafeTage (gruppe .z3) = 10 := by
   decide
@@ -46,8 +46,8 @@ theorem frage_noe_strafe_anzeige :
 open AustrianLawLean.NOeWLAG.WCSpuelung in
 /-- **Frage:** Darf ich in meinem Haus in Niederösterreich die WC-Spülungen mit Wasser aus meinem eigenen Brunnen betreiben, wenn alle vier
     Voraussetzungen des § 2a Abs 1 NÖ WLAG erfüllt sind?
-    **Antwort:** Ja, aber nur mit Genehmigung der Behörde, und vor der Inbetriebnahme ist der Behörde zu bestätigen, dass keine
-    Verbindung zur öffentlichen Anlage besteht (§ 2a Abs 2); die vier Voraussetzungen sind hier als erfüllt angenommen. -/
+    **Antwort:** Ja, aber Sie brauchen die Genehmigung der Behörde. Vor der Inbetriebnahme müssen Sie ihr außerdem bestätigen, dass
+    keine Verbindung zur öffentlichen Leitung besteht (§ 2a Abs 2). -/
 theorem frage_noe_wc_brunnen :
     voraussetzungen (some true) (some true) (some true) (some true) = some true := by
   decide
@@ -55,57 +55,58 @@ theorem frage_noe_wc_brunnen :
 /-! ## Oberösterreich: Anschluss, Frist und Erlöschen -/
 
 open AustrianLawLean.OoeWVG.Anschluss in
-/-- **Frage:** Ich wohne in Oberösterreich 45 m von der Versorgungsleitung der Gemeinde entfernt, und mein Bedarf kann voll aus
-    dem Gemeindenetz gedeckt werden. Bin ich anschlusspflichtig?
-    **Antwort:** Ja, die Luftliniendistanz ist nicht mehr als 50 m (§ 5 Abs 1 Z 2 Oö. WVG 2015). -/
+/-- **Frage:** Ich wohne in Oberösterreich 45 m von der Versorgungsleitung der Gemeinde, und mein Bedarf kann voll aus dem Gemeindenetz
+    gedeckt werden. Bin ich anschlusspflichtig?
+    **Antwort:** Ja, weil die Luftlinie nicht mehr als 50 m beträgt (§ 5 Abs 1 Oö. Wasserversorgungsgesetz 2015). -/
 theorem frage_ooe_anschluss_45m :
     anschlusspflicht (muster 4500) = .besteht := by
   decide
 
 open AustrianLawLean.OoeWVG.Anschluss in
-/-- **Frage:** Ich bin in Oberösterreich Mitglied einer Wassergenossenschaft, die mein Haus schon versorgt. Muss ich zusätzlich an die Gemeinde
-    anschließen?
-    **Antwort:** Nein, Objekte, die bereits tatsächlich durch eine Wassergenossenschaft versorgt werden, sind ausgenommen
-    (§ 6 Abs 1 Z 2 Oö. WVG 2015). -/
+/-- **Frage:** In Oberösterreich versorgt mich schon eine Wassergenossenschaft. Muss ich zusätzlich an die Gemeindeleitung anschließen?
+    **Antwort:** Nein, Objekte, die eine Wassergenossenschaft tatsächlich versorgt, sind ausgenommen (§ 6 Abs 1 Oö.
+    Wasserversorgungsgesetz 2015). -/
 theorem frage_ooe_genossenschaft :
     anschlusspflicht { muster 3000 with genossenschaft := true } = .keine := by
   decide
 
 open AustrianLawLean.OoeWVG.Ausnahmen in
-/-- **Frage:** Im Bescheid meiner oberösterreichischen Gemeinde stand kein Hinweis auf die Ausnahme nach § 6 Oö. WVG 2015. Ist ein Antrag nach einem Jahr
-    noch rechtzeitig?
-    **Antwort:** Ja, ohne Hinweis im Bescheid läuft die Antragsfrist nicht ab (§ 5 Abs 5 letzter Satz). -/
+/-- **Frage:** Im Bescheid meiner oberösterreichischen Gemeinde stand kein Hinweis auf die Ausnahme von der Anschlusspflicht. Ist mein
+    Antrag nach einem Jahr noch rechtzeitig?
+    **Antwort:** Ja, ohne diesen Hinweis läuft für Sie keine Antragsfrist (§ 5 Abs 5 Oö. Wasserversorgungsgesetz 2015). -/
 theorem frage_ooe_antrag_ohne_hinweis :
-    antragRechtzeitig false 365 = some true := by
+    antragRechtzeitig false ⟨2026, 1, 5⟩ none ⟨2027, 1, 5⟩ = some true := by
   decide
 
 open AustrianLawLean.OoeWVG.Ausnahmen in
-/-- **Frage:** Ich habe in Oberösterreich den Antrag auf Ausnahme von der Anschlusspflicht am 29. Tag nach Zustellung des
-    Bescheids mit Hinweis gestellt. Ist er noch rechtzeitig?
-    **Antwort:** Offen. Am 28. Tag ist er rechtzeitig, am 29. Tag hängt es davon ab, ob sich das Fristende auf einen Werktag
-    verschiebt (§ 33 Abs 2 AVG); der Wochentag ist im Modell nicht erfasst. -/
+/-- **Frage:** Mein oberösterreichischer Bescheid mit Hinweis wurde am 1. Juni 2027 zugestellt. Ist mein Antrag auf Ausnahme noch
+    rechtzeitig, wenn er am 30. Juni 2027 bei der Behörde einlangt und ich ihn am 29. Juni zur Post gegeben habe?
+    **Antwort:** Das ist offen. Die vier Wochen endeten am Dienstag, 29. Juni. Ob für diese Frist die Postaufgabe genügt, ist nicht
+    geklärt (§ 6 Abs 2 Oö. Wasserversorgungsgesetz 2015). Sorgen Sie deshalb dafür, dass Ihr Antrag innerhalb der Frist
+    einlangt. -/
 theorem frage_ooe_antrag_29_tag :
-    antragRechtzeitig true 28 = some true ∧ antragRechtzeitig true 29 = none := by
-  decide
+    antragRechtzeitig true ⟨2027, 6, 1⟩ (some ⟨2027, 6, 29⟩) ⟨2027, 6, 30⟩ = none ∧
+    antragRechtzeitig true ⟨2027, 6, 1⟩ none ⟨2027, 6, 29⟩ = some true := by
+  decide +kernel
 
 /-! ## Vorarlberg: Anschlussrecht und Strafe -/
 
 open AustrianLawLean.VbgWVG.Anschluss in
-/-- **Frage:** Ich habe in Vorarlberg ein Wohnhaus im Versorgungsbereich mit einer schon bestehenden eigenen Quelle, deren Wasser die Gesundheit
-    nicht gefährdet. Muss ich an die Gemeindeleitung anschließen?
-    **Antwort:** Nein, der Anschlusszwang entfällt nach § 4 Abs 2 lit c Vlbg. WVG; Sie haben aber ein Anschlussrecht nach
-    § 4 Abs 4, wenn der Ausbau nicht widerspricht, die Leistungsfähigkeit nicht überstiegen wird und keine Rechte nach § 9
-    eingeräumt werden müssen. -/
+/-- **Frage:** Mein Wohnhaus in Vorarlberg liegt im Versorgungsbereich und hat eine eigene Quelle, deren Wasser die Gesundheit nicht
+    gefährdet. Muss ich an die Gemeindeleitung anschließen?
+    **Antwort:** Nein, der Anschlusszwang entfällt (§ 4 Abs 2 Vorarlberger Wasserversorgungsgesetz). Sie dürfen aber anschließen,
+    wenn der Ausbau nicht dagegen spricht, die Leistungsfähigkeit nicht überschritten wird und keine Rechte an fremden
+    Grundstücken nötig sind (§ 4 Abs 4). -/
 theorem frage_vbg_eigene_quelle :
     zwang { muster with eigeneAnlageUnbedenklich := some true } = .keinZwang ∧
     anspruch { muster with eigeneAnlageUnbedenklich := some true } = .recht := by
   decide
 
 open AustrianLawLean.VbgWVG.Anschluss in
-/-- **Frage:** Kann in Vorarlberg für einen Verstoß gegen die Wasserleitungsordnung eine Geldstrafe von mehr als 7 000 Euro
-    verhängt werden?
-    **Antwort:** Nein, höchstens 7 000 Euro; verhängt wird die Strafe von der Bezirkshauptmannschaft (§ 11 Abs 3 Vlbg. WVG). Ausgewiesen: Der Satz nennt nur den Betrag; die Behörde steht nicht im Modell. -/
-theorem frage_vbg_strafe :
+/-- **Frage:** Kann ich in Vorarlberg für einen Verstoß gegen die Wasserleitungsordnung mehr als 7 000 Euro Strafe bekommen?
+    **Antwort:** Nein, höchstens 7 000 Euro (§ 11 Abs 3 Vorarlberger Wasserversorgungsgesetz). Die Strafe verhängt die
+    Bezirkshauptmannschaft. -/
+theorem frage_vbg_strafe_wasser :
     hoechststrafeEuro = 7000 := by
   decide
 

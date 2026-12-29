@@ -23,23 +23,26 @@ Ausschreibung erfolgt ist. Für Fälle vor dem 1. 1. 2022 gibt die Funktion `fri
   angemessenen Schadenersatz, „mindestens jedoch auf einen Schadenersatz in Höhe von € 1.000,-“. Das ist eine allgemeine Vorschrift,
   nicht auf eine Belästigung beschränkt. Für die Belästigung wiederholt § 27 Abs 3 den Betrag, wenn der Nachteil nicht in einer
   Vermögenseinbuße besteht (`mindestSchadenersatz`).
-* **Bewerbung: zwei Untergrenzen als Eingaben.** Nach § 18 Abs 2 beträgt der Ersatzanspruch mindestens drei Monatsbezüge, wenn die
+* **Bewerbung: zwei Untergrenzen mit dem Betrag der Gehaltsstufe 2.** Nach § 18 Abs 2 beträgt der Ersatzanspruch mindestens drei Monatsbezüge, wenn die
   Bewerberin bei diskriminierungsfreier Auswahl die Stelle erhalten hätte (Ziffer 1). Hätte sie die Stelle wegen besserer Eignung der
   anderen Bewerberin auch ohne Diskriminierung nicht erhalten, sind es mindestens ein Monatsbezug der Gehaltsstufe 2 der Dienstklasse V
-  (Ziffer 2). Beide Beträge sind Eingaben. Welcher Monatsbezug in Ziffer 1 gemeint ist, sagt der Wortlaut nicht: Lesart, der
-  Monatsbezug der Stelle. Ob der Betrag des § 18 Abs 2 neben dem allgemeinen Mindestbetrag des § 30 gilt oder ihn ersetzt, sagt der
+  (Ziffer 2). Der Schlussteil nach der Aufzählung („des für die Gehaltsstufe 2 der Dienstklasse V […] gebührenden Betrages“)
+  gilt für beide Ziffern; der Monatsbezug der Stelle spielt keine Rolle. Der Betrag ist eine Eingabe. Ob der Betrag des § 18 Abs 2 neben dem allgemeinen Mindestbetrag des § 30 gilt oder ihn ersetzt, sagt der
   Wortlaut nicht: offen, nicht zusammengerechnet.
 * **Beweislast voll beim Beklagten.** Nach § 36 hat die betroffene Person die Tatsachen glaubhaft zu machen, die eine Diskriminierung
   vermuten lassen. Die beklagte Partei hat dann zu beweisen, dass keine Diskriminierung vorgelegen ist. Der Maßstab ist ein anderer
   als im Bgld. GADG, wo es nur auf die überwiegende Wahrscheinlichkeit ankommt.
 * **Fristen mit einer Ziffer 3 zweimal.** § 32 Abs 2 zählt im RIS-Text zweimal die Ziffer 3: Ansprüche nach § 25 Abs 3 binnen sechs
   Monaten, Ansprüche wegen Belästigung nach § 27 binnen eines Jahres ab Beendigung der Belästigung. Das Modell führt beide.
+  Den Beginn je Anspruch gibt `beginnFuer`: Kenntnis (Z 1), bei Kündigung Zugang oder, beim befristeten Dienstverhältnis, die
+  Beendigung durch Zeitablauf (Z 2 und erste Z 3), bei Belästigung deren Ende (zweite Z 3). Ein Antrag auf ein Gutachten der
+  Gleichbehandlungskommission oder deren amtswegiges Tätigwerden hemmt die Fristen (§ 35 Abs 1).
 
 ## Nicht modelliert
 
 * Die Diskriminierungsverbote selbst, die Rechtfertigungsgründe, das Benachteiligungsverbot und die Rechtsfolgen der Beendigung: modelliert sind nur Entschädigung, Bewerbungsersatz, Fristdauern und Beweislast.
-* Die Hemmung nach § 35 (Antrag auf ein Gutachten der Gleichbehandlungskommission, amtswegiges Tätigwerden) und der Lauf nach der
-  Zustellung (mindestens drei Monate, § 35 Abs 2). Die Fristen hier gelten ohne Hemmung.
+* Die Rechnung der Hemmung nach § 35 (Antrag auf ein Gutachten der Gleichbehandlungskommission, amtswegiges Tätigwerden) und
+  des Laufs nach der Zustellung (mindestens drei Monate, § 35 Abs 2). Die Dauern hier gelten ohne Hemmung.
 * Die Verjährung nach § 32 Abs 2 Z 4 (drei Jahre nach § 1486 oder § 1489 ABGB) für die Ansprüche nach §§ 19, 20, 21, 24, 26 und 38
   Abs 3 und 5.
 * Das Fristende (Wochenende, Feiertag, § 33 AVG oder § 903 ABGB). Hier wird nur die Dauer genannt.
@@ -86,13 +89,40 @@ inductive Frist where
   | monate (n : Nat)
   deriving DecidableEq, Repr
 
-/-- § 32 Abs 2 Z 1 bis 3: Dauer der Frist zur gerichtlichen Geltendmachung. Der Beginn richtet sich nach dem Absatz: Ablauf des
-Tages der Kenntnis (Z 1), Zugang (Z 2), Zeitpunkt der Beendigung (Z 3). Die Hemmung nach § 35 ist nicht berücksichtigt. -/
+/-- § 32 Abs 2 Z 1 bis 3: Dauer der Frist zur gerichtlichen Geltendmachung; den Beginn gibt `beginnFuer`. Die Hemmung nach § 35
+(Gutachten der Gleichbehandlungskommission) ist nicht berücksichtigt. -/
 def fristFuer : Anspruch → Frist
   | .bewerbung => .monate 6
   | .anfechtungKuendigung => .tage 14
   | .kuendigungSonstige => .monate 6
   | .belaestigung => .monate 12
+
+/-- Womit eine Frist beginnt (gleiche Werte in den vier Ländermodulen). -/
+inductive Fristbeginn where
+  /-- Mit Ablauf des Tages der Kenntnis. -/
+  | ablaufDesTagesDerKenntnis
+  /-- Ab Kenntnis (der Text nennt keinen Ablauf des Tages). -/
+  | kenntnis
+  /-- Ab Zugang der Kündigung, Entlassung oder Auflösung. -/
+  | zugang
+  /-- Ab Zugang; beim befristeten Dienstverhältnis, das durch Zeitablauf endet, ab dieser Beendigung. -/
+  | zugangOderZeitablauf
+  /-- Ab der Beendigung der Belästigung. -/
+  | beendigungDerBelaestigung
+  /-- Das Gesetz nennt keinen Beginn (Verjährung nach § 1486 ABGB oder Antragsfrist ohne Beginn). -/
+  | imGesetzNichtGenannt
+  deriving DecidableEq, Repr
+
+/-- § 32 Abs 2: Beginn der Frist je Anspruch. -/
+def beginnFuer : Anspruch → Fristbeginn
+  | .bewerbung => .ablaufDesTagesDerKenntnis
+  | .anfechtungKuendigung => .zugangOderZeitablauf
+  | .kuendigungSonstige => .zugangOderZeitablauf
+  | .belaestigung => .beendigungDerBelaestigung
+
+/-- Bei der Kündigung zählt der Zugang, nicht die spätere Beendigung; das Ende der Belästigung gilt nur für § 27. -/
+example : beginnFuer .kuendigungSonstige = .zugangOderZeitablauf ∧ beginnFuer .belaestigung = .beendigungDerBelaestigung :=
+  ⟨rfl, rfl⟩
 
 /-- Ausgewiesen (Entfaltung der Tabelle): 14 Tage für die Anfechtung, sechs Monate für die übrige Kündigung. -/
 example : fristFuer .anfechtungKuendigung = .tage 14 := rfl
@@ -138,17 +168,18 @@ inductive Bewerbungsfall where
   | bessereEignungAnderer
   deriving DecidableEq, Repr
 
-/-- § 18 Abs 2 in Cent. `monatsbezugCent` (Eingabe): der Monatsbezug der Stelle (Lesart für Ziffer 1); `gehaltsstufe2Cent`
-(Eingabe): der Betrag der Gehaltsstufe 2 der Dienstklasse V. Ziffer 1: mindestens drei Monatsbezüge; Ziffer 2: mindestens ein
-Betrag der Gehaltsstufe 2. -/
-def ersatzBewerbungMindestCent (f : Bewerbungsfall) (monatsbezugCent gehaltsstufe2Cent : Nat) : Nat :=
+/-- § 18 Abs 2 in Cent. `gehaltsstufe2Cent` (Eingabe): der Betrag der Gehaltsstufe 2 der Dienstklasse V. Der Schlussteil des
+§ 18 Abs 2 gilt für beide Ziffern; der Monatsbezug der Stelle hat keine Bedeutung. Ziffer 1: mindestens drei dieser Beträge;
+Ziffer 2: mindestens einer. -/
+def ersatzBewerbungMindestCent (f : Bewerbungsfall) (gehaltsstufe2Cent : Nat) : Nat :=
   match f with
-  | .haetteStelleErhalten => 3 * monatsbezugCent
+  | .haetteStelleErhalten => 3 * gehaltsstufe2Cent
   | .bessereEignungAnderer => gehaltsstufe2Cent
 
-/-- Nicht-Leerheit: beide Fälle geben verschiedene Beträge, wenn die Eingaben es verlangen. -/
-example : ersatzBewerbungMindestCent .haetteStelleErhalten 300000 120000 = 900000 := rfl
-example : ersatzBewerbungMindestCent .bessereEignungAnderer 300000 120000 = 120000 := rfl
+/-- Bei einem Betrag der Gehaltsstufe 2 von 1 200 Euro sind es 3 600 Euro (Ziffer 1) und 1 200 Euro (Ziffer 2), auch wenn die
+Stelle 3 000 Euro Monatsbezug hätte. -/
+example : ersatzBewerbungMindestCent .haetteStelleErhalten 120000 = 360000 := rfl
+example : ersatzBewerbungMindestCent .bessereEignungAnderer 120000 = 120000 := rfl
 
 /-- § 36: Ergebnis der Glaubhaftmachung. -/
 inductive Beweisfolge where
@@ -198,5 +229,12 @@ example : fristAm ⟨2021, 12, 31⟩ .bewerbung = none := by decide
 example : fristAm ⟨2022, 1, 1⟩ .bewerbung = some (.monate 6) := by decide
 example : mindestAm ⟨2021, 12, 31⟩ .ja = none := by decide
 example : mindestAm ⟨2022, 1, 1⟩ .ja = some (.cent 100000) := by decide
+
+/-- Der Fristbeginn je Anspruch, wie er im Gesetz steht. -/
+theorem beginn_tabelle_ktn :
+    beginnFuer .bewerbung = .ablaufDesTagesDerKenntnis ∧
+    beginnFuer .anfechtungKuendigung = .zugangOderZeitablauf ∧
+    beginnFuer .kuendigungSonstige = .zugangOderZeitablauf ∧
+    beginnFuer .belaestigung = .beendigungDerBelaestigung := by decide
 
 end AustrianLawLean.KtnLGlBG

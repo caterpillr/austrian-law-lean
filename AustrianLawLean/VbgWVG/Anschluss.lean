@@ -191,7 +191,7 @@ theorem eisenbahn_nicht_fuer_wohnhaus : zwang { muster with eisenbahn := some tr
   decide
 
 /-- Eine bewilligte Ausnahme nach § 4 Abs 3 hebt den Zwang auf. -/
-theorem bewilligte_ausnahme : zwang { muster with ausnahmeBewilligt := true } = .keinZwang := by
+theorem bewilligte_ausnahme_vbgAnschluss : zwang { muster with ausnahmeBewilligt := true } = .keinZwang := by
   decide
 
 /-- Beispiel: Betrieb mit üblichem Bedarf außerhalb des Versorgungsbereichs: Anschlussrecht, weil Ausbau und Leistung nicht betroffen sind. -/

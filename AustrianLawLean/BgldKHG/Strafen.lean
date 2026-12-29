@@ -129,7 +129,7 @@ theorem bgld_hoechstbetrag_grenze :
     220000 ≤ hoechstbetragCent false ∧ ¬ (220001 ≤ hoechstbetragCent false) := by decide
 
 /-- Der Höchstbetrag ist eine Obergrenze: mit erschwerenden Umständen steigt er, ohne sie nie. -/
-theorem hoechstbetrag_monoton (e : Bool) : hoechstbetragCent false ≤ hoechstbetragCent e := by
+theorem hoechstbetrag_monoton_bgldKatastrophe (e : Bool) : hoechstbetragCent false ≤ hoechstbetragCent e := by
   cases e <;> decide
 
 end AustrianLawLean.BgldKHG.Strafen

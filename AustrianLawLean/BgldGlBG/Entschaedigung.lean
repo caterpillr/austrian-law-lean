@@ -25,11 +25,12 @@ und Beträge des bisherigen Gesetzes. Für frühere Fälle ist das Ergebnis nich
   nach § 32 Abs 9) und nach § 39 Abs 2 (Antidiskriminierung) hat die belästigte Person „mindestens 1 500 Euro“ als Entschädigung,
   „soweit der Nachteil nicht in einer Vermögenseinbuße besteht“. Für die Entschädigung der persönlichen Beeinträchtigung bei den
   übrigen Ansprüchen nennt das Gesetz keinen Mindestbetrag. Die Bewerbung hat einen eigenen Betrag (§ 22 Abs 2).
-* **Bewerbung: Untergrenze in der ersten Ziffer, Obergrenze in der zweiten.** Nach § 22 Abs 2 beträgt der Ersatzanspruch
+* **Bewerbung: Untergrenze in der ersten Ziffer, Obergrenze in der zweiten, beide mit dem Betrag der Gehaltsstufe 2.** Nach § 22 Abs 2 beträgt der Ersatzanspruch
   mindestens drei Monatsbezüge, wenn die Bewerberin bei diskriminierungsfreier Auswahl die Stelle erhalten hätte (Ziffer 1).
   Ist sie wegen besserer Eignung der anderen Person auch ohne Diskriminierung nicht zum Zug gekommen, beträgt er „bis zu drei
-  Monatsbezüge“ der Gehaltsstufe 2 der Dienstklasse V (Ziffer 2): eine Obergrenze, keine feste Summe. Welcher Monatsbezug in der
-  ersten Ziffer gemeint ist, sagt der Wortlaut nicht: Lesart, der Monatsbezug der Stelle.
+  Monatsbezüge“ (Ziffer 2): eine Obergrenze, keine feste Summe. Der Schlussteil nach der Aufzählung („des für die Gehaltsstufe 2
+  der Dienstklasse V der Landesbeamten der allgemeinen Verwaltung gebührenden Betrages“) gilt für beide Ziffern; der Monatsbezug
+  der Stelle spielt keine Rolle (ebenso ist § 26 Abs 2 gebaut).
 * **Beweislast in drei Wegen.** Die Glaubhaftmachung genügt zunächst (§ 33 Abs 1, § 40 Abs 1). Bei Belästigung muss die
   beklagte Partei die glaubhaft gemachten Tatsachen widerlegen, nicht nur die Diskriminierung ausschließen (§ 40 Abs 2). Ist die
   Glaubhaftmachung wegen einer Pflichtverletzung des Rechtsträgers bei Ansprüchen nach § 23 Abs 1 nicht möglich, ist der Anspruch
@@ -38,15 +39,17 @@ und Beträge des bisherigen Gesetzes. Für frühere Fälle ist das Ergebnis nich
   nicht nachgekommen ist; dann ist der Anspruch im Sinn des Abs 1 glaubhaft zu machen (§ 33 Abs 2 Satz 2). Dieser Nachweis ist eine
   Eingabe (`ausnahmeNachgewiesen`).
 * **Fristen mit verschiedenem Beginn.** Die Fristen nach § 32 laufen ab Kenntnis (Ablauf des Tages), ab Zugang oder ab der
-  Beendigung, je nach Absatz. Die Verjährungsfristen von drei Jahren (§ 32 Abs 3, Abs 6, Abs 9, § 39 Abs 4 Satz 2) gelten nach dem
+  Beendigung der Belästigung, je nach Absatz (`beginnFuer`). Ein Antrag auf ein Schlichtungsverfahren nach § 56 oder auf Prüfung
+  bei der oder dem Gleichbehandlungsbeauftragten oder der Kommission hemmt die Fristen des § 32 Abs 1 bis 9 (§ 32 Abs 11); für
+  § 39 nennt das Gesetz keine Hemmung. Die Verjährungsfristen von drei Jahren (§ 32 Abs 3, Abs 6, Abs 9, § 39 Abs 4 Satz 2) gelten nach dem
   Wortlaut nur für diese Ansprüche. Ansprüche aus der Hoheitsverwaltung (§ 39 Abs 4 Satz 1) haben im Gesetz keine Frist: `none`
   bedeutet ‚das Gesetz nennt keine Frist‘, nicht ‚keine Frist läuft‘.
 
 ## Nicht modelliert
 
 * Die Diskriminierungsverbote selbst, die Rechtfertigungsgründe, das Benachteiligungsverbot und die Rechtsfolgen der Beendigung: modelliert sind nur Entschädigung, Bewerbungsersatz, Fristdauern und Beweislast.
-* Die Hemmung der Fristen nach § 32 Abs 11 (Antrag auf Schlichtungsverfahren nach § 56, Prüfung bei der
-  Gleichbehandlungsbeauftragten oder der -kommission). Die Fristen hier gelten ohne Hemmung.
+* Die Rechnung der Hemmung nach § 32 Abs 11 (Antrag auf Schlichtungsverfahren nach § 56, Prüfung bei der oder dem
+  Gleichbehandlungsbeauftragten oder der Kommission; nur für § 32 Abs 1 bis 9). Die Dauern hier gelten ohne Hemmung.
 * Das Fristende (Wochenende, Feiertag, § 33 AVG oder § 903 ABGB). Hier wird nur die Dauer genannt.
 * Den Vorrang des Amtshaftungsrechts (§ 39 Abs 1): ob dieses Gesetz einen Anspruch überhaupt begründet.
 * Die Höhe der Entschädigung über den Mindestbetrag hinaus (§ 39 Abs 3, Bemessungsgrundsätze, kein Betrag).
@@ -87,9 +90,9 @@ inductive Anspruch where
   | arbeitsbedingungenVertrag
   /-- § 29 Abs 1, § 32 Abs 4 Satz 1: Anfechtung einer Kündigung, Entlassung oder Auflösung (14 Tage). -/
   | anfechtungKuendigung
-  /-- § 29 Abs 2, § 32 Abs 4 Satz 2: Feststellungsklage bei befristetem Dienstverhältnis (14 Tage). -/
+  /-- § 29 Abs 2, § 32 Abs 4 Satz 1: Feststellungsklage bei befristetem Dienstverhältnis (14 Tage). -/
   | feststellungsklage
-  /-- § 29 Abs 3, § 32 Abs 4 Satz 3: übrige Ansprüche wegen Kündigung oder Beendigung (sechs Monate). -/
+  /-- § 29 Abs 3, § 32 Abs 4 Satz 2: übrige Ansprüche wegen Kündigung oder Beendigung (sechs Monate). -/
   | kuendigungSonstige
   /-- § 30, § 32 Abs 5: Belästigung vertraglich Bediensteter (drei Jahre ab Beendigung der Belästigung). -/
   | belaestigungDienst
@@ -117,8 +120,8 @@ inductive Frist where
   deriving DecidableEq, Repr
 
 /-- Dauer der Frist oder Verjährungsfrist nach § 32 Abs 1 bis 9 und § 39 Abs 4. `none`: das Gesetz nennt für diesen
-Anspruch keine Frist (kein „nein“: siehe Befunde). Der Beginn richtet sich nach dem jeweiligen Absatz: Ablauf des Tages der
-Kenntnis, Zugang oder Beendigung. Die Hemmung nach § 32 Abs 11 ist nicht berücksichtigt. -/
+Anspruch keine Frist (kein „nein“: siehe Befunde). Den Beginn gibt `beginnFuer`. Die Hemmung nach § 32 Abs 11 (Schlichtungs- oder
+Kommissionsverfahren, Gleichbehandlungsbeauftragte; nur § 32) ist nicht berücksichtigt. -/
 def fristFuer : Anspruch → Option Frist
   | .bewerbung => some (.monate 6)
   | .aufstiegVertrag => some (.monate 6)
@@ -134,6 +137,43 @@ def fristFuer : Anspruch → Option Frist
   | .belaestigungAntidiskriminierung => some (.jahre 3)
   | .diskriminierungAllgemein => some (.jahre 3)
   | .hoheitsverwaltung => none
+
+/-- Womit eine Frist beginnt (gleiche Werte in den vier Ländermodulen). -/
+inductive Fristbeginn where
+  /-- Mit Ablauf des Tages der Kenntnis. -/
+  | ablaufDesTagesDerKenntnis
+  /-- Ab Kenntnis (der Text nennt keinen Ablauf des Tages). -/
+  | kenntnis
+  /-- Ab Zugang der Kündigung, Entlassung oder Auflösung. -/
+  | zugang
+  /-- Ab Zugang; beim befristeten Dienstverhältnis, das durch Zeitablauf endet, ab dieser Beendigung. -/
+  | zugangOderZeitablauf
+  /-- Ab der Beendigung der Belästigung. -/
+  | beendigungDerBelaestigung
+  /-- Das Gesetz nennt keinen Beginn (Verjährung nach § 1486 ABGB oder Antragsfrist ohne Beginn). -/
+  | imGesetzNichtGenannt
+  deriving DecidableEq, Repr
+
+/-- Beginn der Frist nach § 32 Abs 1 bis 9 und § 39 Abs 4. `none`: das Gesetz nennt keine Frist. -/
+def beginnFuer : Anspruch → Option Fristbeginn
+  | .bewerbung => some .ablaufDesTagesDerKenntnis
+  | .aufstiegVertrag => some .ablaufDesTagesDerKenntnis
+  | .arbeitsbedingungenVertrag => some .imGesetzNichtGenannt
+  | .anfechtungKuendigung => some .zugang
+  | .feststellungsklage => some .zugang
+  | .kuendigungSonstige => some .zugang
+  | .belaestigungDienst => some .beendigungDerBelaestigung
+  | .arbeitsbedingungenBeamte => some .imGesetzNichtGenannt
+  | .aufstiegBeamte => some .ablaufDesTagesDerKenntnis
+  | .kuendigungProvisorisch => some .ablaufDesTagesDerKenntnis
+  | .belaestigungBeamte => some .beendigungDerBelaestigung
+  | .belaestigungAntidiskriminierung => some .beendigungDerBelaestigung
+  | .diskriminierungAllgemein => some .imGesetzNichtGenannt
+  | .hoheitsverwaltung => none
+
+/-- Die Kündigung läuft ab Zugang, die provisorische Kündigung ab Ablauf des Tages der Kenntnis. -/
+example : beginnFuer .anfechtungKuendigung = some .zugang ∧
+    beginnFuer .kuendigungProvisorisch = some .ablaufDesTagesDerKenntnis := ⟨rfl, rfl⟩
 
 /-- Ausgewiesen (Entfaltung der Tabelle): Bewerbung sechs Monate, Anfechtung einer Kündigung 14 Tage. -/
 example : fristFuer .bewerbung = some (.monate 6) ∧ fristFuer .anfechtungKuendigung = some (.tage 14) := ⟨rfl, rfl⟩
@@ -179,8 +219,8 @@ example : mindestEntschaedigung .belaestigungDienst .nein = .nichtFaellig := rfl
 example : mindestEntschaedigung .belaestigungBeamte .ja = .cent 150000 := rfl
 example : mindestEntschaedigung .bewerbung .ja = .keiner := rfl
 
-/-- Ergebnis des Bewerbungsersatzes nach § 22 Abs 2. `mindestens n`: Ziffer 1, drei Monatsbezüge. `hoechstens n`:
-Ziffer 2, bis zu drei Monatsbezüge der Gehaltsstufe 2 der Dienstklasse V. `nachAllgemeinem`: weder Ziffer 1 noch
+/-- Ergebnis des Bewerbungsersatzes nach § 22 Abs 2. `mindestens n`: Ziffer 1, drei Beträge der Gehaltsstufe 2 der Dienstklasse V.
+`hoechstens n`: Ziffer 2, bis zu drei dieser Beträge. `nachAllgemeinem`: weder Ziffer 1 noch
 Ziffer 2 trifft zu; dann setzt § 22 Abs 2 keinen Betrag, es gelten die allgemeinen Ansprüche nach § 22 Abs 1
 (Vermögensschaden und Entschädigung für die persönliche Beeinträchtigung). -/
 inductive Ersatz where
@@ -199,18 +239,19 @@ inductive Bewerbungsfall where
   | keinerDerBeiden
   deriving DecidableEq, Repr
 
-/-- § 22 Abs 2 in Cent. `monatsbezugCent` (Eingabe): der Monatsbezug der Stelle (Lesart für Ziffer 1);
-`gehaltsstufe2Cent` (Eingabe): der Betrag der Gehaltsstufe 2 der Dienstklasse V der Landesbeamten der allgemeinen Verwaltung.
-Ziffer 1 gibt mindestens drei Monatsbezüge, Ziffer 2 höchstens drei Beträge der Gehaltsstufe 2. -/
-def ersatzBewerbung : Bewerbungsfall → Nat → Nat → Ersatz
-  | .haetteStelleErhalten, monatsbezugCent, _ => .mindestens (3 * monatsbezugCent)
-  | .bessereEignungAnderer, _, gehaltsstufe2Cent => .hoechstens (3 * gehaltsstufe2Cent)
-  | .keinerDerBeiden, _, _ => .nachAllgemeinem
+/-- § 22 Abs 2 in Cent. `gehaltsstufe2Cent` (Eingabe): der Betrag der Gehaltsstufe 2 der Dienstklasse V der Landesbeamten der
+allgemeinen Verwaltung. Der Schlussteil des § 22 Abs 2 gilt für beide Ziffern; der Monatsbezug der Stelle hat keine Bedeutung.
+Ziffer 1 gibt mindestens drei dieser Beträge, Ziffer 2 höchstens drei. -/
+def ersatzBewerbung : Bewerbungsfall → Nat → Ersatz
+  | .haetteStelleErhalten, gehaltsstufe2Cent => .mindestens (3 * gehaltsstufe2Cent)
+  | .bessereEignungAnderer, gehaltsstufe2Cent => .hoechstens (3 * gehaltsstufe2Cent)
+  | .keinerDerBeiden, _ => .nachAllgemeinem
 
-/-- Beispiele: Ziffer 1 ist eine Untergrenze, Ziffer 2 eine Obergrenze, ohne Ziffer gibt es keinen Betrag. -/
-example : ersatzBewerbung .haetteStelleErhalten 300000 120000 = .mindestens 900000 := rfl
-example : ersatzBewerbung .bessereEignungAnderer 300000 120000 = .hoechstens 360000 := rfl
-example : ersatzBewerbung .keinerDerBeiden 300000 120000 = .nachAllgemeinem := rfl
+/-- Beispiele: Ziffer 1 ist eine Untergrenze, Ziffer 2 eine Obergrenze, ohne Ziffer gibt es keinen Betrag. Der Betrag ist die
+Gehaltsstufe 2 (120 000 Cent): auch bei einer Stelle mit 3 000 Euro Monatsbezug ist die Untergrenze 3 600 Euro. -/
+example : ersatzBewerbung .haetteStelleErhalten 120000 = .mindestens 360000 := rfl
+example : ersatzBewerbung .bessereEignungAnderer 120000 = .hoechstens 360000 := rfl
+example : ersatzBewerbung .keinerDerBeiden 120000 = .nachAllgemeinem := rfl
 
 /-- Die Beweisart hängt vom Anspruch ab (§ 33 Abs 1 und 3, § 40 Abs 1 und 2). `diskriminierung`: § 33 Abs 1 und § 40 Abs 1
 (Gegenbeweis, dass es wahrscheinlicher ist, dass keine Diskriminierung vorliegt). `belaestigung`: § 40 Abs 2 und § 33 Abs 3
@@ -293,5 +334,22 @@ example : fristAm ⟨2026, 9, 30⟩ .bewerbung = none := by decide
 example : fristAm ⟨2026, 10, 1⟩ .bewerbung = some (some (.monate 6)) := by decide
 example : mindestAm ⟨2026, 9, 30⟩ .belaestigungDienst .ja = none := by decide
 example : mindestAm ⟨2026, 10, 1⟩ .belaestigungDienst .ja = some (.cent 150000) := by decide
+
+/-- Der Fristbeginn je Anspruch, wie er im Gesetz steht. -/
+theorem beginn_tabelle_bgld :
+    beginnFuer .bewerbung = some .ablaufDesTagesDerKenntnis ∧
+    beginnFuer .aufstiegVertrag = some .ablaufDesTagesDerKenntnis ∧
+    beginnFuer .arbeitsbedingungenVertrag = some .imGesetzNichtGenannt ∧
+    beginnFuer .anfechtungKuendigung = some .zugang ∧
+    beginnFuer .feststellungsklage = some .zugang ∧
+    beginnFuer .kuendigungSonstige = some .zugang ∧
+    beginnFuer .belaestigungDienst = some .beendigungDerBelaestigung ∧
+    beginnFuer .arbeitsbedingungenBeamte = some .imGesetzNichtGenannt ∧
+    beginnFuer .aufstiegBeamte = some .ablaufDesTagesDerKenntnis ∧
+    beginnFuer .kuendigungProvisorisch = some .ablaufDesTagesDerKenntnis ∧
+    beginnFuer .belaestigungBeamte = some .beendigungDerBelaestigung ∧
+    beginnFuer .belaestigungAntidiskriminierung = some .beendigungDerBelaestigung ∧
+    beginnFuer .diskriminierungAllgemein = some .imGesetzNichtGenannt ∧
+    beginnFuer .hoheitsverwaltung = none := by decide
 
 end AustrianLawLean.BgldGlBG

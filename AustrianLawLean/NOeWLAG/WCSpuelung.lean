@@ -109,7 +109,7 @@ theorem entziehung_bei_z3_weggefallen :
     entziehungPflicht (some true) (some true) (some false) = some true := by
   decide
 
-theorem uebergang_grenze : uebergangGenehmigt (some true) (some true) 1971 = none ∧
+theorem uebergang_grenze_noeWC : uebergangGenehmigt (some true) (some true) 1971 = none ∧
     uebergangGenehmigt (some true) (some true) 1972 = some false ∧
     uebergangGenehmigt (some true) (some true) 2016 = none ∧
     uebergangGenehmigt (some true) (some true) 2018 = none ∧

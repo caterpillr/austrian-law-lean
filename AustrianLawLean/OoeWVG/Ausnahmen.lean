@@ -1,4 +1,4 @@
-import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.GrundverkehrFrist
 
 open AustrianLawLean.Grundlagen (Datum)
 
@@ -25,11 +25,13 @@ der Anschlusspflicht schon bestand; Altfälle nach dem Oö. Wasserversorgungsges
 
 ## Lesarten
 
-* Vier Wochen (§ 6 Abs 2 Z 1) sind 28 Tage ab Zustellung. Fällt der 28. Tag auf einen Samstag, Sonntag oder Feiertag, endet
-  die Frist nach § 33 Abs 2 AVG am nächsten Werktag (Anwendung des AVG, weil die Behörde nach dem AVG entscheidet). Das Modell
-  kennt keinen Kalender: Tag 28 ist sicher rechtzeitig, Tag 29 bis 33 ist ungeklärt (längste Verschiebung über Feiertage und
-  Wochenende, Annahme), ab Tag 34 verspätet. Eingabe ist der Tag, an dem der Antrag zur Post gegeben wird oder unmittelbar
-  einlangt (§ 33 Abs 3 AVG: der Postlauf zählt nicht).
+* Vier Wochen (§ 6 Abs 2 Z 1) sind 28 Tage ab Zustellung. Fällt der 28. Tag auf einen Samstag, Sonntag oder Feiertag, rückt
+  das Ende auf den nächsten Werktag: nach § 33 Abs 2 AVG (Verfahrensfrist) und nach Art 5 EuFrÜb (materiellrechtliche Frist,
+  VwGH 95/18/0786) gleich; am 24. Dezember und am Karfreitag, wo die Regeln auseinandergehen, ist es ungeklärt. Berührt die
+  Frist die Zeit vom 22. März bis 30. April 2020, ist bis zum so verlängerten Ende ungeklärt (COVID-19-VwBG § 2).
+* Eingabe ist der Tag, an dem der Antrag bei der Behörde einlangt, und gegebenenfalls der Tag der Postaufgabe. Ob der Postlauf
+  nicht zählt (§ 33 Abs 3 AVG), hängt davon ab, ob die Frist verfahrensrechtlich ist; das ist nicht entschieden: Wer nur mit der
+  Postaufgabe rechtzeitig wäre, bekommt ein ungeklärtes Ergebnis.
 * § 6 Abs 2 gilt nur für Objekte, die beim Entstehen der Anschlusspflicht schon eine eigene Wasserversorgungsanlage hatten
   (Eingabe `bestandBeiEntstehen`).
 * Ohne Hinweis im Bescheid läuft die Antragsfrist nach dem Wortlaut nicht ab (§ 5 Abs 5 letzter Satz): Das Modell gibt dann
@@ -53,12 +55,12 @@ Zu § 7 (Erlöschen) und zur Antragsfrist ist unter den gelesenen Rechtssätzen 
 
 ## Befunde
 
-* `antragsfrist_grenze`: Der 28. Tag nach Zustellung ist rechtzeitig, der 29. bis 33. Tag sind ungeklärt, ab dem 34. Tag ist
+* `antragsfrist_grenze_ooeAusnahme`: Der 28. Tag nach Zustellung ist rechtzeitig, der 29. bis 33. Tag sind ungeklärt, ab dem 34. Tag ist
   der Antrag verspätet.
 * `ohne_hinweis_keine_frist`: Ohne den Hinweis aus § 5 Abs 5 läuft die Antragsfrist nicht, auch nach mehr als vier Wochen.
 * `kosten_zu_niedrig_scheitert`: Unter dem Doppelten der durchschnittlichen Anschlusskosten scheitert die Ausnahme, auch
   wenn die übrigen Voraussetzungen erfüllt sind.
-* `erloeschen_grenze`: Ein im 60. bis 65. vollen Monat vorgelegter Befund hält die Ausnahme aufrecht; wird er erst im 67.
+* `erloeschen_grenze_ooeAusnahme`: Ein im 60. bis 65. vollen Monat vorgelegter Befund hält die Ausnahme aufrecht; wird er erst im 67.
   oder gar nicht vorgelegt, erlischt sie; bei 66 Monaten und bei Vorlage vor Ablauf der fünf Jahre ist es offen.
 * `befristung_zehn_jahre`: Nach mehr als zehn Jahren gilt die Ausnahme auch mit rechtzeitigem Befund nicht mehr.
 
@@ -74,7 +76,7 @@ Zu § 7 (Erlöschen) und zur Antragsfrist ist unter den gelesenen Rechtssätzen 
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: §§ 5 Abs 5, 6 Abs 2, 7 Oö. WVG 2015 | `antragsfrist_grenze`, `erloeschen_grenze`
+-- Modultabelle: §§ 5 Abs 5, 6 Abs 2, 7 Oö. WVG 2015 | `antragsfrist_grenze_ooeAusnahme`, `erloeschen_grenze_ooeAusnahme`
 
 namespace AustrianLawLean.OoeWVG.Ausnahmen
 
@@ -85,13 +87,19 @@ def und3 : Option Bool → Option Bool → Option Bool
   | some true, some true => some true
   | _, _ => none
 
-/-- § 6 Abs 2 Z 1: Antrag binnen vier Wochen (28 Tage) nach Zustellung; Tag 29 bis 33 ungeklärt (Verschiebung des
-    Fristendes), ab Tag 34 verspätet. Ohne Hinweis (§ 5 Abs 5) läuft keine Frist. -/
-def antragRechtzeitig (hinweis : Bool) (tageNachZustellung : Nat) : Option Bool :=
+/-- § 6 Abs 2 Z 1: Antrag binnen vier Wochen nach Zustellung des Bescheids. `einlangen` ist der Tag, an dem der Antrag bei der
+    Behörde einlangt, `postaufgabe` der Tag der Aufgabe, falls er mit der Post kam. Ohne Hinweis (§ 5 Abs 5) läuft keine Frist.
+    `some true`: rechtzeitig, `some false`: verspätet, `none`: ungeklärt. -/
+def antragRechtzeitig (hinweis : Bool) (zustellung : Datum) (postaufgabe : Option Datum) (einlangen : Datum) : Option Bool :=
   if !hinweis then some true
-  else if tageNachZustellung ≤ 28 then some true
-  else if tageNachZustellung ≤ 33 then none
-  else some false
+  else
+    let frist := fun tag => AustrianLawLean.Grundlagen.GrundverkehrFrist.antragsfrist zustellung (zustellung.plusTage 28) tag
+    match frist einlangen with
+    | .ja => some true
+    | .offen => none
+    | .nein => match postaufgabe with
+      | some p => if frist p = .nein then some false else none
+      | none => some false
 
 /-- § 6 Abs 2 Z 4: Kosten (Cent) mindestens doppelt so hoch wie der Durchschnitt (Cent). Die Kosten umfassen nach dem Wortlaut
     Anschlussleitung und alle Einrichtungen, die Wiederherstellung beeinträchtigter Anlagen und Entschädigungen nach § 8 Abs 1. -/
@@ -127,22 +135,29 @@ def erloeschen (vollMonateSeitRechtskraft : Nat) (vorlageMonat : Option Nat) : O
 def ausnahmeAnschluss (bestandBeiEntstehen antrag befund wasser : Option Bool) (kosten : Bool) : Option Bool :=
   und3 bestandBeiEntstehen (und3 (und3 antrag befund) (und3 wasser (some kosten)))
 
-example : antragRechtzeitig true 28 = some true := by decide
-example : antragRechtzeitig true 29 = none := by decide
-example : antragRechtzeitig true 34 = some false := by decide
-example : antragRechtzeitig false 400 = some true := by decide
+/-- Zustellung am 1. Juni 2027: die vier Wochen enden am Dienstag, 29. Juni. -/
+theorem antragsfrist_grenze_ooeAusnahme :
+    antragRechtzeitig true ⟨2027, 6, 1⟩ none ⟨2027, 6, 29⟩ = some true ∧
+    antragRechtzeitig true ⟨2027, 6, 1⟩ none ⟨2027, 6, 30⟩ = some false ∧
+    antragRechtzeitig true ⟨2027, 6, 1⟩ (some ⟨2027, 6, 29⟩) ⟨2027, 7, 1⟩ = none ∧
+    antragRechtzeitig true ⟨2027, 6, 1⟩ (some ⟨2027, 6, 30⟩) ⟨2027, 7, 1⟩ = some false := by
+  decide +kernel
 
-theorem antragsfrist_grenze : antragRechtzeitig true 28 = some true ∧ antragRechtzeitig true 29 = none ∧
-    antragRechtzeitig true 33 = none ∧ antragRechtzeitig true 34 = some false := by
+/-- Endet die Frist an einem Samstag (Zustellung am 8. Mai 2027, Ende 5. Juni), genügt der Montag; bei einer Frist, die das
+    Frühjahr 2020 berührt, ist das Ergebnis ungeklärt. -/
+example : antragRechtzeitig true ⟨2027, 5, 8⟩ none ⟨2027, 6, 7⟩ = some true ∧
+    antragRechtzeitig true ⟨2027, 5, 8⟩ none ⟨2027, 6, 8⟩ = some false ∧
+    antragRechtzeitig true ⟨2020, 3, 2⟩ none ⟨2020, 4, 15⟩ = none := by
+  decide +kernel
+
+theorem ohne_hinweis_keine_frist :
+    antragRechtzeitig false ⟨2027, 1, 1⟩ none ⟨2029, 1, 1⟩ = some true := by
+  decide +kernel
+
+theorem kosten_grenze_ooeAusnahme : kostenDoppelt 19999 10000 = false ∧ kostenDoppelt 20000 10000 = true := by
   decide
 
-theorem ohne_hinweis_keine_frist : antragRechtzeitig false 1000 = some true := by
-  decide
-
-theorem kosten_grenze : kostenDoppelt 19999 10000 = false ∧ kostenDoppelt 20000 10000 = true := by
-  decide
-
-theorem erloeschen_grenze : erloeschen 65 none = some false ∧ erloeschen 66 none = none ∧
+theorem erloeschen_grenze_ooeAusnahme : erloeschen 65 none = some false ∧ erloeschen 66 none = none ∧
     erloeschen 67 none = some true ∧ erloeschen 80 (some 59) = none ∧ erloeschen 80 (some 60) = some false ∧
     erloeschen 80 (some 65) = some false ∧ erloeschen 80 (some 66) = none ∧ erloeschen 80 (some 67) = some true := by
   decide

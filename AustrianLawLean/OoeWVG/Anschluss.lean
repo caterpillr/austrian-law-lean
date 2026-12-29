@@ -51,7 +51,7 @@ Rechtssätze zu den rechenbaren Bestimmungen; sie zitieren die Nummern des alten
   einem Zentimeter nicht mehr.
 * `genossenschaft_befreit`: Wird das Objekt bereits von einer Wassergenossenschaft versorgt, besteht für jede übrige
   Eingabe keine Pflicht (§ 6 Abs 1 Z 2).
-* `feststehend_schlaegt_offen`: Zum Beispiel ergibt eine Entfernung von 60 m ohne alten Anschluss „keine Pflicht“, auch
+* `feststehend_schlaegt_offen_ooeAnschluss`: Zum Beispiel ergibt eine Entfernung von 60 m ohne alten Anschluss „keine Pflicht“, auch
   wenn der Bedarf ungeklärt ist. Mit altem Anschluss (§ 14 Abs 4) besteht die Pflicht (`alter_anschluss_bleibt`).
 
 ## Nicht modelliert
@@ -120,17 +120,17 @@ theorem genossenschaft_befreit (o : Objekt) (h : o.genossenschaft = true) : ansc
   simp [anschlusspflicht, h]
 
 /-- Feststehend schlägt offen, am Beispiel: 60 m ohne alten Anschluss ergibt „keine Pflicht“, auch bei ungeklärtem Bedarf. -/
-theorem feststehend_schlaegt_offen :
+theorem feststehend_schlaegt_offen_ooeAnschluss :
     anschlusspflicht { muster 6000 with bedarfVollGedeckt := none } = .keine := by
   decide
 
 /-- Ungeklärter Bedarf bei Entfernung im Rahmen: offen. -/
-theorem ungeklaert_offen :
+theorem ungeklaert_offen_ooeAnschluss :
     anschlusspflicht { muster 3000 with bedarfVollGedeckt := none } = .offen := by
   decide
 
 /-- Eine bewilligte Ausnahme (§ 6 Abs 2 oder fortwirkend nach § 14 Abs 5) hebt die Pflicht auf. -/
-theorem bewilligte_ausnahme :
+theorem bewilligte_ausnahme_ooeAnschluss :
     anschlusspflicht { muster 300 with ausnahmeBewilligt := true } = .keine := by
   decide
 

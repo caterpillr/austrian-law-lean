@@ -24,6 +24,32 @@
       "kurz": "MABG",
       "gesetzesnummer": "20007997",
       "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR40196026",
+      "hash": "sha256:ac98e3afb1a4278abafac418fe961118637f18d5db9c899c59c43e665fa761d2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/MABG/Berechtigung.lean"
+      ]
+    },
+    {
+      "kurz": "MABG",
+      "gesetzesnummer": "20007997",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR40204904",
+      "hash": "sha256:b3d9763ddaa8afa8abe55c8161c7aacdf10720958f89262db1aa97b8553f7b85",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/MABG/Berechtigung.lean"
+      ]
+    },
+    {
+      "kurz": "MABG",
+      "gesetzesnummer": "20007997",
+      "art": "§",
       "nummer": "20",
       "dokumentnummer": "NOR40142493",
       "hash": "sha256:d45336709163b1fdbb925a6ef4f9ce66947111da99da06cc7d74ef9f210ba4e7",
@@ -123,6 +149,19 @@
       "hash_stand": "2026-12-29",
       "dateien": [
         "AustrianLawLean/MMHmG/Berechtigung.lean"
+      ]
+    },
+    {
+      "kurz": "MABG",
+      "gesetzesnummer": "20007997",
+      "art": "§",
+      "nummer": "41",
+      "dokumentnummer": "NOR40264090",
+      "hash": "sha256:f254eab707f3378b88c62a458e840201f5ee2e1b542008c876ec80317703918e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/MABG/Berechtigung.lean"
       ]
     }
   ]

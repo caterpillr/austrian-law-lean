@@ -76,6 +76,34 @@
       "gesetzesnummer": "20001057",
       "land": "Tirol",
       "art": "§",
+      "nummer": "55",
+      "dokumentnummer": "LTI40054505",
+      "hash": "sha256:391de92f46429bc0b62a85b76c673a9427e0494345021736eb2d760238a3b25e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/TirGlBG/Entschaedigung.lean"
+      ]
+    },
+    {
+      "kurz": "Tir. GlBG",
+      "gesetzesnummer": "20001057",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "56",
+      "dokumentnummer": "LTI40056147",
+      "hash": "sha256:0da099eba7c0ea8579a5e00ca932a9aa837fc5a0c4604c7b4e9855ec79371649",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/TirGlBG/Entschaedigung.lean"
+      ]
+    },
+    {
+      "kurz": "Tir. GlBG",
+      "gesetzesnummer": "20001057",
+      "land": "Tirol",
+      "art": "§",
       "nummer": "67",
       "dokumentnummer": "LTI40054517",
       "hash": "sha256:431ed3b4411f4bca37b4243b8e50b34d5f8ea2ab7a5449047c314631be8deff9",
