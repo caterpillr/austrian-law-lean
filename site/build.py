@@ -311,6 +311,7 @@ DIAGRAMM_SEITEN = [
     ("site/polizeikontrolle-diagramm.md", "diagramme/polizeikontrolle.html"),
     ("site/pflege-diagramme.md", "diagramme/pflege.html"),
     ("site/pflegegeld-diagramm.md", "diagramme/pflegegeld.html"),
+    ("site/vertretung-diagramm.md", "diagramme/vertretung.html"),
     ("site/behoerde-diagramme.md", "diagramme/behoerde.html"),
     ("site/strafzettel-diagramm.md", "diagramme/strafzettel.html"),
     ("site/sozialversicherung-diagramme.md", "diagramme/sozialversicherung.html"),

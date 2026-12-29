@@ -8,4 +8,5 @@ Pflegegeld, Vertretung, Freiheitsbeschränkung im Heim, Pflege durch Angehörige
 
 <div class="entry">
   <a class="entry-card" href="diagramme/pflegegeld.html"><b>Welche Pflegegeldstufe?</b><span>Stunden, Zuschläge, Mindeststufen, Antrag und Klage.</span></a>
+  <a class="entry-card" href="diagramme/vertretung.html"><b>Jemand kann nicht mehr selbst entscheiden</b><span>Vorsorgevollmacht, Erwachsenenvertretung, Behandlung, Umzug, Patientenverfügung.</span></a>
 </div>
