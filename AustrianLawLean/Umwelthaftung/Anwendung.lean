@@ -37,12 +37,9 @@ Fassungen `LBG40009891` und `LBG40015793` und die geltende; Stmk.: `LST40002154`
 Prüftag (`pruefTag`) ist eine Eingabe. Lesart: „mehr als 30 Jahre vergangen“ misst bis zum Prüftag, nicht bis
 zum Tag des Schadens; die Lesart steht nicht im Gesetz.
 
-Die Strafbestimmung: Der Gerichtsvorbehalt steht im Bgld. UHG (§ 14 Abs 4) in allen Fassungen. Im Stmk. UHG stand er
-bis zum 31. Dezember 2013 (§ 15 Abs 4); danach fehlt er im Gesetz. Ob der allgemeine Vorbehalt des § 22 Abs 1 VStG
-trotzdem gilt, ist eine offene Lesart (siehe Befunde). Nach § 1 Abs 2 VStG richtet sich die Strafe nach dem Recht zur
-Zeit der Tat, außer das Recht zur Zeit der Entscheidung ist in seiner Gesamtauswirkung günstiger. Die Tatzeit wirkt
-im Modell nur im Stmk. UHG über den Vorbehalt bis 2013 (`StmkUHG.Anwendung.strafe`, Parameter `tat`); der Strafrahmen
-bleibt gleich.
+Die Strafbestimmung: Der Gerichtsvorbehalt steht im Bgld. UHG (§ 14 Abs 4) in allen Fassungen. Im Stmk. UHG stand er bis zum
+31. Dezember 2013 (§ 15 Abs 4); seither gilt der allgemeine Vorbehalt des § 22 Abs 1 VStG, weil das Gesetz nichts anderes bestimmt
+(Näheres in `StmkUHG/Anwendung.lean`). Der Tag der Tat ändert deshalb weder den Vorbehalt noch den Strafrahmen.
 
 ## Rechtsprechung
 
@@ -58,10 +55,8 @@ des Stmk. UHG, nicht die Übergangsregel.
   unter Z 1, und eine Emission ab dem Inkrafttreten 2010 ist vor dem 12. Jänner 2040 (Bgld.) bzw. dem 11. Februar
   2040 (Stmk.) noch keine 30 Jahre alt. Das zeigen die Grenzbeispiele der Module (12. und 13. Jänner 2040); die
   allgemeine Aussage folgt nur aus der Definition und ist nicht als Satz bewiesen.
-* Die Übergangsregel und die Strafbeträge sind in den beiden Gesetzen gleich. Der Gerichtsvorbehalt gilt im
-  Bgld. UHG weiter. Im Stmk. UHG galt er bis 2013 und entfiel mit der Novelle LGBl. Nr. 87/2013 (§ 19 Abs 1 Stmk.).
-  Ob § 22 Abs 1 VStG (allgemeiner Gerichtsvorbehalt; „Soweit die Verwaltungsvorschriften nicht anderes bestimmen“)
-  ihn ersetzt, ist offen; das Modell führt es als Eingabe (`strafeMitGericht`, Wert `offen`).
+* Die Übergangsregel und die Strafbeträge sind in den beiden Gesetzen gleich. Der Gerichtsvorbehalt steht nur noch im Bgld. UHG
+  ausdrücklich; im Stmk. UHG folgt er seit 2014 aus § 22 Abs 1 VStG (Lesart nach dem Wortlaut).
 
 ## Nicht modelliert
 
@@ -183,7 +178,7 @@ def hoechstbetrag : Pflicht → Nat
 inductive Strafe where
   /-- Das Gesetz ist nach § 16 Abs 2 bzw. § 17 nicht anzuwenden, daher gibt es keine Strafe nach diesem Gesetz. -/
   | keineNachDiesemGesetz
-  /-- Die Tat erfüllt den Tatbestand einer gerichtlich strafbaren Handlung und der Vorbehalt gilt (Bgld. UHG § 14 Abs 4). -/
+  /-- Die Tat erfüllt den Tatbestand einer gerichtlich strafbaren Handlung: keine Verwaltungsstrafe (Bgld. UHG § 14 Abs 4; Stmk. UHG § 15 Abs 4 bzw. § 22 Abs 1 VStG). -/
   | keineGerichtsvorbehalt
   /-- Verwaltungsübertretung mit Geldstrafe bis zu diesem Betrag (Euro). -/
   | bisZu (betrag : Nat)
@@ -206,14 +201,14 @@ def wertung : Strafe → Wertung
 
 end Strafe
 
-/-- Strafrahmen ohne Gerichtsvorbehalt (Stmk. UHG): Feststehende Nichtanwendung geht vor. -/
+/-- Strafrahmen ohne die Frage des Gerichtsvorbehalts: Feststehende Nichtanwendung geht vor. -/
 def strafeAllgemein (a : Anwendung) (p : Pflicht) : Strafe :=
   match a.wertung with
   | .nein => .keineNachDiesemGesetz
   | .ja => .bisZu (hoechstbetrag p)
   | .offen => .offen
 
-/-- Strafrahmen mit Gerichtsvorbehalt (Bgld. UHG § 14 Abs 4; `gericht` ist die Tatfrage „gerichtlich strafbar“). Ein feststehender Gerichtsvorbehalt gilt auch
+/-- Strafrahmen mit Gerichtsvorbehalt (Bgld. UHG § 14 Abs 4; Stmk. UHG § 15 Abs 4 bis 2013, seither § 22 Abs 1 VStG; `gericht` ist die Tatfrage „gerichtlich strafbar“). Ein feststehender Gerichtsvorbehalt gilt auch
     dann, wenn die Anwendbarkeit offen ist: Eine Strafe nach diesem Gesetz gibt es dann in keinem Fall. -/
 def strafeMitGericht (a : Anwendung) (p : Pflicht) (gericht : Wertung) : Strafe :=
   match a.wertung, gericht with

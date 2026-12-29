@@ -35,6 +35,9 @@ Inkrafttreten (Abs 1) und die Fassung des § 8 (Abs 2).
 
 * **Versuch:** „Der Versuch ist strafbar.“ Das Modell führt den Versuch nicht als eigene Stufe. Ob der Höchstbetrag des vollendeten
   Delikts auch für den Versuch gilt, ist nicht entschieden und nicht modelliert.
+* **Z 1 oder Z 4 ab 1. April 2002:** Die Anpassungsverordnungen ändern das Verbot des § 3. Ob ein Verstoß gegen das so geänderte Verbot
+  „entgegen § 3“ (Z 1, bis zu 4 360 €) oder „entgegen einer auf diesem Bundesgesetz beruhenden Verordnung“ (Z 4, bis zu 7 270 €) begangen
+  wird, lässt der Wortlaut offen. Das Modell entscheidet es nicht: Der Tatbestand ist Eingabe (`Tat`).
 * **Verwaltungsübertretung:** Die Zuständigkeit der Bezirksverwaltungsbehörde steht im Wortlaut; das Modell rechnet sie nicht.
 * Die Tatbestände verlangen einen Verstoß gegen § 3 oder § 4. Ob der Verstoß vorliegt, ist Tatsache der Eingabe (`Tat`), nicht
   berechnet; die Ausnahmen des § 3 Abs 2 stehen im Modul `Verfuetterung`.

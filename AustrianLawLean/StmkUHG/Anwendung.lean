@@ -22,10 +22,12 @@ Keine Rechtsauskunft. Siehe README.
 
 Inkrafttreten: 11. Februar 2010 (§ 18, Text). Anlage 1 Z 15 gilt erst ab 24. Juni 2011; die Tätigkeiten dieser
 Ziffer sind im Modul nicht abgebildet (siehe Nicht modelliert). Die Strafbestimmung § 15 hatte bis 31. Dezember 2013
-den Gerichtsvorbehalt (Abs 4); ab 1. Januar 2014 steht er nicht mehr im Gesetz. Der Strafrahmen selbst (3 500, 15 000,
-35 000 Euro) ist in beiden Fassungen gleich. Nach § 1 Abs 2 VStG richtet sich die Strafe nach dem Recht zur Zeit der Tat,
-außer das Recht zur Zeit der Entscheidung ist in seiner Gesamtauswirkung günstiger. Hier ändert das nichts: Der einzige
-Unterschied ist der Gerichtsvorbehalt, und der begünstigt den Täter nur, solange er gilt.
+den Gerichtsvorbehalt (Abs 4); ab 1. Jänner 2014 steht er nicht mehr im Gesetz. Seither gilt der Vorbehalt des § 22 Abs 1 VStG
+(`NOR40147707`): „Soweit die Verwaltungsvorschriften nicht anderes bestimmen, ist eine Tat als Verwaltungsübertretung nur dann strafbar,
+wenn sie nicht den Tatbestand einer in die Zuständigkeit der Gerichte fallenden strafbaren Handlung bildet.“ Das Stmk. UHG bestimmt nichts
+anderes; der bloße Entfall eines gleichlaufenden Absatzes ist keine solche Bestimmung (Lesart nach dem Wortlaut; die Materialien zur Novelle
+LGBl. Nr. 87/2013 sind nicht gelesen). Für das Ergebnis ist der Tag der Tat damit ohne Bedeutung; der Strafrahmen (3 500, 15 000,
+35 000 Euro) ist in beiden Fassungen gleich.
 
 ## Rechtsprechung
 
@@ -34,11 +36,9 @@ Keine Entscheidung zu § 15 oder § 17 Stmk. UHG gefunden (siehe Umwelthaftung/A
 
 ## Befunde
 
-* Die Tatfrage (gerichtlich strafbar) und die Rechtsfrage (gilt der Vorbehalt?) sind getrennt. Für Taten bis 2013 gilt der
-  Vorbehalt nach § 15 Abs 4 (Fassung 2012). Ab 2014 steht er nicht mehr im Gesetz; ob der allgemeine Vorbehalt des § 22
-  Abs 1 VStG gilt, ist eine offene Lesart (Entfall als „anderes Bestimmen“?), deshalb `lesart` als Eingabe.
-  Eine gerichtlich strafbare Auskunftsverletzung nach 2014 ist bei `lesart = offen` daher `offen`.
-* Die Duldungspflicht (§ 5 Abs 5, § 6 Abs 4, § 7 Abs 4 Bgld.-Muster) hat im Stmk. UHG keine Strafdrohung in § 15: `nichtGeregelt`.
+* Der Gerichtsvorbehalt gilt durchgehend: bis 2013 nach § 15 Abs 4 (Fassung 2012), seit 2014 nach § 22 Abs 1 VStG. Der Entfall des § 15
+  Abs 4 hat daher am Ergebnis nichts geändert.
+* Die Duldungspflicht (§ 5 Abs 5, § 6 Abs 4, § 7 Abs 4) hat im Stmk. UHG keine Strafdrohung in § 15: `nichtGeregelt`.
 * Die Grenze des Inkrafttretens liegt beim 11. Februar 2010: Eine Emission am 10. Februar 2010 ist ausgeschlossen,
   am 11. Februar 2010 nicht durch Z 1 (Grenzbeispiel unten).
 
@@ -63,21 +63,16 @@ def inkrafttreten : Datum := ⟨2010, 2, 11⟩
 /-- § 17 Stmk. UHG: ist das Gesetz für diesen Zeitfall anzuwenden? -/
 def anwendung (f : Zeitfall) : Anwendung := Umwelthaftung.anwendung inkrafttreten f
 
-/-- Gilt der Vorbehalt des § 15 Abs 4 (bis 2013, Fassung 2012) bzw. im Ergebnis der § 22 Abs 1 VStG? Für Taten vor
-    dem 1. Jänner 2014 gilt der Vorbehalt (`ja`); danach hängt es an der Lesart `lesart`. Tat-Zeit ist der Tag der
-    Pflichtverletzung (Lesart). -/
-def vorbehaltGilt (tat : Datum) (lesart : Wertung) : Wertung :=
-  if Datum.lt tat ⟨2014, 1, 1⟩ then .ja else lesart
-
-/-- § 15 Abs 1 bis 3 Stmk. UHG. `gerichtlich` ist die Tatfrage, `lesart` die Rechtsfrage nach 2014. Eine Duldung hat
-    im Stmk. UHG keine Strafdrohung: `nichtGeregelt`, nicht „nein“. -/
-def strafe (f : Zeitfall) (p : Pflicht) (tat : Datum) (gerichtlich lesart : Wertung) : Strafe :=
+/-- § 15 Abs 1 bis 3 Stmk. UHG mit dem Gerichtsvorbehalt: bis 31. Dezember 2013 nach § 15 Abs 4, seither nach § 22 Abs 1 VStG (das Gesetz
+    bestimmt nichts anderes). `gerichtlich` ist die Tatfrage, ob die Tat den Tatbestand einer gerichtlich strafbaren Handlung bildet. Eine
+    Duldung hat im Stmk. UHG keine Strafdrohung: `nichtGeregelt`, nicht „nein“. -/
+def strafe (f : Zeitfall) (p : Pflicht) (gerichtlich : Wertung) : Strafe :=
   if p = .duldung then
     match (anwendung f).wertung with
     | .nein => .keineNachDiesemGesetz
     | _ => .nichtGeregelt
   else
-    strafeMitGericht (anwendung f) p (AustrianLawLean.Grundlagen.Wertung.Wertung.und gerichtlich (vorbehaltGilt tat lesart))
+    strafeMitGericht (anwendung f) p gerichtlich
 
 /-! ## Beispiele -/
 
@@ -90,30 +85,23 @@ example : anwendung ⟨⟨2010, 2, 11⟩, none, .offen, pruef⟩ = .offen := by 
 /-- Eine Tätigkeit, die im Dezember 2009 unzweifelhaft endete, und eine Emission am 1. März 2010: Z 2 schließt aus. -/
 example : anwendung ⟨⟨2010, 3, 1⟩, some ⟨2009, 12, 31⟩, .ja, pruef⟩ = .nichtTaetigkeitVorInkraftBeendet := by decide
 
-/-- Tat 2015, Vorbehalt nach 2014 offen (Lesart): gerichtlich strafbar, daher offen. -/
-example : strafe ⟨⟨2015, 6, 1⟩, some ⟨2015, 1, 1⟩, .nein, pruef⟩ .auskunft ⟨2015, 6, 2⟩ .ja .offen = .offen := by decide
+/-- Gerichtlich strafbar: keine Verwaltungsstrafe (§ 22 Abs 1 VStG). -/
+example : strafe ⟨⟨2015, 6, 1⟩, some ⟨2015, 1, 1⟩, .nein, pruef⟩ .auskunft .ja = .keineGerichtsvorbehalt := by decide
 
-/-- Tat 2015, nicht gerichtlich strafbar: Auskunftsverletzung bis 15 000 Euro. -/
-example : strafe ⟨⟨2015, 6, 1⟩, some ⟨2015, 1, 1⟩, .nein, pruef⟩ .auskunft ⟨2015, 6, 2⟩ .nein .offen = .bisZu 15000 := by decide
+/-- Nicht gerichtlich strafbar: Auskunftsverletzung bis 15 000 Euro. -/
+example : strafe ⟨⟨2015, 6, 1⟩, some ⟨2015, 1, 1⟩, .nein, pruef⟩ .auskunft .nein = .bisZu 15000 := by decide
 
-/-- Tat 2015, gerichtlich strafbar, Vorbehalt nach 2014 verneint: bis 15 000 Euro. -/
-example : strafe ⟨⟨2015, 6, 1⟩, some ⟨2015, 1, 1⟩, .nein, pruef⟩ .auskunft ⟨2015, 6, 2⟩ .ja .nein = .bisZu 15000 := by decide
-
-/-- Tat 2012: der Vorbehalt des § 15 Abs 4 (Fassung 2012) gilt, gerichtlich strafbar: keine Strafe nach diesem Gesetz. -/
-example : strafe ⟨⟨2010, 6, 1⟩, some ⟨2010, 5, 1⟩, .nein, pruef⟩ .auskunft ⟨2012, 6, 1⟩ .ja .nein = .keineGerichtsvorbehalt := by decide
-
-/-- Grenze 1. Jänner 2014: Tat am 31. Dezember 2013 mit Vorbehalt, am 1. Jänner 2014 nicht mehr (Lesart `nein`). -/
-example : strafe ⟨⟨2010, 6, 1⟩, some ⟨2010, 5, 1⟩, .nein, pruef⟩ .auskunft ⟨2013, 12, 31⟩ .ja .nein = .keineGerichtsvorbehalt := by decide
-example : strafe ⟨⟨2010, 6, 1⟩, some ⟨2010, 5, 1⟩, .nein, pruef⟩ .auskunft ⟨2014, 1, 1⟩ .ja .nein = .bisZu 15000 := by decide
+/-- Nicht festgestellt, ob gerichtlich strafbar: offen. -/
+example : strafe ⟨⟨2015, 6, 1⟩, some ⟨2015, 1, 1⟩, .nein, pruef⟩ .auskunft .offen = .offen := by decide
 
 /-- Duldung: im Stmk. UHG keine Strafdrohung, also „nicht geregelt“ (nicht „nein“). -/
-example : strafe ⟨⟨2015, 6, 1⟩, some ⟨2015, 1, 1⟩, .nein, pruef⟩ .duldung ⟨2015, 6, 2⟩ .nein .nein = .nichtGeregelt := by decide
+example : strafe ⟨⟨2015, 6, 1⟩, some ⟨2015, 1, 1⟩, .nein, pruef⟩ .duldung .nein = .nichtGeregelt := by decide
 
 /-- Grenze 30 Jahre, Stmk: Emission am 11. Februar 2010; am 11. Februar 2040 noch nicht, am 12. Februar 2040 ausgeschlossen. -/
 example : anwendung ⟨⟨2010, 2, 11⟩, none, .offen, ⟨2040, 2, 11⟩⟩ = .offen := by decide
 example : anwendung ⟨⟨2010, 2, 11⟩, none, .offen, ⟨2040, 2, 12⟩⟩ = .nichtNach30Jahren := by decide
 
 /-- Bei Nichtanwendung gibt es keine Strafe nach diesem Gesetz. -/
-example : strafe ⟨⟨2010, 2, 10⟩, none, .offen, pruef⟩ .vermeidung ⟨2015, 6, 2⟩ .offen .offen = .keineNachDiesemGesetz := by decide
+example : strafe ⟨⟨2010, 2, 10⟩, none, .offen, pruef⟩ .vermeidung .offen = .keineNachDiesemGesetz := by decide
 
 end AustrianLawLean.StmkUHG.Anwendung

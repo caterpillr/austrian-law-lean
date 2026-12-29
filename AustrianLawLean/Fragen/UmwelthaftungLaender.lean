@@ -43,21 +43,20 @@ theorem frage_stmk_offen :
   decide
 
 /-- **Frage:** Nach dem Steiermärkischen Umwelthaftungsgesetz (Fassung seit 1. Jänner 2014): Kann eine nicht erteilte
-    Auskunft, die zugleich gerichtlich strafbar ist, als Verwaltungsübertretung bis 15 000 Euro bestraft werden?
-    **Antwort:** Offen. Der Gerichtsvorbehalt des § 15 Abs 4 gilt seit 2014 nicht mehr im Gesetz; ob der allgemeine
-    Vorbehalt des § 22 Abs 1 VStG ihn ersetzt, hängt an einer Lesart des Wortes „anderes bestimmen“ (dort ist die
-    Lesart, nicht der Wortlaut des Stmk. UHG, entscheidend). -/
+    Auskunft, die zugleich gerichtlich strafbar ist, als Verwaltungsübertretung bestraft werden?
+    **Antwort:** Nein. § 15 Abs 4 ist zwar entfallen, aber nach § 22 Abs 1 VStG ist eine solche Tat keine Verwaltungsübertretung, weil das
+    Stmk. UHG nichts anderes bestimmt (Lesart nach dem Wortlaut; Materialien nicht gelesen). -/
 theorem frage_stmk_auskunft_gerichtlich :
-    AustrianLawLean.StmkUHG.Anwendung.strafe ⟨⟨2015, 6, 1⟩, some ⟨2015, 1, 1⟩, .nein, ⟨2026, 12, 29⟩⟩ .auskunft
-      ⟨2015, 6, 2⟩ .ja .offen = .offen := by
+    AustrianLawLean.StmkUHG.Anwendung.strafe ⟨⟨2015, 6, 1⟩, some ⟨2015, 1, 1⟩, .nein, ⟨2026, 12, 29⟩⟩ .auskunft .ja =
+      .keineGerichtsvorbehalt := by
   decide
 
 /-- **Frage:** Nach dem Steiermärkischen Umwelthaftungsgesetz (Fassung seit 1. Jänner 2014): Kann eine nicht erteilte
     Auskunft bis 15 000 Euro kosten, wenn die Tat nicht gerichtlich strafbar ist?
-    **Antwort:** Ja, bis 15 000 Euro (§ 15 Abs 2 Stmk. UHG); die Klausel betrifft nur gerichtlich strafbare Taten. -/
+    **Antwort:** Ja, bis 15 000 Euro (§ 15 Abs 2 Stmk. UHG); der Vorbehalt betrifft nur gerichtlich strafbare Taten. -/
 theorem frage_stmk_auskunft_strafe :
-    AustrianLawLean.StmkUHG.Anwendung.strafe ⟨⟨2015, 6, 1⟩, some ⟨2015, 1, 1⟩, .nein, ⟨2026, 12, 29⟩⟩ .auskunft
-      ⟨2015, 6, 2⟩ .nein .offen = .bisZu 15000 := by
+    AustrianLawLean.StmkUHG.Anwendung.strafe ⟨⟨2015, 6, 1⟩, some ⟨2015, 1, 1⟩, .nein, ⟨2026, 12, 29⟩⟩ .auskunft .nein =
+      .bisZu 15000 := by
   decide
 
 /-- **Frage:** Ist im Burgenländischen Umwelthaftungsgesetz eine Auskunft nach § 14 Abs 2 Bgld. UHG verweigert

@@ -23,15 +23,23 @@ enthalten ihre Inkraftsetzung (§ 2 bzw. Art 2).
   Nahrungsmittelproduktion gehalten, gemästet oder gezüchtet werden, ist verboten.“ Nutztiere schließen frei lebendes Wild ein
   (§ 2 Abs 2). Das Verbot erfasst die Tatbestandsmerkmale der Eingabe `Fall`: Tierart, Stoff und Ausnahme.
 * **§ 3 Abs 2** (Grundfassung): Ausnahmen Z 1 bis Z 5. Z 1, Z 3 und Z 5 gelten nur für andere Tiere als Wiederkäuer; Z 1 und Z 3
-  nur „gemäß den Bedingungen“ der Entscheidung 2001/9/EG; Z 2 nach der Richtlinie 70/524/EWG. Z 4 (Milch und Milchprodukte) ist
-  ohne weitere Bedingung. Ob die Bedingungen erfüllt sind, ist eine Tatsache der Eingabe (`bedingungen`, drei Werte, keine
-  Voreinstellung).
-\1\n  Lesart: Satz 2 (Wiederkäuer) gilt ohne den Begriff „Nutztier“, wie der Wortlaut ihn nicht nennt; Satz 1 behält ihn. Ob eine\n  Ausnahme nach EU-Recht vorliegt, prüft das Modell nicht: Ohne Ausnahme ist das Verbot (`verboten`) nur unter der Annahme gesetzt,\n  dass keine EU-Ausnahme gilt (Lesart, im Ergebnis genannt). Ob andere Tierarten (etwa Pelztiere) „Nutztiere“ sind, ist nicht geprüft. Ein Ergebnis mit einer solchen Ausnahme ist daher `offen`.
+  nur „gemäß den Bedingungen“ der Entscheidung 2001/9/EG; Z 2 nach der Richtlinie 70/524/EWG; Z 5 nur für „zum menschlichen Verzehr
+  geeignetem tierischem Fett“. Z 4 (Milch und Milchprodukte) ist ohne weitere Bedingung. Ob die Bedingungen erfüllt sind, ist eine Tatsache
+  der Eingabe (`bedingungen`, drei Werte, keine Voreinstellung). Lesart: Die Worte der Z 5 „und als Bestandteil von
+  Zusatzstoffzubereitungen“ gehören zu diesen Bedingungen; ob sie eine weitere Voraussetzung oder eine zweite Verwendung nennen, entscheidet
+  das Modell nicht (im Zweifel `offen` eingeben).
+* **Fassung 2004** (§ 3 Abs 1 bis 3): Satz 1 verbietet die dort genannten Stoffe an Nutztiere, Satz 2 tierische Proteine und tierisches Fett an
+  Wiederkäuer. Lesart: Satz 2 gilt ohne den Begriff „Nutztier“, den er nicht nennt; Satz 1 behält ihn. Ob eine Ausnahme nach EU-Recht vorliegt, prüft
+  das Modell nicht: Ohne geltend gemachte Ausnahme ist das Ergebnis `verboten` (unter der Annahme, dass keine EU-Ausnahme gilt), mit einer
+  geltend gemachten Ausnahme `offen`. Wer ein Nutztier ist, bestimmt seit 2004 die Verordnung (EG) Nr. 1774/2002 (§ 2 Abs 1 in der Fassung
+  2004), die nicht modelliert ist: Ist das Tier kein Nutztier zur Nahrungsmittelproduktion (etwa ein Pelztier), ist das Ergebnis `offen`.
   (Die EU-Verordnungen sind nicht modelliert.)
 
 ## Lesarten und Annahmen (bitte lesen)
 
-\1\n  Unter der Fassung 2004 nennt § 3 Abs 1 Satz 2 „tierische Proteine und tierisches Fett“ für Wiederkäuer; die Eingabe `vtp` muss\n  das Fett dann mit erfassen (Lesart).
+* **Eingabe `vtp`** heißt: Der Stoff fällt unter das Verbot, das in der Fassung des Stichtags für diese Tiere gilt. Bis 30. April 2004 ist das
+  ein Stoff des § 2 Abs 1 (samt tierischen Fetten), ab 1. Mai 2004 ein in § 3 Abs 1 genannter Stoff (Satz 1 nennt kein Fett, Satz 2 für
+  Wiederkäuer schon) oder ein Futtermittel, das ihn enthält (§ 3 Abs 3).
 * **Eingabe `wiederkaeuer`** bezieht sich auf die Tiere, an die verfüttert wird (§ 3 Abs 2 Z 1, Z 3, Z 5: „in der Ernährung für
   andere Tiere als Wiederkäuer“).
 * **Eier (Anpassung 2002, § 3 Abs 2 Z 4 neu)**: Der Wortlaut nennt „Milch und Milchprodukten sowie Eiern und Eiprodukten“. Das Modell
@@ -46,7 +54,7 @@ enthalten ihre Inkraftsetzung (§ 2 bzw. Art 2).
 ## Nicht modelliert
 
 * § 2 Abs 1 (Begriffsliste): als Tatsache `vtp` eingegeben, nicht geprüft.
-* § 3 Abs 2 Z 5 (Fett): „zum menschlichen Verzehr geeignet“ ist als Eingabe vorausgesetzt (`ausnahme = .fett` heißt: geeignet). Die Zweitbedingung „als Bestandteil von Zusatzstoffzubereitungen“ ist nicht geprüft; die Ausnahme gilt in diesem Modell ohne Bedingungen.\n\\1 der Entscheidung 2001/9/EG und der Richtlinie 70/524/EWG: als Bedingungen eingegeben.
+* Die Entscheidung 2001/9/EG und die Richtlinie 70/524/EWG: als Bedingungen eingegeben.
 * § 4 (Herstellen, In-Verkehr-Bringen, Einfuhr, Ausfuhr, Deklaration), § 5 (Sicherstellung, entfällt 2004), § 6 (Abfälle),
   § 7 (Verordnungsermächtigung): nicht modelliert; § 4 Abs 5 (undeklarierte VTP gelten als erfasst) nicht.
 * Die EU-Verordnungen 999/2001 und 1774/2002 selbst.
@@ -76,7 +84,7 @@ inductive Ausnahme where
   | dicalciumHydrolysat
   /-- § 3 Abs 2 Z 4: Milch und Milchprodukte an Nutztiere (Grundfassung; Anpassung 2002: auch Eier und Eiprodukte). -/
   | milch
-  /-- § 3 Abs 2 Z 5: zum menschlichen Verzehr geeignetes tierisches Fett in der Ernährung für andere Tiere als Wiederkäuer und als Bestandteil von Zusatzstoffzubereitungen. -/
+  /-- § 3 Abs 2 Z 5: zum menschlichen Verzehr geeignetes tierisches Fett in der Ernährung für andere Tiere als Wiederkäuer und als Bestandteil von Zusatzstoffzubereitungen (Bedingungen siehe Kopf). -/
   | fett
   deriving DecidableEq, Repr
 
@@ -86,11 +94,11 @@ structure Fall where
   nutztierNahrung : Bool
   /-- Tatsache: die Tiere sind Wiederkäuer. -/
   wiederkaeuer : Bool
-  /-- Tatsache: der Stoff ist ein Stoff des § 2 Abs 1 (in der Fassung des Stichtags, siehe Kopf). -/
+  /-- Tatsache: der Stoff fällt unter das Verbot der Fassung des Stichtags für diese Tiere (bis 30. 4. 2004: § 2 Abs 1; danach: § 3 Abs 1 und 3; siehe Kopf). -/
   vtp : Bool
   /-- Die Ausnahme, auf die sich berufen wird (`keine`, wenn keine). -/
   ausnahme : Ausnahme
-  /-- Tatsache: die Bedingungen der Ausnahme (Entscheidung 2001/9/EG; bei Gelatine Herkunft und Umhüllungszweck) sind erfüllt. `offen`, wenn nicht festgestellt. -/
+  /-- Tatsache: die Bedingungen der Ausnahme (Entscheidung 2001/9/EG; bei Gelatine Herkunft und Umhüllungszweck; bei Fett die Voraussetzungen der Z 5) sind erfüllt. `offen`, wenn nicht festgestellt. -/
   bedingungen : Wertung
 
 /-- Das Ergebnis. `nichtErfasst` ist nicht „erlaubt“: andere Regeln gelten weiter. -/
@@ -99,9 +107,9 @@ inductive Ergebnis where
   | verboten
   /-- Eine Ausnahme des § 3 Abs 2 gilt. -/
   | ausgenommen
-  /-- § 3 erfasst den Fall nicht (keine Nutztiere zur Nahrungsmittelproduktion oder kein Stoff des § 2 Abs 1). -/
+  /-- § 3 erfasst den Fall nicht (kein vom Verbot erfasster Stoff; bis 30. April 2004 auch: keine Nutztiere zur Nahrungsmittelproduktion). -/
   | nichtErfasst
-  /-- Nicht entschieden: eine Bedingung ist nicht festgestellt. -/
+  /-- Nicht entschieden: eine Bedingung ist nicht festgestellt, oder die Antwort hängt ab 2004 am EU-Recht. -/
   | offen
   deriving DecidableEq, Repr
 
@@ -111,14 +119,14 @@ def bedingungsAusgang : Wertung → Ergebnis
   | .nein => .verboten
   | .offen => .offen
 
-/-- Das Ergebnis des § 3 in der Fassung `s`. Fassung 2004: Satz 2 (Wiederkäuer) gilt ohne den Begriff „Nutztier“; Ausnahmen nach EU-Recht
-sind `offen`; ohne Ausnahme gilt das Verbot unter der Annahme, dass keine EU-Ausnahme zutrifft (Kopf). Fassung bis 2002: wie oben. -/
+/-- Das Ergebnis des § 3 in der Fassung `s`. Fassung 2004: Satz 2 (Wiederkäuer) gilt ohne den Begriff „Nutztier“; für andere Tiere, die keine
+Nutztiere zur Nahrungsmittelproduktion sind, und bei geltend gemachter Ausnahme nach EU-Recht ist das Ergebnis `offen`. Fassung bis 2004:
+Ausnahmen des § 3 Abs 2. -/
 def ergebnis (s : Stand) (f : Fall) : Ergebnis :=
   match s with
   | .anpassung2004 =>
-      if f.wiederkaeuer && f.vtp then
-        (if f.ausnahme = .keine then .verboten else .offen)
-      else if !f.nutztierNahrung || !f.vtp then .nichtErfasst
+      if !f.vtp then .nichtErfasst
+      else if !f.wiederkaeuer && !f.nutztierNahrung then .offen
       else if f.ausnahme = .keine then .verboten else .offen
   | _ =>
       if !f.nutztierNahrung || !f.vtp then .nichtErfasst
@@ -128,7 +136,7 @@ def ergebnis (s : Stand) (f : Fall) : Ergebnis :=
         | .gelatine => bedingungsAusgang f.bedingungen
         | .fischmehl | .dicalciumHydrolysat =>
             if f.wiederkaeuer then .verboten else bedingungsAusgang f.bedingungen
-        | .fett => if f.wiederkaeuer then .verboten else .ausgenommen
+        | .fett => if f.wiederkaeuer then .verboten else bedingungsAusgang f.bedingungen
 
 /-- Das Ergebnis am Tag `d`; `none`, wenn für diesen Tag keine Fassung gelesen ist. -/
 def ergebnisAm (stichtag : AustrianLawLean.Grundlagen.Datum) (f : Fall) : Option Ergebnis :=
@@ -174,6 +182,19 @@ theorem beispiel_nicht_erfasst :
 theorem beispiel_milch_2002_und_2004 :
     ergebnis .anpassung2002 { nutztierNahrung := true, wiederkaeuer := true, vtp := true, ausnahme := .milch, bedingungen := .offen } = .ausgenommen ∧
     ergebnis .anpassung2004 { nutztierNahrung := true, wiederkaeuer := true, vtp := true, ausnahme := .milch, bedingungen := .offen } = .offen := by
+  constructor <;> rfl
+
+/-- Beispiel (Fassung 2004): Ein Tier, das kein Nutztier zur Nahrungsmittelproduktion ist und kein Wiederkäuer, bleibt `offen`; ein nicht
+erfasster Stoff ist `nichtErfasst`. -/
+theorem beispiel_2004_kein_lebensmitteltier :
+    ergebnis .anpassung2004 { nutztierNahrung := false, wiederkaeuer := false, vtp := true, ausnahme := .keine, bedingungen := .offen } = .offen ∧
+    ergebnis .anpassung2004 { nutztierNahrung := false, wiederkaeuer := false, vtp := false, ausnahme := .keine, bedingungen := .offen } = .nichtErfasst := by
+  constructor <;> rfl
+
+/-- Beispiel (Z 5, Fett an Schweine): nur mit erfüllten Voraussetzungen ausgenommen. -/
+theorem beispiel_fett :
+    ergebnis .grundfassung { nutztierNahrung := true, wiederkaeuer := false, vtp := true, ausnahme := .fett, bedingungen := .ja } = .ausgenommen ∧
+    ergebnis .grundfassung { nutztierNahrung := true, wiederkaeuer := false, vtp := true, ausnahme := .fett, bedingungen := .nein } = .verboten := by
   constructor <;> rfl
 
 /-- Beispiel über den Stichtag: am 31. Dezember 2000 ist keine Fassung gelesen; am 1. April 2002 gilt die Fassung 2002. -/

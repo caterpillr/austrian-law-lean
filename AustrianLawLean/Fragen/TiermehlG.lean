@@ -29,16 +29,16 @@ theorem frage_schwein_fischmehl :
 theorem frage_rind_fischmehl : ergebnis .grundfassung (fischmehlRind .ja) = .verboten := by
   rfl
 
-/-- **Frage:** Was kostet es höchstens, Tiermehl an Nutztiere zu verfüttern, wenn die Tat nach dem 1. Jänner 2002 begangen wurde?
-    **Antwort:** Bis zu 4 360 Euro (§ 8 Z 1, Verwaltungsübertretung, Bezirksverwaltungsbehörde). Für Taten davor antwortet das Modell
-    nicht: die frühere Fassung des § 8 ist nicht gelesen. -/
+/-- **Frage:** Drohte für das Verfüttern von Tiermehl entgegen § 3 im Februar 2002 eine Geldstrafe bis zu 4 360 Euro?
+    **Antwort:** Ja (§ 8 Z 1, Verwaltungsübertretung, Bezirksverwaltungsbehörde), sofern die Tat nicht gerichtlich strafbar ist. Für Taten
+    vor dem 1. Jänner 2002 antwortet das Modell nicht: Die frühere Fassung des § 8 ist nicht gelesen. -/
 theorem frage_strafe_verfuettern :
-    strafeAm ⟨2002, 1, 1⟩ .verfuettern = some 436000 ∧ strafeAm ⟨2001, 12, 31⟩ .verfuettern = none := by
+    strafeAm ⟨2002, 2, 1⟩ .verfuettern = some 436000 ∧ strafeAm ⟨2001, 12, 31⟩ .verfuettern = none := by
   decide
 
 /-- **Frage:** Gilt die Ausnahme für Milch an Nutztiere noch seit dem 1. Mai 2004?
     **Antwort:** Offen. Die Anpassungsverordnung 2004 streicht die Ausnahmen des alten § 3 Abs 2; ob Milch danach überhaupt unter die
-    neuen Begriffe fällt, entscheidet das Modell nicht. In der Fassung bis 31. März 2002 war Milch ausgenommen (Ausgang „ausgenommen“). -/
+    neuen Begriffe fällt, entscheidet das Modell nicht. Bis 30. April 2004 war Milch ausgenommen. -/
 theorem frage_milch_2004 :
     ergebnis .anpassung2002 { nutztierNahrung := true, wiederkaeuer := true, vtp := true, ausnahme := .milch, bedingungen := .offen } = .ausgenommen ∧ ergebnis .anpassung2004 { nutztierNahrung := true, wiederkaeuer := true, vtp := true, ausnahme := .milch, bedingungen := .offen } = .offen := by
   constructor <;> rfl
