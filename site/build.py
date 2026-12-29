@@ -2333,6 +2333,7 @@ FRAGEN_GRUPPE = {
     "JagdBurgenlandWild": 4,  # AustrianLawLean/Fragen/JagdBurgenlandWild.lean
     "KtnGemeindehaushalt": 7,  # AustrianLawLean/Fragen/KtnGemeindehaushalt.lean
     "Leistungsbezug": 2,  # AustrianLawLean/Fragen/Leistungsbezug.lean (ASVG §§ 89 bis 111)
+    "Heer1": 2,  # AustrianLawLean/Fragen/Heer1.lean (HDG 2014 §§ 3, 47, 48; MBFG 2004 §§ 6, 13a)
 }
 
 
