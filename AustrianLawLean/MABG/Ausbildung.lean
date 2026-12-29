@@ -39,9 +39,6 @@ Abgefragt am 29. Dezember 2026: `ris.py judikatur "MABG §20"` bei Vwgh, je als 
 * **Bezugsgröße der Hälfte und des Drittels:** „mindestens die Hälfte auf die praktische Ausbildung“ wird am Gesamtausmaß der
   Ausbildung gemessen, nicht an der Summe der beiden Teile (*Lesart*). Gibt es Stunden außerhalb beider Teile, ändert das
   die Grenze nicht; das Modell rechnet die Grenze am Gesamtausmaß.
-* **Fachassistenz und Pflegehilfe (§ 21 Abs 2 Z 2):** „eine Ausbildung in der Pflegehilfe … sowie mindestens eine Ausbildung in
-  einem medizinischen Assistenzberuf“: die Pflegehilfe oder der Masseur zählt als eine der Ausbildungen, wie das Modell es
-  liest. Ob sie zusätzlich zu den drei Ausbildungen zählt, sagt der Wortlaut nicht (*Lesart*: nicht gezählt).
 * **2 500 Stunden:** Als Schlussteil des Abs 1 bezieht sich das Gesamtausmaß auf die ganze Ausbildung (Ausbildungen und
   Fachbereichsarbeit), nicht auf die Arbeit allein (*Lesart* nach dem Aufbau des Absatzes).
 * **Personen nach §§ 35 bis 35b:** Ob für sie auch die 2 500 Stunden gelten und ob ihnen daneben der Weg über Pflegehilfe oder
@@ -52,7 +49,7 @@ Abgefragt am 29. Dezember 2026: `ris.py judikatur "MABG §20"` bei Vwgh, je als 
 
 * **Drei Bedingungen zugleich (`umfang_drei_bedingungen`):** Mindeststunden, Hälfte praktisch und Drittel theoretisch.
 * **Drittelgrenze bei 1 300 Stunden (`drittel_grenze_laborassistenz`):** 434 theoretische Stunden genügen, 433 nicht.
-* **Fachassistenz (`fachassistenz_2500`):** Unter 2 500 Stunden Gesamtausmaß oder ohne Fachbereichsarbeit ist sie nie erfüllt.
+* **Fachassistenz (`fachassistenz_2500`):** Unter 2 500 Stunden Gesamtausmaß oder ohne Fachbereichsarbeit liefert das Modell nie `ja`.
 
 ## Nicht modelliert
 
@@ -128,8 +125,7 @@ example : umfangAm ⟨2012, 12, 31⟩ .labor 1300 650 434 = offen ∧ umfangAm �
 example : umfangAm ⟨2026, 12, 29⟩ .labor 1300 650 651 = offen ∧ umfangAm ⟨2026, 12, 29⟩ .labor 1300 649 434 = nein := by
   decide
 
-/-- Befund `umfang_drei_bedingungen`: Ein Umfang, der alle drei Bedingungen erfüllt, besteht; eine einzige verfehlte
-Bedingung reicht für das Nichtbestehen. -/
+/-- Befund `umfang_drei_bedingungen`: Ein bestandener Umfang erfüllt alle drei Bedingungen (notwendige Richtung). -/
 theorem umfang_drei_bedingungen (b : Beruf) (g p t : Nat) (h : umfangOK b g p t = true) :
     mindestStunden b ≤ g ∧ g ≤ 2 * p ∧ g ≤ 3 * t := by
   simp only [umfangOK, praxisGenug, theorieGenug, Bool.and_eq_true, decide_eq_true_eq] at h
@@ -187,7 +183,7 @@ example : fachassistenzW { musterFachassistenz with assistenzAusbildungen := 2, 
     fachassistenzW { musterFachassistenz with assistenzAusbildungen := 1, nachSanitaetshilfsdienst := true, pflegeOderMasseur := true } = offen := by
   decide
 
-/-- Ohne die 2 500 Stunden Gesamtausmaß oder ohne Fachbereichsarbeit ist die Fachassistenz nie erfüllt. -/
+/-- Ohne die 2 500 Stunden Gesamtausmaß oder ohne Fachbereichsarbeit liefert das Modell für die Fachassistenz nie `ja`. -/
 theorem fachassistenz_2500 (f : Fachassistenz) (h : f.gesamtStunden < 2500 ∨ f.fachbereichsarbeit = false) :
     fachassistenzW f ≠ ja := by
   have hs : f.fachbereichsarbeit = true → decide (2500 ≤ f.gesamtStunden) = false := by
