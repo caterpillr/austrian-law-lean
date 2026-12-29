@@ -62,6 +62,12 @@ Masseur‘ in den Entscheidungstexten bei Vwgh (3 Treffer) und Lvwg (1 Treffer):
 
 ## Nicht modelliert
 
+* @nicht-modelliert 20002351/p80/abs2: Spezialqualifikation Hydro- und Balneotherapie (eigene Berechtigung).
+* @nicht-modelliert 20002351/p85/abs2: Spezialqualifikation Hydro- und Balneotherapie.
+* @nicht-modelliert 20002351/p85/abs3: Spezialqualifikation Elektrotherapie.
+* @nicht-modelliert 20002351/p85/abs4: Zusatzbezeichnung Basismobilisation.
+* @nicht-modelliert 20007997/p39/abs2: Spezialqualifikation Hydro- und Balneotherapie.
+* @nicht-modelliert 20007997/p39/abs3: Spezialqualifikation Elektrotherapie.
 * @nicht-modelliert 20002351/p9: Qualifikationsnachweis nach Inland, EWR und Nostrifikation (§§ 9 bis 13): Eingabe.
 * @nicht-modelliert 20002351/p15: Entziehung der Berufsberechtigung (Verfahren, Behörde).
 * @nicht-modelliert 20002351/p16: Einschränkung der Berufsberechtigung bei Erblindung.
@@ -130,6 +136,10 @@ inductive Weg where
 def fassungAb : Datum := ⟨2018, 7, 1⟩
 
 /-- @key 20002351/p8/abs2
+@key 20002351/p80/abs1
+@key 20002351/p85/abs1
+@key 20007997/p39/abs1
+@key 20007997/p39/abs4
 
 Berechtigung zu einem Stichtag. Vor dem 1. 7. 2018 `offen` (ältere Fassung). -/
 def berechtigtW (stichtag : Datum) (w : Weg) (p : Person) : Wertung :=
