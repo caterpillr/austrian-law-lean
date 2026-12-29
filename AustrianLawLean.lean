@@ -672,6 +672,12 @@ import AustrianLawLean.ASVG.Bemessungsgrundlage242
 import AustrianLawLean.ASVG.BemessungUnfall
 import AustrianLawLean.ASVG.Berufsunfaehigkeit273
 import AustrianLawLean.ASVG.Bescheid367
+import AustrianLawLean.ASVG.DiagrammAnmeldung
+import AustrianLawLean.ASVG.DiagrammArbeitsunfall
+import AustrianLawLean.ASVG.DiagrammHinterbliebene
+import AustrianLawLean.ASVG.DiagrammInvaliditaet
+import AustrianLawLean.ASVG.DiagrammKrankengeld
+import AustrianLawLean.ASVG.DiagrammWitwenpension
 import AustrianLawLean.ASVG.Dienstgeber35
 import AustrianLawLean.ASVG.Dienstgeberhaftung
 import AustrianLawLean.ASVG.Dienstgebermeldung34

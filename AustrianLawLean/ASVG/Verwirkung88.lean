@@ -78,7 +78,9 @@ def innerhalbZweiJahren (versicherungsfall einleitung : Datum) : Wertung :=
   rechtzeitigMitOderOhneVerschiebung (versicherungsfall.plusJahre 2) einleitung
 
 /-- § 86 Abs 4: Anfall einer Leistung der Unfallversicherung. `entstanden` ist der Anfall nach Abs 1, `einleitung` Antrag oder Verfahrensbeginn,
-    `unfallmeldung` das Einlangen beim Träger; Satz 2 hilft nur, wenn zum späteren Zeitpunkt noch ein Rentenanspruch besteht (RS0118069).
+    `unfallmeldung` das Einlangen beim Träger; Satz 2 hilft nur, wenn zum späteren Zeitpunkt noch ein Rentenanspruch besteht (RS0118069). Er lässt das Einlangen der Meldung als Tag der
+    Einleitung gelten: Die Leistung fällt dann mit diesem Tag an, frühestens mit `entstanden`, nicht rückwirkend ab dem Unfall (so auch
+    OGH 10ObS69/09h).
     `none`, wenn die Rechtzeitigkeit oder der Rentenanspruch offen ist.
     @key 10008147/p86/abs4/satz1
     @key 10008147/p86/abs4/satz2 -/
@@ -92,7 +94,7 @@ def unfallAnfall (versicherungsfall entstanden einleitung : Datum) (unfallmeldun
     | none => some einleitung
     | some m =>
       match innerhalbZweiJahren versicherungsfall m, nochRentenanspruch with
-      | ja, ja => some entstanden
+      | ja, ja => some (if m.lt entstanden then entstanden else m)
       | ja, offen => none
       | offen, _ => none
       | _, _ => some einleitung
@@ -205,14 +207,15 @@ theorem asvg_anfall_grundsatz :
     hinterbliebenenNachRentner ⟨2027, 2, 28⟩ = ⟨2027, 3, 1⟩ := by decide +kernel
 
 /-- § 86 Abs 4: Unfall am 3. Mai 2027: Antrag am 3. Mai 2029 rechtzeitig, einen Tag später fällt die Leistung erst mit dem Antrag an; eine Meldung
-    innerhalb der zwei Jahre hilft, wenn noch ein Rentenanspruch besteht. -/
+    innerhalb der zwei Jahre hilft, wenn noch ein Rentenanspruch besteht; eine erst spät eingelangte Meldung wirkt ab ihrem Einlangen. -/
 theorem asvg_uv_anfall_zwei_jahre :
     unfallAnfall ⟨2027, 5, 3⟩ ⟨2027, 6, 1⟩ ⟨2029, 5, 3⟩ none ja = some ⟨2027, 6, 1⟩ ∧
     unfallAnfall ⟨2027, 5, 3⟩ ⟨2027, 6, 1⟩ ⟨2029, 5, 4⟩ none ja = some ⟨2029, 5, 4⟩ ∧
     unfallAnfall ⟨2027, 5, 3⟩ ⟨2027, 6, 1⟩ ⟨2029, 5, 4⟩ (some ⟨2027, 5, 10⟩) ja = some ⟨2027, 6, 1⟩ ∧
     unfallAnfall ⟨2027, 5, 3⟩ ⟨2027, 6, 1⟩ ⟨2029, 5, 4⟩ (some ⟨2027, 5, 10⟩) nein = some ⟨2029, 5, 4⟩ ∧
     unfallAnfall ⟨2027, 5, 3⟩ ⟨2027, 6, 1⟩ ⟨2029, 5, 4⟩ (some ⟨2027, 5, 10⟩) offen = none ∧
-    unfallAnfall ⟨2027, 5, 3⟩ ⟨2027, 6, 1⟩ ⟨2029, 6, 1⟩ (some ⟨2029, 5, 20⟩) ja = some ⟨2029, 6, 1⟩ := by decide +kernel
+    unfallAnfall ⟨2027, 5, 3⟩ ⟨2027, 6, 1⟩ ⟨2029, 6, 1⟩ (some ⟨2029, 5, 20⟩) ja = some ⟨2029, 6, 1⟩ ∧
+    unfallAnfall ⟨2027, 5, 3⟩ ⟨2027, 6, 1⟩ ⟨2029, 6, 1⟩ (some ⟨2028, 2, 10⟩) ja = some ⟨2028, 2, 10⟩ := by decide +kernel
 
 theorem asvg_wehrdienst_und_entziehung :
     anfallNachWehrdienst true ⟨2027, 1, 1⟩ ⟨2027, 3, 1⟩ = ⟨2027, 3, 1⟩ ∧ anfallNachWehrdienst true ⟨2027, 4, 1⟩ ⟨2027, 3, 1⟩ = ⟨2027, 4, 1⟩ ∧

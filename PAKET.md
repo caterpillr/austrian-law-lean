@@ -151,6 +151,7 @@ Die Schlussbestimmungen des eigenen Gesetzes nach Befristungen, Außerkrafttrete
   `site/build.py`.
 * **Befunde** (`site/beitraege/befunde/<Gesetz>.md`, erste Zeile die Überschrift aus `site/befunde.md`): zwei bis drei kurze Aussagesätze ohne Lean-Namen, nicht mit „Ja:“ oder „Nein:“
   beginnend, nur Bewiesenes, mit Bedingungen und Lesart schon beim ersten Lesen.
+  Ein Befund sagt etwas über das Recht, nie über das Projekt, seine Listen oder eine Frage aus einem Auftrag.
 * **Übersichtsseiten mitziehen** (A 3b/3c): Frist, Altersgrenze, Meldepflicht, Betrag oder Aufbewahrungsdauer, die
   Privatpersonen oder kleine Betriebe im Alltag brauchen (keine Behördenfristen), kommt im selben Paket auf
   `site/fristen.md`, `altersgrenzen.md`, `meldepflichten.md`, `betraege.md`, `aufbewahrung.md`, samt Ausnahmen, mit
@@ -163,6 +164,7 @@ Die Schlussbestimmungen des eigenen Gesetzes nach Befristungen, Außerkrafttrete
   Links ab Wurzel; Fragenseiten-Namen aus der ganzen Überschrift.
 * Neues Gesetz: Gesetzesseite (`site/gesetze/liste.json`, `gesetze_gliederung.py abholen`, A 3 „Gesetzesseiten“) und
   `THEMA_GESETZ` in `site/build.py`. Neue ZPO- oder StPO-Module ändern die Verweisdiagramme (A 3d, 3.3).
+* Entscheidungsbäume: jeden Kasten und jede Frage Wort für Wort mit dem Normtext vergleichen, nicht nur mit dem Modell; nach der Versicherung oder dem Vertrag fragen, nicht nach der Person.
 
 ## 7. Stand, Prüfen, Abgeben
 
