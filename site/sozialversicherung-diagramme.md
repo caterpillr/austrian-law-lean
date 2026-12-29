@@ -2,7 +2,7 @@
 
 [← Alle Entscheidungsbäume](diagramme.md)
 
-Unfall, Krankheit, Tod eines Angehörigen oder fehlende Anmeldung: Mit wenigen Fragen sehen Sie, worauf Sie Anspruch haben und was zu tun ist.
+Unfall, Krankheit, Tod eines Angehörigen, Job zu Ende oder ein Bescheid: Mit wenigen Fragen sehen Sie, worauf Sie Anspruch haben und was zu tun ist.
 
 <p class="hinweiszeile">Keine Rechtsauskunft (<a href="index.html#haftungsausschluss">Haftungsausschluss</a>).</p>
 
@@ -13,4 +13,7 @@ Unfall, Krankheit, Tod eines Angehörigen oder fehlende Anmeldung: Mit wenigen F
   <a class="entry-card" href="diagramme/sv-anmeldung.html"><b>Nicht oder falsch angemeldet</b><span>Bin ich versichert, und was mache ich jetzt?</span></a>
   <a class="entry-card" href="diagramme/sv-invaliditaet.html"><b>Reha oder Pension?</b><span>Invaliditätspension, Rehabilitationsgeld und Berufsschutz.</span></a>
   <a class="entry-card" href="diagramme/sv-witwenpension.html"><b>Witwen- und Witwerpension</b><span>Befristet oder auf Dauer, und gibt es sie auch für Geschiedene?</span></a>
+  <a class="entry-card" href="diagramme/sv-bescheid.html"><b>Bescheid der ÖGK oder PVA: Was jetzt?</b><span>Klage oder Beschwerde, ohne Bescheid, Frist versäumt.</span></a>
+  <a class="entry-card" href="diagramme/sv-mitversicherung.html"><b>Mitversicherung von Angehörigen</b><span>Kinder, Partner, Pflegende, und wann ein Zusatzbeitrag anfällt.</span></a>
+  <a class="entry-card" href="diagramme/sv-jobende.html"><b>Job zu Ende: Bin ich noch versichert?</b><span>Schutzfrist, AMS, Krankengeld und Selbstversicherung.</span></a>
 </div>

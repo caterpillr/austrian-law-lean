@@ -741,6 +741,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/ASVG/DiagrammJobEnde.lean",
         "AustrianLawLean/ASVG/Leistungen116.lean",
         "AustrianLawLean/ASVG/Wochengeld.lean",
         "AustrianLawLean/Faelle/Wochenbett.lean"
@@ -1037,6 +1038,8 @@
       "hash_stand": "2026-12-25",
       "dateien": [
         "AustrianLawLean/ASVG/Angehoerige123.lean",
+        "AustrianLawLean/ASVG/DiagrammJobEnde.lean",
+        "AustrianLawLean/ASVG/DiagrammMitversicherung.lean",
         "AustrianLawLean/ASVG/Kindeseigenschaft.lean"
       ],
       "notiz": "Abs 4 (Angehörige: Altersgrenzen)"
@@ -1148,7 +1151,8 @@
       "hash_stand": "2026-12-28",
       "dateien": [
         "AustrianLawLean/ASGG/Sozialklage67.lean",
-        "AustrianLawLean/ASVG/Bescheid367.lean"
+        "AustrianLawLean/ASVG/Bescheid367.lean",
+        "AustrianLawLean/ASVG/DiagrammBescheidSv.lean"
       ]
     },
     {
@@ -1331,6 +1335,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-28",
       "dateien": [
+        "AustrianLawLean/ASVG/DiagrammJobEnde.lean",
         "AustrianLawLean/ASVG/VersicherungsEnde11.lean"
       ]
     },
@@ -1357,6 +1362,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-28",
       "dateien": [
+        "AustrianLawLean/ASVG/DiagrammJobEnde.lean",
+        "AustrianLawLean/ASVG/DiagrammMitversicherung.lean",
         "AustrianLawLean/ASVG/FreiwilligeVersicherung16.lean"
       ]
     },
@@ -1553,6 +1560,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-28",
       "dateien": [
+        "AustrianLawLean/ASVG/DiagrammJobEnde.lean",
         "AustrianLawLean/ASVG/Schutzfrist122.lean"
       ]
     },
@@ -1566,6 +1574,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-28",
       "dateien": [
+        "AustrianLawLean/ASVG/DiagrammJobEnde.lean",
         "AustrianLawLean/ASVG/Wartezeit124.lean"
       ]
     },
@@ -1725,6 +1734,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-28",
       "dateien": [
+        "AustrianLawLean/ASVG/DiagrammJobEnde.lean",
         "AustrianLawLean/ASVG/Krankenbehandlung133.lean"
       ]
     },
@@ -2533,7 +2543,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-28",
       "dateien": [
-        "AustrianLawLean/ASVG/Beitragssaetze51.lean"
+        "AustrianLawLean/ASVG/Beitragssaetze51.lean",
+        "AustrianLawLean/ASVG/DiagrammMitversicherung.lean",
+        "AustrianLawLean/ASVG/Zusatzbeitrag51d.lean"
       ]
     },
     {
@@ -4584,6 +4596,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-29",
       "dateien": [
+        "AustrianLawLean/ASVG/DiagrammBescheidSv.lean",
         "AustrianLawLean/ASVG/Entziehung99.lean"
       ]
     },
@@ -5802,6 +5815,7 @@
       "hash_stand": "2026-12-29",
       "dateien": [
         "AustrianLawLean/ASVG/DiagrammAnmeldung.lean",
+        "AustrianLawLean/ASVG/DiagrammBescheidSv.lean",
         "AustrianLawLean/ASVG/Verwaltungsverfahren410.lean"
       ]
     },
@@ -6206,6 +6220,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-29",
       "dateien": [
+        "AustrianLawLean/ASVG/DiagrammBescheidSv.lean",
         "AustrianLawLean/ASVG/Verfahrensarten354.lean"
       ]
     },
@@ -6219,6 +6234,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-29",
       "dateien": [
+        "AustrianLawLean/ASVG/DiagrammBescheidSv.lean",
         "AustrianLawLean/ASVG/Verfahrensarten354.lean"
       ]
     },
@@ -6297,6 +6313,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-29",
       "dateien": [
+        "AustrianLawLean/ASVG/DiagrammBescheidSv.lean",
         "AustrianLawLean/ASVG/Leistungsantrag361.lean"
       ]
     },
@@ -6362,6 +6379,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-29",
       "dateien": [
+        "AustrianLawLean/ASVG/DiagrammBescheidSv.lean",
         "AustrianLawLean/ASVG/Entscheidungsfristen368.lean"
       ]
     },
@@ -6531,6 +6549,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-29",
       "dateien": [
+        "AustrianLawLean/ASVG/DiagrammBescheidSv.lean",
         "AustrianLawLean/ASVG/Verwaltungsverfahren410.lean"
       ]
     },
