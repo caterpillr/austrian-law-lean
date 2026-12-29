@@ -29,7 +29,7 @@ Zitate (Wortlaut des RIS):
 * **Umsatzerlöse nach § 232 Abs 1 HGB.** Das Modell nimmt die Zahl als Eingabe. Ob die Zahl dem § 232 Abs 1 HGB entspricht,
   wird nicht geprüft.
 * **Der Einnahmenausfall (§ 3 Satz 1).** Eingabe: der festgestellte Ausfall zwischen dem 11. und dem 14. September 2001,
-  nach Abzug der vermiedenen Aufwendungen. Das Modell nimmt die Summe als gegeben an.
+  bei dem geleistete und vermiedene Aufwendungen berücksichtigt sind. Das Modell nimmt die Summe als gegeben an.
 
 ## Befunde
 
@@ -49,7 +49,7 @@ die Titelsuche für Vwgh, Lvwg und Vfgh ebenfalls ohne Treffer. Es gibt darum ke
 
 * Das Gesetz ist auf die Einstellung des Luftverkehrs vom 11. bis 14. September 2001 bezogen. Für andere Ereignisse
   ist im Gesetz keine Entschädigung vorgesehen. `hoechstbetragAm` gibt dort `none` („nicht geregelt“), mit dem Tag
-  des Schadens als Eingabe (`stichtag`).
+  der Verfügung als Eingabe (`stichtag`); ein Schaden nach dem 14. September 2001 ist davon erfasst.
 
 ## Nicht modelliert
 
@@ -79,8 +79,9 @@ theorem obergrenze_genau (c u : Nat) : c ≤ obergrenzeCent u ↔ c * 365 ≤ 4 
   unfold obergrenzeCent
   rw [Nat.le_div_iff_mul_le (by decide), Nat.mul_comm u 4]
 
-/-- Die Höchstgrenze nur für Schäden aus der Einstellung vom 11. bis 14. September 2001 (§ 1). Der `stichtag` ist der
-    Tag des Schadens; davor und danach `none` (nicht geregelt). -/
+/-- Die Höchstgrenze nur, wenn die Einstellung des Luftverkehrs am 11. bis 14. September 2001 verfügt wurde (§ 1). Der
+    `stichtag` ist der Tag der Verfügung; ein Schaden kann später entstehen und ist dann erfasst. Davor und danach
+    `none` (nicht geregelt). -/
 def hoechstbetragAm (stichtag : Datum) (ausfall umsatz : Nat) : Option Nat :=
   if stichtag.lt ⟨2001, 9, 11⟩ then none
   else if (⟨2001, 9, 14⟩ : Datum).lt stichtag then none
