@@ -1,4 +1,8 @@
 import AustrianLawLean.StmkPatEG.Entschaedigung
+import AustrianLawLean.KHKG.Heilvorkommen
+import AustrianLawLean.NoeHKG.Heilvorkommen
+import AustrianLawLean.OoeHKG.Heilvorkommen
+import AustrianLawLean.SbgHKG.Heilvorkommen
 import AustrianLawLean.SbgPatEG.Entschaedigung
 import AustrianLawLean.ASVG.Faelligkeit58
 import AustrianLawLean.ASVG.Rentenanfall204
@@ -3127,5 +3131,21 @@ theorem dauer_passt_patientenfonds :
     StmkPatEG.Entschaedigung.antragRechtzeitig ⟨2026, 12, 29⟩ ⟨2023, 6, 15⟩ none ⟨2026, 6, 16⟩ .nein = .nein ∧
     SbgPatEG.Entschaedigung.fristZ2 ⟨2026, 12, 29⟩ ⟨2023, 6, 15⟩ ((dauer .sbgPatientenfonds).ab ⟨2023, 6, 15⟩) none = .ja ∧
     SbgPatEG.Entschaedigung.fristZ2 ⟨2026, 12, 29⟩ ⟨2023, 6, 15⟩ ⟨2026, 6, 16⟩ none = .nein := by decide +kernel
+
+/-- Stellvertreter einer Kuranstalt nach dem Tod der berechtigten Person: acht Wochen in Kärnten und Oberösterreich, drei
+Monate in Niederösterreich und Salzburg, je letzter Tag und Tag danach. -/
+theorem kuranstalt_stellvertreter_fristen :
+    KHKG.Heilvorkommen.stellvertreterRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 3, 1⟩ = some .ja ∧
+    KHKG.Heilvorkommen.stellvertreterRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 3, 2⟩ = some .nein ∧
+    OoeHKG.Heilvorkommen.stellvertreterRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 3, 1⟩ = some .ja ∧
+    OoeHKG.Heilvorkommen.stellvertreterRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 3, 2⟩ = some .nein ∧
+    NoeHKG.Heilvorkommen.stellvertreterRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 4, 6⟩ = some .nein ∧
+    NoeHKG.Heilvorkommen.stellvertreterRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 3, 2⟩ = some .ja ∧
+    SbgHKG.Heilvorkommen.stellvertreterRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 3, 2⟩ = some .ja := by decide +kernel
+
+/-- Kärnten: alte Kuranstaltsbewilligungen sind bis 1. Jänner 2030 anzupassen. -/
+theorem kuranstalt_altbewilligung_2030 :
+    KHKG.Heilvorkommen.altbewilligungZuWiderrufen false false ⟨2030, 1, 1⟩ = some .nein ∧
+    KHKG.Heilvorkommen.altbewilligungZuWiderrufen false false ⟨2030, 1, 3⟩ = some .ja := by decide +kernel
 
 end AustrianLawLean.Alltagsfristen.Uebersicht

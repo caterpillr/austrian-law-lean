@@ -82,6 +82,21 @@ Gesetz. Die Ergebnisse des Modells sind nicht an einer Entscheidung geprüft.
 * § 13 Abs 4: Verfassungsbestimmung zu § 7 Abs 4 und 5 (Gesetz 2011).
 * § 13 Abs 5: Inkrafttreten § 5 Abs 2 (1. Jänner 2014) und § 13 Abs 6 f (Novellen).
 
+
+## Stellen ohne Rechenregel
+
+@nicht-modelliert 20000195/p13/abs1: Übergangs- und Schlussregel, nicht gerechnet
+@nicht-modelliert 20000195/p13/abs2: Übergangs- und Schlussregel, nicht gerechnet
+@nicht-modelliert 20000195/p13/abs4: Übergangs- und Schlussregel, nicht gerechnet
+@nicht-modelliert 20000195/p13/abs5: Übergangs- und Schlussregel, nicht gerechnet
+@nicht-modelliert 20000195/p13/abs6: Übergangs- und Schlussregel, nicht gerechnet
+@nicht-modelliert 20000195/p13/abs7: Übergangs- und Schlussregel, nicht gerechnet
+@nicht-modelliert 20000195/p2/abs1: Beiträge und Mittel: gerechnet wird die Frist des Abs 2
+@nicht-modelliert 20000195/p2/abs3: Beiträge und Mittel: gerechnet wird die Frist des Abs 2
+@nicht-modelliert 20000195/p3/abs1: Zuständigkeit: gerechnet wird Abs 2
+@nicht-modelliert 20000195/p5/abs1: Verfahren der Kommission
+@nicht-modelliert 20000195/p5/abs2: Verfahren der Kommission
+@nicht-modelliert 20000195/p5/abs3: Verfahren der Kommission
 -/
 
 -- Modultabelle: §§ 2, 3, 11, 13 Abs 3 Salzburger PatientInnenentschädigungsgesetz (Entschädigung, Sperre, Frist mit Hemmung, Schadenstag, Fristen des Fonds) | `verfahren_schadet_nie`
@@ -113,7 +128,8 @@ def traegerTatbestand (t : Traeger) : Wertung :=
 /-- § 1 Abs 1 und § 3 Abs 1: Der Schaden ist in der Krankenanstalt entstanden (`inAnstaltEntstanden`, § 1 Abs 1: ‚in … Krankenanstalten
 entstanden‘), und entweder ist die Haftung des Rechtsträgers nicht eindeutig gegeben (Z 1) oder sie ist nicht gegeben bei einer
 seltenen, schwerwiegenden Komplikation mit erheblicher Schädigung (Z 2). Wertungen als Eingaben. Vor dem 1. Juni 2016 `offen`.
-Stelle: § 3 Abs 1. -/
+Stelle: § 3 Abs 1.
+@key p3/abs1 -/
 def voraussetzung (stichtag : Datum) (t : Traeger)
     (inAnstaltEntstanden haftungUnklar haftungNichtGegeben seltenSchwerErheblich : Wertung) : Wertung :=
   if Datum.lt stichtag fassungStichtag then .offen
@@ -141,7 +157,8 @@ def Verfahren.anhaengigAm (v : Verfahren) (tag : Datum) : Wertung :=
 /-- § 3 Abs 2 Z 1: Begehren können nicht gestellt werden während eines anhängigen zivilgerichtlichen Schadenersatzverfahrens
 zum selben Schadensfall. `ja`: der Eingang fällt in keine Anhängigkeit. `nein`: er fällt in das Verfahren. Am ersten und letzten
 Tag des Verfahrens `offen`. Ohne Verfahren (`none`) `ja`. Vor dem 1. Juni 2016 `offen`.
-Stelle: § 3 Abs 2. -/
+Stelle: § 3 Abs 2.
+@key p3/abs2/z1 -/
 def zivilverfahrenFrei (stichtag : Datum) (verfahren : Option Verfahren) (eingang : Datum) : Wertung :=
   if Datum.lt stichtag fassungStichtag then .offen
   else match verfahren with
@@ -197,10 +214,11 @@ def hemmungsspanne (kenntnis : Datum) (v : Verfahren) : Option (Nat × Nat) :=
 /-- § 3 Abs 2 Z 2: „nach Ablauf eines Zeitraums von drei Jahren ab Kenntnis des Schadens“, die Zeit eines Verfahrens nicht
 eingerechnet. Die Hemmung verlängert nur: Ist der Eingang schon ohne Verfahren rechtzeitig, ist er es (`ja`). Sonst zählt das
 Ende mit der unteren Tageszahl für `ja` und das mit der oberen für `nein`; dazwischen `offen`. Läuft das Verfahren noch, ist die
-Zahl der Tage unbekannt (`offen`), außer es begann nach dem spätesten möglichen Fristende. Vor dem 1. Juni 2016 `offen`.
-Stelle: § 3 Abs 2. -/
+Zahl der Tage unbekannt (`offen`), außer es begann nach dem spätesten möglichen Fristende. Vor dem 1. Juni 2016 `offen`, ebenso bei einem Eingang vor der Kenntnis des Schadens.
+Stelle: § 3 Abs 2.
+@key p3/abs2/z2 -/
 def fristZ2 (stichtag kenntnis eingang : Datum) (verfahren : Option Verfahren) : Wertung :=
-  if Datum.lt stichtag fassungStichtag then .offen
+  if Datum.lt stichtag fassungStichtag || Datum.lt eingang kenntnis then .offen
   else
     let j := kenntnis.plusJahre 3
     let ohne := bisEnde kenntnis j eingang
@@ -220,24 +238,28 @@ def begehrenRechtzeitig (stichtag kenntnis eingang : Datum) (verfahren : Option 
   Wertung.und (zivilverfahrenFrei stichtag verfahren eingang) (fristZ2 stichtag kenntnis eingang verfahren)
 
 /-- § 2 Abs 2: Die Beträge des Jahres `jahr` sind „bis spätestens zum 30. Mai des jeweiligen Folgejahres“ zu überweisen.
-`ja` bis zum 30. Mai, `nein` nach dem auf einen Werktag verschobenen Tag, dazwischen `offen`. Vor dem 1. Juni 2016 `offen`. -/
+`ja` bis zum 30. Mai, `nein` nach dem auf einen Werktag verschobenen Tag, dazwischen `offen`. Vor dem 1. Juni 2016 `offen`.
+@key p2/abs2 -/
 def ueberweisungRechtzeitig (stichtag : Datum) (jahr : Nat) (ueberwiesen : Datum) : Wertung :=
   if Datum.lt stichtag fassungStichtag || jahr < 2002 then .offen
   else Fristende.rechtzeitigMitOderOhneVerschiebung ⟨jahr + 1, 5, 30⟩ ueberwiesen
 
 /-- § 11 Abs 2: Der Bericht über das Jahr `jahr` ist „bis spätestens sechs Monate nach dem Ablauf eines Kalenderjahres“ zu
-erstatten, also bis 30. Juni des Folgejahres (Lesart). Vor dem 1. Juni 2002 und für Jahre davor `offen`. -/
+erstatten, also bis 30. Juni des Folgejahres (Lesart). Vor dem 1. Juni 2002 und für Jahre davor `offen`.
+@key p11/t1 -/
 def berichtRechtzeitig (stichtag : Datum) (jahr : Nat) (berichtet : Datum) : Wertung :=
   if Datum.lt stichtag ⟨2002, 6, 1⟩ || jahr < 2002 then .offen
   else Fristende.rechtzeitigMitOderOhneVerschiebung ⟨jahr + 1, 6, 30⟩ berichtet
 
 /-- § 5 Abs 1: Die Rückerstattung ist höchstens der erhaltene Betrag und höchstens der zuerkannte oder geleistete Schadenersatz (Lesart: Minimum, Cent).
-Stelle: § 5 Abs 1. -/
+Stelle: § 5 Abs 1.
+@key p5/abs4 -/
 def rueckzahlungCent (erhaltenCent schadenersatzCent : Nat) : Nat := min erhaltenCent schadenersatzCent
 
 /-- § 13 Abs 3: „Entschädigungsleistungen … dürfen nur für Schäden gewährt werden, die nach dem 31. Dezember 2000 eingetreten
 sind.“ `ja` heißt: der Schadenstag steht der Gewährung nicht entgegen; `nein` heißt: am oder vor dem 31. Dezember 2000 eingetreten.
-Vor dem 23. November 2018 (Fassung des § 13) `offen`. -/
+Vor dem 23. November 2018 (Fassung des § 13) `offen`.
+@key p13/abs3 -/
 def schadenNachStichtag (stichtag schaden : Datum) : Wertung :=
   if Datum.lt stichtag fassungStichtag13 then .offen
   else if Datum.lt ⟨2000, 12, 31⟩ schaden then .ja else .nein
@@ -306,11 +328,14 @@ example : berichtRechtzeitig ⟨2026, 12, 29⟩ 2025 ⟨2026, 6, 30⟩ = .ja
     ∧ berichtRechtzeitig ⟨2026, 12, 29⟩ 2025 ⟨2026, 7, 1⟩ = .nein
     ∧ berichtRechtzeitig ⟨2026, 12, 29⟩ 1990 ⟨1991, 6, 30⟩ = .offen := by decide +kernel
 
+/-- Antrag vor Kenntnis des Schadens: nicht entschieden. -/
+example : fristZ2 ⟨2024, 1, 1⟩ ⟨2020, 6, 15⟩ ⟨2020, 6, 14⟩ none = .offen := by decide +kernel
+
 /-- Was ohne Verfahren rechtzeitig ist, ist es mit jedem Verfahren auch: die Hemmung verlängert nur. -/
 theorem verfahren_schadet_nie (s k e : Datum) (v : Option Verfahren) (h : fristZ2 s k e none = .ja) :
     fristZ2 s k e v = .ja := by
   unfold fristZ2 at h ⊢
-  cases hs : Datum.lt s fassungStichtag
+  cases hs : (Datum.lt s fassungStichtag || Datum.lt e k)
   · cases ho : bisEnde k (k.plusJahre 3) e <;> simp_all
   · simp_all
 

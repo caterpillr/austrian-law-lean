@@ -35,8 +35,8 @@ theorem frage_noe_nachweis : nachweisDreiMonate ⟨2026, 3, 15⟩ ⟨2026, 6, 16
 
 open AustrianLawLean.NoeHKG.Heilvorkommen in
 /-- **Frage:** Niederösterreich: Reicht mir ein Zertifikat über 13 Tage Ausbildung für die Kenntnisse des Arztes in der Kuranstalt?
-    **Antwort:** Offen. Ein Zertifikat von zwei Wochen ist nur ein Beispiel für den Nachweis (§ 11 Abs 2 lit e NÖ HKG); 13 Tage belegen
-    die Kenntnis im Modell nicht, und andere Nachweise sind nicht ausgeschlossen. -/
+    **Antwort:** Das ist offen. Das Zertifikat über zwei Wochen ist im Gesetz nur ein Beispiel für den Nachweis (§ 11 Abs 2
+    lit e NÖ HKG). Ein Zertifikat über 13 Tage reicht dafür allein nicht sicher, andere Nachweise sind aber möglich. -/
 theorem frage_noe_kenntnis : kenntnisArzt 13 = none := by decide
 
 open AustrianLawLean.OoeHKG.Heilvorkommen in
@@ -52,10 +52,11 @@ theorem frage_ooe_zuruecknahme : zuruecknahme false false false true = .pflicht 
 
 open AustrianLawLean.SbgHKG.Heilvorkommen in
 /-- **Frage:** Salzburg: Gilt eine Nutzungsbewilligung als erteilt, wenn drei Monate lang kein Bescheid kommt?
-    **Antwort:** Ja, nach dem Wortlaut (§ 6 Abs 4a Sbg. HKG): Bei einem Antrag vom 31. März 2026 ab dem 1. Juli 2026. Wie
-    sich das zu den Voraussetzungen des Abs 4 verhält, regelt der Text nicht. -/
-theorem frage_sbg_fiktion :
-    fiktionStand ⟨2026, 3, 31⟩ none ⟨2026, 7, 1⟩ = some .fiktion := by decide +kernel
+    **Antwort:** Ja, wenn Ihr Antrag samt den verlangten Gutachten vollständig war (§ 6 Abs 4a Sbg. HKG). Bei einem Antrag vom
+    31. März 2026 ist das ab dem 1. Juli 2026. Bei unvollständigen Unterlagen ist es offen. Ob die Bewilligung auch ohne die
+    anderen Voraussetzungen als erteilt gilt, sagt das Gesetz nicht. -/
+theorem frage_sbg_fiktion_hkg :
+    fiktionStand ⟨2026, 3, 31⟩ none ⟨2026, 7, 1⟩ .ja = some .fiktion := by decide +kernel
 
 open AustrianLawLean.SbgHKG.Heilvorkommen in
 /-- **Frage:** Salzburg: Muss ein heilklimatischer Kurort alle zehn Jahre ein Klimagutachten vorlegen?
@@ -88,9 +89,9 @@ theorem frage_ooe_altbestand_werbung : werbungStand false true true false false 
 open AustrianLawLean.TirHKG.Heilvorkommen in
 /-- **Frage:** Tirol: Gilt der Betrieb einer Kuranstalt durch einen neuen Rechtsträger als genehmigt, wenn die Behörde
 zwei Monate lang schweigt?
-    **Antwort:** Ja, nach Ablauf von zwei Monaten ab Einlangen der Anzeige ohne Untersagung (§ 18 Abs 2 Tir. HKG), bei
-    einer Anzeige vom 2. März 2026 also jedenfalls am 5. Mai 2026. -/
-theorem frage_tirol_uebergang : uebergangGenehmigt ⟨2026, 3, 2⟩ none false ⟨2026, 5, 5⟩ = some .ja := by
+    **Antwort:** Ja, wenn Ihre Anzeige vollständig war (§ 18 Abs 2 Tir. HKG). Bei einer Anzeige vom 2. März 2026 ist das
+    jedenfalls am 5. Mai 2026 so. War die Anzeige unvollständig, ist es offen. -/
+theorem frage_tirol_uebergang : uebergangGenehmigt ⟨2026, 3, 2⟩ none false ⟨2026, 5, 5⟩ .ja = some .ja := by
   decide +kernel
 
 end AustrianLawLean.Fragen.Heilvorkommen

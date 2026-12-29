@@ -33,6 +33,8 @@ Annahmen (Lesarten):
 (6) Nachweis-, Frist- und Strafefunktionen geben für Sachverhalte vor den Fassungsdaten `none` aus; die übrigen Funktionen haben keinen Stichtag.
 (7) Fristenden an freien Tagen und das Frühjahr 2020 behandelt `Heilvorkommen.Fristen`. Die Vorlauffristen („mindestens … vorher“) rechnen das Frühjahr 2020 nicht. Das Nachweisalter ist keine laufende Frist und wird nicht verschoben.
 (8) § 28 Abs 2 reiht die Gründe mit Beistrichen; das Modell liest drei Alternativen: versiegt oder aufgebraucht, so verändert, dass der Charakter verloren ist, oder nicht gesetzmäßige Anlagen bzw. Tätigkeit, deren aufgetragene Behebung nicht erfolgt ist.
+Fiktion und Unterlagen: § 16 Abs 1 verlangt zur Anzeige ein höchstens sechs Monate altes Gutachten. Ob eine Eingabe ohne diese Unterlagen die Frist auslöst, sagt das Gesetz nicht. Eine
+Fiktion gibt das Modell daher nur, wenn die Vollständigkeit feststeht (Eingabe); sonst ist sie offen.
 
 ## Geltungsbeginn
 
@@ -48,7 +50,7 @@ Abgefragt im RIS unter dem Titel des Gesetzes (Stand 29. Dezember 2026). Zitiert
 
 * **Ein Nachweis hat in Niederösterreich zwei verschiedene Fristen:** ein Jahr für die Vollanalyse (§ 2 Abs 3), drei Monate für die Nutzungsbewilligung (§ 6 Abs 3). Die Grenze der drei Monate ist am Monatsende nach der Klemmregel zu rechnen (`nachweisDrei_klemme`; Grenze in `nachweisDrei_grenze`).
 * **Das Zertifikat der Ärztekammer ist ein Beispiel, kein Erfordernis** (§ 11 Abs 2 lit e): ohne es bleibt die Kenntnis offen (`kenntnisArzt_grenze`).
-* **Die Zurücknahme nach § 23 (für Anerkennungen nach diesem Gesetz) kennt drei Ausgänge:** Pflicht bei Wegfall oder fortdauerndem Mangel, Befugnis bei schweren Mängeln nach Aufforderung, sonst nichts. „Nicht geboten“ ist nicht „nein“ (`zuruecknahme_nie_pflicht_ohne_grund`). Für Altbestand gibt es nur die Befugnis (`altbestand_nie_pflicht`).
+* **Die Zurücknahme nach § 23 (für Anerkennungen nach diesem Gesetz) kennt drei Ausgänge:** Pflicht bei Wegfall oder fortdauerndem Mangel, Befugnis bei schweren Mängeln nach Aufforderung, sonst nichts. „Nicht geboten“ ist nicht „nein“ (`zuruecknahme_nie_pflicht_ohne_grund`). Für Altbestand gibt es nur die Befugnis (`altbestand_nie_pflicht_noe`).
 
 ## Nicht modelliert
 
@@ -63,6 +65,35 @@ Abgefragt im RIS unter dem Titel des Gesetzes (Stand 29. Dezember 2026). Zitiert
 * § 28 Abs 3 bis 5 (einmalige Jahres- und Halbjahresfristen ab dem Inkrafttreten): abgelaufen. § 29, § 30 (Schluss).
 * Die Fassungen vor den genannten Daten (Nachweise nach 2015 und 2019) sind nicht gelesen.
 Keine Rechtsauskunft. Siehe README.
+
+## Stellen ohne Rechenregel
+
+@nicht-modelliert 20000627/p11/abs1: Betriebsbewilligung: Voraussetzungen als Tatsachen und Gutachten, keine Rechenregel
+@nicht-modelliert 20000627/p11/abs3: Betriebsbewilligung: Voraussetzungen als Tatsachen und Gutachten, keine Rechenregel
+@nicht-modelliert 20000627/p11/abs4: Betriebsbewilligung: Voraussetzungen als Tatsachen und Gutachten, keine Rechenregel
+@nicht-modelliert 20000627/p11/abs5: Betriebsbewilligung: Voraussetzungen als Tatsachen und Gutachten, keine Rechenregel
+@nicht-modelliert 20000627/p11/abs7: Betriebsbewilligung: Voraussetzungen als Tatsachen und Gutachten, keine Rechenregel
+@nicht-modelliert 20000627/p11/abs8: Betriebsbewilligung: Voraussetzungen als Tatsachen und Gutachten, keine Rechenregel
+@nicht-modelliert 20000627/p11/abs9: Betriebsbewilligung: Voraussetzungen als Tatsachen und Gutachten, keine Rechenregel
+@nicht-modelliert 20000627/p12/abs1: Anzeige und Stellvertreter: Tatsachen
+@nicht-modelliert 20000627/p12/abs2: Anzeige und Stellvertreter: Tatsachen
+@nicht-modelliert 20000627/p13/abs1: Inhalt der Kuranstaltsordnung
+@nicht-modelliert 20000627/p13/abs2: Inhalt der Kuranstaltsordnung
+@nicht-modelliert 20000627/p13/abs4: Inhalt der Kuranstaltsordnung
+@nicht-modelliert 20000627/p16/abs4: sinngemäße Anwendung
+@nicht-modelliert 20000627/p2/abs1: Voraussetzungen als Tatsachen und Gutachten, keine Rechenregel
+@nicht-modelliert 20000627/p2/abs2: Voraussetzungen als Tatsachen und Gutachten, keine Rechenregel
+@nicht-modelliert 20000627/p2/abs4: Voraussetzungen als Tatsachen und Gutachten, keine Rechenregel
+@nicht-modelliert 20000627/p23/abs3: Verfahren und Behördenpflichten, keine Rechenregel
+@nicht-modelliert 20000627/p26/abs1: Tatbestände und Verfall der Verwaltungsübertretung
+@nicht-modelliert 20000627/p26/abs3: Tatbestände und Verfall der Verwaltungsübertretung
+@nicht-modelliert 20000627/p28/abs1: einmalige Fristen ab Inkrafttreten, abgelaufen
+@nicht-modelliert 20000627/p28/abs3: einmalige Fristen ab Inkrafttreten, abgelaufen
+@nicht-modelliert 20000627/p28/abs4: einmalige Fristen ab Inkrafttreten, abgelaufen
+@nicht-modelliert 20000627/p28/abs5: einmalige Fristen ab Inkrafttreten, abgelaufen
+@nicht-modelliert 20000627/p6/abs1: Voraussetzungen als Tatsachen und Gutachten, keine Rechenregel
+@nicht-modelliert 20000627/p6/abs2: Voraussetzungen als Tatsachen und Gutachten, keine Rechenregel
+@nicht-modelliert 20000627/p6/abs4: Voraussetzungen als Tatsachen und Gutachten, keine Rechenregel
 -/
 -- Modultabelle: §§ 2, 6, 8, 11, 12, 13, 15, 16, 23, 26, 28 NÖ HKG | `nachweisDrei_grenze`, `kenntnisArzt_grenze`
 
@@ -78,17 +109,15 @@ def geltungsbeginnNachweis : Datum := ⟨2020, 1, 1⟩
 /-- Geltungsbeginn der Fassung der Strafvorschrift (Dokumentnummer und Fassungsdatum siehe Dateikopf). -/
 def geltungsbeginnStrafe : Datum := ⟨2015, 1, 1⟩
 
-/-- § 2 Abs 3 NÖ HKG: Nachweise zum Zeitpunkt der Antragstellung nicht älter als ein Jahr (Fassung seit 1. Januar 2020). -/
+/-- § 2 Abs 3 NÖ HKG: Nachweise zum Zeitpunkt der Antragstellung nicht älter als ein Jahr (Fassung seit 1. Januar 2020).
+@key p2/abs3/satz2 -/
 def nachweisEinJahr (nachweis antrag : Datum) : Option Bool :=
-  if Datum.le geltungsbeginnNachweis antrag && Datum.le nachweis antrag then
-    some (Datum.le antrag (Datum.plusJahre nachweis 1))
-  else none
+  if Datum.le geltungsbeginnNachweis antrag then nichtAelterAlsMonate 12 nachweis antrag else none
 
-/-- § 6 Abs 3 NÖ HKG: Nachweise zum Zeitpunkt der Antragstellung nicht älter als drei Monate (Fassung seit 1. Januar 2020). -/
+/-- § 6 Abs 3 NÖ HKG: Nachweise zum Zeitpunkt der Antragstellung nicht älter als drei Monate (Fassung seit 1. Januar 2020).
+@key p6/abs3 -/
 def nachweisDreiMonate (nachweis antrag : Datum) : Option Bool :=
-  if Datum.le geltungsbeginnNachweis antrag && Datum.le nachweis antrag then
-    some (Datum.le antrag (Datum.plusMonate nachweis 3))
-  else none
+  if Datum.le geltungsbeginnNachweis antrag then nichtAelterAlsMonate 3 nachweis antrag else none
 
 /-- Grenzen der drei Monate: am Tag drei Monate später noch aktuell, einen Tag danach nicht mehr. -/
 theorem nachweisDrei_grenze :
@@ -104,14 +133,16 @@ theorem nachweisDrei_klemme :
 example : nachweisEinJahr ⟨2026, 3, 15⟩ ⟨2026, 9, 1⟩ = some true ∧
     nachweisDreiMonate ⟨2026, 3, 15⟩ ⟨2026, 9, 1⟩ = some false := by decide
 
-/-- Ergebnis der Kenntnis-Frage nach § 11 Abs 2 lit e. `zertifikatTage` sind die Tage eines fachspezifischen Zertifikats der Ärztekammer (Annahme: Aussteller und Fachbezug werden nicht geprüft). Zwei Wochen gelten als 14 Kalendertage (Lesart). `none` heißt offen: der Zertifikats-Nachweis ist nur ein Beispiel. -/
+/-- Ergebnis der Kenntnis-Frage nach § 11 Abs 2 lit e. `zertifikatTage` sind die Tage eines fachspezifischen Zertifikats der Ärztekammer (Annahme: Aussteller und Fachbezug werden nicht geprüft). Zwei Wochen gelten als 14 Kalendertage (Lesart). `none` heißt offen: der Zertifikats-Nachweis ist nur ein Beispiel.
+@key p11/abs2/lite -/
 def kenntnisArzt (zertifikatTage : Nat) : Option Bool :=
   if 14 ≤ zertifikatTage then some true else none
 
 /-- Grenze der Ausbildungsdauer: zwei Wochen (14 Tage) genügen, 13 Tage belegen die Kenntnis nicht im Modell. -/
 theorem kenntnisArzt_grenze : kenntnisArzt 14 = some true ∧ kenntnisArzt 13 = none := by decide
 
-/-- § 11 Abs 2 lit g NÖ HKG: „gelten als“ fachlich qualifiziert bei 16 Stunden Erste Hilfe und 40 Stunden Sanitätsgrundkurs. -/
+/-- § 11 Abs 2 lit g NÖ HKG: „gelten als“ fachlich qualifiziert bei 16 Stunden Erste Hilfe und 40 Stunden Sanitätsgrundkurs.
+@key p11/abs2/litg -/
 def ersteHilfeQualifiziert (ersteHilfeStunden sanitaetStunden : Nat) : Option Bool :=
   if 16 ≤ ersteHilfeStunden && 40 ≤ sanitaetStunden then some true else none
 
@@ -129,7 +160,8 @@ inductive Zuruecknahme where
   deriving DecidableEq, Repr
 
 /-- § 23 Abs 1 und 2 NÖ HKG. Eingaben sind Tatsachen: Wegfall einer Voraussetzung, fortdauernder Mangel,
-schwerer Mangel nach fruchtloser Aufforderung. -/
+schwerer Mangel nach fruchtloser Aufforderung.
+@key p23/abs1, p23/abs2 -/
 def zuruecknahme (wegfall fortdauernderMangel schwererMangelNichtBehoben : Bool) : Zuruecknahme :=
   if wegfall || fortdauernderMangel then .pflicht
   else if schwererMangelNichtBehoben then .kann
@@ -142,7 +174,8 @@ theorem zuruecknahme_nie_pflicht_ohne_grund : ∀ x : Bool, zuruecknahme false f
 example : zuruecknahme false false true = .kann := by decide
 
 /-- § 26 Abs 2 NÖ HKG: Geldstrafe bis 2.200 Euro (in Cent), Arrest bis einen Monat bei Uneinbringlichkeit.
-`none` für Taten vor dem 1. Januar 2015 (frühere Fassung nicht gelesen). -/
+`none` für Taten vor dem 1. Januar 2015 (frühere Fassung nicht gelesen).
+@key p26/abs2 -/
 def strafrahmen (tat : Datum) : Option Nat :=
   if Datum.le geltungsbeginnStrafe tat then some 220000 else none
 
@@ -161,7 +194,8 @@ inductive Sperre where
 
 /-- § 11 Abs 6 NÖ HKG: Sperre zu verfügen bei Betrieb ohne Bewilligung, entgegen § 12, entgegen oder ohne Anstaltsordnung
 oder unter Missachtung von Bedingungen und Auflagen; im letzten Fall ist vorher eine Frist zur Behebung unter Androhung
-der Sperre einzuräumen (`fristUngenutzt`: sie ist eingeräumt und ungenutzt verstrichen). -/
+der Sperre einzuräumen (`fristUngenutzt`: sie ist eingeräumt und ungenutzt verstrichen).
+@key p11/abs6 -/
 def sperre (ohneBewilligung entgegenSec12 ordnungVerletzt auflagenMissachtet fristUngenutzt : Bool) : Sperre :=
   if ohneBewilligung || entgegenSec12 || ordnungVerletzt then .pflicht
   else if auflagenMissachtet then (if fristUngenutzt then .pflicht else .erstFristSetzen)
@@ -175,45 +209,51 @@ theorem sperre_auflagen_erst_frist : sperre false false false true false = .erst
 example : sperre true false false false false = .pflicht := by decide
 
 /-- § 28 Abs 2 NÖ HKG: Zurücknahme von Anerkennung oder Nutzung aus der Zeit vor dem Gesetz. Sie „kann“ erfolgen; eine
-Pflicht nennt die Bestimmung nicht (Annahme 8). -/
+Pflicht nennt die Bestimmung nicht (Annahme 8).
+@key p28/abs2 -/
 def zuruecknahmeAltbestand (versiegt charakterVerloren mangelNichtBehoben : Bool) : Zuruecknahme :=
   if versiegt || charakterVerloren || mangelNichtBehoben then .kann else .nichtGeboten
 
 /-- Für den Altbestand gibt es keine Pflicht zur Zurücknahme. -/
-theorem altbestand_nie_pflicht : ∀ x y z : Bool, zuruecknahmeAltbestand x y z ≠ .pflicht := by decide
+theorem altbestand_nie_pflicht_noe : ∀ x y z : Bool, zuruecknahmeAltbestand x y z ≠ .pflicht := by decide
 
 /-- Beispiel: auch ein versiegtes altes Vorkommen gibt nur die Befugnis. -/
 example : zuruecknahmeAltbestand true false false = .kann ∧ zuruecknahme true false false = .pflicht := by decide
 
-/-- § 12 Abs 3 NÖ HKG: Ist der Stellvertreter am Tag `bestellung` rechtzeitig bestellt (binnen drei Monaten ab dem Tod)? -/
+/-- § 12 Abs 3 NÖ HKG: Ist der Stellvertreter am Tag `bestellung` rechtzeitig bestellt (binnen drei Monaten ab dem Tod)?
+@key p12/abs3 -/
 def stellvertreterRechtzeitig (tod bestellung : Datum) : Option Wertung :=
   if Datum.le ⟨2020, 11, 18⟩ tod then monatsfrist tod 3 bestellung else none
 
-/-- § 13 Abs 3 NÖ HKG: Ist die Anzeige der Kuranstaltsordnung rechtzeitig vor dem Inkrafttreten? -/
+/-- § 13 Abs 3 NÖ HKG: Ist die Anzeige der Kuranstaltsordnung rechtzeitig vor dem Inkrafttreten?
+@key p13/abs3/satz1 -/
 def ordnungAnzeigeRechtzeitig (anzeige inkrafttreten : Datum) : Option Wertung :=
   if Datum.le ⟨2020, 1, 1⟩ anzeige then some (vorlauf anzeige inkrafttreten 2) else none
 
 /-- § 13 Abs 3 NÖ HKG: Ist ein Bescheid der Behörde am Tag `bescheid` noch innerhalb der zwei Monate? Eine Rechtsfolge
-des Fristablaufs nennt der Text nicht. -/
+des Fristablaufs nennt der Text nicht.
+@key p13/abs3/satz2 -/
 def beanstandungRechtzeitig (einlangen bescheid : Datum) : Option Wertung :=
   if Datum.le ⟨2020, 1, 1⟩ einlangen then monatsfrist einlangen 2 bescheid else none
 
 /-- § 16 Abs 1 und 3 NÖ HKG: Ist die Anzeige der Indikationen rechtzeitig (binnen sechs Monaten)? `fristbeginn` ist nach Abs 1 die
 Anerkennung als Heilvorkommen; bei Luft- und heilklimatischen Kurorten und bei Kuranstalten außerhalb solcher Kurorte nach Abs 3
-der Erhalt der Entscheidung über die Anerkennung als Kurort bzw. über die Betriebsbewilligung. -/
+der Erhalt der Entscheidung über die Anerkennung als Kurort bzw. über die Betriebsbewilligung.
+@key p16/abs1/satz1, p16/abs3 -/
 def indikationenAnzeigeRechtzeitig (fristbeginn anzeige : Datum) : Option Wertung :=
   if Datum.le geltungsbeginnNachweis fristbeginn then monatsfrist fristbeginn 6 anzeige else none
 
-/-- § 16 Abs 1 NÖ HKG: Das Gutachten zur Anzeige ist „höchstens sechs Monate“ alt. -/
+/-- § 16 Abs 1 NÖ HKG: Das Gutachten zur Anzeige ist „höchstens sechs Monate“ alt.
+@key p16/abs1/satz2 -/
 def indikationsgutachtenAktuell (gutachten anzeige : Datum) : Option Bool :=
-  if Datum.le geltungsbeginnNachweis anzeige && Datum.le gutachten anzeige then
-    some (Datum.le anzeige (Datum.plusMonate gutachten 6))
-  else none
+  if Datum.le geltungsbeginnNachweis anzeige then nichtAelterAlsMonate 6 gutachten anzeige else none
 
 /-- § 16 Abs 2 NÖ HKG: Die Indikationen gelten als anerkannt, soweit die Landesregierung nicht binnen sechs Monaten nach
-Erhalt der Meldung untersagt. -/
-def indikationsStand (einlangen : Datum) (untersagungAm : Option Datum) (pruefTag : Datum) : Option Stand :=
-  if Datum.le geltungsbeginnNachweis einlangen then monatsFiktion einlangen 6 untersagungAm pruefTag else none
+Erhalt der Meldung untersagt.
+@key p16/abs1 -/
+def indikationsStand (einlangen : Datum) (untersagungAm : Option Datum) (pruefTag : Datum)
+    (unterlagenVollstaendig : Wertung) : Option Stand :=
+  if Datum.le geltungsbeginnNachweis einlangen then (monatsFiktion einlangen 6 untersagungAm pruefTag).map (nurVollstaendig unterlagenVollstaendig) else none
 
 /-- Beispiele zu §§ 12, 13 und 16: letzter Tag und der Tag danach. -/
 example : stellvertreterRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 6, 2⟩ = some .ja ∧
@@ -225,14 +265,18 @@ example : stellvertreterRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 6, 2⟩ = some .ja
     indikationenAnzeigeRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 9, 3⟩ = some .nein ∧
     indikationsgutachtenAktuell ⟨2026, 3, 2⟩ ⟨2026, 9, 2⟩ = some true ∧
     indikationsgutachtenAktuell ⟨2026, 3, 2⟩ ⟨2026, 9, 3⟩ = some false ∧
-    indikationsStand ⟨2026, 3, 2⟩ none ⟨2026, 9, 3⟩ = some .fiktion := by decide +kernel
+    indikationsStand ⟨2026, 3, 2⟩ none ⟨2026, 9, 3⟩ .ja = some .fiktion := by decide +kernel
 
 /-- Die engere Gegenlesart des § 28 Abs 2: nur versiegt oder verändert **und** dazu nicht behobene Mängel. -/
 def zuruecknahmeAltbestandEng (versiegt charakterVerloren mangelNichtBehoben : Bool) : Zuruecknahme :=
   if (versiegt || charakterVerloren) && mangelNichtBehoben then .kann else .nichtGeboten
 
 /-- Die Lesarten gehen bei einem bloß versiegten Vorkommen auseinander; eine Pflicht gibt keine. -/
-theorem altbestand_lesarten : zuruecknahmeAltbestand true false false ≠ zuruecknahmeAltbestandEng true false false := by
+theorem altbestand_lesarten_noe : zuruecknahmeAltbestand true false false ≠ zuruecknahmeAltbestandEng true false false := by
   decide
+
+/-- Ohne feststehende Vollständigkeit keine Fiktion (§ 16 Abs 1: Gutachten zur Anzeige). -/
+example : indikationsStand ⟨2026, 3, 2⟩ none ⟨2026, 9, 3⟩ .nein = some .fraglich ∧
+    indikationsStand ⟨2026, 3, 2⟩ none ⟨2026, 9, 2⟩ .nein = some .nochOffen := by decide +kernel
 
 end AustrianLawLean.NoeHKG.Heilvorkommen

@@ -47,7 +47,8 @@ inductive Stand where
   | erledigt
   /-- Die Frist läuft noch. -/
   | nochOffen
-  /-- Ob die Frist abgelaufen ist (oder ob die Erledigung rechtzeitig war), ist offen. -/
+  /-- Ob die Frist abgelaufen ist (oder ob die Erledigung rechtzeitig war, oder ob die Unterlagen für den Fristbeginn
+  genügen), ist offen. -/
   | fraglich
   /-- Die Frist ist ohne rechtzeitige Erledigung abgelaufen. -/
   | fiktion
@@ -78,6 +79,20 @@ def monatsFiktion (einlangen : Datum) (n : Nat) (erledigtAm : Option Datum) (pru
 /-- Fiktion nach `n` Wochen ab dem Einlangen. -/
 def wochenFiktion (einlangen : Datum) (n : Nat) (erledigtAm : Option Datum) (pruefTag : Datum) : Option Stand :=
   fiktionsStand einlangen (Datum.plusTage einlangen (7 * n)) (Datum.plusTage covidNeubeginn (7 * n)) erledigtAm pruefTag
+
+/-- Eine Fiktion zählt nur, wenn feststeht, dass die Anzeige oder der Antrag samt den verlangten Beilagen vollständig ist
+(`vollstaendig` = `ja`; wo das Gesetz keine Beilage nennt: die Anzeige selbst). Keines der fünf Gesetze sagt, ob eine
+unvollständige Eingabe die Frist auslöst; bei `nein` oder `offen` ist deshalb `fraglich`. Eine rechtzeitige Erledigung
+und die noch laufende Frist bleiben unberührt. -/
+def nurVollstaendig (vollstaendig : Wertung) : Stand → Stand
+  | .fiktion => match vollstaendig with
+    | .ja => .fiktion
+    | _ => .fraglich
+  | s => s
+
+/-- Ohne feststehende Vollständigkeit gibt es nie eine Fiktion. -/
+theorem nurVollstaendig_nie_fiktion (u : Wertung) (s : Stand) (h : u ≠ .ja) : nurVollstaendig u s ≠ .fiktion := by
+  cases s <;> cases u <;> simp_all [nurVollstaendig]
 
 /-- Unmögliche Eingaben geben nie einen Stand: eine Erledigung nach dem Tag der Beurteilung liefert `none`. -/
 theorem fiktion_erledigung_nach_prueftag (einlangen ende neu u p : Datum) (h : Datum.le u p = false) :
@@ -113,6 +128,20 @@ example : wochenfrist ⟨2026, 1, 5⟩ 8 ⟨2026, 3, 2⟩ = some .ja ∧
 /-- Sechs Monate ab 28. Jänner 2026 (Ende Dienstag, 28. Juli): einen Tag später ist es zu spät. -/
 example : monatsfrist ⟨2026, 1, 28⟩ 6 ⟨2026, 7, 28⟩ = some .ja ∧
     monatsfrist ⟨2026, 1, 28⟩ 6 ⟨2026, 7, 29⟩ = some .nein := by decide +kernel
+
+/-! ## Alter von Nachweisen -/
+
+/-- „Nicht älter als“ `monate` Monate: Ist der Nachweis (Datum `nachweis`) am Bezugstag `bezug` noch aktuell? Der Tag
+`monate` Monate nach der Datierung zählt noch (Lesart; Klemmregel). `none`, wenn der Nachweis nach dem Bezugstag datiert
+ist. Gemeinsamer Baustein aller fünf Länder, immer in der Reihenfolge Nachweis, Bezugstag. -/
+def nichtAelterAlsMonate (monate : Nat) (nachweis bezug : Datum) : Option Bool :=
+  if Datum.le nachweis bezug then some (Datum.le bezug (Datum.plusMonate nachweis monate)) else none
+
+/-- Grenze bei zwölf Monaten, und ein nach dem Bezugstag datierter Nachweis hat keine Antwort. -/
+theorem nichtAelter_grenze :
+    nichtAelterAlsMonate 12 ⟨2026, 3, 1⟩ ⟨2027, 3, 1⟩ = some true ∧
+    nichtAelterAlsMonate 12 ⟨2026, 3, 1⟩ ⟨2027, 3, 2⟩ = some false ∧
+    nichtAelterAlsMonate 12 ⟨2027, 3, 1⟩ ⟨2026, 3, 1⟩ = none := by decide
 
 /-! ## Fristen vor einem Ereignis -/
 

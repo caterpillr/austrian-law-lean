@@ -78,12 +78,12 @@ das Ende rückt: bis zum 30. November `ja`, nach dem nächsten Werktag `nein`, d
 
 * Anteile (Auflage, Anzeigen, Gratis) sind ganze Zahlen in Stück oder vH; Bruchteile wie 50,4 vH sind nicht eingegeben (der Text
   sagt dazu nichts; Eingaben sind ganze Zahlen, Bruchteile über einer Höchstgrenze werden aufgerundet).
-* § 2 Abs 1 Z 1 (Inhalt über den Kreis der Fachpresse, ‚eigenständig gestaltete Beiträge‘, Kundenzeitschriften, Interessenvertretungen)
-  und Z 4 zweiter Halbsatz (Verkaufspreis „nicht erheblich unter“ vergleichbaren): Wertungen, als Eingabe `inhaltWertung` und
-  `preisWertung` übernommen.
+* § 2 Abs 1 Z 1 (Inhalt über den Kreis der Fachpresse, Kundenzeitschriften, Interessenvertretungen; eigenständig gestaltete
+  Beiträge) und Z 4 zweiter Halbsatz (Verkaufspreis „nicht erheblich unter“ vergleichbaren): Wertungen, als Eingaben
+  `inhaltWertung`, `eigenstaendigWertung` und `preisWertung` übernommen.
 * § 2 Abs 3 bis 7 (Auflagenmitteilung, Branchenbestätigung, Eigentumsoffenlegung, Kopfblätter als Stammblatt): nicht gerechnet.
 * § 2 Abs 8 (Aufrufe, Befürwortung von Gewalt, Aufstachelung zu Hass) und Abs 8a (journalistische Sorgfalt): Wertung
-  `ausschlussWertung`; Abs 8b (rechtskräftige Verurteilung): nicht gerechnet.
+  `ausschlussWertung`; Abs 8b (rechtskräftige Verurteilung) als Eingabe `verurteilung`.
 * § 2 Abs 9 und § 9 Abs 2 Satz 3 (Rückforderung bei Wegfall der Förderungswürdigkeit): nicht gerechnet.
 * § 3 Abs 2 (RTR-GmbH), § 4 (Presseförderungskommission, Gutachten, Mehrheiten), § 4 Abs 5 (niedrigerer Betrag bei einstimmiger
   Empfehlung): Ermessen des Gremiums.
@@ -97,8 +97,42 @@ das Ende rückt: bis zum 30. November `ja`, nach dem nächsten Werktag `nein`, d
 * § 8 Abs 4 (regionales Hauptverbreitungsgebiet): Eingabe.
 * § 9 Abs 2 Satz 3 (kein Teilbetrag, wenn die Zeitung nicht mehr verlegt wird): eine Tatsache, im Modell nicht als Funktion geführt.
 * § 8 Abs 5 Z 1 (Sockelbetrag 500 000 € je Zeitung): eine Zahl in Euro; sie ist nicht mit den Stück-Werten des Z 2 verrechnet.
+
+## Stellen ohne Rechenregel
+
+@nicht-modelliert 20003079/p1/abs1: Ziel der Förderung
+@nicht-modelliert 20003079/p1/abs2: Ziel der Förderung
+@nicht-modelliert 20003079/p1/abs3: Ziel der Förderung
+@nicht-modelliert 20003079/p12/abs1: Übergangs- und Schlussregel, nicht gerechnet
+@nicht-modelliert 20003079/p12/abs2: Übergangs- und Schlussregel, nicht gerechnet
+@nicht-modelliert 20003079/p12/abs3: Übergangs- und Schlussregel, nicht gerechnet
+@nicht-modelliert 20003079/p12/abs4: Übergangs- und Schlussregel, nicht gerechnet
+@nicht-modelliert 20003079/p12/abs5: Übergangs- und Schlussregel, nicht gerechnet
+@nicht-modelliert 20003079/p12/abs6: Übergangs- und Schlussregel, nicht gerechnet
+@nicht-modelliert 20003079/p12/abs7: Übergangs- und Schlussregel, nicht gerechnet
+@nicht-modelliert 20003079/p12/abs8: Übergangs- und Schlussregel, nicht gerechnet
+@nicht-modelliert 20003079/p12/abs8a: Übergangs- und Schlussregel, nicht gerechnet
+@nicht-modelliert 20003079/p12/abs9: Übergangs- und Schlussregel, nicht gerechnet
+@nicht-modelliert 20003079/p12/abs10: Übergangs- und Schlussregel, nicht gerechnet
+@nicht-modelliert 20003079/p12/abs11: Übergangs- und Schlussregel, nicht gerechnet
+@nicht-modelliert 20003079/p12/abs12: Übergangs- und Schlussregel, nicht gerechnet
+@nicht-modelliert 20003079/p2/abs3: Nachweise, Auflagenmitteilung und Ausschluss: als Eingaben übernommen oder nicht gerechnet
+@nicht-modelliert 20003079/p2/abs4: Nachweise, Auflagenmitteilung und Ausschluss: als Eingaben übernommen oder nicht gerechnet
+@nicht-modelliert 20003079/p2/abs5: Nachweise, Auflagenmitteilung und Ausschluss: als Eingaben übernommen oder nicht gerechnet
+@nicht-modelliert 20003079/p2/abs6: Nachweise, Auflagenmitteilung und Ausschluss: als Eingaben übernommen oder nicht gerechnet
+@nicht-modelliert 20003079/p2/abs7: Nachweise, Auflagenmitteilung und Ausschluss: als Eingaben übernommen oder nicht gerechnet
+@nicht-modelliert 20003079/p2/abs8: Nachweise, Auflagenmitteilung und Ausschluss: als Eingaben übernommen oder nicht gerechnet
+@nicht-modelliert 20003079/p2/abs8a: Nachweise, Auflagenmitteilung und Ausschluss: als Eingaben übernommen oder nicht gerechnet
+@nicht-modelliert 20003079/p2/abs9: Nachweise, Auflagenmitteilung und Ausschluss: als Eingaben übernommen oder nicht gerechnet
+@nicht-modelliert 20003079/p3/abs2: Verfahren vor der RTR-GmbH
+@nicht-modelliert 20003079/p5/abs1: Zweck der Vertriebsförderung
+@nicht-modelliert 20003079/p6/abs1: Voraussetzungen der Verteilung: nicht gerechnet
+@nicht-modelliert 20003079/p7/abs1: Verteilung der Wochenzeitungen: gerechnet wird Abs 3
+@nicht-modelliert 20003079/p7/abs2: Verteilung der Wochenzeitungen: gerechnet wird Abs 3
+@nicht-modelliert 20003079/p8/abs5: Verteilungsschlüssel: nicht gerechnet
+@nicht-modelliert 20003079/p9/abs1: Gewährung je Kalenderjahr
 -/
--- Modultabelle: §§ 2, 3, 5, 6, 7, 8, 9 PresseFG | `anteile_54_46`, `auflage_grenzen`, `wochenwert_lesarten_verschieden`, `besondere_grenzen`, `ansuchen_und_rate_grenzen`
+-- Modultabelle: §§ 2, 3, 5, 6, 7, 8, 9 PresseFG | `anteile_54_46`, `auflage_grenzen_pressefg`, `wochenwert_lesarten_verschieden`, `besondere_grenzen`, `ansuchen_und_rate_grenzen`
 
 namespace AustrianLawLean.PresseFG.Foerderung
 
@@ -143,10 +177,16 @@ structure Presseorgan where
   ueberLokal : Bool
   /-- § 2 Abs 1 Z 1: über den Kreis der reinen Fachpresse hinaus, Information und Meinungsbildung (Wertung). -/
   inhaltWertung : AustrianLawLean.Grundlagen.Wertung.Wertung
+  /-- § 2 Abs 1 Z 1 Satz 2: Der redaktionelle Teil besteht überwiegend aus eigenständig gestalteten Beiträgen. -/
+  eigenstaendigWertung : AustrianLawLean.Grundlagen.Wertung.Wertung
   /-- § 2 Abs 1 Z 4, 5: Verkaufspreis nicht erheblich unter dem vergleichbarer Zeitungen (Wertung). -/
   preisWertung : AustrianLawLean.Grundlagen.Wertung.Wertung
   /-- § 2 Abs 8: Ausschlussgrund (Aufrufe, Befürwortung von Gewalt, Aufstachelung zu Hass; Wertung). -/
   ausschlussWertung : AustrianLawLean.Grundlagen.Wertung.Wertung
+  /-- § 2 Abs 8b: Entfall der Förderwürdigkeit nach rechtskräftiger Verurteilung wegen einer Tat nach § 282a oder § 283 StGB
+  oder dem Verbotsgesetz im Medium, im Kalenderjahr nach der Verurteilung; `nein`, wenn die Ausnahme des zweiten Satzes
+  greift (Person außerhalb des Unternehmens ohne Sorgfaltsverstoß). -/
+  verurteilung : AustrianLawLean.Grundlagen.Wertung.Wertung
 
 /-- Ergebnis: `ausgeschlossen` heißt, eine Voraussetzung fehlt (feststehend oder nach einer Wertung `nein`); `offen`, eine
 Wertung ist nicht entschieden. -/
@@ -165,33 +205,43 @@ def tatsachenOk (p : Presseorgan) : Bool :=
   p.grossteilInOesterreich && p.freierVerkaufOderAbo && p.halbesJahr && p.sechsMonateErfuellt && !p.verlegerOeffentlich && p.ueberLokal &&
   (p.volksgruppenSprache ||
     (match p.art with
-      | Art.tages => (decide (10000 ≤ p.auflage) || decide (6000 ≤ p.bundeslandAuflage)) && decide (p.bundeslandAuflage ≤ p.auflage) &&
+      | Art.tages => (decide (10000 ≤ p.auflage) || decide (6000 ≤ p.bundeslandAuflage)) &&
           decide (6 ≤ p.journalisten)
       | Art.woche => decide (5000 ≤ p.auflage) && decide (2 ≤ p.journalisten)))
 
-/-- § 2 Abs 1 und 2 (Abs 8b: eine rechtskräftige Verurteilung schließt trotz `erfuellt` aus): feststehende Tatsachen schlagen offene Wertungen. Der Verkaufspreis (Z 4, 5) entfällt wie Auflage und
-Journalisten bei Volksgruppen-Sprache (§ 2 Abs 2); dann ist die Preiswertung `ja`. -/
+/-- § 2 Abs 1, 2, 8 und 8b: feststehende Tatsachen schlagen offene Wertungen. Der Verkaufspreis (Z 4, 5) entfällt wie Auflage und
+Journalisten bei Volksgruppen-Sprache (§ 2 Abs 2); dann ist die Preiswertung `ja`.
+@key 20003079/p2/abs1, 20003079/p2/abs2, 20003079/p2/abs8b -/
 def voraussetzungen (p : Presseorgan) : Ergebnis :=
-  if tatsachenOk p = false then Ergebnis.ausgeschlossen
-  else match und p.inhaltWertung (und (if p.volksgruppenSprache then ja else p.preisWertung) (nicht p.ausschlussWertung)) with
+  if p.auflage < p.bundeslandAuflage then Ergebnis.offen
+  else if tatsachenOk p = false then Ergebnis.ausgeschlossen
+  else match und p.inhaltWertung (und p.eigenstaendigWertung (und (if p.volksgruppenSprache then ja else p.preisWertung)
+      (und (nicht p.ausschlussWertung) (nicht p.verurteilung)))) with
     | ja => Ergebnis.erfuellt
     | nein => Ergebnis.ausgeschlossen
     | offen => Ergebnis.offen
 
 /-- Satz: Fehlt eine Tatsache, ist das Ergebnis ausgeschlossen, egal wie die Wertungen ausfallen. -/
-theorem feststehend_schlaegt_offen (p : Presseorgan) (h : tatsachenOk p = false) :
-    voraussetzungen p = Ergebnis.ausgeschlossen := by
+theorem feststehend_schlaegt_offen_pressefg (p : Presseorgan) (hm : ¬ p.auflage < p.bundeslandAuflage)
+    (h : tatsachenOk p = false) : voraussetzungen p = Ergebnis.ausgeschlossen := by
   unfold voraussetzungen
-  simp [h]
+  simp [h, hm]
 
 /-- Beispiel: eine Tageszeitung mit 250 Erscheinungen, 12 000 Exemplaren bundesweit, acht Journalisten, alle Wertungen ja. -/
 def beispielTag : Presseorgan :=
   { art := Art.tages, erscheinungen := 250, grossteilInOesterreich := true, halbesJahr := true, auflage := 12000,
     bundeslandAuflage := 0, journalisten := 8, volksgruppenSprache := false, verlegerOeffentlich := false,
     sechsMonateErfuellt := true, freierVerkaufOderAbo := true,
-    ueberLokal := true, inhaltWertung := ja, preisWertung := ja, ausschlussWertung := nein }
+    ueberLokal := true, inhaltWertung := ja, eigenstaendigWertung := ja, preisWertung := ja, ausschlussWertung := nein,
+    verurteilung := nein }
 
 example : voraussetzungen beispielTag = Ergebnis.erfuellt := by decide
+
+/-- Ohne überwiegend eigenständige Beiträge (Z 1 Satz 2) oder nach rechtskräftiger Verurteilung (Abs 8b) ausgeschlossen;
+unbekannt ist offen. -/
+example : voraussetzungen { beispielTag with eigenstaendigWertung := nein } = Ergebnis.ausgeschlossen ∧
+    voraussetzungen { beispielTag with eigenstaendigWertung := offen } = Ergebnis.offen ∧
+    voraussetzungen { beispielTag with verurteilung := ja } = Ergebnis.ausgeschlossen := by decide
 
 /-- Die heutige Fassung des § 2 gilt seit dem 1. Jänner 2024 (Stichtag als Kalenderjahr). Vor 2024 ist das Ergebnis `offen`, weil die
 früheren Fassungen (zuletzt vom 25. Mai 2018 bis 31. Dezember 2023) nicht gerechnet sind. -/
@@ -203,7 +253,7 @@ example : voraussetzungenFuer 2023 beispielTag = Ergebnis.offen ∧ voraussetzun
   decide
 
 /-- Grenzen § 2 Abs 1 Z 2: Tageszeitung 240 Erscheinungen noch, 239 nicht. Wochenzeitung 41 noch, 40 nicht. -/
-theorem erscheinungen_grenzen :
+theorem erscheinungen_grenzen_pressefg :
     tatsachenOk { beispielTag with erscheinungen := 240 } = true ∧
     tatsachenOk { beispielTag with erscheinungen := 239 } = false ∧
     tatsachenOk { beispielTag with art := Art.woche, erscheinungen := 41, auflage := 5000, journalisten := 2 } = true ∧
@@ -211,19 +261,23 @@ theorem erscheinungen_grenzen :
   decide
 
 /-- Grenzen § 2 Abs 1 Z 4: 10 000 bundesweit oder 6 000 in einem Bundesland, je Nummer; sechs Journalisten. -/
-theorem auflage_grenzen :
+theorem auflage_grenzen_pressefg :
     tatsachenOk { beispielTag with auflage := 10000 } = true ∧
     tatsachenOk { beispielTag with auflage := 9999, bundeslandAuflage := 6000 } = true ∧
     tatsachenOk { beispielTag with auflage := 9999, bundeslandAuflage := 5999 } = false ∧
     tatsachenOk { beispielTag with journalisten := 5 } = false := by
   decide
 
+/-- Eine Auflage in einem Bundesland über der bundesweiten ist unmöglich: keine Entscheidung. -/
+example : voraussetzungen { beispielTag with auflage := 6000, bundeslandAuflage := 7000 } = Ergebnis.offen := by decide
+
 /-- § 2 Abs 2: Bei Volksgruppen-Sprache entfallen Auflage und Journalisten (Z 4 und 5). -/
 example : tatsachenOk { beispielTag with auflage := 0, journalisten := 0, volksgruppenSprache := true } = true := by decide
 
 /-! ## Vertriebsförderung (§ 5 bis 7) -/
 
-/-- § 5 Abs 2: 54 vH der Vertriebsmittel für Tageszeitungen (abgerundet, Cent). -/
+/-- § 5 Abs 2: 54 vH der Vertriebsmittel für Tageszeitungen (abgerundet, Cent).
+@key 20003079/p5/abs2 -/
 def anteilTag (mittel : Nat) : Nat := mittel * 54 / 100
 
 /-- § 5 Abs 2: 46 vH der Vertriebsmittel für Wochenzeitungen (abgerundet, Cent). -/
@@ -236,7 +290,8 @@ theorem anteile_54_46 (k : Nat) : anteilTag (100 * k) = 54 * k ∧ anteilWoche (
 
 /-- § 6 Abs 2: Verbleibender Anteil in vH für den Rang des Titels bei einem Verleger nach der Exemplarzahl (1 = höchste).
 Die Tabelle gilt bei § 7 Abs 2 nicht (dort zählt der errechnete Förderbetrag, Nicht modelliert).
-Rang 1 wird nicht gekürzt, 2 um 20, 3 um 40, 4 um 60, 5 um 80 vH. Ab Rang 6 gibt es keine Förderung (`none`). -/
+Rang 1 wird nicht gekürzt, 2 um 20, 3 um 40, 4 um 60, 5 um 80 vH. Ab Rang 6 gibt es keine Förderung (`none`).
+@key 20003079/p6/abs2/satz1 -/
 def kuerzungRest (rang : Nat) : Option Nat :=
   match rang with
   | 1 => some 100
@@ -278,7 +333,8 @@ inductive Lesart where
   deriving DecidableEq, Repr
 
 /-- § 7 Abs 3: Faktor A in Milli-Euro je Exemplar und Nummer. 0,015 € im ersten Tausenderpaket, je Schritt 0,001 € weniger
-(`k` = Schritte, von 0 an). Die Kappung bei 15 000 Exemplaren sorgt dafür, dass `k` nie über 14 steigt. -/
+(`k` = Schritte, von 0 an). Die Kappung bei 15 000 Exemplaren sorgt dafür, dass `k` nie über 14 steigt.
+@key 20003079/p7/abs3 -/
 def faktorMilli (k : Nat) : Nat := 15 - k
 
 /-- § 7 Abs 1 und 3: Nur volle Tausenderpakete, höchstens die ersten 15 000 Exemplare. -/
@@ -317,14 +373,15 @@ example : wertWoche Lesart.jePaket 15000 = 120000 ∧ wertWoche Lesart.gesamtfak
 /-! ## Besondere Förderung (§ 8) -/
 
 /-- § 8 Abs 2: Tatsachen der Besonderen Förderung: Auflage im Jahresdurchschnitt bundesweit (Stück), Anteil der Anzeigen am
-Seitenumfang (vH) und hauptberufliche Journalisten. -/
+Seitenumfang (`anzeigenVH`, ganze vH, Bruchteile aufrunden: 50,4 vH sind als 51 einzugeben) und hauptberufliche Journalisten. -/
 def besondereTatsachenOk (auflage anzeigenVH journalisten : Nat) : Bool :=
   decide (auflage ≤ 100000) && decide (anzeigenVH ≤ 50) && decide (12 ≤ journalisten)
 
 /-- § 8 Abs 1 bis 3: Besondere Förderung, nur für Tageszeitungen (`art`). `allgemein` ist das Ergebnis der Voraussetzungen des Abschnitts I (`voraussetzungen`;
 Lesart: sie gelten für jede Förderung), `national`/`regional` die Marktführerschaft, `zweiteNachNationaler` der Fall des
 Abs 3 Satz 3 (zweitgrößte Zeitung im Bundesland, wenn dort die nationale Marktführerin auch regional führt), `bedeutung` die
-Wertung des Abs 1 (besondere Bedeutung für die politische Meinungs- und Willensbildung). -/
+Wertung des Abs 1 (besondere Bedeutung für die politische Meinungs- und Willensbildung).
+@key 20003079/p8/abs1/satz1, 20003079/p8/abs2, 20003079/p8/abs3 -/
 def besondereFoerderung (art : Art) (allgemein : Ergebnis) (auflage anzeigenVH journalisten : Nat)
     (national regional zweiteNachNationaler : Bool) (bedeutung : AustrianLawLean.Grundlagen.Wertung.Wertung) : Ergebnis :=
   if art == Art.woche || !besondereTatsachenOk auflage anzeigenVH journalisten || national || regional || zweiteNachNationaler then
@@ -336,7 +393,8 @@ def besondereFoerderung (art : Art) (allgemein : Ergebnis) (auflage anzeigenVH j
     | _, _ => Ergebnis.offen
 
 /-- § 8 Abs 4 (Lesart, Gleichstand mitgerechnet): Marktführerin ist, wer mindestens so viele verkaufte Exemplare hat wie alle
-anderen Tageszeitungen. Bei Gleichstand gibt es danach mehrere Führende; das ist eine Lesart. -/
+anderen Tageszeitungen. Bei Gleichstand gibt es danach mehrere Führende; das ist eine Lesart.
+@key 20003079/p8/abs4/satz1 -/
 def nationalFuehrend (auflage : Nat) (andere : List Nat) : Bool := andere.all (fun x => decide (x ≤ auflage))
 
 /-- Beispiel: 12 000 Stück über den Zahlen 11 000 und 9 000 sind national führend; bei 12 000 gegen 13 000 nicht. Gleichstand
@@ -370,18 +428,21 @@ theorem besondere_grenzen :
 /-! ## Auszahlung und Ansuchen (§ 3 Abs 1, § 9 Abs 2) -/
 
 /-- § 3 Abs 1: Ansuchen innerhalb der ersten drei Monate des Kalenderjahres `jahr`. Vor 2024 (frühere Fassung) `offen`; auf
-einem freien Tag rückt das Ende auf den nächsten Werktag. -/
+einem freien Tag rückt das Ende auf den nächsten Werktag.
+@key 20003079/p3/abs1/satz1 -/
 def ansuchenFristgerecht (jahr : Nat) (tag : Datum) : AustrianLawLean.Grundlagen.Wertung.Wertung :=
   if jahr < 2024 then offen
   else if Datum.lt tag ⟨jahr, 1, 1⟩ then nein
   else antragsfrist ⟨jahr, 1, 1⟩ ⟨jahr, 3, 31⟩ tag
 
 /-- § 9 Abs 2 Satz 1: zwei gleich hohe Teilbeträge. Lesart: bei ungerader Cent-Summe ist der Betrag der ersten Rate
-abgerundet; der Text sagt dazu nichts. -/
+abgerundet; der Text sagt dazu nichts.
+@key 20003079/p9/abs2/satz1 -/
 def teilbetrag (gesamt : Nat) : Nat := gesamt / 2
 
 /-- § 9 Abs 2 Satz 2: Der zweite Teilbetrag ist spätestens im November des Jahres `jahr` auszuzahlen. Vor 2024 `offen`;
-auf einem freien Tag offen bis zum nächsten Werktag. -/
+auf einem freien Tag offen bis zum nächsten Werktag.
+@key 20003079/p9/abs2/satz2 -/
 def zweiteRateFristgerecht (jahr : Nat) (tag : Datum) : AustrianLawLean.Grundlagen.Wertung.Wertung :=
   if jahr < 2024 then offen else rechtzeitigMitOderOhneVerschiebung ⟨jahr, 11, 30⟩ tag
 

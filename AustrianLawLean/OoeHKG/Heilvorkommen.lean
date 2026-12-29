@@ -29,6 +29,8 @@ Annahmen (Lesarten):
 (6) Fristenden an freien Tagen und das Frühjahr 2020 behandelt `Heilvorkommen.Fristen`. Das Nachweisalter ist keine laufende Frist und wird nicht verschoben.
 (7) § 21 Abs 2 reiht die Gründe mit Beistrichen; das Modell liest drei Alternativen: versiegt oder aufgebraucht, Charakter verloren, oder nicht gesetzmäßige Anlagen bzw. Tätigkeit ohne die aufgetragene Behebung.
 (8) Ob für Altbestand, der nach § 21 Abs 1 keine Anerkennung braucht, geworben werden darf, obwohl § 16 Abs 1 eine Anerkennung „gemäß § 2 Abs. 1“ verlangt, ist offen.
+Fiktion und Unterlagen: § 2 Abs 4 verlangt zur Anzeige ein höchstens ein Jahr altes Gutachten; bei § 13 Abs 3 ist die Kuranstaltsordnung selbst vorzulegen. Ob eine Eingabe ohne diese Unterlagen die Frist auslöst, sagt das Gesetz nicht. Eine
+Fiktion gibt das Modell daher nur, wenn die Vollständigkeit feststeht (Eingabe); sonst ist sie offen.
 
 ## Geltungsbeginn
 
@@ -43,7 +45,7 @@ Im RIS unter dem Titel des Gesetzes abgefragt (Stand 29. Dezember 2026): keine E
 ## Befunde
 
 * **Der Bezugstag der Nachweis-Frist fehlt im Text** (§ 2 Abs 3): das Modell verlangt ihn als Eingabe, statt ihn festzulegen (`nachweisBezug_grenze`).
-* **Bei Anerkennungen nach diesem Gesetz ist die Zurücknahme nach § 18 in allen vier Fällen Pflicht** (im Modell; als Beispiel gezeigt für Z 4), anders als in Niederösterreich (dort „kann“ bei schweren Mängeln); für Altbestand gibt es nur die Befugnis (`altbestand_nie_pflicht`).
+* **Bei Anerkennungen nach diesem Gesetz ist die Zurücknahme nach § 18 in allen vier Fällen Pflicht** (im Modell; als Beispiel gezeigt für Z 4), anders als in Niederösterreich (dort „kann“ bei schweren Mängeln); für Altbestand gibt es nur die Befugnis (`altbestand_nie_pflicht_ooe`).
 * **Die Werbung steht § 16 nur dann nicht entgegen, wenn die Anerkennung vorliegt, der Werbecharakter deutlich ist und keine der drei Aussagen gemacht wird; das ist eine notwendige Bedingung und keine Erlaubnis** (`werbung_kein_hindernis_nur_bei_allen`).
 
 ## Nicht modelliert
@@ -58,8 +60,34 @@ Im RIS unter dem Titel des Gesetzes abgefragt (Stand 29. Dezember 2026): keine E
 * § 21 Abs 3 bis 5 (einmalige Jahres- und Halbjahresfristen ab dem Inkrafttreten): abgelaufen. § 20 Abs 1 verweist auf die „Übergangsbestimmungen des § 22“, die in § 21 stehen (§ 22 sind die Schlussbestimmungen).
 * Die Fassungen vor den genannten Daten sind nicht gelesen.
 Keine Rechtsauskunft. Siehe README.
+
+## Stellen ohne Rechenregel
+
+@nicht-modelliert 10000048/p11/abs1: Betriebsbewilligung: Voraussetzungen als Tatsachen und Gutachten, keine Rechenregel
+@nicht-modelliert 10000048/p11/abs2: Betriebsbewilligung: Voraussetzungen als Tatsachen und Gutachten, keine Rechenregel
+@nicht-modelliert 10000048/p11/abs3: Betriebsbewilligung: Voraussetzungen als Tatsachen und Gutachten, keine Rechenregel
+@nicht-modelliert 10000048/p11/abs4: Betriebsbewilligung: Voraussetzungen als Tatsachen und Gutachten, keine Rechenregel
+@nicht-modelliert 10000048/p12/abs1: Anzeige und Stellvertreter: Tatsachen
+@nicht-modelliert 10000048/p12/abs2: Anzeige und Stellvertreter: Tatsachen
+@nicht-modelliert 10000048/p13/t1: Anzeige und Inhalt der Kuranstaltsordnung
+@nicht-modelliert 10000048/p13/abs1: Anzeige und Inhalt der Kuranstaltsordnung
+@nicht-modelliert 10000048/p13/abs2: Anzeige und Inhalt der Kuranstaltsordnung
+@nicht-modelliert 10000048/p13/abs4: Anzeige und Inhalt der Kuranstaltsordnung
+@nicht-modelliert 10000048/p16/t1: unsachliche Information: Wertung
+@nicht-modelliert 10000048/p16/abs3: unsachliche Information: Wertung
+@nicht-modelliert 10000048/p2/t1: Anerkennung und Nachweise als Tatsachen
+@nicht-modelliert 10000048/p2/abs1: Anerkennung und Nachweise als Tatsachen
+@nicht-modelliert 10000048/p2/abs2: Anerkennung und Nachweise als Tatsachen
+@nicht-modelliert 10000048/p2/abs4: Anerkennung und Nachweise als Tatsachen
+@nicht-modelliert 10000048/p20/abs1: Tatbestände und Verfall der Verwaltungsübertretung
+@nicht-modelliert 10000048/p20/abs3: Tatbestände und Verfall der Verwaltungsübertretung
+@nicht-modelliert 10000048/p21/t1: Anerkennung und Fristen für den Altbestand sind abgelaufen oder Tatsachen
+@nicht-modelliert 10000048/p21/abs1: Anerkennung und Fristen für den Altbestand sind abgelaufen oder Tatsachen
+@nicht-modelliert 10000048/p21/abs3: Anerkennung und Fristen für den Altbestand sind abgelaufen oder Tatsachen
+@nicht-modelliert 10000048/p21/abs4: Anerkennung und Fristen für den Altbestand sind abgelaufen oder Tatsachen
+@nicht-modelliert 10000048/p21/abs5: Anerkennung und Fristen für den Altbestand sind abgelaufen oder Tatsachen
 -/
--- Modultabelle: §§ 2, 8, 11, 12, 13, 15, 16, 18, 20, 21 Oö. HKG | `nachweisBezug_grenze`, `altbestand_nie_pflicht`
+-- Modultabelle: §§ 2, 8, 11, 12, 13, 15, 16, 18, 20, 21 Oö. HKG | `nachweisBezug_grenze`, `altbestand_nie_pflicht_ooe`
 
 namespace AustrianLawLean.OoeHKG.Heilvorkommen
 
@@ -74,20 +102,19 @@ def geltungsbeginnNachweis : Datum := ⟨2003, 8, 30⟩
 def geltungsbeginnStrafe : Datum := ⟨2020, 4, 25⟩
 
 /-- § 2 Abs 3 Oö. HKG: die Nachweise dürfen nicht älter als ein Jahr sein; der Bezugstag ist eine Eingabe
-(Annahme 1). `none`, wenn der Bezugstag vor dem Fassungsdatum liegt oder der Nachweis nach dem Bezugstag datiert ist. -/
-def nachweisAktuell (bezugstag nachweis : Datum) : Option Bool :=
-  if Datum.le geltungsbeginnNachweis bezugstag && Datum.le nachweis bezugstag then
-    some (Datum.le bezugstag (Datum.plusJahre nachweis 1))
-  else none
+(Annahme 1). `none`, wenn der Bezugstag vor dem Fassungsdatum liegt oder der Nachweis nach dem Bezugstag datiert ist.
+@key p2/abs3/satz2 -/
+def nachweisAktuell (nachweis bezugstag : Datum) : Option Bool :=
+  if Datum.le geltungsbeginnNachweis bezugstag then nichtAelterAlsMonate 12 nachweis bezugstag else none
 
 /-- Grenze am Jahrestag, Bezugstag als Eingabe: derselbe Nachweis ist am Jahrestag aktuell, einen Tag später nicht mehr. -/
 theorem nachweisBezug_grenze :
-    nachweisAktuell ⟨2027, 3, 1⟩ ⟨2026, 3, 1⟩ = some true ∧
-    nachweisAktuell ⟨2027, 3, 2⟩ ⟨2026, 3, 1⟩ = some false := by decide
+    nachweisAktuell ⟨2026, 3, 1⟩ ⟨2027, 3, 1⟩ = some true ∧
+    nachweisAktuell ⟨2026, 3, 1⟩ ⟨2027, 3, 2⟩ = some false := by decide
 
 /-- Die Antwort hängt am Bezugstag: derselbe Nachweis ist zur Antragstellung aktuell, zum späteren Zeitpunkt der Vorlage nicht. -/
-example : nachweisAktuell ⟨2026, 10, 1⟩ ⟨2026, 3, 1⟩ = some true ∧
-    nachweisAktuell ⟨2027, 6, 1⟩ ⟨2026, 3, 1⟩ = some false := by decide
+example : nachweisAktuell ⟨2026, 3, 1⟩ ⟨2026, 10, 1⟩ = some true ∧
+    nachweisAktuell ⟨2026, 3, 1⟩ ⟨2027, 6, 1⟩ = some false := by decide
 
 /-- § 16 Abs 1 und 2 Oö. HKG: Werbung ist nur für ein anerkanntes Heilvorkommen zulässig, muss den Werbecharakter
 deutlich zeigen und darf keine der drei Aussagen des Abs 2 enthalten. Das Ergebnis ist nur „steht nicht entgegen“, nie
@@ -99,7 +126,8 @@ inductive WerbungStand where
   deriving DecidableEq, Repr
 
 /-- Die drei Aussagen des § 16 Abs 2 Z 1 bis 3 sind Tatsachen der Werbung. `altbestand`: beim Inkrafttreten bereits
-behördlich anerkannt (§ 21 Abs 1). -/
+behördlich anerkannt (§ 21 Abs 1).
+@key p16/abs1, p16/abs2 -/
 def werbungStand (anerkannt altbestand werbecharakter uebertreibung erfolgserwartung widerspruchZurBezeichnung : Bool) :
     WerbungStand :=
   if !werbecharakter || uebertreibung || erfolgserwartung || widerspruchZurBezeichnung then .unzulaessig
@@ -134,17 +162,19 @@ inductive Zuruecknahme where
 /-- § 18 Oö. HKG (Anerkennungen und Bewilligungen nach diesem Gesetz): Zurücknahme bei Versiegen, Wegfall einer
 Voraussetzung, fortdauerndem Mangel oder schwerem Mangel nach fruchtloser Aufforderung. In jedem dieser Fälle ist sie
 Pflicht. `schwerNichtBehoben` (Z 4): ein schwerer Mangel, der die erwartete Heilwirkung beeinträchtigen kann und trotz
-Aufforderung nicht in der gesetzten angemessenen Frist behoben wurde. -/
+Aufforderung nicht in der gesetzten angemessenen Frist behoben wurde.
+@key p18 -/
 def zuruecknahme (versiegt wegfall fortdauernderMangel schwerNichtBehoben : Bool) : Zuruecknahme :=
   if versiegt || wegfall || fortdauernderMangel || schwerNichtBehoben then .pflicht else .nichtGeboten
 
 /-- § 21 Abs 2 Oö. HKG: Anerkennung, Betrieb oder Versand aus der Zeit vor dem Gesetz „kann“ zurückgenommen bzw.
-untersagt werden (Annahme 7). -/
+untersagt werden (Annahme 7).
+@key p21/abs2 -/
 def zuruecknahmeAltbestand (versiegt charakterVerloren mangelNichtBehoben : Bool) : Zuruecknahme :=
   if versiegt || charakterVerloren || mangelNichtBehoben then .kann else .nichtGeboten
 
 /-- Für den Altbestand gibt es keine Pflicht zur Zurücknahme. -/
-theorem altbestand_nie_pflicht : ∀ x y z : Bool, zuruecknahmeAltbestand x y z ≠ .pflicht := by decide
+theorem altbestand_nie_pflicht_ooe : ∀ x y z : Bool, zuruecknahmeAltbestand x y z ≠ .pflicht := by decide
 
 /-- Ausgewiesen: Bei Anerkennungen nach diesem Gesetz ist der schwere Mangel allein eine Pflicht; ein versiegtes altes
 Vorkommen gibt nur die Befugnis. -/
@@ -156,27 +186,32 @@ theorem zuruecknahme_ohne_grund : zuruecknahme false false false false = .nichtG
 
 /-- § 2 Abs 5 Oö. HKG: Anerkennung angezeigter neuer Indikationen; versagt die Behörde nicht binnen drei Monaten, gilt
 sie als erteilt. `versagtAm` ist der Tag der Versagung oder des Bescheides, der statt der Untersagung Auflagen oder
-Bedingungen vorschreibt (Satz 2). -/
-def indikationsStand (einlangen : Datum) (versagtAm : Option Datum) (pruefTag : Datum) : Option Stand :=
-  if Datum.le geltungsbeginnNachweis einlangen then monatsFiktion einlangen 3 versagtAm pruefTag else none
+Bedingungen vorschreibt (Satz 2).
+@key p2/abs5 -/
+def indikationsStand (einlangen : Datum) (versagtAm : Option Datum) (pruefTag : Datum)
+    (unterlagenVollstaendig : Wertung) : Option Stand :=
+  if Datum.le geltungsbeginnNachweis einlangen then (monatsFiktion einlangen 3 versagtAm pruefTag).map (nurVollstaendig unterlagenVollstaendig) else none
 
 /-- § 13 Abs 3 Oö. HKG: Die angezeigte Kuranstaltsordnung gilt als genehmigt, wenn die Behörde nicht binnen drei Monaten
-die Genehmigung versagt. -/
-def kuranstaltsordnungStand (einlangen : Datum) (versagtAm : Option Datum) (pruefTag : Datum) : Option Stand :=
-  if Datum.le geltungsbeginnNachweis einlangen then monatsFiktion einlangen 3 versagtAm pruefTag else none
+die Genehmigung versagt.
+@key p13/abs3/satz2 -/
+def kuranstaltsordnungStand (einlangen : Datum) (versagtAm : Option Datum) (pruefTag : Datum)
+    (unterlagenVollstaendig : Wertung) : Option Stand :=
+  if Datum.le geltungsbeginnNachweis einlangen then (monatsFiktion einlangen 3 versagtAm pruefTag).map (nurVollstaendig unterlagenVollstaendig) else none
 
 /-- Anzeige am 31. März 2026: bis 30. Juni offen, ab 1. Juli gilt die Anerkennung als erteilt. -/
-example : indikationsStand ⟨2026, 3, 31⟩ none ⟨2026, 6, 30⟩ = some .nochOffen ∧
-    indikationsStand ⟨2026, 3, 31⟩ none ⟨2026, 7, 1⟩ = some .fiktion ∧
-    kuranstaltsordnungStand ⟨2026, 3, 31⟩ (some ⟨2026, 6, 30⟩) ⟨2026, 7, 1⟩ = some .erledigt ∧
-    indikationsStand ⟨2003, 8, 29⟩ none ⟨2004, 1, 1⟩ = none := by decide +kernel
+example : indikationsStand ⟨2026, 3, 31⟩ none ⟨2026, 6, 30⟩ .ja = some .nochOffen ∧
+    indikationsStand ⟨2026, 3, 31⟩ none ⟨2026, 7, 1⟩ .ja = some .fiktion ∧
+    kuranstaltsordnungStand ⟨2026, 3, 31⟩ (some ⟨2026, 6, 30⟩) ⟨2026, 7, 1⟩ .ja = some .erledigt ∧
+    indikationsStand ⟨2003, 8, 29⟩ none ⟨2004, 1, 1⟩ .ja = none := by decide +kernel
 
-/-- § 20 Abs 2 Oö. HKG: Geldstrafe bis 2.200 Euro (in Cent) für Taten ab dem 25. April 2020; davor `none`. -/
+/-- § 20 Abs 2 Oö. HKG: Geldstrafe bis 2.200 Euro (in Cent) für Taten ab dem 25. April 2020; davor `none`.
+@key p20/abs2 -/
 def strafrahmen (tat : Datum) : Option Nat :=
   if Datum.le geltungsbeginnStrafe tat then some 220000 else none
 
 /-- Vor dem 25. April 2020 ist der Strafrahmen im Modell nicht angegeben (frühere Fassung nicht gelesen). -/
-theorem strafrahmen_vor_fassung : strafrahmen ⟨2020, 4, 24⟩ = none := by decide
+theorem strafrahmen_vor_fassung_ooe : strafrahmen ⟨2020, 4, 24⟩ = none := by decide
 
 /-- Beispiel: Tat am Tag des Inkrafttretens der Fassung. -/
 example : strafrahmen ⟨2020, 4, 25⟩ = some 220000 := by decide
@@ -186,7 +221,7 @@ def zuruecknahmeAltbestandEng (versiegt charakterVerloren mangelNichtBehoben : B
   if (versiegt || charakterVerloren) && mangelNichtBehoben then .kann else .nichtGeboten
 
 /-- Die Lesarten gehen bei einem bloß versiegten Vorkommen auseinander; eine Pflicht gibt keine. -/
-theorem altbestand_lesarten : zuruecknahmeAltbestand true false false ≠ zuruecknahmeAltbestandEng true false false := by
+theorem altbestand_lesarten_ooe : zuruecknahmeAltbestand true false false ≠ zuruecknahmeAltbestandEng true false false := by
   decide
 
 /-- Ergebnis der Sperre nach § 11 Abs 5 Oö. HKG. -/
@@ -198,7 +233,8 @@ inductive Sperre where
 
 /-- § 11 Abs 5 Oö. HKG: Sperre bei Betrieb ohne Bewilligung oder wenn Bewilligungsvoraussetzungen fehlen und deshalb der
 gesicherte Betrieb nicht gewährleistet ist; im zweiten Fall geht eine Androhung mit Frist voraus
-(`fristUngenutzt`: angedroht und ungenutzt verstrichen). -/
+(`fristUngenutzt`: angedroht und ungenutzt verstrichen).
+@key p11/abs5 -/
 def sperre (ohneBewilligung voraussetzungFehlt betriebUngesichert fristUngenutzt : Bool) : Sperre :=
   if ohneBewilligung then .pflicht
   else if voraussetzungFehlt && betriebUngesichert then (if fristUngenutzt then .pflicht else .erstAndrohen)
@@ -208,12 +244,17 @@ def sperre (ohneBewilligung voraussetzungFehlt betriebUngesichert fristUngenutzt
 theorem sperre_erst_androhen : sperre false true true false = .erstAndrohen ∧ sperre false true true true = .pflicht ∧
     sperre false true false true = .nichtGeboten := by decide
 
-/-- § 12 Abs 3 Oö. HKG: Ist der Stellvertreter rechtzeitig bestellt (binnen acht Wochen ab dem Tod)? -/
+/-- § 12 Abs 3 Oö. HKG: Ist der Stellvertreter rechtzeitig bestellt (binnen acht Wochen ab dem Tod)?
+@key p12/abs3/satz1 -/
 def stellvertreterRechtzeitig (tod bestellung : Datum) : Option Wertung :=
   if Datum.le ⟨2012, 7, 1⟩ tod then wochenfrist tod 8 bestellung else none
 
 /-- Acht Wochen ab 5. Jänner 2026: der 2. März ist rechtzeitig, der 3. März nicht. -/
 example : stellvertreterRechtzeitig ⟨2026, 1, 5⟩ ⟨2026, 3, 2⟩ = some .ja ∧
     stellvertreterRechtzeitig ⟨2026, 1, 5⟩ ⟨2026, 3, 3⟩ = some .nein := by decide +kernel
+
+/-- Ohne feststehende Vollständigkeit keine Fiktion (§ 2 Abs 4: Gutachten zur Anzeige). -/
+example : indikationsStand ⟨2026, 3, 31⟩ none ⟨2026, 7, 1⟩ .nein = some .fraglich ∧
+    kuranstaltsordnungStand ⟨2026, 3, 31⟩ none ⟨2026, 7, 1⟩ .offen = some .fraglich := by decide +kernel
 
 end AustrianLawLean.OoeHKG.Heilvorkommen

@@ -67,8 +67,15 @@ Fällt der letzte Tag auf einen Samstag, Sonntag oder Feiertag, ist offen, ob er
 * VStG §§ 22 (Zusammentreffen) und 31 (Verjährung) berühren die Strafen; sie sind nicht gerechnet.
 * § 6 Abs 8 Satz 2 wird als Teilbetrag gerechnet; ob die Summe der Geldstrafen eines Jahres schon feststeht, ist eine Tatsache.
 * § 8 Abs 2 und 3 (Verhaltensrichtlinien und Anerkennung der Selbstkontrolle): Wertung und Verwaltung.
+
+## Stellen ohne Rechenregel
+
+@nicht-modelliert 20013159/p6/abs4: Tatbestände und Bemessung nach der EU-Verordnung: Wertungen
+@nicht-modelliert 20013159/p6/abs7: Tatbestände und Bemessung nach der EU-Verordnung: Wertungen
+@nicht-modelliert 20013159/p8/abs2: Verhaltensrichtlinien der Selbstkontrolle
+@nicht-modelliert 20013159/p8/abs3: Verhaltensrichtlinien der Selbstkontrolle
 -/
--- Modultabelle: §§ 6, 8 und 11 PolWerbG | `zeitpunkt_6_grenzen`, `bericht_grenzen`, `zuschuss_grenzen`, `inkraft_grenzen`
+-- Modultabelle: §§ 6, 8 und 11 PolWerbG | `zeitpunkt_6_grenzen`, `bericht_grenzen_polwerbg`, `zuschuss_grenzen`, `inkraft_grenzen_polwerbg`
 
 namespace AustrianLawLean.PolWerbG.Strafen
 
@@ -95,7 +102,8 @@ inductive Taeter where
   deriving DecidableEq, Repr
 
 /-- Höchstbetrag der Geldstrafe in Euro (§ 6). `vorsaetzlich` wirkt nur dort, wo der Text zwischen Vorsatz und Fahrlässigkeit
-unterscheidet (Abs 1, 2, 3, 4); bei Abs 5, 6 Z 1 und Z 2/3 gibt es nur einen Höchstbetrag. -/
+unterscheidet (Abs 1, 2, 3, 4); bei Abs 5, 6 Z 1 und Z 2/3 gibt es nur einen Höchstbetrag.
+@key 20013159/p6/abs1, 20013159/p6/abs2, 20013159/p6/abs3, 20013159/p6/abs5, 20013159/p6/abs6 -/
 def hoechstbetragEuro (t : Taeter) (vorsaetzlich : Bool) : Nat :=
   match t with
   | Taeter.anbieterAbs1 => if vorsaetzlich then 50000 else 20000
@@ -123,7 +131,8 @@ theorem plattform_fuenffach :
   decide
 
 /-- § 6 Abs 8 Satz 2: Die RTR-GmbH erhält jährlich ein Drittel der Summe der verhängten Geldstrafen. Lesart: abgerundet auf
-volle Euro. -/
+volle Euro.
+@key 20013159/p6/abs8/satz2 -/
 def rtrBeitrag (summeEuro : Nat) : Nat := summeEuro / 3
 
 /-- Ausgewiesen (folgt aus der Division): Der Beitrag ist das auf volle Euro abgerundete Drittel der Summe. -/
@@ -136,27 +145,28 @@ example : rtrBeitrag 300000 = 100000 ∧ rtrBeitrag 301 = 100 := by decide
 
 /-! ## Zeitpunkt (§ 11 Abs 1) -/
 
-/-- Datum als Jahr, Monat und Tag. Ein Ereignis am Tag `(j, m, t)` liegt nach dem 31. Mai 2026 genau dann, wenn es danach
-im Kalender liegt. -/
-def nachEinundDreissigstenMai2026 (j m t : Nat) : Bool :=
-  decide (2026 < j) || (decide (j = 2026) && (decide (5 < m) || (decide (m = 5) && decide (31 < t))))
+/-- § 11 Abs 1 Satz 2: § 6 findet nur auf Sachverhalte Anwendung, die sich nach dem 31. Mai 2026 ereignen. `none` für
+kein gültiges Kalenderdatum.
+@key 20013159/p11/abs1/satz2 -/
+def strafeNachZeitpunkt (ereignis : Datum) : Option Bool :=
+  if Datum.gueltig ereignis then some (Datum.lt ⟨2026, 5, 31⟩ ereignis) else none
 
-/-- § 11 Abs 1 Satz 2: § 6 findet nur auf Sachverhalte Anwendung, die sich nach dem 31. Mai 2026 ereignen. -/
-def strafeNachZeitpunkt (j m t : Nat) : Bool := nachEinundDreissigstenMai2026 j m t
+/-- § 11 Abs 1 Satz 1: Die §§ 1 bis 5 und 7 bis 10 Abs 1 gelten ab dem 1. Mai 2026. `none` für kein gültiges
+Kalenderdatum.
+@key 20013159/p11/abs1/satz1 -/
+def allgemeinInKraft (tag : Datum) : Option Bool :=
+  if Datum.gueltig tag then some (Datum.le ⟨2026, 5, 1⟩ tag) else none
 
-/-- § 11 Abs 1 Satz 1: Die §§ 1 bis 5 und 7 bis 10 Abs 1 gelten ab dem 1. Mai 2026. -/
-def allgemeinInKraft (j m t : Nat) : Bool :=
-  decide (2026 < j) || (decide (j = 2026) && (decide (5 < m) || (decide (m = 5) && decide (1 ≤ t))))
-
-/-- Grenzen § 6: Am 31. Mai 2026 noch nicht erfasst, am 1. Juni 2026 erfasst. Auch der 15. Mai fällt noch nicht darunter. -/
+/-- Grenzen § 6: Am 31. Mai 2026 noch nicht erfasst, am 1. Juni 2026 erfasst; der 13. Monat ist keine Eingabe. -/
 theorem zeitpunkt_6_grenzen :
-    strafeNachZeitpunkt 2026 5 31 = false ∧ strafeNachZeitpunkt 2026 6 1 = true ∧
-    strafeNachZeitpunkt 2026 5 15 = false := by
+    strafeNachZeitpunkt ⟨2026, 5, 31⟩ = some false ∧ strafeNachZeitpunkt ⟨2026, 6, 1⟩ = some true ∧
+    strafeNachZeitpunkt ⟨2026, 5, 15⟩ = some false ∧ strafeNachZeitpunkt ⟨2026, 13, 40⟩ = none := by
   decide
 
 /-- Grenzen § 11 Abs 1 Satz 1: 30. April 2026 noch nicht, 1. Mai 2026 schon. -/
-theorem inkraft_grenzen :
-    allgemeinInKraft 2026 4 30 = false ∧ allgemeinInKraft 2026 5 1 = true := by
+theorem inkraft_grenzen_polwerbg :
+    allgemeinInKraft ⟨2026, 4, 30⟩ = some false ∧ allgemeinInKraft ⟨2026, 5, 1⟩ = some true ∧
+    allgemeinInKraft ⟨2026, 2, 30⟩ = none := by
   decide
 
 /-! ## Zuschuss und Berichte (§ 8 Abs 1 und 4) -/
@@ -165,7 +175,8 @@ theorem inkraft_grenzen :
 def zuschussSelbstkontrolleEuro : Nat := 25000
 
 /-- § 8 Abs 1: Sind die 25 000 Euro des Jahres `jahr` am Tag `tag` rechtzeitig überwiesen (per 31. Jänner)? `none` vor 2027
-(2026 ist das Gesetz erst seit 1. Mai in Kraft; was für 2026 gilt, sagt der Text nicht). -/
+(2026 ist das Gesetz erst seit 1. Mai in Kraft; was für 2026 gilt, sagt der Text nicht).
+@key 20013159/p8/abs1/satz1 -/
 def zuschussRechtzeitig (jahr : Nat) (tag : Datum) : Option Wertung :=
   if jahr < 2027 then none else some (rechtzeitigMitOderOhneVerschiebung ⟨jahr, 1, 31⟩ tag)
 
@@ -176,13 +187,14 @@ theorem zuschuss_grenzen :
   decide +kernel
 
 /-- § 8 Abs 4: Bericht über das Jahr `jahr` bis 31. März des Folgejahres. Anders als ein Förderansuchen ist der Bericht eine
-Pflicht ohne eigenes Verfahren; ob das Ende rückt, ist deshalb `offen` geführt (Lesart). `none` für Jahre vor 2026 (noch kein Gesetz). -/
+Pflicht ohne eigenes Verfahren; ob das Ende rückt, ist deshalb `offen` geführt (Lesart). `none` für Jahre vor 2026 (noch kein Gesetz).
+@key 20013159/p8/abs4 -/
 def berichtFristgerecht (jahr : Nat) (tag : Datum) : Option Wertung :=
   if jahr < 2026 then none else some (rechtzeitigMitOderOhneVerschiebung ⟨jahr + 1, 3, 31⟩ tag)
 
 /-- Grenzen: über 2026 ist der 31. März 2027 ein Mittwoch; über 2028 ist der 31. März 2029 ein Samstag (bis zum nächsten
 Werktag, dem 3. April nach Ostern, `offen`). -/
-theorem bericht_grenzen :
+theorem bericht_grenzen_polwerbg :
     berichtFristgerecht 2026 ⟨2027, 3, 31⟩ = some .ja ∧ berichtFristgerecht 2026 ⟨2027, 4, 1⟩ = some .nein ∧
     berichtFristgerecht 2028 ⟨2029, 4, 3⟩ = some .offen ∧ berichtFristgerecht 2028 ⟨2029, 4, 4⟩ = some .nein ∧
     berichtFristgerecht 2025 ⟨2026, 3, 1⟩ = none := by

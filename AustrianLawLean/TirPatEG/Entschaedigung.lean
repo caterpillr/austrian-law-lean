@@ -69,6 +69,17 @@ eingetretene Schäden gelten, ist eine Lesart: Eine Übergangsregel dazu wurde n
 * § 15: Verarbeitung personenbezogener Daten; Aufbewahrung bis 30 Jahre (Abs 3).
 * § 17 Abs 1: Inkrafttreten mit dem Ablauf des Tages der Kundmachung.
 
+
+## Stellen ohne Rechenregel
+
+@nicht-modelliert 20000122/p14/abs1: Verfahren und Behördenpflichten, keine Rechenregel
+@nicht-modelliert 20000122/p14/abs2: Verfahren und Behördenpflichten, keine Rechenregel
+@nicht-modelliert 20000122/p17/abs1: Inkrafttreten
+@nicht-modelliert 20000122/p2/abs2: Entschädigungsarten: nicht gerechnet
+@nicht-modelliert 20000122/p3/abs1: Beiträge der Krankenanstalten: gerechnet wird die Frist des Abs 2
+@nicht-modelliert 20000122/p9/abs1: Organisation und Zuständigkeit, keine Rechenregel
+@nicht-modelliert 20000122/p9/abs2: Organisation und Zuständigkeit, keine Rechenregel
+@nicht-modelliert 20000122/p9/abs5: Organisation und Zuständigkeit, keine Rechenregel
 -/
 
 -- Modultabelle: §§ 2, 3 Abs 2, 9 Abs 4, 14 Abs 3, 17 Abs 2 Tiroler Patientenentschädigungsfonds-Gesetz (Aufgabe, Schadenstag, Umlaufbeschluss, Fristen des Fonds) | `schweigen_ist_ablehnung`
@@ -89,7 +100,8 @@ entstanden sind, und bei denen die Haftung des Rechtsträgers a) nicht eindeutig
 um eine seltene, schwerwiegende Komplikation handelt und daraus ein erheblicher Schaden resultierte. `fondskrankenanstalt` ist
 eine Tatsache (Verweis auf das Gesundheitsfondsgesetz), die Verursachung durch die Behandlung (`durchBehandlung`) und die
 Haftungsfragen sind Wertungen. `nein` bei fehlender Anstalt.
-‚haftungNichtGegeben‘: die Haftung ist ‚nicht gegeben‘ (Z b). Stelle: § 2 Abs 1. -/
+‚haftungNichtGegeben‘: die Haftung ist ‚nicht gegeben‘ (Z b). Stelle: § 2 Abs 1.
+@key p2/abs1 -/
 def voraussetzung (stichtag : Datum) (fondskrankenanstalt : Bool)
     (durchBehandlung haftungUnklar haftungNichtGegeben seltenSchwerErheblich : Wertung) : Wertung :=
   if Datum.lt stichtag fassungStichtag2 then .offen
@@ -99,7 +111,8 @@ def voraussetzung (stichtag : Datum) (fondskrankenanstalt : Bool)
 
 /-- § 17 Abs 2: Entschädigungsleistungen dürfen nur für Schäden gewährt werden, die nach dem 31. Dezember 2000 eingetreten sind.
 `ja`: der Schadenstag steht nicht entgegen. `nein`: vor dem 1. Jänner 2001 eingetreten. Vor dem 1. Jänner 2019 `offen`.
-Stelle: § 17 Abs 2. -/
+Stelle: § 17 Abs 2.
+@key p17/abs2 -/
 def schadenNachStichtag (stichtag schaden : Datum) : Wertung :=
   if Datum.lt stichtag fassungStichtag17 then .offen
   else if Datum.lt ⟨2000, 12, 31⟩ schaden then .ja else .nein
@@ -124,7 +137,8 @@ def Stimme.zaehltAlsZustimmung (s : Stimme) (ende : Datum) : Bool :=
 Ablehnung, eine Enthaltung gibt es nicht. `stimmen` sind die „übrigen Mitglieder“, denen der Vorsitz den Antrag zuleitet. Ob der
 Vorsitz selbst mitstimmt, sagt der Text nicht: Gerechnet wird ohne und mit seiner Stimme (`vorsitz`), bei Abweichung `offen`.
 Angenommen ist die Zuleitung mit Fristsetzung per technischem Kommunikationsmittel. Ob `stimmen` so viele Mitglieder hat, wie die
-Kommission zählt, prüft die Funktion nicht (Annahme). Vor dem 1. Jänner 2024 und ohne Mitglieder `offen`. -/
+Kommission zählt, prüft die Funktion nicht (Annahme). Vor dem 1. Jänner 2024 und ohne Mitglieder `offen`.
+@key p9/abs3/satz2, p9/abs3/satz3, p9/abs4 -/
 def umlaufAngenommen (stichtag ende : Datum) (dringend vorsitz : Wertung) (stimmen : List Stimme) : Wertung :=
   if Datum.lt stichtag ⟨2024, 1, 1⟩ || stimmen.isEmpty then .offen
   else
@@ -140,7 +154,8 @@ def umlaufAngenommen (stichtag ende : Datum) (dringend vorsitz : Wertung) (stimm
 
 /-- § 3 Abs 2: Die in einem Monat (`jahr`, `monat`) eingehobenen Beträge sind „bis spätestens zum Ende des jeweiligen
 Folgemonats“ zu überweisen. `ja` bis dahin, `nein` nach dem verschobenen Tag, dazwischen `offen`. Unmöglicher Monat oder ein Tag
-vor der Fassung vom 12. September 2001 sowie Monate vor September 2001: `offen`. -/
+vor der Fassung vom 12. September 2001 sowie Monate vor September 2001: `offen`.
+@key p3/abs2 -/
 def ueberweisungRechtzeitig (stichtag : Datum) (jahr monat : Nat) (ueberwiesen : Datum) : Wertung :=
   if Datum.lt stichtag ⟨2001, 9, 12⟩ || jahr < 2001 || monat < 1 || 12 < monat || (jahr == 2001 && monat < 9) then .offen
   else
@@ -148,7 +163,8 @@ def ueberweisungRechtzeitig (stichtag : Datum) (jahr monat : Nat) (ueberwiesen :
     Fristende.rechtzeitigMitOderOhneVerschiebung ende ueberwiesen
 
 /-- § 14 Abs 3: Rechnungsabschluss und Tätigkeitsbericht über das Jahr `jahr` sind „spätestens sechs Monate nach dem Ablauf eines
-Kalenderjahres“ zu übermitteln, also bis 30. Juni des Folgejahres (Lesart). Vor dem 1. Jänner 2024 `offen`. -/
+Kalenderjahres“ zu übermitteln, also bis 30. Juni des Folgejahres (Lesart). Vor dem 1. Jänner 2024 `offen`.
+@key p14/abs3 -/
 def berichtRechtzeitig (stichtag : Datum) (jahr : Nat) (uebermittelt : Datum) : Wertung :=
   if Datum.lt stichtag ⟨2024, 1, 1⟩ || jahr < 2001 then .offen
   else Fristende.rechtzeitigMitOderOhneVerschiebung ⟨jahr + 1, 6, 30⟩ uebermittelt

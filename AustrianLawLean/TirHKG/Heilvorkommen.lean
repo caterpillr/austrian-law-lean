@@ -31,6 +31,9 @@ Annahmen (Lesarten):
 (4) § 17 Abs 1 Satz 1 („zu verfügen“) verlangt die Sperre; Satz 2 („kann“) gibt eine Befugnis. Die Befugnis ist nicht die Pflicht.
 (5) Die Fassung von § 25 gilt seit 1. Januar 2024; für frühere Taten gibt das Modell `none` aus.
 (6) Fristenden an freien Tagen und das Frühjahr 2020 behandelt `Heilvorkommen.Fristen`. Die Vorlauffristen („mindestens … vorher“) rechnen das Frühjahr 2020 nicht. Das Nachweisalter ist keine laufende Frist und wird nicht verschoben.
+Fiktion und Unterlagen: Die §§ 2 Abs 7, 18 Abs 2 und 19 Abs 3 nennen neben der Anzeige (bei § 19 die Kuranstaltsordnung selbst) keine Beilage. Ob eine Eingabe ohne diese Unterlagen die Frist auslöst, sagt das Gesetz nicht. Eine
+Fiktion gibt das Modell daher nur, wenn die Vollständigkeit feststeht (Eingabe); sonst ist sie offen. Eine ausdrückliche
+Zustimmung der Behörde wirkt unabhängig davon.
 
 ## Geltungsbeginn
 
@@ -46,7 +49,7 @@ Im RIS unter dem Titel des Gesetzes abgefragt (Stand 29. Dezember 2026): keine E
 
 * **Fehlt einer der vier Punkte des § 6 Abs 5, darf die Nutzungsbewilligung nicht erteilt werden; sind alle erfüllt, ist nur das Hindernis aus Abs 5 ausgeräumt** (bewiesen für lit a und lit d: `nutzung_tirol_ohne_anerkennung`, `nutzung_tirol_behindertengerecht`).
 * **Die Sperre ist nach § 17 bei einer Kuranstalt ohne Bewilligung Pflicht, bei nicht behobenen Mängeln, die den Betrieb gefährden, nur eine Befugnis** (`sperre_ohne_bewilligung_pflicht`, `sperre_maengel_nur_kann`).
-* **Strafe bis 5.000 Euro seit 1. Januar 2024; davor gibt das Modell `none` aus** (`strafrahmen_vor_fassung`).
+* **Strafe bis 5.000 Euro seit 1. Januar 2024; davor gibt das Modell `none` aus** (`strafrahmen_vor_fassung_tir`).
 
 ## Nicht modelliert
 
@@ -61,6 +64,43 @@ Im RIS unter dem Titel des Gesetzes abgefragt (Stand 29. Dezember 2026): keine E
 * § 25 Abs 1 Tatbestände lit a bis l und Abs 2 (Verfall): nicht modelliert.
 * Die Fassungen vor den genannten Daten (§ 6 seit 2014, § 17 und § 25 seit 2024) sind nicht gelesen.
 Keine Rechtsauskunft. Siehe README.
+
+## Stellen ohne Rechenregel
+
+@nicht-modelliert 20000191/p11/abs1: Voraussetzungen als Tatsachen und Gutachten, keine Rechenregel
+@nicht-modelliert 20000191/p11/abs2: Voraussetzungen als Tatsachen und Gutachten, keine Rechenregel
+@nicht-modelliert 20000191/p11/abs3: Voraussetzungen als Tatsachen und Gutachten, keine Rechenregel
+@nicht-modelliert 20000191/p11/abs4: Voraussetzungen als Tatsachen und Gutachten, keine Rechenregel
+@nicht-modelliert 20000191/p11/abs6: Voraussetzungen als Tatsachen und Gutachten, keine Rechenregel
+@nicht-modelliert 20000191/p12/abs1: Voraussetzungen als Tatsachen und Gutachten, keine Rechenregel
+@nicht-modelliert 20000191/p12/abs2: Voraussetzungen als Tatsachen und Gutachten, keine Rechenregel
+@nicht-modelliert 20000191/p12/abs3: Voraussetzungen als Tatsachen und Gutachten, keine Rechenregel
+@nicht-modelliert 20000191/p12/abs4: Voraussetzungen als Tatsachen und Gutachten, keine Rechenregel
+@nicht-modelliert 20000191/p14/abs2: Verfahren und Behördenpflichten, keine Rechenregel
+@nicht-modelliert 20000191/p17/abs2: Verfahren und Behördenpflichten, keine Rechenregel
+@nicht-modelliert 20000191/p17/abs3: Verfahren und Behördenpflichten, keine Rechenregel
+@nicht-modelliert 20000191/p18/abs1: Anzeigepflicht ohne Frist
+@nicht-modelliert 20000191/p19/abs1: Inhalt der Kuranstaltsordnung
+@nicht-modelliert 20000191/p19/abs2: Inhalt der Kuranstaltsordnung
+@nicht-modelliert 20000191/p19/abs4: Inhalt der Kuranstaltsordnung
+@nicht-modelliert 20000191/p25/abs2: Verfall
+@nicht-modelliert 20000191/p2@LTI40043257/abs1: Anerkennung, Kundmachung und Verbote: Tatsachen und Wertungen
+@nicht-modelliert 20000191/p2@LTI40043257/abs2: Anerkennung, Kundmachung und Verbote: Tatsachen und Wertungen
+@nicht-modelliert 20000191/p2@LTI40043257/abs3: Anerkennung, Kundmachung und Verbote: Tatsachen und Wertungen
+@nicht-modelliert 20000191/p2@LTI40043257/abs4: Anerkennung, Kundmachung und Verbote: Tatsachen und Wertungen
+@nicht-modelliert 20000191/p2@LTI40043257/abs5: Anerkennung, Kundmachung und Verbote: Tatsachen und Wertungen
+@nicht-modelliert 20000191/p2@LTI40043257/abs6: Anerkennung, Kundmachung und Verbote: Tatsachen und Wertungen
+@nicht-modelliert 20000191/p2@LTI40043257/abs8: Anerkennung, Kundmachung und Verbote: Tatsachen und Wertungen
+@nicht-modelliert 20000191/p6@LTI40035769/abs1: Antrag, Vertrieb und Kennzeichnung
+@nicht-modelliert 20000191/p6@LTI40035769/abs2: Antrag, Vertrieb und Kennzeichnung
+@nicht-modelliert 20000191/p6@LTI40035769/abs4: Antrag, Vertrieb und Kennzeichnung
+@nicht-modelliert 20000191/p6@LTI40035769/abs6: Antrag, Vertrieb und Kennzeichnung
+@nicht-modelliert 20000191/p6@LTI40035769/abs7: Antrag, Vertrieb und Kennzeichnung
+@nicht-modelliert 20000191/p6@LTI40035769/abs8: Antrag, Vertrieb und Kennzeichnung
+@nicht-modelliert 20000191/p6@LTI40035769/abs9: Antrag, Vertrieb und Kennzeichnung
+@nicht-modelliert 20000191/p6@LTI40035769/abs10: Antrag, Vertrieb und Kennzeichnung
+@nicht-modelliert 20000191/p7@LTI40035770/abs1: Bezeichnung: Wertung
+@nicht-modelliert 20000191/p7@LTI40035770/abs2: Bezeichnung: Wertung
 -/
 -- Modultabelle: §§ 2, 6, 7, 8, 11, 12, 14, 17, 18, 19, 25 Tir. HKG | `nutzung_tirol_ohne_anerkennung`, `zustimmung_oder_ablauf`
 
@@ -76,16 +116,15 @@ def geltungsbeginnNachweis : Datum := ⟨2014, 1, 1⟩
 /-- Geltungsbeginn der Fassung der Strafvorschrift (Dokumentnummer und Fassungsdatum siehe Dateikopf). -/
 def geltungsbeginnStrafe : Datum := ⟨2024, 1, 1⟩
 
-/-- § 6 Abs 3 Tir. HKG: Nachweise „im Zeitpunkt der Antragstellung nicht älter als ein Jahr“ (Fassung seit 1. Januar 2014). -/
-def nachweisAktuell (antrag nachweis : Datum) : Option Bool :=
-  if Datum.le geltungsbeginnNachweis antrag && Datum.le nachweis antrag then
-    some (Datum.le antrag (Datum.plusJahre nachweis 1))
-  else none
+/-- § 6 Abs 3 Tir. HKG: Nachweise „im Zeitpunkt der Antragstellung nicht älter als ein Jahr“ (Fassung seit 1. Januar 2014).
+@key 20000191/p6@LTI40035769/abs3 -/
+def nachweisAktuell (nachweis antrag : Datum) : Option Bool :=
+  if Datum.le geltungsbeginnNachweis antrag then nichtAelterAlsMonate 12 nachweis antrag else none
 
 /-- Grenze am Jahrestag, Zeitpunkt der Antragstellung (der Text nennt ihn selbst). -/
-theorem nachweisAktuell_grenze :
-    nachweisAktuell ⟨2027, 3, 1⟩ ⟨2026, 3, 1⟩ = some true ∧
-    nachweisAktuell ⟨2027, 3, 2⟩ ⟨2026, 3, 1⟩ = some false := by decide
+theorem nachweisAktuell_grenze_tir :
+    nachweisAktuell ⟨2026, 3, 1⟩ ⟨2027, 3, 1⟩ = some true ∧
+    nachweisAktuell ⟨2026, 3, 1⟩ ⟨2027, 3, 2⟩ = some false := by decide
 
 /-- § 6 Abs 5 Tir. HKG: notwendige Voraussetzungen a) bis d). Das Ergebnis sagt nur „kein Hindernis aus Abs 5“ (Annahme 2). -/
 inductive NutzungAbs5 where
@@ -93,7 +132,8 @@ inductive NutzungAbs5 where
   | keinHindernisAusAbs5
   deriving DecidableEq, Repr
 
-/-- Die Punkte a) bis d); lit c und d gelten nur bei ortsgebundener Nutzung (Annahme 3). -/
+/-- Die Punkte a) bis d); lit c und d gelten nur bei ortsgebundener Nutzung (Annahme 3).
+@key 20000191/p6@LTI40035769/abs5 -/
 def nutzungAbs5 (anerkannt hygiene ortsgebunden mindestgehalt behindertengerecht : Bool) : NutzungAbs5 :=
   if anerkannt && hygiene && (!ortsgebunden || (mindestgehalt && behindertengerecht)) then .keinHindernisAusAbs5
   else .nichtErteilbar
@@ -119,7 +159,8 @@ inductive Sperre where
   deriving DecidableEq, Repr
 
 /-- § 17 Abs 1 Tir. HKG: Pflicht bei Betrieb ohne Bewilligung nach § 16 Abs 1 oder 10; Befugnis (kann) bei nicht
-erfüllten Auflagen, ungenutzter angemessener Frist und gefährdetem Betrieb. -/
+erfüllten Auflagen, ungenutzter angemessener Frist und gefährdetem Betrieb.
+@key p17/abs1 -/
 def sperre (ohneBewilligung auflagenNichtErfuellt fristUngenutzt betriebGefaehrdet : Bool) : Sperre :=
   if ohneBewilligung then .pflicht
   else if auflagenNichtErfuellt && fristUngenutzt && betriebGefaehrdet then .kann
@@ -131,12 +172,13 @@ theorem sperre_ohne_bewilligung_pflicht : ∀ x y z : Bool, sperre true x y z = 
 /-- Nur Mängel, ohne Betrieb ohne Bewilligung: die Sperre ist eine Befugnis, keine Pflicht. -/
 theorem sperre_maengel_nur_kann : sperre false true true true = .kann := by decide
 
-/-- § 25 Abs 1 Tir. HKG: Geldstrafe bis 5.000 Euro (in Cent) für Taten ab dem 1. Januar 2024; davor `none`. -/
+/-- § 25 Abs 1 Tir. HKG: Geldstrafe bis 5.000 Euro (in Cent) für Taten ab dem 1. Januar 2024; davor `none`.
+@key p25/abs1 -/
 def strafrahmen (tat : Datum) : Option Nat :=
   if Datum.le geltungsbeginnStrafe tat then some 500000 else none
 
 /-- Vor dem 1. Januar 2024 ist der Strafrahmen im Modell nicht angegeben (frühere Fassung nicht gelesen). -/
-theorem strafrahmen_vor_fassung : strafrahmen ⟨2023, 12, 31⟩ = none := by decide
+theorem strafrahmen_vor_fassung_tir : strafrahmen ⟨2023, 12, 31⟩ = none := by decide
 
 /-- Beispiel: Tat am 1. Januar 2024. -/
 example : strafrahmen ⟨2024, 1, 1⟩ = some 500000 := by decide
@@ -144,9 +186,9 @@ example : strafrahmen ⟨2024, 1, 1⟩ = some 500000 := by decide
 /-- „Gilt als anerkannt“ bzw. „genehmigt“, wenn die Behörde nicht binnen `n` Monaten untersagt oder wenn sie ausdrücklich
 zustimmt. `ja`: gilt so; `nein`: untersagt oder die Frist läuft noch; `offen`: Fristablauf offen. `none` bei
 unmöglichen Eingaben, auch bei Zustimmung und Untersagung zugleich. -/
-def giltAls (einlangen : Datum) (n : Nat) (untersagtAm : Option Datum) (zugestimmt : Bool) (pruefTag : Datum) :
-    Option Wertung :=
-  match monatsFiktion einlangen n untersagtAm pruefTag with
+def giltAls (einlangen : Datum) (n : Nat) (untersagtAm : Option Datum) (zugestimmt : Bool) (pruefTag : Datum)
+    (unterlagenVollstaendig : Wertung) : Option Wertung :=
+  match (monatsFiktion einlangen n untersagtAm pruefTag).map (nurVollstaendig unterlagenVollstaendig) with
   | none => none
   | some stand =>
     if zugestimmt then (if untersagtAm.isSome then none else some .ja)
@@ -156,43 +198,48 @@ def giltAls (einlangen : Datum) (n : Nat) (untersagtAm : Option Datum) (zugestim
       | .erledigt => some .nein
       | .nochOffen => some .nein
 
-/-- § 2 Abs 7 Tir. HKG: Stand der angezeigten neuen Indikationen (sechs Monate). -/
-def indikationenAnerkannt (einlangen : Datum) (untersagtAm : Option Datum) (zugestimmt : Bool) (pruefTag : Datum) :
-    Option Wertung :=
-  if Datum.le ⟨2020, 1, 1⟩ einlangen then giltAls einlangen 6 untersagtAm zugestimmt pruefTag else none
+/-- § 2 Abs 7 Tir. HKG: Stand der angezeigten neuen Indikationen (sechs Monate).
+@key 20000191/p2@LTI40043257/abs7/satz2 -/
+def indikationenAnerkannt (einlangen : Datum) (untersagtAm : Option Datum) (zugestimmt : Bool) (pruefTag : Datum)
+    (unterlagenVollstaendig : Wertung) : Option Wertung :=
+  if Datum.le ⟨2020, 1, 1⟩ einlangen then giltAls einlangen 6 untersagtAm zugestimmt pruefTag unterlagenVollstaendig else none
 
-/-- § 2 Abs 7 Tir. HKG: Ist die Anzeige rechtzeitig („mindestens sechs Monate vorher“)? -/
+/-- § 2 Abs 7 Tir. HKG: Ist die Anzeige rechtzeitig („mindestens sechs Monate vorher“)?
+@key 20000191/p2@LTI40043257/abs7/satz1 -/
 def indikationenAnzeigeRechtzeitig (anzeige beginn : Datum) : Option Wertung :=
   if Datum.le ⟨2020, 1, 1⟩ anzeige then some (vorlauf anzeige beginn 6) else none
 
-/-- § 18 Abs 2 Tir. HKG: Betrieb durch den neuen Rechtsträger genehmigt (zwei Monate)? -/
-def uebergangGenehmigt (einlangen : Datum) (untersagtAm : Option Datum) (zugestimmt : Bool) (pruefTag : Datum) :
-    Option Wertung :=
-  if Datum.le geltungsbeginnStrafe einlangen then giltAls einlangen 2 untersagtAm zugestimmt pruefTag else none
+/-- § 18 Abs 2 Tir. HKG: Betrieb durch den neuen Rechtsträger genehmigt (zwei Monate)?
+@key p18/abs2/satz2 -/
+def uebergangGenehmigt (einlangen : Datum) (untersagtAm : Option Datum) (zugestimmt : Bool) (pruefTag : Datum)
+    (unterlagenVollstaendig : Wertung) : Option Wertung :=
+  if Datum.le geltungsbeginnStrafe einlangen then giltAls einlangen 2 untersagtAm zugestimmt pruefTag unterlagenVollstaendig else none
 
-/-- § 19 Abs 3 Tir. HKG: Kuranstaltsordnung genehmigt (zwei Monate)? -/
-def kuranstaltsordnungGenehmigt (einlangen : Datum) (unzulaessigAm : Option Datum) (zugestimmt : Bool) (pruefTag : Datum) :
-    Option Wertung :=
-  if Datum.le geltungsbeginnStrafe einlangen then giltAls einlangen 2 unzulaessigAm zugestimmt pruefTag else none
+/-- § 19 Abs 3 Tir. HKG: Kuranstaltsordnung genehmigt (zwei Monate)?
+@key p19/abs3/satz3 -/
+def kuranstaltsordnungGenehmigt (einlangen : Datum) (unzulaessigAm : Option Datum) (zugestimmt : Bool) (pruefTag : Datum)
+    (unterlagenVollstaendig : Wertung) : Option Wertung :=
+  if Datum.le geltungsbeginnStrafe einlangen then giltAls einlangen 2 unzulaessigAm zugestimmt pruefTag unterlagenVollstaendig else none
 
 /-- § 14 Abs 1 Tir. HKG: spätester Tag des nächsten Klimagutachtens, fünf Jahre nach dem letzten (**Lesart**: ab dem
-letzten Gutachten). -/
+letzten Gutachten).
+@key p14/abs1 -/
 def klimagutachtenSpaetestens (letztes : Datum) : Datum := Datum.plusJahre letztes 5
 
 /-- Zustimmung wirkt sofort, ohne sie erst der Ablauf der zwei Monate. -/
 theorem zustimmung_oder_ablauf :
-    uebergangGenehmigt ⟨2026, 3, 2⟩ none true ⟨2026, 3, 3⟩ = some .ja ∧
-    uebergangGenehmigt ⟨2026, 3, 2⟩ none false ⟨2026, 5, 4⟩ = some .offen ∧
-    uebergangGenehmigt ⟨2026, 3, 2⟩ none false ⟨2026, 5, 5⟩ = some .ja ∧
-    uebergangGenehmigt ⟨2026, 3, 2⟩ (some ⟨2026, 4, 1⟩) false ⟨2026, 6, 1⟩ = some .nein ∧
-    uebergangGenehmigt ⟨2026, 3, 2⟩ (some ⟨2026, 4, 1⟩) true ⟨2026, 6, 1⟩ = none := by decide +kernel
+    uebergangGenehmigt ⟨2026, 3, 2⟩ none true ⟨2026, 3, 3⟩ .ja = some .ja ∧
+    uebergangGenehmigt ⟨2026, 3, 2⟩ none false ⟨2026, 5, 4⟩ .ja = some .offen ∧
+    uebergangGenehmigt ⟨2026, 3, 2⟩ none false ⟨2026, 5, 5⟩ .ja = some .ja ∧
+    uebergangGenehmigt ⟨2026, 3, 2⟩ (some ⟨2026, 4, 1⟩) false ⟨2026, 6, 1⟩ .ja = some .nein ∧
+    uebergangGenehmigt ⟨2026, 3, 2⟩ (some ⟨2026, 4, 1⟩) true ⟨2026, 6, 1⟩ .ja = none := by decide +kernel
 
 /-- Weitere Beispiele zu §§ 2, 14 und 19. -/
-example : indikationenAnerkannt ⟨2026, 3, 2⟩ none false ⟨2026, 9, 3⟩ = some .ja ∧
-    indikationenAnerkannt ⟨2026, 3, 2⟩ none false ⟨2026, 9, 2⟩ = some .nein ∧
+example : indikationenAnerkannt ⟨2026, 3, 2⟩ none false ⟨2026, 9, 3⟩ .ja = some .ja ∧
+    indikationenAnerkannt ⟨2026, 3, 2⟩ none false ⟨2026, 9, 2⟩ .ja = some .nein ∧
     indikationenAnzeigeRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 9, 2⟩ = some .ja ∧
     indikationenAnzeigeRechtzeitig ⟨2026, 3, 3⟩ ⟨2026, 9, 2⟩ = some .nein ∧
-    kuranstaltsordnungGenehmigt ⟨2023, 12, 31⟩ none true ⟨2024, 1, 2⟩ = none ∧
+    kuranstaltsordnungGenehmigt ⟨2023, 12, 31⟩ none true ⟨2024, 1, 2⟩ .ja = none ∧
     klimagutachtenSpaetestens ⟨2026, 3, 2⟩ = ⟨2031, 3, 2⟩ := by decide +kernel
 
 /-- § 7 Abs 3 Tir. HKG: Werbung für ein Heilvorkommen. -/
@@ -202,7 +249,8 @@ inductive Werbung where
   deriving DecidableEq, Repr
 
 /-- § 7 Abs 3 Tir. HKG: nur anerkannte Indikationen, nicht irreführend, keine Laienurteile, keine Anleitung zur
-Selbstbehandlung. Sonst steht (nur) § 7 Abs 3 nicht entgegen. -/
+Selbstbehandlung. Sonst steht (nur) § 7 Abs 3 nicht entgegen.
+@key 20000191/p7@LTI40035770/abs3 -/
 def werbung (nurAnerkannteIndikationen irrefuehrend laienurteil selbstbehandlung : Bool) : Werbung :=
   if nurAnerkannteIndikationen && !irrefuehrend && !laienurteil && !selbstbehandlung then .stehtNichtEntgegen
   else .unzulaessig
@@ -215,7 +263,8 @@ theorem werbung_nur_bei_allen : ∀ a b c d : Bool,
 example : werbung true false true false = .unzulaessig := by decide
 
 /-- § 11 Abs 5 lit d Z 2 Tir. HKG: Verabreichungsstelle von Arzneimitteln im Ort oder in höchstens 5 km Umkreis, ohne
-Rücksicht auf die Zahl der Kurgäste. -/
+Rücksicht auf die Zahl der Kurgäste.
+@key p11/abs5/litd/z2 -/
 def verabreichungsstelleGenuegt (imOrt : Bool) (entfernungMeter : Nat) : Bool := imOrt || decide (entfernungMeter ≤ 5000)
 
 /-- Grenze: 5000 m genügen, 5001 m nicht; anders als in Oö. und Salzburg zählt die Gästezahl nicht. -/
@@ -223,14 +272,19 @@ theorem verabreichungsstelle_grenze : verabreichungsstelleGenuegt false 5000 = t
     verabreichungsstelleGenuegt false 5001 = false ∧ verabreichungsstelleGenuegt true 0 = true ∧
     apothekeGenuegt 1000 false 3000 = false ∧ verabreichungsstelleGenuegt false 3000 = true := by decide
 
-/-- § 12 Abs 5 Tir. HKG: Die Klimabeschreibung darf bei Antragstellung nicht älter als ein Jahr sein. -/
-def klimabeschreibungAktuell (antrag beschreibung : Datum) : Option Bool :=
-  if Datum.le ⟨2004, 4, 14⟩ antrag && Datum.le beschreibung antrag then
-    some (Datum.le antrag (Datum.plusJahre beschreibung 1))
-  else none
+/-- § 12 Abs 5 Tir. HKG: Die Klimabeschreibung darf bei Antragstellung nicht älter als ein Jahr sein.
+@key p12/abs5 -/
+def klimabeschreibungAktuell (beschreibung antrag : Datum) : Option Bool :=
+  if Datum.le ⟨2004, 4, 14⟩ antrag then nichtAelterAlsMonate 12 beschreibung antrag else none
 
 /-- Am Jahrestag noch aktuell, einen Tag später nicht. -/
-example : klimabeschreibungAktuell ⟨2027, 3, 2⟩ ⟨2026, 3, 2⟩ = some true ∧
-    klimabeschreibungAktuell ⟨2027, 3, 3⟩ ⟨2026, 3, 2⟩ = some false := by decide
+example : klimabeschreibungAktuell ⟨2026, 3, 2⟩ ⟨2027, 3, 2⟩ = some true ∧
+    klimabeschreibungAktuell ⟨2026, 3, 2⟩ ⟨2027, 3, 3⟩ = some false := by decide
+
+/-- Ohne feststehende Vollständigkeit ist die Genehmigung durch Fristablauf offen; die ausdrückliche Zustimmung wirkt. -/
+example : uebergangGenehmigt ⟨2026, 3, 2⟩ none false ⟨2026, 5, 5⟩ .nein = some .offen ∧
+    uebergangGenehmigt ⟨2026, 3, 2⟩ none true ⟨2026, 3, 3⟩ .nein = some .ja ∧
+    indikationenAnerkannt ⟨2026, 3, 2⟩ none false ⟨2026, 9, 3⟩ .offen = some .offen ∧
+    kuranstaltsordnungGenehmigt ⟨2026, 3, 2⟩ none false ⟨2026, 5, 5⟩ .nein = some .offen := by decide +kernel
 
 end AustrianLawLean.TirHKG.Heilvorkommen

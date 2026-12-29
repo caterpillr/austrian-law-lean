@@ -84,6 +84,13 @@ Die Anrechnung nach § 5 Abs 4 ist nur als Lesart der Restsumme gerechnet (`abde
 * § 13: Inkrafttreten 1. Jänner 2001; Schadenstag steht nicht im Gesetz als Grenze (anders als in Salzburg und Tirol).
 * § 14: Inkrafttreten der Novellen.
 
+
+## Stellen ohne Rechenregel
+
+@nicht-modelliert 20000022/p11@LST40022818/abs2: Verfahren und Behördenpflichten, keine Rechenregel
+@nicht-modelliert 20000022/p3@LST40020014/abs3: weitere Ausschlüsse: nicht gerechnet
+@nicht-modelliert 20000022/p5@LST40020016/abs2a: Verfahrensschritte: nicht gerechnet
+@nicht-modelliert 20000022/p5@LST40020016/abs6: Verfahrensschritte: nicht gerechnet
 -/
 
 -- Modultabelle: §§ 3, 5, 11 Abs 1 Steiermärkisches Patientenentschädigungsgesetz (Entschädigung, Höchstbetrag, Fristen, Sperre, Abdeckung, Überweisung) | `abs2_nie_vor_rechtskraft`
@@ -103,7 +110,8 @@ inductive Traeger where
   | privatAndere
   deriving DecidableEq, Repr
 
-/-- Die Krankenanstalt ist öffentlich oder privat gemeinnützig (§ 3 Abs 1). Bei `privatAndere` fehlt der Tatbestand: `nein`. -/
+/-- Die Krankenanstalt ist öffentlich oder privat gemeinnützig (§ 3 Abs 1). Bei `privatAndere` fehlt der Tatbestand: `nein`.
+@key 20000022/p3@LST40020014/abs1/satz1 -/
 def traegerTatbestand (t : Traeger) : Wertung :=
   match t with
   | .privatAndere => .nein
@@ -112,7 +120,8 @@ def traegerTatbestand (t : Traeger) : Wertung :=
 /-- § 3 Abs 1: Schaden durch die Behandlung (`durchBehandlung`) in einer Krankenanstalt, und entweder die Haftung des Rechtsträgers ist nicht eindeutig
 gegeben (Z 1) oder sie fehlt bei einer seltenen, schwerwiegenden Komplikation mit erheblicher Schädigung (Z 2). `haftungUnklar` und
 `seltenSchwerErheblich` sind Wertungen; `ja` heißt „steht fest“. `ja` heißt hier: der Tatbestand des Abs 1 ist erfüllt.
-‚haftungNichtGegeben‘ ist die Haftung ‚nicht gegeben‘ (Z 2); die Wertungen stehen als Eingaben. Stelle: § 3 Abs 1. -/
+‚haftungNichtGegeben‘ ist die Haftung ‚nicht gegeben‘ (Z 2); die Wertungen stehen als Eingaben. Stelle: § 3 Abs 1.
+@key 20000022/p3@LST40020014/abs1 -/
 def voraussetzung (stichtag : Datum) (t : Traeger)
     (durchBehandlung haftungUnklar haftungNichtGegeben seltenSchwerErheblich : Wertung) : Wertung :=
   if Datum.lt stichtag fassungStichtag then .offen
@@ -125,21 +134,24 @@ def hoechstbetragCent : Nat := 3500000
 /-- § 3 Abs 2 Satz 1 und 3: Der Betrag (in Cent) bleibt bis zur Höchstgrenze; darüber nur in besonders gelagerten Härtefällen
 (`haerte`). `ja` heißt: die Höchstgrenze steht der Zuerkennung nicht entgegen; `nein` heißt: über der Grenze ohne Härtefall.
 Vor dem 9. Juni 2016 `offen`.
-Stelle: § 3 Abs 2. -/
+Stelle: § 3 Abs 2.
+@key 20000022/p3@LST40020014/abs2/satz1, 20000022/p3@LST40020014/abs2/satz3 -/
 def hoechstbetragSteht (stichtag : Datum) (betragCent : Nat) (haerte : Wertung) : Wertung :=
   if Datum.lt stichtag fassungStichtag then .offen
   else if betragCent ≤ hoechstbetragCent then .ja
   else haerte
 
 /-- § 5 Abs 5: Die Rückzahlung ist höchstens der erhaltene Betrag und höchstens die nachträgliche Drittleistung (Lesart: Minimum, in Cent).
-Stelle: § 5 Abs 5. -/
+Stelle: § 5 Abs 5.
+@key 20000022/p5@LST40020016/abs5 -/
 def rueckzahlungCent (erhaltenCent drittleistungCent : Nat) : Nat := min erhaltenCent drittleistungCent
 
 /-- Die Restsumme nach § 5 Abs 4. `zuerkanntCent` zählt nur Schadenersatzansprüche, die von den Schlichtungsstellen der
 Ärztekammer, von privaten Versicherungsträgern oder durch rechtskräftiges Urteil des Zivilgerichtes zuerkannt wurden (ein
 Vergleich mit dem Träger steht nicht in der Liste). Lesart des Wortes „insoweit“: der Betrag wird um sie gemindert; Cent, nicht
 unter 0. Eine Lesart, kein Befund des Gesetzes über die Höhe.
-Stelle: § 5 Abs 4. -/
+Stelle: § 5 Abs 4.
+@key 20000022/p5@LST40020016/abs4 -/
 def abdeckungRestanspruch (zuLeistendCent zuerkanntCent : Nat) : Nat :=
   zuLeistendCent - zuerkanntCent
 
@@ -152,10 +164,11 @@ def bisEnde (beginn ende eingang : Datum) : Wertung :=
     (GrundverkehrFrist.endeMitOderOhne (GrundverkehrFrist.verlaengertAntrag beginn ende)) eingang
 
 /-- § 5 Abs 1 Satz 2: „binnen drei Jahren von dem Zeitpunkt an, in welchem der Schaden … bekannt wurde“. Das Ende ist der
-Jahrestag des Kenntnistages (`Datum.plusJahre`).
-Stelle: § 5 Abs 1. -/
+Jahrestag des Kenntnistages (`Datum.plusJahre`). Ein Eingang vor der Kenntnis des Schadens ist `offen`.
+Stelle: § 5 Abs 1.
+@key 20000022/p5@LST40020016/abs1/satz2 -/
 def antragAbs1 (stichtag kenntnis eingang : Datum) : Wertung :=
-  if Datum.lt stichtag fassungStichtag then .offen
+  if Datum.lt stichtag fassungStichtag || Datum.lt eingang kenntnis then .offen
   else bisEnde kenntnis (kenntnis.plusJahre 3) eingang
 
 /-- § 5 Abs 2: Nach Ablauf der Frist des Abs 1 ist ein Ansuchen innerhalb von sechs Monaten nach rechtskräftig abgeschlossenem
@@ -163,7 +176,8 @@ Zivilgerichtsverfahren möglich (`rechtskraft`, auch gleichartige Entscheidungen
 abgewiesen wurde, weil die Haftung für einen Behandlungsschaden nicht oder nicht eindeutig gegeben ist
 (`abweisungWegenHaftung`). Ohne Entscheidung (`none`) ist dieser Weg zu: `nein` nur für diesen Weg, nicht für Abs 1. Ein
 Ansuchen am Tag der Rechtskraft oder davor ist `offen`: Dieser Weg nennt nur die Zeit nach dem Abschluss.
-Stelle: § 5 Abs 2. -/
+Stelle: § 5 Abs 2.
+@key 20000022/p5@LST40020016/abs2 -/
 def antragAbs2 (stichtag : Datum) (rechtskraft : Option Datum) (eingang : Datum) (abweisungWegenHaftung : Wertung) : Wertung :=
   if Datum.lt stichtag fassungStichtag then .offen
   else match rechtskraft with
@@ -179,14 +193,16 @@ def antragRechtzeitig (stichtag kenntnis : Datum) (urteilRechtskraft : Option Da
 
 /-- § 5 Abs 3: Solange ein Zivilgerichtsverfahren oder ein Verfahren bei den Schlichtungsstellen der Ärztekammer anhängig ist,
 wird das Ansuchen nicht behandelt. `anhaengig` ist eine Tatsache. Ist es anhängig, `nein` (jetzt nicht zu behandeln); sonst `ja`.
-Stelle: § 5 Abs 3. -/
+Stelle: § 5 Abs 3.
+@key 20000022/p5@LST40020016/abs3 -/
 def behandlungJetzt (stichtag : Datum) (anhaengig : Bool) : Wertung :=
   if Datum.lt stichtag fassungStichtag then .offen
   else if anhaengig then .nein else .ja
 
 /-- § 11 Abs 1: Die in einem Monat (`jahr`, `monat`) eingehobenen Beträge sind „bis spätestens zum Ende des jeweiligen
 Folgemonats“ zu überweisen. `ja` bis dahin, `nein` nach dem verschobenen Tag, dazwischen `offen`. Unmöglicher Monat oder ein Tag
-vor der Fassung vom 10. Juli 2018: `offen`. -/
+vor der Fassung vom 10. Juli 2018: `offen`.
+@key 20000022/p11@LST40022818/abs1 -/
 def ueberweisungRechtzeitig (stichtag : Datum) (jahr monat : Nat) (ueberwiesen : Datum) : Wertung :=
   if Datum.lt stichtag ⟨2018, 7, 10⟩ || jahr < 2001 || monat < 1 || 12 < monat then .offen
   else
@@ -217,6 +233,9 @@ theorem hoechstbetrag_grenze (s : Datum) (h : Datum.lt s fassungStichtag = false
 example : antragAbs1 ⟨2024, 1, 1⟩ ⟨2020, 6, 15⟩ ⟨2023, 6, 15⟩ = .ja := by decide +kernel
 
 example : antragAbs1 ⟨2024, 1, 1⟩ ⟨2020, 6, 15⟩ ⟨2023, 6, 16⟩ = .nein := by decide +kernel
+
+/-- Antrag vor Kenntnis des Schadens: nicht entschieden. -/
+example : antragAbs1 ⟨2024, 1, 1⟩ ⟨2020, 6, 15⟩ ⟨2020, 6, 14⟩ = .offen := by decide +kernel
 
 /-- Ein Ende auf einen Samstag: Kenntnis am 10. Juni 2020 (Mittwoch), Ende am 10. Juni 2023 (Samstag): am Montag 12. Juni 2023 offen. -/
 example : antragAbs1 ⟨2024, 1, 1⟩ ⟨2020, 6, 10⟩ ⟨2023, 6, 12⟩ = .offen := by decide +kernel

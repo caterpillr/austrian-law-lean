@@ -27,6 +27,8 @@ Annahmen (Lesarten):
 (5) § 16 Abs 1 nennt keinen Anfangszeitpunkt der Zehn-Jahres-Frist. Der Bezugstag ist eine Eingabe.
 (6) Frist-, Nachweis- und Strafefunktionen geben für Sachverhalte vor den Fassungsdaten `none` aus; die übrigen Funktionen haben keinen Stichtag.
 (7) Fristenden an freien Tagen und das Frühjahr 2020 behandelt `Heilvorkommen.Fristen`; die Entscheidungsfrist des § 6 Abs 4a kann sich im Frühjahr 2020 nach § 2 Abs 1 COVID-19-VwBG verlängert haben. Das Nachweisalter ist keine laufende Frist.
+Fiktion und Unterlagen: § 10 Abs 1 verlangt zur Anzeige ein höchstens ein Jahr altes Gutachten, § 6 Abs 3 zum Nutzungsantrag Gutachten zu Abs 4 lit b und c. Ob eine Eingabe ohne diese Unterlagen die Frist auslöst, sagt das Gesetz nicht. Eine
+Fiktion gibt das Modell daher nur, wenn die Vollständigkeit feststeht (Eingabe); sonst ist sie offen.
 
 ## Geltungsbeginn
 
@@ -43,9 +45,9 @@ stützt sich auf eine Entscheidung.
 
 ## Befunde
 
-* **Ergeht drei Monate lang kein Bescheid, gilt die Nutzungsbewilligung nach dem Wortlaut als erteilt** (`fiktion_grenze`); wie das zu den Voraussetzungen des Abs 4 steht, sagt der Text nicht. Im Frühjahr 2020 ist der Ablauf offen (`fiktion_2020`).
+* **Ergeht drei Monate lang kein Bescheid, gilt die Nutzungsbewilligung nach dem Wortlaut als erteilt** (bei vollständigem Antrag; `fiktion_grenze_sbg`); wie das zu den Voraussetzungen des Abs 4 steht, sagt der Text nicht. Im Frühjahr 2020 ist der Ablauf offen (`fiktion_2020`).
 * **Die Anerkennung ist nach § 6 Abs 4 notwendig: ohne sie darf nicht bewilligt werden** (die übrigen Punkte prüft die Funktion, eigens bewiesen ist nur die Anerkennung: `nutzung_ohne_anerkennung`, `nutzung_anerkennung_notwendig`). „Insbesondere“ lässt weitere Voraussetzungen offen.
-* **Die Strafe für den Betrieb ohne Bewilligung ist bis 7.300 Euro, das Modell gibt für frühere Taten `none` aus** (`strafrahmen_vor_fassung`).
+* **Die Strafe für den Betrieb ohne Bewilligung ist bis 7.300 Euro, das Modell gibt für frühere Taten `none` aus** (`strafrahmen_vor_fassung_sbg`).
 
 ## Nicht modelliert
 
@@ -60,6 +62,22 @@ stützt sich auf eine Entscheidung.
 * § 31 Abs 1 Tatbestände (Verweise auf §§ 6 Abs 5, 8, 11, 15, 21, 23, 25, 26, 28) und Abs 2 (2.200 Euro für Verordnungen): nicht modelliert; Abs 3 (Verfall) ebenso.
 * § 32 (Verweisungen auf Bundesrecht), § 33a (Umsetzungshinweis); § 33 Abs 3 (Indikationen, angezeigt 1960/61: abgelaufen); § 34 (Inkrafttreten; Abs 4 und 5: am 1. Mai 2003 anhängige Verfahren nach altem Recht, alte Bewilligungen bleiben). § 35 Abs 1 (Fiktion ab 28. Dezember 2009) ist modelliert.
 Keine Rechtsauskunft. Siehe README.
+
+## Stellen ohne Rechenregel
+
+@nicht-modelliert 10001039/p10/abs3: Werbung mit angezeigten Indikationen: nicht gerechnet
+@nicht-modelliert 10001039/p12/abs1: Voraussetzungen als Tatsachen und Gutachten, keine Rechenregel
+@nicht-modelliert 10001039/p12/abs2: Voraussetzungen als Tatsachen und Gutachten, keine Rechenregel
+@nicht-modelliert 10001039/p12/abs3: Voraussetzungen als Tatsachen und Gutachten, keine Rechenregel
+@nicht-modelliert 10001039/p16/abs2: Gutachten anderer Kurorte: nicht gerechnet
+@nicht-modelliert 10001039/p26/abs1: Anzeige und Stellvertreter: Tatsachen
+@nicht-modelliert 10001039/p26/abs2: Anzeige und Stellvertreter: Tatsachen
+@nicht-modelliert 10001039/p31/abs2: Tatbestände und Verfall der Verwaltungsübertretung
+@nicht-modelliert 10001039/p31/abs3: Tatbestände und Verfall der Verwaltungsübertretung
+@nicht-modelliert 10001039/p31/abs4: Tatbestände und Verfall der Verwaltungsübertretung
+@nicht-modelliert 10001039/p6/abs1: Antrag, Gutachten und Zuständigkeit
+@nicht-modelliert 10001039/p6/abs2: Antrag, Gutachten und Zuständigkeit
+@nicht-modelliert 10001039/p6/abs5: Antrag, Gutachten und Zuständigkeit
 -/
 -- Modultabelle: §§ 6, 9, 10, 12, 13, 16, 26, 31, 35 Sbg. HKG | `fiktion_2020`, `nutzung_anerkennung_notwendig`
 
@@ -75,16 +93,15 @@ def geltungsbeginnNachweis : Datum := ⟨2009, 12, 28⟩
 /-- Geltungsbeginn der Fassung der Strafvorschrift (Dokumentnummer und Fassungsdatum siehe Dateikopf). -/
 def geltungsbeginnStrafe : Datum := ⟨2007, 6, 1⟩
 
-/-- § 6 Abs 3 Sbg. HKG: Nachweise nicht älter als ein Jahr; der Bezugstag ist eine Eingabe (Annahme 1). -/
-def nachweisAktuell (bezugstag nachweis : Datum) : Option Bool :=
-  if Datum.le geltungsbeginnNachweis bezugstag && Datum.le nachweis bezugstag then
-    some (Datum.le bezugstag (Datum.plusJahre nachweis 1))
-  else none
+/-- § 6 Abs 3 Sbg. HKG: Nachweise nicht älter als ein Jahr; der Bezugstag ist eine Eingabe (Annahme 1).
+@key p6/abs3 -/
+def nachweisAktuell (nachweis bezugstag : Datum) : Option Bool :=
+  if Datum.le geltungsbeginnNachweis bezugstag then nichtAelterAlsMonate 12 nachweis bezugstag else none
 
 /-- Grenze am Jahrestag mit dem Bezugstag als Eingabe. -/
-theorem nachweisAktuell_grenze :
-    nachweisAktuell ⟨2027, 3, 1⟩ ⟨2026, 3, 1⟩ = some true ∧
-    nachweisAktuell ⟨2027, 3, 2⟩ ⟨2026, 3, 1⟩ = some false := by decide
+theorem nachweisAktuell_grenze_sbg :
+    nachweisAktuell ⟨2026, 3, 1⟩ ⟨2027, 3, 1⟩ = some true ∧
+    nachweisAktuell ⟨2026, 3, 1⟩ ⟨2027, 3, 2⟩ = some false := by decide
 
 /-- § 6 Abs 4 Sbg. HKG: „darf nur erteilt werden, wenn insbesondere“ a) bis d). Eine fehlende genannte Voraussetzung
 verbietet die Erteilung; sind alle genannten erfüllt, folgt nur, dass aus diesen Punkten kein Hindernis besteht. -/
@@ -94,7 +111,8 @@ inductive NutzungAbs4 where
   deriving DecidableEq, Repr
 
 /-- Die Punkte des § 6 Abs 4 lit a bis d. lit c gilt nur bei ortsgebundener Nutzung mit flüchtigen Inhaltsstoffen,
-lit d nur, wenn ein Entzug erfolgt (Eingaben, Annahme 2). -/
+lit d nur, wenn ein Entzug erfolgt (Eingaben, Annahme 2).
+@key p6/abs4 -/
 def nutzungAbs4 (anerkannt hygiene ortsgebundenFluechtig mindestgehalt entzugErfolgt entzugOhneVeraenderung : Bool) : NutzungAbs4 :=
   if anerkannt && hygiene && (!ortsgebundenFluechtig || mindestgehalt) && (!entzugErfolgt || entzugOhneVeraenderung) then
     .keinHindernisAusAbs4
@@ -123,24 +141,27 @@ def geltungsbeginnFiktion : Datum := ⟨2009, 12, 28⟩
 /-- § 6 Abs 4a Sbg. HKG: Die Nutzungsbewilligung gilt als erteilt, wenn nicht binnen drei Monaten der Bescheid erlassen
 wird. Bei Anträgen vor dem 28. Dezember 2009 läuft die Frist ab diesem Tag (§ 35 Abs 1). `Stand.erledigt` heißt: der
 Bescheid erging rechtzeitig (mit welchem Inhalt, sagt das Ergebnis nicht). `bescheidAm` ist der Tag der Erlassung (Zustellung), nicht
-das Bescheiddatum; die Regel des § 6 Abs 4a zur Zustellung im Ausland ist nicht modelliert. -/
-def fiktionStand (eingang : Datum) (bescheidAm : Option Datum) (pruefTag : Datum) : Option Stand :=
+das Bescheiddatum; die Regel des § 6 Abs 4a zur Zustellung im Ausland ist nicht modelliert.
+@key p6/abs4a/satz1 -/
+def fiktionStand (eingang : Datum) (bescheidAm : Option Datum) (pruefTag : Datum) (unterlagenVollstaendig : Wertung) :
+    Option Stand :=
   let beginn := if Datum.le geltungsbeginnFiktion eingang then eingang else geltungsbeginnFiktion
-  fiktionsStand eingang (Datum.plusMonate beginn 3) (Datum.plusMonate GrundverkehrFrist.covidNeubeginn 3) bescheidAm pruefTag
+  (fiktionsStand eingang (Datum.plusMonate beginn 3) (Datum.plusMonate GrundverkehrFrist.covidNeubeginn 3) bescheidAm
+    pruefTag).map (nurVollstaendig unterlagenVollstaendig)
 
 /-- Antrag am 31. März 2026: am 30. Juni läuft die Frist noch, ab 1. Juli gilt die Bewilligung als erteilt; ein Antrag
 vom 1. Oktober 2009 läuft ab dem 28. Dezember 2009; das Ende ist Sonntag, 28. März 2010, am Montag ist es offen. -/
-theorem fiktion_grenze :
-    fiktionStand ⟨2026, 3, 31⟩ none ⟨2026, 6, 30⟩ = some .nochOffen ∧
-    fiktionStand ⟨2026, 3, 31⟩ none ⟨2026, 7, 1⟩ = some .fiktion ∧
-    fiktionStand ⟨2009, 10, 1⟩ none ⟨2010, 3, 29⟩ = some .fraglich ∧
-    fiktionStand ⟨2009, 10, 1⟩ none ⟨2010, 3, 30⟩ = some .fiktion ∧
-    fiktionStand ⟨2009, 10, 1⟩ (some ⟨2009, 11, 16⟩) ⟨2010, 6, 1⟩ = some .erledigt := by decide +kernel
+theorem fiktion_grenze_sbg :
+    fiktionStand ⟨2026, 3, 31⟩ none ⟨2026, 6, 30⟩ .ja = some .nochOffen ∧
+    fiktionStand ⟨2026, 3, 31⟩ none ⟨2026, 7, 1⟩ .ja = some .fiktion ∧
+    fiktionStand ⟨2009, 10, 1⟩ none ⟨2010, 3, 29⟩ .ja = some .fraglich ∧
+    fiktionStand ⟨2009, 10, 1⟩ none ⟨2010, 3, 30⟩ .ja = some .fiktion ∧
+    fiktionStand ⟨2009, 10, 1⟩ (some ⟨2009, 11, 16⟩) ⟨2010, 6, 1⟩ .ja = some .erledigt := by decide +kernel
 
 /-- Antrag am 15. Jänner 2020: Ende März bis in den Sommer 2020 ist offen, ob die Fiktion eingetreten ist. -/
 theorem fiktion_2020 :
-    fiktionStand ⟨2020, 1, 15⟩ none ⟨2020, 4, 16⟩ = some .fraglich ∧
-    fiktionStand ⟨2020, 1, 15⟩ none ⟨2020, 5, 28⟩ = some .fraglich := by decide +kernel
+    fiktionStand ⟨2020, 1, 15⟩ none ⟨2020, 4, 16⟩ .ja = some .fraglich ∧
+    fiktionStand ⟨2020, 1, 15⟩ none ⟨2020, 5, 28⟩ .ja = some .fraglich := by decide +kernel
 
 /-- § 16 Abs 1 Sbg. HKG: Art des Kurorts. -/
 inductive Kurortart where
@@ -156,7 +177,8 @@ def klimagutachtenPflicht : Kurortart → Option Bool
   | .luftkurort => some true
   | .sonstiger => none
 
-/-- § 16 Abs 1 Sbg. HKG: Gutachten alle zehn Jahre; der Bezugstag ist eine Eingabe (Annahme 5). -/
+/-- § 16 Abs 1 Sbg. HKG: Gutachten alle zehn Jahre; der Bezugstag ist eine Eingabe (Annahme 5).
+@key p16/abs1 -/
 def klimagutachtenFaellig (bezugstag : Datum) : Datum := Datum.plusJahre bezugstag 10
 
 /-- Schaltjahr: vom 29. Februar 2016 sind zehn Jahre später der 28. Februar 2026 (Klemmregel). -/
@@ -164,26 +186,30 @@ theorem klimagutachten_schaltjahr : klimagutachtenFaellig ⟨2016, 2, 29⟩ = �
 
 /-- § 10 Abs 1 und 4 Sbg. HKG: Ist die Anzeige der Indikationen am Tag `anzeige` rechtzeitig (binnen sechs Monaten)?
 `fristbeginn` ist der Erhalt des Anerkennungsbescheides, für neue Indikationen aus Forschung der Tag ihres
-Bekanntwerdens (Abs 4). -/
+Bekanntwerdens (Abs 4).
+@key p10/abs1/satz1, p10/abs4 -/
 def indikationenAnzeigeRechtzeitig (fristbeginn anzeige : Datum) : Option Wertung :=
   if Datum.le ⟨2003, 5, 1⟩ fristbeginn then monatsfrist fristbeginn 6 anzeige else none
 
-/-- § 10 Abs 1 Sbg. HKG: Das Gutachten zur Anzeige „nicht älter als ein Jahr“. -/
+/-- § 10 Abs 1 Sbg. HKG: Das Gutachten zur Anzeige „nicht älter als ein Jahr“.
+@key p10/abs1/satz2 -/
 def indikationsgutachtenAktuell (gutachten anzeige : Datum) : Option Bool :=
-  if Datum.le ⟨2003, 5, 1⟩ anzeige && Datum.le gutachten anzeige then
-    some (Datum.le anzeige (Datum.plusJahre gutachten 1))
-  else none
+  if Datum.le ⟨2003, 5, 1⟩ anzeige then nichtAelterAlsMonate 12 gutachten anzeige else none
 
 /-- § 10 Abs 2 Sbg. HKG: Die Indikationen gelten als anerkannt, wenn die Landesregierung nicht binnen sechs Monaten nach
-Einlangen der Anzeige untersagt. -/
-def indikationsStand (einlangen : Datum) (untersagungAm : Option Datum) (pruefTag : Datum) : Option Stand :=
-  if Datum.le ⟨2003, 5, 1⟩ einlangen then monatsFiktion einlangen 6 untersagungAm pruefTag else none
+Einlangen der Anzeige untersagt.
+@key p10/abs2 -/
+def indikationsStand (einlangen : Datum) (untersagungAm : Option Datum) (pruefTag : Datum)
+    (unterlagenVollstaendig : Wertung) : Option Stand :=
+  if Datum.le ⟨2003, 5, 1⟩ einlangen then (monatsFiktion einlangen 6 untersagungAm pruefTag).map (nurVollstaendig unterlagenVollstaendig) else none
 
-/-- § 12 Abs 4 Sbg. HKG: Ist die Wiederaufnahme der Vertriebsbewilligung rechtzeitig angezeigt (binnen drei Wochen)? -/
+/-- § 12 Abs 4 Sbg. HKG: Ist die Wiederaufnahme der Vertriebsbewilligung rechtzeitig angezeigt (binnen drei Wochen)?
+@key p12/abs4 -/
 def wiederaufnahmeAnzeigeRechtzeitig (wiederaufnahme anzeige : Datum) : Option Wertung :=
   if Datum.le ⟨2003, 5, 1⟩ wiederaufnahme then wochenfrist wiederaufnahme 3 anzeige else none
 
-/-- § 26 Abs 3 Sbg. HKG: Ist der Stellvertreter rechtzeitig bestellt (binnen drei Monaten ab dem Tod)? -/
+/-- § 26 Abs 3 Sbg. HKG: Ist der Stellvertreter rechtzeitig bestellt (binnen drei Monaten ab dem Tod)?
+@key p26/abs3 -/
 def stellvertreterRechtzeitig (tod bestellung : Datum) : Option Wertung :=
   if Datum.le ⟨2003, 5, 1⟩ tod then monatsfrist tod 3 bestellung else none
 
@@ -192,19 +218,24 @@ example : indikationenAnzeigeRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 9, 2⟩ = som
     indikationenAnzeigeRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 9, 3⟩ = some .nein ∧
     indikationsgutachtenAktuell ⟨2026, 3, 2⟩ ⟨2027, 3, 2⟩ = some true ∧
     indikationsgutachtenAktuell ⟨2026, 3, 2⟩ ⟨2027, 3, 3⟩ = some false ∧
-    indikationsStand ⟨2026, 3, 2⟩ none ⟨2026, 9, 3⟩ = some .fiktion ∧
+    indikationsStand ⟨2026, 3, 2⟩ none ⟨2026, 9, 3⟩ .ja = some .fiktion ∧
     wiederaufnahmeAnzeigeRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 23⟩ = some .ja ∧
     wiederaufnahmeAnzeigeRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 24⟩ = some .nein ∧
     stellvertreterRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 6, 3⟩ = some .nein := by decide +kernel
 
-/-- § 31 Abs 1 Sbg. HKG: Geld bis zu 7.300 Euro (in Cent) für Taten ab dem 1. Juni 2007; davor `none`. -/
+/-- § 31 Abs 1 Sbg. HKG: Geld bis zu 7.300 Euro (in Cent) für Taten ab dem 1. Juni 2007; davor `none`.
+@key p31/abs1 -/
 def strafrahmen (tat : Datum) : Option Nat :=
   if Datum.le geltungsbeginnStrafe tat then some 730000 else none
 
 /-- Vor dem 1. Juni 2007 ist der Strafrahmen im Modell nicht angegeben (frühere Fassung nicht gelesen). -/
-theorem strafrahmen_vor_fassung : strafrahmen ⟨2007, 5, 31⟩ = none := by decide
+theorem strafrahmen_vor_fassung_sbg : strafrahmen ⟨2007, 5, 31⟩ = none := by decide
 
 /-- Beispiel: Tat am 1. Juni 2007. -/
 example : strafrahmen ⟨2007, 6, 1⟩ = some 730000 := by decide
+
+/-- Ohne feststehende Vollständigkeit keine Fiktion (§§ 6 Abs 3 und 10 Abs 1: Gutachten zu Antrag und Anzeige). -/
+example : fiktionStand ⟨2026, 3, 31⟩ none ⟨2026, 7, 1⟩ .nein = some .fraglich ∧
+    indikationsStand ⟨2026, 3, 2⟩ none ⟨2026, 9, 3⟩ .offen = some .fraglich := by decide +kernel
 
 end AustrianLawLean.SbgHKG.Heilvorkommen

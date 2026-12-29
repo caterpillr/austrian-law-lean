@@ -41,7 +41,7 @@ theorem frage_sbg_sperre :
 
 /-- **Frage (Salzburg):** Ihr Schaden wurde am 15. Juni 2020 bekannt. Ein Zivilverfahren zum selben Schadensfall lief vom
 1. Jänner 2021 bis zum 1. Jänner 2022. Ist der Antrag am 13. Juni 2024 noch rechtzeitig?
-**Antwort:** Ja. Die Zeit des Verfahrens zählt nicht in die Frist von drei Jahren (§ 3 Abs 2 Z 2; Lesart in ganzen Tagen). Ohne
+**Antwort:** Ja. Die Zeit des Verfahrens zählt nicht in die Frist von drei Jahren (§ 3 Abs 2 Z 2). Ohne
 Verfahren wäre die Frist schon am 15. Juni 2023 abgelaufen: Der Antrag wäre dann nicht rechtzeitig. -/
 theorem frage_sbg_hemmung :
     SbgPatEG.Entschaedigung.fristZ2 ⟨2026, 12, 29⟩ ⟨2020, 6, 15⟩ ⟨2024, 6, 13⟩ (some ⟨⟨2021, 1, 1⟩, some ⟨2022, 1, 1⟩⟩) = .ja ∧
