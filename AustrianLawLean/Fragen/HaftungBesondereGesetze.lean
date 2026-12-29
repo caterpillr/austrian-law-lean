@@ -27,10 +27,12 @@ theorem frage_verjaehrung_jahrestag :
   decide
 
 open AustrianLawLean.OrgHG.Haftung in
-/-- **Frage:** Kann der Bund sein Organ mit einem Anspruch aufrechnen, wenn es innerhalb von zwei Wochen nach der
-    Zustellung widerspricht und keine rechtskräftige Gerichtsentscheidung vorliegt (§ 6 Abs 2)?
+/-- **Frage:** Kann der Bund mit einem Ersatzanspruch nach dem Organhaftpflichtgesetz gegen Geldleistungen aufrechnen, die
+    dem Organ aus seiner Organstellung zustehen, wenn es innerhalb von zwei Wochen nach der Zustellung widerspricht und keine
+    rechtskräftige Gerichtsentscheidung vorliegt (§ 6 Abs 2)?
     **Antwort:** Nein, dann ist die Aufrechnung nicht zulässig. Widerspricht es erst nach den
-    zwei Wochen, bleibt die Antwort offen: die Bedingung ist dann erfüllt, aber nicht hinreichend. -/
+    zwei Wochen, bleibt die Antwort offen: dann steht nicht fest, dass die Aufrechnung
+    unzulässig ist. -/
 theorem frage_aufrechnung_widerspruch :
     aufrechnungWertung (.erklaerung ⟨2024, 3, 1⟩ true (some ⟨2024, 3, 15⟩)) = .nein ∧
     aufrechnungWertung (.erklaerung ⟨2024, 3, 1⟩ true (some ⟨2024, 3, 16⟩)) = .offen := by
@@ -46,7 +48,7 @@ theorem frage_klage_zwei_monate :
 /-! ## Reichshaftpflichtgesetz -/
 
 open AustrianLawLean.RHPG.Haftung in
-/-- **Frage:** Verursacht ein Stromanlagen-Inhaber am 1. Mai 2023 durch ein Ereignis zwei Sachschäden von je einer
+/-- **Frage:** Verursacht ein Stromanlagen-Inhaber am 1. Mai 2023 durch ein Ereignis zwei Schäden an beweglichen Sachen von je einer
     Million Euro, muss er dann nach diesem Gesetz mehr als 1 340 000 Euro ersetzen? **Antwort:** Nein. Jeder Schaden wird
     im Verhältnis auf 670 000 Euro gekürzt (Lesart: Rundung nach unten). § 9a lässt eine weitergehende Haftung nach dem
     ABGB unberührt; diese Antwort gilt nur für das Reichshaftpflichtgesetz. -/

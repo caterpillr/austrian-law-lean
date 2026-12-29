@@ -54,8 +54,9 @@ Zitate (Wortlaut des RIS):
   einem Jahr nach Eintritt der Rechtskraft“ steht in Satz 1; ob er auch für Satz 2 gilt, ist nicht angesetzt.
 * **Der Widerspruch nach den zwei Wochen hat keine Wirkung auf die Zulässigkeit der Aufrechnung.** Das Modell sagt dann
   „offen“, nicht „ja“, weil die übrigen Voraussetzungen nicht geprüft sind.
-* **Ein Klagerecht entsteht mit dem Ablauf der Dreimonatsfrist, außer bei einer Verweigerung innerhalb der Frist.**
-  Nach dem Ablauf ist die Antwort „offen“, weil das Ende am Wochenende oder an einem Feiertag verschoben sein kann.
+* **Ohne Erklärung binnen drei Monaten kann nach deren Ablauf geklagt werden, bei einer Verweigerung innerhalb der Frist
+  schon ab dieser (§ 7 Satz 3).** Das Modell sagt für den Fall ohne Erklärung nach dem Ablauf stets „offen“ und bejaht das
+  Klagerecht dort nie: Die Verschiebung eines Fristendes am freien Tag rechnet es nicht.
 
 ## Rechtsprechung
 
@@ -89,7 +90,8 @@ und „OrgHG §7“ je vier Rechtssätze, „OrgHG §6“ keiner.
   Bundesgesetzes“). Für Schäden, die davor entstanden sind, ist die Frage, welche Fassung gilt, nicht geprüft. Das
   Modell gibt dort `offen`. Die frühere Fassung (`NOR12006798`, 1968 bis Februar 2013) ist nicht modelliert; ihr
   Satz 2 verlangte für die Zehnjahresfrist wegen einer Straftat ein Verbrechen statt einer nur vorsätzlich
-  begehbaren Tat mit mehr als einjähriger Strafdrohung.
+  begehbaren Tat mit mehr als einjähriger Strafdrohung. Das RIS merkt zur alten Fassung an, dass seit dem Strafrechtsanpassungsgesetz
+  (BGBl. Nr. 422/1974) die heutige Umschreibung an die Stelle des Verbrechens getreten ist.
 
 ## Nicht modelliert
 
@@ -114,7 +116,7 @@ und „OrgHG §7“ je vier Rechtssätze, „OrgHG §6“ keiner.
   modelliert.
 * **§§ 8 bis 11** (Verfahren, Zuständigkeit, Geheimhaltung).
 
-Ende des Modellteils.
+
 
 -/
 
@@ -176,7 +178,8 @@ def aufrechnungWertung : Aufrechnung → Wertung
   | .rechtskraeftig => .offen
   | .erklaerung _ _ none => .offen
   | .erklaerung zustellung _ (some d) =>
-      if (aufrechnungFristEnde zustellung).lt d then .offen else .nein
+      if d.lt zustellung then .offen
+      else if (aufrechnungFristEnde zustellung).lt d then .offen else .nein
 
 /-- Die Antwort des Organs auf die Aufforderung nach § 7. -/
 inductive Antwort where
@@ -193,7 +196,8 @@ inductive Antwort where
 def klageWertung (aufforderung t : Datum) : Antwort → Wertung
   | .keineErklaerung => if (aufforderung.plusMonate 3).lt t then .offen else .nein
   | .verweigert am =>
-      if (aufforderung.plusMonate 3).lt am then
+      if am.lt aufforderung then .offen
+      else if (aufforderung.plusMonate 3).lt am then
         (if (aufforderung.plusMonate 3).lt t then .offen else .nein)
       else if t.lt am then .nein else .ja
   | .nurWiderspruchAufrechnung _ => if (aufforderung.plusMonate 3).lt t then .offen else .nein
