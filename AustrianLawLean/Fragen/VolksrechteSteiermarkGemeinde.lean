@@ -22,8 +22,8 @@ theorem frage_stmk_ortsteil : genugTeil 25 25 = some false := by decide
     **Antwort:** Ja, wenn der Antrag auch die übrigen Voraussetzungen erfüllt: 300 sind zehn Prozent
     (§ 155 Abs 4, § 156 Abs 4 Steiermärkisches Volksrechtegesetz). -/
 theorem frage_stmk_befragung_zahl :
-    befragungDurchzufuehren false 3000 (List.range 300) = some true ∧
-    befragungDurchzufuehren false 3000 (List.range 299) = some false := by decide +kernel
+    befragungVerlangt false 3000 (List.range 300) = some true ∧
+    befragungVerlangt false 3000 (List.range 299) = some false := by decide +kernel
 
 /-- **Frage:** Sie wollen in Ihrer steirischen Gemeinde mit einem Antrag zwei verschiedene Fragen auf einmal abfragen lassen. Geht das?
     **Antwort:** Nein, wenn die zweite Frage keine Unterfrage der ersten ist. Eine Gliederung in Unterfragen ist erlaubt
@@ -32,8 +32,9 @@ theorem frage_stmk_zwei_fragen : frageZulaessig .ja .ja 2 = .nein := zwei_fragen
 
 /-- **Frage:** Sie möchten in der Steiermark über ein Bauprojekt abstimmen lassen, für das die Gemeinde alles beschlossen hat und alle
     Genehmigungen rechtskräftig sind. Ist eine Volksbefragung noch zulässig?
-    **Antwort:** Nein. Eine Befragung kann nur künftige Entscheidungen und Planungen betreffen
-    (§ 155 Abs 1 Steiermärkisches Volksrechtegesetz). -/
+    **Antwort:** Nein. Eine Befragung betrifft künftige Entscheidungen und Planungen sowie Fragen der Vollziehung
+    (§ 155 Abs 1 Steiermärkisches Volksrechtegesetz). Ist über das Projekt alles beschlossen und rechtskräftig bewilligt, ist sie nach der
+    Rechtsprechung des Landesverwaltungsgerichts Steiermark nicht mehr zulässig. -/
 theorem frage_stmk_bauprojekt : befragungGegenstandZulaessig .offen .ja .nein .ja .ja = .nein := fertig_genehmigtes_projekt _ _ _
 
 /-- **Frage:** Können Sie als Bürgerin oder Bürger in Ihrer steirischen Gemeinde selbst eine Volksabstimmung über einen Beschluss des
@@ -54,16 +55,17 @@ theorem frage_stmk_zwei_zettel : kuvert [some true, some false] = .ungueltig := 
     (§ 185 Abs 2 Steiermärkisches Volksrechtegesetz). -/
 theorem frage_stmk_anonym : beschwerdeZuBehandeln false .ja = .nein := by decide
 
-/-- **Frage:** Sie haben Ihrer steirischen Gemeinde am 4. Jänner 2027 schriftlich etwas vorgeschlagen, und sie kann sich nicht sofort damit
+/-- **Frage:** Sie haben Ihrer steirischen Gemeinde am 4. Jänner 2027 mit Name und Adresse schriftlich etwas vorgeschlagen, und sie kann sich nicht sofort damit
     befassen. Muss sie Ihnen bis 18. Jänner 2027 schreiben, dass die Eingabe angekommen ist?
     **Antwort:** Ja. Innerhalb von zwei Wochen muss sie mitteilen, dass die Eingabe eingelangt ist, wer sie bearbeitet und wo diese Person zu
-    erreichen ist (§ 182 Abs 2 Steiermärkisches Volksrechtegesetz). -/
+    erreichen ist (§ 182 Abs 2 Steiermärkisches Volksrechtegesetz). Das gilt nicht für anonyme Eingaben und solche, die kein Begehren
+    erkennen lassen (§ 181 Abs 2). -/
 theorem frage_stmk_eingangsmitteilung :
     eingangsmitteilung true false ⟨2027, 1, 4⟩ ⟨2027, 1, 18⟩ = some .ja ∧
     eingangsmitteilung true false ⟨2027, 1, 4⟩ ⟨2027, 1, 19⟩ = some .nein := by decide +kernel
 
-/-- **Frage:** Sie wollen in Ihrer steirischen Gemeinde mit 3.000 Wahlberechtigten eine Gemeindeversammlung zu einem Thema. Wie viele
-    Unterschriften genügen, 150?
+/-- **Frage:** Sie wollen in Ihrer steirischen Gemeinde mit 3.000 Wahlberechtigten eine Gemeindeversammlung zu einem Thema. Genügen 150
+    Unterschriften?
     **Antwort:** Ja, fünf Prozent der Wahlberechtigten reichen
     (§ 177 Abs 2 Steiermärkisches Volksrechtegesetz). -/
 theorem frage_stmk_versammlung : versammlungAntragGenug 3000 150 = some true := by decide

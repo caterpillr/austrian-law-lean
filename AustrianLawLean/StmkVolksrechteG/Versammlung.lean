@@ -43,9 +43,12 @@ geben vor dem jeweils ersten dieser Tage `none`.
   mit dem Frühjahr 2020.
 * **Vier Wochen (§ 179 Abs 1):** ab dem Tag, an dem der hinreichend unterstützte Antrag vorliegt.
 * **Ergänzung (§ 178 Abs 5):** Der Text nennt keinen Beginn der sechs Wochen; er ist eine Eingabe.
-* **Frist zur Erläuterung (§ 182 Abs 3):** Für Eingaben nennt der Text keine Mindestfrist.
-* **Frist kürzer als zwei Wochen (§ 186 Abs 5):** Die Befreiung des Organs setzt eine mindestens zweiwöchige Frist voraus; ohne sie bleibt die
-  Pflicht bestehen.
+* **Erläuterung zu Eingaben (§ 182 Abs 3):** Der Text nennt keine Frist. Ob feststeht, dass keine Erläuterung kommt, ist eine Wertung.
+* **„Allgemeiner Art“ (§ 181 Abs 2):** Satz 3 nennt nur anonyme Eingaben und solche ohne erkennbares Begehren. Ob ein erkennbares Begehren,
+  das nicht allgemeiner Art ist (Satz 1), unbehandelt bleiben darf, lässt das Modell `offen`.
+* **Frist zur Erläuterung (§ 186 Abs 5):** Die Befreiung des Organs setzt eine mindestens zweiwöchige Frist voraus, die abgelaufen ist, ohne
+  dass rechtzeitig erläutert wurde; vorher bleibt die Pflicht bestehen.
+* **Eine Woche vorher (§ 179 Abs 2):** rückwärts gerechnet und nicht verschoben, auch wenn der Tag ein Samstag, Sonntag oder Feiertag ist.
 * **Fehlender Hinweis (§ 182 Abs 3 Satz 3, § 186 Abs 5 Satz 3):** Die Folge eines fehlenden Hinweises nennt der Text nicht: `offen`.
 
 ## Rechtsprechung
@@ -62,6 +65,9 @@ Zu §§ 177 bis 186 keine Rechtssätze in der Abfrage vom 28. Dezember 2026.
 
 * § 180 (Vorsitz), § 180a (Kinder und Jugendliche, Soll-Bestimmung ohne Rechtsfolge), § 181 Abs 3, § 182 Abs 1 („umgehend“), § 183
   (Jahresbericht), § 186 Abs 1 Satz 2 und 3 (Weiterleitung), Abs 2 und 3 (Hinweis auf Maßnahmen, keine Gemeindeverwaltungsabgaben).
+  § 180 gibt dem Bürgermeister auch das Recht, Rednern das Wort zu entziehen; diese Rechtsfolge ist nicht modelliert.
+* Bei § 179 Abs 2 prüft das Modell nur den Zeitpunkt der Verlautbarung, nicht ihren Inhalt (Tag, Zeit, Ort, Gegenstand) und nicht die
+  ortsübliche Bekanntmachung.
 * @nicht-modelliert 20000542/p177/abs1: Zweck der Gemeindeversammlung.
 * @nicht-modelliert 20000542/p178/abs2: Form der einzelnen Eintragung.
 * @nicht-modelliert 20000542/p178/abs3: einmal eintragen; dieselbe Zählregel wie `unterstuetzungen`.
@@ -92,10 +98,12 @@ def versammlungSchwelle (stimmberechtigte : Nat) : Nat := (stimmberechtigte + 19
     @key 20000542/p177/abs3 -/
 def versammlungSchwelleTeil (stimmberechtigteImTeil : Nat) : Nat := Nat.max (versammlungSchwelle stimmberechtigteImTeil) 15
 
+/-- § 177 Abs 2: genug Unterschriften; `unterschriften` zählt verschiedene Personen (§ 178 Abs 3). -/
 def versammlungAntragGenug (stimmberechtigte unterschriften : Nat) : Option Bool :=
   if stimmberechtigte = 0 ∨ stimmberechtigte < unterschriften then none
   else some (decide (versammlungSchwelle stimmberechtigte ≤ unterschriften))
 
+/-- § 177 Abs 3: dasselbe für einen Teil der Gemeinde, wieder mit verschiedenen Personen. -/
 def versammlungAntragTeilGenug (stimmberechtigteImTeil unterschriften : Nat) : Option Bool :=
   if stimmberechtigteImTeil = 0 ∨ stimmberechtigteImTeil < unterschriften then none
   else some (decide (versammlungSchwelleTeil stimmberechtigteImTeil ≤ unterschriften))
@@ -161,10 +169,11 @@ theorem versammlung_fristen_grenze :
 
 /-! ## Eingaben (§§ 181, 182) -/
 
-/-- § 181 Abs 2: zu behandeln ist eine Eingabe mit Name und Adresse, die ein Begehren oder eine Anregung allgemeiner Art erkennen lässt.
+/-- § 181 Abs 2: zu behandeln ist eine Eingabe mit Name und Adresse, die ein Begehren oder eine Anregung allgemeiner Art erkennen lässt. Ein
+    erkennbares Begehren, das nicht allgemeiner Art ist, gibt `offen`.
     @key 20000542/p181/abs2 -/
 def eingabeZuBehandeln (nameUndAdresse : Bool) (begehrenErkennbar allgemeineArt : Wertung) : Wertung :=
-  Wertung.und (Wertung.ofBool nameUndAdresse) (Wertung.und begehrenErkennbar allgemeineArt)
+  Wertung.und (Wertung.ofBool nameUndAdresse) (Wertung.und begehrenErkennbar (Wertung.oder allgemeineArt .offen))
 
 /-- § 182 Abs 2: Mitteilung über das Einlangen innerhalb von zwei Wochen; `none` heißt, dass keine solche Mitteilung geschuldet ist
     (mündlich oder umgehend behandelt).
@@ -172,23 +181,24 @@ def eingabeZuBehandeln (nameUndAdresse : Bool) (begehrenErkennbar allgemeineArt 
 def eingangsmitteilung (schriftlich umgehendBehandelt : Bool) (eingang mitteilung : Datum) : Option Wertung :=
   if schriftlich && !umgehendBehandelt then some (binnenBehoerde eingang 14 mitteilung) else none
 
-/-- § 182 Abs 3: Ohne Erläuterung trotz Einladung mit Hinweis ist das Organ nicht verpflichtet, weiterzubehandeln. `ja` heißt: nicht mehr
-    verpflichtet.
+/-- § 182 Abs 3: Gibt der eingeladene Unterzeichner keine Erläuterung, ist das Organ nicht verpflichtet, weiterzubehandeln. `ja` heißt:
+    nicht mehr verpflichtet. `bleibtAus`: ob feststeht, dass keine Erläuterung kommt (der Text nennt keine Frist).
     @key 20000542/p182/abs3 -/
-def eingabeBehandlungEntfaellt (erforderlich eingeladen mitHinweis erlaeutert : Bool) : Wertung :=
-  if !(erforderlich && eingeladen) || erlaeutert then .nein
-  else if mitHinweis then .ja else .offen
+def eingabeBehandlungEntfaellt (erforderlich eingeladen mitHinweis : Bool) (bleibtAus : Wertung) : Wertung :=
+  if !(erforderlich && eingeladen) then .nein
+  else Wertung.und bleibtAus (if mitHinweis then .ja else .offen)
 
 /-- Eine anonyme Eingabe ist nie zu behandeln. -/
 theorem stmkvolksrechteg_anonym_nie (b a : Wertung) : eingabeZuBehandeln false b a = .nein := by cases b <;> cases a <;> rfl
 
 theorem eingabe_grenze :
-    eingabeZuBehandeln true .ja .ja = .ja ∧ eingabeZuBehandeln true .nein .ja = .nein ∧
+    eingabeZuBehandeln true .ja .ja = .ja ∧ eingabeZuBehandeln true .nein .ja = .nein ∧ eingabeZuBehandeln true .ja .nein = .offen ∧
     eingangsmitteilung false false ⟨2027, 1, 4⟩ ⟨2027, 1, 18⟩ = none ∧ eingangsmitteilung true true ⟨2027, 1, 4⟩ ⟨2027, 1, 18⟩ = none ∧
     eingangsmitteilung true false ⟨2027, 1, 4⟩ ⟨2027, 1, 18⟩ = some .ja ∧
     eingangsmitteilung true false ⟨2027, 1, 4⟩ ⟨2027, 1, 19⟩ = some .nein ∧
-    eingabeBehandlungEntfaellt true true true false = .ja ∧ eingabeBehandlungEntfaellt true true false false = .offen ∧
-    eingabeBehandlungEntfaellt true true true true = .nein ∧ eingabeBehandlungEntfaellt false true true false = .nein := by
+    eingabeBehandlungEntfaellt true true true .ja = .ja ∧ eingabeBehandlungEntfaellt true true false .ja = .offen ∧
+    eingabeBehandlungEntfaellt true true true .nein = .nein ∧ eingabeBehandlungEntfaellt true true true .offen = .offen ∧
+    eingabeBehandlungEntfaellt false true true .ja = .nein := by
   decide +kernel
 
 /-! ## Beschwerden (§§ 185, 186) -/
@@ -199,34 +209,39 @@ theorem eingabe_grenze :
 def beschwerdeZuBehandeln (nameUndAdresse : Bool) (selbstaendigerWirkungsbereich : Wertung) : Wertung :=
   Wertung.und (Wertung.ofBool nameUndAdresse) selbstaendigerWirkungsbereich
 
-/-- § 186 Abs 1 Satz 1: aufzuklären, soweit keine Geheimhaltungspflicht oder andere Bestimmung entgegensteht.
+/-- § 186 Abs 1 Satz 1, je Punkt der Beschwerde: Ein Punkt ist aufzuklären, soweit ihm keine Geheimhaltungspflicht oder andere Bestimmung
+    entgegensteht. Steht nur einem Teil der Beschwerde etwas entgegen, bleibt der Rest aufzuklären.
     @key 20000542/p186/abs1/satz1 -/
-def beschwerdeAufzuklaeren (entgegenstehend : Wertung) : Wertung := Wertung.nicht entgegenstehend
+def punktAufzuklaeren (entgegenstehend : Wertung) : Wertung := Wertung.nicht entgegenstehend
 
 /-- § 186 Abs 4: Mitteilung innerhalb von zwei Wochen, wenn nicht umgehend aufgeklärt wird; `none` heißt: keine Mitteilung geschuldet.
     @key 20000542/p186/abs4 -/
 def beschwerdeMitteilung (umgehendAufgeklaert : Bool) (eingang mitteilung : Datum) : Option Wertung :=
   if umgehendAufgeklaert then none else some (binnenBehoerde eingang 14 mitteilung)
 
-/-- § 186 Abs 5: `ja` heißt, das Organ ist nicht mehr verpflichtet: Erläuterung war erforderlich, eingeladen mit Hinweis, Frist von
-    mindestens 14 Tagen (und angemessen), keine Erläuterung.
+/-- § 186 Abs 5: `ja` heißt, das Organ ist nicht mehr verpflichtet: Erläuterung war erforderlich, eingeladen mit Hinweis, die Frist von
+    mindestens 14 Tagen (und angemessen) ist abgelaufen und es wurde nicht rechtzeitig erläutert.
     @key 20000542/p186/abs5 -/
-def beschwerdeBehandlungEntfaellt (erforderlich eingeladen mitHinweis erlaeutert : Bool) (fristTage : Nat) (angemessen : Wertung) :
-    Wertung :=
-  if !(erforderlich && eingeladen) || erlaeutert || decide (fristTage < 14) then .nein
+def beschwerdeBehandlungEntfaellt (erforderlich eingeladen mitHinweis fristgerechtErlaeutert fristAbgelaufen : Bool) (fristTage : Nat)
+    (angemessen : Wertung) : Wertung :=
+  if !(erforderlich && eingeladen) || fristgerechtErlaeutert || !fristAbgelaufen || decide (fristTage < 14) then .nein
   else Wertung.und angemessen (if mitHinweis then .ja else .offen)
 
 /-- Mit einer Frist unter zwei Wochen entfällt die Pflicht nie. -/
-theorem kurze_frist_keine_befreiung (e v h x : Bool) (t : Nat) (a : Wertung) (ht : t < 14) :
-    beschwerdeBehandlungEntfaellt e v h x t a = .nein := by
+theorem kurze_frist_keine_befreiung (e v h x l : Bool) (t : Nat) (a : Wertung) (ht : t < 14) :
+    beschwerdeBehandlungEntfaellt e v h x l t a = .nein := by
   unfold beschwerdeBehandlungEntfaellt
   simp [ht]
 
 theorem erlaeuterung_beschwerde_grenze :
-    beschwerdeBehandlungEntfaellt true true true false 14 .ja = .ja ∧ beschwerdeBehandlungEntfaellt true true true false 13 .ja = .nein ∧
-    beschwerdeBehandlungEntfaellt true true false false 14 .ja = .offen ∧ beschwerdeBehandlungEntfaellt true true true true 14 .ja = .nein ∧
-    beschwerdeBehandlungEntfaellt true false true false 14 .ja = .nein ∧
-    beschwerdeZuBehandeln false .ja = .nein ∧ beschwerdeZuBehandeln true .ja = .ja ∧ beschwerdeAufzuklaeren .ja = .nein ∧
+    beschwerdeBehandlungEntfaellt true true true false true 14 .ja = .ja ∧
+    beschwerdeBehandlungEntfaellt true true true false true 13 .ja = .nein ∧
+    beschwerdeBehandlungEntfaellt true true true false false 14 .ja = .nein ∧
+    beschwerdeBehandlungEntfaellt true true false false true 14 .ja = .offen ∧
+    beschwerdeBehandlungEntfaellt true true true true true 14 .ja = .nein ∧
+    beschwerdeBehandlungEntfaellt true false true false true 14 .ja = .nein ∧
+    beschwerdeZuBehandeln false .ja = .nein ∧ beschwerdeZuBehandeln true .ja = .ja ∧ punktAufzuklaeren .ja = .nein ∧
+    punktAufzuklaeren .nein = .ja ∧
     beschwerdeMitteilung true ⟨2027, 1, 4⟩ ⟨2027, 2, 1⟩ = none ∧
     beschwerdeMitteilung false ⟨2027, 1, 4⟩ ⟨2027, 1, 18⟩ = some .ja ∧
     beschwerdeMitteilung false ⟨2027, 1, 4⟩ ⟨2027, 1, 19⟩ = some .nein := by decide +kernel
@@ -238,13 +253,14 @@ def eingabeZuBehandelnAb (stichtag : Datum) (nameUndAdresse : Bool) (begehrenErk
   mitFassung ⟨1987, 1, 1⟩ stichtag (eingabeZuBehandeln nameUndAdresse begehrenErkennbar allgemeineArt)
 
 /-- § 186 Abs 5, gleichlautend seit 12. Oktober 1990. -/
-def beschwerdeBehandlungEntfaelltAb (stichtag : Datum) (erforderlich eingeladen mitHinweis erlaeutert : Bool) (fristTage : Nat)
-    (angemessen : Wertung) : Option Wertung :=
-  mitFassung ⟨1990, 10, 12⟩ stichtag (beschwerdeBehandlungEntfaellt erforderlich eingeladen mitHinweis erlaeutert fristTage angemessen)
+def beschwerdeBehandlungEntfaelltAb (stichtag : Datum) (erforderlich eingeladen mitHinweis fristgerechtErlaeutert fristAbgelaufen : Bool)
+    (fristTage : Nat) (angemessen : Wertung) : Option Wertung :=
+  mitFassung ⟨1990, 10, 12⟩ stichtag
+    (beschwerdeBehandlungEntfaellt erforderlich eingeladen mitHinweis fristgerechtErlaeutert fristAbgelaufen fristTage angemessen)
 
 theorem eingaben_fassung_grenze :
     eingabeZuBehandelnAb ⟨1986, 12, 31⟩ true .ja .ja = none ∧ eingabeZuBehandelnAb ⟨1987, 1, 1⟩ true .ja .ja = some .ja ∧
-    beschwerdeBehandlungEntfaelltAb ⟨1990, 10, 11⟩ true true true false 14 .ja = none ∧
-    beschwerdeBehandlungEntfaelltAb ⟨1990, 10, 12⟩ true true true false 14 .ja = some .ja := by decide +kernel
+    beschwerdeBehandlungEntfaelltAb ⟨1990, 10, 11⟩ true true true false true 14 .ja = none ∧
+    beschwerdeBehandlungEntfaelltAb ⟨1990, 10, 12⟩ true true true false true 14 .ja = some .ja := by decide +kernel
 
 end AustrianLawLean.StmkVolksrechteG

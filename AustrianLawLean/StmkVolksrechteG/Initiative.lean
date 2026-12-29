@@ -44,7 +44,8 @@ Fassung.
 * **Aufstellung (§ 116 Abs 3, § 118 Abs 2 lit c):** Die Aufstellung der Gesamtbelastung verlangt § 116 Abs 3 Satz 2 nur für die ausgearbeitete
   Vorlage; bei der einfachen Anregung wird sie auch in den Listen nicht verlangt.
 * **Sechs Wochen zur Ergänzung (§ 119 Abs 3, § 121 Abs 2):** Der Text nennt keinen Beginn. Gerechnet werden der Beginn mit der Zustellung und
-  der Beginn mit der Verlautbarung der Entscheidung; gehen sie verschieden aus, ist das Ergebnis `offen`.
+  der Beginn mit der Verlautbarung der Entscheidung; gehen sie verschieden aus, ist das Ergebnis `offen`. Ein Einbringen nach dem früheren
+  und vor dem späteren der beiden Tage gilt nicht schon als verfrüht.
 * **Ein Jahr (§ 122 Abs 1):** Der Text nennt keinen Beginn; er ist eine Eingabe (etwa der Tag der Vorlage an das Organ nach § 119 Abs 4).
 * **Fristen:** wie in `StmkVolksrechteG.Volksrechte` (§ 190 mit §§ 32 und 33 AVG; Frühjahr 2020: `offen` statt `nein`).
 
@@ -52,15 +53,16 @@ Fassung.
 
 LVwG Steiermark 19. 12. 2014, LVwG 41.8-4015/2014, ECLI:AT:LVWGST:2014:LVwG.41.8.4015.2014: Eine Initiative für den Fortbestand einer
 Marktgemeinde hatte genügend Unterstützungen, war aber eine ausgearbeitete Vorlage ohne die Aufstellung der Gesamtbelastung und ohne die
-Begründung der Notwendigkeit (§ 116 Abs 3), und die Listen enthielten die Aufstellung nicht (§ 118 Abs 2 lit c). Die Beschwerde wurde
-abgewiesen. Rechtssatzsätze und Entscheidungstext: Abfrage zu §§ 116 bis 123 vom 28. Dezember 2026.
+Begründung der Notwendigkeit (§ 116 Abs 3), und die Listen enthielten weder die Aufstellung noch eine Begründung (§ 118 Abs 2 lit b und
+c). Nach dem Rechtssatz lassen sich solche Mängel nicht nach §§ 119 Abs 3 und 121 Abs 2 verbessern; diese Bestimmungen erlauben nur, fehlende
+Unterstützungen nachzubringen. Die Beschwerde wurde abgewiesen. Rechtssatzsätze und Entscheidungstext: Abfrage zu §§ 116 bis 123 vom 28. Dezember 2026.
 
 ## Befunde
 
 * **Kleine Ortsteile:** Hat ein Ortsteil weniger als 30 Wahlberechtigte mit Hauptwohnsitz dort, kann es für ihn keine Initiative geben, auch
   wenn alle unterschreiben (`kleiner_ortsteil_keine_initiative`).
 * **Große Gemeinden:** Die nötige Zahl ist nie höher als 10.000 (`schwelleGemeinde_hoechstens_10000`).
-* **Ergänzung:** Zwischen den beiden Beginnen der Sechswochenfrist bleibt es offen (`ergaenzung_beide_beginne`).
+* **Ergänzung:** Zwischen den beiden möglichen Enden der Sechswochenfrist bleibt es offen (`ergaenzung_beide_beginne`).
 
 ## Nicht modelliert
 
@@ -70,6 +72,8 @@ abgewiesen. Rechtssatzsätze und Entscheidungstext: Abfrage zu §§ 116 bis 123 
 * @nicht-modelliert 20000542/p117/abs1: Stimmrecht richtet sich nach der Wahlberechtigung zum Gemeinderat (Gemeindewahlordnung); Eingabe der Zahlen.
 * @nicht-modelliert 20000542/p117/abs1a: aufgehoben.
 * @nicht-modelliert 20000542/p118/abs1: Form der einzelnen Eintragung (Unterschrift, Angaben), ohne Rechenregel.
+* @nicht-modelliert 20000542/p118/abs2/lite/satz2: Kurzbezeichnung auf weiteren Blättern, ohne Rechenregel.
+* @nicht-modelliert 20000542/p118/abs2/lite/satz3: Nummerierung der Listen, ohne Rechtsfolge im Text.
 * @nicht-modelliert 20000542/p118/abs3: kostenlose Formulare, ohne Rechenregel.
 * @nicht-modelliert 20000542/p118/abs4: Adressat der Initiative (Bürgermeister), ohne Rechenregel.
 * @nicht-modelliert 20000542/p119/abs2: Zustellung und Anschlag der Entscheidung.
@@ -187,7 +191,12 @@ structure Unterstuetzungsliste where
   deriving DecidableEq, Repr
 
 /-- § 118 Abs 2: vollständig; die Aufstellung (lit c) nur bei der ausgearbeiteten Vorlage (Lesart).
-    @key 20000542/p118/abs2 -/
+    @key 20000542/p118/abs2/satz1
+    @key 20000542/p118/abs2/lita
+    @key 20000542/p118/abs2/litb
+    @key 20000542/p118/abs2/litc
+    @key 20000542/p118/abs2/litd
+    @key 20000542/p118/abs2/lite/satz1 -/
 def listeVollstaendig (form : Initiativform) (l : Unterstuetzungsliste) : Bool :=
   l.wortlaut && l.begruendung && (form == .anregung || l.aufstellung) && l.bevollmaechtigte && l.erklaerung
 
@@ -209,18 +218,27 @@ theorem aufstellung_nur_vorlage :
 def initiativeEntscheidungRechtzeitig (einbringung entscheidung : Datum) : Wertung :=
   binnenBehoerde einbringung 28 entscheidung
 
-/-- § 119 Abs 3 (ebenso § 121 Abs 2, § 158 Abs 3): erneutes Einbringen innerhalb von sechs Wochen. Nur, wenn aus formalen Gründen
-    Unterstützungen fehlten. Beginn: Zustellung oder Verlautbarung (der Text nennt keinen); gehen die beiden verschieden aus, `offen`.
+/-- § 119 Abs 3 (ebenso § 121 Abs 2, § 158 Abs 3): erneutes Einbringen durch den Zustellungsbevollmächtigten innerhalb von sechs Wochen,
+    nur wenn aus formalen Gründen nicht genügend Unterstützungen vorlagen (nicht bei anderen Mängeln, LVwG 41.8-4015/2014). Beginn:
+    Zustellung oder Verlautbarung (der Text nennt keinen); gehen die beiden Fristenden verschieden aus, `offen`.
     @key 20000542/p119/abs3
     @key 20000542/p121/abs2
     @key 20000542/p158/abs3 -/
-def ergaenzungZulaessig (formalZuWenig : Wertung) (zustellung verlautbarung einbringung : Datum) : Wertung :=
+def ergaenzungZulaessig (nurZuWenigUnterstuetzungen : Wertung) (bevollmaechtigter : Bool)
+    (zustellung verlautbarung einbringung : Datum) : Wertung :=
   let a := binnen zustellung 42 einbringung
   let b := binnen verlautbarung 42 einbringung
-  Wertung.und formalZuWenig (if a = b then a else .offen)
+  let frist := if a = b then a
+    else if (a == .ja && Datum.le einbringung verlautbarung) || (b == .ja && Datum.le einbringung zustellung) then .ja
+    else .offen
+  Wertung.und nurZuWenigUnterstuetzungen (Wertung.und (Wertung.ofBool bevollmaechtigter) frist)
 
-/-- Die Ergänzung scheidet aus, wenn die Unterstützungen nicht aus formalen Gründen fehlen. -/
-theorem ergaenzung_nur_formal (z v e : Datum) : ergaenzungZulaessig .nein z v e = .nein := rfl
+/-- Die Ergänzung scheidet aus, wenn nicht nur Unterstützungen fehlen. -/
+theorem ergaenzung_nur_formal (b : Bool) (z v e : Datum) : ergaenzungZulaessig .nein b z v e = .nein := rfl
+
+/-- Bringt ein anderer als der Zustellungsbevollmächtigte ein, scheidet sie ebenfalls aus. -/
+theorem ergaenzung_nur_bevollmaechtigter (w : Wertung) (z v e : Datum) : ergaenzungZulaessig w false z v e = .nein := by
+  cases w <;> rfl
 
 /-- § 120 Abs 1 und Abs 2: Einspruch binnen vier Wochen nach der Verlautbarung, erhoben von mindestens 20 Stimmberechtigten der
     Initiative oder vom Zustellungsbevollmächtigten.
@@ -275,9 +293,11 @@ theorem initiative_einspruch_grenze :
 
 /-- Zustellung am 4. Jänner, Verlautbarung am 8. Jänner 2027: bis 15. Februar ja, am 19. Februar offen, am 22. Februar nein. -/
 theorem ergaenzung_beide_beginne :
-    ergaenzungZulaessig .ja ⟨2027, 1, 4⟩ ⟨2027, 1, 8⟩ ⟨2027, 2, 15⟩ = .ja ∧
-    ergaenzungZulaessig .ja ⟨2027, 1, 4⟩ ⟨2027, 1, 8⟩ ⟨2027, 2, 19⟩ = .offen ∧
-    ergaenzungZulaessig .ja ⟨2027, 1, 4⟩ ⟨2027, 1, 8⟩ ⟨2027, 2, 22⟩ = .nein := by decide +kernel
+    ergaenzungZulaessig .ja true ⟨2027, 1, 4⟩ ⟨2027, 1, 8⟩ ⟨2027, 1, 5⟩ = .ja ∧
+    ergaenzungZulaessig .ja true ⟨2027, 1, 8⟩ ⟨2027, 1, 4⟩ ⟨2027, 1, 5⟩ = .ja ∧
+    ergaenzungZulaessig .ja true ⟨2027, 1, 4⟩ ⟨2027, 1, 8⟩ ⟨2027, 2, 15⟩ = .ja ∧
+    ergaenzungZulaessig .ja true ⟨2027, 1, 4⟩ ⟨2027, 1, 8⟩ ⟨2027, 2, 19⟩ = .offen ∧
+    ergaenzungZulaessig .ja true ⟨2027, 1, 4⟩ ⟨2027, 1, 8⟩ ⟨2027, 2, 22⟩ = .nein := by decide +kernel
 
 /-- Ein Jahr: vom 1. März 2027 bis 1. März 2028 (Mittwoch). Verständigung: 47 Stunden nie, 48 nur, wenn rechtzeitig. Äußerung: 21 Tage. -/
 theorem initiative_behandlung_grenze :

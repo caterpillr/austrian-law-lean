@@ -28,7 +28,7 @@ Wortlaut (Auszug):
 
 Nach dem RIS gelten die Dokumente § 155 seit 19. Oktober 1995, § 156 seit 20. Oktober 2010, § 157 seit 1. September 2017, § 158 seit
 1. Jänner 1987, § 163 seit 14. Oktober 2005. Die früheren Fassungen von §§ 155 und 156 wurden verglichen (`LST40021609`, `LST40021648`,
-`LST40021653`, `LST40021679`): § 156 Abs 2 lautet seit 1. Jänner 1987 gleich. § 155 Abs 4 und § 156 Abs 4 und 5 sagten bis 18. Oktober 1995
+`LST40021653`, `LST40021679`): § 156 Abs 2 lautet seit 1. Jänner 1987 gleich. § 155 Abs 4 lit b und § 156 Abs 5 sagten bis 18. Oktober 1995
 ‚ordentlicher Wohnsitz‘ statt Hauptwohnsitz; § 156 verlangte von 2005 bis 2010 zusätzlich Stimmrechtsbestätigungen (Abs 5a). Die mit `…Ab`
 bezeichneten Funktionen geben vor dem jeweils modellierten Tag `none`.
 
@@ -39,7 +39,8 @@ bezeichneten Funktionen geben vor dem jeweils modellierten Tag `none`.
   VwGH Ra 2017/01/0118).
 * **Bauprojekt:** Sind alle Beschlüsse gefasst und die Bescheide rechtskräftig, ist die Befragung nicht mehr zulässig (LVwG-Rechtssatz, unten).
   Fehlt eines davon, folgt daraus nicht, dass sie zulässig ist.
-* **Unterschriften und Zeit:** wie in `StmkVolksrechteG.Volksrechte`.
+* **Unterschriften und Zeit:** wie in `StmkVolksrechteG.Volksrechte`. Die Vorlaufzeit der Auflage (§ 160) wird rückwärts gerechnet und
+  nicht verschoben.
 
 ## Rechtsprechung
 
@@ -49,6 +50,9 @@ ECLI:AT:VWGH:2023:RA2023010248.L01.
 LVwG Steiermark 1. 2. 2017, LVwG 41.18-3300/2016, ECLI:AT:LVWGST:2017:LVwG.41.18.3300.2016: »Daraus folgt, dass eine Volksbefragung über ein Bauprojekt dann nicht mehr zulässig ist, wenn dafür bereits sämtliche, für die Baudurchführung relevanten Beschlüsse durch den Gemeinderat gefasst wurden sowie die erforderlichen, rechtskräftigen Genehmigungsbescheide für das Bauprojekt vorliegen.«
 
 LVwG Steiermark 3. 7. 2023, LVwG 41.16-113/2023, ECLI:AT:LVWGST:2023:LVwG.41.16.113.2023: »Die Frage einer Volksbefragung darf iSd § 156 Abs 2 Steiermärkisches Volksrechtegesetz nicht zum Irrtum führen, dass für Teile der Fragestellung dasselbe Organ zuständig wäre.«
+
+Zu §§ 155 bis 157 führt die Abfrage vom 28. Dezember 2026 außerdem VwGH 29. 11. 1989, 88/01/0085, VwGH 22. 10. 2002, 2000/01/0537 und
+VwGH 24. 10. 2013, 2013/01/0126 (dieser zur Beschwerde des Stellvertreters). Die beiden ersten sind nicht gelesen.
 
 ## Befunde
 
@@ -62,6 +66,9 @@ LVwG Steiermark 3. 7. 2023, LVwG 41.16-113/2023, ECLI:AT:LVWGST:2023:LVwG.41.16.
   § 162, §§ 165 und 166 (Befragungsblatt), § 167 Abs 1 und 3, § 168, §§ 169 bis 173 (Verfahren, Ermittlung, Niederschrift, Verlautbarung),
   § 176 (Beratung und Entscheidung des zuständigen Organs; das Gesetz sagt nicht, dass das Ergebnis es bindet, und das Modell rechnet keine
   Bindung).
+* § 156 Abs 2: Das Befragungsblatt wird je Blatt mit einer Antwort gerechnet; mehrere Antworten zu mehreren Unterfragen auf einem Blatt
+  bildet `befragungsKuvert` nicht ab.
+* § 168: Recht des Zustellungsbevollmächtigten auf Vertrauenspersonen, ohne Rechnung.
 * @nicht-modelliert 20000542/p156/abs3: Adressat des Antrags (Gemeinderat).
 * @nicht-modelliert 20000542/p156/abs5a: aufgehoben.
 * @nicht-modelliert 20000542/p157/abs1: Form der einzelnen Eintragung.
@@ -111,70 +118,80 @@ example : frageZulaessig .ja .ja 1 = .ja ∧ frageZulaessig .offen .ja 1 = .offe
 /-! ## Unterschriften und Durchführung (§§ 155 Abs 4, 156 Abs 4 bis 6, 157) -/
 
 /-- § 156 Abs 1 und 6 und § 157 Abs 3: der Antrag nennt den Gegenstand und eine Begründung und macht Bevollmächtigten und Stellvertreter
-    namhaft; die Listen enthalten Frage, Erklärung und Begründung.
+    namhaft; die Listen enthalten Frage, Erklärung und Begründung; für einen Teil der Gemeinde ist der Teil zu bezeichnen (§ 156
+    Abs 5 Satz 1).
     @key 20000542/p156/abs1
     @key 20000542/p156/abs6
     @key 20000542/p157/abs3/satz1 -/
-def befragungsantragVollstaendig (gegenstand begruendung bevollmaechtigte frageInListe erklaerung : Bool) : Bool :=
-  gegenstand && begruendung && bevollmaechtigte && frageInListe && erklaerung
+def befragungsantragVollstaendig (gegenstand begruendung bevollmaechtigte frageInListe erklaerung teilbefragung teilBezeichnet : Bool) :
+    Bool :=
+  gegenstand && begruendung && bevollmaechtigte && frageInListe && erklaerung && (!teilbefragung || teilBezeichnet)
 
-/-- § 155 Abs 4 lit a und c, § 156 Abs 4, § 157 Abs 2: durchzuführen auf Verlangen des Gemeinderates oder mit genug verschiedenen
-    Unterschriften.
+/-- § 155 Abs 4 lit a und c, § 156 Abs 4, § 157 Abs 2: hinreichend verlangt, vom Gemeinderat oder mit genug verschiedenen Unterschriften.
+    Ob der Gegenstand zulässig ist (§ 155 Abs 1 und 3, `befragungGegenstandZulaessig`) und der Antrag §§ 156, 157 entspricht, ist damit
+    nicht gesagt.
     @key 20000542/p155/abs4
     @key 20000542/p156/abs4
     @key 20000542/p157/abs2 -/
-def befragungDurchzufuehren (gemeinderat : Bool) (stimmberechtigte : Nat) (eintragungen : List Nat) : Option Bool :=
+def befragungVerlangt (gemeinderat : Bool) (stimmberechtigte : Nat) (eintragungen : List Nat) : Option Bool :=
   if gemeinderat then some true else genugGemeinde stimmberechtigte (unterstuetzungen eintragungen)
 
-/-- § 155 Abs 4 lit b und § 156 Abs 5: für einen Teil der Gemeinde.
+/-- § 155 Abs 4 lit b und c, § 156 Abs 5, § 157 Abs 2: dasselbe für einen Teil der Gemeinde.
     @key 20000542/p156/abs5
     @key 20000542/p155/abs2 -/
-def befragungTeilDurchzufuehren (gemeinderat : Bool) (stimmberechtigteImTeil unterschriften : Nat) : Option Bool :=
-  if gemeinderat then some true else genugTeil stimmberechtigteImTeil unterschriften
+def befragungTeilVerlangt (gemeinderat : Bool) (stimmberechtigteImTeil : Nat) (eintragungen : List Nat) : Option Bool :=
+  if gemeinderat then some true else genugTeil stimmberechtigteImTeil (unterstuetzungen eintragungen)
 
 /-- Auf Verlangen des Gemeinderates braucht es keine Unterschrift. -/
-theorem gemeinderat_braucht_keine_unterschriften (n : Nat) : befragungDurchzufuehren true n [] = some true := by
-  simp [befragungDurchzufuehren]
+theorem gemeinderat_braucht_keine_unterschriften (n : Nat) :
+    befragungVerlangt true n [] = some true ∧ befragungTeilVerlangt true n [] = some true := by
+  simp [befragungVerlangt, befragungTeilVerlangt]
 
-/-- 30 Stimmberechtigte: vier Eintragungen von drei Personen reichen (3 = 10 v.H.), zwei nicht; ein Teil mit 500 braucht 50. -/
+/-- 30 Stimmberechtigte: vier Eintragungen von drei Personen reichen (3 = 10 v.H.), zwei nicht; ein Teil mit 500 braucht 50 verschiedene
+    Personen; ohne Bezeichnung des Teils ist ein Teilantrag unvollständig. -/
 theorem befragung_schwellen_grenze :
-    befragungDurchzufuehren false 30 [1, 2, 3, 1] = some true ∧ befragungDurchzufuehren false 30 [1, 2, 2] = some false ∧
-    befragungTeilDurchzufuehren false 500 50 = some true ∧ befragungTeilDurchzufuehren false 500 49 = some false ∧
-    befragungsantragVollstaendig true true false true true = false ∧
-    befragungsantragVollstaendig true true true true true = true := by decide
+    befragungVerlangt false 30 [1, 2, 3, 1] = some true ∧ befragungVerlangt false 30 [1, 2, 2] = some false ∧
+    befragungTeilVerlangt false 500 (List.range 50) = some true ∧ befragungTeilVerlangt false 500 (List.range 49) = some false ∧
+    befragungTeilVerlangt false 500 (List.range 49 ++ [0]) = some false ∧
+    befragungsantragVollstaendig true true false true true false false = false ∧
+    befragungsantragVollstaendig true true true true true false false = true ∧
+    befragungsantragVollstaendig true true true true true true false = false ∧
+    befragungsantragVollstaendig true true true true true true true = true := by decide +kernel
 
 /-- § 158 Abs 1: Bescheid des Gemeinderates innerhalb von vier Wochen.
     @key 20000542/p158/abs1/satz1 -/
 def befragungEntscheidungRechtzeitig (einbringung bescheid : Datum) : Wertung := binnenBehoerde einbringung 28 bescheid
 
-/-- § 160 und § 161: Auflage vor dem Tag und zulässiger Tag, wie bei der Volksabstimmung.
-    @key 20000542/p160
+/-- § 161: zulässiger Tag, wie bei der Volksabstimmung. Die Auflage nach § 160 ist eine eigene Frage (`auflageVorTagRechtzeitig`); eine
+    verspätete Auflage macht den Tag nicht unzulässig, sondern ist ein Fehler im Verfahren (§ 175 Abs 3).
     @key 20000542/p161 -/
-def befragungstagZulaessig (kundmachung tag : Datum) (feiertag wahltag : Wertung) (auflageBeginn : Datum) : Wertung :=
-  Wertung.und (abstimmungstagStmk kundmachung tag feiertag wahltag) (Wertung.ofBool (auflageVorTagRechtzeitig auflageBeginn tag))
+def befragungstagZulaessig (kundmachung tag : Datum) (feiertag wahltag : Wertung) : Wertung :=
+  abstimmungstagStmk kundmachung tag feiertag wahltag
 
-/-- Der 1. Februar 2027 ist der 28. Tag nach dem 4. Jänner; am 4. April mit Auflage ab 7. März zulässig, mit Auflage ab 8. März nicht. -/
+/-- Der 1. Februar 2027 ist der 28. Tag nach dem 4. Jänner; der Sonntag 4. April ist als Befragungstag zulässig, der 11. April nicht. -/
 theorem befragung_fristen_grenze :
     befragungEntscheidungRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 2, 1⟩ = .ja ∧ befragungEntscheidungRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 2, 2⟩ = .nein ∧
-    befragungstagZulaessig ⟨2027, 1, 4⟩ ⟨2027, 4, 4⟩ .offen .nein ⟨2027, 3, 7⟩ = .ja ∧
-    befragungstagZulaessig ⟨2027, 1, 4⟩ ⟨2027, 4, 4⟩ .offen .nein ⟨2027, 3, 8⟩ = .nein ∧
-    befragungstagZulaessig ⟨2027, 1, 4⟩ ⟨2027, 4, 11⟩ .offen .nein ⟨2027, 3, 1⟩ = .nein := by decide +kernel
+    befragungstagZulaessig ⟨2027, 1, 4⟩ ⟨2027, 4, 4⟩ .offen .nein = .ja ∧
+    befragungstagZulaessig ⟨2027, 1, 4⟩ ⟨2027, 4, 11⟩ .offen .nein = .nein := by decide +kernel
 
 /-! ## Teilnahme und Antworten (§§ 163, 167) -/
 
-/-- § 163 Abs 1 und 2: stimmberechtigt am Tag der Befragung, bei einem Teil der Gemeinde mit Hauptwohnsitz dort, und noch nicht
-    teilgenommen.
+/-- § 163 Abs 1 und 2: stimmberechtigt am Tag der Befragung (Verzeichnis nach § 164 wie bei `teilnahmeGemeinde`), bei einem Teil der
+    Gemeinde mit Hauptwohnsitz dort, und noch nicht teilgenommen.
     @key 20000542/p163 -/
-def befragungTeilnahme (stimmberechtigtAmTag teilbefragung hauptwohnsitzImTeil bereitsTeilgenommen : Bool) : Bool :=
-  stimmberechtigtAmTag && (!teilbefragung || hauptwohnsitzImTeil) && !bereitsTeilgenommen
+def befragungTeilnahme (stimmberechtigtAmTag imVerzeichnis : Wertung) (teilbefragung hauptwohnsitzImTeil bereitsTeilgenommen : Bool) :
+    Wertung :=
+  Wertung.und (teilnahmeGemeinde stimmberechtigtAmTag imVerzeichnis)
+    (Wertung.ofBool ((!teilbefragung || hauptwohnsitzImTeil) && !bereitsTeilgenommen))
 
 /-- § 167 Abs 2: mehrere Befragungsblätter in einem Kuvert; die Antwort ist die Nummer der angekreuzten Möglichkeit (ja/nein: 0 und 1).
     @key 20000542/p167/abs2 -/
 def befragungsKuvert (blaetter : List (Option Nat)) : Kuvert Nat := kuvert blaetter
 
 theorem befragung_teilnahme_grenze :
-    befragungTeilnahme true true false false = false ∧ befragungTeilnahme true false false false = true ∧
-    befragungTeilnahme true true true true = false ∧ befragungTeilnahme false false true false = false ∧
+    befragungTeilnahme .ja .ja true false false = .nein ∧ befragungTeilnahme .ja .ja false false false = .ja ∧
+    befragungTeilnahme .ja .nein false false false = .offen ∧ befragungTeilnahme .ja .ja true true true = .nein ∧
+    befragungTeilnahme .nein .ja false true false = .nein ∧
     befragungsKuvert [some 2, some 2] = .gueltig 2 ∧ befragungsKuvert [some 1, some 2] = .ungueltig := by decide
 
 /-! ## Einspruch (§§ 174, 175) -/
@@ -200,12 +217,12 @@ def frageZulaessigAb (stichtag : Datum) (kurzUndEindeutig beantwortbar : Wertung
   mitFassung ⟨1987, 1, 1⟩ stichtag (frageZulaessig kurzUndEindeutig beantwortbar selbstaendigeFragen)
 
 /-- § 155 Abs 4 in der Fassung seit 19. Oktober 1995. -/
-def befragungDurchzufuehrenAb (stichtag : Datum) (gemeinderat : Bool) (stimmberechtigte : Nat) (eintragungen : List Nat) : Option Bool :=
-  (mitFassung ⟨1995, 10, 19⟩ stichtag (befragungDurchzufuehren gemeinderat stimmberechtigte eintragungen)).join
+def befragungVerlangtAb (stichtag : Datum) (gemeinderat : Bool) (stimmberechtigte : Nat) (eintragungen : List Nat) : Option Bool :=
+  (mitFassung ⟨1995, 10, 19⟩ stichtag (befragungVerlangt gemeinderat stimmberechtigte eintragungen)).join
 
 theorem befragung_fassung_grenze :
     frageZulaessigAb ⟨1986, 12, 31⟩ .ja .ja 1 = none ∧ frageZulaessigAb ⟨1987, 1, 1⟩ .ja .ja 1 = some .ja ∧
-    befragungDurchzufuehrenAb ⟨1995, 10, 18⟩ true 100 [] = none ∧ befragungDurchzufuehrenAb ⟨1995, 10, 19⟩ true 100 [] = some true := by
+    befragungVerlangtAb ⟨1995, 10, 18⟩ true 100 [] = none ∧ befragungVerlangtAb ⟨1995, 10, 19⟩ true 100 [] = some true := by
   decide +kernel
 
 end AustrianLawLean.StmkVolksrechteG
