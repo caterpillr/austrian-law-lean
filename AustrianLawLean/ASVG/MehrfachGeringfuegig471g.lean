@@ -10,7 +10,8 @@ Fassung: RIS, geltende Fassung am 29. Dezember 2026, CC BY 4.0, ASVG (Gesetzesnu
 (`NOR40172564`), § 471h (`NOR40064798`), § 471i (`NOR40264376`), § 471j (`NOR12115955`), § 471k (`NOR12115956`), § 471l
 (`NOR12115957`), § 471m (`NOR40201629`). Beträge in Cent.
 
-Ergänzend gelesen: § 471f (Geltungsbereich; die persönliche Abgrenzung steht in `Pflichtversicherung`).
+Ergänzend gelesen: § 471f (Geltungsbereich; die persönliche Abgrenzung steht in `Pflichtversicherung`) und § 5 Abs 3
+Z 1 (dort gerechnet).
 
 Zitate:
 * **§ 471h Abs 1 ASVG:** „Die Pflichtversicherung beginnt in dem Kalendermonat, in dem die Voraussetzungen hiefür erfüllt
@@ -31,8 +32,8 @@ Abgefragt am 29. Dezember 2026: Justiz unter §§ 471g bis 471m (kein Treffer), 
 * VwGH Ro 2025/08/0016 (26. 2. 2026) und Ro 2019/08/0011: Auf die zeitliche Lage der Tätigkeiten im Kalendermonat kommt es
   nicht an; § 5 Abs 2 stellt auf das im Monat insgesamt gebührende Entgelt ab.
 * VwGH 2011/08/0229, 2011/08/0361, 2011/08/0190: Trifft eine geringfügige Beschäftigung mit einer vollversicherten
-  zusammen, ist § 471f nicht anzuwenden und damit auch § 471h nicht. Hier verlangt `mehrfachVoraussetzungen` daher
-  mindestens zwei geringfügige Beschäftigungen.
+  zusammen, ist § 471f nicht anzuwenden und damit auch § 471h nicht. Hier verlangt `mehrfachVoraussetzungen` daher,
+  dass jede Beschäftigung für sich geringfügig ist, auch nach § 5 Abs 3 Z 1.
 * VwGH 2000/08/0185: Überschreiten zwei oder mehrere geringfügige Beschäftigungen zusammen die Grenze, sind sie alle
   vollversicherungspflichtig (zum Stand nach dem ASRÄG 1997).
 * VwGH 2001/08/0191 (Sonderzahlungen bei Teilversicherung) betrifft die Beitragsgrundlagen, nicht diese Funktionen.
@@ -47,6 +48,7 @@ Abgefragt am 29. Dezember 2026: Justiz unter §§ 471g bis 471m (kein Treffer), 
 * Die Grenze ist das Monatsentgelt nach § 5 Abs 2 (`Pflichtversicherung.grenze2026`, `grenze2027`: 551,10 Euro). Ein
   Entgelt genau an der Grenze ist geringfügig, die Summe muss darüber liegen (§§ 471f, 5 Abs 2). Ob sie im Durchschnitt
   ‚voraussichtlich‘ überschritten wird (§ 471g), ist eine Wertung.
+* Die Entgelte sind die im Kalendermonat gebührenden (§ 5 Abs 2): Beginnt ein Job im Monat, zählt der Teilbetrag.
 * § 471h Abs 1 nennt den Tag der ersten Aufnahme in dem Monat. Wurde in dem Monat keine Beschäftigung aufgenommen
   (beide laufen schon), sagt der Text den Tag nicht: offen.
 * § 471g Z 1 nennt keinen Wirkungstag des Widerrufs; hier endet die Versicherung am Tag des Widerrufs.
@@ -65,8 +67,8 @@ Vorfassungen sind nicht gelesen. Die Grenzen 2026 und 2027 stehen im Modul Pflic
 
 Vertauschte Konjunktionsglieder sind gleichwertig. Überlebt: die vertauschten Argumente in `formalEnde` (das frühere
 zweier Daten ist von der Reihenfolge unabhängig, also gleichwertig; damit hat `formalEnde` keinen weiteren brechenden
-Mutanten, die Beispiele prüfen alle drei Endegründe). `asvg_b19_ende` und `letzterTag`, `ende`, `bemessungsgrundlage`
-haben keine gültigen Mutanten.
+Mutanten, die Beispiele prüfen alle drei Endegründe). `asvg_b19_ende` und `job`, `letzterTag`, `ende`,
+`bemessungsgrundlage` haben keine gültigen Mutanten.
 
 ## Nicht modelliert
 
@@ -84,27 +86,38 @@ namespace AustrianLawLean.ASVG.MehrfachGeringfuegig471g
 
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung
-open AustrianLawLean.ASVG.Pflichtversicherung (grenze2026 grenze2027)
+open AustrianLawLean.ASVG.Pflichtversicherung (grenze2026 grenze2027 Beschaeftigung geringfuegig)
 open AustrianLawLean.ASVG.Krankengeld (Ruhen)
 
-/-- § 471f mit § 5 Abs 2: jede Beschäftigung für sich geringfügig, zusammen über der Grenze (Monatsentgelte
-    in Cent). Damit sind es notwendig mindestens zwei (`asvg_b19_eine_reicht_nie`). -/
-def mehrfachVoraussetzungen (grenze : Nat) (entgelte : List Nat) : Bool :=
-  entgelte.all (fun e => decide (e ≤ grenze)) && decide (grenze < entgelte.sum)
+/-- Ein Dienstverhältnis mit diesem Monatsentgelt in Cent, ohne Sonderfall. -/
+def job (entgelt : Nat) : Beschaeftigung := { art := .dienstnehmer, entgelt := entgelt }
+
+/-- § 471f mit § 5 Abs 2 und 3 Z 1: Jede Beschäftigung des Monats ist für sich geringfügig
+    (`Pflichtversicherung.geringfuegig`, also nicht bloß wegen Beginn, Ende, Unterbrechung oder Kurzarbeit unter der
+    Grenze), und die gebührenden Entgelte liegen zusammen darüber. Beschäftigungen mit einer anderen Ausnahme zählen
+    nicht. Damit sind es notwendig mindestens zwei (`asvg_b19_eine_reicht_nie`). -/
+def mehrfachVoraussetzungen (grenze : Nat) (jobs : List Beschaeftigung) : Bool :=
+  let zaehlend := jobs.filter (fun b => !b.sonstigeAusnahme)
+  zaehlend.all (fun b => geringfuegig grenze b 0) && decide (grenze < (zaehlend.map (·.entgelt)).sum)
 
 theorem asvg_b19_voraussetzungen :
-    mehrfachVoraussetzungen grenze2026 [27555, 27556] = true ∧
-    mehrfachVoraussetzungen grenze2026 [27555, 27555] = false ∧
-    mehrfachVoraussetzungen grenze2027 [55110, 1] = true ∧
-    mehrfachVoraussetzungen grenze2027 [55111, 10000] = false ∧
-    mehrfachVoraussetzungen grenze2027 [60000] = false := by decide
+    mehrfachVoraussetzungen grenze2026 [job 27555, job 27556] = true ∧
+    mehrfachVoraussetzungen grenze2026 [job 27555, job 27555] = false ∧
+    mehrfachVoraussetzungen grenze2027 [job 55110, job 1] = true ∧
+    mehrfachVoraussetzungen grenze2027 [job 55111, job 10000] = false ∧
+    mehrfachVoraussetzungen grenze2027 [job 60000] = false ∧
+    mehrfachVoraussetzungen grenze2026 [job 40000, { job 20000 with nurTeilmonatOderKurzarbeit := true }] = false ∧
+    mehrfachVoraussetzungen grenze2026 [job 40000, { job 20000 with sonstigeAusnahme := true }] = false := by decide
 
 /-- Eine einzige Beschäftigung erfüllt die Voraussetzungen nie, gleich wie hoch die Grenze ist. -/
-theorem asvg_b19_eine_reicht_nie (grenze e : Nat) : mehrfachVoraussetzungen grenze [e] = false := by
-  by_cases h : e ≤ grenze
-  · have h' : ¬ grenze < e := by omega
-    simp [mehrfachVoraussetzungen, h, h']
-  · simp [mehrfachVoraussetzungen, h]
+theorem asvg_b19_eine_reicht_nie (grenze : Nat) (b : Beschaeftigung) :
+    mehrfachVoraussetzungen grenze [b] = false := by
+  cases hs : b.sonstigeAusnahme
+  · by_cases h : b.entgelt ≤ grenze
+    · have h' : ¬ grenze < b.entgelt := by omega
+      simp [mehrfachVoraussetzungen, hs, h']
+    · simp [mehrfachVoraussetzungen, geringfuegig, hs, h]
+  · simp [mehrfachVoraussetzungen, hs]
 
 /-- § 471g Satz 1: Besondere Formalversicherung, wenn eine nicht vollversicherte Person dem Träger glaubhaft
     mitgeteilt hat, dass ihre Beitragsgrundlagen aus mehreren geringfügigen Beschäftigungen die Grenze im
@@ -172,17 +185,17 @@ inductive Beginn where
 /-- § 471h Abs 1: Beginn der Pflichtversicherung im Kalendermonat, in dem die Voraussetzungen erfüllt sind,
     mit dem Tag der ersten geringfügigen Beschäftigungsaufnahme in diesem Monat.
     @key 10008147/p471h/abs1 -/
-def beginn (grenze : Nat) (entgelteDesMonats : List Nat) (ersteAufnahmeImMonat : Option Datum) : Beginn :=
-  if !mehrfachVoraussetzungen grenze entgelteDesMonats then .keine
+def beginn (grenze : Nat) (jobsDesMonats : List Beschaeftigung) (ersteAufnahmeImMonat : Option Datum) : Beginn :=
+  if !mehrfachVoraussetzungen grenze jobsDesMonats then .keine
   else match ersteAufnahmeImMonat with
     | some t => .ab t
     | none => .offen
 
 /-- **Zwei Geringfügige über der Grenze sind rückwirkend ab der ersten Aufnahme im Monat versichert.** -/
 theorem asvg_b19_beginn_mehrfach :
-    beginn grenze2026 [30000, 30000] (some ⟨2026, 3, 16⟩) = .ab ⟨2026, 3, 16⟩ ∧
-    beginn grenze2026 [30000, 25110] (some ⟨2026, 3, 16⟩) = .keine ∧
-    beginn grenze2026 [30000, 30000] none = .offen := by decide
+    beginn grenze2026 [job 40000, job 20000] (some ⟨2026, 3, 16⟩) = .ab ⟨2026, 3, 16⟩ ∧
+    beginn grenze2026 [job 30000, job 15000] (some ⟨2026, 3, 16⟩) = .keine ∧
+    beginn grenze2026 [job 30000, job 30000] none = .offen := by decide
 
 /-- § 471h Abs 2: Die Pflichtversicherung endet mit Ablauf des Monats, in dem die Voraussetzungen wegfallen.
     @key 10008147/p471h/abs2 -/
@@ -220,19 +233,25 @@ theorem asvg_b19_zweig :
     pvZweig (some .arbeiter) none = some .arbeiter ∧ pvZweig (some .arbeiter) (some .angestellte) = none ∧
     pvZweig (some .arbeiter) (some .knappschaft) = none := by decide
 
-/-- § 471k: Die Beitragsgrundlage ist mindestens der Betrag nach § 5 Abs 2, solange sie nicht festgestellt
-    werden kann, und nie höher als die Höchstbeitragsgrundlage nach § 45 (je Monat).
+/-- Beitragsgrundlage nach § 471k: festgestellt, oder bis dahin nur eine Untergrenze. -/
+inductive Grundlage where
+  | festgestellt (betrag : Nat)
+  /-- Vorläufig zumindest dieser Betrag; er kann höher sein. -/
+  | vorlaeufigMindestens (betrag : Nat)
+  deriving DecidableEq, Repr
+
+/-- § 471k: Solange die Beitragsgrundlage nicht festgestellt werden kann, gilt vorläufig zumindest der Betrag
+    nach § 5 Abs 2; nie höher als die Höchstbeitragsgrundlage nach § 45 (je Monat).
     @key 10008147/p471k/t1/satz1, p471k/t1/satz2 -/
-def beitragsgrundlage (grenze hbg : Nat) (festgestellt : Option Nat) : Nat :=
-  match festgestellt with
-  | none => min grenze hbg
-  | some b => min b hbg
+def beitragsgrundlage (grenze hbg : Nat) : Option Nat → Grundlage
+  | none => .vorlaeufigMindestens (min grenze hbg)
+  | some b => .festgestellt (min b hbg)
 
 theorem asvg_b19_beitragsgrundlage :
-    beitragsgrundlage grenze2026 693000 none = 55110 ∧
-    beitragsgrundlage grenze2026 693000 (some 700000) = 693000 ∧
-    beitragsgrundlage grenze2026 693000 (some 693000) = 693000 ∧
-    beitragsgrundlage grenze2026 693000 (some 100000) = 100000 := by decide
+    beitragsgrundlage grenze2026 693000 none = .vorlaeufigMindestens 55110 ∧
+    beitragsgrundlage grenze2026 693000 (some 700000) = .festgestellt 693000 ∧
+    beitragsgrundlage grenze2026 693000 (some 693000) = .festgestellt 693000 ∧
+    beitragsgrundlage grenze2026 693000 (some 100000) = .festgestellt 100000 := by decide
 
 /-- § 471l Abs 1: Bemessungsgrundlage für Barleistungen bei Krankheit: die Summe der Entgelte aus allen die
     Pflichtversicherung begründenden Beschäftigungen nach diesem Abschnitt.
@@ -259,13 +278,14 @@ theorem asvg_b19_ruhen_wie_143 :
     ∀ p : Fin 101, krankengeldRuhen [100] p.val = AustrianLawLean.ASVG.Krankengeld.ruhen p.val := by decide
 
 /-- § 471m: Bei Personen nach dem Dienstleistungsscheckgesetz, deren Entgelt die Grenze überschreitet, schreibt
-    der Krankenversicherungsträger die Beiträge auf Grund der Schecks vor.
+    der Krankenversicherungsträger die Beiträge auf Grund der Schecks vor. Über andere Fälle sagt der Paragraph
+    nichts.
     @key 10008147/p471m/t1 -/
-def beitraegeVorzuschreiben (dienstleistungsscheck : Bool) (grenze entgelt : Nat) : Bool :=
-  dienstleistungsscheck && decide (grenze < entgelt)
+def beitraegeVorzuschreiben (dienstleistungsscheck : Bool) (grenze entgelt : Nat) : Wertung :=
+  if dienstleistungsscheck && decide (grenze < entgelt) then .ja else .offen
 
 theorem asvg_b19_dls_vorschreibung :
-    beitraegeVorzuschreiben true grenze2026 55111 = true ∧ beitraegeVorzuschreiben true grenze2026 55110 = false ∧
-    beitraegeVorzuschreiben false grenze2026 60000 = false := by decide
+    beitraegeVorzuschreiben true grenze2026 55111 = .ja ∧ beitraegeVorzuschreiben true grenze2026 55110 = .offen ∧
+    beitraegeVorzuschreiben false grenze2026 60000 = .offen := by decide
 
 end AustrianLawLean.ASVG.MehrfachGeringfuegig471g

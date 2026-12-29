@@ -73,8 +73,10 @@ eingeordnet.
   `sicherungsbeitrag` ist ohne ihn.
 * Ob § 460 Abs 1 Satz 3 (Abschluss durch den Verwaltungsrat) die Gültigkeit berührt, sagt die Bestimmung nicht; schließt
   ein anderes Organ ab, ist das Ergebnis offen.
-* Für § 460 Abs 3b gilt für Bedienstete, die am 31. Dezember 2019 eine solche Funktion hatten, § 718 Abs 14 (Regelungen der
-  Dienstordnungen); hier nicht gerechnet.
+* Für Bedienstete, die am 31. Dezember 2019 eine Funktion nach § 460 Abs 3a hatten, gelten beim Entgelt nach § 718
+  Abs 14 die Dienstordnungen (§ 36 Abs 3 DO.A, § 36 Abs 2 DO.B, nicht gelesen): `verschlechterungZulaessig` ist dann offen.
+* § 460b Abs 1 Z 1 hat im RIS-Volltext eine lit a (1,3 %) und eine lit b (2,3 %). `tools/saetze.py` zeigt die beiden
+  Literae nicht.
 
 ## Spannungen
 
@@ -136,17 +138,20 @@ structure Vereinbarung where
   leitungszulageBestandEnde1993 : Bool
   deriving DecidableEq, Repr
 
-/-- § 460 Abs 1 Sätze 2 bis 4 und Abs 2: Ist der Sondervertrag gültig? Vor 1988 offen. Über die Höhe einer
-    Leitungszulage ist nichts zu vereinbaren; ein Ende 1993 bestehender Vertrag bleibt unberührt (ob er nach
-    altem Recht gilt, ist offen).
+/-- § 460 Abs 1 Sätze 2 bis 4 und Abs 2: Sind die Erfordernisse erfüllt, die diese Sätze an den Sondervertrag
+    stellen? `.ja` heißt nicht, dass der Vertrag gültig ist (Satz 4: „nur dann gültig, wenn“; andere Gründe der
+    Ungültigkeit sind nicht geprüft), `.nein` heißt ungültig. Vor 1988 offen. Über die Höhe einer Leitungszulage ist
+    nichts zu vereinbaren; ein am 31. Dezember 1993 schon bestehender Vertrag bleibt unberührt (ob er nach altem
+    Recht gilt, ist offen). Das Bestandsmerkmal zählt nur bei Abschluss bis dahin; ein später abgeschlossener Vertrag
+    kann Ende 1993 nicht bestanden haben.
     @key 10008147/p460/abs1/satz2
     @key 10008147/p460/abs1/satz3
     @key 10008147/p460/abs1/satz4
     @key 10008147/p460/abs2 -/
-def sondervertragGueltig (v : Vereinbarung) : Wertung :=
+def sondervertragErfordernisse (v : Vereinbarung) : Wertung :=
   if v.abschluss.lt ⟨1988, 1, 1⟩ then .offen
   else if v.betrifftLeitungszulage then
-    (if v.leitungszulageBestandEnde1993 then .offen else .nein)
+    (if v.leitungszulageBestandEnde1993 && v.abschluss.lt ⟨1994, 1, 1⟩ then .offen else .nein)
   else if !v.schriftlich || !v.dachverbandVorherSchriftlichZugestimmt then .nein
   else und v.begruendeterFall (if v.verwaltungsratAbgeschlossen then .ja else .offen)
 
@@ -155,44 +160,53 @@ def beispielVertrag : Vereinbarung :=
   ⟨⟨2026, 3, 1⟩, true, true, .ja, true, false, false⟩
 
 /-- **Ohne Schriftform, ohne vorherige Zustimmung des Dachverbandes oder ohne begründeten Fall ist die
-    abweichende Vereinbarung ungültig**, mit allem gültig; über eine Leitungszulage gar nicht. -/
+    abweichende Vereinbarung ungültig**, mit allem sind nur diese Erfordernisse erfüllt; über eine Leitungszulage
+    geht sie gar nicht. -/
 theorem asvg_b19_sondervertrag_formen :
-    sondervertragGueltig beispielVertrag = .ja ∧
-    sondervertragGueltig { beispielVertrag with schriftlich := false } = .nein ∧
-    sondervertragGueltig { beispielVertrag with dachverbandVorherSchriftlichZugestimmt := false } = .nein ∧
-    sondervertragGueltig { beispielVertrag with begruendeterFall := .nein } = .nein ∧
-    sondervertragGueltig { beispielVertrag with begruendeterFall := .offen } = .offen ∧
-    sondervertragGueltig { beispielVertrag with verwaltungsratAbgeschlossen := false } = .offen ∧
-    sondervertragGueltig { beispielVertrag with betrifftLeitungszulage := true } = .nein ∧
-    sondervertragGueltig ⟨⟨2026, 3, 1⟩, true, true, .ja, true, true, true⟩ = .offen ∧
-    sondervertragGueltig { beispielVertrag with abschluss := ⟨1988, 1, 1⟩ } = .ja ∧
-    sondervertragGueltig { beispielVertrag with abschluss := ⟨1987, 12, 31⟩ } = .offen := by decide
+    sondervertragErfordernisse beispielVertrag = .ja ∧
+    sondervertragErfordernisse { beispielVertrag with schriftlich := false } = .nein ∧
+    sondervertragErfordernisse { beispielVertrag with dachverbandVorherSchriftlichZugestimmt := false } = .nein ∧
+    sondervertragErfordernisse { beispielVertrag with begruendeterFall := .nein } = .nein ∧
+    sondervertragErfordernisse { beispielVertrag with begruendeterFall := .offen } = .offen ∧
+    sondervertragErfordernisse { beispielVertrag with verwaltungsratAbgeschlossen := false } = .offen ∧
+    sondervertragErfordernisse { beispielVertrag with betrifftLeitungszulage := true } = .nein ∧
+    sondervertragErfordernisse ⟨⟨1993, 12, 31⟩, true, true, .ja, true, true, true⟩ = .offen ∧
+    sondervertragErfordernisse ⟨⟨1994, 1, 1⟩, true, true, .ja, true, true, true⟩ = .nein ∧
+    sondervertragErfordernisse { beispielVertrag with abschluss := ⟨1988, 1, 1⟩ } = .ja ∧
+    sondervertragErfordernisse { beispielVertrag with abschluss := ⟨1987, 12, 31⟩ } = .offen := by decide
 
-/-- § 460 Abs 3a: Die leitenden Angestellten, leitenden Ärzte und ihre ständigen Stellvertreter werden nach
-    öffentlicher Ausschreibung für jeweils fünf Jahre bestellt.
+/-- § 460 Abs 3a Satz 1: Entspricht die Bestellung diesem Satz (öffentliche Ausschreibung, fünf Jahre)? Dass die
+    Stelle unter Abs 3a fällt, ist vorausgesetzt. Weitere Erfordernisse, etwa die Zustimmung nach Abs 4, sind damit
+    nicht geprüft.
     @key 10008147/p460/abs3a/satz1 -/
-def bestellungOrdnungsgemaess (oeffentlichAusgeschrieben : Bool) (jahre : Nat) : Bool :=
+def entsprichtAbs3a (oeffentlichAusgeschrieben : Bool) (jahre : Nat) : Bool :=
   oeffentlichAusgeschrieben && jahre == 5
 
-/-- § 460 Abs 3a Satz 2: Eine Vereinbarung, die davon abweicht, ist rechtsunwirksam.
+/-- § 460 Abs 3a Satz 2: Eine Vereinbarung, die von Satz 1 abweicht (andere Dauer oder Verzicht auf die
+    Ausschreibung), ist rechtsunwirksam; sonst sagt der Satz über die Vereinbarung nichts. Dass die Ausschreibung bloß
+    unterblieben ist, ist keine Vereinbarung.
     @key 10008147/p460/abs3a/satz2 -/
-def abweichendeVereinbarungUnwirksam (oeffentlichAusgeschrieben : Bool) (vereinbarteJahre : Nat) : Bool :=
-  !bestellungOrdnungsgemaess oeffentlichAusgeschrieben vereinbarteJahre
+def abweichendeVereinbarungUnwirksam (vereinbarteJahre : Nat) (ausschreibungAbbedungen : Bool) : Wertung :=
+  if vereinbarteJahre != 5 || ausschreibungAbbedungen then .ja else .offen
 
 theorem asvg_b19_fuenf_jahre :
-    bestellungOrdnungsgemaess true 5 = true ∧ bestellungOrdnungsgemaess true 4 = false ∧
-    bestellungOrdnungsgemaess true 6 = false ∧ bestellungOrdnungsgemaess false 5 = false ∧
-    abweichendeVereinbarungUnwirksam true 10 = true ∧ abweichendeVereinbarungUnwirksam true 5 = false := by decide
+    entsprichtAbs3a true 5 = true ∧ entsprichtAbs3a true 4 = false ∧
+    entsprichtAbs3a true 6 = false ∧ entsprichtAbs3a false 5 = false ∧
+    abweichendeVereinbarungUnwirksam 10 false = .ja ∧ abweichendeVereinbarungUnwirksam 4 false = .ja ∧
+    abweichendeVereinbarungUnwirksam 5 true = .ja ∧ abweichendeVereinbarungUnwirksam 5 false = .offen := by decide
 
 /-- § 460 Abs 3b: Nach Ablauf der Befristung darf ein Bediensteter, der mit einer Funktion nach Abs 3a betraut
-    war, mit einem schlechter gestellten Dienstposten betraut werden; über andere Fälle sagt der Absatz nichts.
+    war, mit einem schlechter gestellten Dienstposten betraut werden; über andere Fälle sagt der Absatz nichts. Wer am
+    31. Dezember 2019 mit einer solchen Funktion betraut war, für den gelten beim Entgelt abweichend die Regelungen der
+    Dienstordnungen (§ 718 Abs 14): offen.
     @key 10008147/p460/abs3b -/
-def verschlechterungZulaessig (hatteFunktionNach3a befristungAbgelaufen : Bool) : Wertung :=
-  if hatteFunktionNach3a && befristungAbgelaufen then .ja else .offen
+def verschlechterungZulaessig (hatteFunktionNach3a befristungAbgelaufen betrautAm31122019 : Bool) : Wertung :=
+  if hatteFunktionNach3a && befristungAbgelaufen && !betrautAm31122019 then .ja else .offen
 
 theorem asvg_b19_verschlechterung :
-    verschlechterungZulaessig true true = .ja ∧ verschlechterungZulaessig true false = .offen ∧
-    verschlechterungZulaessig false true = .offen := by decide
+    verschlechterungZulaessig true true false = .ja ∧ verschlechterungZulaessig true true true = .offen ∧
+    verschlechterungZulaessig true false false = .offen ∧ verschlechterungZulaessig false true false = .offen := by
+  decide
 
 /-- § 460 Abs 4: Leitende Angestellte und leitende Ärzte der Träger nach § 427 und des Dachverbandes dürfen
     erst nach vorher eingeholter Zustimmung des Ministers bestellt und entlassen werden.

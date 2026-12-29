@@ -48,6 +48,8 @@ Von den OGH-Rechtssätzen nur der Leitsatz gelesen.
 * Ob die ‚Versicherungsanstalt für Eisenbahnen und Bergbau‘ heute die Versicherungsanstalt öffentlich Bediensteter,
   Eisenbahnen und Bergbau ist, ist nicht geprüft.
 
+* §§ 484 und 485 nennen den Tag des Erlöschens nicht (‚damit‘, mit der Übertragung); gerechnet wird erst ab 2014.
+
 ## Geltung
 
 §§ 480 bis 483 gelten laut RIS in dieser Gestalt ab 2012, §§ 484 bis 489 ab 2013 oder 2014 (nach ihrem Inhalt Übergang
@@ -68,8 +70,15 @@ Vertauschte Konjunktionsglieder sind gleichwertig.
 * @nicht-modelliert 10008147/p481/z4/satz2: Bescheid zum Stichtag 31. Dezember 2011 (erledigt).
 * @nicht-modelliert 10008147/p482/t1: Kapitalübertragung bis längstens 30. November 2012 (erledigtes Übergangsrecht zwischen Stellen).
 * @nicht-modelliert 10008147/p483/abs1/satz2: Geltungsbereich nach § 38 der Satzung 2006 (Satzungsrecht).
-* @nicht-modelliert 10008147/p484: Übertragung der Vermögensanteile aus dem beitragsorientierten System (Fristen 31. Oktober und 30. November 2013, erledigt).
-* @nicht-modelliert 10008147/p485: Übertragung der Anwartschaften, ebenso 2013 erledigt.
+* @nicht-modelliert 10008147/p484/abs1/satz1: Übertragung der Vermögensanteile, Frist 30. November 2013 (erledigt; das Erlöschen ist gerechnet).
+* @nicht-modelliert 10008147/p484/abs1/z1-3: Zielformen der Übertragung (erledigt).
+* @nicht-modelliert 10008147/p484/abs1/s1/satz1: Auswahl durch den Dienstgeber bis 31. Oktober 2013 (erledigt).
+* @nicht-modelliert 10008147/p484/abs2: Übertragung ohne Auswahl (erledigt).
+* @nicht-modelliert 10008147/p484/abs3: Verlangen bis 30. November 2013 (erledigt).
+* @nicht-modelliert 10008147/p485/t1/satz1: Übertragung der Anwartschaften, 2013 erledigt (das Erlöschen ist gerechnet).
+* @nicht-modelliert 10008147/p485/z1-3: Zielformen der Übertragung (erledigt).
+* @nicht-modelliert 10008147/p485/s1/satz1: Auswahl durch den Dienstgeber (erledigt).
+* @nicht-modelliert 10008147/p485/s1/satz3: § 484 Abs 2 sinngemäß (erledigt).
 * @nicht-modelliert 10008147/p486: Ausschreibung bis 30. September 2013 (erledigt).
 * @nicht-modelliert 10008147/p488: Aufnahmeantrag bis 31. Juli 2013 (erledigt).
 * @nicht-modelliert 10008147/p489: Übernahme der Verwaltung mit 1. Jänner 2014 (Organisation, erledigt).
@@ -193,6 +202,31 @@ def exekutionZulaessig (tag : Datum) (anspruchAusLeistungsorientiertemSystem : B
 theorem asvg_b19_exekution :
     exekutionZulaessig ⟨2012, 1, 1⟩ true = .nein ∧ exekutionZulaessig ⟨2011, 12, 31⟩ true = .offen ∧
     exekutionZulaessig ⟨2026, 1, 1⟩ false = .offen := by decide
+
+/-- § 484 Abs 1 Schlussteil: Ist der Vermögensanteil eines Anspruchs auf eine Zuschussleistung aus dem
+    beitragsorientierten System übertragen (keine Kapitalabfindung bis 30. November 2013), erlischt jeglicher
+    Leistungsanspruch gegen das Institut. Gerechnet ab 2014; sonst sagt der Paragraph nichts.
+    @key 10008147/p484/abs1/s1/satz2 -/
+def leistungsanspruchGegenInstitut (tag : Datum) (anspruchBeitragsorientiert abgefunden : Bool) : Wertung :=
+  if Datum.lt ⟨2013, 12, 31⟩ tag && anspruchBeitragsorientiert && !abgefunden then .nein else .offen
+
+/-- § 485 Schlussteil: Dasselbe für eine Anwartschaft, die am 30. November 2013 bestand.
+    @key 10008147/p485/s1/satz2 -/
+def anwartschaftGegenInstitut (tag : Datum) (anwartschaftAm30112013 abgefunden : Bool) : Wertung :=
+  if Datum.lt ⟨2013, 12, 31⟩ tag && anwartschaftAm30112013 && !abgefunden then .nein else .offen
+
+/-- **Die Übertragung von 2013 wirkt bis heute**: Gegen das Institut besteht daraus nichts mehr. -/
+theorem asvg_b19_erloschen :
+    leistungsanspruchGegenInstitut ⟨2026, 1, 1⟩ true false = .nein ∧
+    leistungsanspruchGegenInstitut ⟨2014, 1, 1⟩ true false = .nein ∧
+    leistungsanspruchGegenInstitut ⟨2013, 12, 31⟩ true false = .offen ∧
+    leistungsanspruchGegenInstitut ⟨2026, 1, 1⟩ true true = .offen ∧
+    leistungsanspruchGegenInstitut ⟨2026, 1, 1⟩ false false = .offen ∧
+    anwartschaftGegenInstitut ⟨2026, 1, 1⟩ true false = .nein ∧
+    anwartschaftGegenInstitut ⟨2014, 1, 1⟩ true false = .nein ∧
+    anwartschaftGegenInstitut ⟨2013, 12, 31⟩ true false = .offen ∧
+    anwartschaftGegenInstitut ⟨2026, 1, 1⟩ true true = .offen ∧
+    anwartschaftGegenInstitut ⟨2026, 1, 1⟩ false false = .offen := by decide
 
 /-- § 487 Abs 1: Mit 1. Jänner 2015 tritt die Versicherungsanstalt in die anhängigen Verfahren ein, in denen
     das Institut Partei ist.

@@ -1,11 +1,15 @@
 import AustrianLawLean.ASVG.Bedienstete460
+import AustrianLawLean.ASVG.Beitragssaetze51
 import AustrianLawLean.ASVG.MehrfachGeringfuegig471g
 
 /-!
 # Fragen: Mehrere geringfügige Jobs und Sicherungsbeitrag der Sozialversicherung
 
 Beispielfragen an die Module `ASVG/MehrfachGeringfuegig471g.lean` (§§ 471g bis 471m ASVG) und
-`ASVG/Bedienstete460.lean` (§ 460c ASVG). Keine Rechtsauskunft. Siehe README.
+`ASVG/Bedienstete460.lean` (§ 460c ASVG). Annahme: Wer nach §§ 471f ff versichert ist, ist ‚Vollversicherter‘ im Sinn des § 53a Abs 3 (VwGH 2000/08/0185:
+vollversicherungspflichtig). Die Arbeiterkammerumlage ist nicht gerechnet.
+
+Keine Rechtsauskunft. Siehe README.
 -/
 
 namespace AustrianLawLean.Fragen.MehrfachGeringfuegigDienstordnung
@@ -16,21 +20,25 @@ open AustrianLawLean.ASVG.Krankengeld (Ruhen)
 
 /-! ## Zwei geringfügige Jobs -/
 
-/-- **Frage:** Sie haben in Österreich 2026 zwei geringfügige Jobs mit je 300 Euro im Monat, der erste davon beginnt am 16. März neu. Ab wann sind Sie kranken- und pensionsversichert?
-    **Antwort:** Ab dem 16. März, rückwirkend. Zusammen liegen Sie über der Grenze von 551,10 Euro, und der Beginn ist der Tag, an dem in diesem Monat erstmals ein geringfügiger Job aufgenommen wird (§ 471h Abs 1 ASVG). Haben beide Jobs schon vorher gelaufen, sagt das Gesetz den Tag nicht. -/
+/-- **Frage:** Sie haben in Österreich 2026 einen geringfügigen Job mit 400 Euro im Monat. Am 16. März beginnt ein zweiter, ebenfalls mit 400 Euro im Monat; für März bekommen Sie daraus 200 Euro. Ab wann sind Sie kranken- und pensionsversichert, und was kostet das?
+    **Antwort:** Ab dem 16. März, rückwirkend: Im März gebühren zusammen 600 Euro, mehr als die Grenze von 551,10 Euro (§§ 471f, 471h Abs 1 ASVG). Dafür zahlen Sie selbst einen Pauschalbeitrag von 14,12 %, für März 84,72 Euro (§ 53a Abs 3, § 58 Abs 2 ASVG). Weil die Versicherung rückwirkend beginnt, kann eine Nachzahlung zusammenkommen. Die freiwillige Selbstversicherung nach § 19a ist dann kein Ausweg, sie steht nur offen, wer nicht schon pflichtversichert ist. Bleiben beide Jobs zusammen unter der Grenze, können Sie sich so freiwillig versichern (2026: 83,49 Euro im Monat, bei Wohnsitz in Österreich und ohne eigene Pension). Wird die Grenze erstmals in einem Monat überschritten, in dem kein Job beginnt, etwa durch eine Lohnerhöhung, sagt das Gesetz den Tag nicht. -/
 theorem frage_beginn_zwei_jobs :
-    MehrfachGeringfuegig471g.beginn grenze2026 [30000, 30000] (some ⟨2026, 3, 16⟩)
-      = .ab ⟨2026, 3, 16⟩ := by
+    MehrfachGeringfuegig471g.beginn grenze2026 [MehrfachGeringfuegig471g.job 40000, MehrfachGeringfuegig471g.job 20000]
+        (some ⟨2026, 3, 16⟩) = .ab ⟨2026, 3, 16⟩ ∧
+    Beitragssaetze51.pauschalSatz true false = some 1412 ∧ 60000 * 1412 / 10000 = 8472 ∧
+    Pflichtversicherung.selbstversicherungGeringfuegig true true true false = false ∧
+    Pflichtversicherung.selbstversicherungGeringfuegig true true false false = true ∧
+    Pflichtversicherung.selbstversicherungBeitrag2026 = 8349 := by
   decide
 
-/-- **Frage:** Sie haben in Österreich zwei geringfügige Jobs über der Grenze und werden krank. Ein Dienstgeber zahlt weiter, der andere nicht. Ruht Ihr Krankengeld?
-    **Antwort:** Das hängt vom Verhältnis zu beiden Entgelten zusammen ab. Zahlt der Dienstgeber mit 500 von 800 Euro voll weiter, ruht das ganze Krankengeld (§ 471l Abs 2 ASVG). Bei genau der Hälfte ruht es zur Hälfte. -/
+/-- **Frage:** Sie haben in Österreich zwei geringfügige Jobs über der Grenze und werden krank. Gegen einen Dienstgeber haben Sie Anspruch auf Weiterzahlung des Entgelts, gegen den anderen nicht. Ruht Ihr Krankengeld?
+    **Antwort:** Das hängt vom Verhältnis zu beiden Entgelten zusammen ab. Haben Sie gegen den Dienstgeber mit 500 von 800 Euro Anspruch auf volle Weiterzahlung, ruht das ganze Krankengeld (§ 471l Abs 2 ASVG). Bei genau der Hälfte ruht es zur Hälfte. -/
 theorem frage_krankengeld_zwei_jobs :
     MehrfachGeringfuegig471g.krankengeldRuhen [30000, 50000] 50000 = Ruhen.ganz := by
   decide
 
 /-- **Frage:** Sie werden in Österreich mit Dienstleistungsschecks bezahlt und haben eine besondere Formalversicherung. Im März 2027 und im April 2027 lösen Sie keinen Scheck ein. Wie lange sind Sie noch versichert?
-    **Antwort:** Bis 31. März 2027. Sie endet mit Ablauf des ersten der beiden Monate ohne eingelösten Scheck, so lesen wir den Satz (§ 471g ASVG). -/
+    **Antwort:** Bis 31. März 2027. Sie endet mit Ablauf des ersten der beiden Monate ohne eingelösten Scheck (§ 471g ASVG). Der Wortlaut lässt auch eine spätere Lesart zu. -/
 theorem frage_dls_formalversicherung :
     MehrfachGeringfuegig471g.dlsEnde true true ⟨2027, 3, 1⟩ = some ⟨2027, 3, 31⟩ := by
   decide
