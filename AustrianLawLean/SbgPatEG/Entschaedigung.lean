@@ -8,7 +8,7 @@ import AustrianLawLean.Grundlagen.Fristende
 Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, geltende Fassung am 29. Dezember 2026 (Gesetzesnummer `20000195`): § 3 (`LSB40018539`, seit 1. Juni 2016), § 13
-(`LSB40021763`, seit 23. November 2018). Die Vorfassungen (`LSB40003956`, `LSB40003958` usw.) sind nicht gelesen; für Tage davor
+(`LSB40021763`, seit 23. November 2018). Die Vorfassungen (die Vorfassungen bis 31. Mai 2016 und davor) sind nicht gelesen; für Tage davor
 antwortet jede Funktion `offen`. Quelle: Rechtsinformationssystem des Bundes (RIS) bzw. Landesrecht Salzburg, CC BY 4.0.
 
 **Kein Höchstbetrag im Gesetz.** Die Höchstleistung setzen die Richtlinien der Kommission (§ 4 Z 2) fest. Das Modell hat deshalb
