@@ -383,7 +383,7 @@ Gesetz, das schon einen Kern hat, Paragraph für Paragraph bis zur Vollständigk
     - Vermieter kündigt: Geltung (`MRG.Anwendungsbereich.gilt`), Grund (`MRG.Kuendigung.ausgang`), Form (`formWirksam`),
       Einwendungsfrist (`ZPO.Aufkuendigung560.einwendungsfristEnde562`), Räumungsfrist und Aufschiebung
       (`MRG.TeilkuendigungRaeumung.raeumungsfristVerlaengerbar`, `aufschiebungMoeglich`). Nachzahlen beim Rückstand
-      (§ 33 Abs 2 MRG): fehlt als eigene Rechnung.
+      (§ 33 Abs 2 MRG): seit 29. 12. 2026 in `MRG.Kuendigung.nachzahlungRettet`.
     - Kündigung anfechten: Betriebsrat vorhanden oder zu bilden (`ArbVG.Kuendigungsverfahren.brLage`), Motiv
       (`Kuendigungsanfechtung.motivErfolgreich`), Sozialwidrigkeit (`sozialAusgang`, Wertung), Frist (`anfechtungsfrist`),
       Entlassung (`Kuendigungsschutz105.entlassungAnfechtbar`). Keine Lücke gefunden; Betriebe unter fünf Arbeitnehmern enden mit
@@ -434,15 +434,15 @@ Gesetz, das schon einen Kern hat, Paragraph für Paragraph bis zur Vollständigk
     § 918 ABGB (`KSchG.Verzug`). Module vorhanden; der Baum zu § 918 ABGB („Abläufe“) kommt darunter.
 
   **C. Mietwohnung**
-  - [ ] Der Vermieter kündigt: Muss ich raus? Weichen: Geltung des MRG, Kündigungsgrund, Form, Räumungsaufschub. §§ 1, 30, 33 bis 35 MRG,
+  - [x] Der Vermieter kündigt: Muss ich raus? Weichen: Geltung des MRG, Kündigungsgrund, Form, Räumungsaufschub. §§ 1, 30, 33 bis 35 MRG,
     §§ 560 bis 564, 567 bis 572 ZPO (`MRG.Kuendigung`, `MRG.Anwendungsbereich`, `ZPO.Aufkuendigung560`, `Bestandverfahren568`). Module vorhanden; Gründe mit
     Interessenabwägung enden mit „offen“.
-  - [ ] Befristeter Vertrag: Endet er wirklich, und darf ich früher gehen? § 29 MRG (Fassung ab 1. 1. 2026; `MRG.Mietvertrag`).
+  - [x] Befristeter Vertrag: Endet er wirklich, und darf ich früher gehen? § 29 MRG (Fassung ab 1. 1. 2026; `MRG.Mietvertrag`).
     Module vorhanden.
-  - [ ] Gilt für meine Wohnung das Mietrechtsgesetz, und wie hoch darf die Miete sein? Weichen: Voll-, Teil-, Ausnahmebereich,
+  - [x] Gilt für meine Wohnung das Mietrechtsgesetz, und wie hoch darf die Miete sein? Weichen: Voll-, Teil-, Ausnahmebereich,
     Richtwert, Kategorie, Befristungsabschlag. §§ 1, 15a, 16 MRG (`MRG.Anwendungsbereich`, `MRG.Mietzins`). Module vorhanden;
     Lagezuschlag bleibt Eingabe.
-  - [ ] Ablöse verlangt: erlaubt oder verboten, und bis wann zurückfordern? § 27 MRG (`MRG.Abloese`). Vollständig im Modell für § 27.
+  - [x] Ablöse verlangt: erlaubt oder verboten, und bis wann zurückfordern? § 27 MRG (`MRG.Abloese`). Vollständig im Modell für § 27.
   - [ ] Schimmel oder Heizung kaputt: Darf ich weniger zahlen? §§ 1096, 1104, 1105 ABGB (`ABGB.BestandErhaltungZinsbefreiung`,
     `ABGB.BestandZinsErlass`, `MRG.Mietvertrag`). Die Höhe der Minderung ist eine Wertung.
   - [ ] Mieter gestorben oder Wohnung weitergeben: Wer darf bleiben? §§ 12, 14 MRG (`MRG.Eintritt.eintrittsberechtigt`). Module
