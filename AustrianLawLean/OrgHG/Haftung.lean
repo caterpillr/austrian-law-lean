@@ -76,13 +76,19 @@ Zitate (Wortlaut des RIS):
   Verjährung nach AHG und OrgHG sind eher geringer als im allgemeinen Schadenersatzrecht; der Lauf beginnt nicht erst
   mit Eintritt aller Schadensfolgen. Das Modell übernimmt den Tag der Kenntnis als Eingabe.
 
-Zusammenfassende Wiedergabe der Rechtssätze, keine wörtliche Übernahme.
+* OGH 9 ObA 29/91 (Rechtssatz RS0071041, ECLI:AT:OGH0002:1991:RS0071041) zu § 5: Kenntnis des Schädigers ist nicht
+  gefordert. Die Eingabe `kenntnis` ist deshalb der Tag, an dem der Schaden bekannt wurde.
+
+Zusammenfassende Wiedergabe der Rechtssätze, keine wörtliche Übernahme. Suche (Justiz, 29. Dezember 2026): „OrgHG §5“
+und „OrgHG §7“ je vier Rechtssätze, „OrgHG §6“ keiner.
 
 ## Geltungsbeginn
 
 * Die Fassung des § 5 gilt seit 1. März 2013 (§ 13 Abs 2 Z 1: „mit Ablauf des Monats der Kundmachung dieses
   Bundesgesetzes“). Für Schäden, die davor entstanden sind, ist die Frage, welche Fassung gilt, nicht geprüft. Das
-  Modell gibt dort `offen`. Die frühere Fassung ist nicht modelliert.
+  Modell gibt dort `offen`. Die frühere Fassung (`NOR12006798`, 1968 bis Februar 2013) ist nicht modelliert; ihr
+  Satz 2 verlangte für die Zehnjahresfrist wegen einer Straftat ein Verbrechen statt einer nur vorsätzlich
+  begehbaren Tat mit mehr als einjähriger Strafdrohung.
 
 ## Nicht modelliert
 
@@ -90,6 +96,8 @@ Zusammenfassende Wiedergabe der Rechtssätze, keine wörtliche Übernahme.
   sind; das Modell sagt nicht, dass der Anspruch verjährt ist.
 * **Rechtskraft noch nicht eingetreten** (dann kein Lauf nach Satz 1; die Eingabe `rechtskraft` steht dafür, ohne
   Sonderfall), **Geldleistungen aus der Organstellung** und **Schriftform** der Aufrechnung (§ 6 Abs 1) sind nicht modelliert.
+* **Schriftlichkeit der Aufforderung** (§ 7 Satz 1): Die Eingabe `aufforderung` ist der Tag der Zustellung einer
+  schriftlichen Aufforderung; ob sie schriftlich war, wird nicht geprüft.
 * **Anerkennung des Anspruchs** durch das Organ (kein Klagerecht nach § 7) ist kein eigener Fall des Modells.
 * **§ 1 (Haftungsgrund)** und **§ 2** (Ausschluss bei Rechtsmittel-Möglichkeit, Weisung, Rechtsprechungsentscheid):
   Tatbestandsfragen, keine Frist.
@@ -166,7 +174,7 @@ def aufrechnungWertung : Aufrechnung → Wertung
 
 /-- Die Antwort des Organs auf die Aufforderung nach § 7. -/
 inductive Antwort where
-  /-- Keine Erklärung des Rechtsträgers binnen drei Monaten. -/
+  /-- Dem Rechtsträger kommt binnen drei Monaten keine Erklärung des Organs über sein Begehren zu. -/
   | keineErklaerung
   /-- Ersatz ganz oder zum Teil verweigert am `am` (innerhalb der Frist). -/
   | verweigert (am : Datum)

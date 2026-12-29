@@ -34,7 +34,7 @@ Zitate (Wortlaut des RIS):
 ## Befunde
 
 * **Zwei Grenzen gelten nebeneinander.** Die Entschädigung ist durch den festgestellten Ausfall und durch den Anteil am
-  Umsatz begrenzt; der kleinere Betrag ist die Höchstgrenze (`hoechstbetrag_hoechstens_ausfall`, `hoechstbetrag_hoechstens_obergrenze`).
+  Umsatz begrenzt; der kleinere Betrag ist die Höchstgrenze (so ist `hoechstbetrag` definiert).
 * **Die Umsatzgrenze ist scharf.** Der Anteil von `4/365` ist das einzige Maß in § 3 Satz 2; die Ungleichung
   `c * 365 ≤ 4 * u` ist genau die Bedingung „nicht mehr als 4/365“ für ganze Cent (`obergrenze_genau`).
 * **Das Gesetz gibt keinen Anspruch, sondern eine Ermächtigung.** § 1 ermächtigt den Bundesminister für Finanzen zu
@@ -56,6 +56,8 @@ die Titelsuche für Vwgh, Lvwg und Vfgh ebenfalls ohne Treffer. Es gibt darum ke
 * **§ 2** (Schadensberechnung: Vergleich des Verkehrsaufkommens mit der Vorwoche und dem Trend des Jahres 2000): eine
   Berechnungsvorschrift, deren Eingaben (Verkehrsaufkommen, Trend) im Modell nicht vorkommen.
 * **§ 2 Satz 1** (Entschädigung nur auf Grund vorgelegter Schadensberechnungen): Verfahrensvoraussetzung.
+* **Wer und wie (§ 1):** Luftfahrtunternehmen mit österreichischer Betriebsgenehmigung, auf Antrag. Beides prüft
+  `hoechstbetragAm` nicht; die Funktion gibt nur die Grenze für ein solches Unternehmen.
 * **§ 4** (Vollziehung): Zuständigkeit des Bundesministers für Finanzen, ohne Rechtsfolge für die Höhe.
 
 -/
@@ -96,11 +98,11 @@ theorem hoechstbetrag_zeitraum :
     hoechstbetragAm ⟨2001, 9, 15⟩ 100000000 36500000000 = none := by
   decide
 
-/-- Die Höchstgrenze überschreitet nie den festgestellten Ausfall. -/
+/-- Die Höchstgrenze überschreitet nie den festgestellten Ausfall (ausgewiesen: folgt aus der Definition). -/
 theorem hoechstbetrag_hoechstens_ausfall (a u : Nat) : hoechstbetrag a u ≤ a :=
   Nat.min_le_left a _
 
-/-- Die Höchstgrenze überschreitet nie die Umsatzgrenze. -/
+/-- Die Höchstgrenze überschreitet nie die Umsatzgrenze (ausgewiesen: folgt aus der Definition). -/
 theorem hoechstbetrag_hoechstens_obergrenze (a u : Nat) : hoechstbetrag a u ≤ obergrenzeCent u :=
   Nat.min_le_right a _
 

@@ -43,9 +43,28 @@ Zitate (Wortlaut des RIS):
   Rundung auf ganze Cent nach unten. Der Wortlaut regelt die Rundung nicht.
 * **Summe nur über Sachschäden (§ 7b Abs 2 mit Abs 3).** Abs 3 nimmt Grundstücke aus Abs 1 und 2 aus. Die Summe, nach der
   verhältnismäßig gekürzt wird, bilden deshalb nur die Sachschäden ohne Grundstücke. Das ist eine Lesart aus Abs 3.
+* **Mehrere Unterhaltsberechtigte (§ 7a).** Nach RS0072317 teilen sie sich den Höchstbetrag. Wie sie ihn teilen, sagt
+  der Rechtssatz nicht; das Modell gibt nur die Summe, die der Haftpflichtige für diese eine Person höchstens als
+  Jahresrente leistet.
 * **Notwendige und hinreichende Bedingungen (§ 1a Abs 3).** „ist ausgeschlossen, … wenn“ nennt hinreichende
   Ausschlussgründe: Trifft einer zu, ist das Ergebnis „nein“. Trifft keiner zu, ist es nicht schon „ja“, denn die
   Ersatzpflicht nach Abs 1 hat eigene Voraussetzungen, die das Modell nicht prüft: Ergebnis „offen“.
+
+## Spannungen
+
+### Zwischen zwei Anlageninhabern gelten die Ausschlüsse für das eigene Gebäude nicht
+**Art:** Einschränkung
+
+**Wortlaut:** § 1a Abs 3 Z 1 und 2 RHPG (`NOR40013092`) nennen die Ausschlussgründe ohne Unterschied danach, wer
+geschädigt ist.
+
+**Rechtsprechung:** OGH 6 Ob 617/85, Rechtssatz RS0072362, ECLI:AT:OGH0002:1987:RS0072362: Sind an einem Schadensfall
+ausschließlich zwei Inhaber von Anlagen beteiligt, ohne Stromabnehmer und Stromabgeber zu sein, und entsteht der Schaden
+durch Einleitung von Strom in eine andere Leitung im Gebäude eines von ihnen, sind Z 1 und Z 2 nicht anwendbar.
+
+**Modell:** `ausschlussWertung` hat dafür die Eingabe `zwischenAnlagen`; bei ihr schließen Z 1 und Z 2 nicht aus
+(`zwischen_anlagen_kein_ausschluss`). Der Rechtssatz erging zu einer früheren Fassung des § 1a; Z 1 und Z 2 kannte auch
+sie, das Modell folgt ihm.
 
 ## Befunde
 
@@ -63,10 +82,21 @@ Zitate (Wortlaut des RIS):
 
 ## Rechtsprechung
 
-Suche im RIS (Rechtssätze, Stand 29. Dezember 2026): „Reichshaftpflichtgesetz“ und „RHPG“ im Gericht Justiz ohne
-Treffer; die Titelsuche für Vwgh, Lvwg und Vfgh ebenfalls ohne Treffer. Nicht durchsucht: die Entscheidungstexte
-(`--entscheidungstexte`) und die Suche nach einzelnen Paragraphen. Darum gibt es in diesem Modul keinen
-Rechtssatz; die Lesarten oben sind nicht durch Rechtsprechung gedeckt.
+Die Rechtssätze führt das RIS unter „RHPflG“, nicht unter „RHPG“ (Suche Justiz, 29. Dezember 2026: „RHPflG §1a“
+23 Rechtssätze, „RHPflG §7a“ einer, „RHPflG §7b“ und „RHPflG §8“ keiner; Vwgh, Lvwg und Vfgh: keiner zum Titel).
+
+* OGH 2 Ob 61/93 (Rechtssatz RS0072317, ECLI:AT:OGH0002:1993:RS0072317) zu § 7a: Die Höchstbeträge gelten für jeden
+  einzelnen Verletzten oder Getöteten; mehrere Unterhaltsberechtigte nach einem Getöteten teilen sich den Höchstbetrag.
+* OGH 6 Ob 617/85 (Rechtssatz RS0072362, ECLI:AT:OGH0002:1987:RS0072362) zu § 1a Abs 3: siehe „Spannungen“.
+* OGH 3 Ob 548/92 (Rechtssatz RS0072382, ECLI:AT:OGH0002:1993:RS0072382) zu § 1a: Den Ausschluss nach Abs 3 hat der
+  Beklagte zu behaupten und zu beweisen. Die Eingaben stehen für bewiesene Tatsachen.
+* OGH 2 Ob 27/93 (Rechtssatz RS0072323, ECLI:AT:OGH0002:1993:RS0072323) und OGH 2 Ob 208/83 (Rechtssatz RS0072329,
+  ECLI:AT:OGH0002:1984:RS0072329): Höhere Gewalt wird nur eingeschränkt angenommen; das fahrlässige Berühren einer
+  Stromleitung ist keine. Ob höhere Gewalt vorliegt, ist im Modell Eingabe.
+* OGH 5 Ob 191/64 (Rechtssatz RS0072378, ECLI:AT:OGH0002:1964:RS0072378): Zu den Energieverbrauchsgeräten zählen auch
+  landwirtschaftliche und industrielle Maschinen (Eingabe `energieGeraet`).
+
+Zusammenfassende Wiedergabe der Rechtssätze, keine wörtliche Übernahme.
 
 ## Geltungsbeginn
 
@@ -97,7 +127,7 @@ Rechtssatz; die Lesarten oben sind nicht durch Rechtsprechung gedeckt.
   ihn nicht, auch nicht den späteren der beiden Tage.
 -/
 
--- Modultabelle: §§ 1a Abs 3, 7a, 7b, 8 RHPG, Höchstbeträge und Verjährung | `jahresrente_deckel`, `sach_zwei_gleiche`, `sach_grundstueck_unberuehrt`, `verjaehrung_grenze_rhpg`
+-- Modultabelle: §§ 1a Abs 3, 7a, 7b, 8 RHPG, Höchstbeträge und Verjährung | `jahresrente_deckel`, `jahresrente_geteilt`, `zwischen_anlagen_kein_ausschluss`, `sach_zwei_gleiche`, `sach_grundstueck_unberuehrt`, `verjaehrung_grenze_rhpg`
 
 set_option autoImplicit false
 
@@ -130,12 +160,14 @@ inductive Haftpflichtiger where
   /-- Jeder andere Ersatzpflichtige: dieses Gesetz sagt dazu nichts. -/
   | andere
 
-/-- Die Jahresrente nach § 7a, in Cent. Vor dem Stichtag `none`; für andere Haftpflichtige `none` (nicht geregelt). -/
-def jahresrenteDeckel (h : Haftpflichtiger) (ereignis : Datum) (rente : Nat) : Option Nat :=
+/-- Die Jahresrente nach § 7a für **einen** Verletzten oder Getöteten, in Cent: `renten` sind die Jahresrenten, die
+    seinetwegen geschuldet würden (bei einem Getöteten die der Unterhaltsberechtigten). Zusammen höchstens der
+    Höchstbetrag (RS0072317). Vor dem Stichtag `none`; für andere Haftpflichtige `none` (nicht geregelt). -/
+def jahresrenteDeckel (h : Haftpflichtiger) (ereignis : Datum) (renten : List Nat) : Option Nat :=
   if ereignis.lt fassungStichtag then none
   else match h with
-    | .anlageninhaber => some (min rente jahresrenteHoechstbetrag)
-    | .unternehmer => some (min rente jahresrenteHoechstbetrag)
+    | .anlageninhaber => some (min renten.sum jahresrenteHoechstbetrag)
+    | .unternehmer => some (min renten.sum jahresrenteHoechstbetrag)
     | .andere => none
 
 /-- Die Summe der Sachschäden (ohne Grundstücke, § 7b Abs 3). -/
@@ -163,11 +195,14 @@ def ersatzpflichtAusgeschlossen (inGebaeudeAnlage imBefriedetem energieGeraet ho
   inGebaeudeAnlage || imBefriedetem || energieGeraet || (hoehereGewalt && !leitungsdraht)
 
 /-- Ausschluss nach § 1a Abs 3: „nein“, wenn ein Ausschlussgrund feststeht. Sonst „offen“ (die übrigen Voraussetzungen
-    des Abs 1 sind nicht geprüft). Vor dem Stichtag der Fassung von § 1a „offen“. -/
-def ausschlussWertung (ereignis : Datum) (inGebaeudeAnlage imBefriedetem energieGeraet hoehereGewalt leitungsdraht : Bool) :
-    Wertung :=
+    des Abs 1 sind nicht geprüft). `zwischenAnlagen`: der Fall von RS0072362 (nur zwei Anlageninhaber beteiligt, nicht
+    Stromabnehmer und Stromabgeber, Einleitung von Strom in die andere Leitung, Schaden im Gebäude eines von ihnen);
+    dann wirken Z 1 und Z 2 nicht. Vor dem Stichtag der Fassung von § 1a „offen“. -/
+def ausschlussWertung (ereignis : Datum) (zwischenAnlagen inGebaeudeAnlage imBefriedetem energieGeraet hoehereGewalt
+    leitungsdraht : Bool) : Wertung :=
   if ereignis.lt fassung1a then .offen
-  else if ersatzpflichtAusgeschlossen inGebaeudeAnlage imBefriedetem energieGeraet hoehereGewalt leitungsdraht then .nein
+  else if ersatzpflichtAusgeschlossen (inGebaeudeAnlage && !zwischenAnlagen) (imBefriedetem && !zwischenAnlagen)
+      (energieGeraet && !zwischenAnlagen) hoehereGewalt leitungsdraht then .nein
   else .offen
 
 /-- Das Ende der Verjährung nach § 8: der frühere von drei Jahren ab der Kenntnis und dreißig Jahren ab dem Unfall. -/
@@ -195,14 +230,19 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 /-- Eine Rente von 200 000 Euro im Jahr wird für den Anlageninhaber auf 140 000 Euro gedeckelt; der Stichtag zählt ab
     dem 1. April 2022 (`2022-04-01`), davor `none`. -/
 theorem jahresrente_deckel :
-    jahresrenteDeckel .anlageninhaber ⟨2023, 5, 1⟩ 20000000 = some 14000000 ∧
-    jahresrenteDeckel .unternehmer ⟨2022, 4, 1⟩ 20000000 = some 14000000 ∧
-    jahresrenteDeckel .unternehmer ⟨2022, 4, 1⟩ 5000000 = some 5000000 ∧
-    jahresrenteDeckel .anlageninhaber ⟨2022, 3, 31⟩ 20000000 = none := by
+    jahresrenteDeckel .anlageninhaber ⟨2023, 5, 1⟩ [20000000] = some 14000000 ∧
+    jahresrenteDeckel .unternehmer ⟨2022, 4, 1⟩ [20000000] = some 14000000 ∧
+    jahresrenteDeckel .unternehmer ⟨2022, 4, 1⟩ [5000000] = some 5000000 ∧
+    jahresrenteDeckel .anlageninhaber ⟨2022, 3, 31⟩ [20000000] = none := by
   decide
 
 /-- Für andere Ersatzpflichtige sagt dieses Gesetz nichts: „nicht geregelt“. -/
-example : jahresrenteDeckel .andere ⟨2023, 5, 1⟩ 20000000 = none := by decide
+example : jahresrenteDeckel .andere ⟨2023, 5, 1⟩ [20000000] = none := by decide
+
+/-- Zwei Unterhaltsberechtigte nach einem Getöteten mit je 100 000 Euro im Jahr teilen sich 140 000 Euro (RS0072317). -/
+theorem jahresrente_geteilt :
+    jahresrenteDeckel .anlageninhaber ⟨2023, 5, 1⟩ [10000000, 10000000] = some 14000000 := by
+  decide
 
 /-- Eine Einzelforderung über dem Höchstbetrag wird auf den Höchstbetrag gekürzt; genau der Höchstbetrag bleibt. -/
 theorem sach_einzel_grenze :
@@ -237,9 +277,15 @@ theorem ausschluss_beispiele_rhpg :
 
 /-- Der Wertungsausgang: „nein“ bei feststehendem Ausschluss; „offen“ sonst und vor 2000. -/
 theorem ausschluss_wertung :
-    ausschlussWertung ⟨2024, 1, 1⟩ true false false false false = .nein ∧
-    ausschlussWertung ⟨2024, 1, 1⟩ false false false false false = .offen ∧
-    ausschlussWertung ⟨1999, 1, 1⟩ true false false false false = .offen := by
+    ausschlussWertung ⟨2024, 1, 1⟩ false true false false false false = .nein ∧
+    ausschlussWertung ⟨2024, 1, 1⟩ false false false false false false = .offen ∧
+    ausschlussWertung ⟨1999, 1, 1⟩ false true false false false false = .offen := by
+  decide
+
+/-- Zwischen zwei Anlageninhabern (RS0072362) schließen Z 1 und Z 2 nicht aus; höhere Gewalt (Z 3) bleibt. -/
+theorem zwischen_anlagen_kein_ausschluss :
+    ausschlussWertung ⟨2024, 1, 1⟩ true true true true false false = .offen ∧
+    ausschlussWertung ⟨2024, 1, 1⟩ true false false false true false = .nein := by
   decide
 
 /-- Die Verjährung endet am Jahrestag der Kenntnis (drei Jahre), wenn der Unfall nicht länger als dreißig Jahre
