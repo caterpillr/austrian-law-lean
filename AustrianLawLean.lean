@@ -2366,6 +2366,7 @@ import AustrianLawLean.Fragen.GlaubeUndBildung
 import AustrianLawLean.Fragen.GlBG
 import AustrianLawLean.Fragen.GleichbehandlungRahmen
 import AustrianLawLean.Fragen.Gleichheit
+import AustrianLawLean.Fragen.GlueckspielLaender
 import AustrianLawLean.Fragen.Gluecksspiel
 import AustrianLawLean.Fragen.Gluecksspielabgaben
 import AustrianLawLean.Fragen.GmbH
@@ -3987,6 +3988,8 @@ import AustrianLawLean.KraftlG.Aufgebot
 import AustrianLawLean.Krankenanstalten.Anstaltsart
 import AustrianLawLean.Krankenanstalten.Kostenbeitrag
 import AustrianLawLean.Krankenanstalten.Vergleich
+import AustrianLawLean.KrntSpAG.Spielautomaten
+import AustrianLawLean.KrntSpAG.Spielerschutz
 import AustrianLawLean.KrntTBWG.Bewilligung
 import AustrianLawLean.KrntTBWG.Strafen
 import AustrianLawLean.KrntTBWG.Wettschutz
@@ -5170,6 +5173,8 @@ import AustrianLawLean.SKAG.Gebuehren
 import AustrianLawLean.SKAG.Kostenbeitrag
 import AustrianLawLean.SKAG.Patient
 import AustrianLawLean.SlbgTZG.Strafen
+import AustrianLawLean.SlbgWettUG.Strafen
+import AustrianLawLean.SlbgWettUG.Wettunternehmer
 import AustrianLawLean.SMG.Anzeigepflicht
 import AustrianLawLean.SMG.Aufschub
 import AustrianLawLean.SMG.Auskunft
