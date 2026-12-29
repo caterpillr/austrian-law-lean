@@ -221,6 +221,11 @@ und 4 ebenfalls.
 
 ## Nicht modelliert
 
+* Nicht modelliert, § 182 Satz 2: Maßstäbe des billigen Ermessens (Fähigkeiten, Ausbildung, Lebensstellung, Erwerbstätigkeit).
+* Nicht modelliert, § 181b Schlussteil Satz 1: Vervielfachung mit dem Anpassungsfaktor; die Beträge stehen in `fest181bA_2026` bis `fest181bC_2026`.
+* Nicht modelliert, § 181b Schlussteil Satz 2: Ausschluss der Bemessungsgrundlage nach § 180 für diese Gruppe; § 180 ist nicht modelliert.
+* Nicht modelliert, § 181b Schlussteil Satz 3: Anmerkung mit den Beträgen.
+* Nicht modelliert, § 181b lit c Schlussteil: Anmerkung mit den Beträgen.
 * Abs 4 des § 179 (Vergleichsperson) und die Ermessensfeststellung nach § 182 (auch bei Unbilligkeit),
   Zusammenrechnung mehrerer Tätigkeiten im Einzelnen (nur als Summe der Teile, `zusammenrechnung`),
   mehrere Teilversicherungen im Einzelnen, § 181 Abs 3 und 4 (360faches einer Beitragsgrundlage nach

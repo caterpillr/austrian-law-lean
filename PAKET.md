@@ -12,7 +12,8 @@ Bestimmung schlicht modellieren, Schwieriges wird Eingabe oder „Nicht modellie
   Liste), `python3 tools/saetze.py <Kurz> "§ N"` (Stellen mit Schlüssel). Sparsam, mit Pause, nicht parallel.
 * `python3 tools/paket_vorbereiten.py <Nr> --pakete <Liste> --gesetz <Kurz> --aus <Verzeichnis>` liefert Stellen
   (`stellen.md`, die Arbeitsliste), Rechtssätze, Modulgerüste und belegte Namen (`namen.md`: nicht verwenden).
-* Zuerst lesen: vorhandene Module zum Gesetz und zur selben Frage. Nicht doppelt modellieren, nicht widersprechen,
+* Zuerst lesen: vorhandene Module zum Gesetz und zur selben Frage. Auch nach Kurzschlüsseln suchen (`grep -rn 'p18b/' AustrianLawLean`): Der Stellenbericht
+  nennt Module ohne Schlüssel nicht. Nicht doppelt modellieren, nicht widersprechen,
   Gerechnetes (auch anderer Gesetze) importieren, eine ältere Funktion zur selben Frage aus der neuen definieren.
   Prüfen, welche Dokumente schon erfasst sind.
 * Geltung je Modul angeben (ab wann es gilt); widersprechen sich RIS und
