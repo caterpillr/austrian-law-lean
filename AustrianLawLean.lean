@@ -1343,6 +1343,7 @@ import AustrianLawLean.Draussen.Uebersicht
 import AustrianLawLean.DSG.Beschraenkung
 import AustrianLawLean.DSG.Grundrecht
 import AustrianLawLean.DSGVO.Betroffenenrechte
+import AustrianLawLean.DVG.Dienstrechtsmandat
 import AustrianLawLean.EAG.Ausschreibung
 import AustrianLawLean.EAG.Foerdermittel
 import AustrianLawLean.EAG.Gemeinschaft
@@ -1721,6 +1722,7 @@ import AustrianLawLean.EStG.Wertpapiere
 import AustrianLawLean.EStG.ZinsenLizenzgebuehren
 import AustrianLawLean.EStG.Zuschlaege
 import AustrianLawLean.EStG.Zuzugsbeguenstigung
+import AustrianLawLean.EUVollstrAHG.Ersuchen
 import AustrianLawLean.EuWO.Mandatsverteilung
 import AustrianLawLean.EuWO.Nachruecken
 import AustrianLawLean.EuWO.Stimmabgabe
@@ -2149,6 +2151,7 @@ import AustrianLawLean.Fragen.AltersteilzeitUebergang
 import AustrianLawLean.Fragen.AlteSpitaeler
 import AustrianLawLean.Fragen.AmSteuerArbeiten
 import AustrianLawLean.Fragen.Amtshaftung
+import AustrianLawLean.Fragen.AmtshilfeDienstrecht
 import AustrianLawLean.Fragen.Angehoerigenbuergschaft
 import AustrianLawLean.Fragen.AngestellteProvisionUndZeugnis
 import AustrianLawLean.Fragen.AnhangAngabenAllaussagen
