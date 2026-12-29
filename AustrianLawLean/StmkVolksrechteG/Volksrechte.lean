@@ -349,15 +349,15 @@ theorem gemeinden_grenze :
     gemeindenAntragGenugAb ⟨2015, 1, 1⟩ 50 = some true ∧ gemeindenAntragGenugAb ⟨2015, 1, 1⟩ 49 = some false := by
   decide +kernel
 
-/-- Ränder: am Tag des Ereignisses rechtzeitig, vor 2000 `offen`; Auflage am 21. Tag; im Frühjahr 2020 reicht das `offen` bis zum
-    Neubeginn am 1. Mai samt Dauer (Freitag, 12. Juni bzw. 29. Mai 2020). -/
+/-- Ränder: am Tag des Ereignisses rechtzeitig, vor 2000 `offen`; Auflage am 21. Tag; im Frühjahr 2020 reicht das `offen` beim
+    Verlangen bis 12. Juni, bei der Entscheidung bis 22. Juni 2020 (40 Tage und Verlängerung um 28 Tage). -/
 theorem frist_raender_stmk :
     verlangenRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 1, 4⟩ = .ja ∧ verlangenRechtzeitig ⟨1999, 12, 31⟩ ⟨2000, 1, 5⟩ = .offen ∧
     verlangenRechtzeitig ⟨2000, 1, 3⟩ ⟨2000, 1, 4⟩ = .ja ∧ entscheidungRechtzeitig ⟨1999, 12, 31⟩ ⟨2000, 1, 5⟩ = .offen ∧
     entscheidungRechtzeitig ⟨2000, 1, 3⟩ ⟨2000, 1, 3⟩ = .ja ∧
     auflageRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 1, 25⟩ = .ja ∧ auflageRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 1, 26⟩ = .nein ∧
     verlangenRechtzeitig ⟨2020, 3, 16⟩ ⟨2020, 6, 12⟩ = .offen ∧ verlangenRechtzeitig ⟨2020, 3, 16⟩ ⟨2020, 6, 13⟩ = .nein ∧
-    entscheidungRechtzeitig ⟨2020, 3, 16⟩ ⟨2020, 5, 29⟩ = .offen ∧ entscheidungRechtzeitig ⟨2020, 3, 16⟩ ⟨2020, 5, 30⟩ = .nein ∧
+    entscheidungRechtzeitig ⟨2020, 3, 16⟩ ⟨2020, 6, 22⟩ = .offen ∧ entscheidungRechtzeitig ⟨2020, 3, 16⟩ ⟨2020, 6, 23⟩ = .nein ∧
     auflageRechtzeitig ⟨2027, 1, 5⟩ ⟨2027, 1, 26⟩ = .ja ∧ auflageRechtzeitig ⟨2027, 1, 5⟩ ⟨2027, 1, 27⟩ = .nein ∧
     entscheidungRechtzeitig ⟨2020, 4, 15⟩ ⟨2020, 6, 8⟩ = .offen ∧ auflageRechtzeitig ⟨2020, 4, 15⟩ ⟨2020, 5, 27⟩ = .offen := by
   decide +kernel

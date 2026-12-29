@@ -32,7 +32,7 @@ Erfassungsstichtag 1. Jänner 2015; davor `none`. § 8 Abs 2 ist seit 2015 gleic
 `genehmigung` gibt für eine Vorlage davor `none`. Gelesen: §§ 15 und 16.
 
 **Frühjahr 2020** (COVID-19-VwBG, BGBl. I Nr. 16/2020, `NOR40222502`, `NOR40222503`): Ob die acht Wochen der Behörde eine
-Entscheidungsfrist sind (§ 2 Abs 1 Z 2: um sechs Wochen verlängert) oder eine Frist in einem anhängigen Verfahren (§ 1 Abs 1: am
+Entscheidungsfrist sind (§ 2 Abs 1 Z 2: 22. März bis 30. April nicht eingerechnet, dazu sechs Wochen) oder eine Frist in einem anhängigen Verfahren (§ 1 Abs 1: am
 1. Mai 2020 neu), ist offen: Berührt die Frist den 22. März bis 30. April 2020, gibt das Modell nach dem rechnerischen Ende bis zum
 spätesten so verlängerten Ende `offen`.
 
@@ -196,13 +196,13 @@ example : genehmigung false ⟨2027, 1, 2⟩ none ⟨2027, 2, 27⟩ = some .schw
     ∧ genehmigung false ⟨2027, 1, 2⟩ (some ⟨2027, 3, 1⟩) ⟨2027, 3, 2⟩ = some .offen
     ∧ genehmigung false ⟨2027, 1, 2⟩ (some ⟨2027, 3, 2⟩) ⟨2027, 3, 3⟩ = some .genehmigt := by decide +kernel
 
-/-- Frühjahr 2020: Vorlage am 2. März 2020, rechnerisches Ende 27. April. Bis zum spätesten verlängerten Ende (26. Juni, Neubeginn am
-    1. Mai) ist offen, danach genehmigt; vor dem Ende schwebend. -/
+/-- Frühjahr 2020: Vorlage am 2. März 2020, rechnerisches Ende 27. April. Bis zum spätesten verlängerten Ende (20. Juli, nach § 2 Abs 1
+    Z 2) ist offen, danach genehmigt; vor dem Ende schwebend. -/
 theorem genehmigung_2020 :
     genehmigung false ⟨2020, 3, 2⟩ none ⟨2020, 4, 27⟩ = some .schwebend ∧
     genehmigung false ⟨2020, 3, 2⟩ none ⟨2020, 4, 28⟩ = some .offen ∧
-    genehmigung false ⟨2020, 3, 2⟩ none ⟨2020, 6, 26⟩ = some .offen ∧
-    genehmigung false ⟨2020, 3, 2⟩ none ⟨2020, 6, 27⟩ = some .genehmigt := by decide +kernel
+    genehmigung false ⟨2020, 3, 2⟩ none ⟨2020, 7, 20⟩ = some .offen ∧
+    genehmigung false ⟨2020, 3, 2⟩ none ⟨2020, 7, 21⟩ = some .genehmigt := by decide +kernel
 
 /-! ## Musikschulplan (§ 10) -/
 

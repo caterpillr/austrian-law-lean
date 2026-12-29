@@ -48,7 +48,8 @@ VGW-001/009/15465/2019/E zum Eigenblut, § 6 Abs 1; BVwG W217 2298757-1 zum GTel
 Einrichtungen gilt seit 1. August 2019 (§ 29 Abs 8); die Fassung davor seit 31. Dezember 2004, ältere sind nicht gelesen.
 § 11a gilt seit 22. Jänner 2010 (§ 29 Abs 6, drei Monate nach der Kundmachung). Funktionen mit Stichtag geben davor `none`.
 
-**Frühjahr 2020:** § 2 Abs 1 Z 2 COVID-19-VwBG (BGBl. I Nr. 16/2020) verlängerte Entscheidungsfristen um höchstens sechs Wochen. Berührt das
+**Frühjahr 2020:** § 2 Abs 1 Z 2 COVID-19-VwBG (BGBl. I Nr. 16/2020) rechnete den 22. März bis 30. April 2020 nicht in Entscheidungsfristen ein und
+verlängerte sie außerdem um höchstens sechs Wochen. Berührt das
 Jahr des § 14 Abs 6 die Zeit vom 22. März bis 30. April 2020, ist ein sonst verspäteter Bescheid bis zu diesem Ende `offen` (`bescheid_2020`).
 
 ## Befunde
@@ -289,12 +290,12 @@ theorem bescheid_feiertag :
     bescheidRechtzeitig ⟨2025, 12, 24⟩ false ⟨2026, 12, 28⟩ = some .offen ∧
     bescheidRechtzeitig ⟨2025, 12, 24⟩ false ⟨2026, 12, 29⟩ = some .nein := by decide +kernel
 
-/-- Antrag vom 23. April 2019: Das Jahr endet am 23. April 2020 und berührt das Frühjahr 2020; bis zum 4. Juni 2020 ist offen, ob der Bescheid
+/-- Antrag vom 23. April 2019: Das Jahr endet am 23. April 2020 und berührt das Frühjahr 2020; bis zum 14. Juli 2020 ist offen, ob der Bescheid
 rechtzeitig ist, danach ist er verspätet. Das Jahr ab dem 4. Mai 2020 ist nicht berührt. -/
 theorem bescheid_2020 :
     bescheidRechtzeitig ⟨2019, 4, 23⟩ false ⟨2020, 4, 23⟩ = some .ja ∧
-    bescheidRechtzeitig ⟨2019, 4, 23⟩ false ⟨2020, 6, 4⟩ = some .offen ∧
-    bescheidRechtzeitig ⟨2019, 4, 23⟩ false ⟨2020, 6, 5⟩ = some .nein ∧
+    bescheidRechtzeitig ⟨2019, 4, 23⟩ false ⟨2020, 7, 14⟩ = some .offen ∧
+    bescheidRechtzeitig ⟨2019, 4, 23⟩ false ⟨2020, 7, 15⟩ = some .nein ∧
     bescheidRechtzeitig ⟨2020, 5, 4⟩ false ⟨2021, 5, 5⟩ = some .nein := by decide +kernel
 
 /-- § 28: Der übergeleitete Antrag von 1998 beginnt 1999 neu; ein anderer Antrag von 1998 hat keine Frist im Modell. -/

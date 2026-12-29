@@ -60,7 +60,7 @@ Abgefragt am 25. Dezember 2026: `ris.py judikatur --suchworte "Tanzschulgesetz S
 * *Fristen:* Die Fristen der §§ 9 Abs 5, 14 und 16 sind über `Grundlagen.Fristende` und `Datum` gerechnet; ob ein Ende am Samstag, Sonntag oder
   Feiertag verschoben wird, ist offen (§ 903 ABGB oder § 33 Abs 2 AVG; der Text sagt nichts).
 * *Frühjahr 2020:* Ob das COVID-19-VwBG (BGBl. I Nr. 16/2020) solche Anzeigen erfasst, ist offen. Berührt die Frist die Zeit vom 22. März bis
-  30. April 2020, ist eine sonst verspätete Anzeige bis zu dem nach § 2 Abs 1 Z 2 um höchstens sechs Wochen verlängerten Ende `offen` (`stmk_fristen_2020`).
+  30. April 2020, ist eine sonst verspätete Anzeige bis zu dem nach § 2 Abs 1 Z 2 verlängerten spätesten Ende `offen` (`stmk_fristen_2020`).
 * *Verjährung:* Für die Strafen gilt das VStG (§ 31: ein Jahr Verfolgungsverjährung, drei Jahre Strafbarkeitsverjährung); nicht modelliert.
 
 ## Nicht modelliert
@@ -351,12 +351,15 @@ theorem ruhendmeldung_grenze :
 10. Juni), Ruhen ab 10. März 2020 (Ende 31. März). Am Tag nach dem Ende `offen`, nach der Verlängerung verspätet bzw. beendet. -/
 theorem stmk_fristen_2020 :
     neubestellungRechtzeitig ⟨2020, 8, 1⟩ ⟨2020, 2, 10⟩ ⟨2020, 5, 12⟩ = some .offen ∧
-    neubestellungRechtzeitig ⟨2020, 8, 1⟩ ⟨2020, 2, 10⟩ ⟨2020, 6, 23⟩ = some .nein ∧
+    neubestellungRechtzeitig ⟨2020, 8, 1⟩ ⟨2020, 2, 10⟩ ⟨2020, 7, 31⟩ = some .offen ∧
+    neubestellungRechtzeitig ⟨2020, 8, 1⟩ ⟨2020, 2, 10⟩ ⟨2020, 8, 1⟩ = some .nein ∧
     berechtigungEndet ⟨2020, 8, 1⟩ ⟨2019, 12, 10⟩ ⟨2020, 6, 12⟩ none = some .offen ∧
     berechtigungEndet ⟨2020, 8, 1⟩ ⟨2019, 12, 10⟩ ⟨2020, 8, 1⟩ (some ⟨2020, 6, 12⟩) = some .offen ∧
-    berechtigungEndet ⟨2020, 8, 1⟩ ⟨2019, 12, 10⟩ ⟨2020, 8, 1⟩ none = some .ja ∧
+    berechtigungEndet ⟨2020, 10, 1⟩ ⟨2019, 12, 10⟩ ⟨2020, 8, 31⟩ none = some .offen ∧
+    berechtigungEndet ⟨2020, 10, 1⟩ ⟨2019, 12, 10⟩ ⟨2020, 9, 1⟩ none = some .ja ∧
     ruhendmeldungRechtzeitig ⟨2020, 8, 1⟩ ⟨2020, 3, 10⟩ ⟨2020, 4, 1⟩ = some .offen ∧
-    ruhendmeldungRechtzeitig ⟨2020, 8, 1⟩ ⟨2020, 3, 10⟩ ⟨2020, 4, 22⟩ = some .nein := by decide +kernel
+    ruhendmeldungRechtzeitig ⟨2020, 8, 1⟩ ⟨2020, 3, 10⟩ ⟨2020, 6, 2⟩ = some .offen ∧
+    ruhendmeldungRechtzeitig ⟨2020, 8, 1⟩ ⟨2020, 3, 10⟩ ⟨2020, 6, 3⟩ = some .nein := by decide +kernel
 
 /-! ## Endigung und Entziehung (§ 17) -/
 

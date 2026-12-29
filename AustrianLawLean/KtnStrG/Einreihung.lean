@@ -109,8 +109,8 @@ def bescheidInHoechstfrist (einlangen erlassen : Datum) : Option Wertung :=
   if Datum.lt einlangen ab2017 then none
   else
     let ende := Datum.plusMonate einlangen 6
-    -- Nichteinrechnung und Verlängerung um sechs Wochen zusammen; ob beides gilt, lässt das Modell offen (weiteste Spanne).
-    let spaet := Grundlagen.GrundverkehrFrist.verlaengertEntscheidung einlangen (Grundlagen.GrundverkehrFrist.verlaengertAntrag einlangen ende)
+    -- `verlaengertEntscheidung` zählt Nichteinrechnung und Verlängerung zusammen; ob beides gilt, lässt das Modell offen.
+    let spaet := Grundlagen.GrundverkehrFrist.verlaengertEntscheidung einlangen ende
     some (Grundlagen.GrundverkehrFrist.offenBis (rechtzeitigMitOderOhneVerschiebung ende erlassen)
       (Grundlagen.GrundverkehrFrist.beruehrt2020 einlangen ende) (Grundlagen.GrundverkehrFrist.endeMitOderOhne spaet) erlassen)
 

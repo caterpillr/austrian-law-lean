@@ -357,7 +357,7 @@ theorem wahltag_ausgeschlossen_bgld_abst : abstimmungstagZulaessig ⟨2027, 1, 1
 theorem gueltig_grenze_bgld_abst : gueltig .ja = true ∧ gueltig .beides = false := by decide +kernel
 
 /-- Ränder: am Tag des Ereignisses rechtzeitig, vor 2000 `offen`; § 7 Abs 1 ab dem 23. Dezember 2021; im Frühjahr 2020 reicht das
-    `offen` bis zum Neubeginn am 1. Mai samt Dauer (8. Mai bzw. 29. Mai 2020). -/
+    `offen` bei der Anfechtung bis 8. Mai, bei der Entscheidung bis 22. Juni 2020 (40 Tage und Verlängerung um 28 Tage). -/
 theorem frist_raender_bgld_abst :
     anfechtungRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 1, 4⟩ = .ja ∧ anfechtungRechtzeitig ⟨1999, 12, 31⟩ ⟨2000, 1, 5⟩ = .offen ∧
     anfechtungRechtzeitig ⟨2000, 1, 3⟩ ⟨2000, 1, 4⟩ = .ja ∧ entscheidungRechtzeitig ⟨1999, 12, 31⟩ ⟨2000, 1, 5⟩ = .offen ∧
@@ -365,7 +365,7 @@ theorem frist_raender_bgld_abst :
     anordnungRechtzeitigAb ⟨2021, 12, 22⟩ ⟨2027, 1, 4⟩ ⟨2027, 1, 18⟩ = none ∧
     anordnungRechtzeitigAb ⟨2021, 12, 23⟩ ⟨2027, 1, 4⟩ ⟨2027, 1, 18⟩ = some .ja ∧
     anfechtungRechtzeitig ⟨2020, 3, 16⟩ ⟨2020, 5, 8⟩ = .offen ∧ anfechtungRechtzeitig ⟨2020, 3, 16⟩ ⟨2020, 5, 9⟩ = .nein ∧
-    entscheidungRechtzeitig ⟨2020, 3, 16⟩ ⟨2020, 5, 29⟩ = .offen ∧ entscheidungRechtzeitig ⟨2020, 3, 16⟩ ⟨2020, 5, 30⟩ = .nein ∧
+    entscheidungRechtzeitig ⟨2020, 3, 16⟩ ⟨2020, 6, 22⟩ = .offen ∧ entscheidungRechtzeitig ⟨2020, 3, 16⟩ ⟨2020, 6, 23⟩ = .nein ∧
     anordnungRechtzeitig ⟨2027, 1, 5⟩ ⟨2027, 1, 19⟩ = .ja ∧ anordnungRechtzeitig ⟨2027, 1, 5⟩ ⟨2027, 1, 20⟩ = .nein ∧
     entscheidungRechtzeitig ⟨2020, 4, 15⟩ ⟨2020, 6, 8⟩ = .offen ∧ anordnungRechtzeitig ⟨2020, 4, 24⟩ ⟨2020, 5, 20⟩ = .offen := by
   decide +kernel
