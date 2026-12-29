@@ -1,0 +1,25 @@
+{
+  "land": "Wien",
+  "gesetzesnummer": "20000666",
+  "indizes": [
+    "50 Landwirtschaft (L)",
+    "50/20 Veterinärrecht, Tierhaltung, Tierzuchtförderung"
+  ],
+  "normen": [
+    {
+      "kurz": "Wr. TZG 2021",
+      "gesetzesnummer": "20000666",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LWI40015620",
+      "hash": "sha256:21af39b4861fa313456ce433f7b4cc6acfdb74fdd362c98434e517dcf5a9f14f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/WrTZG/Strafen.lean"
+      ],
+      "notiz": "Strafbestimmung; Fassung seit dem Tag in der Modulkopf-Zeile „Geltungsbeginn“"
+    }
+  ]
+}

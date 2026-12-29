@@ -1066,6 +1066,9 @@
 | [`BgldVergRSG/Gebuehren.lean`](AustrianLawLean/BgldVergRSG/Gebuehren.lean) | §§ 21 bis 23 Bgld. VergRSG: Gebühr, Rückerstattung der Hälfte, Ersatz, Mutwillensstrafe | `bgld_rueckzug_nach_klaglosstellung` |
 | [`BgldVergRSG/Nachpruefung.lean`](AustrianLawLean/BgldVergRSG/Nachpruefung.lean) | § 4 Abs 1 bis 3 und § 20 Abs 1 Bgld. VergRSG: Nachprüfungsfristen, Kenntnis-Beginn, Entscheidungsfrist sechs Wochen | `bgld_kenntnis_offen` |
 | [`BgldVolksabstG/Abstimmung.lean`](AustrianLawLean/BgldVolksabstG/Abstimmung.lean) | §§ 1, 4, 6, 7 Abs 1 bis 3, 8, 9, 12, 15, 16, 21, 22, 24 Bgld VolksabstG, keine Rechtssätze | `spannung_beispiel`, `gleichstand_nein`, `entscheidung_grenze_bgld_abst` |
+| [`BgldWettGebG/Gebuehren.lean`](AustrianLawLean/BgldWettGebG/Gebuehren.lean) | §§ 3 bis 5, Anlage 1 Bgld. Wettgebührengesetz | `anmerkung3_eingehalten`, `verteilungsregel_verletzt` |
+| [`BgldWettGebG/Sorgfalt.lean`](AustrianLawLean/BgldWettGebG/Sorgfalt.lean) | §§ 2a, 2b, 2e, 2g, 9, 10 Bgld. Gesetz 20000338 | `ausweis_auch_sorgfalt` |
+| [`BgldWettGebG/Strafen.lean`](AustrianLawLean/BgldWettGebG/Strafen.lean) | § 11 Bgld. Gesetz 20000338 | `bgld_lesarten_gleich_gdw` |
 | [`BgldWFG/Foerderungswerber.lean`](AustrianLawLean/BgldWFG/Foerderungswerber.lean) | §§ 3 Z 10, 13, 14, 18 Bgld. WFG 2018 | `fuenf_jahre_einkuenfte_genuegen`, `beispiel_interessensgemeinschaft_offen` |
 | [`BgldWFG/Grundsaetze.lean`](AustrianLawLean/BgldWFG/Grundsaetze.lean) | § 4 Abs 1 Z 1, 5, 6 Bgld. WFG 2018 | `eigenmittel_grenze`, `darlehen_grenze` |
 | [`BgldWFG/Rueckforderung.lean`](AustrianLawLean/BgldWFG/Rueckforderung.lean) | §§ 6, 17 Abs 5 und 6, 19, 24 Abs 4 Bgld. WFG 2018 | `ohne_mahnung_kein_grund`, `altrecht_1954_ungeregelt`, `tilgung_gesperrt_in_kuendigungsfrist` |
@@ -3072,6 +3075,9 @@
 | [`KOVG/Witwenrente.lean`](AustrianLawLean/KOVG/Witwenrente.lean) | §§ 34 bis 38 KOVG, VwGH 91/09/0178, 90/09/0083 | `lebensgefaehrtin_nie`, `kind_hebt_jahresfrist`, `abfertigung_fuenfunddreissig` |
 | [`KOVG/Zusatzrente.lean`](AustrianLawLean/KOVG/Zusatzrente.lean) | §§ 12, 13, 14, 16, 17 KOVG | `zusatzrente_differenz`, `familienzulage_2026`, `kind_alter` |
 | [`Krankenanstalten/Vergleich.lean`](AustrianLawLean/Krankenanstalten/Vergleich.lean) | § 74 StKAG, § 52 Oö. KAG 1997, § 62 SKAG, § 41a Tir KAG (Vergleich 2026) | `ooe_le_tirol`, `stmk_teurer_als_ooe` |
+| [`KrntTBWG/Bewilligung.lean`](AustrianLawLean/KrntTBWG/Bewilligung.lean) | §§ 1, 3, 5 K-TBWG | `lesart_bank_grenze` |
+| [`KrntTBWG/Strafen.lean`](AustrianLawLean/KrntTBWG/Strafen.lean) | §§ 12, 12e K-TBWG | `lesarten_schwer_verschieden` |
+| [`KrntTBWG/Wettschutz.lean`](AustrianLawLean/KrntTBWG/Wettschutz.lean) | §§ 9a, 9b, 9c, 10, 10a K-TBWG | `ohne_verlangen_keine_aufhebung` |
 | [`KryptowaehrungsVO/Anschaffungskosten.lean`](AustrianLawLean/KryptowaehrungsVO/Anschaffungskosten.lean) | §§ 1 bis 7 KryptowährungsVO, § 27a Abs 4 Z 3a EStG | `verkauf_erhaelt_kosten`, `verkauf_alles_verbraucht_alles`, `beispiel_durchschnitt` |
 | [`KSchG/Angeld.lean`](AustrianLawLean/KSchG/Angeld.lean) | § 7 KSchG, §§ 908, 909, 1336 ABGB, OGH RS0118732, RS0120185, RS0125848, RS0127531 | `erwiesen_nie_ueber_vereinbart`, `ganz_erlassen_moeglich`, `massstab_reugeld_werkvertrag`, `reurecht_unternehmer_keine_analogie` |
 | [`KSchG/Anmerkungsartikel.lean`](AustrianLawLean/KSchG/Anmerkungsartikel.lean) | Anmerkungsartikel des KSchG (Umsetzungshinweise, Art. 5 § 2 Widerspruchsregel, Art. 10 § 2, Anlage 1) | `ausschluss_braucht_erfassung`, `ausschluss_braucht_widerspruch`, `ausschluss_beispiele` |
@@ -3256,6 +3262,7 @@
 | [`KtnWBFG/Rueckzahlung.lean`](AustrianLawLean/KtnWBFG/Rueckzahlung.lean) | §§ 31, 32, 46 K-WBFG 2017 | `nachlass`, `beihilfe_frisst_nachlass`, `loeschung` |
 | [`KtnWBFG/Sanierung.lean`](AustrianLawLean/KtnWBFG/Sanierung.lean) | §§ 25 bis 29 K-WBFG 2017 (Sanierungsförderung) | `alter_ausnahmen`, `flaeche_200_bis_2022`, `beratung_bis_2019` |
 | [`KtnWBFG/Vergabe.lean`](AustrianLawLean/KtnWBFG/Vergabe.lean) | § 20 K-WBFG 2017 (Übertragung und Vermietung geförderter Wohnungen) | `miete_ohne_toleranz`, `ausnahme_nie_bedarf` |
+| [`KTZG/Strafen.lean`](AustrianLawLean/KTZG/Strafen.lean) | § 19 K-TZG 2020 (Strafrahmen, Behörde, Verfall) | `strafparagraph` |
 | [`LAG/Abfertigung.lean`](AustrianLawLean/LAG/Abfertigung.lean) | § 111 LAG (Abfertigung alt), § 95 LAG in beiden Fassungen (bis 31. 12. 2027, ab 1. 1. 2028, BGBl. I Nr. 88/2026), OGH RS0028953 (Vorgänger) | `prozent_monoton`, `anspruch_ausgaenge`, `faellig_plus_raten`, `fassung_2028_mehr`, `verfuegungsfrist_grenzen`, `verfuegungMoeglichW`, `verfuegungMoeglichW_offen_gdw` |
 | [`LAG/Arbeitszeit.lean`](AustrianLawLean/LAG/Arbeitszeit.lean) | §§ 153, 155, 159, 160 LAG (Normalarbeitszeit, Überstunden, Höchstgrenzen), Rechtsnatur des LAG (Art 11 und 12 B-VG, § 430 LAG, OGH RS0133121) | `grenzen_regel`, `ueberstunden_ist_maximum`, `keine_ueberstunden_in_den_grenzen`, `hoechstgrenzen_grenzen`, `regel_verstoss_hat_ursache` |
 | [`LAG/Dienstwohnung.lean`](AustrianLawLean/LAG/Dienstwohnung.lean) | §§ 20, 21, 55 LAG (Dienstwohnung, Räumungsfristen, Vereinbarungen im Schutzzeitraum) | `raeumung_grenzen`, `raeumung_tod`, `aufschub_grenzen`, `vereinbarung_55_grenzen` |
@@ -3633,11 +3640,15 @@
 | [`NOeStrG/Kosten.lean`](AustrianLawLean/NOeStrG/Kosten.lean) | §§ 15 bis 17 NÖ Straßengesetz 1999 (Grunderwerb in Ortsbereichen, Mehrkosten durch Unternehmen, Beitragsgemeinschaft) | `bestand_braucht_steigerung`, `gleichstand_waehlt_nicht` |
 | [`NOeStrG/Sondernutzung.lean`](AustrianLawLean/NOeStrG/Sondernutzung.lean) | §§ 5 Abs 3, 18 NÖ Straßengesetz 1999 (Sondernutzung, Hauszufahrt, Auflassung) | `hauszufahrt_braucht_beides`, `auflassung_eine_genuegt` |
 | [`NOeStrG/Wiederherstellung.lean`](AustrianLawLean/NOeStrG/Wiederherstellung.lean) | §§ 11a Abs 4, 5, 7 und 13b Abs 4, 5 NÖ Straßengesetz 1999 (Wiederherstellung, Veräußerungsverbot, Beseitigung, keine Ersitzung) | `verzicht_genuegt`, `nichtig_ohne_verzicht` |
+| [`NOeTZG/Strafen.lean`](AustrianLawLean/NOeTZG/Strafen.lean) | § 22 NÖ TZG 2020 (Strafrahmen, Ersatzfreiheitsstrafe, Subsidiarität) | `strafparagraph` |
 | [`NOeVAG/Anzeige.lean`](AustrianLawLean/NOeVAG/Anzeige.lean) | §§ 4, 12, 14 NÖ Veranstaltungsgesetz | `zustaendigkeit`, `gemeinde_tageszahl_grenze`, `anmeldung_am_samstag`, `ueber_3000_nicht_gemeinde` |
 | [`NOeVAG/Betrieb.lean`](AustrianLawLean/NOeVAG/Betrieb.lean) | §§ 3, 5, 9, 10, 11, 14, 15, 19 NÖ Veranstaltungsgesetz | `ankuendigungAm`, `staetteBehoerde`, `raeumungErlaubt`, `strafnorm` |
 | [`NOeVAG/Geltung.lean`](AustrianLawLean/NOeVAG/Geltung.lean) | §§ 1, 2, 13 NÖ Veranstaltungsgesetz | `ausnahme`, `verboten`, `filmbesuch`, `begleitung_grenze_14` |
 | [`NOeVAG/Verfahren.lean`](AustrianLawLean/NOeVAG/Verfahren.lean) | §§ 3, 7, 8, 8a, 10, 12 NÖ Veranstaltungsgesetz | `unterbrechungspflicht`, `untersagungZulaessig`, `verlaesslich7`, `staetteBewilligungsfrei` |
 | [`NOeVKG/Karenzurlaub.lean`](AustrianLawLean/NOeVKG/Karenzurlaub.lean) | §§ 2, 3, 4, 5 Abs 1, 6, 7, 10 NÖ VKUG (Vater-Karenzurlaub), keine Entscheidung | `frueheste_karenz_beispiele`, `dauer_grenze_zwei_monate`, `aufschub_frist_beispiele` |
+| [`NOeWettG/Strafen.lean`](AustrianLawLean/NOeWettG/Strafen.lean) | § 28 NÖ Wettgesetz | `schwer_hoeher_gdw` |
+| [`NOeWettG/Wettschutz.lean`](AustrianLawLean/NOeWettG/Wettschutz.lean) | §§ 4, 5, 8, 13, 15, 31 NÖ Wettgesetz | `ohne_karte_unter_hoechsteinsatz` |
+| [`NOeWettG/Wettterminalabgabe.lean`](AustrianLawLean/NOeWettG/Wettterminalabgabe.lean) | §§ 21 bis 23, 30 NÖ Wettgesetz | `monatsAbgabe_voll`, `monatsAbgabe_le` |
 | [`NOeWLAG/Anschlusszwang.lean`](AustrianLawLean/NOeWLAG/Anschlusszwang.lean) | §§ 1, 2 NÖ WLAG | `grenze_50m_zwang`, `feststehend_schlaegt_offen_noeAnschluss` |
 | [`NOeWLAG/Strafen.lean`](AustrianLawLean/NOeWLAG/Strafen.lean) | § 12 NÖ WLAG | `nur_z3_niedrigste_stufe` |
 | [`NOeWLAG/WCSpuelung.lean`](AustrianLawLean/NOeWLAG/WCSpuelung.lean) | §§ 2a, 13 Abs 4 NÖ WLAG | `voraussetzungen`, `uebergang_abgelaufen` |
@@ -3810,6 +3821,7 @@
 | [`OoeTanzG/Betrieb.lean`](AustrianLawLean/OoeTanzG/Betrieb.lean) | §§ 2, 3, 4, 6, 8, 9, 10, 11, 13, 14 Oö. Tanzschulgesetz 2010 | `standort_nur_mitteilung`, `ooe_fortsetzung_grenze`, `ooe_tanz_bescheinigung_grenze`, `ooe_strafrahmen_werte` |
 | [`OoeTanzG/Bewilligung.lean`](AustrianLawLean/OoeTanzG/Bewilligung.lean) | §§ 3, 4, 7 Oö. Tanzschulgesetz 2010 (§ 10 zitiert) | `ooe_berechtigung_grenze`, `ooe_berechtigt_gdw`, `ausschlussNachSatz1`, `nicht_in_auskunft_nie_ausschluss` |
 | [`OoeTourismusG/Campieren.lean`](AustrianLawLean/OoeTourismusG/Campieren.lean) | Campieren: Verordnung der Gemeinde, Duldung ohne Gewinnabsicht (§ 76 Oö. TourismusG) | `ooe_duldung` |
+| [`OoeTZG/Strafen.lean`](AustrianLawLean/OoeTZG/Strafen.lean) | § 20 Oö. TZG 2019 (Strafrahmen, Behörde) | `strafparagraph` |
 | [`OoeWBFG/Beihilfe.lean`](AustrianLawLean/OoeWBFG/Beihilfe.lean) | §§ 23 bis 25, 27 Abs 1 und 2 Oö. WBFG 1993 | `aenderung_pflicht_seit_2021`, `ohne_einkommen_unzulaessig`, `hoehe_nie_ueber_anrechenbar` |
 | [`OoeWBFG/FoerderbarePerson.lean`](AustrianLawLean/OoeWBFG/FoerderbarePerson.lean) | § 2 Z 12 und 13, § 6 Abs 9 bis 14 Oö. WBFG 1993 | `gleichbehandelt_ohne_nachweise`, `ausnahmen_nicht_fuer_hauptwohnsitz` |
 | [`OoeWBFG/Foerderungswerber.lean`](AustrianLawLean/OoeWBFG/Foerderungswerber.lean) | § 7 Abs 1, 1a Oö. WBFG 1993 | `ergebnis_nie_ja`, `verwandter_eigentumserwerb_ohne_grenze` |
@@ -4228,6 +4240,7 @@
 | [`SKAG/Gebuehren.lean`](AustrianLawLean/SKAG/Gebuehren.lean) | §§ 65 bis 67 SKAG (wer zahlt, Gebührenrechnung, Verzugszinsen, Vollstreckung) | `verzugszinsen_grenze_sbg` |
 | [`SKAG/Kostenbeitrag.lean`](AustrianLawLean/SKAG/Kostenbeitrag.lean) | § 62 SKAG (Kostenbeitrag je Verpflegstag, verringert bei geringem Einkommen) | `verringert_unter_voll` |
 | [`SKAG/Patient.lean`](AustrianLawLean/SKAG/Patient.lean) | §§ 35, 55 bis 57 SKAG (Aufbewahrung, Begleitperson, Entlassung, Obduktion) | `verstoss_unabweisbar_bleibt` |
+| [`SlbgTZG/Strafen.lean`](AustrianLawLean/SlbgTZG/Strafen.lean) | § 25 Sbg. TZG 2021 (Strafrahmen, Ersatzfreiheitsstrafe, Versuch) | `strafparagraph` |
 | [`SMG/Anzeigepflicht.lean`](AustrianLawLean/SMG/Anzeigepflicht.lean) | § 14 SMG (Anzeigepflicht der Gesundheitsbehörde) | `smgOhneVerweigerungKeineAnzeige`, `smgUntersuchungVerweigert`, `smgStellungnahmeStatt`, `smgSubstitutionsmeldungSchuetzt` |
 | [`SMG/Aufschub.lean`](AustrianLawLean/SMG/Aufschub.lean) | § 39 SMG, OGH RS0132035, RS0133637 | `smg39Dauer`, `smg39AntragUebernahme`, `smg39Gefaehrlichkeit`, `smg39WiderrufBrauchtGebotenheit` |
 | [`SMG/Auskunft.lean`](AustrianLawLean/SMG/Auskunft.lean) | § 42 SMG, § 6 TilgG | `smg42Grenze` |
@@ -4939,6 +4952,7 @@
 | [`TiermehlG/Geltung.lean`](AustrianLawLean/TiermehlG/Geltung.lean) | Tiermehl-Gesetz § 9 Abs 1 und 2, Anpassungsverordnungen 2002 § 2 und 2004 Art 2 (Stichtage), Fassungen | `stand_grenze_2002`, `stand_grenze_2004` |
 | [`TiermehlG/Strafen.lean`](AustrianLawLean/TiermehlG/Strafen.lean) | § 8 Tiermehl-Gesetz (Strafrahmen 4 360 € und 7 270 €, gerichtlich strafbare Taten) | `tiermehl_hoechstbetrag_beispiele`, `strafe_grenze_2002` |
 | [`TiermehlG/Verfuetterung.lean`](AustrianLawLean/TiermehlG/Verfuetterung.lean) | § 2 Abs 1, § 3 Abs 1 und 2 Tiermehl-Gesetz (Verbot der Verfütterung, Ausnahmen Z 1 bis 5), Anpassungen 2002 und 2004 | `verboten_ohne_ausnahme`, `wiederkaeuer_schliesst_fischmehl_aus`, `beispiel_schwein_fischmehl_erfuellt` |
+| [`Tierzucht/Vergleich.lean`](AustrianLawLean/Tierzucht/Vergleich.lean) | § 19 K-TZG 2020, § 22 NÖ TZG 2020, § 20 Oö. TZG 2019, § 25 Sbg. TZG 2021, § 19 Tir. TZG 2019, § 26 Vlbg. TZG, § 19 Wr. TZG 2021 (Vergleich der Strafrahmen) | `geldstrafe_iff`, `ersatzfreiheit_iff`, `versuch_erfasst_iff` |
 | [`TilgG/Anschluss.lean`](AustrianLawLean/TilgG/Anschluss.lean) | § 1 TilgG 1972 mit § 13 GewO und § 8 WaffG, VwGH Ra 2021/21/0071, Ra 2020/04/0083 | `getilgt_schliesst_nicht_aus`, `gewerbeausschluss_endet_nach_fuenf_jahren`, `getilgt_ohne_waffenrechtliche_wirkung` |
 | [`TilgG/Auskunft.lean`](AustrianLawLean/TilgG/Auskunft.lean) | §§ 1, 6 TilgG 1972, §§ 9, 10 StRegG, VwGH 96/01/0985 | `getilgt_nie_in_auskunft`, `waffenbehoerde_sieht_beschraenktes`, `alles_oder_nichts`, `besondere_bescheinigung_ignoriert_beschraenkung`, `lebenslang_nie_beschraenkt` |
 | [`TilgG/Tilgungsfrist.lean`](AustrianLawLean/TilgG/Tilgungsfrist.lean) | §§ 1 bis 5 TilgG 1972 | `zweite_verurteilung_verschiebt_tilgung`, `fristLange_ueber_einzel`, `kurze_verlaengern_nicht`, `untilgbar_blockiert_gruppe`, `getilgt_monoton` |
@@ -5043,6 +5057,7 @@
 | [`TirStrG/Enteignungsverfahren.lean`](AustrianLawLean/TirStrG/Enteignungsverfahren.lean) | §§ 61 bis 72 Tiroler Straßengesetz (Zulässigkeit, Bedarf, Restgrundstücke, Vergütung, Zahlungsfristen, Hinterlegung, Anmerkung) | `mittelbare_folgen_nicht`, `keine_verlaengerung_bei_verschulden`, `hypothek_braucht_zustimmung` |
 | [`TirStrG/Pflichten.lean`](AustrianLawLean/TirStrG/Pflichten.lean) | §§ 50 bis 58 Tiroler Straßengesetz (Gefahr im Verzug, Wasserableitung, Duldung und Vergütung, Unternehmensbeiträge, Maut- und Benutzungsgebühren, Vorarbeiten) | `schwer_strenger`, `senkung_bleibt_zulaessig`, `graeben_und_schutzanlagen_verguetet` |
 | [`TirStrG/Strafen.lean`](AustrianLawLean/TirStrG/Strafen.lean) | § 76 Tiroler Straßengesetz (Ableitung auf die Straße, Maut, Kennzeichnungen; bis 720 Euro; Haftung des Zulassungsbesitzers) | `haftung_nur_maut`, `hoechststrafe_einheitlich` |
+| [`TirTZG/Strafen.lean`](AustrianLawLean/TirTZG/Strafen.lean) | § 19 Tir. TZG 2019 (Strafrahmen, Behörde, Verfall) | `strafparagraph` |
 | [`TirVAG/Anmeldung.lean`](AustrianLawLean/TirVAG/Anmeldung.lean) | §§ 4, 6, 32 Tiroler Veranstaltungsgesetz 2003 | `schwelle_1000`, `anmeldefrist_vier_wochen`, `anmeldefrist_sechs_wochen` |
 | [`TirVAG/Begriffe.lean`](AustrianLawLean/TirVAG/Begriffe.lean) | §§ 2, 16 Abs 6, 33 Abs 8 Tiroler Veranstaltungsgesetz (Öffentlichkeit, Veranstalter, Automaten, Fahrdienst) | `zentrale_entscheidung_keiner`, `fahrdienst_altfall` |
 | [`TirVAG/Betriebsanlage.lean`](AustrianLawLean/TirVAG/Betriebsanlage.lean) | §§ 11 bis 15 Tiroler Veranstaltungsgesetz 2003 | `betrieb_beispiele`, `tirol_zwei_jahre_grenzen`, `nachkontrolle_grenzen` |
@@ -5687,6 +5702,7 @@
 | [`VKG/Meldungen.lean`](AustrianLawLean/VKG/Meldungen.lean) | §§ 1a Abs 3, 2 Abs 5, 3 Abs 3 VKG | `vkg_mitteilungsfristen`, `fruehgeburt_beispiele`, `karenz_teilung_vater` |
 | [`VKrG/Verbraucherkredit.lean`](AustrianLawLean/VKrG/Verbraucherkredit.lean) | §§ 25, 28, 29 VKrG 2026, OGH RS0129532 (Analogie) | `ruecktritt_nach_frist`, `spaetere_info_verlaengert`, `hoechstfrist_gilt_immer`, `ruecktritt_ohne_belehrung_unbefristet`, `kuendigungsfrist_ueber_ein_monat_unwirksam`, `bis_10000_keine_entschaedigung`, `entschaedigung_hoechstens_ein_prozent` |
 | [`VKrG/Vertragsform.lean`](AustrianLawLean/VKrG/Vertragsform.lean) | § 20 Abs 1 VKrG 2026 (Kreditvertrag auf dauerhaftem Datenträger, ohne Folge für die Wirksamkeit) | `form_beruehrt_wirksamkeit_nicht` |
+| [`VlbgTZG/Strafen.lean`](AustrianLawLean/VlbgTZG/Strafen.lean) | § 26 Vlbg. TZG (Strafrahmen, Bezirkshauptmannschaft, Versuch) | `strafparagraph` |
 | [`VoBG/Einleitung.lean`](AustrianLawLean/VoBG/Einleitung.lean) | §§ 3, 5 Abs 4, 6, 18 VoBG 2018, § 3 WEviG, VfGH E714/2025, WIII1/2019 | `ausreichend_mono`, `schwelle_genau`, `stattgabe_braucht_alles`, `stellvertreter_ohne_nachweis_nicht_stattgegeben` |
 | [`VoBG/Eintragung.lean`](AustrianLawLean/VoBG/Eintragung.lean) | Art 41 Abs 2 B-VG, §§ 6 bis 9, 13, 14, 17 VoBG 2018, §§ 2, 3 WEviG, VfGH WIII1/2019, WIII1/2026 | `stimmberechtigt_iff`, `geburtstag_letzter_tag`, `vorliegt_mono`, `laender_alternative_ueberfluessig`, `rueckerstattung_fuenffach` |
 | [`VOEG/Anspruch.lean`](AustrianLawLean/VOEG/Anspruch.lean) | § 4 Abs 1 bis 5 VOEG | `bestritten_genuegt`, `abs3_risiko_inland`, `abs4_unbekannt`, `kein_fall_nach_abs1_ohne_ziffer` |
@@ -6044,6 +6060,7 @@
 | [`WrTHG/Pruefung.lean`](AustrianLawLean/WrTHG/Pruefung.lean) | §§ 1, 2, 5, 6a Wiener Hundeführscheinverordnung (Theorie mit 80 %, drei Module, Modul III beim verpflichtenden Hundeführschein) | `theorie_gdw_fehler`, `theorie_grenze_30`, `modul3_radfahrer_offen` |
 | [`WrTHG/Sachkunde.lean`](AustrianLawLean/WrTHG/Sachkunde.lean) | § 5 Abs 12, 13 Wiener Tierhaltegesetz | `wr_sachkunde_vor_anschaffung` |
 | [`WrTHG/Strafen.lean`](AustrianLawLean/WrTHG/Strafen.lean) | § 13 Wiener Tierhaltegesetz | `mindest_nie_ueber_hoechst`, `hundefuehrschein_mindeststrafe`, `maulkorb_bissig_mindeststrafe_hoeher`, `organstrafverfuegung_nur_leichte` |
+| [`WrTZG/Strafen.lean`](AustrianLawLean/WrTZG/Strafen.lean) | § 19 Wr. TZG 2021 (Strafrahmen, Magistrat, Versuch) | `strafparagraph` |
 | [`WrVbegG/Antrag.lean`](AustrianLawLean/WrVbegG/Antrag.lean) | §§ 3, 4, 5, 7, 8 WVBegG (Antrag, Bestätigung, Einstellung) | `antrag_grenzen_wvbegg`, `eintragung_nachgeholt`, `bestaetigung_grenzen`, `einstellung_gdw_wvbegg` |
 | [`WrVbegG/Volksbegehren.lean`](AustrianLawLean/WrVbegG/Volksbegehren.lean) | §§ 3, 6, 10, 11, 12 WVBegG, § 131b Abs 1 WStV | `bevollmaechtigte_grenze`, `jahresfrist_grenze`, `jahrestag_am_sonntag_offen`, `jahresfrist_schaltjahr`, `pruefung_grenze`, `mindestanzahl_beispiel`, `wien_geltung_grenze` |
 | [`WrVG/Anmeldung.lean`](AustrianLawLean/WrVG/Anmeldung.lean) | §§ 1 bis 5 Wr. VG, VwGH Ra 2026/02/0041, Ra 2023/02/0015 | `anmeldepflichtW`, `anzeigepflichtW`, `anmeldepflicht_feststehend_schlaegt_offen` |

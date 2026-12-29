@@ -1,0 +1,24 @@
+{
+  "land": "Oberösterreich",
+  "gesetzesnummer": "20001053",
+  "indizes": [
+    "74 Pflanzen- und Tierzucht"
+  ],
+  "normen": [
+    {
+      "kurz": "Oö. TZG 2019",
+      "gesetzesnummer": "20001053",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "LOO40020637",
+      "hash": "sha256:a0736f2b783a9036607b8e1492bf9299e0e0876c558544d191c5887d83f1c7f4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/OoeTZG/Strafen.lean"
+      ],
+      "notiz": "Strafbestimmung; Fassung seit dem Tag in der Modulkopf-Zeile „Geltungsbeginn“"
+    }
+  ]
+}
