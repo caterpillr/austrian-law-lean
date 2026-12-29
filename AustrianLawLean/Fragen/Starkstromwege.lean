@@ -1,0 +1,113 @@
+import AustrianLawLean.StWG.Geltung
+import AustrianLawLean.StWG.Vorarbeiten
+import AustrianLawLean.StWG.Erloeschen
+import AustrianLawLean.StWG.Leitungsrecht
+import AustrianLawLean.StWG.Enteignung
+import AustrianLawLean.StWG.Strafen
+
+/-!
+# Fragen: Stromleitungen (Starkstromwegegesetze)
+
+Beispielfragen an die Module unter `StWG`. Die Antworten gelten im Modell (Fassungen in `StWG.Gesetze`; Kärnten,
+Niederösterreich, Salzburg und Tirol sind nicht modelliert).
+Keine Rechtsauskunft. Siehe README.
+-/
+
+namespace AustrianLawLean.Fragen.Starkstromwege
+
+open AustrianLawLean.StWG AustrianLawLean.Grundlagen AustrianLawLean.Grundlagen.Wertung
+
+/-- **Frage:** Eine Freileitung mit 30 000 Volt soll von Wien nach Niederösterreich führen. Gilt das Wiener
+    Starkstromwegegesetz?
+    **Antwort:** Nein. Die Leitung erstreckt sich auf zwei Länder, also gilt das Starkstromwegegesetz 1968 des Bundes. -/
+theorem frage_grenze_wien : anwendung beispielUeberGrenze = some (.gesetz .bund) := by decide
+
+/-- **Frage:** Braucht in der Steiermark eine Freileitung mit 1 001 Volt eine Bewilligung, wenn keine Zwangsrechte
+    gebraucht werden und sie weder Eigenkraftanlage noch Anbindung eines Kabels ist?
+    **Antwort:** Ja. Von der Bewilligung ausgenommen sind Freileitungen nur bis 1 000 Volt (§ 3 Abs 2 Stmk). -/
+theorem frage_stmk_freileitung :
+    vonBewilligungAusgenommen .stmk ⟨2026, 3, 2⟩ { beispielKabel with volt := 1001, freileitung := true } = some false ∧
+      vonBewilligungAusgenommen .stmk ⟨2026, 3, 2⟩ { beispielKabel with volt := 1000, freileitung := true } = some true := by
+  decide
+
+/-- **Frage:** In Oberösterreich sollen Vorarbeiten auf fremden Grundstücken am 10. März 2026 beginnen; die Gemeinde hat
+    die Bewilligung erst am 4. März angeschlagen. Ist das rechtzeitig?
+    **Antwort:** Nein. Die Kundmachung muss spätestens eine Woche vor der Aufnahme erfolgen (§ 5 Abs 3 Oö). -/
+theorem frage_ooe_anschlag : kundmachungRechtzeitig .ooe ⟨2026, 3, 2⟩ ⟨2026, 3, 4⟩ ⟨2026, 3, 10⟩ = some .nein := by
+  decide
+
+/-- **Frage:** In Vorarlberg wurde die Bewilligung für Vorarbeiten am 4. März 2026 veröffentlicht. Darf der Berechtigte am
+    18. März beginnen?
+    **Antwort:** Nein. Die Veröffentlichungsfrist beträgt zwei Wochen, begonnen werden darf erst nach ihrem Ablauf
+    (§ 5 Abs 6 Vbg), ab dem 19. März. Bei Bohrungen oder Ausästungen kommt die Verständigung des Eigentümers hinzu. -/
+theorem frage_vbg_vorarbeiten :
+    vbgBeginnZulaessig ⟨2026, 3, 4⟩ ⟨2026, 3, 4⟩ ⟨2026, 3, 18⟩ = some .nein ∧
+      vbgBeginnZulaessig ⟨2026, 3, 4⟩ ⟨2026, 3, 4⟩ ⟨2026, 3, 19⟩ = some .ja := by
+  decide
+
+/-- **Frage:** Im Burgenland ist die Baubewilligung am 10. Jänner 2024 rechtskräftig geworden, bis 1. März 2027 wurde
+    nicht gebaut und nicht um Verlängerung angesucht. Gilt die Bewilligung noch?
+    **Antwort:** Nein, sie ist erloschen: Mit dem Bau muss innerhalb von drei Jahren begonnen werden (§ 10 Abs 1 lit a
+    Bgld). Die Behörde hat das mit Bescheid festzustellen. -/
+theorem frage_bgld_erloschen :
+    fristStand .bgld .baubeginn beispielAnker ⟨2027, 3, 1⟩ none none = some .erloschen ∧
+      feststellungsbescheidVorgesehen .bgld = true := by
+  decide
+
+/-- **Frage:** Eine Vorarlberger Leitung steht seit 10. Jänner 2024 still, die Behörde hat nie festgestellt, ob das
+    begründet ist. Ist die Bewilligung am 12. Jänner 2027 erloschen?
+    **Antwort:** Ja, sofern keine Verlängerung erteilt wurde: In Vorarlberg genügt eine Unterbrechung von mehr als drei
+    Jahren (§ 10 Abs 1 lit e). Nach dem Bundesgesetz braucht es die Feststellung der Behörde. -/
+theorem frage_vbg_unterbrechung :
+    unterbrechungErloschen .vbg beispielAnker ⟨2027, 1, 12⟩ none .nein .nein = some .ja ∧
+      unterbrechungErloschen .bund beispielAnker ⟨2027, 1, 12⟩ none .nein .nein = some .nein := by
+  decide
+
+/-- **Frage:** Kann eine steirische Frist, die am 10. Jänner 2027 endet, um zwei Jahre verlängert werden?
+    **Antwort:** Offen. Die Behörde darf höchstens um ein Jahr verlängern (§ 9 Abs 3 Stmk); ein Bescheid, der darüber
+    hinausgeht, ist im Modell weder wirksam noch unwirksam. -/
+theorem frage_stmk_verlaengerung :
+    fristStand .stmk .baubeginn beispielAnker ⟨2027, 3, 1⟩ none
+      (some ⟨⟨2026, 12, 1⟩, .ja, some ⟨2029, 1, 10⟩⟩) = some .offen := by
+  decide
+
+/-- **Frage:** Muss ich in Wien ein Leitungsrecht auf meinem Grundstück dulden?
+    **Antwort:** Nein, ein Leitungsrecht gibt es nach dem Wiener Starkstromwegegesetz nicht. Möglich ist die Enteignung
+    (§ 10), wenn der dauernde Bestand der Anlage sie erfordert. -/
+theorem frage_wien_leitungsrecht : einraeumung .wien ⟨2026, 3, 2⟩ beispielAntrag = some .nichtGeregelt := by decide
+
+/-- **Frage:** Ich habe als Eigentümer in Vorarlberg eine Verständigung über eine Ausästung bekommen. Darf der
+    Leitungsberechtigte ohne vorherige Aufforderung an mich und ohne Monatsfrist selbst ausästen?
+    **Antwort:** Ja (§ 13 Abs 2 Vbg). Nach dem Bundesgesetz müsste er erst auffordern und einen Monat warten, außer bei
+    Gefahr im Verzug. -/
+theorem frage_vbg_ausaestung :
+    darfSelbstAusaesten .vbg ⟨2026, 3, 2⟩ none ⟨2026, 3, 5⟩ .nein true false = some .ja ∧
+      darfSelbstAusaesten .bund ⟨2026, 3, 2⟩ none ⟨2026, 3, 5⟩ .nein true false = some .nein := by
+  decide
+
+/-- **Frage:** Kann in Tirol nach diesen Modulen geprüft werden, ob eine Leitung, die nur in Tirol liegt, bewilligt
+    werden muss?
+    **Antwort:** Nein: Das Tiroler Gesetz ist nicht modelliert. -/
+theorem frage_tirol : anwendung { beispielUeberGrenze with laender := [.tirol] } = some (.nichtModelliert .tirol) := by
+  decide
+
+/-- **Frage:** Ab wann darf ein Enteignungsbescheid nach dem Bundesgesetz vollstreckt werden?
+    **Antwort:** Erst wenn die Entschädigung oder die vorläufige Sicherstellung an den Enteigneten ausbezahlt oder
+    gerichtlich hinterlegt ist (§ 20 lit d). -/
+theorem frage_vollstreckbar :
+    enteignungVollstreckbar .bund ⟨2026, 3, 2⟩ false = some .nein ∧
+      enteignungVollstreckbar .bund ⟨2026, 3, 2⟩ true = some .ja := by
+  decide
+
+/-- **Frage:** Darf man in Oberösterreich ohne Bewilligung bis zu 2 200 Euro Strafe für eine bewilligungspflichtige
+    Leitung bekommen?
+    **Antwort:** Ja (§ 23 Abs 1 Oö), oder Arrest bis zu sechs Wochen. -/
+theorem frage_ooe_strafe :
+    strafrahmen .ooe ⟨2026, 3, 2⟩ .ohneBewilligung false = some (.rahmen ⟨220000, some 6, false⟩) := by
+  decide
+
+/-- **Frage:** Wird in der Steiermark eine leicht fahrlässige Verletzung des § 3 bestraft?
+    **Antwort:** Nein: § 22 Abs 1 verlangt Vorsatz oder grobe Fahrlässigkeit. -/
+theorem frage_stmk_schuld : verschuldenReicht .stmk ⟨2026, 3, 2⟩ .leichteFahrlaessigkeit = some false := by decide
+
+end AustrianLawLean.Fragen.Starkstromwege
