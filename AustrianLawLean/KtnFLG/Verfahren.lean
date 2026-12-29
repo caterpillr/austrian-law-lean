@@ -81,7 +81,7 @@ einschlägigen Rechtssätze gefunden. Das Modell folgt dem Wortlaut.
 * **Offene Wertung bleibt offen (ausgewiesen, `uvp_offen_ktn`):** Sind lit a, lit b und lit d nicht erfüllt und ist die Lage nach
   lit c offen, ist die UVP-Pflicht offen und nicht „nein“.
 * **Auflagefrist (`auflage_grenze`):** Für die Umweltverträglichkeitserklärung und den Planentwurf genügen 42 Tage, 41 nicht
-  (sechs Wochen). Den fertigen Plan regelt § 20b Abs 7 (mindestens zwei Wochen), er ist nicht modelliert.
+  (sechs Wochen). Den fertigen Plan regelt § 20b Abs 7 (mindestens zwei Wochen, `AustrianLawLean/KtnFLG/Fristen.lean`).
 
 ## Nicht modelliert
 
