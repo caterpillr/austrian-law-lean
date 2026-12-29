@@ -61,12 +61,13 @@ Entschädigungsregel (kein Schnee und Streugut, kein EisbEG-Verweis in der heuti
 * @nicht-modelliert 20000068/p47/abs1/satz6: Aufforderung an die Beteiligten, Vollmachten und Urkunden vorzuweisen, ohne genannte Rechtsfolge
 * @nicht-modelliert 20000068/p24/abs2: Messpunkt der Abstände, gemessene Entfernung ist Eingabe in `AustrianLawLean.StmkStrG.Bauabstand`
 * @nicht-modelliert 20000068/p27/abs1/satz2: Anhörung der Bezirksforstinspektion; der Verweis auf Abs 3 passt nicht zu den Fällen des § 27 Abs 3, Wortlautfrage
-* @nicht-modelliert 20000068/p47/abs3: Bedingungen im Bescheid sind inhaltliche Abwägung ohne Maßstab
+* @nicht-modelliert 20000068/p47/abs3/satz2-4: Inhalt und Frist der Bedingungen im Bescheid sind Abwägung ohne Maßstab (Satz 1 in
+  `AustrianLawLean.StmkStrG.Enteignungsverfahren`)
 * § 25 Abs 4 Abstand selbst (Wertung), § 26 Abs 5
   (Rücksichtnahme ohne Rechtsfolge).
 * § 27 Abs 4 Satz 2 (sinngemäße Anwendung des EisbEG für Ermittlung und Ausmaß), Höhe jeder Entschädigung.
-* § 25a Abs 2 Satz 2 (Parteistellung), § 47 Abs 3 (Bedingungen im Bescheid und zuständige Behörde).
-* § 51 (Betretungsbewilligung), §§ 48 bis 50 (Enteignung; dazu `AustrianLawLean.StmkStrG.Enteignung` nur zum Bauverbot).
+* § 25a Abs 2 Satz 2 (Parteistellung). § 47 Abs 3 (Behörde und Parteistellung), §§ 48 bis 51 (Enteignung, Entschädigung, Betretung) stehen in
+  `AustrianLawLean.StmkStrG.Enteignungsverfahren`.
 -/
 
 -- Modultabelle: §§ 24 bis 27, 47 Stmk. LStVG 1964 (Ersatzentscheidung nach sechs Wochen, Gruben, Sprengungen, Gräben, Abwasser, Entschädigung, Verhandlungsfrist) | `ersatz_nach_sechs_wochen`, `jauche_auch_mit_zustimmung_verboten`, `empfindliche_einbusse_noetig`

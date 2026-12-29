@@ -1,0 +1,334 @@
+import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.StmkStrG.Traeger
+
+/-!
+# Steiermärkisches Landes-Straßenverwaltungsgesetz 1964: Lärmschutz, Bewilligung, Enteignung und Betretung (§§ 16a, 47 Abs 3, 48 bis 51)
+
+Fassung: RIS, Landesrecht Steiermark, Stichtag 29. Dezember 2026 (CC BY 4.0), Gesetzesnummer 20000068.
+Geltende Dokumente: § 16a `LST40000923` und § 48 `LST40000953` (seit 5. 7. 2008), § 50 `LST40015417` (seit 1. 1. 2014), § 47
+`LST40028095`, § 49 `LST40028098` und § 51 `LST40028096` (seit 17. 7. 2021).
+
+Zitate (RIS, Landesrecht Steiermark, Gesetzesnummer 20000068):
+* **§ 16a Abs 1:** „Bei der Planung und beim Bau von Landesstraßen ist vorzusorgen, dass Beeinträchtigungen der Nachbarn durch den zu erwartenden Verkehr auf der Landesstraße so weit herabgesetzt werden, als dies durch einen im Hinblick auf den erzielbaren Zweck wirtschaftlich vertretbaren Aufwand erreicht werden kann, sofern nicht die Beeinträchtigung wegen der Art der Nutzung des der Landesstraße benachbarten Geländes zumutbar ist. Subjektive Rechte werden hiedurch nicht begründet.“
+* **§ 16a Abs 3 Satz 1:** „In Fällen, in denen mit wirtschaftlich vertretbarem Aufwand durch Maßnahmen nach Abs. 1 und 2 kein entsprechender Erfolg erzielt werden kann, können mit Zustimmung des Eigentümers Grundstücke oder Grundstücksteile vom Land (Landesstraßenverwaltung) nach den Grundsätzen der §§ 48 bis 50, eingelöst werden, sofern durch den zu erwartenden Verkehr auf der Landesstraße die Benützung eines auf diesem Grundstück oder Grundstücksteil bestehenden Gebäudes unzumutbar beeinträchtigt wird.“
+* **§ 47 Abs 3 Satz 1:** „Auf Grund der Ergebnisse dieser mündlichen Verhandlung hat bei Straßen gemäß § 7 Abs. 1 Z 1, 2, 2a, 3 und 4 lit. b die Landesregierung, sonst die Gemeinde mit Bescheid die Bedingungen festzusetzen, welche bei der Ausführung der beabsichtigten Straßenbauten vom Standpunkt des öffentlichen Interesses und der mit diesem nicht in Widerspruch stehenden Interessen der Beteiligten zu erfüllen sind.“
+* **§ 48 Abs 1 Satz 1:** „Bei Neuanlage, Verlegung und Umbau von Straßen gemäß § 7 Abs. 1 Z 1 bis 4 sowie für die dazugehörigen baulichen Anlagen und für die Erhaltung solcher Straßen und Anlagen besteht ein Anspruch auf Enteignung auf Grund der nach § 47 vorgenommenen Feststellungen unter der Voraussetzung, dass deren Notwendigkeit für die Herstellung und Benützung der Straße für den öffentlichen Verkehr erwiesen ist.“
+* **§ 48 Abs 2:** „Für die Neuanlage, die Verlegung, den Umbau und für Zwecke der Erhaltung öffentlicher Interessentenwege kann die Enteignung von der Gemeinde unter den im Abs. 1 angeführten Bedingungen in Anspruch genommen werden.“
+* **§ 49 Abs 1:** „… und zwar bei Straßen gemäß § 7 Abs. 1 Z 1, 2, 2a, 3 und 4 lit. b bei der Landesregierung, bei allen anderen Straßen bei der Bezirksverwaltungsbehörde.“
+* **§ 49 Abs 2:** „Die Behörde hat die Einleitung des Verfahrens dem zuständigen Grundbuchgericht im Sinne des § 13 Abs. 1 Eisenbahn-Enteignungsentschädigungsgesetz zur Anmerkung anzuzeigen.“
+* **§ 50 Abs 2 Satz 1 und 3:** „Das Enteignungserkenntnis hat zugleich eine Bestimmung über die Höhe der Entschädigung zu enthalten.“ … „Insbesondere hat der Wert der besonderen Vorliebe sowie die Werterhöhung, welche der Gegenstand der Enteignung infolge der Anlage der Straße erfährt, bei der Berechnung der Entschädigung außer Betracht zu bleiben.“
+* **§ 51 Satz 1 und 2:** „Über Ansuchen der Straßenverwaltung kann die im § 47 Abs. 3 genannte Behörde, um Vorarbeiten für den Bau einer im § 7 Abs. 1 Z 1 bis 5 genannten Straße oder für deren Umgestaltung zu ermöglichen, die Bewilligung erteilen, fremde Grundstücke zu betreten und auf diesen die nötigen Grunduntersuchungen sowie sonstige technische Arbeiten gegen Ersatz des hiedurch verursachten Schadens auszuführen.“ … „entscheidet die Bezirksverwaltungsbehörde.“
+
+Keine Rechtsauskunft. Siehe README.
+
+## Geltungsbeginn
+
+Die Funktionen mit `…Am` nehmen den Stichtag und sagen `none` vor der modellierten Fassung (§§ 47, 49, 51: 17. 7. 2021). Die übrigen
+Funktionen geben den Inhalt der geltenden Fassung wieder. Die früheren Fassungen sind nicht gelesen. Fristen enthalten die Bestimmungen
+nicht (die Verhandlungsfrist des § 47 Abs 1 steht in `AustrianLawLean.StmkStrG.Pflichten`); die COVID-Fristenunterbrechung 2020 berührt
+dieses Modul daher nicht.
+
+## Lesarten
+
+* **§ 48 Abs 1:** Nach dem VwGH muss bei der Antragstellung ein rechtskräftiger Bescheid nach § 47 Abs 3 vorliegen, und bei
+  Gemeindestraßen ist die Verordnung nach § 8 Abs 3 Voraussetzung. Der Wortlaut spricht nur von den ‚nach § 47 vorgenommenen
+  Feststellungen‘.
+* **§ 50 Abs 2:** Die Entschädigung ist nach Sachverständigengutachten zu ermitteln; das Modell zieht vom Schätzwert die besondere Vorliebe
+  und die durch die Straße verursachte Werterhöhung ab, soweit sie darin enthalten sind. Die übrigen Grundsätze des EisbEG sind nicht
+  gerechnet.
+* **§ 51 Satz 2:** Über Einwendungen gegen die Zulässigkeit entscheidet die Bezirksverwaltungsbehörde nur bei Straßen der Z 1, 2, 2a und 3;
+  für die anderen Gattungen sagt der Satz dazu nichts.
+
+## Rechtsprechung
+
+VwGH-Rechtssätze, RIS-Normsuche vom 29. 12. 2026: § 16a 3 Treffer, § 47 67 Treffer (die 50 neuesten gelesen), § 48 36, § 50 30 Treffer (alle
+gesichtet). OGH, VfGH und LVwG nicht abgefragt.
+* **VwGH 16. 10. 2014, Ro 2014/06/0041** (`ECLI:AT:VWGH:2014:RO2014060041.J01`): § 16a begründet keine subjektiven Rechte des Nachbarn.
+* **VwGH 12. 10. 1995, 94/06/0248** (`ECLI:AT:VWGH:1995:1994060248.X04`): Bei der Antragstellung auf Enteignung muss ein rechtskräftiger
+  Bewilligungsbescheid nach § 47 Abs 3 vorliegen.
+* **VwGH 20. 5. 1998, 96/06/0217** (`ECLI:AT:VWGH:1998:1996060217.X09`): Die Verordnung nach § 8 Abs 3 ist Voraussetzung des
+  Bewilligungs- und des Enteignungsverfahrens; (`…X08`) beansprucht werden dürfen nur die für die Baumaßnahme selbst erforderlichen
+  Grundstücks- oder Gebäudeteile.
+* **VwGH 26. 6. 2008, 2006/06/0327** (`ECLI:AT:VWGH:2008:2006060327.X01`): Die Notwendigkeit des Straßenprojekts wird im Verfahren nach
+  § 47 Abs 3 geprüft; im Enteignungsverfahren im Allgemeinen nur mehr die Notwendigkeit der beantragten Flächen.
+* **VwGH 7. 12. 2011, 2010/06/0217** (`ECLI:AT:VWGH:2011:2010060217.X02`): Die Bewilligung nach § 47 setzt kein Eigentum an den Flächen
+  voraus.
+* **VwGH 4. 8. 2015, Ro 2014/06/0010** (`ECLI:AT:VWGH:2015:RO2014060010.J03`): Eine Rückübereignung erfüllt Art 5 StGG, indem die
+  Enteignungsbehörde den Enteignungsbescheid rückwirkend aufhebt (nicht gerechnet).
+* **VwGH 28. 2. 2006, 2004/06/0128** (`ECLI:AT:VWGH:2006:2004060128.X01`): Partei im Bewilligungsverfahren sind von Enteignung oder
+  Eingriffen in dingliche Rechte Betroffene und unmittelbar angrenzende Eigentümer, deren Interessen beeinträchtigt werden können.
+
+## Befunde
+
+* **Bewilligung und Enteignung haben bei Gemeindestraßen verschiedene Behörden (`gemeindestrasse_zwei_behoerden`):** Die Bedingungen setzt
+  die Gemeinde fest, enteignet wird bei der Bezirksverwaltungsbehörde.
+* **Vorliebe und Werterhöhung zählen nicht (`vorliebe_unerheblich`).**
+
+## Nicht modelliert
+
+* @nicht-modelliert 20000068/p16a/abs4: Die Abs 1 bis 3 gelten auch für bestehende Landesstraßen; das Modell unterscheidet nicht
+* @nicht-modelliert 20000068/p16a/abs5: Ersatzmaßnahmen in der Umgebung (‚können‘)
+* @nicht-modelliert 20000068/p16a/abs6: Bedachtnahme auf Aktionspläne, ohne Maßstab
+* @nicht-modelliert 20000068/p48/abs1/satz2: Anspruch bei übernommenen Bundesstraßen, Übergangsrecht zum Bundesstraßen-Übernahmegesetz 2002
+* @nicht-modelliert 20000068/p48/abs1/satz4: Aufzählung der Verwendungen der zu erwerbenden Grundstücke
+* @nicht-modelliert 20000068/p47/abs3/satz5: Novellenvermerk des RIS (‚Anm‘), kein Normtext
+* @nicht-modelliert 20000068/p50/abs1: Verfahren nach den genannten Abschnitten des EisbEG (außer den hier gerechneten Punkten)
+* @nicht-modelliert 20000068/p50/abs3: entfallen
+* @nicht-modelliert 20000068/p50/abs4: entfallen
+* @nicht-modelliert 20000068/p50/abs5: entfallen
+* Die Rückübereignung (vgl `AustrianLawLean.StmkStrG.Enteignung`; nach VwGH 96/06/0217 besteht bei Wegfall des Zwecks ein Anspruch
+  unmittelbar aus der Verfassung).
+-/
+
+-- Modultabelle: §§ 16a, 47 Abs 3, 48 bis 51 Stmk. Landes-Straßenverwaltungsgesetz 1964 (Lärmschutz an Landesstraßen, Straßenbaubewilligung, Enteignung, Entschädigung, Betretung) | `gemeindestrasse_zwei_behoerden`, `vorliebe_unerheblich`
+
+namespace AustrianLawLean.StmkStrG.Enteignungsverfahren
+
+open AustrianLawLean.Grundlagen (Datum)
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.Grundlagen.Wertung.Wertung
+open AustrianLawLean.StmkStrG.Traeger (Gattung giltAb2021)
+
+/-! ## § 16a: Beeinträchtigung der Nachbarn an Landesstraßen -/
+
+/-- **§ 16a Abs 1 Satz 1**: Ist bei Planung und Bau einer Landesstraße gegen die Beeinträchtigung vorzusorgen? Nicht, wenn sie wegen der
+    Nutzung des benachbarten Geländes zumutbar ist; sonst so weit, wie es mit wirtschaftlich vertretbarem Aufwand geht.
+    @key 20000068/p16a/abs1/satz1 -/
+def vorsorgePflicht (zumutbarWegenNutzung wirtschaftlichVertretbar : Wertung) : Wertung :=
+  und (nicht zumutbarWegenNutzung) wirtschaftlichVertretbar
+
+/-- **§ 16a Abs 1 Satz 2**: Hat ein Nachbar daraus ein subjektives Recht?
+    @key 20000068/p16a/abs1/satz2 -/
+def nachbarrechtAusVorsorge : Bool := false
+
+/-- **§ 16a Abs 2**: Darf die Vorsorge durch eine Maßnahme auf fremdem Grund erfolgen? Mit Zustimmung des Eigentümers und gesicherter
+    Erhaltung.
+    @key 20000068/p16a/abs2 -/
+def massnahmeAufFremdemGrund (zustimmungEigentuemer erhaltungGesichert : Bool) : Bool := zustimmungEigentuemer && erhaltungGesichert
+
+/-- Voraussetzungen der Einlösung nach § 16a Abs 3. -/
+structure Einloesung where
+  /-- Mit wirtschaftlich vertretbarem Aufwand ist durch Maßnahmen nach Abs 1 und 2 kein entsprechender Erfolg zu erzielen. -/
+  massnahmenOhneErfolg : Wertung
+  zustimmungEigentuemer : Bool
+  /-- Auf dem Grundstück besteht ein Gebäude. -/
+  gebaeudeBesteht : Bool
+  /-- Dessen Benützung wird durch den Verkehr oder durch Bauten der Landesstraße unzumutbar beeinträchtigt. -/
+  unzumutbarBeeintraechtigt : Wertung
+
+/-- **§ 16a Abs 3**: Darf das Land das Grundstück einlösen? Fehlt eine Voraussetzung, nein; sonst offen (‚können‘).
+    @key 20000068/p16a/abs3 -/
+def einloesbar (e : Einloesung) : Wertung :=
+  und e.massnahmenOhneErfolg
+    (und (ofBool (e.zustimmungEigentuemer && e.gebaeudeBesteht)) (und e.unzumutbarBeeintraechtigt offen))
+
+/-- Muster: Lärm lässt sich nicht wirtschaftlich abschirmen, Eigentümer stimmt zu, Haus unzumutbar beeinträchtigt. -/
+def musterEinloesung : Einloesung := ⟨ja, true, true, ja⟩
+
+example : vorsorgePflicht nein ja = ja := by decide
+example : vorsorgePflicht ja ja = nein := by decide
+example : vorsorgePflicht nein offen = offen := by decide
+example : massnahmeAufFremdemGrund true true = true := by decide
+example : massnahmeAufFremdemGrund true false = false := by decide
+example : einloesbar musterEinloesung = offen := by decide
+example : einloesbar { musterEinloesung with zustimmungEigentuemer := false } = nein := by decide
+example : einloesbar { musterEinloesung with gebaeudeBesteht := false } = nein := by decide
+example : einloesbar { musterEinloesung with unzumutbarBeeintraechtigt := nein } = nein := by decide
+example : einloesbar { musterEinloesung with massnahmenOhneErfolg := nein } = nein := by decide
+
+/-! ## § 47 Abs 3 und § 49: Behörden -/
+
+/-- Behörden des Verfahrens. -/
+inductive Behoerde where
+  | landesregierung | gemeinde | bezirksverwaltungsbehoerde
+  deriving DecidableEq, Repr
+
+/-- **§ 47 Abs 3 Satz 1**: Wer setzt die Bedingungen für den Straßenbau mit Bescheid fest? Interessentenwege fallen nicht unter § 47
+    (`none`).
+    @key 20000068/p47/abs3/satz1 -/
+def bewilligungsbehoerde : Gattung → Option Behoerde
+  | .landesstrasse | .eisenbahnZufahrt | .zufahrt | .konkurrenz | .begleitstrasse => some .landesregierung
+  | .gemeindestrasse => some .gemeinde
+  | .interessentenweg => none
+
+/-- **§ 49 Abs 1**: Bei welcher Behörde ist um die Enteignung anzusuchen? Interessentenwege sind ‚alle anderen Straßen‘.
+    @key 20000068/p49/abs1 -/
+def enteignungsbehoerde : Gattung → Behoerde
+  | .landesstrasse | .eisenbahnZufahrt | .zufahrt | .konkurrenz | .begleitstrasse => .landesregierung
+  | .gemeindestrasse | .interessentenweg => .bezirksverwaltungsbehoerde
+
+/-- `enteignungsbehoerde` zum Stichtag; `none` vor dem 17. 7. 2021. -/
+def enteignungsbehoerdeAm (tag : Datum) (g : Gattung) : Option Behoerde :=
+  if Datum.lt tag giltAb2021 then none else some (enteignungsbehoerde g)
+
+/-- Bei Gemeindestraßen (nicht Begleitstraßen) setzt die Gemeinde die Bedingungen fest, die Enteignung läuft aber bei der
+    Bezirksverwaltungsbehörde. -/
+theorem gemeindestrasse_zwei_behoerden :
+    bewilligungsbehoerde .gemeindestrasse = some .gemeinde ∧ enteignungsbehoerde .gemeindestrasse = .bezirksverwaltungsbehoerde :=
+  ⟨rfl, rfl⟩
+
+example : bewilligungsbehoerde .begleitstrasse = some .landesregierung := by decide
+example : bewilligungsbehoerde .interessentenweg = none := by decide
+example : enteignungsbehoerde .interessentenweg = .bezirksverwaltungsbehoerde := by decide
+example : enteignungsbehoerdeAm ⟨2021, 7, 16⟩ .zufahrt = none := by decide
+example : enteignungsbehoerdeAm ⟨2021, 7, 17⟩ .zufahrt = some .landesregierung := by decide
+
+/-- **§ 47 Abs 3**: Parteistellung im Bewilligungsverfahren (VwGH 2004/06/0128): von Enteignung oder Eingriff in dingliche Rechte
+    betroffen, oder unmittelbar angrenzend mit beeinträchtigbaren Interessen. `none`: der Rechtssatz sagt nichts.
+    @key 20000068/p47/abs3/satz1 -/
+def parteistellung (vonEnteignungOderDinglichemEingriffBetroffen unmittelbarAngrenzend : Bool) (interessenBeeintraechtigbar : Wertung) :
+    Option Wertung :=
+  if vonEnteignungOderDinglichemEingriffBetroffen then some ja
+  else if unmittelbarAngrenzend then some interessenBeeintraechtigbar else none
+
+example : parteistellung true false nein = some ja := by decide
+example : parteistellung false true ja = some ja := by decide
+example : parteistellung false true nein = some nein := by decide
+example : parteistellung false false ja = none := by decide
+
+/-! ## § 48: Enteignungsanspruch -/
+
+/-- Lage bei der Antragstellung auf Enteignung. -/
+structure Antrag where
+  gattung : Gattung
+  /-- Ein rechtskräftiger Bescheid nach § 47 Abs 3 liegt vor (bei Interessentenwegen: die Bedingungen nach Abs 1 sind erfüllt). -/
+  bewilligungRechtskraeftig : Bool
+  /-- Die Verordnung nach § 8 Abs 3 liegt vor (nur für Gemeindestraßen und Interessentenwege bedeutsam). -/
+  verordnung : Bool
+  /-- Die Notwendigkeit der Enteignung für die Herstellung und Benützung der Straße ist erwiesen. -/
+  notwendigkeitErwiesen : Wertung
+
+/-- Braucht die Gattung eine Verordnung nach § 8 Abs 3? -/
+def brauchtVerordnung : Gattung → Bool
+  | .gemeindestrasse | .begleitstrasse | .interessentenweg => true
+  | .landesstrasse | .eisenbahnZufahrt | .zufahrt | .konkurrenz => false
+
+/-- **§ 48 Abs 1 Satz 1 und Abs 2**: Besteht Anspruch auf Enteignung (bei Interessentenwegen: kann die Gemeinde sie beanspruchen)? Ohne
+    rechtskräftigen Bescheid oder ohne nötige Verordnung nein; sonst hängt es an der erwiesenen Notwendigkeit.
+    @key 20000068/p48/abs1/satz1
+    @key 20000068/p48/abs2 -/
+def enteignungsanspruch (a : Antrag) : Wertung :=
+  und (ofBool (a.bewilligungRechtskraeftig && (!brauchtVerordnung a.gattung || a.verordnung))) a.notwendigkeitErwiesen
+
+/-- Muster: Landesstraße mit rechtskräftiger Bewilligung, Notwendigkeit erwiesen. -/
+def musterAntrag : Antrag := ⟨.landesstrasse, true, false, ja⟩
+
+example : enteignungsanspruch musterAntrag = ja := by decide
+example : enteignungsanspruch { musterAntrag with bewilligungRechtskraeftig := false } = nein := by decide
+example : enteignungsanspruch { musterAntrag with notwendigkeitErwiesen := nein } = nein := by decide
+example : enteignungsanspruch { musterAntrag with notwendigkeitErwiesen := offen } = offen := by decide
+example : enteignungsanspruch { musterAntrag with gattung := .gemeindestrasse } = nein := by decide
+example : enteignungsanspruch { musterAntrag with gattung := .gemeindestrasse, verordnung := true } = ja := by decide
+example : enteignungsanspruch { musterAntrag with gattung := .interessentenweg, verordnung := true } = ja := by decide
+
+/-! ## §§ 49 und 50: Antrag, Umfang und Entschädigung -/
+
+/-- Beilagen des Enteignungsantrags. -/
+structure Beilagen where
+  plaene : Bool
+  verzeichnisBetroffene : Bool
+  dinglicheRechte : Bool
+  flaechenausmass : Bool
+  grundbuchauszuege : Bool
+
+/-- **§ 49 Abs 1**: Ist der Antrag mit allen genannten Unterlagen belegt? (‚sonstige Behelfe‘ sind nicht weiter geprüft.)
+    @key 20000068/p49/abs1 -/
+def antragBelegt (b : Beilagen) : Bool :=
+  b.plaene && b.verzeichnisBetroffene && b.dinglicheRechte && b.flaechenausmass && b.grundbuchauszuege
+
+/-- **§ 49 Abs 2**: Ist die Anzeigepflicht erfüllt? Ist das Verfahren eingeleitet, muss die Behörde es dem Grundbuchgericht angezeigt haben.
+    @key 20000068/p49/abs2 -/
+def anzeigePflichtErfuellt (verfahrenEingeleitet angezeigt : Bool) : Bool := !verfahrenEingeleitet || angezeigt
+
+/-- **§ 50 Abs 1 Satz 2**: Wurde richtig vorgegangen? Dient das Grundstück öffentlichen Zwecken, braucht es das Einvernehmen mit der
+    zuständigen Behörde.
+    @key 20000068/p50/abs1 -/
+def einvernehmenGewahrt (grundstueckDientOeffentlichenZwecken einvernehmenHergestellt : Bool) : Bool :=
+  !grundstueckDientOeffentlichenZwecken || einvernehmenHergestellt
+
+/-- **§ 50 Abs 2 Satz 1 und 2**: Genügt das Enteignungserkenntnis: Es bestimmt zugleich die Höhe der Entschädigung, auf Grund der Schätzung
+    beeideter, unparteiischer Sachverständiger.
+    @key 20000068/p50/abs2/satz1
+    @key 20000068/p50/abs2/satz2 -/
+def erkenntnisGenuegt (bestimmtEntschaedigung sachverstaendigeBeeidet sachverstaendigeUnparteiisch : Bool) : Bool :=
+  bestimmtEntschaedigung && sachverstaendigeBeeidet && sachverstaendigeUnparteiisch
+
+/-- **§ 50 Abs 1** (VwGH 96/06/0217): Beansprucht werden darf nur die für die Baumaßnahme erforderliche Fläche (Quadratmeter).
+    @key 20000068/p50/abs1 -/
+def flaecheZulaessig (beantragt erforderlich : Nat) : Bool := decide (beantragt ≤ erforderlich)
+
+/-- **§ 50 Abs 2 Satz 3**: Der für die Entschädigung maßgebliche Wert in Cent: der Schätzwert ohne die darin enthaltene besondere Vorliebe
+    und ohne die Werterhöhung durch die Straße.
+    @key 20000068/p50/abs2/satz3 -/
+def massgeblicherWert (schaetzwert vorliebe werterhoehungDurchStrasse : Nat) : Nat := schaetzwert - vorliebe - werterhoehungDurchStrasse
+
+/-- Vorliebe und Werterhöhung ändern den maßgeblichen Wert nicht, gleich wie hoch sie sind. -/
+theorem vorliebe_unerheblich (wert v e : Nat) : massgeblicherWert (wert + v + e) v e = wert := by
+  unfold massgeblicherWert; omega
+
+example : massgeblicherWert (10000000 + 500000 + 300000) 500000 300000 = 10000000 := vorliebe_unerheblich _ _ _
+example : massgeblicherWert 10800000 500000 300000 = 10000000 := by decide
+example : antragBelegt ⟨true, true, true, true, true⟩ = true := by decide
+example : antragBelegt ⟨true, true, true, true, false⟩ = false := by decide
+example : anzeigePflichtErfuellt true false = false := by decide
+example : anzeigePflichtErfuellt true true = true := by decide
+example : anzeigePflichtErfuellt false false = true := by decide
+example : einvernehmenGewahrt true false = false := by decide
+example : einvernehmenGewahrt false false = true := by decide
+example : einvernehmenGewahrt true true = true := by decide
+example : erkenntnisGenuegt true true true = true := by decide
+example : erkenntnisGenuegt false true true = false := by decide
+example : erkenntnisGenuegt true false true = false := by decide
+example : erkenntnisGenuegt true true false = false := by decide
+example : flaecheZulaessig 200 200 = true := by decide
+example : flaecheZulaessig 201 200 = false := by decide
+
+/-! ## § 51: Betretungsbewilligung -/
+
+/-- **§ 51 Satz 1**: Die Bewilligung, fremde Grundstücke für Vorarbeiten zu betreten, kann nur auf Ansuchen der Straßenverwaltung erteilt
+    werden.
+    @key 20000068/p51/satz1 -/
+def betretungErteilbar (ansuchenStrassenverwaltung : Bool) (fuerVorarbeiten : Bool) : Wertung :=
+  und (ofBool (ansuchenStrassenverwaltung && fuerVorarbeiten)) offen
+
+/-- **§ 51 Satz 1**: Zuständig ist die in § 47 Abs 3 genannte Behörde, für alle Gattungen der Z 1 bis 5 (‚sonst die Gemeinde‘). -/
+def betretungsbehoerde : Gattung → Behoerde
+  | .landesstrasse | .eisenbahnZufahrt | .zufahrt | .konkurrenz | .begleitstrasse => .landesregierung
+  | .gemeindestrasse | .interessentenweg => .gemeinde
+
+/-- **§ 51 Satz 2**: Wer entscheidet über Einwendungen gegen die Zulässigkeit einer Handlung?
+    @key 20000068/p51/satz2 -/
+def zulaessigkeitEinwendung : Gattung → Option Behoerde
+  | .landesstrasse | .eisenbahnZufahrt | .zufahrt | .konkurrenz => some .bezirksverwaltungsbehoerde
+  | _ => none
+
+/-- **§ 51 Satz 2**: Über die Höhe der Schadloshaltung entscheidet die Bezirksverwaltungsbehörde.
+    @key 20000068/p51/satz2 -/
+def schadenshoeheBehoerde : Behoerde := .bezirksverwaltungsbehoerde
+
+/-- **§ 51 Satz 1**: Ist der verursachte Schaden zu ersetzen? -/
+def schadenErsatzpflicht (schadenVerursacht : Bool) : Bool := schadenVerursacht
+
+/-- **§ 51 Satz 3**: Wurde richtig vorgegangen? Dient das Grundstück dem Eisenbahn- oder Luftverkehr oder militärischen Zwecken, braucht es
+    das Einvernehmen mit der jeweiligen Behörde.
+    @key 20000068/p51/satz3 -/
+def betretungEinvernehmenGewahrt (dientEisenbahnLuftfahrtOderMilitaer einvernehmenHergestellt : Bool) : Bool :=
+  !dientEisenbahnLuftfahrtOderMilitaer || einvernehmenHergestellt
+
+example : betretungErteilbar true true = offen := by decide
+example : betretungErteilbar false true = nein := by decide
+example : betretungErteilbar true false = nein := by decide
+example : betretungsbehoerde .interessentenweg = .gemeinde := by decide
+example : betretungsbehoerde .zufahrt = .landesregierung := by decide
+example : zulaessigkeitEinwendung .konkurrenz = some .bezirksverwaltungsbehoerde := by decide
+example : zulaessigkeitEinwendung .gemeindestrasse = none := by decide
+example : schadenshoeheBehoerde = .bezirksverwaltungsbehoerde := by decide
+example : schadenErsatzpflicht true = true := by decide
+example : schadenErsatzpflicht false = false := by decide
+example : betretungEinvernehmenGewahrt true false = false := by decide
+example : betretungEinvernehmenGewahrt true true = true := by decide
+example : betretungEinvernehmenGewahrt false false = true := by decide
+example : nachbarrechtAusVorsorge = false := by decide
+
+end AustrianLawLean.StmkStrG.Enteignungsverfahren
