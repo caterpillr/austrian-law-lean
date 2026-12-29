@@ -83,6 +83,7 @@ Das Verzeichnis von `--daten` wird bei jedem Lauf neu angelegt. Braucht die Pake
 """
 
 import argparse
+import collections
 import functools
 import datetime
 import html
@@ -105,6 +106,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 import rechtsprechung_seite  # noqa: E402  (Rechtsprechung als Tabelle und Detailseiten)
 import codezeilen  # noqa: E402  (Codezeilen je Sprache)
+import statistik  # noqa: E402  (Zahlen der Seite „Statistik“)
 import laendervertraege  # noqa: E402  (Verträge mit anderen Ländern)
 import uebersicht_beitraege  # noqa: E402  (Beiträge je Gesetz zu den Übersichtsseiten)
 from koerperschaften import (KOERPER_GRUPPEN, koerper_ist_mindestens, koerper_laden, koerper_summen, koerper_zahl,
@@ -272,6 +274,7 @@ MENUE = [
         ]),
         ("Der Lean-Code", [
             ("was-lean-beweist.html", "Was Lean beweist", "Was bewiesen ist, was geprüft wird und was offen bleibt."),
+            ("statistik.html", "Statistik", "Wie viele Sätze, Beispiele und Bestimmungen es gibt und wie bewiesen wird."),
             ("docs/AustrianLawLean.html", "API-Dokumentation", "Alle Definitionen und Sätze zum Nachschlagen."),
             ("leanviz/", "Karte der Sätze", "Welcher Satz auf welchem anderen aufbaut."),
             (REPO, "GitHub", "Quellcode, Issues und Beiträge."),
@@ -298,6 +301,13 @@ DIAGRAMM_SEITEN = [
     ("site/ohne-bewilligung-am-wasser-diagramm.md", "diagramme/ohne-bewilligung-am-wasser.html"),
     ("site/oelunfall-diagramm.md", "diagramme/oelunfall.html"),
     ("site/fristlos-diagramm.md", "diagramme/fristlos.html"),
+    ("site/arbeit-diagramme.md", "diagramme/arbeit.html"),
+    ("site/kuendigung-anfechten-diagramm.md", "diagramme/kuendigung-anfechten.html"),
+    ("site/kuendigungsschutz-diagramm.md", "diagramme/kuendigungsschutz.html"),
+    ("site/kuendigungsfrist-diagramm.md", "diagramme/kuendigungsfrist.html"),
+    ("site/arbeitslosengeld-diagramm.md", "diagramme/arbeitslosengeld.html"),
+    ("site/sperre-diagramm.md", "diagramme/sperre.html"),
+    ("site/diskriminierung-diagramm.md", "diagramme/diskriminierung.html"),
     ("site/polizeikontrolle-diagramm.md", "diagramme/polizeikontrolle.html"),
     ("site/behoerde-diagramme.md", "diagramme/behoerde.html"),
     ("site/strafzettel-diagramm.md", "diagramme/strafzettel.html"),
@@ -317,6 +327,9 @@ DIAGRAMM_SEITEN = [
     ("site/befristung-diagramm.md", "diagramme/befristung.html"),
     ("site/miethoehe-diagramm.md", "diagramme/miethoehe.html"),
     ("site/abloese-diagramm.md", "diagramme/abloese.html"),
+    ("site/schimmel-diagramm.md", "diagramme/schimmel.html"),
+    ("site/nachfolge-diagramm.md", "diagramme/nachfolge.html"),
+    ("site/umbau-diagramm.md", "diagramme/umbau.html"),
     ("site/bescheid-diagramm.md", "diagramme/bescheid.html"),
     ("site/hinterlegung-diagramm.md", "diagramme/hinterlegung.html"),
     ("site/saeumnis-diagramm.md", "diagramme/saeumnis.html"),
@@ -355,6 +368,7 @@ VERWANDTE_SEITEN = [
 # Einzelne Leserseiten (im Menü unter „Projekt“).
 LESER_SEITEN = [
     ("site/was-lean-beweist.md", "was-lean-beweist.html", "was-lean-beweist.html"),
+    ("site/statistik.md", "statistik.html", "statistik.html"),
 ]
 MIT_INHALTSVERZEICHNIS = ("inhalt.html", "gesetze.html", "grundrechte.html", "befunde.html", "spannungen.html", "fehler.html", "ris-abweichungen.html", "fragen.html", "faelle.html",
                           "praxisfaelle.html", "steuern.html", "koerperschaften.html", "richtlinien.html", "pruefungen.html", "ausprobieren.html", "plan.html",
@@ -2656,17 +2670,12 @@ def einstieg(hat_docs: bool, hat_leanviz: bool) -> str:
     return '<div class="wege">' + "".join(gruppe(*g) for g in gruppen) + "</div>"
 
 
-# Zählung der bewiesenen Sätze: dieselbe wie in tools/paper_zahlen.py (auch `private theorem` und `@[simp] theorem`),
-# damit Startseite, die Seite „Was Lean hier beweist“ und das Paper dieselbe Zahl nennen.
-SATZ_RE = re.compile(r"^\s*(?:@\[[^\]]*\]\s*)?(?:(?:private|protected)\s+)*(?:theorem|lemma)\s", re.M)
-
-
-@functools.cache
 def _lean_module_und_saetze() -> tuple[int, int]:
-    """(Zahl der Lean-Module, Zahl der bewiesenen Sätze): `kennzahlen` wird für jede Seite mit der Kennzahl gerufen (je Lauf 24-mal),
-    die rund 3 000 Dateien müssen dafür nur einmal gelesen werden."""
-    lean_dateien = list((ROOT / "AustrianLawLean").rglob("*.lean"))
-    return len(lean_dateien), sum(len(SATZ_RE.findall(f.read_text(encoding="utf-8"))) for f in lean_dateien)
+    """(Zahl der Lean-Module, Zahl der bewiesenen Sätze), für Startseite und Seite „Statistik“ dieselbe Zählung (`tools/statistik.py`,
+    gecacht). `tools/paper_zahlen.py` zählt am Commit des Papers für sich."""
+    mod = statistik.module()
+    arten = statistik.summe("arten", mod)
+    return len(mod), arten["theorem"] + arten["lemma"]
 
 
 @functools.cache
@@ -2809,46 +2818,47 @@ def _zahl(n: int) -> str:
     return f"{n:,}".replace(",", " ")
 
 
-def codezeilen_tabelle() -> list[str]:
-    """Codezeilen je Sprache ohne Leerzeilen und Kommentare (`tools/codezeilen.py`). Bei Lean zählen auch die Kommentarzeilen, weil
-    dort steht, welche Bestimmung der Code wiedergibt."""
-    z = codezeilen.zaehle()
-    return [
-        f"| Zeilen Lean-Code | {_zahl(z['Lean'].code)} |",
-        f"| Kommentarzeilen im Lean-Code (Wortlaut, Fundstellen, Erklärungen, Zweifel) | {_zahl(z['Lean'].kommentar)} |",
-        f"| Zeilen Python-Code (Prüfungen, Werkzeuge, Bau der Webseite) | {_zahl(z['Python'].code)} |",
-        f"| Zeilen TypeScript, JavaScript und Astro (Webseite, Rechner) | {_zahl(z['TypeScript, JavaScript und Astro'].code)} |",
-        f"| Zeilen CSS und Shell | {_zahl(z['CSS'].code + z['Shell'].code)} |",
-    ]
-
-
-def was_lean_beweist_zahlen(praxisfaelle: list[dict], spannung_liste: list[dict], fehler_liste: list[dict]) -> str:
-    """Tabelle für `<!-- WAS_LEAN_BEWEIST_ZAHLEN -->`: Kennzahlen direkt aus den Quellen gezählt."""
-    lean_dateien = list((ROOT / "AustrianLawLean").rglob("*.lean"))
-    satz_re = SATZ_RE
-    beispiel_re = re.compile(r"^\s*example\b", re.M)
-    saetze = beispiele = 0
-    for f in lean_dateien:
-        t = f.read_text(encoding="utf-8")
-        saetze += len(satz_re.findall(t))
-        beispiele += len(beispiel_re.findall(t))
-    stand = stand_gesamt()
-    normen = stand.get("normen", [])
-    gesetze = {(n.get("land"), n["kurz"]) for n in normen}
-    reviews = list((ROOT / "reviews").glob("*.md"))
-    zeilen = [
-        "| | Anzahl |",
-        "|---|---:|",
-        f"| Bewiesene Sätze | {_zahl(saetze)} |",
-        f"| Nachgerechnete Beispiele | {_zahl(beispiele)} |",
-        f"| Zitierte Bestimmungen (aus {_zahl(len(gesetze))} Gesetzen und Verordnungen) | {_zahl(len(normen))} |",
-        f"| Berichte vom Gegenlesen | {_zahl(len(reviews))} |",
-        f"| Nachgerechnete [Praxisfälle](praxisfaelle.html) | {_zahl(len(praxisfaelle))} |",
-        f"| Offene [Spannungen](spannungen.html) | {_zahl(len(spannung_liste))} |",
-        f"| Mutmaßliche [Fehler im Gesetz](fehler.html) | {_zahl(len(fehler_liste))} |",
-        *codezeilen_tabelle(),
-    ]
-    return "\n".join(zeilen)
+def statistik_bloecke(praxisfaelle: list[dict], spannung_liste: list[dict], fehler_liste: list[dict],
+                      befunde_liste: list[dict], pruefungen: list[dict]) -> dict[str, str]:
+    """Die Tabellen der Seite „Statistik“ je Platzhalter `<!-- STATISTIK_… -->`, direkt aus den Quellen gezählt (`tools/statistik.py`)."""
+    mod = statistik.module()
+    arten = statistik.summe("arten", mod)
+    normen = stand_normen()
+    laender = collections.Counter(n.get("land") or "Bund" for n in normen)
+    reviews = len(list((ROOT / "reviews").glob("*.md")))
+    lean_text = "\n".join((ROOT / m.pfad).read_text(encoding="utf-8") for m in mod)
+    eclis = set(re.findall(r"ECLI:AT:[A-Z0-9]+:\d{4}:[A-Z0-9.]*[A-Z0-9]", lean_text))
+    return {
+        "UEBERBLICK": statistik.tabelle("", [
+            ("Bewiesene Sätze", _lean_module_und_saetze()[1]),
+            ("Nachgerechnete Beispiele", arten["example"]),
+            ("Lean-Module (Dateien)", len(mod)),
+            (f"Zitierte Bestimmungen (aus {_zahl(_gesetze_zahl())} Gesetzen und Verordnungen)", len(normen)),
+            ("[Fragen](fragen.html) mit bewiesener Antwort", len(re.findall(r"\*\*Frage:\*\*", lean_text))),
+            ("[Befunde](befunde.html)", len(befunde_liste)),
+            ("Nachgerechnete [Praxisfälle](praxisfaelle.html)", len(praxisfaelle)),
+            ("[Prüfungen](pruefungen.html) von Verträgen und Schreiben", len(pruefungen)),
+            ("[Entscheidungsbäume](diagramme.html) und andere Diagramme", len(list((ROOT / "site" / "dot").glob("*.svg")))),
+            ("Offene [Spannungen](spannungen.html)", len(spannung_liste)),
+            ("Mutmaßliche [Fehler im Gesetz](fehler.html)", len(fehler_liste)),
+            ("Berichte vom Gegenlesen", reviews),
+        ]),
+        "LAENDER": statistik.tabelle("", laender.most_common(), "Bestimmungen"),
+        "DEKLARATIONEN": statistik.deklarationen_md(mod),
+        "ALLGEMEIN": statistik.allgemein_md(mod),
+        "BEWEISE": statistik.beweise_md(mod),
+        "TAKTIKEN": statistik.taktiken_md(mod),
+        "VERMERKE": statistik.tabelle("", [
+            ("Zuordnungen einer Definition oder eines Satzes zu einer Stelle im Gesetz (`@key`)", sum(m.schluessel for m in mod)),
+            ("Stellen, die ein Modul ausdrücklich nicht abbildet (`@nicht-modelliert`)", sum(m.nicht_modelliert for m in mod)),
+            ("Definitionen, die mit ja, nein oder **offen** antworten", sum(m.wertung for m in mod)),
+            ("Zitierte Rechtssätze des OGH (RS-Nummern)", len(set(re.findall(r"\bRS\d{7}\b", lean_text)))),
+            ("Mit ECLI zitierte Entscheidungen österreichischer Gerichte", sum(":RS" not in e for e in eclis)),
+        ]),
+        "SPRACHEN": statistik.sprachen_md(mod, codezeilen.zaehle(ohne=("Lean",))),
+        "GROESSE": statistik.groesse_md(mod),
+        "GESCHICHTE": statistik.geschichte_md(mod, statistik.geschichte(), lambda t: datum_text(datetime.date.fromisoformat(t))),
+    }
 
 
 # Jede Seite als Datensatz für den Bau mit Astro (`web/`, konzepte/astro-umstieg.md). `art` sagt, wer die Seite in Astro baut:
@@ -3758,11 +3768,9 @@ def main() -> None:
         l_text = (ROOT / quelle).read_text(encoding="utf-8")
         l_text = l_text.replace("<!-- KENNZAHLEN -->", kennzahlen())
         l_text = l_text.replace("<!-- STAND -->", rechtsstand())
-        if "<!-- WAS_LEAN_BEWEIST_ZAHLEN -->" in l_text:
-            l_text = l_text.replace(
-                "<!-- WAS_LEAN_BEWEIST_ZAHLEN -->",
-                was_lean_beweist_zahlen(praxisfaelle, spannung_liste, fehler_liste),
-            )
+        if "<!-- STATISTIK_" in l_text:
+            for name, block in statistik_bloecke(praxisfaelle, spannung_liste, fehler_liste, befunde_liste, pruefungen).items():
+                l_text = l_text.replace(f"<!-- STATISTIK_{name} -->", block)
         titel, body = md_zu_html(l_text, toc=True, seite=ausgabe)
         eintragen(titel, aktuell, body=body)
 

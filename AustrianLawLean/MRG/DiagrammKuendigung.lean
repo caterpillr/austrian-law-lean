@@ -71,8 +71,8 @@ def sicherNein {L B : Type} (id text : String) (wert : L → Wertung) (nor url :
 /-- Zuerst: gemeinnützig? (§ 20 Abs 1 Z 1 lit b WGG geht der Ausnahme vor.) -/
 def gbvText : String := "Genossenschafts- oder\ngemeinnützige Wohnung? (Dann\ngilt der Kündigungsschutz auch\nim kleinen Haus.)"
 
-/-- Danach: die Ausnahmen des § 1 Abs 2 MRG; die Zwei-Wohnungs-Ausnahme erst für Verträge ab 2002 (§ 49d Abs 2). -/
-def ausnahmeText : String := "Ausnahme vom Mietrecht?\n(Dienst-, Heim-, betreute oder\nFerienwohnung, berufliche\nZweitwohnung bis 6 Monate,\noder Haus mit höchstens 2\nWohnungen oder Lokalen UND\nVertrag ab 2002; später\nausgebaute Dachräume zählen\nnicht)"
+/-- Danach: die Ausnahmen des § 1 Abs 2 MRG; betreutes Wohnen und die Zwei-Wohnungs-Ausnahme erst für Verträge ab 2002 (§ 49d Abs 2). -/
+def ausnahmeText : String := "Ausnahme vom Mietrecht?\n(Dienst-, Hotel-, Heim-,\nErholungs-Zweitwohnung,\nberufliche Zweitwohnung bis\n6 Monate laut Vertrag; ab\n2002 auch sozialpädagogisch\nbetreutes Wohnen oder Haus\nmit höchstens 2 Wohnungen\noder Lokalen; spätere\nDachausbauten zählen nicht)"
 
 /-- Gemeinnützig → `schutz`; sonst die Ausnahmen: sicher keine → `schutz`, sonst `ausn`. -/
 def geltungsFragen {L B : Type} (gbv ausnahme : L → Wertung) (schutz ausn : Baum L B) : Baum L B :=

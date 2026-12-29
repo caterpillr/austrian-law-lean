@@ -1,0 +1,19 @@
+digraph "Kündigungsschutz: Betriebsrat, Sterbebegleitung" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Kündigungsschutz: Betriebsrat, Sterbebegleitung"; labelloc=t; fontname="Helvetica";
+  "br" [label="Sind Sie im Betriebsrat,\nErsatzmitglied oder\nkandidieren Sie?", URL="docs/AustrianLawLean/ArbVG/Betriebsratsschutz.html#AustrianLawLean.ArbVG.Betriebsratsschutz.kuendigungWirkung120", tooltip="Sind Sie im Betriebsrat, Ersatzmitglied oder kandidieren Sie?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12097095/NOR12097095.html", fillcolor="#dbe9f7"];
+  "sterbe" [label="Haben Sie Sterbebegleitung,\nBegleitung eines schwer\nkranken Kindes oder eines\nKindes zur Reha\nbekanntgegeben?", URL="docs/AustrianLawLean/AVRAG/Sterbebegleitung15a.html#AustrianLawLean.AVRAG.Sterbebegleitung15a.schutz15a", tooltip="Haben Sie Sterbebegleitung, Begleitung eines schwer kranken Kindes oder eines Kindes zur Reha bekanntgegeben?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40268858/NOR40268858.html", fillcolor="#f2f2f2"];
+  "mitgl" [label="Sicher Mitglied des\nBetriebsrats (nicht nur\nErsatz oder Kandidat)?", URL="docs/AustrianLawLean/ArbVG/Betriebsratsschutz.html#AustrianLawLean.ArbVG.Betriebsratsschutz.kuendigungWirkung120", tooltip="Sicher Mitglied des Betriebsrats (nicht nur Ersatz oder Kandidat)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12097095/NOR12097095.html", fillcolor="#f2f2f2"];
+  "d-kein" [label="Keiner dieser Gründe.\nBild 6 und Anfechtung\nprüfen (2 Wochen ab\nZugang). Lehrlinge: eigene\nRegeln.", URL="docs/AustrianLawLean/APSG/Kuendigungsschutz.html#AustrianLawLean.APSG.Kuendigungsschutz.wirkung", tooltip="Keiner dieser Gründe. Bild 6 und Anfechtung prüfen (2 Wochen ab Zugang). Lehrlinge: eigene Regeln.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40047448/NOR40047448.html", fillcolor="#d0d0d0", peripheries=2];
+  "d-sterbe" [label="Nur mit Zustimmung des\nGerichts, sonst\nunwirksam. Bis 4 Wochen\nnach dem Ende. Vorsorglich\nauch binnen 2 Wochen ab\nZugang anfechten.", URL="docs/AustrianLawLean/AVRAG/Sterbebegleitung15a.html#AustrianLawLean.AVRAG.Sterbebegleitung15a.schutz15a", tooltip="Nur mit Zustimmung des Gerichts, sonst unwirksam. Bis 4 Wochen nach dem Ende. Vorsorglich auch binnen 2 Wochen ab Zugang anfechten.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40268858/NOR40268858.html", fillcolor="#d0d0d0", peripheries=2];
+  "d-br" [label="Nur mit Zustimmung des\nGerichts, sonst\nunwirksam. Schutz bis\n3 Monate nach dem\nMandat (Wahlwerber\nkürzer).", URL="docs/AustrianLawLean/ArbVG/Betriebsratsschutz.html#AustrianLawLean.ArbVG.Betriebsratsschutz.kuendigungWirkung120", tooltip="Nur mit Zustimmung des Gerichts, sonst unwirksam. Schutz bis 3 Monate nach dem Mandat (Wahlwerber kürzer).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12097095/NOR12097095.html", fillcolor="#d0d0d0", peripheries=2];
+  "d-ers" [label="Offen: Ersatzmitglied nur\nnach 2 Wochen Vertretung\nam Stück, Wahlwerber nur\nrund um die Wahl.\nZusätzlich binnen 2 Wochen\nab Zugang anfechten.", URL="docs/AustrianLawLean/ArbVG/Betriebsratsschutz.html#AustrianLawLean.ArbVG.Betriebsratsschutz.kuendigungWirkung120", tooltip="Offen: Ersatzmitglied nur nach 2 Wochen Vertretung am Stück, Wahlwerber nur rund um die Wahl. Zusätzlich binnen 2 Wochen ab Zugang anfechten.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12097095/NOR12097095.html", fillcolor="#d0d0d0", peripheries=2];
+  "br" -> "sterbe" [label="sicher nein"];
+  "sterbe" -> "d-kein" [label="sicher nein"];
+  "sterbe" -> "d-sterbe" [label="ja oder\nweiß nicht"];
+  "br" -> "mitgl" [label="ja oder\nweiß nicht"];
+  "mitgl" -> "d-br" [label="ja, sicher"];
+  "mitgl" -> "d-ers" [label="nein oder\nweiß nicht"];
+}

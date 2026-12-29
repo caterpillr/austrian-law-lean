@@ -95,7 +95,7 @@ Geprüft am 16. Dezember 2026 mit tools/mutiere.py (feste Mutationsarten in den 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 12 AlVG | `arbeitslos_beispiele`, `ausnahmen_beispiele`, `geringfuegig_vereinbar_grenzen`, `geringfuegig_grenzen`, `geringfuegig_summe_deckt_einzeln`, `ausbildung_ausnahme_beispiele`
+-- Modultabelle: § 12 AlVG | `arbeitslos_beispiele`, `ausnahmen_beispiele`, `geringfuegig_vereinbar_grenzen`, `aufnahme_vor_365_nicht`, `geringfuegig_grenzen`, `geringfuegig_summe_deckt_einzeln`, `ausbildung_ausnahme_beispiele`
 
 namespace AustrianLawLean.AlVG.Arbeitslosigkeit
 
@@ -129,12 +129,13 @@ def geringfuegig (grenze : Nat) (betraege : List Nat) : Bool := decide (betraege
 inductive Geringfuegigkeitsfall where
   /-- Z 1: seit mindestens `wochen` Wochen ununterbrochen neben einer vollversicherten Erwerbstätigkeit ausgeübt und nach deren Ende fortgeführt. -/
   | nebenVollversicherung (wochen : Nat)
-  /-- Z 2: nach einer Bezugsdauer von `bezugstage` Tagen Arbeitslosengeld (Notstandshilfe) aufgenommen (Unterbrechungen bis 62 Tage
-      unbeachtlich, vom Aufrufer zusammengezählt) und seit `ausuebungsWochen` Wochen ausgeübt. -/
-  | nachBezug (bezugstage ausuebungsWochen : Nat)
-  /-- Z 3: nach 365 Bezugstagen aufgenommen und das 50. Lebensjahr vollendet oder begünstigt behindert (§ 2 BEinstG) oder im Besitz
+  /-- Z 2: erst nach einer Bezugsdauer aufgenommen: `bezugstageBeiAufnahme` sind die Tage Arbeitslosengeld (Notstandshilfe), die beim Beginn der Tätigkeit
+      bereits bezogen waren (Unterbrechungen bis 62 Tage unbeachtlich, vom Aufrufer zusammengezählt); seit `ausuebungsWochen` Wochen ausgeübt. Eine Tätigkeit, die vor
+      dem 365. Tag begonnen hat, fällt nicht darunter, auch wenn inzwischen mehr Tage vorbei sind. -/
+  | nachBezug (bezugstageBeiAufnahme ausuebungsWochen : Nat)
+  /-- Z 3: erst nach 365 Bezugstagen (gezählt beim Beginn der Tätigkeit) aufgenommen und das 50. Lebensjahr vollendet oder begünstigt behindert (§ 2 BEinstG) oder im Besitz
       eines Behindertenpasses (§ 40 BBG). -/
-  | nachBezugBesonders (bezugstage alter : Nat) (beguenstigtOderPass : Bool)
+  | nachBezugBesonders (bezugstageBeiAufnahme alter : Nat) (beguenstigtOderPass : Bool)
   /-- Z 4: nach einer mindestens 52 Wochen dauernden Erkrankung (Kranken-, Rehabilitations- oder Umschulungsgeld) aufgenommen und
       seit `ausuebungsWochen` Wochen ausgeübt. -/
   | nachErkrankung (krankheitswochen ausuebungsWochen : Nat)
@@ -280,6 +281,13 @@ theorem geringfuegig_vereinbar_grenzen :
     geringfuegigVereinbar (.waehrendSchulung 4 25) = true ∧ geringfuegigVereinbar (.waehrendSchulung 3 25) = false ∧
     geringfuegigVereinbar (.waehrendSchulung 4 24) = false := by
   decide
+
+/-- **Satz:** Wird der geringfügige Job schon vor dem 365. Bezugstag aufgenommen, hilft die Ausnahme für Langzeitbezug nicht (Z 2 und Z 3: „nach einer Bezugsdauer … von
+365 Tagen … aufnehmen“). -/
+theorem aufnahme_vor_365_nicht (bt alter wochen : Nat) (b : Bool) (h : bt < 365) :
+    geringfuegigVereinbar (.nachBezug bt wochen) = false ∧ geringfuegigVereinbar (.nachBezugBesonders bt alter b) = false := by
+  have : ¬ 365 ≤ bt := by omega
+  simp [geringfuegigVereinbar, this]
 
 /-- Befund (Abs 6, beidseitig): Geringfügig ist bis einschließlich der Grenze (hier beispielhaft 551,10 Euro), die Summe
     der Einkunftsarten ist maßgeblich; 3 vH des Einheitswertes und 11,1 vH des Umsatzes werden aufgerundet verglichen. -/

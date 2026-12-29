@@ -98,6 +98,9 @@ früher hier genannten Abfragen (`"MSchG §10"` u. a.) lieferten nur das Markens
 * Zum Kündigungsschutz (§ 10) und zum Entlassungsschutz (§ 12) siehe `MSchG/Entlassungsschutz`; die dort
   gelesenen Rechtssätze zu § 10 Abs 1 bis 3 gelten auch für `kuendigung`.
 
+* **OGH RS0052728** (4 Ob 18/83, zuletzt 9 ObA 43/25a; Rechtssatz und Beisätze gelesen): Der Kündigungs- und Entlassungsschutz des Mutterschutzgesetzes schränkt die
+  Auflösung in der Probezeit nicht ein; die Auflösung wegen Schwangerschaft verstößt aber gegen das Gleichbehandlungsgesetz (Beisatz zu 9 ObA 4/05m). Danach rechnet `aufloesung`.
+
 ## Spannungen
 
 ### Nachweis der Schwangerschaft: nach dem Wortlaut gleichzeitig, nach dem Rechtssatz nicht notwendig gleichzeitig
@@ -304,6 +307,32 @@ example :
     kuendigung (.nachFehlgeburt 4) true false false = .keinSonderschutz ∧
     kuendigung .sonst true true false = .keinSonderschutz := by
   decide
+
+/-! ## Lösung in der Probezeit und freie Dienstnehmerinnen -/
+
+/-- Wie `kuendigung`, aber mit der Lösung in der Probezeit: Sie ist nach OGH RS0052728 kein Fall des besonderen Kündigungsschutzes (die Anfechtung nach dem
+    Gleichbehandlungsgesetz bleibt, `GlBG.Beendigung`). -/
+def aufloesung (inProbezeit : Bool) (lage : Lage) (kenntnis nachgemeldet zustimmung : Bool) : Kuendigung :=
+  if inProbezeit then .keinSonderschutz else kuendigung lage kenntnis nachgemeldet zustimmung
+
+/-- Befund: In der Probezeit gibt es nach RS0052728 keinen Sonderschutz, auch nicht bei bekannter Schwangerschaft. -/
+theorem probezeit_kein_sonderschutz (l : Lage) (k n z : Bool) : aufloesung true l k n z = .keinSonderschutz := rfl
+
+/-- § 10 Abs 8 MSchG: Kann eine freie Dienstnehmerin (§ 4 Abs 4 ASVG) die Kündigung anfechten? Wenn wegen der Schwangerschaft oder eines Beschäftigungsverbots bis vier Monate
+    nach der Geburt gekündigt wurde und kein anderes Motiv wahrscheinlicher ist. Die Kündigung ist nicht von selbst unwirksam. Die Frist sind zwei Wochen ab Ausspruch. -/
+def anfechtbarFrei (lage : Lage) (wegenSchwangerschaft anderesMotivWahrscheinlicher : Grundlagen.Wertung.Wertung) : Grundlagen.Wertung.Wertung :=
+  let zeit := match lage with | .schwanger => true | .nachEntbindung m => decide (m < 4) | _ => false
+  if zeit then wegenSchwangerschaft.und anderesMotivWahrscheinlicher.nicht else .nein
+
+/-- Befund: Ohne den Grund Schwangerschaft gibt es keine Anfechtung nach Abs 8, mit ihm schon. -/
+theorem freie_beispiele :
+    anfechtbarFrei .schwanger .ja .nein = .ja ∧ anfechtbarFrei .schwanger .nein .nein = .nein ∧ anfechtbarFrei (.nachEntbindung 4) .ja .nein = .nein ∧
+    anfechtbarFrei .schwanger .ja .ja = .nein ∧ anfechtbarFrei (.nachEntbindung 3) .ja .nein = .ja ∧ anfechtbarFrei (.nachFehlgeburt 0) .ja .nein = .nein ∧
+    anfechtbarFrei .sonst .ja .nein = .nein ∧ anfechtbarFrei .schwanger .offen .nein = .offen := by
+  decide
+
+/-- Befund: Nach der Probezeit ist die Lösung wie eine Kündigung zu behandeln. -/
+theorem aufloesung_nach_probezeit (l : Lage) (k n z : Bool) : aufloesung false l k n z = kuendigung l k n z := rfl
 
 /-- § 10 Abs 3 Satz 3 MSchG: Darf das Gericht der Kündigung zustimmen? Nur wenn der Dienstgeber das
     Dienstverhältnis wegen Einschränkung oder Stilllegung (des Betriebs oder einer Abteilung) nicht

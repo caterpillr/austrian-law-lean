@@ -278,6 +278,32 @@
         "AustrianLawLean/ArbVG/Geschaeftsfuehrung66.lean"
       ],
       "notiz": "nur Abs 8 lit d zitiert"
+    },
+    {
+      "kurz": "BEinstG",
+      "gesetzesnummer": "10008253",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40278482",
+      "hash": "sha256:c2d6c56411cacfdb82203ebe4cbcb6423d7915ff614a585081f9387d85ba3cab",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/BEinstG/Beschwerde19.lean"
+      ]
+    },
+    {
+      "kurz": "BEinstG",
+      "gesetzesnummer": "10008253",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR40170141",
+      "hash": "sha256:79c86a6e5352a0543824a737e6cfaebf30ddea7d0d2d2b523c9670a124851303",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/BEinstG/Beschwerde19.lean"
+      ]
     }
   ],
   "judikatur": [
