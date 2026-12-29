@@ -6,7 +6,7 @@ import AustrianLawLean.Grundlagen.Datum
 
 Fassung: RIS, Landesrecht Wien, geltende Fassung am 30. Dezember 2026 (Gesetzesnummer 20000075). § 25 Dokumentnummer `LWI40014917` (in
 Kraft am 1. Jänner 2021, nach dem RIS-Fassungsvermerk; davor galten zwei frühere Fassungen (vom 16. April bis 31. Dezember 2020 und vom
-1. Jänner 2014 bis 15. April 2020; nicht gelesen).
+1. Jänner 2014 bis 15. April 2020, Daten laut RIS; nicht gelesen).
 
 Zitate (wörtlich, teils mit […] gekürzt):
 * **§ 25 Abs 1** (`LWI40014917`): „Eine Verwaltungsübertretung begeht, wer 1. entgegen § 6 Abs. 1 mit Verordnung der Landesregierung bestimmte Signale des

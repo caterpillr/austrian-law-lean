@@ -31,7 +31,7 @@ Die Funktionen mit einem Datum nehmen es als `stichtag` und geben ein Ergebnis n
 ## Befunde
 
 * **Fremde, die nicht asylberechtigt sind, brauchen fünf Jahre Aufenthalt.** Nach § 5 Abs 3 müssen sie dauerhaft niedergelassen und seit
-  mindestens fünf Jahren tatsächlich und rechtmäßig im Bundesgebiet. Fehlt das, gibt es Leistungen nur, wenn die Gleichstellung
+  mindestens fünf Jahren tatsächlich und rechtmäßig im Bundesgebiet sein. Fehlt das, gibt es Leistungen nur, wenn die Gleichstellung
   nach Abs 4 zwingend geboten ist, oder wenn die Landesregierung nachsieht (Abs 6). Das Modell gibt dann `offen` aus, nie ‚nein‘:
   Abs 6 sieht ein Ermessen vor, das wir nicht ausüben (`personVoraussetzung`).
 * **Der Mindestbetrag von fünf Euro im Monat** (§ 7 Abs 9) wirkt wie eine Schwelle: darunter gibt es nach dem Wortlaut keinen Anspruch
@@ -44,14 +44,13 @@ Die Funktionen mit einem Datum nehmen es als `stichtag` und geben ein Ergebnis n
 ## Rechtsprechung
 
 Stichprobe: Suche nach Gesetzestitel und den Normen § 5, § 6a, § 7 und § 8 (Lvwg und Vwgh, Abfrage vom 29. 12. 2026; nur die
-jüngsten Treffer abgerufen), darunter Entscheidungen des Landesverwaltungsgerichts (etwa KLVwG-533/5/2025, KLVwG-2099/7/2017,
-KLVwG-2100/6/2017) und des Verwaltungsgerichtshofs (Ra 2023/10/0019, Ra 2024/10/0151). Die Volltexte sind für dieses Modell
-alle zum Rechtsbestand nach den Fundstellen gelesen; keine der gelesenen Entscheidungen widerspricht der Rechnung des Modells.
-* **LVwG Kärnten KLVwG-533/5/2025:** Das Deutsch-Österreichische Fürsorgeabkommen erweitert § 5 K-ChG. Solche völkerrechtlichen
+jüngsten Treffer abgerufen). Die folgenden Entscheidungen wurden im Text gelesen; keine widerspricht der Rechnung des Modells.
+* **LVwG Kärnten 21. 8. 2025, KLVwG-533/5/2025** (ECLI:AT:LVWGKA:2025:KLVwG.533.5.2025): Das Deutsch-Österreichische Fürsorgeabkommen erweitert § 5 K-ChG. Solche völkerrechtlichen
   Ansprüche sind nicht modelliert; das Modell antwortet ohne ‚zwingend‘ `offen`, nie ‚nein‘.
-* **KLVwG-2099/7/2017, KLVwG-2100/6/2017:** ergingen zu § 8 in einer früheren Fassung.
-* **VwGH Ra 2023/10/0019:** Taschengeld und Familienbeihilfe, nicht modelliert.
-* **VwGH Ra 2024/10/0151:** Wegfall der Anrechnung des Elterneinkommens nach dem früheren § 6 Abs 1 lit b, nicht modelliert.
+* **LVwG Kärnten 7. 2. 2018, KLVwG-2099/7/2017** (ECLI:AT:LVWGKA:2018:KLVwG.2099.7.2017) und **KLVwG-2100/6/2017**
+  (ECLI:AT:LVWGKA:2018:KLVwG.2100.6.2017): ergingen zu § 8 in einer früheren Fassung.
+* **VwGH 15. 3. 2024, Ra 2023/10/0019** (ECLI:AT:VWGH:2024:RA2023100019.L01): Taschengeld und Familienbeihilfe, nicht modelliert.
+* **VwGH 8. 7. 2025, Ra 2024/10/0151** (ECLI:AT:VWGH:2025:RA2024100151.L01): Wegfall der Anrechnung des Elterneinkommens nach dem früheren § 6 Abs 1 lit b, nicht modelliert.
 * **VwGH Ra 2024/10/0148** (30. 3. 2026) und **Ra 2024/10/0062** (28. 3. 2025) betreffen § 8 Abs 2 (Zusammenrechnung der
   Prozentsätze; alleinstehend oder Haushaltsgemeinschaft) und widersprechen dem Modell nicht.
 
@@ -133,7 +132,8 @@ def personVoraussetzung (stichtag : Datum) (p : Person) (zwingend : Wertung.Wert
 def fassung7 : Datum := ⟨2024, 11, 29⟩
 
 /-- § 7 Abs 9: „Ein Anspruch auf Leistungen gemäß § 8 besteht ab einem errechneten Mindestbetrag von fünf Euro monatlich.“
-    Beträge in Cent; 500 Cent sind fünf Euro. Darunter gibt es keinen Anspruch auf § 8-Leistungen (`nein`). -/
+    Beträge in Cent; 500 Cent sind fünf Euro. Darunter gibt es keinen Anspruch auf § 8-Leistungen (`nein`);
+    `ja` heißt nur, dass der Mindestbetrag erreicht ist, nicht dass die übrigen Voraussetzungen vorliegen. -/
 def mindestbetrag (stichtag : Datum) (monatsbetragCent : Nat) : Option Wertung.Wertung :=
   if Datum.lt stichtag fassung7 then none
   else some (if 500 ≤ monatsbetragCent then .ja else .nein)

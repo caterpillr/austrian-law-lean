@@ -30,12 +30,12 @@ Zivildienstgesetz und zum Rettungswesen), nicht zu §§ 15 oder 18. Vwgh, Vfgh u
 * **Eigenschutz schließt aus (`entschaedigung`)**: „ausschließlich oder überwiegend“ ist eine Wertung (Eingabe). Ist sie `offen`, bleibt die Antwort `offen`.
   Nur Leistungsverpflichtete nach §§ 11 und 12 haben den Anspruch; die Verpflichtungsfrage ist eine Tatsache (Eingabe).
 * **Sechs Monate ab Kenntnis (`anmeldung`)**: Das Gesetz sagt „ab Kenntnis“ und nennt nicht, wovon; das Modell verlangt den Tag der Kenntnis als Eingabe
-  (Lesart: Kenntnis des Anspruchs).  das Ende ist der gleichnamige Tag im sechsten Monat danach (`Datum.plusMonate`). Ein freier Endtag rückt nach `antragsfrist`
+  (Lesart: Kenntnis des Anspruchs). Das Ende ist der gleichnamige Tag im sechsten Monat danach (`Datum.plusMonate`). Ein freier Endtag rückt nach `antragsfrist`
   (§ 33 Abs 2 AVG oder Art 5 EuFrÜb; Lesart, das Landesgesetz ordnet die Verschiebung nicht an). Berührt die Frist die Zeit vom 22. März bis
   30. April 2020, ist das Ergebnis bis zum verlängerten Ende `offen` (COVID-19-VwBG § 2).
 * **Gericht nur ohne Übereinkunft nach sechs Monaten (`gerichtsweg`)**: Mit Übereinkunft `nein`, ohne Übereinkunft nach mehr als sechs Monaten ab
   Anmeldung `ja`, am Endtag und davor `offen`. Eine verspätete Anmeldung (`rechtzeitig` = `nein`) ergibt `nein` („bei sonstigem Verlust“). Das Gesetz nennt das Bezirksgericht am Ort der Handlung (Zuständigkeit nicht geprüft).
-* **Kosten sind Entschädigungen (§ 14 Abs 2)**: Das Modell rechnet die Kosten nicht gesondert; die Entschädigung gilt als Kostenposten des Landes.
+* **Entschädigungen zählen zu den Kosten (§ 14 Abs 2)**: Das Modell rechnet die Kosten nicht gesondert; die Entschädigung gilt als Kostenposten des Landes.
 
 * **Vor Ablauf der sechs Monate** gibt `gerichtsweg` `offen` (Lesart). Gegenlesart: `nein`, weil die Voraussetzung noch nicht erfüllt ist.
 

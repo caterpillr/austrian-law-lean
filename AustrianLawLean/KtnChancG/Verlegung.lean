@@ -6,7 +6,7 @@ import AustrianLawLean.Grundlagen.Datum
 
 Keine Rechtsauskunft. Siehe README.
 
-Kärntner Chancengleichheitsgesetz (K-ChG, Gesetzesnummer 20000218). § 5 Abs 8: Die Leistung läuft weiter, wenn die
+Kärntner Chancengleichheitsgesetz (K-ChG, Gesetzesnummer 20000218), § 5 (`LKT40018031`). § 5 Abs 8: Die Leistung läuft weiter, wenn die
 Verlegung durch die Leistung bedingt ist; Abs 9: geschützte Arbeit auf einem Einzelarbeitsplatz, „nur dann“ und
 „höchstens weitere sechs Monate“; Abs 11: sonst bis zum Ende des Monats der Verlegung, „sofern das andere Land erst ab
 diesem Zeitpunkt vergleichbare Leistungen gewährt“; Abs 13: die Regeln gelten nur, soweit Gegenseitigkeit besteht.

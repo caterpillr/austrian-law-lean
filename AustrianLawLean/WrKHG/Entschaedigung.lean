@@ -6,8 +6,8 @@ import AustrianLawLean.Grundlagen.GrundverkehrFrist
 # Wiener Katastrophenhilfe- und Krisenmanagementgesetz: Kosten, Entschädigung, Schadenersatz und Fristen (§§ 21 bis 23)
 
 Fassung: RIS, Landesrecht Wien, geltende Fassung am 30. Dezember 2026 (Gesetzesnummer 20000075). Dokumentnummern je Bestimmung:
-§ 21 `LWI40001627`, § 22 `LWI40001628`, § 23 `LWI40001629`. Das Gesetz gilt seit dem
-1. Jänner 2014 (§ 28; es ersetzt das Wiener Katastrophenhilfegesetz, LGBl. für Wien Nr. 8/1978).
+§ 21 `LWI40001627`, § 22 `LWI40001628`, § 23 `LWI40001629`. Das Gesetz (LGBl. Nr. 60/2003)
+trat am Tag nach seiner Kundmachung in Kraft (§ 28) und ersetzte das Wiener Katastrophenhilfegesetz, LGBl. für Wien Nr. 8/1978.
 
 Zitate (wörtlich, teils mit […] gekürzt):
 * **§ 21 Abs 2** (`LWI40001627`): „Wer mutwillig einen Einsatz nach diesem Gesetz veranlasst oder vorsätzlich oder grob fahrlässig einen Umstand
@@ -52,8 +52,10 @@ VwGH, Landesverwaltungsgerichten, Justiz) ohne Treffer. Das Modul stützt sich a
 
 ## Geltungsbeginn
 
-Das Gesetz gilt seit dem 1. Jänner 2014 (`inkrafttreten`). Nur `schadenFristEingehalten` prüft das Datum; `gerichtsweg` und `entschaedigung` tun es nicht. Für Vorfälle davor antwortet `schadenFristEingehalten` `offen`, weil das frühere Wiener Katastrophenhilfegesetz
-(LGBl. für Wien Nr. 8/1978) gilt und hier nicht modelliert ist. Die RIS-Liste führt für §§ 21 bis 23 keine frühere Fassung.
+Als Inkrafttretensdatum der §§ 21 bis 23 führt das RIS den 1. Jänner 2014. Das passt nicht zu § 28 (Tag nach der Kundmachung von
+LGBl. Nr. 60/2003); den Tag der Kundmachung hat dieses Modul nicht geprüft. `schadenFristEingehalten` antwortet deshalb erst für Schäden ab dem
+Datum des RIS (`inkrafttretenLautRIS`), davor `offen`: Das heißt nur ‚nicht geprüft‘, nicht dass damals das frühere Gesetz galt. `gerichtsweg`,
+`entschaedigung` und `kostenersatz` prüfen kein Datum. Die RIS-Liste führt für §§ 21 bis 23 keine frühere Fassung.
 
 ## Nicht modelliert
 
@@ -76,8 +78,9 @@ open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung
 open AustrianLawLean.Grundlagen.GrundverkehrFrist (antragsfrist)
 
-/-- Inkrafttreten des Gesetzes am 1. Jänner 2014 (§ 28; Fassung laut RIS). Davor gilt das frühere Wiener Katastrophenhilfegesetz (nicht modelliert). -/
-def inkrafttreten : Datum := ⟨2014, 1, 1⟩
+/-- Inkrafttretensdatum der §§ 21 bis 23 laut RIS. Das Gesetz selbst ist älter (§ 28, LGBl. Nr. 60/2003, siehe Kopf); für Tage davor antwortet
+    das Modell `offen` (nicht geprüft). -/
+def inkrafttretenLautRIS : Datum := ⟨2014, 1, 1⟩
 
 /-- Die beiden Arten der Entschädigung nach § 22 Abs 1: Schäden durch Maßnahmen nach § 18 und Sach- und Dienstleistungen auf Anordnung nach §§ 19 und 20. -/
 inductive Grund where
@@ -129,9 +132,9 @@ theorem wrkhg_gerichtsweg_grenze :
 /-- Schadenersatz für Helfer (§ 23 Abs 1) muss binnen sechs Monaten ab Schadenseintritt schriftlich bei der Gemeinde angemeldet sein (§ 23 Abs 2
     Satz 1). `eintritt` (Eingabe): der Tag des Schadenseintritts. Die Frist endet am gleichnamigen Tag im sechsten Monat danach (`Datum.plusMonate`),
     ein freier Endtag rückt nach `antragsfrist`. Nach Fristablauf zählt nur der Nachweis, dass der Berechtigte nicht in der Lage war (`nachweis`,
-    Wertung, Eingabe); `Wertung.oder` drückt beides zusammen aus: fristgerecht ist `ja`, sonst entscheidet der Nachweis. Vor dem Inkrafttreten: `offen`. -/
+    Wertung, Eingabe); `Wertung.oder` drückt beides zusammen aus: fristgerecht ist `ja`, sonst entscheidet der Nachweis. Vor dem Datum des RIS (`inkrafttretenLautRIS`): `offen`. -/
 def schadenFristEingehalten (eintritt anmeldung : Datum) (nachweis : Wertung) : Wertung :=
-  if Datum.lt eintritt inkrafttreten then .offen
+  if Datum.lt eintritt inkrafttretenLautRIS then .offen
   else Wertung.oder (antragsfrist eintritt (eintritt.plusMonate 6) anmeldung) nachweis
 
 /-- Anmeldung am 5. November 2021 (Schadenseintritt 5. Mai 2021; das Ende ist Freitag, 5. November 2021) ist rechtzeitig, am Montag, 8. November 2021,
@@ -141,7 +144,7 @@ example : schadenFristEingehalten ⟨2021, 5, 5⟩ ⟨2021, 11, 5⟩ .nein = .ja
     schadenFristEingehalten ⟨2021, 5, 5⟩ ⟨2022, 1, 10⟩ .ja = .ja := by
   decide +kernel
 
-/-- Vor dem 1. Jänner 2014 ist das Ergebnis `offen`. -/
+/-- Vor dem 1. Jänner 2014 (Datum des RIS) ist das Ergebnis `offen`: nicht geprüft. -/
 example : schadenFristEingehalten ⟨2013, 5, 5⟩ ⟨2013, 6, 1⟩ .nein = .offen := by
   decide +kernel
 

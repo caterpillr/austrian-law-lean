@@ -90,3 +90,11 @@ Vorschlag: im Docstring „`ja` = ganz zum Schutz; teilweise = `offen`“.
 | 3.3 | NÖ `gerichtsweg` mit Eingabe `rechtzeitig` |
 | 3.4 | Lesart und Gegenlesart im Kopf (Wien, Steiermark) |
 | 4 | „Ja“ in der Fristantwort gestrichen, Wien § 6 Abs 2/3 und § 17 unter „Nicht modelliert“; die übrigen Punkte bleiben (Namen, zusätzliche Grenztage) |
+
+## Nachtrag (Schlussprüfung)
+
+* **`WrKHG/Entschaedigung.lean`, Geltungsbeginn (Klasse 1, behoben):** Der Kopf sagte, das Gesetz gelte seit dem 1. Jänner 2014 (§ 28) und
+  davor sei das frühere Gesetz anzuwenden. § 28 nennt aber den Tag nach der Kundmachung, und das Gesetz ist LGBl. Nr. 60/2003; der 1. Jänner 2014
+  ist nur das Inkrafttretensdatum, das das RIS zu §§ 21 bis 23 führt. Der Kopf sagt das jetzt, die Definition heißt `inkrafttretenLautRIS`, und `offen`
+  vor diesem Tag bedeutet ‚nicht geprüft‘. Kein Ergebnis hat sich geändert.
+* **`StmkKSG/Entschaedigung.lean` (Klasse 4, behoben):** § 14 Abs 2 zählt Entschädigungen zu den Kosten, nicht umgekehrt.
