@@ -2771,6 +2771,7 @@ import AustrianLawLean.Fragen.WaffenWeitergeben
 import AustrianLawLean.Fragen.WahlenLandGemeinde
 import AustrianLawLean.Fragen.WaldBegriff
 import AustrianLawLean.Fragen.WaldFlaechen
+import AustrianLawLean.Fragen.WasserAnschluss
 import AustrianLawLean.Fragen.WasserPlanungUndHochwasserkarten
 import AustrianLawLean.Fragen.WasserrechtsverfahrenUndEntschaedigung
 import AustrianLawLean.Fragen.WasserschutzUndHochwasser
@@ -4393,6 +4394,9 @@ import AustrianLawLean.NOeVAG.Anzeige
 import AustrianLawLean.NOeVAG.Betrieb
 import AustrianLawLean.NOeVAG.Geltung
 import AustrianLawLean.NOeVAG.Verfahren
+import AustrianLawLean.NOeWLAG.Anschlusszwang
+import AustrianLawLean.NOeWLAG.Strafen
+import AustrianLawLean.NOeWLAG.WCSpuelung
 import AustrianLawLean.NotariatsaktsG.Pflicht
 import AustrianLawLean.NoVAG.Abgabe
 import AustrianLawLean.NoVAG.Tarif
@@ -4554,6 +4558,8 @@ import AustrianLawLean.OoeWBFG.FoerderbarePerson
 import AustrianLawLean.OoeWBFG.Foerderungswerber
 import AustrianLawLean.OoeWBFG.Kuendigung
 import AustrianLawLean.OoeWBFG.Voraussetzungen
+import AustrianLawLean.OoeWVG.Anschluss
+import AustrianLawLean.OoeWVG.Ausnahmen
 import AustrianLawLean.ORFBeitrG.Befreiung
 import AustrianLawLean.ORFBeitrG.Beitragspflicht
 import AustrianLawLean.ORFBeitrG.Meldung
@@ -6238,6 +6244,7 @@ import AustrianLawLean.VbgVergNG.Nachpruefung
 import AustrianLawLean.VbgWBFG.Antragsberechtigung
 import AustrianLawLean.VbgWBFG.Foerderungswerber
 import AustrianLawLean.VbgWBFG.Rueckforderung
+import AustrianLawLean.VbgWVG.Anschluss
 import AustrianLawLean.VbVG.AllgemeineStrafgesetze
 import AustrianLawLean.VbVG.Geldbusse
 import AustrianLawLean.VbVG.Geltung

@@ -3572,6 +3572,9 @@
 | [`NOeVAG/Betrieb.lean`](AustrianLawLean/NOeVAG/Betrieb.lean) | §§ 3, 5, 9, 10, 11, 14, 15, 19 NÖ Veranstaltungsgesetz | `ankuendigungAm`, `staetteBehoerde`, `raeumungErlaubt`, `strafnorm` |
 | [`NOeVAG/Geltung.lean`](AustrianLawLean/NOeVAG/Geltung.lean) | §§ 1, 2, 13 NÖ Veranstaltungsgesetz | `ausnahme`, `verboten`, `filmbesuch`, `begleitung_grenze_14` |
 | [`NOeVAG/Verfahren.lean`](AustrianLawLean/NOeVAG/Verfahren.lean) | §§ 3, 7, 8, 8a, 10, 12 NÖ Veranstaltungsgesetz | `unterbrechungspflicht`, `untersagungZulaessig`, `verlaesslich7`, `staetteBewilligungsfrei` |
+| [`NOeWLAG/Anschlusszwang.lean`](AustrianLawLean/NOeWLAG/Anschlusszwang.lean) | §§ 1, 2 NÖ WLAG | `grenze_50m_zwang`, `feststehend_schlaegt_offen` |
+| [`NOeWLAG/Strafen.lean`](AustrianLawLean/NOeWLAG/Strafen.lean) | § 12 NÖ WLAG | `hoechststrafe_gruppen`, `z8_entfaellt_bei_sachbeschaedigung` |
+| [`NOeWLAG/WCSpuelung.lean`](AustrianLawLean/NOeWLAG/WCSpuelung.lean) | §§ 2a, 13 Abs 4 NÖ WLAG | `voraussetzungen`, `uebergang_abgelaufen` |
 | [`NotariatsaktsG/Pflicht.lean`](AustrianLawLean/NotariatsaktsG/Pflicht.lean) | § 1 Notariatsaktsgesetz (Ehepakte, Verträge zwischen Ehegatten, Schenkung ohne Übergabe, Blinde) | `ehegattenvertrag_braucht_notariatsakt`, `schenkung_mit_uebergabe_ohne` |
 | [`NoVAG/Abgabe.lean`](AustrianLawLean/NoVAG/Abgabe.lean) | §§ 1, 3, 4, 5, 6 Abs 9 NoVAG, VwGH Ro 2024/15/0031 | `elektro_nie_steuerpflichtig`, `verguetung_unter_einem_fuenftel`, `nova_nicht_in_ust` |
 | [`NoVAG/Tarif.lean`](AustrianLawLean/NoVAG/Tarif.lean) | § 6 Abs 1, 2, 4, 6, 7 NoVAG (Abzugsbetrag, Malus, Jahreswerte 2025 bis 2027, Altwerte) | `pkw_jahreswerte`, `steuerPkw_monoton_co2`, `steuerPkw_monoton_jahr`, `altwerte_nie_teurer` |
@@ -3732,6 +3735,8 @@
 | [`OoeWBFG/Foerderungswerber.lean`](AustrianLawLean/OoeWBFG/Foerderungswerber.lean) | § 7 Abs 1, 1a Oö. WBFG 1993 | `ergebnis_nie_ja`, `verwandter_eigentumserwerb_ohne_grenze` |
 | [`OoeWBFG/Kuendigung.lean`](AustrianLawLean/OoeWBFG/Kuendigung.lean) | §§ 28, 29, 30, 34 Abs 2 und 3 Oö. WBFG 1993 | `verbot_nur_darlehen`, `mindestanteil_partner_ohne_gleichstellung`, `bauzuschuss_nur_bei_auflagen` |
 | [`OoeWBFG/Voraussetzungen.lean`](AustrianLawLean/OoeWBFG/Voraussetzungen.lean) | § 6 Abs 2, 3, 6, §§ 11 bis 13, 16 Abs 1, 17 Oö. WBFG 1993 | `eigenheim_ohne_flaechengrenze`, `beispiel_traeger_unterschied` |
+| [`OoeWVG/Anschluss.lean`](AustrianLawLean/OoeWVG/Anschluss.lean) | §§ 5, 6 Oö. WVG 2015 | `grenze_50m`, `genossenschaft_befreit` |
+| [`OoeWVG/Ausnahmen.lean`](AustrianLawLean/OoeWVG/Ausnahmen.lean) | §§ 5 Abs 5, 6 Abs 2, 7 Oö. WVG 2015 | `antragsfrist_grenze`, `erloeschen_grenze` |
 | [`ORFBeitrG/Befreiung.lean`](AustrianLawLean/ORFBeitrG/Befreiung.lean) | §§ 5, 6, 15 ORFBeitrG | `mehr_einkommen_nie_besser`, `pauschale_2028_kleiner`, `grenze_2026` |
 | [`ORFBeitrG/Beitragspflicht.lean`](AustrianLawLean/ORFBeitrG/Beitragspflicht.lean) | §§ 2, 3, 4, 6, 7, 8 ORFBeitrG, § 31 Abs 19 ORF-G, VwGH Ra 2025/15/0009, Ra 2025/15/0014 | `einmal_je_adresse`, `betriebsstaette_verdraengt_privatpflicht`, `fassungen_unterschiedlich`, `deckel_100`, `staffelung_monoton` |
 | [`ORFBeitrG/Meldung.lean`](AustrianLawLean/ORFBeitrG/Meldung.lean) | § 9 Abs 1, 5 ORF-Beitrags-Gesetz 2024 | `orf_meldung_beispiele` |
@@ -5406,6 +5411,7 @@
 | [`VbgWBFG/Antragsberechtigung.lean`](AustrianLawLean/VbgWBFG/Antragsberechtigung.lean) | §§ 3, 15, 18 Abs 3 und 4, 20 Wohnbauförderungsgesetz Vorarlberg | `gemeinde_wohnheim`, `ersterwerb_haertefall` |
 | [`VbgWBFG/Foerderungswerber.lean`](AustrianLawLean/VbgWBFG/Foerderungswerber.lean) | §§ 3, 4, 10, 15, 16 Wohnbauförderungsgesetz Vorarlberg, VwGH Ra 2017/01/0013 | `mietwohnung_ohne_einkommensgrenze`, `erneuerung_20_jahre`, `wohnbeihilfe_fallend` |
 | [`VbgWBFG/Rueckforderung.lean`](AustrianLawLean/VbgWBFG/Rueckforderung.lean) | §§ 6, 7, 7a, 12, 13, 13a, 17 Vbg. Wohnbauförderungsgesetz | `kreditklausel`, `wohnbeihilfeklausel`, `lit_f_nicht_bei_mietwohnungen` |
+| [`VbgWVG/Anschluss.lean`](AustrianLawLean/VbgWVG/Anschluss.lean) | §§ 3, 4, 11 Vlbg. WVG | `grenze_100m`, `kein_recht_neben_zwang` |
 | [`VbVG/AllgemeineStrafgesetze.lean`](AustrianLawLean/VbVG/AllgemeineStrafgesetze.lean) | § 12 VbVG (Allgemeine Strafgesetze, Vollstreckungsverjährung) | `vbvgVollstreckungsfrist_grenzen` |
 | [`VbVG/Geldbusse.lean`](AustrianLawLean/VbVG/Geldbusse.lean) | §§ 4 bis 7 VbVG, OGH RS0129907, RS0130896 | `hoechstbusse_nie_ueber_5_4_mio`, `hoechstzahl_monoton`, `ueber_70_nie_ganz_nachgesehen`, `teilnachsicht_nie_ganz` |
 | [`VbVG/Geltung.lean`](AustrianLawLean/VbVG/Geltung.lean) | §§ 28–31, Art 24 VbVG (Inkrafttreten, Fassungen, Übergang) | `vbvg_fassungsgrenzen` |
