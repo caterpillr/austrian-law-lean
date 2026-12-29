@@ -20,13 +20,14 @@ Keine Rechtsauskunft. Siehe README.
 
 ## Rechtsprechung
 
-VwGH-Rechtssätze, RIS-Normsuche vom 29. 12. 2026: `K-StrG 2017` und `StrG Krnt 2017` je 0 Treffer, VfGH ebenso. Zum Vorgänger
-(`LStG Krnt 1991`) 92 Treffer beim VwGH, keine beim VfGH und OGH (Justiz); gelesen wurden die zehn neuesten, die nicht schon in anderen
-Modulen stehen, davon betrifft keiner §§ 8, 20, 22, 28 oder 34. Die übrigen 82, die Entscheidungstexte und eine Volltextsuche nicht.
+VwGH-Rechtssätze, RIS-Normsuche vom 29. 12. 2026: `K-StrG 2017` und `StrG Krnt 2017` je 0 Treffer, beim VfGH `K-StrG 2017` 0 Treffer. Zum Vorgänger
+(`LStG Krnt 1991`) 92 Treffer beim VwGH, keine beim VfGH und OGH (Justiz); gelesen wurde je der erste Rechtssatz der zehn neuesten
+Geschäftszahlen, die nicht schon in anderen Modulen stehen, davon betrifft keiner §§ 8, 20, 22, 28 oder 34. Die übrigen 82, die Entscheidungstexte und eine Volltextsuche nicht.
 
 ## Geltungsbeginn
 
-Jede Funktion nimmt den Tag, nach dem gefragt wird (`stichtag`), und sagt vor dem maßgeblichen Stand `none`.
+Die Funktionen, die nach dem Tag fragen (`stichtag`), sagen vor dem maßgeblichen Stand `none`; die übrigen (etwa die Reihung oder die
+Fälligkeit) gelten ab dem 10. März 2017.
 
 ## Befunde
 
@@ -34,15 +35,19 @@ Jede Funktion nimmt den Tag, nach dem gefragt wird (`stichtag`), und sagt vor de
 * **Auf einer Landesstraße im Ortsgebiet räumt die Straßenverwaltung den Schnee, die Gemeinde fährt den abgeräumten Schnee ab und bezahlt
   das selbst, soweit nicht die Anrainer verpflichtet sind (`schnee_raeumen_und_abfuehren`).**
 * **Lawinen und Schneeverwehungen zählen zur Erhaltung, nicht zur Schneeräumung: Bei der Verbindungsstraße bleibt der Kreis derselbe, beim
-  Radverkehrsweg zahlt sie die Gemeinde (`lawine_radweg`).**
+  Radverkehrsweg liegt die Erhaltung bei den Gemeinden (`lawine_radweg`).** Vorbehalten sind zivilrechtliche Vereinbarungen mit der
+  Landesstraßenverwaltung (§ 16 Abs 7); die Kosten der Wiederinstandsetzung nach Elementarereignissen verteilt § 16 Abs 6 auf Land und
+  Gemeinde bzw. andere Träger. Beides rechnet das Modell nicht.
 * **Die Novelle LGBl. Nr. 44/2023 hat die Kosten der Schneeräumung umgedreht: Bis 30. Juni 2023 zahlten auf Landesstraßen die Gemeinden,
-  außer auf den durch Verordnung bestimmten Strecken; seit 1. Juli 2023 zahlt die Straßenverwaltung (`schneekosten_seit_2023_beim_land`).**
+  außer auf den durch Verordnung bestimmten Strecken; seit 1. Juli 2023 zahlt die Straßenverwaltung (`schneekosten_seit_2023_bei_der_strassenverwaltung`).**
 
 Zu § 28: Die Säuberung und Streuung von Gehsteigen trifft im Ortsgebiet weitgehend die Anrainer (§ 93 StVO 1960, Modul
 `StVO.Anrainerpflichten`, Ausnahmen dort). Dann besorgt die Gemeinde sie nicht; das Modell nimmt das als Eingabe `obliegtAnrainern`.
 
 ## Nicht modelliert
 
+* § 16 Abs 6 und 7: Wiederinstandsetzung überregionaler Radverkehrswege und Vereinbarungen über ihre Erhaltungskosten.
+* § 34 der früheren Fassung: auch der Satz über Lawinen und Schneeverwehungen.
 * § 34 Abs 2: sinngemäße Anwendung der §§ 45 und 46 (Inanspruchnahme von Arbeitskräften und Hilfsmitteln).
 * § 20 Abs 2 zweiter Satz: Abschlagszahlungen nach Baufortschritt, ohne Maß.
 * § 34 der früheren Fassung: Abs 5 (Beitrag benachbarter Gemeinden) und Abs 6 (Schneeräumungsplan); die Bezirksstraßen (mit der Novelle
@@ -148,7 +153,7 @@ def gemeindeLeistet (stichtag : Datum) (art : Strassenart) (imOrtsgebiet : Bool)
   if Datum.lt stichtag ab2017 || art != .landesstrasse || !imOrtsgebiet then none
   else some (Wertung.nicht obliegtAnrainern)
 
-/-- Jede aufgezählte Arbeit folgt derselben Regel. -/
+/-- Jede aufgezählte Arbeit folgt derselben Regel (ausgewiesen: folgt durch `rfl` aus der Definition). -/
 theorem jede_arbeit_gleich (stichtag : Datum) (art : Strassenart) (o : Bool) (a b : Arbeit28) (w : Wertung) :
     gemeindeLeistet stichtag art o a w = gemeindeLeistet stichtag art o b w := rfl
 
@@ -237,7 +242,7 @@ example : schneeKostenBis2023 ⟨2023, 1, 10⟩ .landesstrasse true = some .land
 
 /-- Auf einer Landesstraße, die nicht zu den bestimmten Strecken gehörte, zahlten bis 30. Juni 2023 die Gemeinden, seit 1. Juli 2023 die
     Straßenverwaltung. -/
-theorem schneekosten_seit_2023_beim_land :
+theorem schneekosten_seit_2023_bei_der_strassenverwaltung :
     schneeKostenBis2023 ⟨2023, 6, 30⟩ .landesstrasse false = some .gemeinden ∧
     winterKosten ⟨2023, 7, 1⟩ .landesstrasse .schneeraeumung = some .strassenverwaltung := by decide
 
@@ -268,22 +273,24 @@ structure Anteile20 where
 /-- **§ 20 Abs 1:** Land ein Drittel, Eisenbahnunternehmen zwei Drittel. Verpflichtet ein besonderer Rechtstitel das Unternehmen oder einen
     Dritten (`besondererTitel`), entscheidet der Titel (`none`). ‚Unter Berücksichtigung allfälliger Beitragsleistungen nach den §§ 32
     und 33‘ sagt nicht, wessen Anteil die Beiträge mindern: Ist ein Beitrag geleistet, sagt das Modell ebenfalls `none`.
+    Für ‚besondere Verbesserungen‘ (`besondereVerbesserung`) verlangt § 19 Abs 2 eine Einigung der Erhaltungspflichtigen, sonst entscheidet
+    die Landesregierung; ob dabei auch der Schlüssel des § 20 offen ist, sagt der Text nicht: `none`.
     @key 20000303/p20/abs1 -/
-def eisenbahnAnteile (stichtag : Datum) (besondererTitel : Bool) (beitraege : Nat) (kosten : Rat) : Option Anteile20 :=
-  if Datum.lt stichtag ab2017 || besondererTitel || beitraege != 0 then none
+def eisenbahnAnteile (stichtag : Datum) (besondereVerbesserung besondererTitel : Bool) (beitraege : Nat) (kosten : Rat) : Option Anteile20 :=
+  if Datum.lt stichtag ab2017 || besondereVerbesserung || besondererTitel || beitraege != 0 then none
   else some ⟨kosten / 3, 2 * kosten / 3⟩
 
 /-- Ohne Titel und ohne Beiträge trägt das Land ein Drittel und das Unternehmen das Doppelte. -/
 theorem eisenbahnzufahrt_ein_drittel (stichtag : Datum) (h : Datum.lt stichtag ab2017 = false) (kosten : Rat) :
-    eisenbahnAnteile stichtag false 0 kosten = some ⟨kosten / 3, 2 * kosten / 3⟩ := by
+    eisenbahnAnteile stichtag false false 0 kosten = some ⟨kosten / 3, 2 * kosten / 3⟩ := by
   simp [eisenbahnAnteile, h]
 
-example : eisenbahnAnteile ⟨2026, 12, 29⟩ false 0 900 = some ⟨900 / 3, 2 * 900 / 3⟩ :=
+example : eisenbahnAnteile ⟨2026, 12, 29⟩ false false 0 900 = some ⟨900 / 3, 2 * 900 / 3⟩ :=
   eisenbahnzufahrt_ein_drittel _ (by decide) _
-example : (eisenbahnAnteile ⟨2026, 12, 29⟩ false 0 900).map (·.land) = some 300 ∧
-    (eisenbahnAnteile ⟨2026, 12, 29⟩ false 0 900).map (·.eisenbahnunternehmen) = some 600 ∧
-    eisenbahnAnteile ⟨2026, 12, 29⟩ true 0 900 = none ∧ eisenbahnAnteile ⟨2026, 12, 29⟩ false 1 900 = none ∧
-    eisenbahnAnteile ⟨2017, 3, 9⟩ false 0 900 = none := by decide +kernel
+example : (eisenbahnAnteile ⟨2026, 12, 29⟩ false false 0 900).map (·.land) = some 300 ∧
+    (eisenbahnAnteile ⟨2026, 12, 29⟩ false false 0 900).map (·.eisenbahnunternehmen) = some 600 ∧
+    eisenbahnAnteile ⟨2026, 12, 29⟩ false true 0 900 = none ∧ eisenbahnAnteile ⟨2026, 12, 29⟩ true false 0 900 = none ∧ eisenbahnAnteile ⟨2026, 12, 29⟩ false false 1 900 = none ∧
+    eisenbahnAnteile ⟨2017, 3, 9⟩ false false 0 900 = none := by decide +kernel
 
 /-- **§ 20 Abs 2 erster Satz:** Ist der Anteil zu entrichten? Baukosten nach Vollendung des Baus, Erhaltungskosten nach Schluss des
     Kalenderjahres, jeweils ‚auf Grund‘ der Kostenaufteilung der Landesstraßenverwaltung (ohne sie nicht).

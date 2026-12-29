@@ -18,9 +18,9 @@ Keine Rechtsauskunft. Siehe README.
 
 ## Rechtsprechung
 
-VwGH-Rechtssätze, RIS-Normsuche vom 29. 12. 2026: `K-StrG 2017` und `StrG Krnt 2017` je 0 Treffer, VfGH ebenso. Zum Vorgänger
-(`LStG Krnt 1991`) 92 Treffer beim VwGH, keine beim VfGH und OGH (Justiz); gelesen wurden die zehn neuesten, die nicht schon in anderen
-Modulen stehen.
+VwGH-Rechtssätze, RIS-Normsuche vom 29. 12. 2026: `K-StrG 2017` und `StrG Krnt 2017` je 0 Treffer, beim VfGH `K-StrG 2017` 0 Treffer. Zum Vorgänger
+(`LStG Krnt 1991`) 92 Treffer beim VwGH, keine beim VfGH und OGH (Justiz); gelesen wurde je der erste Rechtssatz der zehn neuesten
+Geschäftszahlen, die nicht schon in anderen Modulen stehen.
 
 * **VwGH 23. 7. 2009, 2007/05/0056** (`ECLI:AT:VWGH:2009:2007050056.X01`), zu § 11 Abs 2 und 3 LStG 1991 (Bewilligung mit Auflagen, heute
   § 13 Abs 2 und 4; **Analogie**): »Damit kann aber nicht eine Prüfung gemeint sein, die erst klärt, ob überhaupt den Sicherheitsanforderungen Rechnung getragen werden kann; die Vorschreibung einer Sicherheitsüberprüfung, deren Ausgang ungewiss ist, vermag die Erfüllung der gesetzlichen Voraussetzungen nicht zu erreichen und ist daher als Auflage ungeeignet.« Satz `ungewisse_pruefung_keine_auflage`.
@@ -29,7 +29,8 @@ Nicht gelesen: die übrigen 82 Rechtssätze, Entscheidungstexte.
 
 ## Geltungsbeginn
 
-Jede Funktion nimmt den Tag, nach dem gefragt wird, und sagt vor dem maßgeblichen Stand `none`.
+Die Funktionen, die nach dem Tag fragen (`stichtag`, bei den Fristen der Tag der Kundmachung), sagen vor dem maßgeblichen Stand `none`;
+`inListe1a`, `geringfuegig` und `zustellungRechnerisch` sind Hilfsschritte ohne eigenen Tag.
 
 Die COVID-19-Hemmung der Fristen (März und April 2020) kommt nicht in Betracht: Das einzige Fristende im Modul (`beschwerdeEnde`, § 13
 Abs 9) wird erst für Kundmachungen ab dem 1. Jänner 2025 gerechnet.
@@ -41,16 +42,19 @@ Abs 9) wird erst für Kundmachungen ab dem 1. Jänner 2025 gerechnet.
 * **Maßnahmen an einer bestehenden Landesstraße »dürfen« vorgesehen werden, wenn die Bewilligung der Gebäude älter als 15 Jahre ist; der Tag
   genau 15 Jahre danach reicht noch nicht (`fuenfzehn_jahre_genau`).**
 * **Die Beschwerdefrist gegen die Straßenbewilligung läuft ab der Zustellfiktion zwei Wochen nach der Kundmachung; fällt deren letzter Tag auf
-  einen freien Tag, hängt das Ende davon ab, ob die Fiktion sich verschiebt (`beschwerdefrist_offen`).**
+  einen freien Tag, kann das Ende davon abhängen, ob die Fiktion sich verschiebt (`beschwerdefrist_offen`).** ‚Rechtzeitig‘ meint den Tag
+  der Einbringung; dass die Tage des Postlaufs nicht in die Frist eingerechnet werden (§ 33 Abs 3 AVG), ist nicht Teil der Rechnung.
 
 ## Nicht modelliert
 
 * § 13 Abs 6 (Augenschein), Abs 7 (Verfahren nach dem Kärntner Naturschutzgesetz 2002, Ersatz der naturschutzrechtlichen Bewilligung), Abs 9
   zweiter Satz (Akteneinsicht).
-* § 10 Abs 5 erster Satz wird nur als Befugnis abgebildet, nicht der Inhalt der Vereinbarung.
+* § 10 Abs 5: Von den Vereinbarungen ist nur abgebildet, dass ein Kostenbeitrag sie braucht, nicht ihr Inhalt.
+* § 13 Abs 8 Schlussteil: Kundmachung der Bewilligungen auf der Homepage.
 
 Zuordnung der übrigen Stellen:
 * @nicht-modelliert 20000303/p13/abs6: Verfahrensschritt Augenschein
+* @nicht-modelliert 20000303/p13/abs8/s1: Pflicht der Behörde zur Kundmachung auf ihrer Homepage
 * @nicht-modelliert 20000303/p13/abs7: Verfahren nach dem Kärntner Naturschutzgesetz 2002, eigenes Gesetz
 -/
 
@@ -167,13 +171,22 @@ def inListe1a : Umbau → Bool
   | .salzsiloOderSoleanlage => true
   | .anderes => false
 
+/-- Steht der Umbau seiner Art nach in der Liste, aber ihre ‚sofern‘-Bedingung ist verfehlt? -/
+def bedingungVerfehlt : Umbau → Bool
+  | .linienfuehrung v b => decide (b < 2 * v)
+  | .abbiegespur quert => quert
+  | _ => false
+
 /-- **§ 13 Abs 1a:** Ist es eine geringfügige Straßenverbesserung? Die Definition verlangt, dass der Umbau nach den technischen Wissenschaften
     errichtet wird und die Anlagenverhältnisse nur unwesentlich verändert. ‚Dies gilt … insbesondere für‘ die Fälle der Liste: Ob dort die
     Unwesentlichkeit zusätzlich zu prüfen ist, ist offen; für gelistete Fälle ohne feststehende Voraussetzungen sagt das Modell `offen`.
+    Ist die ‚sofern‘-Bedingung eines Listenfalls verfehlt (mehr als die halbe Fahrbahnbreite, Querung einer weiteren Fahrbahn), sagt der Text
+    nicht, ob die allgemeine Formel den Umbau dennoch erfassen kann: Auch dann `offen` statt ‚geringfügig‘.
     @key 20000303/p13/abs1a -/
 def geringfuegig (umbau : Umbau) (technisch unwesentlich : Wertung) : Wertung :=
   let allgemein := Wertung.und technisch unwesentlich
   if inListe1a umbau then (match allgemein with | .ja => .ja | _ => .offen)
+  else if bedingungVerfehlt umbau then (match allgemein with | .nein => .nein | _ => .offen)
   else allgemein
 
 /-- **§ 13 Abs 1:** Braucht die Straßenverwaltung für die Herstellung eine Bewilligung? Ja, außer bei Straßenverbesserungen geringfügiger Art.
@@ -189,7 +202,8 @@ example : bewilligungspflichtig ⟨2026, 12, 29⟩ .sanierungAmBestand .ja .ja =
     bewilligungspflichtig ⟨2026, 12, 29⟩ .fahrbahnteiler .ja .offen = some .offen ∧
     bewilligungspflichtig ⟨2026, 12, 29⟩ .anderes .ja .nein = some .ja ∧
     bewilligungspflichtig ⟨2026, 12, 29⟩ (.linienfuehrung 400 600) .ja .nein = some .ja ∧
-    bewilligungspflichtig ⟨2026, 12, 29⟩ (.abbiegespur true) .ja .ja = some .nein ∧
+    bewilligungspflichtig ⟨2026, 12, 29⟩ (.abbiegespur true) .ja .ja = some .offen ∧
+    bewilligungspflichtig ⟨2026, 12, 29⟩ (.linienfuehrung 400 600) .ja .ja = some .offen ∧
     bewilligungspflichtig ⟨2023, 6, 30⟩ .sanierungAmBestand .ja .ja = none := by decide
 
 /-- Ausgang des Bewilligungsverfahrens. -/
@@ -250,13 +264,28 @@ inductive Beteiligter where
   | andere
   deriving DecidableEq, Repr
 
-/-- **§ 13 Abs 3:** ‚Parteien des Verfahrens sind außer dem Antragsteller nur die örtlich in Betracht kommenden Gemeinden‘.
-    @key 20000303/p13/abs3 -/
-def partei (stichtag : Datum) (wer : Beteiligter) : Option Bool :=
-  if Datum.lt stichtag ab2017 then none else some (wer != .andere)
+/-- Wie weit die Parteistellung reicht. -/
+inductive Parteistellung where
+  /-- Der Antragsteller: ohne Einschränkung. -/
+  | uneingeschraenkt
+  /-- Die Gemeinden: nur zu den öffentlichen Interessen der gefahrlosen Benützbarkeit der Straße und des örtlichen Verkehrsbedürfnisses. -/
+  | gefahrlosigkeitUndOertlicherVerkehr
+  | keine
+  deriving DecidableEq, Repr
 
-example : partei ⟨2026, 12, 29⟩ .antragsteller = some true ∧ partei ⟨2026, 12, 29⟩ .gemeindeOertlich = some true ∧
-    partei ⟨2026, 12, 29⟩ .andere = some false ∧ partei ⟨2017, 3, 9⟩ .andere = none := by decide
+/-- **§ 13 Abs 3:** ‚Parteien des Verfahrens sind außer dem Antragsteller nur die örtlich in Betracht kommenden Gemeinden‘, diese nur zum
+    Standpunkt der gefahrlosen Benützbarkeit und des örtlichen Verkehrsbedürfnisses.
+    @key 20000303/p13/abs3 -/
+def partei (stichtag : Datum) (wer : Beteiligter) : Option Parteistellung :=
+  if Datum.lt stichtag ab2017 then none
+  else some (match wer with
+    | .antragsteller => .uneingeschraenkt
+    | .gemeindeOertlich => .gefahrlosigkeitUndOertlicherVerkehr
+    | .andere => .keine)
+
+example : partei ⟨2026, 12, 29⟩ .antragsteller = some .uneingeschraenkt ∧
+    partei ⟨2026, 12, 29⟩ .gemeindeOertlich = some .gefahrlosigkeitUndOertlicherVerkehr ∧
+    partei ⟨2026, 12, 29⟩ .andere = some .keine ∧ partei ⟨2017, 3, 9⟩ .andere = none := by decide
 
 /-- Wer nach § 13 Abs 8 Beschwerde erheben kann. -/
 inductive Beschwerdefuehrer where
@@ -276,7 +305,8 @@ inductive Ruege where
   deriving DecidableEq, Repr
 
 /-- **§ 13 Abs 8:** Gibt dieser Absatz das Beschwerderecht?
-    @key 20000303/p13/abs8 -/
+    @key 20000303/p13/abs8/z1
+    @key 20000303/p13/abs8/z2 -/
 def beschwerderechtAus8 (stichtag : Datum) (wer : Beschwerdefuehrer) (ruege : Ruege) : Option Bool :=
   if Datum.lt stichtag ab2025 then none
   else some (match wer, ruege with

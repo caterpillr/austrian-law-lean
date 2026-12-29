@@ -18,13 +18,14 @@ Keine Rechtsauskunft. Siehe README.
 
 ## Rechtsprechung
 
-VwGH-Rechtssätze, RIS-Normsuche vom 29. 12. 2026: `K-StrG 2017` und `StrG Krnt 2017` je 0 Treffer, VfGH ebenso. Zum Vorgänger
-(`LStG Krnt 1991`) 92 Treffer beim VwGH, keine beim VfGH und OGH (Justiz); gelesen wurden die zehn neuesten, die nicht schon in anderen
-Modulen stehen, davon betrifft keiner §§ 29 bis 31. Die übrigen 82, die Entscheidungstexte und eine Volltextsuche nicht.
+VwGH-Rechtssätze, RIS-Normsuche vom 29. 12. 2026: `K-StrG 2017` und `StrG Krnt 2017` je 0 Treffer, beim VfGH `K-StrG 2017` 0 Treffer. Zum Vorgänger
+(`LStG Krnt 1991`) 92 Treffer beim VwGH, keine beim VfGH und OGH (Justiz); gelesen wurde je der erste Rechtssatz der zehn neuesten
+Geschäftszahlen, die nicht schon in anderen Modulen stehen, davon betrifft keiner §§ 29 bis 31. Die übrigen 82, die Entscheidungstexte und eine Volltextsuche nicht.
 
 ## Geltungsbeginn
 
-Jede Funktion nimmt den Tag, nach dem gefragt wird (`stichtag`), und sagt vor dem maßgeblichen Stand `none`.
+Die Funktionen, die nach dem Tag fragen (`stichtag`), sagen vor dem maßgeblichen Stand `none`; die übrigen (etwa die Reihung oder die
+Fälligkeit) gelten ab dem 10. März 2017.
 
 ## Befunde
 
@@ -39,6 +40,10 @@ Jede Funktion nimmt den Tag, nach dem gefragt wird (`stichtag`), und sagt vor de
 
 * § 29 Abs 1: Anforderungen an die Herstellung und Erhaltung von Kreuzungen, ohne eigene Rechnung.
 * § 30 vor dem 1. 6. 2018 (Fassung nicht gelesen).
+* § 5 Abs 3: Brücken können zu Straßen einer höheren Gruppe erklärt werden; die Gruppe ist Eingabe.
+* § 55 Abs 4: Auf Landesstraßen B außerhalb des Ortsgebiets sind zusätzliche Anschlüsse nicht öffentlicher Straßen grundsätzlich
+  unzulässig; die Bewilligung nach § 31 Abs 1 ersetzt die Prüfung nicht.
+* Die bis 30. 6. 2023 genannten Bezirksstraßen kommen in `Strasse` nicht vor.
 * § 31 Abs 2: die Vorbehalte zugunsten der §§ 11 und 55 Abs 2.
 
 Zuordnung der übrigen Stellen:
@@ -50,6 +55,8 @@ Zuordnung der übrigen Stellen:
 namespace AustrianLawLean.KtnStrG.Kreuzungen
 
 open AustrianLawLean.Grundlagen (Datum)
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.Grundlagen.Wertung.Wertung
 open AustrianLawLean.KtnStrG.Erhaltungspflicht (Strassenart ab2017 abJuli2023)
 
 /-- Erster gelesener Stand des § 30. -/
@@ -106,43 +113,48 @@ structure Verbesserung where
   deriving DecidableEq, Repr
 
 /-- **§ 30 Abs 1:** Verbesserungen an bestehenden Kreuzungen. Zwischen öffentlichen Straßen verschiedener Gruppen führt der Erhalter der
-    gekreuzten aus, die Kosten tragen beide zu gleichen Teilen. Bei Brücken mit unverhältnismäßig hohen Kosten darf ein anderer Schlüssel
-    vereinbart werden (`vereinbart`, Anteil der gekreuzten). Ist die kreuzende Straße nicht öffentlich, führen die Berechtigten aus; wer
-    zahlt, sagt der dritte Satz nicht (`none`). Ist keine Verbesserung notwendig, greift Abs 1 nicht (`none`). Sonst (gleiche Gruppe, keine öffentliche gekreuzte Straße) sagt Abs 1 nichts.
+    gekreuzten aus, die Kosten tragen beide zu gleichen Teilen. Bei Brücken mit unverhältnismäßig hohen Kosten kann ein anderer Schlüssel
+    vereinbart werden (`vereinbart`, Anteil der gekreuzten). Eine abweichende Vereinbarung außerhalb dieses Falls regelt der Text nicht: Dann
+    nennt das Modell keinen Anteil (`none`), ebenso solange offen ist, ob der Brückenfall vorliegt. Ist die kreuzende Straße nicht
+    öffentlich, führen die Berechtigten aus; wer zahlt, sagt der dritte Satz nicht (`none`). Steht die Notwendigkeit nicht fest, greift Abs 1
+    nicht (`none`). Sonst (gleiche Gruppe, keine öffentliche gekreuzte Straße) sagt Abs 1 nichts.
     @key 20000303/p30/abs1 -/
-def verbesserung (stichtag : Datum) (notwendig : Bool) (a b : Strasse) (bruckeUnverhaeltnismaessig : Bool) (vereinbart : Option Rat) :
-    Option Verbesserung :=
-  if Datum.lt stichtag ab2018 || !notwendig then none
-  else match rollen stichtag a b with
-  | none => none
-  | some ⟨.nichtOeffentlich, .oeffentlich _⟩ => some ⟨.berechtigteDerKreuzenden, none⟩
-  | some ⟨.oeffentlich _, .oeffentlich _⟩ =>
+def verbesserung (stichtag : Datum) (notwendig : Wertung) (a b : Strasse) (bruckeUnverhaeltnismaessig : Wertung)
+    (vereinbart : Option Rat) : Option Verbesserung :=
+  if Datum.lt stichtag ab2018 then none
+  else match notwendig, rollen stichtag a b with
+  | .ja, some ⟨.nichtOeffentlich, .oeffentlich _⟩ => some ⟨.berechtigteDerKreuzenden, none⟩
+  | .ja, some ⟨.oeffentlich _, .oeffentlich _⟩ =>
     some ⟨.erhalterDerGekreuzten,
-      some (if bruckeUnverhaeltnismaessig then vereinbart.getD (1 / 2) else 1 / 2)⟩
-  | some _ => none
+      match vereinbart with
+      | none => some (1 / 2)
+      | some anteil => (match bruckeUnverhaeltnismaessig with | .ja => some anteil | _ => none)⟩
+  | _, _ => none
 
-/-- Zwischen öffentlichen Straßen verschiedener Gruppen ohne besondere Brücke: die Hälfte für jeden. -/
-theorem verbesserung_halbe_halbe (v : Option Rat) :
-    verbesserung ⟨2026, 12, 29⟩ true (.oeffentlich .gemeindestrasse) (.oeffentlich .landesstrasse) false v
+/-- Zwischen öffentlichen Straßen verschiedener Gruppen ohne abweichende Vereinbarung: die Hälfte für jeden, auch bei Brücken. -/
+theorem verbesserung_halbe_halbe (bruecke : Wertung) :
+    verbesserung ⟨2026, 12, 29⟩ .ja (.oeffentlich .gemeindestrasse) (.oeffentlich .landesstrasse) bruecke none
       = some ⟨.erhalterDerGekreuzten, some (1 / 2)⟩ := rfl
 
-/-- Die Vereinbarung wirkt nur bei Brücken mit unverhältnismäßig hohen Kosten. -/
-theorem anderer_schluessel_nur_bei_bruecken :
-    verbesserung ⟨2026, 12, 29⟩ true (.oeffentlich .landesstrasse) (.oeffentlich .gemeindestrasse) true (some (3 / 4))
+/-- Die Vereinbarung gilt bei Brücken mit unverhältnismäßig hohen Kosten; ohne diese Feststellung nennt das Modell keinen Anteil. -/
+theorem vereinbarung_nur_bei_bruecken_entschieden :
+    (verbesserung ⟨2026, 12, 29⟩ .ja (.oeffentlich .landesstrasse) (.oeffentlich .gemeindestrasse) .ja (some (3 / 4)))
       = some ⟨.erhalterDerGekreuzten, some (3 / 4)⟩ ∧
-    verbesserung ⟨2026, 12, 29⟩ true (.oeffentlich .landesstrasse) (.oeffentlich .gemeindestrasse) false (some (3 / 4))
-      = some ⟨.erhalterDerGekreuzten, some (1 / 2)⟩ ∧
-    verbesserung ⟨2026, 12, 29⟩ true (.oeffentlich .landesstrasse) (.oeffentlich .gemeindestrasse) true none
-      = some ⟨.erhalterDerGekreuzten, some (1 / 2)⟩ := by decide +kernel
+    verbesserung ⟨2026, 12, 29⟩ .ja (.oeffentlich .landesstrasse) (.oeffentlich .gemeindestrasse) .nein (some (3 / 4))
+      = some ⟨.erhalterDerGekreuzten, none⟩ ∧
+    verbesserung ⟨2026, 12, 29⟩ .ja (.oeffentlich .landesstrasse) (.oeffentlich .gemeindestrasse) .offen (some (3 / 4))
+      = some ⟨.erhalterDerGekreuzten, none⟩ := by decide +kernel
 
-theorem gleiche_gruppe_ungeregelt (s : Datum) (n : Bool) (x : Strasse) (b : Bool) (v : Option Rat) :
+theorem gleiche_gruppe_ungeregelt (s : Datum) (n : Wertung) (x : Strasse) (b : Wertung) (v : Option Rat) :
     verbesserung s n x x b v = none := by
-  simp [verbesserung, rollen]
+  cases n <;> simp [verbesserung, rollen]
 
-example : verbesserung ⟨2026, 12, 29⟩ true (.oeffentlich .gemeindestrasse) (.oeffentlich .gemeindestrasse) false none = none :=
+example : verbesserung ⟨2026, 12, 29⟩ .ja (.oeffentlich .gemeindestrasse) (.oeffentlich .gemeindestrasse) .nein none = none :=
   gleiche_gruppe_ungeregelt _ _ _ _ _
-example : verbesserung ⟨2026, 12, 29⟩ true .nichtOeffentlich (.oeffentlich .gemeindestrasse) false none
-    = some ⟨.berechtigteDerKreuzenden, none⟩ := by decide +kernel
+example : verbesserung ⟨2026, 12, 29⟩ .ja .nichtOeffentlich (.oeffentlich .gemeindestrasse) .nein none
+      = some ⟨.berechtigteDerKreuzenden, none⟩ ∧
+    verbesserung ⟨2026, 12, 29⟩ .offen .nichtOeffentlich (.oeffentlich .gemeindestrasse) .nein none = none ∧
+    verbesserung ⟨2018, 5, 31⟩ .ja .nichtOeffentlich (.oeffentlich .gemeindestrasse) .nein none = none := by decide +kernel
 
 /-! ## § 30 Abs 2 bis 4: Erhaltung -/
 
@@ -242,7 +254,7 @@ example : neueKreuzungBewilligung ⟨2026, 12, 29⟩ .nichtOeffentlich (.oeffent
 /-- **§ 31 Abs 2 erster Satz:** Wer stellt die durch eine neue Kreuzung öffentlicher Straßen erforderlichen Anlagen her? Die
     Erhaltungspflichtigen der Straße, durch deren Herstellung die Kreuzung nötig wurde; bei einer nicht öffentlichen die Berechtigten.
     Die gekreuzte Straße `bestehend` muss öffentlich sein (sonst `none`). Die §§ 11 und 55 Abs 2 bleiben unberührt.
-    @key 20000303/p31/abs2 -/
+    @key 20000303/p31/abs2/satz1 -/
 def neueKreuzungHerstellung (stichtag : Datum) (verursacher bestehend : Strasse) : Option Erhalter :=
   if Datum.lt stichtag ab2017 then none
   else match bestehend with
@@ -257,5 +269,17 @@ example : neueKreuzungHerstellung ⟨2026, 12, 29⟩ .nichtOeffentlich (.oeffent
       = some (.derStrasse (.oeffentlich .gemeindestrasse)) ∧
     neueKreuzungHerstellung ⟨2026, 12, 29⟩ (.oeffentlich .gemeindestrasse) .nichtOeffentlich = none ∧
     neueKreuzungHerstellung ⟨2017, 3, 9⟩ .nichtOeffentlich (.oeffentlich .landesstrasse) = none := by decide
+
+/-- **§ 31 Abs 2 zweiter Satz:** ‚Für die Erhaltung gilt § 30 Abs 2 und 3‘: Die Anlagen einer neuen Kreuzung erhält, wer sie nach diesen
+    Absätzen bei einer bestehenden erhielte (§ 30 Abs 4 betrifft nur alte Bauwerke). Die früheren Fassungen des § 30 sind erst ab dem
+    1. 6. 2018 gelesen, davor `none`.
+    @key 20000303/p31/abs2/satz2 -/
+def neueKreuzungErhaltung (stichtag : Datum) (anlage : Anlage) (a b : Strasse) : Option Erhalter :=
+  erhalter stichtag false false anlage a b
+
+example : neueKreuzungErhaltung ⟨2026, 12, 29⟩ (.sonstige false) .nichtOeffentlich (.oeffentlich .landesstrasse) = some .berechtigte ∧
+    neueKreuzungErhaltung ⟨2026, 12, 29⟩ (.ueberbrueckung (.oeffentlich .landesstrasse)) .nichtOeffentlich (.oeffentlich .landesstrasse)
+      = some (.derStrasse (.oeffentlich .landesstrasse)) ∧
+    neueKreuzungErhaltung ⟨2018, 5, 31⟩ (.sonstige false) .nichtOeffentlich (.oeffentlich .landesstrasse) = none := by decide
 
 end AustrianLawLean.KtnStrG.Kreuzungen
