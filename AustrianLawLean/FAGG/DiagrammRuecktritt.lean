@@ -254,10 +254,10 @@ def kostenBaum : Baum LageK BlattK :=
 
 def BlattK.kasten : BlattK → Kasten
   | .keineWare => ⟨"keine-ware", "Offen: Schon erbrachte Leistungen\nkönnen anteilig zu zahlen sein.\nDas Geld kommt binnen 14 Tagen.", .ende, "NOR40245433", linkKosten `rueckabwicklungEnde⟩
-  | .abholen => ⟨"abholen", "Der Händler muss die Sache auf seine\nKosten abholen. Fordern Sie das schrift-\nlich und halten Sie sie bereit. Geld\nbinnen 14 Tagen; er darf bis zur\nRückgabe warten.", .ende, "NOR40162341", linkKosten `abholpflicht⟩
-  | .abholenWert => ⟨"abholen-wert", "Der Händler muss die Sache auf seine\nKosten abholen, Sie ersetzen den Wert-\nverlust. Geld binnen 14 Tagen; er darf\nbis zur Rückgabe warten.", .ende, "NOR40162341", linkKosten `wertersatzMoeglich⟩
+  | .abholen => ⟨"abholen", "Der Händler muss die Sache auf seine\nKosten abholen. Fordern Sie das schrift-\nlich und halten Sie sie bereit. Geld\nbinnen 14 Tagen; hat er die Abholung\nangeboten, darf er nicht warten.", .ende, "NOR40162341", linkKosten `abholpflicht⟩
+  | .abholenWert => ⟨"abholen-wert", "Der Händler muss die Sache auf seine\nKosten abholen, Sie ersetzen den Wert-\nverlust. Geld binnen 14 Tagen; hat er die\nAbholung angeboten, darf er nicht\nwarten.", .ende, "NOR40162341", linkKosten `wertersatzMoeglich⟩
   | .gratis => ⟨"gratis", "Die Rücksendung zahlen Sie nicht. Ware\nbinnen 14 Tagen ab Erklärung zurück\n(außer er holt ab). Geld binnen 14\nTagen; schicken Sie selbst, darf er auf\nWare oder Versandbeleg warten.", .ende, "NOR40162341", linkKosten `rueckabwicklungEnde⟩
-  | .gratisWert => ⟨"gratis-wert", "Rücksendung zahlen Sie nicht, aber den\nWertverlust. Ware binnen 14 Tagen\nzurück. Geld binnen 14 Tagen; er darf\nauf Ware oder Versandbeleg warten.", .ende, "NOR40162341", linkKosten `wertersatzMoeglich⟩
+  | .gratisWert => ⟨"gratis-wert", "Rücksendung zahlen Sie nicht, aber den\nWertverlust. Ware binnen 14 Tagen\nzurück (außer er holt ab). Geld binnen\n14 Tagen; schicken Sie selbst, darf er\nauf Ware oder Versandbeleg warten.", .ende, "NOR40162341", linkKosten `wertersatzMoeglich⟩
   | .zahlen => ⟨"zahlen", "Sie zahlen die Rücksendung. Ware binnen\n14 Tagen ab Erklärung wegschicken. Er\ndarf mit dem Geld warten, bis er Ware\noder Versandbeleg hat.", .ende, "NOR40162341", linkKosten `rueckzahlungZurueckhaltbar⟩
   | .zahlenWert => ⟨"zahlen-wert", "Sie zahlen Rücksendung und Wertverlust.\nWare binnen 14 Tagen wegschicken. Er\ndarf mit dem Geld warten, bis er Ware\noder Versandbeleg hat.", .ende, "NOR40162341", linkKosten `wertersatzMoeglich⟩
   | .nachfragen => ⟨"nachfragen", "Offen: Schicken Sie die Ware binnen\n14 Tagen ab Ihrer Erklärung zurück\nund heben Sie den Beleg auf.", .ende, "NOR40162341", linkKosten `rueckabwicklungEnde⟩

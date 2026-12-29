@@ -230,17 +230,20 @@ def rueckabwicklungEnde (tag : Nat) : Nat := tag + 14
 def rueckstellungGewahrt (abholungAngeboten : Bool) (erklaerung absendung : Nat) : Bool :=
   abholungAngeboten || decide (absendung ≤ rueckabwicklungEnde erklaerung)
 
-/-- § 14 Abs 3: Der Unternehmer darf die Rückzahlung beim Warenkauf zurückhalten, bis er die Ware hat oder einen Nachweis der Rücksendung. -/
-def rueckzahlungZurueckhaltbar (wareZurueck nachweisRuecksendung : Bool) : Bool := !wareZurueck && !nachweisRuecksendung
+/-- § 14 Abs 3: Der Unternehmer darf die Rückzahlung beim Warenkauf zurückhalten, bis er die Ware hat oder einen Nachweis der Rücksendung;
+    nicht, wenn er angeboten hat, die Ware selbst abzuholen. -/
+def rueckzahlungZurueckhaltbar (abholungAngeboten wareZurueck nachweisRuecksendung : Bool) : Bool :=
+  !abholungAngeboten && !wareZurueck && !nachweisRuecksendung
 
 /-- § 15 Abs 3: Muss der Unternehmer die Ware selbst abholen? Nur außerhalb von Geschäftsräumen, wenn sie beim Vertragsschluss in die Wohnung geliefert wurde und üblicherweise nicht per Post versandt wird. -/
 def abholpflicht (ort : AbschlussOrt) (inDieWohnungGeliefert nichtPostueblich : Bool) : Bool :=
   ort == .ausserhalbGeschaeftsraeume && inDieWohnungGeliefert && nichtPostueblich
 
-/-- Befund (§§ 14, 15 FAGG): am 14. Tag gewahrt, am 15. nicht; Abholangebot; Zurückhalten nur ohne Ware und Nachweis; Abholpflicht nur beim Haustürkauf mit sperriger Ware. -/
+/-- Befund (§§ 14, 15 FAGG): am 14. Tag gewahrt, am 15. nicht; Abholangebot; Zurückhalten nur ohne Ware, Nachweis und Abholangebot; Abholpflicht nur beim Haustürkauf mit sperriger Ware. -/
 theorem rueckabwicklung_grenzen :
     rueckstellungGewahrt false 100 114 = true ∧ rueckstellungGewahrt false 100 115 = false ∧ rueckstellungGewahrt true 100 200 = true ∧
-    rueckzahlungZurueckhaltbar false false = true ∧ rueckzahlungZurueckhaltbar true false = false ∧ rueckzahlungZurueckhaltbar false true = false ∧
+    rueckzahlungZurueckhaltbar false false false = true ∧ rueckzahlungZurueckhaltbar false true false = false ∧ rueckzahlungZurueckhaltbar false false true = false ∧
+    rueckzahlungZurueckhaltbar true false false = false ∧
     abholpflicht .ausserhalbGeschaeftsraeume true true = true ∧ abholpflicht .fernabsatz true true = false ∧
     abholpflicht .ausserhalbGeschaeftsraeume false true = false ∧ abholpflicht .ausserhalbGeschaeftsraeume true false = false := by
   decide
