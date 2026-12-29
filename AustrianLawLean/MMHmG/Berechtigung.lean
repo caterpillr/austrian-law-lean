@@ -1,0 +1,181 @@
+import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.Datum
+
+/-!
+# Berechtigung zur Ausübung als medizinischer Masseur (§ 8 Abs 1 und 5 Medizinischer Masseur- und Heilmasseurgesetz)
+
+Fassung: RIS, geltende Fassung am 29. Dezember 2026. Medizinischer Masseur- und Heilmasseurgesetz (MMHmG),
+Gesetzesnummer `20002351`. Dokumentnummern: § 8 `NOR40204907` (in Kraft seit 1. 7. 2018), § 19 `NOR40078492`; Übergangsrecht
+§§ 80 und 85 (in der Gesamtfassung vom 29. Dezember 2026 gelesen).
+
+Zitate (am 29. Dezember 2026 gegen den RIS-Text gelesen):
+* **§ 8 Abs 1 (Eingang):** „Zur Ausübung des Berufs des medizinischen Masseurs sind Personen berechtigt, die“
+  mit den Z 1 bis 4: „handlungsfähig in allen Belangen im Hinblick auf die Berufsausübung sind“,
+  „die für die Erfüllung der Berufspflichten erforderliche gesundheitliche Eignung und Vertrauenswürdigkeit besitzen“,
+  „über die für die Berufsausübung erforderlichen Sprachkenntnisse verfügen“ und „einen Qualifikationsnachweis (§§ 9, 10 und 11) erbringen“.
+* **§ 8 Abs 5 Z 1:** „wer wegen einer oder mehrerer mit Vorsatz begangener strafbarer Handlungen zu einer Freiheitsstrafe
+  verurteilt wurde, solange die Verurteilung nicht getilgt ist“.
+* **§ 8 Abs 5 Z 2:** „wenn nach der Eigenart der strafbaren Handlung und nach der Persönlichkeit des Verurteilten die
+  Begehung der gleichen oder ähnlichen strafbaren Handlung bei Ausübung des Berufs des medizinischen Masseurs zu befürchten ist.“
+* **§ 8 Abs 3 und 4:** ‚aufgehoben durch BGBl. I Nr. 90/2006‘ (Anmerkung des RIS; der Text fehlt in der geltenden Fassung).
+
+Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0. Keine Rechtsauskunft. Siehe README.
+
+## Geltungsbeginn
+
+§ 8 gilt in der Fassung seit 1. 7. 2018 (`NOR40204907`). Die Fassung vom 24. 6. 2006 bis 30. 6. 2018 (`NOR40078489`, am
+2017-06-01 gelesen) sprach von „eigenberechtigt“ und verlangte „gesundheitliche Eignung und Vertrauenswürdigkeit“ in einer Z 2;
+Abs 3 und 4 waren schon seit 2006 aufgehoben. Das Modell wertet deshalb nur die Fassung seit 1. 7. 2018 aus; `voraussetzungenAm`
+gibt für einen früheren Stichtag `offen` zurück.
+
+## Rechtsprechung
+
+Abgefragt am 29. Dezember 2026: `ris.py judikatur "MMHmG §8"` bei Vwgh (Rechtssätze): 0 Treffer. Suchworte „Vertrauenswürdigkeit
+UND Masseur“ in den Entscheidungstexten bei Vwgh (3 Treffer) und Lvwg (1 Treffer): keine Entscheidung zu § 8 Abs 5 MMHmG.
+
+## Lesarten
+
+* **Voraussetzungen, nicht Berechtigung:** Das Modell liefert „ja“ nur, wenn alle genannten Voraussetzungen vorliegen.
+* **Z 1 und Z 2 gelten zusammen:** § 8 Abs 5 verbindet sie mit „und“, und Z 2 spricht von „der strafbaren Handlung“ und „des
+  Verurteilten“, also von der Verurteilung der Z 1. Eine Verurteilung ohne Befürchtung reicht nach Abs 5 nicht.
+* **Andere Gründe:** Ob § 8 Abs 5 abschließend ist, sagt der Wortlaut nicht (er hat kein „jedenfalls“). Das Modell führt
+  andere Gründe als eigene Wertung `sonstUnvertrauenswuerdig`, die der Aufrufer ausdrücklich setzt (*Lesart* offen).
+* **Weitere Berechtigte (§ 8 Abs 2, § 80 Abs 1, § 85 Abs 1):** Sie sind nach dem Wortlaut berechtigt, ohne dass Abs 1 wiederholt
+  wird. `berechtigtW` sagt für sie „ja“; eine Entziehung nach §§ 15 und 16 ist nicht modelliert.
+
+## Befunde
+
+* **Verurteilung allein schließt nicht aus (`verurteilung_allein_genuegt_nicht`):** Ohne Befürchtung einer Wiederholung und ohne
+  andere Gründe macht eine nicht getilgte Verurteilung nach § 8 Abs 5 nicht vertrauensunwürdig.
+* **Befürchtung ohne Verurteilung zählt hier nicht (`befuerchtung_ohne_verurteilung_unerheblich`).**
+* **Ein fehlendes Merkmal entscheidet allein (`fehlend_schlaegt_offen`).**
+
+## Nicht modelliert
+
+* @nicht-modelliert 20002351/p9: Qualifikationsnachweis nach Inland, EWR und Nostrifikation (§§ 9 bis 13): Eingabe.
+* @nicht-modelliert 20002351/p15: Entziehung der Berufsberechtigung (Verfahren, Behörde).
+* @nicht-modelliert 20002351/p16: Einschränkung der Berufsberechtigung bei Erblindung.
+* Berufsbild, Berufspflichten und Fortbildung (§§ 2 bis 7), Heilmasseur (§§ 29 ff.), Spezialqualifikationen, Strafen (§ 78).
+* **Verweis im Gesetz:** § 19 Abs 1 Z 2 verweist auf „§ 8 Abs. 3“, der 2006 aufgehoben wurde; § 19 ist nicht modelliert.
+
+Keine Rechtsauskunft. Siehe README.
+-/
+-- Modultabelle: § 8 Abs 1, 2 und 5, §§ 80 und 85 Medizinischer Masseur- und Heilmasseurgesetz | `verurteilung_allein_genuegt_nicht`, `befuerchtung_ohne_verurteilung_unerheblich`, `fehlend_schlaegt_offen`
+
+open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung
+open AustrianLawLean.Grundlagen
+
+namespace AustrianLawLean.MMHmG.Berechtigung
+
+/-- Die Tatsachen und Wertungen des § 8 Abs 1 und 5. Alle Felder sind Pflichtfelder, ohne Voreinstellung. -/
+structure Person where
+  /-- § 8 Abs 1 Z 1: handlungsfähig in allen Belangen im Hinblick auf die Berufsausübung. -/
+  handlungsfaehig : Bool
+  /-- § 8 Abs 1 Z 2: gesundheitliche Eignung (Eingabe). -/
+  gesundheitlichGeeignet : Bool
+  /-- § 8 Abs 1 Z 3: die für die Berufsausübung erforderlichen Sprachkenntnisse. -/
+  sprachkenntnisse : Bool
+  /-- § 8 Abs 1 Z 4: ein Qualifikationsnachweis nach §§ 9 bis 11. -/
+  qualifikationsnachweis : Bool
+  /-- § 8 Abs 5 Z 1: wegen Vorsatztat zu Freiheitsstrafe verurteilt, Verurteilung nicht getilgt. -/
+  verurteiltNichtGetilgt : Bool
+  /-- § 8 Abs 5 Z 2: Wiederholung bei Ausübung des Berufs zu befürchten (Prognose). -/
+  wiederholungBefuerchtet : Wertung
+  /-- Andere Gründe fehlender Vertrauenswürdigkeit (Lesart, siehe Kopf). -/
+  sonstUnvertrauenswuerdig : Wertung
+
+/-- @key 20002351/p8/abs5
+
+§ 8 Abs 5 Z 1 **und** Z 2, daneben die Lesart über andere Gründe. -/
+def nichtVertrauenswuerdigW (p : Person) : Wertung :=
+  oder (und (ofBool p.verurteiltNichtGetilgt) p.wiederholungBefuerchtet) p.sonstUnvertrauenswuerdig
+
+/-- § 8 Abs 1 Z 2: das Gegenteil. -/
+def vertrauenswuerdigW (p : Person) : Wertung := nicht (nichtVertrauenswuerdigW p)
+
+/-- @key 20002351/p8/abs1
+
+§ 8 Abs 1 Z 1 bis 4 mit Abs 5. -/
+def voraussetzungenW (p : Person) : Wertung :=
+  und (ofBool p.handlungsfaehig)
+    (und (ofBool p.gesundheitlichGeeignet)
+      (und (ofBool p.sprachkenntnisse)
+        (und (ofBool p.qualifikationsnachweis) (vertrauenswuerdigW p))))
+
+/-- Auf welchem Weg jemand den Beruf ausüben will. -/
+inductive Weg where
+  /-- § 8 Abs 1. -/
+  | qualifikation
+  /-- § 8 Abs 2: Angehörige des physiotherapeutischen Dienstes und Heilmasseure. -/
+  | physiotherapieOderHeilmasseur
+  /-- § 80 Abs 1 (Heilbademeister und Heilmasseur nach dem MTF-SHD-G) und § 85 Abs 1 (diplomierte medizinisch-technische
+  Fachkraft), jeweils mit Berechtigung beim Inkrafttreten des Gesetzes. -/
+  | uebergang
+  deriving DecidableEq, Repr
+
+/-- Inkrafttreten der gelesenen Fassung des § 8 (`NOR40204907`). -/
+def fassungAb : Datum := ⟨2018, 7, 1⟩
+
+/-- @key 20002351/p8/abs2
+
+Berechtigung zu einem Stichtag. Vor dem 1. 7. 2018 `offen` (ältere Fassung). -/
+def berechtigtW (stichtag : Datum) (w : Weg) (p : Person) : Wertung :=
+  if Datum.le fassungAb stichtag then
+    match w with
+    | .qualifikation => voraussetzungenW p
+    | .physiotherapieOderHeilmasseur => ja
+    | .uebergang => ja
+  else offen
+
+/-- Vor dem Inkrafttreten der gelesenen Fassung gibt das Modell kein „ja“ und kein „nein“ aus. -/
+theorem vor_fassung_offen (d : Datum) (w : Weg) (p : Person) (h : Datum.lt d fassungAb = true) :
+    berechtigtW d w p = offen := by
+  simp [berechtigtW, Datum.le_eq_false_of_lt fassungAb d h]
+
+/-- Muster: alle Tatsachen erfüllt, keine Verurteilung, keine anderen Gründe. -/
+def musterErfuellt : Person :=
+  { handlungsfaehig := true, gesundheitlichGeeignet := true, sprachkenntnisse := true,
+    qualifikationsnachweis := true, verurteiltNichtGetilgt := false, wiederholungBefuerchtet := nein,
+    sonstUnvertrauenswuerdig := nein }
+
+/-- Verurteilt und Wiederholung zu befürchten. -/
+def musterVerurteiltMitGefahr : Person :=
+  { musterErfuellt with verurteiltNichtGetilgt := true, wiederholungBefuerchtet := ja }
+
+example : voraussetzungenW musterErfuellt = ja := by decide
+example : voraussetzungenW musterVerurteiltMitGefahr = nein := by decide
+example : voraussetzungenW { musterVerurteiltMitGefahr with wiederholungBefuerchtet := offen } = offen := by decide
+example : berechtigtW ⟨2018, 6, 30⟩ .qualifikation musterErfuellt = offen ∧
+    berechtigtW ⟨2018, 7, 1⟩ .qualifikation musterErfuellt = ja := by decide
+example : berechtigtW ⟨2026, 12, 29⟩ .physiotherapieOderHeilmasseur { musterErfuellt with qualifikationsnachweis := false } = ja ∧
+    berechtigtW ⟨2026, 12, 29⟩ .uebergang { musterErfuellt with qualifikationsnachweis := false } = ja ∧
+    berechtigtW ⟨2026, 12, 29⟩ .qualifikation { musterErfuellt with qualifikationsnachweis := false } = nein := by decide
+
+/-- Eine Verurteilung ohne Befürchtung und ohne andere Gründe macht nicht vertrauensunwürdig. -/
+theorem verurteilung_allein_genuegt_nicht (p : Person) (h1 : p.wiederholungBefuerchtet = nein)
+    (h2 : p.sonstUnvertrauenswuerdig = nein) : vertrauenswuerdigW p = ja := by
+  cases hv : p.verurteiltNichtGetilgt <;>
+    simp [vertrauenswuerdigW, nichtVertrauenswuerdigW, nicht, und, oder, ofBool, hv, h1, h2]
+
+example : vertrauenswuerdigW { musterErfuellt with verurteiltNichtGetilgt := true } = ja :=
+  verurteilung_allein_genuegt_nicht _ rfl rfl
+
+/-- Ohne Verurteilung entscheidet allein die Lesart über andere Gründe, gleich wie die Prognose ausfällt. -/
+theorem befuerchtung_ohne_verurteilung_unerheblich (p : Person) (h : p.verurteiltNichtGetilgt = false) :
+    vertrauenswuerdigW p = nicht p.sonstUnvertrauenswuerdig := by
+  cases hw : p.wiederholungBefuerchtet <;> cases hs : p.sonstUnvertrauenswuerdig <;>
+    simp [vertrauenswuerdigW, nichtVertrauenswuerdigW, nicht, und, oder, ofBool, h, hw, hs]
+
+example : vertrauenswuerdigW { musterErfuellt with wiederholungBefuerchtet := ja } = ja :=
+  befuerchtung_ohne_verurteilung_unerheblich _ rfl
+
+/-- Fehlen die Sprachkenntnisse, ist das Ergebnis „nein“, auch bei offenen Wertungen. -/
+theorem fehlend_schlaegt_offen (p : Person) (h : p.sprachkenntnisse = false) : voraussetzungenW p = nein := by
+  cases hf : p.handlungsfaehig <;> cases hg : p.gesundheitlichGeeignet <;>
+    cases hq : p.qualifikationsnachweis <;> cases hv : vertrauenswuerdigW p <;>
+    simp [voraussetzungenW, und, ofBool, h, hf, hg, hq, hv]
+
+example : voraussetzungenW { musterVerurteiltMitGefahr with sprachkenntnisse := false, wiederholungBefuerchtet := offen } = nein :=
+  fehlend_schlaegt_offen _ rfl
+
+end AustrianLawLean.MMHmG.Berechtigung

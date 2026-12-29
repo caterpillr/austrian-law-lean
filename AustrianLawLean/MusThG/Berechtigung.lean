@@ -1,0 +1,155 @@
+import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.Datum
+
+/-!
+# Voraussetzungen der eigenverantwortlichen Berufsausübung der Musiktherapie (§ 12 Musiktherapiegesetz)
+
+Fassung: RIS, geltende Fassung am 29. Dezember 2026. Musiktherapiegesetz (MusThG), Gesetzesnummer `20005868`.
+Dokumentnummer von § 12: `NOR40261843` (in Kraft seit 1. 1. 2025); §§ 15, 16a und 36 in der Gesamtfassung vom 29. Dezember
+2026 gelesen.
+
+Zitate (am 29. Dezember 2026 gegen den RIS-Text gelesen):
+* **§ 12 Abs 1:** „Zur eigenverantwortlichen Berufsausübung der Musiktherapie bedarf es des Nachweises der Erfüllung der
+  nachfolgend angeführten allgemeinen und besonderen Voraussetzungen sowie der Eintragung in die Musiktherapeutenliste,
+  erforderlichenfalls nach Anhörung von Sachverständigen.“
+* **§ 12 Abs 2 (allgemeine Voraussetzungen):** „1. die Handlungsfähigkeit in allen Belangen im Hinblick auf die Berufsausübung,
+  2. die zur verlässlichen Einhaltung der Berufspflichten erforderliche a) gesundheitliche (somatische und psychische) Eignung und
+  b) Vertrauenswürdigkeit sowie 3. die für die Berufsausübung erforderlichen Kenntnisse der deutschen Sprache.“
+* **§ 12 Abs 3 Z 1 (besondere Voraussetzung):** „die erfolgreiche Absolvierung der Ausbildung für die eigenverantwortliche
+  Berufsausübung der Musiktherapie und die Ausstellung der diesbezüglichen Urkunde über die Verleihung des akademischen Grades“.
+* **§ 12 Abs 3 Z 2 (gleichzuhaltender Ausbildungsnachweis):** „der Erwerb eines der Z 1 gleichzuhaltenden Ausbildungsnachweises“,
+  mit den Fällen lit a (EWR-Qualifikationsnachweis nach § 14), lit b (nostrifizierter Studienabschluss) und lit c (Diplom einer
+  postsekundären Einrichtung, anerkannt als gleichwertig).
+
+Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0. Keine Rechtsauskunft. Siehe README.
+
+## Geltungsbeginn
+
+§ 12 gilt in der Fassung seit 1. 1. 2025 (`NOR40261843`). Die Fassung 2018 bis 2024 (`NOR40205095`, am 2024-06-01 gelesen) nennt
+dieselben vier allgemeinen Voraussetzungen und dieselben besonderen; nur die Gliederung und der Wortlaut der gesundheitlichen
+Eignung weichen ab („die zur Erfüllung der Berufspflichten erforderliche gesundheitliche Eignung“). `eigenverantwortlichAm`
+gibt für einen Stichtag vor dem 1. 7. 2018 `offen` zurück, weil die Fassung vor 2018 nicht gelesen ist. Die nach § 36 (Antrag bis zwei Jahre nach dem
+Inkrafttreten am 1. 7. 2009) Eingetragenen sind weiter berechtigt (§ 36 Abs 3); für sie ersetzt die Eingabe `eingetragenNach36`
+die besondere Voraussetzung.
+
+## Rechtsprechung
+
+Abgefragt am 29. Dezember 2026: `ris.py judikatur "MusThG §12"` bei Vwgh, je als Rechtssatz und als Entscheidungstext: 0 Treffer. Titelsuche „Musiktherapiegesetz“ bei Vwgh, Lvwg und Vfgh: kein Rechtssatz. Zu § 12 Abs 2 Z 2 lit b keine Entscheidung, die eine Lesart trägt oder widerlegt.
+
+## Lesarten
+
+* **Voraussetzungen und Eintragung:** § 12 Abs 1 nennt Voraussetzungen „sowie“ die Eintragung, mit „bedarf es“. Sie sind
+  notwendig; „ja“ heißt nur, dass § 12 nicht im Weg steht.
+* **Vertrauenswürdigkeit:** nicht definiert, eine Wertung.
+* **§ 36:** Die allgemeinen Voraussetzungen des § 12 Abs 2 prüft das Modell auch für nach § 36 Eingetragene (*Lesart*); fehlen
+  ihnen nur die Sprachkenntnisse, die § 36 Abs 1 nicht verlangt, gibt es `offen`.
+* **Ruhen (§ 16a):** Solange die Berechtigung ruht, darf nicht ausgeübt werden.
+* **Dienstleistungsverkehr (§ 15):** Vorübergehend ohne Eintragung; die Bedingungen des § 15 sind nicht modelliert (`offen`).
+
+## Befunde
+
+* **Ohne Eintragung kein „ja“ (`fehlend_schlaegt_offen_mt`).**
+* **Ruhen schlägt alles (`ruhen_schliesst_aus`).**
+
+## Nicht modelliert
+
+* @nicht-modelliert 20005868/p12/abs2/z2/lita: gesundheitliche (somatische und psychische) Eignung ist eine Eingabe, keine Prüfung.
+* @nicht-modelliert 20005868/p12/abs3/z2/litb: die Fälle der nostrifizierten Studienabschlüsse und der Gleichwertigkeit einer
+  postsekundären Ausbildung (nur als Eingabe gleichgehalten).
+* @nicht-modelliert 20005868/p14: EWR-Anerkennung, Anpassungslehrgang und Eignungsprüfung (Verfahren, nicht Voraussetzung im Modell).
+* @nicht-modelliert 20005868/p13: die mitverantwortliche Berufsausübung (eigene Voraussetzungen, eigener Abschnitt).
+* @nicht-modelliert 20005868/p35: Verwaltungsübertretungen (Geldstrafen bis 4 000 Euro und bis 25 000 Euro); VStG-Fristen nicht gelesen.
+* @nicht-modelliert 20005868/p36: Voraussetzungen der damaligen Eintragung (nur ihr Ergebnis als Eingabe).
+* @nicht-modelliert 20005868/p15: Bedingungen des freien Dienstleistungsverkehrs.
+* @nicht-modelliert 20005868/p17: Entziehung der Berufsberechtigung (Verfahren).
+
+Keine Rechtsauskunft. Siehe README.
+-/
+-- Modultabelle: §§ 12, 16a und 36 Abs 3 Musiktherapiegesetz | `fehlend_schlaegt_offen_mt`, `ruhen_schliesst_aus`
+
+open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung
+open AustrianLawLean.Grundlagen
+
+namespace AustrianLawLean.MusThG.Berechtigung
+
+/-- Die Tatsachen und Wertungen der §§ 12 und 36, ohne Voreinstellung. -/
+structure Person where
+  /-- § 12 Abs 2 Z 1: Handlungsfähigkeit in allen Belangen. -/
+  handlungsfaehig : Bool
+  /-- § 12 Abs 2 Z 2 lit a: gesundheitliche (somatische und psychische) Eignung. -/
+  gesundheitlichGeeignet : Bool
+  /-- § 12 Abs 2 Z 3: Kenntnisse der deutschen Sprache. -/
+  sprachkenntnisse : Bool
+  /-- § 12 Abs 2 Z 2 lit b: Vertrauenswürdigkeit. -/
+  vertrauenswuerdig : Wertung
+  /-- § 12 Abs 3 Z 1: erfolgreiche Ausbildung und Urkunde über den akademischen Grad. -/
+  ausbildungAbgeschlossen : Bool
+  /-- § 12 Abs 3 Z 2: gleichzuhaltender Ausbildungsnachweis (lit a bis c). -/
+  gleichgehalten : Bool
+  /-- § 36 Abs 1 und 3: auf Antrag nach der Übergangsbestimmung eingetragen. -/
+  eingetragenNach36 : Bool
+  /-- § 12 Abs 1: Eintragung in die Musiktherapeutenliste. -/
+  eingetragen : Bool
+
+/-- § 12 Abs 3, für nach § 36 Eingetragene ersetzt. -/
+def besondere (p : Person) : Bool := p.ausbildungAbgeschlossen || p.gleichgehalten || (p.eingetragenNach36 && p.eingetragen)
+
+/-- § 12 Abs 2 Z 3; § 36 Abs 1 verlangt sie nicht (Lesart, `offen`). -/
+def spracheW (p : Person) : Wertung :=
+  if p.sprachkenntnisse then ja else if p.eingetragenNach36 then offen else nein
+
+/-- @key 20005868/p12/abs1
+
+§ 12 Abs 1 bis 3. -/
+def voraussetzungenW (p : Person) : Wertung :=
+  und (ofBool p.handlungsfaehig)
+    (und (ofBool p.gesundheitlichGeeignet)
+      (und (spracheW p)
+        (und p.vertrauenswuerdig
+          (ofBool (besondere p && p.eingetragen)))))
+
+/-- Inkrafttreten der gelesenen Vorfassung des § 12 (`NOR40205095`, 1. 7. 2018; die heutige seit 1. 1. 2025). -/
+def fassungAb : Datum := ⟨2018, 7, 1⟩
+
+/-- @key 20005868/p16a/abs1
+
+Darf am `stichtag` eigenverantwortlich ausgeübt werden, soweit §§ 12, 15 und 16a es betreffen. -/
+def ausuebungW (stichtag : Datum) (ruht dienstleister : Bool) (p : Person) : Wertung :=
+  if Datum.le fassungAb stichtag then
+    if ruht then nein else if dienstleister then offen else voraussetzungenW p
+  else offen
+
+/-- Muster: alles erfüllt, Ausbildung abgeschlossen, eingetragen. -/
+def musterErfuellt : Person :=
+  { handlungsfaehig := true, gesundheitlichGeeignet := true, sprachkenntnisse := true, vertrauenswuerdig := ja,
+    ausbildungAbgeschlossen := true, gleichgehalten := false, eingetragenNach36 := false, eingetragen := true }
+
+example : voraussetzungenW musterErfuellt = ja := by decide
+example : voraussetzungenW { musterErfuellt with vertrauenswuerdig := offen } = offen := by decide
+example : voraussetzungenW { musterErfuellt with ausbildungAbgeschlossen := false } = nein ∧
+    voraussetzungenW { musterErfuellt with ausbildungAbgeschlossen := false, gleichgehalten := true } = ja ∧
+    voraussetzungenW { musterErfuellt with ausbildungAbgeschlossen := false, eingetragenNach36 := true } = ja ∧
+    voraussetzungenW { musterErfuellt with sprachkenntnisse := false } = nein ∧
+    voraussetzungenW { musterErfuellt with sprachkenntnisse := false, eingetragenNach36 := true } = offen := by decide
+example : ausuebungW ⟨2018, 6, 30⟩ false false musterErfuellt = offen ∧
+    ausuebungW ⟨2018, 7, 1⟩ false false musterErfuellt = ja ∧
+    ausuebungW ⟨2026, 12, 29⟩ true false musterErfuellt = nein ∧
+    ausuebungW ⟨2026, 12, 29⟩ false true { musterErfuellt with eingetragen := false } = offen := by decide
+
+/-- Ohne Eintragung ist § 12 nicht erfüllt, bei jeder Vertrauenswürdigkeit. -/
+theorem fehlend_schlaegt_offen_mt (p : Person) (h : p.eingetragen = false) : voraussetzungenW p = nein := by
+  cases hf : p.handlungsfaehig <;> cases hg : p.gesundheitlichGeeignet <;>
+    cases hs : spracheW p <;> cases hv : p.vertrauenswuerdig <;>
+    simp [voraussetzungenW, und, ofBool, h, hf, hg, hs, hv]
+
+example : voraussetzungenW { musterErfuellt with vertrauenswuerdig := offen, eingetragen := false } = nein :=
+  fehlend_schlaegt_offen_mt _ rfl
+
+/-- Ruhende Berechtigung: nie ausüben, gleich welche Voraussetzungen vorliegen. -/
+theorem ruhen_schliesst_aus (d : Datum) (l : Bool) (p : Person) (h : Datum.le fassungAb d = true) :
+    ausuebungW d true l p = nein := by
+  simp [ausuebungW, h]
+
+example : ausuebungW ⟨2026, 12, 29⟩ true true musterErfuellt = nein := ruhen_schliesst_aus _ _ _ (by decide)
+
+end AustrianLawLean.MusThG.Berechtigung
