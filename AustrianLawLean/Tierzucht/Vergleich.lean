@@ -13,24 +13,21 @@ import AustrianLawLean.WrTZG.Strafen
 Die sieben Strafparagraphen nebeneinander, mit den Sätzen, die die Länder unterscheiden. Die Zahlen und Wörter
 kommen aus den Dateien `<Land>/Strafen.lean`; hier wird nur gezählt und verglichen.
 
-Ergebnis im Modell: Der Höchstbetrag der Geldstrafe ist überall 7.300 Euro. Die Ersatzfreiheitsstrafe nennen nur
-Niederösterreich (3 Wochen) und Salzburg (2 Wochen); in den übrigen fünf Ländern schweigt der Paragraph. Der Versuch
-ist in Salzburg, Vorarlberg und Wien strafbar, in den übrigen nicht gesagt. Der Verfall steht in Kärnten und Tirol,
-die Subsidiarität nur in Niederösterreich.
+Ergebnis im Modell (Erwachsene, Tat ab dem Beginn der Fassung): Höchstbetrag der Geldstrafe überall 7.300 Euro. Die
+Ersatzfreiheitsstrafe nennen nur Niederösterreich (3 Wochen) und Salzburg (2 Wochen); in den übrigen fünf Ländern gelten
+nach § 16 Abs 2 VStG zwei Wochen. Der Versuch ist nur in Salzburg, Vorarlberg und Wien strafbar (§ 8 Abs 1 VStG). Der
+Verfall steht in Kärnten und Tirol. Die Subsidiarität wiederholt nur Niederösterreich; sie gilt nach § 22 Abs 1 VStG
+überall.
 
 ## Geltungsbeginn
 
-Die Fassungen gelten je Land ab dem Tag `inkraft` des Paragraphen (`Strafrahmen`). Die Prüfungen hier rechnen mit dem
-Stichtag `fassungsstand` (29. Dezember 2026) als Tag der Tat; für eine frühere Tat gibt `pruefeGeldstrafe` und
-`pruefeErsatzfreiheit` `nichtGeregelt` (Grenzfall: `kaernten_fassungsbeginn`).
-
-Annahme: „schweigt“ heißt nur, dass der Strafparagraph nichts sagt. Ob das Landes-Verwaltungsstrafrecht etwas
-bestimmt, ist nicht gelesen; daraus folgt im Modell nichts („nicht geregelt“).
+Die Fassungen gelten je Land ab dem Tag `inkraft` des Paragraphen. Für eine frühere Tat geben die Prüfungen
+`nichtGeregelt` bzw. `none` (Grenzfall: `kaernten_fassungsbeginn`).
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 19 K-TZG 2020, § 22 NÖ TZG 2020, § 20 Oö. TZG 2019, § 25 Sbg. TZG 2021, § 19 Tir. TZG 2019, § 26 Vlbg. TZG, § 19 Wr. TZG 2021 (Vergleich der Strafrahmen) | `hoechstbetrag_ueberall`, `ersatzfreiheit_genannt`, `versuch_genannt`
+-- Modultabelle: § 19 K-TZG 2020, § 22 NÖ TZG 2020, § 20 Oö. TZG 2019, § 25 Sbg. TZG 2021, § 19 Tir. TZG 2019, § 26 Vlbg. TZG, § 19 Wr. TZG 2021 (Vergleich der Strafrahmen) | `geldstrafe_iff`, `ersatzfreiheit_iff`, `versuch_erfasst_iff`
 
 namespace AustrianLawLean.Tierzucht
 
@@ -41,68 +38,77 @@ def alle : List Strafparagraph :=
   [KTZG.strafparagraph, NOeTZG.strafparagraph, OoeTZG.strafparagraph, SlbgTZG.strafparagraph,
     TirTZG.strafparagraph, VlbgTZG.strafparagraph, WrTZG.strafparagraph]
 
-/-- Die Namen der Gesetze, die die Angabe nennen. -/
-def nennenden (angabe : Strafparagraph → Bool) : List String :=
-  (alle.filter angabe).map (·.gesetz)
+/-- **Geldstrafe:** In allen sieben Ländern ist für eine Tat ab dem Beginn der Fassung genau jede Geldstrafe bis
+7.300 Euro im Rahmen. -/
+theorem geldstrafe_iff : ∀ r ∈ alle, ∀ (tat : Datum) (euro : Nat), tat.lt r.inkraft = false →
+    (pruefeGeldstrafe r tat euro = .innerhalbGrenze ↔ euro ≤ 7300) := by
+  intro r hr tat euro h
+  have alle7 : ∀ x ∈ alle, x.hoechstbetragEuro = .wert 7300 := by decide
+  simp only [pruefeGeldstrafe, h, alle7 r hr]
+  by_cases he : euro ≤ 7300 <;> simp [he]
 
-/-- Die Prüfung einer Geldstrafe in Euro für eine Tat am Stichtag, in allen sieben Ländern (Reihenfolge wie `alle`). -/
-def geldstrafeAlle (stichtag : Datum) (euro : Nat) : List Hoechstgrenze :=
-  alle.map (fun r => pruefeGeldstrafe r stichtag euro)
-
-/-- Sieben Gesetze, sieben Paragraphen. -/
-theorem sieben : alle.length = 7 := by
+/-- **Ersatzfreiheitsstrafe, Erwachsene:** Das Höchstmaß ist in Niederösterreich 21 Tage, in den anderen sechs Ländern
+14 Tage (Reihenfolge wie `alle`). -/
+theorem ersatzHoechstTage_alle : alle.map ersatzHoechstTage = [14, 21, 14, 14, 14, 14, 14] := by
   decide
 
-/-- In allen sieben Ländern nennt der Paragraph den Höchstbetrag 7.300 Euro (Gesetzeswortlaut, nicht ausgelegt). -/
-theorem hoechstbetrag_ueberall : ∀ r ∈ alle, r.hoechstbetragEuro = .wert 7300 := by
+/-- Im Rahmen ist für Erwachsene genau jede Dauer bis zum Höchstmaß. -/
+theorem ersatzfreiheit_iff (r : Strafparagraph) (tat : Datum) (tage : Nat) (h : tat.lt r.inkraft = false) :
+    pruefeErsatzfreiheit r tat .erwachsen tage = .innerhalbGrenze ↔ tage ≤ ersatzHoechstTage r := by
+  unfold pruefeErsatzfreiheit
+  by_cases ht : tage ≤ ersatzHoechstTage r <;> simp [h, ht]
+
+/-- Ab 16 und unter 18 sind mehr als 14 Tage in jedem Land zu viel, auch in Niederösterreich (§ 58 Abs 2 VStG). -/
+theorem ersatzfreiheit_jugendlich (r : Strafparagraph) (tat : Datum) (tage : Nat) (h : tat.lt r.inkraft = false)
+    (ht : 14 < tage) : pruefeErsatzfreiheit r tat .ab16 tage = .ueberschritten := by
+  unfold pruefeErsatzfreiheit
+  have : ¬ tage ≤ Nat.min 14 (ersatzHoechstTage r) := fun hh => by
+    have := Nat.le_trans hh (Nat.min_le_left _ _); omega
+  simp [h, this]
+
+/-- Anwendung: eine 16-Jährige Person in Niederösterreich, 15 Tage; eine erwachsene Person, 21 und 22 Tage. -/
+example : pruefeErsatzfreiheit NOeTZG.strafparagraph fassungsstand .ab16 15 = .ueberschritten ∧
+    pruefeErsatzfreiheit NOeTZG.strafparagraph fassungsstand .erwachsen 21 = .innerhalbGrenze ∧
+    pruefeErsatzfreiheit NOeTZG.strafparagraph fassungsstand .erwachsen 22 = .ueberschritten ∧
+    pruefeErsatzfreiheit KTZG.strafparagraph fassungsstand .unter16 1 = .nichtGeregelt := by
   decide
 
-/-- Eine Geldstrafe von 7.300 Euro ist für eine Tat am Stichtag überall zulässig, 7.301 Euro überall zu hoch. -/
-theorem geldstrafe_alle_stichtag :
-    geldstrafeAlle fassungsstand 7300 = List.replicate 7 .zulaessig ∧
-    geldstrafeAlle fassungsstand 7301 = List.replicate 7 .ueberschritten := by
+/-- **Versuch:** Er unterliegt der Strafe genau dann, wenn das Land Salzburg, Vorarlberg oder Wien ist (dort erklärt
+der Paragraph ihn für strafbar) und die Voraussetzungen des § 8 VStG vorliegen. -/
+theorem versuch_erfasst_iff : ∀ r ∈ alle, ∀ (tat : Datum) (v a f : Bool), tat.lt r.inkraft = false →
+    (versuchErfasst r tat v a f = some true ↔
+      r.gesetz ∈ ["Sbg. TZG 2021", "Vlbg. TZG", "Wr. TZG 2021"] ∧ v = true ∧ a = true ∧ f = false) := by
+  intro r hr tat v a f h
+  simp only [alle, List.mem_cons, List.not_mem_nil, or_false] at hr
+  rcases hr with rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
+    unfold versuchErfasst <;> rw [h] <;> cases v <;> cases a <;> cases f <;>
+    simp [KTZG.strafparagraph, NOeTZG.strafparagraph, OoeTZG.strafparagraph,
+      SlbgTZG.strafparagraph, TirTZG.strafparagraph, VlbgTZG.strafparagraph, WrTZG.strafparagraph]
+
+/-- Anwendung: Kärnten nein, Wien ja, mit Rücktritt nein. -/
+example : versuchErfasst KTZG.strafparagraph fassungsstand true true false = some false ∧
+    versuchErfasst WrTZG.strafparagraph fassungsstand true true false = some true ∧
+    versuchErfasst WrTZG.strafparagraph fassungsstand true true true = some false := by
   decide
 
-/-- Eine Geldstrafe von 7.300 Euro ist überall zulässig, 7.301 Euro überall zu hoch. -/
-theorem geldstrafe_grenze : ∀ r ∈ alle, pruefeGeldstrafe r fassungsstand 7300 = .zulaessig ∧ pruefeGeldstrafe r fassungsstand 7301 = .ueberschritten := by
+/-- Der Verfall steht in Kärnten und Tirol; nur in Tirol erfasst er auch rechtmäßig verwendeten Samen mit Erbfehlern. -/
+theorem verfall_erbfehler :
+    alle.map (fun r => pruefeVerfall r fassungsstand .samen false true) =
+      [.nichtErfasst, .nichtGeregelt, .nichtGeregelt, .nichtGeregelt, .imErmessen, .nichtGeregelt, .nichtGeregelt] := by
   decide
 
-/-- Eine Ersatzfreiheitsstrafe ist nur in Niederösterreich und Salzburg genannt. -/
-theorem ersatzfreiheit_genannt : nennenden (fun r => nenntWert r.ersatzfreiheitWochen) = ["NÖ TZG 2020", "Sbg. TZG 2021"] := by
+/-- Rechtmäßig verwendete Eizellen und andere Gegenstände sind nicht erfasst; rechtswidrig verwendete Embryonen schon. -/
+example : pruefeVerfall TirTZG.strafparagraph fassungsstand .eizelle false true = .nichtErfasst ∧
+    pruefeVerfall KTZG.strafparagraph fassungsstand .sonstiges true false = .nichtErfasst ∧
+    pruefeVerfall KTZG.strafparagraph fassungsstand .embryo true false = .imErmessen := by
   decide
 
-/-- Bei einem Land ohne Ersatzfreiheitsstrafe ist eine Dauer weder zulässig noch unzulässig: das Modell sagt nichts dazu. -/
-theorem ersatzfreiheit_schweigen : pruefeErsatzfreiheit KTZG.strafparagraph fassungsstand 1 = .nichtGeregelt ∧
-    pruefeErsatzfreiheit NOeTZG.strafparagraph fassungsstand 4 = .ueberschritten ∧
-    pruefeErsatzfreiheit NOeTZG.strafparagraph fassungsstand 3 = .zulaessig := by
-  decide
-
-/-- Der Versuch ist in Salzburg, Vorarlberg und Wien strafbar. -/
-theorem versuch_genannt : nennenden (fun r => r.versuchStrafbar == .wert true) = ["Sbg. TZG 2021", "Vlbg. TZG", "Wr. TZG 2021"] := by
-  decide
-
-/-- Der Verfall steht in Kärnten und Tirol. -/
-theorem verfall_genannt : nennenden (fun r => r.verfall == .wert true) = ["K-TZG 2020", "Tir. TZG 2019"] := by
-  decide
-
-/-- Die Subsidiarität nennt nur Niederösterreich. -/
-theorem subsidiaritaet_genannt : nennenden (fun r => r.subsidiaer == .wert true) = ["NÖ TZG 2020"] := by
-  decide
-
-/-- Eine Behörde nennt jeder Paragraph außer Salzburg; die Behörde ist dort im Strafparagraphen nicht genannt. -/
-theorem behoerde_genannt : nennenden (fun r => nenntWert r.behoerde) =
-    ["K-TZG 2020", "NÖ TZG 2020", "Oö. TZG 2019", "Tir. TZG 2019", "Vlbg. TZG", "Wr. TZG 2021"] := by
-  decide
-
-/-- Beispiel: Ein Paragraph, der eine Grenze nennt, ist beim Wert darüber nicht zulässig (Schweigen wird nie „nein“). -/
-example : pruefeErsatzfreiheit NOeTZG.strafparagraph fassungsstand 3 = .zulaessig ∧
-    pruefeErsatzfreiheit SlbgTZG.strafparagraph fassungsstand 3 = .ueberschritten := by
-  decide
-
-/-- Grenzfall: Am ersten Tag der Fassung gilt die Grenze, am Tag davor nicht (Kärnten, § 19; Fassung seit 29. Juli 2020). -/
+/-- Vor dem Beginn der Fassung (Kärnten: 29. Juli 2020) sagt das Modell nichts; am ersten Tag gilt die Grenze. -/
 theorem kaernten_fassungsbeginn :
     pruefeGeldstrafe KTZG.strafparagraph { jahr := 2020, monat := 7, tag := 28 } 7300 = .nichtGeregelt ∧
-    pruefeGeldstrafe KTZG.strafparagraph { jahr := 2020, monat := 7, tag := 29 } 7300 = .zulaessig := by
+    pruefeGeldstrafe KTZG.strafparagraph { jahr := 2020, monat := 7, tag := 29 } 7300 = .innerhalbGrenze ∧
+    entfaelltWegenGericht KTZG.strafparagraph { jahr := 2020, monat := 7, tag := 28 } true = none ∧
+    entfaelltWegenGericht KTZG.strafparagraph { jahr := 2020, monat := 7, tag := 29 } true = some true := by
   decide
 
 end AustrianLawLean.Tierzucht
