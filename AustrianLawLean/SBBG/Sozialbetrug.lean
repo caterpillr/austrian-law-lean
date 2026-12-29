@@ -146,7 +146,7 @@ inductive Anspruch where
   | entgeltNachfolger
   /-- Beiträge und Umlagen an die Krankenversicherung (erst ab 2027 erfasst). -/
   | beitraege
-  /-- Andere Forderungen. -/
+  /-- Andere Forderungen. Lohnsteuer und Umsatzsteuer erfasst ab 2027 § 9a, der nicht modelliert ist. -/
   | anderes
   deriving DecidableEq, Repr
 
@@ -164,7 +164,8 @@ def auftraggeberHaftung (auftrag : Datum) (feststellung : Option Datum) (tag : D
   else match feststellung with
     | none => some .nein
     | some f =>
-      if Datum.lt tag f || !imRahmen || anspruch = .anderes then some .nein
+      if Datum.lt tag f || !imRahmen then some .nein
+      else if anspruch = .anderes then some (if Datum.lt tag stichtag2027 then .nein else Wertung.und wissen .offen)
       else if anspruch = .beitraege && Datum.lt auftrag stichtag2027 then some .nein
       else if Datum.lt auftrag stichtag2027 && Datum.le auftrag f then some (Wertung.und wissen .offen)
       else some wissen
@@ -182,6 +183,13 @@ theorem haftung_auftraggeber :
     auftraggeberHaftung ⟨2027, 2, 1⟩ (some ⟨2027, 3, 1⟩) ⟨2027, 6, 1⟩ .ja .beitraege true = some .ja ∧
     auftraggeberHaftung ⟨2026, 5, 1⟩ (some ⟨2026, 3, 1⟩) ⟨2026, 6, 1⟩ .ja .entgeltScheinunternehmen false = some .nein := by
   decide +kernel
+
+/-- Andere Forderungen: nach § 9 bis Ende 2026 keine Haftung; ab 2027 `offen`, weil § 9a (Lohnsteuer, Umsatzsteuer) nicht
+    modelliert ist. -/
+example :
+    auftraggeberHaftung ⟨2026, 5, 1⟩ (some ⟨2026, 3, 1⟩) ⟨2026, 12, 31⟩ .ja .anderes true = some .nein ∧
+    auftraggeberHaftung ⟨2027, 2, 1⟩ (some ⟨2027, 3, 1⟩) ⟨2027, 6, 1⟩ .ja .anderes true = some .offen ∧
+    auftraggeberHaftung ⟨2027, 2, 1⟩ (some ⟨2027, 3, 1⟩) ⟨2027, 6, 1⟩ .nein .anderes true = some .nein := by decide +kernel
 
 /-- Die Stichtage der Haftung: ab dem 1. September 2024; am 1. Jänner 2027 gilt für alte Aufträge nichts, für neue § 9 neu. Die
     Haftung beginnt am Tag der Rechtskraft; ein Auftrag an diesem Tag zählt nach alter Fassung noch als davor erteilt. -/
