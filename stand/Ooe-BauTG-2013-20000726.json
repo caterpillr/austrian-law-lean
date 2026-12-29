@@ -1,0 +1,54 @@
+{
+  "land": "Oberösterreich",
+  "gesetzesnummer": "20000726",
+  "indizes": [
+    "93 Bauwesen"
+  ],
+  "normen": [
+    {
+      "kurz": "Oö. BauTG 2013",
+      "gesetzesnummer": "20000726",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "LOO40013715",
+      "hash": "sha256:3a7738fa512cb429947591b9ea86f9a0e61195e132643ef1635727bfcef26baa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "notiz": "Abs 3 (Personenaufzug im Wohngebäude); Fassung seit 1. 7. 2013",
+      "dateien": [
+        "AustrianLawLean/OoeBauTG/Aufzug.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. BauTG 2013",
+      "gesetzesnummer": "20000726",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "40",
+      "dokumentnummer": "LOO40022295",
+      "hash": "sha256:0b9ebbac869dd4654f4529c509a8a328cf990b287c10bc17c1296f329472a208",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "notiz": "Fassung seit 1. 9. 2021 (LGBl. Nr. 56/2021); frühere Fassung nicht gelesen",
+      "dateien": [
+        "AustrianLawLean/OoeBauTG/Abstaende.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. BauTG 2013",
+      "gesetzesnummer": "20000726",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "41",
+      "dokumentnummer": "LOO40022296",
+      "hash": "sha256:29a66e8ba042b689967dfdbc60ac04f600e8dc2092d93c805052e89c6a30f00b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "notiz": "Fassung seit 1. 9. 2021; frühere Fassungen (2013, 2018, 2021) nicht gelesen",
+      "dateien": [
+        "AustrianLawLean/OoeBauTG/Abstaende.lean"
+      ]
+    }
+  ]
+}

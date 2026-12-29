@@ -2111,6 +2111,7 @@ FRAGEN_GRUPPE = {
     "KinderbetreuungBetrieb": 2,  # AustrianLawLean/Fragen/KinderbetreuungBetrieb.lean (Salzburg, Steiermark, Burgenland: Gruppen, Personal, Betrieb)
     "KinderbetreuungSalzburg": 2,  # AustrianLawLean/Fragen/KinderbetreuungSalzburg.lean (Salzburg: Bewilligung, Dienstzeit, Tageseltern)
     "Aufzuege": 2,  # AustrianLawLean/Fragen/Aufzuege.lean (Landesrecht: Aufzüge und Hebeanlagen)
+    "BauAbstaendeAufzug": 2,  # AustrianLawLean/Fragen/BauAbstaendeAufzug.lean (Landesrecht: Abstände und Aufzug in OÖ und Sbg)
     "Haftentschaedigung": 6,
     "Jugendstrafrecht": 6,  # AustrianLawLean/Fragen/Jugendstrafrecht.lean
     "OGAnmeldungBeteiligung": 5, "OGGesellschafterpflichtenAllaussagen": 5, "OGGeschaeftsfuehrungAllaussagen": 5, "OGGewinn": 5, "UmlaufvermoegenAllaussagen": 5, "AnhangAngabenAllaussagen": 5, "Konzernabschluss": 5, "AssoziierteAllaussagen": 5,

@@ -2259,6 +2259,7 @@ import AustrianLawLean.Fragen.AutoUndKennzeichen
 import AustrianLawLean.Fragen.AVRAG
 import AustrianLawLean.Fragen.BankenEinlagen
 import AustrianLawLean.Fragen.Basiskonto
+import AustrianLawLean.Fragen.BauAbstaendeAufzug
 import AustrianLawLean.Fragen.Bauen
 import AustrianLawLean.Fragen.BauenGrenzen
 import AustrianLawLean.Fragen.BauenZaunPv
@@ -4820,6 +4821,8 @@ import AustrianLawLean.OoeAWG.Strafen
 import AustrianLawLean.OoeAWG.Tatbestaende
 import AustrianLawLean.OoeAWG.Veranstaltung
 import AustrianLawLean.OoeBauO.Querschnitt
+import AustrianLawLean.OoeBauTG.Abstaende
+import AustrianLawLean.OoeBauTG.Aufzug
 import AustrianLawLean.OoeBZG.Bienenstand
 import AustrianLawLean.OoeBZG.Strafen
 import AustrianLawLean.OoeBZG.Wanderung
@@ -5117,6 +5120,7 @@ import AustrianLawLean.SanG.Berufsberechtigung
 import AustrianLawLean.SanG.Strafen
 import AustrianLawLean.SBBG.Sozialbetrug
 import AustrianLawLean.SbgBauPolG.Querschnitt
+import AustrianLawLean.SbgBebauungsG.Abstaende
 import AustrianLawLean.SbgBSFG.Ausbildung
 import AustrianLawLean.SbgBSFG.Befugnis
 import AustrianLawLean.SbgBSFG.Bergfuehrer
