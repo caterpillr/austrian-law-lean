@@ -9,8 +9,8 @@ zeigt nicht, dass diese Regeln das Gesetz richtig wiedergeben. Keine Rechtsausku
 ## Was bewiesen ist
 
 Jede Aussage, die hier als Satz steht, hat Lean Schritt für Schritt geprüft. Einen Beweis mit einer Lücke nimmt es nicht an.
-Ein Satz gilt für alle denkbaren Fälle, nicht nur für ein paar ausprobierte: für jedes Einkommen, jedes Datum, jede Zahl von
-Stimmen.
+Viele Sätze gelten für alle denkbaren Fälle, nicht nur für ein paar ausprobierte: für jedes Einkommen, jedes Datum, jede Zahl von
+Stimmen. Andere halten fest, was in einem bestimmten Fall herauskommt, etwa am letzten Tag einer Frist.
 
 Lean kennt aber weder das Bundesgesetzblatt noch die Rechtsprechung. Ist eine Regel falsch aufgeschrieben, beweist es
 fehlerfrei, was aus der falschen Regel folgt.
@@ -37,9 +37,4 @@ Ob die aufgeschriebenen Regeln dem Gesetz entsprechen, lässt sich nicht beweise
 
 ## In Zahlen
 
-<!-- WAS_LEAN_BEWEIST_ZAHLEN -->
-
-Bei den Codezeilen sind Leerzeilen und Kommentare nicht mitgezählt. Die Kommentare im Lean-Code stehen in einer eigenen Zeile:
-Mit ihnen prüft man, ob der Code zum Gesetz passt.
-
-Rechtsstand <!-- STAND -->. Viele bewiesene Sätze heißen nicht, dass das Modell das Gesetz trifft.
+Wie viele Sätze, Beispiele und Bestimmungen es gibt und wie bewiesen wird, steht auf der Seite [Statistik](statistik.html).
