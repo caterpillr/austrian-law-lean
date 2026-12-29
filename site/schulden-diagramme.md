@@ -7,5 +7,6 @@ Pfändung, Zahlungsbefehl, Privatkonkurs: Mit wenigen Fragen sehen Sie, was gilt
 <p class="hinweiszeile">Keine Rechtsauskunft (<a href="index.html#haftungsausschluss">Haftungsausschluss</a>).</p>
 
 <div class="entry">
+  <a class="entry-card" href="diagramme/zahlungsbefehl.html"><b>Zahlungsbefehl bekommen: Was tun?</b><span>Einspruch, Frist, Wiedereinsetzung und was kein Zahlungsbefehl ist.</span></a>
   <a class="entry-card" href="diagramme/exekution.html"><b>Pfändung: Was darf weg, wie viel bleibt?</b><span>Lohn, Konto, Sachen in der Wohnung, Gegenwehr.</span></a>
 </div>

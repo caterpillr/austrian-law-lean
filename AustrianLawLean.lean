@@ -7320,6 +7320,7 @@ import AustrianLawLean.ZPO.Bezirksgericht438
 import AustrianLawLean.ZPO.Bezirksgericht443
 import AustrianLawLean.ZPO.BildungSchiedsgerichts586
 import AustrianLawLean.ZPO.DiagrammAblauf
+import AustrianLawLean.ZPO.DiagrammEinspruch
 import AustrianLawLean.ZPO.DiagrammVerfahrensgang
 import AustrianLawLean.ZPO.DiagrammVerweise
 import AustrianLawLean.ZPO.DiagrammVerweiseDaten

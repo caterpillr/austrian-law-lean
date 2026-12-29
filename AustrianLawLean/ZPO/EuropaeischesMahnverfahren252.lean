@@ -31,7 +31,7 @@ Zitate:
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
-Das nationale Mahnverfahren (§§ 245 bis 251) steht in `Mahnverfahren245`; die Rüge der Unzuständigkeit in der Klagebeantwortung (§ 240) in `Klagebeantwortung239`. Die Verordnung (EG) Nr. 1896/2006 selbst ist nicht modelliert; das Modul nimmt ihre Artikel nur als Tatsachen (‚Erklärung nach Art 7 Abs 4‘, ‚Frist nach Art 16 Abs 2‘).
+Das nationale Mahnverfahren (§§ 245 bis 251) steht in `Mahnverfahren245`; die Rüge der Unzuständigkeit in der Klagebeantwortung (§ 240) in `Klagebeantwortung239`. Die Verordnung (EG) Nr. 1896/2006 selbst ist, bis auf die Einspruchsfrist des Art 16 Abs 2, nicht modelliert; das Modul nimmt ihre Artikel sonst nur als Tatsachen (‚Erklärung nach Art 7 Abs 4‘, ‚Frist nach Art 16 Abs 2‘).
 
 ## Rechtsprechung
 
@@ -375,5 +375,13 @@ theorem verhandlungsfreie_zeit_beispiele :
 theorem abs7_beispiele :
     zurueckgenommenOhneVerzicht true = .besteht ∧ zurueckgenommenOhneVerzicht false = .nichtGeregelt := by
   decide
+
+/-! ## Einspruchsfrist der Verordnung -/
+
+/-- Die Frist für den Einspruch gegen den Europäischen Zahlungsbefehl in Tagen: Er „muss innerhalb von 30 Tagen ab dem Tag der Zustellung des Zahlungsbefehls an den Antragsgegner versandt werden“ (Art 16 Abs 2 VO (EG) Nr. 1896/2006; Text über CELLAR, CELEX 32006R1896, abgerufen am 29. Dezember 2026). Die verhandlungsfreie Zeit zählt nicht (§ 252 Abs 6 ZPO, `verhandlungsfreieZeitWirkt`). -/
+def einspruchsfristEuropaTage : Nat := 30
+
+/-- **Beispiel:** dreißig Tage. -/
+theorem einspruchsfristEuropaTage_wert : einspruchsfristEuropaTage = 30 := rfl
 
 end AustrianLawLean.ZPO.EuropaeischesMahnverfahren252
