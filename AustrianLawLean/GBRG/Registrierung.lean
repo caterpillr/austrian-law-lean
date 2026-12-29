@@ -42,7 +42,7 @@ der Fassung BGBl. I Nr. 15/2022 (in Kraft 1. 7. 2022). Für einen Antrag vor dem
 Fassungen wurden nicht mit dem Wortlaut verglichen.
 Die Abschnitte 4 und 5 (§§ 15 bis 25) gelten seit 1. 7. 2018 (§ 29 Abs 3); `fassung18Ab` gilt für § 17, § 18 und § 24. Davor gibt das
 Modell `offen` aus. Dokumentnummern der geltenden Fassungen: § 15 `NOR40242671` (ab 1. 7. 2022), § 17 `NOR40186859`, § 18 `NOR40192686`
-(ab 1. 7. 2018); § 24 gilt in der Fassung ab 1. 7. 2018 (Dokumentnummer noch nicht geholt).
+(ab 1. 7. 2018); § 24 `NOR40186866` (ab 1. 7. 2018).
 
 ## Rechtsprechung
 

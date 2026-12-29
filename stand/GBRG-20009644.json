@@ -30,6 +30,16 @@
       "dateien": [
         "AustrianLawLean/GBRG/Registrierung.lean"
       ]
+    },
+    {
+      "kurz": "GBRG",
+      "gesetzesnummer": "20009644",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "NOR40186866",
+      "dateien": [
+        "AustrianLawLean/GBRG/Registrierung.lean"
+      ]
     }
   ]
 }

@@ -79,6 +79,18 @@
       "gesetzesnummer": "20000076",
       "land": "Vorarlberg",
       "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LVB40001049",
+      "dateien": [
+        "AustrianLawLean/VbgVolksabstG/Abstimmung.lean"
+      ],
+      "notiz": "modelliert oder als Lesart zitiert; Fassung in Kraft am 29. 12. 2026 laut RIS-Gesamtfassung, siehe Modulkopf"
+    },
+    {
+      "kurz": "Vbg LVolksabstG",
+      "gesetzesnummer": "20000076",
+      "land": "Vorarlberg",
+      "art": "§",
       "nummer": "15",
       "dokumentnummer": "LVB40042145",
       "dateien": [
