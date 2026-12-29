@@ -140,7 +140,7 @@ Nachgeprüft an der Rechtsprechungsdatei: LVwG 41.18-3300/2016, Rechtssatz zum B
 | 6 | `befragungVerlangt` und `befragungTeilVerlangt` (nur § 155 Abs 4, so im Docstring); Teilbezeichnung in `befragungsantragVollstaendig`; der Teil zählt verschiedene Personen; bei der Versammlung im Docstring gesagt. |
 | 7 | `befragungTeilnahme` stützt sich auf `teilnahmeGemeinde` und gibt ohne Verzeichniseintrag `offen`. |
 | 8 | `ergaenzungZulaessig` verlangt den Zustellungsbevollmächtigten und nur fehlende Unterstützungen (LVwG 41.8-4015/2014, im Kopf ergänzt). |
-| 9 | VwGH 93/01/1002, 88/01/0085, 2000/01/0537 und 2013/01/0126 in den Köpfen genannt, mit dem Vermerk, was nicht gelesen ist. LVwG 2025: siehe Kopf von `Initiative.lean`. |
+| 9 | VwGH 93/01/1002, 88/01/0085, 2000/01/0537 und 2013/01/0126 in den Köpfen genannt, mit dem Vermerk, was nicht gelesen ist; die Rechtssätze zu 88/01/0085 und 2000/01/0537 sind nachgelesen. LVwG 41.9-4708/2024 und 4709/2024: Rechtssätze gelesen und in `Initiative.lean` genannt; § 121 Abs 2 rechnet seither ab der Verlautbarung (`ergaenzungNachEinspruchZulaessig`). |
 | 10 | Unter „Nicht modelliert“: bei § 138 nur Beginn und Lokale. |
 | 11 | Schlüssel je Satz bei § 118 Abs 2; § 179 Abs 2: Inhalt und ortsübliche Bekanntmachung unter „Nicht modelliert“. |
 | 12 | Rückwärtsfristen als Lesart genannt (nicht verschoben). |

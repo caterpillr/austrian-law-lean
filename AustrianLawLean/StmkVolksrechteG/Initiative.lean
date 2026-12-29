@@ -43,8 +43,9 @@ Fassung.
   beiden. Bruchteile: „mindestens 10 v.H.“ heißt aufgerundet.
 * **Aufstellung (§ 116 Abs 3, § 118 Abs 2 lit c):** Die Aufstellung der Gesamtbelastung verlangt § 116 Abs 3 Satz 2 nur für die ausgearbeitete
   Vorlage; bei der einfachen Anregung wird sie auch in den Listen nicht verlangt.
-* **Sechs Wochen zur Ergänzung (§ 119 Abs 3, § 121 Abs 2):** Der Text nennt keinen Beginn. Gerechnet werden der Beginn mit der Zustellung und
-  der Beginn mit der Verlautbarung der Entscheidung; gehen sie verschieden aus, ist das Ergebnis `offen`. Ein Einbringen nach dem früheren
+* **Sechs Wochen zur Ergänzung:** Der Text nennt keinen Beginn. Für § 121 Abs 2 (nach dem Einspruch) rechnet das Modell ab der
+  Verlautbarung (LVwG, unten); wer davor einbringt, erhält `offen`. Für § 119 Abs 3 (und § 158 Abs 3, als Lesart gleich behandelt) nennt
+  dieselbe Entscheidung Zustellung und Verlautbarung; gerechnet werden beide Beginne; gehen sie verschieden aus, ist das Ergebnis `offen`. Ein Einbringen nach dem früheren
   und vor dem späteren der beiden Tage gilt nicht schon als verfrüht.
 * **Ein Jahr (§ 122 Abs 1):** Der Text nennt keinen Beginn; er ist eine Eingabe (etwa der Tag der Vorlage an das Organ nach § 119 Abs 4).
 * **Fristen:** wie in `StmkVolksrechteG.Volksrechte` (§ 190 mit §§ 32 und 33 AVG; Frühjahr 2020: `offen` statt `nein`).
@@ -55,7 +56,19 @@ LVwG Steiermark 19. 12. 2014, LVwG 41.8-4015/2014, ECLI:AT:LVWGST:2014:LVwG.41.8
 Marktgemeinde hatte genügend Unterstützungen, war aber eine ausgearbeitete Vorlage ohne die Aufstellung der Gesamtbelastung und ohne die
 Begründung der Notwendigkeit (§ 116 Abs 3), und die Listen enthielten weder die Aufstellung noch eine Begründung (§ 118 Abs 2 lit b und
 c). Nach dem Rechtssatz lassen sich solche Mängel nicht nach §§ 119 Abs 3 und 121 Abs 2 verbessern; diese Bestimmungen erlauben nur, fehlende
-Unterstützungen nachzubringen. Die Beschwerde wurde abgewiesen. Rechtssatzsätze und Entscheidungstext: Abfrage zu §§ 116 bis 123 vom 28. Dezember 2026.
+Unterstützungen nachzubringen. Die Beschwerde wurde abgewiesen.
+
+LVwG Steiermark 11. 5. 2025, LVwG 41.9-4708/2024, ECLI:AT:LVWGST:2025:LVwG.41.9.4708.2024: Ob eine Initiative die ganze Gemeinde oder
+einen Teil betrifft, richtet sich objektiv nach ihrem Text; das ist eine Wertung und kein verbesserbarer Formmangel. Im Modell ist es die Wahl
+zwischen `genugGemeinde` und `genugTeil`. Zum Beginn der Ergänzungsfrist: »Fristauslösend nach § 121 Abs 2 Stmk VRG ist in Zusammenschau mit
+Abs 1 leg cit die Verlautbarung der Entscheidung durch Anschlag an der Amtstafel der Gemeinde sowie die ortsübliche Bekanntmachung.« Die
+Behörde muss vor Fristbeginn die Zahl der Wahlberechtigten nicht gesondert feststellen.
+
+LVwG Steiermark 6. 6. 2025, LVwG 41.9-4709/2024, ECLI:AT:LVWGST:2025:LVwG.41.9.4709.2024: Wer eine Initiative nur organisatorisch
+unterstützt, hat im Verfahren keine Parteistellung; auch der Stellvertreter des Zustellungsbevollmächtigten hat kein eigenes Recht zur
+Beschwerde (beides nicht modelliert; `bevollmaechtigter` in diesem Modul meint den Zustellungsbevollmächtigten selbst).
+
+Gelesen sind die Rechtssätze, nicht die Entscheidungstexte dieser beiden Erkenntnisse.
 
 ## Befunde
 
@@ -218,11 +231,10 @@ theorem aufstellung_nur_vorlage :
 def initiativeEntscheidungRechtzeitig (einbringung entscheidung : Datum) : Wertung :=
   binnenBehoerde einbringung 28 entscheidung
 
-/-- § 119 Abs 3 (ebenso § 121 Abs 2, § 158 Abs 3): erneutes Einbringen durch den Zustellungsbevollmächtigten innerhalb von sechs Wochen,
+/-- § 119 Abs 3 (ebenso § 158 Abs 3): erneutes Einbringen durch den Zustellungsbevollmächtigten innerhalb von sechs Wochen,
     nur wenn aus formalen Gründen nicht genügend Unterstützungen vorlagen (nicht bei anderen Mängeln, LVwG 41.8-4015/2014). Beginn:
     Zustellung oder Verlautbarung (der Text nennt keinen); gehen die beiden Fristenden verschieden aus, `offen`.
     @key 20000542/p119/abs3
-    @key 20000542/p121/abs2
     @key 20000542/p158/abs3 -/
 def ergaenzungZulaessig (nurZuWenigUnterstuetzungen : Wertung) (bevollmaechtigter : Bool)
     (zustellung verlautbarung einbringung : Datum) : Wertung :=
@@ -232,6 +244,22 @@ def ergaenzungZulaessig (nurZuWenigUnterstuetzungen : Wertung) (bevollmaechtigte
     else if (a == .ja && Datum.le einbringung verlautbarung) || (b == .ja && Datum.le einbringung zustellung) then .ja
     else .offen
   Wertung.und nurZuWenigUnterstuetzungen (Wertung.und (Wertung.ofBool bevollmaechtigter) frist)
+
+/-- § 121 Abs 2: dasselbe nach der Entscheidung über den Einspruch; die sechs Wochen laufen ab der Verlautbarung (LVwG 41.9-4708/2024).
+    @key 20000542/p121/abs2 -/
+def ergaenzungNachEinspruchZulaessig (nurZuWenigUnterstuetzungen : Wertung) (bevollmaechtigter : Bool)
+    (verlautbarung einbringung : Datum) : Wertung :=
+  Wertung.und nurZuWenigUnterstuetzungen (Wertung.und (Wertung.ofBool bevollmaechtigter)
+    (if Datum.le verlautbarung einbringung then binnen verlautbarung 42 einbringung else .offen))
+
+/-- LVwG Steiermark 11. 5. 2025, ECLI:AT:LVWGST:2025:LVwG.41.9.4708.2024: nach dem Einspruch zählt die Verlautbarung. Zustellung am 4. und
+    Verlautbarung am 8. Jänner 2027: am 19. Februar ist nach § 121 Abs 2 noch rechtzeitig, was nach § 119 Abs 3 offen bleibt. -/
+theorem ergaenzung_nach_einspruch_ab_verlautbarung :
+    ergaenzungNachEinspruchZulaessig .ja true ⟨2027, 1, 8⟩ ⟨2027, 2, 19⟩ = .ja ∧
+    ergaenzungZulaessig .ja true ⟨2027, 1, 4⟩ ⟨2027, 1, 8⟩ ⟨2027, 2, 19⟩ = .offen ∧
+    ergaenzungNachEinspruchZulaessig .ja true ⟨2027, 1, 8⟩ ⟨2027, 2, 22⟩ = .nein ∧
+    ergaenzungNachEinspruchZulaessig .ja true ⟨2027, 1, 8⟩ ⟨2027, 1, 7⟩ = .offen ∧
+    ergaenzungNachEinspruchZulaessig .ja false ⟨2027, 1, 8⟩ ⟨2027, 2, 19⟩ = .nein := by decide +kernel
 
 /-- Die Ergänzung scheidet aus, wenn nicht nur Unterstützungen fehlen. -/
 theorem ergaenzung_nur_formal (b : Bool) (z v e : Datum) : ergaenzungZulaessig .nein b z v e = .nein := rfl

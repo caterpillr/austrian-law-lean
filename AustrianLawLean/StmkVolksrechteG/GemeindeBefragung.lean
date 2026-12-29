@@ -51,8 +51,14 @@ LVwG Steiermark 1. 2. 2017, LVwG 41.18-3300/2016, ECLI:AT:LVWGST:2017:LVwG.41.18
 
 LVwG Steiermark 3. 7. 2023, LVwG 41.16-113/2023, ECLI:AT:LVWGST:2023:LVwG.41.16.113.2023: »Die Frage einer Volksbefragung darf iSd § 156 Abs 2 Steiermärkisches Volksrechtegesetz nicht zum Irrtum führen, dass für Teile der Fragestellung dasselbe Organ zuständig wäre.«
 
-Zu §§ 155 bis 157 führt die Abfrage vom 28. Dezember 2026 außerdem VwGH 29. 11. 1989, 88/01/0085, VwGH 22. 10. 2002, 2000/01/0537 und
-VwGH 24. 10. 2013, 2013/01/0126 (dieser zur Beschwerde des Stellvertreters). Die beiden ersten sind nicht gelesen.
+VwGH 22. 10. 2002, 2000/01/0537, ECLI:AT:VWGH:2002:2000010537.X01: »Gemäß § 156 Abs. 4 Stmk VolksrechteG 1986 sind nur die für die Wahl
+zum Gemeinderat stimmberechtigten Gemeindebürger antragslegitimiert.« Ebenso VwGH 29. 11. 1989, 88/01/0085,
+ECLI:AT:VWGH:1989:1988010085.X01: Auch Zustellungsbevollmächtigter kann nur ein Stimmberechtigter sein. Die Eintragungen und der
+Bevollmächtigte in diesem Modul meinen daher stimmberechtigte Personen. VwGH 88/01/0085, ECLI:AT:VWGH:1989:1988010085.X02: Fragen der
+Müllbeseitigung gehören zum eigenen Wirkungsbereich (Beispiel zur Wertung `eigenerWirkungsbereich`).
+
+VwGH 24. 10. 2013, 2013/01/0126: Der Stellvertreter kann nicht für den Zustellungsbevollmächtigten Beschwerde an den VwGH erheben (nicht
+modelliert). Von diesen Erkenntnissen sind die Rechtssätze gelesen, nicht die Entscheidungstexte.
 
 ## Befunde
 
