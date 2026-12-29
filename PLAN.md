@@ -405,21 +405,21 @@ Gesetz, das schon einen Kern hat, Paragraph für Paragraph bis zur Vollständigk
       (`OnlineRuecktritt`) sind da.
 
   **A. Strafe, Bescheid, Behörde** (Reihung der Themen nach Nutzen)
-  - [ ] Strafzettel, Anonymverfügung, Strafverfügung: zahlen, einspruchen oder ignorieren? Weichen: Art der Erledigung, Höhe, Frist,
+  - [x] Strafzettel, Anonymverfügung, Strafverfügung: zahlen, einspruchen oder ignorieren? Weichen: Art der Erledigung, Höhe, Frist,
     Verjährung. §§ 47, 49, 49a, 50, 31 VStG (`VStG.Strafverfahren.rechtsbehelf`, `rechtsbehelfsfristWochen`, `VStG.Verjaehrung`).
     Module vorhanden.
-  - [ ] Bescheid bekommen: Berufung, Beschwerde, Vorlageantrag? Weichen: Gemeinde oder andere Behörde, Beschwerdevorentscheidung,
+  - [x] Bescheid bekommen: Berufung, Beschwerde, Vorlageantrag? Weichen: Gemeinde oder andere Behörde, Beschwerdevorentscheidung,
     aufschiebende Wirkung. §§ 63 bis 67 AVG, §§ 7, 14, 15 VwGVG (`AVG.Berufung`, `VwGVG.Beschwerde.beschwerdefristEnde`,
     `VwGVG.Vorverfahren`). Module vorhanden.
-  - [ ] Brief bei der Post hinterlegt: Ab wann gilt er als zugestellt? Weichen: Ersatzempfänger, Abwesenheit, Abholfrist, Fristende.
+  - [x] Brief bei der Post hinterlegt: Ab wann gilt er als zugestellt? Weichen: Ersatzempfänger, Abwesenheit, Abholfrist, Fristende.
     §§ 13 bis 17 ZustG, §§ 32, 33 AVG (`ZustG.Zustellung.zustellungHinterlegung`, `ZustG.Ersatzzustellung.pruefe`,
     `AVG.Fristen`). Module vorhanden.
-  - [ ] Das Gericht hat entschieden: Kann ich noch zum Verfassungs- oder Verwaltungsgerichtshof? Weichen: Grundrecht oder
+  - [x] Das Gericht hat entschieden: Kann ich noch zum Verfassungs- oder Verwaltungsgerichtshof? Weichen: Grundrecht oder
     Rechtsfrage, Frist, Kosten. §§ 26, 28 VwGG, §§ 82, 87 VfGG (`VwGG.Revisionsfrist`, `VfGG.BeschwerdeVerfahrenVfGH`).
     Module vorhanden; die Zulässigkeit nach Art 133 B-VG ist eine Wertung.
-  - [ ] Die Behörde tut nichts: Ab wann Säumnisbeschwerde oder Fristsetzungsantrag? § 73 AVG, § 8 VwGVG
+  - [x] Die Behörde tut nichts: Ab wann Säumnisbeschwerde oder Fristsetzungsantrag? § 73 AVG, § 8 VwGVG
     (`VwGVG.Entscheidungspflicht.saeumig`, `AVG.Entscheidungsfrist`, `VwGG.Fristsetzungsantrag`). Module vorhanden.
-  - [ ] Bescheid vom Finanzamt: Beschwerde und muss ich trotzdem zahlen? §§ 244 bis 253, 262, 264, 212a BAO (`BAO.Beschwerde246`,
+  - [x] Bescheid vom Finanzamt: Beschwerde und muss ich trotzdem zahlen? §§ 244 bis 253, 262, 264, 212a BAO (`BAO.Beschwerde246`,
     `BAO.Aussetzung212a`). Module vorhanden.
 
   **B. Kaufen und reklamieren**

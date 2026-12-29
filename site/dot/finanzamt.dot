@@ -1,0 +1,29 @@
+digraph "Bescheid vom Finanzamt. Unklar? Dann nachfragen." {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Bescheid vom Finanzamt. Unklar? Dann nachfragen."; labelloc=t; fontname="Helvetica";
+  "art" [label="Was haben Sie vom Finanzamt\nbekommen?", URL="docs/AustrianLawLean/BAO/Beschwerde.html#AustrianLawLean.BAO.Beschwerde.monatsfristEnde", tooltip="Was haben Sie vom Finanzamt bekommen?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40145084/NOR40145084.html", fillcolor="#dbe9f7"];
+  "b-frist" [label="Ist seit der Zustellung mehr\nals ein Monat vergangen?", URL="docs/AustrianLawLean/BAO/Beschwerde.html#AustrianLawLean.BAO.Beschwerde.monatsfristEnde", tooltip="Ist seit der Zustellung mehr als ein Monat vergangen?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40145084/NOR40145084.html", fillcolor="#f2f2f2"];
+  "b-falsch" [label="Halten Sie den Bescheid\nfür falsch?", URL="docs/AustrianLawLean/BAO/Beschwerde.html#AustrianLawLean.BAO.Beschwerde.monatsfristEnde", tooltip="Halten Sie den Bescheid für falsch?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40145088/NOR40145088.html", fillcolor="#f2f2f2"];
+  "v-frist" [label="Ist seit der Zustellung mehr\nals ein Monat vergangen?", URL="docs/AustrianLawLean/BAO/Beschwerde.html#AustrianLawLean.BAO.Beschwerde.vorlageantragFristEnde", tooltip="Ist seit der Zustellung mehr als ein Monat vergangen?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40189978/NOR40189978.html", fillcolor="#f2f2f2"];
+  "v-falsch" [label="Wollen Sie, dass das\nGericht entscheidet?", URL="docs/AustrianLawLean/BAO/Beschwerde.html#AustrianLawLean.BAO.Beschwerde.vorlageantragFristEnde", tooltip="Wollen Sie, dass das Gericht entscheidet?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40189978/NOR40189978.html", fillcolor="#f2f2f2"];
+  "b-spaet" [label="Meist zu spät. Fehlt die Belehrung,\nwar eine Begründung noch offen oder\ndie Zustellung falsch: sofort beim\nAmt nachfragen.", URL="docs/AustrianLawLean/BAO/Beschwerde.html#AustrianLawLean.BAO.Beschwerde.monatsfristEnde", tooltip="Meist zu spät. Fehlt die Belehrung, war eine Begründung noch offen oder die Zustellung falsch: sofort beim Amt nachfragen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40145084/NOR40145084.html", fillcolor="#d0d0d0", peripheries=2];
+  "b-besch" [label="Beschwerde binnen einem Monat beim\nFinanzamt: Bescheid nennen, was\nfalsch ist, was Sie wollen, Gründe.\nSie hält die Zahlung nicht auf:\nsiehe zweites Bild.", URL="docs/AustrianLawLean/BAO/Beschwerde246.html#AustrianLawLean.BAO.Beschwerde246.maengel", tooltip="Beschwerde binnen einem Monat beim Finanzamt: Bescheid nennen, was falsch ist, was Sie wollen, Gründe. Sie hält die Zahlung nicht auf: siehe zweites Bild.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40145088/NOR40145088.html", fillcolor="#d0d0d0", peripheries=2];
+  "b-zahlen" [label="Zahlen Sie zum Fälligkeitstag,\nder im Bescheid steht.\nSonst kommt ein Säumniszuschlag.", URL="docs/AustrianLawLean/BAO/Beschwerdewirkung254.html#AustrianLawLean.BAO.Beschwerdewirkung254.einbringungsmassnahmenGesperrt", tooltip="Zahlen Sie zum Fälligkeitstag, der im Bescheid steht. Sonst kommt ein Säumniszuschlag.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40145091/NOR40145091.html", fillcolor="#d0d0d0", peripheries=2];
+  "v-spaet" [label="Meist zu spät, die Vorentscheidung\nbleibt. Fehlt die Belehrung oder war\ndie Zustellung falsch: sofort beim\nAmt nachfragen.", URL="docs/AustrianLawLean/BAO/Beschwerde.html#AustrianLawLean.BAO.Beschwerde.vorlageantragFristEnde", tooltip="Meist zu spät, die Vorentscheidung bleibt. Fehlt die Belehrung oder war die Zustellung falsch: sofort beim Amt nachfragen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40189978/NOR40189978.html", fillcolor="#d0d0d0", peripheries=2];
+  "v-vorlage" [label="Vorlageantrag binnen einem Monat beim\nFinanzamt, die Vorentscheidung nennen.\nAussetzung der Einhebung dabei neu\nbeantragen.", URL="docs/AustrianLawLean/BAO/Beschwerde.html#AustrianLawLean.BAO.Beschwerde.vorlageantragFristEnde", tooltip="Vorlageantrag binnen einem Monat beim Finanzamt, die Vorentscheidung nennen. Aussetzung der Einhebung dabei neu beantragen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40189978/NOR40189978.html", fillcolor="#d0d0d0", peripheries=2];
+  "v-ende" [label="Nichts tun: die Vorentscheidung\nerledigt die Beschwerde.", URL="docs/AustrianLawLean/BAO/Beschwerde.html#AustrianLawLean.BAO.Beschwerde.vorlageantragFristEnde", tooltip="Nichts tun: die Vorentscheidung erledigt die Beschwerde.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40189978/NOR40189978.html", fillcolor="#d0d0d0", peripheries=2];
+  "nach" [label="Noch offen. Nehmen Sie das Schreiben\nmit dem Zustelldatum mit und lassen\nSie sich beraten.", URL="docs/AustrianLawLean/BAO/Beschwerde.html#AustrianLawLean.BAO.Beschwerde.monatsfristEnde", tooltip="Noch offen. Nehmen Sie das Schreiben mit dem Zustelldatum mit und lassen Sie sich beraten.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40145084/NOR40145084.html", fillcolor="#d0d0d0", peripheries=2];
+  "art" -> "b-frist" [label="Bescheid"];
+  "b-frist" -> "b-spaet" [label="ja"];
+  "b-frist" -> "b-falsch" [label="nein"];
+  "b-falsch" -> "b-besch" [label="ja"];
+  "b-falsch" -> "b-zahlen" [label="nein"];
+  "art" -> "v-frist" [label="Beschwerde-\nvorent-\nscheidung"];
+  "v-frist" -> "v-spaet" [label="ja"];
+  "v-frist" -> "v-falsch" [label="nein"];
+  "v-falsch" -> "v-vorlage" [label="ja"];
+  "v-falsch" -> "v-ende" [label="nein"];
+  "art" -> "nach" [label="anderes"];
+}

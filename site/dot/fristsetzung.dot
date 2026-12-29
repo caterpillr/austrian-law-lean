@@ -1,0 +1,19 @@
+digraph "Das Verwaltungsgericht tut nichts. Unklar? Dann nachfragen." {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Das Verwaltungsgericht tut nichts. Unklar? Dann nachfragen."; labelloc=t; fontname="Helvetica";
+  "g-art" [label="Geht es um Ihre Beschwerde als\nbeschuldigte Person gegen ein\nStraferkenntnis?", URL="docs/AustrianLawLean/VwGVG/Entscheidungspflicht.html#AustrianLawLean.VwGVG.Entscheidungspflicht.monate", tooltip="Geht es um Ihre Beschwerde als beschuldigte Person gegen ein Straferkenntnis?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40147956/NOR40147956.html", fillcolor="#dbe9f7"];
+  "g-fuenfzehn" [label="Sind seit dem Einlangen der\nBeschwerde bei der Behörde\n15 Monate vergangen?", URL="docs/AustrianLawLean/VwGVG/Entscheidungspflicht.html#AustrianLawLean.VwGVG.Entscheidungspflicht.monate", tooltip="Sind seit dem Einlangen der Beschwerde bei der Behörde 15 Monate vergangen?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40147956/NOR40147956.html", fillcolor="#f2f2f2"];
+  "g-frist" [label="Ist die Entscheidungsfrist des\nGerichts vorbei (meist sechs\nMonate)?", URL="docs/AustrianLawLean/VwGG/Fristsetzungsantrag.html#AustrianLawLean.VwGG.Fristsetzungsantrag.fristsetzungsantragStellbar", tooltip="Ist die Entscheidungsfrist des Gerichts vorbei (meist sechs Monate)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40231907/NOR40231907.html", fillcolor="#f2f2f2"];
+  "ausser" [label="Wahrscheinlich außer Kraft, wenn die\nBeschwerde rechtzeitig war und keine\nZeiten abzuziehen sind:\nnachrechnen lassen.", URL="docs/AustrianLawLean/VwGVG/Entscheidungspflicht.html#AustrianLawLean.VwGVG.Entscheidungspflicht.monate", tooltip="Wahrscheinlich außer Kraft, wenn die Beschwerde rechtzeitig war und keine Zeiten abzuziehen sind: nachrechnen lassen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40147956/NOR40147956.html", fillcolor="#d0d0d0", peripheries=2];
+  "se-wart" [label="Noch warten und den Tag\nvormerken. Nach 15 Monaten fällt\ndas Straferkenntnis von selbst weg.", URL="docs/AustrianLawLean/VwGVG/Entscheidungspflicht.html#AustrianLawLean.VwGVG.Entscheidungspflicht.monate", tooltip="Noch warten und den Tag vormerken. Nach 15 Monaten fällt das Straferkenntnis von selbst weg.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40147956/NOR40147956.html", fillcolor="#d0d0d0", peripheries=2];
+  "fsa" [label="Fristsetzungsantrag beim säumigen\nGericht, durch Anwalt oder\nSteuerberater, Gebühr 340 €.\nDann entscheidet der VwGH über eine\nFrist für das Gericht.", URL="docs/AustrianLawLean/VwGG/AllgemeineBestimmungen.html#AustrianLawLean.VwGG.AllgemeineBestimmungen.anwaltspflicht", tooltip="Fristsetzungsantrag beim säumigen Gericht, durch Anwalt oder Steuerberater, Gebühr 340 €. Dann entscheidet der VwGH über eine Frist für das Gericht.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40231907/NOR40231907.html", fillcolor="#d0d0d0", peripheries=2];
+  "g-wart" [label="Noch warten und das Fristende\nnotieren. Ein Gesetz kann eine\nandere Frist nennen.", URL="docs/AustrianLawLean/VwGG/Fristsetzungsantrag.html#AustrianLawLean.VwGG.Fristsetzungsantrag.fristsetzungsantragStellbar", tooltip="Noch warten und das Fristende notieren. Ein Gesetz kann eine andere Frist nennen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40231907/NOR40231907.html", fillcolor="#d0d0d0", peripheries=2];
+  "g-art" -> "g-fuenfzehn" [label="ja"];
+  "g-fuenfzehn" -> "ausser" [label="ja"];
+  "g-fuenfzehn" -> "se-wart" [label="nein"];
+  "g-art" -> "g-frist" [label="nein"];
+  "g-frist" -> "fsa" [label="ja"];
+  "g-frist" -> "g-wart" [label="nein"];
+}

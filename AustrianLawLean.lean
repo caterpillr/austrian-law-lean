@@ -420,8 +420,12 @@ import AustrianLawLean.AktG.Zwangsstrafen258
 import AustrianLawLean.AktG.Zweigniederlassung254
 import AustrianLawLean.AlkStG.Steuer
 import AustrianLawLean.AlkStG.Steuerschuld
+import AustrianLawLean.Alltagsfristen.AVG
+import AustrianLawLean.Alltagsfristen.BAO
 import AustrianLawLean.Alltagsfristen.Uebersicht
 import AustrianLawLean.Alltagsfristen.UrhG
+import AustrianLawLean.Alltagsfristen.VfGG
+import AustrianLawLean.Alltagsfristen.VwGG
 import AustrianLawLean.ALSAG.Befreiungen
 import AustrianLawLean.ALSAG.Beitrag
 import AustrianLawLean.Altersgrenzen
@@ -790,6 +794,7 @@ import AustrianLawLean.AVG.BegruendungVerkuendung
 import AustrianLawLean.AVG.Berufung
 import AustrianLawLean.AVG.Bescheid
 import AustrianLawLean.AVG.Beweise
+import AustrianLawLean.AVG.DiagrammBescheid
 import AustrianLawLean.AVG.Entscheidungsfrist
 import AustrianLawLean.AVG.Erlassung
 import AustrianLawLean.AVG.Erledigung
@@ -876,6 +881,7 @@ import AustrianLawLean.BAO.Beschwerdewirkung254
 import AustrianLawLean.BAO.Beweise166
 import AustrianLawLean.BAO.Coronarecht323c
 import AustrianLawLean.BAO.Datenschutz48e
+import AustrianLawLean.BAO.DiagrammFinanzamt
 import AustrianLawLean.BAO.Einbringung222
 import AustrianLawLean.BAO.Einhebungsverjaehrung238
 import AustrianLawLean.BAO.Entscheidung278
@@ -3356,6 +3362,7 @@ import AustrianLawLean.Grundlagen.DatumOrdnung
 import AustrianLawLean.Grundlagen.DatumZurueck
 import AustrianLawLean.Grundlagen.Diagramm
 import AustrianLawLean.Grundlagen.DiagrammLinks
+import AustrianLawLean.Grundlagen.Entscheidungsbaum
 import AustrianLawLean.Grundlagen.Fassungsstichtag
 import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.Grundlagen.FristendeWerktag
@@ -6649,6 +6656,7 @@ import AustrianLawLean.VolksAG.Kollegium
 import AustrianLawLean.VolksAG.Kommissionen
 import AustrianLawLean.VStG.AbaenderungVonAmtsWegen52
 import AustrianLawLean.VStG.Beschuldigte32a
+import AustrianLawLean.VStG.DiagrammStrafzettel
 import AustrianLawLean.VStG.Festnahme34b
 import AustrianLawLean.VStG.GeldstrafenKosten54b
 import AustrianLawLean.VStG.Jugendliche58
@@ -6670,6 +6678,7 @@ import AustrianLawLean.VwGG.AufwandersatzAntrag
 import AustrianLawLean.VwGG.AufwandersatzMehrere
 import AustrianLawLean.VwGG.AufwandersatzSonderfaelle
 import AustrianLawLean.VwGG.Berichter
+import AustrianLawLean.VwGG.DiagrammHoechstgericht
 import AustrianLawLean.VwGG.Eingabengebuehr
 import AustrianLawLean.VwGG.Einrichtung
 import AustrianLawLean.VwGG.Einstellung
@@ -6689,6 +6698,7 @@ import AustrianLawLean.VwGVG.AllgemeineBestimmungen
 import AustrianLawLean.VwGVG.Beschwerde
 import AustrianLawLean.VwGVG.BeschwerdeInhalt
 import AustrianLawLean.VwGVG.BesondereBestimmungen
+import AustrianLawLean.VwGVG.DiagrammSaeumnis
 import AustrianLawLean.VwGVG.Entscheidungspflicht
 import AustrianLawLean.VwGVG.ErkenntnisseBeschluesse
 import AustrianLawLean.VwGVG.Gesetzeskopf
@@ -7218,6 +7228,7 @@ import AustrianLawLean.ZTG.Erloeschen
 import AustrianLawLean.ZTG.Gesellschaft
 import AustrianLawLean.ZTG.Kammer
 import AustrianLawLean.ZustG.Ausland
+import AustrianLawLean.ZustG.DiagrammHinterlegung
 import AustrianLawLean.ZustG.ElektronischeZustellung
 import AustrianLawLean.ZustG.Empfaenger
 import AustrianLawLean.ZustG.Ersatzzustellung

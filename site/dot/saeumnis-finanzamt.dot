@@ -1,0 +1,17 @@
+digraph "Das Finanzamt tut nichts. Unklar? Dann nachfragen." {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Das Finanzamt tut nichts. Unklar? Dann nachfragen."; labelloc=t; fontname="Helvetica";
+  "a-frist" [label="Seit Ihrem Antrag (oder seit das Amt\nvon sich aus handeln musste): sechs\nMonate ohne Bescheid?", URL="docs/AustrianLawLean/BAO/Saeumnisbeschwerde283.html#AustrianLawLean.BAO.Saeumnisbeschwerde283.saeumnisZulaessig", tooltip="Seit Ihrem Antrag (oder seit das Amt von sich aus handeln musste): sechs Monate ohne Bescheid?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40166805/NOR40166805.html", fillcolor="#dbe9f7"];
+  "a-schuld" [label="Ist vor allem die Behörde\nan der Verzögerung schuld?", URL="docs/AustrianLawLean/BAO/Saeumnisbeschwerde283.html#AustrianLawLean.BAO.Saeumnisbeschwerde283.saeumnisAbweisen", tooltip="Ist vor allem die Behörde an der Verzögerung schuld?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40166805/NOR40166805.html", fillcolor="#f2f2f2"];
+  "a-beschw" [label="Säumnisbeschwerde beim\nVerwaltungsgericht (bei Bundes-\nabgaben: Bundesfinanzgericht). Die\nBehörde bekommt noch bis zu drei\nMonate, einmal verlängerbar.", URL="docs/AustrianLawLean/BAO/Saeumnisbeschwerde283.html#AustrianLawLean.BAO.Saeumnisbeschwerde283.saeumnisZulaessig", tooltip="Säumnisbeschwerde beim Verwaltungsgericht (bei Bundes- abgaben: Bundesfinanzgericht). Die Behörde bekommt noch bis zu drei Monate, einmal verlängerbar.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40166805/NOR40166805.html", fillcolor="#d0d0d0", peripheries=2];
+  "a-abw" [label="Die Säumnisbeschwerde wird\nabgewiesen. Fragen Sie beim Amt\nnach, woran es hängt.", URL="docs/AustrianLawLean/BAO/Saeumnisbeschwerde283.html#AustrianLawLean.BAO.Saeumnisbeschwerde283.saeumnisAbweisen", tooltip="Die Säumnisbeschwerde wird abgewiesen. Fragen Sie beim Amt nach, woran es hängt.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40166805/NOR40166805.html", fillcolor="#d0d0d0", peripheries=2];
+  "a-offen" [label="Offen: das Gericht prüft es. Sie\nkönnen die Säumnisbeschwerde\ntrotzdem erheben.", URL="docs/AustrianLawLean/BAO/Saeumnisbeschwerde283.html#AustrianLawLean.BAO.Saeumnisbeschwerde283.saeumnisAbweisen", tooltip="Offen: das Gericht prüft es. Sie können die Säumnisbeschwerde trotzdem erheben.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40166805/NOR40166805.html", fillcolor="#d0d0d0", peripheries=2];
+  "a-wart" [label="Noch warten und das Datum des\nEinlangens notieren.", URL="docs/AustrianLawLean/BAO/Saeumnisbeschwerde283.html#AustrianLawLean.BAO.Saeumnisbeschwerde283.saeumnisZulaessig", tooltip="Noch warten und das Datum des Einlangens notieren.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40166805/NOR40166805.html", fillcolor="#d0d0d0", peripheries=2];
+  "a-frist" -> "a-schuld" [label="ja"];
+  "a-schuld" -> "a-beschw" [label="ja"];
+  "a-schuld" -> "a-abw" [label="nein"];
+  "a-schuld" -> "a-offen" [label="unklar"];
+  "a-frist" -> "a-wart" [label="nein"];
+}
