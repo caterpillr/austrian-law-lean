@@ -14,3 +14,7 @@ mit weiteren Zahlen aus `tools/statistik.py`.
 - **Tests:** `verify/test_statistik.py`, eingetragen in `verify/check_sources.sh`.
 
 Nicht im Browser angesehen.
+
+## Gate
+
+Volles Gate am 29. Dezember 2026 auf `54ec5758c` (gemeinsam mit PR #1548): alle Spalten 0, auch die Negativkontrollen (gelaufen und grün).
