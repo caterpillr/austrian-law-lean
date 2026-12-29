@@ -38,6 +38,8 @@ Lesart, dass „jedenfalls“ andere Gründe zulässt; ein Höchstgericht ist da
 ## Lesarten
 
 * **Voraussetzungen, nicht Berechtigung:** Das Modell liefert „ja“ nur, wenn alle genannten Voraussetzungen vorliegen.
+* **Berechtigt ist nicht überall tätig:** Nach § 18 darf der Beruf nur im Dienstverhältnis zu den dort genannten Stellen
+  ausgeübt werden. `berechtigtW` sagt darüber nichts.
 * **Z 1 und Z 2 gelten zusammen:** § 14 Abs 2 verbindet sie mit „und“, und Z 2 spricht von „der strafbaren Handlung“ der Z 1.
 * **„Jedenfalls“:** Der Fall des Abs 2 ist nicht abschließend. Andere Gründe sind die Wertung `sonstUnvertrauenswuerdig`, die
   der Aufrufer ausdrücklich setzt.
