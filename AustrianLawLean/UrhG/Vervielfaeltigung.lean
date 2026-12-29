@@ -33,6 +33,8 @@ Gelesen als Rechtssätze (RIS Justiz, am 29. Dezember 2026), nicht im Volltext.
   („stets nur mit Einwilligung“) auch auf Kopien auf Bestellung an.
 * **§ 42 Abs 2 und Abs 8 (Lesart):** Abs 8 gilt „stets“, also auch für Forschungskopien.
 * **§ 42a Abs 2 für den Schulgebrauch (Lesart):** Abs 8 gilt „unbeschadet des Abs. 6“. Ob eine Sammlung ein ganzes Buch für den Schulgebrauch nach Abs 6 bestellt kopieren darf, ist zweifelhaft; das Modell sagt dort offen (Forschung: Abs 8 gilt).
+* **§ 42 Abs 7 und § 40d (Lesart):** § 42 gilt für Computerprogramme nicht; die Kopien nach Abs 7 Satz 3 bis 5 greifen dort nicht. Bei der Erhaltungskopie (Satz 1) bleibt es
+  offen, weil Art 6 der Richtlinie (EU) 2019/790 für die Erhaltung auch Computerprogramme nennt (sinngemäß, Verhältnis nicht geprüft).
 * **§ 42a und §§ 40d, 40h (Lesart):** § 42a nennt Computerprogramme und Datenbankwerke nicht. Weil § 40d Abs 1 und § 40h Abs 1 die eigene Kopie
   ausschließen, sagt das Modell für Programme und elektronisch zugängliche Datenbankwerke bei Bestellungen offen.
 * **§ 42 Abs 7 Satz 5, „Unter dieser Einschränkung“ (Lesart):** Satz 4 beschränkt nur Kopien auf anderen Trägern als Papier. Das Modell sagt bei wirtschaftlichem Zweck auf anderen Trägern `nein`, auf Papier `offen`.
@@ -145,8 +147,8 @@ structure Einrichtung where
 
 /-- § 42 Abs 7 Satz 1: Erhaltungskopie einer Einrichtung des Kulturerbes. Werke dauerhaft in der Sammlung, Zweck Erhaltung, soweit geboten. Format und Medium sind egal.
     * @key 10001848/p42/abs7/satz1 -/
-def erhaltungskopieGreift (e : Einrichtung) (tag : AustrianLawLean.Grundlagen.Datum) (dauerhaftInSammlung zurErhaltung geboten : Wertung) : Wertung :=
-  if tag.lt ⟨2022, 1, 1⟩ then offen else allesErfuellt [ofBool e.kulturerbe, dauerhaftInSammlung, zurErhaltung, geboten]
+def erhaltungskopieGreift (e : Einrichtung) (computerprogramm : Bool) (tag : AustrianLawLean.Grundlagen.Datum) (dauerhaftInSammlung zurErhaltung geboten : Wertung) : Wertung :=
+  if tag.lt ⟨2022, 1, 1⟩ || computerprogramm then offen else allesErfuellt [ofBool e.kulturerbe, dauerhaftInSammlung, zurErhaltung, geboten]
 
 /-- § 42 Abs 7 Satz 2: Wirkt eine Vertragsklausel, die die Erhaltungskopie ausschließt? `nein`: Sie wirkt nicht. Für andere Klauseln sagt der Satz nichts.
     * @key 10001848/p42/abs7/satz2 -/
@@ -155,8 +157,8 @@ def klauselGegenErhaltungWirkt (betrifftErhaltungskopie : Bool) : Wertung := if 
 /-- § 42 Abs 7 Satz 3 und 4: Kopie für das eigene Archiv einer öffentlich zugänglichen Sammlung, soweit geboten. Auf anderen Trägern als Papier nur ohne wirtschaftlichen oder kommerziellen Zweck.
     * @key 10001848/p42/abs7/satz3
     * @key 10001848/p42/abs7/satz4 -/
-def archivKopieGreift (e : Einrichtung) (zumArchiv geboten : Wertung) (traeger : Traeger) (wirtschaftlicherZweck : Bool) : Wertung :=
-  allesErfuellt [ofBool (e.oeffentlicheSammlung && !(traeger == .andere && wirtschaftlicherZweck)), zumArchiv, geboten]
+def archivKopieGreift (e : Einrichtung) (computerprogramm : Bool) (zumArchiv geboten : Wertung) (traeger : Traeger) (wirtschaftlicherZweck : Bool) : Wertung :=
+  allesErfuellt [ofBool (!computerprogramm && e.oeffentlicheSammlung && !(traeger == .andere && wirtschaftlicherZweck)), zumArchiv, geboten]
 
 /-- „Unter dieser Einschränkung“ (§ 42 Abs 7 Satz 5): Ohne wirtschaftlichen Zweck schadet nichts; mit ihm auf anderen Trägern als Papier nein, auf Papier offen (Lesart). -/
 def einschraenkungEingehalten (traeger : Traeger) (wirtschaftlicherZweck : Bool) : Wertung :=
@@ -165,25 +167,32 @@ def einschraenkungEingehalten (traeger : Traeger) (wirtschaftlicherZweck : Bool)
 /-- § 42 Abs 7 Satz 5 Z 1: Kopie eines eigenen Werkstücks, die anstelle des Originals ausgestellt, verliehen oder nach § 56b benützt wird.
     * @key 10001848/p42/abs7/satz5
     * @key 10001848/p42/abs7/z1 -/
-def ersatzstueckGreift (e : Einrichtung) (eigenesWerkstueck einStueck stattOriginal : Wertung) (traeger : Traeger) (wirtschaftlicherZweck : Bool) : Wertung :=
-  allesErfuellt [ofBool e.oeffentlicheSammlung, einschraenkungEingehalten traeger wirtschaftlicherZweck, eigenesWerkstueck, einStueck, stattOriginal]
+def ersatzstueckGreift (e : Einrichtung) (computerprogramm : Bool) (eigenesWerkstueck einStueck stattOriginal : Wertung) (traeger : Traeger) (wirtschaftlicherZweck : Bool) : Wertung :=
+  allesErfuellt [ofBool (!computerprogramm && e.oeffentlicheSammlung), einschraenkungEingehalten traeger wirtschaftlicherZweck, eigenesWerkstueck, einStueck, stattOriginal]
 
 /-- § 42 Abs 7 Satz 5 Z 2: Einzelne Kopien von veröffentlichten, aber nicht erschienenen oder von vergriffenen Werken, solange das so ist.
     * @key 10001848/p42/abs7/z2 -/
-def vergriffenesWerkKopieGreift (e : Einrichtung) (einzelne veroeffentlicht nichtErschienenOderVergriffenHeute : Wertung) (traeger : Traeger) (wirtschaftlicherZweck : Bool) : Wertung :=
-  allesErfuellt [ofBool e.oeffentlicheSammlung, einschraenkungEingehalten traeger wirtschaftlicherZweck, einzelne, veroeffentlicht, nichtErschienenOderVergriffenHeute]
+def vergriffenesWerkKopieGreift (e : Einrichtung) (computerprogramm : Bool) (einzelne veroeffentlicht nichtErschienenOderVergriffenHeute : Wertung) (traeger : Traeger) (wirtschaftlicherZweck : Bool) : Wertung :=
+  allesErfuellt [ofBool (!computerprogramm && e.oeffentlicheSammlung), einschraenkungEingehalten traeger wirtschaftlicherZweck, einzelne, veroeffentlicht, nichtErschienenOderVergriffenHeute]
 
 /-- **Kulturerbe und Archiv:** Die Erhaltungskopie braucht die Einrichtung, das Werk in der Sammlung und die Gebotenheit; vor 2022 ist sie `offen`. Die Archivkopie einer Datei braucht zusätzlich, dass kein wirtschaftlicher Zweck verfolgt wird, auf Papier nicht. -/
 theorem kulturerbe_beispiele :
-    erhaltungskopieGreift ⟨true, true⟩ ⟨2026, 5, 1⟩ ja ja ja = ja ∧ erhaltungskopieGreift ⟨true, true⟩ ⟨2022, 1, 1⟩ ja ja ja = ja ∧ erhaltungskopieGreift ⟨true, true⟩ ⟨2021, 12, 31⟩ ja ja ja = offen ∧
-    erhaltungskopieGreift ⟨false, true⟩ ⟨2026, 5, 1⟩ ja ja ja = nein ∧ erhaltungskopieGreift ⟨true, true⟩ ⟨2026, 5, 1⟩ nein ja ja = nein ∧ erhaltungskopieGreift ⟨true, true⟩ ⟨2026, 5, 1⟩ ja ja nein = nein ∧
+    erhaltungskopieGreift ⟨true, true⟩ false ⟨2026, 5, 1⟩ ja ja ja = ja ∧ erhaltungskopieGreift ⟨true, true⟩ false ⟨2022, 1, 1⟩ ja ja ja = ja ∧ erhaltungskopieGreift ⟨true, true⟩ false ⟨2021, 12, 31⟩ ja ja ja = offen ∧
+    erhaltungskopieGreift ⟨false, true⟩ false ⟨2026, 5, 1⟩ ja ja ja = nein ∧ erhaltungskopieGreift ⟨true, true⟩ false ⟨2026, 5, 1⟩ nein ja ja = nein ∧ erhaltungskopieGreift ⟨true, true⟩ false ⟨2026, 5, 1⟩ ja ja nein = nein ∧
     klauselGegenErhaltungWirkt true = nein ∧ klauselGegenErhaltungWirkt false = offen ∧
-    archivKopieGreift ⟨false, true⟩ ja ja .andere false = ja ∧ archivKopieGreift ⟨false, true⟩ ja ja .andere true = nein ∧ archivKopieGreift ⟨false, true⟩ ja ja .papier true = ja ∧ archivKopieGreift ⟨true, false⟩ ja ja .papier false = nein ∧
-    ersatzstueckGreift ⟨false, true⟩ ja ja ja .andere false = ja ∧ ersatzstueckGreift ⟨false, true⟩ ja ja ja .andere true = nein ∧ ersatzstueckGreift ⟨false, true⟩ ja ja ja .papier true = offen ∧ ersatzstueckGreift ⟨false, true⟩ ja ja ja .papier false = ja ∧
-    ersatzstueckGreift ⟨false, true⟩ ja nein ja .andere false = nein ∧ ersatzstueckGreift ⟨false, true⟩ nein ja ja .andere false = nein ∧ ersatzstueckGreift ⟨false, true⟩ ja ja nein .andere false = nein ∧ ersatzstueckGreift ⟨true, false⟩ ja ja ja .andere false = nein ∧
-    vergriffenesWerkKopieGreift ⟨false, true⟩ ja ja ja .andere false = ja ∧ vergriffenesWerkKopieGreift ⟨false, true⟩ nein ja ja .andere false = nein ∧ vergriffenesWerkKopieGreift ⟨false, true⟩ ja ja nein .andere false = nein ∧
-    vergriffenesWerkKopieGreift ⟨false, true⟩ ja ja ja .andere true = nein ∧ vergriffenesWerkKopieGreift ⟨false, true⟩ ja ja ja .papier true = offen ∧ vergriffenesWerkKopieGreift ⟨false, true⟩ ja nein ja .andere false = nein ∧ vergriffenesWerkKopieGreift ⟨true, false⟩ ja ja ja .andere false = nein ∧
+    archivKopieGreift ⟨false, true⟩ false ja ja .andere false = ja ∧ archivKopieGreift ⟨false, true⟩ false ja ja .andere true = nein ∧ archivKopieGreift ⟨false, true⟩ false ja ja .papier true = ja ∧ archivKopieGreift ⟨true, false⟩ false ja ja .papier false = nein ∧
+    ersatzstueckGreift ⟨false, true⟩ false ja ja ja .andere false = ja ∧ ersatzstueckGreift ⟨false, true⟩ false ja ja ja .andere true = nein ∧ ersatzstueckGreift ⟨false, true⟩ false ja ja ja .papier true = offen ∧ ersatzstueckGreift ⟨false, true⟩ false ja ja ja .papier false = ja ∧
+    ersatzstueckGreift ⟨false, true⟩ false ja nein ja .andere false = nein ∧ ersatzstueckGreift ⟨false, true⟩ false nein ja ja .andere false = nein ∧ ersatzstueckGreift ⟨false, true⟩ false ja ja nein .andere false = nein ∧ ersatzstueckGreift ⟨true, false⟩ false ja ja ja .andere false = nein ∧
+    vergriffenesWerkKopieGreift ⟨false, true⟩ false ja ja ja .andere false = ja ∧ vergriffenesWerkKopieGreift ⟨false, true⟩ false nein ja ja .andere false = nein ∧ vergriffenesWerkKopieGreift ⟨false, true⟩ false ja ja nein .andere false = nein ∧
+    vergriffenesWerkKopieGreift ⟨false, true⟩ false ja ja ja .andere true = nein ∧ vergriffenesWerkKopieGreift ⟨false, true⟩ false ja ja ja .papier true = offen ∧ vergriffenesWerkKopieGreift ⟨false, true⟩ false ja nein ja .andere false = nein ∧ vergriffenesWerkKopieGreift ⟨true, false⟩ false ja ja ja .andere false = nein ∧
     eigenkopieZugaenglichmachen true true = nein ∧ eigenkopieZugaenglichmachen false true = offen ∧ eigenkopieZugaenglichmachen true false = offen := by decide
+
+/-- **Computerprogramme:** § 42 gilt für sie nicht (§ 40d Abs 1), also auch nicht die Kopien der Sammlungen; die Erhaltungskopie bleibt offen. -/
+theorem urhg_programm_keine_sammlungskopie (e : Einrichtung) (a b c : Wertung) (t : Traeger) (w : Bool) :
+    archivKopieGreift e true a b t w = nein ∧ ersatzstueckGreift e true a b c t w = nein ∧
+    vergriffenesWerkKopieGreift e true a b c t w = nein ∧ erhaltungskopieGreift ⟨true, true⟩ true ⟨2026, 5, 1⟩ ja ja ja = offen := by
+  refine ⟨?_, ?_, ?_, by decide⟩ <;> simp [archivKopieGreift, ersatzstueckGreift, vergriffenesWerkKopieGreift] <;>
+    cases a <;> cases b <;> (try cases c) <;> cases t <;> cases w <;> rfl
 
 /-- Wie die Kopie auf Bestellung eines anderen hergestellt wird (§ 42a Abs 1). -/
 inductive Verfahren where

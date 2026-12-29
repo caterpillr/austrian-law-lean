@@ -102,8 +102,8 @@ Treffer):
   `UrhG/Speichermedienverguetung.lean`, die digitalen Unterrichtsnutzungen § 42g `UrhG/Unterricht.lean`.
 * Die Rechtmäßigkeit des erworbenen Werkstücks (vgl. RS0109510: »Das Gesetz setzt als
   selbstverständlich voraus, dass die Vervielfältigung mittels eines rechtmäßig erworbenen Werkstückes
-  geschieht«), Lichtbilder (§ 74 Abs 7 verweist auf § 42 und § 42f). Der Schulgebrauch (Abs 6) und die Kopien nach Abs 7 fragen die
-  Werksorte nicht; Computerprogramme sind dort nicht eigens ausgeschlossen.
+  geschieht«), Lichtbilder (§ 74 Abs 7 verweist auf § 42 und § 42f). Auch der Schulgebrauch (Abs 6) und die
+  Kopien nach Abs 7 gelten für Computerprogramme nicht (§ 40d Abs 1).
 * @nicht-modelliert 10001848/p40d/abs2: Vervielfältigen und Bearbeiten für die bestimmungsgemäße Benutzung, eigene Befugnis.
 * @nicht-modelliert 10001848/p40d/abs3/satz1: Sicherungskopie und Programmbeobachtung, eigene Befugnisse (Z 1 und 2).
 * @nicht-modelliert 10001848/p40d/abs3/z1: Sicherungskopie, eigene Befugnis.
@@ -355,19 +355,23 @@ structure Schulkopie where
   /-- Werk, das der Beschaffenheit und Bezeichnung nach zum Schul- oder Unterrichtsgebrauch
       bestimmt ist (zum Beispiel Schulbuch, Arbeitsheft). -/
   fuerSchulgebrauchBestimmt : Bool := false
+  /-- Computerprogramm: § 42 gilt dafür nicht (§ 40d Abs 1). -/
+  computerprogramm : Bool
   deriving DecidableEq, Repr
 
 /-- Ergebnis von § 42 Abs 6. -/
 inductive Schulgebrauch where
   | zulaessigAbs6
   | keineBildungseinrichtungOderZweck
+  /-- § 40d Abs 1: § 42 gilt für Computerprogramme nicht. -/
+  | computerprogrammAusgenommen
   | schulgebrauchswerkAusgenommen
   | mehrAlsErforderlich
   | umfangNichtGerechtfertigt
   | nurNichtKommerziellAufAnderenTraegern
   deriving DecidableEq, Repr
 
-/-- § 42 Abs 6 UrhG in der Reihenfolge der Sätze: Einrichtung und Zweck, Ausnahme für
+/-- § 42 Abs 6 UrhG in der Reihenfolge der Sätze: Einrichtung und Zweck, Computerprogramm (§ 40d Abs 1), Ausnahme für
     Schulgebrauchswerke (Satz 3), Anzahl und Umfang (Satz 1), nicht kommerziell auf anderen Trägern
     (Satz 2).
     * @key 10001848/p42/abs6/satz1
@@ -375,6 +379,7 @@ inductive Schulgebrauch where
     * @key 10001848/p42/abs6/satz3 -/
 def pruefeSchulgebrauch (s : Schulkopie) : Schulgebrauch :=
   if !(s.bildungseinrichtung && s.zweckUnterricht) then .keineBildungseinrichtungOderZweck
+  else if s.computerprogramm then .computerprogrammAusgenommen
   else if s.fuerSchulgebrauchBestimmt then .schulgebrauchswerkAusgenommen
   else if s.erforderlicheAnzahl < s.anzahl then .mehrAlsErforderlich
   else if !s.umfangGerechtfertigt then .umfangNichtGerechtfertigt
@@ -387,12 +392,19 @@ theorem schulbuch_nie_schulgebrauch (s : Schulkopie) (h : s.fuerSchulgebrauchBes
     pruefeSchulgebrauch s ≠ .zulaessigAbs6 := by
   unfold pruefeSchulgebrauch
   intro hk
-  split at hk <;> simp_all
+  cases hc : s.computerprogramm <;> split at hk <;> simp_all
 
 /-- 25 Kopien eines Aufsatzes für eine Klasse mit 25 Schülern. -/
 def klassensatz : Schulkopie :=
   { bildungseinrichtung := true, zweckUnterricht := true, anzahl := 25, erforderlicheAnzahl := 25,
-    umfangGerechtfertigt := true, traeger := .papier }
+    umfangGerechtfertigt := true, traeger := .papier, computerprogramm := false }
+
+/-- § 40d Abs 1: Ein Computerprogramm darf nie nach Abs 6 für die Klasse kopiert werden. -/
+theorem urhg_programm_nie_schulgebrauch (s : Schulkopie) (h : s.computerprogramm = true) :
+    pruefeSchulgebrauch s ≠ .zulaessigAbs6 := by
+  unfold pruefeSchulgebrauch
+  intro hk
+  split at hk <;> simp_all
 
 /-- Nicht-Leerheit von Abs 6: alle Ausgänge kommen vor. -/
 example :
@@ -401,6 +413,8 @@ example :
       = .keineBildungseinrichtungOderZweck ∧
     pruefeSchulgebrauch { klassensatz with fuerSchulgebrauchBestimmt := true }
       = .schulgebrauchswerkAusgenommen ∧
+    pruefeSchulgebrauch { klassensatz with traeger := .andere, computerprogramm := true }
+      = .computerprogrammAusgenommen ∧
     pruefeSchulgebrauch { klassensatz with anzahl := 30 } = .mehrAlsErforderlich ∧
     pruefeSchulgebrauch { klassensatz with umfangGerechtfertigt := false }
       = .umfangNichtGerechtfertigt ∧
