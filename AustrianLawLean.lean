@@ -1047,6 +1047,9 @@ import AustrianLawLean.BgldStrG.Gueterweg
 import AustrianLawLean.BgldVergRSG.Gebuehren
 import AustrianLawLean.BgldVergRSG.Nachpruefung
 import AustrianLawLean.BgldVolksabstG.Abstimmung
+import AustrianLawLean.BgldWettGebG.Gebuehren
+import AustrianLawLean.BgldWettGebG.Sorgfalt
+import AustrianLawLean.BgldWettGebG.Strafen
 import AustrianLawLean.BgldWFG.Foerderungswerber
 import AustrianLawLean.BgldWFG.Grundsaetze
 import AustrianLawLean.BgldWFG.Rueckforderung
@@ -2823,6 +2826,7 @@ import AustrianLawLean.Fragen.Wertung
 import AustrianLawLean.Fragen.Wettbewerb
 import AustrianLawLean.Fragen.Wetten
 import AustrianLawLean.Fragen.WettenBewilligung
+import AustrianLawLean.Fragen.WettenLaender
 import AustrianLawLean.Fragen.WettenSorgfalt
 import AustrianLawLean.Fragen.WienerKindergarten
 import AustrianLawLean.Fragen.WienFischereirecht
@@ -3896,6 +3900,9 @@ import AustrianLawLean.KOVG.Zusatzrente
 import AustrianLawLean.Krankenanstalten.Anstaltsart
 import AustrianLawLean.Krankenanstalten.Kostenbeitrag
 import AustrianLawLean.Krankenanstalten.Vergleich
+import AustrianLawLean.KrntTBWG.Bewilligung
+import AustrianLawLean.KrntTBWG.Strafen
+import AustrianLawLean.KrntTBWG.Wettschutz
 import AustrianLawLean.KryptowaehrungsVO.Anschaffungskosten
 import AustrianLawLean.KSchG.Angeld
 import AustrianLawLean.KSchG.Anmerkungsartikel
@@ -4453,6 +4460,9 @@ import AustrianLawLean.NOeVAG.Betrieb
 import AustrianLawLean.NOeVAG.Geltung
 import AustrianLawLean.NOeVAG.Verfahren
 import AustrianLawLean.NOeVKG.Karenzurlaub
+import AustrianLawLean.NOeWettG.Strafen
+import AustrianLawLean.NOeWettG.Wettschutz
+import AustrianLawLean.NOeWettG.Wettterminalabgabe
 import AustrianLawLean.NotariatsaktsG.Pflicht
 import AustrianLawLean.NoVAG.Abgabe
 import AustrianLawLean.NoVAG.Tarif
