@@ -42,8 +42,12 @@ von der Bezirksverwaltungsbehörde mit einer Geldstrafe bis zu 7.000,– Euro zu
 
 ## Rechtsprechung
 
-Nicht abgefragt. Das Modell stützt sich auf keine Entscheidung; ob Gerichte § 7 Abs 4 oder § 10 Abs 1 lit c
-anders gelesen haben, ist offen.
+Wortsuche im RIS am 29. Dezember 2026 (‚Feldschutzgesetz‘; VwGH, VfGH, OGH; Landesverwaltungsgerichte nicht abgefragt). Von den
+VwGH-Treffern zum Tiroler Gesetz sind die neuesten gelesen: Ra 2018/06/0065 (ECLI:AT:VWGH:2020:RA2018060065.L00),
+Ra 2017/06/0101 (ECLI:AT:VWGH:2018:RA2017060101.L00), Ra 2017/06/0109 (ECLI:AT:VWGH:2018:RA2017060109.L00),
+Ra 2015/07/0124 (ECLI:AT:VWGH:2015:RA2015070124.L00) und Ra 2015/07/0047 (ECLI:AT:VWGH:2017:RA2015070047.L00). Keine davon
+entscheidet zu § 6, § 7 Abs 4 oder § 10 Abs 1 lit c. Ältere Treffer sind nicht gelesen. Das Modell stützt sich auf keine
+Entscheidung.
 
 ## Befunde
 
@@ -54,26 +58,25 @@ anders gelesen haben, ist offen.
   `ersatz_nicht_ausgenommen`).
 * `auftrag_fuenf_jahre`: Ein Beseitigungsauftrag ist nach 59 vollendeten Monaten noch zulässig, nach 60
   nicht mehr; bei Naturverjüngung entscheidet der Überschirmungsgrad von 5/10 (`auftrag_ueberschirmung`).
-* `auftrag_ausschluss_bleibt`: Ist der Auftrag nach § 7 Abs 4 ausgeschlossen, bleibt er es bei jeder
-  späteren Frist (Ausschluss ist monoton).
-* `c_strafbar_nur_solange`: Die Strafbarkeit nach § 10 Abs 1 lit c verlangt den Verstoß gegen § 6 Abs 1 und,
-  dass ein Auftrag noch erteilt werden darf (Wortlaut „solange“). Ist der Auftrag ausgeschlossen, bleibt der
-  Verstoß nach dieser Litera straflos.
+* `auftrag_ausschluss_bleibt`: Für lit a: Sind 60 Monate verstrichen, bleibt der Auftrag bei jeder längeren
+  Dauer ausgeschlossen.
+* `c_strafbar_beispiele`: Ein Verstoß gegen § 6 Abs 1 ist nach § 10 Abs 1 lit c bei 59 Monaten strafbar, bei
+  60 Monaten nicht mehr (Wortlaut „solange“).
 * `strafe_klaerschlamm_hoechst`: Die Höchststrafe für das Ausbringen von Klärschlamm (7.000 Euro, § 10
   Abs 3) ist die höchste der drei Stufen.
 
 ## Nicht modelliert
 
-* § 2 Abs 1 bis 5 (Feldfrevel, Begriff des unbefugten Handelns, Liste der Handlungen; nur die Litera des
-  § 10 Abs 1 lit a werden als Tatbestand geführt, nicht ihre einzelnen Tatbestandsmerkmale).
+* § 2 Abs 1 bis 5 (Feldfrevel, Begriff des unbefugten Handelns, Liste der Handlungen): Die Übertretung des
+  § 10 Abs 1 lit a ist nur als Fall geführt, ohne ihre Tatbestandsmerkmale.
+* § 7 Abs 2 und 3.
 * § 1 (Feldgut), § 3 (Viehweide), § 4 (Erhaltung von Einfriedungen: Erhaltungspflicht, Wiederherstellung und
   die 30-jährige Übung nach § 4 Abs 3). Die Erhaltungspflicht ist nur als Tatbestand in § 10 Abs 1 lit b
   erwähnt, nicht als Rechenregel.
 * § 5 (Verfahren: wer den Antrag stellen darf, Parteistellung, Rechtsnachfolge) und die Frist des
   Beseitigungsauftrags nach § 7 Abs 1 („innerhalb einer angemessen festzusetzenden Frist“): Tatfrage, nicht modelliert.
 * § 6 und § 10 in ihren früheren Fassungen (vor 1. 1. 2014 und vor 1. 5. 2017): nicht gelesen.
-* § 8 und § 9 (Klärschlamm-Verbot, Entfernungsauftrag): das Verbot ist im Gesetz unbedingt, aber die Frist
-  verlangt eine von der Behörde im Bescheid angemessen festzusetzende Frist; nicht modelliert.
+* § 8 (Klärschlamm-Verbot) und § 9 (Entfernungsauftrag mit einer von der Behörde angemessen festzusetzenden Frist).
 * § 10 Abs 4 (Versuch ist strafbar) und Abs 5 (die Geldstrafe fließt der Gemeinde zu), § 11 (Betreten),
   § 12 (Gemeinde, eigener Wirkungsbereich), § 12a (Umsetzung der Richtlinie 86/278/EWG), § 13 (Inkrafttreten,
   Außerkrafttreten des Feldschutzgesetzes 1989).
@@ -81,7 +84,7 @@ anders gelesen haben, ist offen.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 6, 7, 10 Tiroler Feldschutzgesetz 2000 | `mindestabstand_grenze`, `auftrag_fuenf_jahre`, `c_strafbar_nur_solange`
+-- Modultabelle: §§ 6, 7, 10 Tiroler Feldschutzgesetz 2000 | `mindestabstand_grenze`, `auftrag_fuenf_jahre`, `c_strafbar_beispiele`
 
 namespace AustrianLawLean.TirFeldSchG.Feldschutz
 
@@ -108,7 +111,7 @@ structure Grundflaeche where
   /-- § 6 Abs 2: die Aufforstung ist eine Ersatzaufforstung nach § 18 Forstgesetz 1975. -/
   ersatzaufforstung : Bool
 
-/-- Muster für Beispiele: eine Grundfläche, die bisher kein Wald war, auf einen Meter an die Grenze
+/-- Muster für Beispiele: eine Grundfläche, die bisher kein Wald war, zehn Meter von der Grenze entfernt
 aufgeforstet, ohne Pflichtaufforstung. -/
 def musterGrundflaeche : Grundflaeche :=
   { bisherKeinWald := true
@@ -188,7 +191,7 @@ structure Bewuchsstand where
   /-- § 7 Abs 4 lit b: die Grundfläche gilt nach § 4 Abs 2 und 3 Forstgesetz als Wald. -/
   alsWaldGilt : Bool
 
-/-- Muster: eine Naturverjüngung ohne Aufforstung, Überschirmung null. -/
+/-- Muster: weder Aufforstungsdauer noch Naturverjüngung angegeben, Überschirmung null. -/
 def musterBewuchsstand : Bewuchsstand :=
   { aufforstungMonate := none
     naturverjuengung := false
@@ -261,7 +264,7 @@ ein Beseitigungsauftrag nach § 7 Abs 1 erteilt werden darf (Eingaben: Verstoß 
 def strafbarLitC (verstossGegen6 : Bool) (auftragNochMoeglich : Bool) : Bool :=
   verstossGegen6 && auftragNochMoeglich
 
-/-- Die Strafbarkeit nach lit c verlangt den Verstoß und, dass der Auftrag noch möglich ist. -/
+/-- Die Strafbarkeit nach lit c verlangt den Verstoß und, dass der Auftrag noch möglich ist (ausgewiesen: entfaltet die Definition). -/
 theorem c_strafbar_nur_solange (v a : Bool) :
     strafbarLitC v (!a) = true ↔ (v = true ∧ a = false) := by
   cases v <;> cases a <;> simp [strafbarLitC]
@@ -279,5 +282,21 @@ theorem strafe_klaerschlamm_hoechst :
     hoechstCent Tat.klaerschlammAusbringen > hoechstCent Tat.feldfrevel ∧
       hoechstCent Tat.klaerschlammAusbringen > hoechstCent Tat.nichtEntfernt := by
   decide
+
+/-- Die drei Stufen: 2.200 Euro (Abs 1), 3.500 Euro (Abs 2), 7.000 Euro (Abs 3). -/
+theorem hoechst_stufen :
+    hoechstCent Tat.mindestabstand = 220000 ∧ hoechstCent Tat.nichtEntfernt = 350000 ∧
+      hoechstCent Tat.duldungNach11 = 350000 ∧ hoechstCent Tat.klaerschlammAusbringen = 700000 := by
+  decide
+
+/-- § 7 Abs 4 lit b: Gilt die Fläche als Wald, ist der Auftrag ausgeschlossen. -/
+example : auftragAusgeschlossen { musterBewuchsstand with alsWaldGilt := true } = true := by decide
+
+/-- § 6 Abs 1: War die Fläche schon Wald oder entsteht kein Bewuchs, besteht die Pflicht nicht. -/
+example : verpflichtetNach6 { musterGrundflaeche with bisherKeinWald := false } = false ∧
+    verpflichtetNach6 { musterGrundflaeche with umwandlungDurchBewuchs := false } = false := by decide
+
+/-- § 7 Abs 4 lit c: Ohne Naturverjüngung schließt die Überschirmung allein nicht aus. -/
+example : auftragAusgeschlossen { musterBewuchsstand with ueberschirmungZehntel := 5 } = false := by decide
 
 end AustrianLawLean.TirFeldSchG.Feldschutz

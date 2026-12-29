@@ -130,7 +130,8 @@ theorem schfg_bestellung_grenzen :
     bestellungZulaessig ⟨2026, 7, 1⟩ ⟨2031, 7, 2⟩ = some false := by decide
 
 /-- § 131 Abs 5 SchFG: Die Bestellung ist zu widerrufen, wenn eines der Kriterien des Abs 4 wegfällt (vertrauenswürdig,
-EWR-Staatsangehörigkeit, Anforderungskriterien).
+EWR-Staatsangehörigkeit, Anforderungskriterien). Lesart: ‚Kriterien des Abs 4‘ umfasst alle drei; die Gegenlesart meint nur die
+Anforderungskriterien.
 @key 10012703/p131/abs5 -/
 def widerrufBestellung (stichtag : Datum) (vertrauenswuerdig : Wertung) (ewrStaatsangehoerig : Bool) (kriterienErfuellt : Wertung) :
     Option Wertung :=

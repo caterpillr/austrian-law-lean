@@ -28,7 +28,7 @@ Zitate (Wortlaut RIS):
 ## Geltungsbeginn
 
 Jede Funktion rechnet ab dem Tag, ab dem die zitierte Fassung gilt (`gueltigAb51`, `gueltigAb52`, `gueltigAb53`, `gueltigAb55`, `gueltigAb73`), und
-gibt davor `none` bzw. `nichtGeregelt`; `ohneBewilligungsverfahren`, `fristUndAnzeige`, `mahnabstand` und `zwangsrechtBesteht` haben
+gibt davor `none` bzw. `nichtGeregelt`; `ohneBewilligungsverfahren`, `fristUndAnzeige`, `mahnabstand28` und `zwangsrechtBesteht` haben
 keinen Stichtag und geben die zitierte Fassung wieder. Weil erst §§ 47 und 56 sagen, für welche Anlagen das Verfahren gilt, rechnet auch die Fristverlängerung erst ab
 deren zitierter Fassung (`gueltigAb47`, 26. März 2009).
 
@@ -74,10 +74,12 @@ Anträge oder Entscheidungsfristen; das Modell verschiebt sie nicht.
 dauert. Eine schon beendete Unterbrechung oder Nichtbenützung (Z 4) ist nicht eingebbar. (7) Die Bescheinigung nach § 53 Abs 3
 kommt von einem dort genannten Aussteller und bestätigt, dass die Anlage den Anforderungen entspricht; beides wird vorausgesetzt.
 (8) Eine Sportanlage ist nach § 2 Z 25 keine, wenn sie auch gewerblichen Zwecken dient.
+(9) Bei einer Sportanlage übergeht `erloschen` eine Baubeginnfrist, die ein Bescheid trotz § 51 Abs 3 dennoch setzt (§ 55 Abs 1 Z 5
+stellt auf die ‚bestimmte‘ Frist ab; die Gegenlesart ließe auch diese Frist gelten).
 
 ## Nicht modelliert
 
-* Die Festsetzung der Fristen (§ 51 Abs 1, „angemessen“), die Anhörung der Parteien (Abs 4).
+* Die Festsetzung der Fristen (§ 51 Abs 1, „angemessen“), Teilfristen und ihre Versäumung, die Anhörung der Parteien (Abs 4).
 * Die Verordnung über die Intervalle der Nachüberprüfung (§ 52 Abs 2) und die Überprüfung von Amts wegen (Abs 3).
 * Die Mängelbehebung (§ 53 Abs 1 und 2) und die Übertragung der Überprüfung (Abs 4).
 * @nicht-modelliert 10012703/p73/abs2: Maßnahmen der Behörde für weitergeltende Anlagen (Ermessen).
@@ -89,7 +91,7 @@ kommt von einem dort genannten Aussteller und bestätigt, dass die Anlage den An
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 47 Abs 2, 51, 52 Abs 1, 53 Abs 3 und 5, 55, 56 Abs 1, 2 und 4, 73 Abs 1 SchFG | `sportanlage_kein_baubeginn`, `mahnabstand`
+-- Modultabelle: §§ 47 Abs 2, 51, 52 Abs 1, 53 Abs 3 und 5, 55, 56 Abs 1, 2 und 4, 73 Abs 1 SchFG | `sportanlage_kein_baubeginn`, `mahnabstand28`
 
 namespace AustrianLawLean.SchFG.Anlagen
 
@@ -260,7 +262,7 @@ def musterAnlage : Anlage :=
     aufWasserstrasse := true }
 
 /-- § 52 Abs 1: Ohne Bewilligung zur Benützung ist die neue gewerbliche Anlage gesperrt, mit Anzeige, Überprüfung und Bewilligung
-nicht; jedes der drei Erfordernisse zählt; eine private Anlage ist nicht erfasst. -/
+nicht; jedes der drei Erfordernisse zählt; eine Anlage, die weder der gewerbsmäßigen Schifffahrt noch anderen gewerblichen Zwecken dient, ist nicht erfasst. -/
 theorem schfg_benuetzung_grenzen :
     benuetzungGesperrt ⟨2026, 7, 1⟩ musterAnlage = some true ∧
     benuetzungGesperrt ⟨2026, 7, 1⟩ { musterAnlage with benuetzungsbewilligung := true } = some false ∧

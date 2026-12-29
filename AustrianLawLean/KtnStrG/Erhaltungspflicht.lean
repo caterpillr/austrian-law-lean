@@ -35,7 +35,7 @@ Fälligkeit) gelten ab dem 10. März 2017.
 * **Auf einer Landesstraße im Ortsgebiet räumt die Straßenverwaltung den Schnee, die Gemeinde fährt den abgeräumten Schnee ab und bezahlt
   das selbst, soweit nicht die Anrainer verpflichtet sind (`schnee_raeumen_und_abfuehren`).**
 * **Lawinen und Schneeverwehungen zählen zur Erhaltung, nicht zur Schneeräumung: Bei der Verbindungsstraße bleibt der Kreis derselbe, beim
-  Radverkehrsweg liegt die Erhaltung bei den Gemeinden (`lawine_radweg`).** Vorbehalten sind zivilrechtliche Vereinbarungen mit der
+  Radverkehrsweg liegt die Erhaltung bei den Gemeinden (`lawine_radweg`), die dafür nach § 63 Abs 1 auch Straßenverwaltung sind.** Vorbehalten sind zivilrechtliche Vereinbarungen mit der
   Landesstraßenverwaltung (§ 16 Abs 7); die Kosten der Wiederinstandsetzung nach Elementarereignissen verteilt § 16 Abs 6 auf Land und
   Gemeinde bzw. andere Träger. Beides rechnet das Modell nicht.
 * **Die Novelle LGBl. Nr. 44/2023 hat die Kosten der Schneeräumung umgedreht: Bis 30. Juni 2023 zahlten auf Landesstraßen die Gemeinden,
@@ -204,7 +204,9 @@ example : winterKosten ⟨2026, 12, 29⟩ .verbindungsstrasse .schneeraeumung = 
     winterKosten ⟨2026, 12, 29⟩ .gemeindestrasse .schneeraeumung = some .strassenverwaltung :=
   verbindungsstrasse_zahlt_erhalter _ (by decide)
 
-/-- Die Lawine auf dem Radverkehrsweg trifft nach § 8 die Gemeinden, die Räumung die Straßenverwaltung. -/
+/-- Die Lawine auf dem Radverkehrsweg trifft nach § 8 die Gemeinden; die Kosten der Schneeräumung trägt nach § 34 die Straßenverwaltung. Das
+    ist beim Radverkehrsweg nicht zwingend ein anderer Rechtsträger: Nach § 63 Abs 1 sind dort hinsichtlich der Erhaltung die Gemeinden
+    Straßenverwaltung; wer es für die Räumung ist, sagt das Ergebnis nicht. -/
 theorem lawine_radweg :
     winterKosten ⟨2026, 12, 29⟩ .radverkehrsweg .lawinenOderVerwehungen = some .erhaltungspflichtige ∧
     pflichtig ⟨2026, 12, 29⟩ .radverkehrsweg .erhaltung = some .gemeinden ∧
@@ -324,7 +326,8 @@ example : bauschbetragZulaessig ⟨2026, 12, 29⟩ true true 60 = some true ∧
 
 /-- **§ 22 Abs 1 und 2:** Anteil einer Gemeinde an den Kosten ihrer Gemeindestraße (1 = alles). Verläuft die Straße überwiegend auf oder an
     der Grenze zweier Gemeinden oder ist es eine Brücke über ein Grenzgewässer, tragen beide zu gleichen Teilen. Die §§ 32 und 33
-    (Beiträge Dritter) bleiben unberührt und sind hier nicht abgezogen.
+    (Beiträge Dritter) bleiben unberührt und sind hier nicht abgezogen; das Ergebnis gilt ohne Beiträge nach § 22 Abs 3 und 4 und ohne
+    besonderen Rechtstitel.
     @key 20000303/p22/abs1
     @key 20000303/p22/abs2 -/
 def gemeindeAnteil (stichtag : Datum) (grenzstrasse grenzbruecke : Bool) : Option Rat :=
@@ -345,7 +348,8 @@ example : gemeindeAnteil ⟨2026, 12, 29⟩ true false = some (1 / 2) ∧ (1 / 2
 /-- **§ 22 Abs 3 erster und zweiter Satz:** Beitrag benachbarter Gemeinden zu einer Gemeindestraße, die ‚in hervorragendem Maß‘ ihrem
     Verkehr dient (in Cent oder einer anderen Einheit von `kosten`). Die Gemeinde muss als beitragspflichtig erklärt sein. Gibt es ein
     Übereinkommen, gilt es; sonst das Verhältnis der Benützung; fehlen dafür sichere Anhaltspunkte, die finanzielle Leistungsfähigkeit.
-    `benuetzungsAnteil` und `finanzAnteil` sind die Anteile der Nachbargemeinde. Ob Anhaltspunkte sicher sind, ist offen möglich (`none`).
+    Ohne Erklärung ergibt sich `some 0` nur für diesen Beitrag; Beiträge nach § 22 Abs 4, §§ 32 und 33 oder aus besonderem Rechtstitel
+    bleiben offen. `benuetzungsAnteil` und `finanzAnteil` sind die Anteile der Nachbargemeinde. Ob Anhaltspunkte sicher sind, ist offen möglich (`none`).
     @key 20000303/p22/abs3/satz1-2 -/
 def nachbarBeitrag (stichtag : Datum) (erklaert : Bool) (uebereinkommen : Option Rat) (sichereAnhaltspunkte : Wertung)
     (benuetzungsAnteil finanzAnteil kosten : Rat) : Option Rat :=

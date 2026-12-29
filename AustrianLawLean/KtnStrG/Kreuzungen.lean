@@ -29,8 +29,9 @@ Fälligkeit) gelten ab dem 10. März 2017.
 
 ## Befunde
 
-* **Bei der Verbesserung einer bestehenden Kreuzung baut der Erhalter der höher gereihten Straße, die Kosten werden aber je zur Hälfte geteilt
-  (`verbesserung_halbe_halbe`).**
+* **Bei der Verbesserung einer bestehenden Kreuzung baut der Erhalter der höher gereihten Straße, die Kosten werden zwischen
+  öffentlichen Straßen verschiedener Gruppen ohne abweichenden Schlüssel bei unverhältnismäßig teuren Brücken je zur Hälfte geteilt
+  (`verbesserung_halbe_halbe`, bewiesen für Gemeinde- und Landesstraße).**
 * **Die Brücke erhält, wer die Straße erhält, die darüber führt, auch wenn das die niedriger gereihte ist (`bruecke_folgt_der_strasse_oben`).**
 * **Die Erhaltung alter Bundesstraßen-Kreuzungsbauwerke hat zweimal gewechselt: bis 30. 6. 2023 beim Land (nur an Landesstraßen B), dann
   ohne Sonderregel, seit 1. 1. 2025 bei den Gemeinden (`altbauwerk_dreimal`).**
@@ -230,17 +231,19 @@ structure Aufteilung where
   deriving DecidableEq, Repr
 
 /-- **§ 30 Abs 4 zweiter und dritter Satz:** Wiederinstandsetzung oder Neubau eines früheren Bundesstraßen-Bauwerks: Land und Gemeinde, ohne
-    Einigung je zur Hälfte. Bei Einigung gilt der vereinbarte Anteil der Gemeinde.
+    Einigung je zur Hälfte. Bei Einigung gilt der vereinbarte Anteil der Gemeinde. Ein Anteil unter
+    null oder über den Kosten ist keine mögliche Eingabe (`none`).
     @key 20000303/p30/abs4/satz2-3 -/
 def wiederherstellung (stichtag : Datum) (einigungGemeinde : Option Rat) (kosten : Rat) : Option Aufteilung :=
   if Datum.lt stichtag ab2025 then none
-  else some (match einigungGemeinde with
-    | some g => ⟨kosten - g, g⟩
-    | none => ⟨kosten / 2, kosten / 2⟩)
+  else match einigungGemeinde with
+    | some g => if g < 0 ∨ kosten < g then none else some ⟨kosten - g, g⟩
+    | none => some ⟨kosten / 2, kosten / 2⟩
 
 example : wiederherstellung ⟨2026, 12, 29⟩ none 1000 = some ⟨500, 500⟩ ∧
     wiederherstellung ⟨2026, 12, 29⟩ (some 300) 1000 = some ⟨700, 300⟩ ∧
-    wiederherstellung ⟨2024, 12, 31⟩ none 1000 = none := by decide +kernel
+    wiederherstellung ⟨2024, 12, 31⟩ none 1000 = none ∧
+    wiederherstellung ⟨2026, 12, 29⟩ (some 1200) 1000 = none := by decide +kernel
 
 /-! ## § 31: neue Kreuzungen -/
 

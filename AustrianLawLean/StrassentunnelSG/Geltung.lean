@@ -51,7 +51,7 @@ am 29. Dezember 2026): keine Treffer. Dieses Modul zitiert keinen Rechtssatz.
 * Der längste Fahrstreifen entscheidet: Zwei Röhren mit 499 m und 500 m sind zusammen nicht erfasst (`gilt_499_500`),
   zwei mit 480 m und 520 m schon (`gilt_480_520`).
 * `erheblicheStoerung`: Eine Sperre von weniger als 60 Minuten oder für Wartung und Reinigung ist keine erhebliche
-  Störung, allgemein für alle Ereignisse (`kurze_sperre_nie`; Beispiele `stoerung_59`, `stoerung_wartung`); bei 60 Minuten
+  Störung, allgemein für alle Ereignisse (`kurze_sperre_nie`, `wartungssperre_nie`; Beispiele `stoerung_59`, `stoerung_wartung`); bei 60 Minuten
   hängt es an den Wertungen (`stoerung_60`). Ein Ereignis, das nicht unvorhersehbar ist, ist nie erhebliche Störung
   (`keine_stoerung_ohne_unvorhersehbar`).
 * `mehrfachbestellungMoeglich`: Höchstens drei aneinander grenzende Länder sind die Grenze (`mehrfach_3`, `mehrfach_4`).
@@ -67,8 +67,7 @@ am 29. Dezember 2026): keine Treffer. Dieses Modul zitiert keinen Rechtssatz.
   nicht berechnet; keine Frist wird hier als Ergebnis ausgegeben.
 * § 13, § 13a und § 13b (Behörden- und Gerichtszuständigkeit, aufschiebende Wirkung): Verfahrensrecht.
 * § 16 (Bezugnahme auf die Richtlinie 2004/54/EG) und Anlage 1 (Sicherheitsmaßnahmen, Schwellen von 1 000 m und
-  3 000 m mit einer Verkehrsmenge von 2 000 Fahrzeugen je Fahrstreifen): ein Katalog technischer Maßnahmen, der hier
-  nicht formalisiert ist.
+  3 000 m mit einer Verkehrsmenge von 2 000 Fahrzeugen je Fahrstreifen): noch nicht formalisiert.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -96,11 +95,9 @@ def tunnellaenge : List Nat → Option Nat
 /-- § 1 in Verbindung mit § 2 Z 1: Bundesstraße A oder S und Tunnellänge mehr als 500 m. -/
 def gilt (stichtag : Datum) (s : Strassenart) (fahrstreifen : List Nat) : Option Bool :=
   if fassungModelliert stichtag then
-    (tunnellaenge fahrstreifen).map fun l =>
-      (match s with
-        | .bundesstrasseA => true
-        | .bundesstrasseS => true
-        | .andere => false) && decide (l > 500)
+    match s with
+    | .andere => some false
+    | .bundesstrasseA | .bundesstrasseS => (tunnellaenge fahrstreifen).map fun l => decide (l > 500)
   else
     none
 
@@ -108,7 +105,8 @@ def gilt (stichtag : Datum) (s : Strassenart) (fahrstreifen : List Nat) : Option
 def mehrfachbestellungMoeglich (stichtag : Datum) (anzahlLaender : Nat) (aneinanderGrenzend : Bool) :
     Option Bool :=
   if fassungModelliert stichtag then
-    some (aneinanderGrenzend && decide (anzahlLaender ≤ 3))
+    if anzahlLaender == 0 then none
+    else some (anzahlLaender == 1 || (aneinanderGrenzend && decide (anzahlLaender ≤ 3)))
   else
     none
 
@@ -134,8 +132,8 @@ unvorhersehbaren Ereignisse“ und scheiden deshalb aus (nein, feststehend). Son
 (Auswirkung oder Eingreifen). -/
 def erheblicheStoerung (stichtag : Datum) (e : Ereignis) : Option Wertung.Wertung :=
   if fassungModelliert stichtag then
-    some (if e.wartungOderReinigung || (match e.sperreMinuten with
-        | some d => decide (d < 60)
+    some (if (match e.sperreMinuten with
+        | some d => e.wartungOderReinigung || decide (d < 60)
         | none => false) then Wertung.Wertung.nein
       else Wertung.Wertung.und e.unvorhersehbar (Wertung.Wertung.oder e.verkehrsflussAuswirkung e.eingriffNoetig))
   else
@@ -174,6 +172,9 @@ theorem mehrfach_3 : mehrfachbestellungMoeglich d 3 true = some true := by decid
 
 theorem mehrfach_4 : mehrfachbestellungMoeglich d 4 true = some false := by decide
 
+/-- Ein einziges Land genügt ohne Nachbarschaft; ohne ein Land gibt es kein Ergebnis. -/
+example : mehrfachbestellungMoeglich d 1 false = some true ∧ mehrfachbestellungMoeglich d 0 true = none := by decide
+
 /-- § 2 Z 5: Länder, die nicht aneinander grenzen, erfüllen die Bedingung nicht. -/
 theorem mehrfach_nicht_zusammen : mehrfachbestellungMoeglich d 2 false = some false := by decide
 
@@ -210,5 +211,12 @@ theorem keine_stoerung_ohne_unvorhersehbar (stichtag : Datum) (e : Ereignis)
   unfold erheblicheStoerung
   simp only [hf, ite_true, h]
   cases e.wartungOderReinigung <;> cases e.sperreMinuten <;> simp [Wertung.Wertung.und]
+
+/-- § 2 Z 6: Eine Sperre für Wartung oder Reinigung ist, gleich wie lang, keine erhebliche Störung. -/
+theorem wartungssperre_nie (stichtag : Datum) (e : Ereignis) (d : Nat) (hs : e.sperreMinuten = some d)
+    (hw : e.wartungOderReinigung = true) (hf : fassungModelliert stichtag = true) :
+    erheblicheStoerung stichtag e = some .nein := by
+  unfold erheblicheStoerung
+  simp [hf, hs, hw]
 
 end AustrianLawLean.StrassentunnelSG.Geltung

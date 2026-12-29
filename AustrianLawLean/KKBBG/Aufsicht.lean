@@ -38,7 +38,8 @@ und LVwG nach Rechtssätzen zu ‚Kindergartengesetz Aufsichtspflicht‘) ergabe
 * Bei schulpflichtigen oder von anderen gebrachten Kindern beginnt die Pflicht mit der Anmeldung (lit b). Ist das Kind ohne
   Anmeldung übernommen oder unter der Obhut des Personals, lässt der Wortlaut beide Lesarten zu (lit a ‚oder‘ lit b; Abs 1
   Satz 2): `offen`. In den Fällen der lit b endet die Pflicht mit der Abmeldung oder mit der Übergabe an die Berechtigten.
-* Außerhalb der Einrichtung besteht die Pflicht nur, wenn das Kind unter der Obhut des Personals steht.
+* Außerhalb der Einrichtung besteht die Pflicht jedenfalls, wenn das Kind unter der Obhut des Personals steht. Hat sie begonnen
+  und ist das Kind ohne Übergabe und Abmeldung weder in der Einrichtung noch unter Obhut, ist das Ergebnis `offen`.
 * Aufsichtspflichten nach anderen Gesetzen (etwa ABGB) behandelt das Modul nicht.
 
 ## Befunde
@@ -91,10 +92,12 @@ def begonnen (l : Lage) : Wertung :=
 /-- § 16 Abs 3: Hat sie geendet? -/
 def beendet (l : Lage) : Bool := l.anBerechtigteUebergeben || (fallLitB l && l.ordnungsgemaessAbgemeldet)
 
-/-- § 16: Obliegt dem pädagogischen Personal die Aufsicht? Außerhalb der Einrichtung nur unter seiner Obhut. -/
+/-- § 16: Obliegt dem pädagogischen Personal die Aufsicht? Ist sie begonnen und nicht beendet, das Kind aber weder in der Einrichtung
+noch unter Obhut (etwa weggelaufen), sagt der Text nicht, dass sie endet: Abs 3 nennt als Ende nur Übergabe und Abmeldung (`offen`). -/
 def aufsichtspflicht (stichtag : Datum) (l : Lage) : Option Wertung :=
   if Datum.lt stichtag modellBeginn then none
-  else some (und (ofBool (l.besucht && !beendet l && (l.inDerEinrichtung || l.unterObhutDesPersonals))) (begonnen l))
+  else some (und (ofBool (l.besucht && !beendet l))
+    (und (if l.inDerEinrichtung || l.unterObhutDesPersonals then .ja else .offen) (begonnen l)))
 
 /-- § 16 Abs 2 lit b: Ein Schulkind, das weder angemeldet noch übernommen noch unter Obhut ist, steht nicht unter dieser
 Aufsichtspflicht. -/
@@ -142,6 +145,7 @@ example : aufsichtspflicht ⟨2024, 8, 31⟩ musterKind = none ∧ aufsichtspfli
 /-- Beim Ausflug (außerhalb der Einrichtung) entscheidet die Obhut. -/
 example : aufsichtspflicht ⟨2027, 1, 7⟩ { musterKind with inDerEinrichtung := false, unterObhutDesPersonals := true }
       = some .ja ∧
-    aufsichtspflicht ⟨2027, 1, 7⟩ { musterKind with inDerEinrichtung := false } = some .nein := by decide
+    aufsichtspflicht ⟨2027, 1, 7⟩ { musterKind with inDerEinrichtung := false } = some .offen ∧
+    aufsichtspflicht ⟨2027, 1, 7⟩ { musterKind with inDerEinrichtung := false, uebernommen := false } = some .nein := by decide
 
 end AustrianLawLean.KKBBG.Aufsicht

@@ -40,19 +40,22 @@ bestrafen, wer […]“
 
 ## Rechtsprechung
 
-Nicht abgefragt.
+Wortsuche im RIS am 29. Dezember 2026 (‚Bodenschutzgesetz‘; VwGH, VfGH, OGH; Landesverwaltungsgericht nicht abgefragt). Unter den
+gesichteten neueren Treffern ist keine Entscheidung zu §§ 5, 7 oder 15 des burgenländischen Gesetzes; ältere Treffer sind nicht
+gelesen. Das Modell stützt sich auf keine Entscheidung.
 
 ## Befunde
 
 * `befristung_drei_jahre`: Nach der Fassung ab 25. 10. 2019 darf der Bescheid nach § 5 Abs 3 höchstens drei
   Jahre gelten (3 Jahre ja, 4 Jahre nein). Vor diesem Tag gibt das Modell kein Ergebnis (`none`).
 * `wiese_ohne_hygienisierung_verboten`: Auf Wiesen und Weiden ist nicht hygienisierter Klärschlamm und
-  Müllkompost unabhängig von der Mahd-Frist verboten (§ 7 Abs 3; die Frist aus lit b kommt dazu).
+  Müllkompost in jedem Fall verboten (§ 7 Abs 3). Lesart: ‚hygienisierter‘ gilt für beide Stoffe; die
+  Gegenlesart bezieht das Wort nur auf den Klärschlamm.
 * `energiewald_nicht_verboten` und `kompost_frost_nicht_verboten`: Die Ausnahme für Energiewald gilt nur
   für lit f; das Verbot bei durchgefrorenen Böden in Abs 2 gilt nur für Klärschlamm, nicht für Müllkompost.
-* `bgldbodschg_strafe_grenzen`: Die Geldstrafe nach § 15 Abs 1 liegt zwischen 145 und 7.300 Euro, nach Abs 2 zwischen 36
-  und 2.200 Euro; die Grenzen sind beidseitig gesetzt (14 500 Cent ja, 14 499 nein; 730 000 Cent ja,
-  730 001 nein; Abs 2: 3 600 Cent ja, 3 599 nein; 220 000 Cent ja, 220 001 nein).
+* `bgldbodschg_strafe_grenzen`, `strafe_grenzen_abs2`: Der Strafrahmen reicht nach § 15 Abs 1 von 145 bis
+  7.300 Euro, nach Abs 2 von 36 bis 2.200 Euro. Die Behörde kann die Mindeststrafe unter den Voraussetzungen
+  des § 20 VStG bis zur Hälfte unterschreiten; das rechnet das Modell nicht.
 
 ## Nicht modelliert
 
@@ -66,14 +69,14 @@ Nicht abgefragt.
   Wortlaut, aber ohne Zahlen im Gesetz selbst; die Grenzwerte stehen in der Verordnung nach § 10.
 * § 7 Abs 4 (gemeinsame Lagerung mit Gülle) und Abs 5 (Räumgut aus Senkgruben, Ausnahme für Fäkalien).
 * § 8 und § 9 (Lieferschein, Abnehmerverzeichnis, Aufbewahrungsfrist von zehn Jahren nach § 15 Abs 1 lit e).
-* § 3 und § 4 (Düngung, Gülle und Jauche, Düngeverordnung): Wortlaut, nicht gerechnet; nur die Strafbestimmung
-  § 15 Abs 2 ist im Muster angelegt, die Einzeltatbestände nicht.
+* § 3 und § 4 (Düngung, Gülle und Jauche, Düngeverordnung): Wortlaut, nicht gerechnet; vom § 15 Abs 2 ist nur
+  der Strafrahmen gerechnet, nicht die Einzeltatbestände.
 * § 10 (Verordnung zu Abs 1 lit a bis g), § 11 (Befehls- und Zwangsgewalt), § 12 (Kontrolle des Belastungsgrades,
   Bodenschutzprogramm), § 13 (Versuche und Beratung), § 14 (Behörden),
   § 16 (Inkrafttreten: §§ 6, 8, 9 am 1. 1. 1991; § 14 nach Fassung LGBl. Nr. 63/2018 am Tag nach Kundmachung).
+* §§ 1 und 2 (Ziele, Begriffe) und § 15 Abs 3.
 * Die Ersatzfreiheitsstrafe nach § 15 Abs 1 (vier Tage bis sechs Wochen): nicht modelliert.
-* Die Befristung nach § 5 Abs 3 ist als ganze Zahl von Jahren eingegeben; Bruchteile (drei Jahre und sechs
-  Monate) sind nicht darstellbar.
+* Die Befristung nach § 5 Abs 3 ist in ganzen Monaten eingegeben.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -84,18 +87,17 @@ namespace AustrianLawLean.BgldBodSchG.Bodenschutz
 
 /-! ## Befristung der Bewirtschaftungsauflage (§ 5 Abs 3) -/
 
-/-- § 5 Abs 3: die Befristung ist höchstens drei Jahre. Die Grenze ist eine Obergrenze: drei Jahre sind
-erlaubt, vier nicht. -/
-def befristungZulaessig (jahre : Nat) : Bool := decide (jahre ≤ 3)
+/-- § 5 Abs 3: die Befristung ist höchstens drei Jahre (in Monaten). 36 Monate sind erlaubt, 37 nicht. -/
+def befristungZulaessig (monate : Nat) : Bool := decide (monate ≤ 36)
 
 /-- Die Obergrenze gilt nur für Bescheide nach der Fassung ab 25. 10. 2019; für frühere Bescheide gibt das
 Modell kein Ergebnis (`none`), weil die frühere Fassung nicht gelesen ist. -/
-def befristungErgebnis (nachStichtag2019 : Bool) (jahre : Nat) : Option Bool :=
-  if nachStichtag2019 then some (befristungZulaessig jahre) else none
+def befristungErgebnis (nachStichtag2019 : Bool) (monate : Nat) : Option Bool :=
+  if nachStichtag2019 then some (befristungZulaessig monate) else none
 
 theorem befristung_drei_jahre :
-    befristungErgebnis true 3 = some true ∧ befristungErgebnis true 4 = some false ∧
-      befristungErgebnis false 4 = none := by
+    befristungErgebnis true 36 = some true ∧ befristungErgebnis true 37 = some false ∧
+      befristungErgebnis false 48 = none := by
   decide
 
 /-! ## Aufbringen von Klärschlamm und Müllkompost (§ 7) -/
@@ -144,7 +146,8 @@ def musterFlaeche : Flaeche :=
     durchgefroren := false
     hanglageAbschwemmung := false }
 
-/-- § 7 Abs 1 (für beide Stoffe) oder Abs 2 (nur Klärschlamm) oder Abs 3 (Wiesen nur hygienisiert). -/
+/-- § 7 Abs 1 (für beide Stoffe) oder Abs 2 (nur Klärschlamm) oder Abs 3 (Wiesen nur hygienisiert). `false` heißt nur,
+dass § 7 nicht entgegensteht, nicht dass das Aufbringen erlaubt ist (§ 6 ist nicht gerechnet). -/
 def aufbringungVerboten (s : Stoff) (hygienisiert : Bool) (f : Flaeche) : Bool :=
   f.gemuese ||
   (f.wiese && f.mahdFensterAktiv) ||
@@ -170,11 +173,26 @@ theorem kompost_frost_nicht_verboten :
       aufbringungVerboten .klaerschlamm true { musterFlaeche with durchgefroren := true } = true := by
   decide
 
-/-- Abs 3: auf Wiesen und Weiden nur hygienisiert. Die Frist aus lit b ist davon unabhängig. -/
-theorem wiese_ohne_hygienisierung_verboten :
-    aufbringungVerboten .klaerschlamm false { musterFlaeche with wiese := true } = true ∧
-      aufbringungVerboten .klaerschlamm true { musterFlaeche with wiese := true } = false := by
-  decide
+/-- Abs 3: auf Wiesen und Weiden nur hygienisiert, gleich ob die Frist aus lit b läuft. -/
+theorem wiese_ohne_hygienisierung_verboten (s : Stoff) (f : Flaeche) (h : f.wiese = true) :
+    aufbringungVerboten s false f = true := by
+  simp [aufbringungVerboten, h]
+
+example : aufbringungVerboten .klaerschlamm false { musterFlaeche with wiese := true } = true ∧
+    aufbringungVerboten .klaerschlamm true { musterFlaeche with wiese := true } = false := by decide
+
+/-- § 7 Abs 1 lit a bis e und Abs 2: jeder Umstand verbietet für sich. -/
+example : aufbringungVerboten .muellkompost true { musterFlaeche with gemuese := true } = true ∧
+    aufbringungVerboten .muellkompost true { musterFlaeche with wiese := true, mahdFensterAktiv := true } = true ∧
+    aufbringungVerboten .muellkompost true { musterFlaeche with wassergesaettigtOderSchnee := true } = true ∧
+    aufbringungVerboten .muellkompost true { musterFlaeche with feldfutter := true } = true ∧
+    aufbringungVerboten .muellkompost true { musterFlaeche with naturschutzOderFeucht := true } = true ∧
+    aufbringungVerboten .klaerschlamm true { musterFlaeche with hanglageAbschwemmung := true } = true ∧
+    aufbringungVerboten .muellkompost true { musterFlaeche with hanglageAbschwemmung := true } = false := by decide
+
+/-- Die Ausnahme für Energiewald hilft nicht gegen lit d. -/
+example : aufbringungVerboten .muellkompost true
+    { musterFlaeche with holzgewaechs := true, energiewald := true, feldfutter := true } = true := by decide
 
 /-! ## Strafrahmen (§ 15) -/
 

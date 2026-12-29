@@ -41,7 +41,7 @@ Abs 9) wird erst für Kundmachungen ab dem 1. Jänner 2025 gerechnet.
   § 13 Abs 8 nur anerkannte Umweltorganisationen und unmittelbar von der Trasse betroffene Grundeigentümer.**
 * **Maßnahmen an einer bestehenden Landesstraße »dürfen« vorgesehen werden, wenn die Bewilligung der Gebäude älter als 15 Jahre ist; der Tag
   genau 15 Jahre danach reicht noch nicht (`fuenfzehn_jahre_genau`).**
-* **Die Beschwerdefrist gegen die Straßenbewilligung läuft ab der Zustellfiktion zwei Wochen nach der Kundmachung; fällt deren letzter Tag auf
+* **Für Umweltorganisationen und Grundeigentümer nach § 13 Abs 8 läuft die Beschwerdefrist gegen die Straßenbewilligung ab der Zustellfiktion zwei Wochen nach der Kundmachung; fällt deren letzter Tag auf
   einen freien Tag, kann das Ende davon abhängen, ob die Fiktion sich verschiebt (`beschwerdefrist_offen`).** ‚Rechtzeitig‘ meint den Tag
   der Einbringung; dass die Tage des Postlaufs nicht in die Frist eingerechnet werden (§ 33 Abs 3 AVG), ist nicht Teil der Rechnung.
 
@@ -220,6 +220,8 @@ inductive Ausgang where
     die Hauptverkehrsstraße im Gefährdungsbereich eines Seveso-Betriebs (`seveso`), gilt ‚unbeschadet des § 13‘ noch § 14 Abs 7: Das Modell
     erteilt dann nicht selbst (`offen`), versagt aber nach Abs 5. Nach § 13 Abs 7 gelten außerdem die Vorschriften des Kärntner
     Naturschutzgesetzes 2002: Erteilt wird nur, wenn auch sie erfüllt sind (`naturschutz`), sonst `offen`.
+    Für Schutzgebiete und Naturdenkmale ist nach Abs 7 dritter Satz nicht die Straßenbehörde zuständig; dort ist `naturschutz` mit `ja`
+    einzugeben.
     @key 20000303/p13/abs2
     @key 20000303/p13/abs4
     @key 20000303/p13/abs5 -/
@@ -244,7 +246,8 @@ example : bescheid ⟨2026, 12, 29⟩ .ja .offen .ja false = some .erteilen ∧
     bescheid ⟨2026, 12, 29⟩ .nein .offen .ja false = some .offen ∧ bescheid ⟨2017, 3, 9⟩ .ja .ja .ja false = none := by decide
 
 /-- **VwGH 2007/05/0056** (zum Vorgänger, **Analogie**): Eine Auflage, die eine Prüfung mit ungewissem Ausgang vorschreibt, ist ungeeignet.
-    Kommt nur eine solche in Betracht, schaffen Auflagen die Voraussetzungen nicht (`nein`); sonst bleibt es bei der Wertung `moeglich`.
+    Der Rechtssatz betrifft eine Sicherheitsüberprüfung; die Ausdehnung auf jede Prüfung mit ungewissem
+    Ausgang gehört zur Analogie. Kommt nur eine solche in Betracht, schaffen Auflagen die Voraussetzungen nicht (`nein`); sonst bleibt es bei der Wertung `moeglich`.
     `none` vor dem 10. 3. 2017. -/
 def auflagenEignung (stichtag : Datum) (nurUngewissePruefung : Bool) (moeglich : Wertung) : Option Wertung :=
   if Datum.lt stichtag ab2017 then none else some (if nurUngewissePruefung then .nein else moeglich)
@@ -333,7 +336,8 @@ def zustellungRechnerisch (kundmachung : Datum) : Datum := Datum.plusTage kundma
 /-- Die beiden Lesarten des letzten Tags der Fiktion: ohne Verschiebung oder nach § 33 Abs 2 AVG verschoben. -/
 def zustellungVerschoben (kundmachung : Datum) : Datum := fristendeAvg33 (zustellungRechnerisch kundmachung)
 
-/-- **§ 13 Abs 9 letzter Satz:** Die vier Wochen ab der Zustellung; der letzte Tag rückt nach § 33 Abs 2 AVG. Beide Lesarten der
+/-- **§ 13 Abs 9 letzter Satz** (nur für die Parteien, für die die Zustellfiktion gilt: Umweltorganisationen und Grundeigentümer nach Abs 8,
+    nicht Antragsteller und Gemeinden)**:** Die vier Wochen ab der Zustellung; der letzte Tag rückt nach § 33 Abs 2 AVG. Beide Lesarten der
     Zustellfiktion werden gerechnet; stimmen sie überein, steht das Ende fest. `none` vor dem 1. 1. 2025.
     @key 20000303/p13/abs9/satz1
     @key 20000303/p13/abs9/satz4 -/
@@ -365,6 +369,7 @@ example : (beschwerdeEnde ⟨2026, 3, 20⟩).map (fun e => (e.rechtzeitig (Datum
   decide +kernel
 
 /-- **§ 13 Abs 9 dritter Satz:** Die Bescheide dürfen frühestens sechs Wochen nach der Kundmachung von der Homepage entfernt werden.
+    Lesart: gerechnet ist Kundmachung plus 42 Tage, der Tag, an dessen Ablauf die sechs Wochen enden.
     @key 20000303/p13/abs9/satz3 -/
 def entfernbarAb (kundmachung : Datum) : Option Datum :=
   if Datum.lt kundmachung ab2025 then none else some (Datum.plusTage kundmachung 42)

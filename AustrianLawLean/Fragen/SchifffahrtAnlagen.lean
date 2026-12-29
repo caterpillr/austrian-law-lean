@@ -35,7 +35,7 @@ def bootsstegImBau : AustrianLawLean.SchFG.Anlagen.Stand :=
 open AustrianLawLean.SchFG.Anlagen in
 /-- **Frage:** Ich baue an der Donau eine bewilligte Sportanlage (etwa einen Bootssteg) und habe noch nicht begonnen. Erlischt die Bewilligung, weil ich
 die Frist für den Baubeginn versäumt habe? **Antwort:** Nein. Bei Sportanlagen setzt die Behörde nur eine Frist für die
-Fertigstellung (§ 51 Abs 3, § 55 Abs 1 Z 5). -/
+Fertigstellung (§ 51 Abs 3, § 55 Abs 1 Z 5). Dient der Steg auch gewerblichen Zwecken, ist er keine Sportanlage. -/
 theorem frage_sportanlage_baubeginn :
     erloschen ⟨2026, 7, 1⟩ bootsstegImBau .keine {} = some .nein := by decide
 
@@ -59,7 +59,9 @@ theorem frage_umzug_melden : anzeigepflichtig ⟨2026, 7, 1⟩ .hauptwohnsitzOde
 
 open AustrianLawLean.SchFG.Tauglichkeit in
 /-- **Frage:** Ich will meinen befristeten Befähigungsausweis (etwa ein Schiffsführerpatent) verlängern. Reicht dafür der Nachweis,
-dass ich geistig und körperlich geeignet bin? **Antwort:** Ja (§ 152 Abs 1). -/
+dass ich geistig und körperlich geeignet bin? **Antwort:** Ja, für die Ausweise des 3. Hauptstücks (etwa das Schiffsführerpatent
+10 m oder 20 m): auf Antrag mit diesem Nachweis und gegen Rückgabe des alten Ausweises (§ 152). Für Unionsbefähigungszeugnisse gilt
+§ 137, für alte Ausweise bleibt § 156 unberührt. -/
 theorem frage_ausweis_verlaengern : verlaengerungsnachweis ⟨2026, 7, 1⟩ .sonstigerAusweis = some .eignung := by decide
 
 open AustrianLawLean.SchFG.Tauglichkeit in

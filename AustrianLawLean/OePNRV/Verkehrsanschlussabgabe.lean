@@ -41,7 +41,11 @@ Lesarten (nicht im Wortlaut entschieden):
 * **Mindestbetrag bei einmaliger Erhebung (§ 34):** Der Satz „pro Kalendermonat“ passt nur zur monatsweisen Erhebung.
   Für die einmalige Erhebung gibt `mindestMonatCent` nur den Monatsbetrag; die Gesamtsumme bleibt offen.
 * **Kostendeckung (§ 34):** Der Wortlaut verlangt, dass der Ertrag die Kosten abdecken kann. Das Modell rechnet keine
-  Kosten; die Untergrenze steht nur im Wortlaut und nicht im Code. Eine Obergrenze entnimmt es dem Wortlaut nicht.
+  Kosten; die Kostendeckung steht nur im Wortlaut und nicht im Code. Gerechnet ist nur der Mindestbetrag; eine Obergrenze
+  entnimmt das Modell dem Wortlaut nicht.
+* **Grund- und Geschoßfläche (§ 32 Abs 2):** Ob die beiden Flächen zusammenzuzählen sind, sagt der Wortlaut nicht; der Aufrufer
+  gibt die maßgebliche Fläche an.
+* **Bestehende Anlagen (§ 33):** Die Abgabe trifft bestehende und künftige Ansiedlungen; das Modell unterscheidet sie nicht.
 
 ## Geltungsbeginn
 
@@ -50,7 +54,7 @@ Die Zahl 7 Cent je Quadratmeter und Monat steht in § 34 seit 1. Jänner 2002 (`
 Kalendermonat“ (RIS, Abruf am 29. Dezember 2026); sie ist eine andere Zahl in einer anderen Währung und wird hier
 nicht umgerechnet. Für Stichtage vor dem 1. Jänner 2002 liefert `mindestMonatCent` deshalb `none`. §§ 32, 33 und 35
 stehen seit 1. Jänner 2000 unverändert (je eine Fassung im RIS, ohne Änderung in der Liste der Fassungen).
-Das bestätigt § 38 Abs 2: „§ 24 Abs. 2, § 26 Abs. 3 und § 34 in der Fassung des Bundesgesetzes BGBl. I Nr. 32/2002
+Das bestätigt § 38 Abs 2 (`NOR40170113`): „§ 24 Abs. 2, § 26 Abs. 3 und § 34 in der Fassung des Bundesgesetzes BGBl. I Nr. 32/2002
 treten mit 1. Jänner 2002 in Kraft.“ Für § 34 gilt also der 1. Jänner 2002 als Beginn der Fassung.
 
 ## Rechtsprechung
@@ -63,8 +67,6 @@ Wortabfrage „Verkehrsanschlußabgabe“ (Justiz, VwGH, VfGH, LVwG; Rechtssätz
 * `abgabeFaehig`: Bis einschließlich 10 000 m2 ist eine Betriebsansiedlung nicht abgabepflichtig (allgemein
   `schwelle_allgemein`; Beispiel `schwelle_nein`),
   ab 10 001 m2 hängt es am Kundenstrom (`schwelle_ja`, `schwelle_offen`). Die Grenze ist „mehr als“, nicht „mindestens“.
-* Lesart Gesamtanlage: Zwei Anlagen von je 6 000 m2 sind einzeln unter der Schwelle, als Gesamtanlage mit 12 000 m2
-  darüber (`einzeln_nicht`, `gesamtanlage_schwelle`). Welche Lesart gilt, entscheidet das Ergebnis.
 * `mindestMonatCent`: Der Mindestbetrag ist 7 Cent je m2 und Monat, für 10 001 m2 also 70 007 Cent im Monat
   (`mindest_10001`); vor dem 1. Jänner 2002 gibt es kein Ergebnis (`mindest_vor_2002`).
 * `zahlungspflicht`: Wer den Verkehrsdienst selbst errichtet und durchführt, schuldet die Abgabe nicht (`selbst_entfaellt`,
@@ -152,12 +154,12 @@ theorem schwelle_ja : Betriebsansiedlung.abgabeFaehig { flaecheM2 := 10001, kund
 theorem schwelle_offen : Betriebsansiedlung.abgabeFaehig { flaecheM2 := 10001, kundenstrom := .offen } = .offen := by
   decide
 
-/-- Lesart Gesamtanlage: zwei Anlagen von je 6 000 m2 sind einzeln nicht abgabepflichtig. -/
-theorem einzeln_nicht : Betriebsansiedlung.abgabeFaehig { flaecheM2 := 6000, kundenstrom := .ja } = .nein := by
+/-- Rechenbeispiel zur Lesart Gesamtanlage: eine Teilanlage von 6 000 m2 allein. -/
+example : Betriebsansiedlung.abgabeFaehig { flaecheM2 := 6000, kundenstrom := .ja } = .nein := by
   decide
 
-/-- Lesart Gesamtanlage: als Gesamtanlage (12 000 m2) sind sie es. Das Ergebnis hängt an der Lesart. -/
-theorem gesamtanlage_schwelle :
+/-- Rechenbeispiel: zwei solche Teile als eine Anlage von 12 000 m2. -/
+example :
     Betriebsansiedlung.abgabeFaehig { flaecheM2 := 6000 + 6000, kundenstrom := .ja } = .ja := by
   decide
 
@@ -170,7 +172,7 @@ theorem schwelle_allgemein (b : Betriebsansiedlung) (h : b.flaecheM2 ≤ flaeche
   unfold Betriebsansiedlung.abgabeFaehig
   simp [hn]
 
-/-- § 35 Abs 2, allgemein: der Eigenverkehrsdienst entfällt die Pflicht bei jeder Anlage. -/
+/-- § 35 Abs 2, allgemein: mit Eigenverkehrsdienst entfällt die Pflicht bei jeder Anlage. -/
 theorem selbst_allgemein (b : Betriebsansiedlung) : zahlungspflicht b { selbstVerkehrsdienst := true } = .nein := by
   unfold zahlungspflicht
   rfl
@@ -186,7 +188,7 @@ theorem mindest_am_stichtag : mindestMonatCent { jahr := 2002, monat := 1, tag :
 theorem mindest_vor_2002 : mindestMonatCent { jahr := 2001, monat := 12, tag := 31 } 10001 = none := by
   decide
 
-/-- § 35 Abs 2: Eigenverkehrsdienst entfällt die Pflicht, unabhängig von der Fläche. -/
+/-- § 35 Abs 2 am Beispiel: mit Eigenverkehrsdienst entfällt die Pflicht (allgemein `selbst_allgemein`). -/
 theorem selbst_entfaellt :
     zahlungspflicht { flaecheM2 := 10001, kundenstrom := .ja } { selbstVerkehrsdienst := true } = .nein := by
   decide
@@ -205,5 +207,8 @@ theorem ohne_beschluss :
 theorem mit_beschluss :
     erhebung true { flaecheM2 := 10001, kundenstrom := .ja } { selbstVerkehrsdienst := false } = .ja := by
   decide
+
+/-- § 35 Abs 1: Ohne Eigenverkehrsdienst folgt die Pflicht der Abgabepflicht (ausgewiesen: entfaltet die Definition). -/
+theorem fremd_folgt (b : Betriebsansiedlung) : zahlungspflicht b { selbstVerkehrsdienst := false } = b.abgabeFaehig := rfl
 
 end AustrianLawLean.OePNRV.Verkehrsanschluss

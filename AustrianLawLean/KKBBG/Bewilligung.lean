@@ -53,15 +53,19 @@ ergaben keine Entscheidung zu diesem Gesetz.
 * **Drei Monate nach § 8 Abs 2.** Ende am gleich bezeichneten Tag des dritten Monats (§ 32 Abs 2 AVG), bei freiem Tag bis
   zum nächsten Werktag `offen`. Eine Reaktion nach Ablauf wirkt nach dem Wortlaut nicht mehr als Untersagung; was sie als
   Bescheid bewirkt, ist `offen`.
+* **§ 7 Abs 2 ‚§§ 10 bis 14‘.** Gelesen samt §§ 14a und 14b.
 * **§ 6 Abs 3.** Der Ablauf der drei Monate ohne Entscheidung ersetzt die Bewilligung nicht; anders als § 8 Abs 4 sagt § 6 das
   nicht.
 
 ## Befunde
 
-* **Schweigen zählt bei Änderungen, nicht bei der Bewilligung** (`schweigen_bei_aenderung`, `keine_bewilligung_durch_ablauf`).
+* **Schweigen zählt bei Änderungen, nicht bei der Bewilligung** (`schweigen_bei_aenderung`, `ohne_bewilligung_kein_betrieb`).
 * **Befristung nach § 6 Abs 6 höchstens neun Jahre seit September 2026** (`befristung_hoechstens_neun`).
 
 ## Nicht modelliert
+
+* § 57 Abs 1 lit a, b und g (Strafen) und der Geltungsbereich nach § 1 Abs 3; die Funktionen setzen eine Einrichtung voraus, für
+  die die Abschnitte gelten.
 
 * Sonderformen (§ 17a, eigene Bewilligung mit Abweichungen von §§ 5, 10 und 11 Abs 2), Kleingruppen (§ 51a, eigene
   Bewilligung) und Tagesmütter und Tagesväter (§ 45; § 49 wendet §§ 4 und 9 sinngemäß an).
@@ -74,7 +78,7 @@ ergaben keine Entscheidung zu diesem Gesetz.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 4 und 6 bis 9 K-KBBG (Kärnten): Trägerin, Bewilligung, Befristung, Änderungen, Auflassung | `schweigen_bei_aenderung`, `keine_bewilligung_durch_ablauf`, `befristung_hoechstens_neun`
+-- Modultabelle: §§ 4 und 6 bis 9 K-KBBG (Kärnten): Trägerin, Bewilligung, Befristung, Änderungen, Auflassung | `schweigen_bei_aenderung`, `ohne_bewilligung_kein_betrieb`, `befristung_hoechstens_neun`
 
 namespace AustrianLawLean.KKBBG.Bewilligung
 
@@ -118,7 +122,8 @@ def vorher (letzterTag einbringung : Datum) : Wertung :=
   if decide (letzterTag.jahr < 2000) || Datum.lt letzterTag modellBeginn then .offen
   else ((Fristfunktion.rueckwaertsBehoerde).ende (argKalender .offen) letzterTag.toTag).rechtzeitig einbringung.toTag
 
-/-- § 6 Abs 2: Ist der Antrag vier Monate vor der Aufnahme des Betriebes eingebracht? -/
+/-- § 6 Abs 2: Ist der Antrag vier Monate vor der Aufnahme des Betriebes eingebracht? Liegt der Fristtag vor dem Geltungsbeginn des
+Modells, `offen`, auch wenn der Antrag erst nach der Aufnahme kam. -/
 def antragRechtzeitig (antrag aufnahme : Datum) : Wertung := vorher (monateVorher aufnahme 4) antrag
 
 /-- § 7 Abs 1: die Beilagen des Antrags (lit a bis e) und der besondere Zweck. -/
@@ -203,7 +208,8 @@ def abweichenderBetrieb (stichtag : Datum) (anzeige : Option Datum) (reaktion : 
       match reaktion with
       | .keine => some schweigen
       | .genehmigt am eingehalten =>
-        some (if Datum.lt heute am then schweigen else if binnenFrist a am = .ja then eingehalten else .offen)
+        some (if Datum.lt heute am then schweigen else if binnenFrist a am = .ja then eingehalten
+          else if schweigen = .ja ∧ eingehalten = .ja then .ja else .offen)
       | .untersagt am =>
         some (if Datum.lt heute am then schweigen else if binnenFrist a am = .ja then .nein else .offen)
       | .sonstigeAeusserung am =>
@@ -212,8 +218,8 @@ def abweichenderBetrieb (stichtag : Datum) (anzeige : Option Datum) (reaktion : 
 /-- § 8 Abs 1: Ist die Anzeige vier Monate vor der Durchführung eingebracht? -/
 def anzeigeRechtzeitig (anzeige durchfuehrung : Datum) : Wertung := vorher (monateVorher durchfuehrung 4) anzeige
 
-/-- § 8 Abs 2 und 3: Darf die Landesregierung binnen der Frist untersagen, oder unter Auflagen, befristet oder bedingt
-genehmigen? Untersagen, `wenn` Sicherheit oder Wohl gefährdet ist oder pädagogische oder hygienische Erfordernisse es
+/-- § 8 Abs 2: die Gründe, aus denen die Landesregierung untersagen darf (ohne Frist und ohne die Genehmigung unter Auflagen
+nach Abs 3): `wenn` Sicherheit oder Wohl gefährdet ist oder pädagogische oder hygienische Erfordernisse es
 verlangen. -/
 def untersagungZulaessig (gefaehrdet erfordernis : Wertung) : Wertung := oder gefaehrdet erfordernis
 
@@ -232,8 +238,8 @@ theorem schweigen_bei_aenderung (stichtag anzeige heute : Datum) (h : Datum.lt s
   simp [abweichenderBetrieb, h, hf, Wertung.nicht]
 
 /-- § 6 Abs 1: Ohne Bewilligung ist der Betrieb nicht zulässig. Anders als § 8 Abs 4 nennt § 6 keine Folge des Schweigens,
-und das Modell hat keinen Weg, auf dem der Zeitablauf die Bewilligung ersetzt. -/
-theorem keine_bewilligung_durch_ablauf (stichtag : Datum) (abgelaufen gesperrt : Bool)
+und das Modell hat keinen Weg, auf dem der Zeitablauf die Bewilligung ersetzt. Ob bewilligt ist, ist Eingabe (ausgewiesen). -/
+theorem ohne_bewilligung_kein_betrieb (stichtag : Datum) (abgelaufen gesperrt : Bool)
     (h : Datum.lt stichtag modellBeginn = false) : betriebZulaessig stichtag false abgelaufen gesperrt = some .nein := by
   simp [betriebZulaessig, h, Wertung.ofBool]
 
@@ -299,7 +305,8 @@ example : abweichenderBetrieb ⟨2027, 1, 1⟩ (some ⟨2027, 2, 8⟩) (.genehmi
     abweichenderBetrieb ⟨2027, 1, 1⟩ (some ⟨2027, 2, 8⟩) (.sonstigeAeusserung ⟨2027, 6, 1⟩) ⟨2027, 6, 2⟩ = some .ja ∧
     abweichenderBetrieb ⟨2027, 1, 1⟩ (some ⟨2027, 2, 8⟩) (.untersagt ⟨2027, 3, 1⟩) ⟨2027, 6, 1⟩ = some .nein ∧
     abweichenderBetrieb ⟨2027, 1, 1⟩ (some ⟨2027, 2, 8⟩) (.untersagt ⟨2027, 6, 1⟩) ⟨2027, 6, 2⟩ = some .offen ∧
-    abweichenderBetrieb ⟨2027, 1, 1⟩ (some ⟨2027, 2, 8⟩) (.genehmigt ⟨2027, 6, 1⟩ .ja) ⟨2027, 6, 2⟩ = some .offen ∧
+    abweichenderBetrieb ⟨2027, 1, 1⟩ (some ⟨2027, 2, 8⟩) (.genehmigt ⟨2027, 6, 1⟩ .ja) ⟨2027, 6, 2⟩ = some .ja ∧
+    abweichenderBetrieb ⟨2027, 1, 1⟩ (some ⟨2027, 2, 8⟩) (.genehmigt ⟨2027, 6, 1⟩ .nein) ⟨2027, 6, 2⟩ = some .offen ∧
     abweichenderBetrieb ⟨2024, 1, 1⟩ (some ⟨2027, 2, 8⟩) .keine ⟨2027, 6, 2⟩ = none := by decide +kernel
 
 example : untersagungZulaessig .ja .nein = .ja ∧ untersagungZulaessig .nein .nein = .nein ∧

@@ -46,20 +46,22 @@ theorem frage_gesamtanlage :
 theorem frage_tunnel_500 : gilt { jahr := 2026, monat := 12, tag := 29 } .bundesstrasseA [500] = some false := by
   decide
 
-/-- **Frage:** Ein Tunnel hat zwei Röhren mit 480 m und 520 m. Zählt er für das Gesetz als 520 m?
+/-- **Frage:** Ein Tunnel im Verlauf einer Bundesstraße S hat zwei Röhren mit 480 m und 520 m. Zählt er für das Gesetz als 520 m?
     **Antwort:** Ja, § 2 Z 1 nimmt den längsten Fahrstreifen, also 520 m, und ist damit erfasst. -/
 theorem frage_tunnel_roehren : gilt { jahr := 2026, monat := 12, tag := 29 } .bundesstrasseS [480, 520] = some true := by
   decide
 
 /-- **Frage:** Ist eine Sperre von 59 Minuten für Unfallbergung eine erhebliche Störung im Sinne des § 2 Z 6?
-    **Antwort:** Nein, eine Sperre von weniger als einer Stunde ist keine unvorhersehbare Störung. -/
+    **Antwort:** Nein, eine Sperre von weniger als einer Stunde ist jedenfalls kein unvorhersehbares Ereignis (Lesart: das gilt auch
+    für die Sperre nach einem Unfall). -/
 theorem frage_sperre_59 :
     erheblicheStoerung { jahr := 2026, monat := 12, tag := 29 } (ereignis .ja .ja .nein false (some 59)) = some .nein := by
   decide
 
 /-- **Frage:** Darf ein Tunnel-Manager, der ohne Genehmigung baut, mit einer Geldstrafe über 3 000 Euro belangt werden?
-    **Antwort:** Nein, § 14 Abs 1 lit a nennt eine Geldstrafe „bis zu Euro 3 000“, also höchstens 3 000 Euro. -/
-theorem frage_geldstrafe_bau : geldstrafe { jahr := 2026, monat := 12, tag := 29 } .z2 false = .hoechstens 3000 := by
+    **Antwort:** Nein, § 14 Abs 1 lit a nennt eine Geldstrafe „bis zu Euro 3 000“, also höchstens 3 000 Euro. Ist die Tat
+    gerichtlich strafbar, gilt § 14 nicht. -/
+theorem frage_geldstrafe_bau : geldstrafe { jahr := 2026, monat := 12, tag := 29 } .z2 .nein = .hoechstens 3000 := by
   decide
 
 end AustrianLawLean.Fragen.OeffisBahn1

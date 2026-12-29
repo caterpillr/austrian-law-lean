@@ -60,8 +60,8 @@ Entscheidung.
 Anlage 1 (`LKT40021380`) sagt zur LGBl. Nr. 14/2022, sie trete mit Ablauf des 31. Dezember 2026 außer Kraft (Abs 2 betrifft
 § 34 Abs 3 und 5), und ebenso zu Art. I Z 2, 4 und 5 einer weiteren Novelle (LGBl. Nr. 88/2022). Die geltenden Fassungen der
 §§ 28 und 34 (`LKT40021370`, `LKT40021371`) haben im RIS kein Außerkrafttretensdatum und keine Nachfolgefassung ab 2027
-wurde gefunden. Welche Stellen jene Anordnungen treffen, ist nicht geprüft; Antworten ab 2027 gelten unter diesem
-Vorbehalt.
+wurde gefunden. Welche Stellen jene Anordnungen treffen, ist nicht geprüft; die Funktionen zu § 34 Abs 3 und 5 antworten deshalb ab
+1. Jänner 2027 mit `offen` bzw. `none`, die übrigen gelten unter diesem Vorbehalt.
 
 ## Rechtsprechung
 
@@ -98,6 +98,9 @@ Suchen im RIS am 29. Dezember 2026 (Justiz nach Norm K-KBBG §§ 26a, 27, 30, 34
   `offen`.
 * § 34 Abs 4 (Information der Landesregierung ohne Frist) und die Übergangspflicht des LGBl. Nr. 14/2022.
 * Die körperliche Eignung.
+* § 34 Abs 2: dass kein Anspruch auf Umwandlung in ein unkündbares Dienstverhältnis besteht.
+* § 26 (Personal in Schülerheimen) und der Geltungsbereich nach § 1 Abs 3 (etwa Praxiskindergärten und ganztägige Schulformen):
+  Die Funktionen setzen eine Einrichtung voraus, für die der Abschnitt gilt.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -258,7 +261,8 @@ inductive Nachweis30 where
   /-- Art. II Abs. 5 LGBl. Nr. 63/2019: vor dem Inkrafttreten abgeschlossene Ausbildung. -/
   | altausbildung (abschluss : Datum) (praxisMonate : Nat) (praktikumNachgewiesen : Bool)
 
-/-- § 30: Ist das fachliche Erfordernis erfüllt? Bei der Altausbildung ohne drei Monate Praxis und ohne nachgeholtes
+/-- § 30: Ist das fachliche Erfordernis erfüllt? `praxisMonate` zählt die praktische Tätigkeit, die beim Inkrafttreten der
+LGBl. Nr. 63/2019 vorzuweisen war. Bei der Altausbildung ohne drei Monate Praxis und ohne nachgeholtes
 Praktikum sagt der Text nichts über den Stand während der zehn Jahre (`offen`). Die Altausbildung nach dem Inkrafttreten fällt
 nicht unter die Übergangsregel (`nein`; maßgeblich ist dann § 30 Abs 1). -/
 def nach30 : Nachweis30 → Wertung
@@ -356,22 +360,29 @@ def ersatz (stichtag : Datum) (geeigneteVerfuegbar : Wertung) (v : Verwendung) (
 Elementarpädagogin nur in einem kündbaren Dienstverhältnis zulässig. -/
 def dienstverhaeltnisZulaessig (oeffentlicherDienstgeber kuendbar : Bool) : Bool := !oeffentlicherDienstgeber || kuendbar
 
-/-- § 34 Abs 3: höchste Dauer der Ausnahme für die Leitung in Jahren. -/
+/-- Ab diesem Tag ist offen, was aus den Regeln des § 34 Abs 3 und 5 wird: Die LGBl. Nr. 14/2022 tritt mit Ablauf des 31. Dezember 2026
+außer Kraft (siehe Dateikopf). -/
+def ausserKraft2027 : Datum := ⟨2027, 1, 1⟩
+
+/-- § 34 Abs 3: höchste Dauer der Ausnahme für die Leitung in Jahren. `none` vor dem 1. September 2024 und ab 2027. -/
 def ausnahmeHoechstJahre (stichtag : Datum) : Option Nat :=
-  if Datum.lt stichtag modellBeginn then none
+  if Datum.lt stichtag modellBeginn || Datum.le ausserKraft2027 stichtag then none
   else if Datum.lt stichtag novelle2026 then some 2 else some 3
 
 /-- § 34 Abs 3: Darf die Landesregierung die Ausnahme für `jahre` Jahre genehmigen? Sie muss nicht (‚kann‘). -/
 def ausnahmeGenehmigungsfaehig (stichtag : Datum) (geeigneteLeiterinVerfuegbar : Wertung) (antragDerTraegerin : Bool)
     (jahre : Nat) : Option Wertung :=
-  (ausnahmeHoechstJahre stichtag).map fun max =>
+  if Datum.le ausserKraft2027 stichtag then some .offen
+  else (ausnahmeHoechstJahre stichtag).map fun max =>
     und (nicht geeigneteLeiterinVerfuegbar) (ofBool (antragDerTraegerin && decide (jahre ≤ max)))
 
 /-- § 34 Abs 5: Darf die Landesregierung die Verwendung einer Person ohne die Erfordernisse des § 30 am Tag `untersagung`
 noch untersagen? `eignung`: die nachgewiesene Eignung oder Erfahrung reicht aus. Vorausgesetzt ist der Fall des Satz 1 (keine
-Person mit den Erfordernissen des § 30). `none` vor dem 1. September 2024 und bei einer Untersagung vor der Information. -/
+Person mit den Erfordernissen des § 30). `none` vor dem 1. September 2024 und bei einer Untersagung vor der Information; ab 2027
+`offen` (`ausserKraft2027`). -/
 def untersagungZulaessig (information untersagung : Datum) (eignung : Wertung) : Option Wertung :=
   if Datum.lt information modellBeginn || Datum.lt untersagung information then none
+  else if Datum.le ausserKraft2027 untersagung then some .offen
   else some (und (rechtzeitigMitOderOhneVerschiebung (information.plusTage 28) untersagung) (nicht eignung))
 
 /-! ## Sätze -/
@@ -480,24 +491,28 @@ example : ersatz ⟨2027, 1, 1⟩ .nein (.foerderhort .ja) { musterErsatz with a
 example : dienstverhaeltnisZulaessig true false = false ∧ dienstverhaeltnisZulaessig true true = true ∧
     dienstverhaeltnisZulaessig false false = true := by decide
 
-example : ausnahmeGenehmigungsfaehig ⟨2027, 1, 1⟩ .nein true 3 = some .ja ∧
-    ausnahmeGenehmigungsfaehig ⟨2027, 1, 1⟩ .nein true 4 = some .nein ∧
+example : ausnahmeGenehmigungsfaehig ⟨2026, 12, 31⟩ .nein true 3 = some .ja ∧
+    ausnahmeGenehmigungsfaehig ⟨2026, 12, 31⟩ .nein true 4 = some .nein ∧
     ausnahmeGenehmigungsfaehig ⟨2026, 1, 1⟩ .nein true 3 = some .nein ∧
-    ausnahmeGenehmigungsfaehig ⟨2027, 1, 1⟩ .ja true 1 = some .nein ∧
-    ausnahmeGenehmigungsfaehig ⟨2027, 1, 1⟩ .nein false 1 = some .nein := by decide
+    ausnahmeGenehmigungsfaehig ⟨2026, 12, 31⟩ .ja true 1 = some .nein ∧
+    ausnahmeGenehmigungsfaehig ⟨2026, 12, 31⟩ .nein false 1 = some .nein := by decide
 
-/-- § 34 Abs 5: Information am Montag, 8. März 2027; die vier Wochen enden am Montag, 5. April 2027. -/
-example : untersagungZulaessig ⟨2027, 3, 8⟩ ⟨2027, 4, 5⟩ .nein = some .ja ∧
-    untersagungZulaessig ⟨2027, 3, 8⟩ ⟨2027, 4, 6⟩ .nein = some .nein ∧
-    untersagungZulaessig ⟨2027, 3, 8⟩ ⟨2027, 4, 5⟩ .ja = some .nein ∧
-    untersagungZulaessig ⟨2027, 3, 8⟩ ⟨2027, 3, 7⟩ .nein = none ∧
+/-- § 34 Abs 5: Information am Montag, 5. Oktober 2026; die vier Wochen enden am Montag, 2. November 2026. -/
+example : untersagungZulaessig ⟨2026, 10, 5⟩ ⟨2026, 11, 2⟩ .nein = some .ja ∧
+    untersagungZulaessig ⟨2026, 10, 5⟩ ⟨2026, 11, 3⟩ .nein = some .nein ∧
+    untersagungZulaessig ⟨2026, 10, 5⟩ ⟨2026, 11, 2⟩ .ja = some .nein ∧
+    untersagungZulaessig ⟨2026, 10, 5⟩ ⟨2026, 10, 4⟩ .nein = none ∧
     untersagungZulaessig ⟨2024, 8, 31⟩ ⟨2024, 9, 1⟩ .nein = none := by decide +kernel
 
-/-- Endet die Frist an einem Samstag (3. April 2027), ist der folgende Montag `offen`. -/
-example : untersagungZulaessig ⟨2027, 3, 6⟩ ⟨2027, 4, 5⟩ .nein = some .offen := by decide +kernel
+/-- Endet die Frist an einem Samstag (31. Oktober 2026), ist der folgende Montag `offen`. -/
+example : untersagungZulaessig ⟨2026, 10, 3⟩ ⟨2026, 11, 2⟩ .nein = some .offen := by decide +kernel
 
 /-- Die Fassungsgrenze bei § 34 Abs 1 lit b. -/
 example : ersatz ⟨2026, 9, 1⟩ .nein .sonderkindergarten { musterErsatz with abschluesse := [.sozialIntegrationsStudium] }
     = some .ja := by decide
+
+/-- Ab 2027 offen (LGBl. Nr. 14/2022 tritt außer Kraft). -/
+example : ausnahmeGenehmigungsfaehig ⟨2027, 1, 1⟩ .nein true 3 = some .offen ∧ ausnahmeHoechstJahre ⟨2027, 1, 1⟩ = none ∧
+    ausnahmeHoechstJahre ⟨2026, 12, 31⟩ = some 3 ∧ untersagungZulaessig ⟨2026, 12, 30⟩ ⟨2027, 1, 1⟩ .nein = some .offen := by decide
 
 end AustrianLawLean.KKBBG.Anstellung

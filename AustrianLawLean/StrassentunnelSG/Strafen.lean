@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Wertung
 
 /-!
 # Straßentunnel-Sicherheitsgesetz: Strafbestimmungen (§ 14 Abs 1)
@@ -22,9 +23,10 @@ Zitate:
 Lesarten:
 * **„sechs“ (Ersatzfreiheitsstrafe):** Der Satz nennt „sechs“ ohne Einheit und „drei Wochen“ für lit b. Das Modell liest
   „sechs“ als sechs Wochen, weil der Satz sonst keine Einheit hätte.
-* **Keine Ersatzfreiheitsstrafe für lit c:** Der Satz nennt für lit c keine Höchstdauer. Das Modell gibt dort `nichtGeregelt`
-  zurück, nicht 0 Wochen.
-* **Gerichtliche Tat:** Ist die Tat eine gerichtliche strafbare Handlung, greift § 14 nicht (`gerichtlich`).
+* **Ersatzfreiheitsstrafe für lit c:** § 14 nennt dafür keine Höchstdauer. Dann gilt § 16 Abs 2 VStG (`NOR12063098`): „wenn
+  keine Freiheitsstrafe angedroht und nicht anderes bestimmt ist, zwei Wochen nicht übersteigen“.
+* **Gerichtliche Tat:** Ist die Tat eine gerichtliche strafbare Handlung, greift § 14 nicht (`gerichtlich`). Ob
+  sie das ist, ist eine Rechtsfrage (Wertung); ist sie `offen`, ist es das Ergebnis auch.
 
 ## Geltungsbeginn
 
@@ -43,18 +45,15 @@ Dieses Modul zitiert keinen Rechtssatz.
 
 * `geldstrafe`: Die Höchstbeträge sind 3 000 Euro (Z 1 bis 4), 1 500 Euro (Z 5 bis 7) und 1 000 Euro (Z 8); „bis zu“
   ist eine Obergrenze, keine feste Summe (`z1_geld`, `z5_geld`, `z8_geld`).
-* Eine gerichtlich strafbare Tat fällt aus § 14 heraus; dann gibt es keinen Verwaltungsstrafbetrag (`gericht_geld`).
-* Für Z 8 nennt der Wortlaut keine Ersatzfreiheitsstrafe. `ersatz_z8` gibt `nichtGeregelt`, nicht eine Null-Obergrenze;
-  deshalb gibt es für Z 8 nie eine Obergrenze in Wochen (`z8_kein_ersatz_hoechstens`).
+* Eine gerichtlich strafbare Tat fällt aus § 14 heraus; dann gibt es keinen Verwaltungsstrafbetrag (`gericht_allgemein`, Beispiel `gericht_geld`).
+* Für Z 8 nennt § 14 keine Ersatzfreiheitsstrafe; nach § 16 Abs 2 VStG sind es höchstens zwei Wochen (`ersatz_z8`).
 * Vor dem 31. Dezember 2010 gibt das Modell keine Zahl aus (`vor_2010`).
 
 ## Nicht modelliert
 
 * § 14 Abs 2 (Verteilung der Strafgelder: 30 vH an die Gebietskörperschaft, 70 vH an den Verkehrssicherheitsfonds).
-* Für lit c nennt § 14 keine Dauer. Ob das allgemeine Verwaltungsstrafrecht (etwa VStG § 16 zur Ersatzfreiheitsstrafe) eine
-  Dauer vorgibt, ist nicht geprüft; deshalb bleibt das Ergebnis ‚nicht geregelt‘.
-* Allgemeines Verwaltungsstrafrecht: VStG § 22 (Strafbemessung, Ermessen zwischen Höchstbetrag und Null) und § 31
-  (Verfolgungsverjährung): gelten, sind hier nicht modelliert.
+* Allgemeines Verwaltungsstrafrecht: Strafbemessung (§ 19 VStG), Milderung (§ 20), Zusammentreffen (§ 22) und
+  Verfolgungsverjährung (§ 31): gelten, sind hier nicht modelliert.
 * Ermittlung, wer Tunnel-Manager ist (§ 2 Z 4) und welche Pflichten im Einzelnen gelten (§§ 4 bis 8): siehe Geltung.
 * § 17 Abs 1 und 2 (Außerkrafttreten 2006 und Übergangsrecht): nicht gelesen.
 
@@ -103,24 +102,25 @@ def hoechstbetragEuro : Lit → Nat
   | .b => 1500
   | .c => 1000
 
-/-- Höchstdauer der Ersatzfreiheitsstrafe in Wochen; für lit c nennt der Wortlaut keine (`none`). -/
-def ersatzHoechstWochen : Lit → Option Nat
-  | .a => some 6
-  | .b => some 3
-  | .c => none
+/-- Höchstdauer der Ersatzfreiheitsstrafe in Wochen; lit c nach § 16 Abs 2 VStG. -/
+def ersatzHoechstWochen : Lit → Nat
+  | .a => 6
+  | .b => 3
+  | .c => 2
 
 /-- Ein Ergebnis der Geldstrafe: Höchstbetrag, gerichtliche Tat (nicht § 14) oder Fassung nicht modelliert. -/
 inductive Geldstrafe where
   | hoechstens (euro : Nat)
   | gerichtlich
+  | offen
   | nichtModelliert
   deriving DecidableEq, Repr
 
-/-- Ergebnis der Ersatzfreiheitsstrafe: Höchstdauer in Wochen, ‚nicht geregelt‘ (lit c) oder wie oben. -/
+/-- Ergebnis der Ersatzfreiheitsstrafe: Höchstdauer in Wochen oder wie oben. -/
 inductive Ersatz where
   | hoechstens (wochen : Nat)
-  | nichtGeregelt
   | gerichtlich
+  | offen
   | nichtModelliert
   deriving DecidableEq, Repr
 
@@ -129,60 +129,64 @@ def fassungModelliert (stichtag : Datum) : Bool :=
   Datum.le { jahr := 2010, monat := 12, tag := 31 } stichtag
 
 /-- § 14 Abs 1: Höchstbetrag der Geldstrafe. -/
-def geldstrafe (stichtag : Datum) (f : Fall) (gerichtlichStrafbar : Bool) : Geldstrafe :=
+def geldstrafe (stichtag : Datum) (f : Fall) (gerichtlichStrafbar : Wertung.Wertung) : Geldstrafe :=
   if !fassungModelliert stichtag then .nichtModelliert
-  else if gerichtlichStrafbar then .gerichtlich
-  else .hoechstens (hoechstbetragEuro f.lit)
+  else match gerichtlichStrafbar with
+    | .ja => .gerichtlich
+    | .offen => .offen
+    | .nein => .hoechstens (hoechstbetragEuro f.lit)
 
-/-- § 14 Abs 1 (Uneinbringlichkeit): Höchstdauer der Ersatzfreiheitsstrafe. -/
-def ersatz (stichtag : Datum) (f : Fall) (gerichtlichStrafbar : Bool) : Ersatz :=
+/-- § 14 Abs 1 (Uneinbringlichkeit) mit § 16 Abs 2 VStG: Höchstdauer der Ersatzfreiheitsstrafe. -/
+def ersatz (stichtag : Datum) (f : Fall) (gerichtlichStrafbar : Wertung.Wertung) : Ersatz :=
   if !fassungModelliert stichtag then .nichtModelliert
-  else if gerichtlichStrafbar then .gerichtlich
-  else match ersatzHoechstWochen f.lit with
-    | some w => .hoechstens w
-    | none => .nichtGeregelt
+  else match gerichtlichStrafbar with
+    | .ja => .gerichtlich
+    | .offen => .offen
+    | .nein => .hoechstens (ersatzHoechstWochen f.lit)
 
 /-! ## Sätze und Beispiele -/
 
 private def d : Datum := { jahr := 2026, monat := 12, tag := 29 }
 
 /-- § 14 Abs 1 lit a: Z 1 bis 4 höchstens 3 000 Euro. -/
-theorem z1_geld : geldstrafe d .z1 false = .hoechstens 3000 := by decide
+theorem z1_geld : geldstrafe d .z1 .nein = .hoechstens 3000 := by decide
 
 /-- § 14 Abs 1 lit b: Z 5 bis 7 höchstens 1 500 Euro (Beispiel Z 5). -/
-theorem z5_geld : geldstrafe d .z5 false = .hoechstens 1500 := by decide
+theorem z5_geld : geldstrafe d .z5 .nein = .hoechstens 1500 := by decide
 
 /-- § 14 Abs 1 lit c: Z 8 höchstens 1 000 Euro. -/
-theorem z8_geld : geldstrafe d .z8 false = .hoechstens 1000 := by decide
+theorem z8_geld : geldstrafe d .z8 .nein = .hoechstens 1000 := by decide
 
 /-- Gerichtliche Tat: § 14 greift nicht. -/
-theorem gericht_geld : geldstrafe d .z2 true = .gerichtlich := by decide
+theorem gericht_geld : geldstrafe d .z2 .ja = .gerichtlich := by decide
 
-/-- Ersatzfreiheitsstrafe bei lit a: sechs Wochen (Lesart oben). -/
-theorem z1_ersatz : ersatz d .z1 false = .hoechstens 6 := by decide
-
-/-- Ersatzfreiheitsstrafe bei lit b: drei Wochen. -/
-theorem z5_ersatz : ersatz d .z5 false = .hoechstens 3 := by decide
-
-/-- Ersatzfreiheitsstrafe bei lit c: der Wortlaut nennt keine Höchstdauer. -/
-theorem ersatz_z8 : ersatz d .z8 false = .nichtGeregelt := by decide
-
-/-- Allgemein: jeder Tatbestand der Verwaltungsübertretung hat einen Betrag, nie ein Ergebnis ‚gerichtlich‘ ohne Gerichtsfall. -/
-theorem alle_fall_verwaltung (f : Fall) : geldstrafe d f false ≠ .gerichtlich := by
+/-- Gerichtlich strafbar (mit Ja entschieden): für jeden Tatbestand weder Verwaltungsstrafe noch Ersatzfreiheitsstrafe. -/
+theorem gericht_allgemein (f : Fall) : geldstrafe d f .ja = .gerichtlich ∧ ersatz d f .ja = .gerichtlich := by
   cases f <;> decide
 
-/-- Z 8 hat nie eine Obergrenze in Wochen: der Wortlaut nennt keine, also kein Ergebnis `hoechstens`. -/
-theorem z8_kein_ersatz_hoechstens (w : Nat) : ersatz d .z8 false ≠ .hoechstens w := by
-  intro h
-  have h2 : ersatz d .z8 false = .nichtGeregelt := by decide
-  rw [h2] at h
-  cases h
+/-- Ersatzfreiheitsstrafe bei lit a: sechs Wochen (Lesart oben). -/
+theorem z1_ersatz : ersatz d .z1 .nein = .hoechstens 6 := by decide
+
+/-- Ersatzfreiheitsstrafe bei lit b: drei Wochen. -/
+theorem z5_ersatz : ersatz d .z5 .nein = .hoechstens 3 := by decide
+
+/-- Ersatzfreiheitsstrafe bei lit c: zwei Wochen (§ 16 Abs 2 VStG). -/
+theorem ersatz_z8 : ersatz d .z8 .nein = .hoechstens 2 := by decide
+
+/-- Jeder Tatbestand, der nicht gerichtlich strafbar ist, hat den Höchstbetrag seines Buchstabens. -/
+theorem alle_fall_verwaltung (f : Fall) : geldstrafe d f .nein = .hoechstens (hoechstbetragEuro f.lit) := by
+  cases f <;> decide
+
+example : geldstrafe d .z1 .nein = .hoechstens 3000 ∧ geldstrafe d .z2 .nein = .hoechstens 3000 ∧
+    geldstrafe d .z3 .nein = .hoechstens 3000 ∧ geldstrafe d .z4 .nein = .hoechstens 3000 ∧
+    geldstrafe d .z6 .nein = .hoechstens 1500 ∧ geldstrafe d .z7 .nein = .hoechstens 1500 ∧
+    geldstrafe d .z2 .offen = .offen ∧ ersatz d .z2 .offen = .offen ∧ ersatz d .z2 .ja = .gerichtlich := by decide
 
 /-- Geltungsbeginn: am 30. Dezember 2010 gibt es keine Zahl, am 31. Dezember 2010 die der Fassung. -/
-theorem vor_2010 : geldstrafe { jahr := 2010, monat := 12, tag := 30 } .z1 false = .nichtModelliert := by
+theorem vor_2010 : geldstrafe { jahr := 2010, monat := 12, tag := 30 } .z1 .nein = .nichtModelliert := by
   decide
 
-theorem ab_2010 : geldstrafe { jahr := 2010, monat := 12, tag := 31 } .z1 false = .hoechstens 3000 := by
+theorem ab_2010 : geldstrafe { jahr := 2010, monat := 12, tag := 31 } .z1 .nein = .hoechstens 3000 := by
   decide
 
 end AustrianLawLean.StrassentunnelSG.Strafen
