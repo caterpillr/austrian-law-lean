@@ -9,7 +9,7 @@ Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, geltende Fassung am 29. Dezember 2026 (Gesetzesnummer `20000195`): § 2 (`LSB40018538`, seit 1. Juni 2016), § 3
 (`LSB40018539`, seit 1. Juni 2016), § 5 (`LSB40015870`, seit 1. Jänner 2014), § 11 (`LSB40003964`, seit 1. Juni 2002), § 13 (`LSB40021763`, seit 23. November 2018). Die
-Vorfassung des § 3 (bis 31. Mai 2016, `LSB40003956`) ist gelesen, aber nicht modelliert (sie enthält nur die Ausschlüsse bei anhängigem
+Vorfassung des § 3 (bis 31. Mai 2016) ist gelesen, aber nicht modelliert (sie enthält nur die Ausschlüsse bei anhängigem
 Verfahren und nach drei Jahren), die übrigen Vorfassungen sind nicht gelesen. Für Tage davor antworten die Funktionen mit Stichtag `offen`. Quelle: Rechtsinformationssystem des Bundes (RIS) bzw. Landesrecht Salzburg, CC BY 4.0.
 
 **Kein Höchstbetrag im Gesetz.** Die Höchstleistung setzen die Richtlinien der Kommission (§ 4 Z 2) fest. Das Modell hat deshalb
@@ -50,7 +50,8 @@ nicht angewendet.
 ## Rechtsprechung
 
 Suche nach dem Titel ‚Salzburger Patientinnen- und Patientenentschädigungs-Gesetz‘ im RIS ergab keinen Rechtssatz (Stand 29. Dezember
-2026). Die Ergebnisse des Modells sind nicht an einer Entscheidung geprüft.
+2026). Auch die Suche mit den Wörtern ‚PatientInnenentschädigungsfonds‘ und ‚Patientenentschädigungsfonds‘ fand keine Entscheidung zu diesem
+Gesetz. Die Ergebnisse des Modells sind nicht an einer Entscheidung geprüft.
 
 ## Befunde
 
