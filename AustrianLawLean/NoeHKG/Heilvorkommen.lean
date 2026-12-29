@@ -1,0 +1,140 @@
+import AustrianLawLean.Grundlagen.Datum
+
+/-!
+# NÖ Heilvorkommen- und Kurortegesetz 1978 (NÖ HKG): Nachweise, Kurort-Ausbildung, Erste Hilfe, Zurücknahme, Strafe
+
+Fassung: RIS, Landesrecht Niederösterreich, Gesetzesnummer `20000627`, Stand der Abfrage 29. Dezember 2026.
+Dokumentnummern der hier zitierten Bestimmungen: § 2 `LNO40045041` (seit 1. Januar 2020), § 6 `LNO40045045` (seit 1. Januar 2020),
+§ 11 `LNO40052165` (seit 18. November 2020), § 23 `LNO40045062` (seit 1. Januar 2020), § 26 `LNO40005171` (seit 1. Januar 2015).
+
+Zitate (wörtlich nach dem RIS-Text):
+* **§ 2 Abs 3 NÖ HKG:** „Die Nachweise dürfen im Zeitpunkte der Antragstellung nicht älter als ein Jahr sein.“
+* **§ 6 Abs 3 NÖ HKG:** „Die Nachweise dürfen im Zeitpunkte der Antragstellung nicht älter als drei Monate sein.“
+* **§ 11 Abs 2 lit e NÖ HKG:** „insbesondere ein Zertifikat der Österreichischen Ärztekammer über eine fachspezifische Ausbildung in der Dauer von zumindest 2 Wochen“
+* **§ 11 Abs 2 lit g NÖ HKG:** „als fachlich qualifiziert gelten Personen, die einen Erste Hilfe Kurs im Ausmaß von 16 Stunden und einen Sanitätsgrundkurs im Ausmaß von 40 Stunden absolviert haben“
+* **§ 23 Abs 1 und 2 NÖ HKG:** Zurücknahme „ist […] zurückzunehmen“, wenn „eine für die Anerkennung oder Erteilung der Bewilligung vorgeschriebene Voraussetzung weggefallen ist oder ein ursprünglich bestandener und noch fortdauernder Mangel nachträglich hervorkommt“; sie „können […] zurückgenommen werden“, wenn „sonstige schwerwiegende Mängel, die geeignet sind, die erwartete Heilwirkung zu beeinträchtigen, trotz Aufforderung innerhalb einer festgesetzten angemessenen Frist nicht behoben werden“.
+* **§ 26 Abs 2 NÖ HKG:** „mit Geld bis zu € 2.200,-, im Falle der Uneinbringlichkeit der Geldstrafe mit Arrest bis 1 Monat zu bestrafen.“
+
+Annahmen (Lesarten):
+(1) Monate werden kalendarisch gerechnet, mit der Klemmregel des Grundlagenmoduls (fehlt der Tag im Zielmonat, gilt der letzte Tag dieses Monats).
+(2) „Nicht älter als“ wird wie im Modul zum K-HKG gelesen: am Jahrestag (bzw. am Tag drei Monate später) noch nicht älter (Grenze eingeschlossen). Lesart.
+(3) § 11 Abs 2 lit e nennt das Zertifikat mit „insbesondere“: es ist ein Beispiel für den Nachweis der Kenntnisse, nicht der einzige. Ohne Zertifikat ist die Kenntnis nicht widerlegt, sondern offen.
+(4) § 11 Abs 2 lit g sagt „gelten als“ nur für die Kurse; andere Nachweise schließt der Satz nicht aus. Ohne die beiden Kurse ist die Qualifikation daher offen, nicht verneint.
+(5) § 23 Abs 1 nennt die Landesregierung für Anerkennungen und Bewilligungen nach §§ 2, 6, 8, 17 und die Bezirksverwaltungsbehörde für § 11 Abs 1. Die Zuständigkeit ist nicht Teil dieses Moduls.
+(6) Die Fassungsdaten gelten für die zitierten Bestimmungen. Für Taten und Anträge davor ist die frühere Fassung nicht gelesen; die Funktionen geben dann `none` aus.
+
+## Geltungsbeginn
+
+§ 2 und § 6 gelten seit 1. Januar 2020, § 11 seit 18. November 2020, § 23 seit 1. Januar 2020, § 26 seit 1. Januar 2015 (Fassungsdaten der RIS-Dokumente, siehe Dateikopf). Für frühere Anträge und Taten gibt das Modell `none` aus. Das Übergangsrecht des § 28 Abs 1 (bestehende Anerkennungen und Bewilligungen bleiben) ist nicht modelliert.
+
+## Rechtsprechung
+
+Abgefragt im RIS unter dem Titel des Gesetzes (Stand 29. Dezember 2026). Zitiert wird nur eine Entscheidung als Quelle, kein Rechtssatz: LVwG Niederösterreich, 27. Juli 2023, LVwG-S-1918/001-2022, ECLI:AT:LVWGNI:2023:LVwG.S.1918.001.2022. Sie hebt eine Geldstrafe nach § 26 Abs 1 lit f und Abs 2 auf und stellt das Verfahren ein. Gelesen ist nur der Beginn des Volltextes (Spruch und Sachverhalt); die Entscheidungsgründe sind nicht gelesen, daher stützt sich kein Satz dieses Moduls auf sie.
+
+## Befunde
+
+* **Ein Nachweis hat in Niederösterreich zwei verschiedene Fristen:** ein Jahr für die Vollanalyse (§ 2 Abs 3), drei Monate für die Nutzungsbewilligung (§ 6 Abs 3). Die Grenze der drei Monate ist am Monatsende nach der Klemmregel zu rechnen (`nachweisDrei_grenze`).
+* **Das Zertifikat der Ärztekammer ist ein Beispiel, kein Erfordernis** (§ 11 Abs 2 lit e): ohne es bleibt die Kenntnis offen (`kenntnisArzt_grenze`).
+* **Die Zurücknahme nach § 23 kennt drei Ausgänge:** Pflicht bei Wegfall oder fortdauerndem Mangel, Befugnis bei schweren Mängeln nach Aufforderung, sonst nichts. „Nicht geboten“ ist nicht „nein“ (`zuruecknahme_nie_pflicht_ohne_grund`).
+
+## Nicht modelliert
+
+* § 1 bis § 5 (Begriffe, Anerkennung als Heilquelle, Heilpeloid, sonstige Vorkommen mit den Anhängen I bis VII): Analysen und Mindestgehalte sind Tatsachen, nicht modelliert.
+* § 6 Abs 2 lit b bis d (Gutachten, Kohlendioxyd 700 mg/kg, Entzug von Inhaltsstoffen): nicht modelliert, nur Nachweis-Frist in § 6 Abs 3.
+* § 6 Abs 4a (Entscheidungsfrist von drei Monaten mit Genehmigungsfiktion): nicht modelliert; der Text ist nicht im Modell, weil die Verbindung zur Fiktion und ihrer Frist eine Frage der Fristberechnung ist.
+* § 8 bis § 10 (Anerkennung als Kurort, Klimafaktoren, Bezeichnung): Wertungen und Gutachten, nicht modelliert. § 8 Abs 3 lit d Z 3 (bei einer Jahresfrequenz unter 500 Kurgästen genügt die ärztliche Anwesenheit wenigstens während der Saison) ist ein eigenes Erfordernis und fehlt hier.
+* § 11 Abs 2 lit a bis d, f, h bis l (Betriebsbewilligung): außer lit e und lit g nicht modelliert; die übrigen Voraussetzungen sind Tatsachen oder Wertungen, die das Gesetz nicht zahlenmäßig fasst.
+* § 12 (Verpachtung und Rechtsübergang), § 13 (Kuranstaltsordnung), § 14 (Verschwiegenheit), § 15 bis § 17 (Analysen, Indikationen, Vertrieb): nicht modelliert.
+* § 26 Abs 1 (Tatbestände der Verwaltungsübertretung) und Abs 3 (Verfall): nicht modelliert.
+* § 27a (Notifizierung): ohne Rechtsfolge für die Bürger.
+* § 28 (Übergangsbestimmungen): nicht modelliert; für Anlagen, die vor dem Inkrafttreten bewilligt waren, gilt sie.
+* Die Fassungen vor den genannten Daten (Nachweise nach 2015 und 2019) sind nicht gelesen.
+Keine Rechtsauskunft. Siehe README.
+-/
+-- Modultabelle: § 2 Abs 3, § 6 Abs 3, § 11 Abs 2 lit e und g, § 23 Abs 1 und 2, § 26 Abs 2 NÖ HKG | `nachweisDrei_grenze`, `kenntnisArzt_grenze`
+
+namespace AustrianLawLean.NoeHKG.Heilvorkommen
+
+open AustrianLawLean.Grundlagen
+
+/-- Geltungsbeginn der Fassung der Nachweisregel (Dokumentnummer und Fassungsdatum siehe Dateikopf). -/
+def geltungsbeginnNachweis : Datum := ⟨2020, 1, 1⟩
+
+/-- Geltungsbeginn der Fassung der Strafvorschrift (Dokumentnummer und Fassungsdatum siehe Dateikopf). -/
+def geltungsbeginnStrafe : Datum := ⟨2015, 1, 1⟩
+
+/-- § 2 Abs 3 NÖ HKG: Nachweise zum Zeitpunkt der Antragstellung nicht älter als ein Jahr (Fassung seit 1. Januar 2020). -/
+def nachweisEinJahr (nachweis antrag : Datum) : Option Bool :=
+  if Datum.le geltungsbeginnNachweis antrag && Datum.le nachweis antrag then
+    some (Datum.le antrag (Datum.plusJahre nachweis 1))
+  else none
+
+/-- § 6 Abs 3 NÖ HKG: Nachweise zum Zeitpunkt der Antragstellung nicht älter als drei Monate (Fassung seit 1. Januar 2020). -/
+def nachweisDreiMonate (nachweis antrag : Datum) : Option Bool :=
+  if Datum.le geltungsbeginnNachweis antrag && Datum.le nachweis antrag then
+    some (Datum.le antrag (Datum.plusMonate nachweis 3))
+  else none
+
+/-- Grenzen der drei Monate: am Tag drei Monate später noch aktuell, einen Tag danach nicht mehr. -/
+theorem nachweisDrei_grenze :
+    nachweisDreiMonate ⟨2026, 3, 15⟩ ⟨2026, 6, 15⟩ = some true ∧
+    nachweisDreiMonate ⟨2026, 3, 15⟩ ⟨2026, 6, 16⟩ = some false := by decide
+
+/-- Klemmregel: ein Nachweis vom 30. November ist drei Monate später am 28. Februar (2027) noch aktuell. -/
+theorem nachweisDrei_klemme :
+    nachweisDreiMonate ⟨2026, 11, 30⟩ ⟨2027, 2, 28⟩ = some true ∧
+    nachweisDreiMonate ⟨2026, 11, 30⟩ ⟨2027, 3, 1⟩ = some false := by decide
+
+/-- Beispiel: ein Jahr gilt für die Vollanalyse, drei Monate sind enger. -/
+example : nachweisEinJahr ⟨2026, 3, 15⟩ ⟨2026, 9, 1⟩ = some true ∧
+    nachweisDreiMonate ⟨2026, 3, 15⟩ ⟨2026, 9, 1⟩ = some false := by decide
+
+/-- Ergebnis der Kenntnis-Frage nach § 11 Abs 2 lit e. `none` heißt offen: der Zertifikats-Nachweis ist nur ein Beispiel. -/
+def kenntnisArzt (zertifikatTage : Nat) : Option Bool :=
+  if 14 ≤ zertifikatTage then some true else none
+
+/-- Grenze der Ausbildungsdauer: zwei Wochen (14 Tage) genügen, 13 Tage belegen die Kenntnis nicht im Modell. -/
+theorem kenntnisArzt_grenze : kenntnisArzt 14 = some true ∧ kenntnisArzt 13 = none := by decide
+
+/-- § 11 Abs 2 lit g NÖ HKG: „gelten als“ fachlich qualifiziert bei 16 Stunden Erste Hilfe und 40 Stunden Sanitätsgrundkurs. -/
+def ersteHilfeQualifiziert (ersteHilfeStunden sanitaetStunden : Nat) : Option Bool :=
+  if 16 ≤ ersteHilfeStunden && 40 ≤ sanitaetStunden then some true else none
+
+/-- Grenzen der Kursdauer: genau 16 und 40 Stunden genügen, eine Stunde weniger nicht im Modell. -/
+theorem ersteHilfe_grenze :
+    ersteHilfeQualifiziert 16 40 = some true ∧
+    ersteHilfeQualifiziert 15 40 = none ∧
+    ersteHilfeQualifiziert 16 39 = none := by decide
+
+/-- Ergebnis der Zurücknahme nach § 23 NÖ HKG. `nichtGeboten` heißt: der Text verlangt keine Zurücknahme. -/
+inductive Zuruecknahme where
+  | pflicht
+  | kann
+  | nichtGeboten
+  deriving DecidableEq, Repr
+
+/-- § 23 Abs 1 und 2 NÖ HKG. Eingaben sind Tatsachen: Wegfall einer Voraussetzung, fortdauernder Mangel,
+schwerer Mangel nach fruchtloser Aufforderung. -/
+def zuruecknahme (wegfall fortdauernderMangel schwererMangelNichtBehoben : Bool) : Zuruecknahme :=
+  if wegfall || fortdauernderMangel then .pflicht
+  else if schwererMangelNichtBehoben then .kann
+  else .nichtGeboten
+
+/-- Ohne Wegfall und ohne fortdauernden Mangel gibt es keine Pflicht zur Zurücknahme (§ 23 Abs 1). -/
+theorem zuruecknahme_nie_pflicht_ohne_grund : ∀ x : Bool, zuruecknahme false false x ≠ .pflicht := by decide
+
+/-- Beispiel: der schwere Mangel allein gibt die Befugnis, nicht die Pflicht. -/
+example : zuruecknahme false false true = .kann := by decide
+
+/-- § 26 Abs 2 NÖ HKG: Geldstrafe bis 2.200 Euro (in Cent), Arrest bis einen Monat bei Uneinbringlichkeit.
+`none` für Taten vor dem 1. Januar 2015 (frühere Fassung nicht gelesen). -/
+def strafrahmen (tat : Datum) : Option Nat :=
+  if Datum.le geltungsbeginnStrafe tat then some 220000 else none
+
+/-- Vor 2015 ist der Strafrahmen im Modell nicht angegeben. -/
+theorem strafrahmen_vor_2015 : strafrahmen ⟨2014, 12, 31⟩ = none := by decide
+
+/-- Beispiel: Tat am 1. Januar 2015. -/
+example : strafrahmen ⟨2015, 1, 1⟩ = some 220000 := by decide
+
+end AustrianLawLean.NoeHKG.Heilvorkommen
