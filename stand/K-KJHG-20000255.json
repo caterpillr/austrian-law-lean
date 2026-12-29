@@ -30,7 +30,138 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-22",
       "dateien": [
-        "AustrianLawLean/KKJHG/JungeErwachsene.lean"
+        "AustrianLawLean/KKJHG/JungeErwachsene.lean",
+        "AustrianLawLean/KKJHG/Pflege.lean"
+      ]
+    },
+    {
+      "kurz": "K-KJHG",
+      "gesetzesnummer": "20000255",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "LKT40008910",
+      "hash": "sha256:43a2f0ca7ee1231b593f591edd39f050601705bd79aaa0c5046162046a7984bd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KKJHG/Pflege.lean"
+      ]
+    },
+    {
+      "kurz": "K-KJHG",
+      "gesetzesnummer": "20000255",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "LKT40008913",
+      "hash": "sha256:76dd6f4b2e514b2bc34b4d30673cfcd99571f03582fc8ca15ae153a861f5f238",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KKJHG/Pflege.lean"
+      ]
+    },
+    {
+      "kurz": "K-KJHG",
+      "gesetzesnummer": "20000255",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "LKT40008914",
+      "hash": "sha256:ca504f4bec11b13dbf333f9d367613a1c329bd8974dd279a763da2f1dc150ded",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KKJHG/Pflege.lean"
+      ]
+    },
+    {
+      "kurz": "K-KJHG",
+      "gesetzesnummer": "20000255",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "LKT40008915",
+      "hash": "sha256:1e471f174695495bebcd77c82f2a38ba44081854c1a3bb0efaeb704831597eff",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KKJHG/Pflege.lean"
+      ]
+    },
+    {
+      "kurz": "K-KJHG",
+      "gesetzesnummer": "20000255",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "LKT40008922",
+      "hash": "sha256:a6ed3f780c90d0276a367a61ef88e9220c472c4473b5ab1dc2af83423c8d6069",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KKJHG/Einrichtungen.lean"
+      ]
+    },
+    {
+      "kurz": "K-KJHG",
+      "gesetzesnummer": "20000255",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "LKT40011306",
+      "hash": "sha256:ebb6499b674cca34ac00bd36afec5b20b747125e3579a87695268b365861a98b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KKJHG/Einrichtungen.lean"
+      ],
+      "historisch": [
+        "LKT40008924"
+      ]
+    },
+    {
+      "kurz": "K-KJHG",
+      "gesetzesnummer": "20000255",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "66",
+      "dokumentnummer": "LKT40020413",
+      "hash": "sha256:ef2f2f7136c31a14c8dc65fa06a9e1036d83f6974d56c964b693be900aff4e89",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KKJHG/Strafen.lean"
+      ],
+      "historisch": [
+        "LKT40011307",
+        "LKT40008952"
+      ]
+    },
+    {
+      "kurz": "K-KJHG",
+      "gesetzesnummer": "20000255",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "69",
+      "dokumentnummer": "LKT40008955",
+      "hash": "sha256:0b6c0128650994ea2318553982f998d7041d9f15106af59356a8540ef3fb987b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KKJHG/Einrichtungen.lean",
+        "AustrianLawLean/KKJHG/Pflege.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "K-KJHG §27",
+      "gericht": "Lvwg",
+      "dateien": [
+        "AustrianLawLean/KKJHG/Pflege.lean"
       ]
     }
   ]

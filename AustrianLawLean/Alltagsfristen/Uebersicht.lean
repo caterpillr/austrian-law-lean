@@ -190,6 +190,8 @@ import AustrianLawLean.BgldHKV.Ueberpruefung
 import AustrianLawLean.FeZG.Zuschuss
 import AustrianLawLean.SbgGVBG.Zulagen
 import AustrianLawLean.VbgStrG.Pflichten
+import AustrianLawLean.KKJHG.Pflege
+import AustrianLawLean.KKJHG.Einrichtungen
 
 /-!
 # Fristen im Alltag: die Zeilen der Übersichtsseite
@@ -248,7 +250,7 @@ Gelesen am 25. Dezember 2026 (RIS Justiz).
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Zeilen der Übersichtsseite Fristen im Alltag | `dauer_passt_sbg_tageseltern`, `dauer_passt_jagd_widerspruch`, `dauer_passt_jagd_kaution`, `dauer_passt_stmk_wohnbelege`, `sbg_kinderschutzkonzept_bestand`, `dauer_passt_vertragsbedienstete_laender`, `frei_passt_vertragsbedienstete_laender`, `dauer_passt_vbgBauschaden`, `dauer_passt_verwaltung`, `dauer_passt_gericht`, `dauer_passt_neue`, `frei_passt_verwaltung`, `frei_passt_gericht`, `frei_passt_privatrecht`, `grenze_neue_zeilen`, `grenze_privatrecht`, `dauer_passt_firma`, `dauer_passt_elternschaft`, `dauer_passt_familienbeihilfe`, `wirkt_karenz_ablehnung`, `frei_passt_elternschaft`, `frei_passt_firma`, `jahresabschluss_covid_tabelle`, `jahresabschluss_covid_dauer`, `dauer_passt_behoerde_gericht`, `dauer_passt_versicherung`, `dauer_passt_wohnen`, `dauer_passt_arbeit_familie`, `dauer_passt_hinterbliebene`, `frei_passt_nachhol_behoerde`, `frei_passt_nachhol_privat`, `beispiel_voranmeldung`, `arbeitszeit_hinweise`, `wirkt_grundverkehr`, `frei_passt_grundverkehr`, `dauer_passt_schulwiderspruch`, `dauer_passt_schugbkvWiderspruch`, `dauer_passt_schugbkvFernbleiben`, `wirkt_theoriepruefung`, `wirkt_code111Anrechnung`, `wirkt_pruefungsabsage`, `dauer_passt_spital_tirol`, `dauer_passt_spital_zinsen`, `dauer_passt_wahl`, `wirkt_verlustbestaetigung`, `wirkt_auslandsfuehrerschein`, `wirkt_einreise`, `wirkt_internationaler_fuehrerschein`, `sozialversicherung_klage`, `dauer_passt_zivildienst_wetten_zufahrt`, `dauer_passt_stmk_bgld`, `dauer_passt_jagdschutz_gemeindegut`, `dauer_passt_strassenrecht`, `dauer_passt_sozialversicherung`, `dauer_passt_stmk_gemeindedienst`, `dauer_passt_karenz_kinderzulage`, `dauer_passt_karenz_spaeter_klima_zuschuss`, `beispiel_arbeitslosKind`, `beispiel_wohnsitz`
+-- Modultabelle: Zeilen der Übersichtsseite Fristen im Alltag | `dauer_passt_ktn_pflege_lager`, `dauer_passt_sbg_tageseltern`, `dauer_passt_jagd_widerspruch`, `dauer_passt_jagd_kaution`, `dauer_passt_stmk_wohnbelege`, `sbg_kinderschutzkonzept_bestand`, `dauer_passt_vertragsbedienstete_laender`, `frei_passt_vertragsbedienstete_laender`, `dauer_passt_vbgBauschaden`, `dauer_passt_verwaltung`, `dauer_passt_gericht`, `dauer_passt_neue`, `frei_passt_verwaltung`, `frei_passt_gericht`, `frei_passt_privatrecht`, `grenze_neue_zeilen`, `grenze_privatrecht`, `dauer_passt_firma`, `dauer_passt_elternschaft`, `dauer_passt_familienbeihilfe`, `wirkt_karenz_ablehnung`, `frei_passt_elternschaft`, `frei_passt_firma`, `jahresabschluss_covid_tabelle`, `jahresabschluss_covid_dauer`, `dauer_passt_behoerde_gericht`, `dauer_passt_versicherung`, `dauer_passt_wohnen`, `dauer_passt_arbeit_familie`, `dauer_passt_hinterbliebene`, `frei_passt_nachhol_behoerde`, `frei_passt_nachhol_privat`, `beispiel_voranmeldung`, `arbeitszeit_hinweise`, `wirkt_grundverkehr`, `frei_passt_grundverkehr`, `dauer_passt_schulwiderspruch`, `dauer_passt_schugbkvWiderspruch`, `dauer_passt_schugbkvFernbleiben`, `wirkt_theoriepruefung`, `wirkt_code111Anrechnung`, `wirkt_pruefungsabsage`, `dauer_passt_spital_tirol`, `dauer_passt_spital_zinsen`, `dauer_passt_wahl`, `wirkt_verlustbestaetigung`, `wirkt_auslandsfuehrerschein`, `wirkt_einreise`, `wirkt_internationaler_fuehrerschein`, `sozialversicherung_klage`, `dauer_passt_zivildienst_wetten_zufahrt`, `dauer_passt_stmk_bgld`, `dauer_passt_jagdschutz_gemeindegut`, `dauer_passt_strassenrecht`, `dauer_passt_sozialversicherung`, `dauer_passt_stmk_gemeindedienst`, `dauer_passt_karenz_kinderzulage`, `dauer_passt_karenz_spaeter_klima_zuschuss`, `beispiel_arbeitslosKind`, `beispiel_wohnsitz`
 
 namespace AustrianLawLean.Alltagsfristen.Uebersicht
 
@@ -475,6 +477,8 @@ inductive Zeile
   | studMeldung
   | studAusland
   | sbgTageselternBeginn
+  | ktnPflegekindAntrag
+  | ktnFerienlagerAnzeige
   | pflichtteil
   | scheidungVerschulden
   | anfechtungIrrtum
@@ -530,6 +534,8 @@ def Dauer.zahl : Dauer → Nat
 
 /-- Die Dauer der Zeile (bei zwei Fristen die erste). -/
 def dauer : Zeile → Dauer
+  | .ktnPflegekindAntrag => .tage 8
+  | .ktnFerienlagerAnzeige => .wochen 8
   | .bescheidbeschwerde => .wochen 4
   | .polizeibeschwerde => .wochen 6
   | .einspruchStrafverfuegung => .wochen 2
@@ -1006,9 +1012,13 @@ inductive Beginn
   | faelligkeitBeitraege
   | zahlungBeitraege
   | erteilungGenehmigung
+  | uebernahmeKind
+  | rueckwaertsBetriebsbeginn
   deriving DecidableEq, Repr
 
 def beginn : Zeile → Beginn
+  | .ktnPflegekindAntrag => .uebernahmeKind
+  | .ktnFerienlagerAnzeige => .rueckwaertsBetriebsbeginn
   | .campVerzeichnisSbg => .verlangenBehoerde
   | .campWohnmobilSbg => .vollstaendigeAnzeigeCamping
   | .campAltbestandSbg | .campMobilheimAnteilSbg => .novelle2022Camping
@@ -1260,6 +1270,7 @@ inductive Frei
   deriving DecidableEq, Repr
 
 def frei : Zeile → Frei
+  | .ktnPflegekindAntrag | .ktnFerienlagerAnzeige => .offen
   | .sbgTageselternBeginn => .offen
   | .landpachtVerlaengerung | .landpachtNachKuendigung | .noeFruehkarenz => .offen
   | .stmkDienstantritt | .stmkDienstpruefung => .offen
@@ -2893,6 +2904,14 @@ theorem dauer_passt_kjht_massnahme :
 theorem friedhofsgebuehr_hinweis :
     VbgBestG.Gebuehren.faellig ⟨2027, 3, 1⟩ = some (.am (⟨2027, 4, 1⟩ : Datum).toTag) := by
   decide +kernel
+
+/-- §§ 29 Abs 2 und 38 Abs 3 K-KJHG: Die Zeilen zum Pflegekind und zum Ferienlager rechnen wie die Fachfunktionen. -/
+theorem dauer_passt_ktn_pflege_lager :
+    KKJHG.Pflege.antragRechtzeitig ⟨2027, 1, 4⟩ ((dauer .ktnPflegekindAntrag).ab ⟨2027, 1, 4⟩) .ja = some .ja ∧
+    KKJHG.Pflege.antragRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 1, 13⟩ .ja = some .nein ∧
+    (dauer .ktnFerienlagerAnzeige).ab ⟨2027, 5, 21⟩ = ⟨2027, 7, 16⟩ ∧
+    KKJHG.Einrichtungen.anzeigeRechtzeitig ⟨2027, 7, 16⟩ ⟨2027, 5, 21⟩ = some .ja ∧
+    KKJHG.Einrichtungen.anzeigeRechtzeitig ⟨2027, 7, 16⟩ ⟨2027, 5, 22⟩ = some .nein := by decide +kernel
 
 /-- Mitteilung über das Arbeitslosengeld, zugestellt am 10. Dezember 2026: Bis 10. März 2027 kann ein Bescheid verlangt werden. -/
 theorem beispiel_arbeitslosKind :
