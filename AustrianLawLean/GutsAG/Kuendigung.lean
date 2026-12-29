@@ -1,0 +1,130 @@
+import AustrianLawLean.Grundlagen.Datum
+
+/-!
+# Gutsangestelltengesetz: Kündigungsfristen, Kündigung nach fünf Jahren, Freizeit (§ 17 Abs 2 bis 4, § 18, § 20 Abs 1)
+
+Keine Rechtsauskunft. Siehe README.
+
+Fassung: RIS, Gutsangestelltengesetz (Gesetzesnummer `10008073`), Stand 29. Dezember 2026, abgerufen am 28. Dezember 2026.
+Dokumentnummern: § 17 `NOR40198612` (seit 1. 1. 2018; § 42 Abs 15: anzuwenden auf Beendigungen, die nach dem 31. 12. 2017
+ausgesprochen werden; die Vorfassung `NOR12092520` vom 1. 1. 1994 bis 31. 12. 2017 ist nicht gelesen), § 18 `NOR12092521`
+(seit 1. 11. 1923), § 20 `NOR40210103` (seit 23. 12. 2018; die Vorfassung bis 22. 12. 2018 ist nicht gelesen).
+
+Zitate (Wortlaut der Fassung):
+* **§ 17 Abs 2 Satz 1 und 2:** „Mangels einer für den Dienstnehmer günstigeren Vereinbarung kann der Dienstgeber das Dienstverhältnis mit
+  Ablauf eines jeden Kalendervierteljahres durch vorgängige Kündigung lösen. Die Kündigungsfrist beträgt sechs Wochen und erhöht sich
+  nach dem vollendeten zweiten Dienstjahr auf zwei Monate, nach dem vollendeten fünfundzwanzigsten Dienstjahr auf fünf Monate.“
+* **§ 17 Abs 4 Satz 1 und 2:** „kann der Dienstnehmer das Dienstverhältnis mit dem letzten Tage eines Kalendermonats unter Einhaltung einer
+  einmonatigen Kündigungsfrist lösen. Diese Kündigungsfrist kann durch Vereinbarung bis zu einem halben Jahr ausgedehnt werden“
+* **§ 18:** „Ein für die Lebenszeit einer Person oder für länger als fünf Jahre vereinbartes Dienstverhältnis kann von dem Dienstnehmer
+  nach Ablauf von fünf Jahren unter Einhaltung einer Kündigungsfrist von sechs Monaten gekündigt werden.“
+
+Die Dauer des Dienstverhältnisses ist in vollen Monaten eingegeben (24 Monate sind das zweite Dienstjahr, 60 das fünfte usw.). Die
+Länge der Frist ist gerechnet; ihr Ende (Kalendervierteljahr, Monatsende) ist nicht gerechnet: Das gehört zur Datumsrechnung, die hier
+nicht eingegeben wird.
+
+## Rechtsprechung
+
+Abfrage im RIS (28. 12. 2026, Textliste der Rechtssätze zum Gutsangestelltengesetz): kein Rechtssatz zu § 17 Abs 2 bis 4, § 18 oder § 20. Die Lesarten sind eigene Lesarten.
+
+## Geltungsbeginn
+
+§ 17 Abs 1 (die Einleitung, auf die sich Abs 2 bis 5 beziehen) ist in der Fassung vom 1. 1. 2018 gültig für Beendigungen, die nach dem
+31. 12. 2017 ausgesprochen werden. `dienstgeberFrist` gibt für eine Kündigung davor `none`.
+
+## Nicht modelliert
+
+* § 17 Abs 2 Satz 1 (Ende zum Kalendervierteljahr) und Abs 4 (Ende zum letzten Tag eines Kalendermonats): Datumsrechnung, siehe oben.
+* § 17 Abs 3 (Vereinbarung über das Ende am 15. oder am letzten Tag des Monats; keine kürzere Dienstgeberfrist als das Gesetz vorsieht):
+  Der Vergleich zweier Fristen mit verschiedenen Einheiten (Wochen gegen Monate) ist nicht festgelegt.
+* § 17 Abs 4 zweiter Satz (Frist des Dienstgebers nicht kürzer als die des Dienstnehmers): derselbe Vergleich.
+* § 17 Abs 5 (befristetes Dienstverhältnis zur Deckung eines vorübergehenden Bedarfs, erster Monat, eine Woche): nicht modelliert; die
+  Voraussetzung „vorübergehender Bedarf“ ist eine Wertung.
+* § 16 Abs 2 (Dienstverhältnis auf Probe, höchstens ein Monat): ein Rechtssatz des VwGH (2000/08/0180) beschreibt den Probedienst, die Regel selbst ist nicht modelliert.
+* § 19 (Kündigung nur schriftlich, sonst unwirksam): Formvorschrift, die beim Einzelfall zu prüfen ist.
+* § 20 Abs 2 (kein Anspruch auf Freizeit, wenn eine Pension mit Bescheinigung besteht) und Abs 3 (Kollektivvertrag): nicht geprüft.
+* § 21 (Dienstwohnung bis zum Ende der Frist) und § 23 (Tod des Dienstnehmers, Räumungsfristen): Wohnung als Entgelt, nicht gerechnet.
+* § 22 (Abfertigung): siehe `GutsAG/Abfertigung.lean`.
+
+## Befunde
+
+* **Die Dauer der Dienstgeberfrist steigt bei vollendeten Dienstjahren, also bei vollen Monaten (`dienstgeberFrist`):** 23 Monate
+  sind sechs Wochen, 24 Monate zwei Monate. 59 Monate zwei Monate, 60 drei. Für die Länge gilt ‚vollendet‘: ein halbes Dienstjahr
+  verlängert nichts.
+* **Der Dienstnehmer hat eine eigene Frist, die nur verlängert werden kann (`dienstnehmerVereinbarungZulaessig`):** Ein Monat ist die
+  gesetzliche Frist; die Vereinbarung darf bis zu sechs Monate ausdehnen, nicht darüber, und nicht unter einen Monat.
+* **Kündigung nach fünf Jahren nur bei Lebenszeit oder längerer Vereinbarung (`fuenfJahresRecht`):** Ein Vertrag von genau fünf Jahren
+  gehört nicht dazu; `none` bedeutet, dass dieser Paragraph hier kein Recht gibt, nicht „nein“ für eine Kündigung nach anderen Regeln.
+* **Die Freizeit ist ein Fünftel, aufgerundet auf die Minute (`freizeitMinuten`):** Bei einer Woche von 40 Stunden (2400 Minuten) sind es
+  480 Minuten, bei 2401 Minuten 481.
+-/
+
+-- Modultabelle: § 17 Abs 2, 4, § 18, § 20 Abs 1 GutsAG | `dienstgeberFrist`, `dienstnehmerVereinbarungZulaessig`, `fuenfJahresRecht`, `freizeitMinuten`
+
+namespace AustrianLawLean.GutsAG.Kuendigung
+
+open AustrianLawLean.Grundlagen (Datum)
+
+/-- Eine Kündigungsfrist, in Wochen oder in Monaten. -/
+inductive Frist where
+  /-- Eine Anzahl von Wochen. -/
+  | wochen (n : Nat)
+  /-- Eine Anzahl von Monaten. -/
+  | monate (n : Nat)
+  deriving DecidableEq, Repr
+
+/-- Kündigungsfrist des Dienstgebers (§ 17 Abs 2 Satz 2) nach den vollendeten Monaten des Dienstverhältnisses: sechs Wochen,
+ab 24 Monaten zwei, ab 60 drei, ab 180 vier, ab 300 fünf Monate. `none` für Kündigungen, die vor dem 1. 1. 2018 ausgesprochen
+werden (§ 42 Abs 15). -/
+def dienstgeberFrist (stichtag : Datum) (dauerMonate : Nat) : Option Frist :=
+  if Datum.le stichtag ⟨2017, 12, 31⟩ = true then none
+  else if 300 ≤ dauerMonate then some (.monate 5)
+  else if 180 ≤ dauerMonate then some (.monate 4)
+  else if 60 ≤ dauerMonate then some (.monate 3)
+  else if 24 ≤ dauerMonate then some (.monate 2)
+  else some (.wochen 6)
+
+/-- Vereinbarte Kündigungsfrist des Dienstnehmers (§ 17 Abs 4 Satz 2): zulässig sind ein bis sechs Monate (ein halbes Jahr).
+Kürzer als ein Monat ist nicht günstiger als die gesetzliche Frist und daher nicht zulässig; länger als ein halbes Jahr auch nicht. -/
+def dienstnehmerVereinbarungZulaessig (monate : Nat) : Bool :=
+  decide (1 ≤ monate) && decide (monate ≤ 6)
+
+/-- Kündigung des Dienstnehmers nach Ablauf von fünf Jahren (§ 18): nur bei einem Vertrag für die Lebenszeit oder für länger als fünf
+Jahre (`lebenszeitOderLaenger`, Pflichtfeld) und erst, wenn mindestens 60 Monate verstrichen sind (`bisherMonate`); dann sechs Monate
+Frist. `none` heißt: dieser Paragraph gibt hier kein Recht. -/
+def fuenfJahresRecht (lebenszeitOderLaenger : Bool) (bisherMonate : Nat) : Option Frist :=
+  if lebenszeitOderLaenger && decide (60 ≤ bisherMonate) then some (.monate 6) else none
+
+/-- Freizeit während der Kündigungsfrist bei Kündigung durch den Dienstgeber (§ 20 Abs 1): ein Fünftel der regelmäßigen
+wöchentlichen Arbeitszeit, in Minuten, auf die nächste ganze Minute aufgerundet. -/
+def freizeitMinuten (wochenMinuten : Nat) : Nat :=
+  (wochenMinuten + 4) / 5
+
+/-! ## Beispiele an den Grenzen -/
+
+example : dienstgeberFrist ⟨2024, 5, 1⟩ 23 = some (.wochen 6) := by decide
+example : dienstgeberFrist ⟨2024, 5, 1⟩ 24 = some (.monate 2) := by decide
+example : dienstgeberFrist ⟨2024, 5, 1⟩ 59 = some (.monate 2) := by decide
+example : dienstgeberFrist ⟨2024, 5, 1⟩ 60 = some (.monate 3) := by decide
+example : dienstgeberFrist ⟨2024, 5, 1⟩ 300 = some (.monate 5) := by decide
+/-- Kündigung am 31. 12. 2017 ist nach der Vorfassung zu beurteilen (`none`). -/
+example : dienstgeberFrist ⟨2017, 12, 31⟩ 24 = none := by decide
+
+example : dienstnehmerVereinbarungZulaessig 0 = false := by decide
+example : dienstnehmerVereinbarungZulaessig 1 = true := by decide
+example : dienstnehmerVereinbarungZulaessig 6 = true := by decide
+example : dienstnehmerVereinbarungZulaessig 7 = false := by decide
+
+example : fuenfJahresRecht true 59 = none := by decide
+example : fuenfJahresRecht true 60 = some (.monate 6) := by decide
+example : fuenfJahresRecht false 120 = none := by decide
+
+example : freizeitMinuten 2400 = 480 := by decide
+example : freizeitMinuten 2401 = 481 := by decide
+
+/-- Die Freizeit ist mindestens ein Fünftel der Wochenarbeitszeit und höchstens eine Minute mehr. -/
+theorem gutsangestellte_freizeit_fuenftel (m : Nat) : m ≤ 5 * freizeitMinuten m ∧ 5 * freizeitMinuten m < m + 5 := by
+  unfold freizeitMinuten
+  omega
+
+end AustrianLawLean.GutsAG.Kuendigung
