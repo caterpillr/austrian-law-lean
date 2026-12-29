@@ -1,0 +1,18 @@
+digraph "Lebensgefährten: Eintritt" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Lebensgefährten: Eintritt"; labelloc=t; fontname="Helvetica";
+  "drei" [label="Haben Sie mindestens\ndrei Jahre in der\nWohnung zusammengelebt,\noder sind Sie gemeinsam\neingezogen?", URL="docs/AustrianLawLean/MRG/Eintritt.html#AustrianLawLean.MRG.Eintritt.istLebensgefaehrte", tooltip="Haben Sie mindestens drei Jahre in der Wohnung zusammengelebt, oder sind Sie gemeinsam eingezogen?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40080536/NOR40080536.html", fillcolor="#dbe9f7"];
+  "wirt" [label="Haben Sie wie ein\nEhepaar zusammen\ngewirtschaftet\n(Alltagskosten\ngemeinsam)?", URL="docs/AustrianLawLean/MRG/Eintritt.html#AustrianLawLean.MRG.Eintritt.istLebensgefaehrte", tooltip="Haben Sie wie ein Ehepaar zusammen gewirtschaftet (Alltagskosten gemeinsam)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40080536/NOR40080536.html", fillcolor="#f2f2f2"];
+  "verz" [label="Haben Sie dem Vermieter\nbinnen 14 Tagen gesagt\noder geschrieben, dass\nSie nicht bleiben?", URL="docs/AustrianLawLean/MRG/Eintritt.html#AustrianLawLean.MRG.Eintritt.ablehnung_verhindert_eintritt", tooltip="Haben Sie dem Vermieter binnen 14 Tagen gesagt oder geschrieben, dass Sie nicht bleiben?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40080536/NOR40080536.html", fillcolor="#f2f2f2"];
+  "t-kreis" [label="Sie treten nicht ein.\nTritt niemand sonst ein,\ngeht der Vertrag an die\nErben; der Vermieter\nkann über das Gericht\nkündigen. Nichts\nunterschreiben. Wollen\nSie nicht bleiben:\ntrotzdem binnen 14 Tagen\nablehnen.", URL="docs/AustrianLawLean/MRG/Eintritt.html#AustrianLawLean.MRG.Eintritt.eintrittsberechtigt", tooltip="Sie treten nicht ein. Tritt niemand sonst ein, geht der Vertrag an die Erben; der Vermieter kann über das Gericht kündigen. Nichts unterschreiben. Wollen Sie nicht bleiben: trotzdem binnen 14 Tagen ablehnen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40080536/NOR40080536.html", fillcolor="#d0d0d0", peripheries=2];
+  "t-verz" [label="Sie treten nicht ein:\nSie haben rechtzeitig\nabgelehnt. Heben Sie den\nNachweis auf.", URL="docs/AustrianLawLean/MRG/Eintritt.html#AustrianLawLean.MRG.Eintritt.ablehnung_verhindert_eintritt", tooltip="Sie treten nicht ein: Sie haben rechtzeitig abgelehnt. Heben Sie den Nachweis auf.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40080536/NOR40080536.html", fillcolor="#d0d0d0", peripheries=2];
+  "t-eintritt" [label="Offen: Passt das so,\nsind Sie von selbst\nMieter und haften für\nMiete und Schulden aus\ndem Vertrag (mehrere:\njede Person für alles).\nNicht bleiben: binnen 14\nTagen ab dem Tod dem\nVermieter sagen, auch\nwenn Sie spät davon\nerfahren. Am besten\nschriftlich mit\nNachweis.", URL="docs/AustrianLawLean/MRG/Eintritt.html#AustrianLawLean.MRG.Eintritt.verzichtFristEnde", tooltip="Offen: Passt das so, sind Sie von selbst Mieter und haften für Miete und Schulden aus dem Vertrag (mehrere: jede Person für alles). Nicht bleiben: binnen 14 Tagen ab dem Tod dem Vermieter sagen, auch wenn Sie spät davon erfahren. Am besten schriftlich mit Nachweis.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40080536/NOR40080536.html", fillcolor="#d0d0d0", peripheries=2];
+  "drei" -> "t-kreis" [label="sicher nein"];
+  "drei" -> "wirt" [label="ja oder\nweiß nicht"];
+  "wirt" -> "t-kreis" [label="sicher nein"];
+  "wirt" -> "verz" [label="ja oder\nweiß nicht"];
+  "verz" -> "t-verz" [label="ja"];
+  "verz" -> "t-eintritt" [label="nein oder\nweiß nicht"];
+}

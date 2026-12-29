@@ -4469,7 +4469,11 @@ import AustrianLawLean.MRG.DiagrammAbloese
 import AustrianLawLean.MRG.DiagrammBefristung
 import AustrianLawLean.MRG.DiagrammKuendigung
 import AustrianLawLean.MRG.DiagrammMiethoehe
+import AustrianLawLean.MRG.DiagrammNachfolge
+import AustrianLawLean.MRG.DiagrammSchimmel
+import AustrianLawLean.MRG.DiagrammUmbau
 import AustrianLawLean.MRG.Eintritt
+import AustrianLawLean.MRG.Erhaltung
 import AustrianLawLean.MRG.ExekutionPfandrecht
 import AustrianLawLean.MRG.Gemeinschaftsanlagen
 import AustrianLawLean.MRG.Gesetzeskopf
