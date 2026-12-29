@@ -212,6 +212,7 @@ SOLL = [
     ("sterilisation", "§ 90 StGB", "NOR40281263", "StGB/Gefaehrdung", "8ac8655f66"),
     ("mitversicherungEnde", "§ 123 ASVG", "NOR40275019", "ASVG/Kindeseigenschaft", "d1b4907706"),
     ("waisenpensionEnde", "§ 252 ASVG", "NOR40264354", "ASVG/Kindeseigenschaft", "65f4450b9d"),
+    ("wartezeitSechsMonate", "§ 236 ASVG", "NOR40228013", "ASVG/WartezeitPension236", "4eaac44085"),
     ("fahrpruefer", "§ 34b Führerscheingesetz", "NOR40277416", "FSG/Fahrpruefer34", "1d29ea0e2e"),
     ("mediator", "§ 9 Zivilrechts-Mediations-Gesetz", "NOR40041414", "ZivMediatG/Eintragung", "489a5f5077"),
     ("verjaehrung", "§ 58 StGB", "NOR40234378", "StGB/Verjaehrungsablauf", "36ba94fef9"),
@@ -222,19 +223,25 @@ SOLL = [
     ("schulbeihilfe", "§ 2 Schülerbeihilfengesetz", "NOR40153546", "SchBG/Anspruch", "4c5315e148"),
     ("jungfamilieTirol", "§ 2 Tiroler Wohnbauförderungsgesetz", "LTI40051020", "TirWFG/Gleichstellung", "feedf8cf65"),
     ("jungfamilieStmk", "§ 2 Steiermärkisches Wohnbauförderungsgesetz", "LST40034350", "StmkWFG/Beguenstigte", "868076e84a"),
+    ("witwenpensionBefristung", "§ 258 ASVG", "NOR40264355", "ASVG/Witwenpension258", "1173f52c79"),
     ("jungfamilieWien", "§ 2 Wiener Wohnbauförderungsgesetz", "LWI40017738", "WWFSG/Grundbegriffe", "082c156cba"),
     ("arbeitslos39", "§ 18 Arbeitslosenversicherungsgesetz", "NOR40262564", "AlVG/Arbeitslosengeld", "0ee3a17300"),
     ("ivfFrau", "§ 4 IVF-Fonds-Gesetz", "NOR40235176", "IVFFondsG/Anspruch", "53801099bf"),
     ("ooeKarenzPflegeKind", "§ 49 Oö. LVBG", "LOO40011662", "OoeLVBG/KarenzurlaubPflege", "9b5ecb917e"),
+    ("pensionNachkaufAb40", "§ 227 ASVG", "NOR40124981", "ASVG/Ersatzzeiten227", "a291d8302f"),
     ("eizellenDritter", "§ 3 Fortpflanzungsmedizingesetz", "NOR40168491", "FMedG/Zulaessigkeit", "aa15d7ead1"),
     ("wehrpflichtEnde", "§ 10 Wehrgesetz", "NOR40218180", "WG/Wehrpflicht", "adf52181af"),
     ("arbeitslos52", "§ 18 Arbeitslosenversicherungsgesetz", "NOR40262564", "AlVG/Arbeitslosengeld", "da04f9a724"),
     ("nachtarbeitUntersuchung", "§ 12b Arbeitszeitgesetz", "NOR40034220", "AZG/Nachtarbeit12a", "414af3c5de"),
     ("ivfPartner", "§ 4 IVF-Fonds-Gesetz", "NOR40235176", "IVFFondsG/Anspruch", "2f1e188008"),
+    ("haertefallInvaliditaet", "§ 255 ASVG", "NOR40178781", "ASVG/Invaliditaet255", "34ba3454bb"),
+    ("schwerarbeitFeststellung", "§ 247 ASVG", "NOR40196110", "ASVG/Bemessungsgrundlage242", "0e3e3823cf"),
+    ("wartezeitSteigt", "§ 236 ASVG", "NOR40228013", "ASVG/WartezeitPension236", "0686ab85b3"),
     ("schwerarbeit", "§ 4 Pensionsgesetz (APG)", "NOR40269794", "APG/Pension", "71c932e16b"),
     ("regelpensionFrauen", "§ 16 Abs 6 APG", "NOR40274909", "APG/Pension", "a3777a047d"),
     ("abfertigungSelbstkuendigung", "§ 56 Oö. Landes-Vertragsbedienstetengesetz + § 70 Salzburger Landes-Vertragsbedienstetengesetz", "LOO40015984 LSB40024180", "OoeLVBG/Abfertigung SbgLVBG/Abfertigung", "7df68e570e"),
     ("witweUnfallrente", "§ 215 ASVG", "NOR40154301", "ASVG/HinterbliebeneUnfall214", "027eb787d6"),
+    ("taetigkeitsschutz", "§ 255 ASVG", "NOR40178781", "ASVG/Invaliditaet255", "b5ae2c5f79"),
     ("korridor", "§ 38 Pensionsgesetz (APG)", "NOR40269795", "APG/Pension", "2c99290fc6"),
     ("regelpensionMaenner", "§ 253 ASVG", "NOR40043193", "APG/Pension", "320243bcbd"),
     ("witwerUnfallrente", "§ 215 ASVG", "NOR40154301", "ASVG/HinterbliebeneUnfall214", "bd5eca0457"),
@@ -251,7 +258,7 @@ ZAHLEN = "13 drei 12 vier 207 16 18 18 212 16 0 250 9 31 18 21 18 170 24 27 18 2
 
 # Prüfsumme der Seite ohne die Tabellen der Abschnitte: Einleitung, Sprungleiste, Überschriften, Ländertabelle, Hinweise,
 # Verweise. Wer sie ändert, trägt den neuen Wert ein.
-REST = "e4783c83c4d27d15"
+REST = "ed01d381bd31b1df"
 
 # Die Abschnitte der Seite: Kennung im Modul, Überschrift, Text in der Sprungleiste, Anker
 ABSCHNITTE = [("bis13", "Bis 13 Jahre", "Bis 13", "bis-13-jahre"), ("mit14", "14 Jahre", "14", "14-jahre"),

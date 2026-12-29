@@ -6,7 +6,7 @@ Aufruf (aus dem Repo-Wurzelverzeichnis):
     python3 tools/integrieren.py paket/AP06.json [AustrianLawLean/Fragen/Nachbarn.lean …]
 
 Subagenten, die parallel an verschiedenen Paketen arbeiten, ändern nur ihre eigenen neuen Dateien
-und beschreiben alles Gemeinsame in einer Übergabedatei `paket/APnn.json` (Format in `PAKET.md`).
+und beschreiben alles Gemeinsame in einer Übergabedatei `paket/APnn.json` (Format unten, „Format der Übergabedatei“).
 Dieses Skript übernimmt daraus:
 
 * `normen` und `judikatur` in den Stand `stand/` (doppelte Einträge werden zusammengeführt; `tools/stand_daten.py`),
@@ -39,6 +39,39 @@ danach `python3 tools/module_erzeugen.py`).
         # site/module-text.md, uebergaben/ entfernt. Dann AustrianLawLean.lean und site/module.md erzeugen, `git add`.
 
 Das Einpflegen ist idempotent und von der Reihenfolge der Pakete unabhängig (gleiche Einträge werden zusammengeführt).
+
+**Format der Übergabedatei:**
+
+    {
+      "ap": 7,
+      "titel": "Immobilienkauf, Grundbuch & Nebenkosten",
+      "normen": [
+        {"kurz": "GBG 1955", "gesetzesnummer": "10001941", "art": "§", "nummer": "32",
+         "dokumentnummer": "NOR…", "dateien": ["AustrianLawLean/GBG/Eintragung.lean"]}
+      ],
+      "judikatur": [
+        {"norm": "GBG 1955 §32", "gericht": "Justiz", "dateien": ["AustrianLawLean/GBG/Eintragung.lean"]}
+      ],
+      "befund": "**Kurzer Titel.** Ein bis zwei Sätze für die Startseite: der interessanteste Befund des Pakets, verständlich formuliert.",
+      "commit": "Commit-Nachricht auf Deutsch: erste Zeile ≤ 72 Zeichen, Leerzeile, dann was formalisiert ist und welche Befunde.",
+      "offen": "Was vom Paket offen bleibt (für PLAN.md).",
+      "hinweise": "Nötige Änderungen an fremden Dateien, Zweifel, Auffälligkeiten im RIS."
+    }
+
+    * `normen`: **jede** Dokumentnummer, die in deinen Dateien vorkommt, genau ein Eintrag. `kurz` ist
+      die Abkürzung aus dem RIS (Feld `Abkuerzung`, z. B. „GBG“; steht schon ein Eintrag desselben
+      Gesetzes in `stand/`, nimm dessen `kurz`), `gesetzesnummer` aus dem RIS, für Landesrecht
+      zusätzlich `"land": "Wien"`. Optional `"notiz"` (etwa „nur Abs 2 zitiert“), `"bekannt"` (Liste der
+      Dokumentnummern schon kundgemachter künftiger Fassungen) und `"historisch"` (Liste der
+      Dokumentnummern älterer Fassungen, die du zum Vergleich zitierst). Eine Norm steht nur einmal in
+      `normen`, mit der geltenden Fassung als `dokumentnummer`.
+    * `judikatur`: je Norm, zu der du Rechtsprechung zitierst, ein Eintrag (Gericht `Justiz`, `Vwgh`,
+      `Vfgh`).
+    * Die Zeile für die Tabelle der Module (`site/module.md`) steht nicht in der Übergabedatei, sondern in deinem Modul,
+      direkt unter dem Modulkopf: ``-- Modultabelle: §§ 4, 8, 9, 26, 31, 32 GBG, OGH RS… | `satz_a`, `satz_b` `` (Spalte
+      „Bestimmungen“, ` | `, Spalte „Beispiele für Sätze“), eine je Modul, Fall oder Prüfung (Fragen-Dateien brauchen
+      keine). `AustrianLawLean.lean` und `site/module.md` erzeugt der Hauptagent daraus (`tools/module_erzeugen.py`).
+      Ein altes Feld `readme` übernimmt `tools/integrieren.py` noch in die Köpfe.
 """
 
 from __future__ import annotations
