@@ -1,0 +1,150 @@
+import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Wertung
+
+/-!
+# Heeresdisziplinargesetz 2014: Verjährung der Pflichtverletzung (§ 3 HDG 2014)
+
+Keine Rechtsauskunft. Siehe README.
+
+Bund, Gesetzesnummer 20008766 (BGBl. I Nr. 2/2014 idF). Modelliert wird die Fassung des § 3, die
+seit dem 9. Juli 2019 gilt (Dokumentnummer `NOR40215958`); der Text dieser Fassung ist im RIS
+abgefragt, die Vorfassung vom 22. Jänner 2014 bis 8. Juli 2019 (`NOR40160826`) ist hier nicht gelesen.
+
+## Geltungsbeginn
+
+Die modellierte Fassung gilt für Vorgänge ab dem 9. Juli 2019 (`geltungsbeginn`). Kenntnis, Ende der
+Pflichtverletzung, Einleitung und Bestrafung müssen alle auf oder nach diesem Tag liegen; sonst
+antwortet das Modell `offen` (Vorfassung nicht modelliert). Übergangsrecht im Sinn von § 90 HDG
+betrifft nur Kommissionsverfahren vor 2014 und die Disziplinarkommission bis 30. September 2020;
+es ändert an § 3 nichts, ist aber für Altverfahren zu prüfen.
+
+## Zitate
+
+* **§ 3 Abs 1 HDG 2014 (`NOR40215958`):** „Ein Verdächtiger darf wegen einer Pflichtverletzung nur bestraft werden, wenn gegen ihn ein
+  Disziplinarverfahren eingeleitet wurde 1. innerhalb von sechs Monaten ab dem Zeitpunkt, an dem die Pflichtverletzung einer für den
+  Verdächtigen in Betracht kommenden Disziplinarbehörde zur Kenntnis gelangt ist, und 2. innerhalb von drei Jahren seit Beendigung der
+  Pflichtverletzung.“
+* **§ 3 Abs 2 HDG 2014:** „Ein Beschuldigter darf wegen einer Pflichtverletzung nur innerhalb von drei Jahren nach Einleitung des
+  Verfahrens bestraft werden. Nach Ablauf dieser Frist gilt das Disziplinarverfahren als eingestellt.“
+
+## Rechtsprechung
+
+Aus der Nachtabfrage des Themas (`Bund-20008766-cases.txt`, VwGH zu HDG 2014). Gefunden: **VwGH Ra 2021/09/0040, 26. 3. 2021,
+ECLI:AT:VWGH:2021:RA2021090040.L01** (Rechtssatz): »Durch die rechtzeitige Einleitung des Kommandantenverfahrens wird die
+Verjährungsfrist des § 3 Abs. 1 Z 1 HDG 2014 gewahrt, wenn dieses Verfahren in Folge aufgrund der Erstattung einer Disziplinaranzeige
+gemäß § 62 Abs. 4 HDG 2014 ex lege als eingestellt gilt, weil von einer Kontinuität des einmal eingeleiteten Disziplinarverfahrens
+auszugehen ist …«. Das Modell nimmt das Datum der Einleitung als gegeben hin und rechnet die Kontinuität nicht selbst nach: der
+Rechtssatz betrifft die Einleitung im Kommandantenverfahren, nicht den Wortlaut der Fristen; er ist Auslegung und in der Eingabe
+`einleitung` zu berücksichtigen.
+Weitere Entscheidung zu § 3 (VwGH Ra 2026/09/0024, 13. 5. 2026, ECLI:AT:VWGH:2026:RA2026090024.L05) betrifft die Suspendierung und
+ist hier nicht modelliert.
+
+## Befunde
+
+* Die Fristen des § 3 Abs 1 Z 1 und Z 2 sind **kumulativ** („und“): Eine Einleitung ist nur rechtzeitig, wenn sie innerhalb
+  beider Fristen liegt (`einleitungRechtzeitig_ja_wenn`).
+* Das Modell antwortet nie `nein`: Hemmung (§ 3 Abs 4), die Verlängerung durch eine strafgerichtliche Frist (§ 3 Abs 3) und eine
+  Verschiebung des Fristendes (siehe unten) können jede Frist verlängern. Eine Frist, die verstrichen ist, ist daher `offen`, nicht
+  `nein`.
+* Die sechsmonatige Frist (Z 1) entfällt nach § 3 Abs 3 Satz 2, wenn eine längere strafrechtliche Verjährung gilt. Das Modell
+  nimmt Abs 3 nicht an; daher bleibt ein Verstoß gegen Z 1 `offen`.
+
+## Nicht modelliert
+
+* **§ 3 Abs 3 HDG:** die strafrechtliche Verjährungsfrist nach §§ 57, 58 StGB als Ersatz für die Dreijahresfrist und die Entfallung der
+  Halbjahresfrist. Setzt eine Verurteilung voraus, daher `offen`.
+* **§ 3 Abs 4 HDG:** Hemmung (Verfahren vor VfGH, VwGH, Verwaltungsgericht; Strafanzeige bis Mitteilung der Staatsanwaltschaft;
+  Strafverfahren; PVG § 28; EuGH-Vorabentscheidung). Keine Tageszählung, daher `offen`.
+* **Ende der Frist an einem Sonntag oder Feiertag:** § 3 HDG enthält keine Verschiebungsregel. Ob § 903 ABGB für die
+  Verjährungsfrist gilt (vgl. ABGB-Modul), ist nicht gerechnet: nach dem rechnerischen Ende ist das Ergebnis `offen`.
+* **§ 3 Abs 2 HDG, Einstellungsfolge:** die Rechtsfolge „gilt als eingestellt“ ist nicht als eigener Ausgang modelliert.
+* **Vorfassung vom 22. Jänner 2014 bis 8. Juli 2019** (`NOR40160826`): nicht gelesen, Ergebnis `offen`.
+* **Zeitraum 22. März bis 30. April 2020 (COVID-19-Fristenregeln):** § 3 regelt eine Verfolgungsfrist des materiellen Rechts, keine
+  Verfahrensfrist. Nach Lesart wirken die Fristenregeln der COVID-19-Gesetze darauf nicht; das ist nicht am Wortlaut geprüft, und das Modell
+  gibt deshalb nie `nein`, sondern `offen`, wo eine Frist verstrichen ist.
+* **§ 31 HDG (Dienstweg):** die Tage des Dienstweges laufen nicht in die Frist; sie sind als Eingabe nicht modelliert.
+
+## Fassung und Rechnung
+
+Die Frist des § 3 Abs 1 Z 1 („sechs Monate“) rechnet das Modell mit `Datum.plusMonate` (gleicher Tag des sechsten Monats danach,
+bei Monatsende nach der Klemmregel von `Datum.plusMonate`). Die Dreijahresfrist („drei Jahre“) rechnet es mit `Datum.plusJahre`.
+Dass der letzte Tag mit dem Tag gleicher Zahl endet, ist eine Lesart (Zählweise im Wortlaut nicht geregelt).
+-/
+
+-- Modultabelle: § 3 HDG 2014 (Verfolgung und Bestrafung, Fassung seit 9. Juli 2019) | `einleitungRechtzeitig_ja_wenn`
+
+namespace AustrianLawLean.HDG.Verjaehrung
+
+open AustrianLawLean.Grundlagen
+
+/-- Beginn der modellierten Fassung des § 3 HDG 2014 (`NOR40215958`): 9. Juli 2019. -/
+def geltungsbeginn : Datum := ⟨2019, 7, 9⟩
+
+/-- Die Halbjahresfrist des § 3 Abs 1 Z 1 HDG 2014: sechs Monate ab Kenntnis (Lesart: `plusMonate`). -/
+def halbjahresfristEnde (kenntnis : Datum) : Datum := Datum.plusMonate kenntnis 6
+
+/-- Die Dreijahresfrist des § 3 Abs 1 Z 2 HDG 2014: drei Jahre seit Beendigung (Lesart: `plusJahre`). -/
+def dreijahresfristEnde (beendigung : Datum) : Datum := Datum.plusJahre beendigung 3
+
+/-- Die Dreijahresfrist des § 3 Abs 2 HDG 2014: drei Jahre nach Einleitung. -/
+def bestrafungsfristEnde (einleitung : Datum) : Datum := Datum.plusJahre einleitung 3
+
+/-- Eine Frist ist eingehalten, wenn das Ereignis am oder vor dem rechnerischen Ende liegt; nach dem Ende
+    bleibt es `offen` (Hemmung und Verschiebung nicht gerechnet, siehe Kopf). -/
+def eingehalten (ende ereignis : Datum) : Grundlagen.Wertung.Wertung :=
+  if Datum.le ereignis ende then .ja else .offen
+
+/-- Alle genannten Daten liegen in der modellierten Fassung (ab `geltungsbeginn`). -/
+def inFassung (ds : List Datum) : Bool := ds.all (fun d => Datum.le geltungsbeginn d)
+
+/-- Einleitung des Disziplinarverfahrens nach § 3 Abs 1 HDG 2014 (Z 1 und Z 2, kumulativ). Eingaben: Tag der Kenntnis durch eine
+    Disziplinarbehörde (Z 1), Tag der Beendigung der Pflichtverletzung (Z 2), Tag der Einleitung. Vor `geltungsbeginn` `offen`. -/
+def einleitungRechtzeitig (kenntnis beendigung einleitung : Datum) : Grundlagen.Wertung.Wertung :=
+  if inFassung [kenntnis, beendigung, einleitung] then
+    Grundlagen.Wertung.Wertung.und (eingehalten (halbjahresfristEnde kenntnis) einleitung)
+      (eingehalten (dreijahresfristEnde beendigung) einleitung)
+  else .offen
+
+/-- Bestrafung nach § 3 Abs 2 HDG 2014: nur innerhalb von drei Jahren nach Einleitung. Vor `geltungsbeginn` `offen`. -/
+def bestrafungRechtzeitig (einleitung bestrafung : Datum) : Grundlagen.Wertung.Wertung :=
+  if inFassung [einleitung, bestrafung] then eingehalten (bestrafungsfristEnde einleitung) bestrafung
+  else .offen
+
+/-- Darf wegen der Pflichtverletzung bestraft werden (§ 3 Abs 1 und 2 HDG 2014, Fristen allein)? Antwort `ja`, wenn beide Einleitungsfristen
+    und die Bestrafungsfrist eingehalten sind; sonst `offen`. Das Modell rechnet nicht mit Hemmung oder Abs 3. -/
+def bestrafungZulaessig (kenntnis beendigung einleitung bestrafung : Datum) : Grundlagen.Wertung.Wertung :=
+  Grundlagen.Wertung.Wertung.und (einleitungRechtzeitig kenntnis beendigung einleitung)
+    (bestrafungRechtzeitig einleitung bestrafung)
+
+/-! ## Beispiele und Sätze -/
+
+/-- Beispiel: Kenntnis am 10. Jänner 2020, Ende am 1. Dezember 2019, Einleitung am 10. Juli 2020 (die Halbjahresfrist endet am 10. Juli 2020). -/
+example : einleitungRechtzeitig ⟨2020, 1, 10⟩ ⟨2019, 12, 1⟩ ⟨2020, 7, 10⟩ = .ja := by decide
+
+/-- Beispiel: dieselbe Einleitung einen Tag später: die Halbjahresfrist ist verstrichen, nicht `nein` (Hemmung nicht gerechnet). -/
+example : einleitungRechtzeitig ⟨2020, 1, 10⟩ ⟨2019, 12, 1⟩ ⟨2020, 7, 11⟩ = .offen := by decide
+
+/-- Beispiel: die Dreijahresfrist ist eine eigene Grenze: Ende 1. August 2019, Einleitung am letzten Tag der Frist (1. August 2022). -/
+example : einleitungRechtzeitig ⟨2022, 7, 1⟩ ⟨2019, 8, 1⟩ ⟨2022, 8, 1⟩ = .ja := by decide
+
+/-- Beispiel: vor dem Geltungsbeginn (Kenntnis am 8. Juli 2019) ist nichts entschieden. -/
+example : einleitungRechtzeitig ⟨2019, 7, 8⟩ ⟨2019, 7, 8⟩ ⟨2019, 8, 1⟩ = .offen := by decide
+
+/-- Beispiel: Kenntnis und Ende am 1. Februar 2021, Einleitung am 1. März 2021, Bestrafung am 1. März 2022 (§ 3 Abs 1 und 2 HDG,
+    alle Fristen eingehalten). -/
+example : bestrafungZulaessig ⟨2021, 2, 1⟩ ⟨2021, 2, 1⟩ ⟨2021, 3, 1⟩ ⟨2022, 3, 1⟩ = .ja := by decide
+
+/-- **Satz (nicht-trivial):** Liegt die Einleitung innerhalb beider Fristen des § 3 Abs 1 HDG und sind alle Daten in der Fassung, so antwortet das Modell `ja`. -/
+theorem einleitungRechtzeitig_ja_wenn (kenntnis beendigung einleitung : Datum)
+    (h : inFassung [kenntnis, beendigung, einleitung] = true)
+    (h1 : Datum.le einleitung (halbjahresfristEnde kenntnis) = true)
+    (h2 : Datum.le einleitung (dreijahresfristEnde beendigung) = true) :
+    einleitungRechtzeitig kenntnis beendigung einleitung = .ja := by
+  unfold einleitungRechtzeitig eingehalten Grundlagen.Wertung.Wertung.und
+  simp [h, h1, h2]
+
+/-- Beispiel für den Satz: Kenntnis 10. Jänner 2020, Einleitung 10. Juli 2020, Ende 1. Dezember 2019 erfüllen die Voraussetzungen. -/
+example : einleitungRechtzeitig ⟨2020, 1, 10⟩ ⟨2019, 12, 1⟩ ⟨2020, 7, 10⟩ = .ja :=
+  einleitungRechtzeitig_ja_wenn _ _ _ (by decide) (by decide) (by decide)
+
+end AustrianLawLean.HDG.Verjaehrung
