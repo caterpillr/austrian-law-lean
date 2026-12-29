@@ -17,13 +17,12 @@ open AustrianLawLean.KtnWBFG.Baubeginn
     **Antwort:** Nein. Vor der Annahme der Zusicherung dürfen Sie nur beginnen, wenn das Land dem vorzeitigen Baubeginn schriftlich
     zugestimmt hat (§ 43 K-WBFG 2017). -/
 theorem frage_bauen_vor_zusicherung :
-    baubeginn .abschnittZwei musterUnterlagen false false true .nein true ⟨2026, 5, 4⟩ = some .verboten := by decide
+    baubeginn .abschnittZwei musterUnterlagen false none true .nein true ⟨2026, 5, 4⟩ = some .verboten := by decide
 
 /-- **Frage:** Das Land Kärnten hat Ihnen schriftlich den vorzeitigen Baubeginn erlaubt. Bekommen Sie damit sicher die Förderung?
-    **Antwort:** Nein. Aus dieser Zustimmung folgt kein Anspruch auf die Förderung, und darauf muss in der Zustimmung hingewiesen werden
-    (§ 43 Abs 4 K-WBFG 2017). -/
+    **Antwort:** Nein. Aus dieser Zustimmung folgt kein Anspruch auf die Förderung (§ 43 Abs 4 K-WBFG 2017). -/
 theorem frage_zustimmung_kein_anspruch :
-    zustimmungMitHinweis false ⟨2026, 5, 4⟩ = some false := by decide
+    anspruchAusZustimmung true true ⟨2026, 5, 4⟩ = some false := by decide
 
 /-- **Frage:** Sie wollen in Kärnten eine neue, eigenständige Ölheizung einbauen. Kann die Wohnbauförderung das bezahlen?
     **Antwort:** Nein. Seit 1. Jänner 2025 darf die Installation eigenständiger Heizungen mit fossilen Brennstoffen nicht gefördert
@@ -40,10 +39,9 @@ theorem frage_foerderung_verpfaenden :
     zugriffMoeglich .exekutionDurchDritte true ⟨2026, 5, 4⟩ = some false := by decide
 
 /-- **Frage:** Haben Sie in Kärnten ein Recht darauf, dass Ihr Förderungskredit vor der Sicherstellung im Grundbuch ausgezahlt wird?
-    **Antwort:** Nein. Ausgezahlt wird erst nach der Sicherstellung; bis zur Eintragung des Pfandrechts kann eine Treuhanderklärung eines
-    Notars oder Rechtsanwalts genügen, wenn die Eintragung nicht sofort möglich oder zweckmäßig ist (§§ 8 und 11 K-WBFG 2017). -/
+    **Antwort:** Nein. Ausgezahlt wird erst nach der Sicherstellung im Grundbuch, nach Maßgabe der Budgetmittel und nach dem
+    Baufortschritt (§ 8 Abs 3 K-WBFG 2017). -/
 theorem frage_auszahlung_ohne_grundbuch :
-    Grundsaetze.auszahlungGehindert false true true ⟨2026, 5, 4⟩ = some true ∧
-    Grundsaetze.treuhandGenuegt true .notar true ⟨2026, 5, 4⟩ = some true := by decide
+    Grundsaetze.auszahlungGehindert false true true true ⟨2026, 5, 4⟩ = some true := by decide
 
 end AustrianLawLean.Fragen.WohnbaufoerderungKaerntenBau

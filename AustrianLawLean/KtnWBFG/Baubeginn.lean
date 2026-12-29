@@ -3,9 +3,9 @@ import AustrianLawLean.KtnWBFG.Grundsaetze
 /-!
 # K-WBFG 2017: Baubeginn, Bauausführung, Widerruf und Verfügungsverbot (§§ 43, 44 K-WBFG 2017)
 
-Fassung: RIS, Landesrecht Kärnten, K-WBFG 2017 (Gesetzesnummer 20000312): § 43 (`LKT40017398`, seit 1. Jänner 2023), § 44
+Fassung: RIS, Landesrecht Kärnten, K-WBFG 2017 (Gesetzesnummer `20000312`): § 43 (`LKT40017398`, seit 1. Jänner 2023), § 44
 (`LKT40011864`, seit 1. Jänner 2018). Frühere Fassungen des § 43: `LKT40011863` (1. Jänner 2018 bis 9. Dezember 2019) und
-`LKT40014408` (10. Dezember 2019 bis 31. Dezember 2022). Quelle: RIS, CC BY 4.0.
+`LKT40014408` (10. Dezember 2019 bis 31. Dezember 2022). § 4 Abs 3: `LKT40020738`. Quelle: RIS, CC BY 4.0.
 
 Zitate (wörtlich, Auszüge in „…“):
 * **§ 43 Abs 1 (`LKT40017398`):** „Mit der Bauausführung darf – unbeschadet der folgenden Bestimmungen – vor Annahme der Zusicherung
@@ -41,16 +41,25 @@ Energieausweises und des Energieberatungsprotokolls in die dafür vorgesehene Da
 die Vorlage eines Energieausweises und eines Energieberatungsprotokolls eine Fördervoraussetzung darstellt.“ Die Abs 1, 2, 4
 und 5 sind in allen drei Fassungen gleich.
 
+* **§ 4 Abs 3 (`LKT40020738`, Auszug):** „Die Richtlinien binden das Land und entfalten keine Außenwirkungen.“
+
 ## Annahmen
 
 * **Anwendungsbereich:** Die Eingabe `gilt` ist das Ergebnis von `Grundsaetze.anwendbar` (§ 50 Abs 6 und 7).
 * **Stichtag:** `none` vor dem 1. Jänner 2018. Beim Baubeginn ist der Stichtag der Tag, an dem mit der Bauausführung begonnen wird;
-  es gilt die an diesem Tag geltende Fassung des § 43 (**Lesart**: LGBl. 93/2019 und 115/2022 brachten dafür keine im
-  RIS-Wortlaut ersichtliche Übergangsregel).
+  für Abs 1 und 6 gilt die an diesem Tag geltende Fassung, für die Zulässigkeit einer Zustimmung die am Tag ihrer Erteilung
+  (**Lesart**: LGBl. 93/2019 und 115/2022 brachten dafür keine im RIS-Wortlaut ersichtliche Übergangsregel).
 * **Vorhaben:** II. Abschnitt, III. Abschnitt oder eine Sanierungsmaßnahme nach § 25 Abs 2 mit ihrer Ziffer; bei Z 7 kommt es auf den
   mehrgeschossigen Wohnbau an. Andere Förderungen (`sonstige`) haben keine der Ausnahmen der Abs 2, 3 und 6.
 * **Lesart zur Zustimmung:** Die Abs 2 und 3 lassen die Zustimmung zu, wenn die Voraussetzungen vorliegen („darf … erteilt werden,
   wenn“). Ob eine ohne Voraussetzungen erteilte Zustimmung wirkt, sagt das Gesetz nicht: Dann ist der Baubeginn `offen`.
+
+## Spannungen
+
+**Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
+* § 43 Abs 6 lässt Richtlinien von Abs 1 Abweichendes regeln, § 4 Abs 3 sagt, Richtlinien bänden das Land und entfalteten keine
+  Außenwirkungen. Was eine Richtlinie dem Förderungswerber gegenüber bewirkt, sagt das Gesetz damit nicht sicher; das Ergebnis
+  `nachRichtlinie` heißt nur, dass eine Richtlinie den früheren Beginn vorsieht.
 
 ## Rechtsprechung
 
@@ -60,12 +69,13 @@ und 5 sind in allen drei Fassungen gleich.
   die Leistung bestimmt ist) ist darauf nicht anzuwenden. Für § 44 Abs 2 K-WBFG 2017 ist das nicht entschieden; das Modell
   folgt dem Wortlaut, der den Zugriff ebenso ausschließt.
 * Norm-Suchen im RIS zum K-WBFG 2017 (29. Dezember 2026) ohne Treffer: § 43 (VwGH, LVwG, Justiz), §§ 2 und 44 (VwGH), das
-  ganze Gesetz (VfGH).
+  ganze Gesetz (VfGH). Ob das Normfeld der Suche Landesgesetze in dieser Form findet, ist nicht gegengeprüft.
 
 ## Nicht modelliert
 
 * Die Rechtsfolge eines Baubeginns entgegen § 43 Abs 1 oder einer Abweichung von den Unterlagen (§ 43 Abs 5): § 43 nennt keine.
-* Der Inhalt der Richtlinien nach § 43 Abs 6 (Eingabe `richtlinieErlaubt`).
+* Der Inhalt der Richtlinien nach § 43 Abs 6 und ob die Abweichung dem Förderungszweck zuwiderläuft (beides in der Eingabe
+  `richtlinieErlaubt`).
 * § 44a (Förderungsverwaltung durch Dritte).
 
 Keine Rechtsauskunft. Siehe README.
@@ -151,7 +161,7 @@ inductive Baubeginn where
   | nachAnnahme
   /-- Vor der Annahme, aber mit zulässiger schriftlicher Zustimmung (Abs 2 oder 3). -/
   | mitZustimmung
-  /-- Vor der Annahme, nach einer Richtlinie nach Abs 6 erlaubt (seit 2023). -/
+  /-- Vor der Annahme; eine Richtlinie nach Abs 6 sieht den früheren Beginn vor (seit 2023; zur Wirkung siehe § 4 Abs 3). -/
   | nachRichtlinie
   /-- Vor der Annahme, ab der Antragstellung nach Abs 6 in den Fassungen bis 2022. -/
   | abAntragstellung
@@ -166,45 +176,51 @@ inductive Baubeginn where
 def abAntragErlaubt (v : Vorhaben) (u : Unterlagen) (antragGestellt : Bool) : Bool :=
   unterAbs6 v && antragGestellt && u.beiAntragBewilligungen && (!u.energieausweisVerlangt || u.beiAntragEnergienachweis)
 
-/-- § 43 Abs 1 bis 3 und 6: Darf zum Stichtag mit der Bauausführung begonnen werden? `zustimmung` heißt, dass eine schriftliche
-    Zustimmung erteilt ist; `antragGestellt`, dass der Förderantrag gestellt ist (nur bis 2022 erheblich); `richtlinieErlaubt`, dass
-    eine Richtlinie nach Abs 6 den früheren Beginn zulässt (nur seit 2023 erheblich).
+/-- § 43 Abs 1 bis 3 und 6: Darf zum Stichtag mit der Bauausführung begonnen werden? `zustimmungVom` ist der Tag, an dem eine
+    schriftliche Zustimmung erteilt wurde (`none`: keine); eine später erteilte zählt nicht, und ihre Zulässigkeit wird nach der
+    Fassung des Erteilungstags geprüft. `antragGestellt` heißt, dass der Förderantrag eingebracht ist (siehe § 42 Abs 5,
+    `KtnWBFG.Nutzung.antragEingebracht`; nur bis 2022 erheblich); `richtlinieErlaubt`, dass eine Richtlinie nach Abs 6 den früheren
+    Beginn zulässt (nur seit 2023 erheblich).
     @key p43/abs1
     @key p43/abs6 -/
-def baubeginn (v : Vorhaben) (u : Unterlagen) (zusicherungAngenommen zustimmung antragGestellt : Bool)
+def baubeginn (v : Vorhaben) (u : Unterlagen) (zusicherungAngenommen : Bool) (zustimmungVom : Option Datum) (antragGestellt : Bool)
     (richtlinieErlaubt : Wertung) (gilt : Bool) (stichtag : Datum) : Option Baubeginn :=
-  match zustimmungZulaessig v u gilt stichtag with
-  | none => none
-  | some zulaessig =>
-    some <|
-      if zusicherungAngenommen then .nachAnnahme
-      else if zustimmung && zulaessig then .mitZustimmung
-      else if Datum.lt stichtag fassung2023 && abAntragErlaubt v u antragGestellt then .abAntragstellung
-      else
-        let richtlinie := if !Datum.lt stichtag fassung2023 && unterAbs6 v then richtlinieErlaubt else .nein
-        match richtlinie with
-        | .ja => .nachRichtlinie
-        | .offen => .offen
-        | .nein => if zustimmung && (unterAbs2 v || unterAbs3 v) then .offen else .verboten
+  if !gilt || Datum.lt stichtag fassung2018 then none
+  else some <|
+    let erteilt := zustimmungVom.any (fun t => Datum.le t stichtag)
+    let zulaessig := zustimmungVom.any (fun t => Datum.le t stichtag && zustimmungZulaessig v u gilt t == some true)
+    if zusicherungAngenommen then .nachAnnahme
+    else if zulaessig then .mitZustimmung
+    else if Datum.lt stichtag fassung2023 && abAntragErlaubt v u antragGestellt then .abAntragstellung
+    else
+      let richtlinie := if !Datum.lt stichtag fassung2023 && unterAbs6 v then richtlinieErlaubt else .nein
+      match richtlinie with
+      | .ja => .nachRichtlinie
+      | .offen => .offen
+      | .nein => if erteilt && (unterAbs2 v || unterAbs3 v) then .offen else .verboten
 
-/-- § 43 Abs 4: Aus der Zustimmung folgt kein Anspruch auf Förderung; sie muss darauf hinweisen. Das Ergebnis sagt, ob die
-    Zustimmung diese Vorgabe erfüllt. `none` vor dem 1. Jänner 2018.
+/-- § 43 Abs 4: Kann aus der Zustimmung zum vorzeitigen Baubeginn ein Anspruch auf Förderung abgeleitet werden? Nein. Ohne
+    Zustimmung sagt der Absatz nichts (`none`). Dass die Zustimmung darauf hinweisen muss (Satz 2), ist eine Vorgabe an die Behörde
+    ohne genannte Folge. `none` auch vor 2018 und außerhalb des Anwendungsbereichs.
     @key p43/abs4 -/
-def zustimmungMitHinweis (hinweisEnthalten : Bool) (stichtag : Datum) : Option Bool :=
-  if Datum.lt stichtag fassung2018 then none else some hinweisEnthalten
+def anspruchAusZustimmung (zustimmungErteilt gilt : Bool) (stichtag : Datum) : Option Bool :=
+  if !gilt || !zustimmungErteilt || Datum.lt stichtag fassung2018 then none
+  else
+    some false
 
 /-- § 43 Abs 5: Muss um schriftliche Zustimmung zu einer Änderung angesucht werden, und ist die Ausführung von den zugrunde
     liegenden Unterlagen gedeckt? `true` heißt: Ausführung entsprechend den Unterlagen oder einer schriftlich zugestimmten Änderung.
-    `none` vor dem 1. Jänner 2018.
+    `none` vor dem 1. Jänner 2018 und außerhalb des Anwendungsbereichs.
     @key p43/abs5 -/
-def ausfuehrungGedeckt (entsprichtUnterlagen aenderungSchriftlichZugestimmt : Bool) (stichtag : Datum) : Option Bool :=
-  if Datum.lt stichtag fassung2018 then none else some (entsprichtUnterlagen || aenderungSchriftlichZugestimmt)
+def ausfuehrungGedeckt (entsprichtUnterlagen aenderungSchriftlichZugestimmt gilt : Bool) (stichtag : Datum) : Option Bool :=
+  if !gilt || Datum.lt stichtag fassung2018 then none else some (entsprichtUnterlagen || aenderungSchriftlichZugestimmt)
 
 /-! ## Widerruf und Verfügungsverbot (§ 44) -/
 
 /-- § 44 Abs 1: Kann die Zusicherung widerrufen werden? Vor der Zuzählung, wenn nicht alle Auszahlungsbedingungen erfüllt sind
     (`some true`, ein Ermessen); sind alle erfüllt, gibt Abs 1 keinen Widerruf (`some false`). Nach der Zuzählung regelt Abs 1
-    nichts (`none`; dort gelten die Kündigung und Fälligstellung nach § 12). `none` vor 2018 und außerhalb des Anwendungsbereichs.
+    nichts (`none`; Kündigung und Fälligstellung stehen in den §§ 12 und 13). Auch eine teilweise Zuzählung zählt als
+    zugezählt: Ob Abs 1 die restlichen Beträge erfasst, sagt der Text nicht. `none` vor 2018 und außerhalb des Anwendungsbereichs.
     @key p44/abs1 -/
 def widerrufMoeglich (zugezaehlt alleBedingungenErfuellt gilt : Bool) (stichtag : Datum) : Option Bool :=
   if !gilt || Datum.lt stichtag fassung2018 || zugezaehlt then none else some (!alleBedingungenErfuellt)
@@ -243,18 +259,18 @@ def musterUnterlagen : Unterlagen :=
     verboten, gleich wie die Unterlagen aussehen und ob der Antrag gestellt ist. -/
 theorem vor_annahme_ohne_zustimmung (v : Vorhaben) (u : Unterlagen) (antrag : Bool) (s : Datum)
     (h1 : Datum.lt s fassung2018 = false) (h3 : Datum.lt s fassung2023 = false) :
-    baubeginn v u false false antrag .nein true s = some .verboten := by
-  simp [baubeginn, zustimmungZulaessig, h1, h3]
+    baubeginn v u false none antrag .nein true s = some .verboten := by
+  simp [baubeginn, h1, h3]
 
-example : baubeginn .abschnittZwei musterUnterlagen false false true .nein true ⟨2026, 5, 4⟩ = some .verboten :=
+example : baubeginn .abschnittZwei musterUnterlagen false none true .nein true ⟨2026, 5, 4⟩ = some .verboten :=
   vor_annahme_ohne_zustimmung _ _ _ _ (by decide) (by decide)
 
 /-- Nach Annahme der Zusicherung steht Abs 1 nie entgegen. -/
-theorem nach_annahme (v : Vorhaben) (u : Unterlagen) (z a : Bool) (r : Wertung) (s : Datum)
+theorem nach_annahme (v : Vorhaben) (u : Unterlagen) (z : Option Datum) (a : Bool) (r : Wertung) (s : Datum)
     (hs : Datum.lt s fassung2018 = false) : baubeginn v u true z a r true s = some .nachAnnahme := by
-  simp [baubeginn, zustimmungZulaessig, hs]
+  simp [baubeginn, hs]
 
-example : baubeginn (.sanierung 1 false) musterUnterlagen true false false .nein true ⟨2018, 1, 1⟩ = some .nachAnnahme :=
+example : baubeginn (.sanierung 1 false) musterUnterlagen true none false .nein true ⟨2018, 1, 1⟩ = some .nachAnnahme :=
   nach_annahme _ _ _ _ _ _ (by decide)
 
 /-- § 43 Abs 2: Im II. Abschnitt darf genau dann zugestimmt werden, wenn die drei Voraussetzungen vorliegen; die Prüfung nach Abs 3
@@ -293,30 +309,36 @@ theorem zustimmung_beispiele :
     zustimmungZulaessig .abschnittZwei musterUnterlagen false ⟨2026, 1, 1⟩ = none := by decide
 
 theorem baubeginn_beispiele :
-    baubeginn .abschnittZwei musterUnterlagen false true true .nein true ⟨2026, 1, 1⟩ = some .mitZustimmung ∧
-    baubeginn .abschnittZwei { musterUnterlagen with baurechtlichGedeckt := false } false true true .nein true ⟨2026, 1, 1⟩
+    baubeginn .abschnittZwei musterUnterlagen false (some ⟨2025, 12, 1⟩) true .nein true ⟨2026, 1, 1⟩ = some .mitZustimmung ∧
+    baubeginn .abschnittZwei { musterUnterlagen with baurechtlichGedeckt := false } false (some ⟨2025, 12, 1⟩) true .nein true ⟨2026, 1, 1⟩
       = some .offen ∧
-    baubeginn .sonstige musterUnterlagen false true true .nein true ⟨2026, 1, 1⟩ = some .verboten ∧
-    baubeginn (.sanierung 2 false) musterUnterlagen false false true .ja true ⟨2026, 1, 1⟩ = some .nachRichtlinie ∧
-    baubeginn (.sanierung 11 true) musterUnterlagen false false true .offen true ⟨2026, 1, 1⟩ = some .offen ∧
-    baubeginn (.sanierung 8 false) musterUnterlagen false false true .ja true ⟨2026, 1, 1⟩ = some .verboten ∧
-    baubeginn .abschnittZwei musterUnterlagen false false true .ja true ⟨2026, 1, 1⟩ = some .verboten ∧
-    baubeginn .abschnittZwei musterUnterlagen false false true .nein true ⟨2017, 12, 31⟩ = none := by decide
+    baubeginn .sonstige musterUnterlagen false (some ⟨2025, 12, 1⟩) true .nein true ⟨2026, 1, 1⟩ = some .verboten ∧
+    baubeginn (.sanierung 2 false) musterUnterlagen false none true .ja true ⟨2026, 1, 1⟩ = some .nachRichtlinie ∧
+    baubeginn (.sanierung 11 true) musterUnterlagen false none true .offen true ⟨2026, 1, 1⟩ = some .offen ∧
+    baubeginn (.sanierung 8 false) musterUnterlagen false none true .ja true ⟨2026, 1, 1⟩ = some .verboten ∧
+    baubeginn .abschnittZwei musterUnterlagen false none true .ja true ⟨2026, 1, 1⟩ = some .verboten ∧
+    baubeginn .abschnittZwei musterUnterlagen false none true .nein true ⟨2017, 12, 31⟩ = none ∧
+    baubeginn .abschnittZwei musterUnterlagen false (some ⟨2026, 1, 2⟩) true .nein true ⟨2026, 1, 1⟩ = some .verboten ∧
+    baubeginn .abschnittZwei musterUnterlagen false (some ⟨2026, 1, 1⟩) true .nein true ⟨2026, 1, 1⟩ = some .mitZustimmung ∧
+    baubeginn .abschnittDrei { musterUnterlagen with imWohnbauprogramm := false } false (some ⟨2019, 6, 1⟩) true .nein true
+      ⟨2020, 3, 1⟩ = some .offen ∧
+    baubeginn .abschnittDrei { musterUnterlagen with imWohnbauprogramm := false } false (some ⟨2020, 2, 1⟩) true .nein true
+      ⟨2020, 3, 1⟩ = some .mitZustimmung := by decide
 
 /-- § 43 Abs 6 an den beiden Grenzen: bis 31. Dezember 2022 Beginn ab Antragstellung, seit 1. Jänner 2023 nur nach Richtlinie. -/
 theorem abs6_fassungen :
-    baubeginn (.sanierung 2 false) musterUnterlagen false false true .nein true ⟨2022, 12, 31⟩ = some .abAntragstellung ∧
-    baubeginn (.sanierung 2 false) musterUnterlagen false false true .nein true ⟨2023, 1, 1⟩ = some .verboten ∧
-    baubeginn (.sanierung 2 false) musterUnterlagen false false false .nein true ⟨2022, 12, 31⟩ = some .verboten ∧
-    baubeginn (.sanierung 2 false) { musterUnterlagen with beiAntragBewilligungen := false } false false true .nein true
+    baubeginn (.sanierung 2 false) musterUnterlagen false none true .nein true ⟨2022, 12, 31⟩ = some .abAntragstellung ∧
+    baubeginn (.sanierung 2 false) musterUnterlagen false none true .nein true ⟨2023, 1, 1⟩ = some .verboten ∧
+    baubeginn (.sanierung 2 false) musterUnterlagen false none false .nein true ⟨2022, 12, 31⟩ = some .verboten ∧
+    baubeginn (.sanierung 2 false) { musterUnterlagen with beiAntragBewilligungen := false } false none true .nein true
       ⟨2022, 12, 31⟩ = some .verboten ∧
-    baubeginn (.sanierung 2 false) { musterUnterlagen with beiAntragEnergienachweis := false } false false true .nein true
+    baubeginn (.sanierung 2 false) { musterUnterlagen with beiAntragEnergienachweis := false } false none true .nein true
       ⟨2022, 12, 31⟩ = some .verboten ∧
     baubeginn (.sanierung 2 false)
-      { musterUnterlagen with beiAntragEnergienachweis := false, energieausweisVerlangt := false } false false true .nein true
+      { musterUnterlagen with beiAntragEnergienachweis := false, energieausweisVerlangt := false } false none true .nein true
       ⟨2018, 1, 1⟩ = some .abAntragstellung ∧
-    baubeginn (.sanierung 8 false) musterUnterlagen false false true .nein true ⟨2022, 12, 31⟩ = some .verboten ∧
-    baubeginn (.sanierung 2 false) musterUnterlagen false false true .ja true ⟨2022, 12, 31⟩ = some .abAntragstellung := by decide
+    baubeginn (.sanierung 8 false) musterUnterlagen false none true .nein true ⟨2022, 12, 31⟩ = some .verboten ∧
+    baubeginn (.sanierung 2 false) musterUnterlagen false none true .ja true ⟨2022, 12, 31⟩ = some .abAntragstellung := by decide
 
 /-- § 43 Abs 3 an der Grenze: Bis 9. Dezember 2019 muss das Vorhaben auch im Wohnbauprogramm enthalten sein. -/
 theorem abs3_wohnbauprogramm :
@@ -330,11 +352,12 @@ theorem abs3_wohnbauprogramm :
 theorem richtlinien_ziffern :
     (List.range 13).filter (fun z => unterAbs6 (.sanierung z false)) = [2, 3, 4, 5, 6, 10, 11] := by decide
 
-theorem hinweis_und_ausfuehrung :
-    zustimmungMitHinweis true ⟨2026, 1, 1⟩ = some true ∧ zustimmungMitHinweis false ⟨2026, 1, 1⟩ = some false ∧
-    zustimmungMitHinweis true ⟨2017, 12, 31⟩ = none ∧
-    ausfuehrungGedeckt true false ⟨2026, 1, 1⟩ = some true ∧ ausfuehrungGedeckt false true ⟨2026, 1, 1⟩ = some true ∧
-    ausfuehrungGedeckt false false ⟨2026, 1, 1⟩ = some false ∧ ausfuehrungGedeckt true true ⟨2017, 12, 31⟩ = none := by decide
+theorem anspruch_und_ausfuehrung :
+    anspruchAusZustimmung true true ⟨2026, 1, 1⟩ = some false ∧ anspruchAusZustimmung false true ⟨2026, 1, 1⟩ = none ∧
+    anspruchAusZustimmung true true ⟨2017, 12, 31⟩ = none ∧ anspruchAusZustimmung true false ⟨2026, 1, 1⟩ = none ∧
+    ausfuehrungGedeckt true false true ⟨2026, 1, 1⟩ = some true ∧ ausfuehrungGedeckt false true true ⟨2026, 1, 1⟩ = some true ∧
+    ausfuehrungGedeckt false false true ⟨2026, 1, 1⟩ = some false ∧ ausfuehrungGedeckt true true true ⟨2017, 12, 31⟩ = none ∧
+    ausfuehrungGedeckt true true false ⟨2026, 1, 1⟩ = none := by decide
 
 theorem widerruf_grenzen :
     widerrufMoeglich false false true ⟨2026, 1, 1⟩ = some true ∧ widerrufMoeglich false true true ⟨2026, 1, 1⟩ = some false ∧
