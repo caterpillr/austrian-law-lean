@@ -1,0 +1,424 @@
+import AustrianLawLean.GebAG.Zeuge
+
+/-!
+# Gebühren der Sachverständigen (§§ 25, 31, 32, 34 bis 37 GebAG)
+
+Fassung: RIS, Gebührenanspruchsgesetz (Gesetzesnummer 10002337), geltende Fassung am 29. Dezember 2026. § 25 (`NOR40164073`), § 31
+(`NOR40214135`), § 32 (`NOR40238967`), § 34 (`NOR40095139`), § 35 (`NOR40095140`), § 36 (`NOR40021656`), § 37 (`NOR12037750`), § 69a
+(`NOR40238972`). Frühere Fassung des § 25: `NOR40095135` (1. 1. 2008 bis 31. 12. 2014). Beträge ab 1. 1. 2024: Verordnung BGBl. II
+Nr. 430/2023, § 1 (`NOR40259332`) und § 2 (`NOR40259333`).
+
+Zitate:
+* **§ 25 Abs 1a Satz 1 und 2 GebAG:** „Ist zu erwarten oder stellt sich bei der Sachverständigentätigkeit heraus, dass die tatsächlich
+  entstehende Gebühr die Höhe des Kostenvorschusses, mangels eines solchen den Wert des Streitgegenstands oder 2 000 Euro, in Verfahren vor dem
+  Landesgericht und im Ermittlungsverfahren der Staatsanwaltschaft aber 4 000 Euro übersteigt, so hat die oder der Sachverständige das Gericht
+  beziehungsweise die Staatsanwaltschaft rechtzeitig auf die voraussichtlich entstehende Gebührenhöhe hinzuweisen. Unterlässt der oder die
+  Sachverständige diesen Hinweis, so entfällt insoweit der Gebührenanspruch.“
+* **§ 25 Abs 3 GebAG:** „Ist die Tätigkeit des Sachverständigen aus seinem Verschulden unvollendet geblieben, so hat er keinen, sonst nur einen
+  Anspruch auf die seiner unvollendeten Tätigkeit entsprechende Gebühr. Hat der Sachverständige aus seinem Verschulden seine Tätigkeit nicht
+  innerhalb der vom Gericht festgelegten Frist erbracht oder sein Gutachten so mangelhaft abgefasst, dass es nur deshalb einer Erörterung bedarf,
+  so ist die Gebühr für Mühewaltung um ein Viertel zu mindern.“
+* **§ 32 Abs 1 GebAG:** „Der Sachverständige hat für die Zeit, die er wegen seiner Tätigkeit im gerichtlichen Verfahren außerhalb seiner Wohnung
+  oder seiner gewöhnlichen Arbeitsstätte bis zur möglichen Wiederaufnahme der Arbeit besonders aufwenden muß, Anspruch auf eine Entschädigung für
+  Zeitversäumnis im Ausmaß von 19,40 Euro (Anm. 1) für jede, wenn auch nur begonnene Stunde.“ (Anm. 1: ab 1. 1. 2024: 32,90 Euro)
+* **§ 34 Abs 1 Satz 2 GebAG:** „Die Gebühr ist nach richterlichem Ermessen nach der aufgewendeten Zeit und Mühe und nach den Einkünften zu
+  bestimmen, die die oder der Sachverständige für eine gleiche oder ähnliche Tätigkeit im außergerichtlichen Erwerbsleben üblicherweise bezöge,
+  mindestens aber mit 20 Euro (Anm. 1) für jede wenn auch nur begonnene Stunde.“ (Anm. 1: ab 1. 1. 2024: 29 Euro)
+* **§ 34 Abs 2 GebAG:** „In Verfahren, in denen eine der zur Zahlung verpflichteten Parteien Verfahrenshilfe genießt oder die oder der
+  Sachverständige nicht auf Zahlung der gesamten Gebühr aus Amtsgeldern verzichtet, sowie in Strafsachen, Arbeitsrechtssachen nach § 50 Abs. 2
+  ASGG, Sozialrechtssachen nach § 65 ASGG, in Insolvenzverfahren, in Verfahren außer Streitsachen mit Ausnahme des Verfahrens über das Erbrecht
+  und insoweit, als in anderen Vorschriften auf die Bestimmungen dieses Bundesgesetzes verwiesen wird, ist die Gebühr für Mühewaltung nach den
+  Tarifen dieses Bundesgesetzes zu bestimmen. Soweit es sich dabei um Leistungen handelt, die nicht nach Tarif zu entlohnen sind, ist bei der
+  Bemessung der Gebühr nach Abs. 1 im Hinblick auf die öffentliche Aufgabe der Rechtspflege zum Wohl der Allgemeinheit ein Abschlag von 20%
+  vorzunehmen.“
+* **§ 35 Abs 1 GebAG:** „Für die Zeit der Teilnahme an einer Verhandlung, einem gerichtlichen Augenschein oder einer im Auftrag des Gerichts
+  durchgeführten Ermittlung hat der Sachverständige, soweit er für diese Zeit nicht eine Gebühr für Mühewaltung nach Abs. 2 oder § 34 geltend
+  macht, Anspruch auf eine besondere Gebühr für Mühewaltung für jede, wenn auch nur begonnene Stunde in der Höhe von 28,90 Euro (Anm. 1), handelt es
+  sich aber um eine Tätigkeit nach § 34 Abs. 3 Z 1, in der Höhe von 19,40 Euro (Anm. 2); fällt die Teilnahme in die Zeit von 20 Uhr bis 6 Uhr oder
+  auf einen Samstag, Sonntag oder gesetzlichen Feiertag, so erhöht sich die besondere Gebühr für Mühewaltung für jede, wenn auch nur begonnene
+  Stunde auf 44,90 Euro (Anm. 3), handelt es sich aber um eine Tätigkeit nach § 34 Abs. 3 Z 1, auf 32 Euro (Anm. 4).“ (ab 1. 1. 2024: 49, 32,90,
+  76,10 und 54,20 Euro)
+* **§ 36 GebAG:** „Für das Studium des ersten Aktenbandes gebührt dem Sachverständigen je nach Schwierigkeit und Umfang der Akten ein Betrag von
+  6,50 Euro (Anm. 1) bis 38,40 Euro (Anm. 2), für das Studium jedes weiteren Aktenbandes jeweils bis zu 33,90 Euro (Anm. 3) mehr.“ (ab 1. 1. 2024:
+  11, 65,10 und 57,60 Euro)
+* **§ 37 Abs 1 GebAG:** „Für die im Auftrag des Gerichtes durchgeführte Überprüfung des gerichtlichen Gutachtens eines anderen Sachverständigen
+  oder von einander widersprechenden gerichtlichen Gutachten mehrerer Sachverständiger ist der Sachverständige mit der doppelten Gebühr zu
+  entlohnen, die für das überprüfte Gutachten, bei einander widersprechenden Gutachten für das höher zu vergebührende Gutachten, jeweils samt
+  Befund, nach diesem Bundesgesetz vorgesehen ist, selbst wenn er keinen Befund aufnimmt.“
+* **§ 2 Abs 2 der Verordnung BGBl. II Nr. 430/2023:** „Sie ist auf die Gebühren für jene Tätigkeiten anzuwenden, welche nach dem Inkrafttreten
+  dieser Verordnung begonnen worden sind.“
+
+Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
+
+## Rechtsprechung
+
+Abgefragt am 29. 12. 2026 (`ris.py judikatur "GebAG §25"`: beim VwGH 22 Treffer, beim OGH und den Gerichten zweiter Instanz 32 Treffer, je die
+ersten zehn gelesen).
+
+* VwGH Ra 2021/16/0075 (29. 6. 2022, `ECLI:AT:VWGH:2022:RA2021160075.L01`): »Es kommt nach § 25 Abs. 1a GebAG 1975 zunächst auf die Höhe eines
+  Kostenvorschusses, mangels eines solchen auf den Streitwert und schließlich auf die nach der gerichtlichen Zuständigkeit abgestuften
+  Schwellenwerte an.« Das Modell folgt dieser Reihenfolge (`richtwert`).
+* RL0000247 (OLG Linz, 7Bs169/23m, 2. 1. 2024): »Die Warnung muss also jedenfalls einen Betrag nennen, mit dem das Gericht und die Parteien
+  bezüglich der Gutachtenskosten zu rechnen haben.«
+* RG0000084 (OLG Graz, 3R164/12f, 9. 10. 2012): »Eine Anspruchskürzung im Sinne des § 25 Abs 1 a GebAG setzt voraus, dass nach einer (allenfalls
+  auch verspäteten) Warnung nicht ein (zumindest sinngemäßer) Auftrag zur Fortführung der Gutachtenserstattung erfolgt.«
+
+* VwGH 2012/03/0061 (26. 5. 2014, `ECLI:AT:VWGH:2014:2012030061.X04`, zu § 34 Abs 3): »Das Fehlen eines Schul- bzw Studienabschlusses iSd § 34
+  Abs 3 Z 2 oder 3 GebAG 1975 kann nicht schon ausschlaggebend dafür sein, dass eine Gebührenobergrenze von EUR 60,-- pro Stunde (§ 34 Abs 3 Z 1
+  GebAG 1975) eingezogen wäre«. Die Eingabe `Qualifikation` ist die Stufe der Tätigkeit, nicht der Abschluss der Person.
+
+## Spannungen
+
+### Ein verspäteter Hinweis mit anschließendem Auftrag zum Weitermachen
+**Art:** Gerichte
+
+**Wortlaut:** § 25 Abs 1a „Unterlässt der oder die Sachverständige diesen Hinweis, so entfällt insoweit der Gebührenanspruch.“, der Hinweis hat
+„rechtzeitig“ zu erfolgen (`NOR40164073`).
+
+**Rechtsprechung:** VwGH Ra 2021/16/0075 (`ECLI:AT:VWGH:2022:RA2021160075.L03`): Ein Hinweis muss »jedenfalls vor Anfall der Gebühren erfolgen«.
+OLG Graz RG0000084: Die Kürzung setzt voraus, dass nach einer (allenfalls auch verspäteten) Warnung kein Auftrag zur Fortführung erfolgt.
+
+**Modell:** Verspäteter Hinweis mit Fortführungsauftrag ergibt `offen` (`verspaetet_mit_auftrag_offen`).
+
+## Befunde
+
+* **Ohne Hinweis nur bis zum Richtwert (`ohne_hinweis_richtwert`):** Liegt die Gebühr über dem Richtwert und fehlt der Hinweis, bleibt nur der
+  Richtwert. Der Richtwert ist der Kostenvorschuss, sonst der Streitwert, sonst 2 000 Euro, beim Landesgericht und im Ermittlungsverfahren 4 000 Euro.
+* **Die Schwelle ist scharf (`bis_richtwert_voll`):** Bis zum Richtwert einschließlich braucht es keinen Hinweis.
+* **Stundensätze seit 2024 sind die mit 45 vH erhöhten Grundbeträge (`saetze_aus_verordnung`):** Die Anmerkungen im RIS stimmen mit der
+  Verordnung überein; wo die Verordnung von 2007 die Beträge schon erhöht hatte (§§ 32, 35, 36), mit 17 vH und dann 45 vH.
+* **Ab 2025 kein richterliches Ermessen mehr bei der Kürzung (`viertel_weniger`):** Für Aufträge ab 1. 1. 2015 ist es ein Viertel; davor war die
+  Höhe der Kürzung Ermessen (`none`).
+
+## Nicht modelliert
+
+* Die Tarife der §§ 43 bis 51 (ärztliche, anthropologische und andere Leistungen) und die Vorschüsse (§ 26).
+* Die Reise- und Aufenthaltskosten (§§ 27 bis 29, sinngemäß nach den Zeugenbestimmungen, `AustrianLawLean.GebAG.Zeuge`), die Hilfskräfte (§ 30)
+  und die Kosten nach § 31 Abs 1 Z 1, 2, 4, 5 (Ersatz der tatsächlichen Kosten) und Z 6 (Umsatzsteuer).
+* Volle Seiten nach § 31 Abs 1 Z 3 bei nicht nur aus Text bestehenden Schriftstücken (Eingabe der Seitenzahl ist nicht vorgesehen), Teilmengen
+  unter 1 000 Schriftzeichen (`none`).
+* Die Gebührenordnungen nach § 34 Abs 4 und die Schätzung nach § 34 Abs 5 (§ 273 ZPO), die Gebühr nach § 35 Abs 2 und § 37 Abs 2.
+* Beträge für Tätigkeiten, die vor dem 1. 1. 2024 begonnen wurden (`none`), und Aufträge vor dem 1. 1. 2008.
+* Im Verwaltungsverfahren wendet der VwGH § 25 Abs 1a nur differenziert sinngemäß an (Ra 2021/16/0075, `L07`); hier nur die Gerichte.
+
+Keine Rechtsauskunft. Siehe README.
+-/
+
+-- Modultabelle: §§ 25, 31, 32, 34 bis 37 GebAG (Warnpflicht und Gebühren der Sachverständigen) | `ohne_hinweis_richtwert`, `bis_richtwert_voll`, `saetze_aus_verordnung`
+
+namespace AustrianLawLean.GebAG.Sachverstaendige
+
+open AustrianLawLean.AVG.Fristen (Tag tagNr)
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
+
+/-! ## Geltungsbeginn -/
+
+/-- Die Beträge der Verordnung BGBl. II Nr. 430/2023 gelten für Tätigkeiten, die ab dem 1. 1. 2024 begonnen wurden (§ 2 Abs 2; Beginn am Tag des
+    Inkrafttretens wie in `Zeuge.stufeAm`, Lesart). -/
+def betraegeAb : Tag := tagNr 2024 1 1
+
+/-- § 25 Abs 1a gilt in dieser Gestalt für Aufträge ab dem 1. 1. 2008. -/
+def warnpflichtAb : Tag := tagNr 2008 1 1
+
+/-- § 25 Abs 3 Satz 2 kürzt um ein Viertel bei Aufträgen ab dem 1. 1. 2015 (Art 7 BGBl. I Nr. 71/2014). -/
+def viertelAb : Tag := tagNr 2015 1 1
+
+/-! ## § 25 Abs 1a: Warnpflicht -/
+
+/-- Was der Sachverständige über die zu erwartende Gebühr mitgeteilt hat. -/
+inductive Hinweis where
+  | keiner
+  /-- Rechtzeitig, mit dem genannten Betrag in Cent. -/
+  | rechtzeitig (betrag : Nat)
+  /-- Ohne Betrag (RL0000247: genügt nicht). -/
+  | ohneBetrag
+  /-- Erst nach Anfall; `fortfuehrungsauftrag`: Das Gericht hat danach (sinngemäß) zum Weitermachen aufgetragen. -/
+  | verspaetet (fortfuehrungsauftrag : Bool)
+  deriving DecidableEq, Repr
+
+/-- Die Lage für den Richtwert. -/
+structure Warnlage where
+  /-- Höhe des Kostenvorschusses, falls einer erlegt ist. -/
+  vorschussCent : Option Nat
+  /-- Wert des Streitgegenstands, falls es einen gibt. -/
+  streitwertCent : Option Nat
+  /-- Verfahren vor dem Landesgericht oder Ermittlungsverfahren der Staatsanwaltschaft. -/
+  landesgerichtOderErmittlung : Bool
+  auftrag : Tag
+  hinweis : Hinweis
+  deriving Repr
+
+/-- **Der Richtwert** (Reihenfolge nach VwGH Ra 2021/16/0075): Vorschuss, sonst Streitwert, sonst 2 000 bzw. 4 000 Euro. -/
+def richtwert (l : Warnlage) : Nat :=
+  match l.vorschussCent, l.streitwertCent with
+  | some v, _ => v
+  | none, some s => s
+  | none, none => if l.landesgerichtOderErmittlung then 400000 else 200000
+
+/-- Ergebnis der Warnpflicht für eine Gebühr. -/
+inductive Warnergebnis where
+  /-- Die Gebühr entfällt nicht. -/
+  | voll
+  /-- Die Gebühr entfällt, soweit sie den Betrag übersteigt. -/
+  | hoechstens (betrag : Nat)
+  | offen
+  /-- Auftrag vor dem 1. 1. 2008. -/
+  | nichtModelliert
+  deriving DecidableEq, Repr
+
+/-- **§ 25 Abs 1a:** Bis zum Richtwert keine Folge; darüber kommt es auf den Hinweis an. -/
+def warnpflicht (l : Warnlage) (gebuehrCent : Nat) : Warnergebnis :=
+  if l.auftrag < warnpflichtAb then .nichtModelliert
+  else if gebuehrCent ≤ richtwert l then .voll
+  else match l.hinweis with
+    | .rechtzeitig n => if gebuehrCent ≤ n then .voll else .offen
+    | .keiner => .hoechstens (richtwert l)
+    | .ohneBetrag => .hoechstens (richtwert l)
+    | .verspaetet false => .hoechstens (richtwert l)
+    | .verspaetet true => .offen
+
+/-- **Bis zum Richtwert einschließlich** braucht es keinen Hinweis. -/
+theorem bis_richtwert_voll (l : Warnlage) (g : Nat) (ha : warnpflichtAb ≤ l.auftrag) (h : g ≤ richtwert l) :
+    warnpflicht l g = .voll := by
+  unfold warnpflicht
+  rw [ite_eq_right (Nat.not_lt.mpr ha), ite_eq_left h]
+
+/-- **Ohne Hinweis** bleibt über dem Richtwert nur der Richtwert. -/
+theorem ohne_hinweis_richtwert (l : Warnlage) (g : Nat) (ha : warnpflichtAb ≤ l.auftrag) (h : richtwert l < g)
+    (k : l.hinweis = .keiner) : warnpflicht l g = .hoechstens (richtwert l) := by
+  unfold warnpflicht
+  rw [ite_eq_right (Nat.not_lt.mpr ha), ite_eq_right (Nat.not_le.mpr h), k]
+
+/-- **Verspäteter Hinweis mit Fortführungsauftrag:** die Gerichte gehen auseinander, also `offen`. -/
+theorem verspaetet_mit_auftrag_offen (l : Warnlage) (g : Nat) (ha : warnpflichtAb ≤ l.auftrag) (h : richtwert l < g)
+    (k : l.hinweis = .verspaetet true) : warnpflicht l g = .offen := by
+  unfold warnpflicht
+  rw [ite_eq_right (Nat.not_lt.mpr ha), ite_eq_right (Nat.not_le.mpr h), k]
+
+/-- Landesgericht ohne Vorschuss und Streitwert: 4 000 Euro, Grenze auf den Cent. -/
+def beispielLandesgericht : Warnlage := ⟨none, none, true, tagNr 2026 3 1, .keiner⟩
+
+example : warnpflicht beispielLandesgericht 400000 = .voll ∧ warnpflicht beispielLandesgericht 400001 = .hoechstens 400000 ∧
+    warnpflicht { beispielLandesgericht with landesgerichtOderErmittlung := false } 200001 = .hoechstens 200000 ∧
+    warnpflicht { beispielLandesgericht with vorschussCent := some 100000 } 100001 = .hoechstens 100000 ∧
+    warnpflicht { beispielLandesgericht with streitwertCent := some 500000 } 500000 = .voll ∧
+    warnpflicht { beispielLandesgericht with hinweis := .rechtzeitig 600000 } 600000 = .voll ∧
+    warnpflicht { beispielLandesgericht with hinweis := .rechtzeitig 600000 } 600001 = .offen ∧
+    warnpflicht { beispielLandesgericht with hinweis := .ohneBetrag } 400001 = .hoechstens 400000 ∧
+    warnpflicht { beispielLandesgericht with hinweis := .verspaetet false } 400001 = .hoechstens 400000 ∧
+    warnpflicht { beispielLandesgericht with hinweis := .verspaetet true } 400001 = .offen ∧
+    warnpflicht { beispielLandesgericht with auftrag := tagNr 2007 12 31 } 100 = .nichtModelliert := by decide
+
+/-! ## § 25 Abs 3: unvollendet, verspätet, mangelhaft -/
+
+/-- **§ 25 Abs 3 Satz 1:** Bei Unvollendung aus Verschulden gibt es nichts, sonst den der Tätigkeit entsprechenden Teil (Eingabe). -/
+def unvollendet (ausVerschulden : Bool) (entsprechenderTeilCent : Nat) : Nat :=
+  if ausVerschulden then 0 else entsprechenderTeilCent
+
+/-- **§ 25 Abs 3 Satz 2:** Die Gebühr für Mühewaltung ist bei verschuldeter Fristüberschreitung oder bei einem Gutachten, das nur deshalb einer
+    Erörterung bedarf, um ein Viertel zu mindern. `none`: Auftrag vor dem 1. 1. 2015 oder ein Viertel nicht in ganzen Cent (die Rundung auf volle
+    Euro nach § 39 Abs 2 gilt für den Gebührenbetrag, nicht für diesen Zwischenschritt). -/
+def muehewaltungGemindert (auftrag : Tag) (mangel : Bool) (muehewaltungCent : Nat) : Option Nat :=
+  if !mangel then some muehewaltungCent
+  else if auftrag < viertelAb then none
+  else if muehewaltungCent % 4 = 0 then some (muehewaltungCent / 4 * 3) else none
+
+/-- **Ein Viertel weniger:** Die gekürzte Gebühr samt Viertel ergibt die volle. -/
+theorem viertel_weniger (t : Tag) (h : viertelAb ≤ t) (m : Nat) (hm : m % 4 = 0) :
+    ∃ g, muehewaltungGemindert t true m = some g ∧ g + m / 4 = m := by
+  refine ⟨m / 4 * 3, ?_, by omega⟩
+  unfold muehewaltungGemindert
+  simp [Nat.not_lt.mpr h, hm]
+
+example : muehewaltungGemindert (tagNr 2026 1 1) true 40000 = some 30000 ∧
+    muehewaltungGemindert (tagNr 2026 1 1) false 40000 = some 40000 ∧
+    muehewaltungGemindert (tagNr 2014 12 31) true 40000 = none ∧
+    muehewaltungGemindert (tagNr 2015 1 1) true 40001 = none ∧
+    unvollendet true 500 = 0 ∧ unvollendet false 500 = 500 := by decide
+
+/-! ## § 31: Schreibkosten und elektronischer Rechtsverkehr -/
+
+/-- **§ 31 Abs 1 Z 3** (ab 2024: 2,90 Euro je 1 000 Zeichen der Urschrift, 0,90 Euro je 1 000 Zeichen einer Ausfertigung), nur für Texte.
+    `ausfertigungZeichen` zählt alle Ausfertigungen zusammen. `none`: vor 2024 begonnen oder nicht in ganzen Tausendern. -/
+def schreibkosten (beginn : Tag) (urschriftZeichen ausfertigungZeichen : Nat) : Option Nat :=
+  if beginn < betraegeAb then none
+  else if urschriftZeichen % 1000 = 0 ∧ ausfertigungZeichen % 1000 = 0 then
+    some (urschriftZeichen / 1000 * 290 + ausfertigungZeichen / 1000 * 90)
+  else none
+
+/-- **§ 31 Abs 1a** (ab 2024: 13,20 Euro für Gutachten samt Gebührenantrag im elektronischen Rechtsverkehr, 2,30 Euro je weiterer notwendiger
+    Übersendung). Übersendungen zum Gebührenbestimmungsantrag zählen nicht mit (Satz 2). -/
+def ervGebuehr (beginn : Tag) (gutachtenPerErv : Bool) (weitereSendungen : Nat) : Option Nat :=
+  if beginn < betraegeAb then none
+  else some ((if gutachtenPerErv then 1320 else 0) + weitereSendungen * 230)
+
+example : schreibkosten (tagNr 2026 1 1) 10000 20000 = some (2900 + 1800) ∧ schreibkosten (tagNr 2026 1 1) 10500 0 = none ∧
+    schreibkosten (tagNr 2023 12 31) 1000 0 = none ∧ ervGebuehr (tagNr 2024 1 1) true 2 = some 1780 ∧
+    ervGebuehr (tagNr 2023 12 31) true 0 = none ∧ ervGebuehr (tagNr 2024 1 1) false 0 = some 0 := by decide
+
+/-! ## § 32: Entschädigung für Zeitversäumnis -/
+
+/-- **§ 32 Abs 1 und 2** (ab 2024: 32,90 Euro je begonnene Stunde). `minutenAusserNacht` und `minutenNacht` (22 bis 6 Uhr) sind die versäumten
+    Zeiten; `nachtVergeben`: Für die Nacht steht ein Schlafwagen oder die Nächtigungsgebühr zu (Z 2). Für Zeiten mit Anspruch auf Mühewaltung (Z 1)
+    ist `muehewaltungAnspruch` die Eingabe für die ganze Zeit. -/
+def zeitversaeumnis (beginn : Tag) (muehewaltungAnspruch nachtVergeben : Bool) (minutenAusserNacht minutenNacht : Nat) : Option Nat :=
+  if beginn < betraegeAb then none
+  else if muehewaltungAnspruch then some 0
+  else some (Zeuge.begonneneStunden (minutenAusserNacht + (if nachtVergeben then 0 else minutenNacht)) * 3290)
+
+/-- **§ 32 Abs 3:** Bei `faelle` Verhandlungen an einem Tag in Zusammenhang wird die versäumte Zeit zu gleichen Teilen aufgeteilt; je Fall zählt
+    die begonnene Stunde. -/
+def stundenJeFall (gesamtMinuten faelle : Nat) : Option Nat :=
+  if faelle = 0 then none else some ((gesamtMinuten + (60 * faelle - 1)) / (60 * faelle))
+
+example : zeitversaeumnis (tagNr 2026 1 1) false false 61 0 = some 6580 ∧ zeitversaeumnis (tagNr 2026 1 1) false false 60 0 = some 3290 ∧
+    zeitversaeumnis (tagNr 2026 1 1) false false 30 31 = some 6580 ∧ zeitversaeumnis (tagNr 2026 1 1) false true 30 31 = some 3290 ∧
+    zeitversaeumnis (tagNr 2026 1 1) true false 61 0 = some 0 ∧ zeitversaeumnis (tagNr 2023 12 31) false false 61 0 = none ∧
+    stundenJeFall 120 2 = some 1 ∧ stundenJeFall 121 2 = some 2 ∧ stundenJeFall 121 0 = none := by decide
+
+/-! ## § 34: Gebühr für Mühewaltung -/
+
+/-- Die Merkmale, die nach § 34 Abs 2 zum Tarif führen. -/
+structure Verfahrensart where
+  verfahrenshilfeEinerPartei : Bool
+  /-- Die oder der Sachverständige verzichtet auf die Zahlung der gesamten Gebühr aus Amtsgeldern. -/
+  verzichtAufAmtsgelder : Bool
+  strafsache : Bool
+  arbeitsrechtssacheNach50Abs2 : Bool
+  sozialrechtssache : Bool
+  insolvenz : Bool
+  ausserStreit : Bool
+  /-- Das Verfahren über das Erbrecht. -/
+  erbrechtsverfahren : Bool
+  verweisAndererVorschrift : Bool
+  deriving Repr
+
+/-- **§ 34 Abs 2 Satz 1:** Nach den Tarifen zu bestimmen (sonst nach Abs 1 nach den außergerichtlichen Einkünften). -/
+def nachTarif (v : Verfahrensart) : Bool :=
+  v.verfahrenshilfeEinerPartei || !v.verzichtAufAmtsgelder || v.strafsache || v.arbeitsrechtssacheNach50Abs2 || v.sozialrechtssache ||
+    v.insolvenz || (v.ausserStreit && !v.erbrechtsverfahren) || v.verweisAndererVorschrift
+
+/-- **§ 34 Abs 2 Satz 2:** Bei Leistungen, die nicht nach Tarif zu entlohnen sind, aber in einem Tarifverfahren erbracht werden, ist von der nach
+    Abs 1 bemessenen Gebühr ein Abschlag von 20 vH vorzunehmen. `none`, wenn 20 vH nicht in ganzen Cent sind. -/
+def mitAbschlag (v : Verfahrensart) (gebuehrNachAbs1Cent : Nat) : Option Nat :=
+  if !nachTarif v then some gebuehrNachAbs1Cent
+  else if gebuehrNachAbs1Cent % 5 = 0 then some (gebuehrNachAbs1Cent / 5 * 4) else none
+
+/-- Der bürgerliche Rechtsstreit ohne Verfahrenshilfe, mit Verzicht auf die Amtsgelder. -/
+def beispielZivil : Verfahrensart := ⟨false, true, false, false, false, false, false, false, false⟩
+
+example : nachTarif beispielZivil = false ∧ nachTarif { beispielZivil with verzichtAufAmtsgelder := false } = true ∧
+    nachTarif { beispielZivil with strafsache := true } = true ∧ nachTarif { beispielZivil with verfahrenshilfeEinerPartei := true } = true ∧
+    nachTarif { beispielZivil with ausserStreit := true } = true ∧
+    nachTarif { beispielZivil with ausserStreit := true, erbrechtsverfahren := true } = false ∧
+    nachTarif { beispielZivil with arbeitsrechtssacheNach50Abs2 := true } = true ∧
+    nachTarif { beispielZivil with sozialrechtssache := true } = true ∧ nachTarif { beispielZivil with insolvenz := true } = true ∧
+    nachTarif { beispielZivil with verweisAndererVorschrift := true } = true ∧
+    mitAbschlag beispielZivil 10000 = some 10000 ∧ mitAbschlag { beispielZivil with strafsache := true } 10000 = some 8000 ∧
+    mitAbschlag { beispielZivil with strafsache := true } 10001 = none := by decide
+
+/-- Die Qualifikationsstufen des § 34 Abs 3 (Z 1 bis 3). -/
+inductive Qualifikation where
+  | keineQualifizierte
+  | hoeherSchule
+  | universitaet
+  deriving DecidableEq, Repr
+
+/-- **§ 34 Abs 3:** Gebührenrahmen je begonnene Stunde in Cent, Werte ab 1. 1. 2024. -/
+def rahmen : Qualifikation → Nat × Nat
+  | .keineQualifizierte => (2900, 8700)
+  | .hoeherSchule => (7250, 14500)
+  | .universitaet => (11600, 21750)
+
+/-- **§ 34 Abs 1 und 3:** Ist ein Stundensatz zulässig? `nein` unter dem Mindestsatz; im Rahmen `ja`; außerhalb des Rahmens nur, soweit anderes
+    nachgewiesen ist (`offen`), sonst `nein`. `none` vor 2024. Die Bemessung im Rahmen bleibt richterliches Ermessen. -/
+def satzZulaessig (beginn : Tag) (q : Qualifikation) (nachweisAnderes : Bool) (satzCent : Nat) : Option Wertung :=
+  if beginn < betraegeAb then none
+  else if satzCent < 2900 then some .nein
+  else if (rahmen q).1 ≤ satzCent ∧ satzCent ≤ (rahmen q).2 then some .ja
+  else if nachweisAnderes then some .offen else some .nein
+
+/-- **Der Mindestsatz gilt immer:** Auch mit Nachweis ist ein Satz unter 29 Euro unzulässig. -/
+theorem mindestsatz (t : Tag) (h : betraegeAb ≤ t) (q : Qualifikation) (n : Bool) (s : Nat) (hs : s < 2900) :
+    satzZulaessig t q n s = some .nein := by
+  unfold satzZulaessig
+  rw [ite_eq_right (Nat.not_lt.mpr h), ite_eq_left hs]
+
+/-- Die Rahmen überlappen sich nicht rückwärts: Die höhere Stufe beginnt und endet höher. -/
+theorem rahmen_steigt : (rahmen .keineQualifizierte).1 < (rahmen .hoeherSchule).1 ∧
+    (rahmen .hoeherSchule).1 < (rahmen .universitaet).1 ∧ (rahmen .keineQualifizierte).2 < (rahmen .hoeherSchule).2 ∧
+    (rahmen .hoeherSchule).2 < (rahmen .universitaet).2 := by decide
+
+example : satzZulaessig (tagNr 2026 1 1) .universitaet false 11600 = some .ja ∧
+    satzZulaessig (tagNr 2026 1 1) .universitaet false 21750 = some .ja ∧
+    satzZulaessig (tagNr 2026 1 1) .universitaet false 21751 = some .nein ∧
+    satzZulaessig (tagNr 2026 1 1) .universitaet true 21751 = some .offen ∧
+    satzZulaessig (tagNr 2026 1 1) .universitaet false 11599 = some .nein ∧
+    satzZulaessig (tagNr 2026 1 1) .keineQualifizierte false 2900 = some .ja ∧
+    satzZulaessig (tagNr 2026 1 1) .keineQualifizierte false 2899 = some .nein ∧
+    satzZulaessig (tagNr 2023 12 31) .universitaet false 12000 = none := by decide
+
+/-! ## § 35: Teilnahme an der Verhandlung und § 36: Aktenstudium -/
+
+/-- **§ 35 Abs 1** (Werte ab 2024): je begonnene Stunde 49 Euro, bei Tätigkeiten der Stufe Z 1 32,90; zwischen 20 und 6 Uhr, an Samstagen,
+    Sonntagen und Feiertagen 76,10 bzw. 54,20. `zeitraumErhoeht` gibt an, ob die Stunde in diese Zeit fällt (Stunden, die nur teilweise
+    hineinfallen, ordnet der Aufrufer zu). -/
+def teilnahmeSatz (beginn : Tag) (q : Qualifikation) (zeitraumErhoeht : Bool) : Option Nat :=
+  if beginn < betraegeAb then none
+  else some (match q, zeitraumErhoeht with
+    | .keineQualifizierte, false => 3290
+    | .keineQualifizierte, true => 5420
+    | _, false => 4900
+    | _, true => 7610)
+
+/-- **§ 35 Abs 1:** Gebühr für die Teilnahme; nichts, soweit für dieselbe Zeit Mühewaltung nach § 34 oder § 35 Abs 2 geltend gemacht wird. -/
+def teilnahmeGebuehr (beginn : Tag) (q : Qualifikation) (zeitraumErhoeht muehewaltungGeltend : Bool) (minuten : Nat) : Option Nat :=
+  if muehewaltungGeltend then some 0
+  else (teilnahmeSatz beginn q zeitraumErhoeht).map (· * Zeuge.begonneneStunden minuten)
+
+example : teilnahmeGebuehr (tagNr 2026 1 1) .universitaet false false 90 = some 9800 ∧
+    teilnahmeGebuehr (tagNr 2026 1 1) .universitaet true false 60 = some 7610 ∧
+    teilnahmeGebuehr (tagNr 2026 1 1) .keineQualifizierte false false 61 = some 6580 ∧
+    teilnahmeGebuehr (tagNr 2026 1 1) .keineQualifizierte true false 1 = some 5420 ∧
+    teilnahmeGebuehr (tagNr 2026 1 1) .hoeherSchule false true 90 = some 0 ∧
+    teilnahmeGebuehr (tagNr 2023 1 1) .hoeherSchule false false 90 = none := by decide
+
+/-- **§ 36** (ab 2024): Rahmen der Gebühr für das Studium von `baende` Aktenbänden in Cent: 11 bis 65,10 Euro für den ersten Band, für jeden
+    weiteren bis zu 57,60 Euro mehr. `none` ohne Band oder vor 2024. -/
+def aktenstudium (beginn : Tag) (baende : Nat) : Option (Nat × Nat) :=
+  if beginn < betraegeAb ∨ baende = 0 then none else some (1100, 6510 + (baende - 1) * 5760)
+
+/-- Mehr Bände heben nur die Obergrenze, um genau 57,60 Euro je Band. -/
+theorem aktenstudium_je_band (t : Tag) (h : betraegeAb ≤ t) (n : Nat) (hn : n ≠ 0) :
+    aktenstudium t (n + 1) = (aktenstudium t n).map (fun p => (p.1, p.2 + 5760)) := by
+  unfold aktenstudium
+  simp [Nat.not_lt.mpr h, hn]
+  omega
+
+example : aktenstudium (tagNr 2026 1 1) 1 = some (1100, 6510) ∧ aktenstudium (tagNr 2026 1 1) 3 = some (1100, 18030) ∧
+    aktenstudium (tagNr 2026 1 1) 0 = none ∧ aktenstudium (tagNr 2023 12 31) 1 = none := by decide
+
+/-! ## § 37 Abs 1: Überprüfung eines anderen Gutachtens -/
+
+/-- **§ 37 Abs 1:** Doppelte Gebühr des überprüften Gutachtens, bei einander widersprechenden die des höher vergebührten (samt Befund), in Cent.
+    `none` ohne Gutachten. Die Eingaben sind die nach dem Gesetz vorgesehenen Gebühren. -/
+def ueberpruefungsGebuehr (gebuehren : List Nat) : Option Nat :=
+  if gebuehren.isEmpty then none else some (2 * gebuehren.foldl Nat.max 0)
+
+example : ueberpruefungsGebuehr [100000] = some 200000 ∧ ueberpruefungsGebuehr [100000, 150000] = some 300000 ∧
+    ueberpruefungsGebuehr [150000, 100000] = some 300000 ∧ ueberpruefungsGebuehr [] = none := by decide
+
+/-! ## Die Beträge und die Verordnungen -/
+
+/-- **Die Werte ab 2024 aus dem Gesetzestext:** Wo die Verordnung von 2007 noch nicht erfasst hatte (§ 31 und § 34), ist es der Grundbetrag mit
+    45 vH (§ 31 Abs 1a: 10 vH), sonst zuerst 17 vH, dann 45 vH, jeweils auf volle 10 Cent. Prüft die Zahlen des Modells am Rechenweg. -/
+theorem saetze_aus_verordnung :
+    Zeuge.aufgewertet 200 45 = 290 ∧ Zeuge.aufgewertet 60 45 = 90 ∧ Zeuge.aufgewertet 1200 10 = 1320 ∧ Zeuge.aufgewertet 210 10 = 230 ∧
+    Zeuge.aufgewertet 2000 45 = 2900 ∧ Zeuge.aufgewertet 6000 45 = 8700 ∧ Zeuge.aufgewertet 5000 45 = 7250 ∧
+    Zeuge.aufgewertet 10000 45 = 14500 ∧ Zeuge.aufgewertet 8000 45 = 11600 ∧ Zeuge.aufgewertet 15000 45 = 21750 ∧
+    Zeuge.aufgewertet (Zeuge.aufgewertet 1940 17) 45 = 3290 ∧ Zeuge.aufgewertet (Zeuge.aufgewertet 2890 17) 45 = 4900 ∧
+    Zeuge.aufgewertet (Zeuge.aufgewertet 4490 17) 45 = 7610 ∧ Zeuge.aufgewertet (Zeuge.aufgewertet 3200 17) 45 = 5420 ∧
+    Zeuge.aufgewertet (Zeuge.aufgewertet 650 17) 45 = 1100 ∧ Zeuge.aufgewertet (Zeuge.aufgewertet 3840 17) 45 = 6510 ∧
+    Zeuge.aufgewertet (Zeuge.aufgewertet 3390 17) 45 = 5760 := by decide
+
+end AustrianLawLean.GebAG.Sachverstaendige
