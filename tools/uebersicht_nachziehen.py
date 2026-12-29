@@ -10,7 +10,10 @@ dieselben Stellen geändert hat. Dann, im angehaltenen Merge:
 Regeln je Konfliktstelle (dreiseitig, Wort für Wort):
 * beide Seiten fügen nur hinzu: beides, erst die eigene, dann die fremde Ergänzung (gleiche Reihenfolge in Seite, Modul und
   Testliste);
-* Zähler (Sprungleiste, `anzahl_…`, Zeilen je Abschnitt): Zuwächse beider Seiten addiert;
+* Zähler (Sprungleiste, `anzahl_…`, erste Berufszeile): Zuwächse beider Seiten addiert;
+* Meldepflichten: Der Test führt Zeilen nach ihrer Nummer im Abschnitt. Nummern, Zeilen je Abschnitt und Prüfsummen
+  werden aus der zusammengeführten Seite neu gebildet; jede Zeile muss dabei unverändert von einer der beiden Seiten
+  stammen (ihre Prüfsumme und ihr Satz wandern mit);
 * Prüfsumme des Textes außerhalb der Tabellen: nach dem Merge neu gebildet und **gemeldet** (bitte nachsehen);
 * alles andere bleibt als Konflikt stehen.
 Ergebnis immer mit den Tests und einem Bau der betroffenen Module prüfen. Neue Beiträge gleich nach `site/beitraege/`
@@ -18,7 +21,10 @@ legen (AGENTS.md, Abschnitt 3), dann entsteht kein Konflikt.
 """
 from __future__ import annotations
 
+import ast
 import difflib
+import hashlib
+import json
 import pathlib
 import re
 import subprocess
@@ -26,9 +32,10 @@ import sys
 import tempfile
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+im_konflikt: set[str] = set()
 DATEIEN = re.compile(r"site/(fristen|meldepflichten|altersgrenzen|aufbewahrung|betraege)\.md"
                      r"|AustrianLawLean/\w+/Uebersicht\.lean|verify/test_uebersicht_\w+\.py")
-ZAEHLER = re.compile(r"\]\(#|anzahl|ZEILEN_JE|\.length")
+ZAEHLER = re.compile(r"\]\(#|anzahl|ERSTE_BERUFSZEILE|\.length")
 SUMME = re.compile(r"[0-9a-f]{10}|[0-9a-f]{16}|[0-9a-f]{64}")
 
 
@@ -132,10 +139,73 @@ def neue_summe(test: str) -> str | None:
     return m.group(1) if m else None
 
 
+MELDE_TEST = "verify/test_uebersicht_meldepflichten.py"
+MELDE_SEITE = "site/meldepflichten.md"
+
+
+def zeigen(wo: str) -> str:
+    return subprocess.run(["git", "show", wo], cwd=ROOT, check=True, capture_output=True, text=True).stdout
+
+
+def melde_zeilen(seite: str) -> list[tuple[int, int, str]]:
+    """(Abschnitt, Nummer, Zeile) wie im Test."""
+    aus = []
+    for i, block in enumerate(re.split(r"^## ", seite, flags=re.M)[1:]):
+        tz = [z for z in block.split("\n")[1:] if z.startswith("|")]
+        aus += [(i, n, z) for n, z in enumerate(tz[2:], 1)]
+    return aus
+
+
+def konstanten(text: str) -> dict:
+    aus = {}
+    for k in ast.parse(text).body:
+        ziel = k.target if isinstance(k, ast.AnnAssign) else k.targets[0] if isinstance(k, ast.Assign) else None
+        if getattr(ziel, "id", "") in ("AUS_MODUL", "SOLL_NUR_RIS", "SOLL_ZEILEN"):
+            aus[ziel.id] = ast.literal_eval(k.value)
+    return aus
+
+
+def melde_nummern() -> None:
+    """Zeilennummern, Zahlen je Abschnitt und Prüfsummen des Tests der Meldepflichten nach dem Merge neu bilden."""
+    def summe(z: str) -> str:
+        return hashlib.sha256(z.encode("utf-8")).hexdigest()[:10]
+
+    eintrag: dict[str, object] = {}   # Prüfsumme der Zeile → Eintrag aus AUS_MODUL, oder None (nur RIS)
+    bekannt: set[str] = set()
+    for stufe in (":2:", ":3:"):
+        k = konstanten(zeigen(stufe + MELDE_TEST))
+        for i, n, z in melde_zeilen(zeigen(stufe + MELDE_SEITE) if stufe + MELDE_SEITE in im_konflikt else
+                                    zeigen(("HEAD:" if stufe == ":2:" else "MERGE_HEAD:") + MELDE_SEITE)):
+            h = summe(z)
+            if h not in k["SOLL_ZEILEN"]:
+                continue
+            bekannt.add(h)
+            eintrag[h] = k["AUS_MODUL"].get((i, n))
+    zeilen = melde_zeilen((ROOT / MELDE_SEITE).read_text(encoding="utf-8"))
+    fremd = [(i, n) for i, n, z in zeilen if summe(z) not in bekannt]
+    if fremd:
+        print(f"{MELDE_TEST}: Zeilen, die von keiner Seite stammen {fremd[:5]}; Nummern nicht neu gebildet")
+        return
+    q = lambda v: json.dumps(v, ensure_ascii=False)
+    aus = "".join(f"    ({i}, {n}): (" + ", ".join(q(x) for x in eintrag[summe(z)]) + "),\n"
+                  for i, n, z in zeilen if eintrag[summe(z)])
+    nur = ", ".join(f"({i}, {n})" for i, n, z in zeilen if not eintrag[summe(z)])
+    je = [sum(1 for a, _, _ in zeilen if a == i) for i in range(zeilen[-1][0] + 1)]
+    p = ROOT / MELDE_TEST
+    t = p.read_text(encoding="utf-8")
+    t = re.sub(r"^AUS_MODUL = \{\n.*?^\}", lambda m: "AUS_MODUL = {\n" + aus + "}", t, count=1, flags=re.M | re.S)
+    t = re.sub(r"^SOLL_NUR_RIS = .*$", lambda m: "SOLL_NUR_RIS = {" + nur + "}", t, count=1, flags=re.M)
+    t = re.sub(r"^ZEILEN_JE_ABSCHNITT = .*$", lambda m: f"ZEILEN_JE_ABSCHNITT = {je}", t, count=1, flags=re.M)
+    t = re.sub(r"^SOLL_ZEILEN: list\[str\] = .*$", lambda m: "SOLL_ZEILEN: list[str] = " + q([summe(z) for _, _, z in zeilen]),
+               t, count=1, flags=re.M)
+    p.write_text(t, encoding="utf-8")
+
+
 def main() -> int:
     offen_dateien = subprocess.run(["git", "diff", "--name-only", "--diff-filter=U"], cwd=ROOT, check=True,
                                    capture_output=True, text=True).stdout.split()
     geloest, rest = [], []
+    im_konflikt.update(f":{s}:{p}" for p in offen_dateien for s in (2, 3))
     for pfad in offen_dateien:
         if not DATEIEN.fullmatch(pfad):
             rest.append(pfad)
@@ -145,6 +215,8 @@ def main() -> int:
         (rest if n else geloest).append(pfad)
         print(f"{pfad}: {'gelöst' if not n else f'{n} Stelle(n) offen'}")
     tests = [p for p in geloest if p.startswith("verify/")]
+    if MELDE_TEST in tests and MELDE_SEITE not in rest:
+        melde_nummern()
     for pfad in tests:
         p = ROOT / pfad
         t = p.read_text(encoding="utf-8")
