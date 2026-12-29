@@ -309,6 +309,7 @@ DIAGRAMM_SEITEN = [
     ("site/kuendigung-miete-diagramm.md", "diagramme/kuendigung-miete.html"),
     ("site/befristung-diagramm.md", "diagramme/befristung.html"),
     ("site/miethoehe-diagramm.md", "diagramme/miethoehe.html"),
+    ("site/abloese-diagramm.md", "diagramme/abloese.html"),
     ("site/bescheid-diagramm.md", "diagramme/bescheid.html"),
     ("site/hinterlegung-diagramm.md", "diagramme/hinterlegung.html"),
     ("site/saeumnis-diagramm.md", "diagramme/saeumnis.html"),
