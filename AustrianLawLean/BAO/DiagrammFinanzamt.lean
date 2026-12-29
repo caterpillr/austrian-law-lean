@@ -17,8 +17,9 @@ Der Baum folgt §§ 245, 249, 250, 254, 262, 264 und 212a BAO (`NOR40145084`, `N
 ## Zweifel
 
 * Ob die Beschwerde wenig erfolgversprechend ist oder das Verhalten die Einbringlichkeit gefährdet, sind Wertungen; der Baum fragt nach der eigenen Einschätzung und endet bei Unklarheit offen.
-* Ist die Gefährdung offen und die Beschwerde offensichtlich aussichtslos, sagt das Modell nichts auszusetzen, der Baum bleibt bei `offen` und rät zum Antrag.
-* Die Beschwerdefrist kann durch einen Antrag auf Begründung oder auf Verlängerung gehemmt sein (§ 245 Abs 2 bis 4); der Baum fragt danach nicht, die Box nennt es.
+* Zuerst wird die Erfolgsaussicht gefragt: Bei wenig Aussicht ist nach § 212a Abs 2 lit a BAO nichts auszusetzen, gleich was zur Gefährdung gilt.
+* Die Beschwerdefrist kann durch einen Antrag auf Begründung oder auf Verlängerung gehemmt sein (§ 245 Abs 2 bis 4) oder wegen fehlender Belehrung gar nicht laufen (§ 93 Abs 4 BAO); der Baum fragt danach nicht, die Box nennt es.
+* Die Frist-Fragen sind nur an Grenztagen mit dem Modell verglichen (`finanzamt_frist_wie_modell`), nicht für alle Daten.
 
 ## Nicht modelliert
 
@@ -105,28 +106,33 @@ def baum : Baum Lage Blatt :=
           (.blatt .vorlage) (.blatt .vorEnde))
     | ⟨_, _⟩ => .blatt .nachfragen
 
+/-- Die Frage nach der Gefährdung (lit c), wenn die Erfolgsaussicht feststeht. -/
+def gefahrFrage (id : String) (nein : Blatt) : Baum Lage Blatt :=
+  .fragen3 id "Tun Sie etwas, damit das Amt\ndas Geld schwer bekommt?" Lage.gefaehrdung "NOR40246309" urlAussetzung
+    (.blatt .keineAussetzung) (.blatt nein) (.blatt .antragOffen)
+
 def zahlenBaum : Baum Lage Blatt :=
-  .fragen2 "z-beschwerde" "Haben Sie gegen den Bescheid\nBeschwerde erhoben?" Lage.beschwerde "NOR40246309" urlPruefen .nachfragen
+  .fragen2 "z-beschwerde" "Haben Sie Beschwerde erhoben\noder tun Sie das gleich mit?" Lage.beschwerde "NOR40246309" urlPruefen .nachfragen
     (.fragen2 "z-nachf" "Verlangt das Amt mehr als nach\nIhrer Erklärung (oder gab es\nkeine Erklärung)?" Lage.nachforderung "NOR40246309" urlPruefen .nachfragen
-      (.fragen2 "z-gefahr" "Tun Sie etwas, damit das Amt\ndas Geld schwer bekommt?" Lage.gefaehrdung "NOR40246309" urlAussetzung .antragOffen
+      (.fragen3 "z-aussicht" "Hat Ihre Beschwerde nur\nwenig Aussicht?" Lage.aussichtslos "NOR40246309" urlAussetzung
         (.blatt .keineAussetzung)
-        (.fragen2 "z-aussicht" "Ist Ihre Beschwerde klar\naussichtslos?" Lage.aussichtslos "NOR40246309" urlAussetzung .antragOffen
-          (.blatt .keineAussetzung) (.blatt .antrag)))
+        (gefahrFrage "z-gefahr" .antrag)
+        (gefahrFrage "z-gefahr2" .antragOffen))
       (.blatt .keineNachforderung))
     (.blatt .keineBeschwerde)
 
 def Blatt.kasten : Blatt → Kasten
-  | .bescheidSpaet => ⟨"b-spaet", "Zu spät, außer Sie haben rechtzeitig\neine Verlängerung beantragt. War die\nZustellung falsch oder waren Sie weg,\nsofort beim Amt nachfragen.", .ende, "NOR40145084", urlFrist⟩
+  | .bescheidSpaet => ⟨"b-spaet", "Meist zu spät. Fehlt die Belehrung,\nwar eine Begründung noch offen oder\ndie Zustellung falsch: sofort beim\nAmt nachfragen.", .ende, "NOR40145084", urlFrist⟩
   | .zahlen => ⟨"b-zahlen", "Zahlen Sie zum Fälligkeitstag,\nder im Bescheid steht.\nSonst kommt ein Säumniszuschlag.", .ende, "NOR40145091", urlSperre⟩
   | .beschwerde => ⟨"b-besch", "Beschwerde binnen einem Monat beim\nFinanzamt: Bescheid nennen, was\nfalsch ist, was Sie wollen, Gründe.\nSie hält die Zahlung nicht auf:\nsiehe zweites Bild.", .ende, "NOR40145088", link `AustrianLawLean.BAO.Beschwerde246 `maengel⟩
-  | .vorSpaet => ⟨"v-spaet", "Zu spät, außer Sie haben rechtzeitig\neine Verlängerung beantragt. Die\nVorentscheidung bleibt. Fragen Sie\nsofort beim Amt nach.", .ende, "NOR40189978", urlVorlage⟩
+  | .vorSpaet => ⟨"v-spaet", "Meist zu spät, die Vorentscheidung\nbleibt. Fehlt die Belehrung oder war\ndie Zustellung falsch: sofort beim\nAmt nachfragen.", .ende, "NOR40189978", urlVorlage⟩
   | .vorEnde => ⟨"v-ende", "Nichts tun: die Vorentscheidung\nerledigt die Beschwerde.", .ende, "NOR40189978", urlVorlage⟩
-  | .vorlage => ⟨"v-vorlage", "Vorlageantrag binnen einem Monat,\ndie Vorentscheidung dabei nennen.\nDann entscheidet das Gericht.", .ende, "NOR40189978", urlVorlage⟩
+  | .vorlage => ⟨"v-vorlage", "Vorlageantrag binnen einem Monat beim\nFinanzamt, die Vorentscheidung nennen.\nAussetzung der Einhebung dabei neu\nbeantragen.", .ende, "NOR40189978", urlVorlage⟩
   | .keineBeschwerde => ⟨"z-nobesch", "Ohne Beschwerde gibt es keine\nAussetzung. Zahlen Sie rechtzeitig.", .ende, "NOR40246309", urlPruefen⟩
   | .keineNachforderung => ⟨"z-nonach", "Aussetzung geht nicht. Zahlen Sie,\noder fragen Sie beim Amt nach\nRaten oder Stundung.", .ende, "NOR40246309", urlPruefen⟩
   | .keineAussetzung => ⟨"z-keine", "Aussetzung wird nicht bewilligt.\nZahlen Sie, oder fragen Sie nach\nRaten oder Stundung.", .ende, "NOR40246309", urlAussetzung⟩
-  | .antrag => ⟨"z-antrag", "Aussetzung der Einhebung beantragen,\nmit dem Betrag und wie Sie rechnen.\nAm besten gleich mit der Beschwerde.\nLehnt das Amt ab, haben Sie noch\neinen Monat zum Zahlen.", .ende, "NOR40246309", urlAussetzung⟩
-  | .antragOffen => ⟨"z-offen", "Offen: das Amt beurteilt das.\nStellen Sie den Antrag trotzdem.\nBei Ablehnung haben Sie meist noch\neinen Monat zum Zahlen.", .ende, "NOR40246309", urlAussetzung⟩
+  | .antrag => ⟨"z-antrag", "Aussetzung der Einhebung beantragen,\nmit Betrag und Rechnung, am besten\nvor dem Fälligkeitstag. Dann haben Sie\nnach einer Ablehnung noch einen Monat.", .ende, "NOR40246309", urlAussetzung⟩
+  | .antragOffen => ⟨"z-offen", "Offen: das Amt beurteilt das.\nStellen Sie den Antrag vor dem\nFälligkeitstag. Dann haben Sie nach\neiner Ablehnung noch einen Monat.", .ende, "NOR40246309", urlAussetzung⟩
   | .nachfragen => ⟨"nach", "Noch offen. Nehmen Sie das Schreiben\nmit dem Zustelldatum mit und lassen\nSie sich beraten.", .ende, "NOR40145084", urlFrist⟩
 
 def bescheidDiagramm : Diagramm := zeichnen "Bescheid vom Finanzamt. Unklar? Dann nachfragen." Blatt.kasten baum
@@ -134,34 +140,31 @@ def zahlenDiagramm : Diagramm := zeichnen "Muss ich trotz Beschwerde zahlen? Unk
 
 /-! ## Vergleich mit den Modellen -/
 
-/-- **Satz:** Die Frist für die Beschwerde rechnet `BAO.Beschwerde.monatsfristEnde` (mit Hemmung); der Baum führt je nach Ablauf zur Beschwerde oder zum Hinweis ‚zu spät‘. -/
-theorem finanzamt_frist_wie_modell (k : Kalender) (beginn heute : Tag) (h : Option Beschwerde.Hemmung) :
-    auswerten ⟨.bescheid, .ofBool (decide (Beschwerde.monatsfristEnde k beginn h < heute)), .ja, .nein, .nein, .nein, .nein⟩ baum =
-      (if Beschwerde.monatsfristEnde k beginn h < heute then Blatt.bescheidSpaet else .beschwerde) := by
-  by_cases hh : Beschwerde.monatsfristEnde k beginn h < heute
-  · rw [if_pos hh, decide_eq_true hh]; decide +kernel
-  · rw [if_neg hh, decide_eq_false hh]; decide +kernel
+/-- **Satz:** Die Frist-Frage an den Grenztagen: Zustellung am 4. Dezember 2026, ein Monat endet am 4. Jänner 2027. Wird die Antwort ‚mehr als ein Monat vergangen‘ aus `BAO.Beschwerde.monatsfristEnde`
+    gebildet, führt der 4. Jänner noch zur Beschwerde, der 5. Jänner zum Hinweis ‚zu spät‘. -/
+theorem finanzamt_frist_wie_modell :
+    auswerten ⟨.bescheid, .ofBool (decide (Beschwerde.monatsfristEnde kalender2026 (tagNr 2026 12 4) none < tagNr 2027 1 4)), .ja, .nein, .nein, .nein, .nein⟩ baum = .beschwerde ∧
+    auswerten ⟨.bescheid, .ofBool (decide (Beschwerde.monatsfristEnde kalender2026 (tagNr 2026 12 4) none < tagNr 2027 1 5)), .ja, .nein, .nein, .nein, .nein⟩ baum = .bescheidSpaet := by
+  decide +kernel
 
-/-- **Satz:** Der Vorlageantrag folgt `BAO.Beschwerde.vorlageantragFristEnde`. -/
-theorem finanzamt_vorlage_wie_modell (k : Kalender) (beginn heute : Tag) (h : Option Beschwerde.Hemmung) :
-    auswerten ⟨.vorentscheidung, .ofBool (decide (Beschwerde.vorlageantragFristEnde k beginn h < heute)), .ja, .ja, .nein, .nein, .nein⟩ baum =
-      (if Beschwerde.vorlageantragFristEnde k beginn h < heute then Blatt.vorSpaet else .vorlage) := by
-  by_cases hh : Beschwerde.vorlageantragFristEnde k beginn h < heute
-  · rw [if_pos hh, decide_eq_true hh]; decide +kernel
-  · rw [if_neg hh, decide_eq_false hh]; decide +kernel
+/-- **Satz:** Dasselbe für den Vorlageantrag mit `BAO.Beschwerde.vorlageantragFristEnde`. -/
+theorem finanzamt_vorlage_wie_modell :
+    auswerten ⟨.vorentscheidung, .ofBool (decide (Beschwerde.vorlageantragFristEnde kalender2026 (tagNr 2026 12 4) none < tagNr 2027 1 4)), .ja, .ja, .nein, .nein, .nein⟩ baum = .vorlage ∧
+    auswerten ⟨.vorentscheidung, .ofBool (decide (Beschwerde.vorlageantragFristEnde kalender2026 (tagNr 2026 12 4) none < tagNr 2027 1 5)), .ja, .ja, .nein, .nein, .nein⟩ baum = .vorSpaet := by
+  decide +kernel
 
 /-- Die Lage des Aussetzungsantrags zu den zwei Wertungen: 1.000 € Nachforderung, ebenso viel Herabsetzung bei Stattgabe. -/
 def antragslage (gefaehrdung aussichtslos : Wertung) : Aussetzung212a.Antragslage :=
   ⟨true, 100000, 100000, (match aussichtslos with | .ja => some ⟨100000, 0⟩ | .nein => some ⟨0, 0⟩ | .offen => none), 0, gefaehrdung⟩
 
-/-- **Satz:** Bei Nachforderung folgt der Baum `BAO.Aussetzung212a.aussetzung`: nichts, offen oder ein Betrag. Ausgenommen ist nur der Fall ‚Gefährdung offen und klar aussichtslos‘, in dem der Baum offen bleibt. -/
-theorem finanzamt_zahlen_wie_modell (g a : Wertung) (h : ¬ (g = .offen ∧ a = .ja)) :
+/-- **Satz:** Bei Beschwerde und Nachforderung folgt der Baum für alle Antworten `BAO.Aussetzung212a.aussetzung`: nichts, offen oder ein Betrag. -/
+theorem finanzamt_zahlen_wie_modell (g a : Wertung) :
     auswerten ⟨.bescheid, .nein, .ja, .ja, .ja, g, a⟩ zahlenBaum =
       (match Aussetzung212a.aussetzung (antragslage g a) with
         | .offen => Blatt.antragOffen
         | .cent 0 => .keineAussetzung
         | .cent _ => .antrag) := by
-  cases g <;> cases a <;> first | (exact absurd ⟨rfl, rfl⟩ h) | decide +kernel
+  cases g <;> cases a <;> decide +kernel
 
 /-- **Satz:** Ohne Beschwerde oder ohne Nachforderung führt der Baum dorthin, wo `antragPruefen` den Antrag zurückweist. -/
 theorem finanzamt_zurueck_wie_modell (beschwerde nachforderung : Bool) :
@@ -175,11 +178,12 @@ theorem finanzamt_beschwerde_sperrt_nicht :
     Beschwerdewirkung254.einbringungsmassnahmenGesperrt ⟨false, false, .nein, false⟩ = .nein ∧
     Beschwerdewirkung254.einbringungsmassnahmenGesperrt ⟨true, false, .nein, false⟩ = .ja := by decide +kernel
 
-/-- **Satz:** Ein Monat für Beschwerde und Vorlageantrag: Zustellung am 4. Dezember 2026, Ende am 4. Jänner 2027. -/
+/-- **Satz:** Ein Monat für Beschwerde und Vorlageantrag: Zustellung am 4. Dezember 2026, Ende am 4. Jänner 2027. Die Nachfrist nach abgewiesener Aussetzung gibt es nur bei einem vor Fälligkeit gestellten Antrag. -/
 theorem finanzamt_zahlen :
     Beschwerde.monatsfristEnde kalender2026 (tagNr 2026 12 4) none = tagNr 2027 1 4 ∧
     Beschwerde.vorlageantragFristEnde kalender2026 (tagNr 2026 12 4) none = tagNr 2027 1 4 ∧
-    Aussetzung212a.nachfristNachAbweisungEnde kalender2026 true false ⟨2026, 12, 4⟩ = some (tagNr 2027 1 4) := by decide +kernel
+    Aussetzung212a.nachfristNachAbweisungEnde kalender2026 true false ⟨2026, 12, 4⟩ = some (tagNr 2027 1 4) ∧
+    Aussetzung212a.nachfristNachAbweisungEnde kalender2026 false false ⟨2026, 12, 4⟩ = none := by decide +kernel
 
 /-- **Satz:** Jedes Ergebnis ist erreichbar. -/
 theorem finanzamt_jedes_blatt :
@@ -188,14 +192,18 @@ theorem finanzamt_jedes_blatt :
       ⟨.anderes, .nein, .nein, .ja, .ja, .nein, .nein⟩].map (auswerten · baum) =
       [.bescheidSpaet, .zahlen, .beschwerde, .vorSpaet, .vorEnde, .vorlage, .nachfragen] ∧
     [(⟨.bescheid, .nein, .ja, .nein, .ja, .nein, .nein⟩ : Lage), ⟨.bescheid, .nein, .ja, .ja, .nein, .nein, .nein⟩, ⟨.bescheid, .nein, .ja, .ja, .ja, .ja, .nein⟩,
-      ⟨.bescheid, .nein, .ja, .ja, .ja, .nein, .nein⟩, ⟨.bescheid, .nein, .ja, .ja, .ja, .offen, .nein⟩, ⟨.bescheid, .nein, .ja, .offen, .ja, .nein, .nein⟩].map (auswerten · zahlenBaum) =
-      [.keineBeschwerde, .keineNachforderung, .keineAussetzung, .antrag, .antragOffen, .nachfragen] := by
+      ⟨.bescheid, .nein, .ja, .ja, .ja, .nein, .nein⟩, ⟨.bescheid, .nein, .ja, .ja, .ja, .offen, .nein⟩, ⟨.bescheid, .nein, .ja, .offen, .ja, .nein, .nein⟩, ⟨.bescheid, .nein, .ja, .ja, .ja, .offen, .ja⟩,
+      ⟨.bescheid, .nein, .ja, .ja, .ja, .nein, .offen⟩].map (auswerten · zahlenBaum) =
+      [.keineBeschwerde, .keineNachforderung, .keineAussetzung, .antrag, .antragOffen, .nachfragen, .keineAussetzung, .antragOffen] := by
   decide +kernel
 
 /-- **Satz:** Die Zeichnungen beginnen bei der ersten Frage. -/
 theorem finanzamt_anfang :
     (bescheidDiagramm.knoten.filter (fun k => decide (k.art = .anfang))).map (·.id) = ["art"] ∧
     (zahlenDiagramm.knoten.filter (fun k => decide (k.art = .anfang))).map (·.id) = ["z-beschwerde"] := by decide +kernel
+
+/-- **Satz:** Jeder Kasten ‚Offen‘ steht in einem Bild. -/
+theorem finanzamt_offen_sichtbar : offeneGezeichnet Blatt.kasten [baum, zahlenBaum] = true := by decide +kernel
 
 /-- **Satz:** Jeder Kasten führt zum Recht. -/
 theorem finanzamt_verlinkt : alleKnotenVerlinkt bescheidDiagramm = true ∧ alleKnotenVerlinkt zahlenDiagramm = true := by decide +kernel

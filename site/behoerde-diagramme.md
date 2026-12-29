@@ -8,7 +8,7 @@ Ein Brief von der Behörde, ein Strafzettel oder ein Urteil: Mit wenigen Fragen 
 
 <div class="entry">
   <a class="entry-card" href="diagramme/strafzettel.html"><b>Strafe bekommen: zahlen oder Einspruch?</b><span>Strafzettel, Anonymverfügung, Strafverfügung: Was gilt, und bis wann? Verwaltungsstrafgesetz.</span></a>
-  <a class="entry-card" href="diagramme/bescheid.html"><b>Bescheid bekommen</b><span>Berufung, Beschwerde oder Vorlageantrag? Fristen und aufschiebende Wirkung.</span></a>
+  <a class="entry-card" href="diagramme/bescheid.html"><b>Bescheid bekommen</b><span>Vorstellung, Berufung, Beschwerde oder Klage? Fristen und aufschiebende Wirkung.</span></a>
   <a class="entry-card" href="diagramme/hinterlegung.html"><b>Brief bei der Post hinterlegt</b><span>Ab wann gilt er als zugestellt und läuft die Frist?</span></a>
   <a class="entry-card" href="diagramme/hoechstgericht.html"><b>Nach dem Gericht zum Höchstgericht?</b><span>Verfassungs- oder Verwaltungsgerichtshof: Grundrecht oder Rechtsfrage, Frist, Kosten.</span></a>
   <a class="entry-card" href="diagramme/saeumnis.html"><b>Die Behörde tut nichts</b><span>Ab wann Säumnisbeschwerde, Devolutions- oder Fristsetzungsantrag?</span></a>

@@ -7,12 +7,13 @@ import AustrianLawLean.VfGG.Schriftsaetze
 /-!
 # Entscheidungsbaum ‚Das Gericht hat entschieden: Geht es noch zum Verfassungs- oder Verwaltungsgerichtshof?‘
 
-Der Baum folgt §§ 82 VfGG (`NOR40189032`), 25a und 26 VwGG (`NOR40254651`, `NOR40228869`) und § 29 VwGVG (`NOR40189041`), Stand 29. Dezember 2026. Er gilt für Entscheidungen der Verwaltungsgerichte.
+Der Baum folgt §§ 82 VfGG (`NOR40189032`), 25a und 26 VwGG (`NOR40254651`, `NOR40228869`) und § 29 VwGVG (`NOR40189041`), Stand 29. Dezember 2026. Er gilt für Entscheidungen der Verwaltungsgerichte; für Urteile der Zivil- und Strafgerichte verweist ein Kasten auf Berufung und den Parteiantrag (Art 139 Abs 1 Z 4 und 140 Abs 1 Z 1 lit d B-VG, §§ 57a und 62a VfGG mit Ausnahmen, nicht modelliert im Baum).
 Ob Grundrechte verletzt sind und ob die Rechtsfrage grundsätzliche Bedeutung hat, sind Wertungen: Unklares führt zu ‚offen‘.
 
 ## Zweifel
 
 * Die Berechtigten der Revision (Art 133 Abs 6 B-VG) und die Behauptung der Rechtsverletzung werden vorausgesetzt.
+* Die Fragen nach Grundrechten und nach der zugelassenen Revision sind Angaben der Person; kein Modell rechnet sie (`hoechstgericht_wie_modell` prüft nur die Ausfertigung).
 
 ## Nicht modelliert
 
@@ -82,24 +83,25 @@ def baum : Baum Lage Blatt :=
         (.blatt .ausfertigung)
         (.fragen2 "frist" "Sind seit der Zustellung schon\nsechs Wochen vergangen?" Lage.fristVorbei "NOR40189032" (linkB `beschwerdefristGewahrt) .nachfragen
           (.blatt .zuSpaet)
-          (.fragen2 "grund" "Geht es um Grundrechte oder ein\nGesetz, das gegen die Verfassung\nverstößt?" Lage.grundrecht "NOR40189032" (linkB `pruefeBeschwerde144) .nachfragen
+          (.fragen3 "grund" "Geht es um Grundrechte oder um ein\nrechtswidriges Gesetz oder eine\nrechtswidrige Verordnung?" Lage.grundrecht "NOR40189032" (linkB `pruefeBeschwerde144)
             (.blatt .vfgh)
             (.fragen2 "klein" "Verwaltungsstrafe: höchstens 750 €\nmöglich, keine Haft, höchstens\n400 € verhängt?" Lage.kleineStrafe "NOR40254651" (linkA `revisionNachAbs4) .nachfragen
               (.blatt .nurVfgh)
               (.fragen2 "zugelassen" "Steht in der Entscheidung:\n‚Die Revision ist zulässig‘?" Lage.revisionZugelassen "NOR40254651" (linkA `Ausspruch) .nachfragen
-                (.blatt .ordentlicheRevision) (.blatt .ausserordentliche)))))
+                (.blatt .ordentlicheRevision) (.blatt .ausserordentliche)))
+            (.blatt .nachfragen)))
     | ⟨1, _⟩ => .blatt .ordentliches
     | ⟨_, _⟩ => .blatt .erstBeschwerde
 
 def Blatt.kasten : Blatt → Kasten
-  | .ordentliches => ⟨"ord", "Diese zwei Höchstgerichte sind dann\nnicht zuständig. Gegen Urteile gibt\nes Berufung und später den Obersten\nGerichtshof. Fragen Sie sofort.", .ende, "NOR40189032", linkB `pruefeBeschwerde144⟩
+  | .ordentliches => ⟨"ord", "Gegen Urteile gibt es Berufung. Halten\nSie ein Gesetz für verfassungswidrig,\nkann in manchen Verfahren zugleich ein\nAntrag an den Verfassungsgerichtshof\ngehen. Sofort zum Anwalt.", .ende, "NOR40189032", linkB `pruefeBeschwerde144⟩
   | .erstBeschwerde => ⟨"erst", "Erst ans Verwaltungsgericht: Siehe\n‚Bescheid bekommen‘. Die Höchst-\ngerichte kommen erst danach.", .ende, "NOR40189032", linkB `pruefeBeschwerde144⟩
-  | .ausfertigung => ⟨"ausf", "Verlangen Sie sofort, binnen zwei\nWochen, die schriftliche\nAusfertigung. Ohne sie kein Weg zu\nden Höchstgerichten.", .ende, "NOR40189041", linkB `beschwerdeNachVerkuendungZulaessig⟩
+  | .ausfertigung => ⟨"ausf", "Verlangen Sie binnen zwei Wochen ab\nErhalt der Niederschrift die schriftliche\nAusfertigung. Verlangt sie niemand,\ngibt es keinen Weg zu den\nHöchstgerichten.", .ende, "NOR40189041", linkB `beschwerdeNachVerkuendungZulaessig⟩
   | .zuSpaet => ⟨"spaet", "Zu spät. War die Zustellung falsch,\noder gab es Verfahrenshilfe, fragen\nSie sofort einen Anwalt.", .ende, "NOR40189032", linkB `beschwerdefristGewahrt⟩
-  | .vfgh => ⟨"vfgh", "Verfassungsgerichtshof, binnen sechs\nWochen, mit Anwalt, Gebühr 340 €.\nDaneben kann auch eine Revision\nmöglich sein. Anwalt fragen.", .ende, "NOR40189032", linkB `beschwerdefristGewahrt⟩
+  | .vfgh => ⟨"vfgh", "Beschwerde beim Verfassungsgerichtshof\nbinnen sechs Wochen, mit Anwalt,\nGebühr 340 €. Daneben kann auch eine\nRevision möglich sein.", .ende, "NOR40189032", linkB `beschwerdefristGewahrt⟩
   | .nurVfgh => ⟨"nurvfgh", "Keine Revision wegen Ihrer Rechte.\nSind doch Grundrechte betroffen,\nbleibt der Verfassungsgerichtshof.", .ende, "NOR40254651", linkA `revisionNachAbs4⟩
   | .ordentlicheRevision => ⟨"rev", "Revision an den Verwaltungs-\ngerichtshof, binnen sechs Wochen,\neingebracht beim Verwaltungsgericht,\nmit Anwalt, Gebühr 340 €.", .ende, "NOR40228869", linkR `fristende⟩
-  | .ausserordentliche => ⟨"aorev", "Offen. Nur wenn eine wichtige,\nungeklärte Rechtsfrage vorliegt:\naußerordentliche Revision, binnen\nsechs Wochen, mit Anwalt.", .ende, "NOR40228869", linkR `fristende⟩
+  | .ausserordentliche => ⟨"aorev", "Offen. Nur bei einer wichtigen,\nungeklärten Rechtsfrage: außerordentliche\nRevision binnen sechs Wochen beim\nVerwaltungsgericht, mit Anwalt.", .ende, "NOR40228869", linkR `fristende⟩
   | .nachfragen => ⟨"nachfragen", "Offen: Fragen Sie sofort einen Anwalt\noder die Rechtsberatung. Die Frist\nvon sechs Wochen läuft schon. Ohne\nGeld: Verfahrenshilfe beantragen.", .ende, "NOR40189032", linkB `beschwerdefristGewahrt⟩
 
 def diagramm : Diagramm :=
@@ -118,28 +120,38 @@ theorem hoechstgericht_wie_modell (f g k z : Bool) :
   refine ⟨?_, rfl, rfl⟩
   cases f <;> cases g <;> cases k <;> cases z <;> rfl
 
-/-- **Satz:** Die Frage nach der kleinen Strafe folgt § 25a Abs 4: Genau bei Verwaltungsstrafsache, Rechtsverletzung, höchstens 750 € Drohung, keiner Freiheitsstrafe und höchstens 400 € Strafe ist die Revision ausgeschlossen. -/
+/-- **Satz:** Die Frage nach der kleinen Strafe mit den Zahlen aus dem Kasten (750 € Drohung, keine Haft, 400 € verhängt) führt genau dann zu ‚keine Revision‘, wenn `revisionNachAbs4` die Revision ausschließt. -/
 theorem hoechstgericht_kleine_strafe (drohung verhaengt : Nat) (haft : Bool) :
-    (AustrianLawLean.VwGG.AllgemeineBestimmungen.revisionNachAbs4 true true drohung haft verhaengt = .revisionAusgeschlossen ↔
-      drohung ≤ 75000 ∧ haft = false ∧ verhaengt ≤ 40000) ∧
-    auswerten (lageV false false false true true) baum = .nurVfgh := by
-  refine ⟨?_, rfl⟩
-  unfold AustrianLawLean.VwGG.AllgemeineBestimmungen.revisionNachAbs4
-  cases haft <;> simp
+    auswerten (lageV false false false (decide (drohung ≤ 75000 ∧ haft = false ∧ verhaengt ≤ 40000)) false) baum = .nurVfgh ↔
+      AustrianLawLean.VwGG.AllgemeineBestimmungen.revisionNachAbs4 true true drohung haft verhaengt = .revisionAusgeschlossen := by
+  have h : AustrianLawLean.VwGG.AllgemeineBestimmungen.revisionNachAbs4 true true drohung haft verhaengt = .revisionAusgeschlossen ↔
+      (drohung ≤ 75000 ∧ haft = false ∧ verhaengt ≤ 40000) := by
+    unfold AustrianLawLean.VwGG.AllgemeineBestimmungen.revisionNachAbs4
+    cases haft <;> simp
+  rw [h]
+  by_cases hk : drohung ≤ 75000 ∧ haft = false ∧ verhaengt ≤ 40000
+  · rw [decide_eq_true hk]; simp [hk]; rfl
+  · rw [decide_eq_false hk]
+    constructor
+    · intro x; exact absurd x (by decide +kernel)
+    · intro x; exact absurd x hk
 
-/-- **Satz:** Beide Fristen betragen sechs Wochen. -/
+/-- **Satz:** Die Frist-Frage an den Grenztagen: Zustellung am 2. Februar 2026, sechs Wochen. Wird die Antwort aus `BVG.Beschwerde.beschwerdefristGewahrt` gebildet, führt der 16. März noch zum Verfassungsgerichtshof, der 17. März zu ‚zu spät‘.
+    Die Revisionsfrist beträgt nach `VwGG.Revisionsfrist.fristende` ebenfalls sechs Wochen. -/
 theorem hoechstgericht_frist (k : Kalender) (z : Tag) :
     AustrianLawLean.VwGG.Revisionsfrist.fristende k z = fristEndeWochen k z 6 ∧
-    auswerten (lageV false true false false false) baum = .zuSpaet ∧
-    AustrianLawLean.BVG.Beschwerde.beschwerdefristGewahrt {} (tagNr 2026 2 2) ⟨false, 0, tagNr 2026 3 16⟩ = .ja ∧
-    AustrianLawLean.BVG.Beschwerde.beschwerdefristGewahrt {} (tagNr 2026 2 2) ⟨false, 0, tagNr 2026 3 17⟩ = .nein := by
-  refine ⟨rfl, rfl, ?_, ?_⟩ <;> decide +kernel
+    auswerten (lageV false (AustrianLawLean.BVG.Beschwerde.beschwerdefristGewahrt {} (tagNr 2026 2 2) ⟨false, 0, tagNr 2026 3 16⟩ == .nein) true false false) baum = .vfgh ∧
+    auswerten (lageV false (AustrianLawLean.BVG.Beschwerde.beschwerdefristGewahrt {} (tagNr 2026 2 2) ⟨false, 0, tagNr 2026 3 17⟩ == .nein) true false false) baum = .zuSpaet := by
+  refine ⟨rfl, ?_, ?_⟩ <;> decide +kernel
 
 /-- **Satz:** Gebühr 340 € und Anwaltspflicht. -/
 theorem hoechstgericht_zahlen :
     AustrianLawLean.VfGG.Eingabengebuehr.satz ⟨2026, 12, 29⟩ = 340 ∧ AustrianLawLean.VwGG.Eingabengebuehr.satz ⟨2026, 12, 29⟩ = 340 ∧
     AustrianLawLean.VwGG.AllgemeineBestimmungen.anwaltspflicht .revision .sonstiger = some true ∧
     AustrianLawLean.VfGG.Schriftsaetze.untersteht .beschwerde82 = true := by decide +kernel
+
+/-- **Satz:** Jeder Kasten ‚Offen‘ steht in einem Bild. -/
+theorem hoechstgericht_offen_sichtbar : offeneGezeichnet Blatt.kasten [baum] = true := by decide +kernel
 
 /-- **Satz:** Jedes Ergebnis ist erreichbar. -/
 theorem hoechstgericht_jedes_blatt :

@@ -13,6 +13,7 @@ ist hier einmal für alle bewiesen.
 * **`Frage`:** Kennung, Text, Zahl der Antworten, ihre Beschriftungen, die Antwort in einer gegebenen Lage, die Links. `Frage.dreifach` ist die Frage mit ‚ja‘, ‚nein‘ und
   ‚unklar‘, gestützt auf eine `Wertung`; `Frage.janein` lässt ‚unklar‘ im Bild weg, wenn die Überschrift des Bildes sagt, was dann zu tun ist.
 * **`auswerten`:** folgt den Antworten bis zum Blatt. **`weg`:** die Kennungen auf diesem Weg.
+* **`offeneGezeichnet`:** prüft, dass kein Kasten ‚Offen‘ nur hinter nicht gezeichneten Pfeilen liegt; jeder Baum wendet es auf seine Bilder an.
 * **`zeichnen`:** das Diagramm. Kommt eine Frage oder ein Ergebnis mehrmals vor, steht der Kasten nur einmal da.
 
 ## Befunde
@@ -130,6 +131,11 @@ def Baum.blaetter : Baum L B → List B
   | .blatt b => [b]
   | .frage f ast => (List.finRange f.zahl).flatMap fun i => if f.sichtbar i then (ast i).blaetter else []
 
+/-- Alle Ergebnisse, auch die hinter nicht gezeichneten Pfeilen. -/
+def Baum.alleBlaetter : Baum L B → List B
+  | .blatt b => [b]
+  | .frage f ast => (List.finRange f.zahl).flatMap fun i => (ast i).alleBlaetter
+
 /-- Wie ein Ergebnis gezeichnet wird. -/
 structure Kasten where
   id : String
@@ -154,6 +160,16 @@ def zeichnen (titel : String) (kasten : B → Kasten) (b : Baum L B) : Diagramm 
         { id := f.id, beschriftung := f.text, art := if f.id == anfang then .anfang else .zwischen, url := f.url, ris := risOderLeer f.nor }) ++
       (ohneDoppelte Kasten.id [] (b.blaetter.map kasten)).map fun k => { id := k.id, beschriftung := k.text, art := k.art, url := k.url, ris := risOderLeer k.nor }
     kanten := ohneDoppelte pfeilSchluessel [] (b.kanten fun x => (kasten x).id) }
+
+/-! ## Kein Offen-Kasten bleibt unsichtbar -/
+
+/-- Beginnt der Kasten mit ‚Offen‘? -/
+def istOffen (k : Kasten) : Bool := k.text.toList.take 5 == "Offen".toList
+
+/-- Steht jeder Offen-Kasten, zu dem eine Antwort führt, in mindestens einem der Bilder? Die Bäume sind die Bilder einer Seite. -/
+def offeneGezeichnet (kasten : B → Kasten) (bs : List (Baum L B)) : Bool :=
+  let gezeichnet := bs.flatMap fun b => b.blaetter.map fun x => (kasten x).id
+  bs.all fun b => b.alleBlaetter.all fun x => !istOffen (kasten x) || gezeichnet.contains (kasten x).id
 
 /-! ## Das Bild folgt dem Baum -/
 
@@ -257,6 +273,12 @@ theorem beispielBaum_werte :
     (zeichnen "T" (fun b => { id := b, text := b, nor := "", url := "" }) beispielBaum).knoten.map (·.id) = ["a", "b", "gut", "schlecht"] ∧
     (zeichnen "T" (fun b => { id := b, text := b, nor := "", url := "" }) beispielBaum).kanten.map pfeilSchluessel =
       ["a|gut|ja", "a|b|nein", "b|gut|rot", "b|schlecht|blau"] := by
+  decide +kernel
+
+/-- **Beispiel:** Ein Offen-Kasten nur hinter dem nicht gezeichneten Pfeil ‚unklar‘ wird bemerkt; mit drei gezeichneten Antworten ist er sichtbar. -/
+theorem offeneGezeichnet_beispiele :
+    offeneGezeichnet (fun b => { id := b, text := if b = "Offen" then "Offen: fragen" else b, nor := "", url := "" }) [(.fragen2 "a" "A?" id "" "" "Offen" (.blatt "gut") (.blatt "schlecht") : Baum Wertung String)] = false ∧
+    offeneGezeichnet (fun b => { id := b, text := if b = "Offen" then "Offen: fragen" else b, nor := "", url := "" }) [(.fragen3 "a" "A?" id "" "" (.blatt "gut") (.blatt "schlecht") (.blatt "Offen") : Baum Wertung String)] = true := by
   decide +kernel
 
 end AustrianLawLean.Grundlagen.Entscheidungsbaum

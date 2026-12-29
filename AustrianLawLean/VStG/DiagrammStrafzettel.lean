@@ -16,6 +16,8 @@ Unbekanntes führt zu `nachfragen`; das steht in der Überschrift des Bildes.
 
 ## Zweifel
 
+* Die Höchstbeträge gelten nur, soweit die Verwaltungsvorschriften nicht anderes bestimmen (§ 50 Abs 1 Satz 2 VStG, § 134 Abs 3c KFG: 100 € beim Handy am Steuer).
+
 * Ob die Zahlungsfrist von Organstraf- und Anonymverfügung auf den nächsten Werktag rückt, ist umstritten (`Strafverfahren`, Spannungen). Die Seite rät zum Zahlen vor dem freien Tag.
 * Die Frage ‚mehr als ein Jahr‘ stellt auf das Ausstellen ab; die Verfolgungsverjährung hängt an jeder Verfolgungshandlung, nicht nur an der Strafverfügung.
 
@@ -120,12 +122,12 @@ def verfuegungBaum : Baum Lage Blatt :=
             (.fragen2 "s-hoehe" "Ist Ihnen nur die Höhe\noder die Kosten zu viel?" Lage.nurHoehe "NOR40205647" (link `wirkung) .nachfragen
               (.blatt .svHoehe) (.blatt .svGanz)))
           (.blatt .svZahlen))
-    | ⟨1, _⟩ => .fragen2 "e-frist" "Sind seit der Zustellung schon\nvier Wochen vergangen?" Lage.fristVorbei "NOR40235305" (link `rechtsbehelfsfristWochen) .nachfragen
+    | ⟨1, _⟩ => .fragen2 "e-frist" "Sind seit Zustellung oder\nmündlicher Verkündung schon\nvier Wochen vergangen?" Lage.fristVorbei "NOR40235305" (link `rechtsbehelfsfristWochen) .nachfragen
         (.blatt .ekVorbei) (.blatt .ekBeschwerde)
     | ⟨_, _⟩ => .blatt .nachfragen
 
 def Blatt.kasten : Blatt → Kasten
-  | .organZahlen => ⟨"o-zahlen", "Binnen zwei Wochen überweisen,\nmit der richtigen Identifikations-\nnummer. Höchstens 90 €.\nDann ist die Sache erledigt.", .ende, "NOR40280811", link `organStatus⟩
+  | .organZahlen => ⟨"o-zahlen", "Binnen zwei Wochen überweisen, mit\nder richtigen Identifikationsnummer.\nMeist höchstens 90 €, manchmal mehr\n(Handy am Steuer: 100 €). Dann ist\ndie Sache erledigt.", .ende, "NOR40280811", link `organStatus⟩
   | .organAnzeige => ⟨"o-anzeige", "Nicht zahlen. Kein Rechtsmittel\nist möglich. Es folgt eine Anzeige,\nspäter meist eine Strafverfügung.\nDagegen können Sie Einspruch erheben.", .ende, "NOR40280811", link `organStatus⟩
   | .organSpaet => ⟨"o-spaet", "Offen. Zahlen Sie trotzdem gleich:\nHat die Behörde noch nichts getan,\nmuss sie die Sache fallen lassen.\nSonst wird angerechnet.", .ende, "NOR40280811", link `verfolgungUnterlassen⟩
   | .anonymZahlen => ⟨"a-zahlen", "Binnen vier Wochen ab dem Datum auf\ndem Schreiben muss das Geld am Konto\nsein, mit der Identifikationsnummer.\nHöchstens 365 €. Dann ist es erledigt.", .ende, "NOR40280810", link `anonymStatus⟩
@@ -135,8 +137,8 @@ def Blatt.kasten : Blatt → Kasten
   | .svZahlen => ⟨"s-zahlen", "Zahlen Sie wie im Schreiben steht.\nOhne Einspruch wird die Strafe\nvollstreckt. Höchstens 600 €.", .ende, "NOR40205647", link `wirkung⟩
   | .svVerjaehrung => ⟨"s-verj", "Offen: vielleicht verjährt. Erheben\nSie Einspruch binnen zwei Wochen und\nschreiben Sie, dass Sie Verjährung\neinwenden.", .ende, "NOR40205633", docs `AustrianLawLean.VStG.Verjaehrung `AustrianLawLean.VStG.Verjaehrung.pruefe⟩
   | .svHoehe => ⟨"s-hoehe-e", "Einspruch nur gegen die Höhe oder\ndie Kosten, ausdrücklich so. Dieselbe\nBehörde entscheidet darüber.", .ende, "NOR40205647", link `wirkung⟩
-  | .svGanz => ⟨"s-ganz", "Einspruch binnen zwei Wochen.\nDie Strafverfügung fällt weg, es\nbeginnt ein Verfahren. Die Strafe\ndarf nicht höher werden.", .ende, "NOR40205647", link `strafeNachEinspruch⟩
-  | .ekBeschwerde => ⟨"e-beschwerde", "Beschwerde ans Verwaltungsgericht,\nbinnen vier Wochen ab Zustellung.", .ende, "NOR40235305", link `rechtsbehelf⟩
+  | .svGanz => ⟨"s-ganz", "Einspruch binnen zwei Wochen. Die\nStrafe wird nicht höher. Bleibt es bei\neiner Strafe, kommen Verfahrenskosten\ndazu: 10 %, mindestens 10 €.", .ende, "NOR40205647", link `strafeNachEinspruch⟩
+  | .ekBeschwerde => ⟨"e-beschwerde", "Beschwerde binnen vier Wochen bei der\nBehörde, die entschieden hat. Dann\nentscheidet das Verwaltungsgericht.", .ende, "NOR40235305", link `rechtsbehelf⟩
   | .ekVorbei => ⟨"e-vorbei", "Die Beschwerde kommt zu spät. War\ndie Zustellung falsch oder waren Sie\nweg, fragen Sie sofort bei der Behörde.", .ende, "NOR40235305", link `rechtsbehelf⟩
   | .zweitesBild => ⟨"zweites", "Siehe das zweite Bild:\nStrafverfügung und\nStraferkenntnis.", .ende, "NOR40205647", link `rechtsbehelf⟩
   | .nachfragen => ⟨"nachfragen", "Offen: Lesen Sie die Belehrung am\nEnde des Schreibens und fragen Sie\nsofort bei der Behörde nach. Warten\nSie nicht, Fristen laufen.", .ende, "NOR40280811", link `rechtsbehelf⟩
@@ -163,23 +165,38 @@ theorem strafzettel_strafverfuegung_wie_modell (k : Kalender) (zugestellt eingeb
   refine ⟨?_, fun _ => rfl⟩
   cases einspruchRechtzeitig k zugestellt eingebracht <;> cases bestreiten <;> cases nurHoehe <;> rfl
 
-/-- **Satz:** Zahlt man die Anonymverfügung rechtzeitig, endet die Sache (`bezahlt`); zahlt man nicht, verfällt sie. -/
-theorem strafzettel_anonym_wie_modell (k : Kalender) (ausfertigung : Tag) (gutschrift : Option Tag) :
-    (auswerten ⟨.anonym, .nein, .nein, .nein, .nein⟩ zettelBaum = .anonymZahlen) ∧
-    (auswerten ⟨.anonym, .nein, .ja, .nein, .nein⟩ zettelBaum = .anonymWarten) ∧
-    (auswerten ⟨.anonym, .ja, .nein, .nein, .nein⟩ zettelBaum = .anonymSpaet) ∧
-    anonymStatus k ausfertigung none = .gegenstandslos ∧
-    (anonymStatus k ausfertigung gutschrift = .bezahlt → verfolgungUnterlassen (anonymStatus k ausfertigung gutschrift) false = .ja) ∧
-    (anonymStatus k ausfertigung gutschrift = .gegenstandslos → verfolgungUnterlassen (anonymStatus k ausfertigung gutschrift) true = .ja) := by
-  refine ⟨rfl, rfl, rfl, rfl, ?_, ?_⟩ <;> intro h <;> rw [h] <;> rfl
+/-- **Satz:** Anonymverfügung, nach dem 30. April 2020 ausgefertigt: Das Blatt ‚zahlen‘ steht genau dann, wenn eine heute gutgeschriebene Zahlung nach `anonymStatus` noch gilt (bei Antwort ‚Frist vorbei‘ aus vier Wochen). -/
+theorem strafzettel_anonym_wie_modell (k : Kalender) (ausfertigung heute : Tag) (hs : tagNr 2020 4 30 < ausfertigung) :
+    auswerten ⟨.anonym, .ofBool (decide (fristEndeWochen k ausfertigung 4 < heute)), .nein, .nein, .nein⟩ zettelBaum = .anonymZahlen ↔
+      anonymStatus k ausfertigung (some heute) = .bezahlt := by
+  have e1 : tagNr 2020 3 22 ≤ tagNr 2020 4 30 := by decide
+  have h1 : ¬ (ausfertigung < tagNr 2020 3 22) := fun h' => Nat.lt_irrefl ausfertigung (Nat.lt_trans (Nat.lt_of_lt_of_le h' e1) hs)
+  have h2 : imFruehjahr2020 ausfertigung = false := by
+    simp only [imFruehjahr2020, decide_eq_false_iff_not, not_and]
+    exact fun _ h' => Nat.lt_irrefl ausfertigung (Nat.lt_of_le_of_lt h' hs)
+  by_cases h : fristEndeWochen k ausfertigung 4 < heute
+  · have h3 : ¬ heute ≤ fristEndeWochen k ausfertigung 4 := Nat.not_le.mpr h
+    rw [decide_eq_true h]
+    simp [anonymStatus, h1, h2, h3]
+    decide +kernel
+  · have h3 : heute ≤ fristEndeWochen k ausfertigung 4 := Nat.le_of_not_lt h
+    rw [decide_eq_false h]
+    simp [anonymStatus, h2, h3]
+    decide +kernel
 
-/-- **Satz:** Zahlt man das Organmandat nicht, ist es gegenstandslos; zahlt man es binnen der Frist, ist es bezahlt. -/
-theorem strafzettel_organ_wie_modell (k : Kalender) (uebergabe g ende : Tag) (h : organZahlungsfristEnde k uebergabe = some ende) (hg : g ≤ ende) :
-    auswerten ⟨.organ, .nein, .nein, .nein, .nein⟩ zettelBaum = .organZahlen ∧
-    auswerten ⟨.organ, .nein, .ja, .nein, .nein⟩ zettelBaum = .organAnzeige ∧
-    auswerten ⟨.organ, .ja, .nein, .nein, .nein⟩ zettelBaum = .organSpaet ∧
-    organStatus k uebergabe false (some g) = .bezahlt ∧ organStatus k uebergabe false none = .gegenstandslos := by
-  refine ⟨rfl, rfl, rfl, ?_, ?_⟩ <;> simp [organStatus, h, hg]
+/-- **Satz:** Organstrafverfügung: Das Blatt ‚zahlen‘ steht genau dann, wenn eine heute gutgeschriebene Zahlung nach `organStatus` noch gilt. -/
+theorem strafzettel_organ_wie_modell (k : Kalender) (uebergabe heute ende : Tag) (h : organZahlungsfristEnde k uebergabe = some ende) :
+    auswerten ⟨.organ, .ofBool (decide (ende < heute)), .nein, .nein, .nein⟩ zettelBaum = .organZahlen ↔
+      organStatus k uebergabe false (some heute) = .bezahlt := by
+  by_cases h' : ende < heute
+  · have h3 : ¬ heute ≤ ende := Nat.not_le.mpr h'
+    rw [decide_eq_true h']
+    simp [organStatus, h, h3]
+    decide +kernel
+  · have h3 : heute ≤ ende := Nat.le_of_not_lt h'
+    rw [decide_eq_false h']
+    simp [organStatus, h, h3]
+    decide +kernel
 
 /-- **Satz:** Die Zahlungsfrist beim Organmandat sind zwei Wochen, außer im Frühjahr 2020. -/
 theorem strafzettel_organfrist (k : Kalender) (u : Tag) (h : tagNr 2020 4 30 < u) :
@@ -223,6 +240,9 @@ theorem strafzettel_jedes_blatt :
 theorem strafzettel_anfang :
     (zettelDiagramm.knoten.filter (fun k => decide (k.art = .anfang))).map (·.id) = ["art"] ∧
     (verfuegungDiagramm.knoten.filter (fun k => decide (k.art = .anfang))).map (·.id) = ["art2"] := by decide +kernel
+
+/-- **Satz:** Jeder Kasten ‚Offen‘ steht in einem Bild. -/
+theorem strafzettel_offen_sichtbar : offeneGezeichnet Blatt.kasten [zettelBaum, verfuegungBaum] = true := by decide +kernel
 
 /-- **Satz:** Jeder Kasten hat einen Link. -/
 theorem strafzettel_verlinkt : alleKnotenVerlinkt zettelDiagramm = true ∧ alleKnotenVerlinkt verfuegungDiagramm = true := by decide +kernel

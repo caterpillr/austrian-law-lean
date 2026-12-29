@@ -212,7 +212,7 @@ def beschwerdefristGewahrt (k : Grundlagen.Fristende.Fristkalender) (beginn : Na
 @key 10000245/p82/abs3b/satz5 -/
 def beschwerdeNachVerkuendungZulaessig (muendlichVerkuendet antragVonBerechtigtem : Bool) : Bool := !muendlichVerkuendet || antragVonBerechtigtem
 
-/-- **Beispiele:** Zustellung am Montag 2. Februar 2026 (Tag 6 der Woche ist kein freier Tag): sechs Wochen enden am Montag 16. März; an diesem Tag rechtzeitig, am 17. März nicht. Ohne Entscheidung über den rechtzeitigen Antrag auf Verfahrenshilfe steht
+/-- **Beispiele:** Zustellung am Montag 2. Februar 2026: sechs Wochen enden am Montag 16. März; an diesem Tag rechtzeitig, am 17. März nicht. Ohne Entscheidung über den rechtzeitigen Antrag auf Verfahrenshilfe steht
 kein Beginn fest; nach mündlicher Verkündung ohne Antrag unzulässig. -/
 theorem beschwerdefrist82_beispiele :
     beschwerdefristBeginn 100 false none = some 100 ∧ beschwerdefristBeginn 100 true none = none ∧ beschwerdefristBeginn 100 true (some 120) = some 120 ∧

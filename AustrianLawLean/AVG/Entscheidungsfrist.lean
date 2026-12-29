@@ -1,5 +1,6 @@
 import AustrianLawLean.AVG.Fristen
 import AustrianLawLean.VwGVG.Beschwerde
+import AustrianLawLean.Grundlagen.Wertung
 
 /-!
 # Entscheidungsfrist der Berufungsbehörde nach dem Devolutionsantrag: zählt der Tag des Einlangens mit? (§ 73 Abs 3 AVG)
@@ -187,21 +188,26 @@ inductive DevolutionAusgang where
   | abzuweisen
   /-- Die Zuständigkeit zur Entscheidung geht auf die Berufungsbehörde über. -/
   | uebergang
+  /-- Ob die Behörde überwiegend schuld ist, steht noch nicht fest. -/
+  | offen
   deriving DecidableEq, Repr
 
 /-- § 73 Abs 2 Satz 1 und 3 AVG: Antrag der Partei auf Übergang der Zuständigkeit. Er setzt voraus, dass gegen den Bescheid Berufung erhoben werden kann
     (`berufungMoeglich`) und die Entscheidungsfrist abgelaufen ist (`fristAbgelaufen`, der Bescheid fehlt); beruht die Verzögerung nicht überwiegend auf
-    Verschulden der Behörde (Wertung des Aufrufers), ist er abzuweisen.
+    Verschulden der Behörde (Wertung des Aufrufers), ist er abzuweisen. Das Verschulden ist ein unbestimmter Begriff: ungeklärt heißt `offen`.
     @key p73/abs2/satz1
     @key p73/abs2/satz3 -/
-def devolutionAusgang (berufungMoeglich fristAbgelaufen ueberwiegendesVerschulden : Bool) : DevolutionAusgang :=
+def devolutionAusgang (berufungMoeglich fristAbgelaufen : Bool) (ueberwiegendesVerschulden : Grundlagen.Wertung.Wertung) : DevolutionAusgang :=
   if !berufungMoeglich || !fristAbgelaufen then .nichtMoeglich
-  else if ueberwiegendesVerschulden then .uebergang else .abzuweisen
+  else match ueberwiegendesVerschulden with
+    | .ja => .uebergang
+    | .nein => .abzuweisen
+    | .offen => .offen
 
 /-- Befund (alle Ausgänge): ohne Berufung oder vor Fristablauf nicht möglich; sonst entscheidet das Verschulden. -/
 theorem devolution_beispiele :
-    devolutionAusgang false true true = .nichtMoeglich ∧ devolutionAusgang true false true = .nichtMoeglich ∧
-    devolutionAusgang true true false = .abzuweisen ∧ devolutionAusgang true true true = .uebergang := by
+    devolutionAusgang false true .ja = .nichtMoeglich ∧ devolutionAusgang true false .ja = .nichtMoeglich ∧ devolutionAusgang true false .offen = .nichtMoeglich ∧
+    devolutionAusgang true true .nein = .abzuweisen ∧ devolutionAusgang true true .ja = .uebergang ∧ devolutionAusgang true true .offen = .offen := by
   decide
 
 end AustrianLawLean.AVG.Entscheidungsfrist

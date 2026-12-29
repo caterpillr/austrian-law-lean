@@ -123,6 +123,7 @@ def beispiele : List (String × Diagramm) :=
     ("finanzamt-zahlen", BAO.DiagrammFinanzamt.zahlenDiagramm),
     ("hoechstgericht", VwGG.DiagrammHoechstgericht.diagramm),
     ("bescheid", AVG.DiagrammBescheid.bescheidDiagramm),
+    ("bescheid-klage", AVG.DiagrammBescheid.klageDiagramm),
     ("bescheid-vorentscheidung", AVG.DiagrammBescheid.vorentscheidungDiagramm),
     ("abfertigung", BMSVG.DiagrammAbfertigung.diagramm),
     ("schwanger-arbeit", MSchG.DiagrammSchwangerArbeit.diagramm),
