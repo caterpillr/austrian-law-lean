@@ -2660,6 +2660,7 @@ import AustrianLawLean.Fragen.Schulorganisation
 import AustrianLawLean.Fragen.SchulVerfahren
 import AustrianLawLean.Fragen.Schulversuche
 import AustrianLawLean.Fragen.Schutzgebiete
+import AustrianLawLean.Fragen.Schutzrechte1
 import AustrianLawLean.Fragen.SchwangerArbeiten
 import AustrianLawLean.Fragen.SeBetriebsrat
 import AustrianLawLean.Fragen.SeilbahnBetrieb
@@ -3419,6 +3420,7 @@ import AustrianLawLean.GuetbefG.Gueltigkeitsdauer
 import AustrianLawLean.GuKG.Kompetenz
 import AustrianLawLean.GuKG.Pflichten
 import AustrianLawLean.HAG.Hundeabgabe
+import AustrianLawLean.HalblSchG.Schutzbeginn
 import AustrianLawLean.HBeG.Betreuung
 import AustrianLawLean.HBeG.Foerderung
 import AustrianLawLean.HbG.Beendigung
@@ -4269,6 +4271,7 @@ import AustrianLawLean.MTDG.Kompetenzen
 import AustrianLawLean.MTDG.Notfall
 import AustrianLawLean.MTDG.Pflichten
 import AustrianLawLean.MTDG.Vorbehalt
+import AustrianLawLean.MusterSchG.Schutzdauer
 import AustrianLawLean.MusThG.Berechtigung
 import AustrianLawLean.NAeG.Namensaenderung
 import AustrianLawLean.NAG.DauerFamilie
