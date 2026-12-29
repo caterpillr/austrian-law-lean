@@ -2636,6 +2636,7 @@ import AustrianLawLean.Fragen.NationalratswahlBehoerden
 import AustrianLawLean.Fragen.NationalratswahlVorgang
 import AustrianLawLean.Fragen.Naturabgaben
 import AustrianLawLean.Fragen.NOeLandesbedienstete
+import AustrianLawLean.Fragen.NOeSportG
 import AustrianLawLean.Fragen.NoeVaterKarenzurlaub
 import AustrianLawLean.Fragen.NotarAmt
 import AustrianLawLean.Fragen.Notargebuehren
@@ -2807,6 +2808,7 @@ import AustrianLawLean.Fragen.SpitalUndBundesgeld
 import AustrianLawLean.Fragen.Staatsbuergerschaft
 import AustrianLawLean.Fragen.Starkstromwege
 import AustrianLawLean.Fragen.StartUpBeteiligung
+import AustrianLawLean.Fragen.StBSpGDVO
 import AustrianLawLean.Fragen.Sterbeverfuegung
 import AustrianLawLean.Fragen.SteuerbescheidAufheben
 import AustrianLawLean.Fragen.SteuerbescheidUndBuecher
@@ -4616,6 +4618,7 @@ import AustrianLawLean.NOeSHAG.Leistungen
 import AustrianLawLean.NOeSHAG.Ruhen
 import AustrianLawLean.NOeSHAG.Verfahren
 import AustrianLawLean.NOeSHAG.Zusatzleistungen
+import AustrianLawLean.NOeSportG.Befugnisse
 import AustrianLawLean.NOeStrG.Anrainer
 import AustrianLawLean.NOeStrG.Bauabstand
 import AustrianLawLean.NOeStrG.Enteignung
@@ -5333,6 +5336,8 @@ import AustrianLawLean.StartWG.Kern
 import AustrianLawLean.StbG.Lebensunterhalt
 import AustrianLawLean.StbG.Verleihung
 import AustrianLawLean.StbG.Verlust
+import AustrianLawLean.StBSpGDVO.Ausbildung
+import AustrianLawLean.StBSpGDVO.Nachweise
 import AustrianLawLean.StEG.Anspruch
 import AustrianLawLean.StEG.Hoehe
 import AustrianLawLean.StEG.Verfahren

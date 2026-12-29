@@ -1,0 +1,76 @@
+{
+  "land": "Niederösterreich",
+  "gesetzesnummer": "20000652",
+  "normen": [
+    {
+      "kurz": "SportG NÖ 1997",
+      "gesetzesnummer": "20000652",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LNO40052094",
+      "hash": "sha256:b334e99de732d841bced23632464eacdb62cac5e435361ad84f05a8ef7032fa6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/NOeSportG/Befugnisse.lean"
+      ]
+    },
+    {
+      "kurz": "SportG NÖ 1997",
+      "gesetzesnummer": "20000652",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "LNO40005859",
+      "hash": "sha256:6ac072d1a0ffe5de691953bcbef11d8fb1dfa5b47b58ac6e86ae22e3dd934305",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/NOeSportG/Befugnisse.lean"
+      ]
+    },
+    {
+      "kurz": "SportG NÖ 1997",
+      "gesetzesnummer": "20000652",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "26b",
+      "dokumentnummer": "LNO40005861",
+      "hash": "sha256:66716c3b90e0dbf88480beb3d028aa3a1456feed33c7d0f160fbeae594630c2a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/NOeSportG/Befugnisse.lean"
+      ]
+    },
+    {
+      "kurz": "SportG NÖ 1997",
+      "gesetzesnummer": "20000652",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "26c",
+      "dokumentnummer": "LNO40005862",
+      "hash": "sha256:f51ef8aa242f330259b05eb1e34f8ba5e9927fb46a26001f2bc880a67ac2ef46",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/NOeSportG/Befugnisse.lean"
+      ]
+    },
+    {
+      "kurz": "SportG NÖ 1997",
+      "gesetzesnummer": "20000652",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "LNO40020086",
+      "hash": "sha256:c5a624d9955a744e717fdfe8d1d210d500ace2c16d1f5be9c2010cc9cc4e00ad",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/NOeSportG/Befugnisse.lean"
+      ]
+    }
+  ]
+}
