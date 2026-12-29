@@ -1,12 +1,18 @@
 import AustrianLawLean.Grundlagen.WertungSchnittstelle
 
 /-!
-# Freie Werknutzung: Privatkopie, Schulgebrauch, Zitat und Parodie (§§ 42, 42f UrhG)
+# Freie Werknutzung: Privatkopie, Schulgebrauch, Zitat und Parodie (§§ 40d, 40h, 42, 42f UrhG)
 
-Fassung: RIS, geltende Fassung am 4. Dezember 2026, CC BY 4.0. UrhG § 42 (`NOR40241392`), § 42f
-(`NOR40241393`).
+Fassung: RIS, Urheberrechtsgesetz (Gesetzesnummer `10001848`), geltende Fassung am 4. Dezember 2026, CC BY 4.0. UrhG § 42 (`NOR40241392`), § 42f
+(`NOR40241393`), § 40d (`NOR12036607`), § 40h (`NOR40041613`).
+
+**Geltung:** §§ 42 und 42f gelten in dieser Fassung seit 1. Jänner 2022. Ältere Fälle sind nicht geprüft.
 
 Zitate:
+* **§ 40d Abs 1 UrhG:** „§ 42 gilt für Computerprogramme nicht.“
+* **§ 40h Abs 1 UrhG:** „§ 42 Abs. 1, 3 und 4 ist auf Datenbankwerke nicht anzuwenden. Jedoch darf jede natürliche Person von
+  einem Datenbankwerk, dessen Elemente nicht einzeln mit Hilfe elektronischer Mittel zugänglich sind, einzelne
+  Vervielfältigungsstücke zum privaten Gebrauch und weder für unmittelbare noch mittelbare kommerzielle Zwecke herstellen.“
 * **§ 42 Abs 1 UrhG:** „Jedermann darf von einem Werk einzelne Vervielfältigungsstücke auf Papier oder
   einem ähnlichen Träger zum eigenen Gebrauch herstellen.“
 * **§ 42 Abs 4 UrhG:** „Jede natürliche Person darf von einem Werk einzelne Vervielfältigungsstücke auf
@@ -92,15 +98,22 @@ Treffer):
 
 ## Nicht modelliert
 
-* Abs 2 und 3 des § 42 (Forschung, Tagesereignisse), Abs 7 (Einrichtungen des Kulturerbes), die
-  Speichermedienvergütung (§ 42b), die Rechtmäßigkeit des erworbenen Werkstücks (vgl. RS0109510:
-  „Das Gesetz setzt als selbstverständlich voraus, dass die Vervielfältigung mittels eines
-  rechtmäßig erworbenen Werkstückes geschieht“), freie Werknutzungen im Unterricht außerhalb des
-  Vervielfältigens (§ 42g), Computerprogramme (§ 40d), Lichtbilder (§ 74 Abs 7 verweist auf § 42 und
-  § 42f).
-* Die Regelbeispiele des § 42f Abs 1 Z 1 bis 5 und die Erläuterungsgrenze für Werke der bildenden
-  Künste (§ 42f Abs 1 Z 1), die Karikatur, Parodie und das Pastiche in der Sache (§ 42f Abs 2; im
-  Modell nur die Plattformfrage), Quellenangabe (§ 57), Wirkungen auf das Urheberpersönlichkeitsrecht.
+* Die Abs 2, 3, 5 Satz 2 und 7 des § 42 rechnet `UrhG/Vervielfaeltigung.lean`, die Vergütung § 42b
+  `UrhG/Speichermedienverguetung.lean`, die digitalen Unterrichtsnutzungen § 42g `UrhG/Unterricht.lean`.
+* Die Rechtmäßigkeit des erworbenen Werkstücks (vgl. RS0109510: »Das Gesetz setzt als
+  selbstverständlich voraus, dass die Vervielfältigung mittels eines rechtmäßig erworbenen Werkstückes
+  geschieht«), Lichtbilder (§ 74 Abs 7 verweist auf § 42 und § 42f). Auch der Schulgebrauch (Abs 6) und die
+  Kopien nach Abs 7 gelten für Computerprogramme nicht (§ 40d Abs 1).
+* @nicht-modelliert 10001848/p40d/abs2: Vervielfältigen und Bearbeiten für die bestimmungsgemäße Benutzung, eigene Befugnis.
+* @nicht-modelliert 10001848/p40d/abs3/satz1: Sicherungskopie und Programmbeobachtung, eigene Befugnisse (Z 1 und 2).
+* @nicht-modelliert 10001848/p40d/abs3/z1: Sicherungskopie, eigene Befugnis.
+* @nicht-modelliert 10001848/p40d/abs3/z2: Beobachten und Testen, eigene Befugnis.
+* @nicht-modelliert 10001848/p40d/abs4: Verzichtsverbot für die Rechte nach Abs 2 und 3.
+* @nicht-modelliert 10001848/p40h/abs3/satz1: Benutzungshandlungen der berechtigten Person, eigene Befugnis.
+* @nicht-modelliert 10001848/p40h/abs3/satz2: Verzichtsverbot für die Benutzungsrechte.
+* Die Regelbeispiele des § 42f Abs 1 Z 1 bis 5 und die Quellenangabe (§ 57) rechnet
+  `UrhG/Quellenangabe.lean`. Nicht gerechnet: Karikatur, Parodie und Pastiche in der Sache (§ 42f
+  Abs 2; im Modell nur die Plattformfrage).
 * Nicht von der Schranke gedeckt ist nicht verboten: Die Ergebnistypen sagen nur, ob die
   jeweilige Bestimmung greift. Ob eine Nutzung sonst erlaubt ist (Einwilligung, Lizenz, andere
   Schranken), regelt das Modell nicht.
@@ -108,7 +121,7 @@ Treffer):
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 42, 42f UrhG, OGH RS0142726, RS0131705, RS0124069 | `rechtswidrige_vorlage_keine_privatkopie`, `zugaenglichmachen_keine_privatkopie`, `kommerziell_nie_abs4`, `schulbuch_nie_schulgebrauch`, `ganzes_buch_privat_vs_schule`, `unveroeffentlichtes_werk_kein_zitat`, `zitat_gdw`, `pruefePrivatkopie_wie_bisher`, `pruefePrivatkopie_exakt` (offensichtliche Rechtswidrigkeit der Vorlage als Wertung, Ausgang `abs5Offen`), `schrankeW` (Sicht ohne Grund)
+-- Modultabelle: §§ 40d, 40h, 42, 42f UrhG, OGH RS0142726, RS0131705, RS0124069 | `rechtswidrige_vorlage_keine_privatkopie`, `zugaenglichmachen_keine_privatkopie`, `kommerziell_nie_abs4`, `schulbuch_nie_schulgebrauch`, `ganzes_buch_privat_vs_schule`, `unveroeffentlichtes_werk_kein_zitat`, `zitat_gdw`, `pruefePrivatkopie_wie_bisher`, `pruefePrivatkopie_exakt` (offensichtliche Rechtswidrigkeit der Vorlage als Wertung, Ausgang `abs5Offen`), `schrankeW` (Sicht ohne Grund)
 
 namespace AustrianLawLean.UrhG.Nutzung
 
@@ -126,6 +139,18 @@ inductive Gebrauch where
   | privat
   /-- „eigener Gebrauch“, aber nicht privat, zum Beispiel beruflich (§ 42 Abs 1). -/
   | beruflichEigen
+  deriving DecidableEq, Repr
+
+/-- Art des kopierten Werkes, soweit §§ 40d und 40h die Privatkopie anders regeln. -/
+inductive Werksorte where
+  /-- Weder Computerprogramm noch Datenbankwerk. -/
+  | anderes
+  /-- Computerprogramm (§ 40d). -/
+  | computerprogramm
+  /-- Datenbankwerk, dessen Elemente einzeln mit elektronischen Mitteln zugänglich sind (§ 40h Abs 1 Satz 1). -/
+  | datenbankElektronisch
+  /-- Datenbankwerk, dessen Elemente nicht einzeln mit elektronischen Mitteln zugänglich sind (§ 40h Abs 1 Satz 2). -/
+  | datenbankNichtElektronisch
   deriving DecidableEq, Repr
 
 /-- Eine Vervielfältigung. -/
@@ -150,6 +175,8 @@ structure Kopie where
   nichtErschienenOderVergriffen : Bool := false
   /-- Ausführung oder Nachbau eines Werkes der Baukunst (§ 42 Abs 8 Z 2). -/
   baukunstNachbau : Bool := false
+  /-- Art des Werkes (§§ 40d, 40h). -/
+  werksorte : Werksorte := .anderes
   deriving DecidableEq, Repr
 
 /-- Ergebnis der Prüfung von § 42 Abs 1, 4, 5, 8. „Keine Schranke“ heißt nicht „verboten“. -/
@@ -162,6 +189,11 @@ inductive Privatkopie where
   | keineSchrankeAbs5
   /-- Abs 8: nur mit Einwilligung des Berechtigten zulässig. -/
   | nurMitEinwilligungAbs8
+  /-- Zulässig nach § 40h Abs 1 Satz 2 (privat, Datenbankwerk ohne einzeln elektronisch zugängliche Elemente). -/
+  | zulaessigDatenbank40h
+  /-- § 40d Abs 1 oder § 40h Abs 1 Satz 1: Computerprogramm oder elektronisch einzeln zugängliches Datenbankwerk, die Privatkopie
+      des § 42 gilt nicht. -/
+  | keineSchranke40d40h
   /-- Weder Abs 1 noch Abs 4 treffen zu (zum Beispiel juristische Person auf Datenträger, kommerziell,
       mehr als einzelne Stücke). -/
   | keineSchrankeImModell
@@ -172,52 +204,109 @@ inductive Privatkopie where
   | abs5Offen
   deriving DecidableEq, Repr
 
-/-- § 42 Abs 1: Jedermann, einzelne Stücke, Papier, eigener Gebrauch. -/
+/-- § 42 Abs 1: Jedermann, einzelne Stücke, Papier, eigener Gebrauch.
+    * @key 10001848/p42/abs1 -/
 def abs1 (k : Kopie) : Bool :=
   k.traeger == .papier && k.einzelne
 
 /-- § 42 Abs 4: natürliche Person, einzelne Stücke, andere Träger, privater Gebrauch, nicht
-    kommerziell. -/
+    kommerziell.
+    * @key 10001848/p42/abs4 -/
 def abs4 (k : Kopie) : Bool :=
   k.natuerlichePerson && k.einzelne && k.traeger == .andere && k.gebrauch == .privat &&
     !k.kommerziell
 
 /-- § 42 Abs 5 Satz 1: Zugänglichmachen (Tatsache) oder offensichtlich rechtswidrige Vorlage (Wertung), Kleene-`oder`. Steht das
-    Zugänglichmachen fest, ist das Ergebnis `ja`, auch bei offener Wertung. -/
+    Zugänglichmachen fest, ist das Ergebnis `ja`, auch bei offener Wertung.
+    * @key 10001848/p42/abs5/satz1 -/
 def abs5AusschlussW (k : Kopie) : Wertung :=
   Wertung.oder (Wertung.ofBool k.zumZugaenglichmachen) k.vorlageOffensichtlichRechtswidrig
 
-/-- § 42 Abs 8: nur mit Einwilligung (ganzes Buch ohne die drei Ausnahmen; Nachbau von Baukunst).
-    Die Ausnahme „Abs 7“ (Kulturerbe) ist nicht modelliert. -/
+/-- § 42 Abs 8: nur mit Einwilligung (ganzes Buch ohne die Ausnahmen Abschreiben und nicht erschienen oder vergriffen; Nachbau von Baukunst).
+    Die dritte Ausnahme (Voraussetzungen des Abs 7) rechnet `abs8EinwilligungMitAbs7`.
+    * @key 10001848/p42/abs8/satz1
+    * @key 10001848/p42/abs8/z1
+    * @key 10001848/p42/abs8/z2 -/
 def abs8Einwilligung (k : Kopie) : Bool :=
   (k.ganzesBuchZeitschriftNoten && !k.abschreiben && !k.nichtErschienenOderVergriffen) ||
     k.baukunstNachbau
 
-/-- Prüfung der Privatkopie nach § 42 Abs 1, 4, 5 und 8 (ohne Abs 2, 3, 6, 7). Zuerst Abs 5 Satz 1: `ja` schließt aus, bei `offen`
+/-- § 42 Abs 8 Z 1 mit der dritten Ausnahme: Liegen die Voraussetzungen des Abs 7 vor (etwa die Erhaltungskopie einer Bibliothek,
+    `Vervielfaeltigung.erhaltungskopieGreift`), braucht das ganze Buch keine Einwilligung. Der Nachbau von Baukunst (Z 2) bleibt.
+    * @key 10001848/p42/abs8/z1 -/
+def abs8EinwilligungMitAbs7 (k : Kopie) (voraussetzungenAbs7 : Bool) : Bool :=
+  abs8Einwilligung k && (!voraussetzungenAbs7 || k.baukunstNachbau)
+
+/-- § 40d Abs 1 und § 40h Abs 1 Satz 1: Computerprogramme und elektronisch einzeln zugängliche Datenbankwerke haben keine Privatkopie
+    nach § 42 Abs 1 und 4.
+    * @key 10001848/p40d/abs1
+    * @key 10001848/p40h/abs1/satz1 -/
+def gesperrt40d40h (k : Kopie) : Bool :=
+  k.werksorte == .computerprogramm || k.werksorte == .datenbankElektronisch
+
+/-- § 40h Abs 1 Satz 2: natürliche Person, einzelne Stücke, privat, nicht kommerziell, auf jedem Träger.
+    * @key 10001848/p40h/abs1/satz2 -/
+def datenbankPrivatkopie (k : Kopie) : Bool :=
+  k.natuerlichePerson && k.einzelne && k.gebrauch == .privat && !k.kommerziell
+
+/-- Trägt eine der Grundschranken die Kopie, ohne Abs 5 und Abs 8? § 42 Abs 1 und 4 für andere Werke, § 40h Abs 1 Satz 2 für das
+    nicht elektronisch zugängliche Datenbankwerk. -/
+def grundschranke (k : Kopie) : Bool :=
+  match k.werksorte with
+  | .anderes => abs1 k || abs4 k
+  | .datenbankNichtElektronisch => datenbankPrivatkopie k
+  | .computerprogramm | .datenbankElektronisch => false
+
+/-- Abs 5 Satz 1, soweit er die Antwort bestimmt: Gilt § 42 für das Werk ohnehin nicht (§§ 40d, 40h), kommt es auf die Vorlage nicht an. -/
+def abs5Wirksam (k : Kopie) : Wertung :=
+  Wertung.und (Wertung.ofBool (!gesperrt40d40h k)) (abs5AusschlussW k)
+
+/-- Prüfung der Privatkopie nach § 42 Abs 1, 4, 5 und 8 (ohne Abs 2, 3, 6, 7), samt §§ 40d und 40h Abs 1. Zuerst Abs 5 Satz 1: `ja` schließt aus, bei `offen`
     ist das Ergebnis `abs5Offen` (nie „zulässig“), bei `nein` entscheiden Abs 1, 4 und 8. -/
 def pruefePrivatkopie (k : Kopie) : Privatkopie :=
-  match abs5AusschlussW k with
+  match abs5Wirksam k with
   | .ja => .keineSchrankeAbs5
   | .offen => .abs5Offen
   | .nein =>
-    if abs1 k || abs4 k then
+    if gesperrt40d40h k then .keineSchranke40d40h
+    else if grundschranke k then
       (if abs8Einwilligung k then .nurMitEinwilligungAbs8
+       else if k.werksorte == .datenbankNichtElektronisch then .zulaessigDatenbank40h
        else if abs1 k then .zulaessigAbs1 else .zulaessigAbs4)
     else .keineSchrankeImModell
 
 /-- Eine offensichtlich rechtswidrige Vorlage schließt Abs 1 und Abs 4 immer aus. -/
 theorem rechtswidrige_vorlage_keine_privatkopie (k : Kopie)
-    (h : k.vorlageOffensichtlichRechtswidrig = .ja) :
+    (h : k.vorlageOffensichtlichRechtswidrig = .ja) (h40 : gesperrt40d40h k = false) :
     pruefePrivatkopie k = .keineSchrankeAbs5 := by
-  simp [pruefePrivatkopie, abs5AusschlussW, h]
-  cases k.zumZugaenglichmachen <;> simp [Wertung.oder, Wertung.ofBool]
+  cases hz : k.zumZugaenglichmachen <;>
+    simp [pruefePrivatkopie, abs5Wirksam, abs5AusschlussW, h, h40, hz, Wertung.und, Wertung.oder, Wertung.ofBool]
 
 /-- Dasselbe gilt für Kopien, die das Werk öffentlich zugänglich machen sollen, **auch wenn die Vorlage offen ist**
     (feststehend schlägt offen). -/
 theorem zugaenglichmachen_keine_privatkopie (k : Kopie)
-    (h : k.zumZugaenglichmachen = true) :
+    (h : k.zumZugaenglichmachen = true) (h40 : gesperrt40d40h k = false) :
     pruefePrivatkopie k = .keineSchrankeAbs5 := by
-  simp [pruefePrivatkopie, abs5AusschlussW, h, Wertung.oder, Wertung.ofBool]
+  simp [pruefePrivatkopie, abs5Wirksam, abs5AusschlussW, h, h40, Wertung.und, Wertung.oder, Wertung.ofBool]
+
+/-- Ein Computerprogramm oder elektronisch zugängliches Datenbankwerk hat nie eine Privatkopie nach § 42 (§ 40d Abs 1, § 40h Abs 1). -/
+theorem urhg_programm_und_datenbank_nie_privatkopie (k : Kopie) (h : gesperrt40d40h k = true) :
+    pruefePrivatkopie k = .keineSchranke40d40h := by
+  simp [pruefePrivatkopie, abs5Wirksam, h, Wertung.und, Wertung.ofBool]
+
+/-- **Software und Datenbank:** Die Software auf dem Datenträger und die elektronische Datenbank sind gesperrt. Das gedruckte
+    Verzeichnis (Datenbankwerk, nicht elektronisch zugänglich) darf man privat kopieren, für den Beruf nicht. -/
+theorem urhg_werksorte_beispiele :
+    pruefePrivatkopie { traeger := .andere, gebrauch := .privat, vorlageOffensichtlichRechtswidrig := .nein, werksorte := .computerprogramm } = .keineSchranke40d40h ∧
+    pruefePrivatkopie { traeger := .papier, gebrauch := .privat, werksorte := .computerprogramm } = .keineSchranke40d40h ∧
+    pruefePrivatkopie { traeger := .andere, gebrauch := .privat, vorlageOffensichtlichRechtswidrig := .nein, werksorte := .datenbankElektronisch } = .keineSchranke40d40h ∧
+    pruefePrivatkopie { traeger := .andere, gebrauch := .privat, vorlageOffensichtlichRechtswidrig := .nein, werksorte := .datenbankNichtElektronisch } = .zulaessigDatenbank40h ∧
+    pruefePrivatkopie { traeger := .papier, gebrauch := .privat, vorlageOffensichtlichRechtswidrig := .nein, werksorte := .datenbankNichtElektronisch } = .zulaessigDatenbank40h ∧
+    pruefePrivatkopie { traeger := .papier, gebrauch := .beruflichEigen, vorlageOffensichtlichRechtswidrig := .nein, werksorte := .datenbankNichtElektronisch } = .keineSchrankeImModell ∧
+    pruefePrivatkopie { traeger := .andere, gebrauch := .privat, kommerziell := true, vorlageOffensichtlichRechtswidrig := .nein, werksorte := .datenbankNichtElektronisch } = .keineSchrankeImModell ∧
+    pruefePrivatkopie { traeger := .andere, gebrauch := .privat, natuerlichePerson := false, vorlageOffensichtlichRechtswidrig := .nein, werksorte := .datenbankNichtElektronisch } = .keineSchrankeImModell ∧
+    pruefePrivatkopie { traeger := .andere, gebrauch := .privat, einzelne := false, vorlageOffensichtlichRechtswidrig := .nein, werksorte := .datenbankNichtElektronisch } = .keineSchrankeImModell ∧
+    pruefePrivatkopie { traeger := .andere, gebrauch := .privat, werksorte := .datenbankNichtElektronisch } = .abs5Offen := by decide
 
 /-- Kopie einer Seite auf Papier zum eigenen Gebrauch (Annahme: Vorlage nicht offensichtlich rechtswidrig). -/
 def seiteAufPapier : Kopie :=
@@ -245,10 +334,9 @@ example :
 theorem kommerziell_nie_abs4 (k : Kopie) (h : k.kommerziell = true) :
     pruefePrivatkopie k ≠ .zulaessigAbs4 := by
   have h4 : abs4 k = false := by simp [abs4, h]
-  unfold pruefePrivatkopie
-  simp only [h4, Bool.or_false]
-  by_cases a1 : abs1 k = true <;> by_cases a8 : abs8Einwilligung k = true <;>
-    cases abs5AusschlussW k <;> simp [a1, a8]
+  unfold pruefePrivatkopie grundschranke
+  by_cases a1 : abs1 k = true <;> by_cases a8 : abs8Einwilligung k = true <;> by_cases g : gesperrt40d40h k = true <;>
+    cases hs : k.werksorte <;> cases abs5Wirksam k <;> simp [h4, a1, a8, g, datenbankPrivatkopie, h]
 
 /-- Vervielfältigung für den Schulgebrauch nach § 42 Abs 6. -/
 structure Schulkopie where
@@ -267,23 +355,31 @@ structure Schulkopie where
   /-- Werk, das der Beschaffenheit und Bezeichnung nach zum Schul- oder Unterrichtsgebrauch
       bestimmt ist (zum Beispiel Schulbuch, Arbeitsheft). -/
   fuerSchulgebrauchBestimmt : Bool := false
+  /-- Computerprogramm: § 42 gilt dafür nicht (§ 40d Abs 1). -/
+  computerprogramm : Bool
   deriving DecidableEq, Repr
 
 /-- Ergebnis von § 42 Abs 6. -/
 inductive Schulgebrauch where
   | zulaessigAbs6
   | keineBildungseinrichtungOderZweck
+  /-- § 40d Abs 1: § 42 gilt für Computerprogramme nicht. -/
+  | computerprogrammAusgenommen
   | schulgebrauchswerkAusgenommen
   | mehrAlsErforderlich
   | umfangNichtGerechtfertigt
   | nurNichtKommerziellAufAnderenTraegern
   deriving DecidableEq, Repr
 
-/-- § 42 Abs 6 UrhG in der Reihenfolge der Sätze: Einrichtung und Zweck, Ausnahme für
+/-- § 42 Abs 6 UrhG in der Reihenfolge der Sätze: Einrichtung und Zweck, Computerprogramm (§ 40d Abs 1), Ausnahme für
     Schulgebrauchswerke (Satz 3), Anzahl und Umfang (Satz 1), nicht kommerziell auf anderen Trägern
-    (Satz 2). -/
+    (Satz 2).
+    * @key 10001848/p42/abs6/satz1
+    * @key 10001848/p42/abs6/satz2
+    * @key 10001848/p42/abs6/satz3 -/
 def pruefeSchulgebrauch (s : Schulkopie) : Schulgebrauch :=
   if !(s.bildungseinrichtung && s.zweckUnterricht) then .keineBildungseinrichtungOderZweck
+  else if s.computerprogramm then .computerprogrammAusgenommen
   else if s.fuerSchulgebrauchBestimmt then .schulgebrauchswerkAusgenommen
   else if s.erforderlicheAnzahl < s.anzahl then .mehrAlsErforderlich
   else if !s.umfangGerechtfertigt then .umfangNichtGerechtfertigt
@@ -296,12 +392,19 @@ theorem schulbuch_nie_schulgebrauch (s : Schulkopie) (h : s.fuerSchulgebrauchBes
     pruefeSchulgebrauch s ≠ .zulaessigAbs6 := by
   unfold pruefeSchulgebrauch
   intro hk
-  split at hk <;> simp_all
+  cases hc : s.computerprogramm <;> split at hk <;> simp_all
 
 /-- 25 Kopien eines Aufsatzes für eine Klasse mit 25 Schülern. -/
 def klassensatz : Schulkopie :=
   { bildungseinrichtung := true, zweckUnterricht := true, anzahl := 25, erforderlicheAnzahl := 25,
-    umfangGerechtfertigt := true, traeger := .papier }
+    umfangGerechtfertigt := true, traeger := .papier, computerprogramm := false }
+
+/-- § 40d Abs 1: Ein Computerprogramm darf nie nach Abs 6 für die Klasse kopiert werden. -/
+theorem urhg_programm_nie_schulgebrauch (s : Schulkopie) (h : s.computerprogramm = true) :
+    pruefeSchulgebrauch s ≠ .zulaessigAbs6 := by
+  unfold pruefeSchulgebrauch
+  intro hk
+  split at hk <;> simp_all
 
 /-- Nicht-Leerheit von Abs 6: alle Ausgänge kommen vor. -/
 example :
@@ -310,6 +413,8 @@ example :
       = .keineBildungseinrichtungOderZweck ∧
     pruefeSchulgebrauch { klassensatz with fuerSchulgebrauchBestimmt := true }
       = .schulgebrauchswerkAusgenommen ∧
+    pruefeSchulgebrauch { klassensatz with traeger := .andere, computerprogramm := true }
+      = .computerprogrammAusgenommen ∧
     pruefeSchulgebrauch { klassensatz with anzahl := 30 } = .mehrAlsErforderlich ∧
     pruefeSchulgebrauch { klassensatz with umfangGerechtfertigt := false }
       = .umfangNichtGerechtfertigt ∧
@@ -349,7 +454,8 @@ inductive ZitatErgebnis where
   | umfangNichtGerechtfertigt
   deriving DecidableEq, Repr
 
-/-- § 42f Abs 1 Satz 1 UrhG. -/
+/-- § 42f Abs 1 Satz 1 UrhG.
+    * @key 10001848/p42f/abs1/satz1 -/
 def pruefeZitat (z : Zitat) : ZitatErgebnis :=
   if !z.veroeffentlicht then .werkNichtVeroeffentlicht
   else if !z.zitatzweck then .keinZitatzweck
@@ -377,12 +483,14 @@ example :
   decide
 
 /-- § 42f Abs 3 UrhG: einem erschienenen Werk gleichgehalten ist ein mit Zustimmung des Urhebers
-    allgemein zugänglich gemachtes Werk. -/
+    allgemein zugänglich gemachtes Werk.
+    * @key 10001848/p42f/abs3 -/
 def alsErschienenGleichgehalten (erschienen mitZustimmungAllgemeinZugaenglich : Bool) : Bool :=
   erschienen || mitZustimmungAllgemeinZugaenglich
 
 /-- § 42f Abs 2 UrhG: Karikatur, Parodie oder Pastiche über eine große Online-Plattform; das Werk
-    muss veröffentlicht sein. -/
+    muss veröffentlicht sein.
+    * @key 10001848/p42f/abs2 -/
 def parodieAufPlattform (veroeffentlicht grosseOnlinePlattform zweckKarikaturParodiePastiche : Bool) :
     Bool :=
   veroeffentlicht && grosseOnlinePlattform && zweckKarikaturParodiePastiche
@@ -398,16 +506,19 @@ example :
 
 /-- **Satz (Verhalten wie bisher):** Ist die Wertung entschieden, rechnet `pruefePrivatkopie` wie die frühere Bool-Fassung
     (`vorlageOffensichtlichRechtswidrig : Bool`, `ja` als `true`): Abs 5 Satz 1 schließt aus, sonst entscheiden Abs 1, 4 und 8. -/
-theorem pruefePrivatkopie_wie_bisher (k : Kopie) (h : k.vorlageOffensichtlichRechtswidrig ≠ .offen) :
+theorem pruefePrivatkopie_wie_bisher (k : Kopie) (h : k.vorlageOffensichtlichRechtswidrig ≠ .offen) (hw0 : k.werksorte = .anderes) :
     pruefePrivatkopie k =
       if k.zumZugaenglichmachen || decide (k.vorlageOffensichtlichRechtswidrig = .ja) then .keineSchrankeAbs5
       else if abs1 k || abs4 k then
         (if abs8Einwilligung k then .nurMitEinwilligungAbs8
          else if abs1 k then .zulaessigAbs1 else .zulaessigAbs4)
       else .keineSchrankeImModell := by
-  unfold pruefePrivatkopie abs5AusschlussW
+  have hg : gesperrt40d40h k = false := by simp [gesperrt40d40h, hw0]
+  have hb : grundschranke k = (abs1 k || abs4 k) := by simp [grundschranke, hw0]
+  unfold pruefePrivatkopie abs5Wirksam abs5AusschlussW
+  rw [hg, hb, hw0]
   cases hw : k.vorlageOffensichtlichRechtswidrig <;> rw [hw] at h <;> try exact absurd rfl h
-  all_goals cases hz : k.zumZugaenglichmachen <;> simp [Wertung.oder, Wertung.ofBool]
+  all_goals cases hz : k.zumZugaenglichmachen <;> simp [Wertung.und, Wertung.oder, Wertung.ofBool]
 
 /-- Die Kopie als Eingabe: `k'` verfeinert `k`, wenn es sich nur in der Wertung `vorlageOffensichtlichRechtswidrig` unterscheidet
     und diese verfeinert; entschieden heißt: sie ist nicht `offen`. -/
@@ -439,6 +550,16 @@ private theorem abs5_monoton_exakt :
       (fun k => Grundlagen.WertungSchnittstelle.Exakt.ofBool_oder _ Grundlagen.WertungSchnittstelle.exakt_wertung)
       hfix (fun k c h => ⟨{ k with vorlageOffensichtlichRechtswidrig := c }, ⟨c, rfl, h⟩, rfl⟩)⟩
 
+/-- Hilfssatz: `abs5Wirksam` ist monoton und exakt (eine feststehende Tatsache der Kopie, Kleene-`und`). -/
+private theorem abs5Wirksam_monoton_exakt :
+    Grundlagen.WertungSchnittstelle.Monoton abs5Wirksam ∧ Grundlagen.WertungSchnittstelle.Exakt abs5Wirksam := by
+  obtain ⟨hm, he⟩ := abs5_monoton_exakt
+  have hb : ∀ k k' : Kopie, Grundlagen.WertungSchnittstelle.Verfeinerbar.Verfeinert k k' →
+      (!gesperrt40d40h k') = !gesperrt40d40h k := by
+    rintro k _ ⟨w, rfl, _⟩; rfl
+  exact ⟨Grundlagen.WertungSchnittstelle.Monoton.ofBool_und_fest (fun k => !gesperrt40d40h k) hb hm,
+    Grundlagen.WertungSchnittstelle.Exakt.ofBool_und_fest (fun k => !gesperrt40d40h k) hb he⟩
+
 /-- **Satz (Monotonie und Exaktheit, `pruefePrivatkopie`, Schnittstelle):** Entscheidet man die Wertung, verfeinert sich das
     Ergebnis: `abs5Offen` darf sich entscheiden, Entschiedenes bleibt. Und das Ergebnis ist genau dann `abs5Offen`, wenn zwei
     Verfeinerungen der Wertung verschieden ausgehen (`Grundlagen.WertungSchnittstelle.offen_gdw`): mit `ja` ist es
@@ -446,16 +567,21 @@ private theorem abs5_monoton_exakt :
 theorem pruefePrivatkopie_monoton_exakt :
     Grundlagen.WertungSchnittstelle.Monoton pruefePrivatkopie ∧
       Grundlagen.WertungSchnittstelle.Exakt pruefePrivatkopie := by
-  obtain ⟨hm, he⟩ := abs5_monoton_exakt
-  exact Grundlagen.WertungSchnittstelle.flach_monoton_exakt Privatkopie.abs5Offen abs5AusschlussW
+  obtain ⟨hm, he⟩ := abs5Wirksam_monoton_exakt
+  exact Grundlagen.WertungSchnittstelle.flach_monoton_exakt Privatkopie.abs5Offen abs5Wirksam
     (fun _ => .keineSchrankeAbs5)
-    (fun k => if abs1 k || abs4 k then
-        (if abs8Einwilligung k then .nurMitEinwilligungAbs8 else if abs1 k then .zulaessigAbs1 else .zulaessigAbs4)
+    (fun k => if gesperrt40d40h k then .keineSchranke40d40h
+      else if grundschranke k then
+        (if abs8Einwilligung k then .nurMitEinwilligungAbs8
+         else if k.werksorte == .datenbankNichtElektronisch then .zulaessigDatenbank40h
+         else if abs1 k then .zulaessigAbs1 else .zulaessigAbs4)
       else .keineSchrankeImModell)
-    (fun k => by unfold pruefePrivatkopie; cases abs5AusschlussW k <;> rfl) hm he
+    (fun k => by unfold pruefePrivatkopie; cases abs5Wirksam k <;> rfl) hm he
     (fun _ _ _ => rfl) (by rintro k _ ⟨w, rfl, _⟩; rfl)
-    (fun _ => by simp) (fun k => by split <;> (try split) <;> (try split) <;> simp)
-    (fun k _ => by split <;> (try split) <;> (try split) <;> simp)
+    (fun _ => by simp) (fun k => by repeat' split
+                                    all_goals simp)
+    (fun k _ => by repeat' split
+                   all_goals simp)
 
 /-- **Satz (Monotonie, `pruefePrivatkopie`):** Aus `pruefePrivatkopie_monoton_exakt`. -/
 theorem pruefePrivatkopie_monoton : Grundlagen.WertungSchnittstelle.Monoton pruefePrivatkopie :=
@@ -483,9 +609,9 @@ example :
 
 /-! ## Sicht ohne Grund: Greift die Schranke? (Paket F1, Issue #601 Teil, Bericht A1) -/
 
-/-- Hilfsdefinition: Abs 1 oder Abs 4 trägt die Kopie, und Abs 8 verlangt keine Einwilligung. Eine Tatsache der Kopie, unabhängig von
+/-- Hilfsdefinition: Eine Grundschranke (Abs 1, Abs 4 oder § 40h Abs 1 Satz 2) trägt die Kopie, und Abs 8 verlangt keine Einwilligung. Eine Tatsache der Kopie, unabhängig von
     der Wertung der Vorlage. -/
-def schrankeOhneAbs5 (k : Kopie) : Bool := (abs1 k || abs4 k) && !abs8Einwilligung k
+def schrankeOhneAbs5 (k : Kopie) : Bool := grundschranke k && !abs8Einwilligung k
 
 /-- **Sicht `…W` neben `pruefePrivatkopie` (Paket F1):** Trägt eine Schranke die Kopie ohne Einwilligung, das heißt `zulaessigAbs1` oder
     `zulaessigAbs4`? `ja` ist es dort, `nein` bei `keineSchrankeAbs5`, `nurMitEinwilligungAbs8` und `keineSchrankeImModell` (die
@@ -496,21 +622,24 @@ def schrankeOhneAbs5 (k : Kopie) : Bool := (abs1 k || abs4 k) && !abs8Einwilligu
 def schrankeW (k : Kopie) : Wertung :=
   Wertung.und (Wertung.ofBool (schrankeOhneAbs5 k)) (Wertung.nicht (abs5AusschlussW k))
 
-/-- **Satz (Sicht und Ergebnis):** `schrankeW` ist `ja` genau dann, wenn `pruefePrivatkopie` `zulaessigAbs1` oder `zulaessigAbs4` sagt. -/
+/-- **Satz (Sicht und Ergebnis):** `schrankeW` ist `ja` genau dann, wenn `pruefePrivatkopie` `zulaessigAbs1`, `zulaessigAbs4` oder
+    `zulaessigDatenbank40h` sagt. -/
 theorem schrankeW_ja_gdw (k : Kopie) :
-    schrankeW k = .ja ↔ pruefePrivatkopie k = .zulaessigAbs1 ∨ pruefePrivatkopie k = .zulaessigAbs4 := by
-  unfold schrankeW schrankeOhneAbs5 pruefePrivatkopie
-  cases abs5AusschlussW k <;> cases h1 : abs1 k <;> cases h4 : abs4 k <;> cases h8 : abs8Einwilligung k <;>
-    simp [Wertung.und, Wertung.nicht, Wertung.ofBool]
+    schrankeW k = .ja ↔ pruefePrivatkopie k = .zulaessigAbs1 ∨ pruefePrivatkopie k = .zulaessigAbs4 ∨
+      pruefePrivatkopie k = .zulaessigDatenbank40h := by
+  unfold schrankeW schrankeOhneAbs5 pruefePrivatkopie abs5Wirksam grundschranke gesperrt40d40h
+  cases abs5AusschlussW k <;> cases hs : k.werksorte <;> cases h1 : abs1 k <;> cases h4 : abs4 k <;>
+    cases hd : datenbankPrivatkopie k <;> cases h8 : abs8Einwilligung k <;>
+    simp (config := { decide := true })
 
 /-- **Satz (die Sicht ist nie gröber als das Ergebnis):** Ist `schrankeW` offen, ist `pruefePrivatkopie` `abs5Offen`. Wo
-    `pruefePrivatkopie` entschieden ist, ist also auch die Sicht entschieden (`ja` genau bei `zulaessigAbs1` und `zulaessigAbs4`, nach
-    `schrankeW_ja_gdw`). -/
+    `pruefePrivatkopie` entschieden ist, ist also auch die Sicht entschieden (nach `schrankeW_ja_gdw`). -/
 theorem schrankeW_offen_dann_abs5Offen (k : Kopie) (h : schrankeW k = .offen) : pruefePrivatkopie k = .abs5Offen := by
   revert h
-  unfold schrankeW schrankeOhneAbs5 pruefePrivatkopie
-  cases abs5AusschlussW k <;> cases h1 : abs1 k <;> cases h4 : abs4 k <;> cases h8 : abs8Einwilligung k <;>
-    simp [Wertung.und, Wertung.nicht, Wertung.ofBool]
+  unfold schrankeW schrankeOhneAbs5 pruefePrivatkopie abs5Wirksam grundschranke gesperrt40d40h
+  cases abs5AusschlussW k <;> cases hs : k.werksorte <;> cases h1 : abs1 k <;> cases h4 : abs4 k <;>
+    cases hd : datenbankPrivatkopie k <;> cases h8 : abs8Einwilligung k <;>
+    simp (config := { decide := true })
 
 /-- **Satz (Monotonie und Exaktheit, `schrankeW`, Schnittstelle):** Entscheidet man die Wertung der Vorlage, verfeinert sich die Sicht,
     und sie ist genau dann offen, wenn zwei Verfeinerungen verschieden ausgehen. Aus `Monoton.ofBool_und_fest`, `Exakt.ofBool_und_fest`
@@ -566,5 +695,12 @@ theorem privatkopie_offen_beispiele :
     pruefePrivatkopie { traeger := .andere, gebrauch := .privat, ganzesBuchZeitschriftNoten := true,
                         vorlageOffensichtlichRechtswidrig := .nein } = .nurMitEinwilligungAbs8 := by
   decide
+
+/-- **Bibliothek:** Liegen die Voraussetzungen des Abs 7 vor, braucht das ganze Buch keine Einwilligung (Abs 8 Z 1). -/
+theorem ganzes_buch_unter_abs7 :
+    abs8EinwilligungMitAbs7 { seiteAufPapier with ganzesBuchZeitschriftNoten := true } true = false ∧
+    abs8EinwilligungMitAbs7 { seiteAufPapier with ganzesBuchZeitschriftNoten := true } false = true ∧
+    abs8EinwilligungMitAbs7 seiteAufPapier false = false ∧
+    abs8EinwilligungMitAbs7 { seiteAufPapier with baukunstNachbau := true } true = true := by decide
 
 end AustrianLawLean.UrhG.Nutzung
