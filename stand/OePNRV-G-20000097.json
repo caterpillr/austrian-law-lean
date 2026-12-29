@@ -56,6 +56,19 @@
       "dateien": [
         "AustrianLawLean/OePNRV/Verkehrsanschlussabgabe.lean"
       ]
+    },
+    {
+      "kurz": "ÖPNRV-G",
+      "gesetzesnummer": "20000097",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "NOR40170113",
+      "hash": "sha256:220d9d13fca066f55d7b1a350af29216f20a035052182b3375a331711eb06da2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/OePNRV/Verkehrsanschlussabgabe.lean"
+      ]
     }
   ]
 }

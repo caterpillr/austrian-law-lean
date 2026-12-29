@@ -190,6 +190,7 @@
       "dateien": [
         "AustrianLawLean/LMSVG/Strafrahmen.lean",
         "AustrianLawLean/Landespolizeistrafrecht/Rahmen.lean",
+        "AustrianLawLean/StrassentunnelSG/Strafen.lean",
         "AustrianLawLean/Tierzucht/Strafrahmen.lean",
         "AustrianLawLean/VStG/Strafverfahren.lean"
       ],
