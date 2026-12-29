@@ -6,6 +6,8 @@ import AustrianLawLean.Grundlagen.WertungSchnittstelle
 Fassung: RIS, geltende Fassung am 4. Dezember 2026, CC BY 4.0. UrhG § 42 (`NOR40241392`), § 42f
 (`NOR40241393`).
 
+**Geltung:** §§ 42 und 42f gelten in dieser Fassung seit 1. Jänner 2022. Ältere Fälle sind nicht geprüft.
+
 Zitate:
 * **§ 42 Abs 1 UrhG:** „Jedermann darf von einem Werk einzelne Vervielfältigungsstücke auf Papier oder
   einem ähnlichen Träger zum eigenen Gebrauch herstellen.“

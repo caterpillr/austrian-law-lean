@@ -12,7 +12,7 @@ Fassung: RIS, Urheberrechtsgesetz (Gesetzesnummer `10001848`), geltende Fassung 
 * **Bibliothek (§ 56b):** höchstens zwei Besucher zugleich, nicht zu Erwerbszwecken.
 * **Verwaiste Werke (§ 56e):** nach sorgfältiger Suche, mit Protokoll; taucht der Berechtigte auf, ist Schluss und es kann Vergütung verlangt werden, zehn Jahre lang.
 * **Nicht verfügbare Werke (§ 56f):** Kulturerbe darf sie nicht kommerziell ins Netz stellen, nach sechs Monaten Information im EU-Portal, solange niemand widerspricht.
-* **Seit wann:** § 56f gilt in dieser Fassung seit 1. Jänner 2022. Frühere Zeiten sind `offen`.
+* **Geltung:** Gerechnet ist die Fassung vom 29. Dezember 2026. In dieser Fassung gelten § 56 seit 1. Juni 1973, §§ 56b und 56d seit 1. April 1996, § 56a seit 1. Juli 2003, § 56e seit 29. Oktober 2014 und § 56f seit 1. Jänner 2022. Ältere Fälle sind nicht geprüft; bei § 56f ist eine Nutzung vor 2022 `offen`.
 
 ## Zweifel
 
@@ -25,6 +25,7 @@ Fassung: RIS, Urheberrechtsgesetz (Gesetzesnummer `10001848`), geltende Fassung 
 * @nicht-modelliert 10001848/p56e/abs3/satz3: Mindestliste geeigneter Quellen aus dem Anhang der Richtlinie 2012/28/EU, nicht eingelesen.
 * @nicht-modelliert 10001848/p56e/abs6/satz3: Bemessungsregel (Nutzung im Staat der Einrichtung), Höhe ist eine Wertung.
 * @nicht-modelliert 10001848/p56e/abs5/s1: Weiterleitungspflicht der Aufsichtsbehörde.
+* @nicht-modelliert 10001848/p56f/abs7/satz1: Meldepflicht an das EU-Portal; ihr Ergebnis ist die dort zugängliche Information, die `nichtVerfuegbaresWerkGreift` mit `sechsMonateImPortal` rechnet.
 * @nicht-modelliert 10001848/p56f/abs2: Kollisionsregel (Ort der Nutzung ist der Sitzstaat der Einrichtung).
 
 Keine Rechtsauskunft. Siehe README.
@@ -137,10 +138,12 @@ def verwaistesWerkGreift (v : Verwaist) : Wertung :=
 def rundfunkArchivGreift (oeffentlichRechtlich : Wertung) (hergestellt : Datum) (imAuftragUndArchiviert voraussetzungenZ134 : Wertung) : Wertung :=
   allesErfuellt [oeffentlichRechtlich, ofBool (hergestellt.lt ⟨2003, 1, 1⟩), imAuftragUndArchiviert, voraussetzungenZ134]
 
-/-- § 56e Abs 3 und 4: Muss die Suche (auch) in Österreich geführt werden, und war sie sorgfältig? Sorgfältig: geeignete Quellen nach Treu und Glauben vor der Nutzung.
+/-- § 56e Abs 3 und Abs 4 Satz 4: War die Suche sorgfältig? Geeignete Quellen nach Treu und Glauben vor der Nutzung; bei Hinweisen auf Rechteinhaber-Informationen im Ausland sind auch die Quellen dort zu konsultieren.
     * @key 10001848/p56e/abs3/satz1
-    * @key 10001848/p56e/abs3/satz2 -/
-def sucheSorgfaeltig (vorDerNutzung geeigneteQuellenNachTreuUndGlauben : Wertung) : Wertung := und vorDerNutzung geeigneteQuellenNachTreuUndGlauben
+    * @key 10001848/p56e/abs3/satz2
+    * @key 10001848/p56e/abs4/satz4 -/
+def sucheSorgfaeltig (vorDerNutzung geeigneteQuellenNachTreuUndGlauben hinweiseAufAusland auslandKonsultiert : Wertung) : Wertung :=
+  allesErfuellt [vorDerNutzung, geeigneteQuellenNachTreuUndGlauben, oder hinweiseAufAusland.nicht auslandKonsultiert]
 
 /-- § 56e Abs 4: Ist in Österreich zu suchen? Wenn das Werk hier erschienen oder zuerst gesendet wurde, der Filmhersteller hier Sitz oder Aufenthalt hat oder (bei nie erschienenen oder gesendeten Werken) die zugänglich machende Einrichtung hier liegt. Andere Länder sind bei Hinweisen auch zu konsultieren.
     * @key 10001848/p56e/abs4/satz1
@@ -148,12 +151,6 @@ def sucheSorgfaeltig (vorDerNutzung geeigneteQuellenNachTreuUndGlauben : Wertung
     * @key 10001848/p56e/abs4/satz3 -/
 def sucheInOesterreich (hierErschienenOderZuerstGesendet filmherstellerHier nieErschienenUndEinrichtungHier : Wertung) : Wertung :=
   oder hierErschienenOderZuerstGesendet (oder filmherstellerHier nieErschienenUndEinrichtungHier)
-
-/-- § 56e Abs 4 Satz 4: Sind Informationsquellen im Ausland zu befragen? Ja bei Hinweisen auf Rechteinhaber-Informationen dort.
-    * @key 10001848/p56e/abs4/satz4 -/
-def auslandsquellenKonsultieren (hinweiseAufInformationenImAusland : Wertung) : Wertung := match hinweiseAufInformationenImAusland with
-  | .ja => ja
-  | _ => offen
 
 /-- Was der Aufsichtsbehörde zu melden ist (§ 56e Abs 5 Satz 3). -/
 inductive Meldung where
@@ -198,8 +195,8 @@ def verguetungFuerFruehereNutzung (nutzung verlangtAm : Datum) (keineWeitereHemm
 theorem verwaiste_beispiele :
     verwaistesWerkGreift ⟨ja, ja, ja, ja, ja, ja⟩ = ja ∧ verwaistesWerkGreift ⟨ja, ja, ja, ja, ja, nein⟩ = nein ∧ verwaistesWerkGreift ⟨ja, nein, ja, ja, ja, ja⟩ = nein ∧
     rundfunkArchivGreift ja ⟨2002, 12, 31⟩ ja ja = ja ∧ rundfunkArchivGreift ja ⟨2003, 1, 1⟩ ja ja = nein ∧ rundfunkArchivGreift nein ⟨1990, 1, 1⟩ ja ja = nein ∧
-    sucheSorgfaeltig ja ja = ja ∧ sucheSorgfaeltig nein ja = nein ∧ sucheInOesterreich ja nein nein = ja ∧ sucheInOesterreich nein ja nein = ja ∧ sucheInOesterreich nein nein ja = ja ∧ sucheInOesterreich nein nein nein = nein ∧
-    auslandsquellenKonsultieren ja = ja ∧ auslandsquellenKonsultieren nein = offen ∧ (meldeInhalt false).length = 3 ∧ (meldeInhalt true).contains .berechtigtePersonGefunden ∧
+    sucheSorgfaeltig ja ja nein nein = ja ∧ sucheSorgfaeltig nein ja nein nein = nein ∧ sucheSorgfaeltig ja nein nein nein = nein ∧ sucheSorgfaeltig ja ja ja nein = nein ∧ sucheSorgfaeltig ja ja ja ja = ja ∧ sucheInOesterreich ja nein nein = ja ∧ sucheInOesterreich nein ja nein = ja ∧ sucheInOesterreich nein nein ja = ja ∧ sucheInOesterreich nein nein nein = nein ∧
+    (meldeInhalt false).length = 3 ∧ (meldeInhalt true).contains .berechtigtePersonGefunden ∧
     protokollAufzubewahren none ⟨2040, 1, 1⟩ = ja ∧ protokollAufzubewahren (some ⟨2026, 3, 10⟩) ⟨2033, 3, 10⟩ = ja ∧ protokollAufzubewahren (some ⟨2026, 3, 10⟩) ⟨2033, 3, 11⟩ = nein ∧ protokollAufzubewahren (some ⟨2026, 3, 10⟩) ⟨2026, 3, 9⟩ = offen ∧
     weiterNutzenOhneZustimmungNachKenntnis ja = nein ∧ weiterNutzenOhneZustimmungNachKenntnis nein = offen := by decide
 
@@ -244,21 +241,16 @@ def nichtVerfuegbaresWerkGreift (heute seitImPortal : Datum) (kulturerbe nichtVe
   if heute.lt ⟨2022, 1, 1⟩ then offen else
   allesErfuellt [kulturerbe, nichtVerfuegbarW, keineVerwertungsgesellschaft, dauerhaftInSammlung, nichtKommerzielleWebsite, sechsMonateImPortal seitImPortal heute, ofBool (!widersprochen)]
 
-/-- § 56f Abs 1 Z 2 Halbsatz 2: Vervielfältigen darf das Kulturerbe schon vor Ablauf der sechs Monate.
+/-- § 56f Abs 1 Z 2 Halbsatz 2: Vervielfältigen darf das Kulturerbe schon vor Ablauf der sechs Monate, um das Werk auf einer nicht kommerziellen Website zugänglich zu machen.
     * @key 10001848/p56f/abs1/z2 -/
-def vorbereitendeKopie (kulturerbe nichtVerfuegbarW keineVerwertungsgesellschaft dauerhaftInSammlung : Wertung) (widersprochen : Bool) : Wertung :=
-  allesErfuellt [kulturerbe, nichtVerfuegbarW, keineVerwertungsgesellschaft, dauerhaftInSammlung, ofBool (!widersprochen)]
+def vorbereitendeKopie (heute : Datum) (kulturerbe nichtVerfuegbarW keineVerwertungsgesellschaft dauerhaftInSammlung nichtKommerzielleWebsite : Wertung) (widersprochen : Bool) : Wertung :=
+  if heute.lt ⟨2022, 1, 1⟩ then offen else
+  allesErfuellt [kulturerbe, nichtVerfuegbarW, keineVerwertungsgesellschaft, dauerhaftInSammlung, nichtKommerzielleWebsite, ofBool (!widersprochen)]
 
 /-- § 56f Abs 3: Der Urheber kann jederzeit widersprechen; die Einrichtung muss binnen angemessener Frist nach Zugang aufhören.
     * @key 10001848/p56f/abs3/satz1
     * @key 10001848/p56f/abs3/satz2 -/
 def nachWiderspruchAufzuhoeren (widerspruchZugegangen angemesseneFristAbgelaufen : Wertung) : Wertung := und widerspruchZugegangen angemesseneFristAbgelaufen
-
-/-- § 56f Abs 7: Muss die Einrichtung vorher dem EU-Amt für geistiges Eigentum die Angaben liefern? Ja, wenn sie das Werk als nicht verfügbar nutzen will.
-    * @key 10001848/p56f/abs7/satz1 -/
-def portalMeldungNoetig (nutzungBeabsichtigt : Wertung) : Wertung := match nutzungBeabsichtigt with
-  | .ja => ja
-  | _ => offen
 
 /-- § 56f Abs 7 Satz 2: Sind weitere zumutbare Informationsmaßnahmen nötig? Wenn die Urheber damit voraussichtlich besser erreicht werden.
     * @key 10001848/p56f/abs7/satz2 -/
@@ -272,10 +264,10 @@ theorem nicht_verfuegbare_beispiele :
     nichtVerfuegbaresWerkGreift ⟨2026, 9, 2⟩ ⟨2026, 3, 1⟩ ja ja ja ja ja false = ja ∧ nichtVerfuegbaresWerkGreift ⟨2026, 9, 1⟩ ⟨2026, 3, 1⟩ ja ja ja ja ja false = offen ∧ nichtVerfuegbaresWerkGreift ⟨2026, 8, 31⟩ ⟨2026, 3, 1⟩ ja ja ja ja ja false = nein ∧
     nichtVerfuegbaresWerkGreift ⟨2026, 2, 1⟩ ⟨2026, 3, 1⟩ ja ja ja ja ja false = offen ∧ nichtVerfuegbaresWerkGreift ⟨2021, 12, 31⟩ ⟨2021, 1, 1⟩ ja ja ja ja ja false = offen ∧ nichtVerfuegbaresWerkGreift ⟨2022, 1, 1⟩ ⟨2021, 1, 1⟩ ja ja ja ja ja false = ja ∧
     nichtVerfuegbaresWerkGreift ⟨2026, 9, 2⟩ ⟨2026, 3, 1⟩ ja ja ja ja ja true = nein ∧ nichtVerfuegbaresWerkGreift ⟨2026, 9, 2⟩ ⟨2026, 3, 1⟩ ja ja nein ja ja false = nein ∧
-    vorbereitendeKopie ja ja ja ja false = ja ∧ vorbereitendeKopie ja ja ja ja true = nein ∧ vorbereitendeKopie nein ja ja ja false = nein ∧
+    vorbereitendeKopie ⟨2026, 3, 1⟩ ja ja ja ja ja false = ja ∧ vorbereitendeKopie ⟨2026, 3, 1⟩ ja ja ja ja ja true = nein ∧ vorbereitendeKopie ⟨2026, 3, 1⟩ nein ja ja ja ja false = nein ∧ vorbereitendeKopie ⟨2026, 3, 1⟩ ja ja ja ja nein false = nein ∧ vorbereitendeKopie ⟨2022, 1, 1⟩ ja ja ja ja ja false = ja ∧ vorbereitendeKopie ⟨2021, 12, 31⟩ ja ja ja ja ja false = offen ∧
     nichtVerfuegbar ja nein = ja ∧ nichtVerfuegbar nein ja = ja ∧ nichtVerfuegbar nein nein = nein ∧ reiheNutzbar ja 50 = ja ∧ reiheNutzbar ja 51 = nein ∧ reiheNutzbar nein 0 = nein ∧
     nachWiderspruchAufzuhoeren ja ja = ja ∧ nachWiderspruchAufzuhoeren ja nein = nein ∧
-    portalMeldungNoetig ja = ja ∧ portalMeldungNoetig nein = offen ∧ weitereInformationNoetig ja ja = ja ∧ weitereInformationNoetig ja nein = offen ∧ weitereInformationNoetig nein ja = offen := by decide
+    weitereInformationNoetig ja ja = ja ∧ weitereInformationNoetig ja nein = offen ∧ weitereInformationNoetig nein ja = offen := by decide
 
 /-- **Jede Voraussetzung zählt:** Ohne Kulturerbe, ohne Werk in der Sammlung oder ohne nicht kommerzielle Website trägt § 56f nicht. -/
 theorem jede_voraussetzung_zaehlt_nicht_verfuegbar :

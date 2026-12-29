@@ -17,7 +17,7 @@ trotzdem tragen.
 * **§ 42 Abs 5 Satz 2:** Eine Kopie für den eigenen Gebrauch darf nicht zum Zugänglichmachen verwendet werden.
 * **§ 42a:** Kopien auf Bestellung eines anderen.
 * **§ 42c:** Berichterstattung über Tagesereignisse.
-* **Seit wann:** § 42 Abs 7 ist in dieser Form seit der Fassung vom 1. Jänner 2022 im Gesetz. Ältere Fälle sind `offen`.
+* **Geltung:** Gerechnet ist die Fassung vom 29. Dezember 2026. In dieser Fassung gelten §§ 41, 41a und 42c seit 1. Juli 2003, § 42a seit 1. Oktober 2015 und § 42 seit 1. Jänner 2022. Ältere Fälle sind nicht geprüft; bei § 42 Abs 7 ist ein Fall vor 2022 `offen`.
 
 ## Rechtsprechung
 
@@ -32,6 +32,8 @@ Gelesen als Rechtssätze (RIS Justiz, am 29. Dezember 2026), nicht im Volltext.
 * **§ 42a und die Grenzen der Privatkopie (Lesart):** § 42a nennt „einzelne Vervielfältigungsstücke“ zum eigenen Gebrauch eines anderen. Das Modell wendet die Grenze des § 42 Abs 8
   („stets nur mit Einwilligung“) auch auf Kopien auf Bestellung an.
 * **§ 42 Abs 2 und Abs 8 (Lesart):** Abs 8 gilt „stets“, also auch für Forschungskopien.
+* **§ 42a Abs 2 für den Schulgebrauch (Lesart):** Abs 8 gilt „unbeschadet des Abs. 6“. Ob eine Sammlung ein ganzes Buch für den Schulgebrauch nach Abs 6 bestellt kopieren darf, ist zweifelhaft; das Modell wendet Abs 8 auch hier an.
+* **§ 42 Abs 7 Satz 5, „Unter dieser Einschränkung“ (Lesart):** Satz 4 beschränkt nur Kopien auf anderen Trägern als Papier. Das Modell sagt bei wirtschaftlichem Zweck auf anderen Trägern `nein`, auf Papier `offen`.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -131,16 +133,20 @@ def klauselGegenErhaltungWirkt (betrifftErhaltungskopie : Bool) : Wertung := if 
 def archivKopieGreift (e : Einrichtung) (zumArchiv geboten : Wertung) (traeger : Traeger) (wirtschaftlicherZweck : Bool) : Wertung :=
   allesErfuellt [ofBool (e.oeffentlicheSammlung && !(traeger == .andere && wirtschaftlicherZweck)), zumArchiv, geboten]
 
-/-- § 42 Abs 7 Satz 5 Z 1: Kopie eines eigenen Werkstücks, die anstelle des Originals ausgestellt, verliehen oder nach § 56b benützt wird. Ohne wirtschaftlichen Zweck („unter dieser Einschränkung“).
+/-- „Unter dieser Einschränkung“ (§ 42 Abs 7 Satz 5): Ohne wirtschaftlichen Zweck schadet nichts; mit ihm auf anderen Trägern als Papier nein, auf Papier offen (Lesart). -/
+def einschraenkungEingehalten (traeger : Traeger) (wirtschaftlicherZweck : Bool) : Wertung :=
+  if !wirtschaftlicherZweck then ja else if traeger == .andere then nein else offen
+
+/-- § 42 Abs 7 Satz 5 Z 1: Kopie eines eigenen Werkstücks, die anstelle des Originals ausgestellt, verliehen oder nach § 56b benützt wird.
     * @key 10001848/p42/abs7/satz5
     * @key 10001848/p42/abs7/z1 -/
-def ersatzstueckGreift (e : Einrichtung) (eigenesWerkstueck einStueck stattOriginal : Wertung) (wirtschaftlicherZweck : Bool) : Wertung :=
-  allesErfuellt [ofBool (e.oeffentlicheSammlung && !wirtschaftlicherZweck), eigenesWerkstueck, einStueck, stattOriginal]
+def ersatzstueckGreift (e : Einrichtung) (eigenesWerkstueck einStueck stattOriginal : Wertung) (traeger : Traeger) (wirtschaftlicherZweck : Bool) : Wertung :=
+  allesErfuellt [ofBool e.oeffentlicheSammlung, einschraenkungEingehalten traeger wirtschaftlicherZweck, eigenesWerkstueck, einStueck, stattOriginal]
 
 /-- § 42 Abs 7 Satz 5 Z 2: Einzelne Kopien von veröffentlichten, aber nicht erschienenen oder von vergriffenen Werken, solange das so ist.
     * @key 10001848/p42/abs7/z2 -/
-def vergriffenesWerkKopieGreift (e : Einrichtung) (veroeffentlicht nichtErschienenOderVergriffenHeute : Wertung) (wirtschaftlicherZweck : Bool) : Wertung :=
-  allesErfuellt [ofBool (e.oeffentlicheSammlung && !wirtschaftlicherZweck), veroeffentlicht, nichtErschienenOderVergriffenHeute]
+def vergriffenesWerkKopieGreift (e : Einrichtung) (einzelne veroeffentlicht nichtErschienenOderVergriffenHeute : Wertung) (traeger : Traeger) (wirtschaftlicherZweck : Bool) : Wertung :=
+  allesErfuellt [ofBool e.oeffentlicheSammlung, einschraenkungEingehalten traeger wirtschaftlicherZweck, einzelne, veroeffentlicht, nichtErschienenOderVergriffenHeute]
 
 /-- **Kulturerbe und Archiv:** Die Erhaltungskopie braucht die Einrichtung, das Werk in der Sammlung und die Gebotenheit; vor 2022 ist sie `offen`. Die Archivkopie einer Datei braucht zusätzlich, dass kein wirtschaftlicher Zweck verfolgt wird, auf Papier nicht. -/
 theorem kulturerbe_beispiele :
@@ -148,11 +154,10 @@ theorem kulturerbe_beispiele :
     erhaltungskopieGreift ⟨false, true⟩ ⟨2026, 5, 1⟩ ja ja ja = nein ∧ erhaltungskopieGreift ⟨true, true⟩ ⟨2026, 5, 1⟩ nein ja ja = nein ∧ erhaltungskopieGreift ⟨true, true⟩ ⟨2026, 5, 1⟩ ja ja nein = nein ∧
     klauselGegenErhaltungWirkt true = nein ∧ klauselGegenErhaltungWirkt false = offen ∧
     archivKopieGreift ⟨false, true⟩ ja ja .andere false = ja ∧ archivKopieGreift ⟨false, true⟩ ja ja .andere true = nein ∧ archivKopieGreift ⟨false, true⟩ ja ja .papier true = ja ∧ archivKopieGreift ⟨true, false⟩ ja ja .papier false = nein ∧
-    ersatzstueckGreift ⟨false, true⟩ ja ja ja false = ja ∧ ersatzstueckGreift ⟨false, true⟩ ja ja ja true = nein ∧ ersatzstueckGreift ⟨false, true⟩ ja nein ja false = nein ∧
-    vergriffenesWerkKopieGreift ⟨false, true⟩ ja ja false = ja ∧ vergriffenesWerkKopieGreift ⟨false, true⟩ ja nein false = nein ∧ vergriffenesWerkKopieGreift ⟨false, true⟩ ja ja true = nein ∧
-    archivKopieGreift ⟨false, true⟩ nein ja .papier false = nein ∧ archivKopieGreift ⟨false, true⟩ ja nein .papier false = nein ∧
-    ersatzstueckGreift ⟨false, true⟩ nein ja ja false = nein ∧ ersatzstueckGreift ⟨false, true⟩ ja ja nein false = nein ∧ ersatzstueckGreift ⟨true, false⟩ ja ja ja false = nein ∧
-    vergriffenesWerkKopieGreift ⟨false, true⟩ nein ja false = nein ∧ vergriffenesWerkKopieGreift ⟨true, false⟩ ja ja false = nein ∧
+    ersatzstueckGreift ⟨false, true⟩ ja ja ja .andere false = ja ∧ ersatzstueckGreift ⟨false, true⟩ ja ja ja .andere true = nein ∧ ersatzstueckGreift ⟨false, true⟩ ja ja ja .papier true = offen ∧ ersatzstueckGreift ⟨false, true⟩ ja ja ja .papier false = ja ∧
+    ersatzstueckGreift ⟨false, true⟩ ja nein ja .andere false = nein ∧ ersatzstueckGreift ⟨false, true⟩ nein ja ja .andere false = nein ∧ ersatzstueckGreift ⟨false, true⟩ ja ja nein .andere false = nein ∧ ersatzstueckGreift ⟨true, false⟩ ja ja ja .andere false = nein ∧
+    vergriffenesWerkKopieGreift ⟨false, true⟩ ja ja ja .andere false = ja ∧ vergriffenesWerkKopieGreift ⟨false, true⟩ nein ja ja .andere false = nein ∧ vergriffenesWerkKopieGreift ⟨false, true⟩ ja ja nein .andere false = nein ∧
+    vergriffenesWerkKopieGreift ⟨false, true⟩ ja ja ja .andere true = nein ∧ vergriffenesWerkKopieGreift ⟨false, true⟩ ja ja ja .papier true = offen ∧ vergriffenesWerkKopieGreift ⟨false, true⟩ ja nein ja .andere false = nein ∧ vergriffenesWerkKopieGreift ⟨true, false⟩ ja ja ja .andere false = nein ∧
     eigenkopieZugaenglichmachen true true = nein ∧ eigenkopieZugaenglichmachen false true = offen ∧ eigenkopieZugaenglichmachen true false = offen := by decide
 
 /-- Wie die Kopie auf Bestellung eines anderen hergestellt wird (§ 42a Abs 1). -/
@@ -167,27 +172,33 @@ inductive Verfahren where
   | anderes
   deriving DecidableEq, Repr
 
-/-- § 42a Abs 1: Kopie auf Bestellung zum eigenen Gebrauch eines anderen. Unentgeltlich jedes Verfahren, gegen Entgelt nur bei Z 1 bis 3.
-    `abs8Gesperrt`: ganzes Buch, Zeitschrift, Noten oder Nachbau ohne Ausnahme (§ 42 Abs 8).
+/-- § 42a Abs 1: Kopie auf Bestellung zum eigenen Gebrauch eines anderen. Unentgeltlich jedes Verfahren, gegen Entgelt nur bei Z 1 bis 3. `k`: die Kopie für den Besteller;
+    einzelne Stücke, Abs 5 (Zugänglichmachen, offensichtlich rechtswidrige Vorlage) und Abs 8 (ganze Bücher, Noten, Bauwerke) gelten auch hier.
     * @key 10001848/p42a/abs1/satz1
     * @key 10001848/p42a/abs1/satz2
     * @key 10001848/p42a/abs1/z1
     * @key 10001848/p42a/abs1/z2
     * @key 10001848/p42a/abs1/z3 -/
-def bestellkopieGreift (entgeltlich : Bool) (v : Verfahren) (einzelne eigengebrauchDesBestellers abs8Gesperrt : Bool) : Wertung :=
-  ofBool (einzelne && eigengebrauchDesBestellers && !abs8Gesperrt && (!entgeltlich || v != .anderes))
+def bestellkopieGreift (entgeltlich : Bool) (v : Verfahren) (eigengebrauchDesBestellers : Bool) (k : Kopie) : Wertung :=
+  allesErfuellt [ofBool (k.einzelne && eigengebrauchDesBestellers && !Nutzung.abs8Einwilligung k && (!entgeltlich || v != .anderes)), (Nutzung.abs5AusschlussW k).nicht]
 
-/-- § 42a Abs 2: Eine öffentlich zugängliche Sammlung darf auf Bestellung kopieren, auf beliebigen Trägern, für den Schulgebrauch oder den eigenen oder privaten Gebrauch zur Forschung, unentgeltlich oder höchstens zu den Kosten.
+/-- § 42a Abs 2: Eine öffentlich zugängliche Sammlung darf auf Bestellung kopieren, auf beliebigen Trägern, für den Schulgebrauch oder den eigenen oder privaten Gebrauch zur Forschung, unentgeltlich oder höchstens zu den Kosten. Abs 5 und Abs 8 gelten auch hier.
     * @key 10001848/p42a/abs2 -/
-def sammlungsBestellkopieGreift (oeffentlicheSammlung schulgebrauchOderForschung : Wertung) (entgeltCent kostenCent : Nat) : Wertung :=
-  allesErfuellt [oeffentlicheSammlung, schulgebrauchOderForschung, ofBool (decide (entgeltCent ≤ kostenCent))]
+def sammlungsBestellkopieGreift (oeffentlicheSammlung schulgebrauchOderForschung : Wertung) (entgeltCent kostenCent : Nat) (k : Kopie) : Wertung :=
+  allesErfuellt [oeffentlicheSammlung, schulgebrauchOderForschung, ofBool (decide (entgeltCent ≤ kostenCent) && !Nutzung.abs8Einwilligung k), (Nutzung.abs5AusschlussW k).nicht]
 
 /-- **Kopiergeschäft und Bibliothek:** Das Kopiergeschäft darf gegen Entgelt kopieren, ein Download gegen Entgelt nicht. Ein ganzes Buch nie. Die Bibliothek darf höchstens die Kosten verlangen. -/
 theorem bestellkopie_beispiele :
-    bestellkopieGreift true .reprographisch true true false = ja ∧ bestellkopieGreift true .abschreiben true true false = ja ∧ bestellkopieGreift true .tagesbericht true true false = ja ∧
-    bestellkopieGreift true .anderes true true false = nein ∧ bestellkopieGreift false .anderes true true false = ja ∧ bestellkopieGreift false .reprographisch true true true = nein ∧
-    bestellkopieGreift false .reprographisch false true false = nein ∧ bestellkopieGreift false .reprographisch true false false = nein ∧
-    sammlungsBestellkopieGreift ja ja 500 500 = ja ∧ sammlungsBestellkopieGreift ja ja 501 500 = nein ∧ sammlungsBestellkopieGreift ja ja 0 0 = ja ∧ sammlungsBestellkopieGreift ja nein 0 0 = nein ∧ sammlungsBestellkopieGreift nein ja 0 0 = nein := by decide
+    bestellkopieGreift true .reprographisch true Nutzung.seiteAufPapier = ja ∧ bestellkopieGreift true .abschreiben true Nutzung.seiteAufPapier = ja ∧ bestellkopieGreift true .tagesbericht true Nutzung.seiteAufPapier = ja ∧
+    bestellkopieGreift true .anderes true Nutzung.seiteAufPapier = nein ∧ bestellkopieGreift false .anderes true Nutzung.seiteAufPapier = ja ∧
+    bestellkopieGreift false .reprographisch true { Nutzung.seiteAufPapier with ganzesBuchZeitschriftNoten := true } = nein ∧
+    bestellkopieGreift false .reprographisch true { Nutzung.seiteAufPapier with einzelne := false } = nein ∧ bestellkopieGreift false .reprographisch false Nutzung.seiteAufPapier = nein ∧
+    bestellkopieGreift false .reprographisch true { Nutzung.seiteAufPapier with zumZugaenglichmachen := true } = nein ∧
+    bestellkopieGreift false .reprographisch true { Nutzung.seiteAufPapier with vorlageOffensichtlichRechtswidrig := .offen } = offen ∧
+    sammlungsBestellkopieGreift ja ja 500 500 Nutzung.seiteAufPapier = ja ∧ sammlungsBestellkopieGreift ja ja 501 500 Nutzung.seiteAufPapier = nein ∧ sammlungsBestellkopieGreift ja ja 0 0 Nutzung.seiteAufPapier = ja ∧
+    sammlungsBestellkopieGreift ja ja 0 0 { Nutzung.seiteAufPapier with ganzesBuchZeitschriftNoten := true } = nein ∧
+    sammlungsBestellkopieGreift ja ja 0 0 { Nutzung.seiteAufPapier with vorlageOffensichtlichRechtswidrig := .ja } = nein ∧
+    sammlungsBestellkopieGreift ja nein 0 0 Nutzung.seiteAufPapier = nein ∧ sammlungsBestellkopieGreift nein ja 0 0 Nutzung.seiteAufPapier = nein := by decide
 
 /-- Privatkopie, wenn ein Dienst nur eine Kopie für mehrere Nutzer anlegt (RS0133330): `nein`, sie ist dem Betreiber zuzurechnen. Sonst sagt der Rechtssatz nichts. -/
 def dienstKopieFuerViele (eineKopieFuerMehrereNutzer : Bool) : Wertung := if eineKopieFuerMehrereNutzer then nein else offen

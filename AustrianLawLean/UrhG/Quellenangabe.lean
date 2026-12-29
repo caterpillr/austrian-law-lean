@@ -1,3 +1,4 @@
+import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.UrhG.Vervielfaeltigung
 
 /-!
@@ -12,7 +13,7 @@ Ob ein Zitat oder eine andere freie Werknutzung zulässig ist, ist eine Frage. O
 * **Außer wenn unmöglich (Abs 3a):** etwa bei Tagesberichten (außer beiläufig), Reden, § 42g und verwaisten Werken, samt Name des Urhebers.
 * **Sonst (Abs 4):** nach den Gewohnheiten im redlichen Verkehr, also `offen`.
 * **Ändern (Abs 1):** nach § 21 zu beurteilen; Sinn und Wesen dürfen nie entstellt werden.
-* **Seit wann:** §§ 42g, 56e und 56f in dieser Liste seit der Fassung vom 1. Jänner 2022.
+* **Geltung:** Gerechnet ist die Fassung vom 29. Dezember 2026. § 42f und § 57 gelten in dieser Fassung seit 1. Jänner 2022; ältere Fälle sind nicht geprüft. § 57a gilt seit 1. Jänner 2022 (§ 116 Abs 13 Satz 2), davor ist die Beteiligung `offen`.
 
 ## Zweifel
 
@@ -26,6 +27,7 @@ namespace AustrianLawLean.UrhG.Quellenangabe
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung
 open AustrianLawLean.UrhG (allesErfuellt)
+open AustrianLawLean.Grundlagen (Datum)
 
 /-- Regelbeispiele des § 42f Abs 1 Z 1 bis 5. -/
 inductive Regelbeispiel where
@@ -43,6 +45,7 @@ inductive Regelbeispiel where
 
 /-- § 42f Abs 1 Satz 2: Liegt ein Regelbeispiel vor? `ja`, wenn alle seine Merkmale erfüllt sind; sonst `offen`, denn das Zitat kann auch sonst zulässig sein („insbesondere“).
     `gegenstandVeroeffentlichtOderErschienen` meint je nach Ziffer veröffentlicht oder erschienen. `kunstNurZurErlaeuterung`: Bei Z 1 sind Bildwerke und Darstellungen (§ 2 Z 3) nur zur Erläuterung zulässig, bei Z 2 nur bloß zur Erläuterung.
+    `nurEinzelneWerkeOderStellen`: „einzelne Werke“ (Z 1) oder „einzelne Stellen“ (Z 3 bis 5); Z 2 verlangt das nicht.
     `bildOderDarstellung`: Das aufgenommene Werk ist eines der bildenden Künste oder des § 2 Z 3.
     * @key 10001848/p42f/abs1/satz2
     * @key 10001848/p42f/abs1/z1
@@ -50,8 +53,9 @@ inductive Regelbeispiel where
     * @key 10001848/p42f/abs1/z3
     * @key 10001848/p42f/abs1/z4
     * @key 10001848/p42f/abs1/z5 -/
-def regelbeispiel (z : Regelbeispiel) (gegenstandVeroeffentlichtOderErschienen hauptsacheOderSelbststaendigesWerk nurZurErlaeuterung : Wertung) (bildOderDarstellung : Bool) : Wertung :=
+def regelbeispiel (z : Regelbeispiel) (gegenstandVeroeffentlichtOderErschienen hauptsacheOderSelbststaendigesWerk nurZurErlaeuterung nurEinzelneWerkeOderStellen : Wertung) (bildOderDarstellung : Bool) : Wertung :=
   let erfuellt := allesErfuellt [gegenstandVeroeffentlichtOderErschienen, hauptsacheOderSelbststaendigesWerk,
+    if z == .vortragMitKunstwerk then ja else nurEinzelneWerkeOderStellen,
     match z with
     | .wissenschaftlichesWerk => if bildOderDarstellung then nurZurErlaeuterung else ja
     | .vortragMitKunstwerk => nurZurErlaeuterung
@@ -62,9 +66,9 @@ def regelbeispiel (z : Regelbeispiel) (gegenstandVeroeffentlichtOderErschienen h
 
 /-- **Regelbeispiele:** Ein Foto in einer wissenschaftlichen Arbeit nur zur Erläuterung ist ein Beispielsfall, als Schmuck nicht. Fehlt ein Merkmal, bleibt es offen. -/
 theorem regelbeispiele_42f :
-    regelbeispiel .wissenschaftlichesWerk ja ja ja true = ja ∧ regelbeispiel .wissenschaftlichesWerk ja ja nein true = offen ∧ regelbeispiel .wissenschaftlichesWerk ja ja nein false = ja ∧
-    regelbeispiel .vortragMitKunstwerk ja ja ja true = ja ∧ regelbeispiel .vortragMitKunstwerk ja ja nein false = offen ∧ regelbeispiel .stelleInNeuemWerk ja ja nein false = ja ∧
-    regelbeispiel .musikstelleInLiteratur nein ja ja false = offen ∧ regelbeispiel .erschieneneStelleInNeuemWerk ja nein ja false = offen := by decide
+    regelbeispiel .wissenschaftlichesWerk ja ja ja ja true = ja ∧ regelbeispiel .wissenschaftlichesWerk ja ja nein ja true = offen ∧ regelbeispiel .wissenschaftlichesWerk ja ja nein ja false = ja ∧
+    regelbeispiel .wissenschaftlichesWerk ja ja ja nein true = offen ∧ regelbeispiel .vortragMitKunstwerk ja ja ja nein true = ja ∧ regelbeispiel .vortragMitKunstwerk ja ja nein ja false = offen ∧ regelbeispiel .stelleInNeuemWerk ja ja nein ja false = ja ∧
+    regelbeispiel .stelleInNeuemWerk ja ja ja nein false = offen ∧ regelbeispiel .musikstelleInLiteratur nein ja ja ja false = offen ∧ regelbeispiel .erschieneneStelleInNeuemWerk ja nein ja ja false = offen ∧ regelbeispiel .erschieneneStelleInNeuemWerk ja ja ja nein false = offen := by decide
 
 /-- Die freie Werknutzung, auf die sich die Nutzung stützt. -/
 inductive Grundlage where
@@ -78,6 +82,7 @@ inductive Grundlage where
 
 /-- § 57 Abs 2 bis 4: Muss die Quelle angegeben werden? `ja`: Abs 2 (stets), Abs 3 (Presseartikel) oder Abs 3a (außer wenn unmöglich; bei § 42c außer bei bloß beiläufiger Einbeziehung). `offen`: nach den Gewohnheiten (Abs 4).
     `unmoeglich` und `beilaeufig` sind nur für Abs 3a von Bedeutung.
+    Der Kunstvortrag (§ 42f Abs 1 Z 2) und die Stelle auf Ton- oder Bildträgern (§ 42f) fallen auch unter Abs 2: Die Quelle ist stets anzugeben. Abs 3a kommt „darüber hinaus“ mit dem Namen des Urhebers dazu; seine Unmöglichkeit nimmt die Pflicht nach Abs 2 nicht weg.
     * @key 10001848/p57/abs2/satz1
     * @key 10001848/p57/abs3a/satz1
     * @key 10001848/p57/abs3a/z1
@@ -88,15 +93,15 @@ inductive Grundlage where
     * @key 10001848/p57/abs4 -/
 def quelleAnzugeben (g : Grundlage) (unmoeglich beilaeufig : Wertung) : Wertung :=
   match g with
-  | .zitat42f | .schulbuch45 | .vertonung47 | .liedtext48 | .noten51 | .kataloge54Z1bis3 | .presseartikel44 => ja
+  | .zitat42f | .schulbuch45 | .vertonung47 | .liedtext48 | .noten51 | .kataloge54Z1bis3 | .presseartikel44 | .kunstvortrag42fZ2 | .stelleAufTonOderBildTraeger42f => ja
   | .tagesbericht42c => und unmoeglich.nicht beilaeufig.nicht
-  | .kunstvortrag42fZ2 | .rede43 | .medienanstalt56a | .stelleAufTonOderBildTraeger42f | .digitalerUnterricht42g | .verwaistOderNichtVerfuegbar56eOder56f => unmoeglich.nicht
+  | .rede43 | .medienanstalt56a | .digitalerUnterricht42g | .verwaistOderNichtVerfuegbar56eOder56f => unmoeglich.nicht
   | .andere => offen
 
 /-- **Quelle:** Beim Zitat immer. In der Tagesberichterstattung nicht, wenn das Werk nur beiläufig vorkommt. Bei anderen Nutzungen nach Gewohnheit. -/
 theorem quelle_beispiele :
     quelleAnzugeben .zitat42f ja ja = ja ∧ quelleAnzugeben .noten51 nein nein = ja ∧ quelleAnzugeben .tagesbericht42c nein nein = ja ∧ quelleAnzugeben .tagesbericht42c nein ja = nein ∧ quelleAnzugeben .tagesbericht42c ja nein = nein ∧
-    quelleAnzugeben .digitalerUnterricht42g nein ja = ja ∧ quelleAnzugeben .digitalerUnterricht42g ja nein = nein ∧ quelleAnzugeben .rede43 offen nein = offen ∧ quelleAnzugeben .andere nein nein = offen := by decide
+    quelleAnzugeben .digitalerUnterricht42g nein ja = ja ∧ quelleAnzugeben .digitalerUnterricht42g ja nein = nein ∧ quelleAnzugeben .rede43 offen nein = offen ∧ quelleAnzugeben .kunstvortrag42fZ2 ja nein = ja ∧ quelleAnzugeben .stelleAufTonOderBildTraeger42f ja nein = ja ∧ quelleAnzugeben .andere nein nein = offen := by decide
 
 /-- Was in der Quellenangabe stehen muss. -/
 inductive Angabe where
@@ -124,11 +129,17 @@ theorem pflichtangaben_beispiele :
     * @key 10001848/p57/abs3/satz1 -/
 def pressequelle (dortAndereQuelleGenannt : Bool) : Angabe := if dortAndereQuelleGenannt then .dortGenannteZeitung else .benutzteZeitung
 
-/-- § 57 Abs 3 Satz 2: Bekommt der Herausgeber (ohne ihn der Verleger) Ansprüche wie ein Urheber bei fehlender Urheberbezeichnung? Wenn die Zeitung oder Zeitschrift nicht angegeben wird.
+/-- Wem die Ansprüche nach § 57 Abs 3 Satz 2 zustehen. -/
+inductive Anspruchsinhaber where
+  | herausgeber | verleger
+  /-- Satz 2 gibt niemandem einen Anspruch. -/
+  | nichtNachSatz2
+  deriving DecidableEq, Repr
+
+/-- § 57 Abs 3 Satz 2: Wird die Angabe der Zeitung oder Zeitschrift unterlassen, hat ihr Herausgeber Ansprüche wie ein Urheber bei fehlender Urheberbezeichnung, wenn er nicht genannt ist ihr Verleger.
     * @key 10001848/p57/abs3/satz2 -/
-def zeitungsherausgeberAnspruch (zeitungsangabeUnterlassen : Wertung) : Wertung := match zeitungsangabeUnterlassen with
-  | .ja => ja
-  | _ => offen
+def anspruchBeiFehlenderZeitungsangabe (zeitungsangabeUnterlassen herausgeberGenannt : Bool) : Anspruchsinhaber :=
+  if !zeitungsangabeUnterlassen then .nichtNachSatz2 else if herausgeberGenannt then .herausgeber else .verleger
 
 /-- § 57 Abs 1: Sind Änderungen am Werk, Titel oder an der Urheberbezeichnung zulässig? `entstellt` (Sinn und Wesen): nie. Sonst richtet es sich nach § 21 (`offen`).
     * @key 10001848/p57/abs1/satz1
@@ -138,15 +149,17 @@ def aenderungZulaessig (entstelltSinnUndWesen : Wertung) : Wertung := match ents
   | _ => offen
 
 /-- § 57a: Ist der Verleger an den gesetzlichen Vergütungsansprüchen zu beteiligen? Wenn der Urheber dem Verleger ein Recht eingeräumt hat, außer die Parteien haben dabei die Beteiligung ausgeschlossen. Der Anspruch nur über eine gemeinsame Verwertungsgesellschaft von Urhebern und Verlegern.
+    `nutzungAm`: Tag der Nutzung. § 57a gilt ab 1. Jänner 2022, auch für ältere Verträge (§ 116 Abs 13 Satz 2, Abs 16 Satz 2); davor `offen`.
     * @key 10001848/p57a/t1/satz1
     * @key 10001848/p57a/t1/satz2 -/
-def verlegerBeteiligung (rechtEingeraeumt beteiligungBeiEinraeumungAusgeschlossen : Wertung) (gemeinsameVerwertungsgesellschaft : Bool) : Wertung :=
+def verlegerBeteiligung (nutzungAm : Datum) (rechtEingeraeumt beteiligungBeiEinraeumungAusgeschlossen : Wertung) (gemeinsameVerwertungsgesellschaft : Bool) : Wertung :=
+  if nutzungAm.lt ⟨2022, 1, 1⟩ then offen else
   if gemeinsameVerwertungsgesellschaft then und rechtEingeraeumt beteiligungBeiEinraeumungAusgeschlossen.nicht else nein
 
 /-- **Entstellung, Zeitungsquelle, Verleger:** Wird Sinn und Wesen entstellt, nein. Hat der Verlag ein Recht und ist nichts ausgeschlossen, ist er beteiligt. -/
 theorem aenderung_und_verleger :
     aenderungZulaessig ja = nein ∧ aenderungZulaessig nein = offen ∧ aenderungZulaessig offen = offen ∧
-    zeitungsherausgeberAnspruch ja = ja ∧ zeitungsherausgeberAnspruch nein = offen ∧ pressequelle true = .dortGenannteZeitung ∧ pressequelle false = .benutzteZeitung ∧
-    verlegerBeteiligung ja nein true = ja ∧ verlegerBeteiligung ja ja true = nein ∧ verlegerBeteiligung nein nein true = nein ∧ verlegerBeteiligung ja nein false = nein := by decide
+    anspruchBeiFehlenderZeitungsangabe true true = .herausgeber ∧ anspruchBeiFehlenderZeitungsangabe true false = .verleger ∧ anspruchBeiFehlenderZeitungsangabe false true = .nichtNachSatz2 ∧ pressequelle true = .dortGenannteZeitung ∧ pressequelle false = .benutzteZeitung ∧
+    verlegerBeteiligung ⟨2022, 1, 1⟩ ja nein true = ja ∧ verlegerBeteiligung ⟨2021, 12, 31⟩ ja nein true = offen ∧ verlegerBeteiligung ⟨2026, 5, 4⟩ ja ja true = nein ∧ verlegerBeteiligung ⟨2026, 5, 4⟩ nein nein true = nein ∧ verlegerBeteiligung ⟨2026, 5, 4⟩ ja nein false = nein := by decide
 
 end AustrianLawLean.UrhG.Quellenangabe

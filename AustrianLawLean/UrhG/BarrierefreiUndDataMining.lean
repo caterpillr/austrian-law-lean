@@ -6,9 +6,9 @@ import AustrianLawLean.UrhG.Vervielfaeltigung
 Fassung: RIS, Urheberrechtsgesetz (Gesetzesnummer `10001848`), geltende Fassung am 29. Dezember 2026, CC BY 4.0. § 42d (`NOR40204804`), § 42h (`NOR40241407`).
 
 * **Barrierefrei (§ 42d):** Blinde und lesebehinderte Menschen und wer für sie handelt dürfen eine zugängliche Fassung machen, wenn die Person rechtmäßigen Zugang zum Werk hat. Befugte Stellen dürfen sie auch verbreiten, gegen einen Ausgleich an die Urheber.
-* **Data-Mining (§ 42h):** Zur Forschung darf für Forschungseinrichtungen und Kulturerbe kopiert werden. Für den eigenen Gebrauch darf jeder kopieren, außer der Rechteinhaber hat das ausdrücklich und angemessen kenntlich ausgeschlossen (bei Internetinhalten maschinenlesbar). Rechtmäßiger Zugang braucht es immer.
+* **Data-Mining (§ 42h):** Zur Forschung darf für Forschungseinrichtungen und Kulturerbe kopiert werden. Für den eigenen Gebrauch darf jeder kopieren, außer der Rechteinhaber hat das ausdrücklich und angemessen kenntlich ausgeschlossen (bei Internetinhalten etwa mit maschinenlesbaren Mitteln). Rechtmäßiger Zugang braucht es immer.
 * **Verträge:** Die freie Nutzung nach § 42d Abs 4 und 5 und § 42h Abs 1 bis 4 kann vertraglich nicht abbedungen werden.
-* **Seit wann:** § 42h gilt in dieser Fassung seit 1. Jänner 2022. Frühere Zeiten sind `offen`.
+* **Geltung:** Gerechnet ist die Fassung vom 29. Dezember 2026. § 42d gilt in dieser Fassung seit 12. Oktober 2018, § 42h seit 1. Jänner 2022. Ältere Fälle sind nicht geprüft; bei § 42h ist eine Nutzung vor 2022 `offen`.
 
 ## Zweifel
 
@@ -88,16 +88,16 @@ inductive Anfragender where
   | behinderterMensch | befugteStelle | rechteinhaber | andere
   deriving DecidableEq, Repr
 
-/-- § 42d Abs 7: Muss die befugte Stelle Auskunft über Werkliste, Formate und Tauschpartner geben, und zwar barrierefrei? Für Behinderte und befugte Stellen mit Sitz im Inland, in der EU oder im EWR sowie Rechteinhaber, auf Anfrage.
+/-- § 42d Abs 7: Muss die befugte Stelle im Sinn des Abs 6 (mit grenzüberschreitenden Handlungen, `stelleImSinnAbs6`) Auskunft über Werkliste, Formate und Tauschpartner geben, und zwar barrierefrei? Für Behinderte und befugte Stellen mit Sitz im Inland, in der EU oder im EWR sowie Rechteinhaber, auf Anfrage.
     * @key 10001848/p42d/abs7/satz1
     * @key 10001848/p42d/abs7/z1
     * @key 10001848/p42d/abs7/z2
     * @key 10001848/p42d/abs7/z3
     * @key 10001848/p42d/abs7/s1 -/
-def auskunftBarrierefreiGeschuldet (a : Anfragender) (inlandEuEwr anfrage : Bool) : Wertung :=
-  if anfrage && (a == .rechteinhaber || ((a == .behinderterMensch || a == .befugteStelle) && inlandEuEwr)) then ja else offen
+def auskunftBarrierefreiGeschuldet (a : Anfragender) (stelleImSinnAbs6 inlandEuEwr anfrage : Bool) : Wertung :=
+  if stelleImSinnAbs6 && anfrage && (a == .rechteinhaber || ((a == .behinderterMensch || a == .befugteStelle) && inlandEuEwr)) then ja else offen
 
-/-- § 42d Abs 9 und § 42h Abs 5 Satz 1: Wirkt eine Klausel, die die freie Nutzung ausschließt?
+/-- § 42d Abs 9 und § 42h Abs 5 Satz 1: Wirkt eine Klausel, die die freie Nutzung nach § 42d Abs 4 und 5 oder § 42h Abs 1 bis 4 ausschließt? Für die eigene Datenauswertung nach § 42h Abs 6 gilt das nicht.
     * @key 10001848/p42d/abs9
     * @key 10001848/p42h/abs5/satz1 -/
 def klauselGegenFreieNutzungWirkt (betrifftFreieNutzung : Bool) : Wertung := if betrifftFreieNutzung then nein else offen
@@ -116,8 +116,8 @@ theorem barrierefrei_beispiele :
     befugteStelleGreift .herstellen ja ja ja nein nein false = ja ∧ befugteStelleGreift .herstellen ja ja nein ja ja false = nein ∧ befugteStelleGreift .weitergeben ja ja nein ja ja false = ja ∧
     befugteStelleGreift .weitergeben ja ja ja nein ja false = nein ∧ befugteStelleGreift .weitergeben ja ja ja ja nein false = nein ∧ befugteStelleGreift .weitergeben ja ja ja ja nein true = ja ∧
     verfahrenEingerichtet ja ja ja ja = ja ∧ verfahrenEingerichtet ja ja ja nein = nein ∧
-    auskunftBarrierefreiGeschuldet .behinderterMensch true true = ja ∧ auskunftBarrierefreiGeschuldet .befugteStelle true true = ja ∧ auskunftBarrierefreiGeschuldet .befugteStelle false true = offen ∧
-    auskunftBarrierefreiGeschuldet .rechteinhaber false true = ja ∧ auskunftBarrierefreiGeschuldet .andere true true = offen ∧ auskunftBarrierefreiGeschuldet .rechteinhaber true false = offen ∧
+    auskunftBarrierefreiGeschuldet .behinderterMensch true true true = ja ∧ auskunftBarrierefreiGeschuldet .befugteStelle true true true = ja ∧ auskunftBarrierefreiGeschuldet .befugteStelle true false true = offen ∧
+    auskunftBarrierefreiGeschuldet .rechteinhaber true false true = ja ∧ auskunftBarrierefreiGeschuldet .andere true true true = offen ∧ auskunftBarrierefreiGeschuldet .rechteinhaber true true false = offen ∧ auskunftBarrierefreiGeschuldet .rechteinhaber false true true = offen ∧
     klauselGegenFreieNutzungWirkt true = nein ∧ klauselGegenFreieNutzungWirkt false = offen ∧
     ausgleichGeschuldet ja true = ja ∧ ausgleichGeschuldet ja false = offen ∧ ausgleichGeschuldet nein true = offen ∧ nurUeberVerwertungsgesellschaft ja false = nein := by decide
 
@@ -175,7 +175,7 @@ def eigenesMiningGreift (tag : Datum) (eigenerGebrauch rechtmaessigerZugang ausd
     * @key 10001848/p42h/abs6/satz3 -/
 def eigeneKopieBehaltenGreift (nochNotwendigFuerAuswertung : Wertung) (kopieNachSatz1 : Wertung) : Wertung := und kopieNachSatz1 nochNotwendigFuerAuswertung
 
-/-- **Data-Mining:** Wer eine öffentlich zugängliche Seite für sich auswertet, darf kopieren, solange der Betreiber kein maschinenlesbares Verbot angebracht hat. Ein Forschungsinstitut darf trotz Verbot kopieren. -/
+/-- **Data-Mining:** Wer eine öffentlich zugängliche Seite für sich auswertet, darf kopieren, solange der Betreiber kein angemessen kenntlich gemachtes Verbot (etwa maschinenlesbar) angebracht hat. Ein Forschungsinstitut darf trotz Verbot kopieren. -/
 theorem tdm_beispiele :
     eigenesMiningGreift ⟨2026, 3, 2⟩ ja ja nein nein = ja ∧ eigenesMiningGreift ⟨2026, 3, 2⟩ ja ja ja ja = nein ∧ eigenesMiningGreift ⟨2026, 3, 2⟩ ja ja ja nein = ja ∧ eigenesMiningGreift ⟨2026, 3, 2⟩ ja ja offen ja = offen ∧
     eigenesMiningGreift ⟨2026, 3, 2⟩ ja nein nein nein = nein ∧ eigenesMiningGreift ⟨2026, 3, 2⟩ nein ja nein nein = nein ∧ eigenesMiningGreift ⟨2022, 1, 1⟩ ja ja nein nein = ja ∧ eigenesMiningGreift ⟨2021, 12, 31⟩ ja ja nein nein = offen ∧

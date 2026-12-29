@@ -11,8 +11,9 @@ Das Kopieren für die Klasse (§ 42 Abs 6) rechnet `UrhG/Nutzung.lean`.
 * **Digital (§ 42g):** Bildungseinrichtungen dürfen veröffentlichte Werke zur Veranschaulichung nutzen, in ihren Räumen oder in einer gesicherten Plattform, soweit nicht kommerziell. Schulbücher und junge Filme nur in Auszügen, in der Regel bis 10 %.
 * **Vergütung:** Fast immer schuldet die Schule dafür eine Vergütung, die eine Verwertungsgesellschaft einzieht. Erlaubnis und Vergütung sind zwei Fragen.
 * **Liederbuch und Schulbuch (§§ 45, 51, 59c):** nicht kommerziell, mit Rechten von der Verwertungsgesellschaft auch kommerziell.
+* **Prüfungsaufgaben (§ 59c Abs 2):** Die Bestimmung trägt nur mit erworbenen Rechten.
 * **Film zeigen (§ 56c):** Schulen und Universitäten, nicht aber eigens für den Unterricht gemachte Filme.
-* **Seit wann:** § 42g in dieser Fassung seit 1. Jänner 2022. Für frühere Nutzungen ist das Ergebnis `offen`.
+* **Geltung:** Gerechnet ist die Fassung vom 29. Dezember 2026. In dieser Fassung gelten §§ 45, 51 und 56c seit 1. Juli 2003, § 59c seit 1. Oktober 2015 und § 42g seit 1. Jänner 2022. Ältere Fälle sind nicht geprüft; bei § 42g ist eine Nutzung vor 2022 `offen`.
 
 ## Rechtsprechung
 
@@ -22,10 +23,12 @@ Gelesen als Rechtssätze (RIS Justiz, am 29. Dezember 2026), nicht im Volltext.
 
 ## Zweifel
 
-* **§ 42g Abs 2 (Lesart):** Satz 3 spricht von „Geringfügige Auszüge solcher Werke“ (Satz 1) und „solche Werke und Darstellungen“ (Satz 2). Das Modell versagt die Nutzung bei erlangbarer Bewilligung nur für Schulwerke und neue Filme (Satz 1). Bei anderen Werken und Darstellungen des Satzes 2 ist es `offen`.
+* **§ 59c Abs 2 (Lesart):** Abs 1 gilt „sinngemäß“ und erlaubt die Nutzung mit erworbenen Rechten „auch“ zu kommerziellen Zwecken. Eine freie nicht kommerzielle Nutzung enthält § 59c nicht; bei §§ 45, 51 und 54 kommt sie aus der Grundnorm. Ob nicht kommerzielle Prüfungsaufgaben anders gedeckt sind (etwa nach § 42 Abs 6 für die Kopien der Klasse), rechnet das Modul nicht.
 * **„In der Regel bis zu zehn Prozent“:** Darüber hinaus gibt es Ausnahmen. Das Modell fragt dafür nach der Wertung `ausnahmsweiseGeringfuegig`. Das ganze Werk ist nie ein Auszug.
 
 ## Nicht modelliert
+
+* @nicht-modelliert 10001848/p59c/abs1/satz2: Die erteilte Bewilligung wirkt auch für Urheber ohne Wahrnehmungsvertrag; Rechtsfolge ohne eigene Voraussetzung.
 
 * @nicht-modelliert 10001848/p42g/abs3: Kollisionsregel (Ort der Nutzung ist der Sitzstaat der Einrichtung), ohne Rechtsfolge im Modell.
 
@@ -60,13 +63,16 @@ def umfangEingehalten (art : Werkart) (prozent : Nat) (ausnahmsweiseGeringfuegig
   if 100 < prozent then offen else
   match art with
   | .sonstiges => ja
-  | .vollstaendigNutzbar => oder bewilligungErlangbar.nicht offen
+  | .vollstaendigNutzbar => bewilligungErlangbar.nicht
   | .schulwerk | .neuerFilm =>
     und bewilligungErlangbar.nicht (if prozent ≤ 10 then ja else if prozent == 100 then nein else ausnahmsweiseGeringfuegig)
 
-/-- § 42g Abs 2 Satz 4: Hat der Rechteinhaber die Nutzung wirksam ausgeschlossen? Dafür braucht es allgemeine Bedingungen im Internet und rasche Antwort auf Anfragen.
+/-- § 42g Abs 2 Satz 4: Wer die Nutzung ausschließen will, muss Bedingungen ins Internet stellen und rasch auf Anfragen reagieren können. Fehlt eines, ist der Ausschluss nicht wirksam (`nein`); sonst sagt der Satz nur, dass diese Pflichten erfüllt sind (`offen`).
     * @key 10001848/p42g/abs2/satz4 -/
-def ausschlussErklaert (bedingungenImInternet raschReagiert : Wertung) : Wertung := und bedingungenImInternet raschReagiert
+def ausschlussErklaert (bedingungenImInternet raschReagiert : Wertung) : Wertung :=
+  match und bedingungenImInternet raschReagiert with
+  | .nein => nein
+  | _ => offen
 
 /-- Eine digitale Nutzung im Unterricht (§ 42g Abs 1). -/
 structure Digital where
@@ -104,9 +110,9 @@ theorem lernplattform_beispiele :
     digitaleUnterrichtsnutzungGreift ⟨2026, 5, 4⟩ lernplattform = ja ∧ digitaleUnterrichtsnutzungGreift ⟨2022, 1, 1⟩ lernplattform = ja ∧ digitaleUnterrichtsnutzungGreift ⟨2021, 12, 31⟩ lernplattform = offen ∧
     umfangEingehalten .schulwerk 10 nein nein = ja ∧ umfangEingehalten .schulwerk 11 nein nein = nein ∧ umfangEingehalten .schulwerk 11 ja nein = ja ∧ umfangEingehalten .schulwerk 100 ja nein = nein ∧ umfangEingehalten .schulwerk 101 ja nein = offen ∧
     umfangEingehalten .schulwerk 10 nein ja = nein ∧ umfangEingehalten .neuerFilm 5 nein nein = ja ∧ umfangEingehalten .neuerFilm 50 nein nein = nein ∧
-    umfangEingehalten .vollstaendigNutzbar 100 nein nein = ja ∧ umfangEingehalten .vollstaendigNutzbar 100 nein ja = offen ∧ umfangEingehalten .sonstiges 100 nein ja = ja ∧
+    umfangEingehalten .vollstaendigNutzbar 100 nein nein = ja ∧ umfangEingehalten .vollstaendigNutzbar 100 nein ja = nein ∧ umfangEingehalten .vollstaendigNutzbar 100 nein offen = offen ∧ umfangEingehalten .sonstiges 100 nein ja = ja ∧
     digitaleUnterrichtsnutzungGreift ⟨2026, 5, 4⟩ { lernplattform with nurEigenerKreis := nein } = nein ∧ digitaleUnterrichtsnutzungGreift ⟨2026, 5, 4⟩ { lernplattform with bildungseinrichtung := nein } = nein ∧
-    ausschlussErklaert ja ja = ja ∧ ausschlussErklaert ja nein = nein ∧
+    ausschlussErklaert ja ja = offen ∧ ausschlussErklaert ja nein = nein ∧ ausschlussErklaert nein ja = nein ∧ ausschlussErklaert offen ja = offen ∧
     klauselGegenUnterrichtsnutzungWirkt true = nein ∧ klauselGegenUnterrichtsnutzungWirkt false = offen := by decide
 
 /-- **Vergütung im digitalen Unterricht:** Trägt § 42g die Nutzung, ist eine Vergütung geschuldet. Verlangen kann sie nur eine Verwertungsgesellschaft.
@@ -117,20 +123,19 @@ theorem verguetung_digitaler_unterricht :
     verguetungGeschuldet (digitaleUnterrichtsnutzungGreift ⟨2026, 5, 4⟩ { lernplattform with nurEigenerKreis := nein }) = offen ∧
     nurUeberVerwertungsgesellschaft ja false = nein := by decide
 
-/-- **Schulbuch: Fotokopie nein, Lernplattform ja.** Aus einem Schulbuch darf die Schule nach § 42 Abs 6 keine Kopien für die Klasse herstellen (`Nutzung.pruefeSchulgebrauch`), bis zu zehn Prozent digital nach § 42g aber schon (ohne erlangbare Lizenz). -/
+/-- **Schulbuch: Klassenkopie nicht gedeckt, Lernplattform schon.** Für Klassenkopien aus dem Schulbuch gilt die Ausnahme des § 42 Abs 6 nicht (`Nutzung.pruefeSchulgebrauch`). § 42g trägt bis zu zehn Prozent digital, für den eigenen Kreis und nicht kommerziell, ohne erlangbare Lizenz, gegen Vergütung. -/
 theorem schulbuch_analog_nein_digital_ja :
     Nutzung.pruefeSchulgebrauch { Nutzung.klassensatz with fuerSchulgebrauchBestimmt := true } = .schulgebrauchswerkAusgenommen ∧
-    digitaleUnterrichtsnutzungGreift ⟨2026, 9, 7⟩ { lernplattform with umfang := umfangEingehalten .schulwerk 10 nein nein } = ja := by decide
+    digitaleUnterrichtsnutzungGreift ⟨2026, 9, 7⟩ { lernplattform with umfang := umfangEingehalten .schulwerk 10 nein nein } = ja ∧
+    verguetungGeschuldet (digitaleUnterrichtsnutzungGreift ⟨2026, 9, 7⟩ { lernplattform with umfang := umfangEingehalten .schulwerk 10 nein nein }) = ja ∧
+    digitaleUnterrichtsnutzungGreift ⟨2026, 9, 7⟩ { lernplattform with nurEigenerKreis := nein } = nein ∧ digitaleUnterrichtsnutzungGreift ⟨2026, 9, 7⟩ { lernplattform with nichtKommerziellGerechtfertigt := nein } = nein ∧
+    digitaleUnterrichtsnutzungGreift ⟨2026, 9, 7⟩ { lernplattform with umfang := umfangEingehalten .schulwerk 10 nein ja } = nein := by decide
 
 /-! ## Schulbuch und Sammlung (§§ 45, 51, 59c) -/
 
 /-- Ob die Nutzung nicht kommerziell ist oder die Rechte von der Verwertungsgesellschaft erworben wurden (§ 59c Abs 1).
     * @key 10001848/p59c/abs1/satz1 -/
 def kommerzGedeckt (nichtKommerziell rechteErworben : Wertung) : Wertung := oder nichtKommerziell rechteErworben
-
-/-- § 59c Abs 1 Satz 2: Gilt die Bewilligung auch für Urheber ohne Wahrnehmungsvertrag? Ja, soweit die Bewilligung der Verwertungsgesellschaft erteilt ist.
-    * @key 10001848/p59c/abs1/satz2 -/
-def wirktFuerAussenseiter (bewilligungDerVerwertungsgesellschaft : Wertung) : Wertung := oder bewilligungDerVerwertungsgesellschaft offen
 
 /-- Wohin das Werk kommt. -/
 inductive Buch where
@@ -162,12 +167,12 @@ def schulfunkGreift (erschienen umfangGerechtfertigt vonBehoerdeZugelassen alsSc
 def notenImSchulwerkGreift (einzelnesErschienenesWerk schulwerk umfangGerechtfertigt gesangssammlung nurZurErlaeuterung gedeckt : Wertung) : Wertung :=
   allesErfuellt [einzelnesErschienenesWerk, schulwerk, umfangGerechtfertigt, gedeckt, oder gesangssammlung nurZurErlaeuterung]
 
-/-- § 59c Abs 2: Werke in Prüfungsaufgaben, die sich mit dem Werk auseinandersetzen, in Schulen, Universitäten und anderen Bildungseinrichtungen. Für die Nutzung braucht es die bei der Verwertungsgesellschaft erworbenen Rechte oder einen nicht kommerziellen Zweck (§ 59c Abs 1 sinngemäß).
+/-- § 59c Abs 2: Werke in Prüfungsaufgaben, die sich mit dem Werk auseinandersetzen, in Schulen, Universitäten und anderen Bildungseinrichtungen. § 59c trägt das nur mit den bei der Verwertungsgesellschaft erworbenen Rechten (Abs 1 sinngemäß).
     § 42 Abs 6 bleibt unberührt, die Kopien für die Klasse rechnet `UrhG.Nutzung.pruefeSchulgebrauch`.
     * @key 10001848/p59c/abs2/satz1
     * @key 10001848/p59c/abs2/satz2 -/
-def pruefungsaufgabeGreift (erschienen umfangGerechtfertigt auseinandersetzungMitDemWerk bildungseinrichtung gedeckt : Wertung) : Wertung :=
-  allesErfuellt [erschienen, umfangGerechtfertigt, auseinandersetzungMitDemWerk, bildungseinrichtung, gedeckt]
+def pruefungsaufgabeGreift (erschienen umfangGerechtfertigt auseinandersetzungMitDemWerk bildungseinrichtung rechteErworben : Wertung) : Wertung :=
+  allesErfuellt [erschienen, umfangGerechtfertigt, auseinandersetzungMitDemWerk, bildungseinrichtung, rechteErworben]
 
 /-- **Schulbuch, Liederbuch, Schularbeit:** Ein Gedicht in einer Lesebuch-Sammlung geht, eine Karte im Sachbuch nur zur Erläuterung. Der Verlag, der Geld verdient, braucht die Rechte der Verwertungsgesellschaft. -/
 theorem schulbuch_beispiele :
@@ -176,8 +181,7 @@ theorem schulbuch_beispiele :
     schulbuchAufnahmeGreift .sammlung false ja ja ja (kommerzGedeckt nein ja) = ja ∧ schulbuchAufnahmeGreift .sammlung false ja nein ja ja = nein ∧
     schulfunkGreift ja ja ja ja ja = ja ∧ schulfunkGreift ja ja nein ja ja = nein ∧ schulfunkGreift ja ja ja nein ja = nein ∧
     notenImSchulwerkGreift ja ja ja ja nein ja = ja ∧ notenImSchulwerkGreift ja ja ja nein ja ja = ja ∧ notenImSchulwerkGreift ja ja ja nein nein ja = nein ∧ notenImSchulwerkGreift ja nein ja ja ja ja = nein ∧
-    pruefungsaufgabeGreift ja ja ja ja (kommerzGedeckt ja nein) = ja ∧ pruefungsaufgabeGreift ja ja nein ja ja = nein ∧ pruefungsaufgabeGreift ja ja ja nein ja = nein ∧
-    wirktFuerAussenseiter ja = ja ∧ wirktFuerAussenseiter nein = offen := by decide
+    pruefungsaufgabeGreift ja ja ja ja ja = ja ∧ pruefungsaufgabeGreift ja ja ja ja nein = nein ∧ pruefungsaufgabeGreift ja ja nein ja ja = nein ∧ pruefungsaufgabeGreift ja ja ja nein ja = nein := by decide
 
 /-- **Vergütung im Schulbuch:** Für Aufnahmen und Schulfunk nach § 45 Abs 1 und 2 und für Noten nach § 51 Abs 1 schuldet der Nutzer eine Vergütung, die nur eine Verwertungsgesellschaft verlangt.
     * @key 10001848/p45/abs3/satz1

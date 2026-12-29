@@ -11,12 +11,13 @@ Die Privatkopie ist erlaubt (§ 42, `UrhG/Nutzung.lean`), aber nicht immer grati
 * **Endverbraucher:** Sie schulden nach Abs 3 nichts. Sie können bezahlte Vergütung für Speichermedien zurückverlangen, wenn sie diese nicht für Privatkopien nutzen (Abs 6 Z 2).
 * **Wann nicht (Abs 2a, Abs 7):** bei nur geringfügigem Nachteil, bei Speichermedien auch wenn glaubhaft niemand Privatkopien damit macht.
 * **Nur über Verwertungsgesellschaften (Abs 5).**
+* **Geltung:** Gerechnet ist die Fassung vom 29. Dezember 2026. § 42b gilt in dieser Fassung seit 28. Dezember 2018. Ältere Fälle sind nicht geprüft.
 
 ## Rechtsprechung
 
 Gelesen als Rechtssätze (RIS Justiz, am 29. Dezember 2026), nicht im Volltext.
 
-* RS0131322: Die Zahlungspflicht für Trägermaterial besteht nach richtlinienkonformer Lesart »nur bei Abgabe an Zwischenhändler und an solche natürliche Personen als Endnutzer besteht, die das Material nicht für ihr Unternehmen beziehen«. Das rechnet `speichermedienNachAbnehmer`.
+* RS0131322: Die Zahlungspflicht für Trägermaterial besteht nach richtlinienkonformer Lesart »nur bei Abgabe an Zwischenhändler und an solche natürliche Personen als Endnutzer besteht, die das Material nicht für ihr Unternehmen beziehen«. Ausgenommen ist nur eine für den Lieferanten erkennbare Abgabe an Unternehmen oder juristische Personen (RS0131324: Material, das »nicht erkennbar für ein Unternehmen bestellt« wurde, bleibt erfasst). Das rechnet `abnehmerSchliesstTraegerverguetungAus`.
 * RS0142725: Wer als Erster Cloud-Speicher gewerbsmäßig zur Verfügung stellt, hat dafür »eine Speichermedienvergütung zu leisten«, soweit nicht nur ein geringfügiger Nachteil entsteht. Cloud-Speicher zählt damit zu den Speichermedien; die Werte der Funktionen sind so zu lesen.
 
 ## Zweifel
@@ -35,6 +36,7 @@ Gelesen als Rechtssätze (RIS Justiz, am 29. Dezember 2026), nicht im Volltext.
 * @nicht-modelliert 10001848/p42b/abs4/z7: Abwägungsgesichtspunkt (Interessen der Händler), ohne Rechenregel.
 * @nicht-modelliert 10001848/p42b/abs4/z9: Abwägungsgesichtspunkt für die Betreibervergütung (Art, Standort, Verwendung), ohne Rechenregel.
 * @nicht-modelliert 10001848/p42b/abs4/satz1: Einleitung der Bemessungsumstände.
+* @nicht-modelliert 10001848/p42b/abs9: Formvorschrift für Rechnungen (Hinweis auf die Vergütung) für jede Veräußerung dieser Waren, ohne weitere Voraussetzung.
 * @nicht-modelliert 10001848/p42b/abs8: Organisationspflicht der Verwertungsgesellschaft (einfacher Weg auf der Website), eine Wertung ohne Merkmale.
 
 Keine Rechtsauskunft. Siehe README.
@@ -49,7 +51,6 @@ open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertu
     `privatkopieZuErwarten`: seiner Art nach zu erwartende Vervielfältigung nach § 42 Abs 2 bis 7. `medienGewerbsmaessigInland`: geeignete Speichermedien kommen im Inland gewerbsmäßig in Verkehr.
     `geringfuegigerNachteil` (Abs 2a). `nichtBenutztGlaubhaft`: Der Zahlungspflichtige macht glaubhaft, dass niemand Privatkopien damit macht (Abs 7).
     * @key 10001848/p42b/abs1
-    * @key 10001848/p42b/abs5
     * @key 10001848/p42b/abs2a
     * @key 10001848/p42b/abs7 -/
 def speichermedienAnspruch (werkGesendetVerfuegbarOderAufMedium privatkopieZuErwarten medienGewerbsmaessigInland geringfuegigerNachteil : Wertung) (nichtBenutztGlaubhaft : Bool) : Wertung :=
@@ -127,18 +128,23 @@ theorem zahlungspflicht_beispiele :
 
 /-- Wer das Trägermaterial vom ersten Inverkehrbringer bekommt. -/
 inductive Abnehmer where
-  | zwischenhaendler | privatperson | unternehmenFuerSich
+  | zwischenhaendler | privatperson
+  /-- Natürliche Person, die das Material für ihr Unternehmen erwirbt. -/
+  | unternehmenFuerSich
+  /-- Juristische Person als Endverbraucherin, etwa ein Verein. -/
+  | juristischePerson
   deriving DecidableEq, Repr
 
-/-- § 42b Abs 3 Z 1 in der Lesart des OGH (RS0131322): Ist die Abgabe von Trägermaterial an diesen Abnehmer vergütungspflichtig? An Unternehmen, die es für ihr Unternehmen beziehen, nicht.
+/-- § 42b Abs 3 Z 1 in der Lesart des OGH (RS0131322, RS0131324): Schließt der Abnehmer die Trägervergütung aus? Ja bei juristischen Personen und Unternehmern als Endverbrauchern, wenn das für den Lieferanten erkennbar ist. `nein` heißt nur: Der Abnehmer schließt sie nicht aus; ob sie geschuldet ist, hängt an Abs 1 und am Rückerstattungssystem.
     * @key 10001848/p42b/abs3/z1 -/
-def speichermedienNachAbnehmer (a : Abnehmer) : Wertung := match a with
-  | .zwischenhaendler | .privatperson => ja
-  | .unternehmenFuerSich => nein
+def abnehmerSchliesstTraegerverguetungAus (a : Abnehmer) (erkennbar : Wertung) : Wertung := match a with
+  | .zwischenhaendler | .privatperson => nein
+  | .unternehmenFuerSich | .juristischePerson => erkennbar
 
-/-- **Firmenkunde:** Wer Speicherkarten für das eigene Unternehmen kauft, löst beim Lieferanten keine Trägervergütung aus; der Privatkunde und der Zwischenhändler schon. -/
+/-- **Firmenkunde und Verein:** Ist für den Lieferanten erkennbar, dass ein Unternehmen oder eine juristische Person für sich kauft, entfällt die Trägervergütung; beim Privatkunden und Zwischenhändler nicht deshalb. -/
 theorem abnehmer_beispiele :
-    speichermedienNachAbnehmer .privatperson = ja ∧ speichermedienNachAbnehmer .zwischenhaendler = ja ∧ speichermedienNachAbnehmer .unternehmenFuerSich = nein := by decide
+    abnehmerSchliesstTraegerverguetungAus .privatperson ja = nein ∧ abnehmerSchliesstTraegerverguetungAus .zwischenhaendler ja = nein ∧ abnehmerSchliesstTraegerverguetungAus .unternehmenFuerSich ja = ja ∧
+    abnehmerSchliesstTraegerverguetungAus .unternehmenFuerSich nein = nein ∧ abnehmerSchliesstTraegerverguetungAus .juristischePerson ja = ja ∧ abnehmerSchliesstTraegerverguetungAus .juristischePerson offen = offen := by decide
 
 /-- § 42b Abs 3 Z 1 letzter Halbsatz: Sind die Gerichte im Sprengel des ersten Wiener Bezirks zuständig? Nur gesagt für den Beklagten ohne allgemeinen Gerichtsstand im Inland.
     * @key 10001848/p42b/abs3/z1 -/
@@ -160,27 +166,26 @@ inductive Ware where
   deriving DecidableEq, Repr
 
 /-- § 42b Abs 6: Muss die Verwertungsgesellschaft zurückzahlen? Z 1: wer vor der Veräußerung an den Letztverbraucher ins Ausland ausführt. Z 2: der Letztverbraucher von Speichermedien, dessen Preis die bezahlte Vergütung einschließt und der sie nicht für Privatkopien nutzt oder nutzen lässt.
-    Die Tatsachen müssen glaubhaft gemacht werden.
+    Zurückzuzahlen sind nur bezahlte Vergütungen. Die Tatsachen müssen glaubhaft gemacht werden.
     * @key 10001848/p42b/abs6/satz1
     * @key 10001848/p42b/abs6/z1
     * @key 10001848/p42b/abs6/z2
     * @key 10001848/p42b/abs6/s1 -/
-def rueckzahlung (ausfuehrtVorLetztverbraucher letztverbraucher : Bool) (ware : Ware) (preisEnthaeltVerguetung nichtFuerPrivatkopien tatsachenGlaubhaft : Wertung) : Wertung :=
-  und tatsachenGlaubhaft (oder (ofBool ausfuehrtVorLetztverbraucher)
-    (allesErfuellt [ofBool (letztverbraucher && ware == .speichermedium), preisEnthaeltVerguetung, nichtFuerPrivatkopien]))
+def rueckzahlung (ausfuehrtVorLetztverbraucher letztverbraucher : Bool) (ware : Ware) (verguetungBezahlt preisEnthaeltVerguetung nichtFuerPrivatkopien tatsachenGlaubhaft : Wertung) : Wertung :=
+  allesErfuellt [tatsachenGlaubhaft, verguetungBezahlt, oder (ofBool ausfuehrtVorLetztverbraucher)
+    (allesErfuellt [ofBool (letztverbraucher && ware == .speichermedium), preisEnthaeltVerguetung, nichtFuerPrivatkopien])]
 
 /-- **Geld zurück:** Wer eine Speicherkarte nur für eigene Fotos und Firmendaten nützt und die Vergütung bezahlt hat, bekommt sie zurück, wenn er das glaubhaft macht. Für ein Kopiergerät gibt es diese Rückzahlung nicht. Wer ausführt, bekommt sie auch für Geräte. -/
 theorem rueckzahlung_beispiele :
-    rueckzahlung false true .speichermedium ja ja ja = ja ∧ rueckzahlung false true .geraet ja ja ja = nein ∧ rueckzahlung false true .speichermedium ja nein ja = nein ∧ rueckzahlung false true .speichermedium nein ja ja = nein ∧
-    rueckzahlung false true .speichermedium ja ja nein = nein ∧ rueckzahlung false false .speichermedium ja ja ja = nein ∧ rueckzahlung true false .geraet ja ja ja = ja ∧ rueckzahlung true false .geraet ja ja nein = nein ∧
+    rueckzahlung false true .speichermedium ja ja ja ja = ja ∧ rueckzahlung false true .geraet ja ja ja ja = nein ∧ rueckzahlung false true .speichermedium ja ja nein ja = nein ∧ rueckzahlung false true .speichermedium ja nein ja ja = nein ∧
+    rueckzahlung false true .speichermedium nein ja ja ja = nein ∧ rueckzahlung false true .speichermedium ja ja ja nein = nein ∧ rueckzahlung false false .speichermedium ja ja ja ja = nein ∧
+    rueckzahlung true false .geraet ja nein nein ja = ja ∧ rueckzahlung true false .geraet ja nein nein nein = nein ∧ rueckzahlung true false .geraet nein nein nein ja = nein ∧
     nurUeberVerwertungsgesellschaft ja true = ja ∧ nurUeberVerwertungsgesellschaft ja false = nein ∧ nurUeberVerwertungsgesellschaft nein true = nein := by decide
 
-/-- § 42b Abs 9: Muss eine Rechnung über Speichermedien oder Geräte auf die Vergütung hinweisen? `offen` für andere Waren, weil § 42b dazu nichts sagt.
-    * @key 10001848/p42b/abs9 -/
-def rechnungshinweisNoetig (veraeussertOderInVerkehrGebrachtesMediumOderGeraet : Bool) : Wertung :=
-  if veraeussertOderInVerkehrGebrachtesMediumOderGeraet then ja else offen
-
-/-- **Rechnung:** Beim Verkauf der Speicherkarte oder des Kopierers muss die Rechnung auf die Vergütung hinweisen. -/
-theorem rechnungshinweis_beispiele : rechnungshinweisNoetig true = ja ∧ rechnungshinweisNoetig false = offen := by decide
+/-- **Nur über die Verwertungsgesellschaft:** Auch ein bestehender Anspruch auf Speichermedien- oder Reprographievergütung hilft dem einzelnen Urheber nicht.
+    * @key 10001848/p42b/abs5 -/
+theorem verguetung_nur_ueber_verwertungsgesellschaft :
+    nurUeberVerwertungsgesellschaft (speichermedienAnspruch ja ja ja nein false) false = nein ∧ nurUeberVerwertungsgesellschaft (speichermedienAnspruch ja ja ja nein false) true = ja ∧
+    nurUeberVerwertungsgesellschaft (reprographieAnspruch .geraetVerkauf ja nein) false = nein := by decide
 
 end AustrianLawLean.UrhG.Speichermedienverguetung

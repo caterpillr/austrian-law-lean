@@ -10,6 +10,8 @@ Fassung: RIS, Urheberrechtsgesetz (Gesetzesnummer `10001848`), geltende Fassung 
 * **Kataloge (§ 54 Abs 1 Z 1 und 2) und Schulbuch (Z 3):** eng begrenzt, mit Vergütung beim Schulbuch.
 * **Bildnis auf Bestellung (§ 55):** Besteller, Abgebildete und bestimmte Angehörige dürfen Lichtbilder davon machen, wenn nichts anderes vereinbart ist. Bei Fotos nur, wenn man sie vom Berechtigten nicht oder nur sehr schwer bekommt.
 
+* **Geltung:** Gerechnet ist die Fassung vom 29. Dezember 2026. §§ 42e und 54 gelten in dieser Fassung seit 1. Oktober 2015, § 55 seit 1. Jänner 2010. Ältere Fälle sind nicht geprüft.
+
 Ob ein Bild auch die abgebildete Person verletzt, ist eine eigene Frage (§ 78, `UrhG/Bildnis.lean`).
 
 ## Rechtsprechung
@@ -114,27 +116,28 @@ inductive Bildart where
   | fotografischOderGedruckt
   deriving DecidableEq, Repr
 
-/-- § 55 Abs 1 und 2: Darf jemand einzelne Lichtbilder des bestellten Bildnisses machen oder machen lassen? `beschaffungNichtOderNurSchwer`: Weitere Stücke sind vom Berechtigten nicht oder nur mit unverhältnismäßig großen Schwierigkeiten zu bekommen.
+/-- § 55 Abs 1 und 2: Darf jemand einzelne Lichtbilder des bestellten Bildnisses machen oder machen lassen? `einzelne`: „einzelne Lichtbilder“ (Abs 1). `beschaffungNichtOderNurSchwer`: Weitere Stücke sind vom Berechtigten nicht oder nur mit unverhältnismäßig großen Schwierigkeiten zu bekommen.
     * @key 10001848/p55/abs1
     * @key 10001848/p55/abs2 -/
-def bildnisAbzugGreift (wer : Berechtigter) (verstorben : Bool) (art : Bildart) (aufBestellung abweichendesVereinbart beschaffungNichtOderNurSchwer : Wertung) : Wertung :=
+def bildnisAbzugGreift (wer : Berechtigter) (verstorben : Bool) (art : Bildart) (einzelne aufBestellung abweichendesVereinbart beschaffungNichtOderNurSchwer : Wertung) : Wertung :=
   let berechtigt : Bool := match wer with
     | .bestellerOderErbe => true
     | .abgebildeter => !verstorben
     | .angehoeriger => verstorben
     | .andere => false
-  allesErfuellt [ofBool berechtigt, aufBestellung, abweichendesVereinbart.nicht, if art == .handgefertigt then ja else beschaffungNichtOderNurSchwer]
+  allesErfuellt [ofBool berechtigt, einzelne, aufBestellung, abweichendesVereinbart.nicht, if art == .handgefertigt then ja else beschaffungNichtOderNurSchwer]
 
-/-- § 55 Abs 3: Dürfen die erlaubten Kopien verbreitet werden? Unentgeltlich ja, gegen Entgelt sagt Abs 3 nichts Erlaubendes.
+/-- § 55 Abs 3: Dürfen die erlaubten Kopien verbreitet werden? Unentgeltlich ja. `nein` heißt nur: Diese Erlaubnis hilft nicht (bei Entgelt oder unzulässiger Kopie).
     * @key 10001848/p55/abs3 -/
 def unentgeltlicheWeitergabeGreift (zulaessigeKopie : Wertung) (entgeltlich : Bool) : Wertung := und zulaessigeKopie (ofBool (!entgeltlich))
 
 /-- **Hochzeitsfoto:** Vom Fotografen nachbestellbar: keine eigenen Abzüge. Hat das Studio geschlossen: ja, für das Paar. Ein gemaltes Porträt darf auch so fotografiert werden. -/
 theorem bildnisabzug_beispiele :
-    bildnisAbzugGreift .bestellerOderErbe false .fotografischOderGedruckt ja nein ja = ja ∧ bildnisAbzugGreift .bestellerOderErbe false .fotografischOderGedruckt ja nein nein = nein ∧
-    bildnisAbzugGreift .abgebildeter false .handgefertigt ja nein nein = ja ∧ bildnisAbzugGreift .abgebildeter true .handgefertigt ja nein nein = nein ∧ bildnisAbzugGreift .angehoeriger true .handgefertigt ja nein nein = ja ∧
-    bildnisAbzugGreift .angehoeriger false .handgefertigt ja nein nein = nein ∧ bildnisAbzugGreift .andere false .handgefertigt ja nein nein = nein ∧ bildnisAbzugGreift .bestellerOderErbe false .handgefertigt nein nein nein = nein ∧
-    bildnisAbzugGreift .bestellerOderErbe false .handgefertigt ja ja nein = nein ∧ bildnisAbzugGreift .bestellerOderErbe false .handgefertigt ja offen nein = offen ∧
+    bildnisAbzugGreift .bestellerOderErbe false .fotografischOderGedruckt ja ja nein ja = ja ∧ bildnisAbzugGreift .bestellerOderErbe false .fotografischOderGedruckt ja ja nein nein = nein ∧
+    bildnisAbzugGreift .abgebildeter false .handgefertigt ja ja nein nein = ja ∧ bildnisAbzugGreift .abgebildeter true .handgefertigt ja ja nein nein = nein ∧ bildnisAbzugGreift .angehoeriger true .handgefertigt ja ja nein nein = ja ∧
+    bildnisAbzugGreift .angehoeriger false .handgefertigt ja ja nein nein = nein ∧ bildnisAbzugGreift .andere false .handgefertigt ja ja nein nein = nein ∧ bildnisAbzugGreift .bestellerOderErbe false .handgefertigt ja nein nein nein = nein ∧
+    bildnisAbzugGreift .bestellerOderErbe false .handgefertigt ja ja ja nein = nein ∧ bildnisAbzugGreift .bestellerOderErbe false .handgefertigt ja ja offen nein = offen ∧
+    bildnisAbzugGreift .bestellerOderErbe false .handgefertigt nein ja nein nein = nein ∧
     unentgeltlicheWeitergabeGreift ja false = ja ∧ unentgeltlicheWeitergabeGreift ja true = nein ∧ unentgeltlicheWeitergabeGreift nein false = nein := by decide
 
 end AustrianLawLean.UrhG.BildUndKunst
