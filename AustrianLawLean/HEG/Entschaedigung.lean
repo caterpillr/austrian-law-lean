@@ -82,8 +82,15 @@ nicht.
 
 ## Spannungen
 
-Nicht geprüft. Die Rechtsprechung ist nicht gelesen: der Reader hat Trefferlisten geliefert (9 Treffer des VwGH zum Titel), deren
-Entscheidungen noch nicht gelesen sind. Es ist kein Rechtssatz belegt.
+Keine Spannung festgestellt; nicht vollständig geprüft.
+
+## Rechtsprechung
+
+Gelesen sind die Trefferlisten des Readers (VwGH zum Titel: 9 Treffer; Justiz, Vfgh, BVwG ohne Treffer zum Titel) und ausgewählte
+Entscheidungstexte. Keine der gelesenen Entscheidungen betrifft die Paragraphen dieses Moduls (§§ 3, 18, 26, 37). Sie nennen das Gesetz
+meist als Zitat in anderen Gesetzen. Zwei VwGH-Entscheidungen (2018/09/0079 und 2021/11/0187) wenden für ältere Fälle das
+Heeresversorgungsgesetz an, und zwar über § 44 Abs 2 bzw. § 11 HEG; das bestätigt die Übergangsregel, ist aber kein Rechtssatz zu den
+modellierten Stellen. Ein Rechtssatz ist daher nicht belegt.
 
 ## Befunde
 
