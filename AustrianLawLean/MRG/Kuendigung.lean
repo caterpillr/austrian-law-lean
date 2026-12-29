@@ -167,10 +167,6 @@ Wertungen (`liegtVor_mono`, `liegtVor_bestimmt_bleibt`, `wichtigerGrund_mono`,
   Gesetzes. Die Beweislast (§ 33 Abs 1 letzter Satz; RS0069316) ist nicht gesondert modelliert.
 * Die Kostenentscheidung und der Beschluss über die strittige Höhe (§ 33 Abs 2 Satz 2) als Verfahren; die Zustimmung zur
   Standardverbesserung bei Z 16 (§ 33 Abs 3 erster Fall).
-* @nicht-modelliert 10002531/p33/abs1/satz2: Zugang der schriftlichen Kündigung des Mieters und Verweis auf § 563 ZPO; die Kündigung des Vermieters rechnet `ZPO.Aufkuendigung560`.
-* @nicht-modelliert 10002531/p33/abs1/satz4: Beweislast im Verfahren, keine Rechtsfolge, die aus Tatsachen gerechnet wird.
-* @nicht-modelliert 10002531/p33/abs1/satz5: Verweis auf die Wiedereinsetzung der ZPO, gerechnet in `ZPO.VersaeumungWiedereinsetzung`.
-* @nicht-modelliert 10002531/p33/abs2/satz2: Verfahrensvorschrift: Das Gericht beschließt vor Schluss der Verhandlung über die strittige Höhe.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -440,8 +436,7 @@ inductive Form
   deriving DecidableEq, Repr
 
 /-- § 33 Abs 1 Satz 1 MRG: Ist die Form wirksam? Der Mieter kündigt gerichtlich oder schriftlich, der
-    Vermieter nur gerichtlich.
-    * @key 10002531/p33/abs1/satz1 -/
+    Vermieter nur gerichtlich. -/
 def formWirksam : Partei → Form → Bool
   | .vermieter, .gerichtlich => true
   | .vermieter, _ => false
@@ -451,8 +446,7 @@ def formWirksam : Partei → Form → Bool
 
 /-- § 33 Abs 1 Satz 3 MRG: Von den in der Kündigung angeführten Gründen tragen sie diejenigen, deren
     Vorliegen feststeht (`liegtVor l g = ja`); andere Gründe kann der Vermieter in diesem Verfahren nicht
-    mehr geltend machen. Offene angeführte Gründe stehen in `offeneAngefuehrteGruende`.
-    * @key 10002531/p33/abs1/satz3 -/
+    mehr geltend machen. Offene angeführte Gründe stehen in `offeneAngefuehrteGruende`. -/
 def tragendeGruende (l : Lage) (angefuehrt : List Grund) : List Grund :=
   angefuehrt.filter (fun g => liegtVor l g == .ja)
 
@@ -588,9 +582,7 @@ def rechtzeitigEntrichtet (geschuldetCent gezahltCent zahlungstag schlusstag : N
 /-- § 33 Abs 2 Satz 1 und Abs 3 MRG: Hebt die Zahlung die Kündigung oder Auflösung auf? Verlangt: rechtzeitig und
     vollständig entrichtet, kein grobes Verschulden am Rückstand (Wertung, Beweislast beim Mieter, RS0069316), bei der
     Kündigung außerdem rechtzeitig erhobene Einwendungen (sonst gibt es kein Verfahren mehr, in dem aufgehoben wird,
-    §§ 562, 571 ZPO; die Wiedereinsetzung bleibt außer Betracht).
-    * @key 10002531/p33/abs2/satz1
-    * @key 10002531/p33/abs3 -/
+    §§ 562, 571 ZPO; die Wiedereinsetzung bleibt außer Betracht). -/
 def nachzahlungRettet (v : Rueckstandsverfahren) (einwendungenRechtzeitig : Bool)
     (entrichtet grobesVerschulden : Grundlagen.Wertung.Wertung) : Grundlagen.Wertung.Wertung :=
   match v with
