@@ -44,3 +44,7 @@ der Meldepflichten von Hand. Für den zweiten Branch ist geprüft, dass seine Ko
 * Bestehende Einträge sind nicht auf Gesetzesdateien verteilt: Das hätte keinen Konflikt vermieden, der durch neue Pakete
   entsteht, und den Bestand verändert.
 * Die CI-Negativkontrollen (`verify/check_negative.sh`) und die Linkprüfung am gebauten Stand liefen nicht.
+
+## Gate
+
+Volles Gate am 29. Dezember 2026 auf `fcf5741f7` (gemeinsam mit PR #1540): alle Spalten 0, auch die Negativkontrollen (gelaufen und grün).
