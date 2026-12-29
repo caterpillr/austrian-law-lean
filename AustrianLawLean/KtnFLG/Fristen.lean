@@ -5,9 +5,10 @@ import AustrianLawLean.Grundlagen.GrundverkehrFrist
 
 Keine Rechtsauskunft. Siehe README.
 
-Quelle: RIS, Kärntner Flurverfassungs-Landesgesetz 1979 - K-FLG (Gesetzesnummer 10000074), Gesamtfassung abgerufen am
-29. Dezember 2026, CC BY 4.0. Fassung: § 11 (`LKT12000559`), § 17 (`LKT12000565`), § 20a (`LKT40009031`), § 20b (`LKT40009032`),
-§ 116 (`LKT12000665`).
+Quelle: RIS, Kärntner Flurverfassungs-Landesgesetz 1979 - K-FLG (Gesetzesnummer `10000074`), Gesamtfassung abgerufen am
+29. Dezember 2026, CC BY 4.0.
+Fassung: § 11 (`LKT12000559`), § 17 (`LKT12000565`), § 20a (`LKT40009031`), § 20b (`LKT40009032`),
+§ 116 (`LKT12000665`), Gesetzesnummer `10000074`.
 
 Wortlaut (Auszug):
 
@@ -35,7 +36,8 @@ nicht untersucht.
 
 * **Ende an einem freien Tag:** Das Gesetz sagt dazu nichts. Die Fristen der Parteien werden mit § 33 Abs 2 AVG und mit Art 5
   EuFrÜb gerechnet, bei Abweichung `offen` (`GrundverkehrFrist.endeAvgOderArt5`); bei Fristen der Behörde ist offen, ob das
-  Ende überhaupt rückt (`GrundverkehrFrist.endeMitOderOhne`).
+  Ende überhaupt rückt (`GrundverkehrFrist.endeMitOderOhne`). Ebenso rechnet `stellungnahme4Wochen`, weil dort kein Antrag
+  eingebracht wird.
 * **Frühjahr 2020:** Berührt eine Frist den Zeitraum vom 22. März bis 30. April 2020, ist eine sonst verspätete oder zweifelhafte
   Handlung bis zum verlängerten Ende `offen` (`Grundlagen/GrundverkehrFrist.lean`).
 * **Versagung der Genehmigung:** Maßgeblich ist der Tag, an dem die Versagung zugestellt ist.
@@ -50,26 +52,40 @@ nicht untersucht.
 Abgefragt am 29. Dezember 2026: `ris.py judikatur "FlVfLG Krnt 1979 §N" --gericht Vwgh` für § 11, § 17, § 20a und § 20b: je
 0 Rechtssätze; für § 116: fünf, davon zu § 116 Abs 2 die Rechtssätze zu VwGH 2012/07/0114
 (ECLI:AT:VWGH:2013:2012070114.X01 und .X02: Grundlage eines Stundensatzes, Sachverständige), keiner zur Frist. LVwG Kärnten
-6. Februar 2025, KLVwG-S4-2289/11/2024, wendet § 116 Abs 2 auf einen rechtzeitigen Antrag an, ohne die Frist auszulegen.
+6. Februar 2025, KLVwG-S4-2289/11/2024, wendet § 116 Abs 2 auf einen rechtzeitigen Antrag an, ohne die Frist auszulegen. Abgefragt auch `--gericht Lvwg --text`: LVwG
+Kärnten 5. März 2018 zur Frist (siehe `## Spannungen`).
+
+## Spannungen
+
+### Zweiwochenfrist im Kostenstreit: verspäteter Antrag nach unklarem Schriftverkehr noch rechtzeitig
+**Art:** Ergänzung
+
+**Wortlaut:** § 116 Abs 2 Satz 2: „Die Entscheidung kann von der Partei bei der Agrarbehörde binnen zwei Wochen nach Zustellung der Zahlungsaufforderung beantragt werden.“ (`LKT12000665`)
+
+**Rechtsprechung:** LVwG Kärnten 5. März 2018, KLVwG-S4-2066/6/2017, ECLI:AT:LVWGKA:2018:KLVwG.S4.2066.6.2017: »Das Antragsrecht ist grundsätzlich mit zwei Wochen befristet; nachdem die Behörde in ihrem Schriftverkehr keine förmlichen Verbesserungsaufträge«
+
+**Modell:** `zahlungsstreitAntrag` folgt dem Wortlaut; war der Schriftverkehr der Behörde unklar, antwortet es statt `nein` mit `offen`.
 
 ## Befunde
 
-* **Schweigen der Agrarbehörde genehmigt (`schweigen_genehmigt`):** Wird der Beschluss des Vorstands am 10. September 2026
-  mitgeteilt und nicht versagt, gilt er am 13. Oktober 2026 als genehmigt.
+* **Schweigen der Agrarbehörde genehmigt (`ktnflg_schweigen_genehmigt`):** Wird der Beschluss des Vorstands am 10. September 2026
+  mitgeteilt und nicht versagt, gilt er am 13. Oktober 2026 als genehmigt, wenn er nicht in Ausübung der Parteienrechte
+  ergeht.
 * **Zwei Monate für Entschädigungsanträge (`antrag17_grenze`):** Nach einer Übernahme am 15. September 2026 ist ein Antrag am
   16. November 2026 rechtzeitig, am 17. November 2026 nicht mehr.
 * **Ohne Antrag gehen Bäume und Zäune entschädigungslos über (`ohne_antrag_uebergang`),** wenn nichts anderes vereinbart ist.
 
 ## Nicht modelliert
 
-* § 11 Abs 2 lit a, b (Ausschreibung, Wahlkörper, Wahlleitung), Abs 3 (Aufgaben).
+* § 11 Abs 1 Satz 3 zweiter Halbsatz und Satz 4 (Nachrücken des Ersatzmanns, Gültigkeit früherer Beschlüsse), Abs 2 lit a,
+  b (Ausschreibung, Wahlkörper, Wahlleitung), Abs 3 (Aufgaben).
 * § 17 Abs 3 Satz 1 wird nur als Tatsache geführt (`ausgeschlossenAbs3`), Abs 4 (wer die Entschädigung trägt) nicht.
 * § 20a Abs 5 und 6, § 20b Abs 1, 2, 6, 8 und 9 (Inhalt der Erklärung, Beteiligte, Parteistellung).
 * Die Aufforderung der Parteien nach § 17 Abs 5 Satz 2: Das Gesetz knüpft daran keine Folge für die Frist.
 * § 116 Abs 1 und 4 (Mahnung, Vollstreckung), die Höhe der Zinsen.
 -/
 
--- Modultabelle: § 11 Abs 1, 2, 4, § 17 Abs 2, 3, 5, § 20a Abs 4, § 20b Abs 3 bis 7, 10, § 116 Abs 2, 3 K-FLG | `schweigen_genehmigt`, `antrag17_grenze`, `ohne_antrag_uebergang`, `stellungnahme_band`
+-- Modultabelle: § 11 Abs 1, 2, 4, § 17 Abs 2, 3, 5, § 20a Abs 4, § 20b Abs 3 bis 7, 10, § 116 Abs 2, 3 K-FLG | `ktnflg_schweigen_genehmigt`, `antrag17_grenze`, `ohne_antrag_uebergang`, `stellungnahme_band`
 
 namespace AustrianLawLean.KtnFLG.Fristen
 
@@ -121,14 +137,19 @@ inductive Neubestellung where
   | ergaenzungOderNeuwahl
   /-- § 11 Abs 2 lit e verlangt keine Wahl. -/
   | keine
+  /-- Eine Wertung ist offen. -/
+  | offen
   deriving DecidableEq, Repr
 
 /-- § 11 Abs 2 lit e: Neuwahl bei Funktionsunfähigkeit oder Rücktritt, sonst Ergänzungs- oder Neuwahl bei wesentlichen
 Änderungen des Gebiets. -/
-def neubestellung (funktionsunfaehig zurueckgetreten gebietWesentlichGeaendert : Bool) : Neubestellung :=
-  if funktionsunfaehig || zurueckgetreten then .neuwahl
-  else if gebietWesentlichGeaendert then .ergaenzungOderNeuwahl
-  else .keine
+def neubestellung (funktionsunfaehig : Wertung) (zurueckgetreten : Bool) (gebietWesentlichGeaendert : Wertung) :
+    Neubestellung :=
+  match funktionsunfaehig.oder (.ofBool zurueckgetreten), gebietWesentlichGeaendert with
+  | .ja, _ => .neuwahl
+  | .nein, .ja => .ergaenzungOderNeuwahl
+  | .nein, .nein => .keine
+  | _, _ => .offen
 
 /-! ## Genehmigung der Vorstandsbeschlüsse (§ 11 Abs 4) -/
 
@@ -222,12 +243,24 @@ def entschaedigung17 (g : Gegenstand) (vereinbart ausgeschlossenAbs3 : Bool) (an
     | .offen => .offen
     | .nein => if g == .baeume || g == .bestandteile then .entschaedigungslos else .nichtGeregelt
 
+/-- § 17 Abs 2 lit b: Der neue Eigentümer hat die Gegenstände der lit b und die Belastungen der lit c und e zu
+übernehmen (mangels anderer Vereinbarung). Zu lit a und d sagt lit b nichts. -/
+def neuerEigentuemerUebernimmt (g : Gegenstand) (vereinbart : Bool) : Wertung :=
+  if vereinbart then .offen
+  else match g with
+    | .baeume | .belastungen | .vorrichtungen => .ja
+    | .voruebergehend | .bestandteile => .offen
+
 /-! ## Umweltverträglichkeitsprüfung (§§ 20a, 20b) -/
 
-/-- § 20a Abs 4 Satz 2: Antrag des Umweltanwalts binnen sechs Wochen (42 Tagen) ab Zustellung. -/
-def umweltanwaltAntrag (zustellung antrag : Datum) : Wertung :=
+/-- § 20a Abs 4 Satz 1 und 2: Antrag des Umweltanwalts binnen sechs Wochen (42 Tagen) ab Zustellung der Information.
+`unterlagen`: Die Information hatte die Unterlagen nach Satz 1 angeschlossen; fehlen sie, ist eine sonst verspätete Eingabe
+`offen`. `antrag` ist der Tag, an dem der Antrag als eingebracht gilt (Postlauf nicht gerechnet). -/
+def umweltanwaltAntrag (zustellung : Datum) (unterlagen : Bool) (antrag : Datum) : Wertung :=
   if Datum.lt zustellung seit2014 || Datum.lt antrag zustellung then .offen
-  else antragsfristAnhaengig zustellung (Datum.plusTage zustellung 42) (Datum.plusTage covidNeubeginn 42) antrag
+  else match antragsfristAnhaengig zustellung (Datum.plusTage zustellung 42) (Datum.plusTage covidNeubeginn 42) antrag with
+    | .nein => if unterlagen then .nein else .offen
+    | w => w
 
 /-- § 20a Abs 4 Satz 4: Läuft am `stichtag` die Frist von drei Monaten, über den Antrag zu entscheiden, noch? -/
 def entscheidungsfristOffen (antrag stichtag : Datum) : Wertung :=
@@ -243,12 +276,14 @@ def stellungnahme4Wochen (fertigstellung zugang tag : Datum) : Wertung :=
   else .offen
 
 /-- § 20b Abs 4 Satz 3: Schriftliche Stellungnahme von jedermann innerhalb der Auflagefrist. `beginn` und `ende` sind
-erster und letzter Tag der Auflage. Eine Auflage von weniger als sechs Wochen ist `offen`, ebenso eine Auflage, die den
-Zeitraum vom 22. März bis 30. April 2020 berührt. -/
+erster und letzter Tag der Auflage. Eine nicht schriftliche oder verfrühte Stellungnahme ist `nein`; eine Auflage von weniger
+als sechs Wochen ist `offen`, ebenso eine Auflage, die den Zeitraum vom 22. März bis 30. April 2020 berührt. Endet die
+Auflage an einem freien Tag, wird mit beiden Regeln gerechnet (`GrundverkehrFrist.endeAvgOderArt5`, **Lesart**). -/
 def stellungnahmeAuflage (beginn ende tag : Datum) (schriftlich : Bool) : Wertung :=
-  if Datum.lt beginn seit2014 || ende.toTag - beginn.toTag + 1 < 42 then .offen
+  if !schriftlich || Datum.lt tag beginn then .nein
+  else if Datum.lt beginn seit2014 || ende.jahr < 2000 || ende.toTag - beginn.toTag + 1 < 42 then .offen
   else if GrundverkehrFrist.beruehrt2020 beginn ende then .offen
-  else Wertung.ofBool (schriftlich && Datum.le beginn tag && Datum.le tag ende)
+  else (GrundverkehrFrist.endeAvgOderArt5 ende).rechtzeitig tag.toTag
 
 /-- § 20b Abs 10 Satz 1: Eine Umweltorganisation darf Umweltschutzvorschriften geltend machen, soweit sie während der
 Auflagefrist schriftliche Einwendungen erhoben hat. `parteistellung` ist die Anerkennung nach Abs 8. -/
@@ -266,14 +301,20 @@ def planauflageGenuegt (stichtag : Datum) (tage : Nat) : Wertung :=
 
 /-! ## Streit über die Zahlungspflicht (§ 116) -/
 
-/-- § 116 Abs 2 Satz 2: Antrag auf Entscheidung binnen zwei Wochen nach Zustellung der Zahlungsaufforderung. -/
-def zahlungsstreitAntrag (zustellung antrag : Datum) : Wertung :=
+/-- § 116 Abs 2 Satz 2: Antrag auf Entscheidung binnen zwei Wochen nach Zustellung der Zahlungsaufforderung. `antrag` ist der
+Tag, an dem der Antrag als eingebracht gilt (Postlauf nicht gerechnet). `schriftverkehrUnklar`: Der Schriftverkehr der
+Behörde war unklar (LVwG Kärnten KLVwG-S4-2066/6/2017, siehe `## Spannungen`); dann ist ein sonst verspäteter Antrag
+`offen`. -/
+def zahlungsstreitAntrag (zustellung antrag : Datum) (schriftverkehrUnklar : Bool) : Wertung :=
   if Datum.lt zustellung seit1979 || Datum.lt antrag zustellung then .offen
-  else antragsfristAnhaengig zustellung (Datum.plusTage zustellung 14) (Datum.plusTage covidNeubeginn 14) antrag
+  else match antragsfristAnhaengig zustellung (Datum.plusTage zustellung 14) (Datum.plusTage covidNeubeginn 14) antrag with
+    | .nein => if schriftverkehrUnklar then .offen else .nein
+    | w => w
 
-/-- § 116 Abs 3: Verzugszinsen können von dem sich aus der Zahlungsaufforderung ergebenden Zahlungstermin an berechnet
-werden. -/
-def zinsenBerechenbar (zahlungstermin tag : Datum) : Bool := Datum.le zahlungstermin tag
+/-- § 116 Abs 3: Für rückständige Kostenbeiträge können Verzugszinsen von dem sich aus der Zahlungsaufforderung ergebenden
+Zahlungstermin an berechnet werden. `rueckstaendig`: Der Beitrag ist nicht rechtzeitig bezahlt. -/
+def zinsenBerechenbar (rueckstaendig : Bool) (zahlungstermin tag : Datum) : Bool :=
+  rueckstaendig && Datum.le zahlungstermin tag
 
 /-! ## Sätze -/
 
@@ -301,20 +342,25 @@ example : wahl 13 12 none = .erster ∧ wahl 12 13 none = .zweiter ∧ wahl 5 5 
     ∧ wahl 5 5 (some (4, 6)) = .zweiter ∧ stimmen 7 2 = 9 ∧ scheidetAus false = true ∧ scheidetAus true = false := by decide
 
 /-- Beispiele für § 11 Abs 2 lit e. -/
-example : neubestellung true false false = .neuwahl ∧ neubestellung false true true = .neuwahl
-    ∧ neubestellung false false true = .ergaenzungOderNeuwahl ∧ neubestellung false false false = .keine := by decide
+example : neubestellung .ja false .nein = .neuwahl ∧ neubestellung .nein true .ja = .neuwahl
+    ∧ neubestellung .nein false .ja = .ergaenzungOderNeuwahl ∧ neubestellung .nein false .nein = .keine
+    ∧ neubestellung .offen false .nein = .offen := by decide
+
+/-- Beispiele zu § 17 Abs 2 lit b. -/
+example : neuerEigentuemerUebernimmt .baeume false = .ja ∧ neuerEigentuemerUebernimmt .bestandteile false = .offen
+    ∧ neuerEigentuemerUebernimmt .baeume true = .offen := by decide
 
 /-- Ein einziger Versagungsgrund genügt, auch wenn die anderen offen sind. -/
-theorem grund_genuegt (e u : Wertung) : versagungsgrund .ja e u = .ja := by
+theorem ktnflg_grund_genuegt (e u : Wertung) : versagungsgrund .ja e u = .ja := by
   cases e <;> cases u <;> decide
 
-/-- Beispiel zu `grund_genuegt` und die übrigen Ausgänge. -/
+/-- Beispiel zu `ktnflg_grund_genuegt` und die übrigen Ausgänge. -/
 example : versagungsgrund .ja .offen .nein = .ja ∧ versagungsgrund .nein .nein .nein = .nein
     ∧ versagungsgrund .nein .offen .nein = .offen := by decide
 
 /-- § 11 Abs 4 Satz 4: Mitteilung am 10. September 2026 (Ende des Monats Samstag, 10. Oktober): am 13. Oktober gilt die
 Genehmigung als erteilt. -/
-theorem schweigen_genehmigt : genehmigung false false ⟨2026, 9, 10⟩ none ⟨2026, 10, 13⟩ = .giltAlsErteilt := by
+theorem ktnflg_schweigen_genehmigt : genehmigung false false ⟨2026, 9, 10⟩ none ⟨2026, 10, 13⟩ = .giltAlsErteilt := by
   decide +kernel
 
 /-- Grenzen: Am 9. Oktober läuft die Frist noch; am 12. Oktober (Montag nach dem Samstag) ist offen, ob sie gerückt ist. Eine
@@ -354,15 +400,16 @@ example : entschaedigung17 .baeume false true .ja = .keineNachAbs3 ∧ entschaed
     ∧ entschaedigung17 .belastungen false false .ja = .geld := by decide
 
 /-- § 20a Abs 4: Zustellung am 1. September 2026: Antrag am 13. Oktober rechtzeitig, am 14. Oktober nicht mehr. -/
-theorem umweltanwalt_grenze : umweltanwaltAntrag ⟨2026, 9, 1⟩ ⟨2026, 10, 13⟩ = .ja
-    ∧ umweltanwaltAntrag ⟨2026, 9, 1⟩ ⟨2026, 10, 14⟩ = .nein := by decide +kernel
+theorem umweltanwalt_grenze : umweltanwaltAntrag ⟨2026, 9, 1⟩ true ⟨2026, 10, 13⟩ = .ja
+    ∧ umweltanwaltAntrag ⟨2026, 9, 1⟩ true ⟨2026, 10, 14⟩ = .nein
+    ∧ umweltanwaltAntrag ⟨2026, 9, 1⟩ false ⟨2026, 10, 14⟩ = .offen := by decide +kernel
 
 /-- § 20a Abs 4: Antrag am 13. Oktober 2026: am 13. Jänner 2027 läuft die Entscheidungsfrist noch, am 14. nicht mehr. -/
 theorem entscheidung_grenze : entscheidungsfristOffen ⟨2026, 10, 13⟩ ⟨2027, 1, 13⟩ = .ja
     ∧ entscheidungsfristOffen ⟨2026, 10, 13⟩ ⟨2027, 1, 14⟩ = .nein := by decide +kernel
 
 /-- Vor der Fassung 2014 und vor der Zustellung sagt das Modell nichts. -/
-example : umweltanwaltAntrag ⟨2013, 12, 31⟩ ⟨2014, 1, 7⟩ = .offen
+example : umweltanwaltAntrag ⟨2013, 12, 31⟩ true ⟨2014, 1, 7⟩ = .offen
     ∧ entscheidungsfristOffen ⟨2026, 10, 13⟩ ⟨2026, 10, 12⟩ = .offen := by decide +kernel
 
 /-- § 20b Abs 3: Fertigstellung am 1. September, Zugang am 8. September 2026: bis 29. September sicher rechtzeitig, bis
@@ -380,7 +427,14 @@ theorem auflage_stellungnahme :
     ∧ stellungnahmeAuflage ⟨2026, 9, 1⟩ ⟨2026, 10, 12⟩ ⟨2026, 10, 13⟩ true = .nein
     ∧ stellungnahmeAuflage ⟨2026, 9, 1⟩ ⟨2026, 10, 12⟩ ⟨2026, 9, 1⟩ false = .nein
     ∧ stellungnahmeAuflage ⟨2026, 9, 1⟩ ⟨2026, 10, 11⟩ ⟨2026, 9, 2⟩ true = .offen
-    ∧ stellungnahmeAuflage ⟨2020, 3, 2⟩ ⟨2020, 4, 30⟩ ⟨2020, 3, 3⟩ true = .offen := by decide +kernel
+    ∧ stellungnahmeAuflage ⟨2020, 3, 2⟩ ⟨2020, 4, 30⟩ ⟨2020, 3, 3⟩ true = .offen
+    ∧ stellungnahmeAuflage ⟨2020, 3, 2⟩ ⟨2020, 4, 30⟩ ⟨2020, 3, 3⟩ false = .nein := by decide +kernel
+
+/-- Endet die Auflage an einem Samstag (17. Oktober 2026), ist eine Stellungnahme am Montag rechtzeitig, am Dienstag
+nicht mehr. -/
+theorem ktnflg_auflage_wochenende :
+    stellungnahmeAuflage ⟨2026, 9, 5⟩ ⟨2026, 10, 17⟩ ⟨2026, 10, 19⟩ true = .ja
+    ∧ stellungnahmeAuflage ⟨2026, 9, 5⟩ ⟨2026, 10, 17⟩ ⟨2026, 10, 20⟩ true = .nein := by decide +kernel
 
 /-- Beispiele zu § 20b Abs 5, 7 und 10. -/
 example : umweltorganisationRuegt true .ja = .ja ∧ umweltorganisationRuegt false .ja = .nein
@@ -391,9 +445,11 @@ example : umweltorganisationRuegt true .ja = .ja ∧ umweltorganisationRuegt fal
 
 /-- § 116 Abs 2: Zustellung am 1. September 2026: Antrag am 15. September rechtzeitig, am 16. nicht mehr; Zinsen ab dem
 Zahlungstermin. -/
-theorem zahlungsstreit_grenze : zahlungsstreitAntrag ⟨2026, 9, 1⟩ ⟨2026, 9, 15⟩ = .ja
-    ∧ zahlungsstreitAntrag ⟨2026, 9, 1⟩ ⟨2026, 9, 16⟩ = .nein
-    ∧ zinsenBerechenbar ⟨2026, 9, 15⟩ ⟨2026, 9, 14⟩ = false ∧ zinsenBerechenbar ⟨2026, 9, 15⟩ ⟨2026, 9, 15⟩ = true := by
+theorem zahlungsstreit_grenze : zahlungsstreitAntrag ⟨2026, 9, 1⟩ ⟨2026, 9, 15⟩ false = .ja
+    ∧ zahlungsstreitAntrag ⟨2026, 9, 1⟩ ⟨2026, 9, 16⟩ false = .nein
+    ∧ zahlungsstreitAntrag ⟨2026, 9, 1⟩ ⟨2026, 10, 15⟩ true = .offen
+    ∧ zinsenBerechenbar true ⟨2026, 9, 15⟩ ⟨2026, 9, 14⟩ = false ∧ zinsenBerechenbar true ⟨2026, 9, 15⟩ ⟨2026, 9, 15⟩ = true
+    ∧ zinsenBerechenbar false ⟨2026, 9, 15⟩ ⟨2026, 9, 16⟩ = false := by
   decide +kernel
 
 end AustrianLawLean.KtnFLG.Fristen
