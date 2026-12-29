@@ -6,18 +6,19 @@ import AustrianLawLean.Grundlagen.Fristende
 
 Keine Rechtsauskunft. Siehe README.
 
-Gemeinsam für das Tiroler Höferechtsgesetz (Gesetzesnummer 10001710), das Kärntner Erbhöfegesetz 1990 (Gesetzesnummer 10002891) und das
-Anerbengesetz (Gesetzesnummer 10001969). Gleich ist der Wortlaut dieser Regeln:
+Gemeinsam für das Tiroler Höferechtsgesetz (Gesetzesnummer 10001710) und das Kärntner Erbhöfegesetz 1990 (Gesetzesnummer 10002891). Das Anerbengesetz
+(Gesetzesnummer 10001969) ist nicht in diesem Paket; sein § 18 Abs 1 meint den „inneren Wert des seinerzeitigen Übernahmspreises“, nicht den Nennbetrag,
+und fällt deshalb nicht unter diese Regel. Gleich ist der Wortlaut dieser Regeln:
 
 * **Versorgung minderjähriger Abkömmlinge** „längstens bis zur Volljährigkeit“: THRG § 23 Abs 1 („längstens aber bis zum Eintritt der Volljährigkeit“),
   AnerbG § 13 Abs 1 („längstens bis zur Volljährigkeit“). Das KEHG (§ 16 Abs 1) ist anders gefasst und hier nicht eingeordnet (siehe dort).
 * **Nachtragserbteilung**: „binnen zehn Jahren nach dem Tod des Verstorbenen oder, falls er minderjährig ist, nach dem Eintritt der Volljährigkeit“
-  (THRG § 25 Abs 1; KEHG § 21 Abs 1; AnerbG § 18 Abs 1). Der Mehrbetrag ist der Erlös über den Übernahmswert, abzüglich der Verbesserungen
-  (THRG § 25 Abs 1; KEHG § 21 Abs 1; AnerbG § 18 Abs 1). Das Antragsrecht „erlischt drei Jahre nach der Einverleibung des Eigentumsrechts des
-  Erwerbers“ (THRG § 25 Abs 5; KEHG § 22 Abs 2; AnerbG § 18 Abs 4). Die Ausnahme für den Erwerb durch Ehegatten, Elternteil oder Kind des
-  Anerben (THRG § 25 Abs 3; KEHG § 21 Abs 3; AnerbG § 18 Abs 5).
+  (THRG § 25 Abs 1; KEHG § 21 Abs 1). Der Mehrbetrag ist der Erlös über den Übernahmswert, abzüglich der Verbesserungen
+  (THRG § 25 Abs 1; KEHG § 21 Abs 1). Das Antragsrecht „erlischt drei Jahre nach der Einverleibung des Eigentumsrechts des
+  Erwerbers“ (THRG § 25 Abs 5; KEHG § 22 Abs 2). Die Ausnahme für den Erwerb durch Ehegatten, Elternteil oder Kind des
+  Anerben (THRG § 25 Abs 3; KEHG § 21 Abs 3).
 * **Stundung der Abfindung** „um höchstens drei Jahre ab der Rechtskraft der Einantwortung“ (THRG § 22 Abs 1), „höchstens drei Jahren ab Rechtskraft
-  der Einantwortung“ (KEHG § 13 Abs 1). Die Veräußerung vor Ablauf der Frist macht die Ansprüche fällig, außer beim Erwerb durch die genannten
+  der Einantwortung“ (KEHG § 13 Abs 1); beide nur, wenn sich die Miterben nicht einigen. Die Veräußerung vor Ablauf der Frist macht die Ansprüche fällig, außer beim Erwerb durch die genannten
   Angehörigen (THRG § 22 Abs 3; KEHG § 13 Abs 3).
 
 Fristen werden nie von Hand gerechnet: das Ende hängt an `Grundlagen/Fristende` (Art 5 EuFrÜb). Ob die Verschiebung auf den nächsten Werktag für
@@ -39,7 +40,8 @@ seit 1. 1. 2017 (§ 24 Abs 4), § 2 Abs 1 seit 1. 6. 2019; AnerbG § 18 seit 1. 
 * **Jahresfristen:** Ein Jahr wird mit `Datum.plusJahre` gezählt (Jahrestag; der 29. Februar wird zum 28. Februar). Ob der Tag des Ereignisses mitzählt,
   ist nicht ausdrücklich geregelt; das Modell zählt ihn nicht mit.
 * **Mehrbetrag:** Beträge sind in ganzen Cent (`Int`). Die Verbesserungen werden zum Übernahmswert hinzugerechnet (THRG § 25 Abs 1 und KEHG § 21 Abs 1
-  ziehen sie vom Erlös ab; das ergibt dieselbe Zahl).
+  ziehen sie vom Erlös ab; das ergibt dieselbe Zahl). Der Übernahmswert ist der Betrag, den die Gerichte festgesetzt haben, als Eingabe.
+* **Verkauf am letzten Tag:** „vor Ablauf der Frist“ (§ 22 Abs 3 THRG, § 13 Abs 3 KEHG) heißt: bis einschließlich zum Tag `frist` (Lesart).
 
 * **COVID-19 (2020-03-22 bis 2020-04-30):** Die Fristen dieser Regeln sind solche des materiellen Rechts (Nachtragserbteilung, Erlöschen des
   Antragsrechts, Stundung); die Hemmungsregeln der COVID-19-Gesetze für Fristen vor Behörden und Gerichten sind hier nicht angewandt, und Fristen, die
@@ -47,12 +49,12 @@ seit 1. 1. 2017 (§ 24 Abs 4), § 2 Abs 1 seit 1. 6. 2019; AnerbG § 18 seit 1. 
 
 ## Modelliert
 
-* `volljaehrigAm`, `versorgungW` (THRG § 23 Abs 1, AnerbG § 13 Abs 1).
-* `nachtragsBeginn`, `nachtragsfristRechnerisch`, `erloeschenRechnerisch` (THRG § 25; KEHG § 21, § 22 Abs 2; AnerbG § 18).
+* `volljaehrigAm`, `versorgungW` (THRG § 23 Abs 1).
+* `nachtragsBeginn`, `nachtragsfristRechnerisch`, `erloeschenRechnerisch` (THRG § 25; KEHG § 21, § 22 Abs 2).
 * `fristEnde`, `rechtzeitig` (zwei Enden, dazwischen offen).
-* `mehrbetrag`, `offenerBetrag`, `nachtragsPflicht` (THRG § 25 Abs 1, 3, 4; KEHG § 21 Abs 1 und 3; AnerbG § 18 Abs 1, 3, 5).
+* `mehrbetrag`, `offenerBetrag`, `nachtragsPflicht` (THRG § 25 Abs 1, 3, 4; KEHG § 21 Abs 1 und 3).
 * `stundungsEnde`, `stundungZulaessigW` (THRG § 22 Abs 1; KEHG § 13 Abs 1).
-* `sofortFaellig` (THRG § 22 Abs 3; KEHG § 13 Abs 3).
+* `sofortFaellig` (THRG § 22 Abs 3; KEHG § 13 Abs 3): Veräußerung bis zum letzten Tag der Frist (Lesart, siehe unten).
 
 ## Befunde
 
@@ -62,14 +64,18 @@ seit 1. 1. 2017 (§ 24 Abs 4), § 2 Abs 1 seit 1. 6. 2019; AnerbG § 18 seit 1. 
 
 ## Nicht modelliert
 
-* Die Verwendung des Mehrbetrags (THRG § 25 Abs 4, KEHG § 22 Abs 1, AnerbG § 18 Abs 3): Die Eingabe ist der bereits verwendete Betrag; ob eine Verwendung
+* Erlös und Verwendung nach der Rechtsprechung: der höhere tatsächlich erzielte Erlös zählt, Verkaufskosten sind abziehbar (RS0132993); Schuldentilgung und
+  Eigenleistungen als Verwendung (RS0128826, RS0128827, Tirol; nicht gelesen im Volltext). Das Modell kennt nur die Eingaben.
+* Übertragung durch den Anerben unter Lebenden als Tatbestand (eine Übertragung von Todes wegen erfüllt ihn nicht, RS0122789): die Eingabe `uebertragung`
+  setzt sie voraus. Teilveräußerung eines Nebenteils (Hofteil, Unternehmen) und Nebenbedingungen sind nicht getrennt geprüft.
+* Die Verwendung des Mehrbetrags (THRG § 25 Abs 4, KEHG § 22 Abs 1): Die Eingabe ist der bereits verwendete Betrag; ob eine Verwendung
   „gleichwertige Grundstücke“ oder „Bewirtschaftung des Hofes“ betrifft, hängt vom Gesetz ab und steht in den Modulen der einzelnen Gesetze.
 * Teile des Hofes (Verhältnis der Übernahmswerte): ohne Rundungsregel, deshalb nicht gerechnet.
-* Zwangsversteigerung (THRG § 25 Abs 2, KEHG § 21 Abs 2, AnerbG § 18 Abs 2): Der Betrag des Meistbots ist eine Eingabe, die Rechnung nicht.
+* Zwangsversteigerung (THRG § 25 Abs 2, KEHG § 21 Abs 2): Der Betrag des Meistbots ist eine Eingabe, die Rechnung nicht.
 
 ## Rechtsprechung
 
-Abfrage im RIS nach den Rechtssätzen zu § 18 des Anerbengesetzes und § 21 des Kärntner Erbhöfegesetzes (Justiz, 14 neueste Treffer). Verwendet
+Abfrage im RIS nach den Rechtssätzen zu § 21 des Kärntner Erbhöfegesetzes (Justiz, Treffer im Zwischenspeicher). Verwendet
 werden nur die Rechtssätze, die über den Wortlaut hinausgehen; sie stehen unter den Spannungen.
 
 ## Spannungen
@@ -77,7 +83,7 @@ werden nur die Rechtssätze, die über den Wortlaut hinausgehen; sie stehen unte
 ### Nachtragserbteilung braucht nach der Rechtsprechung eine Verkürzung des weichenden Miterben
 **Art:** Höchstgericht
 
-**Wortlaut:** § 18 Abs 1 AnerbG; § 21 Abs 1 KEHG (Fassung 2019)
+**Wortlaut:** § 21 Abs 1 KEHG (Fassung 2019)
 
 **Rechtsprechung:** OGH 6 Ob 11/93 und 6 Ob 275/07w, RS0050443 (ECLI:AT:OGH0002:1994:RS0050443): Voraussetzung einer Nachtragsabhandlung ist eine Verkürzung des
 weichenden Miterben gegenüber der nichtbäuerlichen Erbfolge.
@@ -88,13 +94,15 @@ es bleibt eine Lücke, die beim Aufruf zu füllen ist. Wortlaut und Rechtssatz g
 ### Eine Weiterübertragung durch Ehegatten oder Verwandte in gerader Linie kann die Nachtragserbteilung auslösen
 **Art:** Höchstgericht
 
-**Wortlaut:** § 18 Abs 5 AnerbG; § 21 Abs 3 KEHG; § 25 Abs 3 THRG
+**Wortlaut:** § 21 Abs 3 KEHG; § 25 Abs 3 THRG
 
-**Rechtsprechung:** OGH 6 Ob 275/07w, RS0124372 und RS0124373 (ECLI:AT:OGH0002:2008:RS0124372): Der Erwerb durch Ehegatten oder Verwandte in gerader Linie führt
-nicht zur Nachtragserbteilung. Überträgt aber der Angehörige das erworbene Eigentum innerhalb der Frist an einen anderen, kann sie eintreten.
+**Rechtsprechung:** OGH 6 Ob 275/07w, RS0124372 (ECLI:AT:OGH0002:2008:RS0124372): Der Erwerb durch Ehegatten oder einen in gerader Linie verwandten
+Angehörigen des Anerben führt nicht zur Nachtragserbteilung; überträgt der Angehörige das erworbene Eigentum innerhalb der Frist an einen anderen, kann sie
+eintreten.
 
-**Modell:** `anFamilie` gilt nur für den Erwerb durch den Angehörigen selbst. Eine zweite Übertragung durch ihn ist nicht gesondert gerechnet (der Mehrbetrag
-und die Frist sind die des Anerben); das Modell gibt dann zu Unrecht `nein`, wenn der Erwerb ausgenommen ist. Befund für die Nutzer: nicht vollständig.
+**Modell:** Der Wortlaut nennt nur Ehegatte, Elternteil und Kind (THRG § 25 Abs 3; KEHG § 21 Abs 3), nicht die Enkel. Das Modell folgt dem Wortlaut: ein
+Verkauf an ein Enkelkind ergibt `ja`, der Rechtssatz würde dort `nein` sagen. Die zweite Übertragung durch den Angehörigen ist nicht gerechnet (sie ist im
+Wortlaut nicht geregelt, Nicht modelliert).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -108,7 +116,7 @@ open AustrianLawLean.Grundlagen.Fristende (Ende Regel argKalender)
 /-- Der Tag der Volljährigkeit: der 18. Geburtstag (Lesart, siehe Annahmen). -/
 def volljaehrigAm (geburt : Datum) : Datum := geburt.plusJahre 18
 
-/-- Versorgung eines minderjährigen Abkömmlings (THRG § 23 Abs 1, AnerbG § 13 Abs 1): Sie besteht, solange er auf dem Hof aufwächst bzw. dort lebt
+/-- Versorgung eines minderjährigen Abkömmlings (THRG § 23 Abs 1): Sie besteht, solange er auf dem Hof aufwächst bzw. dort lebt
     und Miterbe ist, sich nicht selbst erhalten kann und noch nicht volljährig ist (`stichtag` vor dem Tag der Volljährigkeit). `selbsterhaltend` ist
     eine Wertung: `ja` beendet die Versorgung, `offen` lässt sie offen. -/
 def versorgungW (volljaehrig stichtag : Datum) (aufHofUndMiterbe : Bool) (selbsterhaltend : Wertung) : Wertung :=
@@ -143,7 +151,7 @@ def rechtzeitig (rechnerisch tag : Datum) : Wertung :=
   | none => .offen
   | some e => e.rechtzeitig tag.toTag
 
-/-- Der Mehrbetrag in Cent (THRG § 25 Abs 1, KEHG § 21 Abs 1, AnerbG § 18 Abs 1): um wie viel der erzielbare Erlös den Übernahmswert zuzüglich der
+/-- Der Mehrbetrag in Cent (THRG § 25 Abs 1, KEHG § 21 Abs 1): um wie viel der erzielbare Erlös den Übernahmswert zuzüglich der
     Verbesserungen übersteigt; nie negativ. -/
 def mehrbetrag (erloes uebernahmswert verbesserungen : Int) : Int :=
   max 0 (erloes - (uebernahmswert + verbesserungen))
@@ -167,10 +175,10 @@ def stundungsEnde (rechtskraft : Datum) : Datum := rechtskraft.plusJahre 3
 def stundungZulaessigW (antrag : Wertung) (ende rechtskraft : Datum) : Wertung :=
   if Datum.le ende (stundungsEnde rechtskraft) then antrag else .nein
 
-/-- Werden die Abfindungsansprüche sofort fällig? Ja, wenn der Übernehmer den Hof vor dem Ende der Frist (Lesart: vor dem Tag `frist`) an jemand
+/-- Werden die Abfindungsansprüche sofort fällig? Ja, wenn der Übernehmer den Hof bis einschließlich zum Tag `frist` (Lesart: noch vor Ablauf) an jemand
     anderen als Ehegatten, Elternteil oder Kind überträgt. -/
 def sofortFaellig (uebertragung frist : Datum) (anFamilie : Bool) : Bool :=
-  Datum.lt uebertragung frist && !anFamilie
+  Datum.le uebertragung frist && !anFamilie
 
 
 /-- Vor dem 1. Juni 2019 ist die Fassung der modellierten Paragraphen nicht gelesen (die Änderungen 2015, 2017, 2018 und 2019 betreffen die Höfe
@@ -221,7 +229,8 @@ example : stundungZulaessigW .ja ⟨2029, 3, 2⟩ ⟨2026, 3, 2⟩ = .ja := by d
 example : stundungZulaessigW .ja ⟨2029, 3, 3⟩ ⟨2026, 3, 2⟩ = .nein := by decide
 example : sofortFaellig ⟨2028, 6, 1⟩ ⟨2029, 3, 2⟩ false = true := by decide
 example : sofortFaellig ⟨2028, 6, 1⟩ ⟨2029, 3, 2⟩ true = false := by decide
-example : sofortFaellig ⟨2029, 3, 2⟩ ⟨2029, 3, 2⟩ false = false := by decide
+example : sofortFaellig ⟨2029, 3, 2⟩ ⟨2029, 3, 2⟩ false = true := by decide
+example : sofortFaellig ⟨2029, 3, 3⟩ ⟨2029, 3, 2⟩ false = false := by decide
 example : mitFassung ⟨2019, 5, 31⟩ .ja = .offen := by decide
 example : mitFassung ⟨2019, 6, 1⟩ .ja = .ja := by decide
 
