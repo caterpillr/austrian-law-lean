@@ -2819,6 +2819,7 @@ import AustrianLawLean.Fragen.VerwaltungspraxisWohnung
 import AustrianLawLean.Fragen.Verwaltungsstrafe
 import AustrianLawLean.Fragen.Verwaltungsstrafverfahren
 import AustrianLawLean.Fragen.Verwaltungsverfahren
+import AustrianLawLean.Fragen.Verwaltungsvollstreckung
 import AustrianLawLean.Fragen.Volksanwaltschaft
 import AustrianLawLean.Fragen.VolksanwaltschaftAllaussagen
 import AustrianLawLean.Fragen.Volksbegehren
@@ -3924,6 +3925,7 @@ import AustrianLawLean.KOVG.Verfahren
 import AustrianLawLean.KOVG.Waisenrente
 import AustrianLawLean.KOVG.Witwenrente
 import AustrianLawLean.KOVG.Zusatzrente
+import AustrianLawLean.KraftlG.Aufgebot
 import AustrianLawLean.Krankenanstalten.Anstaltsart
 import AustrianLawLean.Krankenanstalten.Kostenbeitrag
 import AustrianLawLean.Krankenanstalten.Vergleich
@@ -6447,6 +6449,7 @@ import AustrianLawLean.VbVG.Verfolgungsermessen
 import AustrianLawLean.VbVG.Vollstreckung
 import AustrianLawLean.VbVG.Weisungen
 import AustrianLawLean.VbVG.Widerruf
+import AustrianLawLean.VEG.Einziehung
 import AustrianLawLean.VerG.Aufbewahrung
 import AustrianLawLean.VerG.Gruendung
 import AustrianLawLean.VerG.Mitgliedschaft
@@ -6587,6 +6590,7 @@ import AustrianLawLean.VStG.TilgungAnsprueche55
 import AustrianLawLean.VStG.Verjaehrung
 import AustrianLawLean.VStG.VollzugFreiheitsstrafen53
 import AustrianLawLean.VStG.Zustaendigkeit25
+import AustrianLawLean.VVG.Zwangsmittel
 import AustrianLawLean.VwGG.AllgemeineBestimmungen
 import AustrianLawLean.VwGG.AufschiebendeWirkung
 import AustrianLawLean.VwGG.Aufwandersatz

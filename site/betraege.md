@@ -150,6 +150,15 @@ Für Unterhaltsschulden gelten strengere Regeln.
 **Auto zulassen:** Die 65,60 € gelten, bis ein neuer Betrag kundgemacht wird. Damit ist auch das Abmelden bezahlt. Tafeln, Pickerl und Scheckkarte kosten extra, dazu kommen eigene Gebühren.
 Bei Ausweisen zählt das Alter am Tag des Antrags. Einige Länder verlangen zum ORF-Beitrag zusätzlich eine Landesabgabe ([Modell](AustrianLawLean/LandesAbg/Sonderabgaben.lean)).
 
+## Zwang durch Behörden
+
+| Wofür | 2026 | 2027 | Quelle und Modell |
+|---|---|---|---|
+| Zwangsgeld, damit Sie eine Pflicht erfüllen, die nur Sie selbst erfüllen können (etwas dulden, unterlassen oder selbst tun): je Fall höchstens (Haft stattdessen höchstens vier Wochen), wenn die Verwaltungsvorschriften nichts anderes bestimmen | 2 000 € | unverändert | [§ 5 VVG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40242646/NOR40242646.html) · [Modell](AustrianLawLean/VVG/Zwangsmittel.lean) |
+
+Bis Ende 2021 lag die Grenze für das Zwangsgeld bei 726 €. Die Erhöhung wurde erst am 28. Februar 2022 kundgemacht, obwohl sie ab
+1. Jänner 2022 gelten soll.
+
 ## Welche Beträge sich von selbst ändern
 
 * **Mit der Aufwertungszahl** (BGBl. II 386/2026, 1,046): Höchstbeitragsgrundlage (2027 mit 5 € Zuschlag), Rezeptgebühr, Service-Entgelt, Selbstversicherungsbeitrag und die Einkommensgrenze beim Angehörigenbonus.

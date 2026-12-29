@@ -40,6 +40,8 @@ import AustrianLawLean.SbgLBG.Grab
 import AustrianLawLean.SanG.Berufsberechtigung
 import AustrianLawLean.VbgBestG.Gebuehren
 import AustrianLawLean.HG.Pruefungen
+import AustrianLawLean.KraftlG.Aufgebot
+import AustrianLawLean.VEG.Einziehung
 import AustrianLawLean.VwGVG.Beschwerde
 import AustrianLawLean.BgldSHG.Verfahren
 import AustrianLawLean.BUAG.Todesfall
@@ -379,6 +381,8 @@ inductive Zeile
   | ioEroeffnung
   | ioZahlungsplan
   | ioRekurs
+  | kraftlosAnmeldung
+  | einziehungErsatz
   | onlineKauf
   | ruecktrittUmstaende
   | kreditRuecktritt
@@ -565,6 +569,8 @@ def Dauer.zahl : Dauer → Nat
 
 /-- Die Dauer der Zeile (bei zwei Fristen die erste). -/
 def dauer : Zeile → Dauer
+  | .kraftlosAnmeldung => .monate 6
+  | .einziehungErsatz => .jahre 30
   | .ktnPflegekindAntrag => .tage 8
   | .ktnFerienlagerAnzeige => .wochen 8
   | .bescheidbeschwerde => .wochen 4
@@ -868,6 +874,7 @@ def Zusatz.hoechst : Zusatz → Option Dauer
 /-- Womit die Frist beginnt. -/
 inductive Beginn
   | verlangenBehoerde
+  | aufgebotsEdikt
   | vollstaendigeAnzeigeCamping
   | novelle2022Camping
   | endeLeistungKasse
@@ -1074,6 +1081,8 @@ inductive Beginn
   deriving DecidableEq, Repr
 
 def beginn : Zeile → Beginn
+  | .kraftlosAnmeldung => .aufgebotsEdikt
+  | .einziehungErsatz => .rechtskraft
   | .ktnPflegekindAntrag => .uebernahmeKind
   | .ktnFerienlagerAnzeige => .rueckwaertsBetriebsbeginn
   | .campVerzeichnisSbg => .verlangenBehoerde
@@ -1341,6 +1350,8 @@ inductive Frei
   deriving DecidableEq, Repr
 
 def frei : Zeile → Frei
+  | .kraftlosAnmeldung => .ohneHeiligabend
+  | .einziehungErsatz => .offen
   | .rhpgVerjaehrung | .musterErneuern | .halblAnmelden | .orghAufrechnung => .offen
   | .ktnPflegekindAntrag | .ktnFerienlagerAnzeige
   | .landesBewerbung | .ooeWasserAusnahme | .landesKuendigung | .vbgKuendigung | .vbgDiskriminierung | .bgldKatastrophe | .vbgKatastrophe
@@ -1757,6 +1768,15 @@ theorem dauer_passt_verwaltung :
     EStG.Veranlagung.antragRechtzeitig 2027 ((dauer .arbeitnehmerveranlagung).ab ⟨2027, 12, 31⟩).jahr = true ∧
     EStG.Veranlagung.antragRechtzeitig 2027 (((dauer .arbeitnehmerveranlagung).ab ⟨2027, 12, 31⟩).jahr + 1) = false := by
   decide +kernel
+
+/-- Aufgebot einer sonstigen Urkunde mit sechs Monaten im Edikt ab dem 15. März 2026 und Ersatz nach § 13 VEG, Rechtskraft am
+    10. März 2026. -/
+theorem dauer_passt_hinterlegung :
+    KraftlG.Aufgebot.anmeldungFristgerecht .sonstige 6 ⟨2026, 3, 15⟩ ((dauer .kraftlosAnmeldung).ab ⟨2026, 3, 15⟩) = .ja ∧
+    KraftlG.Aufgebot.anmeldungFristgerecht .sonstige 6 ⟨2026, 3, 15⟩ ⟨2026, 9, 16⟩ = .nein ∧
+    VEG.Einziehung.anspruchVerjaehrt ⟨2026, 3, 10⟩ ⟨2026, 3, 10⟩ ⟨2056, 3, 9⟩ = .nein ∧
+    VEG.Einziehung.anspruchVerjaehrt ⟨2026, 3, 10⟩ ⟨2026, 3, 10⟩ ((dauer .einziehungErsatz).ab ⟨2026, 3, 10⟩) = .offen ∧
+    VEG.Einziehung.anspruchVerjaehrt ⟨2026, 3, 10⟩ ⟨2026, 3, 10⟩ ⟨2056, 3, 11⟩ = .ja := by decide +kernel
 
 /-- Zivilprozess, Zustellung am Montag, 11. Jänner 2027. -/
 theorem dauer_passt_gericht :
@@ -2638,6 +2658,14 @@ theorem frei_passt_buag :
     BUAG.UeberbrueckungsAbgeltung.antragFristWertung ⟨2025, 12, 24⟩ ⟨2026, 12, 28⟩ false = some .nein ∧
     (frei .buagAbgeltung).nachHeiligabend = some (tagNr 2026 12 24) ∧
     (frei .buagUeberbrueckung).nachHeiligabend = none := by decide +kernel
+
+/-- Aufgebot: Endet die Frist rechnerisch am 24. Dezember 2026, bleibt er der letzte Tag. Beim Ersatz nach § 13 VEG legt die Zeile
+    keine Verschiebung fest. -/
+theorem frei_passt_hinterlegung :
+    KraftlG.Aufgebot.anmeldungFristgerecht .sonstige 6 ⟨2026, 6, 24⟩ ⟨2026, 12, 24⟩ = .ja ∧
+    KraftlG.Aufgebot.anmeldungFristgerecht .sonstige 6 ⟨2026, 6, 24⟩ ⟨2026, 12, 28⟩ = .nein ∧
+    (frei .kraftlosAnmeldung).nachHeiligabend = some (tagNr 2026 12 24) ∧
+    (frei .einziehungErsatz).nachHeiligabend = none := by decide +kernel
 
 /-- Straßenrecht (§ 18 Abs 1 Oö, § 16 Abs 2 Sbg, § 11a Abs 4 NÖ, § 73 Abs 1 Tir): Am Ende der Dauer ist die Handlung rechtzeitig
     bzw. die Behörde noch nicht zuständig, am Tag danach nicht mehr. Die Dauer von zwei Jahren in Tirol hat zusätzlich die Grenze von

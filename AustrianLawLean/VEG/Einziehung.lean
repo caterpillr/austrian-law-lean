@@ -41,8 +41,12 @@ Zitate aus dem Wortlaut der geltenden Fassung:
 
 ## Rechtsprechung
 
-Der Nachtabruf suchte nach dem Gesetzestitel bei Vwgh, Lvwg und Vfgh und fand keinen Rechtssatz zu diesem Gesetz. Justiz ist
-nicht abgefragt, obwohl das Verfahren nach § 1 Abs 1 außer Streitsachen läuft. Das Modell bildet keinen Rechtssatz ab.
+Abgefragt am 29. Dezember 2026: nach dem Titel bei VwGH, LVwG und VfGH (kein Rechtssatz zu diesem Gesetz) und bei der Justiz nach
+den Wörtern ‚Verwahrungs- und Einziehungsgesetz‘ (sieben Entscheidungen) sowie nach den Normen ‚VEG § 7‘ (kein Treffer) und
+‚VerwEinzG § 11‘ (ein Rechtssatz aus 9 Ob 36/13d). Die anderen Paragraphen sind nicht nach der Norm abgefragt. In den gelesenen
+Stellen entscheidet keine die Fristen, die Wertgrenze oder das Edikt. OGH 24. Juli 2013, 9 Ob 36/13d, OGH 12. Jänner 2012,
+6 Ob 1/12h, und OGH 19. Oktober 2011, 4 Ob 119/11w, wenden die Übergangsregel des § 18 Abs 2 an, wie sie oben steht. Das Modell
+bildet keinen Rechtssatz ab.
 
 ## Lesarten
 

@@ -40,21 +40,26 @@ Zitate (Wortlaut der geltenden Fassung):
 ## Geltungsbeginn
 
 * Die Fassung vom 5. Jänner 2008 bis 31. Dezember 2021 (`NOR40095510`) setzt 726 Euro je Fall und vier Wochen Haft; das Modell
-  rechnet sie für Tage in diesem Zeitraum. Der Höchstbetrag von 2 000 Euro gilt ab 1. Jänner 2022 (§ 5 Abs 3, BGBl. I Nr. 14/2022),
-  ebenso die Gesamtdauer der Haft von einem Jahr (§ 5 Abs 1). Für Tage vor dem 5. Jänner 2008 nennt das Modell keinen Betrag (`none`);
-  die dortige Fassung ist nicht gelesen. Die Kopfdaten einer weiteren Fassung im RIS (1. 1. 2022 bis 31. 12. 2021) widersprechen sich;
-  sie wird nicht verwendet.
-* **Anfang 2022:** Die oben genannte weitere Fassung (ihre Kopfdaten: 1. Jänner 2022 bis 31. Dezember 2021) ist durch BGBl. I
-  Nr. 14/2022 überholt, das sein Inkrafttreten mit 1. Jänner 2022 anordnet. Dessen Kundmachungstag ist nicht geprüft. Weil eine
-  rückwirkend angeordnete Haft fraglich ist, gibt `haftAlsZwangsmittelVorgesehen` vom 1. Jänner bis 31. März 2022 `offen`
-  (vorsichtige Lesart).
+  rechnet sie für Tage in diesem Zeitraum. Der Höchstbetrag von 2 000 Euro und die Gesamtdauer der Haft von einem Jahr (§ 5 Abs 1)
+  treten nach § 13 Abs 8 (BGBl. I Nr. 14/2022) mit 1. Jänner 2022 in Kraft. Für Tage vor dem 5. Jänner 2008 nennt das Modell keinen
+  Betrag (`none`); die dortige Fassung ist nicht gelesen.
+* **Anfang 2022:** Der VfGH hat die Haft in § 5 Abs 1 und 3 mit Ablauf des 31. Dezember 2021 aufgehoben (G 164/2020, kundgemacht
+  am 16. November 2020, BGBl. I Nr. 118/2020). Die so entstandene Fassung (`NOR40227355`) kennt keine Haft und 726 Euro. BGBl. I
+  Nr. 14/2022 ist erst am 28. Februar 2022 kundgemacht worden und tritt rückwirkend mit 1. Jänner 2022 in Kraft. Vom 1. Jänner bis
+  28. Februar 2022 nennt das Modell deshalb keinen Höchstbetrag (`none`; nur über 2 000 Euro `nein`, weil beide Fassungen das
+  ausschließen), und die Haft ist `offen`.
 * Der Zeitpunkt, zu dem ein Zwangsmittel angedroht wurde, bestimmt die anwendbare Fassung. Das Modell nimmt den Tag der Androhung als
   Stichtag (`Datum`-Argument), nicht den Tag des Bescheides.
 
 ## Rechtsprechung
 
-Titelsuche „VVG“ bei VwGH, LVwG, VfGH und OGH am 29. Dezember 2026; gelesen sind nur die neuesten Rechtssätze zu §§ 4, 5, 10 und 11.
-Keiner davon entscheidet den Höchstbetrag, die Haftfristen oder § 5 Abs 4. Das Modell bildet keinen Rechtssatz ab.
+Abgefragt am 29. Dezember 2026: Titelsuche ‚VVG‘ bei VwGH, LVwG, VfGH und OGH (gelesen nur die neuesten Rechtssätze zu §§ 4, 5,
+10 und 11); nach der Norm beim VwGH §§ 5 und 11 (271 und 187 Treffer, nur die erste Trefferseite durchgesehen, nicht gelesen) und
+§ 10a (kein Treffer), beim VfGH §§ 5, 10a und 11. Zum geltenden Höchstbetrag, zu den Haftfristen und zu § 5 Abs 4 ist damit keine
+Entscheidung gelesen; das Modell bildet keinen Rechtssatz ab.
+
+* VfGH 7. Oktober 2020, G 164/2020 (ECLI:AT:VFGH:2020:G164.2020): hebt die Haft in § 5 Abs 1 und 3 (und § 6 Abs 2) mit Ablauf
+  des 31. Dezember 2021 auf (siehe „Geltungsbeginn“).
 
 ## Lesarten
 
@@ -78,10 +83,10 @@ Keiner davon entscheidet den Höchstbetrag, die Haftfristen oder § 5 Abs 4. Das
 
 ## Befunde
 
-* **Zwei Höchstbeträge.** 726 Euro vom 5. Jänner 2008 bis 31. Dezember 2021, 2 000 Euro ab 1. Jänner 2022
-  (`zwangsgeldHoechstCent`); für frühere Tage `none`.
-* **Haft.** Beide Fassungen nennen die Haft, für eine Duldung, eine Unterlassung oder eine unvertretbare Handlung
-  (`haftAlsZwangsmittelVorgesehen`), höchstens vier Wochen je Fall, seit 2022 soweit in den Verwaltungsvorschriften nicht anderes
+* **Zwei Höchstbeträge.** 726 Euro vom 5. Jänner 2008 bis 31. Dezember 2021, 2 000 Euro nach dem Text ab 1. Jänner 2022
+  (`zwangsgeldHoechstCent`); für Jänner und Februar 2022 und für Tage vor 2008 `none`.
+* **Haft.** Die Fassungen von 2008 bis 2021 und ab 2022 nennen die Haft, für eine Duldung, eine Unterlassung oder eine unvertretbare Handlung
+  (`haftAlsZwangsmittelVorgesehen`; Jänner und Februar 2022 `offen`), höchstens vier Wochen je Fall, seit 2022 soweit in den Verwaltungsvorschriften nicht anderes
   bestimmt ist.
 * **Verhältnismäßigkeit seit 2022.** Seit 2022 verlangt § 5 Abs 3 sie ausdrücklich für die Haft; die Fassung davor enthält den Satz
   nicht (`haftAngedrohtZulaessig`). Eine Haft über vier Monate ist nach § 10a Abs 4 zu prüfen, außer eine Beschwerde ist schon
@@ -123,20 +128,28 @@ def fassungAb2022 : Datum := ⟨2022, 1, 1⟩
 /-- Der Tag, ab dem die Fassung mit Haft und 726 Euro gilt (`NOR40095510`, 5. Jänner 2008). -/
 def fassungAb2008 : Datum := ⟨2008, 1, 5⟩
 
+/-- Die Zeit, in der BGBl. I Nr. 14/2022 schon gelten soll, aber noch nicht kundgemacht war: 1. Jänner bis 28. Februar 2022
+    (Kundmachungstag). -/
+def vorKundmachung2022 (tag : Datum) : Bool :=
+  Datum.le fassungAb2022 tag && Datum.le tag ⟨2022, 2, 28⟩
+
 /-- § 5 Abs 3 Satz 1: der Höchstbetrag eines Zwangsgeldes je Fall in Cent. Stichtag ist der Tag der Androhung: ab 1. Jänner 2022
-    200 000 Cent, vom 5. Jänner 2008 bis 31. Dezember 2021 72 600 Cent (`NOR40095510`), für frühere Tage `none`. -/
+    200 000 Cent, vom 5. Jänner 2008 bis 31. Dezember 2021 72 600 Cent (`NOR40095510`), für frühere Tage `none`. Von 1. Jänner bis
+    28. Februar 2022 `none`: Die Erhöhung wurde erst am 28. Februar kundgemacht. -/
 def zwangsgeldHoechstCent (stichtag : Datum) : Option Nat :=
-  if Datum.le fassungAb2022 stichtag then some 200000
+  if vorKundmachung2022 stichtag then none
+  else if Datum.le fassungAb2022 stichtag then some 200000
   else if Datum.le fassungAb2008 stichtag && Datum.le stichtag ⟨2021, 12, 31⟩ then some 72600
   else none
 
 /-- § 5 Abs 3 Satz 1 mit Vorbehalt: Ist ein Betrag `betrag` (Cent) zulässig, wenn `anderesBestimmt` die Verwaltungsvorschrift
     bezeichnet (`anderesBestimmt = ja`: ein anderer Höchstbetrag gilt, Ergebnis `offen`) und ohne solche Vorschrift (`nein`) die
     Obergrenze gilt? Bis zur Obergrenze `offen` (notwendige Bedingung: § 2 Abs 1, § 5 Abs 2 bleiben), darüber `nein`. Für Tage ohne
-    bekannten Betrag `offen`. -/
+    bekannten Betrag `offen`; von 1. Jänner bis 28. Februar 2022 über 2 000 Euro `nein`, weil beide Fassungen das ausschließen. -/
 def zwangsgeldBetragZulaessig (tag : Datum) (betrag : Nat) (anderesBestimmt : Wertung) : Wertung :=
   match zwangsgeldHoechstCent tag with
-  | none => .offen
+  | none =>
+    if vorKundmachung2022 tag && anderesBestimmt = .nein && decide (200000 < betrag) then .nein else .offen
   | some hoechst =>
     match anderesBestimmt with
     | .nein => if betrag ≤ hoechst then .offen else .nein
@@ -152,13 +165,13 @@ inductive Verpflichtungsart where
   deriving DecidableEq, Repr
 
 /-- § 5 Abs 1: Ist die Haft für diese Verpflichtung als Zwangsmittel vorgesehen? Ab 5. Jänner 2008 `ja` für Duldung, Unterlassung und
-    unvertretbare Handlung, sonst `nein`; davor `offen` (nicht gelesen). Vom 1. Jänner bis 31. März 2022 statt `ja` `offen`
+    unvertretbare Handlung, sonst `nein`; davor `offen` (nicht gelesen). Vom 1. Jänner bis 28. Februar 2022 statt `ja` `offen`
     (Rückwirkung, siehe Kopf). `ja` heißt nicht, dass die Haft im Einzelfall zulässig ist. -/
 def haftAlsZwangsmittelVorgesehen (stichtag : Datum) (art : Verpflichtungsart) : Wertung :=
   if Datum.le fassungAb2008 stichtag then
     match art with
     | .duldung | .unterlassung | .unvertretbareHandlung =>
-      if Datum.le fassungAb2022 stichtag && Datum.le stichtag ⟨2022, 3, 31⟩ then .offen else .ja
+      if vorKundmachung2022 stichtag then .offen else .ja
     | .vertretbareHandlung | .geldleistung => .nein
   else .offen
 
@@ -247,11 +260,12 @@ def finanzierungskostenJedenfallsAngemessen (basis : Int) (zins : Nat) : Wertung
   if (zins : Int) ≤ basis + 200 then .ja else .offen
 
 /-- § 10a Abs 3: Ist die Entscheidung des Verwaltungsgerichts am Tag `tag` rechtzeitig (eine Woche ab `eingang`, § 33 Abs 2 AVG über
-    § 10 Abs 1, Lesart)? `offen`, wenn die Anhaltung vorher geendet hat, wenn § 10a noch nicht galt (Eingang vor 2022), und nach Ablauf
+    § 10 Abs 1, Lesart)? `offen`, wenn die Anhaltung vorher geendet hat, wenn § 10a noch nicht kundgemacht war (Eingang vor dem
+    1. März 2022), und nach Ablauf
     der Woche, wenn ein Mängelauftrag die Frist gehemmt hat (Abs 3 Satz 2; die Dauer der Hemmung ist nicht gerechnet). -/
 def entscheidungRechtzeitig (eingang tag : Datum) (anhaltungEndeVorher maengelauftrag : Bool) : Wertung :=
   let w := Fristende.rechtzeitigMitOderOhneVerschiebung (eingang.plusTage 7) tag
-  if Datum.lt eingang fassungAb2022 || anhaltungEndeVorher then .offen
+  if Datum.lt eingang fassungAb2022 || vorKundmachung2022 eingang || anhaltungEndeVorher then .offen
   else if maengelauftrag && w = .nein then .offen else w
 
 /-! ## Beispiele und Sätze -/
@@ -259,9 +273,16 @@ def entscheidungRechtzeitig (eingang tag : Datum) (anhaltungEndeVorher maengelau
 /-- § 5 Abs 3: Am 31. Dezember 2021 galten 726 Euro, vor dem 5. Jänner 2008 nennt das Modell keinen Betrag. -/
 theorem zwangsgeld_vor_2022 : zwangsgeldHoechstCent ⟨2021, 12, 31⟩ = some 72600 ∧ zwangsgeldHoechstCent ⟨2008, 1, 4⟩ = none := by decide
 
-/-- Am letzten Tag vor dem Stichtag 726 Euro, am ersten 2 000 Euro. -/
+/-- Am 31. Dezember 2021 726 Euro, bis zur Kundmachung am 28. Februar 2022 kein Betrag, ab 1. März 2 000 Euro. -/
 theorem zwangsgeld_grenze_2022 :
-    zwangsgeldHoechstCent ⟨2021, 12, 31⟩ = some 72600 ∧ zwangsgeldHoechstCent ⟨2022, 1, 1⟩ = some 200000 := by decide
+    zwangsgeldHoechstCent ⟨2021, 12, 31⟩ = some 72600 ∧ zwangsgeldHoechstCent ⟨2022, 1, 1⟩ = none ∧
+    zwangsgeldHoechstCent ⟨2022, 2, 28⟩ = none ∧ zwangsgeldHoechstCent ⟨2022, 3, 1⟩ = some 200000 := by decide
+
+/-- Vor der Kundmachung: 1 000 Euro sind `offen`, 2 000,01 Euro `nein`. -/
+theorem zwangsgeld_vor_kundmachung :
+    zwangsgeldBetragZulaessig ⟨2022, 1, 15⟩ 100000 .nein = .offen ∧
+    zwangsgeldBetragZulaessig ⟨2022, 1, 15⟩ 200001 .nein = .nein ∧
+    zwangsgeldBetragZulaessig ⟨2022, 1, 15⟩ 200001 .offen = .offen := by decide
 
 /-- Nicht-Leerheit: 2 000 Euro je Fall sind ab 1. Jänner 2022 nicht ausgeschlossen (`offen`), 2 000,01 Euro `nein`. -/
 theorem zwangsgeld_betrag_grenze :
@@ -282,9 +303,10 @@ theorem haft_grenze_2008 :
     haftAlsZwangsmittelVorgesehen ⟨2008, 1, 5⟩ .unterlassung = .ja ∧
     haftAlsZwangsmittelVorgesehen ⟨2026, 3, 1⟩ .vertretbareHandlung = .nein ∧
     haftAlsZwangsmittelVorgesehen ⟨2022, 1, 15⟩ .unterlassung = .offen ∧
-    haftAlsZwangsmittelVorgesehen ⟨2022, 4, 1⟩ .unterlassung = .ja := by decide
+    haftAlsZwangsmittelVorgesehen ⟨2022, 2, 28⟩ .unterlassung = .offen ∧
+    haftAlsZwangsmittelVorgesehen ⟨2022, 3, 1⟩ .unterlassung = .ja := by decide
 
-/-- Vier Wochen: Ende am 29. Tag `nein`, am 28. Tag nicht ausgeschlossen; bestimmt eine Verwaltungsvorschrift anderes, `offen`. -/
+/-- Vier Wochen ab 1. März 2026: ein Ende am 29. März (28 Tage nach dem Beginn) ist nicht ausgeschlossen, am 30. März `nein`; bestimmt eine Verwaltungsvorschrift anderes, `offen`. -/
 theorem haft_vier_wochen_grenze :
     haftDauerZulaessig ⟨2026, 3, 1⟩ ⟨2026, 3, 29⟩ .nein = .offen ∧ haftDauerZulaessig ⟨2026, 3, 1⟩ ⟨2026, 3, 30⟩ .nein = .nein ∧
     haftDauerZulaessig ⟨2026, 3, 1⟩ ⟨2026, 3, 30⟩ .ja = .offen ∧

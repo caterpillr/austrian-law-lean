@@ -46,17 +46,17 @@ theorem frage_zwei_teile : einziehungsfristJahre (wertGesamt [500000, 500000]) =
 /-! ## Aufgebot und Kraftloserklärung -/
 
 open AustrianLawLean.KraftlG.Aufgebot in
-/-- **Frage:** Ich halte ein auf den Inhaber lautendes Wertpapier, das aufgeboten ist; die erste Kundmachung im Anzeiger war am
+/-- **Frage:** Ich halte ein auf den Inhaber lautendes Wertpapier, das aufgeboten ist; das Edikt nennt ein Jahr, die erste Kundmachung im Anzeiger war am
     16. März 2026. Kann ich mich am 16. März 2027 noch rechtzeitig melden?
     **Antwort:** Ja, die Aufgebotsfrist beträgt ein Jahr (§ 7 Z 1 KraftlG) und läuft bei diesen Urkunden ab der ersten Kundmachung im
     Anzeiger (§ 8). Der 16. März 2027 ist kein freier Tag. -/
-theorem frage_aufgebot_anmeldung : anmeldungFristgerecht .inhaberpapier ⟨2026, 3, 16⟩ ⟨2027, 3, 16⟩ = .ja := by decide +kernel
+theorem frage_aufgebot_anmeldung : anmeldungFristgerecht .inhaberpapier 12 ⟨2026, 3, 16⟩ ⟨2027, 3, 16⟩ = .ja := by decide +kernel
 
 open AustrianLawLean.KraftlG.Aufgebot in
-/-- **Frage:** Das Aufgebot einer sonstigen Urkunde begann am 15. März 2026. Darf das Gericht die Urkunde am 15. September 2026 schon für
+/-- **Frage:** Das Aufgebot einer sonstigen Urkunde begann am 15. März 2026, das Edikt nennt sechs Monate. Darf das Gericht die Urkunde am 15. September 2026 schon für
     kraftlos erklären?
     **Antwort:** Nein, die Frist von sechs Monaten (§ 7 Z 3 KraftlG) läuft an diesem Tag noch; der Beschluss setzt den fruchtlosen Ablauf voraus (§ 12 Abs 2). -/
-theorem frage_kraftlos_zu_frueh : kraftloserklaerungFristAbgelaufen .sonstige ⟨2026, 3, 15⟩ ⟨2026, 9, 15⟩ = .nein := by decide
+theorem frage_kraftlos_zu_frueh : kraftloserklaerungFristAbgelaufen .sonstige 6 ⟨2026, 3, 15⟩ ⟨2026, 9, 15⟩ = .nein := by decide
 
 open AustrianLawLean.KraftlG.Aufgebot in
 /-- **Frage:** Der Anzeiger soll am 1. Juni 2026 noch eine Verlustanzeige bringen, die im März 2026 begonnen hat. Ist das noch zulässig?

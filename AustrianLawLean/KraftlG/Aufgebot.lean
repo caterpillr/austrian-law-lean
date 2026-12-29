@@ -46,10 +46,34 @@ Zitate (Wortlaut der geltenden Fassung):
 
 ## Rechtsprechung
 
-Die Abfrage des Nachtabrufs war fehlerhaft: Sie fragte unter der Abkürzung „KWG 1979“ (Kreditwesengesetz) und liefert damit
-Treffer, die nicht zu diesem Gesetz gehören. Sie wird hier nicht verwendet. Eine Abfrage unter dem richtigen Titel steht aus
-(`judikatur "Kraftloserklärungsgesetz" --gericht Justiz`); bis dahin ist die Rechtsprechung `nicht abgefragt`, und das Modell bildet
-keinen Rechtssatz ab.
+Abgefragt am 29. Dezember 2026 bei der Justiz: nach der Norm (in den Entscheidungen ‚KEG‘) §§ 7, 9, 10 und 12 (3, 3, 1 und 3
+Rechtssätze; §§ 8 und 14 ohne Treffer) und nach den Wörtern ‚Kraftloserklärungsgesetz‘ und ‚Aufgebotsfrist‘ (18 und 15 Treffer).
+Gelesen sind von den Wörtertreffern die neueren Entscheidungen, nicht alle; die §§ 11 und 13 sind nicht nach der Norm abgefragt.
+Die ECLI der Entscheidungen steht nicht im gelesenen Seitentext.
+
+* OGH 8. April 1992, 2 Ob 515/92: Die im Edikt bestimmte Aufgebotsfrist ist eine gerichtliche Entscheidung, die mit Rekurs
+  anzufechten ist und in Rechtskraft erwächst; sie wird nicht nachträglich auf Antrag geändert.
+* OGH 27. Februar 1992, 6 Ob 506/92: Der Verpflichtete als Antragsteller ist durch eine zu kurze Frist nicht beschwert, weil das
+  Gericht bei der Kraftloserklärung an eine zu kurze Frist des Edikts nicht gebunden wäre.
+* OGH 26. August 2004, 6 Ob 130/04t: Eine zu kurze Frist beseitigt die Rechtskraft der Kraftloserklärung nicht; für einen
+  Effektenkassa-Bon, der kein Lagerschein ist, war die Frist von zwei Monaten zu kurz.
+* OLG Innsbruck 10. Juni 2025, 3 R 28/25d (ECLI:AT:OLG0819:2025:00300R00028.25D.0610.000): Für ein Sparbuch, dessen Inhaber
+  identifiziert ist, gilt die Frist des § 7 Z 3, nicht die der Z 1.
+* OGH 17. Oktober 2002, 8 Ob 206/02f: Kraftlos erklärt werden können nur abhanden gekommene Urkunden, nicht solche in fremden,
+  aber bekannten Händen.
+
+## Spannungen
+
+### Die Aufgebotsfrist steht im Gesetz, gebunden ist man an die des Edikts
+**Art:** Gerichte
+
+**Wortlaut:** § 7: „Die Aufgebotsfrist beträgt: 1. für Urkunden, die auf den Inhaber lauten“ (`NOR12025225`)
+
+**Rechtsprechung:** OGH 2 Ob 515/92 (Frist des Edikts rechtskräftig), 6 Ob 506/92 (Gericht an eine zu kurze Frist nicht gebunden),
+6 Ob 130/04t (Kraftloserklärung nach zu kurzer Frist bleibt rechtskräftig).
+
+**Modell:** Die Frist des Edikts ist eine Eingabe (`ediktMonate`). Weicht sie von § 7 ab, ist das Ergebnis zwischen beiden Enden
+`offen` (`anmeldung_edikt_abweichend`).
 
 ## Lesarten
 
@@ -104,7 +128,8 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.AVG.Fristen (Tag)
 
 /-- Die Urkundenarten des § 7 (Aufgebotsfrist). Die Zuordnung zur Nummer 1 (auf den Inhaber lautend, Blankoindossament, Zins- oder
-    Rentenscheine) ist eine Eingabe, das Modell prüft die Form nicht. -/
+    Rentenscheine) ist eine Eingabe, das Modell prüft die Form nicht. Ein Sparbuch mit identifiziertem Inhaber gehört nach OLG
+    Innsbruck 3 R 28/25d zu Nummer 3. -/
 inductive Urkundenart where
   | inhaberpapier
   | lagerschein
@@ -126,30 +151,37 @@ def lagerFristBeginn (edikt lagerEnde : Datum) : Datum :=
 def geltungAb2005 (stichtag : Datum) : Bool :=
   Datum.le ⟨2005, 1, 1⟩ stichtag
 
-/-- § 7 in Verbindung mit § 8: der rechnerische letzte Tag der Aufgebotsfrist (Monatsrechnung ab dem Beginn). -/
-def aufgebotsfristRechnerisch (u : Urkundenart) (beginn : Datum) : Datum :=
-  beginn.plusMonate (aufgebotsfristMonate u)
+/-- § 8: der rechnerische letzte Tag einer Aufgebotsfrist von `monate` Monaten (Monatsrechnung ab dem Beginn). -/
+def aufgebotsfristRechnerisch (monate : Nat) (beginn : Datum) : Datum :=
+  beginn.plusMonate monate
 
 /-- § 7 mit § 1 Abs 2 KraftlG, § 23 Abs 1 AußStrG und §§ 125, 126 ZPO: der letzte Tag der Aufgebotsfrist ab dem Tag `ab`, ohne die
     Unterbrechung von 2020. -/
-def aufgebotsfristEndeTag (u : Urkundenart) (ab : Tag) : Tag :=
-  AustrianLawLean.AussStrG.Fristen.verschoben Fristende.argKalender (aufgebotsfristRechnerisch u (Datum.ofTag ab)).toTag
+def aufgebotsfristEndeTag (monate : Nat) (ab : Tag) : Tag :=
+  AustrianLawLean.AussStrG.Fristen.verschoben Fristende.argKalender (aufgebotsfristRechnerisch monate (Datum.ofTag ab)).toTag
 
-/-- Das Ende der Aufgebotsfrist: ohne Unterbrechung ein Tag. Unterbrach § 1 Abs 1 1. COVID-19-JuBG die Frist, liegt es zwischen dem
-    alten und dem ab 1. Mai 2020 neu gerechneten Tag (Lesart, siehe Kopf). -/
-def aufgebotsfristEnde (u : Urkundenart) (beginn : Datum) : Fristende.Ende :=
-  Fristende.Ende.aus (aufgebotsfristEndeTag u beginn.toTag)
-    (Grundlagen.GerichtsfristFruehjahr2020.letzterTag (aufgebotsfristEndeTag u) beginn.toTag)
+/-- Das Ende einer Frist von `monate` Monaten: ohne Unterbrechung ein Tag. Unterbrach § 1 Abs 1 1. COVID-19-JuBG die Frist, liegt es
+    zwischen dem alten und dem ab 1. Mai 2020 neu gerechneten Tag (Lesart, siehe Kopf). -/
+def fristEndeMonate (monate : Nat) (beginn : Datum) : Fristende.Ende :=
+  Fristende.Ende.aus (aufgebotsfristEndeTag monate beginn.toTag)
+    (Grundlagen.GerichtsfristFruehjahr2020.letzterTag (aufgebotsfristEndeTag monate) beginn.toTag)
+
+/-- Das Ende der Aufgebotsfrist aus der gesetzlichen Frist (§ 7) und der im Edikt bestimmten (`ediktMonate`, § 5 Abs 2 Z 3). Stimmen sie
+    überein, ist es das Ende nach § 7; sonst liegt es zwischen beiden (Spannung im Kopf: OGH 2 Ob 515/92 gegen 6 Ob 506/92). -/
+def aufgebotsfristEnde (u : Urkundenart) (ediktMonate : Nat) (beginn : Datum) : Fristende.Ende :=
+  let g := fristEndeMonate (aufgebotsfristMonate u) beginn
+  let e := fristEndeMonate ediktMonate beginn
+  Fristende.Ende.aus (min g.frueh e.frueh) (max g.spaet e.spaet)
 
 /-- § 10 Abs 2: Rechtzeitigkeit einer Anmeldung Dritter am Tag `tag`. Vor 2005 `offen`. Die Folge der Versäumnis (Prüfung bis zum
     Beschluss, keine Wiedereinsetzung) ist hier nicht modelliert. -/
-def anmeldungFristgerecht (u : Urkundenart) (beginn tag : Datum) : Wertung :=
-  if geltungAb2005 beginn then (aufgebotsfristEnde u beginn).rechtzeitig tag.toTag else .offen
+def anmeldungFristgerecht (u : Urkundenart) (ediktMonate : Nat) (beginn tag : Datum) : Wertung :=
+  if geltungAb2005 beginn then (aufgebotsfristEnde u ediktMonate beginn).rechtzeitig tag.toTag else .offen
 
 /-- § 12 Abs 2 (fruchtloser Ablauf), nur die Frist: ob die Aufgebotsfrist am Tag `tag` abgelaufen ist; Klage und Einstellung (§ 10,
     § 11 Abs 2, § 12 Abs 1) sind nicht berücksichtigt. Vor 2005 `offen`. -/
-def kraftloserklaerungFristAbgelaufen (u : Urkundenart) (beginn tag : Datum) : Wertung :=
-  if geltungAb2005 beginn then Wertung.nicht ((aufgebotsfristEnde u beginn).rechtzeitig tag.toTag) else .offen
+def kraftloserklaerungFristAbgelaufen (u : Urkundenart) (ediktMonate : Nat) (beginn tag : Datum) : Wertung :=
+  if geltungAb2005 beginn then Wertung.nicht ((aufgebotsfristEnde u ediktMonate beginn).rechtzeitig tag.toTag) else .offen
 
 /-- § 9 Abs 2: Die Zahlungssperre wirkt nach Ablauf des Tages `kenntnis` (Lesart: ab dem folgenden Tag). `kenntnis` ist der früheste
     Tag, an dem dem Verpflichteten das Edikt zugestellt oder durch den Anzeiger bekanntgeworden ist oder bei gehöriger Sorgfalt
@@ -193,7 +225,7 @@ def kraftloserklaerbar : Urkundengattung → Wertung
   | .sonstige => .offen
 
 /-- § 1 Abs 1: Die Urkunde muss abhanden gekommen oder vernichtet sein (notwendige Bedingung, Eingabe `verloren`), und die Gattung
-    darf nicht ausgeschlossen sein. Beide Bedingungen müssen erfüllt sein: die Verknüpfung ist `und` nach Kleene. -/
+    darf nicht ausgeschlossen sein. In fremden, aber bekannten Händen ist eine Urkunde nicht abhanden gekommen (OGH 8 Ob 206/02f). Beide Bedingungen müssen erfüllt sein: die Verknüpfung ist `und` nach Kleene. -/
 def kraftloserklaerbarNach (g : Urkundengattung) (verloren : Wertung) : Wertung :=
   Wertung.und (kraftloserklaerbar g) verloren
 
@@ -207,38 +239,46 @@ theorem inhaber_laengste :
 /-- § 7 Z 3 an der Grenze: Beginn am 15. März 2026, die Frist endet am 15. September 2026 (ein Dienstag, kein freier Tag), am
     16. September ist die Anmeldung nicht mehr rechtzeitig. -/
 theorem anmeldung_grenze :
-    anmeldungFristgerecht .sonstige ⟨2026, 3, 15⟩ ⟨2026, 9, 15⟩ = .ja ∧
-    anmeldungFristgerecht .sonstige ⟨2026, 3, 15⟩ ⟨2026, 9, 16⟩ = .nein := by decide +kernel
+    anmeldungFristgerecht .sonstige 6 ⟨2026, 3, 15⟩ ⟨2026, 9, 15⟩ = .ja ∧
+    anmeldungFristgerecht .sonstige 6 ⟨2026, 3, 15⟩ ⟨2026, 9, 16⟩ = .nein := by decide +kernel
 
 /-- Nicht-Leerheit mit Verschiebung: Beginn am 1. Februar 2026, die Frist endet am 1. August 2026 (Samstag). Nach § 126 Abs 2 ZPO
     gilt der Montag, der 3. August: bis dahin rechtzeitig, am 4. August nicht. -/
 theorem anmeldung_samstag :
-    anmeldungFristgerecht .sonstige ⟨2026, 2, 1⟩ ⟨2026, 8, 3⟩ = .ja ∧
-    anmeldungFristgerecht .sonstige ⟨2026, 2, 1⟩ ⟨2026, 8, 4⟩ = .nein := by decide +kernel
+    anmeldungFristgerecht .sonstige 6 ⟨2026, 2, 1⟩ ⟨2026, 8, 3⟩ = .ja ∧
+    anmeldungFristgerecht .sonstige 6 ⟨2026, 2, 1⟩ ⟨2026, 8, 4⟩ = .nein := by decide +kernel
 
 /-- Vor 2005 ist die Anmeldung nicht geprüft: `offen` (der Stichtag selbst ist `geltungAb2005`). -/
 theorem anmeldung_vor_2005 : geltungAb2005 ⟨2004, 12, 31⟩ = false ∧ geltungAb2005 ⟨2005, 1, 1⟩ = true ∧
-    anmeldungFristgerecht .sonstige ⟨2004, 12, 31⟩ ⟨2005, 3, 1⟩ = .offen := by decide +kernel
+    anmeldungFristgerecht .sonstige 6 ⟨2004, 12, 31⟩ ⟨2005, 3, 1⟩ = .offen := by decide +kernel
+
+/-- Edikt mit abweichender Frist (zwei statt sechs Monate, Beginn 15. März 2026): bis zum 15. Mai rechtzeitig, danach bis zum
+    15. September `offen`, dann `nein`; die Frist ist bis zum 15. Mai nicht abgelaufen, danach `offen`. -/
+theorem anmeldung_edikt_abweichend :
+    anmeldungFristgerecht .sonstige 2 ⟨2026, 3, 15⟩ ⟨2026, 5, 15⟩ = .ja ∧
+    anmeldungFristgerecht .sonstige 2 ⟨2026, 3, 15⟩ ⟨2026, 5, 18⟩ = .offen ∧
+    anmeldungFristgerecht .sonstige 2 ⟨2026, 3, 15⟩ ⟨2026, 9, 16⟩ = .nein ∧
+    kraftloserklaerungFristAbgelaufen .sonstige 2 ⟨2026, 3, 15⟩ ⟨2026, 9, 15⟩ = .offen := by decide +kernel
 
 /-- Frühjahr 2020: Ein Aufgebot vom 1. Februar 2020 über sechs Monate endet ohne Unterbrechung am Montag, dem 3. August, neu gerechnet
     ab 1. Mai am Montag, dem 2. November 2020 (der 1. November ist ein Sonntag). Dazwischen `offen`, danach `nein`. -/
 theorem anmeldung_2020 :
-    anmeldungFristgerecht .sonstige ⟨2020, 2, 1⟩ ⟨2020, 8, 3⟩ = .ja ∧ anmeldungFristgerecht .sonstige ⟨2020, 2, 1⟩ ⟨2020, 8, 4⟩ = .offen ∧
-    anmeldungFristgerecht .sonstige ⟨2020, 2, 1⟩ ⟨2020, 11, 2⟩ = .offen ∧
-    anmeldungFristgerecht .sonstige ⟨2020, 2, 1⟩ ⟨2020, 11, 3⟩ = .nein := by decide +kernel
+    anmeldungFristgerecht .sonstige 6 ⟨2020, 2, 1⟩ ⟨2020, 8, 3⟩ = .ja ∧ anmeldungFristgerecht .sonstige 6 ⟨2020, 2, 1⟩ ⟨2020, 8, 4⟩ = .offen ∧
+    anmeldungFristgerecht .sonstige 6 ⟨2020, 2, 1⟩ ⟨2020, 11, 2⟩ = .offen ∧
+    anmeldungFristgerecht .sonstige 6 ⟨2020, 2, 1⟩ ⟨2020, 11, 3⟩ = .nein := by decide +kernel
 
 /-- Frühjahr 2020, Kraftloserklärung: am 20. September 2020 `offen` (nicht sicher abgelaufen), am 3. November `ja`. -/
 theorem kraftlos_2020 :
-    kraftloserklaerungFristAbgelaufen .sonstige ⟨2020, 2, 1⟩ ⟨2020, 9, 20⟩ = .offen ∧
-    kraftloserklaerungFristAbgelaufen .sonstige ⟨2020, 2, 1⟩ ⟨2020, 11, 3⟩ = .ja := by decide +kernel
+    kraftloserklaerungFristAbgelaufen .sonstige 6 ⟨2020, 2, 1⟩ ⟨2020, 9, 20⟩ = .offen ∧
+    kraftloserklaerungFristAbgelaufen .sonstige 6 ⟨2020, 2, 1⟩ ⟨2020, 11, 3⟩ = .ja := by decide +kernel
 
 /-- § 12 Abs 2 an der Grenze: am letzten Tag der Frist (15. September 2026) ist die Aufgebotsfrist noch nicht abgelaufen (`nein`), am 16. September schon (`ja`). -/
 theorem kraftlos_grenze :
-    kraftloserklaerungFristAbgelaufen .sonstige ⟨2026, 3, 15⟩ ⟨2026, 9, 15⟩ = .nein ∧
-    kraftloserklaerungFristAbgelaufen .sonstige ⟨2026, 3, 15⟩ ⟨2026, 9, 16⟩ = .ja := by decide +kernel
+    kraftloserklaerungFristAbgelaufen .sonstige 6 ⟨2026, 3, 15⟩ ⟨2026, 9, 15⟩ = .nein ∧
+    kraftloserklaerungFristAbgelaufen .sonstige 6 ⟨2026, 3, 15⟩ ⟨2026, 9, 16⟩ = .ja := by decide +kernel
 
 /-- Am Samstag, dem 1. August 2026, ist die Aufgebotsfrist noch nicht abgelaufen (`nein`): die Frist läuft bis zum Montag, dem 3. August. -/
-theorem kraftlos_samstag_nein : kraftloserklaerungFristAbgelaufen .sonstige ⟨2026, 2, 1⟩ ⟨2026, 8, 1⟩ = .nein := by decide +kernel
+theorem kraftlos_samstag_nein : kraftloserklaerungFristAbgelaufen .sonstige 6 ⟨2026, 2, 1⟩ ⟨2026, 8, 1⟩ = .nein := by decide +kernel
 
 /-- § 9 Abs 2: Am Tag der Zustellung oder Kenntnis gilt die Zahlungssperre noch nicht, am folgenden Tag schon; für Wechsel und
     Schecks nie (§ 17 Abs 1). -/
