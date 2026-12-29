@@ -1,0 +1,89 @@
+{
+  "land": "Oberösterreich",
+  "gesetzesnummer": "20000108",
+  "normen": [
+    {
+      "kurz": "Oö. VKG",
+      "gesetzesnummer": "20000108",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LOO40025391",
+      "hash": "sha256:2f399a9e8027c214daed0b23e7039f5a8ad0ba67f349a77f6f6af880644d1d12",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/OoeVaeKG/Karenz.lean"
+      ],
+      "historisch": [
+        "LOO40011759"
+      ]
+    },
+    {
+      "kurz": "Oö. VKG",
+      "gesetzesnummer": "20000108",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LOO40025392",
+      "hash": "sha256:9c15d243d8fe84d4ffeebf780c18bab7aa792547a42b6675a390d655ead0d78d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/OoeVaeKG/Karenz.lean"
+      ],
+      "historisch": [
+        "LOO40011760"
+      ]
+    },
+    {
+      "kurz": "Oö. VKG",
+      "gesetzesnummer": "20000108",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LOO40025393",
+      "hash": "sha256:e4def3424580b7a9116067243c965260e7c8b4c81b03c5f9b85a044b591d7892",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/OoeVaeKG/Karenz.lean"
+      ],
+      "historisch": [
+        "LOO40002685"
+      ]
+    },
+    {
+      "kurz": "Oö. VKG",
+      "gesetzesnummer": "20000108",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LOO40025395",
+      "hash": "sha256:35fda5ef7dfda11a7429ec2b01168000ec032682f2827b67d5199e9bf549a3d6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/OoeVaeKG/Karenz.lean"
+      ],
+      "historisch": [
+        "LOO40002693"
+      ]
+    },
+    {
+      "kurz": "Oö. VKG",
+      "gesetzesnummer": "20000108",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LOO40000876",
+      "hash": "sha256:80a0a50b98562341bcf86225c82c2e8c5b09dd8c4c95b5503422f3169de46558",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/OoeVaeKG/Karenz.lean"
+      ],
+      "notiz": "Geltungsbeginn, § 14 Abs 2 gerechnet"
+    }
+  ]
+}
