@@ -101,3 +101,4 @@ Vorschlag: Docstring auf den Untersagungsgrund nach Abs 2 beschränken, Frist ü
 | 3.1, 3.2 | Anspruch auf Umwandlung und Ausnahmen vom Geltungsbereich unter „Nicht modelliert“. |
 | 3.3, 3.4 | Satz heißt `ohne_bewilligung_kein_betrieb` und ist ausgewiesen; Docstring auf den Untersagungsgrund beschränkt. |
 | Klasse 4 | § 57 genannt, Stichtag der Praxiszeit und §§ 14a, 14b vermerkt, verspätete Genehmigung bei eingehaltenen Nebenbestimmungen `ja`, Docstring zur Rechtzeitigkeit. |
+| Nachtrag, § 8 Abs 4 Satz 2 | Das Schweigen gab nach drei Monaten immer `ja`. Ob die Frist nach dem sinngemäß geltenden Kärntner Dienstleistungsgesetz unverändert lief, ist nun eine Eingabe; ohne `ja` bleibt es `offen`. Dessen §§ 8 und 9 sind nicht gelesen. |

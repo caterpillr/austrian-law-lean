@@ -34,10 +34,12 @@ theorem frage_kaernten_hort_allein :
 
 open AustrianLawLean.KKBBG.Bewilligung in
 /-- **Frage:** Ist in Kärnten nach einem angezeigten Umbau der abweichende Betrieb zulässig, wenn die Landesregierung drei Monate lang nicht auf die Anzeige reagiert?
-**Antwort:** Ja (§ 8 Abs 4 K-KBBG); ob der Umbau baurechtlich erlaubt ist, ist damit nicht gesagt. Am Stichtag nach Ablauf der Frist:
+**Antwort:** Ja, wenn die drei Monate ab dem Einlangen der Anzeige unverändert gelaufen sind (§ 8 Abs 4 K-KBBG). Steht das nicht
+fest, etwa weil Unterlagen fehlten oder die Frist verlängert wurde, bleibt es offen. Ob der Umbau baurechtlich erlaubt ist, ist damit nicht gesagt. Am Stichtag nach Ablauf der Frist:
 Anzeige am 8. Februar 2027, geprüft am 11. Mai 2027. -/
 theorem frage_kaernten_schweigen_umbau :
-    abweichenderBetrieb ⟨2027, 1, 1⟩ (some ⟨2027, 2, 8⟩) .keine ⟨2027, 5, 11⟩ = some .ja := by decide +kernel
+    abweichenderBetrieb ⟨2027, 1, 1⟩ (some ⟨2027, 2, 8⟩) .ja .keine ⟨2027, 5, 11⟩ = some .ja ∧
+      abweichenderBetrieb ⟨2027, 1, 1⟩ (some ⟨2027, 2, 8⟩) .offen .keine ⟨2027, 5, 11⟩ = some .offen := by decide +kernel
 
 open AustrianLawLean.KKBBG.Bewilligung in
 /-- **Frage:** Gilt in Kärnten eine neue Kindergarten-Bewilligung als erteilt, wenn die Behörde drei Monate lang nicht

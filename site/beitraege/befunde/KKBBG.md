@@ -1,2 +1,2 @@
 ## Neu, noch nicht eingeordnet
-- **Kärnten: Schweigen der Behörde zählt beim Umbau, nicht bei der Bewilligung.** Zeigt eine Kindergartenträgerin eine Änderung an und äußert sich die Landesregierung drei Monate nicht, ist der geänderte Betrieb zulässig; eine neue Bewilligung ersetzt der Zeitablauf dagegen nicht.
+- **Kärnten: Schweigen der Behörde zählt beim Umbau, nicht bei der Bewilligung.** Zeigt eine Kindergartenträgerin eine Änderung an und äußert sich die Landesregierung drei Monate nicht, ist der geänderte Betrieb zulässig, sofern die Frist ab dem Einlangen unverändert lief (offen etwa bei fehlenden Unterlagen oder einer Verlängerung); eine neue Bewilligung ersetzt der Zeitablauf dagegen nicht.
