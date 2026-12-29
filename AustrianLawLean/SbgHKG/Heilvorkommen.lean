@@ -36,7 +36,10 @@ Annahmen (Lesarten):
 
 ## Rechtsprechung
 
-SBG_JUDIKATUR
+Im RIS nach der Norm und ersatzweise nach Stichwörtern abgefragt (VwGH, LVwG, VfGH; Stand 29. Dezember 2026): Die Treffer betreffen
+§ 7 (VwGH 22. 1. 2002, 99/11/0294), § 19 (VwGH 16. 12. 2015, Ro 2014/04/0065), Fragen des Kurtaxenrechts oder das
+Vorgängergesetz LGBl. Nr. 39/1960. Zu §§ 6, 9, 10, 12, 16, 26 und 31 wurde kein Rechtssatz gefunden; kein Satz dieses Moduls
+stützt sich auf eine Entscheidung.
 
 ## Befunde
 
