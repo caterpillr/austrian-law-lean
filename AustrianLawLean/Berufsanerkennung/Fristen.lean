@@ -67,10 +67,18 @@ def entscheidungsEnde (vollstaendig : Datum) (monate : Nat) : Datum :=
 
 /-- Eine Frist der Behörde im Verwaltungsverfahren, die am `ereignis` beginnt und rechnerisch am `ende` abläuft: Ist sie am Tag
     `tag` noch offen (`ja`)? Samstag, Sonntag und Feiertag rücken auf den nächsten Werktag (§ 33 Abs 2 AVG, VwGH Ra 2018/14/0286);
-    Karfreitag und 24. Dezember bleiben `offen`. Frühjahr 2020 wie in `behoerdenfrist` (§ 2 Abs 1 Z 2 COVID-19-VwBG). -/
+    Karfreitag und 24. Dezember bleiben `offen`. Frühjahr 2020 wie in `behoerdenfrist` (§ 2 Abs 1 Z 2 COVID-19-VwBG).
+    Der Kalender zählt erst ab dem Jahr 2000; liegt eines der Daten davor, ist das Ergebnis `offen`. -/
 def verfahrensfrist (ereignis ende tag : Datum) : Wertung :=
+  if ereignis.jahr < 2000 ∨ ende.jahr < 2000 ∨ tag.jahr < 2000 then .offen else
   offenBis ((Fristende.endeAvgOderArt5 ende).rechtzeitig tag.toTag) (beruehrt2020 ereignis ende)
     (endeMitOderOhne (verlaengertEntscheidung ereignis ende)) tag
+
+/-- Beispiel (Grenze des Kalenders): Vor dem Jahr 2000 bleibt die Antwort `offen`, ab dem 1. Jänner 2000 wird gerechnet. -/
+example : verfahrensfrist ⟨1999, 12, 31⟩ ⟨2000, 3, 31⟩ ⟨2000, 4, 3⟩ = .offen ∧
+    verfahrensfrist ⟨2000, 1, 1⟩ ⟨2000, 4, 3⟩ ⟨2000, 4, 3⟩ = .ja ∧
+    verfahrensfrist ⟨2000, 1, 1⟩ ⟨2000, 4, 3⟩ ⟨2000, 4, 4⟩ = .nein := by
+  decide +kernel
 
 /-- Ob die Behörde am Tag `tag` rechtzeitig (`ja`) entschieden hat, wenn die Frist von `monate` Monaten ab
     `vollstaendig` läuft. Ist eine Verlängerung ausgesprochen (`verlaengert`), ist das neue Ende nicht festgelegt
