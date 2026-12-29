@@ -47,7 +47,9 @@ Keine.
 1. Tag 1 ist der Tag nach dem Unfall oder nach dem Beginn der Berufskrankheit; die ersten vier Wochen sind die Tage 1 bis 28,
    die fünfte Woche beginnt mit Tag 29. Der Unfalltag selbst (Tag 0) zählt zu den ersten vier Wochen.
 2. Fristenden an Samstag, Sonntag oder Feiertag sind offen (ob sie rücken, sagt der Text nicht).
-3. § 322a Abs 2 Satz 1 sagt nicht, wie gerundet wird; das Modell rundet kaufmännisch (halbe Hundertstel auf), siehe
+3. §§ 317 Abs 3 und 318 (Vereinbarungen über Pauschbeträge) gelten nur zwischen Trägern, für die § 319a Abs 1 die §§ 315 bis 319
+   nicht ausschließt; die Funktionen dazu fragen das nicht noch einmal.
+4. § 322a Abs 2 Satz 1 sagt nicht, wie gerundet wird; das Modell rundet kaufmännisch (halbe Hundertstel auf), siehe
    `erhoehungHundertstel`. ‚Produkt der Erhöhungsprozentsätze‘ liest es als Produkt der Faktoren 1 + Prozentsatz.
 
 Überlebende Mutanten (`tools/mutiere.py`), alle ohne Unterschied auf gültigen Eingaben: in `saldo`, `zuweisung`,
@@ -56,6 +58,8 @@ was nicht vorkommt, wichen sie ab).
 
 ## Nicht modelliert
 
+* Fristverlängerungen und Hemmungen des Frühjahrs 2020 (COVID-19). Ob sie §§ 319, 320b erfassen, ist nicht geprüft; bei § 320b
+  (sechs Jahre ab der letzten Leistung) können sie heute noch erheblich sein.
 * § 317 Abs 4 (Verweis auf § 193 ohne eigene Rechtsfolge), § 323 (Vorbehalt), § 320 (aufgehoben).
 * § 319a Abs 2 Sätze 3 und 4 (Kriterien und Kundmachung der Festsetzung durch den Dachverband).
 * § 322a Abs 2 Sätze 4 bis 6 (Berechnung der Jahressätze nach KAKuG alter Fassung und § 447f; die Prozentsätze sind hier Eingaben),
@@ -82,22 +86,25 @@ inductive Traeger where
   | unfallversicherung
   deriving DecidableEq, Repr
 
-/-- §§ 315, 316 Abs 1: Wer die Aufwendungen für Krankenbehandlung und wiederkehrende Geldleistungen am Ende trägt. `tag` zählt
+/-- §§ 315, 316 Abs 1: Wer die Aufwendungen für Krankenbehandlung und wiederkehrende Geldleistungen am Ende trägt. Zwischen ÖGK
+    und AUVA gelten die §§ 315 bis 319 nicht (§ 319a Abs 1): keine Antwort. `tag` zählt
     ab dem Arbeitsunfall oder dem Beginn der Berufskrankheit: bis Tag 28 die Krankenversicherung (§ 316 Abs 1), ab Tag 29 die
     Unfallversicherung (§ 315).
     @key 10008147/p315/t1
     @key 10008147/p316/abs1 -/
-def traegtAmEnde (tag : Nat) : Traeger := if tag ≤ 28 then .krankenversicherung else .unfallversicherung
+def traegtAmEnde (oegkUndAuva : Bool) (tag : Nat) : Option Traeger :=
+  if oegkUndAuva then none else some (if tag ≤ 28 then .krankenversicherung else .unfallversicherung)
 
 /-- Wer in der Sache ersetzt: die Unfallversicherung an die Krankenversicherung ab Tag 29, umgekehrt davor. -/
-def ersetzt (zahltZunaechst : Traeger) (tag : Nat) : Option Traeger :=
-  if zahltZunaechst = traegtAmEnde tag then none else some (traegtAmEnde tag)
+def ersetzt (oegkUndAuva : Bool) (zahltZunaechst : Traeger) (tag : Nat) : Option Traeger :=
+  (traegtAmEnde oegkUndAuva tag).filter (· ≠ zahltZunaechst)
 
 /-- § 316 Abs 2: Stellt sich nachträglich heraus, dass die Krankheit nicht Folge eines Arbeitsunfalles ist, ersetzt die
     Krankenversicherung die Aufwendungen der Unfallversicherung, höchstens die Aufwendungen für die entsprechenden Leistungen der
-    Krankenversicherung (Cent).
+    Krankenversicherung (Cent). `none`: zwischen ÖGK und AUVA (§ 319a Abs 1).
     @key 10008147/p316/abs2 -/
-def ersatzOhneArbeitsunfall (aufwandUV entsprechendKV : Nat) : Nat := min aufwandUV entsprechendKV
+def ersatzOhneArbeitsunfall (oegkUndAuva : Bool) (aufwandUV entsprechendKV : Nat) : Option Nat :=
+  if oegkUndAuva then none else some (min aufwandUV entsprechendKV)
 
 /-- Was in einem Kalendertag der Behandlung geleistet wurde (§ 317 Abs 1). -/
 inductive Tagesleistung where
@@ -109,23 +116,25 @@ inductive Tagesleistung where
   | anstaltspflege (krankengeldAnspruch : Bool) (aufwandCent : Nat)
   deriving DecidableEq, Repr
 
-/-- § 317 Abs 1: Ersatz je Kalendertag (Cent, mit Bruchteilen): halbes, anderthalbfaches oder eindreiviertelfaches Krankengeld
-    (`kg`, § 141 Abs 1); Anstaltspflege ohne Krankengeldanspruch: die Aufwendungen dafür.
+/-- § 317 Abs 1 und 2: Ersatz je Kalendertag der Behandlung (Cent, mit Bruchteilen): halbes, anderthalbfaches oder
+    eindreiviertelfaches Krankengeld (`kg`, § 141 Abs 1); Anstaltspflege ohne Krankengeldanspruch: die Aufwendungen dafür. Tritt
+    während der Behandlung überhaupt keine Arbeitsunfähigkeit ein, entfällt die Ersatzpflicht (Abs 2). `none`: zwischen ÖGK und
+    AUVA (§ 319a Abs 1) oder unmögliche Eingabe (Krankengeld oder Anspruch darauf ohne Arbeitsunfähigkeit).
     @key 10008147/p317/abs1/satz1
     @key 10008147/p317/abs1/lita
     @key 10008147/p317/abs1/litb
-    @key 10008147/p317/abs1/litc -/
-def ersatzJeTag (kg : Nat) : Tagesleistung → Rat
-  | .keine => (kg : Rat) / 2
-  | .krankengeld => (kg : Rat) * 3 / 2
-  | .anstaltspflege true _ => (kg : Rat) * 7 / 4
-  | .anstaltspflege false a => a
-
-/-- § 317 Abs 2: Tritt infolge des Arbeitsunfalls während der Kranken(Heil)behandlung überhaupt keine Arbeitsunfähigkeit ein,
-    entfällt jede Ersatzpflicht für die Behandlungsaufwendungen.
+    @key 10008147/p317/abs1/litc
     @key 10008147/p317/abs2 -/
-def ersatzBehandlung (arbeitsunfaehigkeitEingetreten : Bool) (aufwandCent : Nat) : Nat :=
-  if arbeitsunfaehigkeitEingetreten then aufwandCent else 0
+def ersatzJeTag (oegkUndAuva arbeitsunfaehigkeitEingetreten : Bool) (kg : Nat) (t : Tagesleistung) : Option Rat :=
+  if oegkUndAuva then none
+  else match arbeitsunfaehigkeitEingetreten, t with
+    | false, .keine => some 0
+    | false, .anstaltspflege false _ => some 0
+    | false, _ => none
+    | true, .keine => some ((kg : Rat) / 2)
+    | true, .krankengeld => some ((kg : Rat) * 3 / 2)
+    | true, .anstaltspflege true _ => some ((kg : Rat) * 7 / 4)
+    | true, .anstaltspflege false a => some (a : Rat)
 
 /-- § 317 Abs 3: Einzelabrechnung nur, wenn das Ministerium sie wegen geringer Fallzahl zulässt (`none`: dann wird einzeln
     abgerechnet). Sonst vereinbaren die Träger vierteljährliche (4 je Jahr) Pauschbeträge der Unfall- an die
@@ -166,20 +175,21 @@ def bestimmterInhaltGilt (eigeneVereinbarungInKraft : Bool) : Bool := !eigeneVer
 
 /-- § 319 Abs 1 und 2: Bei zugelassener Einzelabrechnung verfällt der Ersatzanspruch, wenn er nicht spätestens sechs Monate nach
     Beendigung der Leistungen geltend gemacht wird. Hat der Ersatzberechtigte ohne Verschulden erst nach Ablauf dieser Zeit von den
-    Voraussetzungen erfahren (`kenntnis`), so noch binnen zwei Wochen ab dem Tag der Kenntnis. `none`: keine Einzelabrechnung.
+    Voraussetzungen erfahren (`kenntnis`), so noch binnen zwei Wochen ab dem Tag der Kenntnis. `none`: keine Einzelabrechnung
+    oder zwischen ÖGK und AUVA (§ 319a Abs 1).
     @key 10008147/p319/abs1
     @key 10008147/p319/abs2/satz1
     @key 10008147/p319/abs2/satz2 -/
-def geltendmachungRechtzeitig (einzelabrechnungZugelassen : Bool) (leistungsende geltend : Datum) (kenntnis : Option Datum)
-    (ohneVerschulden : Bool) : Option Wertung :=
-  if !einzelabrechnungZugelassen then none
+def geltendmachungRechtzeitig (oegkUndAuva einzelabrechnungZugelassen : Bool) (leistungsende geltend : Datum)
+    (kenntnis : Option Datum) (ohneVerschulden : Wertung) : Option Wertung :=
+  if oegkUndAuva || !einzelabrechnungZugelassen then none
   else
     let ende := leistungsende.plusMonate 6
     let regulaer := rechtzeitigMitOderOhneVerschiebung ende geltend
     match kenntnis with
     | some k =>
-      if ohneVerschulden && ende.toTag < k.toTag then
-        some (regulaer.oder (rechtzeitigMitOderOhneVerschiebung (k.plusTage 14) geltend))
+      if ende.toTag < k.toTag then
+        some (regulaer.oder (ohneVerschulden.und (rechtzeitigMitOderOhneVerschiebung (k.plusTage 14) geltend)))
       else some regulaer
     | none => some regulaer
 
@@ -346,36 +356,48 @@ def ueberweisung (mittelDesTraegers benoetigt : Nat) : Nat × Nat :=
 
 /-- § 316 Abs 1 und § 315: Bis Tag 28 trägt die Krankenversicherung, ab Tag 29 die Unfallversicherung. -/
 theorem kv_traegt_bis_tag_28 (tag : Nat) :
-    (tag ≤ 28 → traegtAmEnde tag = .krankenversicherung) ∧ (28 < tag → traegtAmEnde tag = .unfallversicherung) := by
+    (tag ≤ 28 → traegtAmEnde false tag = some .krankenversicherung) ∧
+    (28 < tag → traegtAmEnde false tag = some .unfallversicherung) := by
   constructor <;> intro h <;> simp [traegtAmEnde, Nat.not_le.mpr, h]
 
-/-- § 317 Abs 2: Ohne Arbeitsunfähigkeit kein Ersatz für die Behandlung, bei jedem Aufwand. -/
-theorem ohne_arbeitsunfaehigkeit_kein_ersatz (a : Nat) : ersatzBehandlung false a = 0 := rfl
+/-- § 317 Abs 2: Ohne Arbeitsunfähigkeit kein Ersatz, weder ein halbes Krankengeld noch Aufwendungen einer Anstaltspflege. -/
+theorem ohne_arbeitsunfaehigkeit_kein_ersatz (kg a : Nat) :
+    ersatzJeTag false false kg .keine = some 0 ∧ ersatzJeTag false false kg (.anstaltspflege false a) = some 0 := ⟨rfl, rfl⟩
 
 /-- § 319a Abs 1: Zwischen ÖGK und AUVA wird nichts einzeln verrechnet, zwischen anderen Trägern schon. -/
 theorem oegk_auva_nicht_verrechnet : einzelnZuVerrechnen true = false ∧ einzelnZuVerrechnen false = true := by decide
 
 /-- § 316 Abs 2: Die Krankenversicherung ersetzt nie mehr als die eigenen entsprechenden Leistungen. -/
 theorem ersatz_ohne_unfall_gedeckelt (a b : Nat) :
-    ersatzOhneArbeitsunfall a b ≤ a ∧ ersatzOhneArbeitsunfall a b ≤ b := by
-  unfold ersatzOhneArbeitsunfall; omega
+    ∀ x, ersatzOhneArbeitsunfall false a b = some x → x ≤ a ∧ x ≤ b := by
+  intro x h
+  simp [ersatzOhneArbeitsunfall] at h
+  omega
 
 /-! ## Beispiele -/
 
 /-- Tag 28 trägt die Krankenversicherung, Tag 29 die Unfallversicherung; zahlt die Krankenversicherung am Tag 29, ersetzt die
     Unfallversicherung. -/
-example : traegtAmEnde 28 = .krankenversicherung ∧ traegtAmEnde 29 = .unfallversicherung ∧
-    ersetzt .krankenversicherung 29 = some .unfallversicherung ∧ ersetzt .krankenversicherung 28 = none ∧
-    ersetzt .unfallversicherung 28 = some .krankenversicherung := by decide
+example : traegtAmEnde false 28 = some .krankenversicherung ∧ traegtAmEnde false 29 = some .unfallversicherung ∧
+    ersetzt false .krankenversicherung 29 = some .unfallversicherung ∧ ersetzt false .krankenversicherung 28 = none ∧
+    ersetzt false .unfallversicherung 28 = some .krankenversicherung := by decide
+
+/-- § 319a Abs 1: Zwischen ÖGK und AUVA trägt kein Tag eine Einzelverrechnung; bei anderen Trägern am Tag 29 schon. -/
+example : traegtAmEnde true 29 = none ∧ ersetzt true .krankenversicherung 29 = none ∧
+    ersatzOhneArbeitsunfall true 9000 7000 = none ∧ ersatzJeTag true true 4000 .krankengeld = none ∧
+    geltendmachungRechtzeitig true true ⟨2026, 1, 15⟩ ⟨2026, 7, 15⟩ none offen = none := by decide +kernel
 
 /-- Ohne Arbeitsunfall (§ 316 Abs 2): gedeckelt auf die Leistungen der Krankenversicherung. Behandlung ohne und mit
     Arbeitsunfähigkeit (§ 317 Abs 2). -/
-example : ersatzOhneArbeitsunfall 9000 7000 = 7000 ∧ ersatzOhneArbeitsunfall 5000 7000 = 5000 ∧
-    ersatzBehandlung false 7000 = 0 ∧ ersatzBehandlung true 7000 = 7000 := by decide
+example : ersatzOhneArbeitsunfall false 9000 7000 = some 7000 ∧ ersatzOhneArbeitsunfall false 5000 7000 = some 5000 := by decide
 
 /-- Tagessätze bei Krankengeld 4 000 Cent: ½, 1½, 1¾ und die Anstaltspflege selbst. -/
-example : ersatzJeTag 4000 .keine = 2000 ∧ ersatzJeTag 4000 .krankengeld = 6000 ∧
-    ersatzJeTag 4000 (.anstaltspflege true 9999) = 7000 ∧ ersatzJeTag 4000 (.anstaltspflege false 9999) = 9999 := by decide +kernel
+example : ersatzJeTag false true 4000 .keine = some 2000 ∧ ersatzJeTag false true 4000 .krankengeld = some 6000 ∧
+    ersatzJeTag false true 4000 (.anstaltspflege true 9999) = some 7000 ∧
+    ersatzJeTag false true 4000 (.anstaltspflege false 9999) = some 9999 ∧
+    ersatzJeTag false false 4000 .keine = some 0 ∧ ersatzJeTag false false 4000 (.anstaltspflege false 9999) = some 0 ∧
+    ersatzJeTag false false 4000 .krankengeld = none ∧ ersatzJeTag false false 4000 (.anstaltspflege true 1) = none := by
+  decide +kernel
 
 /-- Einzelabrechnung nur mit Zulassung; sonst vierteljährliche Pauschbeträge der Unfallversicherung. -/
 example : vereinbarungUeberPauschbetraege true = none ∧
@@ -392,15 +414,17 @@ example : abschlussfristMonate false = 6 ∧ abschlussfristMonate true = 3 ∧
     ministeriumBestimmt true ⟨2026, 3, 1⟩ none ⟨2026, 6, 1⟩ = nein ∧
     bestimmterInhaltGilt true = false ∧ bestimmterInhaltGilt false = true := by decide +kernel
 
-/-- § 319: sechs Monate ab Leistungsende; bei schuldloser späterer Kenntnis noch zwei Wochen; ohne Einzelabrechnung keine Frist. -/
-example : geltendmachungRechtzeitig true ⟨2026, 1, 15⟩ ⟨2026, 7, 15⟩ none false = some ja ∧
-    geltendmachungRechtzeitig true ⟨2026, 1, 15⟩ ⟨2026, 7, 16⟩ none false = some nein ∧
-    geltendmachungRechtzeitig true ⟨2026, 1, 15⟩ ⟨2026, 9, 15⟩ (some ⟨2026, 9, 1⟩) true = some ja ∧
-    geltendmachungRechtzeitig true ⟨2026, 1, 15⟩ ⟨2026, 9, 16⟩ (some ⟨2026, 9, 1⟩) true = some nein ∧
-    geltendmachungRechtzeitig true ⟨2026, 1, 15⟩ ⟨2026, 9, 15⟩ (some ⟨2026, 9, 1⟩) false = some nein ∧
-    geltendmachungRechtzeitig true ⟨2026, 1, 15⟩ ⟨2026, 9, 15⟩ (some ⟨2026, 7, 1⟩) true = some nein ∧
-    geltendmachungRechtzeitig false ⟨2026, 1, 15⟩ ⟨2028, 1, 1⟩ none false = none ∧
-    geltendmachungRechtzeitig true ⟨2026, 1, 15⟩ ⟨2026, 7, 20⟩ (some ⟨2026, 7, 15⟩) true = some nein := by decide +kernel
+/-- § 319: sechs Monate ab Leistungsende; bei späterer Kenntnis ohne Verschulden noch zwei Wochen, bei offenem Verschulden
+    offen; ohne Einzelabrechnung keine Frist. -/
+example : geltendmachungRechtzeitig false true ⟨2026, 1, 15⟩ ⟨2026, 7, 15⟩ none nein = some ja ∧
+    geltendmachungRechtzeitig false true ⟨2026, 1, 15⟩ ⟨2026, 7, 16⟩ none nein = some nein ∧
+    geltendmachungRechtzeitig false true ⟨2026, 1, 15⟩ ⟨2026, 9, 15⟩ (some ⟨2026, 9, 1⟩) ja = some ja ∧
+    geltendmachungRechtzeitig false true ⟨2026, 1, 15⟩ ⟨2026, 9, 16⟩ (some ⟨2026, 9, 1⟩) ja = some nein ∧
+    geltendmachungRechtzeitig false true ⟨2026, 1, 15⟩ ⟨2026, 9, 15⟩ (some ⟨2026, 9, 1⟩) nein = some nein ∧
+    geltendmachungRechtzeitig false true ⟨2026, 1, 15⟩ ⟨2026, 9, 15⟩ (some ⟨2026, 9, 1⟩) offen = some offen ∧
+    geltendmachungRechtzeitig false true ⟨2026, 1, 15⟩ ⟨2026, 9, 15⟩ (some ⟨2026, 7, 1⟩) ja = some nein ∧
+    geltendmachungRechtzeitig false false ⟨2026, 1, 15⟩ ⟨2028, 1, 1⟩ none nein = none ∧
+    geltendmachungRechtzeitig false true ⟨2026, 1, 15⟩ ⟨2026, 7, 20⟩ (some ⟨2026, 7, 15⟩) ja = some nein := by decide +kernel
 
 /-- § 319a: 140 Millionen Euro 2023 bis 2025, ab 2026 die Festsetzung, davor keine Angabe; monatlich ein Zwölftel. -/
 example : pauschbetrag319a 2022 none = none ∧ pauschbetrag319a 2023 none = some 14000000000 ∧

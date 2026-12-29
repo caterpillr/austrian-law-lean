@@ -62,6 +62,7 @@ einer juristischen Person zählt; bei OG und KG offen.
 
 ## Nicht modelliert
 
+* Fristverlängerungen und Hemmungen des Frühjahrs 2020 (COVID-19); ob sie § 337 erfassen, ist nicht geprüft.
 * § 334 Abs 4: der Kapitalwert selbst (§ 184) ist Eingabe.
 * § 334 Abs 1: ob eine Person dem Dienstgeber nach § 333 Abs 4 gleichsteht, ist Eingabe (`ASVG.Dienstgeberhaftung.Schaediger`).
 
@@ -81,10 +82,11 @@ open AustrianLawLean.Grundlagen.Wertung.Wertung
 /-! ## Haftung (§ 334) -/
 
 /-- § 334 Abs 1 Satz 1: Haftet der Dienstgeber oder ein Gleichgestellter? Vorsätzlich oder grob fahrlässig verursacht. Für andere
-    Schädiger sagt die Bestimmung nichts (offen).
+    Schädiger und für Ereignisse, die weder Arbeitsunfall noch Berufskrankheit sind, sagt die Bestimmung nichts (offen).
     @key 10008147/p334/abs1/satz1 -/
-def haftet334 (schaediger : Schaediger) (vorsatz grobeFahrlaessigkeit : Wertung) : Wertung :=
-  match schaediger with
+def haftet334 (arbeitsunfallOderBK : Bool) (schaediger : Schaediger) (vorsatz grobeFahrlaessigkeit : Wertung) : Wertung :=
+  if !arbeitsunfallOderBK then offen
+  else match schaediger with
   | .anderer => offen
   | _ => vorsatz.oder grobeFahrlaessigkeit
 
@@ -201,7 +203,7 @@ def rechtzeitig337 (feststellungRechtskraft : Option Datum) (klage : Datum) : Op
 theorem grob_haftet_trotz_kein_ersatz_fuer_verletzte (s u v : Nat) :
     let f : Dienstgeberhaftung.Fall :=
       { schaden := .koerper, arbeitsunfallOderBK := true, schaediger := .dienstgeber, verschulden := .grob }
-    Dienstgeberhaftung.ergebnis f s u v = .keinErsatz ∧ haftet334 .dienstgeber nein ja = ja := by
+    Dienstgeberhaftung.ergebnis f s u v = .keinErsatz ∧ haftet334 true .dienstgeber nein ja = ja := by
   exact ⟨Dienstgeberhaftung.grobe_fahrlaessigkeit_genuegt_nicht s u v, rfl⟩
 
 /-- § 334 Abs 3: Das Mitverschulden ändert den geschuldeten Betrag nicht. -/
@@ -220,8 +222,9 @@ theorem regress334_verjaehrt_nach_drei_jahren :
 /-! ## Beispiele -/
 
 /-- Haftung: Vorsatz, grob, keines; anderer Schädiger offen; grobe Fahrlässigkeit ungeklärt: offen. -/
-example : haftet334 .dienstgeber ja nein = ja ∧ haftet334 .vertreterOderAufseher nein ja = ja ∧
-    haftet334 .dienstgeber nein nein = nein ∧ haftet334 .dienstgeber nein offen = offen ∧ haftet334 .anderer ja ja = offen := by
+example : haftet334 true .dienstgeber ja nein = ja ∧ haftet334 true .vertreterOderAufseher nein ja = ja ∧
+    haftet334 true .dienstgeber nein nein = nein ∧ haftet334 true .dienstgeber nein offen = offen ∧
+    haftet334 true .anderer ja ja = offen ∧ haftet334 false .dienstgeber ja ja = offen := by
   decide
 
 /-- Integritätsabgeltung fällt heraus; Rente oder Kapitalwert. -/

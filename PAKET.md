@@ -165,8 +165,8 @@ Fassungsdatum, Zeile „Fassung:“ mit § und `NOR…`, genau in der Form „§
 ## 7. Stand, Prüfen, Abgeben
 
 1. `python3 tools/integrieren.py --eintraege <Module>`, dann `python3 tools/ris.py stand --hash-nachtragen --gesetz
-   <Kurz>`, dann `python3 tools/module_erzeugen.py`. Erzeugtes und `stand/` nie von Hand ändern (Ausnahme: ein
-   aufgehobener Paragraph ohne Normtext bekommt dort eine `notiz`). Doppelt vergebene
+   <Kurz>`, dann `python3 tools/module_erzeugen.py`. Fremde Dateien in `stand/`, die dabei nur neue Indizes bekommen, zurücksetzen.
+   Erzeugtes und `stand/` nie von Hand ändern (Ausnahme: ein aufgehobener Paragraph ohne Normtext bekommt dort eine `notiz`). Doppelt vergebene
    Paragraphennummern (`verify/test_ris.py`) im Bericht nennen.
 2. Während der Arbeit: `tools/begrenzt.sh lake build <Module> --wfail` (nur eigene und direkte Aufrufer),
    `python3 tools/zitate.py <Module>`, `tools/stellen.py --streng <Module>` (0 Warnungen), `tools/hinweise.py <Module>`,

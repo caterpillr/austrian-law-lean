@@ -34,6 +34,10 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abgefragt am 29. 12. 2026, Justiz: § 332 (282 Treffer, die ersten 10 gelesen, dazu eine Suche »Vergleich UND Legalzession«, 3
 Treffer), § 336 (10 Treffer), § 337 (4). VwGH und VfGH nicht abgefragt, die übrigen Treffer nicht gelesen.
+* RS0045190: »Der Forderungsübergang erfolgt sowohl nach § 1542 RVO (deutscher Rechtsbereich) als nach österreichischem Recht
+  sofort mit der Entstehung des Schadenersatzanspruches.« RS0085413: »Da in den Fällen der Legalzession der Forderungsübergang
+  schon im Zeitpunkt des schädigenden Ereignisses eintritt, führt eine Legalzession im Ergebnis zu einer Versagung der
+  Vorteilsausgleichung«. Zum Zeitpunkt wird nichts gerechnet.
 * RS0030708 (OGH): Übergang nur bei kongruenter und zeitlicher Deckung. Modell: Die Leistung ist je Schadensposten Eingabe.
 * RS0027370 (OGH, Quotenvorrecht): »Bei der Ermittlung des Betrages, auf den der Geschädigte dem Schädiger gegenüber Anspruch hat,
   ist der Schaden zunächst ohne Bedachtnahme auf die Leistungen des Legalzessionars zu ermitteln und um die Mitverschuldensquote
@@ -59,8 +63,9 @@ des Verletzten in allen anderen Belangen vor. RS0031499 (1977, bis 2017): Außer
 Versicherungsträger gleich zu behandeln und verhältnismäßig zu befriedigen. **Modell:** Die übrigen Ansprüche des Geschädigten sind
 nicht gerechnet; die Verteilung hier betrifft Schmerzengeld und Versicherungsträger.
 
-* **Verzicht.** § 332 nennt keinen Verzicht des Geschädigten. RS0084950 behandelt ihn nur zur deutschen Vorläuferbestimmung; das
-  Modell rechnet nur die Zahlung oder den Vergleich (§ 332 Abs 2, RS0084961).
+* **Verzicht.** § 332 nennt keinen Verzicht des Geschädigten. RS0083656 (7Ob16/95): »Ein vor dem schädigenden Ereignis gegenüber
+  dem Schädiger abgegebener Verzicht des Sozialversicherten auf alle seine Schadenersatzansprüche ist gegenüber dem
+  Sozialversicherer nicht wirksam.« Modell: `verzichtWirktGegenVersicherung`; für einen Verzicht nach dem Ereignis offen.
 
 ## Befunde
 
@@ -78,6 +83,8 @@ von Rest und Forderungen ergeben beide Zweige dieselbe Zahl. `verjaehrung337Abs2
 
 ## Nicht modelliert
 
+* Der Zeitpunkt des Übergangs (RS0045190, RS0085413: mit der Entstehung des Anspruchs): Er ist keine Eingabe; wer vorher
+  zahlt oder verzichtet, ist nur in `verzichtWirktGegenVersicherung` unterschieden.
 * § 332 Abs 2 Satz 1: ob und wie weit der Träger anrechnet, ist Ermessen (Eingabe `angerechnet`).
 * § 332 Abs 1 Satz 3: welcher Teil der Einnahmen nicht durch die Sozialversicherung gedeckt ist, ist Eingabe.
 * § 336 Satz 1: die weitere Haftung des Ersatzpflichtigen über die Versicherungssumme hinaus bleibt unberührt.
@@ -164,17 +171,22 @@ def anspruchNachAnrechnung (uebergegangen gezahlt angerechnet : Nat) (inUnkenntn
     kann: offen. -/
 def vergleichWirktGegenVersicherung (schaedigerWusste : Bool) : Wertung := if schaedigerWusste then nein else offen
 
+/-- RS0083656: Ein vor dem schädigenden Ereignis abgegebener Verzicht des Versicherten auf alle Ansprüche wirkt nicht gegen den
+    Versicherungsträger. Für einen späteren Verzicht sagt der Rechtssatz nichts: offen. -/
+def verzichtWirktGegenVersicherung (vorDemEreignis : Bool) : Wertung := if vorDemEreignis then nein else offen
+
 /-! ## Regress gegen Arbeitskollegen und Mitschüler (§ 332 Abs 5 und 6) -/
 
 /-- Wie weit der Träger gegen den Schädiger vorgehen kann. -/
 inductive Regress where
   | ausgeschlossen
   | bisVersicherungssumme (cent : Nat)
-  | unbegrenzt
+  /-- § 332 Abs 5 beschränkt nicht; ob und bis zu welcher Höhe nach den allgemeinen Regeln Ersatz besteht, ist nicht gesagt. -/
+  | keineBeschraenkungNachAbs5
   deriving DecidableEq, Repr
 
 /-- § 332 Abs 5 und 6: Gegen einen Dienstnehmer im selben Betrieb (oder, nach Abs 6, einen Mitschüler derselben Schule) nur bei
-    Vorsatz oder grober Fahrlässigkeit (dann unbegrenzt) oder bei einem Verkehrsmittel mit erhöhter Haftpflicht (dann nur bis zur
+    Vorsatz oder grober Fahrlässigkeit (dann ohne Beschränkung nach Abs 5) oder bei einem Verkehrsmittel mit erhöhter Haftpflicht (dann nur bis zur
     Haftpflichtsumme). Sonst gelten die allgemeinen Regeln.
     @key 10008147/p332/abs5/satz1
     @key 10008147/p332/abs5/lita
@@ -182,8 +194,8 @@ inductive Regress where
     @key 10008147/p332/abs5/s1
     @key 10008147/p332/abs6 -/
 def regressKollege (selberBetriebOderSchule : Bool) (verschulden : Verschuldensgrad) (verkehrsmittel : Bool) (summe : Nat) : Regress :=
-  if !selberBetriebOderSchule then .unbegrenzt
-  else if verschulden = .vorsatz ∨ verschulden = .grob then .unbegrenzt
+  if !selberBetriebOderSchule then .keineBeschraenkungNachAbs5
+  else if verschulden = .vorsatz ∨ verschulden = .grob then .keineBeschraenkungNachAbs5
   else if verkehrsmittel then .bisVersicherungssumme summe
   else .ausgeschlossen
 
@@ -239,7 +251,7 @@ theorem quotenvorrecht_statt_differenz :
 /-- § 332 Abs 5: Gegen den Kollegen ohne Verkehrsmittel und ohne grobes Verschulden kein Regress. -/
 theorem kollege_nur_bei_grob_oder_verkehr (s : Nat) :
     regressKollege true .leicht false s = .ausgeschlossen ∧ regressKollege true .keines false s = .ausgeschlossen ∧
-    regressKollege true .grob false s = .unbegrenzt ∧ regressKollege true .leicht true s = .bisVersicherungssumme s := by
+    regressKollege true .grob false s = .keineBeschraenkungNachAbs5 ∧ regressKollege true .leicht true s = .bisVersicherungssumme s := by
   simp [regressKollege]
 
 /-! ## Beispiele -/
@@ -250,13 +262,16 @@ example : uebergang .verdienstentgang false 1000 600 = 600 ∧ bleibt .verdienst
     leistungserbringer true .sonstiger = .pensionsversicherung ∧ leistungserbringer false .sonstiger = .sonstiger ∧
     pauschaleBehandlung true 3 4000 = some 6000 ∧ pauschaleBehandlung false 3 4000 = none := by decide +kernel
 
+/-- Verzicht vor dem Ereignis wirkt nicht; danach offen. -/
+example : verzichtWirktGegenVersicherung true = nein ∧ verzichtWirktGegenVersicherung false = offen := by decide
+
 /-- Anrechnung nur bei Unkenntnis; Vergleich ohne und mit Kenntnis. -/
 example : anspruchNachAnrechnung 500 300 1000 true = 200 ∧ anspruchNachAnrechnung 500 300 100 true = 400 ∧
     anspruchNachAnrechnung 500 300 300 false = 500 ∧ vergleichWirktGegenVersicherung true = nein ∧
     vergleichWirktGegenVersicherung false = offen := by decide
 
 /-- Mitschüler derselben Schule wie Kollege; anderer Betrieb: allgemeine Regeln. -/
-example : regressKollege false .keines false 0 = .unbegrenzt ∧ regressKollege true .vorsatz true 5 = .unbegrenzt ∧
+example : regressKollege false .keines false 0 = .keineBeschraenkungNachAbs5 ∧ regressKollege true .vorsatz true 5 = .keineBeschraenkungNachAbs5 ∧
     regressKollege true .keines true 5 = .bisVersicherungssumme 5 := by decide
 
 /-- § 336: Summe 1 000, festgestelltes Schmerzengeld 400, zwei Träger mit 600 und 300: Sie teilen den Rest von 600 im

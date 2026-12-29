@@ -32,7 +32,12 @@ Abgefragt am 29. 12. 2026, Justiz: § 324 (14 Treffer, 10 gelesen), § 327 (1), 
 * RS0109544, RS0084938 (§ 324 Abs 3 und 4): Legalzession, kein Ersatzanspruch neben dem Pensionsanspruch. Das Modell rechnet
   `uebergang324` als Teil der Pension.
 * RS0066396: Der nicht übergegangene Teil bleibt dem Berechtigten; unpfändbar ist nur dieser Rest nicht mehr.
-* RS0125165 (10ObS76/08m): »Die Ausgleichszulage ist eine Pension im Sinn des § 327 ASVG.« Eingabe `pension` kann sie enthalten.
+* RS0125165 (10ObS76/08m): »Die Ausgleichszulage ist eine Pension im Sinn des § 327 ASVG.« Gesagt zu § 327; dass die Eingabe
+  `pension` in § 324 Abs 3 sie enthalten kann, ist eine Analogie (dort spricht der Wortlaut von ‚Zulagen und Zuschlägen‘).
+* RS0107691 (3Ob24/97v), zur Pfändung: »Liegt der Rang der Pfändung einer Invaliditätspension nach dem Eintritt der Legalzession
+  nach § 324 Abs 3 ASVG, ist für die Berechnung des Existenzminimums die gesamte Pension und nicht nur der dem Verpflichteten
+  verbleibende zwanzigprozentige Anteil (plus Sonderzahlung) zugrundezulegen.« Er setzt voraus, dass die Sonderzahlung neben
+  dem Rest beim Pensionisten ist; zur Voraussetzung nach § 105 Abs 2 sagt er nichts.
 * RS0133876 (3Ob113/21w), zu § 324 Abs 4: verlangt eine »24‑Stunden‑Rundumbetreuung«. Eingabe `rundumbetreuung`.
 * RS0060135, RS0084933: Der Sozialhilfeträger kann wegen der nicht gedeckten Verpflegskosten gegen Pflegling und
   Unterhaltspflichtige vorgehen (alte Fürsorge); seit § 330a ist der Vermögenszugriff bei stationärer Pflege unzulässig, was hier
@@ -49,15 +54,17 @@ Abgefragt am 29. 12. 2026, Justiz: § 324 (14 Treffer, 10 gelesen), § 327 (1), 
 
 ## Befunde
 
-* **Mindestens ein Fünftel der Pension und die Sonderzahlungen bleiben (`rest_mindestens_ein_fuenftel`,
-  Sonderzahlung nach `ASVG.Auszahlung104`):** Der Übergang nach § 324 Abs 3 erfasst höchstens 80 Prozent; die 13. und 14. Zahlung wird nach
-  § 105 Abs 2 nur geleistet, wenn sie dem Berechtigten ungeschmälert zukommt.
+* **Mindestens ein Fünftel der Pension geht nicht über (`rest_mindestens_ein_fuenftel`):** Der Übergang nach § 324 Abs 3 erfasst
+  höchstens 80 Prozent. Die 13. und 14. Zahlung wird nach § 105 Abs 2 nur geleistet, wenn sie dem Berechtigten ungeschmälert
+  zukommt (`ASVG.Auszahlung104`). Landesrecht kann weitere Beiträge aus dem Einkommen verlangen (nicht hier gerechnet; etwa
+  `SbgSHG.Ansprueche`).
 
 ## Annahmen
 
 1. ‚Unterhaltsberechtigte Angehörige‘ ist die Zahl derer, für die kraft Gesetzes Unterhalt zu leisten ist (Eingabe); mit dem
    ersten gilt 50 statt 80 Prozent, jeder weitere kürzt um 10 Prozentpunkte, nie unter null.
-2. ‚Dem Angehörigen verbleibender Teil der Pension‘ (Satz 3) und das Nettoeinkommen (§ 292 Abs 3) sind Eingaben; der Richtsatz
+2. ‚Dem Angehörigen verbleibender Teil der Pension‘ (Satz 3) und das Nettoeinkommen (§ 292 Abs 3) sind Eingaben je Angehörigem, die
+   Fehlbeträge werden addiert; der Richtsatz
    nach § 293 Abs 1 lit a sublit bb ist Eingabe.
 3. Fristenden an Samstag, Sonntag oder Feiertag sind offen.
 4. § 330 Abs 3 sagt nicht, ob die Benachrichtigung vor der Fälligkeit liegen muss; das Modell verlangt nur, dass beides geschehen ist.
@@ -67,6 +74,7 @@ Zuerkennung beide Wahl derselbe Tag.
 
 ## Nicht modelliert
 
+* Fristverlängerungen und Hemmungen des Frühjahrs 2020 (COVID-19); ob sie § 330 erfassen, ist nicht geprüft.
 * § 324 Abs 1 (Grundversorgung des Bundes wird wie Sozialhilfe behandelt, keine eigene Eingabe); § 327: welche Leistungen nach § 325
   oder § 326 schon gedeckt sind, ist Eingabe.
 * § 331: Bevorschussung nach dem AlVG, dort gerechnet (`AlVG.Pensionsleistungen`).
@@ -86,10 +94,10 @@ open AustrianLawLean.Grundlagen.Wertung.Wertung
 
 /-! ## Ersatz an den Sozialhilfeträger (§ 324 Abs 1 und 2) -/
 
-/-- § 324 Abs 2: Ersatz für Geldleistungen nur, wenn sie während des Feststellungsverfahrens oder bei nachgewiesener verspäteter
+/-- § 324 Abs 2: Die Schranke des Abs 2 allein (kein Anspruch daraus): Ersatz für Geldleistungen nur, wenn sie während des Feststellungsverfahrens oder bei nachgewiesener verspäteter
     Auszahlung gewährt werden; für Sachleistungen ohne diese Schranke.
     @key 10008147/p324/abs2 -/
-def ersatzGebuehrt (geldleistung waehrendVerfahren verspaeteteAuszahlungNachgewiesen : Bool) : Bool :=
+def ersatzNichtGesperrt324Abs2 (geldleistung waehrendVerfahren verspaeteteAuszahlungNachgewiesen : Bool) : Bool :=
   !geldleistung || waehrendVerfahren || verspaeteteAuszahlungNachgewiesen
 
 /-- § 324 Abs 1 Satz 1: Bei Geldleistungen höchstens bis zur Höhe der Versicherungsleistung, auf die der Unterstützte in dieser
@@ -135,15 +143,15 @@ def uebergangVorRichtsatz (l : Lesart) (pension verpflegskosten angehoerige : Na
     else min verpflegskosten (pension * 50 / 100) - pension * (10 * (angehoerige - 1)) / 100
 
 /-- § 324 Abs 3 Satz 3: Der Übergang vermindert sich in dem Maß, als der dem Angehörigen verbleibende Teil der Pension samt
-    dessen sonstigem Nettoeinkommen den Richtsatz nicht erreicht.
+    dessen sonstigem Nettoeinkommen den Richtsatz nicht erreicht. `angehoerige` ist je Unterhaltsberechtigtem das Paar (verbleibender
+    Teil, sonstiges Nettoeinkommen); ein Überschuss des einen gleicht den Fehlbetrag des anderen nicht aus.
     @key 10008147/p324/abs3/satz3 -/
-def uebergang324 (l : Lesart) (pension verpflegskosten angehoerige verbleibend netto richtsatz : Nat) : Nat :=
-  let u := uebergangVorRichtsatz l pension verpflegskosten angehoerige
-  if angehoerige = 0 then u else u - (richtsatz - (verbleibend + netto))
+def uebergang324 (l : Lesart) (pension verpflegskosten : Nat) (angehoerige : List (Nat × Nat)) (richtsatz : Nat) : Nat :=
+  uebergangVorRichtsatz l pension verpflegskosten angehoerige.length - (angehoerige.map (fun a => richtsatz - (a.1 + a.2))).sum
 
 /-- Was dem Berechtigten (und seinen Angehörigen) von der laufenden Pension bleibt. -/
-def restPension (l : Lesart) (pension verpflegskosten angehoerige verbleibend netto richtsatz : Nat) : Nat :=
-  pension - uebergang324 l pension verpflegskosten angehoerige verbleibend netto richtsatz
+def restPension (l : Lesart) (pension verpflegskosten : Nat) (angehoerige : List (Nat × Nat)) (richtsatz : Nat) : Nat :=
+  pension - uebergang324 l pension verpflegskosten angehoerige richtsatz
 
 /-- § 324 Abs 3 Satz 4: Die für Angehörige belassenen Beträge können unmittelbar an diese gezahlt werden (kein Anspruch darauf).
     @key 10008147/p324/abs3/satz4 -/
@@ -220,19 +228,20 @@ inductive Sozialhilfeleistung where
   | sonstige
   deriving DecidableEq, Repr
 
-/-- §§ 325 Abs 2, 326 Abs 2 und 327 Satz 1: Aus welchem Zweig die Sozialhilfeleistung zu ersetzen ist: Krankheit aus der
-    Kranken-, Arbeitsunfall und Bestattung (Teilersatz der Bestattungskosten) aus der Unfall-, sonst aus der
-    Pensionsversicherung.
+/-- §§ 325 Abs 2, 326 Abs 2 und 327 Satz 1: Aus welchem Zweig die Sozialhilfeleistung zu ersetzen ist. Aus der Kranken- oder
+    Unfallversicherung nur, wenn dort ein Ersatzanspruch nach § 325 bzw. § 326 besteht (`anspruch325oder326`, der Anspruch zur Art
+    der Leistung; Bestattung: § 326 Abs 2 Z 1); sonst aus der Pensionsversicherung (§ 327 Satz 1).
     @key 10008147/p325/abs2
     @key 10008147/p326/abs2/satz1
     @key 10008147/p326/abs2/z1
     @key 10008147/p326/abs2/z2
     @key 10008147/p327/t1/satz1 -/
-def ersatzAus : Sozialhilfeleistung → Zweig
-  | .bestattung => .unfallversicherung
-  | .wegenKrankheit => .krankenversicherung
-  | .wegenArbeitsunfall => .unfallversicherung
-  | .sonstige => .pensionsversicherung
+def ersatzAus (art : Sozialhilfeleistung) (anspruch325oder326 : Bool) : Zweig :=
+  match art, anspruch325oder326 with
+  | .bestattung, true => .unfallversicherung
+  | .wegenKrankheit, true => .krankenversicherung
+  | .wegenArbeitsunfall, true => .unfallversicherung
+  | _, _ => .pensionsversicherung
 
 /-- Leistungen der Pensionsversicherung. -/
 inductive PvLeistung where
@@ -297,39 +306,34 @@ def anteil330b (jahr land gesamt : Nat) : Option Rat :=
 
 /-! ## Sätze -/
 
-/-- § 324 Abs 3: Bei jeder Lesart und jeder Angehörigenzahl bleibt mindestens ein Fünftel der Pension. -/
-theorem rest_mindestens_ein_fuenftel (l : Lesart) (p v n verb netto r : Nat) :
-    p - p * 80 / 100 ≤ restPension l p v n verb netto r := by
-  have h : uebergangVorRichtsatz l p v n ≤ p * 80 / 100 := by
+/-- § 324 Abs 3: Bei jeder Lesart und jeder Angehörigenzahl gehen mindestens ein Fünftel der Pension nicht über. -/
+theorem rest_mindestens_ein_fuenftel (l : Lesart) (p v : Nat) (a : List (Nat × Nat)) (r : Nat) :
+    p - p * 80 / 100 ≤ restPension l p v a r := by
+  have h : uebergangVorRichtsatz l p v a.length ≤ p * 80 / 100 := by
     unfold uebergangVorRichtsatz
     cases l
-    · have : grenzeProzent n ≤ 80 := by unfold grenzeProzent; split <;> omega
+    · have : grenzeProzent a.length ≤ 80 := by unfold grenzeProzent; split <;> omega
       exact Nat.le_trans (Nat.min_le_right _ _) (Nat.div_le_div_right (Nat.mul_le_mul_left p this))
-    · show (if n = 0 then _ else _) ≤ _
+    · show (if a.length = 0 then _ else _) ≤ _
       split
       · exact Nat.min_le_right _ _
       · exact Nat.le_trans (Nat.sub_le _ _)
           (Nat.le_trans (Nat.min_le_right _ _) (Nat.div_le_div_right (Nat.mul_le_mul_left p (by decide))))
-  have h2 : uebergang324 l p v n verb netto r ≤ uebergangVorRichtsatz l p v n := by
-    unfold uebergang324
-    dsimp only
-    split <;> omega
+  have h2 : uebergang324 l p v a r ≤ uebergangVorRichtsatz l p v a.length := Nat.sub_le _ _
   unfold restPension; omega
 
 /-- Der Übergang übersteigt nie die Verpflegskosten. -/
-theorem uebergang_hoechstens_kosten (l : Lesart) (p v n verb netto r : Nat) :
-    uebergang324 l p v n verb netto r ≤ v := by
-  have h : uebergangVorRichtsatz l p v n ≤ v := by
+theorem uebergang_hoechstens_kosten (l : Lesart) (p v : Nat) (a : List (Nat × Nat)) (r : Nat) :
+    uebergang324 l p v a r ≤ v := by
+  have h : uebergangVorRichtsatz l p v a.length ≤ v := by
     unfold uebergangVorRichtsatz
     cases l
     · exact Nat.min_le_left _ _
-    · show (if n = 0 then _ else _) ≤ _
+    · show (if a.length = 0 then _ else _) ≤ _
       split
       · exact Nat.min_le_left _ _
       · exact Nat.le_trans (Nat.sub_le _ _) (Nat.min_le_left _ _)
-  unfold uebergang324
-  dsimp only
-  split <;> omega
+  exact Nat.le_trans (Nat.sub_le _ _) h
 
 /-- § 105 Abs 2: Die Sonderzahlung wird im Heim nur geleistet, wenn sie dem Berechtigten ganz zukommt, dann in voller Höhe. -/
 theorem sonderzahlung_bleibt_im_heim (s : Nat) : sonderzahlungImHeim s true = s ∧ sonderzahlungImHeim s false = 0 := ⟨rfl, rfl⟩
@@ -353,10 +357,13 @@ example : uebergangVorRichtsatz .grenze 150000 50000 2 = 50000 ∧ uebergangVorR
 
 /-- Richtsatz 1 300 Euro: Bleiben dem Angehörigen 750 Euro und hat er 400 Euro netto, sinkt der Übergang um 150 Euro; reichen
     900 Euro Netto, bleibt er. Ohne Angehörige zählt der Richtsatz nicht. -/
-example : uebergang324 .grenze 150000 300000 1 75000 40000 130000 = 60000 ∧
-    uebergang324 .grenze 150000 300000 1 75000 90000 130000 = 75000 ∧
-    uebergang324 .grenze 150000 300000 0 0 0 130000 = 120000 ∧
-    restPension .grenze 150000 300000 0 0 0 0 = 30000 := by decide
+example : uebergang324 .grenze 150000 300000 [(75000, 40000)] 130000 = 60000 ∧
+    uebergang324 .grenze 150000 300000 [(75000, 90000)] 130000 = 75000 ∧
+    uebergang324 .grenze 150000 300000 [] 130000 = 120000 ∧
+    restPension .grenze 150000 300000 [] 0 = 30000 := by decide
+
+/-- Zwei Angehörige: Der Überschuss des einen (200 Euro) gleicht den Fehlbetrag des anderen (150 Euro) nicht aus: 600 minus 150. -/
+example : uebergang324 .grenze 150000 300000 [(75000, 40000), (75000, 75000)] 130000 = 45000 := by decide
 
 /-- Empfänger je Unterbringung; der Maßnahmenvollzug braucht Rundumbetreuung. -/
 example : empfaenger .sozialhilfe false = some .sozialhilfetraeger ∧ empfaenger .jugendwohlfahrt false = some .jugendwohlfahrt ∧
@@ -369,13 +376,15 @@ example : empfaenger .sozialhilfe false = some .sozialhilfetraeger ∧ empfaenge
 example : ersatzGeld 90000 70000 = 70000 ∧ ersatzGeld 50000 70000 = 50000 ∧
     ersatzSachleistung 500 400 false = some 400 ∧ ersatzSachleistung 500 400 true = none ∧
     deckelBeiAngehoerigen true 1000 200 = 200 ∧ deckelBeiAngehoerigen false 1000 200 = 1000 ∧
-    ersatzGebuehrt true false false = false ∧ ersatzGebuehrt true true false = true ∧ ersatzGebuehrt true false true = true ∧
-    ersatzGebuehrt false false false = true := by decide
+    ersatzNichtGesperrt324Abs2 true false false = false ∧ ersatzNichtGesperrt324Abs2 true true false = true ∧ ersatzNichtGesperrt324Abs2 true false true = true ∧
+    ersatzNichtGesperrt324Abs2 false false false = true := by decide
 
 /-- §§ 325 bis 327: derselbe Grund, der Zweig, nur Pension und Übergangsgeld. -/
 example : ersatzAusSelbemGrund 7 7 = true ∧ ersatzAusSelbemGrund 7 8 = false ∧
-    ersatzAus .wegenKrankheit = .krankenversicherung ∧ ersatzAus .bestattung = .unfallversicherung ∧
-    ersatzAus .wegenArbeitsunfall = .unfallversicherung ∧ ersatzAus .sonstige = .pensionsversicherung ∧
+    ersatzAus .wegenKrankheit true = .krankenversicherung ∧ ersatzAus .wegenKrankheit false = .pensionsversicherung ∧
+    ersatzAus .bestattung true = .unfallversicherung ∧ ersatzAus .bestattung false = .pensionsversicherung ∧
+    ersatzAus .wegenArbeitsunfall true = .unfallversicherung ∧ ersatzAus .wegenArbeitsunfall false = .pensionsversicherung ∧
+    ersatzAus .sonstige true = .pensionsversicherung ∧
     pvLeistungHeranziehbar .pension = true ∧ pvLeistungHeranziehbar .ausgleichszulage = true ∧
     pvLeistungHeranziehbar .uebergangsgeld306 = true ∧ pvLeistungHeranziehbar .andere = false := by decide
 
