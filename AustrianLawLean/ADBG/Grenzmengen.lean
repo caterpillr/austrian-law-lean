@@ -1,0 +1,167 @@
+import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.ADBG.GrenzmengenDaten
+import AustrianLawLean.Grundlagen.Wertung
+
+/-!
+# Anti-Doping-Bundesgesetz 2021: Grenzmenge beim Besitz (§ 28 Abs 2), mit Anlage 1 der Grenzmengenverordnung 2015
+
+Fassung: RIS, Anti-Doping-Bundesgesetz 2021 (Gesetzesnummer `20011421`), geltende Fassung am 29. Dezember 2026.
+§ 28 (`NOR40271368`, in der Fassung von 25. Juli 2025; frühere Fassung `NOR40204005`, 25. Mai 2018 bis 24. Juli 2025;
+ob Absatz 2 sich dabei geändert hat, ist nicht verglichen: die ältere Fassung ist hier nicht gelesen). § 28 Abs 7 in der Fassung des Informationsfreiheits-Anpassungsgesetzes
+(BGBl. I Nr. 50/2025, in Kraft mit dem Tag nach der Kundmachung). Übergangsbestimmungen § 36.
+
+Anti-Doping-Grenzmengenverordnung 2015 (Gesetzesnummer `20009052`), § 1 (`NOR40167435`) und Anlage 1 (`NOR40167437`),
+Daten in `ADBG/GrenzmengenDaten.lean`.
+
+## Geltungsbeginn
+
+Die Verordnung gilt seit 1. Jänner 2015. § 28 Abs 2 in der jetzigen Fassung seit 25. Juli 2025 (Änderung durch das Anpassungsgesetz); der Wortlaut des Absatzes 2 blieb dabei unverändert. Ob der Besitz vor 2015 nach einer anderen Verordnung zu prüfen wäre (Grenzmengenverordnung 2010, außer Kraft mit Ablauf des 31. Dezember 2014), ist hier nicht modelliert: Das Modell gibt für Fälle davor nichts an.
+
+## Was der Text sagt
+
+§ 28 Abs 2: Ebenso ist zu bestrafen, wer „in der Verbotsliste genannte anabole Substanzen, Peptidhormone, Wachstumsfaktoren, verwandte Substanzen und Mimetika, Hormone und Stoffwechsel-Modulatoren vorschriftswidrig in einer die Grenzmenge (Abs. 7) übersteigenden Menge mit dem Vorsatz besitzt, dass sie zu Zwecken des Dopings im Zusammenhang mit jeglicher sportlichen Aktivität in Verkehr gesetzt oder bei Sportlerinnen und Sportlern oder anderen angewendet werden.“
+
+§ 28 Abs 7 (Satz 1): Die Grenzmenge ist „die Untergrenze jener Menge …, die geeignet ist, in großem Ausmaß eine Gefahr für das Leben oder die Gesundheit von Menschen herbeizuführen (Grenzmenge)“, bezogen auf die Reinsubstanz des Wirkstoffes. Festgesetzt wird sie mit Verordnung.
+
+§ 28 Abs 6: Nach Abs 1 bis 5 ist der Täter nur zu bestrafen, wenn die Tat nicht nach anderen Bestimmungen mit strengerer Strafe bedroht ist.
+
+## Annahmen (Lesarten)
+
+* **Übersteigen:** „übersteigende Menge“ heißt strikt mehr als die Grenzmenge. Genau die Grenzmenge erreicht sie nicht.
+* **Vorschriftswidrig:** Eingabe (Tatfrage). Ist der Besitz erlaubt, scheidet Abs 2 aus.
+* **Mengen je Stoff:** Die Menge ist die Reinsubstanz des Wirkstoffes (§ 28 Abs 7). Die Eingabe muss in der Einheit der Anlage kommen (Mikrogramm oder IE). Ein Umrechnen von Ester oder Zubereitung ist Sache des Aufrufers (Anlage 1, Gruppe 1.1.a: Ester auf die freie Verbindung).
+* **Stichtag:** Für Taten vor 1. Jänner 2021 gibt das Modell `offen`: dann gilt das ADBG 2007, dessen Wortlaut hier nicht gelesen ist.
+* **Verordnung gilt:** Die Verordnung von 2015 nennt in § 1 „die Grenzmenge … nach § 22a Abs. 7 des Anti-Doping-Bundesgesetzes 2007“. Dieses Gesetz ist mit Ablauf des 31. Dezember 2020 außer Kraft getreten (§ 35 Abs 1 ADBG 2021). § 22a Abs 7 gibt es im ADBG 2021 nicht; das richtige Ziel ist § 28 Abs 7. Ob die Verordnung auf dieser Grundlage weitergilt, ist eine Lesart, die der Aufrufer als Eingabe `verordnungGilt` setzt. Voreinstellung: `offen`. Das RIS führt die Verordnung als geltend, und § 36 enthält keine Regel dazu. Das Modell rechnet nur, wenn die Eingabe `ja` ist.
+* **Auffangzeile:** „Andere exogene anabol-androgen wirkende Steroide 100 mg“ gilt nur, wenn der Stoff dieser Gruppe angehört. Das Modell nennt nur namentlich genannte Stoffe. Für alle anderen gibt es keine Grenzmenge in der Anlage: das Ergebnis ist `nichtGeregelt` (nicht „nein“).
+* **Vorsatz und strengere Strafe:** Eingaben (Wertungen). Vorsatz zum Inverkehrbringen oder Anwenden ist eine Rechtsfrage am Einzelfall, die Voreinstellung ist `offen`.
+
+## Rechtsprechung
+
+Gesucht am 29. Dezember 2026 nach dem Titel „Anti-Doping-Bundesgesetz“ in Vwgh, Lvwg und Vfgh: kein Rechtssatz zu diesem Gesetz im RIS. Eine Suche in der Justiz (Strafsachen) ist nicht gemacht; dort bleibt die Auslegung von „Vorsatz“ und „Grenzmenge“ offen.
+
+## Befunde
+
+* Bei der Grenzmenge selbst heißt Gleichheit „nicht übersteigend“: Eine Menge von genau 67 000 Mikrogramm Testosteron in Pflasterform ist nicht über der Grenzmenge (Satz `pflaster_gleich_nicht_ueberschritten`).
+* Fehlt der Stoff in der Anlage, bleibt das Ergebnis `nichtGeregelt`. Daraus folgt nichts Negatives: Schweigen des Textes ist kein „nein“ (Satz `unbekannt_nicht_nein`).
+* Abs 2 verlangt den Vorsatz zum Inverkehrbringen oder Anwenden. Ohne ihn ist das Ergebnis `nein` für Abs 2 (Satz `ohne_vorsatz_nein`); andere Tatbestände, etwa Abs 1 oder Abs 3 bis 5, sind nicht geprüft.
+
+## Nicht modelliert
+
+* § 28 Abs 1 (Inverkehrsetzen, Anwenden, Blutdoping, Gendoping), Abs 3 bis 5 (Schwerfälle), Abs 8: nicht Gegenstand dieses Moduls.
+* Die Verordnung 2010 vor 2015 und ihr Verhältnis zur Tat vor 2015: nicht geprüft.
+* Ester-Umrechnung und Zubereitungen außer Pflaster und Depot: Eingabe des Aufrufers, nicht im Modell.
+* Die Anlage nennt in Gruppe 1.1.a nur „andere“ Steroide als Auffang: kein Stoff nach Name, kein Modell.
+
+Keine Rechtsauskunft. Siehe README.
+-/
+
+namespace AustrianLawLean.ADBG.Grenzmengen
+
+open AustrianLawLean.Grundlagen
+open AustrianLawLean.Grundlagen.Wertung
+open AustrianLawLean.Grundlagen.Wertung.Wertung
+open AustrianLawLean.ADBG.GrenzmengenDaten
+
+/-- Ergebnis des Vergleichs mit der Anlage: die Grenzmenge wird übersteigen, nicht übersteigen, oder die Anlage kennt
+    den Stoff nicht (bzw. nicht in dieser Einheit). -/
+inductive Ergebnis where
+  | ueberschritten
+  | nichtUeberschritten
+  | nichtGeregelt
+  deriving DecidableEq, Repr
+
+/-- Die Zeile der Anlage für Stoff und Form. Auffangzeilen werden nicht nach dem Namen gefunden. -/
+def suche (name : String) (form : Form) : Option Eintrag :=
+  eintraege.find? fun e =>
+    !e.auffang && e.name == name && (e.form == .alle || e.form == form)
+
+/-- Vergleich mit der Grenzmenge: strikt mehr als die Grenzmenge übersteigt sie (§ 28 Abs 2). -/
+def pruefe (name : String) (form : Form) (einheit : Einheit) (menge : Nat) : Ergebnis :=
+  match suche name form with
+  | none => .nichtGeregelt
+  | some e =>
+    if e.einheit != einheit then .nichtGeregelt
+    else if menge > e.menge then .ueberschritten
+    else .nichtUeberschritten
+
+/-- Beginn der Fassung des § 28 Abs 2 (ADBG 2021, § 35 Abs 1). Für Taten davor gilt das ADBG 2007, nicht modelliert. -/
+def fassungBeginn : Datum := { jahr := 2021, monat := 1, tag := 1 }
+
+/-- Besitz in einer die Grenzmenge übersteigenden Menge, § 28 Abs 2 (nur dieser Absatz). Der Stichtag ist der Tag der Tat.
+    Die Eingaben: `vorschriftswidrig` (Tatfrage), `vorsatz` (Rechtsfrage), `strengerAndere` (§ 28 Abs 6),
+    `verordnungGilt` (Lesart, siehe Kopf). Ergebnis `ja` heißt: Abs 2 ist erfüllt; `nein`: Abs 2 scheidet aus;
+    `offen`: die Lage hängt an einer offenen Frage. -/
+def besitzStrafbar (stichtag : Datum) (name : String) (form : Form) (einheit : Einheit) (menge : Nat)
+    (vorschriftswidrig : Bool) (vorsatz strengerAndere verordnungGilt : Wertung) : Wertung :=
+  if vorschriftswidrig = false then nein
+  else if Datum.lt stichtag fassungBeginn then offen
+  else if vorsatz = nein then nein
+  else if strengerAndere = ja then nein
+  else if verordnungGilt ≠ ja then offen
+  else match pruefe name form einheit menge with
+    | .nichtUeberschritten => nein
+    | .nichtGeregelt => offen
+    | .ueberschritten => if vorsatz = ja ∧ strengerAndere = nein then ja else offen
+
+/-! ## Sätze -/
+
+/-- Gleichheit ist nicht Übersteigen: 67 000 Mikrogramm Testosteron im Pflaster liegen genau auf der Grenzmenge. -/
+theorem pflaster_gleich_nicht_ueberschritten :
+    pruefe "Testosteron" .pflaster .mikrogramm 67000 = .nichtUeberschritten := by
+  decide
+
+/-- Ein Mikrogramm mehr übersteigt die Grenzmenge. -/
+theorem pflaster_ein_mehr_ueberschritten :
+    pruefe "Testosteron" .pflaster .mikrogramm 67001 = .ueberschritten := by
+  decide
+
+/-- Unbekannter Stoff: kein „nein“, sondern nicht geregelt. -/
+theorem unbekannt_nicht_nein :
+    pruefe "Wirkstoff X" .alle .mikrogramm 1 = .nichtGeregelt := by
+  decide
+
+/-- Die Auffangzeile trifft keinen namentlich genannten Stoff. -/
+theorem auffang_nicht_nach_name :
+    pruefe "Andere exogene anabol-androgen wirkende Steroide" .alle .mikrogramm 1 = .nichtGeregelt := by
+  decide
+
+/-- Einheit falsch (Mikrogramm statt IE bei Insulin): nicht geregelt. -/
+theorem insulin_einheit_nicht_geregelt :
+    pruefe "Insuline" .alle .mikrogramm 401 = .nichtGeregelt := by
+  decide
+
+/-- Insulin über 400 IE: übersteigend. -/
+theorem insulin_ueberschritten :
+    pruefe "Insuline" .alle .ie 401 = .ueberschritten := by
+  decide
+
+/-- Zeranol: 4,5 mg sind 4 500 Mikrogramm; 4 501 übersteigt. -/
+example : pruefe "Zeranol" .alle .mikrogramm 4501 = .ueberschritten := by
+  decide
+
+/-- Tat vor 1. Jänner 2021: das ADBG 2007 gilt, dieses Modell gibt `offen`. -/
+example :
+    besitzStrafbar ⟨2020, 12, 31⟩ "Testosteron" .pflaster .mikrogramm 80000 true ja nein ja = offen := by
+  decide
+
+/-- Ohne Vorsatz scheidet Abs 2 aus (`nein`), auch bei übersteigender Menge. -/
+theorem ohne_vorsatz_nein :
+    besitzStrafbar ⟨2025, 1, 1⟩ "Testosteron" .pflaster .mikrogramm 67001 true nein nein ja = nein := by
+  decide
+
+/-- Mit Vorsatz, übersteigender Menge, keiner strengeren Strafe und geltender Verordnung: Abs 2 ist erfüllt. -/
+example :
+    besitzStrafbar ⟨2025, 1, 1⟩ "Testosteron" .pflaster .mikrogramm 67001 true ja nein ja = ja := by
+  decide
+
+/-- Lesart der Verordnung offen: das Ergebnis bleibt offen, auch wenn alles andere erfüllt ist. -/
+example :
+    besitzStrafbar ⟨2025, 1, 1⟩ "Testosteron" .pflaster .mikrogramm 67001 true ja nein offen = offen := by
+  decide
+
+/-- Feststehend schlägt offen: Mengen unter der Grenze geben `nein`, obwohl der Vorsatz offen ist. -/
+example :
+    besitzStrafbar ⟨2025, 1, 1⟩ "Testosteron" .pflaster .mikrogramm 67000 true offen nein ja = nein := by
+  decide
+
+end AustrianLawLean.ADBG.Grenzmengen
