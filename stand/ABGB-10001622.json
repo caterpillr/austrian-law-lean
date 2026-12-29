@@ -623,6 +623,7 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/ABGB/Erbrecht.lean",
+        "AustrianLawLean/ABGB/VorausvermaechtnisHausrat.lean",
         "AustrianLawLean/Faelle/ErbfallPatchwork.lean"
       ]
     },
@@ -1115,6 +1116,7 @@
         "AustrianLawLean/ABGB/Erwachsenenschutz.lean",
         "AustrianLawLean/ABGB/TestamentZerstoerung.lean",
         "AustrianLawLean/ABGB/VerjaehrungSchadenersatz.lean",
+        "AustrianLawLean/ABGB/VorausvermaechtnisHausrat.lean",
         "AustrianLawLean/Aenderungen.lean",
         "AustrianLawLean/AngG/Arbeitsvertrag.lean",
         "AustrianLawLean/Pruefungen/Arbeitsvertrag.lean"

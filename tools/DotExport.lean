@@ -18,6 +18,7 @@ import AustrianLawLean.ASVG.DiagrammInvaliditaet
 import AustrianLawLean.ASVG.DiagrammWitwenpension
 import AustrianLawLean.FAGG.DiagrammRuecktritt
 import AustrianLawLean.KSchG.DiagrammLieferung
+import AustrianLawLean.ABGB.DiagrammErbfolge
 import AustrianLawLean.MRG.DiagrammKuendigung
 import AustrianLawLean.MRG.DiagrammBefristung
 import AustrianLawLean.MRG.DiagrammMiethoehe
@@ -94,6 +95,11 @@ def beispiele : List (String × Diagramm) :=
     ("emrk-eingriff", EMRK.EingriffAblauf.pfadBeispiel),
     ("darf-das-weg", Aufbewahrung.DiagrammDarfDasWeg.diagramm),
     ("baum-faellen", Draussen.DiagrammBaum.diagramm),
+    ("erbe-start", ABGB.DiagrammErbfolge.startDiagramm),
+    ("erbe-partner", ABGB.DiagrammErbfolge.partnerDiagramm),
+    ("erbe-ohne-partner", ABGB.DiagrammErbfolge.ohneDiagramm),
+    ("erbe-ferner", ABGB.DiagrammErbfolge.fernDiagramm),
+    ("erbe-wohnung", ABGB.DiagrammErbfolge.wohnDiagramm),
     ("testament-form", Formvorschriften.DiagrammTestament.diagramm),
     ("fischen-darf-ich", JagdFischerei.DiagrammFischen.diagramm),
     ("stufenbau", Grundlagen.StufenbauDiagramm.stufenbau),

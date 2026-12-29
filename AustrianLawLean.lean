@@ -43,6 +43,7 @@ import AustrianLawLean.ABGB.BuergschaftSchutz
 import AustrianLawLean.ABGB.BuergschaftVertrag
 import AustrianLawLean.ABGB.Darlehen
 import AustrianLawLean.ABGB.Deliktsunfaehigkeit
+import AustrianLawLean.ABGB.DiagrammErbfolge
 import AustrianLawLean.ABGB.DienstbarkeitArtenEinteilung
 import AustrianLawLean.ABGB.Dienstbarkeiten
 import AustrianLawLean.ABGB.DienstbarkeitErwerbTitelModus
@@ -294,6 +295,7 @@ import AustrianLawLean.ABGB.Viehmangel
 import AustrianLawLean.ABGB.Viehpfaendung
 import AustrianLawLean.ABGB.VollmachtEnde
 import AustrianLawLean.ABGB.VollmachtVermutung
+import AustrianLawLean.ABGB.VorausvermaechtnisHausrat
 import AustrianLawLean.ABGB.Vorkaufsrecht
 import AustrianLawLean.ABGB.Vormerkung
 import AustrianLawLean.ABGB.Vorvertrag

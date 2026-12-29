@@ -1,0 +1,24 @@
+digraph "Bild 2: Mit Ehe oder eingetragener Partnerschaft" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Bild 2: Mit Ehe oder eingetragener Partnerschaft"; labelloc=t; fontname="Helvetica";
+  "p-aus" [label="Sicher geschieden oder\naufgelöst, oder lief\nein Scheidungsverfahren\nmit fertiger\nVereinbarung über die\nAufteilung?", URL="docs/AustrianLawLean/ABGB/Erbrecht.html#AustrianLawLean.ABGB.Erbrecht.EhegattenStatus.hatGesetzlichesErbrecht", tooltip="Sicher geschieden oder aufgelöst, oder lief ein Scheidungsverfahren mit fertiger Vereinbarung über die Aufteilung?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40173042/NOR40173042.html", fillcolor="#dbe9f7"];
+  "p-kinder" [label="Leben Kinder, Enkel\noder Urenkel der\nverstorbenen Person?", URL="docs/AustrianLawLean/ABGB/Erbrecht.html#AustrianLawLean.ABGB.Erbrecht.gesetzlicheErbfolge", tooltip="Leben Kinder, Enkel oder Urenkel der verstorbenen Person?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40173040/NOR40173040.html", fillcolor="#f2f2f2"];
+  "p-eltern" [label="Wie viele Elternteile\nder verstorbenen Person\nleben noch?", URL="docs/AustrianLawLean/ABGB/Erbrecht.html#AustrianLawLean.ABGB.Erbrecht.gesetzlicheErbfolge", tooltip="Wie viele Elternteile der verstorbenen Person leben noch?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40173040/NOR40173040.html", fillcolor="#f2f2f2"];
+  "ex" [label="Die frühere Partnerin\noder der frühere\nPartner erbt nicht\ngesetzlich. Rechnen Sie\ndann mit Bild 3. Ein\nTestament kann anderes\nsagen.", URL="docs/AustrianLawLean/ABGB/Erbrecht.html#AustrianLawLean.ABGB.Erbrecht.EhegattenStatus.hatGesetzlichesErbrecht", tooltip="Die frühere Partnerin oder der frühere Partner erbt nicht gesetzlich. Rechnen Sie dann mit Bild 3. Ein Testament kann anderes sagen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40173042/NOR40173042.html", fillcolor="#d0d0d0", peripheries=2];
+  "ehekinder" [label="Ehe- oder\nPartnerperson: ein\nDrittel. Die Kinder\nteilen zwei Drittel\ngleich. Für ein\nverstorbenes Kind\ntreten dessen Kinder\nein. Siehe auch Bild 5.", URL="docs/AustrianLawLean/ABGB/Erbrecht.html#AustrianLawLean.ABGB.Erbrecht.gesetzlicheErbfolge", tooltip="Ehe- oder Partnerperson: ein Drittel. Die Kinder teilen zwei Drittel gleich. Für ein verstorbenes Kind treten dessen Kinder ein. Siehe auch Bild 5.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40173040/NOR40173040.html", fillcolor="#d0d0d0", peripheries=2];
+  "elt-beide" [label="Ehe- oder\nPartnerperson: zwei\nDrittel. Jeder\nElternteil: ein\nSechstel. Siehe auch\nBild 5.", URL="docs/AustrianLawLean/ABGB/Erbrecht.html#AustrianLawLean.ABGB.Erbrecht.gesetzlicheErbfolge", tooltip="Ehe- oder Partnerperson: zwei Drittel. Jeder Elternteil: ein Sechstel. Siehe auch Bild 5.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40173040/NOR40173040.html", fillcolor="#d0d0d0", peripheries=2];
+  "elt-einer" [label="Ehe- oder\nPartnerperson: fünf\nSechstel. Der lebende\nElternteil: ein\nSechstel. Geschwister\nerben nichts. Siehe\nauch Bild 5.", URL="docs/AustrianLawLean/ABGB/Erbrecht.html#AustrianLawLean.ABGB.Erbrecht.gesetzlicheErbfolge", tooltip="Ehe- oder Partnerperson: fünf Sechstel. Der lebende Elternteil: ein Sechstel. Geschwister erben nichts. Siehe auch Bild 5.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40173040/NOR40173040.html", fillcolor="#d0d0d0", peripheries=2];
+  "elt-keiner" [label="Ehe- oder Partnerperson\nerbt alles. Geschwister\nund andere Verwandte\nerben nichts. Siehe\nauch Bild 5.", URL="docs/AustrianLawLean/ABGB/Erbrecht.html#AustrianLawLean.ABGB.Erbrecht.gesetzlicheErbfolge", tooltip="Ehe- oder Partnerperson erbt alles. Geschwister und andere Verwandte erben nichts. Siehe auch Bild 5.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40173040/NOR40173040.html", fillcolor="#d0d0d0", peripheries=2];
+  "klaeren" [label="Offen: Das lässt sich\nklären. Der Notar, der\ndas Verfahren führt,\nermittelt die Familie.\nSagen Sie ihm alles,\nwas Sie wissen.", URL="docs/AustrianLawLean/ABGB/Erbrecht.html#AustrianLawLean.ABGB.Erbrecht.gesetzlicheErbfolge", tooltip="Offen: Das lässt sich klären. Der Notar, der das Verfahren führt, ermittelt die Familie. Sagen Sie ihm alles, was Sie wissen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40172956/NOR40172956.html", fillcolor="#d0d0d0", peripheries=2];
+  "p-aus" -> "ex" [label="ja"];
+  "p-aus" -> "p-kinder" [label="nein oder\nweiß nicht"];
+  "p-kinder" -> "ehekinder" [label="ja"];
+  "p-kinder" -> "p-eltern" [label="nein"];
+  "p-eltern" -> "elt-beide" [label="beide"];
+  "p-eltern" -> "elt-einer" [label="einer"];
+  "p-eltern" -> "elt-keiner" [label="keiner"];
+  "p-eltern" -> "klaeren" [label="weiß nicht"];
+  "p-kinder" -> "klaeren" [label="unklar"];
+}

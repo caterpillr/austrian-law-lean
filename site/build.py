@@ -312,6 +312,8 @@ DIAGRAMM_SEITEN = [
     ("site/mangel-diagramm.md", "diagramme/mangel.html"),
     ("site/ruecktritt-diagramm.md", "diagramme/ruecktritt.html"),
     ("site/lieferung-diagramm.md", "diagramme/lieferung.html"),
+    ("site/erbe-diagramme.md", "diagramme/erbe.html"),
+    ("site/erbfolge-diagramm.md", "diagramme/erbfolge.html"),
     ("site/miete-diagramme.md", "diagramme/miete.html"),
     ("site/kuendigung-miete-diagramm.md", "diagramme/kuendigung-miete.html"),
     ("site/befristung-diagramm.md", "diagramme/befristung.html"),
