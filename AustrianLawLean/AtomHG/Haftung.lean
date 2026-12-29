@@ -74,7 +74,7 @@ weil die älteren Beträge und Fristen hier nicht vorliegen.
   Beweisregeln, keine Beträge und keine Fristen.
 * **§ 21 (Unwirksamkeit: Schäden an der Person).** Nur als Verbot eines Ausschlusses zu lesen; ein Vertrag wird nicht geprüft.
 * **§ 22 bis § 24 (Gerichtsstand, anzuwendendes Recht, Direktklage).** Verfahren und Kollisionsrecht.
-* **§ 25 Abs 2 Satz 1 für Halter, die nicht Verwaltungsübertreter sind.** Kein Modell; siehe `Strafe`.
+* **§ 25 (Verfolgungsverjährung und Strafbemessung nach dem VStG).** Das Modell gibt nur den Höchstbetrag, nicht die Verfolgung oder die Bemessung; `Strafe` sagt nichts über den Tatbestand des Halters oder Beförderers, der nicht Verwaltungsübertreter ist.
 * **§ 30 (Bericht an den Nationalrat), § 31 (Außerkrafttreten), § 28 (Vollziehung).** Keine Rechtsfolge für Betroffene.
 
 ## Spannungen
