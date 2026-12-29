@@ -57,8 +57,7 @@ Ebenso ohne Treffer: die Abfragen nach den Normkürzeln ‚K-KBBG‘ und ‚K-KB
 
 * Ob die Einrichtung in den Anwendungsbereich fällt (§ 1 Abs 3: etwa Praxiskindergärten, ganztägige Schulen, bloß stundenweise
   Betreuung): Die Funktionen setzen eine Einrichtung nach § 1 voraus.
-* § 3b Abs 3 Satz 2 (Förderung bei festgestelltem Bedarf: ohne weitere Voraussetzung) und Satz 3 (letzte Feststellung „am Ende des
-  letzten Kindergartenjahres“: kein bestimmter Tag).
+* § 3b Abs 3 Satz 3 (letzte Feststellung „am Ende des letzten Kindergartenjahres“: kein bestimmter Tag).
 * § 3b Abs 2, 5, 6 (slowenische Volksgruppe) und 7 (Verordnung).
 * § 14b Abs 1 bis 4 und 7 (Inhalt des Konzepts, Umsetzungsplan, Information der Landesregierung).
 * Die Anrechnung der Fortbildung auf § 12 (§ 14b Abs 6 letzter Satz).
@@ -84,15 +83,18 @@ def fruehesteFeststellung (eintritt geburt : Datum) : Option Datum :=
   if Datum.lt eintritt sprachBeginn then none
   else some (if Datum.lt eintritt (geburt.plusJahre 3) then geburt.plusJahre 3 else eintritt)
 
-/-- § 3b Abs 1: Hat die Förderung der Bildungssprache Deutsch jedenfalls stattzufinden? In einer Einrichtung ab dem vierten
-Geburtstag bis zum Schuleintritt. -/
-def foerderungPflichtAbAlter (tag geburt : Datum) (inEinrichtung schuleingetreten : Bool) : Bool :=
-  inEinrichtung && !schuleingetreten && Datum.le (geburt.plusJahre 4) tag
+/-- § 3b Abs 1 und Abs 3 Satz 2: Muss in der Einrichtung gefördert werden? Ab dem vierten Geburtstag jedenfalls, bei bei der
+Sprachstandsfeststellung festgestelltem Förderbedarf auch früher. Sonst `offen`: Abs 1 nennt eine Untergrenze, und Abs 2 (Kinder
+mit mangelnden Deutschkenntnissen, von Beginn der Betreuung an) ist nicht modelliert. -/
+def foerderungPflichtAbAlter (tag geburt : Datum) (inEinrichtung schuleingetreten bedarfFestgestellt : Bool) : Wertung :=
+  if !inEinrichtung || schuleingetreten then .nein
+  else if Datum.le (geburt.plusJahre 4) tag || bedarfFestgestellt then .ja
+  else .offen
 
-/-- § 3b Abs 4: Ist eine außerordentliche Feststellung möglich („kann“)? Nur während des Kindergartenjahres und bei
-begründeter Annahme. -/
+/-- § 3b Abs 4: Kann eine außerordentliche Sprachstandsfeststellung den weggefallenen Förderbedarf feststellen? `ja` während des
+Kindergartenjahres bei begründeter Annahme; sonst `offen`, weil Abs 4 nur eine Befugnis gibt und zu den anderen Fällen schweigt. -/
 def ausserordentlicheMoeglich (imKindergartenjahr : Bool) (begruendeteAnnahme : Wertung) : Wertung :=
-  (Wertung.ofBool imKindergartenjahr).und begruendeteAnnahme
+  if imKindergartenjahr && begruendeteAnnahme == .ja then .ja else .offen
 
 /-! ## § 14b -/
 
@@ -138,12 +140,13 @@ theorem fortbildung_stunden (t : Datum) (ht : Datum.lt t konzeptBeginn = false) 
 example : fruehesteFeststellung ⟨2026, 9, 1⟩ ⟨2024, 3, 15⟩ = some ⟨2027, 3, 15⟩ ∧
     fruehesteFeststellung ⟨2026, 9, 1⟩ ⟨2022, 3, 15⟩ = some ⟨2026, 9, 1⟩ ∧
     fruehesteFeststellung ⟨2019, 7, 29⟩ ⟨2015, 1, 1⟩ = none := by decide +kernel
-example : foerderungPflichtAbAlter ⟨2027, 3, 15⟩ ⟨2023, 3, 15⟩ true false = true ∧
-    foerderungPflichtAbAlter ⟨2027, 3, 14⟩ ⟨2023, 3, 15⟩ true false = false ∧
-    foerderungPflichtAbAlter ⟨2035, 1, 1⟩ ⟨2020, 1, 1⟩ true true = false ∧
-    foerderungPflichtAbAlter ⟨2027, 3, 15⟩ ⟨2023, 3, 15⟩ false false = false := by decide
-example : ausserordentlicheMoeglich true .ja = .ja ∧ ausserordentlicheMoeglich false .ja = .nein ∧
-    ausserordentlicheMoeglich true .offen = .offen := by decide
+example : foerderungPflichtAbAlter ⟨2027, 3, 15⟩ ⟨2023, 3, 15⟩ true false false = .ja ∧
+    foerderungPflichtAbAlter ⟨2027, 3, 14⟩ ⟨2023, 3, 15⟩ true false false = .offen ∧
+    foerderungPflichtAbAlter ⟨2027, 3, 14⟩ ⟨2023, 3, 15⟩ true false true = .ja ∧
+    foerderungPflichtAbAlter ⟨2035, 1, 1⟩ ⟨2020, 1, 1⟩ true true true = .nein ∧
+    foerderungPflichtAbAlter ⟨2027, 3, 15⟩ ⟨2023, 3, 15⟩ false false false = .nein := by decide
+example : ausserordentlicheMoeglich true .ja = .ja ∧ ausserordentlicheMoeglich false .ja = .offen ∧
+    ausserordentlicheMoeglich true .nein = .offen ∧ ausserordentlicheMoeglich true .offen = .offen := by decide
 example : planEingehalten ⟨2026, 9, 1⟩ [5] = some true ∧ planEingehalten ⟨2028, 9, 1⟩ [1, 1] = some true ∧
     planEingehalten ⟨2027, 9, 1⟩ [0] = some false ∧ planEingehalten ⟨2031, 9, 1⟩ [1, 1, 1, 1, 0] = some false ∧
     planEingehalten ⟨2029, 9, 1⟩ [2, 2, 1] = some true ∧ planEingehalten ⟨2026, 8, 31⟩ [5] = none := by decide

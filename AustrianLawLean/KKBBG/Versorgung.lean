@@ -185,12 +185,13 @@ def sonderformBewilligung (stichtag : Datum) (e : Erprobung) : Wertung :=
     ((if e.weitereAbweichungen then Wertung.offen else Wertung.ja).und
       (e.nurUnbedingtErforderlich.und (e.aufgabenNichtGefaehrdet.und e.sicherheitUndWohl)))
 
-/-- § 17a Abs 3a: Ist die Bewilligung unbefristet zu erteilen? `erprobungJahre` sind die vollen Jahre der Erprobung. -/
+/-- § 17a Abs 3a: Ist die Bewilligung unbefristet zu erteilen? `erprobungJahre` sind die vollen Jahre der Erprobung. Von `e`
+zählen nur die Voraussetzungen des Abs 3; der Antrag vor Betriebsaufnahme (Abs 2) betrifft die Erprobungsbewilligung. -/
 def unbefristetBewilligung (stichtag : Datum) (antrag : Bool) (erprobungJahre : Nat) (aufgabenVollstaendigErfuellt : Wertung)
     (e : Erprobung) : Wertung :=
   if Datum.lt stichtag sonderformBeginn then .offen
   else (Wertung.ofBool (antrag && decide (5 ≤ erprobungJahre))).und
-    (aufgabenVollstaendigErfuellt.und (sonderformBewilligung stichtag e))
+    (aufgabenVollstaendigErfuellt.und (sonderformBewilligung stichtag { e with antragVorBetrieb := true }))
 
 /-- § 17a Abs 4: Übersteigt die Förderung einer Sonderform die Förderung des 4. Abschnitts nicht? Beträge in Cent. -/
 def sonderformFoerderungZulaessig (foerderung regelfoerderung : Nat) : Bool := decide (foerderung ≤ regelfoerderung)
@@ -249,7 +250,8 @@ example : sonderformBewilligung ⟨2026, 1, 1⟩ ⟨true, false, .ja, .ja, .ja�
     sonderformBewilligung ⟨2016, 12, 31⟩ ⟨true, false, .ja, .ja, .ja⟩ = .offen := by decide
 example : unbefristetBewilligung ⟨2026, 1, 1⟩ true 5 .ja ⟨true, false, .ja, .ja, .ja⟩ = .ja ∧
     unbefristetBewilligung ⟨2026, 1, 1⟩ true 4 .ja ⟨true, false, .ja, .ja, .ja⟩ = .nein ∧
-    unbefristetBewilligung ⟨2026, 1, 1⟩ false 9 .ja ⟨true, false, .ja, .ja, .ja⟩ = .nein := by decide
+    unbefristetBewilligung ⟨2026, 1, 1⟩ false 9 .ja ⟨true, false, .ja, .ja, .ja⟩ = .nein ∧
+    unbefristetBewilligung ⟨2026, 1, 1⟩ true 5 .ja ⟨false, false, .ja, .ja, .ja⟩ = .ja := by decide
 example : sonderformFoerderungZulaessig 100 100 = true ∧ sonderformFoerderungZulaessig 101 100 = false := by decide
 
 end AustrianLawLean.KKBBG.Versorgung

@@ -39,7 +39,8 @@ ihrer Verletzung zur Kenntnis zu bringen.“
 ## Befunde
 
 * **Ferienregel auch bei Tagesmüttern und Tagesvätern.** § 49 wendet § 15 Abs 2 auf sie sinngemäß an;
-  § 49 nennt § 16a nicht.
+  § 49 nennt § 16a nicht. Für Bildung und Betreuung in Kleingruppen erklärt § 51c unter anderem § 15 Abs 2 und § 16a für sinngemäß
+  anwendbar.
 * **Fünf Wochen allein genügen nicht.** Fünf einzelne Ferienwochen ohne zwei zusammenhängende erfüllen Abs 2 nicht
   (`ohne_zwei_wochen_nicht`).
 * **Meldepflichtige Krankheiten auch von Mitbewohnern.** § 16a Abs 4 lit b erfasst auch Krankheiten von Personen, die mit dem
@@ -49,8 +50,9 @@ ihrer Verletzung zur Kenntnis zu bringen.“
 
 §§ 15 und 16a in den genannten Fassungen gelten seit 1. September 2023. Die Vorfassung des § 15 (LKT40011274, 1. Jänner 2017
 bis 31. August 2023) regelte statt der Ferien die Betreuung in den Hauptferien auf Bedarfsmeldung. Art II Abs 4 LGBl. Nr. 13/2023: Für am 1. September 2023
-genehmigte Kinderkrippen gelten bis 31. August 2024 die bisherigen Bestimmungen (Eingabe `krippeAlt`). Die Funktionen geben für
-frühere Tage `offen` oder `none`.
+genehmigte Kinderkrippen gelten bis 31. August 2024 die bisherigen Bestimmungen (Eingabe `krippeAlt`). Die Funktionen mit Datum
+geben für frühere Tage `offen` oder `none`; die Funktionen ohne Datum und ohne `krippeAlt` setzen die geltende Fassung und keine
+solche Krippe voraus.
 
 ## Lesart
 

@@ -29,7 +29,7 @@ open AustrianLawLean.KKBBG.Ausschluss in
     fort, folgt wieder ein befristeter Ausschluss (§ 14a Abs 2). -/
 theorem frage_ausschluss_voruebergehend :
     ausschluss ⟨2027, 1, 11⟩ ⟨.andereGefaehrdung, .ja, true, true, .nein, false, 0⟩ = .befristetGeboten ∧
-    befristungZulaessig 15 = false := by
+    befristungZulaessig false 0 15 = .nein := by
   decide
 
 open AustrianLawLean.KKBBG.Jahr in

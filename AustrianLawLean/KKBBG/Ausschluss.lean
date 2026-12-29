@@ -110,7 +110,7 @@ structure Lage where
   /-- Besucht das Kind das verpflichtende Kindergartenjahr? -/
   pflichtjahr : Bool
   /-- Schon verhängte Kalendertage befristeten Ausschlusses in diesem Pflichtjahr. -/
-  bisherigeTage : Nat := 0
+  bisherigeTage : Nat
 
 /-- Was die Trägerin darf oder muss. -/
 inductive Folge where
@@ -153,8 +153,11 @@ def ausschluss (stichtag : Datum) (l : Lage) : Folge :=
 /-- § 14a Abs 2: höchste Befristung in Kalendertagen. -/
 def befristungHoechstensTage : Nat := 14
 
-/-- § 14a Abs 2: Ist eine Befristung von `tage` Tagen zulässig? -/
-def befristungZulaessig (tage : Nat) : Bool := decide (tage ≤ befristungHoechstensTage)
+/-- § 14a Abs 2 und 3: Ist eine (weitere) Befristung von `tage` Tagen zulässig? Mehr als zwei Wochen nie. `beschraenkt`: im
+Pflichtjahr wegen lit b oder c; dann zählen die schon verhängten `bisherige` Tage mit, und über 35 Tage insgesamt ist `offen`. -/
+def befristungZulaessig (beschraenkt : Bool) (bisherige tage : Nat) : Wertung :=
+  if befristungHoechstensTage < tage then .nein
+  else if beschraenkt then gesamtdauerGedeckt (bisherige + tage) else .ja
 
 /-- § 14a Abs 4: Das Antragsrecht der Gemeinde besteht bei einem Ausschluss aus dem Kindergarten im Pflichtjahr. -/
 def gemeindeAntragsrecht (ausgeschlossen kindergarten pflichtjahr : Bool) : Bool := ausgeschlossen && kindergarten && pflichtjahr
@@ -163,7 +166,7 @@ def gemeindeAntragsrecht (ausgeschlossen kindergarten pflichtjahr : Bool) : Bool
 1. September 2026 nennt der Text keine Frist: `offen`. Fällt das rechnerische Ende auf einen freien Tag, ist die Zeit bis zum
 nächsten Werktag `offen`. -/
 def meldungRechtzeitig (mahnung meldung : Datum) : Wertung :=
-  if Datum.lt mahnung ⟨2026, 9, 1⟩ || meldung.jahr < 2000 then .offen
+  if Datum.lt mahnung ⟨2026, 9, 1⟩ || Datum.lt meldung mahnung then .offen
   else
     let ende := Datum.toTag mahnung + 3
     (Ende.aus ende (Regel.avg33.ende argKalender ende).spaet).rechtzeitig (Datum.toTag meldung)
@@ -211,7 +214,10 @@ example : ausschluss ⟨2026, 10, 1⟩ ⟨.andereGefaehrdung, .offen, true, true
 example : ausschluss ⟨2026, 10, 1⟩ ⟨.information, .ja, true, true, .offen, false, 0⟩ = .offen := by decide
 example : ausschluss ⟨2020, 10, 8⟩ ⟨.beitraege, .ja, true, true, .ja, false, 0⟩ = .offen ∧
     ausschluss ⟨2020, 10, 9⟩ ⟨.beitraege, .ja, true, true, .ja, false, 0⟩ = .dauerhaftMoeglich := by decide
-example : befristungZulaessig 14 = true ∧ befristungZulaessig 15 = false := by decide
+example : befristungZulaessig false 0 14 = .ja ∧ befristungZulaessig false 0 15 = .nein ∧
+    befristungZulaessig true 21 14 = .ja ∧ befristungZulaessig true 34 14 = .offen ∧ befristungZulaessig false 34 14 = .ja := by decide
+-- Gegenlesart zum Urlaub: Wäre ein schon verbrauchter Urlaub von 10 Tagen anzurechnen, wären 30 Tage nicht mehr gedeckt.
+example : gesamtdauerGedeckt 30 = .ja ∧ gesamtdauerGedeckt (30 + 10) = .offen := by decide
 example : gesamtdauerGedeckt 35 = .ja ∧ gesamtdauerGedeckt 36 = .offen := by decide
 example : gemeindeAntragsrecht true true true = true ∧ gemeindeAntragsrecht true true false = false := by decide
 
