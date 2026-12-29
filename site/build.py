@@ -1929,6 +1929,7 @@ FRAGEN_GRUPPE = {
     "BeitraegeUndMeldungen": 2,  # AustrianLawLean/Fragen/BeitraegeUndMeldungen.lean (ASVG §§ 33 bis 58)
     "BeitragsschuldenUndHaftung": 2,  # AustrianLawLean/Fragen/BeitragsschuldenUndHaftung.lean (ASVG §§ 60 bis 70a)
     "KrankengeldUndSpital": 2,  # AustrianLawLean/Fragen/KrankengeldUndSpital.lean (ASVG §§ 137 bis 168)
+    "TirBSFG": 2,  # AustrianLawLean/Fragen/TirBSFG.lean (Tiroler Bergsportführergesetz, TBSFG §§ 1, 2, 4, 9)
     "Feuerpolizei": 3,  # AustrianLawLean/Fragen/Feuerpolizei.lean (Rauchfangkehrer, Feuerbeschau, Brandschutz in NÖ und Vorarlberg)
     "Krankenbehandlung": 2,  # AustrianLawLean/Fragen/Krankenbehandlung.lean (ASVG §§ 116 bis 135)
     "AbfertigungNeu": 2,  # AustrianLawLean/Fragen/AbfertigungNeu.lean (BMSVG §§ 7, 14 bis 17, 24)
