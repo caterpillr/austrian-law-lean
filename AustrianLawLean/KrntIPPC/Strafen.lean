@@ -55,6 +55,7 @@ betrifft § 1, nicht § 10.
 * Die Verfolgungsverjährung und die Zuständigkeit der Bezirksverwaltungsbehörde.
 * Die Vorfassungen des § 10 (vor dem 1. August 2021) und ihre Höchstbeträge.
 * Die Übergangsbestimmungen und das Inkrafttreten (§ 11 ff., nicht gelesen für diese Auswertung).
+* Die Verweise auf das B-UHG gelten nach § 12 Abs 1 lit g in der Fassung BGBl. I Nr. 74/2018 (die Tatbestände sind Eingaben, nicht gegen das B-UHG geprüft).
 
 Keine Rechtsauskunft. Siehe README.
 -/
