@@ -46,3 +46,22 @@ AustrianLawLean/Fragen/GlueckspielLaender.lean gegen die Gesamtfassungen und die
 
 Ohne Befund: Strafrahmen § 34 Abs 2 Z 1 bis 4 samt Zuordnung der Ziffern (Z 15 fällt nicht in die Liste der lit b), Beträge in Cent, Kreditrahmen § 8, Anzahlgrenzen § 12 Abs 4.
 Die Gleichsetzung „sechs Monate nach Beginn“ = erster zulässiger Tag (§ 21 Abs 4) ist als Lesart ausgewiesen.
+
+## Erledigung
+
+| Befund | Erledigung |
+|---|---|
+| 1 (§ 4 Abs 3 auf Glücksspielautomaten) | Modell neu: § 10 Abs 5 (100 m ohne Ausnahme); § 4 als Spielautomaten nicht modelliert; Frage angepasst |
+| 2 (100 m immer ja) | Würdigung nach § 10 Abs 5 Satz 1 als Eingabe; ohne sie offen |
+| 3 (§ 12 Abs 9 fehlt) | `standortOk`, Theorem `krnt_bewilligung_laenger_als_standort_nein` |
+| 4 (§ 8 Abs 2 Satz 2) | Satz 2 als nicht geprüft ausgewiesen; Frist bleibt Eingabe |
+| 5 (§ 15 lit c gesondert ausgelöst) | Feld `gesondertAusgeloest` |
+| 6 (§ 19 Abs 1 Satz 2) | Lesart „Ergänzung“ im Kopf; Befund und Frage angepasst (außerhalb der Nacht offen) |
+| 7 (§ 19 Abs 2 ohne Zeitfenster) | `grossereignisOeffnung` mit 30 Minuten und Gastgewerbe-Eingabe |
+| 8 (Widerspruch Befund/Theorem) | Befund und Frage an das Theorem angepasst |
+| 9 (Befund „nie zulässig“) | Befund als Beispiele formuliert |
+| 10 (Rechtssatz „verschieden bestraft“) | Befund auf den Rechtssatz beschränkt |
+| 11 (§ 21 Abs 8 Fiktion) | Doc-Kommentar zur Zustimmung ergänzt |
+| 12 (§ 1 Abs 3, § 15 Abs 3 Satz 2) | § 1 Abs 3 betrifft Spielautomaten; § 15 Abs 3 Satz 2 unter „Nicht modelliert“ |
+| 13 (Zitat § 8 Abs 2 Satz 1 und 2) | Zitat auf Satz 1 beschränkt |
+Offen: die Befunde 1 bis 7 sind im Modell umgesetzt, aber nicht erneut durch einen Prüfer gelesen.
