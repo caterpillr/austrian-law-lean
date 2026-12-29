@@ -42,7 +42,8 @@ eingelangt oder beantragt sind, gibt es nach diesem Gesetz keine Antwort: `none`
 * § 15 Abs 2: Bestätigung und Mängelbehebungsauftrag nach § 13 Abs 3 AVG; die Mängelfrist ist eine Eingabe.
 * § 16 Abs 1 bis 6 und § 17: Voraussetzungen und das Verfahren des Europäischen Berufsausweises. Die Frist von drei
   Wochen nach der Frist des § 15 Abs 2 (§ 17 Abs 3) ist nicht gerechnet: deren Ende ist im Gesetz nicht zahlenmäßig
-  bestimmt (Lesart wie in `VbgLDBG`, § 25 Abs 6). Nicht gerechnet ist auch die Entscheidungsfrist des
+  bestimmt (Lesart wie in `VbgLDBG`, § 25 Abs 6); ohne Mängelbehebungsauftrag (eine Woche nach § 15 Abs 2) ist er ebenfalls
+  nicht gerechnet. Nicht gerechnet ist auch die Entscheidungsfrist des
   Landesverwaltungsgerichts von sechs Wochen (§ 17 Abs 5, Beschwerde ohne Beschwerdevorentscheidung).
 * § 19 Abs 1: die Monatsfrist für die Prüfung der IMI-Dokumente bei Anträgen nach Art 4d der Richtlinie
   2005/36/EG ist nicht gerechnet.
@@ -54,7 +55,7 @@ eingelangt oder beantragt sind, gibt es nach diesem Gesetz keine Antwort: `none`
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 8, 9, 16 TirEUBAG | `entscheidung_vor_inkraft_keine_antwort`
+-- Modultabelle: §§ 8, 9, 16 TirEUBAG | `entscheidungRechtzeitig`, `absolvierungRechtzeitig`
 
 namespace AustrianLawLean.TirEUBAG
 
@@ -84,14 +85,17 @@ def ergaenzungspruefungRechtzeitig (anerkennung tag : Datum) : Option Wertung :=
 
 /-- § 9 Abs 4: der Anpassungslehrgang oder die Ergänzungsprüfung innerhalb von vier Jahren nach der Anerkennung
     absolviert (Tag der Absolvierung `absolviert`, Eingabe). Das Erlöschen der Anerkennung ist eine Pflicht der Behörde
-    durch Bescheid und nicht gerechnet. -/
+    durch Bescheid und nicht gerechnet. Die Absolvierung ist kein Antrag: Ob das Ende an einem freien Tag rückt, sagen weder
+    Text noch ein gelesener Rechtssatz, der Tag dazwischen ist `offen` (**Lesart**, `behoerdenfrist`). -/
 def absolvierungRechtzeitig (anerkennung absolviert : Datum) : Option Wertung :=
   abFassung inkraft anerkennung
-    (AustrianLawLean.Grundlagen.GrundverkehrFrist.antragsfrist anerkennung (anerkennung.plusJahre 4) absolviert)
+    (AustrianLawLean.Grundlagen.GrundverkehrFrist.behoerdenfrist anerkennung (anerkennung.plusJahre 4) absolviert)
 
-/-- § 16 Abs 8: gilt der Europäische Berufsausweis als ausgestellt, weil die Frist ohne Ausstellung abgelaufen ist? -/
-def ausstellungFiktivTir (einlangen tag : Datum) (monate verlaengerungen : Nat) (zweiteBegruendet : Bool) : Option Wertung :=
-  if Datum.le inkraft einlangen then ausstellungFiktiv einlangen tag monate verlaengerungen zweiteBegruendet
+/-- § 16 Abs 8: gilt der Europäische Berufsausweis als ausgestellt, weil die Frist ohne Ausstellung abgelaufen ist?
+    `vorgegangen`: Die Behörde ist sonst nach Abs 5 lit a oder b vorgegangen; dann nicht. -/
+def ausstellungFiktivTir (einlangen tag : Datum) (monate verlaengerungen : Nat) (zweiteBegruendet vorgegangen : Bool) : Option Wertung :=
+  if Datum.le inkraft einlangen then
+    (ausstellungFiktiv einlangen tag monate verlaengerungen zweiteBegruendet).map fun w => if vorgegangen then .nein else w
   else none
 
 /-- § 16 Abs 7: Ausstellung des Europäischen Berufsausweises binnen `monate` Monaten nach dem Einlangen (1 nach Abs 4,
@@ -102,7 +106,7 @@ def ausstellungRechtzeitigTir (einlangen tag : Datum) (monate verlaengerungen : 
 
 /-! ## Sätze -/
 
-/-- Vor dem 1. Jänner 2016 gibt es für den Anerkennungsantrag keine Antwort nach diesem Gesetz. -/
+/-- Ausgewiesen (entfaltet die Definition): Vor dem 1. Jänner 2016 gibt es für den Anerkennungsantrag keine Antwort nach diesem Gesetz. -/
 theorem entscheidung_vor_inkraft_keine_antwort (v t : Datum) (h : Datum.le inkraft v = false) :
     entscheidungRechtzeitig v t = none := by
   simp [entscheidungRechtzeitig, abFassung, h]
@@ -128,7 +132,8 @@ example : einlangenBestaetigt ⟨2026, 2, 10⟩ ⟨2026, 3, 10⟩ = some .ja ∧
     einlangenBestaetigt ⟨2026, 2, 10⟩ ⟨2026, 3, 11⟩ = some .nein := by
   decide +kernel
 
-/-- Beispiel: Die Ergänzungsprüfung nach einer Anerkennung am 10. Februar 2026 ist bis zum 10. August 2026 abzulegen. -/
+/-- Beispiel: Nach einer Anerkennung am 10. Februar 2026 ist die Gelegenheit zur Ergänzungsprüfung bis zum 10. August 2026
+    zu geben. -/
 example : ergaenzungspruefungRechtzeitig ⟨2026, 2, 10⟩ ⟨2026, 8, 10⟩ = some .ja ∧
     ergaenzungspruefungRechtzeitig ⟨2026, 2, 10⟩ ⟨2026, 8, 11⟩ = some .nein := by
   decide +kernel
@@ -136,6 +141,12 @@ example : ergaenzungspruefungRechtzeitig ⟨2026, 2, 10⟩ ⟨2026, 8, 10⟩ = s
 /-- Beispiel (Schaltjahr): Vier Jahre nach dem 29. Februar 2024 enden am Dienstag, dem 29. Februar 2028, die vier Jahre. -/
 example : absolvierungRechtzeitig ⟨2024, 2, 29⟩ ⟨2028, 2, 29⟩ = some .ja ∧
     absolvierungRechtzeitig ⟨2024, 2, 29⟩ ⟨2028, 3, 1⟩ = some .nein := by
+  decide +kernel
+
+/-- Beispiel (freier Tag, § 9 Abs 4): Vier Jahre nach dem 8. Februar 2022 enden am Sonntag, dem 8. Februar 2026. -/
+example : absolvierungRechtzeitig ⟨2022, 2, 8⟩ ⟨2026, 2, 8⟩ = some .ja ∧
+    absolvierungRechtzeitig ⟨2022, 2, 8⟩ ⟨2026, 2, 9⟩ = some .offen ∧
+    absolvierungRechtzeitig ⟨2022, 2, 8⟩ ⟨2026, 2, 10⟩ = some .nein := by
   decide +kernel
 
 /-- Beispiel (Ausstellung, § 16 Abs 7): Einlangen am 10. März 2026, ein Monat; vor dem Inkrafttreten gibt es keine Antwort. -/

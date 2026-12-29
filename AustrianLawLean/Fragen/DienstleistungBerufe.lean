@@ -5,8 +5,8 @@ import AustrianLawLean.TirEUBAG.Fristen
 # Fragen: Fristen bei Anerkennung und Dienstleistung in Vorarlberg und Tirol
 
 Beispielfragen an die Module `VbgLDBG.Fristen` und `TirEUBAG.Fristen`. Die Antworten gelten im Modell, Fassung am
-29. Dezember 2026 (Geltungsbeginn je Gesetz im Kopf der Module). Die Fristen laufen nach Monaten, ein Ende auf einen
-freien Tag ist nach § 33 Abs 2 AVG nicht geregelt und bleibt im Modell offen.
+29. Dezember 2026 (Geltungsbeginn je Gesetz im Kopf der Module). Ob § 33 Abs 2 AVG bei Fristen der Behörde das Ende an einem
+freien Tag verschiebt, lässt das Modell offen.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -30,7 +30,8 @@ theorem frage_vorarlberg_genehmigungsfrist :
 /-- **Frage:** Die Vorarlberger Behörde hat über meinen Antrag vom 31. Jänner 2026 bis zum 1. Mai 2026 nicht entschieden.
     Gilt die Genehmigung dann automatisch?
     **Antwort:** Offen. Nur wenn das Gesetz, das den Beruf regelt, die Genehmigungsfiktion vorsieht (§ 10 Abs 1 des
-    Landes-Dienstleistungs- und Berufsrechtsgesetzes). Sieht es sie vor, gilt die Genehmigung am 1. Mai 2026 als erteilt;
+    Landes-Dienstleistungs- und Berufsrechtsgesetzes). Sieht es sie vor, war der Antrag am 31. Jänner mängelfrei, wurde die Frist
+    nicht verlängert und bestimmt das Gesetz keine andere Frist, gilt die Genehmigung am 1. Mai 2026 als erteilt;
     sieht es sie nicht vor, gilt nichts. Ist die Vorsehung ungeklärt, bleibt es offen. -/
 theorem frage_vorarlberg_fiktion :
     genehmigungFiktiv .ja ⟨2026, 1, 31⟩ ⟨2026, 5, 1⟩ standardMonate false = some .ja ∧
@@ -47,16 +48,16 @@ theorem frage_tirol_anerkennung :
     entscheidungRechtzeitig ⟨2026, 1, 15⟩ ⟨2026, 5, 16⟩ = some .nein := by
   decide +kernel
 
-/-- **Frage:** Mir wurde in Tirol eine Ergänzungsprüfung auferlegt. Bis wann muss die Behörde mir die Gelegenheit dazu
-    geben, und bis wann muss ich sie ablegen?
-    **Antwort:** Offen. Nach dem EU-Berufsangelegenheiten-Gesetz, Tirol (§ 9 Abs 2), ist die Gelegenheit innerhalb von
-    sechs Monaten nach der Anerkennung zu geben. Wurde die Anerkennung am 10. Februar 2026 ausgesprochen, endet diese
-    Frist für die Behörde am 10. August 2026. Eine Frist für Sie, die Prüfung abzulegen, nennt der Wortlaut nicht. Nach
-    § 9 Abs 4 ist die Anerkennung innerhalb von vier Jahren durch Ablegung zu erfüllen; ist das nicht geschehen, ist sie
-    durch Bescheid für erloschen zu erklären. -/
+/-- **Frage:** Mir wurde in Tirol am 10. Februar 2026 eine Anerkennung mit Ergänzungsprüfung ausgesprochen. Muss ich die
+    Prüfung schon in sechs Monaten abgelegt haben?
+    **Antwort:** Nein. Die sechs Monate (bis 10. August 2026) sind die Zeit, in der Ihnen die Gelegenheit zu geben ist (§ 9
+    Abs 2 des EU-Berufsangelegenheiten-Gesetzes, Tirol). Ablegen müssen Sie sie innerhalb von vier Jahren nach der
+    Anerkennung (§ 9 Abs 4), hier bis 10. Februar 2030; weil das ein Sonntag ist, lässt das Modell den 11. Februar offen. -/
 theorem frage_tirol_ergaenzung :
     ergaenzungspruefungRechtzeitig ⟨2026, 2, 10⟩ ⟨2026, 8, 10⟩ = some .ja ∧
-    ergaenzungspruefungRechtzeitig ⟨2026, 2, 10⟩ ⟨2026, 8, 11⟩ = some .nein := by
+    ergaenzungspruefungRechtzeitig ⟨2026, 2, 10⟩ ⟨2026, 8, 11⟩ = some .nein ∧
+    absolvierungRechtzeitig ⟨2026, 2, 10⟩ ⟨2030, 2, 10⟩ = some .ja ∧
+    absolvierungRechtzeitig ⟨2026, 2, 10⟩ ⟨2030, 2, 11⟩ = some .offen := by
   decide +kernel
 
 end AustrianLawLean.Fragen.DienstleistungBerufe

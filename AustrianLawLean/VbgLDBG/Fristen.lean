@@ -33,6 +33,7 @@ nach einer Mängelfrist (§ 25 Abs 6).
 
 * § 10 Abs 4: Die Bestätigung der Fiktion ist „so schnell wie möglich“ zu erteilen (keine Frist). Das Recht, binnen vier
   Wochen nach Zustellung einen Bescheid zu verlangen, steht als `bescheidbegehrenRechtzeitig` in diesem Modul.
+* § 25 Abs 6 ohne Mängelbehebungsauftrag: nicht gerechnet.
 * § 9: Empfangsbestätigung mit Angaben zur Frist (Pflichtangaben, keine Rechtsfolge).
 * § 13 Abs 3 AVG: die Mängelbehebungsfrist selbst (von der Behörde gesetzt, Eingabe).
 * § 22 Abs 2 bis 4 und § 24: Voraussetzungen des Europäischen Berufsausweises (gemeinsamer Ausbildungsrahmen,
@@ -77,10 +78,12 @@ def genehmigungFiktiv (vorgesehen : Wertung) (maengelfrei tag : Datum) (monate :
 
 /-- § 10 Abs 4 Satz 2: Wer nach der Bestätigung einen Bescheid verlangen will, muss das binnen vier Wochen nach
     Zustellung tun. Frist der Partei nach `antragsfrist` (Werktagsregel), hier mit 28 Tagen statt Monaten; die Regel gilt,
-    soweit das Landesgesetz nichts anderes bestimmt (Annahme: es bestimmt nichts anderes). -/
+    soweit das Landesgesetz nichts anderes bestimmt (Annahme: es bestimmt nichts anderes). Frühjahr 2020: Ob die Frist nach § 1
+    Abs 1 COVID-19-VwBG unterbrochen wurde und am 1. Mai 2020 neu begann (Ende 29. Mai), ist nicht entschieden: bis dahin
+    `offen`. -/
 def bescheidbegehrenRechtzeitig (zustellung tag : Datum) : Option Wertung :=
   abFassung inkraftGenehmigung zustellung
-    (AustrianLawLean.Grundlagen.GrundverkehrFrist.antragsfrist zustellung (zustellung.plusTage 28) tag)
+    (AustrianLawLean.Grundlagen.GrundverkehrFrist.antragsfristAnhaengig zustellung (zustellung.plusTage 28) ⟨2020, 5, 29⟩ tag)
 
 /-- § 22 Abs 2 und 5 erster Satz: Ausstellung binnen eines Monats nach dem Einlangen (Antrag über den Herkunftsstaat). -/
 def ausstellungAbs2 (einlangen tag : Datum) (verlaengerungen : Nat) (zweiteBegruendet : Bool) : Option Wertung :=
@@ -92,9 +95,12 @@ def ausstellungAbs3 (einlangen tag : Datum) (verlaengerungen : Nat) (zweiteBegru
   if Datum.le inkraftBerufsausweis einlangen then ausstellungRechtzeitig einlangen tag 2 verlaengerungen zweiteBegruendet
   else none
 
-/-- § 22 Abs 6: gilt der Europäische Berufsausweis als ausgestellt, weil die Frist ohne Ausstellung abgelaufen ist? -/
-def ausstellungFiktivVbg (einlangen tag : Datum) (monate verlaengerungen : Nat) (zweiteBegruendet : Bool) : Option Wertung :=
-  if Datum.le inkraftBerufsausweis einlangen then ausstellungFiktiv einlangen tag monate verlaengerungen zweiteBegruendet
+/-- § 22 Abs 6: gilt der Europäische Berufsausweis als ausgestellt, weil die Frist ohne Ausstellung abgelaufen ist?
+    `vorgegangen`: Die Landesregierung ist sonst nach Abs 3 vorgegangen (etwa mit einer Anerkennung unter Auflagen); dann
+    nicht. Voraussetzung (nicht gerechnet): Sie hat den Ausweis auch nicht ausgestellt. -/
+def ausstellungFiktivVbg (einlangen tag : Datum) (monate verlaengerungen : Nat) (zweiteBegruendet vorgegangen : Bool) : Option Wertung :=
+  if Datum.le inkraftBerufsausweis einlangen then
+    (ausstellungFiktiv einlangen tag monate verlaengerungen zweiteBegruendet).map fun w => if vorgegangen then .nein else w
   else none
 
 /-- § 25 Abs 6: Ausstellung oder Abweisung binnen drei Wochen nach Ablauf der Mängelfrist `ablauf` (Lesart, siehe Kopf). -/
@@ -167,14 +173,17 @@ example : ausstellungNachMangel ⟨2026, 6, 1⟩ ⟨2026, 6, 22⟩ = some .ja �
 
 /-- Beispiel (Bescheidbegehren, § 10 Abs 4): Zustellung der Bestätigung am 2. März 2026 (Montag); vier Wochen enden am
     30. März 2026 (Montag). -/
-example : bescheidbegehrenRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 30⟩ = some .ja ∧
+example : bescheidbegehrenRechtzeitig ⟨2020, 3, 6⟩ ⟨2020, 5, 20⟩ = some .offen ∧
+    bescheidbegehrenRechtzeitig ⟨2020, 3, 6⟩ ⟨2020, 6, 2⟩ = some .nein ∧
+    bescheidbegehrenRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 30⟩ = some .ja ∧
     bescheidbegehrenRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 31⟩ = some .nein := by
   decide +kernel
 
 /-- Beispiel (Fiktion der Ausstellung, § 22 Abs 6): Einlangen am 10. März 2026, ein Monat; bis zum 10. April 2026 gilt der
     Ausweis nicht als ausgestellt, ab dem 11. April 2026 schon. -/
-example : ausstellungFiktivVbg ⟨2026, 3, 10⟩ ⟨2026, 4, 10⟩ 1 0 false = some .nein ∧
-    ausstellungFiktivVbg ⟨2026, 3, 10⟩ ⟨2026, 4, 11⟩ 1 0 false = some .ja := by
+example : ausstellungFiktivVbg ⟨2026, 3, 10⟩ ⟨2026, 4, 10⟩ 1 0 false false = some .nein ∧
+    ausstellungFiktivVbg ⟨2026, 3, 10⟩ ⟨2026, 4, 11⟩ 1 0 false false = some .ja ∧
+    ausstellungFiktivVbg ⟨2026, 3, 10⟩ ⟨2026, 4, 11⟩ 1 0 false true = some .nein := by
   decide +kernel
 
 end AustrianLawLean.VbgLDBG

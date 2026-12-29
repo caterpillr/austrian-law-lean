@@ -17,13 +17,14 @@ die Stichtage jedes Gesetzes stehen in dessen Modul.
 * **Freier Endtag.** Die Landesgesetze schweigen dazu, ob ein Ende auf einen Samstag, Sonntag oder Feiertag nach
   § 33 Abs 2 AVG auf den nächsten Werktag rückt. Bei Fristen der Behörde (`behoerdenfrist`) rechnet das Modell beides und
   lässt den Tag dazwischen `offen`. Bei Parteifristen (`antragsfrist`) rücken Samstag, Sonntag und Feiertag nach beiden
-  Regeln auf den Werktag; nur der Karfreitag bleibt offen.
-  Der VwGH hat für Verfahrensfristen entschieden: Ra 2018/14/0286 (Erkenntnis vom 28. 3. 2019) »Mangels gegenteiliger gesetzlicher Anordnung, gilt diese Bestimmung auch für von der Behörde einzuhaltende Fristen« (Wortlaut im Rechtssatz). Das Modell lässt das Ende der Behördenfrist trotzdem `offen`: Dort wäre die Verschiebung nach dem Rechtssatz die naheliegende Lesart, aber die Landesgesetze sagen es nicht selbst, und der Rechtssatz ist ein Erkenntnis zu einem anderen Verfahren (Analogie).
-* **Frühjahr 2020.** Die Frist ist um die Zeit vom 22. März bis 30. April 2020 zu verlängern, wie es das COVID-19-
-  Verwaltungsrechtliche Begleitgesetz anordnet; das rechnet `Grundlagen.GrundverkehrFrist`.
-* **Verlängerung.** Ob und wie oft die Behörde verlängert hat, ist eine Tatsache und wird eingegeben. Die Länge
-  einer Verlängerung ist im Gesetz festgelegt (höchstens zwei Wochen), ein Ende nach einer nicht eingegebenen
-  Verlängerung ist es nicht.
+  Regeln auf den Werktag; der Karfreitag und der 24. Dezember bleiben offen.
+  Der VwGH hat für Verfahrensfristen entschieden: Ra 2018/14/0286 (Erkenntnis vom 28. 3. 2019) »Mangels gegenteiliger gesetzlicher Anordnung, gilt diese Bestimmung auch für von der Behörde einzuhaltende Fristen« (Wortlaut im Rechtssatz). Danach rückt auch das Ende einer Behördenfrist. Das Modell setzt das noch nicht um: Es lässt den Tag
+  dazwischen `offen` und gibt dort kein Ergebnis gegen den Rechtssatz aus.
+* **Frühjahr 2020.** Das COVID-19-Verwaltungsrechtliche Begleitgesetz verlängert oder unterbricht Fristen um die Zeit vom
+  22. März bis 30. April 2020. `Grundlagen.GrundverkehrFrist` gibt in diesen Fällen bis zum spätesten verlängerten Ende `offen`.
+* **Verlängerung.** Ob und wie oft die Behörde verlängert hat, ist eine Tatsache und wird eingegeben. Beim Europäischen
+  Berufsausweis ist jede Verlängerung mit höchstens zwei Wochen begrenzt, ihre Länge aber nicht eingegeben; die
+  Verlängerung der Entscheidungsfrist ist nur als angemessen bestimmt.
 
 ## Geltungsbeginn
 
@@ -42,8 +43,7 @@ antwortet vor diesem Tag mit `none`. Die Funktionen hier rechnen nur die Frist a
 
 ## Nicht modelliert
 
-* Welche Frist der Behörde ein Ende auf einen freien Tag hat, wenn kein Landesgesetz sie ausdrücklich regelt, ist
-  eine offene Lesart (oben); die Modelle geben dort `offen`.
+* Die Verschiebung des Endes einer Behördenfrist nach Ra 2018/14/0286 (oben).
 * Wortlaut der Anträge und Mängel (AVG § 13 Abs 3): die Entscheidungsfrist beginnt mit dem mängelfreien Antrag,
   das Modell nimmt dieses Datum als Eingabe.
 
@@ -54,7 +54,7 @@ namespace AustrianLawLean.Berufsanerkennung
 
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
-open AustrianLawLean.Grundlagen.GrundverkehrFrist (behoerdenfrist antragsfrist)
+open AustrianLawLean.Grundlagen.GrundverkehrFrist (behoerdenfrist antragsfrist spaetestesEnde)
 
 /-- Die Antwort `x` gilt nur, wenn der Stichtag (der Tag, an dem der Antrag vorliegt oder einlangt) nicht vor dem
     Inkrafttreten der angewendeten Fassung liegt; sonst `none` (kein Modell für diesen Fall). -/
@@ -77,7 +77,7 @@ def rechtzeitigEntschieden (vollstaendig tag : Datum) (monate : Nat) (verlaenger
 
 /-- Gilt die Genehmigung am Tag `tag` als erteilt, weil bis dahin kein Bescheid ergangen ist? Voraussetzung (Tatsache,
     nicht gerechnet): bis zum Tag `tag` ist kein Bescheid erlassen worden. `vorgesehen` ist eine Eingabe: sieht das
-    Landesgesetz, das den Beruf regelt, die Fiktion vor (Voreinstellung `offen`)? Sieht es sie nicht vor, gilt nichts
+    Landesgesetz, das den Beruf regelt, die Fiktion vor? Sieht es sie nicht vor, gilt nichts
     (`nein`). Die Fiktion tritt nur nach dem Ende der Frist ein: Ist die Entscheidung rechtzeitig (`ja`), ist sie `nein`,
     und zwar auch bei ungeklärter Vorsehung. Dazwischen (Verschiebung, Verlängerung) ist sie `offen`. -/
 def fiktionEingetreten (vorgesehen : Wertung) (vollstaendig tag : Datum) (monate : Nat) (verlaengert : Bool) : Wertung :=
@@ -87,14 +87,15 @@ def fiktionEingetreten (vorgesehen : Wertung) (vollstaendig tag : Datum) (monate
     (VbgLDBG § 22 Abs 5, TirEUBAG § 16 Abs 7). Die Behörde kann die Frist höchstens zweimal um zwei Wochen verlängern
     (`verlaengerungen`); die zweite Verlängerung nur aus besonderen Gründen (`zweiteBegruendet`). Die Länge jeder
     Verlängerung ist nicht eingegeben, nur die Grenze: Das Ende liegt zwischen dem Monatsende und dem um höchstens
-    `14 * verlaengerungen` Tage späteren Tag. Beide Grenzen werden gerechnet; stimmen sie überein, steht das Ergebnis
+    `14 * verlaengerungen` Tage späteren Tag (eine Verlängerung kann an das auf den Werktag gerückte Ende anschließen). Beide Grenzen werden gerechnet; stimmen sie überein, steht das Ergebnis
     fest, sonst ist es `offen`. Unmögliche Eingaben (keine oder mehr als zwei Monate, mehr als zwei Verlängerungen, zweite
     ohne Grund) ergeben `none`. -/
 def ausstellungRechtzeitig (einlangen tag : Datum) (monate verlaengerungen : Nat) (zweiteBegruendet : Bool) : Option Wertung :=
   if monate == 0 || decide (2 < monate) || decide (2 < verlaengerungen) || (verlaengerungen == 2 && !zweiteBegruendet) then none
   else
     let rechnerisch := einlangen.plusMonate monate
-    let hoechstens := rechnerisch.plusTage (14 * verlaengerungen)
+    let hoechstens := if verlaengerungen == 0 then rechnerisch
+      else (spaetestesEnde rechnerisch).plusTage (14 * verlaengerungen)
     let frueh := behoerdenfrist einlangen rechnerisch tag
     let spaet := behoerdenfrist einlangen hoechstens tag
     some (if frueh = spaet then frueh else .offen)
@@ -107,7 +108,7 @@ def ausstellungFiktiv (einlangen tag : Datum) (monate verlaengerungen : Nat) (zw
 
 /-! ## Sätze -/
 
-/-- Eine Verlängerung ändert nichts an einer Entscheidung vor dem ursprünglichen Ende: sie ist dort `ja`. -/
+/-- Ausgewiesen (entfaltet die Definition): Eine Verlängerung ändert nichts an einer Entscheidung vor dem ursprünglichen Ende. -/
 theorem verlaengert_ja_bis_ende (v t : Datum) (n : Nat) (h : Datum.le t (entscheidungsEnde v n) = true) :
     rechtzeitigEntschieden v t n true = .ja := by
   simp [rechtzeitigEntschieden, h]
@@ -116,7 +117,7 @@ theorem verlaengert_ja_bis_ende (v t : Datum) (n : Nat) (h : Datum.le t (entsche
 example : rechtzeitigEntschieden ⟨2026, 1, 31⟩ ⟨2026, 4, 30⟩ 3 true = .ja :=
   verlaengert_ja_bis_ende ⟨2026, 1, 31⟩ ⟨2026, 4, 30⟩ 3 (by decide +kernel)
 
-/-- Eine zweite Verlängerung ohne besonderen Grund ist unmöglich. -/
+/-- Ausgewiesen (entfaltet die Definition): Eine zweite Verlängerung ohne besonderen Grund ist unmöglich. -/
 theorem zweite_verlaengerung_ohne_grund (e t : Datum) (m : Nat) :
     ausstellungRechtzeitig e t m 2 false = none := by
   simp [ausstellungRechtzeitig]
