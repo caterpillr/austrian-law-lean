@@ -1,0 +1,58 @@
+{
+  "gesetzesnummer": "10010326",
+  "indizes": [
+    "82/02 Gesundheitsrecht allgemein"
+  ],
+  "normen": [
+    {
+      "kurz": "TBG",
+      "gesetzesnummer": "10010326",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40185409",
+      "hash": "sha256:c66be9dfd542824b35db78d15cd96d8388892d8a843cfaeda69cfe12a19e8c8c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/TBG/Tuberkulose.lean"
+      ]
+    },
+    {
+      "kurz": "TBG",
+      "gesetzesnummer": "10010326",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40185411",
+      "hash": "sha256:5e0dfac2456fc282c4e5425ca23f592fc0aefa084a82870878260daeb2dcb856",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/TBG/Meldeverordnung.lean"
+      ],
+      "notiz": "nur genannt (Lesart zu § 1 TBG-MeldeV)"
+    },
+    {
+      "kurz": "TBG",
+      "gesetzesnummer": "10010326",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40185417",
+      "hash": "sha256:f5de09395166aacd02bdcba83199cd017b95a4b22c81b5344dc8f8b14828ae32",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/TBG/Tuberkulose.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "TBG § 3",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/TBG/Tuberkulose.lean"
+      ]
+    }
+  ]
+}

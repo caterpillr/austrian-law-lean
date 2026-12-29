@@ -1,3 +1,4 @@
+import AustrianLawLean.TirFischG.Lizenz
 import AustrianLawLean.VGG.Frist
 import AustrianLawLean.ABGB.VerjaehrungHemmung
 import AustrianLawLean.ABGB.Verjaehrung
@@ -102,6 +103,7 @@ inductive Zeile
   | vereinGross
   | thanatopraxie
   | graeberverzeichnis
+  | fanglizenzKopie
   | betriebskosten
   | bewerbung
   | fahrtschreiber
@@ -132,6 +134,7 @@ inductive Art
 
 /-- Die Jahre der Tabellen (bei `bewerbung` die Monate, siehe `monateDazu`). -/
 def jahre : Zeile → Nat
+  | .fanglizenzKopie => 2
   | .ware => 2
   | .hauskauf => 3
   | .arbeitenAmHaus => 3
@@ -348,5 +351,11 @@ theorem beispiel_privat :
 /-- **Beispiel der Seite:** Ärztliche Behandlung bis 10. März 2026 (Beginn als Lesart): mindestens bis 10. März 2036. -/
 theorem beispiel_arzt : AerzteG.Dokumentation.fristende ⟨2026, 3, 10⟩ = ⟨2036, 3, 10⟩ := by
   decide
+
+/-- § 30 Abs 5 Tiroler Fischereigesetz 2020: Kopien der Fanglizenzen zumindest zwei Jahre; am Jahrestag offen. -/
+theorem frist_fanglizenz_kopie :
+    TirFischG.aufbewahrungspflicht ⟨2026, 5, 4⟩ (Datum.plusJahre ⟨2026, 5, 4⟩ (jahre .fanglizenzKopie)) = .offen ∧
+    TirFischG.aufbewahrungspflicht ⟨2026, 5, 4⟩ (tagDanach (Datum.plusJahre ⟨2026, 5, 4⟩ (jahre .fanglizenzKopie))) = .nein := by
+  decide +kernel
 
 end AustrianLawLean.Aufbewahrung.Uebersicht

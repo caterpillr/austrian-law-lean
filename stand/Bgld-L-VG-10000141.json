@@ -30,6 +30,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/BgldVolksabstG/Abstimmung.lean",
         "AustrianLawLean/Landesverfassung/Volksrechte.lean"
       ],
       "land": "Burgenland",

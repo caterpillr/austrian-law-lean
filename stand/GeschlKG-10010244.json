@@ -1,0 +1,73 @@
+{
+  "gesetzesnummer": "10010244",
+  "indizes": [
+    "82/02 Gesundheitsrecht allgemein"
+  ],
+  "normen": [
+    {
+      "kurz": "GeschlKG",
+      "gesetzesnummer": "10010244",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR12129671",
+      "hash": "sha256:ed991412f541067d2cd169c686545cdc41c96cbbaac928f9a909231f9efc01a3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/GeschlKG/Geschlechtskrankheiten.lean"
+      ]
+    },
+    {
+      "kurz": "GeschlKG",
+      "gesetzesnummer": "10010244",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR12129674",
+      "hash": "sha256:53ef5122ec920857c9024debbc35f2a35a7f1ca694ca5633459b48e2254ad82b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/GeschlKG/Geschlechtskrankheiten.lean"
+      ]
+    },
+    {
+      "kurz": "GeschlKG",
+      "gesetzesnummer": "10010244",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR12129676",
+      "hash": "sha256:6eb393470be0ecc09a7b787a0c016165c316fa993d387a7bd373583e3b2fc7c7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/GeschlKG/Geschlechtskrankheiten.lean"
+      ]
+    },
+    {
+      "kurz": "GeschlKG",
+      "gesetzesnummer": "10010244",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR12129677",
+      "hash": "sha256:2b9a22af44b75437dc5df1a33f094c948bd70a42e39e5b441af86b6d3310e2cb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/GeschlKG/Geschlechtskrankheiten.lean"
+      ]
+    },
+    {
+      "kurz": "GeschlKG",
+      "gesetzesnummer": "10010244",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40021262",
+      "hash": "sha256:eaac42cee2b7d0aa923903af67a5e1273b5311f521911e7a735f79d5392ce0ac",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/GeschlKG/Geschlechtskrankheiten.lean"
+      ]
+    }
+  ]
+}

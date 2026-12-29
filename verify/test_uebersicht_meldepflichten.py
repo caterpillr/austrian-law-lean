@@ -14,7 +14,7 @@ MODUL = (ROOT / "AustrianLawLean/Meldepflichten/Uebersicht.lean").read_text(enco
 KOPF = "| Was ist passiert | Wem melden | Bis wann | Wer muss | Gesetz und Modell |"
 ABSCHNITTE = ["Umzug", "Kind", "Heirat, Scheidung, Name", "Arbeit und Krankheit", "Änderungen bei Leistungen", "Todesfall",
               "Fund, Schenkung, Verlust", "Haus und Wohnung", "Jagd", "Fischen"]
-ZEILEN_JE_ABSCHNITT = [11, 18, 8, 33, 13, 19, 27, 4, 10, 3]
+ZEILEN_JE_ABSCHNITT = [11, 18, 8, 35, 13, 19, 27, 5, 10, 4]
 
 # (Abschnitt, Zeile in diesem Abschnitt ab 1) → (Satz des Moduls, was er enthalten muss, was in „Bis wann“ stehen muss).
 # Zeilen ohne Eintrag stützen sich nur auf den RIS-Verweis (siehe SOLL_NUR_RIS).
@@ -88,7 +88,9 @@ AUS_MODUL = {
     (3, 30): ("arbeit_sbg_pflegekarenz_wegfall", "⟨2026, 3, 17⟩ = .nein", "binnen zwei Wochen"),
     (3, 31): ("arbeit_sbg_hospiz_wegfall", "⟨2026, 5, 19⟩ = .nein", "binnen zwei Wochen"),
     (3, 32): ("arbeit_gewebe_reaktion", "true false true .ja = some [.entnahmeeinrichtung]", "unverzüglich"),
-    (3, 33): ("arbeit_psychotherapie_ende", "⟨2027, 2, 13⟩ = some .nein", "binnen eines Monats"),
+    (3, 33): ("arbeit_tbc_meldung", "⟨2027, 3, 4⟩ = .ja", "drei Tagen"),
+    (3, 34): ("arbeit_aids_meldung", "⟨2027, 3, 8⟩ = .ja", "einer Woche"),
+    (3, 35): ("arbeit_psychotherapie_ende", "⟨2027, 2, 13⟩ = some .nein", "binnen eines Monats"),
     (4, 1): ("familienbeihilfe_meldefrist", "tagNr 2026 12 4", "binnen eines Monats"),
     (4, 2): ("leistungen_kbg", "+ 14) .ja = .ja", "zwei Wochen nach dem Ereignis"),
     (4, 3): ("leistungen_pflegegeld", "tagNr 2026 12 30", "binnen vier Wochen"),
@@ -147,9 +149,10 @@ AUS_MODUL = {
     (6, 26): ("umbau_auto", "KFG.Tuning.mussAnzeigen true .spaetererKaeufer = .nein", "unverzüglich"),
     (6, 27): ("verkauf_umgebautes_auto", "KFG.Typenschein.beimVerkauf true = .abliefern", "vor dem Verkauf"),
     (7, 1): ("haus_rauchfang_bekanntgabe_noe", "true false .nein = some .nein", "unverzüglich"),
-    (7, 2): ("haus_rauchfang_nichtbenuetzung_noe", "true false = some false", "schriftlich anzeigen"),
-    (7, 3): ("haus_aufzug_unfall_ktn", "false true false = some ⟨true, true, true⟩", "unverzüglich"),
-    (7, 4): ("haus_pflegeeinrichtung_ooe", "⟨2027, 3, 1⟩ ⟨2027, 1, 5⟩ = some .nein", "acht Wochen"),
+    (7, 2): ("haus_rauchfang_bekanntgabe_ooe", "anzeigePflicht false true = true", "unverzüglich"),
+    (7, 3): ("haus_rauchfang_nichtbenuetzung_noe", "true false = some false", "schriftlich anzeigen"),
+    (7, 4): ("haus_aufzug_unfall_ktn", "false true false = some ⟨true, true, true⟩", "unverzüglich"),
+    (7, 5): ("haus_pflegeeinrichtung_ooe", "⟨2027, 3, 1⟩ ⟨2027, 1, 5⟩ = some .nein", "acht Wochen"),
     (8, 1): ("jagd_abschuss_stmk", "⟨2026, 11, 5⟩ = some .nein", "sieben Werktagen"),
     (8, 2): ("jagd_abschuss_tirol", "⟨2026, 10, 13⟩ = some .nein", "zehn Tagen"),
     (8, 3): ("jagd_abschuss_sbg", "⟨2026, 9, 8⟩ = some .nein", "fünf Tagen"),
@@ -163,12 +166,15 @@ AUS_MODUL = {
     (9, 1): ("fischen_fangverzeichnis_sbg", "⟨2028, 2, 1⟩ = some .nein", "bis spätestens 31. Jänner"),
     (9, 2): ("fischen_ausfang_gast_sbg", "true true false = some false", "nach Beendigung des Fischfanges"),
     (9, 3): ("fischen_verstaendigung_vbg", "eingefriedet := true } = some .nein", "vorher verständigen"),
+    (9, 4): ("fischen_jahreslizenz_tir", "⟨2027, 1, 16⟩ = some .nein", "bis 15. Jänner"),
 }
 # Zeilen ohne Satz im Übersichtsmodul: nur der RIS-Verweis, ohne Modell.
 SOLL_NUR_RIS = {(5, 2), (5, 19)}
 
 # Die Aussagen aller Sätze wörtlich (Leerraum zusammengezogen): Wer eine Konjunktion streicht oder ändert, fällt hier auf.
 SOLL_SAETZE = {
+    "arbeit_tbc_meldung": "TBG.Meldeverordnung.meldung ⟨2027, 3, 1⟩ ⟨2027, 3, 4⟩ = .ja ∧ TBG.Meldeverordnung.meldung ⟨2027, 3, 1⟩ ⟨2027, 3, 5⟩ = .nein",
+    "arbeit_aids_meldung": "AIDSG.meldungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 8⟩ = .ja ∧ AIDSG.meldungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 9⟩ = .nein",
     "arbeit_selbstanmelden": "ASVG.Dienstgeber35.dienstnehmerMeldetSelbst false true false false = true ∧ ASVG.Dienstgeber35.dienstnehmerMeldetSelbst false false false true = true ∧ ASVG.Dienstgeber35.dienstnehmerMeldetSelbst true false false false = true ∧ ASVG.Dienstgeber35.dienstnehmerMeldetSelbst false true true false = false ∧ ASVG.Dienstgeber35.meldetSelbst36 true false = true ∧ ASVG.Dienstgeber35.meldetSelbst36 false true = true",
     "arbeit_freiwillig_aenderung": "ASVG.Dienstgeber35.aenderungFreiwilligRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 8⟩ = .ja ∧ ASVG.Dienstgeber35.aenderungFreiwilligRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 9⟩ = .nein",
     "arbeit_anmeldung": "ASVG.Dienstgebermeldung34.anmeldungVorArbeitsantritt ⟨2027, 3, 2⟩ ⟨2027, 3, 1⟩ = .ja ∧ ASVG.Dienstgebermeldung34.anmeldungVorArbeitsantritt ⟨2027, 3, 2⟩ ⟨2027, 3, 3⟩ = .nein",
@@ -298,7 +304,9 @@ SOLL_SAETZE = {
     "fischen_fangverzeichnis_sbg": "SbgFischG.Bewirtschaftung.fangverzeichnisRechtzeitig 2027 ⟨2028, 1, 31⟩ = some .ja ∧ SbgFischG.Bewirtschaftung.fangverzeichnisRechtzeitig 2027 ⟨2028, 2, 1⟩ = some .nein",
     "fischen_ausfang_gast_sbg": "SbgFischG.Bewirtschaftung.gastAusfangErfuellt ⟨2027, 6, 1⟩ true true false = some false ∧ SbgFischG.Bewirtschaftung.gastAusfangErfuellt ⟨2027, 6, 1⟩ true true true = some true",
     "fischen_verstaendigung_vbg": "VbgFischG.Erlaubnis.inanspruchnahme ⟨2027, 6, 1⟩ .fischfangberechtigte .betreten { VbgFischG.Erlaubnis.musterLage with eingefriedet := true } = some .nein ∧ VbgFischG.Erlaubnis.inanspruchnahme ⟨2027, 6, 1⟩ .fischfangberechtigte .betreten { VbgFischG.Erlaubnis.musterLage with eingefriedet := true, verstaendigt := true } = some .ja",
+    "fischen_jahreslizenz_tir": "TirFischG.jahreslizenzMeldung 2026 ⟨2027, 1, 15⟩ = some .ja ∧ TirFischG.jahreslizenzMeldung 2026 ⟨2027, 1, 16⟩ = some .nein",
     "haus_rauchfang_bekanntgabe_noe": "NOeFwG.Rauchfang.bekanntgabeErfuellt ⟨2027, 1, 1⟩ true false .nein = some .nein ∧ NOeFwG.Rauchfang.bekanntgabeErfuellt ⟨2027, 1, 1⟩ false true .ja = some .ja ∧ NOeFwG.Rauchfang.bekanntgabeErfuellt ⟨2027, 1, 1⟩ false false .nein = some .ja",
+    "haus_rauchfang_bekanntgabe_ooe": "OoeLuftEG.Kehrpflicht.anzeigePflicht true false = true ∧ OoeLuftEG.Kehrpflicht.anzeigePflicht false true = true ∧ OoeLuftEG.Kehrpflicht.anzeigePflicht false false = false",
     "haus_rauchfang_nichtbenuetzung_noe": "NOeFwG.Rauchfang.nichtbenuetzungAngezeigt ⟨2027, 1, 1⟩ true false = some false ∧ NOeFwG.Rauchfang.nichtbenuetzungAngezeigt ⟨2027, 1, 1⟩ true true = some true",
     "haus_aufzug_unfall_ktn": "KtnAG.Betriebskontrolle.meldung ⟨2027, 1, 1⟩ false true false = some ⟨true, true, true⟩ ∧ KtnAG.Betriebskontrolle.meldung ⟨2027, 1, 1⟩ true true false = some ⟨false, false, false⟩",
     "haus_pflegeeinrichtung_ooe": "OoeSHG.Einrichtungen.meldepflichtig ⟨false, false, 3, true⟩ ⟨2027, 1, 1⟩ = some true ∧ OoeSHG.Einrichtungen.meldungRechtzeitig .aufnahme ⟨2027, 3, 1⟩ ⟨2027, 1, 4⟩ = some .ja ∧ OoeSHG.Einrichtungen.meldungRechtzeitig .aufnahme ⟨2027, 3, 1⟩ ⟨2027, 1, 5⟩ = some .nein ∧ OoeSHG.Einrichtungen.meldungRechtzeitig .einstellung ⟨2027, 6, 1⟩ ⟨2027, 3, 9⟩ = some .ja ∧ OoeSHG.Einrichtungen.meldungRechtzeitig .einstellung ⟨2027, 6, 1⟩ ⟨2027, 3, 10⟩ = some .nein",
@@ -306,7 +314,7 @@ SOLL_SAETZE = {
 }
 
 # SHA-256 (10 Stellen) je Tabellenzeile in Seitenreihenfolge. Wer eine Zeile ändert, ändert sie hier mit (nach neuem Lesen).
-SOLL_ZEILEN: list[str] = ["d904e5c57b", "2ec30970c0", "a3bc44c180", "441ae91afb", "1dd3119597", "3dc5bcec56", "c7082c88a2", "a1f524109a", "d4bfe4b3d4", "4d237190bb", "2e6e1830e5", "bdc849ad14", "d9f0a6b8a4", "5cc1e9a8a7", "cc82314d76", "369fa77755", "c1e5bdb39b", "4d5c71ee2c", "23ddac8a70", "aa5180a0ec", "d835f8ed85", "2ba4d37968", "e45a3af7da", "5b13f87fb8", "34b4ee41c6", "9015acd27c", "476a44df1c", "d1ebc9c98e", "ac4b2efa72", "01aa3c137e", "9e6a22ab77", "1c2ec8adc7", "78483890fc", "99684e5262", "b8344f016c", "0fed6e0af9", "8b33fc5cfc", "00a8e8fb8a", "3861d8ac55", "eb722d772c", "8ea0fe411c", "f65828ae64", "f1138c623a", "1691afa48c", "e7a7b062b4", "8c020a1797", "cdc667fd52", "6beb231644", "785d1ede0a", "2dfd396f86", "ed9851b247", "634e9a5d85", "5eb79cfa2d", "f126b4ee05", "5ee6d8456f", "afafd0d086", "69f31890e3", "ea255ec9ed", "591bec79ed", "5adc9ec501", "4e18093547", "7a69eca2d6", "7c9779045c", "c211b01076", "8408aadc5e", "b6a709b07e", "22720d7763", "bef9b1d406", "937502e634", "825b710cda", "694b0192ba", "0d4ee66c58", "1d18a51169", "cb65f34e68", "354a9d4bf5", "150604934e", "9d67d5e2ed", "79603e5bea", "d73f302eaa", "e60777f5e5", "57148356d5", "8fb695fed1", "f17c0e5227", "2803ff97b1", "63c56956b0", "4aeccc3311", "3e038eaf50", "92025e55b2", "9556515eb5", "2e615041b2", "943dd1a0f2", "4132dba439", "7f5be738bf", "5015882d62", "20599afba2", "f05f1a48d1", "5a9b9289b2", "12a1d302a9", "fedbbbe9d8", "0cfadbd2eb", "ea43a9e908", "31ad650f14", "d7a7ac5b10", "aecab24930", "380fa1cd18", "a1a9580a6f", "bcd68fe08b", "8bb65e9a3e", "b15e8b7059", "ff909230d1", "c452d7bade", "654fc5f180", "67e2e18f0a", "4cedf0c2bb", "53e5779079", "711acfcc5f", "58bcfecd1f", "0881ee1823", "741cd3efe5", "914b6e08c9", "52c99e6623", "19e20aefd9", "ae2b53e6f0", "6872a792bf", "33ac823a13", "cd2c01e21a", "12e39b79b5", "c37f571bba", "485192bbeb", "e90dd62589", "b8d0ad9585", "42572daedf", "93b96c28a1", "258c5ba0ab", "aa1068b957", "948dee5be4", "8edf205135", "237fc25db9", "9aa74ab7cd", "63284fc690", "217421793d", "f5984ebfe7", "e667de6c4a", "61a0561617", "74f49e5969", "4a066f816e"]
+SOLL_ZEILEN: list[str] = ["d904e5c57b", "2ec30970c0", "a3bc44c180", "441ae91afb", "1dd3119597", "3dc5bcec56", "c7082c88a2", "a1f524109a", "d4bfe4b3d4", "4d237190bb", "2e6e1830e5", "bdc849ad14", "d9f0a6b8a4", "5cc1e9a8a7", "cc82314d76", "369fa77755", "c1e5bdb39b", "4d5c71ee2c", "23ddac8a70", "aa5180a0ec", "d835f8ed85", "2ba4d37968", "e45a3af7da", "5b13f87fb8", "34b4ee41c6", "9015acd27c", "476a44df1c", "d1ebc9c98e", "ac4b2efa72", "01aa3c137e", "9e6a22ab77", "1c2ec8adc7", "78483890fc", "99684e5262", "b8344f016c", "0fed6e0af9", "8b33fc5cfc", "00a8e8fb8a", "3861d8ac55", "eb722d772c", "8ea0fe411c", "f65828ae64", "f1138c623a", "1691afa48c", "e7a7b062b4", "8c020a1797", "cdc667fd52", "6beb231644", "785d1ede0a", "2dfd396f86", "ed9851b247", "634e9a5d85", "5eb79cfa2d", "f126b4ee05", "5ee6d8456f", "afafd0d086", "69f31890e3", "ea255ec9ed", "591bec79ed", "5adc9ec501", "4e18093547", "7a69eca2d6", "7c9779045c", "c211b01076", "8408aadc5e", "b6a709b07e", "22720d7763", "bef9b1d406", "937502e634", "37d7c845e8", "9fb1e35d35", "825b710cda", "694b0192ba", "0d4ee66c58", "1d18a51169", "cb65f34e68", "354a9d4bf5", "150604934e", "9d67d5e2ed", "79603e5bea", "d73f302eaa", "e60777f5e5", "57148356d5", "8fb695fed1", "f17c0e5227", "2803ff97b1", "63c56956b0", "4aeccc3311", "3e038eaf50", "92025e55b2", "9556515eb5", "2e615041b2", "943dd1a0f2", "4132dba439", "7f5be738bf", "5015882d62", "20599afba2", "f05f1a48d1", "5a9b9289b2", "12a1d302a9", "fedbbbe9d8", "0cfadbd2eb", "ea43a9e908", "31ad650f14", "d7a7ac5b10", "aecab24930", "380fa1cd18", "a1a9580a6f", "bcd68fe08b", "8bb65e9a3e", "b15e8b7059", "ff909230d1", "c452d7bade", "654fc5f180", "67e2e18f0a", "4cedf0c2bb", "53e5779079", "711acfcc5f", "58bcfecd1f", "0881ee1823", "741cd3efe5", "914b6e08c9", "52c99e6623", "19e20aefd9", "ae2b53e6f0", "6872a792bf", "33ac823a13", "cd2c01e21a", "12e39b79b5", "c37f571bba", "485192bbeb", "e90dd62589", "719dc4076b", "b8d0ad9585", "42572daedf", "93b96c28a1", "258c5ba0ab", "aa1068b957", "948dee5be4", "8edf205135", "237fc25db9", "9aa74ab7cd", "63284fc690", "217421793d", "f5984ebfe7", "e667de6c4a", "61a0561617", "74f49e5969", "4a066f816e", "28ddd66c8f"]
 # SHA-256 des Textes außerhalb der Tabellen (Einleitung, Hinweise, Verweise, Zahlen).
 SOLL_REST = "750e22e9e6"
 

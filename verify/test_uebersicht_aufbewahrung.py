@@ -196,6 +196,13 @@ SOLL = [
      'https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40000239/LST40000239.html',
      'AustrianLawLean/StmkLBG/Grab.lean',
      '· · ·'),
+    ('fanglizenzKopie', 'Tirol, wer ein Fischereirevier bewirtschaftet: Kopien der erteilten Fanglizenzen',
+     '2 Jahre aufheben',
+     'nennt das Gesetz nicht; das Modell zählt ab der Erteilung', 'Pflicht',
+     '§ 30 Abs 5 Tiroler Fischereigesetz',
+     'https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40046285/LTI40046285.html',
+     'AustrianLawLean/TirFischG/Lizenz.lean',
+     '· · ·'),
     ('betriebskosten', 'Belege zur Betriebskostenabrechnung (Vermieter)',
      '7 Jahre aufheben',
      'Ende des Kalenderjahres', 'Pflicht',
@@ -351,7 +358,7 @@ BEISPIELE = [
     ("12. März 2029", "tagNr 2029 3 12"), ("1. Jänner 2034", "2034 ⟨.nein, .nein⟩"), ("10. März 2036", "⟨2036, 3, 10⟩"),
 ]
 # Ab dieser Zeile (gezählt ab 0) beginnt die Berufstabelle ohne Spalte „Pflicht oder klug“.
-ERSTE_BERUFSZEILE = 31
+ERSTE_BERUFSZEILE = 32
 
 fehler: list[str] = []
 

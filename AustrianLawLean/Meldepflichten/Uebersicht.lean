@@ -1,4 +1,6 @@
 import AustrianLawLean.GSG.Anwender
+import AustrianLawLean.TBG.Meldeverordnung
+import AustrianLawLean.AIDSG.AIDS
 import AustrianLawLean.SbgLVBG.Karenz
 import AustrianLawLean.WrKGG.Bewilligung
 import AustrianLawLean.SbgKBBG.Tageseltern
@@ -83,8 +85,10 @@ import AustrianLawLean.SbgGVBG.Freistellung
 import AustrianLawLean.OoeJagdG.Abschuss
 import AustrianLawLean.VbgJagdG.Abschuss
 import AustrianLawLean.SbgFischG.Bewirtschaftung
+import AustrianLawLean.TirFischG.Schutz
 import AustrianLawLean.VbgFischG.Erlaubnis
 import AustrianLawLean.NOeFwG.Rauchfang
+import AustrianLawLean.OoeLuftEG.Kehrpflicht
 import AustrianLawLean.NOeSHAG.Ansprueche
 import AustrianLawLean.KtnAG.Betriebskontrolle
 import AustrianLawLean.OoeSHG.Einrichtungen
@@ -478,6 +482,17 @@ theorem arbeit_wien_kindergarten_ueberschreitung :
     WrKGG.Aufsicht.ueberschreitung true .ja .ja = .voruebergehendZulaessig ∧
     WrKGG.Aufsicht.ueberschreitung false .ja .ja = .unzulaessig := by decide
 
+/-- Tuberkulose: die Meldung an die Bezirksverwaltungsbehörde binnen drei Tagen nach der Diagnose (§ 5 Abs 1 TBG, § 1 Abs 1
+TBG-MeldeV). -/
+theorem arbeit_tbc_meldung :
+    TBG.Meldeverordnung.meldung ⟨2027, 3, 1⟩ ⟨2027, 3, 4⟩ = .ja ∧ TBG.Meldeverordnung.meldung ⟨2027, 3, 1⟩ ⟨2027, 3, 5⟩ = .nein := by
+  decide +kernel
+
+/-- AIDS: die schriftliche Meldung binnen einer Woche nach Feststehen der Diagnose (§ 3 Abs 1 AIDS-Gesetz). -/
+theorem arbeit_aids_meldung :
+    AIDSG.meldungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 8⟩ = .ja ∧ AIDSG.meldungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 9⟩ = .nein := by
+  decide +kernel
+
 /-! ## Änderungen bei Leistungen -/
 
 /-- Kinderbetreuungsgeld: zwei Wochen nach dem Ereignis (KBGG § 29). -/
@@ -844,6 +859,12 @@ theorem haus_rauchfang_bekanntgabe_noe :
     NOeFwG.Rauchfang.bekanntgabeErfuellt ⟨2027, 1, 1⟩ false true .ja = some .ja ∧
     NOeFwG.Rauchfang.bekanntgabeErfuellt ⟨2027, 1, 1⟩ false false .nein = some .ja := by decide +kernel
 
+/-- Rauchfangkehrer in Oberösterreich erstmals beauftragt oder gewechselt: der Behörde unverzüglich bekannt geben (§ 36
+Abs 1 Oö. LuftEG 2002). -/
+theorem haus_rauchfang_bekanntgabe_ooe :
+    OoeLuftEG.Kehrpflicht.anzeigePflicht true false = true ∧ OoeLuftEG.Kehrpflicht.anzeigePflicht false true = true ∧
+    OoeLuftEG.Kehrpflicht.anzeigePflicht false false = false := by decide +kernel
+
 /-- Länger als ein Jahr unbenützte Feuerstätte in Niederösterreich: dem Rauchfangkehrer schriftlich anzeigen (§ 18 Abs 2
 NÖ FG 2015). -/
 theorem haus_rauchfang_nichtbenuetzung_noe :
@@ -899,5 +920,11 @@ an einem Werktag). -/
 theorem arbeit_psychotherapie_ende :
     PsychThG.Pflichten.meldungRechtzeitig ⟨2027, 1, 12⟩ ⟨2027, 2, 12⟩ = some .ja ∧
     PsychThG.Pflichten.meldungRechtzeitig ⟨2027, 1, 12⟩ ⟨2027, 2, 13⟩ = some .nein := by decide +kernel
+
+/-- Fangmeldung in Tirol: Wer eine Jahreslizenz hat, meldet die entnommenen Tiere bis 15. Jänner des Folgejahres (§ 20 Abs 4 Tir.
+Fischereigesetz 2020). -/
+theorem fischen_jahreslizenz_tir :
+    TirFischG.jahreslizenzMeldung 2026 ⟨2027, 1, 15⟩ = some .ja ∧
+    TirFischG.jahreslizenzMeldung 2026 ⟨2027, 1, 16⟩ = some .nein := by decide +kernel
 
 end AustrianLawLean.Meldepflichten.Uebersicht
