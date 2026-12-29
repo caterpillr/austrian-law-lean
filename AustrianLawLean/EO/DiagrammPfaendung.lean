@@ -9,7 +9,7 @@ import AustrianLawLean.EO.Rekurs65
 /-!
 # Entscheidungsbaum ‚Pfändung: Was darf weg, wie viel bleibt?‘
 
-Der Baum folgt §§ 35, 36, 37, 54c, 65, 68, 250, 251, 290 bis 292, 292i EO (`NOR40233791`, `NOR40233792`), Stand 29. Dezember 2026. Vier Bilder: Lohn, Konto und Beihilfen, Sachen daheim, Gegenwehr.
+Der Baum folgt §§ 35, 36, 37, 39, 40, 54c, 65, 68, 250, 251, 290 bis 292, 292i EO (`NOR40233791`, `NOR40233792`), Stand 29. Dezember 2026. Vier Bilder: Lohn, Konto und Beihilfen, Sachen daheim, Gegenwehr.
 
 Die Beträge rechnet `EO.Existenzminimum` (Richtsatz 2026 und 2027, `lohn_betraege`, `unterhalt_betraege`), die Kontofrist `EO.Kontenschutz292i.leistung292i`, die Fristen `EO.Bewilligungsverfahren54b` und `EO.Rekurs65`.
 
@@ -20,8 +20,9 @@ Die Beträge rechnet `EO.Existenzminimum` (Richtsatz 2026 und 2027, `lohn_betrae
 
 ## Zweifel
 
-* **Konto mit unpfändbaren Leistungen:** § 292i Abs 1 nennt nur beschränkt pfändbare Forderungen; nach der Rechtsprechung (LG für ZRS Wien RWZ0000219) gilt der Schutz auch für unpfändbare. Der Baum rät in beiden Fällen zum Antrag.
-* **Frist bei Titel aus einer Behörde:** Einwendungen gegen Behördentitel sind bei der Behörde anzubringen (§ 35 Abs 2 Satz 5); das Bild nennt nur die Klage beim Gericht, die Seite den Sonderfall.
+* **Konto mit unpfändbaren Leistungen:** § 292i Abs 1 nennt nur beschränkt pfändbare Forderungen; das LG für ZRS Wien (47 R 173/20v, 3. September 2020, im Volltext gelesen) wendet ihn auch auf gänzlich unpfändbare an. Eine Entscheidung des OGH dazu ist nicht erfasst. Der Baum rät in beiden Fällen zum Antrag.
+* **Frist bei Titel aus einer Behörde:** Einwendungen gegen Behördentitel sind bei der Behörde anzubringen (§ 35 Abs 2); das Bild nennt nur, dass eine andere Stelle zuständig ist.
+* **Zahlung in der Einspruchsfrist:** Ob eine Zahlung nach Zustellung des Zahlungsbefehls, aber in der Einspruchsfrist, noch mit Klage geltend gemacht werden kann, ist nicht geklärt. Das Bild rät dann zu Fristen und Amtstag.
 * **Rekurs oder Einspruch:** Welches Rechtsmittel passt, hängt vom Verfahren ab. Das Bild rät zu 14 Tagen ab Zustellung für beides.
 
 ## Nicht modelliert
@@ -31,7 +32,7 @@ Die Beträge rechnet `EO.Existenzminimum` (Richtsatz 2026 und 2027, `lohn_betrae
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Pfändung von Lohn, Konto und Sachen als Entscheidungsbaum | `lohn_betraege`, `unterhalt_betraege`, `sachen_wie_modell`, `wehr_fristen`, `pfaendung_jedes_blatt`
+-- Modultabelle: Pfändung von Lohn, Konto und Sachen als Entscheidungsbaum | `lohn_betraege`, `unterhalt_betraege`, `sachen_unpfaendbar`, `wehr_fristen`, `pfaendung_jedes_blatt`
 
 set_option autoImplicit false
 
@@ -93,7 +94,7 @@ def linkW (n : Lean.Name) : String := docs `AustrianLawLean.EO.Einwendungen35 (`
 def linkR (n : Lean.Name) : String := docs `AustrianLawLean.EO.Rekurs65 (`AustrianLawLean.EO.Rekurs65 ++ n)
 
 def lohnBaum : Baum LageLohn BlattLohn :=
-  .fragen2 "stelle" "Kommt Ihr Geld nur von\neiner Stelle (ein Arbeit-\ngeber, eine Kasse)?" LageLohn.eineStelle "NOR40187912" (linkF `pfaendung290a) .nachfragen
+  .fragen2 "stelle" "Kommt Ihr Geld nur von\neinem Arbeitgeber oder\neiner Kasse (nicht\nselbständig)?" LageLohn.eineStelle "NOR40187912" (linkF `pfaendung290a) .nachfragen
     (.fragen2 "unterhalt" "Wird wegen Unterhalt\ngepfändet, den Sie nicht\ngezahlt haben?" LageLohn.unterhalt "NOR40234151" (linkU `freibetrag291b) .nachfragen
       (.blatt .unterhalt)
       (.fragen2 "sonder" "Bekommen Sie ein\n13. und 14. Gehalt?" LageLohn.sonderzahlungen "NOR40233792" (linkE `grundbetrag) .nachfragen
@@ -102,8 +103,8 @@ def lohnBaum : Baum LageLohn BlattLohn :=
 
 def kontoBaum : Baum LageKonto BlattKonto :=
   .fragen2 "konto" "Ist das Geld schon auf\nIhrem gepfändeten Konto?" LageKonto.konto "NOR40233796" (linkK `aufhebung292i) .nachfragen
-    (.fragen2 "geschuetzt" "Kommt dorthin Lohn,\nPension oder eine\nBeihilfe?" LageKonto.geschuetzt "NOR40233796" (linkK `aufhebung292i) .nachfragen (.blatt .kontoAntrag) (.blatt .kontoSonst))
-    (.fragen2 "beihilfe" "Ist es Familienbeihilfe,\nPflegegeld oder\nWohnbeihilfe?" LageKonto.beihilfe "NOR40233791" (linkF `unpfaendbar290) .nachfragen
+    (.fragen2 "geschuetzt" "Kommt dorthin Einkommen\n(Lohn, Pension, Arbeitslosen-,\nKranken-, Wochen-, Kinder-\ngeld, Unterhalt) oder\neine Beihilfe?" LageKonto.geschuetzt "NOR40233796" (linkK `aufhebung292i) .nachfragen (.blatt .kontoAntrag) (.blatt .kontoSonst))
+    (.fragen2 "beihilfe" "Ist es Familien- oder Wohn-\nbeihilfe, Pflegegeld, pauschales\nKindergeld, Stipendium oder\nSpesenersatz?" LageKonto.beihilfe "NOR40233791" (linkF `unpfaendbar290) .nachfragen
       (.fragen2 "zweck" "Wird genau für das gepfändet,\nwofür sie gedacht ist?" LageKonto.zweck "NOR40233791" (linkF `unpfaendbar290) .nachfragen (.blatt .zweckSchuld) (.blatt .unpfaendbar))
       (.blatt .nichtsVon))
 
@@ -111,16 +112,16 @@ def BlattLohn.kasten : BlattLohn → Kasten
   | .normalMit => ⟨"mit", "Ganz bleiben netto im Monat:\n2026: 1.308 € (2027: 1.351 €)\nje Unterhaltsperson +261 €\n(270 €), höchstens fünf.\nVom Rest bleibt ein Teil.", .ende, "NOR40233792", linkE `grundbetrag⟩
   | .normalOhne => ⟨"ohne", "Ganz bleiben netto im Monat:\n2026: 1.526 € (2027: 1.576 €)\nje Unterhaltsperson +261 €\n(270 €), höchstens fünf.\nVom Rest bleibt ein Teil.", .ende, "NOR40233792", linkE `grundbetrag⟩
   | .unterhalt => ⟨"unterhalt-b", "Nur 75 % des Freibetrags.\nOhne weitere Personen:\n981 € mit, 1.144,50 € ohne\n13./14. (2027: 1.013,25 €\nund 1.182 €).", .ende, "NOR40234151", linkU `freibetrag291b⟩
-  | .mehrere => ⟨"mehrere", "Offen: Jede Stelle rechnet\nzuerst für sich. Auf Antrag\nrechnet das Gericht zusammen,\ndann gibt es den Grundbetrag\nnur einmal.", .ende, "NOR40187912", linkF `pfaendung290a⟩
+  | .mehrere => ⟨"mehrere", "Offen: Jede Stelle rechnet\nfür sich. Auf Antrag (meist\ndes Gläubigers) rechnet das\nGericht zusammen; für Sie\nmeist ein Nachteil. Selb-\nständig: nachfragen.", .ende, "NOR40187912", linkF `pfaendung290a⟩
   | .nachfragen => ⟨"nachfragen", "Unklar: Fragen Sie beim Gericht\noder der Schuldenberatung.\nRechtsmittel: 14 Tage ab\nZustellung.", .ende, "NOR40233791", linkF `unpfaendbar290⟩
 
 def BlattKonto.kasten : BlattKonto → Kasten
-  | .kontoAntrag => ⟨"kontoantrag", "Sofort beim Exekutionsgericht\ndie Freigabe beantragen.\nDringendes gibt es vorweg.\nDie Bank zahlt erst 14 Tage\nnach Zustellung an sie.", .ende, "NOR40233796", linkK `aufhebung292i⟩
-  | .kontoSonst => ⟨"kontosonst", "Offen: Dieser Schutz hilft\nnicht. Andere Einwände:\nBild 4. Meist 14 Tage\nab Zustellung.", .ende, "NOR40233796", linkK `aufhebung292i⟩
-  | .unpfaendbar => ⟨"unpf", "Unpfändbar. Wird trotzdem\ngepfändet: binnen 14 Tagen\nab Kenntnis Abhilfe beim\nExekutionsgericht verlangen.", .ende, "NOR40233791", linkF `unpfaendbar290⟩
-  | .zweckSchuld => ⟨"zw-schuld", "Offen: Für diese Schuld ist\nsie nicht geschützt. Andere\nEinwände: Bild 4. Meist 14 Tage\nab Zustellung.", .ende, "NOR40233791", linkF `unpfaendbar290⟩
-  | .nichtsVon => ⟨"nichtsvon", "Für Lohn und Pension: Bild 1.\nAndere Einkünfte: beim Gericht\nfragen. Rechtsmittel: 14 Tage.", .ende, "NOR40233791", linkF `unpfaendbar290⟩
-  | .nachfragen => ⟨"nachfragen", "Unklar: Fragen Sie beim Gericht\noder der Schuldenberatung.\nRechtsmittel: 14 Tage ab\nZustellung.", .ende, "NOR40233791", linkF `unpfaendbar290⟩
+  | .kontoAntrag => ⟨"kontoantrag", "Sofort beim\nExekutionsgericht die\nFreigabe beantragen.\nDringendes gibt es vorweg.\nDie Bank zahlt erst 14\nTage nach Zustellung an\nsie.", .ende, "NOR40233796", linkK `aufhebung292i⟩
+  | .kontoSonst => ⟨"kontosonst", "Offen: Nicht sicher?\nTrotzdem Antrag stellen,\ndie Bank zahlt 14 Tage\nnach Zustellung an sie.\nAndere Einwände: Bild 4.", .ende, "NOR40233796", linkK `aufhebung292i⟩
+  | .unpfaendbar => ⟨"unpf", "Unpfändbar. Kommt es aufs\ngepfändete Konto: sofort\nFreigabe beantragen (14\nTage). Trotzdem gepfändet:\nRekurs in 14 Tagen; auch\nspäter Einstellung,\nsolange nicht ausgezahlt.", .ende, "NOR40233791", linkF `unpfaendbar290⟩
+  | .zweckSchuld => ⟨"zw-schuld", "Offen: Für diese Schuld\nist sie nicht geschützt.\nAndere Einwände: Bild 4.\nMeist 14 Tage ab\nZustellung.", .ende, "NOR40233791", linkF `unpfaendbar290⟩
+  | .nichtsVon => ⟨"nichtsvon", "Lohn, Pension: Bild 1.\nAnderes: beim Gericht\nfragen. Kommt es aufs\ngepfändete Konto: sofort\nFreigabe beantragen.\nRechtsmittel: 14 Tage.", .ende, "NOR40233791", linkF `unpfaendbar290⟩
+  | .nachfragen => ⟨"nachfragen", "Unklar: Gericht oder Schulden-\nberatung fragen. Ist ein Konto\ngepfändet: sofort Freigabe\nbeantragen. Rechtsmittel:\n14 Tage ab Zustellung.", .ende, "NOR40233791", linkF `unpfaendbar290⟩
 
 def lohnDiagramm : Diagramm :=
   zeichnen "Lohn und Pension: was bleibt?\nUnsicher? Gericht oder Schuldenberatung fragen." BlattLohn.kasten lohnBaum
@@ -133,16 +134,17 @@ def kontoDiagramm : Diagramm :=
 structure LageSachen where
   /-- Gehört die Sache jemand anderem? -/
   fremd : Wertung
-  /-- Gegenstand des Haushalts oder persönlichen Gebrauchs? -/
+  /-- Ehering, Familienbild, Brief, Haustier mit Bindung, Kultgegenstand, oder nötig für Beruf, Schule, Behinderung, Pflege, Therapie? -/
+  besonders : Wertung
+  /-- Lebensmittel, Heizstoff, Nutztiere samt Futter für die eigene Ernährung, oder Bargeld fürs Nötige? -/
+  vorrat : Wertung
+  /-- Haushalts- oder persönliche Sache, die bescheidener Lebensführung entspricht oder deren Verkauf fast nichts bringt? -/
   haushalt : Wertung
-  /-- Haushalt: bescheidene Lebensführung oder Verkaufserlös außer Verhältnis? -/
-  bescheiden : Wertung
-  /-- Für Beruf, Schule, Behinderung oder Therapie nötig, oder Haustier, Essen, Heizstoff, Bargeld in den Grenzen? -/
-  noetig : Wertung
 
 inductive BlattSachen where
   | dritter
   | schutz
+  | vorratsSchutz
   | sonst
   | nachfragen
   deriving DecidableEq, Repr
@@ -150,15 +152,18 @@ inductive BlattSachen where
 def sachenBaum : Baum LageSachen BlattSachen :=
   .fragen2 "fremd" "Gehört die Sache jemand\nanderem (Partnerin, Eltern,\nLeasing, geliehen)?" LageSachen.fremd "NOR40237068" (linkW `widerspruch37) .nachfragen
     (.blatt .dritter)
-    (.fragen2 "haushalt" "Ist es eine Sache für\nden Haushalt oder für\nSie persönlich?" LageSachen.haushalt "NOR40233760" (linkS `unpfaendbar250) .nachfragen
-      (.fragen2 "bescheiden" "Braucht ein bescheidener\nHaushalt sie, oder brächte\nder Verkauf fast nichts?" LageSachen.bescheiden "NOR40233760" (linkS `unpfaendbar250) .nachfragen (.blatt .schutz) (.blatt .sonst))
-      (.fragen2 "noetig" "Nötig für Beruf, Schule,\nBehinderung oder Therapie?\nOder Haustier, Essen, Heiz-\nstoff, Bargeld fürs Nötige?" LageSachen.noetig "NOR40233760" (linkS `unpfaendbar250) .nachfragen (.blatt .schutz) (.blatt .sonst)))
+    (.fragen2 "besonders" "Ehering, Familienfoto, Brief,\nHaustier als Gefährte, Kult-\ngegenstand? Oder nötig für\nBeruf, Schule, Behinderung,\nPflege oder Therapie?" LageSachen.besonders "NOR40233760" (linkS `unpfaendbar250) .nachfragen
+      (.blatt .schutz)
+      (.fragen2 "vorrat" "Essen, Heizstoff oder Nutz-\ntiere für die eigene Ernährung\n(mit Futter), oder Bargeld\nfürs Nötige?" LageSachen.vorrat "NOR40233760" (linkS `unpfaendbar250) .nachfragen
+        (.blatt .vorratsSchutz)
+        (.fragen2 "haushalt" "Sache für Haushalt oder Sie\npersönlich, die zu einfachem\nLeben gehört oder beim Verkauf\nfast nichts bringt?" LageSachen.haushalt "NOR40233760" (linkS `unpfaendbar250) .nachfragen (.blatt .schutz) (.blatt .sonst))))
 
 def BlattSachen.kasten : BlattSachen → Kasten
   | .dritter => ⟨"dritter", "Die andere Person kann klagen,\ndamit die Sache nicht verkauft\nwird. Sofort, mit Belegen,\nund Aufschiebung beantragen.", .ende, "NOR40237068", linkW `widerspruch37⟩
-  | .schutz => ⟨"schutz", "Unpfändbar. Ist es doch\ngepfändet: binnen 14 Tagen\nab Kenntnis Abhilfe beim\nExekutionsgericht verlangen.", .ende, "NOR40233760", linkS `unpfaendbar250⟩
-  | .sonst => ⟨"sonst", "Offen: Diese Regel schützt\nnicht. Fehler beim Vollzug:\nAbhilfe binnen 14 Tagen\nab Kenntnis.", .ende, "NOR40233760", linkS `unpfaendbar250⟩
-  | .nachfragen => ⟨"nachfragen", "Unklar: Dem Vollzieher sagen,\nwarum Sie es brauchen oder\nwem es gehört. Abhilfe binnen\n14 Tagen ab Kenntnis.", .ende, "NOR40233760", linkS `unpfaendbar250⟩
+  | .schutz => ⟨"schutz", "Unpfändbar. Doch gepfändet:\nBeschwerde binnen 14 Tagen\nab Kenntnis. Auch später:\nEinstellung beantragen,\nsolange nicht verkauft.", .ende, "NOR40233760", linkS `unpfaendbar250⟩
+  | .vorratsSchutz => ⟨"vorrat-b", "Unpfändbar: Essen und Heizstoff\nfür vier Wochen; Bargeld nur\nbei Einkommen mit Pfändungs-\nschutz bis zum nächsten Zahltag.\nDoch gepfändet: Beschwerde\nbinnen 14 Tagen ab Kenntnis.", .ende, "NOR40233760", linkS `bargeld250⟩
+  | .sonst => ⟨"sonst", "Offen: Diese Regel schützt\nnicht. Fehler beim Vollzug:\nBeschwerde binnen 14 Tagen\nab Kenntnis.", .ende, "NOR40233760", linkS `unpfaendbar250⟩
+  | .nachfragen => ⟨"nachfragen", "Unklar: Dem Vollzieher sagen,\nwarum Sie es brauchen oder wem\nes gehört (wem es gehört, der\nkann klagen). Beschwerde in 14\nTagen ab Kenntnis; auch\nEinstellung beantragen.", .ende, "NOR40233760", linkS `unpfaendbar250⟩
 
 def sachenDiagramm : Diagramm :=
   zeichnen "Sachen in der Wohnung: was darf weg?\nUnsicher? Gericht oder Schuldenberatung fragen." BlattSachen.kasten sachenBaum
@@ -166,11 +171,13 @@ def sachenDiagramm : Diagramm :=
 /-! ## Bild 3: Gegenwehr -/
 
 structure LageWehr where
-  /-- Fehlt ein Titel, ist er falsch oder nie angekommen? -/
+  /-- Fehlt ein Titel, steht in der Bewilligung etwas anderes oder wurde er nie zugestellt? -/
   titel : Wertung
-  /-- Bezahlt, erlassen, gestundet oder Verzicht zugesagt? -/
+  /-- Hat der Gläubiger auf die Exekution verzichtet? -/
+  verzicht : Wertung
+  /-- Bezahlt, erlassen oder gestundet? -/
   bezahlt : Wertung
-  /-- Geschah das erst nach dem Urteil oder Zahlungsbefehl? -/
+  /-- Geschah das erst, als man es nicht mehr vorbringen konnte? -/
   danach : Wertung
   /-- Macht das Vollstreckungsorgan einen Fehler? -/
   vollzug : Wertung
@@ -179,6 +186,7 @@ structure LageWehr where
 
 inductive BlattWehr where
   | titel
+  | verzicht
   | klage
   | davor
   | beschwerde
@@ -187,18 +195,21 @@ inductive BlattWehr where
   deriving DecidableEq, Repr
 
 def wehrBaum : Baum LageWehr BlattWehr :=
-  .fragen2 "titel" "Fehlt ein Urteil oder\nBescheid dahinter, ist er\nfalsch oder nie angekommen?" LageWehr.titel "NOR40234037" (linkR `rekursfristTage65) .nachfragen
+  .fragen2 "titel" "Gibt es kein Urteil oder\nBescheid, steht in der Bewilligung\netwas anderes, oder haben Sie\nes nie bekommen?" LageWehr.titel "NOR40234037" (linkR `rekursfristTage65) .nachfragen
     (.blatt .titel)
-    (.fragen2 "bezahlt" "Ist schon bezahlt, erlassen,\nAufschub oder Verzicht\nzugesagt?" LageWehr.bezahlt "NOR40233549" (linkW `einwendung35) .nachfragen
-      (.fragen2 "danach" "Geschah das erst nach dem\nUrteil oder Zahlungsbefehl?" LageWehr.danach "NOR40233549" (linkW `einwendung35) .nachfragen (.blatt .klage) (.blatt .davor))
-      (.fragen2 "vollzug" "Macht der Vollzieher\neinen Fehler?" LageWehr.vollzug "NOR40233586" (linkR `beschwerde68) .nachfragen
-        (.blatt .beschwerde)
-        (.fragen2 "knapp" "Können Sie gerade\nnicht zahlen?" LageWehr.knapp "NOR40233791" (linkW `einwendung35) .nachfragen (.blatt .knapp) (.blatt .nachfragen))))
+    (.fragen2 "verzicht" "Hat der Gläubiger auf die\nExekution verzichtet (auch\nnur für eine Zeit)?" LageWehr.verzicht "NOR40234033" (linkW `klage36) .nachfragen
+      (.blatt .verzicht)
+      (.fragen2 "bezahlt" "Ist schon bezahlt, erlassen\noder Aufschub gewährt?" LageWehr.bezahlt "NOR40233549" (linkW `einwendung35) .nachfragen
+        (.fragen2 "danach" "Geschah das erst, als Sie es\nnicht mehr vorbringen konnten\n(nach der letzten Verhandlung;\nBescheid, Vergleich: nach ihm)?" LageWehr.danach "NOR40233549" (linkW `einwendung35) .nachfragen (.blatt .klage) (.blatt .davor))
+        (.fragen2 "vollzug" "Macht der Vollzieher\neinen Fehler?" LageWehr.vollzug "NOR40233586" (linkR `beschwerde68) .nachfragen
+          (.blatt .beschwerde)
+          (.fragen2 "knapp" "Können Sie gerade\nnicht zahlen?" LageWehr.knapp "NOR40233791" (linkW `einwendung35) .nachfragen (.blatt .knapp) (.blatt .nachfragen)))))
 
 def BlattWehr.kasten : BlattWehr → Kasten
   | .titel => ⟨"titel-b", "Binnen 14 Tagen ab Zustellung\nder Bewilligung dem Gericht\nschreiben, was fehlt. Der\nVollzug läuft weiter. Titel nie\nbekommen? Vollstreckbarkeit\naufheben lassen.", .ende, "NOR40234037", linkR `rekursfristTage65⟩
-  | .klage => ⟨"klage", "Klage beim Gericht, das die\nExekution bewilligt hat. Keine\nfeste Frist, solange sie läuft.\nAlle Gründe zugleich.\nAufschiebung beantragen.", .ende, "NOR40233549", linkW `einwendung35⟩
-  | .davor => ⟨"davor", "Offen: Diese Klage hilft nicht.\nLäuft noch eine Frist gegen\ndas Urteil oder den Zahlungs-\nbefehl, nützen Sie sie sofort.", .ende, "NOR40233549", linkW `einwendung35⟩
+  | .verzicht => ⟨"verzicht-b", "Rekurs binnen 14 Tagen ab\nZustellung. Sonst Klage oder\nEinstellung beantragen (ohne\nfeste Frist). Aufschiebung\nbeantragen.", .ende, "NOR40234033", linkW `klage36⟩
+  | .klage => ⟨"klage", "Klage beim Gericht, das die\nExekution bewilligt hat (Unter-\nhalt, Arbeit, Amt: andere\nStelle). Alle Gründe zugleich,\nAufschiebung beantragen. Auch\nEinstellung mit Beleg möglich.", .ende, "NOR40233549", linkW `einwendung35⟩
+  | .davor => ⟨"davor", "Offen: Läuft noch eine Ein-\nspruchs- oder Rechtsmittel-\nfrist, sofort nützen. Sonst\nnicht aufgeben: mit Belegen\nzum Amtstag.", .ende, "NOR40233549", linkW `einwendung35⟩
   | .beschwerde => ⟨"beschwerde", "Beschwerde beim Exekutions-\ngericht: binnen 14 Tagen ab\nKenntnis vom Vollzug.", .ende, "NOR40233586", linkR `beschwerde68⟩
   | .knapp => ⟨"knapp-b", "Offen: Raten vereinbaren und\nSchuldenberatung. Ein Privat-\nkonkurs kann neue Pfändungen\nfür alte Schulden stoppen.", .ende, "NOR40233791", linkW `einwendung35⟩
   | .nachfragen => ⟨"nachfragen", "Offen: Rechnen Sie mit 14 Tagen\nab Zustellung. Amtstag beim\nBezirksgericht oder\nSchuldenberatung.", .ende, "NOR40234042", linkR `rekursfristTage65⟩
@@ -230,9 +241,9 @@ theorem unterhalt_betraege :
     freibetrag291b .monat richtsatz2026 true 1 1 130800 = 98100 := by
   decide
 
-/-- **Satz:** Die Beihilfe-Äste passen zu § 290: Familienbeihilfe (Z 9), Wohnbeihilfe (Z 8) und Pflegegeld (Z 2) sind unpfändbar, außer die Schuld ist der Zweck der Leistung. -/
+/-- **Satz:** Die Beihilfe-Äste passen zu § 290: die im Kasten und auf der Seite genannten Leistungen (Z 1, 2, 3, 8, 9, 10, 11) sind unpfändbar, außer die Schuld ist der Zweck der Leistung. -/
 theorem beihilfe_wie_modell (bezug unterhalt : Bool) :
-    (∀ l ∈ [Forderungen289.Leistung290.z9, .z8, .z2 false],
+    (∀ l ∈ [Forderungen289.Leistung290.z9, .z8, .z2 false, .z1 true, .z3 false, .z10 false, .z11],
       Forderungen289.unpfaendbar290 l ⟨false, bezug, unterhalt⟩ = .besteht ∧ Forderungen289.unpfaendbar290 l ⟨true, bezug, unterhalt⟩ = .ausgeschlossen) ∧
     auswerten ⟨.nein, .nein, .ja, .nein⟩ kontoBaum = .unpfaendbar ∧
     auswerten ⟨.nein, .nein, .ja, .ja⟩ kontoBaum = .zweckSchuld := by
@@ -246,16 +257,84 @@ theorem konto_wie_modell :
     Kontenschutz292i.leistung292i true (kt 2027 3 1) (kt 2027 3 16) = .nichtGeregelt := by
   decide +kernel
 
-/-- **Satz:** Wo der Baum ‚unpfändbar‘ sagt, sagt das auch das Modell der §§ 250, 251; wo er ‚diese Regel schützt nicht‘ sagt, regelt es nichts. -/
-theorem sachen_wie_modell :
-    Unpfaendbar250.unpfaendbar250 (.gebrauch .ja .nein) = .besteht ∧ Unpfaendbar250.unpfaendbar250 (.gebrauch .nein .ja) = .besteht ∧
-    Unpfaendbar250.unpfaendbar250 (.gebrauch .nein .nein) = .nichtGeregelt ∧
-    Unpfaendbar250.unpfaendbar250 (.beruf .ja .ja) = .besteht ∧ Unpfaendbar250.unpfaendbar250 (.beruf .ja .nein) = .nichtGeregelt ∧
-    Unpfaendbar250.unpfaendbar250 (.lernbehelf .ja) = .besteht ∧ Unpfaendbar250.unpfaendbar250 (.hilfsmittel .ja) = .besteht ∧
-    Unpfaendbar250.unpfaendbar250 (.haustier false .ja) = .besteht ∧ Unpfaendbar250.unpfaendbar250 (.nahrung .ja) = .besteht ∧
-    auswerten ⟨.nein, .ja, .ja, .nein⟩ sachenBaum = .schutz ∧ auswerten ⟨.nein, .ja, .nein, .nein⟩ sachenBaum = .sonst ∧
-    auswerten ⟨.nein, .nein, .nein, .ja⟩ sachenBaum = .schutz ∧ auswerten ⟨.nein, .nein, .nein, .nein⟩ sachenBaum = .sonst := by
-  decide +kernel
+/-- Die Antworten, die aus den Angaben einer Sache des Modells folgen: Der Ehering, die Briefe, das Familienbild und die Reliquie sind ‚besonders‘, Beruf, Behinderung, Schule und Haustier nach den Wertungen der Sache; Nahrung, Futter und Nutztiere ‚Vorrat‘. Die Haushaltsfrage kommt bei Haushaltsgegenständen aus der Sache, sonst beantwortet sie `haushalt`. -/
+def lageSache (s : Unpfaendbar250.Sache250) (haushalt : Wertung) : LageSachen :=
+  match s with
+  | .beruf e f => ⟨.nein, Wertung.und e f, .nein, haushalt⟩
+  | .rohmaterial e g w => ⟨.nein, if g && decide (w ≤ 75000) then e else .nein, .nein, haushalt⟩
+  | .haustier z b => ⟨.nein, if z then .nein else b, .nein, haushalt⟩
+  | .berufsvorbereitung w | .lernbehelf w | .hilfsmittel w | .apotheke w => ⟨.nein, w, .nein, haushalt⟩
+  | .familienbild | .schrift | .ehering | .reliquie => ⟨.nein, .ja, .nein, haushalt⟩
+  | .gottesdienst a v => ⟨.nein, if a then v else .nein, .nein, haushalt⟩
+  | .nahrung w | .futter w => ⟨.nein, .nein, w, haushalt⟩
+  | .nutztiere wahl e => ⟨.nein, .nein,
+      if Unpfaendbar250.wahlGedeckt250 .gleicheArt wahl && Unpfaendbar250.wahlGedeckt250 .gemischt wahl then e
+      else if Unpfaendbar250.wahlGedeckt250 .gleicheArt wahl || Unpfaendbar250.wahlGedeckt250 .gemischt wahl then .offen else .nein, haushalt⟩
+  | .gebrauch b m => ⟨.nein, .nein, .nein, Wertung.oder b m⟩
+  | .rahmen | .fassung | .sonstige => ⟨.nein, .nein, .nein, haushalt⟩
+
+/-- **Satz:** Für jede Sache des Modells (§§ 250, 251) gilt: Bejaht das Modell die Unpfändbarkeit, führt der Baum mit den Antworten aus der Sache zu ‚unpfändbar‘, gleich wie die Haushaltsfrage beantwortet wird. -/
+theorem sachen_unpfaendbar (x : Unpfaendbar250.Sache250) (h : Wertung) (hx : Unpfaendbar250.unpfaendbar250 x = .besteht) :
+    auswerten (lageSache x h) sachenBaum = .schutz ∨ auswerten (lageSache x h) sachenBaum = .vorratsSchutz := by
+  cases x with
+  | gebrauch b m => cases b <;> cases m <;> first | exact absurd hx (by decide) | (cases h <;> decide)
+  | beruf e f => cases e <;> cases f <;> first | exact absurd hx (by decide) | (cases h <;> decide)
+  | rohmaterial e g w =>
+    by_cases hw : w ≤ 75000
+    · cases e <;> cases g <;> simp only [lageSache, Unpfaendbar250.unpfaendbar250, Unpfaendbar250.unpfaendbarNach250, hw, decide_true, Bool.and_true, Bool.not_true, Bool.not_false, Bool.false_eq_true, ite_true, ite_false] at hx ⊢ <;>
+        first | exact absurd hx (by decide) | (cases h <;> decide)
+    · cases e <;> cases g <;> simp only [lageSache, Unpfaendbar250.unpfaendbar250, Unpfaendbar250.unpfaendbarNach250, hw, decide_false, Bool.and_false, Bool.not_true, Bool.not_false, Bool.false_eq_true, ite_true, ite_false] at hx ⊢ <;>
+        first | exact absurd hx (by decide) | (cases h <;> decide)
+  | haustier z b => cases z <;> cases b <;> first | exact absurd hx (by decide) | (cases h <;> decide)
+  | nahrung w => cases w <;> first | exact absurd hx (by decide) | (cases h <;> decide)
+  | futter w => cases w <;> first | exact absurd hx (by decide) | (cases h <;> decide)
+  | nutztiere wahl e =>
+    cases hg : Unpfaendbar250.wahlGedeckt250 .gleicheArt wahl <;> cases hm : Unpfaendbar250.wahlGedeckt250 .gemischt wahl <;> cases e <;>
+      simp [Unpfaendbar250.unpfaendbar250, Unpfaendbar250.unpfaendbarNach250, hg, hm] at hx <;>
+      first | exact absurd hx (by decide) | (simp only [lageSache, hg, hm, Bool.and_self, ite_true]; cases h <;> decide)
+  | berufsvorbereitung w => cases w <;> first | exact absurd hx (by decide) | (cases h <;> decide)
+  | lernbehelf w => cases w <;> first | exact absurd hx (by decide) | (cases h <;> decide)
+  | apotheke w => cases w <;> first | exact absurd hx (by decide) | (cases h <;> decide)
+  | hilfsmittel w => cases w <;> first | exact absurd hx (by decide) | (cases h <;> decide)
+  | gottesdienst an v => cases an <;> cases v <;> first | exact absurd hx (by decide) | (cases h <;> decide)
+  | familienbild => cases h <;> decide
+  | rahmen => exact absurd hx (by decide)
+  | schrift => cases h <;> decide
+  | ehering => cases h <;> decide
+  | reliquie => cases h <;> decide
+  | fassung => exact absurd hx (by decide)
+  | sonstige => exact absurd hx (by decide)
+
+/-- **Satz:** Umgekehrt: Bejaht das Modell sie nicht und gehört die Sache auch nicht zum bescheidenen Haushalt, sagt der Baum nie ‚unpfändbar‘. -/
+theorem sachen_sonst (x : Unpfaendbar250.Sache250) (hx : Unpfaendbar250.unpfaendbar250 x ≠ .besteht) :
+    auswerten (lageSache x .nein) sachenBaum ≠ .schutz ∧ auswerten (lageSache x .nein) sachenBaum ≠ .vorratsSchutz := by
+  cases x with
+  | gebrauch b m => cases b <;> cases m <;> first | decide | exact absurd (by decide) hx
+  | beruf e f => cases e <;> cases f <;> first | decide | exact absurd (by decide) hx
+  | rohmaterial e g w =>
+    by_cases hw : w ≤ 75000
+    · cases e <;> cases g <;> simp only [lageSache, Unpfaendbar250.unpfaendbar250, Unpfaendbar250.unpfaendbarNach250, hw, decide_true, Bool.and_true, Bool.not_true, Bool.not_false, Bool.false_eq_true, ite_true, ite_false] at hx ⊢ <;> first | decide | exact absurd (by decide) hx
+    · cases e <;> cases g <;> simp only [lageSache, Unpfaendbar250.unpfaendbar250, Unpfaendbar250.unpfaendbarNach250, hw, decide_false, Bool.and_false, Bool.not_true, Bool.not_false, Bool.false_eq_true, ite_true, ite_false] at hx ⊢ <;> first | decide | exact absurd (by decide) hx
+  | haustier z b => cases z <;> cases b <;> first | decide | exact absurd (by decide) hx
+  | nahrung w => cases w <;> first | decide | exact absurd (by decide) hx
+  | futter w => cases w <;> first | decide | exact absurd (by decide) hx
+  | nutztiere wahl e =>
+    cases hg : Unpfaendbar250.wahlGedeckt250 .gleicheArt wahl <;> cases hm : Unpfaendbar250.wahlGedeckt250 .gemischt wahl <;> cases e <;>
+      simp [Unpfaendbar250.unpfaendbar250, Unpfaendbar250.unpfaendbarNach250, hg, hm] at hx <;>
+      simp only [lageSache, hg, hm, Bool.and_self, Bool.and_true, Bool.and_false, Bool.or_self, Bool.or_true, Bool.or_false, Bool.false_eq_true, ite_true, ite_false] <;>
+      first | decide | exact absurd (by decide) hx
+  | berufsvorbereitung w => cases w <;> first | decide | exact absurd (by decide) hx
+  | lernbehelf w => cases w <;> first | decide | exact absurd (by decide) hx
+  | apotheke w => cases w <;> first | decide | exact absurd (by decide) hx
+  | hilfsmittel w => cases w <;> first | decide | exact absurd (by decide) hx
+  | gottesdienst an v => cases an <;> cases v <;> first | decide | exact absurd (by decide) hx
+  | familienbild => exact absurd (by decide) hx
+  | rahmen => decide
+  | schrift => exact absurd (by decide) hx
+  | ehering => exact absurd (by decide) hx
+  | reliquie => exact absurd (by decide) hx
+  | fassung => decide
+  | sonstige => decide
 
 /-- **Satz:** Eine dritte Person, die ein Recht am Gegenstand behauptet, kann klagen (§ 37), und der Baum führt dorthin, sobald die Sache fremd ist. -/
 theorem dritter_wie_modell (v : LageSachen) (h : v.fremd = .ja) :
@@ -263,15 +342,16 @@ theorem dritter_wie_modell (v : LageSachen) (h : v.fremd = .ja) :
   refine ⟨?_, by decide⟩
   simp [sachenBaum, auswerten, Baum.fragen2, Frage.janein, drei, stelle, h]
 
-/-- **Satz:** Die Fristen der Gegenwehr: Rekurs und Einspruch 14 Tage (§ 65 mit § 521 ZPO, § 54c), Vollzugsbeschwerde mit demselben Fristende wie der Einspruch (§ 68); Oppositionsklage nur für Tatsachen nach dem maßgeblichen Zeitpunkt (§ 35 Abs 1). -/
+/-- **Satz:** Die Fristen der Gegenwehr: Rekurs und Einspruch 14 Tage (§ 65 mit § 521 ZPO, § 54c), Vollzugsbeschwerde mit demselben Fristende wie der Einspruch (§ 68); Oppositionsklage nur für Tatsachen nach dem maßgeblichen Zeitpunkt (§ 35 Abs 1); der Verzicht hat einen eigenen Ast. -/
 theorem wehr_fristen :
     Rekurs65.rekursfristTage65 .wortlaut .anderer = 14 ∧ Rekurs65.rekursfristTage65 .rechtsprechung .anderer = 14 ∧
     (∀ k z, Bewilligungsverfahren54b.einspruchsfristEnde54c k z = Fristart78.ende78 .verfahren k (z.val.toTag + 14)) ∧
     (∀ k z e, z.val.toTag ≤ e.val.toTag →
       Rekurs65.rechtzeitig68 k z e = some ((Bewilligungsverfahren54b.einspruchsfristEnde54c k z).rechtzeitig e.val.toTag)) ∧
-    auswerten ⟨.nein, .ja, .ja, .nein, .nein⟩ wehrBaum = .klage ∧ auswerten ⟨.nein, .ja, .nein, .nein, .nein⟩ wehrBaum = .davor ∧
+    auswerten ⟨.nein, .nein, .ja, .ja, .nein, .nein⟩ wehrBaum = .klage ∧ auswerten ⟨.nein, .nein, .ja, .nein, .nein, .nein⟩ wehrBaum = .davor ∧
+    auswerten ⟨.nein, .ja, .ja, .nein, .nein, .nein⟩ wehrBaum = .verzicht ∧
     Einwendungen35.nachTag35 (kt 2027 3 1) (kt 2027 3 2) = .ja ∧ Einwendungen35.nachTag35 (kt 2027 3 2) (kt 2027 3 1) = .nein := by
-  refine ⟨by decide, by decide, fun _ _ => rfl, ?_, by decide, by decide, by decide +kernel, by decide +kernel⟩
+  refine ⟨by decide, by decide, fun _ _ => rfl, ?_, by decide, by decide, by decide, by decide +kernel, by decide +kernel⟩
   intro k z e hz
   simp only [Rekurs65.rechtzeitig68, show ¬ e.val.toTag < z.val.toTag from Nat.not_lt.mpr hz, ↓reduceIte]
 
@@ -281,11 +361,11 @@ theorem pfaendung_jedes_blatt :
       [.normalMit, .normalOhne, .unterhalt, .mehrere, .nachfragen] ∧
     [(⟨.ja, .ja, .nein, .nein⟩ : LageKonto), ⟨.ja, .nein, .nein, .nein⟩, ⟨.nein, .nein, .ja, .nein⟩, ⟨.nein, .nein, .ja, .ja⟩, ⟨.nein, .nein, .nein, .nein⟩, ⟨.offen, .nein, .nein, .nein⟩].map (auswerten · kontoBaum) =
       [.kontoAntrag, .kontoSonst, .unpfaendbar, .zweckSchuld, .nichtsVon, .nachfragen] ∧
-    [(⟨.ja, .nein, .nein, .nein⟩ : LageSachen), ⟨.nein, .ja, .ja, .nein⟩, ⟨.nein, .ja, .nein, .nein⟩, ⟨.offen, .ja, .ja, .nein⟩].map (auswerten · sachenBaum) =
-      [.dritter, .schutz, .sonst, .nachfragen] ∧
-    [(⟨.ja, .nein, .nein, .nein, .nein⟩ : LageWehr), ⟨.nein, .ja, .ja, .nein, .nein⟩, ⟨.nein, .ja, .nein, .nein, .nein⟩, ⟨.nein, .nein, .nein, .ja, .nein⟩,
-      ⟨.nein, .nein, .nein, .nein, .ja⟩, ⟨.nein, .nein, .nein, .nein, .nein⟩].map (auswerten · wehrBaum) =
-      [.titel, .klage, .davor, .beschwerde, .knapp, .nachfragen] := by
+    [(⟨.ja, .nein, .nein, .nein⟩ : LageSachen), ⟨.nein, .ja, .nein, .nein⟩, ⟨.nein, .nein, .ja, .nein⟩, ⟨.nein, .nein, .nein, .ja⟩, ⟨.nein, .nein, .nein, .nein⟩, ⟨.offen, .ja, .ja, .nein⟩].map (auswerten · sachenBaum) =
+      [.dritter, .schutz, .vorratsSchutz, .schutz, .sonst, .nachfragen] ∧
+    [(⟨.ja, .nein, .nein, .nein, .nein, .nein⟩ : LageWehr), ⟨.nein, .ja, .nein, .nein, .nein, .nein⟩, ⟨.nein, .nein, .ja, .ja, .nein, .nein⟩, ⟨.nein, .nein, .ja, .nein, .nein, .nein⟩,
+      ⟨.nein, .nein, .nein, .nein, .ja, .nein⟩, ⟨.nein, .nein, .nein, .nein, .nein, .ja⟩, ⟨.nein, .nein, .nein, .nein, .nein, .nein⟩].map (auswerten · wehrBaum) =
+      [.titel, .verzicht, .klage, .davor, .beschwerde, .knapp, .nachfragen] := by
   decide +kernel
 
 /-! ## Die Zeichnung -/

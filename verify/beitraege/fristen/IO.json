@@ -1,0 +1,18 @@
+{
+ "modul": "AustrianLawLean/Alltagsfristen/IO.lean",
+ "ab_wann": {
+  "bekanntgabe": "Bekanntmachung des Beschlusses über die Zahlungsunfähigkeit"
+ },
+ "zeilen": [
+  {
+   "summe": "40421e064e",
+   "id": "tilgungsantrag"
+  }
+ ],
+ "text": [
+  {
+   "summe": "c52769fef0",
+   "satz": "io_tilgung_dreissig_tage"
+  }
+ ]
+}
