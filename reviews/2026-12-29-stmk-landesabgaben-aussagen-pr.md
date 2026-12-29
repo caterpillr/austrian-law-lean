@@ -13,7 +13,7 @@ Fix: „Bis zum 14. Tag `nein` (nicht verpasst), danach `ja`; nur wenn der 14. T
 L2 (2) TirAbgG/Strafen.lean, „Geltungsbeginn“: erst „Frühere Fassungen sind jetzt gelesen“, zwei Absätze später „Die früheren Fassungen … sind nicht gelesen“.
 Fix: einen Absatz streichen, den zutreffenden Stand einmal nennen; „Nicht modelliert“ anpassen.
 
-L3 (2) Köpfe NOeWVTriesting/{Gebuehren,Strafen}, {Ooe,Tir}AbgG/Strafen: interne Arbeitsartefakte im öffentlichen Repo (gespeicherte RIS-Seiten, `work/…/RIS-WANT.md`, „RIS-Auftrag“, „Der Leser hat 18 Treffer gesehen“, „Zwischenspeicher“). Die Pfade gibt es im Repository nicht; „Die Abfrage steht im RIS-Auftrag“ sagt zudem, dass die Judikaturabfrage offen ist.
+L3 (2) Köpfe NOeWVTriesting/{Gebuehren,Strafen}, {Ooe,Tir}AbgG/Strafen: interne Arbeitsartefakte im öffentlichen Repo (gespeicherte RIS-Seiten, eine Arbeitsnotiz, „RIS-Auftrag“, „Der Leser hat 18 Treffer gesehen“, „Zwischenspeicher“). Die Pfade gibt es im Repository nicht; „Die Abfrage steht im RIS-Auftrag“ sagt zudem, dass die Judikaturabfrage offen ist.
 Fix: Pfade und Auftragsverweise streichen; nur „Rechtsprechung: abgefragt am …, Ergebnis …“ bzw. „nicht abgefragt“.
 
 L4 (2) TirAbgG/Strafen.lean, „Befunde“: `verkuerzung_bewirkt` gibt es nicht (Deklaration heißt `verkuerzungBewirkt`, kein Satz). Der Link-Check wird das melden; der Befund hat keinen Satz.
