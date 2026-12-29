@@ -22,8 +22,8 @@ Steuerberaterin oder einen Steuerberater.</p>
 
 ## Wie viele Steuern gibt es?
 
-Immer wieder heißt es, Österreich habe „über 100 Steuern“. Das lässt sich nachzählen: Die Liste nennt jede Abgabe einzeln,
-mit Gesetz und Paragraph, und kommt auf deutlich mehr als 100. Mitgezählt sind neben den Steuern im engeren Sinn auch
+Eine amtliche Zahl haben wir nicht gefunden. Diese Liste nennt jede Abgabe einzeln, mit Gesetz und Paragraph; wie viele es sind, steht
+oben auf der Seite. Mitgezählt sind neben den Steuern im engeren Sinn auch
 Gebühren, Beiträge und Umlagen sowie die Abgaben der Länder und Gemeinden. So wird gezählt:
 
 * **Eine Zeile je Land:** Dieselbe Abgabenart (etwa die Hundeabgabe) steht für jedes Land, in dem das konsolidierte

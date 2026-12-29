@@ -119,6 +119,13 @@ def mindestgrad (strengeSchwelle : Bool) : Nat :=
 def anspruch (strengeSchwelle : Bool) (grad dauerMonate : Nat) : Bool :=
   decide (3 < dauerMonate) && decide (mindestgrad strengeSchwelle ≤ grad)
 
+/-- § 203 Abs 2: Gilt wegen dieses Arbeitsunfalls die Schwelle von 50 v. H.? Die Schwelle hängt an der Versicherung, aus der der Unfall
+    stammt: bei Teilversicherten nach § 8 Abs 1 Z 3 lit h, i und l (Schule, Universität, institutionelle Kinderbetreuung), außer bei einer
+    vorgeschriebenen oder üblichen praktischen Tätigkeit (§ 175 Abs 5 Z 2). Ein Unfall im Job oder in der Lehre zählt nicht dazu, auch wenn
+    dieselbe Person studiert. -/
+def strengeSchwelleUnfall (ausSchuleUniKindergarten vorgeschriebenePraxis : Bool) : Bool :=
+  ausSchuleUniKindergarten && !vorgeschriebenePraxis
+
 /-- § 203 Abs 2: Eine Berufskrankheit nach § 177 Abs 2 (Einzelfallfeststellung) löst die strenge
     Schwelle von 50 v. H. aus; die Anlagen-Berufskrankheit (Abs 1) und Nicht-Berufskrankheiten
     nicht (Teilversicherte nach § 8 Abs 1 Z 3 lit h, i, l und § 177 Abs 3 sind nicht Teil dieser
