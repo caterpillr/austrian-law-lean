@@ -15,52 +15,57 @@ namespace AustrianLawLean.Fragen.Verwaltungsvollstreckung
 /-! ## Zwangsgeld und Haft nach dem Verwaltungsvollstreckungsgesetz -/
 
 open AustrianLawLean.VVG.Zwangsmittel in
-/-- **Frage:** Die Behörde droht mir am 15. März 2026 ein Zwangsgeld von 2 500 Euro an, weil ich eine Duldung nicht erfülle. Ist das zulässig?
-    **Antwort:** Nein, nach § 5 Abs 3 VVG sind es je Fall höchstens 2 000 Euro, soweit keine Verwaltungsvorschrift etwas anderes bestimmt. -/
+/-- **Frage:** Die Behörde in Österreich droht Ihnen am 15. März 2026 ein Zwangsgeld von 2 500 Euro an, weil Sie etwas nicht dulden.
+    Ist das zulässig?
+    **Antwort:** Nein. Je Fall sind höchstens 2 000 Euro erlaubt (§ 5 Abs 3 VVG). Etwas anderes gilt nur, wenn eine Vorschrift zum
+    jeweiligen Fachgebiet einen anderen Betrag festlegt. -/
 theorem frage_zwangsgeld_hoechst : zwangsgeldBetragZulaessig ⟨2026, 3, 15⟩ 250000 .nein = .nein := by decide
 
 open AustrianLawLean.VVG.Zwangsmittel in
-/-- **Frage:** Im Jänner 2021 soll mich die Vollstreckungsbehörde zu einer Unterlassung anhalten. Ist dafür Haft als Zwangsmittel
-    vorgesehen?
-    **Antwort:** Ja, § 5 Abs 1 VVG in der Fassung von 2008 bis 2021 nennt die Haft; je Fall höchstens vier Wochen (§ 5 Abs 3). Ob sie
-    im Einzelfall verhängt werden darf, ist damit nicht gesagt. -/
+/-- **Frage:** Im Jänner 2021 will eine Behörde in Österreich Sie dazu bringen, etwas zu unterlassen. Konnte sie dafür Haft einsetzen?
+    **Antwort:** Ja, das Gesetz sah damals die Haft vor (§ 5 Abs 1 VVG). Je Fall waren es höchstens vier Wochen. Ob die Haft in Ihrem
+    Fall verhängt werden durfte, ist damit nicht gesagt. -/
 theorem frage_haft_2021 : haftAlsZwangsmittelVorgesehen ⟨2021, 1, 15⟩ .unterlassung = .ja := by decide
 
 /-! ## Gerichtliche Verwahrung und Einziehung -/
 
 open AustrianLawLean.VEG.Einziehung in
-/-- **Frage:** Ein Gericht hat am 1. Mai 2025 Bargeld von 10 000 Euro verwahrt, das Edikt wurde am 1. Februar 2026 kundgemacht.
-    Darf der Bund es am 5. Mai 2026 einziehen?
-    **Antwort:** Offen. Die Frist von einem Jahr (§ 7 Abs 1 VEG) ist abgelaufen, sofern sie nicht nach § 8 gehemmt war, und die drei
-    Monate seit der Kundmachung im Edikt (§ 11 Abs 4) sind vorbei. Beides genügt nicht für ein Ja: Die weiteren Voraussetzungen, etwa
-    nach § 11 Abs 1 bis 3 und 5, prüft das Modell nicht. -/
+/-- **Frage:** Ein Gericht in Österreich verwahrt seit dem 1. Mai 2025 Bargeld von 10 000 Euro, die Bekanntmachung erschien am
+    1. Februar 2026. Darf der Bund das Geld am 5. Mai 2026 einziehen?
+    **Antwort:** Das steht noch nicht fest. Das Jahr ab der Hinterlegung und die drei Monate ab der Bekanntmachung sind vorbei (§ 7
+    Abs 1 und § 11 Abs 4 VEG). Die Einziehung braucht aber noch weitere Schritte des Gerichts. Hat etwas die Frist angehalten, ist sie
+    noch nicht abgelaufen. -/
 theorem frage_einziehung_ein_jahr :
     einziehungFristErfuellt ⟨2025, 5, 1⟩ ⟨2026, 5, 5⟩ 1000000 false = .ja ∧
     einziehungAusgesprochenZulaessig ⟨2026, 2, 1⟩ ⟨2026, 5, 5⟩ = .offen := by decide
 
 open AustrianLawLean.VEG.Einziehung in
-/-- **Frage:** Die Verwahrung besteht aus zwei Teilen zu je 5 000 Euro. Gilt die Einjahresfrist?
-    **Antwort:** Ja, die Teile werden zusammengerechnet (§ 7 Abs 1 Satz 2 VEG); die Summe von 10 000 Euro liegt noch in der Einjahresfrist. -/
+/-- **Frage:** Bei einem Gericht in Österreich liegen für Sie zwei Teile zu je 5 000 Euro. Kann der Bund sie schon nach einem Jahr
+    einziehen?
+    **Antwort:** Ja, es gilt die Frist von einem Jahr. Die Werte der Teile werden zusammengezählt, und 10 000 Euro liegen noch an der
+    Grenze (§ 7 Abs 1 VEG). -/
 theorem frage_zwei_teile : einziehungsfristJahre (wertGesamt [500000, 500000]) = 1 := by decide
 
 /-! ## Aufgebot und Kraftloserklärung -/
 
 open AustrianLawLean.KraftlG.Aufgebot in
-/-- **Frage:** Ich halte ein auf den Inhaber lautendes Wertpapier, das aufgeboten ist; das Edikt nennt ein Jahr, die erste Kundmachung im Anzeiger war am
-    16. März 2026. Kann ich mich am 16. März 2027 noch rechtzeitig melden?
-    **Antwort:** Ja, die Aufgebotsfrist beträgt ein Jahr (§ 7 Z 1 KraftlG) und läuft bei diesen Urkunden ab der ersten Kundmachung im
-    Anzeiger (§ 8). Der 16. März 2027 ist kein freier Tag. -/
+/-- **Frage:** Ein Wertpapier, das auf den Inhaber lautet und das Sie besitzen, soll in Österreich für kraftlos erklärt werden. Die erste
+    Kundmachung im Anzeiger war am 16. März 2026, die Frist ist ein Jahr. Können Sie sich am 16. März 2027 noch melden?
+    **Antwort:** Ja, die Meldung ist noch rechtzeitig. Die Frist beginnt bei solchen Papieren mit der ersten Kundmachung im Anzeiger
+    und dauert ein Jahr (§§ 7 und 8 KraftlG). -/
 theorem frage_aufgebot_anmeldung : anmeldungFristgerecht .inhaberpapier 12 ⟨2026, 3, 16⟩ ⟨2027, 3, 16⟩ = .ja := by decide +kernel
 
 open AustrianLawLean.KraftlG.Aufgebot in
-/-- **Frage:** Das Aufgebot einer sonstigen Urkunde begann am 15. März 2026, das Edikt nennt sechs Monate. Darf das Gericht die Urkunde am 15. September 2026 schon für
-    kraftlos erklären?
-    **Antwort:** Nein, die Frist von sechs Monaten (§ 7 Z 3 KraftlG) läuft an diesem Tag noch; der Beschluss setzt den fruchtlosen Ablauf voraus (§ 12 Abs 2). -/
+/-- **Frage:** Die Bekanntmachung zu Ihrer verlorenen Urkunde erschien in Österreich am 15. März 2026 mit sechs Monaten Frist. Darf das
+    Gericht die Urkunde am 15. September 2026 schon für kraftlos erklären?
+    **Antwort:** Nein. An diesem Tag läuft die Frist von sechs Monaten noch (§ 7 KraftlG). Erst wenn sie abgelaufen ist, darf das
+    Gericht entscheiden (§ 12 Abs 2). -/
 theorem frage_kraftlos_zu_frueh : kraftloserklaerungFristAbgelaufen .sonstige 6 ⟨2026, 3, 15⟩ ⟨2026, 9, 15⟩ = .nein := by decide
 
 open AustrianLawLean.KraftlG.Aufgebot in
-/-- **Frage:** Der Anzeiger soll am 1. Juni 2026 noch eine Verlustanzeige bringen, die im März 2026 begonnen hat. Ist das noch zulässig?
-    **Antwort:** Nein, nach § 14 Abs 2 KraftlG läuft die Bekanntmachung höchstens bis zum Ende des zweiten Kalendermonats nach ihrem Beginn, also bis 31. Mai 2026. -/
+/-- **Frage:** Eine Verlustanzeige läuft seit März 2026 in Österreich. Darf sie am 1. Juni 2026 noch erscheinen?
+    **Antwort:** Nein. Die Bekanntmachung darf höchstens bis zum Ende des zweiten Kalendermonats nach ihrem Beginn laufen, also bis
+    31. Mai 2026 (§ 14 Abs 2 KraftlG). -/
 theorem frage_verlustanzeige_zu_spaet : verlustanzeigeLaeuft ⟨2026, 3, 15⟩ ⟨2026, 6, 1⟩ = .nein := by decide
 
 end AustrianLawLean.Fragen.Verwaltungsvollstreckung

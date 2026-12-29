@@ -48,15 +48,15 @@ Zitate (Wortlaut der geltenden Fassung):
   Nr. 14/2022 ist erst am 28. Februar 2022 kundgemacht worden und tritt rückwirkend mit 1. Jänner 2022 in Kraft. Vom 1. Jänner bis
   28. Februar 2022 nennt das Modell deshalb keinen Höchstbetrag (`none`; nur über 2 000 Euro `nein`, weil beide Fassungen das
   ausschließen), und die Haft ist `offen`.
-* Der Zeitpunkt, zu dem ein Zwangsmittel angedroht wurde, bestimmt die anwendbare Fassung. Das Modell nimmt den Tag der Androhung als
-  Stichtag (`Datum`-Argument), nicht den Tag des Bescheides.
+* Stichtag der Fassung ist im Modell der Tag der Androhung (siehe „Lesarten“).
 
 ## Rechtsprechung
 
 Abgefragt am 29. Dezember 2026: Titelsuche ‚VVG‘ bei VwGH, LVwG, VfGH und OGH (gelesen nur die neuesten Rechtssätze zu §§ 4, 5,
 10 und 11); nach der Norm beim VwGH §§ 5 und 11 (271 und 187 Treffer, nur die erste Trefferseite durchgesehen, nicht gelesen) und
 § 10a (kein Treffer), beim VfGH §§ 5, 10a und 11. Zum geltenden Höchstbetrag und zu § 5 Abs 4 ist damit keine Entscheidung
-gelesen; das Modell bildet keinen Rechtssatz ab.
+gelesen; das Modell bildet keinen Rechtssatz ab. Zu § 5 Abs 2 Satz 4 (Suche beim VwGH nach ‚VVG § 5‘ mit den Wörtern
+‚entsprochen Zwangsstrafe‘, 8 Treffer in Rechtssätzen) sind die Texte nicht gelesen.
 
 * VfGH 7. Oktober 2020, G 164/2020 (ECLI:AT:VFGH:2020:G164.2020): hebt die Haft in § 5 Abs 1 und 3 (und § 6 Abs 2) mit Ablauf
   des 31. Dezember 2021 auf (siehe „Geltungsbeginn“).
@@ -65,6 +65,11 @@ gelesen; das Modell bildet keinen Rechtssatz ab.
 
 ## Lesarten
 
+* **Anwendbare Fassung:** Das Modell nimmt den Tag der Androhung als Stichtag (`Datum`-Argument), nicht den Tag des Bescheides. Der
+  Text und die zitierten Entscheidungen sagen dazu nichts.
+* **Kein Vollzug nach Erfüllung** (§ 5 Abs 2 Satz 4): ‚nicht mehr zu vollziehen‘ gilt nach dem Wortlaut für jedes angedrohte
+  Zwangsmittel, also auch für die Geldstrafe. Ob eine schon verhängte, aber noch nicht eingetriebene Geldstrafe nach der Erfüllung
+  noch eingetrieben werden darf, bleibt `offen` (`vollzugZulaessig`).
 * **Vier Wochen** (§ 5 Abs 3) als 28 Tage: `haftDauerZulaessig` zählt Kalendertage ab dem Tag des Beginns.
 * **Ein Jahr** der Gesamtdauer (§ 5 Abs 1, seit 2022) als Datum, das bis zum gleichen Tag des Folgejahres reicht (Klemmregel der
   Monatsrechnung, `Datum.plusJahre`). Vor 2022 `offen`. Die Gesamtdauer ist die Summe der Haftzeiten: Die Spanne zwischen Beginn
@@ -93,23 +98,36 @@ gelesen; das Modell bildet keinen Rechtssatz ab.
 * **Verhältnismäßigkeit seit 2022.** Seit 2022 verlangt § 5 Abs 3 sie ausdrücklich für die Haft; die Fassung davor enthält den Satz
   nicht (`haftAngedrohtZulaessig`). Eine Haft über vier Monate ist nach § 10a Abs 4 zu prüfen, außer eine Beschwerde ist schon
   eingebracht (`ueberpruefungFaellig`).
+* **Erfüllt heißt kein Vollzug.** Sobald der Verpflichtung entsprochen ist, ist ein angedrohtes Zwangsmittel nicht mehr zu vollziehen
+  (`vollzugZulaessig`).
 * **Juristische Personen und eingetragene Personengesellschaften** können mit Geldstrafen angehalten werden (§ 5 Abs 4), ausgenommen
   Körperschaften des öffentlichen Rechts (Lesart, siehe oben).
 
 ## Nicht modelliert
 
-* § 1 (Zuständigkeit der Bezirksverwaltungsbehörde und der Landespolizeidirektionen), § 1a (Einleitung von Amts wegen oder auf Antrag),
+* § 2 Abs 1 (gelindestes Mittel), § 1 (Zuständigkeit der Bezirksverwaltungsbehörde und der Landespolizeidirektionen), § 1a (Einleitung von Amts wegen oder auf Antrag),
   § 3 Abs 1 bis 3 (Eintreibung durch das Gericht nach der EO), § 4 Abs 2 (Vorauszahlung der Kosten), § 6 (Verteilung der Geldstrafen;
   Vollzug der Haft nach dem III. Teil VStG, der Ergebnisse zur Haft ändern kann), § 9 (Organe der Vollstreckung), § 10 Abs 2 (fehlende aufschiebende Wirkung der Beschwerde), § 10a Abs 1 und 2
   (Beschwerde gegen die Haft), § 11 Abs 1, 2 und 4 Satz 1 (Kostentragung), § 12 (besondere Zwangsbefugnisse nach anderen Gesetzen).
-* § 5 Abs 2 (Androhung, Stufung der Zwangsmittel) als Ablauf, nicht als Rechenregel.
+* § 5 Abs 2 Satz 1 bis 3 (Androhung, sofortiger Vollzug, Stufung der Zwangsmittel) als Ablauf, nicht als Rechenregel.
 * § 10a Abs 3 Satz 2: Die Dauer der Hemmung bei einem Mängelauftrag ist nicht gerechnet; nach der Woche ist das Ergebnis dann `offen`.
 * Die Fassungen vor dem 5. Jänner 2008 und, außer § 5, die vor 2022 sowie die Verwaltungsvorschriften, die § 5 Abs 3 abweichend regeln können.
 
 Keine Rechtsauskunft. Siehe README.
+
+@nicht-modelliert 10005772/p2/abs1: das gelindeste Mittel ist eine Wertung und nicht gerechnet.
+@nicht-modelliert 10005772/p10a/abs1: das Beschwerderecht gegen die Haft ist nicht modelliert.
+@nicht-modelliert 10005772/p10a/abs2: das Beschwerdeverfahren ist nicht modelliert.
+@nicht-modelliert 10005772/p11/abs1: die Kostentragung ist nicht modelliert.
+@nicht-modelliert 10005772/p11/abs2: die Kosten des Berechtigten sind nicht modelliert.
+@nicht-modelliert 10005772/p5/abs2/satz1: Beginn der Vollstreckung mit der Androhung ist ein Ablauf, keine Rechenregel.
+@nicht-modelliert 10005772/p5/abs2/satz2: sofortiger Vollzug ist ein Ablauf.
+@nicht-modelliert 10005772/p5/abs2/satz3: die schärfere Androhung ist ein Ablauf.
+@nicht-modelliert 10005772/p10a/abs3/satz2: die Dauer der Hemmung bei einem Mängelauftrag ist nicht gerechnet.
+@nicht-modelliert 10005772/p11/abs4/satz1: Kostentragung ist nicht modelliert.
 -/
 
--- Modultabelle: §§ 2, 4, 5, 7, 10, 10a, 11 VVG 1991 | `zwangsgeld_betrag_grenze`, `haft_grenze_2008`, `finanzierung_grenze`, `entscheidung_wochenende`
+-- Modultabelle: §§ 2, 4, 5, 7, 10, 10a, 11 VVG 1991 | `zwangsgeld_betrag_grenze`, `haft_grenze_2008`, `finanzierung_grenze`, `haft_entscheidung_wochenende`
 
 namespace AustrianLawLean.VVG.Zwangsmittel
 
@@ -147,7 +165,8 @@ def zwangsgeldHoechstCent (stichtag : Datum) : Option Nat :=
 /-- § 5 Abs 3 Satz 1 mit Vorbehalt: Ist ein Betrag `betrag` (Cent) zulässig, wenn `anderesBestimmt` die Verwaltungsvorschrift
     bezeichnet (`anderesBestimmt = ja`: ein anderer Höchstbetrag gilt, Ergebnis `offen`) und ohne solche Vorschrift (`nein`) die
     Obergrenze gilt? Bis zur Obergrenze `offen` (notwendige Bedingung: § 2 Abs 1, § 5 Abs 2 bleiben), darüber `nein`. Für Tage ohne
-    bekannten Betrag `offen`; von 1. Jänner bis 28. Februar 2022 über 2 000 Euro `nein`, weil beide Fassungen das ausschließen. -/
+    bekannten Betrag `offen`; von 1. Jänner bis 28. Februar 2022 über 2 000 Euro `nein`, weil beide Fassungen das ausschließen.
+    * @key 10005772/p5/abs3/satz1 -/
 def zwangsgeldBetragZulaessig (tag : Datum) (betrag : Nat) (anderesBestimmt : Wertung) : Wertung :=
   match zwangsgeldHoechstCent tag with
   | none =>
@@ -168,7 +187,8 @@ inductive Verpflichtungsart where
 
 /-- § 5 Abs 1: Ist die Haft für diese Verpflichtung als Zwangsmittel vorgesehen? Ab 5. Jänner 2008 `ja` für Duldung, Unterlassung und
     unvertretbare Handlung, sonst `nein`; davor `offen` (nicht gelesen). Vom 1. Jänner bis 28. Februar 2022 statt `ja` `offen`
-    (Rückwirkung, siehe Kopf). `ja` heißt nicht, dass die Haft im Einzelfall zulässig ist. -/
+    (Rückwirkung, siehe Kopf). `ja` heißt nicht, dass die Haft im Einzelfall zulässig ist.
+    * @key 10005772/p5/abs1 -/
 def haftAlsZwangsmittelVorgesehen (stichtag : Datum) (art : Verpflichtungsart) : Wertung :=
   if Datum.le fassungAb2008 stichtag then
     match art with
@@ -180,7 +200,8 @@ def haftAlsZwangsmittelVorgesehen (stichtag : Datum) (art : Verpflichtungsart) :
 /-- § 5 Abs 3: Die Haft darf je Fall vier Wochen nicht übersteigen (in beiden Fassungen), seit 2022 ‚soweit in den
     Verwaltungsvorschriften nicht anderes bestimmt ist‘ (Eingabe `anderesBestimmt`; nur bei `nein` wird die Grenze angewandt, auch für
     die Zeit davor, Lesart). Lesart: vier Wochen sind 28 Kalendertage ab dem Beginn. Über der Grenze `nein`, sonst `offen`
-    (notwendige Bedingung). Beginnt die Haft vor dem 5. Jänner 2008: `offen`. -/
+    (notwendige Bedingung). Beginnt die Haft vor dem 5. Jänner 2008: `offen`.
+    * @key 10005772/p5/abs3/satz1 -/
 def haftDauerZulaessig (beginn ende : Datum) (anderesBestimmt : Wertung) : Wertung :=
   if Datum.lt beginn fassungAb2008 then .offen
   else match anderesBestimmt with
@@ -197,7 +218,8 @@ def haftGesamtZulaessig (stichtag beginn ende : Datum) (ununterbrochen : Bool) :
   else .offen
 
 /-- § 5 Abs 3 Satz 2 (seit 2022, „wenn und soweit“): Die Haft ist nur zulässig, wenn sie nicht außer Verhältnis zum Zweck steht.
-    Notwendige Bedingung; die Verhältnismäßigkeit ist eine Eingabe. Vor 2022 `offen`: Die Fassung davor enthält den Satz nicht. -/
+    Notwendige Bedingung; die Verhältnismäßigkeit ist eine Eingabe. Vor 2022 `offen`: Die Fassung davor enthält den Satz nicht.
+    * @key 10005772/p5/abs3/satz2 -/
 def haftAngedrohtZulaessig (stichtag : Datum) (verhaeltnismaessig : Wertung) : Wertung :=
   if Datum.le fassungAb2022 stichtag then notwendig verhaeltnismaessig else .offen
 
@@ -205,7 +227,8 @@ def haftAngedrohtZulaessig (stichtag : Datum) (verhaeltnismaessig : Wertung) : W
     überschritten wurde‘, zu überprüfen. `nein` bis zum Ende des vierten Monats; am Folgetag `offen` (Lesart, siehe Kopf), danach `ja`. Ist
     schon eine Beschwerde nach Abs 1 eingebracht (`beschwerde`, letzter Satz von Abs 4: „soweit“), bleibt es danach `offen`. Die
     Wiederholung alle vier Wochen ist nicht gerechnet. § 10a gilt ab
-    1. Jänner 2022 (§ 13 Abs 8); für eine früher begonnene Haft `offen`. Lesart: Die Haft dauert ununterbrochen seit `beginn`. -/
+    1. Jänner 2022 (§ 13 Abs 8); für eine früher begonnene Haft `offen`. Lesart: Die Haft dauert ununterbrochen seit `beginn`.
+    * @key 10005772/p10a/abs4/satz2 -/
 def ueberpruefungFaellig (beginn tag : Datum) (beschwerde : Bool) : Wertung :=
   let frist := beginn.plusMonate 4
   if Datum.lt beginn fassungAb2022 then .offen
@@ -222,17 +245,27 @@ inductive Akteur where
   | eingetragenePersonengesellschaft
   deriving DecidableEq, Repr
 
-/-- § 5 Abs 1 und 4: Ist die Geldstrafe als Zwangsmittel gegen diese Art von Verpflichteten vorgesehen? Natürliche Personen (Abs 1),
+/-- § 5 Abs 1 und 4: Ist die Geldstrafe als Zwangsmittel gegen diese Art von Verpflichteten vorgesehen? `ja` heißt nicht, dass sie
+    im Einzelfall zulässig ist: Art der Verpflichtung, Androhung (§ 5 Abs 2) und gelindestes Mittel (§ 2 Abs 1) sind nicht geprüft. Natürliche Personen (Abs 1),
     juristische Personen des Privatrechts und eingetragene Personengesellschaften (Abs 4): `ja`; Körperschaften des öffentlichen
-    Rechts: `nein` (Lesart der Ausnahme, siehe Kopf). Abs 4 lautet in beiden Fassungen ab 2008 gleich. -/
-def geldstrafeZulaessig : Akteur → Wertung
+    Rechts: `nein` (Lesart der Ausnahme, siehe Kopf). Abs 4 lautet in beiden Fassungen ab 2008 gleich.
+    * @key 10005772/p5/abs4 -/
+def geldstrafeVorgesehen : Akteur → Wertung
   | .natuerlichePerson => .ja
   | .juristischePersonPrivatrecht => .ja
   | .koerperschaftOeffentlichRecht => .nein
   | .eingetragenePersonengesellschaft => .ja
 
+/-- § 5 Abs 2 Satz 4: Darf ein angedrohtes Zwangsmittel noch vollzogen werden? Ist der Verpflichtung entsprochen (`entsprochen = ja`),
+    `nein`; sonst `offen` (andere Hindernisse sind nicht geprüft). Ist eine Geldstrafe schon verhängt, aber noch nicht eingetrieben
+    (`geldstrafeSchonVerhaengt`), bleibt es bei `offen` (Lesart, siehe Kopf).
+    * @key 10005772/p5/abs2/satz4 -/
+def vollzugZulaessig (entsprochen : Wertung) (geldstrafeSchonVerhaengt : Bool) : Wertung :=
+  if entsprochen = .ja && !geldstrafeSchonVerhaengt then .nein else .offen
+
 /-- § 2 Abs 2: Geldleistungen dürfen nur insoweit zwangsweise eingebracht werden, als der notwendige Unterhalt nicht gefährdet
-    wird. Notwendige Bedingung: `unterhaltNichtGefaehrdet` (Eingabe). -/
+    wird. Notwendige Bedingung: `unterhaltNichtGefaehrdet` (Eingabe).
+    * @key 10005772/p2/abs2 -/
 def geldZwangZulaessig (unterhaltNichtGefaehrdet : Wertung) : Wertung :=
   notwendig unterhaltNichtGefaehrdet
 
@@ -251,20 +284,23 @@ def ersatzvornahmeZulaessig (angedroht : Wertung) : Wertung :=
 
 /-- § 11 Abs 3: Der Beitrag zum Personal- und Sachaufwand darf 10 % der Barauslagen nicht übersteigen. Beträge in Cent;
     `beitrag * 10 ≤ barauslagen` ist die Kreuzmultiplikation. Nur eine Obergrenze: über 10 % `nein`, bis 10 % `offen` (nicht
-    ausgeschlossen). -/
+    ausgeschlossen).
+    * @key 10005772/p11/abs3/satz2 -/
 def ersatzBeitragZulaessig (beitrag barauslagen : Nat) : Wertung :=
   if beitrag * 10 ≤ barauslagen then .offen else .nein
 
 /-- § 11 Abs 4 Satz 2: Die Finanzierungskosten sind „jedenfalls angemessen“, wenn sie den Basiszinssatz um höchstens 2 Prozentpunkte
     übersteigen. Zinssätze in 1/100 Prozent (`basis`, `zins`); der Basiszinssatz kann negativ sein. Das ist eine hinreichende Bedingung: `ja`, wenn sie gilt; sonst
-    `offen`, weil der Satz die Kosten nicht als unangemessen erklärt. Maßgebend ist der Basiszinssatz am Tag der Erlassung. -/
+    `offen`, weil der Satz die Kosten nicht als unangemessen erklärt. Maßgebend ist der Basiszinssatz am Tag der Erlassung.
+    * @key 10005772/p11/abs4/satz2 -/
 def finanzierungskostenJedenfallsAngemessen (basis : Int) (zins : Nat) : Wertung :=
   if (zins : Int) ≤ basis + 200 then .ja else .offen
 
 /-- § 10a Abs 3: Ist die Entscheidung des Verwaltungsgerichts am Tag `tag` rechtzeitig (eine Woche ab `eingang`, § 33 Abs 2 AVG über
     § 10 Abs 1, Lesart)? `offen`, wenn die Anhaltung vorher geendet hat, wenn § 10a noch nicht kundgemacht war (Eingang vor dem
     1. März 2022), und nach Ablauf
-    der Woche, wenn ein Mängelauftrag die Frist gehemmt hat (Abs 3 Satz 2; die Dauer der Hemmung ist nicht gerechnet). -/
+    der Woche, wenn ein Mängelauftrag die Frist gehemmt hat (Abs 3 Satz 2; die Dauer der Hemmung ist nicht gerechnet).
+    * @key 10005772/p10a/abs3/satz1 -/
 def entscheidungRechtzeitig (eingang tag : Datum) (anhaltungEndeVorher maengelauftrag : Bool) : Wertung :=
   let w := Fristende.rechtzeitigMitOderOhneVerschiebung (eingang.plusTage 7) tag
   if Datum.lt eingang fassungAb2022 || vorKundmachung2022 eingang || anhaltungEndeVorher then .offen
@@ -333,7 +369,7 @@ theorem haft_verhaeltnis_stichtag :
 
 /-- § 10a Abs 4, Haft seit 1. März 2026: am 1. Juli noch nicht zu prüfen, am 2. Juli `offen`, ab 3. Juli schon; mit Beschwerde
     danach `offen`; für eine 2021 begonnene Haft `offen`. -/
-theorem ueberpruefung_grenze :
+theorem haft_ueberpruefung_grenze :
     ueberpruefungFaellig ⟨2026, 3, 1⟩ ⟨2026, 7, 1⟩ false = .nein ∧ ueberpruefungFaellig ⟨2026, 3, 1⟩ ⟨2026, 7, 2⟩ false = .offen ∧
     ueberpruefungFaellig ⟨2026, 3, 1⟩ ⟨2026, 7, 3⟩ false = .ja ∧ ueberpruefungFaellig ⟨2026, 3, 1⟩ ⟨2026, 7, 3⟩ true = .offen ∧
     ueberpruefungFaellig ⟨2026, 3, 1⟩ ⟨2026, 7, 1⟩ true = .nein ∧
@@ -342,8 +378,13 @@ theorem ueberpruefung_grenze :
 
 /-- § 5 Abs 4: eingetragene Personengesellschaften sind erfasst, Körperschaften des öffentlichen Rechts ausgenommen. -/
 theorem geldstrafe_akteure :
-    geldstrafeZulaessig .juristischePersonPrivatrecht = .ja ∧ geldstrafeZulaessig .eingetragenePersonengesellschaft = .ja ∧
-    geldstrafeZulaessig .koerperschaftOeffentlichRecht = .nein := by decide
+    geldstrafeVorgesehen .natuerlichePerson = .ja ∧ geldstrafeVorgesehen .juristischePersonPrivatrecht = .ja ∧ geldstrafeVorgesehen .eingetragenePersonengesellschaft = .ja ∧
+    geldstrafeVorgesehen .koerperschaftOeffentlichRecht = .nein := by decide
+
+/-- § 5 Abs 2 Satz 4: Nach Erfüllung kein Vollzug mehr; solange nicht erfüllt oder die Geldstrafe schon verhängt ist, `offen`. -/
+theorem vollzug_nach_erfuellung :
+    vollzugZulaessig .ja false = .nein ∧ vollzugZulaessig .nein false = .offen ∧
+    vollzugZulaessig .offen false = .offen ∧ vollzugZulaessig .ja true = .offen := by decide
 
 /-- § 2 Abs 2: Ist der Unterhalt gefährdet (`nein` bei „nicht gefährdet“), ist die Zwangseintreibung nicht zulässig; sonst bleibt sie `offen`. -/
 theorem unterhalt_gefaehrdet : geldZwangZulaessig .nein = .nein ∧ geldZwangZulaessig .ja = .offen := by decide
@@ -370,7 +411,7 @@ theorem finanzierung_nie_nein (basis : Int) (zins : Nat) : finanzierungskostenJe
 /-- Eine Woche ab Eingang: am siebten Tag noch rechtzeitig (wenn kein freier Tag das Ende verschiebt). Der 4. Juli 2026 ist ein Samstag,
     der 5. Juli ein Sonntag; ein Eingang am 27. Juni 2026 endet rechnerisch am 4. Juli und wird nach § 33 Abs 2 AVG auf den Montag
     verschoben: `offen` zwischen beiden Tagen. -/
-theorem entscheidung_wochenende :
+theorem haft_entscheidung_wochenende :
     entscheidungRechtzeitig ⟨2026, 6, 27⟩ ⟨2026, 7, 3⟩ false false = .ja ∧
     entscheidungRechtzeitig ⟨2026, 6, 27⟩ ⟨2026, 7, 6⟩ false false = .offen ∧
     entscheidungRechtzeitig ⟨2026, 6, 27⟩ ⟨2026, 7, 7⟩ false false = .nein := by decide

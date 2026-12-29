@@ -99,6 +99,19 @@
       "kurz": "VEG",
       "gesetzesnummer": "20007056",
       "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR40124411",
+      "hash": "sha256:1134c9d7714ed5379a0013f0d1def8b8fcf8beb512ed61f4056871724d0c958d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/VEG/Einziehung.lean"
+      ]
+    },
+    {
+      "kurz": "VEG",
+      "gesetzesnummer": "20007056",
+      "art": "§",
       "nummer": "18",
       "dokumentnummer": "NOR40124412",
       "hash": "sha256:ca80817eecab1055ed51bac73d6872a6ba4a5788bab3d1330ee39b3391a9a788",

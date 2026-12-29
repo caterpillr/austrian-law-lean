@@ -387,6 +387,8 @@ inductive Zeile
   | ioRekurs
   | kraftlosAnmeldung
   | einziehungErsatz
+  | verwahrnisAbholen
+  | verwahrnisEinziehung
   | onlineKauf
   | ruecktrittUmstaende
   | kreditRuecktritt
@@ -576,6 +578,8 @@ def Dauer.zahl : Dauer → Nat
 def dauer : Zeile → Dauer
   | .kraftlosAnmeldung => .monate 6
   | .einziehungErsatz => .jahre 30
+  | .verwahrnisAbholen => .wochen 4
+  | .verwahrnisEinziehung => .jahre 1
   | .ktnPflegekindAntrag => .tage 8
   | .ktnFerienlagerAnzeige => .wochen 8
   | .bescheidbeschwerde => .wochen 4
@@ -882,6 +886,8 @@ def Zusatz.hoechst : Zusatz → Option Dauer
 inductive Beginn
   | verlangenBehoerde
   | aufgebotsEdikt
+  | aufforderungVerwahrnis
+  | erlag
   | vollstaendigeAnzeigeCamping
   | novelle2022Camping
   | endeLeistungKasse
@@ -1092,6 +1098,8 @@ inductive Beginn
 def beginn : Zeile → Beginn
   | .kraftlosAnmeldung => .aufgebotsEdikt
   | .einziehungErsatz => .rechtskraft
+  | .verwahrnisAbholen => .aufforderungVerwahrnis
+  | .verwahrnisEinziehung => .erlag
   | .ktnPflegekindAntrag => .uebernahmeKind
   | .ktnFerienlagerAnzeige => .rueckwaertsBetriebsbeginn
   | .campVerzeichnisSbg => .verlangenBehoerde
@@ -1363,6 +1371,7 @@ inductive Frei
 def frei : Zeile → Frei
   | .kraftlosAnmeldung => .ohneHeiligabend
   | .einziehungErsatz => .offen
+  | .verwahrnisAbholen | .verwahrnisEinziehung => .offen
   | .rhpgVerjaehrung | .musterErneuern | .halblAnmelden | .orghAufrechnung => .offen
   | .ktnPflegekindAntrag | .ktnFerienlagerAnzeige
   | .landesBewerbung | .ooeWasserAusnahme | .landesKuendigung | .vbgKuendigung | .vbgDiskriminierung | .bgldKatastrophe | .vbgKatastrophe
@@ -1788,6 +1797,14 @@ theorem dauer_passt_verwaltung :
     EStG.Veranlagung.antragRechtzeitig 2027 ((dauer .arbeitnehmerveranlagung).ab ⟨2027, 12, 31⟩).jahr = true ∧
     EStG.Veranlagung.antragRechtzeitig 2027 (((dauer .arbeitnehmerveranlagung).ab ⟨2027, 12, 31⟩).jahr + 1) = false := by
   decide +kernel
+
+/-- Sachgut abholen (§ 15 VEG), Aufforderung am 1. Juni 2026; Einziehung (§ 7 VEG) nach Erlag am 1. März 2025 bei 5 000 Euro. -/
+theorem dauer_passt_verwahrnis :
+    VEG.Einziehung.sachverwahrnisRechtzeitig ⟨2026, 6, 1⟩ ((dauer .verwahrnisAbholen).ab ⟨2026, 6, 1⟩) = .ja ∧
+    VEG.Einziehung.sachverwahrnisRechtzeitig ⟨2026, 6, 1⟩ ⟨2026, 6, 30⟩ = .nein ∧
+    VEG.Einziehung.einziehungFristErfuellt ⟨2025, 3, 1⟩ ((dauer .verwahrnisEinziehung).ab ⟨2025, 3, 1⟩) 500000 false = .offen ∧
+    VEG.Einziehung.einziehungFristErfuellt ⟨2025, 3, 1⟩ ⟨2026, 3, 2⟩ 500000 false = .ja ∧
+    VEG.Einziehung.einziehungFristErfuellt ⟨2025, 3, 1⟩ ⟨2026, 3, 2⟩ 1500000 false = .nein := by decide +kernel
 
 /-- Aufgebot einer sonstigen Urkunde mit sechs Monaten im Edikt ab dem 15. März 2026 und Ersatz nach § 13 VEG, Rechtskraft am
     10. März 2026. -/

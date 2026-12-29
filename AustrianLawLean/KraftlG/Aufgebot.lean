@@ -53,8 +53,8 @@ gelesenen Seitentext.
 
 * OGH 8. April 1992, 2 Ob 515/92: Die im Edikt bestimmte Aufgebotsfrist ist eine gerichtliche Entscheidung, die mit Rekurs
   anzufechten ist und in Rechtskraft erwächst; sie wird nicht nachträglich auf Antrag geändert.
-* OGH 27. Februar 1992, 6 Ob 506/92: Der Verpflichtete als Antragsteller ist durch eine zu kurze Frist nicht beschwert, weil das
-  Gericht bei der Kraftloserklärung an eine zu kurze Frist des Edikts nicht gebunden wäre.
+* OGH 27. Februar 1992, 6 Ob 506/92: Der Verpflichtete als Antragsteller ist durch eine zu kurze Frist nicht beschwert, weil er mit
+  dem Antrag nach § 11 zuwarten kann; nebenbei (‚zumal auch‘): das Gericht wäre an eine zu kurze Frist nicht gebunden.
 * OGH 26. August 2004, 6 Ob 130/04t: Eine zu kurze Frist beseitigt die Rechtskraft der Kraftloserklärung nicht; für einen
   Effektenkassa-Bon, der kein Lagerschein ist, war die Frist von zwei Monaten zu kurz.
 * OLG Innsbruck 10. Juni 2025, 3 R 28/25d (ECLI:AT:OLG0819:2025:00300R00028.25D.0610.000): Für ein Sparbuch, dessen Inhaber
@@ -119,6 +119,13 @@ einer kürzeren ist das Ergebnis zwischen beiden Enden `offen` (`anmeldung_edikt
   selbst (Ende der Bekanntmachung) hängt von der Eingabe ab.
 
 Keine Rechtsauskunft. Siehe README.
+
+@nicht-modelliert 10001907/p2/abs1: bestehende Vorschriften zur Kraftloserklärung bleiben unberührt.
+@nicht-modelliert 10001907/p9/abs3: die Vorlage der Urkunde ist nicht modelliert.
+@nicht-modelliert 10001907/p14/abs1: welche Urkunden eine Verlustanzeige haben können, ist nicht geprüft.
+@nicht-modelliert 10001907/p14/abs3: die Wirkung gegen den Verpflichteten ist nicht modelliert.
+@nicht-modelliert 10001907/p9/abs1: die Unterbrechung der Verjährung ist nicht modelliert.
+@nicht-modelliert 10001907/p9/abs2/satz2-4: Ende und Ausnahmen der Zahlungssperre sind nicht gerechnet.
 -/
 
 -- Modultabelle: §§ 1, 2, 7, 8, 9, 12, 14, 17 KraftlG 1951 | `inhaber_laengste`, `anmeldung_samstag`, `kraftlos_grenze`, `verlustanzeige_grenze`
@@ -131,21 +138,24 @@ open AustrianLawLean.AVG.Fristen (Tag)
 
 /-- Die Urkundenarten des § 7 (Aufgebotsfrist). Die Zuordnung zur Nummer 1 (auf den Inhaber lautend, Blankoindossament, Zins- oder
     Rentenscheine) ist eine Eingabe, das Modell prüft die Form nicht. Ein Sparbuch mit identifiziertem Inhaber gehört nach OLG
-    Innsbruck 3 R 28/25d zu Nummer 3. -/
+    Innsbruck 3 R 28/25d zu Nummer 3. `indossamentLagerschein` (Nummer 2) ist nur ein Lagerschein, der durch Indossament übertragen
+    werden kann; ein anderer Lagerschein gehört zu `sonstige` (sechs Monate). -/
 inductive Urkundenart where
   | inhaberpapier
-  | lagerschein
+  | indossamentLagerschein
   | sonstige
   deriving DecidableEq, Repr
 
-/-- § 7 Z 1 bis 3: die Aufgebotsfrist in Monaten (ein Jahr sind zwölf Monate). -/
+/-- § 7 Z 1 bis 3: die Aufgebotsfrist in Monaten (ein Jahr sind zwölf Monate).
+    * @key 10001907/p7/t1/satz1, 10001907/p7/z1, 10001907/p7/z2, 10001907/p7/z3/satz1 -/
 def aufgebotsfristMonate : Urkundenart → Nat
   | .inhaberpapier => 12
-  | .lagerschein => 2
+  | .indossamentLagerschein => 2
   | .sonstige => 6
 
 /-- § 8 Satz 2: Der Beginn für Lagerscheine. Ist die Lagerzeit (Ende `lagerEnde`) beim Edikt `edikt` noch nicht abgelaufen
-    (`edikt ≤ lagerEnde`, Lesart), beginnt die Frist am Tag danach; sonst am Tag des Edikts. -/
+    (`edikt ≤ lagerEnde`, Lesart), beginnt die Frist am Tag danach; sonst am Tag des Edikts.
+    * @key 10001907/p8/t1/satz2 -/
 def lagerFristBeginn (edikt lagerEnde : Datum) : Datum :=
   if Datum.le edikt lagerEnde then lagerEnde.folgetag else edikt
 
@@ -191,7 +201,8 @@ def kraftloserklaerungFristAbgelaufen (u : Urkundenart) (ediktMonate : Nat) (beg
     Tag, an dem dem Verpflichteten das Edikt zugestellt oder durch den Anzeiger bekanntgeworden ist oder bei gehöriger Sorgfalt
     bekanntwerden konnte. `wechselrechtlich`: Wechsel, Scheck oder andere Urkunde nach Art 90 Wechselgesetz; dort findet die Sperre
     nicht statt (§ 17 Abs 1 Satz 2). Nur der Beginn ist modelliert: Das Ende der Sperre (Einstellung, Kraftloserklärung; § 9 Abs 2
-    Satz 2) und die Ausnahmen des § 9 Abs 2 Satz 3 und 4 sind nicht gerechnet. -/
+    Satz 2) und die Ausnahmen des § 9 Abs 2 Satz 3 und 4 sind nicht gerechnet.
+    * @key 10001907/p9/abs2/satz1 -/
 def zahlungssperreBegonnen (kenntnis tag : Datum) (wechselrechtlich : Bool) : Bool :=
   !wechselrechtlich && Datum.lt kenntnis tag
 
@@ -203,7 +214,8 @@ def verlustanzeigeLetzterTag (beginn : Datum) : Datum :=
   ⟨j, m, Datum.tageImMonat j m⟩
 
 /-- § 14 Abs 2: Die Bekanntmachung läuft am Tag `tag` noch. `offen` bis zum letzten Tag (das Aufgebot kann sie früher beenden),
-    `nein` danach. -/
+    `nein` danach.
+    * @key 10001907/p14/abs2/satz3 -/
 def verlustanzeigeLaeuft (beginn tag : Datum) : Wertung :=
   if Datum.lt (verlustanzeigeLetzterTag beginn) tag then .nein else .offen
 
@@ -219,7 +231,8 @@ inductive Urkundengattung where
   deriving DecidableEq, Repr
 
 /-- § 2 Abs 2 Z 1 bis 4: `nein` für die genannten Gattungen. Lesart: „und ähnliches“ bezieht sich auf die Karten und Marken des täglichen
-    Verkehrs, also auch `nein`. Andere Urkunden sind `offen` (§ 1 Abs 1 erlaubt es, § 2 Abs 1 lässt bestehende Vorschriften gelten). -/
+    Verkehrs, also auch `nein`. Andere Urkunden sind `offen` (§ 1 Abs 1 erlaubt es, § 2 Abs 1 lässt bestehende Vorschriften gelten).
+    * @key 10001907/p2/abs2 -/
 def kraftloserklaerbar : Urkundengattung → Wertung
   | .staatsOderBanknote => .nein
   | .lotterieEinlageOderLos => .nein
@@ -237,12 +250,12 @@ def kraftloserklaerbarNach (g : Urkundengattung) (verloren : Wertung) : Wertung 
 
 /-- § 7: Inhaberpapiere haben die längste Frist, Lagerscheine die kürzeste. -/
 theorem inhaber_laengste :
-    aufgebotsfristMonate .lagerschein < aufgebotsfristMonate .sonstige ∧
+    aufgebotsfristMonate .indossamentLagerschein < aufgebotsfristMonate .sonstige ∧
     aufgebotsfristMonate .sonstige < aufgebotsfristMonate .inhaberpapier := by decide +kernel
 
 /-- § 7 Z 3 an der Grenze: Beginn am 15. März 2026, die Frist endet am 15. September 2026 (ein Dienstag, kein freier Tag), am
     16. September ist die Anmeldung nicht mehr rechtzeitig. -/
-theorem anmeldung_grenze :
+theorem aufgebot_anmeldung_grenze :
     anmeldungFristgerecht .sonstige 6 ⟨2026, 3, 15⟩ ⟨2026, 9, 15⟩ = .ja ∧
     anmeldungFristgerecht .sonstige 6 ⟨2026, 3, 15⟩ ⟨2026, 9, 16⟩ = .nein := by decide +kernel
 
