@@ -5,7 +5,7 @@ import AustrianLawLean.ZPO.Schiedsverfahren577
 /-!
 # Verbandsklage auf Abhilfe: Aufsicht, Zuständigkeit, Vergleich, Kostenersatz, Entscheidung, Veröffentlichung und Verjährung (§§ 629 bis 637 ZPO)
 
-Fassung: RIS, geltende Fassung vom 19. Dezember 2026, CC BY 4.0, ZPO (Gesetzesnummer `10001699`): § 629 (`NOR40263863`), § 630 (`NOR40263869`), § 631 (`NOR40263870`), § 632 (`NOR40263871`), § 633 (`NOR40263872`), § 634 (`NOR40263873`), § 635 (`NOR40263874`), § 637 (`NOR40263876`).
+Fassung: RIS, geltende Fassung vom 29. Dezember 2026, CC BY 4.0, ZPO (Gesetzesnummer `10001699`): § 629 (`NOR40263863`), § 630 (`NOR40263869`), § 631 (`NOR40263870`), § 632 (`NOR40263871`), § 633 (`NOR40263872`), § 634 (`NOR40263873`), § 635 (`NOR40263874`), § 637 (`NOR40283031`).
 
 Zitate:
 * **§ 629 ZPO:**
@@ -42,7 +42,8 @@ Zitate:
   * § 635 Satz 2: „Der Beitritt hemmt den Ablauf von Verjährungsfristen rückwirkend mit dem Zeitpunkt der Einbringung der Verbandsklage auf Abhilfe bei Gericht.“
   * § 635 Satz 3: „Nach Zurückweisung einer Verbandsklage auf Abhilfe verbleibt einem Verbraucher, der mit einem Anspruch bereits beigetreten war, jedenfalls noch eine Frist von drei Monaten ab Rechtskraft der Zurückweisungsentscheidung, um den Anspruch in einem Einzelverfahren oder durch Beitritt zu einer Verbandsklage geltend machen.“
 * **§ 637 ZPO:**
-  * § 637: „Mit der Verbandsklagen-Richtlinie-Umsetzungs-Novelle, BGBl. I Nr. 85/2024, wird die Richtlinie 2020/1828/EU des Europäischen Parlaments und des Rates über Verbandsklagen zum Schutz der Kollektivinteressen der Verbraucher und zur Aufhebung der Richtlinie 2009/22/EG, ABl. Nr. L 409 vom 4. Dezember 2022 S. 1 umgesetzt.“
+  * § 637 Abs 1: „Mit der Verbandsklagen-Richtlinie-Umsetzungs-Novelle, BGBl. I Nr. 85/2024, wird die Richtlinie 2020/1828/EU des Europäischen Parlaments und des Rates über Verbandsklagen zum Schutz der Kollektivinteressen der Verbraucher und zur Aufhebung der Richtlinie 2009/22/EG, ABl. Nr. L 409 vom 4. Dezember 2022 S. 1 umgesetzt.“
+  * § 637 Abs 2: „Mit der Anti-SLAPP-Richtlinie-Umsetzungsnovelle – ASRUN, BGBl. I Nr. 110/2026, wird die Richtlinie (EU) 2024/1069 über den Schutz von Personen, die sich öffentlich beteiligen, vor offensichtlich unbegründeten Klagen oder missbräuchlichen Gerichtsverfahren („strategische Klagen gegen öffentliche Beteiligung“), ABl. Nr. L 2024/1069 vom 16. April 2024 umgesetzt.“
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
@@ -100,7 +101,8 @@ Lauf am 19. Dezember 2026 (`-j 2`, Verzeichnis `~/scratch/mut/z17/`): 38 Mutante
 ## Nicht modelliert
 
 Nicht abgebildet sind die Kriterien der Qualifizierten Einrichtung (QEG), das Aufsichtsverfahren selbst, die Vollstreckbarkeit eines Vergleichs im Einzelnen, die Kostenverzeichnisse und das Ende der Hemmung der Verjährung nach § 635.
-* @nicht-modelliert p637/t1: Umsetzungshinweis (Richtlinie 2020/1828/EU, BGBl. I Nr. 85/2024) ohne Rechtsfolge für Parteien oder Gericht.
+* @nicht-modelliert p637/abs1: Umsetzungshinweis (Richtlinie 2020/1828/EU, BGBl. I Nr. 85/2024) ohne Rechtsfolge für Parteien oder Gericht.
+* @nicht-modelliert p637/abs2: Umsetzungshinweis (Richtlinie (EU) 2024/1069, BGBl. I Nr. 110/2026) ohne Rechtsfolge für Parteien oder Gericht.
 
 Keine Rechtsauskunft. Siehe README.
 -/

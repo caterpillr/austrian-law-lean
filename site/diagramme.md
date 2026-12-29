@@ -8,10 +8,12 @@ Mit ein paar Fragen kommen Sie zum Ergebnis, etwa zu Arbeit, Führerschein oder 
 
 <div class="entry">
   <a class="entry-card" href="diagramme/arbeit.html"><b>Ende der Arbeit</b><span>Gekündigt: anfechten, Kündigungsschutz, Fristen, Arbeitslosengeld, Sperre, Diskriminierung.</span></a>
+  <a class="entry-card" href="diagramme/erbe.html"><b>Todesfall und Erbe</b><span>Wer erbt, Pflichtteil, Erbschaft annehmen oder ausschlagen, Testament, Mietwohnung.</span></a>
   <a class="entry-card" href="diagramme/kaufen.html"><b>Kaufen und reklamieren</b><span>Mangelhafte Ware, Rücktritt bei Online- und Haustürkauf, Lieferung, die nicht kommt oder kaputt ist.</span></a>
   <a class="entry-card" href="diagramme/miete.html"><b>Mietwohnung</b><span>Kündigung, Befristung, Miethöhe, Ablöse, Schimmel, Nachfolge, Umbau, Kurzzeitvermietung.</span></a>
   <a class="entry-card" href="diagramme/sozialversicherung.html"><b>Sozialversicherung</b><span>Arbeitsunfall, Krankengeld, Invalidität, Witwenpension, nicht angemeldet.</span></a>
   <a class="entry-card" href="diagramme/pflege.html"><b>Pflege und Vorsorge</b><span>Pflegegeld, Vertretung, Heim und Spital, Pflege durch Angehörige.</span></a>
+  <a class="entry-card" href="diagramme/schulden.html"><b>Schulden</b><span>Pfändung und Existenzminimum, Zahlungsbefehl, Privatkonkurs.</span></a>
   <a class="entry-card" href="diagramme/behoerde.html"><b>Strafe, Bescheid, Behörde</b><span>Strafzettel, Bescheid, Brief bei der Post, Höchstgerichte, untätige Behörde, Finanzamt.</span></a>
 </div>
 

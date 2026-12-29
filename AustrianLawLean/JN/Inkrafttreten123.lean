@@ -3,7 +3,7 @@ import AustrianLawLean.Grundlagen.Datum
 /-!
 # Inkrafttreten und Übergangsbestimmungen des § 123 JN
 
-Fassung: RIS, geltende Fassung vom 23. Dezember 2026, CC BY 4.0, JN (Gesetzesnummer `10001697`): § 123 (`NOR40279835`).
+Fassung: RIS, geltende Fassung vom 29. Dezember 2026, CC BY 4.0, JN (Gesetzesnummer `10001697`): § 123 (`NOR40283014`).
 
 Zitate:
 * **§ 123 JN:**
@@ -18,6 +18,8 @@ Zitate:
   * § 123 Abs 3 Satz 1: „§ 15 Abs. 4 in der Fassung des Informationsfreiheits-Anpassungsgesetzes, BGBl. I Nr. 50/2025, tritt mit 1. September 2025 in Kraft.“
   * § 123 Abs 3 Satz 2: „§ 39 Abs. 3 sowie § 39a Abs. 2 und 3 in der Fassung des Informationsfreiheits-Anpassungsgesetzes, BGBl. I Nr. 50/2025, treten mit dem der Kundmachung folgenden Tag in Kraft.“
   * § 123 Abs 4: „§ 121 samt Überschrift in der Fassung des Budgetbegleitgesetzes 2027-2028, BGBl. I Nr. 62/2026, tritt mit 1. August 2026 in Kraft.“
+  * § 123 Abs 5 Satz 1: „§§ 92b, 92c, 92d und 104 Abs. 4 jeweils samt Überschriften in der Fassung der Anti-SLAPP-Richtlinie-Umsetzungsnovelle, BGBl. I, Nr. 110/2026, treten mit Ablauf des Tages der Kundmachung in Kraft.“
+  * § 123 Abs 5 Satz 2: „§ 92b samt Überschrift ist in dieser Fassung auf Klagen anzuwenden, die nach dem Tag der Kundmachung eingebracht werden.“
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
@@ -35,7 +37,7 @@ Keine gefunden.
 ## Befunde
 
 Die Tage der ZVN 2022 (Abs 2 Z 1) und des Abs 4 stehen in den Modulen, die die jeweiligen Paragraphen rechnen (`JN.Laienrichter`,
-`JN.WahlgerichtsstandNetzUndReise`, `JN.RealUndGrundbuchsgericht`, `JN.BeglaubigungBezirksgericht`).
+`JN.WahlgerichtsstandNetzUndReise` (auch Abs 5 Satz 2), `JN.RealUndGrundbuchsgericht`, `JN.BeglaubigungBezirksgericht`).
 
 ## Annahmen
 
@@ -43,6 +45,7 @@ Die Tage der ZVN 2022 (Abs 2 Z 1) und des Abs 4 stehen in den Modulen, die die j
 
 ## Nicht modelliert
 
+* @nicht-modelliert 10001697/p123/abs5/satz1: Inkrafttreten der umnummerierten Bestimmungen ab 24. Dezember 2026 ohne Rücksicht auf den Tag der Klage; das Modell der JN rechnet die neuen Nummern.
 * @nicht-modelliert 10001697/p123/abs2/satz1: Einleitungssatz; die Regeln stehen in Z 1 bis 3.
 * @nicht-modelliert 10001697/p123/abs2/z2: Aufhebung zweier anderer Verordnungen mit Ablauf des 30. April 2022; die JN rechnet darüber nichts.
 

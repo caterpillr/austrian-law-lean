@@ -120,17 +120,20 @@
       "gesetzesnummer": "10001697",
       "art": "§",
       "nummer": "104",
-      "dokumentnummer": "NOR12039784",
-      "hash": "sha256:316e6a67b0e41077fd389603c63d2de512ee70c74bfff893bf587ff26c9f3a5d",
+      "dokumentnummer": "NOR40283013",
+      "hash": "sha256:b135aa6a4d665afecf71bc366f6022c7431a828677ee5014c6573a00da105872",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-13",
+      "hash_stand": "2026-12-29",
       "dateien": [
         "AustrianLawLean/Faelle/Kuechenkauf.lean",
         "AustrianLawLean/Faelle/Werklohnklage.lean",
         "AustrianLawLean/JN/Zustaendigkeit.lean",
         "AustrianLawLean/JN/ZustaendigkeitErgaenzung.lean"
       ],
-      "notiz": "Abs 1 bis 3 (Auszug) zitiert"
+      "notiz": "Abs 1 bis 3 (Auszug) zitiert",
+      "historisch": [
+        "NOR12039784"
+      ]
     },
     {
       "kurz": "JN",
@@ -1467,15 +1470,16 @@
       "gesetzesnummer": "10001697",
       "art": "§",
       "nummer": "92b",
-      "dokumentnummer": "NOR40243728",
-      "hash": "sha256:c0072540ff566f14a9a21524679c9b445f49cabea5c0447be91fbb5588cd737a",
+      "dokumentnummer": "NOR40283015",
+      "hash": "sha256:e5fd306ea6a1bfcbfe738191ce87eee682c9a8cd37e21f0d00292198654de732",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-23",
+      "hash_stand": "2026-12-29",
       "dateien": [
         "AustrianLawLean/JN/WahlgerichtsstandNetzUndReise.lean"
       ],
       "historisch": [
-        "NOR12020881"
+        "NOR12020881",
+        "NOR40243728"
       ]
     },
     {
@@ -1483,12 +1487,15 @@
       "gesetzesnummer": "10001697",
       "art": "§",
       "nummer": "92c",
-      "dokumentnummer": "NOR40243724",
-      "hash": "sha256:42ed2d08bc8208b6978ae37105bd19c4cdc0b391d85d15d30df5e523bf3af521",
+      "dokumentnummer": "NOR40283011",
+      "hash": "sha256:c0072540ff566f14a9a21524679c9b445f49cabea5c0447be91fbb5588cd737a",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-23",
+      "hash_stand": "2026-12-29",
       "dateien": [
         "AustrianLawLean/JN/WahlgerichtsstandNetzUndReise.lean"
+      ],
+      "historisch": [
+        "NOR40243724"
       ]
     },
     {
@@ -1945,12 +1952,15 @@
       "gesetzesnummer": "10001697",
       "art": "§",
       "nummer": "123",
-      "dokumentnummer": "NOR40279835",
-      "hash": "sha256:a4c23dd2cb9eaf382db43e37ca1576b4aad9b7437b3e4960f92435124dec49a9",
+      "dokumentnummer": "NOR40283014",
+      "hash": "sha256:b7f94850b5b534ccccdb1dfa19ec246d39eefd98311a48f58aaecf3a840091fa",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-23",
+      "hash_stand": "2026-12-29",
       "dateien": [
         "AustrianLawLean/JN/Inkrafttreten123.lean"
+      ],
+      "historisch": [
+        "NOR40279835"
       ]
     },
     {
@@ -2248,6 +2258,19 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-23",
       "notiz": "Kopf des Gesetzes (Titel, Fundstellen); Hash von Hand über den Text des Einzeldokuments NOR30004069 (norm-text-v1), weil `gesamtfassung.py` den Kopf nicht hasht; `--hash-pruefen` meldet ihn deshalb als nicht zu finden"
+    },
+    {
+      "kurz": "JN",
+      "gesetzesnummer": "10001697",
+      "art": "§",
+      "nummer": "92d",
+      "dokumentnummer": "NOR40283012",
+      "hash": "sha256:42ed2d08bc8208b6978ae37105bd19c4cdc0b391d85d15d30df5e523bf3af521",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/JN/WahlgerichtsstandNetzUndReise.lean"
+      ]
     }
   ],
   "judikatur": [

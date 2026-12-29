@@ -44,8 +44,21 @@ theorem module_ohne_doppel : moduleNamen.Nodup := by decide +kernel
 theorem verweise_wohlgeformt :
     verweise.all (fun v => v.von != v.nach && moduleNamen.contains v.von && moduleNamen.contains v.nach && decide (0 < v.anzahl)) = true := by decide +kernel
 
+/-- Kommt jedes Element nur einmal vor? Als `Bool`, weil der Kern das mit viel weniger Speicher rechnet als die Entscheidbarkeit von `List.Nodup`. -/
+def paarweiseVerschieden {α : Type} [BEq α] : List α → Bool
+  | [] => true
+  | a :: l => !l.contains a && paarweiseVerschieden l
+
+private theorem nodup_of_paarweiseVerschieden {α : Type} [BEq α] [LawfulBEq α] (l : List α) (h : paarweiseVerschieden l = true) : l.Nodup := by
+  induction l with
+  | nil => exact List.nodup_nil
+  | cons a l ih =>
+    simp only [paarweiseVerschieden, Bool.and_eq_true, Bool.not_eq_true', List.contains_eq_mem, decide_eq_false_iff_not] at h
+    exact List.nodup_cons.mpr ⟨h.1, ih h.2⟩
+
 /-- **Satz (kein Paar doppelt):** Zu jedem Paar (von, nach) gibt es höchstens einen Verweis. -/
-theorem verweise_ohne_doppel : (verweise.map (fun v => (v.von, v.nach))).Nodup := by decide +kernel
+theorem verweise_ohne_doppel : (verweise.map (fun v => (v.von, v.nach))).Nodup :=
+  nodup_of_paarweiseVerschieden _ (by decide +kernel)
 
 /-- Die Namen der Module, die an mindestens einem Verweis beteiligt sind (zitierend oder zitiert). -/
 def mitVerweis : List String :=

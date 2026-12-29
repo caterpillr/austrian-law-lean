@@ -1,0 +1,19 @@
+digraph "Bild 5: Wenig Geld oder Schulden" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Bild 5: Wenig Geld oder Schulden"; labelloc=t; fontname="Helvetica";
+  "g-klein" [label="Höchstens 5 000 Euro\nVermögen, kein\nGrundstück, keine Firma\nund niemand, der die\nFortsetzung beantragt?", URL="docs/AustrianLawLean/AussStrG/AbhandlungUnterbleiben.html#AustrianLawLean.AussStrG.AbhandlungUnterbleiben.unterbleiben153", tooltip="Höchstens 5 000 Euro Vermögen, kein Grundstück, keine Firma und niemand, der die Fortsetzung beantragt?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40173153/NOR40173153.html", fillcolor="#dbe9f7"];
+  "g-ueber" [label="Sind die Schulden sicher\nhöher als das Vermögen?", URL="docs/AustrianLawLean/AussStrG/ZahlungsStatt.html#AustrianLawLean.AussStrG.ZahlungsStatt.ueberlassung154", tooltip="Sind die Schulden sicher höher als das Vermögen?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40214097/NOR40214097.html", fillcolor="#f2f2f2"];
+  "g-unbed" [label="Hat schon jemand die\nErbschaft unbedingt\nangetreten?", URL="docs/AustrianLawLean/AussStrG/ZahlungsStatt.html#AustrianLawLean.AussStrG.ZahlungsStatt.ueberlassung154", tooltip="Hat schon jemand die Erbschaft unbedingt angetreten?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40214097/NOR40214097.html", fillcolor="#f2f2f2"];
+  "unterbleibt" [label="Dann unterbleibt das\nVerfahren. Auf Antrag\nermächtigt das Gericht,\ndas Geld zu übernehmen.\nFragen Sie vorher nach\nden Schulden.", URL="docs/AustrianLawLean/AussStrG/AbhandlungUnterbleiben.html#AustrianLawLean.AussStrG.AbhandlungUnterbleiben.ermaechtigung153", tooltip="Dann unterbleibt das Verfahren. Auf Antrag ermächtigt das Gericht, das Geld zu übernehmen. Fragen Sie vorher nach den Schulden.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40173153/NOR40173153.html", fillcolor="#d0d0d0", peripheries=2];
+  "ueberlassung" [label="Beantragen Sie, das\nVermögen den Gläubigern\nzu überlassen. Das\nGericht verteilt es an\nsie. Geben Sie vorher\nkeine unbedingte\nErklärung ab. Fragen Sie\nden Notar.", URL="docs/AustrianLawLean/AussStrG/ZahlungsStatt.html#AustrianLawLean.AussStrG.ZahlungsStatt.ueberlassung154", tooltip="Beantragen Sie, das Vermögen den Gläubigern zu überlassen. Das Gericht verteilt es an sie. Geben Sie vorher keine unbedingte Erklärung ab. Fragen Sie den Notar.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40214097/NOR40214097.html", fillcolor="#d0d0d0", peripheries=2];
+  "zu-spaet" [label="Offen: Nach einer\nunbedingten Erklärung\ngeht das nicht mehr.\nGehen Sie zum Anwalt:\nvielleicht eine\nInsolvenz der\nVerlassenschaft.", URL="docs/AustrianLawLean/AussStrG/ZahlungsStatt.html#AustrianLawLean.AussStrG.ZahlungsStatt.ueberlassung154", tooltip="Offen: Nach einer unbedingten Erklärung geht das nicht mehr. Gehen Sie zum Anwalt: vielleicht eine Insolvenz der Verlassenschaft.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40214097/NOR40214097.html", fillcolor="#d0d0d0", peripheries=2];
+  "weiter" [label="Weiter wie in Bild 1:\nOhne sichere Kenntnis\nder Schulden,\nVermächtnisse und\nPflichtteile erklären\nSie bedingt, nie\nunbedingt.", URL="docs/AustrianLawLean/ABGB/Erbantritt.html#AustrianLawLean.ABGB.Erbantritt.eigenesVermoegen", tooltip="Weiter wie in Bild 1: Ohne sichere Kenntnis der Schulden, Vermächtnisse und Pflichtteile erklären Sie bedingt, nie unbedingt.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40173013/NOR40173013.html", fillcolor="#d0d0d0", peripheries=2];
+  "g-klein" -> "unterbleibt" [label="ja"];
+  "g-klein" -> "g-ueber" [label="nein oder\nweiß nicht"];
+  "g-ueber" -> "g-unbed" [label="ja"];
+  "g-unbed" -> "ueberlassung" [label="sicher nein"];
+  "g-unbed" -> "zu-spaet" [label="ja oder\nweiß nicht"];
+  "g-ueber" -> "weiter" [label="nein oder\nweiß nicht"];
+}

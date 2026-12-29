@@ -1,0 +1,30 @@
+digraph "Bild 3: Ohne Ehe und Partnerschaft" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Bild 3: Ohne Ehe und Partnerschaft"; labelloc=t; fontname="Helvetica";
+  "o-kinder" [label="Haben beim Tod Kinder\noder deren Nachkommen\ngelebt (auch ein noch\nnicht geborenes Kind)?", URL="docs/AustrianLawLean/ABGB/Erbrecht.html#AustrianLawLean.ABGB.Erbrecht.gesetzlicheErbfolge", tooltip="Haben beim Tod Kinder oder deren Nachkommen gelebt (auch ein noch nicht geborenes Kind)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40172958/NOR40172958.html", fillcolor="#dbe9f7"];
+  "o-eltern" [label="Wie viele Elternteile\nhaben die Person\nüberlebt? (Adoptiert:\n„weiß nicht“.)", URL="docs/AustrianLawLean/ABGB/Erbrecht.html#AustrianLawLean.ABGB.Erbrecht.verteileElternPaar", tooltip="Wie viele Elternteile haben die Person überlebt? (Adoptiert: „weiß nicht“.)", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40172961/NOR40172961.html", fillcolor="#f2f2f2"];
+  "o-halb" [label="Hatte der tote Eltern-\nteil andere Nachkommen,\ndie beim Tod der Person\nlebten (Geschwister,\nHalbgeschwister,\nNichten, Neffen)?", URL="docs/AustrianLawLean/ABGB/Erbrecht.html#AustrianLawLean.ABGB.Erbrecht.verteileElternPaar", tooltip="Hatte der tote Eltern- teil andere Nachkommen, die beim Tod der Person lebten (Geschwister, Halbgeschwister, Nichten, Neffen)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40172961/NOR40172961.html", fillcolor="#f2f2f2"];
+  "o-geschw" [label="Haben beim Tod\nGeschwister oder deren\nNachkommen gelebt (auch\nnur halb verwandt)?", URL="docs/AustrianLawLean/ABGB/Erbrecht.html#AustrianLawLean.ABGB.Erbrecht.verteileElternPaar", tooltip="Haben beim Tod Geschwister oder deren Nachkommen gelebt (auch nur halb verwandt)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40172963/NOR40172963.html", fillcolor="#f2f2f2"];
+  "kinder" [label="Die Kinder erben alles,\nzu gleichen Teilen. Für\nein vorher verstorbenes\nKind treten dessen\nKinder ein. Adoptierte\nund Kinder ohne Ehe\nzählen (Vaterschaft\nmuss feststehen),\nStiefkinder nicht.\nGemeinsame\nEigentumswohnung: Bild\n5.", URL="docs/AustrianLawLean/ABGB/Erbrecht.html#AustrianLawLean.ABGB.Erbrecht.verteileStaemme", tooltip="Die Kinder erben alles, zu gleichen Teilen. Für ein vorher verstorbenes Kind treten dessen Kinder ein. Adoptierte und Kinder ohne Ehe zählen (Vaterschaft muss feststehen), Stiefkinder nicht. Gemeinsame Eigentumswohnung: Bild 5.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40172958/NOR40172958.html", fillcolor="#d0d0d0", peripheries=2];
+  "h-beide" [label="Die Eltern erben je die\nHälfte. Geschwister\nerben nichts.", URL="docs/AustrianLawLean/ABGB/Erbrecht.html#AustrianLawLean.ABGB.Erbrecht.verteileElternPaar", tooltip="Die Eltern erben je die Hälfte. Geschwister erben nichts.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40172961/NOR40172961.html", fillcolor="#d0d0d0", peripheries=2];
+  "h-einer-g" [label="Der lebende Elternteil:\ndie Hälfte. Die andere\nHälfte geht an die\nKinder und Enkel des\nverstorbenen\nElternteils\n(Geschwister, Nichten,\nNeffen).", URL="docs/AustrianLawLean/ABGB/Erbrecht.html#AustrianLawLean.ABGB.Erbrecht.verteileElternPaar", tooltip="Der lebende Elternteil: die Hälfte. Die andere Hälfte geht an die Kinder und Enkel des verstorbenen Elternteils (Geschwister, Nichten, Neffen).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40172961/NOR40172961.html", fillcolor="#d0d0d0", peripheries=2];
+  "h-einer-a" [label="Der lebende\nElternteil erbt\nalles.", URL="docs/AustrianLawLean/ABGB/Erbrecht.html#AustrianLawLean.ABGB.Erbrecht.verteileElternPaar", tooltip="Der lebende Elternteil erbt alles.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40172963/NOR40172963.html", fillcolor="#d0d0d0", peripheries=2];
+  "klaeren" [label="Offen: Das lässt sich\nklären. Der Notar, der\ndas Verfahren führt,\nermittelt die Familie.\nSagen Sie ihm alles,\nwas Sie wissen.", URL="docs/AustrianLawLean/ABGB/Erbrecht.html#AustrianLawLean.ABGB.Erbrecht.gesetzlicheErbfolge", tooltip="Offen: Das lässt sich klären. Der Notar, der das Verfahren führt, ermittelt die Familie. Sagen Sie ihm alles, was Sie wissen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40172956/NOR40172956.html", fillcolor="#d0d0d0", peripheries=2];
+  "geschwister" [label="Geschwister erben, für\nein verstorbenes\nGeschwister dessen\nKinder. Jede\nElternseite hat die\nHälfte. Halbgeschwister\nbekommen nur aus ihrer\nSeite. Gibt es auf\neiner Seite niemanden,\ngeht sie an die andere.", URL="docs/AustrianLawLean/ABGB/Erbrecht.html#AustrianLawLean.ABGB.Erbrecht.verteileElternPaar", tooltip="Geschwister erben, für ein verstorbenes Geschwister dessen Kinder. Jede Elternseite hat die Hälfte. Halbgeschwister bekommen nur aus ihrer Seite. Gibt es auf einer Seite niemanden, geht sie an die andere.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40172962/NOR40172962.html", fillcolor="#d0d0d0", peripheries=2];
+  "weiter-fern" [label="Weiter: Bild 4\n(weitere\nVerwandte,\nLebensgefährte,\nStaat)", URL="docs/AustrianLawLean/ABGB/Erbrecht.html#AustrianLawLean.ABGB.Erbrecht.verteileDritteLinie", tooltip="Weiter: Bild 4 (weitere Verwandte, Lebensgefährte, Staat)", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40172964/NOR40172964.html", fillcolor="#d0d0d0", peripheries=2];
+  "o-kinder" -> "kinder" [label="ja"];
+  "o-kinder" -> "o-eltern" [label="nein"];
+  "o-eltern" -> "h-beide" [label="beide"];
+  "o-eltern" -> "o-halb" [label="einer"];
+  "o-halb" -> "h-einer-g" [label="ja"];
+  "o-halb" -> "h-einer-a" [label="nein"];
+  "o-halb" -> "klaeren" [label="unklar"];
+  "o-eltern" -> "o-geschw" [label="keiner"];
+  "o-geschw" -> "geschwister" [label="ja"];
+  "o-geschw" -> "weiter-fern" [label="nein"];
+  "o-geschw" -> "klaeren" [label="unklar"];
+  "o-eltern" -> "klaeren" [label="weiß nicht"];
+  "o-kinder" -> "klaeren" [label="unklar"];
+}

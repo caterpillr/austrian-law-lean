@@ -2,13 +2,14 @@ import AustrianLawLean.EO.Antraege50
 import AustrianLawLean.EO.Zustaendigkeit5b
 import AustrianLawLean.JN.Zustaendigkeit
 import AustrianLawLean.ZPO.AuslaendischeSchiedssprueche614
+import AustrianLawLean.ZPO.AntiSlapp
 
 /-!
 # Vollstreckbarerklärung: Bedürfnis, Voraussetzungen, Versagung, Vorrang (§§ 403, 406, 407, 408, 416, 417 EO)
 
 Wann ein im Ausland errichteter Akt eine Vollstreckbarerklärung braucht, wann er für vollstreckbar zu erklären ist, wann die Erklärung zu versagen ist, wann Völker- und Unionsrecht vorgehen und wie Akte supranationaler Organisationen gelten. Zuständigkeit, Verfahren und Wirkung in `Vollstreckbarerklaerungsverfahren409`, der Rekurs in `Vollstreckbarerklaerungsrekurs411`.
 
-Fassung: RIS, geltende Fassung vom 22. Dezember 2026, CC BY 4.0, EO (Gesetzesnummer `10001700`): § 403 (`NOR40187933`), § 406 (`NOR40187888`), § 407 (`NOR40237141`), § 408 (`NOR40187890`), § 416 (`NOR40187898`), § 417 (`NOR40233930`).
+Fassung: RIS, geltende Fassung vom 29. Dezember 2026, CC BY 4.0, EO (Gesetzesnummer `10001700`): § 403 (`NOR40187933`), § 406 (`NOR40187888`), § 407 (`NOR40237141`), § 408 (`NOR40283042`), § 507 (`NOR40283044`), § 416 (`NOR40187898`), § 417 (`NOR40233930`).
 
 Zitierte Normen außerhalb der Fassung: § 2 EO (`NOR40233489`, über `Exekutionstitel1.gleichstellung2`), § 54 Abs 3 EO (über `Antraege50.auslaendisch54`), ZPO § 614 (`NOR40072300`, über `AuslaendischeSchiedssprueche614.massgeblicheRegelung614`), JN § 66 (über `JN.Zustaendigkeit.allgemeineGerichtsstaende`).
 
@@ -28,7 +29,12 @@ Zitate:
   * § 408 Satz 1: „Die Vollstreckbarerklärung ist ungeachtet des Vorhandenseins der in §§ 406 und 407 angeführten Bedingungen zu versagen:“
   * § 408 Z 1: „wenn es dem Antragsgegner wegen einer Unregelmäßigkeit des Verfahrens nicht möglich war, sich an dem vor dem ausländischen Gericht oder der ausländischen Behörde stattfindenden Verfahren zu beteiligen;“
   * § 408 Z 2: „wenn durch die Vollstreckbarerklärung eine Handlung erzwungen werden soll, die nach dem Recht des Inlands entweder überhaupt unerlaubt oder nicht erzwingbar ist;“
-  * § 408 Z 3: „wenn durch die Vollstreckbarerklärung ein Rechtsverhältnis zur Anerkennung oder ein Anspruch zur Verwirklichung gelangen soll, dem durch das inländische Gesetz im Inland aus Rücksichten der öffentlichen Ordnung oder der Sittlichkeit die Gültigkeit oder Klagbarkeit versagt ist.“
+  * § 408 Z 3: „wenn durch die Vollstreckbarerklärung ein Rechtsverhältnis zur Anerkennung oder ein Anspruch zur Verwirklichung gelangen soll, dem durch das inländische Gesetz im Inland aus Rücksichten der öffentlichen Ordnung oder der Sittlichkeit die Gültigkeit oder Klagbarkeit versagt ist;“
+  * § 408 Z 4 (Exekutionstitel nach dem 23. Dezember 2026): „wenn durch die Vollstreckbarerklärung eine Entscheidung aus einem Verfahren gegen öffentliche Beteiligung durchgesetzt werden soll und nach inländischem Recht die dem Verfahren zugrundeliegende Klage als offensichtlich unbegründet oder die Klageerhebung als missbräuchlich anzusehen ist.“
+* **§ 507 EO:**
+  * § 507 Abs 1 Satz 1: „§ 408 Z 3 und 4 sowie § 480 Abs. 1 und 2 in der Fassung der Anti-SLAPP-Richtlinie-Umsetzungsnovelle, BGBl. I Nr. 110/2026, tritt mit Ablauf des Tages der Kundmachung in Kraft.“
+  * § 507 Abs 1 Satz 2: „§ 408 Z 4 ist anzuwenden, wenn der zu vollstreckende Exekutionstitel nach Ablauf des Tages der Kundmachung erlassen wurde.“
+  * § 507 Abs 2: „Mit der Anti-SLAPP-Richtlinie-Umsetzungsnovelle – ASRUN, BGBl. I Nr. 110/2026, wird die Richtlinie (EU) 2024/1069 über den Schutz von Personen, die sich öffentlich beteiligen, vor offensichtlich unbegründeten Klagen oder missbräuchlichen Gerichtsverfahren („strategische Klagen gegen öffentliche Beteiligung“), ABl. Nr. L 2024/1069 vom 16. April 2024 umgesetzt.“
 * **§ 416 EO:**
   * § 416 Abs 1: „Die vorstehenden Bestimmungen sind nicht anzuwenden, soweit nach Völkerrecht oder in Rechtsakten der Europäischen Union anderes bestimmt ist.“
   * § 416 Abs 2: „Ist zur Vollstreckbarerklärung eines ausländischen Titels auf Grund besonderer Vorschriften eine andere Behörde als das nach § 409 zuständige Gericht berufen, so sind von den Bestimmungen des Zweiten Abschnitts § 412 Abs. 2 und § 413 anzuwenden.“
@@ -77,7 +83,7 @@ Abgefragt am 22. Dezember 2026, Justiz, mit Text, erste 10 Treffer: heutige Zäh
 ### Zustellungsmängel und Einlassung
 **Art:** Einschränkung
 
-**Wortlaut:** § 408 Z 1 EO (`NOR40187890`): „wenn es dem Antragsgegner wegen einer Unregelmäßigkeit des Verfahrens nicht möglich war, sich an dem vor dem ausländischen Gericht oder der ausländischen Behörde stattfindenden Verfahren zu beteiligen;“
+**Wortlaut:** § 408 Z 1 EO (`NOR40283042`): „wenn es dem Antragsgegner wegen einer Unregelmäßigkeit des Verfahrens nicht möglich war, sich an dem vor dem ausländischen Gericht oder der ausländischen Behörde stattfindenden Verfahren zu beteiligen;“
 
 **Rechtsprechung:** OGH RS0121592, 3Ob229/06g, 2006-11-30: »kann der ausländische Exekutionstitel für vollstreckbar erklärt werden, wenn sich der betroffene Beklagte oder Antragsgegner in das ausländische Verfahren eingelassen hat.«
 
@@ -86,7 +92,7 @@ Abgefragt am 22. Dezember 2026, Justiz, mit Text, erste 10 Treffer: heutige Zäh
 ### Nur in die Zukunft wirkende Gründe
 **Art:** Einschränkung
 
-**Wortlaut:** § 408 Satz 1 EO (`NOR40187890`): „Die Vollstreckbarerklärung ist ungeachtet des Vorhandenseins der in §§ 406 und 407 angeführten Bedingungen zu versagen:“
+**Wortlaut:** § 408 Satz 1 EO (`NOR40283042`): „Die Vollstreckbarerklärung ist ungeachtet des Vorhandenseins der in §§ 406 und 407 angeführten Bedingungen zu versagen:“
 
 **Rechtsprechung:** OGH RS0128008, 3Ob18/12m, 2012-07-11: »Als Gründe für die Verweigerung der Vollstreckbarerklärung dürfen nur Umstände herangezogen werden, die nicht bloß derzeit ein inländisches Exekutionsverfahren ausschließen, sondern auch in die Zukunft wirken.«
 
@@ -95,7 +101,7 @@ Abgefragt am 22. Dezember 2026, Justiz, mit Text, erste 10 Treffer: heutige Zäh
 ### Ordre public nur bei völliger Unvereinbarkeit
 **Art:** Einschränkung
 
-**Wortlaut:** § 408 Z 3 EO (`NOR40187890`): „aus Rücksichten der öffentlichen Ordnung oder der Sittlichkeit die Gültigkeit oder Klagbarkeit versagt ist“
+**Wortlaut:** § 408 Z 3 EO (`NOR40283042`): „aus Rücksichten der öffentlichen Ordnung oder der Sittlichkeit die Gültigkeit oder Klagbarkeit versagt ist“
 
 **Rechtsprechung:** OGH RS0002409, 3Ob185/82 und weitere, zuletzt 2022-09-08: »ist nur dort anzuwenden, wo die Vollstreckung des ausländischen Titels mit der inländischen Rechtsordnung völlig unvereinbar ist«
 
@@ -122,12 +128,14 @@ Lauf am 22. Dezember 2026 (`-j 1`, Verzeichnis `~/scratch/mut/eo/Vollstreckbarer
 
 ## Nicht modelliert
 
-Alle Stellen der §§ 403, 406, 407, 408, 416 und 417 sind durch `@key` belegt. Nicht modelliert sind der Inhalt der Staatsverträge, der EU-Rechtsakte und des ausländischen Rechts (Eingaben), die Frage, welche Akte überhaupt ‚Akte und Urkunden‘ sind, und die Wirkung der Vollstreckbarerklärung (§ 413, im Verfahrensmodul).
+* @nicht-modelliert 10001700/p507/abs2: Umsetzungshinweis ohne Rechtsfolge.
+
+Alle Stellen der §§ 403, 406, 407, 408, 416 und 417 sind durch `@key` belegt (§ 408 Z 4 seit der Anti-SLAPP-Novelle, BGBl. I Nr. 110/2026). Nicht modelliert sind der Inhalt der Staatsverträge, der EU-Rechtsakte und des ausländischen Rechts (Eingaben), die Frage, welche Akte überhaupt ‚Akte und Urkunden‘ sind, und die Wirkung der Vollstreckbarerklärung (§ 413, im Verfahrensmodul).
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 403, 406, 407, 408, 416, 417 EO, OGH RS0002322, RS0121592, RS0128008, RS0002409, RS0133586, RS0121017 | `bedarf403_wie_54`, `stattgabe408_vorrang`
+-- Modultabelle: §§ 403, 406, 407, 408, 416, 417 EO, OGH RS0002322, RS0121592, RS0128008, RS0002409, RS0133586, RS0121017 | `bedarf403_wie_54`, `stattgabe408_vorrang`, `z4_408_beispiele`
 
 namespace AustrianLawLean.EO.Vollstreckbarerklaerung403
 
@@ -369,10 +377,18 @@ def grundWirkt408 (s : Sicht5b) (g : Grund408) : Wertung :=
   | .wortlaut => g.liegtVor
   | .rechtsprechung => Wertung.und g.liegtVor g.wirktInDieZukunft
 
-/-- **§ 408 Satz 1 (je Sicht):** Ist die Erklärung zu versagen? Bei einem der drei Gründe (`grundWirkt408`): Z 1, Z 2 oder Z 3.
+/-- **§ 408 Satz 1 (je Sicht):** Ist die Erklärung zu versagen? Bei einem der vier Gründe (`grundWirkt408`): Z 1, Z 2, Z 3 oder Z 4 (der Tatbestand der Z 4 kommt aus `z4_408`).
     * @key p408/t1/satz1 -/
-def versagung408 (s : Sicht5b) (z1 z2 z3 : Grund408) : Wertung :=
-  Wertung.oder (grundWirkt408 s z1) (Wertung.oder (grundWirkt408 s z2) (grundWirkt408 s z3))
+def versagung408 (s : Sicht5b) (z1 z2 z3 z4 : Grund408) : Wertung :=
+  Wertung.oder (grundWirkt408 s z1) (Wertung.oder (grundWirkt408 s z2) (Wertung.oder (grundWirkt408 s z3) (grundWirkt408 s z4)))
+
+/-- **§ 408 Z 4 mit § 507 Abs 1:** Liegt der Versagungsgrund vor? Nur für Exekutionstitel, die nach Ablauf des 23. Dezember 2026 erlassen wurden (sonst nein): Die Entscheidung stammt aus einem Verfahren gegen öffentliche Beteiligung, und die zugrunde liegende Klage ist nach inländischem Recht offensichtlich unbegründet oder ihre Erhebung missbräuchlich.
+    * @key p408/z4
+    * @key 10001700/p507/abs1/satz1
+    * @key 10001700/p507/abs1/satz2 -/
+def z4_408 (titelErlassen : AustrianLawLean.AVG.Fristen.Tag) (ausVerfahrenGegenBeteiligung unbegruendetOderMissbraeuchlich : Wertung) : Wertung :=
+  if AustrianLawLean.ZPO.AntiSlapp.inKraftASRUN titelErlassen then Wertung.und ausVerfahrenGegenBeteiligung unbegruendetOderMissbraeuchlich
+  else .nein
 
 /-- Ein Einwand, den § 408 nicht nennt. -/
 inductive Einwand408 where
@@ -410,8 +426,8 @@ def stattgabe408 (versagung bed406 bed407 : Wertung) : Ausgang :=
 /-- **§§ 406 bis 408 (je Sicht und Lesart):** Die Entscheidung aus den Angaben.
     * @key p406/t1 -/
 def entscheidung406 (s : Sicht5b) (l : Lesart407) (vollstreckbarImUrsprungsstaat : Wertung) (g : Gegenseitigkeit406) (a : Antrag407)
-    (z1 z2 z3 : Grund408) : Ausgang :=
-  stattgabe408 (versagung408 s z1 z2 z3) (bedingungen406 vollstreckbarImUrsprungsstaat g) (bedingungen407 l a)
+    (z1 z2 z3 z4 : Grund408) : Ausgang :=
+  stattgabe408 (versagung408 s z1 z2 z3 z4) (bedingungen406 vollstreckbarImUrsprungsstaat g) (bedingungen407 l a)
 
 /-! ## Vorrang (§ 416) -/
 
@@ -549,9 +565,15 @@ theorem grundWirkt408_sichten :
     grundWirkt408 .rechtsprechung ⟨.ja, .ja⟩ = .ja ∧ grundWirkt408 .rechtsprechung ⟨.nein, .ja⟩ = .nein := by decide
 
 theorem versagung408_beispiele :
-    versagung408 .wortlaut ⟨.ja, .ja⟩ ⟨.nein, .ja⟩ ⟨.nein, .ja⟩ = .ja ∧ versagung408 .wortlaut ⟨.nein, .ja⟩ ⟨.ja, .ja⟩ ⟨.nein, .ja⟩ = .ja ∧
-    versagung408 .wortlaut ⟨.nein, .ja⟩ ⟨.nein, .ja⟩ ⟨.ja, .ja⟩ = .ja ∧ versagung408 .wortlaut ⟨.nein, .ja⟩ ⟨.nein, .ja⟩ ⟨.nein, .ja⟩ = .nein ∧
-    versagung408 .rechtsprechung ⟨.ja, .nein⟩ ⟨.ja, .nein⟩ ⟨.ja, .nein⟩ = .nein := by decide
+    versagung408 .wortlaut ⟨.ja, .ja⟩ ⟨.nein, .ja⟩ ⟨.nein, .ja⟩ ⟨.nein, .ja⟩ = .ja ∧ versagung408 .wortlaut ⟨.nein, .ja⟩ ⟨.ja, .ja⟩ ⟨.nein, .ja⟩ ⟨.nein, .ja⟩ = .ja ∧
+    versagung408 .wortlaut ⟨.nein, .ja⟩ ⟨.nein, .ja⟩ ⟨.ja, .ja⟩ ⟨.nein, .ja⟩ = .ja ∧ versagung408 .wortlaut ⟨.nein, .ja⟩ ⟨.nein, .ja⟩ ⟨.nein, .ja⟩ ⟨.nein, .ja⟩ = .nein ∧
+    versagung408 .rechtsprechung ⟨.ja, .nein⟩ ⟨.ja, .nein⟩ ⟨.ja, .nein⟩ ⟨.nein, .ja⟩ = .nein ∧
+    versagung408 .wortlaut ⟨.nein, .ja⟩ ⟨.nein, .ja⟩ ⟨.nein, .ja⟩ ⟨.ja, .ja⟩ = .ja := by decide
+
+theorem z4_408_beispiele :
+    z4_408 (AustrianLawLean.AVG.Fristen.tagNr 2026 12 24) .ja .ja = .ja ∧ z4_408 (AustrianLawLean.AVG.Fristen.tagNr 2026 12 23) .ja .ja = .nein ∧
+    z4_408 (AustrianLawLean.AVG.Fristen.tagNr 2027 1 1) .nein .ja = .nein ∧ z4_408 (AustrianLawLean.AVG.Fristen.tagNr 2027 1 1) .ja .nein = .nein ∧
+    z4_408 (AustrianLawLean.AVG.Fristen.tagNr 2027 1 1) .offen .ja = .offen := by decide +kernel
 
 theorem einwand408_beispiele :
     einwand408 .rechtsprechung .insolvenzEroeffnet = .ausgeschlossen ∧ einwand408 .wortlaut .insolvenzEroeffnet = .nichtGeregelt ∧
@@ -567,12 +589,12 @@ theorem stattgabe408_beispiele :
     stattgabe408 .offen .ja .ja = .offen ∧ stattgabe408 .offen .nein .ja = .ausgeschlossen ∧ stattgabe408 .nein .offen .ja = .offen := by decide
 
 theorem entscheidung406_beispiele :
-    entscheidung406 .wortlaut .nachGegenstand .ja .staatsvertrag ⟨.erkenntnis, .ja, .ja, .ja⟩ ⟨.nein, .ja⟩ ⟨.nein, .ja⟩ ⟨.nein, .ja⟩ = .besteht ∧
-    entscheidung406 .wortlaut .nachGegenstand .ja .tatsaechlicheUebung ⟨.erkenntnis, .ja, .ja, .ja⟩ ⟨.nein, .ja⟩ ⟨.nein, .ja⟩ ⟨.nein, .ja⟩ = .ausgeschlossen ∧
-    entscheidung406 .wortlaut .nachGegenstand .ja .staatsvertrag ⟨.erkenntnis, .ja, .ja, .nein⟩ ⟨.nein, .ja⟩ ⟨.nein, .ja⟩ ⟨.nein, .ja⟩ = .ausgeschlossen ∧
-    entscheidung406 .rechtsprechung .nachGegenstand .ja .staatsvertrag ⟨.erkenntnis, .ja, .ja, .ja⟩ ⟨.nein, .ja⟩ ⟨.ja, .nein⟩ ⟨.nein, .ja⟩ = .besteht ∧
-    entscheidung406 .wortlaut .nachGegenstand .ja .staatsvertrag ⟨.erkenntnis, .ja, .ja, .ja⟩ ⟨.nein, .ja⟩ ⟨.ja, .nein⟩ ⟨.nein, .ja⟩ = .ausgeschlossen ∧
-    entscheidung406 .wortlaut .nachGegenstand .nein .staatsvertrag ⟨.erkenntnis, .ja, .ja, .ja⟩ ⟨.nein, .ja⟩ ⟨.nein, .ja⟩ ⟨.nein, .ja⟩ = .ausgeschlossen := by decide
+    entscheidung406 .wortlaut .nachGegenstand .ja .staatsvertrag ⟨.erkenntnis, .ja, .ja, .ja⟩ ⟨.nein, .ja⟩ ⟨.nein, .ja⟩ ⟨.nein, .ja⟩ ⟨.nein, .ja⟩ = .besteht ∧
+    entscheidung406 .wortlaut .nachGegenstand .ja .tatsaechlicheUebung ⟨.erkenntnis, .ja, .ja, .ja⟩ ⟨.nein, .ja⟩ ⟨.nein, .ja⟩ ⟨.nein, .ja⟩ ⟨.nein, .ja⟩ = .ausgeschlossen ∧
+    entscheidung406 .wortlaut .nachGegenstand .ja .staatsvertrag ⟨.erkenntnis, .ja, .ja, .nein⟩ ⟨.nein, .ja⟩ ⟨.nein, .ja⟩ ⟨.nein, .ja⟩ ⟨.nein, .ja⟩ = .ausgeschlossen ∧
+    entscheidung406 .rechtsprechung .nachGegenstand .ja .staatsvertrag ⟨.erkenntnis, .ja, .ja, .ja⟩ ⟨.nein, .ja⟩ ⟨.ja, .nein⟩ ⟨.nein, .ja⟩ ⟨.nein, .ja⟩ = .besteht ∧
+    entscheidung406 .wortlaut .nachGegenstand .ja .staatsvertrag ⟨.erkenntnis, .ja, .ja, .ja⟩ ⟨.nein, .ja⟩ ⟨.ja, .nein⟩ ⟨.nein, .ja⟩ ⟨.nein, .ja⟩ = .ausgeschlossen ∧
+    entscheidung406 .wortlaut .nachGegenstand .nein .staatsvertrag ⟨.erkenntnis, .ja, .ja, .ja⟩ ⟨.nein, .ja⟩ ⟨.nein, .ja⟩ ⟨.nein, .ja⟩ ⟨.nein, .ja⟩ = .ausgeschlossen := by decide
 
 theorem anwendung416_beispiele :
     anwendung416 .nein .besteht = .besteht ∧ anwendung416 .ja .besteht = .nichtGeregelt ∧ anwendung416 .offen .besteht = .offen ∧

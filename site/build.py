@@ -327,6 +327,10 @@ DIAGRAMM_SEITEN = [
     ("site/mangel-diagramm.md", "diagramme/mangel.html"),
     ("site/ruecktritt-diagramm.md", "diagramme/ruecktritt.html"),
     ("site/lieferung-diagramm.md", "diagramme/lieferung.html"),
+    ("site/erbe-diagramme.md", "diagramme/erbe.html"),
+    ("site/erbfolge-diagramm.md", "diagramme/erbfolge.html"),
+    ("site/pflichtteil-diagramm.md", "diagramme/pflichtteil.html"),
+    ("site/erbschaft-diagramm.md", "diagramme/erbschaft.html"),
     ("site/miete-diagramme.md", "diagramme/miete.html"),
     ("site/kuendigung-miete-diagramm.md", "diagramme/kuendigung-miete.html"),
     ("site/befristung-diagramm.md", "diagramme/befristung.html"),
@@ -337,6 +341,10 @@ DIAGRAMM_SEITEN = [
     ("site/umbau-diagramm.md", "diagramme/umbau.html"),
     ("site/bescheid-diagramm.md", "diagramme/bescheid.html"),
     ("site/hinterlegung-diagramm.md", "diagramme/hinterlegung.html"),
+    ("site/schulden-diagramme.md", "diagramme/schulden.html"),
+    ("site/exekution-diagramm.md", "diagramme/exekution.html"),
+    ("site/zahlungsbefehl-diagramm.md", "diagramme/zahlungsbefehl.html"),
+    ("site/privatkonkurs-diagramm.md", "diagramme/privatkonkurs.html"),
     ("site/saeumnis-diagramm.md", "diagramme/saeumnis.html"),
     ("site/finanzamt-diagramm.md", "diagramme/finanzamt.html"),
     ("site/hoechstgericht-diagramm.md", "diagramme/hoechstgericht.html"),
@@ -1952,9 +1960,11 @@ def sortier_schluessel(titel: str) -> tuple:
 # deren Seite. Die Gruppen sind dieselben wie bei den Fällen.
 FRAGEN_ZU_DATEI = {"Wohnungseigentum": "Wohnungseigentum", "Mietrecht": "Miete"}
 FRAGEN_GRUPPE = {
+    "AntiSlapp": 7,  # AustrianLawLean/Fragen/AntiSlapp.lean (§§ 62a, 73c, 408, 422, 423 ZPO, Art 4 ASRUN)
     "StiftungUmwelthaftung": 4,  # AustrianLawLean/Fragen/StiftungUmwelthaftung.lean (BUHG §§ 2 bis 18, BStFG §§ 8 bis 27)
     "VerfahrenSozialversicherung": 2,  # AustrianLawLean/Fragen/VerfahrenSozialversicherung.lean (ASVG §§ 361 bis 416)
     "KassenGremienAufsicht": 2,  # AustrianLawLean/Fragen/KassenGremienAufsicht.lean (ASVG §§ 418 bis 459i)
+    "Krankenkasse": 2,  # AustrianLawLean/Fragen/Krankenkasse.lean (ASVG §§ 23 bis 31d)
     "PensionImHeimUndRegress": 2,  # AustrianLawLean/Fragen/PensionImHeimUndRegress.lean (ASVG §§ 105, 324, 332 bis 336)
     "Landesabgaben": 5,  # AustrianLawLean/Fragen/Landesabgaben.lean (Oö. und Tir. AbgG, Triestingtal-Verband)
     "AusgleichszulageSelbstversicherung": 2,  # AustrianLawLean/Fragen/AusgleichszulageSelbstversicherung.lean (ASVG §§ 18b, 19a, 31c, 292, 293, 367)
