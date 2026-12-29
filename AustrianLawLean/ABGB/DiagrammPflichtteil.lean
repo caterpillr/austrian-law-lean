@@ -11,7 +11,7 @@ Stand 29. Dezember 2026.
 
 Fassung: RIS, geltende Fassung vom 29. Dezember 2026, CC BY 4.0, ABGB (`10001622`): § 757 (`NOR40172970`), § 758 (`NOR40193076`), § 759 (`NOR40172972`), § 760 (`NOR40172973`),
 § 765 (`NOR40172978`), § 770 (`NOR40172983`), § 773 (`NOR40172986`), § 774 (`NOR40172988`), § 776 (`NOR40172990`), § 782 (`NOR40172996`), § 783 (`NOR40172997`), § 784 (`NOR40172998`),
-§ 789 (`NOR40173003`), § 792 (`NOR40173006`), § 1487a (`NOR40173068`), § 1503 (`NOR40279769`).
+§ 746 (`NOR40173042`), § 789 (`NOR40173003`), § 792 (`NOR40173006`), § 1487a (`NOR40173068`), § 1503 (`NOR40279769`).
 
 OGH: 2 Ob 117/21a (Volltext gelesen): Die kurze Frist beginnt mit Kenntnis der anspruchsbegründenden Tatsachen, beim Pflichtteil frühestens ein Jahr nach dem Tod (RS0133859).
 RS0133335, RS0133712, RS0133711, RS0135236 (Schenkungen, Vermögensopfer).
@@ -67,7 +67,7 @@ inductive Anordnung where
 structure Lage where
   /-- Gestorben nach dem 31. Dezember 2016? -/
   nachReform : Wertung
-  /-- Nachkomme, Ehegatte oder eingetragene Partnerin oder Partner? -/
+  /-- Nachkomme, oder beim Tod Ehegatte oder eingetragene Partnerin oder Partner mit gesetzlichem Erbrecht (§§ 746, 758)? -/
   berechtigt : Wertung
   /-- Enkel oder Urenkel, dessen verbindender Elternteil lebt und nicht ausgeschlossen ist? -/
   elternteilVor : Wertung
@@ -122,10 +122,10 @@ inductive Blatt where
 
 def werBaum : Baum Lage Blatt :=
   nurJa "p-datum" "Ist die verstorbene\nPerson nach dem 31.\nDezember 2016 gestorben?" Lage.nachReform "NOR40279769" (linkHausrat `neuesErbrecht)
-    (.fragen3 "p-wer" "Sind Sie Kind, Enkel,\nUrenkel, Ehefrau,\nEhemann oder eingetragen\nverpartnert gewesen?" Lage.berechtigt "NOR40172970" (linkErb `istAbstraktPflichtteilsberechtigt)
-      (nurJa "p-enkel" "Sind Sie Enkel oder\nUrenkel, und lebt noch\nder Elternteil, über den\nSie verwandt sind, ohne\nenterbt oder\nausgeschlossen zu sein?" Lage.elternteilVor "NOR40193076" (linkErb `pflichtteilStamm)
+    (.fragen3 "p-wer" "Sind Sie Kind, Enkel\noder Urenkel, oder waren\nSie beim Tod verheiratet\noder verpartnert (ohne\nScheidungsverfahren mit\nfertiger Aufteilungs-\nvereinbarung)?" Lage.berechtigt "NOR40172970" (linkErb `istAbstraktPflichtteilsberechtigt)
+      (nurJa "p-enkel" "Sind Sie Enkel oder\nUrenkel, und hat beim\nTod der Elternteil, über\nden Sie verwandt sind,\nnoch gelebt, ohne\nenterbt oder\nausgeschlossen zu sein?" Lage.elternteilVor "NOR40193076" (linkErb `pflichtteilStamm)
         (.blatt .elternteil)
-        (nurJa "p-verz" "Haben Sie oder ein\nVorfahr auf Erbe oder\nPflichtteil verzichtet\n(Notariatsakt), oder\nhaben Sie die Erbschaft\nausgeschlagen?" Lage.verzichtet "NOR40172973" (linkErb `pflichtteilStamm)
+        (nurJa "p-verz" "Haben Sie oder ein\nVorfahr auf Erbe oder\nPflichtteil verzichtet\n(beim Notar oder vor\nGericht), oder haben Sie\ndie Erbschaft\nausgeschlagen?" Lage.verzichtet "NOR40172973" (linkErb `pflichtteilStamm)
           (.blatt .verzicht)
           (nurJa "p-enterbt" "Wurden Sie enterbt oder\nwurde Ihr Pflichtteil im\nTestament auf die Hälfte\ngesetzt?" Lage.enterbt "NOR40172983" (linkEnterb `pruefeEnterbung)
             (.blatt .weiterEnterbt) (.blatt .anspruch))))
@@ -133,7 +133,7 @@ def werBaum : Baum Lage Blatt :=
     (.blatt .alt)
 
 def enterbtBaum : Baum Lage Blatt :=
-  nurJa "e-wid" "Wurde die Enterbung\nspäter zurückgenommen\n(neues Testament, neue\nZuwendung an Sie)?" Lage.widerrufen "NOR40172986" (linkEnterb `pruefeEnterbung)
+  nurJa "e-wid" "Wurde die Enterbung\nspäter widerrufen:\nausdrücklich, durch\nWiderruf dieses\nTestaments oder indem\nein späteres Testament\nIhnen etwas zuwendet?" Lage.widerrufen "NOR40172986" (linkEnterb `pruefeEnterbung)
     (.blatt .widerrufen)
     (.frage { id := "e-art", text := "Was steht im\nTestament?", zahl := 3,
               antwort := fun i => if i = 0 then "ganz\nenterbt" else if i = 1 then "nur halber\nPflichtteil" else "weiß\nnicht",
@@ -158,7 +158,7 @@ def schenkBaum : Baum Lage Blatt :=
     (.blatt .ausnahme)
     (.fragen3 "g-beide" "War die beschenkte\nPerson beim Schenken und\nbeim Tod Kind, Enkel\noder Ehe- oder\nPartnerperson?" Lage.beideBerechtigt "NOR40172997" (linkSchenk `pruefeHinzurechnungPflichtteil)
       (.blatt .zaehltImmer)
-      (sicherNein "g-damals" "Waren Sie zum Zeitpunkt\ndes Geschenks schon\nanspruchsberechtigt (als\nKind: die Person hatte\nschon ein Kind; als Ehe-\noder Partnerperson:\nschon verheiratet)?" Lage.damals "NOR40172996" (linkSchenk `pruefeHinzurechnungPflichtteil)
+      (sicherNein "g-damals" "Hatte die Person beim\nSchenken schon ein Kind\n(für Ehe- und Partner-\npersonen: waren Sie\nschon verheiratet oder\nverpartnert)?" Lage.damals "NOR40172996" (linkSchenk `pruefeHinzurechnungPflichtteil)
         (.blatt .nichtDamals)
         (.fragen3 "g-zwei" "Ging das Geschenk sicher\nmehr als zwei Jahre vor\ndem Tod endgültig über,\nohne Recht auf\nRückholung?" Lage.ueberZwei "NOR40172996" (linkSchenk `VermoegensopferLage)
           (.blatt .zuAlt) (.blatt .zaehlt) (.blatt .schenkOffen)))
@@ -167,22 +167,22 @@ def schenkBaum : Baum Lage Blatt :=
 def bilder : List (Baum Lage Blatt) := [werBaum, enterbtBaum, fristBaum, schenkBaum]
 
 def Blatt.kasten : Blatt → Kasten
-  | .alt => ⟨"alt", "Offen: Für Todesfälle\nbis Ende 2016 gilt das\nalte Recht. Eine Frist\nkann laufen oder\nabgelaufen sein. Gehen\nSie sofort zum Anwalt.", .ende, "NOR40279769", linkHausrat `neuesErbrecht⟩
-  | .keinAnspruch => ⟨"kein", "Eltern, Geschwister und\nLebensgefährten haben\nkeinen Pflichtteil. Ein\nTestament kann Ihnen\ntrotzdem etwas geben.\nHaben Sie gepflegt,\nfragen Sie bald den\nNotar nach dem\nPflegevermächtnis.", .ende, "NOR40172970", linkErb `istAbstraktPflichtteilsberechtigt⟩
+  | .alt => ⟨"alt", "Offen: Für Todesfälle\nbis Ende 2016 gilt das\nalte Recht. Die Frist\nkann längst abgelaufen\nsein, spätestens 30\nJahre nach dem Tod ist\nalles verjährt. Gehen\nSie sofort zum Anwalt.", .ende, "NOR40279769", linkHausrat `neuesErbrecht⟩
+  | .keinAnspruch => ⟨"kein", "Eltern, Geschwister,\nGeschiedene und\nLebensgefährten haben\nkeinen Pflichtteil; auch\nEhepartner nicht, wenn\nbeim Tod das Verfahren\nmit Vereinbarung lief\n(Anwalt fragen). Ein\nTestament kann Ihnen\netwas geben. Gepflegt?\nFragen Sie bald den\nNotar nach dem\nPflegevermächtnis.", .ende, "NOR40172970", linkErb `istAbstraktPflichtteilsberechtigt⟩
   | .klaeren => ⟨"klaeren", "Offen: Das lässt sich\nklären. Fragen Sie den\nNotar oder Anwalt und\nmerken Sie sich die\nFrist (Bild 3).", .ende, "NOR40172970", linkErb `istAbstraktPflichtteilsberechtigt⟩
-  | .elternteil => ⟨"elternteil", "Dann hat Ihr Elternteil\nden Anspruch, nicht Sie.\nHat er verzichtet oder\nausgeschlagen, fragen\nSie den Notar.", .ende, "NOR40193076", linkErb `pflichtteilStamm⟩
+  | .elternteil => ⟨"elternteil", "Dann hat Ihr Elternteil\nden Anspruch, nicht Sie.\nIst er nach dem Tod\ngestorben, haben ihn\nseine Erben. Hat er\nverzichtet oder\nausgeschlagen, fragen\nSie den Notar.", .ende, "NOR40193076", linkErb `pflichtteilStamm⟩
   | .verzicht => ⟨"verzicht", "Offen: Ein Verzicht oder\neine Ausschlagung nimmt\nmeist den Pflichtteil,\noft auch den Nachkommen.\nLassen Sie den Vertrag\nprüfen und merken Sie\nsich die Frist (Bild 3).", .ende, "NOR40193076", linkErb `pflichtteilStamm⟩
   | .weiterEnterbt => ⟨"weiter-enterbt", "Weiter: Bild 2\n(Enterbung und\nMinderung). Die Frist\nläuft trotzdem (Bild 3).", .ende, "NOR40172983", linkEnterb `pruefeEnterbung⟩
-  | .anspruch => ⟨"anspruch", "Sie können Geld\nverlangen: die Hälfte\nIhres gesetzlichen\nErbteils, abzüglich\ndessen, was Sie schon\nbekamen. Zahlbar ab 1\nJahr nach dem Tod. Frist\nsiehe Bild 3, Geschenke\nBild 4. Unterschreiben\nSie keinen Verzicht,\nohne beraten zu sein.", .ende, "NOR40172972", linkErb `basisPflichtteil⟩
-  | .widerrufen => ⟨"widerrufen", "Dann gilt die Enterbung\nnicht mehr. Verlangen\nSie den Pflichtteil;\nFrist siehe Bild 3.", .ende, "NOR40172986", linkEnterb `pruefeEnterbung⟩
-  | .enterbtOffen => ⟨"enterbt-offen", "Offen: Ob der Grund\nreicht, entscheidet das\nGericht. Beweisen muss\nihn, wer zahlen soll.\nVerzeihen allein reicht\nmeist nicht. Lassen Sie\nsich beraten; die Frist\nläuft (Bild 3).", .ende, "NOR40172988", linkEnterb `pruefeEnterbung⟩
+  | .anspruch => ⟨"anspruch", "Sie können Geld\nverlangen: die Hälfte\nIhres gesetzlichen\nErbteils, abzüglich\ndessen, was Sie schon\nbekamen. Zahlbar ab 1\nJahr nach dem Tod; ein\nTestament kann bis 5\nJahre stunden. Frist:\nBild 3, Geschenke: Bild\n4. Unterschreiben Sie\nkeinen Verzicht, ohne\nberaten zu sein.", .ende, "NOR40172972", linkErb `basisPflichtteil⟩
+  | .widerrufen => ⟨"widerrufen", "Dann ist die Enterbung\nwohl widerrufen.\nVerlangen Sie den\nPflichtteil (Frist: Bild\n3). Übergeht Sie ein\nnoch neueres Testament\nwieder, lassen Sie das\nprüfen.", .ende, "NOR40172986", linkEnterb `pruefeEnterbung⟩
+  | .enterbtOffen => ⟨"enterbt-offen", "Offen: Ob der Grund\nreicht, entscheidet das\nGericht. Beweisen muss\nihn, wer zahlen soll.\nVerzeihen zählt nur,\nwenn die Person nicht\nmehr testieren konnte.\nNotwendigen Unterhalt\nbekommen Sie auch so.\nLassen Sie sich beraten;\ndie Frist läuft (Bild\n3).", .ende, "NOR40172988", linkEnterb `pruefeEnterbung⟩
   | .vollFordern => ⟨"voll", "Stimmt das, darf nicht\ngemindert werden.\nVerlangen Sie den vollen\nPflichtteil; die Frist\nläuft (Bild 3).", .ende, "NOR40172990", linkErb `pflichtteilsminderungZulaessig⟩
   | .minderOffen => ⟨"minder-offen", "Offen: Eine Minderung\nauf die Hälfte kann\ngelten. Das prüft das\nGericht im Einzelfall.\nFordern Sie nicht zu\nspät; die Frist läuft\n(Bild 3).", .ende, "NOR40172990", linkErb `pflichtteilsminderungZulaessig⟩
   | .nochNicht => ⟨"noch", "Die drei Jahre sind noch\nnicht um. Sie enden\nfrühestens vier Jahre\nnach dem Tod. Verlangen\nkönnen Sie das Geld ab 1\nJahr nach dem Tod;\nklagen Sie rechtzeitig\nbeim Gericht.", .ende, "NOR40173068", linkFrist `kurzBeginn⟩
   | .bald => ⟨"bald", "Dann läuft die Frist\nwohl noch. Sie endet\ndrei Jahre nach Ihrer\nKenntnis, spätestens 30\nJahre nach dem Tod.\nGehen Sie sofort zum\nAnwalt: Ein Brief genügt\nnicht, es braucht eine\nKlage.", .ende, "NOR40173068", linkFrist `endeKurz⟩
   | .fristOffen => ⟨"frist-offen", "Offen: Die Frist kann\nabgelaufen sein, muss\naber nicht\n(Anerkenntnis, Stundung,\nspäterer Beginn). Gehen\nSie sofort zum Anwalt,\nspätestens 30 Jahre nach\ndem Tod ist alles\nverjährt.", .ende, "NOR40173068", linkFrist `ende⟩
   | .ausnahme => ⟨"ausnahme", "Solche Geschenke zählen\nnicht, wenn nichts\nanderes vereinbart war.\nOb es so war, muss man\nim Streit beweisen.", .ende, "NOR40172998", linkSchenk `SchenkungsAusnahme784⟩
-  | .zaehltImmer => ⟨"immer", "Das Geschenk zählt, egal\nwie alt es ist.\nVerlangen Sie das\nausdrücklich. Bei\nGeschenken an\nPflichtteilsberechtigte\nkönnen das auch Erben\ntun.", .ende, "NOR40172997", linkSchenk `pruefeHinzurechnungPflichtteil⟩
+  | .zaehltImmer => ⟨"immer", "Das Geschenk zählt, egal\nwie alt es ist.\nAusnahme: Für die\nbeschenkte Person selbst\nnicht, wenn ihr die\nAnrechnung erlassen\nwurde (Testament oder\nschriftlich). Bei\nGeschenken an\nPflichtteilsberechtigte\nkönnen auch Erben die\nHinzurechnung verlangen.", .ende, "NOR40172997", linkSchenk `pruefeHinzurechnungPflichtteil⟩
   | .nichtDamals => ⟨"nicht-damals", "Dieses Geschenk zählt\nfür Ihren Pflichtteil\nnicht. Andere Geschenke\nkönnen zählen.", .ende, "NOR40172996", linkSchenk `pruefeHinzurechnungPflichtteil⟩
   | .zuAlt => ⟨"zu-alt", "Dieses Geschenk an eine\nnicht\npflichtteilsberechtigte\nPerson zählt nicht, weil\nes mehr als zwei Jahre\nvor dem Tod war.", .ende, "NOR40172996", linkSchenk `pruefeHinzurechnungPflichtteil⟩
   | .zaehlt => ⟨"zaehlt", "Das Geschenk zählt mit.\nReicht der Nachlass\nnicht, kann man den\nFehlbetrag von der\nbeschenkten Person\nverlangen. Frist siehe\nBild 3.", .ende, "NOR40173003", linkSchenk `pruefeHinzurechnungPflichtteil⟩

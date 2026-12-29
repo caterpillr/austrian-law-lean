@@ -11,21 +11,22 @@ Fünf Bilder: (1) Erklärung abgeben (§§ 799 bis 807 ABGB), (2) Ausschlagen (�
 (5) kleiner oder überschuldeter Nachlass (§§ 153, 154 AußStrG). Stand 29. Dezember 2026.
 
 Fassung: RIS, geltende Fassung vom 29. Dezember 2026, CC BY 4.0. ABGB (`10001622`): § 167 (`NOR40146779`), § 549 (`NOR40172831`), § 760 (`NOR40172973`), § 797 (`NOR40173007`), § 799 (`NOR40173010`),
-§ 801 (`NOR40173012`), § 802 (`NOR40173013`), § 805 (`NOR40173016`), § 806 (`NOR40173017`), § 807 (`NOR40173018`), § 808 (`NOR40173019`), § 810 (`NOR40173021`), § 815 (`NOR40173026`).
-AußStrG (`20003047`): § 153 (`NOR40173153`), § 154 (`NOR40214097`), § 157 (`NOR40204947`), § 159 (`NOR40046787`), § 164 (`NOR40046792`).
+§ 801 (`NOR40173012`), § 802 (`NOR40173013`), § 805 (`NOR40173016`), § 806 (`NOR40173017`), § 807 (`NOR40173018`), § 808 (`NOR40173019`), § 258, § 810 (`NOR40173021`), § 813, § 815 (`NOR40173026`).
+AußStrG (`20003047`): § 153 (`NOR40173153`), § 154 (`NOR40214097`), § 157 (`NOR40204947`), § 158 (`NOR40173157`), § 159 (`NOR40046787`), § 164 (`NOR40046792`).
 
-OGH: RS0125147 (Versäumen der Erklärungsfrist ist keine Präklusion), RS0007926 (Nachholen bis zur Rechtskraft der Einantwortung), RS0005936 (mündliche Ausschlagung nur mit unterschriebenem Protokoll),
-RS0012315 (auch der unbedingt Erklärende haftet erst nach der Einantwortung).
+OGH: RS0125147 (Versäumen der Erklärungsfrist ist keine Präklusion), RS0005936 (mündliche Ausschlagung nur mit unterschriebenem Protokoll),
+RS0012315 (auch der unbedingt Erklärende haftet erst nach der Einantwortung), RS0015489 (bedingt Erklärte, die die Gläubigeraufforderung unterlassen, haften nach § 815).
+Bis wann man die Erklärung nachholen kann, sagt § 164 AußStrG (bis das Gericht an den Einantwortungsbeschluss gebunden ist).
 
 ## Befunde
 
-* **Befund:** Das Bild empfiehlt die unbedingte Erklärung nie ohne ein sicheres Ja zu ‚keine Schulden‘ (`unbedingt_nur_sicher`).
+* **Befund:** Das Bild empfiehlt die unbedingte Erklärung nie ohne ein sicheres Ja zu ‚keine Schulden, Vermächtnisse und Pflichtteile‘ (`unbedingt_nur_sicher`).
 * **Befund:** Eine abgegebene Erklärung kann man nicht zurücknehmen (`gebunden_wie_modell`).
 * **Befund:** Die Überlassung an Zahlungs statt gibt es nur ohne unbedingte Erklärung (`geld_wie_modell`).
 
 ## Spannungen
 
-* **Bedingte Erklärung und Haftung.** Der Schutz der bedingten Erklärung endet, wenn der Erbe die Gläubigeraufforderung unterlässt oder einzelne bevorzugt (§ 815). Die Bilder sagen deshalb, keine Schulden zu bezahlen.
+* **Bedingte Erklärung und Haftung.** Der Schutz der bedingten Erklärung endet, wenn der Erbe die Gläubigeraufforderung unterlässt oder einzelne bevorzugt (§ 815). Die Bilder sagen deshalb, erst die Gläubiger aufrufen zu lassen und bis dahin nicht zu bezahlen.
 
 ## Nicht modelliert
 
@@ -68,7 +69,7 @@ structure Lage where
   willErben : Wertung
   /-- Unter 18 oder gerichtlich vertreten (oder Erklärung für so jemanden)? -/
   schutz : Wertung
-  /-- Sicher keine Schulden? -/
+  /-- Sicher keine Schulden, Vermächtnisse und Pflichtteilsansprüche? -/
   sicherSchuldenfrei : Wertung
   /-- Sicher gar nichts erben wollen? -/
   sicherNichts : Wertung
@@ -116,16 +117,16 @@ def erklaerBaum : Baum Lage Blatt :=
     (.blatt .gebunden)
     (sicherNein "h-will" "Wollen Sie überhaupt\netwas erben?" Lage.willErben "NOR40173016" (linkAntritt `anteilAmEnde)
       (.blatt .zumAusschlagen)
-      (nurJa "h-schutz" "Sind Sie unter 18 oder\nhaben Sie eine\ngerichtliche\nErwachsenenvertretung\n(oder erklären Sie für\nso eine Person)?" Lage.schutz "NOR40146779" (linkAntritt `antrittWirksam)
+      (nurJa "h-schutz" "Sind Sie unter 18 oder\nhaben Sie eine\nErwachsenenvertretung\n(auch gesetzlich oder\ngewählt), oder erklären\nSie für so eine Person?" Lage.schutz "NOR40146779" (linkAntritt `antrittWirksam)
         (.blatt .minderjaehrig)
-        (nurJa "h-schuld" "Wissen Sie sicher, dass\nes gar keine Schulden\nund keine offenen\nForderungen gibt?" Lage.sicherSchuldenfrei "NOR40173012" (linkAntritt `eigenesVermoegen)
+        (nurJa "h-schuld" "Wissen Sie sicher, dass\nes keine Schulden, keine\nVermächtnisse und keine\nPflichtteilsansprüche\ngibt?" Lage.sicherSchuldenfrei "NOR40173012" (linkAntritt `eigenesVermoegen)
           (.blatt .unbedingtRisiko) (.blatt .bedingt))))
     (.blatt .klaeren)
 
 def ausBaum : Baum Lage Blatt :=
   nurJa "a-sicher" "Wollen Sie sicher gar\nnichts erben, auch wenn\nspäter mehr da ist als\ngedacht?" Lage.sicherNichts "NOR40173016" (linkAntritt `anteilAmEnde)
     (sicherNein "a-pfl" "Sind Sie Kind, Enkel\noder Ehe- oder\nPartnerperson und wollen\nSie Ihren Pflichtteil\nbehalten?" Lage.pflichtteil "NOR40172973" (linkAntritt `anteilAmEnde)
-      (nurJa "a-schutz" "Sind Sie unter 18 oder\nhaben Sie eine\ngerichtliche\nErwachsenenvertretung\n(oder erklären Sie für\nso eine Person)?" Lage.schutz "NOR40146779" (linkAntritt `antrittWirksam)
+      (nurJa "a-schutz" "Sind Sie unter 18 oder\nhaben Sie eine\nErwachsenenvertretung\n(auch gesetzlich oder\ngewählt), oder erklären\nSie für so eine Person?" Lage.schutz "NOR40146779" (linkAntritt `antrittWirksam)
         (.blatt .minderAus) (.blatt .soAusschlagen))
       (.blatt .pflichtteilWeg))
     (.blatt .nichtAusschlagen)
@@ -133,7 +134,7 @@ def ausBaum : Baum Lage Blatt :=
 def fristBaum : Baum Lage Blatt :=
   nurJa "r-vers" "Ist die Frist des Notars\nschon abgelaufen?" Lage.versaeumt "NOR40204947" (linkVerf `saeumnis157)
     (.blatt .nachholen)
-    (nurJa "r-auf" "Hat der Notar Sie schon\nschriftlich\naufgefordert, sich zu\nerklären?" Lage.aufgefordert "NOR40204947" (linkVerf `aufforderungWirksam)
+    (nurJa "r-auf" "Hat der Notar Sie schon\naufgefordert, sich zu\nerklären (etwa mit\neinem Brief)?" Lage.aufgefordert "NOR40204947" (linkVerf `aufforderungWirksam)
       (.blatt .antworten) (.blatt .warten))
 
 def vorherBaum : Baum Lage Blatt :=
@@ -151,25 +152,25 @@ def geldBaum : Baum Lage Blatt :=
 def bilder : List (Baum Lage Blatt) := [erklaerBaum, ausBaum, fristBaum, vorherBaum, geldBaum]
 
 def Blatt.kasten : Blatt → Kasten
-  | .gebunden => ⟨"gebunden", "Das lässt sich nicht\nzurücknehmen oder\nändern. Haben Sie\nunbedingt erklärt und\nhat ein Miterbe bedingt\nerklärt, schützt Sie\ndessen Inventar. Fragen\nSie sofort einen Anwalt,\nwenn Schulden\nauftauchen.", .ende, "NOR40173017", linkBindung `aenderung806⟩
+  | .gebunden => ⟨"gebunden", "Das lässt sich nicht\nzurücknehmen; aus\nunbedingt wird nicht\nbedingt. Haben Sie\nunbedingt erklärt und\nhat ein Miterbe bedingt\nerklärt, schützt Sie\ndessen Inventar. Fragen\nSie sofort einen Anwalt,\nwenn Schulden\nauftauchen.", .ende, "NOR40173017", linkBindung `aenderung806⟩
   | .klaeren => ⟨"klaeren", "Offen: Klären Sie das\nzuerst beim Notar.\nUnterschreiben Sie bis\ndahin nichts und nehmen\nSie nichts.", .ende, "NOR40173017", linkBindung `aenderung806⟩
   | .zumAusschlagen => ⟨"zum-aus", "Weiter: Bild 2\n(Ausschlagen). Prüfen\nSie zuerst, ob Sie einen\nPflichtteil verlieren.", .ende, "NOR40173016", linkAntritt `anteilAmEnde⟩
-  | .minderjaehrig => ⟨"minder", "Das Gericht muss\nzustimmen, und bei\nKindern auch der andere\nobsorgeberechtigte\nElternteil. Lassen Sie\nsich vom Notar helfen.\nTreten Sie nicht\nunbedingt an.", .ende, "NOR40146779", linkAntritt `antrittWirksam⟩
-  | .unbedingtRisiko => ⟨"unbedingt", "Unbedingt ist möglich,\naber gefährlich: Sie\nhaften mit Ihrem ganzen\nVermögen, auch für\nSchulden, die erst\nspäter auftauchen.\nSicherer ist bedingt.\nÄndern geht nicht.", .ende, "NOR40173012", linkAntritt `eigenesVermoegen⟩
-  | .bedingt => ⟨"bedingt", "Erklären Sie bedingt,\nalso mit Inventar. Dann\nhaften Sie höchstens mit\ndem, was geerbt wird.\nBezahlen Sie keine\nSchulden, bevor alle\nGläubiger bekannt sind.\nFragen Sie den Notar.", .ende, "NOR40173013", linkAntritt `eigenesVermoegen⟩
+  | .minderjaehrig => ⟨"minder", "Unbedingt antreten\nbraucht das Gericht (bei\nKindern auch den anderen\nobsorgeberechtigten\nElternteil). Bedingt geht\noft ohne, nicht immer\n(etwa bei Firmen).\nLassen Sie sich vom\nNotar helfen. Treten Sie\nnicht unbedingt an.", .ende, "NOR40146779", linkAntritt `antrittWirksam⟩
+  | .unbedingtRisiko => ⟨"unbedingt", "Unbedingt ist möglich,\naber gefährlich: Sie\nhaften mit Ihrem ganzen\nVermögen für alle\nSchulden und\nVermächtnisse, auch\nspätere. Auch Pflicht-\nteile müssen Erben\nzahlen. Sicherer ist\nbedingt. Ändern geht\nnicht.", .ende, "NOR40173012", linkAntritt `eigenesVermoegen⟩
+  | .bedingt => ⟨"bedingt", "Erklären Sie bedingt,\nalso mit Inventar. Dann\nhaften Sie grundsätzlich\nhöchstens mit dem, was\ngeerbt wird. Beantragen\nSie beim Notar, dass das\nGericht die Gläubiger\naufruft, und zahlen Sie\nbis zum Ende der Frist\nnicht. Sonst können Sie\nmit eigenem Vermögen\nhaften.", .ende, "NOR40173013", linkAntritt `eigenesVermoegen⟩
   | .nichtAusschlagen => ⟨"nicht-aus", "Dann schlagen Sie nicht\naus. Haben Sie Sorge vor\nSchulden, erklären Sie\nbedingt (Bild 1).", .ende, "NOR40173016", linkAntritt `anteilAmEnde⟩
   | .pflichtteilWeg => ⟨"pfl-weg", "Nicht ausschlagen: Damit\nverlieren Sie auch den\nPflichtteil, meist auch\nfür Ihre Kinder. Ein\nVorbehalt geht nicht.\nFragen Sie den Anwalt.", .ende, "NOR40173019", linkAntritt `anteilAmEnde⟩
-  | .minderAus => ⟨"minder-aus", "Ausschlagen braucht die\nZustimmung des anderen\nobsorgeberechtigten\nElternteils und des\nGerichts. Fragen Sie den\nNotar.", .ende, "NOR40146779", linkAntritt `anteilAmEnde⟩
-  | .soAusschlagen => ⟨"so-aus", "Schlagen Sie schriftlich\nund unterschrieben beim\nNotar oder Gericht aus.\nNicht widerrufbar. Ihr\nTeil geht an die\nNächsten, oft an Ihre\nKinder, die dann selbst\nerklären müssen.", .ende, "NOR40173016", linkAntritt `anteilAmEnde⟩
-  | .nachholen => ⟨"nachholen", "Holen Sie die Erklärung\nsofort nach, sonst\nwerden Sie übergangen.\nDas geht nur bis kurz\nvor der Einantwortung,\ndanach nur mit Klage.\nGehen Sie zum Anwalt.", .ende, "NOR40046792", linkVerf `saeumnis157⟩
+  | .minderAus => ⟨"minder-aus", "Ausschlagen braucht die\nGenehmigung des\nGerichts, bei Kindern\nauch die Zustimmung des\nanderen\nobsorgeberechtigten\nElternteils. Fragen Sie\nden Notar.", .ende, "NOR40146779", linkAntritt `anteilAmEnde⟩
+  | .soAusschlagen => ⟨"so-aus", "Schlagen Sie beim Notar\noder Gericht aus,\nschriftlich oder zu\nProtokoll,\nunterschrieben. Nicht\nwiderrufbar. Ihr Teil\ngeht an die Nächsten,\noft an Ihre Kinder; sind\ndie minderjährig,\nbraucht deren\nAusschlagung das\nGericht.", .ende, "NOR40173016", linkAntritt `anteilAmEnde⟩
+  | .nachholen => ⟨"nachholen", "Holen Sie die Erklärung\nsofort nach, sonst\nwerden Sie nicht\nbeigezogen. Das geht\nnur, solange das Gericht\nden Einantwortungs-\nbeschluss noch ändern\nkann. Danach nur mit\nKlage (3 Jahre ab\nKenntnis, höchstens 30\nab dem Tod). Anwalt.", .ende, "NOR40046792", linkVerf `saeumnis157⟩
   | .antworten => ⟨"antworten", "Antworten Sie innerhalb\nder gesetzten Frist\n(mindestens vier\nWochen). Reicht sie\nnicht, beantragen Sie\naus wichtigem Grund\nBedenkzeit, insgesamt\nhöchstens ein Jahr.", .ende, "NOR40204947", linkVerf `bedenkzeitZulaessig⟩
-  | .warten => ⟨"warten", "Warten Sie auf die\nAufforderung des Notars.\nNehmen Sie bis dahin\nnichts an sich. Notieren\nSie das Datum, sobald\nSie Post bekommen.", .ende, "NOR40204947", linkVerf `aufforderungWirksam⟩
-  | .verwalten => ⟨"verwalten", "Sie dürfen den Nachlass\nnutzen und verwalten,\nmit anderen Miterben\ngemeinsam. Verkaufen\nbraucht außer im\nüblichen Betrieb das\nGericht.", .ende, "NOR40173021", linkAntritt `erwirbt⟩
+  | .warten => ⟨"warten", "Melden Sie sich jetzt\nbeim Notar, auch wenn\nSie nicht wissen, ob ein\nBrief die Aufforderung\nwar. Unbekannte Erben\nwerden nur öffentlich\naufgerufen (6 Monate);\ndann kann ohne sie\neingeantwortet werden.\nNehmen Sie nichts an\nsich.", .ende, "NOR40204947", linkVerf `aufforderungWirksam⟩
+  | .verwalten => ⟨"verwalten", "Sie dürfen den Nachlass\nnutzen und verwalten,\nmit Miterben gemeinsam.\nAußergewöhnliches\nbraucht, bis alle\nerklärt haben, das\nGericht; solche Verkäufe\nauch danach. Zahlen Sie\nkeine Schulden, bevor\ndie Gläubiger aufgerufen\nwurden.", .ende, "NOR40173021", linkAntritt `erwirbt⟩
   | .nichtsTun => ⟨"nichts", "Nichts an sich nehmen,\nkein Konto räumen, keine\nSchulden zahlen.\nBegräbniskosten sind\nSchulden des Nachlasses:\nSprechen Sie mit dem\nNotar, bevor Sie zahlen.\nSichern dürfen Sie.", .ende, "NOR40173007", linkAntritt `erwirbt⟩
   | .unterbleibt => ⟨"unterbleibt", "Dann unterbleibt das\nVerfahren. Auf Antrag\nermächtigt das Gericht,\ndas Geld zu übernehmen.\nFragen Sie vorher nach\nden Schulden.", .ende, "NOR40173153", linkKlein `ermaechtigung153⟩
   | .ueberlassung => ⟨"ueberlassung", "Beantragen Sie, das\nVermögen den Gläubigern\nzu überlassen. Das\nGericht verteilt es an\nsie. Geben Sie vorher\nkeine unbedingte\nErklärung ab. Fragen Sie\nden Notar.", .ende, "NOR40214097", linkZahl `ueberlassung154⟩
   | .zuSpaet => ⟨"zu-spaet", "Offen: Nach einer\nunbedingten Erklärung\ngeht das nicht mehr.\nGehen Sie zum Anwalt:\nvielleicht eine\nInsolvenz der\nVerlassenschaft.", .ende, "NOR40214097", linkZahl `ueberlassung154⟩
-  | .weiter => ⟨"weiter", "Weiter wie in Bild 1:\nOhne sichere Kenntnis\nder Schulden erklären\nSie bedingt, nie\nunbedingt.", .ende, "NOR40173013", linkAntritt `eigenesVermoegen⟩
+  | .weiter => ⟨"weiter", "Weiter wie in Bild 1:\nOhne sichere Kenntnis\nder Schulden,\nVermächtnisse und\nPflichtteile erklären\nSie bedingt, nie\nunbedingt.", .ende, "NOR40173013", linkAntritt `eigenesVermoegen⟩
 
 def erklaerDiagramm : Diagramm := zeichnen "Bild 1: Wie erkläre ich mich?" Blatt.kasten erklaerBaum
 def ausDiagramm : Diagramm := zeichnen "Bild 2: Ausschlagen" Blatt.kasten ausBaum
@@ -181,7 +182,7 @@ def geldDiagramm : Diagramm := zeichnen "Bild 5: Wenig Geld oder Schulden" Blatt
 
 def leer : Lage := ⟨.offen, .offen, .offen, .offen, .offen, .offen, .offen, .offen, .offen, .offen, .offen, .offen⟩
 
-/-- **Satz:** Die unbedingte Erklärung kommt nur mit sicherem Ja zu ‚keine Schulden‘ vor. -/
+/-- **Satz:** Die unbedingte Erklärung kommt nur mit sicherem Ja zu ‚keine Schulden, Vermächtnisse und Pflichtteile‘ vor. -/
 theorem unbedingt_nur_sicher (l : Lage) (h : auswerten l erklaerBaum = .unbedingtRisiko) : l.sicherSchuldenfrei = .ja := by
   rcases l with ⟨a, b, c, d, _, _, _, _, _, _, _, _⟩
   cases a <;> cases b <;> cases c <;> cases d <;> simp [erklaerBaum, nurJa, sicherNein, Baum.fragen3, auswerten, Frage.dreifach, stelle, drei] at h ⊢

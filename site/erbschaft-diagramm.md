@@ -2,9 +2,9 @@
 
 [← Todesfall und Erbe](erbe-diagramme.md)
 
-Wer erbt, erbt auch die Schulden. Erst die Erklärung beim Notar macht Sie zum Erben, und sie lässt sich nicht zurücknehmen. Grundlage sind die §§ 797 bis 815 ABGB und die §§ 153 bis 164 Außerstreitgesetz. Stand 29. Dezember 2026.
+Wer erbt, erbt auch die Schulden. Beim Notar erklären Sie, ob Sie die Erbschaft annehmen; das lässt sich nicht zurücknehmen. Erbin oder Erbe wird man in der Regel erst durch die Einantwortung des Gerichts. Grundlage sind die §§ 797 bis 815 ABGB und die §§ 153 bis 164 Außerstreitgesetz. Stand 29. Dezember 2026.
 
-**Im Zweifel:** Treten Sie nur bedingt an (mit Inventar) und nehmen Sie vorher nichts an sich.
+**Im Zweifel:** Treten Sie nur bedingt an (mit Inventar), lassen Sie die Gläubiger aufrufen und nehmen Sie vorher nichts an sich.
 
 ## Bild 1: Wie erkläre ich mich?
 
@@ -30,9 +30,9 @@ Wer erbt, erbt auch die Schulden. Erst die Erklärung beim Notar macht Sie zum E
 
 ## Was Sie wissen sollten
 
-* **Bedingt heißt:** Es wird ein Verzeichnis des Vermögens erstellt. Die Kosten trägt die Verlassenschaft. Sie zahlen höchstens so viel, wie geerbt wird.
-* **Unbedingt heißt:** Sie haften für alle Schulden mit Ihrem eigenen Vermögen, auch für unbekannte.
-* **Aber:** Auch bei der bedingten Erklärung kann man mit dem ganzen Vermögen haften, wenn man einzelne Gläubiger bevorzugt. Fragen Sie den Notar, ehe Sie zahlen.
+* **Bedingt heißt:** Es wird ein Verzeichnis des Vermögens erstellt. Die Kosten trägt die Verlassenschaft. Sie haften grundsätzlich höchstens mit dem, was geerbt wird.
+* **Unbedingt heißt:** Sie haften mit Ihrem eigenen Vermögen für alle Schulden und Vermächtnisse, auch für unbekannte. Nach der Einantwortung müssen die Erben auch die Pflichtteile bezahlen (§ 764 ABGB).
+* **Aber:** Auch bei der bedingten Erklärung kann man mit dem ganzen Vermögen haften, wenn man die Gläubiger nicht aufrufen lässt oder einzelne bevorzugt und deshalb jemand leer ausgeht (§ 815 ABGB; OGH RS0015489). Beantragen Sie beim Notar die Gläubigeraufforderung (§ 813) und zahlen Sie bis zum Ende der Frist nicht. Reicht das Geld nicht, bekommen die Gläubiger grundsätzlich alle anteilig etwas.
 * **Mehrere Erben:** Erklärt auch nur einer bedingt, schützt das Inventar alle. Verwaltet wird gemeinsam.
 * **Schulden:** Auch wer unbedingt erklärt hat, haftet erst nach der Einantwortung.
 
@@ -42,4 +42,4 @@ Die Haftung unter Miterben im Einzelnen, das Inventar, die Erbschaftsklage und V
 
 ## Was bewiesen ist
 
-Die unbedingte Erklärung kommt im ersten Bild nur nach einem sicheren Ja zu „keine Schulden" vor. Zum Widerruf, zur Überlassung, zum Unterbleiben und zur versäumten Frist stimmen Beispiele mit den Modellen überein. Die Sätze stehen im Modul [DiagrammErbschaft](AustrianLawLean/ABGB/DiagrammErbschaft.lean). Ob der Text in den Kästen das Gesetz richtig wiedergibt, ist damit nicht bewiesen.
+Die unbedingte Erklärung kommt im ersten Bild nur nach einem sicheren Ja zu „keine Schulden, Vermächtnisse und Pflichtteile" vor. Zum Widerruf, zur Überlassung, zum Unterbleiben und zur versäumten Frist stimmen Beispiele mit den Modellen überein. Die Sätze stehen im Modul [DiagrammErbschaft](AustrianLawLean/ABGB/DiagrammErbschaft.lean). Ob der Text in den Kästen das Gesetz richtig wiedergibt, ist damit nicht bewiesen.

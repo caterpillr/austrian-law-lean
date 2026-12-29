@@ -41,6 +41,11 @@ Was Sie schon bekommen haben (durch Testament, Vermächtnis oder Geschenk), wird
 * **Wer zahlt?** Zuerst die Verlassenschaft, nach der Einantwortung die Erben. Das Testament kann die Zahlung um bis zu fünf Jahre aufschieben, das Gericht in besonderen Fällen auf bis zu zehn Jahre.
 * **Geschenke:** Reicht der Nachlass nicht, kann man den Fehlbetrag von den Beschenkten verlangen. Dafür gilt dieselbe Frist.
 * **Erbunwürdig?** Wer schwer gegen die verstorbene Person gehandelt hat, verliert den Pflichtteil. Dann treten die Kinder an seine Stelle.
+* **Auskunft:** Wer die Hinzurechnung eines Geschenks verlangen darf, kann über dieses Geschenk Auskunft von der Verlassenschaft, den Erben und der beschenkten Person fordern (§ 786 ABGB).
+* **Stiftungen und vorbehaltene Rechte:** Was in eine Privatstiftung geht, zählt als Geschenk (§ 781 Abs 2 ABGB). Ein vorbehaltenes Fruchtgenussrecht hält die Zweijahresfrist nicht auf (OGH [RS0133711](https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Justiz&Dokumentnummer=JJR_20210624_OGH0002_0020OB00119_20V0000_001)). Durfte die verstorbene Person die Stiftung allein in allen Punkten ändern, beginnt die Frist erst mit dem Tod (OGH RS0135236).
+* **Minderung:** Bei Eltern und Kindern verlangt der OGH in der Regel mindestens zwanzig Jahre ohne Naheverhältnis (RS0133874), und es muss bis zum Tod gedauert haben (RS0142811).
+* **Enterbt:** Auch wer enterbt oder erbunwürdig ist, behält den notwendigen Unterhalt (§ 777 ABGB).
+* **Bauernhof oder Forstbetrieb:** Hier gilt eigenes Erbrecht. Lassen Sie den Pflichtteil vom Notar oder Anwalt prüfen.
 * **Pflege:** Wer die verstorbene Person gepflegt hat, kann zusätzlich ein Pflegevermächtnis haben. Fragen Sie den Notar bald.
 
 ## Nicht im Baum
@@ -49,4 +54,4 @@ Die genaue Berechnung in Geld, die Stundung im Einzelfall, die Hemmung der Verj�
 
 ## Was bewiesen ist
 
-Die Beispiele zur Höhe, die Daten zur Frist und das Ergebnis zur Anrechnung von Geschenken (außer für die beschenkte Person selbst) stimmen mit den Modellen überein. Eine Enterbung oder Minderung endet nie mit einem Kasten, der den Anspruch verneint. Die Sätze stehen im Modul [DiagrammPflichtteil](AustrianLawLean/ABGB/DiagrammPflichtteil.lean). Ob der Text in den Kästen das Gesetz richtig wiedergibt, ist damit nicht bewiesen.
+Die Beispiele zur Höhe und die Daten zur Frist stimmen mit den Modellen überein. Beim Geschenk stimmt das Ergebnis mit dem Modell, wenn die Fragen so beantwortet werden, wie das Modell sie meint (außer für die beschenkte Person selbst, die eine erlassene Anrechnung nicht prüft). Ob die Frage im Bild genau das fragt, ist nicht bewiesen. Eine Enterbung oder Minderung endet nie mit einem Kasten, der den Anspruch verneint. Die Sätze stehen im Modul [DiagrammPflichtteil](AustrianLawLean/ABGB/DiagrammPflichtteil.lean). Ob der Text in den Kästen das Gesetz richtig wiedergibt, ist damit nicht bewiesen.

@@ -110,6 +110,7 @@ def beispiele : List (String × Diagramm) :=
     ("erbe-partner", ABGB.DiagrammErbfolge.partnerDiagramm),
     ("erbe-ohne-partner", ABGB.DiagrammErbfolge.ohneDiagramm),
     ("erbe-ferner", ABGB.DiagrammErbfolge.fernDiagramm),
+    ("erbe-eigentum", ABGB.DiagrammErbfolge.eigentumDiagramm),
     ("erbe-wohnung", ABGB.DiagrammErbfolge.wohnDiagramm),
     ("pflichtteil-wer", ABGB.DiagrammPflichtteil.werDiagramm),
     ("pflichtteil-enterbt", ABGB.DiagrammPflichtteil.enterbtDiagramm),
