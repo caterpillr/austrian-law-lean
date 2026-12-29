@@ -372,8 +372,8 @@ def satzZulaessig (beginn : Tag) (q : Qualifikation) (abschlag nachweisAnderes :
   if beginn < inkraftBetraege then none
   else if abschlag then
     if satzCent * 5 < 2900 * 4 then some .nein
-    else if satzCent < 2900 then some .offen
-    else if (rahmen q).1 * 4 ≤ satzCent * 5 ∧ satzCent * 5 ≤ (rahmen q).2 * 4 then some .ja
+    else if (rahmen q).1 * 4 ≤ satzCent * 5 ∧ satzCent * 5 ≤ (rahmen q).2 * 4 then
+      (if satzCent < 2900 then some .offen else some .ja)
     else if nachweisAnderes then some .offen else some .nein
   else if satzCent < 2900 then some .nein
   else if (rahmen q).1 ≤ satzCent ∧ satzCent ≤ (rahmen q).2 then some .ja

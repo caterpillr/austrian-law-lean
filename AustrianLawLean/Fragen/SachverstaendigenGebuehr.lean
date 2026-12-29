@@ -35,17 +35,20 @@ theorem frage_sachverstaendige_vier_wochen :
 
 open AustrianLawLean.GebAG.Sachverstaendige in
 /-- **Frage:** Sie sind in Österreich als Sachverständiger mit Universitätsstudium tätig. Darf das Gericht Ihnen weniger als 29 Euro je Stunde zusprechen?
-    **Antwort:** Das ist offen: Grundsätzlich sind 29 Euro je begonnener Stunde das Mindeste (Werte seit 2024), in Strafsachen und anderen Verfahren mit Tarifbindung werden aber bei Leistungen ohne eigenen Tarif 20 Prozent abgezogen, und ob es dadurch unter 29 Euro gehen darf, sagt das Gesetz nicht (§ 34 Abs 1 und 2 GebAG). -/
+    **Antwort:** Nein, in der Regel nicht. Mit abgeschlossenem Universitätsstudium gilt ein Rahmen, der weit darüber liegt, und
+    29 Euro je begonnener Stunde sind das Mindeste (seit 2024). Nur wenn in Verfahren mit Tarifbindung 20 Prozent abgezogen werden und ein
+    geringeres Einkommen nachgewiesen ist, ist offen, ob das Ergebnis unter 29 Euro liegen darf (§ 34 Abs 1 bis 3 GebAG). -/
 theorem frage_mindestsatz :
     satzZulaessig (tagNr 2026 1 1) .universitaet false true 2899 = some .nein ∧
-    satzZulaessig (tagNr 2026 1 1) .keineQualifizierte true true 2320 = some .offen := by
+    satzZulaessig (tagNr 2026 1 1) .universitaet true false 2899 = some .nein ∧
+    satzZulaessig (tagNr 2026 1 1) .universitaet true true 2899 = some .offen := by
   decide
 
 /-! ## Dolmetscher -/
 
 open AustrianLawLean.GebAG.Dolmetscher in
-/-- **Frage:** Sie sind in Österreich als zertifizierte Dolmetscherin an einem Sonntag auf Anordnung eine Stunde in einer Strafverhandlung. Wie viel bekommen Sie für die Mühewaltung?
-    **Antwort:** Das sind 101 Euro: 40 Euro für die erste und 30 Euro für die zweite halbe Stunde, dazu 25 Prozent ab der zweiten und 30 Prozent für den Sonntag, auf volle Euro gerundet (§ 54 GebAG). -/
+/-- **Frage:** Sie sind in Österreich als zertifizierte Dolmetscherin an einem Sonntag auf Anordnung eine Stunde in einer Strafverhandlung. Bekommen Sie für die Mühewaltung mehr als 100 Euro?
+    **Antwort:** Ja, 101 Euro: 40 Euro für die erste und 30 Euro für die zweite halbe Stunde, dazu 25 Prozent ab der zweiten und 30 Prozent für den Sonntag, auf volle Euro gerundet (§ 54 GebAG). -/
 theorem frage_dolmetsch_sonntag :
     dolmetschGebuehr { beispielStunde with zertifiziert := true, erschwerteZeit := true } = some 10100 := by
   decide
@@ -61,9 +64,9 @@ theorem frage_mindestuebersetzung :
 
 open AustrianLawLean.GebAG.Laienrichter in
 /-- **Frage:** Sie sind in Österreich als Schöffin in einer Verhandlung. Ist Ihre Pauschale für die versäumte Zeit höher als die eines Zeugen?
-    **Antwort:** Ja, um die Hälfte: 30,90 statt 20,60 Euro je begonnener Stunde; wer die Pflichten nicht erfüllt, bekommt aber nichts (§§ 55 und 57 GebAG). -/
+    **Antwort:** Ja, um die Hälfte: 30,90 statt 20,60 Euro je begonnener Stunde; wer die Pflichten nicht erfüllt oder keinen Vermögensnachteil bescheinigt, bekommt dafür aber nichts (§§ 55 und 57 GebAG). -/
 theorem frage_schoeffen :
-    pauschaleJeStunde (tagNr 2026 1 1) = some 3090 ∧ zeitentschaedigung (tagNr 2026 1 1) false false 120 = some 0 := by
+    pauschaleJeStunde (tagNr 2026 1 1) = some 3090 ∧ zeitentschaedigung (tagNr 2026 1 1) false true false 120 = some 0 := by
   decide
 
 end AustrianLawLean.Fragen.SachverstaendigenGebuehr

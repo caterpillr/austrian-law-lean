@@ -40,10 +40,12 @@ Bundesverwaltungsgericht) seit dem 1. 7. 2014; davor `none`. Die Beträge folgen
 
 * **Die Pauschale der Laienrichter ist um die Hälfte höher als die der Zeugen (`pauschale_um_die_haelfte`):** ab 2024 30,90 statt 20,60 Euro je
   begonnene Stunde.
+* **Ohne bescheinigten Vermögensnachteil gibt es nichts für die Zeit** (§ 3 Abs 1 Z 2, § 18 Abs 2 über § 55 Abs 1).
 * **Wer seinen Pflichten nicht nachkommt, bekommt nichts (`pflichtverletzung_nichts`).**
 
 ## Nicht modelliert
 
+* Die Beschwerdefrist zu § 58 und die Fristen des § 52 Abs 3 und 4.
 * Reise- und Aufenthaltskosten (nach den Zeugenbestimmungen, `AustrianLawLean.GebAG.Zeuge`), die Entschädigung des tatsächlich entgangenen
   Verdienstes (§ 18 Abs 1 Z 2 und Abs 2) samt den Beiträgen nach § 55 Abs 2 (bei Lohnentgang gibt `zeitentschaedigung` `none`; **Lesart**,
   dass die Beiträge den Verdienstersatz ergänzen, nicht die Pauschale), die Zuständigkeit für die Bestimmung (§§ 20, 21) und § 64 (Verordnungsermächtigung).
@@ -72,19 +74,22 @@ theorem pauschale_um_die_haelfte :
     pauschaleJeStunde (tagNr 2023 12 31) = some 2130 ∧ pauschaleJeStunde (tagNr 2001 12 31) = none := by decide
 
 /-- **§§ 55 bis 57:** Entschädigung für Zeitversäumnis in Cent: die Pauschale je begonnene Stunde, der Betrag auf volle 10 Cent gerundet. Nichts bei
-    Pflichtverletzung (§ 57). Entgeht einem Arbeitnehmer Lohn oder Gehalt, `none`: Dann ist der Verdienstentgang samt den Beiträgen nach Abs 2
+    Pflichtverletzung (§ 57) und ohne bescheinigten Vermögensnachteil (§ 3 Abs 1 Z 2 und § 18 Abs 2 über § 55 Abs 1). Entgeht einem Arbeitnehmer Lohn oder Gehalt, `none`: Dann ist der Verdienstentgang samt den Beiträgen nach Abs 2
     maßgeblich, den das Modell nicht rechnet. -/
-def zeitentschaedigung (beginn : Tag) (pflichtenErfuellt arbeitnehmerMitLohnentgang : Bool) (minuten : Nat) : Option Nat :=
-  if !pflichtenErfuellt then some 0
+def zeitentschaedigung (beginn : Tag) (pflichtenErfuellt nachteilBescheinigt arbeitnehmerMitLohnentgang : Bool) (minuten : Nat) : Option Nat :=
+  if !pflichtenErfuellt || !nachteilBescheinigt then some 0
   else if arbeitnehmerMitLohnentgang then none
   else (pauschaleJeStunde beginn).map (fun p => Zeuge.runde10 (p * Zeuge.begonneneStunden minuten))
 
 /-- **§ 57:** Pflichtverletzung, keine Gebühr. -/
-theorem pflichtverletzung_nichts (t : Tag) (a : Bool) (m : Nat) : zeitentschaedigung t false a m = some 0 := rfl
+theorem pflichtverletzung_nichts (t : Tag) (b a : Bool) (m : Nat) : zeitentschaedigung t false b a m = some 0 := rfl
 
-example : zeitentschaedigung (tagNr 2026 1 1) true false 90 = some 6180 ∧ zeitentschaedigung (tagNr 2026 1 1) true true 90 = none ∧
-    zeitentschaedigung (tagNr 2026 1 1) true false 0 = some 0 ∧ zeitentschaedigung (tagNr 2006 1 1) true false 120 = some 3630 ∧
-    zeitentschaedigung (tagNr 2001 1 1) true false 60 = none := by decide
+example : zeitentschaedigung (tagNr 2026 1 1) true true false 90 = some 6180 ∧ zeitentschaedigung (tagNr 2026 1 1) true true true 90 = none ∧
+    zeitentschaedigung (tagNr 2026 1 1) true true false 0 = some 0 ∧ zeitentschaedigung (tagNr 2006 1 1) true true false 120 = some 3630 ∧
+    zeitentschaedigung (tagNr 2001 1 1) true true false 60 = none := by decide
+
+/-- Ohne bescheinigten Vermögensnachteil gibt es keine Entschädigung für Zeitversäumnis. -/
+example : zeitentschaedigung (tagNr 2026 1 1) true false false 90 = some 0 := by decide
 
 /-- §§ 55 bis 57 in dieser Fassung seit dem 1. 1. 1995, § 58 seit dem 1. 7. 2014. -/
 def inkraftLaienrichter : Tag := tagNr 1995 1 1

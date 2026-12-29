@@ -221,10 +221,12 @@ def zeilensatzImRahmen (stichtag : Tag) (nachweisAnderes : Bool) (satzCent : Nat
   if stichtag < inkraftFassung then none
   else some (if 150 ≤ satzCent ∧ satzCent ≤ 210 then .ja else if nachweisAnderes then .offen else .nein)
 
-/-- Dasselbe für die begonnene Stunde bei Vernehmung oder Verhandlung: 50 bis 150 Euro. -/
+/-- Dasselbe für die begonnene Stunde bei Vernehmung oder Verhandlung: 50 bis 150 Euro. Unter 23,20 Euro (29 Euro abzüglich 20 Prozent,
+    § 34 Abs 1 und 2 sinngemäß) hilft auch ein Nachweis nicht. -/
 def stundensatzImRahmen (stichtag : Tag) (nachweisAnderes : Bool) (satzCent : Nat) : Option Wertung :=
   if stichtag < inkraftFassung then none
-  else some (if 5000 ≤ satzCent ∧ satzCent ≤ 15000 then .ja else if nachweisAnderes then .offen else .nein)
+  else some (if 5000 ≤ satzCent ∧ satzCent ≤ 15000 then .ja
+    else if nachweisAnderes && decide (2320 ≤ satzCent) then .offen else .nein)
 
 example : zeilensatzImRahmen (tagNr 2026 1 1) false 150 = some .ja ∧ zeilensatzImRahmen (tagNr 2026 1 1) false 210 = some .ja ∧
     zeilensatzImRahmen (tagNr 2026 1 1) false 149 = some .nein ∧ zeilensatzImRahmen (tagNr 2026 1 1) false 211 = some .nein ∧
