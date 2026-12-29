@@ -36,7 +36,7 @@ Keine Entscheidung zu § 17 Wr. IPPC-AnlG 2013 gefunden (Suche nach dem Titel in
 ## Befunde
 
 * Der Höchstbetrag hängt von zwei Tatsachen ab: der Gruppe (Abs 1 oder Abs 2) und dem Wiederholungsfall. Die Höchstbeträge sind 21 000 Euro und
-  35 000 Euro (Abs 1) sowie 7 000 Euro und 10 000 Euro (Abs 2). Jede Geldstrafe in der Obergrenze der Gruppe bleibt unter 35 000 Euro.
+  35 000 Euro (Abs 1) sowie 7 000 Euro und 10 000 Euro (Abs 2). Jede Geldstrafe, die das Modell nennt, ist höchstens 35 000 Euro.
 * Der Gerichtsvorbehalt gilt in beiden Absätzen gleich: Steht fest, dass die Tat eine gerichtlich strafbare Handlung ist, ist sie keine
   Verwaltungsübertretung nach diesem Gesetz (`gerichtlichStrafbar`).
 * Ein Ergebnis „Geldstrafe bis zu …“ setzt voraus, dass der Tatbestand feststeht und der Gerichtsvorbehalt ausscheidet (`wr_geldstrafe_nur_wenn`).
@@ -48,6 +48,7 @@ Keine Entscheidung zu § 17 Wr. IPPC-AnlG 2013 gefunden (Suche nach dem Titel in
   Zeitraum fest.
 * Der Versuch (Abs 3, strafbar): das Modell beantwortet nur vollendete Taten.
 * Die Verfolgungsverjährung, die Zuständigkeit und § 22 VStG.
+* Tilgung von Vorstrafen: der Wiederholungsfall ist eine Eingabe; ob getilgte Strafen zählen, ist nicht geprüft (§ 55 VStG nicht gelesen).
 * Die Vorfassungen des § 17 (vor dem 19. Mai 2022).
 
 Keine Rechtsauskunft. Siehe README.
