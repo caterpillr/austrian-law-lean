@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Fristende
 
 /-!
 # Tiroler Patientenentschädigungsfonds-Gesetz: Aufgabe des Fonds, Schadenstag (§§ 2, 17 Abs 2)
@@ -7,8 +8,10 @@ import AustrianLawLean.Grundlagen.Datum
 Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, geltende Fassung am 29. Dezember 2026 (Gesetzesnummer `20000122`): § 2 (`LTI40053869`, seit 30. Dezember 2025),
-§ 17 (`LTI40041796`, seit 1. Jänner 2019). Die Vorfassung des § 2 (bis 29. Dezember 2025) ist nicht gelesen;
-für Tage davor antwortet jede Funktion `offen`. Quelle: Rechtsinformationssystem des Bundes (RIS) bzw. Landesrecht Tirol,
+§ 17 (`LTI40041796`, seit 1. Jänner 2019), § 3 (`LTI40015488`, seit 12. September 2001),
+§ 9 (`LTI40049866`, seit 1. Jänner 2024), § 14 (`LTI40049867`, seit 1. Jänner 2024). Die Vorfassung des § 2 (bis 29. Dezember 2025, `LTI40015487`) ist gelesen, aber
+nicht modelliert: Sie kannte nur die nicht eindeutig gegebene Haftung, nicht den Fall der seltenen, schwerwiegenden Komplikation.
+Für Tage davor antwortet jede Funktion `offen`. Quelle: Rechtsinformationssystem des Bundes (RIS) bzw. Landesrecht Tirol,
 CC BY 4.0.
 
 **Kein Höchstbetrag und keine Antragsfrist im Gesetz.** Die Höchstleistung und die Voraussetzungen im Einzelnen stehen in den
@@ -20,11 +23,16 @@ Richtlinien der Landesregierung (§ 4). Das Modell kennt deshalb keine Grenze un
 ## Geltungsbeginn
 
 Das Gesetz tritt mit dem Ablauf des Tages der Kundmachung in Kraft (§ 17 Abs 1). Die Fassung des § 2 gilt laut RIS seit 30. Dezember 2025
-(`LTI40053869`; die Vorfassung ist nicht gelesen), die des § 17 seit 1. Jänner 2019 (`LTI40041796`). Davor antworten die Funktionen mit Stichtag
+(`LTI40053869`), die des § 17 seit 1. Jänner 2019 (`LTI40041796`). Davor antworten die Funktionen mit Stichtag
 `offen`. Die Übergangsregel des § 17 Abs 2 (Schäden nach dem 31. Dezember 2000) gilt für alle Fälle; sie steht in `schadenNachStichtag`.
-Gelesen: §§ 2, 17 samt Anmerkungen.
+§ 3 gilt seit dem 12. September 2001, §§ 9 und 14 seit dem 1. Jänner 2024; davor antworten die
+Funktionen mit Stichtag `offen` bzw. `none`. Gelesen: §§ 2, 3, 9, 14, 17 samt Anmerkungen.
 
 Die Funktionen antworten ab dem 30. Dezember 2025 (`fassungStichtag2`) bzw. ab dem 1. Jänner 2019 (`fassungStichtag17`).
+
+**Überweisungs- und Berichtsfristen im Frühjahr 2020.** Das sind Fälligkeiten aus dem materiellen Recht zwischen Trägern, Fonds und
+Landesregierung, keine Fristen in einem Verfahren vor Behörde oder Gericht: Die COVID-19-Regeln zu Verfahrensfristen sind darauf
+nicht angewendet.
 
 ## Rechtsprechung
 
@@ -41,24 +49,24 @@ Suche nach dem Titel ‚Tiroler Patientenentschädigungsfonds-Gesetz‘ im RIS e
 
 * § 1: Errichtung des Fonds, Rechtspersönlichkeit.
 * § 2 Abs 2: kein Rechtsanspruch auf Entschädigungsleistungen (Aussage über die Gewährung, kein Tatbestand).
-* § 3: Mittel des Fonds, monatliche Überweisung der Träger bis Ende des Folgemonats (Abs 2).
+* § 3 Abs 1: Mittel des Fonds.
 * § 4: Entschädigungsrichtlinien der Landesregierung (Voraussetzungen, Höchstausmaß, Verfahren).
 * § 5: Organe, Geschäftsstelle.
 * § 6: Zusammensetzung der Entschädigungskommission (Amtsdauer vier Jahre).
 * § 7: Aufgaben der Kommission (Entscheidung über Gewährung und Rückforderung, Budget).
 * § 8: Aufgaben des Vorsitzes.
-* § 9: Geschäftsgang, Umlaufbeschluss: ohne fristgerechte Stimme gilt das als Ablehnung (Abs 1, 2). Verfahrensregel mit Folge, noch nicht in diesem Paket.
+* § 9 Abs 1 bis 3, 5: Einberufung, Videokonferenz, Beschlussfähigkeit (alle Mitglieder oder Ersatzmitglieder), Geschäftsordnung.
 * § 10: Entschädigungsbeauftragter (Prüfung der Anträge).
 * § 11: Aufgaben des Entschädigungsbeauftragten.
 * § 12: Geheimhaltung.
 * § 13: Mitwirkungspflicht der Träger der Fondskrankenanstalten (Auskünfte, Kopien kostenlos).
-* § 14: Aufsicht der Landesregierung; Rechnungsabschluss sechs Monate nach dem Kalenderjahr (Abs 3).
+* § 14 Abs 1, 2: Aufsicht der Landesregierung, Auskünfte.
 * § 15: Verarbeitung personenbezogener Daten; Aufbewahrung bis 30 Jahre (Abs 3).
 * § 17 Abs 1: Inkrafttreten mit dem Tag der Kundmachung.
 
 -/
 
--- Modultabelle: §§ 2, 17 Abs 2 Tiroler Patientenentschädigungsfonds-Gesetz (Aufgabe, Schadenstag) | `haftung_eindeutig_nicht_erfasst`
+-- Modultabelle: §§ 2, 3 Abs 2, 9 Abs 4, 14 Abs 3, 17 Abs 2 Tiroler Patientenentschädigungsfonds-Gesetz (Aufgabe, Schadenstag, Umlaufbeschluss, Fristen des Fonds) | `schweigen_ist_ablehnung`
 
 namespace AustrianLawLean.TirPatEG.Entschaedigung
 
@@ -74,11 +82,15 @@ def fassungStichtag17 : Datum := ⟨2019, 1, 1⟩
 /-- § 2 Abs 1: Aufgabe des Fonds ist die Entschädigung nach Schäden, die durch die Behandlung in Tiroler Fondskrankenanstalten
 entstanden sind, und bei denen die Haftung des Rechtsträgers a) nicht eindeutig gegeben ist oder b) nicht gegeben ist, wenn es sich
 um eine seltene, schwerwiegende Komplikation handelt und daraus ein erheblicher Schaden resultierte. `fondskrankenanstalt` ist
-eine Tatsache (Verweis auf das Gesundheitsfondsgesetz), die Haftungsfragen sind Wertungen. `nein` bei fehlender Anstalt.
+eine Tatsache (Verweis auf das Gesundheitsfondsgesetz), die Verursachung durch die Behandlung (`durchBehandlung`) und die
+Haftungsfragen sind Wertungen. `nein` bei fehlender Anstalt.
 ‚haftungNichtGegeben‘: die Haftung ist ‚nicht gegeben‘ (Z b). Stelle: § 2 Abs 1. -/
-def voraussetzung (stichtag : Datum) (fondskrankenanstalt : Bool) (haftungUnklar haftungNichtGegeben seltenSchwerErheblich : Wertung) : Wertung :=
+def voraussetzung (stichtag : Datum) (fondskrankenanstalt : Bool)
+    (durchBehandlung haftungUnklar haftungNichtGegeben seltenSchwerErheblich : Wertung) : Wertung :=
   if Datum.lt stichtag fassungStichtag2 then .offen
-  else if fondskrankenanstalt then Wertung.oder haftungUnklar (Wertung.und haftungNichtGegeben seltenSchwerErheblich) else .nein
+  else if fondskrankenanstalt then
+    Wertung.und durchBehandlung (Wertung.oder haftungUnklar (Wertung.und haftungNichtGegeben seltenSchwerErheblich))
+  else .nein
 
 /-- § 17 Abs 2: Entschädigungsleistungen dürfen nur für Schäden gewährt werden, die nach dem 31. Dezember 2000 eingetreten sind.
 `ja`: der Schadenstag steht nicht entgegen. `nein`: vor dem 1. Jänner 2001 eingetreten. Vor dem 1. Jänner 2019 `offen`.
@@ -86,6 +98,42 @@ Stelle: § 17 Abs 2. -/
 def schadenNachStichtag (stichtag schaden : Datum) : Wertung :=
   if Datum.lt stichtag fassungStichtag17 then .offen
   else if Datum.lt ⟨2000, 12, 31⟩ schaden then .ja else .nein
+
+/-- Eine Stimme im Umlauf: `zustimmung` die abgegebene Stimme, `abgegeben` der Tag, an dem sie beim Vorsitzenden einlangt. -/
+structure Stimme where
+  /-- Zustimmung zum Antrag. -/
+  zustimmung : Bool
+  /-- Einlangen; `none`: keine Stimme. -/
+  abgegeben : Option Datum
+
+/-- § 9 Abs 4: „Erfolgt keine Stimmabgabe binnen offener Frist, so gilt dies als Ablehnung.“ Die Stimme ist eine Zustimmung nur,
+wenn sie zustimmt und bis zum Fristende `ende` (vom Vorsitzenden gesetzt, ein Tag) einlangt. -/
+def Stimme.zaehltAlsZustimmung (s : Stimme) (ende : Datum) : Bool :=
+  s.zustimmung && (match s.abgegeben with
+    | none => false
+    | some t => Datum.le t ende)
+
+/-- § 9 Abs 3 Satz 2 und Abs 4: Der Umlaufbeschluss ist mit einfacher Mehrheit angenommen; Schweigen gilt als Ablehnung, eine
+Enthaltung gibt es nicht (Lesart: Mehrheit aller Mitglieder, denen der Antrag zugeleitet wurde). `none`: keine Mitglieder, ein
+Fall vor dem 1. Jänner 2024. -/
+def umlaufAngenommen (stichtag ende : Datum) (stimmen : List Stimme) : Option Bool :=
+  if Datum.lt stichtag ⟨2024, 1, 1⟩ || stimmen.isEmpty then none
+  else some (stimmen.length < 2 * (stimmen.filter (·.zaehltAlsZustimmung ende)).length)
+
+/-- § 3 Abs 2: Die in einem Monat (`jahr`, `monat`) eingehobenen Beträge sind „bis spätestens zum Ende des jeweiligen
+Folgemonats“ zu überweisen. `ja` bis dahin, `nein` nach dem verschobenen Tag, dazwischen `offen`. Unmöglicher Monat oder ein Tag
+vor der Fassung vom 12. September 2001: `offen`. -/
+def ueberweisungRechtzeitig (stichtag : Datum) (jahr monat : Nat) (ueberwiesen : Datum) : Wertung :=
+  if Datum.lt stichtag ⟨2001, 9, 12⟩ || jahr < 2000 || monat < 1 || 12 < monat then .offen
+  else
+    let ende := Datum.ofTag ((Datum.plusMonate ⟨jahr, monat, 1⟩ 2).toTag - 1)
+    Fristende.rechtzeitigMitOderOhneVerschiebung ende ueberwiesen
+
+/-- § 14 Abs 3: Rechnungsabschluss und Tätigkeitsbericht über das Jahr `jahr` sind „spätestens sechs Monate nach dem Ablauf eines
+Kalenderjahres“ zu übermitteln, also bis 30. Juni des Folgejahres (Lesart). Vor dem 1. Jänner 2024 `offen`. -/
+def berichtRechtzeitig (stichtag : Datum) (jahr : Nat) (uebermittelt : Datum) : Wertung :=
+  if Datum.lt stichtag ⟨2024, 1, 1⟩ then .offen
+  else Fristende.rechtzeitigMitOderOhneVerschiebung ⟨jahr + 1, 6, 30⟩ uebermittelt
 
 /-! ## Beispiele und Sätze -/
 
@@ -97,21 +145,52 @@ example : schadenNachStichtag ⟨2026, 1, 1⟩ ⟨2001, 1, 1⟩ = .ja := by deci
 /-- Vor dem Stichtag des § 17 nichts entschieden. -/
 example : schadenNachStichtag ⟨2018, 12, 31⟩ ⟨2001, 1, 1⟩ = .offen := by decide +kernel
 
-/-- Die Voraussetzung: ohne Fondskrankenanstalt `nein`, mit ihr hängt es an der Haftung. -/
-example : voraussetzung ⟨2026, 1, 1⟩ false .ja .ja .ja = .nein := by decide +kernel
-
-example : voraussetzung ⟨2026, 1, 1⟩ true .offen .offen .nein = .offen := by decide +kernel
-
-example : voraussetzung ⟨2026, 1, 1⟩ true .nein .nein .nein = .nein := by decide +kernel
+/-- Die Voraussetzung: ohne Fondskrankenanstalt `nein`, mit ihr hängt es an Verursachung und Haftung. -/
+example : voraussetzung ⟨2026, 1, 1⟩ false .ja .ja .ja .ja = .nein
+    ∧ voraussetzung ⟨2026, 1, 1⟩ true .ja .offen .offen .nein = .offen
+    ∧ voraussetzung ⟨2026, 1, 1⟩ true .nein .ja .ja .ja = .nein
+    ∧ voraussetzung ⟨2026, 1, 1⟩ true .ja .nein .nein .nein = .nein
+    ∧ voraussetzung ⟨2026, 1, 1⟩ true .ja .nein .ja .ja = .ja := by decide +kernel
 
 /-- Ein Schadensfall vor der Fassung des § 2 (vor dem 30. Dezember 2025) bleibt offen, auch bei `ja`. -/
-example : voraussetzung ⟨2025, 12, 29⟩ true .ja .ja .nein = .offen := by decide +kernel
+example : voraussetzung ⟨2025, 12, 29⟩ true .ja .ja .ja .nein = .offen := by decide +kernel
 
-/-- Satz: Ist die Anstalt eine Fondskrankenanstalt, aber die Haftung eindeutig gegeben und keine seltene Komplikation, ist der
-Fall nicht erfasst. -/
-theorem haftung_eindeutig_nicht_erfasst (s : Datum) (hs : Datum.lt s fassungStichtag2 = false) :
-    voraussetzung s true .nein .nein .nein = .nein := by
+/-- Ausgewiesen: Ist die Haftung eindeutig gegeben und keine seltene Komplikation, ist der Fall nicht erfasst. -/
+theorem haftung_eindeutig_nicht_erfasst (s : Datum) (d : Wertung) (hs : Datum.lt s fassungStichtag2 = false) :
+    voraussetzung s true d .nein .nein .nein = .nein := by
   unfold voraussetzung
-  simp [hs, Wertung.oder, Wertung.und]
+  cases d <;> simp [hs, Wertung.oder, Wertung.und]
+
+example : voraussetzung ⟨2026, 1, 1⟩ true .offen .nein .nein .nein = .nein :=
+  haftung_eindeutig_nicht_erfasst _ _ (by decide +kernel)
+
+/-- Gibt niemand rechtzeitig eine Stimme ab, ist der Antrag nicht angenommen, gleich wie die verspäteten Stimmen lauten. -/
+theorem schweigen_ist_ablehnung (s ende : Datum) (stimmen : List Stimme)
+    (h : ∀ st ∈ stimmen, st.zaehltAlsZustimmung ende = false) :
+    umlaufAngenommen s ende stimmen ≠ some true := by
+  unfold umlaufAngenommen
+  have : stimmen.filter (·.zaehltAlsZustimmung ende) = [] := by
+    rw [List.filter_eq_nil_iff]
+    intro st hst
+    simp [h st hst]
+  split <;> simp [this]
+
+/-- Zwei rechtzeitige Zustimmungen von drei nehmen an; eine verspätete dritte Zustimmung zählt nicht. -/
+example : umlaufAngenommen ⟨2026, 3, 1⟩ ⟨2026, 3, 10⟩
+      [⟨true, some ⟨2026, 3, 9⟩⟩, ⟨true, some ⟨2026, 3, 10⟩⟩, ⟨false, none⟩] = some true
+    ∧ umlaufAngenommen ⟨2026, 3, 1⟩ ⟨2026, 3, 10⟩
+      [⟨true, some ⟨2026, 3, 9⟩⟩, ⟨true, some ⟨2026, 3, 11⟩⟩, ⟨false, none⟩] = some false
+    ∧ umlaufAngenommen ⟨2026, 3, 1⟩ ⟨2026, 3, 10⟩ [⟨true, some ⟨2026, 3, 9⟩⟩, ⟨false, none⟩] = some false
+    ∧ umlaufAngenommen ⟨2026, 3, 1⟩ ⟨2026, 3, 10⟩ [] = none
+    ∧ umlaufAngenommen ⟨2023, 12, 31⟩ ⟨2026, 3, 10⟩ [⟨true, some ⟨2026, 3, 9⟩⟩] = none := by decide +kernel
+
+/-- § 3 Abs 2: Beträge aus Jänner 2026 bis 28. Februar (Samstag). -/
+example : ueberweisungRechtzeitig ⟨2026, 12, 29⟩ 2026 1 ⟨2026, 2, 28⟩ = .ja
+    ∧ ueberweisungRechtzeitig ⟨2026, 12, 29⟩ 2026 1 ⟨2026, 3, 2⟩ = .offen
+    ∧ ueberweisungRechtzeitig ⟨2026, 12, 29⟩ 2026 1 ⟨2026, 3, 3⟩ = .nein := by decide +kernel
+
+/-- § 14 Abs 3: Bericht über 2025 bis 30. Juni 2026. -/
+example : berichtRechtzeitig ⟨2026, 12, 29⟩ 2025 ⟨2026, 6, 30⟩ = .ja
+    ∧ berichtRechtzeitig ⟨2026, 12, 29⟩ 2025 ⟨2026, 7, 1⟩ = .nein := by decide +kernel
 
 end AustrianLawLean.TirPatEG.Entschaedigung

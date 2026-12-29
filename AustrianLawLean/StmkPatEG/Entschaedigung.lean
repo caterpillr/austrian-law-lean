@@ -1,6 +1,6 @@
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Datum
-import AustrianLawLean.Grundlagen.Fristende
+import AustrianLawLean.Grundlagen.GrundverkehrFrist
 
 /-!
 # Steiermärkisches Patientenentschädigungsgesetz: Entschädigung, Höchstbetrag, Antragsfristen (§§ 3, 5 PatEntschG Stmk)
@@ -8,12 +8,13 @@ import AustrianLawLean.Grundlagen.Fristende
 Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, geltende Fassung am 29. Dezember 2026 (Gesetzesnummer `20000022`): § 3 (`LST40020014`, seit 9. Juni 2016), § 5
-(`LST40020016`, seit 9. Juni 2016). Die Vorfassungen (bis 8. Juni 2016) sind nicht gelesen; für Tage
-davor antwortet jede Funktion `offen`. Quelle: Rechtsinformationssystem des Bundes (RIS) bzw. Landesrecht Steiermark, CC BY 4.0.
+(`LST40020016`, seit 9. Juni 2016), § 11 (`LST40022818`, seit 10. Juli 2018). Die Vorfassungen bis 8. Juni 2016 (§ 3 `LST40000188`,
+§ 5 `LST40000190`) sind gelesen, aber nicht modelliert: § 3 Abs 2 nannte 22.000 Euro, § 5 Abs 3 erklärte den Antrag bei anhängigem
+Verfahren für ‚unzulässig‘. Für Tage davor antwortet jede Funktion `offen`. Quelle: Rechtsinformationssystem des Bundes (RIS) bzw. Landesrecht Steiermark, CC BY 4.0.
 
 **Was nicht modelliert ist.** Die Entscheidung über die Höhe nach schadenersatzrechtlichen Grundsätzen (§ 3 Abs 2 Satz 2) und die
-Härtefall-Frage selbst (Satz 3) sind Wertungen, die von außen kommen. Die Rückerstattung nach § 5 Abs 5 bleibt ungeprüft; § 5 Abs 4 wird
-nur als Lesart der Restsumme gerechnet (`abdeckungRestanspruch`). Die Pflicht zur Entscheidung „längstens binnen eines
+Härtefall-Frage selbst (Satz 3) sind Wertungen, die von außen kommen. Die Rückzahlung nach § 5 Abs 5 wird nur der Höhe nach gerechnet
+(`rueckzahlungCent`), § 5 Abs 4 als Lesart der Restsumme (`abdeckungRestanspruch`). Die Pflicht zur Entscheidung „längstens binnen eines
 Jahres“ (§ 5 Abs 6) ist eine Ordnungsvorschrift ohne genannte Folge und deshalb kein Ausschlussgrund. § 4 (Zusammensetzung) und § 6
 (Geschäftsordnung) sind Organisation.
 
@@ -32,10 +33,16 @@ entscheiden, wann ein Schaden bekannt wird.
 und `LST40020016`). § 3 Abs 1 wurde 2012 geändert (§ 14 Abs 2) und ist im Modell mit demselben Stichtag gerechnet; vor dem 9. Juni 2016 steht `offen` (Vorsicht, kein Ausschluss). Übergangsregeln für Schäden gibt das Gesetz nicht; § 13 nennt den 1. Jänner 2001
 als Inkrafttreten. Gelesen: §§ 13, 14 (Novellen) samt Anmerkungen.
 
-**Zählweise der Frist in Zeiten von COVID-19.** Eine Frist, die zwischen 22. März und 30. April 2020 lief, ist `offen`, bis die Hemmung
-gelesen ist (`beruehrtCovidFenster`, `antragAbs1`, `antragAbs2`; Abs 2 nur für die Frist nach der Rechtskraft).
+**Frühjahr 2020 (Lesart).** Ob die Nichteinrechnung vom 22. März bis 30. April 2020 (§ 2 Abs 1 Z 1 COVID-19-VwBG, § 2
+1. COVID-19-JuBG) für diese Anträge gilt, ist offen: Die Kommission entscheidet ohne Rechtsanspruch und ihre Entscheidung ist
+unanfechtbar (§ 3 Abs 3, § 5 Abs 6). Berührt die Frist den Zeitraum, antwortet das Modell bis zum so verlängerten Ende `offen`,
+danach wie ohne das Gesetz (`bisEnde`).
 
 Die Funktionen mit Stichtag antworten ab dem 9. Juni 2016 (`fassungStichtag`), davor `offen`.
+
+**Überweisungs- und Berichtsfristen im Frühjahr 2020.** Das sind Fälligkeiten aus dem materiellen Recht zwischen Trägern, Fonds und
+Landesregierung, keine Fristen in einem Verfahren vor Behörde oder Gericht: Die COVID-19-Regeln zu Verfahrensfristen sind darauf
+nicht angewendet.
 
 ## Rechtsprechung
 
@@ -43,9 +50,10 @@ Suche nach dem Titel ‚Patientenentschädigungsgesetz‘ (Steiermark) im RIS er
 
 ## Befunde
 
-* **Die Frist des Abs 1 und die Nachfrist des Abs 2 sind verschiedene Wege:** Abs 2 öffnet nur, wenn das Urteil die Haftung als
-  nicht oder nicht eindeutig gegeben nennt und die Klage deshalb abgewiesen wurde. Ohne solches Urteil bleibt von Abs 2 nur `nein`
-  für diesen Weg; ob Abs 1 gilt, ändert das nicht (`antragRechtzeitig`).
+* **Die Frist des Abs 1 und die Nachfrist des Abs 2 sind verschiedene Wege:** Abs 2 öffnet nur, wenn das Urteil oder eine
+  gleichartige Entscheidung der Schlichtungsstelle der Ärztekammer die Haftung als nicht oder nicht eindeutig gegeben nennt und
+  die Klage deshalb abgewiesen wurde. Ohne eine solche Entscheidung bleibt von Abs 2 nur `nein` für diesen Weg; ob Abs 1 gilt,
+  ändert das nicht (`antragRechtzeitig`). Ein Ansuchen vor der Rechtskraft steht nicht in diesem Fenster (`abs2_nie_vor_rechtskraft`).
 * **Die Obergrenze von 35 000 Euro ist eine Grenze, kein fester Betrag** (`hoechstbetragSteht`): `ja` heißt nur, dass die Grenze
   der Zuerkennung nicht entgegensteht; darüber nur im Härtefall.
 
@@ -65,14 +73,14 @@ Die Anrechnung nach § 5 Abs 4 ist nur als Lesart der Restsumme gerechnet (`abde
 * § 8: Aufsicht der Landesregierung.
 * § 9: Geheimhaltung.
 * § 10: Datenverarbeitung.
-* § 11: Verpflichtungen der Krankenanstaltenträger (Überweisung der Beiträge, Auskunftspflicht).
+* § 11 Abs 2: Auskunftspflicht der Krankenanstaltenträger.
 * § 11a: Personenbezogene Bezeichnungen.
 * § 13: Inkrafttreten 1. Jänner 2001; Schadenstag steht nicht im Gesetz als Grenze (anders als in Salzburg und Tirol).
 * § 14: Inkrafttreten der Novellen.
 
 -/
 
--- Modultabelle: §§ 3, 5 Steiermärkisches Patientenentschädigungsgesetz (Entschädigung, Höchstbetrag, Fristen, Sperre, Abdeckung) | `hoechstbetrag_grenze`, `abdeckung_null_wenn_voll`
+-- Modultabelle: §§ 3, 5, 11 Abs 1 Steiermärkisches Patientenentschädigungsgesetz (Entschädigung, Höchstbetrag, Fristen, Sperre, Abdeckung, Überweisung) | `abs2_nie_vor_rechtskraft`
 
 namespace AustrianLawLean.StmkPatEG.Entschaedigung
 
@@ -81,11 +89,6 @@ open AustrianLawLean.Grundlagen.Wertung
 
 /-- Die Fassung gilt ab dem 9. Juni 2016 (`LST40020014`, `LST40020016`); davor `offen`. -/
 def fassungStichtag : Datum := ⟨2016, 6, 9⟩
-
-/-- Die Zeit 22. März bis 30. April 2020 (COVID-19-Hemmung, COVID-19-VwBG §§ 1, 2, 6): Ob sie für diese Frist gilt, ist nicht gelesen.
-Berührt eine Frist diesen Zeitraum, antwortet das Modell `offen`. `von`, `bis`: Anfang und Ende der Frist. -/
-def beruehrtCovidFenster (von bis : Datum) : Bool :=
-  Datum.le von ⟨2020, 4, 30⟩ && Datum.le ⟨2020, 3, 22⟩ bis
 
 /-- Träger der Krankenanstalt (§ 3 Abs 1: „öffentlichen oder privaten gemeinnützigen Krankenanstalten“). Tatsache, nicht Wertung. -/
 inductive Traeger where
@@ -100,13 +103,14 @@ def traegerTatbestand (t : Traeger) : Wertung :=
   | .privatAndere => .nein
   | _ => .ja
 
-/-- § 3 Abs 1: Schaden durch Behandlung in einer Krankenanstalt, und entweder die Haftung des Rechtsträgers ist nicht eindeutig
+/-- § 3 Abs 1: Schaden durch die Behandlung (`durchBehandlung`) in einer Krankenanstalt, und entweder die Haftung des Rechtsträgers ist nicht eindeutig
 gegeben (Z 1) oder sie fehlt bei einer seltenen, schwerwiegenden Komplikation mit erheblicher Schädigung (Z 2). `haftungUnklar` und
 `seltenSchwerErheblich` sind Wertungen; `ja` heißt „steht fest“. `ja` heißt hier: der Tatbestand des Abs 1 ist erfüllt.
 ‚haftungNichtGegeben‘ ist die Haftung ‚nicht gegeben‘ (Z 2); die Wertungen stehen als Eingaben. Stelle: § 3 Abs 1. -/
-def voraussetzung (stichtag : Datum) (t : Traeger) (haftungUnklar haftungNichtGegeben seltenSchwerErheblich : Wertung) : Wertung :=
+def voraussetzung (stichtag : Datum) (t : Traeger)
+    (durchBehandlung haftungUnklar haftungNichtGegeben seltenSchwerErheblich : Wertung) : Wertung :=
   if Datum.lt stichtag fassungStichtag then .offen
-  else Wertung.und (traegerTatbestand t)
+  else Wertung.und (Wertung.und (traegerTatbestand t) durchBehandlung)
     (Wertung.oder haftungUnklar (Wertung.und haftungNichtGegeben seltenSchwerErheblich))
 
 /-- § 3 Abs 2 Satz 1: „bis zu 35.000 Euro“, in Cent 3 500 000. -/
@@ -125,34 +129,42 @@ def hoechstbetragSteht (stichtag : Datum) (betragCent : Nat) (haerte : Wertung) 
 Stelle: § 5 Abs 5. -/
 def rueckzahlungCent (erhaltenCent drittleistungCent : Nat) : Nat := min erhaltenCent drittleistungCent
 
-/-- Die Restsumme, die nach § 5 Abs 4 nach Abzug eines Schadenersatzes bleibt (Lesart des Wortes „insoweit“: der Betrag wird
-um den Schadenersatz gemindert; Cent, nicht unter 0). Eine Lesart, kein Befund des Gesetzes über die Höhe.
+/-- Die Restsumme nach § 5 Abs 4. `zuerkanntCent` zählt nur Schadenersatzansprüche, die von den Schlichtungsstellen der
+Ärztekammer, von privaten Versicherungsträgern oder durch rechtskräftiges Urteil des Zivilgerichtes zuerkannt wurden (ein
+Vergleich mit dem Träger steht nicht in der Liste). Lesart des Wortes „insoweit“: der Betrag wird um sie gemindert; Cent, nicht
+unter 0. Eine Lesart, kein Befund des Gesetzes über die Höhe.
 Stelle: § 5 Abs 4. -/
-def abdeckungRestanspruch (zuLeistendCent schadenersatzCent : Nat) : Nat :=
-  zuLeistendCent - schadenersatzCent
+def abdeckungRestanspruch (zuLeistendCent zuerkanntCent : Nat) : Nat :=
+  zuLeistendCent - zuerkanntCent
+
+/-- Ist der Eingang in der Frist vom `beginn` bis zum rechnerischen Ende `ende`? `ja` bis zum Ende, `nein` nach dem verschobenen
+Tag, dazwischen `offen` (Verschiebung nach § 33 Abs 2 AVG oder nicht). Berührt die Frist den 22. März bis 30. April 2020, bleibt
+sie bis zum verlängerten Ende `offen` (Lesart). -/
+def bisEnde (beginn ende eingang : Datum) : Wertung :=
+  GrundverkehrFrist.offenBis (Fristende.rechtzeitigMitOderOhneVerschiebung ende eingang)
+    (GrundverkehrFrist.beruehrt2020 beginn (GrundverkehrFrist.spaetestesEnde ende))
+    (GrundverkehrFrist.endeMitOderOhne (GrundverkehrFrist.verlaengertAntrag beginn ende)) eingang
 
 /-- § 5 Abs 1 Satz 2: „binnen drei Jahren von dem Zeitpunkt an, in welchem der Schaden … bekannt wurde“. Das Ende ist der
-Jahrestag des Kenntnistages (`Datum.plusJahre`). `ja`: das Ansuchen geht bis zum rechnerischen Ende ein; `nein`: nach dem Ende,
-das auch ein Verschiebungsrahmen nicht mehr deckt; dazwischen `offen` (Verschiebung nach § 33 Abs 2 AVG oder nicht, offene Lesart).
+Jahrestag des Kenntnistages (`Datum.plusJahre`).
 Stelle: § 5 Abs 1. -/
 def antragAbs1 (stichtag kenntnis eingang : Datum) : Wertung :=
   if Datum.lt stichtag fassungStichtag then .offen
-  else if beruehrtCovidFenster kenntnis (kenntnis.plusJahre 3) then
-    (if Datum.le eingang (kenntnis.plusJahre 3) then .ja else .offen)
-  else Fristende.rechtzeitigMitOderOhneVerschiebung (kenntnis.plusJahre 3) eingang
+  else bisEnde kenntnis (kenntnis.plusJahre 3) eingang
 
-/-- § 5 Abs 2: Nach Ablauf der Frist des Abs 1 ist ein Ansuchen innerhalb von sechs Monaten nach der Rechtskraft eines Urteils (`urteilRechtskraft`; gleichartige Entscheidungen der Schlichtungsstellen zählen nach Abs 2 Satz 2 ebenso)
-möglich, das die Klage abweist, weil die Haftung für einen Behandlungsschaden nicht oder nicht eindeutig gegeben ist
-(`abweisungWegenHaftung`). Ohne Urteil (`urteilRechtskraft = none`) ist dieser Weg zu: `nein` nur für diesen Weg, nicht für Abs 1.
+/-- § 5 Abs 2: Nach Ablauf der Frist des Abs 1 ist ein Ansuchen innerhalb von sechs Monaten nach rechtskräftig abgeschlossenem
+Zivilgerichtsverfahren möglich (`rechtskraft`, auch gleichartige Entscheidungen der Schlichtungsstellen), wenn die Klage
+abgewiesen wurde, weil die Haftung für einen Behandlungsschaden nicht oder nicht eindeutig gegeben ist
+(`abweisungWegenHaftung`). Ohne Entscheidung (`none`) ist dieser Weg zu: `nein` nur für diesen Weg, nicht für Abs 1. Ein
+Ansuchen am Tag der Rechtskraft oder davor ist `offen`: Dieser Weg nennt nur die Zeit nach dem Abschluss.
 Stelle: § 5 Abs 2. -/
-def antragAbs2 (stichtag : Datum) (urteilRechtskraft : Option Datum) (eingang : Datum) (abweisungWegenHaftung : Wertung) : Wertung :=
+def antragAbs2 (stichtag : Datum) (rechtskraft : Option Datum) (eingang : Datum) (abweisungWegenHaftung : Wertung) : Wertung :=
   if Datum.lt stichtag fassungStichtag then .offen
-  else match urteilRechtskraft with
+  else match rechtskraft with
     | none => .nein
     | some rk =>
-      if beruehrtCovidFenster rk (rk.plusMonate 6) then
-        Wertung.und abweisungWegenHaftung (if Datum.le eingang (rk.plusMonate 6) then .ja else .offen)
-      else Wertung.und abweisungWegenHaftung (Fristende.rechtzeitigMitOderOhneVerschiebung (rk.plusMonate 6) eingang)
+      Wertung.und abweisungWegenHaftung
+        (if Datum.le eingang rk then .offen else bisEnde rk (rk.plusMonate 6) eingang)
 
 /-- Das Ansuchen ist rechtzeitig nach Abs 1 oder nach Abs 2 (`oder`). -/
 def antragRechtzeitig (stichtag kenntnis : Datum) (urteilRechtskraft : Option Datum) (eingang : Datum)
@@ -165,6 +177,15 @@ Stelle: § 5 Abs 3. -/
 def behandlungJetzt (stichtag : Datum) (anhaengig : Bool) : Wertung :=
   if Datum.lt stichtag fassungStichtag then .offen
   else if anhaengig then .nein else .ja
+
+/-- § 11 Abs 1: Die in einem Monat (`jahr`, `monat`) eingehobenen Beträge sind „bis spätestens zum Ende des jeweiligen
+Folgemonats“ zu überweisen. `ja` bis dahin, `nein` nach dem verschobenen Tag, dazwischen `offen`. Unmöglicher Monat oder ein Tag
+vor der Fassung vom 10. Juli 2018: `offen`. -/
+def ueberweisungRechtzeitig (stichtag : Datum) (jahr monat : Nat) (ueberwiesen : Datum) : Wertung :=
+  if Datum.lt stichtag ⟨2018, 7, 10⟩ || jahr < 2000 || monat < 1 || 12 < monat then .offen
+  else
+    let ende := Datum.ofTag ((Datum.plusMonate ⟨jahr, monat, 1⟩ 2).toTag - 1)
+    Fristende.rechtzeitigMitOderOhneVerschiebung ende ueberwiesen
 
 /-! ## Beispiele und Sätze -/
 
@@ -180,7 +201,7 @@ example : hoechstbetragSteht ⟨2020, 1, 1⟩ 3500001 .ja = .ja := by decide +ke
 /-- Vor der Fassung vom 9. Juni 2016 ist nichts entschieden. -/
 example : hoechstbetragSteht ⟨2016, 6, 8⟩ 4000000 .nein = .offen := by decide +kernel
 
-/-- Jeder Betrag bis zur Grenze (einschließlich) ist ohne Härtefall zulässig. -/
+/-- Ausgewiesen: Jeder Betrag bis zur Grenze (einschließlich) ist ohne Härtefall zulässig. -/
 theorem hoechstbetrag_grenze (s : Datum) (h : Datum.lt s fassungStichtag = false) (haerte : Wertung) (b : Nat) (hb : b ≤ hoechstbetragCent) :
     hoechstbetragSteht s b haerte = .ja := by
   unfold hoechstbetragSteht
@@ -194,10 +215,13 @@ example : antragAbs1 ⟨2024, 1, 1⟩ ⟨2020, 6, 15⟩ ⟨2023, 6, 16⟩ = .nei
 /-- Ein Ende auf einen Samstag: Kenntnis am 10. Juni 2020 (Mittwoch), Ende am 10. Juni 2023 (Samstag): am Montag 12. Juni 2023 offen. -/
 example : antragAbs1 ⟨2024, 1, 1⟩ ⟨2020, 6, 10⟩ ⟨2023, 6, 12⟩ = .offen := by decide +kernel
 
-/-- COVID-Zeit: Kenntnis am 10. April 2018 lässt die Frist am 10. April 2021 enden, sie lief also in den 22. März bis 30. April 2020 hinein. Ein Antrag bis zum Fristende bleibt `ja`, danach `offen`. -/
-example : antragAbs1 ⟨2026, 12, 29⟩ ⟨2018, 4, 10⟩ ⟨2021, 4, 10⟩ = .ja := by decide +kernel
+/-- Frühjahr 2020: Kenntnis am 10. April 2018, Ende 10. April 2021; bis zum verlängerten Ende im Mai 2021 `offen`, 2026 `nein`. -/
+example : antragAbs1 ⟨2026, 12, 29⟩ ⟨2018, 4, 10⟩ ⟨2021, 4, 9⟩ = .ja
+    ∧ antragAbs1 ⟨2026, 12, 29⟩ ⟨2018, 4, 10⟩ ⟨2021, 5, 10⟩ = .offen
+    ∧ antragAbs1 ⟨2026, 12, 29⟩ ⟨2018, 4, 10⟩ ⟨2026, 12, 29⟩ = .nein := by decide +kernel
 
-example : antragAbs1 ⟨2026, 12, 29⟩ ⟨2018, 4, 10⟩ ⟨2021, 5, 10⟩ = .offen := by decide +kernel
+/-- Kenntnis am 21. März 2017: das Ende 21. März 2020 ist ein Samstag knapp vor dem Zeitraum, der verschobene Montag liegt darin. -/
+example : antragAbs1 ⟨2026, 12, 29⟩ ⟨2017, 3, 21⟩ ⟨2020, 3, 24⟩ = .offen := by decide +kernel
 
 /-- Abs 2 ohne Urteil ist für diesen Weg `nein`, Abs 1 bleibt davon unberührt. -/
 example : antragAbs2 ⟨2024, 1, 1⟩ none ⟨2024, 1, 1⟩ .ja = .nein := by decide +kernel
@@ -211,12 +235,30 @@ example : antragAbs2 ⟨2025, 1, 1⟩ (some ⟨2024, 3, 1⟩) ⟨2024, 9, 3⟩ .
 /-- Ohne Abweisung wegen Haftung kein Weg nach Abs 2, auch innerhalb der Frist. -/
 example : antragAbs2 ⟨2025, 1, 1⟩ (some ⟨2024, 3, 1⟩) ⟨2024, 8, 1⟩ .nein = .nein := by decide +kernel
 
+/-- Ein Ansuchen lange vor der Rechtskraft steht nicht in diesem Fenster. -/
+example : antragAbs2 ⟨2025, 1, 1⟩ (some ⟨2024, 3, 1⟩) ⟨2020, 6, 15⟩ .ja = .offen := by decide +kernel
+
+/-- § 5 Abs 2 sagt für eine Zeit bis zur Rechtskraft nie `ja`. -/
+theorem abs2_nie_vor_rechtskraft (s rk eingang : Datum) (a : Wertung) (h : Datum.le eingang rk = true) :
+    antragAbs2 s (some rk) eingang a ≠ .ja := by
+  unfold antragAbs2
+  cases Datum.lt s fassungStichtag <;> cases a <;> simp [h, Wertung.und]
+
+example : antragAbs2 ⟨2025, 1, 1⟩ (some ⟨2024, 3, 1⟩) ⟨2024, 3, 1⟩ .ja ≠ .ja :=
+  abs2_nie_vor_rechtskraft _ _ _ _ (by decide +kernel)
+
+/-- § 11 Abs 1: Beträge aus Jänner 2026 bis 28. Februar 2026 (Samstag); Montag 2. März offen, 3. März zu spät. -/
+example : ueberweisungRechtzeitig ⟨2026, 12, 29⟩ 2026 1 ⟨2026, 2, 28⟩ = .ja
+    ∧ ueberweisungRechtzeitig ⟨2026, 12, 29⟩ 2026 1 ⟨2026, 3, 2⟩ = .offen
+    ∧ ueberweisungRechtzeitig ⟨2026, 12, 29⟩ 2026 1 ⟨2026, 3, 3⟩ = .nein
+    ∧ ueberweisungRechtzeitig ⟨2026, 12, 29⟩ 2026 13 ⟨2026, 3, 3⟩ = .offen := by decide +kernel
+
 /-- Abs 3: Ein anhängiges Verfahren hindert die Behandlung jetzt, ohne Verfahren ist sie möglich. -/
 example : behandlungJetzt ⟨2025, 1, 1⟩ true = .nein := by decide +kernel
 
 example : behandlungJetzt ⟨2025, 1, 1⟩ false = .ja := by decide +kernel
 
-/-- Ist der Schadenersatz mindestens so hoch wie der zu leistende Betrag, bleibt nichts zu leisten. -/
+/-- Ausgewiesen: Ist der Schadenersatz mindestens so hoch wie der zu leistende Betrag, bleibt nichts zu leisten. -/
 theorem abdeckung_null_wenn_voll (z s : Nat) (h : z ≤ s) : abdeckungRestanspruch z s = 0 := by
   unfold abdeckungRestanspruch
   omega
@@ -226,10 +268,13 @@ example : abdeckungRestanspruch 1000000 400000 = 600000 := by decide +kernel
 example : abdeckungRestanspruch 400000 1000000 = 0 := by decide +kernel
 
 /-- Voraussetzung: privat, nicht gemeinnützig: `nein`, egal welche Wertung. -/
-example : voraussetzung ⟨2020, 1, 1⟩ .privatAndere .ja .ja .ja = .nein := by decide +kernel
+example : voraussetzung ⟨2020, 1, 1⟩ .privatAndere .ja .ja .ja .ja = .nein := by decide +kernel
 
-example : voraussetzung ⟨2020, 1, 1⟩ .oeffentlich .offen .offen .nein = .offen := by decide +kernel
+example : voraussetzung ⟨2020, 1, 1⟩ .oeffentlich .ja .offen .offen .nein = .offen := by decide +kernel
 
-example : voraussetzung ⟨2020, 1, 1⟩ .privatGemeinnuetzig .nein .ja .ja = .ja := by decide +kernel
+example : voraussetzung ⟨2020, 1, 1⟩ .privatGemeinnuetzig .ja .nein .ja .ja = .ja := by decide +kernel
+
+/-- Ein Schaden, der nicht durch die Behandlung entstand, ist nicht erfasst. -/
+example : voraussetzung ⟨2020, 1, 1⟩ .oeffentlich .nein .ja .ja .ja = .nein := by decide +kernel
 
 end AustrianLawLean.StmkPatEG.Entschaedigung
