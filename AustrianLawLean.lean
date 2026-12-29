@@ -2580,6 +2580,7 @@ import AustrianLawLean.Fragen.KassenGremienAufsicht
 import AustrianLawLean.Fragen.Kassenvertrag
 import AustrianLawLean.Fragen.Katastrophenfonds
 import AustrianLawLean.Fragen.Katastrophenhilfe
+import AustrianLawLean.Fragen.KatastrophenhilfeLaender
 import AustrianLawLean.Fragen.KatFGFeuerwehr
 import AustrianLawLean.Fragen.KennzeichenMiete
 import AustrianLawLean.Fragen.Kfzsteuern
@@ -4694,6 +4695,8 @@ import AustrianLawLean.NOeKGG.Anschluss
 import AustrianLawLean.NOeKGG.Besuch
 import AustrianLawLean.NOeKGG.Pflichtjahr
 import AustrianLawLean.NOeKGG.Strafe
+import AustrianLawLean.NOeKHG.Entschaedigung
+import AustrianLawLean.NOeKHG.Strafen
 import AustrianLawLean.NOeLTWO.Wahlrecht
 import AustrianLawLean.NOeLVBG.Arbeitszeit
 import AustrianLawLean.NOeLVBG.Aufnahme
@@ -5694,6 +5697,8 @@ import AustrianLawLean.StmkKBBG.Errichtung
 import AustrianLawLean.StmkKBBG.Gruppen
 import AustrianLawLean.StmkKBBG.Personal
 import AustrianLawLean.StmkKBBG.Tageseltern
+import AustrianLawLean.StmkKSG.Entschaedigung
+import AustrianLawLean.StmkKSG.Strafen
 import AustrianLawLean.StmkLBG.Angehoerige
 import AustrianLawLean.StmkLBG.Anzeige
 import AustrianLawLean.StmkLBG.Friedhof
@@ -7220,6 +7225,8 @@ import AustrianLawLean.WrKGG.Gruppen
 import AustrianLawLean.WrKGG.Personal
 import AustrianLawLean.WrKGG.Raeume
 import AustrianLawLean.WrKGG.Verordnung
+import AustrianLawLean.WrKHG.Entschaedigung
+import AustrianLawLean.WrKHG.Strafen
 import AustrianLawLean.WrLBG.Bestattung
 import AustrianLawLean.WrLBG.Obduktion
 import AustrianLawLean.WrLBG.Totenbeschau
