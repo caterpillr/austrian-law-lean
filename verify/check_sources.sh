@@ -215,6 +215,7 @@ selbsttest test_laendervertraege.py
 #    tools/gesetze_gliederung.py) und die erzeugten Seiten gegen stand.json: Zahlen, jede Norm auf einer Seite, Seitengröße.
 #    Dazu die Gruppen kleiner Gesetze (tools/gesetzesgruppen.py): Regel, höchstens eine Gruppe je Eintrag, Zahlen, Orte der Karte.
 selbsttest test_argv_anlage.py
+selbsttest test_vorpruefung.py
 selbsttest test_gesetze.py
 selbsttest test_gesetzesgruppen.py
 # Zahlen der Seite Pflichtexemplare gegen die Tabelle im Modul.
