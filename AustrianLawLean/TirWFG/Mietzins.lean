@@ -18,7 +18,8 @@ Zitate (wörtlich, Auszüge in „…“):
 * **§ 27 Abs 1 lit c (Auszug):** „wobei jährlich höchstens 6 v. H. des zum Zeitpunkt des Baubeginns geltenden Einheitswertes – bei nach
   dem 31. Dezember 1995 geförderten Vorhaben oder bei nach diesem Zeitpunkt neu vergebenen geförderten Wohnungen jährlich bis zu 4 v. H.,
   bei ab dem 1. Juli 2012 geförderten Vorhaben jährlich bis zu 3 v. H. der jeweils zum Zeitpunkt der jeweiligen Wohnungsvergabe
-  angemessenen Grundkosten pro Quadratmeter Nutzfläche – zugrunde zu legen sind“
+  angemessenen Grundkosten pro Quadratmeter Nutzfläche – zugrunde zu legen sind, im Fall der Einräumung eines Baurechtes aus dem
+  Baurechtszins;“
 * **§ 27 Abs 3 Satz 1 (Auszug):** „können die bisher nach Abs. 1 lit. a oder b geleisteten Beträge weiterhin eingehoben werden, wenn sie
   zur verstärkten Tilgung noch aushaftender Kredite und nach deren Rückzahlung für Verbesserungs- und Erhaltungsarbeiten verwendet werden.“
 * **§ 27 Abs 3 Satz 2:** „Im Falle der Neuvermietung oder des Eintrittes in einen bestehenden Mietvertrag einer geförderten Mietwohnung gilt
@@ -56,8 +57,12 @@ beim VwGH keinen.
 * lit a und lit b sind als jährliche Beträge Eingaben: Das Gesetz nennt Abstattungszeitraum und Zinssatz, nicht die Rechnung der Rate.
 * lit d: Der Betrag kommt aus der Verordnung der Landesregierung und ist Eingabe.
 * Abs 3 Satz 2 steht allgemein („einer geförderten Mietwohnung“) und wird so angewandt, auch außerhalb der Lage des Satzes 1.
-* Für Förderungen nach früheren Gesetzen ordnet § 45 an, welche Absätze gelten (`Altfoerderungen.regelQuelle`): Dort rechnet das Modell
-  lit a bis c nicht.
+* Für Förderungen nach früheren Gesetzen ordnet § 45 an, welche Absätze gelten (`Altfoerderungen.regelQuelle`): Abs 9 wendet § 27
+  Abs 1 lit d und Abs 3, 5, 6 und 7 auf Förderungen nach den Gesetzen 1954, 1968, 1984, Wohnhaussanierung und Landeswohnbaufonds an.
+  Lit a bis c rechnet das Modell dort nicht (`.altesRecht`; lit d gilt trotzdem). Für andere frühere Gesetze antwortet es nur
+  `.altesRecht`.
+* § 27 betrifft Wohnungen, „für deren Errichtung oder Erwerb eine Förderung gewährt wurde“; eine bloße Sanierungsförderung genügt nicht.
+* Bei einem Baurecht tritt der Baurechtszins an die Stelle des Anteils der Grundkosten; die Hundertsätze gelten dafür nicht.
 
 ## Nicht modelliert
 
@@ -142,6 +147,8 @@ structure Lage where
   stichtag : Datum
   /-- § 2 Abs 3. -/
   gefoerdert : Bool
+  /-- § 27 Abs 1: Gefördert wurde die Errichtung oder der Erwerb (nicht nur die Sanierung). -/
+  errichtungOderErwerb : Bool
   /-- § 27 Abs 7: Die Wohnung unterliegt dem Wohnungsgemeinnützigkeitsgesetz. -/
   wgg : Bool
   /-- § 27 Abs 3 Satz 2: Neuvermietung oder Eintritt in den bestehenden Vertrag. -/
@@ -166,6 +173,8 @@ structure Lage where
   neuVergeben : Option Datum
   /-- Basis des lit c in Cent. -/
   basisCent : Nat
+  /-- lit c letzter Halbsatz: Baurechtszins je Jahr, wenn ein Baurecht eingeräumt ist (`none`: kein Baurecht). -/
+  baurechtszinsCent : Option Nat
 
 /-- Der höchstzulässige Hauptmietzins. -/
 inductive Ergebnis where
@@ -173,11 +182,13 @@ inductive Ergebnis where
   | hoechstens (cent : Rat)
   /-- § 27 gilt nicht (Abs 6). -/
   | nichtGefoerdert
+  /-- Abs 1: Für die Wohnung wurde weder Errichtung noch Erwerb gefördert. -/
+  | keinErrichtungsfall
   /-- Abs 7: Abs 1 bis 4 gelten nicht; der Zins richtet sich nach dem Wohnungsgemeinnützigkeitsgesetz. -/
   | wgg
   /-- Abs 3 Satz 2: § 46 MRG. -/
   | mrg46
-  /-- § 45: Für diese alte Förderung rechnet § 27 Abs 1 lit a bis c nicht. -/
+  /-- § 45: Für diese alte Förderung rechnet das Modell § 27 Abs 1 lit a bis c nicht; lit d kann trotzdem gelten (Abs 1 und 9). -/
   | altesRecht
   /-- Zeitraum vor der geltenden Fassung. -/
   | offenAlt
@@ -187,6 +198,9 @@ inductive Ergebnis where
 
 /-- § 27 Abs 1 lit c angewandt: der angesetzte Anteil, höchstens der Höchstbetrag. -/
 def grundkostenAnteil (l : Lage) : Rat :=
+  match l.baurechtszinsCent with
+  | some z => (z : Rat)
+  | none =>
   match grundkostenGrenze l.stichtag l.gefoerdertAm l.neuVergeben with
   | none => 0
   | some g => if (l.grundkostenCent : Rat) ≤ g.hoechstens l.basisCent then (l.grundkostenCent : Rat) else g.hoechstens l.basisCent
@@ -194,14 +208,20 @@ def grundkostenAnteil (l : Lage) : Rat :=
 /-- § 27 Abs 1 lit a: Kreditdienst abzüglich Zuschuss zuzüglich Rückzahlungsraten, in Cent. -/
 def kreditteil (l : Lage) : Int := (l.kreditdienstCent : Int) - l.zuschussCent + l.zuschussRueckzahlungCent
 
-/-- § 27: der höchstzulässige Hauptmietzins je Jahr. Die Ausschlüsse (Abs 6, Abs 7, Altrecht, Neuvermietung) gehen der Rechnung vor.
+/-- § 45 Abs 9 Satz 1: Gelten § 27 Abs 3 und 5 bis 7 für diese Förderung (nach diesem Gesetz oder einem dort genannten früheren)? -/
+def abs3bis7Gelten (g : Option Altfoerderungen.Gesetz) : Bool := (g.map Altfoerderungen.inAbs9).getD true
+
+/-- § 27: der höchstzulässige Hauptmietzins je Jahr. Die Ausschlüsse gehen der Rechnung vor; für frühere Gesetze, die § 45 Abs 9 nicht
+    nennt, entscheidet § 27 nicht.
     @key 20000205/p27/abs1
     @key 20000205/p27/abs3
     @key 20000205/p27/abs6
     @key 20000205/p27/abs7 -/
 def hauptmietzins (l : Lage) : Ergebnis :=
-  if !l.gefoerdert then .nichtGefoerdert
-  else if Datum.lt l.stichtag fassung2012 then .offenAlt
+  if Datum.lt l.stichtag fassung2012 then .offenAlt
+  else if !abs3bis7Gelten l.altesGesetz then .altesRecht
+  else if !l.gefoerdert then .nichtGefoerdert
+  else if !l.errichtungOderErwerb then .keinErrichtungsfall
   else if l.wgg then .wgg
   else if l.neuvermietungOderEintritt then .mrg46
   else if l.altesGesetz.isSome then .altesRecht
@@ -209,13 +229,15 @@ def hauptmietzins (l : Lage) : Ergebnis :=
   else .hoechstens ((kreditteil l : Rat) + l.eigenmittelCent + grundkostenAnteil l + l.ruecklageCent)
 
 /-- Nicht mehr gefördert: § 27 Abs 1 bis 5 gelten nicht, gleich was sonst vorliegt. -/
-theorem nicht_mehr_gefoerdert (l : Lage) (h : l.gefoerdert = false) : hauptmietzins l = .nichtGefoerdert := by
-  simp [hauptmietzins, h]
+theorem nicht_mehr_gefoerdert (l : Lage) (h : l.gefoerdert = false) (h2 : Datum.lt l.stichtag fassung2012 = false)
+    (h3 : abs3bis7Gelten l.altesGesetz = true) : hauptmietzins l = .nichtGefoerdert := by
+  simp [hauptmietzins, h, h2, h3]
 
 /-- Neuvermietung einer geförderten Wohnung außerhalb des WGG: § 46 MRG, nicht die Summe des Abs 1. -/
-theorem neuvermietung_mrg (l : Lage) (h1 : l.gefoerdert = true) (h2 : Datum.lt l.stichtag fassung2012 = false) (h3 : l.wgg = false)
+theorem neuvermietung_mrg (l : Lage) (h0 : abs3bis7Gelten l.altesGesetz = true) (h5 : l.errichtungOderErwerb = true)
+    (h1 : l.gefoerdert = true) (h2 : Datum.lt l.stichtag fassung2012 = false) (h3 : l.wgg = false)
     (h4 : l.neuvermietungOderEintritt = true) : hauptmietzins l = .mrg46 := by
-  simp [hauptmietzins, h1, h2, h3, h4]
+  simp [hauptmietzins, h0, h5, h1, h2, h3, h4]
 
 /-- Ist ein Höchstbetrag genannt, so ist er die Summe der lit a bis d. -/
 theorem hoechstens_ist_summe (l : Lage) (a : Rat) (h : hauptmietzins l = .hoechstens a) :
@@ -249,7 +271,8 @@ def weiterEinheben (foerderkreditOffen sonstigeGetilgtUndEigenmittelAbgestattet 
     @key 20000205/p27/abs4 -/
 def stellplatzNichtUeberOrtsueblich (mietCent ortsueblichCent : Nat) : Bool := decide (mietCent ≤ ortsueblichCent)
 
-/-- § 27 Abs 5: Kann das Land der kostendeckenden Vermietung zustimmen? Befugnis bei gerechtfertigter Abwesenheit, sonst sagt Abs 5 nichts.
+/-- § 27 Abs 5: Liegt die Zustimmung des Landes zur kostendeckenden Vermietung vor, die Abs 5 bei gerechtfertigter Abwesenheit erlaubt
+    („kann“)? Ohne gerechtfertigte Abwesenheit sagt Abs 5 nichts.
     @key 20000205/p27/abs5 -/
 def abwesenheitVermietung (gerechtfertigtAbwesend zustimmung : Bool) : Option Bool :=
   if gerechtfertigtAbwesend then some zustimmung else none
@@ -259,7 +282,7 @@ def abwesenheitVermietung (gerechtfertigtAbwesend zustimmung : Bool) : Option Bo
 /-- Eine gewöhnliche Lage: gefördert 2015, Grundkosten 1 000 000 Cent angemessen (Grenze 3 %: 30 000 Cent). -/
 def musterLage : Lage :=
   { stichtag := ⟨2026, 6, 1⟩, gefoerdert := true, wgg := false, neuvermietungOderEintritt := false, altesGesetz := none,
-    kreditdienstCent := 200000, zuschussCent := 50000, zuschussRueckzahlungCent := 10000, eigenmittelCent := 40000,
+    kreditdienstCent := 200000, zuschussCent := 50000, zuschussRueckzahlungCent := 10000, eigenmittelCent := 40000, errichtungOderErwerb := true, baurechtszinsCent := none,
     grundkostenCent := 45000, ruecklageCent := 20000, gefoerdertAm := ⟨2015, 3, 1⟩, neuVergeben := none, basisCent := 1000000 }
 
 /-- 160 000 (lit a) + 40 000 + 30 000 (gekappt) + 20 000 = 250 000 Cent. -/
@@ -272,6 +295,14 @@ example : hauptmietzins { musterLage with gefoerdert := false } = .nichtGefoerde
     hauptmietzins { musterLage with altesGesetz := some .wfg1968 } = .altesRecht ∧
     hauptmietzins { musterLage with stichtag := ⟨2012, 6, 30⟩ } = .offenAlt ∧
     hauptmietzins { musterLage with zuschussCent := 300000 } = .offen := by decide +kernel
+
+/-- Baurecht: Der Baurechtszins von 45 000 Cent tritt an die Stelle der gekappten Grundkosten. -/
+example : hauptmietzins { musterLage with baurechtszinsCent := some 45000 } = .hoechstens 265000 := by decide +kernel
+
+/-- Alte Förderungen: Für ein Gesetz, das § 45 Abs 9 nicht nennt, entscheidet § 27 auch bei Neuvermietung nicht. -/
+example : hauptmietzins { musterLage with altesGesetz := some .wohnungsverbesserung, neuvermietungOderEintritt := true } = .altesRecht ∧
+    hauptmietzins { musterLage with altesGesetz := some .wfg1968, neuvermietungOderEintritt := true } = .mrg46 ∧
+    hauptmietzins { musterLage with errichtungOderErwerb := false } = .keinErrichtungsfall := by decide +kernel
 
 /-- Die Monotonie am Beispiel: 20 000 gegen 30 000 Cent Rückstellung. -/
 example : (250000 : Rat) ≤ 260000 :=
