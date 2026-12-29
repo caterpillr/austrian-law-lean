@@ -7,15 +7,15 @@ import AustrianLawLean.PatVG.Patientenverfuegung
 # Entscheidungsbaum ‚Jemand kann nicht mehr selbst entscheiden‘
 
 Fünf Bilder: (1) und (2) wer für die Person handeln darf (§§ 245, 260 bis 271 ABGB), (3) ärztliche Behandlung (§§ 252 bis 254, `NOR40193058` bis `NOR40193060`),
-(3) Umzug (§ 257, `NOR40193063`), (5) Patientenverfügung (§§ 3 bis 10 PatVG). Stand 29. Dezember 2026.
+(4) Umzug (§ 250 Abs 2, § 257, `NOR40193056`, `NOR40193063`), (5) Patientenverfügung (§§ 3 bis 10 PatVG). Stand 30. Dezember 2026.
 
 Die Texte der §§ 239 bis 276 ABGB und der §§ 1 bis 12, 18, 18a PatVG wurden am 29. Dezember 2026 im RIS gelesen. § 18a PatVG (`NOR40211871`): Die
 Frist von acht Jahren gilt auch für Verfügungen, die bei Inkrafttreten der PatVG-Novelle 2018 schon errichtet waren.
 
 ## Rechtsprechung
 
-Die Entscheidungen zur Dauer der gerichtlichen Erwachsenenvertretung stehen in `ABGB.Erwachsenenschutz` (RS0143702, RS0143717). Neue Rechtsprechung wurde für die
-Bäume nicht abgefragt.
+Die Entscheidungen zur Dauer der gerichtlichen Erwachsenenvertretung stehen in `ABGB.Erwachsenenschutz` (RS0143702, RS0143717). Für die Bäume wurde keine weitere
+Rechtsprechung abgefragt; die Weichen zum Umzug und zur Ablehnung folgen dem Wortlaut der §§ 250 und 257 ABGB.
 
 ## Befunde
 
@@ -37,7 +37,7 @@ Bäume nicht abgefragt.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 245, 252 bis 254, 257, 260 bis 271 ABGB, §§ 3 bis 10 PatVG (Entscheidungsbaum Vertretung) | `vertretung_art_wie_modell`, `vertretung_behandlung_wie_modell`, `vertretung_wohnort_wie_modell`, `vertretung_verfuegung_wie_modell`, `vertretung_jedes_blatt`
+-- Modultabelle: §§ 245, 250, 252 bis 254, 257, 260 bis 271 ABGB, §§ 3 bis 10 PatVG (Entscheidungsbaum Vertretung) | `vertretung_art_wie_modell`, `vertretung_behandlung_wie_modell`, `vertretung_wohnort_wie_modell`, `vertretung_verfuegung_wie_modell`, `vertretung_jedes_blatt`
 
 set_option autoImplicit false
 
@@ -60,6 +60,7 @@ def nor271 : String := "NOR40193026"
 def nor252 : String := "NOR40193058"
 def nor253 : String := "NOR40193059"
 def nor254 : String := "NOR40193060"
+def nor250 : String := "NOR40193056"
 def nor257 : String := "NOR40193063"
 def norPV4 : String := "NOR40077276"
 def norPV6 : String := "NOR40211861"
@@ -122,7 +123,7 @@ def werBaum : Baum LageW BlattW :=
 def erwBaum : Baum LageW BlattW :=
   .fragen3 "waehlen" "Versteht die Person in Grundzügen,\nwas eine Vollmacht ist, und will sie\njemanden als Vertretung wählen?" LageW.waehlen nor264 linkArt
     (.fragen2 "nahe" "Gibt es eine nahestehende\nPerson, die sie wählen will?" LageW.nahe nor264 linkArt .unklar (.blatt .gewaehlt) (.blatt .keinWahl))
-    (.fragen2 "angeh" "Gibt es Eltern, Großeltern, Kinder,\nEnkel, Geschwister, Nichten,\nNeffen, Ehe- oder eingetragene\nPartner, Partner (3 Jahre im\nHaushalt) oder Genannte?" LageW.angehoerige nor268 linkArt .unklar
+    (.fragen2 "angeh" "Gibt es Eltern, Großeltern,\nerwachsene Kinder oder Enkel,\nGeschwister, Nichten, Neffen,\nEhe- oder eingetragene Partner,\nPartner (3 Jahre im Haushalt)\noder Genannte?" LageW.angehoerige nor268 linkArt .unklar
       (.fragen2 "wider" "Ist ein Widerspruch der Person\nim Verzeichnis eingetragen?" LageW.widerspruch nor268 linkArt .unklar (.blatt .gerichtlich) (.blatt .gesetzlich))
       (.blatt .gerichtlich))
     (.blatt .unklar)
@@ -162,6 +163,7 @@ structure LageB where
 inductive BlattB where
   | selbst
   | unterbleibt
+  | pvUnklar
   | pruefen
   | notfall
   | fehlt
@@ -173,18 +175,19 @@ def behandlungBaum : Baum LageB BlattB :=
   sicherJa "unf" "Steht fest, dass sie\nauch mit Hilfe nicht\nentscheiden kann?" LageB.unfaehig nor252 linkBeh
     (.fragen3 "pv" "Verbietet eine\nverbindliche Patienten-\nverfügung das?" LageB.verfuegung nor253 linkBeh (.blatt .unterbleibt)
       (.fragen2 "not" "Wäre Warten gefährlich\n(Leben, Gesundheit,\nstarke Schmerzen)?" LageB.notfall nor253 linkBeh .pruefen (.blatt .notfall)
-        (.fragen2 "vm" "Gibt es eine Vertretung für\nmedizinische Behandlungen?" LageB.vertreter nor253 linkBeh .pruefen
+        (.fragen3 "vm" "Gibt es eine Vertretung für\nmedizinische Behandlungen?" LageB.vertreter nor253 linkBeh
           (.fragen2 "ab" "Zeigt die Person, dass sie die\nBehandlung nicht will?" LageB.lehntAb nor254 linkBeh .pruefen (.blatt .mitGericht) (.blatt .vertreter))
-          (.blatt .fehlt)))
-      (.blatt .pruefen))
+          (.blatt .fehlt) (.blatt .pruefen)))
+      (.blatt .pvUnklar))
     (.blatt .selbst)
 
 def BlattB.kasten : BlattB → Kasten
-  | .selbst => { id := "b-selbst", text := "Person entscheidet\nselbst.", nor := nor252, url := linkBeh }
+  | .selbst => { id := "b-selbst", text := "Offen: Sie entscheidet\nselbst, solange sie kann.\nDas klärt die Ärztin oder\nder Arzt. Notfall: Ärzte\nhandeln sofort, Verfügung\ntrotzdem zeigen.", nor := nor252, url := linkBeh }
   | .unterbleibt => { id := "b-unt", text := "Behandlung muss\nunterbleiben.", nor := nor253, url := linkBeh }
+  | .pvUnklar => { id := "b-pvu", text := "Offen: Im Spital klären,\nob es eine wirksame\nVerfügung gibt. Mitbringen.\nGefährdet die Suche Leben\noder Gesundheit, wird\ngleich versorgt.", nor := nor253, url := linkBeh }
   | .pruefen => { id := "b-pr", text := "Offen: Im Spital\nklären. Verfügung\nund Vollmacht\nmitbringen.", nor := nor253, url := linkBeh }
   | .notfall => { id := "b-not", text := "Ärzte dürfen sofort\nbehandeln. Dauert\nes länger: Vertretung\noder Gericht.", nor := nor253, url := linkBeh }
-  | .fehlt => { id := "b-fehlt", text := "Offen: Zustimmung\nfehlt. Vertretung beim\nBezirksgericht anregen.", nor := nor253, url := linkBeh }
+  | .fehlt => { id := "b-fehlt", text := "Offen: Zustimmung fehlt.\nAngehörige lassen eine\nVertretung bei Notar,\nAnwalt oder Verein\neintragen, wenn die Person\nnicht widersprochen hat;\nsonst beim Bezirksgericht\nanregen.", nor := nor253, url := linkBeh }
   | .vertreter => { id := "b-vert", text := "Vertretung entscheidet\nnach dem Willen der\nPerson. Verweigert sie\ngegen diesen: Gericht.", nor := nor253, url := linkBeh }
   | .mitGericht => { id := "b-ger", text := "Nur mit Genehmi-\ngung des Gerichts.", nor := nor254, url := linkBeh }
 
@@ -195,6 +198,10 @@ structure LageU where
   unfaehig : Wertung := .offen
   /-- § 257 Abs 2: Vertretung mit diesem Bereich und Umzug zum Wohl nötig? -/
   noetig : Wertung := .offen
+  /-- § 250 Abs 2: Gibt die Person zu erkennen, dass sie den Umzug ablehnt? -/
+  lehntAb : Wertung := .offen
+  /-- § 250 Abs 2: Wäre ihr Wohl sonst erheblich gefährdet? -/
+  gefaehrdet : Wertung := .offen
   /-- § 257 Abs 3, 4: Umzug nur vorübergehend, oder Vorsorgevollmacht und kein dauerhafter Umzug ins Ausland: keine Genehmigung nötig. -/
   voruebergehendOderVollmacht : Wertung := .offen
   /-- Liegt die gerichtliche Genehmigung vor? -/
@@ -209,14 +216,25 @@ inductive BlattU where
   | nachGericht
   | vorlaeufig
   | warten
+  | abgelehnt
   deriving DecidableEq, Repr
+
+/-- Zwei sichtbare Antworten: Nur ein sicheres Nein führt zum ersten Ast, sonst zum zweiten. -/
+def sicherNein {L B : Type} (id text : String) (wert : L → Wertung) (nor url : String) (nein sonst : Baum L B) : Baum L B :=
+  .frage { id, text, zahl := 2, antwort := fun i => if i = 0 then "sicher nein" else "ja oder\nweiß nicht", wert := fun l => if wert l = .nein then 0 else 1, nor, url }
+    fun i => if i = 0 then nein else sonst
+
+/-- Nach § 250 Abs 2: Umzug gegen erkennbaren Willen nur, wenn das Wohl sonst erheblich gefährdet ist; die Genehmigung nach § 257 Abs 3 gilt weiter. -/
+def umzugGenehmigungBaum : Baum LageU BlattU :=
+  sicherJa "kurz" "Nur vorübergehend? Oder\nVorsorgevollmacht und\nnicht ins Ausland?" LageU.voruebergehendOderVollmacht nor257 linkWohnort (.blatt .vertreter)
+    (sicherJa "gen" "Hat das Gericht den Umzug\nschon genehmigt?" LageU.genehmigt nor257 linkWohnort (.blatt .nachGericht)
+      (sicherJa "rueck" "Kann die Person zurück\n(Wohnung bleibt)?" LageU.rueckkehr nor257 linkWohnort (.blatt .vorlaeufig) (.blatt .warten)))
 
 def umzugBaum : Baum LageU BlattU :=
   sicherJa "unf" "Steht fest, dass die Person über\nden Umzug nicht selbst\nentscheiden kann?" LageU.unfaehig nor257 linkWohnort
     (sicherJa "noetig" "Ist die Vertretung dafür\nzuständig und der Umzug\nzum Wohl nötig?" LageU.noetig nor257 linkWohnort
-      (sicherJa "kurz" "Nur vorübergehend? Oder\nVorsorgevollmacht und\nnicht ins Ausland?" LageU.voruebergehendOderVollmacht nor257 linkWohnort (.blatt .vertreter)
-        (sicherJa "gen" "Hat das Gericht den Umzug\nschon genehmigt?" LageU.genehmigt nor257 linkWohnort (.blatt .nachGericht)
-          (sicherJa "rueck" "Kann die Person zurück\n(Wohnung bleibt)?" LageU.rueckkehr nor257 linkWohnort (.blatt .vorlaeufig) (.blatt .warten))))
+      (sicherNein "lehnt" "Zeigt die Person, dass sie\nnicht umziehen will?" LageU.lehntAb nor250 linkWohnort umzugGenehmigungBaum
+        (sicherJa "gef" "Steht fest, dass ihr Wohl sonst\nerheblich gefährdet wäre?" LageU.gefaehrdet nor250 linkWohnort umzugGenehmigungBaum (.blatt .abgelehnt)))
       (.blatt .nicht))
     (.blatt .selbst)
 
@@ -227,6 +245,7 @@ def BlattU.kasten : BlattU → Kasten
   | .nachGericht => { id := "u-ger", text := "Vertretung darf\nentscheiden.", nor := nor257, url := linkWohnort }
   | .vorlaeufig => { id := "u-vorl", text := "Vorläufig möglich.\nGenehmigung beim\nGericht holen.", nor := nor257, url := linkWohnort }
   | .warten => { id := "u-warten", text := "Offen: Erst auf die\nGenehmigung warten.", nor := nor257, url := linkWohnort }
+  | .abgelehnt => { id := "u-nein", text := "Offen: Gegen ihren Willen\ndarf die Vertretung das nicht,\nsolange nicht feststeht, dass ihr\nWohl sonst erheblich gefährdet\nist. Rat: Erwachsenenschutz-\nverein.", nor := nor250, url := linkWohnort }
 
 /-! ## Fünftes Bild: Patientenverfügung -/
 
@@ -257,7 +276,7 @@ inductive BlattPV where
 def verfuegungBaum : Baum LagePV BlattPV :=
   .fragen2 "selbst" "Hat die Person sie selbst und bei\nklarem Verstand errichtet?" LagePV.errichtet norPV4 linkPV .offen
     (.fragen2 "wid" "Hat die Person sie widerrufen\noder gezeigt, dass sie nicht\nmehr gelten soll?" LagePV.widerrufen norPV10 linkPV .offen (.blatt .unwirksam)
-      (.fragen3 "unw" "Unfrei (Zwang, Täuschung),\nstrafbar, oder hat sich die\nMedizin wesentlich geändert?" LagePV.unwirksam norPV10 linkPV (.blatt .unwirksam)
+      (.fragen3 "unw" "Unfrei oder nicht ernst gemeint\n(Irrtum, List, Täuschung, Zwang),\nstrafbar, oder hat sich die\nMedizin wesentlich geändert?" LagePV.unwirksam norPV10 linkPV (.blatt .unwirksam)
         (.fragen2 "inh" "Vom Arzt aufgeklärt und bestätigt,\nBehandlungen klar beschrieben,\nFolgen erkannt?" LagePV.inhalt norPV4 linkPV .offen
           (.fragen2 "form" "Schriftlich mit Datum und belehrt\nvor Notar, Rechtsanwalt, Patienten-\nvertretung oder Schutzverein?" LagePV.form norPV6 linkPV .offen
             (.fragen2 "frist" "Keine 8 Jahre her (oder kürzere\nselbst gewählte Frist), seit\nErrichtung oder Erneuerung?" LagePV.frist norPV7 linkPV .offen (.blatt .verbindlich)
@@ -304,6 +323,7 @@ def BlattB.zustimmung : BlattB → Option Zustimmung
   | .fehlt => some .zustimmungFehlt
   | .vertreter => some .vertreter
   | .mitGericht => some .vertreterMitGericht
+  | .pvUnklar => none
   | .pruefen => none
 
 /-- **Satz:** Bei festgestellten Antworten liefert Bild 3 die Zustimmung nach `Behandlung.zustimmung`. -/
@@ -317,13 +337,14 @@ def BlattU.wohnort : BlattU → Option WohnortErg
   | .vertreter => some .vertreter
   | .nachGericht => some .vertreterNachGerichtsgenehmigung
   | .vorlaeufig => some .vorlaeufigBisGericht
+  | .abgelehnt => some .unterbleibt
   | _ => none
 
-/-- **Satz:** Bei festgestellten Antworten liefert Bild 4 das Ergebnis von `wohnort`. -/
-theorem vertretung_wohnort_wie_modell (unf noetig voru vv aus gen rueck : Bool) :
-    (auswerten { unfaehig := .ofBool unf, noetig := .ofBool noetig, voruebergehendOderVollmacht := .ofBool (voru || (vv && !aus)), genehmigt := .ofBool gen, rueckkehr := .ofBool rueck } umzugBaum).wohnort =
-      wohnort { entscheidungsfaehig := !unf, vertreterBereiche := [.wohnortHeim] } noetig (!voru) rueck gen vv aus := by
-  cases unf <;> cases noetig <;> cases voru <;> cases vv <;> cases aus <;> cases gen <;> cases rueck <;> decide
+/-- **Satz:** Bei festgestellten Antworten liefert Bild 4 das Ergebnis von `wohnort`, auch mit der Ablehnung der Person (§ 250 Abs 2). -/
+theorem vertretung_wohnort_wie_modell (unf noetig lehn gef voru vv aus gen rueck : Bool) :
+    (auswerten { unfaehig := .ofBool unf, noetig := .ofBool noetig, lehntAb := .ofBool lehn, gefaehrdet := .ofBool gef, voruebergehendOderVollmacht := .ofBool (voru || (vv && !aus)), genehmigt := .ofBool gen, rueckkehr := .ofBool rueck } umzugBaum).wohnort =
+      wohnort { entscheidungsfaehig := !unf, vertreterBereiche := [.wohnortHeim], lehntAb := lehn } noetig (!voru) rueck gen vv aus gef := by
+  cases unf <;> cases noetig <;> cases lehn <;> cases gef <;> cases voru <;> cases vv <;> cases aus <;> cases gen <;> cases rueck <;> decide
 
 def BlattPV.status : BlattPV → Status
   | .keine => .keinePatientenverfuegung

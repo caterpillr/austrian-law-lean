@@ -2,13 +2,13 @@
 
 [← Pflege und Vorsorge](pflege-diagramme.md)
 
-Pflegegeld bekommt, wer voraussichtlich mindestens sechs Monate Betreuung und Hilfe braucht. Gemeint ist in den Bildern die pflegebedürftige Person, auch wenn Sie für sie fragen. Grundlage sind die §§ 4, 4a, 5, 9 und 25 des Bundespflegegeldgesetzes mit den Einstufungsverordnungen. Stand 29. Dezember 2026.
+Pflegegeld bekommt, wer voraussichtlich mindestens sechs Monate Betreuung und Hilfe braucht. Gemeint ist in den Bildern die pflegebedürftige Person, auch wenn Sie für sie fragen. Grundlage sind die §§ 4, 4a, 5, 9 und 25 des Bundespflegegeldgesetzes mit den Einstufungsverordnungen. Stand 30. Dezember 2026.
 
 **Stellen Sie den Antrag früh.** Geld gibt es erst ab dem Monat nach dem Antrag, nicht rückwirkend.
 
 ## Bild 1: Welche Stufe ergibt sich aus den Stunden?
 
-Zählen Sie Betreuung (Waschen, Anziehen, Essen, Toilette, Medikamente) und Hilfe (Einkaufen, Putzen, Wäsche, Heizen, Wege) im Monatsschnitt. Für manches gibt es feste Zeitwerte, die die Begutachtung einsetzt. Anleiten und beaufsichtigen zählt bei geistiger oder psychischer Behinderung wie Hilfe.
+Zählen Sie Betreuung (Waschen, Anziehen, Essen, Toilette, Medikamente) und Hilfe (Einkaufen, Putzen, Wäsche, Heizen, Wege) im Monatsschnitt. Für manches gibt es feste Zeitwerte, die die Begutachtung einsetzt. Bei geistiger oder psychischer Behinderung zählen Anleiten und Beaufsichtigen beim Waschen, Essen und den anderen Verrichtungen wie Hilfe. Bloßes Aufpassen zählt sonst nicht, außer bei den Regeln zu Stufe 6.
 
 <!-- SVG:pflegegeld-stufe|Entscheidungsbaum: Pflegegeldstufe nach den Stunden im Monat -->
 
@@ -24,7 +24,7 @@ Den Zuschlag zählen Sie zu den Stunden und gehen damit in Bild 1.
 
 ## Bild 4: Gibt es eine Mindeststufe?
 
-Bei Rollstuhl oder schwerer Sehbehinderung gilt eine Mindeststufe. Ergeben die Stunden mehr, gilt die höhere Stufe. Die Stufen werden nicht addiert.
+Wer überwiegend auf den Rollstuhl angewiesen ist (auch in der Wohnung, nicht nur draußen) oder schwer sehbehindert ist, hat eine Mindeststufe. Ergeben die Stunden mehr, gilt die höhere Stufe. Die Stufen werden nicht addiert.
 
 <!-- SVG:pflegegeld-mindeststufe|Entscheidungsbaum: Mindeststufe bei Rollstuhl und Sehbehinderung -->
 
@@ -45,7 +45,8 @@ Dieses Bild gilt, wenn über das Pflegegeld schon ein Bescheid ergangen ist.
 * **Aufschreiben.** Notieren Sie vor der Begutachtung einige Tage und Nächte lang, was wie oft und wie lange nötig ist. Eine Angehörige oder ein Angehöriger darf dabei sein.
 * **Kinder.** Bis zum 15. Geburtstag zählt nur, was über den Aufwand für gleich alte gesunde Kinder hinausgeht. Für Kinder gilt eine eigene Einstufungsverordnung. Ab dem 15. Geburtstag gelten die Regeln für Erwachsene, dann kann sich die Stufe ändern.
 * **Blindheit.** Blind ist laut Gesetz, wer am besseren Auge mit Brille höchstens 0,02 Sehschärfe hat; bei Ausfällen im Gesichtsfeld auch mehr. Hochgradig sehbehindert ab höchstens 0,05, ebenfalls mit Ausnahmen. Das stellt die Augenärztin oder der Augenarzt fest. Bei Kindern unter drei Jahren zählt nur der tatsächliche Pflegebedarf.
-* **Klage.** Gegen den Bescheid haben Sie drei Monate ab Zustellung. Einlegen können Sie beim Arbeits- und Sozialgericht (in Wien beim Arbeits- und Sozialgericht Wien, sonst beim Landesgericht). Die Arbeiterkammer vertritt kostenlos. Mehr im Baum [Bescheid bekommen](bescheid-diagramm.md).
+* **Klage.** Gegen den Bescheid haben Sie drei Monate ab Zustellung. Einlegen können Sie beim Arbeits- und Sozialgericht (in Wien beim Arbeits- und Sozialgericht Wien, sonst beim Landesgericht). Fragen Sie sofort die Arbeiterkammer, den Behindertenverband oder den Pensionistenverband, ob sie Sie vertreten. Die Klagefrist läuft weiter. Mehr im Baum [Bescheid bekommen](bescheid-diagramm.md).
+* **Befristet?** Vor Ablauf, spätestens binnen drei Monaten danach neu beantragen. Dann gilt es ab dem Folgemonat weiter, wenn die Voraussetzungen noch bestehen. Wer später kommt, verliert Monate.
 * **Herabsetzung.** Wird das Pflegegeld gesenkt, wirkt das erst mit Ende des Monats nach der Zustellung. Auch dagegen ist die Klage möglich.
 * **Melden.** Ändert sich etwas, das das Pflegegeld mindert, ruhen lässt oder wegfallen lässt, melden Sie es binnen vier Wochen. Sonst kann zurückverlangt werden, was zu viel gezahlt wurde.
 * **Im Spital ruht das Pflegegeld** ab dem Tag nach der Aufnahme, wenn die Krankenkasse oder ein anderer Träger den Aufenthalt überwiegend zahlt. Melden Sie die Aufnahme. Auf Antrag wird weitergezahlt, wenn eine angestellte Pflegeperson oder eine 24-Stunden-Betreuung weiter Geld kostet (höchstens drei Monate, in Härtefällen länger), Beiträge zur Versicherung der Pflegeperson anfallen oder diese als Begleitperson mit im Spital ist. Ein Bescheid über das Ruhen muss binnen drei Monaten nach dessen Ende beantragt werden.

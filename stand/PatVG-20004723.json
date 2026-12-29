@@ -133,6 +133,19 @@
       "dateien": [
         "AustrianLawLean/PatVG/Patientenverfuegung.lean"
       ]
+    },
+    {
+      "kurz": "PatVG",
+      "gesetzesnummer": "20004723",
+      "art": "§",
+      "nummer": "18a",
+      "dokumentnummer": "NOR40211871",
+      "hash": "sha256:83a43ef327f9f2d26a5c31d2d6c8b95caa1238311f821715f0729f90a921f671",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/ABGB/DiagrammVertretung.lean"
+      ]
     }
   ],
   "judikatur": [

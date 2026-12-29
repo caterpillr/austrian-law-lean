@@ -9,12 +9,16 @@ import AustrianLawLean.ASGG.Sozialklage67
 
 Sechs Bilder: (1) und (2) Stufe nach den Stunden (§ 4 Abs 2 BPGG, `NOR40168007`); (3) Zuschlag (§ 4 Abs 3 bis 6, Kinder-EinstV § 8, EinstV § 1 Abs 6);
 (4) Mindeststufe (§ 4a, `NOR40019285`); (5) Antrag (§ 25 BPGG); (6) Bescheid und Erhöhung (§§ 9, 25 BPGG, § 67 ASGG, `NOR40150743`). Das Ruhen im Spital (§ 12) steht auf der Seite.
-Stand 29. Dezember 2026. Beträge 2026 und 2027 (§ 5, BGBl. II Nr. 263/2025 und 386/2026) kommen aus `BPGG.Pflegegeld`.
+Stand 30. Dezember 2026. Beträge 2026 und 2027 (§ 5, BGBl. II Nr. 263/2025 und 386/2026) kommen aus `BPGG.Pflegegeld`.
 
 ## Rechtsprechung
 
 Die Sätze der Mindeststufe folgen `BPGG.Einstufung` (RS0113004: die Stufen nach dem Sehen erst ab drei Jahren; RS0113680: die höhere Stufe, keine Summe);
-dort sind die Rechtssätze zitiert. Neue Rechtsprechung wurde für die Bäume nicht abgefragt.
+dort sind die Rechtssätze zitiert.
+
+Für die Bäume am 30. Dezember 2026 im RIS (Justiz) gelesen, jeweils die Entscheidung im Volltext: 10ObS181/01t (RS0115589: ‚überwiegend‘ auf den Rollstuhl angewiesen heißt
+innerhalb und außerhalb der Wohnung; Bild 4), 10ObS121/99p (RS0113004; Bild 4), 10ObS280/00z (RS0114271, Diagnosenliste des § 4a Abs 1; Bild 4). Von RS0109571 (Beaufsichtigung
+zählt außerhalb des § 4 EinstV und der Stufe 6 nicht) nur der Rechtssatz; die Seite folgt ihm. Zu anderen Kästen wurde nicht abgefragt.
 
 ## Befunde
 
@@ -155,7 +159,7 @@ def BlattS.kasten : BlattS → Kasten
   | .kurz => { id := "s-kurz", text := "Offen: Dann gibt es\nwohl nichts. Nicht\nganz sicher: Antrag.", nor := nor4, url := linkStufe }
   | .antrag => { id := "s-antrag", text := "Offen: Antrag stellen.\nBis zur Begutachtung\naufschreiben, was wann\nwie lange nötig ist.", nor := nor4, url := linkStufe }
   | .ueber => { id := "s-ueber", text := "Weiter mit\nBild 2", art := .zwischen, nor := nor4, url := linkStufe }
-  | .s0 => { id := "s-0", text := "Nach den Stunden keine\nStufe. Zuschlag und\nMindeststufe prüfen\n(Bilder 3 und 4).", nor := nor4, url := linkStufe }
+  | .s0 => { id := "s-0", text := "Nach den Stunden keine\nStufe. Zuschlag und\nMindeststufe prüfen\n(Bilder 3 und 4).\nUnsicher? Antrag\nstellen.", nor := nor4, url := linkStufe }
   | .s1 => { id := "s-1", text := stufeKasten .s1 "1", nor := nor4, url := linkStufe }
   | .s2 => { id := "s-2", text := stufeKasten .s2 "2", nor := nor4, url := linkStufe }
   | .s3 => { id := "s-3", text := stufeKasten .s3 "3", nor := nor4, url := linkStufe }
@@ -243,7 +247,7 @@ def stufe3Frage (l : LageM) : Wertung := Wertung.oder (abVierzehn LageM.rollstuh
 
 def mindestBaum : Baum LageM BlattM :=
   .fragen3 "taub" "Blind und so stark hörbehindert,\ndass Verständigung durch Hören\nnicht geht (ab 3 Jahren)?" (abDrei LageM.taubblind) nor4a linkMindest (.blatt .m5)
-    (.fragen2 "arme" "Ab 14 auf den Rollstuhl angewiesen\n(Querschnitt, beide Beine amputiert,\nMS, Muskeldystrophie, Cerebralparese\nodgl.) und Arme deutlich eingeschränkt?" mitArmen nor4a linkMindest .offen (.blatt .m5)
+    (.fragen2 "arme" "Ab 14 überwiegend (auch in der\nWohnung) auf den Rollstuhl angewiesen\n(Querschnitt, beide Beine amputiert,\nMS, Muskeldystrophie, Cerebralparese\nodgl.) und Arme deutlich eingeschränkt?" mitArmen nor4a linkMindest .offen (.blatt .m5)
       (.fragen2 "inko" "Rollstuhl wie oben mit Harn- oder\nStuhlinkontinenz, oder laut\nAugenarzt blind (ab 3 Jahren)?" stufe4Frage nor4a linkMindest .offen (.blatt .m4)
         (.fragen2 "roll" "Rollstuhl wie oben, oder\nlaut Augenarzt hochgradig\nsehbehindert (ab 3 Jahren)?" stufe3Frage nor4a linkMindest .offen (.blatt .m3) (.blatt .keine))))
     (.blatt .offen)
@@ -274,6 +278,8 @@ structure LageA where
   jahr : Wertung := .offen
   /-- § 67 Abs 2 ASGG: seit der Zustellung des Bescheids mehr als drei Monate vorbei? -/
   spaet : Wertung := .offen
+  /-- § 9 Abs 2: befristet zuerkannt? -/
+  befristet : Wertung := .offen
 
 inductive BlattA where
   | antragPension
@@ -283,6 +289,7 @@ inductive BlattA where
   | sperre
   | klage
   | klageSpaet
+  | befristet
   deriving DecidableEq, Repr
 
 def antragBaum : Baum LageA BlattA :=
@@ -292,7 +299,8 @@ def antragBaum : Baum LageA BlattA :=
 def bescheidBaum : Baum LageA BlattA :=
   sicherJa "bescheid" "Gibt es einen Bescheid,\nmit dem Sie nicht\neinverstanden sind?" LageA.bescheid nor67 linkKlage
     (sicherJa "spaet" "Sind seit der Zustellung\nschon mehr als drei\nMonate vorbei?" LageA.spaet nor67 linkKlage (.blatt .klageSpaet) (.blatt .klage))
-    (sicherJa "jahr" "Braucht die Person jetzt\nmehr Hilfe, und ist die letzte\nEntscheidung schon über ein\nJahr rechtskräftig?" LageA.jahr nor25 linkJahr (.blatt .erhoehung) (.blatt .sperre))
+    (sicherJa "frist" "Ist das Pflegegeld befristet\n(der Bescheid nennt ein Ende)?" LageA.befristet nor9 linkBeginn (.blatt .befristet)
+      (sicherJa "jahr" "Braucht die Person jetzt\nmehr Hilfe, und ist die letzte\nEntscheidung schon über ein\nJahr rechtskräftig?" LageA.jahr nor25 linkJahr (.blatt .erhoehung) (.blatt .sperre)))
 
 def BlattA.kasten : BlattA → Kasten
   | .antragPension => { id := "a-pens", text := "Antrag bei der Stelle,\ndie die Pension zahlt.\nGeld ab dem Monat\nnach dem Antrag.\nAngehörige dürfen ihn\nstellen, wenn kein\nZweifel besteht.", nor := nor25, url := linkTraeger }
@@ -300,8 +308,9 @@ def BlattA.kasten : BlattA → Kasten
   | .antragOffen => { id := "a-off", text := "Offen: Trotzdem\nbeantragen, etwa bei\nder Pensionsversicherung.\nOhne Antrag gibt\nes kein Geld.", nor := nor25, url := linkTraeger }
   | .erhoehung => { id := "a-erh", text := "Erhöhung beantragen.\nMehr Geld ab dem\nMonat nach dem Antrag.", nor := nor9, url := linkBeginn }
   | .sperre => { id := "a-sperr", text := "Offen: Im ersten Jahr\nwird ohne wesentliche\nÄnderung zurückgewiesen.\nMit Arztbericht\nsofort beantragen.", nor := nor25, url := linkJahr }
-  | .klage => { id := "a-klage", text := "Klage beim Arbeits- und\nSozialgericht, binnen drei\nMonaten ab Zustellung.\nPost am letzten Tag\ngenügt. Die AK hilft.\nZuerkanntes wird\nweitergezahlt.", nor := nor67, url := linkKlage }
-  | .klageSpaet => { id := "a-spaet", text := "Offen: Für die Klage\nmeist zu spät. Belehrung\nfalsch? Sofort zur AK.\nBei mehr Bedarf:\nErhöhung mit Befund.", nor := nor67, url := linkKlage }
+  | .klage => { id := "a-klage", text := "Klage beim Arbeits- und\nSozialgericht, binnen drei\nMonaten ab Zustellung.\nPost am letzten Tag\ngenügt. Sofort bei AK\noder Verband fragen;\ndie Frist läuft weiter.\nZuerkanntes wird\nweitergezahlt.", nor := nor67, url := linkKlage }
+  | .klageSpaet => { id := "a-spaet", text := "Offen: Für die Klage\nmeist zu spät. Belehrung\nfalsch? Sofort bei AK\noder Verband fragen.\nBei mehr Bedarf:\nErhöhung mit Befund.", nor := nor67, url := linkKlage }
+  | .befristet => { id := "a-bef", text := "Befristet: Vor Ablauf,\nspätestens binnen drei\nMonaten danach neu\nbeantragen. Braucht sie\nschon mehr Hilfe:\nErhöhung beantragen.", nor := nor9, url := linkBeginn }
 
 def stufeDiagramm : Diagramm := zeichnen "Pflegegeld: Welche Stufe nach den Stunden?\nNicht sicher? Antrag stellen." BlattS.kasten stufeBaum
 def zuschlagDiagramm : Diagramm := zeichnen "Pflegegeld: Kommt ein Zuschlag dazu?" BlattZ.kasten zuschlagBaum
@@ -396,7 +405,7 @@ theorem pflegegeld_mindest_wie_modell (alter : Nat) (b : Mindestbefund) (r u : B
     simp [h14, h3]
   · by_cases h3 : 3 ≤ alter <;> simp [h14, h3]
 
-/-- **Satz:** Die Fristen und Zeitpunkte in Bild 5 und 6 sowie auf der Seite stehen im Modell: drei Monate Klagefrist für Pflegegeld, Beginn im Folgemonat, Erhöhung im Folgemonat,
+/-- **Satz:** Die Fristen und Zeitpunkte in Bild 5 und 6 sowie auf der Seite stehen im Modell: drei Monate Klagefrist für Pflegegeld, Beginn im Folgemonat (auch nach Ablauf einer Befristung), Erhöhung im Folgemonat,
 ein Jahr Sperre (am Jahrestag noch nicht um), Ruhen ab dem Tag nach der Aufnahme. -/
 theorem pflegegeld_fristen_wie_modell :
     ASGG.Sozialklage67.klagefrist .pflegegeld = .monate 3 ∧ Pflegegeld.beginnMonat 5 = 6 ∧ Pflegegeld.wirksamAb true 5 = 6 ∧
