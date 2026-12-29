@@ -57,11 +57,16 @@ theorem frage_noe_alter :
     altersende ⟨1962, 6, 2⟩ (some ⟨2027, 6, 2⟩) = some ⟨2027, 12, 31⟩ := by decide
 
 open AustrianLawLean.NOeLVBG.Beendigung in
-/-- **Frage:** Ich habe in Niederösterreich die Entlassung am 7. Februar 2027 erhalten und nicht geklagt. Kann ich sie im April noch anfechten?
-**Antwort:** Nein. In Niederösterreich ist die Monatsfrist abgelaufen; die Entlassung ist rechtswirksam. Die Entschädigung nach
-§ 25 Abs 3 ist damit ausgeschlossen (§ 63 Abs 6). Über andere Ansprüche ist damit nichts gesagt. -/
+/-- **Frage:** Sie haben in Niederösterreich die Entlassung am 7. Februar 2027 erhalten und nicht geklagt. Können Sie sie im April noch anfechten?
+**Antwort:** Nein, die Monatsfrist ist abgelaufen und die Entlassung wirksam. Ohne Anerkennung entfällt auch die Entschädigung. Haben Sie die Entlassung erst nach dem Monat gegen Entschädigung hingenommen, ist das offen (§§ 60, 63 NÖ LVBG). -/
 theorem frage_noe_anfechtung :
     endgueltigWirksam ⟨2027, 2, 7⟩ false ⟨2027, 4, 1⟩ = some .ja := by decide +kernel
+
+open AustrianLawLean.NOeLVBG.Beendigung in
+/-- **Frage:** Sie sind beim Land Niederösterreich entlassen worden und haben die Entlassung schon am 20. Februar 2027 schriftlich gegen Entschädigung hingenommen. Die Entlassung ging Ihnen am 7. Februar zu, geklagt haben Sie nicht. Ist die Entschädigung damit verloren?
+**Antwort:** Nein. Wer die unberechtigte Entlassung innerhalb eines Monats gegen Entschädigung anerkennt, muss sie nicht anfechten (§ 60 Abs 5 NÖ LVBG). Das setzt voraus, dass die Entlassung unwirksam war. -/
+theorem frage_noe_anerkennung :
+    entschaedigungAusgeschlossen .entlassung ⟨2027, 2, 7⟩ false (some ⟨2027, 2, 20⟩) ⟨2027, 4, 1⟩ = some .nein := by decide +kernel
 
 open AustrianLawLean.NOeLVBG.Beendigung in
 /-- **Frage:** Ich wurde in Niederösterreich gekündigt und habe 40 Stunden in der Woche gearbeitet. Bekomme ich während der

@@ -1,0 +1,138 @@
+{
+  "gesetzesnummer": "10010330",
+  "indizes": [
+    "80/08 Zivilrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "LPachtG",
+      "gesetzesnummer": "10010330",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR12131354",
+      "hash": "sha256:55fa11b7b4e036a5d8d036d16aa1c9df16020b33045020bbb0f262e860f890c5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/LPachtG/Kern.lean"
+      ],
+      "notiz": "nur als Eingabe"
+    },
+    {
+      "kurz": "LPachtG",
+      "gesetzesnummer": "10010330",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR12131358",
+      "hash": "sha256:90d5231497d909f286cb4b969a20c0c791b05aedb34cf45a0cec7ae815a58ec2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/LPachtG/Kern.lean"
+      ]
+    },
+    {
+      "kurz": "LPachtG",
+      "gesetzesnummer": "10010330",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR12131359",
+      "hash": "sha256:ada6d534a148a7a8d2d31a28625153e9ff9f64bfaf4659fc20b1b1733fe15dc0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/LPachtG/Kern.lean"
+      ]
+    },
+    {
+      "kurz": "LPachtG",
+      "gesetzesnummer": "10010330",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR12131360",
+      "hash": "sha256:d43593671a62bd14c6aa3bef2e961833dd25995e55feae9354c410c19cb1c533",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/LPachtG/Kern.lean"
+      ]
+    },
+    {
+      "kurz": "LPachtG",
+      "gesetzesnummer": "10010330",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR12131363",
+      "hash": "sha256:197a646027c5c58e6aaf9108890b40057e53d971353eab4d7a61847e073ba33c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/LPachtG/Kern.lean"
+      ]
+    },
+    {
+      "kurz": "LPachtG",
+      "gesetzesnummer": "10010330",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR12131364",
+      "hash": "sha256:f3b1558cbdd977a24e53ef9b865bcf30b646143c9d3edb24b4dc115aa788b8f3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/LPachtG/Kern.lean"
+      ]
+    },
+    {
+      "kurz": "LPachtG",
+      "gesetzesnummer": "10010330",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40204980",
+      "hash": "sha256:9d874097a9b4ec00908cb50bf939632a09a04621b6752061991f273934760a5c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/LPachtG/Kern.lean"
+      ],
+      "notiz": "nur im Kopf (nicht modelliert)"
+    },
+    {
+      "kurz": "LPachtG",
+      "gesetzesnummer": "10010330",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR12131370",
+      "hash": "sha256:ea220e5cc07b820000b5d34ff70ea22a769928cfb9ba6a346c9847db75eb35e9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/LPachtG/Kern.lean"
+      ]
+    },
+    {
+      "kurz": "LPachtG",
+      "gesetzesnummer": "10010330",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR12131372",
+      "hash": "sha256:f71297407c03428785042ba7fc3af97b52cc729f8a61138750240d70950cd708",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/LPachtG/Kern.lean"
+      ],
+      "notiz": "Inkrafttreten, nur im Kopf"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "LPachtG §11",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/LPachtG/Kern.lean"
+      ]
+    }
+  ]
+}
