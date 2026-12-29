@@ -5,7 +5,7 @@ import AustrianLawLean.Grundlagen.Fristende
 # Anfall der Pensionen aus der Pensionsversicherung (§ 86 Abs 3 ASVG)
 
 Fassung: RIS, geltende Fassung vom 29. Dezember 2026, CC BY 4.0, ASVG (Gesetzesnummer `10008147`): § 86 (`NOR40264341`).
-Von § 86 ist nur Abs 3 modelliert (Pensionen der Pensionsversicherung); der Rest kommt mit dem Paket zum Leistungsanfall.
+Hier steht nur Abs 3 (Pensionen der Pensionsversicherung); die übrigen Absätze des § 86 rechnet `ASVG.Verwirkung88`.
 
 Zitate:
 * **§ 86 Abs 3 Z 1 ASVG:** „wenn der Antrag binnen sechs Monaten nach Eintritt des Versicherungsfalles gestellt wird.“ „so fällt die Pension
@@ -33,18 +33,10 @@ Keine Rechtsauskunft. Siehe README.
 
 ## Nicht modelliert
 
-* @nicht-modelliert 10008147/p86/abs1: Allgemeiner Anfall mit Entstehen des Anspruches, kommt mit dem Paket zum Leistungsanfall.
-* @nicht-modelliert 10008147/p86/abs2: Unfallversicherung, kommt mit dem Paket zum Leistungsanfall.
 * @nicht-modelliert 10008147/p86/abs3/satz1: Überschrift der Aufzählung.
 * @nicht-modelliert 10008147/p86/abs3/z1/satz3: Endtermin bei Minderjährigen und eingeschränkter Geschäftsfähigkeit, Eingabe Fristbeginn.
 * @nicht-modelliert 10008147/p86/abs3/z1/satz4: Verlängerung um das Vaterschaftsverfahren, Waisen; Eingabe Fristbeginn.
 * @nicht-modelliert 10008147/p86/abs3/z1/satz5: Späterer Beginn bei nachträglicher Feststellung des Todestags, Eingabe Fristbeginn.
-* @nicht-modelliert 10008147/p86/abs3/z1/satz6: Wirkung eines Antrags auf Waisenpension für beide Elternteile, kommt mit dem Paket zum Leistungsanfall.
-* @nicht-modelliert 10008147/p86/abs4/satz1: Unfallversicherung, kommt mit dem Paket zum Leistungsanfall.
-* @nicht-modelliert 10008147/p86/abs4/satz2: Unfallversicherung, kommt mit dem Paket zum Leistungsanfall.
-* @nicht-modelliert 10008147/p86/abs4/satz3: Unfallversicherung, kommt mit dem Paket zum Leistungsanfall.
-* @nicht-modelliert 10008147/p86/abs5: Präsenzdienst, kommt mit dem Paket zum Leistungsanfall.
-* @nicht-modelliert 10008147/p86/abs6: Entziehung des Rehabilitationsgeldes, kommt mit dem Paket zum Leistungsanfall.
 -/
 
 -- Modultabelle: § 86 Abs 3 ASVG (Anfall der Pensionen, Antragsfristen, Aufgabe der Tätigkeit), OGH RS0127739 | `asvg_hinterbliebene_sechs_monate`, `asvg_pension_anfall_monat`
