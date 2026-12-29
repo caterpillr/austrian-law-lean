@@ -23,8 +23,8 @@ Keine Rechtsauskunft. Siehe README.
 
 Das Modell hat den Text der Fassung, die seit 27. April 2021 gilt (§ 29 `LBG40023575`). Die Vorfassungen (2007, 2014, 2016, 2020)
 sind nicht gelesen. Für Taten vor dem 27. April 2021 antwortet `strafe` mit `vorFassung`, nicht mit einer Strafe nach dieser
-Fassung. Die Tatzeit ist eine Eingabe; eine Tat, die über den Stichtag hinaus dauert, ist mit dem Tag ihrer Beendigung zu prüfen
-(Lesart, das Gesetz sagt es nicht).
+Fassung. Die Tatzeit ist eine Eingabe (Tag der Tat). Ob eine fortdauernde Tat (etwa das Betreiben ohne Bewilligung) nach dem Stichtag
+noch unter den Text fällt, sagt das Gesetz nicht; das Modell nimmt keine Dauerlesart an und fragt nach dem Tag der Tat.
 
 ## Rechtsprechung
 
@@ -36,15 +36,21 @@ Keine Entscheidung zu § 29 Bgld. IAG gefunden (Suche nach dem Titel in Vwgh, Lv
   fest, dass die Tat eine gerichtlich strafbare Handlung ist, ist sie keine Verwaltungsübertretung nach diesem Gesetz (`gerichtlichStrafbar`).
 * Ein Ergebnis „Geldstrafe bis zu 3 500 Euro“ setzt voraus, dass der Tatbestand einer der Ziffern feststeht und der Gerichtsvorbehalt
   ausscheidet (`bgld_geldstrafe_nur_wenn`).
+* Verweis ins Leere: Z 5a nennt „§ 12a“. Der Abschnitt 2a mit § 12a ist nach § 33 Abs 10 (LGBl. Nr. 105/2025) entfallen; die
+  Versionsliste des RIS hat § 12a in der geltenden Fassung nicht mehr. Für Z 5a antwortet `strafeZ5a` ab dem 30. Dezember 2025 mit `offen`
+  (dem frühesten Tag der Versionsliste; das Gesetz nennt keinen Tag des Entfalls). Das ist ein Fehler im Gesetzestext, kein Befund zur Auslegung.
 
 ## Nicht modelliert
 
 * Die Tatbestände der Z 1 bis 15 im Einzelnen: die Frage, welche Ziffer erfüllt ist, ist eine Eingabe (`tatbestand`).
 * Die Ersatzfreiheitsstrafe nach Abs 2 (bis zu vier Wochen) ist im Ergebnis nicht ausgewiesen.
 * Der Versuch (hier nicht geregelt), die Verfolgungsverjährung nach § 31 VStG und § 22 VStG (Zuständigkeit im Übrigen).
-* Die Ziffern 2, 9a und 15 hängen an Bescheiden, die nicht modelliert sind.
+* Die Ziffern 3, 4 und 9a hängen an Entscheidungen und Inspektionen, die nicht modelliert sind; Z 15 an der Übergangsbestimmung § 30 Abs 1.
 * § 30 und § 31 (Übergangsbestimmungen für bestehende Anlagen und Betriebe): Fristen 2007 und 2013, nicht modelliert.
+* § 33 Abs 3 bis 10 (Inkrafttreten der Änderungen): Abs 3 nennt § 29 Abs 1 mit Inkrafttreten 1. Jänner 2014, Abs 7 die Z 5a mit LGBl. Nr. 28/2020.
+  Die übrigen Daten der Absätze 4 und 5 sind im Auszug nicht vollständig lesbar und nicht geprüft.
 * Die Vorfassungen der Strafnorm (vor dem 27. April 2021).
+* Die Fassungsgrenze 27. April 2021 stammt aus der RIS-Versionsliste; die Kundmachung ist nicht gelesen.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -85,6 +91,19 @@ def strafe (stichtag : Datum) (tatbestand gerichtlich : Wertung) : Ergebnis :=
     | .ja, .nein => .geldstrafeBis hoechstbetrag
     | _, _ => .offen
 
+/-- Frühester Tag, an dem § 12a (Verweisziel der Z 5a) nach der RIS-Versionsliste nicht mehr gilt (30. Dezember 2025).
+Lesart: Das Gesetz nennt keinen Tag des Entfalls; der früheste Tag ist die sichere Grenze. -/
+def verweisEntfallen : Datum := ⟨2025, 12, 30⟩
+
+/-- Strafe für Z 5a, die auf den entfallenen § 12a verweist: ab dem frühesten Tag des Entfalls `offen`, davor wie `strafe`. -/
+def strafeZ5a (stichtag : Datum) (tatbestand gerichtlich : Wertung) : Ergebnis :=
+  if Datum.le verweisEntfallen stichtag then .offen else strafe stichtag tatbestand gerichtlich
+
+theorem bgld_z5a_offen_nach_entfall (t : Datum) (h : Datum.le verweisEntfallen t = true) (tb ga : Wertung) :
+    strafeZ5a t tb ga = .offen := by
+  unfold strafeZ5a
+  simp [h]
+
 theorem bgld_geldstrafe_nur_wenn (t : Datum) (tb g : Wertung) (e : Nat)
     (h : strafe t tb g = .geldstrafeBis e) : tb = .ja ∧ g = .nein ∧ e = hoechstbetrag := by
   unfold strafe at h
@@ -110,5 +129,8 @@ example : strafe ⟨2026, 6, 1⟩ .ja .ja = .gerichtlichStrafbar := by decide
 example : strafe ⟨2026, 6, 1⟩ .nein .offen = .keinTatbestand := by decide
 example : strafe ⟨2026, 6, 1⟩ .offen .nein = .offen := by decide
 example : strafe ⟨2026, 6, 1⟩ .ja .offen = .offen := by decide
+
+example : strafeZ5a ⟨2026, 6, 1⟩ .ja .nein = .offen := by decide
+example : strafeZ5a ⟨2025, 12, 29⟩ .ja .nein = .geldstrafeBis 3500 := by decide
 
 end AustrianLawLean.BgldIPPC.Strafen
