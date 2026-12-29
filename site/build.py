@@ -1917,6 +1917,7 @@ FRAGEN_GRUPPE = {
     "UebergangArbeitslosigkeitPension": 2,  # AustrianLawLean/Fragen/UebergangArbeitslosigkeitPension.lean (SUG, ÜHG)
     "SozialunterstuetzungLaender": 2,  # AustrianLawLean/Fragen/SozialunterstuetzungLaender.lean (StWUG § 4, StWUG-DVO §§ 4, 5)
     "Seuchen": 1,  # AustrianLawLean/Fragen/Seuchen.lean (CHlG, TBG, TBG-MeldeV, AIDS-G, GeschlKG)
+    "Tierzucht": 4,  # AustrianLawLean/Fragen/Tierzucht.lean (Landes-Tierzuchtgesetze: Strafparagraphen der sieben Länder)
     "GemeindedienstSbgBezug": 2, "SchischuleAusbildung": 2, "OoeSozialhilfeTraeger": 2,  # Landesrecht: Gem-VBG Salzburg, Tiroler Schischulgesetz, Oö. SHG
     "HoefeNotwege": 1,  # AustrianLawLean/Fragen/HoefeNotwege.lean (Nachbarrecht, Notweg)
     "Pflichtversicherung": 2,  # AustrianLawLean/Fragen/Pflichtversicherung.lean (ASVG §§ 1 bis 22a)
