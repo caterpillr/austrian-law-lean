@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Fristende
 
 /-!
 # Web-Zugänglichkeit: Ausnahmen nach Veröffentlichungsdatum, Anwendungsbeginn und Antwortfrist (WZG)
@@ -35,9 +36,11 @@ Zitate (wörtlich):
   Pflicht ist offen.
 * **Antwortfrist (§ 4 Abs 3):** „binnen zwei Monaten“ zählt Kalendermonate ab Eingang (`Datum.plusMonate`, am Monatsende geklemmt).
   Ob ein Tag am Wochenende oder Feiertag auf den nächsten Werktag rückt, sagt das Gesetz nicht: Es gilt weder § 33 AVG noch Art 5
-  EuFrÜb ausdrücklich. Das Modell gibt nach dem rechnerischen Ende `offen` bis 14 Tage danach und sonst `nein` (Lesart: die Verschiebung verlegt das Ende nur um wenige Tage). Liegt die Frist im Frühjahr 2020, bleibt sie `offen`, weil eine Hemmung sie verlängert.
-  Die Hemmung nach dem COVID-19-Recht (2020-03-22 bis 2020-04-30) würde eine Frist nur verlängern: Eine Antwort innerhalb der
-  rechnerischen Frist bleibt also rechtzeitig, und eine spätere Antwort wird schon jetzt nicht als versäumt (`nein`) gewertet.
+  EuFrÜb ausdrücklich. Fällt das rechnerische Ende auf einen Samstag, Sonntag oder Feiertag, ist eine Antwort bis zum nächsten Werktag
+  `offen` (`rechtzeitigMitOderOhneVerschiebung`), danach `nein`.
+* **Frühjahr 2020:** Die Antwortfrist läuft gegenüber der Stelle außerhalb eines Gerichts- oder Verwaltungsverfahrens; ob die
+  COVID-19-Gesetze sie dennoch verlängert haben, ist nicht geprüft. Berührt die Frist die Zeit vom 22. März bis 30. April 2020, ist eine
+  Antwort bis 82 Tage nach dem rechnerischen Ende `offen` (weiteste Lesart: 40 Tage Aussetzung und sechs Wochen Nachlauf), danach `nein`.
 
 ## Modell
 
@@ -46,9 +49,8 @@ Die Tatsachen (Daten, `buerodatei`, `laufendBenoetigt`, `aufgezeichnet`, `live`,
 vor der offenen Wertung der lit j: Steht eine Ausnahme aus Datum oder Art der Veröffentlichung fest, ist das Ergebnis `nein`, auch
 wenn lit j offen ist.
 
-Nicht rechnerisch verbunden sind § 2 Abs 3 lit d (Online-Karten mit Navigationsinhalt), lit e (Inhalte Dritter), lit f (Kulturerbe)
-und lit h (Schulen, Kindergärten, Kinderkrippen; außer Verwaltungsfunktionen): sie sind hier nicht als Tatsachen eingegeben, und
-ihr Fehlen macht die Pflicht nicht sicher. Siehe „Nicht modelliert“.
+§ 2 Abs 3 lit d (Online-Karten mit Navigationsinhalt), lit e (Inhalte Dritter), lit f (Kulturerbe) und lit h (Schulen, Kindergärten,
+Kinderkrippen; außer Verwaltungsfunktionen) sind nicht einzeln geprüft: Der Aufrufer fasst sie in der Wertung `andereAusnahme` zusammen.
 
 ## Geltungsbeginn
 
@@ -60,7 +62,7 @@ Die Anforderungen gelten nach § 10 ab 23. September 2019 (Websites, die zum Ink
 
 * § 2 Abs 1 (Rechtsträger des Bundes und erfasste Einrichtungen): vorausgesetzt, nicht eingegeben; ein Rechtsträger außerhalb des Anwendungsbereichs wird nicht geprüft.
 * § 2 Abs 1 Schlussteil (Ausnahme für öffentlich-rechtliche Rundfunkanstalten, Sendeauftrag): nicht modelliert.
-* § 2 Abs 3 lit d, e, f, h (siehe oben): Tatsachenfragen ohne Datum, nicht eingegeben.
+* § 2 Abs 3 lit d, e, f, h: ihre Voraussetzungen werden nicht einzeln geprüft (Wertung `andereAusnahme`).
 * § 3 Abs 2 (harmonisierte Normen als Vermutung): nicht modelliert; keine Rechnung.
 * § 4 Abs 1 und 2 (Erklärung zur Barrierefreiheit, Veröffentlichung auf der Startseite): Form, nicht berechnet.
 * § 5 (Überwachung, Bericht alle drei Jahre, Beschwerden, Kostenverrechnung, Zuständigkeit FFG nach Abs 2): nicht berechnet.
@@ -158,14 +160,14 @@ def Inhalt.pflicht (i : Inhalt) (heute : Datum) : Wertung :=
 def frueh2020Beginn : Datum := ⟨2020, 3, 22⟩
 def frueh2020Ende : Datum := ⟨2020, 4, 30⟩
 
-/-- § 4 Abs 3 Satz 1: Antwort „binnen zwei Monaten“ ab Eingang (`plusMonate`, Monatsende geklemmt). Bis zum Ende `ja`. Danach:
-    im Frühjahr 2020 `offen` (Hemmung), bis 14 Tage nach dem Ende `offen` (Verschiebung, Lesart), sonst `nein`. -/
+/-- § 4 Abs 3 Satz 1: Antwort „binnen zwei Monaten“ ab Eingang (`plusMonate`, Monatsende geklemmt). Bis zum Ende `ja`; an einem freien
+    Endtag bis zum nächsten Werktag `offen`; im Frühjahr 2020 bis 82 Tage nach dem Ende `offen`; sonst `nein`. -/
 def antwortInFrist (eingang antwort : Datum) : Wertung :=
   let ende := Datum.plusMonate eingang 2
   if Datum.le antwort ende then .ja
-  else if Datum.le eingang frueh2020Ende && Datum.le frueh2020Beginn ende then .offen
-  else if Datum.le antwort (Datum.plusTage ende 14) then .offen
-  else .nein
+  else if Datum.le eingang frueh2020Ende && Datum.le frueh2020Beginn ende then
+    (if Datum.le antwort (Datum.plusTage ende 82) then .offen else .nein)
+  else AustrianLawLean.Grundlagen.Fristende.rechtzeitigMitOderOhneVerschiebung ende antwort
 
 /-- Ausgewiesen (entfaltet nur die Definition): Ein Inhalt mit feststehender Ausnahme ist nicht pflichtig. -/
 theorem pflicht_nein_bei_ausnahme (i : Inhalt) (heute : Datum) (h : i.ausnahmeDatum = true) :
@@ -217,7 +219,7 @@ example : (({ beispielInhalt ⟨2019, 9, 22⟩ ⟨2019, 9, 22⟩ with geschlosse
 /-- Beispiel: Zwei Monate ab dem 29. Dezember 2026 enden am 28. Februar 2027 (Monatsende geklemmt). Der 28. Februar 2027 ist ein
     Sonntag; ob die Frist auf den 1. März rückt, ist offen. Antwort am 28. Februar: `ja`; am 1. März: `offen`. -/
 example : antwortInFrist ⟨2026, 12, 29⟩ ⟨2027, 2, 28⟩ = .ja := by decide
-example : antwortInFrist ⟨2026, 12, 29⟩ ⟨2027, 3, 1⟩ = .offen := by decide
+example : antwortInFrist ⟨2026, 12, 29⟩ ⟨2027, 3, 1⟩ = .offen := by decide +kernel
 
 /-- Beispiel: Bürodatei am Stichtag 23. September 2018 ist nicht ausgenommen (lit a: „vor“ dem Stichtag). -/
 example : (({ beispielInhalt ⟨2018, 9, 23⟩ ⟨2018, 9, 23⟩ with buerodatei := true })).ausnahmeDatum = false := by decide
@@ -230,9 +232,12 @@ example : (({ beispielInhalt ⟨2019, 1, 1⟩ ⟨2019, 1, 1⟩ with art := .mobi
 /-- Beispiel: Eine andere Ausnahme (lit d, e, f, h) schlägt die Pflicht; `offen` lässt sie offen. -/
 example : (({ beispielInhalt ⟨2019, 10, 1⟩ ⟨2019, 10, 1⟩ with andereAusnahme := .ja })).pflicht ⟨2026, 12, 29⟩ = .nein := by decide
 example : (({ beispielInhalt ⟨2019, 10, 1⟩ ⟨2019, 10, 1⟩ with andereAusnahme := .offen })).pflicht ⟨2026, 12, 29⟩ = .offen := by decide
-/-- Beispiel: Nach dem Ende ist eine Antwort bis 14 Tage später `offen`, danach `nein`. Im Frühjahr 2020 bleibt es `offen`. -/
-example : antwortInFrist ⟨2026, 12, 29⟩ ⟨2027, 3, 14⟩ = .offen := by decide
-example : antwortInFrist ⟨2026, 12, 29⟩ ⟨2027, 3, 20⟩ = .nein := by decide
-example : antwortInFrist ⟨2020, 3, 1⟩ ⟨2020, 6, 1⟩ = .offen := by decide
+/-- Beispiel: Endet die Frist an einem Werktag (Donnerstag, 4. März 2027), ist der Tag danach zu spät. Endet sie am Sonntag, 28.
+    Februar 2027, ist der 2. März zu spät. -/
+example : antwortInFrist ⟨2027, 1, 4⟩ ⟨2027, 3, 5⟩ = .nein := by decide +kernel
+example : antwortInFrist ⟨2026, 12, 29⟩ ⟨2027, 3, 2⟩ = .nein := by decide +kernel
+/-- Beispiel: Frühjahr 2020: bald nach dem Ende `offen`, Jahre später `nein`. -/
+example : antwortInFrist ⟨2020, 3, 1⟩ ⟨2020, 6, 1⟩ = .offen := by decide +kernel
+example : antwortInFrist ⟨2020, 3, 1⟩ ⟨2030, 1, 1⟩ = .nein := by decide +kernel
 
 end AustrianLawLean.WZG

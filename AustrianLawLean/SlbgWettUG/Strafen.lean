@@ -53,10 +53,10 @@ nicht geprüft, auch wenn die Beträge gleich geblieben sein könnten.
   Verantwortlichkeit; der Wettunternehmer trägt die Kontroll- und Überwachungspflichten weiter. Das Modell verlangt daher für Z 12 keine
   Eingabe zur Bestellung. Diese Auslegung ist eine Rechtsprechung zu § 18, nicht zu § 34 Abs 2 selbst.
 * VwGH, Ra 2024/02/0240, ECLI:AT:VWGH:2025:RA2024020240.L04 (27. November 2025): Z 9 (Meldung der Inbetriebnahme eines
-  Wettterminals) und Z 12 (Wettkundenkarte oder biometrisches Verfahren) sind zwei verschiedene Übertretungen, die jeweils
-  andere Verhaltensweisen bestrafen. Der Rechtssatz sagt nichts über die Höhe; beide liegen im Rahmen des § 34 Abs 2 Z 1.
+  Wettterminals) und Z 12 in Verbindung mit § 20 Abs 2 Z 1 (Wettterminal, das ohne Wettkundenkarte oder biometrisches Verfahren
+  in Betrieb genommen werden kann) sind zwei verschiedene Übertretungen, die jeweils andere Verhaltensweisen bestrafen. Der Rechtssatz sagt nichts über die Höhe; beide liegen im Rahmen des § 34 Abs 2 Z 1.
   Daraus folgt nur, dass Z 9 und Z 12 nicht zusammengefasst werden dürfen.
-* Suche im Zwischenspeicher (Stand 29. Dezember 2026, 5 Vwgh-Treffer zu „WettunternehmerG Slbg 2017“, 1 Lvwg): keine Entscheidung zur
+* Suche im Zwischenspeicher (Stand 29. Dezember 2026, 5 Vwgh-Treffer zu ‚WettunternehmerG Slbg 2017‘, 1 Lvwg): keine Entscheidung zur
   Höhe der Geldstrafen nach Z 3 lit b.
 
 ## Nicht modelliert

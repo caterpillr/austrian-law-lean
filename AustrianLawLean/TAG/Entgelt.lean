@@ -19,7 +19,7 @@ wiederkehren (§ 9 Abs 3), ist nicht gerechnet: Das Modell kennt nur eine Verhin
 
 ## Rechtsprechung
 
-Abfrage im RIS (29. 12. 2026, Nachtabruf und Leser): OGH-Wortsuche „Theaterarbeitsgesetz“ 15 Treffer (ein Rechtssatz, RS0008979, 1990, und 14 Entscheidungen von 2008 bis 2025), VwGH und VfGH 0, BVwG 8 und LVwG 40 (nur gezählt). Normsuche OGH für § 9, 15, 17, 25, 26, 27 und 44: je 0 Treffer. Die Entscheidungen sind nicht inhaltlich ausgewertet; sie können zu den Lesarten dieses Moduls etwas sagen und werden vor dem Merge gelesen. Die Lesarten sind eigene Lesarten.
+Abfrage im RIS (29. 12. 2026, Nachtabruf und Leser): OGH-Wortsuche „Theaterarbeitsgesetz“ 15 Treffer (ein Rechtssatz, RS0008979, 1990, und 14 Entscheidungen von 2008 bis 2025), VwGH und VfGH 0, BVwG 8 und LVwG 40 (nur gezählt). Normsuche OGH für § 9, 15, 17, 25, 26, 27 und 44: je 0 Treffer. Die Entscheidungen sind nicht inhaltlich ausgewertet; sie können zu den Lesarten dieses Moduls etwas sagen. Die Lesarten sind eigene Lesarten.
 
 ## Geltungsbeginn
 
@@ -31,6 +31,8 @@ erstmals nach dem 31. 12. 2010 eintreten).
 
 * § 9 Abs 1 Satz 4 (Entfallen des Anspruchs, soweit die Zahl der gewährleisteten Spielgelder erreicht ist): Spielgeld
   (§ 8) ist nicht eingegeben.
+* § 9 Abs 2 (Verhinderung durch Schwangerschaft oder menstruationsbedingt: „Das Gleiche gilt“): keine eigene Eingabe; die
+  Verhinderung wird wie eine nach Abs 1 eingegeben.
 * § 9 Abs 3 (wiederkehrende Verhinderung innerhalb eines halben Jahres, halber Bezug für die Zeit über die Fristen hinaus):
   Eingabe der Vorgeschichte fehlt.
 * § 9 Abs 4 (acht Wochen nach der Entbindung, wenn kein Wochengeld besteht): Wochengeld-Anspruch ist eine Tatsache, die
@@ -44,8 +46,8 @@ erstmals nach dem 31. 12. 2010 eintreten).
 
 ## Befunde
 
-* **Die Unfall-Verlängerung hat eine Obergrenze von zwei Wochen (`vollTage`):** Dauert der Unfall 3 Tage, verlängert sich der volle
-  Bezug um 3 Tage (bis Tag 45). Dauert er 60 Tage, verlängert er sich nur um 14 Tage: der volle Bezug reicht bis zum 56. Tag, der
+* **Die Unfall-Verlängerung hat eine Obergrenze von zwei Wochen (`vollTage`):** Dauert der Unfall 3 Tage, ist die Frist 45 Tage
+  (für diese Verhinderung ohne Wirkung; ein Tag nach ihrem Ende gibt `none`). Dauert er 60 Tage, verlängert er sich nur um 14 Tage: der volle Bezug reicht bis zum 56. Tag, der
   halbe bis zum 98. Tag. Die Dauer ist eine Eingabe, die mit dem Tag der Verhinderung zusammenpassen muss (`unfallDauerTage` ist die
   Dauer dieser Verhinderung).
 * **Vorsatz und grobe Fahrlässigkeit schließen den Anspruch ganz aus (`stufe`):** Das ist eine Tatsache, kein Anteil.
@@ -78,6 +80,7 @@ def vollTage (unfall : Bool) (unfallDauerTage : Nat) : Nat :=
 Anspruch aus. Nach dem vollen Bezug folgen sechs Wochen mit halbem Bezug, dann nichts. -/
 def stufe (stichtag : Datum) (verschuldet unfall : Bool) (unfallDauerTage tag : Nat) : Option Stufe :=
   if Datum.lt stichtag ⟨2014, 6, 1⟩ = true then none
+  else if unfall && decide (unfallDauerTage < tag) then none
   else if verschuldet then some .keiner
   else if tag ≤ vollTage unfall unfallDauerTage then some .voll
   else if tag ≤ vollTage unfall unfallDauerTage + 42 then some .halb
@@ -89,10 +92,10 @@ example : stufe ⟨2020, 1, 1⟩ false false 0 42 = some .voll := by decide
 example : stufe ⟨2020, 1, 1⟩ false false 0 43 = some .halb := by decide
 example : stufe ⟨2020, 1, 1⟩ false false 0 84 = some .halb := by decide
 example : stufe ⟨2020, 1, 1⟩ false false 0 85 = some .keiner := by decide
-/-- Unfall von drei Tagen: die Verlängerung beträgt drei Tage, der volle Bezug reicht bis zum 45. Tag. -/
+/-- Unfall von drei Tagen: die Frist des vollen Bezugs ist 45 Tage; einen 45. Tag dieser Verhinderung gibt es nicht (`none`). -/
 example : vollTage true 3 = 45 := by decide
-example : stufe ⟨2020, 1, 1⟩ false true 3 45 = some .voll := by decide
-example : stufe ⟨2020, 1, 1⟩ false true 3 46 = some .halb := by decide
+example : stufe ⟨2020, 1, 1⟩ false true 3 45 = none := by decide
+example : stufe ⟨2020, 1, 1⟩ false true 3 3 = some .voll := by decide
 /-- Unfall von 60 Tagen: die Verlängerung ist auf 14 Tage begrenzt, der volle Bezug endet am 56. Tag. -/
 example : stufe ⟨2020, 1, 1⟩ false true 60 56 = some .voll := by decide
 example : stufe ⟨2020, 1, 1⟩ false true 60 57 = some .halb := by decide

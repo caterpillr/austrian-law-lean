@@ -58,9 +58,8 @@ Wortlaut (Auszug):
 Modelliert ist die Fassung vom 29. Dezember 2026. Die Daten je Bestimmung (RIS, Gesamtfassung): § 2 seit 1. Jänner 2019; § 6 seit 21. Mai 2008;
 § 7, § 15 und § 32 seit 1. Juli 2022; § 9 seit 1. Jänner 2002; § 10 seit 1. Jänner 2019; § 11, § 13 und § 34 seit 14. Mai 2014; § 35 und § 36 seit 31. Dezember 1987;
 § 37 seit 1. Jänner 2019; § 39 seit 17. August 2012; § 41 seit 1. Juli 2022; § 49 und § 52 seit 1. Jänner 2025; § 51 seit 31. Dezember 1987;
-§ 57 seit 20. Jänner 2012. Die Fassungen davor sind nicht verglichen. Die Funktionen ohne Zusatz `…Ab` gelten für jedes Datum, also auch für
-Verfahren vor den Fassungsdaten; nur die `…Ab`-Funktionen geben vor ihrem Fassungsdatum `none`. Für Volksbegehren und Abstimmungen vor einem
-Fassungsdatum sagt das Modell daher nichts, außer über die `…Ab`-Funktionen.
+§ 57 seit 20. Jänner 2012. Die Fassungen davor sind nicht verglichen. Die Funktionen ohne Zusatz `…Ab` rechnen für jedes Datum, ihr Ergebnis gilt aber nur
+für Verfahren ab den Fassungsdaten; die `…Ab`-Funktionen geben davor `none`.
 
 Übergangsrecht: Nach § 97 Abs 2 (Novelle LGBl. Nr. 4/2022) sind Kundmachungen, Verlautbarungen bzw. Auflagen zur öffentlichen Einsicht nach § 41 in der Fassung vor dem 1. Juli 2022, die
 vor diesem Tag begonnen wurden, nach altem Recht zu beenden; `veroeffentlichungRechtzeitigAb` gibt daher erst ab diesem Tag eine Antwort. § 96 Abs 1
@@ -77,6 +76,8 @@ vor diesem Tag begonnen wurden, nach altem Recht zu beenden; `veroeffentlichungR
   Eintragungsfrist (§ 11) und die Stimmkarte (§ 49) rechnet das Modell ohne Verschiebung.
 * **Frist der Eintragung (§ 11 Abs 1):** Acht Wochen sind 56 Tage; der erste Tag der Eintragungsfrist zählt mit, das Ende ist der 56. Tag ab Beginn
   (Lesart). Die Vier-Monats-Grenze wird nach `Datum.plusMonate` vom Zustellungstag gerechnet.
+* **Veröffentlichung der Anordnung (§ 41):** Rückwärtsfrist von sechs Wochen; ob sie vom Sonntag auf den Freitag davor oder den Montag danach rückt,
+  ist nicht geregelt, deshalb dazwischen `offen`. Dass die Kundmachung bis zum Ende des Abstimmungstages stehen muss, ist nicht geprüft.
 * **Mehrheit der Landtagsmitglieder (§ 36):** absolute Mehrheit der Mitglieder (mehr als die Hälfte der Gesamtzahl), Lesart.
 * **„Mehrheit“ bei der Volksabstimmung (§ 57 Abs 2):** Der Wortlaut sagt nicht, auf welche Stimmen sich die Mehrheit bezieht. Das Modell führt
   beide Lesarten, die Mehrheit der gültigen Stimmen und die der Stimmberechtigten; `kundmachungVbg` gibt `offen`, wenn sie verschieden ausgehen.
@@ -96,19 +97,18 @@ ferner LVwG-375-1/2020-R11 (ECLI:AT:LVWGVO:2020:LVwG.375.1.2020.R11, zu § 60 Ab
 (ECLI:AT:VFGH:2006:V17.2005) zu § 60 Abs 2: alle Gemeindeebene, nicht modelliert.
 Für die modellierten Landesbestimmungen wurde damit keine Entscheidung gefunden, die eine Lesart beantwortet. Eine Abfrage beim Justiz entfällt.
 
-Nachabfrage (Leser, 29. Dezember 2026, Stichwortsuche nach Norm und Begriff, Vfgh, Vwgh, Lvwg): zu § 9 (Kaution) wurden Entscheidungstexte
-gefunden, die den Wortlaut bestätigen, ohne neue Lesart: VfGH WI-11/04 (29. September 2005; »Gesamtzahl der Eintragungen nicht wenigstens die Hälfte
-der für ein Volksbegehren erforderlichen Eintragungen«, Kaution nicht zurückzuerstatten), VfGH B1262/01 (4. Dezember 2001; Rückerstattung zur Hälfte
-bei Abweisung nach § 9 Abs 2 L-VAG), VfGH B1304/98 (28. Juni 2001) und VfGH B482/09 (22. September 2009, Fassung 2008, § 59). Zu § 39 Abs 4 und § 49
-Abs 3 (Stimmkarte) gibt es keinen Treffer außer dem Erkenntnis G166/2020 und WI-11/04 (Abstimmungstag, Eingabe gegen das Ergebnis, nicht die Frist).
-Die Entscheidungen sind Quellen für den Wortlaut, keine Rechtssätze im Sinne des Hausstils. ECLI fehlt für die Entscheidungen 2001, 2005 und 2009
-auf der Seite. Zu § 39 Abs 5 (Wahltag) und § 49 Abs 3 keine Entscheidung.
+Nachabfrage (Leser, 29. Dezember 2026, Stichwortsuche nach Norm und Begriff, Vfgh, Vwgh, Lvwg): Zu § 9 (Kaution) äußert sich nur VfGH WI-11/04
+(29. September 2005; keine Bedenken gegen § 9 Abs 3 in Verbindung mit Abs 2; »Gesamtzahl der Eintragungen nicht wenigstens die Hälfte der für ein
+Volksbegehren erforderlichen Eintragungen«, Kaution nicht zurückzuerstatten). Die weiteren Treffer (VfGH B1262/01, B1304/98, B482/09) entscheiden
+nichts zur Kaution nach den modellierten Bestimmungen. Zu § 39 Abs 4 und § 49 Abs 3 (Stimmkarte) gibt es keinen einschlägigen Treffer. Zu § 39 Abs 5
+(Wahltag) keine Entscheidung. ECLI fehlt auf der Seite.
 
 ## Befunde
 
 * **Verweis ins Leere (§ 9 Abs 2):** § 9 Abs 2 verweist auf die Entscheidung „gemäß § 18 Abs. 1“. Im Volltext der Gesamtfassung gibt es keinen § 18
   (die Paragrafen 16 bis 18 fehlen in der Liste der RIS-Gesamtfassung). Die Entscheidung, dass ein Volksbegehren vorliegt, steht heute in § 15 Abs 1.
-  Die Fassungsgeschichte ist nicht geprüft; ob ein Verweis ins Leere oder ein Redaktionsrest vorliegt, ist offen. Das Modell setzt die Kaution nach
+  In der Fassung, die VfGH WI-11/04 wiedergibt (Verfahren 2004), war § 18 Abs 1 die Ergebnisbestimmung; der Verweis ist offenbar bei einer
+  späteren Neufassung stehen geblieben. Die Novellen sind nicht einzeln verglichen. Das Modell setzt die Kaution nach
   dem Ergebnis des § 15 an (`kautionErstattung`, Eingabe `vorliegt`).
 * **Zehn Prozent (§ 15 Abs 1):** Die Feststellung, ob das Volksbegehren von wenigstens 10 % der Stimmberechtigten gestellt wurde, ist eine eigene
   Prüfung, die zum Volksbegehren hinzutritt. Die Zahl, ab der ein Volksbegehren vorliegt, steht in der Landesverfassung (nicht gelesen); sie ist
@@ -116,7 +116,7 @@ auf der Seite. Zu § 39 Abs 5 (Wahltag) und § 49 Abs 3 keine Entscheidung.
 * **Kaution (§ 9):** 720 Euro. Ganz zurück bei Volksbegehren oder Rückzug, halb bei Abweisung oder wenigstens der Hälfte der erforderlichen
   Eintragungen (`halbeErreicht`, mit der Zahl der erforderlichen Eintragungen als Eingabe), sonst verfallen.
 * **Sechzehn Wochen (§ 39 Abs 4):** Zwischen Kenntnis und Abstimmungstag sind höchstens 16 Wochen; der Abstimmungstag ist ein Sonntag. Die Grenze
-  liegt bei 112 Tagen: der letzte Sonntag darin ist zulässig, der nächste Sonntag (119 Tage) nicht (`abstimmungstag_16_wochen`). Bei außerordentlichen
+  liegt bei 112 Tagen: der letzte Sonntag darin ist zulässig, der nächste Sonntag (119 Tage) nicht (`abstimmungstag_16_wochen`); der 113. Tag ist `offen`. Bei außerordentlichen
   Verhältnissen gilt die Grenze nicht; das Modell gibt dann `offen`, weil die Zwölf-Wochen-Regel nicht modelliert ist.
 * **Schwelle der Volksabstimmung (§ 34 Abs 1):** 10.000 Antragsberechtigte oder zehn Gemeinden oder die Mehrheit der Landtagsmitglieder (§§ 34
   bis 36), Grenzen beidseitig (`antragQuorumErreicht`). Ob der Gesetzesbeschluss nicht dringlicher Natur ist (§ 32 Abs 1) und ob die Volksabstimmung
@@ -133,8 +133,8 @@ auf der Seite. Zu § 39 Abs 5 (Wahltag) und § 49 Abs 3 keine Entscheidung.
 
 * § 1 (Geltungsbereich), § 3 bis § 5 (Behörden, Vertrauenspersonen), § 7a (Anbringen), § 8 (Antrag, Bevollmächtigte) und § 12 bis § 14 (Veröffentlichung,
   Eintragung, Abschluss; Bestätigung der Eintragung: Form).
-* § 16 bis § 18 (im Volltext nicht enthalten, siehe Befunde), § 19 bis § 31 (Vorlage an Landesregierung und Landtag, Volksbegehren nach dem
-  Gemeindegesetz, Anordnung nach der Landesverfassung; nicht Gegenstand des Modells).
+* § 16 bis § 18 (im Volltext nicht enthalten, siehe Befunde); § 19 bis § 23 (Volksbegehren auf Antrag von Gemeinden nach der Landesverfassung mit eigener
+  Schwelle in § 21 Abs 1, Vorlage an Landesregierung und Landtag); § 24 bis § 29 (Gemeindeebene); § 30 und § 31 (Volksabstimmung ohne Antrag).
 * § 15 Abs 1 Satz 1: die Landeswahlbehörde entscheidet innerhalb von zwei Wochen nach Einlangen aller Niederschriften (Verfahrensfrist, nicht modelliert).
 * § 39 Abs 1 bis 3 und 6, § 39 Abs 4 letzter Satz (Stichtag = Tag der Anordnung); § 57 Abs 1 und 3 (Amtsblatt, Mitteilung an den Landtag).
 * § 2 Abs 2 (Antragsberechtigung: Wählerkartei, 16 Jahre) und § 49 Abs 1 (Anspruch nur bei voraussichtlicher Verhinderung).
@@ -196,9 +196,11 @@ def eintragungsfristZulaessig (zustellung beginn : AustrianLawLean.Grundlagen.Da
     (AustrianLawLean.Grundlagen.Datum.le (AustrianLawLean.Grundlagen.Datum.plusTage zustellung 7) beginn &&
       AustrianLawLean.Grundlagen.Datum.le ende (AustrianLawLean.Grundlagen.Datum.plusMonate zustellung 4))
 
-/-- § 32 Abs 2: Unterschriften binnen acht Wochen nach der Beschlussfassung in dritter Lesung (56 Tage danach, Lesart). -/
+/-- § 32 Abs 2: Unterschriften binnen acht Wochen nach der Beschlussfassung in dritter Lesung (56 Tage danach, Lesart). Vor dem Tag der
+    Beschlussfassung eingebrachte Unterschriften sind nicht „nach“ ihr (`nein`). `einreichung` ist der Tag des Einlangens. -/
 def antragsfristRechtzeitig (beschluss einreichung : AustrianLawLean.Grundlagen.Datum) : Wertung :=
-  rechtzeitigMitOderOhneVerschiebung (AustrianLawLean.Grundlagen.Datum.plusTage beschluss 56) einreichung
+  if AustrianLawLean.Grundlagen.Datum.lt einreichung beschluss then .nein
+  else rechtzeitigMitOderOhneVerschiebung (AustrianLawLean.Grundlagen.Datum.plusTage beschluss 56) einreichung
 
 /-- § 34 Abs 1, § 35 Abs 1, § 36: das Quorum für eine Volksabstimmung ist erreicht, wenn 10.000 Antragsberechtigte, zehn Gemeinden oder die
     Mehrheit der Landtagsmitglieder (mehr als die Hälfte der Gesamtzahl) den Antrag stellen. Zahlen und Mehrheit sind Eingaben. Ob die Volksabstimmung
@@ -206,26 +208,33 @@ def antragsfristRechtzeitig (beschluss einreichung : AustrianLawLean.Grundlagen.
 def antragQuorumErreicht (antragsberechtigte gemeinden landtagsmitglieder gesamtzahl : Nat) : Bool :=
   decide (10000 ≤ antragsberechtigte) || decide (10 ≤ gemeinden) || decide (gesamtzahl < 2 * landtagsmitglieder)
 
-/-- § 39 Abs 4 und 5: Der Abstimmungstag ist ein Sonntag, er liegt ab der Kenntnis (einschließlich des Kenntnistages; Kenntnis durch Beschluss
-    nach § 31 Abs 2, Verordnung, Entscheidung nach § 37, § 30 oder § 38 als Eingabe) und höchstens 112 Tage (16 Wochen) danach. Mit einer
+/-- § 39 Abs 4 und 5: Der Abstimmungstag ist ein Sonntag, er liegt nicht vor der Kenntnis (der Kenntnistag selbst ist kein Ausschluss; Kenntnis durch Beschluss
+    nach § 31 Abs 2, Verordnung, Entscheidung nach § 37, § 30 oder § 38 als Eingabe) und höchstens 112 Tage (16 Wochen) danach; am 113. Tag ist `offen`, weil „zwischen“ beiden Tagen dann genau 112 volle Tage liegen. Mit einer
     außerordentlichen Lage (`ausserordentlich` nicht `.nein`) ist auch ein Sonntag vor der Kenntnis `offen`.
     Ein Wahltag (§ 39 Abs 5, Eingabe `wahltag`) ist ausgeschlossen. Ist eine außerordentliche Lage möglich (Eingabe `ausserordentlich`, Satz 3 nicht
     modelliert), gibt es `offen`, sofern die Grenze nicht eingehalten ist. -/
 def abstimmungstagVbg (kenntnis tag : AustrianLawLean.Grundlagen.Datum) (wahltag ausserordentlich : Wertung) : Wertung :=
   let sonntag := Wertung.ofBool (decide (tag.wochentag = 6))
-  let imRahmen := Wertung.ofBool (AustrianLawLean.Grundlagen.Datum.le kenntnis tag &&
-    AustrianLawLean.Grundlagen.Datum.le tag (AustrianLawLean.Grundlagen.Datum.plusTage kenntnis 112))
+  let imRahmen : Wertung :=
+    if !AustrianLawLean.Grundlagen.Datum.le kenntnis tag then .nein
+    else if AustrianLawLean.Grundlagen.Datum.le tag (AustrianLawLean.Grundlagen.Datum.plusTage kenntnis 112) then .ja
+    else if decide (tag = AustrianLawLean.Grundlagen.Datum.plusTage kenntnis 113) then .offen
+    else .nein
   match ausserordentlich with
   | .nein => Wertung.und sonntag (Wertung.und imRahmen (Wertung.nicht wahltag))
   | _ => Wertung.und (Wertung.und sonntag (Wertung.nicht wahltag)) (Wertung.oder imRahmen .offen)
 
 /-- § 41 Satz 1: Die Verordnung ist spätestens sechs Wochen (42 Tage) vor dem Abstimmungstag auf dem Veröffentlichungsportal zu veröffentlichen
-    (Lesart: der Tag der Veröffentlichung ist der letzte zulässige). Rechnung vorwärts: Veröffentlichung + 42 Tage ≤ Abstimmungstag. -/
-def veroeffentlichungRechtzeitig (abstimmung veroeffentlichung : AustrianLawLean.Grundlagen.Datum) : Bool :=
-  AustrianLawLean.Grundlagen.Datum.le (AustrianLawLean.Grundlagen.Datum.plusTage veroeffentlichung 42) abstimmung
+    Rechnung vorwärts vom Tag der Veröffentlichung. Weil der Abstimmungstag ein Sonntag ist, ist der letzte rechnerische Tag (42 Tage davor) auch einer;
+    ob eine Rückwärtsfrist dann auf den Freitag davor oder den Montag danach rückt, sagt der Text nicht: 41 bis 43 Tage vorher ist `offen`, ab 44 Tagen
+    `ja`, ab 40 Tagen `nein`. -/
+def veroeffentlichungRechtzeitig (abstimmung veroeffentlichung : AustrianLawLean.Grundlagen.Datum) : Wertung :=
+  if AustrianLawLean.Grundlagen.Datum.le (AustrianLawLean.Grundlagen.Datum.plusTage veroeffentlichung 44) abstimmung then .ja
+  else if AustrianLawLean.Grundlagen.Datum.le (AustrianLawLean.Grundlagen.Datum.plusTage veroeffentlichung 41) abstimmung then .offen
+  else .nein
 
 /-- § 49 Abs 3: Die schriftliche Beantragung einer Stimmkarte ist bis spätestens am Mittwoch vor dem Abstimmungstag zulässig (Lesart: der ganze
-    Mittwoch zählt), und bei persönlicher Übergabe an eine bevollmächtigte Person (Eingabe `uebergabeMoeglich`) bis Freitag 12.00 Uhr: der
+    Mittwoch zählt; `antrag` ist der Tag des Einlangens, § 6 Abs 1 Satz 2), und bei persönlicher Übergabe an eine bevollmächtigte Person (Eingabe `uebergabeMoeglich`) bis Freitag 12.00 Uhr: der
     Donnerstag gilt dann ganz, der Freitag selbst ist `offen`. Rechnung vorwärts vom Antrag. -/
 def stimmkarteSchriftlich (abstimmung antrag : AustrianLawLean.Grundlagen.Datum) (uebergabeMoeglich : Bool) : Wertung :=
   if AustrianLawLean.Grundlagen.Datum.le (AustrianLawLean.Grundlagen.Datum.plusTage antrag 4) abstimmung then .ja
@@ -293,7 +302,7 @@ def kautionErstattungAb (stichtag : AustrianLawLean.Grundlagen.Datum) (vorliegt 
 
 /-- § 41 Satz 1 in der Fassung seit 1. Juli 2022 (§ 97 Abs 2: Auflagen vor diesem Tag nach altem Recht zu beenden): keine Antwort für Verfahren
     davor (`none`). -/
-def veroeffentlichungRechtzeitigAb (stichtag abstimmung veroeffentlichung : AustrianLawLean.Grundlagen.Datum) : Option Bool :=
+def veroeffentlichungRechtzeitigAb (stichtag abstimmung veroeffentlichung : AustrianLawLean.Grundlagen.Datum) : Option Wertung :=
   mitFassung ⟨2022, 7, 1⟩ stichtag (veroeffentlichungRechtzeitig abstimmung veroeffentlichung)
 
 /-- § 15 Abs 1 (Fassung seit 1. Juli 2022): 10 %. -/
@@ -338,10 +347,10 @@ theorem vbg_fassung_grenze :
 /-! ## Beispiele und Sätze -/
 
 /-- Beispiel der Übergangsregel (§ 97 Abs 2): eine Veröffentlichung für eine Abstimmung am 7. Februar 2027, deren Verfahren am 30. Juni 2022 begann,
-    hat keine Antwort (`none`); eine Veröffentlichung am 27. Dezember 2026 ist für dieselbe Abstimmung zulässig (`some true`). -/
+    hat keine Antwort (`none`); eine Veröffentlichung am 14. Dezember 2026 ist für dieselbe Abstimmung zulässig (`some .ja`). -/
 theorem veroeffentlichung_uebergang :
-    veroeffentlichungRechtzeitigAb ⟨2022, 6, 30⟩ ⟨2027, 2, 7⟩ ⟨2026, 12, 27⟩ = none ∧
-      veroeffentlichungRechtzeitigAb ⟨2026, 12, 1⟩ ⟨2027, 2, 7⟩ ⟨2026, 12, 27⟩ = some true := by
+    veroeffentlichungRechtzeitigAb ⟨2022, 6, 30⟩ ⟨2027, 2, 7⟩ ⟨2026, 12, 14⟩ = none ∧
+      veroeffentlichungRechtzeitigAb ⟨2026, 12, 1⟩ ⟨2027, 2, 7⟩ ⟨2026, 12, 14⟩ = some .ja := by
   decide +kernel
 
 /-- § 9 Abs 2: Kaution 720 Euro bei Volksbegehren; halb (360) bei Abweisung. -/
@@ -365,9 +374,11 @@ theorem abstimmungstag_16_wochen :
       abstimmungstagVbg ⟨2027, 1, 3⟩ ⟨2027, 5, 2⟩ .nein .ja = .offen ∧ abstimmungstagVbg ⟨2027, 1, 3⟩ ⟨2026, 12, 27⟩ .nein .nein = .nein := by
   decide +kernel
 
-/-- § 41 Satz 1: Abstimmungstag Sonntag 7. Februar 2027: die Veröffentlichung am 27. Dezember 2026 ist sechs Wochen vorher (zulässig), am 28. Dezember nicht. -/
+/-- § 41 Satz 1: Abstimmungstag Sonntag 7. Februar 2027: Veröffentlichung bis Freitag 25. Dezember (44 Tage) `ja`, 26. bis 28. Dezember `offen`
+    (Verschiebung einer Rückwärtsfrist nicht geregelt), ab 29. Dezember `nein`. -/
 theorem vbg_veroeffentlichung_grenze :
-    veroeffentlichungRechtzeitig ⟨2027, 2, 7⟩ ⟨2026, 12, 27⟩ = true ∧ veroeffentlichungRechtzeitig ⟨2027, 2, 7⟩ ⟨2026, 12, 28⟩ = false := by
+    veroeffentlichungRechtzeitig ⟨2027, 2, 7⟩ ⟨2026, 12, 25⟩ = .ja ∧ veroeffentlichungRechtzeitig ⟨2027, 2, 7⟩ ⟨2026, 12, 26⟩ = .offen ∧
+      veroeffentlichungRechtzeitig ⟨2027, 2, 7⟩ ⟨2026, 12, 28⟩ = .offen ∧ veroeffentlichungRechtzeitig ⟨2027, 2, 7⟩ ⟨2026, 12, 29⟩ = .nein := by
   decide +kernel
 
 /-- § 49 Abs 3: Abstimmungstag Sonntag 7. Februar 2027. Ohne Übergabe: schriftlich bis Mittwoch 3. Februar, nicht mehr am Donnerstag. Mit
@@ -413,6 +424,15 @@ theorem eintragungsfrist_frueh :
 theorem eintragungsfrist_spaet :
     eintragungsfristZulaessig ⟨2027, 1, 4⟩ ⟨2027, 3, 10⟩ = .ja ∧ eintragungsfristZulaessig ⟨2027, 1, 4⟩ ⟨2027, 3, 11⟩ = .nein := by
   decide +kernel
+
+/-- § 32 Abs 2: Unterschriften, die am Tag vor der Beschlussfassung eingelangt sind, zählen nicht. -/
+theorem vbg_antrag_vor_beschluss : antragsfristRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 1, 3⟩ = .nein := by decide +kernel
+
+/-- § 39 Abs 4: Kenntnis am Samstag 2. Jänner 2027, der 113. Tag (Sonntag 25. April) ist `offen`. -/
+example : abstimmungstagVbg ⟨2027, 1, 2⟩ ⟨2027, 4, 25⟩ .nein .nein = .offen := by decide +kernel
+
+/-- § 49 Abs 3: ist der Mittwoch ein Feiertag (6. Jänner 2027, Abstimmung 10. Jänner), verschiebt der Text nichts: am Donnerstag ohne Übergabe `nein`. -/
+example : stimmkarteSchriftlich ⟨2027, 1, 10⟩ ⟨2027, 1, 7⟩ false = .nein := by decide +kernel
 
 /-- § 10 Abs 1: Entscheidung innerhalb von vier Wochen nach dem Eingang am Montag 4. Jänner 2027: am 1. Februar 2027 noch rechtzeitig, am 2. Februar
     nicht mehr. -/

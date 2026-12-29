@@ -18,7 +18,8 @@ open AustrianLawLean.Grundlagen.Fristende (Regel argKalender)
 open AustrianLawLean.AtomHG.Haftung in
 /-- **Frage:** Ein Betreiber einer Kernanlage will seine Haftpflichtversicherung abschließen. Reicht eine Versicherung mit 406 Millionen
     Euro je Versicherungsfall und 40,6 Millionen Euro für Zinsen und Kosten?
-    **Antwort:** Ja, genau dieser Betrag reicht (§ 6 Abs 2 Atomhaftungsgesetz). Ein Cent weniger beim Hauptbetrag reicht nicht. -/
+    **Antwort:** Ja, die Beträge reichen genau; ein Cent weniger beim Hauptbetrag reicht nicht. Der Versicherer muss außerdem in
+    Österreich dazu berechtigt sein und es muss österreichisches Recht gelten (§§ 6 Abs 2 und 8 Atomhaftungsgesetz). -/
 theorem frage_deckung_betrieb :
     deckungAusreichend (betriebHauptbetrag .kernanlage) (betriebZinsKosten .kernanlage)
       (betriebHauptbetrag .kernanlage) (betriebZinsKosten .kernanlage) = true ∧
@@ -36,10 +37,10 @@ theorem frage_radionuklid_privat :
   decide
 
 open AustrianLawLean.AtomHG.Haftung in
-/-- **Frage:** Ich bin am 1. März 2003 durch eine Strahlenbelastung an meiner Arbeit gehindert und habe dadurch einen Verdienstentgang
-    von 50 000 Euro. Wird er mir voll ersetzt?
-    **Antwort:** Nein, höchstens 40 600 Euro je Person (§ 11 Abs 4 Atomhaftungsgesetz); der Höchstbetrag gilt für Ereignisse ab dem
-    1. Jänner 2002. -/
+/-- **Frage:** Am 1. März 2003 konnte ich wegen vorbeugender Maßnahmen gegen eine Strahlengefahr nicht arbeiten, ohne selbst
+    verletzt zu sein, und habe 50 000 Euro Verdienst verloren. Wird mir das voll ersetzt?
+    **Antwort:** Nein, höchstens 40 600 Euro je Person; das gilt für Ereignisse ab dem 1. Jänner 2002 (§ 11 Abs 4
+    Atomhaftungsgesetz). Für Verletzte gilt diese Grenze nicht. -/
 theorem frage_hoechstbetrag_atomhg :
     ersatzBegrenzt ⟨2003, 3, 1⟩ 5000000 = .betrag 4060000 := by
   decide
@@ -51,7 +52,7 @@ open AustrianLawLean.AtomHG.Haftung in
     (Art 5 EuFrÜb) am Montag, 3. Juni 2024. Die dreißig Jahre ab dem Schaden sind nicht erreicht. Eine Hemmung wird nicht geprüft
     (§ 20 Atomhaftungsgesetz). -/
 theorem frage_verjaehrung_atomhg :
-    verjaehrungsWertung argKalender ⟨2019, 6, 1⟩ ⟨2021, 6, 1⟩ none ⟨2024, 6, 1⟩ = .nein := by
+    verjaehrungsWertung argKalender ⟨2019, 6, 1⟩ ⟨2019, 6, 1⟩ ⟨2021, 6, 1⟩ none ⟨2024, 6, 1⟩ = .nein := by
   decide
 
 /-! ## Heeresentschädigungsgesetz -/
@@ -78,8 +79,8 @@ open AustrianLawLean.HEG.Entschaedigung in
 /-- **Frage:** Ich bekomme eine einkommensabhängige Leistung aus dem Heeresentschädigungsgesetz. Am 3. März 2017 habe ich erfahren, dass
     sich mein Einkommen geändert hat. Bis wann muss ich es melden?
     **Antwort:** Bis Freitag, 17. März 2017, wenn zwei Wochen ab dem Tag der Kenntnis gerechnet werden (§ 37 Satz 1
-    Heeresentschädigungsgesetz; der Tag der Kenntnis zählt nicht mit, siehe Modul). Die Anzeigepflicht endet mit der ersten Altersrente
-    (§ 37 Satz 2). -/
+    Heeresentschädigungsgesetz; der Tag der Kenntnis zählt nicht mit). Die Anzeigepflicht entfällt, sobald Sie erstmals eine aus
+    Altersgründen gewährte Pension gemeldet haben (§ 37 Satz 2). -/
 theorem frage_anzeige_heg :
     anzeigeRechtzeitig Regel.zivilrecht argKalender ⟨2017, 3, 3⟩ ⟨2017, 3, 17⟩ = .ja := by
   decide

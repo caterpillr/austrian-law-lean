@@ -11,7 +11,7 @@ Dokumentnummern: § 17 `NOR40123168` (seit 1. 1. 2011), § 44 `NOR40123195` (sei
 ist im RIS-Verzeichnis (Stand 28. 12. 2026) eingetragen.
 
 Zitate (Wortlaut der Fassung):
-* **§ 17 Abs 2 Z 1:** „das Mitglied in der Zeit vom Beginn der Abendvorstellung bis zum Beginn der Abendvorstellung am
+* **§ 17 Abs 2 Z 1:** das Mitglied darf „vom Beginn der Abendvorstellung bis zum Beginn der Abendvorstellung am
   nächsten Tag (Arbeitstag) nicht länger als acht Stunden beschäftigt werden darf;“
 * **§ 17 Abs 3 (Auszug):** „Dem Mitglied ist in jeder Kalenderwoche eine ununterbrochene Ruhezeit von 36 Stunden zu gewähren, die
   einen ganzen Wochentag einzuschließen hat.“
@@ -27,13 +27,14 @@ Die Durchrechnung über 14 Tage ist eine Lesart: „innerhalb von 14 Tagen eine 
 
 ## Rechtsprechung
 
-Abfrage im RIS (29. 12. 2026, Nachtabruf und Leser): OGH-Wortsuche „Theaterarbeitsgesetz“ 15 Treffer (ein Rechtssatz, RS0008979, 1990, und 14 Entscheidungen von 2008 bis 2025), VwGH und VfGH 0, BVwG 8 und LVwG 40 (nur gezählt). Normsuche OGH für § 9, 15, 17, 25, 26, 27 und 44: je 0 Treffer. Die Entscheidungen sind nicht inhaltlich ausgewertet; sie können zu den Lesarten dieses Moduls etwas sagen und werden vor dem Merge gelesen. Die Lesarten sind eigene Lesarten.
+Abfrage im RIS (29. 12. 2026, Nachtabruf und Leser): OGH-Wortsuche „Theaterarbeitsgesetz“ 15 Treffer (ein Rechtssatz, RS0008979, 1990, und 14 Entscheidungen von 2008 bis 2025), VwGH und VfGH 0, BVwG 8 und LVwG 40 (nur gezählt). Normsuche OGH für § 9, 15, 17, 25, 26, 27 und 44: je 0 Treffer. Die Entscheidungen sind nicht inhaltlich ausgewertet; sie können zu den Lesarten dieses Moduls etwas sagen. Die Lesarten sind eigene Lesarten.
 
 ## Geltungsbeginn
 
 Die Paragraphen gelten in der Fassung vom 1. 1. 2011 (§ 46 Abs 1) für Verträge, deren vertraglicher Beginn nach dem 31. 12. 2010 liegt.
-Nach § 46 Abs 3 gilt das Gesetz auch für Schauspielerinnen und Schauspieler mit einem Beginn vor 2011; ob dafür die Wochenruhe
-dieses Gesetzes oder die des Schauspielergesetzes gilt, ist nicht geprüft. Deshalb gibt `wochenruheZu` vor 2011 `none`.
+Nach § 46 Abs 3 gilt das Gesetz auch für Arbeitsverhältnisse im Sinn des § 1 Abs 1 Schauspielergesetz mit einem Beginn vor 2011.
+`wochenruheZu` gibt vor 2011 deshalb nur für diese ein Ergebnis (`schauspielerVertrag`), sonst `none`. Kollektivvertragliche
+Ruhezeitregeln von vorher bleiben nach § 46 Abs 7 wirksam (nicht eingegeben).
 
 ## Nicht modelliert
 
@@ -51,7 +52,8 @@ dieses Gesetzes oder die des Schauspielergesetzes gilt, ist nicht geprüft. Desh
 
 * **Die 36 Stunden müssen einen ganzen Wochentag einschließen (`wochenruheEingehalten`):** Eine Ruhe von 36 Stunden von
   Montag 4 Uhr bis Dienstag 16 Uhr reicht nicht, weil kein ganzer Tag darin liegt. Beides ist eine Bedingung für die einzelne Woche;
-  eine kürzere Ruhe in einer einzelnen Woche ist nur im Ausgleich über 14 Tage möglich (`durchrechnungEingehalten`).
+  eine kürzere Ruhe in einer einzelnen Woche braucht einen Ausgleich, nach dem Gesetz selbst über 14 Tage (`durchrechnungEingehalten`);
+  längere Durchrechnungszeiträume und die Zusammenfassung nach § 17 Abs 4 bis 6 sind nicht modelliert.
 * **Kurze Ruhezeiten zählen beim Ausgleich nicht (`durchrechnungEingehalten`):** Eine Ruhe von 23 Stunden zählt gar nicht,
   auch nicht zu einer langen Ruhe hinzu. Nur Ruhezeiten von mindestens 24 Stunden gehen in die Summe ein.
 * **Beschäftigung in der Ruhezeit: keine Ausnahme nach einer Zusammenfassung (`beschaeftigungInRuhezeit`):** Bei einer
@@ -72,10 +74,11 @@ Durchrechnung über 14 Tage (`durchrechnungEingehalten`), nicht diese Funktion. 
 def wochenruheEingehalten (stunden : Nat) (ganzerWochentag : Bool) : Bool :=
   decide (36 ≤ stunden) && ganzerWochentag
 
-/-- Wochenruhe für Verträge mit vertraglichem Beginn nach dem 31. 12. 2010 (§ 46 Abs 1; `stichtag` ist der Beginn). `none` davor:
-das Gesetz gilt dort nur über § 46 Abs 3 (Schauspielerverträge, nicht geprüft). -/
-def wochenruheZu (stichtag : Datum) (stunden : Nat) (ganzerWochentag : Bool) : Option Bool :=
-  if Datum.lt ⟨2010, 12, 31⟩ stichtag = true then some (wochenruheEingehalten stunden ganzerWochentag) else none
+/-- Wochenruhe nach diesem Gesetz: für Verträge mit vertraglichem Beginn nach dem 31. 12. 2010 (§ 46 Abs 1; `stichtag` ist der
+Beginn) und, bei früherem Beginn, für Arbeitsverhältnisse im Sinn des § 1 Abs 1 Schauspielergesetz (§ 46 Abs 3;
+`schauspielerVertrag`). Sonst `none`. -/
+def wochenruheZu (stichtag : Datum) (schauspielerVertrag : Bool) (stunden : Nat) (ganzerWochentag : Bool) : Option Bool :=
+  if Datum.lt ⟨2010, 12, 31⟩ stichtag || schauspielerVertrag then some (wochenruheEingehalten stunden ganzerWochentag) else none
 
 /-- Durchrechnung über 14 Tage (§ 17 Abs 3 Satz 2 und 4, § 44 Abs 1): Es zählen nur Ruhezeiten von mindestens 24 Stunden
 (`perioden` in Stunden); ihre Summe muss mindestens 72 Stunden sein (Lesart: 36 Stunden im Durchschnitt je Woche). -/
@@ -106,8 +109,9 @@ def beschaeftigungAnderer (gefahr betriebsstoerung : Bool) : Wertung :=
 /-! ## Beispiele an den Grenzen -/
 
 example : wochenruheEingehalten 36 true = true := by decide
-example : wochenruheZu ⟨2011, 1, 1⟩ 36 true = some true := by decide
-example : wochenruheZu ⟨2010, 12, 31⟩ 36 true = none := by decide
+example : wochenruheZu ⟨2011, 1, 1⟩ false 36 true = some true := by decide
+example : wochenruheZu ⟨2010, 12, 31⟩ false 36 true = none := by decide
+example : wochenruheZu ⟨2010, 12, 31⟩ true 36 true = some true := by decide
 example : wochenruheEingehalten 35 true = false := by decide
 /-- 36 Stunden ohne ganzen Wochentag reichen nicht. -/
 example : wochenruheEingehalten 36 false = false := by decide

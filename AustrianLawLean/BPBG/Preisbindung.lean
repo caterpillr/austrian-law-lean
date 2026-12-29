@@ -34,7 +34,7 @@ Zitate (wörtlich aus dem RIS-Text, Fassung 29. 12. 2026):
   gibt dann `offen` (nie `erlaubt`): § 7 Abs 1 knüpft an den festgesetzten Preis, und ob die fehlende Bekanntmachung ihn unwirksam macht, sagt der Text nicht (Lesart).
 * **Monate zurück (§ 7 Abs 3):** „vor mehr als 24 Monaten“ und „länger als sechs Monate zurückliegt“ zählen Kalendermonate zurück
   (`DatumZurueck.monateZurueck`). Fällt der Stichtag auf einen Tag, den der Zielmonat nicht hat (31. August minus sechs Monate),
-  ist ein Tag im Zielmonat `offen`, davor `ja`, danach `nein` (Lesart: gleiche Tagzahl oder Monatsende, § 902 Abs 2 ABGB; das Gesetz sagt nichts).
+  ist nur der Monatsletzte des Zielmonats `offen`, jeder frühere Tag `ja`, jeder spätere `nein` (Lesart: gleiche Tagzahl oder Monatsende, § 902 Abs 2 ABGB; das Gesetz sagt nichts).
 * **Ausnahme und Nachweis (§ 7 Abs 3 Satz 2 und Abs 4):** Die Ausnahme berufen kann sich nur, wer die Ankündigung „Lagerabverkauf“
   gemacht hat. Das Vorliegen der Voraussetzungen muss die Letztverkäuferin oder der Letztverkäufer nachweisen (Abs 4). Die Eingabe
   `nachweis` ist `ja`, wenn der Nachweis gelingt, `nein`, wenn er scheitert, und `offen`, wenn er noch nicht geprüft ist.
@@ -46,7 +46,8 @@ Zitate (wörtlich aus dem RIS-Text, Fassung 29. 12. 2026):
 
 * **Reichweite (§ 2, § 8):** `preisRegel` und `preisErlaubt` beantworten nur § 7 (Unterschreitung bis 5 % und Lagerabverkauf). Ein
   Verkauf an Bibliotheken, Hörer, Eigenbedarf oder als Mängelexemplar ist nach den Funktionen des § 8 zu beurteilen; `verboten` heißt
-  dann nur: nicht nach § 7 zulässig. Der Anwendungsbereich des § 2 (deutschsprachige Bücher, E-Books, Musikalien) ist vorausgesetzt,
+  dann nur: nicht nach § 7 zulässig. § 7 Abs 1 gilt nur für den Verkauf durch Letztverkäuferinnen und Letztverkäufer an
+  Letztverbraucherinnen und Letztverbraucher: `preisErlaubt` fragt das ab (`letztverkauf`), `preisRegel` setzt es voraus. Der Anwendungsbereich des § 2 (deutschsprachige Bücher, E-Books, Musikalien) ist vorausgesetzt,
   nicht eingegeben; fremdsprachige Bücher sind nicht geregelt.
 
 ## Modell
@@ -69,13 +70,14 @@ Verkaufs, nicht der Tag der Festsetzung). Schulbuchaktion (§ 8 Abs 3): das Gese
 * § 8 Abs 1 Z 1 (Bibliotheken, 10 %) und Z 2 (Hörerschein, 20 %, nur wenn ein Hörerscheinpreis festgelegt ist und der Hörerschein
   vorgelegt wird): Grenzen, keine festen Werte („maximal“).
 * § 8 Abs 2 (freies Ermessen): ohne Grenze für Verlegerinnen und Verleger, Importeurinnen und Importeure, Buchhändlerinnen und
-  Buchhändler und deren Arbeitnehmer (Eigenbedarf) sowie für Autorinnen und Autoren des Verlags (Eigenbedarf).
+  Buchhändler und deren Arbeitnehmer sowie für Autorinnen und Autoren des Verlags. Für Arbeitnehmer und Autoren gilt das nur für den
+  Eigenbedarf; ob „für deren Eigenbedarf“ auch die Unternehmen der Z 1 bindet, ist offen.
 
 ## Nicht modelliert
 
 * § 4 Abs 2 und 3 (Import und Reimport; der Handelsvorteil in § 4 Abs 3 ist eine Wertungsfrage): nicht berechnet.
-* § 5 Abs 1 bis 3 (Referenzdatenbank, Fristen der Bekanntmachung ‚
-rechtzeitig vor dem ersten Inverkehrbringen‘, Website des
+* § 5 Abs 1 bis 3 (Referenzdatenbank, Fristen der Bekanntmachung
+  ‚rechtzeitig vor dem ersten Inverkehrbringen‘, Website des
   Fachverbands): nicht berechnet; die Eingabe `bekannt` setzt die Bekanntmachung voraus.
 * § 6 (Auskunftspflicht binnen 14 Tagen, Abs 1 und 2): die Frist ist im Text genannt, aber nicht modelliert (Verschiebung unklar).
 * § 7 Abs 2 (Ankündigungsverbot im Wettbewerb): ein Verbot der Ankündigung, kein Modell des Ergebnisses; nicht modelliert.
@@ -89,7 +91,7 @@ rechtzeitig vor dem ersten Inverkehrbringen‘, Website des
   durchsucht: keine Entscheidung zu „Buchpreisbindungsgesetz“ gefunden).
 -/
 
--- Modultabelle: § 7 Abs 1 und 3, § 8 Abs 1 bis 3, § 10 und § 13 BPBG | `unterschreitung_bis_5_scharf`, `ohne_ankuendigung_kein_lagerfall`
+-- Modultabelle: § 7 Abs 1 und 3, § 8 Abs 1 bis 3, § 10 und § 13 BPBG | `unterschreitung_ueber_5_verboten`, `ohne_ankuendigung_kein_lagerfall`
 
 namespace AustrianLawLean.BPBG
 
@@ -141,13 +143,13 @@ structure Lagerfall where
   nachweis : Wertung
 
 /-- Ob der Tag `x` mehr als `n` Monate vor `heute` liegt (§ 7 Abs 3: „vor mehr als 24 Monaten“, „länger als sechs Monate“).
-    Hat der Zielmonat den Tag von `heute` nicht (31. August minus sechs Monate), gilt: `x` vor dem ersten Tag des Zielmonats `ja`,
-    im Zielmonat `offen`, danach `nein` (Lesart). -/
+    Hat der Zielmonat den Tag von `heute` nicht (31. August minus sechs Monate), gilt: `x` vor dem Monatsletzten `ja`,
+    am Monatsletzten `offen`, danach `nein` (Lesart). -/
 def vorNMonaten (x heute : Datum) (n : Nat) : Wertung :=
   let g := AustrianLawLean.Grundlagen.DatumZurueck.monateZurueck heute n
   if heute.tag ≤ Datum.tageImMonat g.jahr g.monat then
     (if Datum.lt x g then .ja else .nein)
-  else if Datum.lt x ⟨g.jahr, g.monat, 1⟩ then .ja
+  else if Datum.lt x g then .ja
   else if Datum.le x g then .offen
   else .nein
 
@@ -170,29 +172,34 @@ def preisRegel (bekannt : Bool) (mindestCent verkaufCent : Nat) (l : Lagerfall) 
     | .nein => .verboten
     | .offen => .offen
 
-/-- § 8 Abs 1 Z 1: Verkauf an öffentliche und Schulbibliotheken „im Ausmaß von maximal 10%“. -/
+/-- § 8 Abs 1 Z 1: Verkauf an öffentliche und Schulbibliotheken „im Ausmaß von maximal 10%“. `false` heißt nur: nicht nach § 8 zulässig. -/
 def bibliothekZulaessig (mindestCent verkaufCent : Nat) : Bool := decide (90 * mindestCent ≤ 100 * verkaufCent)
 
 /-- § 8 Abs 1 Z 2: Hörerschein, nur wenn für das Buch ein Hörerscheinpreis festgelegt ist, „im Ausmaß von maximal 20%“, und der
-    Hörerschein vorgelegt wird (Tatsache, Vorlage). -/
+    Hörerschein vorgelegt wird (Tatsache, Vorlage). `false` heißt nur: nicht nach § 8 zulässig. -/
 def hoererscheinZulaessig (festgelegt vorgelegt eigenbedarf : Bool) (mindestCent verkaufCent : Nat) : Bool :=
   festgelegt && vorgelegt && eigenbedarf && decide (80 * mindestCent ≤ 100 * verkaufCent)
 
 /-- Empfängerkreis des § 8 Abs 2 (freies Ermessen). -/
 inductive Empfaenger where
-  /-- Verlegerinnen und Verleger, Importeurinnen und Importeure, Buchhändlerinnen und Buchhändler und deren Arbeitnehmer
-      (Z 1, Eigenbedarf). -/
+  /-- Verlegerinnen und Verleger, Importeurinnen und Importeure, Buchhändlerinnen und Buchhändler (Z 1). -/
   | handel
+  /-- Arbeitnehmerinnen und Arbeitnehmer dieser Unternehmen (Z 1, Eigenbedarf). -/
+  | arbeitnehmer
   /-- Autorinnen und Autoren eines Verlags für Publikationen dieses Verlags (Z 2, Eigenbedarf). -/
   | autor
   /-- Alle anderen. -/
   | anderer
   deriving DecidableEq, Repr
 
-/-- § 8 Abs 2: ohne Grenze („nach freiem Ermessen“) für die genannten Kreise und nur für den Eigenbedarf. Lesart: „für deren
-    Eigenbedarf“ gilt für alle Kreise; der Text ließe auch zu, dass nur die Arbeitnehmer gemeint sind. -/
-def freiesErmessenZulaessig (e : Empfaenger) (eigenbedarf : Bool) : Bool :=
-  eigenbedarf && (e = .handel || e = .autor)
+/-- § 8 Abs 2: ohne Grenze („nach freiem Ermessen“). Für Arbeitnehmer und Autoren nur für den Eigenbedarf. Ob „für deren Eigenbedarf“
+    auch die Unternehmen der Z 1 bindet, lässt der Satzbau offen: ohne Eigenbedarf ist das Ergebnis dort `offen`. -/
+def freiesErmessenZulaessig : Empfaenger → Bool → Wertung
+  | .handel, true => .ja
+  | .handel, false => .offen
+  | .arbeitnehmer, b => Wertung.ofBool b
+  | .autor, b => Wertung.ofBool b
+  | .anderer, _ => .nein
 
 /-- § 10 und § 8 Abs 3: Geltung für einen Verkauf am Tag `stichtag`. -/
 def geltungsfall (stichtag : Datum) (schulbuchaktion : Bool) : Geltung :=
@@ -200,13 +207,14 @@ def geltungsfall (stichtag : Datum) (schulbuchaktion : Bool) : Geltung :=
   else if Datum.lt stichtag ⟨2023, 1, 1⟩ then .nichtGeregelt
   else .gilt
 
-/-- § 7 Abs 1 und 3 für einen Verkauf am `stichtag` (Stichtag, § 10). Vor dem 1. 1. 2023 und bei einer Schulbuchaktion regelt
-    dieses Gesetz den Fall nicht: `nichtGeregelt`. Die Regel von 2000 ist nicht gerechnet. -/
-def preisErlaubt (stichtag : Datum) (schulbuchaktion bekannt : Bool) (mindestCent verkaufCent : Nat) (l : Lagerfall) :
+/-- § 7 Abs 1 und 3 für einen Verkauf am `stichtag` (§ 10). `letztverkauf`: eine Letztverkäuferin oder ein Letztverkäufer verkauft an
+    Letztverbraucher (§ 7 Abs 1). Sonst, vor dem 1. 1. 2023 und bei einer Schulbuchaktion regelt § 7 den Fall nicht: `nichtGeregelt`.
+    Die Regel von 2000 ist nicht gerechnet. `stichtag` ersetzt `l.heute`. -/
+def preisErlaubt (stichtag : Datum) (letztverkauf schulbuchaktion bekannt : Bool) (mindestCent verkaufCent : Nat) (l : Lagerfall) :
     Preisergebnis :=
-  match geltungsfall stichtag schulbuchaktion with
-  | .gilt => preisRegel bekannt mindestCent verkaufCent { l with heute := stichtag }
-  | _ => .nichtGeregelt
+  match geltungsfall stichtag schulbuchaktion, letztverkauf with
+  | .gilt, true => preisRegel bekannt mindestCent verkaufCent { l with heute := stichtag }
+  | _, _ => .nichtGeregelt
 
 /-- Ausgewiesen (entfaltet nur die Definition): ohne Bekanntmachung des Mindestpreises ist der Fall `offen`, nie `erlaubt` (Lesart, siehe Kopf). -/
 theorem ohne_bekanntmachung_offen (mindestCent verkaufCent : Nat) (l : Lagerfall) :
@@ -214,7 +222,7 @@ theorem ohne_bekanntmachung_offen (mindestCent verkaufCent : Nat) (l : Lagerfall
 
 /-- Die Preisgrenze ist scharf: mit einem Preis, der mehr als 5 % unter dem Mindestpreis liegt, ist der Preis ohne Ausnahme
     nicht erlaubt. -/
-theorem unterschreitung_bis_5_scharf (mindestCent verkaufCent : Nat) (l : Lagerfall)
+theorem unterschreitung_ueber_5_verboten (mindestCent verkaufCent : Nat) (l : Lagerfall)
     (h : hoechstens5Prozent mindestCent verkaufCent = false) (hn : l.ausnahme = .nein) :
     preisRegel true mindestCent verkaufCent l = .verboten := by
   unfold preisRegel
@@ -239,7 +247,7 @@ example : (beispielLager ⟨2024, 9, 14⟩ ⟨2026, 3, 14⟩ true false .ja).aus
 example : (beispielLager ⟨2024, 9, 15⟩ ⟨2026, 3, 14⟩ true false .ja).ausnahme = .nein := by decide
 
 /-- Beispiel: Ein Verkauf vor dem 1. 1. 2023 ist nicht nach diesem Gesetz zu beurteilen, auch bei 80 Euro und gelungenem Nachweis. -/
-example : preisErlaubt ⟨2022, 12, 31⟩ false true 10000 8000 (beispielLager ⟨2024, 9, 14⟩ ⟨2026, 3, 14⟩ true false .ja) =
+example : preisErlaubt ⟨2022, 12, 31⟩ true false true 10000 8000 (beispielLager ⟨2024, 9, 14⟩ ⟨2026, 3, 14⟩ true false .ja) =
     .nichtGeregelt := by decide
 
 /-- Beispiel: Sechs Monate. Lieferung am 15. März 2026 liegt genau sechs Monate zurück (nicht „länger als“), am 14. März 2026
@@ -272,10 +280,12 @@ example : hoererscheinZulaessig true true true 10000 8000 = true := by decide
 example : hoererscheinZulaessig true true true 10000 7999 = false := by decide
 example : hoererscheinZulaessig true true false 10000 8000 = false := by decide
 
-/-- Beispiel: Freies Ermessen nur für Handel und Autoren und nur für den Eigenbedarf. -/
-example : freiesErmessenZulaessig .handel true = true := by decide
-example : freiesErmessenZulaessig .anderer true = false := by decide
-example : freiesErmessenZulaessig .autor false = false := by decide
+/-- Beispiel: Freies Ermessen; beim Unternehmen ohne Eigenbedarf offen, beim Arbeitnehmer ohne Eigenbedarf nicht. -/
+example : freiesErmessenZulaessig .handel true = .ja := by decide
+example : freiesErmessenZulaessig .handel false = .offen := by decide
+example : freiesErmessenZulaessig .arbeitnehmer false = .nein := by decide
+example : freiesErmessenZulaessig .anderer true = .nein := by decide
+example : freiesErmessenZulaessig .autor false = .nein := by decide
 
 /-- Beispiel: Vor dem 1. 1. 2023 gilt das Vorgängergesetz (nicht modelliert), am 1. 1. 2023 das Gesetz; eine Schulbuchaktion
     fällt heraus. -/
@@ -283,8 +293,9 @@ example : geltungsfall ⟨2022, 12, 31⟩ false = .nichtGeregelt := by decide
 example : geltungsfall ⟨2023, 1, 1⟩ false = .gilt := by decide
 example : geltungsfall ⟨2024, 6, 1⟩ true = .giltNicht := by decide
 
-/-- Beispiel: Das Monatsende ist `offen`, nicht `nein`. Heute der 31. August 2026, Lieferung am 28. Februar 2026: im Zielmonat, `offen`.
-    Lieferung am 1. März 2026: nach dem Zielmonat, `nein`. -/
+/-- Beispiel: Das Monatsende ist `offen`, nicht `nein`. Heute der 31. August 2026: Lieferung am 27. Februar 2026 ist länger her (`ja`), am
+    28. Februar `offen`, am 1. März `nein`. -/
+example : ({ (beispielLager ⟨2024, 8, 30⟩ ⟨2026, 2, 27⟩ true false .ja) with heute := ⟨2026, 8, 31⟩ }).ausnahme = .ja := by decide
 example : ({ (beispielLager ⟨2024, 8, 30⟩ ⟨2026, 2, 28⟩ true false .ja) with heute := ⟨2026, 8, 31⟩ }).ausnahme = .offen := by decide
 example : ({ (beispielLager ⟨2024, 8, 30⟩ ⟨2026, 3, 1⟩ true false .ja) with heute := ⟨2026, 8, 31⟩ }).ausnahme = .nein := by decide
 

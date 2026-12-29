@@ -7,7 +7,7 @@ Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, Landesrecht Kärnten, Gesetzesnummer 20000248, geltende Fassung am 29. Dezember 2026.
 Dokumentnummer: § 15 LKT40019970 (ab 10. Dezember 2024). Die Fassung davor (ab 6. Dezember 2012) ist nicht
-Wortlaut-geprüft; sie hatte andere Grenzen und ist nicht Gegenstand dieses Moduls.
+Wortlaut-geprüft und ist nicht Gegenstand dieses Moduls.
 
 Zitate (wörtlich, gekürzt mit …):
 * **§ 15 Abs 1** (LKT40019970): „Ein spielerschutzorientierter Spielverlauf besteht bei Glücksspielautomaten in Automatensalons, unbeschadet der nach den glücksspielrechtlichen Bestimmungen des Bundes bestehenden Verpflichtungen, wenn a) die vermögenswerte Leistung des Spielers höchstens zehn Euro pro Spiel beträgt, b) die in Aussicht gestellten vermögenswerten Leistungen (Gewinne in Geld, Waren oder geldwerten Leistungen) 10 000 Euro pro Spiel nicht übersteigen, c) jedes Spiel zumindest eine Sekunde dauert und vom Spieler gesondert ausgelöst wird, …“
@@ -19,7 +19,7 @@ Zitate (wörtlich, gekürzt mit …):
 * **„besteht … wenn“.** Die Bedingungen a bis g sind nach dem Wortlaut alle zu erfüllen; das Modell verknüpft sie mit „und“.
 * **Lit d, Ausnahme für Gewinnlinien.** Der Satz erlaubt Einsätze auf mehreren Gewinnlinien, wenn der Einsatz je Spiel
   den Höchsteinsatz nach lit a nicht übersteigt und der Höchstgewinn nach lit b nicht überschritten wird. Das Modell nimmt
-  „keine parallel laufenden Spiele“ als Eingabe, ohne die Ausnahme zu prüfen; sie ist unter „Nicht modelliert“ genannt.
+  „keine parallel laufenden Spiele“ als Eingabe, ohne die Ausnahme zu prüfen; sie ist unter ‚Nicht modelliert‘ genannt.
 * **Lit g, Zeitpunkt.** „nach zwei Stunden ununterbrochener Spieldauer“: Ab 120 Minuten wird das nächste Spiel nicht mehr
   zugelassen (das laufende Spiel wird zu Ende gespielt). Das Modell rechnet die Dauer in ganzen Minuten.
 * **§ 15 Abs 3, „innerhalb einer Bandbreite von 85 % bis 95 %“.** Beide Grenzen gehören dazu; die Quote wird in
@@ -46,7 +46,7 @@ der geltenden Fassung. Das Modell macht keine Aussage über Spielverläufe vor d
 
 ## Nicht modelliert
 
-* § 15 Abs 1 lit d, Ausnahme für Einsätze auf mehreren Gewinnlinien: unter „Lesarten“ genannt, nicht geprüft.
+* § 15 Abs 1 lit d, Ausnahme für Einsätze auf mehreren Gewinnlinien: unter ‚Lesarten‘ genannt, nicht geprüft.
 * § 15 Abs 1 lit e und f (Begleitspiele, Jackpots): nur als Eingaben, nicht aus der Spielbeschreibung berechnet.
 * § 15 Abs 2 (entfällt) und Abs 4 (verbotene Spielinhalte): nicht modelliert.
 * § 15 Abs 3 Satz 1 (Angabe der Quote an jedem Automaten) und Satz 3 (Gewinnchancen je für sich): nicht modelliert.

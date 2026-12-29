@@ -26,6 +26,9 @@ Zitate (wörtlich, gekürzt mit …):
 * **§ 10 Abs 5, Satz 1 und 2.** Der Mindestabstand von 100 Metern hat keine Ausnahme. Die Würdigung nach Satz 1 (aufgrund der
   Entfernung ist anzunehmen, dass die Interessen des Kinder-, Jugend- und Spielerschutzes nicht verletzt werden) ist eine Eingabe
   mit Wertung; ohne sie steht der Standort nie fest. Der Mindestabstand selbst ist eine Messung.
+* **§ 12 Abs 9 ist eine Höchstdauer, kein Versagungsgrund.** Die Behörde darf höchstens für die Dauer der Standortbewilligung
+  erteilen; ein Antrag auf eine längere Dauer kann mit der kürzeren erteilt werden (`erteiltHoechstMonate`). Dagegen ist die Grenze
+  der Ausspielbewilligung nach § 12 Abs 3 lit c eine Anforderung an den Antrag.
 * **§ 12 Abs 4 lit b, „die Anzahl“.** Der Satz nennt die höchstzulässige Anzahl „für den Bewilligungswerber“, ohne zu sagen,
   ob die bereits bewilligten Automaten mitzählen. Das Modell nimmt die Anzahl *nach* der Erteilung (`anzahlNach`) als Eingabe.
 * **§ 12 Abs 4 als notwendige Bedingung.** „darf nur erteilt werden, wenn“ nennt Voraussetzungen, keine Zusage. Ein `ja`
@@ -40,12 +43,14 @@ Für Bewilligungen, Standorte oder Taten vor diesen Tagen macht das Modell keine
 
 ## Befunde
 
-* **Ein Automatensalon mit 12 Glücksspielautomaten 80 Meter von einer Schule ist nicht zulässig.** Der Mindestabstand
-  des § 10 Abs 5 gilt ohne Ausnahme; eine Würdigung kann ihn nicht ersetzen.
-* **Die Bewilligung der Automaten kann nicht länger laufen als die Standortbewilligung (§ 12 Abs 9).** Ein Antrag auf 13 Monate
-  bei einer Standortbewilligung von 12 Monaten steht der Erteilung entgegen, auch wenn der übrige Antrag offen ist.
+* **80 Meter von einer Schule steht der Bewilligung eines Automatensalons entgegen.** Der Mindestabstand des § 10 Abs 5 gilt bei
+  der Erteilung ohne Ausnahme; eine Würdigung kann ihn nicht ersetzen. Spätere, nicht vom Inhaber bewirkte Änderungen (§ 10
+  Abs 6) sind nicht modelliert.
+* **Die Standortbewilligung kürzt die Dauer, sie verhindert die Bewilligung nicht (§ 12 Abs 9).** Ein Antrag auf 13 Monate bei
+  einer Standortbewilligung von 12 Monaten kann für 12 Monate erteilt werden (`krnt_standort_kuerzt_dauer`).
 * **Die Bewilligung kann nicht länger laufen als die Ausspielbewilligung (§ 12 Abs 3 lit c).** Dasselbe gilt für die angestrebte Dauer.
-* **Der Weiterbetrieb nach dem Ende einer Ausspielbewilligung ist durch eine Frist von höchstens einem Jahr begrenzt (§ 8 Abs 2).**
+* **Nach Verzicht, Zurücklegung oder Wegfall einer Ausspielbewilligung ist die Frist des Weiterbetriebs höchstens ein Jahr
+  (§ 8 Abs 2 Satz 1).**
 
 ## Rechtsprechung
 
@@ -61,9 +66,11 @@ Für Bewilligungen, Standorte oder Taten vor diesen Tagen macht das Modell keine
 * § 10 Abs 3 (Öffnungszeit zwischen zehn Uhr und vier Uhr), Abs 4 (Abstand zu Spielbanken und zu anderen Automatensalons nach Gemeindegröße,
   Einwohnerzahl nach dem Finanzausgleich), Abs 5 Satz 1 als Würdigung (Eingabe), Abs 6 (Änderungen der Abstände): nicht modelliert.
 * § 8 Abs 1 und 3 (Betriebspflicht, kurzzeitige Ausfälle): nicht modelliert.
-* § 8 Abs 2 Satz 2 (Bestimmung der Frist, Anschluss eines neuen Inhabers): nicht geprüft; die Frist ist eine Eingabe.
-* § 12 Abs 1, 3 lit a, b, d, e und f, Abs 5 bis 8 und Abs 10 (Angaben im Antrag, Typenanzeige, Herstellerplakette, Vignetten,
-  Anschlüsse): nicht modelliert; im Modell stecken sie in der Eingabe `antragVollstaendig`.
+* § 8 Abs 2 Satz 2 (Bestimmung der Frist, Anschluss eines neuen Inhabers): nicht geprüft; die Frist ist eine Eingabe. Satz 3
+  (Weiterbetrieb, solange über fristgerechte Anträge nicht entschieden ist) ist nicht modelliert.
+* § 12 Abs 3 lit a, b, d, e und f (Angaben und Nachweise im Antrag): in der Eingabe `antragVollstaendig`.
+* § 12 Abs 1, Abs 5 bis 8 und Abs 10 (Bewilligungspflicht, Pflichten nach der Erteilung, Bescheinigungen, Vignetten,
+  Anschlüsse): nicht modelliert.
 * § 12 Abs 2 (Bewilligung nur an den Inhaber einer Ausspielbewilligung): in der Eingabe `ausspielInhaber`.
 * § 13 (Erlöschen): eine Aufzählung ohne eigene Berechnung, nicht modelliert.
 * § 1 Abs 3 (Ausnahmen vom Gesetz): betrifft die Spielautomaten nach § 2 Abs 7; nicht geprüft, für Glücksspielautomaten nicht berührt geprüft.
@@ -72,7 +79,7 @@ Für Bewilligungen, Standorte oder Taten vor diesen Tagen macht das Modell keine
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 8 Abs 2, 10 Abs 2 und 5, 12 Abs 3, 4 und 9 K-SGAG | `krnt_standort_80_meter_nein`, `krnt_bewilligung_laenger_als_standort_nein`
+-- Modultabelle: §§ 8 Abs 2, 10 Abs 2 und 5, 12 Abs 3, 4 und 9 K-SGAG | `krnt_standort_80_meter_nein`, `krnt_standort_kuerzt_dauer`
 
 namespace AustrianLawLean.KrntSpAG
 
@@ -149,34 +156,34 @@ structure GlueckspielAntrag where
 def GlueckspielAntrag.dauerOk (a : GlueckspielAntrag) : Wertung :=
   if a.dauerMonate ≤ a.ausspielDauerMonate then .ja else .nein
 
-/-- Die Behörde erteilt höchstens für die Dauer der Standortbewilligung (§ 12 Abs 9). -/
-def GlueckspielAntrag.standortOk (a : GlueckspielAntrag) : Wertung :=
-  if a.dauerMonate ≤ a.standortDauerMonate then .ja else .nein
+/-- Höchstdauer, für die nach dem Antrag erteilt werden darf: die angestrebte Dauer, höchstens die der Standortbewilligung
+(§ 12 Abs 9). -/
+def GlueckspielAntrag.erteiltHoechstMonate (a : GlueckspielAntrag) : Nat :=
+  min a.dauerMonate a.standortDauerMonate
 
 /-- Die Anzahl überschreitet keine der beiden Höchstzahlen (§ 12 Abs 4 lit b und c). -/
 def GlueckspielAntrag.anzahlOk (a : GlueckspielAntrag) : Wertung :=
   if a.anzahlNach ≤ min a.obergrenzeAusspiel a.obergrenzeStandort then .ja else .nein
 
-/-- Steht der Antrag der Erteilung nach § 12 Abs 3, 4 und 9 nicht entgegen? Die Bedingungen sind notwendig: `ja` heißt nur,
+/-- Steht der Antrag der Erteilung nach § 12 Abs 2 bis 4 nicht entgegen? Die Bedingungen sind notwendig: `ja` heißt nur,
 dass die geprüften Bedingungen erfüllt sind, nicht, dass die Behörde erteilt. Ein sicher nicht erfülltes Erfordernis gibt
-`nein`, auch wenn andere Eingaben offen sind („feststehend schlägt offen“). -/
+`nein`, auch wenn andere Eingaben offen sind (‚feststehend schlägt offen‘). -/
 def GlueckspielAntrag.hindertNichtErteilung (a : GlueckspielAntrag) : Wertung :=
-  Wertung.und a.standortOk (Wertung.und a.dauerOk (Wertung.und a.anzahlOk (Wertung.und a.ausspielInhaber a.antragVollstaendig)))
+  Wertung.und a.dauerOk (Wertung.und a.anzahlOk (Wertung.und a.ausspielInhaber a.antragVollstaendig))
 
-/-- Ein Antrag mit 13 Monaten bei einer 12-monatigen Standortbewilligung steht der Erteilung entgegen, auch wenn der übrige Antrag
-offen ist (§ 12 Abs 9). -/
-theorem krnt_bewilligung_laenger_als_standort_nein (a : GlueckspielAntrag) (h : a.standortDauerMonate < a.dauerMonate) :
-    a.hindertNichtErteilung = .nein := by
-  have hn : ¬ a.dauerMonate ≤ a.standortDauerMonate := by omega
-  unfold GlueckspielAntrag.hindertNichtErteilung GlueckspielAntrag.standortOk
-  simp [hn, Wertung.und]
+/-- Ein Antrag auf 13 Monate bei einer Standortbewilligung von 12 Monaten wird nicht wegen § 12 Abs 9 abgelehnt: Er steht der
+Erteilung nicht entgegen, erteilt werden darf aber höchstens für 12 Monate. -/
+theorem krnt_standort_kuerzt_dauer :
+    (GlueckspielAntrag.mk 13 24 12 50 60 50 .ja .ja).hindertNichtErteilung = .ja ∧
+    (GlueckspielAntrag.mk 13 24 12 50 60 50 .ja .ja).erteiltHoechstMonate = 12 := by
+  decide
 
 /-- Beispiel: alle Erfordernisse erfüllt, Antragsangaben vollständig: ja (steht nicht entgegen). -/
 example : (GlueckspielAntrag.mk 12 12 12 50 60 50 .ja .ja).hindertNichtErteilung = .ja := by
   decide
 
-/-- Beispiel: 13 Monate bei 12 Monaten Standortbewilligung, Rest erfüllt: nein. -/
-example : (GlueckspielAntrag.mk 13 24 12 50 60 50 .ja .ja).hindertNichtErteilung = .nein := by
+/-- Beispiel: 25 Monate bei 24 Monaten Ausspielbewilligung (§ 12 Abs 3 lit c): nein. -/
+example : (GlueckspielAntrag.mk 25 24 30 50 60 50 .ja .ja).hindertNichtErteilung = .nein := by
   decide
 
 /-- Beispiel: 51 Automaten bei einer Standortgrenze von 50, sonst alles erfüllt: nein. -/

@@ -45,12 +45,11 @@ theorem frage_salzburg_kredit :
   decide
 
 /-- **Frage:** Darf eine Wettannahmestelle in Salzburg um halb sechs Uhr früh geöffnet sein?
-    **Antwort:** Nein. Wettannahmestellen sind zwischen 00:00 und 06:00 Uhr geschlossen zu halten (§ 19 Abs 1 S.WuG). Das gilt
-    auch, wenn sie in einem Gastgewerbebetrieb liegen; dessen Betriebszeiten kommen hinzu. Um 06:00 Uhr selbst gilt die Pflicht
-    nicht mehr; außerhalb der Nacht hängt sie von den Gastgewerbe-Zeiten ab, die das Modell nicht kennt (dann offen). -/
+    **Antwort:** Nein, wenn sie nicht in einem Gastgewerbebetrieb liegt: Sie ist von 00:00 bis 06:00 Uhr geschlossen zu halten,
+    außer bei sportlichen Großereignissen in einer Zeitzone mit mehr als drei Stunden Abweichung (§ 19 Abs 1 und 2 S.WuG). In
+    einem Gastgewerbebetrieb ist das offen, weil dort auch dessen Betriebszeiten gelten. -/
 theorem frage_salzburg_oeffnungszeit :
-    schliessungPflicht 330 .nein = .ja ∧ schliessungPflicht 330 .offen = .ja ∧ schliessungPflicht 360 .nein = .nein ∧
-    schliessungPflicht 360 .offen = .offen := by
+    schliessungPflicht 330 .nein = .ja ∧ schliessungPflicht 330 .ja = .offen ∧ schliessungPflicht 360 .nein = .nein := by
   decide
 
 end AustrianLawLean.Fragen.GlueckspielLaender

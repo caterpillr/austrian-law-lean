@@ -27,6 +27,9 @@ Lesarten (nicht im Wortlaut entschieden):
 * **„weder … noch … oder fristgerecht“ in § 3.** Die Fiktion setzt voraus, dass weder der Anmelder noch der Besitzer eine Zustimmung
   übermittelt hat und keiner von beiden fristgerecht widersprochen hat. Ein verspäteter Widerspruch verhindert die Fiktion nicht. Die Frist
   steht in der EU-Verordnung (Art 23 Abs 1 bzw. 26 Abs 3) und ist als Eingabe `widerspruchFristgerecht` angenommen.
+  Solange die Frist läuft, greift die Fiktion noch nicht (`fristLaeuft`).
+* **Vorgänge vor dem 1. Juli 2020.** Eine Übergangsbestimmung hat das Gesetz nicht. Ob § 5 Kosten erfasst, die aus einer Zurückhaltung
+  vor dem Inkrafttreten stammen, ist offen (Eingabe `zurueckgehaltenVorInkrafttreten`).
 * **„wenn“ in § 4.** Die Einziehung der Sicherheit setzt die festgestellte Verletzung voraus. Ob sie ohne Feststellung ausgeschlossen
   ist, sagt der Text nicht: ohne Feststellung ist das Ergebnis `offen`, nie `nein`.
 * **Kosten nach § 5 Abs 1.** Der Ersatz trifft den Inhaber der Entscheidung, die dem Antrag stattgibt. Die Kosten sind nur ab dem Zeitpunkt
@@ -34,19 +37,21 @@ Lesarten (nicht im Wortlaut entschieden):
 * **Abs 3 als Befugnis.** „kann … Abstand genommen werden“ ist eine Befugnis der Behörde, keine Pflicht zum Absehen: liegt das Missverhältnis vor,
   ist der Ersatz `ermessen`, nicht `keinErsatz`.
 
-Rechtsprechung: Abfragen am 29. Dezember 2026. Titel „Produktpirateriegesetz“ ohne Treffer; „PPG 2020 § 5“ ohne Treffer; „Produktpiraterie Kosten Zollbehörde“ mit drei Treffern, die nicht einschlägig sind: OGH 4 Ob 173/00w (2000) prüft die Verordnung (EG) Nr. 3295/94 und damit das frühere Recht, nicht dieses Gesetz (nicht übernommen); VwGH Ro 2017/15/0022 betrifft die Einfuhrumsatzsteuer; VfGH A 13/07 betrifft das Markenrecht und die Warenverkehrsfreiheit. „Produktpiraterie Sicherheit frühzeitige Überlassung Einziehung“ und „Produktpiraterie-Verordnung Vernichtung Zustimmung“ ohne Treffer, ebenso „Zollrecht Verwaltungsabgaben Zolllager § 104 ZollR-DG“.
+Rechtsprechung: Abfragen am 29. Dezember 2026. Titel ‚Produktpirateriegesetz‘ ohne Treffer; ‚PPG 2020 § 5‘ ohne Treffer; ‚Produktpiraterie Kosten Zollbehörde‘ mit drei Treffern, die nicht einschlägig sind: OGH 4 Ob 173/00w (2000) prüft die Verordnung (EG) Nr. 3295/94 und damit das frühere Recht, nicht dieses Gesetz (nicht übernommen); VwGH Ro 2017/15/0022 betrifft die Einfuhrumsatzsteuer; VfGH A 13/07 betrifft das Markenrecht und die Warenverkehrsfreiheit. ‚Produktpiraterie Sicherheit frühzeitige Überlassung Einziehung‘ und ‚Produktpiraterie-Verordnung Vernichtung Zustimmung‘ ohne Treffer, ebenso ‚Zollrecht Verwaltungsabgaben Zolllager § 104 ZollR-DG‘.
 
 ## Geltungsbeginn
 
-Das Gesetz gilt für Vorgänge ab dem 1. Juli 2020 (§ 8 Abs 1). Davor gilt das Produktpirateriegesetz 2004 (§ 8 Abs 2), das nicht gelesen ist;
-`inKraft` sagt nur, ob dieses Gesetz schon in Kraft ist, nicht welches Recht vorher galt.
+Das Gesetz tritt am 1. Juli 2020 in Kraft (§ 8 Abs 1) und hat keine Übergangsbestimmung; das Produktpirateriegesetz 2004 tritt damit außer
+Kraft (§ 8 Abs 2) und ist nicht gelesen. `inKraft` sagt nur, ob dieses Gesetz an einem Tag schon in Kraft ist. Für die Kosten aus einer
+Zurückhaltung vor diesem Tag gibt `kostenersatz` `offen`.
 
 ## Befunde
 
 * Vor dem 1. Juli 2020 ist dieses Gesetz nicht in Kraft (`inKraft`, Beispiel 30. Juni 2020 und 1. Juli 2020).
 * Ersatz der Kosten gibt es nie vor der Zurückhaltung (`ppg_ersatz_nur_ab_zurueckhaltung`). Im Fall des Art 18 Abs 1 der Verordnung
   gibt es ohne Antrag nach Art 5 Abs 3 keinen Ersatz nach § 5 Abs 1 (Beispiel).
-* Die Einziehung der Sicherheit (§ 4) braucht die festgestellte Verletzung (`ppg_einziehung_nur_mit_feststellung`).
+* Das Modell zieht die Sicherheit (§ 4) nur bei festgestellter Verletzung ein (`ppg_einziehung_nur_mit_feststellung`); ohne
+  Feststellung ist das Ergebnis `offen`, nicht `nein`.
 
 ## Nicht modelliert
 
@@ -80,16 +85,21 @@ inductive Einverstaendnis where
   | nichtFiktiv
   /-- Keine Mitteilung: § 3 ist nicht anwendbar. -/
   | nichtAnwendbar
+  /-- Die Frist läuft noch: die Fiktion ist noch nicht eingetreten. -/
+  | fristLaeuft
   deriving DecidableEq, Repr
 
-/-- Eingaben zu § 3: die Mitteilung, und ob eine Zustimmung oder ein fristgerechter Widerspruch von Anmelder oder Besitzer vorliegt.
+/-- § 3 mit der Mitteilung, dem Ablauf der Frist nach Art 23 Abs 1 bzw. 26 Abs 3 der Verordnung und der Frage, ob eine Zustimmung oder
+    ein fristgerechter Widerspruch von Anmelder oder Besitzer vorliegt.
     @key 20010791/p3 -/
-def vernichtungFiktion (mitteilung zustimmungEingegangen widerspruchFristgerecht : Bool) : Einverstaendnis :=
+def vernichtungFiktion (mitteilung fristAbgelaufen zustimmungEingegangen widerspruchFristgerecht : Bool) : Einverstaendnis :=
   if !mitteilung then .nichtAnwendbar
   else if zustimmungEingegangen || widerspruchFristgerecht then .nichtFiktiv
+  else if !fristAbgelaufen then .fristLaeuft
   else .einverstanden
 
-/-- Rechtsarten, die § 4 nennt (Geschmacksmuster, Patent, Gebrauchsmuster, Topografie, Sortenschutz). -/
+/-- Eingaben zu § 4: Sicherheit geleistet, Verletzung festgestellt, verletztes Recht unter den genannten (Geschmacksmuster, Patent,
+    Gebrauchsmuster, Topografie, Sortenschutz). -/
 structure Sicherheit where
   /-- Eine Sicherheit nach Art 24 Abs 2 Buchst a der Verordnung ist geleistet. -/
   sicherheitGeleistet : Bool
@@ -140,6 +150,8 @@ structure Kosten where
   antragArt5Abs3 : Bool
   /-- Der behördliche Verwaltungsaufwand steht außer Verhältnis zur Höhe der Kosten (§ 5 Abs 3). Unbekannt ist `offen`. -/
   aufwandUnverhaeltnismaessig : Wertung
+  /-- Die Zurückhaltung oder Aussetzung der Überlassung war vor dem 1. Juli 2020. -/
+  zurueckgehaltenVorInkrafttreten : Bool
   deriving Repr
 
 /-- Ergebnis für den Kostenersatz nach § 5 Abs 1 und 3. -/
@@ -152,7 +164,7 @@ inductive Ersatz where
   | ermessen
   /-- Der Adressat ist nicht der Inhaber der Entscheidung: § 5 Abs 1 trifft ihn nicht. -/
   | nichtAdressat
-  /-- Die Frage des Verwaltungsaufwands ist nicht entschieden. -/
+  /-- Der Verwaltungsaufwand ist nicht entschieden, oder die Zurückhaltung war vor dem Inkrafttreten. -/
   | offen
   deriving DecidableEq, Repr
 
@@ -165,6 +177,7 @@ def kostenersatz (k : Kosten) : Ersatz :=
   else if !k.abZurueckhaltung then .keinErsatz
   else if !k.kostenFallenAnBund then .keinErsatz
   else if k.art18 && !k.antragArt5Abs3 then .keinErsatz
+  else if k.zurueckgehaltenVorInkrafttreten then .offen
   else match k.aufwandUnverhaeltnismaessig with
     | ja => .ermessen
     | nein => .ersatzPflicht
@@ -198,13 +211,15 @@ def lagerabgabe (inhaber inDurchfuehrung zollLager : Bool) (aufwand : Wertung) :
 /-- Ein Beispiel: Inhaber, ab der Zurückhaltung, kein Art-18-Fall, Aufwand nicht außer Verhältnis. -/
 def musterKosten : Kosten :=
   { inhaber := true, abZurueckhaltung := true, kostenFallenAnBund := true, art18 := false, antragArt5Abs3 := false,
-    aufwandUnverhaeltnismaessig := nein }
+    aufwandUnverhaeltnismaessig := nein, zurueckgehaltenVorInkrafttreten := false }
 
 example : inKraft ⟨2020, 6, 30⟩ = false := rfl
 example : inKraft ⟨2020, 7, 1⟩ = true := rfl
-example : vernichtungFiktion true false false = .einverstanden := rfl
-example : vernichtungFiktion true false true = .nichtFiktiv := rfl
-example : vernichtungFiktion false false false = .nichtAnwendbar := rfl
+example : vernichtungFiktion true true false false = .einverstanden := rfl
+example : vernichtungFiktion true false false false = .fristLaeuft := rfl
+example : vernichtungFiktion true true false true = .nichtFiktiv := rfl
+example : vernichtungFiktion false true false false = .nichtAnwendbar := rfl
+example : kostenersatz { musterKosten with zurueckgehaltenVorInkrafttreten := true } = .offen := rfl
 example : (Sicherheit.einziehungFolge ⟨true, false, true⟩) = .offen := rfl
 example : (Sicherheit.einziehungFolge ⟨true, true, true⟩) = .einziehung := rfl
 example : (Sicherheit.einziehungFolge ⟨true, true, false⟩) = .nichtGeregelt := rfl

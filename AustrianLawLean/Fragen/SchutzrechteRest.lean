@@ -19,7 +19,7 @@ open AustrianLawLean.HalblSchV.Anmeldung AustrianLawLean.ProdPiratG2020.Kosten G
 theorem frage_layout_reicht :
     (Einreichung.anforderungen { musterEinreichung with unterlagen := { layouts := true, masken := false, schichten := false } }) = ja := rfl
 
-/-- **Frage:** Ich habe meine Anmeldung eingereicht, aber ohne die Angabe, wann ich die Topographie zuerst verwertet habe, obwohl das vor der Anmeldung war.
+/-- **Frage:** Ich habe meine Anmeldung eingereicht, aber ohne die Angabe, wann ich die Topographie zuerst verwertet habe, obwohl das vor der Anmeldung war. Erfüllt die Anmeldung die Anforderungen?
     **Antwort:** Nein. Nach § 2 Abs 3 der Halbleiterschutz-Verordnung muss das Datum der ersten nicht nur vertraulichen Verwertung angegeben werden, wenn sie vor der Anmeldung liegt.
     Ob es eine solche Verwertung gab, ist hier angenommen (Eingabe `verwertungVorAnmeldung`). -/
 theorem frage_verwertungsdatum :
@@ -31,16 +31,18 @@ theorem frage_verwertungsdatum :
 theorem frage_1995_offen :
     (mitTag ⟨1995, 6, 1⟩).anforderungenFassung = offen := rfl
 
-/-- **Frage:** Ich habe im Jahr 2019 eine Sicherheit für Waren bei der Zollbehörde geleistet. Muss ich heute die Kosten nach dem Produktpirateriegesetz 2020 tragen?
-    **Antwort:** Dieses Gesetz gilt dafür nicht, denn es gilt erst für Vorgänge ab dem 1. Juli 2020 (§ 8 Abs 1). Welches Recht für frühere Vorgänge gilt, ist offen: das Produktpirateriegesetz 2004 ist nicht gelesen. -/
+/-- **Frage:** Die Zollbehörde hat meine Waren schon 2019 zurückgehalten. Muss ich die Kosten nach dem Produktpirateriegesetz 2020 ersetzen?
+    **Antwort:** Das ist offen. Das Gesetz gilt seit 1. Juli 2020 und regelt nicht, was für frühere Zurückhaltungen gilt (§ 8 Abs 1). -/
 theorem frage_2019_nicht_in_kraft :
-    inKraft ⟨2019, 6, 1⟩ = false := rfl
+    kostenersatz { musterKosten with zurueckgehaltenVorInkrafttreten := true } = .offen := rfl
 
-/-- **Frage:** Die Zollbehörde hat mir die Zurückhaltung meiner Waren mitgeteilt. Ich habe nicht geantwortet, und ich habe niemandem zugestimmt. Dürfen die Waren vernichtet werden?
-    **Antwort:** Ja, die Vernichtung gilt nach § 3 als Einverständnis, wenn die Mitteilung nach Art 23 Abs 1 oder Art 26 Abs 3 der EU-Produktpiraterie-Verordnung erfolgt ist
-    und weder der Anmelder noch der Besitzer geantwortet hat. Ein Widerspruch, der nicht fristgerecht kam, ändert daran nichts. Dieses Gesetz regelt nicht selbst, ob die Vernichtung im Einzelfall zulässig ist. -/
+/-- **Frage:** Die Zollbehörde hat mir die Zurückhaltung meiner Waren mitgeteilt, und die Frist zur Antwort ist abgelaufen. Ich habe weder
+    zugestimmt noch widersprochen, der andere Beteiligte auch nicht. Gilt das als Einverständnis zur Vernichtung?
+    **Antwort:** Ja, wenn weder der Anmelder noch der Besitzer der Waren zugestimmt oder fristgerecht widersprochen hat und die Mitteilung
+    nach Art 23 Abs 1 oder Art 26 Abs 3 der EU-Produktpiraterie-Verordnung erfolgt ist (§ 3). Solange die Frist läuft, gilt das noch nicht. -/
 theorem frage_vernichtung_einverstanden :
-    vernichtungFiktion true false false = .einverstanden := rfl
+    vernichtungFiktion true true false false = .einverstanden ∧ vernichtungFiktion true false false false = .fristLaeuft := by
+  constructor <;> rfl
 
 /-- **Frage:** Ich bin der Inhaber der Entscheidung, die dem Antrag der Markeninhaberin stattgegeben hat. Muss ich die Lagerkosten der Zollbehörde ab der Zurückhaltung ersetzen?
     **Antwort:** Ja, wenn die Kosten dem Bund ab der Zurückhaltung entstanden sind und der Verwaltungsaufwand nicht außer Verhältnis steht (§ 5 Abs 1). Im Fall des Art 18 Abs 1 der Verordnung braucht es zusätzlich einen Antrag nach Art 5 Abs 3; das ist im Beispiel nicht angenommen. Steht er außer Verhältnis, kann die Behörde

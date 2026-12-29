@@ -42,7 +42,9 @@ weitere vier Wochen …“ (halber Bezug) ist nicht gerechnet (siehe unten).
 * § 8 Abs 5 (öffentlich-rechtliche Versicherungsleistungen werden nicht angerechnet): keine Zahl.
 * § 8 Abs 6 (Anzeige und Bestätigung; bei Säumnis verliert man das Entgelt für die Dauer der Säumnis): Verfahren.
 * § 8 Abs 7 (Kollektivvertrag oder Betriebsvereinbarung: Kalenderjahr statt Arbeitsjahr): ein Kollektivvertrag ist nicht eingegeben.
-* § 9 (Kündigung während der Verhinderung; Anspruch bleibt bestehen) und § 22a (Abfertigung bei Verhinderung): in anderen Modulen.
+* § 9 (Kündigung während der Verhinderung; Anspruch bleibt bestehen) und § 22a (Abfertigung bei Verhinderung): § 9 ist nicht modelliert, § 22a nur als Vorbehalt in
+  `GutsAG/Abfertigung.lean`.
+* § 8 Abs 2a Satz 3 und 4 (Folgeverhinderung, mehrere Dienstgeber): nicht modelliert.
 
 ## Befunde
 

@@ -18,8 +18,8 @@ und fällt deshalb nicht unter diese Regel. Gleich ist der Wortlaut dieser Regel
   Erwerbers“ (THRG § 25 Abs 5; KEHG § 22 Abs 2). Die Ausnahme für den Erwerb durch Ehegatten, Elternteil oder Kind des
   Anerben (THRG § 25 Abs 3; KEHG § 21 Abs 3).
 * **Stundung der Abfindung** „um höchstens drei Jahre ab der Rechtskraft der Einantwortung“ (THRG § 22 Abs 1), „höchstens drei Jahren ab Rechtskraft
-  der Einantwortung“ (KEHG § 13 Abs 1); beide nur, wenn sich die Miterben nicht einigen. Die Veräußerung vor Ablauf der Frist macht die Ansprüche fällig, außer beim Erwerb durch die genannten
-  Angehörigen (THRG § 22 Abs 3; KEHG § 13 Abs 3).
+  der Einantwortung“ (KEHG § 13 Abs 1); beide nur, wenn sich die Miterben nicht einigen. Bei Veräußerung vor Ablauf der Frist werden die Ansprüche in Tirol sogleich fällig (THRG § 22 Abs 3), in Kärnten
+  können die Berechtigten die Auszahlung sogleich begehren (KEHG § 13 Abs 3); jeweils nicht beim Erwerb durch die genannten Angehörigen.
 
 Fristen werden nie von Hand gerechnet: das Ende hängt an `Grundlagen/Fristende` (Art 5 EuFrÜb). Ob die Verschiebung auf den nächsten Werktag für
 diese Fristen gilt, ist im Wortlaut nicht geregelt. Das Modell nimmt deshalb beide Enden (Lesart): den rechnerischen Tag und den nach Art 5 EuFrÜb
@@ -30,7 +30,7 @@ verschobenen; dazwischen ist das Ergebnis `offen`.
 Die Regeln gelten in den Fassungen, die das RIS für die drei Gesetze führt: THRG § 25 seit 31. 7. 2015, § 23 Abs 1 seit 1. 6. 2019; KEHG §§ 21 und 22
 seit 1. 1. 2017 (§ 24 Abs 4), § 2 Abs 1 seit 1. 6. 2019; AnerbG § 18 seit 1. 1. 2017, § 13 Abs 1 seit 1. 6. 2019. Jede Funktion gibt für Vorgänge vor dem
 1. Juni 2019 `offen` (`mitFassung`), weil die früheren Fassungen hier nicht gelesen sind. Die Übergangsbestimmungen (Art 2 THRG, Art 3 AnerbG,
-§ 24 KEHG) knüpfen die Nachtragserbteilung an die Übertragung nach dem 1. Jänner 1990 und an den Erbfall nach diesem Tag.
+§ 24 KEHG) knüpfen die Nachtragserbteilung an die Übertragung nach dem 1. Jänner 1990, nicht an den Erbfall.
 
 ## Annahmen
 
@@ -52,7 +52,7 @@ seit 1. 1. 2017 (§ 24 Abs 4), § 2 Abs 1 seit 1. 6. 2019; AnerbG § 18 seit 1. 
 * `volljaehrigAm`, `versorgungW` (THRG § 23 Abs 1).
 * `nachtragsBeginn`, `nachtragsfristRechnerisch`, `erloeschenRechnerisch` (THRG § 25; KEHG § 21, § 22 Abs 2).
 * `fristEnde`, `rechtzeitig` (zwei Enden, dazwischen offen).
-* `mehrbetrag`, `offenerBetrag`, `nachtragsPflicht` (THRG § 25 Abs 1, 3, 4; KEHG § 21 Abs 1 und 3).
+* `mehrbetrag`, `offenerBetrag`, `nachtragsPflicht` (THRG § 25 Abs 1, 3 und 4; KEHG § 21 Abs 1 und 3).
 * `stundungsEnde`, `stundungZulaessigW` (THRG § 22 Abs 1; KEHG § 13 Abs 1).
 * `sofortFaellig` (THRG § 22 Abs 3; KEHG § 13 Abs 3): Veräußerung bis zum letzten Tag der Frist (Lesart, siehe unten).
 
@@ -69,9 +69,11 @@ seit 1. 1. 2017 (§ 24 Abs 4), § 2 Abs 1 seit 1. 6. 2019; AnerbG § 18 seit 1. 
 * Übertragung durch den Anerben unter Lebenden als Tatbestand (eine Übertragung von Todes wegen erfüllt ihn nicht, RS0122789): die Eingabe `uebertragung`
   setzt sie voraus. Teilveräußerung eines Nebenteils (Hofteil, Unternehmen) und Nebenbedingungen sind nicht getrennt geprüft.
 * Die Verwendung des Mehrbetrags (THRG § 25 Abs 4, KEHG § 22 Abs 1): Die Eingabe ist der bereits verwendete Betrag; ob eine Verwendung
-  „gleichwertige Grundstücke“ oder „Bewirtschaftung des Hofes“ betrifft, hängt vom Gesetz ab und steht in den Modulen der einzelnen Gesetze.
+  „gleichwertigen Grundstücken“ oder „Bewirtschaftung des Hofes“ betrifft, hängt vom Gesetz ab und steht in den Modulen der einzelnen Gesetze.
 * Teile des Hofes (Verhältnis der Übernahmswerte): ohne Rundungsregel, deshalb nicht gerechnet.
-* Zwangsversteigerung (THRG § 25 Abs 2, KEHG § 21 Abs 2): Der Betrag des Meistbots ist eine Eingabe, die Rechnung nicht.
+* Zwangsversteigerung (THRG § 25 Abs 2, KEHG § 21 Abs 2): nicht modelliert.
+* Verlust der Versorgung bei verweigerter Mithilfe (THRG § 23 Abs 1 Satz 3, KEHG § 16 Abs 2 Satz 2).
+* Die weitere Übertragung des von Ehegatten, Elternteil oder Kind erworbenen Eigentums (THRG § 25 Abs 3, KEHG § 21 Abs 3).
 
 ## Rechtsprechung
 
@@ -91,18 +93,17 @@ weichenden Miterben gegenüber der nichtbäuerlichen Erbfolge.
 **Modell:** Die Eingabe `erloes`, `uebernahmswert` und `verbesserungen` berechnet den Mehrbetrag ohne diese Verkürzung. Ob sie vorliegt, prüft das Modell nicht;
 es bleibt eine Lücke, die beim Aufruf zu füllen ist. Wortlaut und Rechtssatz gehen hier nicht auseinander, der Rechtssatz geht nur weiter.
 
-### Eine Weiterübertragung durch Ehegatten oder Verwandte in gerader Linie kann die Nachtragserbteilung auslösen
+### Der Rechtssatz nimmt auch weitere Verwandte in gerader Linie von der Nachtragserbteilung aus
 **Art:** Höchstgericht
 
-**Wortlaut:** § 21 Abs 3 KEHG; § 25 Abs 3 THRG
+**Wortlaut:** § 21 Abs 3 KEHG; § 25 Abs 3 THRG (Ehegatte, ein Elternteil oder ein Kind)
 
-**Rechtsprechung:** OGH 6 Ob 275/07w, RS0124372 (ECLI:AT:OGH0002:2008:RS0124372): Der Erwerb durch Ehegatten oder einen in gerader Linie verwandten
-Angehörigen des Anerben führt nicht zur Nachtragserbteilung; überträgt der Angehörige das erworbene Eigentum innerhalb der Frist an einen anderen, kann sie
-eintreten.
+**Rechtsprechung:** OGH 6 Ob 275/07w, RS0124372 (ECLI:AT:OGH0002:2008:RS0124372): Der Erwerb durch den Ehegatten oder einen in gerader Linie Verwandten
+des Anerben führt nicht zur Nachtragserbteilung; überträgt der Angehörige das erworbene Eigentum innerhalb der Frist an einen anderen, kommt es zu ihr.
 
-**Modell:** Der Wortlaut nennt nur Ehegatte, Elternteil und Kind (THRG § 25 Abs 3; KEHG § 21 Abs 3), nicht die Enkel. Das Modell folgt dem Wortlaut: ein
-Verkauf an ein Enkelkind ergibt `ja`, der Rechtssatz würde dort `nein` sagen. Die zweite Übertragung durch den Angehörigen ist nicht gerechnet (sie ist im
-Wortlaut nicht geregelt, Nicht modelliert).
+**Modell:** Der Wortlaut nennt nur Ehegatte, Elternteil und Kind, der Rechtssatz alle Verwandten in gerader Linie. Für einen Erwerb durch Enkel oder
+Großeltern (Eingabe `weitereGeradeLinie`) gibt das Modell deshalb `offen`, wo sonst eine Pflicht bestünde. Die weitere Übertragung durch den Angehörigen
+regeln THRG § 25 Abs 3 und KEHG § 21 Abs 3 ausdrücklich („wohl aber“); sie ist hier nicht als eigene Rechnung modelliert.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -118,11 +119,11 @@ def volljaehrigAm (geburt : Datum) : Datum := geburt.plusJahre 18
 
 /-- Versorgung eines minderjährigen Abkömmlings (THRG § 23 Abs 1): Sie besteht, solange er auf dem Hof aufwächst bzw. dort lebt
     und Miterbe ist, sich nicht selbst erhalten kann und noch nicht volljährig ist (`stichtag` vor dem Tag der Volljährigkeit). `selbsterhaltend` ist
-    eine Wertung: `ja` beendet die Versorgung, `offen` lässt sie offen. -/
-def versorgungW (volljaehrig stichtag : Datum) (aufHofUndMiterbe : Bool) (selbsterhaltend : Wertung) : Wertung :=
+    eine Wertung: `ja` beendet die Versorgung, `offen` lässt sie offen. `vonAndererSeite`: ob der Unterhalt von anderer Seite erhältlich ist. -/
+def versorgungW (volljaehrig stichtag : Datum) (aufHofUndMiterbe : Bool) (selbsterhaltend vonAndererSeite : Wertung) : Wertung :=
   if !aufHofUndMiterbe then .nein
   else if Datum.le volljaehrig stichtag then .nein
-  else Wertung.nicht selbsterhaltend
+  else Wertung.und (Wertung.nicht selbsterhaltend) (Wertung.nicht vonAndererSeite)
 
 /-- Der Beginn der Zehnjahresfrist der Nachtragserbteilung: der Tod, bei einem Anerben, der beim Tod minderjährig ist, die Volljährigkeit. -/
 def nachtragsBeginn (tod volljaehrig : Datum) (minderjaehrigBeiTod : Bool) : Datum :=
@@ -171,9 +172,9 @@ def nachtragsPflicht (rechtzeitigW : Wertung) (anFamilie : Bool) (betrag : Int) 
 def stundungsEnde (rechtskraft : Datum) : Datum := rechtskraft.plusJahre 3
 
 /-- Ist die Stundung bis `ende` zulässig? Der Antrag des Übernehmers (`antrag`) ist eine Wertung; eine Frist über drei Jahre ab der Rechtskraft ist
-    nicht zulässig (`nein`). -/
+    nicht zulässig (`nein`). Ohne Antrag entscheidet das Gericht über die Auszahlung nach billigem Ermessen, deshalb dann `offen`. -/
 def stundungZulaessigW (antrag : Wertung) (ende rechtskraft : Datum) : Wertung :=
-  if Datum.le ende (stundungsEnde rechtskraft) then antrag else .nein
+  if Datum.le ende (stundungsEnde rechtskraft) then (match antrag with | .ja => .ja | _ => .offen) else .nein
 
 /-- Werden die Abfindungsansprüche sofort fällig? Ja, wenn der Übernehmer den Hof bis einschließlich zum Tag `frist` (Lesart: noch vor Ablauf) an jemand
     anderen als Ehegatten, Elternteil oder Kind überträgt. -/
@@ -193,10 +194,10 @@ def mitFassung (d : Datum) (w : Wertung) : Wertung :=
 /-! ## Beispiele -/
 
 example : volljaehrigAm ⟨2008, 6, 15⟩ = ⟨2026, 6, 15⟩ := by decide
-example : versorgungW ⟨2026, 6, 15⟩ ⟨2026, 6, 14⟩ true .nein = .ja := by decide
-example : versorgungW ⟨2026, 6, 15⟩ ⟨2026, 6, 15⟩ true .nein = .nein := by decide
-example : versorgungW ⟨2026, 6, 15⟩ ⟨2026, 6, 14⟩ false .nein = .nein := by decide
-example : versorgungW ⟨2026, 6, 15⟩ ⟨2026, 6, 14⟩ true .ja = .nein := by decide
+example : versorgungW ⟨2026, 6, 15⟩ ⟨2026, 6, 14⟩ true .nein .nein = .ja := by decide
+example : versorgungW ⟨2026, 6, 15⟩ ⟨2026, 6, 15⟩ true .nein .nein = .nein := by decide
+example : versorgungW ⟨2026, 6, 15⟩ ⟨2026, 6, 14⟩ false .nein .nein = .nein := by decide
+example : versorgungW ⟨2026, 6, 15⟩ ⟨2026, 6, 14⟩ true .ja .nein = .nein := by decide
 
 example : nachtragsfristRechnerisch ⟨2020, 6, 15⟩ ⟨2030, 1, 1⟩ false = ⟨2030, 6, 15⟩ := by decide
 example : nachtragsfristRechnerisch ⟨2020, 6, 15⟩ ⟨2030, 1, 1⟩ true = ⟨2040, 1, 1⟩ := by decide
@@ -231,6 +232,8 @@ example : sofortFaellig ⟨2028, 6, 1⟩ ⟨2029, 3, 2⟩ false = true := by dec
 example : sofortFaellig ⟨2028, 6, 1⟩ ⟨2029, 3, 2⟩ true = false := by decide
 example : sofortFaellig ⟨2029, 3, 2⟩ ⟨2029, 3, 2⟩ false = true := by decide
 example : sofortFaellig ⟨2029, 3, 3⟩ ⟨2029, 3, 2⟩ false = false := by decide
+example : versorgungW ⟨2026, 6, 15⟩ ⟨2026, 6, 14⟩ true .nein .ja = .nein := by decide
+example : stundungZulaessigW .nein ⟨2029, 3, 2⟩ ⟨2026, 3, 2⟩ = .offen := by decide
 example : mitFassung ⟨2019, 5, 31⟩ .ja = .offen := by decide
 example : mitFassung ⟨2019, 6, 1⟩ .ja = .ja := by decide
 

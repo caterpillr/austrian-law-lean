@@ -28,16 +28,16 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0. Keine
 
 ## Geltungsbeginn
 
-Die Verordnung gilt in der Fassung vom 1. 12. 2006. Die Spezialqualifikation Basismobilisation (§ 7a) und ihre Nennung in § 1 Abs 1 gelten
+Die Verordnung gilt in der Fassung vom 1. 12. 2006; für frühere Abschlüsse gibt das Modell kein Ergebnis aus (`offenVorFassung`, `offen`). Die Spezialqualifikation Basismobilisation (§ 7a) und ihre Nennung in § 1 Abs 1 gelten
 erst seit 1. 9. 2015 (BGBl. II Nr. 271/2015, § 10). Für eine Prüfung vor diesem Tag gibt das Modell bei der Basismobilisation `offenVorFassung`
-aus, nicht „keine Pflicht“.
+aus, nicht ‚keine Pflicht‘.
 § 3 (verkürzte Ausbildung) wurde mit Wirkung 23. 9. 2015 geändert (Abs 4 bis 6 aufgehoben). Der Wortlaut der Abs 1 bis 3 der älteren Fassung
-ist nicht verglichen. Für eine verkürzte Ausbildung vor dem 23. 9. 2015 gibt das Modell deshalb `offenVorFassung` aus.
+stimmt im Text mit der geltenden überein; das Modell bleibt vorsichtig: Für eine verkürzte Ausbildung vor dem 23. 9. 2015 gibt das Modell deshalb `offenVorFassung` aus.
 
 ## Rechtsprechung
 
-Noch nicht abgefragt: die Suche nach Rechtssätzen zu §§ 2 und 4 der Verordnung (Vwgh, Lvwg, Vfgh) ist dem Leser aufgetragen
-(`RIS-WANT.md`). Bis dahin beruhen die Modelle allein auf dem Wortlaut.
+Abgefragt am 29. Dezember 2026: Die Suche nach der Verordnung beim VwGH, bei den Landesverwaltungsgerichten und beim VfGH ergab keine
+Treffer. Die Modelle beruhen allein auf dem Wortlaut.
 
 ## Lesarten
 
@@ -50,7 +50,7 @@ Noch nicht abgefragt: die Suche nach Rechtssätzen zu §§ 2 und 4 der Verordnun
   `offen`. Ob die Verordnung eine Verschiebung meint, sagt sie nicht (Lesart).
 * **Keine COVID-19-Hemmung:** Die vier Wochen sind keine Frist in einem Verfahren vor einer Behörde; die Hemmung nach dem COVID-19-VwBG
   (22. 3. bis 30. 4. 2020) gilt dafür nicht, und das Modell rechnet ohne sie.
-* **Maßgeblicher Tag:** Die Verordnung nennt „der Abschluss der Ausbildung bzw. der erfolgreichen Absolvierung der Prüfung“. Das Modell
+* **Maßgeblicher Tag:** Die Verordnung nennt den „Abschluss der Ausbildung bzw. der erfolgreichen Absolvierung der kommissionellen Prüfung“. Das Modell
   nimmt den Tag, den der Aufrufer als maßgeblich angibt (Eingabe).
 * **Keine Vordrucke als Ergebnis:** Die Anlagen (Muster) sind Vordrucke. Das Modell sagt, welches Muster zu verwenden ist (§§ 2 bis 7a),
   nicht was es enthält.
@@ -84,7 +84,7 @@ Noch nicht abgefragt: die Suche nach Rechtssätzen zu §§ 2 und 4 der Verordnun
 @nicht-modelliert 20005139/p9/abs2: Beurteilung und Unterschrift der Anpassungslehrgänge und Eignungsprüfungen (Form).
 
 Die Anlagen 1 bis 17 (Muster) sind Vordrucke: Inhalt und Angaben nicht modelliert. § 10 (Inkrafttreten) wirkt nur über das Datum
-„Geltungsbeginn“. Die Bestätigung nach § 2 Abs 5 gilt für alle Ausbildungen gleich; das Modell rechnet die Abs 5 der §§ 4 bis 7a nach demselben Muster.
+‚Geltungsbeginn‘. Die Abs 5 der §§ 4 bis 7a rechnet das Modell wie § 2 Abs 5 (Bestätigung auf Verlangen); ihr Inhalt ist verschieden und nicht modelliert.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -122,9 +122,12 @@ inductive Ergebnis where
   | bestaetigungAufVerlangen
   /-- Keine Ausstellungspflicht (nicht erfolgreich und kein Verlangen). -/
   | keinePflicht
-  /-- Vor dem Inkrafttreten der Regelung (Basismobilisation vor 1. 9. 2015, verkürzte Ausbildung vor 23. 9. 2015): kein Ergebnis. -/
+  /-- Vor der modellierten Fassung (1. 12. 2006; Basismobilisation 1. 9. 2015, verkürzte Ausbildung 23. 9. 2015): kein Ergebnis. -/
   | offenVorFassung
   deriving DecidableEq, Repr
+
+/-- Der Tag, ab dem die Verordnung in der modellierten Fassung gilt. -/
+def fassungAb : Datum := ⟨2006, 12, 1⟩
 
 /-- Der Tag, ab dem § 7a und die Nennung in § 1 Abs 1 gelten (BGBl. II Nr. 271/2015, § 10). -/
 def basisAb : Datum := ⟨2015, 9, 1⟩
@@ -150,7 +153,8 @@ Welches Dokument aus einer Ausbildung stammt: nach erfolgreicher Prüfung beide 
 Ausbildung, ohne Verlangen keine Pflicht. Für die Basismobilisation vor dem 1. 9. 2015 und für die verkürzte Ausbildung vor dem 23. 9. 2015
 `offenVorFassung` (`stichtag` ist der Tag der Prüfung bzw. des Abschlusses). -/
 def ausstellung (a : Ausbildung) (stichtag : Datum) (erfolgreich verlangt : Bool) : Ergebnis :=
-  if (decide (a = Ausbildung.basis) && Datum.lt stichtag basisAb)
+  if Datum.lt stichtag fassungAb
+      || (decide (a = Ausbildung.basis) && Datum.lt stichtag basisAb)
       || (decide (a = Ausbildung.verkuerzt) && Datum.lt stichtag verkuerzungAb) then .offenVorFassung
   else if erfolgreich then .bestaetigungUndZeugnis
   else if verlangt then .bestaetigungAufVerlangen
@@ -167,9 +171,10 @@ def ausfolgungFrist (abschluss : Datum) : Datum := abschluss.plusTage 28
 
 /-- @key 20005139/p2/abs4
 Ausfolgung am `ausgefolgt`, nach Abschluss am `abschluss`: `ja` bis zum rechnerischen Tag der Frist, `nein` nach dem verschobenen Tag,
-dazwischen `offen` (Lesart, siehe Kopf; keine Rechtsfolge im Text). -/
+dazwischen `offen` (Lesart, siehe Kopf; keine Rechtsfolge im Text). Abschluss vor dem 1. 12. 2006: `offen`. -/
 def ausfolgungW (abschluss ausgefolgt : Datum) : Wertung :=
-  rechtzeitigMitOderOhneVerschiebung (ausfolgungFrist abschluss) ausgefolgt
+  if Datum.lt abschluss fassungAb then offen
+  else rechtzeitigMitOderOhneVerschiebung (ausfolgungFrist abschluss) ausgefolgt
 
 /-! ## Beispiele und Sätze -/
 
@@ -180,6 +185,9 @@ example : ausfolgungFrist ⟨2027, 3, 1⟩ = ⟨2027, 3, 29⟩ := by decide +ker
 example : ausstellung .medMasseur ⟨2026, 6, 30⟩ true false = .bestaetigungUndZeugnis := by decide
 example : ausstellung .medMasseur ⟨2026, 6, 30⟩ false false = .keinePflicht := by decide
 example : ausstellung .medMasseur ⟨2026, 6, 30⟩ false true = .bestaetigungAufVerlangen := by decide
+example : ausstellung .medMasseur ⟨2006, 11, 30⟩ true false = .offenVorFassung := by decide
+example : ausstellung .medMasseur ⟨2006, 12, 1⟩ true false = .bestaetigungUndZeugnis := by decide
+example : ausfolgungW ⟨2006, 11, 30⟩ ⟨2006, 12, 1⟩ = offen := by decide
 example : ausstellung .basis ⟨2015, 8, 31⟩ true false = .offenVorFassung := by decide
 example : ausstellung .basis ⟨2015, 9, 1⟩ true false = .bestaetigungUndZeugnis := by decide
 example : ausstellung .verkuerzt ⟨2015, 9, 22⟩ true false = .offenVorFassung := by decide

@@ -24,7 +24,7 @@ open AustrianLawLean
 example : TAG.Urlaub.urlaubWerktage ⟨2019, 9, 1⟩ 7 = some 36 := by decide
 
 /-- **Frage:** Gilt für Sie als Mitglied eines Theaters, dessen Urlaubsjahr am 31. Dezember 2010 begonnen hat, der Urlaubsanspruch dieses Gesetzes?
-    **Antwort:** Nein, nach diesem Gesetz nicht (§ 46 Abs 1 Theaterarbeitsgesetz). Offen ist nur, ob für einen Schauspielervertrag § 46 Abs 3 greift; das ist hier nicht geprüft. -/
+    **Antwort:** Nein. Für dieses Urlaubsjahr gelten noch § 18 Abs 1 und 2 des Schauspielergesetzes (§ 46 Abs 1 und 4 Theaterarbeitsgesetz). -/
 example : TAG.Urlaub.urlaubWerktage ⟨2010, 12, 31⟩ 1 = none := by decide
 
 /-- **Frage:** Erhalten Sie als Mitglied eines Theaters nach einem Arbeitsunfall, der 60 Tage dauert, am 57. Tag der Verhinderung noch vollen Bezug?
@@ -35,12 +35,13 @@ example : TAG.Entgelt.stufe ⟨2020, 1, 1⟩ false true 60 57 = some .halb := by
     **Antwort:** Nein. Die Wochenruhe muss 36 Stunden betragen und einen ganzen Wochentag einschließen (§ 17 Abs 3 Theaterarbeitsgesetz). Eine Woche darf nur gekürzt werden, wenn innerhalb von 14 Tagen eine durchschnittliche Ruhe von 36 Stunden sichergestellt ist. -/
 example : TAG.Ruhezeit.wochenruheEingehalten 36 false = false := by decide
 
-/-- **Frage:** Ist eine Kündigung Ihres Bühnenarbeitsvertrags wirksam, die am Montag, dem 16. Februar 2026, bei Ihnen eingeht, wenn sie schriftlich erklärt wurde?
-    **Antwort:** Offen. Der 15. Februar 2026 ist ein Sonntag. Das Gesetz sagt nicht, ob die Frist auf den nächsten Werktag verschoben wird; ob das allgemeine Recht etwas anderes sagt, ist nicht geprüft (§ 25 Abs 1 und 3 Theaterarbeitsgesetz). -/
-example : TAG.Kuendigung.rechtzeitig ⟨2026, 2, 16⟩ ⟨2026, 2, 15⟩ = .offen := by decide
+/-- **Frage:** Ihr Bühnenarbeitsvertrag läuft länger als ein Jahr und erlaubt beiden Seiten die Kündigung. Ist eine schriftliche Kündigung rechtzeitig, die am Montag, dem 16. Februar 2026, bei Ihnen eingeht?
+    **Antwort:** Das ist offen. Der 15. Februar 2026 ist ein Sonntag, und das Gesetz sagt nicht, ob die Frist dann bis Montag läuft. Ab Dienstag wäre die Kündigung verspätet (§ 25 Abs 1 und 3 Theaterarbeitsgesetz). -/
+example : TAG.Kuendigung.kuendigungWirksam true true ⟨2026, 2, 16⟩ 2026 = .offen ∧
+    TAG.Kuendigung.kuendigungWirksam true true ⟨2026, 2, 17⟩ 2026 = .nein := by decide
 
-/-- **Frage:** Haben Sie als Mitglied eines Theaters, dessen Vertrag fünf Monate gedauert hat, bei einer Kündigung Anspruch auf freie Zeit?
-    **Antwort:** Ja, auf mindestens acht Tage, auf einmal oder geteilt, auf Verlangen und bei fortbezahlten festen Bezügen. Ein Anspruch auf eine Pension mit Bescheinigung schließt das aus (§ 26 Abs 1 und 2 Theaterarbeitsgesetz). Der Zeitpunkt nach der Kündigung ist nicht geprüft. -/
+/-- **Frage:** Sie sind Mitglied eines Theaters, Ihr Vertrag ist für fünf Monate geschlossen. Haben Sie in der letzten Spielzeit vor Vertragsende Anspruch auf freie Zeit?
+    **Antwort:** Ja, auf Verlangen mindestens acht Tage, auf einmal oder geteilt, bei Weiterzahlung der festen Bezüge. Anders ist es bei einem Pensionsanspruch mit Bescheinigung über die vorläufige Krankenversicherung oder wenn ein Kollektivvertrag Abweichendes regelt (§ 26 Theaterarbeitsgesetz). -/
 example : TAG.Kuendigung.freizeitAnspruch 5 0 false = .ja := by decide
 
 /-- **Frage:** Bekommen Sie als Gutsangestellte nach zwölf Monaten Dienstzeit bei Krankheit acht Wochen volles Entgelt?
@@ -51,9 +52,10 @@ example : GutsAG.Entgelt.vollWochen ⟨2020, 1, 1⟩ 12 = some 8 := by decide
     **Antwort:** Nein. Nach dem vollendeten zweiten Dienstjahr beträgt die Frist zwei Monate (§ 17 Abs 2 Gutsangestelltengesetz). -/
 example : GutsAG.Kuendigung.dienstgeberFrist ⟨2024, 5, 1⟩ 24 = some (.monate 2) := by decide
 
-/-- **Frage:** Bekommen Sie als Gutsangestellte, die nicht selbst gekündigt haben, nach 60 Monaten bei 3000 Euro Monatsentgelt eine Abfertigung von 9000 Euro?
+/-- **Frage:** Sie haben als Gutsangestellte weder selbst gekündigt, noch sind Sie ohne wichtigen Grund ausgetreten oder aus eigenem Verschulden entlassen worden. Bekommen Sie nach 60 Monaten bei 3000 Euro Monatsentgelt eine Abfertigung von 9000 Euro?
     **Antwort:** Ja, wenn das alte Recht gilt (Vertragsbeginn vor dem 1. Jänner 2003, ohne abweichende Verordnung nach dem BMVG) und die Beendigung nach dem 30. Juni 2004 liegt: Dann ist es das Dreifache des Monatsentgelts (§ 22 Abs 1 und 7, § 41 Abs 2 Gutsangestelltengesetz). -/
-example : GutsAG.Abfertigung.betragCent ⟨2010, 1, 1⟩ 60 300000 = some 900000 := by decide
+example : GutsAG.Abfertigung.ausgeschlossenNach22Abs7 false false false false false = .nein ∧
+    GutsAG.Abfertigung.betragCent ⟨2010, 1, 1⟩ 60 300000 = some 900000 := by decide
 
 /-- **Frage:** Gilt für Ihr Dienstverhältnis als Gutsangestellte, das am 1. Jänner 2003 begonnen hat, noch die Abfertigung nach dem Gutsangestelltengesetz?
     **Antwort:** Nein, sofern keine Verordnung nach dem Betrieblichen Mitarbeitervorsorgegesetz etwas anderes bestimmt. Liegt eine Abweichung nach dem BMVG vor, ist es offen (§ 41 Abs 2 Gutsangestelltengesetz). -/

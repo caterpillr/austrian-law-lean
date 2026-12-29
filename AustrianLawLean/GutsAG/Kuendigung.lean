@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Wertung
 
 /-!
 # Gutsangestelltengesetz: Kündigungsfristen, Kündigung nach fünf Jahren, Freizeit (§ 17 Abs 2 bis 4, § 18, § 20 Abs 1)
@@ -38,10 +39,11 @@ Abfrage im RIS (29. 12. 2026): OGH-Wortsuche „Gutsangestelltengesetz“ 19 Tre
 * § 17 Abs 2 Satz 1 (Ende zum Kalendervierteljahr) und Abs 4 (Ende zum letzten Tag eines Kalendermonats): Datumsrechnung, siehe oben.
 * § 17 Abs 3 (Vereinbarung über das Ende am 15. oder am letzten Tag des Monats; keine kürzere Dienstgeberfrist als das Gesetz vorsieht):
   Der Vergleich zweier Fristen mit verschiedenen Einheiten (Wochen gegen Monate) ist nicht festgelegt.
-* § 17 Abs 4 zweiter Satz (Frist des Dienstgebers nicht kürzer als die des Dienstnehmers): derselbe Vergleich.
+* § 17 Abs 4 zweiter Satz (Frist des Dienstgebers nicht kürzer als die des Dienstnehmers): der Vergleich ist eine Eingabe
+  (`dienstnehmerVereinbarungZulaessig`).
 * § 17 Abs 1 erster Satz und Abs 2 erster Satz (befristete Dienstverhältnisse, günstigere Vereinbarung): Annahme, siehe oben.
 * § 17 Abs 5 (befristetes Dienstverhältnis zur Deckung eines vorübergehenden Bedarfs, erster Monat, eine Woche): nicht modelliert; die
-  Voraussetzung „vorübergehender Bedarf“ ist eine Wertung.
+  Voraussetzung ‚vorübergehender Bedarf‘ ist eine Wertung.
 * § 16 Abs 2 (Dienstverhältnis auf Probe, höchstens ein Monat): ein Rechtssatz des VwGH (2000/08/0180) beschreibt den Probedienst, die Regel selbst ist nicht modelliert.
 * § 19 (Kündigung nur schriftlich, sonst unwirksam): Formvorschrift, die beim Einzelfall zu prüfen ist.
 * § 20 Abs 2 (kein Anspruch auf Freizeit, wenn eine Pension mit Bescheinigung besteht) und Abs 3 (Kollektivvertrag): nicht geprüft.
@@ -53,8 +55,8 @@ Abfrage im RIS (29. 12. 2026): OGH-Wortsuche „Gutsangestelltengesetz“ 19 Tre
 * **Die Dauer der Dienstgeberfrist steigt bei vollendeten Dienstjahren, also bei vollen Monaten (`dienstgeberFrist`):** 23 Monate
   sind sechs Wochen, 24 Monate zwei Monate. 59 Monate zwei Monate, 60 drei. Für die Länge gilt ‚vollendet‘: ein halbes Dienstjahr
   verlängert nichts.
-* **Der Dienstnehmer hat eine eigene Frist, die nur verlängert werden kann (`dienstnehmerVereinbarungZulaessig`):** Ein Monat ist die
-  gesetzliche Frist; die Vereinbarung darf bis zu sechs Monate ausdehnen, nicht darüber. Eine kürzere Frist ist günstiger.
+* **Die Frist des Dienstnehmers lässt sich auf höchstens sechs Monate ausdehnen (`dienstnehmerVereinbarungZulaessig`):** Ein Monat ist
+  die gesetzliche Frist; die Frist des Dienstgebers darf dabei nicht kürzer sein als die vereinbarte.
 * **Kündigung nach fünf Jahren nur bei Lebenszeit oder längerer Vereinbarung (`fuenfJahresRecht`):** Ein Vertrag von genau fünf Jahren
   gehört nicht dazu; `none` bedeutet, dass dieser Paragraph hier kein Recht gibt, nicht „nein“ für eine Kündigung nach anderen Regeln.
 * **Die Freizeit ist ein Fünftel, aufgerundet auf die Minute (`freizeitMinuten`):** Bei einer Woche von 40 Stunden (2400 Minuten) sind es
@@ -66,6 +68,7 @@ Abfrage im RIS (29. 12. 2026): OGH-Wortsuche „Gutsangestelltengesetz“ 19 Tre
 namespace AustrianLawLean.GutsAG.Kuendigung
 
 open AustrianLawLean.Grundlagen (Datum)
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
 /-- Eine Kündigungsfrist, in Wochen oder in Monaten. -/
 inductive Frist where
@@ -86,11 +89,12 @@ def dienstgeberFrist (stichtag : Datum) (dauerMonate : Nat) : Option Frist :=
   else if 24 ≤ dauerMonate then some (.monate 2)
   else some (.wochen 6)
 
-/-- Vereinbarte Kündigungsfrist des Dienstnehmers (§ 17 Abs 4 Satz 2): die gesetzliche Frist von einem Monat kann durch Vereinbarung
-bis zu einem halben Jahr ausgedehnt werden, also höchstens sechs Monate. Eine kürzere Frist ist für den Dienstnehmer günstiger
-(§ 17 Abs 4 Satz 1: „günstigeren Vereinbarung“) und wird hier nicht als unzulässig geprüft; ihre Länge ist nicht gerechnet. -/
-def dienstnehmerVereinbarungZulaessig (monate : Nat) : Bool :=
-  decide (monate ≤ 6)
+/-- Vereinbarte Kündigungsfrist des Dienstnehmers (§ 17 Abs 4 Satz 2): die gesetzliche Frist von einem Monat kann bis zu einem
+halben Jahr ausgedehnt werden, doch darf die vom Dienstgeber einzuhaltende Frist nicht kürzer sein. Über sechs Monate `nein`; sonst
+entscheidet `dienstgeberNichtKuerzer` (Eingabe, weil Wochen- und Monatsfristen hier nicht verglichen werden). Eine kürzere Frist ist
+für den Dienstnehmer günstiger (§ 17 Abs 4 Satz 1: „günstigeren Vereinbarung“); ihre Länge ist nicht gerechnet. -/
+def dienstnehmerVereinbarungZulaessig (monate : Nat) (dienstgeberNichtKuerzer : Wertung) : Wertung :=
+  if decide (6 < monate) then .nein else dienstgeberNichtKuerzer
 
 /-- Kündigung des Dienstnehmers nach Ablauf von fünf Jahren (§ 18): nur bei einem Vertrag für die Lebenszeit oder für länger als fünf
 Jahre (`lebenszeitOderLaenger`, Pflichtfeld) und erst, wenn mindestens 60 Monate verstrichen sind (`bisherMonate`); dann sechs Monate
@@ -113,10 +117,11 @@ example : dienstgeberFrist ⟨2024, 5, 1⟩ 300 = some (.monate 5) := by decide
 /-- Kündigung am 31. 12. 2017 ist nach der Vorfassung zu beurteilen (`none`). -/
 example : dienstgeberFrist ⟨2017, 12, 31⟩ 24 = none := by decide
 
-example : dienstnehmerVereinbarungZulaessig 0 = true := by decide
-example : dienstnehmerVereinbarungZulaessig 1 = true := by decide
-example : dienstnehmerVereinbarungZulaessig 6 = true := by decide
-example : dienstnehmerVereinbarungZulaessig 7 = false := by decide
+example : dienstnehmerVereinbarungZulaessig 0 .ja = .ja := by decide
+example : dienstnehmerVereinbarungZulaessig 1 .ja = .ja := by decide
+example : dienstnehmerVereinbarungZulaessig 6 .ja = .ja := by decide
+example : dienstnehmerVereinbarungZulaessig 6 .nein = .nein ∧ dienstnehmerVereinbarungZulaessig 6 .offen = .offen := by decide
+example : dienstnehmerVereinbarungZulaessig 7 .ja = .nein := by decide
 
 example : fuenfJahresRecht true 59 = none := by decide
 example : fuenfJahresRecht true 60 = some (.monate 6) := by decide

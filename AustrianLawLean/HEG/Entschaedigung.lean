@@ -39,7 +39,8 @@ für andere Jahre als 2016 ist die Mindestbemessungsgrundlage `none`.
 ## Geltungsbeginn
 
 Das Gesetz gilt ab dem 1. Juli 2016 (§ 46 Abs 1, `inkrafttreten`). Für Rentenanfälle, Neufeststellungen, Rentenbeginne und Anzeigen
-davor liefern die Funktionen `none`, `nichtGeregelt` oder `offen`: es gilt das HVG, dessen Fassung hier nicht modelliert ist. Die
+davor liefern die Funktionen `none`, `nichtGeregelt` oder `offen`: es gilt das HVG, dessen Fassung hier nicht modelliert ist. Der
+Rentenbeginn ist auch für Schädigungen vor diesem Tag `none` (§ 13: Anfall nach dem HVG, solange dessen Frist noch offen ist). Die
 Fassung des § 3 ist die von 2016; der Anpassungsfaktor ab 2017 steht nicht im Gesetz. Zeiträume vor dem Jahr 2000 rechnet das Modell
 nicht.
 
@@ -50,20 +51,23 @@ nicht.
 * **Besitzstand bei Neufeststellung (§ 18 Abs 1).** Der Vergleich ist der Betrag der neu festgestellten Rente samt Zusatzrente gegen
   den aktuellen Betrag der übergeleiteten Versehrtenrente samt Schwerstbeschädigtenzulage, beide in Cent. Die Rente muss nach § 15
   übergeleitet sein (Eingabe); die „der zuletzt bestehenden rechtskräftig zuerkannten Leistung“ ist eine Eingabe.
-* **„Sinkt unter 50 vH“ (§ 26 Abs 2).** Das Wort „sinkt“ setzt eine frühere Minderung von mindestens 50 vH voraus. War sie schon vorher
+* **‚Sinkt unter 50 vH‘ (§ 26 Abs 2).** Das Wort „sinkt“ setzt eine frühere Minderung von mindestens 50 vH voraus. War sie schon vorher
   darunter, ist es offen, ob die Vorschrift greift (Lesart; kein Fall des Wortlauts).
 * **Zählweise der zwei Wochen (§ 37).** Die Frist beginnt mit dem Tag, an dem die Veränderung bekannt wird. Der Tag der Kenntnis zählt
   nicht mit (Annahme). Die Verschiebung ist eine Eingabe (`Regel`), weil der Text keine Verschiebungsregel nennt.
 * **Frühjahr 2020 bei § 37.** Die Anzeige ist keine Klage- oder Antragsfrist vor einem Gericht. Liegt die Frist im Zeitraum vom
   22. März bis 30. April 2020, ist das Ergebnis `offen`; das Modell rechnet die Hemmung nicht (Lesart, ob sie hier gilt).
-* **Rentenbeginn (§ 1 Abs 7 Satz 4).** Die Zweijahresfrist ist als Kalendertag ohne Verschiebung gerechnet (Lesart).
+* **Rentenbeginn (§ 1 Abs 7 Satz 4).** Ob sich das Ende der zwei Jahre an einem Samstag, Sonntag oder Feiertag verschiebt, sagt der
+  Text nicht: Ein Antrag zwischen dem rechnerischen und dem verschobenen Tag ergibt `none`. Eine Hemmung im Frühjahr 2020 wird nicht
+  angesetzt, weil die zwei Jahre nur den Beginn der Leistung bestimmen (Lesart).
 
 ## Nicht modelliert
 
 * **§ 1 Abs 1 bis 6 und Abs 8 bis 9 (Anspruchsberechtigte, Dienstbeschädigung, Wegunfälle, Heilbehandlung, Regress).** Die Anerkennung
   als Dienstbeschädigung folgt aus den ASVG-Kriterien; die Verweise ins ASVG sind nicht gerechnet. Die übrigen Sätze des § 1 Abs 7
   (Ausschluss von Integritätsabgeltung, Abfindung und Familiengeld) sind Tatbestände ohne Rechenregel im Modell. Der Rentenbeginn nach
-  Satz 4 ist gerechnet (`rentenbeginnMonat`).
+  Satz 4 ist gerechnet (`rentenbeginnMonat`). Satz 1 (weitergehende Ansprüche aus anderen Vorschriften bleiben unberührt) ist
+  nicht modelliert.
 * **§ 3 für Rentenanfälle außerhalb des Jahres 2016.** Die Anpassungsfaktoren des § 108f ASVG stehen nicht im Gesetz; siehe `none`.
 * **§ 18 Abs 3 und 4 (Herabsetzung der Minderung bei Beschädigten über 50 Jahre; berufskundliche Einschätzung).** Die Voraussetzungen
   (Rentenbezugsdauer, Lebensalter) und die Minderung sind Eingaben, die hier nicht geprüft werden.
@@ -72,7 +76,7 @@ nicht.
 * **§ 25 Abs 2 (Einstellung der einkommensabhängigen Leistung bei Überschreiten des Richtsatzes für sechs Monate).** Die Beträge der
   Richtsätze stehen im ASVG und ändern sich jährlich: nicht gerechnet.
 * **§ 26 Abs 1 (Einstellung bei Wegfall der Grundrentenleistung) und § 37 Satz 2 bis 4 (Entfall der Anzeigepflicht nach der ersten
-  Altersrente; Ersatzpflicht für den Schaden aus der Unterlassung).** Wegfall- und Ersatztatbestände sind Tatsachen; das Modell
+  Meldung einer aus Altersgründen gewährten Pension; Ersatzpflicht für den Schaden aus der Unterlassung).** Wegfall- und Ersatztatbestände sind Tatsachen; das Modell
   rechnet sie nicht und sagt daher nichts über den Ersatz.
 * **§ 2, § 4 bis § 6, § 8 bis § 9 (Verfahren, Kostenersatz, Datenschutz, Steuerfreiheit, Zusammentreffen).** Zuständigkeiten und
   Verfahrensregeln ohne Rechenregel.
@@ -86,8 +90,9 @@ Keine Spannung festgestellt; nicht vollständig geprüft.
 
 ## Rechtsprechung
 
-Gelesen sind die Trefferlisten des Readers (VwGH zum Titel: 9 Treffer; Justiz, Vfgh, BVwG ohne Treffer zum Titel) und ausgewählte
-Entscheidungstexte. Keine der gelesenen Entscheidungen betrifft die Paragraphen dieses Moduls (§§ 3, 18, 26, 37). Sie nennen das Gesetz
+Nach dem Titel gibt es Treffer bei Justiz, VwGH, VfGH und BVwG; gelesen sind nur ausgewählte Entscheidungstexte. OGH 1 Ob 25/22s
+vom 23. März 2022 hält fest, dass nach § 1 Abs 7 HEG weitergehende Ansprüche aus anderen Rechtsvorschriften unberührt bleiben (ein
+nicht modellierter Satz). Keine der gelesenen Entscheidungen betrifft die Paragraphen dieses Moduls (§§ 3, 18, 26, 37). Sie nennen das Gesetz
 meist als Zitat in anderen Gesetzen. Zwei VwGH-Entscheidungen (2018/09/0079 und 2021/11/0187) wenden für ältere Fälle das
 Heeresversorgungsgesetz an, und zwar über § 44 Abs 2 bzw. § 11 HEG; das bestätigt die Übergangsregel, ist aber kein Rechtssatz zu den
 modellierten Stellen. Ein Rechtssatz ist daher nicht belegt.
@@ -136,10 +141,15 @@ def monatNach (d : Datum) : Nat × Nat :=
   if decide (d.monat = 12) then (d.jahr + 1, 1) else (d.jahr, d.monat + 1)
 
 /-- Beginn der Versehrtenrente nach § 1 Abs 7 Satz 4 (als Jahr und Monat): der Kalendermonat nach der Schädigung, wenn der Antrag
-    innerhalb von zwei Jahren nach der Schädigung gestellt ist (Antrag am oder vor dem gleichen Tag zwei Jahre später, Lesart);
-    sonst der Kalendermonat nach der Antragstellung. -/
-def rentenbeginnMonat (schaedigung antrag : Datum) : Nat × Nat :=
-  if antrag.le (schaedigung.plusJahre 2) then monatNach schaedigung else monatNach antrag
+    innerhalb von zwei Jahren nach der Schädigung gestellt ist; sonst der Kalendermonat nach der Antragstellung. `none`: Schädigung
+    vor dem 1. Juli 2016 (§ 13, HVG), oder der Antrag liegt nach dem rechnerischen Ende der zwei Jahre, aber nicht nach dem nach
+    der Regel `r` verschobenen (Lesart, siehe Kopf). -/
+def rentenbeginnMonat (r : Regel) (kal : Fristkalender) (schaedigung antrag : Datum) : Option (Nat × Nat) :=
+  let ende := schaedigung.plusJahre 2
+  if schaedigung.lt inkrafttreten then none
+  else if antrag.le ende then some (monatNach schaedigung)
+  else if (r.ende kal ende.toTag).rechtzeitig antrag.toTag = .nein then some (monatNach antrag)
+  else none
 
 /-- Ergebnis der Neufeststellung nach § 18 Abs 1 und 2. -/
 inductive Neufeststellung where
@@ -177,12 +187,14 @@ def anzeigeEnde (r : Regel) (kal : Fristkalender) (kenntnis : Datum) : Option En
   else some (r.ende kal (kenntnis.toTag + 14))
 
 /-- Rechtzeitig nach § 37: die Anzeige am Tag `anzeige` ist vor dem Ende der Frist (Ende.rechtzeitig). Liegt die Frist ganz oder
-    teilweise im Zeitraum vom 22. März bis 30. April 2020, ist es `offen` (Lesart, siehe Kopf). -/
+    teilweise im Zeitraum vom 22. März bis 30. April 2020, ist es `offen` (Lesart, siehe Kopf), außer die Anzeige kommt ohnehin
+    spätestens am rechnerisch letzten Tag. -/
 def anzeigeRechtzeitig (r : Regel) (kal : Fristkalender) (kenntnis anzeige : Datum) : Wertung :=
   match anzeigeEnde r kal kenntnis with
   | none => .offen
   | some e =>
-    if decide (AustrianLawLean.Grundlagen.HemmungFruehjahr2020.von ≤ kenntnis.toTag + 14)
+    if decide (anzeige.toTag ≤ kenntnis.toTag + 14) then .ja
+    else if decide (AustrianLawLean.Grundlagen.HemmungFruehjahr2020.von ≤ kenntnis.toTag + 14)
         && decide (kenntnis.toTag ≤ AustrianLawLean.Grundlagen.HemmungFruehjahr2020.bis) then .offen
     else e.rechtzeitig anzeige.toTag
 
@@ -202,12 +214,16 @@ theorem mindest_2016 :
     rentenBemessung ⟨2017, 1, 1⟩ 1000000 = none := by
   decide
 
-/-- Rentenbeginn: Schädigung am 10. März 2017, Antrag am 10. März 2019 (genau zwei Jahre): Beginn im April 2017. Antrag einen Tag
-    später: Beginn im April 2019. Schädigung am 5. Dezember 2017, Antrag am 5. Dezember 2019: Beginn Jänner 2018. -/
+/-- Rentenbeginn: Schädigung am 10. März 2017, Antrag am Freitag, 8. März 2019: Beginn im April 2017. Die zwei Jahre enden
+    rechnerisch am Sonntag, 10. März 2019; ein Antrag am Montag, 11. März, ist offen (`none`), einer am 12. März führt zum Beginn im
+    April 2019. Schädigung am 5. Dezember 2017, Antrag am 5. Dezember 2019: Beginn Jänner 2018. Schädigung vor dem 1. Juli 2016:
+    `none`. -/
 theorem rentenbeginn_monat :
-    rentenbeginnMonat ⟨2017, 3, 10⟩ ⟨2019, 3, 10⟩ = (2017, 4) ∧
-    rentenbeginnMonat ⟨2017, 3, 10⟩ ⟨2019, 3, 11⟩ = (2019, 4) ∧
-    rentenbeginnMonat ⟨2017, 12, 5⟩ ⟨2019, 12, 5⟩ = (2018, 1) := by
+    rentenbeginnMonat Regel.zivilrecht argKalender ⟨2017, 3, 10⟩ ⟨2019, 3, 8⟩ = some (2017, 4) ∧
+    rentenbeginnMonat Regel.zivilrecht argKalender ⟨2017, 3, 10⟩ ⟨2019, 3, 11⟩ = none ∧
+    rentenbeginnMonat Regel.zivilrecht argKalender ⟨2017, 3, 10⟩ ⟨2019, 3, 12⟩ = some (2019, 4) ∧
+    rentenbeginnMonat Regel.zivilrecht argKalender ⟨2017, 12, 5⟩ ⟨2019, 12, 5⟩ = some (2018, 1) ∧
+    rentenbeginnMonat Regel.zivilrecht argKalender ⟨2016, 5, 1⟩ ⟨2016, 8, 1⟩ = none := by
   decide
 
 /-- Besitzstand: Die neue Rente von 500 Euro liegt unter den übergeleiteten 520 Euro, also bleiben 540 Euro. Bei 520 Euro gilt die neue
@@ -234,6 +250,7 @@ theorem anzeige_frist_heg :
     anzeigeRechtzeitig Regel.zivilrecht argKalender ⟨2017, 3, 3⟩ ⟨2017, 3, 17⟩ = .ja ∧
     anzeigeRechtzeitig Regel.zivilrecht argKalender ⟨2017, 3, 3⟩ ⟨2017, 3, 18⟩ = .nein ∧
     anzeigeRechtzeitig Regel.zivilrecht argKalender ⟨2020, 3, 13⟩ ⟨2020, 4, 30⟩ = .offen ∧
+    anzeigeRechtzeitig Regel.zivilrecht argKalender ⟨2020, 4, 1⟩ ⟨2020, 4, 2⟩ = .ja ∧
     anzeigeRechtzeitig Regel.zivilrecht argKalender ⟨2010, 5, 1⟩ ⟨2010, 5, 10⟩ = .offen := by
   decide
 

@@ -47,10 +47,11 @@ Landesrecht) ist eine offene Lesart. Die Frist der Meldung nach § 2 Abs 5 wird 
 
 ## Geltungsbeginn
 
-Geboren bis 31. Dezember 2000: `gilt_fuer_geburt` gibt `offen` (§ 14 Abs 2 schließt nur neu geschaffene Ansprüche aus). Für eine Karenz, die vor dem 1. Oktober 2024 beginnt,
-ist die Vorfassung der §§ 2 bis 4 und 12 nicht verglichen: `fassungAb` gibt dort `offen`. Die Vorfassung, die bis 30. September 2024 galt
-(RIS `LOO40011759` für § 2, `LOO40011760` für § 3, `LOO40002685` für § 4), ist nicht verglichen; die Monatsgrenzen sind in der Fassung seit
-1. Oktober 2024 gerechnet.
+Die §§ 2 bis 4 und 12 sind in der Fassung seit 1. Oktober 2024 gerechnet; die Vorfassungen (RIS `LOO40011759` für § 2, `LOO40011760`
+für § 3, `LOO40002685` für § 4) sind nicht verglichen. Die Funktionen geben für Geburten (bzw. ein Karenzende) vor diesem Tag `none`
+bzw. `offen`. Lesart: Angeknüpft wird an die Geburt; ob die Novelle auch eine später beginnende Karenz für ein früher geborenes Kind
+erfasst, ist nicht geprüft. Nach § 14 Abs 2 haben neu geschaffene Ansprüche nur Väter von Kindern, die nach dem 31. Dezember 2000
+geboren wurden.
 
 ## Befunde
 
@@ -61,11 +62,11 @@ ist die Vorfassung der §§ 2 bis 4 und 12 nicht verglichen: `fassungAb` gibt do
   (`karenzEnde_beispiele`). Die Teilung verlängert nur den Anspruch auf 24 Monate, sie verkürzt ihn nicht.
 * **Aufschub: Die Grenze liegt je nach Art der Karenz und nach dem Aufschub der Mutter an einem anderen Monat.** Für ein Kind vom 1. März
   2027 ist eine Karenz am 30. September 2028 ein `ja` nach Z 1 (19. Monat), am 1. Oktober 2028 ein `nein`. Schiebt auch die Mutter auf,
-  ist eine Karenz zwischen dem 18. und dem 19. Monat `offen`, weil das Gesetz nicht sagt, ob Z 3 die Grenze nach Z 1 ersetzt
+  ist nur eine Karenz bis zum 18. Monat ein `ja` (Lesart: Z 3 ersetzt die Grenze nach Z 1)
   (`aufschubZulaessig`, Beispiele).
 * **Mindestdauer zwei Monate** (§ 2 Abs 4): Der Karenzurlaub bis zum 30. April 2027 reicht für einen Beginn am 1. März 2027, der bis zum
   29. April 2027 nicht (`dauerZweiMonateReicht`, aus dem NÖ Vater-Karenzurlaub übernommen).
-* **Kündigungsschutz nach § 12 Abs 1** endet vier Wochen nach der Karenz (`kuendigungsschutzEnde`), nur bei provisorischem Dienstverhältnis.
+* **Kündigungsschutz nach § 12 Abs 1** endet vier Wochen nach der Karenz (`kuendigungsschutzEnde`), und setzt ein provisorisches Dienstverhältnis voraus.
 
 ## Nicht modelliert
 
@@ -78,6 +79,7 @@ ist die Vorfassung der §§ 2 bis 4 und 12 nicht verglichen: `fassungAb` gibt do
 * § 2 Abs 6 und 7 (Bestätigung, Ende bei Aufhebung des Haushalts oder Tod des Kindes): nicht als Rechnung; § 2 Abs 7 ist eine Eingabe.
 * § 3 Abs 2 (gleichzeitige Karenz von einem Monat beim Wechsel der Betreuungsperson) und § 3 Abs 3 (Bekanntgabe im Anschluss an die Mutter):
   nicht gerechnet. Der Verlauf der Monate ist eine Eingabe.
+* § 4 Abs 5 verweist auf „§ 2 Abs. 1 Z 1“, obwohl § 2 Abs 1 keine Ziffern hat; nicht modelliert.
 * § 4 Abs 2 (Verbrauch aus Anlass des Schuleintritts), § 4 Abs 3 (drei Monate Vorlauf), § 4 Abs 4 (Lehrer): nicht gerechnet.
 * § 5 (Adoptiv- und Pflegevater; Karenz von sechs Monaten bei Annahme nach dem zweiten Lebensjahr): nicht modelliert.
 * § 6 (Verhinderung der Mutter, § 12 Abs 5 Verweis): nicht modelliert.
@@ -87,8 +89,8 @@ ist die Vorfassung der §§ 2 bis 4 und 12 nicht verglichen: `fassungAb` gibt do
 * § 12 Abs 1 Z 1 bis 3 (welche Fälle des Kündigungsschutzes gelten; Z 1 nennt „nach dem Ende einer Karenz (teils)“, der Wortlaut lässt
   die Reichweite offen): die Frist ist für alle Fälle gleich gerechnet.
 * § 12 Abs 3 und 4 (Definitivstellung): nicht modelliert.
-* § 14 Abs 1 (rückwirkendes Inkrafttreten zum 1. Jänner 2001) und § 15 (Übergangsbestimmungen für Geburten 2000 bis 2002): nur § 14 Abs 2 ist in
-  `gilt_fuer_geburt`; § 15 Abs 1 (Erklärung bis 30. Juni 2002) nicht.
+* § 14 Abs 1 (rückwirkendes Inkrafttreten zum 1. Jänner 2001), § 14 Abs 2 und § 15 (Übergangsbestimmungen für Geburten 2000 bis
+  2002): durch die Fassungsgrenze 1. Oktober 2024 ausgeschlossen, nicht gerechnet.
 * Das Oö. Mutterschutzgesetz (Beschäftigungsverbot der Mutter, § 4 Abs 1): Dessen Ende ist eine Eingabe (`mutterVerbotEnde`).
 -/
 
@@ -100,18 +102,8 @@ open AustrianLawLean.Grundlagen
 
 /-! ## Geltungsbeginn -/
 
-/-- Gilt das Gesetz für ein Kind, das am `geburt` geboren wurde? § 14 Abs 2: neu geschaffene Ansprüche nur für Kinder, die nach dem
-31. Dezember 2000 geboren wurden. Davor `offen`: ob das frühere Landesgesetz (§ 14 Abs 1) gilt, ist nicht gerechnet. -/
-def gilt_fuer_geburt (geburt : Datum) : Wertung.Wertung :=
-  if Datum.le geburt ⟨2000, 12, 31⟩ then .offen else .ja
-
-/-- Ist die Fassung der §§ 2 bis 4 und 12 (seit 1. Oktober 2024) für eine Karenz mit diesem Beginn gerechnet? Davor `offen`: die
-Vorfassung ist nicht verglichen. -/
-def fassungAb (stichtag : Datum) : Wertung.Wertung :=
-  if Datum.le ⟨2024, 10, 1⟩ stichtag then .ja else .offen
-
-example : gilt_fuer_geburt ⟨2000, 12, 31⟩ = .offen ∧ gilt_fuer_geburt ⟨2001, 1, 1⟩ = .ja := by decide +kernel
-example : fassungAb ⟨2024, 9, 30⟩ = .offen ∧ fassungAb ⟨2024, 10, 1⟩ = .ja := by decide +kernel
+/-- Beginn der gerechneten Fassung der §§ 2 bis 4 und 12 (LGBl. Nr. 79/2024). -/
+def fassungsbeginn : Datum := ⟨2024, 10, 1⟩
 
 /-! ## Frühester Beginn und Dauer (§ 2 Abs 2 bis 4) -/
 
@@ -125,10 +117,11 @@ structure Geburt where
   mutterVerbotEnde : Option Datum
 
 /-- § 2 Abs 2 und 3: frühester Beginn der Karenz. Lesart: Der Tag nach dem Ablauf des Verbots oder der Frist. -/
-def fruehesterBeginn (g : Geburt) : Datum :=
-  match g.mutterVerbotEnde with
-  | some e => e.plusTage 1
-  | none => g.geburt.plusTage (if g.zwoelfWochen then 85 else 57)
+def fruehesterBeginn (g : Geburt) : Option Datum :=
+  if Datum.lt g.geburt fassungsbeginn then none
+  else match g.mutterVerbotEnde with
+    | some e => some (e.plusTage 1)
+    | none => some (g.geburt.plusTage (if g.zwoelfWochen then 85 else 57))
 
 /-- Beispiel: Geburt am 1. März 2027, Mutter ohne Anspruch, Vater ohne Frühgeburt: 27. April 2027 (acht Wochen).
 Früh- oder Mehrlingsgeburt: 25. Mai 2027 (zwölf Wochen). Mutter mit Verbotsende am 12. Mai 2027: 13. Mai 2027. -/
@@ -137,22 +130,25 @@ def fruehgeburtBeispiel : Geburt := ⟨⟨2027, 3, 1⟩, true, none⟩
 def mutterBeispiel : Geburt := ⟨⟨2027, 3, 1⟩, false, some ⟨2027, 5, 12⟩⟩
 
 theorem frueheste_beispiele :
-    fruehesterBeginn geburtBeispiel = ⟨2027, 4, 27⟩ ∧
-    fruehesterBeginn fruehgeburtBeispiel = ⟨2027, 5, 25⟩ ∧
-    fruehesterBeginn mutterBeispiel = ⟨2027, 5, 13⟩ := by
+    fruehesterBeginn geburtBeispiel = some ⟨2027, 4, 27⟩ ∧
+    fruehesterBeginn fruehgeburtBeispiel = some ⟨2027, 5, 25⟩ ∧
+    fruehesterBeginn mutterBeispiel = some ⟨2027, 5, 13⟩ := by
   decide +kernel
 
 /-- § 2 Abs 1 und 1a: Ende der Karenz ohne Teilung. Bis zum Ablauf des 22. Lebensmonats; für einen Alleinerziehenden bis zum 24. Monat. -/
-def karenzEnde (geburt : Datum) (alleinerziehend : Bool) : Datum :=
-  NOeVKG.Karenzurlaub.fristEnde geburt (if alleinerziehend then 24 else 22)
+def karenzEnde (geburt : Datum) (alleinerziehend : Bool) : Option Datum :=
+  if Datum.lt geburt fassungsbeginn then none
+  else some (NOeVKG.Karenzurlaub.fristEnde geburt (if alleinerziehend then 24 else 22))
 
 /-- § 3 Abs 1 Satz 2: bei Teilung verlängert sich der Anspruch bis zum Ablauf des 24. Lebensmonats. -/
-def karenzEndeGeteilt (geburt : Datum) : Datum := NOeVKG.Karenzurlaub.fristEnde geburt 24
+def karenzEndeGeteilt (geburt : Datum) : Option Datum :=
+  if Datum.lt geburt fassungsbeginn then none else some (NOeVKG.Karenzurlaub.fristEnde geburt 24)
 
 theorem karenzEnde_beispiele :
-    karenzEnde ⟨2027, 3, 1⟩ false = ⟨2028, 12, 31⟩ ∧
-    karenzEnde ⟨2027, 3, 1⟩ true = ⟨2029, 2, 28⟩ ∧
-    karenzEndeGeteilt ⟨2027, 3, 1⟩ = ⟨2029, 2, 28⟩ := by
+    karenzEnde ⟨2027, 3, 1⟩ false = some ⟨2028, 12, 31⟩ ∧
+    karenzEnde ⟨2027, 3, 1⟩ true = some ⟨2029, 2, 28⟩ ∧
+    karenzEndeGeteilt ⟨2027, 3, 1⟩ = some ⟨2029, 2, 28⟩ ∧
+    karenzEnde ⟨2024, 9, 30⟩ false = none := by
   decide +kernel
 
 /-- § 2 Abs 4: mindestens zwei Monate (aus dem NÖ Vater-Karenzurlaub, dieselbe Lesart). -/
@@ -167,7 +163,8 @@ theorem mindestdauer_grenze :
 
 /-- § 2 Abs 5 Satz 1: Meldung spätestens acht Wochen nach der Geburt. Rechnerisch der letzte Tag der Frist; die Verschiebung nach
 dem Rahmen (offen, siehe Dateikopf) ist nicht gerechnet. -/
-def meldefristRechnerisch (geburt : Datum) : Datum := geburt.plusTage 56
+def meldefristRechnerisch (geburt : Datum) : Option Datum :=
+  if Datum.lt geburt fassungsbeginn then none else some (geburt.plusTage 56)
 
 /-! ## Teilung (§ 3 Abs 1) -/
 
@@ -184,31 +181,31 @@ example : teileZulaessig 2 = .ja ∧ teileZulaessig 3 = .nein := by decide +kern
 /-- § 4 Abs 1: Der aufgeschobene Teil ist bis zum Ablauf des siebenten Lebensjahres verbrauchbar (84 Monate). -/
 def aufschubBis (geburt : Datum) : Datum := NOeVKG.Karenzurlaub.fristEnde geburt 84
 
-/-- § 4 Abs 1 Z 1 bis 3, zusammen mit der Lesart: Die Grenze ist der 19. Monat (Z 1), der 21. Monat (Z 2: Alleinerziehende,
-§ 2 Abs 1a und 5a, Teilung nach § 3 Abs 1) oder der 18. Monat, wenn auch die Mutter aufschiebt (Z 3).
-Ist die Mutter Aufschubnehmerin, ist eine Karenz bis zum 18. Monat `ja`; bis zur Grenze der Z 1 oder Z 2 ist es `offen`
-(Lesart: Z 3 ist eine Verschärfung oder eine Alternative), danach `nein`. Ohne Aufschub der Mutter gilt die Grenze nach Z 1 oder Z 2. -/
+/-- § 4 Abs 1 Z 1 bis 3: Die Grenze ist der 19. Monat (Z 1), der 21. Monat (Z 2: Alleinerziehende, § 2 Abs 1a und 5a, Teilung nach
+§ 3 Abs 1) oder der 18. Monat, wenn auch die Mutter aufschiebt (Z 3). Lesart: Z 3 ersetzt für diesen Fall die spätere Grenze, obwohl
+der Wortlaut die Ziffern mit ‚oder‘ verbindet; als bloße Alternative hätte Z 3 keinen Anwendungsfall. `offen` für Geburten vor dem
+1. 10. 2024. -/
 def aufschubZulaessig (geburt karenzEndeTag : Datum) (alleinOderGeteilt mutterAuch : Bool) : Wertung.Wertung :=
-  let grenze := NOeVKG.Karenzurlaub.fristEnde geburt (if alleinOderGeteilt then 21 else 19)
-  if mutterAuch then
-    (if Datum.le karenzEndeTag (NOeVKG.Karenzurlaub.fristEnde geburt 18) then .ja
-     else if Datum.le karenzEndeTag grenze then .offen else .nein)
-  else if Datum.le karenzEndeTag grenze then .ja else .nein
+  if Datum.lt geburt fassungsbeginn then .offen
+  else if Datum.le karenzEndeTag (NOeVKG.Karenzurlaub.fristEnde geburt
+      (if mutterAuch then 18 else if alleinOderGeteilt then 21 else 19)) then .ja
+  else .nein
 
 example : aufschubZulaessig ⟨2027, 3, 1⟩ ⟨2028, 9, 30⟩ false false = .ja ∧
     aufschubZulaessig ⟨2027, 3, 1⟩ ⟨2028, 10, 1⟩ false false = .nein := by decide +kernel
 
 example : aufschubZulaessig ⟨2027, 3, 1⟩ ⟨2028, 8, 31⟩ false true = .ja ∧
-    aufschubZulaessig ⟨2027, 3, 1⟩ ⟨2028, 9, 30⟩ false true = .offen ∧
+    aufschubZulaessig ⟨2027, 3, 1⟩ ⟨2028, 9, 30⟩ false true = .nein ∧
     aufschubZulaessig ⟨2027, 3, 1⟩ ⟨2028, 10, 1⟩ false true = .nein := by decide +kernel
 
 /-! ## Kündigungsschutz (§ 12 Abs 1) -/
 
-/-- § 12 Abs 1: der Kündigungsschutz endet vier Wochen nach der Karenz (nur bei provisorischem Dienstverhältnis; Eingabe). Lesart:
+/-- § 12 Abs 1: der Kündigungsschutz endet vier Wochen nach der Karenz (nach § 12 nur bei provisorischem Dienstverhältnis; das ist nicht eingegeben und vorausgesetzt). Lesart:
 Die vier Wochen sind 28 Tage ab dem letzten Tag der Karenz. Die Bedingungen der Z 2 (Meldung des zweiten Teils) und Z 3 (nicht vor der
 Geburt) sowie Abs 2 sind nicht geprüft. -/
-def kuendigungsschutzEnde (karenzEndeTag : Datum) : Datum := karenzEndeTag.plusTage 28
+def kuendigungsschutzEnde (karenzEndeTag : Datum) : Option Datum :=
+  if Datum.lt karenzEndeTag fassungsbeginn then none else some (karenzEndeTag.plusTage 28)
 
-example : kuendigungsschutzEnde ⟨2028, 12, 31⟩ = ⟨2029, 1, 28⟩ := by decide +kernel
+example : kuendigungsschutzEnde ⟨2028, 12, 31⟩ = some ⟨2029, 1, 28⟩ := by decide +kernel
 
 end AustrianLawLean.OoeVaeKG.Karenz

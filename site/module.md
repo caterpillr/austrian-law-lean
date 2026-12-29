@@ -1170,7 +1170,7 @@
 | [`BMSVG/Vorsorgekasse18.lean`](AustrianLawLean/BMSVG/Vorsorgekasse18.lean) | §§ 18 bis 23, 24 Abs 2 BMSVG | `bmsvg_ruecklage_deckel`, `bmsvg_zinsgarantie_keine_pflicht`, `bmsvg_mindestbetraege_aufgerundet` |
 | [`BoerseG/Beteiligungen.lean`](AustrianLawLean/BoerseG/Beteiligungen.lean) | §§ 130, 131, 132, 135, 137 BörseG 2018, VwGH Ro 2022/02/0013 | `schwellenBeruehrt_symmetrisch`, `schwelle_exakt_erreicht`, `ruhen_ist_differenz`, `ruhen_nachgeholt_unter_grenzen`, `zusammenrechnung_loest_aus` |
 | [`BoerseG/Strafen.lean`](AustrianLawLean/BoerseG/Strafen.lean) | §§ 141, 142, 154, 155, 156 BörseG 2018, VwGH Ro 2022/02/0013, Ro 2022/02/0026 | `niedrigste_le_hoechste`, `lesarten_niedrigerer_hoechstens_hoeherer`, `hoeherAusdruecklich_ohne_lesart`, `rahmen_luecke_z6bis8`, `umsatzGrenze_gleichwertig` |
-| [`BPBG/Preisbindung.lean`](AustrianLawLean/BPBG/Preisbindung.lean) | § 7 Abs 1 und 3, § 8 Abs 1 bis 3, § 10 und § 13 BPBG | `unterschreitung_bis_5_scharf`, `ohne_ankuendigung_kein_lagerfall` |
+| [`BPBG/Preisbindung.lean`](AustrianLawLean/BPBG/Preisbindung.lean) | § 7 Abs 1 und 3, § 8 Abs 1 bis 3, § 10 und § 13 BPBG | `unterschreitung_ueber_5_verboten`, `ohne_ankuendigung_kein_lagerfall` |
 | [`BPGG/Angehoerigenbonus.lean`](AustrianLawLean/BPGG/Angehoerigenbonus.lean) | §§ 21g, 21h BPGG, OGH RS0142813, RS0143682 | `bonusBetrag_2025_2026`, `bonusNachJahren_beispiele`, `einkommensgrenze_jahre`, `anspruch21g_beispiele` |
 | [`BPGG/Anpassung.lean`](AustrianLawLean/BPGG/Anpassung.lean) | § 5 Abs 2, § 18 Abs 4 BPGG, Anpassungsfaktoren 2020 bis 2027 | `regel_trifft_verordnungen`, `einmal_runden_anders`, `treppe_jahre`, `betraege2027_nach_regel` |
 | [`BPGG/AnrechnungRuhenRueckforderung.lean`](AustrianLawLean/BPGG/AnrechnungRuhenRueckforderung.lean) | §§ 7, 8, 10, 11, 12, 13 BPGG | `pflegegeldNachAnrechnung_beispiele`, `vorschussZulaessig_beispiele`, `vorschuss_rest_und_ueberzahlung`, `ersatzpflicht_beispiele` |
@@ -3151,7 +3151,7 @@
 | [`KOVG/Zusatzrente.lean`](AustrianLawLean/KOVG/Zusatzrente.lean) | §§ 12, 13, 14, 16, 17 KOVG | `zusatzrente_differenz`, `familienzulage_2026`, `kind_alter` |
 | [`KraftlG/Aufgebot.lean`](AustrianLawLean/KraftlG/Aufgebot.lean) | §§ 1, 2, 7, 8, 9, 12, 14, 17 KraftlG 1951 | `inhaber_laengste`, `anmeldung_samstag`, `kraftlos_grenze`, `verlustanzeige_grenze` |
 | [`Krankenanstalten/Vergleich.lean`](AustrianLawLean/Krankenanstalten/Vergleich.lean) | § 74 StKAG, § 52 Oö. KAG 1997, § 62 SKAG, § 41a Tir KAG (Vergleich 2026) | `ooe_le_tirol`, `stmk_teurer_als_ooe` |
-| [`KrntSpAG/Spielautomaten.lean`](AustrianLawLean/KrntSpAG/Spielautomaten.lean) | §§ 8 Abs 2, 10 Abs 2 und 5, 12 Abs 3, 4 und 9 K-SGAG | `krnt_standort_80_meter_nein`, `krnt_bewilligung_laenger_als_standort_nein` |
+| [`KrntSpAG/Spielautomaten.lean`](AustrianLawLean/KrntSpAG/Spielautomaten.lean) | §§ 8 Abs 2, 10 Abs 2 und 5, 12 Abs 3, 4 und 9 K-SGAG | `krnt_standort_80_meter_nein`, `krnt_standort_kuerzt_dauer` |
 | [`KrntSpAG/Spielerschutz.lean`](AustrianLawLean/KrntSpAG/Spielerschutz.lean) | § 15 Abs 1 und 3 K-SGAG | `krnt_einsatz_ueber_zehn_euro_nein`, `krnt_abkuehlung_ab_120_minuten` |
 | [`KrntTBWG/Bewilligung.lean`](AustrianLawLean/KrntTBWG/Bewilligung.lean) | §§ 1, 3, 5 K-TBWG | `lesart_bank_grenze` |
 | [`KrntTBWG/Strafen.lean`](AustrianLawLean/KrntTBWG/Strafen.lean) | §§ 12, 12e K-TBWG | `lesarten_schwer_verschieden` |
@@ -3699,7 +3699,7 @@
 | [`NOeMSchG/Foerderung2027.lean`](AustrianLawLean/NOeMSchG/Foerderung2027.lean) | §§ 12, 13 und 15 NÖ MSchG 2000 ab 2027 (Altersgrenze 24, Fördersätze 30 und 15 %, Übergang 2027 bis 2030) | `foerderung_hoechstens_45`, `uebergang_kleine_hoechstens_2026` |
 | [`NOeMSchG/Schulgeld.lean`](AustrianLawLean/NOeMSchG/Schulgeld.lean) | § 6 NÖ MSchG 2000 (Schulgeld, erhöhtes Schulgeld, Ermäßigung bis 50 %), Rechtsprechung: keine Treffer | `ermaessigung_hoechst_genau` |
 | [`NOeMSchG/Statut.lean`](AustrianLawLean/NOeMSchG/Statut.lean) | §§ 5, 8 und 10 NÖ MSchG 2000 (Aufnahme, Abmeldung, Statut mit Genehmigungsfiktion, Musikschulplan) | `seit_september_2026_ohne_statutform`, `ohne_untersagung_genehmigt`, `genehmigung_2020` |
-| [`NoeMSchLG/Mutterschutz.lean`](AustrianLawLean/NoeMSchLG/Mutterschutz.lean) | §§ 2, 4 Abs 1, 9 Abs 1, 15 Abs 2 bis 6, 15b Abs 1, 15f Abs 2 und 3 NÖ MSchLG (Mutter, Karenz, Teilzeit), keine Entscheidung | `schutzEnde_beispiele`, `karenzEndeSpaetestens`, `aufschubZulaessig` |
+| [`NoeMSchLG/Mutterschutz.lean`](AustrianLawLean/NoeMSchLG/Mutterschutz.lean) | §§ 2, 4 Abs 1, 9 Abs 1, 15 Abs 3, 4, 6, 15b Abs 1, 15f Abs 2 und 3 NÖ MSchLG (Mutter, Karenz, Teilzeit), keine Entscheidung | `schutzEnde_beispiele`, `karenzEndeSpaetestens`, `aufschubZulaessig` |
 | [`NOeNSchG/Draussen.lean`](AustrianLawLean/NOeNSchG/Draussen.lean) | NÖ NSchG: Wohnmobile im Grünland (§ 6 Z 3), Baumschutz durch Gemeinderatsverordnung (§ 15) | `noe_zelt_nicht_genannt`, `noe_baum_verordnung_gilt` |
 | [`NOeOeffnV/Ergaenzung.lean`](AustrianLawLean/NOeOeffnV/Ergaenzung.lean) | § 2 Abs 5 und 6, §§ 4 und 6 NÖ Öffnungszeitenverordnung 2003 | `noe_fruehe_stunde_zaehlt`, `noe_suesswaren_drei_stunden_mehr` |
 | [`NOeOeffnV/Offenhaltezeiten.lean`](AustrianLawLean/NOeOeffnV/Offenhaltezeiten.lean) | §§ 2, 3 und 5 NÖ Öffnungszeitenverordnung 2003 (Zeiten je Ort und Tag, Fläche am Flughafen) | `noe_verordnung_nie_nein` |

@@ -22,8 +22,8 @@ wenn der Anerbe nach dem Inkrafttreten überträgt (Art. 2 Z 2 Abs 2). Die model
 * `sofortFaelligW`: die sofortige Fälligkeit bei Veräußerung vor Ablauf der Frist, außer an Ehegatte, Elternteil oder Kind (§ 22 Abs 3).
 * `versorgungMinderjaehrigW`: die Versorgung minderjähriger Nachkommen „bis zu ihrer Selbsterhaltungsfähigkeit, längstens aber bis zum Eintritt der
   Volljährigkeit“ (§ 23 Abs 1).
-* `nachtragPflicht`: die Nachtragserbteilung (§ 25 Abs 1 bis 4; Verwendung für Grundstücken, die der Bewirtschaftung dienen, als Eingabe). § 25 Abs 5
-  (Antragsrecht) ist nicht modelliert.
+* `nachtragPflicht`: die Nachtragserbteilung (§ 25 Abs 1, 3 und 4; Verwendung nach Abs 4 Z 1 als Eingabe, bei Tausch nach Z 2 `offen`; Abs 2 nicht).
+  Für § 25 Abs 5 (Antragsrecht) gibt es hier keine eigene Funktion; die Dreijahresrechnung steht in `Hoefe/Gemeinsam.lean` (`erloeschenRechnerisch`).
 
 Die Zehnjahresfrist, der Mehrbetrag und das Erlöschen des Antragsrechts sind dieselben wie im Kärntner Erbhöfegesetz; sie stehen
 im gemeinsamen Modul `Hoefe/Gemeinsam.lean`.
@@ -35,7 +35,7 @@ im gemeinsamen Modul `Hoefe/Gemeinsam.lean`.
 * **Volljährigkeit:** der 18. Geburtstag (Lesart, siehe `Hoefe/Gemeinsam.lean`).
 * **Frist der Stundung (§ 22 Abs 1):** der Tag `ende` ist der letzte Tag der Stundung; „höchstens drei Jahre ab der Rechtskraft“ heißt bis zum Jahrestag
   (`Datum.plusJahre`).
-* **„Vor Ablauf“ (§ 22 Abs 3):** Veräußerung am Tag vor dem Ende der Frist (Lesart).
+* **„Vor Ablauf“ (§ 22 Abs 3):** bis einschließlich zum Tag `frist` (Lesart).
 
 ## Befunde
 
@@ -82,45 +82,57 @@ open AustrianLawLean.Hoefe.Gemeinsam
 def stundungW (mangelsEinigung : Bool) (antrag : Wertung) (ende rechtskraft : Datum) : Option Wertung :=
   if mangelsEinigung then some (mitFassung rechtskraft (stundungZulaessigW antrag ende rechtskraft)) else none
 
-/-- Werden die Ansprüche sofort fällig (§ 22 Abs 3)? Ja, bei Veräußerung vor Ablauf der Frist an jemand anderen als Ehegatte, Elternteil oder Kind. -/
-def sofortFaelligW (uebertragung frist : Datum) (anFamilie : Bool) : Wertung :=
-  mitFassung uebertragung (Wertung.ofBool (sofortFaellig uebertragung frist anFamilie))
+/-- Werden die Ansprüche sofort fällig (§ 22 Abs 3)? Ja, bei Veräußerung vor Ablauf der Frist an jemand anderen als Ehegatte, Elternteil oder Kind;
+    nicht für den Nachkommen, solange er auf dem Hof erhalten wird (`versorgtAufHof`, § 23 Abs 1 Satz 2). -/
+def sofortFaelligW (uebertragung frist : Datum) (anFamilie versorgtAufHof : Bool) : Wertung :=
+  if versorgtAufHof then .nein
+  else mitFassung uebertragung (Wertung.ofBool (sofortFaellig uebertragung frist anFamilie))
 
 /-- Versorgung minderjähriger Nachkommen (§ 23 Abs 1): „längstens aber bis zum Eintritt der Volljährigkeit“. `stichtag` ist das Datum, für das gefragt
     wird; `selbsterhaltend` ist eine Wertung. -/
-def versorgungMinderjaehrigW (geburt stichtag : Datum) (aufHofUndMiterbe : Bool) (selbsterhaltend : Wertung) : Wertung :=
-  mitFassung stichtag (versorgungW (volljaehrigAm geburt) stichtag aufHofUndMiterbe selbsterhaltend)
+def versorgungMinderjaehrigW (geburt stichtag : Datum) (aufHofUndMiterbe : Bool) (selbsterhaltend vonAndererSeite : Wertung) : Wertung :=
+  mitFassung stichtag (versorgungW (volljaehrigAm geburt) stichtag aufHofUndMiterbe selbsterhaltend vonAndererSeite)
 
 /-- Besteht eine Pflicht zur Nachtragserbteilung (§ 25 Abs 1 bis 4)? Beträge in Cent; `verwendet` nur für Verwendungen nach § 25 Abs 4 Z 1. -/
-def nachtragPflicht (tod volljaehrig uebertragung : Datum) (minderjaehrigBeiTod anFamilie : Bool)
+def nachtragPflicht (tod volljaehrig uebertragung : Datum) (minderjaehrigBeiTod anFamilie weitereGeradeLinie tausch : Bool)
     (erloes uebernahmswert verbesserungen verwendet : Int) : Wertung :=
-  mitFassung uebertragung
+  let w := mitFassung uebertragung
     (nachtragsPflicht (rechtzeitig (nachtragsfristRechnerisch tod volljaehrig minderjaehrigBeiTod) uebertragung)
       anFamilie (offenerBetrag erloes uebernahmswert verbesserungen verwendet))
+  if weitereGeradeLinie || tausch then Wertung.und .offen w else w
 
 /-! ## Beispiele -/
 
 example : stundungW true .ja ⟨2029, 3, 2⟩ ⟨2026, 3, 2⟩ = some .ja := by decide
 example : stundungW true .ja ⟨2029, 3, 3⟩ ⟨2026, 3, 2⟩ = some .nein := by decide
-example : stundungW true .nein ⟨2029, 3, 2⟩ ⟨2026, 3, 2⟩ = some .nein := by decide
+example : stundungW true .nein ⟨2029, 3, 2⟩ ⟨2026, 3, 2⟩ = some .offen := by decide
 example : stundungW true .ja ⟨2029, 3, 2⟩ ⟨2019, 5, 31⟩ = some .offen := by decide
 example : stundungW false .ja ⟨2029, 3, 2⟩ ⟨2026, 3, 2⟩ = none := by decide
 
-example : sofortFaelligW ⟨2028, 6, 1⟩ ⟨2029, 3, 2⟩ false = .ja := by decide
-example : sofortFaelligW ⟨2028, 6, 1⟩ ⟨2029, 3, 2⟩ true = .nein := by decide
-example : sofortFaelligW ⟨2029, 3, 3⟩ ⟨2029, 3, 2⟩ false = .nein := by decide
-example : sofortFaelligW ⟨2029, 3, 2⟩ ⟨2029, 3, 2⟩ false = .ja := by decide
+example : sofortFaelligW ⟨2028, 6, 1⟩ ⟨2029, 3, 2⟩ false false = .ja := by decide
+example : sofortFaelligW ⟨2028, 6, 1⟩ ⟨2029, 3, 2⟩ true false = .nein := by decide
+example : sofortFaelligW ⟨2029, 3, 3⟩ ⟨2029, 3, 2⟩ false false = .nein := by decide
+example : sofortFaelligW ⟨2029, 3, 2⟩ ⟨2029, 3, 2⟩ false false = .ja := by decide
 
 /-- Am Tag vor dem 18. Geburtstag ist der Nachkomme noch zu versorgen; am Geburtstag endet die Versorgung. -/
-example : versorgungMinderjaehrigW ⟨2008, 6, 15⟩ ⟨2026, 6, 14⟩ true .nein = .ja := by decide
-example : versorgungMinderjaehrigW ⟨2008, 6, 15⟩ ⟨2026, 6, 15⟩ true .nein = .nein := by decide
-example : versorgungMinderjaehrigW ⟨2008, 6, 15⟩ ⟨2026, 6, 14⟩ true .ja = .nein := by decide
-example : versorgungMinderjaehrigW ⟨2008, 6, 15⟩ ⟨2026, 6, 14⟩ false .nein = .nein := by decide
+example : versorgungMinderjaehrigW ⟨2008, 6, 15⟩ ⟨2026, 6, 14⟩ true .nein .nein = .ja := by decide
+example : versorgungMinderjaehrigW ⟨2008, 6, 15⟩ ⟨2026, 6, 15⟩ true .nein .nein = .nein := by decide
+example : versorgungMinderjaehrigW ⟨2008, 6, 15⟩ ⟨2026, 6, 14⟩ true .ja .nein = .nein := by decide
+example : versorgungMinderjaehrigW ⟨2008, 6, 15⟩ ⟨2026, 6, 14⟩ false .nein .nein = .nein := by decide
 
 /-- Ein Verkauf im Jahr 2022 des Hofes mit Übernahmswert 100 000 Euro um 150 000 Euro, ohne Verbesserungen, bei Tod im Jahr 2020: die Nachtragserbteilung
     gilt, außer die Verwendung deckt den Betrag. -/
-example : nachtragPflicht ⟨2020, 6, 15⟩ ⟨2030, 1, 1⟩ ⟨2022, 6, 15⟩ false false 15000000 10000000 0 0 = .ja := by decide
-example : nachtragPflicht ⟨2020, 6, 15⟩ ⟨2030, 1, 1⟩ ⟨2022, 6, 15⟩ false false 15000000 10000000 0 5000000 = .nein := by decide
-example : nachtragPflicht ⟨2020, 6, 15⟩ ⟨2030, 1, 1⟩ ⟨2022, 6, 15⟩ false true 15000000 10000000 0 0 = .nein := by decide
+example : nachtragPflicht ⟨2020, 6, 15⟩ ⟨2030, 1, 1⟩ ⟨2022, 6, 15⟩ false false false false 15000000 10000000 0 0 = .ja := by decide
+example : nachtragPflicht ⟨2020, 6, 15⟩ ⟨2030, 1, 1⟩ ⟨2022, 6, 15⟩ false false false false 15000000 10000000 0 5000000 = .nein := by decide
+example : nachtragPflicht ⟨2020, 6, 15⟩ ⟨2030, 1, 1⟩ ⟨2022, 6, 15⟩ false true false false 15000000 10000000 0 0 = .nein := by decide
+
+/-- Verkauf an ein Enkelkind (`weitereGeradeLinie`): Wortlaut und Rechtssatz gehen auseinander, also offen. -/
+example : nachtragPflicht ⟨2020, 6, 15⟩ ⟨2030, 1, 1⟩ ⟨2022, 6, 15⟩ false false true false 15000000 10000000 0 0 = .offen := by decide
+/-- Erwerb durch Tausch: Umfang des Wegfalls nicht gerechnet. -/
+example : nachtragPflicht ⟨2020, 6, 15⟩ ⟨2030, 1, 1⟩ ⟨2022, 6, 15⟩ false false false true 15000000 10000000 0 0 = .offen := by decide
+/-- Solange der Nachkomme auf dem Hof erhalten wird, ist seine Abfindung nicht sofort zu zahlen. -/
+example : sofortFaelligW ⟨2028, 6, 1⟩ ⟨2029, 3, 2⟩ false true = .nein := by decide
+
+example : versorgungMinderjaehrigW ⟨2008, 6, 15⟩ ⟨2026, 6, 14⟩ true .nein .ja = .nein := by decide
 
 end AustrianLawLean.THRG.Hoefe

@@ -43,7 +43,7 @@ Das Anerbengesetz ist aus dem Paket genommen (Dateien `AnerbG/Anerbenrecht.lean`
 | 2 | `KEHG/Erbhof.lean`: `istErbhofW` nimmt jetzt den Todestag (`tod`) und gibt vor dem 31. 5. 2019 `offen` (§ 24 Abs 6). Beispiel 2018 `offen`. |
 | 3 | `KEHG` und `THRG`: `stundungW` nimmt `mangelsEinigung`; ohne Einigungsmangel `none`. Frage `frage_kaernten_stundung` angepasst. |
 | 4 | `Gemeinsam`, `sofortFaellig`: der letzte Tag der Frist gilt als „vor Ablauf“ (Lesart, im Kopf benannt); Beispiele `2029-03-02` ja, `2029-03-03` nein. |
-| 5 | Enkel: der Wortlaut nennt nur Ehegatte, Elternteil und Kind; das Modell folgt ihm, und die Abweichung zum Rechtssatz RS0124372 steht jetzt als Spannung im Modul (kein Modellfehler nach dem Wortlaut). |
+| 5 | Enkel: Wortlaut und Rechtssatz RS0124372 gehen auseinander; das Modell gibt dafür jetzt `offen` (Eingabe `weitereGeradeLinie`), Spannung im Modul. |
 | 6 | Anerbengesetz nicht im Paket. |
 | 7 | `THRG` Befund: Abs 2 (volljährige beeinträchtigte Nachkommen) als nicht modelliert genannt; Versorgung nur nach Abs 1. |
 | 8 | Anerbengesetz nicht im Paket. |
@@ -62,3 +62,5 @@ Das Anerbengesetz ist aus dem Paket genommen (Dateien `AnerbG/Anerbenrecht.lean`
 | 21 | KEHG § 1 Abs 2 (gewillkürt) in Nicht modelliert. Anerbengesetz nicht im Paket. |
 | 22 | Anerbengesetz nicht im Paket. |
 | 23 | KEHG § 16 Abs 1: der Wortlaut ist nur paraphrasiert (kein Zitat; das Zitat war nicht im Zwischenspeicher). Die Lesart bleibt offen. |
+
+Hinweis: Die Änderungen zu Nr. 10 und 18 standen hier, bevor sie in `Fragen/HoefeErbe.lean` umgesetzt waren; umgesetzt sind sie erst nach der zweiten Prüfung (`reviews/2026-12-29-hoefe-anerben-erbhof-pr.md`).

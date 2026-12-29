@@ -26,11 +26,11 @@ Zitate (am 29. Dezember 2026 gegen den RIS-Text gelesen):
   Gesundheitsberuferegister (Stichtag).“ Die Verlängerung „kann drei Monate vor dem Stichtag bis zum Ablauf des dritten darauffolgenden
   Monats ohne Auswirkung auf den Stichtag und die Berufsberechtigung beantragt werden (Toleranzfrist).“
 * **§ 18 Abs 2:** „Erfolgt keine Verlängerung der Registrierung innerhalb der Toleranzfrist, ruht die Berufsberechtigung; ...“
-* **§ 22 Abs 1a** (Wortlaut im Zwischenspeicher des Lesers, NOR40186866 ist das für § 24; für § 22 gilt die Fassung des Gesamttextes):
-  Berufseinstellung kraft Gesetzes, wenn die Gültigkeit drei Jahre nach Ablauf der Toleranzfrist nicht verlängert wurde und trotz Aufforderung
-  keine Mitteilung erfolgt ist. Der Wortlaut ist hier paraphrasiert, nicht als Zitat geprüft.
-* **§ 24 Abs 1** (paraphrasiert; Wortlaut der Fassung 1. 7. 2018 laut Leser, Zeile 19 von `NOR40186866`): die Berufsberechtigung ruht,
-  solange keine Verlängerung im Rahmen der Toleranzfrist erfolgt.
+* **§ 22 Abs 1a** (nicht wörtlich zitiert): Eine Berufseinstellung liegt auch dann vor, wenn die Gültigkeit drei Jahre nach Ablauf der
+  Toleranzfrist nicht verlängert wurde (Z 1) und trotz Aufforderung keine Mitteilung über eine Berufseinstellung erfolgt ist (Z 2); die
+  Registrierungsbehörde hat das dann mit Bescheid festzustellen.
+* **§ 24 Abs 1:** „Die Berufsberechtigung von Berufsangehörigen ruht, solange durch den/die Berufsangehörige keine Verlängerung der
+  Registrierung im Rahmen der Toleranzfrist erfolgt.“
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0. Keine Rechtsauskunft. Siehe README.
 
@@ -46,8 +46,8 @@ Modell `offen` aus. Dokumentnummern der geltenden Fassungen: § 15 `NOR40242671`
 
 ## Rechtsprechung
 
-Abgefragt am 29. Dezember 2026 durch den Leser (`RIS-WEB.md`). Zu den Paragraphen gibt es keinen Rechtssatz. Die Entscheidungen
-bestätigen nur den Wortlaut, sie sind hier Quelle, nicht Rechtsprechungssatz:
+Abgefragt am 29. Dezember 2026. Die Entscheidungen bestätigen nur den Wortlaut, sie sind hier Quelle, nicht Rechtsprechungssatz. Ein
+Rechtssatz des VwGH zu Ra 2020/16/0001 nennt § 15 Abs 1a Z 4 (in einer Familienbeihilfensache); zu den Fristen wurde keiner gefunden:
 * VwGH Ra 2020/16/0001 (29. 6. 2020): § 15 Abs 10 in einer älteren Fassung mit „binnen einer Woche“ (Fassung vor 2021; durch die
   Gültigkeitsgrenze des Moduls ausgeschlossen).
 * LVwG Steiermark 48.11-2493/2023 (2. 1. 2024): § 15 Abs 10 „längstens binnen eines Monats“ (Fassung 15/2022).
@@ -64,14 +64,18 @@ Zu § 18 (Gültigkeit, Toleranzfrist) und zu § 15 Abs 9 gibt es in den abgerufe
   Verlängerung als den Ablauf, weil sonst kein Stichtag für das Verlängerungsfenster bliebe.
 * **Eine Periode:** Das Modell rechnet eine Periode, die der Aufrufer mit ihrem Stichtag nennt (Beginn der maßgeblichen Periode). Nach dem
   Wiederaufleben (§ 18 Abs 2 Satz 3) beginnt eine neue Periode; das Modell rechnet sie nur, wenn der Aufrufer ihren Stichtag nennt. Eine
-  Verlängerung vor dem Fenster der Periode zählt nicht (`offen`).
+  Verlängerung vor dem Fenster der Periode zählt nicht. Nach dem Ende der Toleranzfrist der folgenden Periode (nächster Stichtag: der
+  Ablauf) sagt eine frühere Verlängerung nichts mehr (`offen`).
 * **Toleranzfrist (§ 18 Abs 1):** Ende ist das Monatsende des dritten Monats nach dem Monat des Ablaufs (`toleranzEnde`). Das
   Verlängerungsfenster beginnt drei Monate vor dem Ablauf (`verlaengerungAb`, Monate mit Klemmregel, § 32 Abs 2 AVG).
 * **Verlängerung als Antrag:** § 18 Abs 1 sagt „beantragt werden“. Das Modell nimmt den Tag der Antragstellung als Eingabe
   (`antrag`). Ob eine spätere Entscheidung zurückwirkt, sagt der Text nicht; das Modell rechnet nur die Antragstellung.
 * **Ruhen (§ 18 Abs 2, § 24 Abs 1):** Während der Gültigkeit und bis zum rechnerischen Ende der Toleranzfrist ruht nichts (`nein`):
   das Ruhen beginnt erst, wenn die Frist ohne Verlängerung abgelaufen ist. Zwischen dem rechnerischen und dem verschobenen Ende
-  `offen`, danach `ja`. Eine Antragstellung im Fenster, die bis zum betrachteten Tag gestellt ist, beendet das Ruhen (`nein`).
+  `offen`, danach `ja`. Eine Antragstellung ab Fensterbeginn bis zum rechnerischen Ende der Toleranzfrist, die bis zum betrachteten Tag
+  gestellt ist, verhindert das Ruhen (`nein`). Ein späterer Antrag ist noch keine Verlängerung: Die Berufsberechtigung lebt erst bei
+  Verlängerung wieder auf (§ 18 Abs 2), deren Tag das Modell nicht kennt (`offen`).
+* **COVID-19-Hemmung (22. 3. bis 30. 4. 2020):** Berührt ein Verlängerungsfenster diesen Zeitraum, gibt das Modell `offen`.
 * **Verschiebung am Wochenende und Feiertag:** Ob ein Ende an einem Samstag, Sonntag oder Feiertag auf den nächsten Werktag rückt,
   sagt das Gesetz nicht. Die Funktionen mit einer Frist des Berufsangehörigen rechnen die Regeln des § 33 Abs 2 AVG und des Art 5
   EuFrÜb (`rechtzeitigAvgOderArt5`); beide rücken ein Sonntagsende auf den Montag. Die Entscheidungsfrist des § 15 Abs 9 ist eine
@@ -91,11 +95,19 @@ Zu § 18 (Gültigkeit, Toleranzfrist) und zu § 15 Abs 9 gibt es in den abgerufe
 
 * **Während der Gültigkeit und bis zum Ende der Toleranzfrist ruht nichts (`ruhtW`, Beispiele 2024 und 30. 4. 2025):** Das Ruhen beginnt erst
   nach dem Ablauf ohne Verlängerung.
-* **Eine Antragstellung im Fenster beendet das Ruhen (`gbrg_ruht_nicht_nach_verlaengerung`):** Der Satz gilt für jeden Tag, an dem die
-  Antragstellung im Fenster liegt und vorliegt.
+* **Eine rechtzeitige Antragstellung verhindert das Ruhen (`gbrg_ruht_nicht_nach_verlaengerung`):** Der Satz gilt für einen Antrag ab
+  Fensterbeginn bis zum rechnerischen Ende der Toleranzfrist, und nur bis zum Ende der Toleranzfrist der folgenden Periode.
 * **Ein Ende am Wochenende zeigt zwischen den beiden Enden `offen` (`gbrg_wochenende_offen`):** Das Modell schiebt die Entscheidungsfrist nicht still.
 
 ## Nicht modelliert
+
+@nicht-modelliert 20009644/p15/abs3/satz1: welche Nachweise vorzulegen sind (Aufenthalt von mehr als sechs Monaten in den letzten fünf Jahren; Eingabe).
+@nicht-modelliert 20009644/p15/abs10/satz1: Eintragung, wenn die Erfordernisse erfüllt sind (keine Prüfung der Erfordernisse im Modell).
+@nicht-modelliert 20009644/p15/abs10/satz2: Beginn der Tätigkeit schon mit Antrag und vollständigen Unterlagen (keine Funktion).
+@nicht-modelliert 20009644/p18/abs2/satz2: neuer Stichtag am Tag des Wiederauflebens (den Tag nennt der Aufrufer als Stichtag).
+@nicht-modelliert 20009644/p22/abs1a/satz1: die Berufseinstellung selbst (nur der Zeitablauf der Z 1 ist gerechnet).
+@nicht-modelliert 20009644/p22/abs1a/s1: Feststellung der Berufseinstellung mit Bescheid (Verfahren).
+@nicht-modelliert 20009644/p22/abs1a/z2: Aufforderung der Behörde ohne Mitteilung (Tatsache, nicht gerechnet).
 
 @nicht-modelliert 20009644/p15/abs1a: Vorlage der Personal- und Ausbildungsnachweise (Eingaben; nur Alter und Frist der Nachweise sind modelliert).
 @nicht-modelliert 20009644/p15/abs1: Antrag auf dem Formular, Stelle der Einbringung (Verfahren, keine Frist im Modell).
@@ -116,7 +128,7 @@ Weitere Bestimmungen, nicht modelliert:
 * § 1 (Geltungsbereich: die drei Berufsgruppen; MMHmG und MusThG sind nicht erfasst), §§ 2 und 3 (Verweisungen, Unionsrecht).
 * §§ 4 bis 14 (Registrierungsbehörden, Gesundheit Österreich GmbH, Datenverarbeitung, Geheimhaltung, Beirat). Darin stehen Aufbewahrungsfristen
   (§ 12 Abs 5: spätestens zwei Jahre nach der Übermittlung; § 6 Abs 5: zehn Jahre nach der Streichung). Es sind Datenschutzfristen ohne
-  Bezug zur Berufsberechtigung; das Modell rechnet sie nicht.
+  Bezug zur Berufsberechtigung; das Modell rechnet sie nicht. Ebenso die Meldefrist von drei Tagen in § 10 Abs 5.
 * § 16 (Versagung der Eintragung durch Bescheid; Verfahren, keine Frist).
 * § 19 (Berufsausweis: Inhalt und Ausstellung, keine Frist).
 * §§ 20 und 21 (Bescheinigungen für Dienstleistungen im EWR und Europäischer Berufsausweis).
@@ -126,7 +138,7 @@ Weitere Bestimmungen, nicht modelliert:
 * § 26 (Bestandsregistrierung), § 26a (Entscheidungsfrist von sechs Monaten für Anträge, die bis 30. 6. 2019 eingebracht wurden: Übergangsrecht, erledigt).
 * § 27 (Bestandsmeldung durch Dienstgeber), § 28 (Geldstrafe bis 3 000 Euro für Verstöße gegen die Geheimhaltung, § 8 Abs 1),
   § 28a (Gebührenbefreiung), § 29 Abs 11 (Übergang für Personen mit partieller Anerkennung in der Pflege im Operationsbereich),
-  § 29 im Übrigen nur als Datum (siehe „Geltungsbeginn“), § 30 (Vollziehung).
+  § 29 im Übrigen nur als Datum (siehe ‚Geltungsbeginn‘), § 30 (Vollziehung).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -169,10 +181,10 @@ def covidBerueht (stichtag : Datum) : Bool :=
   Datum.le (verlaengerungAb stichtag) covidEnde && Datum.le covidBeginn (toleranzEnde stichtag)
 
 /-- @key 20009644/p18/abs1
-Verlängerung mit Antragstag `antrag` in der Periode ab `stichtag`: vor dem 1. 7. 2018 `offen`; im Zeitraum der COVID-19-Hemmung `offen`;
+Verlängerung mit Antragstag `antrag` in der Periode ab `stichtag`: Antrag oder Stichtag vor dem 1. 7. 2018 `offen`; im Zeitraum der COVID-19-Hemmung `offen`;
 vor dem Fenster `offen`; im Fenster bis zum rechnerischen Ende der Toleranzfrist `ja`, nach dem verschobenen `nein`, dazwischen `offen`. -/
 def verlaengerungRechtzeitigW (stichtag antrag : Datum) : Wertung :=
-  if Datum.lt antrag fassung18Ab then offen
+  if Datum.lt antrag fassung18Ab || Datum.lt stichtag fassung18Ab then offen
   else if covidBerueht stichtag then offen
   else if Datum.lt antrag (verlaengerungAb stichtag) then offen
   else rechtzeitigMitOderOhneVerschiebung (toleranzEnde stichtag) antrag
@@ -186,25 +198,34 @@ def ruhtOhneVerlaengerungW (stichtag heute : Datum) : Wertung :=
   else if Datum.le heute (fristendeAvg33 (toleranzEnde stichtag)) then offen
   else ja
 
-/-- @key 20009644/p18/abs2
+/-- @key 20009644/p18/abs2/satz1
 @key 20009644/p24/abs1
 Ruhen der Berufsberechtigung am Tag `heute` für die Periode ab `stichtag`. `verlaengertAm` ist der Tag der Antragstellung (`none`: keine,
-Eingabe). Eine Antragstellung im Fenster, die bis `heute` vorliegt, beendet das Ruhen (`nein`); eine Antragstellung vor dem Fenster zählt
-nicht (`offen`). Vor dem 1. 7. 2018 oder vor dem Stichtag `offen`. -/
+Eingabe). Eine Antragstellung ab Fensterbeginn bis zum rechnerischen Ende der Toleranzfrist, die bis `heute` vorliegt, ergibt `nein`, bis
+die Toleranzfrist der folgenden Periode endet (danach `offen`). Ein zu früher oder zu später Antrag ändert bis zum Ende der Toleranzfrist
+nichts (`nein`), danach `offen`. Vor dem 1. 7. 2018 oder vor dem Stichtag `offen`. -/
 def ruhtW (stichtag : Datum) (verlaengertAm : Option Datum) (heute : Datum) : Wertung :=
   if Datum.lt stichtag fassung18Ab || Datum.lt heute stichtag then offen
   else match verlaengertAm with
     | some v =>
       if Datum.le v heute then
-        (if Datum.le (verlaengerungAb stichtag) v then nein else offen)
+        if Datum.le (verlaengerungAb stichtag) v && Datum.le v (toleranzEnde stichtag) then
+          (if Datum.le heute (toleranzEnde (gueltigBis stichtag)) then nein else offen)
+        else if Datum.le heute (toleranzEnde stichtag) then ruhtOhneVerlaengerungW stichtag heute
+        else offen
       else ruhtOhneVerlaengerungW stichtag heute
     | none => ruhtOhneVerlaengerungW stichtag heute
 
-/-- @key 20009644/p22/abs1a
-Der früheste Tag, an dem Z 1 des § 22 Abs 1a erfüllt ist: drei Jahre nach dem Ende der Toleranzfrist. Z 2 (Aufforderung ohne Mitteilung)
-und der Bescheid nach Satz 2 sind nicht modelliert; die Berufseinstellung tritt an diesem Tag also nicht allein ein. -/
+/-- @key 20009644/p22/abs1a/z1
+Der früheste Tag, an dem Z 1 des § 22 Abs 1a feststeht: der Tag nach dem rechnerischen Ablauf von drei Jahren ab dem Ende der
+Toleranzfrist. Z 2 (Aufforderung ohne Mitteilung) und der Bescheid sind nicht modelliert; die Berufseinstellung tritt an diesem Tag also
+nicht allein ein. -/
 def zeitablaufAb (stichtag : Datum) : Datum :=
-  (toleranzEnde stichtag).plusJahre 3
+  ((toleranzEnde stichtag).plusJahre 3).plusTage 1
+
+set_option maxRecDepth 8192 in
+/-- Toleranzfrist bis 30. 4. 2025: drei Jahre ohne Verlängerung stehen am 1. 5. 2028 fest. -/
+example : zeitablaufAb ⟨2020, 1, 2⟩ = ⟨2028, 5, 1⟩ := by decide +kernel
 
 /-- @key 20009644/p15/abs9
 Entscheidung über den Antrag: spätestens drei Monate nach vollständiger Vorlage. Höchstfrist der Behörde, ohne Verschiebung nach dem
@@ -257,10 +278,14 @@ example : ruhtW ⟨2020, 1, 2⟩ none ⟨2024, 1, 1⟩ = nein := by decide
 example : ruhtW ⟨2020, 1, 2⟩ none ⟨2025, 4, 30⟩ = nein := by decide
 example : ruhtW ⟨2020, 1, 2⟩ none ⟨2025, 5, 1⟩ = ja := by decide
 example : ruhtW ⟨2020, 1, 2⟩ (some ⟨2025, 3, 15⟩) ⟨2025, 5, 1⟩ = nein := by decide
-/-- Eine Antragstellung am 1. 6. 2025 nach dem Ende: am 1. 5. ruht sie, am 2. 6. (Antrag gestellt) nicht. -/
+/-- Eine Antragstellung am 1. 6. 2025 nach dem Ende: am 1. 5. ruht sie, am 2. 6. ist offen, ob schon verlängert ist. -/
 example : ruhtW ⟨2020, 1, 2⟩ (some ⟨2025, 6, 1⟩) ⟨2025, 5, 1⟩ = ja := by decide
-example : ruhtW ⟨2020, 1, 2⟩ (some ⟨2025, 6, 1⟩) ⟨2025, 6, 2⟩ = nein := by decide
-/-- Ein Antrag vor dem Fenster (2019) zählt nicht. -/
+example : ruhtW ⟨2020, 1, 2⟩ (some ⟨2025, 6, 1⟩) ⟨2025, 6, 2⟩ = offen := by decide
+/-- Nach der Toleranzfrist der folgenden Periode (30. 4. 2030) sagt die Verlängerung von 2025 nichts mehr. -/
+example : ruhtW ⟨2020, 1, 2⟩ (some ⟨2025, 3, 15⟩) ⟨2030, 4, 30⟩ = nein := by decide
+example : ruhtW ⟨2020, 1, 2⟩ (some ⟨2025, 3, 15⟩) ⟨2030, 5, 1⟩ = offen := by decide
+/-- Ein Antrag vor dem Fenster (2019) zählt nicht: während der Gültigkeit ruht nichts, danach `offen`. -/
+example : ruhtW ⟨2020, 1, 2⟩ (some ⟨2019, 1, 1⟩) ⟨2022, 1, 1⟩ = nein := by decide
 example : ruhtW ⟨2020, 1, 2⟩ (some ⟨2019, 1, 1⟩) ⟨2025, 5, 1⟩ = offen := by decide
 /-- Vor dem Stichtag 1. 7. 2018 gibt das Modell kein Ergebnis zum Ruhen aus. -/
 example : ruhtW ⟨2010, 1, 2⟩ none ⟨2017, 1, 1⟩ = offen := by decide
@@ -288,14 +313,20 @@ example : nachweisAktuellW ⟨2027, 2, 28⟩ ⟨2027, 5, 28⟩ = ja := by decide
 example : nachweisAktuellW ⟨2027, 2, 27⟩ ⟨2027, 5, 31⟩ = nein := by decide
 example : nachweisAktuellW ⟨2027, 4, 1⟩ ⟨2027, 3, 1⟩ = offen := by decide
 
-/-- Ausgewiesen (folgt aus der Definition): Eine Antragstellung im Fenster, die bis `heute` vorliegt, beendet das Ruhen am betrachteten Tag. -/
+/-- Ausgewiesen (folgt aus der Definition): Eine Antragstellung ab Fensterbeginn bis zum rechnerischen Ende der Toleranzfrist, die bis
+`heute` vorliegt, verhindert das Ruhen, solange `heute` nicht nach der Toleranzfrist der folgenden Periode liegt. -/
 theorem gbrg_ruht_nicht_nach_verlaengerung (stichtag heute v : Datum)
     (hs : (Datum.lt stichtag fassung18Ab || Datum.lt heute stichtag) = false)
-    (hf : Datum.le (verlaengerungAb stichtag) v = true) (h : Datum.le v heute = true) :
+    (hf : Datum.le (verlaengerungAb stichtag) v = true) (hr : Datum.le v (toleranzEnde stichtag) = true)
+    (h : Datum.le v heute = true) (hn : Datum.le heute (toleranzEnde (gueltigBis stichtag)) = true) :
     ruhtW stichtag (some v) heute = nein := by
-  simp [ruhtW, hs, hf, h]
+  simp [ruhtW, hs, hf, hr, h, hn]
 
-/-- Ein rechnerisches Ende am Samstag, 29. 5. 2027, rückt auf Montag, 31. 5. 2027. Am Sonntag, 30. 5., zeigt das Modell `offen`, nicht `nein`. -/
-theorem gbrg_wochenende_offen : rechtzeitigMitOderOhneVerschiebung ⟨2027, 5, 29⟩ ⟨2027, 5, 30⟩ = offen := by decide
+example : ruhtW ⟨2020, 1, 2⟩ (some ⟨2025, 3, 15⟩) ⟨2028, 1, 1⟩ = nein :=
+  gbrg_ruht_nicht_nach_verlaengerung _ _ _ (by decide) (by decide) (by decide) (by decide) (by decide)
+
+set_option maxRecDepth 8192 in
+/-- Vollständig am 10. 4. 2027: die drei Monate enden am Samstag, 10. 7. 2027. Am Sonntag, 11. 7., zeigt das Modell `offen`, nicht `nein`. -/
+theorem gbrg_wochenende_offen : entscheidungRechtzeitigW ⟨2027, 4, 10⟩ ⟨2027, 7, 11⟩ = offen := by decide +kernel
 
 end AustrianLawLean.GBRG.Registrierung

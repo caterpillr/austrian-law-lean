@@ -112,11 +112,13 @@ def altesRechtAnwendbar (beginn : Datum) (bmvgAbweichung : Bool) : Wertung :=
   else .nein
 
 /-- Ausschluss der Abfertigung nach § 22 Abs 7, mit dem Vorbehalt des § 22a. `kuendigungNehmer`: der Dienstnehmer kündigt. `austritt`:
-er tritt ohne wichtigen Grund vorzeitig aus oder trifft ein Verschulden an seiner vorzeitigen Entlassung (Pflichtfelder, Tatsachen).
+er tritt ohne wichtigen Grund vorzeitig aus. `entlassungVerschuldet`: ihn trifft ein Verschulden an seiner vorzeitigen Entlassung
+(Pflichtfelder, Tatsachen). Die Vorbehalte des § 22a betreffen Kündigung und Austritt, nicht die verschuldete Entlassung.
 `pension22a`: ein Pensionsfall nach § 22a Abs 1, der nur die Kündigung betrifft; `geburt22a`: ein Fall der Abs 3, 4 und 4a (Austritt
 oder Kündigung nach Geburt oder Karenz). Beide Vorbehalte sind nicht geprüft. `ja`: ausgeschlossen; `offen`, wenn ein Vorbehalt eingreift. -/
-def ausgeschlossenNach22Abs7 (kuendigungNehmer austritt pension22a geburt22a : Bool) : Wertung :=
-  if kuendigungNehmer = false && austritt = false then .nein
+def ausgeschlossenNach22Abs7 (kuendigungNehmer austritt entlassungVerschuldet pension22a geburt22a : Bool) : Wertung :=
+  if kuendigungNehmer = false && austritt = false && entlassungVerschuldet = false then .nein
+  else if entlassungVerschuldet then .ja
   else if (kuendigungNehmer && (pension22a || geburt22a)) || (austritt && geburt22a) then .offen
   else .ja
 
@@ -147,11 +149,12 @@ example : altesRechtAnwendbar ⟨2002, 12, 31⟩ false = .ja := by decide
 example : altesRechtAnwendbar ⟨2003, 1, 1⟩ false = .nein := by decide
 example : altesRechtAnwendbar ⟨2003, 1, 1⟩ true = .offen := by decide
 
-example : ausgeschlossenNach22Abs7 true false false false = .ja := by decide
-example : ausgeschlossenNach22Abs7 false false false false = .nein := by decide
-example : ausgeschlossenNach22Abs7 true false true false = .offen := by decide
-example : ausgeschlossenNach22Abs7 false true false false = .ja := by decide
-example : ausgeschlossenNach22Abs7 false true false true = .offen := by decide
+example : ausgeschlossenNach22Abs7 true false false false false = .ja := by decide
+example : ausgeschlossenNach22Abs7 false false false false false = .nein := by decide
+example : ausgeschlossenNach22Abs7 true false false true false = .offen := by decide
+example : ausgeschlossenNach22Abs7 false true false false false = .ja := by decide
+example : ausgeschlossenNach22Abs7 false true false false true = .offen := by decide
+example : ausgeschlossenNach22Abs7 false false true false true = .ja := by decide
 example : altesRechtAnwendbar ⟨2002, 12, 31⟩ true = .offen := by decide
 
 /-- Die sofort fällige Teilsumme ist nie größer als der ganze Betrag. -/

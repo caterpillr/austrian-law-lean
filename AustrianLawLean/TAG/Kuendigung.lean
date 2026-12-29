@@ -20,7 +20,8 @@ Zitate (Wortlaut der Fassung):
   Arbeitsverhältnis nicht verlängert wird.“
 
 Die Fristen sind Kalendertage mit einem festen Datum. Ob ein Fristtag auf einen Samstag oder Sonntag fällt, regelt das Gesetz
-nicht; deshalb sagt das Modell bei einem späten Zugang an einem Wochenende `offen` und nicht `nein`. Feiertage fallen auf den
+nicht. § 40 TAG verweist hilfsweise auf die Bühnengewohnheit und das allgemeine bürgerliche Recht; ob danach § 903 Satz 3 ABGB
+den Tag auf den nächsten Werktag verschiebt, ist eine offene Lesart. Deshalb ist ein Zugang bis zu diesem Montag `offen`, später `nein`. Feiertage fallen auf den
 31. Jänner und den 15. Februar nie (gesetzliche Feiertage in Österreich).
 
 Die Angabe „erklärt“ in § 25 Abs 1 liest das Modell als Zugang beim anderen Teil (Lesart). Die Module setzen einen Bühnenarbeitsvertrag
@@ -28,7 +29,7 @@ eines Mitglieds voraus, nicht einen Gastvertrag nach § 41 (dort gelten §§ 25 
 
 ## Rechtsprechung
 
-Abfrage im RIS (29. 12. 2026, Nachtabruf und Leser): OGH-Wortsuche „Theaterarbeitsgesetz“ 15 Treffer (ein Rechtssatz, RS0008979, 1990, und 14 Entscheidungen von 2008 bis 2025), VwGH und VfGH 0, BVwG 8 und LVwG 40 (nur gezählt). Normsuche OGH für § 9, 15, 17, 25, 26, 27 und 44: je 0 Treffer. Die Entscheidungen sind nicht inhaltlich ausgewertet; sie können zu den Lesarten dieses Moduls etwas sagen und werden vor dem Merge gelesen. Die Lesarten sind eigene Lesarten.
+Abfrage im RIS (29. 12. 2026, Nachtabruf und Leser): OGH-Wortsuche „Theaterarbeitsgesetz“ 15 Treffer (ein Rechtssatz, RS0008979, 1990, und 14 Entscheidungen von 2008 bis 2025), VwGH und VfGH 0, BVwG 8 und LVwG 40 (nur gezählt). Normsuche OGH für § 9, 15, 17, 25, 26, 27 und 44: je 0 Treffer. Die Entscheidungen sind nicht inhaltlich ausgewertet; sie können zu den Lesarten dieses Moduls etwas sagen. Die Lesarten sind eigene Lesarten.
 
 ## COVID-19 (Frühjahr 2020)
 
@@ -42,8 +43,8 @@ Zugang davor `none`.
 ## Nicht modelliert
 
 * § 25 Abs 1 erster Satz, Ende der Spielzeit: Die Spielzeit und ihr Ende sind eine Eingabe (das Jahr), nicht berechnet.
-* § 25 Abs 1 zweiter und dritter Satz (bei ungleichen Fristen gilt die längere; die Kündigung nur zum Ende einer Spielzeit): nicht geprüft;
-  `kuendigungWirksam` nimmt das Ende der Spielzeit als gegeben an.
+* § 25 Abs 1 zweiter Satz (bei ungleichen Fristen gilt für beide die längere): nicht geprüft. Vom dritten Satz ist der 15. Februar
+  modelliert; `kuendigungWirksam` nimmt das Ende der Spielzeit als gegeben an und hat keinen Stichtag für Verträge von vor 2011.
 * § 26 Abs 1 (Verlangen und Zeitpunkt: nach der Kündigung oder in der letzten Spielzeit) : nicht geprüft.
 * § 25 Abs 2 (gesetzliche Kündigungsfristen des § 28 können nicht verkürzt werden): Verweis auf die Insolvenzfristen, nicht modelliert.
 * § 26 Abs 2 (kein Anspruch auf Freizeit bei Pensionsanspruch mit Bescheinigung): als Eingabe in `freizeitAnspruch`, nicht geprüft, ob
@@ -60,8 +61,8 @@ Zugang davor `none`.
 
 ## Befunde
 
-* **Zu spät ist nicht immer „nein“ (`rechtzeitig`):** Liegt der Zugang nach dem 31. Jänner oder 15. Februar und fällt der Tag auf einen
-  Samstag oder Sonntag, ist die Frist nach dem Gesetz nicht eindeutig: `offen`. Auf einem Werktag ist sie versäumt: `nein`.
+* **Ein Fristtag am Wochenende lässt nur den folgenden Montag offen (`rechtzeitig`):** Fällt der 31. Jänner oder 15. Februar auf
+  einen Samstag oder Sonntag, ist ein Zugang bis zum Montag darauf `offen`, ein späterer `nein`.
 * **Ein Vertrag über genau zwölf Monate lässt keine vereinbarte Kündigung zu (`kuendigungsvereinbarungWirksam`):** Die Vereinbarung muss für
   länger als ein Jahr geschlossen sein (ohne sie gilt der Vertrag bis zum Ende der Zeit, §§ 24, 28 und 30 bleiben unberührt). Das ist eine Lesart von „Jahr“ als zwölf Monate.
 * **Freizeit ab fünf Monaten Dauer (`freizeitAnspruch`):** Es zählt die längere der beiden Zeiten (Vertrag oder Arbeitsverhältnis), weil
@@ -79,11 +80,17 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 def wochenende (d : Datum) : Bool :=
   decide (5 ≤ d.wochentag)
 
+/-- Der Montag nach einem Samstag oder Sonntag, sonst der Tag selbst. Die Fristtage 31. Jänner und 15. Februar haben keinen
+Feiertag am folgenden Montag. -/
+def naechsterWerktag (d : Datum) : Datum :=
+  if d.wochentag = 5 then d.plusTage 2 else if d.wochentag = 6 then d.plusTage 1 else d
+
 /-- Rechtzeitig bis zu einem festen Fristtag: `ja`, wenn der Zugang bis dahin liegt. Liegt der Zugang danach und fällt der
-Fristtag auf ein Wochenende, ist es `offen` (das Gesetz verschiebt den Tag nicht ausdrücklich). Sonst `nein`. -/
+Fristtag auf ein Wochenende und liegt der Zugang spätestens am folgenden Montag, ist es `offen` (offene Lesart: Ob § 903 ABGB
+über § 40 TAG den Tag verschiebt, sagt das TAG nicht). Sonst `nein`. -/
 def rechtzeitig (zugang frist : Datum) : Wertung :=
   if Datum.le zugang frist = true then .ja
-  else if wochenende frist then .offen
+  else if wochenende frist && Datum.le zugang (naechsterWerktag frist) then .offen
   else .nein
 
 /-- Eine Vereinbarung, dass ein Vertrag durch Kündigung gelöst werden kann (§ 25 Abs 1 erster Satz): nur wirksam bei einer
@@ -110,10 +117,12 @@ def freizeitAnspruch (vertragMonate arbeitsverhaeltnisMonate : Nat) (pensionMitB
   else if decide (5 ≤ max vertragMonate arbeitsverhaeltnisMonate) then .ja
   else .nein
 
-/-- Schriftliche Kündigung eines Bühnenarbeitsvertrags (§ 25 Abs 3): ohne Schriftform `nein` (unwirksam), sonst `rechtzeitig` bis zum
-15. Februar des Jahres, in dem die Spielzeit endet (§ 25 Abs 1). Annahme: das Ende der Spielzeit ist `endeJahr`. -/
-def kuendigungWirksam (schriftlich : Bool) (zugang : Datum) (endeJahr : Nat) : Wertung :=
-  if schriftlich = false then .nein
+/-- Ordentliche Kündigung eines Bühnenarbeitsvertrags (§ 25 Abs 1 und 3): ohne wirksame Kündigungsvereinbarung
+(`vereinbarungWirksam`, § 25 Abs 1 Satz 1, siehe `kuendigungsvereinbarungWirksam`) oder ohne Schriftform `nein`, sonst `rechtzeitig` bis zum
+15. Februar des Jahres, in dem die Spielzeit endet (§ 25 Abs 1). Annahme: das Ende der Spielzeit ist `endeJahr`, der Vertrag ist ein Bühnenarbeitsvertrag nach diesem Gesetz; die Kündigung in der
+Insolvenz (§ 28) ist eine andere Regel. -/
+def kuendigungWirksam (vereinbarungWirksam schriftlich : Bool) (zugang : Datum) (endeJahr : Nat) : Wertung :=
+  if vereinbarungWirksam = false || schriftlich = false then .nein
   else rechtzeitig zugang ⟨endeJahr, 2, 15⟩
 
 /-- Die Mindestdauer der Freizeit: acht Tage, auf einmal oder geteilt (§ 26 Abs 1). -/
@@ -131,12 +140,19 @@ example : rechtzeitig ⟨2026, 2, 15⟩ ⟨2026, 2, 15⟩ = .ja := by decide
 /-- Am Montag danach, bei einer Frist am Sonntag: nicht geregelt, daher `offen`. -/
 example : rechtzeitig ⟨2026, 2, 16⟩ ⟨2026, 2, 15⟩ = .offen := by decide
 
+/-- Weit nach dem Montag ist die Frist in jeder Lesart versäumt. -/
+example : rechtzeitig ⟨2026, 2, 17⟩ ⟨2026, 2, 15⟩ = .nein := by decide
+example : rechtzeitig ⟨2026, 6, 1⟩ ⟨2026, 2, 15⟩ = .nein := by decide
+/-- Fristtag Samstag 31. 1. 2026: offen bis Montag 2. 2. -/
+example : rechtzeitig ⟨2026, 2, 2⟩ ⟨2026, 1, 31⟩ = .offen ∧ rechtzeitig ⟨2026, 2, 3⟩ ⟨2026, 1, 31⟩ = .nein := by decide
+
 /-- Montag 15. 2. 2027 als Fristtag: am Dienstag danach ist es versäumt. -/
 example : rechtzeitig ⟨2027, 2, 16⟩ ⟨2027, 2, 15⟩ = .nein := by decide
 example : rechtzeitig ⟨2027, 2, 15⟩ ⟨2027, 2, 15⟩ = .ja := by decide
 
-example : kuendigungWirksam false ⟨2027, 2, 15⟩ 2027 = .nein := by decide
-example : kuendigungWirksam true ⟨2027, 2, 15⟩ 2027 = .ja := by decide
+example : kuendigungWirksam true false ⟨2027, 2, 15⟩ 2027 = .nein := by decide
+example : kuendigungWirksam false true ⟨2027, 2, 15⟩ 2027 = .nein := by decide
+example : kuendigungWirksam true true ⟨2027, 2, 15⟩ 2027 = .ja := by decide
 example : kuendigungsvereinbarungWirksam 12 true = false := by decide
 example : kuendigungsvereinbarungWirksam 13 true = true := by decide
 example : kuendigungsvereinbarungWirksam 13 false = false := by decide

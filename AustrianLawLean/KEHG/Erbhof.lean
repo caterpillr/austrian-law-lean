@@ -23,8 +23,8 @@ die Übertragung (§ 24 Abs 3), nicht an den Erbfall. Vor 1990 gilt das Gesetz v
 * `geltungsbereichW`: Erbhof in Kärnten (§ 1 Abs 1), Übernahme bereit (§ 1 Abs 3), Verstorbener nach dem 31. 12. 1989 (§ 24 Abs 2).
 * `istErbhof`: Hofstelle, Mindestfläche von fünf Hektar und Durchschnittsertrag bis zum Sechsfachen des Bedarfs (§ 2 Abs 1 Satz 1, Fassung 2019).
 * `stundungW`: die Frist der Abfindung, höchstens drei Jahre ab Rechtskraft der Einantwortung (§ 13 Abs 1 Satz 2).
-* `sofortFaelligW`: Veräußerung vor Ablauf der Frist, außer an Ehegatte, Elternteil oder Kind (§ 13 Abs 3).
-* `nachtragPflicht`: die Nachtragserbteilung (§ 21 Abs 1 und 3; § 22 Abs 1 Z 1 und 2, Verwendung als Eingabe).
+* `sofortFaelligW`: sofortiges Begehren bei Veräußerung vor Ablauf der Frist, außer an Ehegatte, Elternteil oder Kind (§ 13 Abs 3, § 16 Abs 2).
+* `nachtragPflicht`: die Nachtragserbteilung (§ 21 Abs 1 und 3; § 22 Abs 1 Z 1, Verwendung als Eingabe; bei Tausch nach Z 2 `offen`).
 * `antragRechtzeitigW`: das Antragsrecht erlischt drei Jahre nach der Einverleibung (§ 22 Abs 2 Satz 2).
 
 Die Zehnjahresfrist und das Erlöschen sind dieselben Regeln wie im Tiroler Höferechtsgesetz; sie stehen im gemeinsamen Modul
@@ -37,7 +37,7 @@ Die Zehnjahresfrist und das Erlöschen sind dieselben Regeln wie im Tiroler Höf
 * **Übernahme bereit (§ 1 Abs 3):** Ist sich keiner der Berufenen zur Übernahme bereit, ist das Gesetz nicht anzuwenden (`false`).
 * **Bedarf einer fünfköpfigen Familie:** Der Betrag, den die Erhaltung erfordert, ist eine Eingabe in Cent (nicht berechnet).
 * **Abfindung (§ 13 Abs 1):** Die Frist ist eine Stundung bis zum Tag `ende`; der Antrag des Übernehmers ist eine Wertung.
-* **Veräußerung vor Ablauf (§ 13 Abs 3):** „vor Ablauf“ heißt: am Tag vor dem Tag, an dem die Frist endet (Lesart).
+* **Veräußerung vor Ablauf (§ 13 Abs 3):** „vor Ablauf“ heißt: bis einschließlich zum Tag `frist` (Lesart).
 * **Nachtragserbteilung:** Der Mehrbetrag, der Abzug für Verbesserungen und der bereits verwendete Betrag sind Eingaben (`Hoefe/Gemeinsam.lean`).
 
 ## Befunde
@@ -47,7 +47,7 @@ Die Zehnjahresfrist und das Erlöschen sind dieselben Regeln wie im Tiroler Höf
 * **COVID-19 (2020-03-22 bis 2020-04-30):** Die Fristen dieser Regeln sind solche des materiellen Rechts (Stundung, Nachtragserbteilung, Erlöschen des Antragsrechts); die Hemmungsregeln der COVID-19-Gesetze sind hier nicht angewandt, Fristen, die in diese Zeit fielen, sind nicht geprüft.
 * **Die Stundung endet drei Jahre nach der Rechtskraft, nicht drei Jahre nach dem Tod.** Das Anerbengesetz (nicht in diesem Paket) hat dafür fünf Jahre
   vom Todestag.
-* **Die Verwendung des Mehrbetrags ist an „gleichwertige Grundstücke“ oder die Erhaltung der Leistungsfähigkeit gebunden** (§ 22 Abs 1 Z 1). Im Tiroler Gesetz (THRG § 25 Abs 4 Z 1) fehlt das Wort „gleichwertig“. Die Eingabe `verwendet` zählt nur Verwendungen dieser Art.
+* **Die Verwendung des Mehrbetrags ist an „gleichwertigen Grundstücken“ oder die Erhaltung der Leistungsfähigkeit gebunden** (§ 22 Abs 1 Z 1). Im Tiroler Gesetz (THRG § 25 Abs 4 Z 1) fehlt das Wort „gleichwertig“. Die Eingabe `verwendet` zählt nur Verwendungen dieser Art.
 
 ## Nicht modelliert
 
@@ -109,11 +109,15 @@ def istErbhofW (tod : Datum) (hofstelle landForstlich : Bool) (flaecheAr : Nat) 
   mitFassung tod (Wertung.ofBool (istErbhof hofstelle landForstlich flaecheAr ertragCent bedarfCent))
 
 /-- Geltung für die gesetzliche Erbteilung (§ 1 Abs 1 und 3, § 24 Abs 2): Der Erbhof liegt in Kärnten, sich zur Übernahme bereit erklärt jemand, und der
-    Verstorbene ist nach dem Inkrafttreten (1. 1. 1990) verstorben. Vor 1990 gilt das Gesetz von 1903 (§ 25 Abs 1), nicht hier. -/
-def geltungsbereichW (inKaernten uebernahmeBereit : Bool) (tod : Datum) : Wertung :=
+    Verstorbene ist nach dem Inkrafttreten (1. 1. 1990) verstorben. Der Verstorbene muss allein oder gemeinsam mit Ehegatte, Elternteil oder Kind
+    Eigentümer gewesen sein (`eigentumAlleinOderFamilie`, § 1 Abs 1). Bei gewillkürter Nachfolge (`gesetzlicheErbfolge = false`, § 1 Abs 2, Voraussetzungen nicht
+    modelliert) ist das Ergebnis `offen`. Vor 1990 gilt das Gesetz von 1903 (§ 25 Abs 1), nicht hier. -/
+def geltungsbereichW (inKaernten uebernahmeBereit eigentumAlleinOderFamilie gesetzlicheErbfolge : Bool) (tod : Datum) : Wertung :=
   if !inKaernten then .nein
   else if !uebernahmeBereit then .nein
+  else if !eigentumAlleinOderFamilie then .nein
   else if Datum.le tod ⟨1989, 12, 31⟩ then .nein
+  else if !gesetzlicheErbfolge then .offen
   else .ja
 
 /-- Die Frist der Abfindung (§ 13 Abs 1 Satz 2): eine Stundung bis `ende`, höchstens drei Jahre ab der Rechtskraft der Einantwortung. Nur wenn sich die
@@ -121,19 +125,21 @@ def geltungsbereichW (inKaernten uebernahmeBereit : Bool) (tod : Datum) : Wertun
 def stundungW (mangelsEinigung : Bool) (antrag : Wertung) (ende rechtskraft : Datum) : Option Wertung :=
   if mangelsEinigung then some (mitFassung rechtskraft (stundungZulaessigW antrag ende rechtskraft)) else none
 
-/-- Werden die Abfindungsansprüche sofort fällig (§ 13 Abs 3)? Ja, wenn vor Ablauf der Frist an einen anderen als Ehegatte, Elternteil oder Kind
-    veräußert wird. -/
-def sofortFaelligW (uebertragung frist : Datum) (anFamilie : Bool) : Wertung :=
-  mitFassung uebertragung (Wertung.ofBool (sofortFaellig uebertragung frist anFamilie))
+/-- Können die Abfindungsberechtigten die Auszahlung sogleich begehren (§ 13 Abs 3)? Ja, wenn vor Ablauf der Frist an einen anderen als Ehegatte,
+    Elternteil oder Kind veräußert wird; nicht der Nachkomme, der noch auf dem Hof versorgt wird (`versorgtAufHof`, § 16 Abs 2). -/
+def sofortFaelligW (uebertragung frist : Datum) (anFamilie versorgtAufHof : Bool) : Wertung :=
+  if versorgtAufHof then .nein
+  else mitFassung uebertragung (Wertung.ofBool (sofortFaellig uebertragung frist anFamilie))
 
 /-- Besteht eine Pflicht zur Nachtragserbteilung (§ 21 Abs 1 und 3, § 22 Abs 1)? Ein Erwerb durch Angehörige (`anFamilie`) ist nach dem Wortlaut nur für Ehegatte,
     Elternteil und Kind ausgenommen. `erloes`, `uebernahmswert`, `verbesserungen`, `verwendet` in Cent;
     `uebertragung` muss innerhalb der zehn Jahre liegen (Lesart: am Tag des Fristendes noch rechtzeitig). -/
-def nachtragPflicht (tod volljaehrig uebertragung : Datum) (minderjaehrigBeiTod anFamilie : Bool)
+def nachtragPflicht (tod volljaehrig uebertragung : Datum) (minderjaehrigBeiTod anFamilie weitereGeradeLinie tausch : Bool)
     (erloes uebernahmswert verbesserungen verwendet : Int) : Wertung :=
-  mitFassung uebertragung
+  let w := mitFassung uebertragung
     (nachtragsPflicht (rechtzeitig (nachtragsfristRechnerisch tod volljaehrig minderjaehrigBeiTod) uebertragung)
       anFamilie (offenerBetrag erloes uebernahmswert verbesserungen verwendet))
+  if weitereGeradeLinie || tausch then Wertung.und .offen w else w
 
 /-- Ist das Antragsrecht auf Nachtragserbteilung am Tag `antrag` noch da (§ 22 Abs 2 Satz 2)? Es erlischt drei Jahre nach der Einverleibung des
     Eigentumsrechts des Erwerbers. -/
@@ -153,34 +159,47 @@ example : istErbhofW ⟨2019, 5, 31⟩ true true 500 600000 100000 = .offen := b
 example : istErbhofW ⟨2026, 1, 1⟩ true true 500 600000 100000 = .ja := by decide
 example : istErbhofW ⟨2018, 1, 1⟩ true true 1000 600000 100000 = .offen := by decide
 
-example : geltungsbereichW true true ⟨1990, 1, 1⟩ = .ja := by decide
-example : geltungsbereichW true true ⟨1989, 12, 31⟩ = .nein := by decide
-example : geltungsbereichW false true ⟨2026, 1, 1⟩ = .nein := by decide
-example : geltungsbereichW true false ⟨2026, 1, 1⟩ = .nein := by decide
+example : geltungsbereichW true true true true ⟨1990, 1, 1⟩ = .ja := by decide
+example : geltungsbereichW true true true true ⟨1989, 12, 31⟩ = .nein := by decide
+example : geltungsbereichW false true true true ⟨2026, 1, 1⟩ = .nein := by decide
+example : geltungsbereichW true false true true ⟨2026, 1, 1⟩ = .nein := by decide
+
+example : geltungsbereichW true true false true ⟨2026, 1, 1⟩ = .nein := by decide
+example : geltungsbereichW true true true false ⟨2026, 1, 1⟩ = .offen := by decide
 
 example : stundungW true .ja ⟨2029, 3, 2⟩ ⟨2026, 3, 2⟩ = some .ja := by decide
 example : stundungW true .ja ⟨2029, 3, 3⟩ ⟨2026, 3, 2⟩ = some .nein := by decide
 example : stundungW true .ja ⟨2029, 3, 2⟩ ⟨2019, 1, 1⟩ = some .offen := by decide
 example : stundungW false .ja ⟨2031, 3, 2⟩ ⟨2026, 3, 2⟩ = none := by decide
 
-example : sofortFaelligW ⟨2028, 6, 1⟩ ⟨2029, 3, 2⟩ false = .ja := by decide
-example : sofortFaelligW ⟨2029, 3, 3⟩ ⟨2029, 3, 2⟩ false = .nein := by decide
-example : sofortFaelligW ⟨2028, 6, 1⟩ ⟨2029, 3, 2⟩ true = .nein := by decide
+example : sofortFaelligW ⟨2028, 6, 1⟩ ⟨2029, 3, 2⟩ false false = .ja := by decide
+example : sofortFaelligW ⟨2029, 3, 3⟩ ⟨2029, 3, 2⟩ false false = .nein := by decide
+example : sofortFaelligW ⟨2028, 6, 1⟩ ⟨2029, 3, 2⟩ true false = .nein := by decide
 
 /-- Die Nachtragserbteilung: Verkauf eines Hofes mit Übernahmswert 100 000 Euro um 150 000 Euro, ohne Verbesserungen, zwei Jahre nach dem Tod. -/
-example : nachtragPflicht ⟨2020, 6, 15⟩ ⟨2030, 1, 1⟩ ⟨2022, 6, 15⟩ false false 15000000 10000000 0 0 = .ja := by decide
+example : nachtragPflicht ⟨2020, 6, 15⟩ ⟨2030, 1, 1⟩ ⟨2022, 6, 15⟩ false false false false 15000000 10000000 0 0 = .ja := by decide
 /-- Gleicher Fall, Verkauf an das Kind: keine Nachtragserbteilung. -/
-example : nachtragPflicht ⟨2020, 6, 15⟩ ⟨2030, 1, 1⟩ ⟨2022, 6, 15⟩ false true 15000000 10000000 0 0 = .nein := by decide
+example : nachtragPflicht ⟨2020, 6, 15⟩ ⟨2030, 1, 1⟩ ⟨2022, 6, 15⟩ false true false false 15000000 10000000 0 0 = .nein := by decide
 /-- Der Erlös bleibt im Verwendungsbetrag: nichts herauszugeben. -/
-example : nachtragPflicht ⟨2020, 6, 15⟩ ⟨2030, 1, 1⟩ ⟨2022, 6, 15⟩ false false 15000000 10000000 0 5000000 = .nein := by decide
+example : nachtragPflicht ⟨2020, 6, 15⟩ ⟨2030, 1, 1⟩ ⟨2022, 6, 15⟩ false false false false 15000000 10000000 0 5000000 = .nein := by decide
 
 example : antragRechtzeitigW ⟨2025, 1, 1⟩ ⟨2028, 1, 1⟩ = .ja := by decide
 /-- Die Frist endet am Samstag 1. 1. 2028; am Sonntag 2. 1. ist es offen (Art 5 EuFrÜb: Montag 3. 1.), am Dienstag 4. 1. nicht mehr. -/
 example : antragRechtzeitigW ⟨2025, 1, 1⟩ ⟨2028, 1, 2⟩ = .offen := by decide
 example : antragRechtzeitigW ⟨2025, 1, 1⟩ ⟨2028, 1, 4⟩ = .nein := by decide
 
-/-- Bei Veräußerung an Fremde vor Ablauf der Frist wird die Abfindung sofort fällig: das gilt für jede Veräußerung, die vor dem Fristende liegt. -/
+/-- Genau fünf Hektar reichen, ein Ar weniger nicht (§ 2 Abs 1). -/
+theorem erbhof_flaeche_genau : flaecheReicht 500 = true ∧ flaecheReicht 499 = false := by decide
+
+/-- Erwirbt Ehegatte, Elternteil oder Kind, wird nichts vorzeitig fällig, gleich wann übertragen wird (§ 13 Abs 3 Satz 2). -/
 theorem angehoerige_nie_sofort (u f : Datum) : sofortFaellig u f true = false := by
   simp [sofortFaellig]
+
+/-- Verkauf an ein Enkelkind (`weitereGeradeLinie`): Wortlaut und Rechtssatz gehen auseinander, also offen. -/
+example : nachtragPflicht ⟨2020, 6, 15⟩ ⟨2030, 1, 1⟩ ⟨2022, 6, 15⟩ false false true false 15000000 10000000 0 0 = .offen := by decide
+/-- Erwerb durch Tausch: Umfang des Wegfalls nicht gerechnet. -/
+example : nachtragPflicht ⟨2020, 6, 15⟩ ⟨2030, 1, 1⟩ ⟨2022, 6, 15⟩ false false false true 15000000 10000000 0 0 = .offen := by decide
+/-- Solange der Nachkomme auf dem Hof erhalten wird, ist seine Abfindung nicht sofort zu zahlen. -/
+example : sofortFaelligW ⟨2028, 6, 1⟩ ⟨2029, 3, 2⟩ false true = .nein := by decide
 
 end AustrianLawLean.KEHG.Erbhof

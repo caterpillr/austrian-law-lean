@@ -57,11 +57,16 @@ richtig); die Verjährung ist dort `offen`.
   Modell prüft beide Teile getrennt. Dass der Mindestbetrag so zu verstehen ist, ist eine Lesart.
 * **Verjährung (§ 20 Satz 1).** Der Wortlaut ist für den Fall einer strafbaren Handlung mehrdeutig („ohne Rücksicht auf diese
   Kenntnis … aber in 30 Jahren“). Das Modell sagt „nein“ (noch nicht verjährt) nur bis zum früheren von zwei Enden: drei Jahre ab
-  Kenntnis und dreißig Jahre ab dem Schaden. Vor beiden kann in keiner Lesart verjährt sein. Danach steht „offen“, denn Hemmung und
+  Kenntnis und dreißig Jahre ab dem Schaden (bei Vorbeugekosten beide frühestens ab der Zahlung, § 20 Satz 2). Vor beiden kann in
+  keiner Lesart verjährt sein. Danach steht „offen“, denn Hemmung und
   Unterbrechung nach dem ABGB werden nicht geprüft. Das Modell sagt nie „verjährt“.
 * **Ende der Frist (§ 20).** Die Verschiebung an Samstagen, Sonntagen und Feiertagen folgt Art 5 EuFrÜb (`Regel.zivilrecht`), wie
   bei den anderen Haftungsgesetzen des Kalenders. Die Hemmung im Frühjahr 2020 (§§ 1, 2 1. COVID-19-JuBG) wirkt über
   `HemmungFruehjahr2020`.
+* **Verursachung (§ 29 Abs 1, § 31).** Das Gesetz gilt für Schäden, die nach dem 1. Jänner 1999 verursacht wurden; für früher
+  verursachte gilt das Atomhaftpflichtgesetz weiter, auch wenn sie erst später eintreten. Die Verursachung ist eine eigene Eingabe.
+* **Ende der Nachhaftung (§ 6 Abs 1).** Ob sich die Mindestdauer von zehn Jahren an einem Samstag, Sonntag oder Feiertag
+  verlängert, sagt der Text nicht. Das Modell gibt den rechnerischen und den verschobenen Tag als offenes Ende.
 * **Höchstbetrag je Person (§ 11 Abs 4).** „Diese Ansprüche“ nimmt sowohl den Verdienstentgang als auch die angemessene
   Entschädigung der Beeinträchtigungen auf; die Begrenzung gilt je Person insgesamt.
 * **Öffentliche Halter (§ 10 Abs 4).** Die Befreiung gilt für den Halter selbst, nicht für Dritte, denen er das Radionuklid überlässt.
@@ -80,7 +85,8 @@ richtig); die Verjährung ist dort `offen`.
   bekannt, nicht als Wertung; Ermächtigung des Bundesministers für Finanzen nicht geprüft.
 * **§ 7 Abs 1 Satz 1 (Subsidiarität der Pflicht gegenüber einer anderen Pflichtversicherung).** Eine Tatsache, die die Pflicht
   entfallen lässt; das Modell nimmt die Pflicht nicht zurück.
-* **§ 8 (Versicherer, Mitteilung an die Finanzmarktaufsicht).** Zuständigkeiten, keine Rechtsfolge für Betroffene.
+* **§ 8 (berechtigter Versicherer, österreichisches Recht, Mitteilung an die Finanzmarktaufsicht) und § 10 Abs 2 Sätze 2 bis 4.**
+  Eine Versicherung, die diese Anforderungen nicht erfüllt, genügt nicht; `deckungAusreichend` prüft nur die Beträge.
 * **§ 9 Abs 2 (Sorgfaltsbeweis des Halters).** Ein Beweis der Sorgfalt ist eine Tatfrage ohne Rechenregel.
 * **§ 11 Abs 1 bis 3 (Wiederherstellung, Rettungskosten).** Wert- und Gefahrfragen; keine Rechenregel im Wortlaut.
 * **§ 12 (Verursachungsvermutung), § 13 (Auskunftspflichten; Abs 5: Hemmung der Verjährung durch Auskunftsverfahren), § 15
@@ -105,12 +111,11 @@ Nicht geprüft. Ob Gerichte den Wortlaut anders auslegen, ist offen, weil die En
   30 Jahren“.
 * **OGH 6 Ob 239/20w vom 15. März 2021 (Justiz, ohne Rechtssatznummer):** »die § 1489 Satz 2 Fall 2 ABGB entsprechende spezielle
   Verjährungsanordnung des § 20 Satz 1 AtomHG 1999, die auf Haftungsansprüche gegen den Betriebsunternehmer einer Kernanlage abzielt«.
-  Auch dies bestätigt den Wortlaut und entscheidet die Lesart nicht.
-* **Suche:** Titel „Atomhaftungsgesetz“ und Kürzel „AtomHG“: Vwgh, Lvwg, Vfgh ohne Treffer; Justiz 14 Geschäftszahlen zum Stichwort. Gelesen
-  sind die beiden genannten Entscheidungen (und die Zitate aus dem Text anderer Entscheidungen). Die übrigen Justiz-Treffer sind nicht
-  gelesen; ob sie §§ 6, 7, 10, 11 oder 25 betreffen, ist nicht geprüft.
-* Die Wendung „ohne Rücksicht auf diese Kenntnis … aber in 30 Jahren“ und die Frage, ob § 11 Abs 4 Verdienstentgang nach 2002 deckelt,
-  sind nach diesen Quellen offen.
+  Das spricht dafür, die 30 Jahre als Gegenstück zu § 1489 Satz 2 Fall 2 ABGB zu lesen; das Modell geht den vorsichtigeren Weg
+  und sagt nach dem früheren Ende nur ‚offen‘.
+* **Suche:** nach Titel und Kürzel gibt es Treffer bei Justiz, VwGH und VfGH. Gelesen sind die beiden genannten Entscheidungen (und
+  die Zitate aus dem Text anderer Entscheidungen); die übrigen Treffer sind nicht ausgewertet. Ob sie §§ 6, 7, 10, 11 oder 25
+  betreffen, ist nicht geprüft.
 
 ## Befunde
 
@@ -120,7 +125,7 @@ Nicht geprüft. Ob Gerichte den Wortlaut anders auslegen, ist offen, weil die En
   Gemeindeverbände und Ortsgemeinden über 50 000 Einwohnern nach § 10 Abs 4 nicht (`radionuklid_schwelle`).
 * Der Höchstbetrag von 40 600 Euro je Person (§ 11 Abs 4) gilt nur für Ereignisse ab dem 1. Jänner 2002 (`hoechstbetrag_stichtag`).
 * Die Verjährung ergibt „nein“ bis zum früheren Ende von drei Jahren ab Kenntnis und dreißig Jahren ab Schaden, danach „offen“. Das
-  Modell sagt nie „verjährt“ (`verjaehrung_grenze_atomhg`, `verjaehrung_30_jahre`).
+  Modell sagt nie „verjährt“ (`verjaehrung_grenze_atomhg`, `verjaehrung_30_jahre`, `verjaehrung_vorbeugekosten`).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -238,12 +243,14 @@ def ersatzBegrenzt (ereignis : Datum) (anspruch : Nat) : Begrenzung :=
 
 /-! ## § 6 Abs 1: Zehn Jahre nach Betriebsende -/
 
-/-- § 6 Abs 1 Satz 1: Die Haftpflichtversicherung ist „zumindest bis zum Ablauf von zehn Jahren nach Beendigung des Betriebs“
-    aufrechtzuerhalten. Das Ende rechnet der Kalender; die Verschiebungsregel ist ein Parameter (Lesart). Vor dem 1. Jänner 2000
-    rechnet das Modell nicht: `none`. -/
+/-- § 6 Abs 1 Satz 1: Die Haftpflichtversicherung ist mindestens bis zum Ablauf von zehn Jahren nach Beendigung des Betriebs
+    aufrechtzuerhalten. Ob sich das Ende nach der Regel `r` verschiebt, ist offen: Ergebnis ist der rechnerische Tag, oder beide
+    Tage, wenn sie verschieden sind. Vor dem 1. Jänner 2000 rechnet das Modell nicht: `none`. -/
 def nachhaftungEnde (r : Regel) (kal : Fristkalender) (betriebsEnde : Datum) : Option Ende :=
   if betriebsEnde.lt ⟨2000, 1, 1⟩ then none
-  else some (r.ende kal (betriebsEnde.plusJahre 10).toTag)
+  else
+    let tag := (betriebsEnde.plusJahre 10).toTag
+    some (Ende.aus tag (r.ende kal tag).spaet)
 
 /-! ## § 20: Verjährung -/
 
@@ -262,16 +269,18 @@ def verjaehrungsEnde (kal : Fristkalender) (beginn : Datum) : Ende :=
 def verjaehrungsEnde30 (kal : Fristkalender) (schaden : Datum) : Ende :=
   AustrianLawLean.Grundlagen.HemmungFruehjahr2020.endeMonate .zivilrecht kal schaden (·.plusJahre 30)
 
-/-- Verjährung nach § 20 Satz 1 (Lesart, siehe Kopf). „nein“ nur bis zum früheren von zwei Enden: drei Jahre ab dem Beginn und dreißig
-    Jahre ab dem Schaden. Danach „offen“. Schäden vor dem 1. Jänner 2000 und Tage vor 2000 rechnet das Modell nicht: „offen“.
-    Kenntnis vor dem Schaden kann nicht stimmen: „offen“. -/
-def verjaehrungsWertung (kal : Fristkalender) (schaden kenntnis : Datum) (zahlung : Option Datum) (t : Datum) : Wertung :=
+/-- Verjährung nach § 20 Satz 1 und 2 (Lesart, siehe Kopf). „nein“ nur bis zum früheren von zwei Enden: drei Jahre ab dem Beginn und
+    dreißig Jahre ab dem Schaden, bei Vorbeugekosten auch diese frühestens ab der Zahlung (§ 20 Satz 2: „diese Fristen“). Danach
+    „offen“. „offen“ ist auch: ein Schaden, der nicht nach dem 1. Jänner 1999 verursacht wurde (§ 29 Abs 1, § 31), Schäden vor dem
+    1. Jänner 2000 und Tage vor 2000, und ein Beginn vor dem Schaden. -/
+def verjaehrungsWertung (kal : Fristkalender) (verursachung schaden kenntnis : Datum) (zahlung : Option Datum) (t : Datum) : Wertung :=
   let beginn := verjaehrungsBeginn kenntnis zahlung
   if t.lt ⟨2000, 1, 1⟩ then .offen
+  else if verursachung.le ⟨1999, 1, 1⟩ then .offen
   else if schaden.lt ⟨2000, 1, 1⟩ then .offen
   else if beginn.lt schaden then .offen
   else if (verjaehrungsEnde kal beginn).frueh < t.toTag then .offen
-  else if (verjaehrungsEnde30 kal schaden).frueh < t.toTag then .offen
+  else if (verjaehrungsEnde30 kal (verjaehrungsBeginn schaden zahlung)).frueh < t.toTag then .offen
   else .nein
 
 /-! ## § 25: Strafen -/
@@ -320,7 +329,13 @@ theorem betrieb_deckung_grenze :
     deckungAusreichend (betriebHauptbetrag .kernanlage - 1) (betriebZinsKosten .kernanlage)
       (betriebHauptbetrag .kernanlage) (betriebZinsKosten .kernanlage) = false ∧
     deckungAusreichend (betriebHauptbetrag .versuchsOderForschungsreaktor) (betriebZinsKosten .versuchsOderForschungsreaktor)
-      (betriebHauptbetrag .kernanlage) (betriebZinsKosten .kernanlage) = false := by
+      (betriebHauptbetrag .kernanlage) (betriebZinsKosten .kernanlage) = false ∧
+    deckungAusreichend (betriebHauptbetrag .versuchsOderForschungsreaktor) (betriebZinsKosten .versuchsOderForschungsreaktor)
+      (betriebHauptbetrag .versuchsOderForschungsreaktor) (betriebZinsKosten .versuchsOderForschungsreaktor) = true ∧
+    deckungAusreichend (betriebHauptbetrag .kernanlage) (betriebZinsKosten .kernanlage - 1)
+      (betriebHauptbetrag .kernanlage) (betriebZinsKosten .kernanlage) = false ∧
+    befoerdererHauptbetrag .kernmaterial = 4060000000 ∧ befoerdererZinsKosten .kernmaterial = 406000000 ∧
+    befoerdererHauptbetrag .ausgangsmaterial = 406000000 ∧ befoerdererZinsKosten .ausgangsmaterial = 40600000 := by
   decide
 
 /-- Ein Halter mit 370 Gigabecquerel (370 000 MBq) hat noch keine Pflicht „jedenfalls“ nach Abs 2; mit 370 001 MBq schon. Der
@@ -344,35 +359,44 @@ theorem hoechstbetrag_stichtag :
     radionuklidDeckungAm ⟨2003, 6, 11⟩ .andere 370001 = .offen := by
   decide
 
-/-- Nachhaftung: Ein Betrieb endet am 15. März 2015. Zehn Jahre später ist der 15. März 2025 ein Samstag; die Versicherung ist
-    bis Montag, 17. März 2025, aufrechtzuerhalten (Art 5 EuFrÜb als angenommene Regel des Zivilrechts, Lesart). -/
+/-- Nachhaftung: Ein Betrieb endet am 15. März 2015. Zehn Jahre später ist der 15. März 2025 ein Samstag; ob die Versicherung dann
+    oder erst mit Montag, 17. März 2025, enden darf, ist offen. -/
 theorem nachhaftung_ende :
-    nachhaftungEnde Regel.zivilrecht argKalender ⟨2015, 3, 15⟩ = some (.am (⟨2025, 3, 17⟩ : Datum).toTag) := by
+    nachhaftungEnde Regel.zivilrecht argKalender ⟨2015, 3, 15⟩ =
+      some (.offen (⟨2025, 3, 15⟩ : Datum).toTag (⟨2025, 3, 17⟩ : Datum).toTag) := by
   decide
 
 /-- Verjährung: Bei Kenntnis am 1. Juni 2021 endet das Dreijahresende am Samstag, 1. Juni 2024, und rückt nach Art 5 EuFrÜb auf
     Montag, 3. Juni 2024. Bis dahin „nein“, danach „offen“. -/
 theorem verjaehrung_grenze_atomhg :
-    verjaehrungsWertung argKalender ⟨2019, 6, 1⟩ ⟨2021, 6, 1⟩ none ⟨2024, 6, 3⟩ = .nein ∧
-    verjaehrungsWertung argKalender ⟨2019, 6, 1⟩ ⟨2021, 6, 1⟩ none ⟨2024, 6, 4⟩ = .offen := by
+    verjaehrungsWertung argKalender ⟨2019, 6, 1⟩ ⟨2019, 6, 1⟩ ⟨2021, 6, 1⟩ none ⟨2024, 6, 3⟩ = .nein ∧
+    verjaehrungsWertung argKalender ⟨2019, 6, 1⟩ ⟨2019, 6, 1⟩ ⟨2021, 6, 1⟩ none ⟨2024, 6, 4⟩ = .offen := by
   decide
 
 /-- Die dreißig Jahre ab dem Schaden begrenzen das „nein“ auch dann, wenn die drei Jahre ab Kenntnis noch laufen: Schaden am 1. Juni 2000,
     Kenntnis am 1. Jänner 2028. Am 1. Dezember 2029 ist es noch „nein“; am 1. Dezember 2030 nicht mehr (die dreißig Jahre enden 2030). -/
 theorem verjaehrung_30_jahre :
-    verjaehrungsWertung argKalender ⟨2000, 6, 1⟩ ⟨2028, 1, 1⟩ none ⟨2029, 12, 1⟩ = .nein ∧
-    verjaehrungsWertung argKalender ⟨2000, 6, 1⟩ ⟨2028, 1, 1⟩ none ⟨2030, 12, 1⟩ = .offen := by
+    verjaehrungsWertung argKalender ⟨2000, 6, 1⟩ ⟨2000, 6, 1⟩ ⟨2028, 1, 1⟩ none ⟨2029, 12, 1⟩ = .nein ∧
+    verjaehrungsWertung argKalender ⟨2000, 6, 1⟩ ⟨2000, 6, 1⟩ ⟨2028, 1, 1⟩ none ⟨2030, 12, 1⟩ = .offen := by
   decide
 
-/-- Vorbeugekosten: Die Frist beginnt frühestens mit der Zahlung. Kenntnis am 1. Juni 2021, Zahlung am 10. Jänner 2022: die
-    drei Jahre laufen ab dem 10. Jänner 2022. Am 1. Juni 2024 ist das noch „nein“. -/
+/-- Vorbeugekosten: Beide Fristen beginnen frühestens mit der Zahlung (§ 20 Satz 2). Kenntnis am 1. Juni 2021, Zahlung am
+    10. Jänner 2022: Am 1. Dezember 2024 ist noch nicht verjährt, ohne die Zahlung wäre das offen. Schaden am 1. Juni 2000, Kenntnis
+    am 1. Jänner 2028, Zahlung am 1. Juni 2029: Am 1. Dezember 2030 ist auch die Frist von 30 Jahren noch nicht abgelaufen. -/
 theorem verjaehrung_vorbeugekosten :
-    verjaehrungsWertung argKalender ⟨2019, 6, 1⟩ ⟨2021, 6, 1⟩ (some ⟨2022, 1, 10⟩) ⟨2024, 6, 1⟩ = .nein := by
+    verjaehrungsWertung argKalender ⟨2019, 6, 1⟩ ⟨2019, 6, 1⟩ ⟨2021, 6, 1⟩ (some ⟨2022, 1, 10⟩) ⟨2024, 12, 1⟩ = .nein ∧
+    verjaehrungsWertung argKalender ⟨2019, 6, 1⟩ ⟨2019, 6, 1⟩ ⟨2021, 6, 1⟩ none ⟨2024, 12, 1⟩ = .offen ∧
+    verjaehrungsWertung argKalender ⟨2000, 6, 1⟩ ⟨2000, 6, 1⟩ ⟨2028, 1, 1⟩ (some ⟨2029, 6, 1⟩) ⟨2030, 12, 1⟩ = .nein := by
+  decide
+
+/-- Vor dem Gesetz verursacht (§ 29 Abs 1, § 31): 1998 verursacht, 2001 eingetreten und bekannt. Das Modell entscheidet nicht. -/
+theorem verjaehrung_verursacht_vor_1999 :
+    verjaehrungsWertung argKalender ⟨1998, 6, 1⟩ ⟨2001, 6, 1⟩ ⟨2001, 6, 1⟩ none ⟨2002, 6, 1⟩ = .offen := by
   decide
 
 /-- Schäden vor dem 1. Jänner 2000 rechnet das Modell nicht: „offen“. -/
 theorem verjaehrung_schaden_vor_2000_atomhg :
-    verjaehrungsWertung argKalender ⟨1998, 6, 1⟩ ⟨1998, 6, 1⟩ none ⟨2000, 1, 1⟩ = .offen := by
+    verjaehrungsWertung argKalender ⟨1998, 6, 1⟩ ⟨1998, 6, 1⟩ ⟨1998, 6, 1⟩ none ⟨2000, 1, 1⟩ = .offen := by
   decide
 
 /-- Strafen: Eine Tat am 1. Jänner 2002 steht unter § 25 Abs 1 (bis 36 000 Euro), eine am 31. Dezember 2001 ist nicht geregelt. -/
@@ -383,9 +407,9 @@ theorem strafe_stichtag_atomhg :
     strafe .ohneSicherstellung ⟨2005, 3, 1⟩ true = .gerichtlich := by
   decide
 
-/-- Nachhaftung mit Betriebsende am 16. März 2015: Zehn Jahre später ist der 16. März 2025 ein Sonntag; die Versicherung ist bis Montag, 17. März 2025, aufrechtzuerhalten (Lesart der Regel). -/
+/-- Nachhaftung mit Betriebsende am 17. März 2015: Der 17. März 2025 ist ein Montag, das Ende steht fest. -/
 theorem nachhaftung_ende_montag :
-    (nachhaftungEnde Regel.zivilrecht argKalender ⟨2015, 3, 16⟩) = some (.am (⟨2025, 3, 17⟩ : Datum).toTag) := by
+    (nachhaftungEnde Regel.zivilrecht argKalender ⟨2015, 3, 17⟩) = some (.am (⟨2025, 3, 17⟩ : Datum).toTag) := by
   decide
 
 end AustrianLawLean.AtomHG.Haftung

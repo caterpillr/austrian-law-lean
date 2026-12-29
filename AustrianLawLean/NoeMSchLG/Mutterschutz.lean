@@ -31,7 +31,7 @@ Zitate (Wortlaut der Fassung, Auslassungen mit „[…]“):
 * **§ 15 Abs 4**: „Der Karenzurlaub muss mindestens zwei Monate betragen.“
 * **§ 15 Abs 6**: „Wird Karenzurlaub nach Abs. 1 und 5 in Anspruch genommen, so erstreckt sich der Kündigungs- und Entlassungsschutz nach
   den §§ 9 und 13 bis zum Ablauf von vier Wochen nach Beendigung des Karenzurlaubes.“
-* **§ 15b Abs 1**: „Drei Monate des Karenzurlaubes können aufgeschoben und bis zum Ablauf des siebenten Lebensjahres des Kindes verbraucht
+* **§ 15b Abs 1**: „Drei Monate des Karenzurlaubes können aufgeschoben und bis zum Ablauf des siebten Lebensjahres des Kindes verbraucht
   werden. Aufgeschobener Karenzurlaub kann jedoch nur in Anspruch genommen werden, wenn der Karenzurlaub nach den §§ 15 oder 15a
   spätestens 1. mit Ablauf des 21. Lebensmonats des Kindes, 2. mit Ablauf des 18. Lebensmonats des Kindes, wenn auch der Vater
   aufgeschobenen Karenzurlaub in Anspruch nimmt, geendet hat.“
@@ -45,24 +45,24 @@ Zählweise (Annahmen, nicht im Wortlaut): Eine Frist in Tagen zählt ab dem Tag 
 „Ablauf“ einer Frist ist ihr letzter Tag. Monatsfristen und Lebensmonate: `NOeVKG.Karenzurlaub.fristEnde` (Klemmregel des Kalenders).
 Die Verschiebung von Fristen auf den nächsten Werktag ist nicht gerechnet: der Rahmen ist eine offene Lesart.
 
-Die Verkürzung der Achtwochenfrist in § 4 Abs 1 Satz 3 verweist auf „§ 12 Abs. 1“. Dort steht der Kündigungsschutz bei
-Umwandlung des Dienstverhältnisses; die Verkürzung ist in § 2 Abs 2 geregelt. Der Verweis zielt also ins Leere. Gerechnet wird die
+Die Verkürzung der Achtwochenfrist in § 4 Abs 1 Satz 3 verweist auf „§ 12 Abs. 1“. Dort steht die Umwandlung in ein
+unkündbares Dienstverhältnis; die Verkürzung ist in § 2 Abs 2 geregelt. Der Verweis zielt also auf die falsche Bestimmung. Gerechnet wird die
 Verkürzung in Tagen, die eine Eingabe ist (`verkuerzungTage`), ohne Lesart des Verweises.
 
 ## Geltungsbeginn
 
-Die Bestimmungen §§ 2 und 9 stehen in der hier zitierten Fassung seit 18. August 2021 (§ 2) bzw. 1. Jänner 2015 (§ 9); § 15f seit
-18. August 2021. Die Vorfassungen sind nicht verglichen: Ein Beginn vor dem 18. August 2021 ist `offen` (`fassungAb`), die übrigen
-Funktionen rechnen ohne diesen Vorbehalt, wenn ihre Fassung seit 2015 gilt.
+§ 2 steht in der gerechneten Fassung seit 18. August 2021 (ebenso § 15f), §§ 4, 9, 15 und 15b seit 1. Jänner 2015. Die Vorfassungen sind
+nicht verglichen: Die Funktionen über das Ende von Kündigungsschutz, Karenz, Aufschub und Teilzeit geben für Geburten vor diesem Tag
+`none` bzw. `offen`. `achtwochenfristBeginn` und `schutzEnde` rechnen ohne diesen Vorbehalt und gelten nur für Geburten ab diesen Tagen;
+die Übergangsfälle selbst sind nicht modelliert.
 
 ## Befunde
 
 * **Schutzfrist nach der Entbindung (§ 4 Abs 1):** Bei Geburt am 1. März 2027 ohne Verkürzung endet die Schutzfrist am 26. April 2027, bei
   Frühgeburt, Mehrlings- oder Kaiserschnittgeburt am 24. Mai 2027. Eine Verkürzung der Achtwochenfrist um 14 Tage verlängert die Schutzfrist
   nach der Geburt um 14 Tage, aber höchstens auf 16 Wochen (`schutzEnde_beispiele`).
-* **Kündigungsschutz bis vier Monate nach der Entbindung (§ 9 Abs 1):** Für eine Geburt am 1. März 2027 endet er am 30. Juni 2027
-  (`kuendigungsschutzEnde`, Lesart: Monatsfrist mit der Klemmregel). Die Gegenlesart, dass die Frist erst am 1. Juli 2027 endet, ist
-  offen und nicht entschieden. Er gilt nur, wenn dem Dienstgeber die Schwangerschaft oder Entbindung bekannt ist oder rechtzeitig
+* **Kündigungsschutz bis vier Monate nach der Entbindung (§ 9 Abs 1):** Für eine Geburt am 1. März 2027 endet er am 1. Juli 2027
+  (`kuendigungsschutzEnde`, § 902 Abs 2 ABGB). Er gilt nur, wenn dem Dienstgeber die Schwangerschaft oder Entbindung bekannt ist oder rechtzeitig
   bekanntgegeben wird (Eingabe).
 * **Karenzurlaub endet spätestens mit dem zweiten Lebensjahr (§ 15 Abs 3):** Für ein Kind vom 1. März 2027 am 28. Februar 2029
   (`karenzEndeSpaetestens`). Die Grenzen des § 15b gelten für den Karenzurlaub vor dem Aufschub, nicht für den aufgeschobenen Teil selbst.
@@ -71,7 +71,8 @@ Funktionen rechnen ohne diesen Vorbehalt, wenn ihre Fassung seit 2015 gilt.
   (18. Monat) `ja`, bis zum 30. November 2028 `offen`, danach `nein` (`aufschubZulaessig`, Beispiele). Die Lesart ist dieselbe wie beim
   Oö. Väter-Karenzgesetz.
 * **Teilzeit (§ 15f Abs 2 und 3):** Eine Herabsetzung um zwei Fünftel (16 von 40 Stunden) reicht; 15 Stunden nicht. Die Teilzeit endet am
-  Ende des dritten Lebensjahres, wenn ein Karenzurlaub genommen wird (`teilzeitEnde`), sonst am Ende des vierten.
+  Ende des dritten Lebensjahres, wenn ein Karenzurlaub genommen wird (`teilzeitEnde`), sonst am Ende des vierten, jeweils ohne die
+  Verlängerungen und Verkürzungen nach § 15f Abs 4 und 5.
 
 ## Nicht modelliert
 
@@ -93,7 +94,7 @@ Funktionen rechnen ohne diesen Vorbehalt, wenn ihre Fassung seit 2015 gilt.
 * § 15 Abs 1 und 5 (Verlangen, Bekanntgabe): die Bekanntgabe der Dauer bis zum Ende der Frist nach § 4 Abs 1 ist nicht gerechnet.
   Versäumte Fristen: Der Karenzurlaub kann gewährt werden, sofern nicht zwingende dienstliche Gründe entgegenstehen; wie der Dienstgeber
   entscheidet, ist nicht modelliert.
-* § 15a (Teilung mit dem Vater, Monat gleichzeitig mit dem Vater): nicht modelliert.
+* § 15a Abs 1 (Teilung mit dem Vater): nicht modelliert.
 * § 15b Abs 2 bis 4 (Schuleintritt, weitere Kinder, Ankündigung): nicht modelliert.
 * § 15c bis § 15e (Adoptiv- und Pflegemutter, Verhinderung des anderen Elternteils, Vorschriften zu Bezügen und Dienstzeit): nicht modelliert.
 * § 15f Abs 1 und 6 bis 10 (günstigere Regeln für Teilzeit, Teilung, Bezüge, Kündigungsschutz): nicht gerechnet.
@@ -103,19 +104,11 @@ Funktionen rechnen ohne diesen Vorbehalt, wenn ihre Fassung seit 2015 gilt.
 * § 17 (Zuwiderhandlungen), § 19 (eigener Wirkungsbereich der Gemeinde), § 20 (umgesetzte Richtlinien): keine Rechtsfolge für die Rechnung.
 -/
 
--- Modultabelle: §§ 2, 4 Abs 1, 9 Abs 1, 15 Abs 2 bis 6, 15b Abs 1, 15f Abs 2 und 3 NÖ MSchLG (Mutter, Karenz, Teilzeit), keine Entscheidung | `schutzEnde_beispiele`, `karenzEndeSpaetestens`, `aufschubZulaessig`
+-- Modultabelle: §§ 2, 4 Abs 1, 9 Abs 1, 15 Abs 3, 4, 6, 15b Abs 1, 15f Abs 2 und 3 NÖ MSchLG (Mutter, Karenz, Teilzeit), keine Entscheidung | `schutzEnde_beispiele`, `karenzEndeSpaetestens`, `aufschubZulaessig`
 
 namespace AustrianLawLean.NoeMSchLG.Mutterschutz
 
 open AustrianLawLean.Grundlagen
-
-/-! ## Geltungsbeginn -/
-
-/-- Ist die hier gerechnete Fassung (seit 18. August 2021 für § 2 und § 15f) für einen Vorgang am `stichtag` gültig? Davor `offen`. -/
-def fassungAb (stichtag : Datum) : Wertung.Wertung :=
-  if Datum.le ⟨2021, 8, 18⟩ stichtag then .ja else .offen
-
-example : fassungAb ⟨2021, 8, 18⟩ = .ja ∧ fassungAb ⟨2021, 8, 17⟩ = .offen := by decide +kernel
 
 /-! ## Beschäftigungsverbot vor und nach der Entbindung (§ 2 Abs 1, § 4 Abs 1) -/
 
@@ -150,11 +143,13 @@ def beschaeftigungErlaubtAb (geburt : Datum) (zwoelfWochen : Bool) (verkuerzungT
 
 /-! ## Kündigungsschutz (§ 9 Abs 1, § 15 Abs 6) -/
 
-/-- § 9 Abs 1: Kündigungsschutz bis zum Ablauf von vier Monaten nach der Entbindung (`NOeVKG.Karenzurlaub.fristEnde`, 4 Monate). -/
-def kuendigungsschutzEnde (geburt : Datum) : Datum :=
-  NOeVKG.Karenzurlaub.fristEnde geburt 4
+/-- § 9 Abs 1: Kündigungsschutz bis zum Ablauf von vier Monaten nach der Entbindung. Die Monatsfrist endet nach § 902 Abs 2 ABGB an
+dem Tag, der dem Entbindungstag entspricht (wie `MSchG/Mutterschutz.lean`). `none` für Geburten vor dem 1. 1. 2015. -/
+def kuendigungsschutzEnde (geburt : Datum) : Option Datum :=
+  if Datum.lt geburt ⟨2015, 1, 1⟩ then none else some (geburt.plusMonate 4)
 
-example : kuendigungsschutzEnde ⟨2027, 3, 1⟩ = ⟨2027, 6, 30⟩ := by decide +kernel
+example : kuendigungsschutzEnde ⟨2027, 3, 1⟩ = some ⟨2027, 7, 1⟩ ∧
+    kuendigungsschutzEnde ⟨2028, 2, 29⟩ = some ⟨2028, 6, 29⟩ ∧ kuendigungsschutzEnde ⟨2014, 12, 31⟩ = none := by decide +kernel
 
 /-- § 15 Abs 6: Der Kündigungsschutz nach einem Karenzurlaub endet vier Wochen nach dessen Ende (28 Tage). -/
 def kuendigungsschutzNachKarenz (karenzEndeTag : Datum) : Datum :=
@@ -163,8 +158,11 @@ def kuendigungsschutzNachKarenz (karenzEndeTag : Datum) : Datum :=
 /-! ## Karenzurlaub (§ 15 Abs 2 bis 4, § 15b Abs 1) -/
 
 /-- § 15 Abs 3: Der Karenzurlaub endet spätestens mit dem zweiten Lebensjahr (24 Monate; `fristEnde`). -/
-def karenzEndeSpaetestens (geburt : Datum) : Datum :=
-  NOeVKG.Karenzurlaub.fristEnde geburt 24
+def karenzEndeSpaetestens (geburt : Datum) : Option Datum :=
+  if Datum.lt geburt ⟨2015, 1, 1⟩ then none else some (NOeVKG.Karenzurlaub.fristEnde geburt 24)
+
+example : karenzEndeSpaetestens ⟨2027, 3, 1⟩ = some ⟨2029, 2, 28⟩ ∧ karenzEndeSpaetestens ⟨2014, 12, 31⟩ = none := by
+  decide +kernel
 
 /-- § 15 Abs 4: mindestens zwei Monate (dieselbe Lesart wie beim NÖ Vater-Karenzurlaub). -/
 def mindestdauerErfuellt (beginn ende : Datum) : Bool :=
@@ -174,20 +172,19 @@ example : mindestdauerErfuellt ⟨2027, 3, 1⟩ ⟨2027, 4, 30⟩ = true ∧
     mindestdauerErfuellt ⟨2027, 3, 1⟩ ⟨2027, 4, 29⟩ = false := by decide +kernel
 
 /-- § 15b Abs 1: Der aufgeschobene Teil ist nach dem Karenzurlaub möglich, der am `karenzEndeTag` endete, wenn dieser spätestens mit
-dem 21. Monat endete (Z 1). Schiebt auch der Vater auf, gilt die Grenze des 18. Monats (Z 2). Zwischen dem 18. und dem 21. Monat ist
-es `offen`, weil der Wortlaut nicht sagt, ob Z 2 die Grenze von Z 1 ersetzt (wie im Oö. Väter-Karenzgesetz). -/
+dem 21. Monat endete (Z 1). Schiebt auch der Vater auf, gilt die Grenze des 18. Monats (Z 2). Lesart: Z 2 ersetzt für diesen Fall
+die spätere Grenze der Z 1, obwohl der Wortlaut beide ohne Rangfolge nennt; als bloße Alternative hätte Z 2 keinen Anwendungsfall.
+`offen` für Geburten vor dem 1. 1. 2015. -/
 def aufschubZulaessig (geburt karenzEndeTag : Datum) (vaterAuchAufschub : Bool) : Wertung.Wertung :=
-  let grenze := NOeVKG.Karenzurlaub.fristEnde geburt 21
-  if vaterAuchAufschub then
-    (if Datum.le karenzEndeTag (NOeVKG.Karenzurlaub.fristEnde geburt 18) then .ja
-     else if Datum.le karenzEndeTag grenze then .offen else .nein)
-  else if Datum.le karenzEndeTag grenze then .ja else .nein
+  if Datum.lt geburt ⟨2015, 1, 1⟩ then .offen
+  else if Datum.le karenzEndeTag (NOeVKG.Karenzurlaub.fristEnde geburt (if vaterAuchAufschub then 18 else 21)) then .ja
+  else .nein
 
 example : aufschubZulaessig ⟨2027, 3, 1⟩ ⟨2028, 11, 30⟩ false = .ja ∧
     aufschubZulaessig ⟨2027, 3, 1⟩ ⟨2028, 12, 1⟩ false = .nein := by decide +kernel
 
 example : aufschubZulaessig ⟨2027, 3, 1⟩ ⟨2028, 8, 31⟩ true = .ja ∧
-    aufschubZulaessig ⟨2027, 3, 1⟩ ⟨2028, 9, 30⟩ true = .offen ∧
+    aufschubZulaessig ⟨2027, 3, 1⟩ ⟨2028, 9, 30⟩ true = .nein ∧
     aufschubZulaessig ⟨2027, 3, 1⟩ ⟨2028, 12, 1⟩ true = .nein := by decide +kernel
 
 /-! ## Teilzeit (§ 15f Abs 2 und 3) -/
@@ -200,10 +197,12 @@ example : herabsetzungReicht 960 2400 = true ∧ herabsetzungReicht 900 2400 = f
 
 /-- § 15f Abs 3: Die Teilzeit endet mit dem dritten Lebensjahr, wenn gesetzlicher Karenzurlaub in Anspruch genommen wird (36 Monate), sonst
 mit dem vierten Lebensjahr, wenn von keinem Elternteil Karenzurlaub genommen wird (48 Monate). Die Verlängerungen nach Abs 4 und 5 sind nicht gerechnet. -/
-def teilzeitEnde (geburt : Datum) (karenzGenommen : Bool) : Datum :=
-  NOeVKG.Karenzurlaub.fristEnde geburt (if karenzGenommen then 36 else 48)
+def teilzeitEnde (geburt : Datum) (karenzGenommen : Bool) : Option Datum :=
+  if Datum.lt geburt ⟨2021, 8, 18⟩ then none
+  else some (NOeVKG.Karenzurlaub.fristEnde geburt (if karenzGenommen then 36 else 48))
 
-example : teilzeitEnde ⟨2027, 3, 1⟩ true = ⟨2030, 2, 28⟩ ∧ teilzeitEnde ⟨2027, 3, 1⟩ false = ⟨2031, 2, 28⟩ := by
+example : teilzeitEnde ⟨2027, 3, 1⟩ true = some ⟨2030, 2, 28⟩ ∧ teilzeitEnde ⟨2027, 3, 1⟩ false = some ⟨2031, 2, 28⟩ ∧
+    teilzeitEnde ⟨2021, 8, 17⟩ true = none := by
   decide +kernel
 
 end AustrianLawLean.NoeMSchLG.Mutterschutz

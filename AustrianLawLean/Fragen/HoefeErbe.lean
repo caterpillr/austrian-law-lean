@@ -16,17 +16,19 @@ namespace AustrianLawLean.Fragen.HoefeErbe
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
-/-- **Frage:** Ihr Sohn ist auf dem Tiroler Hof aufgewachsen und 17 Jahre alt. Muss der Anerbe ihn weiter auf dem Hof versorgen?
-**Antwort:** Ja, bis er sich selbst erhalten kann, längstens bis zum 18. Geburtstag (§ 23 Abs 1 Tiroler Höferechtsgesetz). Am 18. Geburtstag endet die
-Versorgung. -/
+/-- **Frage:** Ihr Kind ist auf dem Tiroler Hof des verstorbenen Vaters aufgewachsen, Miterbe und 17 Jahre alt. Es kann sich weder selbst erhalten noch
+bekommt es von anderer Seite Unterhalt. Muss der Anerbe es weiter auf dem Hof versorgen?
+**Antwort:** Ja, aber längstens bis zur Volljährigkeit; am 18. Geburtstag endet diese Versorgung (§ 23 Abs 1 Tiroler Höferechtsgesetz). Für Volljährige mit
+schwerer Beeinträchtigung gibt es eine eigene Regel (§ 23 Abs 2). -/
 theorem frage_versorgung_tirol :
-    AustrianLawLean.THRG.Hoefe.versorgungMinderjaehrigW ⟨2009, 6, 15⟩ ⟨2026, 6, 14⟩ true .nein = .ja := by
+    AustrianLawLean.THRG.Hoefe.versorgungMinderjaehrigW ⟨2009, 6, 15⟩ ⟨2027, 6, 14⟩ true .nein .nein = .ja ∧
+    AustrianLawLean.THRG.Hoefe.versorgungMinderjaehrigW ⟨2009, 6, 15⟩ ⟨2027, 6, 15⟩ true .nein .nein = .nein := by
   decide
 
-/-- **Frage:** Im Kärntner Erbhof soll die Abfindung Ihrer Geschwister erst fünf Jahre nach der Rechtskraft der Einantwortung gezahlt werden. Ist das
-möglich?
-**Antwort:** Nein. Der Übernehmer kann auf Antrag höchstens drei Jahre ab der Rechtskraft der Einantwortung bekommen (§ 13 Abs 1 Kärntner Erbhöfegesetz 1990).
-Gegen den Willen der Berechtigten darf die Auszahlung nicht länger aufgeschoben werden. -/
+/-- **Frage:** Die Miterben eines Kärntner Erbhofs einigen sich nicht, und der Übernehmer will die Abfindungen erst fünf Jahre nach der Rechtskraft der
+Einantwortung zahlen. Kann das Gericht das gewähren?
+**Antwort:** Nein, nicht gegen den Willen der Berechtigten: Das Gericht gewährt dem Übernehmer höchstens drei Jahre ab der Rechtskraft der Einantwortung
+(§ 13 Abs 1 Kärntner Erbhöfegesetz 1990). -/
 theorem frage_kaernten_stundung :
     AustrianLawLean.KEHG.Erbhof.stundungW true .ja ⟨2031, 3, 2⟩ ⟨2026, 3, 2⟩ = some .nein := by
   decide
@@ -40,9 +42,12 @@ theorem frage_kaernten_flaeche :
 /-- **Frage:** Der Anerbe in Kärnten verkauft den Hof zwei Jahre nach dem Tod der Eltern an einen Fremden. Der Erlös beträgt 150 000 Euro, der
 Übernahmswert 100 000 Euro, Verbesserungen gibt es keine. Muss er etwas herausgeben?
 **Antwort:** Ja, den Mehrbetrag von 50 000 Euro, weil der Verkauf innerhalb von zehn Jahren nach dem Tod erfolgt (§ 21 Kärntner Erbhöfegesetz 1990).
-Verwendet er den Betrag innerhalb von zwei Jahren für Grundstücke, die dem Hof dienen, entfällt die Pflicht insoweit (§ 22 Abs 1). -/
+Soweit er den Erlös innerhalb von zwei Jahren für gleichwertige Grundstücke oder zur Erhaltung oder Steigerung der Leistungsfähigkeit des Erbhofs
+verwendet, entfällt die Pflicht (§ 22 Abs 1). -/
 theorem frage_nachtrag_kaernten :
-    AustrianLawLean.KEHG.Erbhof.nachtragPflicht ⟨2020, 6, 15⟩ ⟨2030, 1, 1⟩ ⟨2022, 6, 15⟩ false false 15000000 10000000 0 0 = .ja := by
+    AustrianLawLean.KEHG.Erbhof.nachtragPflicht ⟨2020, 6, 15⟩ ⟨2030, 1, 1⟩ ⟨2022, 6, 15⟩ false false false false 15000000 10000000 0 0 = .ja ∧
+    AustrianLawLean.KEHG.Erbhof.nachtragPflicht ⟨2020, 6, 15⟩ ⟨2030, 1, 1⟩ ⟨2022, 6, 15⟩ false false false false 15000000 10000000 0 5000000 = .nein ∧
+    AustrianLawLean.Hoefe.Gemeinsam.mehrbetrag 15000000 10000000 0 = 5000000 := by
   decide
 
 end AustrianLawLean.Fragen.HoefeErbe

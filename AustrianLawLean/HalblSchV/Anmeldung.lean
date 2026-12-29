@@ -12,7 +12,7 @@ sind nicht Teil dieser Verordnung und nicht gelesen.
 
 Fassung: RIS, Dokumentnummern je Paragraph in Kraft am 29. Dezember 2026: § 1 `NOR12034576`, § 2 `NOR12038775` (seit 21. August 1996),
 § 3 `NOR12034578`, § 4 `NOR12034579`, § 5 `NOR12034580`, § 6 `NOR12038776` (seit 22. August 1996). Die Fassung von § 9 HlSchG,
-auf die § 2 verweist, gilt seit 1. Juli 2005; frühere Fassungen sind nicht gelesen.
+auf die § 2 verweist, gilt seit 1. Juli 2005; frühere Fassungen sind nicht mit dem Modell abgeglichen.
 
 Zitat (Wortlaut in Kraft):
 * **§ 1 HlSchV:** der Antrag auf Eintragung „muß … getrennt von den Unterlagen zur Identifizierung oder Veranschaulichung der Topographie“ eingebracht werden.
@@ -22,10 +22,11 @@ Zitat (Wortlaut in Kraft):
 * **§ 10 Abs 1 HlSchG:** „Entspricht die Anmeldung den Anforderungen des § 9 und der darauf gestützten Verordnung und wurde die Antragsgebühr gezahlt, so ist das Halbleiterschutzrecht ohne weitere Prüfung in das vom Patentamt geführte Halbleiterschutzregister einzutragen.“
 
 Lesarten (nicht im Wortlaut entschieden):
-* **Fassung am Tag der Anmeldung.** Gilt die Fassung, die am Tag der Anmeldung in Kraft war, oder die am Tag der Eintragung? Das Modul nimmt den Tag der Anmeldung. Vor dem 21. August 1996 (§ 2) und vor dem 1. Juli 2005 (§ 9 HlSchG) ist das Ergebnis `offen`, weil die früheren Wortlaute nicht gelesen sind.
+* **Fassung am Tag der Anmeldung.** Gilt die Fassung, die am Tag der Anmeldung in Kraft war, oder die am Tag der Eintragung? Das Modul nimmt den Tag der Anmeldung. Vor dem 21. August 1996 (§ 2) und vor dem 1. Juli 2005 (§ 9 HlSchG) ist die Prüfung der Anforderungen `offen`, auch bei feststehenden Mängeln, weil die früheren Wortlaute nicht mit dem Modell abgeglichen sind.
 * **„oder“ in § 3 Abs 1.** Die Lesart ist, dass eine der drei Arten von Unterlagen genügt (Zeichnungen oder Fotos von Layouts, von Masken oder von Schichten). § 9 Abs 2 Z 2 HlSchG läßt „Unterlagen … oder eine Kombination davon“ zu, was dazu passt.
 * **Pflichten ohne Folge in der Verordnung.** §§ 1 und 4 Abs 1 HlSchV sagen „muß“ bzw. „sind … einzureichen“, ohne eine Folge zu nennen. Das Modul liest sie als Anforderungen des § 9 „und der darauf gestützten Verordnung“ im Sinn des § 10 Abs 1 HlSchG: Fehlt die Trennung, ist die Eintragung ohne weitere Prüfung nicht gesichert. Ob ein solcher Mangel eine Mängelbehebung oder eine Zurückweisung auslöst, steht nicht hier (HlSchG nicht weiter gelesen): das Modell sagt deshalb nur ‚nicht ohne weitere Prüfung‘, nie ‚zurückzuweisen‘.
-* **Verwertung vor der Anmeldung.** Ob es eine erste nicht nur vertrauliche Verwertung vor der Anmeldung gab, ist eine Tatfrage: sie ist die Eingabe `verwertungVorAnmeldung` mit `offen` als Voreinstellung, nie `nein` ohne Angabe.
+* **Verwertung vor der Anmeldung.** Ob es eine erste nicht nur vertrauliche Verwertung vor der Anmeldung gab, ist eine Tatfrage: sie ist die Eingabe `verwertungVorAnmeldung` (ohne Voreinstellung; unbekannt ist `offen`).
+* **Zweitexemplar (§ 4 Abs 1 Satz 2).** Ob Original und Zweitexemplar die getrennte Einreichung des Satzes 1 ersetzen, sagt „können auch“ nicht: ohne Trennung, aber mit Zweitexemplar, ist das Ergebnis `offen`.
 * **Herleitung nach § 3 Abs 3 HlSchG.** Die Angaben des § 2 Abs 4 gelten nur, wenn sich der Anspruch aus dieser Vorschrift ergibt (Eingabe `herleitung`).
 
 Rechtsprechung: Abfragen am 29. Dezember 2026 (Titel „Halbleiterschutz-Verordnung“, mit Text und nur Rechtssätze, in Justiz, Vwgh, Vfgh, Lvwg; „HlSchV § 2“ und „HlSchV § 3“ in denselben Gerichten) ohne Treffer. Zu § 4 wurde kein eigener Suchbegriff abgefragt; der Titel deckt ihn ab.
@@ -42,15 +43,17 @@ Davor gibt `anforderungenFassung` `offen`, auch wenn alle Angaben vorliegen. Das
   (`halbl_fehlender_name_nein`).
 * Hat die Anmeldung eine Herleitung nach § 3 Abs 3 HlSchG, fehlt aber die ausschließliche Zustimmung zur Verwertung im EWR,
   ist das Ergebnis nein (Beispiel `mitHerleitung false`).
-* Vor dem Stichtag ist das Ergebnis `offen`, nie `nein` oder `ja` (`halbl_vor_stichtag_offen`).
+* Vor dem Stichtag ist die Prüfung der Anforderungen `offen` (`halbl_vor_stichtag_offen`). Fehlt Schriftform, Berechtigung oder Gebühr,
+  gibt es trotzdem keine Eintragung ohne weitere Prüfung.
 * Eine Eintragung ohne weitere Prüfung nach § 10 Abs 1 HlSchG gibt es ohne Antragsgebühr nie (`halbl_ohne_gebuehr_nie_ja`).
 
 ## Nicht modelliert
 
 * Die Inhalte des Halbleiterschutzregisters und seine Eintragung (§ 5 Abs 1), das Kopierverbot bei der Einsicht und die
-  Auszüge ohne Unterlagen (§ 5 Abs 2 und 3): reine Verfahrensregeln ohne Rechnung.
+  Auszüge ohne Unterlagen (§ 5 Abs 2 und 3): Regeln zum Register, keine Anforderungen der Anmeldung; nicht modelliert.
 * Verschluss, Übermittlung an die Nichtigkeitsabteilung oder das Gericht und Akteneinsicht nach § 18 HlSchG (§ 4 Abs 2 bis 4): Verfahren, keine Anforderung der Anmeldung.
-* Titel der Topographie und Vertretung (§ 2 Abs 2 und die Vertretung nach § 2 Abs 1 Z 1): Kann-Regel bzw. kein Anspruch.
+* Die Form des Titels (§ 2 Abs 2, „kann … dienen“): Kann-Regel; dass es einen Titel gibt, ist Eingabe.
+* Je Topographie eine gesonderte Anmeldung (§ 9 Abs 1 HlSchG): vorausgesetzt.
 * Mögliche Zusatzunterlagen (§ 3 Abs 2): ausdrücklich freiwillig.
 * Die Gebühr selbst: sie ist nur als Eingabe `gebuehrGezahlt` angenommen.
 * Die Folgen eines Mangels nach HlSchG (Mängelbehebung, Zurückweisung): nicht gelesen.
@@ -95,6 +98,10 @@ def Anmelder.angegeben : Anmelder → Bool
 structure Antrag where
   /-- § 2 Abs 1 Z 1: Name und Anschrift des Anmelders. -/
   nameUndAnschrift : Bool
+  /-- § 2 Abs 1 Z 1: ein Vertreter ist bestellt. -/
+  vertreterBestellt : Bool
+  /-- § 2 Abs 1 Z 1: Name und Anschrift des Vertreters sind angegeben. -/
+  vertreterAngegeben : Bool
   /-- § 2 Abs 1 Z 2: Angaben zum Anmelder. -/
   anmelder : Anmelder
   /-- § 2 Abs 3: erste nicht nur vertrauliche Verwertung der Topographie vor der Anmeldung (`offen`, wenn unbekannt). -/
@@ -105,7 +112,8 @@ structure Antrag where
   titelAngegeben : Bool
   /-- § 2 Abs 4: der Anspruch stützt sich auf § 3 Abs 3 HlSchG. -/
   herleitung : Bool
-  /-- § 2 Abs 4: Staatsangehörigkeit, Aufenthalt oder Niederlassung des ursprünglich Anspruchsberechtigten. -/
+  /-- § 2 Abs 4: Staatsangehörigkeit und gewöhnlicher Aufenthaltsort, oder der Ort der Niederlassung, des ursprünglich
+      Anspruchsberechtigten. -/
   herkunftAngegeben : Bool
   /-- § 2 Abs 4: ausschließliche Zustimmung, die Topographie im EWR nicht nur vertraulich zu verwerten. -/
   zustimmungAngegeben : Bool
@@ -116,7 +124,7 @@ structure Antrag where
 /-- § 2 Abs 1 Z 1 und Z 2: die Angaben zum Anmelder liegen vor.
     @key 10002875/p2/abs1/z1 -/
 def Antrag.anmelderAngaben (a : Antrag) : Wertung :=
-  ofBool (a.nameUndAnschrift && a.anmelder.angegeben)
+  ofBool (a.nameUndAnschrift && a.anmelder.angegeben && (!a.vertreterBestellt || a.vertreterAngegeben))
 
 /-- § 2 Abs 3: liegt eine Verwertung vor der Anmeldung, muss ihr Datum angegeben sein. Unbekannt bleibt `offen`.
     @key 10002875/p2/abs3 -/
@@ -160,7 +168,6 @@ def Unterlagen.vorhanden (u : Unterlagen) : Bool :=
   u.layouts || u.masken || u.schichten
 
 /-- Eine Anmeldung: Antrag, Unterlagen und die Angaben zu Trennung und Geheimnissen.
-    @nicht-modelliert 10002875/p2/abs1/z1: Vertreter nur „gegebenenfalls“: die Angabe ist nicht als Eingabe geführt, weil sie nur bei bestelltem Vertreter gilt
     @nicht-modelliert 10002875/p2/abs2: nur die Form des Titels (der Titel selbst ist als Eingabe geprüft)
     @nicht-modelliert 10002875/p3/abs2: Datenträger, Ausdrucke und Erläuterungen sind ausdrücklich zusätzlich und freiwillig
     @nicht-modelliert 10002875/p4/abs2: Verschluss der Geheimnis-Unterlagen (Verwahrung)
@@ -185,6 +192,10 @@ structure Einreichung where
   geheimnisseGetrennt : Bool
   /-- § 4 Abs 1 Satz 2: ein Zweitexemplar mit unkenntlich gemachten Teilen ist eingereicht. -/
   zweitexemplar : Bool
+  /-- § 9 Abs 1 HlSchG: die Anmeldung ist schriftlich. -/
+  schriftlich : Bool
+  /-- § 9 Abs 2 Z 4 HlSchG: die Angaben zur Berechtigung (§ 5) und, im Fall des § 3 Abs 3, zum Anspruch sind enthalten. -/
+  berechtigungAngegeben : Bool
   deriving Repr
 
 /-- § 1: Antrag und Unterlagen sind getrennt eingebracht.
@@ -192,10 +203,11 @@ structure Einreichung where
 def Einreichung.trennungWert (e : Einreichung) : Wertung :=
   ofBool e.getrennt
 
-/-- § 4 Abs 1: sind Geheimnisse gekennzeichnet, müssen sie getrennt eingereicht sein; sonst ist nichts zu trennen.
+/-- § 4 Abs 1: sind Geheimnisse gekennzeichnet, müssen sie getrennt eingereicht sein (Satz 1); nur mit Zweitexemplar (Satz 2) ist es `offen`.
     @key 10002875/p4/abs1 -/
 def Einreichung.geheimnis (e : Einreichung) : Wertung :=
-  if e.geheimnisseGekennzeichnet then ofBool (e.geheimnisseGetrennt || e.zweitexemplar) else ja
+  if !e.geheimnisseGekennzeichnet || e.geheimnisseGetrennt then ja
+  else if e.zweitexemplar then offen else nein
 
 /-- Die Anforderungen der Verordnung an die Anmeldung (§§ 1 bis 4 HlSchV, Angaben nach § 2 Abs 1 bis 4).
     Ein feststehender Mangel ist `nein`. -/
@@ -211,14 +223,14 @@ def anforderungenZum (stichtag : Grundlagen.Datum) (e : Einreichung) : Wertung :
 def Einreichung.anforderungenFassung (e : Einreichung) : Wertung :=
   anforderungenZum e.anmeldetag e
 
-/-- § 10 Abs 1 HlSchG: Anforderungen erfüllt und Antragsgebühr gezahlt; dann „ohne weitere Prüfung“ eintragen. Beide Bedingungen
-    sind notwendig: fehlt eine, ist das Ergebnis `nein`. Die Gebühr ist eine Eingabe. -/
+/-- § 10 Abs 1 HlSchG: Anforderungen des § 9 (Schriftform, Berechtigung) und der Verordnung erfüllt und Antragsgebühr gezahlt; dann
+    „ohne weitere Prüfung“ eintragen. Alle Bedingungen sind notwendig: fehlt eine, ist das Ergebnis `nein`. -/
 def Einreichung.ohneWeitePruefung (e : Einreichung) (gebuehrGezahlt : Bool) : Wertung :=
-  und e.anforderungenFassung (ofBool gebuehrGezahlt)
+  und e.anforderungenFassung (ofBool (e.schriftlich && e.berechtigungAngegeben && gebuehrGezahlt))
 
 /-- Ein Beispiel für einen vollständigen Antrag: natürliche Person mit Staatsangehörigkeit, keine frühere Verwertung. -/
 def musterAntrag : Antrag :=
-  { nameUndAnschrift := true, anmelder := .natuerlich true, verwertungVorAnmeldung := nein,
+  { nameUndAnschrift := true, vertreterBestellt := false, vertreterAngegeben := false, anmelder := .natuerlich true, verwertungVorAnmeldung := nein,
     verwertungsdatumAngegeben := false, titelAngegeben := true, herleitung := false, herkunftAngegeben := false,
     zustimmungAngegeben := false, ersteVerwertungEuAngegeben := false }
 
@@ -226,7 +238,8 @@ def musterAntrag : Antrag :=
 def musterEinreichung : Einreichung :=
   { anmeldetag := ⟨2020, 5, 10⟩, antrag := musterAntrag, getrennt := true,
     unterlagen := { layouts := true, masken := false, schichten := false },
-    geheimnisseGekennzeichnet := false, geheimnisseGetrennt := false, zweitexemplar := false }
+    geheimnisseGekennzeichnet := false, geheimnisseGetrennt := false, zweitexemplar := false,
+    schriftlich := true, berechtigungAngegeben := true }
 
 /-- Varianten des Musterfalls für die Beispiele. -/
 def mitVerwertung (v : Wertung) (datumAngegeben : Bool) : Einreichung :=
@@ -246,7 +259,11 @@ example : (mitHerleitung false).anforderungen = nein := rfl
 example : (mitHerleitung true).anforderungen = ja := rfl
 example : { musterEinreichung with getrennt := false }.anforderungen = nein := rfl
 example : { musterEinreichung with geheimnisseGekennzeichnet := true }.anforderungen = nein := rfl
-example : { musterEinreichung with geheimnisseGekennzeichnet := true, zweitexemplar := true }.anforderungen = ja := rfl
+example : { musterEinreichung with geheimnisseGekennzeichnet := true, zweitexemplar := true }.anforderungen = offen := rfl
+example : { musterEinreichung with geheimnisseGekennzeichnet := true, geheimnisseGetrennt := true }.anforderungen = ja := rfl
+example : { musterEinreichung with antrag := { musterAntrag with vertreterBestellt := true } }.anforderungen = nein := rfl
+example : { musterEinreichung with schriftlich := false }.ohneWeitePruefung true = nein := rfl
+example : { musterEinreichung with berechtigungAngegeben := false }.ohneWeitePruefung true = nein := rfl
 example : (mitTag ⟨1996, 8, 20⟩).anforderungenFassung = offen := rfl
 example : (mitTag ⟨1996, 8, 21⟩).anforderungenFassung = offen := rfl
 example : (mitTag ⟨2005, 6, 30⟩).anforderungenFassung = offen := rfl
@@ -264,7 +281,7 @@ theorem halbl_vor_stichtag_offen (e : Einreichung) (stichtag : Grundlagen.Datum)
 /-- Ohne Antragsgebühr gibt es nie eine Eintragung ohne weitere Prüfung. -/
 theorem halbl_ohne_gebuehr_nie_ja (e : Einreichung) : e.ohneWeitePruefung false ≠ ja := by
   unfold Einreichung.ohneWeitePruefung
-  cases e.anforderungenFassung <;> simp [und, ofBool]
+  cases e.anforderungenFassung <;> cases e.schriftlich <;> cases e.berechtigungAngegeben <;> simp [und, ofBool]
 
 
 end AustrianLawLean.HalblSchV.Anmeldung
