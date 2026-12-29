@@ -4,9 +4,11 @@ import AustrianLawLean.Grundlagen.Wertung
 /-!
 # Ausmaß der Witwen- und Witwerpension (§ 264 ASVG)
 
-Fassung: RIS, geltende Fassung vom 29. Dezember 2026, CC BY 4.0, ASVG (Gesetzesnummer `10008147`): § 264 (`NOR40270818`). Verglichen mit der
+Fassung: RIS, geltende Fassung vom 29. Dezember 2026, CC BY 4.0, ASVG (Gesetzesnummer `10008147`): § 264 (`NOR40270818`); APG (Gesetzesnummer `20003831`): § 7 (`NOR40270639`). Verglichen mit der
 Fassung vom 1. Jänner 2020: der Wortlaut ist gleich bis auf die neue Z 6 (Teilpension nach § 4a APG) und die Beträge der
 Anmerkung. Das Modell rechnet Todesfälle ab 1. Jänner 2020; ältere Fassungen sind nicht gelesen.
+
+Zum Geltungsbereich zitiert: APG § 1 (`NOR40247726`).
 
 Zitate:
 * **§ 264 Abs 1 ASVG:** „Das Ausmaß der Witwen(Witwer)pension ergibt sich aus einem Hundertsatz der Pension des (der) Versicherten.“
@@ -53,7 +55,14 @@ OGH (Justiz) abgefragt am 29. Dezember 2026 (‚ASVG §264‘, 25 Treffer, die e
 * Beträge je Monat in Cent; die Ergebnisse sind rationale Zahlen, eine Rundung auf Cent regelt § 264 nicht.
 * Der Hundertsatz wird aus dem Anteil ungerundet gebildet (‚verhältnismäßig‘); `PG1965.Hinterbliebene.witwensatz` rundet dagegen auf
   Hundertstelprozent.
-* Der Höchstbetrag nach Abs 6a ist Eingabe (das 60fache der Höchstbeitragsgrundlage 2012 ist hier nicht belegt).
+* Der Höchstbetrag nach Abs 6a ist Eingabe: Die Höchstbeitragsgrundlage 2012 ist aus der Kundmachung für 2012 nicht belegt (BGBl. II
+  Nr. 386/2026 ist die Kundmachung für 2027). Die 8 460 € in den Beispielen sind ein angenommener Wert ohne Beleg.
+* **§ 7 APG** (`NOR40270639`, Gesetzesnummer `20003831`) wandelt § 264 ab. Für vor dem 1. Jänner 1955 Geborene ist das APG nicht anzuwenden,
+  außer § 7 Z 3 (§ 1 Abs 3 APG). Z 1: Hatte die verstorbene Person noch keinen Pensionsanspruch, ist die `pension` bei ab 1955 Geborenen nach
+  den §§ 5 und 6 APG zu berechnen; das ist eine Voraussetzung an die Eingabe. Z 2 (weitere Monate nach der Invaliditätspension, 0,25 % je
+  Monat unter Anrechnung auf die Zurechnungsmonate), Z 3 (Neufeststellung nach Korridor-, Schwerarbeits- oder vorzeitiger Alterspension) und
+  Z 3a (weggefallene Teilpension) rechnet das Modell nicht: `witwenpension` gibt dann `none` (`apgOffen`). Das Geburtsdatum ist das der
+  verstorbenen Person.
 * Die Sonderfälle nach Abs 1 Z 1 und 2 (fiktive Pension) hängen an der Frage, ob das 65. (Frauen: 60.) Lebensjahr vollendet ist; der
   Aufrufer sagt das.
 
@@ -75,6 +84,8 @@ zwischen 0 und 60 gleichwertig: Bei Gleichheit liefern beide Zweige denselben Sa
 
 ## Nicht modelliert
 
+* @nicht-modelliert 20003831/p7/z1: Berechnung der fiktiven Pension nach §§ 5 und 6 APG; die `pension` ist Eingabe (Voraussetzung, siehe
+  Annahmen).
 * @nicht-modelliert 10008147/p264/abs1/z4/satz2: Die ‚entsprechende‘ Verminderung der Zurechnungsmonate nach § 261 Abs 3 ist im Text nicht
   berechenbar festgelegt.
 * @nicht-modelliert 10008147/p264/abs7a/satz3: Verfahrensregel (amtswegige Wahrnehmung).
@@ -164,6 +175,36 @@ def steigerungsbetragMitWeiteren (bisher zusaetzlich hoechsteBemessungsgrundlage
 theorem asvg_steigerung_deckel :
     steigerungsbetragMitWeiteren 100000 10000 200000 = 110000 ∧ steigerungsbetragMitWeiteren 150000 20000 200000 = 160000 ∧
     steigerungsbetragMitWeiteren 150000 10000 200000 = 160000 ∧ steigerungsbetragMitWeiteren 150000 9999 200000 = 159999 := by decide
+
+/-! ## § 7 APG: Abwandlungen -/
+
+/-- Lage nach § 7 Z 2 bis 3a APG: Hat die verstorbene Person nach dem Anfall ihrer Pension weitere Versicherungsmonate erworben? -/
+inductive ApgLage where
+  | ohneBesonderheit
+  /-- Z 2: weitere Monate nach Invaliditäts-, Berufsunfähigkeits- oder Erwerbsunfähigkeitspension. -/
+  | weitereMonateNachInvaliditaetspension
+  /-- Z 3: weitere Monate nach Korridor-, Schwerarbeits- oder vorzeitiger Alterspension. -/
+  | weitereMonateNachVorzeitigerPension
+  /-- Z 3a: weggefallene Teilpension. -/
+  | weggefalleneTeilpension
+  deriving DecidableEq, Repr
+
+/-- § 7 Z 2 bis 3a APG mit § 1 Abs 3 APG: Rechnet das Modell die Leistung nicht? Z 3 gilt auch für vor 1955 Geborene, Z 2 und 3a nicht.
+    `geburt`: der verstorbenen Person.
+    @key 20003831/p7/t1/satz1
+    @key 20003831/p7/z2
+    @key 20003831/p7/z3
+    @key 20003831/p7/z3a -/
+def apgOffen (geburt : Datum) : ApgLage → Bool
+  | .ohneBesonderheit => false
+  | .weitereMonateNachVorzeitigerPension => true
+  | .weitereMonateNachInvaliditaetspension | .weggefalleneTeilpension => !Witwenpension258.altesAusmass geburt
+
+theorem asvg_apg_lagen :
+    apgOffen ⟨1955, 1, 1⟩ .ohneBesonderheit = false ∧ apgOffen ⟨1954, 12, 31⟩ .weitereMonateNachVorzeitigerPension = true ∧
+    apgOffen ⟨1954, 12, 31⟩ .weitereMonateNachInvaliditaetspension = false ∧
+    apgOffen ⟨1955, 1, 1⟩ .weitereMonateNachInvaliditaetspension = true ∧ apgOffen ⟨1954, 12, 31⟩ .weggefalleneTeilpension = false ∧
+    apgOffen ⟨1955, 1, 1⟩ .weggefalleneTeilpension = true := by decide
 
 /-! ## § 264 Abs 2: Anteil und Hundertsatz -/
 
@@ -373,28 +414,36 @@ def satzNachAbs6 (pension eigenes betrag obergrenze satz : Rat) : Rat :=
 
 /-- § 264 Abs 1 Schlussteil, Abs 2 bis 6a: Witwenpension je Monat in Cent. `pension`: Bemessungspension ohne Kinderzuschüsse und ohne
     besonderen Steigerungsbetrag; `besonderer`: besonderer Steigerungsbetrag (60 vH kommen dazu); `eigenes`: Einkommen nach Abs 5 im Monat.
-    `none`: vor der Fassung, Jahr ohne belegten Schutzbetrag oder ohne bildbaren Anteil.
+    `none`: vor der Fassung, Jahr ohne belegten Schutzbetrag, ohne bildbaren Anteil oder bei einer Abwandlung nach § 7 Z 2 bis 3a APG.
+    `geburt`: der verstorbenen Person. Bei ab 1955 Geborenen ohne Pensionsanspruch ist `pension` nach §§ 5 und 6 APG zu berechnen.
     @key 10008147/p264/abs1/s1/satz1
     @key 10008147/p264/abs1/s1/satz2 -/
-def witwenpension (tod : Datum) (jahr : Nat) (pension besonderer eigenes obergrenze : Rat) (grundlageWitwe grundlageVerstorben : Rat) :
+def witwenpension (tod geburt : Datum) (lage : ApgLage) (jahr : Nat) (pension besonderer eigenes obergrenze : Rat) (grundlageWitwe grundlageVerstorben : Rat) :
     Option Rat :=
-  if tod.lt fassungAb then none
+  if tod.lt fassungAb || apgOffen geburt lage then none
   else (hundertsatz grundlageWitwe grundlageVerstorben).bind (fun s => (schutzbetrag jahr).map (fun b =>
     pension * satzNachAbs6 pension eigenes (b : Rat) obergrenze s / 100 + besonderer * 60 / 100))
 
 theorem asvg_witwenpension_beispiele :
-    witwenpension ⟨2026, 3, 1⟩ 2026 200000 0 300000 846000 300000 300000 = some 80000 ∧
-    witwenpension ⟨2026, 3, 1⟩ 2026 200000 1000 300000 846000 300000 300000 = some 80600 ∧
-    witwenpension ⟨2026, 3, 1⟩ 2026 200000 0 0 846000 0 300000 = some 120000 ∧
-    witwenpension ⟨2026, 3, 1⟩ 2026 200000 0 160000 846000 160000 200000 = some 101670 ∧
-    witwenpension ⟨2019, 3, 1⟩ 2026 200000 0 0 846000 0 300000 = none ∧
-    witwenpension ⟨2026, 3, 1⟩ 2030 200000 0 0 846000 0 300000 = none ∧
-    witwenpension ⟨2020, 1, 1⟩ 2027 200000 0 0 846000 1 0 = none := by decide +kernel
+    witwenpension ⟨2026, 3, 1⟩ ⟨1960, 1, 1⟩ .ohneBesonderheit 2026 200000 0 300000 846000 300000 300000 = some 80000 ∧
+    witwenpension ⟨2026, 3, 1⟩ ⟨1960, 1, 1⟩ .ohneBesonderheit 2026 200000 1000 300000 846000 300000 300000 = some 80600 ∧
+    witwenpension ⟨2026, 3, 1⟩ ⟨1960, 1, 1⟩ .ohneBesonderheit 2026 200000 0 0 846000 0 300000 = some 120000 ∧
+    witwenpension ⟨2026, 3, 1⟩ ⟨1960, 1, 1⟩ .ohneBesonderheit 2026 200000 0 160000 846000 160000 200000 = some 101670 ∧
+    witwenpension ⟨2019, 3, 1⟩ ⟨1960, 1, 1⟩ .ohneBesonderheit 2026 200000 0 0 846000 0 300000 = none ∧
+    witwenpension ⟨2026, 3, 1⟩ ⟨1960, 1, 1⟩ .ohneBesonderheit 2030 200000 0 0 846000 0 300000 = none ∧
+    witwenpension ⟨2020, 1, 1⟩ ⟨1960, 1, 1⟩ .ohneBesonderheit 2027 200000 0 0 846000 1 0 = none := by decide +kernel
+
+/-- § 7 Z 2 APG: Mit weiteren Monaten nach der Invaliditätspension rechnet das Modell ab Jahrgang 1955 nicht, davor schon. -/
+theorem asvg_witwenpension_apg :
+    witwenpension ⟨2026, 3, 1⟩ ⟨1954, 12, 31⟩ .weitereMonateNachInvaliditaetspension 2026 200000 0 0 846000 0 300000 = some 120000 ∧
+    witwenpension ⟨2026, 3, 1⟩ ⟨1955, 1, 1⟩ .weitereMonateNachInvaliditaetspension 2026 200000 0 0 846000 0 300000 = none := by
+  decide +kernel
 
 /-! ## § 264 Abs 7, 7a, 7b: Beginn, Ende und Reihenfolge -/
 
-/-- § 264 Abs 7 Satz 2 und Abs 7a Satz 1: Erhöhung und Verminderung beginnen mit dem Ersten des Monats, in dem die Voraussetzungen erfüllt
-    sind.
+/-- § 264 Abs 7 Satz 2 und 5 und Abs 7a Satz 1: Erhöhung und Verminderung beginnen mit dem Ersten des Monats, in dem die Voraussetzungen
+    erfüllt sind; dasselbe gilt für ein geringeres Ausmaß der Erhöhung.
+    @key 10008147/p264/abs7/satz5
     @key 10008147/p264/abs7/satz2
     @key 10008147/p264/abs7a/satz1 -/
 def beginn (erfuellt : Datum) : Datum := ⟨erfuellt.jahr, erfuellt.monat, 1⟩
@@ -417,7 +466,6 @@ inductive Antragsart where
     nur auf besonderen Antrag. `spaeter`: Voraussetzungen erst später erfüllt.
     @key 10008147/p264/abs7/satz1
     @key 10008147/p264/abs7/satz3
-    @key 10008147/p264/abs7/satz5
     @key 10008147/p264/abs7a/satz2 -/
 def antragFuerFeststellung (spaeter : Bool) : Antragsart := if spaeter then .besondererAntrag else .pensionsantrag
 

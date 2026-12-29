@@ -19,7 +19,9 @@ kurz: § 284c ersetzt den Prozentsatz 91,76 in § 261c; dort steht heute 94,28.
 
 ## Was ungereimt ist
 
-Die Ersetzung in § 284c greift nach dem Wortlaut nicht mehr, weil es die Zahl 91,76 in § 261c nicht mehr gibt. Offen bleibt, ob für die knappschaftliche Pension die allgemeine Obergrenze von 94,28 % gilt oder weiter eine höhere.
+Die frühere Fassung galt bis Ende 2023; für Stichtage bis dahin ist die Ersetzung eindeutig. Außerdem hält § 607 Abs 7 ASVG für Personen,
+die die Anspruchsvoraussetzungen spätestens am 31. Dezember 2003 erfüllt haben, §§ 261c und 284c in der Fassung dieses Tages aufrecht, sofern
+das günstiger ist. Ab 2024 greift die Ersetzung in § 284c nach dem Wortlaut nicht mehr, weil es die Zahl 91,76 in § 261c nicht mehr gibt. Offen bleibt, ob für die knappschaftliche Pension die allgemeine Obergrenze von 94,28 % gilt oder weiter eine höhere.
 
 ## Aussage der Materialien
 
@@ -29,4 +31,5 @@ Rechtsprechung: Zu § 284c gab es am 29. Dezember 2026 in den Rechtssätzen der 
 
 ## Was das Modell tut
 
-`ASVG.Knappschaft275.aufschubDeckel` rechnet beide Lesarten und gibt nur dann einen Betrag aus, wenn sie gleich sind.
+`ASVG.Knappschaft275.aufschubDeckel` setzt für Stichtage 2004 bis 2023 die Obergrenze 99,79 % an. Ab 2024 rechnet es beide Lesarten und gibt
+nur dann einen Betrag aus, wenn sie gleich sind. Vor 2004 und in Altfällen nach § 607 Abs 7 gibt es keinen Betrag.

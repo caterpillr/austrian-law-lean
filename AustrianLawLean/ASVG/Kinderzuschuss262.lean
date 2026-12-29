@@ -137,7 +137,7 @@ theorem asvg_fruehstarter_betraege :
     fruehstarterBetrag 2027 = some 128 ∧ fruehstarterBetrag 2028 = none := by decide
 
 /-- § 262a Abs 1 und 2, § 286a Abs 1 und 2: Bonus je Monat in Cent. `beitragsmonate`: Beitragsmonate auf Grund Erwerbstätigkeit insgesamt;
-    `vorZwanzig`: davon vor dem Monatsersten nach dem 20. Geburtstag; `invalide`: Die Leistung ist eine nach § 262a bzw. § 286a genannte.
+    `vorZwanzig`: davon vor dem Monatsersten nach dem 20. Geburtstag; `genannteLeistung`: Die Leistung ist eine nach § 262a bzw. § 286a genannte.
     @key 10008147/p262a/abs1/satz1
     @key 10008147/p262a/abs1/satz2
     @key 10008147/p262a/abs2

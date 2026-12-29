@@ -13,6 +13,8 @@ Fassung: RIS, geltende Fassung vom 29. Dezember 2026, CC BY 4.0, ASVG (Gesetzesn
 (`NOR40125001`), § 284c (`NOR40049750`), § 285 (`NOR40018093`), § 288 (`NOR40188796`), § 289 (`NOR40043203`). Kinderzuschüsse (§ 286)
 und Frühstarterbonus (§ 286a) stehen in `ASVG.Kinderzuschuss262`, die Abfindung (§ 291) in `ASVG.HinterbliebeneAbfindung266`.
 
+Nur für Verweise zitiert: § 254 (`NOR40275020`), § 256 in der Fassung vom 31. Dezember 2013 (`NOR12093769`), § 607 (`NOR40196120`).
+
 Zitate:
 * **§ 275 Abs 1 ASVG:** „Anspruch auf Knappschaftssold hat der Versicherte, der das 45. Lebensjahr vollendet hat, wenn die Wartezeit erfüllt
   ist (§ 236).“
@@ -40,6 +42,16 @@ VwGH und VfGH nicht abgefragt.
   der Knappschaftsvollpension für die Frage der Invalidität die allgemein für Arbeiter geltenden Regelungen anzuwenden. Einschränkungen auf
   Tätigkeiten in bergmännischen Betrieben bestehen nicht.«
 
+* **§ 254 Abs 3 ASVG:** Nach Anfall einer Alterspension (außer Knappschaftssold) oder einer Erwerbsunfähigkeitspension nach GSVG oder BSVG
+  „kann ein Anspruch auf Invaliditätspension nicht mehr entstehen“.
+* **§ 256 Abs 1 und 2 ASVG** in der Fassung vom 31. Dezember 2013 (`NOR12093769`): „gebührt längstens für die Dauer von 24 Monaten ab dem
+  Stichtag.“ „ohne zeitliche Befristung zuzuerkennen, wenn auf Grund des körperlichen oder geistigen Zustandes dauernde Invalidität
+  (Berufsunfähigkeit, Dienstunfähigkeit) anzunehmen ist.“
+* **§ 607 Abs 17 ASVG** (zu § 284 Z 3): Für Stichtage 2004 bis 2008 ersetzen 2,135, 2,095, 2,055, 2,015 und 1,975 Steigerungspunkte die
+  1,955.
+* **§ 607 Abs 7 ASVG:** Wer die Anspruchsvoraussetzungen spätestens am 31. Dezember 2003 erfüllt, für den gelten §§ 261c und 284c in der
+  Fassung dieses Tages weiter, sofern günstiger.
+
 ## Annahmen und Lesarten
 
 * Die Wartezeit nach § 236 (samt den bergmännischen Monaten) und ‚männlich‘ sind Eingaben.
@@ -52,23 +64,26 @@ VwGH und VfGH nicht abgefragt.
 
 **Art:** Novelle
 
-**Wortlaut:** § 284c ersetzt in § 261c den Prozentsatz 91,76; die geltende Fassung von § 261c Abs 1 nennt 94,28 (die frühere Fassung
-`NOR40049423` nannte 91,76, siehe `ASVG.Witwenpension258`).
+**Wortlaut:** § 284c ersetzt in § 261c den Prozentsatz 91,76; die geltende Fassung von § 261c Abs 1 nennt 94,28. Die Fassung
+`NOR40049423` (Stichtage 2004 bis 2023) nannte 91,76, dort ist die Ersetzung eindeutig. Für Altfälle hält § 607 Abs 7 die Fassung vom
+31. Dezember 2003 aufrecht.
 
 **Rechtsprechung:** Keine Rechtssätze zu § 284c gefunden (OGH, Rechtssätze, 29. Dezember 2026); Volltextsuche nicht durchgeführt.
 
-**Modell:** `aufschubDeckel` rechnet beide Lesarten (die Ersetzung geht leer aus, oder 99,79 tritt an die Stelle der Obergrenze) und antwortet
-nur, wenn sie zum gleichen Ergebnis führen.
+**Modell:** `aufschubDeckel` setzt für Stichtage 2004 bis 2023 die Obergrenze 99,79 an. Ab 2024 rechnet es beide Lesarten (die Ersetzung geht
+leer aus, oder 99,79 tritt an die Stelle der Obergrenze) und antwortet nur, wenn sie zum gleichen Ergebnis führen. Vor 2004 und in Altfällen
+nach § 607 Abs 7 gibt es `none`.
 
 ## Befunde
 
-* **§ 284c läuft ins Leere** (`asvg_knappschaft_aufschub_lesarten`): Bei einer Knappschaftsalterspension mit Aufschub hängt das Ergebnis von
+* **§ 284c läuft seit 2024 ins Leere** (`asvg_knappschaft_aufschub_lesarten`): Bei einer Knappschaftsalterspension mit Aufschub hängt das Ergebnis von
   der Lesart ab, sobald die erhöhte Leistung über 94,28 vH der Bemessungsgrundlage liegt.
 
 ## Mutationstest
 
 `tools/mutiere.py` (29. Dezember 2026): Ein Mutant in `medizinischeRehabilitation` (zwei Bewertungen vertauscht) überlebt und ist
-gleichwertig, weil beide nur gemeinsam mit ‚und‘ wirken.
+gleichwertig, weil beide nur gemeinsam mit ‚und‘ wirken. Ebenfalls gleichwertig: die Grenze ‚vor 2004‘ in `punkteJeJahr` (2004 ist ein
+eigener Fall davor) und die vertauschten Faktoren in `steigerungspunkte` (Produkt).
 
 ## Nicht modelliert
 
@@ -80,8 +95,6 @@ gleichwertig, weil beide nur gemeinsam mit ‚und‘ wirken.
 * @nicht-modelliert 10008147/p280b/t1/satz3: Verweis auf § 223 Abs 2 (Stichtag); Eingabe.
 * @nicht-modelliert 10008147/p282/t1: Verweisung auf die §§ 257 bis 260; deren Funktionen (`ASVG.Witwenpension258`,
   `ASVG.Kindeseigenschaft`) unterscheiden nicht nach dem Zweig, eine eigene Rechtsfolge entsteht nicht.
-* Die Aufteilung des Bergmannstreuegeldes unter mehrere Angehörige ‚im Verhältnis der Höhe ihrer Pension‘ ist nur als Verhältnisrechnung
-  gezeigt.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -173,13 +186,38 @@ theorem asvg_dienstunfaehig_beide :
     dienstunfaehig nein nein = ja ∧ dienstunfaehig ja nein = nein ∧ dienstunfaehig nein ja = nein ∧
     dienstunfaehig offen nein = offen ∧ dienstunfaehig offen ja = nein := by decide
 
-/-- § 277 Abs 1: Knappschaftspension bei Dienstunfähigkeit von voraussichtlich sechs Monaten und erfüllter Wartezeit.
+/-- § 277 Abs 1 und 2: Knappschaftspension bei Dienstunfähigkeit von voraussichtlich sechs Monaten und erfüllter Wartezeit; nicht mehr nach
+    Anfall einer Alters- oder (GSVG, BSVG) Erwerbsunfähigkeitspension (§ 254 Abs 3, `fruehereEigenpension`; der Knappschaftssold zählt nicht).
     @key 10008147/p277/abs1/satz1
     @key 10008147/p277/abs1/z1
     @key 10008147/p277/abs1/z2
     @key 10008147/p277/abs2 -/
-def knappschaftspensionAnspruch (dienstunfaehig : Wertung) (voraussichtlicheMonate : Nat) (wartezeit : Wertung) : Wertung :=
-  und dienstunfaehig (und (ofBool (decide (6 ≤ voraussichtlicheMonate))) wartezeit)
+def knappschaftspensionAnspruch (dienstunfaehig : Wertung) (voraussichtlicheMonate : Nat) (wartezeit : Wertung)
+    (fruehereEigenpension : Bool) : Wertung :=
+  und (ofBool (!fruehereEigenpension)) (und dienstunfaehig (und (ofBool (decide (6 ≤ voraussichtlicheMonate))) wartezeit))
+
+/-- Dauer des Pensionsanspruchs nach § 256 aF. -/
+inductive Dauer where
+  | laengstens24Monate
+  | unbefristet
+  | offen
+  deriving DecidableEq, Repr
+
+/-- § 277 Abs 2 mit § 256 Abs 1 und 2 aF: längstens 24 Monate, ohne Befristung bei anzunehmender dauernder Dienstunfähigkeit.
+    @key 10008147/p277/abs2 -/
+def pensionDauer : Wertung → Dauer
+  | ja => .unbefristet
+  | nein => .laengstens24Monate
+  | Wertung.offen => .offen
+
+/-- § 256 Abs 1 Satz 2 aF: weitere Zuerkennung für längstens 24 Monate, wenn die Dienstunfähigkeit weiterbesteht und der Antrag innerhalb von
+    drei Monaten nach dem Wegfall gestellt wird (`antragFristgerecht`). -/
+def weiterzuerkennung (weiterDienstunfaehig : Wertung) (antragFristgerecht : Bool) : Wertung :=
+  und weiterDienstunfaehig (ofBool antragFristgerecht)
+
+theorem asvg_knappschaftspension_dauer :
+    pensionDauer ja = .unbefristet ∧ pensionDauer nein = .laengstens24Monate ∧ pensionDauer offen = .offen ∧
+    weiterzuerkennung ja true = ja ∧ weiterzuerkennung ja false = nein ∧ weiterzuerkennung nein true = nein := by decide
 
 /-- § 277 Abs 3: ruht neben Knappschaftsvoll-, Invaliditäts-, Berufsunfähigkeits- oder Erwerbsunfähigkeitspension, fällt mit der
     Alterspension weg.
@@ -189,8 +227,9 @@ def pensionStand (andereGeminderteArbeitsfaehigkeit alterspension : Bool) : Sold
   soldStand andereGeminderteArbeitsfaehigkeit alterspension
 
 theorem asvg_knappschaftspension :
-    knappschaftspensionAnspruch ja 6 ja = ja ∧ knappschaftspensionAnspruch ja 5 ja = nein ∧
-    knappschaftspensionAnspruch ja 6 nein = nein ∧ knappschaftspensionAnspruch offen 6 ja = offen ∧
+    knappschaftspensionAnspruch ja 6 ja false = ja ∧ knappschaftspensionAnspruch ja 5 ja false = nein ∧
+    knappschaftspensionAnspruch ja 6 nein false = nein ∧ knappschaftspensionAnspruch offen 6 ja false = offen ∧
+    knappschaftspensionAnspruch ja 6 ja true = nein ∧
     pensionStand true false = .ruht ∧ pensionStand false true = .weggefallen ∧ pensionStand false false = .laeuft := by decide
 
 /-! ## §§ 279 bis 280b: Knappschaftsvollpension -/
@@ -199,7 +238,7 @@ theorem asvg_knappschaftspension :
     @key 10008147/p280/t1 -/
 def invalid (stichtag : Datum) (f : Invaliditaet255.Fall) : Wertung := Invaliditaet255.invalid stichtag f
 
-/-- § 279 Abs 1 und 3 (mit § 254 Abs 3): Anspruch auf Knappschaftsvollpension; die fünfte Voraussetzung ist hier nur die
+/-- § 279 Abs 1 und 3 (mit § 254 Abs 3): Anspruch auf Knappschaftsvollpension; die Voraussetzung der Z 4 ist hier nur die
     Knappschaftsalterspension.
     @key 10008147/p279/abs1/satz1
     @key 10008147/p279/abs1/z1
@@ -263,12 +302,15 @@ inductive Angehoeriger where
   | geschwister
   deriving DecidableEq, Repr
 
-/-- § 281 Abs 2 Satz 1 und 2: Zuerst die Angehörigen mit Anspruch auf Hinterbliebenenpension, sonst nach der Reihenfolge, wenn der
+/-- § 281 Abs 2 Satz 1 und 2: Wenn beim Tod die Voraussetzungen nach Abs 1 außer dem Anfall gegeben sind (`volleJahre`,
+    `soldBezogenOderBeziehbar`): zuerst die Angehörigen mit Anspruch auf Hinterbliebenenpension, sonst nach der Reihenfolge, wenn der
     Verstorbene ihren Unterhalt vorwiegend bestritten hat (diese Voraussetzung steckt in den Eingaben).
     @key 10008147/p281/abs2/satz1
     @key 10008147/p281/abs2/satz2 -/
-def zustehtAn (hinterbliebenenberechtigte ehegatte kinder eltern geschwister : Bool) : Option Angehoeriger :=
-  if hinterbliebenenberechtigte then some .hinterbliebenenpensionsberechtigte
+def zustehtAn (volleJahre : Nat) (soldBezogenOderBeziehbar hinterbliebenenberechtigte ehegatte kinder eltern geschwister : Bool) :
+    Option Angehoeriger :=
+  if !treuegeldAnspruch true volleJahre soldBezogenOderBeziehbar then none
+  else if hinterbliebenenberechtigte then some .hinterbliebenenpensionsberechtigte
   else if ehegatte then some .ehegatteOderPartner else if kinder then some .uebrigeKinder
   else if eltern then some .eltern else if geschwister then some .geschwister else none
 
@@ -276,9 +318,27 @@ theorem asvg_treuegeld_anspruch :
     treuegeldAnspruch true 1 true = true ∧ treuegeldAnspruch true 0 true = false ∧ treuegeldAnspruch false 5 true = false ∧
     treuegeldAnspruch true 5 false = false ∧ nichtUnterbrochen false 3 true false = ja ∧ nichtUnterbrochen false 4 true false = offen ∧
     nichtUnterbrochen true 0 true true = offen ∧ nichtUnterbrochen false 12 false true = ja ∧
-    zustehtAn true true true true true = some .hinterbliebenenpensionsberechtigte ∧ zustehtAn false true true true true = some .ehegatteOderPartner ∧
-    zustehtAn false false true true true = some .uebrigeKinder ∧ zustehtAn false false false true true = some .eltern ∧
-    zustehtAn false false false false true = some .geschwister ∧ zustehtAn false false false false false = none := by decide
+    zustehtAn 1 true true true true true true = some .hinterbliebenenpensionsberechtigte ∧
+    zustehtAn 1 true false true true true true = some .ehegatteOderPartner ∧
+    zustehtAn 1 true false false true true true = some .uebrigeKinder ∧ zustehtAn 1 true false false false true true = some .eltern ∧
+    zustehtAn 1 true false false false false true = some .geschwister ∧ zustehtAn 1 true false false false false false = none ∧
+    zustehtAn 0 true true true true true true = none ∧ zustehtAn 1 false true true true true true = none := by decide
+
+/-- § 281 Abs 2 Satz 1: Teilung unter die Hinterbliebenenpensionsberechtigten im Verhältnis der Höhe ihrer Pension (Cent); `summe`: Summe
+    aller ihrer Pensionen, `eigene`: die eine Pension. Unmögliche Eingaben `none`.
+    @key 10008147/p281/abs2/satz1 -/
+def anteilNachPension (treuegeld eigene summe : Nat) : Option Rat :=
+  if summe = 0 ∨ summe < eigene then none else some ((treuegeld : Rat) * eigene / summe)
+
+/-- § 281 Abs 2 Satz 2: mehrere Angehörige derselben Stufe zu gleichen Teilen.
+    @key 10008147/p281/abs2/satz2 -/
+def anteilGleich (treuegeld berechtigte : Nat) : Option Rat :=
+  if berechtigte = 0 then none else some ((treuegeld : Rat) / berechtigte)
+
+theorem asvg_treuegeld_teilung :
+    anteilNachPension 90000 100000 150000 = some 60000 ∧ anteilNachPension 90000 50000 150000 = some 30000 ∧
+    anteilNachPension 90000 150000 150000 = some 90000 ∧ anteilNachPension 90000 150001 150000 = none ∧
+    anteilNachPension 90000 0 0 = none ∧ anteilGleich 90000 3 = some 30000 ∧ anteilGleich 90000 0 = none := by decide +kernel
 
 /-- Beträge je volles Jahr in Cent (§ 288 Abs 1) nach dem Kalenderjahr; Grundbetrag 1 204,70 €.
     @key 10008147/p288/abs1/satz2
@@ -360,6 +420,27 @@ theorem asvg_knappschaft_zuschlag :
     leistungszuschlagZehntel 120 0 = 30 ∧ leistungszuschlagZehntel 131 0 = 30 ∧ leistungszuschlagZehntel 132 0 = 33 ∧
     leistungszuschlagZehntel 132 12 = 30 := by decide
 
+/-- § 284 Z 3 mit § 607 Abs 17: Steigerungspunkte je zwölf Monate in Tausendstel nach dem Stichtagsjahr: 1,955 statt 1,78, für 2004 bis
+    2008 die Werte des § 607 Abs 17; vor 2004 `none`.
+    @key 10008147/p284/z3 -/
+def punkteJeJahr : Nat → Option Nat
+  | 2004 => some 2135
+  | 2005 => some 2095
+  | 2006 => some 2055
+  | 2007 => some 2015
+  | 2008 => some 1975
+  | j => if j < 2004 then none else some 1955
+
+/-- § 284 Z 3 mit § 261 Abs 2: Steigerungspunkte für `monate` Versicherungsmonate (nur vor 1955 Geborene, § 1 Abs 3 APG). -/
+def steigerungspunkte (geburt : Datum) (jahr monate : Nat) : Option Nat :=
+  if Witwenpension258.altesAusmass geburt then (punkteJeJahr jahr).map (fun r => Witwenpension258.punkte r monate) else none
+
+theorem asvg_knappschaft_steigerungspunkte :
+    steigerungspunkte ⟨1950, 1, 1⟩ 2026 12 = some 1955 ∧ steigerungspunkte ⟨1954, 12, 31⟩ 2009 24 = some 3910 ∧
+    steigerungspunkte ⟨1955, 1, 1⟩ 2026 12 = none ∧ steigerungspunkte ⟨1950, 1, 1⟩ 2003 12 = none ∧
+    punkteJeJahr 2004 = some 2135 ∧ punkteJeJahr 2005 = some 2095 ∧ punkteJeJahr 2006 = some 2055 ∧ punkteJeJahr 2007 = some 2015 ∧
+    punkteJeJahr 2008 = some 1975 ∧ punkteJeJahr 2009 = some 1955 := by decide
+
 /-- § 284 Z 2 bis 4: Verminderung in Hundertstel Basispunkten (1 = 0,001 vH): 4,45 vH je zwölf Monate, Rest monatlich ein Zwölftel,
     höchstens 15,575 vH, bei der Knappschaftsvollpension 14,3 vH; nur für vor 1955 Geborene (§ 261).
     @key 10008147/p284/z2
@@ -387,32 +468,41 @@ def aufschubLesarten (leistungCent hoechsteBemessungsgrundlage erhoehungTausends
   (Witwenpension258.erhoehteLeistung leistungCent hoechsteBemessungsgrundlage erhoehungTausendstel,
     min (leistungCent * (100000 + erhoehungTausendstel)) (hoechsteBemessungsgrundlage * 99790))
 
-/-- § 284c: der Betrag nur, wenn beide Lesarten ihn gleich ergeben.
+/-- § 284c: für Stichtage 2004 bis 2023 (§ 261c nannte 91,76) die Obergrenze 99,79; ab 2024 der Betrag nur, wenn beide Lesarten ihn gleich
+    ergeben. `none` vor 2004 und bei Anspruchsvoraussetzungen bis 31. Dezember 2003 (`altfall607`, § 607 Abs 7: alte Fassung, wenn
+    günstiger; sie ist nicht gelesen).
     @key 10008147/p284c/t1 -/
-def aufschubDeckel (leistungCent hoechsteBemessungsgrundlage erhoehungTausendstel : Nat) : Option Nat :=
+def aufschubDeckel (stichtag : Datum) (altfall607 : Bool) (leistungCent hoechsteBemessungsgrundlage erhoehungTausendstel : Nat) :
+    Option Nat :=
   let l := aufschubLesarten leistungCent hoechsteBemessungsgrundlage erhoehungTausendstel
-  if l.1 = l.2 then some l.1 else none
+  if altfall607 || stichtag.lt ⟨2004, 1, 1⟩ then none
+  else if stichtag.lt ⟨2024, 1, 1⟩ then some l.2
+  else if l.1 = l.2 then some l.1 else none
 
 theorem asvg_knappschaft_aufschub_obergrenzen :
     aufschubLesarten 1000 1000 5100 = (94280000, 99790000) := by decide
 
 theorem asvg_knappschaft_aufschub_lesarten :
-    aufschubDeckel 1000 2000 5100 = some 105100000 ∧ aufschubDeckel 1000 1000 5100 = none ∧
-    aufschubDeckel 895 1000 5100 = some 94064500 ∧ aufschubDeckel 898 1000 5100 = none := by decide
+    aufschubDeckel ⟨2026, 1, 1⟩ false 1000 2000 5100 = some 105100000 ∧ aufschubDeckel ⟨2026, 1, 1⟩ false 1000 1000 5100 = none ∧
+    aufschubDeckel ⟨2024, 1, 1⟩ false 895 1000 5100 = some 94064500 ∧ aufschubDeckel ⟨2026, 1, 1⟩ false 898 1000 5100 = none := by decide
 
-/-- § 285 Abs 2 und 3: Steigerungspunkte der Knappschaftspension in Zehntel Punkten (ein Zehntel je Monat); bei Inanspruchnahme vor dem
-    50. Lebensjahr zählen die Monate bis zum Monatsersten danach mit, die Summe mit diesen höchstens 28.
+theorem asvg_knappschaft_aufschub_stichtag :
+    aufschubDeckel ⟨2023, 12, 31⟩ false 1000 1000 5100 = some 99790000 ∧ aufschubDeckel ⟨2004, 1, 1⟩ false 1000 1000 5100 = some 99790000 ∧
+    aufschubDeckel ⟨2024, 1, 1⟩ false 1000 1000 5100 = none ∧
+    aufschubDeckel ⟨2003, 12, 31⟩ false 1000 1000 5100 = none ∧ aufschubDeckel ⟨2023, 12, 31⟩ true 1000 1000 5100 = none := by decide
+
+/-- § 285 Abs 2 bis 4: Steigerungspunkte der Knappschaftspension in Zehntel Punkten (ein Zehntel je Monat); bei Inanspruchnahme vor dem
+    50. Lebensjahr zählen die Monate bis zum Monatsersten danach mit, die Summe höchstens 28 (Abs 3). Versicherungsmonate zählen höchstens
+    280 (Abs 4, `bemessungsMonate`).
     @key 10008147/p285/abs1
     @key 10008147/p285/abs2
     @key 10008147/p285/abs3/satz1
     @key 10008147/p285/abs3/satz2 -/
-def pensionspunkte (versicherungsmonate monateBisFuenfzig : Nat) : Nat :=
-  if monateBisFuenfzig = 0 then versicherungsmonate
-  else max versicherungsmonate (min 280 (versicherungsmonate + monateBisFuenfzig))
+def pensionspunkte (versicherungsmonate monateBisFuenfzig : Nat) : Nat := min 280 (versicherungsmonate + monateBisFuenfzig)
 
 theorem asvg_knappschaft_punkte :
     pensionspunkte 200 0 = 200 ∧ pensionspunkte 200 1 = 201 ∧ pensionspunkte 200 60 = 260 ∧ pensionspunkte 200 80 = 280 ∧ pensionspunkte 200 100 = 280 ∧
-    pensionspunkte 300 0 = 300 ∧ pensionspunkte 300 10 = 300 := by decide
+    pensionspunkte 280 0 = 280 ∧ pensionspunkte 300 0 = 280 ∧ pensionspunkte 300 10 = 280 := by decide
 
 /-- § 285 Abs 4: Für den Steigerungsbetrag zählen nur knappschaftliche Monate und Beitragsmonate der Angestelltenversicherung nach § 235
     Abs 2, höchstens 280.

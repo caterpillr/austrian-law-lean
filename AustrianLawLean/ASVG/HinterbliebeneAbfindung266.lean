@@ -5,7 +5,9 @@ import AustrianLawLean.ASVG.Witwenpensionsausmass264
 # Waisenpension, Abfertigung und Abfindung (§§ 265, 266 und 269 ASVG)
 
 Fassung: RIS, geltende Fassung vom 29. Dezember 2026, CC BY 4.0, ASVG (Gesetzesnummer `10008147`): § 265 (`NOR40110546`), § 266
-(`NOR12093783`), § 269 (`NOR40114494`).
+(`NOR12093783`), § 269 (`NOR40114494`); APG (Gesetzesnummer `20003831`): § 7 (`NOR40270639`).
+
+Zum Geltungsbereich zitiert: APG § 1 (`NOR40247726`).
 
 Zitate:
 * **§ 265 Abs 1 ASVG:** „gebührt eine Abfertigung in der Höhe des 35fachen der Witwen(Witwer-)pension, auf die sie (er) im Zeitpunkt der
@@ -23,6 +25,11 @@ Zitate:
 * **§ 269 Abs 2 ASVG:** „Die Abfindung beträgt im Falle des Abs. 1 Z. 1 das Sechsfache der Bemessungsgrundlage (§ 238), wenn aber weniger
   als sechs Versicherungsmonate vorliegen, die Summe der Monatsbeitragsgrundlagen (§ 242 Abs. 1) in diesen Versicherungsmonaten.“ „Im Falle
   des Abs. 1 Z. 2 beträgt die Abfindung das Dreifache der Bemessungsgrundlage (§ 238).“
+
+* **§ 7 Z 4 APG** (`NOR40270639`, Gesetzesnummer `20003831`): „die Abfindung anstelle des Sechsfachen der Bemessungsgrundlage sechs
+  Vierzehntel und anstelle des Dreifachen der Bemessungsgrundlage drei Vierzehntel jener Bemessungsgrundlage, die bei einem Arbeitsunfall zum
+  Stichtag (§ 223 Abs. 2 ASVG) gegolten hätte, beträgt.“
+* **§ 1 Abs 3 APG** (`NOR40247726`): Auf vor dem 1. Jänner 1955 Geborene ist das APG nicht anzuwenden, ausgenommen unter anderem § 7 Z 3.
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
@@ -47,6 +54,10 @@ nicht abgefragt.
 
 ## Annahmen und Lesarten
 
+* **§ 7 APG:** Bei ab 1955 Geborenen (Geburtsdatum der verstorbenen Person) ist die Abfindung sechs bzw. drei Vierzehntel der
+  Bemessungsgrundlage der Unfallversicherung (Jahresbetrag, Eingabe); den Fall unter sechs Versicherungsmonaten ändert Z 4 dem Wortlaut nach
+  nicht. Für die Waisenpension gelten Z 1 bis 3a wie bei `ASVG.Witwenpensionsausmass264`: `pension` ist bei ab 1955 Geborenen ohne
+  Pensionsanspruch nach §§ 5 und 6 APG zu berechnen, bei Z 2, 3 und 3a ist das Ergebnis `none`.
 * Beträge in Cent; rationale Ergebnisse, eine Rundung regelt der Text nicht.
 * Zur mit dem Hundertsatz 60 ermittelten Pension nach § 264 Abs 1 gehören die 60 vH des besonderen Steigerungsbetrages, weil Abs 1 sie
   zuschlägt. § 264 Abs 2 bis 6a werden nicht angewendet (der Satz ist fest 60).
@@ -61,6 +72,8 @@ auf den Ehegatten bezieht.
 
 ## Befunde
 
+* **Abfindung ab Jahrgang 1955** (`asvg_abfindung_hoehe`): Nach § 7 Z 4 APG sind es sechs bzw. drei Vierzehntel der
+  Unfall-Bemessungsgrundlage.
 * **Waisenpension aus der 60er-Witwenpension** (`asvg_waisenpension_hoehe`): Ein einfach verwaistes Kind bekommt 24 vH, ein doppelt
   verwaistes 36 vH der Pension, ohne besonderen Steigerungsbetrag.
 * **Unter sechs Versicherungsmonaten zählen die Beitragsgrundlagen** (`asvg_abfindung_hoehe`).
@@ -93,20 +106,33 @@ inductive Verwaisung where
   | doppelt
   deriving DecidableEq, Repr
 
-/-- Doppelt verwaist ist, wessen Mutter tot ist und dessen Vater tot oder nicht festgestellt ist (RS0084462); sonst einfach. -/
-def verwaisung (mutterTot vaterTot vaterFestgestellt : Bool) : Verwaisung :=
-  if mutterTot && (vaterTot || !vaterFestgestellt) then .doppelt else .einfach
+/-- Doppelt verwaist ist, wessen Mutter tot ist und dessen Vater tot oder nicht festgestellt ist (RS0084462); einfach, wenn ein Elternteil
+    tot ist; ohne toten Elternteil `none`. -/
+def verwaisung (mutterTot vaterTot vaterFestgestellt : Bool) : Option Verwaisung :=
+  if mutterTot && (vaterTot || !vaterFestgestellt) then some .doppelt
+  else if mutterTot || (vaterTot && vaterFestgestellt) then some .einfach
+  else none
 
-/-- § 266: Waisenpension je Monat in Cent. `pension`: Bemessungspension nach § 264 Abs 1 ohne besonderen Steigerungsbetrag.
+/-- § 266: Waisenpension je Monat in Cent. `pension`: Bemessungspension nach § 264 Abs 1 ohne besonderen Steigerungsbetrag (bei ab 1955
+    Geborenen ohne Pensionsanspruch nach §§ 5 und 6 APG). `geburt`: der verstorbenen Person. `none` bei einer Abwandlung nach § 7 Z 2 bis 3a
+    APG.
     @key 10008147/p266/t1 -/
-def waisenpension (pension besonderer : Rat) : Verwaisung → Rat
-  | .einfach => 40 / 100 * (pension * 60 / 100 + besonderer * 60 / 100)
-  | .doppelt => 60 / 100 * (pension * 60 / 100 + besonderer * 60 / 100)
+def waisenpension (geburt : Datum) (lage : Witwenpensionsausmass264.ApgLage) (pension besonderer : Rat) (v : Verwaisung) : Option Rat :=
+  if Witwenpensionsausmass264.apgOffen geburt lage then none
+  else some ((match v with | .einfach => 40 / 100 | .doppelt => 60 / 100) * (pension * 60 / 100 + besonderer * 60 / 100))
 
 theorem asvg_waisenpension_hoehe :
-    waisenpension 200000 0 .einfach = 48000 ∧ waisenpension 200000 0 .doppelt = 72000 ∧ waisenpension 200000 10000 .einfach = 50400 ∧ waisenpension 200000 10000 .doppelt = 75600 ∧
-    verwaisung true false false = .doppelt ∧ verwaisung true false true = .einfach ∧ verwaisung true true true = .doppelt ∧
-    verwaisung false true true = .einfach := by decide +kernel
+    waisenpension ⟨1960, 1, 1⟩ .ohneBesonderheit 200000 0 .einfach = some 48000 ∧
+    waisenpension ⟨1960, 1, 1⟩ .ohneBesonderheit 200000 0 .doppelt = some 72000 ∧
+    waisenpension ⟨1960, 1, 1⟩ .ohneBesonderheit 200000 10000 .einfach = some 50400 ∧
+    waisenpension ⟨1960, 1, 1⟩ .ohneBesonderheit 200000 10000 .doppelt = some 75600 ∧
+    waisenpension ⟨1955, 1, 1⟩ .weitereMonateNachInvaliditaetspension 200000 0 .einfach = none ∧
+    waisenpension ⟨1954, 12, 31⟩ .weitereMonateNachInvaliditaetspension 200000 0 .einfach = some 48000 := by decide +kernel
+
+theorem asvg_verwaisung :
+    verwaisung true false false = some .doppelt ∧ verwaisung true false true = some .einfach ∧
+    verwaisung true true true = some .doppelt ∧ verwaisung false true true = some .einfach ∧
+    verwaisung false false false = none ∧ verwaisung false false true = none ∧ verwaisung false true false = none := by decide
 
 /-- Anspruch dem Grunde nach (§ 260): wie in `Kindeseigenschaft.waisenpension`; bis 18 ohne Antrag, danach mit Grund und Antrag. -/
 def anspruchWaise (k : Kindeseigenschaft.Kind) (enkel antrag : Bool) (freiwilligendienst : Wertung) : Wertung :=
@@ -243,19 +269,29 @@ theorem asvg_abfindung_reihenfolge :
     reihenfolge false false true true = some .vater ∧ reihenfolge false false false true = some .geschwister ∧
     reihenfolge false false false false = none := by decide
 
-/-- § 269 Abs 2 und § 291 (Knappschaft: § 269 entsprechend): Höhe in Cent. `bemessungsgrundlage`: nach § 238; `summeGrundlagen`: Summe
-    der Monatsbeitragsgrundlagen (§ 242 Abs 1) in den vorhandenen Versicherungsmonaten.
+/-- § 269 Abs 2 und § 291 (Knappschaft: § 269 entsprechend) mit § 7 Z 4 APG: Höhe in Cent. `geburt`: der verstorbenen Person;
+    `bemessungsgrundlage`: nach § 238 (für vor 1955 Geborene); `unfallGrundlage`: Jahresbemessungsgrundlage, die bei einem Arbeitsunfall zum
+    Stichtag gegolten hätte (ab 1955 Geborene); `summeGrundlagen`: Summe der Monatsbeitragsgrundlagen (§ 242 Abs 1) in den vorhandenen
+    Versicherungsmonaten.
     @key 10008147/p269/abs2/satz1
     @key 10008147/p269/abs2/satz2
+    @key 20003831/p7/z4
     @key 10008147/p291/t1 -/
-def abfindungHoehe (f : Fall) (bemessungsgrundlage versicherungsmonate summeGrundlagen : Nat) : Nat :=
+def abfindungHoehe (geburt : Datum) (f : Fall) (bemessungsgrundlage unfallGrundlage versicherungsmonate summeGrundlagen : Nat) : Rat :=
+  let vielfaches (n : Nat) : Rat :=
+    if Witwenpension258.altesAusmass geburt then ((n * bemessungsgrundlage : Nat) : Rat) else ((n * unfallGrundlage : Nat) : Rat) / 14
   match f with
-  | .ohneWartezeit => if versicherungsmonate < 6 then summeGrundlagen else 6 * bemessungsgrundlage
-  | .ohneHinterbliebene => 3 * bemessungsgrundlage
+  | .ohneWartezeit => if versicherungsmonate < 6 then summeGrundlagen else vielfaches 6
+  | .ohneHinterbliebene => vielfaches 3
 
 theorem asvg_abfindung_hoehe :
-    abfindungHoehe .ohneWartezeit 200000 6 999 = 1200000 ∧ abfindungHoehe .ohneWartezeit 200000 5 999000 = 999000 ∧
-    abfindungHoehe .ohneHinterbliebene 200000 5 999000 = 600000 := by decide
+    abfindungHoehe ⟨1954, 12, 31⟩ .ohneWartezeit 200000 2800000 6 999 = 1200000 ∧
+    abfindungHoehe ⟨1955, 1, 1⟩ .ohneWartezeit 200000 2800000 6 999 = 1200000 ∧
+    abfindungHoehe ⟨1955, 1, 1⟩ .ohneWartezeit 200000 1400000 6 999 = 600000 ∧
+    abfindungHoehe ⟨1954, 12, 31⟩ .ohneWartezeit 200000 1400000 6 999 = 1200000 ∧
+    abfindungHoehe ⟨1960, 1, 1⟩ .ohneWartezeit 200000 1400000 5 999000 = 999000 ∧
+    abfindungHoehe ⟨1954, 1, 1⟩ .ohneHinterbliebene 200000 1400000 5 999000 = 600000 ∧
+    abfindungHoehe ⟨1960, 1, 1⟩ .ohneHinterbliebene 200000 1400000 5 999000 = 300000 := by decide +kernel
 
 /-- § 269 Abs 1 Z 1 und 2 Satz 3: gleiche Teile; `teilende`: wie viele Berechtigte teilen (Ehegatte bzw. Partner und Kinder, oder Kinder
     bzw. Geschwister). Ohne Berechtigte `none`.
@@ -264,12 +300,13 @@ def anteil (gesamt teilende : Nat) : Option Rat := if teilende = 0 then none els
 
 theorem asvg_abfindung_teile : anteil 1200000 3 = some 400000 ∧ anteil 1200000 0 = none := by decide +kernel
 
-/-- § 269 Abs 3: Kein Anspruch der Witwe oder des Partners, wenn eine frühere Witwenpension nach § 265 Abs 2 (auch iVm § 259) wieder
-    auflebt.
+/-- § 269 Abs 1 Z 1 und Abs 3: Ehegatte oder Partner nur im Fall der Z 1 (Z 2 nennt sie nicht); kein Anspruch, wenn eine frühere
+    Witwenpension nach § 265 Abs 2 (auch iVm § 259) wieder auflebt.
     @key 10008147/p269/abs3 -/
-def ehegatteBerechtigt (f : Option Fall) (fruehererAnspruchLebtWiederAuf : Bool) : Bool := f.isSome && !fruehererAnspruchLebtWiederAuf
+def ehegatteBerechtigt (f : Option Fall) (fruehererAnspruchLebtWiederAuf : Bool) : Bool :=
+  f == some .ohneWartezeit && !fruehererAnspruchLebtWiederAuf
 
 theorem asvg_abfindung_frueherer_anspruch : ehegatteBerechtigt (some .ohneWartezeit) true = false ∧ ehegatteBerechtigt (some .ohneWartezeit) false = true ∧
-    ehegatteBerechtigt none false = false := by decide
+    ehegatteBerechtigt (some .ohneHinterbliebene) false = false ∧ ehegatteBerechtigt none false = false := by decide
 
 end AustrianLawLean.ASVG.HinterbliebeneAbfindung266

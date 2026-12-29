@@ -4072,7 +4072,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-29",
       "dateien": [
-        "AustrianLawLean/ASVG/Invaliditaetspension254.lean"
+        "AustrianLawLean/ASVG/Invaliditaetspension254.lean",
+        "AustrianLawLean/ASVG/Knappschaft275.lean"
       ]
     },
     {
@@ -4652,7 +4653,11 @@
       "hash_stand": "2026-12-29",
       "dateien": [
         "AustrianLawLean/ASVG/Knappschaft275.lean"
-      ]
+      ],
+      "historisch": [
+        "NOR12093769"
+      ],
+      "notiz": "§ 256 in der Fassung vom 31.12.2013 (NOR12093769) für den Verweis in § 277 Abs 2 zitiert."
     },
     {
       "kurz": "ASVG",
@@ -4817,6 +4822,19 @@
       "nummer": "289",
       "dokumentnummer": "NOR40043203",
       "hash": "sha256:ed87ad8c5dd2832a8c3fcca590d293e8b96c7bcaf68b940f4db77a55ee70d9bf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Knappschaft275.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "607",
+      "dokumentnummer": "NOR40196120",
+      "hash": "sha256:0fc1eabe453c555fac1cce8581dd8d654bedaf49fdfcf4751e7d5489144b206b",
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-29",
       "dateien": [
