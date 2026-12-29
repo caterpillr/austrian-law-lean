@@ -1,4 +1,5 @@
 import AustrianLawLean.ZPO.Berufungsverhandlung479
+import AustrianLawLean.ZPO.AntiSlapp
 import AustrianLawLean.Grundlagen.GerichtsfristFruehjahr2020
 
 /-!
@@ -6,7 +7,7 @@ import AustrianLawLean.Grundlagen.GerichtsfristFruehjahr2020
 
 Das Modul erfasst die Klagsrücknahme und die abweichenden Vorschriften in Ehesachen (§ 483a), die Zurücknahme der Berufung mit Form, Wirkung, Kostenersatz und der vierwöchigen Notfrist für den Kostenantrag (§ 484), die Aussetzung bei beantragter Ergänzung des Urteils (§ 485), den Ablauf und den Vortrag in der mündlichen Berufungsverhandlung (§ 486), die Beweisaufnahme im Berufungsverfahren (§ 488) und die eidliche Vernehmung einer Partei (§ 489). Die Notfrist rechnet über `Bevollmaechtigte34.tagesfristEnde` (§ 125 Abs 1, § 126 Abs 2). Wo der Text schweigt, steht ‚nicht geregelt‘ (kein Umkehrschluss); wo er Wertungen braucht, sind sie Eingaben ohne Voreinstellung. Bei Sperren (‚nur dann, wenn‘) bedeutet `besteht`, dass die Sperre greift, und `ausgeschlossen`, dass sie nicht greift; das steht bei jeder Definition.
 
-Fassung: RIS, geltende Fassung vom 18. Dezember 2026, CC BY 4.0, ZPO (Gesetzesnummer `10001699`): § 483a (`NOR40057888`), § 484 (`NOR12020627`), § 485 (`NOR12020628`), § 486 (`NOR12020629`), § 488 (`NOR12020631`), § 489 (`NOR12020632`).
+Fassung: RIS, geltende Fassung vom 29. Dezember 2026, CC BY 4.0, ZPO (Gesetzesnummer `10001699`): § 483a (`NOR40057888`), § 484 (`NOR12020627`), § 485 (`NOR12020628`), § 486 (`NOR12020629`), § 488 (`NOR12020631`), § 489 (`NOR12020632`).
 
 Zitate:
 * **§ 483a ZPO:**
@@ -90,6 +91,16 @@ Abgefragt am 18. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 483a (8 T
 * § 489, OGH **RS0042256** (`ECLI:AT:OGH0002:1925:RS0042256`, 2Ob470/25; 1925-06-23): »Bei Bedenken gegen die Beweiswürdigung des Prozeßgerichtes ist das Berufungsgericht verpflichtet, die Beweisaufnahme durch Parteienvernehmung, und zwar auch dann zu wiederholen, wenn das Prozeßgericht eine der Parteien unter Eid vernommen hat; nur darf das Berufungsgericht nicht die Partei unter Eid vernehmen.« Einordnung: Das Berufungsgericht muss bei Bedenken die Parteienvernehmung wiederholen, darf die Partei aber nicht unter Eid vernehmen; modelliert in `parteienvernehmungWiederholen` und `eidlicheVernehmungNachRechtssatz`. Der Rechtssatz stammt aus einer Entscheidung von 1925 (2Ob470/25); ob er heute noch gilt, ist die Eingabe `rechtssatzGiltNoch` (ohne Voreinstellung); siehe Spannungen.
 
 ## Spannungen
+
+### § 485: Verweis auf § 423 nach der Umnummerierung
+
+**Art:** Novelle
+
+**Wortlaut:** § 485 (`NOR12020628`): „Die Verhandlung über die Berufung gegen ein Urtheil, dessen Ergänzung gemäß §.“ … „423 beantragt wurde“. BGBl. I Nr. 110/2026 Art 2 Z 11b ordnet an, „§ 423“ durch „§ 420“ zu ersetzen; nach der RIS-Anmerkung konnte die Anordnung nicht durchgeführt werden, weil der Text „§. 423“ schreibt. § 423 regelt seit 24. Dezember 2026 die Geldstrafe.
+
+**Rechtsprechung:** Keine gefunden.
+
+**Modell:** `aussetzungNachASRUN` je Lesart: nach dem Wortlaut verweist § 485 auf eine Ergänzung, die es nach § 423 nicht gibt (nicht geregelt), nach dem Zweck der Novelle auf die Ergänzung nach § 420 (`lesarten485_weichen_ab`). Das Modell entscheidet nicht.
 
 ### Klagsrücknahme in Ehesachen nach Schluss der Verhandlung: Verzicht neben Zustimmung?
 **Art:** Ergänzung
@@ -401,11 +412,30 @@ def kostenantragRechtzeitig (k : Fristkalender) (verhandlungAbgehalten antragInV
 
 /-! ## Aussetzung bei Ergänzung des Urteils (§ 485) -/
 
-/-- **§ 485 Satz 1 und 2 (Aussetzung):** Die Verhandlung über die Berufung gegen ein Urteil, dessen Ergänzung nach § 423 beantragt wurde, kann auf Antrag ausgesetzt werden (Befugnis): `besteht`, wenn beides zutrifft, sonst ‚nicht geregelt‘.
+/-- Die Lesart zum Verweis des § 485 seit der Umnummerierung. -/
+inductive Lesart485 where
+  /-- Der Wortlaut „§. 423“ bleibt. -/
+  | wortlaut
+  /-- Der Zweck der Novelle: § 420. -/
+  | novellenzweck
+  deriving DecidableEq, Repr
+
+/-- **§ 485 Satz 1 und 2 (Aussetzung):** Die Verhandlung über die Berufung gegen ein Urteil, dessen Ergänzung nach § 420 (bis 23. Dezember 2026 § 423) beantragt wurde, kann auf Antrag ausgesetzt werden (Befugnis): `besteht`, wenn beides zutrifft, sonst ‚nicht geregelt‘.
     * @key p485/t1/satz1
     * @key p485/t1/satz2 -/
 def aussetzungBefugt (ergaenzungNach423Beantragt antragAufAussetzung : Bool) : Ausgang :=
   if ergaenzungNach423Beantragt && antragAufAussetzung then .besteht else .nichtGeregelt
+
+/-- **§ 485 nach dem 23. Dezember 2026:** Gilt die Aussetzung für die Ergänzung nach § 420? Bis dahin wie bisher; danach nach dem Wortlaut (Verweis auf § 423, der keine Ergänzung mehr regelt) `nichtGeregelt`, nach dem Zweck der Novelle wie `aussetzungBefugt`.
+    * @key p485/t1/satz2 -/
+def aussetzungNachASRUN (l : Lesart485) (tag : AustrianLawLean.AVG.Fristen.Tag) (ergaenzungBeantragt antragAufAussetzung : Bool) : Ausgang :=
+  if AustrianLawLean.ZPO.AntiSlapp.inKraftASRUN tag && l == .wortlaut then .nichtGeregelt
+  else aussetzungBefugt ergaenzungBeantragt antragAufAussetzung
+
+theorem lesarten485_weichen_ab :
+    aussetzungNachASRUN .wortlaut (AustrianLawLean.AVG.Fristen.tagNr 2026 12 24) true true = .nichtGeregelt ∧
+    aussetzungNachASRUN .novellenzweck (AustrianLawLean.AVG.Fristen.tagNr 2026 12 24) true true = .besteht ∧
+    aussetzungNachASRUN .wortlaut (AustrianLawLean.AVG.Fristen.tagNr 2026 12 23) true true = .besteht := by decide +kernel
 
 /-- **§ 485 Satz 2 (Ende):** Die Aussetzung dauert, bis entweder das Ergänzungsurteil ohne Berufung rechtskräftig geworden oder die Berufung dagegen an das Berufungsgericht gelangt ist: `besteht` (Aussetzung endet), wenn eines davon eingetreten ist; sonst `ausgeschlossen` (dauert an).
     * @key p485/t1/satz2 -/

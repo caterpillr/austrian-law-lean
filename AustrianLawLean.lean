@@ -458,6 +458,7 @@ import AustrianLawLean.Alltagsfristen.UrhG
 import AustrianLawLean.Alltagsfristen.VbgLDBG
 import AustrianLawLean.Alltagsfristen.VfGG
 import AustrianLawLean.Alltagsfristen.VwGG
+import AustrianLawLean.Alltagsfristen.ZPOASRUN
 import AustrianLawLean.ALSAG.Befreiungen
 import AustrianLawLean.ALSAG.Beitrag
 import AustrianLawLean.Altersgrenzen
@@ -2223,6 +2224,7 @@ import AustrianLawLean.Fragen.AngestellteProvisionUndZeugnis
 import AustrianLawLean.Fragen.AnhangAngabenAllaussagen
 import AustrianLawLean.Fragen.AntidiskriminierungLaender
 import AustrianLawLean.Fragen.AntiDoping
+import AustrianLawLean.Fragen.AntiSlapp
 import AustrianLawLean.Fragen.ArbeitAmSamstag
 import AustrianLawLean.Fragen.ArbeitBesondereBerufe
 import AustrianLawLean.Fragen.ArbeitBesondereBerufeRest
@@ -7306,6 +7308,8 @@ import AustrianLawLean.ZivMediatG.Hemmung
 import AustrianLawLean.ZivMediatG.Pflichten
 import AustrianLawLean.ZLPV.Mindestalter
 import AustrianLawLean.ZPO.Akten218
+import AustrianLawLean.ZPO.AntiSlapp
+import AustrianLawLean.ZPO.AntiSlappUrteil
 import AustrianLawLean.ZPO.Anwaltspflicht27
 import AustrianLawLean.ZPO.Aufkuendigung560
 import AustrianLawLean.ZPO.Augenschein368

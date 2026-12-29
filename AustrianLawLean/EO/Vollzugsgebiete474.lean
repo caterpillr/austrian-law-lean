@@ -1,3 +1,4 @@
+import AustrianLawLean.ZPO.AntiSlapp
 import AustrianLawLean.EO.Zahlung462
 import AustrianLawLean.EO.Fristart78
 
@@ -6,7 +7,7 @@ import AustrianLawLean.EO.Fristart78
 
 Der Fahrtkostenersatz je Art des Vollzugsgebiets, in allen drei Fassungen seit der Gesamtreform 2021 (§ 474); wie der Präsident des Oberlandesgerichts die Vollzugsgebiete festlegt, auflegt, ändert und überprüft (§§ 475 bis 479); wie die Vergütung dienstrechtlich zerlegt wird (§ 480); Reisegebühren und Betrauung (§§ 481, 482). Beträge in Cent.
 
-Fassung: RIS, geltende Fassung vom 22. Dezember 2026, CC BY 4.0, EO (Gesetzesnummer `10001700`): § 474 (`NOR40279796`), § 475 (`NOR40234005`), § 476 (`NOR40234006`), § 477 (`NOR40234007`), § 478 (`NOR40234008`), § 479 (`NOR40234009`), § 480 (`NOR40234010`), § 481 (`NOR40234011`), § 482 (`NOR40234012`), § 483a (`NOR40237143`).
+Fassung: RIS, geltende Fassung vom 29. Dezember 2026, CC BY 4.0, EO (Gesetzesnummer `10001700`): § 474 (`NOR40279796`), § 475 (`NOR40234005`), § 476 (`NOR40234006`), § 477 (`NOR40234007`), § 478 (`NOR40234008`), § 479 (`NOR40234009`), § 480 (`NOR40283043`), § 481 (`NOR40234011`), § 482 (`NOR40234012`), § 483a (`NOR40237143`).
 
 Zitate:
 * **§ 474 EO:**
@@ -37,13 +38,13 @@ Zitate:
   * § 479 Satz 1: „Der Präsident des Oberlandesgerichts hat den Vollzugsgebietsplan periodisch, jedenfalls alle zwei Jahre, zu überprüfen sowie notwendige und zweckmäßige Änderungen und Neuzuordnungen vorzunehmen.“
   * § 479 Satz 2: „§§ 475 bis 477 sind sinngemäß anzuwenden.“
 * **§ 480 EO:**
-  * § 480 Abs 1 Satz 1: „Die Vergütung und der Ersatz der Fahrtkosten treten an die Stelle der Ansprüche, die sich für Bundesbeamte aus §§ 16 bis 18 und 19a bis 20a des Gehaltsgesetzes 1956 und aus der Reisegebührenvorschrift 1955 ergeben.“
-  * § 480 Abs 1 Satz 2: „Gleiches gilt für Vertragsbedienstete in Verbindung mit § 22 Abs. 1 des Vertragsbedienstetengesetzes 1948.“
+  * § 480 Abs 1 Satz 1: „Die Vergütung und der Ersatz der Fahrtkosten treten an die Stelle der Ansprüche, die sich für Bundesbeamtinnen und Bundesbeamten aus §§ 16 bis 18, 20 und 20a des Gehaltsgesetzes 1956 (GehG), BGBl. Nr. 54/1956, und aus der Reisegebührenvorschrift 1955, BGBl. Nr. 133/1955, ergeben.“
+  * § 480 Abs 1 Satz 2: „Gleiches gilt für Vertragsbedienstete in Verbindung mit § 22 Abs. 1 des Vertragsbedienstetengesetzes 1948 (VBG), BGBl. Nr. 86/1948.“
   * § 480 Abs 2 Satz 1: „Die Vergütung gilt mit“
-  * § 480 Abs 2 Z 1: „70% als Überstundenvergütung (§ 16 des Gehaltsgesetzes 1956); hievon stellen 33,3% den Überstundenzuschlag dar,“
-  * § 480 Abs 2 Z 2: „23% als Reisezulage (§ 13 Abs. 1 der Reisegebührenvorschrift 1955),“
-  * § 480 Abs 2 Z 3: „5% als Aufwandsentschädigung (§ 20 Abs. 1 des Gehaltsgesetzes 1956) und“
-  * § 480 Abs 2 Z 4: „2% als Fehlgeldentschädigung (§ 20a des Gehaltsgesetzes 1956).“
+  * § 480 Abs 2 Z 1: „70% als Überstundenvergütung (§ 16 GehG); hievon stellen 33,3% den Überstundenzuschlag dar,“
+  * § 480 Abs 2 Z 2: „23% als Reisezulage (§ 13 Abs. 1 der Reisegebührenvorschrift 1955) und“
+  * § 480 Abs 2 Z 3: „2% als Fehlgeldentschädigung (§ 20a GehG).“
+  * Fassung bis 23. Dezember 2026 (`NOR40234010`): § 480 Abs 2 Z 3 aF: „5% als Aufwandsentschädigung (§ 20 Abs. 1 des Gehaltsgesetzes 1956) und“ (Z 4 aF: 2 % Fehlgeld); Abs 1 aF nannte „§§ 16 bis 18 und 19a bis 20a“.
   * § 480 Abs 3: „Der Fahrtkostenersatz gilt als Reisekostenvergütung und als Nächtigungsgebühr nach Abschnitt II der Reisegebührenvorschrift 1955.“
 * **§ 481 EO:**
   * § 481 Abs 1: „Umfasst das Vollzugsgebiet eines Gerichtsvollziehers auch Teile eines Sprengels eines Bezirksgerichts, das nicht sein Dienstort ist, liegt aber dieses Bezirksgericht selbst außerhalb seines Vollzugsgebiets, so gebühren ihm für die Anreise und Abreise von seinem Dienstort zu diesem Bezirksgericht im Rahmen von Vollzugstätigkeiten Reisegebühren nach der RGV.“
@@ -66,11 +67,13 @@ Abgefragt am 22. Dezember 2026, Justiz, mit Text, erste 10 Treffer: §§ 474 bis
 * **Ende der Auflage (§ 476):** Der Entwurf ist drei Wochen aufzulegen; das ist eine Dauer, die an einem freien Tag nicht rückt (`auflageende476`; Lesart, siehe `Fristart78`). Die Stellungnahme ist ‚innerhalb der Auflagefrist‘ abzugeben; das ist eine Handlung. Fällt der letzte Tag auf einen Samstag, Sonntag oder Feiertag, sagt der Text nicht, ob sie noch am nächsten Werktag rechtzeitig ist; dazwischen ist das Ergebnis offen (`stellungnahmeEnde476`, `stellungnahme476_grenzen`). Bis zum letzten Tag der Auflage ist sie jedenfalls rechtzeitig (`stellungnahme476_bis_auflageende`).
 * **Wofür der Fahrtkostenersatz zusteht (§ 474 Abs 1):** Der Text nennt einen Betrag, aber nicht, ob er je Weg, je Vollzug oder je Verfahren gebührt; § 459 Abs 1 (höchster Betrag) spricht nur von der Vergütung. Für mehrere Verfahren gilt § 458 (`Verguetung457.betrag458`).
 
+* **Anteile seit der Anti-SLAPP-Novelle (§ 480 Abs 2, `NOR40283043`):** Die Novelle BGBl. I Nr. 110/2026 (Art 3 Z 1a) lässt die Aufwandsentschädigung weg und lässt die Sätze 70, 23 und 2 % unverändert; sie ergeben 95 %. Der Text sagt nichts über den Rest; das Modell rechnet nur die genannten Teile.
+
 ## Befunde
 
 * **Drei Sätze nebeneinander (`fahrtkosten474_auftrag`):** Für einen Vollzugsauftrag aus dem Jahr 2023 gelten auch 2024 und 2025 noch die Sätze von 2021.
 * **Jede Fassung ist höher als die vorige (`satz474_steigt`)**, und innerhalb jeder Fassung ist der Satz umso höher, je dünner das Gebiet besiedelt ist.
-* **Die vier Anteile des § 480 Abs 2 ergeben das Ganze (`anteil480_summe`).** Der Überstundenzuschlag ist ein Teil der 70 %, nicht der gesamten Vergütung: 23,31 % der Vergütung (`zuschlag480_teil`).
+* **Die Anteile des § 480 Abs 2 (`anteil480_summe`).** Bis 23. Dezember 2026 ergaben vier Anteile das Ganze, seit 24. Dezember 2026 ergeben die drei Anteile zusammen 95 %; wofür die übrigen 5 % gelten, sagt der Text nicht. Der Überstundenzuschlag ist ein Teil der 70 %, nicht der gesamten Vergütung: 23,31 % der Vergütung (`zuschlag480_teil`).
 
 ## Modellumfang
 
@@ -304,30 +307,33 @@ inductive Anteil480 where
   | fehlgeld
   deriving DecidableEq, Repr
 
-/-- **§ 480 Abs 2:** Der Prozentsatz des Teils.
+/-- **§ 480 Abs 2 (je Tag):** Der Prozentsatz des Teils. Vor dem 24. Dezember 2026 vier Teile (70, 23, 5, 2), seither drei (70, 23, 2): Die Aufwandsentschädigung nennt die neue Fassung nicht (`none`).
     * @key p480/abs2/satz1
     * @key p480/abs2/z1
     * @key p480/abs2/z2
     * @key p480/abs2/z3
-    * @key p480/abs2/z4 -/
-def prozent480 : Anteil480 → Nat
-  | .ueberstunden => 70
-  | .reisezulage => 23
-  | .aufwandsentschaedigung => 5
-  | .fehlgeld => 2
+    * @key p507/abs1/satz1 -/
+def prozent480 (tag : AustrianLawLean.AVG.Fristen.Tag) : Anteil480 → Option Nat
+  | .ueberstunden => some 70
+  | .reisezulage => some 23
+  | .aufwandsentschaedigung => if AustrianLawLean.ZPO.AntiSlapp.inKraftASRUN tag then none else some 5
+  | .fehlgeld => some 2
 
-/-- **§ 480 Abs 2:** Der Teil einer Vergütung in Hundertstel Cent (ohne Rundung; der Text sagt dazu nichts).
+/-- **§ 480 Abs 2:** Der Teil einer Vergütung in Hundertstel Cent (ohne Rundung; der Text sagt dazu nichts); `none`, wenn die Fassung den Teil nicht nennt.
     * @key p480/abs2/satz1 -/
-def anteil480 (verguetung : Nat) (a : Anteil480) : Nat := verguetung * prozent480 a
+def anteil480 (tag : AustrianLawLean.AVG.Fristen.Tag) (verguetung : Nat) (a : Anteil480) : Option Nat :=
+  (prozent480 tag a).map (fun p => verguetung * p)
 
-/-- **§ 480 Abs 2 Z 1 zweiter Halbsatz:** Der Überstundenzuschlag in Hunderttausendstel Cent: 33,3 % ‚hievon‘, also von der Überstundenvergütung.
+/-- **§ 480 Abs 2 Z 1 zweiter Halbsatz:** Der Überstundenzuschlag in Hunderttausendstel Cent: 33,3 % ‚hievon‘, also von der Überstundenvergütung (seit der Gesamtreform gleich).
     * @key p480/abs2/z1 -/
-def zuschlag480 (verguetung : Nat) : Nat := anteil480 verguetung .ueberstunden * 333
+def zuschlag480 (verguetung : Nat) : Nat := verguetung * 70 * 333
 
 /-- Ansprüche nach dem Dienstrecht, an deren Stelle Vergütung und Fahrtkostenersatz treten können (§ 480 Abs 1). -/
 inductive Anspruch480 where
-  /-- Nach §§ 16 bis 18 und 19a bis 20a des Gehaltsgesetzes 1956. -/
+  /-- Nach §§ 16 bis 18, 20 und 20a GehG (in beiden Fassungen genannt). -/
   | gehaltsgesetz
+  /-- Nach §§ 19a und 19b GehG (nur bis 23. Dezember 2026 genannt). -/
+  | gehaltsgesetz19
   /-- Nach der Reisegebührenvorschrift 1955. -/
   | reisegebuehrenvorschrift
   /-- Ein anderer Anspruch, etwa der Monatsbezug. -/
@@ -338,9 +344,10 @@ inductive Anspruch480 where
     * @key p480/abs1/satz1
     * @key p480/abs1/satz2
     * @key p480/abs3 -/
-def daneben480 (a : Anspruch480) (nach481 : Ausgang) : Ausgang :=
+def daneben480 (tag : AustrianLawLean.AVG.Fristen.Tag) (a : Anspruch480) (nach481 : Ausgang) : Ausgang :=
   match a with
   | .gehaltsgesetz => .ausgeschlossen
+  | .gehaltsgesetz19 => if AustrianLawLean.ZPO.AntiSlapp.inKraftASRUN tag then .nichtGeregelt else .ausgeschlossen
   | .reisegebuehrenvorschrift => if nach481 = .besteht then .besteht else .ausgeschlossen
   | .anderer => .nichtGeregelt
 
@@ -462,26 +469,38 @@ theorem ueberfaellig479_grenze :
     ueberfaellig479 (kt 2024 9 1) (kt 2026 9 1) = some false ∧ ueberfaellig479 (kt 2024 9 1) (kt 2026 9 2) = some true ∧
     ueberfaellig479 (kt 2024 9 1) (kt 2024 8 31) = none ∧ ueberfaellig479 (kt 2024 9 1) (kt 2024 9 1) = some false := by decide
 
-/-- **§ 480 Abs 2 (für jede Vergütung):** Die vier Teile ergeben zusammen 100 %. -/
+/-- **§ 480 Abs 2 (für jede Vergütung, ab 24. Dezember 2026):** Die drei Anteile ergeben zusammen 95 %; davor die vier Anteile 100 %. -/
 theorem anteil480_summe (v : Nat) :
-    anteil480 v .ueberstunden + anteil480 v .reisezulage + anteil480 v .aufwandsentschaedigung + anteil480 v .fehlgeld = 100 * v := by
-  simp only [anteil480, prozent480]; omega
+    (anteil480 (AustrianLawLean.AVG.Fristen.tagNr 2026 12 23) v .ueberstunden).getD 0 + (anteil480 (AustrianLawLean.AVG.Fristen.tagNr 2026 12 23) v .reisezulage).getD 0 +
+    (anteil480 (AustrianLawLean.AVG.Fristen.tagNr 2026 12 23) v .aufwandsentschaedigung).getD 0 + (anteil480 (AustrianLawLean.AVG.Fristen.tagNr 2026 12 23) v .fehlgeld).getD 0 = 100 * v ∧
+    (anteil480 (AustrianLawLean.AVG.Fristen.tagNr 2026 12 24) v .ueberstunden).getD 0 + (anteil480 (AustrianLawLean.AVG.Fristen.tagNr 2026 12 24) v .reisezulage).getD 0 +
+    (anteil480 (AustrianLawLean.AVG.Fristen.tagNr 2026 12 24) v .fehlgeld).getD 0 = 95 * v := by
+  have h1 : AustrianLawLean.ZPO.AntiSlapp.inKraftASRUN (AustrianLawLean.AVG.Fristen.tagNr 2026 12 23) = false := by decide +kernel
+  simp [anteil480, prozent480, h1]
+  omega
 
-/-- **§ 480 Abs 2 (Beispiel):** Von 100 Euro sind 70 Euro Überstundenvergütung, 23 Euro Reisezulage, 5 Euro Aufwandsentschädigung und 2 Euro Fehlgeldentschädigung. -/
 theorem anteil480_beispiel :
-    anteil480 10000 .ueberstunden = 7000 * 100 ∧ anteil480 10000 .reisezulage = 2300 * 100 ∧
-    anteil480 10000 .aufwandsentschaedigung = 500 * 100 ∧ anteil480 10000 .fehlgeld = 200 * 100 := by decide
+    anteil480 (AustrianLawLean.AVG.Fristen.tagNr 2027 1 1) 10000 .ueberstunden = some (7000 * 100) ∧
+    anteil480 (AustrianLawLean.AVG.Fristen.tagNr 2027 1 1) 10000 .reisezulage = some (2300 * 100) ∧
+    anteil480 (AustrianLawLean.AVG.Fristen.tagNr 2027 1 1) 10000 .aufwandsentschaedigung = none ∧
+    anteil480 (AustrianLawLean.AVG.Fristen.tagNr 2026 12 23) 10000 .aufwandsentschaedigung = some (500 * 100) ∧
+    anteil480 (AustrianLawLean.AVG.Fristen.tagNr 2027 1 1) 10000 .fehlgeld = some (200 * 100) := by decide +kernel
 
-/-- **§ 480 Abs 2 Z 1 (für jede Vergütung):** Der Zuschlag ist 23,31 % der Vergütung, bei 100 Euro 23,31 Euro. -/
+/-- **§ 480 Abs 2 Z 1:** Der Zuschlag ist 23,31 % der Vergütung. -/
 theorem zuschlag480_teil (v : Nat) : zuschlag480 v = v * 23310 ∧ zuschlag480 10000 = 2331 * 100000 := by
   constructor
-  · simp only [zuschlag480, anteil480, prozent480]; omega
+  · simp only [zuschlag480]; omega
   · decide
 
-/-- **§ 480 Abs 1 mit § 481:** Ansprüche nach dem Gehaltsgesetz nie daneben, Reisegebühren nur im Fall des § 481, andere nicht geregelt. -/
 theorem daneben480_beispiele :
-    daneben480 .gehaltsgesetz .besteht = .ausgeschlossen ∧ daneben480 .reisegebuehrenvorschrift .nichtGeregelt = .ausgeschlossen ∧
-    daneben480 .reisegebuehrenvorschrift (reisegebuehr481 1 2 (.eigenesGebiet true false)) = .besteht ∧ daneben480 .anderer .besteht = .nichtGeregelt := by decide
+    daneben480 (AustrianLawLean.AVG.Fristen.tagNr 2027 1 1) .gehaltsgesetz .besteht = .ausgeschlossen ∧
+    daneben480 (AustrianLawLean.AVG.Fristen.tagNr 2027 1 1) .gehaltsgesetz19 .besteht = .nichtGeregelt ∧
+    daneben480 (AustrianLawLean.AVG.Fristen.tagNr 2026 12 23) .gehaltsgesetz19 .besteht = .ausgeschlossen ∧
+    daneben480 (AustrianLawLean.AVG.Fristen.tagNr 2027 1 1) .reisegebuehrenvorschrift .nichtGeregelt = .ausgeschlossen ∧
+    daneben480 (AustrianLawLean.AVG.Fristen.tagNr 2027 1 1) .reisegebuehrenvorschrift (reisegebuehr481 1 2 (.eigenesGebiet true false)) = .besteht ∧
+    daneben480 (AustrianLawLean.AVG.Fristen.tagNr 2027 1 1) .anderer .besteht = .nichtGeregelt := by
+  decide +kernel
+
 
 /-- **§ 481:** Dienstort beim Bezirksgericht 1. Zum Gericht 2, dessen Sprengel teilweise im Gebiet liegt, das Gericht selbst nicht: ja. Liegt auch das Gericht im Gebiet oder umfasst das Gebiet keine Teile: nichts geregelt. Weiteres Gebiet überwiegend im Sprengel 3: Reisegebühren zu 3, nicht zu 2. Zum eigenen Dienstort keine. -/
 theorem reisegebuehr481_beispiele :
