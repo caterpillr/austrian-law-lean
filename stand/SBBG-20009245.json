@@ -1,0 +1,73 @@
+{
+  "gesetzesnummer": "20009245",
+  "indizes": [
+    "66/03 Sonstiges Sozialversicherung"
+  ],
+  "normen": [
+    {
+      "kurz": "SBBG",
+      "gesetzesnummer": "20009245",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40263075",
+      "hash": "sha256:4c096875a30031ecd96e758c84d4abe457819f241234a82533ca12c632222814",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/SBBG/Sozialbetrug.lean"
+      ]
+    },
+    {
+      "kurz": "SBBG",
+      "gesetzesnummer": "20009245",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40273380",
+      "hash": "sha256:10f3c76fba9ed7a832e4116942fb96d775f4989e27a148bac1bd31cd14b6e1ce",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/SBBG/Sozialbetrug.lean"
+      ]
+    },
+    {
+      "kurz": "SBBG",
+      "gesetzesnummer": "20009245",
+      "art": "§",
+      "nummer": "8a",
+      "dokumentnummer": "NOR40273381",
+      "hash": "sha256:d235d211a7337d7f00a6658079500d327e44d3a0f80df97baa9d5180a257a647",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/SBBG/Sozialbetrug.lean"
+      ]
+    },
+    {
+      "kurz": "SBBG",
+      "gesetzesnummer": "20009245",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40263079",
+      "hash": "sha256:670b2825b103b74e274eb06850a29a4d93f5211c7b6f617e9b87c7bab0c6b782",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/SBBG/Sozialbetrug.lean"
+      ]
+    },
+    {
+      "kurz": "SBBG",
+      "gesetzesnummer": "20009245",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40280116",
+      "hash": "sha256:06c18e14ac7a79b0ead4478c8fca009122f4c53c491bc82f12a5c77492ec2c5b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/SBBG/Sozialbetrug.lean"
+      ]
+    }
+  ]
+}
