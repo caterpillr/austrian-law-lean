@@ -1,4 +1,5 @@
 import AustrianLawLean.GSG.Anwender
+import AustrianLawLean.Umwelthaftung.Anwendung
 import AustrianLawLean.TBG.Meldeverordnung
 import AustrianLawLean.AIDSG.AIDS
 import AustrianLawLean.SbgLVBG.Karenz
@@ -111,6 +112,7 @@ import AustrianLawLean.KtnBStG.Totenbeschau
 import AustrianLawLean.StmkLBG.Totenbeschau
 import AustrianLawLean.OoeLVBG.KarenzurlaubPflege
 import AustrianLawLean.KKJHG.Pflege
+import AustrianLawLean.BgldWettGebG.Sorgfalt
 
 /-!
 # Meldepflichten im Überblick: die Zeilen der Übersichtsseite
@@ -959,5 +961,16 @@ theorem arbeit_karenz_pflege_ooe :
 /-- Kärnten: Die Übernahme eines Pflegekindes auf Grund der Bewilligung ist unverzüglich anzuzeigen (§ 27 Abs 6 K-KJHG). -/
 theorem kind_pflegekind_anzeige_ktn :
     KKJHG.Pflege.uebernahmeAnzeige true ⟨2027, 1, 4⟩ = some .unverzueglich := by decide +kernel
+
+/-- Umweltschaden im Betrieb (Bgld. und Stmk. UHG, §§ 5 und 6): Wer die Behörde nicht oder nicht unverzüglich verständigt, riskiert den
+    Rahmen bis 3 500 Euro (Bgld. § 14 Abs 1, Stmk. § 15 Abs 1), wenn das Gesetz gilt und die Tat nicht gerichtlich strafbar ist. -/
+theorem arbeit_umweltschaden :
+    Umwelthaftung.strafeMitGericht .zeitlichNichtAusgeschlossen .verstaendigung .nein = .rahmenBisZu 3500 := by decide +kernel
+
+/-- Burgenland, § 9 Abs 1 Wettgebührengesetz: Die Anzeige genügt 48 Stunden vor der Veranstaltung, eine Minute weniger nicht. -/
+theorem arbeit_bgld_buchmacher_anzeige :
+    BgldWettGebG.anzeigeRechtzeitig ⟨2026, 12, 29⟩ (48 * 60) = some true ∧
+    BgldWettGebG.anzeigeRechtzeitig ⟨2026, 12, 29⟩ (48 * 60 - 1) = some false := by
+  decide
 
 end AustrianLawLean.Meldepflichten.Uebersicht

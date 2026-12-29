@@ -1,0 +1,100 @@
+{
+  "land": "Steiermark",
+  "gesetzesnummer": "20000137",
+  "indizes": [
+    "8050 Umweltschutz, Umweltpolitik"
+  ],
+  "normen": [
+    {
+      "kurz": "StUHG",
+      "gesetzesnummer": "20000137",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LST40002154",
+      "hash": "sha256:1b1ee04788702a29df2ed09cede6d798f3f96855dde9920ff37397071415cdea",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StmkUHG/Anwendung.lean",
+        "AustrianLawLean/Umwelthaftung/Anwendung.lean"
+      ]
+    },
+    {
+      "kurz": "StUHG",
+      "gesetzesnummer": "20000137",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "LST40002155",
+      "hash": "sha256:68a57614b53f7ce13abb009e23a0cbae4f20d48e52a208e1789ad75c684dec53",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StmkUHG/Anwendung.lean"
+      ]
+    },
+    {
+      "kurz": "StUHG",
+      "gesetzesnummer": "20000137",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LST40015366",
+      "hash": "sha256:6ffe21e450c80211e50c113f6b91bd720c7fc7552361228c58d2bae2ae861552",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "historisch": [
+        "LST40002152"
+      ],
+      "dateien": [
+        "AustrianLawLean/StmkUHG/Anwendung.lean",
+        "AustrianLawLean/Umwelthaftung/Anwendung.lean"
+      ]
+    },
+    {
+      "kurz": "StUHG",
+      "gesetzesnummer": "20000137",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LST40025285",
+      "hash": "sha256:18f3f305cdd75c92f5297b8cb02de9778a16fd63c48ec36609cbd17e8ade5297",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StmkUHG/Anwendung.lean"
+      ]
+    },
+    {
+      "kurz": "StUHG",
+      "gesetzesnummer": "20000137",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LST40002142",
+      "hash": "sha256:ec4d3dbd28eaac4f97d83b0007ed10d2cc3d3d174dbb760dbfadcb00d7907740",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/Umwelthaftung/Anwendung.lean",
+        "AustrianLawLean/Meldepflichten/Uebersicht.lean"
+      ]
+    },
+    {
+      "kurz": "StUHG",
+      "gesetzesnummer": "20000137",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LST40015364",
+      "hash": "sha256:0bd43636374ccda895860ae169fe7d2cfdc6c5b4ee5b025f3743c27223f0f3c3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/Umwelthaftung/Anwendung.lean",
+        "AustrianLawLean/Meldepflichten/Uebersicht.lean"
+      ]
+    }
+  ]
+}

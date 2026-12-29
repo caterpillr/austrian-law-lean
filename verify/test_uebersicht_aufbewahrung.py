@@ -357,6 +357,13 @@ SOLL = [
      'https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40203835/NOR40203835.html',
      'AustrianLawLean/GSG/Anwender.lean',
      '· · ·'),
+    ('', 'Wettunternehmen in Niederösterreich: Aufzeichnungen zu ausgestellten Wettkundenkarten (Identität und Ausweisdaten)',
+     'mindestens 5 Jahre aufheben',
+     'nennt das Gesetz nicht', 'Pflicht',
+     '§ 13 Abs 4 NÖ Wettgesetz',
+     'https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40049318/LNO40049318.html',
+     '',
+     '·'),
 ]
 PRUEFSUMME = "af84df95cfe531be31a34d5aa9de60c861b126602c2ce1cc3a15dd47ed32f701"
 # Beispiele der Seite: die Daten müssen so auf der Seite und im Modul stehen.
