@@ -3280,6 +3280,19 @@
       "kurz": "ASVG",
       "gesetzesnummer": "10008147",
       "art": "§",
+      "nummer": "209",
+      "dokumentnummer": "NOR12093703",
+      "hash": "sha256:302d2b40c20dc24f7939e295f61c0df0f82fe6e082068a563f69cce17deaf726",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Rentenaenderung183.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
       "nummer": "185",
       "dokumentnummer": "NOR12093675",
       "hash": "sha256:cc573a7161caba5262d64e105d85eb57f5a499df056b6943fba8a75bce53a661",

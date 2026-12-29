@@ -114,30 +114,36 @@ inductive Stand where
   | offen
   deriving DecidableEq, Repr
 
-/-- § 198 Abs 2 Z 1: Berufliche Ausbildung zur Wiedergewinnung oder Erhöhung der Erwerbsfähigkeit;
-    die Ausbildung für einen neuen Beruf (`neuerBeruf`) nur, soweit die Person im eigenen oder
-    zumutbaren Beruf durch die Folgen wesentlich beeinträchtigt ist (`beeintraechtigt`). Sie wird so
-    lange gewährt, als das Ziel zu erreichen ist (`erfolg`); dann ist sie zu gewähren (RS0113476).
-    Vor dem 1. 7. 1994 offen.
+/-- § 198 Abs 2 Z 1: Berufliche Ausbildung zur Wiedergewinnung oder Erhöhung der Erwerbsfähigkeit
+    (`zweck`); die Ausbildung für einen neuen Beruf (`neuerBeruf`) statt dessen nur, soweit die Person
+    im eigenen oder zumutbaren Beruf durch die Folgen wesentlich beeinträchtigt ist
+    (`beeintraechtigt`). Sie wird so lange gewährt, als das Ziel zu erreichen ist (`erfolg`); dann ist
+    sie zu gewähren (RS0113476). Ohne Zustimmung der versehrten Person wird sie nicht eingeleitet
+    (§ 201a). Vor dem 1. 7. 1994 offen.
     @key 10008147/p198/abs2/z1/satz1
     @key 10008147/p198/abs2/z1/satz2 -/
-def ausbildung (stichtag : Datum) (neuerBeruf : Bool) (beeintraechtigt erfolg : Wertung) : Stand :=
+def ausbildung (stichtag : Datum) (neuerBeruf zustimmung : Bool)
+    (zweck beeintraechtigt erfolg : Wertung) : Stand :=
   if Datum.lt stichtag ⟨1994, 7, 1⟩ then .offen
+  else if !zustimmung then .ausgeschlossen
   else
-    let grund := if neuerBeruf then Wertung.und beeintraechtigt erfolg else erfolg
+    let grund := Wertung.und (if neuerBeruf then beeintraechtigt else zweck) erfolg
     match grund with
     | .ja => .pflicht
     | .nein => .ausgeschlossen
     | .offen => .offen
 
 theorem asvg_ausbildung_erfolg :
-    ausbildung ⟨2026, 1, 1⟩ true .ja .ja = .pflicht ∧
-    ausbildung ⟨2026, 1, 1⟩ true .nein .ja = .ausgeschlossen ∧
-    ausbildung ⟨2026, 1, 1⟩ false .nein .ja = .pflicht ∧
-    ausbildung ⟨2026, 1, 1⟩ false .ja .nein = .ausgeschlossen ∧
-    ausbildung ⟨2026, 1, 1⟩ true .offen .ja = .offen ∧
-    ausbildung ⟨1994, 6, 30⟩ false .ja .ja = .offen ∧
-    ausbildung ⟨1994, 7, 1⟩ false .ja .ja = .pflicht := by decide
+    ausbildung ⟨2026, 1, 1⟩ true true .offen .ja .ja = .pflicht ∧
+    ausbildung ⟨2026, 1, 1⟩ true true .ja .nein .ja = .ausgeschlossen ∧
+    ausbildung ⟨2026, 1, 1⟩ false true .ja .nein .ja = .pflicht ∧
+    ausbildung ⟨2026, 1, 1⟩ false true .nein .ja .ja = .ausgeschlossen ∧
+    ausbildung ⟨2026, 1, 1⟩ false true .offen .ja .ja = .offen ∧
+    ausbildung ⟨2026, 1, 1⟩ false true .ja .ja .nein = .ausgeschlossen ∧
+    ausbildung ⟨2026, 1, 1⟩ false false .ja .ja .ja = .ausgeschlossen ∧
+    ausbildung ⟨2026, 1, 1⟩ true true .ja .offen .ja = .offen ∧
+    ausbildung ⟨1994, 6, 30⟩ false true .ja .ja .ja = .offen ∧
+    ausbildung ⟨1994, 7, 1⟩ false true .ja .ja .ja = .pflicht := by decide
 
 /-- § 198 Abs 3 Z 1 und 3: Zuschuss für die Übergangszeit, wenn die angenommene Stelle das volle
     Entgelt bzw. die volle Leistung erst nach Erlangung der Fertigkeit erreichen lässt (`vollSpaeter`),

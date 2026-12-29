@@ -5,7 +5,7 @@ import AustrianLawLean.Grundlagen.Datum
 /-!
 # Neufeststellung und Abfindung der Versehrtenrente (§§ 183, 184 ASVG)
 
-Fassung: RIS, geltende Fassung vom 29. Dezember 2026, CC BY 4.0, ASVG (Gesetzesnummer `10008147`): § 183 (`NOR12093673`), § 184 (`NOR12093674`).
+Fassung: RIS, geltende Fassung vom 29. Dezember 2026, CC BY 4.0, ASVG (Gesetzesnummer `10008147`): § 183 (`NOR12093673`), § 184 (`NOR12093674`), § 209 (`NOR12093703`).
 
 Zitate:
 * **§ 183 ASVG:**
@@ -13,6 +13,8 @@ Zitate:
   * § 183 Abs 1 Satz 2: „Als wesentlich gilt eine Änderung der Verhältnisse nur, wenn durch sie die Minderung der Erwerbsfähigkeit des Versehrten durch mehr als drei Monate um mindestens 10 vH geändert wird, durch die Änderung ein Rentenanspruch entsteht oder wegfällt (§§ 203, 210 Abs. 1) oder die Schwerversehrtheit entsteht oder wegfällt (§ 205 Abs. 4).“
   * § 183 Abs 2 Satz 1: „Sind zwei Jahre nach Eintritt des Versicherungsfalles abgelaufen oder ist innerhalb dieser Frist die Dauerrente (§ 209) festgestellt worden, so kann die Rente immer nur in Zeiträumen von mindestens einem Jahr nach der letzten Feststellung neu festgestellt werden.“
   * § 183 Abs 2 Satz 2: „Diese Frist gilt nicht, wenn in der Zwischenzeit eine Heilbehandlung abgeschlossen oder eine vorübergehende Verschlimmerung der Folgen des Arbeitsunfalles oder der Berufskrankheit wieder behoben wurde.“
+* **§ 209 ASVG:**
+  * § 209 Abs 1 Satz 2: „Spätestens mit Ablauf des zweijährigen Zeitraumes ist die Versehrtenrente als Dauerrente festzustellen; diese Feststellung setzt eine Änderung der Verhältnisse (§ 183 Abs. 1) nicht voraus und ist an die Grundlagen für die Berechnung der vorläufigen Rente nicht gebunden.“
 * **§ 184 ASVG:**
   * § 184 Abs 1: „Versehrtenrenten von nicht mehr als 25 v. H. der Vollrente (§ 205 Abs. 2 Z. 1) können mit Zustimmung des Versehrten durch Gewährung eines dem Werte der Rente entsprechenden Kapitals abgefunden werden.“
   * § 184 Abs 2 Satz 1: „Auf Antrag des Anspruchsberechtigten kann der Träger der Unfallversicherung auch eine Versehrtenrente von mehr als 25 v. H. der Vollrente ganz oder teilweise mit dem dem Werte der Rente oder des Rententeiles entsprechenden Kapital abfinden, wenn die zweckmäßige Verwendung des Abfindungsbetrages gesichert ist.“
@@ -29,6 +31,12 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt am 29. Dezember 2026, OGH (Justiz): § 183 (44 Treffer, die ersten 10 gelesen), § 184 (1 Treffer, RS0009227, betrifft Regressansprüche eines ausländischen Versicherers, nicht verwendet). VwGH und VfGH nicht abgefragt.
+* OGH **RS0084203** (10ObS183/91 u. a.): »In den Fällen, in denen durch die Änderung der Verhältnisse ein Rentenanspruch erst entsteht, muß der Grad der Minderung der Erwerbsfähigkeit des Versehrten durch mehr als drei Monate geändert werden.« Die Begründung erstreckt das auf den Wegfall und die Schwerversehrtheit (gleich OLG Wien 7Rs95/98m, RW0000707).
+* OGH **RS0084336** (10ObS16/89 u. a.): »Bei der erstmaligen Feststellung der Dauerrente kann der Grad der Minderung der Erwerbsfähigkeit völlig neu bestimmt werden.«
+* OGH **RS0084181** (10ObS239/89, 10ObS83/12x): Die materielle Rechtskraft kommt erst dem Bescheid über die Dauerrente zu.
+* OGH **RS0084145** (9ObS20/87 u. a.): Wird die Dauerrente nicht fristgerecht festgestellt, tritt die vorläufige Rente in ihre Funktion, mit der Folge des § 183 Abs 2.
+* OGH **RS0084222** (10ObS70/89, 10ObS149/02p): Der Jahreszeitraum beginnt mit Zustellung des Bescheids, Rechtskraft des Urteils oder Wirksamkeit des Vergleichs über die Dauerrente.
+* OGH **RS0084218** (10ObS70/89): Der Bescheid darf innerhalb des Jahres erlassen werden, die Neufeststellung aber frühestens ein Jahr nach der letzten Feststellung wirksam werden.
 * OGH **RS0084151** (9ObS13/87 u. a.): »Zum Vergleich dafür, ob eine wesentliche Änderung der Verhältnisse eingetreten ist, ist der Tatsachenkomplex heranzuziehen, der jener Entscheidung zugrunde lag, deren Rechtskraftwirkung bei unveränderten Verhältnissen einer Neufeststellung der Rente im Wege steht.«
 * OGH **RS0084142** (9ObS13/87 u. a.): »Eine früher unrichtigen Einschätzung der Minderung der Erwerbsfähigkeit kann nicht im Wege des § 183 Abs 1 ASVG korrigiert werden.« (`asvg_falsche_einschaetzung_zaehlt_nicht`)
 * OGH **RS0106725** (10ObS2147/96z u. a.): »Steht die Verschlimmerung des Zustandes in keinem ursächlichen Zusammenhang mit dem versicherungsrechtlich geschützten Unfallereignis, so handelt es sich um einen Nachschaden, der nicht zu einer Erhöhung der Unfallrente führen kann.« (`asvg_nachschaden_zaehlt_nicht`)
@@ -38,15 +46,21 @@ Abgefragt am 29. Dezember 2026, OGH (Justiz): § 183 (44 Treffer, die ersten 10 
 ## Spannungen
 
 **Wortlautfragen:**
+* ‚Durch mehr als drei Monate‘: Ob der erste Tag der geänderten Minderung mitzählt, sagt der Text nicht; am letzten Tag der Monatsfrist gibt das Modell ‚offen‘.
+* Ob eine vorläufige Rente innerhalb der zwei Jahre ohne wesentliche Änderung geändert werden darf, ohne schon als Dauerrente festgestellt zu werden, sagt der Text nicht; ohne wesentliche Änderung gibt das Modell ‚offen‘.
 * ‚Immer nur in Zeiträumen von mindestens einem Jahr‘: Am Jahrestag der letzten Feststellung (und am zweiten Jahrestag des Versicherungsfalles) lässt der Text offen, ob das Jahr schon voll ist; das Modell gibt dort ‚offen‘.
 
 ## Befunde
 
-* Eine Rente wird nur geändert, wenn sich die Minderung der Erwerbsfähigkeit länger als drei Monate um mindestens 10 Prozentpunkte ändert oder dadurch ein Rentenanspruch oder die Schwerversehrtheit entsteht oder wegfällt. Nach zwei Jahren oder nach der Dauerrente höchstens einmal im Jahr.
+* Eine Dauerrente wird nur geändert, wenn die Änderung mehr als drei Monate anhält und mindestens 10 Prozentpunkte ausmacht oder einen Rentenanspruch oder die Schwerversehrtheit entstehen oder wegfallen lässt. Die erste Dauerrente kann ohne jede Änderung ganz neu bemessen werden. Nach zwei Jahren oder nach der Dauerrente geht es höchstens einmal im Jahr.
 * Kleine Renten (bis 25 Prozent) können mit Zustimmung, größere auf Antrag und bei gesicherter Verwendung abgefunden werden; bei wesentlicher Verschlimmerung lebt der Anspruch gekürzt um den abgefundenen Teil wieder auf.
 
 ## Nicht modelliert
 
+* @nicht-modelliert 10008147/p209/abs1/satz1: Wann die Versehrtenrente als vorläufige Rente zu gewähren ist (Entwicklung noch nicht absehbar); die Art der Feststellung ist Eingabe.
+* @nicht-modelliert 10008147/p209/abs2: Gesamtvergütung statt vorläufiger Rente.
+* @nicht-modelliert 10008147/p209/abs2/satz1: Gesamtvergütung in der Höhe des voraussichtlichen Rentenaufwandes (Ermessen und Prognose).
+* @nicht-modelliert 10008147/p209/abs2/satz2: Rente auf Antrag nach Ablauf des abgefundenen Zeitraums.
 * @nicht-modelliert 10008147/p184/abs5/satz1: Berechnung des Abfindungskapitals nach versicherungsmathematischen Grundsätzen, Näheres in einer Verordnung.
 * @nicht-modelliert 10008147/p184/abs5/satz2: Verordnungsermächtigung.
 * @nicht-modelliert 10008147/p184/abs5/satz3: Zustimmung des Hauptausschusses zur Verordnung.
@@ -56,7 +70,7 @@ Abgefragt am 29. Dezember 2026, OGH (Justiz): § 183 (44 Treffer, die ersten 10 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 183, 184 ASVG, OGH RS0084151, RS0084142, RS0106725 | `asvg_wesentlich_grenzen`, `asvg_jahresabstand`, `asvg_abfindung_klein`, `asvg_verschlimmerung_nach_abfindung`
+-- Modultabelle: §§ 183, 184, 209 ASVG, OGH RS0084203, RS0084336, RS0084151, RS0084142, RS0106725 | `asvg_wesentlich_grenzen`, `asvg_jahresabstand`, `asvg_abfindung_klein`, `asvg_verschlimmerung_nach_abfindung`
 
 namespace AustrianLawLean.ASVG.Rentenaenderung183
 
@@ -69,7 +83,8 @@ structure Aenderung where
   alt : Nat
   /-- Minderung der Erwerbsfähigkeit jetzt, in v. H. -/
   neu : Nat
-  /-- Erster Tag der geänderten Minderung. -/
+  /-- Erster Tag der geänderten Minderung (bei Anspruchs- und Schwerversehrtenwechsel: der
+      geänderten Verhältnisse). -/
   beginn : Datum
   /-- Letzter Tag, an dem die geänderte Minderung besteht (festgestellt oder prognostiziert). -/
   letzterTag : Datum
@@ -82,22 +97,32 @@ structure Aenderung where
   /-- Entsteht oder fällt die Schwerversehrtheit weg (§ 205 Abs 4)? -/
   schwerversehrtWechsel : Wertung := .offen
 
-/-- Änderung um mindestens 10 v. H. durch mehr als drei Monate. -/
-def zehnProzentDreiMonate (a : Aenderung) : Bool :=
-  (decide (a.alt + 10 ≤ a.neu) || decide (a.neu + 10 ≤ a.alt)) &&
-    Datum.lt (Versehrtenrente.dreiMonateNach a.beginn) a.letzterTag
+/-- Ändert sich die Minderung um mindestens 10 v. H.? -/
+def zehnPunkte (a : Aenderung) : Bool :=
+  decide (a.alt + 10 ≤ a.neu) || decide (a.neu + 10 ≤ a.alt)
+
+/-- Hält die Änderung mehr als drei Monate an? Nach dem Tag, an dem die Monatsfrist ab `beginn`
+    endet (`Versehrtenrente.dreiMonateNach`), ja; davor nein. Am Tag selbst offen: Zählt der erste
+    Tag der geänderten Minderung mit, sind es schon mehr als drei Monate, zählt er wie ein
+    Ereignistag nicht mit, noch nicht. -/
+def dauerUeberDreiMonate (a : Aenderung) : Wertung :=
+  if Datum.lt (Versehrtenrente.dreiMonateNach a.beginn) a.letzterTag then .ja
+  else if a.letzterTag = Versehrtenrente.dreiMonateNach a.beginn then .offen
+  else .nein
 
 /-- § 183 Abs 1: Liegt eine wesentliche Änderung der Verhältnisse vor, sodass der Träger die Rente
-    neu festzustellen hat? Die drei Fälle des zweiten Satzes stehen nebeneinander; die
-    Dreimonatsdauer nennt der Text nur beim ersten (Lesart). Nur eine tatsächliche, mit dem
-    Versicherungsfall zusammenhängende Änderung zählt. Vor dem 1. 1. 1992 keine Antwort.
+    neu festzustellen hat? Gegenstück ist eine Dauerrente (siehe `neuBemessung`). Die Dauer von mehr
+    als drei Monaten gilt in allen drei Fällen des zweiten Satzes: Der OGH (10ObS183/91, RS0084203)
+    hat die Beschränkung auf die 10 Prozentpunkte ausdrücklich verworfen. Nur eine tatsächliche,
+    mit dem Versicherungsfall zusammenhängende Änderung zählt. Vor dem 1. 1. 1992 keine Antwort.
     @key 10008147/p183/abs1/satz1
     @key 10008147/p183/abs1/satz2 -/
 def wesentlich (stichtag : Datum) (a : Aenderung) : Wertung :=
   if Datum.lt stichtag ⟨1992, 1, 1⟩ then .offen
   else Wertung.und (Wertung.und a.tatsaechlich a.ursaechlich)
-    (Wertung.oder (Wertung.ofBool (zehnProzentDreiMonate a))
-      (Wertung.oder a.anspruchswechsel a.schwerversehrtWechsel))
+    (Wertung.und (dauerUeberDreiMonate a)
+      (Wertung.oder (Wertung.ofBool (zehnPunkte a))
+        (Wertung.oder a.anspruchswechsel a.schwerversehrtWechsel)))
 
 /-- Beispiel: tatsächliche, ursächliche Änderung von `alt` auf `neu` ohne Anspruchs- und
     Schwerversehrtenwechsel. -/
@@ -110,27 +135,30 @@ theorem asvg_wesentlich_grenzen :
     wesentlich ⟨2026, 6, 1⟩ (muster 30 39 ⟨2026, 12, 31⟩) = .nein ∧
     wesentlich ⟨2026, 6, 1⟩ (muster 40 30 ⟨2026, 12, 31⟩) = .ja ∧
     wesentlich ⟨2026, 6, 1⟩ (muster 40 31 ⟨2026, 12, 31⟩) = .nein ∧
-    wesentlich ⟨2026, 6, 1⟩ (muster 30 40 ⟨2026, 4, 15⟩) = .nein ∧
+    wesentlich ⟨2026, 6, 1⟩ (muster 30 40 ⟨2026, 4, 15⟩) = .offen ∧
+    wesentlich ⟨2026, 6, 1⟩ (muster 30 40 ⟨2026, 4, 14⟩) = .nein ∧
     wesentlich ⟨1991, 12, 31⟩ (muster 30 50 ⟨2026, 12, 31⟩) = .offen ∧
     wesentlich ⟨1992, 1, 1⟩ (muster 30 50 ⟨2026, 12, 31⟩) = .ja := by decide
 
-/-- Eine Änderung nur unter 10 v. H. ist wesentlich, wenn sie einen Anspruch oder die
-    Schwerversehrtheit entstehen oder wegfallen lässt. -/
+/-- Eine Änderung unter 10 v. H. ist wesentlich, wenn sie einen Anspruch oder die
+    Schwerversehrtheit entstehen oder wegfallen lässt und mehr als drei Monate anhält. -/
 theorem asvg_wesentlich_ohne_zehn :
-    wesentlich ⟨2026, 6, 1⟩ { muster 15 20 ⟨2026, 2, 1⟩ with anspruchswechsel := .ja } = .ja ∧
-    wesentlich ⟨2026, 6, 1⟩ { muster 45 50 ⟨2026, 2, 1⟩ with schwerversehrtWechsel := .ja } = .ja ∧
-    wesentlich ⟨2026, 6, 1⟩ { muster 15 20 ⟨2026, 2, 1⟩ with anspruchswechsel := .offen } = .offen := by
+    wesentlich ⟨2026, 6, 1⟩ { muster 15 20 ⟨2026, 12, 31⟩ with anspruchswechsel := .ja } = .ja ∧
+    wesentlich ⟨2026, 6, 1⟩ { muster 45 50 ⟨2026, 12, 31⟩ with schwerversehrtWechsel := .ja } = .ja ∧
+    wesentlich ⟨2026, 6, 1⟩ { muster 15 20 ⟨2026, 12, 31⟩ with anspruchswechsel := .offen } = .offen ∧
+    wesentlich ⟨2026, 6, 1⟩ { muster 15 20 ⟨2026, 2, 1⟩ with anspruchswechsel := .ja } = .nein ∧
+    wesentlich ⟨2026, 6, 1⟩ { muster 45 50 ⟨2026, 2, 1⟩ with schwerversehrtWechsel := .ja } = .nein := by
   decide
 
 theorem asvg_falsche_einschaetzung_zaehlt_nicht (d : Datum) (a : Aenderung)
     (h : a.tatsaechlich = .nein) (hd : Datum.lt d ⟨1992, 1, 1⟩ = false) : wesentlich d a = .nein := by
   simp [wesentlich, hd, h]
-  cases a.ursaechlich <;> cases (Wertung.oder _ _) <;> rfl
+  cases a.ursaechlich <;> cases dauerUeberDreiMonate a <;> cases (Wertung.oder _ _) <;> rfl
 
 theorem asvg_nachschaden_zaehlt_nicht (d : Datum) (a : Aenderung)
     (h : a.ursaechlich = .nein) (hd : Datum.lt d ⟨1992, 1, 1⟩ = false) : wesentlich d a = .nein := by
   simp [wesentlich, hd, h]
-  cases a.tatsaechlich <;> cases (Wertung.oder _ _) <;> rfl
+  cases a.tatsaechlich <;> cases dauerUeberDreiMonate a <;> cases (Wertung.oder _ _) <;> rfl
 
 /-- Vergleich eines Tages mit dem Ablauf eines Jahreszeitraums ab `d`: davor nein, am Jahrestag offen,
     danach ja. -/
@@ -139,9 +167,60 @@ def nachJahrestag (d : Datum) (jahre : Nat) (tag : Datum) : Wertung :=
   else if tag = Datum.plusJahre d jahre then .offen
   else .ja
 
+/-- Art der Feststellung einer Rente. -/
+inductive Feststellung where
+  | vorlaeufig
+  | dauerrente
+  deriving DecidableEq, Repr
+
+/-- §§ 183 Abs 1, 209 Abs 1: Darf die Rente am `stichtag` neu bemessen werden? `letzte` ist die Art
+    der bisherigen, `naechste` die der neuen Feststellung. Nach einer Dauerrente nur bei wesentlicher
+    Änderung. Die erste Dauerrente nach einer vorläufigen Rente setzt innerhalb der zwei Jahre keine
+    Änderung voraus. Wird nach Ablauf der zwei Jahre noch von einer vorläufigen Rente ausgegangen,
+    steht diese der Dauerrente gleich (RS0084145). Ändert der Träger innerhalb der zwei Jahre nur die
+    vorläufige Rente, genügt eine wesentliche Änderung; ob sie nötig ist, ist offen (Bindung erst an
+    die Dauerrente, RS0084181). Am zweiten Jahrestag zählt nur, was in beiden Lagen gilt. Eine
+    vorläufige Rente nach einer Dauerrente oder nach Ablauf der zwei Jahre gibt es nicht (`none`).
+    Vor dem 1. 1. 1992 offen.
+    @key 10008147/p209/abs1/satz2 -/
+def neuBemessung (stichtag versFall : Datum) (letzte naechste : Feststellung) (a : Aenderung) :
+    Option Wertung :=
+  let nurSicher : Wertung := if wesentlich stichtag a = .ja then .ja else .offen
+  match letzte, naechste with
+  | .dauerrente, .vorlaeufig => none
+  | .dauerrente, .dauerrente => some (wesentlich stichtag a)
+  | .vorlaeufig, _ =>
+    if Datum.lt stichtag ⟨1992, 1, 1⟩ then some .offen
+    else match nachJahrestag versFall 2 stichtag, naechste with
+      | .nein, .dauerrente => some .ja
+      | .nein, .vorlaeufig => some nurSicher
+      | .ja, .dauerrente => some (wesentlich stichtag a)
+      | .ja, .vorlaeufig => none
+      | .offen, _ => some nurSicher
+
+theorem asvg_erste_dauerrente_ohne_aenderung :
+    neuBemessung ⟨2026, 6, 1⟩ ⟨2025, 3, 1⟩ .vorlaeufig .dauerrente
+      { muster 30 30 ⟨2026, 12, 31⟩ with tatsaechlich := .nein } = some .ja ∧
+    neuBemessung ⟨2026, 6, 1⟩ ⟨2020, 3, 1⟩ .dauerrente .dauerrente
+      { muster 30 30 ⟨2026, 12, 31⟩ with tatsaechlich := .nein } = some .nein ∧
+    neuBemessung ⟨2026, 6, 1⟩ ⟨2020, 3, 1⟩ .vorlaeufig .dauerrente (muster 30 30 ⟨2026, 12, 31⟩) = some .nein ∧
+    neuBemessung ⟨2026, 6, 1⟩ ⟨2025, 3, 1⟩ .vorlaeufig .vorlaeufig (muster 30 30 ⟨2026, 12, 31⟩) = some .offen ∧
+    neuBemessung ⟨2026, 6, 1⟩ ⟨2025, 3, 1⟩ .vorlaeufig .vorlaeufig (muster 30 40 ⟨2026, 12, 31⟩) = some .ja ∧
+    neuBemessung ⟨2026, 3, 1⟩ ⟨2024, 3, 1⟩ .vorlaeufig .dauerrente (muster 30 30 ⟨2026, 12, 31⟩) = some .offen ∧
+    neuBemessung ⟨2026, 3, 2⟩ ⟨2024, 3, 1⟩ .vorlaeufig .vorlaeufig (muster 30 40 ⟨2026, 12, 31⟩) = none ∧
+    neuBemessung ⟨2026, 6, 1⟩ ⟨2025, 3, 1⟩ .dauerrente .vorlaeufig (muster 30 40 ⟨2026, 12, 31⟩) = none ∧
+    neuBemessung ⟨1991, 12, 31⟩ ⟨1990, 3, 1⟩ .vorlaeufig .dauerrente (muster 30 40 ⟨2026, 12, 31⟩) = some .offen ∧
+    neuBemessung ⟨1992, 1, 1⟩ ⟨1990, 3, 1⟩ .vorlaeufig .dauerrente (muster 30 40 ⟨2026, 12, 31⟩) = some .ja := by
+  decide
+
 /-- § 183 Abs 2: Steht die Zeitschranke einer Neufeststellung am `tag` nicht entgegen? Sie greift,
     wenn zwei Jahre seit dem Versicherungsfall abgelaufen sind oder innerhalb dieser Frist die
-    Dauerrente festgestellt wurde; dann nur nach mindestens einem Jahr seit der letzten Feststellung.
+    Dauerrente festgestellt wurde (bis zum `tag`); dann nur nach mindestens einem Jahr seit der letzten
+    Feststellung. `letzte` ist der Tag, an dem die letzte Feststellung der Dauerrente zugestellt,
+    rechtskräftig (Urteil) oder wirksam (Vergleich) wurde (RS0084222); `tag` der Tag, ab dem die neue
+    Feststellung wirken soll. Der Bescheid darf früher ergehen (RS0084218).
+    Eine bis zum `tag` festgestellte Dauerrente zählt nur, solange die zwei Jahre nicht ohnehin
+    abgelaufen sind; dann liegt sie von selbst innerhalb der Frist.
     Sie greift nicht, wenn dazwischen eine Heilbehandlung abgeschlossen (`heilbehandlung`) oder eine
     vorübergehende Verschlimmerung wieder behoben wurde (`behoben`). Vor dem 1. 1. 1992 offen.
     @key 10008147/p183/abs2/satz1
@@ -152,7 +231,7 @@ def zeitschrankeFrei (versFall letzte tag : Datum) (dauerrente : Option Datum)
   else
     let dauerInFrist : Bool :=
       match dauerrente with
-      | some d => Datum.le d (Datum.plusJahre versFall 2)
+      | some d => Datum.le d tag
       | none => false
     let greift : Wertung := Wertung.oder (nachJahrestag versFall 2 tag) (Wertung.ofBool dauerInFrist)
     Wertung.oder (Wertung.ofBool (heilbehandlung || behoben))
@@ -213,24 +292,33 @@ theorem asvg_anhoerung :
     sozialhilfeAnzuhoeren 26 true = true ∧ sozialhilfeAnzuhoeren 25 true = false ∧
     sozialhilfeAnzuhoeren 26 false = false := by decide
 
+/-- Ergebnis nach § 184 Abs 3. `keinAnspruchAusAbs3` sagt nichts über einen nicht abgefundenen Teil
+    der Rente. -/
+inductive NachAbfindung where
+  | rente (jahresCent : Nat)
+  | keinAnspruchAusAbs3
+  | offen
+  deriving DecidableEq, Repr
+
 /-- § 184 Abs 3: Jahresrente nach einer Abfindung. `bgl` Bemessungsgrundlage (Cent je Jahr),
     `neu` die nachträglich verschlimmerte Minderung, `abgefunden` der Grad der abgefundenen Rente,
     `verschlimmerung` die wesentliche Verschlimmerung im Sinne des § 183 Abs 1 zweiter Satz. Ohne
-    Verschlimmerung gibt Abs 3 keinen Anspruch (`none`); bei offener ebenso.
+    Verschlimmerung gibt Abs 3 keinen Anspruch, bei offener ist das Ergebnis offen.
     @key 10008147/p184/abs3/satz1
     @key 10008147/p184/abs3/satz2 -/
-def renteNachAbfindung (bgl neu abgefunden : Nat) (verschlimmerung : Wertung) : Option Nat :=
+def renteNachAbfindung (bgl neu abgefunden : Nat) (verschlimmerung : Wertung) : NachAbfindung :=
   match verschlimmerung with
-  | .ja => some (Versehrtenrente.jahresrente bgl neu - Versehrtenrente.jahresrente bgl abgefunden)
-  | _ => none
+  | .ja => .rente (Versehrtenrente.jahresrente bgl neu - Versehrtenrente.jahresrente bgl abgefunden)
+  | .nein => .keinAnspruchAusAbs3
+  | .offen => .offen
 
 theorem asvg_verschlimmerung_nach_abfindung :
-    renteNachAbfindung 3000000 40 20 .ja = some 400000 ∧
-    renteNachAbfindung 3000000 40 20 .offen = none ∧
-    renteNachAbfindung 3000000 40 20 .nein = none := by decide
+    renteNachAbfindung 3000000 40 20 .ja = .rente 400000 ∧
+    renteNachAbfindung 3000000 40 20 .offen = .offen ∧
+    renteNachAbfindung 3000000 40 20 .nein = .keinAnspruchAusAbs3 := by decide
 
 /-- Nach einer Abfindung ist die Rente nie höher als ohne. -/
-theorem asvg_abfindung_kuerzt (bgl neu abg r : Nat) (h : renteNachAbfindung bgl neu abg .ja = some r) :
+theorem asvg_abfindung_kuerzt (bgl neu abg r : Nat) (h : renteNachAbfindung bgl neu abg .ja = .rente r) :
     r ≤ Versehrtenrente.jahresrente bgl neu := by
   simp [renteNachAbfindung] at h
   omega
@@ -256,13 +344,15 @@ theorem asvg_abfindung_laesst_heilbehandlung :
     beruehrt .heilbehandlung = some false ∧ beruehrt .hilfsmittel = some false ∧
     beruehrt .hinterbliebene = some false ∧ beruehrt .versehrtenrente = none := by decide
 
-/-- Grenzen der Zeitschranke: ab 1. 1. 1992; die Dauerrente zählt nur, wenn sie innerhalb der zwei
-    Jahre festgestellt wurde (auch am Jahrestag). -/
+/-- Grenzen der Zeitschranke: ab 1. 1. 1992; die Dauerrente zählt ab dem Tag ihrer Feststellung, eine
+    erst spätere nicht. -/
 theorem asvg_zeitschranke_grenzen :
     zeitschrankeFrei ⟨1991, 6, 1⟩ ⟨1991, 10, 1⟩ ⟨1992, 1, 1⟩ none false false = .ja ∧
     zeitschrankeFrei ⟨2025, 6, 1⟩ ⟨2027, 1, 1⟩ ⟨2027, 6, 1⟩ (some ⟨2027, 6, 1⟩) false false = .nein ∧
     zeitschrankeFrei ⟨2025, 6, 1⟩ ⟨2027, 1, 1⟩ ⟨2027, 6, 1⟩ (some ⟨2027, 6, 2⟩) false false = .offen ∧
-    zeitschrankeFrei ⟨2025, 6, 1⟩ ⟨2027, 1, 1⟩ ⟨2027, 5, 1⟩ (some ⟨2027, 12, 1⟩) false false = .ja := by
+    zeitschrankeFrei ⟨2025, 6, 1⟩ ⟨2027, 1, 1⟩ ⟨2027, 5, 1⟩ (some ⟨2027, 12, 1⟩) false false = .ja ∧
+    zeitschrankeFrei ⟨2025, 6, 1⟩ ⟨2026, 1, 10⟩ ⟨2026, 6, 1⟩ (some ⟨2027, 1, 1⟩) false false = .ja ∧
+    zeitschrankeFrei ⟨2025, 6, 1⟩ ⟨2026, 1, 10⟩ ⟨2026, 6, 1⟩ (some ⟨2026, 6, 1⟩) false false = .nein := by
   decide
 
 end AustrianLawLean.ASVG.Rentenaenderung183

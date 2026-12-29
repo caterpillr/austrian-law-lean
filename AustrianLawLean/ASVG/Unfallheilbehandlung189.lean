@@ -91,6 +91,7 @@ Abgefragt am 29. Dezember 2026, OGH (Justiz): § 189 (8 Treffer), § 191 (9), §
 * @nicht-modelliert 10008147/p194/t1/satz2: Inhalt der Richtlinien.
 * Art und Umfang der Leistungen im Einzelnen und die Satzungen der Träger sind Eingaben.
 * @nicht-modelliert 10008147/p195/abs1/satz2: Das Familiengeld kann unmittelbar an die Angehörigen ausgezahlt werden (Zahlungsweg).
+* @nicht-modelliert 10008147/p197/abs2/satz4: Die Versagung nimmt den Leistungsansprüchen der Hinterbliebenen nach dem Ableben nichts vorweg; deren Voraussetzungen stehen bei den Hinterbliebenenleistungen.
 * @nicht-modelliert 10008147/p195/abs4/satz3: Spätere gesetzliche oder kollektivvertragliche Bezugserhöhungen bleiben außer Betracht; der Vergleichsbetrag ist Eingabe ohne sie.
 
 **Annahmen:** Die Fassungen gelten ab den Inkrafttretensdaten der Dokumente (§ 189 ab 1. 1. 2005, § 191 ab 1. 1. 1977, § 192 ab 1. 9. 2010, § 195 ab 19. 1. 2017, § 197 ab 1. 1. 2010, § 194a ab 1. 1. 1983, § 196 ab 1. 1. 1982); davor geben die Funktionen mit Stichtag keine Antwort. Die Funktionen ohne Stichtag (zu §§ 189, 190, Teile von §§ 195 und 197) rechnen die geltende Fassung.
@@ -195,9 +196,8 @@ theorem asvg_subsidiaer :
 /-- § 191 Abs 2 Satz 1 und 3: Zieht der Träger der Unfallversicherung die Leistungen an sich, zeigt er
     der Krankenversicherung den Tag an (`ab`); von diesem Zeitpunkt an besteht gegen die
     Krankenversicherung kein Anspruch auf die entsprechenden Leistungen. `art189`: Leistung der in
-    § 189 Abs 2 bezeichneten Art (Krankengeld zählt nicht, RS0083928). Ergebnis: Besteht an diesem
-    Tag noch ein Anspruch gegen die Krankenversicherung aus diesem Grund ausgeschlossen? `true`, wenn
-    er durch das Ansichziehen wegfällt.
+    § 189 Abs 2 bezeichneten Art (Krankengeld zählt nicht, RS0083928). Ergebnis: `true`, wenn der
+    Anspruch gegen die Krankenversicherung an diesem Tag weggefallen ist.
     @key 10008147/p191/abs2/satz1
     @key 10008147/p191/abs2/satz3 -/
 def kvAnspruchWeggefallen (ab : Option Datum) (art189 : Bool) (tag : Datum) : Bool :=
@@ -305,19 +305,23 @@ theorem asvg_tagesbetrag_beispiel :
 
 /-- § 195 Abs 4 Satz 1 und 2: Anteil des Familien- oder Taggeldes in Hälften: `0` keines (Pension aus
     der gesetzlichen Pensionsversicherung oder mehr als die Hälfte der Bezüge vor der
-    Arbeitsunfähigkeit), `1` die Hälfte (genau die Hälfte), `2` voll. `weiter` und `vorher`: Geld- und
+    Arbeitsunfähigkeit), `1` die Hälfte (genau die Hälfte), `2` voll. Wird nichts weiterbezogen
+    (`weiter = 0`), auch wenn vorher keine Bezüge da waren, gebührt es voll. `weiter` und `vorher`: Geld- und
     Sachbezüge in Cent; spätere gesetzliche oder kollektivvertragliche Erhöhungen bleiben außer
     Betracht (Abs 4 Satz 3, `weiter` ohne sie anzugeben).
     @key 10008147/p195/abs4/satz1
     @key 10008147/p195/abs4/satz2 -/
 def haelften (pension : Bool) (weiter vorher : Nat) : Nat :=
-  if pension || decide (vorher < 2 * weiter) then 0
+  if pension then 0
+  else if weiter = 0 then 2
+  else if decide (vorher < 2 * weiter) then 0
   else if 2 * weiter = vorher then 1
   else 2
 
 theorem asvg_haelfte_genau :
     haelften false 100000 200000 = 1 ∧ haelften false 100001 200000 = 0 ∧
-    haelften false 99999 200000 = 2 ∧ haelften true 0 200000 = 0 := by decide
+    haelften false 99999 200000 = 2 ∧ haelften true 0 200000 = 0 ∧
+    haelften false 0 0 = 2 ∧ haelften true 0 0 = 0 ∧ haelften false 1 0 = 0 := by decide
 
 /-- § 195 Abs 1 Satz 1 und Abs 7: Gebührt überhaupt Familien- oder Taggeld? Anstaltspflege als
     Unfallheilbehandlung oder durch die Krankenversicherung wegen der Folgen des Arbeitsunfalles
@@ -440,16 +444,6 @@ def angehoerigenRente (versagteRente versagteZuschuesse : Nat) : Nat × Nat :=
 theorem asvg_197_haelfte :
     angehoerigenRente 100000 20000 = (70000, 70000) ∧
     angehoerigenRente 100001 0 = (50000, 50001) := by decide
-
-/-- § 197 Abs 2 Satz 4: Ansprüche der Hinterbliebenen nach dem Ableben werden dadurch nicht
-    vorweggenommen: Die Angehörigenrente endet mit der Versagung oder dem Tod.
-    @key 10008147/p197/abs2/satz4 -/
-def angehoerigenRenteLaeuft (versagungLaeuft versicherterLebt : Bool) : Bool :=
-  versagungLaeuft && versicherterLebt
-
-theorem asvg_197_ende :
-    angehoerigenRenteLaeuft true true = true ∧ angehoerigenRenteLaeuft true false = false ∧
-    angehoerigenRenteLaeuft false true = false := by decide
 
 theorem asvg_192_ab_september_2010 :
     heilbehandlungAb .bauern ⟨2010, 1, 1⟩ ⟨2010, 9, 1⟩ .nein = .ja := by decide

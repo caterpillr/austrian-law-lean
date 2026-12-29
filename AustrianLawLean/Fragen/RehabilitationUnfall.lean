@@ -15,23 +15,33 @@ open AustrianLawLean.Grundlagen AustrianLawLean.Grundlagen.Wertung
 open AustrianLawLean.ASVG
 
 /-- **Frage:** Kann meine Unfallrente in Österreich später gekürzt werden?
-    **Antwort:** Ja. Die Rente wird neu festgestellt, wenn sich Ihre Minderung der Erwerbsfähigkeit
-    tatsächlich und länger als drei Monate um mindestens 10 Prozentpunkte bessert. Bei einer
-    Besserung um weniger bleibt sie, außer dadurch entfällt der Rentenanspruch oder die
-    Schwerversehrtheit. Ein bloß anderes Gutachten zum gleichen Zustand genügt nicht. -/
+    **Antwort:** Ja. Eine vorläufige Rente in den ersten zwei Jahren kann bei der ersten Dauerrente
+    ganz neu bemessen werden, auch ohne dass sich Ihr Zustand geändert hat. Eine Dauerrente wird nur
+    bei einer wesentlichen Änderung neu festgestellt, die länger als drei Monate anhält, etwa bei einer
+    Besserung um mindestens 10 Prozentpunkte. Es genügt auch, dass dadurch der Rentenanspruch oder
+    die Schwerversehrtheit wegfällt. Ein bloß anderes Gutachten zum gleichen Zustand genügt dann
+    nicht. -/
 theorem frage_unfallrente_kuerzung :
-    Rentenaenderung183.wesentlich ⟨2026, 6, 1⟩ (Rentenaenderung183.muster 40 30 ⟨2026, 12, 31⟩) = .ja ∧
-    Rentenaenderung183.wesentlich ⟨2026, 6, 1⟩ (Rentenaenderung183.muster 40 31 ⟨2026, 12, 31⟩) = .nein := by
+    Rentenaenderung183.neuBemessung ⟨2026, 6, 1⟩ ⟨2025, 3, 1⟩ .vorlaeufig .dauerrente
+      { Rentenaenderung183.muster 40 40 ⟨2026, 12, 31⟩ with tatsaechlich := .nein } = some .ja ∧
+    Rentenaenderung183.neuBemessung ⟨2026, 6, 1⟩ ⟨2020, 3, 1⟩ .dauerrente .dauerrente
+      (Rentenaenderung183.muster 40 30 ⟨2026, 12, 31⟩) = some .ja ∧
+    Rentenaenderung183.neuBemessung ⟨2026, 6, 1⟩ ⟨2020, 3, 1⟩ .dauerrente .dauerrente
+      (Rentenaenderung183.muster 40 31 ⟨2026, 12, 31⟩) = some .nein := by
   decide
 
 /-- **Frage:** Mein Zustand hat sich nach dem Arbeitsunfall in Österreich verschlechtert. Bekomme ich
     mehr Rente?
-    **Antwort:** Ja, wenn die Verschlechterung mit dem Unfall zusammenhängt und länger als drei Monate
-    mindestens 10 Prozentpunkte ausmacht. Sie können die Neufeststellung beantragen. Zwei Jahre nach
-    dem Unfall oder nach der Dauerrente geht das meist nur, wenn seit der letzten Feststellung ein
-    Jahr vergangen ist. -/
+    **Antwort:** Ja, bei einer Dauerrente, wenn die Verschlechterung mit dem Unfall zusammenhängt,
+    länger als drei Monate anhält und mindestens 10 Prozentpunkte ausmacht. Bei der ersten Dauerrente
+    nach einer vorläufigen Rente wird ohnehin neu bemessen. Sie können die Neufeststellung
+    beantragen. Zwei Jahre nach dem Unfall oder nach der Dauerrente geht das meist nur, wenn seit der
+    letzten Feststellung ein Jahr vergangen ist. -/
 theorem frage_unfallrente_erhoehung :
-    Rentenaenderung183.wesentlich ⟨2026, 6, 1⟩ (Rentenaenderung183.muster 30 40 ⟨2026, 12, 31⟩) = .ja ∧
+    Rentenaenderung183.neuBemessung ⟨2026, 6, 1⟩ ⟨2020, 3, 1⟩ .dauerrente .dauerrente
+      (Rentenaenderung183.muster 30 40 ⟨2026, 12, 31⟩) = some .ja ∧
+    Rentenaenderung183.neuBemessung ⟨2026, 6, 1⟩ ⟨2025, 3, 1⟩ .vorlaeufig .dauerrente
+      (Rentenaenderung183.muster 30 35 ⟨2026, 12, 31⟩) = some .ja ∧
     Rentenaenderung183.zeitschrankeFrei ⟨2020, 3, 1⟩ ⟨2026, 3, 1⟩ ⟨2026, 9, 1⟩ none false false = .nein := by
   decide
 
@@ -39,7 +49,7 @@ theorem frage_unfallrente_erhoehung :
     **Antwort:** Möglich ist es. Eine Rente bis 25 Prozent der Vollrente kann mit Ihrer Zustimmung
     abgefunden werden. Eine höhere nur auf Ihren Antrag und wenn gesichert ist, dass Sie das Geld
     zweckmäßig verwenden. Ein Anspruch darauf besteht nicht. -/
-theorem frage_abfindung :
+theorem frage_unfallrente_abfindung :
     Rentenaenderung183.abfindung ⟨2026, 1, 1⟩ 20 true false = .kann ∧
     Rentenaenderung183.abfindung ⟨2026, 1, 1⟩ 30 true false = .ausgeschlossen ∧
     Rentenaenderung183.abfindung ⟨2026, 1, 1⟩ 30 false true .ja = .kann := by
