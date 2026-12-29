@@ -681,6 +681,7 @@ import AustrianLawLean.ASVG.Alterspension253
 import AustrianLawLean.ASVG.Angehoerige123
 import AustrianLawLean.ASVG.Anstaltspflege144
 import AustrianLawLean.ASVG.Arbeitsunfall
+import AustrianLawLean.ASVG.Aufsicht448
 import AustrianLawLean.ASVG.Auftraggeberhaftung67a
 import AustrianLawLean.ASVG.AusgleichszulageAnspruch
 import AustrianLawLean.ASVG.AusgleichszulageFeststellung
@@ -749,6 +750,7 @@ import AustrianLawLean.ASVG.Leistungsantrag361
 import AustrianLawLean.ASVG.Leistungszustaendigkeit126
 import AustrianLawLean.ASVG.Lohnabzug60
 import AustrianLawLean.ASVG.Meldungen
+import AustrianLawLean.ASVG.Mitwirkung457
 import AustrianLawLean.ASVG.Mutterschaft157
 import AustrianLawLean.ASVG.Nettoeinkommen292
 import AustrianLawLean.ASVG.NeutraleZeiten234
@@ -781,15 +783,18 @@ import AustrianLawLean.ASVG.Unfallverhuetung185
 import AustrianLawLean.ASVG.Unfallversicherungsbeitrag
 import AustrianLawLean.ASVG.Verfahrensarten354
 import AustrianLawLean.ASVG.Verjaehrung68
+import AustrianLawLean.ASVG.Vermoegen446
 import AustrianLawLean.ASVG.Versehrtenrente
 import AustrianLawLean.ASVG.VersicherungsBeginn10
 import AustrianLawLean.ASVG.VersicherungsEnde11
 import AustrianLawLean.ASVG.VersicherungsfallPension223
 import AustrianLawLean.ASVG.VersicherungsmonatPension231
+import AustrianLawLean.ASVG.Verwaltungskoerper420
 import AustrianLawLean.ASVG.Verwaltungsverfahren410
 import AustrianLawLean.ASVG.Verwirkung88
 import AustrianLawLean.ASVG.Verzugszinsen59
 import AustrianLawLean.ASVG.Vollversicherung4
+import AustrianLawLean.ASVG.Vorsitz430
 import AustrianLawLean.ASVG.Vorsorge132
 import AustrianLawLean.ASVG.Wartezeit124
 import AustrianLawLean.ASVG.WartezeitPension236
@@ -2576,6 +2581,7 @@ import AustrianLawLean.Fragen.KarenzUndElternteilzeit
 import AustrianLawLean.Fragen.Kartellgericht
 import AustrianLawLean.Fragen.Kartellrecht
 import AustrianLawLean.Fragen.Kartellschaden
+import AustrianLawLean.Fragen.KassenGremienAufsicht
 import AustrianLawLean.Fragen.Kassenvertrag
 import AustrianLawLean.Fragen.Katastrophenfonds
 import AustrianLawLean.Fragen.Katastrophenhilfe
