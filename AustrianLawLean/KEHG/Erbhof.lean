@@ -133,12 +133,13 @@ def sofortFaelligW (uebertragung frist : Datum) (anFamilie versorgtAufHof : Bool
 
 /-- Besteht eine Pflicht zur Nachtragserbteilung (§ 21 Abs 1 und 3, § 22 Abs 1)? Ein Erwerb durch Angehörige (`anFamilie`) ist nach dem Wortlaut nur für Ehegatte,
     Elternteil und Kind ausgenommen. `erloes`, `uebernahmswert`, `verbesserungen`, `verwendet` in Cent;
-    `uebertragung` muss innerhalb der zehn Jahre liegen (Lesart: am Tag des Fristendes noch rechtzeitig). -/
+    `uebertragung` muss innerhalb der zehn Jahre liegen (Lesart: am Tag des Fristendes noch rechtzeitig). `verkuerzung`: ob der weichende Miterbe
+    gegenüber der nichtbäuerlichen Erbfolge verkürzt ist (RS0050443). -/
 def nachtragPflicht (tod volljaehrig uebertragung : Datum) (minderjaehrigBeiTod anFamilie weitereGeradeLinie tausch : Bool)
-    (erloes uebernahmswert verbesserungen verwendet : Int) : Wertung :=
+    (erloes uebernahmswert verbesserungen verwendet : Int) (verkuerzung : Wertung) : Wertung :=
   let w := mitFassung uebertragung
     (nachtragsPflicht (rechtzeitig (nachtragsfristRechnerisch tod volljaehrig minderjaehrigBeiTod) uebertragung)
-      anFamilie (offenerBetrag erloes uebernahmswert verbesserungen verwendet))
+      anFamilie (offenerBetrag erloes uebernahmswert verbesserungen verwendet) verkuerzung)
   if weitereGeradeLinie || tausch then Wertung.und .offen w else w
 
 /-- Ist das Antragsrecht auf Nachtragserbteilung am Tag `antrag` noch da (§ 22 Abs 2 Satz 2)? Es erlischt drei Jahre nach der Einverleibung des
@@ -177,11 +178,14 @@ example : sofortFaelligW ⟨2029, 3, 3⟩ ⟨2029, 3, 2⟩ false false = .nein :
 example : sofortFaelligW ⟨2028, 6, 1⟩ ⟨2029, 3, 2⟩ true false = .nein := by decide
 
 /-- Die Nachtragserbteilung: Verkauf eines Hofes mit Übernahmswert 100 000 Euro um 150 000 Euro, ohne Verbesserungen, zwei Jahre nach dem Tod. -/
-example : nachtragPflicht ⟨2020, 6, 15⟩ ⟨2030, 1, 1⟩ ⟨2022, 6, 15⟩ false false false false 15000000 10000000 0 0 = .ja := by decide
+example : nachtragPflicht ⟨2020, 6, 15⟩ ⟨2030, 1, 1⟩ ⟨2022, 6, 15⟩ false false false false 15000000 10000000 0 0 .ja = .ja := by decide
+/-- Ohne festgestellte Verkürzung des weichenden Miterben (RS0050443) bleibt es offen; steht fest, dass er nicht verkürzt ist, besteht keine Pflicht. -/
+example : nachtragPflicht ⟨2020, 6, 15⟩ ⟨2030, 1, 1⟩ ⟨2022, 6, 15⟩ false false false false 15000000 10000000 0 0 .offen = .offen := by decide
+example : nachtragPflicht ⟨2020, 6, 15⟩ ⟨2030, 1, 1⟩ ⟨2022, 6, 15⟩ false false false false 15000000 10000000 0 0 .nein = .nein := by decide
 /-- Gleicher Fall, Verkauf an das Kind: keine Nachtragserbteilung. -/
-example : nachtragPflicht ⟨2020, 6, 15⟩ ⟨2030, 1, 1⟩ ⟨2022, 6, 15⟩ false true false false 15000000 10000000 0 0 = .nein := by decide
+example : nachtragPflicht ⟨2020, 6, 15⟩ ⟨2030, 1, 1⟩ ⟨2022, 6, 15⟩ false true false false 15000000 10000000 0 0 .ja = .nein := by decide
 /-- Der Erlös bleibt im Verwendungsbetrag: nichts herauszugeben. -/
-example : nachtragPflicht ⟨2020, 6, 15⟩ ⟨2030, 1, 1⟩ ⟨2022, 6, 15⟩ false false false false 15000000 10000000 0 5000000 = .nein := by decide
+example : nachtragPflicht ⟨2020, 6, 15⟩ ⟨2030, 1, 1⟩ ⟨2022, 6, 15⟩ false false false false 15000000 10000000 0 5000000 .ja = .nein := by decide
 
 example : antragRechtzeitigW ⟨2025, 1, 1⟩ ⟨2028, 1, 1⟩ = .ja := by decide
 /-- Die Frist endet am Samstag 1. 1. 2028; am Sonntag 2. 1. ist es offen (Art 5 EuFrÜb: Montag 3. 1.), am Dienstag 4. 1. nicht mehr. -/
@@ -196,9 +200,9 @@ theorem angehoerige_nie_sofort (u f : Datum) : sofortFaellig u f true = false :=
   simp [sofortFaellig]
 
 /-- Verkauf an ein Enkelkind (`weitereGeradeLinie`): Wortlaut und Rechtssatz gehen auseinander, also offen. -/
-example : nachtragPflicht ⟨2020, 6, 15⟩ ⟨2030, 1, 1⟩ ⟨2022, 6, 15⟩ false false true false 15000000 10000000 0 0 = .offen := by decide
+example : nachtragPflicht ⟨2020, 6, 15⟩ ⟨2030, 1, 1⟩ ⟨2022, 6, 15⟩ false false true false 15000000 10000000 0 0 .ja = .offen := by decide
 /-- Erwerb durch Tausch: Umfang des Wegfalls nicht gerechnet. -/
-example : nachtragPflicht ⟨2020, 6, 15⟩ ⟨2030, 1, 1⟩ ⟨2022, 6, 15⟩ false false false true 15000000 10000000 0 0 = .offen := by decide
+example : nachtragPflicht ⟨2020, 6, 15⟩ ⟨2030, 1, 1⟩ ⟨2022, 6, 15⟩ false false false true 15000000 10000000 0 0 .ja = .offen := by decide
 /-- Solange der Nachkomme auf dem Hof erhalten wird, ist seine Abfindung nicht sofort zu zahlen. -/
 example : sofortFaelligW ⟨2028, 6, 1⟩ ⟨2029, 3, 2⟩ false true = .nein := by decide
 

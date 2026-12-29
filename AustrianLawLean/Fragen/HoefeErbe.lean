@@ -40,13 +40,13 @@ theorem frage_kaernten_flaeche :
   decide
 
 /-- **Frage:** Der Anerbe in Kärnten verkauft den Hof zwei Jahre nach dem Tod der Eltern an einen Fremden. Der Erlös beträgt 150 000 Euro, der
-Übernahmswert 100 000 Euro, Verbesserungen gibt es keine. Muss er etwas herausgeben?
+Übernahmswert 100 000 Euro, Verbesserungen gibt es keine, und die weichenden Erben sind dadurch gegenüber der allgemeinen Erbfolge verkürzt. Muss er etwas herausgeben?
 **Antwort:** Ja, den Mehrbetrag von 50 000 Euro, weil der Verkauf innerhalb von zehn Jahren nach dem Tod erfolgt (§ 21 Kärntner Erbhöfegesetz 1990).
 Soweit er den Erlös innerhalb von zwei Jahren für gleichwertige Grundstücke oder zur Erhaltung oder Steigerung der Leistungsfähigkeit des Erbhofs
-verwendet, entfällt die Pflicht (§ 22 Abs 1). -/
+verwendet, entfällt die Pflicht (§ 22 Abs 1). Die Verkürzung verlangt die Rechtsprechung (RS0050443); steht sie nicht fest, ist die Antwort offen. -/
 theorem frage_nachtrag_kaernten :
-    AustrianLawLean.KEHG.Erbhof.nachtragPflicht ⟨2020, 6, 15⟩ ⟨2030, 1, 1⟩ ⟨2022, 6, 15⟩ false false false false 15000000 10000000 0 0 = .ja ∧
-    AustrianLawLean.KEHG.Erbhof.nachtragPflicht ⟨2020, 6, 15⟩ ⟨2030, 1, 1⟩ ⟨2022, 6, 15⟩ false false false false 15000000 10000000 0 5000000 = .nein ∧
+    AustrianLawLean.KEHG.Erbhof.nachtragPflicht ⟨2020, 6, 15⟩ ⟨2030, 1, 1⟩ ⟨2022, 6, 15⟩ false false false false 15000000 10000000 0 0 .ja = .ja ∧
+    AustrianLawLean.KEHG.Erbhof.nachtragPflicht ⟨2020, 6, 15⟩ ⟨2030, 1, 1⟩ ⟨2022, 6, 15⟩ false false false false 15000000 10000000 0 5000000 .ja = .nein ∧
     AustrianLawLean.Hoefe.Gemeinsam.mehrbetrag 15000000 10000000 0 = 5000000 := by
   decide
 

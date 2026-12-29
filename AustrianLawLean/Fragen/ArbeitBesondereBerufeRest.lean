@@ -53,7 +53,7 @@ example : GutsAG.Entgelt.vollWochen ⟨2020, 1, 1⟩ 12 = some 8 := by decide
 example : GutsAG.Kuendigung.dienstgeberFrist ⟨2024, 5, 1⟩ 24 = some (.monate 2) := by decide
 
 /-- **Frage:** Sie haben als Gutsangestellte weder selbst gekündigt, noch sind Sie ohne wichtigen Grund ausgetreten oder aus eigenem Verschulden entlassen worden. Bekommen Sie nach 60 Monaten bei 3000 Euro Monatsentgelt eine Abfertigung von 9000 Euro?
-    **Antwort:** Ja, wenn das alte Recht gilt (Vertragsbeginn vor dem 1. Jänner 2003, ohne abweichende Verordnung nach dem BMVG) und die Beendigung nach dem 30. Juni 2004 liegt: Dann ist es das Dreifache des Monatsentgelts (§ 22 Abs 1 und 7, § 41 Abs 2 Gutsangestelltengesetz). -/
+    **Antwort:** Ja, wenn das alte Recht gilt (Vertragsbeginn vor dem 1. Jänner 2003, ohne abweichende Verordnung und ohne Übertrittsvereinbarung nach § 47 BMVG; zur Vereinbarung als Analogie OGH 8 ObA 31/08d) und die Beendigung nach dem 30. Juni 2004 liegt: Dann ist es das Dreifache des Monatsentgelts (§ 22 Abs 1 und 7, § 41 Abs 2 Gutsangestelltengesetz). -/
 example : GutsAG.Abfertigung.ausgeschlossenNach22Abs7 false false false false false = .nein ∧
     GutsAG.Abfertigung.betragCent ⟨2010, 1, 1⟩ 60 300000 = some 900000 := by decide
 

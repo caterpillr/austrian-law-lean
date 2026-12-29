@@ -24,7 +24,7 @@ Eine Woche sind sieben Kalendertage (Lesart). Ein Anspruch besteht nur ohne Vors
 
 ## Rechtsprechung
 
-Abfrage im RIS (29. 12. 2026): OGH-Wortsuche „Gutsangestelltengesetz“ 19 Treffer (zwei Rechtssätze aus 1955 und 1961, Entscheidungen 1947 bis 2020); Normsuche OGH: § 8 ein Treffer (2 Ob 805/50), § 17 ein Treffer (4 Ob 35/50), § 18, § 20, § 22 und § 41 je 0. Diese sind nicht gelesen. Die Lesarten sind eigene Lesarten.
+Abfrage im RIS (29. 12. 2026): OGH-Wortsuche „Gutsangestelltengesetz“ 19 Treffer (zwei Rechtssätze aus 1955 und 1961, Entscheidungen 1947 bis 2020); Normsuche OGH: § 8 ein Treffer (2 Ob 805/50), § 17 ein Treffer (4 Ob 35/50), § 18, § 20, § 22 und § 41 je 0. Diese Norm-Treffer und die Rechtssätze sind nicht gelesen. In den gespeicherten Volltexten der Wortsuche wurde nur nach Stellen zu den modellierten Paragraphen gesucht (einschlägig 8 ObA 31/08d zur Übertrittsvereinbarung und 9 ObA 68/07a zu § 22). Die Lesarten sind eigene Lesarten.
 
 ## Geltungsbeginn
 

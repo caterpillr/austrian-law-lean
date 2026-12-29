@@ -29,7 +29,9 @@ eines Mitglieds voraus, nicht einen Gastvertrag nach § 41 (dort gelten §§ 25 
 
 ## Rechtsprechung
 
-Abfrage im RIS (29. 12. 2026, Nachtabruf und Leser): OGH-Wortsuche „Theaterarbeitsgesetz“ 15 Treffer (ein Rechtssatz, RS0008979, 1990, und 14 Entscheidungen von 2008 bis 2025), VwGH und VfGH 0, BVwG 8 und LVwG 40 (nur gezählt). Normsuche OGH für § 9, 15, 17, 25, 26, 27 und 44: je 0 Treffer. Die Entscheidungen sind nicht inhaltlich ausgewertet; sie können zu den Lesarten dieses Moduls etwas sagen. Die Lesarten sind eigene Lesarten.
+Abfrage im RIS (29. 12. 2026, Nachtabruf und Leser): OGH-Wortsuche „Theaterarbeitsgesetz“ 15 Treffer (ein Rechtssatz, RS0008979, 1990, und 14 Entscheidungen von 2008 bis 2025), VwGH und VfGH 0, BVwG 8 und LVwG 40 (nur gezählt). Normsuche OGH für § 9, 15, 17, 25, 26, 27 und 44: je 0 Treffer. Von den zehn jüngsten wurden die Stellen zu den modellierten Paragraphen durchsucht; einschlägig sind 9 ObA 11/22s, 8 ObA 58/22w und 9 ObA 77/22x. Die übrigen sind nicht gelesen und können zu den Lesarten etwas sagen. Die Lesarten sind eigene Lesarten.
+
+Frühere Fassung von § 41: Vor dem 1. September 2025 stand die Ausnahme für Gastverträge in § 41 Abs 2 (OGH 9 ObA 77/22x), ohne die Ausnahmen des heutigen Abs 5; für diese Zeit gelten die Verweise dieses Kopfs auf Abs 4 und 5 nicht.
 
 ## COVID-19 (Frühjahr 2020)
 
@@ -100,7 +102,9 @@ def kuendigungsvereinbarungWirksam (laufzeitMonate : Nat) (gleichesRecht : Bool)
 
 /-- Nichtverlängerung eines befristeten Bühnenarbeitsvertrags (§ 27 Abs 1 und 2): `none`, wenn der Zugang oder der Fristtag
 31. Jänner vor dem 1. 3. 2011 liegt (§ 46 Abs 2) oder die Befristung nicht mindestens ein Jahr dauert (dann regelt § 27 nichts). Sonst:
-nicht schriftlich ist `nein`; schriftlich wird nach `rechtzeitig` bis 31. Jänner des Endejahres beurteilt. -/
+nicht schriftlich ist `nein`; schriftlich wird nach `rechtzeitig` bis 31. Jänner des Endejahres beurteilt. Gilt nur, soweit kein Kollektivvertrag den
+Zeitpunkt vorverlegt (§ 27 Abs 3): § 10 Abs 2 des Bundestheater-Ballett-Kollektivvertrags verlangt nach mehr als fünf Jahren den Zugang bis
+15. Oktober der Spielzeit (OGH 9 ObA 11/22s, 8 ObA 58/22w). -/
 def nichtverlaengerungRechtzeitig (befristetMindestensEinJahr schriftlich : Bool) (zugang : Datum) (endeJahr : Nat) :
     Option Wertung :=
   let stichtag : Datum := ⟨2011, 3, 1⟩

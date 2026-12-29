@@ -65,7 +65,9 @@ seit 1. 1. 2017 (§ 24 Abs 4), § 2 Abs 1 seit 1. 6. 2019; AnerbG § 18 seit 1. 
 ## Nicht modelliert
 
 * Erlös und Verwendung nach der Rechtsprechung: der höhere tatsächlich erzielte Erlös zählt, Verkaufskosten sind abziehbar (RS0132993); Schuldentilgung und
-  Eigenleistungen als Verwendung (RS0128826, RS0128827, Tirol; nicht gelesen im Volltext). Das Modell kennt nur die Eingaben.
+  Eigenleistungen als Verwendung (RS0128826, RS0128827, Tirol): Eigenleistungen beim Neubau der Hofstelle zählen; Schuldentilgung kommt als Investition
+  in Betracht, nicht aber die Tilgung der Ausgleichszahlung an die weichenden Erben bei Veräußerung der Hofstelle oder eines Teils des Hofs. Das Modell
+  kennt nur die Eingaben.
 * Übertragung durch den Anerben unter Lebenden als Tatbestand (eine Übertragung von Todes wegen erfüllt ihn nicht, RS0122789): die Eingabe `uebertragung`
   setzt sie voraus. Teilveräußerung eines Nebenteils (Hofteil, Unternehmen) und Nebenbedingungen sind nicht getrennt geprüft.
 * Die Verwendung des Mehrbetrags (THRG § 25 Abs 4, KEHG § 22 Abs 1): Die Eingabe ist der bereits verwendete Betrag; ob eine Verwendung
@@ -90,8 +92,10 @@ werden nur die Rechtssätze, die über den Wortlaut hinausgehen; sie stehen unte
 **Rechtsprechung:** OGH 6 Ob 11/93 und 6 Ob 275/07w, RS0050443 (ECLI:AT:OGH0002:1994:RS0050443): Voraussetzung einer Nachtragsabhandlung ist eine Verkürzung des
 weichenden Miterben gegenüber der nichtbäuerlichen Erbfolge.
 
-**Modell:** Die Eingabe `erloes`, `uebernahmswert` und `verbesserungen` berechnet den Mehrbetrag ohne diese Verkürzung. Ob sie vorliegt, prüft das Modell nicht;
-es bleibt eine Lücke, die beim Aufruf zu füllen ist. Wortlaut und Rechtssatz gehen hier nicht auseinander, der Rechtssatz geht nur weiter.
+Der Rechtssatz nennt auch THRG § 25.
+
+**Modell:** Die Verkürzung ist eine eigene Wertung (`verkuerzung`): Ohne sie ist die Pflicht zur Nachtragserbteilung offen oder verneint. Wie sie zu
+berechnen ist, ist nicht modelliert. Wortlaut und Rechtssatz gehen hier nicht auseinander, der Rechtssatz geht nur weiter.
 
 ### Der Rechtssatz nimmt auch weitere Verwandte in gerader Linie von der Nachtragserbteilung aus
 **Art:** Höchstgericht
@@ -162,11 +166,12 @@ def offenerBetrag (erloes uebernahmswert verbesserungen verwendet : Int) : Int :
   max 0 (mehrbetrag erloes uebernahmswert verbesserungen - verwendet)
 
 /-- Besteht eine Pflicht zur Nachtragserbteilung? Ein Erwerb durch Ehegatten, Elternteil oder Kind des Anerben ist ausgenommen; ist nichts herauszugeben,
-    besteht keine Pflicht (feststehend schlägt offen). Sonst entscheidet die Rechtzeitigkeit der Veräußerung (`rechtzeitigW`). -/
-def nachtragsPflicht (rechtzeitigW : Wertung) (anFamilie : Bool) (betrag : Int) : Wertung :=
+    besteht keine Pflicht (feststehend schlägt offen). Sonst entscheidet die Rechtzeitigkeit der Veräußerung (`rechtzeitigW`) zusammen mit der
+    Verkürzung des weichenden Miterben (`verkuerzung`, eine Wertung; RS0050443). -/
+def nachtragsPflicht (rechtzeitigW : Wertung) (anFamilie : Bool) (betrag : Int) (verkuerzung : Wertung) : Wertung :=
   if anFamilie then .nein
   else if betrag = 0 then .nein
-  else rechtzeitigW
+  else Wertung.und verkuerzung rechtzeitigW
 
 /-- Das Ende der Stundung: drei Jahre ab der Rechtskraft der Einantwortung (THRG § 22 Abs 1, KEHG § 13 Abs 1). -/
 def stundungsEnde (rechtskraft : Datum) : Datum := rechtskraft.plusJahre 3
@@ -221,10 +226,12 @@ theorem mehrbetrag_nichtnegativ (e u v : Int) : 0 ≤ mehrbetrag e u v := by
   unfold mehrbetrag
   exact Int.le_max_left _ _
 
-example : nachtragsPflicht .ja false 200 = .ja := by decide
-example : nachtragsPflicht .ja true 200 = .nein := by decide
-example : nachtragsPflicht .ja false 0 = .nein := by decide
-example : nachtragsPflicht .offen false 200 = .offen := by decide
+example : nachtragsPflicht .ja false 200 .ja = .ja := by decide
+example : nachtragsPflicht .ja true 200 .ja = .nein := by decide
+example : nachtragsPflicht .ja false 0 .ja = .nein := by decide
+example : nachtragsPflicht .offen false 200 .ja = .offen := by decide
+example : nachtragsPflicht .ja false 200 .offen = .offen := by decide
+example : nachtragsPflicht .ja false 200 .nein = .nein := by decide
 
 example : stundungZulaessigW .ja ⟨2029, 3, 2⟩ ⟨2026, 3, 2⟩ = .ja := by decide
 example : stundungZulaessigW .ja ⟨2029, 3, 3⟩ ⟨2026, 3, 2⟩ = .nein := by decide

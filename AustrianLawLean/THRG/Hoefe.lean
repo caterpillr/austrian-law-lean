@@ -64,8 +64,9 @@ im gemeinsamen Modul `Hoefe/Gemeinsam.lean`.
 ## Rechtsprechung
 
 Abfrage `judikatur "Tiroler Höferechtsgesetz"` im RIS: keine Rechtssätze im Verwaltungsgerichtshof, Landesverwaltungsgericht und Verfassungsgerichtshof.
-In der Justiz gibt es Rechtssätze unter der Kurzbezeichnung „Tir HöfeG“ (RS0128826, RS0128827 zu § 25, im Review genannt); sie sind in dieser Fassung nicht
-gelesen. Die Lesarten oben sind deshalb Annahmen; die Nachtragserbteilung ist gemeinsam mit dem Kärntner Gesetz geregelt (`Hoefe/Gemeinsam.lean`).
+In der Justiz sind die Rechtssätze zu § 25 RS0050443 (Verkürzung des weichenden Miterben; Eingabe `verkuerzung`), RS0128826 und RS0128827 (Verwendung;
+beide zur Fassung vor BGBl. I Nr. 87/2015 ergangen) gelesen, siehe `nachtragPflicht`. Zu §§ 22 und 23 ist kein Rechtssatz gespeichert. Die übrigen
+Lesarten oben sind Annahmen; die Nachtragserbteilung ist gemeinsam mit dem Kärntner Gesetz geregelt (`Hoefe/Gemeinsam.lean`).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -93,12 +94,17 @@ def sofortFaelligW (uebertragung frist : Datum) (anFamilie versorgtAufHof : Bool
 def versorgungMinderjaehrigW (geburt stichtag : Datum) (aufHofUndMiterbe : Bool) (selbsterhaltend vonAndererSeite : Wertung) : Wertung :=
   mitFassung stichtag (versorgungW (volljaehrigAm geburt) stichtag aufHofUndMiterbe selbsterhaltend vonAndererSeite)
 
-/-- Besteht eine Pflicht zur Nachtragserbteilung (§ 25 Abs 1 bis 4)? Beträge in Cent; `verwendet` nur für Verwendungen nach § 25 Abs 4 Z 1. -/
+/-- Besteht eine Pflicht zur Nachtragserbteilung (§ 25 Abs 1 bis 4)? Beträge in Cent; `verwendet` nur für Verwendungen nach § 25 Abs 4 Z 1. `verkuerzung`:
+    ob der weichende Miterbe gegenüber der nichtbäuerlichen Erbfolge verkürzt ist (RS0050443). `uebertragung` ist ein Rechtsgeschäft des Anerben unter
+    Lebenden (RS0122789); die analoge Anwendung bei Übergabe zu Lebzeiten (RS0012934) ist nicht modelliert. `anFamilie` nimmt nur diesen Erwerb aus,
+    nicht die weitere Übertragung durch den Angehörigen (§ 25 Abs 3). Zu `verwendet`: Eigenleistungen beim Neubau der Hofstelle zählen (RS0128826);
+    Schuldentilgung kann Investition sein, nicht aber die Tilgung der Ausgleichszahlung an die weichenden Erben bei Veräußerung von Hofstelle oder
+    Hofteil (RS0128827). -/
 def nachtragPflicht (tod volljaehrig uebertragung : Datum) (minderjaehrigBeiTod anFamilie weitereGeradeLinie tausch : Bool)
-    (erloes uebernahmswert verbesserungen verwendet : Int) : Wertung :=
+    (erloes uebernahmswert verbesserungen verwendet : Int) (verkuerzung : Wertung) : Wertung :=
   let w := mitFassung uebertragung
     (nachtragsPflicht (rechtzeitig (nachtragsfristRechnerisch tod volljaehrig minderjaehrigBeiTod) uebertragung)
-      anFamilie (offenerBetrag erloes uebernahmswert verbesserungen verwendet))
+      anFamilie (offenerBetrag erloes uebernahmswert verbesserungen verwendet) verkuerzung)
   if weitereGeradeLinie || tausch then Wertung.und .offen w else w
 
 /-! ## Beispiele -/
@@ -122,14 +128,17 @@ example : versorgungMinderjaehrigW ⟨2008, 6, 15⟩ ⟨2026, 6, 14⟩ false .ne
 
 /-- Ein Verkauf im Jahr 2022 des Hofes mit Übernahmswert 100 000 Euro um 150 000 Euro, ohne Verbesserungen, bei Tod im Jahr 2020: die Nachtragserbteilung
     gilt, außer die Verwendung deckt den Betrag. -/
-example : nachtragPflicht ⟨2020, 6, 15⟩ ⟨2030, 1, 1⟩ ⟨2022, 6, 15⟩ false false false false 15000000 10000000 0 0 = .ja := by decide
-example : nachtragPflicht ⟨2020, 6, 15⟩ ⟨2030, 1, 1⟩ ⟨2022, 6, 15⟩ false false false false 15000000 10000000 0 5000000 = .nein := by decide
-example : nachtragPflicht ⟨2020, 6, 15⟩ ⟨2030, 1, 1⟩ ⟨2022, 6, 15⟩ false true false false 15000000 10000000 0 0 = .nein := by decide
+example : nachtragPflicht ⟨2020, 6, 15⟩ ⟨2030, 1, 1⟩ ⟨2022, 6, 15⟩ false false false false 15000000 10000000 0 0 .ja = .ja := by decide
+/-- Ohne festgestellte Verkürzung des weichenden Miterben (RS0050443) bleibt es offen; steht fest, dass er nicht verkürzt ist, besteht keine Pflicht. -/
+example : nachtragPflicht ⟨2020, 6, 15⟩ ⟨2030, 1, 1⟩ ⟨2022, 6, 15⟩ false false false false 15000000 10000000 0 0 .offen = .offen := by decide
+example : nachtragPflicht ⟨2020, 6, 15⟩ ⟨2030, 1, 1⟩ ⟨2022, 6, 15⟩ false false false false 15000000 10000000 0 0 .nein = .nein := by decide
+example : nachtragPflicht ⟨2020, 6, 15⟩ ⟨2030, 1, 1⟩ ⟨2022, 6, 15⟩ false false false false 15000000 10000000 0 5000000 .ja = .nein := by decide
+example : nachtragPflicht ⟨2020, 6, 15⟩ ⟨2030, 1, 1⟩ ⟨2022, 6, 15⟩ false true false false 15000000 10000000 0 0 .ja = .nein := by decide
 
 /-- Verkauf an ein Enkelkind (`weitereGeradeLinie`): Wortlaut und Rechtssatz gehen auseinander, also offen. -/
-example : nachtragPflicht ⟨2020, 6, 15⟩ ⟨2030, 1, 1⟩ ⟨2022, 6, 15⟩ false false true false 15000000 10000000 0 0 = .offen := by decide
+example : nachtragPflicht ⟨2020, 6, 15⟩ ⟨2030, 1, 1⟩ ⟨2022, 6, 15⟩ false false true false 15000000 10000000 0 0 .ja = .offen := by decide
 /-- Erwerb durch Tausch: Umfang des Wegfalls nicht gerechnet. -/
-example : nachtragPflicht ⟨2020, 6, 15⟩ ⟨2030, 1, 1⟩ ⟨2022, 6, 15⟩ false false false true 15000000 10000000 0 0 = .offen := by decide
+example : nachtragPflicht ⟨2020, 6, 15⟩ ⟨2030, 1, 1⟩ ⟨2022, 6, 15⟩ false false false true 15000000 10000000 0 0 .ja = .offen := by decide
 /-- Solange der Nachkomme auf dem Hof erhalten wird, ist seine Abfindung nicht sofort zu zahlen. -/
 example : sofortFaelligW ⟨2028, 6, 1⟩ ⟨2029, 3, 2⟩ false true = .nein := by decide
 
