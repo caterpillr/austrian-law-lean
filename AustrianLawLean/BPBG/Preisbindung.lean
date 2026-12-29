@@ -194,18 +194,18 @@ inductive Empfaenger where
 def freiesErmessenZulaessig (e : Empfaenger) (eigenbedarf : Bool) : Bool :=
   eigenbedarf && (e = .handel || e = .autor)
 
-/-- § 10 und § 8 Abs 3: Geltung für einen Verkauf am Tag `verkaufAm`. -/
-def geltungsfall (verkaufAm : Datum) (schulbuchaktion : Bool) : Geltung :=
+/-- § 10 und § 8 Abs 3: Geltung für einen Verkauf am Tag `stichtag`. -/
+def geltungsfall (stichtag : Datum) (schulbuchaktion : Bool) : Geltung :=
   if schulbuchaktion then .giltNicht
-  else if Datum.lt verkaufAm ⟨2023, 1, 1⟩ then .nichtGeregelt
+  else if Datum.lt stichtag ⟨2023, 1, 1⟩ then .nichtGeregelt
   else .gilt
 
-/-- § 7 Abs 1 und 3 für einen Verkauf am `verkaufAm` (Stichtag, § 10). Vor dem 1. 1. 2023 und bei einer Schulbuchaktion regelt
+/-- § 7 Abs 1 und 3 für einen Verkauf am `stichtag` (Stichtag, § 10). Vor dem 1. 1. 2023 und bei einer Schulbuchaktion regelt
     dieses Gesetz den Fall nicht: `nichtGeregelt`. Die Regel von 2000 ist nicht gerechnet. -/
-def preisErlaubt (verkaufAm : Datum) (schulbuchaktion bekannt : Bool) (mindestCent verkaufCent : Nat) (l : Lagerfall) :
+def preisErlaubt (stichtag : Datum) (schulbuchaktion bekannt : Bool) (mindestCent verkaufCent : Nat) (l : Lagerfall) :
     Preisergebnis :=
-  match geltungsfall verkaufAm schulbuchaktion with
-  | .gilt => preisRegel bekannt mindestCent verkaufCent { l with heute := verkaufAm }
+  match geltungsfall stichtag schulbuchaktion with
+  | .gilt => preisRegel bekannt mindestCent verkaufCent { l with heute := stichtag }
   | _ => .nichtGeregelt
 
 /-- Ausgewiesen (entfaltet nur die Definition): ohne Bekanntmachung des Mindestpreises ist der Fall `offen`, nie `erlaubt` (Lesart, siehe Kopf). -/
