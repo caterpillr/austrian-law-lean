@@ -13,7 +13,7 @@ Dieses Skript übernimmt daraus:
 * `readme`-Zeilen der Modultabelle in die Köpfe ihrer Module (`-- Modultabelle: …`, wenn dort noch keine steht); danach
   erzeugt `tools/module_erzeugen.py` `AustrianLawLean.lean` (alle Dateien unter `AustrianLawLean/`) und `site/module.md`,
 * im PLAN die Zeile des Pakets als erledigt markieren (mit `offen`),
-* `befund` als Punkt auf der Seite „Befunde“ (`site/befunde.md`, Abschnitt „Neu, noch nicht eingeordnet“).
+* `befund` als Punkt auf der Seite „Befunde“ (`site/beitraege/befunde/AP<nn>.md`, Abschnitt „Neu, noch nicht eingeordnet“).
 
 Danach meldet es zitierte Dokumentnummern, die noch im Stand (`stand/`) fehlen.
 
@@ -86,6 +86,7 @@ if str(ROOT / "tools") not in sys.path:
     sys.path.insert(0, str(ROOT / "tools"))
 import module_erzeugen  # noqa: E402
 import stand_daten  # noqa: E402
+import uebersicht_beitraege  # noqa: E402
 
 
 TROCKEN = False
@@ -292,20 +293,17 @@ def plan(paket: dict, dateien: list[str]) -> None:
     p.write_text(t[:m.start()] + neu + t[m.end():], encoding="utf-8")
 
 
-def befund(text: str) -> None:
-    """Hängt einen Befund an `site/befunde.md` an, unter „Neu, noch nicht eingeordnet“ (zum späteren
-    Einordnen in die Themengruppen)."""
+def befund(text: str, ap: str) -> None:
+    """Legt den Befund des Pakets als Beitrag ab (`site/beitraege/befunde/AP<nn>.md`, Überschrift „Neu, noch nicht
+    eingeordnet“; zum späteren Einordnen in die Themengruppen). So ändern zwei Pakete nie dieselbe Datei."""
     if not text:
         return
-    p = ROOT / "site" / "befunde.md"
-    t = p.read_text(encoding="utf-8")
-    if text in t:
+    if text in uebersicht_beitraege.lies(ROOT, "site/befunde.md"):
         return
-    kopf = "## Neu, noch nicht eingeordnet"
-    if kopf not in t:
-        t = t.rstrip() + f"\n\n{kopf}\n\n"
-    p.write_text(t.rstrip() + f"\n- {text}\n" if not t.endswith("\n\n") else t + f"- {text}\n",
-                 encoding="utf-8")
+    p = ROOT / uebersicht_beitraege.ORDNER / "befunde" / f"AP{ap}.md"
+    p.parent.mkdir(parents=True, exist_ok=True)
+    t = p.read_text(encoding="utf-8") if p.is_file() else uebersicht_beitraege.NEU + "\n"
+    p.write_text(t + f"- {text}\n", encoding="utf-8")
 
 
 def fehlende_nummern(dateien: list[str]) -> list[str]:
@@ -509,7 +507,7 @@ def main(argv: list[str]) -> int:
     if not TROCKEN:
         module_erzeugen.schreiben(ROOT)
         plan(paket, dateien)
-        befund(paket.get("befund", ""))
+        befund(paket.get("befund", ""), str(paket.get("ap") or paket.get("paket") or "neu"))
     print(f"{'(trocken) ' if TROCKEN else ''}{paket.get('paket') or 'AP ' + str(paket.get('ap'))}: "
           f"{len(paket.get('normen', []))} Normen, {len(paket.get('judikatur', []))} Judikatur-Einträge, "
           f"{len(neu)} neue Importe, {len(zeilen)} neue Tabellenzeilen (in Modulköpfen; AustrianLawLean.lean und "
