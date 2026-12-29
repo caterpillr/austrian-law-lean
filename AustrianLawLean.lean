@@ -6627,6 +6627,7 @@ import AustrianLawLean.VfGG.WahlanfechtungVerfahrenVfGH
 import AustrianLawLean.VfGG.WahlanfechtungVfGH
 import AustrianLawLean.VfGG.Zusammensetzung
 import AustrianLawLean.VGG.Behelfe
+import AustrianLawLean.VGG.DiagrammMangel
 import AustrianLawLean.VGG.Digital
 import AustrianLawLean.VGG.Frist
 import AustrianLawLean.VGG.Garantie

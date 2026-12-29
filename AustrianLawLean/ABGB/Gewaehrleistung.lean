@@ -8,7 +8,7 @@ import AustrianLawLean.VGG.Geltungsbereich
 /-!
 # Gewährleistung nach dem ABGB (§§ 922, 924, 932 ABGB)
 
-Fassung: RIS, geltende Fassung vom 25. Dezember 2026, CC BY 4.0, Allgemeines bürgerliches Gesetzbuch (ABGB, Gesetzesnummer `10001622`): § 922 (`NOR40018128`), § 924 (`NOR40018129`), § 932 (`NOR40237219`, für Verträge, die nach dem 31. Dezember 2021 geschlossen wurden, § 1503 Abs 20 ABGB).
+Fassung: RIS, geltende Fassung vom 25. Dezember 2026, CC BY 4.0, Allgemeines bürgerliches Gesetzbuch (ABGB, Gesetzesnummer `10001622`): § 922 (`NOR40018128`), § 924 (`NOR40018129`), § 932 (`NOR40237219`, für Verträge, die nach dem 31. Dezember 2021 geschlossen wurden, § 1503 Abs 20 ABGB), § 933 (`NOR40237220`).
 
 Zitate:
 * **§ 922 Abs 1 ABGB:** „Wer einem anderen eine Sache gegen Entgelt überlässt, leistet Gewähr, dass sie dem Vertrag entspricht. Er haftet also dafür, dass die Sache die bedungenen oder gewöhnlich vorausgesetzten Eigenschaften hat, dass sie seiner Beschreibung, einer Probe oder einem Muster entspricht und dass sie der Natur des Geschäftes oder der getroffenen Verabredung gemäß verwendet werden kann.“
@@ -52,12 +52,12 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung, die sich aus den gelesenen 
 * § 924: Der Beweis, dass überhaupt ein Mangel vorliegt (RS0124354), und die Fälle wiederholter Verbesserung (RS0126728).
 * § 925: Für Tiere bestimmt eine Verordnung (Viehmängelverordnung), inwieweit vermutet wird, dass ein Tier schon vor der Übergabe krank war; sie geht vor und ist nicht gerechnet, die Sechs-Monats-Rechnung gilt für Tiere nicht ohne Weiteres.
 * § 932 Abs 3: Frist, Unannehmlichkeiten und Kostentragung der Verbesserung.
-* Verjährung und Fristen (§ 933), Schadenersatz (`ABGB.MangelSchadenersatz`), Rückgriff (`VGG.Rueckgriff`), die frühere Fassung des § 932 für Verträge vor 2022.
+* Vieh (§ 933 Abs 2), Rechtsmängel (§ 933 Abs 1 Satz 2, Abs 3 Satz 2), Hemmung und Unterbrechung der Verjährung; Schadenersatz (`ABGB.MangelSchadenersatz`), Rückgriff (`VGG.Rueckgriff`), die frühere Fassung des § 932 für Verträge vor 2022.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 922, 924, 932 ABGB (Gewährleistung), OGH RS0124354, RS0018547, RS0128891 | `mangelhaft_sobald_eine_fehlt`, `jede_ausnahme_entbindet`, `vermutung_am_letzten_tag`, `geringfuegig_nur_preisminderung`, `sekundaer_wie_geldersatz`
+-- Modultabelle: §§ 922, 924, 932, 933 ABGB (Gewährleistung), OGH RS0124354, RS0018547, RS0128891 | `mangelhaft_sobald_eine_fehlt`, `jede_ausnahme_entbindet`, `vermutung_am_letzten_tag`, `verjaehrung933_grenze`, `geringfuegig_nur_preisminderung`, `sekundaer_wie_geldersatz`
 
 namespace AustrianLawLean.ABGB.Gewaehrleistung
 
@@ -280,5 +280,48 @@ theorem regelwerk_und_austausch_beispiele :
     regelwerk { verbrauchergeschaeft := true, gegenstand := .digitaleLeistung, gegenZahlung := true } ⟨2026, 5, 1⟩ = .vgg ∧
     regelwerk { verbrauchergeschaeft := false, gegenstand := .digitaleLeistung, gegenZahlung := true } ⟨2026, 5, 1⟩ = .abgb ∧
     stehtZu { keinGrund with austauschUnmoeglich := .ja } .nein .austausch = .nein := by decide
+
+/-! ## Gewährleistungsfrist und Verjährung beim Kauf (§ 933)
+
+§ 933 (`NOR40237220`, Verträge ab 1. Jänner 2022, § 1503 Abs 20 ABGB): „Der Übergeber leistet Gewähr für jeden Mangel, der bei Übergabe der Sache vorliegt und innerhalb von zwei Jahren, bei einer unbeweglichen Sache innerhalb von drei Jahren nach diesem Zeitpunkt hervorkommt.“ (Abs 1) Die Rechte „verjähren drei Monate nach Ablauf der Gewährleistungsfrist“ (Abs 3), und „Die Parteien können eine Verkürzung oder Verlängerung der in Abs. 1 bis 3 vorgesehenen Fristen vereinbaren.“ (Abs 4). Ob eine vereinbarte Verkürzung im Einzelfall wirksam ist (§ 879 ABGB, gegenüber Verbrauchern § 9 KSchG), ist nicht gerechnet. -/
+
+/-- § 933 Abs 1 und 4: Gewährleistungsfrist in Monaten. `vereinbarteMonate` ist eine wirksam vereinbarte andere Frist (Abs 4).
+    * @key 10001622/p933/abs1/satz1
+    * @key 10001622/p933/abs4
+    * @nicht-modelliert 10001622/p933/abs1/satz2: Rechtsmängel, die bei der Übergabe vorliegen; keine Frist zum Hervorkommen.
+    * @nicht-modelliert 10001622/p933/abs2/satz1: Frist bei Viehmängeln, Sonderfall mit Verordnung.
+    * @nicht-modelliert 10001622/p933/abs2/satz2: Beginn nach Ablauf der Vermutungsfrist bei Vieh. -/
+def fristMonate933 (unbeweglich : Bool) (vereinbarteMonate : Option Nat) : Nat :=
+  vereinbarteMonate.getD (if unbeweglich then 36 else 24)
+
+/-- § 933 Abs 3 Satz 1: Ende der Verjährung, drei Monate nach der Frist; wie § 28 Abs 1 VGG (`VGG.Frist.verjaehrungEnde`).
+    * @key 10001622/p933/abs3/satz1
+    * @nicht-modelliert 10001622/p933/abs3/satz2: Verjährung bei Rechtsmängeln ab Kenntnis. -/
+def verjaehrungEnde933 (uebergabe : Datum) (unbeweglich : Bool) (vereinbarteMonate : Option Nat) : Grundlagen.Fristende.Ende :=
+  VGG.Frist.verjaehrungEnde uebergabe (fristMonate933 unbeweglich vereinbarteMonate)
+
+/-- § 933 Abs 3 Satz 3: Die Anzeige innerhalb der Verjährungsfrist erhält die Einrede gegen die Entgeltforderung.
+    * @key 10001622/p933/abs3/satz3 -/
+def einrede933 (anzeige uebergabe : Datum) (unbeweglich : Bool) (vereinbarteMonate : Option Nat) : Grundlagen.Wertung.Wertung :=
+  VGG.Frist.einredeMoeglich anzeige uebergabe (fristMonate933 unbeweglich vereinbarteMonate)
+
+/-- **Befund (Abs 1, 4):** Zwei Jahre beweglich, drei unbeweglich; eine Vereinbarung geht vor. -/
+theorem frist933_werte :
+    fristMonate933 false none = 24 ∧ fristMonate933 true none = 36 ∧ fristMonate933 false (some 12) = 12 ∧ fristMonate933 true (some 6) = 6 := by
+  decide
+
+/-- **Befund (Abs 3, Grenztage):** Übergabe am 10. März 2025: Die Verjährung endet am Montag, 10. Juni 2027; an diesem Tag ist die Klage noch rechtzeitig, am 11. Juni nicht. -/
+theorem verjaehrung933_grenze :
+    (verjaehrungEnde933 ⟨2025, 3, 10⟩ false none).rechtzeitig (Datum.toTag ⟨2027, 6, 10⟩) = .ja ∧
+    (verjaehrungEnde933 ⟨2025, 3, 10⟩ false none).rechtzeitig (Datum.toTag ⟨2027, 6, 11⟩) = .nein := by
+  decide +kernel
+
+/-- **Befund (Abs 3 Satz 3):** Anzeige am letzten Tag erhält die Einrede, am Tag danach nicht. -/
+theorem einrede933_grenze :
+    einrede933 ⟨2027, 6, 10⟩ ⟨2025, 3, 10⟩ false none = .ja ∧ einrede933 ⟨2027, 6, 11⟩ ⟨2025, 3, 10⟩ false none = .nein := by
+  decide +kernel
+
+/-- **Befund (Abs 1):** Die Frist beweglicher Sachen läuft wie beim Verbraucherkauf; ohne Vereinbarung sind es dort und hier zwei Jahre. -/
+theorem frist933_wie_vgg : fristMonate933 false none = VGG.Frist.fristMonate .ab1Oktober2026 false 0 := by decide
 
 end AustrianLawLean.ABGB.Gewaehrleistung
