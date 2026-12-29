@@ -2795,6 +2795,7 @@ import AustrianLawLean.Fragen.UnterlassungVerhinderungAllaussagen
 import AustrianLawLean.Fragen.Unternehmensabgaben
 import AustrianLawLean.Fragen.Unternehmenssteuern
 import AustrianLawLean.Fragen.Urheberrecht
+import AustrianLawLean.Fragen.UrheberrechtAusnahmen
 import AustrianLawLean.Fragen.Urlaub
 import AustrianLawLean.Fragen.UrlaubImAlltag
 import AustrianLawLean.Fragen.Urlaubskarenz
@@ -6302,9 +6303,18 @@ import AustrianLawLean.URG.Haftung
 import AustrianLawLean.URG.Reorganisation
 import AustrianLawLean.URG.Verfahren
 import AustrianLawLean.URG.Wirkungen
+import AustrianLawLean.UrhG.BarrierefreiUndDataMining
 import AustrianLawLean.UrhG.Bildnis
+import AustrianLawLean.UrhG.BildUndKunst
 import AustrianLawLean.UrhG.Nutzung
+import AustrianLawLean.UrhG.Quellenangabe
+import AustrianLawLean.UrhG.RedenPresseUndMusik
+import AustrianLawLean.UrhG.SammlungenUndBetriebe
+import AustrianLawLean.UrhG.SchalltraegerUndRundfunk
 import AustrianLawLean.UrhG.Schutzdauer
+import AustrianLawLean.UrhG.Speichermedienverguetung
+import AustrianLawLean.UrhG.Unterricht
+import AustrianLawLean.UrhG.Vervielfaeltigung
 import AustrianLawLean.UrhG.Werk
 import AustrianLawLean.UrlG.Anspruch
 import AustrianLawLean.UrlG.Antritt2

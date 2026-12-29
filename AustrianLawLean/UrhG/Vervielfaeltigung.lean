@@ -1,0 +1,210 @@
+import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.UrhG.Nutzung
+
+/-!
+# Kopien ohne Einwilligung: Verfahren, Zwischenspeicher, Forschung, Kulturerbe, Bestellung, Tagesberichte (§§ 41, 41a, 42, 42a, 42c UrhG)
+
+Fassung: RIS, Urheberrechtsgesetz (Gesetzesnummer `10001848`), geltende Fassung am 29. Dezember 2026, CC BY 4.0. § 41 (`NOR40041614`), § 41a (`NOR40041615`),
+§ 42 (`NOR40241392`), § 42a (`NOR40173317`), § 42c (`NOR40041619`).
+
+Jede Funktion sagt nur, ob **diese** Ausnahme greift. `nein` heißt: Diese Ausnahme hilft nicht. Andere Ausnahmen oder eine Einwilligung können die Nutzung
+trotzdem tragen.
+
+* **§ 41:** Sicherheit und ordnungsgemäße Verfahren (Gericht, Verwaltung, Parlament) gehen vor.
+* **§ 41a:** Technische Zwischenkopien, etwa beim Surfen, sind frei, wenn alle vier Voraussetzungen erfüllt sind.
+* **§ 42 Abs 2, 3 und 7:** Kopien zur Forschung, von Tagesberichten auf analogem Weg und durch Bibliotheken, Museen und Archive. Die Privatkopie selbst (Abs 1, 4, 5, 6, 8) rechnet `UrhG/Nutzung.lean`.
+* **§ 42 Abs 5 Satz 2:** Eine Kopie für den eigenen Gebrauch darf nicht zum Zugänglichmachen verwendet werden.
+* **§ 42a:** Kopien auf Bestellung eines anderen.
+* **§ 42c:** Berichterstattung über Tagesereignisse.
+* **Seit wann:** § 42 Abs 7 ist in dieser Form seit der Fassung vom 1. Jänner 2022 im Gesetz. Ältere Fälle sind `offen`.
+
+## Rechtsprechung
+
+Gelesen als Rechtssätze (RIS Justiz, am 29. Dezember 2026), nicht im Volltext.
+
+* RS0133330: Erstellt der Betreiber eines Online-Videorekorders für mehrere Nutzer nur eine Kopie, »ist die Vervielfältigung dem Betreiber zuzurechnen und unterfällt nicht der Privatkopienausnahme.« Das rechnet `dienstKopieFuerViele`.
+* RS0134688: Bei § 42c darf das Werk als solches »nicht allein Gegenstand des Tagesereignisses sein«. Das ist eine Eingabe von `tagesberichtNutzungGreift`.
+* RS0109243: Die Berichterstattung selbst kann nicht der Vorgang sein, über den berichtet wird. Das steckt in der Eingabe `beimVorgangWahrnehmbar`.
+
+## Zweifel
+
+* **§ 42a und die Grenzen der Privatkopie (Lesart):** § 42a nennt „einzelne Vervielfältigungsstücke“ zum eigenen Gebrauch eines anderen. Das Modell wendet die Grenze des § 42 Abs 8
+  („stets nur mit Einwilligung“) auch auf Kopien auf Bestellung an.
+* **§ 42 Abs 2 und Abs 8 (Lesart):** Abs 8 gilt „stets“, also auch für Forschungskopien.
+
+Keine Rechtsauskunft. Siehe README.
+-/
+-- Modultabelle: §§ 41, 41a, 42 Abs 2, 3, 5, 7, 42a, 42c UrhG: Zwischenkopien, Forschungskopie, Kulturerbe, Kopie auf Bestellung, Tagesberichterstattung | `zwischenkopie_beispiele`, `bestellkopie_beispiele`
+
+namespace AustrianLawLean.UrhG
+
+open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung
+
+/-- Kleene-Und über eine Liste von Voraussetzungen. -/
+def allesErfuellt (l : List Wertung) : Wertung := l.foldl und ja
+
+/-- Vergütungsansprüche, die nur Verwertungsgesellschaften geltend machen können (etwa § 42b Abs 5 UrhG): Wer selbst klagt, hat damit keinen Erfolg. `anspruch`: ob der Anspruch besteht. -/
+def nurUeberVerwertungsgesellschaft (anspruch : Wertung) (verwertungsgesellschaft : Bool) : Wertung := if verwertungsgesellschaft then anspruch else nein
+
+/-- **Beispiel:** Nur die Verwertungsgesellschaft kann den bestehenden Anspruch durchsetzen. -/
+theorem nur_verwertungsgesellschaft_beispiele :
+    nurUeberVerwertungsgesellschaft ja true = ja ∧ nurUeberVerwertungsgesellschaft ja false = nein ∧ nurUeberVerwertungsgesellschaft nein true = nein ∧ nurUeberVerwertungsgesellschaft offen true = offen := by decide
+
+/-- Ist eine gesetzliche Vergütung zu zahlen, wenn die Nutzung von einer Ausnahme mit Vergütungspflicht getragen ist? `ja`, wenn die Ausnahme greift; sonst sagt die Vergütungsregel nichts (`offen`). -/
+def verguetungGeschuldet (greift : Wertung) : Wertung := match greift with
+  | .ja => ja
+  | _ => offen
+
+/-- **Beispiel:** Eine Vergütung ist geschuldet, wenn die Ausnahme greift; sonst sagt die Vergütungsregel nichts. -/
+theorem verguetung_beispiele : verguetungGeschuldet ja = ja ∧ verguetungGeschuldet nein = offen ∧ verguetungGeschuldet offen = offen := by decide
+
+namespace Vervielfaeltigung
+
+open Nutzung (Kopie Traeger)
+
+/-- § 41: Greift die Ausnahme für Sicherheit und Verfahren? `sicherheit`: Zweck der öffentlichen Sicherheit. `verfahren`: zur Sicherstellung des ordnungsgemäßen Ablaufs eines Verwaltungs-, parlamentarischen oder Gerichtsverfahrens.
+    * @key 10001848/p41/t1 -/
+def verfahrensnutzungGreift (sicherheit verfahren : Wertung) : Wertung := oder sicherheit verfahren
+
+/-- § 41a: Ist die vorübergehende Vervielfältigung frei? Alle vier Ziffern müssen erfüllt sein, bei Z 3 reicht einer der beiden Zwecke.
+    * @key 10001848/p41a/t1/satz1
+    * @key 10001848/p41a/z1
+    * @key 10001848/p41a/z2
+    * @key 10001848/p41a/z3
+    * @key 10001848/p41a/z4 -/
+def zwischenkopieFrei (voruebergehend fluechtigOderBegleitend integralerTeil uebertragungImNetz rechtmaessigeNutzung keineEigeneBedeutung : Wertung) : Wertung :=
+  allesErfuellt [voruebergehend, fluechtigOderBegleitend, integralerTeil, oder uebertragungImNetz rechtmaessigeNutzung, keineEigeneBedeutung]
+
+/-- **Browser-Zwischenspeicher:** Sind alle Voraussetzungen erfüllt, ist die Kopie frei. Fehlt eine, hilft § 41a nicht. Ein Dauerspeicher ist nicht vorübergehend. -/
+theorem zwischenkopie_beispiele :
+    zwischenkopieFrei ja ja ja nein ja ja = ja ∧ zwischenkopieFrei ja ja ja ja nein ja = ja ∧ zwischenkopieFrei ja ja ja nein nein ja = nein ∧
+    zwischenkopieFrei nein ja ja ja ja ja = nein ∧ zwischenkopieFrei ja nein ja ja ja ja = nein ∧ zwischenkopieFrei ja ja nein ja ja ja = nein ∧
+    zwischenkopieFrei ja ja ja ja ja nein = nein ∧ zwischenkopieFrei ja offen ja ja ja ja = offen := by decide
+
+/-- § 42 Abs 2: Forschungskopie auf anderen Trägern als Papier (etwa als Datei). Jedermann, einzelne Stücke, eigener Gebrauch zur Forschung, soweit für nicht kommerzielle Zwecke gerechtfertigt.
+    Abs 5 (Zugänglichmachen, rechtswidrige Vorlage) und Abs 8 (ganze Bücher, Noten, Bauwerke) gelten auch hier.
+    * @key 10001848/p42/abs2 -/
+def forschungskopieGreift (k : Kopie) (forschung nichtKommerziellGerechtfertigt : Wertung) : Wertung :=
+  allesErfuellt [ofBool (k.traeger == .andere && k.einzelne && !Nutzung.abs8Einwilligung k), forschung, nichtKommerziellGerechtfertigt, (Nutzung.abs5AusschlussW k).nicht]
+
+/-- § 42 Abs 3: Kopie von Werken, die im Rahmen der Berichterstattung über Tagesereignisse veröffentlicht wurden, zum eigenen Gebrauch, nur bei analoger Nutzung.
+    Abs 5 und Abs 8 gelten auch hier.
+    * @key 10001848/p42/abs3 -/
+def tagesberichtKopieGreift (k : Kopie) (inTagesberichterstattungVeroeffentlicht analogeNutzung : Wertung) : Wertung :=
+  allesErfuellt [ofBool (k.einzelne && !Nutzung.abs8Einwilligung k), inTagesberichterstattungVeroeffentlicht, analogeNutzung, (Nutzung.abs5AusschlussW k).nicht]
+
+/-- **Forschung und Zeitungsausschnitt:** Die Forschungskopie braucht die Datei als Träger, Forschung und den nicht kommerziellen Zweck. Der Zeitungsausschnitt braucht die analoge Nutzung. -/
+theorem forschungs_und_tageskopie :
+    forschungskopieGreift Nutzung.digitaleKopie ja ja = ja ∧ forschungskopieGreift Nutzung.seiteAufPapier ja ja = nein ∧ forschungskopieGreift Nutzung.digitaleKopie nein ja = nein ∧
+    forschungskopieGreift Nutzung.digitaleKopie ja offen = offen ∧ forschungskopieGreift { Nutzung.digitaleKopie with ganzesBuchZeitschriftNoten := true } ja ja = nein ∧
+    forschungskopieGreift { Nutzung.digitaleKopie with vorlageOffensichtlichRechtswidrig := .ja } ja ja = nein ∧
+    tagesberichtKopieGreift Nutzung.seiteAufPapier ja ja = ja ∧ tagesberichtKopieGreift Nutzung.seiteAufPapier ja nein = nein ∧ tagesberichtKopieGreift Nutzung.seiteAufPapier nein ja = nein ∧
+    tagesberichtKopieGreift { Nutzung.seiteAufPapier with zumZugaenglichmachen := true } ja ja = nein ∧
+    tagesberichtKopieGreift { Nutzung.seiteAufPapier with ganzesBuchZeitschriftNoten := true } ja ja = nein ∧ tagesberichtKopieGreift { Nutzung.seiteAufPapier with einzelne := false } ja ja = nein := by decide
+
+/-- § 42 Abs 5 Satz 2: Darf eine zum eigenen oder privaten Gebrauch hergestellte Kopie dazu verwendet werden, das Werk der Öffentlichkeit zugänglich zu machen? `nein` ist das Verbot des Satzes; `offen` heißt, dass Satz 2 die Frage nicht trifft.
+    * @key 10001848/p42/abs5/satz2 -/
+def eigenkopieZugaenglichmachen (zumEigenenGebrauchHergestellt zugaenglichMachen : Bool) : Wertung :=
+  if zumEigenenGebrauchHergestellt && zugaenglichMachen then nein else offen
+
+/-- Eine Einrichtung im Sinn des § 42 Abs 7. -/
+structure Einrichtung where
+  /-- Öffentlich zugängliche Bibliothek oder Museum, Archiv oder Film- und Tonerbe-Einrichtung. -/
+  kulturerbe : Bool
+  /-- Der Öffentlichkeit zugänglich und Werkstücke sammelnd. -/
+  oeffentlicheSammlung : Bool
+  deriving DecidableEq, Repr
+
+/-- § 42 Abs 7 Satz 1: Erhaltungskopie einer Einrichtung des Kulturerbes. Werke dauerhaft in der Sammlung, Zweck Erhaltung, soweit geboten. Format und Medium sind egal.
+    * @key 10001848/p42/abs7/satz1 -/
+def erhaltungskopieGreift (e : Einrichtung) (tag : AustrianLawLean.Grundlagen.Datum) (dauerhaftInSammlung zurErhaltung geboten : Wertung) : Wertung :=
+  if tag.lt ⟨2022, 1, 1⟩ then offen else allesErfuellt [ofBool e.kulturerbe, dauerhaftInSammlung, zurErhaltung, geboten]
+
+/-- § 42 Abs 7 Satz 2: Wirkt eine Vertragsklausel, die die Erhaltungskopie ausschließt? `nein`: Sie wirkt nicht. Für andere Klauseln sagt der Satz nichts.
+    * @key 10001848/p42/abs7/satz2 -/
+def klauselGegenErhaltungWirkt (betrifftErhaltungskopie : Bool) : Wertung := if betrifftErhaltungskopie then nein else offen
+
+/-- § 42 Abs 7 Satz 3 und 4: Kopie für das eigene Archiv einer öffentlich zugänglichen Sammlung, soweit geboten. Auf anderen Trägern als Papier nur ohne wirtschaftlichen oder kommerziellen Zweck.
+    * @key 10001848/p42/abs7/satz3
+    * @key 10001848/p42/abs7/satz4 -/
+def archivKopieGreift (e : Einrichtung) (zumArchiv geboten : Wertung) (traeger : Traeger) (wirtschaftlicherZweck : Bool) : Wertung :=
+  allesErfuellt [ofBool (e.oeffentlicheSammlung && !(traeger == .andere && wirtschaftlicherZweck)), zumArchiv, geboten]
+
+/-- § 42 Abs 7 Satz 5 Z 1: Kopie eines eigenen Werkstücks, die anstelle des Originals ausgestellt, verliehen oder nach § 56b benützt wird. Ohne wirtschaftlichen Zweck („unter dieser Einschränkung“).
+    * @key 10001848/p42/abs7/satz5
+    * @key 10001848/p42/abs7/z1 -/
+def ersatzstueckGreift (e : Einrichtung) (eigenesWerkstueck einStueck stattOriginal : Wertung) (wirtschaftlicherZweck : Bool) : Wertung :=
+  allesErfuellt [ofBool (e.oeffentlicheSammlung && !wirtschaftlicherZweck), eigenesWerkstueck, einStueck, stattOriginal]
+
+/-- § 42 Abs 7 Satz 5 Z 2: Einzelne Kopien von veröffentlichten, aber nicht erschienenen oder von vergriffenen Werken, solange das so ist.
+    * @key 10001848/p42/abs7/z2 -/
+def vergriffenesWerkKopieGreift (e : Einrichtung) (veroeffentlicht nichtErschienenOderVergriffenHeute : Wertung) (wirtschaftlicherZweck : Bool) : Wertung :=
+  allesErfuellt [ofBool (e.oeffentlicheSammlung && !wirtschaftlicherZweck), veroeffentlicht, nichtErschienenOderVergriffenHeute]
+
+/-- **Kulturerbe und Archiv:** Die Erhaltungskopie braucht die Einrichtung, das Werk in der Sammlung und die Gebotenheit; vor 2022 ist sie `offen`. Die Archivkopie einer Datei braucht zusätzlich, dass kein wirtschaftlicher Zweck verfolgt wird, auf Papier nicht. -/
+theorem kulturerbe_beispiele :
+    erhaltungskopieGreift ⟨true, true⟩ ⟨2026, 5, 1⟩ ja ja ja = ja ∧ erhaltungskopieGreift ⟨true, true⟩ ⟨2022, 1, 1⟩ ja ja ja = ja ∧ erhaltungskopieGreift ⟨true, true⟩ ⟨2021, 12, 31⟩ ja ja ja = offen ∧
+    erhaltungskopieGreift ⟨false, true⟩ ⟨2026, 5, 1⟩ ja ja ja = nein ∧ erhaltungskopieGreift ⟨true, true⟩ ⟨2026, 5, 1⟩ nein ja ja = nein ∧ erhaltungskopieGreift ⟨true, true⟩ ⟨2026, 5, 1⟩ ja ja nein = nein ∧
+    klauselGegenErhaltungWirkt true = nein ∧ klauselGegenErhaltungWirkt false = offen ∧
+    archivKopieGreift ⟨false, true⟩ ja ja .andere false = ja ∧ archivKopieGreift ⟨false, true⟩ ja ja .andere true = nein ∧ archivKopieGreift ⟨false, true⟩ ja ja .papier true = ja ∧ archivKopieGreift ⟨true, false⟩ ja ja .papier false = nein ∧
+    ersatzstueckGreift ⟨false, true⟩ ja ja ja false = ja ∧ ersatzstueckGreift ⟨false, true⟩ ja ja ja true = nein ∧ ersatzstueckGreift ⟨false, true⟩ ja nein ja false = nein ∧
+    vergriffenesWerkKopieGreift ⟨false, true⟩ ja ja false = ja ∧ vergriffenesWerkKopieGreift ⟨false, true⟩ ja nein false = nein ∧ vergriffenesWerkKopieGreift ⟨false, true⟩ ja ja true = nein ∧
+    archivKopieGreift ⟨false, true⟩ nein ja .papier false = nein ∧ archivKopieGreift ⟨false, true⟩ ja nein .papier false = nein ∧
+    ersatzstueckGreift ⟨false, true⟩ nein ja ja false = nein ∧ ersatzstueckGreift ⟨false, true⟩ ja ja nein false = nein ∧ ersatzstueckGreift ⟨true, false⟩ ja ja ja false = nein ∧
+    vergriffenesWerkKopieGreift ⟨false, true⟩ nein ja false = nein ∧ vergriffenesWerkKopieGreift ⟨true, false⟩ ja ja false = nein ∧
+    eigenkopieZugaenglichmachen true true = nein ∧ eigenkopieZugaenglichmachen false true = offen ∧ eigenkopieZugaenglichmachen true false = offen := by decide
+
+/-- Wie die Kopie auf Bestellung eines anderen hergestellt wird (§ 42a Abs 1). -/
+inductive Verfahren where
+  /-- Mit Hilfe reprographischer oder ähnlicher Verfahren, etwa im Kopiergeschäft. -/
+  | reprographisch
+  /-- Abschreiben eines Werkes der Literatur oder Tonkunst. -/
+  | abschreiben
+  /-- Kopie nach § 42 Abs 3 (Tagesberichterstattung). -/
+  | tagesbericht
+  /-- Ein anderes Verfahren. -/
+  | anderes
+  deriving DecidableEq, Repr
+
+/-- § 42a Abs 1: Kopie auf Bestellung zum eigenen Gebrauch eines anderen. Unentgeltlich jedes Verfahren, gegen Entgelt nur bei Z 1 bis 3.
+    `abs8Gesperrt`: ganzes Buch, Zeitschrift, Noten oder Nachbau ohne Ausnahme (§ 42 Abs 8).
+    * @key 10001848/p42a/abs1/satz1
+    * @key 10001848/p42a/abs1/satz2
+    * @key 10001848/p42a/abs1/z1
+    * @key 10001848/p42a/abs1/z2
+    * @key 10001848/p42a/abs1/z3 -/
+def bestellkopieGreift (entgeltlich : Bool) (v : Verfahren) (einzelne eigengebrauchDesBestellers abs8Gesperrt : Bool) : Wertung :=
+  ofBool (einzelne && eigengebrauchDesBestellers && !abs8Gesperrt && (!entgeltlich || v != .anderes))
+
+/-- § 42a Abs 2: Eine öffentlich zugängliche Sammlung darf auf Bestellung kopieren, auf beliebigen Trägern, für den Schulgebrauch oder den eigenen oder privaten Gebrauch zur Forschung, unentgeltlich oder höchstens zu den Kosten.
+    * @key 10001848/p42a/abs2 -/
+def sammlungsBestellkopieGreift (oeffentlicheSammlung schulgebrauchOderForschung : Wertung) (entgeltCent kostenCent : Nat) : Wertung :=
+  allesErfuellt [oeffentlicheSammlung, schulgebrauchOderForschung, ofBool (decide (entgeltCent ≤ kostenCent))]
+
+/-- **Kopiergeschäft und Bibliothek:** Das Kopiergeschäft darf gegen Entgelt kopieren, ein Download gegen Entgelt nicht. Ein ganzes Buch nie. Die Bibliothek darf höchstens die Kosten verlangen. -/
+theorem bestellkopie_beispiele :
+    bestellkopieGreift true .reprographisch true true false = ja ∧ bestellkopieGreift true .abschreiben true true false = ja ∧ bestellkopieGreift true .tagesbericht true true false = ja ∧
+    bestellkopieGreift true .anderes true true false = nein ∧ bestellkopieGreift false .anderes true true false = ja ∧ bestellkopieGreift false .reprographisch true true true = nein ∧
+    bestellkopieGreift false .reprographisch false true false = nein ∧ bestellkopieGreift false .reprographisch true false false = nein ∧
+    sammlungsBestellkopieGreift ja ja 500 500 = ja ∧ sammlungsBestellkopieGreift ja ja 501 500 = nein ∧ sammlungsBestellkopieGreift ja ja 0 0 = ja ∧ sammlungsBestellkopieGreift ja nein 0 0 = nein ∧ sammlungsBestellkopieGreift nein ja 0 0 = nein := by decide
+
+/-- Privatkopie, wenn ein Dienst nur eine Kopie für mehrere Nutzer anlegt (RS0133330): `nein`, sie ist dem Betreiber zuzurechnen. Sonst sagt der Rechtssatz nichts. -/
+def dienstKopieFuerViele (eineKopieFuerMehrereNutzer : Bool) : Wertung := if eineKopieFuerMehrereNutzer then nein else offen
+
+/-- **Online-Rekorder:** Eine Kopie für viele ist keine Privatkopie. -/
+theorem dienst_kopie_beispiele : dienstKopieFuerViele true = nein ∧ dienstKopieFuerViele false = offen := by decide
+
+/-- § 42c: Berichterstattung über Tagesereignisse. `beimVorgangWahrnehmbar`: Das Werk wird bei dem Vorgang, über den berichtet wird, öffentlich wahrnehmbar.
+    Erfasst sind Vervielfältigen, Verbreiten, Senden, Zurverfügungstellen und öffentliches Vortragen, Aufführen und Vorführen.
+    * @key 10001848/p42c/t1 -/
+def tagesberichtNutzungGreift (berichtUeberTagesereignis beimVorgangWahrnehmbar umfangDurchZweckGerechtfertigt nichtAlleinGegenstand : Wertung) : Wertung :=
+  allesErfuellt [berichtUeberTagesereignis, beimVorgangWahrnehmbar, umfangDurchZweckGerechtfertigt, nichtAlleinGegenstand]
+
+/-- **Bericht vom Ereignis:** Das beim Ereignis gespielte Lied darf im Bericht zu hören sein, soweit der Informationszweck reicht. Ein nachträglich unterlegtes Lied ist nicht wahrnehmbar gewesen. -/
+theorem tagesbericht_beispiele :
+    tagesberichtNutzungGreift ja ja ja ja = ja ∧ tagesberichtNutzungGreift ja nein ja ja = nein ∧ tagesberichtNutzungGreift ja ja nein ja = nein ∧ tagesberichtNutzungGreift nein ja ja ja = nein ∧ tagesberichtNutzungGreift ja ja ja nein = nein ∧
+    verfahrensnutzungGreift ja nein = ja ∧ verfahrensnutzungGreift nein ja = ja ∧ verfahrensnutzungGreift nein nein = nein ∧ verfahrensnutzungGreift offen nein = offen := by decide
+
+end Vervielfaeltigung
+end AustrianLawLean.UrhG

@@ -92,15 +92,14 @@ Treffer):
 
 ## Nicht modelliert
 
-* Abs 2 und 3 des § 42 (Forschung, Tagesereignisse), Abs 7 (Einrichtungen des Kulturerbes), die
-  Speichermedienvergütung (§ 42b), die Rechtmäßigkeit des erworbenen Werkstücks (vgl. RS0109510:
-  „Das Gesetz setzt als selbstverständlich voraus, dass die Vervielfältigung mittels eines
-  rechtmäßig erworbenen Werkstückes geschieht“), freie Werknutzungen im Unterricht außerhalb des
-  Vervielfältigens (§ 42g), Computerprogramme (§ 40d), Lichtbilder (§ 74 Abs 7 verweist auf § 42 und
-  § 42f).
-* Die Regelbeispiele des § 42f Abs 1 Z 1 bis 5 und die Erläuterungsgrenze für Werke der bildenden
-  Künste (§ 42f Abs 1 Z 1), die Karikatur, Parodie und das Pastiche in der Sache (§ 42f Abs 2; im
-  Modell nur die Plattformfrage), Quellenangabe (§ 57), Wirkungen auf das Urheberpersönlichkeitsrecht.
+* Die Abs 2, 3, 5 Satz 2 und 7 des § 42 rechnet `UrhG/Vervielfaeltigung.lean`, die Vergütung § 42b
+  `UrhG/Speichermedienverguetung.lean`, die digitalen Unterrichtsnutzungen § 42g `UrhG/Unterricht.lean`.
+* Die Rechtmäßigkeit des erworbenen Werkstücks (vgl. RS0109510: »Das Gesetz setzt als
+  selbstverständlich voraus, dass die Vervielfältigung mittels eines rechtmäßig erworbenen Werkstückes
+  geschieht«), Computerprogramme (§ 40d), Lichtbilder (§ 74 Abs 7 verweist auf § 42 und § 42f).
+* Die Regelbeispiele des § 42f Abs 1 Z 1 bis 5 und die Quellenangabe (§ 57) rechnet
+  `UrhG/Quellenangabe.lean`. Nicht gerechnet: Karikatur, Parodie und Pastiche in der Sache (§ 42f
+  Abs 2; im Modell nur die Plattformfrage).
 * Nicht von der Schranke gedeckt ist nicht verboten: Die Ergebnistypen sagen nur, ob die
   jeweilige Bestimmung greift. Ob eine Nutzung sonst erlaubt ist (Einwilligung, Lizenz, andere
   Schranken), regelt das Modell nicht.
@@ -172,26 +171,38 @@ inductive Privatkopie where
   | abs5Offen
   deriving DecidableEq, Repr
 
-/-- § 42 Abs 1: Jedermann, einzelne Stücke, Papier, eigener Gebrauch. -/
+/-- § 42 Abs 1: Jedermann, einzelne Stücke, Papier, eigener Gebrauch.
+    * @key 10001848/p42/abs1 -/
 def abs1 (k : Kopie) : Bool :=
   k.traeger == .papier && k.einzelne
 
 /-- § 42 Abs 4: natürliche Person, einzelne Stücke, andere Träger, privater Gebrauch, nicht
-    kommerziell. -/
+    kommerziell.
+    * @key 10001848/p42/abs4 -/
 def abs4 (k : Kopie) : Bool :=
   k.natuerlichePerson && k.einzelne && k.traeger == .andere && k.gebrauch == .privat &&
     !k.kommerziell
 
 /-- § 42 Abs 5 Satz 1: Zugänglichmachen (Tatsache) oder offensichtlich rechtswidrige Vorlage (Wertung), Kleene-`oder`. Steht das
-    Zugänglichmachen fest, ist das Ergebnis `ja`, auch bei offener Wertung. -/
+    Zugänglichmachen fest, ist das Ergebnis `ja`, auch bei offener Wertung.
+    * @key 10001848/p42/abs5/satz1 -/
 def abs5AusschlussW (k : Kopie) : Wertung :=
   Wertung.oder (Wertung.ofBool k.zumZugaenglichmachen) k.vorlageOffensichtlichRechtswidrig
 
-/-- § 42 Abs 8: nur mit Einwilligung (ganzes Buch ohne die drei Ausnahmen; Nachbau von Baukunst).
-    Die Ausnahme „Abs 7“ (Kulturerbe) ist nicht modelliert. -/
+/-- § 42 Abs 8: nur mit Einwilligung (ganzes Buch ohne die Ausnahmen Abschreiben und nicht erschienen oder vergriffen; Nachbau von Baukunst).
+    Die dritte Ausnahme (Voraussetzungen des Abs 7) rechnet `abs8EinwilligungMitAbs7`.
+    * @key 10001848/p42/abs8/satz1
+    * @key 10001848/p42/abs8/z1
+    * @key 10001848/p42/abs8/z2 -/
 def abs8Einwilligung (k : Kopie) : Bool :=
   (k.ganzesBuchZeitschriftNoten && !k.abschreiben && !k.nichtErschienenOderVergriffen) ||
     k.baukunstNachbau
+
+/-- § 42 Abs 8 Z 1 mit der dritten Ausnahme: Liegen die Voraussetzungen des Abs 7 vor (etwa die Erhaltungskopie einer Bibliothek,
+    `Vervielfaeltigung.erhaltungskopieGreift`), braucht das ganze Buch keine Einwilligung. Der Nachbau von Baukunst (Z 2) bleibt.
+    * @key 10001848/p42/abs8/z1 -/
+def abs8EinwilligungMitAbs7 (k : Kopie) (voraussetzungenAbs7 : Bool) : Bool :=
+  abs8Einwilligung k && (!voraussetzungenAbs7 || k.baukunstNachbau)
 
 /-- Prüfung der Privatkopie nach § 42 Abs 1, 4, 5 und 8 (ohne Abs 2, 3, 6, 7). Zuerst Abs 5 Satz 1: `ja` schließt aus, bei `offen`
     ist das Ergebnis `abs5Offen` (nie „zulässig“), bei `nein` entscheiden Abs 1, 4 und 8. -/
@@ -281,7 +292,10 @@ inductive Schulgebrauch where
 
 /-- § 42 Abs 6 UrhG in der Reihenfolge der Sätze: Einrichtung und Zweck, Ausnahme für
     Schulgebrauchswerke (Satz 3), Anzahl und Umfang (Satz 1), nicht kommerziell auf anderen Trägern
-    (Satz 2). -/
+    (Satz 2).
+    * @key 10001848/p42/abs6/satz1
+    * @key 10001848/p42/abs6/satz2
+    * @key 10001848/p42/abs6/satz3 -/
 def pruefeSchulgebrauch (s : Schulkopie) : Schulgebrauch :=
   if !(s.bildungseinrichtung && s.zweckUnterricht) then .keineBildungseinrichtungOderZweck
   else if s.fuerSchulgebrauchBestimmt then .schulgebrauchswerkAusgenommen
@@ -349,7 +363,8 @@ inductive ZitatErgebnis where
   | umfangNichtGerechtfertigt
   deriving DecidableEq, Repr
 
-/-- § 42f Abs 1 Satz 1 UrhG. -/
+/-- § 42f Abs 1 Satz 1 UrhG.
+    * @key 10001848/p42f/abs1/satz1 -/
 def pruefeZitat (z : Zitat) : ZitatErgebnis :=
   if !z.veroeffentlicht then .werkNichtVeroeffentlicht
   else if !z.zitatzweck then .keinZitatzweck
@@ -377,12 +392,14 @@ example :
   decide
 
 /-- § 42f Abs 3 UrhG: einem erschienenen Werk gleichgehalten ist ein mit Zustimmung des Urhebers
-    allgemein zugänglich gemachtes Werk. -/
+    allgemein zugänglich gemachtes Werk.
+    * @key 10001848/p42f/abs3 -/
 def alsErschienenGleichgehalten (erschienen mitZustimmungAllgemeinZugaenglich : Bool) : Bool :=
   erschienen || mitZustimmungAllgemeinZugaenglich
 
 /-- § 42f Abs 2 UrhG: Karikatur, Parodie oder Pastiche über eine große Online-Plattform; das Werk
-    muss veröffentlicht sein. -/
+    muss veröffentlicht sein.
+    * @key 10001848/p42f/abs2 -/
 def parodieAufPlattform (veroeffentlicht grosseOnlinePlattform zweckKarikaturParodiePastiche : Bool) :
     Bool :=
   veroeffentlicht && grosseOnlinePlattform && zweckKarikaturParodiePastiche
@@ -566,5 +583,12 @@ theorem privatkopie_offen_beispiele :
     pruefePrivatkopie { traeger := .andere, gebrauch := .privat, ganzesBuchZeitschriftNoten := true,
                         vorlageOffensichtlichRechtswidrig := .nein } = .nurMitEinwilligungAbs8 := by
   decide
+
+/-- **Bibliothek:** Liegen die Voraussetzungen des Abs 7 vor, braucht das ganze Buch keine Einwilligung (Abs 8 Z 1). -/
+theorem ganzes_buch_unter_abs7 :
+    abs8EinwilligungMitAbs7 { seiteAufPapier with ganzesBuchZeitschriftNoten := true } true = false ∧
+    abs8EinwilligungMitAbs7 { seiteAufPapier with ganzesBuchZeitschriftNoten := true } false = true ∧
+    abs8EinwilligungMitAbs7 seiteAufPapier false = false ∧
+    abs8EinwilligungMitAbs7 { seiteAufPapier with baukunstNachbau := true } true = true := by decide
 
 end AustrianLawLean.UrhG.Nutzung
