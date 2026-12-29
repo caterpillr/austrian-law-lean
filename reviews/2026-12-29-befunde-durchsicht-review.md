@@ -4,6 +4,8 @@ Gegengelesen wurde die Neufassung von `site/befunde.md` aus Commit 7e50556f5.
 
 ## Umfang
 
+*Erster Durchgang; der Stand danach steht unter „Zweiter Durchgang“, auch die Richtigstellung zur Zahl 77.*
+
 - Gelesen: alle 397 Paare alter und neuer Text und alle 32 gelöschten Befunde.
 - Gruppe b (stark umgeschrieben, 117 Paare): 77 am Gesetzestext geprüft (meist nur die tragende Bestimmung), 7 nur am Modul, 33 nur durch Vergleich alt gegen neu.
 - Stichprobe aus den Gruppen a und c: 30 Einträge mit Normzitat; verglichen wurde jeweils die erste zitierte Bestimmung, nicht jede Aussage. Nicht alle Abrufe lieferten den gesuchten Absatz (etwa § 24 StVO).
@@ -24,9 +26,11 @@ Gegengelesen wurde die Neufassung von `site/befunde.md` aus Commit 7e50556f5.
 
 ## Offen und nicht geprüft
 
+*Stand nach dem ersten Durchgang.*
+
 - Einträge mit „nur Textvergleich“ in der Tabelle: Die zitierte Norm wurde nicht oder nicht an der entscheidenden Stelle nachgelesen. Das gilt auch für Richtlinien (Rz), Entscheidungen und Unionsrecht; VwGH- und OGH-Zitate wurden nicht neu abgerufen.
 - Art 263 Abs 1a MwStSystRL (Grenze 50 000 Euro) ist weiterhin nicht gelesen.
-- Nicht zurückgeholt: der Befund zum beweglichen System (RS0023237, allgemeine Methodik) und die Aussage zur Obergrenze bei § 82 AlVG (betraf das Modell).
+- Das bewegliche System (RS0023237) und die Höchstdauer nach § 82 AlVG sind im zweiten Durchgang zurückgeholt.
 - Viele Befunde führen weiter lange Listen von Satznamen; das wurde nicht geändert.
 - `site/build.py` lief ohne Lean durch. Kein Gate, kein Bau.
 
@@ -364,3 +368,232 @@ Gegengelesen wurde die Neufassung von `site/befunde.md` aus Commit 7e50556f5.
 - **Eine Versammlung darf nicht schon wegen einer bloßen Störung untersagt werden.** § 6 Versammlungsgesetz nennt als Gründe einen strafgesetzwidrigen Zweck und die Gefahr für die öffentliche Sicherheit oder das öffentliche Wohl; politische Versammlungen von Drittstaatsangehörigen können zusätzlich untersagt werden.
 
 Außerdem an wenigen Stellen Satzzeichen und die Wendung „nach dieser Lesart“ ohne vorher genannte Lesart berichtigt.
+
+## Zweiter Durchgang (29. Dezember 2026)
+
+**Richtigstellung zum ersten Durchgang:** Die Angabe „77 am Gesetzestext geprüft“ stammte aus einer Einordnung nach Stichwörtern, nicht aus einem Protokoll der Abrufe. Deshalb wurden jetzt auch die 29 Einträge „am Gesetzestext; unverändert“ erneut geprüft, zusammen mit den 33 nur verglichenen und den 7 nur am Modul geprüften (69 Einträge). Die im ersten Durchgang geänderten Einträge „am Gesetzestext“ wurden nicht erneut abgerufen.
+
+Geändert: 26 Einträge, davon 14 inhaltliche Fehler und 12 Verständlichkeit oder fehlende Fundstelle. Dazu zwei zurückgeholte Aussagen (§ 82 Abs 8 AlVG, RS0023237).
+
+**Stichproben aus den Gruppen a und c (281 Einträge):** alte Stichprobe (30) 1 inhaltlicher Fehler (3 %), neue Stichprobe (30) 3 inhaltliche Fehler (10 %), mit dem unklaren Urheberrechtssatz 4 (13 %); zusammen 4 von 60 (7 %). Nicht jeder Eintrag der Stichproben ist vollständig am Normtext geprüft, die Quote ist eher eine Untergrenze.
+
+Nur am Modul oder gar nicht am Normtext geprüft (neue Stichprobe, Nummern der Paare): 246 (Rechtsprechung), 292 (EKPUV), 313, 355, 377, 396; nur teilweise: 32, 35, 161, 257, 311. Aus der alten Stichprobe nur teilweise: 0, 1, 83, 231. Offen bleiben außerdem Randziffern der Richtlinien, die meisten Entscheidungen und das Unionsrecht (etwa Art 263 Abs 1a MwStSystRL).
+
+### Die 69 Einträge der Gruppe b
+
+| Titel | Ergebnis |
+|---|---|
+| Für Bahnstrom von Mai 2022 bis Ende 2024 gibt es keine Vergütung. | Fassung oder Fundstelle nachgebessert |
+| Kommunalsteuer fällt bei kleinen Betrieben erst knapp über 1.095 Euro Lohnsumme im Monat an. | keine Änderung |
+| Ein Geschäftsjahr darf höchstens zwölf Monate dauern. | Fassung oder Fundstelle nachgebessert |
+| Für den Grundanteil zählt die vor Jahresbeginn veröffentlichte Volkszählung. | keine Änderung |
+| Ob eine Amtshandlung 2030 die Einhebungsverjährung verschiebt, ist nach zwei Lesarten verschieden. | Fassung oder Fundstelle nachgebessert |
+| Ohne Entgelt entsteht für die Werbeabgabe kein Zahlungstermin. | keine Änderung |
+| Im Zweifel gelten beim Verkauf von Kryptowährungen zuerst die pauschal bewerteten Einheiten als veräußert. | Fassung oder Fundstelle nachgebessert |
+| Am Tag der Leistung gezahlt: Ob es eine Anzahlung ist, bleibt ohne Uhrzeit offen. | keine Änderung |
+| Als Kleinbus zählt nur ein Fahrzeug, das für mehr als sechs Personen gebaut ist. | Fehler behoben |
+| Ein einziges Vorquartal über 50.000 Euro kann die Betragsbedingung für die vierteljährliche Meldung verfehlen. | keine Änderung |
+| Das Umsatzsteuergesetz schreibt keine Rundung der Steuer vor. | keine Änderung |
+| Kleine Lizenzgebühren müssen seit 2026 trotzdem mitgeteilt werden. | Fassung oder Fundstelle nachgebessert |
+| Ob ein anderer elektronischer Prüfpfad die Echtheit einer Rechnung sichert, ist offen. | Fassung oder Fundstelle nachgebessert |
+| Eine von Anfang an falsche Beurteilung allein ist kein nachträglicher Wechsel. | keine Änderung |
+| Eingaben an den Verfassungs- und den Verwaltungsgerichtshof kosten seit 1. Juli 2025 340 Euro. | Fehler behoben |
+| Eine EU-Richtlinie wirkt nicht gegen Private, manche Charta-Rechte schon. | Fehler behoben |
+| Österreich: Ein Erlass bindet weder Gericht noch Bürger. | keine Änderung |
+| Österreich: Bei „zwölf Monaten und 14 Tagen“ kann die Reihenfolge des Zählens einen Tag ausmachen. | keine Änderung |
+| Österreich: Ob der Samstag beim „dritten Werktag“ der Zustellung mitzählt, ist offen. | keine Änderung |
+| Österreich: Ob sich die Zustellung „zwei Wochen nach Übergabe“ an einem Sonntag verschiebt, ist offen. | keine Änderung |
+| Österreich: Ordnet die Behörde eine andere Person als Empfänger an, ist bei juristischen Personen die Reihenfolge offen. | keine Änderung |
+| Österreich: Bei ungerader Zahl von Tagessätzen ist die Ersatzfreiheitsstrafe um einen Tag offen. | keine Änderung |
+| Österreich: Ob beim Erschwerungsgrund der Gewalt auch Fahrlässigkeit zählt, ist offen. | keine Änderung |
+| Österreich: Die öffentliche Bekanntmachung lässt zwei Lesarten zu, die einen Tag auseinanderliegen. | keine Änderung |
+| Österreich: Nach einem Sexualdelikt kann das Gericht bei bedingter Entlassung nicht von der Bewährungshilfe absehen. | keine Änderung |
+| Österreich: Ob Abbaubetrieb und gewerbliche Nutzung jeder für sich ausschließen, ist offen. | keine Änderung |
+| Österreich: Ob Eindringen, Einschleichen und Verwandeln jeweils für sich genügen, sagt das Gesetz nicht klar. | keine Änderung |
+| Österreich: Ob die 30-jährige Ersitzung einen Eintrag auf den Ersitzenden braucht, ist offen. | Fehler behoben |
+| Österreich: Beim Verkauf mit Vorbehalt eines besseren Käufers ist ohne vereinbarte Zeit die Dauer offen. | keine Änderung |
+| Österreich: Ob die Einkommensgrenze des Partners beim Kindermehrbetrag je Kind mehrfach gilt, ist offen. | Fehler behoben |
+| Österreich: Bezieht nur der Partner oder ein Kind Pflegegeld, ist der Freibetrag für die eigene Behinderung offen. | keine Änderung |
+| Österreich: Beim Investitionsfreibetrag führt ein Verweis seit 2023 ins Leere. | keine Änderung |
+| Österreich: Beim Investitionsfreibetrag zählen laut Richtlinien auch angebrochene Monate. | keine Änderung |
+| Österreich: Für gleich hohe Einnahmen im Mischbetrieb regelt das Gesetz die Pauschalierung nicht. | keine Änderung |
+| Österreich: Bei Stipendien ist offen, ob die Studienbeihilfe als Freigrenze oder Freibetrag wirkt. | keine Änderung |
+| Österreich: Zwei Umrechnungsverweise im Einkommensteuergesetz zeigen auf eine ausgewechselte Regel. | keine Änderung |
+| Österreich: Verweise auf § 48 Abs 3 im Einkommensteuergesetz führen ins Leere. | keine Änderung |
+| Österreich: Verweise auf „§ 62 Abs. 1 und 2“ im Einkommensteuergesetz führen ins Leere. | keine Änderung |
+| Österreich: Mehrere nicht mehr angewendete Regeln verweisen auf § 57 Abs 4 der Bundesabgabenordnung, den es nicht mehr gibt. | keine Änderung |
+| Österreich: Bei Bezügen aus Heeresgebühren ist mit „20% der Lohnsteuer“ wohl ein Steuersatz von 20% gemeint. | keine Änderung |
+| Rechnungshof: Eine Unternehmung bleibt prüfbar, wenn die öffentliche Beteiligung steigt, und Beherrschung allein genügt. | Fassung oder Fundstelle nachgebessert |
+| Die Spenden- und Wahlkampfgrenzen des PartG gelten mit anderen Euro-Beträgen als im Gesetzestext. | keine Änderung |
+| Die Entschädigung für die Bevorratung von Arzneimitteln läuft aus, aber nur für neue Ansprüche. | keine Änderung |
+| Abfertigung ins Standardprodukt: Endet das Arbeitsverhältnis 2027 und verlangt man die Übertragung erst 2028, ist offen, ob das geht. | keine Änderung |
+| Österreich: Eine allgemeine Rangordnung der Auslegungsmethoden gibt es nicht. | keine Änderung |
+| Frauenförderung ist nach Art 7 B-VG nicht schon deshalb „zulässig“. | Fehler behoben |
+| Jagdkarte: In Tirol, Vorarlberg, Burgenland und der Steiermark gelten für Jugendliche verschiedene Grenzen. | keine Änderung |
+| Paketsteuer: Wird je Bestellung statt je Paket gerechnet, spart man 2 Euro für jedes weitere Paket derselben Bestellung. | Fassung oder Fundstelle nachgebessert |
+| Fischen ist Landessache: Die Altersgrenze für eine eigene Karte reicht in Kärnten, Salzburg, Tirol und Wien von 10 bis 14 Jahren. | keine Änderung |
+| Kinderbetreuungsgeld: Den Partnerschaftsbonus gibt es nur bei je mindestens 124 Tagen und keinem Anteil über 60 %. | keine Änderung |
+| Parteienfinanzierung: Die Rückerstattungsfrist für eine verbotene Spende dauert 120 bis 123 Tage. | Fehler behoben |
+| Oberösterreich: Unter 14 darf ein Kind nachts von 22 bis 5 Uhr nicht allein unterwegs sein, mit 14 und 15 nicht von 0 bis 5 Uhr. | keine Änderung |
+| Kärnten: Bier und Wein sind unter 16, Spirituosen und Tabak unter 18 verboten. | Fassung oder Fundstelle nachgebessert |
+| Kinderzuschlag: Höhere Einkünfte können den Anspruch nur beenden, nie begründen. | keine Änderung |
+| Rot-Weiß-Rot-Karte: Wer die 70 Punkte der Anlage A erreicht, hat immer mindestens 20 Punkte aus der Qualifikation. | keine Änderung |
+| Wohnbauförderungsbeitrag: Wien verlangt 0,75 %, die übrigen Länder 0,5 %. | Fehler behoben |
+| Berufsreifeprüfung: Wurden alle vier Teilprüfungen erlassen oder anerkannt, ist die Anerkennung nicht mehr zulässig. | Fassung oder Fundstelle nachgebessert |
+| Berufsreifeprüfung: Ab wann die zwei Monate bis zur Wiederholung laufen, ist offen. | keine Änderung |
+| Psychotherapie: Wer nie Berufsangehöriger war, darf die Bezeichnung auch mit dem Hinweis auf Nichtausübung nicht führen. | keine Änderung |
+| Offene Gesellschaft: Ohne Vereinbarung gibt es Nachschüsse nur, wenn die Mehrheit sie beschließt und die Fortführung sonst nicht möglich wäre. | keine Änderung |
+| Offene Gesellschaft: Bei Einzelgeschäftsführung bleibt eine Handlung auch bei Gefahr im Verzug unzulässig, wenn ein anderer widerspricht. | keine Änderung |
+| Anhang: Geschäfte zwischen hundertprozentigen Töchtern müssen mittelgroße und große Gesellschaften nicht als Geschäfte mit Nahestehenden angeben. | keine Änderung |
+| Pflegekarenz: Wie die Beiträge gerundet werden, ist offen. | keine Änderung |
+| Krankenversicherung beim Arbeitslosengeld: Der Beitragssatz beträgt seit 2008 7,65 Prozent. | keine Änderung |
+| Arbeitslosengeld: Zurückfordern darf die Behörde nie mehr als den unberechtigten Bezug. | Fehler behoben |
+| EU-Sonderregelungen der Umsatzsteuer: Nach wiederholtem Verstoß ist man zwei Jahre gesperrt. | keine Änderung |
+| Ziviltechniker: Vier Jahre in halber Arbeitszeit reichen für den Zugang nicht, sechs schon. | Fehler behoben |
+| Feuerwehr: Mit 16 kann man je nach Land schon aktiv sein oder noch nicht. | keine Änderung |
+| Altersteilzeit: Ausschluss, fehlende Wochen oder fehlende Nähe zur Pension lassen keinen Anspruch zu. | keine Änderung |
+
+### Änderungen mit alter und neuer Fassung
+
+**Für Bahnstrom von Mai 2022 bis Ende 2024 gibt es keine Vergütung.**
+
+- Alt: **Für Bahnstrom von Mai 2022 bis Ende 2024 gibt es keine Vergütung.** In diesem Zeitraum besteht kein Vergütungsanspruch nach § 4 Abs 3 zweiter Satz ElAbgG, für Juni 2023 also auch keine Antragsfrist. (`steuerfrage_bahn2`)
+- Neu: **Für Bahnstrom von Mai 2022 bis Ende 2024 gibt es keine Vergütung.** In diesem Zeitraum besteht kein Vergütungsanspruch nach § 4 Abs 3 zweiter Satz ElAbgG (§ 7 Abs 12), für Juni 2023 also auch keine Antragsfrist. (`steuerfrage_bahn2`)
+
+**Ein Geschäftsjahr darf höchstens zwölf Monate dauern.**
+
+- Alt: **Ein Geschäftsjahr darf höchstens zwölf Monate dauern.** Zehn Jahre sind also unzulässig. Ob ein am 29. Februar 2028 begonnenes Geschäftsjahr noch bis 28. Februar 2029 laufen darf, ist offen. (`steuerfrage_zeitraum1`, `steuerfrage_zeitraum2`)
+- Neu: **Ein Geschäftsjahr darf höchstens zwölf Monate dauern.** Zehn Jahre sind also unzulässig (§ 193 Abs 3 UGB). Ob ein am 29. Februar 2028 begonnenes Geschäftsjahr noch bis 28. Februar 2029 laufen darf, ist offen. (`steuerfrage_zeitraum1`, `steuerfrage_zeitraum2`)
+
+**Ob eine Amtshandlung 2030 die Einhebungsverjährung verschiebt, ist nach zwei Lesarten verschieden.**
+
+- Alt: **Ob eine Amtshandlung 2030 die Einhebungsverjährung verschiebt, ist nach zwei Lesarten verschieden.** Bei Fälligkeit 2024 und Ende der Festsetzungsfrist 2031 führen die Lesarten zu verschiedenen Ergebnissen; ohne Unterbrechung endet die Frist nach beiden 2031. (`steuerfrage_konsens1`, `steuerfrage_konsens2`)
+- Neu: **Ob die Einhebungsverjährung 2031 oder erst 2035 endet, ist offen.** Fall: Abgabe 2024 fällig, Festsetzungsfrist bis 2031, Amtshandlung 2030. Fraglich ist, ob sie auch in dem Zeitraum unterbricht, um den die Frist wegen der Festsetzungsfrist verlängert ist (§ 238 Abs 1 und 2 BAO). (`steuerfrage_konsens1`, `steuerfrage_konsens2`)
+
+**Im Zweifel gelten beim Verkauf von Kryptowährungen zuerst die pauschal bewerteten Einheiten als veräußert.**
+
+- Alt: **Im Zweifel gelten beim Verkauf von Kryptowährungen zuerst die pauschal bewerteten Einheiten als veräußert.** Werden drei Einheiten verkauft, gehen zwei pauschale vor einer aus dem Durchschnittspool. Reicht die pauschale Menge, bleibt der Pool unverändert. (`steuerfrage_imZweifel1`, `steuerfrage_imZweifel2`)
+- Neu: **Im Zweifel gelten beim Verkauf von Kryptowährungen zuerst die pauschal bewerteten Einheiten als veräußert (§ 2 Abs 3 KryptowährungsVO).** Werden drei Einheiten verkauft, gehen zwei pauschale vor einer aus dem Durchschnittspool. Reicht die pauschale Menge, bleibt der Pool unverändert. (`steuerfrage_imZweifel1`, `steuerfrage_imZweifel2`)
+
+**Als Kleinbus zählt nur ein Fahrzeug, das für mehr als sechs Personen gebaut ist.** (inhaltlicher Fehler)
+
+- Alt: **Als Kleinbus zählt nur ein Fahrzeug, das für mehr als sechs Personen gebaut ist.** Sechs zulässige Plätze samt Lenker reichen auch bei kastenwagenförmigem Äußeren nicht. Bei sieben Plätzen ist offen, ob es ein Kleinbus ist, solange nicht feststeht, dass das Äußere kastenwagenförmig ist. (`praxis_Fahrzeugabgrenzung`, `praxis_Fahrzeugabgrenzung_grenze`)
+- Neu: **Ein Kleinbus braucht ein kastenwagenförmiges Äußeres und Platz für mehr als sechs Personen samt Lenker.** Sechs Plätze reichen auch bei passendem Äußeren nicht; maßgeblich ist die höchstens zulässige Zahl, nicht die vorhandenen Sitze (§ 5 Kfz-VO). Ob ein Fahrzeug mit sieben Plätzen ein Kleinbus ist, hängt an der Beurteilung des Äußeren. (`praxis_Fahrzeugabgrenzung`, `praxis_Fahrzeugabgrenzung_grenze`)
+
+**Kleine Lizenzgebühren müssen seit 2026 trotzdem mitgeteilt werden.**
+
+- Alt: **Kleine Lizenzgebühren müssen seit 2026 trotzdem mitgeteilt werden.** Die Ausnahme wegen geringer Höhe erfasst nur die Ziffern 1 bis 8. (`praxis_BetrieblicheMeldung`)
+- Neu: **Kleine Lizenzgebühren müssen seit 2026 trotzdem mitgeteilt werden.** Die Ausnahme wegen geringer Höhe erfasst nur die Ziffern 1 bis 8, nicht die Lizenzgebühren der Ziffer 9 (§ 1 Abs 2 der Verordnung zu § 109a EStG). (`praxis_BetrieblicheMeldung`)
+
+**Ob ein anderer elektronischer Prüfpfad die Echtheit einer Rechnung sichert, ist offen.**
+
+- Alt: **Ob ein anderer elektronischer Prüfpfad die Echtheit einer Rechnung sichert, ist offen.** Die ausdrücklich genannten Wege reichen aus; dass andere Wege ausgeschlossen sind, folgt daraus nicht. (`praxis_Belegformen`)
+- Neu: **Ob ein anderer elektronischer Prüfpfad die Echtheit einer Rechnung sichert, ist offen.** Die in der Verordnung genannten Verfahren genügen jedenfalls; dass andere ausgeschlossen sind, folgt daraus nicht (§ 11 Abs 2 UStG). (`praxis_Belegformen`)
+
+**Eingaben an den Verfassungs- und den Verwaltungsgerichtshof kosten seit 1. Juli 2025 340 Euro.** (inhaltlicher Fehler)
+
+- Alt: **Eingaben an den Verfassungs- und den Verwaltungsgerichtshof kosten seit 1. Juli 2025 340 Euro.** Ein gemeinsamer Fristsetzungsantrag zählt einmal, trennbare Absprüche zählen mehrfach (§ 17a VfGG, § 24a VwGG). Der Verwaltungskostenbeitrag für einen Auskunftsbescheid hängt allein vom Umsatz ab, nicht von Mängeln des Bescheids (§ 118 BAO).
+- Neu: **Eingaben an den Verfassungs- und den Verwaltungsgerichtshof kosten seit 1. Juli 2025 340 Euro.** Ein gemeinsamer Fristsetzungsantrag zählt einmal, trennbare Absprüche zählen mehrfach (§ 17a VfGG, § 24a VwGG). Der Beitrag für einen Auskunftsbescheid richtet sich nach den Umsatzerlösen (1 500 bis 20 000 Euro, bei konzernabschlusspflichtigen Konzernen 20 000 Euro); wird der Antrag zurückgewiesen oder vor Beginn der Bearbeitung zurückgenommen, sind es 500 Euro (§ 118 Abs 10 und 11 BAO).
+
+**Eine EU-Richtlinie wirkt nicht gegen Private, manche Charta-Rechte schon.** (inhaltlicher Fehler)
+
+- Alt: **Eine EU-Richtlinie wirkt nicht gegen Private, manche Charta-Rechte schon.** Eine nicht umgesetzte Richtlinie kann man nur dem Staat entgegenhalten, nicht einem Privaten; dort bleibt die Pflicht zur richtlinienkonformen Auslegung. Eine Ausnahme gilt für technische Vorschriften, die der Staat der Kommission nicht gemeldet hat: Sie bleiben auch zwischen Privaten unangewendet (EuGH CIA Security und Unilever Italia). Manche unbedingten Charta-Rechte wie das auf bezahlten Jahresurlaub (Art 31 Abs 2) setzen sich dagegen auch gegen einen privaten Arbeitgeber durch (EuGH C-684/16). (`hinreichend`, `richtlinie_unmittelbar_iff`, `richtlinie_privater_nie_unmittelbar`, `richtlinie_privater_nie_entgegen`, `richtlinie_privater_ergebnis`, `charta_verdraengt_richtlinie_nicht`)
+- Neu: **Eine EU-Richtlinie wirkt nicht gegen Private, manche Charta-Rechte schon.** Eine nicht umgesetzte Richtlinie kann man nur dem Staat entgegenhalten, nicht einem Privaten; dort bleibt die Pflicht zur richtlinienkonformen Auslegung. Eine Ausnahme gilt für technische Vorschriften, die der Staat der Kommission nicht gemeldet hat: Sie bleiben auch zwischen Privaten unangewendet (EuGH CIA Security und Unilever Italia). Manche unbedingten Charta-Rechte wie das auf bezahlten Jahresurlaub (Art 31 Abs 2) setzen sich dagegen auch gegen einen privaten Arbeitgeber durch, wenn das nationale Recht nicht unionsrechtskonform ausgelegt werden kann (EuGH C-684/16). (`hinreichend`, `richtlinie_unmittelbar_iff`, `richtlinie_privater_nie_unmittelbar`, `richtlinie_privater_nie_entgegen`, `richtlinie_privater_ergebnis`, `charta_verdraengt_richtlinie_nicht`)
+
+**Österreich: Ob die 30-jährige Ersitzung einen Eintrag auf den Ersitzenden braucht, ist offen.** (inhaltlicher Fehler)
+
+- Alt: **Österreich: Ob die 30-jährige Ersitzung einen Eintrag auf den Ersitzenden braucht, ist offen.** Der Wortlaut des § 1468 ABGB lässt beides zu. Der OGH wendet die Frist auch bei Ersitzung gegen das Grundbuch an (8 Ob 645/93), hat diese Frage aber nicht ausdrücklich entschieden. (`ABGB.ErsitzungDreissigJahre.zweiAlternativen_wie_1470`)
+- Neu: **Österreich: Ob die 30-jährige Ersitzungszeit schon bei fehlendem Grundbuchseintrag gilt, ist offen.** § 1468 ABGB verlangt 30 Jahre, wo es noch keine Grundbücher gibt und der Erwerb aus Akten zu beweisen ist, „oder“ wenn der Ersitzende nicht eingetragen ist; ob die zweite Variante auch bei bestehendem Grundbuch für sich allein genügt, lässt sich verschieden lesen. Der OGH wendet die 30 Jahre bei Ersitzung gegen das Grundbuch an (8 Ob 645/93), hat die Frage aber nicht ausdrücklich entschieden. (`ABGB.ErsitzungDreissigJahre.zweiAlternativen_wie_1470`)
+
+**Österreich: Ob die Einkommensgrenze des Partners beim Kindermehrbetrag je Kind mehrfach gilt, ist offen.** (inhaltlicher Fehler)
+
+- Alt: **Österreich: Ob die Einkommensgrenze des Partners beim Kindermehrbetrag je Kind mehrfach gilt, ist offen.** § 33 Abs 7 EStG sagt es nicht klar. Die Gesetzesmaterialien stützen die vervielfachte Grenze. (`EStG.Absetzbetraege.kindermehr_partner_lesarten_weichen_ab_gdw`)
+- Neu: **Österreich: Ob die 700-Euro-Grenze für die Steuer des Partners beim Kindermehrbetrag je Kind vervielfacht wird, ist offen.** § 33 Abs 7 EStG sagt es nicht klar. Die Gesetzesmaterialien stützen die vervielfachte Grenze. (`EStG.Absetzbetraege.kindermehr_partner_lesarten_weichen_ab_gdw`)
+
+**Frauenförderung ist nach Art 7 B-VG nicht schon deshalb „zulässig“.** (inhaltlicher Fehler)
+
+- Alt: **Frauenförderung ist nach Art 7 B-VG nicht schon deshalb „zulässig“.** Nach dem Verfassungsgerichtshof kann eine nachgewiesene strukturelle Ungleichheit eine Bevorzugung rechtfertigen; ob es ohne diesen Nachweis keine Rechtfertigung gibt, ist eine Lesart. Ein Merkmal, das weder in Art 7 B-VG noch in Art 14 EMRK steht, ist deshalb noch lange nicht „erlaubt“, sondern nach der Sachlichkeit zu prüfen. (`ohne_merkmal_nicht_erlaubt`, `erlaubt_nur_mit_rechtfertigung`, `wortlaut_ungleich_rechtsprechung`, `regelalter_weiblich_ist_grenze`, `grenze_2033_gleich`)
+- Neu: **Maßnahmen zur Frauenförderung sind nach Art 7 Abs 2 B-VG „zulässig“, aber nicht jede Bevorzugung ist damit gerechtfertigt.** Das Gesetz nennt Maßnahmen „insbesondere durch Beseitigung tatsächlich bestehender Ungleichheiten“. Nach dem Verfassungsgerichtshof kann eine nachgewiesene strukturelle Ungleichheit eine Bevorzugung rechtfertigen; ob es ohne diesen Nachweis keine Rechtfertigung gibt, ist eine Lesart. (`ohne_merkmal_nicht_erlaubt`, `erlaubt_nur_mit_rechtfertigung`, `wortlaut_ungleich_rechtsprechung`, `regelalter_weiblich_ist_grenze`, `grenze_2033_gleich`)
+
+**Rechnungshof: Eine Unternehmung bleibt prüfbar, wenn die öffentliche Beteiligung steigt, und Beherrschung allein genügt.**
+
+- Alt: **Rechnungshof: Eine Unternehmung bleibt prüfbar, wenn die öffentliche Beteiligung steigt, und Beherrschung allein genügt.** Nicht prüfbar ist eine Unternehmung nur, wenn die Beteiligung unter 50 Prozent liegt, die öffentliche Hand sie nicht betreibt und auch nicht beherrscht. Bei Gemeinden unterscheidet das Gesetz an der Grenze von 10 000 Einwohnern zwischen unmittelbarer Prüfung und Prüfung auf Ersuchen oder Beschluss. (`nein`)
+- Neu: **Rechnungshof: Eine Unternehmung bleibt prüfbar, wenn die öffentliche Beteiligung steigt, und Beherrschung allein genügt.** Nicht prüfbar ist eine Unternehmung nur, wenn die Beteiligung unter 50 Prozent liegt, die öffentliche Hand sie nicht betreibt und auch nicht beherrscht. Bei Gemeinden unterscheidet das Gesetz an der Grenze von 10 000 Einwohnern zwischen unmittelbarer Prüfung und Prüfung auf Ersuchen oder Beschluss (Art 126b Abs 2 und Art 127a B-VG). (`nein`)
+
+**Paketsteuer: Wird je Bestellung statt je Paket gerechnet, spart man 2 Euro für jedes weitere Paket derselben Bestellung.**
+
+- Alt: **Paketsteuer: Wird je Bestellung statt je Paket gerechnet, spart man 2 Euro für jedes weitere Paket derselben Bestellung.** Die Wahl gilt für alle Bestellungen (§ 3 Paketsteuergesetz). Was eine „Bestellung“ ist, grenzt das Gesetz nicht ab. (`steuer_ersparnis`, `steuer_gleich_gdw`)
+- Neu: **Paketsteuer: Wird je Bestellung statt je Paket gerechnet, spart man 2 Euro für jedes weitere Paket derselben Bestellung.** Versandhändler dürfen so rechnen, müssen das dann aber für alle Bestellungen eines Erklärungszeitraums tun (§ 3 Paketsteuergesetz). Was eine „Bestellung“ ist, grenzt das Gesetz nicht ab. (`steuer_ersparnis`, `steuer_gleich_gdw`)
+
+**Parteienfinanzierung: Die Rückerstattungsfrist für eine verbotene Spende dauert 120 bis 123 Tage.** (inhaltlicher Fehler)
+
+- Alt: **Parteienfinanzierung: Die Rückerstattungsfrist für eine verbotene Spende dauert 120 bis 123 Tage.** Ein Verbot für Bar-, Auslands-, anonyme und weitergeleitete Spenden gilt, wenn das Merkmal vorliegt und der Betrag die Schwelle übersteigt; EU-Bürger mit Wohnsitz in Österreich sind von der Auslandsgrenze ausgenommen (§ 6 Abs 6 Z 6 PartG). Fällt das Ende der Rückerstattungsfrist auf einen Samstag, Sonntag oder Feiertag, läuft sie bis zum nächsten Werktag.
+- Neu: **Parteienfinanzierung: Eine zu hohe Spende ist binnen vier Monaten zurückzuzahlen, eine verbotene geht an den Rechnungshof.** Die Rückzahlungsfrist gilt für Spenden über den Jahresgrenzen; verbotene Spenden (etwa bar oder anonym über der Schwelle) sind unverzüglich an den Rechnungshof weiterzuleiten (§ 6 Abs 6 und 7 PartG). Nach einer Lesart läuft die Rückzahlungsfrist bei einem Ende an einem Samstag, Sonntag oder Feiertag bis zum nächsten Werktag.
+
+**Kärnten: Bier und Wein sind unter 16, Spirituosen und Tabak unter 18 verboten.**
+
+- Alt: **Kärnten: Bier und Wein sind unter 16, Spirituosen und Tabak unter 18 verboten.** Daneben gilt nach § 12 Abs 2 Kärntner Jugendschutzgesetz eine Promillegrenze. Ob der Ausgang zu den Grenzminuten 23, 1 und 5 Uhr noch erlaubt ist, ist eine Lesart. (`KJSG.stoffVerboten`)
+- Neu: **Kärnten: Bier und Wein sind unter 16, Spirituosen und Tabak unter 18 verboten.** Daneben gilt nach § 12 Abs 2 Kärntner Jugendschutzgesetz eine Promillegrenze. Bei den Ausgehzeiten (§ 8 Abs 1) ist es eine Lesart, ob genau um 23, 1 und 5 Uhr noch Ausgang erlaubt ist. (`KJSG.stoffVerboten`)
+
+**Wohnbauförderungsbeitrag: Wien verlangt 0,75 %, die übrigen Länder 0,5 %.** (inhaltlicher Fehler)
+
+- Alt: **Wohnbauförderungsbeitrag: Wien verlangt 0,75 %, die übrigen Länder 0,5 %.** So die Tarifgesetze der Länder zum Wohnbauförderungsbeitragsgesetz 2018. Bei sehr niedrigen Bemessungsgrundlagen unter 2,67 Euro können die auf den Cent abgerundeten Beträge dennoch gleich sein. (`wien_gleich_gdw`, `wien_ab_267_mehr`)
+- Neu: **Wohnbauförderungsbeitrag: Wien verlangt 0,75 %, die übrigen Länder 0,5 %.** So die Tarifgesetze der Länder zum Wohnbauförderungsbeitragsgesetz 2018. (`wien_gleich_gdw`, `wien_ab_267_mehr`)
+
+**Berufsreifeprüfung: Wurden alle vier Teilprüfungen erlassen oder anerkannt, ist die Anerkennung nicht mehr zulässig.**
+
+- Alt: **Berufsreifeprüfung: Wurden alle vier Teilprüfungen erlassen oder anerkannt, ist die Anerkennung nicht mehr zulässig.** Das folgt nach einer Lesart aus § 8b Abs 4 mit § 9 Berufsreifeprüfungsgesetz; welche Prüfung abzulegen bleibt, sagt die Begrenzung nicht. (`gesamt_unzulaessig_gdw`, `gesamt_lesarten_abstand`, `gesamt_bestanden_gdw`, `ja`, `lesarten_verschieden_gdw`, `offen_abschliessend`, `offen_pflichtfach`)
+- Neu: **Berufsreifeprüfung: Mindestens eine der Teilprüfungen muss vor der Prüfungskommission abgelegt werden.** Anerkennungen sind nur so weit zulässig (§ 8b Abs 4 Berufsreifeprüfungsgesetz). Welche Teilprüfung übrig bleiben muss, sagt das Gesetz nicht. (`gesamt_unzulaessig_gdw`, `gesamt_lesarten_abstand`, `gesamt_bestanden_gdw`, `ja`, `lesarten_verschieden_gdw`, `offen_abschliessend`, `offen_pflichtfach`)
+
+**Arbeitslosengeld: Zurückfordern darf die Behörde nie mehr als den unberechtigten Bezug.** (inhaltlicher Fehler)
+
+- Alt: **Arbeitslosengeld: Zurückfordern darf die Behörde nie mehr als den unberechtigten Bezug.** Geht es nur um den Einkommensteuerbescheid, auch nicht mehr als das Einkommen; dabei bleibt bei der Aufrechnung die Hälfte frei (§§ 24, 25 AlVG). (`ja`, `nein`, `offen`)
+- Neu: **Arbeitslosengeld: Zurückfordern darf die Behörde nie mehr als den unberechtigten Bezug.** Geht es nur um den Einkommensteuerbescheid, auch nicht mehr als das Einkommen; wird auf laufende Leistungen aufgerechnet, muss die Hälfte frei bleiben (§§ 24, 25 AlVG). (`ja`, `nein`, `offen`)
+
+**Ziviltechniker: Vier Jahre in halber Arbeitszeit reichen für den Zugang nicht, sechs schon.** (inhaltlicher Fehler)
+
+- Alt: **Ziviltechniker: Vier Jahre in halber Arbeitszeit reichen für den Zugang nicht, sechs schon.** Vom Studium werden höchstens zwölf Monate angerechnet (§ 6 Ziviltechnikergesetz). Als Tierarzt darf nur arbeiten, wer in der Tierärzteliste steht, außer bei grenzüberschreitender Dienstleistung und den Ausnahmen des § 5 Abs 3 Tierärztegesetz.
+- Neu: **Ziviltechniker: Vier Jahre in halber Arbeitszeit reichen für den Zugang nicht, sechs schon.** Praxis während des Masterstudiums zählt höchstens zwölf Monate (§ 6 Ziviltechnikergesetz). Als Tierarzt arbeiten darf grundsätzlich nur, wer in der Tierärzteliste steht; wer grenzüberschreitend aus einem anderen Staat kommt, muss sich vorher bei der Kammer melden (§§ 5 und 7 Tierärztegesetz).
+
+**Das zweite Turnier im Monat kippt die Ausnahme.** (inhaltlicher Fehler)
+
+- Alt: **Das zweite Turnier im Monat kippt die Ausnahme.** Ein Gasthaus-Kartenturnier mit 10 Euro Einsatz und 40 Spielern ist nach § 4 Abs 6 GSpG vom Glücksspielmonopol ausgenommen; mit einem zweiten Turnier im selben Monat am selben Ort wird es zur verbotenen Ausspielung (`turnier_und_zweites_turnier`). Trifft ein verbotenes Spiel § 52 GSpG und § 168 StGB, wird nach Abs 3 nur nach § 52 bestraft (`abs3_vorrang`, `gericht_nur_ohne_verwaltungsuebertretung`).
+- Neu: **Ein zweites Gasthaus-Kartenturnier im selben Quartal fällt nicht mehr unter die Ausnahme.** Turniere bis 10 Euro Einsatz und 100 Spieler sind unter weiteren Bedingungen vom Glücksspielmonopol ausgenommen, aber höchstens einmal im Quartal je Gastgewerbeberechtigung (§ 4 Abs 6 GSpG). Trifft ein verbotenes Spiel § 52 GSpG und § 168 StGB, wird nach § 52 Abs 3 nur nach § 52 bestraft.
+
+**Ein Energieausweis, der „zu alt“ ist, lässt die Rechtsfolge offen.**
+
+- Alt: **Ein Energieausweis, der „zu alt“ ist, lässt die Rechtsfolge offen.** Nach § 4 EAVG muss der Verkäufer oder Vermieter einen höchstens zehn Jahre alten Ausweis vorlegen, und § 6 knüpft eine Rechtsfolge an die Vorlage „eines Energieausweises“ (ohne Altersgrenze), § 7 Abs 1 an die Unterlassung der Vorlage „entgegen § 4“ („nicht bis spätestens zur Abgabe“); bei einem vor der Abgabe vorgelegten, aber zu alten Ausweis ist deshalb offen, ob eine Rechtsfolge eintritt (`veralteter_ausweis_offen`), ebenso wenn er erst am Tag der Abgabe vorgelegt wird (`am_selben_tag_offen`). Im EWG gibt es keine Strafbestimmung; eine zentrale Öl-, Kohle- oder Flüssiggasheizung im Neubau kann nach Abs 2 nie ausgenommen werden (`zentrale_oelheizung_nie_ausgenommen`).
+- Neu: **Ein Energieausweis, der „zu alt“ ist, lässt die Rechtsfolge offen.** Nach § 4 EAVG muss der Verkäufer oder Vermieter einen höchstens zehn Jahre alten Ausweis vorlegen, und § 6 knüpft eine Rechtsfolge an die Vorlage „eines Energieausweises“ (ohne Altersgrenze), § 7 Abs 1 an die Unterlassung der Vorlage „entgegen § 4“ („nicht bis spätestens zur Abgabe“); bei einem vor der Abgabe vorgelegten, aber zu alten Ausweis ist deshalb offen, ob eine Rechtsfolge eintritt (`veralteter_ausweis_offen`), ebenso wenn er erst am Tag der Abgabe vorgelegt wird (`am_selben_tag_offen`). Das Erneuerbare-Wärme-Gesetz hat keine Strafbestimmung; eine zentrale Öl-, Kohle- oder Flüssiggasheizung im Neubau kann nach Abs 2 nie ausgenommen werden (`zentrale_oelheizung_nie_ausgenommen`).
+
+**Die Firma haftet auch ohne schuldhaften Täter.** (inhaltlicher Fehler)
+
+- Alt: **Die Firma haftet auch ohne schuldhaften Täter.** Nach § 3 Abs 3 VbVG ist ein Verband für die Tat eines Mitarbeiters verantwortlich, wenn die Tat zu seinen Gunsten oder unter Verletzung von Verbandspflichten begangen wurde, der Mitarbeiter rechtswidrig (bei Fahrlässigkeitsdelikten sorgfaltswidrig) gehandelt hat und Entscheidungsträger die Tat durch Sorgfaltsverstöße ermöglicht haben; die Schuld des Mitarbeiters ist nicht verlangt (`mitarbeiter_schuld_unerheblich`). Die Verbandsgeldbuße beträgt nie mehr als 180 Tagessätze zu höchstens 30 000 Euro (`hoechstbusse_nie_ueber_5_4_mio`), eine gänzlich bedingte Nachsicht gibt es nur bis 70 Tagessätze (`ueber_70_nie_ganz_nachgesehen`), und für die Diversion nach § 19 VbVG zählt die schwere Schuld nicht (`schwere_schuld_sperrt_nur_natuerliche`).
+- Neu: **Die Firma haftet auch ohne schuldhaften Täter.** Nach § 3 Abs 3 VbVG ist ein Verband für die Tat eines Mitarbeiters verantwortlich, wenn die Tat zu seinen Gunsten oder unter Verletzung von Verbandspflichten begangen wurde, der Mitarbeiter rechtswidrig (bei Fahrlässigkeitsdelikten sorgfaltswidrig) gehandelt hat und Entscheidungsträger die Tat durch Sorgfaltsverstöße ermöglicht haben; die Schuld des Mitarbeiters ist nicht verlangt (`mitarbeiter_schuld_unerheblich`). Für die meisten Straftaten beträgt die Verbandsgeldbuße höchstens 180 Tagessätze zu je höchstens 30 000 Euro (§ 4b, `hoechstbusse_nie_ueber_5_4_mio`); für bestimmte Verstöße gegen Außenwirtschafts-, Kriegsmaterial- und Sanktionenrecht richtet sich der Tagessatz dagegen nach dem weltweiten Umsatz (§ 4a), eine gänzlich bedingte Nachsicht gibt es nur bis 70 Tagessätze (`ueber_70_nie_ganz_nachgesehen`), und für die Diversion nach § 19 VbVG zählt die schwere Schuld nicht (`schwere_schuld_sperrt_nur_natuerliche`).
+
+**Studentenheim: Kündigung und Verlängerung.** (inhaltlicher Fehler)
+
+- Alt: **Studentenheim: Kündigung und Verlängerung.** Wer als Heimbewohner kündigt, kündigt immer zum letzten Tag des Folgemonats, gleich an welchem Tag des Monats; die Zeit dazu schwankt zwischen 28 und 61 Tagen (`kuendigungsende_dauer`). Ob ein Anspruch auf Verlängerung besteht, hängt zuerst an der eineinhalbfachen Studiendauer: Ist sie überschritten, besteht kein Anspruch mehr, egal wie die offenen Wertungen ausgehen; in Heimen mit Bundesförderung nach einer Lesart um ein Semester je zwei Jahre Funktionärstätigkeit später (`anspruch_ueberschritten`).
+- Neu: **Studentenheim: Kündigung und Verlängerung.** Der Heimbewohner kann zum Ende des folgenden Kalendermonats kündigen (`kuendigungsende_dauer`). Der Vertrag darf eine längere Frist vorsehen; zum Semesterende wirkt die Kündigung aber jedenfalls, wenn sie bis 30. November (Wintersemester) oder 30. April (Sommersemester) erfolgt (§ 12 Abs 3 StudHG). Ob ein Anspruch auf Verlängerung besteht, hängt zuerst an der eineinhalbfachen Studiendauer: Ist sie überschritten, besteht kein Anspruch mehr, egal wie die offenen Wertungen ausgehen; in Heimen mit Bundesförderung nach einer Lesart um ein Semester je zwei Jahre Funktionärstätigkeit später (`anspruch_ueberschritten`).
+
+**Vier Landesstraßengesetze, vier Abstandsregeln.** (inhaltlicher Fehler)
+
+- Alt: **Vier Landesstraßengesetze, vier Abstandsregeln.** Oberösterreich zieht um öffentliche Straßen eine 8-m-Zone (an übernommenen früheren Bundesstraßen 15 m), in der nur mit Zustimmung der Straßenverwaltung gebaut werden darf, soweit kein Bebauungsplan anderes festlegt; Radfahr-, Fußgänger- und Wanderwege sind ausgenommen (`OoeStrG.Bauabstand.zone_grenze`, `OoeStrG.Bauabstand.zone_grenze_40a`). Kärnten verbietet an Landesstraßen und Eisenbahnzufahrtsstraßen außerhalb des Ortsgebiets (außerhalb des „verbauten Gebiets“ nach § 7 Abs 2, eine Annahme über die Straßenart) bauliche Anlagen innerhalb von 15 m ohne Ausnahme (`KtnStrG.Bauabstand.abs1_grenze`); an anderen öffentlichen Straßen gilt eine Mindestentfernung von 4 m, die die Straßenverwaltung in berücksichtigungswürdigen Fällen auf 2 m (Gebäude) oder 1 m (Einfriedungen) herabsetzen kann (`KtnStrG.Bauabstand.abs2_mindest_vier`). Die Steiermark verbietet an Landesstraßen für Bauten innerhalb von 15 m ohne Ausnahme, für Einfriedungen innerhalb von 5 m; bei Gemeindestraßen 5 m und 2 m (`StmkStrG.Bauabstand.zeilen_grenzen`). Tirol verlangt außerhalb des im Abs 1 genannten Bereichs (Bauland, Sonder- und Vorbehaltsflächen, Freiland mit Bebauungsplan) an Landesstraßen L 10 m Mindestabstand für oberirdische bauliche Anlagen außer Einfriedungen, an übrigen Straßen 5 m, für unterirdische Anlagen an Landesstraßen 3 m; an Landesstraßen B auf Freilandstrecken gilt Satz 1 (10 m) auch im Bauland. Der Straßenverwalter kann einem geringeren Abstand zustimmen, bei Neu- und Zubauten von Gebäuden an Landesstraßen aber nicht unter 5 m (`TirStrG.Bauabstand.mindest_tabelle`, `TirStrG.Bauabstand.zustimmung_untergrenze_gebaeude`). Ob Einfriedungen an Tiroler Landesstraßen B und übrigen Straßen einen festen Abstand haben, lässt der Wortlaut offen (`TirStrG.Bauabstand.einfriedung_landes_b_lesart`, `TirStrG.Bauabstand.einfriedung_uebrige_lesart`); an Landesstraßen L setzt die Behörde den Abstand im Einzelfall fest (`TirStrG.Bauabstand.einfriedung_landes_l_einzelfall`). Gemessen wird in Kärnten vom Straßenrand (§ 7 Abs 3), in Tirol vom äußeren Rand von Graben, Böschung oder Bankett; die Grenze selbst gehört in Oberösterreich, Kärnten und der Steiermark zur Zone (Lesart von „innerhalb“).
+- Neu: **Vier Landesstraßengesetze, vier Abstandsregeln.** Oberösterreich zieht um öffentliche Straßen eine 8-m-Zone (an übernommenen früheren Bundesstraßen 15 m), in der nur mit Zustimmung der Straßenverwaltung gebaut werden darf, soweit kein Bebauungsplan anderes festlegt; Radfahr-, Fußgänger- und Wanderwege sind ausgenommen (`OoeStrG.Bauabstand.zone_grenze`, `OoeStrG.Bauabstand.zone_grenze_40a`). Kärnten verbietet an Landesstraßen und Eisenbahnzufahrtsstraßen außerhalb des Ortsgebiets (außerhalb des „verbauten Gebiets“ nach § 7 Abs 2, eine Annahme über die Straßenart) bauliche Anlagen innerhalb von 15 m; die Straßenverwaltung muss Ausnahmen zustimmen, soweit die Straßenerhaltung nicht leidet (§ 48 Abs 1, `KtnStrG.Bauabstand.abs1_grenze`); an anderen öffentlichen Straßen gilt eine Mindestentfernung von 4 m, die die Straßenverwaltung in berücksichtigungswürdigen Fällen auf 2 m (Gebäude) oder 1 m (Einfriedungen) herabsetzen kann (`KtnStrG.Bauabstand.abs2_mindest_vier`). Die Steiermark verbietet an Landesstraßen für Bauten innerhalb von 15 m ohne Ausnahme, für Einfriedungen innerhalb von 5 m; bei Gemeindestraßen 5 m und 2 m (`StmkStrG.Bauabstand.zeilen_grenzen`). Tirol verlangt außerhalb des im Abs 1 genannten Bereichs (Bauland, Sonder- und Vorbehaltsflächen, Freiland mit Bebauungsplan) an Landesstraßen L 10 m Mindestabstand für oberirdische bauliche Anlagen außer Einfriedungen, an übrigen Straßen 5 m, für unterirdische Anlagen an Landesstraßen 3 m; an Landesstraßen B auf Freilandstrecken gilt Satz 1 (10 m) auch im Bauland. Der Straßenverwalter kann einem geringeren Abstand zustimmen, bei Neu- und Zubauten von Gebäuden an Landesstraßen aber nicht unter 5 m (`TirStrG.Bauabstand.mindest_tabelle`, `TirStrG.Bauabstand.zustimmung_untergrenze_gebaeude`). Ob Einfriedungen an Tiroler Landesstraßen B und übrigen Straßen einen festen Abstand haben, lässt der Wortlaut offen (`TirStrG.Bauabstand.einfriedung_landes_b_lesart`, `TirStrG.Bauabstand.einfriedung_uebrige_lesart`); an Landesstraßen L setzt die Behörde den Abstand im Einzelfall fest (`TirStrG.Bauabstand.einfriedung_landes_l_einzelfall`). Gemessen wird in Kärnten vom Straßenrand (§ 7 Abs 3), in Tirol vom äußeren Rand von Graben, Böschung oder Bankett; die Grenze selbst gehört in Oberösterreich, Kärnten und der Steiermark zur Zone (Lesart von „innerhalb“).
+
+**Vier Landesstraßengesetze, vier Abstandsregeln.** (inhaltlicher Fehler)
+
+- Alt: **Vier Landesstraßengesetze, vier Abstandsregeln.** Oberösterreich zieht um öffentliche Straßen eine 8-m-Zone (an übernommenen früheren Bundesstraßen 15 m), in der nur mit Zustimmung der Straßenverwaltung gebaut werden darf, soweit kein Bebauungsplan anderes festlegt; Radfahr-, Fußgänger- und Wanderwege sind ausgenommen (`OoeStrG.Bauabstand.zone_grenze`, `OoeStrG.Bauabstand.zone_grenze_40a`). Kärnten verbietet an Landesstraßen und Eisenbahnzufahrtsstraßen außerhalb des Ortsgebiets (außerhalb des „verbauten Gebiets“ nach § 7 Abs 2, eine Annahme über die Straßenart) bauliche Anlagen innerhalb von 15 m; die Straßenverwaltung muss Ausnahmen zustimmen, soweit die Straßenerhaltung nicht leidet (§ 48 Abs 1, `KtnStrG.Bauabstand.abs1_grenze`); an anderen öffentlichen Straßen gilt eine Mindestentfernung von 4 m, die die Straßenverwaltung in berücksichtigungswürdigen Fällen auf 2 m (Gebäude) oder 1 m (Einfriedungen) herabsetzen kann (`KtnStrG.Bauabstand.abs2_mindest_vier`). Die Steiermark verbietet an Landesstraßen für Bauten innerhalb von 15 m ohne Ausnahme, für Einfriedungen innerhalb von 5 m; bei Gemeindestraßen 5 m und 2 m (`StmkStrG.Bauabstand.zeilen_grenzen`). Tirol verlangt außerhalb des im Abs 1 genannten Bereichs (Bauland, Sonder- und Vorbehaltsflächen, Freiland mit Bebauungsplan) an Landesstraßen L 10 m Mindestabstand für oberirdische bauliche Anlagen außer Einfriedungen, an übrigen Straßen 5 m, für unterirdische Anlagen an Landesstraßen 3 m; an Landesstraßen B auf Freilandstrecken gilt Satz 1 (10 m) auch im Bauland. Der Straßenverwalter kann einem geringeren Abstand zustimmen, bei Neu- und Zubauten von Gebäuden an Landesstraßen aber nicht unter 5 m (`TirStrG.Bauabstand.mindest_tabelle`, `TirStrG.Bauabstand.zustimmung_untergrenze_gebaeude`). Ob Einfriedungen an Tiroler Landesstraßen B und übrigen Straßen einen festen Abstand haben, lässt der Wortlaut offen (`TirStrG.Bauabstand.einfriedung_landes_b_lesart`, `TirStrG.Bauabstand.einfriedung_uebrige_lesart`); an Landesstraßen L setzt die Behörde den Abstand im Einzelfall fest (`TirStrG.Bauabstand.einfriedung_landes_l_einzelfall`). Gemessen wird in Kärnten vom Straßenrand (§ 7 Abs 3), in Tirol vom äußeren Rand von Graben, Böschung oder Bankett; die Grenze selbst gehört in Oberösterreich, Kärnten und der Steiermark zur Zone (Lesart von „innerhalb“).
+- Neu: **Vier Landesstraßengesetze, vier Abstandsregeln.** Oberösterreich zieht um öffentliche Straßen eine 8-m-Zone (an übernommenen früheren Bundesstraßen 15 m), in der nur mit Zustimmung der Straßenverwaltung gebaut werden darf, soweit kein Bebauungsplan anderes festlegt; Radfahr-, Fußgänger- und Wanderwege sind ausgenommen (`OoeStrG.Bauabstand.zone_grenze`, `OoeStrG.Bauabstand.zone_grenze_40a`). Kärnten verbietet an Landesstraßen und Eisenbahnzufahrtsstraßen außerhalb des Ortsgebiets (außerhalb des „verbauten Gebiets“ nach § 7 Abs 2, eine Annahme über die Straßenart) bauliche Anlagen innerhalb von 15 m; die Straßenverwaltung muss Ausnahmen zustimmen, soweit die Straßenerhaltung nicht leidet (§ 48 Abs 1, `KtnStrG.Bauabstand.abs1_grenze`); an anderen öffentlichen Straßen gilt eine Mindestentfernung von 4 m, die die Straßenverwaltung in berücksichtigungswürdigen Fällen auf 2 m (Gebäude) oder 1 m (Einfriedungen) herabsetzen kann (`KtnStrG.Bauabstand.abs2_mindest_vier`). Die Steiermark verbietet an Landesstraßen Bauten innerhalb von 15 m und Einfriedungen innerhalb von 5 m, bei Gemeindestraßen 5 m und 2 m (`StmkStrG.Bauabstand.zeilen_grenzen`); die Straßenverwaltung muss Ausnahmen zustimmen, soweit Straße, Verkehrssicherheit und künftige Verkehrsentwicklung nicht leiden (§ 24 Abs 1 Z 3). Tirol verlangt außerhalb des im Abs 1 genannten Bereichs (Bauland, Sonder- und Vorbehaltsflächen, Freiland mit Bebauungsplan) an Landesstraßen L 10 m Mindestabstand für oberirdische bauliche Anlagen außer Einfriedungen, an übrigen Straßen 5 m, für unterirdische Anlagen an Landesstraßen 3 m; an Landesstraßen B auf Freilandstrecken gilt Satz 1 (10 m) auch im Bauland. Der Straßenverwalter kann einem geringeren Abstand zustimmen, bei Neu- und Zubauten von Gebäuden an Landesstraßen aber nicht unter 5 m (`TirStrG.Bauabstand.mindest_tabelle`, `TirStrG.Bauabstand.zustimmung_untergrenze_gebaeude`). Ob Einfriedungen an Tiroler Landesstraßen B und übrigen Straßen einen festen Abstand haben, lässt der Wortlaut offen (`TirStrG.Bauabstand.einfriedung_landes_b_lesart`, `TirStrG.Bauabstand.einfriedung_uebrige_lesart`); an Landesstraßen L setzt die Behörde den Abstand im Einzelfall fest (`TirStrG.Bauabstand.einfriedung_landes_l_einzelfall`). Gemessen wird in Kärnten vom Straßenrand (§ 7 Abs 3), in Tirol vom äußeren Rand von Graben, Böschung oder Bankett; die Grenze selbst gehört in Oberösterreich, Kärnten und der Steiermark zur Zone (Lesart von „innerhalb“).
+
+**Kleine Websites müssen weniger offenlegen.**
+
+- Alt: **Kleine Websites müssen weniger offenlegen.** Eine Website ohne meinungsbildenden Informationsgehalt muss nach § 25 Abs 5 MedienG nur Name oder Firma, gegebenenfalls Unternehmensgegenstand und Wohnort oder Sitz angeben; bei meinungsbildendem Gehalt sind es sieben Angaben samt Blattlinie (`kleine_website_weniger_angaben`). Ob der Gehalt meinungsbildend ist, ist eine Wertung; Rundfunk und periodische Medienwerke haben die Erleichterung nie. Zudem endet der Schutz siebzig Jahre nach dem Tod zum Jahresende des 70. Jahres: ein 1955 Verstorbener ist bis Ende 2025 geschützt (`roman_2026`).
+- Neu: **Kleine Websites müssen weniger offenlegen.** Eine Website ohne meinungsbildenden Informationsgehalt muss nach § 25 Abs 5 MedienG nur Name oder Firma, gegebenenfalls Unternehmensgegenstand und Wohnort oder Sitz angeben; bei meinungsbildendem Gehalt sind es sieben Angaben samt Blattlinie (`kleine_website_weniger_angaben`). Ob der Gehalt meinungsbildend ist, ist eine Wertung; Rundfunk und periodische Medienwerke haben die Erleichterung nie. Eine andere Frage ist das Urheberrecht: Sein Schutz endet siebzig Jahre nach dem Tod zum Jahresende des 70. Jahres: ein 1955 Verstorbener ist bis Ende 2025 geschützt (`roman_2026`).
+
+**Neu**
+
+- Neu: **Altersteilzeit: Für neue Vereinbarungen wird die Höchstdauer kürzer.** Wer das Regelpensionsalter in spätestens fünf Jahren erreicht, bekommt Altersteilzeitgeld bei Laufzeitbeginn 2026 höchstens viereinhalb, 2027 höchstens vier und 2028 höchstens dreieinhalb Jahre. Die nötigen Versicherungszeiten steigen je nach Laufzeitbeginn von 788 auf 884 Wochen (§ 82 Abs 8 AlVG).
+
+**Neu**
+
+- Neu: **Bewegliches System: Ein stärkeres Kriterium kann ein schwächeres ausgleichen.** So beschreibt es der OGH für die Pflicht zur Pistensicherung: „das größere Gewicht des einen Moments“ gleicht „das des anderen“ aus (RS0023237). Wie viel dafür nötig ist, sagt der Rechtssatz nicht.
