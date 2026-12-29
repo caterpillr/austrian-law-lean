@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Zählt die Codezeilen des Projekts je Sprache, für „In Zahlen“ auf der Seite „Was Lean beweist“ (`site/build.py`).
+"""Zählt die Codezeilen des Projekts je Sprache, für die Seite „Statistik“ (`tools/statistik.py`).
 
 Eine Zeile zählt als Code, wenn nach Abzug der Kommentare etwas übrig bleibt, und als Kommentar, wenn sie nur Kommentar enthält.
 Leerzeilen zählen nie. Bei Python gelten Docstrings als Kommentar. Bei Lean, Python und CSS werden Zeichenketten beachtet; bei
@@ -36,7 +36,8 @@ def _vergleiche(text: str, ohne: str) -> tuple[int, int]:
     return code, alle - code
 
 
-def lean(text: str) -> tuple[int, int]:
+def lean_ohne_kommentare(text: str) -> str:
+    """Derselbe Text ohne Kommentare, mit denselben Zeilenumbrüchen."""
     teile: list[str] = []
     i = 0
     while m := _LEAN.search(text, i):
@@ -55,7 +56,11 @@ def lean(text: str) -> tuple[int, int]:
         elif not m[0].startswith("--"):
             teile.append(m[0])
     teile.append(text[i:])
-    return _vergleiche(text, "".join(teile))
+    return "".join(teile)
+
+
+def lean(text: str) -> tuple[int, int]:
+    return _vergleiche(text, lean_ohne_kommentare(text))
 
 
 def css(text: str) -> tuple[int, int]:
@@ -125,9 +130,11 @@ SPRACHEN: dict[str, tuple[Callable[[str], tuple[int, int]], tuple[str, ...]]] = 
 }
 
 
-def zaehle(wurzel: Path = ROOT) -> dict[str, Zeilen]:
+def zaehle(wurzel: Path = ROOT, ohne: tuple[str, ...] = ()) -> dict[str, Zeilen]:
     aus: dict[str, Zeilen] = {}
     for sprache, (zaehler, muster) in SPRACHEN.items():
+        if sprache in ohne:
+            continue
         dateien = sorted({f for m in muster for f in wurzel.glob(m) if f.is_file()})
         werte = [zaehler(f.read_text(encoding="utf-8")) for f in dateien]
         aus[sprache] = Zeilen(len(dateien), sum(c for c, _ in werte), sum(k for _, k in werte))

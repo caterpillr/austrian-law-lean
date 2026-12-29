@@ -1,0 +1,23 @@
+digraph "Benachteiligt wegen Behinderung: bis wann?" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Benachteiligt wegen Behinderung: bis wann?"; labelloc=t; fontname="Helvetica";
+  "b-beend" [label="Gekündigt, entlassen, in der\nProbezeit aufgelöst oder\nBefristung nicht\nverlängert?", URL="docs/AustrianLawLean/BEinstG/Diskriminierung.html#AustrianLawLean.BEinstG.Diskriminierung.klageStatus", tooltip="Gekündigt, entlassen, in der Probezeit aufgelöst oder Befristung nicht verlängert?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40151330/NOR40151330.html", fillcolor="#dbe9f7"];
+  "b-bew" [label="Nicht eingestellt oder\nnicht befördert?", URL="docs/AustrianLawLean/BEinstG/Diskriminierung.html#AustrianLawLean.BEinstG.Diskriminierung.Anspruch.frist", tooltip="Nicht eingestellt oder nicht befördert?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40157306/NOR40157306.html", fillcolor="#f2f2f2"];
+  "b-bel" [label="Belästigt?", URL="docs/AustrianLawLean/BEinstG/Diskriminierung.html#AustrianLawLean.BEinstG.Diskriminierung.Anspruch.frist", tooltip="Belästigt?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40157306/NOR40157306.html", fillcolor="#f2f2f2"];
+  "b-entg" [label="Geht es sicher um Lohn,\nLeistungen oder\nArbeitsbedingungen?", URL="docs/AustrianLawLean/BEinstG/Diskriminierung.html#AustrianLawLean.BEinstG.Diskriminierung.Anspruch.frist", tooltip="Geht es sicher um Lohn, Leistungen oder Arbeitsbedingungen?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40157306/NOR40157306.html", fillcolor="#f2f2f2"];
+  "bb-beend" [label="Binnen 14 Tagen ab Zugang\n(Befristung: ab dem Ende)\nSchlichtung beim\nSozialministeriumservice\nbeantragen. Nach der\nBestätigung 14 Tage für\ndie Klage.", URL="docs/AustrianLawLean/BEinstG/Diskriminierung.html#AustrianLawLean.BEinstG.Diskriminierung.klageStatus", tooltip="Binnen 14 Tagen ab Zugang (Befristung: ab dem Ende) Schlichtung beim Sozialministeriumservice beantragen. Nach der Bestätigung 14 Tage für die Klage.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40157306/NOR40157306.html", fillcolor="#d0d0d0", peripheries=2];
+  "bb-bew" [label="6 Monate ab der\nAblehnung. Zuerst\nSchlichtung; sie hält\ndie Frist an.", URL="docs/AustrianLawLean/BEinstG/Diskriminierung.html#AustrianLawLean.BEinstG.Diskriminierung.Anspruch.frist", tooltip="6 Monate ab der Ablehnung. Zuerst Schlichtung; sie hält die Frist an.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40157306/NOR40157306.html", fillcolor="#d0d0d0", peripheries=2];
+  "bb-bel" [label="Ein Jahr ab der\nBelästigung. Zuerst\nSchlichtung; sie hält\ndie Frist an.", URL="docs/AustrianLawLean/BEinstG/Diskriminierung.html#AustrianLawLean.BEinstG.Diskriminierung.Anspruch.frist", tooltip="Ein Jahr ab der Belästigung. Zuerst Schlichtung; sie hält die Frist an.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40157306/NOR40157306.html", fillcolor="#d0d0d0", peripheries=2];
+  "bb-drei" [label="3 Jahre Verjährung.\nZuerst Schlichtung.", URL="docs/AustrianLawLean/BEinstG/Diskriminierung.html#AustrianLawLean.BEinstG.Diskriminierung.Anspruch.frist", tooltip="3 Jahre Verjährung. Zuerst Schlichtung.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40157306/NOR40157306.html", fillcolor="#d0d0d0", peripheries=2];
+  "bb-unkl" [label="Offen: Rechnen Sie mit\n14 Tagen. Sofort\nSchlichtung beantragen\nund zur AK.", URL="docs/AustrianLawLean/BEinstG/Diskriminierung.html#AustrianLawLean.BEinstG.Diskriminierung.klageStatus", tooltip="Offen: Rechnen Sie mit 14 Tagen. Sofort Schlichtung beantragen und zur AK.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40157306/NOR40157306.html", fillcolor="#d0d0d0", peripheries=2];
+  "b-beend" -> "bb-beend" [label="ja, sicher"];
+  "b-beend" -> "b-bew" [label="nein oder\nweiß nicht"];
+  "b-bew" -> "bb-bew" [label="ja, sicher"];
+  "b-bew" -> "b-bel" [label="nein oder\nweiß nicht"];
+  "b-bel" -> "bb-bel" [label="ja, sicher"];
+  "b-bel" -> "b-entg" [label="nein oder\nweiß nicht"];
+  "b-entg" -> "bb-drei" [label="ja, sicher"];
+  "b-entg" -> "bb-unkl" [label="nein oder\nweiß nicht"];
+}

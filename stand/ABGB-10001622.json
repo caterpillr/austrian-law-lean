@@ -10778,6 +10778,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
+        "AustrianLawLean/ABGB/BestandErhaltungZinsbefreiung.lean",
         "AustrianLawLean/ABGB/Nichtschuld.lean"
       ]
     },
@@ -10791,6 +10792,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
+        "AustrianLawLean/ABGB/BestandErhaltungZinsbefreiung.lean",
         "AustrianLawLean/ABGB/Nichtschuld.lean"
       ]
     },
