@@ -1,4 +1,6 @@
 import AustrianLawLean.GSG.Anwender
+import AustrianLawLean.TBG.Meldeverordnung
+import AustrianLawLean.AIDSG.AIDS
 import AustrianLawLean.SbgLVBG.Karenz
 import AustrianLawLean.WrKGG.Bewilligung
 import AustrianLawLean.SbgKBBG.Tageseltern
@@ -476,6 +478,17 @@ Träger zeigt es unverzüglich an (§ 11 Abs 3 WKGG). -/
 theorem arbeit_wien_kindergarten_ueberschreitung :
     WrKGG.Aufsicht.ueberschreitung true .ja .ja = .voruebergehendZulaessig ∧
     WrKGG.Aufsicht.ueberschreitung false .ja .ja = .unzulaessig := by decide
+
+/-- Tuberkulose: die Meldung an die Bezirksverwaltungsbehörde binnen drei Tagen nach der Diagnose (§ 5 Abs 1 TBG, § 1 Abs 1
+TBG-MeldeV). -/
+theorem arbeit_tbc_meldung :
+    TBG.Meldeverordnung.meldung ⟨2027, 3, 1⟩ ⟨2027, 3, 4⟩ = .ja ∧ TBG.Meldeverordnung.meldung ⟨2027, 3, 1⟩ ⟨2027, 3, 5⟩ = .nein := by
+  decide +kernel
+
+/-- AIDS: die schriftliche Meldung binnen einer Woche nach Feststehen der Diagnose (§ 3 Abs 1 AIDS-Gesetz). -/
+theorem arbeit_aids_meldung :
+    AIDSG.meldungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 8⟩ = .ja ∧ AIDSG.meldungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 9⟩ = .nein := by
+  decide +kernel
 
 /-! ## Änderungen bei Leistungen -/
 

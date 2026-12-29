@@ -44,6 +44,20 @@ Am 27. 12. 2026 im RIS (Justiz, Rechtssätze) nach ‚Landes-Vertragsbedienstete
 Treffer. RS0029273 (Unverzüglichkeit der Kündigung von Vertragsbediensteten) ist im oberösterreichischen Modul zitiert und hier nicht
 gerechnet.
 
+Am 28. 12. 2026 in den Entscheidungstexten (Justiz) nach ‚NÖ LVBG‘ gesucht: **OGH 23. 9. 2025, 9 ObA 28/25w**
+(ECLI:AT:OGH0002:2025:009OBA00028.25W.0923.000) zu § 60 Abs 5 und § 63 Abs 6 (siehe Spannungen und Befunde).
+
+## Spannungen
+
+### Keine Entschädigung ohne Anfechtung, außer nach fristgerechter Anerkennung
+**Art:** Einschränkung
+
+**Wortlaut:** § 63 Abs 6 Satz 2: „Eine innerhalb dieser Frist nicht angefochtene Entlassung ist rechtswirksam und führt zum Ausschluss einer Entschädigung nach § 25 Abs. 3.“ (`LNO40058432`)
+
+**Rechtsprechung:** OGH 23. 9. 2025, 9 ObA 28/25w (ECLI:AT:OGH0002:2025:009OBA00028.25W.0923.000): »§ 63 Abs 6 Satz 2 zweiter Teil NÖ LVBG ist jedenfalls dann unanwendbar, wenn der Landesvertragsbedienstete – wie hier die Klägerin – bereits vor Ablauf der Frist des § 63 Abs 6 Satz 1 NÖ LVBG die Anerkennung der Beendigung gegen Entschädigung gewählt hat.«
+
+**Modell:** `entschaedigungAusgeschlossen` folgt der Entscheidung; bei späterer Anerkennung und bei einer Kündigung `offen`.
+
 ## Geltungsbeginn
 
 § 60 gilt in dieser Fassung seit 6. 1. 2026, in Abs 1 und 4 gleichlautend seit 16. 6. 2025; § 61 seit 17. 6. 2025 (lit i neu),
@@ -64,6 +78,10 @@ gerechnet.
   daraus kein „nein“.
 * **Eine nicht angefochtene Kündigung oder Entlassung wird wirksam**, auch wenn sie rechtsunwirksam war (§ 61 Abs 3, § 63 Abs 6;
   am Beispiel eines Zugangs am 7. Februar 2027: `noeEnde_nach_frist_wirksam`).
+* **Die Entschädigung geht dabei nicht in jedem Fall verloren.** Wer die unberechtigte Entlassung innerhalb der Monatsfrist gegen
+  Entschädigung nach § 60 Abs 5 anerkennt, muss sie nicht gerichtlich anfechten (OGH 23. 9. 2025, 9 ObA 28/25w,
+  ECLI:AT:OGH0002:2025:009OBA00028.25W.0923.000: »Dass ein Vertragsbediensteter seine Entschädigungsansprüche nach Anerkennung der Entlassung innerhalb eines Monats gerichtlich geltend machen müsste, sieht jedoch der Wortlaut des NÖ LVBG nicht vor«;
+  `entschaedigungAusgeschlossen`). Ob die Anerkennung selbst innerhalb des Monats erklärt werden muss, ließ der OGH offen.
 
 ## Nicht modelliert
 
@@ -197,7 +215,7 @@ def anfechtungsEnde (zugang : Datum) : Option Ende :=
   if Datum.lt zugang ⟨2025, 6, 16⟩ then none else some (monatsfrist zugang 1)
 
 /-- Wirkt die Beendigung endgültig? Nicht angefochten bis zum Ende: ja, auch wenn sie rechtsunwirksam war; die Entschädigung nach
-§ 25 Abs 3 entfällt dann. `nein` = noch nicht endgültig. Gilt für die Kündigung nach § 61 Abs 1 und die Entlassung nach § 63 Abs 2;
+§ 25 Abs 3 entfällt dann, außer die Erklärung wurde gegen Entschädigung anerkannt (`entschaedigungAusgeschlossen`). `nein` = noch nicht endgültig. Gilt für die Kündigung nach § 61 Abs 1 und die Entlassung nach § 63 Abs 2;
 `rechtzeitigAngefochten` heißt: innerhalb der Frist bei Gericht. -/
 def endgueltigWirksam (zugang : Datum) (rechtzeitigAngefochten : Bool) (heute : Datum) : Option Wertung :=
   (anfechtungsEnde zugang).map fun e =>
@@ -206,6 +224,60 @@ def endgueltigWirksam (zugang : Datum) (rechtzeitigAngefochten : Bool) (heute : 
       | .ja => .nein
       | .nein => .ja
       | .offen => .offen
+
+/-! ## § 60 Abs 5: Ausschluss der Entschädigung -/
+
+/-- Welche Erklärung des Dienstgebers beendet hat. -/
+inductive Erklaerung where
+  | entlassung
+  | kuendigung
+  deriving DecidableEq, Repr
+
+/-- § 61 Abs 3 und § 63 Abs 6 Satz 2 mit § 60 Abs 5: Schließt die nicht angefochtene Erklärung die Entschädigung nach § 25 Abs 3 aus?
+`ja` = ausgeschlossen. `anerkannt` ist der Tag, an dem die oder der Bedienstete die rechtsunwirksame Erklärung gegen Entschädigung
+anerkannt hat (`none`: nie); `angefochten` heißt fristgerecht bei Gericht.
+* Angefochten oder die Monatsfrist läuft noch: nicht ausgeschlossen (§ 61 Abs 3, § 63 Abs 6).
+* Anerkennung einer Entlassung bis zum Ende der Monatsfrist: nicht ausgeschlossen (OGH 9 ObA 28/25w).
+* Anerkennung danach: offen (vom OGH nicht entschieden). Anerkennung einer Kündigung: offen (Übertragung der Entscheidung als Analogie).
+* Ohne Anerkennung: ausgeschlossen erst, wenn die Frist ohne Anfechtung abgelaufen ist.
+`none` vor dem 16. 6. 2025 (wie `anfechtungsEnde`). -/
+def entschaedigungAusgeschlossen (art : Erklaerung) (zugang : Datum) (angefochten : Bool) (anerkannt : Option Datum) (heute : Datum) :
+    Option Wertung :=
+  (anfechtungsEnde zugang).map fun e =>
+    if angefochten then .nein
+    else match e.rechtzeitig (Datum.toTag heute), anerkannt with
+      | .ja, _ => .nein
+      | _, some a =>
+          match art, e.rechtzeitig (Datum.toTag a) with
+          | .entlassung, .ja => .nein
+          | _, _ => .offen
+      | .nein, none => .ja
+      | .offen, none => .offen
+
+/-- Ohne Anerkennung stimmt der Ausschluss mit dem Wirksamwerden überein (`endgueltigWirksam`). -/
+theorem ausschluss_ohne_anerkennung (art : Erklaerung) (zugang : Datum) (angefochten : Bool) (heute : Datum) :
+    entschaedigungAusgeschlossen art zugang angefochten none heute = endgueltigWirksam zugang angefochten heute := by
+  unfold entschaedigungAusgeschlossen endgueltigWirksam
+  congr 1
+  funext e
+  cases angefochten <;> cases e.rechtzeitig (Datum.toTag heute) <;> rfl
+
+/-- Eine angefochtene Erklärung schließt nie aus, auch nach einer Anerkennung (§ 61 Abs 3). -/
+example : entschaedigungAusgeschlossen .kuendigung ⟨2027, 2, 7⟩ true (some ⟨2027, 2, 20⟩) ⟨2027, 4, 1⟩ = some .nein := by
+  decide +kernel
+/-- Solange die Monatsfrist läuft, ist noch nichts ausgeschlossen. -/
+example : entschaedigungAusgeschlossen .kuendigung ⟨2027, 2, 7⟩ false (some ⟨2027, 2, 20⟩) ⟨2027, 2, 21⟩ = some .nein := by
+  decide +kernel
+
+example : entschaedigungAusgeschlossen .entlassung ⟨2027, 2, 7⟩ false (some ⟨2027, 2, 20⟩) ⟨2027, 4, 1⟩ = some .nein := by
+  decide +kernel
+example : entschaedigungAusgeschlossen .entlassung ⟨2027, 2, 7⟩ false (some ⟨2027, 3, 20⟩) ⟨2027, 4, 1⟩ = some .offen := by
+  decide +kernel
+example : entschaedigungAusgeschlossen .kuendigung ⟨2027, 2, 7⟩ false (some ⟨2027, 2, 20⟩) ⟨2027, 4, 1⟩ = some .offen := by
+  decide +kernel
+example : entschaedigungAusgeschlossen .entlassung ⟨2027, 2, 7⟩ false none ⟨2027, 4, 1⟩ = some .ja := by decide +kernel
+example : entschaedigungAusgeschlossen .entlassung ⟨2027, 2, 7⟩ true none ⟨2027, 4, 1⟩ =
+    endgueltigWirksam ⟨2027, 2, 7⟩ true ⟨2027, 4, 1⟩ := ausschluss_ohne_anerkennung _ _ _ _
 
 /-! ## § 62: Fristende und Sonderurlaub -/
 

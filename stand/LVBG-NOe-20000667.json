@@ -336,6 +336,202 @@
         "AustrianLawLean/NOeLVBG/Urlaub.lean",
         "AustrianLawLean/NOeLVBG/Kuendigung.lean"
       ]
+    },
+    {
+      "kurz": "NÖ LVBG",
+      "gesetzesnummer": "20000667",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LNO40029030",
+      "hash": "sha256:01ee9a0c3c63b48b1548db51f196aa20fd0e031f92d38bf0bdc5dd86f0972ec7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/NOeLVBG/Aufnahme.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ LVBG",
+      "gesetzesnummer": "20000667",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LNO40006098",
+      "hash": "sha256:18b045980ed129dcdf98c06e48ab3fe236de392cf2aebf01871b697447312850",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/NOeLVBG/Aufnahme.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ LVBG",
+      "gesetzesnummer": "20000667",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LNO40006100",
+      "hash": "sha256:6ecae222efc5958c051a7dd2dc52610c92ddc158fab13b6ddca1ee8e793e990c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/NOeLVBG/Aufnahme.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ LVBG",
+      "gesetzesnummer": "20000667",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LNO40058365",
+      "hash": "sha256:643f229b8a8c28325e213a578a40713f75d98b04046692d81f6a14fff070b6ca",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/NOeLVBG/Aufnahme.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ LVBG",
+      "gesetzesnummer": "20000667",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "LNO40084198",
+      "hash": "sha256:6007b5cb09e3e647497b2d1e0012ecf6a2e9a0400f9f3f06b581c105ec8086ab",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/NOeLVBG/Geldleistungen.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ LVBG",
+      "gesetzesnummer": "20000667",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "LNO40058388",
+      "hash": "sha256:205adf958d64cfeb2767f52e0ddb225f60e644a9bb896f49468f4405c2325c56",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/NOeLVBG/Geldleistungen.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ LVBG",
+      "gesetzesnummer": "20000667",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "LNO40029062",
+      "hash": "sha256:fec0214cea5e6fd873190be0a0266b945145c9f4dfcfc6c61b258b68561625bb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/NOeLVBG/Geldleistungen.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ LVBG",
+      "gesetzesnummer": "20000667",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "LNO40006136",
+      "hash": "sha256:070a851fec1fb804272a76b17915bef6ad07f02e4f5692f68ff7ab68a9b67eb2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/NOeLVBG/Geldleistungen.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ LVBG",
+      "gesetzesnummer": "20000667",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "LNO40084196",
+      "hash": "sha256:6cf0b95445dd83d91b8da89ac7f446c03747b83747701e3b6b7729ef2d1b0fe2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/NOeLVBG/Vorrueckung.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ LVBG",
+      "gesetzesnummer": "20000667",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "LNO40006127",
+      "hash": "sha256:4efdab0f7bc96e6d678538ae8071493a6b22be2a24cb3b55845b1a5fb8869a9b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/NOeLVBG/Vorrueckung.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ LVBG",
+      "gesetzesnummer": "20000667",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "LNO40006128",
+      "hash": "sha256:c01642e7b54d51bcde2bba50fb996ca8a11da45a1bc89e770d18382a55be53ea",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/NOeLVBG/Vorrueckung.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ LVBG",
+      "gesetzesnummer": "20000667",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "LNO40006129",
+      "hash": "sha256:8aa4b8ee35da3e803bae27bbed9f590abfd830d54ea761ffd320a9ffec649862",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/NOeLVBG/Vorrueckung.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ LVBG",
+      "gesetzesnummer": "20000667",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "LNO40071268",
+      "hash": "sha256:98e289fdf15983675f95aa6d5d810ca842c0b0eab66eb336598c606f1b2beab8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/NOeLVBG/Sonderurlaub.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ LVBG",
+      "gesetzesnummer": "20000667",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "49",
+      "dokumentnummer": "LNO40058412",
+      "hash": "sha256:9477de1dcce63e8753bbca4413bf22930780b3c8ac406d533d391d9cd467b030",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/NOeLVBG/Sonderurlaub.lean"
+      ]
     }
   ],
   "judikatur": [
