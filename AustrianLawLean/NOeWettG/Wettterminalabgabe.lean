@@ -1,4 +1,4 @@
-import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Fristende
 
 /-!
 # NÖ Wettgesetz: Wettterminalabgabe (§§ 21 bis 23, § 30 Abs 2)
@@ -30,9 +30,9 @@ als **Eingabe** an. `anmerkungsBetrag` gibt nur die Werte der Anmerkungen wieder
 * **Rundung der anteiligen Abgabe.** § 23 Abs 2 sagt „dem Anteil der Kalendertage entsprechend anteilig“, ohne Rundung.
   Das Modell schneidet Cent ab (`monatsAbgabeCent`). Ob kaufmännisch gerundet wird, ist `offen`.
 * **Kalendertage.** Gezählt werden Kalendertage, in denen das Terminal aufgestellt oder in Betrieb genommen war. Das Modell nimmt die Zahl als Eingabe.
-* **Frist.** § 23 Abs 3 nennt den 15. Tag, ohne zu sagen, was geschieht, wenn er auf einen Samstag, Sonntag oder
-  Feiertag fällt. Das Modell gibt den 15. Tag an und sagt nichts über eine Verschiebung (`abrechnungsFrist`).
-  Die Verschiebung hängt vom Verfahrensrahmen ab, den das Modell nicht kennt: `offen`.
+* **Frist.** § 23 Abs 3 nennt den 15. Tag. Die Wettterminalabgabe ist eine Landesabgabe, für die die Bundesabgabenordnung gilt
+  (BAO § 1; Lesart, § 24 nennt die Abgabenbehörde). Fällt der 15. auf einen Samstag, Sonntag, Feiertag, Karfreitag oder
+  24. Dezember, endet die Frist nach § 108 Abs 3 BAO am nächsten Werktag (`abrechnungsFrist`).
 
 ## Geltungsbeginn
 
@@ -53,7 +53,6 @@ die vor 2021 aufgestellt waren (die Übergangsregel des § 31 Abs 1 bis 7 ist ni
 * § 21 Abs 2 bis 4 (Zweckbindung, Aufteilung zwischen Land und Gemeinden durch Verordnung, Anrechnung, Verordnung mit rückwirkender Kraft):
   Verteilung des Ertrags, keine Rechtsfolge für die Abgabepflichtigen.
 * § 22 Abs 4 (Haftung der Inhaberin oder des Inhabers der Räumlichkeiten zur ungeteilten Hand): eine Haftungsregel, nicht modelliert.
-* § 23 Abs 3 (Frist, Verschiebung bei Wochenende oder Feiertag): siehe ‚Lesarten‘.
 * § 31 (Übergangsbestimmungen, 18 Monate, Bekanntgabe bis 15. November 2020): Vorgänge vor 2021, nicht modelliert.
 
 Keine Rechtsauskunft. Siehe README.
@@ -64,7 +63,7 @@ namespace AustrianLawLean.NOeWettG
 open AustrianLawLean.Grundlagen
 
 /-- Die Abgabe gilt ab dem 1. Jänner 2021 (§ 30 Abs 2). -/
-def abgabeAb : Datum := { jahr := 2021, monat := 1, tag := 1 }
+def abgabeAb : Datum := ⟨2021, 1, 1⟩
 
 /-- Gilt die Abgabe am Tag `d`? Nur ab dem 1. Jänner 2021 (§ 30 Abs 2). -/
 def abgabeGilt (d : Datum) : Bool := Datum.le abgabeAb d
@@ -81,24 +80,25 @@ def anmerkungsBetrag : Nat → Option Nat
   | 2027 => some 233
   | _ => none
 
-/-- Eingaben mit mehr Tagen als im Monat (`tage > monatsTage`) sind unmöglich; die Funktion prüft das nicht und gibt dann den
-    vollen Betrag aus (`offen`, der Aufrufer muss es ausschließen).
-    Abgabe für einen Kalendermonat und ein Terminal in Cent (§ 23 Abs 2).
+/-- Abgabe für einen Kalendermonat und ein Terminal in Cent (§ 23 Abs 2).
     `betragCent`: Monatsbetrag in Cent (Eingabe, siehe Kopf); `tage`: Kalendertage in Betrieb;
     `monatsTage`: Kalendertage des Monats. Zumindest die Hälfte der Tage (`monatsTage ≤ 2 * tage`):
-    voller Betrag. Sonst anteilig, abgeschnitten (Lesart der Rundung, siehe Kopf). -/
-def monatsAbgabeCent (betragCent tage monatsTage : Nat) : Nat :=
-  if monatsTage ≤ 2 * tage then betragCent else betragCent * tage / monatsTage
+    voller Betrag. Sonst anteilig, abgeschnitten (Lesart der Rundung, siehe Kopf).
+    `none` bei unmöglichen Eingaben (ein Monat hat 28 bis 31 Tage, mehr Betriebstage als Monatstage gibt es nicht). -/
+def monatsAbgabeCent (betragCent tage monatsTage : Nat) : Option Nat :=
+  if monatsTage < 28 ∨ 31 < monatsTage ∨ monatsTage < tage then none
+  else some (if monatsTage ≤ 2 * tage then betragCent else betragCent * tage / monatsTage)
 
-/-- Abgabe am Monat `stichtag` in Cent: `none`, wenn die Abgabe an diesem Tag nicht gilt (vor dem 1. Jänner 2021). -/
+/-- Abgabe am Monat `stichtag` in Cent: `none`, wenn die Abgabe an diesem Tag nicht gilt (vor dem 1. Jänner 2021)
+    oder die Eingaben unmöglich sind. -/
 def monatsAbgabeAm (stichtag : Datum) (betragCent tage monatsTage : Nat) : Option Nat :=
-  if abgabeGilt stichtag then some (monatsAbgabeCent betragCent tage monatsTage) else none
+  if abgabeGilt stichtag then monatsAbgabeCent betragCent tage monatsTage else none
 
-/-- Frist der Abrechnung (§ 23 Abs 3): der 15. des zweitfolgenden Kalendermonats, also der Tag des Wortlauts, nicht ein Fristende.
-    Ob ein Wochenende oder ein Feiertag verschiebt, ist nicht geregelt und daher `offen`; das Modell gibt keine Verschiebung an. -/
-def abrechnungsFrist (monat : Datum) : Datum :=
-  let e := Datum.plusMonate { monat with tag := 1 } 2
-  { e with tag := 15 }
+/-- Ende der Frist für Abrechnung und Entrichtung (§ 23 Abs 3): der 15. des zweitfolgenden Kalendermonats,
+    verschoben nach § 108 Abs 3 BAO (Lesart, siehe Kopf). `none` für Monate vor 2021. -/
+def abrechnungsFrist (monat : Datum) : Option Datum :=
+  if Datum.lt monat abgabeAb then none
+  else some (Fristende.fristendeBao108 { Datum.plusMonate { monat with tag := 1 } 2 with tag := 15 })
 
 /-! ## Sätze und Beispiele -/
 
@@ -113,35 +113,43 @@ example : monatsAbgabeAm { jahr := 2021, monat := 1, tag := 1 } 22600 15 30 = so
 /-- Beispiel Valorisierung: 2026 sind es 226 Euro (Anmerkung des RIS, nicht Gesetzestext). -/
 example : anmerkungsBetrag 2026 = some 226 := by decide
 
-/-- Beispiel Abrechnungsfrist: Abrechnung für Mai 2027 bis 15. Juli 2027. -/
-example : abrechnungsFrist { jahr := 2027, monat := 5, tag := 1 } = { jahr := 2027, monat := 7, tag := 15 } := by
-  decide
+/-- Beispiel Abrechnungsfrist: Für April 2027 ist der 15. Juni 2027 (Dienstag) der letzte Tag. -/
+example : abrechnungsFrist { jahr := 2027, monat := 4, tag := 1 } = some { jahr := 2027, monat := 6, tag := 15 } := by
+  decide +kernel
 
-/-- Beispiel Jahreswechsel: Abrechnung für November 2026 bis 15. Jänner 2027. -/
-example : abrechnungsFrist { jahr := 2026, monat := 11, tag := 1 } = { jahr := 2027, monat := 1, tag := 15 } := by
-  decide
+/-- Beispiel Verschiebung: Für März 2027 fällt der 15. Mai 2027 auf einen Samstag vor Pfingsten; die Frist endet am
+    Dienstag, 18. Mai 2027. -/
+example : abrechnungsFrist { jahr := 2027, monat := 3, tag := 1 } = some { jahr := 2027, monat := 5, tag := 18 } := by
+  decide +kernel
 
 /-- Beispiel Schwelle, 30 Tage: 15 Tage ergeben den vollen Monatsbetrag, 14 Tage nur einen Teil. -/
-example : monatsAbgabeCent 22600 15 30 = 22600 := by decide
-example : monatsAbgabeCent 22600 14 30 = 10546 := by decide
+example : monatsAbgabeCent 22600 15 30 = some 22600 := by decide
+example : monatsAbgabeCent 22600 14 30 = some 10546 := by decide
+
+/-- Beispiel: 31 Betriebstage in einem Monat mit 30 Tagen sind unmöglich. -/
+example : monatsAbgabeCent 22600 31 30 = none := by decide
 
 /-- Befund Schwelle, 31 Tage: 15 Tage sind zu wenig (2 · 15 = 30 < 31), 16 Tage ergeben den vollen Betrag. -/
 theorem halbe_schwelle_31 :
-    monatsAbgabeCent 22600 15 31 = 10935 ∧ monatsAbgabeCent 22600 16 31 = 22600 := by
+    monatsAbgabeCent 22600 15 31 = some 10935 ∧ monatsAbgabeCent 22600 16 31 = some 22600 := by
   decide
 
 /-- Ist zumindest die Hälfte der Tage erreicht, ist der Betrag voll (§ 23 Abs 2 erster Satz). -/
-theorem monatsAbgabe_voll (b t n : Nat) (h : n ≤ 2 * t) : monatsAbgabeCent b t n = b := by
+theorem monatsAbgabe_voll (b t n : Nat) (hn : 28 ≤ n) (hn' : n ≤ 31) (ht : t ≤ n) (h : n ≤ 2 * t) :
+    monatsAbgabeCent b t n = some b := by
   unfold monatsAbgabeCent
-  simp [h]
+  rw [ite_eq_right (by omega), ite_eq_left h]
 
-/-- Bei weniger als der Hälfte der Tage ist der Betrag nie höher als der Monatsbetrag (Tage höchstens ein Monat). -/
-theorem monatsAbgabe_le (b t n : Nat) (h : t ≤ n) : monatsAbgabeCent b t n ≤ b := by
-  unfold monatsAbgabeCent
-  split
-  · exact Nat.le_refl b
-  · exact Nat.div_le_of_le_mul (by
-      rw [Nat.mul_comm n b]
-      exact Nat.mul_le_mul (Nat.le_refl b) h)
+/-- Die Abgabe für einen Monat ist nie höher als der Monatsbetrag. -/
+theorem monatsAbgabe_le (b t n x : Nat) (h : monatsAbgabeCent b t n = some x) : x ≤ b := by
+  unfold monatsAbgabeCent at h
+  split at h
+  · cases h
+  · cases h
+    split
+    · exact Nat.le_refl b
+    · exact Nat.div_le_of_le_mul (by
+        rw [Nat.mul_comm n b]
+        exact Nat.mul_le_mul (Nat.le_refl b) (by omega))
 
 end AustrianLawLean.NOeWettG

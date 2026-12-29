@@ -31,7 +31,7 @@ Euro ist `offen` (keine Umrechnung im Modell). Im Modell sind Beträge `Nat`, oh
   Beträge „in Hellern ausgedrückt“. Lesart: Ein Bruchteil wird zuerst auf den vollen Heller
   aufgerundet, dann auf den nächsten durch 10 teilbaren Betrag (`aufrunden`). Ohne Aufrundung auf
   den vollen Heller wäre das Ergebnis nicht anders, wenn der Betrag schon ganzzahlig ist.
-* **Quote.** Nach Anlage 1 ist die Quote der Betrag „Gewinst zuzüglich des Wetteinsatzes“ im Verhältnis
+* **Quote.** Nach Anlage 1 ist die Quote der Betrag ‚Gewinst zuzüglich des Wetteinsatzes‘ im Verhältnis
   zum Wetteinsatz: `Quote = (Gewinn + Einsatz) / Einsatz`. Die Stufen sind geschlossen oben
   („bis zum 2fachen“): Eine Quote von genau 2 fällt in die erste Stufe.
 
@@ -44,27 +44,25 @@ Stand am 29. Dezember 2026. Ein Betrag zu einem früheren Zeitpunkt ist nicht mo
 
 ## Befunde
 
-* **Anlage 1 Anmerkung 3 wird vom Tarifsatz allein verletzt.** Bei 1 000 Heller Einsatz und 1 000 Heller Gewinn
-  (Quote 2, Stufe 5 Prozent, Gebühr 50 Heller) bleiben 1 950 Heller übrig. Bei 1 001 Heller Gewinn (Quote 2,001,
-  Stufe 10 Prozent, Gebühr 110 Heller) bleiben nur 1 891 Heller. Die Regel verlangt, dass die höhere Stufe nicht
-  weniger erübrigen darf. Das Gesetz sagt nicht, wie das auszugleichen ist. Deshalb steht im Modell nur der Tarif;
-  die Regel wird nicht umgesetzt (`verteilungsregel_verletzt`). Liest man Anmerkung 3 als Deckel der Gebühr, darf die Gebühr
-  bei 1 001 Heller Gewinn höchstens 51 Heller betragen (2 001 − 1 950). Diese Lesart ist `offen` und nicht im Tarif umgesetzt.
-* **Die Beträge in Heller sind nicht in Euro umgerechnet.** Siehe „Einheiten“.
+* **Der Tarifsatz allein verletzt Anlage 1 Anmerkung 3.** Bei 1 000 Heller Einsatz und 1 000 Heller Gewinn
+  (Quote 2, 5 Prozent, Gebühr 50 Heller) bleiben 1 950 Heller übrig. Bei 1 001 Heller Gewinn (10 Prozent, Tarifbetrag 110 Heller)
+  blieben nur 1 891 Heller (`verteilungsregel_verletzt`). Nach Anmerkung 3 dürfte die Gebühr dort höchstens 51 Heller betragen
+  (`gewinstDeckel`); das ist nicht durch 10 teilbar (Anmerkung 2). Wie beides zusammengeht, sagt das Gesetz nicht: Wo der
+  Tarifbetrag über dem Deckel liegt, gibt `gewinstGebuehr` deshalb `none`. Bei 1 000 Heller Einsatz betrifft das Gewinne
+  von 1 001 Heller bis zumindest 1 055 Heller; bei 1 060 Heller sind es wieder 110 Heller.
+* **Die Beträge in Heller sind nicht in Euro umgerechnet.** Siehe ‚Einheiten‘.
 
 ## Nicht modelliert
 
-* § 1 bis § 2i (Bewilligung, Geldwäsche): eigene Dateien, nicht in dieser Datei.
+* §§ 1 bis 2i (Bewilligung, Geldwäsche): einzelne Schwellen stehen in `BgldWettGebG.Sorgfalt`, das Übrige ist nicht modelliert.
 * § 3 Abs 3 (Außerkrafttreten des § 6 des Gesetzes von 1890 für Buchmacherwetten): Rechtsfolge nur für den
   Wortlaut vor 1920; nicht als Rechnung modelliert.
-* § 4 (Gewinnstgebühr nach der Anlage): hier als `gewinstGebuehr` modelliert, aber ohne die Abzüge, die § 5 Abs 2 (Standgeld)
-  und § 5 Abs 4 (erwiesene Wettgewinne) vorsehen. Die Gewinnberechnung nach § 5 Abs 2 ist eine Lesart (Kalenderjahr,
-  Gutschrift) und nicht im Modell.
-* § 5 Abs 3 und 4 (Rückgängigmachung, Abzugsfähigkeit der Gewinne nach § 4 der Gebühreneinrichtung): nicht modelliert.
+* § 5 Abs 2 (Ermittlung des Gesamtgewinns, Abzug des Standgeldes): der Gesamtgewinn ist Eingabe.
+* § 5 Abs 3 und 4: nicht modelliert.
 * § 13a (Belohnung der Anzeiger): Anteil 20 Prozent, Gebühr-Erhöhung und Ordnungsstrafe; nicht modelliert.
 * § 15 (Gemeindezuschlag mit einem Abgabensatz von 6 Prozent): Verweis auf das Niederösterreichische Landesgesetz
   von 1919; nicht modelliert.
-* § 9 (Anzeigepflicht 48 Stunden vor der Veranstaltung): nicht modelliert.
+* § 10 Abs 2 und 3 (Haftung für die erhöhte Gebühr); Abs 1 steht in `BgldWettGebG.Sorgfalt`.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -88,15 +86,37 @@ def gewinstSatz (gewinn einsatz : Nat) : Option Nat :=
   else if gewinn + einsatz ≤ 21 * einsatz then some 30
   else some 40
 
-/-- Gewinstgebühr in Heller (§ 4 und Anlage 1). Bis 20 Heller Gewinn keine Gebühr (Anmerkung 1);
-    sonst Satz mal Gewinn, auf volle Heller aufgerundet, dann auf den nächsten durch 10 teilbaren
-    Betrag aufgerundet (Anmerkung 2). Lesart der Aufrundung: siehe Kopf. -/
+/-- Der Tarifbetrag in Heller zum Satz `p`: bis 20 Heller Gewinn nichts (Anlage 1 Anmerkung 1), sonst Satz mal Gewinn,
+    auf volle Heller und dann auf den nächsten durch 10 teilbaren Betrag aufgerundet (Anmerkung 2; Lesart siehe Kopf). -/
+def tarifBetrag (gewinn p : Nat) : Nat :=
+  if gewinn ≤ 20 then 0 else aufrunden (aufrunden (gewinn * p) 100) 10 * 10
+
+/-- Die nächstniedrigere Tarifstufe zu einem Fall: die höchste Quote `k` dieser Stufe und ihr Satz (Anlage 1, Tabelle).
+    `none` in der ersten Stufe. -/
+def vorstufe (gewinn einsatz : Nat) : Option (Nat × Nat) :=
+  if gewinn + einsatz ≤ 2 * einsatz then none
+  else if gewinn + einsatz ≤ 3 * einsatz then some (2, 5)
+  else if gewinn + einsatz ≤ 6 * einsatz then some (3, 10)
+  else if gewinn + einsatz ≤ 11 * einsatz then some (6, 15)
+  else if gewinn + einsatz ≤ 21 * einsatz then some (11, 20)
+  else some (21, 30)
+
+/-- Höchste Gebühr, die Anlage 1 Anmerkung 3 zulässt: Es darf nicht weniger übrig bleiben als bei der höchsten Quote `k`
+    der nächstniedrigeren Stufe nach deren Tarifbetrag, also `k · einsatz − Tarifbetrag`. `none` in der ersten Stufe. -/
+def gewinstDeckel (gewinn einsatz : Nat) : Option Nat :=
+  match vorstufe gewinn einsatz with
+  | none => none
+  | some (k, p) => some (gewinn + einsatz - (k * einsatz - tarifBetrag ((k - 1) * einsatz) p))
+
+/-- Gewinstgebühr in Heller (§ 4, Anlage 1 mit Anmerkungen 1 bis 3). `none` bei Einsatz 0 und dort, wo der Tarifbetrag
+    über dem Deckel der Anmerkung 3 liegt (Anmerkungen 2 und 3 lassen sich dann nicht zugleich nach dem Tarif anwenden). -/
 def gewinstGebuehr (gewinn einsatz : Nat) : Option Nat :=
   match gewinstSatz gewinn einsatz with
   | none => none
   | some p =>
-    if gewinn ≤ 20 then some 0
-    else some (aufrunden (aufrunden (gewinn * p) 100) 10 * 10)
+    match gewinstDeckel gewinn einsatz with
+    | none => some (tarifBetrag gewinn p)
+    | some d => if tarifBetrag gewinn p ≤ d then some (tarifBetrag gewinn p) else none
 
 /-- Einsatzgebühr für Wetten des Buchmachers (§ 3 Abs 2): 5 Prozent des Einsatzes, mindestens 10 Heller.
     Lesart der Aufrundung wie oben. -/
@@ -130,7 +150,7 @@ example : gewinstSatz 1000 1000 = some 5 := by decide
 /-- Beispiel: Quote 2,001 fällt in die 10-Prozent-Stufe. -/
 example : gewinstSatz 1001 1000 = some 10 := by decide
 
-/-- Beispiel Grenze „bis 20 Heller“: kein Gewinnstgebühr bei 20 Heller, Gebühr bei 21 Heller. -/
+/-- Beispiel Grenze ‚bis 20 Heller‘: kein Gewinnstgebühr bei 20 Heller, Gebühr bei 21 Heller. -/
 example : gewinstGebuehr 20 1000 = some 0 := by decide
 example : gewinstGebuehr 21 1000 = some 10 := by decide
 
@@ -152,11 +172,40 @@ example : totalisatorGebuehr 1000 = 60 := by decide
 example : pauschalGebuehr 1000 = some 200 := by decide
 example : pauschalGebuehr (-5) = none := by decide
 
-/-- Befund Anlage 1 Anmerkung 3: bei Quote 2 bleiben 1 950 Heller übrig (1 000 Einsatz + 1 000 Gewinn − 50),
-    bei Quote 2,001 nur 1 891 (2 001 − 110). Die Regel „niemals weniger erübrigen“ ist also verletzt. -/
+/-- Befund Anlage 1 Anmerkung 3: Bei Quote 2 bleiben 1 950 Heller übrig. Bei Quote 2,001 ließe der Tarifbetrag von
+    110 Heller nur 1 891; der Deckel ist 51 Heller, das Modell gibt keine Gebühr an. -/
 theorem verteilungsregel_verletzt :
-    gewinstGebuehr 1000 1000 = some 50 ∧ gewinstGebuehr 1001 1000 = some 110 ∧
-      (1000 + 1000) - 50 = 1950 ∧ (1000 + 1001) - 110 < 1950 := by
+    gewinstGebuehr 1000 1000 = some 50 ∧ tarifBetrag 1001 10 = 110 ∧ (1000 + 1001) - 110 < 1950 ∧
+      gewinstDeckel 1001 1000 = some 51 ∧ gewinstGebuehr 1001 1000 = none := by
   decide
+
+/-- Grenze des Deckelbereichs bei 1 000 Heller Einsatz: 1 055 Heller Gewinn sind noch offen, 1 060 nicht mehr. -/
+example : gewinstGebuehr 1055 1000 = none ∧ gewinstGebuehr 1060 1000 = some 110 := by decide
+
+/-- Wo das Modell eine Gewinstgebühr angibt, ist Anmerkung 3 eingehalten: Es bleibt nicht weniger übrig als bei der
+    höchsten Quote der nächstniedrigeren Stufe. -/
+theorem anmerkung3_eingehalten (g e f k p : Nat) (hf : gewinstGebuehr g e = some f) (hv : vorstufe g e = some (k, p)) :
+    k * e - tarifBetrag ((k - 1) * e) p ≤ g + e - f := by
+  have hk : k * e < g + e := by
+    unfold vorstufe at hv
+    split at hv
+    · cases hv
+    split at hv
+    · cases hv; omega
+    split at hv
+    · cases hv; omega
+    split at hv
+    · cases hv; omega
+    split at hv
+    · cases hv; omega
+    · cases hv; omega
+  unfold gewinstGebuehr gewinstDeckel at hf
+  rw [hv] at hf
+  split at hf
+  · cases hf
+  · dsimp only at hf
+    split at hf
+    · cases hf; omega
+    · cases hf
 
 end AustrianLawLean.BgldWettGebG

@@ -21,15 +21,13 @@ Der Satz in § 11 Abs 2 nennt zwei Höchstbeträge, verbindet sie mit „oder“
   NÖ Wettgesetzes, § 28 Abs 3), oder
 * **Lesart B:** die Geldstrafe darf bis zum größeren der beiden Beträge reichen (eine Million oder der Zweifache des Gewinns).
 
-Beide Lesarten sind im Modell angelegt; der Unterschied zeigt sich am Beispiel (`lesartA_gewinn_100`,
-`lesartB_gewinn_100`). Die Wahl ist nicht im Code getroffen: die Lesart steht im Ergebnis mit dem Namen.
+Beide Lesarten sind im Modell angelegt. `schwerHoechstbetrag` gibt einen Betrag nur an, wo beide übereinstimmen, sonst `none`.
+Übereinstimmung besteht ohne bezifferbaren Gewinn und bei einem Gewinn ab 500 000 Euro (`lesarten_gleich_gdw`).
 
 ## Geltungsbeginn
 
-Der Höchstbetrag des § 11 Abs 2 gilt nach dem RIS-Fassungsdatum erst ab 3. August 2019. Ob ältere Fassungen (LBG40019412, LBG40005335)
-einen solchen Absatz 2 oder andere Höchstbeträge hatten, ist im Zwischenspeicher nicht geprüft und deshalb `offen`.
-Das Modell nimmt kein Datum an und macht für Taten vor dem 3. August 2019 keine Aussage über die Höchststrafe.
-Die Ordnungsstrafe nach Absatz 1 (2 180 Euro) ist nur für die Fassung ab 26. Mai 2020 modelliert, weil die früheren Fassungen nicht geprüft sind.
+Der zitierte Wortlaut des § 11 ist der ab 26. Mai 2020 (LBG40022531). Ob frühere Fassungen dieselben Höchstbeträge hatten, ist
+nicht geprüft; vor diesem Tag macht das Modell keine Aussage.
 
 ## Befunde
 
@@ -71,13 +69,19 @@ def schwerLesartB (gewinn : Option Nat) : Nat :=
   | some g => max (2 * g) 1000000
   | none => 1000000
 
-/-- § 11 Abs 2 gilt nach dem RIS-Fassungsdatum ab dem 3. August 2019 (LBG40021183). Die Zitate im Kopf stammen aus der
-    Fassung ab 26. Mai 2020 (LBG40022531); die Fassung von 2019 ist nicht Wortlaut-geprüft. Die Funktion setzt Lesart A. -/
-def schwerAb : Datum := { jahr := 2019, monat := 8, tag := 3 }
+/-- Ab diesem Tag gilt der zitierte Wortlaut des § 11 (LBG40022531). -/
+def schwerAb : Datum := { jahr := 2020, monat := 5, tag := 26 }
 
-/-- Höchstbetrag nach § 11 Abs 2 in Lesart A am Tag `stichtag`; `none` vor dem 3. August 2019 (keine Aussage). -/
-def schwerLesartAAm (stichtag : Datum) (gewinn : Option Nat) : Option Nat :=
-  if Datum.lt stichtag schwerAb then none else some (schwerLesartA gewinn)
+/-- Höchstbetrag nach § 11 Abs 2 am Tag `stichtag`: `none` vor dem 26. Mai 2020 und dort, wo die Lesarten A und B
+    verschiedene Beträge ergeben. -/
+def schwerHoechstbetrag (stichtag : Datum) (gewinn : Option Nat) : Option Nat :=
+  if Datum.lt stichtag schwerAb then none
+  else if schwerLesartA gewinn = schwerLesartB gewinn then some (schwerLesartA gewinn) else none
+
+/-- Bei bezifferbarem Gewinn stimmen die Lesarten genau ab 500 000 Euro überein. -/
+theorem lesarten_gleich_gdw (g : Nat) : schwerLesartA (some g) = schwerLesartB (some g) ↔ 500000 ≤ g := by
+  simp only [schwerLesartA, schwerLesartB]
+  omega
 
 /-- Lesart A beim Gewinn 100 Euro: 200 Euro. -/
 example : schwerLesartA (some 100) = 200 := by decide
@@ -93,9 +97,11 @@ theorem lesarten_verschieden_bei_100 : schwerLesartA (some 100) ≠ schwerLesart
 theorem lesarten_ohne_gewinn : schwerLesartA none = schwerLesartB none := by
   decide
 
-/-- Beispiel Stichtag: vor dem 3. August 2019 keine Aussage, danach Lesart A. -/
-example : schwerLesartAAm { jahr := 2019, monat := 8, tag := 2 } (some 100) = none := by decide
-example : schwerLesartAAm { jahr := 2019, monat := 8, tag := 3 } (some 100) = some 200 := by decide
+/-- Beispiele: vor dem 26. Mai 2020 keine Aussage; bei 100 Euro Gewinn offen; ab 500 000 Euro eindeutig. -/
+example : schwerHoechstbetrag { jahr := 2020, monat := 5, tag := 25 } none = none := by decide
+example : schwerHoechstbetrag { jahr := 2020, monat := 5, tag := 26 } none = some 1000000 := by decide
+example : schwerHoechstbetrag { jahr := 2026, monat := 12, tag := 29 } (some 100) = none := by decide
+example : schwerHoechstbetrag { jahr := 2026, monat := 12, tag := 29 } (some 500000) = some 1000000 := by decide
 
 /-- Beispiel: Ordnungsstrafe 2 180 Euro, nicht mehr, für eine leichte Übertretung. -/
 example : ordnungsstrafeHoechstbetrag = 2180 := by decide
