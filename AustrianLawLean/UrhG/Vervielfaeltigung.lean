@@ -32,7 +32,9 @@ Gelesen als Rechtssätze (RIS Justiz, am 29. Dezember 2026), nicht im Volltext.
 * **§ 42a und die Grenzen der Privatkopie (Lesart):** § 42a nennt „einzelne Vervielfältigungsstücke“ zum eigenen Gebrauch eines anderen. Das Modell wendet die Grenze des § 42 Abs 8
   („stets nur mit Einwilligung“) auch auf Kopien auf Bestellung an.
 * **§ 42 Abs 2 und Abs 8 (Lesart):** Abs 8 gilt „stets“, also auch für Forschungskopien.
-* **§ 42a Abs 2 für den Schulgebrauch (Lesart):** Abs 8 gilt „unbeschadet des Abs. 6“. Ob eine Sammlung ein ganzes Buch für den Schulgebrauch nach Abs 6 bestellt kopieren darf, ist zweifelhaft; das Modell wendet Abs 8 auch hier an.
+* **§ 42a Abs 2 für den Schulgebrauch (Lesart):** Abs 8 gilt „unbeschadet des Abs. 6“. Ob eine Sammlung ein ganzes Buch für den Schulgebrauch nach Abs 6 bestellt kopieren darf, ist zweifelhaft; das Modell sagt dort offen (Forschung: Abs 8 gilt).
+* **§ 42a und §§ 40d, 40h (Lesart):** § 42a nennt Computerprogramme und Datenbankwerke nicht. Weil § 40d Abs 1 und § 40h Abs 1 die eigene Kopie
+  ausschließen, sagt das Modell für Programme und elektronisch zugängliche Datenbankwerke bei Bestellungen offen.
 * **§ 42 Abs 7 Satz 5, „Unter dieser Einschränkung“ (Lesart):** Satz 4 beschränkt nur Kopien auf anderen Trägern als Papier. Das Modell sagt bei wirtschaftlichem Zweck auf anderen Trägern `nein`, auf Papier `offen`.
 
 Keine Rechtsauskunft. Siehe README.
@@ -59,7 +61,7 @@ def verguetungGeschuldet (greift : Wertung) : Wertung := match greift with
   | _ => offen
 
 /-- **Beispiel:** Eine Vergütung ist geschuldet, wenn die Ausnahme greift; sonst sagt die Vergütungsregel nichts. -/
-theorem verguetung_beispiele : verguetungGeschuldet ja = ja ∧ verguetungGeschuldet nein = offen ∧ verguetungGeschuldet offen = offen := by decide
+theorem urhg_verguetung_beispiele : verguetungGeschuldet ja = ja ∧ verguetungGeschuldet nein = offen ∧ verguetungGeschuldet offen = offen := by decide
 
 namespace Vervielfaeltigung
 
@@ -84,17 +86,30 @@ theorem zwischenkopie_beispiele :
     zwischenkopieFrei nein ja ja ja ja ja = nein ∧ zwischenkopieFrei ja nein ja ja ja ja = nein ∧ zwischenkopieFrei ja ja nein ja ja ja = nein ∧
     zwischenkopieFrei ja ja ja ja ja nein = nein ∧ zwischenkopieFrei ja offen ja ja ja ja = offen := by decide
 
+/-- Träger der Forschungskopie: andere Träger als Papier, bei Datenbankwerken auch Papier (§ 40h Abs 2); nie bei Computerprogrammen.
+    * @key 10001848/p40h/abs2 -/
+def forschungsTraeger (k : Kopie) : Bool :=
+  match k.werksorte with
+  | .anderes => k.traeger == .andere
+  | .computerprogramm => false
+  | .datenbankElektronisch | .datenbankNichtElektronisch => true
+
+/-- § 42a: Kopie auf Bestellung von Computerprogrammen und elektronisch zugänglichen Datenbankwerken. § 42a nennt sie nicht,
+    §§ 40d und 40h schließen aber die eigene Kopie aus; das Modell lässt es offen (Lesart). -/
+def bestellWerksorte (k : Kopie) : Wertung := if Nutzung.gesperrt40d40h k then offen else ja
+
 /-- § 42 Abs 2: Forschungskopie auf anderen Trägern als Papier (etwa als Datei). Jedermann, einzelne Stücke, eigener Gebrauch zur Forschung, soweit für nicht kommerzielle Zwecke gerechtfertigt.
     Abs 5 (Zugänglichmachen, rechtswidrige Vorlage) und Abs 8 (ganze Bücher, Noten, Bauwerke) gelten auch hier.
+    Computerprogramme sind ausgenommen (§ 40d Abs 1); für Datenbankwerke gilt Abs 2 auch auf Papier (§ 40h Abs 2).
     * @key 10001848/p42/abs2 -/
 def forschungskopieGreift (k : Kopie) (forschung nichtKommerziellGerechtfertigt : Wertung) : Wertung :=
-  allesErfuellt [ofBool (k.traeger == .andere && k.einzelne && !Nutzung.abs8Einwilligung k), forschung, nichtKommerziellGerechtfertigt, (Nutzung.abs5AusschlussW k).nicht]
+  allesErfuellt [ofBool (forschungsTraeger k && k.einzelne && !Nutzung.abs8Einwilligung k), forschung, nichtKommerziellGerechtfertigt, (Nutzung.abs5AusschlussW k).nicht]
 
 /-- § 42 Abs 3: Kopie von Werken, die im Rahmen der Berichterstattung über Tagesereignisse veröffentlicht wurden, zum eigenen Gebrauch, nur bei analoger Nutzung.
-    Abs 5 und Abs 8 gelten auch hier.
+    Abs 5 und Abs 8 gelten auch hier. Nicht für Computerprogramme (§ 40d Abs 1) und Datenbankwerke (§ 40h Abs 1 Satz 1).
     * @key 10001848/p42/abs3 -/
 def tagesberichtKopieGreift (k : Kopie) (inTagesberichterstattungVeroeffentlicht analogeNutzung : Wertung) : Wertung :=
-  allesErfuellt [ofBool (k.einzelne && !Nutzung.abs8Einwilligung k), inTagesberichterstattungVeroeffentlicht, analogeNutzung, (Nutzung.abs5AusschlussW k).nicht]
+  allesErfuellt [ofBool (k.werksorte == .anderes && k.einzelne && !Nutzung.abs8Einwilligung k), inTagesberichterstattungVeroeffentlicht, analogeNutzung, (Nutzung.abs5AusschlussW k).nicht]
 
 /-- **Forschung und Zeitungsausschnitt:** Die Forschungskopie braucht die Datei als Träger, Forschung und den nicht kommerziellen Zweck. Der Zeitungsausschnitt braucht die analoge Nutzung. -/
 theorem forschungs_und_tageskopie :
@@ -104,6 +119,16 @@ theorem forschungs_und_tageskopie :
     tagesberichtKopieGreift Nutzung.seiteAufPapier ja ja = ja ∧ tagesberichtKopieGreift Nutzung.seiteAufPapier ja nein = nein ∧ tagesberichtKopieGreift Nutzung.seiteAufPapier nein ja = nein ∧
     tagesberichtKopieGreift { Nutzung.seiteAufPapier with zumZugaenglichmachen := true } ja ja = nein ∧
     tagesberichtKopieGreift { Nutzung.seiteAufPapier with ganzesBuchZeitschriftNoten := true } ja ja = nein ∧ tagesberichtKopieGreift { Nutzung.seiteAufPapier with einzelne := false } ja ja = nein := by decide
+
+/-- **Programm und Datenbank:** Die Forschungskopie ist für Computerprogramme ausgeschlossen und für Datenbankwerke auch auf Papier
+    offen. Der Zeitungsausschnitt greift für beide nicht. -/
+theorem urhg_forschung_werksorte_beispiele :
+    forschungskopieGreift { Nutzung.digitaleKopie with werksorte := .computerprogramm } ja ja = nein ∧
+    forschungskopieGreift { Nutzung.digitaleKopie with werksorte := .datenbankElektronisch } ja ja = ja ∧
+    forschungskopieGreift { Nutzung.seiteAufPapier with werksorte := .datenbankNichtElektronisch } ja ja = ja ∧
+    forschungskopieGreift { Nutzung.seiteAufPapier with werksorte := .datenbankElektronisch } ja ja = ja ∧
+    tagesberichtKopieGreift { Nutzung.seiteAufPapier with werksorte := .computerprogramm } ja ja = nein ∧
+    tagesberichtKopieGreift { Nutzung.seiteAufPapier with werksorte := .datenbankNichtElektronisch } ja ja = nein := by decide
 
 /-- § 42 Abs 5 Satz 2: Darf eine zum eigenen oder privaten Gebrauch hergestellte Kopie dazu verwendet werden, das Werk der Öffentlichkeit zugänglich zu machen? `nein` ist das Verbot des Satzes; `offen` heißt, dass Satz 2 die Frage nicht trifft.
     * @key 10001848/p42/abs5/satz2 -/
@@ -180,12 +205,27 @@ inductive Verfahren where
     * @key 10001848/p42a/abs1/z2
     * @key 10001848/p42a/abs1/z3 -/
 def bestellkopieGreift (entgeltlich : Bool) (v : Verfahren) (eigengebrauchDesBestellers : Bool) (k : Kopie) : Wertung :=
-  allesErfuellt [ofBool (k.einzelne && eigengebrauchDesBestellers && !Nutzung.abs8Einwilligung k && (!entgeltlich || v != .anderes)), (Nutzung.abs5AusschlussW k).nicht]
+  allesErfuellt [ofBool (k.einzelne && eigengebrauchDesBestellers && !Nutzung.abs8Einwilligung k && (!entgeltlich || v != .anderes)), bestellWerksorte k, (Nutzung.abs5AusschlussW k).nicht]
 
-/-- § 42a Abs 2: Eine öffentlich zugängliche Sammlung darf auf Bestellung kopieren, auf beliebigen Trägern, für den Schulgebrauch oder den eigenen oder privaten Gebrauch zur Forschung, unentgeltlich oder höchstens zu den Kosten. Abs 5 und Abs 8 gelten auch hier.
+/-- Zweck der Kopie einer Sammlung auf Bestellung (§ 42a Abs 2). -/
+inductive Sammlungszweck where
+  /-- Eigener Schulgebrauch. -/
+  | schulgebrauch
+  /-- Eigener oder privater Gebrauch für Zwecke der Forschung. -/
+  | forschung
+  deriving DecidableEq, Repr
+
+/-- § 42a Abs 2 und § 42 Abs 8: Braucht die Kopie die Einwilligung? Abs 8 gilt „unbeschadet des Abs. 6“: Ob das auch die Sammlung trägt, die
+    ein ganzes Buch auf Bestellung für den Schulgebrauch kopiert, ist offen. Für die Forschung und den Nachbau von Baukunst gilt Abs 8.
+    `ja`: Abs 8 steht nicht im Weg. -/
+def abs8FreiFuerSammlung (zweck : Sammlungszweck) (k : Kopie) : Wertung :=
+  if !Nutzung.abs8Einwilligung k then ja
+  else if zweck == .schulgebrauch && !k.baukunstNachbau then offen else nein
+
+/-- § 42a Abs 2: Eine öffentlich zugängliche Sammlung darf auf Bestellung kopieren, auf beliebigen Trägern, für den Schulgebrauch oder den eigenen oder privaten Gebrauch zur Forschung, unentgeltlich oder höchstens zu den Kosten. `zweckGegeben`: Der genannte Zweck liegt vor. Abs 5 und Abs 8 gelten auch hier.
     * @key 10001848/p42a/abs2 -/
-def sammlungsBestellkopieGreift (oeffentlicheSammlung schulgebrauchOderForschung : Wertung) (entgeltCent kostenCent : Nat) (k : Kopie) : Wertung :=
-  allesErfuellt [oeffentlicheSammlung, schulgebrauchOderForschung, ofBool (decide (entgeltCent ≤ kostenCent) && !Nutzung.abs8Einwilligung k), (Nutzung.abs5AusschlussW k).nicht]
+def sammlungsBestellkopieGreift (oeffentlicheSammlung : Wertung) (zweck : Sammlungszweck) (zweckGegeben : Wertung) (entgeltCent kostenCent : Nat) (k : Kopie) : Wertung :=
+  allesErfuellt [oeffentlicheSammlung, zweckGegeben, ofBool (decide (entgeltCent ≤ kostenCent)), abs8FreiFuerSammlung zweck k, bestellWerksorte k, (Nutzung.abs5AusschlussW k).nicht]
 
 /-- **Kopiergeschäft und Bibliothek:** Das Kopiergeschäft darf gegen Entgelt kopieren, ein Download gegen Entgelt nicht. Ein ganzes Buch nie. Die Bibliothek darf höchstens die Kosten verlangen. -/
 theorem bestellkopie_beispiele :
@@ -195,10 +235,15 @@ theorem bestellkopie_beispiele :
     bestellkopieGreift false .reprographisch true { Nutzung.seiteAufPapier with einzelne := false } = nein ∧ bestellkopieGreift false .reprographisch false Nutzung.seiteAufPapier = nein ∧
     bestellkopieGreift false .reprographisch true { Nutzung.seiteAufPapier with zumZugaenglichmachen := true } = nein ∧
     bestellkopieGreift false .reprographisch true { Nutzung.seiteAufPapier with vorlageOffensichtlichRechtswidrig := .offen } = offen ∧
-    sammlungsBestellkopieGreift ja ja 500 500 Nutzung.seiteAufPapier = ja ∧ sammlungsBestellkopieGreift ja ja 501 500 Nutzung.seiteAufPapier = nein ∧ sammlungsBestellkopieGreift ja ja 0 0 Nutzung.seiteAufPapier = ja ∧
-    sammlungsBestellkopieGreift ja ja 0 0 { Nutzung.seiteAufPapier with ganzesBuchZeitschriftNoten := true } = nein ∧
-    sammlungsBestellkopieGreift ja ja 0 0 { Nutzung.seiteAufPapier with vorlageOffensichtlichRechtswidrig := .ja } = nein ∧
-    sammlungsBestellkopieGreift ja nein 0 0 Nutzung.seiteAufPapier = nein ∧ sammlungsBestellkopieGreift nein ja 0 0 Nutzung.seiteAufPapier = nein := by decide
+    sammlungsBestellkopieGreift ja .forschung ja 500 500 Nutzung.seiteAufPapier = ja ∧ sammlungsBestellkopieGreift ja .forschung ja 501 500 Nutzung.seiteAufPapier = nein ∧ sammlungsBestellkopieGreift ja .schulgebrauch ja 0 0 Nutzung.seiteAufPapier = ja ∧
+    sammlungsBestellkopieGreift ja .forschung ja 0 0 { Nutzung.seiteAufPapier with ganzesBuchZeitschriftNoten := true } = nein ∧
+    sammlungsBestellkopieGreift ja .schulgebrauch ja 0 0 { Nutzung.seiteAufPapier with ganzesBuchZeitschriftNoten := true } = offen ∧
+    sammlungsBestellkopieGreift ja .schulgebrauch ja 0 0 { Nutzung.seiteAufPapier with baukunstNachbau := true } = nein ∧
+    sammlungsBestellkopieGreift ja .schulgebrauch ja 1 0 { Nutzung.seiteAufPapier with ganzesBuchZeitschriftNoten := true } = nein ∧
+    sammlungsBestellkopieGreift ja .forschung ja 0 0 { Nutzung.seiteAufPapier with vorlageOffensichtlichRechtswidrig := .ja } = nein ∧
+    sammlungsBestellkopieGreift ja .forschung nein 0 0 Nutzung.seiteAufPapier = nein ∧ sammlungsBestellkopieGreift nein .forschung ja 0 0 Nutzung.seiteAufPapier = nein ∧
+    sammlungsBestellkopieGreift ja .forschung ja 0 0 { Nutzung.digitaleKopie with werksorte := .computerprogramm } = offen ∧
+    bestellkopieGreift false .reprographisch true { Nutzung.digitaleKopie with werksorte := .datenbankElektronisch } = offen := by decide
 
 /-- Privatkopie, wenn ein Dienst nur eine Kopie für mehrere Nutzer anlegt (RS0133330): `nein`, sie ist dem Betreiber zuzurechnen. Sonst sagt der Rechtssatz nichts. -/
 def dienstKopieFuerViele (eineKopieFuerMehrereNutzer : Bool) : Wertung := if eineKopieFuerMehrereNutzer then nein else offen

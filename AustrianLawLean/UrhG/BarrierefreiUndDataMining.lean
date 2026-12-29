@@ -65,14 +65,14 @@ inductive Handlung where
   | weitergeben
   deriving DecidableEq, Repr
 
-/-- § 42d Abs 5 und 10: Darf die befugte Stelle das? `rechtmaessigerZugang` zum Werk braucht sie zum Herstellen. `empfaengerImInlandEuEwr`: Die Weitergabe zugunsten Behinderter oder befugter Stellen ist auf Inland, EU und EWR beschränkt; bei anderen Behinderungen oder anderen Werken (Abs 10) entfällt das (`ohneStaatengrenze`).
+/-- § 42d Abs 5 und 10: Darf die befugte Stelle das? `rechtmaessigerZugang` zum Werk braucht sie zum Herstellen. `zugunstenBerechtigter`: Die Weitergabe geschieht zugunsten behinderter Menschen (bei Abs 10 auch vergleichbar erschwerend behinderter) oder befugter Stellen. `empfaengerImInlandEuEwr`: Diese sind auf Inland, EU und EWR beschränkt; bei anderen Behinderungen oder anderen Werken (Abs 10) entfällt das (`ohneStaatengrenze`).
     * @key 10001848/p42d/abs5/satz1
     * @key 10001848/p42d/abs5/z1
     * @key 10001848/p42d/abs5/z2 -/
-def befugteStelleGreift (h : Handlung) (befugt barrierefrei rechtmaessigerZugang gemeinnuetzig empfaengerImInlandEuEwr : Wertung) (ohneStaatengrenze : Bool) : Wertung :=
+def befugteStelleGreift (h : Handlung) (befugt barrierefrei rechtmaessigerZugang gemeinnuetzig zugunstenBerechtigter empfaengerImInlandEuEwr : Wertung) (ohneStaatengrenze : Bool) : Wertung :=
   match h with
   | .herstellen => allesErfuellt [befugt, barrierefrei, rechtmaessigerZugang]
-  | .weitergeben => allesErfuellt [befugt, barrierefrei, gemeinnuetzig, if ohneStaatengrenze then ja else empfaengerImInlandEuEwr]
+  | .weitergeben => allesErfuellt [befugt, barrierefrei, gemeinnuetzig, zugunstenBerechtigter, if ohneStaatengrenze then ja else empfaengerImInlandEuEwr]
 
 /-- § 42d Abs 6: Hat die Stelle, die grenzüberschreitend weitergibt, die nötigen Verfahren? Alle vier Punkte.
     * @key 10001848/p42d/abs6/satz1
@@ -113,8 +113,9 @@ theorem barrierefrei_beispiele :
     befugteStelle ja nein = ja ∧ befugteStelle nein ja = ja ∧ befugteStelle nein nein = nein ∧
     barrierefreieKopie ja ja false = ja ∧ barrierefreieKopie ja nein false = nein ∧ barrierefreieKopie ja nein true = ja ∧ barrierefreieKopie nein ja false = nein ∧
     eigeneBarrierefreieKopieGreift ja ja ja ja ja = ja ∧ eigeneBarrierefreieKopieGreift ja ja ja nein ja = nein ∧ eigeneBarrierefreieKopieGreift ja ja ja ja nein = nein ∧ eigeneBarrierefreieKopieGreift nein ja ja ja ja = nein ∧
-    befugteStelleGreift .herstellen ja ja ja nein nein false = ja ∧ befugteStelleGreift .herstellen ja ja nein ja ja false = nein ∧ befugteStelleGreift .weitergeben ja ja nein ja ja false = ja ∧
-    befugteStelleGreift .weitergeben ja ja ja nein ja false = nein ∧ befugteStelleGreift .weitergeben ja ja ja ja nein false = nein ∧ befugteStelleGreift .weitergeben ja ja ja ja nein true = ja ∧
+    befugteStelleGreift .herstellen ja ja ja nein ja nein false = ja ∧ befugteStelleGreift .herstellen ja ja nein ja ja ja false = nein ∧ befugteStelleGreift .weitergeben ja ja nein ja ja ja false = ja ∧
+    befugteStelleGreift .weitergeben ja ja ja nein ja ja false = nein ∧ befugteStelleGreift .weitergeben ja ja ja ja ja nein false = nein ∧ befugteStelleGreift .weitergeben ja ja ja ja ja nein true = ja ∧
+    befugteStelleGreift .weitergeben ja ja ja ja nein ja false = nein ∧ befugteStelleGreift .weitergeben ja ja ja ja nein ja true = nein ∧ befugteStelleGreift .weitergeben ja ja ja ja offen ja false = offen ∧
     verfahrenEingerichtet ja ja ja ja = ja ∧ verfahrenEingerichtet ja ja ja nein = nein ∧
     auskunftBarrierefreiGeschuldet .behinderterMensch true true true = ja ∧ auskunftBarrierefreiGeschuldet .befugteStelle true true true = ja ∧ auskunftBarrierefreiGeschuldet .befugteStelle true false true = offen ∧
     auskunftBarrierefreiGeschuldet .rechteinhaber true false true = ja ∧ auskunftBarrierefreiGeschuldet .andere true true true = offen ∧ auskunftBarrierefreiGeschuldet .rechteinhaber true true false = offen ∧ auskunftBarrierefreiGeschuldet .rechteinhaber false true true = offen ∧
@@ -123,8 +124,8 @@ theorem barrierefrei_beispiele :
 
 /-- **Jede Voraussetzung zählt:** Ohne Befugnis keine befugte Stelle, ohne Verfahren keine erfüllten Pflichten. -/
 theorem jede_voraussetzung_zaehlt_barrierefrei :
-    befugteStelleGreift .herstellen nein ja ja ja ja false = nein ∧ befugteStelleGreift .herstellen ja nein ja ja ja false = nein ∧
-    befugteStelleGreift .weitergeben nein ja ja ja ja false = nein ∧ befugteStelleGreift .weitergeben ja nein ja ja ja false = nein ∧
+    befugteStelleGreift .herstellen nein ja ja ja ja ja false = nein ∧ befugteStelleGreift .herstellen ja nein ja ja ja ja false = nein ∧
+    befugteStelleGreift .weitergeben nein ja ja ja ja ja false = nein ∧ befugteStelleGreift .weitergeben ja nein ja ja ja ja false = nein ∧
     verfahrenEingerichtet nein ja ja ja = nein ∧ verfahrenEingerichtet ja nein ja ja = nein ∧ verfahrenEingerichtet ja ja nein ja = nein := by decide
 
 /-! ## Text und Data Mining (§ 42h) -/

@@ -81,7 +81,7 @@ def bildImSchulbuchGreift (einzelnesErschienenesWerk schulbuch erlaeuterungOderK
   allesErfuellt [einzelnesErschienenesWerk, schulbuch, erlaeuterungOderKunsterziehung, gedeckt]
 
 /-- **Katalog und Schulbuch:** Das Auktionshaus darf im Katalog abbilden, solange es den Katalog höchstens zum Selbstkostenpreis abgibt. -/
-theorem katalog_beispiele :
+theorem urhg_katalog_beispiele :
     sammlungsverzeichnisGreift ja ja ja false = ja ∧ sammlungsverzeichnisGreift ja ja ja true = nein ∧ sammlungsverzeichnisGreift ja nein ja false = nein ∧ sammlungsverzeichnisGreift nein ja ja false = nein ∧
     verkaufskatalogGreift ja ja ja 500 500 false = ja ∧ verkaufskatalogGreift ja ja ja 501 500 false = nein ∧ verkaufskatalogGreift ja ja ja 0 500 false = ja ∧ verkaufskatalogGreift ja ja ja 0 0 true = nein ∧ verkaufskatalogGreift ja nein ja 0 0 false = nein ∧
     bildImSchulbuchGreift ja ja ja ja = ja ∧ bildImSchulbuchGreift ja nein ja ja = nein ∧ bildImSchulbuchGreift ja ja nein ja = nein ∧ bildImSchulbuchGreift ja ja ja nein = nein := by decide

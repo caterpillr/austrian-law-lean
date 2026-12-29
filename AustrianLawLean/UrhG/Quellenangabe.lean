@@ -21,7 +21,7 @@ Ob ein Zitat oder eine andere freie Werknutzung zulässig ist, ist eine Frage. O
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: §§ 42f Abs 1 Z 1 bis 5, 57, 57a UrhG: Quellenangabe, Änderungsverbot, Zitat-Regelbeispiele, Verlegeranteil | `quelle_beispiele`, `regelbeispiele_42f`
+-- Modultabelle: §§ 42f Abs 1 Z 1 bis 5, 57, 57a UrhG: Quellenangabe, Änderungsverbot, Zitat-Regelbeispiele, Verlegeranteil | `urhg_quelle_beispiele`, `regelbeispiele_42f`
 
 namespace AustrianLawLean.UrhG.Quellenangabe
 
@@ -99,7 +99,7 @@ def quelleAnzugeben (g : Grundlage) (unmoeglich beilaeufig : Wertung) : Wertung 
   | .andere => offen
 
 /-- **Quelle:** Beim Zitat immer. In der Tagesberichterstattung nicht, wenn das Werk nur beiläufig vorkommt. Bei anderen Nutzungen nach Gewohnheit. -/
-theorem quelle_beispiele :
+theorem urhg_quelle_beispiele :
     quelleAnzugeben .zitat42f ja ja = ja ∧ quelleAnzugeben .noten51 nein nein = ja ∧ quelleAnzugeben .tagesbericht42c nein nein = ja ∧ quelleAnzugeben .tagesbericht42c nein ja = nein ∧ quelleAnzugeben .tagesbericht42c ja nein = nein ∧
     quelleAnzugeben .digitalerUnterricht42g nein ja = ja ∧ quelleAnzugeben .digitalerUnterricht42g ja nein = nein ∧ quelleAnzugeben .rede43 offen nein = offen ∧ quelleAnzugeben .kunstvortrag42fZ2 ja nein = ja ∧ quelleAnzugeben .stelleAufTonOderBildTraeger42f ja nein = ja ∧ quelleAnzugeben .andere nein nein = offen := by decide
 
@@ -122,7 +122,7 @@ def pflichtangaben (schulbuchTeilMitUrheberNamen zitatStellenNachZ1oderZ3 ausSam
     (if zitatStellenNachZ1oderZ3 then .genaueStelle :: (if ausSammlung then [.sammlung] else []) else [])
 
 /-- **Angaben:** Beim Zitat aus einem Buch in einer Sammlung: Name, Titel, Stelle und Sammlung. Im Schulbuch bei Namensnennung ohne Titel. -/
-theorem pflichtangaben_beispiele :
+theorem urhg_pflichtangaben_beispiele :
     pflichtangaben false true true = [.urheberbezeichnung, .titel, .genaueStelle, .sammlung] ∧ pflichtangaben false false true = [.urheberbezeichnung, .titel] ∧ pflichtangaben true false false = [.urheberbezeichnung] := by decide
 
 /-- § 57 Abs 3 Satz 1: Zusätzlich beim übernommenen Aufsatz: welche Zeitung oder Zeitschrift ist zu nennen? Die benutzte; nennt diese eine andere als Quelle, dann die andere. Der Name des Urhebers kommt dazu.

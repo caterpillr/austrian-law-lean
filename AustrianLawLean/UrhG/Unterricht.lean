@@ -42,30 +42,42 @@ open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.UrhG (allesErfuellt verguetungGeschuldet)
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung
 
-/-- Welche Art von Werk digital genutzt wird (§ 42g Abs 2). -/
-inductive Werkart where
-  /-- Nach Beschaffenheit und Bezeichnung zum Schul- oder Unterrichtsgebrauch bestimmt, etwa ein Schulbuch. -/
-  | schulwerk
-  /-- Werk der Filmkunst, dessen Erstaufführung vor höchstens zwei Jahren war. -/
-  | neuerFilm
-  /-- Bild, Darstellung nach § 2 Z 3, Werk geringen Umfangs oder vergriffenes Werk. -/
-  | vollstaendigNutzbar
-  /-- Jedes andere Werk. -/
-  | sonstiges
+/-- Die Merkmale eines Werkes für die Umfangsgrenzen (§ 42g Abs 2). Mehrere können zugleich vorliegen. -/
+structure Werkart where
+  /-- Satz 1: nach Beschaffenheit und Bezeichnung zum Schul- oder Unterrichtsgebrauch bestimmt, etwa ein Schulbuch. -/
+  istSchulwerk : Bool
+  /-- Satz 1: Werk der Filmkunst, dessen Erstaufführung vor höchstens zwei Jahren war. -/
+  istNeuerFilm : Bool
+  /-- Satz 2: Bild, Darstellung nach § 2 Z 3, Werk geringen Umfangs oder vergriffenes Werk. -/
+  istVollstaendigNutzbar : Bool
   deriving DecidableEq, Repr
 
+/-- Ein Schulbuch ohne Merkmal des Satzes 2. -/
+def Werkart.schulwerk : Werkart := ⟨true, false, false⟩
+
+/-- Ein junger Film ohne Merkmal des Satzes 2. -/
+def Werkart.neuerFilm : Werkart := ⟨false, true, false⟩
+
+/-- Ein Werk allein nach Satz 2. -/
+def Werkart.vollstaendigNutzbar : Werkart := ⟨false, false, true⟩
+
+/-- Jedes andere Werk. -/
+def Werkart.sonstiges : Werkart := ⟨false, false, false⟩
+
 /-- § 42g Abs 2: Hält die Nutzung die Grenzen zum Umfang ein? `prozent`: genutzter Anteil am Werk. `ausnahmsweiseGeringfuegig`: über 10 % noch geringfügig. `bewilligungErlangbar`: eine Bewilligung zu angemessenen Bedingungen ist zu bekommen.
-    Für „sonstige“ Werke stellt Abs 2 keine Grenze auf.
+    Fällt ein Werk unter Satz 1 und Satz 2 zugleich (vergriffenes Schulbuch), sagt der Text nicht, welche Regel vorgeht: Erlauben nicht beide Sätze die Nutzung, ist sie `offen`.
+    Für Werke ohne Merkmal stellt Abs 2 keine Grenze auf.
     * @key 10001848/p42g/abs2/satz1
     * @key 10001848/p42g/abs2/satz2
     * @key 10001848/p42g/abs2/satz3 -/
 def umfangEingehalten (art : Werkart) (prozent : Nat) (ausnahmsweiseGeringfuegig bewilligungErlangbar : Wertung) : Wertung :=
   if 100 < prozent then offen else
-  match art with
-  | .sonstiges => ja
-  | .vollstaendigNutzbar => bewilligungErlangbar.nicht
-  | .schulwerk | .neuerFilm =>
-    und bewilligungErlangbar.nicht (if prozent ≤ 10 then ja else if prozent == 100 then nein else ausnahmsweiseGeringfuegig)
+  let auszug := if prozent ≤ 10 then ja else if prozent == 100 then nein else ausnahmsweiseGeringfuegig
+  let satz1 := art.istSchulwerk || art.istNeuerFilm
+  if !satz1 && !art.istVollstaendigNutzbar then ja else
+  und bewilligungErlangbar.nicht
+    (if satz1 && art.istVollstaendigNutzbar then (if auszug == ja then ja else offen)
+     else if satz1 then auszug else ja)
 
 /-- § 42g Abs 2 Satz 4: Wer die Nutzung ausschließen will, muss Bedingungen ins Internet stellen und rasch auf Anfragen reagieren können. Fehlt eines, ist der Ausschluss nicht wirksam (`nein`); sonst sagt der Satz nur, dass diese Pflichten erfüllt sind (`offen`).
     * @key 10001848/p42g/abs2/satz4 -/
@@ -110,6 +122,12 @@ theorem lernplattform_beispiele :
     digitaleUnterrichtsnutzungGreift ⟨2026, 5, 4⟩ lernplattform = ja ∧ digitaleUnterrichtsnutzungGreift ⟨2022, 1, 1⟩ lernplattform = ja ∧ digitaleUnterrichtsnutzungGreift ⟨2021, 12, 31⟩ lernplattform = offen ∧
     umfangEingehalten .schulwerk 10 nein nein = ja ∧ umfangEingehalten .schulwerk 11 nein nein = nein ∧ umfangEingehalten .schulwerk 11 ja nein = ja ∧ umfangEingehalten .schulwerk 100 ja nein = nein ∧ umfangEingehalten .schulwerk 101 ja nein = offen ∧
     umfangEingehalten .schulwerk 10 nein ja = nein ∧ umfangEingehalten .neuerFilm 5 nein nein = ja ∧ umfangEingehalten .neuerFilm 50 nein nein = nein ∧
+    umfangEingehalten { Werkart.schulwerk with istVollstaendigNutzbar := true } 10 nein nein = ja ∧
+    umfangEingehalten { Werkart.schulwerk with istVollstaendigNutzbar := true } 11 nein nein = offen ∧
+    umfangEingehalten { Werkart.schulwerk with istVollstaendigNutzbar := true } 100 nein nein = offen ∧
+    umfangEingehalten { Werkart.schulwerk with istVollstaendigNutzbar := true } 11 ja nein = ja ∧
+    umfangEingehalten { Werkart.schulwerk with istVollstaendigNutzbar := true } 100 nein ja = nein ∧
+    umfangEingehalten { Werkart.neuerFilm with istVollstaendigNutzbar := true } 100 nein nein = offen ∧
     umfangEingehalten .vollstaendigNutzbar 100 nein nein = ja ∧ umfangEingehalten .vollstaendigNutzbar 100 nein ja = nein ∧ umfangEingehalten .vollstaendigNutzbar 100 nein offen = offen ∧ umfangEingehalten .sonstiges 100 nein ja = ja ∧
     digitaleUnterrichtsnutzungGreift ⟨2026, 5, 4⟩ { lernplattform with nurEigenerKreis := nein } = nein ∧ digitaleUnterrichtsnutzungGreift ⟨2026, 5, 4⟩ { lernplattform with bildungseinrichtung := nein } = nein ∧
     ausschlussErklaert ja ja = offen ∧ ausschlussErklaert ja nein = nein ∧ ausschlussErklaert nein ja = nein ∧ ausschlussErklaert offen ja = offen ∧

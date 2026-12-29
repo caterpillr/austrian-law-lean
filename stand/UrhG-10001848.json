@@ -593,6 +593,32 @@
       "dateien": [
         "AustrianLawLean/UrhG/SchalltraegerUndRundfunk.lean"
       ]
+    },
+    {
+      "kurz": "UrhG",
+      "gesetzesnummer": "10001848",
+      "art": "§",
+      "nummer": "40d",
+      "dokumentnummer": "NOR12036607",
+      "hash": "sha256:484f0dd4c7ac233e9522c513b2c68c3996209ae6ece03a6f80075ad73c64208b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/UrhG/Nutzung.lean"
+      ]
+    },
+    {
+      "kurz": "UrhG",
+      "gesetzesnummer": "10001848",
+      "art": "§",
+      "nummer": "40h",
+      "dokumentnummer": "NOR40041613",
+      "hash": "sha256:89f5ea981173dbe36b6b3f0975480d0c3c84dab272844e1df2e38b4170d75c11",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/UrhG/Nutzung.lean"
+      ]
     }
   ],
   "judikatur": [

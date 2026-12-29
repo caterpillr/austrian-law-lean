@@ -41,7 +41,7 @@ Gelesen als Rechtssätze (RIS Justiz, am 29. Dezember 2026), nicht im Volltext.
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: § 42b UrhG: Speichermedien- und Reprographievergütung, Zahlungspflicht, Entfall, Rückzahlung | `zahlungspflicht_beispiele`, `rueckzahlung_beispiele`
+-- Modultabelle: § 42b UrhG: Speichermedien- und Reprographievergütung, Zahlungspflicht, Entfall, Rückzahlung | `zahlungspflicht_beispiele`, `urhg_rueckzahlung_beispiele`
 
 namespace AustrianLawLean.UrhG.Speichermedienverguetung
 
@@ -74,7 +74,7 @@ def reprographieAnspruch (anlass : Anlass) (kopienZuErwarten geringfuegigerNacht
   allesErfuellt [ofBool (anlass != .privatesGeraet), kopienZuErwarten, geringfuegigerNachteil.nicht]
 
 /-- **Kopiergerät und Festplatte:** Das verkaufte Kopiergerät und das Kopiergerät im Kopierladen lösen die Vergütung aus, das Gerät zu Hause nicht für sich. Bei geringfügigem Nachteil entfällt beides, die Festplatte auch bei glaubhaft ausschließlich anderer Nutzung. -/
-theorem anspruch_beispiele :
+theorem urhg_anspruch_beispiele :
     reprographieAnspruch .geraetVerkauf ja nein = ja ∧ reprographieAnspruch .geraetBetrieb ja nein = ja ∧ reprographieAnspruch .privatesGeraet ja nein = nein ∧ reprographieAnspruch .geraetVerkauf ja ja = nein ∧
     reprographieAnspruch .geraetVerkauf nein nein = nein ∧ speichermedienAnspruch ja ja ja nein false = ja ∧ speichermedienAnspruch ja ja ja nein true = nein ∧ speichermedienAnspruch ja ja ja ja false = nein ∧
     speichermedienAnspruch ja nein ja nein false = nein ∧ speichermedienAnspruch nein ja ja nein false = nein ∧ speichermedienAnspruch ja ja nein nein false = nein ∧ speichermedienAnspruch ja offen ja nein false = offen := by decide
@@ -142,7 +142,7 @@ def abnehmerSchliesstTraegerverguetungAus (a : Abnehmer) (erkennbar : Wertung) :
   | .unternehmenFuerSich | .juristischePerson => erkennbar
 
 /-- **Firmenkunde und Verein:** Ist für den Lieferanten erkennbar, dass ein Unternehmen oder eine juristische Person für sich kauft, entfällt die Trägervergütung; beim Privatkunden und Zwischenhändler nicht deshalb. -/
-theorem abnehmer_beispiele :
+theorem urhg_abnehmer_beispiele :
     abnehmerSchliesstTraegerverguetungAus .privatperson ja = nein ∧ abnehmerSchliesstTraegerverguetungAus .zwischenhaendler ja = nein ∧ abnehmerSchliesstTraegerverguetungAus .unternehmenFuerSich ja = ja ∧
     abnehmerSchliesstTraegerverguetungAus .unternehmenFuerSich nein = nein ∧ abnehmerSchliesstTraegerverguetungAus .juristischePerson ja = ja ∧ abnehmerSchliesstTraegerverguetungAus .juristischePerson offen = offen := by decide
 
@@ -176,7 +176,7 @@ def rueckzahlung (ausfuehrtVorLetztverbraucher letztverbraucher : Bool) (ware : 
     (allesErfuellt [ofBool (letztverbraucher && ware == .speichermedium), preisEnthaeltVerguetung, nichtFuerPrivatkopien])]
 
 /-- **Geld zurück:** Wer eine Speicherkarte nur für eigene Fotos und Firmendaten nützt und die Vergütung bezahlt hat, bekommt sie zurück, wenn er das glaubhaft macht. Für ein Kopiergerät gibt es diese Rückzahlung nicht. Wer ausführt, bekommt sie auch für Geräte. -/
-theorem rueckzahlung_beispiele :
+theorem urhg_rueckzahlung_beispiele :
     rueckzahlung false true .speichermedium ja ja ja ja = ja ∧ rueckzahlung false true .geraet ja ja ja ja = nein ∧ rueckzahlung false true .speichermedium ja ja nein ja = nein ∧ rueckzahlung false true .speichermedium ja nein ja ja = nein ∧
     rueckzahlung false true .speichermedium nein ja ja ja = nein ∧ rueckzahlung false true .speichermedium ja ja ja nein = nein ∧ rueckzahlung false false .speichermedium ja ja ja ja = nein ∧
     rueckzahlung true false .geraet ja nein nein ja = ja ∧ rueckzahlung true false .geraet ja nein nein nein = nein ∧ rueckzahlung true false .geraet nein nein nein ja = nein ∧

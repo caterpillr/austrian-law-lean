@@ -123,7 +123,7 @@ def bewilligungAnspruchKabel (kabelOderMikrowelle nurDeshalbKeinVertrag : Wertun
 def bewilligungGiltAlsErteilt (nurEntgeltStreit unstrittigBezahlt sicherheitGeleistet : Wertung) : Wertung := allesErfuellt [nurEntgeltStreit, unstrittigBezahlt, sicherheitGeleistet]
 
 /-- **Streit über das Entgelt:** Wer den unstrittigen Teil zahlt und den strittigen hinterlegt, darf weitersenden. -/
-theorem bewilligung_beispiele :
+theorem urhg_bewilligung_beispiele :
     bewilligungGiltAlsErteilt ja ja ja = ja ∧ bewilligungGiltAlsErteilt ja ja nein = nein ∧ bewilligungGiltAlsErteilt ja nein ja = nein ∧ bewilligungGiltAlsErteilt nein ja ja = nein ∧
     bewilligungAnspruchKabel ja ja = ja ∧ bewilligungAnspruchKabel nein ja = nein ∧ bewilligungAnspruchKabel ja nein = nein := by decide
 
