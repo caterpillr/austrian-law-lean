@@ -14,7 +14,7 @@
 <!-- einig -->
 <g id="node1" class="node">
 <title>einig</title>
-<g id="a_node1"><a xlink:href="docs/AustrianLawLean/IO/Eroeffnungsantrag.html#AustrianLawLean.IO.Eroeffnungsantrag.antragspflichtig" xlink:title="Stimmen alle Gläubiger einem Nachlass oder Raten ohne Gericht zu?">
+<g id="a_node1"><a xlink:href="docs/AustrianLawLean/IO/Eroeffnungsantrag.html#AustrianLawLean.IO.Eroeffnungsantrag.antragspflicht" xlink:title="Stimmen alle Gläubiger einem Nachlass oder Raten ohne Gericht zu?">
 <path fill="#dbe9f7" stroke="black" d="M529.88,-610C529.88,-610 408.88,-610 408.88,-610 402.88,-610 396.88,-604 396.88,-598 396.88,-598 396.88,-573.5 396.88,-573.5 396.88,-567.5 402.88,-561.5 408.88,-561.5 408.88,-561.5 529.88,-561.5 529.88,-561.5 535.88,-561.5 541.88,-567.5 541.88,-573.5 541.88,-573.5 541.88,-598 541.88,-598 541.88,-604 535.88,-610 529.88,-610"/>
 <text xml:space="preserve" text-anchor="middle" x="469.38" y="-595.55" font-family="Helvetica,sans-Serif" font-size="11.00">Stimmen alle Gläubiger</text>
 <text xml:space="preserve" text-anchor="middle" x="469.38" y="-582.05" font-family="Helvetica,sans-Serif" font-size="11.00">einem Nachlass oder</text>
@@ -42,7 +42,7 @@
 <!-- aussergericht -->
 <g id="node6" class="node">
 <title>aussergericht</title>
-<g id="a_node6"><a xlink:href="docs/AustrianLawLean/IO/Eroeffnungsantrag.html#AustrianLawLean.IO.Eroeffnungsantrag.antragspflichtig" xlink:title="Einigung am besten schriftlich festhalten. Sie bindet nur, wer zustimmt. Schuldenberatung hilft.">
+<g id="a_node6"><a xlink:href="docs/AustrianLawLean/IO/Eroeffnungsantrag.html#AustrianLawLean.IO.Eroeffnungsantrag.antragspflicht" xlink:title="Einigung am besten schriftlich festhalten. Sie bindet nur, wer zustimmt. Schuldenberatung hilft.">
 <path fill="#d0d0d0" stroke="black" d="M624,-508.75C624,-508.75 488.75,-508.75 488.75,-508.75 482.75,-508.75 476.75,-502.75 476.75,-496.75 476.75,-496.75 476.75,-458.75 476.75,-458.75 476.75,-452.75 482.75,-446.75 488.75,-446.75 488.75,-446.75 624,-446.75 624,-446.75 630,-446.75 636,-452.75 636,-458.75 636,-458.75 636,-496.75 636,-496.75 636,-502.75 630,-508.75 624,-508.75"/>
 <path fill="none" stroke="black" d="M628,-512.75C628,-512.75 484.75,-512.75 484.75,-512.75 478.75,-512.75 472.75,-506.75 472.75,-500.75 472.75,-500.75 472.75,-454.75 472.75,-454.75 472.75,-448.75 478.75,-442.75 484.75,-442.75 484.75,-442.75 628,-442.75 628,-442.75 634,-442.75 640,-448.75 640,-454.75 640,-454.75 640,-500.75 640,-500.75 640,-506.75 634,-512.75 628,-512.75"/>
 <text xml:space="preserve" text-anchor="middle" x="556.38" y="-494.3" font-family="Helvetica,sans-Serif" font-size="11.00">Einigung am besten</text>
@@ -123,7 +123,7 @@
 <!-- unternehmen&#45;b -->
 <g id="node8" class="node">
 <title>unternehmen&#45;b</title>
-<g id="a_node8"><a xlink:href="docs/AustrianLawLean/IO/Eroeffnungsantrag.html#AustrianLawLean.IO.Eroeffnungsantrag.antragspflichtig" xlink:title="Offen: Das Landesgericht ist zuständig. Zahlungsplan, Abschöpfung (nicht nach unter 20 Jahren) oder Sanierungsplan. Antrag ohne Zögern, spätestens nach 60 Tagen.">
+<g id="a_node8"><a xlink:href="docs/AustrianLawLean/IO/Eroeffnungsantrag.html#AustrianLawLean.IO.Eroeffnungsantrag.antragspflicht" xlink:title="Offen: Das Landesgericht ist zuständig. Zahlungsplan, Abschöpfung (nicht nach unter 20 Jahren) oder Sanierungsplan. Antrag ohne Zögern, spätestens nach 60 Tagen.">
 <path fill="#d0d0d0" stroke="black" d="M359.88,-279.25C359.88,-279.25 208.88,-279.25 208.88,-279.25 202.88,-279.25 196.88,-273.25 196.88,-267.25 196.88,-267.25 196.88,-175.25 196.88,-175.25 196.88,-169.25 202.88,-163.25 208.88,-163.25 208.88,-163.25 359.88,-163.25 359.88,-163.25 365.88,-163.25 371.88,-169.25 371.88,-175.25 371.88,-175.25 371.88,-267.25 371.88,-267.25 371.88,-273.25 365.88,-279.25 359.88,-279.25"/>
 <path fill="none" stroke="black" d="M363.88,-283.25C363.88,-283.25 204.88,-283.25 204.88,-283.25 198.88,-283.25 192.88,-277.25 192.88,-271.25 192.88,-271.25 192.88,-171.25 192.88,-171.25 192.88,-165.25 198.88,-159.25 204.88,-159.25 204.88,-159.25 363.88,-159.25 363.88,-159.25 369.88,-159.25 375.88,-165.25 375.88,-171.25 375.88,-171.25 375.88,-271.25 375.88,-271.25 375.88,-277.25 369.88,-283.25 363.88,-283.25"/>
 <text xml:space="preserve" text-anchor="middle" x="284.38" y="-264.8" font-family="Helvetica,sans-Serif" font-size="11.00">Offen: Das Landesgericht</text>
