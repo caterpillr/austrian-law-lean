@@ -102,7 +102,7 @@ folgenden Entscheidungen; die übrigen Treffer sind nicht gelesen.
   Sprache stehen bei `verleihung`.
 * `tilgung_hebt_fiktion`: Eine getilgte Verurteilung löst die Fiktion des § 4 Abs 2 nicht aus.
 * `ohne_entgelt_kein_nein`: Fehlen Entgelt und Vorteil, ist die Erwerbsmäßigkeit `offen`, nicht „nein“ (Schweigen ist nicht nein).
-* `fortbildung_grenze`: Die Fortbildung wird am Jahrestag der Vier-Jahres-Frist noch nicht verlangt, einen Tag später schon.
+* `bergfuehrer_fortbildung_grenze`: Die Fortbildung wird am Jahrestag der Vier-Jahres-Frist noch nicht verlangt, einen Tag später schon.
 * `entzug_ab_drei`: Der Entzug nach § 9 Abs 2 lit b tritt beim dritten versäumten Fortbildungstermin ein, nicht schon beim zweiten.
 
 ## Nicht modelliert
@@ -206,14 +206,16 @@ structure Ausnahmefall where
   ausflugsverkehr : Wertung.Wertung
 
 /-- § 2 Abs 1: `befugt` ist die Eingabe ‚eine Befugnis nach diesem Gesetz, die diese Tätigkeit umfasst, besteht‘. Ohne sie
-helfen nur die Ausnahmen des § 2 Abs 2 und 3 und der Ausflugsverkehr des § 2a. -/
-def ausuebung (befugt : Bool) (x : Ausnahmefall) : Ausuebung :=
-  if befugt then .nichtAusgeschlossen
+helfen nur die Ausnahmen des § 2 Abs 2 und 3 und der Ausflugsverkehr des § 2a. `g` ist das Ergebnis von `geltung`: Gilt das
+Gesetz nicht (§ 1), steht § 2 Abs 1 nicht entgegen; ist die Geltung offen, gibt es kein `ausgeschlossen`. -/
+def ausuebung (g : Geltung) (befugt : Bool) (x : Ausnahmefall) : Ausuebung :=
+  if g = .giltNicht then .nichtAusgeschlossen
+  else if befugt then .nichtAusgeschlossen
   else if x.schischulbetrieb then .nichtAusgeschlossen
   else if x.alpinerVerein && x.nurMitglieder && x.ohneUeberschussEntgelt then .nichtAusgeschlossen
   else match x.ausflugsverkehr with
     | .ja => .nichtAusgeschlossen
-    | .nein => .ausgeschlossen
+    | .nein => if g = .gilt then .ausgeschlossen else .offen
     | .offen => .offen
 
 /-! ## § 4: Verleihung der Befugnis -/
@@ -325,7 +327,7 @@ def verleihung (a : Antrag) : Verleihung :=
     !frischBis a.aerztlichesZeugnis a.antragstag
     || !frischBis a.haftpflichtNachweis a.antragstag
     || (a.auslaender && !frischBis a.strafNachweis a.antragstag)
-    || a.pruefungAbgelegt.isNone
+    || (a.pruefungAbgelegt.isNone && !a.euAnerkennung)
     || a.pruefungAbgelegt.any (fun pr => a.antragstag.lt pr)
     || fortbildungFehlt
   let feststehendNein : Bool :=
@@ -341,6 +343,7 @@ def verleihung (a : Antrag) : Verleihung :=
   if a.antragstag.lt fassungAntragAb then .nichtGeregelt
   else if feststehendNein then .ausgeschlossen
   else if nachweisFehlt then .unvollstaendig
+  else if a.pruefungAbgelegt.isNone then .offen
   else if alleJa then .ja
   else .offen
 
@@ -401,7 +404,7 @@ theorem tilgung_hebt_fiktion (v : Verurteilung) (h : v.getilgt = true) : unverla
   simp [unverlaesslich, h]
 
 /-- § 4 Abs 4 Satz 2, Grenze: Die Prüfung vom 15. Juni 2020 verlangt am 15. Juni 2024 noch keine Fortbildung, am 16. Juni schon. -/
-theorem fortbildung_grenze :
+theorem bergfuehrer_fortbildung_grenze :
     fortbildungNoetig ⟨2020, 6, 15⟩ ⟨2024, 6, 15⟩ false = false ∧
     fortbildungNoetig ⟨2020, 6, 15⟩ ⟨2024, 6, 16⟩ false = true := by decide
 
@@ -442,22 +445,30 @@ theorem geltung_fassung_grenze :
 example : geltung ⟨2026, 6, 1⟩ true true false ⟨false, false, true⟩ = .giltNicht := by decide
 
 /-- § 2 Abs 1: Wer befugt ist, steht der Ausübung nicht entgegen (nur notwendige Bedingung, keine Erlaubnis). -/
-example : ausuebung true ⟨false, false, false, false, .nein⟩ = .nichtAusgeschlossen := by decide
+example : ausuebung .gilt true ⟨false, false, false, false, .nein⟩ = .nichtAusgeschlossen := by decide
 
 /-- § 2 Abs 1: Ohne Befugnis, ohne Ausnahme und ohne Ausflugsverkehr darf nicht ausgeübt werden. -/
 theorem ausuebung_ohne_befugnis (x : Ausnahmefall) (hs : x.schischulbetrieb = false)
     (hv : (x.alpinerVerein && x.nurMitglieder && x.ohneUeberschussEntgelt) = false) (ha : x.ausflugsverkehr = .nein) :
-    ausuebung false x = .ausgeschlossen := by
+    ausuebung .gilt false x = .ausgeschlossen := by
   simp [ausuebung, hs, hv, ha]
 
 /-- § 2 Abs 3, Grenze: nur ein alpiner Verein, der beide Bedingungen erfüllt, ist ausgenommen. -/
-example : ausuebung false ⟨false, true, true, false, .nein⟩ = .ausgeschlossen ∧
-    ausuebung false ⟨false, false, true, true, .nein⟩ = .ausgeschlossen ∧
-    ausuebung false ⟨false, true, true, true, .nein⟩ = .nichtAusgeschlossen := by decide
+example : ausuebung .gilt false ⟨false, true, true, false, .nein⟩ = .ausgeschlossen ∧
+    ausuebung .gilt false ⟨false, false, true, true, .nein⟩ = .ausgeschlossen ∧
+    ausuebung .gilt false ⟨false, true, true, true, .nein⟩ = .nichtAusgeschlossen := by decide
 
 /-- § 2a: Ausflugsverkehr steht ohne Befugnis nicht entgegen; ist er ungeklärt, bleibt es offen. -/
-example : ausuebung false ⟨false, false, false, false, .ja⟩ = .nichtAusgeschlossen ∧
-    ausuebung false ⟨false, false, false, false, .offen⟩ = .offen := by decide
+example : ausuebung .gilt false ⟨false, false, false, false, .ja⟩ = .nichtAusgeschlossen ∧
+    ausuebung .gilt false ⟨false, false, false, false, .offen⟩ = .offen := by decide
+
+/-- § 1: Gilt das Gesetz nicht, steht § 2 nicht entgegen; ist die Geltung offen, gibt es kein `ausgeschlossen`. -/
+example : ausuebung .giltNicht false ⟨false, false, false, false, .nein⟩ = .nichtAusgeschlossen ∧
+    ausuebung .offen false ⟨false, false, false, false, .nein⟩ = .offen := by decide
+
+/-- § 4 Abs 4 Satz 3: Mit EU-Anerkennung ohne Prüfungszeugnis ist offen, nicht unvollständig. -/
+example : verleihung { musterAntrag with pruefungAbgelegt := none, euAnerkennung := true } = .offen ∧
+    verleihung { musterAntrag with pruefungAbgelegt := none } = .unvollstaendig := by decide
 
 /-- § 4 Abs 4: Eine Prüfung, die erst nach dem Antragstag abgelegt wird, zählt nicht. -/
 example : verleihung { musterAntrag with pruefungAbgelegt := some ⟨2030, 1, 1⟩ } = .unvollstaendig := by decide
@@ -471,7 +482,7 @@ example : verzichtWirksam ⟨2026, 3, 1⟩ none = ⟨2026, 3, 1⟩ ∧
 theorem entzug_ab_drei : entzugGeboten false 2 false = false ∧ entzugGeboten false 3 false = true := by decide
 
 /-- Schischulbetrieb steht nicht entgegen; ein Ausschluss verlangt den Entzug. -/
-example : ausuebung false ⟨true, false, false, false, .nein⟩ = .nichtAusgeschlossen ∧ entzugGeboten false 0 true = true := by decide
+example : ausuebung .gilt false ⟨true, false, false, false, .nein⟩ = .nichtAusgeschlossen ∧ entzugGeboten false 0 true = true := by decide
 
 /-- Fortbildungsbestätigung von 2000 genügt nicht; die Teilnahme muss innerhalb der letzten vier Jahre liegen. -/
 example : verleihung { musterAntrag with pruefungAbgelegt := some ⟨2020, 6, 15⟩, fortbildung := some ⟨2000, 1, 1⟩ } = .unvollstaendig := by
@@ -494,7 +505,7 @@ example : verleihung { musterAntrag with auslaender := true, strafNachweis := no
 example : verleihung { musterAntrag with fremdsprachig := true, deutsch := .nein } = .ausgeschlossen := by decide
 
 /-- § 2 Abs 3: Ohne Mitgliedschaftsbeschränkung ist der Verein nicht ausgenommen. -/
-example : ausuebung false ⟨false, true, false, true, .nein⟩ = .ausgeschlossen := by decide
+example : ausuebung .gilt false ⟨false, true, false, true, .nein⟩ = .ausgeschlossen := by decide
 
 /-- § 9 Abs 2 lit a: ein nachträglich weggefallenes Erfordernis verlangt den Entzug. -/
 example : entzugGeboten true 0 false = true := by decide

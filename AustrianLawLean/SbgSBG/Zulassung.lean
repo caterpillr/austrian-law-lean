@@ -61,7 +61,7 @@ und ist ab dort gerechnet.
 * § 19 (gleichwertige Ausbildungen nach den Vorschriften anderer Länder).
 * § 20 (Anerkennung ausländischer Ausbildungen): nur ein Verweis auf das BQ-AnerG; Verfahren nicht modelliert.
 * § 21 (Ausbildungseinrichtungen und Leitungsjahre), § 23 Abs 4 (Nachweis durch ärztliches Zeugnis, Unionsbürger),
-  § 23 Abs 6 (im Ausland zulässige Bezeichnungen), § 24 Abs 1 (Nachweisverlangen; die Untersagung nach Abs 2 ist Eingabe), § 25 (Dienstgeberpflichten).
+  § 23 Abs 6 (welche Bezeichnungen im Ausland zulässig sind: nur als Eingabe `auslandBefugt`, Ergebnis `offen`), § 24 Abs 1 (Nachweisverlangen; die Untersagung nach Abs 2 ist Eingabe), § 25 (Dienstgeberpflichten).
 * § 26 Abs 1 (Vorrang gerichtlicher Strafbarkeit) und § 26 Abs 2 (Versuch ist strafbar).
 * § 27 (Verweisungen auf GuKG und GuK-BAV in den jeweiligen Fassungen).
 * Anlage 1 (im RIS-Text leer, nichts zu rechnen).
@@ -176,7 +176,7 @@ auch unter 18 (§ 30 Abs 7 wiederholt das Mindestalter nicht, § 30 Abs 2 bis 5 
 Vertrauenswürdigkeit oder Qualifikation `nein`, eine offene Prognose `offen`, alles Übrige `ja`. Für die anderen Stufen zählt die
 Heimhilfe-Altausbildung nicht. Vor dem
 `geltungsbeginn` `offen`. -/
-def darfFuehren (s : Stufe) (geburt stichtag : Datum) (qualifikation altausbildung gesundheit untersagt : Bool)
+def darfFuehrenAbs1 (s : Stufe) (geburt stichtag : Datum) (qualifikation altausbildung gesundheit untersagt : Bool)
     (a : Strafakte) (prognose : Wertung) : Wertung :=
   if !Datum.le geltungsbeginn stichtag then .offen
   else if untersagt then .nein
@@ -188,12 +188,26 @@ def darfFuehren (s : Stufe) (geburt stichtag : Datum) (qualifikation altausbildu
     | .offen => .offen
     | .nein => .ja
 
+/-- Wie `darfFuehrenAbs1`, mit § 23 Abs 6: `auslandBefugt` heißt, die Person darf den Beruf außerhalb Österreichs ausüben. Sie darf
+    dort zulässige Bezeichnungen führen; ob die hier gefragte darunter fällt, ist nicht geprüft, deshalb wird aus `nein` dann `offen`
+    (nicht bei einer Untersagung). -/
+def darfFuehren (s : Stufe) (geburt stichtag : Datum) (qualifikation altausbildung gesundheit untersagt auslandBefugt : Bool)
+    (a : Strafakte) (prognose : Wertung) : Wertung :=
+  let r := darfFuehrenAbs1 s geburt stichtag qualifikation altausbildung gesundheit untersagt a prognose
+  if auslandBefugt && !untersagt && r = .nein then .offen else r
+
 /-- Ein `ja` setzt Qualifikationsnachweis, gesundheitliche Eignung und das Fehlen einer Untersagung voraus. -/
-theorem darfFuehren_ja_nur (s : Stufe) (geburt stichtag : Datum) (qualifikation altausbildung gesundheit untersagt : Bool)
+theorem darfFuehren_ja_nur (s : Stufe) (geburt stichtag : Datum) (qualifikation altausbildung gesundheit untersagt aus : Bool)
     (a : Strafakte) (prognose : Wertung)
-    (h : darfFuehren s geburt stichtag qualifikation altausbildung gesundheit untersagt a prognose = .ja) :
+    (h0 : darfFuehren s geburt stichtag qualifikation altausbildung gesundheit untersagt aus a prognose = .ja) :
     qualifikation = true ∧ gesundheit = true ∧ untersagt = false := by
-  unfold darfFuehren at h
+  have h : darfFuehrenAbs1 s geburt stichtag qualifikation altausbildung gesundheit untersagt a prognose = .ja := by
+    unfold darfFuehren at h0
+    dsimp only at h0
+    split at h0
+    · cases h0
+    · exact h0
+  unfold darfFuehrenAbs1 at h
   split at h
   · cases h
   split at h
@@ -216,7 +230,7 @@ def fortbildungPflicht (s : Stufe) (stichtag : Datum) : Option Nat :=
   if Datum.le inkrafttreten stichtag then some (fortbildungStunden s) else none
 
 /-- Ausgewiesen (Vergleich der Tabellenwerte). -/
-theorem fortbildung_halb : 2 * fortbildungStunden .heimhelfer = fortbildungStunden .fach := by decide
+theorem sbg_fortbildung_halb : 2 * fortbildungStunden .heimhelfer = fortbildungStunden .fach := by decide
 
 /-- Die Tat nach § 26 Abs 1: Berufsbezeichnung ohne Berechtigung (Z 1) oder Ausbildung ohne Berechtigung (Z 2). -/
 inductive Tat where
@@ -258,28 +272,35 @@ example : nichtVertrauenswuerdig ⟨true, true, false⟩ .ja = .ja := by decide
 example : nichtVertrauenswuerdig ⟨true, true, false⟩ .offen = .offen := by decide
 
 /-- Alle Bedingungen erfüllt: `ja`. -/
-example : darfFuehren .diplom ⟨2008, 3, 1⟩ ⟨2026, 3, 1⟩ true false true false ⟨false, false, true⟩ .offen = .ja := by decide
+example : darfFuehren .diplom ⟨2008, 3, 1⟩ ⟨2026, 3, 1⟩ true false true false false ⟨false, false, true⟩ .offen = .ja := by decide
 
 /-- Verurteilung nicht getilgt, Prognose offen: `offen`. -/
-example : darfFuehren .diplom ⟨2008, 3, 1⟩ ⟨2026, 3, 1⟩ true false true false ⟨true, true, false⟩ .offen = .offen := by decide
+example : darfFuehren .diplom ⟨2008, 3, 1⟩ ⟨2026, 3, 1⟩ true false true false false ⟨true, true, false⟩ .offen = .offen := by decide
 
 /-- Ohne Qualifikationsnachweis: `nein`; mit Altausbildung nach § 30: `offen`. -/
-example : darfFuehren .heimhelfer ⟨2000, 3, 1⟩ ⟨2026, 3, 1⟩ false false true false ⟨false, false, true⟩ .offen = .nein := by decide
-example : darfFuehren .heimhelfer ⟨1970, 3, 1⟩ ⟨2026, 3, 1⟩ false true true false ⟨false, false, true⟩ .offen = .offen := by decide
+example : darfFuehren .heimhelfer ⟨2000, 3, 1⟩ ⟨2026, 3, 1⟩ false false true false false ⟨false, false, true⟩ .offen = .nein := by decide
+example : darfFuehren .heimhelfer ⟨1970, 3, 1⟩ ⟨2026, 3, 1⟩ false true true false false ⟨false, false, true⟩ .offen = .offen := by decide
 
 /-- Unter 18 mit Altausbildung: bei der Heimhilfe `offen` (§ 30 Abs 7 nennt kein Alter), bei der Fach-Sozialbetreuung `nein`. -/
-example : darfFuehren .heimhelfer ⟨2008, 9, 1⟩ ⟨2026, 3, 1⟩ false true true false ⟨false, false, true⟩ .offen = .offen := by decide
-example : darfFuehren .heimhelfer ⟨2008, 9, 1⟩ ⟨2026, 3, 1⟩ true false true false ⟨false, false, true⟩ .offen = .nein := by decide
-example : darfFuehren .fach ⟨2008, 9, 1⟩ ⟨2026, 3, 1⟩ true true true false ⟨false, false, true⟩ .offen = .nein := by decide
+example : darfFuehren .heimhelfer ⟨2008, 9, 1⟩ ⟨2026, 3, 1⟩ false true true false false ⟨false, false, true⟩ .offen = .offen := by decide
+example : darfFuehren .heimhelfer ⟨2008, 9, 1⟩ ⟨2026, 3, 1⟩ true false true false false ⟨false, false, true⟩ .offen = .nein := by decide
+example : darfFuehren .fach ⟨2008, 9, 1⟩ ⟨2026, 3, 1⟩ true true true false false ⟨false, false, true⟩ .offen = .nein := by decide
 
 /-- Untersagung nach § 24 Abs 2 oder fehlende Eignung: `nein`. -/
-example : darfFuehren .fach ⟨2000, 3, 1⟩ ⟨2026, 3, 1⟩ true false true true ⟨false, false, true⟩ .offen = .nein := by decide
-example : darfFuehren .fach ⟨2000, 3, 1⟩ ⟨2026, 3, 1⟩ true false false false ⟨false, false, true⟩ .offen = .nein := by decide
+example : darfFuehren .fach ⟨2000, 3, 1⟩ ⟨2026, 3, 1⟩ true false true true false ⟨false, false, true⟩ .offen = .nein := by decide
+example : darfFuehren .fach ⟨2000, 3, 1⟩ ⟨2026, 3, 1⟩ true false false false false ⟨false, false, true⟩ .offen = .nein := by decide
 
 /-- Verurteilung nicht getilgt und Prognose ja: nein. -/
-example : darfFuehren .fach ⟨2008, 3, 1⟩ ⟨2026, 3, 1⟩ true false true false ⟨true, true, false⟩ .ja = .nein := by decide
+example : darfFuehren .fach ⟨2008, 3, 1⟩ ⟨2026, 3, 1⟩ true false true false false ⟨true, true, false⟩ .ja = .nein := by decide
 
 /-- Die Fortbildung der Diplom-Sozialbetreuerin ab 2009: 32 Stunden. -/
 example : fortbildungPflicht .diplom ⟨2026, 3, 1⟩ = some 32 := by decide
+
+/-- § 23 Abs 6: Wer im Ausland befugt ist, bekommt ohne österreichischen Nachweis kein sicheres `nein`. -/
+example : darfFuehren .fach ⟨2000, 3, 1⟩ ⟨2026, 3, 1⟩ false false true false true ⟨false, false, true⟩ .offen = .offen := by decide
+
+/-- Am Tag des Geltungsbeginns, dem 22. Juli 2025, wird schon gerechnet; am Tag davor nicht. -/
+example : darfFuehren .fach ⟨2000, 3, 1⟩ geltungsbeginn true false true false false ⟨false, false, true⟩ .offen = .ja ∧
+    darfFuehren .fach ⟨2000, 3, 1⟩ ⟨2025, 7, 21⟩ true false true false false ⟨false, false, true⟩ .offen = .offen := by decide
 
 end AustrianLawLean.SbgSBG

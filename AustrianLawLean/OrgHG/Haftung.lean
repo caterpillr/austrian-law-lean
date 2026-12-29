@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.HemmungFruehjahr2020
 import AustrianLawLean.Grundlagen.Wertung
 
 /-!
@@ -36,8 +37,12 @@ Zitate (Wortlaut des RIS):
 ## Lesarten (nicht im Wortlaut entschieden)
 
 * **Zählweise.** „Nach Ablauf des Tages“ und „binnen drei Monaten“ werden als Jahrestag bzw. Monatstag gezählt: Die
-  Frist endet mit dem Jahrestag (Monatstag) selbst; verjährt ist erst der Tag danach. Eine Verschiebung des Endes auf
-  einen Werktag ist nicht entschieden (siehe „Nicht modelliert“).
+  Frist endet mit dem Jahrestag (Monatstag) selbst; verjährt ist erst der Tag danach. Bei der Verjährung ist eine Verschiebung des
+  Endes auf einen Werktag nicht gerechnet.
+* **Die drei Monate (§ 7 Satz 3 und 4).** Ihr frühestes Ende ist der Monatstag, an freien Tagen nach Art 5 EuFrÜb auf den nächsten
+  Werktag verschoben (`Regel.zivilrecht`). Ihr spätestes Ende zählt zusätzlich die Tage vom 22. März bis 30. April 2020 nicht mit
+  (§ 2 1. COVID-19-JuBG). Ob diese Hemmung auch die Erklärungsfrist des Organs erfasst, ist nicht entschieden; deshalb ist dazwischen
+  offen, danach darf geklagt werden.
 * **Zwei Wochen (§ 6 Abs 1).** Gerechnet ab dem Tag der Zustellung: Der 14. Tag danach ist der letzte Tag.
 * **Notwendige Bedingung.** § 6 Abs 1 sagt „nur zulässig, wenn …“: Die Nichtwiderspruch-Bedingung ist notwendig,
   nicht hinreichend. Ist sie erfüllt, bleibt das Ergebnis „offen“. Andere Voraussetzungen einer Aufrechnung (etwa
@@ -55,8 +60,8 @@ Zitate (Wortlaut des RIS):
 * **Der Widerspruch nach den zwei Wochen hat keine Wirkung auf die Zulässigkeit der Aufrechnung.** Das Modell sagt dann
   „offen“, nicht „ja“, weil die übrigen Voraussetzungen nicht geprüft sind.
 * **Ohne Erklärung binnen drei Monaten kann nach deren Ablauf geklagt werden, bei einer Verweigerung innerhalb der Frist
-  schon ab dieser (§ 7 Satz 3).** Das Modell sagt für den Fall ohne Erklärung nach dem Ablauf stets „offen“ und bejaht das
-  Klagerecht dort nie: Die Verschiebung eines Fristendes am freien Tag rechnet es nicht.
+  schon ab dieser (§ 7 Satz 3).** Das gilt ebenso, wenn das Organ nur der Aufrechnung widerspricht (Satz 4: „frühestens nach Ablauf
+  von drei Monaten“). Verfahrensvoraussetzungen wie der Rechtsweg stehen nicht darin.
 
 ## Rechtsprechung
 
@@ -97,8 +102,8 @@ und „OrgHG §7“ je vier Rechtssätze, „OrgHG §6“ keiner.
 
 * **Die Verjährung ist nie „ja“.** Nach dem Jahrestag bleibt die Antwort „offen“, bis Verschiebung und Hemmung geklärt
   sind; das Modell sagt nicht, dass der Anspruch verjährt ist.
-* **Rechtskraft noch nicht eingetreten** (dann kein Lauf nach Satz 1; die Eingabe `rechtskraft` steht dafür, ohne
-  Sonderfall), **Geldleistungen aus der Organstellung** und **Schriftform** der Aufrechnung (§ 6 Abs 1) sind nicht modelliert.
+* **Entscheidung noch nicht rechtskräftig** (dann endet die Dreijahresfrist nach Satz 1 nicht; die Eingabe `rechtskraft` kennt
+  nur ‚keine Entscheidung‘ oder den Tag der Rechtskraft), **Geldleistungen aus der Organstellung** und **Schriftform** der Aufrechnung (§ 6 Abs 1) sind nicht modelliert.
 * **Schriftlichkeit der Aufforderung** (§ 7 Satz 1): Die Eingabe `aufforderung` ist der Tag der Zustellung einer
   schriftlichen Aufforderung; ob sie schriftlich war, wird nicht geprüft.
 * **Anerkennung des Anspruchs** durch das Organ (kein Klagerecht nach § 7) ist kein eigener Fall des Modells.
@@ -106,11 +111,10 @@ und „OrgHG §7“ je vier Rechtssätze, „OrgHG §6“ keiner.
   Tatbestandsfragen, keine Frist.
 * **§ 3 (Billigkeit, Mäßigung oder Erlass)**: eine Wertung des Gerichts. Im Modell nicht entschieden.
 * **§ 4 (Kollegialorgan)**: Haftung der Stimmführer, eine Zurechnungsfrage.
-* **§ 5 und das Ende am Feiertag oder Samstag**: der Wortlaut verschiebt das Ende nicht ausdrücklich; ob das
-  allgemeine Verfahrensrecht (§ 33 AVG bzw. § 903 ABGB) ein Ende auf den nächsten Werktag verschiebt, ist nicht
-  entschieden. Wegen dieser Frage liefert das Modell nach dem Jahrestag „offen“.
-* **COVID-19-Unterbrechung 2020** (22. März bis 30. April 2020): nicht gerechnet. Sie kann eine Frist nur verlängern; die
-  Funktionen sagen vor dem rechnerischen Ende „nein“ und danach „offen“, keines davon wird durch eine Verlängerung falsch.
+* **§ 5 und das Ende am Feiertag oder Samstag**: der Wortlaut verschiebt das Ende nicht ausdrücklich; die Verjährungsfunktion
+  rechnet keine Verschiebung und liefert deshalb nach dem Jahrestag „offen“.
+* **Hemmung 2020 in der Verjährung** (§ 2 1. COVID-19-JuBG, 22. März bis 30. April 2020: nicht in die Frist eingerechnet): in § 5 nicht
+  gerechnet. Sie kann eine Frist nur verlängern; die Funktion sagt vor dem rechnerischen Ende „nein“ und danach „offen“.
 * **Hemmung und Unterbrechung** (§ 1497 ABGB und Ähnliches) über den Wortlaut der §§ 5 bis 7 hinaus.
 * **§ 6 Abs 2**: nur der Verweis auf die Rechtskraft wird als Ausnahme gelesen; die Aufrechnung selbst ist nicht
   modelliert.
@@ -127,6 +131,7 @@ set_option autoImplicit false
 namespace AustrianLawLean.OrgHG.Haftung
 
 open AustrianLawLean.Grundlagen (Datum)
+open AustrianLawLean.Grundlagen.Fristende (Regel Fristkalender Ende argKalender)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
 /-- Beginn der geltenden Fassung des § 5 (§ 13 Abs 2 Z 1). Für frühere Schäden ist die Fassung nicht geprüft. -/
@@ -136,17 +141,18 @@ def fassungStichtag : Datum := ⟨2013, 3, 1⟩
 def zehnJahresFall (unbekannt strafbar : Bool) : Bool := unbekannt || strafbar
 
 /-- Ende der Dreijahresfrist nach § 5 Satz 1. Lesart: der Jahrestag des Tages der Kenntnis; nicht früher als der Jahrestag
-    der Rechtskraft (ein Jahr). -/
-def kurzesEnde (kenntnis rechtskraft : Datum) : Datum :=
+    der Rechtskraft (ein Jahr). `rechtskraft = none`: Es gibt keine rechtsverletzende Entscheidung oder Verfügung. -/
+def kurzesEnde (kenntnis : Datum) (rechtskraft : Option Datum) : Datum :=
   let a := kenntnis.plusJahre 3
-  let b := rechtskraft.plusJahre 1
-  if a.lt b then b else a
+  match rechtskraft with
+  | none => a
+  | some r => if a.lt (r.plusJahre 1) then r.plusJahre 1 else a
 
 /-- Ende der Zehnjahresfrist nach § 5 Satz 2. -/
 def langesEnde (entstehung : Datum) : Datum := entstehung.plusJahre 10
 
 /-- Das maßgebliche Ende nach § 5. -/
-def verjaehrungsEnde (unbekannt strafbar : Bool) (kenntnis rechtskraft entstehung : Datum) : Datum :=
+def verjaehrungsEnde (unbekannt strafbar : Bool) (kenntnis : Datum) (rechtskraft : Option Datum) (entstehung : Datum) : Datum :=
   if zehnJahresFall unbekannt strafbar then langesEnde entstehung else kurzesEnde kenntnis rechtskraft
 
 /-- Verjährung nach § 5. Bis zum Jahrestag des Endes „nein“ (nicht verjährt; dieser Schluss hängt nicht von einer
@@ -154,7 +160,7 @@ def verjaehrungsEnde (unbekannt strafbar : Bool) (kenntnis rechtskraft entstehun
     geklärt ist. Ebenso „offen“ nach den zehn Jahren ab Entstehung, auch wenn die Dreijahresfrist wegen später Kenntnis
     noch liefe: Ob Satz 2 sie dann abschneidet, sagt der Wortlaut nicht (Lesart). Für Schäden vor dem
     `fassungStichtag` „offen“. -/
-def verjaehrungsWertung (unbekannt strafbar : Bool) (kenntnis rechtskraft entstehung t : Datum) : Wertung :=
+def verjaehrungsWertung (unbekannt strafbar : Bool) (kenntnis : Datum) (rechtskraft : Option Datum) (entstehung t : Datum) : Wertung :=
   if entstehung.lt fassungStichtag then .offen
   else if (verjaehrungsEnde unbekannt strafbar kenntnis rechtskraft entstehung).lt t then .offen
   else if (langesEnde entstehung).lt t then .offen
@@ -190,43 +196,56 @@ inductive Antwort where
   /-- Nur Widerspruch gegen die Aufrechnung am `am`. -/
   | nurWiderspruchAufrechnung (am : Datum)
 
-/-- Die Klage nach § 7 (Lesart: Befugnis nach Satz 3 oder 4). Eine Verweigerung innerhalb der Frist gibt die Klage ab
-    dem Tag der Verweigerung („ja“). Nach dem Ablauf der Dreimonatsfrist ist die Antwort „offen“, weil ein verschobenes
-    Ende nicht geklärt ist; vorher „nein“. Verfahrensvoraussetzungen (Rechtsweg) stehen nicht darin. -/
-def klageWertung (aufforderung t : Datum) : Antwort → Wertung
-  | .keineErklaerung => if (aufforderung.plusMonate 3).lt t then .offen else .nein
+/-- Die drei Monate ab der Zustellung der Aufforderung (§ 7 Satz 3, 4): frühestes und spätestes mögliches Ende (Kopf, Lesarten). -/
+def dreiMonate (kal : Fristkalender) (aufforderung : Datum) : Ende :=
+  Ende.aus (Regel.zivilrecht.ende kal (aufforderung.plusMonate 3).toTag).frueh
+    (AustrianLawLean.Grundlagen.HemmungFruehjahr2020.endeMonate .zivilrecht kal aufforderung (·.plusMonate 3)).spaet
+
+/-- Ist am Tag `t` die Dreimonatsfrist abgelaufen? Nach dem spätesten Ende `ja`, bis zum frühesten `nein`, dazwischen `offen`. -/
+def abgelaufen (e : Ende) (t : Datum) : Wertung :=
+  if e.spaet < t.toTag then .ja else if t.toTag ≤ e.frueh then .nein else .offen
+
+/-- Die Klage nach § 7 Satz 3 und 4. Eine Verweigerung innerhalb der Frist gibt die Klage ab dem Tag der Verweigerung. Ohne
+    Erklärung oder bei bloßem Widerspruch gegen die Aufrechnung darf nach Ablauf der drei Monate geklagt werden; zwischen
+    frühestem und spätestem Ende ist offen. Verfahrensvoraussetzungen (Rechtsweg) stehen nicht darin. -/
+def klageWertung (kal : Fristkalender) (aufforderung t : Datum) : Antwort → Wertung
+  | .keineErklaerung => abgelaufen (dreiMonate kal aufforderung) t
   | .verweigert am =>
       if am.lt aufforderung then .offen
-      else if (aufforderung.plusMonate 3).lt am then
-        (if (aufforderung.plusMonate 3).lt t then .offen else .nein)
-      else if t.lt am then .nein else .ja
-  | .nurWiderspruchAufrechnung _ => if (aufforderung.plusMonate 3).lt t then .offen else .nein
+      else if am.toTag ≤ (dreiMonate kal aufforderung).frueh then (if t.lt am then .nein else .ja)
+      else if t.lt am then (if abgelaufen (dreiMonate kal aufforderung) t = .nein then .nein else .offen)
+      else abgelaufen (dreiMonate kal aufforderung) t
+  | .nurWiderspruchAufrechnung _ => abgelaufen (dreiMonate kal aufforderung) t
 
 end AustrianLawLean.OrgHG.Haftung
 
 namespace AustrianLawLean.OrgHG.Haftung
 
 open AustrianLawLean.Grundlagen (Datum)
+open AustrianLawLean.Grundlagen.Fristende (argKalender)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
 /-! ## Beispiele und Sätze -/
 
 /-- Kenntnis am 10. Jänner 2020, Entstehung und Rechtskraft am 1. Juni 2019: das Ende ist der 10. Jänner 2023. -/
-example : kurzesEnde ⟨2020, 1, 10⟩ ⟨2019, 6, 1⟩ = ⟨2023, 1, 10⟩ := by decide
+example : kurzesEnde ⟨2020, 1, 10⟩ (some ⟨2019, 6, 1⟩) = ⟨2023, 1, 10⟩ := by decide
 
 /-- Ist die Rechtskraft spät, liegt das Ende später (Mindestfrist ein Jahr nach der Rechtskraft). -/
-example : kurzesEnde ⟨2020, 1, 10⟩ ⟨2023, 6, 1⟩ = ⟨2024, 6, 1⟩ := by decide
+example : kurzesEnde ⟨2020, 1, 10⟩ (some ⟨2023, 6, 1⟩) = ⟨2024, 6, 1⟩ := by decide
+
+/-- Ohne Entscheidung gibt es keine Mindestfrist. -/
+example : kurzesEnde ⟨2020, 1, 10⟩ none = ⟨2023, 1, 10⟩ := by decide
 
 /-- Am Jahrestag des Endes ist der Anspruch nicht verjährt, am Tag danach „offen“. -/
 theorem verjaehrung_grenze_organhaftung :
-    verjaehrungsWertung false false ⟨2020, 1, 10⟩ ⟨2019, 6, 1⟩ ⟨2019, 6, 1⟩ ⟨2023, 1, 10⟩ = .nein ∧
-    verjaehrungsWertung false false ⟨2020, 1, 10⟩ ⟨2019, 6, 1⟩ ⟨2019, 6, 1⟩ ⟨2023, 1, 11⟩ = .offen := by
+    verjaehrungsWertung false false ⟨2020, 1, 10⟩ (some ⟨2019, 6, 1⟩) ⟨2019, 6, 1⟩ ⟨2023, 1, 10⟩ = .nein ∧
+    verjaehrungsWertung false false ⟨2020, 1, 10⟩ (some ⟨2019, 6, 1⟩) ⟨2019, 6, 1⟩ ⟨2023, 1, 11⟩ = .offen := by
   decide
 
 /-- Späte Kenntnis: Nach den zehn Jahren ab Entstehung sagt das Modell nicht mehr „nicht verjährt“. -/
 theorem spaete_kenntnis_nach_zehn_jahren :
-    verjaehrungsWertung false false ⟨2030, 1, 1⟩ ⟨2015, 1, 1⟩ ⟨2015, 1, 1⟩ ⟨2025, 1, 1⟩ = .nein ∧
-    verjaehrungsWertung false false ⟨2030, 1, 1⟩ ⟨2015, 1, 1⟩ ⟨2015, 1, 1⟩ ⟨2025, 1, 2⟩ = .offen := by
+    verjaehrungsWertung false false ⟨2030, 1, 1⟩ (some ⟨2015, 1, 1⟩) ⟨2015, 1, 1⟩ ⟨2025, 1, 1⟩ = .nein ∧
+    verjaehrungsWertung false false ⟨2030, 1, 1⟩ (some ⟨2015, 1, 1⟩) ⟨2015, 1, 1⟩ ⟨2025, 1, 2⟩ = .offen := by
   decide
 
 /-- Die Belehrung ändert das Ergebnis der Aufrechnung nicht (keine genannte Rechtsfolge). -/
@@ -235,21 +254,21 @@ theorem belehrung_unerheblich (z : Datum) (w : Option Datum) :
   cases w <;> rfl
 
 /-- Der Tag des bloßen Widerspruchs ändert die Antwort zur Klage nicht (§ 7 Satz 4). -/
-theorem widerspruchstag_unerheblich (a t x y : Datum) :
-    klageWertung a t (.nurWiderspruchAufrechnung x) = klageWertung a t (.nurWiderspruchAufrechnung y) := rfl
+theorem widerspruchstag_unerheblich (k : AustrianLawLean.Grundlagen.Fristende.Fristkalender) (a t x y : Datum) :
+    klageWertung k a t (.nurWiderspruchAufrechnung x) = klageWertung k a t (.nurWiderspruchAufrechnung y) := rfl
 
 /-- Bei unbekanntem Schaden gilt die Zehnjahresfrist ab Entstehung, nicht die Dreijahresfrist ab Kenntnis. -/
 theorem zehn_jahre_statt_drei :
-    verjaehrungsEnde true false ⟨2020, 1, 10⟩ ⟨2019, 6, 1⟩ ⟨2015, 3, 2⟩ = ⟨2025, 3, 2⟩ := by
+    verjaehrungsEnde true false ⟨2020, 1, 10⟩ none ⟨2015, 3, 2⟩ = ⟨2025, 3, 2⟩ := by
   decide
 
 /-- Die Zehnjahresfrist gilt auch bei einer vorsätzlichen Straftat, die bekannt geworden ist. -/
 theorem zehn_jahre_bei_straftat :
-    verjaehrungsEnde false true ⟨2020, 1, 10⟩ ⟨2019, 6, 1⟩ ⟨2015, 3, 2⟩ = ⟨2025, 3, 2⟩ := by
+    verjaehrungsEnde false true ⟨2020, 1, 10⟩ none ⟨2015, 3, 2⟩ = ⟨2025, 3, 2⟩ := by
   decide
 
 /-- Schaden vor dem Stichtag der Fassung: „offen“. -/
-example : verjaehrungsWertung false false ⟨2020, 1, 10⟩ ⟨2019, 6, 1⟩ ⟨2012, 12, 31⟩ ⟨2013, 1, 1⟩ = .offen := by
+example : verjaehrungsWertung false false ⟨2020, 1, 10⟩ (some ⟨2019, 6, 1⟩) ⟨2012, 12, 31⟩ ⟨2013, 1, 1⟩ = .offen := by
   decide
 
 /-- Eine Aufrechnung mit Belehrung: ein Widerspruch am 14. Tag nach der Zustellung ist fristgerecht („nein“), am
@@ -265,22 +284,42 @@ theorem belehrung_ohne_rechtsfolge :
     aufrechnungWertung (.erklaerung ⟨2024, 3, 1⟩ false none) = .offen := by
   decide
 
-/-- Der § 7-Fall: vor dem Ablauf der drei Monate ohne Erklärung „nein“, danach „offen“ (Verschiebung offen). -/
+/-- Ohne Erklärung: Aufforderung am 1. März 2024, drei Monate bis Samstag, 1. Juni, verschoben auf Montag, 3. Juni. Bis dahin
+    `nein`, ab 4. Juni darf geklagt werden. -/
 theorem klage_nach_dreimonatsfrist :
-    klageWertung ⟨2024, 3, 1⟩ ⟨2024, 6, 1⟩ .keineErklaerung = .nein ∧
-    klageWertung ⟨2024, 3, 1⟩ ⟨2024, 6, 2⟩ .keineErklaerung = .offen := by
+    klageWertung argKalender ⟨2024, 3, 1⟩ ⟨2024, 6, 3⟩ .keineErklaerung = .nein ∧
+    klageWertung argKalender ⟨2024, 3, 1⟩ ⟨2024, 6, 4⟩ .keineErklaerung = .ja ∧
+    klageWertung argKalender ⟨2024, 3, 1⟩ ⟨2024, 6, 4⟩ (.nurWiderspruchAufrechnung ⟨2024, 4, 1⟩) = .ja := by
+  decide
+
+/-- Frühjahr 2020: zwischen dem normalen und dem um 40 Tage verlängerten Ende offen. -/
+theorem klage_fruehjahr_2020 :
+    klageWertung argKalender ⟨2020, 2, 3⟩ ⟨2020, 5, 10⟩ .keineErklaerung = .offen ∧
+    klageWertung argKalender ⟨2020, 2, 3⟩ ⟨2020, 7, 1⟩ .keineErklaerung = .ja := by
   decide
 
 /-- Eine Verweigerung nach den drei Monaten zählt wie keine Erklärung. -/
-example : klageWertung ⟨2024, 3, 1⟩ ⟨2024, 6, 3⟩ (.verweigert ⟨2024, 6, 2⟩) = .offen := by
+example : klageWertung argKalender ⟨2024, 3, 1⟩ ⟨2024, 6, 5⟩ (.verweigert ⟨2024, 6, 5⟩) = .ja := by
   decide
 
 /-- Eine Verweigerung innerhalb der Frist gibt die Klage ab dem Tag der Verweigerung. -/
-example : klageWertung ⟨2024, 3, 1⟩ ⟨2024, 3, 20⟩ (.verweigert ⟨2024, 3, 10⟩) = .ja := by
+example : klageWertung argKalender ⟨2024, 3, 1⟩ ⟨2024, 3, 20⟩ (.verweigert ⟨2024, 3, 10⟩) = .ja ∧
+    klageWertung argKalender ⟨2024, 3, 1⟩ ⟨2024, 3, 9⟩ (.verweigert ⟨2024, 3, 10⟩) = .nein := by
   decide
 
 /-- Nur ein Widerspruch gegen die Aufrechnung: auch hier erst nach den drei Monaten. -/
-example : klageWertung ⟨2024, 3, 1⟩ ⟨2024, 5, 1⟩ (.nurWiderspruchAufrechnung ⟨2024, 4, 1⟩) = .nein := by
+example : klageWertung argKalender ⟨2024, 3, 1⟩ ⟨2024, 5, 1⟩ (.nurWiderspruchAufrechnung ⟨2024, 4, 1⟩) = .nein := by
   decide
+
+/-- Ein Jahr nach der Rechtskraft gilt nur, wenn es später endet als die drei Jahre. -/
+example : kurzesEnde ⟨2020, 1, 10⟩ (some ⟨2021, 6, 1⟩) = ⟨2023, 1, 10⟩ ∧
+    kurzesEnde ⟨2020, 1, 10⟩ (some ⟨2022, 6, 1⟩) = ⟨2023, 6, 1⟩ := by decide
+
+/-- Verweigerung: am frühesten Ende (3. Juni 2024) noch innerhalb der Frist; vor der Aufforderung nicht entschieden; nach der Frist
+    erklärt, zählt vor der Erklärung der Fristablauf. -/
+example : klageWertung argKalender ⟨2024, 3, 1⟩ ⟨2024, 6, 3⟩ (.verweigert ⟨2024, 6, 3⟩) = .ja ∧
+    klageWertung argKalender ⟨2024, 3, 1⟩ ⟨2024, 6, 3⟩ (.verweigert ⟨2024, 2, 28⟩) = .offen ∧
+    klageWertung argKalender ⟨2024, 3, 1⟩ ⟨2024, 5, 1⟩ (.verweigert ⟨2024, 6, 10⟩) = .nein ∧
+    klageWertung argKalender ⟨2024, 3, 1⟩ ⟨2024, 6, 5⟩ (.verweigert ⟨2024, 6, 10⟩) = .offen := by decide
 
 end AustrianLawLean.OrgHG.Haftung

@@ -42,7 +42,7 @@ Zitate (Wortlaut des RIS):
 
 ## Rechtsprechung
 
-Suche im RIS (Rechtssätze, Stand 29. Dezember 2026): „Luftfahrt-Entschädigungsgesetz“ im Gericht Justiz ohne Treffer;
+Suche im RIS (Rechtssätze, Stand 29. Dezember 2026): ‚Luftfahrt-Entschädigungsgesetz‘ im Gericht Justiz ohne Treffer;
 die Titelsuche für Vwgh, Lvwg und Vfgh ebenfalls ohne Treffer. Es gibt darum keinen Rechtssatz in diesem Modul.
 
 ## Geltungsbeginn

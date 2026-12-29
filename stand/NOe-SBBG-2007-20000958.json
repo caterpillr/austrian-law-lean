@@ -157,6 +157,20 @@
       "dateien": [
         "AustrianLawLean/NOeSBG/Zulassung.lean"
       ]
+    },
+    {
+      "kurz": "NÖ SBBG 2007",
+      "gesetzesnummer": "20000958",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "LNO40009738",
+      "hash": "sha256:e5e9b26892cb444bdf178a1a5336ec96d03d71c55094583977bacde5750b26a1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/NOeSBG/Zulassung.lean"
+      ]
     }
   ],
   "judikatur": [

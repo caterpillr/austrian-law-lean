@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.HemmungFruehjahr2020
 import AustrianLawLean.Grundlagen.Wertung
 
 /-!
@@ -36,9 +37,10 @@ Zitate (Wortlaut des RIS):
 
 ## Lesarten (nicht im Wortlaut entschieden)
 
-* **Zählweise der Verjährung (§ 8).** Die drei Jahre laufen ab dem Tag der Kenntnis. Lesart: Das Ende ist der
-  Jahrestag; verjährt ist der Tag danach. Die dreißig Jahre ab dem Unfall sind eine Höchstfrist: Es gilt, was früher
-  endet. Die Verschiebung eines Endes auf einen Werktag ist nicht entschieden (siehe „Nicht modelliert“).
+* **Zählweise der Verjährung (§ 8).** Die drei Jahre laufen ab dem Tag der Kenntnis, bei Unterhaltsberechtigten eines Getöteten ab
+  dem Tod (Satz 2). Daneben gelten die dreißig Jahre ab dem Unfall; es gilt, was früher endet. Die Tage vom 22. März bis 30. April
+  2020 zählen nicht mit (§ 2 1. COVID-19-JuBG), und ein Ende am freien Tag rückt nach Art 5 EuFrÜb (`Regel.zivilrecht`).
+  Dass Satz 2 an die Stelle der Kenntnis tritt, ist die Lesart des Wortes „beginnt“.
 * **Beträge nach Kürzungen (§§ 7a, 7b).** Die Eingaben sind die Entschädigungen, die ohne den Höchstbetrag zu leisten
   wären, also nach Mitverschulden (§ 1a Abs 4) und Anrechnung von Versicherungsleistungen (§ 4). Dass zuerst gekürzt
   und dann gedeckelt wird, ist eine Lesart („Entschädigungen zu leisten“, § 7b Abs 2).
@@ -123,13 +125,11 @@ Zusammenfassende Wiedergabe der Rechtssätze, keine wörtliche Übernahme.
   Geschädigten ausschließen): eine Folge, die das Modell nicht prüft.
 * **§ 7 Abs 2** (Rente monatlich im Voraus, Abfindung in Kapital): nicht modelliert.
 * **§ 9, § 9a, § 9b** (andere Haftung, weitergehende Haftung, mehrere Anlagen): nicht modelliert.
-* **COVID-19-Unterbrechung 2020** (22. März bis 30. April 2020): nicht gerechnet. Sie kann eine Frist nur verlängern; die
-  Funktionen sagen vor dem rechnerischen Ende „nein“ und danach „offen“, keines davon wird durch eine Verlängerung falsch.
 * **Hemmung der Verjährung** nach dem ABGB (§ 8 Satz 3 verweist darauf): Die Funktion nennt nur die Fristen, nie eine
   Hemmung.
 * **Art. 32 Z 5 und Art. 10 und 41** (Übergangsbestimmungen der früheren Änderungen): nur soweit in „Geltungsbeginn“
   genannt.
-* **§ 8 Satz 2** (Beginn mit dem Tod dessen, der Unterhalt zu gewähren hatte): nur als Eingabe `kenntnisOderTod`; wann welches Datum gilt, ist nicht geregelt im Modell, und ein fehlender Kenntnisstand (nur die Dreißigjahresfrist) ist nicht ausdrückbar.
+* **Fehlende Kenntnis** (nur die Dreißigjahresfrist) ist nicht ausdrückbar.
 * **Kenntnis.** Der Tag der Kenntnis von Schaden und Person des Ersatzpflichtigen ist eine Eingabe; das Modell prüft
   ihn nicht, auch nicht den späteren der beiden Tage.
 -/
@@ -141,6 +141,7 @@ set_option autoImplicit false
 namespace AustrianLawLean.RHPG.Haftung
 
 open AustrianLawLean.Grundlagen (Datum)
+open AustrianLawLean.Grundlagen.Fristende (Fristkalender Ende argKalender)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
 /-- Beginn der Fassung von § 7a und § 7b (§ 9g Satz 2: Ereignisse nach dem 31. März 2022). -/
@@ -212,17 +213,31 @@ def ausschlussWertung (ereignis : Datum) (zwischenAnlagen inGebaeudeAnlage imBef
       (energieGeraet && !zwischenAnlagen) hoehereGewalt leitungsdraht then .nein
   else .offen
 
-/-- Das Ende der Verjährung nach § 8: der frühere von drei Jahren ab der Kenntnis und dreißig Jahren ab dem Unfall. -/
-def verjaehrungsEnde (kenntnisOderTod unfall : Datum) : Datum :=
-  let a := kenntnisOderTod.plusJahre 3
-  let b := unfall.plusJahre 30
-  if b.lt a then b else a
+/-- Womit die drei Jahre des § 8 beginnen. -/
+inductive Beginn where
+  /-- Satz 1: Kenntnis von Schaden und Person des Ersatzpflichtigen. -/
+  | kenntnis (am : Datum)
+  /-- Satz 2: Anspruch einer Person, welcher der Getötete Unterhalt zu gewähren hatte; Beginn mit dem Tod. -/
+  | todUnterhaltsberechtigt (tod : Datum)
 
-/-- Verjährung nach § 8. Bis zum Ende „nein“ (nicht verjährt; eine Hemmung kann die Frist nur verlängern). Danach
-    „offen“, bis die Verschiebung und eine Hemmung geklärt sind. Vor dem `aeltesRechtStichtag` „offen“. -/
-def verjaehrungsWertung (kenntnisOderTod unfall t : Datum) : Wertung :=
+/-- Der Tag, mit dem die drei Jahre beginnen. -/
+def Beginn.tag : Beginn → Datum
+  | .kenntnis d => d
+  | .todUnterhaltsberechtigt d => d
+
+/-- Das Ende der Verjährung nach § 8: der frühere von drei Jahren ab dem Beginn und dreißig Jahren ab dem Unfall, samt Hemmung
+    2020 und Verschiebung an freien Tagen. -/
+def verjaehrungsEnde (kal : Fristkalender) (beginn : Beginn) (unfall : Datum) : Ende :=
+  let a := AustrianLawLean.Grundlagen.HemmungFruehjahr2020.endeMonate .zivilrecht kal beginn.tag (·.plusJahre 3)
+  let b := AustrianLawLean.Grundlagen.HemmungFruehjahr2020.endeMonate .zivilrecht kal unfall (·.plusJahre 30)
+  Ende.aus (min a.frueh b.frueh) (min a.spaet b.spaet)
+
+/-- Verjährung nach § 8. Bis zum frühesten Ende „nein“ (nicht verjährt). Danach „offen“, weil eine Hemmung nach dem ABGB nicht
+    geprüft ist. Vor dem `aeltesRechtStichtag` „offen“; ebenso, wenn Kenntnis oder Tod vor dem Unfall angegeben sind. -/
+def verjaehrungsWertung (kal : Fristkalender) (beginn : Beginn) (unfall t : Datum) : Wertung :=
   if unfall.lt aeltesRechtStichtag then .offen
-  else if (verjaehrungsEnde kenntnisOderTod unfall).lt t then .offen
+  else if beginn.tag.lt unfall then .offen
+  else if (verjaehrungsEnde kal beginn unfall).frueh < t.toTag then .offen
   else .nein
 
 end AustrianLawLean.RHPG.Haftung
@@ -230,6 +245,7 @@ end AustrianLawLean.RHPG.Haftung
 namespace AustrianLawLean.RHPG.Haftung
 
 open AustrianLawLean.Grundlagen (Datum)
+open AustrianLawLean.Grundlagen.Fristende (argKalender)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
 /-! ## Beispiele und Sätze -/
@@ -295,20 +311,38 @@ theorem zwischen_anlagen_kein_ausschluss :
     ausschlussWertung ⟨2024, 1, 1⟩ true false false false true false = .nein := by
   decide
 
-/-- Die Verjährung endet am Jahrestag der Kenntnis (drei Jahre), wenn der Unfall nicht länger als dreißig Jahre
-    zurückliegt. Am Jahrestag „nein“, am Tag danach „offen“. -/
+/-- Die drei Jahre enden am Jahrestag der Kenntnis (hier Freitag, 10. Jänner 2025): an diesem Tag „nein“, am Tag danach „offen“. -/
 theorem verjaehrung_grenze_rhpg :
-    verjaehrungsWertung ⟨2020, 1, 10⟩ ⟨2019, 6, 1⟩ ⟨2023, 1, 10⟩ = .nein ∧
-    verjaehrungsWertung ⟨2020, 1, 10⟩ ⟨2019, 6, 1⟩ ⟨2023, 1, 11⟩ = .offen := by
+    verjaehrungsWertung argKalender (.kenntnis ⟨2022, 1, 10⟩) ⟨2021, 6, 1⟩ ⟨2025, 1, 10⟩ = .nein ∧
+    verjaehrungsWertung argKalender (.kenntnis ⟨2022, 1, 10⟩) ⟨2021, 6, 1⟩ ⟨2025, 1, 11⟩ = .offen := by
   decide
 
-/-- Die dreißig Jahre ab dem Unfall sind eine Höchstfrist: Liegt der Unfall weit zurück, endet die Verjährung früher
-    als drei Jahre nach der Kenntnis. -/
+/-- Wer vom Getöteten Unterhalt zu bekommen hatte, rechnet ab dem Tod (10. Jänner 2022), auch wenn die Person des
+    Ersatzpflichtigen erst 2024 bekannt wurde: am 1. Juli 2025 offen, nach Satz 1 allein wäre es „nein“. -/
+theorem unterhaltsberechtigte_ab_tod :
+    verjaehrungsWertung argKalender (.todUnterhaltsberechtigt ⟨2022, 1, 10⟩) ⟨2021, 6, 1⟩ ⟨2025, 7, 1⟩ = .offen ∧
+    verjaehrungsWertung argKalender (.kenntnis ⟨2024, 1, 10⟩) ⟨2021, 6, 1⟩ ⟨2025, 7, 1⟩ = .nein := by
+  decide
+
+/-- Frühjahr 2020: Die nicht eingerechneten 40 Tage verlängern die Frist (Kenntnis am 10. Jänner 2020, Ende am 19. Februar 2023,
+    einem Sonntag, verschoben auf den 20. Februar). -/
+theorem verjaehrung_fruehjahr_2020 :
+    verjaehrungsWertung argKalender (.kenntnis ⟨2020, 1, 10⟩) ⟨2019, 6, 1⟩ ⟨2023, 2, 20⟩ = .nein ∧
+    verjaehrungsWertung argKalender (.kenntnis ⟨2020, 1, 10⟩) ⟨2019, 6, 1⟩ ⟨2023, 2, 21⟩ = .offen := by
+  decide
+
+/-- Ende am Karfreitag bei offenem Karfreitag: frühestes und spätestes Ende. Ein Tod vor dem Unfall ist nicht entschieden. -/
+example : verjaehrungsEnde (argKalender .offen) (.kenntnis ⟨2022, 4, 18⟩) ⟨2021, 6, 1⟩ =
+    .offen (Datum.toTag ⟨2025, 4, 18⟩) (Datum.toTag ⟨2025, 4, 22⟩) := by decide +kernel
+
+example : verjaehrungsWertung argKalender (.todUnterhaltsberechtigt ⟨2021, 5, 31⟩) ⟨2021, 6, 1⟩ ⟨2022, 1, 1⟩ = .offen := by decide +kernel
+
+/-- Die dreißig Jahre ab dem Unfall sind eine Höchstfrist (hier Montag, 1. Jänner 2029, Feiertag: 2. Jänner 2029). -/
 theorem dreissig_jahre_hoechstfrist :
-    verjaehrungsEnde ⟨2040, 1, 1⟩ ⟨1999, 1, 1⟩ = ⟨2029, 1, 1⟩ := by
+    (verjaehrungsEnde argKalender (.kenntnis ⟨2040, 1, 1⟩) ⟨1999, 1, 1⟩).frueh = (Datum.toTag ⟨2029, 2, 12⟩) := by
   decide
 
 /-- Vor dem 1. Juli 1998 (Art. 32 Z 5) gibt das Modell für die Verjährung „offen“. -/
-example : verjaehrungsWertung ⟨2020, 1, 10⟩ ⟨1998, 6, 30⟩ ⟨2010, 1, 1⟩ = .offen := by decide
+example : verjaehrungsWertung argKalender (.kenntnis ⟨2020, 1, 10⟩) ⟨1998, 6, 30⟩ ⟨2010, 1, 1⟩ = .offen := by decide
 
 end AustrianLawLean.RHPG.Haftung

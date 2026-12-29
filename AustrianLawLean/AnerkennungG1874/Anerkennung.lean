@@ -167,9 +167,9 @@ example :
   decide
 
 /-- Frühjahrshemmung 2020: Anzeige am 10. März 2020, rechnerisches Ende am 9. April 2020. Die Frist fällt in die Zeit vom 22. März bis
-30. April 2020: bis zum spätesten verlängerten Ende (2. Juni 2020) `offen`, danach ohne Einwendung frei. -/
-example : anstellungFrei ⟨2020, 3, 10⟩ ⟨2020, 5, 12⟩ false false = .offen ∧ anstellungFrei ⟨2020, 3, 10⟩ ⟨2020, 6, 2⟩ false false = .offen
-    ∧ anstellungFrei ⟨2020, 3, 10⟩ ⟨2020, 6, 3⟩ false false = .ja := by
+30. April 2020: bis zum spätesten verlängerten Ende (18. Juni 2020) `offen`, danach ohne Einwendung frei. -/
+example : anstellungFrei ⟨2020, 3, 10⟩ ⟨2020, 5, 12⟩ false false = .offen ∧ anstellungFrei ⟨2020, 3, 10⟩ ⟨2020, 6, 18⟩ false false = .offen
+    ∧ anstellungFrei ⟨2020, 3, 10⟩ ⟨2020, 6, 19⟩ false false = .ja := by
   decide +kernel
 
 /-- Beispiele § 5 Satz 2 und § 10. -/

@@ -93,6 +93,20 @@
       "dateien": [
         "AustrianLawLean/SbgSBG/Zulassung.lean"
       ]
+    },
+    {
+      "kurz": "S.SBBG",
+      "gesetzesnummer": "20000616",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "LSB40029461",
+      "hash": "sha256:02e84ea6e193e469214911bd8ad5d365714f6d2f7c9171f6fc2c09ed660a8fb9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/SbgSBG/Zulassung.lean"
+      ]
     }
   ]
 }

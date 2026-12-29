@@ -169,7 +169,7 @@ theorem voraussetzungen11_ja_nur_mit_wertungen (s : Datum) (t : Tatsachen11) (z3
     · cases h
 
 /-- Der Austritt vor der Bezirksverwaltungsbehörde ist nie ein `nein` (§ 8 Abs 1 „jedenfalls“). -/
-theorem austritt_nie_nein (b : Bool) : austrittVorBVB b ≠ .nein := by
+theorem bekenntnis_austritt_nie_nein (b : Bool) : austrittVorBVB b ≠ .nein := by
   unfold austrittVorBVB
   split <;> simp
 
