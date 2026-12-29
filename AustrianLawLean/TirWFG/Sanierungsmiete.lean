@@ -47,6 +47,7 @@ Für § 28 wurde keine eigene Abfrage gemacht.
 ## Nicht modelliert
 
 * @nicht-modelliert 20000205/p28/abs1: Zulässigkeit der Vereinbarung selbst, die Einzelvereinbarung bindet nur ihre Parteien.
+* @nicht-modelliert 20000205/p28/abs3/satz2: Aufteilung der Aufwendungen auf die Trakte im Verhältnis zueinander.
 * @nicht-modelliert 20000205/p28/abs5: Absetzbarkeit und Berücksichtigung der Kreditrückzahlungen.
 * § 29 (Zumutbarkeit nach § 4 Abs 4 und § 8 Abs 2 und 3 MRG).
 
@@ -83,7 +84,8 @@ structure Vereinbarung where
 
 /-- § 28 Abs 2: Sind alle Mieter gebunden? `none`, wenn die Angaben unmöglich sind (mehr Zustimmungen als Mietgegenstände, keiner
     vermietet), ohne geförderte Sanierung, bei alter Förderung (§ 28 sagt dazu nichts) oder vor dem 1. Jänner 2014.
-    @key 20000205/p28/abs2 -/
+    @key 20000205/p28/abs2
+    @key 20000205/p28/abs3/satz1 -/
 def alleGebunden (v : Vereinbarung) : Option Bool :=
   if Datum.lt v.stichtag fassung28 || v.altesGesetz || !v.sanierungGefoerdert || v.vermietet == 0 || decide (v.vermietet < v.zustimmend) then none
   else some (v.vorhabenLitAbisE && v.gemeinsameTeile && decide (3 * v.vermietet ≤ 4 * v.zustimmend) && v.belastungNachAufteilung)
