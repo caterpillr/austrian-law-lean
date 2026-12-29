@@ -423,6 +423,8 @@ import AustrianLawLean.AlkStG.Steuerschuld
 import AustrianLawLean.Alltagsfristen.ASVG11
 import AustrianLawLean.Alltagsfristen.AVG
 import AustrianLawLean.Alltagsfristen.BAO
+import AustrianLawLean.Alltagsfristen.FAGG
+import AustrianLawLean.Alltagsfristen.KSchG
 import AustrianLawLean.Alltagsfristen.StWG
 import AustrianLawLean.Alltagsfristen.TirEUBAG
 import AustrianLawLean.Alltagsfristen.Uebersicht

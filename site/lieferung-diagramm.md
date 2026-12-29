@@ -17,7 +17,8 @@ Wenn Sie als Privatperson bei einem Unternehmen bestellen, gelten §§ 7a bis 7d
 ## Was Sie wissen sollten
 
 * **Termin.** Ohne Vereinbarung muss eine Ware ohne unnötigen Aufschub, spätestens 30 Tage nach dem Vertrag bereitstehen oder ankommen.
-* **Nachfrist.** Schreiben Sie ein Datum, bis zu dem geliefert werden muss, und dass Sie sonst zurücktreten. Die Frist muss angemessen sein. Heben Sie den Nachweis auf.
+* **Nachfrist.** Schreiben Sie ein Datum, bis zu dem geliefert werden muss, und dass Sie sonst zurücktreten. Die Frist muss angemessen sein. Eine zu kurze Frist wirkt nach Gerichtsentscheidungen meist wie eine angemessene. Heben Sie den Nachweis auf.
+* **Absage.** Sagt der Händler klar und ernsthaft, dass er nicht liefern wird, dürfen Sie sofort zurücktreten, auch vor dem Termin.
 * **Fester Termin.** War der Tag für Sie wichtig und erkennbar, etwa bei einem Fest, brauchen Sie keine Nachfrist.
 * **Geld zurück.** Nach dem Rücktritt muss das bezahlte Geld sofort zurück. Sie dürfen auch auf der Lieferung bestehen und Schadenersatz für die Verspätung verlangen.
 * **Schaden sofort melden.** Fotos von Paket und Inhalt machen. Melden Sie beim Händler und beim Paketdienst.
@@ -29,4 +30,4 @@ Käufe zwischen Privaten und zwischen Unternehmen (dafür die Seite [Abläufe](d
 
 ## Was bewiesen ist
 
-Zum Rücktritt sagt das erste Bild dasselbe wie das [Modell zu den §§ 7a bis 7d](AustrianLawLean/KSchG/Verzug.lean), wenn der Rücktritt vor der Lieferzeit offen bleibt. Das zweite Bild stimmt mit beiden Lesarten des § 7b überein. Die [Sätze zum Baum](AustrianLawLean/KSchG/DiagrammLieferung.lean) vergleichen sie. Nicht bewiesen ist, dass die Texte in den Kästen das Gesetz richtig wiedergeben, und nicht, ob eine Nachfrist angemessen ist.
+Die [Sätze zum Baum](AustrianLawLean/KSchG/DiagrammLieferung.lean) vergleichen die Bilder bei gegebenen Antworten mit dem [Modell zu den §§ 7a bis 7d](AustrianLawLean/KSchG/Verzug.lean). Beim Rücktritt setzen sie voraus, dass ein fester Termin erst zählt, wenn die Lieferzeit vorbei ist, und folgen der Lesart, die bei Absage auch vorher zurücktreten lässt. Das zweite Bild folgt der wörtlichen Lesart des § 7b. Nicht bewiesen ist, dass die Texte in den Kästen das Gesetz richtig wiedergeben, und nicht, ob eine Nachfrist angemessen ist.

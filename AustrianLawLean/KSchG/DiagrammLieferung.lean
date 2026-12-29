@@ -11,12 +11,15 @@ Die Weichen kommen aus `KSchG.Verzug`; die Vergleichssätze stehen unten.
 ## Befunde
 
 * **Befund:** Für jede Lage des § 7c sagt das Bild ‚zurücktreten‘ nur, wenn `KSchG.Verzug.kannZuruecktreten` in der gewählten Lesart ja sagt (`lieferung_ruecktritt_wie_modell`).
-* **Befund:** Hat man selbst einen Beförderer beauftragt und wurde nichts vorgeschlagen, ist das Risiko offen, weil die beiden Lesarten des § 7b auseinandergehen (`lieferung_gefahr_wie_modell`).
+* **Befund:** Hat man selbst einen Beförderer beauftragt, ohne eine vorgeschlagene Auswahl zu nützen, sagt das Bild ‚Sie tragen das Risiko‘ wie die wörtliche Lesart des § 7b (`lieferung_gefahr_wie_modell`).
 
 ## Zweifel
 
-* Ob die gesetzte Nachfrist angemessen war, beurteilt im Ernstfall das Gericht; das Bild fragt nach ‚angemessen‘ und sagt bei Zweifel ‚offen‘.
-* Ob man bei Verweigerung schon vor Fälligkeit zurücktreten kann, sagt der Text nicht eindeutig (`LesartVerweigerung`): vor Fälligkeit endet das Bild mit ‚offen‘.
+* Ob die gesetzte Nachfrist angemessen war, beurteilt im Ernstfall das Gericht; bei Zweifel sagt das Bild ‚offen‘. Die Aussage, eine zu kurze Nachfrist verlängere sich auf eine angemessene, stammt aus der
+  Rechtsprechung zu § 918 ABGB (RS0018439), nicht zu § 7c.
+* Bei ernster und eindeutiger Absage lässt das Bild auch vor dem Liefertermin zurücktreten (Lesart `auchVorFaelligkeit`, gestützt auf den Wortlaut des § 7c Abs 2 Satz 3 und RS0024465 zu § 918 ABGB);
+  die Lesart `nurBeiFaelligkeit` verlangt Fälligkeit (siehe `KSchG.Verzug`, ‚Spannungen‘).
+* Beim eigenen Beförderer ohne vorgeschlagene Auswahl folgt das Bild der wörtlichen Lesart (gestützt auf Art 20 RL 2011/83).
 
 ## Nicht modelliert
 
@@ -57,9 +60,9 @@ inductive Blatt where
   | schonDa
   | ruecktritt
   | nichtFaellig
-  | verweigertOffen
   | nachfristSetzen
   | nachfristOffen
+  | digitalNichtFaellig
   | digitalRuecktritt
   | digitalAuffordern
   | nachfragen
@@ -67,36 +70,47 @@ inductive Blatt where
 
 def link (n : Lean.Name) : String := docs `AustrianLawLean.KSchG.Verzug (`AustrianLawLean.KSchG.Verzug ++ n)
 
+def verweigertFrage (id : String) (nein : Baum Lage Blatt) (ja : Blatt) (nor url : String) : Baum Lage Blatt :=
+  .fragen2 id "Hat der Händler klar und ernsthaft\ngesagt, dass er nicht liefern wird,\noder steht das fest?" Lage.verweigert nor url .nachfragen (.blatt ja) nein
+
+def fixFrage (id : String) (ja : Blatt) (nein : Baum Lage Blatt) (nor url : String) : Baum Lage Blatt :=
+  .fragen2 id "War der Termin für Sie wichtig und\nvereinbart oder klar erkennbar\n(etwa Hochzeit, Fest, Reisetag)?" Lage.fix nor url .nachfragen (.blatt ja) nein
+
 def warten : Baum Lage Blatt :=
-  .fragen2 "weg" "Hat der Händler gesagt oder ist klar,\ndass er nicht liefern wird?" Lage.verweigert "NOR40237231" (link `sofortigerRuecktritt) .nachfragen
-    (.fragen2 "wf" "Ist die Lieferzeit schon vorbei?" Lage.faellig "NOR40237231" (link `kannZuruecktreten) .nachfragen
-      (.blatt .ruecktritt) (.blatt .verweigertOffen))
+  verweigertFrage "weg"
     (.fragen2 "faellig" "Ist die Lieferzeit vorbei? (Verein-\nbarter Tag; Ware ohne Termin:\nspätestens 30 Tage nach Vertrag.)" Lage.faellig "NOR40162142" (link `rechtzeitig) .nachfragen
-      (.fragen2 "fix" "War der Termin für Sie wichtig und\nvereinbart oder klar erkennbar\n(etwa Hochzeit, Fest, Reisetag)?" Lage.fix "NOR40237231" (link `Verzugslage.fixgeschaeft) .nachfragen
-        (.blatt .ruecktritt)
+      (fixFrage "fix" .ruecktritt
         (.fragen3 "nach" "Haben Sie eine angemessene Nachfrist\ngesetzt, und ist sie ohne Lieferung\nabgelaufen? (Unklar: Frist zu kurz?)" Lage.nachfrist "NOR40237231" (link `ruecktrittNachNachfrist)
-          (.blatt .ruecktritt) (.blatt .nachfristSetzen) (.blatt .nachfristOffen)))
+          (.blatt .ruecktritt) (.blatt .nachfristSetzen) (.blatt .nachfristOffen)) "NOR40237231" (link `Verzugslage.fixgeschaeft))
       (.blatt .nichtFaellig))
+    .ruecktritt "NOR40237231" (link `sofortigerRuecktritt)
+
+def digitalWarten : Baum Lage Blatt :=
+  verweigertFrage "dweg"
+    (.fragen2 "dfaellig" "Sollte die Leistung schon da sein\n(vereinbarter Termin oder Zeit\nvorbei)?" Lage.faellig "NOR40237232" (link `digitalKannZuruecktreten) .nachfragen
+      (fixFrage "dfix" .digitalRuecktritt
+        (.fragen2 "dauf" "Haben Sie aufgefordert, und sie kam\nnicht sofort (oder nicht in der\nvereinbarten Frist)?" Lage.aufgefordert "NOR40237232" (link `digitalKannZuruecktreten) .nachfragen
+          (.blatt .digitalRuecktritt) (.blatt .digitalAuffordern)) "NOR40237232" (link `digitalKannZuruecktreten))
+      (.blatt .digitalNichtFaellig))
+    .digitalRuecktritt "NOR40237232" (link `digitalKannZuruecktreten)
 
 def baum : Baum Lage Blatt :=
   .fragen3 "vb" "Haben Sie als Privatperson bei\neinem Unternehmen bestellt?" Lage.verbraucher "NOR40237231" (link `kannZuruecktreten)
     (.fragen2 "da" "Haben Sie die Ware oder Leistung\nschon bekommen?" Lage.schonDa "NOR40237231" (link `kannZuruecktreten) .nachfragen
       (.blatt .schonDa)
       (.fragen2 "dig" "Ist es ein Download, Stream\noder eine App?" Lage.digital "NOR40237232" (link `digitalKannZuruecktreten) .nachfragen
-        (.fragen2 "dauf" "Haben Sie aufgefordert, sie bereit-\nzustellen, und kam trotzdem nichts?" Lage.aufgefordert "NOR40237232" (link `digitalKannZuruecktreten) .nachfragen
-          (.blatt .digitalRuecktritt) (.blatt .digitalAuffordern))
-        warten))
+        digitalWarten warten))
     (.blatt .anderes)
     (.blatt .nachfragen)
 
 def Blatt.kasten : Blatt → Kasten
-  | .anderes => ⟨"anderes", "Offen: Zwischen Privaten und\nUnternehmen gelten andere Regeln.\nSiehe „Abläufe“ (Nachfrist und\nRücktritt).", .ende, "NOR40237231", link `kannZuruecktreten⟩
+  | .anderes => ⟨"anderes", "Offen: Unter Privaten oder unter\nUnternehmen gelten andere Regeln.\nSiehe „Abläufe“ (Nachfrist und\nRücktritt).", .ende, "NOR40237231", link `kannZuruecktreten⟩
   | .schonDa => ⟨"schon-da", "Die Lieferung ist da. Ist sie kaputt,\nsehen Sie die Seite zur mangelhaften\nWare oder das zweite Bild (Transport).", .ende, "NOR40237231", link `kannZuruecktreten⟩
   | .ruecktritt => ⟨"ruecktritt", "Ja, Sie können zurücktreten.\nErklären Sie das schriftlich.\nBezahltes Geld muss sofort zurück.", .ende, "NOR40237231", link `kannZuruecktreten⟩
   | .nichtFaellig => ⟨"nicht-faellig", "Noch nicht. Warten Sie bis zum\nTermin. Danach Nachfrist setzen.", .ende, "NOR40162142", link `rechtzeitig⟩
-  | .verweigertOffen => ⟨"verw-offen", "Offen: Vor dem Liefertermin ist es\numstritten. Schreiben Sie, dass Sie\nbei Ausbleiben zurücktreten.", .ende, "NOR40237231", link `sofortigerRuecktritt⟩
-  | .nachfristSetzen => ⟨"nachfrist", "Setzen Sie eine angemessene Nachfrist\nmit Datum, schriftlich. Sagen Sie,\ndass Sie sonst zurücktreten.", .ende, "NOR40237231", link `ruecktrittNachNachfrist⟩
-  | .nachfristOffen => ⟨"nachfrist-offen", "Offen: Setzen Sie vorsorglich eine\nlängere Nachfrist mit Datum und\nfragen Sie bei großem Betrag eine\nBeratung.", .ende, "NOR40237231", link `ruecktrittNachNachfrist⟩
+  | .nachfristSetzen => ⟨"nachfrist", "Setzen Sie eine angemessene Nachfrist\nmit Datum, schriftlich. Sagen Sie,\ndass Sie sonst zurücktreten. Läuft\nschon eine, warten Sie das Ende ab.", .ende, "NOR40237231", link `ruecktrittNachNachfrist⟩
+  | .nachfristOffen => ⟨"nachfrist-offen", "Offen: Eine zu kurze Frist wird meist\nzu einer angemessenen. Warten Sie noch\noder setzen Sie eine längere mit Datum.\nBei großem Betrag fragen Sie eine\nBeratung.", .ende, "NOR40237231", link `ruecktrittNachNachfrist⟩
+  | .digitalNichtFaellig => ⟨"dig-nicht-faellig", "Noch nicht. Warten Sie bis zum Termin.\nKommt dann nichts, fordern Sie die\nBereitstellung.", .ende, "NOR40237232", link `digitalKannZuruecktreten⟩
   | .digitalRuecktritt => ⟨"dig-ruecktritt", "Ja, Sie können zurücktreten.\nSchreiben Sie das dem Anbieter und\nverlangen Sie Ihr Geld zurück.", .ende, "NOR40237232", link `digitalKannZuruecktreten⟩
   | .digitalAuffordern => ⟨"dig-auffordern", "Fordern Sie schriftlich die\nBereitstellung. Kommt sie nicht\nsofort, können Sie zurücktreten.", .ende, "NOR40237232", link `digitalKannZuruecktreten⟩
   | .nachfragen => ⟨"nachfragen", "Offen: Setzen Sie schriftlich eine\nNachfrist mit Datum und heben Sie\nden Nachweis auf.", .ende, "NOR40237231", link `kannZuruecktreten⟩
@@ -123,7 +137,6 @@ inductive BlattG where
   | haendler
   | sie
   | haendlerNochNicht
-  | streit
   | nachfragen
   deriving DecidableEq, Repr
 
@@ -140,7 +153,7 @@ def nachAuftrag : Baum LageG BlattG :=
     | ⟨1, _⟩ => .fragen2 "an2" "Kam die Ware bei Ihnen oder bei\neiner von Ihnen benannten Person an?" LageG.angekommen "NOR40162143" linkGefahr .nachfragen
         (.blatt .haendler) (.blatt .haendlerNochNicht)
     | ⟨2, _⟩ => .blatt .sie
-    | ⟨3, _⟩ => .blatt .streit
+    | ⟨3, _⟩ => .blatt .sie
     | ⟨_, _⟩ => .blatt .nachfragen
 
 def gefahrBaum : Baum LageG BlattG :=
@@ -151,8 +164,7 @@ def BlattG.kasten : BlattG → Kasten
   | .anderes => ⟨"g-anderes", "Offen: Das Bild gilt nicht. Fragen\nSie den Verkäufer und eine Beratung.", .ende, "NOR40162143", linkGefahr⟩
   | .haendler => ⟨"g-haendler", "War der Schaden schon beim\nAnkommen da, trägt ihn der Händler.\nSofort melden und Fotos machen.", .ende, "NOR40162143", linkGefahr⟩
   | .haendlerNochNicht => ⟨"g-unterwegs", "Der Händler trägt das Risiko. Fordern\nSie Lieferung oder Ersatz, sonst\nNachfrist und Rücktritt (erstes Bild).", .ende, "NOR40162143", linkGefahr⟩
-  | .sie => ⟨"g-sie", "Sie tragen das Risiko ab Übergabe an\nden Beförderer. Melden Sie den\nSchaden sofort beim Beförderer.", .ende, "NOR40162143", linkGefahr⟩
-  | .streit => ⟨"g-streit", "Offen: Der Gesetzestext ist hier\nunklar. Melden Sie den Schaden sofort\nbeim Händler und beim Beförderer.", .ende, "NOR40162143", linkGefahr⟩
+  | .sie => ⟨"g-sie", "Sie tragen das Risiko ab Übergabe an\nden Beförderer. Melden Sie den Schaden\ndort sofort. War die Ware schon vorher\nkaputt, haftet der Händler.", .ende, "NOR40162143", linkGefahr⟩
   | .nachfragen => ⟨"g-nachfragen", "Offen: Fotografieren Sie alles,\nmelden Sie den Schaden sofort beim\nHändler und beim Beförderer.", .ende, "NOR40162143", linkGefahr⟩
 
 def diagramm : Diagramm :=
@@ -169,30 +181,49 @@ def lageZu (l : Verzugslage) : Lage :=
     faellig := .ofBool l.faellig, fix := .ofBool l.fixgeschaeft, nachfrist := ruecktrittNachNachfrist l, aufgefordert := .nein }
 
 /-- **Satz:** Für jede Lage des § 7c, bei der das Fixgeschäft nur mit der nicht fristgerechten Leistung zählt (`fix` nur bei Fälligkeit, `nichtFristgerecht = faellig`): Sagt das Bild ‚zurücktreten‘,
-    so bejaht es auch `kannZuruecktreten` in der Lesart, die vor Fälligkeit nicht zurücktreten lässt, und umgekehrt. -/
+    so bejaht es auch `kannZuruecktreten` in der Lesart, die bei Absage auch vor Fälligkeit zurücktreten lässt, und umgekehrt. -/
 theorem lieferung_ruecktritt_wie_modell (l : Verzugslage) (h : l.nichtFristgerecht = l.faellig) :
-    auswerten (lageZu l) baum = .ruecktritt ↔ kannZuruecktreten .nurBeiFaelligkeit l = .ja := by
+    auswerten (lageZu l) baum = .ruecktritt ↔ kannZuruecktreten .auchVorFaelligkeit l = .ja := by
   obtain ⟨faellig, erbracht, ng, na, angemessen, fv, fe, nf, lv⟩ := l
   simp only at h
   subst h
   cases erbracht <;> cases lv <;> cases nf <;> cases fv <;> cases fe <;> cases ng <;> cases na <;> cases angemessen <;> decide +kernel
 
-/-- **Satz:** Verweigert der Händler vor Fälligkeit, sagt das Bild ‚offen‘; die beiden Lesarten des Modells gehen dort auseinander. -/
-theorem lieferung_verweigerung_offen :
+/-- **Satz:** Verweigert der Händler vor Fälligkeit, sagt das Bild ‚zurücktreten‘ (Lesart `auchVorFaelligkeit`); die andere Lesart des Modells sagt das nicht. -/
+theorem lieferung_verweigerung :
     let l : Verzugslage := ⟨false, false, false, false, .offen, false, false, false, true⟩
-    auswerten (lageZu l) baum = .verweigertOffen ∧ kannZuruecktreten .auchVorFaelligkeit l = .ja ∧ kannZuruecktreten .nurBeiFaelligkeit l ≠ .ja := by
+    auswerten (lageZu l) baum = .ruecktritt ∧ kannZuruecktreten .auchVorFaelligkeit l = .ja ∧ kannZuruecktreten .nurBeiFaelligkeit l ≠ .ja := by
   refine ⟨rfl, by decide, by decide⟩
 
 /-- **Satz:** Der Zeitpunkt ohne Vereinbarung: am 30. Tag nach dem Vertrag ohne unnötigen Aufschub noch rechtzeitig, am 31. nicht. -/
 theorem lieferung_30_tage (a : Nat) :
     rechtzeitig a none (a + 30) .nein = .ja ∧ rechtzeitig a none (a + 31) .nein = .nein := grenze_30_tage_beidseitig a
 
-/-- **Satz:** Digitale Leistung: Das Bild sagt ‚zurücktreten‘ bei Aufforderung und verstrichener Frist, sonst ‚auffordern‘, wie `digitalKannZuruecktreten`. -/
-theorem lieferung_digital_wie_modell :
-    digitalKannZuruecktreten ⟨true, false, some 1, none, 2, .ja, false⟩ = .ja ∧ digitalKannZuruecktreten ⟨true, false, none, none, 2, .ja, false⟩ ≠ .ja ∧
-    auswerten ⟨.ja, .ja, .nein, .nein, .nein, .nein, .nein, .ja⟩ baum = .digitalRuecktritt ∧
-    auswerten ⟨.ja, .ja, .nein, .nein, .nein, .nein, .nein, .nein⟩ baum = .digitalAuffordern := by
-  refine ⟨by decide, by decide, rfl, rfl⟩
+/-- Die Antwort auf ‚Haben Sie aufgefordert, und kam nichts?‘ aus Tag der Aufforderung, Nachfrist und heute. -/
+def aufgefordertZu (d : DigitalVerzug) : Bool :=
+  match d.aufforderungTag with
+  | some a => match d.vereinbarteNachfrist with
+    | some n => decide (a + n < d.heute)
+    | none => decide (d.unverzueglichVerstrichen = .ja)
+  | none => false
+
+/-- **Satz:** Digitale Leistung, noch nicht bereitgestellt: Für jede Absage, jedes Fixgeschäft, jede Fälligkeit, Aufforderung und Nachfrist sagt das Bild ‚zurücktreten‘ genau dann, wenn `digitalKannZuruecktreten`
+    ja sagt, wobei das Recht nach § 7c Abs 2 (Absage, auch vor Fälligkeit, oder Fixgeschäft nicht fristgerecht) als sofortiges Recht eingeht und das Fixgeschäft nur bei Fälligkeit zählt. -/
+theorem lieferung_digital_wie_modell (d : DigitalVerzug) (absage fix : Bool) (hb : d.bereitgestellt = false)
+    (hs : d.sofortNach7cAbs2 = (absage || (fix && d.faellig))) :
+    auswerten ⟨.ja, .ja, .nein, .ofBool absage, .ofBool d.faellig, .ofBool fix, .nein, .ofBool (aufgefordertZu d)⟩ baum = .digitalRuecktritt ↔
+      digitalKannZuruecktreten d = .ja := by
+  obtain ⟨f, ber, auf, nf, heute, unv, sof⟩ := d
+  simp only at hb hs
+  subst ber
+  subst sof
+  have e : ∀ (g : Wertung), auswerten ⟨.ja, .ja, .nein, .ofBool absage, .ofBool f, .ofBool fix, .nein, g⟩ baum =
+      if absage then .digitalRuecktritt else if f then (if fix then .digitalRuecktritt else match g with | .ja => .digitalRuecktritt | .nein => .digitalAuffordern | .offen => .nachfragen)
+      else .digitalNichtFaellig := by
+    intro g; cases absage <;> cases f <;> cases fix <;> cases g <;> rfl
+  rw [e]
+  rcases auf with _ | a <;> rcases nf with _ | n <;> cases unv <;> simp only [aufgefordertZu, digitalKannZuruecktreten] <;>
+    (try (by_cases h : a + n < heute)) <;> cases absage <;> cases fix <;> cases f <;> simp [*, Wertung.ofBool, Wertung.oder]
 
 /-- Die Antwort auf ‚Wer hat beauftragt?‘ zu einer Versendung. -/
 def auftragZu (v : Versendung) : Beforderung :=
@@ -201,28 +232,32 @@ def auftragZu (v : Versendung) : Beforderung :=
   else if v.unternehmerSchlugAuswahlVor then .selbstTrotzVorschlag
   else .selbstOhneVorschlag
 
-/-- **Satz:** Für jede wohlgeformte Versendung: Das Bild sagt ‚Sie tragen das Risiko‘ genau dann, wenn beide Lesarten die Gefahr mit der Aushändigung an den Beförderer übergehen lassen,
-    ‚offen‘ genau dann, wenn die Lesarten auseinandergehen, sonst geht sie in beiden Lesarten mit der Ablieferung über. -/
+/-- **Satz:** Für jede wohlgeformte Versendung: Das Bild sagt ‚Sie tragen das Risiko‘ genau dann, wenn die wörtliche Lesart des § 7b die Gefahr mit der Aushändigung an den Beförderer übergehen lässt,
+    sonst geht sie mit der Ablieferung über (beim angekommenen Paket ‚Händler‘). -/
 theorem lieferung_gefahr_wie_modell (v : Versendung) (hw : v.wohlgeformt) :
     let r := auswerten ⟨.ja, auftragZu v, .ja⟩ gefahrBaum
-    (r = .sie ↔ gefahrenuebergang .woertlich v = .aushaendigungAnBefoerderer ∧ gefahrenuebergang .nurBeiVorschlag v = .aushaendigungAnBefoerderer) ∧
-    (r = .streit ↔ gefahrenuebergang .woertlich v ≠ gefahrenuebergang .nurBeiVorschlag v) ∧
-    (r = .haendler ↔ gefahrenuebergang .woertlich v = .ablieferung ∧ gefahrenuebergang .nurBeiVorschlag v = .ablieferung) := by
+    (r = .sie ↔ gefahrenuebergang .woertlich v = .aushaendigungAnBefoerderer) ∧
+    (r = .haendler ↔ gefahrenuebergang .woertlich v = .ablieferung) := by
   obtain ⟨a, b, c⟩ := v
   unfold Versendung.wohlgeformt at hw
   cases a <;> cases b <;> cases c <;> first | decide +kernel | (exfalso; exact absurd (hw rfl) (by decide))
+
+/-- **Satz:** Schickt der Händler oder ein Dienst aus seinen Vorschlägen und kommt nichts an, liegt das Risiko beim Händler. -/
+theorem lieferung_nicht_angekommen :
+    auswerten ⟨.ja, .haendler, .nein⟩ gefahrBaum = .haendlerNochNicht ∧
+    auswerten ⟨.ja, .selbstAusVorschlag, .nein⟩ gefahrBaum = .haendlerNochNicht := ⟨rfl, rfl⟩
 
 /-! ## Jedes Ergebnis ist erreichbar und das Bild in Ordnung -/
 
 theorem lieferung_jedes_blatt :
     [(⟨.nein, .nein, .nein, .nein, .nein, .nein, .nein, .nein⟩ : Lage), ⟨.ja, .nein, .ja, .nein, .nein, .nein, .nein, .nein⟩,
       ⟨.ja, .nein, .nein, .nein, .ja, .ja, .nein, .nein⟩, ⟨.ja, .nein, .nein, .nein, .nein, .nein, .nein, .nein⟩,
-      ⟨.ja, .nein, .nein, .ja, .nein, .nein, .nein, .nein⟩, ⟨.ja, .nein, .nein, .nein, .ja, .nein, .nein, .nein⟩,
-      ⟨.ja, .nein, .nein, .nein, .ja, .nein, .offen, .nein⟩, ⟨.ja, .ja, .nein, .nein, .nein, .nein, .nein, .ja⟩,
-      ⟨.ja, .ja, .nein, .nein, .nein, .nein, .nein, .nein⟩, ⟨.offen, .nein, .nein, .nein, .nein, .nein, .nein, .nein⟩].map (auswerten · baum) =
-      [.anderes, .schonDa, .ruecktritt, .nichtFaellig, .verweigertOffen, .nachfristSetzen, .nachfristOffen, .digitalRuecktritt, .digitalAuffordern, .nachfragen] ∧
+      ⟨.ja, .nein, .nein, .nein, .ja, .nein, .nein, .nein⟩, ⟨.ja, .nein, .nein, .nein, .ja, .nein, .offen, .nein⟩,
+      ⟨.ja, .ja, .nein, .nein, .nein, .nein, .nein, .nein⟩, ⟨.ja, .ja, .nein, .nein, .ja, .nein, .nein, .ja⟩,
+      ⟨.ja, .ja, .nein, .nein, .ja, .nein, .nein, .nein⟩, ⟨.offen, .nein, .nein, .nein, .nein, .nein, .nein, .nein⟩].map (auswerten · baum) =
+      [.anderes, .schonDa, .ruecktritt, .nichtFaellig, .nachfristSetzen, .nachfristOffen, .digitalNichtFaellig, .digitalRuecktritt, .digitalAuffordern, .nachfragen] ∧
     [(⟨.nein, .haendler, .ja⟩ : LageG), ⟨.ja, .haendler, .ja⟩, ⟨.ja, .selbstTrotzVorschlag, .ja⟩, ⟨.ja, .haendler, .nein⟩, ⟨.ja, .selbstOhneVorschlag, .ja⟩,
-      ⟨.ja, .unklar, .ja⟩].map (auswerten · gefahrBaum) = [.anderes, .haendler, .sie, .haendlerNochNicht, .streit, .nachfragen] := by
+      ⟨.ja, .unklar, .ja⟩].map (auswerten · gefahrBaum) = [.anderes, .haendler, .sie, .haendlerNochNicht, .sie, .nachfragen] := by
   decide +kernel
 
 theorem lieferung_anfang :

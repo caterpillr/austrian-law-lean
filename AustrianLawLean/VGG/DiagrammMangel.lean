@@ -9,30 +9,38 @@ import AustrianLawLean.KSchG.Herstellerreparatur
 /-!
 # Entscheidungsbaum ‚Die Ware ist mangelhaft: Reparatur, Preis mindern, Geld zurück, und bis wann?‘
 
-Drei Bilder: (1) Kauf beim Unternehmer, ob es noch Gewährleistung gibt und wer beweisen muss (§§ 10, 11, 28 VGG, `NOR40279639`, `NOR40237872`, `NOR40237889`); (2) was Sie verlangen können (§ 12 VGG, `NOR40279640`);
-(3) Kauf zwischen Privaten (§§ 922, 924, 928, 929, 932, 933 ABGB, `NOR40018128`, `NOR40018129`, `NOR12018653`, `NOR12018654`, `NOR40237219`, `NOR40237220`). Stand 29. Dezember 2026.
+Vier Bilder: (1) welcher Kauf, (2) beim Unternehmer: ob es noch Gewährleistung gibt und wer beweisen muss (§§ 10, 11, 28 VGG, `NOR40279639`, `NOR40237872`, `NOR40237889`); (3) was Sie verlangen können (§ 12 VGG, `NOR40279640`);
+(4) Kauf zwischen Privaten (§§ 922, 924, 928, 929, 932, 933 ABGB, `NOR40018128`, `NOR40018129`, `NOR12018653`, `NOR12018654`, `NOR40237219`, `NOR40237220`). Stand 29. Dezember 2026.
 Die Weichen kommen aus `VGG.Frist`, `VGG.Behelfe`, `VGG.Geltungsbereich`, `ABGB.Gewaehrleistung`, `ABGB.VerjaehrungHemmung` und `ABGB.GewaehrleistungFaelle`; die Vergleichssätze stehen unten.
 
 ## Befunde
 
 * **Befund:** Im ersten Jahr wird beim Kauf beim Unternehmer vermutet, dass der Mangel schon da war, beim Privatkauf nur in den ersten sechs Monaten (`mangel_beweis_wie_modell`, `privat_beweis_wie_modell`).
-* **Befund:** Ein Verzicht auf Gewährleistung wirkt beim Privatkauf, außer bei einer zugesagten Eigenschaft oder Arglist (dort ‚offen‘) (`privat_verzicht_wie_modell`).
+* **Befund:** Ein Verzicht auf Gewährleistung wirkt beim Privatkauf nicht gegen eine zugesagte Eigenschaft oder Arglist; dann prüft das Bild die Fristen (`privat_verzicht_wie_modell`).
+* **Befund:** Nach einer Reparatur oder bei verkürzter Frist folgt das erste Bild der Monatszahl aus `VGG.Frist.fristMonate` (`mangel_fristen_wie_modell`).
+
+## Spannungen
+
+* **Neubeginn nach Verbesserung.** OGH 8 Ob 84/25y (Werkvertrag, ABGB): Nach Verbesserungszusage oder -versuch beginnt die neue Gewährleistungsfrist erst mit der Vollendung der Verbesserung
+  (ebenso RS0018921, RS0018762 [T1], 4 Ob 181/23f). Ob das neben § 10 Abs 2a VGG (einmal ein Jahr) gilt, ist nicht entschieden (nichts gefunden). Das Modell rechnet nur § 10 Abs 2a;
+  die Kästen ‚vorbei‘ und ‚verjährt‘ sagen, dass die Frist neu laufen kann.
+* **Verzicht und Arglist.** 4 Ob 181/23f Rz 6: Ein umfassender Verzicht (§ 929) erfasst arglistig verschwiegene Mängel, massive Mängel, die die Sache von vornherein völlig unbrauchbar machen,
+  und das Fehlen ausdrücklich oder schlüssig zugesicherter Eigenschaften nicht (RS0018564). ‚Gekauft wie besichtigt‘ erfasst nur, was eine ordentliche Besichtigung gezeigt hätte (RS0018555).
 
 ## Zweifel
 
-* Die Frage ‚Frist mehr als drei Monate her‘ übergeht Hemmung und Unterbrechung der Verjährung; der Kasten sagt deshalb ‚wahrscheinlich‘ und nicht ‚verjährt‘.
-* Ob Arglist einen ausdrücklichen Verzicht (§ 929) ebenso aufhebt wie den Ausschluss nach § 928, sagt der Wortlaut nicht; der Baum endet dort mit ‚offen‘.
+* Die Frage, ob die Übergabe länger als Frist und drei Monate her ist, übergeht Hemmung und Unterbrechung der Verjährung; der Kasten sagt deshalb ‚meist verjährt‘.
 * Die Frist nach einer Reparatur (36 Monate) rechnet `VGG.Frist.fristMonate` nur für Verträge ab 1. Oktober 2026 (§ 29 Abs 4 VGG).
 
 ## Nicht modelliert
 
-* Digitale Leistungen allein, laufende digitale Dienste bei Waren (§ 10 Abs 2 VGG), lebende Tiere, Häuser und Wohnungen, Werkverträge, Kauf zwischen Unternehmern, Verträge vor 2022.
+* Digitale Leistungen allein, laufende digitale Dienste bei Waren (§ 10 Abs 2 VGG), lebende Tiere, Häuser und Wohnungen (dort nur ‚offen‘), Rechtsmängel (§ 28 Abs 2 VGG, § 933 Abs 3 Satz 2 ABGB), Werkverträge, Kauf zwischen Unternehmern, Verträge vor 2022.
 * Schadenersatz (§ 933a ABGB), Rückgriff des Händlers, Garantiebedingungen im Einzelnen.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Gewährleistung beim Kauf als Entscheidungsbaum (§§ 10 bis 12, 28 VGG; §§ 924, 928, 929, 932, 933 ABGB) | `mangel_gegenstand_wie_modell`, `mangel_beweis_wie_modell`, `behelf_wie_modell`, `privat_beweis_wie_modell`, `privat_verzicht_wie_modell`
+-- Modultabelle: Gewährleistung beim Kauf als Entscheidungsbaum (§§ 10 bis 12, 28 VGG; §§ 924, 928, 929, 932, 933 ABGB) | `mangel_gegenstand_wie_modell`, `mangel_fristen_wie_modell`, `mangel_beweis_wie_modell`, `behelf_wie_modell`, `privat_beweis_wie_modell`, `privat_verzicht_wie_modell`
 
 set_option autoImplicit false
 
@@ -56,6 +64,7 @@ inductive Sache where
   | ware
   | nurDigital
   | tier
+  | liegenschaft
   | unklar
   deriving DecidableEq, Repr
 
@@ -76,17 +85,19 @@ structure Lage where
   zeit : Zeit
   /-- Gebraucht und wirksam auf ein Jahr verkürzt (§ 10 Abs 4 VGG)? -/
   verkuerzt : Wertung
-  /-- Gekauft ab 1. Oktober 2026, schon repariert, Mangel binnen drei Jahren? -/
+  /-- Gekauft ab 1. Oktober 2026 und schon einmal vom Händler wegen eines Mangels repariert (später als zwei Jahre: Mangel binnen drei Jahren)? -/
   repariert : Wertung
-  /-- Ist die Gewährleistungsfrist mehr als drei Monate abgelaufen? -/
+  /-- Ist die Übergabe länger her als die Frist und drei Monate? -/
   verjaehrt : Wertung
 
 /-- Die Ergebnisse des ersten Bildes. -/
 inductive Blatt where
   | privatBild
   | anderesGeschaeft
+  | weiter
   | digital
   | tier
+  | liegenschaft
   | altesRecht
   | keinMangel
   | vermutet
@@ -110,14 +121,16 @@ def fragVerkaeufer : Frage Lage :=
     nor := "NOR40237862", url := linkGeltung }
 
 def fragSache : Frage Lage :=
-  { id := "sache", text := "Was haben Sie gekauft?", zahl := 4
-    antwort := fun i => if i = 0 then "eine Sache\n(auch mit\nSoftware)" else if i = 1 then "nur App,\nDownload, Abo" else if i = 2 then "ein Tier" else "anderes,\nweiß nicht"
-    wert := fun l => match l.sache with | .ware => 0 | .nurDigital => 1 | .tier => 2 | .unklar => 3
+  { id := "sache", text := "Was haben Sie gekauft?", zahl := 5
+    antwort := fun i => if i = 0 then "eine beweg-\nliche Sache\n(auch mit\nSoftware)" else if i = 1 then "nur App,\nDownload, Abo" else if i = 2 then "ein Tier" else if i = 3 then "Haus, Woh-\nnung, Grund" else "anderes,\nweiß nicht"
+    wert := fun l => match l.sache with | .ware => 0 | .nurDigital => 1 | .tier => 2 | .liegenschaft => 3 | .unklar => 4
     nor := "NOR40237862", url := linkGeltung }
 
-def nachZeit (id : String) (ende : Baum Lage Blatt) : Baum Lage Blatt :=
-  .fragen2 id "Ist Ihre Frist schon mehr\nals drei Monate abgelaufen?" Lage.verjaehrt "NOR40237889" (linkFrist `verjaehrungEnde) .nachfragen
-    (.blatt .verjaehrtOffen) ende
+def repFrage (id text : String) (ja nein : Baum Lage Blatt) : Baum Lage Blatt :=
+  .fragen2 id text Lage.repariert "NOR40279639" (linkFrist `fristMonate) .nachfragen ja nein
+
+def kurzFrage (id : String) (ja nein : Baum Lage Blatt) : Baum Lage Blatt :=
+  .fragen2 id "Gebraucht gekauft und einzeln\nausgehandelt: nur ein Jahr Frist?\n(Beim Auto nur, wenn älter als\nein Jahr ab Erstzulassung.)" Lage.verkuerzt "NOR40279639" (linkFrist `verkuerzungWirksam) .nachfragen ja nein
 
 def zeitFrage : Baum Lage Blatt :=
   .frage { id := "zeit", text := "Wann ist der Mangel aufgetreten,\ngerechnet ab der Übergabe?", zahl := 4
@@ -125,42 +138,64 @@ def zeitFrage : Baum Lage Blatt :=
            wert := fun l => match l.zeit with | .imErstenJahr => 0 | .imZweitenJahr => 1 | .spaeter => 2 | .unklar => 3
            nor := "NOR40237872", url := linkFrist `beweislage } fun i =>
     match i with
-    | ⟨0, _⟩ => nachZeit "alt-a" (.blatt .vermutet)
-    | ⟨1, _⟩ => .fragen2 "kurz" "Gebraucht gekauft und einzeln\nausgehandelt: nur ein Jahr Frist?\n(Beim Auto nur, wenn älter als\nein Jahr ab Erstzulassung.)" Lage.verkuerzt "NOR40279639" (linkFrist `verkuerzungWirksam) .nachfragen
-        (.blatt .fristVorbei) (nachZeit "alt-b" (.blatt .beweisen))
-    | ⟨2, _⟩ => .fragen2 "rep" "Gekauft ab 1. Oktober 2026,\nschon einmal repariert, und der\nMangel kam binnen drei Jahren?" Lage.repariert "NOR40279639" (linkFrist `fristMonate) .nachfragen
-        (nachZeit "alt-c" (.blatt .beweisen)) (.blatt .fristVorbei)
+    | ⟨0, _⟩ => .blatt .vermutet
+    | ⟨1, _⟩ => kurzFrage "kurz"
+        (repFrage "rep2" "Gekauft ab 1. Oktober 2026 und\nvom Händler wegen eines Mangels\nrepariert (nicht: ausgetauscht\noder selbst bezahlt)?" (.blatt .beweisen) (.blatt .fristVorbei))
+        (.blatt .beweisen)
+    | ⟨2, _⟩ => kurzFrage "kurz3" (.blatt .fristVorbei)
+        (repFrage "rep" "Gekauft ab 1. Oktober 2026, vom\nHändler wegen eines Mangels repa-\nriert, und der Mangel kam binnen\ndrei Jahren?" (.blatt .beweisen) (.blatt .fristVorbei))
     | ⟨_, _⟩ => .blatt .nachfragen
 
-def fristBaum : Baum Lage Blatt :=
+/-- Ab der Sache: Gibt es noch Gewährleistung (bewegliche Sache vom Unternehmen)? -/
+def fristTeil : Baum Lage Blatt :=
+  .fragen2 "alt2022" "Haben Sie vor dem\n1. Jänner 2022 gekauft?" Lage.vor2022 "NOR40018128" (linkAbgb `regelwerk) .nachfragen
+    (.blatt .altesRecht)
+    (.fragen2 "mangel" "Fehlt der Sache etwas, das\nvereinbart oder üblich ist?" Lage.mangel "NOR40237870" (docs `AustrianLawLean.VGG.Mangel `AustrianLawLean.VGG.Mangel.befund) .nachfragen
+      (.fragen2 "verj" "Ist die Übergabe länger als 2 Jahre\n3 Monate her? (Kurze Frist: 1 Jahr\n3 Monate. Einmal repariert:\n3 Jahre 3 Monate.)" Lage.verjaehrt "NOR40237889" (linkFrist `verjaehrungEnde) .nachfragen
+        (.blatt .verjaehrtOffen) zeitFrage)
+      (.blatt .keinMangel))
+
+/-- Wer hat was verkauft; `ware` setzt bei der beweglichen Sache fort. -/
+def artBaum (ware : Baum Lage Blatt) : Baum Lage Blatt :=
   .frage fragVerkaeufer fun i =>
     match i with
     | ⟨0, _⟩ => .frage fragSache fun j =>
         match j with
-        | ⟨0, _⟩ => .fragen2 "alt2022" "Haben Sie vor dem\n1. Jänner 2022 gekauft?" Lage.vor2022 "NOR40018128" (linkAbgb `regelwerk) .nachfragen
-            (.blatt .altesRecht)
-            (.fragen2 "mangel" "Fehlt der Sache etwas, das\nvereinbart oder üblich ist?" Lage.mangel "NOR40237870" (docs `AustrianLawLean.VGG.Mangel `AustrianLawLean.VGG.Mangel.befund) .nachfragen
-              zeitFrage (.blatt .keinMangel))
+        | ⟨0, _⟩ => ware
         | ⟨1, _⟩ => .blatt .digital
         | ⟨2, _⟩ => .blatt .tier
+        | ⟨3, _⟩ => .blatt .liegenschaft
         | ⟨_, _⟩ => .blatt .nachfragen
     | ⟨1, _⟩ => .blatt .privatBild
     | ⟨_, _⟩ => .blatt .anderesGeschaeft
 
+/-- Der ganze Weg (erstes und zweites Bild hintereinander). -/
+def fristBaum : Baum Lage Blatt := artBaum fristTeil
+
 def Blatt.kasten : Blatt → Kasten
-  | .privatBild => ⟨"privat", "Siehe das dritte Bild:\nKauf zwischen Privaten.", .ende, "NOR40018128", linkAbgb `regelwerk⟩
-  | .anderesGeschaeft => ⟨"anderes", "Offen: Das Bild gilt nicht. Zwischen\nUnternehmen gelten andere Regeln und\nkurze Rügefristen. Fragen Sie rasch\nIhre Kammer oder einen Anwalt.", .ende, "NOR40237862", linkGeltung⟩
-  | .digital => ⟨"digital", "Offen: Für App, Download und Abo\ngilt ein eigener Abschnitt. Melden\nSie den Fehler sofort schriftlich.\nBeratung: Arbeiterkammer.", .ende, "NOR40237877", linkGeltung⟩
-  | .tier => ⟨"tier", "Offen: Für Tiere gelten eigene\nRegeln mit sehr kurzen Fristen.\nMelden Sie den Mangel sofort.", .ende, "NOR40237220", linkGeltung⟩
+  | .weiter => ⟨"weiter", "Weiter im\nzweiten Bild.", .ende, "NOR40237862", linkGeltung⟩
+  | .privatBild => ⟨"privat", "Siehe das\nvierte Bild:\nKauf unter\nPrivaten.", .ende, "NOR40018128", linkAbgb `regelwerk⟩
+  | .anderesGeschaeft => ⟨"anderes", "Offen: Das Bild gilt\nnicht. Zwischen Unter-\nnehmen gelten kurze\nRügefristen. Fragen\nSie rasch Ihre\nKammer oder einen\nAnwalt.", .ende, "NOR40237862", linkGeltung⟩
+  | .digital => ⟨"digital", "Offen: Für App,\nDownload, Abo gilt\nein eigener Ab-\nschnitt. Melden Sie\nden Fehler sofort\nschriftlich.\nArbeiterkammer.", .ende, "NOR40237877", linkGeltung⟩
+  | .tier => ⟨"tier", "Offen: Bei Tieren\ngilt das ABGB, nicht\ndas Verbraucher-\ngesetz (meist 2\nJahre, manche Vieh-\nmängel 6 Wochen).\nSofort melden.", .ende, "NOR40237220", linkGeltung⟩
+  | .liegenschaft => ⟨"liegenschaft", "Offen: Für Haus und\nWohnung gilt das\nVerbrauchergesetz\nnicht. Meist 3 Jahre\nFrist. Fragen Sie\nrasch einen Anwalt.", .ende, "NOR40237220", linkVerj `gewaehrleistungEnde⟩
   | .altesRecht => ⟨"alt-recht", "Offen: Es gelten die alten Regeln.\nDie Fristen sind meist längst\nvorbei. Fragen Sie eine Beratung.", .ende, "NOR40018128", linkAbgb `regelwerk⟩
-  | .keinMangel => ⟨"kein-mangel", "Keine Gewährleistung. Fragen Sie\nnach Garantie oder Kulanz und lesen\nSie die Bedingungen.", .ende, "NOR40237870", linkBehelf⟩
-  | .vermutet => ⟨"vermutet", "Ja. Der Händler muss beweisen, dass\nder Mangel nicht von Anfang an da\nwar. Weiter im zweiten Bild.\nSchreiben Sie ihm sofort.", .ende, "NOR40237872", linkFrist `beweislage⟩
-  | .beweisen => ⟨"beweisen", "Ja, aber Sie müssen beweisen, dass\nder Mangel schon bei der Übergabe da\nwar. Weiter im zweiten Bild.\nSchreiben Sie dem Händler sofort.", .ende, "NOR40237872", linkFrist `beweislage⟩
-  | .verjaehrtOffen => ⟨"verjaehrt", "Offen: meist verjährt. Haben Sie den\nMangel rechtzeitig gemeldet, müssen\nSie eine offene Rechnung vielleicht\nnicht zahlen. Fragen Sie sofort.", .ende, "NOR40237889", linkFrist `verjaehrungEnde⟩
-  | .fristVorbei => ⟨"vorbei", "Keine Gewährleistung mehr. Bleibt:\nGarantie, Kulanz, bei Handy, Wasch-\nmaschine und einigen Geräten das\nRecht auf Reparatur beim Hersteller.", .ende, "NOR40279534", docs `AustrianLawLean.KSchG.Herstellerreparatur `AustrianLawLean.KSchG.Herstellerreparatur.pflichtAm⟩
+  | .keinMangel => ⟨"kein-mangel", "Keine Gewährleistung. Fragen Sie\nnach Garantie oder Kulanz. Gestohlen\noder verpfändet ist auch ein Mangel:\ndann fragen Sie eine Beratung.", .ende, "NOR40237870", linkBehelf⟩
+  | .vermutet => ⟨"vermutet", "Ja. Meist muss der Händler beweisen,\ndass der Mangel nicht von Anfang an\nda war. Sofort schreiben. Klagen bis\n3 Monate nach Fristende, Schreiben\nallein reicht nicht. Drittes Bild.", .ende, "NOR40237872", linkFrist `beweislage⟩
+  | .beweisen => ⟨"beweisen", "Ja, aber Sie müssen beweisen, dass\nder Mangel schon bei der Übergabe da\nwar. Sofort schreiben. Klagen bis\n3 Monate nach Fristende, Schreiben\nallein reicht nicht. Drittes Bild.", .ende, "NOR40237872", linkFrist `beweislage⟩
+  | .verjaehrtOffen => ⟨"verjaehrt", "Offen: meist verjährt. Ausnahmen:\nHändler hat repariert oder es ver-\nsprochen (Frist kann neu laufen),\ngestohlene oder verpfändete Ware,\noffene Rechnung nach Meldung.\nFragen Sie sofort.", .ende, "NOR40237889", linkFrist `verjaehrungEnde⟩
+  | .fristVorbei => ⟨"vorbei", "Meist keine Gewährleistung mehr. Hat\nder Händler repariert oder das ver-\nsprochen, kann die Frist neu laufen:\nsofort fragen. Gestohlene Ware: eigene\nFrist. Sonst Garantie, Kulanz, bei\nHandy u. a. Reparatur beim Hersteller.", .ende, "NOR40279534", docs `AustrianLawLean.KSchG.Herstellerreparatur `AustrianLawLean.KSchG.Herstellerreparatur.pflichtAm⟩
   | .nachfragen => ⟨"nachfragen", "Offen: Schreiben Sie dem Verkäufer\nsofort, was fehlt, und heben Sie den\nBeleg auf. Fragen Sie die Beratung\nder Arbeiterkammer.", .ende, "NOR40237889", linkFrist `verjaehrungEnde⟩
 
-/-! ## Zweites Bild: Was kann ich verlangen? -/
+/-! ## Drittes Bild: Was kann ich verlangen? -/
+
+/-- Welche der beiden Abhilfen gehen? -/
+inductive Abhilfen where
+  | beide
+  | eine
+  | keine
+  | unklar
+  deriving DecidableEq, Repr
 
 /-- Lage zu den Behelfen; alles darf unbekannt sein. -/
 structure LageB where
@@ -168,8 +203,8 @@ structure LageB where
   grund : Wertung
   /-- Hat der Unternehmer bewiesen, dass der Mangel geringfügig ist? -/
   geringfuegig : Wertung
-  /-- Geht eine der beiden Abhilfen nicht (unmöglich oder unverhältnismäßig)? -/
-  eineGehtNicht : Wertung
+  /-- Sind Reparatur und Austausch möglich und verhältnismäßig? -/
+  abhilfen : Abhilfen
 
 inductive BlattB where
   | minderung
@@ -179,14 +214,24 @@ inductive BlattB where
   | offenGrund
   deriving DecidableEq, Repr
 
+def geringFrage : Baum LageB BlattB :=
+  .frage { id := "gering", text := "Ist der Mangel nur eine Kleinigkeit?\n(Das muss der Händler beweisen.)", zahl := 2
+           antwort := fun i => if i = 0 then "ja, bewiesen" else "nein oder\nunklar"
+           wert := fun l => if l.geringfuegig = .ja then 0 else 1
+           nor := "NOR40279640", url := linkBehelf } fun i => if i = 0 then .blatt .minderung else .blatt .minderungOderAufloesung
+
 def behelfBaum : Baum LageB BlattB :=
   .fragen3 "grund" "Hat der Händler die Reparatur\nabgelehnt, zu spät oder ohne Erfolg\ngemacht, oder ist der Mangel sehr\nschwer (etwa gefährlich)?" LageB.grund "NOR40279640" linkBehelf
-    (.frage { id := "gering", text := "Ist der Mangel nur eine Kleinigkeit?\n(Das muss der Händler beweisen.)", zahl := 2
-              antwort := fun i => if i = 0 then "ja, bewiesen" else "nein oder\nunklar"
-              wert := fun l => if l.geringfuegig = .ja then 0 else 1
-              nor := "NOR40279640", url := linkBehelf } fun i => if i = 0 then .blatt .minderung else .blatt .minderungOderAufloesung)
-    (.fragen2 "eine" "Kann der Händler nur eines von beiden,\nweil das andere unmöglich oder viel\nzu teuer ist?" LageB.eineGehtNicht "NOR40279640" linkBehelf .offenGrund
-      (.blatt .dieAndere) (.blatt .wahl))
+    geringFrage
+    (.frage { id := "geht", text := "Gehen Reparatur und Austausch,\noder ist etwas davon unmöglich\noder viel zu teuer?", zahl := 4
+              antwort := fun i => if i = 0 then "beides\ngeht" else if i = 1 then "nur eines\ngeht" else if i = 2 then "keines\ngeht" else "weiß nicht"
+              wert := fun l => match l.abhilfen with | .beide => 0 | .eine => 1 | .keine => 2 | .unklar => 3
+              nor := "NOR40279640", url := linkBehelf } fun i =>
+      match i with
+      | ⟨0, _⟩ => .blatt .wahl
+      | ⟨1, _⟩ => .blatt .dieAndere
+      | ⟨2, _⟩ => geringFrage
+      | ⟨_, _⟩ => .blatt .offenGrund)
     (.blatt .offenGrund)
 
 def BlattB.kasten : BlattB → Kasten
@@ -196,15 +241,26 @@ def BlattB.kasten : BlattB → Kasten
   | .wahl => ⟨"wahl", "Sie wählen: Reparatur oder Austausch,\nkostenlos und in angemessener Zeit.\nGeld zurück gibt es jetzt noch nicht.", .ende, "NOR40279640", linkBehelf⟩
   | .offenGrund => ⟨"offen-grund", "Offen: Setzen Sie eine klare Frist\nfür Reparatur oder Austausch, am\nbesten schriftlich. Läuft sie ab,\nfragen Sie eine Beratung.", .ende, "NOR40279640", linkBehelf⟩
 
-/-! ## Drittes Bild: Kauf zwischen Privaten -/
+/-! ## Viertes Bild: Kauf zwischen Privaten -/
+
+/-- Was wurde zur Gewährleistung vereinbart (§ 929)? -/
+inductive Verzicht where
+  | keiner
+  /-- ‚Ohne Gewähr‘ oder ein anderer voller Verzicht. -/
+  | ganz
+  /-- ‚Gekauft wie besichtigt‘. -/
+  | wieBesichtigt
+  | unklar
+  deriving DecidableEq, Repr
 
 /-- Lage beim Kauf zwischen Privaten; alles darf unbekannt sein. -/
 structure LageP where
-  /-- Ausdrücklich auf Gewährleistung verzichtet (§ 929)? -/
-  verzicht : Wertung
-  /-- Eigenschaft zugesagt oder Mangel arglistig verschwiegen? -/
+  /-- Haus, Wohnung oder Grundstück? -/
+  liegenschaft : Wertung
+  verzicht : Verzicht
+  /-- Eigenschaft zugesagt, arglistig verschwiegen oder (nur beim Verzicht) völlig unbrauchbar? -/
   zusage : Wertung
-  /-- Fiel der Mangel beim Kauf in die Augen (§ 928)? -/
+  /-- Fiel der Mangel beim Kauf in die Augen (§ 928), bei ‚wie besichtigt‘: war er bei ordentlicher Besichtigung erkennbar? -/
   sichtbar : Wertung
   /-- Kam der Mangel innerhalb der Frist hervor (§ 933 Abs 1, 4)? -/
   inFrist : Wertung
@@ -213,8 +269,8 @@ structure LageP where
   sechs : Wertung
 
 inductive BlattP where
+  | liegenschaft
   | ausgeschlossen
-  | zusageOffen
   | vorbei
   | verjaehrtOffen
   | vermutet
@@ -222,37 +278,52 @@ inductive BlattP where
   | nachfragen
   deriving DecidableEq, Repr
 
-def zusageFrage (id : String) (nein : Baum LageP BlattP) : Baum LageP BlattP :=
-  .fragen2 id "Hat der Verkäufer die fehlende\nEigenschaft zugesagt oder den Mangel\nabsichtlich verschwiegen?" LageP.zusage "NOR12018653" (linkFaelle `gewaehrleistung928) .nachfragen
-    (.blatt .zusageOffen) nein
+def fristP : Baum LageP BlattP :=
+  .fragen2 "pverj" "Ist die Übergabe länger als\n2 Jahre 3 Monate her? (Andere Frist\nvereinbart: Frist plus 3 Monate.)" LageP.verjaehrt "NOR40237220" (linkVerj `verjaehrungEnde) .nachfragen
+    (.blatt .verjaehrtOffen)
+    (.fragen2 "infrist" "Trat der Mangel innerhalb von zwei\nJahren ab Übergabe auf? (Vereinbart:\ndiese Frist. Viehmängel: nur\n6 Wochen.)" LageP.inFrist "NOR40237220" (linkVerj `gewaehrleistungEnde) .nachfragen
+      (.fragen2 "sechs" "Trat er in den ersten sechs\nMonaten auf?" LageP.sechs "NOR40018129" (linkAbgb `uebergabelage) .nachfragen
+        (.blatt .vermutet) (.blatt .beweisen))
+      (.blatt .vorbei))
+
+def zusageFrage (id text : String) : Baum LageP BlattP :=
+  .fragen2 id text LageP.zusage "NOR12018653" (linkFaelle `gewaehrleistung928) .nachfragen fristP (.blatt .ausgeschlossen)
+
+def zusageVerzicht : Baum LageP BlattP :=
+  zusageFrage "zusage1" "Ist die fehlende Eigenschaft zugesagt\n(auch klar ohne Worte), wurde der\nMangel absichtlich verschwiegen, oder\nist die Sache völlig unbrauchbar?"
 
 def privatBaum : Baum LageP BlattP :=
-  .fragen3 "verzicht" "Haben Sie ausdrücklich auf\nGewährleistung verzichtet\n(etwa „ohne Gewähr“)?" LageP.verzicht "NOR12018654" (linkFaelle `anspruch929)
-    (zusageFrage "zusage1" (.blatt .ausgeschlossen))
-    (.fragen2 "sichtbar" "War der Mangel beim Anschauen\nvor dem Kauf offensichtlich?" LageP.sichtbar "NOR12018653" (linkFaelle `gewaehrleistung928) .nachfragen
-      (zusageFrage "zusage2" (.blatt .ausgeschlossen))
-      (.fragen2 "infrist" "Trat der Mangel innerhalb von zwei\nJahren ab Übergabe auf? (Kürzer,\nwenn Sie das vereinbart haben.)" LageP.inFrist "NOR40237220" (linkVerj `gewaehrleistungEnde) .nachfragen
-        (.fragen2 "pverj" "Ist diese Frist schon mehr als\ndrei Monate abgelaufen?" LageP.verjaehrt "NOR40237220" (linkVerj `verjaehrungEnde) .nachfragen
-          (.blatt .verjaehrtOffen)
-          (.fragen2 "sechs" "Trat er in den ersten sechs\nMonaten auf?" LageP.sechs "NOR40018129" (linkAbgb `uebergabelage) .nachfragen
-            (.blatt .vermutet) (.blatt .beweisen)))
-        (.blatt .vorbei)))
-    (.blatt .nachfragen)
+  .fragen2 "haus" "Haben Sie ein Haus, eine Wohnung\noder ein Grundstück gekauft?" LageP.liegenschaft "NOR40237220" (linkVerj `gewaehrleistungEnde) .nachfragen
+    (.blatt .liegenschaft)
+    (.frage { id := "verzicht", text := "Wurde vereinbart (auch nur im Inserat),\ndass Sie auf Gewährleistung verzichten?", zahl := 4
+              antwort := fun i => if i = 0 then "nein" else if i = 1 then "ja, etwa\n„ohne Gewähr“" else if i = 2 then "„gekauft wie\nbesichtigt“" else "weiß nicht"
+              wert := fun l => match l.verzicht with | .keiner => 0 | .ganz => 1 | .wieBesichtigt => 2 | .unklar => 3
+              nor := "NOR12018654", url := linkFaelle `anspruch929 } fun i =>
+      match i with
+      | ⟨0, _⟩ => .fragen2 "sichtbar" "War der Mangel beim Anschauen\nvor dem Kauf offensichtlich?" LageP.sichtbar "NOR12018653" (linkFaelle `gewaehrleistung928) .nachfragen
+          (zusageFrage "zusage2" "Wurde der Mangel absichtlich ver-\nschwiegen oder ausdrücklich zugesagt,\ndass die Sache fehlerfrei ist?") fristP
+      | ⟨1, _⟩ => zusageVerzicht
+      | ⟨2, _⟩ => .fragen2 "bes" "War der Mangel bei ordentlichem\nAnschauen zu erkennen?" LageP.sichtbar "NOR12018654" (linkFaelle `anspruch929) .nachfragen
+          zusageVerzicht fristP
+      | ⟨_, _⟩ => .blatt .nachfragen)
 
 def BlattP.kasten : BlattP → Kasten
-  | .ausgeschlossen => ⟨"p-aus", "Keine Gewährleistung. Ausnahmen kann\nes geben, etwa bei Täuschung. Fragen\nSie bei großem Schaden eine Beratung.", .ende, "NOR12018654", linkFaelle `anspruch929⟩
-  | .zusageOffen => ⟨"p-zusage", "Offen: Der Ausschluss wirkt vielleicht\nnicht. Schreiben Sie dem Verkäufer\nund sichern Sie die Zusage (Chat,\nInserat, Zeugen).", .ende, "NOR12018653", linkFaelle `gewaehrleistung928⟩
-  | .vorbei => ⟨"p-vorbei", "Keine Gewährleistung mehr. Bei\nabsichtlicher Täuschung gibt es\nandere Ansprüche.", .ende, "NOR40237220", linkVerj `gewaehrleistungEnde⟩
-  | .verjaehrtOffen => ⟨"p-verj", "Offen: meist verjährt. Haben Sie den\nMangel rechtzeitig gemeldet, müssen\nSie eine offene Rechnung vielleicht\nnicht zahlen. Fragen Sie sofort.", .ende, "NOR40237220", linkVerj `verjaehrungEnde⟩
-  | .vermutet => ⟨"p-vermutet", "Ja. Vermutet wird, dass der Mangel\nschon da war. Zuerst Reparatur oder\nAustausch verlangen. Klappt das\nnicht, Preis mindern oder Geld zurück.", .ende, "NOR40237219", linkAbgb `stehtZu⟩
-  | .beweisen => ⟨"p-beweisen", "Ja, aber Sie müssen beweisen, dass\nder Mangel schon bei Übergabe da war.\nZuerst Reparatur oder Austausch, erst\ndann Preis mindern oder Geld zurück.", .ende, "NOR40237219", linkAbgb `stehtZu⟩
+  | .liegenschaft => ⟨"p-haus", "Offen: Bei Häusern, Wohnungen und\nGrund gelten 3 Jahre Frist, oft mit\nbesonderen Klauseln. Fragen Sie rasch\neinen Anwalt.", .ende, "NOR40237220", linkVerj `gewaehrleistungEnde⟩
+  | .ausgeschlossen => ⟨"p-aus", "Meist keine Gewährleistung. Ausnahmen:\nTäuschung, Zusagen. Bei großem\nSchaden fragen Sie eine Beratung.", .ende, "NOR12018654", linkFaelle `anspruch929⟩
+  | .vorbei => ⟨"p-vorbei", "Meist keine Gewährleistung mehr. Hat\nder Verkäufer repariert oder das\nversprochen, kann die Frist neu laufen.\nGestohlene oder verpfändete Sache:\neigene Frist. Fragen Sie sofort.", .ende, "NOR40237220", linkVerj `gewaehrleistungEnde⟩
+  | .verjaehrtOffen => ⟨"p-verj", "Offen: meist verjährt. Ausnahmen:\nVerkäufer hat repariert oder es ver-\nsprochen, gestohlene Sache, offene\nRechnung nach Meldung.\nFragen Sie sofort.", .ende, "NOR40237220", linkVerj `verjaehrungEnde⟩
+  | .vermutet => ⟨"p-vermutet", "Ja. Meist wird vermutet, dass der\nMangel schon da war. Zuerst Reparatur\noder Austausch; dann Preis mindern,\nGeld zurück nur, wenn es keine\nKleinigkeit ist. Klagen bis 3 Monate\nnach Fristende.", .ende, "NOR40237219", linkAbgb `stehtZu⟩
+  | .beweisen => ⟨"p-beweisen", "Ja, aber Sie müssen beweisen, dass\nder Mangel schon bei Übergabe da war.\nZuerst Reparatur oder Austausch; dann\nPreis mindern, Geld zurück nur bei\nmehr als einer Kleinigkeit. Klagen\nbis 3 Monate nach Fristende.", .ende, "NOR40237219", linkAbgb `stehtZu⟩
   | .nachfragen => ⟨"p-nachfragen", "Offen: Schreiben Sie dem Verkäufer\nsofort, was fehlt, und heben Sie\nInserat und Nachrichten auf.", .ende, "NOR40237220", linkVerj `verjaehrungEnde⟩
 
+def artDiagramm : Diagramm :=
+  zeichnen "Die Ware ist mangelhaft: Welcher Kauf war es?\nUnsicher bei einer Frage? Melden Sie den Mangel sofort schriftlich." Blatt.kasten (artBaum (.blatt .weiter))
+
 def fristDiagramm : Diagramm :=
-  zeichnen "Beim Unternehmen gekauft: Gibt es noch Gewährleistung?\nUnsicher bei einer Frage? Melden Sie den Mangel sofort schriftlich." Blatt.kasten fristBaum
+  zeichnen "Beim Unternehmen gekauft: Gibt es noch Gewährleistung?\nUnsicher bei einer Frage? Melden Sie den Mangel sofort schriftlich." Blatt.kasten fristTeil
 
 def behelfDiagramm : Diagramm :=
-  zeichnen "Was darf ich verlangen?\nZuerst Reparatur oder Austausch, dann Preis oder Geld zurück." BlattB.kasten behelfBaum
+  zeichnen "Was darf ich verlangen? Zuerst Reparatur oder Austausch, dann Preis oder Geld zurück.\nKlagefrist: Gewährleistungsfrist plus 3 Monate. Schreiben allein wahrt sie nicht." BlattB.kasten behelfBaum
 
 def privatDiagramm : Diagramm :=
   zeichnen "Von privat gekauft: Gibt es Gewährleistung?\nUnsicher bei einer Frage? Melden Sie den Mangel sofort schriftlich." BlattP.kasten privatBaum
@@ -263,14 +334,17 @@ def privatDiagramm : Diagramm :=
 def lageW (zeit : Zeit) (verkuerzt repariert verjaehrt : Wertung) : Lage :=
   ⟨.unternehmerAnVerbraucher, .ware, .nein, .ja, zeit, verkuerzt, repariert, verjaehrt⟩
 
-/-- **Satz:** Die Antworten zu Ware, digitaler Leistung und Tier passen zu `VGG.Geltungsbereich.anwendung`, und die Jahresfrage zu `ABGB.Gewaehrleistung.regelwerk`. -/
+/-- **Satz:** Die Antworten zu Ware, digitaler Leistung, Tier und Haus passen zu `VGG.Geltungsbereich.anwendung`, und die Jahresfrage zu `ABGB.Gewaehrleistung.regelwerk`. -/
 theorem mangel_gegenstand_wie_modell (d : Datum) (g : Geltungsbereich.Gegenstand) (hg : g = .ware ∨ g = .wareMitDigitalemElement) :
     Geltungsbereich.anwendung { verbrauchergeschaeft := true, gegenstand := g } = .warenkauf ∧
     Geltungsbereich.anwendung { verbrauchergeschaeft := true, gegenstand := .digitaleLeistung, gegenZahlung := true } = .digitaleLeistung ∧
+    auswerten { lageW .unklar .nein .nein .nein with sache := .nurDigital } fristBaum = .digital ∧
     Geltungsbereich.anwendung { verbrauchergeschaeft := true, gegenstand := .lebendesTier } = .nichtAnwendbar ∧
+    auswerten { lageW .unklar .nein .nein .nein with sache := .tier } fristBaum = .tier ∧
+    auswerten { lageW .unklar .nein .nein .nein with sache := .liegenschaft } fristBaum = .liegenschaft ∧
     (ABGB.Gewaehrleistung.regelwerk { verbrauchergeschaeft := true, gegenstand := g } d = .abgbVor2022 ↔
       auswerten ⟨.unternehmerAnVerbraucher, .ware, .ofBool (decide (d.jahr < 2022)), .nein, .unklar, .nein, .nein, .nein⟩ fristBaum = .altesRecht) := by
-  refine ⟨by rcases hg with h | h <;> subst h <;> rfl, rfl, rfl, ?_⟩
+  refine ⟨by rcases hg with h | h <;> subst h <;> rfl, rfl, rfl, rfl, rfl, rfl, ?_⟩
   have h2 : ABGB.Gewaehrleistung.regelwerk { verbrauchergeschaeft := true, gegenstand := g } d = .abgbVor2022 ↔ d.jahr < 2022 := by
     unfold ABGB.Gewaehrleistung.regelwerk
     by_cases h : d.jahr < 2022
@@ -308,28 +382,85 @@ theorem mangel_beweis_wie_modell (u h : Datum) :
     · exact ⟨⟨fun x => Blatt.noConfusion x, fun x => absurd x c⟩, fun _ => rfl⟩
     · exact ⟨⟨fun x => Blatt.noConfusion x, fun x => absurd x c⟩, fun _ => rfl⟩
 
-/-- **Satz:** Die Zahlen in den Fragen: Verkürzt sind es 12 Monate, sonst 24, nach einer Reparatur (Kauf ab Oktober 2026) 36; im zweiten Jahr führt die Verkürzung zu ‚Frist vorbei‘, nach 36 Monaten die Reparatur zu ‚Sie beweisen‘. -/
+/-- Die Antwort auf die Zeitfrage zum Monat (ab Übergabe, ab 1 gezählt), in dem der Mangel auftritt. -/
+def zeitZuMonat (m : Nat) : Zeit := if m ≤ 12 then .imErstenJahr else if m ≤ 24 then .imZweitenJahr else .spaeter
+
+/-- **Satz:** Für jeden Monat, jede Verkürzung und jede Reparatur (Kauf ab Oktober 2026): Der Baum sagt ‚Händler beweist‘ oder ‚Sie beweisen‘ genau dann, wenn der Monat innerhalb von `VGG.Frist.fristMonate` liegt.
+    Die Reparaturfrage heißt nach zwei Jahren ‚und kam der Mangel binnen drei Jahren?‘. -/
+theorem mangel_fristen_wie_modell (m : Nat) (verk rep : Bool) :
+    let r := auswerten (lageW (zeitZuMonat m) (.ofBool verk) (.ofBool (rep && decide (m ≤ 36))) .nein) fristBaum
+    (r = .vermutet ∨ r = .beweisen) ↔ m ≤ Frist.fristMonate .ab1Oktober2026 verk (if rep then 1 else 0) := by
+  have hf : Frist.fristMonate .ab1Oktober2026 verk (if rep then 1 else 0) = (if verk then 12 else 24) + (if rep then 12 else 0) := by
+    unfold Frist.fristMonate; cases rep <;> simp
+  dsimp only
+  rw [hf]
+  unfold zeitZuMonat
+  by_cases h1 : m ≤ 12
+  · rw [ite_eq_left h1]
+    have e : auswerten (lageW .imErstenJahr (.ofBool verk) (.ofBool (rep && decide (m ≤ 36))) .nein) fristBaum = .vermutet := rfl
+    rw [e]
+    refine ⟨fun _ => ?_, fun _ => Or.inl rfl⟩
+    cases verk <;> cases rep <;> simp <;> omega
+  · rw [ite_eq_right h1]
+    by_cases h2 : m ≤ 24
+    · rw [ite_eq_left h2, decide_eq_true (show m ≤ 36 by omega)]
+      have e : auswerten (lageW .imZweitenJahr (.ofBool verk) (.ofBool (rep && true)) .nein) fristBaum =
+          if verk && !rep then .fristVorbei else .beweisen := by cases verk <;> cases rep <;> rfl
+      rw [e]
+      cases verk <;> cases rep <;> simp <;> omega
+    · rw [ite_eq_right h2]
+      by_cases h3 : m ≤ 36
+      · rw [decide_eq_true h3]
+        have e : auswerten (lageW .spaeter (.ofBool verk) (.ofBool (rep && true)) .nein) fristBaum =
+            if !verk && rep then .beweisen else .fristVorbei := by cases verk <;> cases rep <;> rfl
+        rw [e]
+        cases verk <;> cases rep <;> simp <;> omega
+      · rw [decide_eq_false h3]
+        have e : auswerten (lageW .spaeter (.ofBool verk) (.ofBool (rep && false)) .nein) fristBaum = .fristVorbei := by
+          cases verk <;> cases rep <;> rfl
+        rw [e]
+        cases verk <;> cases rep <;> simp <;> omega
+
+/-- **Satz:** Die Zahlen in den Fragen: Verkürzt 12 Monate, sonst 24, nach einer Reparatur (Kauf ab Oktober 2026) 36; verkürzt und repariert 24, ältere Verträge ohne Verlängerung. -/
 theorem mangel_fristzahlen :
     Frist.fristMonate .ab1Oktober2026 true 0 = 12 ∧ Frist.fristMonate .ab1Oktober2026 false 0 = 24 ∧ Frist.fristMonate .ab1Oktober2026 false 1 = 36 ∧
-    Frist.fristMonate .bis30September2026 false 1 = 24 ∧
-    auswerten (lageW .imZweitenJahr .ja .nein .nein) fristBaum = .fristVorbei ∧ auswerten (lageW .spaeter .nein .ja .nein) fristBaum = .beweisen ∧
-    auswerten (lageW .spaeter .nein .nein .nein) fristBaum = .fristVorbei ∧ auswerten (lageW .imErstenJahr .nein .nein .ja) fristBaum = .verjaehrtOffen := by
-  refine ⟨?_, ?_, ?_, ?_, rfl, rfl, rfl, rfl⟩ <;> decide
+    Frist.fristMonate .ab1Oktober2026 true 1 = 24 ∧ Frist.fristMonate .bis30September2026 false 1 = 24 ∧
+    auswerten (lageW .imErstenJahr .nein .nein .ja) fristBaum = .verjaehrtOffen := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, rfl⟩ <;> decide
 
-/-- **Satz:** Die Verjährungsfrage passt zu `VGG.Frist.einredeMoeglich`: Übergabe 10. März 2025, zwei Jahre, plus drei Monate: am 10. Juni 2027 noch rechtzeitig, am Tag danach nicht. -/
+/-- **Modellsatz** (nicht über den Baum) zur Verjährungsfrage, `VGG.Frist.einredeMoeglich`: Übergabe 10. März 2025, zwei Jahre, plus drei Monate: am 10. Juni 2027 noch rechtzeitig, am Tag danach nicht. -/
 theorem mangel_verjaehrung_grenze :
     Frist.einredeMoeglich ⟨2027, 6, 10⟩ ⟨2025, 3, 10⟩ 24 = .ja ∧ Frist.einredeMoeglich ⟨2027, 6, 11⟩ ⟨2025, 3, 10⟩ 24 = .nein := by
   decide +kernel
 
-/-- **Satz:** Zu jeder Lage der Gründe und der Abhilfen: Der Baum sagt Preisminderung oder Auflösung genau bei dem, was `behelfeW` bejaht; ohne Grund bleibt es bei Verbesserung oder Austausch. -/
-theorem behelf_wie_modell (v a : Behelfe.Abhilfelage) (g : Behelfe.Sekundaergruende) (q x : Bool) :
-    let l : LageB := ⟨g.vorhanden, .ofBool q, .ofBool x⟩
+/-- **Satz:** Zu jeder Lage der Gründe und der Abhilfen: Der Baum sagt Preisminderung oder Auflösung genau bei dem, was `behelfeW` bejaht; ohne Grund bleibt es bei Verbesserung oder Austausch
+    (außer wenn keines geht, `behelf_keine_abhilfe`). -/
+theorem behelf_wie_modell (v a : Behelfe.Abhilfelage) (g : Behelfe.Sekundaergruende) (q : Bool) (x : Abhilfen) (hx : x ≠ .keine) :
+    let l : LageB := ⟨g.vorhanden, .ofBool q, x⟩
     (auswerten l behelfBaum = .minderungOderAufloesung ↔ Behelfe.behelfeW true v a g q .aufloesung = .ja) ∧
     (auswerten l behelfBaum = .minderung ∨ auswerten l behelfBaum = .minderungOderAufloesung ↔ Behelfe.behelfeW true v a g q .preisminderung = .ja) ∧
     (g.vorhanden = .nein → Behelfe.behelfeW true v a g q .preisminderung = .nein ∧
-      (auswerten l behelfBaum = if x then .dieAndere else .wahl)) := by
-  cases h : g.vorhanden <;> cases q <;> cases x <;> simp [auswerten, behelfBaum, Baum.fragen3, drei, Frage.dreifach, Baum.fragen2, Frage.janein,
-    stelle, Behelfe.behelfeW, h, Wertung.ofBool, Wertung.und]
+      (auswerten l behelfBaum = match x with | .beide => .wahl | .eine => .dieAndere | _ => .offenGrund)) := by
+  have e : ∀ (w : Wertung) (q : Bool) (x : Abhilfen), auswerten ⟨w, .ofBool q, x⟩ behelfBaum =
+      (match w, x with
+        | .ja, _ => if q then .minderung else .minderungOderAufloesung
+        | .nein, .beide => .wahl
+        | .nein, .eine => .dieAndere
+        | .nein, .keine => if q then .minderung else .minderungOderAufloesung
+        | _, _ => .offenGrund) := by
+    intro w q x; cases w <;> cases q <;> cases x <;> rfl
+  dsimp only
+  rw [e]
+  cases h : g.vorhanden <;> cases q <;> cases x <;> first | exact absurd rfl hx | simp [Behelfe.behelfeW, h, Wertung.ofBool, Wertung.und]
+
+/-- **Satz:** Geht keine Abhilfe und verweigert der Händler sie, so bejaht `behelfeW` die Minderung, die Auflösung nur ohne erwiesene Kleinigkeit, und der Baum führt ohne weiteren Grund dorthin. -/
+theorem behelf_keine_abhilfe (q : Bool) (w : Wertung) (hw : w = .nein) :
+    let g : Behelfe.Sekundaergruende := { Behelfe.keineGruende with unternehmerVerweigert := true }
+    Behelfe.behelfeW true Behelfe.unmoeglich Behelfe.unmoeglich g q .preisminderung = .ja ∧
+    (Behelfe.behelfeW true Behelfe.unmoeglich Behelfe.unmoeglich g q .aufloesung = .ja ↔ q = false) ∧
+    auswerten ⟨w, .ofBool q, .keine⟩ behelfBaum = (if q then .minderung else .minderungOderAufloesung) := by
+  subst hw
+  cases q <;> refine ⟨by decide, by decide, rfl⟩
 
 /-- **Satz:** Beide Abhilfen möglich und verhältnismäßig: Dann sind Reparatur und Austausch wählbar; ist eine unmöglich, bleibt die andere. -/
 theorem behelf_wahl_wie_modell (g : Behelfe.Sekundaergruende) (q : Bool) :
@@ -338,8 +469,8 @@ theorem behelf_wahl_wie_modell (g : Behelfe.Sekundaergruende) (q : Bool) :
     Behelfe.behelfeW true Behelfe.unmoeglich Behelfe.beideMoeglich g q .verbesserung = .nein ∧
     Behelfe.behelfeW true Behelfe.unmoeglich Behelfe.beideMoeglich g q .austausch = .ja := ⟨rfl, rfl, rfl, rfl⟩
 
-/-- Lage beim Privatkauf: nicht verzichtet, nicht sichtbar, in der Frist, nicht verjährt. -/
-def lageP (inFrist sechs : Wertung) : LageP := ⟨.nein, .nein, .nein, inFrist, .nein, sechs⟩
+/-- Lage beim Privatkauf: keine Liegenschaft, kein Verzicht, nicht sichtbar, in der Frist, nicht verjährt. -/
+def lageP (inFrist sechs : Wertung) : LageP := ⟨.nein, .keiner, .nein, .nein, inFrist, .nein, sechs⟩
 
 /-- **Satz:** Privatkauf: Für jede Übergabe und jedes spätere Hervorkommen sagt der Baum ‚vermutet‘ genau bei `ABGB.Gewaehrleistung.uebergabelage`. -/
 theorem privat_beweis_wie_modell (u h : Datum) (hu : Datum.lt h u = false) :
@@ -353,15 +484,14 @@ theorem privat_beweis_wie_modell (u h : Datum) (hu : Datum.lt h u = false) :
   · rw [decide_eq_true c]; exact ⟨fun _ => c, fun _ => rfl⟩
   · rw [decide_eq_false c]; exact ⟨fun x => BlattP.noConfusion x, fun x => absurd x c⟩
 
-/-- **Satz:** Verzicht ohne Zusage: Der Baum sagt ‚keine Gewährleistung‘, wie `anspruch929`; mit Zusage oder Arglist ‚offen‘. Offensichtlicher Mangel ohne Arglist und Zusage schließt ebenso aus (`gewaehrleistung928`). -/
-theorem privat_verzicht_wie_modell :
-    ABGB.GewaehrleistungFaelle.anspruch929 .mitZusage .nein .ja .nein = .ausgeschlossen ∧
-    auswerten ⟨.ja, .nein, .nein, .ja, .nein, .ja⟩ privatBaum = .ausgeschlossen ∧
-    auswerten ⟨.ja, .ja, .nein, .ja, .nein, .ja⟩ privatBaum = .zusageOffen ∧
-    ABGB.GewaehrleistungFaelle.gewaehrleistung928 .ja .nein .nein .nein = .ausgeschlossen ∧
-    auswerten ⟨.nein, .nein, .ja, .ja, .nein, .ja⟩ privatBaum = .ausgeschlossen ∧
-    auswerten ⟨.nein, .ja, .ja, .ja, .nein, .ja⟩ privatBaum = .zusageOffen := by
-  refine ⟨by decide, rfl, rfl, by decide, rfl, rfl⟩
+/-- **Satz:** Voller Verzicht: Der Baum sagt ‚keine Gewährleistung‘ genau dann, wenn `anspruch929` in der Lesart mit Zusage ausschließt. Offensichtlicher Mangel ohne Verzicht: genau dann, wenn
+    `gewaehrleistung928` ausschließt. Mit Zusage oder Arglist geht es in beiden Fällen zu den Fristen. -/
+theorem privat_verzicht_wie_modell (z g : Bool) :
+    (auswerten ⟨.nein, .ganz, .ofBool z, .nein, .ja, .nein, .ja⟩ privatBaum = .ausgeschlossen ↔
+      ABGB.GewaehrleistungFaelle.anspruch929 .mitZusage .nein .ja (.ofBool z) = .ausgeschlossen) ∧
+    (auswerten ⟨.nein, .keiner, .ofBool (g || z), .ja, .ja, .nein, .ja⟩ privatBaum = .ausgeschlossen ↔
+      ABGB.GewaehrleistungFaelle.gewaehrleistung928 .ja .nein (.ofBool g) (.ofBool z) = .ausgeschlossen) := by
+  cases z <;> cases g <;> decide
 
 /-- **Satz:** Privatkauf: Zwei Jahre nach § 933 ohne Vereinbarung (bewegliche Sache), und zuerst Reparatur oder Austausch (§ 932). -/
 theorem privat_frist_und_behelf :
@@ -379,40 +509,42 @@ theorem mangel_herstellerreparatur :
 
 /-! ## Jedes Ergebnis ist erreichbar und das Bild in Ordnung -/
 
-/-- **Satz:** Jedes Ergebnis der drei Bilder ist erreichbar. -/
+/-- **Satz:** Jedes Ergebnis der Bilder ist erreichbar. -/
 theorem mangel_jedes_blatt :
     [(⟨.privatAnPrivat, .ware, .nein, .ja, .unklar, .nein, .nein, .nein⟩ : Lage), ⟨.anderes, .ware, .nein, .ja, .unklar, .nein, .nein, .nein⟩,
       ⟨.unternehmerAnVerbraucher, .nurDigital, .nein, .ja, .unklar, .nein, .nein, .nein⟩, ⟨.unternehmerAnVerbraucher, .tier, .nein, .ja, .unklar, .nein, .nein, .nein⟩,
       ⟨.unternehmerAnVerbraucher, .ware, .ja, .ja, .unklar, .nein, .nein, .nein⟩, ⟨.unternehmerAnVerbraucher, .ware, .nein, .nein, .unklar, .nein, .nein, .nein⟩,
       lageW .imErstenJahr .nein .nein .nein, lageW .imZweitenJahr .nein .nein .nein, lageW .imErstenJahr .nein .nein .ja, lageW .imZweitenJahr .ja .nein .nein,
-      lageW .unklar .nein .nein .nein].map (auswerten · fristBaum) =
-      [.privatBild, .anderesGeschaeft, .digital, .tier, .altesRecht, .keinMangel, .vermutet, .beweisen, .verjaehrtOffen, .fristVorbei, .nachfragen] ∧
-    [(⟨.ja, .ja, .nein⟩ : LageB), ⟨.ja, .nein, .nein⟩, ⟨.nein, .nein, .ja⟩, ⟨.nein, .nein, .nein⟩, ⟨.offen, .nein, .nein⟩].map (auswerten · behelfBaum) =
+      lageW .unklar .nein .nein .nein, { lageW .unklar .nein .nein .nein with sache := .liegenschaft }].map (auswerten · fristBaum) =
+      [.privatBild, .anderesGeschaeft, .digital, .tier, .altesRecht, .keinMangel, .vermutet, .beweisen, .verjaehrtOffen, .fristVorbei, .nachfragen, .liegenschaft] ∧
+    [(⟨.ja, .ja, .beide⟩ : LageB), ⟨.ja, .nein, .beide⟩, ⟨.nein, .nein, .eine⟩, ⟨.nein, .nein, .beide⟩, ⟨.offen, .nein, .beide⟩].map (auswerten · behelfBaum) =
       [.minderung, .minderungOderAufloesung, .dieAndere, .wahl, .offenGrund] ∧
-    [(⟨.ja, .nein, .nein, .ja, .nein, .ja⟩ : LageP), ⟨.ja, .ja, .nein, .ja, .nein, .ja⟩, lageP .nein .ja, ⟨.nein, .nein, .nein, .ja, .ja, .ja⟩,
-      lageP .ja .ja, lageP .ja .nein, ⟨.offen, .nein, .nein, .ja, .nein, .ja⟩].map (auswerten · privatBaum) =
-      [.ausgeschlossen, .zusageOffen, .vorbei, .verjaehrtOffen, .vermutet, .beweisen, .nachfragen] := by
+    [(⟨.nein, .ganz, .nein, .nein, .ja, .nein, .ja⟩ : LageP), lageP .nein .ja, ⟨.nein, .keiner, .nein, .nein, .ja, .ja, .ja⟩,
+      lageP .ja .ja, lageP .ja .nein, ⟨.nein, .unklar, .nein, .nein, .ja, .nein, .ja⟩, ⟨.ja, .keiner, .nein, .nein, .ja, .nein, .ja⟩].map (auswerten · privatBaum) =
+      [.ausgeschlossen, .vorbei, .verjaehrtOffen, .vermutet, .beweisen, .nachfragen, .liegenschaft] := by
   decide +kernel
 
 theorem mangel_anfang :
-    (fristDiagramm.knoten.filter (fun k => decide (k.art = .anfang))).map (·.id) = ["von"] ∧
+    (artDiagramm.knoten.filter (fun k => decide (k.art = .anfang))).map (·.id) = ["von"] ∧
+    (fristDiagramm.knoten.filter (fun k => decide (k.art = .anfang))).map (·.id) = ["alt2022"] ∧
     (behelfDiagramm.knoten.filter (fun k => decide (k.art = .anfang))).map (·.id) = ["grund"] ∧
-    (privatDiagramm.knoten.filter (fun k => decide (k.art = .anfang))).map (·.id) = ["verzicht"] := by decide +kernel
+    (privatDiagramm.knoten.filter (fun k => decide (k.art = .anfang))).map (·.id) = ["haus"] := by decide +kernel
 
 /-- **Satz:** Jeder Kasten ‚Offen‘ steht in seinem Bild. -/
 theorem mangel_offen_sichtbar :
-    offeneGezeichnet Blatt.kasten [fristBaum] = true ∧ offeneGezeichnet BlattB.kasten [behelfBaum] = true ∧
+    offeneGezeichnet Blatt.kasten [artBaum (.blatt .weiter)] = true ∧ offeneGezeichnet Blatt.kasten [fristTeil] = true ∧ offeneGezeichnet BlattB.kasten [behelfBaum] = true ∧
     offeneGezeichnet BlattP.kasten [privatBaum] = true := by decide +kernel
 
 theorem mangel_verlinkt :
-    alleKnotenVerlinkt fristDiagramm = true ∧ alleKnotenVerlinkt behelfDiagramm = true ∧ alleKnotenVerlinkt privatDiagramm = true := by
+    alleKnotenVerlinkt artDiagramm = true ∧ alleKnotenVerlinkt fristDiagramm = true ∧ alleKnotenVerlinkt behelfDiagramm = true ∧ alleKnotenVerlinkt privatDiagramm = true := by
   decide +kernel
 
-theorem mangel_wohlgeformt : fristDiagramm.Wohlgeformt ∧ behelfDiagramm.Wohlgeformt ∧ privatDiagramm.Wohlgeformt := by
+theorem mangel_wohlgeformt : artDiagramm.Wohlgeformt ∧ fristDiagramm.Wohlgeformt ∧ behelfDiagramm.Wohlgeformt ∧ privatDiagramm.Wohlgeformt := by
   decide +kernel
 
 /-- **Satz:** Von jedem Kasten führt zu jeder Antwort höchstens ein Pfeil. -/
 theorem mangel_pfeile_eindeutig :
+    (artDiagramm.kanten.map fun k => k.von ++ "|" ++ k.beschriftung).Nodup ∧
     (fristDiagramm.kanten.map fun k => k.von ++ "|" ++ k.beschriftung).Nodup ∧ (behelfDiagramm.kanten.map fun k => k.von ++ "|" ++ k.beschriftung).Nodup ∧
     (privatDiagramm.kanten.map fun k => k.von ++ "|" ++ k.beschriftung).Nodup := by
   decide +kernel

@@ -152,10 +152,12 @@ inductive RuecktrittsAusnahme where
   | oeffentlicheVersteigerung
   deriving DecidableEq, Repr
 
-/-- § 18 Abs 4: Kippt ein unerbetener Besuch (in der Wohnung oder auf einem Ausflug) einen Teil der Ausnahmen? Er hat stattgefunden trotz erkennbaren Widerspruchs (Z 1),
+/-- § 18 Abs 4: Kippt ein unerbetener Besuch in der Wohnung oder ein Ausflug einen Teil der Ausnahmen? Lesart: Beim Ausflug braucht es kein ‚unerbeten‘ (Wortlaut „eines unerbetenen Besuchs …
+    in der Wohnung … oder auf einem Ausflug“; RL 2019/2161 zur Änderung von Art 16 RL 2011/83 nennt die Ausflüge neben den unerbetenen Besuchen ohne dieses Beiwort);
+    die Gegenlesart bezieht ‚unerbeten‘ auch auf den Ausflug. Er hat stattgefunden trotz erkennbaren Widerspruchs (Z 1),
     zwischen 20 und 7 Uhr oder an Sonn- oder Feiertag (Z 2), mit Zahlung von mehr als 250 € am Tag des Abschlusses im Beisein des Unternehmers (Z 3) oder gegen die GewO (Z 4). -/
-def unterDruck (unerbeten trotzWiderspruch nachtOderFeiertag : Bool) (sofortZahlungCent : Nat) (gegenGewO : Bool) : Bool :=
-  unerbeten && (trotzWiderspruch || nachtOderFeiertag || decide (25000 < sofortZahlungCent) || gegenGewO)
+def unterDruck (unerbetenOderAusflug trotzWiderspruch nachtOderFeiertag : Bool) (sofortZahlungCent : Nat) (gegenGewO : Bool) : Bool :=
+  unerbetenOderAusflug && (trotzWiderspruch || nachtOderFeiertag || decide (25000 < sofortZahlungCent) || gegenGewO)
 
 /-- Sachverhalt eines Fernabsatz- oder Auswärtsgeschäfts (§§ 11, 12, 15, 18 FAGG). -/
 structure FernabsatzKauf where

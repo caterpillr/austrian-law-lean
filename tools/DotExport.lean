@@ -115,6 +115,7 @@ def beispiele : List (String × Diagramm) :=
     ("urne-zuhause", Bestattung.Diagramm.diagramm),
     ("wahlen-gemeinde", Wahlen.DiagrammGemeinde.diagramm),
     ("polizeikontrolle", SPG.DiagrammAusweis.diagramm),
+    ("kaufen-art", VGG.DiagrammMangel.artDiagramm),
     ("kaufen-maengel", VGG.DiagrammMangel.fristDiagramm),
     ("kaufen-behelfe", VGG.DiagrammMangel.behelfDiagramm),
     ("kaufen-privat", VGG.DiagrammMangel.privatDiagramm),
