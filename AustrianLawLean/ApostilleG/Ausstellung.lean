@@ -9,7 +9,7 @@ Keine Rechtsauskunft. Siehe README.
 ## Zitierte Bestimmungen
 
 Quelle: RIS, Bundesrecht, Apostillegesetz, Gesetzesnummer 10002119, Fassung in Kraft am 29. Dezember 2026.
-CC BY 4.0. Dokumentnummern der geltenden Fassung: § 1 `NOR12027808`, § 3 `NOR40192243`, § 5 `NOR40192244`,
+CC BY 4.0. Dokumentnummern der geltenden Fassung: § 3 `NOR40192243`, § 5 `NOR40192244`,
 § 6 `NOR40192245`. Die frühere Fassung von § 3 (bis 30. Juni 2017, `NOR12027810`) ist nicht modelliert.
 
 § 3 Z 1: „der Bundesminister für Europa, Integration und Äußeres hinsichtlich aller Urkunden, die“ […] „vom Bundespräsidenten
