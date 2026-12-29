@@ -35,6 +35,9 @@ Nach dem RIS gelten § 177 seit 19. Oktober 1995, § 178 seit 1. September 2017,
 
 * **„Mindestens jährlich“ (§ 177 Abs 2):** Kalenderjahr oder Abstand von höchstens einem Jahr. Im Abstand bis zu einem Jahr ist die Pflicht
   nach beiden Lesarten nicht verletzt, ab einem ganz verstrichenen Kalenderjahr nach beiden, dazwischen `offen`.
+* **Vorlaufzeiten und Frühjahr 2020:** Die Woche der Verlautbarung und die 48 Stunden vor der Versammlung (§ 179 Abs 2, 3) sowie das
+  „jährlich“ sind keine Fristen, die die COVID-19-Begleitgesetze unterbrochen hätten (Lesart); die Vierwochenfrist läuft über die Bausteine
+  mit dem Frühjahr 2020.
 * **Vier Wochen (§ 179 Abs 1):** ab dem Tag, an dem der hinreichend unterstützte Antrag vorliegt.
 * **Ergänzung (§ 178 Abs 5):** Der Text nennt keinen Beginn der sechs Wochen; er ist eine Eingabe.
 * **Frist zur Erläuterung (§ 182 Abs 3):** Für Eingaben nennt der Text keine Mindestfrist.
@@ -50,7 +53,7 @@ Zu §§ 177 bis 186 keine Rechtssätze in der Abfrage vom 28. Dezember 2026.
 
 * **Versammlung im Ortsteil:** In einem Ortsteil reichen 15 Unterschriften erst ab 15 Stimmberechtigten dort; bis 300 sind es genau 15
   (`versammlung_teil_bis_300`).
-* **Anonym:** Eine anonyme Eingabe ist nie zu behandeln, gleich was sie begehrt (`anonym_nie`).
+* **Anonym:** Eine anonyme Eingabe ist nie zu behandeln, gleich was sie begehrt (`stmkvolksrechteg_anonym_nie`).
 
 ## Nicht modelliert
 
@@ -60,7 +63,7 @@ Zu §§ 177 bis 186 keine Rechtssätze in der Abfrage vom 28. Dezember 2026.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 177 bis 179, 181, 182, 185 und 186 Stmk VolksrechteG (Gemeindeversammlung, Eingaben, Beschwerden) | `versammlung_teil_bis_300`, `anonym_nie`, `erlaeuterung_beschwerde_grenze`
+-- Modultabelle: §§ 177 bis 179, 181, 182, 185 und 186 Stmk VolksrechteG (Gemeindeversammlung, Eingaben, Beschwerden) | `versammlung_teil_bis_300`, `stmkvolksrechteg_anonym_nie`, `erlaeuterung_beschwerde_grenze`
 
 namespace AustrianLawLean.StmkVolksrechteG
 
@@ -165,7 +168,7 @@ def eingabeBehandlungEntfaellt (erforderlich eingeladen mitHinweis erlaeutert : 
   else if mitHinweis then .ja else .offen
 
 /-- Eine anonyme Eingabe ist nie zu behandeln. -/
-theorem anonym_nie (b a : Wertung) : eingabeZuBehandeln false b a = .nein := by cases b <;> cases a <;> rfl
+theorem stmkvolksrechteg_anonym_nie (b a : Wertung) : eingabeZuBehandeln false b a = .nein := by cases b <;> cases a <;> rfl
 
 theorem eingabe_grenze :
     eingabeZuBehandeln true .ja .ja = .ja ∧ eingabeZuBehandeln true .nein .ja = .nein ∧

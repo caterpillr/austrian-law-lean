@@ -37,7 +37,7 @@ Wortlaut (Auszug):
 
 Nach dem RIS gelten §§ 130, 137, 141, 143, 152 seit 14. Oktober 2005 (§ 195 Abs 5), § 142 seit 5. September 2014, §§ 138, 139, 145, 153, 154
 seit 1. Jänner 1987 (§ 194). Am 14. Oktober 2005 laufende Verfahren sind nach dem früheren Recht zu Ende zu führen (§ 193a): Die mit `…Ab`
-bezeichneten Funktionen nehmen den Tag der Einleitung und geben davor `none`.
+bezeichneten Funktionen nehmen als `stichtag` den Tag der Einleitung und geben davor `none`.
 
 ## Lesarten
 
@@ -216,14 +216,14 @@ theorem einspruch_abstimmung_grenze :
 
 /-! ## Fassungsgrenze -/
 
-/-- § 130 Abs 2 für ein am `einleitung` eingeleitetes Verfahren; vor dem 14. Oktober 2005 gibt das Modell keine Antwort (§ 193a). -/
-def abstimmungFindetStattAb (einleitung : Datum) (gleichzeitig : Bool) (eigenerWirkungsbereich personenOderWahl : Wertung) :
+/-- § 130 Abs 2 für ein am `stichtag` eingeleitetes Verfahren; vor dem 14. Oktober 2005 gibt das Modell keine Antwort (§ 193a). -/
+def abstimmungFindetStattAb (stichtag : Datum) (gleichzeitig : Bool) (eigenerWirkungsbereich personenOderWahl : Wertung) :
     Option Wertung :=
-  mitFassung ⟨2005, 10, 14⟩ einleitung (abstimmungFindetStatt gleichzeitig eigenerWirkungsbereich personenOderWahl)
+  mitFassung ⟨2005, 10, 14⟩ stichtag (abstimmungFindetStatt gleichzeitig eigenerWirkungsbereich personenOderWahl)
 
 /-- § 152 in der Fassung seit 14. Oktober 2005. -/
-def abstimmungEinspruchZulaessigAb (einleitung : Datum) (stimmberechtigte : Nat) (verlautbarung einspruch : Datum) : Option Wertung :=
-  mitFassung ⟨2005, 10, 14⟩ einleitung (abstimmungEinspruchZulaessig stimmberechtigte verlautbarung einspruch)
+def abstimmungEinspruchZulaessigAb (stichtag : Datum) (stimmberechtigte : Nat) (verlautbarung einspruch : Datum) : Option Wertung :=
+  mitFassung ⟨2005, 10, 14⟩ stichtag (abstimmungEinspruchZulaessig stimmberechtigte verlautbarung einspruch)
 
 theorem abstimmung_fassung_grenze :
     abstimmungFindetStattAb ⟨2005, 10, 13⟩ true .ja .nein = none ∧ abstimmungFindetStattAb ⟨2005, 10, 14⟩ true .ja .nein = some .ja ∧
