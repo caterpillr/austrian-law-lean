@@ -138,10 +138,10 @@ def BlattM.kasten : BlattM → Kasten
   | .keinSchutz => { id := "m-kein", text := "Dieser Schutz gilt\nnicht. In Karenz: Bild\n3. Sonst Anfechtung\nprüfen (2 Wochen ab\nZugang, bei\nDiskriminierung 14\nTage). Lehrlinge: eigene\nRegeln.", nor := "NOR40178133", url := linkMutter `inSchutzfrist }
   | .probe => { id := "m-probe", text := "Dieser Schutz hilft hier\nnicht. Wegen der\nSchwangerschaft darf\ntrotzdem nicht gelöst\nwerden: Klage binnen 14\nTagen ab Zugang (oder\nSchadenersatz binnen 6\nMonaten).", nor := "NOR40151376", url := linkMutter `aufloesung }
   | .frei => { id := "m-frei", text := "Nicht von selbst\nunwirksam. Wegen\nSchwangerschaft\nanfechtbar: Klage binnen\n2 Wochen ab Ausspruch\nder Kündigung. Sofort\nzur AK.", nor := "NOR40178133", url := linkMutter `anfechtbarFrei }
-  | .fehlgeburt => { id := "m-fg", text := "Die Kündigung ist\nunwirksam, auch wenn er\nnichts wusste. Sofort\nwidersprechen, am besten\nschriftlich mit\nNachweis. Zur AK.", nor := "NOR40178133", url := linkMutter `kuendigung }
+  | .fehlgeburt => { id := "m-fg", text := "Die Kündigung ist\nunwirksam, auch wenn er\nnichts wusste. Sofort\nwidersprechen, am besten\nschriftlich mit\nNachweis. Zur AK.\nUnsicher? Auch binnen\n2 Wochen klagen.", nor := "NOR40178133", url := linkMutter `kuendigung }
   | .entlassung => { id := "m-entl", text := "Eine Entlassung braucht\nvorher das Gericht. Nur\nbei schweren Gründen\ngeht es nachträglich.\nSofort widersprechen und\nzur AK.", nor := "NOR40178133", url := linkMutter `kuendigung }
   | .zugestimmt => { id := "m-zust", text := "Die Kündigung kann\nwirksam sein. Lesen Sie\ndas Urteil und fragen\nSie sofort, ob noch ein\nRechtsmittel läuft (kurze\nFrist).", nor := "NOR40178133", url := linkMutter `gerichtlicheZustimmungErteilbar }
-  | .unwirksam => { id := "m-unw", text := "Die Kündigung ist\nunwirksam. Sofort sagen,\ndass Sie weiter arbeiten\nwollen, am besten\nschriftlich mit Nachweis.\nProbezeit oder freier\nVertrag möglich? Dann\nbinnen 2 Wochen klagen.", nor := "NOR40178133", url := linkMutter `kuendigung }
+  | .unwirksam => { id := "m-unw", text := "Die Kündigung ist\nunwirksam. Sofort sagen,\ndass Sie weiter arbeiten\nwollen, am besten\nschriftlich mit Nachweis.\nUnsicher (Probezeit,\nfreier Vertrag)? Auch\nbinnen 2 Wochen klagen.", nor := "NOR40178133", url := linkMutter `kuendigung }
   | .melden => { id := "m-meld", text := "Heute melden, mit\närztlicher Bestätigung,\nam besten eingeschrieben.\nSind die 5 Arbeitstage\nnoch nicht vorbei, ist\ndie Kündigung dann\nunwirksam. Sonst trotzdem\nmelden und zur AK.\nProbezeit oder freier\nVertrag: 2 Wochen Klage.", nor := "NOR40178133", url := linkMutter `kuendigung }
   | .nachholen => { id := "m-nach", text := "Offen: Ohne eigene\nSchuld zu spät? Sofort\nnachholen. Sonst gilt\nder Schutz meist nicht.\nAnfechtung: 2 Wochen ab\nZugang. Zur AK.", nor := "NOR40178133", url := linkMutter `kuendigung }
 
@@ -192,7 +192,7 @@ def BlattK.kasten : BlattK → Kasten
   | .vorbei => { id := "k-ende", text := "Dieser Karenzschutz ist\nvorbei. Prüfen Sie die\nanderen Bilder und die\nAnfechtung (2 Wochen ab\nZugang, bei\nDiskriminierung 14 Tage).", nor := "NOR40255811", url := linkKarenz `karenzSchutz }
   | .vorbeiTeilzeit => { id := "k-tende", text := "Dieser Teilzeitschutz\nist vorbei. Prüfen Sie\ndie anderen Bilder und\ndie Anfechtung (2 Wochen\nab Zugang, bei\nDiskriminierung 14 Tage).", nor := "NOR40255819", url := linkKarenz `teilzeitSchutz }
   | .motiv => { id := "k-motiv", text := "Kein fester Schutz mehr.\nAnfechtbar, wenn wegen\nder Teilzeit gekündigt\nwird: Begründung binnen 5\nKalendertagen ab Zugang\nschriftlich verlangen und\nsofort klagen.", nor := "NOR40255819", url := linkKarenz `anfechtbarAbs2 }
-  | .schutz => { id := "k-schutz", text := "Kündigung nur mit\nvorheriger Zustimmung\ndes Gerichts, sonst\nunwirksam. Sofort\nwidersprechen, am besten\nschriftlich mit\nNachweis.", nor := "NOR40255811", url := linkKarenz `karenzSchutz }
+  | .schutz => { id := "k-schutz", text := "Kündigung nur mit\nvorheriger Zustimmung\ndes Gerichts, sonst\nunwirksam. Sofort\nwidersprechen, am besten\nschriftlich mit\nNachweis. Unsicher? Auch\nbinnen 2 Wochen ab\nZugang anfechten.", nor := "NOR40255811", url := linkKarenz `karenzSchutz }
 
 /-! ## Drittes Bild: Heer, Zivildienst, Betriebsrat, Sterbebegleitung -/
 
@@ -240,7 +240,7 @@ def dienstBildBaum : Baum LageD BlattD := dienstOben (.blatt .weiter)
 def BlattD.kasten : BlattD → Kasten
   | .weiter => { id := "d-weiter", text := "Weiter in Bild 5.", nor := "NOR12097095", url := linkBr }
   | .keinSchutz => { id := "d-kein", text := "Keiner dieser Gründe.\nBild 6 und Anfechtung\nprüfen (2 Wochen ab\nZugang). Lehrlinge: eigene\nRegeln.", nor := "NOR40047448", url := linkApsg }
-  | .dienst => { id := "d-ja", text := "Nur mit Zustimmung des\nGerichts, sonst\nunwirksam. Sofort\nwidersprechen, am besten\nschriftlich. Bei langen\nDiensten endet der Schutz\nfrüher: nachfragen.", nor := "NOR40047448", url := linkApsg }
+  | .dienst => { id := "d-ja", text := "Nur mit Zustimmung des\nGerichts, sonst\nunwirksam. Sofort\nwidersprechen, am besten\nschriftlich. Bei langen\nDiensten endet der Schutz\nfrüher. Unsicher? Auch\nbinnen 2 Wochen ab\nZugang anfechten.", nor := "NOR40047448", url := linkApsg }
   | .dienstMelden => { id := "d-meld", text := "Offen: Sofort mitteilen,\nmit Einberufung. Hilft bis\n3 Arbeitstage nach Zugang,\nwenn sie höchstens 14 Tage\nalt war. Zusätzlich binnen\n2 Wochen ab Zugang\nanfechten.", nor := "NOR40047448", url := linkApsg }
   | .betriebsrat => { id := "d-br", text := "Nur mit Zustimmung des\nGerichts, sonst\nunwirksam. Schutz bis\n3 Monate nach dem\nMandat (Wahlwerber\nkürzer).", nor := "NOR12097095", url := linkBr }
   | .ersatz => { id := "d-ers", text := "Offen: Ersatzmitglied nur\nnach 2 Wochen Vertretung\nam Stück, Wahlwerber nur\nrund um die Wahl.\nZusätzlich binnen 2 Wochen\nab Zugang anfechten.", nor := "NOR12097095", url := linkBr }
@@ -297,7 +297,7 @@ def BlattB.kasten : BlattB → Kasten
   | .br => { id := "b-br", text := "Dann gilt der Schutz für\nden Betriebsrat: Bild 5.", nor := "NOR40232282", url := linkBeh `wirkung }
   | .wartezeit => { id := "b-warte", text := "Noch keine Zustimmung\ndes Ausschusses nötig.\nDiskriminierung bleibt\nverboten: Schlichtung\nbinnen 14 Tagen ab\nZugang. Sonst\nAnfechtung: 2 Wochen.", nor := "NOR40232282", url := linkBeh `wirkung }
   | .zugestimmt => { id := "b-zust", text := "Kündigung ist möglich.\nGegen den Bescheid:\nBeschwerde binnen 6\nWochen ab Zustellung.", nor := "NOR40170141", url := linkBeschw `beschwerdeRechtzeitig }
-  | .unwirksam => { id := "b-unw", text := "Ohne vorherige\nZustimmung unwirksam\n(Ausnahme:\nnachträglich). Sofort\nsagen, dass Sie\nbegünstigt sind und\nweiter arbeiten wollen.", nor := "NOR40232282", url := linkBeh `wirkung }
+  | .unwirksam => { id := "b-unw", text := "Ohne vorherige\nZustimmung unwirksam\n(Ausnahme:\nnachträglich). Sofort\nsagen, dass Sie\nbegünstigt sind und\nweiter arbeiten wollen.\nUnsicher? Auch binnen\n2 Wochen ab Zugang\nanfechten.", nor := "NOR40232282", url := linkBeh `wirkung }
 
 /-! ## Die Bilder -/
 

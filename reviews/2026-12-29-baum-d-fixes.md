@@ -75,3 +75,8 @@ Wegen der Breite (unter 800 pt) sind es im Kündigungsschutz jetzt sechs Bilder;
 - `vorpruefung.py --gegen origin/main`: drei Hinweise, so gewollt: `ausnahmen_beispiele` gab es schon; `AngG.DiagrammKuendigungsfrist` und `GlBG.DiagrammDiskriminierung` stellen Fristen dar, die die Übersichtsseiten aus den Modellmodulen führen.
 - Mutation (`-j 1`): `aufloesung`, `anfechtbarFrei` 16 von 16 getötet (im ersten Lauf 10; Sätze danach verschärft), `geringfuegigVereinbar` 32 von 32.
 - Nicht gelaufen: Gate, Vollbau, fertiger Seitenbau mit Sichtprüfung im Browser, `check_snapshots.sh` (kein Modul unter `Pruefungen/` betroffen).
+
+## Kontrolle vor dem PR (nach dem Einmischen von `main` 97e5789c7)
+- Bilder und Seitentexte gegen das Review gelesen. Ergänzt: Die „unwirksam“-Kästen bei Karenz, Heer, Behinderung, Schwangerschaft und Fehlgeburt erreicht man auch mit „weiß nicht“; sie nennen jetzt für Unsichere auch die zwei Wochen. Der Kasten zur Sperre nach Selbstkündigung sagt jetzt, dass man einen möglichen guten Grund dem AMS nennt.
+- Danach neu gebaut: geänderte Module und alle Bild-Module, ohne Fehler und Warnungen. `dot_export.sh --pruefen` OK, breitestes Bild 796 pt. `werk2/alle.sh`: 69 Prüfungen, alle 0. `vorpruefung.py`: dieselben drei Hinweise wie oben.
+- Die Mutationsläufe stammen von vor dieser Kontrolle; geändert wurden seither nur Kastentexte.

@@ -90,7 +90,7 @@ def endeBaum : Baum LageE BlattE :=
 
 def BlattE.kasten : BlattE → Kasten
   | .keine => { id := "e-keine", text := "Keine Sperre wegen des\nEndes. Sofort beim AMS\nbeantragen. Doch ein\nSperrbescheid: 4 Wochen\nBeschwerde. Kündigung\nanfechten: meist 2 Wochen\nab Zugang.", nor := "NOR40095433", url := linkEnde }
-  | .sperre => { id := "e-sperre", text := "Vier Wochen kein Geld, ab\ndem Tag des Endes. Antrag\ntrotzdem sofort stellen.\nGegen den Bescheid:\nBeschwerde in 4 Wochen\n(Bild 3).", nor := "NOR40095433", url := linkEnde }
+  | .sperre => { id := "e-sperre", text := "Vier Wochen kein Geld, ab\ndem Tag des Endes. Antrag\ntrotzdem sofort stellen.\nVielleicht doch ein guter\nGrund? Dem AMS nennen.\nGegen den Bescheid:\nBeschwerde in 4 Wochen\n(Bild 3).", nor := "NOR40095433", url := linkEnde }
   | .nachsicht => { id := "e-nach", text := "Nachsicht verlangen und\nBelege mitbringen. Dann\nentfällt die Sperre ganz\noder zum Teil. Gegen den\nBescheid: 4 Wochen.", nor := "NOR40095433", url := linkNachsicht }
   | .offenEinv => { id := "e-einv", text := "Offen: Entscheidend ist,\nwer die Auflösung wollte.\nFesthalten, am besten\nschriftlich. Antrag beim\nAMS trotzdem sofort.\nBescheid: 4 Wochen\nBeschwerde.", nor := "NOR40095433", url := linkEnde }
   | .offen => { id := "e-offen", text := "Offen: Schildern Sie dem\nAMS genau, wie es geendet\nhat. Antrag trotzdem\nsofort. Bescheid: 4 Wochen\nBeschwerde. Zur AK.", nor := "NOR40095433", url := linkEnde }
