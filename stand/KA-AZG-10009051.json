@@ -1,0 +1,60 @@
+{
+  "gesetzesnummer": "10009051",
+  "indizes": [
+    "60/02 Arbeitnehmerschutz"
+  ],
+  "normen": [
+    {
+      "kurz": "KA-AZG",
+      "gesetzesnummer": "10009051",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40165327",
+      "hash": "sha256:ff702d78174ad4382eaf974ea3ebd9e49482341cc2435ea8bf41554d1c8c4377",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KAAZG/Arbeitszeit.lean"
+      ]
+    },
+    {
+      "kurz": "KA-AZG",
+      "gesetzesnummer": "10009051",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40234838",
+      "hash": "sha256:ec8b91f954f31661611a8dafdb3a8aceabc4849c19c72c523094ef392e79c33a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KAAZG/Arbeitszeit.lean"
+      ]
+    },
+    {
+      "kurz": "KA-AZG",
+      "gesetzesnummer": "10009051",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR12113185",
+      "hash": "sha256:519e7e39cee735e127ad0a2ec4e23c63fa636c08c8bb8a785a2b388487859cac",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KAAZG/Arbeitszeit.lean"
+      ]
+    },
+    {
+      "kurz": "KA-AZG",
+      "gesetzesnummer": "10009051",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40165329",
+      "hash": "sha256:fd011502c31279a2c8404d90fec5464f9287085930ba842d686c1b3ffe39ab6e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KAAZG/Arbeitszeit.lean"
+      ]
+    }
+  ]
+}

@@ -112,6 +112,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-26",
       "dateien": [
+        "AustrianLawLean/KtnAGO/Mandate.lean",
         "AustrianLawLean/KtnGBWO/Wahlrecht.lean"
       ]
     },
@@ -545,6 +546,247 @@
       "hash_stand": "2026-12-28",
       "dateien": [
         "AustrianLawLean/KtnAGO/Aufsicht.lean"
+      ]
+    },
+    {
+      "kurz": "K-AGO",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000276",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "LKT40015003",
+      "hash": "sha256:4813e8421f1a9f004ed30c6d1df21c1fa6b1b614b3f2f56e67aec400ab3904b2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KtnAGO/Mandate.lean"
+      ]
+    },
+    {
+      "kurz": "K-AGO",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000276",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "LKT40020348",
+      "hash": "sha256:1cb1d87500e42e23ebce67d8f88041164c9f453abd179ebbd58be79f31689eaf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KtnAGO/Mandate.lean"
+      ]
+    },
+    {
+      "kurz": "K-AGO",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000276",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "LKT40020349",
+      "hash": "sha256:6ac93862500b697ca66ddec26ae7b8eee2dacf55ab9a032f0f2eb7bf0bcb0589",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KtnAGO/Mandate.lean"
+      ]
+    },
+    {
+      "kurz": "K-AGO",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000276",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "LKT40017177",
+      "hash": "sha256:d910c5b507d07ea223a0afa677ba5d9e4997704d41fa325232c891d5ed9980b6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KtnAGO/Mandate.lean"
+      ]
+    },
+    {
+      "kurz": "K-AGO",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000276",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "LKT40009139",
+      "hash": "sha256:88723191c7ca28c7258513bd59f885a2e7baf73de9bcd306fc97f0d5d39f5d78",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KtnAGO/Mandate.lean"
+      ]
+    },
+    {
+      "kurz": "K-AGO",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000276",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "LKT40009140",
+      "hash": "sha256:c4412edec0a5f924cbe50745dba84412c6edd786aac457f682e1445df68a1cc0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KtnAGO/Mandate.lean"
+      ]
+    },
+    {
+      "kurz": "K-AGO",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000276",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "LKT40010151",
+      "dateien": [
+        "AustrianLawLean/KtnAGO/Ausschuesse.lean"
+      ],
+      "bekannt": [
+        "LKT40017174"
+      ],
+      "hash": "sha256:8a385d38f7e443a0f35dae5cd76ca9be45cfc61866e4545c7cdc7e75585a8e66",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28"
+    },
+    {
+      "kurz": "K-AGO",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000276",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "LKT40017178",
+      "hash": "sha256:fde293f77a620bc8a5ee7df13994cc47c17dee5cfee3a82d755ae5c3f9f3815d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KtnAGO/Ausschuesse.lean"
+      ]
+    },
+    {
+      "kurz": "K-AGO",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000276",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "LKT40020035",
+      "hash": "sha256:dadac33d5fb035ace92088de3b876a157bd3f4ae6469979b7496cb601c8f511a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KtnAGO/Fragerecht.lean"
+      ]
+    },
+    {
+      "kurz": "K-AGO",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000276",
+      "art": "§",
+      "nummer": "41",
+      "dokumentnummer": "LKT40017182",
+      "hash": "sha256:2d6fe4329295c69069aaefcf3bac86c0e1b1cd650830ddfde4bafda612ff2ef4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KtnAGO/Fragerecht.lean"
+      ]
+    },
+    {
+      "kurz": "K-AGO",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000276",
+      "art": "§",
+      "nummer": "41a",
+      "dokumentnummer": "LKT40010156",
+      "hash": "sha256:d012a33e27bdd156fd656f688edd13194b2571098c89f6c55169b7cc7745bc2d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KtnAGO/Fragerecht.lean"
+      ]
+    },
+    {
+      "kurz": "K-AGO",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000276",
+      "art": "§",
+      "nummer": "43",
+      "dokumentnummer": "LKT12005001",
+      "hash": "sha256:7c72084604b1aa4084c045abefe0da3930244fdfe9edeada680a7d0ebb1723f4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KtnAGO/Fragerecht.lean"
+      ]
+    },
+    {
+      "kurz": "K-AGO",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000276",
+      "art": "§",
+      "nummer": "46",
+      "dokumentnummer": "LKT12005004",
+      "hash": "sha256:6eea669beba9799c01e9e9f030d3834f74301cf392b4f9453708067849e0e191",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KtnAGO/Fragerecht.lean"
+      ]
+    },
+    {
+      "kurz": "K-AGO",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000276",
+      "art": "§",
+      "nummer": "47",
+      "dokumentnummer": "LKT12005005",
+      "hash": "sha256:b653f0732ae8be51083eb2055565af850863b3ec1f7a9a91cc77e4d315dac8e1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KtnAGO/Fragerecht.lean"
+      ]
+    },
+    {
+      "kurz": "K-AGO",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000276",
+      "art": "§",
+      "nummer": "48",
+      "dokumentnummer": "LKT40017185",
+      "hash": "sha256:810416df7e569158a62deea840f5308420b052a880eb29f066381896a28f6b19",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KtnAGO/Fragerecht.lean"
+      ]
+    },
+    {
+      "kurz": "K-AGO",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000276",
+      "art": "§",
+      "nummer": "49",
+      "dokumentnummer": "LKT12005007",
+      "hash": "sha256:0076648f9eea4bfffbeec4fe35e81f114682983cfa422f1549da00d36bdbf450",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KtnAGO/Fragerecht.lean"
+      ]
+    },
+    {
+      "kurz": "K-AGO",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000276",
+      "art": "§",
+      "nummer": "50",
+      "dokumentnummer": "LKT40010158",
+      "hash": "sha256:78d03f148e1c3b4b7530c172d88a2184a910e0e645322569dbb41e778149215c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-28",
+      "dateien": [
+        "AustrianLawLean/KtnAGO/Fragerecht.lean"
       ]
     }
   ],

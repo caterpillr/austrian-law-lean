@@ -53,8 +53,8 @@ Abgefragt am 25. 12. 2026 (VwGH, Rechtssätze): „JagdG Tir 2004 §11“ (14 Tr
 
 ## Nicht modelliert
 
-* § 18 Abs 1 (Teilverpachtung, Ausnahme bestimmter Wildarten), Abs 2 (Auskunft), Abs 4 (Versagungsgründe lit a bis d im Einzelnen),
-  Abs 5; § 19 (gesamtschuldnerische Haftung der Mitpächter, Verbot der Unterverpachtung); § 20a (Wildabschussvertrag).
+* § 18 Abs 1 (Teilverpachtung, Ausnahme bestimmter Wildarten), Abs 4 (Versagungsgründe lit a bis d im Einzelnen), Abs 5. § 18 Abs 2,
+  § 19 und § 20a stehen in `TirJagdG.Pachtbindung`.
 * § 20 Abs 1 lit a bis e als Tatbestände (als Wertung oder Tatsache eingegeben), der Antrag, der Bezirksjagdbeirat, § 21 Abs 2, § 23 (Vadium).
 
 Keine Rechtsauskunft. Siehe README.
