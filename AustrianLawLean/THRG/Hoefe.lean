@@ -1,0 +1,120 @@
+import AustrianLawLean.Hoefe.Gemeinsam
+
+/-!
+# Tiroler Höferechtsgesetz: Stundung, Veräußerung, Versorgung und Nachtragserbteilung
+
+Keine Rechtsauskunft. Siehe README.
+
+Fassung: RIS, geltende Fassung am 29. Dezember 2026, CC BY 4.0, Gesetzesnummer 10001710 (Gesetz vom 12. Juni 1900, Art. 2 aus BGBl. Nr. 657/1989,
+Art. 31 und 32 aus BGBl. I Nr. 112/2003). Modelliert: § 22 Abs 1 und 3 (`NOR12035059`, Fassung 1990; Abs 3 nicht gesondert geändert), § 23 Abs 1
+(`NOR40214155`, Fassung 2019), § 25 Abs 1, 3, 4 und 5 (`NOR40173256`, Fassung 2015), Art. 2 Z 2 (`NOR12160259`). Die §§ 1 bis 14 sind im Bundesgesetz
+nur mit der Anmerkung „Landessache“ abgedruckt (Art. 15 Abs. 1 B-VG); sie sind hier nicht modelliert.
+
+## Geltungsbeginn
+
+Das Gesetz (Erbteilung) gilt für Erbfälle nach dem 1. Jänner 1990, wenn der Erblasser nach dem Inkrafttreten verstirbt (Art. 2 Z 2 Abs 1); § 25 gilt,
+wenn der Anerbe nach dem Inkrafttreten überträgt (Art. 2 Z 2 Abs 2). Die modellierten Paragraphen haben ihre heutige Fassung seit 2015 (§ 25), 2017 bzw.
+2019 (§ 23 Abs 1). Für Vorgänge vor dem 1. Juni 2019 gibt jede Funktion `offen` (`mitFassung`), weil die früheren Fassungen hier nicht gelesen sind.
+
+## Modelliert
+
+* `stundungW`: die Stundung der Abfindung um höchstens drei Jahre ab der Rechtskraft der Einantwortung (§ 22 Abs 1 Satz 2).
+* `sofortFaelligW`: die sofortige Fälligkeit bei Veräußerung vor Ablauf der Frist, außer an Ehegatte, Elternteil oder Kind (§ 22 Abs 3).
+* `versorgungMinderjaehrigW`: die Versorgung minderjähriger Nachkommen „bis zu ihrer Selbsterhaltungsfähigkeit, längstens aber bis zum Eintritt der
+  Volljährigkeit“ (§ 23 Abs 1).
+* `nachtragPflicht`: die Nachtragserbteilung (§ 25 Abs 1 bis 4; Verwendung für Grundstücke, die der Bewirtschaftung dienen, als Eingabe; § 25 Abs 5
+  Antragsrecht als Eingabe).
+
+Die Zehnjahresfrist, der Mehrbetrag und das Erlöschen des Antragsrechts sind dieselben wie im Anerbengesetz und im Kärntner Erbhöfegesetz; sie stehen
+im gemeinsamen Modul `Hoefe/Gemeinsam.lean`.
+
+## Annahmen
+
+* **Minderjährig beim Tod (§ 25 Abs 1):** „falls er minderjährig ist“ bezieht sich auf den Tod des Verstorbenen (Lesart).
+* **Nachkommen auf dem Hof (§ 23 Abs 1):** „auf dem Hof aufwachsen und mit dem Anerben als Miterben eintreten“ ist eine Eingabe (`aufHofUndMiterbe`).
+* **Volljährigkeit:** der 18. Geburtstag (Lesart, siehe `Hoefe/Gemeinsam.lean`).
+* **Frist der Stundung (§ 22 Abs 1):** der Tag `ende` ist der letzte Tag der Stundung; „höchstens drei Jahre ab der Rechtskraft“ heißt bis zum Jahrestag
+  (`Datum.plusJahre`).
+* **„Vor Ablauf“ (§ 22 Abs 3):** Veräußerung am Tag vor dem Ende der Frist (Lesart).
+
+## Befunde
+
+* **Anders als im Anerbengesetz verlangt das Tiroler Gesetz für die Verwendung des Mehrbetrags keine „gleichwertigen“ Grundstücke.** § 25 Abs 4 Z 1 nennt
+  „Grundstücke, die der Bewirtschaftung des Hofes dienen“ oder die Erhaltung der Leistungsfähigkeit. Die Eingabe `verwendet` zählt nur solche Verwendungen.
+* **COVID-19 (2020-03-22 bis 2020-04-30):** Die Fristen dieser Regeln sind solche des materiellen Rechts; die Hemmungsregeln der COVID-19-Gesetze sind hier nicht angewandt, Fristen, die in diese Zeit fielen, sind nicht geprüft.
+* **Die Versorgung endet mit der Volljährigkeit, auch wenn der Nachkomme sich noch nicht selbst erhält.** Am Tag des 18. Geburtstags endet sie (`versorgungW`,
+  Beispiel unten). Ob die Nachkommen „auf dem Hof aufwachsen“, ist eine Tatsache, die das Modell nicht prüft.
+* **Die Stundung kann nicht gegen den Willen der Abfindungsberechtigten verlängert werden** (§ 22 Abs 1 Satz 3). Das Modell gibt für eine Frist über drei
+  Jahre `nein`; eine Verlängerung mit Zustimmung ist nicht gerechnet.
+
+## Nicht modelliert
+
+* §§ 1 bis 14 (Beschränkungen der Verfügungsfreiheit, „geschlossener Hof“): nur die Anmerkung „Landessache“ im Bundesgesetz.
+* § 15 und § 16 (Bestimmung des Anerben, Miteigentum, Ehegatten), § 17 (Geschwisterhöfe), § 18 (Ausschließungsgründe; Abs 1 Z 4 „durch seinen Beruf“
+  ist eine Wertung), § 19 (Zurücktreten, Wahlrecht): Rangregeln und Wertungen.
+* § 20 und § 21 (Erbteilung, Übernahmswert, Zugehör): billiges Ermessen und Schätzung.
+* § 24 (Ausgedinge und Fruchtgenuss des überlebenden Ehegatten): Wertungen und Fristen bis zur Volljährigkeit des Anerben (in § 24 Abs 2 bis dahin; im
+  Anerbengesetz bis zum 25. Lebensjahr, siehe dort).
+* § 25 Abs 2 (Zwangsversteigerung) und § 26 (Verfügungsfreiheit, Pflichtteil, gewillkürte Erbfolge): Verweise und Wertungen.
+* § 27 (Gemeindewälder, Fideikommiss und Lehen), § 28 (Wirksamkeit mit der Eröffnung des Grundbuchs, alte Vorschriften), § 29 (Vollziehung): ohne
+  Rechtsfolge für den Einzelfall.
+
+## Rechtsprechung
+
+Abfrage `judikatur "Tiroler Höferechtsgesetz"` im RIS: keine Rechtssätze zu diesem Gesetz (Verwaltungsgerichtshof, Landesverwaltungsgericht,
+Verfassungsgerichtshof). Justiz-Entscheidungen zu § 22, § 23 und § 25 sind in dieser Sitzung nicht gelesen; die Lesarten oben sind als Annahmen genannt.
+Die Nachtragserbteilung ist gemeinsam mit dem Kärntner und dem Anerbengesetz geregelt; ihre Rechtsprechung steht dort (`Hoefe/Gemeinsam.lean`).
+
+Keine Rechtsauskunft. Siehe README.
+-/
+
+namespace AustrianLawLean.THRG.Hoefe
+
+open AustrianLawLean.Grundlagen (Datum)
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.Hoefe.Gemeinsam
+
+/-- Die Stundung der Abfindung (§ 22 Abs 1 Satz 2) bis `ende`; höchstens drei Jahre ab der Rechtskraft der Einantwortung. -/
+def stundungW (antrag : Wertung) (ende rechtskraft : Datum) : Wertung :=
+  mitFassung rechtskraft (stundungZulaessigW antrag ende rechtskraft)
+
+/-- Werden die Ansprüche sofort fällig (§ 22 Abs 3)? Ja, bei Veräußerung vor Ablauf der Frist an jemand anderen als Ehegatte, Elternteil oder Kind. -/
+def sofortFaelligW (uebertragung frist : Datum) (anFamilie : Bool) : Wertung :=
+  mitFassung uebertragung (Wertung.ofBool (sofortFaellig uebertragung frist anFamilie))
+
+/-- Versorgung minderjähriger Nachkommen (§ 23 Abs 1): „längstens aber bis zum Eintritt der Volljährigkeit“. `stichtag` ist das Datum, für das gefragt
+    wird; `selbsterhaltend` ist eine Wertung. -/
+def versorgungMinderjaehrigW (geburt stichtag : Datum) (aufHofUndMiterbe : Bool) (selbsterhaltend : Wertung) : Wertung :=
+  mitFassung stichtag (versorgungW (volljaehrigAm geburt) stichtag aufHofUndMiterbe selbsterhaltend)
+
+/-- Besteht eine Pflicht zur Nachtragserbteilung (§ 25 Abs 1 bis 4)? Beträge in Cent; `verwendet` nur für Verwendungen nach § 25 Abs 4 Z 1. -/
+def nachtragPflicht (tod volljaehrig uebertragung : Datum) (minderjaehrigBeiTod anFamilie : Bool)
+    (erloes uebernahmswert verbesserungen verwendet : Int) : Wertung :=
+  mitFassung uebertragung
+    (nachtragsPflicht (rechtzeitig (nachtragsfristRechnerisch tod volljaehrig minderjaehrigBeiTod) uebertragung)
+      anFamilie (offenerBetrag erloes uebernahmswert verbesserungen verwendet))
+
+/-! ## Beispiele -/
+
+example : stundungW .ja ⟨2029, 3, 2⟩ ⟨2026, 3, 2⟩ = .ja := by decide
+example : stundungW .ja ⟨2029, 3, 3⟩ ⟨2026, 3, 2⟩ = .nein := by decide
+example : stundungW .nein ⟨2029, 3, 2⟩ ⟨2026, 3, 2⟩ = .nein := by decide
+example : stundungW .ja ⟨2029, 3, 2⟩ ⟨2019, 5, 31⟩ = .offen := by decide
+
+example : sofortFaelligW ⟨2028, 6, 1⟩ ⟨2029, 3, 2⟩ false = .ja := by decide
+example : sofortFaelligW ⟨2028, 6, 1⟩ ⟨2029, 3, 2⟩ true = .nein := by decide
+example : sofortFaelligW ⟨2029, 3, 2⟩ ⟨2029, 3, 2⟩ false = .nein := by decide
+
+/-- Am Tag vor dem 18. Geburtstag ist der Nachkomme noch zu versorgen; am Geburtstag endet die Versorgung. -/
+example : versorgungMinderjaehrigW ⟨2008, 6, 15⟩ ⟨2026, 6, 14⟩ true .nein = .ja := by decide
+example : versorgungMinderjaehrigW ⟨2008, 6, 15⟩ ⟨2026, 6, 15⟩ true .nein = .nein := by decide
+example : versorgungMinderjaehrigW ⟨2008, 6, 15⟩ ⟨2026, 6, 14⟩ true .ja = .nein := by decide
+example : versorgungMinderjaehrigW ⟨2008, 6, 15⟩ ⟨2026, 6, 14⟩ false .nein = .nein := by decide
+
+/-- Ein Verkauf im Jahr 2022 des Hofes mit Übernahmswert 100 000 Euro um 150 000 Euro, ohne Verbesserungen, bei Tod im Jahr 2020: die Nachtragserbteilung
+    gilt, außer die Verwendung deckt den Betrag. -/
+example : nachtragPflicht ⟨2020, 6, 15⟩ ⟨2030, 1, 1⟩ ⟨2022, 6, 15⟩ false false 15000000 10000000 0 0 = .ja := by decide
+example : nachtragPflicht ⟨2020, 6, 15⟩ ⟨2030, 1, 1⟩ ⟨2022, 6, 15⟩ false false 15000000 10000000 0 5000000 = .nein := by decide
+example : nachtragPflicht ⟨2020, 6, 15⟩ ⟨2030, 1, 1⟩ ⟨2022, 6, 15⟩ false true 15000000 10000000 0 0 = .nein := by decide
+
+end AustrianLawLean.THRG.Hoefe
