@@ -7210,6 +7210,7 @@ import AustrianLawLean.ZTG.Erloeschen
 import AustrianLawLean.ZTG.Gesellschaft
 import AustrianLawLean.ZTG.Kammer
 import AustrianLawLean.ZustG.Ausland
+import AustrianLawLean.ZustG.DiagrammHinterlegung
 import AustrianLawLean.ZustG.ElektronischeZustellung
 import AustrianLawLean.ZustG.Empfaenger
 import AustrianLawLean.ZustG.Ersatzzustellung
