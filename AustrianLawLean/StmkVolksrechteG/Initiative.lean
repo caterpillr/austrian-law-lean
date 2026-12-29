@@ -67,6 +67,16 @@ abgewiesen. Rechtssatzsätze und Entscheidungstext: Abfrage zu §§ 116 bis 123 
 * § 116 Abs 2 (Initiative für Teile der Gemeinde) nur über die Schwelle. § 117 Abs 1 (wer stimmberechtigt ist, richtet sich nach der
   Gemeindewahlordnung). § 118 Abs 1 (eigenhändige Unterschrift und Angaben je Eintragung), Abs 3 (Formulare) und Abs 4.
 * § 119 Abs 2 (Zustellung und Anschlag), Abs 4 und § 121 Abs 3 (Vorlage an das Organ), § 121 Abs 1 (Verlautbarung), § 122 Abs 2.
+* @nicht-modelliert 20000542/p117/abs1: Stimmrecht richtet sich nach der Wahlberechtigung zum Gemeinderat (Gemeindewahlordnung); Eingabe der Zahlen.
+* @nicht-modelliert 20000542/p117/abs1a: aufgehoben.
+* @nicht-modelliert 20000542/p118/abs1: Form der einzelnen Eintragung (Unterschrift, Angaben), ohne Rechenregel.
+* @nicht-modelliert 20000542/p118/abs3: kostenlose Formulare, ohne Rechenregel.
+* @nicht-modelliert 20000542/p118/abs4: Adressat der Initiative (Bürgermeister), ohne Rechenregel.
+* @nicht-modelliert 20000542/p119/abs2: Zustellung und Anschlag der Entscheidung.
+* @nicht-modelliert 20000542/p119/abs4: Vorlage an das zuständige Organ, ohne Frist in Zahlen.
+* @nicht-modelliert 20000542/p122/abs2: Verlautbarung und Zustellung der Entscheidung.
+* @nicht-modelliert 20000542/p121/abs1: Zuständigkeit des Gemeinderates, Begründung und Verlautbarung.
+* @nicht-modelliert 20000542/p121/abs3: Vorlage an das zuständige Organ, ohne Frist in Zahlen.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -108,7 +118,8 @@ def zehnProzent (stimmberechtigte : Nat) : Nat := (stimmberechtigte + 9) / 10
 def schwelleGemeinde (stimmberechtigte : Nat) : Nat := Nat.min (zehnProzent stimmberechtigte) 10000
 
 /-- § 116 Abs 4 lit b (ebenso § 155 Abs 4 lit b, § 156 Abs 5): 10 v.H., mindestens 30, gerechnet vom betroffenen Teil.
-    @key 20000542/p116/abs4/litb -/
+    @key 20000542/p116/abs4/litb
+    @key 20000542/p116/abs2 -/
 def schwelleTeil (stimmberechtigteImTeil : Nat) : Nat := Nat.max (zehnProzent stimmberechtigteImTeil) 30
 
 /-- § 117 Abs 2 (ebenso § 157 Abs 2): Mehrfacheintragungen derselben Person zählen einmal. Die Liste nennt je Eintragung eine Kennung
@@ -200,7 +211,9 @@ def initiativeEntscheidungRechtzeitig (einbringung entscheidung : Datum) : Wertu
 
 /-- § 119 Abs 3 (ebenso § 121 Abs 2, § 158 Abs 3): erneutes Einbringen innerhalb von sechs Wochen. Nur, wenn aus formalen Gründen
     Unterstützungen fehlten. Beginn: Zustellung oder Verlautbarung (der Text nennt keinen); gehen die beiden verschieden aus, `offen`.
-    @key 20000542/p119/abs3 -/
+    @key 20000542/p119/abs3
+    @key 20000542/p121/abs2
+    @key 20000542/p158/abs3 -/
 def ergaenzungZulaessig (formalZuWenig : Wertung) (zustellung verlautbarung einbringung : Datum) : Wertung :=
   let a := binnen zustellung 42 einbringung
   let b := binnen verlautbarung 42 einbringung

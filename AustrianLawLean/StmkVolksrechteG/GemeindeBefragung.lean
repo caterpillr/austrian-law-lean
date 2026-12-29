@@ -62,6 +62,13 @@ LVwG Steiermark 3. 7. 2023, LVwG 41.16-113/2023, ECLI:AT:LVWGST:2023:LVwG.41.16.
   § 162, §§ 165 und 166 (Befragungsblatt), § 167 Abs 1 und 3, § 168, §§ 169 bis 173 (Verfahren, Ermittlung, Niederschrift, Verlautbarung),
   § 176 (Beratung und Entscheidung des zuständigen Organs; das Gesetz sagt nicht, dass das Ergebnis es bindet, und das Modell rechnet keine
   Bindung).
+* @nicht-modelliert 20000542/p156/abs3: Adressat des Antrags (Gemeinderat).
+* @nicht-modelliert 20000542/p156/abs5a: aufgehoben.
+* @nicht-modelliert 20000542/p157/abs1: Form der einzelnen Eintragung.
+* @nicht-modelliert 20000542/p157/abs4: kostenlose Formulare.
+* @nicht-modelliert 20000542/p158/abs2: Zustellung und Anschlag der Entscheidung.
+* @nicht-modelliert 20000542/p167/abs1: dieselbe Regel wie § 145 Abs 1 (eindeutiges amtliches Blatt); die Gültigkeit je Blatt ist Eingabe von `befragungsKuvert`.
+* @nicht-modelliert 20000542/p167/abs3: Beilagen und Zusätze bleiben ohne Wirkung.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -120,7 +127,8 @@ def befragungDurchzufuehren (gemeinderat : Bool) (stimmberechtigte : Nat) (eintr
   if gemeinderat then some true else genugGemeinde stimmberechtigte (unterstuetzungen eintragungen)
 
 /-- § 155 Abs 4 lit b und § 156 Abs 5: für einen Teil der Gemeinde.
-    @key 20000542/p156/abs5 -/
+    @key 20000542/p156/abs5
+    @key 20000542/p155/abs2 -/
 def befragungTeilDurchzufuehren (gemeinderat : Bool) (stimmberechtigteImTeil unterschriften : Nat) : Option Bool :=
   if gemeinderat then some true else genugTeil stimmberechtigteImTeil unterschriften
 
