@@ -61,7 +61,7 @@ dieser Tag ist nach § 73 Abs 3 der Einlangenstag. Wo „Zählen“ des Anfangst
 
 ## Nicht modelliert
 
-* Der Devolutionsantrag selbst (Zulässigkeit, Verschulden der Behörde, Abweisung nach Abs 2 Satz 3), der Übergang der Zuständigkeit und seine Folgen, Fristverlängerung, Fristen nach Tagen oder Wochen.
+* Vom Devolutionsantrag nur Zulässigkeit und Abweisung (`devolutionAusgang`, § 73 Abs 2); nicht modelliert: die Folgen des Zuständigkeitsübergangs, Fristverlängerung, Fristen nach Tagen oder Wochen.
 * Die Frage, ob die Frist mit Ablauf des Einlangenstags oder der Uhrzeit nach beginnt (der VwGH rechnet auf Tage).
 
 Keine Rechtsauskunft. Siehe README.
@@ -168,6 +168,33 @@ theorem beispiel_verschoben :
     fristEnde kalender2026 .gezaehlt 6 ⟨2026, 6, 6⟩ = tagNr 2026 12 7 ∧
     fristEnde kalender2026 .nichtGezaehlt 6 ⟨2026, 6, 5⟩ = tagNr 2026 12 7 ∧
     fristEnde kalender2026 .gezaehlt 6 ⟨2026, 6, 5⟩ = tagNr 2026 12 4 := by
+  decide
+
+/-! ## Der Devolutionsantrag selbst (§ 73 Abs 2 AVG) -/
+
+/-- Was der Devolutionsantrag bewirkt. -/
+inductive DevolutionAusgang where
+  /-- Nicht möglich: gegen den Bescheid gibt es keine Berufung, oder die Entscheidungsfrist läuft noch. -/
+  | nichtMoeglich
+  /-- Abzuweisen: die Verzögerung beruht nicht überwiegend auf Verschulden der Behörde. -/
+  | abzuweisen
+  /-- Die Zuständigkeit zur Entscheidung geht auf die Berufungsbehörde über. -/
+  | uebergang
+  deriving DecidableEq, Repr
+
+/-- § 73 Abs 2 Satz 1 und 3 AVG: Antrag der Partei auf Übergang der Zuständigkeit. Er setzt voraus, dass gegen den Bescheid Berufung erhoben werden kann
+    (`berufungMoeglich`) und die Entscheidungsfrist abgelaufen ist (`fristAbgelaufen`, der Bescheid fehlt); beruht die Verzögerung nicht überwiegend auf
+    Verschulden der Behörde (Wertung des Aufrufers), ist er abzuweisen.
+    @key p73/abs2/satz1
+    @key p73/abs2/satz3 -/
+def devolutionAusgang (berufungMoeglich fristAbgelaufen ueberwiegendesVerschulden : Bool) : DevolutionAusgang :=
+  if !berufungMoeglich || !fristAbgelaufen then .nichtMoeglich
+  else if ueberwiegendesVerschulden then .uebergang else .abzuweisen
+
+/-- Befund (alle Ausgänge): ohne Berufung oder vor Fristablauf nicht möglich; sonst entscheidet das Verschulden. -/
+theorem devolution_beispiele :
+    devolutionAusgang false true true = .nichtMoeglich ∧ devolutionAusgang true false true = .nichtMoeglich ∧
+    devolutionAusgang true true false = .abzuweisen ∧ devolutionAusgang true true true = .uebergang := by
   decide
 
 end AustrianLawLean.AVG.Entscheidungsfrist

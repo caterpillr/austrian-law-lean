@@ -6682,6 +6682,7 @@ import AustrianLawLean.VwGVG.AllgemeineBestimmungen
 import AustrianLawLean.VwGVG.Beschwerde
 import AustrianLawLean.VwGVG.BeschwerdeInhalt
 import AustrianLawLean.VwGVG.BesondereBestimmungen
+import AustrianLawLean.VwGVG.DiagrammSaeumnis
 import AustrianLawLean.VwGVG.Entscheidungspflicht
 import AustrianLawLean.VwGVG.ErkenntnisseBeschluesse
 import AustrianLawLean.VwGVG.Gesetzeskopf
