@@ -1,5 +1,5 @@
 import AustrianLawLean.Grundlagen.Wertung
-import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.GrundverkehrFrist
 
 /-!
 # Publizistikförderungsgesetz 1984: Förderung der Bildungsarbeit der Parteien und der Publizistik (§§ 1 bis 5a, 7, 8, 10, 12 PubFG)
@@ -56,17 +56,38 @@ Zitate (Wortlaut der geltenden Fassung, gekürzt mit „[…]“):
 * **§ 12 Abs 11 PubFG:** „Im Jahr 2014 ist § 2 Abs. 5 letzter Satz in der Fassung des 1. Stabilitätsgesetzes 2012, BGBl. I Nr.
   22/2012, mit der Maßgabe anzuwenden, dass die sich ergebende Gesamtsumme um 1 250 000 Euro zu reduzieren ist.“
 
-Rechtsprechung: Abgefragt (Vwgh, Rechtssätze, 29. Dezember 2026) mit „PubFG 1972;“ (3 Treffer) und „PubFG 1984 Abschn2;“
-(1 Treffer): Der einzige Treffer ist ein VwGH-Erkenntnis vom 31. Jänner 1974, 0064/74, zu einer früheren Fassung; er ist hier
-nicht zitiert. Lvwg, Vfgh und Justiz ergaben keine Treffer. Entscheidungstexte (`--entscheidungstexte`) sind nicht abgefragt.
-Zu § 2 Abs 2, § 4 Abs 3, § 7 und § 10 ist deshalb **nichts Einschlägiges gefunden**, nicht „keine Rechtsprechung“.
+## Rechtsprechung
+
+Abgefragt (Vwgh, Rechtssätze, 29. Dezember 2026) mit „PubFG 1972;“ (3 Treffer) und „PubFG 1984 Abschn2;“ (1 Treffer); Lvwg,
+Vfgh und Justiz ohne Treffer; unter den einzelnen Paragraphen ist nicht gesucht.
+
+* VwGH 11. 10. 2007, 2007/04/0185 (`ECLI:AT:VWGH:2007:2007040185.X02`, Entscheidung und Rechtssätze gelesen): Über die
+  Förderung nach Abschnitt I entscheidet die Bundesregierung nicht im Rahmen der Hoheitsverwaltung; Streit über den Anspruch
+  gehört nach § 5 vor die ordentlichen Gerichte, und jedem förderungswürdigen Rechtsträger kommt ein Rechtsanspruch zu (zur
+  Fassung von 2006).
+* Derselbe Beschluss, `ECLI:AT:VWGH:2007:2007040185.X01`: Die Förderung der Zeitschriften nach Abschnitt II ist
+  Privatwirtschaftsverwaltung (Hinweis auf VwGH 31. 1. 1974, 0064/74). § 33 Abs 2 AVG gilt dann für das Ansuchen nach § 8
+  Abs 1 nicht ohne Weiteres; das Wochenende verschiebt das Ende auch nach Art 5 EuFrÜb (`ansuchenFristgerecht`), und ob die
+  Fristenunterbrechung 2020 für dieses Ansuchen gilt, bleibt `offen`.
 
 ## Geltungsbeginn
 
 Die Zahlen gelten für die Fassung von 2026. Die heutige Fassung von § 2 gilt seit 1. Jänner 2015 (RIS, `NOR40162272`);
-`anteilFuer` gibt für davor `none` zurück. Ob § 2 Abs 2 (46, 24, 30 vH) in den früheren Fassungen gleich lautete, ist nicht
-geprüft. Nur § 12 Abs 11 hat ein Jahr als Argument
-(`abzugJahr`). Für § 4 Abs 3 zählt das Jahr der Gewährung, nicht das Jahr der Feststellung.
+`anteilFuer` gibt für davor `none` zurück, die Auszahlungstermine davor `offen`. Ob § 2 Abs 2 (46, 24, 30 vH) in den
+früheren Fassungen gleich lautete, ist nicht geprüft. Das Spendenverbot des § 5a gilt seit 1. Jänner 2023 (§ 12 Abs 15);
+`darfAnnehmen` gibt für frühere Tage `none`. § 7 Abs 3 lautet seit 1. Juli 2024 neu (§ 12 Abs 16); bis 30. Juni 2024
+(`NOR40162277`, seit 1. Mai 2014) schloss er auch Druckschriften aus, die von einer Gebietskörperschaft eine andere
+Förderung erhalten; Abs 1 und 2 lauteten gleich (`voraussetzungenFuer`; vor dem 1. Mai 2014 `offen`). § 8 Abs 1 wird ab
+2007 gerechnet (Fassung `NOR40079563` seit 2006). § 12 Abs 11 hat ein Jahr als Argument (`abzugJahr`). Für § 4 Abs 3
+zählt das Jahr der Gewährung, nicht das Jahr der Feststellung.
+
+## Fristenden
+
+Der Text sagt nichts zum Wochenende. Beim Ansuchen (§ 8 Abs 1) rückt ein letzter Tag am Samstag, Sonntag oder Feiertag auf
+den nächsten Werktag (§ 33 Abs 2 AVG oder Art 5 EuFrÜb, beide verschieben; `Grundlagen.GrundverkehrFrist.antragsfrist`, das
+auch die Fristunterbrechung des Frühjahrs 2020 als offene Lesart führt). Bei der Auszahlung, der Verjährung und der
+Rückerstattung ist offen, ob das Ende rückt: bis zum rechnerischen Tag `ja`, nach dem nächsten Werktag `nein`, dazwischen
+`offen`.
 
 ## Befunde
 
@@ -75,7 +96,8 @@ geprüft. Nur § 12 Abs 11 hat ein Jahr als Argument
   ebenfalls (23 + 12 + 15).
 * `ruecklage_grenzen`: Die jährliche Zuführung zu einer Rücklage ist höchstens 5 vH der Mittel des Jahres. Der Satz über das
   Drittel steht im Text beim Bestand der Abfertigungs-Rücklage; das Modell rechnet ihn als Bestand (Lesart).
-* `rueckforderung_grenze`: Die Verjährungsfrist des § 4 Abs 3 endet mit dem 31. Dezember des fünften Jahres nach der Gewährung.
+* `rueckforderung_grenze`: Die Verjährungsfrist des § 4 Abs 3 endet rechnerisch mit dem 31. Dezember des fünften Jahres nach der
+  Gewährung; fällt dieser Tag auf ein Wochenende, ist bis zum nächsten Werktag `offen`.
   Die Lesart, dass dieses Jahr noch erfasst ist, steht im Docstring. Unterbrechung und Hemmung nach § 209 BAO sind nicht
   eingegeben; das Ergebnis gilt ohne sie.
 * `abzugJahr`: Der Abzug des § 12 Abs 11 kann eine Gesamtsumme unter null verlangen; das Modell gibt dann `none` zurück
@@ -87,33 +109,33 @@ geprüft. Nur § 12 Abs 11 hat ein Jahr als Argument
 * § 1 Abs 1 Z 3 (Bezeichnung durch eine Partei mit mindestens fünf Abgeordneten): nur die Zahl wird geprüft, siehe
   `bezeichnungMoeglich`; der Antrag und die Feststellung nach § 3 Abs 1 bleiben Sache der Bundesregierung.
 * § 2 Abs 3 Satz 1 in den Jahren 1973 bis 1978 und 2013 bis 2018 (Anschaffung von Liegenschaften, Übergangsregeln § 12 Abs 1 und 10).
-* § 2 Abs 4 zweiter Satz (Rückfluss nicht verbrauchter Mittel) und der Verwaltungsaufwand im Einzelnen.
-* § 2 Abs 5 Satz 1 und § 9 Abs 2: die Frist ist ein Fixtermin; ob ein Samstag, Sonntag oder Feiertag § 903 ABGB unterliegt, ist
-  nicht geregelt und hier nicht geprüft (`grundbetragFaelligBis` prüft nur den Kalendertag).
+* § 2 Abs 4 Satz 2 (nicht verbrauchte Mittel für internationale Bildungsarbeit dürfen auch für staatsbürgerliche
+  Bildungsarbeit verwendet werden) und der Verwaltungsaufwand im Einzelnen.
 * § 3 Abs 2 bis 5 (Beirat, Geschäftsordnung), § 4 Abs 1 (Bericht an den Rechnungshof), § 4 Abs 2 (gesonderte Verrechnung
   fremder Mittel), § 4 Abs 3 Satz 2 bis 4 (Rückforderung und Anhörung), § 5 (Zuständigkeit der Gerichte).
 * § 5a Abs 3 Z 1 bis 5, 7 und 8 (Ausnahmen für Mitgliedsbeiträge, Klubmittel, Kooperationen): Tatsachen, als eine Eingabe
-  `anderAusnahme` übernommen. § 5a Abs 4 (Rückerstattung innerhalb von vier Monaten): nicht gerechnet, es fehlt die
-  Monatsrechnung.
+  `anderAusnahme` übernommen. § 5a Abs 4 Satz 2 (Weiterleitung, wenn die Rückerstattung nicht möglich ist): nicht
+  gerechnet; die Vier-Monats-Frist des Satzes 1 ist `rueckerstattungRechtzeitig`.
 * § 7 Abs 2 und 2a (Ausschluss wegen Aufrufen zum gewaltsamen Kampf, Gutachten der Beirats): als Wertung `ausschluss` übernommen.
 * § 7 Abs 3 (Beteiligung von Gebietskörperschaften) ist als Tatsache übernommen; die Ausnahme für gesetzlich anerkannte Kirchen
   ist nicht modelliert.
 * § 7 Abs 5 und 6 (Entfall nach rechtskräftiger Verurteilung, Rückforderung): nicht modelliert.
-* Fassungen: § 12 Abs 16 datiert nur § 7 Abs 3 auf den 1. Juli 2024; § 7 Abs 1 und 2 sind für frühere Fassungen nicht geprüft. § 10 Abs 2 seit 1. Jänner 2004 und § 8 seit 2006 bzw. 2014
-  (RIS-Dokumente `NOR40048071`, `NOR40079563`): die Funktionen `imRahmen` und `ansuchenFristgerecht` haben kein Datum; ihre Zahlen
-  gelten für die Fassung 2026 und sind für frühere Jahre nicht geprüft.
+* Fassungen: `imRahmen` (§ 10 Abs 2, `NOR40048071`, seit 1. Jänner 2004) hat kein Datum und gilt für frühere Jahre nicht.
 * § 8 Abs 2 (Verteilung durch die KommAustria) und § 10 Abs 1 und 2 (Gutachten, Festsetzung im Einzelfall): die Höhe nach
   Umfang, Auflage und Lage ist eine Wertung; die Grenzen von § 10 Abs 2 sind geprüft (`imRahmen`).
 * § 10 Abs 5 (Erhöhung bei überschüssigen Mitteln): Ermessen, nicht gerechnet.
 * § 12 Abs 1 bis 10 (Übergangsregeln 1973 bis 2018) außer § 12 Abs 11.
-* Spring 2020: Die Frist des § 8 Abs 1 (Ansuchen bis Ende März) liegt in der Hemmung der COVID-19-Gesetze (22. März bis 30. April 2020);
-  `ansuchenFristgerecht` rechnet nur die Fassung 2026 und diese Hemmung nicht.
+* Frühjahr 2020: Die Auszahlungstermine des § 2 Abs 5 sind Leistungspflichten des Bundes, keine Verfahrensfristen.
 -/
 -- Modultabelle: §§ 1 bis 5a, 7, 8, 10 und 12 Abs 11 PubFG | `anteile_hoechstens_mittel`, `ruecklage_grenzen`, `auszahlung_grenzen`, `rueckforderung_grenze`, `voraussetzungen`
 
 namespace AustrianLawLean.PubFG.Foerderung
 
+open AustrianLawLean.Grundlagen (Datum)
+open AustrianLawLean.Grundlagen.Wertung
 open AustrianLawLean.Grundlagen.Wertung.Wertung
+open AustrianLawLean.Grundlagen.Fristende (rechtzeitigMitOderOhneVerschiebung)
+open AustrianLawLean.Grundlagen.GrundverkehrFrist (antragsfrist)
 
 /-! ## Abschnitt I: Förderung der staatsbürgerlichen Bildungsarbeit der Parteien -/
 
@@ -142,9 +164,9 @@ def grundbetragJeTraeger (mittel anzahl : Nat) : Option Nat :=
   if anzahl = 0 then none else some (grundbetragAnteil mittel / anzahl)
 
 /-- § 2 Abs 2 (Zusatzbetrag): nach der Anzahl der Abgeordneten der bezeichnenden Partei an allen Abgeordneten, die so verteilt
-werden; `none`, wenn die Gesamtzahl null ist. -/
+werden; `none`, wenn die Gesamtzahl null ist oder der Rechtsträger mehr Sitze hätte als alle zusammen. -/
 def zusatzJeTraeger (mittel sitzeTraeger sitzeGesamt : Nat) : Option Nat :=
-  if sitzeGesamt = 0 then none else some (zusatzAnteil mittel * sitzeTraeger / sitzeGesamt)
+  if sitzeGesamt = 0 ∨ sitzeGesamt < sitzeTraeger then none else some (zusatzAnteil mittel * sitzeTraeger / sitzeGesamt)
 
 /-- § 1 Abs 1 Z 3: Der Rechtsträger muss von einer Partei mit mindestens fünf Abgeordneten (Klubstärke) bezeichnet sein. -/
 def bezeichnungMoeglich (abgeordnete : Nat) : Bool := decide (5 ≤ abgeordnete)
@@ -173,7 +195,7 @@ example : grundbetragAnteil 101 = 46 ∧ zusatzAnteil 101 = 24 ∧ international
 example : grundbetragJeTraeger 100000000 4 = some 11500000 ∧ grundbetragJeTraeger 100000000 0 = none := by decide
 
 /-- Beispiel: Zusatzbetrag, ein Rechtsträger für eine Partei mit 2 von insgesamt 8 Abgeordneten. -/
-example : zusatzJeTraeger 100000000 2 8 = some 6000000 := by decide
+example : zusatzJeTraeger 100000000 2 8 = some 6000000 ∧ zusatzJeTraeger 100000000 9 8 = none := by decide
 
 /-- § 1 Abs 1 Z 3 (Klubstärke): genau fünf Abgeordnete reichen. Grenzwerte: vier genügt nicht, fünf genügt. -/
 theorem klubstaerke_grenze : bezeichnungMoeglich 4 = false ∧ bezeichnungMoeglich 5 = true := by decide
@@ -196,9 +218,10 @@ theorem ruecklage_grenzen :
 /-- § 2 Abs 4 Satz 1: Verwaltungsaufwand bis 15 vH der Mittel für internationale Bildungsarbeit. -/
 def verwaltungHoechstens15 (intlMittel verwaltung : Nat) : Bool := decide (verwaltung * 100 ≤ intlMittel * 15)
 
-/-- § 2 Abs 4 Satz 3: Projekte mit Kosten von mehr als 10 vH der zusätzlichen Mittel für internationale Bildungsarbeit
-müssen vorher vom Beirat begutachtet werden. Bei genau 10 vH ist keine Begutachtung nötig. -/
-def beiratBegutachtungNoetig (intlMittel projektKosten : Nat) : Bool := decide (projektKosten * 100 > intlMittel * 10)
+/-- § 2 Abs 4 Satz 3: Projekte mit Kosten von mehr als 10 vH der **gesamten** zusätzlichen Mittel für internationale
+Bildungsarbeit (`intlGesamt`, aller Rechtsträger zusammen) müssen vorher vom Beirat begutachtet werden. Bei genau 10 vH ist
+keine Begutachtung nötig. -/
+def beiratBegutachtungNoetig (intlGesamt projektKosten : Nat) : Bool := decide (projektKosten * 100 > intlGesamt * 10)
 
 /-- Grenzen: 15 vH von 1 000 Cent sind 150; 151 Cent Verwaltung sind zu viel. 10 vH von 1 000 sind 100: genau 100 braucht keine
 Begutachtung, 101 schon. -/
@@ -209,17 +232,22 @@ theorem verwaltung_grenzen :
 
 /-! ## Auszahlung und Fristen (§ 2 Abs 5, § 12 Abs 11) -/
 
-/-- § 2 Abs 5 Satz 1: Der Grundbetrag ist bis zum 15. Februar auszuzahlen (Kalendertag, als Monat und Tag). -/
-def grundbetragFaelligBis (monat tag : Nat) : Bool := decide (monat < 2 ∨ (monat = 2 ∧ tag ≤ 15))
+/-- § 2 Abs 5 Satz 1: Ist der Grundbetrag des Jahres `jahr` am Tag `tag` rechtzeitig ausgezahlt (bis zum 15. Februar)?
+Fällt der 15. Februar auf ein Wochenende, ist bis zum nächsten Werktag `offen`; vor 2015 (frühere Fassung) `offen`. -/
+def grundbetragRechtzeitig (jahr : Nat) (tag : Datum) : Wertung :=
+  if jahr < 2015 then offen else rechtzeitigMitOderOhneVerschiebung ⟨jahr, 2, 15⟩ tag
 
-/-- § 2 Abs 5 Satz 1: Zusatzbetrag und Betrag für internationale Bildungsarbeit bis zum 1. Juli. -/
-def zusatzFaelligBis (monat tag : Nat) : Bool := decide (monat < 7 ∨ (monat = 7 ∧ tag ≤ 1))
+/-- § 2 Abs 5 Satz 1: Zusatzbetrag und Betrag für internationale Bildungsarbeit bis zum 1. Juli, sonst wie oben. -/
+def zusatzRechtzeitig (jahr : Nat) (tag : Datum) : Wertung :=
+  if jahr < 2015 then offen else rechtzeitigMitOderOhneVerschiebung ⟨jahr, 7, 1⟩ tag
 
-/-- Grenzen: 15. Februar noch fristgerecht, 16. Februar nicht; 1. Juli noch, 2. Juli nicht. -/
+/-- Grenzen 2026: Der 15. Februar 2026 ist ein Sonntag (bis dahin `ja`, am Montag `offen`, ab Dienstag `nein`); der 1. Juli
+2026 ist ein Mittwoch. -/
 theorem auszahlung_grenzen :
-    grundbetragFaelligBis 2 15 = true ∧ grundbetragFaelligBis 2 16 = false ∧
-    zusatzFaelligBis 7 1 = true ∧ zusatzFaelligBis 7 2 = false := by
-  decide
+    grundbetragRechtzeitig 2026 ⟨2026, 2, 15⟩ = ja ∧ grundbetragRechtzeitig 2026 ⟨2026, 2, 16⟩ = offen ∧
+    grundbetragRechtzeitig 2026 ⟨2026, 2, 17⟩ = nein ∧
+    zusatzRechtzeitig 2026 ⟨2026, 7, 1⟩ = ja ∧ zusatzRechtzeitig 2026 ⟨2026, 7, 2⟩ = nein := by
+  decide +kernel
 
 /-- § 12 Abs 11: Im Jahr 2014 wird die Gesamtsumme um 1 250 000 Euro (125 000 000 Cent) verringert. Ist die Summe kleiner,
 gibt es kein Ergebnis (`none`), nicht 0. In anderen Jahren bleibt die Summe unverändert. -/
@@ -233,12 +261,12 @@ example : abzugJahr 2014 200000000 = some 75000000 ∧ abzugJahr 2015 200000000 
 /-! ## Rückforderung und Spenden (§ 4 Abs 3, § 5a) -/
 
 /-- § 4 Abs 3 Satz 5 und 6: Das Recht, Förderungsmittel zurückzuverlangen, verjährt in fünf Jahren; die Verjährung beginnt mit
-Ablauf des Jahres der Gewährung. Lesart: Der Lauf endet mit dem Ablauf des 31. Dezembers des fünften Jahres nach dem
-Gewährungsjahr (`plusJahre`), also ist das fünfte Jahr noch erfasst. Die Gegenlesart (nur bis zum Ablauf des vierten Jahres)
-ist nicht gewählt. -/
-def rueckforderungNochMoeglich (gewaehrtJahr : Nat) (heute : AustrianLawLean.Grundlagen.Datum) : Bool :=
-  AustrianLawLean.Grundlagen.Datum.le heute
-    ((AustrianLawLean.Grundlagen.Datum.mk gewaehrtJahr 12 31).plusJahre 5)
+Ablauf des Jahres der Gewährung. Lesart: Der Lauf endet rechnerisch mit dem 31. Dezember des fünften Jahres nach dem
+Gewährungsjahr, also ist das fünfte Jahr noch erfasst (die Gegenlesart mit dem vierten Jahr ist nicht gewählt); auf einem
+Wochenende ist bis zum nächsten Werktag `offen`. `none`: Rückforderung vor dem Jahr der Gewährung. -/
+def rueckforderungNochMoeglich (gewaehrtJahr : Nat) (heute : Datum) : Option Wertung :=
+  if heute.jahr < gewaehrtJahr then none
+  else some (rechtzeitigMitOderOhneVerschiebung ⟨gewaehrtJahr + 5, 12, 31⟩ heute)
 
 /-- § 4 Abs 3 Satz 4: Verzinsung 2 vH über der Bankrate. Eingabe in hundertstel Prozent (Bankrate 3,50 % = 350). -/
 def rueckzahlungsZinssatz (bankrateHundertstel : Nat) : Nat := bankrateHundertstel + 200
@@ -246,10 +274,14 @@ def rueckzahlungsZinssatz (bankrateHundertstel : Nat) : Nat := bankrateHundertst
 /-- Beispiel: Bankrate 3,50 % ergibt 5,50 %. -/
 example : rueckzahlungsZinssatz 350 = 550 := by decide
 
-/-- Grenzen: nach einer Gewährung 2019 am 31. Dezember 2024 noch möglich, am 1. Januar 2025 nicht mehr. -/
+/-- Grenzen: nach einer Gewährung 2019 am 31. Dezember 2024 (Dienstag) noch möglich, am 1. Jänner 2025 nicht geklärt
+(Feiertag nach einem Werktag: hier schon `nein`, weil der 31. ein Werktag ist). Nach einer Gewährung 2023 endet die Frist
+rechnerisch am Sonntag, 31. Dezember 2028: am 2. Jänner 2029 `offen`, am 3. Jänner `nein`. Vor dem Gewährungsjahr `none`. -/
 theorem rueckforderung_grenze :
-    rueckforderungNochMoeglich 2019 ⟨2024, 12, 31⟩ = true ∧ rueckforderungNochMoeglich 2019 ⟨2025, 1, 1⟩ = false := by
-  decide
+    rueckforderungNochMoeglich 2019 ⟨2024, 12, 31⟩ = some ja ∧ rueckforderungNochMoeglich 2019 ⟨2025, 1, 1⟩ = some nein ∧
+    rueckforderungNochMoeglich 2023 ⟨2029, 1, 2⟩ = some offen ∧ rueckforderungNochMoeglich 2023 ⟨2029, 1, 3⟩ = some nein ∧
+    rueckforderungNochMoeglich 2023 ⟨2022, 6, 1⟩ = none := by
+  decide +kernel
 
 /-- Zuwendung an einen geförderten Rechtsträger: Wert in Cent, ob eine Gegenleistung fehlt (Tatsache) und ob
 eine andere Ausnahme des § 5a Abs 3 greift (Z 1 bis 5, 7 und 8; Tatsache). -/
@@ -266,16 +298,34 @@ def istSpende (z : Zuwendung) : Bool :=
 
 /-- § 5a Abs 1: Ein geförderter Rechtsträger darf keine Spende annehmen. Für einen nicht geförderten schweigt der Text:
 dann gibt es kein Ergebnis (`none`), nicht `true`. -/
-def darfAnnehmen (gefoerdert : Bool) (z : Zuwendung) : Option Bool :=
-  if gefoerdert then some (!istSpende z) else none
+def darfAnnehmen (erhalten : Datum) (gefoerdert : Bool) (z : Zuwendung) : Option Bool :=
+  if Datum.lt erhalten ⟨2023, 1, 1⟩ then none
+  else if gefoerdert then some (!istSpende z) else none
+
+/-- § 5a Abs 4 Satz 1: „Spenden sind spätestens vier Monate nach Erhalt dem Spender rückzuerstatten.“ Ist die Rückerstattung
+am Tag `tag` rechtzeitig? Auf einem Wochenende offen bis zum nächsten Werktag. `none` vor dem 1. Jänner 2023. -/
+def rueckerstattungRechtzeitig (erhalten tag : Datum) : Option Wertung :=
+  if Datum.lt erhalten ⟨2023, 1, 1⟩ then none
+  else some (rechtzeitigMitOderOhneVerschiebung (erhalten.plusMonate 4) tag)
+
+/-- Grenzen: am 3. März 2026 erhalten, enden vier Monate am Freitag, 3. Juli 2026; am 4. März erhalten, am Samstag, 4. Juli
+(bis Montag, 6. Juli, `offen`). -/
+theorem rueckerstattung_grenze :
+    rueckerstattungRechtzeitig ⟨2026, 3, 3⟩ ⟨2026, 7, 3⟩ = some ja ∧
+    rueckerstattungRechtzeitig ⟨2026, 3, 3⟩ ⟨2026, 7, 4⟩ = some nein ∧
+    rueckerstattungRechtzeitig ⟨2026, 3, 4⟩ ⟨2026, 7, 6⟩ = some offen ∧
+    rueckerstattungRechtzeitig ⟨2026, 3, 4⟩ ⟨2026, 7, 7⟩ = some nein ∧
+    rueckerstattungRechtzeitig ⟨2022, 3, 3⟩ ⟨2022, 4, 3⟩ = none := by
+  decide +kernel
 
 /-- Beispiel: 150 Euro (15 000 Cent) ohne Gegenleistung sind keine Spende, 150,01 Euro schon. -/
 example : istSpende ⟨15000, true, false⟩ = false ∧ istSpende ⟨15001, true, false⟩ = true := by decide
 
 /-- Beispiel: Eine Zuwendung von 1 000 Euro mit Gegenleistung ist keine Spende. Ohne Gegenleistung ist sie eine Spende: ein
-geförderter Rechtsträger darf sie nicht annehmen; für einen nicht geförderten schweigt der Text (`none`). -/
-example : istSpende ⟨100000, false, false⟩ = false ∧ darfAnnehmen true ⟨100000, true, false⟩ = some false ∧
-    darfAnnehmen false ⟨100000, true, false⟩ = none := by decide
+geförderter Rechtsträger darf sie seit 2023 nicht annehmen; für einen nicht geförderten und für die Zeit davor `none`. -/
+example : istSpende ⟨100000, false, false⟩ = false ∧ darfAnnehmen ⟨2026, 3, 3⟩ true ⟨100000, true, false⟩ = some false ∧
+    darfAnnehmen ⟨2026, 3, 3⟩ false ⟨100000, true, false⟩ = none ∧
+    darfAnnehmen ⟨2022, 12, 31⟩ true ⟨100000, true, false⟩ = none := by decide
 
 /-! ## Publizistikförderung: Voraussetzungen des § 7 und Ansuchen (§ 8 Abs 1) -/
 
@@ -283,9 +333,9 @@ example : istSpende ⟨100000, false, false⟩ = false ∧ darfAnnehmen true ⟨
 structure Druckschrift where
   /-- § 7 Abs 1 Z 1: Anzahl der Erscheinungen im Jahr. -/
   erscheinungen : Nat
-  /-- § 7 Abs 1 Z 1: Anteil der Gratisabgabe an der Auflage (vH). -/
+  /-- § 7 Abs 1 Z 1: Anteil der Gratisabgabe an der Auflage (ganze vH, Bruchteile aufgerundet: 50,4 vH sind mehr als 50). -/
   gratisVH : Nat
-  /-- § 7 Abs 1 Z 5: Anteil der Vereins- oder Organisationsmitteilungen am redaktionellen Umfang (vH). -/
+  /-- § 7 Abs 1 Z 5: Anteil der Vereins- oder Organisationsmitteilungen am redaktionellen Umfang (ganze vH, aufgerundet). -/
   vereinsVH : Nat
   /-- § 7 Abs 1 Z 7: volle Monate regelmäßigen Erscheinens bei Einbringung des Ansuchens. -/
   monateRegelmaessig : Nat
@@ -300,6 +350,9 @@ structure Druckschrift where
   /-- § 7 Abs 3: Gebietskörperschaft oder juristische Person des öffentlichen Rechts (ohne Kirchen) ist beteiligt oder
   fungiert als Herausgeber oder Verleger. Tatsache; die Kirchen-Ausnahme ist nicht eingegeben. -/
   oeffentlichBeteiligt : Bool
+  /-- § 7 Abs 3 Z 2 in der Fassung bis 30. Juni 2024: Die Druckschrift erhält von einer Gebietskörperschaft eine andere
+  Förderung. Für Stichtage ab 1. Juli 2024 ohne Wirkung. -/
+  andereGebietsfoerderung : Bool
   /-- § 7 Abs 4: Verpflichtung, Förderungsmittel nur für die Deckung der Aufwendungen zu verwenden. Tatsache. -/
   verpflichtung : Bool
   /-- § 7 Abs 1 Z 4: Verbreitung in mehr als einem Bundesland in einem zur Gesamtauflage angemessenen Umfang (Wertung). -/
@@ -325,7 +378,8 @@ def tatsachenOk (d : Druckschrift) : Bool :=
   decide (d.vereinsVH ≤ 20) && decide (12 ≤ d.monateRegelmaessig) && d.inOesterreich &&
   d.oesterreichischerHerausgeber && d.ueberBundesland && d.mediengesetz && !d.oeffentlichBeteiligt && d.verpflichtung
 
-/-- § 7 Abs 1 und 2: Feststehende Tatsachen schlagen offene Wertungen. Fehlt eine Tatsache, ist das Ergebnis
+/-- § 7 Abs 1 und 2 (Abs 5: eine rechtskräftige Verurteilung lässt die Förderungswürdigkeit trotz `erfuellt` entfallen):
+Feststehende Tatsachen schlagen offene Wertungen. Fehlt eine Tatsache, ist das Ergebnis
 `ausgeschlossen`, auch wenn eine Wertung offen ist. Sonst entscheidet die Kleene-Verknüpfung der drei Wertungen. -/
 def voraussetzungen (d : Druckschrift) : Ergebnis :=
   if tatsachenOk d = false then Ergebnis.ausgeschlossen
@@ -340,18 +394,41 @@ theorem feststehend_schlaegt_offen (d : Druckschrift) (h : tatsachenOk d = false
   unfold voraussetzungen
   simp [h]
 
+/-- Die Voraussetzungen zum Stichtag `stichtag` (Tag der Gewährung, Lesart): ab 1. Juli 2024 die heutige Fassung; vom
+1. Mai 2014 bis 30. Juni 2024 schloss auch eine andere Förderung einer Gebietskörperschaft aus; davor `offen`. -/
+def voraussetzungenFuer (stichtag : Datum) (d : Druckschrift) : Ergebnis :=
+  if Datum.lt stichtag ⟨2014, 5, 1⟩ then Ergebnis.offen
+  else if Datum.lt stichtag ⟨2024, 7, 1⟩ && d.andereGebietsfoerderung then Ergebnis.ausgeschlossen
+  else voraussetzungen d
+
 /-- § 8 Abs 1: Ansuchen innerhalb der ersten drei Monate eines Kalenderjahres (Monat 1 bis 3). -/
-def ansuchenFristgerecht (monat : Nat) : Bool := decide (1 ≤ monat ∧ monat ≤ 3)
+def ansuchenFristgerecht (jahr : Nat) (tag : Datum) : Wertung :=
+  if jahr < 2007 then offen
+  else if Datum.lt tag ⟨jahr, 1, 1⟩ then nein
+  else antragsfrist ⟨jahr, 1, 1⟩ ⟨jahr, 3, 31⟩ tag
+
+/-- Grenzen: 2026 ist der 31. März ein Dienstag. 2024 war er ein Sonntag und der 1. April Ostermontag: bis 2. April `ja`,
+am 3. April `nein`. 2020 liegt das Ende im Frühjahr mit unterbrochenen Fristen (`offen`). Ein Ansuchen vom Vorjahr gilt nicht. -/
+theorem ansuchen_grenzen :
+    ansuchenFristgerecht 2026 ⟨2026, 3, 31⟩ = ja ∧ ansuchenFristgerecht 2026 ⟨2026, 4, 1⟩ = nein ∧
+    ansuchenFristgerecht 2024 ⟨2024, 4, 2⟩ = ja ∧ ansuchenFristgerecht 2024 ⟨2024, 4, 3⟩ = nein ∧
+    ansuchenFristgerecht 2020 ⟨2020, 4, 15⟩ = offen ∧ ansuchenFristgerecht 2026 ⟨2025, 12, 31⟩ = nein := by
+  decide +kernel
 
 /-- Beispiel: eine Zeitschrift mit 24 Ausgaben im Jahr (§ 7 Abs 1 Z 1), 30 vH Gratis, 10 vH Vereinsmitteilungen, zwei Jahre
 regelmäßig, alle Tatsachen erfüllt, Wertungen ja: erfüllt. -/
 def beispielZeitung : Druckschrift :=
   { erscheinungen := 24, gratisVH := 30, vereinsVH := 10, monateRegelmaessig := 24, inOesterreich := true,
     oesterreichischerHerausgeber := true, ueberBundesland := true, mediengesetz := true,
-    oeffentlichBeteiligt := false, verpflichtung := true, verbreitungWertung := ja, themaWertung := ja,
+    oeffentlichBeteiligt := false, andereGebietsfoerderung := false, verpflichtung := true, verbreitungWertung := ja, themaWertung := ja,
     erforderlichWertung := ja, ausschlussWertung := nein }
 
 example : voraussetzungen beispielZeitung = Ergebnis.erfuellt := by decide
+
+/-- Dieselbe Zeitschrift mit einer anderen Förderung eines Landes: bis 30. Juni 2024 ausgeschlossen, ab 1. Juli erfüllt. -/
+example : voraussetzungenFuer ⟨2024, 6, 30⟩ { beispielZeitung with andereGebietsfoerderung := true } = Ergebnis.ausgeschlossen ∧
+    voraussetzungenFuer ⟨2024, 7, 1⟩ { beispielZeitung with andereGebietsfoerderung := true } = Ergebnis.erfuellt ∧
+    voraussetzungenFuer ⟨2014, 4, 30⟩ beispielZeitung = Ergebnis.offen := by decide +kernel
 
 /-- Grenzen § 7 Abs 1 Z 1: 4 Erscheinungen noch zulässig, 3 nicht; 40 noch, 41 nicht. -/
 theorem erscheinungen_grenzen :
@@ -377,7 +454,7 @@ example : voraussetzungen { beispielZeitung with erforderlichWertung := nein } =
 
 /-! ## Höchstgrenze des Förderungsbetrags (§ 10 Abs 2 und 4) -/
 
-/-- § 10 Abs 2: Der Förderungsbetrag liegt zwischen 4 vT (0,4 %) und 4 vH (4 %) der Mittel. Kreuzmultiplikation, ohne Rundung. -/
+/-- § 10 Abs 2 (der Betrag vor Kürzung nach Abs 4 und Erhöhung nach Abs 5, § 10 Abs 1): Der Förderungsbetrag liegt zwischen 4 vT (0,4 %) und 4 vH (4 %) der Mittel. Kreuzmultiplikation, ohne Rundung. -/
 def imRahmen (mittel betrag : Nat) : Bool :=
   decide (mittel * 4 ≤ betrag * 1000) && decide (betrag * 100 ≤ mittel * 4)
 
