@@ -5,8 +5,8 @@ import AustrianLawLean.Grundlagen.Datum
 # Voraussetzungen der eigenverantwortlichen Berufsausübung der Musiktherapie (§ 12 Musiktherapiegesetz)
 
 Fassung: RIS, geltende Fassung am 29. Dezember 2026. Musiktherapiegesetz (MusThG), Gesetzesnummer `20005868`.
-Dokumentnummer von § 12: `NOR40261843` (in Kraft seit 1. 1. 2025); §§ 15, 16a und 36 in der Gesamtfassung vom 29. Dezember
-2026 gelesen.
+Dokumentnummer von § 12: `NOR40261843` (in Kraft seit 1. 1. 2025); § 15 `NOR40261848`, § 16a `NOR40261859` (in Kraft seit 1. 1.
+2025), § 36 `NOR40261855`.
 
 Zitate (am 29. Dezember 2026 gegen den RIS-Text gelesen):
 * **§ 12 Abs 1:** „Zur eigenverantwortlichen Berufsausübung der Musiktherapie bedarf es des Nachweises der Erfüllung der
@@ -43,7 +43,8 @@ Abgefragt am 29. Dezember 2026: `ris.py judikatur "MusThG §12"` bei Vwgh, je al
 * **Vertrauenswürdigkeit:** nicht definiert, eine Wertung.
 * **§ 36:** Die allgemeinen Voraussetzungen des § 12 Abs 2 prüft das Modell auch für nach § 36 Eingetragene (*Lesart*); fehlen
   ihnen nur die Sprachkenntnisse, die § 36 Abs 1 nicht verlangt, gibt es `offen`.
-* **Ruhen (§ 16a):** Solange die Berechtigung ruht, darf nicht ausgeübt werden.
+* **Ruhen (§ 16a):** Solange die Berechtigung ruht, darf nicht ausgeübt werden. § 16a gilt seit 1. 1. 2025; für frühere
+  Stichtage gibt das Modell beim Ruhen `offen`.
 * **Dienstleistungsverkehr (§ 15):** Vorübergehend ohne Eintragung; die Bedingungen des § 15 sind nicht modelliert (`offen`).
 
 ## Befunde
@@ -111,12 +112,15 @@ def voraussetzungenW (p : Person) : Wertung :=
 /-- Inkrafttreten der gelesenen Vorfassung des § 12 (`NOR40205095`, 1. 7. 2018; die heutige seit 1. 1. 2025). -/
 def fassungAb : Datum := ⟨2018, 7, 1⟩
 
+/-- Inkrafttreten des § 16a (`NOR40261859`). -/
+def ruhenAb : Datum := ⟨2025, 1, 1⟩
+
 /-- @key 20005868/p16a/abs1
 
 Darf am `stichtag` eigenverantwortlich ausgeübt werden, soweit §§ 12, 15 und 16a es betreffen. -/
 def ausuebungW (stichtag : Datum) (ruht dienstleister : Bool) (p : Person) : Wertung :=
   if Datum.le fassungAb stichtag then
-    if ruht then nein else if dienstleister then offen else voraussetzungenW p
+    if ruht then (if Datum.le ruhenAb stichtag then nein else offen) else if dienstleister then offen else voraussetzungenW p
   else offen
 
 /-- Muster: alles erfüllt, Ausbildung abgeschlossen, eingetragen. -/
@@ -133,7 +137,8 @@ example : voraussetzungenW { musterErfuellt with ausbildungAbgeschlossen := fals
     voraussetzungenW { musterErfuellt with sprachkenntnisse := false, eingetragenNach36 := true } = offen := by decide
 example : ausuebungW ⟨2018, 6, 30⟩ false false musterErfuellt = offen ∧
     ausuebungW ⟨2018, 7, 1⟩ false false musterErfuellt = ja ∧
-    ausuebungW ⟨2026, 12, 29⟩ true false musterErfuellt = nein ∧
+    ausuebungW ⟨2024, 12, 31⟩ true false musterErfuellt = offen ∧
+    ausuebungW ⟨2025, 1, 1⟩ true false musterErfuellt = nein ∧
     ausuebungW ⟨2026, 12, 29⟩ false true { musterErfuellt with eingetragen := false } = offen := by decide
 
 /-- Ohne Eintragung ist § 12 nicht erfüllt, bei jeder Vertrauenswürdigkeit. -/
@@ -146,10 +151,10 @@ example : voraussetzungenW { musterErfuellt with vertrauenswuerdig := offen, ein
   fehlend_schlaegt_offen_mt _ rfl
 
 /-- Ruhende Berechtigung: nie ausüben, gleich welche Voraussetzungen vorliegen. -/
-theorem ruhen_schliesst_aus (d : Datum) (l : Bool) (p : Person) (h : Datum.le fassungAb d = true) :
-    ausuebungW d true l p = nein := by
-  simp [ausuebungW, h]
+theorem ruhen_schliesst_aus (d : Datum) (l : Bool) (p : Person) (h : Datum.le fassungAb d = true)
+    (h2 : Datum.le ruhenAb d = true) : ausuebungW d true l p = nein := by
+  simp [ausuebungW, h, h2]
 
-example : ausuebungW ⟨2026, 12, 29⟩ true true musterErfuellt = nein := ruhen_schliesst_aus _ _ _ (by decide)
+example : ausuebungW ⟨2026, 12, 29⟩ true true musterErfuellt = nein := ruhen_schliesst_aus _ _ _ (by decide) (by decide)
 
 end AustrianLawLean.MusThG.Berechtigung

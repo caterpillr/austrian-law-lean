@@ -5,7 +5,8 @@ import AustrianLawLean.Grundlagen.Datum
 # Berechtigung zur Ausübung eines medizinischen Assistenzberufs (§ 14 Medizinische Assistenzberufe-Gesetz)
 
 Fassung: RIS, geltende Fassung am 29. Dezember 2026. Medizinische Assistenzberufe-Gesetz (MABG), Gesetzesnummer `20007997`.
-Dokumentnummer von § 14: `NOR40204903` (in Kraft seit 1. 7. 2018). Die Fassung vom 1. 1. 2013 bis 30. 6. 2018 (`NOR40142487`,
+Dokumentnummer von § 14: `NOR40204903` (in Kraft seit 1. 7. 2018); Übergangsrecht § 35 `NOR40142508`, § 37
+`NOR40142510`. Die Fassung vom 1. 1. 2013 bis 30. 6. 2018 (`NOR40142487`,
 am 2017-06-01 gelesen) kennt keine Handlungsfähigkeit in Z 1a und nennt die gesundheitliche Eignung als eigene Z 1.
 
 Zitate (am 29. Dezember 2026 gegen den RIS-Text gelesen):
