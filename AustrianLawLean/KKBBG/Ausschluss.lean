@@ -166,7 +166,7 @@ def gemeindeAntragsrecht (ausgeschlossen kindergarten pflichtjahr : Bool) : Bool
 1. September 2026 nennt der Text keine Frist: `offen`. Fällt das rechnerische Ende auf einen freien Tag, ist die Zeit bis zum
 nächsten Werktag `offen`. -/
 def meldungRechtzeitig (mahnung meldung : Datum) : Wertung :=
-  if Datum.lt mahnung ⟨2026, 9, 1⟩ || Datum.lt meldung mahnung then .offen
+  if Datum.lt mahnung ⟨2026, 9, 1⟩ || meldung.jahr < 2000 || Datum.lt meldung mahnung then .offen
   else
     let ende := Datum.toTag mahnung + 3
     (Ende.aus ende (Regel.avg33.ende argKalender ende).spaet).rechtzeitig (Datum.toTag meldung)
