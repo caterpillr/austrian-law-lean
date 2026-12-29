@@ -7,7 +7,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0. Gesam
 (VVG, BGBl. Nr. 53/1991, Gesetzesnummer 10005772) in der Fassung, die am 29. Dezember 2026 gilt. Die Dokumentnummern der
 zitierten Bestimmungen: § 5 in der geltenden Fassung `NOR40242646` (ab 1. Jänner 2022) und in der Fassung vom 5. Jänner 2008
 bis 31. Dezember 2021 `NOR40095510`; § 10a `NOR40242650`; § 11 `NOR40148246`; § 13 `NOR40242649`. Die Dokumentnummern von § 2
-(`NOR40132455`), § 4 (`NOR12063180`), § 7 (`NOR40148240`) und § 10 (`NOR40242648`) sind im RIS geführt, aber nicht im Zwischenspeicher.
+(`NOR40132455`), § 4 (`NOR12063180`), § 7 (`NOR40148240`) und § 10 (`NOR40242648`) sind im RIS geführt.
 
 Zitate (Wortlaut der geltenden Fassung):
 * **§ 5 Abs 1:** „Die Verpflichtung zu einer Duldung oder Unterlassung oder zu einer Handlung, die sich wegen ihrer eigentümlichen
@@ -55,11 +55,13 @@ Zitate (Wortlaut der geltenden Fassung):
 
 Abgefragt am 29. Dezember 2026: Titelsuche ‚VVG‘ bei VwGH, LVwG, VfGH und OGH (gelesen nur die neuesten Rechtssätze zu §§ 4, 5,
 10 und 11); nach der Norm beim VwGH §§ 5 und 11 (271 und 187 Treffer, nur die erste Trefferseite durchgesehen, nicht gelesen) und
-§ 10a (kein Treffer), beim VfGH §§ 5, 10a und 11. Zum geltenden Höchstbetrag, zu den Haftfristen und zu § 5 Abs 4 ist damit keine
-Entscheidung gelesen; das Modell bildet keinen Rechtssatz ab.
+§ 10a (kein Treffer), beim VfGH §§ 5, 10a und 11. Zum geltenden Höchstbetrag und zu § 5 Abs 4 ist damit keine Entscheidung
+gelesen; das Modell bildet keinen Rechtssatz ab.
 
 * VfGH 7. Oktober 2020, G 164/2020 (ECLI:AT:VFGH:2020:G164.2020): hebt die Haft in § 5 Abs 1 und 3 (und § 6 Abs 2) mit Ablauf
   des 31. Dezember 2021 auf (siehe „Geltungsbeginn“).
+* VfGH 7. Oktober 2020, E 76/2019 (nur der Leitsatz gelesen): Verletzung der persönlichen Freiheit, weil über eine Haft nach diesem
+  Gesetz nicht binnen einer Woche entschieden wurde.
 
 ## Lesarten
 
@@ -269,6 +271,11 @@ def entscheidungRechtzeitig (eingang tag : Datum) (anhaltungEndeVorher maengelau
   else if maengelauftrag && w = .nein then .offen else w
 
 /-! ## Beispiele und Sätze -/
+
+/-- § 10a Abs 3: Für einen Eingang am 28. Februar 2022 verneint das Modell nichts, für einen am 1. März 2022 schon. -/
+theorem entscheidung_kundmachung :
+    entscheidungRechtzeitig ⟨2022, 2, 28⟩ ⟨2022, 4, 1⟩ false false = .offen ∧
+    entscheidungRechtzeitig ⟨2022, 3, 1⟩ ⟨2022, 4, 1⟩ false false = .nein := by decide
 
 /-- § 5 Abs 3: Am 31. Dezember 2021 galten 726 Euro, vor dem 5. Jänner 2008 nennt das Modell keinen Betrag. -/
 theorem zwangsgeld_vor_2022 : zwangsgeldHoechstCent ⟨2021, 12, 31⟩ = some 72600 ∧ zwangsgeldHoechstCent ⟨2008, 1, 4⟩ = none := by decide

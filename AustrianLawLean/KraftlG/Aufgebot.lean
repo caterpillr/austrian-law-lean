@@ -47,9 +47,9 @@ Zitate (Wortlaut der geltenden Fassung):
 ## Rechtsprechung
 
 Abgefragt am 29. Dezember 2026 bei der Justiz: nach der Norm (in den Entscheidungen ‚KEG‘) §§ 7, 9, 10 und 12 (3, 3, 1 und 3
-Rechtssätze; §§ 8 und 14 ohne Treffer) und nach den Wörtern ‚Kraftloserklärungsgesetz‘ und ‚Aufgebotsfrist‘ (18 und 15 Treffer).
-Gelesen sind von den Wörtertreffern die neueren Entscheidungen, nicht alle; die §§ 11 und 13 sind nicht nach der Norm abgefragt.
-Die ECLI der Entscheidungen steht nicht im gelesenen Seitentext.
+Rechtssätze; §§ 8 und 14 ohne Treffer; die anderen Paragraphen sind nicht nach der Norm abgefragt) und nach den Wörtern ‚Kraftloserklärungsgesetz‘ und ‚Aufgebotsfrist‘ (18 und 15 Treffer).
+Gelesen sind von den Wörtertreffern die neueren Entscheidungen, nicht alle. Bei den OGH-Entscheidungen steht die ECLI nicht im
+gelesenen Seitentext.
 
 * OGH 8. April 1992, 2 Ob 515/92: Die im Edikt bestimmte Aufgebotsfrist ist eine gerichtliche Entscheidung, die mit Rekurs
   anzufechten ist und in Rechtskraft erwächst; sie wird nicht nachträglich auf Antrag geändert.
@@ -59,21 +59,23 @@ Die ECLI der Entscheidungen steht nicht im gelesenen Seitentext.
   Effektenkassa-Bon, der kein Lagerschein ist, war die Frist von zwei Monaten zu kurz.
 * OLG Innsbruck 10. Juni 2025, 3 R 28/25d (ECLI:AT:OLG0819:2025:00300R00028.25D.0610.000): Für ein Sparbuch, dessen Inhaber
   identifiziert ist, gilt die Frist des § 7 Z 3, nicht die der Z 1.
-* OGH 17. Oktober 2002, 8 Ob 206/02f: Kraftlos erklärt werden können nur abhanden gekommene Urkunden, nicht solche in fremden,
-  aber bekannten Händen.
+* OGH 17. Oktober 2002, 8 Ob 206/02f: Abhanden gekommen (§ 1 Abs 1 nennt daneben vernichtete Urkunden) ist nicht, was sich in fremden,
+  aber bekannten Händen befindet.
 
 ## Spannungen
 
-### Die Aufgebotsfrist steht im Gesetz, gebunden ist man an die des Edikts
-**Art:** Gerichte
+### Eine zu kurze Frist im Edikt steht neben der längeren Frist des Gesetzes
+**Art:** Ergänzung
 
 **Wortlaut:** § 7: „Die Aufgebotsfrist beträgt: 1. für Urkunden, die auf den Inhaber lauten“ (`NOR12025225`)
 
-**Rechtsprechung:** OGH 2 Ob 515/92 (Frist des Edikts rechtskräftig), 6 Ob 506/92 (Gericht an eine zu kurze Frist nicht gebunden),
-6 Ob 130/04t (Kraftloserklärung nach zu kurzer Frist bleibt rechtskräftig).
+**Rechtsprechung:** OGH 8. April 1992, 2 Ob 515/92: Die Frist des Edikts erwächst in Rechtskraft. OGH 27. Februar 1992, 6 Ob 506/92:
+Der antragstellende Verpflichtete ist durch eine zu kurze Frist nicht beschwert, weil er mit dem Antrag nach § 11 zuwarten kann; nebenbei
+(‚zumal auch‘): das Gericht wäre an eine zu kurze Frist nicht gebunden. OGH 26. August 2004, 6 Ob 130/04t: Die Kraftloserklärung nach
+zu kurzer Frist bleibt rechtskräftig.
 
-**Modell:** Die Frist des Edikts ist eine Eingabe (`ediktMonate`). Weicht sie von § 7 ab, ist das Ergebnis zwischen beiden Enden
-`offen` (`anmeldung_edikt_abweichend`).
+**Modell:** Die Frist des Edikts ist eine Eingabe (`ediktMonate`). Eine längere oder gleiche Frist gilt (`anmeldung_edikt_laenger`); bei
+einer kürzeren ist das Ergebnis zwischen beiden Enden `offen` (`anmeldung_edikt_abweichend`).
 
 ## Lesarten
 
@@ -95,7 +97,7 @@ Die ECLI der Entscheidungen steht nicht im gelesenen Seitentext.
 * **Eine Anmeldung nach Fristablauf** ist nicht fristgerecht. § 10 Abs 2 sagt, verspätete Anmeldungen seien trotzdem zu prüfen, und
   schließt nur die Wiedereinsetzung aus. Das Modell bildet die Rechtzeitigkeit nach, nicht die Prüfung und nicht die Folge.
 * **Der Beschluss kommt erst nach dem Ablauf.** Bis zum letzten Tag der Frist ist sie nicht abgelaufen (`nein`), danach schon
-  (`ja`); nur bei den 2020 unterbrochenen Fristen liegt dazwischen ein Zeitraum `offen`. Das Modell verlangt nicht die Zustellung des Edikts an alle
+  (`ja`); bei den 2020 unterbrochenen Fristen und bei einer im Edikt zu kurz bestimmten Frist liegt dazwischen ein Zeitraum `offen`. Das Modell verlangt nicht die Zustellung des Edikts an alle
   Beteiligten (§ 6), nur den Ablauf.
 * **Zahlungssperre ab dem Tag nach der Zustellung** (§ 9 Abs 2: „nach Ablauf des Tages“): Am Tag der Zustellung oder Kenntnis selbst gilt sie noch
   nicht (`zahlungssperreBegonnen`). Bei Wechseln, Schecks und den anderen Urkunden nach Art 90 Wechselgesetz findet sie nicht statt
@@ -166,12 +168,14 @@ def fristEndeMonate (monate : Nat) (beginn : Datum) : Fristende.Ende :=
   Fristende.Ende.aus (aufgebotsfristEndeTag monate beginn.toTag)
     (Grundlagen.GerichtsfristFruehjahr2020.letzterTag (aufgebotsfristEndeTag monate) beginn.toTag)
 
-/-- Das Ende der Aufgebotsfrist aus der gesetzlichen Frist (§ 7) und der im Edikt bestimmten (`ediktMonate`, § 5 Abs 2 Z 3). Stimmen sie
-    überein, ist es das Ende nach § 7; sonst liegt es zwischen beiden (Spannung im Kopf: OGH 2 Ob 515/92 gegen 6 Ob 506/92). -/
+/-- Das Ende der Aufgebotsfrist aus der gesetzlichen Frist (§ 7) und der im Edikt bestimmten (`ediktMonate`, § 5 Abs 2 Z 3). Ist die Frist
+    des Edikts mindestens so lang wie die des § 7, gilt sie (rechtskräftige gerichtliche Entscheidung, OGH 2 Ob 515/92). Ist sie kürzer,
+    liegt das Ende zwischen beiden (Spannung im Kopf). -/
 def aufgebotsfristEnde (u : Urkundenart) (ediktMonate : Nat) (beginn : Datum) : Fristende.Ende :=
   let g := fristEndeMonate (aufgebotsfristMonate u) beginn
   let e := fristEndeMonate ediktMonate beginn
-  Fristende.Ende.aus (min g.frueh e.frueh) (max g.spaet e.spaet)
+  if aufgebotsfristMonate u ≤ ediktMonate then e
+  else Fristende.Ende.aus (min g.frueh e.frueh) (max g.spaet e.spaet)
 
 /-- § 10 Abs 2: Rechtzeitigkeit einer Anmeldung Dritter am Tag `tag`. Vor 2005 `offen`. Die Folge der Versäumnis (Prüfung bis zum
     Beschluss, keine Wiedereinsetzung) ist hier nicht modelliert. -/
@@ -253,12 +257,18 @@ theorem anmeldung_vor_2005 : geltungAb2005 ⟨2004, 12, 31⟩ = false ∧ geltun
     anmeldungFristgerecht .sonstige 6 ⟨2004, 12, 31⟩ ⟨2005, 3, 1⟩ = .offen := by decide +kernel
 
 /-- Edikt mit abweichender Frist (zwei statt sechs Monate, Beginn 15. März 2026): bis zum 15. Mai rechtzeitig, danach bis zum
-    15. September `offen`, dann `nein`; die Frist ist bis zum 15. Mai nicht abgelaufen, danach `offen`. -/
+    15. September `offen`, dann `nein`; am 15. September ist der Ablauf `offen`. -/
 theorem anmeldung_edikt_abweichend :
     anmeldungFristgerecht .sonstige 2 ⟨2026, 3, 15⟩ ⟨2026, 5, 15⟩ = .ja ∧
     anmeldungFristgerecht .sonstige 2 ⟨2026, 3, 15⟩ ⟨2026, 5, 18⟩ = .offen ∧
     anmeldungFristgerecht .sonstige 2 ⟨2026, 3, 15⟩ ⟨2026, 9, 16⟩ = .nein ∧
     kraftloserklaerungFristAbgelaufen .sonstige 2 ⟨2026, 3, 15⟩ ⟨2026, 9, 15⟩ = .offen := by decide +kernel
+
+/-- Edikt mit längerer Frist (zwölf statt sechs Monate, Beginn 15. März 2026): sie gilt. Am 15. Jänner 2027 ist die Anmeldung
+    rechtzeitig und die Frist nicht abgelaufen. -/
+theorem anmeldung_edikt_laenger :
+    anmeldungFristgerecht .sonstige 12 ⟨2026, 3, 15⟩ ⟨2027, 1, 15⟩ = .ja ∧
+    kraftloserklaerungFristAbgelaufen .sonstige 12 ⟨2026, 3, 15⟩ ⟨2027, 1, 15⟩ = .nein := by decide +kernel
 
 /-- Frühjahr 2020: Ein Aufgebot vom 1. Februar 2020 über sechs Monate endet ohne Unterbrechung am Montag, dem 3. August, neu gerechnet
     ab 1. Mai am Montag, dem 2. November 2020 (der 1. November ist ein Sonntag). Dazwischen `offen`, danach `nein`. -/

@@ -154,9 +154,9 @@ Bei Ausweisen zählt das Alter am Tag des Antrags. Einige Länder verlangen zum 
 
 | Wofür | 2026 | 2027 | Quelle und Modell |
 |---|---|---|---|
-| Zwangsgeld, damit Sie eine Pflicht erfüllen, die nur Sie selbst erfüllen können (etwas dulden, unterlassen oder selbst tun): je Fall höchstens (Haft stattdessen höchstens vier Wochen), wenn die Verwaltungsvorschriften nichts anderes bestimmen | 2 000 € | unverändert | [§ 5 VVG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40242646/NOR40242646.html) · [Modell](AustrianLawLean/VVG/Zwangsmittel.lean) |
+| Zwangsgeld, damit Sie eine Pflicht erfüllen, die nur Sie selbst erfüllen können (etwas dulden, unterlassen oder selbst tun): je Fall höchstens, wenn die Verwaltungsvorschriften nichts anderes bestimmen | 2 000 € | unverändert | [§ 5 VVG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40242646/NOR40242646.html) · [Modell](AustrianLawLean/VVG/Zwangsmittel.lean) |
 
-Bis Ende 2021 lag die Grenze für das Zwangsgeld bei 726 €. Die Erhöhung wurde erst am 28. Februar 2022 kundgemacht, obwohl sie ab
+Statt Zwangsgeld kann die Behörde auch Haft verhängen, je Fall höchstens vier Wochen. Bis Ende 2021 lag die Grenze für das Zwangsgeld bei 726 €. Die Erhöhung wurde erst am 28. Februar 2022 kundgemacht, obwohl sie ab
 1. Jänner 2022 gelten soll.
 
 ## Welche Beträge sich von selbst ändern
