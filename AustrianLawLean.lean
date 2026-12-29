@@ -648,6 +648,7 @@ import AustrianLawLean.ASVG.Auftraggeberhaftung67a
 import AustrianLawLean.ASVG.AusgleichszulageAnspruch
 import AustrianLawLean.ASVG.AusgleichszulageFeststellung
 import AustrianLawLean.ASVG.Auskunft42
+import AustrianLawLean.ASVG.Beitraege31c73
 import AustrianLawLean.ASVG.BeitraegeFreiwillig76
 import AustrianLawLean.ASVG.Beitragsgrundlage
 import AustrianLawLean.ASVG.BeitragsgrundlageAllaussagen
@@ -659,6 +660,7 @@ import AustrianLawLean.ASVG.BemessungKrankengeld
 import AustrianLawLean.ASVG.Bemessungsgrundlage242
 import AustrianLawLean.ASVG.BemessungUnfall
 import AustrianLawLean.ASVG.Berufsunfaehigkeit273
+import AustrianLawLean.ASVG.Bescheid367
 import AustrianLawLean.ASVG.Dienstgeber35
 import AustrianLawLean.ASVG.Dienstgeberhaftung
 import AustrianLawLean.ASVG.Dienstgebermeldung34
@@ -691,6 +693,7 @@ import AustrianLawLean.ASVG.Leistungszustaendigkeit126
 import AustrianLawLean.ASVG.Lohnabzug60
 import AustrianLawLean.ASVG.Meldungen
 import AustrianLawLean.ASVG.Mutterschaft157
+import AustrianLawLean.ASVG.Nettoeinkommen292
 import AustrianLawLean.ASVG.NeutraleZeiten234
 import AustrianLawLean.ASVG.PensionRehabilitation300
 import AustrianLawLean.ASVG.Pensionsanfall86
@@ -704,8 +707,10 @@ import AustrianLawLean.ASVG.Rentenaenderung183
 import AustrianLawLean.ASVG.Rentenanfall204
 import AustrianLawLean.ASVG.Rezeptgebuehr
 import AustrianLawLean.ASVG.RezeptgebuehrAufwertung
+import AustrianLawLean.ASVG.Richtsatz293
 import AustrianLawLean.ASVG.Rueckforderung69
 import AustrianLawLean.ASVG.Schutzfrist122
+import AustrianLawLean.ASVG.Selbstversicherung77
 import AustrianLawLean.ASVG.Teilversicherung7
 import AustrianLawLean.ASVG.Uebergangsrente211
 import AustrianLawLean.ASVG.Ueberweisungsbetrag308
@@ -997,6 +1002,7 @@ import AustrianLawLean.Bestattung.Diagramm
 import AustrianLawLean.Bestattung.Uebersicht
 import AustrianLawLean.Betraege.ASVG10
 import AustrianLawLean.Betraege.ASVG11
+import AustrianLawLean.Betraege.ASVGLuecken
 import AustrianLawLean.Betraege.Uebersicht
 import AustrianLawLean.BewHG.Anordnung
 import AustrianLawLean.BewHG.Bewaehrungshelfer
@@ -2147,6 +2153,7 @@ import AustrianLawLean.Fragen.AufzuegeKaernten
 import AustrianLawLean.Fragen.AufzuegeVerfahren
 import AustrianLawLean.Fragen.Aufzugsbetrieb
 import AustrianLawLean.Fragen.Ausgleichszulage
+import AustrianLawLean.Fragen.AusgleichszulageSelbstversicherung
 import AustrianLawLean.Fragen.AuslandBeglaubigung
 import AustrianLawLean.Fragen.AuslBGPunkte
 import AustrianLawLean.Fragen.Auslegung

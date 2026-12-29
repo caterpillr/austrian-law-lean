@@ -1,4 +1,6 @@
 import AustrianLawLean.ASVG.Beitragsgrundlage
+import AustrianLawLean.ASVG.Nettoeinkommen292
+import AustrianLawLean.ASVG.Richtsatz293
 import AustrianLawLean.Grundlagen.Wertung
 
 /-!
@@ -48,7 +50,9 @@ Norm). VwGH und VfGH nicht abgefragt.
 ## Annahmen und Lesarten
 
 * Die 2 vH des Abs 2 sind Prozentpunkte des Hundertsatzes (aus 12,5 werden je Person 10,5, 8,5 und so fort, nie unter 0).
-* Der Richtsatz nach lit b ist Eingabe (2026 1 308,39 und 2027 1 351,57 Euro); Beträge in Cent, die Zurechnung in Tausendsteln eines Cents.
+* `anspruch` nimmt Richtsatz und Nettoeinkommen als Zahlen; `anspruchMitRichtsatz` rechnet sie aus `ASVG/Richtsatz293` und
+  `ASVG/Nettoeinkommen292`. Der Richtsatz nach lit b für die Zurechnung ist Eingabe (2026 1 308,39 und 2027 1 351,57 Euro); Beträge in Cent,
+  die Zurechnung in Tausendsteln eines Cents.
 * Lit a und b des Abs 1 (Ehegatten, frühere Ehegatten) hat der VfGH aufgehoben (BGBl. I Nr. 67/2000 und 37/2001); für sie gibt es
   keinen Pauschalansatz mehr.
 
@@ -60,19 +64,6 @@ Keine Rechtsauskunft. Siehe README.
 
 ## Nicht modelliert
 
-* @nicht-modelliert 10008147/p292/abs3: Ermittlung des Nettoeinkommens (Einkünfte, Verlustausgleich, Abzüge, Sachbezüge): Eingabe; eigenes Folgepaket.
-* @nicht-modelliert 10008147/p292/abs4: Ausnahmen vom Nettoeinkommen außer lit e: Eingabe im Nettoeinkommen; eigenes Folgepaket.
-* @nicht-modelliert 10008147/p292/abs5: Land- und forstwirtschaftliches Einkommen: Eingabe; eigenes Folgepaket.
-* @nicht-modelliert 10008147/p292/abs7: Land- und forstwirtschaftliches Einkommen: Eingabe; eigenes Folgepaket.
-* @nicht-modelliert 10008147/p292/abs8: Übergebene Betriebe: Eingabe; eigenes Folgepaket.
-* @nicht-modelliert 10008147/p292/abs9: Ausgedingsleistungen: Eingabe; eigenes Folgepaket.
-* @nicht-modelliert 10008147/p292/abs10: Einheitswerte: eigenes Folgepaket.
-* @nicht-modelliert 10008147/p292/abs11: Einheitswerte: eigenes Folgepaket.
-* @nicht-modelliert 10008147/p292/abs12: Einheitswerte: eigenes Folgepaket.
-* @nicht-modelliert 10008147/p292/abs13: Stichtag bei Einheitswerten: eigenes Folgepaket.
-* @nicht-modelliert 10008147/p293/abs1: Richtsätze: Eingabe; eigenes Folgepaket.
-* @nicht-modelliert 10008147/p293/abs2: Jährliche Anpassung: Eingabe.
-* @nicht-modelliert 10008147/p293/abs3: Mehrere Pensionen derselben Person: eigenes Folgepaket.
 * @nicht-modelliert 10008147/p294/abs4/satz2: Aufhebungsvermerk zu Abs 5.
 * @nicht-modelliert 10008147/p295/abs1: Verweis auf die Bestimmungen über die Pensionen und das Verfahren; gerechnet in deren Modulen.
 * @nicht-modelliert 10008147/p295/abs2: Ausgleichszulage bleibt bei den §§ 90, 95 und 96 außer Betracht; diese Ruhensrechnung kommt mit dem Paket zu diesen Paragraphen.
@@ -136,6 +127,23 @@ def anspruchHier : Haushaltspartner → Wertung
 def anspruch (pension netto unterhalt richtsatz : Nat) (aufenthaltImInland : Wertung) (partner : Haushaltspartner) : Wertung :=
   if richtsatz ≤ pension + netto + unterhalt + partnerAnzurechnen partner then nein
   else Wertung.und aufenthaltImInland (anspruchHier partner)
+
+/-- § 292 Abs 1 mit §§ 292 Abs 3 und 4 und 293: Anspruch aus Pensionsart, Kinderzahl und den einzelnen Einkunftsposten; `none` für
+    Jahre ohne belegte Beträge. -/
+def anspruchMitRichtsatz (jahr : Nat) (art : Richtsatz293.Pensionsart) (kinder pension : Nat)
+    (posten : List Nettoeinkommen292.Posten) (verluste abzuege unterhalt : Nat) (aufenthaltImInland : Wertung)
+    (partner : Haushaltspartner) : Option Wertung :=
+  match Richtsatz293.richtsatz jahr art kinder, Nettoeinkommen292.nettoeinkommen jahr posten verluste abzuege with
+  | some r, some n => some (anspruch pension n unterhalt r aufenthaltImInland partner)
+  | _, _ => none
+
+/-- Befund: 2027 bekommt eine alleinstehende Person mit 900 Euro Pension, Pflegegeld und 300 Euro Miete die Zulage, mit 500 Euro
+    Miete nicht mehr; ein Kind hebt die Grenze um 208,54 Euro. -/
+theorem asvg_ausgleichszulage_mit_richtsatz :
+    anspruchMitRichtsatz 2027 (.eigene false) 0 90000 [⟨.sonstige, 30000⟩, ⟨.koerperlich, 60000⟩] 0 0 0 ja .keiner = some ja ∧
+    anspruchMitRichtsatz 2027 (.eigene false) 0 90000 [⟨.sonstige, 50000⟩] 0 0 0 ja .keiner = some nein ∧
+    anspruchMitRichtsatz 2027 (.eigene false) 1 90000 [⟨.sonstige, 50000⟩] 0 0 0 ja .keiner = some ja ∧
+    anspruchMitRichtsatz 2028 (.eigene false) 0 90000 [] 0 0 0 ja .keiner = none := by decide
 
 /-- Befund: Ob ein längerer Auslandsaufenthalt den gewöhnlichen Aufenthalt beendet, bleibt offen; ohne rechtmäßigen, gewöhnlichen
     Aufenthalt gibt es nie eine Ausgleichszulage. -/

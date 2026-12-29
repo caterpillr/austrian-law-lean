@@ -153,10 +153,30 @@ Schüler und Studierende (§ 175 Abs 4 und 5).
 
 ## Nicht modelliert
 
-* Die übrigen Wegetatbestände des § 175 Abs 2 (Z 2 Arztweg, Z 3 bis 9 insbesondere Z 7 Wege für
-  lebenswichtige Bedürfnisse in der Arbeitspause, Z 8 Bankweg, Z 9 Fahrgemeinschaft), die Abs 3
-  (Land- und Forstwirtschaft), Abs 4 und 5 (Schüler, Studierende, Kinder), die übrigen Fälle des
-  § 176 Abs 1 (Z 3 bis 15), § 176 Abs 2 und Folgendes.
+* § 175 Abs 3 (Land- und Forstwirtschaft), Abs 4 und 5 (Schüler, Studierende, Kinder), die übrigen Fälle des § 176 Abs 1
+  (Z 3 bis 6, 8 bis 13 mit ihren Voraussetzungen), § 176 Abs 2 und 5.
+* Nicht modelliert, § 175 Abs 3 Satz 1: Zusatzfälle für land- und forstwirtschaftliche Betriebe; Versicherte dieser Betriebe
+  sind vor allem nach dem BSVG versichert.
+* Nicht modelliert, § 175 Abs 3 Z 1: wie Abs 3 Satz 1.
+* Nicht modelliert, § 175 Abs 3 Z 2: wie Abs 3 Satz 1.
+* Nicht modelliert, § 175 Abs 3 Z 4: wie Abs 3 Satz 1.
+* Nicht modelliert, § 175 Abs 5 Satz 1: Schüler und Studierende; eigene Unfallversicherung nach § 8 Abs 1 Z 3 lit h und i.
+* Nicht modelliert, § 175 Abs 5 Z 1: wie Abs 5 Satz 1.
+* Nicht modelliert, § 175 Abs 5 Z 2: wie Abs 5 Satz 1.
+* Nicht modelliert, § 175 Abs 5 Z 3: wie Abs 5 Satz 1.
+* Nicht modelliert, § 176 Abs 1 Z 3: Tätigkeiten für die Land- und Forstwirtschaft auf Grund Pflicht oder Behördenauftrag.
+* Nicht modelliert, § 176 Abs 1 Z 4: Hand- und Zugdienste und ähnliche Arbeitsleistungen.
+* Nicht modelliert, § 176 Abs 1 Z 5: Berufliche Kurse und Prüfungen (‚geeignet, das Fortkommen zu fördern‘).
+* Nicht modelliert, § 176 Abs 1 Z 6: Betriebliche Tätigkeit wie ein Versicherter, unbestimmter Begriff.
+* Nicht modelliert, § 176 Abs 1 Z 7 lit a: Einsätze der genannten Freiwilligenorganisationen.
+* Nicht modelliert, § 176 Abs 1 Z 7 lit b: Weitere Tätigkeiten mit Zusatzversicherung und Antrag nach § 22a.
+* Nicht modelliert, § 176 Abs 1 Z 8: Inanspruchnahme von AlVG-, AMS- und Kinderbetreuungsgeldleistungen.
+* Nicht modelliert, § 176 Abs 1 Z 9: Ausübung des Wahlrechts zur beruflichen Vertretung.
+* Nicht modelliert, § 176 Abs 1 Z 10: Schulwegsicherung.
+* Nicht modelliert, § 176 Abs 1 Z 11: Schülervertretung.
+* Nicht modelliert, § 176 Abs 1 Z 12: Österreichische Hochschülerschaft.
+* Nicht modelliert, § 176 Abs 1 Z 13: Prüfungen zur selbständigen Erwerbstätigkeit und in der Land- und Forstwirtschaft.
+* Nicht modelliert, § 176 Abs 5: Sinngemäß § 175 Abs 2 Z 1 und Abs 6; gerechnet in `wegGeschuetzt`.
 * Die Anlage 1 zu § 177 (Liste der Berufskrankheiten): Sie ist Parameter (`inAnlage1`); ebenso die
   Feststellung nach § 177 Abs 2 und die Zustimmung des Ministers. § 177 Abs 3 (Schüler,
   Kinder).
@@ -475,5 +495,69 @@ example : berufskrankheit true true true false false = .nachAnlage1 ∧
     berufskrankheit false false false true true = .einzelfall ∧
     berufskrankheit true true false true true = .keine ∧
     berufskrankheit false false false true false = .keine := by decide
+
+/-! ## Weitere Tätigkeiten und Wege (§ 175 Abs 2 Z 2 bis 9) -/
+
+/-- Die übrigen Tatbestände des § 175 Abs 2, jeweils bei Zusammenhang mit der Beschäftigung. -/
+inductive Sondertatbestand where
+  /-- Z 2 erster Fall: Weg zu Arzt, Zahnbehandlung oder Vorsorgeuntersuchung; `vorherBekanntgegeben`: dem Dienstgeber oder einer
+      befugten Person vor Antritt des Weges. -/
+  | arztweg (vorherBekanntgegeben : Bool)
+  /-- Z 2 zweiter Fall: Untersuchung auf Grund von Vorschrift oder Anordnung. -/
+  | angeordneteUntersuchung
+  /-- Z 3: Tätigkeit auf Anordnung des Dienstgebers oder seines Beauftragten. -/
+  | herangezogen
+  /-- Z 4: Gewinnung und Verarbeitung von Sachbezügen. -/
+  | sachbezug
+  /-- Z 5: Arbeitsgerät verwahren, befördern, instand halten, erneuern. -/
+  | arbeitsgeraet
+  /-- Z 6: Inanspruchnahme der beruflichen Vertretung. -/
+  | berufsvertretung
+  /-- Z 7: Weg zur Befriedigung lebenswichtiger Bedürfnisse in der Arbeitszeit oder Pause und zurück; `inDerNaehe`: in der Nähe
+      der Arbeitsstätte oder in der Wohnung. -/
+  | pause (inDerNaehe : Bool)
+  /-- Z 8: Weg zum Geldinstitut zur Behebung des unbar überwiesenen Entgelts. -/
+  | bankweg
+  /-- Z 9: Fahrgemeinschaft; `mitAnderenAufWegNachZ1`: alle auf einem Weg nach Z 1. -/
+  | fahrgemeinschaft (mitAnderenAufWegNachZ1 : Bool)
+  deriving DecidableEq, Repr
+
+/-- § 175 Abs 2 Z 2 bis 9: Ist der Unfall dabei ein Arbeitsunfall (`zusammenhang`: mit der versicherten Beschäftigung)? -/
+def sondertatbestand (t : Sondertatbestand) (zusammenhang : Bool) : Bool :=
+  zusammenhang &&
+    match t with
+    | .arztweg bekannt => bekannt
+    | .pause nah => nah
+    | .fahrgemeinschaft z1 => z1
+    | _ => true
+
+theorem asvg_arztweg_bekanntgeben :
+    sondertatbestand (.arztweg true) true = true ∧ sondertatbestand (.arztweg false) true = false ∧
+    sondertatbestand .angeordneteUntersuchung true = true ∧ sondertatbestand (.pause true) true = true ∧
+    sondertatbestand (.pause false) true = false ∧ sondertatbestand .bankweg true = true ∧
+    sondertatbestand (.fahrgemeinschaft true) true = true ∧ sondertatbestand (.fahrgemeinschaft false) true = false ∧
+    sondertatbestand .herangezogen false = false ∧ sondertatbestand .sachbezug true = true ∧
+    sondertatbestand .arbeitsgeraet true = true ∧ sondertatbestand .berufsvertretung true = true := by decide
+
+/-! ## Gleichstellung: Leistungen ohne Versicherung und Rettung im Nachbarstaat (§ 176 Abs 3 und 4) -/
+
+/-- § 176 Abs 3: Werden die Leistungen der Unfallversicherung für eine Tätigkeit nach `ziffer` (1 bis 13) auch Nichtversicherten
+    gewährt? `karenz`: Kursbesuch (Z 5) in einer Karenz nach MSchG oder VKG ohne Anspruch nach § 7 Abs 3 B-KUVG. -/
+def leistungOhneVersicherung (ziffer : Nat) (karenz : Bool) : Bool :=
+  [2, 3, 6, 7, 8, 10, 13].contains ziffer || (decide (ziffer = 5) && karenz)
+
+theorem asvg_ohne_versicherung :
+    leistungOhneVersicherung 2 false = true ∧ leistungOhneVersicherung 1 false = false ∧
+    leistungOhneVersicherung 5 false = false ∧ leistungOhneVersicherung 5 true = true ∧
+    leistungOhneVersicherung 9 true = false ∧ leistungOhneVersicherung 13 false = true := by decide
+
+/-- § 176 Abs 4: Eine Rettung in einem Nachbarstaat ist gleichgestellt, wenn die tätige Person österreichische Staatsbürgerin oder
+    österreichischer Staatsbürger mit Wohnsitz im Inland ist. -/
+def rettungImNachbarstaat (nachbarstaat oesterreicher wohnsitzInland : Bool) : Bool :=
+  nachbarstaat && oesterreicher && wohnsitzInland
+
+theorem asvg_rettung_nachbarstaat :
+    rettungImNachbarstaat true true true = true ∧ rettungImNachbarstaat false true true = false ∧
+    rettungImNachbarstaat true false true = false ∧ rettungImNachbarstaat true true false = false := by decide
 
 end AustrianLawLean.ASVG.Arbeitsunfall

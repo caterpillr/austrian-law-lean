@@ -1,12 +1,13 @@
 import AustrianLawLean.ASVG.Arbeitsunfall
+import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.ASVG.Beitragsgrundlage
 import AustrianLawLean.Grundlagen.Lebensalter
 
 /-!
-# Versehrtenrente (§§ 203, 205 ASVG; Bemessungsgrundlage § 178 Abs 2)
+# Versehrtenrente (§§ 203, 205, 205a ASVG; Bemessungsgrundlage § 178 Abs 2)
 
 Fassung: RIS, geltende Fassung am 5. Dezember 2026, CC BY 4.0. ASVG (Gesetzesnummer 10008147):
-§ 203 (`NOR40121022`), § 205 (`NOR12093698`), § 178 (`NOR40190891`); § 8 Abs 1 Z 3 lit h, i, l
+§ 203 (`NOR40121022`), § 205 (`NOR12093698`), § 178 (`NOR40190891`); § 205a (`NOR40016392`, abgerufen am 29. Dezember 2026); § 8 Abs 1 Z 3 lit h, i, l
 ASVG wird nur als Verweis des § 203 Abs 2 genannt.
 
 Zitate:
@@ -89,9 +90,10 @@ dem Versicherungsfall (für einen Unfall im Jahr 2027 also die von 2026: 231 Eur
   Mindestbemessungsgrundlagen): siehe `ASVG/BemessungUnfall`; Wert der täglichen Höchstbeitragsgrundlage in
   der Unfallversicherung: `ASVG/Beitragsgrundlage`.
 * Wer den Grad der Minderung festlegt (Gutachten, Ermessen der Bewertung nach RS0087649), Erhöhung der
-  Teilrente bis zur Vollrente bei unverschuldeter Arbeitslosigkeit (§ 205 Abs 3, „kann“), Gesamt- und
+  Gesamt- und
   Dauerrente, Rentenänderung (§ 183), Integritätsabgeltung (§ 213a), Witwen- und Waisenrente,
   Unfallheilbehandlung und Rehabilitation, Valorisierung (Anpassung nach § 108 ASVG).
+* Nicht modelliert, § 205a Abs 2: Die Vorschriften über die Versehrtenrenten gelten entsprechend für die Zusatzrente.
 * Mehrere Renten nach anderen Bundesgesetzen im Einzelnen (Abs 4 nimmt sie als Zahlen).
 
 Keine Rechtsauskunft. Siehe README.
@@ -169,6 +171,26 @@ def vollrente (bgl : Nat) : Nat := jahresrente bgl 100
     einzigen Rente von mindestens 50 ab). -/
 def schwerversehrt (grade : List Nat) : Bool :=
   decide (50 ≤ grade.foldl (· + ·) 0)
+
+/-! ## Zusatzrente (§ 205a) und Erhöhung bei Arbeitslosigkeit (§ 205 Abs 3) -/
+
+/-- § 205a Abs 1: Zusatzrente in Cent für Schwerversehrte, gerechnet von der Versehrtenrente oder der Summe der Renten `rente`
+    (Cent, abgerundet): 20 % bei einer Minderung unter 70 v. H., 50 % ab 70 v. H.; ohne Schwerversehrung nichts. Maß ist die
+    Summe der Grade `grade`. -/
+def zusatzrente (grade : List Nat) (rente : Nat) : Nat :=
+  if !schwerversehrt grade then 0
+  else if grade.foldl (· + ·) 0 < 70 then rente * 20 / 100
+  else rente * 50 / 100
+
+/-- § 205 Abs 3: Unverschuldete Arbeitslosigkeit wegen der Folgen erlaubt, die Teilrente bis zur Vollrente zu erhöhen (‚kann‘),
+    also nie `ja`; ohne diese Voraussetzung nicht. -/
+def erhoehungArbeitslos (unverschuldetArbeitslosWegenFolgen : Bool) : AustrianLawLean.Grundlagen.Wertung.Wertung :=
+  if unverschuldetArbeitslosWegenFolgen then .offen else .nein
+
+theorem asvg_zusatzrente_schwelle :
+    zusatzrente [50] 1000000 = 200000 ∧ zusatzrente [69] 1000000 = 200000 ∧ zusatzrente [70] 1000000 = 500000 ∧
+    zusatzrente [49] 1000000 = 0 ∧ zusatzrente [30, 40] 1000000 = 500000 ∧
+    erhoehungArbeitslos true = .offen ∧ erhoehungArbeitslos false = .nein := by decide
 
 /-! ## Sätze -/
 
