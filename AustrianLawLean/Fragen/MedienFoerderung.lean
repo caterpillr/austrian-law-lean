@@ -30,7 +30,8 @@ theorem frage_spende_150_euro :
 
 /-- **Frage:** Kann der Bund eine 2019 gewährte, satzungswidrig verwendete Förderung am 1. Juni 2024 noch zurückverlangen?
 **Antwort:** Ja, nach der Lesart des § 4 Abs 3 PubFG (Verjährung in fünf Jahren ab Ablauf des Gewährungsjahres, das fünfte
-Jahr noch erfasst); ab 2025 nein. Unterbrechung und Hemmung nach § 209 BAO sind nicht eingegeben. -/
+Jahr noch erfasst). Ohne Unterbrechung oder Hemmung nach § 209 BAO, die nicht eingegeben sind, wäre es am 2. Jänner 2025
+nein. -/
 theorem frage_rueckforderung_2024 :
     AustrianLawLean.PubFG.Foerderung.rueckforderungNochMoeglich 2019 ⟨2024, 6, 1⟩ = some .ja ∧
     AustrianLawLean.PubFG.Foerderung.rueckforderungNochMoeglich 2019 ⟨2025, 1, 2⟩ = some .nein := by decide +kernel
@@ -74,7 +75,8 @@ theorem frage_werbung_stichtag :
 
 /-- **Frage:** Kann eine sehr große Online-Plattform, die die Archivierung politischer Anzeigen nach § 6 Abs 6 Z 2 PolWerbG
 nicht sicherstellt, mit mehr als 100 000 Euro bestraft werden? **Antwort:** Ja, bis zu 500 000 Euro (§ 6 Abs 6 Z 2 PolWerbG).
-Ein gewöhnlicher Herausgeber, der der Archivierungspflicht nicht nachkommt, fällt unter § 6 Abs 3 Z 7 PolWerbG (bis 20 000
+Ein gewöhnlicher Herausgeber, der der Archivierungspflicht des Art 13 Abs 4 der Verordnung (EU) 2024/900 für über einen
+Online-Dienst veröffentlichte Anzeigen nicht nachkommt, fällt unter § 6 Abs 3 Z 7 PolWerbG (bis 20 000
 Euro bei Fahrlässigkeit, bis 50 000 Euro bei Vorsatz). -/
 theorem frage_werbung_plattform :
     hoechstbetragEuro Taeter.plattformAbs6Z23 false = 500000 ∧ hoechstbetragEuro Taeter.herausgeberAbs3 false = 20000 ∧

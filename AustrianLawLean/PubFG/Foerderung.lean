@@ -65,7 +65,7 @@ Vfgh und Justiz ohne Treffer; unter den einzelnen Paragraphen ist nicht gesucht.
   Förderung nach Abschnitt I entscheidet die Bundesregierung nicht im Rahmen der Hoheitsverwaltung; Streit über den Anspruch
   gehört nach § 5 vor die ordentlichen Gerichte, und jedem förderungswürdigen Rechtsträger kommt ein Rechtsanspruch zu (zur
   Fassung von 2006).
-* Derselbe Beschluss, `ECLI:AT:VWGH:2007:2007040185.X01`: Die Förderung der Zeitschriften nach Abschnitt II ist
+* Dasselbe Erkenntnis, `ECLI:AT:VWGH:2007:2007040185.X01`: Die Förderung der Zeitschriften nach Abschnitt II ist
   Privatwirtschaftsverwaltung (Hinweis auf VwGH 31. 1. 1974, 0064/74). § 33 Abs 2 AVG gilt dann für das Ansuchen nach § 8
   Abs 1 nicht ohne Weiteres; das Wochenende verschiebt das Ende auch nach Art 5 EuFrÜb (`ansuchenFristgerecht`), und ob die
   Fristenunterbrechung 2020 für dieses Ansuchen gilt, bleibt `offen`.
@@ -274,8 +274,8 @@ def rueckzahlungsZinssatz (bankrateHundertstel : Nat) : Nat := bankrateHundertst
 /-- Beispiel: Bankrate 3,50 % ergibt 5,50 %. -/
 example : rueckzahlungsZinssatz 350 = 550 := by decide
 
-/-- Grenzen: nach einer Gewährung 2019 am 31. Dezember 2024 (Dienstag) noch möglich, am 1. Jänner 2025 nicht geklärt
-(Feiertag nach einem Werktag: hier schon `nein`, weil der 31. ein Werktag ist). Nach einer Gewährung 2023 endet die Frist
+/-- Grenzen: nach einer Gewährung 2019 am 31. Dezember 2024 (Dienstag) noch möglich, am 1. Jänner 2025 `nein` (das Ende
+ist ein Werktag und rückt nicht). Nach einer Gewährung 2023 endet die Frist
 rechnerisch am Sonntag, 31. Dezember 2028: am 2. Jänner 2029 `offen`, am 3. Jänner `nein`. Vor dem Gewährungsjahr `none`. -/
 theorem rueckforderung_grenze :
     rueckforderungNochMoeglich 2019 ⟨2024, 12, 31⟩ = some ja ∧ rueckforderungNochMoeglich 2019 ⟨2025, 1, 1⟩ = some nein ∧
@@ -303,7 +303,8 @@ def darfAnnehmen (erhalten : Datum) (gefoerdert : Bool) (z : Zuwendung) : Option
   else if gefoerdert then some (!istSpende z) else none
 
 /-- § 5a Abs 4 Satz 1: „Spenden sind spätestens vier Monate nach Erhalt dem Spender rückzuerstatten.“ Ist die Rückerstattung
-am Tag `tag` rechtzeitig? Auf einem Wochenende offen bis zum nächsten Werktag. `none` vor dem 1. Jänner 2023. -/
+am Tag `tag` rechtzeitig? Auf einem freien Tag offen bis zum nächsten Werktag (Lesart mit den freien Tagen des § 33 Abs 2
+AVG, also auch 24. Dezember und Karfreitag). `none` vor dem 1. Jänner 2023. -/
 def rueckerstattungRechtzeitig (erhalten tag : Datum) : Option Wertung :=
   if Datum.lt erhalten ⟨2023, 1, 1⟩ then none
   else some (rechtzeitigMitOderOhneVerschiebung (erhalten.plusMonate 4) tag)
