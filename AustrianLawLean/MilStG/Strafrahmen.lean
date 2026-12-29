@@ -22,9 +22,13 @@ Modellierte Bestimmungen und Fassungen (Stand Abruf 2026-12-30):
 
 Alle Funktionen geben `offen` für eine Tat oder Verurteilung vor dem 1. Jänner 2008 (`geltungsbeginn`). Das ist eine einheitliche,
 vorsichtige Grenze: Für § 6 und § 7 hat die Fassung vom 1. Jänner 2008 die frühere ersetzt, und die Vorfassungen der anderen Paragraphen
-(1971, 1975, 1998) sind hier nicht gelesen. Art. 12 und Art. 24 MilStG (Übergangsbestimmungen zu BGBl. Nr. 344/1970) schließen die geänderten
-Strafbestimmungen für Verfahren aus, in denen das Urteil erster Instanz schon vor dem Inkrafttreten gefällt worden ist; das Modell
-rechnet das nicht, es fragt nach dem Tag der Tat bzw. der Verurteilung.
+(1971, 1975, 1998) sind hier nicht gelesen. Die Übergangsbestimmungen (Art. 12, Art. 24) sind nicht gerechnet; das Modell fragt nach dem
+Tag der Tat bzw. der Verurteilung.
+
+## Jugendliche und junge Erwachsene
+
+Für Täter unter 21 Jahren ändert das Jugendgerichtsgesetz die Strafrahmen und bei Jugendlichen die Rechtsfolgen (§§ 5, 19 JGG). Das ist
+nicht gerechnet: Die Eingabe `unter21` führt zu `offen`, wo eine Tatsache für den Tatbestand nicht schon fehlt.
 
 ## Zitate
 
@@ -103,12 +107,11 @@ Rechtssätze RS0087207, RS0087218 und RS0087180 oben.
 ## Nicht modelliert
 
 * **Geldstrafe in Tagessätzen** (§§ 7, 8, 10, 11, 23, 27, 37): Alternative zur Freiheitsstrafe, nicht gerechnet.
-* **Ausnahmen anderer Gesetze** (§ 44 Abs 2 StGB, JGG) und die Teilbedingung einer Strafe: nicht geprüft; vor einer Aussage über ein Ja
-  bei § 6 nachzulesen.
-* **§ 15** (verspätete oder mangelhafte Befolgung, Abs 2 mit erheblichem Nachteil): nicht modelliert; `ungehorsamFestgestellt` muss es enthalten.
+* **Ausnahmen anderer Gesetze:** Die bedingte Nachsicht der Rechtsfolgen (§ 44 Abs 2 StGB), die teilbedingte Strafe und das
+  Jugendgerichtsgesetz sind nicht gerechnet; die Eingaben `rechtsfolgenNachgesehen`, `teilbedingt` und `unter21` führen zu `offen`.
+* **§ 15** (verspätete oder mangelhafte Befolgung eines Befehls): nicht modelliert; `ungehorsamFestgestellt` muss das Nichtbefolgen selbst enthalten.
 * **§ 38 Abs 1 bis 5** (Einsatz): nicht modelliert; die Funktionen gelten außerhalb der Qualifikationen.
 * **§§ 10, 11** (Herbeiführung der Dienstuntauglichkeit, Dienstentziehung durch Täuschung): gleiche Struktur wie § 8 und § 9; eigene Eingaben.
-  Für § 11 beschreibt die Rechtsprechung (OGH RS0087351) die Lesart der Täuschung; nicht gelesen für dieses Modul.
 * **§ 2 Z 2 und § 38** (Einsatz nach § 2 Abs 1 lit a WG, Qualifikationen): die Eigenschaft „im Einsatz“ ist Eingabe, die Qualifikation des § 38 nicht.
 * **§ 3** (Befolgung strafgesetzwidriger Befehle, Absehen von der Verfolgung): nicht gerechnet, die Zurechnung nach § 3 Abs 1 ist keine Straflosigkeit.
 * **§ 13, 15, 16, 18 bis 37** (Fahrlässigkeit, Verabredung, Meuterei, Körperverletzung von Vorgesetzten, Wachen, Geheimnis, Diebstahl,
@@ -120,8 +123,8 @@ Rechtssätze RS0087207, RS0087218 und RS0087180 oben.
 
 ## Fassung und Rechnung
 
-Monate in ganzen Zahlen. „Mehr als zwölf Monate“ ist `12 < monate`; die Verurteilung zu genau einem Jahr bedingt ist nicht erfasst; unbedingt schon (sechs Monate übersteigend). Teilbedingte
-Strafen sind nicht modelliert: `unbedingt` gilt nur für die ganze Strafe.
+Monate in ganzen Zahlen. „Mehr als zwölf Monate“ ist `12 < monate`; eine bedingt nachgesehene Strafe von genau einem Jahr löst die
+Wirkungen nicht aus, eine unbedingte schon (sechs Monate übersteigend). Stunden bei § 8 in ganzen Stunden, angebrochene nicht gerechnet.
 -/
 
 namespace AustrianLawLean.MilStG.Strafrahmen
@@ -158,36 +161,40 @@ inductive Ergebnis where
     Abs 1: bis zu drei Monate für alle Einberufungen. Abs 2 (Grundwehrdienst, länger als 30 Tage): bis zu einem Jahr.
     Abs 3 (andere Einberufungen, länger als acht Tage): bis zu einem Jahr. Eigene Tatbestände (RS0087163), nicht Qualifikation.
     `tage`: Tage der Nichtbefolgung; `dauer`: Dauer der Einberufung in Tagen. Die Nichtbefolgung kann nicht länger dauern als die
-    Einberufung (RS0087167): Die Schwelle gilt nur, wenn beide Zahlen über ihr liegen. Für Abs 3 ist das eine Analogie; die Analogie für Abs 2 gegen RS0087167 gilt nur für Übungen. -/
+    Einberufung (RS0087167): Die Schwelle gilt nur, wenn beide Zahlen über ihr liegen. RS0087167 spricht von Truppenübungen (Abs 2); die Übertragung auf Abs 3 ist eine Analogie. -/
 def einberufungHoechstMonate (art : Einberufung) (tage dauer : Nat) : Nat :=
   if art = .grundwehr then (if 30 < tage ∧ 30 < dauer then 12 else 3)
   else (if 8 < tage ∧ 8 < dauer then 12 else 3)
 
-/-- § 7 Abs 1 bis 3 mit Tag der Tat; `offen` vor dem Geltungsbeginn. `zugestellt`: der Einberufungsbefehl ist zugestellt und damit wirksam
-    (RS0049628); `vorsaetzlich`: die Nichtbefolgung geschieht vorsätzlich, bedingter Vorsatz genügt (RS0087170). Fehlt eines, erfasst § 7
+/-- § 7 Abs 1 bis 3 mit Tag der Tat; `offen` vor dem Geltungsbeginn und bei Tätern unter 21. `wirksam`: die Einberufung ist wirksam
+    geworden (mit Zustellung des Einberufungsbefehls, RS0049628; andere Wege des Wehrgesetzes sind nicht gelesen); `vorsaetzlich`: die Nichtbefolgung geschieht vorsätzlich, bedingter Vorsatz genügt (RS0087170). Fehlt eines, erfasst § 7
     die Tat nicht. -/
-def einberufungRahmen (tat : Datum) (art : Einberufung) (tage dauer : Nat) (zugestellt vorsaetzlich : Bool) : Ergebnis :=
+def einberufungRahmen (tat : Datum) (art : Einberufung) (tage dauer : Nat) (wirksam vorsaetzlich unter21 : Bool) : Ergebnis :=
   if Datum.lt tat geltungsbeginn then .offen
-  else if !zugestellt || !vorsaetzlich then .keinTatbestand
+  else if !wirksam || !vorsaetzlich then .keinTatbestand
+  else if unter21 then .offen
   else .bisZu (einberufungHoechstMonate art tage dauer)
 
 /-- § 8 unerlaubte Abwesenheit. `verlassen`: der Soldat hat die Truppe oder den Aufenthaltsort verlassen oder ist ferngeblieben
-    (Tatsache). `stunden`: Dauer der Entziehung vom Dienst in ganzen Stunden (Lesart: ein Tag hat 24 Stunden).
+    (Tatsache); `vorsaetzlich`: das geschieht vorsätzlich; `unter21`: Täter unter 21 (dann `offen`). `stunden`: Dauer der Entziehung vom Dienst in ganzen Stunden (Lesart: ein Tag hat 24 Stunden).
     Länger als 24 Stunden: bis zu sechs Monate; länger als acht Tage (192 Stunden): bis zu einem Jahr. -/
-def abwesenheitRahmen (tat : Datum) (verlassen : Bool) (stunden : Nat) : Ergebnis :=
+def abwesenheitRahmen (tat : Datum) (verlassen vorsaetzlich unter21 : Bool) (stunden : Nat) : Ergebnis :=
   if Datum.lt tat geltungsbeginn then .offen
-  else if !verlassen then .keinTatbestand
+  else if !verlassen || !vorsaetzlich || decide (stunden ≤ 24) then .keinTatbestand
+  else if unter21 then .offen
   else if 24 * 8 < stunden then .bisZu 12
-  else if 24 < stunden then .bisZu 6
-  else .keinTatbestand
+  else .bisZu 6
 
 /-- § 9 Abs 1 und 2 (Desertion). `zuEntziehenSucht`: der Soldat sucht sich dem Dienst im Bundesheer für immer oder im Einsatz zu entziehen
-    (Absicht, Tatsache). Die Eingaben des Abs 2 müssen alle zutreffen: `erstmals` (das erste Mal desertiert), `ohneEinsatzBezug`,
+    (Absicht, Tatsache); `aufWeiseDesParagraph8`: er tut das auf die in § 8 angeführte Weise, verlässt also die Truppe oder den Aufenthaltsort
+    oder bleibt fern. `ohneEinsatzBezug`: ohne Beziehung auf einen Einsatz nach § 2 Abs 1 lit a WG. Die Eingaben des Abs 2 müssen alle zutreffen: `erstmals` (das erste Mal desertiert), `ohneEinsatzBezug`,
     `gestelltInSechsWochen` (aus freien Stücken binnen sechs Wochen gestellt; die Frist ist nicht gerechnet), `bereit` (bereit, die Dienstpflicht zu erfüllen).
     Sonst sechs Monate bis zu fünf Jahre. Die Dauer der restlichen Dienstzeit ist nicht Eingabe (RS0087180). -/
-def desertionRahmen (tat : Datum) (zuEntziehenSucht erstmals ohneEinsatzBezug gestelltInSechsWochen bereit : Bool) : Ergebnis :=
+def desertionRahmen (tat : Datum) (zuEntziehenSucht aufWeiseDesParagraph8 erstmals ohneEinsatzBezug gestelltInSechsWochen bereit unter21 : Bool) :
+    Ergebnis :=
   if Datum.lt tat geltungsbeginn then .offen
-  else if !zuEntziehenSucht then .keinTatbestand
+  else if !zuEntziehenSucht || !aufWeiseDesParagraph8 then .keinTatbestand
+  else if unter21 then .offen
   else if erstmals && ohneEinsatzBezug && gestelltInSechsWochen && bereit then .nachParagraph8
   else .vonBis 6 60
 
@@ -200,6 +207,12 @@ structure Verurteilung where
   freiheitsstrafeMonate : Nat
   unbedingt : Bool
   autoritaetsmissbrauch : Bool
+  /-- Ein Teil der Strafe ist bedingt nachgesehen, ein Teil nicht. -/
+  teilbedingt : Bool
+  /-- Das Gericht hat die Rechtsfolgen bedingt nachgesehen (§ 44 Abs 2 StGB). -/
+  rechtsfolgenNachgesehen : Bool
+  /-- Der Täter war bei der Tat unter 21 (Jugendgerichtsgesetz). -/
+  unter21 : Bool
   deriving DecidableEq, Repr
 
 /-- Löst die Verurteilung die Wirkungen des § 6 Abs 1 aus? (a) wegen vorsätzlicher Taten zu mehr als einjähriger Freiheitsstrafe
@@ -215,6 +228,13 @@ structure Wirkungen where
   befoerderungsunfaehig : Grundlagen.Wertung.Wertung
   deriving DecidableEq, Repr
 
+/-- Die Wirkung im Einzelfall: `offen`, wo eine nicht gerechnete Regel sie aufheben (Nachsicht, Jugendrecht) oder auslösen kann
+    (teilbedingte Strafe über sechs Monate). -/
+def wirkungFuer (v : Verurteilung) : Grundlagen.Wertung.Wertung :=
+  if wirkungsausloesend v then (if v.rechtsfolgenNachgesehen || v.unter21 then .offen else .ja)
+  else if v.teilbedingt && v.vorsaetzlich && decide (6 < v.freiheitsstrafeMonate) then .offen
+  else .nein
+
 /-- § 6 Abs 1 Z 1 bis 3 und Abs 2 für eine Verurteilung. `bundesdienst`: Soldat in einem Dienstverhältnis zum Bund (Z 1);
     `charge`: Offizier, Unteroffizier oder Charge (Z 2). Die Beförderungsunfähigkeit (Z 3, Abs 2) gilt auch für Nichtsoldaten.
     Vor dem Geltungsbeginn der Verurteilung ist alles `offen`. -/
@@ -222,9 +242,9 @@ def wirkungen (bundesdienst charge : Bool) (v : Verurteilung) : Wirkungen :=
   if Datum.lt v.datum geltungsbeginn then
     { entlassung := .offen, degradierung := .offen, befoerderungsunfaehig := .offen }
   else
-    { entlassung := Grundlagen.Wertung.Wertung.ofBool (wirkungsausloesend v && bundesdienst),
-      degradierung := Grundlagen.Wertung.Wertung.ofBool (wirkungsausloesend v && charge),
-      befoerderungsunfaehig := Grundlagen.Wertung.Wertung.ofBool (wirkungsausloesend v) }
+    { entlassung := if bundesdienst then wirkungFuer v else .nein,
+      degradierung := if charge then wirkungFuer v else .nein,
+      befoerderungsunfaehig := wirkungFuer v }
 
 /-- Tatsachen, die § 17 nennt (jeweils wahr oder nicht). -/
 structure BefehlMangel where
@@ -242,12 +262,14 @@ def befehlStraflosFestgestellt (m : BefehlMangel) : Bool :=
     || m.ohneDienstbezug || m.ordnetStrafbareHandlungAn
 
 /-- §§ 12 und 14 (Ungehorsam, schwerer Ungehorsam). `ungehorsamFestgestellt`: der Soldat hat den Befehl nicht befolgt, nach § 12 Abs 1
-    (Auflehnung oder Verharren trotz Abmahnung) oder Abs 2 (Gefahr); `gemeinschaftOderEinsatz`: in Gemeinschaft mit mehreren anderen
+    (Auflehnung oder Verharren trotz Abmahnung) oder Abs 2 (Gefahr), und zwar vorsätzlich; `gemeinschaftOderEinsatz`: in Gemeinschaft mit mehreren anderen
     Soldaten oder im Einsatz (§ 14). Bis zu zwei Jahre (§ 12), sechs Monate bis zu fünf Jahre (§ 14). Trifft ein Grund des § 17 zu,
     erfasst der Paragraph die Tat nicht. -/
-def ungehorsamRahmen (tat : Datum) (ungehorsamFestgestellt gemeinschaftOderEinsatz : Bool) (m : BefehlMangel) : Ergebnis :=
+def ungehorsamRahmen (tat : Datum) (ungehorsamFestgestellt gemeinschaftOderEinsatz unter21 : Bool) (m : BefehlMangel) :
+    Ergebnis :=
   if Datum.lt tat geltungsbeginn then .offen
   else if !ungehorsamFestgestellt || befehlStraflosFestgestellt m then .keinTatbestand
+  else if unter21 then .offen
   else if gemeinschaftOderEinsatz then .vonBis 6 60
   else .bisZu 24
 
@@ -264,44 +286,47 @@ theorem einberufung_ausser_grundwehr_bis_acht (art : Einberufung) (h : art ≠ .
   simp [einberufungHoechstMonate, h, Nat.not_lt.mpr ht]
 
 /-- Beispiel: 30 Tage Grundwehr sind noch drei Monate, 31 Tage sind ein Jahr; acht Tage Miliz sind drei Monate, neun Tage zwölf. -/
-example : einberufungRahmen ⟨2026, 3, 1⟩ .grundwehr 30 180 true true = .bisZu 3 := by decide
-example : einberufungRahmen ⟨2026, 3, 1⟩ .grundwehr 31 180 true true = .bisZu 12 := by decide
-example : einberufungRahmen ⟨2026, 3, 1⟩ .grundwehr 31 30 true true = .bisZu 3 := by decide
-example : einberufungRahmen ⟨2026, 3, 1⟩ .milizuebung 8 30 true true = .bisZu 3 := by decide
-example : einberufungRahmen ⟨2026, 3, 1⟩ .milizuebung 9 30 true true = .bisZu 12 := by decide
-example : einberufungRahmen ⟨2026, 3, 1⟩ .milizuebung 9 30 false true = .keinTatbestand := by decide
-example : einberufungRahmen ⟨2007, 12, 31⟩ .grundwehr 31 180 true true = .offen := by decide
+example : einberufungRahmen ⟨2026, 3, 1⟩ .grundwehr 30 180 true true false = .bisZu 3 := by decide
+example : einberufungRahmen ⟨2026, 3, 1⟩ .grundwehr 31 180 true true false = .bisZu 12 := by decide
+example : einberufungRahmen ⟨2026, 3, 1⟩ .grundwehr 31 30 true true false = .bisZu 3 := by decide
+example : einberufungRahmen ⟨2026, 3, 1⟩ .milizuebung 8 30 true true false = .bisZu 3 := by decide
+example : einberufungRahmen ⟨2026, 3, 1⟩ .milizuebung 9 30 true true false = .bisZu 12 := by decide
+example : einberufungRahmen ⟨2026, 3, 1⟩ .milizuebung 9 30 false true false = .keinTatbestand := by decide
+example : einberufungRahmen ⟨2026, 3, 1⟩ .grundwehr 31 180 true true true = .offen := by decide
+example : einberufungRahmen ⟨2007, 12, 31⟩ .grundwehr 31 180 true true false = .offen := by decide
 
-/-- Eine Abwesenheit bis 24 Stunden erfüllt § 8 nicht (für jede Dauer bis dahin, bei Tat nach dem Geltungsbeginn und Verlassen). -/
-theorem abwesenheit_bis_24 (tat : Datum) (hT : Datum.lt tat geltungsbeginn = false) (s : Nat) (hs : s ≤ 24) :
-    abwesenheitRahmen tat true s = .keinTatbestand := by
-  have h1 : ¬ (24 * 8 < s) := by omega
-  have h2 : ¬ (24 < s) := by omega
-  simp [abwesenheitRahmen, hT, h1, h2]
+/-- Eine Abwesenheit bis 24 Stunden erfüllt § 8 nicht (für jede Dauer bis dahin, bei Tat nach dem Geltungsbeginn). -/
+theorem abwesenheit_bis_24 (tat : Datum) (hT : Datum.lt tat geltungsbeginn = false) (j : Bool) (s : Nat) (hs : s ≤ 24) :
+    abwesenheitRahmen tat true true j s = .keinTatbestand := by
+  simp [abwesenheitRahmen, hT, hs]
 
-example : abwesenheitRahmen ⟨2026, 3, 1⟩ true 24 = .keinTatbestand := by decide
-example : abwesenheitRahmen ⟨2026, 3, 1⟩ true 25 = .bisZu 6 := by decide
-example : abwesenheitRahmen ⟨2026, 3, 1⟩ true 192 = .bisZu 6 := by decide
-example : abwesenheitRahmen ⟨2026, 3, 1⟩ true 193 = .bisZu 12 := by decide
-example : abwesenheitRahmen ⟨2026, 3, 1⟩ false 500 = .keinTatbestand := by decide
+example : abwesenheitRahmen ⟨2026, 3, 1⟩ true true false 24 = .keinTatbestand := by decide
+example : abwesenheitRahmen ⟨2026, 3, 1⟩ true true false 25 = .bisZu 6 := by decide
+example : abwesenheitRahmen ⟨2026, 3, 1⟩ true true false 192 = .bisZu 6 := by decide
+example : abwesenheitRahmen ⟨2026, 3, 1⟩ true true false 193 = .bisZu 12 := by decide
+example : abwesenheitRahmen ⟨2026, 3, 1⟩ false true false 500 = .keinTatbestand := by decide
+example : abwesenheitRahmen ⟨2026, 3, 1⟩ true false false 500 = .keinTatbestand := by decide
+example : abwesenheitRahmen ⟨2026, 3, 1⟩ true true true 500 = .offen := by decide
 
 /-- Ohne die Absicht, sich dem Dienst für immer oder im Einsatz nach § 2 Abs 1 lit a oder b WG zu entziehen, erfüllt § 9 die Tat nicht. -/
-theorem desertion_ohne_absicht (tat : Datum) (hT : Datum.lt tat geltungsbeginn = false) (e o g b : Bool) :
-    desertionRahmen tat false e o g b = .keinTatbestand := by
+theorem desertion_ohne_absicht (tat : Datum) (hT : Datum.lt tat geltungsbeginn = false) (w e o g b j : Bool) :
+    desertionRahmen tat false w e o g b j = .keinTatbestand := by
   simp [desertionRahmen, hT]
 
 /-- Trifft jede Eingabe des Abs 2 zu, gilt § 8 (RS0087207); sonst sechs Monate bis zu fünf Jahre. -/
-example : desertionRahmen ⟨2026, 3, 1⟩ true true true true true = .nachParagraph8 := by decide
-example : desertionRahmen ⟨2026, 3, 1⟩ true true true true false = .vonBis 6 60 := by decide
-example : desertionRahmen ⟨2026, 3, 1⟩ true false true true true = .vonBis 6 60 := by decide
-example : desertionRahmen ⟨2007, 3, 1⟩ true true true true true = .offen := by decide
+example : desertionRahmen ⟨2026, 3, 1⟩ true true true true true true false = .nachParagraph8 := by decide
+example : desertionRahmen ⟨2026, 3, 1⟩ true true true true true false false = .vonBis 6 60 := by decide
+example : desertionRahmen ⟨2026, 3, 1⟩ true true false true true true false = .vonBis 6 60 := by decide
+example : desertionRahmen ⟨2026, 3, 1⟩ true false true true true true false = .keinTatbestand := by decide
+example : desertionRahmen ⟨2026, 3, 1⟩ true true true true true true true = .offen := by decide
+example : desertionRahmen ⟨2007, 3, 1⟩ true true true true true true false = .offen := by decide
 
 /-- Beispiel: § 6 Abs 1 mit zwölf Monaten bedingt (Vorsatz) löst keine Entlassung aus; mit dreizehn Monaten bedingt schon. -/
-def beispielZwoelfBedingt : Verurteilung := ⟨⟨2026, 3, 1⟩, true, 12, false, false⟩
-def beispielDreizehnBedingt : Verurteilung := ⟨⟨2026, 3, 1⟩, true, 13, false, false⟩
-def beispielSiebenUnbedingt : Verurteilung := ⟨⟨2026, 3, 1⟩, true, 7, true, false⟩
-def beispielSiebenBedingt : Verurteilung := ⟨⟨2026, 3, 1⟩, true, 7, false, false⟩
-def beispielMissbrauch : Verurteilung := ⟨⟨2026, 3, 1⟩, false, 1, false, true⟩
+def beispielZwoelfBedingt : Verurteilung := ⟨⟨2026, 3, 1⟩, true, 12, false, false, false, false, false⟩
+def beispielDreizehnBedingt : Verurteilung := ⟨⟨2026, 3, 1⟩, true, 13, false, false, false, false, false⟩
+def beispielSiebenUnbedingt : Verurteilung := ⟨⟨2026, 3, 1⟩, true, 7, true, false, false, false, false⟩
+def beispielSiebenBedingt : Verurteilung := ⟨⟨2026, 3, 1⟩, true, 7, false, false, false, false, false⟩
+def beispielMissbrauch : Verurteilung := ⟨⟨2026, 3, 1⟩, false, 1, false, true, false, false, false⟩
 
 example : wirkungen true true beispielZwoelfBedingt =
     { entlassung := .nein, degradierung := .nein, befoerderungsunfaehig := .nein } := by decide
@@ -317,24 +342,29 @@ example : wirkungen true true beispielMissbrauch =
 example : wirkungen false false beispielDreizehnBedingt =
     { entlassung := .nein, degradierung := .nein, befoerderungsunfaehig := .ja } := by decide
 
+/-- Teilbedingte Strafe, bedingt nachgesehene Rechtsfolgen und Täter unter 21 bleiben offen. -/
+example : (wirkungen true true ⟨⟨2026, 3, 1⟩, true, 12, false, false, true, false, false⟩).entlassung = .offen ∧
+    (wirkungen true true ⟨⟨2026, 3, 1⟩, true, 13, false, false, false, true, false⟩).entlassung = .offen ∧
+    (wirkungen true true ⟨⟨2026, 3, 1⟩, true, 13, false, false, false, false, true⟩).entlassung = .offen := by decide
+
 /-- Eine Verurteilung wegen vorsätzlicher Tat mit mehr als zwölf Monaten löst die Wirkungen aus, bedingt oder nicht. -/
 theorem wirkung_ueber_zwoelf (v : Verurteilung) (hv : v.vorsaetzlich = true) (hm : 12 < v.freiheitsstrafeMonate) :
     wirkungsausloesend v = true := by
   simp [wirkungsausloesend, hv, hm]
 
 /-- Ein Befehl, der die Menschenwürde verletzt, bleibt straflos: der Paragraph erfasst die Tat nicht (§ 17 Z 1). -/
-theorem ungehorsam_befehl_menschenwuerde (tat : Datum) (hT : Datum.lt tat geltungsbeginn = false) (u g : Bool) (m : BefehlMangel)
+theorem ungehorsam_befehl_menschenwuerde (tat : Datum) (hT : Datum.lt tat geltungsbeginn = false) (u g j : Bool) (m : BefehlMangel)
     (h : m.menschenwuerdeVerletzt = true) :
-    ungehorsamRahmen tat u g m = .keinTatbestand := by
+    ungehorsamRahmen tat u g j m = .keinTatbestand := by
   simp [ungehorsamRahmen, befehlStraflosFestgestellt, hT, h]
 
-example : ungehorsamRahmen ⟨2026, 3, 1⟩ true false
+example : ungehorsamRahmen ⟨2026, 3, 1⟩ true false false
     { menschenwuerdeVerletzt := false, unzustaendig := false, durchAnderenBefehlUnwirksam := false,
       ueberholtMitGefahr := false, ohneDienstbezug := false, ordnetStrafbareHandlungAn := false } = .bisZu 24 := by decide
-example : ungehorsamRahmen ⟨2026, 3, 1⟩ true true
+example : ungehorsamRahmen ⟨2026, 3, 1⟩ true true false
     { menschenwuerdeVerletzt := false, unzustaendig := false, durchAnderenBefehlUnwirksam := false,
       ueberholtMitGefahr := false, ohneDienstbezug := false, ordnetStrafbareHandlungAn := false } = .vonBis 6 60 := by decide
-example : ungehorsamRahmen ⟨2026, 3, 1⟩ true false
+example : ungehorsamRahmen ⟨2026, 3, 1⟩ true false false
     { menschenwuerdeVerletzt := false, unzustaendig := false, durchAnderenBefehlUnwirksam := false,
       ueberholtMitGefahr := false, ohneDienstbezug := true, ordnetStrafbareHandlungAn := false } = .keinTatbestand := by decide
 
