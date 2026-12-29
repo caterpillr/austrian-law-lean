@@ -104,7 +104,7 @@ example : frageZulaessig .ja .ja 1 = .ja ∧ frageZulaessig .offen .ja 1 = .offe
     namhaft; die Listen enthalten Frage, Erklärung und Begründung.
     @key 20000542/p156/abs1
     @key 20000542/p156/abs6
-    @key 20000542/p157/abs3/lita-c -/
+    @key 20000542/p157/abs3/satz1 -/
 def befragungsantragVollstaendig (gegenstand begruendung bevollmaechtigte frageInListe erklaerung : Bool) : Bool :=
   gegenstand && begruendung && bevollmaechtigte && frageInListe && erklaerung
 
