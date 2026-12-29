@@ -603,7 +603,7 @@ können Sie bis Mittwoch, 10. März 2027, verlangen; am 11. März ist es zu spä
 | Ehe wegen Irrtums, Täuschung oder Drohung aufheben lassen (Klage) | 1 Jahr | Sie erkennen Irrtum oder Täuschung, oder die Zwangslage endet | nicht sicher, früher handeln | Die Ehe kann nicht mehr aufgehoben werden | [§ 40 EheG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40270607/NOR40270607.html) · [Modell](AustrianLawLean/EheG/Aufhebung.lean) |
 | Eingetragene Partnerschaft aufgelöst: Aufteilung anerkennen lassen oder gerichtlich geltend machen | 1 Jahr | Rechtskraft der Auflösung | nicht sicher, früher handeln | Der Anspruch erlischt | [§ 38 EPG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40112739/NOR40112739.html) · [Modell](AustrianLawLean/EPG/Aufteilung.lean) |
 
-* **Pflichtteil:** Die drei Jahre beginnen frühestens ein Jahr nach dem Tod. Die dreißig Jahre laufen ab dem Tod. Dieselbe Frist gilt, wenn man ein Testament umstoßen oder von Beschenkten den fehlenden Pflichtteil verlangen will (§ 1487a). Mehr im [Entscheidungsbaum Pflichtteil](pflichtteil-diagramm.md).
+* **Pflichtteil:** Die drei Jahre beginnen frühestens ein Jahr nach dem Tod. Die dreißig Jahre laufen ab dem Tod.
 * **Höheres Leistungsniveau:** Wer im nächsten Schuljahr in einem Fach ins höhere Niveau will, beantragt das spätestens vier Wochen vor Ende des
   Unterrichtsjahres. Sicher rechtzeitig ist das 2027 in Burgenland, Niederösterreich und Wien bis Freitag, 4. Juni, sonst bis Freitag, 11. Juni. Hat die
   Schule Ihr Kind dem niedrigeren Niveau zugeordnet, können Sie es binnen fünf Tagen nach der Mitteilung zur Aufnahmsprüfung anmelden, an ganzjährigen Berufsschulen

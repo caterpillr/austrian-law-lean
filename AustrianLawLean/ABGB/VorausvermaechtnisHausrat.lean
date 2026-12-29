@@ -28,6 +28,8 @@ Zitate:
 
 ## Nicht modelliert
 
+* @nicht-modelliert 10001622/p745/abs2/satz2: Befristung der Lebensgefährtenrechte auf ein Jahr (keine Datumsrechnung hier; `ABGB.Erbrecht` führt sie als Ergebnis).
+* @nicht-modelliert 10001622/p1503: die übrigen Übergangs- und Inkrafttretensregeln; hier zählt nur Abs 7 Z 2 als Stichtag (`neuesErbrecht`).
 * Die Befristung der Lebensgefährtenrechte auf ein Jahr als Datumsrechnung.
 * Die Aufteilung zwischen mehreren Personen und das Verhältnis zum Mietvertrag (§ 14 MRG).
 
