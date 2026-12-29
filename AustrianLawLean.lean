@@ -912,9 +912,12 @@ import AustrianLawLean.AVG.Zustellung
 import AustrianLawLean.AVG.ZweckGangErmittlungsverfahrens
 import AustrianLawLean.AVRAG.Ausbildungskosten
 import AustrianLawLean.AVRAG.Betriebsuebergang
+import AustrianLawLean.AVRAG.DiagrammAngehoerigePflege
 import AustrianLawLean.AVRAG.Dienstzettel
+import AustrianLawLean.AVRAG.Familienhospiz14a
 import AustrianLawLean.AVRAG.Konkurrenzklausel
 import AustrianLawLean.AVRAG.Kuendigungsschutz15
+import AustrianLawLean.AVRAG.Pflegekarenz14c
 import AustrianLawLean.AVRAG.Sterbebegleitung15a
 import AustrianLawLean.AVRAG.Weiterbildung
 import AustrianLawLean.AWG.Abfallbegriff

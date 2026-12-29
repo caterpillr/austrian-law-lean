@@ -230,6 +230,71 @@
       "dateien": [
         "AustrianLawLean/AVRAG/Sterbebegleitung15a.lean"
       ]
+    },
+    {
+      "kurz": "AVRAG",
+      "gesetzesnummer": "10008872",
+      "art": "§",
+      "nummer": "14a",
+      "dokumentnummer": "NOR40151314",
+      "hash": "sha256:2eb47918772b37b6afef3e29c09c0f71bda6d41e616167843e7aee52617d4d52",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/AVRAG/Familienhospiz14a.lean"
+      ]
+    },
+    {
+      "kurz": "AVRAG",
+      "gesetzesnummer": "10008872",
+      "art": "§",
+      "nummer": "14b",
+      "dokumentnummer": "NOR40255843",
+      "hash": "sha256:29517d1af3cf4547cf9d527793cf5fa308f445078cbd9513ea8ac571cf7d94d4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/AVRAG/Familienhospiz14a.lean"
+      ]
+    },
+    {
+      "kurz": "AVRAG",
+      "gesetzesnummer": "10008872",
+      "art": "§",
+      "nummer": "14e",
+      "dokumentnummer": "NOR40260835",
+      "hash": "sha256:7699b8b21ff79a43e82457b47aea108099148b0489dffe83089b7cda2d8d4c3a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/AVRAG/Familienhospiz14a.lean"
+      ]
+    },
+    {
+      "kurz": "AVRAG",
+      "gesetzesnummer": "10008872",
+      "art": "§",
+      "nummer": "14c",
+      "dokumentnummer": "NOR40255844",
+      "hash": "sha256:59aabe270768dc87130010711dacb29c8505041b86967d11f5d374a13e7edc1e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/AVRAG/Pflegekarenz14c.lean"
+      ]
+    },
+    {
+      "kurz": "AVRAG",
+      "gesetzesnummer": "10008872",
+      "art": "§",
+      "nummer": "14d",
+      "dokumentnummer": "NOR40255845",
+      "hash": "sha256:aac60d7cbf383f0f4dc62a5265f8a1f6902092e17985cde1aceb194396925370",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/AVRAG/Pflegekarenz14c.lean"
+      ]
     }
   ],
   "judikatur": [
