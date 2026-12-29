@@ -6,7 +6,8 @@ import AustrianLawLean.Grundlagen.Wertung
 # Anti-Doping-Bundesgesetz 2021: Grenzmenge beim Besitz (§ 28 Abs 2), mit Anlage 1 der Grenzmengenverordnung 2015
 
 Fassung: RIS, Anti-Doping-Bundesgesetz 2021 (Gesetzesnummer `20011421`), geltende Fassung am 29. Dezember 2026.
-§ 28 (`NOR40271030`, in der Fassung von 25. Juli 2025; frühere Fassung vom 1. Jänner 2021 bis 24. Juli 2025 (Dokumentnummer nicht eingetragen); ob Absatz 2 sich dabei geändert hat, ist nicht verglichen: die ältere Fassung ist hier nicht gelesen). § 28 Abs 7 in der Fassung des Informationsfreiheits-Anpassungsgesetzes
+§ 28 (`NOR40271030`, Fassung ab 25. Juli 2025; davor `NOR40229477`, 1. Jänner 2021 bis 24. Juli 2025). Die Absätze 1 bis 6 lauten in beiden
+Fassungen gleich. § 28 Abs 7 in der Fassung des Informationsfreiheits-Anpassungsgesetzes
 (BGBl. I Nr. 50/2025, in Kraft mit dem Tag nach der Kundmachung). Übergangsbestimmungen § 36.
 
 Anti-Doping-Grenzmengenverordnung 2015 (Gesetzesnummer `20009052`), § 1 (`NOR40167435`) und Anlage 1 (`NOR40167437`),
@@ -14,7 +15,7 @@ Daten in `ADBG/GrenzmengenDaten.lean`.
 
 ## Geltungsbeginn
 
-Die Verordnung gilt seit 1. Jänner 2015. § 28 gilt in der jetzigen Fassung seit 25. Juli 2025; BGBl. I Nr. 50/2025 hat in § 28 nur Abs 7 geändert (§ 35 Abs 3), Abs 2 ist dort nicht genannt. Der frühere Wortlaut des Abs 7 ist nicht gelesen. Ob der Besitz vor 2015 nach einer anderen Verordnung zu prüfen wäre (Grenzmengenverordnung 2010, außer Kraft mit Ablauf des 31. Dezember 2014), ist hier nicht modelliert: Das Modell gibt für Fälle davor nichts an.
+Die Verordnung gilt seit 1. Jänner 2015. § 28 gilt in der jetzigen Fassung seit 25. Juli 2025; BGBl. I Nr. 50/2025 hat in § 28 nur Abs 7 geändert (§ 35 Abs 3), und dort nur die Bezeichnung der zuständigen Ministerinnen und Minister. Ob der Besitz vor 2015 nach einer anderen Verordnung zu prüfen wäre (Grenzmengenverordnung 2010, außer Kraft mit Ablauf des 31. Dezember 2014), ist hier nicht modelliert: Das Modell gibt für Fälle davor nichts an.
 
 ## Was der Text sagt
 

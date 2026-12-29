@@ -79,3 +79,8 @@ Unionsrecht nicht gemeint ist.
 | 3.5, 3.6 | Kopf: Verjährung, § 22 Abs 2 VStG und Unmündige genannt; Befund „je Übertretung“. |
 | 3.7 | Im Doc-Kommentar von `pruefeVerfall`. |
 | 3.8 | Nicht eingetragen: Ein Eintrag unter `site/fehler/` setzt ein Issue voraus; die Tatbestände sind nicht modelliert, kein Ergebnis hängt daran. Als offene Frage im Beitragstext. |
+
+### Nachtrag (Schlussprüfung vor dem PR)
+
+* Auch das Burgenland und die Steiermark haben ein Tierzuchtgesetz (je von 2019). Köpfe, Fragen, Übersicht und Befund sagen jetzt, dass
+  diese beiden nicht erfasst und nicht gelesen sind; „nur“ und „überall“ gelten für die sieben erfassten Länder.

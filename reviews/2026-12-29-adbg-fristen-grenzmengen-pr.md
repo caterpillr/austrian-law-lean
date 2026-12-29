@@ -53,3 +53,9 @@ Rechtsprechungssuche nicht wiederholt. Frühere Fassung von § 28, ADBG 2007 und
 | Fragen zu § 22 und § 36 | Umformuliert; § 36 Abs 2 genannt. |
 | Kopf der Datenmodule | Keine Entscheidung mehr über die Grundlage der Verordnung; § 28 Abs 7 richtig zugeordnet. |
 | Klasse 3 (8 bis 15) | Köpfe, Doc-Kommentare, Frage zu Insulin und Befund berichtigt. |
+
+### Nachtrag (Schlussprüfung vor dem PR)
+
+* Die frühere Fassung des § 28 (`NOR40229477`) ist jetzt gelesen und verglichen: Abs 1 bis 6 gleich, Abs 7 ändert nur die Bezeichnung der
+  zuständigen Ministerinnen und Minister. Der Modulkopf sagt das.
+* Der Befund auf der Seite ist in Alltagssprache neu geschrieben.

@@ -1919,6 +1919,7 @@ FRAGEN_GRUPPE = {
     "SozialunterstuetzungLaender": 2,  # AustrianLawLean/Fragen/SozialunterstuetzungLaender.lean (StWUG § 4, StWUG-DVO §§ 4, 5)
     "Seuchen": 1,  # AustrianLawLean/Fragen/Seuchen.lean (CHlG, TBG, TBG-MeldeV, AIDS-G, GeschlKG)
     "AuslandBeglaubigung": 1,  # AustrianLawLean/Fragen/AuslandBeglaubigung.lean (AUG)
+    "Tierzucht": 4,  # AustrianLawLean/Fragen/Tierzucht.lean (Landes-Tierzuchtgesetze: Strafparagraphen der sieben Länder)
     "GemeindedienstSbgBezug": 2, "SchischuleAusbildung": 2, "OoeSozialhilfeTraeger": 2,  # Landesrecht: Gem-VBG Salzburg, Tiroler Schischulgesetz, Oö. SHG
     "HoefeNotwege": 1,  # AustrianLawLean/Fragen/HoefeNotwege.lean (Nachbarrecht, Notweg)
     "Schutzrechte1": 2,  # AustrianLawLean/Fragen/Schutzrechte1.lean (MuSchG § 6, HlSchG § 8)
@@ -1926,6 +1927,7 @@ FRAGEN_GRUPPE = {
     "SozialbetreuungsberufeLaender": 2,  # AustrianLawLean/Fragen/SozialbetreuungsberufeLaender.lean (NÖ SBBG 2007, S.SBBG)
     "Pflichtversicherung": 2,  # AustrianLawLean/Fragen/Pflichtversicherung.lean (ASVG §§ 1 bis 22a)
     "Sanitaetsberufe": 1,  # AustrianLawLean/Fragen/Sanitaetsberufe.lean (MMHmG, MABG, MusThG)
+    "AntiDoping": 1,  # AustrianLawLean/Fragen/AntiDoping.lean (ADBG 2021: Verjährung, Grenzmengen)
     "RehabilitationUnfall": 2,  # AustrianLawLean/Fragen/RehabilitationUnfall.lean (ASVG §§ 172 bis 202)
     "BeitraegeUndMeldungen": 2,  # AustrianLawLean/Fragen/BeitraegeUndMeldungen.lean (ASVG §§ 33 bis 58)
     "BeitragsschuldenUndHaftung": 2,  # AustrianLawLean/Fragen/BeitragsschuldenUndHaftung.lean (ASVG §§ 60 bis 70a)

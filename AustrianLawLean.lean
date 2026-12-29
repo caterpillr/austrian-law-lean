@@ -328,6 +328,9 @@ import AustrianLawLean.AbgEO.Verkauf
 import AustrianLawLean.AbgEO.Vollstreckbarkeit
 import AustrianLawLean.AbgEO.Vollzug
 import AustrianLawLean.AbgEO.Zusammentreffen
+import AustrianLawLean.ADBG.Fristen
+import AustrianLawLean.ADBG.Grenzmengen
+import AustrianLawLean.ADBG.GrenzmengenDaten
 import AustrianLawLean.Aenderungen
 import AustrianLawLean.AerzteG.Berufsberechtigung
 import AustrianLawLean.AerzteG.Berufspflichten
@@ -2073,6 +2076,7 @@ import AustrianLawLean.Fragen.Angehoerigenbuergschaft
 import AustrianLawLean.Fragen.AngestellteProvisionUndZeugnis
 import AustrianLawLean.Fragen.AnhangAngabenAllaussagen
 import AustrianLawLean.Fragen.AntidiskriminierungLaender
+import AustrianLawLean.Fragen.AntiDoping
 import AustrianLawLean.Fragen.ArbeitAmSamstag
 import AustrianLawLean.Fragen.ArbeitBesondereBerufe
 import AustrianLawLean.Fragen.ArbeitgebererklaerungAllaussagen
@@ -2749,6 +2753,7 @@ import AustrianLawLean.Fragen.TeureMedikamenteImSpital
 import AustrianLawLean.Fragen.Tierrecht
 import AustrianLawLean.Fragen.Tiertransport
 import AustrianLawLean.Fragen.Tierversuche
+import AustrianLawLean.Fragen.Tierzucht
 import AustrianLawLean.Fragen.Tilgung
 import AustrianLawLean.Fragen.TimesharingDokument
 import AustrianLawLean.Fragen.TirBSFG
@@ -4109,6 +4114,7 @@ import AustrianLawLean.KtnWBFG.Nutzung
 import AustrianLawLean.KtnWBFG.Rueckzahlung
 import AustrianLawLean.KtnWBFG.Sanierung
 import AustrianLawLean.KtnWBFG.Vergabe
+import AustrianLawLean.KTZG.Strafen
 import AustrianLawLean.LAG.Abfertigung
 import AustrianLawLean.LAG.Arbeitszeit
 import AustrianLawLean.LAG.Dienstwohnung
@@ -4489,6 +4495,7 @@ import AustrianLawLean.NOeStrG.Enteignung
 import AustrianLawLean.NOeStrG.Kosten
 import AustrianLawLean.NOeStrG.Sondernutzung
 import AustrianLawLean.NOeStrG.Wiederherstellung
+import AustrianLawLean.NOeTZG.Strafen
 import AustrianLawLean.NOeVAG.Anzeige
 import AustrianLawLean.NOeVAG.Betrieb
 import AustrianLawLean.NOeVAG.Geltung
@@ -4668,6 +4675,7 @@ import AustrianLawLean.OoeTanzG.Befugnis
 import AustrianLawLean.OoeTanzG.Betrieb
 import AustrianLawLean.OoeTanzG.Bewilligung
 import AustrianLawLean.OoeTourismusG.Campieren
+import AustrianLawLean.OoeTZG.Strafen
 import AustrianLawLean.OoeWBFG.Beihilfe
 import AustrianLawLean.OoeWBFG.FoerderbarePerson
 import AustrianLawLean.OoeWBFG.Foerderungswerber
@@ -5090,6 +5098,7 @@ import AustrianLawLean.SKAG.Dienste
 import AustrianLawLean.SKAG.Gebuehren
 import AustrianLawLean.SKAG.Kostenbeitrag
 import AustrianLawLean.SKAG.Patient
+import AustrianLawLean.SlbgTZG.Strafen
 import AustrianLawLean.SMG.Anzeigepflicht
 import AustrianLawLean.SMG.Aufschub
 import AustrianLawLean.SMG.Auskunft
@@ -5801,6 +5810,8 @@ import AustrianLawLean.TGVG.Erwerber
 import AustrianLawLean.TGVG.Fristen
 import AustrianLawLean.TGVG.Geltung
 import AustrianLawLean.TGVG.Pflichten
+import AustrianLawLean.Tierzucht.Strafrahmen
+import AustrianLawLean.Tierzucht.Vergleich
 import AustrianLawLean.TilgG.Anschluss
 import AustrianLawLean.TilgG.Auskunft
 import AustrianLawLean.TilgG.Tilgungsfrist
@@ -5906,6 +5917,7 @@ import AustrianLawLean.TirStrG.Enteignung
 import AustrianLawLean.TirStrG.Enteignungsverfahren
 import AustrianLawLean.TirStrG.Pflichten
 import AustrianLawLean.TirStrG.Strafen
+import AustrianLawLean.TirTZG.Strafen
 import AustrianLawLean.TirVAG.Anmeldung
 import AustrianLawLean.TirVAG.Begriffe
 import AustrianLawLean.TirVAG.Betriebsanlage
@@ -6551,6 +6563,7 @@ import AustrianLawLean.VKG.Karenz
 import AustrianLawLean.VKG.Meldungen
 import AustrianLawLean.VKrG.Verbraucherkredit
 import AustrianLawLean.VKrG.Vertragsform
+import AustrianLawLean.VlbgTZG.Strafen
 import AustrianLawLean.VoBG.Einleitung
 import AustrianLawLean.VoBG.Eintragung
 import AustrianLawLean.VOEG.Anspruch
@@ -6910,6 +6923,7 @@ import AustrianLawLean.WrTHG.Pflichthunde
 import AustrianLawLean.WrTHG.Pruefung
 import AustrianLawLean.WrTHG.Sachkunde
 import AustrianLawLean.WrTHG.Strafen
+import AustrianLawLean.WrTZG.Strafen
 import AustrianLawLean.WrVbegG.Antrag
 import AustrianLawLean.WrVbegG.Volksbegehren
 import AustrianLawLean.WrVG.Anmeldung

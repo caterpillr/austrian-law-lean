@@ -5,8 +5,10 @@ import AustrianLawLean.VStG.Jugendliche58
 /-!
 # Landes-Tierzuchtgesetze: Strafrahmen
 
-Gemeinsamer Rahmen für die Strafbestimmungen der sieben Landes-Tierzuchtgesetze (Kärnten, Niederösterreich,
-Oberösterreich, Salzburg, Tirol, Vorarlberg, Wien). Jedes Land hat seine Datei `<Land>/Strafen.lean` mit dem
+Gemeinsamer Rahmen für die Strafbestimmungen von sieben Landes-Tierzuchtgesetzen (Kärnten, Niederösterreich,
+Oberösterreich, Salzburg, Tirol, Vorarlberg, Wien).
+Das Burgenländische Tierzuchtgesetz 2019 und das Steiermärkische Tierzuchtgesetz 2019 sind nicht erfasst und nicht gelesen.
+ Jedes Land hat seine Datei `<Land>/Strafen.lean` mit dem
 Strafparagraphen; hier steht nur, welche Angaben ein Strafparagraph macht und was ein Schweigen bedeutet.
 
 Fassung: RIS, geltende Fassungen am 29. Dezember 2026 (Dokumentnummern je Land im Kopf der Datei des Landes).

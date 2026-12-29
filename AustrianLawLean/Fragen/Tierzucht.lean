@@ -3,7 +3,7 @@ import AustrianLawLean.Tierzucht.Vergleich
 /-!
 # Fragen: Strafen nach den Landes-Tierzuchtgesetzen
 
-Beispielfragen an die Strafparagraphen der sieben Landes-Tierzuchtgesetze (Module `KTZG`, `NOeTZG`, `OoeTZG`,
+Beispielfragen an die Strafparagraphen von sieben Landes-Tierzuchtgesetzen (ohne Burgenland und Steiermark; Module `KTZG`, `NOeTZG`, `OoeTZG`,
 `SlbgTZG`, `TirTZG`, `VlbgTZG`, `WrTZG`, Vergleich in `Tierzucht.Vergleich`). Fassung: RIS, geltende Fassungen am
 29. Dezember 2026. Die Antworten betreffen den Strafrahmen für eine Tat unter der geltenden Fassung, nicht, ob ein
 Tatbestand erfüllt ist. Wo der Paragraph schweigt, gelten die §§ 8, 16 und 22 VStG.

@@ -39,6 +39,7 @@ TABELLEN = [
     ["existenzminimumMitSonderzahlung", "existenzminimumOhneSonderzahlung", "unterhaltsZuschlag", "hoechstberechnungsgrundlage"],
     ["vignettePkwJahr", "vignetteMotorradJahr", "vignettePkwZehnTage", "vignettePkwEinTag", "zulassungKostenersatz", "importEintragung", "auslaufmodellAusnahme", "reisepass", "personalausweis",
      "orfBeitrag", "telefonzuschuss", "fuehrerscheinGutachten", "verkehrspsychologie", "fuehrerscheinPruefung", "fuehrerscheinVerlaengerung", "verkehrscoaching"],
+    ["tierzuchtGeldstrafe"],
 ]
 
 SOLL_ZEILEN: list[str] = [
@@ -50,8 +51,9 @@ SOLL_ZEILEN: list[str] = [
     "85feac046b", "aeffd2366d", "48a16c3e27", "556ebdca12", "c643181e84", "e5dc9496d8", "bb2e527de3", "fa01f5c090", "d431dbdb78", "3a128b30c4",
     "194ef71b08", "3be162cc9c", "3f9c3e253a", "d2b0749754", "a76a53210f", "eb09d4f20f", "4d103fb2c3", "af2093303b", "0e88b805e2", "a9c62428af", "44224c8151",
     "0ebba49d96",
+    "cc59ff73ac",
 ]
-SOLL_REST = "aa4bfac38a"
+SOLL_REST = "b6de9c4959"
 
 fehler: list[str] = []
 

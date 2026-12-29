@@ -10,7 +10,9 @@ import AustrianLawLean.WrTZG.Strafen
 /-!
 # Landes-Tierzuchtgesetze: Vergleich der Strafparagraphen
 
-Die sieben Strafparagraphen nebeneinander, mit den Sätzen, die die Länder unterscheiden. Die Zahlen und Wörter
+Sieben Strafparagraphen nebeneinander, mit den Sätzen, die die Länder unterscheiden.
+Das Burgenländische Tierzuchtgesetz 2019 und das Steiermärkische Tierzuchtgesetz 2019 sind nicht erfasst und nicht gelesen.
+‚Überall‘ und ‚nur‘ meinen hier die sieben erfassten Länder. Die Zahlen und Wörter
 kommen aus den Dateien `<Land>/Strafen.lean`; hier wird nur gezählt und verglichen.
 
 Ergebnis im Modell (Erwachsene, Tat ab dem Beginn der Fassung): Höchstbetrag der Geldstrafe überall 7.300 Euro. Die
