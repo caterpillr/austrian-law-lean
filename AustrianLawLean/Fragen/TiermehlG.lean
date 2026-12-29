@@ -15,32 +15,43 @@ namespace AustrianLawLean.Fragen.TiermehlG
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.TiermehlG.Verfuetterung AustrianLawLean.TiermehlG.Strafen
 open AustrianLawLean.TiermehlG.Geltung
 
-/-- **Frage:** Durfte ich Fischmehl an Schweine verfüttern, wenn die Bedingungen der Entscheidung 2001/9/EG eingehalten waren (Fassung vom 11. Juli 2001 bis 31. März 2002)?
-    **Antwort:** Ja (§ 3 Abs 2 Z 1 Tiermehl-Gesetz in dieser Fassung). Seit 1. Mai 2004 hängt die Antwort an den Ausnahmen des EU-Rechts, die nicht modelliert sind. Schweine sind keine Wiederkäuer; das Modell nimmt die
-    Bedingungen als festgestellt an. Sind sie nicht erfüllt, gilt das Verbot (Nein). Das Verbot selbst gilt nur für Nutztiere zur Nahrungsmittelproduktion. -/
+/-- **Frage:** Durften Sie in Österreich Fischmehl an Schweine verfüttern, wenn Sie die Vorgaben der EU-Entscheidung 2001/9/EG eingehalten
+haben (11. Juli 2001 bis 31. März 2002)?
+    **Antwort:** Ja. Fischmehl an Tiere, die keine Wiederkäuer sind, war damals unter diesen Vorgaben erlaubt (§ 3 Abs 2 Z 1 Tiermehl-Gesetz).
+Ohne die Vorgaben galt das Verbot. -/
 theorem frage_schwein_fischmehl :
-    ergebnis .grundfassung (fischmehlSchwein .ja) = .ausgenommen ∧
-    ergebnis .grundfassung (fischmehlSchwein .nein) = .verboten ∧
-    ergebnis .anpassung2004 (fischmehlSchwein .offen) = .offen := by
-  exact ⟨rfl, rfl, rfl⟩
+    ergebnisAm ⟨2002, 2, 1⟩ (fischmehlSchwein .ja) = some .ausgenommen ∧
+    ergebnisAm ⟨2002, 2, 1⟩ (fischmehlSchwein .nein) = some .verboten := by
+  exact ⟨rfl, rfl⟩
 
-/-- **Frage:** Durfte ich Fischmehl an Rinder verfüttern, auch wenn alle Bedingungen erfüllt waren (Fassung vom 11. Juli 2001 bis 31. März 2002)?
-    **Antwort:** Nein. § 3 Abs 2 Z 1 nennt nur „andere Tiere als Wiederkäuer“; für Rinder ist die Ausnahme nicht da. -/
-theorem frage_rind_fischmehl : ergebnis .grundfassung (fischmehlRind .ja) = .verboten := by
+/-- **Frage:** Durften Sie in Österreich Fischmehl an Rinder verfüttern, wenn alle Vorgaben erfüllt waren (11. Juli 2001 bis 31. März 2002)?
+    **Antwort:** Nein. Die Ausnahme für Fischmehl galt nur für andere Tiere als Wiederkäuer, und Rinder sind Wiederkäuer (§ 3 Abs 2 Z 1
+Tiermehl-Gesetz). -/
+theorem frage_rind_fischmehl : ergebnisAm ⟨2002, 2, 1⟩ (fischmehlRind .ja) = some .verboten := by
   rfl
 
-/-- **Frage:** Drohte für das Verfüttern von Tiermehl entgegen § 3 im Februar 2002 eine Geldstrafe bis zu 4 360 Euro?
-    **Antwort:** Ja (§ 8 Z 1, Verwaltungsübertretung, Bezirksverwaltungsbehörde), sofern die Tat nicht gerichtlich strafbar ist. Für Taten
-    vor dem 1. Jänner 2002 antwortet das Modell nicht: Die frühere Fassung des § 8 ist nicht gelesen. -/
+/-- **Frage:** Drohte Ihnen in Österreich für das Verfüttern von Tiermehl entgegen dem Verbot im Februar 2002 eine Geldstrafe bis zu 4 360 Euro?
+    **Antwort:** Ja, bis zu 4 360 Euro, wenn die Tat nicht gerichtlich strafbar war (§ 8 Z 1 Tiermehl-Gesetz). Zuständig war die
+Bezirksverwaltungsbehörde. -/
 theorem frage_strafe_verfuettern :
-    strafeAm ⟨2002, 2, 1⟩ .verfuettern = some 436000 ∧ strafeAm ⟨2001, 12, 31⟩ .verfuettern = none := by
+    strafeAm ⟨2002, 2, 1⟩ .verfuettern .nein .ja = .verwaltungsuebertretung 436000 := by
   decide
 
-/-- **Frage:** Ist es seit dem 1. Mai 2004 verboten, Milch an Rinder zu verfüttern?
-    **Antwort:** Offen. Satz 2 des neuen § 3 Abs 1 erfasst tierische Proteine für Wiederkäuer dem Wortlaut nach, aber § 3 Abs 2 nimmt aus, was
-    das EU-Recht ausnimmt, und das ist nicht modelliert. Bis 30. April 2004 war Milch nach § 3 Abs 2 Z 4 ausgenommen. -/
+/-- **Frage:** Ist es in Österreich seit dem 1. Mai 2004 verboten, Milch an Rinder zu verfüttern?
+    **Antwort:** Das ist nicht geklärt. Das Tiermehl-Gesetz verbietet tierische Proteine für Wiederkäuer, macht aber eine Ausnahme, soweit
+das EU-Recht eine vorsieht. Ob es für Milch eine gibt, sagt nur das EU-Recht. Bis 30. April 2004 war Milch ausdrücklich erlaubt. -/
 theorem frage_milch_2004 :
-    ergebnis .anpassung2002 { nutztierNahrung := true, wiederkaeuer := true, vtp := true, ausnahme := .milch, bedingungen := .offen } = .ausgenommen ∧ ergebnis .anpassung2004 { nutztierNahrung := true, wiederkaeuer := true, vtp := true, ausnahme := .milch, bedingungen := .offen } = .offen := by
+    ergebnisAm ⟨2004, 4, 1⟩ { nutztierNahrung := true, wiederkaeuer := true, vtp2001 := true, vtp2002 := true, vtp2004 := true, ausnahme := .milch, bedingungen := .offen, euAusnahme := .offen } = some .ausgenommen ∧
+    ergebnisAm ⟨2026, 12, 29⟩ { nutztierNahrung := true, wiederkaeuer := true, vtp2001 := true, vtp2002 := true, vtp2004 := true, ausnahme := .milch, bedingungen := .offen, euAusnahme := .offen } = some .offen := by
   constructor <;> rfl
+
+/-- **Frage:** Konnte Ihnen in Österreich wegen Verfütterung eine Strafe drohen, wenn die Verordnung, die sie verbot, erst danach
+kundgemacht wurde?
+    **Antwort:** Nein, wenn die Tat nach der früheren Fassung erlaubt war: Strafbar ist nur, was schon vor der Tat mit Strafe bedroht war (§ 1
+Abs 1 VStG). Am Tag der Kundmachung selbst ist das nicht geklärt. -/
+theorem frage_strafe_rueckwirkung :
+    strafeAm ⟨2004, 6, 1⟩ .verfuettern .nein .nein = .keineStrafeVorKundmachung ∧
+    strafeAm ⟨2004, 7, 21⟩ .verfuettern .nein .nein = .offen := by
+  decide
 
 end AustrianLawLean.Fragen.TiermehlG

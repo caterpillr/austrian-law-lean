@@ -109,20 +109,21 @@ inductive Anwendung where
   /-- § 16 Abs 2 Z 3 bzw. § 17 Z 3: seit der Emission sind mehr als 30 Jahre vergangen. -/
   | nichtNach30Jahren
   /-- Keiner der drei Ausschlüsse trifft zu. -/
-  | anwendbar
+  | zeitlichNichtAusgeschlossen
   /-- Kein Ausschluss steht fest, Z 2 ist noch offen (Beendigung oder Unzweifelhaftigkeit nicht geklärt). -/
   | offen
   deriving DecidableEq, Repr
 
 namespace Anwendung
 
-/-- Die Antwort „ist das Gesetz anwendbar?“ als Wertung: `ja` nur bei `anwendbar`, `nein` bei jedem Ausschluss,
-    sonst `offen`. Feststehende Ausschlüsse gehen vor einer offenen Wertung. -/
-def wertung : Anwendung → Wertung
+/-- Nur die zeitliche Frage (§ 16 Abs 2 bzw. § 17) als Wertung: `ja` heißt, keiner der drei zeitlichen Ausschlüsse trifft zu, nicht dass
+    das Gesetz anwendbar ist (§ 2 und § 3 sind nicht geprüft); `nein` bei jedem Ausschluss, sonst `offen`. Feststehende Ausschlüsse gehen vor
+    einer offenen Wertung. -/
+def zeitlich : Anwendung → Wertung
   | nichtVorInkraft => .nein
   | nichtTaetigkeitVorInkraftBeendet => .nein
   | nichtNach30Jahren => .nein
-  | anwendbar => .ja
+  | zeitlichNichtAusgeschlossen => .ja
   | offen => .offen
 
 end Anwendung
@@ -136,7 +137,7 @@ def taetigkeitVorInkraftBeendet (k : Datum) (f : Zeitfall) : Wertung :=
   | none => f.unzweifelhaft
   | some e => if Datum.lt e k then f.unzweifelhaft else .nein
 
-/-- § 16 Abs 2 Bgld. UHG bzw. § 17 Stmk. UHG: Anwendbarkeit bei Inkrafttreten am Tag `k`.
+/-- § 16 Abs 2 Bgld. UHG bzw. § 17 Stmk. UHG: zeitlicher Ausschluss bei Inkrafttreten am Tag `k`.
     Z 1 (Emission vor `k`) und Z 3 (mehr als 30 Jahre seit der Emission bis zum Prüftag) stehen fest und gehen
     vor der offenen Z 2. Die Grenzen sind: Emission am Tag `k` gilt als „nach dem Inkrafttreten“; „mehr als 30
     Jahre“ heißt, dass der Prüftag nach dem Tag liegt, an dem 30 Jahre vergangen sind. Ein Prüftag vor der Emission ist eine
@@ -147,7 +148,7 @@ def anwendung (k : Datum) (f : Zeitfall) : Anwendung :=
   else if Datum.lt (Datum.plusJahre f.emission 30) f.pruefTag then .nichtNach30Jahren
   else match taetigkeitVorInkraftBeendet k f with
     | .ja => .nichtTaetigkeitVorInkraftBeendet
-    | .nein => .anwendbar
+    | .nein => .zeitlichNichtAusgeschlossen
     | .offen => .offen
 
 /-- Die Pflichten, für deren Verletzung die Strafbestimmung eine Obergrenze setzt. -/
@@ -178,14 +179,14 @@ def hoechstbetrag : Pflicht → Nat
   | .sanierungsanzeige => 35000
   | .sanierung => 35000
 
-/-- Ergebnis der Strafbarkeit nach diesem Gesetz. -/
+/-- Ergebnis zur Strafbarkeit nach diesem Gesetz. Ein ‚ja, strafbar‘ gibt es nicht: Anwendungsbereich und Tatbestand sind nicht geprüft. -/
 inductive Strafe where
   /-- Das Gesetz ist nach § 16 Abs 2 bzw. § 17 nicht anzuwenden, daher gibt es keine Strafe nach diesem Gesetz. -/
   | keineNachDiesemGesetz
   /-- Die Tat erfüllt den Tatbestand einer gerichtlich strafbaren Handlung: keine Verwaltungsstrafe (Bgld. UHG § 14 Abs 4; Stmk. UHG § 15 Abs 4 bzw. § 22 Abs 1 VStG). -/
   | keineGerichtsvorbehalt
-  /-- Verwaltungsübertretung mit Geldstrafe bis zu diesem Betrag (Euro). -/
-  | bisZu (betrag : Nat)
+  /-- Strafrahmen bis zu diesem Betrag (Euro), wenn das Gesetz anwendbar (§ 2, § 3, nicht geprüft) und der Tatbestand erfüllt ist. -/
+  | rahmenBisZu (betrag : Nat)
   /-- Anwendbarkeit oder Gerichtsvorbehalt nicht entschieden. -/
   | offen
   /-- Stmk. UHG: die Pflicht ist in diesem Gesetz nicht mit einer Strafe bedroht (Duldung, § 15 Abs 1 bis 3 erfasst sie
@@ -193,25 +194,13 @@ inductive Strafe where
   | nichtGeregelt
   deriving DecidableEq, Repr
 
-namespace Strafe
-
-/-- Die Antwort, ob die Handlung nach diesem Gesetz strafbar ist, als Wertung. -/
-def wertung : Strafe → Wertung
-  | keineNachDiesemGesetz => .nein
-  | keineGerichtsvorbehalt => .nein
-  | bisZu _ => .ja
-  | offen => .offen
-  | nichtGeregelt => .offen
-
-end Strafe
-
-/-- Strafrahmen mit Gerichtsvorbehalt (Bgld. UHG § 14 Abs 4; Stmk. UHG § 15 Abs 4 bis 2013, seither § 22 Abs 1 VStG; `gericht` ist die Tatfrage „gerichtlich strafbar“). Ein feststehender Gerichtsvorbehalt gilt auch
+/-- Strafrahmen (nur zeitlich geprüft) mit Gerichtsvorbehalt (Bgld. UHG § 14 Abs 4; Stmk. UHG § 15 Abs 4 bis 2013, seither § 22 Abs 1 VStG; `gericht` ist die Tatfrage „gerichtlich strafbar“). Ein feststehender Gerichtsvorbehalt gilt auch
     dann, wenn die Anwendbarkeit offen ist: Eine Strafe nach diesem Gesetz gibt es dann in keinem Fall. -/
 def strafeMitGericht (a : Anwendung) (p : Pflicht) (gericht : Wertung) : Strafe :=
-  match a.wertung, gericht with
+  match a.zeitlich, gericht with
   | .nein, _ => .keineNachDiesemGesetz
   | _, .ja => .keineGerichtsvorbehalt
-  | .ja, .nein => .bisZu (hoechstbetrag p)
+  | .ja, .nein => .rahmenBisZu (hoechstbetrag p)
   | _, _ => .offen
 
 /-! ## Beispiele und Grenzen (gemeinsam) -/
@@ -223,8 +212,8 @@ private def p0 : Datum := ⟨2026, 12, 29⟩
 /-- Emission einen Tag vor dem Inkrafttreten: Z 1, keine Frage nach der Tätigkeit. -/
 example : anwendung k0 ⟨⟨2010, 1, 11⟩, none, .offen, p0⟩ = .nichtVorInkraft := by decide
 
-/-- Ein Tätigkeitsende ohne Datum, aber mit „nicht unzweifelhaft“: Z 2 scheidet aus, das Gesetz bleibt anwendbar. -/
-example : anwendung k0 ⟨⟨2015, 6, 1⟩, none, .nein, p0⟩ = .anwendbar := by decide
+/-- Ein Tätigkeitsende ohne Datum, aber mit „nicht unzweifelhaft“: Z 2 scheidet aus, zeitlich bleibt nichts ausgeschlossen. -/
+example : anwendung k0 ⟨⟨2015, 6, 1⟩, none, .nein, p0⟩ = .zeitlichNichtAusgeschlossen := by decide
 
 /-- Unzweifelhaft vorher beendet, der genaue Tag ist nicht bekannt: Z 2 schließt aus. -/
 example : anwendung k0 ⟨⟨2015, 6, 1⟩, none, .ja, p0⟩ = .nichtTaetigkeitVorInkraftBeendet := by decide
@@ -236,10 +225,10 @@ example : anwendung k0 ⟨⟨2010, 1, 12⟩, none, .offen, p0⟩ = .offen := by 
 example : anwendung k0 ⟨⟨2015, 6, 1⟩, some ⟨2009, 12, 31⟩, .ja, p0⟩ = .nichtTaetigkeitVorInkraftBeendet := by decide
 
 /-- Tätigkeit beendet, aber nicht unzweifelhaft: Z 2 greift nicht, das Gesetz gilt. -/
-example : anwendung k0 ⟨⟨2015, 6, 1⟩, some ⟨2009, 12, 31⟩, .nein, p0⟩ = .anwendbar := by decide
+example : anwendung k0 ⟨⟨2015, 6, 1⟩, some ⟨2009, 12, 31⟩, .nein, p0⟩ = .zeitlichNichtAusgeschlossen := by decide
 
 /-- Tätigkeit am Tag des Inkrafttretens oder später beendet: Z 2 ist ausgeschlossen. -/
-example : anwendung k0 ⟨⟨2015, 6, 1⟩, some ⟨2010, 1, 12⟩, .ja, p0⟩ = .anwendbar := by decide
+example : anwendung k0 ⟨⟨2015, 6, 1⟩, some ⟨2010, 1, 12⟩, .ja, p0⟩ = .zeitlichNichtAusgeschlossen := by decide
 
 /-- Z 3 erst nach 30 Jahren ab der Emission: Am 12. Jänner 2040 ist der Ablauf noch nicht überschritten,
     am 13. Jänner 2040 schon (Grenze). -/
@@ -252,15 +241,17 @@ example : anwendung k0 ⟨⟨2030, 1, 1⟩, none, .nein, p0⟩ = .offen := by de
 /-- Feststehender Ausschluss schlägt eine offene Tätigkeitsfrage. -/
 example : anwendung k0 ⟨⟨2009, 6, 1⟩, none, .offen, p0⟩ = .nichtVorInkraft := by decide
 
-/-- Die Antwort ist `nein` bei jedem Ausschluss, `ja` nur bei anwendbar, sonst offen. -/
-example : (Anwendung.anwendbar).wertung = .ja := by decide
-example : (Anwendung.offen).wertung = .offen := by decide
-example : (Anwendung.nichtVorInkraft).wertung = .nein := by decide
+/-- Zeitlich `nein` bei jedem Ausschluss, `ja` nur, wenn keiner zutrifft, sonst offen. -/
+example : (Anwendung.zeitlichNichtAusgeschlossen).zeitlich = .ja := by decide
+example : (Anwendung.offen).zeitlich = .offen := by decide
+example : (Anwendung.nichtVorInkraft).zeitlich = .nein := by decide
+example : (Anwendung.nichtTaetigkeitVorInkraftBeendet).zeitlich = .nein := by decide
+example : (Anwendung.nichtNach30Jahren).zeitlich = .nein := by decide
 
-/-- Gerichtsvorbehalt wirkt auch bei offener Anwendbarkeit, nicht aber gegen einen feststehenden Ausschluss. -/
+/-- Gerichtsvorbehalt wirkt auch bei offener zeitlicher Frage, nicht aber gegen einen feststehenden Ausschluss. -/
 example : strafeMitGericht .offen .vermeidung .ja = .keineGerichtsvorbehalt := by decide
 example : strafeMitGericht .nichtNach30Jahren .vermeidung .ja = .keineNachDiesemGesetz := by decide
-example : strafeMitGericht .anwendbar .duldung .nein = .bisZu 3500 := by decide
+example : strafeMitGericht .zeitlichNichtAusgeschlossen .duldung .nein = .rahmenBisZu 3500 := by decide
 
 /-- Ausgewiesen (wertet die Definition aus). Grenzen der Geldstrafen: die Obergrenzen der drei Stufen. -/
 theorem hoechstbetrag_stufen :

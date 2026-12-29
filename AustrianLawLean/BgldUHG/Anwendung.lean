@@ -49,7 +49,7 @@ Die Abfrage nach dem Gesetzestitel (Vwgh, Lvwg, Vfgh) ergab keinen Rechtssatz zu
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: §§ 14 und 16 Bgld. Umwelthaftungsgesetz (zeitlicher Anwendungsbereich, Strafrahmen, Gerichtsvorbehalt) | `BgldUHG.Anwendung.vor_inkrafttreten_keine_strafe`
+-- Modultabelle: §§ 14 und 16 Bgld. Umwelthaftungsgesetz (zeitlicher Anwendungsbereich, Strafrahmen, Gerichtsvorbehalt) | `BgldUHG.Anwendung.bgld_vor_inkrafttreten_keine_strafe`
 
 namespace AustrianLawLean.BgldUHG.Anwendung
 
@@ -60,7 +60,7 @@ open AustrianLawLean.Umwelthaftung
 /-- § 16 Abs 1 Bgld. UHG: Tag des Inkrafttretens (RIS: 12. Jänner 2010, Annahme siehe Geltungsbeginn). -/
 def inkrafttreten : Datum := ⟨2010, 1, 12⟩
 
-/-- § 16 Abs 2 Bgld. UHG: ist das Gesetz für diesen Zeitfall anzuwenden? -/
+/-- § 16 Abs 2 Bgld. UHG: die zeitlichen Ausschlüsse für diesen Zeitfall (nicht, ob das Gesetz sonst anwendbar ist). -/
 def anwendung (f : Zeitfall) : Anwendung := Umwelthaftung.anwendung inkrafttreten f
 
 /-- § 14 Abs 1 bis 4 Bgld. UHG: Strafe für die Pflicht, mit dem Gerichtsvorbehalt des Abs 4 (`gericht`). -/
@@ -69,9 +69,9 @@ def strafe (f : Zeitfall) (p : Pflicht) (gericht : Wertung) : Strafe :=
 
 /-- § 16 Abs 2 Z 1 Bgld. UHG: Für eine Emission vor dem Inkrafttreten gibt es nach diesem Gesetz keine Strafe, was auch immer sonst
     vorliegt. -/
-theorem vor_inkrafttreten_keine_strafe (f : Zeitfall) (p : Pflicht) (g : Wertung)
+theorem bgld_vor_inkrafttreten_keine_strafe (f : Zeitfall) (p : Pflicht) (g : Wertung)
     (h : Datum.lt f.emission inkrafttreten = true) : strafe f p g = .keineNachDiesemGesetz := by
-  simp [strafe, anwendung, Umwelthaftung.anwendung, h, strafeMitGericht, Umwelthaftung.Anwendung.wertung]
+  simp [strafe, anwendung, Umwelthaftung.anwendung, h, strafeMitGericht, Umwelthaftung.Anwendung.zeitlich]
 
 /-! ## Beispiele -/
 
@@ -82,7 +82,7 @@ example : anwendung ⟨⟨2010, 1, 11⟩, none, .offen, pruef⟩ = .nichtVorInkr
 example : anwendung ⟨⟨2010, 1, 12⟩, none, .offen, pruef⟩ = .offen := by decide
 
 /-- Eine Anlage, die Ende 2009 stillgelegt und nicht unzweifelhaft beendet war, bleibt im Anwendungsbereich. -/
-example : anwendung ⟨⟨2015, 6, 1⟩, some ⟨2009, 12, 31⟩, .nein, pruef⟩ = .anwendbar := by decide
+example : anwendung ⟨⟨2015, 6, 1⟩, some ⟨2009, 12, 31⟩, .nein, pruef⟩ = .zeitlichNichtAusgeschlossen := by decide
 
 /-- Eine Anlage, die Ende 2009 unzweifelhaft beendet war, und eine Emission 2015: Z 2 schließt aus. -/
 example : anwendung ⟨⟨2015, 6, 1⟩, some ⟨2009, 12, 31⟩, .ja, pruef⟩ = .nichtTaetigkeitVorInkraftBeendet := by decide
@@ -90,13 +90,13 @@ example : anwendung ⟨⟨2015, 6, 1⟩, some ⟨2009, 12, 31⟩, .ja, pruef⟩ 
 /-- Gerichtsvorbehalt: `ja` nimmt die Strafe nach dem Gesetz weg, `offen` lässt sie offen (Befund). -/
 example : strafe ⟨⟨2015, 6, 1⟩, some ⟨2015, 1, 1⟩, .nein, pruef⟩ .auskunft .ja = .keineGerichtsvorbehalt := by decide
 example : strafe ⟨⟨2015, 6, 1⟩, some ⟨2015, 1, 1⟩, .nein, pruef⟩ .auskunft .offen = .offen := by decide
-example : strafe ⟨⟨2015, 6, 1⟩, some ⟨2015, 1, 1⟩, .nein, pruef⟩ .auskunft .nein = .bisZu 15000 := by decide
+example : strafe ⟨⟨2015, 6, 1⟩, some ⟨2015, 1, 1⟩, .nein, pruef⟩ .auskunft .nein = .rahmenBisZu 15000 := by decide
 
 /-- Fällt die Emission vor das Inkrafttreten, gibt es keine Strafe nach diesem Gesetz, auch wenn der
     Gerichtsvorbehalt offen ist. -/
 example : strafe ⟨⟨2009, 6, 1⟩, none, .offen, pruef⟩ .vermeidung .offen = .keineNachDiesemGesetz := by decide
 
 example : strafe ⟨⟨2005, 6, 1⟩, none, .offen, pruef⟩ .sanierung .ja = .keineNachDiesemGesetz :=
-  vor_inkrafttreten_keine_strafe _ _ _ (by decide)
+  bgld_vor_inkrafttreten_keine_strafe _ _ _ (by decide)
 
 end AustrianLawLean.BgldUHG.Anwendung
