@@ -142,6 +142,8 @@ structure Absperrung where
     gilt die Dauer der Treibjagd und die Wertung „unerläßlich“ zusammen (Kleene-„und“). `ja` heißt nur, dass Abs 1 die Sperre
     nicht ausschließt; es sagt nichts zu einer Anzeige nach Abs 2 oder zu einem Einschreiten nach Abs 3.
     @key 10000006/p2/abs1
+    @nicht-modelliert 10000006/p2/abs2: Anzeige drei Wochen vorher; das Gesetz nennt keine Rechtsfolge, das Modell rechnet die Frist nicht
+    @nicht-modelliert 10000006/p2/abs3: Einschreiten des Bürgermeisters gegen unzulässige Sperren, Behördenhandeln
     Endet die Sperre vor ihrem Beginn (unmögliche Eingabe), ist das Ergebnis `offen`. -/
 def absperrungStehtNichtEntgegen (a : Absperrung) : Wert :=
   if vor2000 a.jagdBeginn || vor2000 a.jagdEnde || vor2000 a.sperrBeginn || vor2000 a.sperrEnde then offen

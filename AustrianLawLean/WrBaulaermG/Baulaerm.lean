@@ -127,7 +127,7 @@ structure NachtFall where
   leitungen : Wert
 
 /-- Die Bewilligung wirkt: ohne Rechtskraft nichts (§ 4 Abs 3); mit Rechtskraft und einem Grund ja; mit Rechtskraft ohne
-    nachgewiesenen Grund offen (Lesart, siehe Annahmen). @key 20000056/p4/abs1 -/
+    nachgewiesenen Grund offen (Lesart, siehe Annahmen). @key 20000056/p4/abs1 @key 20000056/p4/abs3 -/
 def bewilligungGreift (f : NachtFall) : Wert :=
   match f.bewilligtRechtskraeftig, f.grund with
   | false, _ => nein
@@ -136,7 +136,9 @@ def bewilligungGreift (f : NachtFall) : Wert :=
 
 /-- Steht die Bauarbeit nach § 4 Abs 1, 3 und 5 nicht entgegen? `ja` heißt: das Verbot greift nicht (am Tag, mit Bewilligung,
     bei Gefahr oder für Leitungen); `nein`: verboten; `offen`: die Wertung ist nicht entschieden. Berührt die Arbeit die Nacht
-    nicht, gilt das Verbot nicht. @key 20000056/p4/abs1/satz1 -/
+    nicht, gilt das Verbot nicht. @key 20000056/p4/abs1/satz1 @key 20000056/p4/abs5
+    @nicht-modelliert 20000056/p4/abs2: Auflagen, Bedingungen und Befristungen (Ermessen), ihre Einhaltung ist nicht geprüft
+    @nicht-modelliert 20000056/p4/abs4: Entscheidung „in der Regel binnen 4 Wochen“, Ordnungsfrist ohne Rechtsfolge -/
 def nachtarbeitStehtNichtEntgegen (f : NachtFall) : Wert :=
   if f.beginn = f.ende then offen
   else if beruehrtNachtzeit f.beginn f.ende then
