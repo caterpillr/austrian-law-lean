@@ -398,8 +398,8 @@ Gesetz, das schon einen Kern hat, Paragraph für Paragraph bis zur Vollständigk
     - Aufsteigen: Noten und Aufsteigen mit einem Nicht genügend, Wiederholungsprüfung (`SchUG.Aufsteigen.aufsteigen`,
       `nachPruefung`, `wiederholung`), Sonderfälle (`AufsteigenSonderfaelle`). Ermessen der Klassenkonferenz als Feststellung.
     - Immobilienertragsteuer: Hauptwohnsitzbefreiung, Alt- oder Neuvermögen, Steuerbetrag
-      (`EStG.Immobilienertragsteuer.hauptwohnsitzBefreit`, `beurteile`, `steuerbetrag`). Die Befreiung für selbst hergestellte
-      Gebäude (§ 30 Abs 2 Z 2): fehlt. Die übrigen Weichen beim Bau prüfen.
+      (`EStG.Immobilienertragsteuer.hauptwohnsitzBefreit`, `beurteile`, `steuerbetrag`). Die übrigen Befreiungen (§ 30 Abs 2 Z 2 bis 4) sind nur
+      ein Parameter (`sonstigeBefreiung`), ihre Voraussetzungen fehlen. Die übrigen Weichen beim Bau prüfen.
     - Zurückgestellt aus den zehn, Rücktritt: `FAGG.Verbraucherkauf.RuecktrittsAusnahme` kennt nur § 18 Abs 1 Z 1, 3, 5, 8
       und 11; Z 2, 4, 6, 7, 9, 10 sowie Abs 2 und 3 fehlen. Vertriebsweg, Frist (`FAGG.Ruecktrittsfrist`), Online-Knopf
       (`OnlineRuecktritt`) sind da.
