@@ -302,6 +302,7 @@ DIAGRAMM_SEITEN = [
     ("site/strafzettel-diagramm.md", "diagramme/strafzettel.html"),
     ("site/bescheid-diagramm.md", "diagramme/bescheid.html"),
     ("site/hinterlegung-diagramm.md", "diagramme/hinterlegung.html"),
+    ("site/hoechstgericht-diagramm.md", "diagramme/hoechstgericht.html"),
     ("site/abfertigung-diagramm.md", "diagramme/abfertigung.html"),
     ("site/schwanger-arbeit-diagramm.md", "diagramme/schwanger-arbeit.html"),
     ("site/elternteilzeit-diagramm.md", "diagramme/elternteilzeit.html"),

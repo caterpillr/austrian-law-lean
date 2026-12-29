@@ -12,6 +12,7 @@ import AustrianLawLean.SPG.DiagrammAusweis
 import AustrianLawLean.VStG.DiagrammStrafzettel
 import AustrianLawLean.AVG.DiagrammBescheid
 import AustrianLawLean.ZustG.DiagrammHinterlegung
+import AustrianLawLean.VwGG.DiagrammHoechstgericht
 import AustrianLawLean.BMSVG.DiagrammAbfertigung
 import AustrianLawLean.MSchG.DiagrammSchwangerArbeit
 import AustrianLawLean.MSchG.DiagrammElternteilzeit
@@ -113,6 +114,7 @@ def beispiele : List (String × Diagramm) :=
     ("strafverfuegung", VStG.DiagrammStrafzettel.verfuegungDiagramm),
     ("hinterlegung", ZustG.DiagrammHinterlegung.hinterlegungDiagramm),
     ("zustellung-andere", ZustG.DiagrammHinterlegung.andereDiagramm),
+    ("hoechstgericht", VwGG.DiagrammHoechstgericht.diagramm),
     ("bescheid", AVG.DiagrammBescheid.bescheidDiagramm),
     ("bescheid-vorentscheidung", AVG.DiagrammBescheid.vorentscheidungDiagramm),
     ("abfertigung", BMSVG.DiagrammAbfertigung.diagramm),

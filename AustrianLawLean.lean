@@ -6662,6 +6662,7 @@ import AustrianLawLean.VwGG.AufwandersatzAntrag
 import AustrianLawLean.VwGG.AufwandersatzMehrere
 import AustrianLawLean.VwGG.AufwandersatzSonderfaelle
 import AustrianLawLean.VwGG.Berichter
+import AustrianLawLean.VwGG.DiagrammHoechstgericht
 import AustrianLawLean.VwGG.Eingabengebuehr
 import AustrianLawLean.VwGG.Einrichtung
 import AustrianLawLean.VwGG.Einstellung
