@@ -1,0 +1,270 @@
+import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Wertung
+
+/-!
+# Vorarlberger Pflanzenschutzgesetz: Verwendung, Ausweis und Verlässlichkeit (§ 15 Abs 1 und 4, § 16 Abs 1, 4 und 8)
+
+Keine Rechtsauskunft. Siehe README.
+
+Fassung: RIS, Landesrecht Vorarlberg, Pflanzenschutzgesetz (Gesetzesnummer `20001630`), LGBl. Nr. 11/2021, in Kraft seit
+1. April 2021 (§ 33 Abs 1). Dokumentnummern: § 15 `LVB40041458`, § 16 `LVB40041459`. Die Novelle LGBl. Nr. 4/2022 hat diese
+Paragraphen nicht geändert (§ 34 Abs 1 nennt nur die §§ 13, 14, 28 und 29). Vorgängerrecht (LGBl. Nr. 58/2007 in der Fassung
+LGBl. Nr. 41/2020) ist nicht modelliert; § 33 Abs 4 und 5 lassen alte Ausweise weiter gelten.
+
+Zitate (wörtlich, Fassung vom 1. 4. 2021):
+* **§ 15 Abs 1:** „Es dürfen nur Pflanzenschutzmittel verwendet werden, die zugelassen und im Pflanzenschutzmittelregister gemäß § 4 Abs. 2 des Pflanzenschutzmittelgesetzes 2011 eingetragen sind oder für die eine Zulassung in Notfallsituationen nach Abs. 2 erteilt wurde. Andere Pflanzenschutzmittel dürfen nur innerhalb der in bundes- oder unionsrechtlichen Vorschriften festgelegten Aufbrauchfristen verwendet werden.“
+* **§ 15 Abs 4:** „Andere Personen als solche, die Pflanzenschutzmittel beruflich verwenden (§ 2 Abs. 2 lit. b), dürfen nur Pflanzenschutzmittel verwenden, die für den Haus- und Kleingartenbereich zugelassen sind und a) Pflanzenschutzmittel mit geringem Risiko gemäß Art. 47 der Verordnung (EG) 1107/2009 sind, oder b) ausschließlich Substanzen enthalten, die gemäß Anhang II der Verordnung (EG) 889/2008 […] zugelassen sind.“
+* **§ 16 Abs 1:** „Personen, die Pflanzenschutzmittel beruflich verwenden, müssen über einen Pflanzenschutzmittelausweis nach Abs. 2 oder über eine in einem anderen Land oder Mitgliedstaat der Europäischen Union nach den dort geltenden Vorschriften ausgestellte Bescheinigung nach Art. 5 der Richtlinie 2009/128/EG verfügen.“
+* **§ 16 Abs 4 lit a:** „von einem Gericht wegen eines Verbrechens oder eines Vergehens, das unter Gebrauch von Pflanzenschutzmitteln, Chemikalien, Pestiziden oder sonstigen giftigen Stoffen verübt wurde, verurteilt worden ist, sofern die Verurteilung nicht getilgt ist“
+* **§ 16 Abs 4 lit b:** „mehr als ein Mal wegen einer Übertretung dieses Gesetzes oder von sonstigen pflanzenschutzmittel- oder chemikalienrechtlichen Vorschriften bestraft wurde und seit den einschlägigen Bestrafungen nicht mehr als fünf Jahre vergangen sind.“
+* **§ 16 Abs 8:** „Die Teilnahme an einem Fortbildungskurs, einer gleichzuhaltenden Ausbildung bzw. einer anerkannten Fortbildungsmaßnahme darf zum Zeitpunkt der Antragstellung nicht länger als zwei Jahre zurückliegen.“
+
+Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
+
+## Geltungsbeginn
+
+In Kraft seit 1. April 2021 (§ 33 Abs 1). Die Übergangsbestimmungen (§ 33 Abs 4 und 5) lassen Ausweise nach altem Recht und
+Aus- und Fortbildungen nach altem Recht weiter gelten; für solche Fälle sagt das Modell nichts. Vor dem 1. 4. 2021 gilt das
+alte Gesetz (nicht modelliert): `unzuverlaessigAm` gibt dafür `none` aus.
+
+Zählweise (Annahme): Fristen von Jahren werden als Jahrestag gerechnet; fällt der Tag im Zielmonat nicht vor, gilt der
+letzte Tag des Monats (`Datum.plusJahre`). Das Modell rechnet keine Verschiebung auf einen Werktag.
+
+## Rechtsprechung
+
+Abgefragt am 29. 12. 2026 im RIS (Norm ‚Pflanzenschutzgesetz Vlbg‘ beim Lvwg, ‚Pflanzenschutzgesetz‘ beim Vwgh): je 0 Treffer.
+
+## Lesarten
+
+* **§ 16 Abs 4 lit b, „seit den einschlägigen Bestrafungen“:** Der Satz sagt nicht, ob die Frist ab der ältesten oder ab
+  der jüngsten Bestrafung läuft. Das Modell führt beide Lesarten: Nach der Lesart der ältesten Bestrafung ist die Verlässlichkeit
+  ausgeschlossen, wenn seit ihr nicht mehr als fünf Jahre vergangen sind (`Strafregister.litB`); nach der Lesart der jüngsten
+  Bestrafung schon, wenn seit ihr nicht mehr als fünf Jahre vergangen sind. Liegt der Tag zwischen beiden, ist das Ergebnis
+  `offen`. Die Lesart der ältesten Bestrafung ist die der betroffenen Person günstigere: Ausschluss nur, wenn alle Bestrafungen innerhalb der Frist liegen.
+* **§ 15 Abs 4 und § 16 Abs 1 nennen notwendige Bedingungen** („dürfen nur“, „müssen über … verfügen“). Ein Ergebnis
+  „steht nicht entgegen“ sagt nur, dass diese Norm nicht im Weg steht; es sagt nicht, dass die Verwendung insgesamt erlaubt ist.
+
+## Befunde
+
+* **Verwendung nur mit Zulassung (`Mittel.abs1`):** Ohne Zulassung im Register und ohne Notfallzulassung ist die Verwendung nur
+  in der Aufbrauchfrist erlaubt. Ob eine Aufbrauchfrist läuft, ist Eingabe.
+* **Haus- und Kleingarten (`Privat.abs4`):** Wer nicht beruflich spritzt, braucht ein Mittel mit Zulassung für den Haus- und
+  Kleingartenbereich, das zusätzlich geringes Risiko hat oder nur Bio-Substanzen enthält. Der Abs 4 gilt nur für die nicht
+  beruflich Verwendenden. Abs 1 gilt zusätzlich.
+* **Ausweis mit Ausnahmen (`Berufsverwender.abs1`):** Ohne Ausweis ist die berufliche Verwendung nur in den zwei Fällen des
+  Abs 1 lit a und b erlaubt, jeweils unter Anleitung. Ob diese Fälle vorliegen, ist Eingabe.
+* **Verlässlichkeit (`Strafregister.unzuverlaessig`):** Zwei Gründe, jeder kann allein genügen. Lit a verlangt eine gerichtliche
+  Verurteilung wegen PSM-Delikten, die nicht getilgt ist. Lit b verlangt mindestens zwei einschlägige Bestrafungen und die
+  Frist-Lesart; wo die Lesarten auseinandergehen, ist das Ergebnis `offen`.
+* **Fortbildung nicht älter als zwei Jahre (`fortbildungAktuell`):** Am Tag der Antragstellung darf die Teilnahme nicht
+  mehr als zwei Jahre zurückliegen. Das Modell rechnet mit dem Jahrestag und der Klemmregel (siehe Zählweise).
+
+## Nicht modelliert
+
+* **§ 15 Abs 2 (Notfallzulassung):** Die Entscheidung über die Notfallzulassung trifft die Behörde (Bescheid); das Modell
+  nimmt sie als Tatsache entgegen.
+* **§ 15 Abs 5 (Verordnung über Verwendungsbeschränkungen, Bienen, Lagerung, Geräte):** Verordnungsermächtigung; bis zu einer
+  konkreten Verordnung kein Befund.
+* **§ 16 Abs 2 und 3 (Voraussetzungen des Ausweises: Sachkunde, Verlässlichkeit, Nachweise):** Die Verlässlichkeit ist nur
+  nach Abs 4 modelliert; die Nachweise nach Abs 3 sind Eingabe, nicht geprüft.
+* **§ 16 Abs 4 lit a und b: Tilgung und Gewerbeberechtigung:** Die Tilgung nach dem Tilgungsgesetz wird nicht gerechnet; sie ist Eingabe.
+* **§ 16 Abs 7, 9, 10 (Gültigkeitsdauer, Versagung, Entzug):** Die Dauer der Gültigkeit steht in einer Verordnung der Landesregierung,
+  die nicht geprüft ist. Versagung und Entzug sind Bescheide.
+* **§ 16 Abs 8 (Verlängerung):** Nur die Fristfrage ist modelliert; die Verlängerung selbst hängt an den Nachweisen nach § 17.
+* **§ 17 (Kurse, Anerkennung von Ausbildungen, Fristen für Anpassungslehrgang und Eignungsprüfung):** Die Fristen des § 17 Abs 4 und 5
+  laufen ab dem Bescheid und enden an einem Tag, für den die Verschiebung nach dem Verwaltungsverfahrensrecht noch nicht geprüft
+  ist. Keine Berechnung hier.
+* **§ 16 Abs 5 und 6 (Unionsbürger und Drittstaaten; Nachweise nicht älter als drei Monate):** nicht modelliert.
+* **§ 20 (Beratung):** Verweist auf § 16 Abs 1; die Verwendung nach diesem Satz ist nicht gesondert modelliert.
+
+## Ausprobieren
+
+Die Beispiele zeigen je Vorschrift einen Fall, der verboten ist, und einen, der nicht entgegensteht.
+-/
+
+namespace AustrianLawLean.VlbgPflSchG.Bewilligung
+
+open AustrianLawLean.Grundlagen AustrianLawLean.Grundlagen.Wertung
+
+/-- Ergebnis einer Vorschrift, die notwendige Bedingungen nennt („dürfen nur“, „müssen … verfügen“). `verboten`: die Vorschrift
+    schließt die Verwendung aus. `stehtNichtEntgegen`: nur das; mehr sagt die Vorschrift nicht. `nichtErfasst`: die Vorschrift
+    gilt für diese Person nicht. -/
+inductive Ergebnis where
+  | verboten
+  | stehtNichtEntgegen
+  | nichtErfasst
+  deriving DecidableEq, Repr
+
+/-- Tatsachen zu einem Pflanzenschutzmittel nach § 15 Abs 1. -/
+structure Mittel where
+  /-- Zugelassen und im Pflanzenschutzmittelregister eingetragen (§ 15 Abs 1 erster Satz). -/
+  zugelassenEingetragen : Bool
+  /-- Notfallzulassung nach § 15 Abs 2 erteilt. -/
+  notfallzulassung : Bool
+  /-- Innerhalb einer bundes- oder unionsrechtlich festgelegten Aufbrauchfrist (§ 15 Abs 1 zweiter Satz). -/
+  aufbrauchfrist : Bool
+  deriving DecidableEq, Repr
+
+/-- § 15 Abs 1: Verwendung nur bei Zulassung oder Notfallzulassung; andere Mittel nur in der Aufbrauchfrist. -/
+def Mittel.abs1 (m : Mittel) : Ergebnis :=
+  if m.zugelassenEingetragen || m.notfallzulassung || m.aufbrauchfrist then .stehtNichtEntgegen else .verboten
+
+/-- Das Verbot des § 15 Abs 1 greift genau dann, wenn keiner der drei Gründe vorliegt. -/
+theorem mittel_verboten_genau (m : Mittel) :
+    m.abs1 = .verboten ↔
+      (m.zugelassenEingetragen = false ∧ m.notfallzulassung = false ∧ m.aufbrauchfrist = false) := by
+  cases m with
+  | mk z n a => cases z <;> cases n <;> cases a <;> decide
+
+/-- Beispiel: ein nicht zugelassenes Mittel ohne Notfall und ohne Aufbrauchfrist ist verboten. -/
+example : Mittel.abs1 ⟨false, false, false⟩ = .verboten := rfl
+
+/-- Beispiel: ein Mittel in der Aufbrauchfrist steht nicht entgegen. -/
+example : Mittel.abs1 ⟨false, false, true⟩ = .stehtNichtEntgegen := rfl
+
+/-- Tatsachen zur Verwendung durch Personen, die nicht beruflich spritzen (§ 15 Abs 4). -/
+structure Privat where
+  /-- Beruflich verwendende Person (§ 2 Abs 2 lit b); dann gilt § 15 Abs 4 nicht. -/
+  beruflich : Bool
+  /-- Mittel für den Haus- und Kleingartenbereich zugelassen. -/
+  zugelassenHausKleingarten : Bool
+  /-- Geringes Risiko nach Art 47 der Verordnung (EG) 1107/2009 (lit a). -/
+  geringesRisiko : Bool
+  /-- Nur Substanzen nach Anhang II der Verordnung (EG) 889/2008 (lit b). -/
+  nurBiosubstanzen : Bool
+  deriving DecidableEq, Repr
+
+/-- § 15 Abs 4: Haus- und Kleingartenzulassung und (lit a oder lit b). Die Bedingungen sind notwendig. -/
+def Privat.abs4 (p : Privat) : Ergebnis :=
+  if p.beruflich then .nichtErfasst
+  else if p.zugelassenHausKleingarten && (p.geringesRisiko || p.nurBiosubstanzen) then .stehtNichtEntgegen
+  else .verboten
+
+/-- Ein Ergebnis „steht nicht entgegen“ setzt die Zulassung für den Haus- und Kleingartenbereich voraus, und die Person
+    darf nicht beruflich spritzen. -/
+theorem privat_zulassung_notwendig (p : Privat) :
+    p.abs4 = .stehtNichtEntgegen → p.zugelassenHausKleingarten = true ∧ p.beruflich = false := by
+  cases p with
+  | mk b z g n => cases b <;> cases z <;> cases g <;> cases n <;> decide
+
+/-- Beispiel: Gartenmittel mit Zulassung und geringem Risiko steht nicht entgegen. -/
+example : Privat.abs4 ⟨false, true, true, false⟩ = .stehtNichtEntgegen := rfl
+
+/-- Beispiel: ein nur landwirtschaftlich zugelassenes Mittel ist für Private verboten. -/
+example : Privat.abs4 ⟨false, false, true, true⟩ = .verboten := rfl
+
+/-- Beispiel: beruflich Verwendende fallen nicht unter § 15 Abs 4. -/
+example : Privat.abs4 ⟨true, false, false, false⟩ = .nichtErfasst := rfl
+
+/-- Tatsachen zur beruflichen Verwendung (§ 16 Abs 1). -/
+structure Berufsverwender where
+  /-- Beruflich verwendende Person (§ 2 Abs 2 lit b). -/
+  beruflich : Bool
+  /-- Pflanzenschutzmittelausweis oder gleichwertige Bescheinigung nach § 16 Abs 1. -/
+  ausweis : Bool
+  /-- Ausbildungsverhältnis (§ 16 Abs 1 lit a). -/
+  ausbildung : Bool
+  /-- Unter Anleitung und Aufsicht einer Person mit Ausweis (lit a). -/
+  anleitungUndAufsicht : Bool
+  /-- Einzelpflanzenbehandlung im Grünland (lit b). -/
+  einzelpflanzenGruenland : Bool
+  /-- Mit handgehaltenen oder tragbaren Geräten (lit b). -/
+  handgeraet : Bool
+  /-- Unter Anleitung einer Person mit Ausweis (lit b). -/
+  anleitung : Bool
+  deriving DecidableEq, Repr
+
+/-- § 16 Abs 1: Ausweis nötig, außer in den Fällen lit a und lit b (jeweils unter Anleitung). -/
+def Berufsverwender.abs1 (b : Berufsverwender) : Ergebnis :=
+  let ausnahme := (b.ausbildung && b.anleitungUndAufsicht) ||
+    (b.einzelpflanzenGruenland && b.handgeraet && b.anleitung)
+  if !b.beruflich then .nichtErfasst
+  else if b.ausweis || ausnahme then .stehtNichtEntgegen
+  else .verboten
+
+/-- Ohne Ausweis ist die berufliche Verwendung genau dann verboten, wenn keine Ausnahme des Abs 1 vorliegt. -/
+theorem berufsverwender_ohne_ausweis (b : Berufsverwender) :
+    b.beruflich = true → b.ausweis = false →
+    (b.abs1 = .verboten ↔
+      ¬ ((b.ausbildung = true ∧ b.anleitungUndAufsicht = true) ∨
+        (b.einzelpflanzenGruenland = true ∧ b.handgeraet = true ∧ b.anleitung = true))) := by
+  cases b with
+  | mk be au ab an ei hg al =>
+    cases be <;> cases au <;> cases ab <;> cases an <;> cases ei <;> cases hg <;> cases al <;> decide
+
+/-- Beispiel: Ausbildung unter Anleitung und Aufsicht ohne Ausweis steht nicht entgegen. -/
+example : Berufsverwender.abs1 ⟨true, false, true, true, false, false, false⟩ = .stehtNichtEntgegen := rfl
+
+/-- Beispiel: ohne Ausweis und ohne Ausnahme ist die berufliche Verwendung verboten. -/
+example : Berufsverwender.abs1 ⟨true, false, false, false, false, false, false⟩ = .verboten := rfl
+
+/-- Tatsachen zur Verlässlichkeit (§ 16 Abs 4). -/
+structure Strafregister where
+  /-- Gerichtliche Verurteilung nach § 16 Abs 4 lit a, nicht getilgt. -/
+  verurteiltNichtGetilgt : Bool
+  /-- Anzahl der einschlägigen Bestrafungen nach § 16 Abs 4 lit b. -/
+  anzahlBestrafungen : Nat
+  /-- Tag der ältesten einschlägigen Bestrafung (nur bei zwei oder mehr gelesen). -/
+  aelteste : Datum
+  /-- Tag der jüngsten einschlägigen Bestrafung. -/
+  juengste : Datum
+  /-- Tag der Prüfung (Eingabe). -/
+  heute : Datum
+
+/-- Seit dem Tag `d` sind nicht mehr als fünf Jahre vergangen, wenn `heute` nicht nach `d` plus fünf Jahre liegt. -/
+def fuenfJahreSeit (d heute : Datum) : Bool := Datum.le heute (d.plusJahre 5)
+
+/-- Lit a: eine nicht getilgte gerichtliche Verurteilung schließt aus. -/
+def Strafregister.litA (s : Strafregister) : Wertung :=
+  if s.verurteiltNichtGetilgt then .ja else .nein
+
+/-- Lit b mit zwei Lesarten: `ja` nach der ältesten Bestrafung, `offen` wenn nur die jüngste innerhalb der Frist liegt,
+    `nein` sonst; `none` bei unmöglichen Daten (älteste nach jüngster) oder unter zwei Bestrafungen. -/
+def Strafregister.litB (s : Strafregister) : Option Wertung :=
+  if s.anzahlBestrafungen < 2 then some .nein
+  else if !(Datum.le s.aelteste s.juengste) then none
+  else if fuenfJahreSeit s.aelteste s.heute then some .ja
+  else if fuenfJahreSeit s.juengste s.heute then some .offen
+  else some .nein
+
+/-- Unzuverlässig (§ 16 Abs 2 lit b, Abs 4): `ja` heißt, der Grund liegt vor. `none` nur bei unmöglichen Daten. -/
+def Strafregister.unzuverlaessig (s : Strafregister) : Option Wertung :=
+  (s.litB).map (fun b => Wertung.oder s.litA b)
+
+/-- Eine Verurteilung allein genügt für den Ausschluss (lit a), auch ohne Bestrafungen nach lit b. -/
+example : Strafregister.unzuverlaessig ⟨true, 0, ⟨2024, 1, 1⟩, ⟨2024, 1, 1⟩, ⟨2026, 12, 29⟩⟩ = some .ja := by
+  decide
+
+/-- Beispiel: Die Lesarten gehen auseinander (jüngste innerhalb, älteste außerhalb der Frist): offen. -/
+example : Strafregister.unzuverlaessig ⟨false, 2, ⟨2021, 6, 1⟩, ⟨2025, 6, 1⟩, ⟨2026, 12, 29⟩⟩ = some .offen := by
+  decide
+
+/-- Beispiel: beide Bestrafungen liegen über fünf Jahre zurück: nicht unzuverlässig. -/
+example : Strafregister.unzuverlaessig ⟨false, 2, ⟨2015, 1, 1⟩, ⟨2019, 1, 1⟩, ⟨2026, 12, 29⟩⟩ = some .nein := by
+  decide
+
+/-- Beispiel: die älteste Bestrafung innerhalb der Frist: ausgeschlossen. -/
+example : Strafregister.unzuverlaessig ⟨false, 2, ⟨2022, 1, 10⟩, ⟨2024, 6, 1⟩, ⟨2026, 12, 29⟩⟩ = some .ja := by
+  decide
+
+/-- Beispiel: die älteste Bestrafung ist nach der jüngsten (unmögliche Eingabe): keine Antwort. -/
+example : Strafregister.unzuverlaessig ⟨false, 2, ⟨2025, 1, 1⟩, ⟨2020, 1, 1⟩, ⟨2026, 12, 29⟩⟩ = none := by
+  decide
+
+/-- Die Verlässlichkeit am Tag `stichtag`: vor dem Geltungsbeginn 1. 4. 2021 nichts (das alte Gesetz ist nicht modelliert). -/
+def unzuverlaessigAm (stichtag : Datum) (s : Strafregister) : Option (Option Wertung) :=
+  if Datum.le ⟨2021, 4, 1⟩ stichtag then some s.unzuverlaessig else none
+
+/-- Vor dem Geltungsbeginn wird nichts entschieden. -/
+example : unzuverlaessigAm ⟨2021, 3, 31⟩ ⟨false, 2, ⟨2020, 1, 1⟩, ⟨2020, 6, 1⟩, ⟨2026, 12, 29⟩⟩ = none := by
+  decide
+
+/-- Die Fortbildung ist aktuell, wenn der Antrag nicht nach dem Tag der Teilnahme plus zwei Jahre liegt (§ 16 Abs 8). -/
+def fortbildungAktuell (teilnahme antrag : Datum) : Bool := Datum.le antrag (teilnahme.plusJahre 2)
+
+/-- Beispiel: Schaltjahr. Teilnahme am 29. 2. 2024, Antrag am 28. 2. 2026 (Klemmregel): noch aktuell; am 1. 3. 2026 nicht mehr. -/
+example : fortbildungAktuell ⟨2024, 2, 29⟩ ⟨2026, 2, 28⟩ = true ∧
+    fortbildungAktuell ⟨2024, 2, 29⟩ ⟨2026, 3, 1⟩ = false := by
+  decide
+
+end AustrianLawLean.VlbgPflSchG.Bewilligung
