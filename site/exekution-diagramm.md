@@ -30,6 +30,7 @@ Bei einer Exekution holt sich ein Gläubiger sein Geld über das Gericht. Vom Lo
 * **Konto:** Stellen Sie den Antrag sofort. Die Bank darf bei Privatpersonen erst 14 Tage nach der Zustellung an sie zahlen. Danach ist das Geld oft weg.
 * **Fristen:** Gegen Beschlüsse haben Sie meist 14 Tage ab Zustellung, gegen Fehler beim Vollzug 14 Tage ab Kenntnis. Klagen wegen Zahlung oder Aufschub haben keine feste Frist, sollen aber rasch kommen.
 * **Titel vom Amt** (etwa Finanzamt, Gemeinde): Einwände gegen die Schuld selbst gehören dann zur Behörde, nicht zum Gericht.
+* **Zu viele Schulden?** Siehe [Privatkonkurs: Welcher Weg führt zur Restschuldbefreiung?](privatkonkurs-diagramm.md)
 * **Hilfe:** Anerkannte Schuldenberatungen beraten kostenlos. Beim Bezirksgericht gibt es den Amtstag.
 
 ## Nicht im Baum

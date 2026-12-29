@@ -165,7 +165,7 @@ def restBaum : Baum LageRest BlattRest :=
 def BlattRest.kasten : BlattRest → Kasten
   | .strafe => ⟨"strafe-b", "Sie bleibt. Geldstrafen\nfallen nicht weg.\nÜber Raten mit der\nBehörde sprechen.", .ende, "NOR40118534", linkR `befreit⟩
   | .vorsatz => ⟨"vorsatz-b", "Offen: Nach dem\nAbschöpfungsverfahren\nbleibt sie. Mit der\nSchuldenberatung prüfen.", .ende, "NOR12037296", linkR `befreit⟩
-  | .vergessen => ⟨"vergessen", "Sie bleibt wahrscheinlich.\nGläubiger sofort\nnachmelden.", .ende, "NOR12037296", linkR `befreit⟩
+  | .vergessen => ⟨"vergessen", "Sie bleibt wahrscheinlich.\nLäuft das Verfahren noch:\nden Gläubiger sofort\nangeben.", .ende, "NOR12037296", linkR `befreit⟩
   | .buerge => ⟨"buerge-b", "Sie werden befreit, der\nBürge haftet weiter und\nkann nichts von Ihnen\nzurückholen.", .ende, "NOR40118534", linkR `Verlangen.moeglich⟩
   | .erlassen => ⟨"erlassen", "Der unbezahlte Rest\nfällt mit der Befreiung\nbzw. dem erfüllten\nZahlungsplan weg.", .ende, "NOR40118534", linkR `befreit⟩
   | .nachfragen => ⟨"nachfragen", "Unklar: Schulden-\nberatung fragen.", .ende, "NOR40118534", linkR `befreit⟩
