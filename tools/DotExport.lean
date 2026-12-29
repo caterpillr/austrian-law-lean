@@ -20,6 +20,7 @@ import AustrianLawLean.FAGG.DiagrammRuecktritt
 import AustrianLawLean.KSchG.DiagrammLieferung
 import AustrianLawLean.ABGB.DiagrammErbfolge
 import AustrianLawLean.ABGB.DiagrammPflichtteil
+import AustrianLawLean.ABGB.DiagrammErbschaft
 import AustrianLawLean.MRG.DiagrammKuendigung
 import AustrianLawLean.MRG.DiagrammBefristung
 import AustrianLawLean.MRG.DiagrammMiethoehe
@@ -105,6 +106,11 @@ def beispiele : List (String × Diagramm) :=
     ("pflichtteil-enterbt", ABGB.DiagrammPflichtteil.enterbtDiagramm),
     ("pflichtteil-frist", ABGB.DiagrammPflichtteil.fristDiagramm),
     ("pflichtteil-schenkung", ABGB.DiagrammPflichtteil.schenkDiagramm),
+    ("erbschaft-erklaeren", ABGB.DiagrammErbschaft.erklaerDiagramm),
+    ("erbschaft-ausschlagen", ABGB.DiagrammErbschaft.ausDiagramm),
+    ("erbschaft-frist", ABGB.DiagrammErbschaft.fristDiagramm),
+    ("erbschaft-vorher", ABGB.DiagrammErbschaft.vorherDiagramm),
+    ("erbschaft-geld", ABGB.DiagrammErbschaft.geldDiagramm),
     ("testament-form", Formvorschriften.DiagrammTestament.diagramm),
     ("fischen-darf-ich", JagdFischerei.DiagrammFischen.diagramm),
     ("stufenbau", Grundlagen.StufenbauDiagramm.stufenbau),
