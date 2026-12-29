@@ -27,3 +27,18 @@ Offen:
 - Ob § 28 Abs 2 in NOR40204005 gleich lautet; ob die Verordnung 2015 fortgilt (Lesart, als `offen` richtig geführt).
 - Die Rechtsprechungssuche (Befund „kein Rechtssatz“) habe ich nicht wiederholt.
 - Die Funde 1 und 2 sind aus dem Code gelesen, nicht mit `#eval` nachgerechnet; kein Build ausgeführt.
+
+## Erledigung
+
+| Nr | Erledigung |
+|---|---|
+| 1 | Behoben: `Fristen.einleitungFristgerecht` gibt bei `offen` mit Versuch `ja` jetzt `ja`. |
+| 2 | Behoben: `Fristen.benachrichtigungRechtzeitig` gibt `offen` nur für Benachrichtigungen bis sieben Tage nach dem Jahrestag (Annahme `verschiebungstage`); später `verspaetet`. Beispiel `frage…` mit 1. April 2031. |
+| 3 | Behoben: § 36 Abs 1 im Kopf richtig wiedergegeben (Recht zur Tatzeit, außer Recht zur Entscheidungszeit ist günstiger). |
+| 4 | Behoben: § 36 Abs 2 im Kopf genannt; Ergebnis bleibt `offen`. |
+| 5 | Behoben: Auffangzeile im Kopf und in `pruefe` richtig beschrieben; Gruppenzugehörigkeit nicht modelliert, Ergebnis `nichtGeregelt`. |
+| 6 | Behoben: `inVerbotsliste : Bool` als Tatsache eingeführt; ohne sie `nein`. Alle Aufrufe angepasst. |
+| 7 | Behoben: Doc-Kommentar „nur dann, wenn“ als notwendige Bedingung. |
+| 8 | Behoben: Kopf sagt nur noch, dass der Wortlaut von Abs 2 in der älteren Fassung nicht verglichen ist. |
+| Klasse 2 | Fragen beginnen mit Ja, Nein oder Offen; Frage zum Insulin und zum Pflaster umgeschrieben. Die anderen Punkte (verkürzter Vorsatz, Feiertag als Bool) bleiben offen, siehe PR.md. |
+| Zusatz | Die Dokumentnummer von ADBG § 28 war falsch (NOR40271368 ist BSFG § 28); richtig ist NOR40271030, Vorfassung NOR40229477. Zweite Zitatprüfung durch den Leser: nur noch eine Meldung, dort als eigener Wortlaut gekennzeichnet. |
