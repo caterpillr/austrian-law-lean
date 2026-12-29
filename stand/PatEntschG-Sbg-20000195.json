@@ -1,6 +1,9 @@
 {
   "land": "Salzburg",
   "gesetzesnummer": "20000195",
+  "indizes": [
+    "11 Krankenanstalten"
+  ],
   "normen": [
     {
       "kurz": "PatEntschG Sbg",

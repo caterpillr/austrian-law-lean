@@ -1,6 +1,9 @@
 {
   "land": "Salzburg",
   "gesetzesnummer": "10001039",
+  "indizes": [
+    "9 Heilvorkommen und Kurorte"
+  ],
   "normen": [
     {
       "kurz": "Sbg. HKG",
