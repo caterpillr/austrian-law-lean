@@ -27,7 +27,10 @@ Eine Prüfung für eine Tat davor gibt `nichtGeregelt`, nie „zulässig“ oder
 29. Juli 2020 ist für Kärnten keine Höchstgrenze modelliert (`KTZG` und `Vergleich.kaernten_fassungsbeginn`).
 
 Nicht modelliert: die einzelnen Tatbestände (Ziffern der Aufzählungen, Verpflichtungen nach der Verordnung (EU)
-2016/1012), Anerkennung und Genehmigung von Zuchtverbänden und Zuchtprogrammen, Verfahren.
+2016/1012), Anerkennung und Genehmigung von Zuchtverbänden und Zuchtprogrammen, Verfahren, die Verjährung (§ 31 VStG:
+auch eine alte Tat gibt `innerhalbGrenze`) und das Zusammentreffen mehrerer Taten (§ 22 Abs 2 VStG; der Höchstbetrag gilt
+je Übertretung). Unmündige (unter 14) sind nach § 4 Abs 1 VStG nicht strafbar; `pruefeGeldstrafe` und `versuchErfasst`
+fragen das Alter nicht.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -48,8 +51,9 @@ inductive Strafbehoerde where
 
 /-- Was der Verfall nach dem Strafparagraphen erfasst. -/
 inductive VerfallUmfang where
-  /-- Samen, Eizellen oder Embryonen, die entgegen den Vorschriften in Verkehr gebracht, abgegeben oder verwendet
-  werden (Kärnten § 19 Abs 2). -/
+  /-- Samen, Eizellen oder Embryonen, die entgegen dem Landesgesetz oder den Verordnungen auf Grund dieses Gesetzes in
+  Verkehr gebracht, abgegeben oder verwendet werden (Kärnten § 19 Abs 2; ein bloßer Verstoß gegen Unionsrecht ist damit
+  nicht gemeint). -/
   | rechtswidrigVerwendet
   /-- Dazu Samen, der mit Erbfehlern behaftet ist (Tirol § 19 Abs 2). -/
   | rechtswidrigOderErbfehlerSamen
@@ -148,7 +152,8 @@ def versuchErfasst (r : Strafparagraph) (tat : Datum) (vorsaetzlich zurAusfuehru
 fallenden strafbaren Handlung bildet (§ 22 Abs 1 VStG; in Niederösterreich im Paragraphen wiederholt). Keines der
 sieben Gesetze bestimmt anderes. `none` vor dem Beginn der Fassung. -/
 def entfaelltWegenGericht (r : Strafparagraph) (tat : Datum) (gerichtlichStrafbar : Bool) : Option Bool :=
-  if tat.lt r.inkraft then none else some gerichtlichStrafbar
+  if tat.lt r.inkraft then none else
+  some (gerichtlichStrafbar && (match r.subsidiaer with | .wert b => b | .schweigt _ => true))
 
 /-- Ergebnis der Prüfung des Verfalls nach dem Strafparagraphen. -/
 inductive Verfall where
@@ -162,8 +167,10 @@ inductive Verfall where
   | nichtGeregelt
   deriving DecidableEq, Repr
 
-/-- Verfall nach dem Strafparagraphen: nur Samen, Eizellen oder Embryonen, die entgegen den Vorschriften in Verkehr
-gebracht, abgegeben oder verwendet werden (`rechtswidrig`), in Tirol auch Samen mit Erbfehlern. -/
+/-- Verfall nach dem Strafparagraphen: nur Samen, Eizellen oder Embryonen, die entgegen dem Landesgesetz oder den
+Verordnungen auf Grund dieses Gesetzes in Verkehr gebracht, abgegeben oder verwendet werden (`rechtswidrig`; ein bloßer
+Verstoß gegen Unionsrecht ist damit nicht gemeint), in Tirol auch Samen mit Erbfehlern. Der Verfall wegen Erbfehlern
+knüpft an keine Tat; `tat` dient dort nur als Stichtag. -/
 def pruefeVerfall (r : Strafparagraph) (tat : Datum) (g : Gegenstand) (rechtswidrig erbfehler : Bool) : Verfall :=
   if tat.lt r.inkraft then .nichtGeregelt else
   match r.verfall with

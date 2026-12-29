@@ -7,13 +7,13 @@ Fassung: RIS, Anti-Doping-Grenzmengenverordnung 2015 (Gesetzesnummer `20009052`)
 § 1 (`NOR40167435`), § 2 (`NOR40167436`), Anlage 1 (`NOR40167437`); Kopf § 0 (`NOR40167438`). Das RIS führt keine
 frühere oder spätere Fassung (Stand 29. Dezember 2026). Wortlaut im Zwischenspeicher `.ris-cache/NOR40167437.txt`.
 
-Die Anlage ist eine Tabelle mit Rechtsfolge (sie setzt die Grenzmenge nach § 28 Abs 7 ADBG 2021 fest), deshalb
+Die Anlage ist eine Tabelle mit Rechtsfolge (sie setzt Grenzmengen fest; § 1 der Verordnung nennt dafür § 22a Abs 7 ADBG 2007, zur Weitergeltung siehe `Grenzmengen.lean`), deshalb
 steht sie hier als Daten, nicht als Lean-Logik. Jede Zeile ist ein Stoff mit einer Menge, je Zubereitungsform, wo der
-Text sie unterscheidet. Die Menge ist in Mikrogramm (`mg`, `mikro`) oder in Internationalen Einheiten (`ie`),
-je nach Angabe im Text. Der Text gibt die Mengen ‚bezogen auf die Reinsubstanz des Wirkstoffes‘ an (§ 28 Abs 7
-ADBG 2021), das ist eine Eingabe, keine Umrechnung im Modell.
+Text sie unterscheidet. Die Menge ist in Mikrogramm (`mg`, `mikrogramm`) oder in Internationalen Einheiten (`ie`),
+je nach Angabe im Text. Nach § 28 Abs 7 ADBG 2021 ist die Grenzmenge ‚bezogen auf die Reinsubstanz des Wirkstoffes‘ festzusetzen; die Menge ist
+darum eine Eingabe in Reinsubstanz, keine Umrechnung im Modell.
 
-Zusammenstellung: Die Namen stehen genau so im Text. Die Lesart für „ausgenommen Pflaster 67 mg“ (Testosteron):
+Zusammenstellung: Die Namen folgen dem Text (Synonyme in Klammern). Die Lesart für „ausgenommen Pflaster 67 mg“ (Testosteron):
 Pflaster ist eine eigene Form mit 67 mg, nicht eine Ausnahme von der Grenzmenge.
 
 Die Zeile „Andere exogene anabol-androgen wirkende Steroide 100 mg“ ist eine Auffangzeile (`auffang := true`).

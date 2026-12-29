@@ -104,6 +104,13 @@ example : pruefeVerfall TirTZG.strafparagraph fassungsstand .eizelle false true 
     pruefeVerfall KTZG.strafparagraph fassungsstand .embryo true false = .imErmessen := by
   decide
 
+/-- Die Behörde je Land (Reihenfolge wie `alle`); Salzburg nennt im Strafparagraphen keine. -/
+theorem behoerde_alle :
+    alle.map (fun r => match r.behoerde with | .wert b => some b | .schweigt _ => none) =
+      [some .bezirksverwaltungsbehoerde, some .bezirksverwaltungsbehoerde, some .bezirksverwaltungsbehoerde, none,
+        some .bezirksverwaltungsbehoerde, some .bezirkshauptmannschaft, some .magistrat] := by
+  decide
+
 /-- Vor dem Beginn der Fassung (Kärnten: 29. Juli 2020) sagt das Modell nichts; am ersten Tag gilt die Grenze. -/
 theorem kaernten_fassungsbeginn :
     pruefeGeldstrafe KTZG.strafparagraph { jahr := 2020, monat := 7, tag := 28 } 7300 = .nichtGeregelt ∧

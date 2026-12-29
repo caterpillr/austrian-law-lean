@@ -28,7 +28,8 @@ theorem frage_kaernten_ersatz : pruefeErsatzfreiheit KTZG.strafparagraph fassung
 
 /-- **Frage:** Darf in Niederösterreich bei Uneinbringlichkeit eine Ersatzfreiheitsstrafe von vier Wochen nach dem Tierzuchtgesetz verhängt werden?
     **Antwort:** Nein, höchstens drei Wochen (§ 22 Abs 2 NÖ TZG 2020); bei Jugendlichen ab 16 höchstens zwei (§ 58 Abs 2 VStG). -/
-theorem frage_noe_ersatz : pruefeErsatzfreiheit NOeTZG.strafparagraph fassungsstand .erwachsen 28 = .ueberschritten := by
+theorem frage_noe_ersatz : pruefeErsatzfreiheit NOeTZG.strafparagraph fassungsstand .erwachsen 28 = .ueberschritten ∧
+    pruefeErsatzfreiheit NOeTZG.strafparagraph fassungsstand .ab16 15 = .ueberschritten := by
   decide
 
 /-- **Frage:** Wird in Niederösterreich eine Tat nach dem Tierzuchtgesetz auch verwaltungsrechtlich bestraft, wenn sie den Tatbestand einer gerichtlich strafbaren Handlung erfüllt?

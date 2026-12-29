@@ -49,7 +49,7 @@ def strafparagraph : Strafparagraph where
   subsidiaer := .schweigt "§ 26 enthält keine Subsidiaritätsklausel"
 
 /-- Beispiel: Die Bezirkshauptmannschaft verhängt die Strafe; eine Ersatzfreiheitsstrafe ist nicht genannt. -/
-example : strafparagraph.behoerde = .wert .bezirkshauptmannschaft ∧ strafparagraph.ersatzfreiheitWochen ≠ .wert 2 := by
+example : strafparagraph.behoerde = .wert .bezirkshauptmannschaft ∧ nenntWert strafparagraph.ersatzfreiheitWochen = false := by
   decide
 
 end AustrianLawLean.VlbgTZG

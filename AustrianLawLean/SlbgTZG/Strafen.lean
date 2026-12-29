@@ -47,7 +47,7 @@ def strafparagraph : Strafparagraph where
   subsidiaer := .schweigt "§ 25 enthält keine Subsidiaritätsklausel"
 
 /-- Beispiel: Der Versuch ist strafbar, eine Behörde ist im Paragraphen nicht genannt. -/
-example : strafparagraph.versuchStrafbar = .wert true ∧ strafparagraph.behoerde ≠ .wert .magistrat := by
+example : strafparagraph.versuchStrafbar = .wert true ∧ nenntWert strafparagraph.behoerde = false := by
   decide
 
 end AustrianLawLean.SlbgTZG

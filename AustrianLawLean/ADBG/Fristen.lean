@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.Grundlagen.Wertung
 
 /-!
@@ -21,13 +22,14 @@ Das ist eine Voraussetzung (notwendige Bedingung), keine Pflicht und keine Befug
 ## Annahmen (Lesarten)
 
 * **Zählweise:** Die Frist endet am Jahrestag des Verstoßes (zehn Jahre später, gleicher Monat und Tag). Der Jahrestag zählt noch, eine Benachrichtigung an ihm ist rechtzeitig. Die Zählweise steht hier als Annahme; der Text nennt keine Regel dafür (vgl. § 903 ABGB, § 33 AVG für andere Verfahren).
-* **Verschiebung:** § 22 enthält keine Regel für ein Fristende an einem Samstag, Sonntag oder Feiertag. Ob die Frist dann auf den nächsten Werktag geht (§ 903 ABGB oder ein anderer Rahmen), ist eine offene Lesart. Deshalb gibt das Modell in diesem Fall `offen` zurück, ohne zu entscheiden. Feiertage werden nicht aus einem Kalender gelesen; sie sind Eingabe (`amEndeFeiertag`).
+* **Verschiebung:** § 22 enthält keine Regel für ein Fristende an einem Samstag, Sonntag, Feiertag, Karfreitag oder 24. Dezember. Ob die Frist dann auf den nächsten Werktag geht (§ 903 ABGB oder ein anderer Rahmen), ist eine offene Lesart: zwischen dem rechnerischen Tag und dem nach § 33 Abs 2 AVG verschobenen (`Fristende.rechtzeitigMitOderOhneVerschiebung`) gibt das Modell `offen`.
+* **29. Februar:** Der Jahrestag eines Verstoßes am 29. Februar ist in einem Jahr ohne Schalttag der 28. Februar (`Datum.plusJahre`); der Text sagt dazu nichts.
 * **Versuch:** Ob der angemessene Versuch innerhalb der zehn Jahre liegen muss, ist aus dem Satzbau abgeleitet (die Frist steht vor beiden Alternativen). Die Eingabe `versuchInFrist` nennt das Ergebnis dieser Prüfung, das Modell rechnet ihn nicht selbst.
-* **Angemessener Versuch:** Was ein angemessener Versuch ist, sagt der Text nicht. Das ist eine Rechtsfrage (Eingabe `versuchInFrist`, Voreinstellung `.offen`).
+* **Angemessener Versuch:** Was ein angemessener Versuch ist, sagt der Text nicht. Das ist eine Rechtsfrage (Eingabe `versuchInFrist`).
 
 ## Rechtsprechung
 
-Gesucht am 29. Dezember 2026 nach dem Titel „Anti-Doping-Bundesgesetz“ in Vwgh, Lvwg und Vfgh: kein Rechtssatz zu diesem Gesetz im RIS. Eine Suche nach § 22 im Volltext der Entscheidungen ist nicht gemacht; das bleibt offen.
+Gesucht am 29. Dezember 2026 nach dem Titel „Anti-Doping-Bundesgesetz“ in Vwgh, Lvwg und Vfgh: kein Rechtssatz zu diesem Gesetz im RIS. In der Justiz ergab am selben Tag die Suche nach der Norm § 22 ADBG (Rechtssätze und Entscheidungstexte) keinen Treffer.
 
 ## Befunde
 
@@ -37,11 +39,10 @@ Gesucht am 29. Dezember 2026 nach dem Titel „Anti-Doping-Bundesgesetz“ in Vw
 
 ## Nicht modelliert
 
-* § 22 Satz 2 wird nicht gesondert modelliert; er enthält keine Frist.
 * Zustellung und Nachweis der Benachrichtigung: Tatfrage, nur als Datum eingegeben.
 * Die Ruhensregeln anderer Verfahren (etwa Hemmung durch ein Verfahren vor der USK): nicht im Text von § 22.
-* Der Verweis in § 22 auf die Anti-Doping-Regelungen des Sportfachverbands: als Eingabe `versuchInFrist` mitgeführt, nicht geprüft.
-* Die Hemmung durch die COVID-19-Maßnahmen (22. März bis 30. April 2020) könnte eine Frist verlängern, die vor dem 1. Jänner 2021 lief. Solche Verstöße ergeben hier `vorFassung` und damit `offen`, nie `verspaetet`; die Hemmung selbst ist nicht modelliert.
+* Der Verweis in § 22 auf die Anti-Doping-Regelungen des Sportfachverbands: nicht modelliert.
+* Eine Hemmung im Frühjahr 2020 ist nicht modelliert; Verstöße vor 2021 ergeben hier `vorFassung` und damit `offen`, nie `verspaetet`.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -76,29 +77,25 @@ def fristJahre : Nat := 10
 /-- Jahrestag des Verstoßes nach zehn Jahren (Zählweise: Annahme im Kopf). -/
 def jahrestag (verstoss : Datum) : Datum := verstoss.plusJahre fristJahre
 
-/-- Annahme: Eine Verschiebung über Wochenende und Feiertage reicht nie weiter als sieben Tage. -/
-def verschiebungstage : Nat := 7
-
-/-- Wochenende nach `wochentag` (0 Montag bis 6 Sonntag). -/
-def wochenende (d : Datum) : Bool := d.wochentag ≥ 5
-
-/-- Benachrichtigung in der Frist, wenn der Verstoß nach der Fassung liegt. -/
-def benachrichtigungRechtzeitig (stichtag verstoss benachrichtigt : Datum) (amEndeFeiertag : Bool) : Ergebnis :=
+/-- Benachrichtigung in der Frist, wenn der Verstoß nach der Fassung liegt. Eine Benachrichtigung vor dem Verstoß ist eine
+    unstimmige Eingabe und gibt `offen`. -/
+def benachrichtigungRechtzeitig (stichtag verstoss benachrichtigt : Datum) : Ergebnis :=
   if Datum.lt verstoss stichtag then .vorFassung
-  else if Datum.le benachrichtigt (jahrestag verstoss) then .rechtzeitig
-  else if (wochenende (jahrestag verstoss) || amEndeFeiertag)
-      && Datum.le benachrichtigt ((jahrestag verstoss).plusTage verschiebungstage) then .offen
-  else .verspaetet
+  else if Datum.lt benachrichtigt verstoss then .offen
+  else match Fristende.rechtzeitigMitOderOhneVerschiebung (jahrestag verstoss) benachrichtigt with
+    | .ja => .rechtzeitig
+    | .nein => .verspaetet
+    | .offen => .offen
 
 /-- @key 20011421/p22
     Voraussetzung des § 22 (eine notwendige Bedingung, kein Freibrief): Das Verfahren darf nur eingeleitet werden, wenn die Benachrichtigung
     (oder der angemessene Versuch) in der Frist liegt. `nein` heißt: nicht eingeleitet werden.
     Der Versuch ist nur eine Eingabe; die Frage „angemessen“ bleibt bei dem, der sie eingibt. -/
-def einleitungFristgerecht (stichtag verstoss : Datum) (benachrichtigt : Option Datum) (amEndeFeiertag : Bool)
+def einleitungFristgerecht (stichtag verstoss : Datum) (benachrichtigt : Option Datum)
     (versuchInFrist : Wertung) : Wertung :=
   match benachrichtigt with
   | some d =>
-    match benachrichtigungRechtzeitig stichtag verstoss d amEndeFeiertag with
+    match benachrichtigungRechtzeitig stichtag verstoss d with
     | .rechtzeitig => ja
     | .verspaetet => versuchInFrist
     | .offen => if versuchInFrist = ja then ja else offen
@@ -112,51 +109,57 @@ def einleitungFristgerecht (stichtag verstoss : Datum) (benachrichtigt : Option 
 
 /-- Eine Benachrichtigung am Jahrestag ist rechtzeitig (Zählweise: Annahme im Kopf). -/
 theorem benachrichtigungRechtzeitig_jahrestag :
-    benachrichtigungRechtzeitig fassungBeginn ⟨2022, 3, 10⟩ ⟨2032, 3, 10⟩ false = .rechtzeitig := by
+    benachrichtigungRechtzeitig fassungBeginn ⟨2022, 3, 10⟩ ⟨2032, 3, 10⟩ = .rechtzeitig := by
   decide
 
 /-- Am Tag nach dem Jahrestag (Werktag, kein Feiertag) ist die Benachrichtigung verspätet. -/
 theorem benachrichtigungVerspaetet_werktag :
-    benachrichtigungRechtzeitig fassungBeginn ⟨2022, 3, 10⟩ ⟨2032, 3, 11⟩ false = .verspaetet := by
+    benachrichtigungRechtzeitig fassungBeginn ⟨2022, 3, 10⟩ ⟨2032, 3, 11⟩ = .verspaetet := by
   decide
 
 /-- Ein Jahrestag am Wochenende, eine Benachrichtigung weit danach (1. April 2031): verspätet, keine Verschiebung erklärt das so weit. -/
-example : benachrichtigungRechtzeitig fassungBeginn ⟨2021, 3, 15⟩ ⟨2031, 4, 1⟩ false = .verspaetet := by
+example : benachrichtigungRechtzeitig fassungBeginn ⟨2021, 3, 15⟩ ⟨2031, 4, 1⟩ = .verspaetet := by
   decide
 
 /-- Fällt der Jahrestag auf einen Samstag (15. März 2031), bleibt die Lage offen: die Verschiebung ist nicht festgelegt. -/
-example : benachrichtigungRechtzeitig fassungBeginn ⟨2021, 3, 15⟩ ⟨2031, 3, 16⟩ false = .offen := by
+example : benachrichtigungRechtzeitig fassungBeginn ⟨2021, 3, 15⟩ ⟨2031, 3, 16⟩ = .offen := by
   decide
 
 /-- Dieselbe Benachrichtigung am Jahrestag selbst ist rechtzeitig, auch wenn er ein Samstag ist. -/
-example : benachrichtigungRechtzeitig fassungBeginn ⟨2021, 3, 15⟩ ⟨2031, 3, 15⟩ false = .rechtzeitig := by
+example : benachrichtigungRechtzeitig fassungBeginn ⟨2021, 3, 15⟩ ⟨2031, 3, 15⟩ = .rechtzeitig := by
   decide
 
 /-- Am 1. Jänner 2021 gilt die Fassung schon: der Verstoß dieses Tages ist erfasst (Grenze des Stichtags). -/
-example : benachrichtigungRechtzeitig fassungBeginn ⟨2021, 1, 1⟩ ⟨2031, 1, 1⟩ false = .rechtzeitig := by
+example : benachrichtigungRechtzeitig fassungBeginn ⟨2021, 1, 1⟩ ⟨2031, 1, 1⟩ = .rechtzeitig := by
   decide
 
 /-- Ein Verstoß vor dem 1. Jänner 2021 ergibt `vorFassung`. -/
-example : benachrichtigungRechtzeitig fassungBeginn ⟨2020, 12, 31⟩ ⟨2030, 12, 31⟩ false = .vorFassung := by
+example : benachrichtigungRechtzeitig fassungBeginn ⟨2020, 12, 31⟩ ⟨2030, 12, 31⟩ = .vorFassung := by
   decide
 
-/-- Am Jahrestag mit Feiertag: Verschiebung offen, auch wenn der Tag sonst ein Werktag wäre. -/
-example : benachrichtigungRechtzeitig fassungBeginn ⟨2022, 3, 10⟩ ⟨2032, 3, 11⟩ true = .offen := by
+/-- Der Jahrestag ist der Karfreitag (26. März 2032): am 30. März 2032 bleibt es `offen` (Verschiebung nach § 33 Abs 2 AVG
+    als Lesart), am 31. März 2032 ist es verspätet. -/
+example : benachrichtigungRechtzeitig fassungBeginn ⟨2022, 3, 26⟩ ⟨2032, 3, 30⟩ = .offen ∧
+    benachrichtigungRechtzeitig fassungBeginn ⟨2022, 3, 26⟩ ⟨2032, 3, 31⟩ = .verspaetet := by
+  decide +kernel
+
+/-- Eine Benachrichtigung vor dem Verstoß ist unstimmig: `offen`. -/
+example : benachrichtigungRechtzeitig fassungBeginn ⟨2022, 3, 10⟩ ⟨2022, 3, 9⟩ = .offen := by
   decide
 
-/-- Feststehend rechtzeitig: die Voraussetzung ist erfüllt (`ja`), unabhängig vom Versuch. -/
-example : einleitungFristgerecht fassungBeginn ⟨2021, 3, 15⟩ (some ⟨2031, 3, 16⟩) false ja = ja := by
+/-- Nach einem Samstags-Jahrestag ist die Voraussetzung mit festgestelltem rechtzeitigem Versuch erfüllt. -/
+example : einleitungFristgerecht fassungBeginn ⟨2021, 3, 15⟩ (some ⟨2031, 3, 16⟩) ja = ja := by
   decide
 
-example : einleitungFristgerecht fassungBeginn ⟨2022, 3, 10⟩ (some ⟨2032, 3, 10⟩) false offen = ja := by
+example : einleitungFristgerecht fassungBeginn ⟨2022, 3, 10⟩ (some ⟨2032, 3, 10⟩) offen = ja := by
   decide
 
 /-- Keine Benachrichtigung, aber angemessener Versuch innerhalb der Frist: Voraussetzung erfüllt. -/
-example : einleitungFristgerecht fassungBeginn ⟨2022, 3, 10⟩ none false ja = ja := by
+example : einleitungFristgerecht fassungBeginn ⟨2022, 3, 10⟩ none ja = ja := by
   decide
 
 /-- Keine Benachrichtigung und kein Versuch: die Voraussetzung fehlt (`nein`). -/
-example : einleitungFristgerecht fassungBeginn ⟨2022, 3, 10⟩ none false nein = nein := by
+example : einleitungFristgerecht fassungBeginn ⟨2022, 3, 10⟩ none nein = nein := by
   decide
 
 end AustrianLawLean.ADBG.Fristen

@@ -48,7 +48,7 @@ def strafparagraph : Strafparagraph where
   subsidiaer := .wert true
 
 /-- Beispiel: Die Ersatzfreiheitsstrafe ist im Text genannt, der Verfall nicht. -/
-example : strafparagraph.ersatzfreiheitWochen = .wert 3 ∧ strafparagraph.verfall ≠ .wert .rechtswidrigVerwendet := by
+example : strafparagraph.ersatzfreiheitWochen = .wert 3 ∧ nenntWert strafparagraph.verfall = false := by
   decide
 
 end AustrianLawLean.NOeTZG

@@ -14,7 +14,7 @@ Daten in `ADBG/GrenzmengenDaten.lean`.
 
 ## Geltungsbeginn
 
-Die Verordnung gilt seit 1. Jänner 2015. § 28 Abs 2 in der jetzigen Fassung seit 25. Juli 2025 (Änderung durch das Anpassungsgesetz); ob der Wortlaut des Absatzes 2 dabei unverändert blieb, ist nicht geprüft. Ob der Besitz vor 2015 nach einer anderen Verordnung zu prüfen wäre (Grenzmengenverordnung 2010, außer Kraft mit Ablauf des 31. Dezember 2014), ist hier nicht modelliert: Das Modell gibt für Fälle davor nichts an.
+Die Verordnung gilt seit 1. Jänner 2015. § 28 gilt in der jetzigen Fassung seit 25. Juli 2025; BGBl. I Nr. 50/2025 hat in § 28 nur Abs 7 geändert (§ 35 Abs 3), Abs 2 ist dort nicht genannt. Der frühere Wortlaut des Abs 7 ist nicht gelesen. Ob der Besitz vor 2015 nach einer anderen Verordnung zu prüfen wäre (Grenzmengenverordnung 2010, außer Kraft mit Ablauf des 31. Dezember 2014), ist hier nicht modelliert: Das Modell gibt für Fälle davor nichts an.
 
 ## Was der Text sagt
 
@@ -26,6 +26,7 @@ Die Verordnung gilt seit 1. Jänner 2015. § 28 Abs 2 in der jetzigen Fassung se
 
 ## Annahmen (Lesarten)
 
+* **Ein Stoff:** `nein` gilt nur für den einen eingegebenen Stoff. Ob mehrere Stoffe zusammengerechnet werden, sagen weder § 28 noch die Verordnung.
 * **Übersteigen:** „übersteigende Menge“ heißt strikt mehr als die Grenzmenge. Genau die Grenzmenge erreicht sie nicht.
 * **Vorschriftswidrig:** Eingabe (Tatfrage). Ist der Besitz erlaubt, scheidet Abs 2 aus.
 * **Verbotsliste:** Eingabe (Tatsache): Der Stoff gehört zu den in der Verbotsliste genannten Gruppen. Ist er es nicht, scheidet Abs 2 aus.
@@ -37,20 +38,20 @@ Die Verordnung gilt seit 1. Jänner 2015. § 28 Abs 2 in der jetzigen Fassung se
 
 ## Rechtsprechung
 
-Gesucht am 29. Dezember 2026 nach dem Titel „Anti-Doping-Bundesgesetz“ in Vwgh, Lvwg und Vfgh: kein Rechtssatz zu diesem Gesetz im RIS. Eine Suche in der Justiz (Strafsachen) ist nicht gemacht; dort bleibt die Auslegung von „Vorsatz“ und „Grenzmenge“ offen.
+Gesucht am 29. Dezember 2026 nach dem Titel „Anti-Doping-Bundesgesetz“ in Vwgh, Lvwg und Vfgh: kein Rechtssatz zu diesem Gesetz im RIS. In der Justiz ergaben am selben Tag die Suche nach der Norm § 28 Abs 2 ADBG (Strafsachen) und die Suche nach den Suchworten „Anti-Doping-Bundesgesetz“ (Rechtssätze, Strafsachen) keinen Treffer; damit bleibt die Auslegung von „Vorsatz“ und „Grenzmenge“ offen.
 
 ## Befunde
 
 * Bei der Grenzmenge selbst heißt Gleichheit „nicht übersteigend“: Eine Menge von genau 67 000 Mikrogramm Testosteron in Pflasterform ist nicht über der Grenzmenge (Satz `pflaster_gleich_nicht_ueberschritten`).
 * Fehlt der Stoff in der Anlage, bleibt das Ergebnis `nichtGeregelt`. Daraus folgt nichts Negatives: Schweigen des Textes ist kein „nein“ (Satz `unbekannt_nicht_nein`).
-* Abs 2 verlangt den Vorsatz zum Inverkehrbringen oder Anwenden. Ohne ihn ist das Ergebnis `nein` für Abs 2 (Satz `ohne_vorsatz_nein`); andere Tatbestände, etwa Abs 1 oder Abs 3 bis 5, sind nicht geprüft.
+* Abs 2 verlangt den Vorsatz, dass die Substanzen zu Zwecken des Dopings im Zusammenhang mit jeglicher sportlichen Aktivität in Verkehr gesetzt oder angewendet werden. Ohne ihn ist das Ergebnis `nein` für Abs 2 (Satz `ohne_vorsatz_nein`); andere Tatbestände, etwa Abs 1 oder Abs 3 bis 5, sind nicht geprüft.
 
 ## Nicht modelliert
 
-* § 28 Abs 1 (Inverkehrsetzen, Anwenden, Blutdoping, Gendoping), Abs 3 bis 5 (Schwerfälle), Abs 8: nicht Gegenstand dieses Moduls.
+* § 28 Abs 1 (Inverkehrsetzen, Anwenden, Blutdoping, Gendoping), Abs 3 bis 5 (Schwerfälle): nicht Gegenstand dieses Moduls.
 * Die Verordnung 2010 vor 2015 und ihr Verhältnis zur Tat vor 2015: nicht geprüft.
 * Ester-Umrechnung und Zubereitungen außer Pflaster und Depot: Eingabe des Aufrufers, nicht im Modell.
-* Die Anlage nennt in Gruppe 1.1.a nur „andere“ Steroide als Auffang: kein Stoff nach Name, kein Modell.
+* Klassenzeilen der Anlage (etwa SARMs oder IGF-1 Analoga) treffen nur den Klassennamen; ein einzelner Wirkstoff ergibt `nichtGeregelt`, ebenso ein Pflaster mit Prasteron oder Tetracosactid.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -62,7 +63,7 @@ open AustrianLawLean.Grundlagen.Wertung
 open AustrianLawLean.Grundlagen.Wertung.Wertung
 open AustrianLawLean.ADBG.GrenzmengenDaten
 
-/-- Ergebnis des Vergleichs mit der Anlage: die Grenzmenge wird übersteigen, nicht übersteigen, oder die Anlage kennt
+/-- Ergebnis des Vergleichs mit der Anlage: die Menge übersteigt die Grenzmenge, übersteigt sie nicht, oder die Anlage kennt
     den Stoff nicht (bzw. nicht in dieser Einheit). -/
 inductive Ergebnis where
   | ueberschritten
@@ -93,9 +94,9 @@ def fassungBeginn : Datum := { jahr := 2021, monat := 1, tag := 1 }
     `offen`: die Lage hängt an einer offenen Frage. -/
 def besitzStrafbar (stichtag : Datum) (name : String) (form : Form) (einheit : Einheit) (menge : Nat)
     (vorschriftswidrig inVerbotsliste : Bool) (vorsatz strengerAndere verordnungGilt : Wertung) : Wertung :=
-  if vorschriftswidrig = false then nein
+  if Datum.lt stichtag fassungBeginn then offen
+  else if vorschriftswidrig = false then nein
   else if inVerbotsliste = false then nein
-  else if Datum.lt stichtag fassungBeginn then offen
   else if vorsatz = nein then nein
   else if strengerAndere = ja then nein
   else if verordnungGilt ≠ ja then offen
@@ -142,7 +143,8 @@ example : pruefe "Zeranol" .alle .mikrogramm 4501 = .ueberschritten := by
 
 /-- Tat vor 1. Jänner 2021: das ADBG 2007 gilt, dieses Modell gibt `offen`. -/
 example :
-    besitzStrafbar ⟨2020, 12, 31⟩ "Testosteron" .pflaster .mikrogramm 80000 true true ja nein ja = offen := by
+    besitzStrafbar ⟨2020, 12, 31⟩ "Testosteron" .pflaster .mikrogramm 80000 true true ja nein ja = offen ∧
+    besitzStrafbar ⟨2020, 12, 31⟩ "Testosteron" .pflaster .mikrogramm 80000 false false ja nein ja = offen := by
   decide
 
 /-- Ohne Vorsatz scheidet Abs 2 aus (`nein`), auch bei übersteigender Menge. -/
