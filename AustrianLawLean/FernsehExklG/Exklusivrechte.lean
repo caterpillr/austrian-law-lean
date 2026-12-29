@@ -185,7 +185,7 @@ example : reichweiteAusreichend 90 100 = some true :=
   reichweite_monoton 70 90 100 (by decide) (by decide) (by decide)
 
 /-- § 3 Abs 1 Satz 2: Als zeitversetzt gilt eine Sendung, die höchstens 24 Stunden nach dem Beginn des Ereignisses beginnt. `true`
-heißt nur „noch zeitversetzt im Sinn des Gesetzes“, nicht „zulässig“: ob zeitversetzt gesendet werden darf, legt die Verordnung
+heißt nur ‚noch zeitversetzt im Sinn des Gesetzes‘, nicht „zulässig“: ob zeitversetzt gesendet werden darf, legt die Verordnung
 fest. -/
 def istNochZeitversetzt (minutenBisSendung : Nat) : Bool := decide (minutenBisSendung ≤ 24 * 60)
 
