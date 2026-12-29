@@ -686,6 +686,7 @@
 | [`ASVG/AusgleichszulageFeststellung.lean`](AustrianLawLean/ASVG/AusgleichszulageFeststellung.lean) | §§ 296, 298 Abs 2 ASVG, OGH RS0104907, RS0114062 | `asvg_az_hoehe_differenz`, `asvg_az_antrag_ein_monat_rueckwirkend`, `asvg_jahresausgleich_bis_31_maerz` |
 | [`ASVG/Auskunft42.lean`](AustrianLawLean/ASVG/Auskunft42.lean) | §§ 42 bis 43a ASVG, VwGH Ra 2024/08/0059 | `asvg_auskunft42_fristen`, `asvg_schaetzung42` |
 | [`ASVG/Auszahlung104.lean`](AustrianLawLean/ASVG/Auszahlung104.lean) | §§ 102 bis 107a ASVG (Verfall, Aufrechnung, Auszahlung, Sonderzahlungen, Rückforderung), OGH RS0083641, RS0084109, VwGH Ra 2026/08/0086 | `asvg_kostenerstattung_42_monate`, `asvg_rueckforderung_verjaehrt_drei_jahre` |
+| [`ASVG/Bedienstete460.lean`](AustrianLawLean/ASVG/Bedienstete460.lean) | §§ 460 bis 460f ASVG, OGH RS0119176, RS0010692, VfGH G 213/02 | `asvg_b19_sondervertrag_formen`, `asvg_b19_stufen_grenzen`, `asvg_b19_stufen_ohne_kv_grenze`, `asvg_b19_ueber_hbg_niedriger` |
 | [`ASVG/Beitraege31c73.lean`](AustrianLawLean/ASVG/Beitraege31c73.lean) | §§ 31c, 73, 74, 447f ASVG | `asvg_ecard_pension`, `asvg_pension_ohne_abkommen`, `asvg_spitalsbeitrag_vier_wochen` |
 | [`ASVG/BeitraegeFreiwillig76.lean`](AustrianLawLean/ASVG/BeitraegeFreiwillig76.lean) | §§ 73a bis 79 ASVG (Beiträge aus Auslandsrenten und freiwillig Versicherter); §§ 79a bis 84e als Rahmen | `asvg_bglTabellen76`, `asvg_faelligkeit78` |
 | [`ASVG/Beitragsgrundlage.lean`](AustrianLawLean/ASVG/Beitragsgrundlage.lean) | §§ 44, 45, 49, 51, 108, 293 ASVG | `ueber_hoechstgrundlage_gleich`, `zwei_jobs_je_einzeln`, `anteile_nie_mehr_als_ganzes` |
@@ -748,6 +749,7 @@
 | [`ASVG/Leistungsantrag361.lean`](AustrianLawLean/ASVG/Leistungsantrag361.lean) | §§ 358 bis 362 ASVG, OGH RS0122170, RS0116711, RS0131697 | `asvg_sperrfrist_18_monate`, `asvg_antrag_gemeinde` |
 | [`ASVG/Leistungszustaendigkeit126.lean`](AustrianLawLean/ASVG/Leistungszustaendigkeit126.lean) | §§ 126, 127, 128, 130 ASVG (Zuständigkeit, Mehrfachversicherung, Ausland), OGH RS0083745, RS0114689, RS0115368 | `asvg_barleistung_aus_jeder`, `asvg_ausland_abkommen_offen` |
 | [`ASVG/Lohnabzug60.lean`](AustrianLawLean/ASVG/Lohnabzug60.lean) | §§ 60 bis 62 ASVG (Abzug des Dienstnehmeranteils) | `asvg_abzugsrecht60`, `asvg_nachzahlungAbzug60` |
+| [`ASVG/MehrfachGeringfuegig471g.lean`](AustrianLawLean/ASVG/MehrfachGeringfuegig471g.lean) | §§ 471g bis 471m ASVG, VwGH Ro 2025/08/0016 | `asvg_b19_beginn_mehrfach`, `asvg_b19_kg_ruhen_summe`, `asvg_b19_dls_ende` |
 | [`ASVG/Meldungen.lean`](AustrianLawLean/ASVG/Meldungen.lean) | §§ 40 Abs 1, 298 Abs 1 ASVG | `asvg_meldefristen` |
 | [`ASVG/Mitwirkung457.lean`](AustrianLawLean/ASVG/Mitwirkung457.lean) | §§ 457 bis 459i ASVG | `asvg_mw_auslandsbehandlung`, `asvg_mw_ams_verwendung` |
 | [`ASVG/Mutterschaft157.lean`](AustrianLawLean/ASVG/Mutterschaft157.lean) | §§ 157 bis 168 ASVG (Mutterschaft, Sonderwochengeld, Ruhen), OGH RS0111539, RS0109553 | `asvg_302_tage`, `asvg_hebamme_ab_18_wochen`, `asvg_entbindung_zehn_tage` |
@@ -757,6 +759,7 @@
 | [`ASVG/Pensionsanfall86.lean`](AustrianLawLean/ASVG/Pensionsanfall86.lean) | § 86 Abs 3 ASVG (Anfall der Pensionen, Antragsfristen, Aufgabe der Tätigkeit), OGH RS0127739 | `asvg_hinterbliebene_sechs_monate`, `asvg_pension_anfall_monat` |
 | [`ASVG/Pensionsanpassung2027.lean`](AustrianLawLean/ASVG/Pensionsanpassung2027.lean) | § 823 Abs 1, § 108h Abs 1a ASVG | `an_der_grenze`, `hoechstens_204_44`, `haelfte_bei_stichtag2026` |
 | [`ASVG/Pensionsbonus299a.lean`](AustrianLawLean/ASVG/Pensionsbonus299a.lean) | § 299a ASVG, OGH RS0133765 | `asvg_bonus_40_jahre_hoeher`, `asvg_bonus_monate_deckel`, `asvg_bonus_paar` |
+| [`ASVG/Pensionsinstitut479.lean`](AustrianLawLean/ASVG/Pensionsinstitut479.lean) | §§ 479 bis 489 ASVG, OGH RS0129136 | `asvg_b19_leistungsfaehig`, `asvg_b19_halbe_anpassung`, `asvg_b19_haftung` |
 | [`ASVG/Pflichtversicherung.lean`](AustrianLawLean/ASVG/Pflichtversicherung.lean) | §§ 4, 5, 7, 18b, 19a ASVG, VwGH Ra 2024/08/0124 | `grenze_genau`, `mehrere_jobs_zusammen`, `lehrling_nie_geringfuegig`, `geringfuegig_antitoton` |
 | [`ASVG/Rehabilitationsgeld143a.lean`](AustrianLawLean/ASVG/Rehabilitationsgeld143a.lean) | §§ 143a bis 143c ASVG (Anspruch, Höhe, Ruhen, Teilrehabilitationsgeld), OGH RS0130706, RS0131769, RS0133427, EuGH C-135/19 | `asvg_rehageld_jahrgang`, `asvg_mindestbetrag_nur_inland` |
 | [`ASVG/RehabilitationUnfall198.lean`](AustrianLawLean/ASVG/RehabilitationUnfall198.lean) | §§ 198 bis 202 ASVG, OGH RS0113476, RS0113477, RS0131107, RS0106161 | `asvg_ausbildung_erfolg`, `asvg_uebergangsgeld_hoechstens`, `asvg_oeffi_fuehrerschein`, `asvg_hilfsmittel_verschulden` |

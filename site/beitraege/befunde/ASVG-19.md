@@ -1,0 +1,3 @@
+## 2. Ausbildung, Arbeit und Soziales
+- **Zahlt bei zwei kleinen Jobs ein Dienstgeber voll weiter, kann in Österreich das ganze Krankengeld ruhen.** Verglichen wird mit beiden Entgelten zusammen: Liefert der weiterzahlende Job mehr als die Hälfte, ruht alles, genau bei der Hälfte die Hälfte (§ 471l Abs 2 ASVG).
+- **Pensionen nach den Dienstordnungen der österreichischen Sozialversicherung tragen einen gestaffelten Sicherungsbeitrag.** 3,3 %, 4,5 % und 9 % gelten jeweils nur für den Teil der Pension in ihrer Stufe; ohne kollektivvertragliche Pensionsgrenze sind es 3,5 %, 5 % und 10 % mit tieferen Schwellen (§§ 460c und 684 Abs 3 ASVG).
