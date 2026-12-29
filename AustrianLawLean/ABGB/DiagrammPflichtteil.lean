@@ -185,7 +185,7 @@ def Blatt.kasten : Blatt → Kasten
   | .zaehltImmer => ⟨"immer", "Das Geschenk zählt, egal\nwie alt es ist.\nAusnahme: Für die\nbeschenkte Person selbst\nnicht, wenn ihr die\nAnrechnung erlassen\nwurde (Testament oder\nschriftlich). Bei\nGeschenken an\nPflichtteilsberechtigte\nkönnen auch Erben die\nHinzurechnung verlangen.", .ende, "NOR40172997", linkSchenk `pruefeHinzurechnungPflichtteil⟩
   | .nichtDamals => ⟨"nicht-damals", "Dieses Geschenk zählt\nfür Ihren Pflichtteil\nnicht. Andere Geschenke\nkönnen zählen.", .ende, "NOR40172996", linkSchenk `pruefeHinzurechnungPflichtteil⟩
   | .zuAlt => ⟨"zu-alt", "Dieses Geschenk an eine\nnicht\npflichtteilsberechtigte\nPerson zählt nicht, weil\nes mehr als zwei Jahre\nvor dem Tod war.", .ende, "NOR40172996", linkSchenk `pruefeHinzurechnungPflichtteil⟩
-  | .zaehlt => ⟨"zaehlt", "Das Geschenk zählt mit.\nReicht der Nachlass\nnicht, kann man den\nFehlbetrag von der\nbeschenkten Person\nverlangen. Frist siehe\nBild 3.", .ende, "NOR40173003", linkSchenk `pruefeHinzurechnungPflichtteil⟩
+  | .zaehlt => ⟨"zaehlt", "Das Geschenk zählt mit.\nReicht der Nachlass\nnicht, kann man den\nFehlbetrag von der\nbeschenkten Person\nverlangen. Frist: 3 Jahre\nab Ihrer Kenntnis; ob\nauch hier das Jahr nach\ndem Tod dazukommt, ist\noffen. Klagen Sie früh.", .ende, "NOR40173003", linkSchenk `pruefeHinzurechnungPflichtteil⟩
   | .schenkOffen => ⟨"schenk-offen", "Offen: Entscheidend\nsind, wer beschenkt\nwurde, wann das Geschenk\nendgültig überging und\nvorbehaltene Rechte.\nLassen Sie das prüfen;\ndie Frist läuft (Bild\n3).", .ende, "NOR40172996", linkSchenk `VermoegensopferLage⟩
 
 def werDiagramm : Diagramm := zeichnen "Bild 1: Habe ich Anspruch auf den Pflichtteil?" Blatt.kasten werBaum
