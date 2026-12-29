@@ -65,7 +65,7 @@ geschädigt ist.
 ausschließlich zwei Inhaber von Anlagen beteiligt, ohne Stromabnehmer und Stromabgeber zu sein, und entsteht der Schaden
 weil ein Gebrechen an einer Leitung Strom in eine andere Leitung einleitet, im Gebäude eines von ihnen, sind Z 1 und Z 2 nicht anwendbar.
 
-**Modell:** `ausschlussWertung` hat dafür die Eingabe `zwischenAnlagen`; bei ihr schließen Z 1 und Z 2 nicht aus
+**Modell:** `ausschlussWertung` hat dafür eine eigene Eingabe für diesen Sachverhalt; bei ihr schließen Z 1 und Z 2 nicht aus
 (`zwischen_anlagen_kein_ausschluss`). Der Rechtssatz erging zu einer früheren Fassung des § 1a; Z 1 und Z 2 kannte auch
 sie, das Modell folgt ihm.
 
