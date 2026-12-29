@@ -24,7 +24,7 @@ Dokumente: § 2a `LNO40021117`, § 13 `LNO40021116`. Frühere Fassungen: § 12 `
 
 **§ 2a Abs 3 NÖ WLAG:** „Sind nach Erteilung einer Genehmigung gemäß Abs. 2 die Voraussetzungen des Abs. 1 Z 1, 2 oder 3 nicht mehr gegeben, ist die Genehmigung mit Bescheid zu entziehen […]“ (Z 4 steht nicht in dieser Aufzählung).
 
-**§ 13 Abs 4 NÖ WLAG:** „Bestehen zum Zeitpunkt des Inkrafttretens dieses Gesetzes WC-Spülungen, die über eine eigene Wasserversorgungsanlage […] betrieben werden, gelten diese als genehmigt im Sinne des § 2a Abs. 2, wenn dies binnen 2 Jahren ab Inkrafttreten dieses Gesetzes der Behörde (§ 10) gemeldet wird.“
+**§ 13 Abs 4 NÖ WLAG:** „Bestehen zum Zeitpunkt des Inkrafttretens dieses Gesetzes WC-Spülungen, die über eine eigene Wasserversorgungsanlage und entsprechend § 2a Abs. 1 Z 1 bis 3 betrieben werden, gelten diese als genehmigt im Sinne des § 2a Abs. 2, wenn dies binnen 2 Jahren ab Inkrafttreten dieses Gesetzes der Behörde (§ 10) gemeldet wird.“
 
 ## Lesarten
 
@@ -39,6 +39,10 @@ Dokumente: § 2a `LNO40021117`, § 13 `LNO40021116`. Frühere Fassungen: § 12 `
   Ergebnis `none`; in allen anderen Jahren gilt die Spülung nicht als genehmigt.
 * § 13 Abs 4 verlangt außerdem, dass die Spülung beim Inkrafttreten bestand und „entsprechend § 2a Abs. 1 Z 1 bis 3“ betrieben
   wurde; beides sind Eingaben.
+
+* Eingabe ist nur das Meldejahr. Eine Meldung nach dem 7. Dezember 2018 (Rest des Jahres) wäre nach beiden Lesarten
+  verspätet, und im Verbandsgebiet (§ 13 Abs 2) wären 1968 bis 1971 nach beiden Lesarten ausgeschlossen; das Modell antwortet
+  dort vorsichtig `none`. ‚Bestand beim Inkrafttreten‘ meint je Lesart 1969 oder 2016 und ist eine Eingabe.
 
 ## Rechtsprechung
 

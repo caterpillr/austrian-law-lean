@@ -64,8 +64,8 @@ Abgefragt am 29. Dezember 2026: `ris.py judikatur "MMHmG §18"` bei Vwgh, je als
 * @nicht-modelliert 20002351/p17/abs2: Ausbildungsverhältnis oder Dienstverhältnis und Teilzeit: keine Rechtsfolge, die das Modell
   verändert.
 * @nicht-modelliert 20002351/p17/abs3/satz3: Anrechnung absolvierter Inhalte nach §§ 21 und 22 durch die Ausbildungsleitung.
-* @nicht-modelliert 20002351/p18/abs1/z2: die gesundheitliche Eignung ist eine Eingabe, die das Modell nicht prüft.
-* @nicht-modelliert 20002351/p18/abs1/z3: Vertrauenswürdigkeit nach § 8 Abs 5: siehe `MMHmG.Berechtigung`.
+* @nicht-modelliert 20002351/p18/abs1/z2: die gesundheitliche Eignung nur als Eingabe; ob sie vorliegt, prüft das Modell nicht.
+* @nicht-modelliert 20002351/p18/abs1/z3: Vertrauenswürdigkeit nur als Eingabe; die Merkmale des § 8 Abs 5 stehen in `MMHmG.Berechtigung`.
 * @nicht-modelliert 20002351/p18/abs3: die Entscheidung über die Aufnahme durch den Träger.
 * @nicht-modelliert 20002351/p18/abs4: Auswahlkriterien der Bewerber (Ermessen, Wertung ohne Zahl).
 * @nicht-modelliert 20002351/p18/abs5: Blindheit schließt die Aufnahme nicht aus; das Modell führt Blindheit nicht als Merkmal.
@@ -143,7 +143,9 @@ structure Bewerbung where
   /-- § 18 Abs 2: Maß an Allgemeinbildung und Reife nachgewiesen. -/
   reifeNachgewiesen : Wertung
 
-/-- § 18 Abs 1 Z 4 mit Abs 2: mit Schulstufe `ja`; sonst höchstens `offen`, weil Abs 2 nur ein Kann ist. -/
+/-- @key 20002351/p18/abs1/z4
+
+§ 18 Abs 1 Z 4 mit Abs 2: mit Schulstufe `ja`; sonst höchstens `offen`, weil Abs 2 nur ein Kann ist. -/
 def schulbildungW (b : Bewerbung) : Wertung :=
   if b.neunteSchulstufe then ja else und b.reifeNachgewiesen offen
 

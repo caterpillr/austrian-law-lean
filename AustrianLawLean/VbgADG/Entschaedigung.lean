@@ -17,8 +17,13 @@ Das Gesetz ist nach § 19 Abs 1 mit dem auf die Kundmachung folgenden Monatserst
 geändert; in § 9 Abs 3 und 4 kommen Gründe wie Karenz, Nebenbeschäftigung und Fortbildung hinzu. Die Fassung vom
 22. 2. 2017 bis 12. 7. 2023 (LVB40027556 und LVB40027558, RIS-Abfrage mit Stichtag 12. 7. 2023) hat dieselben Beträge,
 Fristen und dieselbe Beweislast wie die heutige. Das Modell gilt deshalb für Vorgänge ab 22. 2. 2017 (`geltungsbeginn`).
-Für frühere Vorgänge ist die Fassung von 2014 bis 2017 (LVB40001196, LVB40001197) nicht verglichen; das Ergebnis ist dort
+Für frühere Vorgänge sind die Fassungen von 2014 bis 2017 nicht verglichen; das Ergebnis ist dort
 `none`.
+
+## Anwendungsbereich des § 9
+
+§ 9 gilt nur für Dienstnehmerinnen und Dienstnehmer nach Landes- oder Gemeindedienstrecht und Bewerbungen darum (§ 2 Abs 8),
+nicht für private Arbeitsverhältnisse.
 
 ## Befunde
 
@@ -43,6 +48,7 @@ Für frühere Vorgänge ist die Fassung von 2014 bis 2017 (LVB40001196, LVB40001
 
 ## Nicht modelliert
 
+* Die Diskriminierungsverbote selbst, die Rechtfertigungsgründe, das Benachteiligungsverbot und die Rechtsfolgen der Beendigung: modelliert sind nur Entschädigung, Bewerbungsersatz, Fristdauern und Beweislast.
 * Die Hemmung nach § 7 Abs 7 Satz 2 (Prüfung durch die Antidiskriminierungsstelle nach § 14) und das Fristende,
   wenn es auf einen Samstag, Sonntag oder Feiertag fällt (§ 33 AVG oder § 903 ABGB). Hier wird nur die Dauer genannt.
 * Die Ansprüche des § 9 Abs 2 (beruflicher Aufstieg: Entgeltdifferenz für mindestens drei Monate, höchstens 500 Euro), des
@@ -58,15 +64,16 @@ Für frühere Vorgänge ist die Fassung von 2014 bis 2017 (LVB40001196, LVB40001
   nur die Frist ist erfasst.
 * Die Verwaltungsstrafen nach § 18 (Stellenausschreibung entgegen § 5, Verstoß gegen das Verbot des § 8 Abs 2): keine
   Rechtsfolge für die Betroffenen in diesem Modul.
-* Die Gemeindezuständigkeit nach § 17 (eigener Wirkungsbereich) und die Dienstnehmer des Landes (§ 15, bundesrecht-
-  liche Regeln): nicht in diesem Modul.
+* Die Gemeindezuständigkeit nach § 17 (eigener Wirkungsbereich) und die Dienstverhältnisse der Landeslehrer und der land-
+  und forstwirtschaftlichen Dienstnehmer (§ 15: bundesrechtliche Vorschriften).
 
 ## Keine Judikatur
 
-Die Suche nach Entscheidungen zu § 7 und § 9 Vbg. ADG ist noch nicht gemacht.
+Abfrage am 29. 12. 2026 beim RIS nach der Norm ‚Antidiskriminierungsgesetz Vorarlberg‘ (Rechtssätze bei VwGH, Justiz und
+Landesverwaltungsgerichten, Entscheidungstexte bei VwGH und Landesverwaltungsgerichten): keine Treffer.
 -/
 
--- Modultabelle: § 7 Abs 2, 3, 5 und 7, § 9 Abs 1, 2 und 4 Vbg. ADG | `mindestEntschaedigung_belaestigung`, `bewerbungsersatz_beide_offen`, `gegenbeweis_nur_bei_glaubhaft`
+-- Modultabelle: § 7 Abs 2, 3, 5 und 7, § 9 Abs 1, 2 und 4 Vbg. ADG | `mindestEntschaedigung`, `bewerbungsersatz`, `beweisfolge`
 
 namespace AustrianLawLean.VbgADG
 
@@ -139,8 +146,8 @@ example : mindestEntschaedigung .belaestigung .nein = .nichtFaellig := rfl
 example : mindestEntschaedigung .diskriminierung .ja = .keiner := rfl
 
 /-- Ergebnis des Ersatzes für eine verweigerte Bewerbung nach § 9 Abs 1. `mindestens n`: lit a, mindestens zwei
-Monatsentgelte; `hoechstens n`: lit b, höchstens 500 Euro; `nachAllgemeinem`: weder lit a noch lit b, dann gilt nur der
-allgemeine Ersatz des Vermögensschadens nach § 7 Abs 1 (keine Pauschale); `offen`: der Wortlaut entscheidet es nicht. -/
+Monatsentgelte; `hoechstens n`: lit b, höchstens 500 Euro; `nachAllgemeinem`: weder lit a noch lit b, dann gilt der
+allgemeine Ersatz nach § 7 Abs 1 (Vermögensschaden und Entschädigung für die persönliche Beeinträchtigung) (keine Pauschale); `offen`: der Wortlaut entscheidet es nicht. -/
 inductive Bewerbungsersatz where
   | mindestens (n : Nat)
   | hoechstens (n : Nat)
@@ -168,7 +175,7 @@ example : bewerbungsersatz .nein .ja 300000 = .hoechstens 50000 := rfl
 example : bewerbungsersatz .nein .nein 300000 = .nachAllgemeinem := rfl
 example : bewerbungsersatz .ja .ja 300000 = .offen := rfl
 
-/-- Grenzfall: ohne Nachweis des Dienstgebers gilt lit a, und der Mindestbetrag ist das Doppelte des Monatsentgelts. -/
+/-- Ausgewiesen (folgt aus der Definition). Grenzfall: ohne Nachweis des Dienstgebers gilt lit a, und der Mindestbetrag ist das Doppelte des Monatsentgelts. -/
 theorem bewerbung_nachweis_nein_mindestens (m : Nat) :
     bewerbungsersatz .ja .nein m = .mindestens (2 * m) := rfl
 
@@ -188,8 +195,8 @@ def beweisfolge : Wertung → Beweisfolge
   | .nein => .keineVerlagerung
   | .offen => .offen
 
-/-- Die Beweislast verlagert sich nur nach einer Glaubhaftmachung. -/
-theorem gegenbeweis_nur_bei_glaubhaft (w : Wertung)
+/-- Ausgewiesen (folgt aus der Definition): die Beweislast verlagert sich nur nach einer Glaubhaftmachung. -/
+theorem gegenbeweis_nur_bei_glaubhaft_vbg (w : Wertung)
     (h : beweisfolge w = .gegenseiteMussBeweisen) : w = .ja := by
   cases w with
   | ja => rfl

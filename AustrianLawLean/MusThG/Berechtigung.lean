@@ -51,16 +51,18 @@ Abgefragt am 29. Dezember 2026: `ris.py judikatur "MusThG §12"` bei Vwgh, je al
   Fortbildung im Rahmen anerkannter Ausbildungseinrichtungen) brauchen keine Eintragung; ihre Bedingungen sind nicht modelliert
   (Eingabe `voruebergehend`, Ergebnis `offen`).
 * **Fortbildung nach § 36 Abs 5:** Wer nach § 36 Abs 1 Z 7 eingetragen ist und die besondere Fortbildung ungerechtfertigt
-  nicht erfüllt, verliert eine Voraussetzung (Eingabe `fortbildungVersaeumt`, nur mit `eingetragenNach36` wirksam).
+  nicht erfüllt, verliert eine Voraussetzung (Eingabe `fortbildungVersaeumt`, nur mit `eingetragenNach36` und `nachZ7` wirksam).
+* **Entziehung (§ 17):** Fällt nach der Eintragung eine Voraussetzung weg, ist die Berechtigung bescheidmäßig zu entziehen
+  (Abs 1, 4 und 8). Das Modell sagt schon vor dem Bescheid `nein` (*Lesart*: § 12 ist dann nicht erfüllt).
 
 ## Befunde
 
-* **Ohne Eintragung kein „ja“ (`fehlend_schlaegt_offen_mt`).**
+* **Ohne Eintragung kein „ja“ (`ohne_eintragung_nein_mt`).**
 * **Ruhen schlägt ab 1. 1. 2025 alles (`ruhen_schliesst_aus`).**
 
 ## Nicht modelliert
 
-* @nicht-modelliert 20005868/p12/abs2/z2/lita: gesundheitliche (somatische und psychische) Eignung ist eine Eingabe, keine Prüfung.
+* @nicht-modelliert 20005868/p12/abs2/z2/lita: gesundheitliche (somatische und psychische) Eignung nur als Eingabe, keine Prüfung.
 * @nicht-modelliert 20005868/p12/abs3/z2/litb: die Fälle der nostrifizierten Studienabschlüsse und der Gleichwertigkeit einer
   postsekundären Ausbildung (nur als Eingabe gleichgehalten).
 * @nicht-modelliert 20005868/p14: EWR-Anerkennung, Anpassungslehrgang und Eignungsprüfung (Verfahren, nicht Voraussetzung im Modell).
@@ -79,7 +81,7 @@ Abgefragt am 29. Dezember 2026: `ris.py judikatur "MusThG §12"` bei Vwgh, je al
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: §§ 12, 16a und 36 Abs 3 Musiktherapiegesetz | `fehlend_schlaegt_offen_mt`, `ruhen_schliesst_aus`
+-- Modultabelle: §§ 12, 16a und 36 Abs 3 Musiktherapiegesetz | `ohne_eintragung_nein_mt`, `ruhen_schliesst_aus`
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung
 open AustrianLawLean.Grundlagen
@@ -104,6 +106,8 @@ structure Person where
   eingetragenNach36 : Bool
   /-- § 12 Abs 1: Eintragung in die Musiktherapeutenliste. -/
   eingetragen : Bool
+  /-- Die Eintragung nach § 36 erfolgte nach Abs 1 Z 7 (nur dafür gilt die Fortbildungspflicht des Abs 5). -/
+  nachZ7 : Bool
   /-- § 36 Abs 5: besondere Fortbildung ungerechtfertigt nicht erfüllt (nur nach § 36 Abs 1 Z 7 Eingetragene). -/
   fortbildungVersaeumt : Bool
 
@@ -115,6 +119,12 @@ def spracheW (p : Person) : Wertung :=
   if p.sprachkenntnisse then ja else if p.eingetragenNach36 then offen else nein
 
 /-- @key 20005868/p12/abs1
+@key 20005868/p12/abs2/z1
+@key 20005868/p12/abs2/z2/litb
+@key 20005868/p12/abs2/z3
+@key 20005868/p12/abs3/z1
+@key 20005868/p12/abs3/z2/lita
+@key 20005868/p12/abs3/z2/litc
 
 § 12 Abs 1 bis 3. -/
 def voraussetzungenW (p : Person) : Wertung :=
@@ -122,7 +132,7 @@ def voraussetzungenW (p : Person) : Wertung :=
     (und (ofBool p.gesundheitlichGeeignet)
       (und (spracheW p)
         (und p.vertrauenswuerdig
-          (ofBool (besondere p && p.eingetragen && !(p.eingetragenNach36 && p.fortbildungVersaeumt))))))
+          (ofBool (besondere p && p.eingetragen && !(p.eingetragenNach36 && p.nachZ7 && p.fortbildungVersaeumt))))))
 
 /-- Inkrafttreten der gelesenen Vorfassung des § 12 (`NOR40205095`, 1. 7. 2018; die heutige seit 1. 1. 2025). -/
 def fassungAb : Datum := ⟨2018, 7, 1⟩
@@ -142,7 +152,7 @@ def ausuebungW (stichtag : Datum) (ruht voruebergehend : Bool) (p : Person) : We
 def musterErfuellt : Person :=
   { handlungsfaehig := true, gesundheitlichGeeignet := true, sprachkenntnisse := true, vertrauenswuerdig := ja,
     ausbildungAbgeschlossen := true, gleichgehalten := false, eingetragenNach36 := false, eingetragen := true,
-    fortbildungVersaeumt := false }
+    nachZ7 := false, fortbildungVersaeumt := false }
 
 example : voraussetzungenW musterErfuellt = ja := by decide
 example : voraussetzungenW { musterErfuellt with vertrauenswuerdig := offen } = offen := by decide
@@ -151,7 +161,8 @@ example : voraussetzungenW { musterErfuellt with ausbildungAbgeschlossen := fals
     voraussetzungenW { musterErfuellt with ausbildungAbgeschlossen := false, eingetragenNach36 := true } = ja ∧
     voraussetzungenW { musterErfuellt with sprachkenntnisse := false } = nein ∧
     voraussetzungenW { musterErfuellt with sprachkenntnisse := false, eingetragenNach36 := true } = offen := by decide
-example : voraussetzungenW { musterErfuellt with eingetragenNach36 := true, fortbildungVersaeumt := true } = nein ∧
+example : voraussetzungenW { musterErfuellt with eingetragenNach36 := true, nachZ7 := true, fortbildungVersaeumt := true } = nein ∧
+    voraussetzungenW { musterErfuellt with eingetragenNach36 := true, fortbildungVersaeumt := true } = ja ∧
     voraussetzungenW { musterErfuellt with fortbildungVersaeumt := true } = ja := by decide
 example : ausuebungW ⟨2018, 6, 30⟩ false false musterErfuellt = offen ∧
     ausuebungW ⟨2018, 7, 1⟩ false false musterErfuellt = ja ∧
@@ -159,16 +170,16 @@ example : ausuebungW ⟨2018, 6, 30⟩ false false musterErfuellt = offen ∧
     ausuebungW ⟨2025, 1, 1⟩ true false musterErfuellt = nein ∧
     ausuebungW ⟨2026, 12, 29⟩ false true { musterErfuellt with eingetragen := false } = offen := by decide
 
-/-- Ohne Eintragung ist § 12 nicht erfüllt, bei jeder Vertrauenswürdigkeit. -/
-theorem fehlend_schlaegt_offen_mt (p : Person) (h : p.eingetragen = false) : voraussetzungenW p = nein := by
+/-- Ausgewiesen (folgt aus der Definition). Ohne Eintragung ist § 12 nicht erfüllt, bei jeder Vertrauenswürdigkeit. -/
+theorem ohne_eintragung_nein_mt (p : Person) (h : p.eingetragen = false) : voraussetzungenW p = nein := by
   cases hf : p.handlungsfaehig <;> cases hg : p.gesundheitlichGeeignet <;>
     cases hs : spracheW p <;> cases hv : p.vertrauenswuerdig <;>
     simp [voraussetzungenW, und, ofBool, h, hf, hg, hs, hv]
 
 example : voraussetzungenW { musterErfuellt with vertrauenswuerdig := offen, eingetragen := false } = nein :=
-  fehlend_schlaegt_offen_mt _ rfl
+  ohne_eintragung_nein_mt _ rfl
 
-/-- Ruhende Berechtigung: nie ausüben, gleich welche Voraussetzungen vorliegen. -/
+/-- Ausgewiesen (folgt aus der Definition). Ruhende Berechtigung ab 1. 1. 2025: nie ausüben, gleich welche Voraussetzungen vorliegen. -/
 theorem ruhen_schliesst_aus (d : Datum) (l : Bool) (p : Person) (h : Datum.le fassungAb d = true)
     (h2 : Datum.le ruhenAb d = true) : ausuebungW d true l p = nein := by
   simp [ausuebungW, h, h2]

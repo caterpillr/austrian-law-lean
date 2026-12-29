@@ -39,7 +39,8 @@ ist nicht modelliert.
   gemachten Tatsachen widerlegt werden (§ 24 Abs 3, § 70 Abs 2). Für Ansprüche nach § 13 Abs 1 (Entgelt) gilt seit 12. 11. 2026
   § 24 Abs 2: Die Person muss die Verletzung der Pflichten des Landes glaubhaft machen. Dann muss das Land beweisen, dass keine
   Diskriminierung vorliegt (Satz 1), es sei denn, es weist nach, dass es den Pflichten offensichtlich unbeabsichtigt und nur in
-  geringfügigem Ausmaß nicht nachgekommen ist; dann gilt der Anspruch als glaubhaft im Sinne des Abs 1 (Satz 2). Der Nachweis
+  geringfügigem Ausmaß nicht nachgekommen ist; dann ist der Anspruch im Sinn des Abs 1 glaubhaft zu machen (Satz 2): die Person
+  muss ihn also erst glaubhaft machen. Der Nachweis
   dieser Ausnahme ist daher eine Eingabe (`ausnahmeNachgewiesen`).
 * **Fristen mit verschiedenem Beginn.** Die Fristen nach § 23 laufen ab Kenntnis (Ablauf des Tages), ab Zugang oder ab dem
   Zeitpunkt der Beendigung, je nach Absatz. Die Verjährungsfristen von drei Jahren (§ 23 Abs 2, § 69 Abs 1 und 2) gelten nur für
@@ -48,6 +49,7 @@ ist nicht modelliert.
 
 ## Nicht modelliert
 
+* Die Diskriminierungsverbote selbst, die Rechtfertigungsgründe, das Benachteiligungsverbot und die Rechtsfolgen der Beendigung: modelliert sind nur Entschädigung, Bewerbungsersatz, Fristdauern und Beweislast.
 * Die Hemmung nach § 23 Abs 11 (Antrag auf Schlichtungsverfahren oder auf Prüfung bei der Gleichbehandlungskommission hemmt die
   Fristen der Abs 1 bis 9). Die Fristen hier gelten ohne Hemmung.
 * Der Zusatzbeweis bei Belästigung: Der Rechtsträger muss beweisen, dass eine Abhilfe nicht schuldhaft unterlassen wurde
@@ -72,7 +74,7 @@ Landesverwaltungsgericht): keine Treffer.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 12 Abs 2, § 20 Abs 1, § 23, § 24, § 67 bis § 70 Tir. GlBG | `mindestEntschaedigung_belaestigung`, `ersatzBewerbung_beide_gehaltsstufe2`, `gegenbeweis_nur_bei_glaubhaft`
+-- Modultabelle: § 12 Abs 2, § 20 Abs 1, § 23, § 24, § 67 bis § 70 Tir. GlBG | `mindestEntschaedigung`, `ersatzBewerbung`, `beweisfolgePflicht`
 
 namespace AustrianLawLean.TirGlBG
 
@@ -122,7 +124,7 @@ def fristFuer : Anspruch → Option Frist
   | .hoheitsverwaltung => none
 
 /-- Ausgewiesen (Entfaltung der Tabelle): Bewerbung sechs Monate, Anfechtung einer Kündigung 14 Tage. -/
-example : fristFuer .bewerbung = some (.monate 6) := rfl
+example : fristFuer .bewerbung = some (.monate 6) ∧ fristFuer .anfechtungKuendigung = some (.tage 14) := ⟨rfl, rfl⟩
 
 /-- Nicht-Leerheit: die Anfechtung (Tage) und die Verjährung (Jahre) sind verschieden. -/
 example : fristFuer .anfechtungKuendigung ≠ fristFuer .belaestigungDienst := by decide
@@ -203,11 +205,13 @@ inductive Beweisart where
 /-- Ergebnis der Beweislast. `glaubhaftUndGegenbeweis`: die Gegenseite muss beweisen, dass es wahrscheinlicher ist, dass
 keine Diskriminierung vorliegt. `tatsachenWiderlegen`: die Gegenseite muss beweisen, dass die glaubhaft gemachten Tatsachen
 nicht zutreffen. `rechtstraegerMussBeweisen`: das Land muss beweisen, dass keine Diskriminierung vorliegt (§ 24 Abs 2 Satz 1).
+`mussGlaubhaftMachen`: es gilt Abs 1, die Person muss den Anspruch erst glaubhaft machen (§ 24 Abs 2 Satz 2).
 `keineVerlagerung`: ohne Glaubhaftmachung keine Verlagerung (Lesart). `offen`: der Wortlaut entscheidet es nicht. -/
 inductive Beweisfolge where
   | glaubhaftUndGegenbeweis
   | tatsachenWiderlegen
   | rechtstraegerMussBeweisen
+  | mussGlaubhaftMachen
   | keineVerlagerung
   | offen
   deriving DecidableEq, Repr
@@ -225,16 +229,18 @@ def beweisfolge : Beweisart → Wertung → Beweisfolge
   | .belaestigung, .nein => .keineVerlagerung
   | .belaestigung, .offen => .offen
 
-/-- § 24 Abs 2 (Ansprüche nach § 13 Abs 1): `glaubhaft` (Eingabe): die Pflichtverletzung des Landes ist glaubhaft gemacht.
-`ausnahmeNachgewiesen` (Eingabe): das Land hat nachgewiesen, dass es den Pflichten offensichtlich unbeabsichtigt und nur in
-geringfügigem Ausmaß nicht nachgekommen ist. Ohne Glaubhaftmachung der Pflichtverletzung greift § 24 Abs 2 nicht: `offen`
-(welcher Weg dann gilt, sagt der Wortlaut nicht ausdrücklich). -/
+/-- § 24 Abs 2 (Ansprüche nach § 13 Abs 1): `glaubhaft` (Eingabe): die Person kann die Pflichtverletzung des Landes
+glaubhaft machen. `ausnahmeNachgewiesen` (Eingabe): das Land hat nachgewiesen, dass es den Pflichten offensichtlich
+unbeabsichtigt und nur in geringfügigem Ausmaß nicht nachgekommen ist. Ohne die Voraussetzung oder mit der Ausnahme gilt
+Abs 1: die Person muss den Anspruch glaubhaft machen (`mussGlaubhaftMachen`). -/
 def beweisfolgePflicht (glaubhaft ausnahmeNachgewiesen : Wertung) : Beweisfolge :=
   match glaubhaft, ausnahmeNachgewiesen with
-  | .ja, .ja => .glaubhaftUndGegenbeweis
+  | .nein, _ => .mussGlaubhaftMachen
+  | .ja, .ja => .mussGlaubhaftMachen
   | .ja, .nein => .rechtstraegerMussBeweisen
   | .ja, .offen => .offen
-  | _, _ => .offen
+  | .offen, .ja => .mussGlaubhaftMachen
+  | .offen, _ => .offen
 
 /-- Die Regel des § 24 Abs 2 gilt nur für Vorgänge ab dem 12. 11. 2026 (Kopf, Geltungsbeginn). -/
 def pflichtverletzungBeginn : Grundlagen.Datum := ⟨2026, 11, 12⟩
@@ -254,7 +260,8 @@ def fristAm (stichtag : Grundlagen.Datum) (a : Anspruch) : Option (Option Frist)
 def mindestAm (stichtag : Grundlagen.Datum) (a : Anspruch) (w : Wertung) : Option Mindestbetrag :=
   amStichtag stichtag (mindestEntschaedigung a w)
 
-/-- Beweisfolge am `stichtag` (§ 24 Abs 2 erst ab 12. 11. 2026). -/
+/-- Beweisfolge am `stichtag` (§ 24 Abs 2 erst ab 12. 11. 2026). Lesart: maßgeblich ist der Tag des Vorgangs, nicht der des
+Verfahrens; eine Übergangsregel dazu hat das Gesetz nicht. -/
 def beweisfolgePflichtAm (stichtag : Grundlagen.Datum) (glaubhaft ausnahmeNachgewiesen : Wertung) : Option Beweisfolge :=
   if Grundlagen.Datum.le pflichtverletzungBeginn stichtag then some (beweisfolgePflicht glaubhaft ausnahmeNachgewiesen)
   else none
@@ -262,12 +269,12 @@ def beweisfolgePflichtAm (stichtag : Grundlagen.Datum) (glaubhaft ausnahmeNachge
 /-- Grenzfall: § 24 Abs 2 gilt ab dem 12. 11. 2026, am Vortag noch nicht; der Vortag des Geltungsbeginns ist nicht geprüft. -/
 example : beweisfolgePflichtAm ⟨2026, 11, 11⟩ .ja .nein = none := by decide
 example : beweisfolgePflichtAm ⟨2026, 11, 12⟩ .ja .nein = some .rechtstraegerMussBeweisen := by decide
-example : beweisfolgePflichtAm ⟨2026, 11, 12⟩ .ja .ja = some .glaubhaftUndGegenbeweis := by decide
+example : beweisfolgePflichtAm ⟨2026, 11, 12⟩ .ja .ja = some .mussGlaubhaftMachen := by decide
 example : amStichtag ⟨2026, 5, 31⟩ (beweisfolge .dienst .ja) = none := by decide
 example : fristAm ⟨2026, 6, 1⟩ .bewerbung = some (some (.monate 6)) := by decide
 
-/-- Der volle Gegenbeweis der Diskriminierung gibt es nur, wenn die Glaubhaftmachung gelungen ist. -/
-theorem gegenbeweis_nur_bei_glaubhaft (w : Wertung)
+/-- Ausgewiesen (folgt aus der Definition): den Gegenbeweis der Diskriminierung gibt es nur nach gelungener Glaubhaftmachung. -/
+theorem gegenbeweis_nur_bei_glaubhaft_tirol (w : Wertung)
     (h : beweisfolge .dienst w = .glaubhaftUndGegenbeweis) : w = .ja := by
   cases w with
   | ja => rfl

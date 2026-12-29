@@ -72,7 +72,7 @@ Masseur‘ in den Entscheidungstexten bei Vwgh (3 Treffer) und Lvwg (1 Treffer):
 * @nicht-modelliert 20002351/p15: Entziehung der Berufsberechtigung (Verfahren, Behörde).
 * @nicht-modelliert 20002351/p16: Einschränkung der Berufsberechtigung bei Erblindung.
 * Berufsbild, Berufspflichten und Fortbildung (§§ 2 bis 7), Heilmasseur (§§ 29 ff.), Spezialqualifikationen, Strafen (§ 78).
-* **Verweis im Gesetz:** § 19 Abs 1 Z 2 verweist auf „§ 8 Abs. 3“, der 2006 aufgehoben wurde; § 19 ist nicht modelliert.
+* **Verweis im Gesetz:** § 19 Abs 1 Z 2 verweist auf „§ 8 Abs. 3“, der 2006 aufgehoben wurde, ebenso § 51 Abs 1 Z 2; beide sind nicht modelliert.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -125,10 +125,11 @@ inductive Weg where
   /-- § 8 Abs 2: Angehörige des physiotherapeutischen Dienstes und Heilmasseure. -/
   | physiotherapieOderHeilmasseur
   /-- § 80 Abs 1 (Heilbademeister und Heilmasseur nach dem MTF-SHD-G) und § 85 Abs 1 (diplomierte medizinisch-technische
-  Fachkraft), jeweils mit Berechtigung beim Inkrafttreten des Gesetzes. -/
+  Fachkraft), jeweils mit Berechtigung beim Inkrafttreten des Gesetzes (durch die Wahl des Weges vorausgesetzt, keine Eingabe). -/
   | uebergang
   /-- § 39 Abs 1 und 4 MABG: medizinisch-technischer Fachdienst; die Eingabe sagt, ob die erforderlichen Kenntnisse und
-  Fertigkeiten vorliegen. -/
+  Fertigkeiten vorliegen. **Vorausgesetzt** durch die Wahl des Weges (keine Eingabe): Berechtigung beim Inkrafttreten des MABG,
+  oder Ausbildung bis 31. 12. 2012 begonnen **und erfolgreich absolviert** (§ 39 Abs 4 MABG). -/
   | fachdienstNach39 (kenntnisse : Wertung)
   deriving DecidableEq, Repr
 
@@ -179,7 +180,7 @@ example : berechtigtW ⟨2026, 12, 29⟩ (.fachdienstNach39 ja) musterErfuellt =
     berechtigtW ⟨2026, 12, 29⟩ (.fachdienstNach39 nein) musterErfuellt = nein ∧
     berechtigtW ⟨2026, 12, 29⟩ (.fachdienstNach39 offen) musterErfuellt = offen := by decide
 
-/-- Eine Verurteilung ohne Befürchtung und ohne andere Gründe macht nicht vertrauensunwürdig. -/
+/-- Ausgewiesen (folgt aus der Definition). Eine Verurteilung ohne Befürchtung und ohne andere Gründe macht nicht vertrauensunwürdig. -/
 theorem verurteilung_allein_genuegt_nicht (p : Person) (h1 : p.wiederholungBefuerchtet = nein)
     (h2 : p.sonstUnvertrauenswuerdig = nein) : vertrauenswuerdigW p = ja := by
   cases hv : p.verurteiltNichtGetilgt <;>
@@ -188,7 +189,7 @@ theorem verurteilung_allein_genuegt_nicht (p : Person) (h1 : p.wiederholungBefue
 example : vertrauenswuerdigW { musterErfuellt with verurteiltNichtGetilgt := true } = ja :=
   verurteilung_allein_genuegt_nicht _ rfl rfl
 
-/-- Ohne Verurteilung entscheidet allein die Lesart über andere Gründe, gleich wie die Prognose ausfällt. -/
+/-- Ausgewiesen (folgt aus der Definition). Ohne Verurteilung entscheidet allein die Lesart über andere Gründe, gleich wie die Prognose ausfällt. -/
 theorem befuerchtung_ohne_verurteilung_unerheblich (p : Person) (h : p.verurteiltNichtGetilgt = false) :
     vertrauenswuerdigW p = nicht p.sonstUnvertrauenswuerdig := by
   cases hw : p.wiederholungBefuerchtet <;> cases hs : p.sonstUnvertrauenswuerdig <;>
@@ -197,7 +198,7 @@ theorem befuerchtung_ohne_verurteilung_unerheblich (p : Person) (h : p.verurteil
 example : vertrauenswuerdigW { musterErfuellt with wiederholungBefuerchtet := ja } = ja :=
   befuerchtung_ohne_verurteilung_unerheblich _ rfl
 
-/-- Fehlt eines der vier Tatsachenmerkmale, ist das Ergebnis „nein“, auch bei offenen Wertungen. -/
+/-- Ausgewiesen (folgt aus der Definition). Fehlt eines der vier Tatsachenmerkmale, ist das Ergebnis „nein“, auch bei offenen Wertungen. -/
 theorem fehlend_schlaegt_offen (p : Person) (h : p.handlungsfaehig = false ∨ p.gesundheitlichGeeignet = false ∨
     p.sprachkenntnisse = false ∨ p.qualifikationsnachweis = false) : voraussetzungenW p = nein := by
   cases hf : p.handlungsfaehig <;> cases hg : p.gesundheitlichGeeignet <;>

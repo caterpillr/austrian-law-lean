@@ -20,9 +20,10 @@ open AustrianLawLean.BgldKHG.Entschaedigung in
 /-- **Frage:** Im Burgenland stelle ich bei einem Hochwasser mein Auto dem Einsatzleiter zur Verfügung, ohne mein eigenes Haus zu schützen.
     Bekomme ich dafür eine Entschädigung?
     **Antwort:** Ja, dem Grunde nach eine angemessene Entschädigung (§ 25 Abs 2 und § 29 Abs 1 Burgenländisches Katastrophenhilfegesetz).
-    Die Höhe berechnet das Modell nicht. Ersetzt wird der Schaden, nicht der entgangene Gewinn. -/
+    Die Höhe berechnet das Modell nicht. Ersetzt wird der Schaden, nicht der entgangene Gewinn. Die Forderung ist bei sonstigem Verlust binnen drei Monaten ab Kenntnis schriftlich beim Land
+    anzumelden (Abs 3). Ob andere vorrangig leisten müssen (Abs 1 letzter Satz), prüft das Modell nicht. -/
 theorem frage_bgld_fahrzeug_entschaedigung :
-    Anspruch.besteht ⟨.schaden, false, false⟩ = .ja := by decide
+    Anspruch.besteht ⟨.schaden, .nein, .keine⟩ = .ja := by decide
 
 open AustrianLawLean.BgldKHG.Entschaedigung in
 /-- **Frage:** Ich habe am 9. Februar 2027 vom Schaden erfahren und melde ihn am 10. Mai 2027 an. Ist das rechtzeitig?
@@ -35,15 +36,16 @@ open AustrianLawLean.BgldKHG.Entschaedigung in
 /-- **Frage:** Mein Betrieb ist durch den Einsatz einen Tag lang stillgestanden. Bekomme ich den entgangenen Gewinn ersetzt?
     **Antwort:** Nein. Entgangener Gewinn ist nach § 29 Abs 1 Satz 2 nicht zu ersetzen. -/
 theorem frage_bgld_entgangener_gewinn :
-    Anspruch.besteht ⟨.entgangenerGewinn, false, false⟩ = .nein := by decide
+    Anspruch.besteht ⟨.entgangenerGewinn, .nein, .keine⟩ = .nein := by decide
 
 open AustrianLawLean.BgldKHG.Strafen in
 /-- **Frage:** Ich veranlasse mutwillig einen Einsatz des Katastrophenhilfsdienstes, obwohl kein Grund besteht. Kann mir eine Geldstrafe drohen?
     **Antwort:** Ja, wenn die Tat keine gerichtlich strafbare Handlung ist (§ 35 Abs 1 Z 8): eine Geldstrafe bis zu 2.200 Euro, bei erschwerenden
-    Umständen bis zu 7.300 Euro (§ 35 Abs 2 und 3 Burgenländisches Katastrophenhilfegesetz). Ein gutgläubiger Fehlalarm genügt nicht. -/
+    Umständen bis zu 7.300 Euro (§ 35 Abs 2 und 3 Burgenländisches Katastrophenhilfegesetz). Die Z 8 erfasst auch, wer
+    einen Umstand herbeiführt, der den Einsatz zur Folge hat; welches Verschulden das verlangt (VStG § 5), prüft das Modell nicht. -/
 theorem frage_bgld_mutwillig_strafe :
     (Verhalten.mk false false false false false false false false true false).verwaltungsuebertretung false = .ja ∧
-      hoechstbetragCent false = 220000 := by decide
+      hoechstbetragCent false = 220000 ∧ hoechstbetragCent true = 730000 := by decide
 
 /-! ## Vorarlberg: Katastrophenhilfegesetz -/
 
@@ -57,8 +59,8 @@ theorem frage_vbg_zehn_stunden_vierzig :
 open AustrianLawLean.VbgKHG.Entschaedigung in
 /-- **Frage:** In Vorarlberg habe ich als Dienstleistung auf Anforderung zwölf Stunden gearbeitet. Das Gehalt eines Gemeindebeamten der Dienstklasse V,
     Gehaltsstufe 2 beträgt, angenommen, 2.000 Euro. Wie hoch ist der Höchstbetrag für den Verdienstausfall?
-    **Antwort:** Ja, bis zu 20 Euro, wenn das Gehalt wie angenommen ist (zwei volle Stunden ab der elften Stunde, je 0,5 Prozent des Gehalts,
-    § 25 Abs 1). Zulagen erhöhen den Betrag. -/
+    **Antwort:** Offen ist der Betrag ohne das Gehalt; beim angenommenen Gehalt sind es höchstens 20 Euro (zwei volle Stunden ab der elften Stunde, je 0,5 Prozent des Gehalts,
+    § 25 Abs 1; das Gehalt ist samt besonderen Zulagen und Teuerungszulagen gemeint). Ersetzt wird nur der Verdienstausfall, der durch die längere Dauer entsteht. -/
 theorem frage_vbg_zwoelf_stunden :
     hoechstbetragCent 200000 720 = 2000 := by decide
 
@@ -70,11 +72,11 @@ theorem frage_vbg_zwei_jahre :
 
 open AustrianLawLean.VbgKHG.Strafen in
 /-- **Frage:** Kann mir in Vorarlberg eine Geldstrafe drohen, wenn ich mutwillig einen Katastropheneinsatz auslöse?
-    **Antwort:** Ja, eine Geldstrafe bis zu 2.000 Euro (§ 36 Abs 1 lit a und Abs 2). Bei besonders erschwerenden Umständen bis zu 14.000 Euro. Zusätzlich
-    können Sie die Kosten des Einsatzes ersetzen müssen (§ 35). -/
+    **Antwort:** Ja, eine Geldstrafe bis zu 2.000 Euro (§ 36 Abs 1 lit a und Abs 2). Bei besonders erschwerenden Umständen bis zu 14.000 Euro. § 35 sieht
+    außerdem den Ersatz der Einsatzkosten vor; den rechnet das Modell nicht. -/
 theorem frage_vbg_mutwillig_strafe :
-    (Tat.mk .veranlassung true false).uebertretung = .ja ∧
-      hoechstbetragCent ⟨.veranlassung, true, true⟩ = 1400000 := by decide
+    (Tat.mk .veranlassung true .ja false).uebertretung = .ja ∧
+      hoechstbetragCent ⟨.veranlassung, true, .ja, true⟩ = 1400000 := by decide
 
 /-! ## Tirol: Krisen- und Katastrophenmanagementgesetz 2025 -/
 
@@ -96,7 +98,7 @@ open AustrianLawLean.TirKKMG.Strafen in
 /-- **Frage:** Ich betreibe in Tirol einen Notfallplan-Betrieb und habe die Pflicht nach § 12 Abs 4 nicht rechtzeitig erfüllt. Kann mir eine Strafe drohen?
     **Antwort:** Ja, eine Geldstrafe bis zu 3.700 Euro (§ 28 Abs 2 Tiroler Krisen- und Katastrophenmanagementgesetz 2025). -/
 theorem frage_tir_betreiber_strafe :
-    (Tat.mk .betreiberNotfallplan true false).uebertretung = .ja ∧
+    (Tat.mk .betreiberNotfallplan true .nein).uebertretung = .ja ∧
       hoechstbetragCent .betreiberNotfallplan = 370000 := by decide
 
 end AustrianLawLean.Fragen.Katastrophenhilfe

@@ -40,7 +40,8 @@ der Anschlusspflicht schon bestand; Altfälle nach dem Oö. Wasserversorgungsges
   Monaten. Eine Vorlage im 60. bis 65. vollen Monat wahrt die Ausnahme; eine spätere nicht; bei 66 vollen Monaten ist es offen.
   Ob eine frühere Vorlage genügt, sagt der Text nicht: offen. Ob der Befund nicht älter als sechs Monate war, gehört zur Eingabe.
 * § 7 Abs 1: Die Ausnahme ist „mit zehn Jahren befristet“: nach mehr als 120 vollen Monaten gilt sie jedenfalls nicht mehr, bei
-  120 ist es offen.
+  120 ist es offen, außer die Ausnahme ist schon nach Abs 2 erloschen. Ab wann die zehn Jahre laufen, sagt § 7 Abs 1
+  nicht; das Modell zählt ab Rechtskraft (Lesart).
 
 ## Rechtsprechung
 
@@ -108,15 +109,18 @@ def befundAktuell (vollMonate : Nat) : Option Bool :=
     nicht mehr; `none`: offen. -/
 def erloeschen (vollMonateSeitRechtskraft : Nat) (vorlageMonat : Option Nat) : Option Bool :=
   if 120 < vollMonateSeitRechtskraft then some true
-  else if vollMonateSeitRechtskraft = 120 then none
-  else if vollMonateSeitRechtskraft ≤ 65 then some false
-  else match vorlageMonat with
-    | some v =>
-      if v < 60 then none
-      else if v ≤ 65 then some false
-      else if v = 66 then none
-      else some true
-    | none => if vollMonateSeitRechtskraft = 66 then none else some true
+  else
+    let nachAbs2 : Option Bool :=
+      if vollMonateSeitRechtskraft ≤ 65 then some false
+      else match vorlageMonat with
+        | some v =>
+          if v < 60 then none
+          else if v ≤ 65 then some false
+          else if v = 66 then none
+          else some true
+        | none => if vollMonateSeitRechtskraft = 66 then none else some true
+    -- bei genau 120 Monaten ist nur die Befristung offen; ein Erlöschen nach Abs 2 steht fest
+    if vollMonateSeitRechtskraft = 120 ∧ nachAbs2 ≠ some true then none else nachAbs2
 
 /-- § 6 Abs 2 Z 1 bis 4 (kumulativ) für die Ausnahme von der Anschlusspflicht, nur für Objekte mit eigener Anlage beim
     Entstehen der Anschlusspflicht. -/
@@ -143,8 +147,12 @@ theorem erloeschen_grenze : erloeschen 65 none = some false ∧ erloeschen 66 no
     erloeschen 80 (some 65) = some false ∧ erloeschen 80 (some 66) = none ∧ erloeschen 80 (some 67) = some true := by
   decide
 
-theorem befristung_zehn_jahre : erloeschen 119 (some 62) = some false ∧ erloeschen 120 (some 62) = none ∧
-    erloeschen 121 (some 62) = some true := by
+theorem befristung_zehn_jahre (m : Nat) (v : Option Nat) (h : 120 < m) : erloeschen m v = some true := by
+  simp [erloeschen, h]
+
+/-- Am Übergang: bei 120 Monaten ist die Befristung offen, ein schon eingetretenes Erlöschen nach Abs 2 bleibt. -/
+example : erloeschen 119 (some 62) = some false ∧ erloeschen 120 (some 62) = none ∧
+    erloeschen 121 (some 62) = some true ∧ erloeschen 120 none = some true ∧ erloeschen 120 (some 70) = some true := by
   decide
 
 /-- Eine zu niedrige Kostenlage scheitert, auch wenn die übrigen Voraussetzungen erfüllt sind. -/

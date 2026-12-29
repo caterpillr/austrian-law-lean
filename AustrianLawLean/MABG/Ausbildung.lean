@@ -28,7 +28,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0. Keine
 ## Geltungsbeginn
 
 §§ 20 und 21 gelten seit 1. 1. 2013 unverändert (RIS: keine ältere Fassung). Das Gesetz selbst ist mit diesem Tag in Kraft getreten;
-die Funktionen gelten für Ausbildungen, die danach beginnen.
+die Funktionen gelten für Ausbildungen, die danach beginnen (`stichtag` ist der Beginn). Sanitätshilfsdienstausbildungen, die nach
+§ 35 Abs 5 noch bis 31. 12. 2013 nach altem Recht begonnen wurden, fallen nicht darunter.
 
 ## Rechtsprechung
 
@@ -111,7 +112,8 @@ def umfangOK (b : Beruf) (gesamt praktisch theoretisch : Nat) : Bool :=
 /-- Inkrafttreten der §§ 20 und 21 (1. 1. 2013, erste Fassung laut RIS). -/
 def fassungAb : Datum := ⟨2013, 1, 1⟩
 
-/-- Der Umfang zu einem Stichtag: vor dem 1. 1. 2013 und bei unmöglichen Angaben `offen`. -/
+/-- Der Umfang zu einem Stichtag (`stichtag` ist der **Beginn** der Ausbildung; eine nach § 35 Abs 5 bis 31. 12. 2013 begonnene
+Sanitätshilfsdienstausbildung nach altem Recht fällt nicht darunter): vor dem 1. 1. 2013 und bei unmöglichen Angaben `offen`. -/
 def umfangAm (stichtag : Datum) (b : Beruf) (gesamt praktisch theoretisch : Nat) : Wertung :=
   if Datum.le fassungAb stichtag ∧ praktisch + theoretisch ≤ gesamt then ofBool (umfangOK b gesamt praktisch theoretisch)
   else offen
@@ -129,7 +131,7 @@ example : umfangAm ⟨2012, 12, 31⟩ .labor 1300 650 434 = offen ∧ umfangAm �
 example : umfangAm ⟨2026, 12, 29⟩ .labor 1300 650 651 = offen ∧ umfangAm ⟨2026, 12, 29⟩ .labor 1300 649 434 = nein := by
   decide
 
-/-- Befund `umfang_drei_bedingungen`: Ein bestandener Umfang erfüllt alle drei Bedingungen (notwendige Richtung). -/
+/-- Ausgewiesen (folgt aus der Definition). Befund `umfang_drei_bedingungen`: Ein bestandener Umfang erfüllt alle drei Bedingungen (notwendige Richtung). -/
 theorem umfang_drei_bedingungen (b : Beruf) (g p t : Nat) (h : umfangOK b g p t = true) :
     mindestStunden b ≤ g ∧ g ≤ 2 * p ∧ g ≤ 3 * t := by
   simp only [umfangOK, praxisGenug, theorieGenug, Bool.and_eq_true, decide_eq_true_eq] at h

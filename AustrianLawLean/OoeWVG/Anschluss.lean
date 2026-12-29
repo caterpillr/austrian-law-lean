@@ -36,6 +36,9 @@ wenn § 5 Abs 1 erfüllt ist (nicht modelliert). Rechtskräftige Ausnahmen bleib
 * Vorausgesetzt ist, dass ein „Objekt“ im Sinn des § 3 Z 4 (Gebäude mit Wasserverbrauch) vorliegt und eine
   Gemeinde-Wasserversorgungsanlage (§ 3 Z 2) besteht.
 
+* § 6 Abs 1 Z 1 befreit nur „Betriebswasserleitungen öffentlicher Eisenbahnen“. Die Eingabe `eisenbahn` meint, dass das
+  Objekt selbst eine solche Leitung ist; ein Wohnhaus der Bahn fällt nicht darunter.
+
 ## Rechtsprechung
 
 Abgefragt unter dem Namen des Gesetzes 1997 (‚WasserversorgungsG OÖ 1997‘): Vwgh 39 Treffer, Lvwg 0. Gelesen sind die 14 neuesten
@@ -46,10 +49,10 @@ Rechtssätze zu den rechenbaren Bestimmungen; sie zitieren die Nummern des alten
 
 * `grenze_50m`: Bei genau 50 m (5 000 cm) und vollständiger Deckung des Bedarfs besteht die Anschlusspflicht, bei 50 m und
   einem Zentimeter nicht mehr.
-* `genossenschaft_befreit`: Wird das Objekt bereits von einer Wassergenossenschaft versorgt, besteht keine Pflicht, auch
-  bei geringer Entfernung und vollständig gedecktem Bedarf (§ 6 Abs 1 Z 2).
-* `feststehend_schlaegt_offen`: Ist die Entfernung über 50 m, ist das Ergebnis „keine Pflicht“, auch wenn der Bedarf
-  ungeklärt ist.
+* `genossenschaft_befreit`: Wird das Objekt bereits von einer Wassergenossenschaft versorgt, besteht für jede übrige
+  Eingabe keine Pflicht (§ 6 Abs 1 Z 2).
+* `feststehend_schlaegt_offen`: Zum Beispiel ergibt eine Entfernung von 60 m ohne alten Anschluss „keine Pflicht“, auch
+  wenn der Bedarf ungeklärt ist. Mit altem Anschluss (§ 14 Abs 4) besteht die Pflicht (`alter_anschluss_bleibt`).
 
 ## Nicht modelliert
 
@@ -70,8 +73,8 @@ Keine Rechtsauskunft. Siehe README.
 
 namespace AustrianLawLean.OoeWVG.Anschluss
 
-/-- Ergebnis der Anschlusspflicht nach § 5 Abs 1 und § 6 Abs 1. `keine`: eine Befreiung steht fest oder die Entfernung
-    ist über 50 m. `offen`: Entfernung im Rahmen, Bedarf ungeklärt. -/
+/-- Ergebnis der Anschlusspflicht nach § 5 Abs 1 und § 6 Abs 1. `keine`: eine Befreiung steht fest oder, ohne alten
+    Anschluss (§ 14 Abs 4), die Entfernung ist über 50 m. `offen`: Entfernung im Rahmen, Bedarf ungeklärt. -/
 inductive Pflicht where
   | besteht
   | keine
@@ -84,7 +87,8 @@ structure Objekt where
   bedarfVollGedeckt : Option Bool
   /-- § 5 Abs 1 Z 2: Luftliniendistanz Messpunkt – Versorgungsstrang in Zentimetern. -/
   luftlinieCm : Nat
-  /-- § 6 Abs 1 Z 1: Betriebswasserleitung öffentlicher Eisenbahnen. -/
+  /-- § 6 Abs 1 Z 1: die Anschlussfrage betrifft eine Betriebswasserleitung öffentlicher Eisenbahnen selbst (nicht etwa ein
+      Wohnhaus der Bahn). -/
   eisenbahn : Bool
   /-- § 6 Abs 1 Z 2: bereits tatsächlich durch eine Wassergenossenschaft versorgt. -/
   genossenschaft : Bool
@@ -112,11 +116,10 @@ theorem grenze_50m : anschlusspflicht (muster 5000) = .besteht ∧ anschlusspfli
   decide
 
 /-- Wassergenossenschaft befreit, auch bei geringer Entfernung und gedecktem Bedarf. -/
-theorem genossenschaft_befreit :
-    anschlusspflicht { muster 100 with genossenschaft := true } = .keine := by
-  decide
+theorem genossenschaft_befreit (o : Objekt) (h : o.genossenschaft = true) : anschlusspflicht o = .keine := by
+  simp [anschlusspflicht, h]
 
-/-- Feststehend schlägt offen: über 50 m ist das Ergebnis „keine Pflicht“, auch bei ungeklärtem Bedarf. -/
+/-- Feststehend schlägt offen, am Beispiel: 60 m ohne alten Anschluss ergibt „keine Pflicht“, auch bei ungeklärtem Bedarf. -/
 theorem feststehend_schlaegt_offen :
     anschlusspflicht { muster 6000 with bedarfVollGedeckt := none } = .keine := by
   decide

@@ -18,13 +18,15 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Nicht abgefragt. Dieses Modul stützt sich auf keinen Rechtssatz; die Abfrage beim Verwaltungsgerichtshof und beim Obersten Gerichtshof nach der Entschädigung nach § 29 steht aus.
+Abfrage beim RIS nach der Norm ‚Katastrophenhilfegesetz‘ (Rechtssätze bei VwGH, Justiz und VfGH, Entscheidungstexte bei VwGH, Justiz und
+Landesverwaltungsgerichten; Stand Dezember 2026): keine Treffer. Das Modul stützt sich auf keine Entscheidung.
 
 ## Befunde
 
 * **Entgangener Gewinn ist nach Abs 1 nie zu ersetzen (`anspruch_entgangener_gewinn_nie`)**: § 29 Abs 1 Satz 2 schließt ihn für die Leistungsverpflichteten nach §§ 25, 26 aus. Für den Personenschaden nach Abs 2 sagt der Text dazu nichts. Bei den Leistungsverpflichteten nach §§ 25 und 26 bleibt nur die „angemessene Entschädigung“ (Schadloshaltung), deren Höhe das Modell nicht berechnet.
 * **Eigenschutz schließt den Schaden aus (`anspruch_eigenschutz_schliesst_aus`)**: Diente die Maßnahme ausschließlich oder überwiegend der Abwehr von Schäden vom Verpflichteten selbst oder seinen Angehörigen, besteht der Anspruch nach Abs 1 nicht. Das Gesetz sagt „überwiegend“; ob das im Einzelfall zutrifft, ist eine Eingabe.
-* **Teilweise Abgeltung bei Personenschaden (`Anspruch.besteht`, Beispiel)**: Ist der Schaden an Leben oder Gesundheit anderweitig abgegolten, hat das Land nur den Rest zu ersetzen (Abs 2 „nur insoweit“). Das Modell antwortet dann `offen`, weil der Rest nicht berechnet wird.
+* **Abgeltung bei Personenschaden (`Anspruch.besteht`, Beispiel)**: Das Land ersetzt den Schaden an Leben oder Gesundheit „nur insoweit“ (Abs 2), als er nicht anderweitig abgegolten ist. Ist er ganz abgegolten, ist es `nein`; ist er teilweise abgegolten, antwortet das Modell `offen`, weil der Rest nicht berechnet wird.
+* **Eigenschutz als Ganzes (Lesart)**: Abs 1 schließt den Anspruch aus, „insoweit“ die Maßnahme ausschließlich oder überwiegend dem Eigenschutz diente. Das Modell nimmt die Feststellung, dass das für den ganzen geltend gemachten Schaden gilt, als Eingabe; eine Aufteilung rechnet es nicht.
 * **Anmeldefrist (`anmeldungRechtzeitig`)**: Die Anmeldung ist binnen drei Monaten ab Kenntnis zu machen, „bei sonstigem Verlust“. Das Modell rechnet das Ende als gleichnamigen Tag des dritten Monats danach (Lesart: Klemmregel wie in § 32 Abs 2 AVG, `Datum.plusMonate`). Ob ein Samstag, Sonntag oder Feiertag das Ende auf den nächsten Werktag verschiebt, sagt das Gesetz nicht. Dazwischen ist das Ergebnis `offen`, nie ein einzelner Tag.
 * **Weg zur Bezirksverwaltungsbehörde (`bvbWegOffen`)**: Erst nach sechs Monaten ab Anmeldung ohne Übereinkunft ist der Weg zur Bezirksverwaltungsbehörde eröffnet. Ist eine Übereinkunft erzielt, ist der Weg nicht eröffnet; vor Ablauf der sechs Monate ohne Übereinkunft bleibt es `offen`.
 
@@ -34,6 +36,7 @@ Die Fristen des § 29 Abs 3 gelten in der Fassung, die mit LGBl. Nr. 79/2013 am 
 
 ## Nicht modelliert
 
+* § 24 Abs 2 (Freimachen des Einsatzbereichs; Inhaber haben die Entfernung von Gegenständen ‚ohne Ersatzanspruch zu dulden‘): nicht als Ausschluss erfasst.
 * Die Subsidiarität nach § 29 Abs 1 letzter Satz (das Land leistet nur „mangels anderer Entschädigungs- bzw. Leistungsverpflichteter“): als Eingabe nicht erfasst; das Modell sagt `ja` gegenüber dem Land, ohne Rangprüfung.
 * Die Höhe der Entschädigung (Schadloshaltung, Verweis auf das Eisenbahn-Enteignungsentschädigungsgesetz in § 29 Abs 3 Satz 3) und das Verfahren der Bezirksverwaltungsbehörde (Bescheid).
 * § 25 Abs 3 (Bescheinigung über die Inanspruchnahme) und § 25 Abs 4, § 26 (Unterkunft, Aufhebung), § 27 (Dienstleistungen, Mindestalter 16 Jahre, Zumutbarkeit), § 28 (Schonung, Rückstellung von Hilfsmitteln, militärische Sachen) und § 30 (Kostenersatz an Gemeinden; Ermessen der Landesregierung).
@@ -64,41 +67,56 @@ inductive Posten where
   | personenschaden
   deriving DecidableEq, Repr
 
+/-- Wie weit ein Personenschaden auf anderem Weg abgegolten ist (§ 29 Abs 2: „nur insoweit“). -/
+inductive Abgeltung where
+  | keine
+  | teilweise
+  | ganz
+  deriving DecidableEq, Repr
+
 /-- Tatsachen zu einem Anspruch nach § 29. Alle Felder sind Pflichtangaben, ohne Voreinstellung. -/
 structure Anspruch where
   /-- Die Art des geltend gemachten Schadens. -/
   posten : Posten
   /-- Die schädliche Maßnahme diente ausschließlich oder überwiegend der Abwehr von Schäden vom Verpflichteten
       selbst oder seinen Angehörigen (§ 29 Abs 1 Satz 3). Gilt nur für `schaden`. -/
-  eigenschutz : Bool
+  eigenschutz : Wertung
   /-- Der Schaden an Leben oder Gesundheit ist auf Grund anderer gesetzlicher Bestimmungen oder privatrechtlicher
       Vereinbarungen abgegolten (§ 29 Abs 2). Gilt nur für `personenschaden`. -/
-  abgegolten : Bool
+  abgegolten : Abgeltung
 
 /-- Ob der Anspruch dem Grunde nach besteht (§ 29 Abs 1 und 2). `ja` heißt nur „dem Grunde nach“; die Höhe rechnet das Modell
-    nicht. Entgangener Gewinn ist `nein`. Eigenschutz schließt den Schaden nach Abs 1 aus (`nein`). Bei Abs 2 ist der Rest nach
-    anderweitiger Abgeltung `offen` (das Gesetz sagt „nur insoweit“). -/
+    nicht. Entgangener Gewinn ist `nein`. Eigenschutz schließt den Schaden nach Abs 1 aus (`nein`, `offen` bei offenem Eigenschutz). Bei Abs 2
+    ist nach ganzer Abgeltung `nein`, nach teilweiser `offen` (der Rest wird nicht berechnet). -/
 def Anspruch.besteht (a : Anspruch) : Wertung :=
   match a.posten with
   | .entgangenerGewinn => .nein
-  | .schaden => if a.eigenschutz then .nein else .ja
-  | .personenschaden => if a.abgegolten then .offen else .ja
+  | .schaden => match a.eigenschutz with
+    | .ja => .nein
+    | .nein => .ja
+    | .offen => .offen
+  | .personenschaden => match a.abgegolten with
+    | .keine => .ja
+    | .teilweise => .offen
+    | .ganz => .nein
 
-/-- § 29 Abs 1 Satz 2: Entgangener Gewinn ist bei keinem Eigenschutz- oder Abgeltungsstand zu ersetzen. Der Ausschluss steht in Abs 1 für die Leistungsverpflichteten nach §§ 25, 26; Abs 2 nennt den Gewinn nicht, das Modell rechnet für ihn nichts anderes. -/
-theorem anspruch_entgangener_gewinn_nie (e ab : Bool) :
+/-- § 29 Abs 1 Satz 2: Entgangener Gewinn ist bei keinem Eigenschutz- oder Abgeltungsstand zu ersetzen. Der Ausschluss steht in Abs 1 für die Leistungsverpflichteten nach §§ 25, 26; Abs 2 nennt den Gewinn nicht, das Modell rechnet für ihn nichts anderes. Ausgewiesen (Entfaltung der Definition). -/
+theorem anspruch_entgangener_gewinn_nie (e : Wertung) (ab : Abgeltung) :
     Anspruch.besteht ⟨.entgangenerGewinn, e, ab⟩ = .nein := rfl
 
 /-- § 29 Abs 1 Satz 3: Eigenschutz schließt den Schaden aus, unabhängig von einer Abgeltung; ohne Eigenschutz besteht er. -/
-theorem anspruch_eigenschutz_schliesst_aus (ab : Bool) :
-    Anspruch.besteht ⟨.schaden, true, ab⟩ = .nein ∧ Anspruch.besteht ⟨.schaden, false, ab⟩ = .ja := by
+theorem anspruch_eigenschutz_schliesst_aus (ab : Abgeltung) :
+    Anspruch.besteht ⟨.schaden, .ja, ab⟩ = .nein ∧ Anspruch.besteht ⟨.schaden, .nein, ab⟩ = .ja ∧
+      Anspruch.besteht ⟨.schaden, .offen, ab⟩ = .offen := by
   cases ab <;> decide
 
 /-- Nicht-Leerheit: ein Schaden an der Sache eines Leistungsverpflichteten, ohne Eigenschutz, besteht dem Grunde nach. -/
-example : Anspruch.besteht ⟨.schaden, false, false⟩ = .ja := by decide
+example : Anspruch.besteht ⟨.schaden, .nein, .keine⟩ = .ja := by decide
 
-/-- Nicht-Leerheit: Personenschaden, anderweitig abgegolten, nur der Rest bleibt offen; ohne Abgeltung besteht er. -/
-example : Anspruch.besteht ⟨.personenschaden, false, true⟩ = .offen ∧
-    Anspruch.besteht ⟨.personenschaden, false, false⟩ = .ja := by decide
+/-- Nicht-Leerheit: Personenschaden ganz, teilweise und nicht abgegolten. -/
+example : Anspruch.besteht ⟨.personenschaden, .nein, .ganz⟩ = .nein ∧
+    Anspruch.besteht ⟨.personenschaden, .nein, .teilweise⟩ = .offen ∧
+    Anspruch.besteht ⟨.personenschaden, .nein, .keine⟩ = .ja := by decide
 
 /-! ## § 29 Abs 3: Anmeldung und Weg zur Bezirksverwaltungsbehörde -/
 
@@ -115,17 +133,18 @@ def anmeldungRechtzeitig (kenntnis anmeldung : Datum) : Wertung :=
 
 /-- Vor dem 1. Jänner 2014 gilt die Fassung von § 29 Abs 3 nicht, die hier gerechnet ist (§ 36 Abs 4 in der Fassung LGBl. Nr. 79/2013):
     für Kenntnis bis 31. Dezember 2013 antwortet das Modell `offen`. -/
-theorem anmeldung_vor_2014_offen (anmeldung : Datum) :
-    anmeldungRechtzeitig ⟨2013, 12, 31⟩ anmeldung = .offen := by
-  simp [anmeldungRechtzeitig, Datum.le, stichtag]
+theorem anmeldung_vor_2014_offen (kenntnis anmeldung : Datum) (h : Datum.le kenntnis stichtag = true) :
+    anmeldungRechtzeitig kenntnis anmeldung = .offen := by
+  simp [anmeldungRechtzeitig, h]
 
 /-- § 29 Abs 3 Satz 2: Der Weg zur Bezirksverwaltungsbehörde steht nach Ablauf von sechs Monaten ab Anmeldung offen, wenn keine
-    Übereinkunft erzielt wurde (am letzten Tag der sechs Monate ist eine Übereinkunft noch möglich). Ob die Anmeldung rechtzeitig war, prüft `anmeldungRechtzeitig`; hier ist sie vorausgesetzt. `einigung` ist der Stand am Tag `heute` (Tatsache, Pflichtangabe). Ist eine Übereinkunft da,
+    Übereinkunft erzielt wurde. Bis zum Ende der sechs Monate, bei freiem letzten Tag bis zum nächsten Werktag (ob § 33 Abs 2 AVG hier gilt, ist offen),
+    ist eine Übereinkunft noch möglich; dann `offen`. Ob die Anmeldung rechtzeitig war, prüft `anmeldungRechtzeitig`; hier ist sie vorausgesetzt. `einigung` ist der Stand am Tag `heute` (Tatsache, Pflichtangabe). Ist eine Übereinkunft da,
     ist der Weg `nein`. Vor Ablauf der sechs Monate ohne Übereinkunft ist es `offen`. -/
 def bvbWegOffen (anmeldung heute : Datum) (einigung : Bool) : Wertung :=
   if Datum.le anmeldung stichtag then .offen
   else if einigung then .nein
-  else if Datum.lt (anmeldung.plusMonate 6) heute then .ja
+  else if rechtzeitigMitOderOhneVerschiebung (anmeldung.plusMonate 6) heute = .nein then .ja
   else .offen
 
 /-- Die Frist endet am 30. April 2027 (Freitag, Werktag): am 30. April rechtzeitig, am 1. Mai (Feiertag) nicht mehr. -/
@@ -144,7 +163,8 @@ theorem anmeldung_sonntag_ende :
     anmeldungRechtzeitig ⟨2027, 2, 9⟩ ⟨2027, 5, 11⟩ = .nein := by decide +kernel
 
 /-- Nicht-Leerheit für die Weg-Frage: ohne Übereinkunft, nach sechs Monaten: ja; mit Übereinkunft: nein; davor: offen. -/
-example : bvbWegOffen ⟨2027, 1, 10⟩ ⟨2027, 7, 11⟩ false = .ja ∧
+example : bvbWegOffen ⟨2027, 1, 10⟩ ⟨2027, 7, 13⟩ false = .ja ∧
+    bvbWegOffen ⟨2027, 1, 10⟩ ⟨2027, 7, 11⟩ false = .offen ∧
     bvbWegOffen ⟨2027, 1, 10⟩ ⟨2027, 7, 10⟩ false = .offen ∧
     bvbWegOffen ⟨2027, 1, 10⟩ ⟨2027, 7, 10⟩ true = .nein := by decide +kernel
 

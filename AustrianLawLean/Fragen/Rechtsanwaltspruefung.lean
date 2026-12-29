@@ -12,12 +12,13 @@ namespace AustrianLawLean.Fragen.Rechtsanwaltspruefung
 open AustrianLawLean.RAPG.Pruefung AustrianLawLean.Grundlagen
 
 /-- **Frage:** Ich habe die Zulassung zur Gerichtspraxis 2024 beantragt (mit allen Voraussetzungen), habe jetzt 36 Monate Verwendung, davon sechs
-    bei Gericht und 24 beim Rechtsanwalt. Kann ich die Rechtsanwaltsprüfung 2027 ablegen?
+    bei Gericht und 24 beim Rechtsanwalt, und habe nach dem 31. August 2009 zu studieren begonnen. Kann ich die Rechtsanwaltsprüfung am
+    15. Jänner 2027 ablegen?
     **Antwort:** Nein. Wer die Gerichtspraxis bis 30. Juni 2025 beantragt hat, braucht weiter sieben Monate bei Gericht oder Staatsanwaltschaft
     (§ 29 Abs 3 RAPG). Mit einem Antrag auf Gerichtspraxis ab 1. Juli 2025 würden fünf Monate genügen (§ 2 Abs 1). -/
 theorem frage_sieben_monate :
-    voraussetzungen ⟨2027, 1, 15⟩ (some ⟨⟨2024, 1, 1⟩, true⟩) ⟨true, true, 36, 6, 24⟩ = some false ∧
-      voraussetzungen ⟨2027, 1, 15⟩ (some ⟨⟨2025, 7, 1⟩, true⟩) ⟨true, true, 36, 6, 24⟩ = some true := by decide
+    voraussetzungen ⟨2027, 1, 15⟩ (some ⟨⟨2024, 1, 1⟩, true⟩) false ⟨true, true, 36, 6, 24⟩ = some false ∧
+      voraussetzungen ⟨2027, 1, 15⟩ (some ⟨⟨2025, 7, 1⟩, true⟩) false ⟨true, true, 36, 6, 24⟩ = some true := by decide
 
 /-- **Frage:** Ich will den Antrag auf Zulassung stellen, die Zeiten erfülle ich erst in genau sechs Monaten. Ist das zu früh?
     **Antwort:** Nein. Der Antrag kann frühestens sechs Monate vor Erfüllung der zeitlichen Voraussetzungen gestellt werden (§ 6 Abs 2 RAPG);

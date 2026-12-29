@@ -58,7 +58,7 @@ Abfrage wie in `NOeWLAG/Anschlusszwang.lean` (Vwgh, Lvwg, Vfgh); gelesen sind di
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: § 12 NÖ WLAG | `hoechststrafe_gruppen`, `z8_entfaellt_bei_sachbeschaedigung`
+-- Modultabelle: § 12 NÖ WLAG | `nur_z3_niedrigste_stufe`
 
 namespace AustrianLawLean.NOeWLAG.Strafen
 
@@ -102,16 +102,23 @@ def nichtAusgeschlossen (v : Verstoss) (sachbeschaedigung : Option Bool) : Optio
   | .z8, none => none
   | _, _ => some true
 
+/-- Ausgewiesen (entfaltet die Beträge der drei Stufen). -/
 theorem hoechststrafe_gruppen : hoechstbetrag .a = 730 ∧ hoechstbetrag .b = 2200 ∧ hoechstbetrag .c = 3600 := by
   decide
 
+/-- Ausgewiesen (entfaltet die Ersatzfreiheitsstrafen der drei Stufen). -/
 theorem ersatzstrafe_wochen : ersatzstrafeTage .a = 10 ∧ ersatzstrafeTage .b = 4 * 7 ∧ ersatzstrafeTage .c = 6 * 7 := by
   decide
 
+/-- Ausgewiesen (entfaltet die Ausnahme des § 12 Abs 4 an Beispielen). -/
 theorem z8_entfaellt_bei_sachbeschaedigung : nichtAusgeschlossen .z8 (some true) = some false ∧
     nichtAusgeschlossen .z8 (some false) = some true ∧ nichtAusgeschlossen .z8 none = none ∧
     nichtAusgeschlossen .z3 (some true) = some true := by
   decide
+
+/-- Nur Z 3 (fehlende Anzeige) liegt in der niedrigsten Stufe von 730 Euro; keine andere Ziffer. -/
+theorem nur_z3_niedrigste_stufe (v : Verstoss) : hoechstbetrag (gruppe v) = 730 ↔ v = .z3 := by
+  cases v <;> decide
 
 /-- Beispiel: Z 3 (Anzeige fehlt) hat den Höchstbetrag 730 Euro und 10 Tage Ersatzfreiheitsstrafe. -/
 example : hoechstbetrag (gruppe .z3) = 730 ∧ ersatzstrafeTage (gruppe .z3) = 10 := by decide

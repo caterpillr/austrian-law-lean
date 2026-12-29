@@ -29,7 +29,7 @@ theorem frage_gegen_beide_notare : NotPG.Pruefung.senatBesteht ⟨true, true, fa
     ABAG). Sie darf nur einmal wiederholt werden (§ 14 Abs 2). Angenommen ist, dass ich die Notariatsprüfung nicht schon ausgeschöpft habe. -/
 theorem frage_anrechnung :
     ABAG.Anrechnung.anrechnung true true false false = .muendlicheErgaenzung ∧
-      ABAG.Anrechnung.weitererAntrittNachAnrechnung [.beurteilt, .beurteilt] = false := by decide
+      ABAG.Anrechnung.weitererAntrittNachAnrechnung ⟨2027, 1, 1⟩ [.beurteilt, .beurteilt] = some false := by decide
 
 /-- **Frage:** Ich habe im Ausland Recht studiert. Gibt es für die Gebühren meiner Ergänzungsprüfung eine neue Höhe, sobald der Verbraucherpreisindex um genau zehn Prozent gestiegen ist?
     **Antwort:** Nein. Erst bei einer Änderung um mehr als zehn vom Hundert ist neu festzusetzen (§ 8 Abs 3 ABAG). Die neuen Beträge gelten ab

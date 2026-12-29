@@ -10,6 +10,7 @@ Gelesene frühere Fassungen: § 2 `NOR12034185` (bis 31. 10. 1993), § 10 `NOR12
 
 * **§ 2 Abs 1.** Die zweite Teilprüfung braucht seit 1. 11. 1993 ein weiteres Jahr als Notariatskandidat. Davor waren es eineinhalb Jahre Verwendung, davon eines als Kandidat: `none`.
 * **§ 10 Abs 3 und 4** (Verhinderung, Sperre, Abbruch) gibt es erst für Anträge auf Zulassung nach dem 31. Juli 2026 (§ 29 Abs 2); davor regelte § 10 sie nicht (`nichtGeregelt`).
+* **Ältere Studien (Art XVII § 6 BGBl. I Nr. 111/2007).** § 7 NPG in der heutigen Fassung ist erst auf Studien anzuwenden, die nach dem 31. August 2009 begonnen werden; das Feld `studium` setzt ein solches voraus, die frühere Fassung ist nicht gelesen.
 * **§§ 18 und 19.** Die Zahlen (vier Wochen, höchstens zwei, zwei Wochen) sind durch die Fassung vom 1. August 2026 nicht geändert.
 
 ## Rechtsprechung
@@ -18,7 +19,7 @@ Abgefragt am 29. 12. 2026: `judikatur "NPG"` (VwGH 6, LVwG 1 Treffer). VwGH 30. 
 
 ## Befunde
 
-* Anders als bei der Rechtsanwaltsprüfung nennt § 18 eine Höchstfrist: die mündliche Prüfung findet innerhalb von vier Wochen nach der schriftlichen statt. Zehn Tage nach der schriftlichen ist der Termin hier zulässig, beim Rechtsanwalt nicht (`zehn_tage_gegensatz`).
+* Anders als bei der Rechtsanwaltsprüfung nennt § 18 eine Höchstfrist: die mündliche Prüfung findet innerhalb von vier Wochen nach der schriftlichen statt (nach einer Verhinderung gilt § 10 Abs 3; dann `offen`). Zehn Tage nach der schriftlichen ist der Termin hier zulässig, beim Rechtsanwalt nicht (`zehn_tage_gegensatz`).
 * Gegen beide Notare kann das Gesamtergebnis nicht ‚bestanden‘ lauten, auch wenn die Stimme des Vorsitzes den Gleichstand entschiede (`gegen_beide_notare_nie`).
 * Die erste Teilprüfung darf einmal, die zweite zweimal wiederholt werden (`zwei_oder_drei_antritte`).
 
@@ -31,7 +32,7 @@ Abgefragt am 29. 12. 2026: `judikatur "NPG"` (VwGH 6, LVwG 1 Treffer). VwGH 30. 
 ## Nicht modelliert
 
 * § 1, §§ 3 bis 5, § 6 Abs 1, §§ 7 und 8, § 9 im Übrigen, § 10 Abs 1 und 2, §§ 11 bis 15, § 16 Abs 1, § 17, § 18 Abs 1 Satz 2 (Dauer), Abs 2 und 3, § 19 Satz 2, § 20 (Prüfungsbereiche, Katalog), §§ 22, 26 bis 28.
-* Art III Abs 3 bis 7 (Übergang 1988) und die Anrechnung anderer Prüfungen (Modul `ABAG.Anrechnung`).
+* Art III Abs 3 bis 7 (Übergang 1988) und die Anrechnung anderer Prüfungen (Modul `ABAG.Anrechnung`), auch § 13 Abs 2 ABAG (einheitliche Prüfung für Lehrbefugte als Ausnahme von §§ 2 und 25).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -98,9 +99,12 @@ def schriftlichRechtzeitigVerstaendigt (verstaendigung termin : Datum) : Wertung
 def muendlichRechtzeitigBekanntgegeben (bekanntgabe termin : Datum) : Wertung :=
   RAPG.Pruefung.mindestensVorher 14 bekanntgabe termin
 
-/-- § 18 Abs 1 Satz 1: die mündliche Prüfung findet innerhalb von vier Wochen nach der schriftlichen statt. -/
-def muendlichInVierWochen (schriftlich muendlich : Datum) : Wertung :=
-  if Datum.le muendlich schriftlich then .nein
+/-- § 18 Abs 1 Satz 1: die mündliche Prüfung findet innerhalb von vier Wochen nach der schriftlichen statt. `neuTerminisiert`: sie wurde
+    wegen einer Verhinderung nach § 10 Abs 3 neu angesetzt; dann gilt dessen Zweijahresgrenze (`muendlichNachVerhinderung`), und diese
+    Funktion antwortet `offen`. -/
+def muendlichInVierWochen (schriftlich muendlich : Datum) (neuTerminisiert : Bool) : Wertung :=
+  if neuTerminisiert then .offen
+  else if Datum.le muendlich schriftlich then .nein
   else Fristende.rechtzeitigMitOderOhneVerschiebung (Datum.plusTage schriftlich 28) muendlich
 
 /-- § 18 Abs 1 Satz 2: höchstens zwei Prüfungswerber gemeinsam. -/
@@ -110,15 +114,16 @@ example : schriftlichRechtzeitigVerstaendigt ⟨2027, 3, 2⟩ ⟨2027, 3, 30⟩ 
     schriftlichRechtzeitigVerstaendigt ⟨2027, 3, 3⟩ ⟨2027, 3, 30⟩ = .nein := by decide +kernel
 example : muendlichRechtzeitigBekanntgegeben ⟨2027, 3, 16⟩ ⟨2027, 3, 30⟩ = .ja ∧
     muendlichRechtzeitigBekanntgegeben ⟨2027, 3, 17⟩ ⟨2027, 3, 30⟩ = .nein := by decide +kernel
-example : muendlichInVierWochen ⟨2027, 3, 2⟩ ⟨2027, 3, 30⟩ = .ja ∧ muendlichInVierWochen ⟨2027, 3, 2⟩ ⟨2027, 3, 31⟩ = .nein ∧
-    muendlichInVierWochen ⟨2027, 3, 2⟩ ⟨2027, 3, 2⟩ = .nein ∧ muendlichInVierWochen ⟨2027, 4, 3⟩ ⟨2027, 5, 3⟩ = .offen := by
+example : muendlichInVierWochen ⟨2027, 3, 2⟩ ⟨2027, 3, 30⟩ false = .ja ∧ muendlichInVierWochen ⟨2027, 3, 2⟩ ⟨2027, 3, 31⟩ false = .nein ∧
+    muendlichInVierWochen ⟨2027, 3, 2⟩ ⟨2027, 3, 2⟩ false = .nein ∧ muendlichInVierWochen ⟨2027, 4, 3⟩ ⟨2027, 5, 3⟩ false = .offen ∧
+    muendlichInVierWochen ⟨2027, 3, 1⟩ ⟨2027, 6, 1⟩ true = .offen := by
   decide +kernel
 example : gemeinsamZulaessig 2 = true ∧ gemeinsamZulaessig 3 = false := by decide
 
 /-- **Gegensatz zum RAPG:** Zehn Tage nach der schriftlichen Prüfung darf die mündliche Notariatsprüfung stattfinden, die
     Rechtsanwaltsprüfung nicht. -/
 theorem zehn_tage_gegensatz :
-    muendlichInVierWochen ⟨2027, 3, 1⟩ ⟨2027, 3, 11⟩ = .ja ∧
+    muendlichInVierWochen ⟨2027, 3, 1⟩ ⟨2027, 3, 11⟩ false = .ja ∧
       RAPG.Pruefung.muendlicherAbstand ⟨2027, 1, 1⟩ ⟨2027, 3, 1⟩ ⟨2027, 3, 11⟩ = .nein := by decide +kernel
 
 /-! ## Verhinderung, Sperre und Abbruch (§ 10 NPG) -/
@@ -135,10 +140,10 @@ def muendlichNachVerhinderung (antrag letzteSchriftliche muendlich : Datum) : Op
   RAPG.Pruefung.muendlichNachVerhinderung antrag letzteSchriftliche muendlich
 
 /-- § 10 Abs 4 Satz 1: neuer Antritt frühestens sechs Monate nach dem unbesucht gebliebenen Termin. -/
-def antrittNachSperre (antrag termin antritt : Datum) : Option Bool := RAPG.Pruefung.antrittNachSperre antrag termin antritt
+def antrittNachSperre (antrag termin antritt : Datum) : Option Wertung := RAPG.Pruefung.antrittNachSperre antrag termin antritt
 
 example : nichtWahrgenommen ⟨2026, 7, 31⟩ .nein = .nichtGeregelt ∧ nichtWahrgenommen ⟨2026, 8, 1⟩ .nein = .sechsMonateSperre ∧
-    abbruch ⟨2026, 8, 1⟩ .nein = .nichtBestanden ∧ antrittNachSperre ⟨2026, 8, 1⟩ ⟨2027, 3, 15⟩ ⟨2027, 9, 15⟩ = some true ∧
+    abbruch ⟨2026, 8, 1⟩ .nein = .nichtBestanden ∧ antrittNachSperre ⟨2026, 8, 1⟩ ⟨2027, 3, 15⟩ ⟨2027, 9, 16⟩ = some .ja ∧
     muendlichNachVerhinderung ⟨2026, 8, 1⟩ ⟨2027, 4, 2⟩ ⟨2029, 4, 4⟩ = some .nein := by decide +kernel
 
 /-! ## Abstimmung und Ergebnis (§§ 23, 24 NPG) -/

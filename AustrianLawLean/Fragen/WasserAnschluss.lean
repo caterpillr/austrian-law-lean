@@ -29,14 +29,14 @@ theorem frage_noe_anschluss_30m :
 open AustrianLawLean.NOeWLAG.Anschlusszwang in
 /-- **Frage:** Die Grenze meines Grundstücks in Niederösterreich liegt 60 m vom nächsten Wasserhauptrohr entfernt, und ich habe
     einen eigenen Brunnen. Muss ich mich trotzdem anschließen?
-    **Antwort:** Nein, eine Grundstücksgrenze mehr als 50 m vom Hauptrohr befreit vom Anschlusszwang (§ 2 Abs 1 Z 3 NÖ WLAG), auch wenn die Ausnahmen mit
-    Wertung noch ungeklärt sind. -/
+    **Antwort:** Nein, eine Grundstücksgrenze mehr als 50 m vom Hauptrohr befreit vom Anschlusszwang (§ 2 Abs 1 Z 3 NÖ WLAG), zum Beispiel auch dann, wenn die Ausnahmen
+    Z 1 und Z 2 noch ungeklärt sind. -/
 theorem frage_noe_anschluss_60m :
     anschlusszwang { Liegenschaft.muster 6000 with z1 := none, z2 := none } = .nichtBesteht := by
   decide
 
 open AustrianLawLean.NOeWLAG.Strafen in
-/-- **Frage:** Ich habe in Niederösterreich die Anzeige nach § 4 NÖ WLAG nicht erstattet. Kann die Bezirksverwaltungsbehörde mehr als 730 Euro Strafe verhängen?
+/-- **Frage:** Ich habe in Niederösterreich die Anzeige nach § 4 Abs 1 NÖ WLAG nicht erstattet. Kann die Bezirksverwaltungsbehörde mehr als 730 Euro Strafe verhängen?
     **Antwort:** Nein, bei § 12 Abs 1 Z 3 ist der Höchstbetrag 730 Euro (Gruppe a), die Ersatzfreiheitsstrafe höchstens
     10 Tage. -/
 theorem frage_noe_strafe_anzeige :
@@ -91,9 +91,9 @@ theorem frage_ooe_antrag_29_tag :
 /-! ## Vorarlberg: Anschlussrecht und Strafe -/
 
 open AustrianLawLean.VbgWVG.Anschluss in
-/-- **Frage:** Ich habe in Vorarlberg ein Wohnhaus im Versorgungsbereich mit einer eigenen Quelle, deren Wasser die Gesundheit
+/-- **Frage:** Ich habe in Vorarlberg ein Wohnhaus im Versorgungsbereich mit einer schon bestehenden eigenen Quelle, deren Wasser die Gesundheit
     nicht gefährdet. Muss ich an die Gemeindeleitung anschließen?
-    **Antwort:** Nein, der Anschlusszwang entfällt nach § 4 Abs 2 lit c Vlbg. WVG; ich habe aber ein Anschlussrecht nach
+    **Antwort:** Nein, der Anschlusszwang entfällt nach § 4 Abs 2 lit c Vlbg. WVG; Sie haben aber ein Anschlussrecht nach
     § 4 Abs 4, wenn der Ausbau nicht widerspricht, die Leistungsfähigkeit nicht überstiegen wird und keine Rechte nach § 9
     eingeräumt werden müssen. -/
 theorem frage_vbg_eigene_quelle :
@@ -104,7 +104,7 @@ theorem frage_vbg_eigene_quelle :
 open AustrianLawLean.VbgWVG.Anschluss in
 /-- **Frage:** Kann in Vorarlberg für einen Verstoß gegen die Wasserleitungsordnung eine Geldstrafe von mehr als 7 000 Euro
     verhängt werden?
-    **Antwort:** Nein, höchstens 7 000 Euro; verhängt wird die Strafe von der Bezirkshauptmannschaft (§ 11 Abs 3 Vlbg. WVG). -/
+    **Antwort:** Nein, höchstens 7 000 Euro; verhängt wird die Strafe von der Bezirkshauptmannschaft (§ 11 Abs 3 Vlbg. WVG). Ausgewiesen: Der Satz nennt nur den Betrag; die Behörde steht nicht im Modell. -/
 theorem frage_vbg_strafe :
     hoechststrafeEuro = 7000 := by
   decide

@@ -49,7 +49,7 @@ Lesart, dass „jedenfalls“ andere Gründe zulässt; ein Höchstgericht ist da
   `ordinationInAusbildungW` eigens. Ob daneben §§ 14 Abs 1 Z 1 bis 3 gelten, sagt § 25 nicht; das Modell verlangt sie nicht und
   sagt mit „ja“ nur, dass § 25 nicht im Weg steht. Die Hemmungsgründe der Dreijahresfrist werden nicht gerechnet (`offen`).
 * **Berechtigt ist nicht überall tätig:** Nach § 18 darf der Beruf nur im Dienstverhältnis zu den dort genannten Stellen
-  ausgeübt werden. `berechtigtW` sagt darüber nichts.
+  (Abs 1) oder unter Bedingungen im Wege der Arbeitskräfteüberlassung (Abs 2) ausgeübt werden. `berechtigtW` sagt darüber nichts.
 * **Z 1 und Z 2 gelten zusammen:** § 14 Abs 2 verbindet sie mit „und“, und Z 2 spricht von „der strafbaren Handlung“ der Z 1.
 * **„Jedenfalls“:** Der Fall des Abs 2 ist nicht abschließend. Andere Gründe sind die Wertung `sonstUnvertrauenswuerdig`, die
   der Aufrufer ausdrücklich setzt.
@@ -59,14 +59,15 @@ Lesart, dass „jedenfalls“ andere Gründe zulässt; ein Höchstgericht ist da
 
 ## Befunde
 
-* **Verurteilung allein schließt nicht aus (`verurteilung_allein_genuegt_nicht`).**
-* **Verurteilung mit Befürchtung schließt immer aus (`verurteilung_mit_gefahr_schliesst_aus`).**
-* **Ein fehlendes Tatsachenmerkmal (Handlungsfähigkeit, Eignung, Sprache, Nachweis) entscheidet allein (`fehlend_schlaegt_offen`).**
+* **Verurteilung allein schließt nicht aus (`verurteilung_allein_genuegt_nicht_mab`).**
+* **Verurteilung mit Befürchtung nimmt die Vertrauenswürdigkeit (`verurteilung_mit_gefahr_schliesst_aus`):** auf dem Weg des § 14.
+  Die Übergangswege (§ 37) prüft das Modell nicht auf Vertrauenswürdigkeit.
+* **Ein fehlendes Tatsachenmerkmal (Handlungsfähigkeit, Eignung, Sprache, Nachweis) entscheidet allein (`fehlend_schlaegt_offen_mab`).**
 
 ## Nicht modelliert
 
-* @nicht-modelliert 20007997/p14/abs1/z4: der konkrete Qualifikationsnachweis (§§ 15 bis 17) ist eine Eingabe, keine Prüfung.
-* @nicht-modelliert 20007997/p14/abs1/z1: die gesundheitliche Eignung ist eine Eingabe, die das Modell nicht prüft.
+* @nicht-modelliert 20007997/p14/abs1/z4: der konkrete Qualifikationsnachweis (§§ 15 bis 17) nur als Eingabe, keine Prüfung.
+* @nicht-modelliert 20007997/p14/abs1/z1: die gesundheitliche Eignung nur als Eingabe; ob sie vorliegt, prüft das Modell nicht.
 * @nicht-modelliert 20007997/p35: Übergangsrecht der §§ 35 bis 37 im Einzelnen (Weg `uebergang` mit `offen`; § 37 Abs 1 und 3 als Weg `fachdienstNach37`).
 * @nicht-modelliert 20007997/p25/abs1: welche Dienstgeber und ob sie alle Kenntnisse vermitteln: Eingabe `dienstverhaeltnis`.
 * @nicht-modelliert 20007997/p25/abs2: Ort der theoretischen Ausbildung und Bewilligung.
@@ -81,7 +82,7 @@ Lesart, dass „jedenfalls“ andere Gründe zulässt; ein Höchstgericht ist da
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: §§ 14, 25 Abs 4 und 37 Medizinische Assistenzberufe-Gesetz | `verurteilung_allein_genuegt_nicht`, `verurteilung_mit_gefahr_schliesst_aus`, `fehlend_schlaegt_offen`
+-- Modultabelle: §§ 14, 25 Abs 4 und 37 Medizinische Assistenzberufe-Gesetz | `verurteilung_allein_genuegt_nicht_mab`, `verurteilung_mit_gefahr_schliesst_aus`, `fehlend_schlaegt_offen_mab`
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung
 open AustrianLawLean.Grundlagen AustrianLawLean.Grundlagen.Fristende
@@ -130,7 +131,9 @@ inductive Weg where
   /-- §§ 35 bis 36: frühere Sanitätshilfsdienste und Gipsassistenz, mit eigenen Bedingungen. -/
   | uebergang
   /-- § 37 Abs 1 und 3: medizinisch-technischer Fachdienst; er berechtigt ohne Vorbehalt zur Labor- und Röntgenassistenz. Die
-  Eingabe sagt, ob es um einen dieser beiden Berufe geht. -/
+  Eingabe sagt, ob es um einen dieser beiden Berufe geht. **Vorausgesetzt** durch die Wahl des Weges (keine Eingabe): Die Person
+  war beim Inkrafttreten im Fachdienst berechtigt, oder sie hat die Ausbildung bis 31. 12. 2012 begonnen **und erfolgreich
+  absolviert** (§ 37 Abs 1 und 3). Wer die Ausbildung nur begonnen hat, darf diesen Weg nicht wählen. -/
   | fachdienstNach37 (laborOderRoentgen : Bool)
   deriving DecidableEq, Repr
 
@@ -150,7 +153,7 @@ def berechtigtW (stichtag : Datum) (w : Weg) (p : Person) : Wertung :=
   else offen
 
 /-- Vor dem Inkrafttreten der gelesenen Fassung gibt das Modell kein „ja“ und kein „nein“ aus. -/
-theorem vor_fassung_offen (d : Datum) (w : Weg) (p : Person) (h : Datum.lt d fassungAb = true) :
+theorem vor_fassung_offen_mab (d : Datum) (w : Weg) (p : Person) (h : Datum.lt d fassungAb = true) :
     berechtigtW d w p = offen := by
   simp [berechtigtW, Datum.le_eq_false_of_lt fassungAb d h]
 
@@ -179,11 +182,13 @@ def ordinationAb : Datum := ⟨2017, 8, 3⟩
 /-- @key 20007997/p25/abs4
 
 § 25 Abs 4: Ordinationsassistenz in Ausbildung. `dienstverhaeltnis` steht für die Ausbildung nach Abs 1, `aufsicht` für Anleitung
-und Aufsicht. Nach Ablauf der drei Jahre ohne Abschluss erlischt die Berechtigung; bei einem Hemmungsgrund oder einem Ende an
+und Aufsicht, `abschlussNachgewiesen` für den Nachweis der erfolgreichen Absolvierung. Ist er erbracht, ist man nicht mehr in Ausbildung
+(`offen`; die Berechtigung richtet sich dann nach § 14). Kann er nach Ablauf der drei Jahre nicht erbracht werden, erlischt die Berechtigung; bei einem Hemmungsgrund oder einem Ende an
 einem freien Tag `offen`. Vor der Aufnahme der Tätigkeit und vor dem 3. 8. 2017 `offen`. -/
-def ordinationInAusbildungW (stichtag aufnahme : Datum) (hemmung dienstverhaeltnis aufsicht : Bool) (kenntnisse : Wertung) :
-    Wertung :=
-  if Datum.le ordinationAb stichtag ∧ Datum.le aufnahme stichtag then
+def ordinationInAusbildungW (stichtag aufnahme : Datum) (abschlussNachgewiesen hemmung dienstverhaeltnis aufsicht : Bool)
+    (kenntnisse : Wertung) : Wertung :=
+  if abschlussNachgewiesen then offen
+  else if Datum.le ordinationAb stichtag ∧ Datum.le aufnahme stichtag then
     und (und (ofBool dienstverhaeltnis) (ofBool aufsicht))
       (und kenntnisse
         (if hemmung then oder (rechtzeitigMitOderOhneVerschiebung (aufnahme.plusJahre 3) stichtag) offen
@@ -191,22 +196,23 @@ def ordinationInAusbildungW (stichtag aufnahme : Datum) (hemmung dienstverhaeltn
   else offen
 
 /-- Drei Jahre ab 10. 1. 2027 (Ende Donnerstag, 10. 1. 2030): am Tag selbst ja, am Tag danach nein, mit Hemmung offen. -/
-example : ordinationInAusbildungW ⟨2030, 1, 10⟩ ⟨2027, 1, 10⟩ false true true ja = ja ∧
-    ordinationInAusbildungW ⟨2030, 1, 11⟩ ⟨2027, 1, 10⟩ false true true ja = nein ∧
-    ordinationInAusbildungW ⟨2030, 1, 11⟩ ⟨2027, 1, 10⟩ true true true ja = offen ∧
-    ordinationInAusbildungW ⟨2027, 2, 1⟩ ⟨2027, 1, 10⟩ false true false ja = nein ∧
-    ordinationInAusbildungW ⟨2017, 8, 2⟩ ⟨2017, 1, 1⟩ false true true ja = offen := by decide
+example : ordinationInAusbildungW ⟨2030, 1, 10⟩ ⟨2027, 1, 10⟩ false false true true ja = ja ∧
+    ordinationInAusbildungW ⟨2030, 1, 11⟩ ⟨2027, 1, 10⟩ false false true true ja = nein ∧
+    ordinationInAusbildungW ⟨2030, 1, 11⟩ ⟨2027, 1, 10⟩ false true true true ja = offen ∧
+    ordinationInAusbildungW ⟨2027, 2, 1⟩ ⟨2027, 1, 10⟩ false false true false ja = nein ∧
+    ordinationInAusbildungW ⟨2017, 8, 2⟩ ⟨2017, 1, 1⟩ false false true true ja = offen ∧
+    ordinationInAusbildungW ⟨2030, 1, 11⟩ ⟨2027, 1, 10⟩ true false true true ja = offen := by decide
 
-/-- Eine Verurteilung ohne Befürchtung und ohne andere Gründe macht nicht vertrauensunwürdig. -/
-theorem verurteilung_allein_genuegt_nicht (p : Person) (h1 : p.wiederholungBefuerchtet = nein)
+/-- Ausgewiesen (folgt aus der Definition). Eine Verurteilung ohne Befürchtung und ohne andere Gründe macht nicht vertrauensunwürdig. -/
+theorem verurteilung_allein_genuegt_nicht_mab (p : Person) (h1 : p.wiederholungBefuerchtet = nein)
     (h2 : p.sonstUnvertrauenswuerdig = nein) : vertrauenswuerdigW p = ja := by
   cases hv : p.verurteiltNichtGetilgt <;>
     simp [vertrauenswuerdigW, nichtVertrauenswuerdigW, nicht, und, oder, ofBool, hv, h1, h2]
 
 example : vertrauenswuerdigW { musterErfuellt with verurteiltNichtGetilgt := true } = ja :=
-  verurteilung_allein_genuegt_nicht _ rfl rfl
+  verurteilung_allein_genuegt_nicht_mab _ rfl rfl
 
-/-- Verurteilung und Befürchtung zusammen schließen aus, gleich welche anderen Gründe vorliegen. -/
+/-- Ausgewiesen (folgt aus der Definition). Auf dem Weg des § 14: Verurteilung und Befürchtung zusammen schließen aus, gleich welche anderen Gründe vorliegen. -/
 theorem verurteilung_mit_gefahr_schliesst_aus (p : Person) (h1 : p.verurteiltNichtGetilgt = true)
     (h2 : p.wiederholungBefuerchtet = ja) : vertrauenswuerdigW p = nein := by
   cases hs : p.sonstUnvertrauenswuerdig <;>
@@ -214,8 +220,8 @@ theorem verurteilung_mit_gefahr_schliesst_aus (p : Person) (h1 : p.verurteiltNic
 
 example : vertrauenswuerdigW musterVerurteiltMitGefahr = nein := verurteilung_mit_gefahr_schliesst_aus _ rfl rfl
 
-/-- Fehlt eines der vier Tatsachenmerkmale, ist das Ergebnis „nein“, auch bei offenen Wertungen. -/
-theorem fehlend_schlaegt_offen (p : Person) (h : p.handlungsfaehig = false ∨ p.gesundheitlichGeeignet = false ∨
+/-- Ausgewiesen (folgt aus der Definition). Fehlt eines der vier Tatsachenmerkmale, ist das Ergebnis „nein“, auch bei offenen Wertungen. -/
+theorem fehlend_schlaegt_offen_mab (p : Person) (h : p.handlungsfaehig = false ∨ p.gesundheitlichGeeignet = false ∨
     p.sprachkenntnisse = false ∨ p.qualifikationsnachweis = false) : voraussetzungenW p = nein := by
   cases hf : p.handlungsfaehig <;> cases hg : p.gesundheitlichGeeignet <;>
     cases hs : p.sprachkenntnisse <;> cases hq : p.qualifikationsnachweis <;>
@@ -223,6 +229,6 @@ theorem fehlend_schlaegt_offen (p : Person) (h : p.handlungsfaehig = false ∨ p
     simp [voraussetzungenW, und, ofBool, hf, hg, hs, hq, hv] <;> simp [hf, hg, hs, hq] at h
 
 example : voraussetzungenW { musterErfuellt with sprachkenntnisse := false, sonstUnvertrauenswuerdig := offen } = nein :=
-  fehlend_schlaegt_offen _ (Or.inr (Or.inr (Or.inl rfl)))
+  fehlend_schlaegt_offen_mab _ (Or.inr (Or.inr (Or.inl rfl)))
 
 end AustrianLawLean.MABG.Berechtigung

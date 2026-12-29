@@ -12,6 +12,7 @@ Gelesene frühere Fassungen: § 2 `NOR40124544` (1. 7. 2011 bis 31. 12. 2016), `
 ## Geltungsbeginn
 
 * **§ 2 Abs 1 (Zeit bei Gericht).** Fünf Monate bis 31. 12. 2016, sieben Monate vom 1. 1. 2017 bis 30. 6. 2025, seit 1. 7. 2025 wieder fünf. Wer bis 31. 12. 2016 die Zulassung zur Gerichtspraxis beantragt hat (mit allen Voraussetzungen), bleibt nach Art VII BGBl. I Nr. 39/2016 bei fünf Monaten; wer sie bis 30. 6. 2025 beantragt hat, bleibt nach § 29 Abs 3 bei der Fassung davor. `gerichtMindestMonate` nimmt den Tag der Prüfung und den Antrag auf Gerichtspraxis; Prüfungen vor dem 1. 1. 2017 sind `none`.
+* **Ältere Studien (Art XVII § 6 BGBl. I Nr. 111/2007).** § 2 Abs 1 und § 7 RAPG in dieser Fassung sind erst auf rechtswissenschaftliche Studien anzuwenden, die nach dem 31. August 2009 begonnen werden. Für bis dahin begonnene Studien ist die frühere Fassung nicht gelesen: `voraussetzungen` gibt `none`; `gerichtMindestMonate` setzt ein später begonnenes Studium voraus.
 * **§ 10 Abs 3 und 4 (BGBl. I Nr. 63/2026).** Die Absätze 3 und 4 (Verhinderung, Sperre, Abbruch) gibt es erst für Anträge auf Zulassung nach dem 31. Juli 2026 (§ 29 Abs 4). Die Fassung davor regelte sie nicht: Ergebnis `nichtGeregelt`.
 * **§ 18 Abs 1 (Abstand).** Zwei Wochen für Anträge bis 31. 3. 2020, seither drei (§ 29 Abs 2). Die Fassung von 2026 hat die Zahl nicht geändert.
 * **§§ 9 und 19.** Vier und zwei Wochen Vorlauf standen schon in der früheren Fassung; kein Stichtag nötig.
@@ -19,7 +20,7 @@ Gelesene frühere Fassungen: § 2 `NOR40124544` (1. 7. 2011 bis 31. 12. 2016), `
 
 ## Rechtsprechung
 
-Abgefragt am 29. 12. 2026: `judikatur "RAPG"` (VwGH 19, Justiz 13, BVwG 1 Treffer). Zu den modellierten Stellen:
+Abgefragt am 29. 12. 2026: `judikatur "RAPG"`. Die Trefferliste ist nicht gespeichert, die Rechtssätze wurden in der zweiten Prüfung nicht erneut abgerufen. Zu den modellierten Stellen:
 
 * OGH (Berufungskommission), RS0071781 (ECLI:AT:OGH0002:1990:RS0071781), zu § 2 RAO in der Fassung des RAPG: eine Anrechnung verlangt eine hauptberufliche Verwendung, die keine andere Haupttätigkeit beeinträchtigt. Die Monate in `Verwendung` sind solche anrechenbaren Monate.
 * RS0071970 (ECLI:AT:OGH0002:1989:RS0071970), zu § 6 Abs 1: die Kammer hat bei der Zulassung kein Veto (§ 6 Abs 1 ist nicht modelliert).
@@ -29,7 +30,7 @@ Keiner der gelesenen Rechtssätze zu den modellierten Paragraphen entscheidet ei
 
 ## Befunde
 
-* Wer die Gerichtspraxis zwischen dem 1. 1. 2017 und dem 30. 6. 2025 beantragt hat, braucht sieben Monate bei Gericht, auch wenn die Prüfung nach dem 1. 7. 2025 abgelegt wird (`sieben_monate_fuer_alte_praxis`).
+* Wer die Gerichtspraxis zwischen dem 1. 1. 2017 und dem 30. 6. 2025 beantragt hat, braucht sieben Monate bei Gericht, mit allen Voraussetzungen bei der Antragstellung, auch wenn die Prüfung nach dem 1. 7. 2025 abgelegt wird (`sieben_monate_bei_antrag_2017_bis_2025`).
 * Verhinderung, Sperre und Abbruch sind erst für Anträge nach dem 31. 7. 2026 geregelt (`vor_2026_nicht_geregelt`).
 * Zählt ein Antritt nicht, weil die mündliche Prüfung nicht binnen zwei Jahren folgte, bleibt die Höchstzahl drei unberührt (`nicht_abgeschlossen_zaehlt_nicht`).
 
@@ -39,7 +40,8 @@ Keiner der gelesenen Rechtssätze zu den modellierten Paragraphen entscheidet ei
 * **Fristen rückwärts (§§ 9, 19).** Genau 28 (14) Tage vorher genügt. Fällt dieser Tag auf einen Sonntag oder Feiertag, ist offen, ob der vorige Werktag maßgeblich ist (`mindestensVorher`).
 * **§ 6 Abs 2.** ‚Frühestens sechs Monate vor‘: Erfüllung höchstens sechs Kalendermonate nach dem Antrag (`Datum.plusMonate`); führt nur das Zurückzählen von der Erfüllung dazu (Monatsende), ist es offen.
 * **§ 10 Abs 3 Satz 3.** Die zwei Jahre enden am selben Kalendertag; fällt er auf einen freien Tag, ist der Werktag danach offen.
-* **§ 10 Abs 4 Satz 1.** ‚Frühestens sechs Monate nach‘: der Tag nach sechs Kalendermonaten genügt.
+* **§ 10 Abs 4 Satz 1.** ‚Frühestens sechs Monate nach‘: vor dem Tag, der sechs Kalendermonate nach dem Termin liegt, `nein`, danach `ja`, an diesem Tag selbst `offen`.
+* **§ 18 Abs 1 für Anträge bis 31. 3. 2020.** Die Fassung seit 1. 8. 2026 hat keine eigene Antragsregel zu § 18; dass für alte Anträge weiter zwei Wochen gelten, ist eine Lesart.
 * **§ 23.** Außergewöhnlich geht vor beträchtlich.
 * **Wertungen:** ‚unvorhergesehen oder unabwendbar‘ (§ 10 Abs 3), ‚beträchtlich‘ und ‚außergewöhnlich‘ (§ 23).
 
@@ -53,7 +55,7 @@ Keiner der gelesenen Rechtssätze zu den modellierten Paragraphen entscheidet ei
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 2, 6, 9, 10, 16, 18, 19, 23 bis 25 RAPG (Zulassung zur Rechtsanwaltsprüfung, Termine, Verhinderung, Wiederholung, Ergebnis) | `sieben_monate_fuer_alte_praxis`, `vor_2026_nicht_geregelt`, `nach_wartefrist_ja`
+-- Modultabelle: §§ 2, 6, 9, 10, 16, 18, 19, 23 bis 25 RAPG (Zulassung zur Rechtsanwaltsprüfung, Termine, Verhinderung, Wiederholung, Ergebnis) | `sieben_monate_bei_antrag_2017_bis_2025`, `vor_2026_nicht_geregelt`, `nach_wartefrist_ja`
 
 namespace AustrianLawLean.RAPG.Pruefung
 
@@ -126,11 +128,25 @@ def verwendungErfuellt (gerichtMin : Nat) (v : Verwendung) : Bool :=
   v.studium && v.ausbildungsveranstaltungen && decide (36 ≤ v.gesamtMonate) && decide (gerichtMin ≤ v.gerichtMonate) &&
     decide (24 ≤ v.anwaltMonate) && decide (v.gerichtMonate + v.anwaltMonate ≤ v.gesamtMonate)
 
-/-- § 2 Abs 1 und 2 in der Fassung, die für eine Prüfung an diesem Tag gilt; `none` für Prüfungen vor 2017. -/
-def voraussetzungen (pruefungstag : Datum) (gp : Option GpAntrag) (v : Verwendung) : Option Bool :=
-  (gerichtMindestMonate pruefungstag gp).map (verwendungErfuellt · v)
+/-- § 2 Abs 1 und 2 in der Fassung, die für eine Prüfung an diesem Tag gilt; `none` für Prüfungen vor 2017 und für Studien, die bis
+    31. 8. 2009 begonnen wurden (`studiumBisAugust2009`; Art XVII § 6 BGBl. I Nr. 111/2007, frühere Fassung nicht gelesen). -/
+def voraussetzungen (pruefungstag : Datum) (gp : Option GpAntrag) (studiumBisAugust2009 : Bool) (v : Verwendung) : Option Bool :=
+  if studiumBisAugust2009 then none
+  else (gerichtMindestMonate pruefungstag gp).map (verwendungErfuellt · v)
 
-/-- Ab 2017 verlangt § 2 von Personen ohne alten Gerichtspraxis-Antrag bis 30. 6. 2025 sieben Monate, danach fünf. -/
+/-- **§ 29 Abs 3:** Bei einem Antrag auf Gerichtspraxis zwischen dem 1. 1. 2017 und dem 30. 6. 2025 (mit allen Voraussetzungen) sind es
+    für jeden Prüfungstag ab 2017 sieben Monate. -/
+theorem sieben_monate_bei_antrag_2017_bis_2025 (p g : Datum) (hp : Datum.lt p ⟨2017, 1, 1⟩ = false)
+    (h1 : Datum.le g ⟨2016, 12, 31⟩ = false) (h2 : Datum.le g ⟨2025, 6, 30⟩ = true) :
+    gerichtMindestMonate p (some ⟨g, true⟩) = some 7 := by
+  unfold gerichtMindestMonate
+  cases h7 : Datum.lt p ⟨2025, 7, 1⟩ <;> simp [hp, h1, h2]
+
+example : gerichtMindestMonate ⟨2030, 1, 1⟩ (some ⟨⟨2020, 5, 5⟩, true⟩) = some 7 :=
+  sieben_monate_bei_antrag_2017_bis_2025 _ _ (by decide) (by decide) (by decide)
+
+/-- Ohne Antrag auf Gerichtspraxis, auf den eine Übergangsregel passt, sind es für Prüfungen vom 1. 1. 2017 bis 30. 6. 2025 sieben Monate,
+    ab 1. 7. 2025 fünf. -/
 theorem ohne_praxisantrag (a : Datum) (h : Datum.lt a ⟨2017, 1, 1⟩ = false) :
     gerichtMindestMonate a none = some (if Datum.lt a ⟨2025, 7, 1⟩ then 7 else 5) := by
   unfold gerichtMindestMonate
@@ -156,8 +172,9 @@ example : verwendungErfuellt 5 ⟨true, true, 60, 4, 56⟩ = false := anwalt_ers
 example : verwendungErfuellt 5 ⟨true, true, 36, 5, 24⟩ = true ∧ verwendungErfuellt 5 ⟨true, true, 35, 5, 24⟩ = false ∧
     verwendungErfuellt 5 ⟨true, true, 36, 5, 23⟩ = false ∧ verwendungErfuellt 5 ⟨true, true, 36, 32, 24⟩ = false ∧
     verwendungErfuellt 5 ⟨false, true, 36, 5, 24⟩ = false ∧ verwendungErfuellt 5 ⟨true, false, 36, 5, 24⟩ = false := by decide
-example : voraussetzungen ⟨2027, 1, 15⟩ (some ⟨⟨2024, 1, 1⟩, true⟩) ⟨true, true, 36, 6, 24⟩ = some false ∧
-    voraussetzungen ⟨2027, 1, 15⟩ none ⟨true, true, 36, 6, 24⟩ = some true := by decide
+example : voraussetzungen ⟨2027, 1, 15⟩ (some ⟨⟨2024, 1, 1⟩, true⟩) false ⟨true, true, 36, 6, 24⟩ = some false ∧
+    voraussetzungen ⟨2027, 1, 15⟩ none false ⟨true, true, 36, 6, 24⟩ = some true ∧
+    voraussetzungen ⟨2027, 1, 15⟩ none true ⟨true, true, 36, 6, 24⟩ = none := by decide
 
 /-- § 6 Abs 2: der Antrag kann frühestens sechs Monate vor Erfüllung der zeitlichen Voraussetzungen gestellt werden. -/
 def antragFruehGenug (antrag erfuellung : Datum) : Wertung :=
@@ -165,7 +182,7 @@ def antragFruehGenug (antrag erfuellung : Datum) : Wertung :=
   else if Datum.le (monateZurueck erfuellung 6) antrag then .offen
   else .nein
 
-/-- Wer alle Zeiten beim Antrag schon erfüllt hat, ist nie zu früh (§ 6 Abs 2). -/
+/-- Beispiele zu § 6 Abs 2: Zeiten schon erfüllt, genau sechs Monate voraus, ein Tag mehr, Monatsende. -/
 example : antragFruehGenug ⟨2027, 1, 1⟩ ⟨2026, 12, 1⟩ = .ja ∧ antragFruehGenug ⟨2027, 1, 1⟩ ⟨2027, 7, 1⟩ = .ja ∧
     antragFruehGenug ⟨2027, 1, 1⟩ ⟨2027, 7, 2⟩ = .nein ∧ antragFruehGenug ⟨2027, 2, 28⟩ ⟨2027, 8, 31⟩ = .offen := by decide
 
@@ -275,13 +292,17 @@ theorem abbruch_monoton (a : Datum) : WertungSchnittstelle.Monoton (abbruch a) :
     · simp only [hn]; exact Or.inr rfl
   · subst h; exact Or.inr rfl
 
-/-- § 10 Abs 4 Satz 1: neuer Antritt frühestens sechs Monate nach dem unbesucht gebliebenen Termin.
-    Nur für Anträge nach dem 31. 7. 2026, sonst `none`. -/
-def antrittNachSperre (antrag termin antritt : Datum) : Option Bool :=
-  if neueFassung10 antrag then some (Datum.le (Datum.plusMonate termin 6) antritt) else none
+/-- § 10 Abs 4 Satz 1: neuer Antritt frühestens sechs Monate nach dem unbesucht gebliebenen Termin. Am Tag sechs Monate danach
+    selbst `offen` (Lesart, siehe Kopf). Nur für Anträge nach dem 31. 7. 2026, sonst `none`. -/
+def antrittNachSperre (antrag termin antritt : Datum) : Option Wertung :=
+  if neueFassung10 antrag then
+    some (if Datum.lt antritt (Datum.plusMonate termin 6) then .nein
+      else if antritt = Datum.plusMonate termin 6 then .offen else .ja)
+  else none
 
-example : antrittNachSperre ⟨2026, 8, 1⟩ ⟨2027, 3, 15⟩ ⟨2027, 9, 15⟩ = some true ∧
-    antrittNachSperre ⟨2026, 8, 1⟩ ⟨2027, 3, 15⟩ ⟨2027, 9, 14⟩ = some false ∧
+example : antrittNachSperre ⟨2026, 8, 1⟩ ⟨2027, 3, 15⟩ ⟨2027, 9, 14⟩ = some .nein ∧
+    antrittNachSperre ⟨2026, 8, 1⟩ ⟨2027, 3, 15⟩ ⟨2027, 9, 15⟩ = some .offen ∧
+    antrittNachSperre ⟨2026, 8, 1⟩ ⟨2027, 3, 15⟩ ⟨2027, 9, 16⟩ = some .ja ∧
     antrittNachSperre ⟨2026, 7, 31⟩ ⟨2027, 3, 15⟩ ⟨2027, 9, 14⟩ = none := by decide
 
 /-- § 10 Abs 3 Satz 2: Verneint der Präses das Ereignis, ist über Antrag des Prüfungswerbers mit Bescheid zu entscheiden. -/
@@ -353,7 +374,7 @@ example : wartefristZulaessig 3 = true ∧ wartefristZulaessig 12 = true ∧ war
 def wiederholungNachWartefrist (pruefung : Datum) (monate : Nat) (antrag antritt : Datum) : Wertung :=
   nachAblauf (Datum.plusMonate pruefung monate) (if Datum.lt ⟨2020, 3, 31⟩ pruefung then antritt else antrag)
 
-/-- Nach Ablauf der Wartefrist (und des freien Tages danach) steht sie dem Antritt nicht mehr entgegen. -/
+/-- Für Prüfungen ab dem 1. 4. 2020: nach Ablauf der Wartefrist (und des freien Tages danach) steht sie dem Antritt nicht mehr entgegen. -/
 theorem nach_wartefrist_ja (p : Datum) (m : Nat) (antrag antritt : Datum) (h1 : Datum.lt ⟨2020, 3, 31⟩ p = true)
     (h2 : Datum.lt antritt (Datum.plusMonate p m) = false)
     (h3 : Datum.lt (Fristende.fristendeAvg33 (Datum.plusMonate p m)) antritt = true) :
@@ -408,7 +429,7 @@ theorem ergebnis_monoton (b : Bool) :
     cases b <;> (first | exact Or.inr rfl | skip) <;>
     (try cases x2) <;> (try cases x1) <;> simp [ergebnis]
 
-/-- Ohne Bestehen gibt es keine höhere Bewertung. -/
+/-- Ausgewiesen (Entfaltung von `ergebnis`): ohne Bestehen gibt es keine höhere Bewertung. -/
 theorem hoehere_bewertung_setzt_bestehen (b a : Wertung) : ergebnis false b a = .nichtBestanden := by
   simp [ergebnis]
 

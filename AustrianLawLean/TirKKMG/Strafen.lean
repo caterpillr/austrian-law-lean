@@ -17,7 +17,9 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Nicht abgefragt. Das Modell trifft keine Rechtsprechungsaussage zu § 28.
+Abfrage am 29. 12. 2026 beim RIS nach der Norm ‚Krisen- und Katastrophenmanagementgesetz‘ (Rechtssätze bei VwGH und
+Landesverwaltungsgerichten, Entscheidungstexte bei VwGH und Landesverwaltungsgerichten): keine Treffer. Das Modul stützt sich auf keine
+Entscheidung.
 
 ## Befunde
 
@@ -26,9 +28,7 @@ Nicht abgefragt. Das Modell trifft keine Rechtsprechungsaussage zu § 28.
 * **Verschulden, wo der Text es nennt (`vu_lit_a_ohne_grund_nein`, `vu_lit_b_ohne_verschulden_nein`)**: Lit a verlangt „ohne hinreichenden Grund“,
   lit b und c „vorsätzlich oder grob fahrlässig“. Fehlt das Merkmal, ist es für diese Buchstaben `nein`. Für lit d bis n nennt der Text kein
   Verschulden; dort genügt das Verhalten (VStG § 5 nicht geprüft).
-* **Zwei Strafrahmen (`hoechstbetrag_cent`)**: Abs 1 erlaubt bis 720 Euro, Abs 2 (Betreiber nach § 12 Abs 4) bis 3.700 Euro. Obergrenzen, keine Mindestbeträge.
-* **Kostenersatz auch mittelbar (`kostenersatz`)**: Abs 4 verlangt nur, dass der Ersatzpflichtige die Katastrophe herbeigeführt und dadurch
-  Maßnahmen veranlasst hat, auch mittelbar. Kein Verschulden genannt: die Eingabe ist die Herbeiführung. Die Höhe rechnet das Modell nicht.
+* **Zwei Strafrahmen (`tir_hoechstbetrag_cent`)**: Abs 1 erlaubt bis 720 Euro, Abs 2 (Betreiber nach § 12 Abs 4) bis 3.700 Euro. Obergrenzen, keine Mindestbeträge.
 * **Vor dem 1. September 2025 (`uebertretungAm`)**: Für Taten vor dem 1. September 2025 gilt die frühere Fassung von § 28, deren Inhalt das Modell nicht prüft; dort `offen`.
 
 ## Geltungsbeginn
@@ -43,11 +43,11 @@ Nicht abgefragt. Das Modell trifft keine Rechtsprechungsaussage zu § 28.
 * Der Versuch (Abs 3): nur der Satz, dass er strafbar ist; eine eigene Strafe ist nicht berechnet.
 * Das Verhältnis zu gerichtlich strafbaren Handlungen (nicht im Text, nicht modelliert).
 * Die Beträge der früheren Fassung (vor 1. September 2025).
-* Der Kostenersatz nach Abs 4 an Land oder Gemeinde im Einzelnen (wer ist Gläubiger, Verfahren).
+* Der Kostenersatz nach Abs 4 (wer, wenn auch mittelbar, durch die Herbeiführung einer Katastrophe Maßnahmen veranlasst).
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: § 28 Tiroler Krisen- und Katastrophenmanagementgesetz 2025 | `vu_lit_a_ohne_grund_nein`, `hoechstbetrag_cent`
+-- Modultabelle: § 28 Tiroler Krisen- und Katastrophenmanagementgesetz 2025 | `vu_lit_a_ohne_grund_nein`, `tir_hoechstbetrag_cent`
 
 namespace AustrianLawLean.TirKKMG.Strafen
 
@@ -74,7 +74,7 @@ structure Tat where
   verhaltenLiegtVor : Bool
   /-- Das Merkmal des Buchstabens liegt vor: „ohne hinreichenden Grund“ (lit a) bzw. „vorsätzlich oder grob fahrlässig“ (lit b, c).
       Ohne Wirkung bei `sonst` und `betreiberNotfallplan`. -/
-  merkmal : Bool
+  merkmal : Wertung
 
 /-- Ob eine Verwaltungsübertretung nach § 28 Abs 1 oder 2 vorliegt. Fehlt das Verhalten, ist es `nein`. Verlangt der Buchstabe ein Merkmal,
     fehlt es: `nein`. Sonst `ja` (VStG § 5 nicht geprüft). `nein` heißt nicht „erlaubt“. -/
@@ -83,20 +83,20 @@ def Tat.uebertretung (t : Tat) : Wertung :=
   else match t.art with
     | .sonst => .ja
     | .betreiberNotfallplan => .ja
-    | _ => if t.merkmal then .ja else .nein
+    | _ => t.merkmal
 
 /-- Ohne das Verhalten gibt es keine Verwaltungsübertretung nach § 28 (`nein`, für jede Gruppe). -/
-theorem vu_ohne_verhalten_nein (a : Art) (m : Bool) :
+theorem vu_ohne_verhalten_nein (a : Art) (m : Wertung) :
     (Tat.mk a false m).uebertretung = .nein := by
   cases a <;> cases m <;> decide
 
 /-- Lit a ohne „ohne hinreichenden Grund“ ist keine Übertretung nach diesem Buchstaben. -/
 theorem vu_lit_a_ohne_grund_nein :
-    (Tat.mk .ohneGrund true false).uebertretung = .nein ∧ (Tat.mk .ohneGrund true true).uebertretung = .ja := by decide
+    (Tat.mk .ohneGrund true .nein).uebertretung = .nein ∧ (Tat.mk .ohneGrund true .ja).uebertretung = .ja := by decide
 
 /-- Lit b und c: ohne „vorsätzlich oder grob fahrlässig“ ist es `nein`, auch wenn die Behinderung vorliegt. -/
 theorem vu_lit_b_ohne_verschulden_nein :
-    (Tat.mk .vorsatzOderGrob true false).uebertretung = .nein ∧ (Tat.mk .vorsatzOderGrob true true).uebertretung = .ja := by decide
+    (Tat.mk .vorsatzOderGrob true .nein).uebertretung = .nein ∧ (Tat.mk .vorsatzOderGrob true .ja).uebertretung = .ja := by decide
 
 /-- Stichtag: Fassung LTI40052608 seit 1. September 2025. -/
 def stichtag : Datum := ⟨2025, 9, 1⟩
@@ -107,8 +107,8 @@ def uebertretungAm (tatzeit : Datum) (t : Tat) : Wertung :=
   if Datum.lt tatzeit stichtag then .offen else t.uebertretung
 
 /-- Nicht-Leerheit: eine Tat am 31. August 2025 bleibt `offen`, am 1. September 2025 gilt die Fassung. -/
-example : uebertretungAm ⟨2025, 8, 31⟩ (Tat.mk .sonst true true) = .offen ∧
-    uebertretungAm ⟨2025, 9, 1⟩ (Tat.mk .sonst true true) = .ja := by decide
+example : uebertretungAm ⟨2025, 8, 31⟩ (Tat.mk .sonst true .ja) = .offen ∧
+    uebertretungAm ⟨2025, 9, 1⟩ (Tat.mk .sonst true .ja) = .ja := by decide
 
 /-- Strafrahmen in Cent: 720 Euro (Abs 1), 3.700 Euro (Abs 2, Betreiber). -/
 def hoechstbetragCent (a : Art) : Nat :=
@@ -116,20 +116,12 @@ def hoechstbetragCent (a : Art) : Nat :=
   | .betreiberNotfallplan => 370000
   | _ => 72000
 
-/-- Die Grenzen der beiden Strafrahmen: 720 Euro und 3.700 Euro. -/
-theorem hoechstbetrag_cent :
+/-- Ausgewiesen (Konstanten). Die Grenzen der beiden Strafrahmen: 720 Euro und 3.700 Euro. -/
+theorem tir_hoechstbetrag_cent :
     hoechstbetragCent .sonst = 72000 ∧ hoechstbetragCent .betreiberNotfallplan = 370000 := by decide
 
 /-- Grenze: 720 Euro sind der Höchstbetrag nach Abs 1, 721 Euro nicht. -/
-theorem hoechstbetrag_grenze :
+theorem tir_hoechstbetrag_grenze :
     72000 ≤ hoechstbetragCent .ohneGrund ∧ ¬ (72001 ≤ hoechstbetragCent .ohneGrund) := by decide
-
-/-- Kostenersatz nach § 28 Abs 4: wer, wenn auch mittelbar, durch die Herbeiführung einer Katastrophe Maßnahmen veranlasst, hat die Kosten zu
-    ersetzen. Eingabe: die Herbeiführung und die Veranlassung liegen vor. Die Höhe rechnet das Modell nicht. -/
-def kostenersatz (herbeigefuehrtUndVeranlasst : Bool) : Wertung :=
-  if herbeigefuehrtUndVeranlasst then .ja else .nein
-
-/-- Nicht-Leerheit: ohne Herbeiführung kein Kostenersatz nach Abs 4 (`nein`), mit ihr `ja`. -/
-example : kostenersatz false = .nein ∧ kostenersatz true = .ja := by decide
 
 end AustrianLawLean.TirKKMG.Strafen

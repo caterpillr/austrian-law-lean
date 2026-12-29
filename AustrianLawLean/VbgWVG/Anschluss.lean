@@ -53,7 +53,7 @@ Zu § 4 (Anschlusszwang, Anschlussrecht) und § 3 (Versorgungsbereich) ergaben d
 * `grenze_100m`: Der Abstand von 100 m ist noch eingehalten, 100 m und ein Zentimeter nicht. Ob ein Grundstück überhaupt
   in den Versorgungsbereich darf (bebaut oder zur Bebauung bestimmt, Verordnung), prüft die Funktion nicht.
 * `kein_recht_neben_zwang`: Solange der Zwang besteht, ist das Ergebnis `zwang`, nie `recht` (für jede Eingabe).
-* `recht_ohne_zwang`: Ohne Zwang und mit verneinten Bedingungen des Abs 4 entsteht das Anschlussrecht.
+* `recht_ohne_zwang`: Zum Beispiel außerhalb des Versorgungsbereichs, ohne nötige Rechte nach § 9, entsteht das Anschlussrecht.
 
 ## Nicht modelliert
 
@@ -70,7 +70,7 @@ Zu § 4 (Anschlusszwang, Anschlussrecht) und § 3 (Versorgungsbereich) ergaben d
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: §§ 3, 4, 11 Vlbg. WVG | `grenze_100m`, `kein_recht_neben_zwang`
+-- Modultabelle: §§ 3, 4, 11 Vlbg. WVG | `feststehende_ausnahme_wirkt`, `eisenbahn_nicht_fuer_wohnhaus`
 
 namespace AustrianLawLean.VbgWVG.Anschluss
 
@@ -104,7 +104,8 @@ structure Bauwerk where
   ausnahmeBewilligt : Bool
   /-- § 4 Abs 2 lit b: Anschluss würde die Leistungsfähigkeit überfordern. -/
   leistungsUeberfordert : Option Bool
-  /-- § 4 Abs 2 lit c: Weiterbenutzung einer eigenen Anlage gefährdet die Gesundheit nicht. -/
+  /-- § 4 Abs 2 lit c: die Weiterbenutzung einer bestehenden eigenen Anlage gefährdet die Gesundheit nicht (`some true` nur,
+      wenn die Anlage schon besteht; ein erst geplanter Brunnen befreit nicht). -/
   eigeneAnlageUnbedenklich : Option Bool
   /-- § 4 Abs 2 lit d: vorübergehender Zweck, ohne Anschlussvorschreibung durch die Behörde. -/
   voruebergehend : Option Bool
@@ -164,10 +165,11 @@ def muster : Bauwerk :=
     eigeneAnlageUnbedenklich := some false, voruebergehend := some false,
     ausbauWiderspricht := some false, leistungUebersteigt := some false, rechteNoetig := some false }
 
+/-- Ausgewiesen: entfaltet nur die Grenze von 100 m. -/
 theorem grenze_100m : innerhalbEntfernungsgrenze 10000 = true ∧ innerhalbEntfernungsgrenze 10001 = false := by
   decide
 
-/-- Für jede Eingabe: Besteht der Zwang, ist der Anspruch `zwang`, nicht `recht`. -/
+/-- Ausgewiesen (folgt unmittelbar aus `anspruch`): Besteht der Zwang, ist der Anspruch `zwang`, nicht `recht`. -/
 theorem kein_recht_neben_zwang (b : Bauwerk) (h : zwang b = .zwang) : anspruch b = .zwang := by
   simp [anspruch, h]
 

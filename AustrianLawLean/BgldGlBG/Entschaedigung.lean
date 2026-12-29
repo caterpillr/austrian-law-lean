@@ -21,7 +21,7 @@ und Beträge des bisherigen Gesetzes. Für frühere Fälle ist das Ergebnis nich
 
 ## Befunde
 
-* **Mindestbetrag 1 500 Euro bei Belästigung, drei Stellen.** Nach § 30 Abs 3 (vertraglich Bedienstete und Beamtinnen oder Beamte
+* **Mindestbetrag 1 500 Euro bei Belästigung, zwei Stellen.** Nach § 30 Abs 3 (vertraglich Bedienstete und Beamtinnen oder Beamte
   nach § 32 Abs 9) und nach § 39 Abs 2 (Antidiskriminierung) hat die belästigte Person „mindestens 1 500 Euro“ als Entschädigung,
   „soweit der Nachteil nicht in einer Vermögenseinbuße besteht“. Für die Entschädigung der persönlichen Beeinträchtigung bei den
   übrigen Ansprüchen nennt das Gesetz keinen Mindestbetrag. Die Bewerbung hat einen eigenen Betrag (§ 22 Abs 2).
@@ -44,6 +44,7 @@ und Beträge des bisherigen Gesetzes. Für frühere Fälle ist das Ergebnis nich
 
 ## Nicht modelliert
 
+* Die Diskriminierungsverbote selbst, die Rechtfertigungsgründe, das Benachteiligungsverbot und die Rechtsfolgen der Beendigung: modelliert sind nur Entschädigung, Bewerbungsersatz, Fristdauern und Beweislast.
 * Die Hemmung der Fristen nach § 32 Abs 11 (Antrag auf Schlichtungsverfahren nach § 56, Prüfung bei der
   Gleichbehandlungsbeauftragten oder der -kommission). Die Fristen hier gelten ohne Hemmung.
 * Das Fristende (Wochenende, Feiertag, § 33 AVG oder § 903 ABGB). Hier wird nur die Dauer genannt.
@@ -53,8 +54,9 @@ und Beträge des bisherigen Gesetzes. Für frühere Fälle ist das Ergebnis nich
   erfasst.
 * Der Zusatzbeweis bei Belästigung: der Rechtsträger muss beweisen, dass eine Abhilfe nicht schuldhaft unterlassen wurde
   (§ 33 Abs 3 Satz 3, § 40 Abs 2 Satz 3).
-* Die Übergangsbestimmung § 67 Abs 11: Für eine Ausschreibung, die vor dem Inkrafttreten erfolgt ist, gelten §§ 7 bis 9 nicht; es
-  gelten die Regeln des bisherigen Gesetzes, und dessen Fristen und Beträge sind nicht modelliert.
+* Die Übergangsbestimmung § 67 Abs 11: War eine Ausschreibung beim Inkrafttreten schon erfolgt, gelten für diese Aufnahme statt
+  der §§ 7 bis 9 (Einreihung, Ausschreibung, Auswahl) die §§ 7 und 8 Bgld. ADG und §§ 4 bis 6 Bgld. L-GBG (Fassung LGBl. Nr. 40/2026).
+  Diese sind nicht modelliert.
 * Die Entgelttransparenz (§§ 13 bis 17), die Frauenförderung (§§ 18 bis 21) und die Organe (§§ 43 bis 66): Verwaltungs- und
   Berichtspflichten ohne eigene Rechtsfolge für Betroffene.
 * Die Abgrenzung zur Hoheitsverwaltung im Einzelfall (§ 39 Abs 4 Satz 1): ein Eingabeparameter, hier nicht modelliert.
@@ -69,7 +71,7 @@ Landesverwaltungsgericht): keine Treffer. Das Gesetz gilt erst seit 1. 10. 2026.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 22 Abs 2, § 30 Abs 3, § 32 Abs 1 bis 9, § 33 und § 40 Bgld. GADG, § 39 Abs 2 und 4 | `fristFuer_bewerbung`, `mindestEntschaedigung_belaestigung_ohne_vermoegensschaden`, `ersatzBewerbung_zweite_ziffer_hoechstens`, `gegenbeweis_nur_bei_glaubhaft`
+-- Modultabelle: § 22 Abs 2, § 30 Abs 3, § 32 Abs 1 bis 9, § 33 und § 40 Bgld. GADG, § 39 Abs 2 und 4 | `fristFuer`, `mindestEntschaedigung`, `ersatzBewerbung`, `beweisfolgeEntgelt`
 
 namespace AustrianLawLean.BgldGlBG
 
@@ -134,10 +136,10 @@ def fristFuer : Anspruch → Option Frist
   | .hoheitsverwaltung => none
 
 /-- Ausgewiesen (Entfaltung der Tabelle): Bewerbung sechs Monate, Anfechtung einer Kündigung 14 Tage. -/
-example : fristFuer .bewerbung = some (.monate 6) := rfl
+example : fristFuer .bewerbung = some (.monate 6) ∧ fristFuer .anfechtungKuendigung = some (.tage 14) := ⟨rfl, rfl⟩
 
 /-- Nicht-Leerheit: die Anfechtungsfrist (Tage) und die Verjährung (Jahre) sind verschieden. -/
-example : ∃ a f, fristFuer a = some f ∧ f = .jahre 3 := ⟨.belaestigungDienst, .jahre 3, rfl, rfl⟩
+example : fristFuer .anfechtungKuendigung ≠ fristFuer .belaestigungDienst := by decide
 
 /-- Grenzfall: die Hoheitsverwaltung hat im Gesetz keine Frist (`none`), die Belästigung drei Jahre. -/
 example : fristFuer .hoheitsverwaltung = none ∧ fristFuer .belaestigungAntidiskriminierung = some (.jahre 3) := ⟨rfl, rfl⟩
@@ -179,7 +181,8 @@ example : mindestEntschaedigung .bewerbung .ja = .keiner := rfl
 
 /-- Ergebnis des Bewerbungsersatzes nach § 22 Abs 2. `mindestens n`: Ziffer 1, drei Monatsbezüge. `hoechstens n`:
 Ziffer 2, bis zu drei Monatsbezüge der Gehaltsstufe 2 der Dienstklasse V. `nachAllgemeinem`: weder Ziffer 1 noch
-Ziffer 2 trifft zu; dann setzt § 22 Abs 2 keinen Betrag, es gilt nur der allgemeine Ersatz des Vermögensschadens. -/
+Ziffer 2 trifft zu; dann setzt § 22 Abs 2 keinen Betrag, es gelten die allgemeinen Ansprüche nach § 22 Abs 1
+(Vermögensschaden und Entschädigung für die persönliche Beeinträchtigung). -/
 inductive Ersatz where
   | mindestens (n : Nat)
   | hoechstens (n : Nat)
@@ -220,12 +223,14 @@ inductive Beweisart where
 /-- Ergebnis der Beweislast. `glaubhaftUndGegenbeweis`: die Gegenseite muss beweisen, dass es wahrscheinlicher ist,
 dass keine Diskriminierung vorliegt. `tatsachenWiderlegen`: die Gegenseite muss beweisen, dass die glaubhaft gemachten
 Tatsachen nicht zutreffen. `nurBehauptetRechtstraegerBeweist`: der Anspruch ist nur zu behaupten, der Rechtsträger muss
-beweisen (§ 33 Abs 2 Satz 1). `keineVerlagerung`: ohne Glaubhaftmachung keine Verlagerung (Lesart). `offen`: der Wortlaut
+beweisen (§ 33 Abs 2 Satz 1). `mussGlaubhaftMachen`: es gilt Abs 1, die Person muss den Anspruch erst glaubhaft machen (§ 33 Abs 2 Satz 2).
+`keineVerlagerung`: ohne Glaubhaftmachung keine Verlagerung (Lesart). `offen`: der Wortlaut
 entscheidet es nicht. -/
 inductive Beweisfolge where
   | glaubhaftUndGegenbeweis
   | tatsachenWiderlegen
   | nurBehauptetRechtstraegerBeweist
+  | mussGlaubhaftMachen
   | keineVerlagerung
   | offen
   deriving DecidableEq, Repr
@@ -240,18 +245,22 @@ def beweisfolge : Beweisart → Wertung → Beweisfolge
   | .belaestigung, .nein => .keineVerlagerung
   | .belaestigung, .offen => .offen
 
-/-- § 33 Abs 2 (Ansprüche nach § 23 Abs 1, Entgelt): Voraussetzung ist, dass die Glaubhaftmachung wegen einer
-Pflichtverletzung des Rechtsträgers nicht möglich ist (das ist die Anwendungsbedingung, nicht Teil der Funktion).
-`ausnahmeNachgewiesen` (Eingabe): der Rechtsträger hat nachgewiesen, dass er den Verpflichtungen offensichtlich unbeabsichtigt
-und nur in geringfügigem Ausmaß nicht nachgekommen ist. `ja`: der Anspruch ist im Sinn des Abs 1 glaubhaft (Gegenbeweis);
-`nein`: der Anspruch ist nur zu behaupten, der Rechtsträger muss beweisen; `offen`: unklar. -/
-def beweisfolgeEntgelt : Wertung → Beweisfolge
-  | .ja => .glaubhaftUndGegenbeweis
-  | .nein => .nurBehauptetRechtstraegerBeweist
-  | .offen => .offen
+/-- § 33 Abs 2 (Ansprüche nach § 23 Abs 1, Entgelt). `pflichtverletzungHindert` (Eingabe): die Glaubhaftmachung ist nicht
+möglich, weil der Rechtsträger Pflichten nach §§ 8, 9 Abs 1 erster Satz und Abs 2 oder §§ 13 bis 16 nicht erfüllt hat.
+`ausnahmeNachgewiesen` (Eingabe): der Rechtsträger hat nachgewiesen, dass er sie offensichtlich unbeabsichtigt und nur in
+geringfügigem Ausmaß nicht erfüllt hat. Ohne die Voraussetzung oder mit der Ausnahme gilt Abs 1: die Person muss glaubhaft
+machen (`mussGlaubhaftMachen`). -/
+def beweisfolgeEntgelt (pflichtverletzungHindert ausnahmeNachgewiesen : Wertung) : Beweisfolge :=
+  match pflichtverletzungHindert, ausnahmeNachgewiesen with
+  | .nein, _ => .mussGlaubhaftMachen
+  | .ja, .ja => .mussGlaubhaftMachen
+  | .ja, .nein => .nurBehauptetRechtstraegerBeweist
+  | .ja, .offen => .offen
+  | .offen, .ja => .mussGlaubhaftMachen
+  | .offen, _ => .offen
 
-/-- Der volle Gegenbeweis der Diskriminierung gibt es nur, wenn die Glaubhaftmachung gelungen ist. -/
-theorem gegenbeweis_nur_bei_glaubhaft (w : Wertung)
+/-- Ausgewiesen (folgt aus der Definition): den Gegenbeweis der Diskriminierung gibt es nur nach gelungener Glaubhaftmachung. -/
+theorem gegenbeweis_nur_bei_glaubhaft_bgld (w : Wertung)
     (h : beweisfolge .diskriminierung w = .glaubhaftUndGegenbeweis) : w = .ja := by
   cases w with
   | ja => rfl
@@ -260,7 +269,8 @@ theorem gegenbeweis_nur_bei_glaubhaft (w : Wertung)
 
 /-- Nicht-Leerheit: die Beweisarten führen zu verschiedenen Folgen, wenn die Glaubhaftmachung gelingt. -/
 example : beweisfolge .diskriminierung .ja ≠ beweisfolge .belaestigung .ja := by decide
-example : beweisfolgeEntgelt .nein = .nurBehauptetRechtstraegerBeweist := rfl
+example : beweisfolgeEntgelt .ja .nein = .nurBehauptetRechtstraegerBeweist := rfl
+example : beweisfolgeEntgelt .ja .ja = .mussGlaubhaftMachen := rfl
 example : beweisfolge .diskriminierung .offen = .offen := rfl
 
 /-- Erster Tag der geprüften Fassung: Inkrafttreten am 1. 10. 2026 nach § 68 Abs 1 (Kopf, Geltungsbeginn). -/

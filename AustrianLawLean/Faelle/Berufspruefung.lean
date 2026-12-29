@@ -21,8 +21,10 @@ theorem erster_schritt :
 /-- Person A besteht beide Teile und hat die Rechtsanwaltsprüfung nie versucht: auf Verlangen nur eine mündliche Ergänzungsprüfung. -/
 theorem weg_ueber_anrechnung : ABAG.Anrechnung.anrechnung true true false false = .muendlicheErgaenzung := by decide
 
-/-- Ohne Verlangen im Antrag bleibt es bei der vollen Rechtsanwaltsprüfung: wegen des Antrags auf Gerichtspraxis von 2024 braucht Person A
-    dann sieben Monate bei Gericht. -/
+/-- Ohne Verlangen im Antrag wird nichts angerechnet. Für die volle Rechtsanwaltsprüfung gilt dann § 2 RAPG: wegen des Antrags auf
+    Gerichtspraxis von 2024 sieben Monate bei Gericht, dazu zwei Jahre bei einem Rechtsanwalt und insgesamt drei Jahre (Zeiten als
+    Notariatskandidat sind nicht die Zeit beim Rechtsanwalt). Auf dem Anrechnungsweg wird das Ausmaß der praktischen Verwendung nach
+    § 11 Abs 1 ABAG nicht verlangt (nicht modelliert). Angenommen ist ein Studienbeginn nach dem 31. 8. 2009. -/
 theorem weg_ohne_anrechnung :
     ABAG.Anrechnung.anrechnung true false false false = .keine ∧
       RAPG.Pruefung.gerichtMindestMonate ⟨2028, 1, 1⟩ (some ⟨⟨2024, 1, 1⟩, true⟩) = some 7 := by decide

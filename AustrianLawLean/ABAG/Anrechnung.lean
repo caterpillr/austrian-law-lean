@@ -22,7 +22,7 @@ Abgefragt am 29. 12. 2026: `judikatur "ABAG idF 2007/I/111"` (VwGH 1 Treffer, so
 ## Befunde
 
 * Wer die Ergänzungsprüfung nach einer anderen Berufsprüfung nicht besteht, hat nur eine Wiederholung, wer sie nach einer ausländischen Ausbildung ablegt, hat zwei (`wiederholungen_verschieden`).
-* Wer die angestrebte Berufsprüfung nicht bestanden hat und nicht mehr wiederholen darf, kann sie auch nicht über die Anrechnung erreichen (`ausgeschoepft_unzulaessig`).
+* Wer die angestrebte Berufsprüfung nicht bestanden hat und nicht mehr wiederholen darf, kann sie auch nicht über die Anrechnung erreichen (§ 10 Abs 2; `ausgeschoepft_unzulaessig` entfaltet nur die Definition).
 
 ## Annahmen und Lesarten
 
@@ -32,12 +32,12 @@ Abgefragt am 29. 12. 2026: `judikatur "ABAG idF 2007/I/111"` (VwGH 1 Treffer, so
 
 ## Nicht modelliert
 
-* §§ 1 bis 4 (Gleichwertigkeit ausländischer Studien), § 5 Abs 1 Satz 1 und 3, § 5 Abs 2 bis 5 (Kommissionen, Zuständigkeit nach Staaten), § 6 Abs 1 Satz 2, Abs 2 und 3 (Prüfungssenat), § 7 Abs 1 Satz 1, 3 und 4, Abs 2 (Beratung, Mehrheit, Stimme des Vorsitzes, Bekanntgabe, Zeugnis), § 8 Abs 1 und 2, § 9 (nur in `anrechnung` vorausgesetzt), §§ 11, 12 (Katalog der Prüfungsgegenstände), § 13 Abs 1 Satz 1 (Richteramtsprüfung) und Abs 2 (einheitliche Prüfung), § 14 Abs 1, 15 (bestandene Ergänzungsprüfung gilt als bestandene Berufsprüfung).
+* §§ 1 bis 4 (Gleichwertigkeit ausländischer Studien), § 5 Abs 1 Satz 1 und 3, § 5 Abs 2 bis 5 (Kommissionen, Zuständigkeit nach Staaten), § 6 Abs 1 Satz 2, Abs 2 und 3 (Prüfungssenat), § 7 Abs 1 (auch Satz 2: schriftlicher Teil nur auf Antrag), Abs 2 (Beratung, Mehrheit, Stimme des Vorsitzes, Bekanntgabe, Zeugnis), § 8 Abs 1 und 2, § 9 (nur in `anrechnung` vorausgesetzt), §§ 11, 12 (Katalog der Prüfungsgegenstände), § 13 Abs 1 Satz 1 (Richteramtsprüfung) und Abs 2 (einheitliche Prüfung), § 14 Abs 1, 15 (bestandene Ergänzungsprüfung gilt als bestandene Berufsprüfung).
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 5 bis 8, 10, 13, 14 ABAG (Ergänzungsprüfungen, Valorisierung, Anrechnung der Berufsprüfungen) | `ausgeschoepft_unzulaessig`, `wiederholungen_verschieden`, `valorisierung_ueber_zehn`
+-- Modultabelle: §§ 5 bis 8, 10, 13, 14 ABAG (Ergänzungsprüfungen, Valorisierung, Anrechnung der Berufsprüfungen) | `wiederholungen_verschieden`, `valorisierung_ueber_zehn`
 
 namespace AustrianLawLean.ABAG.Anrechnung
 
@@ -55,9 +55,6 @@ def antragNachRechtskraft (rechtskraft antrag : Datum) : Wertung :=
 def rechtzeitigVerstaendigt (verstaendigung beginn : Datum) : Wertung :=
   RAPG.Pruefung.mindestensVorher 28 verstaendigung beginn
 
-/-- § 7 Abs 1 Satz 2: einen schriftlichen Teil gibt es nur auf Antrag des Bewerbers. -/
-def schriftlicherTeil (antragDesBewerbers : Bool) : Bool := antragDesBewerbers
-
 /-- § 7 Abs 3: wenigstens zwei und höchstens sechs Monate Wartefrist. -/
 def wartefristZulaessig (monate : Nat) : Bool := decide (2 ≤ monate) && decide (monate ≤ 6)
 
@@ -65,14 +62,17 @@ def wartefristZulaessig (monate : Nat) : Bool := decide (2 ≤ monate) && decide
 def erneuterAntrag (pruefung : Datum) (monate : Nat) (antrag : Datum) : Wertung :=
   RAPG.Pruefung.nachAblauf (Datum.plusMonate pruefung monate) antrag
 
-/-- § 7 Abs 4: zweimal wiederholbar. -/
-def weitererAntritt (bisher : List Antritt) : Bool := RAPG.Pruefung.nochEinAntritt 3 bisher
+/-- § 7 Abs 4: zweimal wiederholbar. `none`, wenn ein Antritt nicht beurteilt wurde (Täuschung oder nicht abgeschlossen): ob er zählt,
+    sagen die §§ 5 bis 7 nicht (die Regeln der §§ 10 und 16 RAPG gelten hier nicht). -/
+def weitererAntritt (bisher : List Antritt) : Option Bool :=
+  if bisher.all (· == .beurteilt) then some (RAPG.Pruefung.nochEinAntritt 3 bisher) else none
+
+example : weitererAntritt [.beurteilt, .nichtAbgeschlossen] = none ∧ weitererAntritt [.taeuschung] = none := by decide
 
 example : antragNachRechtskraft ⟨2027, 3, 1⟩ ⟨2027, 2, 28⟩ = .nein ∧ antragNachRechtskraft ⟨2027, 3, 1⟩ ⟨2027, 3, 1⟩ = .offen ∧
     antragNachRechtskraft ⟨2027, 3, 1⟩ ⟨2027, 3, 2⟩ = .ja := by decide
 example : rechtzeitigVerstaendigt ⟨2027, 3, 2⟩ ⟨2027, 3, 30⟩ = .ja ∧ rechtzeitigVerstaendigt ⟨2027, 3, 3⟩ ⟨2027, 3, 30⟩ = .nein := by
   decide +kernel
-example : schriftlicherTeil false = false ∧ schriftlicherTeil true = true := by decide
 example : wartefristZulaessig 2 = true ∧ wartefristZulaessig 6 = true ∧ wartefristZulaessig 1 = false ∧
     wartefristZulaessig 7 = false := by decide
 example : erneuterAntrag ⟨2027, 3, 1⟩ 2 ⟨2027, 4, 30⟩ = .nein ∧ erneuterAntrag ⟨2027, 3, 1⟩ 2 ⟨2027, 6, 1⟩ = .ja := by
@@ -130,20 +130,29 @@ def anrechnung (andereBestanden verlangt zielNichtBestanden zielAusgeschoepft : 
   else if zielNichtBestanden && zielAusgeschoepft then .unzulaessig
   else .muendlicheErgaenzung
 
-/-- Wer die angestrebte Prüfung nicht bestanden hat und nicht mehr wiederholen darf, erreicht sie nicht durch Anrechnung. -/
+/-- Ausgewiesen (Entfaltung von `anrechnung`): wer die angestrebte Prüfung nicht bestanden hat und nicht mehr wiederholen darf, erreicht
+    sie nicht durch Anrechnung. -/
 theorem ausgeschoepft_unzulaessig : anrechnung true true true true = .unzulaessig := by decide
 
 example : anrechnung true true true false = .muendlicheErgaenzung ∧ anrechnung true true false true = .muendlicheErgaenzung ∧
     anrechnung false true false false = .keine ∧ anrechnung true false false false = .keine := by decide
 
-/-- § 14 Abs 2 Satz 1: die Ergänzungsprüfung nach der Anrechnung darf nur einmal wiederholt werden. -/
-def weitererAntrittNachAnrechnung (bisher : List Antritt) : Bool := RAPG.Pruefung.nochEinAntritt 2 bisher
+/-- § 14 Abs 2: die Ergänzungsprüfung nach der Anrechnung darf nur einmal wiederholt werden; im Übrigen gelten die Bestimmungen der
+    Berufsprüfung sinngemäß. `none`, wenn ein nach § 10 Abs 3 nicht abgeschlossener Antritt angegeben ist, der Antrag aber unter die
+    frühere Fassung fällt (bis 31. 7. 2026). -/
+def weitererAntrittNachAnrechnung (antrag : Datum) (bisher : List Antritt) : Option Bool :=
+  if !RAPG.Pruefung.neueFassung10 antrag && bisher.contains .nichtAbgeschlossen then none
+  else some (RAPG.Pruefung.nochEinAntritt 2 bisher)
+
+example : weitererAntrittNachAnrechnung ⟨2026, 7, 31⟩ [.beurteilt, .nichtAbgeschlossen] = none ∧
+    weitererAntrittNachAnrechnung ⟨2026, 8, 1⟩ [.beurteilt, .nichtAbgeschlossen] = some true := by decide
 
 /-- Nach zwei angerechneten Antritten ist die Ergänzungsprüfung nach einer anderen Berufsprüfung ausgeschöpft, die nach
     ausländischer Ausbildung noch nicht. -/
 theorem wiederholungen_verschieden :
-    weitererAntrittNachAnrechnung [.beurteilt, .beurteilt] = false ∧ weitererAntritt [.beurteilt, .beurteilt] = true ∧
-      weitererAntritt [.beurteilt, .beurteilt, .beurteilt] = false ∧ weitererAntrittNachAnrechnung [.beurteilt] = true := by
+    weitererAntrittNachAnrechnung ⟨2027, 1, 1⟩ [.beurteilt, .beurteilt] = some false ∧
+      weitererAntritt [.beurteilt, .beurteilt] = some true ∧ weitererAntritt [.beurteilt, .beurteilt, .beurteilt] = some false ∧
+      weitererAntrittNachAnrechnung ⟨2027, 1, 1⟩ [.beurteilt] = some true := by
   decide
 
 /-- § 13 Abs 1 Satz 2: wer über eine Lehrbefugnis für Strafrecht und Strafprozessrecht verfügt, ist auf Antrag bei der

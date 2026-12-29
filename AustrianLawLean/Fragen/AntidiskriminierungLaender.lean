@@ -39,7 +39,7 @@ eingestellt worden, wurde aber im Aufnahmeverfahren diskriminiert. Der Monatsbez
 beträgt 2 500 Euro. Hat sie Anspruch auf mindestens 2 500 Euro?
     **Antwort:** Ja, mindestens ein Monatsbezug dieser Gehaltsstufe (§ 18 Abs 2 Ziffer 2 K-LGlBG 2022). Die Frist von sechs
     Monaten gilt (§ 32 Abs 2 Ziffer 1). Die Entschädigung für die persönliche Beeinträchtigung hat nach § 30 mindestens
-    1 000 Euro, wenn der Nachteil nicht nur in einer Vermögenseinbuße besteht; ob sie neben dem Betrag des § 18 Abs 2 steht, ist
+    1 000 Euro, wenn eine persönliche Beeinträchtigung vorliegt; ob sie neben dem Betrag des § 18 Abs 2 steht, ist
     offen. Die Beträge sind Eingaben. -/
 theorem frage_ktn_bewerbung :
     AustrianLawLean.KtnLGlBG.ersatzBewerbungMindestCent .bessereEignungAnderer 0 250000 = 250000 ∧
@@ -47,25 +47,28 @@ theorem frage_ktn_bewerbung :
     AustrianLawLean.KtnLGlBG.mindestSchadenersatz .ja = .cent 100000 := by
   decide
 
-/-- **Frage (Kärnten):** Kann eine Dienstnehmerin in Kärnten eine Belästigung noch ein Jahr nach deren Ende gerichtlich geltend
+/-- **Frage (Kärnten):** Kann eine vertragliche Dienstnehmerin in Kärnten eine Belästigung noch ein Jahr nach deren Ende gerichtlich geltend
 machen?
     **Antwort:** Ja, ein Jahr ab Beendigung der Belästigung (§ 32 Abs 2 Ziffer 3, zweite Ziffer 3, für Ansprüche nach § 27).
+    Für Beamtinnen gelten eigene Wege (§ 34), die hier nicht modelliert sind.
     Die Hemmung durch ein Gutachten der Gleichbehandlungskommission (§ 35) ist nicht berücksichtigt. -/
 theorem frage_ktn_belaestigung :
     AustrianLawLean.KtnLGlBG.fristFuer .belaestigung = .monate 12 := by
   decide
 
-/-- **Frage (Vorarlberg):** Ein Dienstgeber hat eine Bewerberin wegen ihrer Herkunft abgelehnt. Bei diskriminierungsfreier
-Auswahl hätte sie die Stelle erhalten; das Monatsentgelt beträgt 3 000 Euro. Der Dienstgeber kann nicht nachweisen, dass nur die
-Verweigerung der Berücksichtigung einen Schaden verursacht hat. Muss er mindestens 6 000 Euro zahlen?
-    **Antwort:** Ja, nach § 9 Abs 1 lit a Vbg. ADG mindestens zwei Monatsentgelte. Kann der Dienstgeber den Nachweis nach lit b
-    führen, wären höchstens 500 Euro zu zahlen; ist dieser Nachweis noch offen, ist die Höhe offen. -/
+/-- **Frage (Vorarlberg):** Eine Gemeinde hat eine Bewerberin für eine Gemeindestelle wegen ihrer Herkunft abgelehnt. Bei
+diskriminierungsfreier Auswahl hätte sie die Stelle erhalten; das Monatsentgelt beträgt 3 000 Euro. Die Gemeinde kann nicht
+nachweisen, dass nur die Verweigerung der Berücksichtigung einen Schaden verursacht hat. Muss sie mindestens 6 000 Euro zahlen?
+    **Antwort:** Ja, nach § 9 Abs 1 lit a Vbg. ADG mindestens zwei Monatsentgelte (§ 9 gilt nur im Landes- und Gemeindedienst).
+    Gelingt der Nachweis nach lit b, obwohl sie die Stelle erhalten hätte, sagt der Wortlaut nicht, welcher Betrag gilt: im Modell
+    offen, ebenso, solange der Nachweis offen ist. -/
 theorem frage_vbg_bewerbung :
     AustrianLawLean.VbgADG.bewerbungsersatz .ja .nein 300000 = .mindestens 600000 ∧
+    AustrianLawLean.VbgADG.bewerbungsersatz .ja .ja 300000 = .offen ∧
     AustrianLawLean.VbgADG.bewerbungsersatz .ja .offen 300000 = .offen := by
   decide
 
-/-- **Frage (Vorarlberg):** Kann eine Dienstnehmerin, die nach einer Beschwerde über Diskriminierung gekündigt wurde, die
+/-- **Frage (Vorarlberg):** Kann eine Gemeindebedienstete (Vertragsverhältnis), die nach einer Beschwerde über Diskriminierung gekündigt wurde, die
 Unwirksamkeit der Kündigung noch zwei Monate nach Kenntnis gerichtlich geltend machen?
     **Antwort:** Nein. Die Frist beträgt einen Monat ab Kenntnis von der Kündigung (§ 9 Abs 4 Satz 2 Vbg. ADG). Die Hemmung des
     § 7 Abs 7 Satz 2 gilt für diesen Anspruch nach dem Wortlaut nicht; das Modell rechnet sie nicht. -/

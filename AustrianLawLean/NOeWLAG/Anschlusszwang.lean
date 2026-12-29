@@ -49,9 +49,9 @@ Zwischenspeicher liegen die Texte von 14 Einträgen; nur diese sind gelesen. Fü
 ## Befunde
 
 * `grenze_50m_zwang` und `grenze_50m_plus_1cm_befreit`: Genau 50 m ergibt Anschlusszwang, 50 m und ein Zentimeter nicht.
-* `feststehend_schlaegt_offen`: Steht die Entfernung fest (über 50 m), ist das Ergebnis „kein Zwang“, auch wenn eine
-  Wertungsausnahme ungeklärt ist.
-* `ausnahme_wirkt_ohne_wertung`: Eine feststehende Ausnahme (`some true`) befreit auch bei anderen ungeklärten Punkten.
+* `feststehend_schlaegt_offen`: Zum Beispiel ergeben 60 m „kein Zwang“, auch wenn die Ausnahme Z 1 ungeklärt ist.
+* `ausnahme_wirkt_ohne_wertung`: Zum Beispiel befreit die feststehende Ausnahme Z 4, auch wenn Z 1 und Z 2 ungeklärt
+  sind. Z 5 befreit nur „soweit“, Z 2 nur ohne Bedrohung des Unternehmens, Z 6 nur den Betriebsbedarf.
 * `betriebsausnahme_nicht_fuer_haushalt`: Z 6 befreit den Haushaltsbedarf nicht.
 * `besteht_nur_ohne_feststehende_ausnahme`: Ein Zwang besteht nur, wenn keine Ausnahme feststeht.
 
@@ -183,7 +183,7 @@ theorem ungeklaert_offen :
     anschlusszwang { Liegenschaft.muster 4000 with z2 := none } = .offen := by
   decide
 
-/-- Eine feststehende Ausnahme (Z 4) befreit, auch wenn die anderen Punkte ungeklärt sind. -/
+/-- Am Beispiel: Die feststehende Ausnahme Z 4 befreit, auch wenn Z 1 und Z 2 ungeklärt sind. -/
 theorem ausnahme_wirkt_ohne_wertung :
     anschlusszwang { Liegenschaft.muster 4000 with z4 := some true, z1 := none, z2 := none } = .nichtBesteht := by
   decide
@@ -228,8 +228,8 @@ example : anschlusszwang (Liegenschaft.muster 300) = .besteht := by decide
 /-- Ältestes geprüftes Fassungsdatum, ab dem § 2 Abs 1 gleich lautet (1. Jänner 2015). -/
 def fassungAb : Datum := ⟨2015, 1, 1⟩
 
-/-- Ergebnis für einen Stichtag (Tag der Tat, des Antrags): vor der geltenden Fassung ist es ungeklärt (`offen`),
-    weil frühere Fassungen nicht geprüft sind. -/
+/-- Ergebnis für einen Stichtag (Tag der Tat, des Antrags): vor dem 1. Jänner 2015 (ältestes im RIS geführtes Datum) ist
+    es ungeklärt (`offen`); die verglichene frühere Fassung ab diesem Tag rechnet wie die geltende. -/
 def anschlusszwangAm (stichtag : Datum) (l : Liegenschaft) : Ergebnis :=
   if Datum.le fassungAb stichtag then anschlusszwang l else .offen
 

@@ -19,12 +19,14 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Nicht abgefragt. Das Modell trifft keine Rechtsprechungsaussage zu § 26.
+Abfrage am 29. 12. 2026 beim RIS nach der Norm ‚Krisen- und Katastrophenmanagementgesetz‘ (Rechtssätze bei VwGH und
+Landesverwaltungsgerichten, Entscheidungstexte bei VwGH und Landesverwaltungsgerichten): keine Treffer. Das Modul stützt sich auf keine
+Entscheidung.
 
 ## Befunde
 
-* **Schäden an Feuerwehrgeräten nur bei örtlichen Katastrophen (`Anspruch.besteht`, Beispiel)**: § 26 Abs 1 lit c nennt die Gemeinde als Zahlerin, Abs 3 nur die Verdienstentgänge und Anordnungsschäden (lit a und b). Das Gesetz schweigt für gemeindeüberschreitende Katastrophen. Das Modell antwortet dort `offen`, nicht `nein`: Schweigen ist keine Verneinung.
-* **Der Verdienstentgang ist nur für die aufgezählten Personen (`anspruch_verdienstentgang`)**: Abs 1 lit a und Abs 3 lit a sind abschließende Aufzählungen. Wer nicht dazugehört, hat keinen Anspruch nach diesem Satz, `nein`.
+* **Feuerwehrschäden bei überschreitenden Katastrophen: nicht geregelt (`Anspruch.besteht`, Beispiel)**: § 26 Abs 1 lit c nennt die Gemeinde als Zahlerin, Abs 3 nur die Verdienstentgänge und Anordnungsschäden (lit a und b). Das Gesetz schweigt für gemeindeüberschreitende Katastrophen. Das Modell antwortet dort `offen`, nicht `nein`: Schweigen ist keine Verneinung.
+* **Der Verdienstentgang nach lit a ist nur für die aufgezählten Personen (`anspruch_verdienstentgang`)**: Abs 1 lit a und Abs 3 lit a sind abschließende Aufzählungen. Wer nicht dazugehört, hat keinen Anspruch nach diesem Satz, `nein`. Bei einer Beschlagnahme umfasst die Vergütung nach Abs 6 Satz 3 außerdem den Verdienstentgang durch den Entzug der Benützung; das ist ein Anordnungsschaden, nicht lit a.
 * **Achtwöchige Antragsfrist (`antragAchtWochenRechtzeitig`)**: Die Frist nach Abs 4 Satz 2 rechnet das Modell mit 56 Tagen ab dem Tag der Beendigung des Einsatzes (`Datum.plusTage`, Lesart: der Beendigungstag zählt nicht mit). Ob ein Samstag, Sonntag oder Feiertag das Ende verschiebt, sagt das Gesetz nicht: dazwischen `offen`. Die Jahresfrist des Abs 4 Satz 3 (Abs 2, Barauslagen) rechnet das Modell nicht.
 * **Vor dem 1. September 2025 (`antragAchtWochenRechtzeitig`)**: Für Einsätze, die vor dem 1. September 2025 endeten, gilt die frühere Fassung. Das Modell antwortet dort `offen`.
 
@@ -44,7 +46,7 @@ Nicht abgefragt. Das Modell trifft keine Rechtsprechungsaussage zu § 26.
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: § 26 Tiroler Krisen- und Katastrophenmanagementgesetz 2025 | `Anspruch.besteht`, `antrag_grenze`
+-- Modultabelle: § 26 Tiroler Krisen- und Katastrophenmanagementgesetz 2025 | `anspruch_verdienstentgang`, `antrag_grenze`
 
 namespace AustrianLawLean.TirKKMG.Verguetung
 
@@ -91,7 +93,7 @@ def Anspruch.besteht (a : Anspruch) : Wertung :=
   | .feuerwehrschaden, .ortlich => if a.berechtigt then .ja else .nein
   | .feuerwehrschaden, .ueberschreitend => if a.berechtigt then .offen else .nein
 
-/-- § 26 Abs 3 lit a und b: Verdienstentgang bei gemeindeüberschreitenden Katastrophen nur für die aufgezählten Personen. -/
+/-- Ausgewiesen (Entfaltung). § 26 Abs 1 lit a und Abs 3 lit a: Verdienstentgang bei gemeindeüberschreitenden Katastrophen nur für die aufgezählten Personen. -/
 theorem anspruch_verdienstentgang (e : Ebene) (anord : Bool) :
     Anspruch.besteht ⟨e, .verdienstentgang, false, anord⟩ = .nein := by
   cases e <;> rfl
@@ -119,6 +121,9 @@ def antragAchtWochenRechtzeitig (einsatzEnde antrag : Datum) : Wertung :=
 theorem antrag_grenze :
     antragAchtWochenRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 4, 26⟩ = .ja ∧
     antragAchtWochenRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 4, 27⟩ = .nein := by decide +kernel
+
+/-- Freier letzter Tag: Einsatzende am 6. März 2027, das rechnerische Ende (1. Mai 2027) ist ein Samstag und Feiertag; am 3. Mai 2027 `offen`. -/
+example : antragAchtWochenRechtzeitig ⟨2027, 3, 6⟩ ⟨2027, 5, 3⟩ = .offen := by decide +kernel
 
 /-- Nicht-Leerheit: ein Einsatz, der vor dem 1. September 2025 endete, bleibt `offen`, auch bei einem frühen Antrag. -/
 example : antragAchtWochenRechtzeitig ⟨2025, 8, 31⟩ ⟨2025, 8, 31⟩ = .offen := by decide +kernel

@@ -17,21 +17,23 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Nicht abgefragt. Das Modell trifft keine Rechtsprechungsaussage zu § 36.
+Abfrage am 29. 12. 2026 beim RIS nach der Norm ‚Vorarlberger Katastrophenhilfegesetz‘ (Rechtssätze bei VwGH, VfGH, Justiz und
+Landesverwaltungsgerichten, Entscheidungstexte bei VwGH und Landesverwaltungsgerichten): keine Treffer. Das Modul stützt sich auf keine
+Entscheidung.
 
 ## Befunde
 
-* **Verschulden verlangt, wo der Text es nennt (`uebertretung_ohne_verschulden_nein`)**: Bei lit a und lit b genügt weder Fahrlässigkeit noch
+* **Verschulden verlangt, wo der Text es nennt (`uebertretung_ohne_verschulden_nein`)**: Bei lit a und lit b genügt weder leichte Fahrlässigkeit noch
   ein bloßer Umstand; es braucht Mutwillen, Vorsatz oder grobe Fahrlässigkeit (Eingabe). Fehlt das, ist es `nein` für diesen Tatbestand.
-* **Die Obergrenze verdoppelt sich nur bei lit a und b (`hoechstbetrag_cent`)**: Mit „besonders erschwerenden Umständen“ steigt die Obergrenze
+* **Die Obergrenze steigt nur bei lit a und b, auf das Siebenfache (`vbg_hoechstbetrag_cent`)**: Mit „besonders erschwerenden Umständen“ steigt die Obergrenze
   von 2.000 Euro auf 14.000 Euro, aber nur bei lit a und b. Bei lit c bis i bleibt es bei 2.000 Euro, auch wenn die Eingabe erschwerend ist.
-* **Die Strafe ist ein Höchstbetrag (`hoechstbetrag_cent`)**: „bis zu“ nennt eine Obergrenze; das Gesetz nennt keinen Mindestbetrag.
+* **Die Strafe ist ein Höchstbetrag (`vbg_hoechstbetrag_cent`)**: „bis zu“ nennt eine Obergrenze; das Gesetz nennt keinen Mindestbetrag.
 * **Auslandshandlungen (lit a)**: Die Übertretung gilt auch, wenn die ursächlichen Handlungen außerhalb Vorarlbergs gesetzt wurden. Das Modell
   kennt keinen Ort, deshalb steht das nicht als eigene Eingabe.
 
 ## Geltungsbeginn
 
-§ 36 gilt in der Fassung nach LGBl. Nr. 54/2015 (letzte Änderung laut RIS-Fassungsvermerk). Für Taten bis 31. Dezember 2015 antwortet das Modell `offen` (Stichtag in `uebertretungAm`). Gelesen: § 35, § 36, § 37 im RIS-Volltext.
+§ 36 gilt in der Fassung nach LGBl. Nr. 54/2015 seit 16. September 2015 (RIS). Für Taten bis 15. September 2015 antwortet das Modell `offen` (Stichtag in `uebertretungAm`). Gelesen: § 35, § 36, § 37 im RIS-Volltext.
 
 ## Nicht modelliert
 
@@ -44,7 +46,7 @@ Nicht abgefragt. Das Modell trifft keine Rechtsprechungsaussage zu § 36.
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: § 36 Vbg. Katastrophenhilfegesetz | `uebertretung_ohne_verschulden_nein`, `hoechstbetrag_cent`
+-- Modultabelle: § 36 Vbg. Katastrophenhilfegesetz | `uebertretung_ohne_verschulden_nein`, `vbg_hoechstbetrag_cent`
 
 namespace AustrianLawLean.VbgKHG.Strafen
 
@@ -66,35 +68,38 @@ inductive Art where
 structure Tat where
   /-- Die Gruppe des Buchstabens. -/
   art : Art
+  /-- Das Verhalten des Buchstabens liegt vor. -/
+  verhaltenLiegtVor : Bool
   /-- Mutwille, Vorsatz oder grobe Fahrlässigkeit liegen vor. Bei `veranlassung` und `behinderung` verlangt der Text es. -/
-  mutwilligOderVorsatzOderGrob : Bool
+  mutwilligOderVorsatzOderGrob : Wertung
   /-- Besonders erschwerende Umstände (Abs 2, nur für lit a und b). -/
   besondersErschwerend : Bool
 
 /-- Ob die Übertretung nach § 36 Abs 1 vorliegt (ohne Verschulden bei lit c bis i, dort nach VStG § 5, nicht geprüft).
     Bei lit a und b verlangt der Text Mutwillen, Vorsatz oder grobe Fahrlässigkeit: fehlt es, ist es `nein`. -/
 def Tat.uebertretung (t : Tat) : Wertung :=
-  match t.art with
-  | .andere => .ja
-  | _ => if t.mutwilligOderVorsatzOderGrob then .ja else .nein
+  if !t.verhaltenLiegtVor then .nein
+  else match t.art with
+    | .andere => .ja
+    | _ => t.mutwilligOderVorsatzOderGrob
 
 /-- Verschulden verlangt, wo der Text es nennt: ohne Mutwillen, Vorsatz oder grobe Fahrlässigkeit ist lit a `nein`, auch wenn ein
     Einsatz entstanden ist. -/
-theorem uebertretung_ohne_verschulden_nein (t : Tat) (h : t.art ≠ .andere) (v : t.mutwilligOderVorsatzOderGrob = false) :
+theorem uebertretung_ohne_verschulden_nein (t : Tat) (h : t.art ≠ .andere) (v : t.mutwilligOderVorsatzOderGrob = .nein) :
     t.uebertretung = .nein := by
   cases hart : t.art <;> simp_all [Tat.uebertretung]
 
-/-- Stichtag: Taten bis 31. Dezember 2015 sind `offen` (letzte Änderung von § 36 laut RIS-Fassungsvermerk: LGBl. Nr. 54/2015). -/
-def stichtag : Datum := ⟨2015, 12, 31⟩
+/-- Stichtag: Taten bis 15. September 2015 sind `offen` (§ 36 in der Fassung LGBl. Nr. 54/2015 seit 16. September 2015, RIS). -/
+def stichtag : Datum := ⟨2015, 9, 15⟩
 
-/-- Die Übertretung zum Tatzeitpunkt. Stichtag 31. Dezember 2015: für Taten bis dahin antwortet das Modell `offen` (Änderungen durch LGBl. Nr. 44/2013 und
+/-- Die Übertretung zum Tatzeitpunkt. Stichtag 15. September 2015: für Taten bis dahin antwortet das Modell `offen` (Änderungen durch LGBl. Nr. 44/2013 und
     später nicht gegengeprüft). -/
 def uebertretungAm (tatzeit : Datum) (t : Tat) : Wertung :=
   if Datum.le tatzeit stichtag then .offen else t.uebertretung
 
-/-- Nicht-Leerheit: dieselbe Tat am 31. Dezember 2015 ist `offen`, am 1. Jänner 2016 `ja`. -/
-example : uebertretungAm ⟨2015, 12, 31⟩ (Tat.mk .veranlassung true false) = .offen ∧
-    uebertretungAm ⟨2016, 1, 1⟩ (Tat.mk .veranlassung true false) = .ja := by decide
+/-- Nicht-Leerheit: dieselbe Tat am 15. September 2015 ist `offen`, am 16. September 2015 `ja`. -/
+example : uebertretungAm ⟨2015, 9, 15⟩ (Tat.mk .veranlassung true .ja false) = .offen ∧
+    uebertretungAm ⟨2015, 9, 16⟩ (Tat.mk .veranlassung true .ja false) = .ja := by decide
 
 /-- Obergrenze der Geldstrafe in Cent (§ 36 Abs 2): 2.000 Euro, bei besonders erschwerenden Umständen nur für lit a und b 14.000 Euro. -/
 def hoechstbetragCent (t : Tat) : Nat :=
@@ -102,24 +107,25 @@ def hoechstbetragCent (t : Tat) : Nat :=
   | .veranlassung | .behinderung => if t.besondersErschwerend then 1400000 else 200000
   | .andere => 200000
 
-/-- Die Grenzen: lit a und b mit erschwerenden Umständen 14.000 Euro, sonst 2.000 Euro; lit c bis i bleibt bei 2.000 Euro. -/
-theorem hoechstbetrag_cent :
-    hoechstbetragCent ⟨.veranlassung, true, true⟩ = 1400000 ∧
-    hoechstbetragCent ⟨.behinderung, false, false⟩ = 200000 ∧
-    hoechstbetragCent ⟨.veranlassung, true, false⟩ = 200000 ∧
-    hoechstbetragCent ⟨.andere, true, true⟩ = 200000 ∧
-    hoechstbetragCent ⟨.behinderung, false, true⟩ = 1400000 := by decide
+/-- Ausgewiesen (Konstanten). Die Grenzen: lit a und b mit erschwerenden Umständen 14.000 Euro, sonst 2.000 Euro; lit c bis i bleibt bei 2.000 Euro. -/
+theorem vbg_hoechstbetrag_cent :
+    hoechstbetragCent ⟨.veranlassung, true, .ja, true⟩ = 1400000 ∧
+    hoechstbetragCent ⟨.behinderung, true, .nein, false⟩ = 200000 ∧
+    hoechstbetragCent ⟨.veranlassung, true, .ja, false⟩ = 200000 ∧
+    hoechstbetragCent ⟨.andere, true, .ja, true⟩ = 200000 ∧
+    hoechstbetragCent ⟨.behinderung, true, .nein, true⟩ = 1400000 := by decide
 
 /-- Grenze: 14.000 Euro sind der Höchstbetrag bei erschwerenden Umständen, 14.001 Euro nicht. -/
-theorem hoechstbetrag_grenze :
-    hoechstbetragCent ⟨.veranlassung, true, true⟩ = 1400000 ∧
-    ¬ (1400001 ≤ hoechstbetragCent ⟨.veranlassung, true, true⟩) := by decide
+theorem vbg_hoechstbetrag_grenze :
+    hoechstbetragCent ⟨.veranlassung, true, .ja, true⟩ = 1400000 ∧
+    ¬ (1400001 ≤ hoechstbetragCent ⟨.veranlassung, true, .ja, true⟩) := by decide
 
 /-- Nicht-Leerheit: lit a mit Mutwillen, ohne erschwerende Umstände, ist eine Übertretung mit Höchstbetrag 2.000 Euro. -/
-example : (Tat.mk .veranlassung true false).uebertretung = .ja ∧
-    hoechstbetragCent ⟨.veranlassung, true, false⟩ = 200000 := by decide
+example : (Tat.mk .veranlassung true .ja false).uebertretung = .ja ∧
+    hoechstbetragCent ⟨.veranlassung, true, .ja, false⟩ = 200000 := by decide
 
-/-- Nicht-Leerheit: lit a ohne Verschulden ist keine Übertretung (`nein`). -/
-example : (Tat.mk .veranlassung false false).uebertretung = .nein := by decide
+/-- Nicht-Leerheit: lit a ohne Verschulden oder ohne das Verhalten ist keine Übertretung (`nein`), bei offenem Verschulden `offen`. -/
+example : (Tat.mk .veranlassung true .nein false).uebertretung = .nein ∧ (Tat.mk .andere false .ja false).uebertretung = .nein ∧
+    (Tat.mk .veranlassung true .offen false).uebertretung = .offen := by decide
 
 end AustrianLawLean.VbgKHG.Strafen

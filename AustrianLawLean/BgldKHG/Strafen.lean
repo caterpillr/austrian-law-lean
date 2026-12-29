@@ -17,17 +17,18 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Nicht abgefragt. Das Modell trifft keine Rechtsprechungsaussage zu § 35.
+Abfrage beim RIS nach der Norm ‚Katastrophenhilfegesetz‘ (Rechtssätze bei VwGH, Justiz und VfGH, Entscheidungstexte bei VwGH, Justiz und
+Landesverwaltungsgerichten; Stand Dezember 2026): keine Treffer. Das Modul stützt sich auf keine Entscheidung.
 
 ## Befunde
 
 * **Keine Strafe ohne einen der zehn Tatbestände (`vu_ohne_tatbestand_nein`)**: Erfüllt der Sachverhalt keine der Ziffern des Abs 1, ist es `nein`: diese Tat ist nach diesem Gesetz keine Verwaltungsübertretung. Das heißt nicht, dass das Verhalten erlaubt ist.
 * **Die gerichtliche Strafbarkeit geht vor (`vu_gerichtlich_strafbar_nein`)**: Bildet die Tat den Tatbestand einer gerichtlich strafbaren Handlung, ist sie keine Verwaltungsübertretung nach diesem Gesetz, auch wenn eine Ziffer passt. Ob eine solche Handlung vorliegt, ist eine Eingabe.
-* **Der Höchstbetrag ist eine Obergrenze (`hoechstbetrag_cent`)**: 2.200 Euro sind der Rahmen ohne erschwerende Umstände, 7.300 Euro mit ihnen. Abs 3 sagt „kann“: die Behörde wählt eine Strafe bis zu diesem Betrag, nie darüber. Mindestbeträge nennt das Gesetz nicht. Beträge in Cent.
+* **Der Höchstbetrag ist eine Obergrenze (`bgld_hoechstbetrag_cent`)**: 2.200 Euro sind der Rahmen ohne erschwerende Umstände, 7.300 Euro mit ihnen. Abs 3 sagt „kann“: die Behörde wählt eine Strafe bis zu diesem Betrag, nie darüber. Mindestbeträge nennt das Gesetz nicht. Beträge in Cent.
 
 ## Geltungsbeginn
 
-§ 35 gilt in der Fassung nach LGBl. Nr. 29/2016 (Z 2a, § 36 Abs 6); die Fassungen 48/2013 und 79/2013 sind nicht gegengeprüft. Für Taten bis 31. Dezember 2016 antwortet das Modell `offen` (Stichtag in `uebertretungAm`). Gelesen: § 35 und § 36 im RIS-Volltext.
+§ 35 gilt in der Fassung nach LGBl. Nr. 29/2016 (Z 2a, § 36 Abs 6); die Fassungen 48/2013 und 79/2013 sind nicht gegengeprüft. Sie gilt laut RIS seit 1. Mai 2016. Für Taten bis 30. April 2016 antwortet das Modell `offen` (Stichtag in `uebertretungAm`). Gelesen: § 35 und § 36 im RIS-Volltext.
 
 ## Nicht modelliert
 
@@ -35,11 +36,11 @@ Nicht abgefragt. Das Modell trifft keine Rechtsprechungsaussage zu § 35.
 * Z 2: ob eine Anordnung „nicht unverzüglich“ befolgt wurde (Wertung); das Modell nimmt die Feststellung als Eingabe. Z 2a: welche Pflichten die §§ 11b bis 11d im Einzelnen auferlegen (`BgldKHG` erfasst nur die Strafnorm).
 * Z 9 (Verstoß gegen Verordnungen und Bescheide): welche Verordnungen oder Bescheide gelten, ist nicht geprüft.
 * Der Versuch, die Strafbarkeit von Anstiftung und Beitrag, die Strafe für eine Mehrzahl von Taten, die Einstellung und die Zuständigkeit der Bezirksverwaltungsbehörde.
-* Frühere Fassungen von § 35 (Änderungen LGBl. Nr. 48/2013 und 79/2013, § 36 Abs 3 und 4): Die Beträge gelten für die Fassung vom 28. Dezember 2026; für Taten bis 31. Dezember 2016 antwortet das Modell `offen` (siehe Geltungsbeginn).
+* Frühere Fassungen von § 35 (Änderungen LGBl. Nr. 48/2013 und 79/2013, § 36 Abs 3 und 4): Die Beträge gelten für die Fassung vom 28. Dezember 2026; für Taten bis 30. April 2016 antwortet das Modell `offen` (siehe Geltungsbeginn).
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: § 35 Bgld. Katastrophenhilfegesetz | `vu_gerichtlich_strafbar_nein`, `hoechstbetrag_cent`
+-- Modultabelle: § 35 Bgld. Katastrophenhilfegesetz | `vu_gerichtlich_strafbar_nein`, `bgld_hoechstbetrag_cent`
 
 namespace AustrianLawLean.BgldKHG.Strafen
 
@@ -102,16 +103,16 @@ example : (Verhalten.mk false false false false false false false false true fal
 example : (Verhalten.mk false false false false false false false false true false).verwaltungsuebertretung true = .nein := by
   decide
 
-/-- Stichtag: Fassung mit Z 2a seit LGBl. Nr. 29/2016, Taten bis 31. Dezember 2016 sind `offen`. -/
-def stichtag : Datum := ⟨2016, 12, 31⟩
+/-- Stichtag: Fassung mit Z 2a (LGBl. Nr. 29/2016) seit 1. Mai 2016 (RIS), Taten bis 30. April 2016 sind `offen`. -/
+def stichtag : Datum := ⟨2016, 4, 30⟩
 
-/-- Die Verwaltungsübertretung zum Tatzeitpunkt. Stichtag 31. Dezember 2016: die Fassung mit Z 2a gilt seit LGBl. Nr. 29/2016; für Taten bis dahin antwortet das Modell `offen`. -/
+/-- Die Verwaltungsübertretung zum Tatzeitpunkt. Stichtag 30. April 2016: die Fassung mit Z 2a (LGBl. Nr. 29/2016) gilt seit 1. Mai 2016; für Taten bis dahin antwortet das Modell `offen`. -/
 def uebertretungAm (tatzeit : Datum) (v : Verhalten) (gerichtlichStrafbar : Bool) : Wertung :=
   if Datum.le tatzeit stichtag then .offen else v.verwaltungsuebertretung gerichtlichStrafbar
 
-/-- Nicht-Leerheit: dieselbe Tat am 31. Dezember 2016 ist `offen`, am 1. Jänner 2017 `ja`. -/
-example : uebertretungAm ⟨2016, 12, 31⟩ (Verhalten.mk false false false false false false false false true false) false = .offen ∧
-    uebertretungAm ⟨2017, 1, 1⟩ (Verhalten.mk false false false false false false false false true false) false = .ja := by decide
+/-- Nicht-Leerheit: dieselbe Tat am 30. April 2016 ist `offen`, am 1. Mai 2016 `ja`. -/
+example : uebertretungAm ⟨2016, 4, 30⟩ (Verhalten.mk false false false false false false false false true false) false = .offen ∧
+    uebertretungAm ⟨2016, 5, 1⟩ (Verhalten.mk false false false false false false false false true false) false = .ja := by decide
 
 /-! ## § 35 Abs 2 und 3: Strafrahmen in Cent -/
 
@@ -119,12 +120,12 @@ example : uebertretungAm ⟨2016, 12, 31⟩ (Verhalten.mk false false false fals
 def hoechstbetragCent (erschwerend : Bool) : Nat :=
   if erschwerend then 730000 else 220000
 
-/-- Die Grenzen des Strafrahmens: 2.200 Euro ohne erschwerende Umstände, 7.300 Euro mit ihnen. -/
-theorem hoechstbetrag_cent :
+/-- Ausgewiesen (Konstanten). Die Grenzen des Strafrahmens: 2.200 Euro ohne erschwerende Umstände, 7.300 Euro mit ihnen. -/
+theorem bgld_hoechstbetrag_cent :
     hoechstbetragCent false = 220000 ∧ hoechstbetragCent true = 730000 := by decide
 
 /-- Grenze: 2.200 Euro sind noch der Höchstbetrag ohne Erschwerung, 2.201 Euro nicht mehr. -/
-theorem hoechstbetrag_grenze :
+theorem bgld_hoechstbetrag_grenze :
     220000 ≤ hoechstbetragCent false ∧ ¬ (220001 ≤ hoechstbetragCent false) := by decide
 
 /-- Der Höchstbetrag ist eine Obergrenze: mit erschwerenden Umständen steigt er, ohne sie nie. -/

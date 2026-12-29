@@ -37,6 +37,7 @@ Ausschreibung erfolgt ist. Für Fälle vor dem 1. 1. 2022 gibt die Funktion `fri
 
 ## Nicht modelliert
 
+* Die Diskriminierungsverbote selbst, die Rechtfertigungsgründe, das Benachteiligungsverbot und die Rechtsfolgen der Beendigung: modelliert sind nur Entschädigung, Bewerbungsersatz, Fristdauern und Beweislast.
 * Die Hemmung nach § 35 (Antrag auf ein Gutachten der Gleichbehandlungskommission, amtswegiges Tätigwerden) und der Lauf nach der
   Zustellung (mindestens drei Monate, § 35 Abs 2). Die Fristen hier gelten ohne Hemmung.
 * Die Verjährung nach § 32 Abs 2 Z 4 (drei Jahre nach § 1486 oder § 1489 ABGB) für die Ansprüche nach §§ 19, 20, 21, 24, 26 und 38
@@ -61,7 +62,7 @@ Landesverwaltungsgericht): keine Treffer.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 18 Abs 2, § 27 Abs 3, § 30, § 32 Abs 2 und § 36 K-LGlBG 2022 | `mindestSchadenersatz_nicht_faellig`, `ersatzBewerbungMindestCent`, `gegenbeweis_nur_bei_glaubhaft`
+-- Modultabelle: § 18 Abs 2, § 27 Abs 3, § 30, § 32 Abs 2 und § 36 K-LGlBG 2022 | `mindestSchadenersatz`, `ersatzBewerbungMindestCent`, `beweisfolge`
 
 namespace AustrianLawLean.KtnLGlBG
 
@@ -114,8 +115,9 @@ inductive Mindestbetrag where
   | offen
   deriving DecidableEq, Repr
 
-/-- § 30 Satz 2 und § 27 Abs 3: `persoenlicheBeeintraechtigung` (Eingabe) ist `ja`, wenn der Nachteil nicht nur in einer
-Vermögenseinbuße besteht. Gilt nach dem Wortlaut des § 30 („die betroffene Person“) für alle Ansprüche des Gesetzes; wie er neben
+/-- § 30 Satz 2 und § 27 Abs 3: `persoenlicheBeeintraechtigung` (Eingabe) ist `ja`, wenn eine persönliche
+Beeinträchtigung vorliegt. Bei der Belästigung verlangt § 27 Abs 3, dass der Nachteil nicht nur in einer Vermögenseinbuße
+besteht; § 30 nennt diese Einschränkung nicht. Gilt nach dem Wortlaut des § 30 („die betroffene Person“) für alle Ansprüche des Gesetzes; wie er neben
 § 18 Abs 2 wirkt, ist offen (Kopf). -/
 def mindestSchadenersatz : Wertung → Mindestbetrag
   | .ja => .cent mindestSchadenersatzCent
@@ -163,8 +165,8 @@ def beweisfolge : Wertung → Beweisfolge
   | .nein => .keineVerlagerung
   | .offen => .offen
 
-/-- Die volle Beweislast des Beklagten gibt es nur, wenn die Glaubhaftmachung gelungen ist. -/
-theorem gegenbeweis_nur_bei_glaubhaft (w : Wertung)
+/-- Ausgewiesen (folgt aus der Definition): die volle Beweislast des Beklagten gibt es nur nach gelungener Glaubhaftmachung. -/
+theorem gegenbeweis_nur_bei_glaubhaft_ktn (w : Wertung)
     (h : beweisfolge w = .beklagteMussBeweisen) : w = .ja := by
   cases w with
   | ja => rfl

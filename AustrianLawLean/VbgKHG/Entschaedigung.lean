@@ -3,7 +3,7 @@ import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Fristende
 
 /-!
-# Vorarlberger Katastrophenhilfegesetz: Entschädigung und Geltendmachung (§§ 25, 35)
+# Vorarlberger Katastrophenhilfegesetz: Entschädigung und Geltendmachung (§ 25)
 
 Fassung: RIS, Vorarlberger Landesrecht, geltende Fassung am 28. Dezember 2026 (Gesetzesnummer 20000269, Katastrophenhilfegesetz,
 in Kraft 1. Jänner 1980, § 37 Abs 1; § 25 zuletzt geändert durch LGBl. Nr. 72/2012 und 44/2013, laut RIS-Fassungsvermerk). Dokumentnummern
@@ -18,8 +18,9 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Nicht abgefragt in diesem Modul. Für § 25 Abs 4 und § 35 ist die Abfrage beim Verwaltungsgerichtshof, beim Landesverwaltungsgericht
-und bei der Justiz (Rechtssätze und Entscheidungstexte) noch offen; dieses Modul stützt sich auf keine Entscheidung.
+Abfrage am 29. 12. 2026 beim RIS nach der Norm ‚Vorarlberger Katastrophenhilfegesetz‘ (Rechtssätze bei VwGH, VfGH, Justiz und
+Landesverwaltungsgerichten, Entscheidungstexte bei VwGH und Landesverwaltungsgerichten): keine Treffer. Das Modul stützt sich auf keine
+Entscheidung.
 
 ## Befunde
 
@@ -30,8 +31,6 @@ und bei der Justiz (Rechtssätze und Entscheidungstexte) noch offen; dieses Modu
   Eingabe; das Ende ist der gleichnamige Tag nach zwei Jahren (`Datum.plusJahre`), am Werktag ist es Lesart.
 * **Festsetzungsantrag (`festsetzungRechtzeitig`)**: „innerhalb eines Jahres nach Einbringung des Antrags“. Das Gesetz sagt nicht, welcher
   Antrag gemeint ist. Das Modell rechnet vom Antrag auf Entschädigung; das ist eine Lesart.
-* **Kostenhaftung wie die Übertretung (`kostenhaftung`)**: § 35 verlangt Mutwillen, Vorsatz oder grobe Fahrlässigkeit, dieselbe Schwelle wie § 36
-  Abs 1 lit a. Die Höhe der Kosten und des Schadens rechnet das Modell nicht.
 
 ## Geltungsbeginn
 
@@ -39,8 +38,10 @@ und bei der Justiz (Rechtssätze und Entscheidungstexte) noch offen; dieses Modu
 
 ## Nicht modelliert
 
+* § 35 (Kostenersatz des Einsatzes und des Schadens bei Mutwillen, Vorsatz oder grober Fahrlässigkeit): nur im Zitat, nicht als Funktion.
+* § 29 (sinngemäße Anwendung von Bestimmungen des 2. Abschnitts auf die Katastrophenhilfe des Landes).
 * § 25 Abs 2 (Sachleistungen: Verdienstausfall, Verbrauch und Wertminderung) und § 25 Abs 3 (Anrechnung vermögensrechtlicher Vorteile): Höhe nicht gerechnet.
-* Die Höhe des Gehalts (Eingabe; das Modell nimmt keinen Gehaltswert an) und Teuerungs- und besondere Zulagen.
+* Die Höhe des Gehalts samt besonderer Zulagen und Teuerungszulagen (Eingabe; das Modell nimmt keinen Gehaltswert an).
 * Das Verfahren vor der Bezirkshauptmannschaft und das Landesverwaltungsgericht; Festsetzung mit Bescheid (Satz 4).
 * § 25 Abs 4 Satz 1 („Die Entschädigung ist von der Gemeinde zu leisten“) und die Frage, wer bei einer Leistung des Landes zahlt.
 * § 30a Abs 4 bis 6 (Entschädigung bei Enteignung für Schutzräume, nach dem EisbEG sinngemäß).
@@ -49,7 +50,7 @@ und bei der Justiz (Rechtssätze und Entscheidungstexte) noch offen; dieses Modu
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: §§ 25, 35 Vbg. Katastrophenhilfegesetz | `hoechstbetrag_stunde_grenze`, `geltendmachung_grenze`
+-- Modultabelle: § 25 Vbg. Katastrophenhilfegesetz | `hoechstbetrag_stunde_grenze`, `geltendmachung_grenze`
 
 namespace AustrianLawLean.VbgKHG.Entschaedigung
 
@@ -94,6 +95,10 @@ def festsetzungRechtzeitig (einbringung festsetzung : Datum) : Wertung :=
   if Datum.le einbringung stichtag then .offen
   else rechtzeitigMitOderOhneVerschiebung (einbringung.plusJahre 1) festsetzung
 
+/-- Freier letzter Tag: Erlass am 8. Mai 2027, rechnerisches Ende Dienstag, 8. Mai 2029 (Werktag); Erlass am 5. Mai 2027, Ende Samstag, 5. Mai 2029:
+    am Montag, 7. Mai 2029, `offen` (ob sich das Ende verschiebt, sagt das Gesetz nicht). -/
+example : geltendmachungRechtzeitig ⟨2027, 5, 5⟩ ⟨2029, 5, 7⟩ = .offen := by decide +kernel
+
 /-- Grenze der Zweijahresfrist: Erlass am 1. März 2027 (kein Schalttag), Ende 1. März 2029; am 1. März 2029 rechtzeitig, am 2. März nicht. -/
 theorem geltendmachung_grenze :
     geltendmachungRechtzeitig ⟨2027, 3, 1⟩ ⟨2029, 3, 1⟩ = .ja ∧
@@ -107,15 +112,5 @@ example : geltendmachungRechtzeitig ⟨2028, 2, 29⟩ ⟨2030, 2, 28⟩ = .ja �
 theorem festsetzung_grenze :
     festsetzungRechtzeitig ⟨2027, 3, 1⟩ ⟨2028, 3, 1⟩ = .ja ∧
     festsetzungRechtzeitig ⟨2027, 3, 1⟩ ⟨2028, 3, 2⟩ = .nein := by decide +kernel
-
-/-! ## § 35: Kostenhaftung -/
-
-/-- Kostenersatz für den Katastropheneinsatz (§ 35): die Schwelle ist dieselbe wie bei § 36 Abs 1 lit a, Mutwille, Vorsatz oder grobe Fahrlässigkeit
-    (Eingabe). Die Höhe der Kosten rechnet das Modell nicht, `ja` heißt nur „dem Grunde nach“. -/
-def kostenhaftung (mutwilligOderVorsatzOderGrob : Bool) : Wertung :=
-  if mutwilligOderVorsatzOderGrob then .ja else .nein
-
-/-- Nicht-Leerheit: Ohne Mutwillen, Vorsatz und grobe Fahrlässigkeit besteht keine Kostenhaftung nach § 35 (`nein`, nicht „straflos“). -/
-example : kostenhaftung false = .nein ∧ kostenhaftung true = .ja := by decide
 
 end AustrianLawLean.VbgKHG.Entschaedigung
