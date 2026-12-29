@@ -53,7 +53,7 @@ theorem frage_sbg_versuch : versuchErfasst SlbgTZG.strafparagraph fassungsstand 
 
 /-- **Frage:** Ist in Salzburg für Strafen nach dem Tierzuchtgesetz die Bezirksverwaltungsbehörde zuständig?
     **Antwort:** Offen. § 25 Sbg. TZG 2021 nennt keine Behörde; § 19 Abs 1 (Organ der Landwirtschaftskammer) und § 26 Abs 1 VStG (Bezirksverwaltungsbehörde) lassen beide Lesarten zu. -/
-theorem frage_sbg_behoerde : SlbgTZG.strafparagraph.behoerde = .schweigt "§ 25 nennt keine Behörde; § 19 Abs 1 Sbg. TZG 2021 und § 26 Abs 1 VStG: offen" := by
+theorem frage_sbg_behoerde : nenntWert SlbgTZG.strafparagraph.behoerde = false := by
   decide
 
 /-- **Frage:** Kann in Tirol Samen mit Erbfehlern für verfallen erklärt werden, auch wenn er nicht vorschriftswidrig verwendet wird?
@@ -72,8 +72,8 @@ theorem frage_vlbg_behoerde : VlbgTZG.strafparagraph.behoerde = .wert .bezirksha
   decide
 
 /-- **Frage:** Sieht in Vorarlberg der Strafparagraph des Tierzuchtgesetzes den Verfall von vorschriftswidrig verwendetem Samen vor?
-    **Antwort:** Offen. § 26 Vlbg. TZG nennt keinen Verfall; ob eine andere Vorschrift etwas anordnet, ist nicht modelliert. -/
-theorem frage_vlbg_verfall : pruefeVerfall VlbgTZG.strafparagraph fassungsstand .samen true false = .nichtGeregelt := by
+    **Antwort:** Nein. § 26 Vlbg. TZG sieht keinen Verfall vor. -/
+theorem frage_vlbg_verfall : pruefeVerfall VlbgTZG.strafparagraph fassungsstand .samen true false = .nichtVorgesehen := by
   decide
 
 /-- **Frage:** Liegt in Wien eine Geldstrafe von 8.000 Euro nach dem Tierzuchtgesetz im Strafrahmen?
