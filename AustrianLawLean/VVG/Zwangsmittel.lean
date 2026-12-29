@@ -83,7 +83,7 @@ Judikatur ist `nicht abgefragt`; das Modell bildet keinen Rechtssatz ab.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 2, 3, 4, 5, 7, 10, 10a, 11 VVG 1991 | `zwangsgeld_betrag_grenze`, `haft_grenze_2022`, `finanzierung_grenze`, `entscheidung_wochenende`
+-- Modultabelle: §§ 2, 3, 4, 5, 7, 10, 10a, 11 VVG 1991 | `zwangsgeld_betrag_grenze`, `haft_grenze_2008`, `finanzierung_grenze`, `entscheidung_wochenende`
 
 namespace AustrianLawLean.VVG.Zwangsmittel
 
