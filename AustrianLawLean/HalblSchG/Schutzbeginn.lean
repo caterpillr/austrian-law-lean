@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Fristende
+import AustrianLawLean.Grundlagen.GrundverkehrFrist
 import AustrianLawLean.Grundlagen.Wertung
 
 /-!
@@ -25,6 +26,9 @@ Lesarten (nicht im Wortlaut entschieden):
 * **„endet spätestens“.** Die Höchstdauer nach § 8 Abs 2 ist eine Obergrenze: andere Gründe (Erlöschen, Nichtigerklärung)
   können früher enden. `spaetestensEnde` ist nur die Höchstdauer; das letzte Schutzjahr ist die Lesart ‚Ablauf am
   31. Dezember des zehnten Jahres‘.
+* **Frühjahr 2020.** Ob die Zeit vom 22. März bis 30. April 2020 in die Zwei-Jahres-Frist nicht eingerechnet wird (COVID-19-Gesetze
+  für Verfahren vor Behörden), ist nicht geprüft. Berührt die Frist diesen Zeitraum, sagt das Modell bis zum so verlängerten Ende
+  `offen` statt `keinSchutz` (Baustein `GrundverkehrFrist.offenBis`).
 * **Anmeldung vor der Verwertung.** Liegt der Anmeldetag vor der Verwertung, gilt der Anmeldetag (das Gesetz sagt „zuvor“).
 
 Rechtsprechung: Abfragen am 29. Dezember 2026 (Rechtssätze und Entscheidungstexte): `judikatur "HlSchG § 8" --gericht Justiz`,
@@ -102,7 +106,9 @@ def beginn (f : Fristfunktion) (kal : Fristkalender) (v : Verwertung) (anmeldung
   | .oeffentlich t =>
     if t.toTag < inkrafttreten.toTag then .nichtGeregelt
     else if anmeldung.toTag < t.toTag then .mitAnmeldung anmeldung
-    else match (f.ende kal (t.plusJahre 2).toTag).rechtzeitig anmeldung.toTag with
+    else match AustrianLawLean.Grundlagen.GrundverkehrFrist.offenBis ((f.ende kal (t.plusJahre 2).toTag).rechtzeitig anmeldung.toTag)
+        (AustrianLawLean.Grundlagen.GrundverkehrFrist.beruehrt2020 t (t.plusJahre 2))
+        (AustrianLawLean.Grundlagen.GrundverkehrFrist.endeAvgOderArt5 (AustrianLawLean.Grundlagen.GrundverkehrFrist.verlaengertAntrag t (t.plusJahre 2))) anmeldung with
       | .ja => .mitVerwertung t
       | .nein => .keinSchutz
       | .offen => .offen
@@ -119,16 +125,18 @@ example : beginn (.handlung .keine) argKalender (.oeffentlich ⟨1988, 9, 30⟩)
 theorem spaetestensEnde_jahr (b : Datum) : (spaetestensEnde b).jahr = b.jahr + 10 := rfl
 
 /-- Ohne Rückfall auf die Anmeldung: Nach öffentlicher Verwertung und versäumter Zwei-Jahres-Frist gilt nie der Anmeldetag, sondern
-    `keinSchutz`, sobald die Frist sicher abgelaufen ist (`rechtzeitig = nein`) und die Verwertung vor der Anmeldung liegt. -/
+    `keinSchutz`, sobald die Frist sicher abgelaufen ist (`rechtzeitig = nein`), sie den Zeitraum 22. März bis 30. April 2020
+    nicht berührt und die Verwertung vor der Anmeldung liegt. -/
 theorem keinRueckfallAufAnmeldung (f : Fristfunktion) (kal : Fristkalender) (t a : Datum)
     (hink : inkrafttreten.toTag ≤ t.toTag) (hvor : t.toTag ≤ a.toTag)
+    (h20 : AustrianLawLean.Grundlagen.GrundverkehrFrist.beruehrt2020 t (t.plusJahre 2) = false)
     (hfrist : (f.ende kal (t.plusJahre 2).toTag).rechtzeitig a.toTag = .nein) :
     beginn f kal (.oeffentlich t) a = .keinSchutz := by
   unfold beginn
   have h1 : ¬ a.toTag < inkrafttreten.toTag := Nat.not_lt.mpr (Nat.le_trans hink hvor)
   have h2 : ¬ t.toTag < inkrafttreten.toTag := Nat.not_lt.mpr hink
   have h3 : ¬ a.toTag < t.toTag := Nat.not_lt.mpr hvor
-  simp [h1, h2, h3, hfrist]
+  simp [h1, h2, h3, h20, hfrist, AustrianLawLean.Grundlagen.GrundverkehrFrist.offenBis]
 
 /-- Wird die Verwertung vor der Anmeldung innerhalb der Frist angemeldet, beginnt der Schutz mit der Verwertung. -/
 theorem beginn_mit_verwertung (f : Fristfunktion) (kal : Fristkalender) (t a : Datum)
@@ -139,13 +147,18 @@ theorem beginn_mit_verwertung (f : Fristfunktion) (kal : Fristkalender) (t a : D
   have h1 : ¬ a.toTag < inkrafttreten.toTag := Nat.not_lt.mpr (Nat.le_trans hink hvor)
   have h2 : ¬ t.toTag < inkrafttreten.toTag := Nat.not_lt.mpr hink
   have h3 : ¬ a.toTag < t.toTag := Nat.not_lt.mpr hvor
-  simp [h1, h2, h3, hfrist]
+  simp [h1, h2, h3, hfrist, AustrianLawLean.Grundlagen.GrundverkehrFrist.offenBis]
 
 /-! ## Beispiele und Grenzfälle -/
 
 /-- Am letzten Tag der Frist (3. Mai 2022) noch mit Verwertung, am ersten Tag danach nicht. Ohne Verschiebung. -/
 example : beginn (.handlung .keine) argKalender (.oeffentlich ⟨2020, 5, 3⟩) ⟨2022, 5, 3⟩ = .mitVerwertung ⟨2020, 5, 3⟩ := by decide
 example : beginn (.handlung .keine) argKalender (.oeffentlich ⟨2020, 5, 3⟩) ⟨2022, 5, 4⟩ = .keinSchutz := by decide
+
+/-- Frist, die das Frühjahr 2020 berührt (Verwertung am 1. April 2018, rechnerisches Ende 1. April 2020): am 2. April 2020 `offen`,
+    ein Jahr später sicher `keinSchutz`. -/
+example : beginn (.handlung .keine) argKalender (.oeffentlich ⟨2018, 4, 1⟩) ⟨2020, 4, 2⟩ = .offen
+    ∧ beginn (.handlung .keine) argKalender (.oeffentlich ⟨2018, 4, 1⟩) ⟨2021, 4, 1⟩ = .keinSchutz := by decide +kernel
 
 /-- Anmeldung am Tag der Verwertung selbst: die Verwertung ist nicht nach der Anmeldung (`t ≤ a`), also gilt sie. -/
 example : beginn (.handlung .keine) argKalender (.oeffentlich ⟨2020, 5, 3⟩) ⟨2020, 5, 3⟩ = .mitVerwertung ⟨2020, 5, 3⟩ := by decide
