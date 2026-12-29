@@ -1,3 +1,4 @@
+import AustrianLawLean.KKBBG.Jahr
 import AustrianLawLean.GSG.Anwender
 import AustrianLawLean.Umwelthaftung.Anwendung
 import AustrianLawLean.TBG.Meldeverordnung
@@ -336,6 +337,12 @@ theorem heirat_reisepass :
       ⟨2027, 1, 1⟩ = true ∧
     PassG.Versagung.entziehungReisepass ⟨.gewoehnlicherReisepass, ⟨2030, 1, 1⟩⟩ {} ⟨2027, 1, 1⟩ = false := by
   decide
+
+/-- Kärnten (§ 16a Abs 4 K-KBBG): Eine meldepflichtige Krankheit des Kindes oder einer Person im gemeinsamen Haushalt ist zu
+    melden. -/
+theorem kind_krankheit_kaernten :
+    KKBBG.Jahr.krankheitsmeldungPflicht false true = true ∧ KKBBG.Jahr.krankheitsmeldungPflicht true false = true ∧
+    KKBBG.Jahr.krankheitsmeldungPflicht false false = false := by decide
 
 /-- Gemeindedienst Steiermark (§ 15 GVBG): Änderungen des Personenstandes binnen zwei Wochen mit Urkunden anzeigen (hier ohne
     Verschiebung gerechnet). -/

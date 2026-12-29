@@ -1,3 +1,4 @@
+import AustrianLawLean.StWG.Enteignung
 import AustrianLawLean.StmkPatEG.Entschaedigung
 import AustrianLawLean.KHKG.Heilvorkommen
 import AustrianLawLean.NoeHKG.Heilvorkommen
@@ -282,7 +283,7 @@ Gelesen am 25. Dezember 2026 (RIS Justiz).
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Zeilen der Übersichtsseite Fristen im Alltag | `dauer_passt_ktn_pflege_lager`, `dauer_passt_patientenfonds`, `dauer_passt_landeskuendigung`, `dauer_passt_ooe_karenzurlaub_pflege`, `dauer_passt_ooe_freijahr`, `dauer_passt_katastrophenhilfe`, `dauer_passt_landesbewerbung`, `dauer_passt_ooeWasserAusnahme`, `dauer_passt_sbg_tageseltern`, `dauer_passt_jagd_widerspruch`, `dauer_passt_jagd_kaution`, `dauer_passt_karenz_kinderzulage`, `dauer_passt_karenz_spaeter_klima_zuschuss`, `dauer_passt_stmk_wohnbelege`, `sbg_kinderschutzkonzept_bestand`, `dauer_passt_vertragsbedienstete_laender`, `frei_passt_vertragsbedienstete_laender`, `dauer_passt_vbgBauschaden`, `dauer_passt_verwaltung`, `dauer_passt_gericht`, `dauer_passt_notweg`, `dauer_passt_neue`, `frei_passt_verwaltung`, `frei_passt_gericht`, `frei_passt_privatrecht`, `grenze_neue_zeilen`, `grenze_privatrecht`, `dauer_passt_firma`, `dauer_passt_elternschaft`, `dauer_passt_familienbeihilfe`, `wirkt_karenz_ablehnung`, `frei_passt_elternschaft`, `frei_passt_firma`, `jahresabschluss_covid_tabelle`, `jahresabschluss_covid_dauer`, `dauer_passt_behoerde_gericht`, `dauer_passt_versicherung`, `dauer_passt_wohnen`, `dauer_passt_arbeit_familie`, `dauer_passt_hinterbliebene`, `frei_passt_nachhol_behoerde`, `frei_passt_nachhol_privat`, `beispiel_voranmeldung`, `arbeitszeit_hinweise`, `wirkt_grundverkehr`, `frei_passt_grundverkehr`, `dauer_passt_schulwiderspruch`, `dauer_passt_schugbkvWiderspruch`, `dauer_passt_schugbkvFernbleiben`, `wirkt_theoriepruefung`, `wirkt_code111Anrechnung`, `wirkt_pruefungsabsage`, `dauer_passt_spital_tirol`, `dauer_passt_spital_zinsen`, `dauer_passt_wahl`, `wirkt_verlustbestaetigung`, `wirkt_auslandsfuehrerschein`, `wirkt_einreise`, `wirkt_internationaler_fuehrerschein`, `sozialversicherung_klage`, `dauer_passt_zivildienst_wetten_zufahrt`, `dauer_passt_stmk_bgld`, `dauer_passt_jagdschutz_gemeindegut`, `dauer_passt_strassenrecht`, `dauer_passt_sozialversicherung`, `dauer_passt_pensionsversicherung8`, `hinweise_pensionsstichtag`, `dauer_passt_stmk_gemeindedienst`, `dauer_passt_rhpg`, `dauer_passt_muster`, `dauer_passt_halbl`, `dauer_passt_orgh_aufrechnung`, `beispiel_arbeitslosKind`, `beispiel_wohnsitz`
+-- Modultabelle: Zeilen der Übersichtsseite Fristen im Alltag | `dauer_passt_ktn_pflege_lager`, `dauer_passt_patientenfonds`, `dauer_passt_landeskuendigung`, `dauer_passt_ooe_karenzurlaub_pflege`, `dauer_passt_ooe_freijahr`, `dauer_passt_katastrophenhilfe`, `dauer_passt_landesbewerbung`, `dauer_passt_ooeWasserAusnahme`, `dauer_passt_sbg_tageseltern`, `dauer_passt_jagd_widerspruch`, `dauer_passt_jagd_kaution`, `dauer_passt_karenz_kinderzulage`, `dauer_passt_karenz_spaeter_klima_zuschuss`, `dauer_passt_stmk_wohnbelege`, `sbg_kinderschutzkonzept_bestand`, `dauer_passt_vertragsbedienstete_laender`, `frei_passt_vertragsbedienstete_laender`, `dauer_passt_vbgBauschaden`, `dauer_passt_verwaltung`, `dauer_passt_gericht`, `dauer_passt_notweg`, `dauer_passt_neue`, `frei_passt_verwaltung`, `frei_passt_gericht`, `frei_passt_privatrecht`, `grenze_neue_zeilen`, `grenze_privatrecht`, `dauer_passt_firma`, `dauer_passt_elternschaft`, `dauer_passt_familienbeihilfe`, `wirkt_karenz_ablehnung`, `frei_passt_elternschaft`, `frei_passt_firma`, `jahresabschluss_covid_tabelle`, `jahresabschluss_covid_dauer`, `dauer_passt_behoerde_gericht`, `dauer_passt_versicherung`, `dauer_passt_wohnen`, `dauer_passt_arbeit_familie`, `dauer_passt_hinterbliebene`, `frei_passt_nachhol_behoerde`, `frei_passt_nachhol_privat`, `beispiel_voranmeldung`, `arbeitszeit_hinweise`, `wirkt_grundverkehr`, `frei_passt_grundverkehr`, `dauer_passt_schulwiderspruch`, `dauer_passt_schugbkvWiderspruch`, `dauer_passt_schugbkvFernbleiben`, `wirkt_theoriepruefung`, `wirkt_code111Anrechnung`, `wirkt_pruefungsabsage`, `dauer_passt_spital_tirol`, `dauer_passt_spital_zinsen`, `dauer_passt_wahl`, `wirkt_verlustbestaetigung`, `wirkt_auslandsfuehrerschein`, `wirkt_einreise`, `wirkt_internationaler_fuehrerschein`, `sozialversicherung_klage`, `dauer_passt_zivildienst_wetten_zufahrt`, `dauer_passt_stmk_bgld`, `dauer_passt_jagdschutz_gemeindegut`, `dauer_passt_strassenrecht`, `dauer_passt_sozialversicherung`, `dauer_passt_pensionsversicherung8`, `hinweise_pensionsstichtag`, `dauer_passt_stmk_gemeindedienst`, `dauer_passt_rhpg`, `dauer_passt_muster`, `dauer_passt_halbl`, `dauer_passt_orgh_aufrechnung`, `dauer_passt_starkstrom`, `beispiel_arbeitslosKind`, `beispiel_wohnsitz`
 
 namespace AustrianLawLean.Alltagsfristen.Uebersicht
 
@@ -400,6 +401,7 @@ inductive Zeile
   | einziehungErsatz
   | verwahrnisAbholen
   | verwahrnisEinziehung
+  | starkstromAnrufung
   | onlineKauf
   | ruecktrittUmstaende
   | kreditRuecktritt
@@ -599,6 +601,7 @@ def dauer : Zeile → Dauer
   | .einziehungErsatz => .jahre 30
   | .verwahrnisAbholen => .wochen 4
   | .verwahrnisEinziehung => .jahre 1
+  | .starkstromAnrufung => .monate 3
   | .ktnPflegekindAntrag => .tage 8
   | .ktnFerienlagerAnzeige => .wochen 8
   | .bescheidbeschwerde => .wochen 4
@@ -928,6 +931,8 @@ inductive Beginn
   | dienstantritt
   | erstesAntreten
   | belehrungVordienst
+  /-- Erlassung des Entschädigungsbescheides, beim Bund nach OGH erst nach Ende des Enteignungsverfahrens. -/
+  | starkstromBescheid
   | leistungOderAufwand
   | ablehnungOderZwoelfMonate
   | eintrittOderKenntnis
@@ -1132,6 +1137,7 @@ def beginn : Zeile → Beginn
   | .einziehungErsatz => .rechtskraft
   | .verwahrnisAbholen => .aufforderungVerwahrnis
   | .verwahrnisEinziehung => .erlag
+  | .starkstromAnrufung => .starkstromBescheid
   | .ktnPflegekindAntrag => .uebernahmeKind
   | .ktnFerienlagerAnzeige => .rueckwaertsBetriebsbeginn
   | .campVerzeichnisSbg => .verlangenBehoerde
@@ -1412,6 +1418,7 @@ def frei : Zeile → Frei
   | .einziehungErsatz => .offen
   | .hinterbliebenenpensionAntrag | .pensionAntrag => .offen
   | .verwahrnisAbholen | .verwahrnisEinziehung => .offen
+  | .starkstromAnrufung => .offen
   | .rhpgVerjaehrung | .musterErneuern | .halblAnmelden | .orghAufrechnung | .stmkPatientenfonds | .sbgPatientenfonds => .offen
   | .ktnPflegekindAntrag | .ktnFerienlagerAnzeige
   | .landesBewerbung | .ooeWasserAusnahme | .landesKuendigung | .vbgKuendigung | .vbgDiskriminierung | .bgldKatastrophe | .vbgKatastrophe
@@ -3244,6 +3251,12 @@ theorem dauer_passt_halbl :
 /-- Organhaftpflicht (§ 6 Abs 1): Widerspruch innerhalb von zwei Wochen ab Zustellung. -/
 theorem dauer_passt_orgh_aufrechnung :
     OrgHG.Haftung.aufrechnungFristEnde ⟨2027, 1, 12⟩ = (dauer .orghAufrechnung).ab ⟨2027, 1, 12⟩ := by decide
+
+/-- § 20 lit c Starkstromwegegesetz 1968: Verfahren beendet am 1. Juli 2026, Bescheid am 2. März 2026: Die Anrufung am
+    1. Oktober 2026 ist rechtzeitig, am Tag danach nicht mehr. -/
+theorem dauer_passt_starkstrom :
+    StWG.anrufungRechtzeitig .bund ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ true (some ⟨2026, 7, 1⟩) ((dauer .starkstromAnrufung).ab ⟨2026, 7, 1⟩) = some .ja ∧
+    StWG.anrufungRechtzeitig .bund ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ true (some ⟨2026, 7, 1⟩) ⟨2026, 10, 2⟩ = some .nein := by decide +kernel
 
 /-- Patientenentschädigungsfonds Steiermark (§ 5 Abs 1) und Salzburg (§ 3 Abs 2 Z 2): Bei Kenntnis am 15. Juni 2023 ist der
     Antrag am 15. Juni 2026 rechtzeitig, am Tag danach nicht mehr (ohne Zivilverfahren; Stichtag 29. Dezember 2026). -/
