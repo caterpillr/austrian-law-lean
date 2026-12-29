@@ -1,0 +1,79 @@
+{
+  "land": "Kärnten",
+  "gesetzesnummer": "10000024",
+  "indizes": [
+    "41 Sanitätsrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "K-HKG",
+      "gesetzesnummer": "10000024",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LKT40015499",
+      "hash": "sha256:1a51187b8328e86f44cfa1febe5f13e51975fb3509e98314fa87c09ef9ba2e98",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KHKG/Heilvorkommen.lean"
+      ]
+    },
+    {
+      "kurz": "K-HKG",
+      "gesetzesnummer": "10000024",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LKT40015500",
+      "hash": "sha256:e2208651751826118935732f60bf7083b740e29af88d2e0e52106e2444d2f69e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KHKG/Heilvorkommen.lean"
+      ]
+    },
+    {
+      "kurz": "K-HKG",
+      "gesetzesnummer": "10000024",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "LKT40009312",
+      "hash": "sha256:bbb2fa861f25a4654207f6e578844b0194a670cf1d00ceab54fa98a3ccbbe539",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KHKG/Heilvorkommen.lean"
+      ]
+    },
+    {
+      "kurz": "K-HKG",
+      "gesetzesnummer": "10000024",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "LKT40015507",
+      "hash": "sha256:519a1f0315b60dd1935836ba80b7d1477c4e4d63d2423b97f700055feb5c185d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KHKG/Heilvorkommen.lean"
+      ]
+    },
+    {
+      "kurz": "K-HKG",
+      "gesetzesnummer": "10000024",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "LKT40015510",
+      "hash": "sha256:94db1944dada4ae2a015c31a8b9e5d78fa9e490eb00756d564ab12b3e3812baa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KHKG/Heilvorkommen.lean"
+      ]
+    }
+  ]
+}

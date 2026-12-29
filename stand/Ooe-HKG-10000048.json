@@ -1,0 +1,65 @@
+{
+  "land": "Oberösterreich",
+  "gesetzesnummer": "10000048",
+  "indizes": [
+    "50 Gesundheitswesen"
+  ],
+  "normen": [
+    {
+      "kurz": "Oö. HKG",
+      "gesetzesnummer": "10000048",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LOO40004911",
+      "hash": "sha256:81852e2affd0fcf199faef2f44c4053db295817029b3231a1454e3cb59b3fcc9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/OoeHKG/Heilvorkommen.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. HKG",
+      "gesetzesnummer": "10000048",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LOO40004918",
+      "hash": "sha256:fd31dda8bc4fd1f0c874e3d5b2e00a31f3dec7b254ec80ae1c5d9610ca89dc8b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/OoeHKG/Heilvorkommen.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. HKG",
+      "gesetzesnummer": "10000048",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "LOO40004919",
+      "hash": "sha256:b8947e6f169083f2268aa83bb2889eb394877126ad4b0886741d984ff6b7c9d4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/OoeHKG/Heilvorkommen.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. HKG",
+      "gesetzesnummer": "10000048",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "LOO40021090",
+      "hash": "sha256:34dbfadb57a8c47eff8aa2cf90f51ac5d354c2faa589ae20113befc60b7cc1eb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/OoeHKG/Heilvorkommen.lean"
+      ]
+    }
+  ]
+}

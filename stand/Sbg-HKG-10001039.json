@@ -1,0 +1,51 @@
+{
+  "land": "Salzburg",
+  "gesetzesnummer": "10001039",
+  "indizes": [
+    "9 Heilvorkommen und Kurorte"
+  ],
+  "normen": [
+    {
+      "kurz": "Sbg. HKG",
+      "gesetzesnummer": "10001039",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LSB40011362",
+      "hash": "sha256:a24f495e24cd7eefbe7edbedff188b063c4832cc3373ce9aef39314e3e765879",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/SbgHKG/Heilvorkommen.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg. HKG",
+      "gesetzesnummer": "10001039",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LSB12012274",
+      "hash": "sha256:ff91762a71c37ee6f10f4518c94a597ff64991aa18d4e79e2f633387ebbb77a9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/SbgHKG/Heilvorkommen.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg. HKG",
+      "gesetzesnummer": "10001039",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "LSB40008457",
+      "hash": "sha256:2cadfc61cf9774c243476d3c237f6063cc4a24caf269f254a7d299df223aa11f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/SbgHKG/Heilvorkommen.lean"
+      ]
+    }
+  ]
+}
