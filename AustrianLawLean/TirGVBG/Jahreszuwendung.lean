@@ -28,7 +28,8 @@ Landesverwaltungsgerichts, und mit den Wörtern ‚Modellstelle Rückstufung Ver
 ## Geltungsbeginn
 
 Die Zuwendung gibt es seit 2021. Für Kalenderjahre davor geben die Funktionen `none`: Damals gab es eine
-Leistungsbelohnung nach der Leistungsbeurteilung, die nicht modelliert ist.
+Leistungsbelohnung nach der Leistungsbeurteilung, die nicht modelliert ist. Eine Zahlungsfrist aus dem Frühjahr 2020 kann es
+deshalb nicht geben (COVID-19-Sonderregeln ohne Bedeutung).
 
 ## Befunde
 
@@ -57,11 +58,10 @@ open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Fristende
 
 /-- § 138 Abs 1: 19,11 % des Monatsentgelts `basisCent` (Klasse 12, Stufe 9), mal dem durchschnittlichen
-    Beschäftigungsausmaß `ausmass` (1 = Vollzeit). Für Kalenderjahre `jahr` vor 2021: `none`.
-    @key 20000488/p138/abs1/satz1
-    @key 20000488/p138/abs1/satz2 -/
-def zuwendungCent (jahr basisCent : Nat) (ausmass : Rat) : Option Rat :=
-  if jahr < 2021 then none else some ((basisCent : Rat) * 1911 / 10000 * ausmass)
+    Beschäftigungsausmaß `ausmass` (1 = Vollzeit). Für Kalenderjahre `stichtagJahr` vor 2021: `none`.
+    @key 20000488/p138/abs1 -/
+def zuwendungCent (stichtagJahr basisCent : Nat) (ausmass : Rat) : Option Rat :=
+  if stichtagJahr < 2021 then none else some ((basisCent : Rat) * 1911 / 10000 * ausmass)
 
 /-- § 138 Abs 2: bei Anspruch auf Monatsentgelt an nur `tage` Kalendertagen je ein Dreihundertsechzigstel der Zuwendung.
     Ab 361 Tagen ergäbe die Rechnung mehr als die ganze Zuwendung; ob sie dort gedeckelt ist, sagt der Text nicht: `none`.

@@ -90,6 +90,10 @@ für Verwendungsänderungen vor dem 4. Jänner 2020 `offen`.
 * @nicht-modelliert 20000488/p117/abs3: Befristung und Verlängerung ohne Zahl.
 * @nicht-modelliert 20000488/p139: Welche Karenzzeiten nach § 86 Abs 2 bis 5 zählen, ist Eingabe; sie gehen als
   Zeiträume in `anrechnung` ein.
+* @nicht-modelliert 20000488/p130/abs1/satz2: Neuer Vorrückungstermin „gegebenenfalls“; die Stufe in der neuen Klasse ist
+  Eingabe (Entgelt `neu`).
+* @nicht-modelliert 20000488/p130/abs1/satz3: Verweis auf § 123 Abs 3 (`TirGVBG.Erfahrungsanstieg.terminStufe`).
+* @nicht-modelliert 20000488/p130/abs1/satz4: Verweis auf § 128 Abs 2 bis 4 (`anrechnung`).
 * § 130a (Wechsel aus dem Schema, Stichtag nach § 44) und § 45a (Wechsel in das Schema).
 -/
 
@@ -117,7 +121,11 @@ structure Zumutbar where
 /-- § 117 Abs 2: ob eine Verwendungsänderung ohne Zustimmung zulässig ist. Die lit a bis d sind nur Fälle, in denen die
     Zumutbarkeit „jedenfalls“ besteht: Fehlen sie alle, entscheidet die Zumutbarkeit im Einzelfall (`zumutbarSonst`). Vor 2020: `offen`.
     @key 20000488/p117/abs2/satz1
-    @key 20000488/p117/abs2/satz2 -/
+    @key 20000488/p117/abs2/satz2
+    @key 20000488/p117/abs2/lita
+    @key 20000488/p117/abs2/litb
+    @key 20000488/p117/abs2/litc
+    @key 20000488/p117/abs2/litd -/
 def ohneZustimmungZulaessig (tag : Datum) (z : Zumutbar) (zumutbarSonst : Wertung) : Wertung :=
   if Datum.lt tag ⟨2020, 1, 1⟩ then .offen else
   Wertung.oder (Wertung.ofBool (z.selbeModellfunktion || z.ausbildungszweck))
@@ -199,6 +207,8 @@ def anrechnung (gefordert : Nat) (zeiten : List (Nat × Nat)) : Nat :=
 /-- § 128 Abs 1: der neue Stichtag vor der Sonderregel für Stufe 1: der alte, um die geforderte Erfahrungszeit nach hinten
     und um die angerechnete nach vorne verschoben, in Tagen (**Lesart**, siehe Spannungen). Angerechnet ist nach
     `anrechnung` nie mehr als gefordert.
+    @key 20000488/p128/abs1/satz1
+    @key 20000488/p128/abs1/s1/satz1
     @key 20000488/p128/abs1/lita
     @key 20000488/p128/abs1/litb -/
 def verschobenerStichtag (alt : Datum) (gefordert angerechnet : Nat) : Datum :=
@@ -206,8 +216,8 @@ def verschobenerStichtag (alt : Datum) (gefordert angerechnet : Nat) : Datum :=
 
 /-- § 128 Abs 1 letzter Satz: Ergibt sich Stufe 1 und würde die Person länger als zwei Jahre darin bleiben, ist der Tag der
     Verwendungsänderung der neue Stichtag. Vor 2020: `none`.
-    @key 20000488/p128/abs1/satz2
-    @key 20000488/p128/abs1/satz3 -/
+    @key 20000488/p128/abs1/s1/satz2
+    @key 20000488/p128/abs1/s1/satz3 -/
 def neuerStichtag (tag stichtag : Datum) : Option Datum :=
   if Datum.lt tag ⟨2020, 1, 1⟩ then none
   else if Datum.lt (tag.plusJahre 2) (terminStufe stichtag 2) then some tag
@@ -242,6 +252,7 @@ def vertreten (g : Gruende) : Wertung :=
 
 /-- § 130 Abs 2: ob eine Rückstufung nach Abs 1 zulässig ist, also ein Grund nach lit a bis d vorliegt. Änderungen der
     Organisation, des Interesses des Dienstgebers oder eine nicht vorsätzlich herbeigeführte Krankheit sind keine Gründe.
+    @key 20000488/p130/abs2/satz1
     @key 20000488/p130/abs2/lita
     @key 20000488/p130/abs2/litb
     @key 20000488/p130/abs2/litc -/
