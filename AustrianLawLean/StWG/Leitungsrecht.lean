@@ -80,7 +80,7 @@ structure Leitungsantrag where
   interesseEntgegen : Wertung
   /-- Gibt es schon privatrechtliche Vereinbarungen über die Grundbenützung? -/
   vereinbarungVorhanden : Bool
-  /-- Vorarlberg: Würde der bestimmungsgemäße Gebrauch wesentlich behindert? -/
+  /-- Würde der widmungsgemäße (Vbg: bestimmungsgemäße) Gebrauch wesentlich behindert? -/
   wesentlichBehindert : Wertung
 
 /-- Die Antwort auf den Antrag. Wien: keine Leitungsrechte (`nichtGeregelt`). -/
@@ -89,28 +89,31 @@ inductive Einraeumung where
   | ergebnis (w : Wertung)
   deriving DecidableEq
 
-/-- § 11 Abs 1 und 2 (Vbg § 11 Abs 1 und 3): Ist das Leitungsrecht einzuräumen? -/
+/-- § 11 Abs 1 und 2 (Stmk § 10, Vbg § 11 Abs 1 und 3): Ist das Leitungsrecht einzuräumen? Ein Recht, das den Gebrauch
+    wesentlich behindern würde, gibt es nicht (§ 14 Abs 2, Stmk § 13 Abs 2: nur unwesentlich; Vbg § 11 Abs 3 lit c). -/
 def einraeumung (g : Gesetz) (stichtag : Datum) (a : Leitungsantrag) : Option Einraeumung :=
   if giltAm .einraeumung g stichtag = false then none
   else if g = .wien then some .nichtGeregelt
   else
     let grund := Wertung.und a.notwendig (Wertung.und (Wertung.nicht a.enteignungErforderlich)
       (Wertung.und (Wertung.nicht a.interesseEntgegen) (Wertung.ofBool (!a.vereinbarungVorhanden))))
-    some (.ergebnis (if g = .vbg then Wertung.und grund (Wertung.nicht a.wesentlichBehindert) else grund))
+    some (.ergebnis (Wertung.und grund (Wertung.nicht a.wesentlichBehindert)))
 
-/-- § 15 Abs 3 (Vbg § 15 Abs 3): Mit dem Erlöschen der Bewilligung endet das Leitungsrecht. -/
+/-- § 15 Abs 3 (Vbg § 15 Abs 3): Mit dem Erlöschen der Bewilligung endet das Leitungsrecht (`nein`). Dass die Bewilligung
+    nicht erloschen ist, macht das Recht noch nicht wirksam (`offen`). Wien kennt keine Leitungsrechte (`offen`). -/
 def leitungsrechtWirksam (g : Gesetz) (stichtag : Datum) (bewilligungErloschen : Wertung) : Option Wertung :=
   if giltAm .leitungsrecht g stichtag = false then none
-  else if g = .wien then some .nein
-  else some (Wertung.nicht bewilligungErloschen)
+  else if g = .wien then some .offen
+  else some (Wertung.und (Wertung.nicht bewilligungErloschen) .offen)
 
 /-- § 15 Abs 3 Satz 2: Können Leitungsrechte ersessen oder verjährt werden? `some false` nur, wo der Text es sagt (Bund). -/
 def ersitzungOderVerjaehrungMoeglich (g : Gesetz) (stichtag : Datum) : Option Wertung :=
   if giltAm .leitungsrecht g stichtag = false then none
   else some (if g = .bund then .nein else .offen)
 
-/-- § 13 Abs 2 (Bund, Oö, Stmk, Bgld): Darf der Leitungsberechtigte am Tag `tag` selbst ausästen? `aufforderungEmpfangen`
-    ist der Tag, an dem die nachweisliche Aufforderung zugegangen ist. Vorarlberg verlangt nur die vorherige Verständigung. -/
+/-- § 13 Abs 2 (Bund, Oö, Bgld, Vbg), § 12 Abs 2 (Stmk): Darf der Leitungsberechtigte am Tag `tag` selbst ausästen? `aufforderungEmpfangen`
+    ist der Tag, an dem die nachweisliche Aufforderung zugegangen ist. Annahme: Das Leitungsrecht besteht, und die Ausästung
+    ist im unumgänglich notwendigen Umfang nötig (§ 13 Abs 1, Stmk § 12 Abs 1). Vorarlberg verlangt nur die vorherige Verständigung. -/
 def darfSelbstAusaesten (g : Gesetz) (stichtag : Datum) (aufforderungEmpfangen : Option Datum) (tag : Datum)
     (gefahrImVerzug : Wertung) (angezeigt nachgekommen : Bool) : Option Wertung :=
   if giltAm .leitungsrecht g stichtag = false then none
@@ -124,14 +127,14 @@ def darfSelbstAusaesten (g : Gesetz) (stichtag : Datum) (aufforderungEmpfangen :
         | _ => .offen)
     | some e => some (Wertung.oder (Wertung.nicht (fristOffen (e.plusMonate 1) tag)) gefahrImVerzug)
 
-/-- § 13 Abs 3 (nicht Vorarlberg): Trägt der Leitungsberechtigte die Kosten der Ausästung? Nein, wenn sie bei der
+/-- § 13 Abs 3 (Bund, Oö, Bgld), § 12 Abs 3 (Stmk): Trägt der Leitungsberechtigte die Kosten der Ausästung? Nein, wenn sie bei der
     Einräumung bereits abgegolten wurden. -/
 def ausaestungskostenTraegtBerechtigter (g : Gesetz) (stichtag : Datum) (bereitsAbgegolten : Bool) : Option Wertung :=
   if giltAm .leitungsrecht g stichtag = false then none
   else if g = .wien ∨ g = .vbg then some .offen
   else some (Wertung.ofBool (!bereitsAbgegolten))
 
-/-- § 14 Abs 2 (nicht Vorarlberg): Hat die Behörde auf Antrag des Belasteten die Leitungsrechte zu entziehen? Der
+/-- § 14 Abs 2 (Bund, Oö, Bgld), § 13 Abs 2 (Stmk): Hat die Behörde auf Antrag des Belasteten die Leitungsrechte zu entziehen? Der
     Belastete muss nachweisen, dass die Anlage die beabsichtigte zweckmäßige Nutzung erheblich erschwert oder unmöglich
     macht. -/
 def entzugGeschuldet (g : Gesetz) (stichtag : Datum) (antragDesBelasteten : Bool) (nutzungNachgewiesenErschwert : Wertung) :
@@ -150,17 +153,22 @@ def verguetungNachEntzug (g : Gesetz) (heute rechtskraft : Datum) (benuetzungAm 
       some (Wertung.nicht (fristOffen (rechtskraft.plusMonate 18) bis))
     | _ => some .offen
 
-/-- Vbg § 14 Abs 2: Sind die Vorkehrungen nach der Anzeige rechtzeitig? Frist zwei Monate, mit bewilligter Verlängerung
-    höchstens sechs Monate (`bewilligtBis`, das Ende, das die Behörde setzte). -/
-def vbgVorkehrungenRechtzeitig (stichtag anzeige getroffen : Datum) (bewilligtBis : Option Datum) : Option Wertung :=
+/-- Vbg § 14 Abs 2: Ist keine Frist für die Vorkehrungen versäumt? Die Frist beträgt zwei Monate ab der Anzeige und kann
+    auf höchstens sechs Monate verlängert werden (`bewilligtBis`); eine Verlängerung verkürzt nicht. Geht das Ende der
+    Behörde über sechs Monate hinaus, ist nach den zwei Monaten offen. Ist die Streitfrage bei der Behörde anhängig
+    (`streitfrageAnhaengig`), gilt die Frist nicht (letzter Satz). -/
+def vbgVorkehrungenRechtzeitig (stichtag anzeige getroffen : Datum) (bewilligtBis : Option Datum)
+    (streitfrageAnhaengig : Wertung) : Option Wertung :=
   if giltAm .leitungsrecht .vbg stichtag = false then none
   else
-    let ende := match bewilligtBis with
-      | some b => if Datum.le b (anzeige.plusMonate 6) then some b else none
-      | none => some (anzeige.plusMonate 2)
-    some (match ende with
-      | some e => fristOffen e getroffen
-      | none => .offen)
+    let zwei := fristOffen (anzeige.plusMonate 2) getroffen
+    let frist := match bewilligtBis with
+      | none => zwei
+      | some b =>
+        if Datum.le b (anzeige.plusMonate 2) then zwei
+        else if Datum.le b (anzeige.plusMonate 6) then fristOffen b getroffen
+        else if zwei = .ja then .ja else .offen
+    some (Wertung.oder streitfrageAnhaengig frist)
 
 /-- Vbg § 14 Abs 2 Satz 4: Hat der Leitungsberechtigte die Streitfrage binnen zwei Wochen nach Einlangen der Anzeige bei
     der Behörde anhängig gemacht? -/
@@ -217,7 +225,7 @@ def beispielAntrag : Leitungsantrag :=
 example : einraeumung .bund ⟨2026, 3, 2⟩ beispielAntrag = some (.ergebnis .ja) := by decide
 example : einraeumung .vbg ⟨2026, 3, 2⟩ beispielAntrag = some (.ergebnis .ja) := by decide
 example : einraeumung .vbg ⟨2026, 3, 2⟩ { beispielAntrag with wesentlichBehindert := .ja } = some (.ergebnis .nein) := by decide
-example : einraeumung .bgld ⟨2026, 3, 2⟩ { beispielAntrag with wesentlichBehindert := .ja } = some (.ergebnis .ja) := by decide
+example : einraeumung .bgld ⟨2026, 3, 2⟩ { beispielAntrag with wesentlichBehindert := .ja } = some (.ergebnis .nein) := by decide
 example : einraeumung .ooe ⟨2026, 3, 2⟩ { beispielAntrag with enteignungErforderlich := .ja } = some (.ergebnis .nein) := by decide
 example : einraeumung .stmk ⟨2026, 3, 2⟩ { beispielAntrag with vereinbarungVorhanden := true } = some (.ergebnis .nein) := by decide
 example : einraeumung .stmk ⟨2026, 3, 2⟩ { beispielAntrag with interesseEntgegen := .offen } = some (.ergebnis .offen) := by decide
@@ -226,7 +234,7 @@ example : einraeumung .wien ⟨2026, 3, 2⟩ beispielAntrag = some .nichtGeregel
 example : einraeumung .vbg ⟨2027, 1, 1⟩ beispielAntrag = some (.ergebnis .ja) := by decide
 example : einraeumung .bund ⟨1960, 1, 1⟩ beispielAntrag = none := by decide
 example : leitungsrechtWirksam .bund ⟨2026, 3, 2⟩ .ja = some .nein := by decide
-example : leitungsrechtWirksam .vbg ⟨2026, 3, 2⟩ .nein = some .ja := by decide
+example : leitungsrechtWirksam .vbg ⟨2026, 3, 2⟩ .nein = some .offen := by decide
 example : ersitzungOderVerjaehrungMoeglich .stmk ⟨2026, 3, 2⟩ = some .offen := by decide
 /-- Aufforderung am 2. März 2026 empfangen; die Monatsfrist endet am 2. April, einem Donnerstag. -/
 example : darfSelbstAusaesten .bund ⟨2026, 3, 2⟩ (some ⟨2026, 3, 2⟩) ⟨2026, 4, 2⟩ .nein true false = some .nein := by decide
@@ -249,11 +257,14 @@ example : verguetungNachEntzug .bund ⟨2027, 9, 3⟩ ⟨2026, 3, 2⟩ none = so
 example : verguetungNachEntzug .bund ⟨2027, 12, 1⟩ ⟨2026, 3, 2⟩ (some ⟨2027, 1, 1⟩) = some .nein := by decide
 example : verguetungNachEntzug .stmk ⟨2027, 12, 1⟩ ⟨2026, 3, 2⟩ none = some .offen := by decide
 /-- Zwei Monate nach dem 2. März ist der 2. Mai 2026, ein Samstag: der 4. Mai ist offen. -/
-example : vbgVorkehrungenRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ ⟨2026, 5, 2⟩ none = some .ja := by decide
-example : vbgVorkehrungenRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ ⟨2026, 5, 4⟩ none = some .offen := by decide
-example : vbgVorkehrungenRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ ⟨2026, 5, 7⟩ none = some .nein := by decide
-example : vbgVorkehrungenRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ ⟨2026, 8, 3⟩ (some ⟨2026, 9, 2⟩) = some .ja := by decide
-example : vbgVorkehrungenRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ ⟨2026, 8, 3⟩ (some ⟨2026, 9, 3⟩) = some .offen := by decide
+example : vbgVorkehrungenRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ ⟨2026, 5, 2⟩ none .nein = some .ja := by decide
+example : vbgVorkehrungenRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ ⟨2026, 5, 4⟩ none .nein = some .offen := by decide
+example : vbgVorkehrungenRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ ⟨2026, 5, 7⟩ none .nein = some .nein := by decide
+example : vbgVorkehrungenRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ ⟨2026, 8, 3⟩ (some ⟨2026, 9, 2⟩) .nein = some .ja := by decide
+example : vbgVorkehrungenRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ ⟨2026, 8, 3⟩ (some ⟨2026, 9, 3⟩) .nein = some .offen := by decide
+/-- Eine „Verlängerung“ auf einen Monat verkürzt nichts. -/
+example : vbgVorkehrungenRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ ⟨2026, 4, 20⟩ (some ⟨2026, 4, 2⟩) .nein = some .ja := by decide
+example : vbgVorkehrungenRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ ⟨2026, 8, 3⟩ none .ja = some .ja := by decide
 example : vbgStreitfrageRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ ⟨2026, 3, 16⟩ = some .ja := by decide
 example : vbgStreitfrageRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ ⟨2026, 3, 17⟩ = some .nein := by decide
 example : vbgSchadenersatzDesBelasteten ⟨2028, 3, 3⟩ ⟨2026, 3, 2⟩ none = some .ja := by decide

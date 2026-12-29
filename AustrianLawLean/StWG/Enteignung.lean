@@ -31,8 +31,9 @@ Bescheid der Verwaltungsbehörde enthaltenen Entschädigungsbeträge als vereinb
 * OGH 21. 4. 2021, 1 Ob 62/21f, ECLI:AT:OGH0002:2021:0010OB00062.21F.0421.000, zum Bundesgesetz: »Die Frist nach § 20
   lit c StarkstromwegeG von drei Monaten wird nicht bereits mit der (erstinstanzlichen) Erlassung des die Entschädigung
   bestimmenden Bescheids ausgelöst« (`ogh_gegen_wortlaut`).
-* OGH RS0108421 (5 Ob 2242/96h, zum Tiroler Gesetz; in 2 Ob 10/00k auf das steiermärkische angewendet): Besteht schon
-  eine vertragliche Servitut, ist nur die zusätzliche Wertminderung zu entschädigen. Die Höhe ist nicht modelliert.
+* OGH RS0108421 (5 Ob 2242/96h, zum Tiroler Gesetz; in 2 Ob 10/00k auf das steiermärkische angewendet): Wird beim
+  Umbau einer Leitung, für die schon eine vertragliche Servitut verbüchert ist, zwangsweise eine Dienstbarkeit
+  eingeräumt, zählt für die Höhe nur die Wertminderung durch die Erweiterung. Die Höhe ist nicht modelliert.
 * VwGH 26. 5. 1977, 1623/75, zum niederösterreichischen Gesetz (hier nicht modelliert): Die Enteignung zugunsten des
   Projektes setzt ein bewilligtes Projekt voraus. Das Modell verlangt die Bewilligung als Tatsache nicht eigens.
 
@@ -42,8 +43,8 @@ Bescheid der Verwaltungsbehörde enthaltenen Entschädigungsbeträge als vereinb
   öffentliches Interesse am Bestand (`wien_ohne_leitungsrechtsvorbehalt`, `vbg_oeffentliches_interesse`).
 * Im Burgenland entscheidet über die Höhe der Entschädigung das Landesverwaltungsgericht, sonst ein Landesgericht
   (`gericht_nur_burgenland_lvwg`).
-* Burgenland kennt die Einlösung eines durch Dienstbarkeiten wertlos werdenden Grundstücks nicht; nur die
-  Teilenteignung gibt ein Verlangen auf das ganze Grundstück (`einloesung_bgld_ohne_dienstbarkeit`).
+* Dem Burgenländischen Gesetz fehlt der Satz über die Einlösung eines durch Dienstbarkeiten wertlos werdenden
+  Grundstücks; ob sich das Verlangen aus dem EisbEG ergibt, ist offen (`einloesung_bgld_offen`).
 * Das Eigentum wird in allen Gesetzen erst abgetreten, wenn die milderen Maßnahmen nicht reichen (`eigentum_nur_ultima_ratio`).
 
 ## Spannungen
@@ -76,7 +77,7 @@ die Verständigungen und das Verfahren nach dem Eisenbahn-Enteignungsentschädig
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: §§ 18 bis 20 Starkstromwegegesetze (Enteignung, Entschädigungsgericht, Fristen) | `eigentum_nur_ultima_ratio`, `gericht_nur_burgenland_lvwg`, `vbg_oeffentliches_interesse`, `wien_ohne_leitungsrechtsvorbehalt`, `einloesung_bgld_ohne_dienstbarkeit`, `ogh_gegen_wortlaut`
+-- Modultabelle: §§ 18 bis 20 Starkstromwegegesetze (Enteignung, Entschädigungsgericht, Fristen) | `eigentum_nur_ultima_ratio`, `gericht_nur_burgenland_lvwg`, `vbg_oeffentliches_interesse`, `wien_ohne_leitungsrechtsvorbehalt`, `einloesung_bgld_offen`, `ogh_gegen_wortlaut`
 
 namespace AustrianLawLean.StWG
 
@@ -101,17 +102,19 @@ def enteignungVoraussetzungen (g : Gesetz) (stichtag : Datum) (a : Enteignungsan
     | .vbg => Wertung.und a.bestandErfordertSie a.imOeffentlichenInteresse
     | _ => Wertung.und a.bestandErfordertSie a.leitungsrechteReichenNicht)
 
-/-- § 19 Abs 2 (Wien § 10 Abs 2, Stmk § 18 Abs 2): Die Abtretung des Eigentums ist nur zulässig, wenn die übrigen Maßnahmen
-    nicht ausreichen. -/
+/-- § 19 Abs 2 (Wien § 10 Abs 2, Oö § 18 Abs 2, Stmk § 18 Abs 2, Vbg § 18 Abs 2): Die Abtretung des Eigentums ist nur
+    zulässig, wenn die übrigen Maßnahmen nicht ausreichen. Notwendige Bedingung: sonst `nein`, erfüllt nur `offen` (die
+    Voraussetzungen der Enteignung kommen hinzu). -/
 def eigentumsabtretungZulaessig (g : Gesetz) (stichtag : Datum) (uebrigeReichenNicht : Wertung) : Option Wertung :=
   if giltAm .enteignung g stichtag = false then none
-  else some uebrigeReichenNicht
+  else some (Wertung.und uebrigeReichenNicht .offen)
 
 /-- § 19 Abs 3 Satz 1: Kann der Enteignete die Einlösung eines mit Dienstbarkeiten belasteten unverbauten Grundstücks
-    verlangen? Im Burgenland gibt es diesen Satz nicht. -/
+    verlangen? Im Burgenland fehlt dieser Satz; ob
+    sich das Verlangen aus dem sinngemäß anzuwendenden EisbEG ergibt, ist nicht geprüft (`offen`). -/
 def einloesungBeiBelastung (g : Gesetz) (stichtag : Datum) (unverbaut verlierteBenuetzbarkeit : Wertung) : Option Wertung :=
   if giltAm .enteignung g stichtag = false then none
-  else some (if g = .bgld then .nein else Wertung.und unverbaut verlierteBenuetzbarkeit)
+  else some (if g = .bgld then .offen else Wertung.und unverbaut verlierteBenuetzbarkeit)
 
 /-- § 19 Abs 3 Satz 2: Verlangt der Eigentümer das ganze Grundstück, wenn die Teilenteignung es unbrauchbar macht. -/
 def ganzesGrundstueckEinzuloesen (g : Gesetz) (stichtag : Datum) (verlierteBenuetzbarkeit : Wertung)
@@ -176,7 +179,7 @@ def bescheidbetraegeGeltenAlsVereinbart (g : Gesetz) (stichtag : Datum) (andereV
   if giltAm .enteignung g stichtag = false then none
   else some (if g = .ooe then Wertung.ofBool (!andereVereinbarung) else .offen)
 
-/-- § 20 lit d: Ist der Enteignungsbescheid vollstreckbar? Erst wenn Betrag oder Sicherstellung ausbezahlt oder gerichtlich
+/-- § 20 lit d (Annahme: der Bescheid ist erlassen): Steht die Zahlungsbedingung der Vollstreckung nicht entgegen? Erst wenn Betrag oder Sicherstellung ausbezahlt oder gerichtlich
     hinterlegt ist. Wien sagt es nicht. -/
 def enteignungVollstreckbar (g : Gesetz) (stichtag : Datum) (bezahltOderHinterlegt : Bool) : Option Wertung :=
   if giltAm .enteignung g stichtag = false then none
@@ -210,11 +213,10 @@ theorem vbg_oeffentliches_interesse (stichtag : Datum) (a : Enteignungsantrag)
     enteignungVoraussetzungen .vbg stichtag a = some .nein := by
   cases hb : a.bestandErfordertSie <;> simp [enteignungVoraussetzungen, hs, h, hb, Wertung.und]
 
-/-- Ohne nachgewiesene Unzulänglichkeit der milderen Maßnahmen ist die Eigentumsabtretung nie zulässig. -/
-theorem eigentum_nur_ultima_ratio (g : Gesetz) (stichtag : Datum) (w : Wertung) (h : w ≠ .ja) :
-    eigentumsabtretungZulaessig g stichtag w ≠ some .ja := by
-  unfold eigentumsabtretungZulaessig
-  split <;> simp [h]
+/-- Reichen die milderen Maßnahmen aus, ist die Eigentumsabtretung unzulässig. -/
+theorem eigentum_nur_ultima_ratio (g : Gesetz) (stichtag : Datum) (hs : giltAm .enteignung g stichtag = true) :
+    eigentumsabtretungZulaessig g stichtag .nein = some .nein := by
+  simp [eigentumsabtretungZulaessig, hs, Wertung.und]
 
 /-- Nur im Burgenland entscheidet das Landesverwaltungsgericht. -/
 theorem gericht_nur_burgenland_lvwg (g : Gesetz) (stichtag antragAm : Datum)
@@ -225,9 +227,9 @@ theorem gericht_nur_burgenland_lvwg (g : Gesetz) (stichtag antragAm : Datum)
   · cases g <;> simp at h ⊢
     split at h <;> simp at h
 
-/-- Im Burgenland gibt die Belastung durch Dienstbarkeiten kein Verlangen auf Einlösung. -/
-theorem einloesung_bgld_ohne_dienstbarkeit (stichtag : Datum) (u v : Wertung)
-    (hs : giltAm .enteignung .bgld stichtag = true) : einloesungBeiBelastung .bgld stichtag u v = some .nein := by
+/-- Im Burgenland lässt das Gesetz offen, ob die Belastung durch Dienstbarkeiten ein Verlangen auf Einlösung gibt. -/
+theorem einloesung_bgld_offen (stichtag : Datum) (u v : Wertung)
+    (hs : giltAm .enteignung .bgld stichtag = true) : einloesungBeiBelastung .bgld stichtag u v = some .offen := by
   simp [einloesungBeiBelastung, hs]
 
 def beispielEnteignung : Enteignungsantrag :=
@@ -241,7 +243,7 @@ example : enteignungVoraussetzungen .wien ⟨2026, 3, 2⟩
 example : enteignungVoraussetzungen .vbg ⟨2026, 3, 2⟩
     { beispielEnteignung with imOeffentlichenInteresse := .offen } = some .offen := by decide
 example : enteignungVoraussetzungen .bgld ⟨1960, 1, 1⟩ beispielEnteignung = none := by decide
-example : eigentumsabtretungZulaessig .ooe ⟨2026, 3, 2⟩ .ja = some .ja := by decide
+example : eigentumsabtretungZulaessig .ooe ⟨2026, 3, 2⟩ .ja = some .offen := by decide
 example : eigentumsabtretungZulaessig .ooe ⟨2026, 3, 2⟩ .offen = some .offen := by decide
 example : einloesungBeiBelastung .bund ⟨2026, 3, 2⟩ .ja .ja = some .ja := by decide
 example : einloesungBeiBelastung .bund ⟨2026, 3, 2⟩ .nein .ja = some .nein := by decide

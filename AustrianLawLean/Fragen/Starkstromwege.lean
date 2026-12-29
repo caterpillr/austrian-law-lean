@@ -59,11 +59,12 @@ theorem frage_bgld_erloschen :
     **Antwort:** Ja, sofern keine Verlängerung erteilt wurde: In Vorarlberg genügt eine Unterbrechung von mehr als drei
     Jahren (§ 10 Abs 1 lit e). Nach dem Bundesgesetz braucht es die Feststellung der Behörde. -/
 theorem frage_vbg_unterbrechung :
-    unterbrechungErloschen .vbg beispielAnker ⟨2027, 1, 12⟩ none .nein .nein = some .ja ∧
-      unterbrechungErloschen .bund beispielAnker ⟨2027, 1, 12⟩ none .nein .nein = some .nein := by
+    unterbrechungErloschen .vbg beispielAnker ⟨2027, 1, 12⟩ none .nein none = some .ja ∧
+      unterbrechungErloschen .bund beispielAnker ⟨2027, 1, 12⟩ none .nein none = some .nein := by
   decide
 
-/-- **Frage:** Kann eine steirische Frist, die am 10. Jänner 2027 endet, um zwei Jahre verlängert werden?
+/-- **Frage:** Die steirische Behörde hat die Frist für den Baubeginn (10. Jänner 2027) rechtzeitig angesucht um zwei Jahre
+    verlängert. Steht fest, ob die Bewilligung am 1. März 2027 erloschen ist?
     **Antwort:** Offen. Die Behörde darf höchstens um ein Jahr verlängern (§ 9 Abs 3 Stmk); ein Bescheid, der darüber
     hinausgeht, ist im Modell weder wirksam noch unwirksam. -/
 theorem frage_stmk_verlaengerung :
@@ -91,16 +92,12 @@ theorem frage_vbg_ausaestung :
 theorem frage_tirol : anwendung { beispielUeberGrenze with laender := [.tirol] } = some (.nichtModelliert .tirol) := by
   decide
 
-/-- **Frage:** Ab wann darf ein Enteignungsbescheid nach dem Bundesgesetz vollstreckt werden?
-    **Antwort:** Erst wenn die Entschädigung oder die vorläufige Sicherstellung an den Enteigneten ausbezahlt oder
-    gerichtlich hinterlegt ist (§ 20 lit d). -/
-theorem frage_vollstreckbar :
-    enteignungVollstreckbar .bund ⟨2026, 3, 2⟩ false = some .nein ∧
-      enteignungVollstreckbar .bund ⟨2026, 3, 2⟩ true = some .ja := by
-  decide
+/-- **Frage:** Darf ein Enteignungsbescheid nach dem Bundesgesetz vollstreckt werden, bevor die Entschädigung bezahlt ist?
+    **Antwort:** Nein. Vorher muss die Entschädigung oder die vorläufige Sicherstellung an den Enteigneten ausbezahlt oder
+    gerichtlich hinterlegt sein (§ 20 lit d). -/
+theorem frage_vollstreckbar : enteignungVollstreckbar .bund ⟨2026, 3, 2⟩ false = some .nein := by decide
 
-/-- **Frage:** Darf man in Oberösterreich ohne Bewilligung bis zu 2 200 Euro Strafe für eine bewilligungspflichtige
-    Leitung bekommen?
+/-- **Frage:** Droht in Oberösterreich für eine ohne Bewilligung errichtete Leitung eine Geldstrafe bis 2 200 Euro?
     **Antwort:** Ja (§ 23 Abs 1 Oö), oder Arrest bis zu sechs Wochen. -/
 theorem frage_ooe_strafe :
     strafrahmen .ooe ⟨2026, 3, 2⟩ .ohneBewilligung false = some (.rahmen ⟨220000, some 6, false⟩) := by

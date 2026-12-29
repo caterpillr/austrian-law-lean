@@ -37,18 +37,18 @@ behindern, besteht kein Entschädigungsanspruch.“
 ## Befunde
 
 * Der Vorlauf der Kundmachung vor den Vorarbeiten ist im Burgenland, in Oberösterreich und beim Bund eine Woche, in
-  der Steiermark vier Wochen; Wien kennt keinen (`vorlaufKundmachung_stmk_viermal`).
-* In der Steiermark ist die Frist der Vorarbeiten auf drei Jahre begrenzt und einmal um höchstens ein Jahr verlängerbar;
-  die anderen Gesetze nennen keine Höchstdauer (`stmk_frist_hoechstens_drei_jahre`).
-* Die Vorlaufzeit vor dem Baubeginn ist in Oberösterreich doppelt so lang wie beim Bund (`vorlaufBaubeginn`).
+  der Steiermark vier Wochen; Wien kennt keinen, Vorarlberg hat eine zweiwöchige
+  Veröffentlichungsfrist (`vorlaufKundmachung_stmk_viermal`).
+* In der Steiermark ist die Frist der Vorarbeiten auf drei Jahre begrenzt (Verlängerung um höchstens ein Jahr, ohne
+  Satz); die anderen Gesetze nennen keine Höchstdauer (`stmk_frist_hoechstens_drei_jahre`).
+* Die Vorlaufzeit vor dem Baubeginn ist in Oberösterreich doppelt so lang wie beim Bund.
 
 ## Lesarten
 
-Der Vorlauf ist eine rückwärts gerechnete Frist („spätestens eine Woche vorher“): Die Kundmachung muss spätestens sieben
-Tage vor dem Beginn erfolgen; der Tag wird nicht auf einen Werktag verschoben, auch wenn er auf ein Wochenende oder einen
-Feiertag fällt. Gegenlesart (nicht gerechnet): Verschiebung nach § 903 ABGB. Für Daten vor 2000 `offen`. Die Unterbrechung
-der Fristen im Frühjahr 2020 (COVID-19-Gesetze) betrifft Verfahrensfristen; ein Vorlauf vor eigenen Arbeiten ist keine
-solche und wird nicht verlängert.
+Der Vorlauf ist eine rückwärts gerechnete Frist („spätestens eine Woche vorher“). Fällt der so gerechnete Tag auf ein
+Wochenende oder einen Feiertag, ist offen, ob er bleibt, ob der Werktag davor oder (§ 903 ABGB) der Werktag danach gilt:
+Bis zum Werktag davor `ja`, danach bis zum nächsten Werktag `offen`. Für Daten vor 2000 `offen`. Die Unterbrechung der
+Verfahrensfristen im Frühjahr 2020 (COVID-19-Gesetze) betrifft einen Vorlauf vor eigenen Arbeiten nicht.
 
 ## Geltungsbeginn
 
@@ -56,7 +56,9 @@ Vor dem Beginn der modellierten Fassung (`fassungAb`) antwortet jede Funktion mi
 
 ## Nicht modelliert
 
-Die Auflagen und die Übersichtskarten; die Ausweisleistung (Wien § 5 Abs 3); die Schonung; die Höhe der Entschädigung.
+Die Auflagen und die Übersichtskarten; die Ausweisleistung (Wien § 5 Abs 3); die Schonung; die Höhe der Entschädigung; die schriftliche Verständigung
+der Grundeigentümer (Stmk § 5 Abs 3 Satz 2); die Betriebsbeginnsanzeige (Wien § 8 Satz 2); wer die Entschädigung verlangen
+kann (Vbg § 5 Abs 8 nimmt Hypothekargläubiger aus).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -86,19 +88,25 @@ def rueckwaerts (beginn : Datum) (tage : Nat) : Datum :=
     2000 `offen` (die Tagesrechnung zählt erst ab 2000). -/
 def vorlaufGewahrt (tage : Nat) (kundgemacht beginn : Datum) : Wertung :=
   if kundgemacht.jahr < 2000 ∨ beginn.jahr < 2000 then .offen
-  else Wertung.ofBool (Datum.le kundgemacht (rueckwaerts beginn tage))
+  else
+    let tag := rueckwaerts beginn tage
+    let werktag := Fristende.vorangehenderWerktag (Fristende.argKalender .offen) tag.toTag
+    if Datum.le kundgemacht tag then
+      if werktag != tag.toTag && decide (werktag < kundgemacht.toTag) then .offen else .ja
+    else if fristOffen tag kundgemacht = .nein then .nein else .offen
 
 /-- § 5 Abs 3 (Bund, Oö, Stmk, Bgld): Ist die Kundmachung rechtzeitig vor dem Beginn? Wien und
     Vorarlberg kennen diese Regel nicht (`offen`). -/
 def kundmachungRechtzeitig (g : Gesetz) (stichtag kundgemacht beginn : Datum) : Option Wertung :=
-  if giltAm .vorarbeiten g stichtag = false then none
+  if giltAm .vorarbeiten g stichtag = false || giltAm .vorarbeiten g beginn = false then none
   else match vorlaufKundmachung g with
     | some tage => some (vorlaufGewahrt tage kundgemacht beginn)
     | none => some .offen
 
-/-- Vorarlberg § 5 Abs 6: Beginn erst nach Ablauf der zweiwöchigen Veröffentlichungsfrist ab `veroeffentlicht`. -/
+/-- Vorarlberg § 5 Abs 6: Beginn erst nach Ablauf der zweiwöchigen Veröffentlichungsfrist ab `veroeffentlicht`. Vor dem
+    1. Juli 2022 begonnene Kundmachungen laufen nach altem Recht (§ 27 Abs 3), hier `none`. -/
 def vbgBeginnZulaessig (stichtag veroeffentlicht beginn : Datum) : Option Wertung :=
-  if giltAm .vorarbeiten .vbg stichtag = false then none
+  if giltAm .vorarbeiten .vbg stichtag = false || giltAm .vorarbeiten .vbg veroeffentlicht = false then none
   else some (match fristOffen (veroeffentlicht.plusTage 14) beginn with
     | .ja => .nein
     | .nein => .ja
@@ -114,10 +122,11 @@ def vbgVerstaendigungGewahrt (stichtag : Datum) (erheblicheBeschaedigung : Wertu
     | .ja => vorlaufGewahrt 14 verstaendigt beginn
     | .offen => if vorlaufGewahrt 14 verstaendigt beginn = .ja then .ja else .offen)
 
-/-- Wien § 5 Abs 3: Sind Einwendungen erhoben, darf vor der Entscheidung der Behörde nicht begonnen werden. -/
-def wienBeginnZulaessig (stichtag : Datum) (einwendungenErhoben entschieden : Bool) : Option Wertung :=
+/-- Wien § 5 Abs 3: Sind Einwendungen erhoben und ist die Entscheidung der Behörde beantragt, darf vor ihr nicht begonnen
+    werden. Ohne Antrag sagt der Text nicht, ob die Sperre schon gilt (`offen`). -/
+def wienBeginnZulaessig (stichtag : Datum) (einwendungenErhoben entscheidungBeantragt entschieden : Bool) : Option Wertung :=
   if giltAm .vorarbeiten .wien stichtag = false then none
-  else some (if einwendungenErhoben && !entschieden then .nein else .offen)
+  else some (if einwendungenErhoben && entscheidungBeantragt && !entschieden then .nein else .offen)
 
 /-- § 5 Abs 1: Sind die Voraussetzungen für eine Verlängerung der Frist erfüllt? Die Verlängerung selbst bleibt eine
     Entscheidung der Behörde („kann“). Wien: keine Regel (`offen`). -/
@@ -150,7 +159,7 @@ def vorlaufBaubeginn : Gesetz → Option Nat
 
 /-- § 8: Ist der Baubeginn rechtzeitig kundgemacht (Bund, Oö) oder angezeigt (Bgld, Wien)? -/
 def baubeginnRechtzeitig (g : Gesetz) (stichtag gemeldet beginn : Datum) : Option Wertung :=
-  if giltAm .vorarbeiten g stichtag = false then none
+  if giltAm .vorarbeiten g stichtag = false || giltAm .vorarbeiten g beginn = false then none
   else match vorlaufBaubeginn g with
     | some tage => some (vorlaufGewahrt tage gemeldet beginn)
     | none => some .offen
@@ -163,13 +172,15 @@ def vorarbeitenEntschaedigung (g : Gesetz) (stichtag : Datum) (unmittelbareBesch
   else if ausgeuebtBeiBewilligung = false then some .nein
   else some unmittelbareBeschraenkung
 
-/-- Liegt die Kundmachung nicht nach dem rückwärts gerechneten Tag, ist der Vorlauf gewahrt. -/
+/-- Liegt die Kundmachung nicht nach dem rückwärts gerechneten Tag und ist dieser ein Werktag, ist der Vorlauf gewahrt. -/
 theorem vorlauf_eingehalten (tage : Nat) (kundgemacht beginn : Datum) (hj : 2000 ≤ kundgemacht.jahr)
-    (hb : 2000 ≤ beginn.jahr) (h : Datum.le kundgemacht (rueckwaerts beginn tage) = true) :
+    (hb : 2000 ≤ beginn.jahr) (h : Datum.le kundgemacht (rueckwaerts beginn tage) = true)
+    (hw : Fristende.vorangehenderWerktag (Fristende.argKalender .offen) (rueckwaerts beginn tage).toTag =
+      (rueckwaerts beginn tage).toTag) :
     vorlaufGewahrt tage kundgemacht beginn = .ja := by
   have h1 : ¬ kundgemacht.jahr < 2000 := by omega
   have h2 : ¬ beginn.jahr < 2000 := by omega
-  simp [vorlaufGewahrt, h1, h2, h, Wertung.ofBool]
+  simp [vorlaufGewahrt, h1, h2, h, hw]
 
 /-- Die Steiermark verlangt den vierfachen Vorlauf des Bundes. -/
 theorem vorlaufKundmachung_stmk_viermal :
@@ -187,9 +198,10 @@ example : kundmachungRechtzeitig .bund ⟨2026, 3, 2⟩ ⟨2026, 3, 4⟩ ⟨2026
 example : kundmachungRechtzeitig .bund ⟨2026, 3, 2⟩ ⟨2026, 3, 4⟩ ⟨2026, 3, 11⟩ = some .ja := by decide
 example : kundmachungRechtzeitig .stmk ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ ⟨2026, 3, 30⟩ = some .ja := by decide
 example : kundmachungRechtzeitig .stmk ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ ⟨2026, 3, 9⟩ = some .nein := by decide
-/-- Beginn am Sonntag, 14. März 2027: sieben Tage davor ist der Sonntag 7. März; der Montag genügt nicht mehr. -/
-example : kundmachungRechtzeitig .bund ⟨2027, 3, 1⟩ ⟨2027, 3, 7⟩ ⟨2027, 3, 14⟩ = some .ja := by decide
-example : kundmachungRechtzeitig .bund ⟨2027, 3, 1⟩ ⟨2027, 3, 8⟩ ⟨2027, 3, 14⟩ = some .nein := by decide
+/-- Beginn am Sonntag, 14. März 2027: sieben Tage davor ist der Sonntag 7. März: bis Freitag sicher, bis Montag offen. -/
+example : kundmachungRechtzeitig .bund ⟨2027, 3, 1⟩ ⟨2027, 3, 5⟩ ⟨2027, 3, 14⟩ = some .ja := by decide
+example : kundmachungRechtzeitig .bund ⟨2027, 3, 1⟩ ⟨2027, 3, 8⟩ ⟨2027, 3, 14⟩ = some .offen := by decide
+example : kundmachungRechtzeitig .bund ⟨2027, 3, 1⟩ ⟨2027, 3, 9⟩ ⟨2027, 3, 14⟩ = some .nein := by decide
 example : vorlaufGewahrt 7 ⟨1999, 3, 1⟩ ⟨1999, 3, 20⟩ = .offen := by decide
 example : kundmachungRechtzeitig .wien ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ ⟨2026, 3, 9⟩ = some .offen := by decide
 example : kundmachungRechtzeitig .bund ⟨1960, 1, 1⟩ ⟨2026, 3, 2⟩ ⟨2026, 3, 9⟩ = none := by decide
@@ -201,8 +213,9 @@ example : vbgVerstaendigungGewahrt ⟨2026, 3, 4⟩ .ja ⟨2026, 3, 4⟩ ⟨2026
 example : vbgVerstaendigungGewahrt ⟨2026, 3, 4⟩ .ja ⟨2026, 3, 4⟩ ⟨2026, 3, 11⟩ = some .nein := by decide
 example : vbgVerstaendigungGewahrt ⟨2026, 3, 4⟩ .nein ⟨2026, 3, 4⟩ ⟨2026, 3, 5⟩ = some .ja := by decide
 example : vbgVerstaendigungGewahrt ⟨2026, 3, 4⟩ .offen ⟨2026, 3, 4⟩ ⟨2026, 3, 5⟩ = some .offen := by decide
-example : wienBeginnZulaessig ⟨2026, 3, 4⟩ true false = some .nein := by decide
-example : wienBeginnZulaessig ⟨2026, 3, 4⟩ true true = some .offen := by decide
+example : wienBeginnZulaessig ⟨2026, 3, 4⟩ true true false = some .nein := by decide
+example : wienBeginnZulaessig ⟨2026, 3, 4⟩ true false false = some .offen := by decide
+example : wienBeginnZulaessig ⟨2026, 3, 4⟩ true true true = some .offen := by decide
 example : verlaengerungVoraussetzungen .bund ⟨2026, 3, 4⟩ .ja ⟨2026, 5, 4⟩ ⟨2026, 5, 4⟩ = some .ja := by decide
 example : verlaengerungVoraussetzungen .bund ⟨2026, 3, 4⟩ .ja ⟨2026, 5, 6⟩ ⟨2026, 5, 4⟩ = some .nein := by decide
 example : verlaengerungVoraussetzungen .bund ⟨2026, 3, 4⟩ .nein ⟨2026, 5, 4⟩ ⟨2026, 5, 4⟩ = some .nein := by decide
