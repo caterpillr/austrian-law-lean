@@ -33,23 +33,22 @@ abgefragt.
   zwar nicht den Versicherungsfall, wohl aber den Stichtag bestimmen.
 * **OGH RS0084533** (`ECLI:AT:OGH0002:1990:RS0084533`): Entsteht der Anspruch erst während des Verfahrens, wird ein neuer
   Stichtag ausgelöst (zu einer Gesetzesänderung 1988). Das ist hier nicht gerechnet.
-* **OGH RS0110084** (`ECLI:AT:OGH0002:1998:RS0110084`): Primäre Leistungsvoraussetzungen sind nach der Rechtslage bei Eintritt
-  des Versicherungsfalles zu beurteilen.
+* **OGH RS0110084** (`ECLI:AT:OGH0002:1998:RS0110084`): »Nur die primären Leistungsvoraussetzungen sind nach der Rechtslage zum
+  Zeitpunkt des Eintrittes des Versicherungsfalles zu beurteilen.« Der erste Satz stammt aus der Rechtsprechung vor der 55.
+  ASVG-Novelle (BGBl. I Nr. 138/1998); der zweite Satz (Höhe der Leistung nach der Rechtslage am Stichtag) passt zu ihr.
 * **OGH RS0115809** (`ECLI:AT:OGH0002:2001:RS0115809`): »Die zum Stichtag geltende Rechtslage ist der Prüfung aller
-  Pensionsanspruchsvoraussetzungen inklusive des Eintritts des Versicherungsfalles zugrunde zu legen.«
+  Pensionsanspruchsvoraussetzungen inklusive des Eintritts des Versicherungsfalles zugrunde zu legen.« Die Ausgangsentscheidung
+  10 ObS 175/01k sagt, dass die 55. ASVG-Novelle § 223 Abs 2 ab 1. September 1996 authentisch so auslegt und damit die Ansicht
+  aus 10 ObS 298/97i überholt hat. Ein offener Widerspruch zu RS0110084 besteht darum nicht. Das Modell rechnet die gelesene
+  Fassung ab ihrem Geltungsbeginn.
 * **OGH RS0111054** (`ECLI:AT:OGH0002:1998:RS0111054`): Bei geminderter Arbeitsfähigkeit ist der Eintritt ausschließlich zum
   Stichtag zu prüfen, der durch die Antragstellung ausgelöst wird.
 
-## Spannungen
-
-**Welche Rechtslage gilt für den Versicherungsfall?** RS0110084 nennt für die primären Leistungsvoraussetzungen die Rechtslage
-bei seinem Eintritt, RS0115809 die zum Stichtag geltende für alle Voraussetzungen samt dem Eintritt. Das Modell rechnet die
-geltende Fassung ab ihrem Geltungsbeginn und entscheidet diese Frage nicht.
-
 ## Annahmen
 
-* Gerechnet wird mit der gelesenen Fassung (in Kraft seit 1. Jänner 2011) für Anträge und Todesfälle ab diesem Tag; davor und bei
-  einem ungültigen Datum kommt kein Ergebnis (`none`).
+* `stichtag` rechnet mit der gelesenen Fassung (in Kraft seit 1. Jänner 2011) für Anträge und Todesfälle ab diesem Tag; davor und
+  bei einem ungültigen Datum kommt kein Ergebnis (`none`). `versicherungsfall` prüft weder Fassung noch Datum; das tut die
+  Aufruferin.
 * Die Antragstellung selbst (Einbringung, Weiterleitung) und das Anfallsalter (§§ 253 ff, APG) sind Eingaben.
 * Stichtag (Beurteilungszeitpunkt) und Anfall der Pension (Beginn der Auszahlung) sind nicht dasselbe; der Anfall steht in den
   Vorschriften der einzelnen Leistungen und ist hier nicht gerechnet.

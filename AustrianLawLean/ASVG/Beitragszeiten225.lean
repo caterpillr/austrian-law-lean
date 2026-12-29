@@ -108,7 +108,8 @@ inductive Grund where
   | familienhospiz (beitragNachAlVGEntrichtet : Wertung)
   deriving DecidableEq
 
-/-- § 225 Abs 1: Sind die Zeiten Beitragszeiten? Vor der gelesenen Fassung `offen`. Die Ziffern 4 bis 7 (Überweisungsbeträge) und
+/-- § 225 Abs 1: Sind die Zeiten am Tag `zeit` Beitragszeiten? `tag`: Prüfungstag. Vor der gelesenen Fassung `offen`, ebenso für
+Zeiten vor 1956 (dort gilt § 226). Die Ziffern 4 bis 7 (Überweisungsbeträge) und
 Zeiten vor 1956 rechnet das Modell nicht; für sie steht nichts hier.
 
     @key p225/abs1/satz1
@@ -117,8 +118,8 @@ Zeiten vor 1956 rechnet das Modell nicht; für sie steht nichts hier.
     @key p225/abs1/z2a
     @key p225/abs1/z3
     @key p225/abs1/z8 -/
-def istBeitragszeit (tag : Datum) (g : Grund) : Wertung :=
-  seit fassungAb tag (match g with
+def istBeitragszeit (tag zeit : Datum) (g : Grund) : Wertung :=
+  seit fassungAb tag (if zeit.lt ⟨1956, 1, 1⟩ then offen else match g with
     | .pflicht festgestellt nachentrichtet => oder festgestellt nachentrichtet
     | .selbstaendig w => w
     | .teilversicherung oeffentlich => if oeffentlich then ja else offen
@@ -167,7 +168,7 @@ def beitragstageImMonat (g : MonatsGruppe) (tage : Nat) : Nat :=
 theorem asvg_beitragszeit_ohne_meldung :
     let l : Lauf := { faellig := ⟨2018, 3, 31⟩, meldung := .nie, angabenFehlerhaft := false, erkennbar := .nein,
                       unterbrechung := none, hemmung := none }
-    istBeitragszeit ⟨2027, 1, 1⟩
+    istBeitragszeit ⟨2027, 1, 1⟩ ⟨2020, 1, 1⟩
       (.pflicht (feststellungNochMoeglich (argKalender .offen) l ⟨2027, 1, 1⟩) nein) = ja := by decide
 
 /-- Mit fristgerechter Meldung ist die Feststellung nach drei Jahren verjährt; dann zählt die Zeit nur mit wirksam nachentrichteten
@@ -175,8 +176,8 @@ Beiträgen. -/
 theorem asvg_beitragszeit_verjaehrt :
     let l : Lauf := { faellig := ⟨2018, 3, 31⟩, meldung := .fristgerecht, angabenFehlerhaft := false, erkennbar := .nein,
                       unterbrechung := none, hemmung := none }
-    istBeitragszeit ⟨2027, 1, 1⟩ (.pflicht (feststellungNochMoeglich (argKalender .offen) l ⟨2027, 1, 1⟩) nein) = nein ∧
-    istBeitragszeit ⟨2027, 1, 1⟩ (.pflicht (feststellungNochMoeglich (argKalender .offen) l ⟨2027, 1, 1⟩) ja) = ja := by decide
+    istBeitragszeit ⟨2027, 1, 1⟩ ⟨2020, 1, 1⟩ (.pflicht (feststellungNochMoeglich (argKalender .offen) l ⟨2027, 1, 1⟩) nein) = nein ∧
+    istBeitragszeit ⟨2027, 1, 1⟩ ⟨2020, 1, 1⟩ (.pflicht (feststellungNochMoeglich (argKalender .offen) l ⟨2027, 1, 1⟩) ja) = ja := by decide
 
 /-- Zeitraum bis 31. Jänner 2026: Zahlung bis 31. Jänner 2027 (Sonntag, darum offen bis zum Montag), danach nein; ein
 laufendes Verfahren lässt die Frist nicht enden. -/
@@ -195,15 +196,15 @@ theorem asvg_verfahren_verlaengert :
 
 /-- Freiwillige Zeiten brauchen Frist (oder nachträgliche Selbstversicherung) und Wirksamkeit; selbständige nur die Wirksamkeit. -/
 theorem asvg_beitragszeit_freiwillig :
-    istBeitragszeit ⟨2026, 1, 1⟩ (.freiwillig nein false ja) = nein ∧
-    istBeitragszeit ⟨2026, 1, 1⟩ (.freiwillig nein true ja) = ja ∧
-    istBeitragszeit ⟨2026, 1, 1⟩ (.freiwillig ja false ja) = ja ∧
-    istBeitragszeit ⟨2026, 1, 1⟩ (.freiwillig ja false nein) = nein ∧
-    istBeitragszeit ⟨2026, 1, 1⟩ (.selbstaendig nein) = nein ∧
-    istBeitragszeit ⟨2026, 1, 1⟩ (.teilversicherung true) = ja ∧
-    istBeitragszeit ⟨2026, 1, 1⟩ (.teilversicherung false) = offen ∧
-    istBeitragszeit ⟨2026, 1, 1⟩ (.familienhospiz ja) = ja ∧
-    istBeitragszeit ⟨2024, 7, 19⟩ (.selbstaendig ja) = offen := by decide
+    istBeitragszeit ⟨2026, 1, 1⟩ ⟨2020, 1, 1⟩ (.freiwillig nein false ja) = nein ∧
+    istBeitragszeit ⟨2026, 1, 1⟩ ⟨2020, 1, 1⟩ (.freiwillig nein true ja) = ja ∧
+    istBeitragszeit ⟨2026, 1, 1⟩ ⟨2020, 1, 1⟩ (.freiwillig ja false ja) = ja ∧
+    istBeitragszeit ⟨2026, 1, 1⟩ ⟨2020, 1, 1⟩ (.freiwillig ja false nein) = nein ∧
+    istBeitragszeit ⟨2026, 1, 1⟩ ⟨2020, 1, 1⟩ (.selbstaendig nein) = nein ∧
+    istBeitragszeit ⟨2026, 1, 1⟩ ⟨2020, 1, 1⟩ (.teilversicherung true) = ja ∧
+    istBeitragszeit ⟨2026, 1, 1⟩ ⟨2020, 1, 1⟩ (.teilversicherung false) = offen ∧
+    istBeitragszeit ⟨2026, 1, 1⟩ ⟨2020, 1, 1⟩ (.familienhospiz ja) = ja ∧
+    istBeitragszeit ⟨2024, 7, 19⟩ ⟨2020, 1, 1⟩ (.selbstaendig ja) = offen := by decide
 
 /-- Freie Dienstnehmer mit voll bezahlten Monaten, mehrfach Geringfügige und § 19a zählen 30 Tage, andere die Tage der Versicherung. -/
 theorem asvg_beitragstage_dreissig :
@@ -213,7 +214,12 @@ theorem asvg_beitragstage_dreissig :
 
 /-- Die gelesene Fassung des § 225 gilt ab 20. Juli 2024, davor bleibt die Antwort offen. -/
 theorem asvg_beitragszeit_fassung :
-    istBeitragszeit ⟨2024, 7, 20⟩ (.teilversicherung true) = ja ∧
-    istBeitragszeit ⟨2024, 7, 19⟩ (.teilversicherung true) = offen := by decide
+    istBeitragszeit ⟨2024, 7, 20⟩ ⟨2020, 1, 1⟩ (.teilversicherung true) = ja ∧
+    istBeitragszeit ⟨2024, 7, 19⟩ ⟨2020, 1, 1⟩ (.teilversicherung true) = offen := by decide
+
+/-- § 225 Abs 1: nur Zeiten nach dem 31. Dezember 1955; für frühere gibt diese Funktion keine Antwort. -/
+theorem asvg_beitragszeit_ab_1956 :
+    istBeitragszeit ⟨2027, 1, 1⟩ ⟨1955, 12, 31⟩ (.teilversicherung true) = offen ∧
+    istBeitragszeit ⟨2027, 1, 1⟩ ⟨1956, 1, 1⟩ (.teilversicherung true) = ja := by decide
 
 end AustrianLawLean.ASVG.Beitragszeiten225

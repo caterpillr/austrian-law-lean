@@ -49,7 +49,9 @@ abgefragt.
 
 ## Annahmen
 
-* § 230 ab 1. Jänner 2006, §§ 231 und 232 ab 1. Jänner 2020, § 233 ab 1. Jänner 2005. Früher `offen` bzw. `none`.
+* § 230 (`unwirksamNach230`) für Stichtage ab 1. Jänner 2006, davor `offen`. Die Funktionen zu §§ 231 bis 233 nehmen keinen Tag und
+  rechnen ohne Prüfung nach der gelesenen Fassung (§§ 231 und 232 in Kraft seit 1. Jänner 2020, § 233 seit 1. Jänner 2005); ob sie
+  für einen früheren Stichtag gilt, prüft die Aufruferin.
 * Die Tage eines Kalendermonats sind schon bereinigt (deckende Zeiten einfach gezählt). Die Zusammenrechnung nach lit b rechnet
   das Modell nur in Tagen, nicht mit Beitragswochen.
 * Der erste Erziehungsmonat bei Geburt am Monatsersten ist offen (Eingabe).

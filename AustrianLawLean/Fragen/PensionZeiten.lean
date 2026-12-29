@@ -30,15 +30,23 @@ theorem frage_stichtag_antrag_maerz :
 theorem frage_wartezeit_berufsunfaehigkeit :
     WartezeitPension236.mindestmonate .geminderteArbeitsfaehigkeit 480 = 60 ∧
     WartezeitPension236.rahmenmonate .geminderteArbeitsfaehigkeit 480 0 = 120 ∧
-    WartezeitPension236.mindestmonate .geminderteArbeitsfaehigkeit 720 = 180 := by decide
+    WartezeitPension236.mindestmonate .geminderteArbeitsfaehigkeit 720 = 180 ∧
+    WartezeitPension236.ohneRahmenErfuellt { WartezeitPension236.beispielFall with
+        geburt := ⟨2000, 3, 10⟩, versicherungsfall := ⟨2027, 3, 9⟩, beitragsmonate := 6
+        versicherungsmonateNach1955 := 6, monateBisVersicherungsfallOhne16a := 6 } = true ∧
+    NeutraleZeiten234.wartezeitEntfaellt ⟨2027, 1, 1⟩ .geminderteArbeitsfaehigkeit ja ja .nein = .ja := by decide
 
 /-- **Frage:** Zählt Kindererziehung in Österreich für meine Pension, und wie lange?
-    **Antwort:** Ja, für Zeiten vor 2005 meist bis zu 48 Monate je Kind, bei Zwillingen oder mehr 60. Kommt davor das nächste Kind,
-    endet die Zeit für das erste früher. Für spätere Zeiten gelten andere Regeln, die diese Antwort nicht abdeckt. -/
+    **Antwort:** Ja, für den Elternteil, der das Kind in Österreich tatsächlich und überwiegend erzogen hat. Für Zeiten vor 2005
+    sind das bis zu 48 Monate je Kind, bei Zwillingen oder mehr 60; kommt davor das nächste Kind, endet die Zeit für das erste
+    früher. Je Kind und Zeitraum zählt nur ein Elternteil. Für spätere Zeiten und Erziehung im Ausland gelten andere Regeln. -/
 theorem frage_kindererziehung_dauer :
     Ersatzzeiten227.erziehungsMonate false 70 none = some 48 ∧ Ersatzzeiten227.erziehungsMonate true 70 none = some 60 ∧
     Ersatzzeiten227.erziehungsMonate false 70 (some (24, none)) = some 24 ∧
-    Ersatzzeiten227.imErsatzzeitraum ⟨2004, 12, 31⟩ = true ∧ Ersatzzeiten227.imErsatzzeitraum ⟨2005, 1, 1⟩ = false := by decide
+    Ersatzzeiten227.imErsatzzeitraum ⟨2004, 12, 31⟩ = true ∧ Ersatzzeiten227.imErsatzzeitraum ⟨2005, 1, 1⟩ = false ∧
+    Ersatzzeiten227.istErziehungsErsatzzeit ⟨2027, 1, 1⟩ ⟨2000, 1, 1⟩ ja nein .eigenesKind = nein ∧
+    Ersatzzeiten227.istErziehungsErsatzzeit ⟨2027, 1, 1⟩ ⟨2000, 1, 1⟩ nein ja .eigenesKind = offen ∧
+    Ersatzzeiten227.angerechnetFuer (Ersatzzeiten227.vermutung ⟨true, false⟩ ⟨false, false⟩) nein .vater = nein := by decide
 
 /-- **Frage:** Zählt mein Studium in Österreich für die Pension?
     **Antwort:** Studienzeiten vor 2005 zählen für die Alterspension nur, wenn Sie dafür nachträglich Beiträge zahlen. Ohne
@@ -49,8 +57,8 @@ theorem frage_studium_pension :
     Ersatzzeiten227.ausbildungWirksam .tod .anspruch false false = true := by decide
 
 /-- **Frage:** Zählt in Österreich ein Monat mit nur zwei Wochen Arbeit für die Pension?
-    **Antwort:** Sofort zählt ein Monat ab 15 versicherten Tagen. Weniger Tage werden mit den folgenden Monaten desselben Jahres
-    zusammengerechnet. Bleibt am Jahresende ein Rest, zählt er als ein weiterer Monat. -/
+    **Antwort:** Ja, er kann. Ab 15 versicherten Tagen zählt der Monat für Sie sofort. Weniger Tage werden mit den folgenden
+    Monaten desselben Jahres zusammengerechnet. Bleibt am Jahresende ein Rest, zählt er als ein weiterer Monat. -/
 theorem frage_zwei_wochen_monat :
     VersicherungsmonatPension231.monatQualifiziert 14 0 = false ∧ VersicherungsmonatPension231.monatQualifiziert 15 0 = true ∧
     VersicherungsmonatPension231.versicherungsmonateImJahr [14] = 1 ∧
@@ -60,16 +68,22 @@ theorem frage_zwei_wochen_monat :
     **Antwort:** Sie können zählen. Ohne Anmeldung läuft die Verjährung der Beiträge nicht, die Versicherungspflicht kann also
     noch festgestellt werden. Melden Sie sich dafür bei der Österreichischen Gesundheitskasse. -/
 theorem frage_ohne_anmeldung :
-    Beitragszeiten225.istBeitragszeit ⟨2027, 1, 1⟩
+    Beitragszeiten225.istBeitragszeit ⟨2027, 1, 1⟩ ⟨2018, 3, 1⟩
       (.pflicht (Verjaehrung68.feststellungNochMoeglich (Fristende.argKalender .offen)
         { faellig := ⟨2018, 3, 31⟩, meldung := .nie, angabenFehlerhaft := false, erkennbar := .nein,
           unterbrechung := none, hemmung := none } ⟨2027, 1, 1⟩) nein) = ja := by decide
 
 /-- **Frage:** Brauche ich in Österreich nach einem Arbeitsunfall eine Mindestzahl an Versicherungsmonaten für die Pension?
-    **Antwort:** Nein, wenn Ihre Arbeitsfähigkeit vor allem wegen des Unfalls gemindert ist und Sie beim Unfall versichert waren.
-    Dann entfällt die Wartezeit. Dasselbe gilt bei einer Berufskrankheit. -/
+    **Antwort:** Für die Pension wegen Arbeitsunfähigkeit und die Hinterbliebenenpension nein, wenn der Unfall die wesentliche
+    Ursache ist und Sie beim Unfall versichert waren. Dasselbe gilt bei einer Berufskrankheit. Für die Alterspension ändert der
+    Unfall nichts; ab Jahrgang 1955 gilt dafür das Allgemeine Pensionsgesetz. -/
 theorem frage_wartezeit_arbeitsunfall :
-    NeutraleZeiten234.wartezeitEntfaellt ⟨2027, 1, 1⟩ .geminderteArbeitsfaehigkeit ja ja .nein = .ja ∧
-    NeutraleZeiten234.wartezeitEntfaellt ⟨2027, 1, 1⟩ .geminderteArbeitsfaehigkeit ja nein .nein = .nein := by decide
+    let u : WartezeitPension236.WartezeitFall := { WartezeitPension236.beispielFall with
+        monateImRahmen := 0, folgeUnfallOderBK := ja, versichertBeimUnfall := ja }
+    WartezeitPension236.wartezeitErfuellt u = ja ∧
+    WartezeitPension236.wartezeitErfuellt { u with leistung := .hinterbliebene } = ja ∧
+    WartezeitPension236.wartezeitErfuellt { u with versichertBeimUnfall := nein } = nein ∧
+    WartezeitPension236.wartezeitErfuellt { u with leistung := .alterspension, geburt := ⟨1950, 1, 1⟩ } = nein ∧
+    WartezeitPension236.wartezeitErfuellt { u with leistung := .alterspension, geburt := ⟨1955, 1, 1⟩ } = offen := by decide
 
 end AustrianLawLean.Fragen.PensionZeiten

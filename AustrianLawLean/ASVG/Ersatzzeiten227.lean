@@ -1,6 +1,7 @@
 import AustrianLawLean.ASVG.FreiwilligeVersicherung16
 import AustrianLawLean.Grundlagen.Fassungsstichtag
 import AustrianLawLean.Grundlagen.Fristende
+import AustrianLawLean.Grundlagen.Lebensalter
 import AustrianLawLean.Grundlagen.MaterielleFrist
 import AustrianLawLean.Grundlagen.Wertung
 
@@ -79,7 +80,6 @@ Geld), sagt der Text keinen Vorrang, und das Modell ordnet nicht zu (`asvg_vermu
 @nicht-modelliert p227/abs4/s1: Wirksamwerden mit dem Einlangen; einzelne Zahlungen rechnet das Modell nicht
 @nicht-modelliert p227a/abs6/satz3: Anmerkung über den aufgehobenen Abs 7
 @nicht-modelliert p227/abs5/satz2: Anmerkung über den aufgehobenen Abs 6
-@nicht-modelliert p227a/abs2/z1: die eigenen Kinder, ohne weitere Bedingung; siehe `kindschaftZaehlt`
 @nicht-modelliert p227a/abs4/satz2: Verweis auf Abs 5 und 6
 @nicht-modelliert p227a/abs8: Beitrag aus dem Ausgleichsfonds für Familienbeihilfen (Finanzierung)
 @nicht-modelliert p228/abs1: Ersatzzeiten vor 1956 (alte Zeiten, Katalog-Regel)
@@ -160,6 +160,9 @@ Anspruchsvoraussetzungen beim Tod und bei besonderem Pensionsbeitrag mit Überwe
 def ausbildungWirksam (fall : Leistungsfall) (zweck : Zweck) (beitraegeEntrichtet pensionsbeitragMitUeberweisung : Bool) : Bool :=
   beitraegeEntrichtet || pensionsbeitragMitUeberweisung || (fall == .tod && zweck == .anspruch)
 
+/-- § 227 Abs 3 Satz 3: Ist das 40. Lebensjahr am Tag der Beitragsentrichtung vollendet? -/
+def vollendet40 (geburt tag : Datum) : Bool := Datum.vollendetAmAnfang geburt tag 40
+
 /-- § 227 Abs 3 Satz 2: Beitragsgrundlage ist das Dreißigfache der täglichen Höchstbeitragsgrundlage. Satz 1: 22,8 vH.
 Satz 3: nach Vollendung des 40. Lebensjahres mal einem Faktor der Verordnung (in Tausendsteln); ohne ihn `none`.
 
@@ -202,7 +205,7 @@ def neuFestsetzung (k : Fristkalender) (teilbetraegeVereinbart : Bool) (unterbro
     let ende := verstaendigung.plusMonate 3
     match zahlung with
     | some z => nicht (inFristVerschiebungOffen k ende z)
-    | none => if inFristVerschiebungOffen k ende heute = nein then ja else nein
+    | none => nicht (inFristVerschiebungOffen k ende heute)
 
 /-! ## § 227 Abs 1 Z 3 bis 10: Ersatzzeiten nach Art -/
 
@@ -270,6 +273,7 @@ inductive Kindschaft where
 /-- § 227a Abs 2: Zählt das Kind? Pflegekinder nur bei Übernahme nach dem 31. Dezember 1987.
 
     @key p227a/abs2/satz1
+    @key p227a/abs2/z1
     @key p227a/abs2/z4
     @key p227a/abs2/z5
     @key p227a/abs2/z6 -/
@@ -330,7 +334,9 @@ structure Vermutung where
   widerlegbar : Bool
   deriving DecidableEq
 
-/-- § 227a Abs 5 und 6: Wen vermutet das Gesetz? Z 1 (Bezug des Geldes) ist nicht widerlegbar, Z 2 und Abs 6 (Mutter) sind es.
+/-- § 227a Abs 5 und 6: Wen vermutet das Gesetz? Z 1 (Bezug des Geldes) ist nicht widerlegbar, Z 2 und Abs 6 (Mutter) sind es
+(Z 1 unwiderlegbar: OGH RS0116272 spricht von ‚unwiderlegbaren und widerlegbaren Zuordnungsvermutungen‘; der Gesetzestext nennt
+das Widerlegen nur für Z 2 und Abs 6).
 Zeigen Z 1 und Z 2 verschiedene Eltern, oder bezogen beide das Geld (Abs 6: Mutter) und Z 2 zeigt auf den Vater, ist nichts vermutet (`none`).
 
     @key p227a/abs5/satz1
@@ -391,6 +397,10 @@ theorem asvg_nachkauf_beitrag :
     nachkaufBeitragJeMonat 20000 false none = some 136800 ∧ nachkaufBeitragJeMonat 20000 true (some 1500) = some 205200 ∧
     nachkaufBeitragJeMonat 20000 true none = none := by decide +kernel
 
+/-- Ab dem 40. Geburtstag gilt der Faktor. -/
+theorem asvg_nachkauf_ab_40 :
+    vollendet40 ⟨1987, 3, 10⟩ ⟨2027, 3, 9⟩ = false ∧ vollendet40 ⟨1987, 3, 10⟩ ⟨2027, 3, 10⟩ = true := by decide
+
 /-- Antrag am Stichtag geht, danach nur offen bei früher eingeleitetem Verfahren; ohne Versicherungsmonat beim Träger nicht. -/
 theorem asvg_nachkauf_bis_stichtag :
     nachkaufMoeglich ⟨2027, 3, 1⟩ ⟨2027, 3, 1⟩ 5 false = ja ∧ nachkaufMoeglich ⟨2027, 3, 2⟩ ⟨2027, 3, 1⟩ 5 false = nein ∧
@@ -407,6 +417,12 @@ theorem asvg_neu_festsetzung :
     neuFestsetzung (argKalender .offen) false nein ⟨2026, 3, 2⟩ none ⟨2026, 6, 3⟩ = ja ∧
     neuFestsetzung (argKalender .offen) false nein ⟨2026, 3, 2⟩ none ⟨2026, 6, 2⟩ = nein ∧
     neuFestsetzung (argKalender .offen) true ja ⟨2026, 3, 2⟩ none ⟨2026, 3, 2⟩ = ja := by decide +kernel
+
+/-- Endet die Frist an einem Samstag und ist noch nicht gezahlt, ist am Montag offen, ob neu festzusetzen ist. -/
+theorem asvg_neu_festsetzung_verschiebung_offen :
+    neuFestsetzung (argKalender .offen) false nein ⟨2026, 3, 6⟩ none ⟨2026, 6, 6⟩ = nein ∧
+    neuFestsetzung (argKalender .offen) false nein ⟨2026, 3, 6⟩ none ⟨2026, 6, 8⟩ = offen ∧
+    neuFestsetzung (argKalender .offen) false nein ⟨2026, 3, 6⟩ none ⟨2026, 6, 9⟩ = ja := by decide +kernel
 
 /-- Krankengeld erst nach 1970, Ersatzzeiten nur bis 2004. -/
 theorem asvg_ersatzzeit_grenzen :

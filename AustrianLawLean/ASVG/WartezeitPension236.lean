@@ -13,6 +13,10 @@ Fassung: RIS, geltende Fassung am 29. Dezember 2026, CC BY 4.0, ASVG (Gesetzesnu
 `APG.Pension`), mit der Günstigkeitsregel des § 16 Abs 3 APG, die hier nicht gerechnet ist. Für Invalidität, Berufsunfähigkeit und
 Tod gilt § 236 für alle Jahrgänge. Das Modell antwortet für die Alterspension ab Jahrgang 1955 `offen`.
 
+Die §§ 238 bis 240 (Bemessung) treffen praktisch nur vor 1955 Geborene: Für ab 1955 Geborene regelt das APG auch das Ausmaß der
+Invaliditäts-, Berufsunfähigkeits- und Hinterbliebenenpensionen (§ 1 Abs 1 Z 3 und 4, Abs 3 APG). Für sie gibt das Modell hier
+keinen Betrag.
+
 Zitate:
 * **§ 236 Abs 1 Z 1 lit b ASVG:** „wenn der Stichtag nach Vollendung des 50. Lebensjahres liegt, erhöht sich die Wartezeit nach
   lit. a je nach dem Lebensalter des (der) Versicherten für jeden weiteren Lebensmonat um jeweils einen Monat bis zum
@@ -63,6 +67,8 @@ abgefragt.
 
 ## Befunde
 
+* **§§ 238 bis 240** rechnet das Modell nur für vor 1955 Geborene (`asvg_bemessung_jahrgang`); die folgenden Zahlen sind für
+  Stichtage ab 2027 darum praktisch nur noch für diese Jahrgänge von Bedeutung.
 * **Verweis ins Leere:** § 236 Abs 4a Schlussteil ordnet Ersatzmonate für Präsenz- und Zivildienst ‚für die Erfüllung der
   Wartezeit nach Abs. 4 Z 2‘ an; Abs 4 Z 2 ist aufgehoben (BGBl. I Nr. 71/2003). Die Regel läuft ins Leere.
 * Die Zahl 480 und der Teiler 560 gelten erst ab Stichtagen 2028; davor steigt die Zahl jährlich um zwölf (§ 607 Abs 4), etwa
@@ -73,10 +79,16 @@ abgefragt.
 
 * § 236 für Stichtage ab 1. Jänner 2022, § 238 ab 1. August 2009; davor `offen` bzw. `none`.
 * Alter: vollendete Lebensmonate am Stichtag (Eingabe). Das 27. Lebensjahr ist mit dem Anfang des 27. Geburtstags vollendet.
+* § 236 Abs 5: Die Zahl der bergmännischen Monate innerhalb der erforderlichen Monate ist Eingabe. Ob Abs 5 auch gilt, wenn die
+  Wartezeit nur über Abs 4 erfüllt ist, sagt der Text nicht; dann ist die Antwort `offen`, wenn die Monate fehlen. Entfällt die
+  Wartezeit (§ 235 Abs 3), gibt es keine erforderlichen Monate.
+* § 238 Abs 3 Z 1: ‚nur in diesem Zeitraum vorhanden‘ heißt, dass alle Beitragsmonate vor der jeweiligen Grenze liegen (Lesart).
+  Z 2 ‚wenn es günstiger ist‘: Es zählt die Auswahl dieser Monate mit der höchsten Bemessungsgrundlage. Ob die Z 2 auf einen Monat
+  zutrifft, liefert die Aufruferin; trifft auch Z 3, 4 oder 5 zu, gibt sie diese an.
 * § 238 Abs 2: Sind weniger Beitragsmonate vorhanden als die Zahl des Jahres, zählt der Teiler die vorhandenen; ein Abzug
   unter 180 findet nicht statt.
 * § 607 Abs 4 und 6: ‚im Jahr‘ und ‚Kalenderjahr‘ sind das Jahr des Stichtags (Lesart).
-* Die Gesamtbeitragsgrundlagen (§ 242) und welche Monate außer Betracht bleiben (Abs 3), liefert die Aufruferin.
+* Die Gesamtbeitragsgrundlagen (§ 242) der einzelnen Monate und das Merkmal nach § 238 Abs 3 liefert die Aufruferin.
 
 ## Nicht modelliert
 
@@ -86,7 +98,6 @@ abgefragt.
 @nicht-modelliert p236/abs5/satz3: Begriff der Angestellten in der Knappschaft
 @nicht-modelliert p236/abs6/satz1: Verweis auf die Arbeiten der Anlage 9
 @nicht-modelliert p238/abs1/satz3: Verweis auf § 122 Abs 1 GSVG
-@nicht-modelliert p238/abs3: Ausschluss einzelner Beitragsmonate; die Aufruferin liefert die maßgeblichen Grundlagen
 @nicht-modelliert p238/abs4/satz1: Anwendungsregel für alle Versicherungsmonate
 @nicht-modelliert p238/abs4/satz2: Anmerkung über den aufgehobenen Abs 5
 @nicht-modelliert p239/abs3/satz2: Anmerkung über den aufgehobenen Abs 4
@@ -158,6 +169,16 @@ structure WartezeitFall where
   geburt : Datum
   stichtag : Datum
   versicherungsfall : Datum
+  /-- § 235 Abs 3 lit a: wesentliche Folge eines Arbeitsunfalls oder einer Berufskrankheit. -/
+  folgeUnfallOderBK : Wertung
+  /-- dabei pflichtversichert oder nach § 19a selbstversichert. -/
+  versichertBeimUnfall : Wertung
+  /-- § 235 Abs 3 lit c: Folge einer anerkannten Dienstbeschädigung im Präsenz- oder Ausbildungsdienst. -/
+  dienstbeschaedigung : Wertung
+  /-- Angestellte im Sinn des § 236 Abs 5 Satz 3. -/
+  angestellt : Bool
+  /-- Monate wesentlich bergmännischer Arbeit innerhalb der erforderlichen Versicherungsmonate (§ 236 Abs 5). -/
+  bergmaennischeMonate : Nat
   /-- vollendete Lebensmonate am Stichtag. -/
   lebensmonate : Nat
   /-- zu berücksichtigende Versicherungsmonate im Rahmenzeitraum (§ 235 Abs 2). -/
@@ -180,17 +201,6 @@ def ohneRahmenErfuellt (f : WartezeitFall) : Bool :=
     vorVollendung27 f.geburt f.versicherungsfall && decide (6 ≤ f.monateBisVersicherungsfallOhne16a)
   z1 || z3
 
-/-- § 236: Ist die Wartezeit erfüllt? Für die Alterspension ab Jahrgang 1955 `offen` (APG), ebenso für die Abfindung, die keine
-Wartezeit braucht (§ 235 Abs 1), und vor der Fassung.
-
-    @key p236/abs1/z1/satz1
-    @key p236/abs1/z2/satz1 -/
-def wartezeitErfuellt (f : WartezeitFall) : Wertung :=
-  seit fassung236Ab f.stichtag
-    (if f.leistung = .abfindung269Z1 then offen
-     else if f.leistung = .alterspension ∧ 1955 ≤ f.geburt.jahr then offen
-     else ofBool (decide (mindestmonate f.leistung f.lebensmonate ≤ f.monateImRahmen) || ohneRahmenErfuellt f))
-
 /-! ## § 236 Abs 5 und 6: Knappschaft -/
 
 /-- § 236 Abs 5: Reichen die Monate wesentlich bergmännischer Arbeit? Beim Knappschaftssold 120, bei Angestellten für die
@@ -203,14 +213,33 @@ def bergmaennischGenug (l : Leistung) (angestellt : Bool) (monate : Nat) : Bool 
   else if l = .knappschaftspension ∧ angestellt then decide (30 ≤ monate)
   else true
 
-/-- § 236 Abs 6 lit a und b: Gilt die bergmännische Arbeit trotz anderer Tätigkeit als nicht unterbrochen? Für nicht
-Dienstunfähige: höchstens drei Monate im Kalenderjahr aus betrieblichen Gründen, oder Freistellung als Betriebsrat.
+/-- § 236 Abs 6 lit a und b: Greift die Fiktion, dass die bergmännische Arbeit trotz anderer Tätigkeit nicht unterbrochen ist?
+Für nicht Dienstunfähige: höchstens drei Monate im Kalenderjahr aus betrieblichen Gründen, oder Freistellung als Betriebsrat.
+Der Satz ist nur hinreichend: Greift die Fiktion nicht, ist damit nicht gesagt, dass die Arbeit unterbrochen ist (`offen`).
 
     @key p236/abs6/satz2
     @key p236/abs6/lita
     @key p236/abs6/litb -/
-def nichtUnterbrochen (dienstunfaehig : Bool) (sonstigeMonateImJahr : Nat) (betrieblich betriebsratFreigestellt : Bool) : Bool :=
-  !dienstunfaehig && ((betrieblich && decide (sonstigeMonateImJahr ≤ 3)) || betriebsratFreigestellt)
+def nichtUnterbrochen (dienstunfaehig : Bool) (sonstigeMonateImJahr : Nat) (betrieblich betriebsratFreigestellt : Bool) : Wertung :=
+  if !dienstunfaehig && ((betrieblich && decide (sonstigeMonateImJahr ≤ 3)) || betriebsratFreigestellt) then ja else offen
+
+/-! ## § 236 mit § 235 Abs 3: die Antwort zur Wartezeit -/
+
+/-- Ist die Wartezeit erfüllt oder entfällt sie? Entfall nach § 235 Abs 3 geht vor. Sonst § 236 Abs 1 bis 4 und für die
+Knappschaft Abs 5: Fehlen dort die bergmännischen Monate, `nein`, beim Weg über Abs 4 `offen`. Für die Alterspension ab Jahrgang
+1955 `offen` (APG), ebenso für die Abfindung, die keine Wartezeit braucht (§ 235 Abs 1), und vor der Fassung.
+
+    @key p236/abs1/z1/satz1
+    @key p236/abs1/z2/satz1 -/
+def wartezeitErfuellt (f : WartezeitFall) : Wertung :=
+  oder (NeutraleZeiten234.wartezeitEntfaellt f.stichtag f.leistung f.folgeUnfallOderBK f.versichertBeimUnfall f.dienstbeschaedigung)
+    (seit fassung236Ab f.stichtag
+      (if f.leistung = .abfindung269Z1 then offen
+       else if f.leistung = .alterspension ∧ 1955 ≤ f.geburt.jahr then offen
+       else if !(decide (mindestmonate f.leistung f.lebensmonate ≤ f.monateImRahmen) || ohneRahmenErfuellt f) then nein
+       else if bergmaennischGenug f.leistung f.angestellt f.bergmaennischeMonate then ja
+       else if ohneRahmenErfuellt f then offen
+       else nein))
 
 /-! ## §§ 238 bis 240: Bemessungsgrundlagen -/
 
@@ -235,27 +264,81 @@ def einordnen (x : Nat) : List Nat → List Nat
   | [] => [x]
   | y :: ys => if y ≤ x then x :: y :: ys else y :: einordnen x ys
 
-/-- § 238 Abs 1 Satz 1 und 2: Bemessungsgrundlage in Cent. `grundlagen`: die maßgeblichen monatlichen Gesamtbeitragsgrundlagen;
-die höchsten `zahl` zählen, geteilt durch die um ein Sechstel erhöhte Zahl, auf Cent aufgerundet. Ohne Grundlagen `none` (§ 241).
+/-- Nach welchem Gesetz ein Beitragsmonat erworben ist (§ 238 Abs 3 Z 1). -/
+inductive Gesetz238 where
+  | asvg
+  | gsvg
+  | bsvg
+
+/-- § 238 Abs 3 Z 1 lit a bis c: Beitragsmonate vor diesem Tag sind alte Monate.
+
+    @key p238/abs3/z1/lita
+    @key p238/abs3/z1/litb
+    @key p238/abs3/z1/litc -/
+def z1Grenze : Gesetz238 → Datum
+  | .asvg => ⟨1956, 1, 1⟩
+  | .gsvg => ⟨1958, 1, 1⟩
+  | .bsvg => ⟨1972, 1, 1⟩
+
+/-- § 238 Abs 3 Z 2 bis 5: warum ein Monat außer Betracht bleiben kann. -/
+inductive Ziffer238 where
+  /-- freiwillige Versicherung neben Krankengeld, Arbeitslosengeld, Notstandshilfe oder Karenzgeld, oder Pflichtversicherung mit
+  Rehabilitation; nur wenn günstiger. -/
+  | z2
+  /-- Beihilfe zur Deckung des Lebensunterhaltes. -/
+  | z3
+  /-- Zeiten nach § 226 Abs 2 lit c zweiter Halbsatz. -/
+  | z4
+  /-- Lehrlingsentschädigung nach § 17 BAG. -/
+  | z5
+  deriving DecidableEq
+
+/-- Ein Beitragsmonat mit seiner Gesamtbeitragsgrundlage (§ 242). `ziffer`: `none`, keine der Z 2 bis 5 trifft zu. -/
+structure Beitragsmonat238 where
+  grundlage : Nat
+  gesetz : Gesetz238
+  monat : Datum
+  ziffer : Option Ziffer238
+
+/-- Liegt der Monat vor der Grenze der Z 1? -/
+def Beitragsmonat238.alt (m : Beitragsmonat238) : Bool := m.monat.lt (z1Grenze m.gesetz)
+
+/-- Die höchsten `zahl` Grundlagen, geteilt durch die um ein Sechstel erhöhte Zahl, auf Cent aufgerundet. -/
+def mittelDerHoechsten (hoechstzahl : Nat) (grundlagen erziehungsMonateJeKind : List Nat) (hospizMonate : Nat) : Option Nat :=
+  let k := zahlNachAbzug (min grundlagen.length hoechstzahl) erziehungsMonateJeKind hospizMonate
+  if k = 0 then none
+  else
+    let summe := ((grundlagen.foldr einordnen []).take k).foldl (· + ·) 0
+    some ((summe * 6 + 7 * k - 1) / (7 * k))
+
+/-- § 238 Abs 1 bis 3: Bemessungsgrundlage in Cent. Alte Monate (Z 1) bleiben außer Betracht, außer alle sind alt; Monate der
+Z 3 bis 5 immer; Monate der Z 2 nur, soweit das günstiger ist. Für ab 1955 Geborene (APG), vor der Fassung und ohne Monate
+`none` (§ 241).
 
     @key p238/abs1/satz1
-    @key p238/abs1/satz2 -/
-def bemessungsgrundlage (stichtag : Datum) (grundlagen : List Nat) (erziehungsMonateJeKind : List Nat) (hospizMonate : Nat) :
-    Option Nat :=
-  if stichtag.lt fassung238Ab then none
+    @key p238/abs1/satz2
+    @key p238/abs3/satz1
+    @key p238/abs3/z2
+    @key p238/abs3/z3
+    @key p238/abs3/z4
+    @key p238/abs3/z5 -/
+def bemessungsgrundlage (stichtag geburt : Datum) (monate : List Beitragsmonat238) (erziehungsMonateJeKind : List Nat)
+    (hospizMonate : Nat) : Option Nat :=
+  if stichtag.lt fassung238Ab || decide (1955 ≤ geburt.jahr) then none
   else (hoechstzahlGrundlagen stichtag.jahr).bind fun h =>
-    let k := zahlNachAbzug (min grundlagen.length h) erziehungsMonateJeKind hospizMonate
-    if k = 0 then none
-    else
-      let summe := ((grundlagen.foldr einordnen []).take k).foldl (· + ·) 0
-      some ((summe * 6 + 7 * k - 1) / (7 * k))
+    let alleAlt := monate.all (·.alt)
+    let bleiben := monate.filter fun m => alleAlt || !m.alt
+    let fest := (bleiben.filter fun m => decide (m.ziffer = none)).map (·.grundlage)
+    let wahl := ((bleiben.filter fun m => decide (m.ziffer = some .z2)).map (·.grundlage)).foldr einordnen []
+    ((List.range (wahl.length + 1)).filterMap fun j =>
+      mittelDerHoechsten h (fest ++ wahl.take j) erziehungsMonateJeKind hospizMonate).max?
 
 /-- § 239 Abs 1 mit § 607 Abs 6: Richtsatz (Parameter, § 293 Abs 1 lit a sublit bb) um 50 % erhöht, vor 2028 um zwei Prozentpunkte
-je Kalenderjahr weniger. Vor 2004 `none`.
+je Kalenderjahr weniger. Vor 2004 und für ab 1955 Geborene (APG) `none`.
 
     @key p239/abs1 -/
-def bemessungKindererziehung (stichtagsjahr richtsatzCent : Nat) : Option Rat :=
-  if stichtagsjahr < 2004 then none
+def bemessungKindererziehung (stichtagsjahr geburtsjahr richtsatzCent : Nat) : Option Rat :=
+  if stichtagsjahr < 2004 ∨ 1955 ≤ geburtsjahr then none
   else
     let prozent := 50 - 2 * (2028 - stichtagsjahr)
     some ((richtsatzCent : Rat) * (100 + prozent : Nat) / 100)
@@ -283,13 +366,13 @@ def bemessungImMonat (d : Deckung239) (bg238 bg239 : Rat) : Rat :=
   | .andere => bg238 + bg239
 
 /-- § 240 Satz 2 und 4: Gesamtbemessungsgrundlage in Cent aus Paaren (Bemessungsgrundlage, Versicherungsmonate), auf Cent
-aufgerundet; ohne Monate `none`.
+aufgerundet; ohne Monate und für ab 1955 Geborene (APG) `none`.
 
     @key p240/t1/satz2
     @key p240/t1/satz4 -/
-def gesamtbemessung (teile : List (Nat × Nat)) : Option Nat :=
+def gesamtbemessung (geburtsjahr : Nat) (teile : List (Nat × Nat)) : Option Nat :=
   let monate := (teile.map (·.2)).foldl (· + ·) 0
-  if monate = 0 then none
+  if monate = 0 ∨ 1955 ≤ geburtsjahr then none
   else some (((teile.map fun t => t.1 * t.2).foldl (· + ·) 0 + monate - 1) / monate)
 
 /-! ## Sätze -/
@@ -307,9 +390,13 @@ theorem asvg_rahmenzeitraum :
     rahmenmonate .hinterbliebene 720 0 = 360 ∧ rahmenmonate .hinterbliebene 780 0 = 360 ∧
     rahmenmonate .geminderteArbeitsfaehigkeit 500 7 = 127 ∧ rahmenmonate .alterspension 800 5 = 365 := by decide
 
-/-- Ein Grundfall: Berufsunfähigkeit mit 40 Jahren, 60 Monate im Rahmen reichen, 59 nicht; 180 Beitragsmonate reichen immer. -/
+/-- Ein Grundfall: Berufsunfähigkeit mit 40 Jahren, ohne Unfall; 60 Monate im Rahmen reichen, 59 nicht; 180 Beitragsmonate
+reichen immer. -/
 def beispielFall : WartezeitFall :=
-  ⟨.geminderteArbeitsfaehigkeit, ⟨1986, 1, 1⟩, ⟨2027, 1, 1⟩, ⟨2026, 12, 1⟩, 492, 60, 60, 60, 60⟩
+  { leistung := .geminderteArbeitsfaehigkeit, geburt := ⟨1986, 1, 1⟩, stichtag := ⟨2027, 1, 1⟩, versicherungsfall := ⟨2026, 12, 1⟩,
+    folgeUnfallOderBK := nein, versichertBeimUnfall := nein, dienstbeschaedigung := nein, angestellt := false,
+    bergmaennischeMonate := 0, lebensmonate := 492, monateImRahmen := 60, beitragsmonate := 60,
+    versicherungsmonateNach1955 := 60, monateBisVersicherungsfallOhne16a := 60 }
 
 theorem asvg_wartezeit_grenze_60 :
     wartezeitErfuellt beispielFall = ja ∧ wartezeitErfuellt { beispielFall with monateImRahmen := 59 } = nein ∧
@@ -318,10 +405,32 @@ theorem asvg_wartezeit_grenze_60 :
     wartezeitErfuellt { beispielFall with monateImRahmen := 0, versicherungsmonateNach1955 := 300 } = ja ∧
     wartezeitErfuellt { beispielFall with monateImRahmen := 0, versicherungsmonateNach1955 := 299 } = nein := by decide
 
+/-- Nach einem Arbeitsunfall entfällt die Wartezeit auch ganz ohne Monate; bleibt das Versichertsein offen, ist die Antwort offen,
+und für die Alterspension ändert der Unfall nichts. Ebenso die Dienstbeschädigung. -/
+theorem asvg_wartezeit_entfall_wirkt :
+    let u : WartezeitFall := { beispielFall with monateImRahmen := 0, folgeUnfallOderBK := ja, versichertBeimUnfall := ja }
+    wartezeitErfuellt u = ja ∧ wartezeitErfuellt { u with leistung := .hinterbliebene } = ja ∧
+    wartezeitErfuellt { u with versichertBeimUnfall := nein } = nein ∧
+    wartezeitErfuellt { u with versichertBeimUnfall := offen } = offen ∧
+    wartezeitErfuellt { u with leistung := .alterspension, geburt := ⟨1950, 1, 1⟩ } = nein ∧
+    wartezeitErfuellt { beispielFall with monateImRahmen := 0, dienstbeschaedigung := ja } = ja := by decide
+
+/-- Knappschaftssold nur mit 120 bergmännischen Monaten; Angestellte bei der Knappschaftspension mit 30, über Abs 4 offen. -/
+theorem asvg_wartezeit_knappschaft :
+    let sold : WartezeitFall := { beispielFall with
+        leistung := .knappschaftssold, monateImRahmen := 240, bergmaennischeMonate := 120 }
+    let angest : WartezeitFall := { beispielFall with
+        leistung := .knappschaftspension, angestellt := true, bergmaennischeMonate := 29 }
+    wartezeitErfuellt sold = ja ∧ wartezeitErfuellt { sold with bergmaennischeMonate := 0 } = nein ∧
+    wartezeitErfuellt angest = nein ∧ wartezeitErfuellt { angest with bergmaennischeMonate := 30 } = ja ∧
+    wartezeitErfuellt { angest with angestellt := false } = ja ∧
+    wartezeitErfuellt { angest with beitragsmonate := 180 } = offen := by decide
+
 /-- Vor dem 27. Geburtstag genügen sechs Monate, am Geburtstag nicht mehr. -/
 theorem asvg_wartezeit_vor_27 :
-    let jung : WartezeitFall :=
-      ⟨.geminderteArbeitsfaehigkeit, ⟨2000, 3, 10⟩, ⟨2027, 1, 1⟩, ⟨2027, 3, 9⟩, 324, 6, 6, 6, 6⟩
+    let jung : WartezeitFall := { beispielFall with
+        geburt := ⟨2000, 3, 10⟩, versicherungsfall := ⟨2027, 3, 9⟩, lebensmonate := 324, monateImRahmen := 6
+        beitragsmonate := 6, versicherungsmonateNach1955 := 6, monateBisVersicherungsfallOhne16a := 6 }
     wartezeitErfuellt jung = ja ∧ wartezeitErfuellt { jung with versicherungsfall := ⟨2027, 3, 10⟩ } = nein ∧
     wartezeitErfuellt { jung with monateBisVersicherungsfallOhne16a := 5 } = nein ∧
     wartezeitErfuellt { jung with leistung := .alterspension, geburt := ⟨1950, 3, 10⟩ } = nein := by decide
@@ -341,9 +450,9 @@ theorem asvg_erziehung_als_beitrag :
 theorem asvg_knappschaft_bergmaennisch :
     bergmaennischGenug .knappschaftssold false 120 = true ∧ bergmaennischGenug .knappschaftssold false 119 = false ∧
     bergmaennischGenug .knappschaftspension true 30 = true ∧ bergmaennischGenug .knappschaftspension true 29 = false ∧
-    bergmaennischGenug .knappschaftspension false 0 = true ∧ nichtUnterbrochen false 3 true false = true ∧
-    nichtUnterbrochen false 4 true false = false ∧ nichtUnterbrochen false 12 false true = true ∧
-    nichtUnterbrochen true 1 true true = false ∧ nichtUnterbrochen false 1 false false = false := by decide
+    bergmaennischGenug .knappschaftspension false 0 = true ∧ nichtUnterbrochen false 3 true false = ja ∧
+    nichtUnterbrochen false 4 true false = offen ∧ nichtUnterbrochen false 12 false true = ja ∧
+    nichtUnterbrochen true 1 true true = offen ∧ nichtUnterbrochen false 1 false false = offen := by decide
 
 /-- 2027 sind es 468 Monate (Teiler 546), ab 2028 480. -/
 theorem asvg_bemessung_monate_uebergang :
@@ -355,42 +464,82 @@ theorem asvg_abzug_nicht_unter_180 :
     zahlNachAbzug 468 [48, 20] 0 = 412 ∧ zahlNachAbzug 200 [36, 36] 0 = 180 ∧ zahlNachAbzug 150 [36] 5 = 150 ∧
     zahlNachAbzug 468 [] 12 = 456 := by decide
 
+/-- Ein Monat ohne Merkmal des Abs 3 (ASVG, im Jahr 2000). -/
+def gewoehnlich (grundlage : Nat) : Beitragsmonat238 := ⟨grundlage, .asvg, ⟨2000, 1, 1⟩, none⟩
+
 /-- Zwölf gleiche Grundlagen von 3 500 Euro: geteilt durch 14 (ein Sechstel mehr) ergeben 3 000 Euro; aufgerundet auf Cent. -/
 theorem asvg_bemessung_sechstel :
-    bemessungsgrundlage ⟨2027, 1, 1⟩ (List.replicate 12 350000) [] 0 = some 300000 ∧
-    bemessungsgrundlage ⟨2027, 1, 1⟩ [100, 100, 100, 100, 100, 101] [] 0 = some 86 ∧
-    bemessungsgrundlage ⟨2027, 1, 1⟩ [] [] 0 = none ∧ bemessungsgrundlage ⟨2009, 7, 31⟩ [100] [] 0 = none := by decide +kernel
+    bemessungsgrundlage ⟨2027, 1, 1⟩ ⟨1954, 6, 1⟩ (List.replicate 12 (gewoehnlich 350000)) [] 0 = some 300000 ∧
+    bemessungsgrundlage ⟨2027, 1, 1⟩ ⟨1954, 6, 1⟩ ([100, 100, 100, 100, 100, 101].map gewoehnlich) [] 0 = some 86 ∧
+    bemessungsgrundlage ⟨2027, 1, 1⟩ ⟨1954, 6, 1⟩ [] [] 0 = none ∧
+    bemessungsgrundlage ⟨2009, 7, 31⟩ ⟨1945, 1, 1⟩ [gewoehnlich 100] [] 0 = none := by decide +kernel
+
+/-- § 238 Abs 3: Lehrlingsentschädigung, Beihilfe und Z 4 bleiben außer Betracht, Z 2 nur, wenn das günstiger ist. -/
+theorem asvg_bemessung_ausser_betracht :
+    let st : Datum := ⟨2027, 1, 1⟩
+    let g : Datum := ⟨1954, 6, 1⟩
+    let m (b : Nat) (z : Ziffer238) : Beitragsmonat238 := { gewoehnlich b with ziffer := some z }
+    bemessungsgrundlage st g [gewoehnlich 700, m 70 .z5] [] 0 = some 600 ∧
+    bemessungsgrundlage st g [gewoehnlich 700, m 7000 .z3] [] 0 = some 600 ∧
+    bemessungsgrundlage st g [gewoehnlich 700, m 7000 .z4] [] 0 = some 600 ∧
+    bemessungsgrundlage st g [gewoehnlich 700, m 70 .z2] [] 0 = some 600 ∧
+    bemessungsgrundlage st g [gewoehnlich 700, m 7000 .z2] [] 0 = some 3300 ∧
+    bemessungsgrundlage st g [m 700 .z2] [] 0 = some 600 ∧ bemessungsgrundlage st g [m 700 .z5] [] 0 = none := by
+  decide +kernel
+
+/-- § 238 Abs 3 Z 1: alte Monate zählen nur, wenn es keine anderen gibt; die Grenze hängt vom Gesetz ab. -/
+theorem asvg_bemessung_alte_monate :
+    let st : Datum := ⟨2027, 1, 1⟩
+    let g : Datum := ⟨1940, 6, 1⟩
+    let m (ges : Gesetz238) (d : Datum) : Beitragsmonat238 := ⟨7000, ges, d, none⟩
+    bemessungsgrundlage st g [gewoehnlich 700, m .asvg ⟨1955, 12, 31⟩] [] 0 = some 600 ∧
+    bemessungsgrundlage st g [gewoehnlich 700, m .asvg ⟨1956, 1, 1⟩] [] 0 = some 3300 ∧
+    bemessungsgrundlage st g [m .asvg ⟨1955, 12, 31⟩] [] 0 = some 6000 ∧
+    bemessungsgrundlage st g [gewoehnlich 700, m .gsvg ⟨1957, 12, 31⟩] [] 0 = some 600 ∧
+    bemessungsgrundlage st g [gewoehnlich 700, m .gsvg ⟨1958, 1, 1⟩] [] 0 = some 3300 ∧
+    bemessungsgrundlage st g [gewoehnlich 700, m .bsvg ⟨1971, 12, 31⟩] [] 0 = some 600 ∧
+    bemessungsgrundlage st g [gewoehnlich 700, m .bsvg ⟨1972, 1, 1⟩] [] 0 = some 3300 := by decide +kernel
+
+/-- Ab Jahrgang 1955 rechnet das Modell keine Bemessung nach dem ASVG (APG). -/
+theorem asvg_bemessung_jahrgang :
+    bemessungsgrundlage ⟨2027, 1, 1⟩ ⟨1954, 12, 31⟩ [gewoehnlich 7] [] 0 = some 6 ∧
+    bemessungsgrundlage ⟨2027, 1, 1⟩ ⟨1955, 1, 1⟩ [gewoehnlich 7] [] 0 = none ∧
+    bemessungKindererziehung 2027 1954 100000 = some 148000 ∧ bemessungKindererziehung 2027 1955 100000 = none ∧
+    gesamtbemessung 1954 [(1000, 1)] = some 1000 ∧ gesamtbemessung 1955 [(1000, 1)] = none := by decide +kernel
 
 theorem asvg_kindererziehung_richtsatz :
-    bemessungKindererziehung 2027 100000 = some 148000 ∧ bemessungKindererziehung 2028 100000 = some 150000 ∧
-    bemessungKindererziehung 2035 100000 = some 150000 ∧ bemessungKindererziehung 2004 100000 = some 102000 ∧
-    bemessungKindererziehung 2003 100000 = none := by decide +kernel
+    bemessungKindererziehung 2027 1954 100000 = some 148000 ∧ bemessungKindererziehung 2028 1954 100000 = some 150000 ∧
+    bemessungKindererziehung 2035 1954 100000 = some 150000 ∧ bemessungKindererziehung 2004 1940 100000 = some 102000 ∧
+    bemessungKindererziehung 2003 1940 100000 = none := by decide +kernel
 
 theorem asvg_bemessung_deckung :
     bemessungImMonat .keine 10 4 = 4 ∧ bemessungImMonat .pflege18aOderWochengeld 10 4 = 10 ∧
     bemessungImMonat .leistungsunwirksam 10 4 = 4 ∧ bemessungImMonat .andere 10 4 = 14 := by decide +kernel
 
 theorem asvg_gesamtbemessung :
-    gesamtbemessung [(1000, 1), (2000, 3)] = some 1750 ∧ gesamtbemessung [(100, 2), (101, 1)] = some 101 ∧
-    gesamtbemessung [] = none ∧ gesamtbemessung [(100, 0)] = none := by decide
+    gesamtbemessung 1950 [(1000, 1), (2000, 3)] = some 1750 ∧ gesamtbemessung 1950 [(100, 2), (101, 1)] = some 101 ∧
+    gesamtbemessung 1950 [] = none ∧ gesamtbemessung 1950 [(100, 0)] = none := by decide
 
 /-- Gelesene Fassungen: § 236 ab Stichtag 1. Jänner 2022, § 238 ab 1. August 2009. -/
 theorem asvg_wartezeit_fassungen :
     wartezeitErfuellt { beispielFall with stichtag := ⟨2022, 1, 1⟩ } = ja ∧
     wartezeitErfuellt { beispielFall with stichtag := ⟨2021, 12, 31⟩ } = offen ∧
-    bemessungsgrundlage ⟨2009, 8, 1⟩ [6] [] 0 = some 6 ∧ bemessungsgrundlage ⟨2009, 7, 31⟩ [6] [] 0 = none := by
+    bemessungsgrundlage ⟨2009, 8, 1⟩ ⟨1945, 1, 1⟩ [gewoehnlich 7] [] 0 = some 6 ∧
+    bemessungsgrundlage ⟨2009, 7, 31⟩ ⟨1945, 1, 1⟩ [gewoehnlich 7] [] 0 = none := by
   decide +kernel
 
 /-- Die Ausnahme vor dem 27. gilt für geminderte Arbeitsfähigkeit, Tod und Knappschaftspension, nicht für den Sold. -/
 theorem asvg_vor_27_leistungen :
-    let jung : WartezeitFall :=
-      ⟨.hinterbliebene, ⟨2000, 3, 10⟩, ⟨2027, 1, 1⟩, ⟨2027, 3, 9⟩, 324, 6, 6, 6, 6⟩
+    let jung : WartezeitFall := { beispielFall with
+        leistung := .hinterbliebene, geburt := ⟨2000, 3, 10⟩, versicherungsfall := ⟨2027, 3, 9⟩
+        lebensmonate := 324, monateImRahmen := 6, beitragsmonate := 6, versicherungsmonateNach1955 := 6
+        monateBisVersicherungsfallOhne16a := 6 }
     wartezeitErfuellt jung = ja ∧ wartezeitErfuellt { jung with leistung := .knappschaftspension } = ja ∧
     wartezeitErfuellt { jung with leistung := .knappschaftssold } = nein := by decide
 
 /-- Die Grundlagen werden der Höhe nach geordnet; die Bemessungsgrundlage ist auf Cent aufgerundet. -/
 theorem asvg_grundlagen_geordnet :
-    [3, 1, 2].foldr einordnen [] = [3, 2, 1] ∧ bemessungsgrundlage ⟨2027, 1, 1⟩ [6] [] 0 = some 6 := by
+    [3, 1, 2].foldr einordnen [] = [3, 2, 1] ∧ mittelDerHoechsten 480 [6] [] 0 = some 6 := by
   decide +kernel
 
 end AustrianLawLean.ASVG.WartezeitPension236
