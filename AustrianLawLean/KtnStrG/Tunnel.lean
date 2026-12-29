@@ -106,7 +106,7 @@ def anEinsatzdienste (stichtag : Datum) (gefahrBesteht : Wertung) : Option Wertu
 
 /-! ## Sätze -/
 
-/-- Für jede Aufzeichnung ohne Verarbeitung im Gefahrenfall: nach Ablauf der 72 Stunden ist sie zu löschen oder unkenntlich zu
+/-- Am Stichtag des Satzes, für jede Aufzeichnung ohne Verarbeitung im Gefahrenfall: nach Ablauf der 72 Stunden ist sie zu löschen oder unkenntlich zu
     machen. -/
 theorem nach_72_stunden_weg (m : Nat) (w : Wertung) (h : 72 * 60 < m) :
     speicherung ⟨2026, 6, 1⟩ m false w = some .loeschenOderUnkenntlich := by
@@ -114,7 +114,7 @@ theorem nach_72_stunden_weg (m : Nat) (w : Wertung) (h : 72 * 60 < m) :
   have hn : ¬ m ≤ fristMinuten := by unfold fristMinuten; omega
   simp [speicherung, ht, hn]
 
-/-- Bis zur Grenze darf sie in erkennbarer Form bleiben. -/
+/-- Am Stichtag des Satzes darf sie bis zur Grenze in erkennbarer Form bleiben. -/
 theorem bis_72_stunden_erlaubt (m : Nat) (w : Wertung) (h : m ≤ 72 * 60) :
     speicherung ⟨2026, 6, 1⟩ m false w = some .erlaubt := by
   have ht : Datum.lt ⟨2026, 6, 1⟩ abJuli2023 = false := by decide

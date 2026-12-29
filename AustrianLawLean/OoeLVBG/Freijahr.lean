@@ -28,8 +28,7 @@ Abgefragt am 28. 12. 2026 (‚Oö. LVBG §25b‘ bei Justiz und VwGH, nur Rechts
 
 ## Befunde
 
-* **Kein Anspruch** (`nie_bewilligt`): Auch bei allen Voraussetzungen liegt die Freistellung im Ermessen.
-* **Die Rahmenzeit verlängert sich um die Hemmungszeit** (`hemmung_verlaengert`).
+* **Kein Anspruch** (`alle_voraussetzungen_nur_ermessen`): Auch bei allen Voraussetzungen liegt die Freistellung im Ermessen.
 
 ## Lesarten
 
@@ -56,7 +55,7 @@ Abgefragt am 28. 12. 2026 (‚Oö. LVBG §25b‘ bei Justiz und VwGH, nur Rechts
 * @nicht-modelliert 10000420/p25b/abs10: Teilzeit nach § 56 Abs 16.
 -/
 
--- Modultabelle: § 25b Oö. LVBG (Freistellung gegen Kürzung der Bezüge: Rahmenzeit, Dauer, Antritt, Hemmung, Ansuchen) | `nie_bewilligt`, `hemmung_verlaengert`
+-- Modultabelle: § 25b Oö. LVBG (Freistellung gegen Kürzung der Bezüge: Rahmenzeit, Dauer, Antritt, Hemmung, Ansuchen) | `alle_voraussetzungen_nur_ermessen`, `ansuchen_sonntag`
 
 namespace AustrianLawLean.OoeLVBG.Freijahr
 
@@ -144,12 +143,17 @@ def musterSabbatical : Ansuchen :=
   { unbefristet := true, rahmenMonate := 48, freiMonate := 12, antrittNachMonaten := 36, drittelAbgesehen := .nein,
     dienstlicheGruende := .nein }
 
-/-- **Kein Anspruch:** Auch alle Voraussetzungen führen nur ins Ermessen. -/
-theorem nie_bewilligt (t : Datum) (a : Ansuchen) :
-    gewaehrbar t a = none ∨ gewaehrbar t a = some .imErmessen ∨ ∃ g, gewaehrbar t a = some (.ausgeschlossen g) := by
-  unfold gewaehrbar
-  repeat' split
-  all_goals simp
+/-- **Kein Anspruch:** Liegen alle Voraussetzungen vor, ist die Freistellung nicht bewilligt, sondern im Ermessen. -/
+theorem alle_voraussetzungen_nur_ermessen (t : Datum) (a : Ansuchen) (h : Datum.lt t ⟨2015, 1, 1⟩ = false)
+    (hu : a.unbefristet = true) (hr : 3 ≤ a.rahmenMonate) (hr' : a.rahmenMonate ≤ 72) (hf : 1 ≤ a.freiMonate) (hf' : a.freiMonate ≤ 12)
+    (hi : a.antrittNachMonaten + a.freiMonate ≤ a.rahmenMonate) (hd : a.rahmenMonate ≤ 3 * a.antrittNachMonaten)
+    (hg : a.dienstlicheGruende ≠ .ja) : gewaehrbar t a = some .imErmessen := by
+  have h1 : (decide (a.rahmenMonate < 3) || decide (72 < a.rahmenMonate)) = false := by simp; omega
+  have h3 : ¬ a.rahmenMonate < a.antrittNachMonaten + a.freiMonate := by omega
+  have h4 : decide (3 * a.antrittNachMonaten < a.rahmenMonate) = false := by simp; omega
+  have h5 : (a.dienstlicheGruende == .ja) = false := by cases hx : a.dienstlicheGruende <;> simp_all
+  simp [gewaehrbar, h, hu, h1, h3, h4, h5]
+  omega
 
 example : gewaehrbar ⟨2026, 3, 1⟩ musterSabbatical = some .imErmessen := by decide
 
@@ -166,7 +170,7 @@ theorem grenzen :
       some (.ausgeschlossen .dauer) ∧
     gewaehrbar ⟨2026, 3, 1⟩ { musterSabbatical with freiMonate := 0 } = some (.ausgeschlossen .dauer) := by decide
 
-/-- **Ein Drittel:** bei 48 Monaten ab dem 16. Monat, mit Absehen auch früher, bei offener Frage bleibt es im Ermessen. -/
+/-- **Ein Drittel:** bei 48 Monaten nach 16 Monaten (ab dem 17. Monat), mit Absehen auch früher, bei offener Frage bleibt es im Ermessen. -/
 theorem drittel :
     gewaehrbar ⟨2026, 3, 1⟩ { musterSabbatical with antrittNachMonaten := 15 } = some (.ausgeschlossen .zuFrueh) ∧
     gewaehrbar ⟨2026, 3, 1⟩ { musterSabbatical with antrittNachMonaten := 16 } = some .imErmessen ∧

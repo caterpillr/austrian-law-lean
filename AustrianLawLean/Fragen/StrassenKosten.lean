@@ -16,7 +16,7 @@ namespace AustrianLawLean.Fragen.StrassenKosten
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung.Wertung
 
-/-- **Frage:** Ihre Gemeinde in Kärnten und das Land einigen sich nicht über die Kosten einer Bushaltestelle an einer Landesstraße.
+/-- **Frage:** Ihre Gemeinde in Kärnten und das Land einigen sich nicht über die Kosten für die Herstellung einer Bushaltestelle an einer Landesstraße.
 Muss die Gemeinde alles zahlen (§ 16 Abs 4)?
 **Antwort:** Nein. Ohne Einigung und ohne alten Schlüssel zahlen seit 1. Juli 2023 Land und Gemeinde je die Hälfte. -/
 theorem frage_ktn_haltestelle :
@@ -24,7 +24,8 @@ theorem frage_ktn_haltestelle :
 
 /-- **Frage:** Eine Landesstraße in Kärnten wird im Ortsgebiet wegen eines Gehsteigs in Herstellung teurer, ohne dass die Gemeinde eine besondere Ausführung verlangt hat. Trägt die Gemeinde diese
 Mehrkosten ganz (§ 26 Abs 2)?
-**Antwort:** Nein. Seit 1. Juli 2023 trägt sie diese Mehrkosten zur Hälfte; davor trug sie sie ganz. -/
+**Antwort:** Nein. Seit 1. Juli 2023 trägt sie diese Mehrkosten zur Hälfte; davor trug sie sie ganz (das Land durfte einen Beitrag leisten; schmale
+Brückengehsteige waren ausgenommen). -/
 theorem frage_ktn_ortsmehrkosten :
     AustrianLawLean.KtnStrG.Kostentragung.ortsMehrkostenGemeinde ⟨2026, 6, 1⟩ false 8_000_000 = some 4_000_000 := by decide +kernel
 
@@ -58,7 +59,7 @@ theorem frage_vbg_gemeindetunnel :
 
 /-- **Frage:** Eine Videoaufzeichnung in einem Vorarlberger Tunnel ist 72 Stunden und eine Minute alt und wurde nie wegen einer
 Gefahr verarbeitet. Genügt es, die Gesichter unkenntlich zu machen (§ 40 Abs 5)?
-**Antwort:** Nein. Vorarlberg nennt nur das Löschen; das Unkenntlichmachen steht im Kärntner Gesetz. -/
+**Antwort:** Nach dem Wortlaut nein. Vorarlberg nennt nur das Löschen; das Unkenntlichmachen steht im Kärntner Gesetz. -/
 theorem frage_vbg_loeschen :
     AustrianLawLean.VbgStrG.Tunnel.speicherung ⟨2026, 6, 1⟩ (72 * 60 + 1) false .nein = some .loeschen := by decide
 

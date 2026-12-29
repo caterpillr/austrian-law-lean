@@ -32,7 +32,7 @@ theorem frage_ktn_bewilligung :
 Antrag auf die Pflegebewilligung am 28. Dezember noch?
 **Antwort:** Offen. Der Antrag ist ehestmöglich, spätestens acht Tage nach der Übernahme zu stellen (§ 29 Abs 2 K-KJHG). Der
 achte Tag ist der 24. Dezember; ob die Frist erst am 28. endet, hängt davon ab, ob sie als Verfahrensfrist gilt. Bis 24.
-Dezember ist der Antrag sicher in der Frist, am 29. zu spät. Angenommen ist, dass er so früh wie möglich gestellt wurde. -/
+Dezember ist der Antrag sicher in der Frist, am 29. zu spät (`KKJHG.Pflege.frist_ueber_weihnachten`). Angenommen ist, dass er so früh wie möglich gestellt wurde. -/
 theorem frage_ktn_frist :
     AustrianLawLean.KKJHG.Pflege.antragRechtzeitig ⟨2026, 12, 16⟩ ⟨2026, 12, 28⟩ .ja = some .offen
     ∧ AustrianLawLean.KKJHG.Pflege.antragRechtzeitig ⟨2026, 12, 16⟩ ⟨2026, 12, 24⟩ .ja = some .ja := by
@@ -58,7 +58,7 @@ theorem frage_ktn_lager :
 
 /-- **Frage:** Ihr fachlicher Lagerleiter in Kärnten ist bei Lagerbeginn 20 Jahre alt. Muss die Behörde das Lager untersagen?
 **Antwort:** Ja, wenn die Leitung das 21. Lebensjahr noch nicht vollendet hat, muss die Bezirksverwaltungsbehörde in Kärnten
-untersagen (§ 38 Abs 4 K-KJHG). -/
+binnen sechs Wochen untersagen (§ 38 Abs 4 K-KJHG). -/
 theorem frage_ktn_lagerleiter :
     AustrianLawLean.KKJHG.Einrichtungen.untersagenWegenAlters ⟨2007, 3, 1⟩ ⟨2027, 5, 3⟩ ⟨2027, 7, 12⟩ = some .ja := by
   decide +kernel
@@ -111,7 +111,8 @@ theorem frage_wien_adoption_alter :
 /-- **Frage:** Sie wurden in Wien adoptiert, sind 20 und wollen wissen, wer Ihre leiblichen Eltern sind, ohne einen besonderen Grund
 zu nennen. Muss man Ihnen Auskunft geben?
 **Antwort:** Ja, soweit nicht überwiegende persönliche Interessen der Eltern oder anderer gefährdet werden: Volljährige erhalten
-in Wien auf Verlangen Auskunft über die bekannten Tatsachen ihres Lebens (§ 12 Abs 3 WKJHG 2013). -/
+in Wien auf Verlangen Auskunft über die bekannten Tatsachen ihres Lebens (§ 12 Abs 3 WKJHG 2013). Das gilt bis 30. April 2027;
+dann wird die Aufhebung des § 12 durch den VfGH wirksam, was danach gilt, ist offen. -/
 theorem frage_wien_herkunft :
     AustrianLawLean.WKJHG.Adoption.auskunft .adoptivkind ⟨2007, 1, 1⟩ ⟨2027, 1, 4⟩ .nein .nein = some .ja
     ∧ AustrianLawLean.WKJHG.Adoption.auskunft .adoptivkind ⟨2007, 1, 1⟩ ⟨2027, 1, 4⟩ .nein .offen = some .offen := by

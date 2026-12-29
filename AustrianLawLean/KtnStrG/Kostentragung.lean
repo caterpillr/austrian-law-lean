@@ -35,9 +35,13 @@ Jede Funktion nimmt den Tag, nach dem gefragt wird (`stichtag`): vor dem 10. 3. 
 Fassung bis 30. 6. 2023 von der ab 1. 7. 2023. **Lesart:** Maßgeblich ist der Tag, an dem die Kosten entstehen; eine Übergangsregel für
 laufende Vorhaben nennt Art. II LGBl. Nr. 44/2023 nur für die Haltestellen (Abs 3).
 
+**Wortlautfrage (Haltestellen im Ortsgebiet):** § 26 Abs 2 nennt Haltestellen-Fahrflächen unter den Bedürfnissen der Ortsbewohner,
+und § 27 Abs 3 legt die Erhaltung solcher Ausgestaltungen der Gemeinde auf. Neben der Hälfte nach § 16 Abs 4 ist daher offen, ob die
+Gemeinde die Erhaltung im Ortsgebiet ganz trägt. `haltestelleGemeinde` ist für die Herstellung gemeint.
+
 ## Befunde
 
-* **Ohne Einigung zahlt die Gemeinde beim überregionalen Radweg ein Drittel, bei der Haltestelle die Hälfte
+* **Ohne Einigung zahlt die Gemeinde beim überregionalen Radweg (nicht über Straßen anderer Kategorien) ein Drittel, bei der Herstellung der Haltestelle die Hälfte
   (`radweg_ohne_einigung`, `haltestelle_ohne_einigung`).**
 * **Seit 1. Juli 2023 trägt die Gemeinde die Mehrkosten der Ortsbedürfnisse bei Herstellung und Grunderwerb zur Hälfte, vorher ganz (ausgenommen schmale
   Brückengehsteige)
@@ -45,6 +49,8 @@ laufende Vorhaben nennt Art. II LGBl. Nr. 44/2023 nur für die Haltestellen (Abs
 
 ## Nicht modelliert
 
+* § 32 (Verpflichtungen aus besonderen Rechtstiteln bleiben unberührt); § 27 Abs 3 in der Fassung bis 30. 6. 2023 (zweiter Satz:
+  Straßenbeleuchtung im Ortsgebiet auf Kosten der Gemeinde).
 * § 16 Abs 3 (Beitrag des Landes zu Gemeinderadwegen, „darf“ ohne Höhe), Abs 6 (Wiederinstandsetzung nach Maßgabe des Abs 2), Abs 7
   Satz 3 und 4 (Stand der Technik, Bescheid).
 * § 25 Abs 2 (Feststellung und Aufteilung durch den Bürgermeister), Abs 3 (Verweis auf § 22 Abs 3 und 5).
@@ -105,7 +111,7 @@ def radwegGemeinde (stichtag : Datum) (andereStrassenkategorie : Bool) (einigung
 
 /-- **§ 16 Abs 4** mit **Art. II Abs 3 LGBl. Nr. 44/2023:** Anteil der Gemeinde an den Kosten von Haltestellenflächen auf
     Landesstraßen. `schluessel` ist eine Einigung oder ein am 1. 7. 2023 bestehender Schlüssel (Anteil der Gemeinde in Cent); ohne
-    ihn die Hälfte. Vor dem 1. 7. 2023 regelt § 16 die Haltestellen nicht (`none`).
+    ihn die Hälfte (gemeint für die Herstellung, siehe Wortlautfrage im Kopf). Vor dem 1. 7. 2023 regelt § 16 die Haltestellen nicht (`none`).
     @key 20000303/p16/abs4 -/
 def haltestelleGemeinde (stichtag : Datum) (schluessel : Option Rat) (kosten : Rat) : Option Rat :=
   if Datum.lt stichtag abJuli2023 then none
@@ -239,14 +245,14 @@ example : zustaendig33 ⟨2016, 6, 1⟩ .landesstrasse = none := by decide
 
 /-! ## Sätze -/
 
-/-- **Ausgewiesen:** Ohne Einigung trägt die Gemeinde seit 1. 7. 2023 ein Drittel der Errichtungskosten eines Radverkehrswegs. -/
+/-- **Ausgewiesen:** Ohne Einigung trägt die Gemeinde am 1. 6. 2026 ein Drittel der Errichtungskosten eines Radverkehrswegs ohne andere Straßenkategorien. -/
 theorem radweg_ohne_einigung (k : Rat) :
     radwegGemeinde ⟨2026, 6, 1⟩ false none k = some (k / 3) := by
   have h1 : Datum.lt ⟨2026, 6, 1⟩ ab2017 = false := by decide
   have h2 : Datum.lt ⟨2026, 6, 1⟩ abJuli2023 = false := by decide
   simp [radwegGemeinde, h1, h2]
 
-/-- **Ausgewiesen:** Ohne Einigung und ohne alten Schlüssel trägt die Gemeinde die Hälfte der Haltestellenfläche. -/
+/-- **Ausgewiesen:** Ohne Einigung und ohne alten Schlüssel trägt die Gemeinde am 1. 6. 2026 die Hälfte der Haltestellenfläche. -/
 theorem haltestelle_ohne_einigung (k : Rat) :
     haltestelleGemeinde ⟨2026, 6, 1⟩ none k = some (k / 2) := by
   have h : Datum.lt ⟨2026, 6, 1⟩ abJuli2023 = false := by decide
@@ -258,14 +264,14 @@ theorem alter_schluessel_geht_vor (s k : Rat) :
   have h : Datum.lt ⟨2026, 6, 1⟩ abJuli2023 = false := by decide
   simp [haltestelleGemeinde, h]
 
-/-- Die Gemeinde zahlt die Mehrkosten der Ortsbedürfnisse seit 1. 7. 2023 zur Hälfte. -/
+/-- Die Gemeinde zahlt die Mehrkosten der Ortsbedürfnisse am 1. 7. 2023 zur Hälfte. -/
 theorem ortsmehrkosten_seit_2023_halb (m : Rat) :
     ortsMehrkostenGemeinde ⟨2023, 7, 1⟩ false m = some (m / 2) := by
   have h1 : Datum.lt ⟨2023, 7, 1⟩ ab2017 = false := by decide
   have h2 : Datum.lt ⟨2023, 7, 1⟩ abJuli2023 = false := by decide
   simp [ortsMehrkostenGemeinde, h1, h2]
 
-/-- Bis 30. 6. 2023 hatte die Gemeinde für sie ganz aufzukommen. -/
+/-- Am 30. 6. 2023 hatte die Gemeinde für sie noch ganz aufzukommen. -/
 theorem ortsmehrkosten_vor_2023_ganz (m : Rat) :
     ortsMehrkostenGemeinde ⟨2023, 6, 30⟩ false m = some m := by
   have h1 : Datum.lt ⟨2023, 6, 30⟩ ab2017 = false := by decide

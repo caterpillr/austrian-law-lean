@@ -27,6 +27,8 @@ Verwendung im Gefahrenfall (Abs 4 bis 6); sie sprach von ‚verwenden‘ statt �
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 * **§ 40 Abs 5:** Ob eine verarbeitete Aufzeichnung, die vor Ablauf der 72 Stunden nicht mehr gebraucht wird, sofort zu löschen ist,
   sagt der Text nicht klar (‚Anschließend‘); das Modell sagt `offen`.
+* **§ 40 Abs 5 und Unkenntlichmachen:** Der Text nennt nur das Löschen. Ob vollständiges Anonymisieren datenschutzrechtlich als
+  Löschen gilt, sagt er nicht; das Modell folgt dem Wortlaut.
 
 ## Befunde
 
@@ -97,7 +99,7 @@ example : aufzeichnungVerarbeiten ⟨2012, 6, 1⟩ .ja = none := by decide
 
 /-! ## Sätze -/
 
-/-- Für jede Aufzeichnung ohne Verarbeitung im Gefahrenfall: nach den 72 Stunden bleibt in Vorarlberg nur das Löschen. -/
+/-- Am Stichtag des Satzes, für jede Aufzeichnung ohne Verarbeitung im Gefahrenfall: nach den 72 Stunden bleibt in Vorarlberg nur das Löschen. -/
 theorem vbg_nur_loeschen (m : Nat) (w : Wertung) (h : 72 * 60 < m) :
     speicherung ⟨2026, 6, 1⟩ m false w = some .loeschen ∧
       AustrianLawLean.KtnStrG.Tunnel.speicherung ⟨2026, 6, 1⟩ m false w = some .loeschenOderUnkenntlich := by
@@ -106,7 +108,7 @@ theorem vbg_nur_loeschen (m : Nat) (w : Wertung) (h : 72 * 60 < m) :
   have hn : ¬ m ≤ fristMinuten := by unfold fristMinuten; omega
   simp [speicherung, ht, hn]
 
-/-- Für jede entschiedene oder offene Erforderlichkeit: Beim Gemeindestraßentunnel folgt Vorarlberg der Erforderlichkeit, das Kärntner
+/-- Am Stichtag des Satzes, für jede entschiedene oder offene Erforderlichkeit: Beim Gemeindestraßentunnel folgt Vorarlberg der Erforderlichkeit, das Kärntner
     § 63a sagt nichts. -/
 theorem gemeindestrasse_nur_vorarlberg (w : Wertung) :
     ueberwachenErlaubt ⟨2026, 6, 1⟩ .gemeindestrasse w = some w ∧

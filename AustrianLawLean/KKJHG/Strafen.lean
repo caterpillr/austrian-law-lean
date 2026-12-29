@@ -97,7 +97,7 @@ def entgeltVerfaellt : Uebertretung → Bool
   | .pflegeplatzVermittlung | .adoptionsvermittlung => true
   | _ => false
 
-/-- § 66 Abs 2: 10 000 Euro nur für die Ziffern 2, 5 und 6, sonst 7500 Euro. -/
+/-- § 66 Abs 2: 10 000 Euro genau für die Ziffern 2, 5 und 6 (die 7500 Euro der übrigen zeigen die Beispiele). -/
 theorem zehntausend_nur_z_2_5_6 (u : Uebertretung) (tattag : Datum) (h : tattag.lt giltAb = false) :
     hoechststrafe u false tattag = some (10000 * 100) ↔ ziffer u = 2 ∨ ziffer u = 5 ∨ ziffer u = 6 := by
   cases u <;> simp [hoechststrafe, h, ziffer]

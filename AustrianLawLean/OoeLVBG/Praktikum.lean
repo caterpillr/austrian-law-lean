@@ -139,7 +139,7 @@ def krankTage (tag : Datum) (vorsatzOderGrob dienstunfall : Wertung) (vorher kal
   if Datum.lt tag ⟨2005, 6, 1⟩ then none
   else some (match vorsatzOderGrob with
     | .ja => some 0
-    | .offen => none
+    | .offen => if kalenderTage = 0 then some 0 else none
     | .nein =>
       if vorher + kalenderTage ≤ 20 then some kalenderTage
       else match dienstunfall with
@@ -148,7 +148,7 @@ def krankTage (tag : Datum) (vorsatzOderGrob dienstunfall : Wertung) (vorher kal
 
 /-- **Ohne Dienstunfall nie mehr als 20 Tage**, frühere Tage derselben Verhinderung eingerechnet. -/
 theorem krank_hoechstens_zwanzig (t : Datum) (v : Wertung) (vorher n m : Nat)
-    (h : krankTage t v .nein vorher n = some (some m)) : m ≤ 20 := by
+    (h : krankTage t v .nein vorher n = some (some m)) : m ≤ 20 - vorher := by
   unfold krankTage at h
   split at h
   · cases h
@@ -156,7 +156,8 @@ theorem krank_hoechstens_zwanzig (t : Datum) (v : Wertung) (vorher n m : Nat)
   · simp at h; omega
   · simp only [Option.some.injEq] at h
     split at h <;> simp at h <;> omega
-  · simp at h
+  · simp only [Option.some.injEq] at h
+    split at h <;> simp at h <;> omega
 
 example : krankTage ⟨2026, 1, 1⟩ .nein .nein 0 25 = some (some 20) ∧ krankTage ⟨2026, 1, 1⟩ .nein .nein 15 10 = some (some 5) ∧
     krankTage ⟨2026, 1, 1⟩ .nein .nein 0 7 = some (some 7) ∧ krankTage ⟨2026, 1, 1⟩ .nein .ja 0 25 = some none ∧

@@ -32,7 +32,7 @@ RIS-Normsuche vom 28. 12. 2026 in den Rechtssätzen (OGH: `K-StrG § 69`, `§ 70
 
 ## Geltungsbeginn
 
-§§ 65 bis 68 gelten seit 10. 3. 2017, § 69 Abs 4 in der geltenden Fassung seit 5. 11. 2020 (`ueberpruefungRechtzeitig` unterscheidet).
+§§ 65 bis 68 gelten seit 10. 3. 2017, § 69 Abs 4 in der geltenden Fassung seit 5. 11. 2020. `ueberpruefungRechtzeitig` rechnet unabhängig von der Fassung ab dem angegebenen Tag.
 Das Vorgängergesetz ist nicht gelesen; Termine vor 2017 rechnet das Modell mit dem Text von 2017.
 
 ## Spannungen
@@ -43,6 +43,9 @@ Das Vorgängergesetz ist nicht gelesen; Termine vor 2017 rechnet das Modell mit 
   Frist läuft vom Termin, nicht vom Tag der letzten Karte).
 * **§ 69 Abs 4 seit 2020:** Der Text verweist auf Art 8 Abs 5 der Richtlinie (ab der Genehmigung), die frühere Fassung zählte ab der
   Erstellung. Das Modell rechnet ab dem angegebenen Tag und nennt, welcher gemeint ist.
+* **Überprüfungen, die 2023 fällig waren:** Art 8 Abs 5 Unterabs 2 der Richtlinie, angefügt durch Art 2 der Verordnung (EU)
+  2019/1010 (CELLAR `32019R1010`), verschiebt sie auf spätestens 18. Juli 2024. Ob das auch Pläne erfasst, die noch nach der
+  Fassung bis 4. 11. 2020 gezählt wurden, sagt § 69 nicht: Zwischen dem fünften Jahrestag und dem 18. Juli 2024 ist die Antwort offen.
 
 ## Befunde
 
@@ -115,7 +118,7 @@ structure Geraeusch where
 def umgebungslaerm (stichtag : Datum) (g : Geraeusch) : Option Wertung :=
   seit stichtag (if g.imFreien && g.menschlicheAktivitaet && g.quelle != .sonstige && g.ausnahme == .keine then g.belastend else .nein)
 
-/-- Nachbarschaftslärm ist nie Umgebungslärm, so belastend er ist (ausgewiesen: Abs lit a Satz 2). -/
+/-- Nachbarschaftslärm ist nie Umgebungslärm, so belastend er ist (ausgewiesen: § 66 lit a Satz 2). -/
 theorem nachbarschaft_nie (tag : Datum) (ht : tag.lt ab2017 = false) (g : Geraeusch) :
     umgebungslaerm tag { g with ausnahme := .nachbarschaft } = some .nein := by
   unfold umgebungslaerm seit
@@ -184,10 +187,14 @@ theorem kaernten_frueher :
     Für ältere Pläne gilt die alte Zählweise; ob die neue sie erfasst, sagt der Text nicht; die Schritte zählen ab dem `anker`). `none`
     für `n = 0` oder wenn die Überprüfung vor dem 10. 3. 2017 fällig war. Eine bedeutsame Entwicklung kann eine frühere Überprüfung
     verlangen (nicht Teil dieser Funktion).
+    Fällt der Tag in das Jahr 2023, gilt der Aufschub bis 18. 7. 2024 (dazwischen offen).
     @key 20000303/p69/abs4 -/
 def ueberpruefungRechtzeitig (k : Fristkalender) (anker : Datum) (n : Nat) (tag : Datum) : Option Wertung :=
   let faellig := anker.plusJahre (5 * n)
-  if n == 0 || faellig.lt ab2017 then none else some (bisSpaetestens k faellig tag)
+  if n == 0 || faellig.lt ab2017 then none
+  else if faellig.jahr == 2023 then
+    some (if Datum.le tag faellig then .ja else if Datum.le tag ⟨2024, 7, 18⟩ then .offen else .nein)
+  else some (bisSpaetestens k faellig tag)
 
 /-- **§ 69 Abs 5**: Sind Maßnahmen zur Lärmminderung vorzusehen? Wenn schädliche Auswirkungen auf die Gesundheit möglich sind, eine
     unzumutbare Belästigung möglich ist oder die Einhaltung geltender Grenzwerte nicht gewährleistet erscheint.
@@ -228,7 +235,10 @@ example : planRechtzeitig (argKalender .offen) .ueberSechs ⟨2008, 6, 2⟩ = .o
     planRechtzeitig (argKalender .offen) .ueberSechs ⟨2008, 6, 3⟩ = .nein := by decide
 
 example : ueberpruefungRechtzeitig (argKalender .offen) ⟨2018, 6, 1⟩ 1 ⟨2023, 6, 1⟩ = some .ja ∧
-    ueberpruefungRechtzeitig (argKalender .offen) ⟨2018, 6, 1⟩ 1 ⟨2023, 6, 5⟩ = some .nein ∧
+    ueberpruefungRechtzeitig (argKalender .offen) ⟨2018, 6, 1⟩ 1 ⟨2023, 6, 5⟩ = some .offen ∧
+    ueberpruefungRechtzeitig (argKalender .offen) ⟨2018, 6, 1⟩ 1 ⟨2024, 7, 18⟩ = some .offen ∧
+    ueberpruefungRechtzeitig (argKalender .offen) ⟨2018, 6, 1⟩ 1 ⟨2024, 7, 19⟩ = some .nein ∧
+    ueberpruefungRechtzeitig (argKalender .offen) ⟨2019, 6, 1⟩ 1 ⟨2024, 6, 4⟩ = some .nein ∧
     ueberpruefungRechtzeitig (argKalender .offen) ⟨2013, 6, 1⟩ 2 ⟨2023, 6, 1⟩ = some .ja ∧
     ueberpruefungRechtzeitig (argKalender .offen) ⟨2011, 6, 1⟩ 1 ⟨2016, 6, 1⟩ = none := by decide
 

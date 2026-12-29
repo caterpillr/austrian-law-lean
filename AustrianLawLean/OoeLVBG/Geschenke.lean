@@ -148,7 +148,8 @@ def verboten (z : Zuwendung) : Wertung :=
 def bewerten (stichtag : Datum) (z : Zuwendung) : Option Wertung :=
   if Datum.lt stichtag ⟨2024, 10, 1⟩ then none else some (verboten z)
 
-/-- § 9a Abs 4 Satz 2: Ein angenommenes Ehrengeschenk ist dem Dienstgeber unverzüglich mitzuteilen.
+/-- § 9a Abs 4 Satz 2: Ein angenommenes Ehrengeschenk ist dem Dienstgeber unverzüglich mitzuteilen. Ohne Stichtag: gemeint ist die
+Fassung ab 1. Oktober 2024, ebenso bei `uebertragbar`; für frühere Vorgänge gilt sie nicht.
 @key 10000420/p9a/abs4/satz2 -/
 def meldepflichtig (z : Zuwendung) : Wertung := Wertung.und (nurAnnehmen z) (ehrengeschenk z)
 
@@ -177,11 +178,21 @@ theorem kalender_geld_ehrengabe :
       meldepflichtig musterEhrengabe = .ja ∧ meldepflichtig musterKalender = .nein := by decide
 
 /-- **Wer fordert, kommt nur über Abs 2 oder Abs 7 heraus:** Eine geforderte Ehrengabe und ein gefordertes Buffet sind
-verboten. -/
+verboten (Beispiele; allgemein `fordern_allgemein`). -/
 theorem fordern_nur_abs2_oder_7 :
     verboten { musterEhrengabe with handlung := .fordernOderVerschaffen } = .ja ∧
     verboten { musterGeld with handlung := .fordernOderVerschaffen, veranstaltung := ⟨.ja, .ja, .ja, .ja, .ja⟩ } = .ja ∧
     meldepflichtig { musterEhrengabe with handlung := .fordernOderVerschaffen } = .nein := by decide
+
+/-- **Beim Fordern zählen nur Abs 2 und Abs 7:** Für jede geforderte oder verschaffte Zuwendung fallen Ehrengeschenk (Abs 4) und
+Veranstaltung (Abs 6) weg. -/
+theorem fordern_allgemein (z : Zuwendung) (h : z.handlung = .fordernOderVerschaffen) :
+    verboten z = Wertung.und z.amtsbezug (Wertung.nicht (Wertung.oder (aufmerksamkeit z) (auftragErfuellt z.dienstauftrag))) := by
+  have hn : nurAnnehmen z = .nein := by unfold nurAnnehmen; rw [h]; rfl
+  unfold verboten
+  rw [hn]
+  cases aufmerksamkeit z <;> cases auftragErfuellt z.dienstauftrag <;> cases ehrengeschenk z <;>
+    cases veranstaltungErfuellt z.veranstaltung <;> cases z.amtsbezug <;> rfl
 
 /-- **Ohne Amtsbezug greift Abs 1 nicht.** -/
 theorem ohne_amtsbezug (z : Zuwendung) (h : z.amtsbezug = .nein) : verboten z = .nein := by
@@ -213,7 +224,8 @@ theorem buffet :
     verboten { musterGeld with veranstaltung := ⟨.ja, .nein, .ja, .ja, .ja⟩ } = .ja ∧
     verboten { musterGeld with veranstaltung := ⟨.offen, .ja, .ja, .ja, .ja⟩ } = .offen := by decide
 
-/-- **Die Zuwendung an das Land im Auftrag** ist nur bei allen sechs Merkmalen keine verbotene Zuwendung. -/
+/-- **Zuwendung an das Land im Auftrag (Beispiel):** Mit allen sechs Merkmalen des Abs 7 ist sie keine verbotene Zuwendung; fehlt in
+diesem Fall ein Merkmal, bleibt das Verbot. -/
 theorem an_das_land :
     verboten { musterGeld with dienstauftrag := ⟨.ja, .ja, .ja, .ja, .ja, .ja⟩ } = .nein ∧
     verboten { musterGeld with dienstauftrag := ⟨.ja, .ja, .ja, .ja, .nein, .ja⟩ } = .ja := by decide

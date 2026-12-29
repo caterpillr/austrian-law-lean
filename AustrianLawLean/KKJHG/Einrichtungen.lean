@@ -83,8 +83,8 @@ Frist) geben die Funktionen `none`. § 36 Abs 10 gilt ab 31. 12. 2013.
 
 ## Befunde
 
-* **Acht Wochen Anzeigefrist**, kein Anzeigeerfordernis für nach § 15 geeignete Träger und Schulbehörden
-  (`traeger_ohne_anzeige`).
+* **Acht Wochen Anzeigefrist**, kein Anzeigeerfordernis für nach § 15 geeignete Träger
+  (`traeger_ohne_anzeige`) und für Schulbehörden.
 * **Eine unter 21 Jahre alte fachliche Leitung** führt zwingend zur Untersagung (`unter_21_untersagen`).
 
 ## Nicht modelliert

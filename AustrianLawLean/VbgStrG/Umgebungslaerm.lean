@@ -42,6 +42,8 @@ Veröffentlichung. § 67 Abs 2: Vor dem 1. 7. 2022 begonnene Veröffentlichungen
 * **Fristen an arbeitsfreien Tagen:** Ob eine „bis spätestens“-Frist, die an einem Samstag, Sonntag oder Feiertag endet (30. 6. 2013 ist ein
   Sonntag), auf den nächsten Werktag rückt, sagt das Gesetz nicht. Am letzten Tag ist die Antwort ja, bis zum nächsten Werktag offen.
 * **§ 55 Abs 6 Satz 2:** „erst im Jahr 2024“ legt das Jahr fest. Ob eine schon 2023 durchgeführte Überprüfung genügt, ist offen.
+* **§ 55 Abs 6 Satz 2 und die Richtlinie:** Art 8 Abs 5 der Richtlinie 2002/49/EG in der Fassung der Verordnung (EU) 2019/1010
+  verlangt die verschobene Überprüfung spätestens bis 18. Juli 2024; das Gesetz sagt „im Jahr 2024“. Das Modell folgt dem Gesetz.
 * **Ende der vier Wochen (§ 56 Abs 1):** Ob der erste Tag der Veröffentlichung mitzählt, sagt der Text nicht: Bei genau 28 Kalendertagen ist
   die Antwort offen.
 
@@ -236,13 +238,13 @@ def pflichtAbs1 (p : Plan) : Wertung :=
   Wertung.und (Wertung.oder p.uvpRahmen p.europaschutz) (Wertung.nicht p.geringfuegigOderKlein)
 
 /-- **§ 57 Abs 1 bis 4**: Braucht der Aktionsplan eine Umweltprüfung? Nach Abs 1 und 2, oder nach Abs 3 (Rahmen und erhebliche
-    Auswirkungen, keine Ausnahme durch Verordnung).
+    Auswirkungen, keine Ausnahme durch Verordnung). Ein Rahmen nach Abs 1 lit a ist auch ein Rahmen nach Abs 3.
     @key 20000752/p57/abs3/satz1
     @key 20000752/p57/abs4/satz1
     @nicht-modelliert 20000752/p57/abs3/satz2: Verweis auf die Umwelterheblichkeitsprüfung nach § 9 Abs 2; das Ergebnis ist die Eingabe `erheblich`. -/
 def umweltpruefung (stichtag : Datum) (p : Plan) : Option Wertung :=
   seit stichtag (Wertung.oder (pflichtAbs1 p)
-    (Wertung.und (Wertung.und p.rahmenVorhaben p.erheblich) (Wertung.ofBool (!p.verordnungAusnahme))))
+    (Wertung.und (Wertung.und (Wertung.oder p.rahmenVorhaben p.uvpRahmen) p.erheblich) (Wertung.ofBool (!p.verordnungAusnahme))))
 
 /-- **Geringfügigkeit befreit nur von Abs 1**: Setzt der Plan einen Rahmen für Vorhaben, hat er voraussichtlich erhebliche Auswirkungen und
     nimmt ihn keine Verordnung aus, so ist er zu prüfen, auch wenn er nur geringfügig geändert wird. -/

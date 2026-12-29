@@ -41,7 +41,10 @@ Abs 1 lit c der früheren Fassung; beides ist nicht modelliert. § 68 führt alt
 * **§ 58c Abs 3 Satz 3:** Sind die Sätze für leichte gewerbliche Nutzfahrzeuge „andere“ und zum Teil gleich, zum Teil höher, so ist offen, ob
   jeder Satz höher sein muss.
 * **§ 58a lit d:** Als „leichtes Nutzfahrzeug“ gilt jedes Fahrzeug bis 3,5 t; die Höchstsätze des Abs 3 nennen nur Personenkraftwagen,
-  Kleinbusse und leichte gewerbliche Nutzfahrzeuge. Für andere leichte Fahrzeuge (etwa Motorräder) gibt es keine Höchstsätze im Text.
+  Kleinbusse und leichte gewerbliche Nutzfahrzeuge. Für andere leichte Fahrzeuge gibt es keine Höchstsätze im Text.
+  **Wortlautfrage:** Ein Motorrad mit Soziussitz kann nach dem Wortlaut des § 58a lit e (bis 3,5 t, bis acht Fahrgäste) als
+  Personenkraftwagen gelesen werden (dann gelten Höchstsätze und Befreiung nach § 58b Abs 7 auch für es) oder als eigene Art. Die
+  Einordnung ist die Eingabe `Bestimmung`; das Modell entscheidet sie nicht.
 * **§ 58b Abs 7:** „im Einsatz“ steht nur bei den Pannenfahrzeugen.
 
 ## Befunde
@@ -284,8 +287,7 @@ def fehlende (k : Klasse) (t : Tarife) : List Mangel :=
   (if t.monat.isNone && (k == .schwer || t.zweiMonate.isNone) then [Mangel.fehltMonat] else [])
 
 /-- **§ 58c Abs 2 und 3**: alle Mängel eines Tarifs: fehlende Zeiträume und Überschreitungen der Höchstsätze. Eine leere Liste heißt
-    nur, dass diese beiden Regeln erfüllt sind (Anhang II, Abs 1 und Abs 3 Satz 3 sind eigens). `none` vor dem 10. 8. 2024; der innere Wert `none` für andere leichte Fahrzeuge (etwa
-    Motorräder), die Abs 2 und 3 nicht nennen.
+    nur, dass diese beiden Regeln erfüllt sind (Anhang II, Abs 1 und Abs 3 Satz 3 sind eigens). `none` vor dem 10. 8. 2024; der innere Wert `none` für andere leichte Fahrzeuge, die Abs 2 und 3 nicht nennen.
     @key 20000752/p58c/abs2/satz1
     @key 20000752/p58c/abs3/satz1 -/
 def maengel (tag : Datum) (k : Klasse) (t : Tarife) : Option (Option (List Mangel)) :=
@@ -296,7 +298,8 @@ def maengel (tag : Datum) (k : Klasse) (t : Tarife) : Option (Option (List Mange
     Zeitraum, für die beide anbieten. Alle gleich oder alle höher: ja. Einer niedriger: nein. Teils gleich, teils höher: offen.
     @key 20000752/p58c/abs3/satz3 -/
 def gewerblichHoeher (paare : List (Nat × Nat)) : Wertung :=
-  if paare.any (fun x => decide (x.1 < x.2)) then .nein
+  if paare.isEmpty then .offen
+  else if paare.any (fun x => decide (x.1 < x.2)) then .nein
   else if paare.all (fun x => x.1 == x.2) || paare.all (fun x => decide (x.2 < x.1)) then .ja
   else .offen
 
@@ -429,7 +432,7 @@ example : 50 * 200 ≤ 10000 :=
 example : maengel tag2025 .leichtSonstiges musterTarif = some none := by decide
 
 example : gewerblichHoeher [(1000, 900), (2000, 1800)] = .ja ∧ gewerblichHoeher [(900, 900), (1800, 1800)] = .ja ∧
-    gewerblichHoeher [(1000, 900), (1800, 1800)] = .offen ∧ gewerblichHoeher [(800, 900), (2000, 1800)] = .nein := by decide
+    gewerblichHoeher [(1000, 900), (1800, 1800)] = .offen ∧ gewerblichHoeher [] = .offen ∧ gewerblichHoeher [(800, 900), (2000, 1800)] = .nein := by decide
 
 example : klasse 3500 (.personen 8) = .pkw ∧ klasse 3501 (.personen 8) = .schwer ∧ klasse 3500 (.personen 9) = .kleinbus ∧
     klasse 3000 .gueter = .leichtGewerblich ∧ klasse 200 .sonstiges = .leichtSonstiges := by decide

@@ -164,7 +164,7 @@ def mehrauslagen (stichtag : Datum) (p : Person) (betroffen : Bool) (eigene ange
     (unzumutbar : Wertung) : Option Nat :=
   if Datum.lt stichtag ⟨1994, 3, 1⟩ || p == .vertragslehrer then none
   else if !betroffen then some 0
-  else if unzumutbar == .offen && angehoerige ≠ 0 then none
+  else if unzumutbar == .offen && angehoerige ≠ 0 && reisegebuehren < eigene + angehoerige then none
   else some (eigene + (if unzumutbar == .ja then angehoerige else 0) - reisegebuehren)
 
 /-- **Zurückberufen:** 300 Euro eigene, 200 Euro Angehörige, 100 Euro nach Reisegebühren. -/
@@ -191,9 +191,9 @@ theorem mehr_reisegebuehren_nie_mehr_ersatz (t : Datum) (p : Person) (b : Bool) 
       rw [ite_eq_right c2] at hy
       split at hx
       · cases hx
-      next c3 =>
-        rw [ite_eq_right c3] at hy
-        cases hx; cases hy; omega
+      split at hy
+      · cases hy
+      cases hx; cases hy; omega
 
 example : mehrauslagen ⟨2026, 8, 1⟩ .vertragsbediensteter true 30000 20000 15000 .ja = some 35000 ∧
     mehrauslagen ⟨2026, 8, 1⟩ .vertragsbediensteter true 30000 20000 5000 .ja = some 45000 := by decide

@@ -58,9 +58,16 @@ keiner nennt § 49. Keine Rechtsprechung zu § 49 im Modell.
 einsichtsfähigen Kinder ausüben, beschränkt durch die Interessen nach § 12. Das Modell entscheidet das nicht und gibt für
 Obsorgebetraute aus § 12 `offen`.
 
+**Aufhebung durch den VfGH:** VwGH 30. 6. 2026, Ra 2024/11/0053 (ECLI:AT:VWGH:2026:RA2024110053.L01), Rechtssatz: Der VfGH hat
+(17. 3. 2026, G 155/2025 und G 209/2025) § 12 und § 15 Abs 4 zweiter Satz WKJHG 2013, LGBl. Nr. 51/2013, aufgehoben; die
+Aufhebung tritt mit Ablauf des 30. April 2027 in Kraft (LGBl. für Wien Nr. 7/2026). Das Erkenntnis des VfGH selbst ist nicht
+gelesen, ebenso nicht, ob die Fassung LGBl. Nr. 32/2026 daran etwas ändert oder eine Neuregelung folgt. Ab 1. Mai 2027 gibt
+`auskunft` darum aus § 12 nichts mehr her (`offen`, soweit § 49 nicht trägt).
+
 ## Geltungsbeginn
 
-Gilt ab 1. 1. 2014 in der gelesenen Fassung; davor geben die Funktionen `none`.
+Gilt ab 1. 1. 2014 in der gelesenen Fassung; davor geben die Funktionen `none`. Die Strafbestimmungen (`WKJHG/Strafen.lean`)
+gelten nach § 57 Abs 1 schon ab 16. 12. 2013; für § 49 führt das RIS keine Fassung zum 20. 12. 2013.
 
 ## Befunde
 
@@ -105,10 +112,13 @@ def auskunft49 (wer : Anfragende) (kind tag : Datum) (gruende : Wertung) : Optio
      | .adoptivkind, false => .nein
      | .adoptivkind, true => oder gruende .offen)
 
-/-- § 49 Abs 4 zusammen mit § 12: Kann Auskunft über die leiblichen Eltern verlangt werden? -/
+/-- Letzter Tag, bevor die Aufhebung des § 12 durch den VfGH in Kraft tritt. -/
+def paragraph12Bis : Datum := ⟨2027, 4, 30⟩
+
+/-- § 49 Abs 4 zusammen mit § 12 (nach dem 30. 4. 2027 aus § 12 nur noch `offen`): Kann Auskunft über die leiblichen Eltern verlangt werden? -/
 def auskunft (wer : Anfragende) (kind tag : Datum) (gruende interessenGefaehrdet : Wertung) : Option Wertung :=
   (auskunft49 wer kind tag gruende).map fun a =>
-    match wer, vollendetAmAnfang kind tag 18 with
+    match wer, vollendetAmAnfang kind tag 18 && tag.le paragraph12Bis with
     | .adoptivkind, true => oder a (nicht interessenGefaehrdet)
     | _, _ => oder a .offen
 
@@ -120,14 +130,16 @@ theorem zu_wenig_abstand (e k tag : Datum) (h : tag.lt giltAb = false) (ha : vol
     alterErfuellt e k tag = some false := by
   simp [alterErfuellt, h, ha]
 
-/-- Mit § 12 ist die Antwort an das Adoptivkind nie „nein“, solange nach Abs 3 keine Interessen anderer feststehen. -/
+/-- Bis 30. 4. 2027: Stehen keine Interessen anderer entgegen (`.nein`), erhält das volljährige Adoptivkind Auskunft. -/
 theorem volljaehrig_ohne_gruende (k tag : Datum) (g w : Wertung) (h18 : vollendetAmAnfang k tag 18 = true)
+    (h12 : tag.le paragraph12Bis = true)
     (h : auskunft .adoptivkind k tag g .nein = some w) : w = .ja := by
   unfold auskunft at h
   obtain ⟨a, _, rfl⟩ := Option.map_eq_some_iff.mp h
-  simp only [h18]
+  simp only [h18, h12, Bool.and_true]
   cases a <;> rfl
 
+/-- Ab der Bewilligung 50 Jahre: am selben Kalendertag, soweit es ihn gibt. -/
 theorem aufbewahrung (j m t : Nat) (h : t ≤ tageImMonat (j + 50) m) :
     aufbewahrungBis ⟨j, m, t⟩ = ⟨j + 50, m, t⟩ ∨ m = 0 ∨ 12 < m := by
   by_cases h0 : m = 0
@@ -143,6 +155,7 @@ theorem aufbewahrung (j m t : Nat) (h : t ≤ tageImMonat (j + 50) m) :
 
 example : alterErfuellt ⟨2002, 1, 4⟩ ⟨2026, 1, 1⟩ ⟨2027, 1, 4⟩ = some true := by decide +kernel
 example : alterErfuellt ⟨2002, 1, 5⟩ ⟨2026, 1, 1⟩ ⟨2027, 1, 4⟩ = some false := by decide +kernel
+/-- 16 Jahre Abstand genügen, ein Tag weniger nicht. -/
 theorem sechzehn_jahre_abstand : alterErfuellt ⟨2000, 3, 1⟩ ⟨2016, 3, 1⟩ ⟨2027, 1, 4⟩ = some true
     ∧ alterErfuellt ⟨2000, 3, 1⟩ ⟨2016, 2, 29⟩ ⟨2027, 1, 4⟩ = some false := by decide +kernel
 example : alterErfuellt ⟨2000, 3, 1⟩ ⟨2016, 2, 29⟩ ⟨2027, 1, 4⟩ = some false :=
@@ -155,6 +168,9 @@ example : auskunft49 .adoptivkind ⟨2013, 1, 4⟩ ⟨2027, 1, 4⟩ .nein = some
 example : auskunft49 .adoptivkind ⟨2013, 1, 4⟩ ⟨2027, 1, 4⟩ .ja = some .ja := by decide +kernel
 example : auskunft .obsorgebetraute ⟨2020, 5, 1⟩ ⟨2027, 1, 4⟩ .nein .nein = some .offen := by decide +kernel
 example : auskunft .adoptivkind ⟨2013, 1, 5⟩ ⟨2027, 1, 4⟩ .nein .nein = some .offen := by decide +kernel
+-- Aufhebung des § 12: am 30. 4. 2027 noch ja, ab 1. 5. 2027 offen.
+example : auskunft .adoptivkind ⟨2007, 1, 1⟩ ⟨2027, 4, 30⟩ .nein .nein = some .ja := by decide +kernel
+example : auskunft .adoptivkind ⟨2007, 1, 1⟩ ⟨2027, 5, 1⟩ .nein .nein = some .offen := by decide +kernel
 /- Am 18. Geburtstag greift § 12 Abs 3, am Tag davor noch nicht. -/
 example : auskunft .adoptivkind ⟨2009, 1, 4⟩ ⟨2027, 1, 4⟩ .nein .nein = some .ja := by decide +kernel
 example : auskunft .adoptivkind ⟨2009, 1, 5⟩ ⟨2027, 1, 4⟩ .nein .nein = some .offen := by decide +kernel
@@ -162,7 +178,7 @@ example : auskunft .adoptivkind ⟨2007, 1, 1⟩ ⟨2027, 1, 4⟩ .nein .ja = so
 example : auskunft .adoptivkind ⟨2013, 1, 4⟩ ⟨2013, 12, 31⟩ .ja .nein = none := by decide
 example : aufbewahrungBis ⟨2027, 3, 15⟩ = ⟨2077, 3, 15⟩ := by decide
 example : (.ja : Wertung) = .ja :=
-  volljaehrig_ohne_gruende ⟨2007, 1, 1⟩ ⟨2027, 1, 4⟩ .nein .ja (by decide +kernel) (by decide +kernel)
+  volljaehrig_ohne_gruende ⟨2007, 1, 1⟩ ⟨2027, 1, 4⟩ .nein .ja (by decide +kernel) (by decide) (by decide +kernel)
 example : aufbewahrungBis ⟨2027, 3, 15⟩ = ⟨2077, 3, 15⟩ ∨ 3 = 0 ∨ 12 < 3 := aufbewahrung 2027 3 15 (by decide)
 
 end AustrianLawLean.WKJHG.Adoption

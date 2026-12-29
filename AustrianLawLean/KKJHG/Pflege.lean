@@ -92,7 +92,7 @@ kein Treffer.
 
 ## Geltungsbeginn
 
-Das K-KJHG trat am 31. 12. 2013 in Kraft (§ 69 Abs 1). Vor diesem Tag geben die Funktionen `none`; das frühere Kärntner
+Das K-KJHG trat am 31. 12. 2013 in Kraft (§ 69 Abs 1). Vor diesem Tag geben die Funktionen, die nach dem Tag fragen, `none` (`anhoerungNoetig` prüft ihn nicht); das frühere Kärntner
 Jugendwohlfahrtsgesetz ist nicht modelliert. Nach § 69 Abs 8 gelten alte Pflegebewilligungen als Bewilligungen nach § 27.
 
 ## Spannungen
