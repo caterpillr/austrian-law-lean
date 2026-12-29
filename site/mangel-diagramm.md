@@ -29,7 +29,7 @@ Etwas ist kaputt oder fehlt? Beim Kauf beim Händler gilt meist das Verbraucherg
 * **Erst Reparatur oder Austausch.** Geld zurück oder weniger zahlen geht erst, wenn das nicht klappt oder der Mangel sehr schwer ist. Bei einer Kleinigkeit dürfen Sie die Sache nicht zurückgeben, nur weniger zahlen.
 * **Kosten.** Reparatur und Austausch kosten Sie nichts, auch nicht der Aus- und Einbau, wenn er nötig ist.
 * **Einmal verlängert.** Haben Sie ab 1. Oktober 2026 gekauft und hat der Händler wegen eines Mangels repariert, gilt die Frist einmal um ein Jahr länger.
-* **Frist kann neu laufen.** Nach Gerichtsentscheidungen zum Allgemeinen bürgerlichen Gesetzbuch kann nach einer Reparatur oder Zusage die Frist neu beginnen. Ob das auch beim Kauf beim Händler gilt, ist nicht entschieden.
+* **Frist kann neu laufen.** Nach Gerichtsentscheidungen zum Allgemeinen bürgerlichen Gesetzbuch kann nach einer Reparatur oder Zusage die Frist neu beginnen. Ob das auch beim Kauf beim Händler gilt, ist offen; wir haben dazu keine Entscheidung gefunden.
 * **Gestohlen oder verpfändet.** Für solche Rechtsmängel gelten andere Fristen. Fragen Sie eine Beratung.
 * **Privat: Verzicht.** „Ohne Gewähr“ deckt nicht, was absichtlich verschwiegen oder zugesagt war, und nicht eine völlig unbrauchbare Sache. „Gekauft wie besichtigt“ deckt nur, was man bei ordentlichem Anschauen sah.
 * **Garantie ist extra.** Eine Garantie ist ein zusätzliches Versprechen. Sie nimmt Ihnen die Gewährleistung nicht. Lesen Sie die Bedingungen.

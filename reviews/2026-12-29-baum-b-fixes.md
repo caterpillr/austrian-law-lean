@@ -88,3 +88,10 @@ Die „Offen“-Kästen und die Wendungen mit „meist“ blieben. Die Kästente
 
 ## Nicht gelaufen
 Gate, Vollbau, npm-Bau (laut Auftrag); keine Ansicht im Browser; keine neue EuGH-Abfrage.
+
+## Kontrolle vor dem PR
+* `origin/main` (a39dd2e56) eingemischt; Konflikte nur in den erzeugten Dateien `AustrianLawLean.lean` und `site/module.md`, neu erzeugt.
+* Verjährungsfrage in `kaufen-maengel`: „Repariert und Kauf ab Oktober 2026: ein Jahr mehr“ statt „3 Jahre 3 Monate“ (galt weder bei verkürzter Frist noch bei älteren Käufen).
+* Seite zur mangelhaften Ware: „offen; wir haben dazu keine Entscheidung gefunden“ statt „nicht entschieden“.
+* Seite zum Rücktritt: „mehrere Lieferungen“ aus „Nicht im Baum“ gestrichen, das dritte Bild behandelt sie.
+* Danach neu gelaufen: Bau der Bäume und der zwei Fristenmodule, 68 von 68 Prüfungen, `dot_export.sh --pruefen`, `vorpruefung.py` (dieselben 3 Hinweise). Keine neue Mutation (nur Texte geändert).

@@ -22,7 +22,7 @@ Die Weichen kommen aus `VGG.Frist`, `VGG.Behelfe`, `VGG.Geltungsbereich`, `ABGB.
 ## Spannungen
 
 * **Neubeginn nach Verbesserung.** OGH 8 Ob 84/25y (Werkvertrag, ABGB): Nach Verbesserungszusage oder -versuch beginnt die neue Gewährleistungsfrist erst mit der Vollendung der Verbesserung
-  (ebenso RS0018921, RS0018762 [T1], 4 Ob 181/23f). Ob das neben § 10 Abs 2a VGG (einmal ein Jahr) gilt, ist nicht entschieden (nichts gefunden). Das Modell rechnet nur § 10 Abs 2a;
+  (ebenso RS0018921, RS0018762 [T1], 4 Ob 181/23f). Ob das neben § 10 Abs 2a VGG (einmal ein Jahr) gilt, ist offen (keine Entscheidung gefunden). Das Modell rechnet nur § 10 Abs 2a;
   die Kästen ‚vorbei‘ und ‚verjährt‘ sagen, dass die Frist neu laufen kann.
 * **Verzicht und Arglist.** 4 Ob 181/23f Rz 6: Ein umfassender Verzicht (§ 929) erfasst arglistig verschwiegene Mängel, massive Mängel, die die Sache von vornherein völlig unbrauchbar machen,
   und das Fehlen ausdrücklich oder schlüssig zugesicherter Eigenschaften nicht (RS0018564). ‚Gekauft wie besichtigt‘ erfasst nur, was eine ordentliche Besichtigung gezeigt hätte (RS0018555).
@@ -151,7 +151,7 @@ def fristTeil : Baum Lage Blatt :=
   .fragen2 "alt2022" "Haben Sie vor dem\n1. Jänner 2022 gekauft?" Lage.vor2022 "NOR40018128" (linkAbgb `regelwerk) .nachfragen
     (.blatt .altesRecht)
     (.fragen2 "mangel" "Fehlt der Sache etwas, das\nvereinbart oder üblich ist?" Lage.mangel "NOR40237870" (docs `AustrianLawLean.VGG.Mangel `AustrianLawLean.VGG.Mangel.befund) .nachfragen
-      (.fragen2 "verj" "Ist die Übergabe länger als 2 Jahre\n3 Monate her? (Kurze Frist: 1 Jahr\n3 Monate. Einmal repariert:\n3 Jahre 3 Monate.)" Lage.verjaehrt "NOR40237889" (linkFrist `verjaehrungEnde) .nachfragen
+      (.fragen2 "verj" "Ist die Übergabe länger als 2 Jahre\n3 Monate her? (Kurze Frist: 1 Jahr\n3 Monate. Repariert und Kauf ab\nOktober 2026: ein Jahr mehr.)" Lage.verjaehrt "NOR40237889" (linkFrist `verjaehrungEnde) .nachfragen
         (.blatt .verjaehrtOffen) zeitFrage)
       (.blatt .keinMangel))
 

@@ -34,7 +34,7 @@ Wer online, am Telefon oder an der Haustür bei einem Unternehmen kauft, darf me
 
 ## Nicht im Baum
 
-Finanzdienstleistungen, anteilige Zahlung für schon erbrachte Dienste, mehrere Lieferungen einer Bestellung, Verträge vor dem 13. Juni 2014 und der Rücktritt nach § 3 Konsumentenschutzgesetz. Dafür gibt es die Seite [Abläufe](dot.md).
+Finanzdienstleistungen, anteilige Zahlung für schon erbrachte Dienste, Verträge vor dem 13. Juni 2014 und der Rücktritt nach § 3 Konsumentenschutzgesetz. Dafür gibt es die Seite [Abläufe](dot.md).
 
 ## Was bewiesen ist
 
