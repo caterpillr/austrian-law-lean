@@ -2654,6 +2654,7 @@ import AustrianLawLean.Fragen.Schadenersatz
 import AustrianLawLean.Fragen.SchaetzungUndZeugenImSteuerverfahren
 import AustrianLawLean.Fragen.Schenkung
 import AustrianLawLean.Fragen.Schifffahrt
+import AustrianLawLean.Fragen.SchifffahrtAnlagen
 import AustrianLawLean.Fragen.SchischuleAusbildung
 import AustrianLawLean.Fragen.Schischulen
 import AustrianLawLean.Fragen.SchischulenBegleiter
@@ -5048,10 +5049,14 @@ import AustrianLawLean.SchBG.Schulbegriff
 import AustrianLawLean.SchBG.Unterrichtsmonate
 import AustrianLawLean.SchBG.Verfahren
 import AustrianLawLean.SchBG.Verminderung
+import AustrianLawLean.SchFG.Anlagen
 import AustrianLawLean.SchFG.Befaehigung
 import AustrianLawLean.SchFG.Konzession
 import AustrianLawLean.SchFG.Schiffsfuehrer
 import AustrianLawLean.SchFG.Strafen
+import AustrianLawLean.SchFG.Tauglichkeit
+import AustrianLawLean.SchFG.Treppelwege
+import AustrianLawLean.SchFG.Untersuchung
 import AustrianLawLean.SchFG.Verkehr
 import AustrianLawLean.SchFG.Zulassung
 import AustrianLawLean.SchOG.Berufsschule

@@ -4166,10 +4166,14 @@
 | [`SchBG/Unterrichtsmonate.lean`](AustrianLawLean/SchBG/Unterrichtsmonate.lean) | §§ 9 Abs 5, 11 Abs 6, 11a Abs 2 SchBG; BVwG W128 2100151-1 | `halbmonat_erst_unter_der_schwelle`, `gekuerzt_zehn`, `zehntel_hoechstens_zehn`, `rundung_nach_kuerzung` |
 | [`SchBG/Verfahren.lean`](AustrianLawLean/SchBG/Verfahren.lean) | §§ 13 bis 16 SchBG, VwGH 95/10/0195 | `bildungsdirektion_nur_uebrige`, `ergaenzt_am_letzten_tag`, `loeschung_siebtes_jahr` |
 | [`SchBG/Verminderung.lean`](AustrianLawLean/SchBG/Verminderung.lean) | § 12 Abs 1 und 5 SchBG, ErläutRV 831 BlgNR XV. GP (Issue #785) | `summe_beide_einmal`, `beispiel_a_materialien`, `gesamt_hoechstens_ein_euro` |
+| [`SchFG/Anlagen.lean`](AustrianLawLean/SchFG/Anlagen.lean) | §§ 47 Abs 2, 51, 52 Abs 1, 53 Abs 3 und 5, 55, 56 Abs 1, 2 und 4, 73 Abs 1 SchFG | `sportanlage_kein_baubeginn`, `mahnabstand` |
 | [`SchFG/Befaehigung.lean`](AustrianLawLean/SchFG/Befaehigung.lean) | §§ 10 Abs 3, 125 Abs 2 SchFG, LVwG-459-1/2023-R1 | `aussetzung_erster_zeitraum`, `aussetzung_ohne_neubeginn_spaet`, `aussetzung_neubeginn_unterschied` |
 | [`SchFG/Konzession.lean`](AustrianLawLean/SchFG/Konzession.lean) | §§ 75, 76 Abs 1 Z 1, 4, 6, 7, 78 Abs 2 Z 1, 79, 81, 83 Abs 5, 85 SchFG | `mahnungen_grenzen`, `fortfuehrung_grenzen` |
 | [`SchFG/Schiffsfuehrer.lean`](AustrianLawLean/SchFG/Schiffsfuehrer.lean) | §§ 117 Abs 2, 3, 119 Abs 1 Z 6, 121, 126 Abs 1, 134 Abs 2, 156 Abs 1, 3, 6, 7 SchFG | `kleiner_motor` |
 | [`SchFG/Strafen.lean`](AustrianLawLean/SchFG/Strafen.lean) | §§ 42 Abs 1 bis 3, 72, 88, 97, 114, 155 SchFG | `schfg_rahmen_grenzen` |
+| [`SchFG/Tauglichkeit.lean`](AustrianLawLean/SchFG/Tauglichkeit.lean) | §§ 131, 133 Abs 3 und 4, 137, 147 Abs 3 und 4, 152 SchFG | `verlaengerung_nachweise`, `zulassung_nur_ohne_zeugnis` |
+| [`SchFG/Treppelwege.lean`](AustrianLawLean/SchFG/Treppelwege.lean) | § 36 Abs 1 bis 4 SchFG | `bestimmungszweck_immer`, `schfg_kundmachung_grenzen` |
+| [`SchFG/Untersuchung.lean`](AustrianLawLean/SchFG/Untersuchung.lean) | §§ 91 Abs 1, 92, 93 Abs 7, 105, 109 Abs 2, 3, 5 und 6 SchFG | `eichschein_tragfaehigkeit`, `schfg_bescheinigung_grenzen` |
 | [`SchFG/Verkehr.lean`](AustrianLawLean/SchFG/Verkehr.lean) | §§ 5 Abs 2b, 2d, 8, 6 Abs 1, 7, 125 Abs 2 Z 1, 2 SchFG | `beeintraechtigt_ohne_aussetzungsanlass`, `anlass_nur_bei_beeintraechtigung` |
 | [`SchFG/Zulassung.lean`](AustrianLawLean/SchFG/Zulassung.lean) | §§ 101 Abs 1 Z 3 bis 10, Abs 7, 102 Abs 6, 106 SchFG | `finanzamt_grenzen`, `widerruf_gruende` |
 | [`SchOG/Berufsschule.lean`](AustrianLawLean/SchOG/Berufsschule.lean) | §§ 48, 49 SchOG (Unterrichtsformen, Lehrgangsdauer, Stundenausmaß) | `unterrichtsform_beispiele`, `stunden_grenze`, `mehr_ist_zulaessig` |
