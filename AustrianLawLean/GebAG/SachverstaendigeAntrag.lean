@@ -38,6 +38,12 @@ Zitate:
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
+## Geltungsbeginn
+
+Gelesen: §§ 69 und 69a, Art XIV BGBl. I Nr. 30/2009, Art 17 § 19 BGBl. I Nr. 111/2007, Art 16 Abs 7 BGBl. I Nr. 52/2009. § 38 Abs 1 (14 Tage) ab
+dem 1. 1. 2008, vier Wochen für Tätigkeiten ab dem 1. 7. 2022; § 39 Abs 1a für Anträge ab dem 1. 4. 2009; §§ 40 und 52 (300 Euro) ab dem 1. 9. 2013,
+§ 40 (200 Euro) ab dem 1. 4. 2009; § 41 für Entscheidungen ab dem 1. 7. 2009; davor `none`.
+
 ## Rechtsprechung
 
 Abgefragt am 29. 12. 2026 (`ris.py judikatur "GebAG §38"`: beim VwGH 32 Treffer, beim OGH und den Gerichten zweiter Instanz 11 Treffer, je die
@@ -87,8 +93,8 @@ open AustrianLawLean.Grundlagen.Fristende (Regel Fristkalender)
 /-! ## Geltungsbeginn -/
 
 /-- § 38 Abs 1 in dieser Gestalt (14 Tage) seit 1. 1. 2008, vier Wochen für Tätigkeiten ab dem 1. 7. 2022 (§ 69a Abs 4). -/
-def antragAb : Tag := tagNr 2008 1 1
-def vierWochenAb : Tag := tagNr 2022 7 1
+def inkraftAntrag : Tag := tagNr 2008 1 1
+def inkraftVierWochen : Tag := tagNr 2022 7 1
 
 /-! ## § 38 Abs 1: die Frist für den Gebührenantrag -/
 
@@ -96,9 +102,9 @@ def vierWochenAb : Tag := tagNr 2022 7 1
     davor 14 Tage; Verschiebung des Endes wie in `GebAG.Frist`. Im Frühjahr 2020 bis zum verlängerten Ende `offen`. `none`: vor 2008 oder
     unmögliche Eingabe. -/
 def rechtzeitig (k : Fristkalender) (abschluss : Tag) (einbringung : Frist.Einbringung) : Option Wertung :=
-  if abschluss < antragAb then none
+  if abschluss < inkraftAntrag then none
   else
-    let vier := decide (vierWochenAb ≤ abschluss)
+    let vier := decide (inkraftVierWochen ≤ abschluss)
     let verlaengert := (Grundlagen.HemmungFruehjahr2020.ende Regel.avg33 k abschluss (Frist.rechnerischesEnde abschluss vier)).spaet
     match Frist.rechtzeitig k abschluss vier einbringung, Frist.massgeblicherTag einbringung with
     | some .nein, some t => if t ≤ verlaengert ∧ abschluss ≤ Grundlagen.HemmungFruehjahr2020.bis then some .offen else some .nein
@@ -118,13 +124,19 @@ example : rechtzeitig Frist.kal (tagNr 2007 12 31) (.ueberreicht (tagNr 2008 1 1
 
 /-! ## § 39 Abs 1a und 2 -/
 
-/-- **§ 39 Abs 1a Satz 2:** Eine schriftlich eingeräumte Äußerungsfrist unter sieben Tagen ist zu kurz. Ab sieben Tagen ist sie nicht schon deshalb
-    angemessen (im Regelfall 14): `offen` bis 13 Tage, ab 14 `ja`. -/
-def aeusserungsfristAusreichend (tage : Nat) : Wertung :=
-  if tage < 7 then .nein else if tage < 14 then .offen else .ja
+/-- § 39 Abs 1a seit dem 1. 4. 2009, § 41 in dieser Fassung für Entscheidungen ab dem 1. 7. 2009. -/
+def inkraftAeusserung : Tag := tagNr 2009 4 1
+def inkraftRechtsmittel : Tag := tagNr 2009 7 1
 
-example : aeusserungsfristAusreichend 6 = .nein ∧ aeusserungsfristAusreichend 7 = .offen ∧ aeusserungsfristAusreichend 13 = .offen ∧
-    aeusserungsfristAusreichend 14 = .ja := by decide
+/-- **§ 39 Abs 1a Satz 2:** Eine schriftlich eingeräumte Äußerungsfrist unter sieben Tagen ist zu kurz. Ab sieben Tagen ist sie nicht schon deshalb
+    angemessen (im Regelfall 14): `offen` bis 13 Tage, ab 14 `ja`. `none` vor dem 1. 4. 2009. -/
+def aeusserungsfristAusreichend (stichtag : Tag) (tage : Nat) : Option Wertung :=
+  if stichtag < inkraftAeusserung then none
+  else some (if tage < 7 then .nein else if tage < 14 then .offen else .ja)
+
+example : aeusserungsfristAusreichend (tagNr 2026 1 1) 6 = some .nein ∧ aeusserungsfristAusreichend (tagNr 2026 1 1) 7 = some .offen ∧
+    aeusserungsfristAusreichend (tagNr 2026 1 1) 13 = some .offen ∧ aeusserungsfristAusreichend (tagNr 2026 1 1) 14 = some .ja ∧
+    aeusserungsfristAusreichend (tagNr 2009 3 31) 14 = none := by decide
 
 /-- **§ 39 Abs 2:** kaufmännisch auf volle Euro (halbe nach oben), angewandt auf einen Gebührenbetrag in Cent. -/
 def aufEuro (cent : Nat) : Nat := (cent + 50) / 100 * 100
@@ -168,26 +180,31 @@ inductive Rechtsmittelwerber where
   | revisor (aberkennungCent : Nat)
   deriving DecidableEq, Repr
 
-/-- **§ 41 Abs 1 Satz 1:** Steht das Rechtsmittel zu? Der Revisor nur, wenn der Betrag, dessen Aberkennung beantragt wird, 50 Euro übersteigt. -/
-def rechtsmittelZusteht : Rechtsmittelwerber → Bool
-  | .partei => true
-  | .revisor b => decide (5000 < b)
+/-- **§ 41 Abs 1 Satz 1:** Steht das Rechtsmittel zu? Der Revisor nur, wenn der Betrag, dessen Aberkennung beantragt wird, 50 Euro übersteigt.
+    `beschluss`: Tag der Entscheidung; `none` vor dem 1. 7. 2009. -/
+def rechtsmittelZusteht (beschluss : Tag) (w : Rechtsmittelwerber) : Option Bool :=
+  if beschluss < inkraftRechtsmittel then none
+  else some (match w with
+    | .partei => true
+    | .revisor b => decide (5000 < b))
 
 /-- **§ 41 Abs 1 Satz 1:** Letzter Tag der 14 Tage ab der Zustellung an den Werber (Verschiebung nach § 126 Abs 2 ZPO; Unterbrechung im
     Frühjahr 2020 nach § 1 1. COVID-19-JuBG). `none` für Zustellungen vor dem 1. 7. 2009. -/
 def rechtsmittelEnde (k : Fristkalender) (zustellung : Tag) : Option Tag :=
-  if zustellung < tagNr 2009 7 1 then none
+  if zustellung < inkraftRechtsmittel then none
   else some (Grundlagen.GerichtsfristFruehjahr2020.letzterTag
     (fun a => AustrianLawLean.ZPO.Bevollmaechtigte34.tagesfristEnde k a 14) zustellung)
 
 /-- **§ 41 Abs 1 Satz 2:** Ist die Rechtsmittelschrift den Personen des § 40 Abs 1 zuzustellen (dann Beantwortung binnen 14 Tagen)? -/
-def schriftZustellen (beantragterBetragCent : Nat) : Bool := decide (30000 < beantragterBetragCent)
+def schriftZustellen (beschluss : Tag) (beantragterBetragCent : Nat) : Option Bool :=
+  if beschluss < inkraftRechtsmittel then none else some (decide (30000 < beantragterBetragCent))
 
 /-- **Zwei Schwellen:** Ein Beschluss über 301 Euro geht an den Revisor, er kann die Aberkennung von 50 Euro aber nicht bekämpfen. -/
 theorem revisor_beide_schwellen :
-    revisorPartei (tagNr 2026 1 1) false false 30100 = some true ∧ rechtsmittelZusteht (.revisor 5000) = false ∧
-    rechtsmittelZusteht (.revisor 5001) = true ∧ rechtsmittelZusteht .partei = true ∧ schriftZustellen 30000 = false ∧
-    schriftZustellen 30001 = true := by decide
+    revisorPartei (tagNr 2026 1 1) false false 30100 = some true ∧ rechtsmittelZusteht (tagNr 2026 1 1) (.revisor 5000) = some false ∧
+    rechtsmittelZusteht (tagNr 2026 1 1) (.revisor 5001) = some true ∧ rechtsmittelZusteht (tagNr 2026 1 1) .partei = some true ∧
+    schriftZustellen (tagNr 2026 1 1) 30000 = some false ∧ schriftZustellen (tagNr 2026 1 1) 30001 = some true ∧
+    rechtsmittelZusteht (tagNr 2009 6 30) .partei = none ∧ schriftZustellen (tagNr 2009 6 30) 90000 = none := by decide
 
 /-- 14 Tage ab Zustellung am Montag, 7. 12. 2026, enden am 21. 12.; fällt der 14. Tag auf den Stefanitag (Samstag, 26. 12.), rückt das Ende auf
     Montag, den 28. 12.; vor dem 1. 7. 2009 rechnet das Modell nicht. -/
