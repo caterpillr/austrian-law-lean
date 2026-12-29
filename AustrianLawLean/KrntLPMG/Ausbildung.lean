@@ -42,6 +42,8 @@ keine spätere Fassung; das ist die Annahme des Moduls für Abs 9 und 9a.
   Prüftag als Eingabe. Der Zeitraum gilt nach dem Wortlaut für lit a und lit b gleichermaßen.
 * **„Mehr als einmal“ (Abs 4 lit b):** zwei oder mehr Bestrafungen innerhalb der fünf Jahre.
 * **Verhältnismäßigkeit (Abs 4 lit b):** ist eine Wertung, keine Tatsache. Sie wird als Eingabe übergeben und nicht entschieden.
+* **Verlässlichkeit als Voraussetzung (Abs 2 lit b):** Verlängerung und Neuausstellung setzen sie voraus; das Modell nimmt sie als
+  Wertung entgegen und verknüpft sie mit „und“.
 * **Abs 9 und 9a nennen die Voraussetzung einer Verlängerung („wenn“), nicht ausdrücklich ihre einzige Voraussetzung.** Ein
   Ergebnis „nein“ auf einem der beiden Wege sagt nur, dass dieser Weg nicht offensteht; das Modell sagt deshalb nicht „nein“, wo der Text
   keine Folge nennt (Abs 9: `offen`).
@@ -141,37 +143,51 @@ example : innerhalbFuenfJahre ⟨2021, 12, 29⟩ ⟨2026, 12, 29⟩ = true := by
 example : innerhalbFuenfJahre ⟨2021, 12, 28⟩ ⟨2026, 12, 29⟩ = false := by decide
 
 /-- Verlängerung nach § 6 Abs 9 (Kurs mit mindestens fünf Stunden, nicht mehr als vier Jahre vor Ablauf absolviert).
-    `ja`: die Bescheinigung verlängert sich. `offen` sonst (der Text nennt für diesen Weg keine Folge der Nichterfüllung). -/
-def verlaengerungAbs9 (ablauf teilnahme : Datum) (stunden : Nat) : Wertung :=
-  if 5 ≤ stunden && Datum.le teilnahme ablauf && Datum.le ablauf (teilnahme.plusJahre 4) then .ja else .offen
+    `ja`: die Bescheinigung verlängert sich, wenn die Person verlässlich ist (Abs 2 lit b, Eingabe). Ohne den Kurs: `offen`
+    (der Text nennt für diesen Weg keine Folge der Nichterfüllung). -/
+def verlaengerungAbs9 (ablauf teilnahme : Datum) (stunden : Nat) (verlaesslich : Wertung) : Wertung :=
+  if 5 ≤ stunden && Datum.le teilnahme ablauf && Datum.le ablauf (teilnahme.plusJahre 4) then Wertung.und .ja verlaesslich
+  else .offen
 
-/-- Beispiel: Kurs drei Jahre vor Ablauf, sechs Stunden: die Bescheinigung verlängert sich. -/
-example : verlaengerungAbs9 ⟨2030, 6, 1⟩ ⟨2027, 6, 1⟩ 6 = .ja := by decide
+/-- Beispiel: Kurs drei Jahre vor Ablauf, sechs Stunden, verlässlich: die Bescheinigung verlängert sich. -/
+example : verlaengerungAbs9 ⟨2030, 6, 1⟩ ⟨2027, 6, 1⟩ 6 .ja = .ja := by decide
 
 /-- Beispiel: Kurs nach dem Ablauf: offen (der Text sagt „vor Ablauf“). -/
-example : verlaengerungAbs9 ⟨2030, 6, 1⟩ ⟨2030, 7, 1⟩ 6 = .offen := by decide
+example : verlaengerungAbs9 ⟨2030, 6, 1⟩ ⟨2030, 7, 1⟩ 6 .ja = .offen := by decide
 
 /-- Beispiel: vier Stunden genügen nicht. -/
-example : verlaengerungAbs9 ⟨2030, 6, 1⟩ ⟨2027, 6, 1⟩ 4 = .offen := by decide
+example : verlaengerungAbs9 ⟨2030, 6, 1⟩ ⟨2027, 6, 1⟩ 4 .ja = .offen := by decide
 
-/-- Neuausstellung nach Ablauf (§ 6 Abs 9a): Kurs mit mindestens fünf Stunden, nicht mehr als zwei Jahre vor dem Antrag.
-    `ja` bei Erfüllung. `nein` heißt nur: dieser Weg ist nicht offen. Ein Kurs nach dem Antrag ist unmöglich: `offen`. -/
-def neuausstellung (antrag teilnahme : Datum) (stunden : Nat) : Wertung :=
-  if !(Datum.le teilnahme antrag) then .offen
-  else if 5 ≤ stunden && Datum.le antrag (teilnahme.plusJahre 2) then .ja
+/-- Beispiel: eine Person, die nicht verlässlich ist, verlängert nicht. -/
+example : verlaengerungAbs9 ⟨2030, 6, 1⟩ ⟨2027, 6, 1⟩ 6 .nein = .nein := by decide
+
+/-- Neuausstellung nach Ablauf (§ 6 Abs 9a): Antrag nach dem Ablauf, Kurs mit mindestens fünf Stunden, nicht mehr als zwei Jahre
+    vor dem Antrag, und Verlässlichkeit (Abs 2 lit b, Eingabe). Ein Antrag vor dem Ablauf oder ein Kurs nach dem Antrag: `offen`.
+    `nein` heißt nur: dieser Weg ist nicht offen. -/
+def neuausstellung (ablauf antrag teilnahme : Datum) (stunden : Nat) (verlaesslich : Wertung) : Wertung :=
+  if !(Datum.lt ablauf antrag) then .offen
+  else if !(Datum.le teilnahme antrag) then .offen
+  else if 5 ≤ stunden && Datum.le antrag (teilnahme.plusJahre 2) then Wertung.und .ja verlaesslich
   else .nein
 
 /-- Neuausstellung am Tag `stichtag`: vor dem Geltungsbeginn nichts (`none`). -/
-def neuausstellungAm (stichtag antrag teilnahme : Datum) (stunden : Nat) : Option Wertung :=
-  if Datum.le geltungsbeginn stichtag then some (neuausstellung antrag teilnahme stunden) else none
+def neuausstellungAm (stichtag ablauf antrag teilnahme : Datum) (stunden : Nat) (verlaesslich : Wertung) : Option Wertung :=
+  if Datum.le geltungsbeginn stichtag then some (neuausstellung ablauf antrag teilnahme stunden verlaesslich) else none
 
-/-- Beispiel: Schaltjahr. Kurs am 29. 2. 2024, Antrag am 28. 2. 2026 (Klemmregel): ja; am 1. 3. 2026: nein. -/
-example : neuausstellung ⟨2026, 2, 28⟩ ⟨2024, 2, 29⟩ 5 = .ja ∧ neuausstellung ⟨2026, 3, 1⟩ ⟨2024, 2, 29⟩ 5 = .nein := by
+/-- Beispiel: Schaltjahr. Ablauf 1. 1. 2026, Kurs am 29. 2. 2024, Antrag am 28. 2. 2026 (Klemmregel): ja; am 1. 3. 2026: nein. -/
+example : neuausstellung ⟨2026, 1, 1⟩ ⟨2026, 2, 28⟩ ⟨2024, 2, 29⟩ 5 .ja = .ja ∧
+    neuausstellung ⟨2026, 1, 1⟩ ⟨2026, 3, 1⟩ ⟨2024, 2, 29⟩ 5 .ja = .nein := by
   decide
 
+/-- Beispiel: Antrag noch vor dem Ablauf: dieser Weg ist nicht offen, es bleibt offen. -/
+example : neuausstellung ⟨2026, 6, 1⟩ ⟨2026, 3, 1⟩ ⟨2025, 6, 1⟩ 5 .ja = .offen := by decide
+
+/-- Beispiel: nicht verlässlich: die Neuausstellung scheitert. -/
+example : neuausstellung ⟨2026, 1, 1⟩ ⟨2026, 2, 28⟩ ⟨2024, 2, 29⟩ 5 .nein = .nein := by decide
+
 /-- Vor dem Geltungsbeginn wird keine Aussage gemacht. -/
-theorem neuausstellung_vor_geltungsbeginn (antrag teilnahme : Datum) (stunden : Nat) :
-    neuausstellungAm ⟨2019, 10, 17⟩ antrag teilnahme stunden = none := by
+theorem neuausstellung_vor_geltungsbeginn (ablauf antrag teilnahme : Datum) (stunden : Nat) (v : Wertung) :
+    neuausstellungAm ⟨2019, 10, 17⟩ ablauf antrag teilnahme stunden v = none := by
   unfold neuausstellungAm geltungsbeginn
   rfl
 
