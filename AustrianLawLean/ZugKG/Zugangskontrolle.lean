@@ -74,7 +74,7 @@ Abfrage im RIS nach dem Titel (Vwgh, Lvwg, Vfgh): keine Rechtssätze. Keine Rech
 
 -/
 
--- Modultabelle: §§ 4, 10 und 13 ZugKG | `verboten`, `strafbarNachSec10`, `verwaltungsuebertretung`
+-- Modultabelle: §§ 4, 10 und 13 ZugKG | `verboten`, `strafbar`, `verwaltungsuebertretung`
 
 namespace AustrianLawLean.ZugKG
 

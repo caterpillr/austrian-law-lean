@@ -1,0 +1,2 @@
+## Neu, noch nicht eingeordnet
+- **Eine Übertragung für 69 von 100 Personen reicht für § 3 Abs 1 nicht, 70 von 100 reichen.** Das Modell rechnet die 70-vH-Schwelle für Ereignisse ab 1. 1. 2024; die 90 Sekunden sind eine Obergrenze, die notwendige Dauer bleibt Wertung. Für das Zugangskontrollgesetz gilt: Ein rein privater Erwerb ist straffrei, ein gewerblicher Verkauf ohne Verlangen des Diensteanbieters bleibt `offen`.
