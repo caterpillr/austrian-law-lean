@@ -287,4 +287,15 @@ example : uebergangGenehmigt ⟨2026, 3, 2⟩ none false ⟨2026, 5, 5⟩ .nein 
     indikationenAnerkannt ⟨2026, 3, 2⟩ none false ⟨2026, 9, 3⟩ .offen = some .offen ∧
     kuranstaltsordnungGenehmigt ⟨2026, 3, 2⟩ none false ⟨2026, 5, 5⟩ .nein = some .offen := by decide +kernel
 
+/-- Geltungsbeginn: am Tag davor keine Antwort, ab dem ersten Tag eine; dazu letzter Tag und Tag danach der einzelnen Fristen. -/
+theorem geltung_und_fristen_tir :
+    nachweisAktuell ⟨2013, 6, 1⟩ ⟨2013, 12, 31⟩ = none ∧ nachweisAktuell ⟨2013, 6, 1⟩ ⟨2014, 1, 1⟩ = some true ∧
+    strafrahmen ⟨2024, 1, 1⟩ = some 500000 ∧
+    indikationenAnerkannt ⟨2019, 12, 31⟩ none true ⟨2021, 1, 4⟩ .ja = none ∧ indikationenAnerkannt ⟨2020, 1, 1⟩ none true ⟨2021, 1, 4⟩ .ja = some .ja ∧
+    uebergangGenehmigt ⟨2023, 12, 31⟩ none true ⟨2024, 6, 3⟩ .ja = none ∧ uebergangGenehmigt ⟨2024, 1, 1⟩ none true ⟨2024, 6, 3⟩ .ja = some .ja ∧
+    kuranstaltsordnungGenehmigt ⟨2024, 1, 1⟩ none true ⟨2024, 6, 3⟩ .ja = some .ja ∧
+    kuranstaltsordnungGenehmigt ⟨2027, 1, 12⟩ none false ⟨2027, 3, 12⟩ .ja = some .nein ∧
+    kuranstaltsordnungGenehmigt ⟨2027, 1, 12⟩ none false ⟨2027, 3, 13⟩ .ja = some .ja ∧
+    klimabeschreibungAktuell ⟨2004, 1, 1⟩ ⟨2004, 4, 13⟩ = none ∧ klimabeschreibungAktuell ⟨2004, 1, 1⟩ ⟨2004, 4, 14⟩ = some true := by decide +kernel
+
 end AustrianLawLean.TirHKG.Heilvorkommen

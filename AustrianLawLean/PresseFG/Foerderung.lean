@@ -458,4 +458,12 @@ theorem ansuchen_und_rate_grenzen :
 /-- Beispiel: Gesamtbetrag 1 000 Cent ergibt zwei Teilbeträge von je 500. -/
 example : teilbetrag 1000 = 500 ∧ 2 * teilbetrag 1000 = 1000 := by decide
 
+/-- Grenzen § 2 Abs 1 Z 4 und 5 je Art: Tageszeitung sechs Journalisten; Wochenzeitung 5 000 Exemplare und zwei Journalisten. -/
+theorem journalisten_grenzen_pressefg :
+    tatsachenOk { beispielTag with journalisten := 6 } = true ∧
+    tatsachenOk { beispielTag with art := Art.woche, auflage := 4999, journalisten := 2 } = false ∧
+    tatsachenOk { beispielTag with art := Art.woche, auflage := 5000, journalisten := 1 } = false ∧
+    tatsachenOk { beispielTag with art := Art.woche, auflage := 5000, journalisten := 2 } = true ∧
+    voraussetzungen { beispielTag with auflage := 10000, bundeslandAuflage := 10000 } ≠ Ergebnis.offen := by decide
+
 end AustrianLawLean.PresseFG.Foerderung

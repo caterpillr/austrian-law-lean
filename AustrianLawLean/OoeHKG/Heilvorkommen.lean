@@ -257,4 +257,13 @@ example : stellvertreterRechtzeitig ⟨2026, 1, 5⟩ ⟨2026, 3, 2⟩ = some .ja
 example : indikationsStand ⟨2026, 3, 31⟩ none ⟨2026, 7, 1⟩ .nein = some .fraglich ∧
     kuranstaltsordnungStand ⟨2026, 3, 31⟩ none ⟨2026, 7, 1⟩ .offen = some .fraglich := by decide +kernel
 
+/-- Geltungsbeginn: am Tag davor keine Antwort, ab dem ersten Tag eine; dazu letzter Tag und Tag danach der einzelnen Fristen. -/
+theorem geltung_und_fristen_ooe :
+    nachweisAktuell ⟨2003, 6, 1⟩ ⟨2003, 8, 29⟩ = none ∧ nachweisAktuell ⟨2003, 6, 1⟩ ⟨2003, 8, 30⟩ = some true ∧
+    strafrahmen ⟨2020, 4, 25⟩ = some 220000 ∧
+    indikationsStand ⟨2003, 8, 30⟩ none ⟨2004, 1, 1⟩ .ja = some .fiktion ∧
+    kuranstaltsordnungStand ⟨2003, 8, 29⟩ none ⟨2004, 1, 1⟩ .ja = none ∧ kuranstaltsordnungStand ⟨2003, 8, 30⟩ none ⟨2004, 1, 1⟩ .ja = some .fiktion ∧
+    kuranstaltsordnungStand ⟨2026, 3, 31⟩ none ⟨2026, 6, 30⟩ .ja = some .nochOffen ∧
+    stellvertreterRechtzeitig ⟨2012, 6, 30⟩ ⟨2012, 7, 2⟩ = none ∧ stellvertreterRechtzeitig ⟨2012, 7, 1⟩ ⟨2012, 7, 2⟩ = some .ja := by decide +kernel
+
 end AustrianLawLean.OoeHKG.Heilvorkommen

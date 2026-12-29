@@ -29,7 +29,7 @@ theorem frage_spende_150_euro :
     AustrianLawLean.PubFG.Foerderung.darfAnnehmen ⟨2026, 3, 3⟩ true ⟨15000, true, false⟩ = some true ∧
     AustrianLawLean.PubFG.Foerderung.darfAnnehmen ⟨2026, 3, 3⟩ true ⟨15001, true, false⟩ = some false := by decide
 
-/-- **Frage:** Österreich: Kann der Bund eine 2019 gewährte, satzungswidrig verwendete Parteienförderung am 2. Jänner 2025 noch
+/-- **Frage:** Österreich: Kann der Bund eine 2019 gewährte, satzungswidrig verwendete Förderung einer Parteiakademie am 2. Jänner 2025 noch
 zurückverlangen? **Antwort:** Das ist offen. Die fünf Jahre enden grundsätzlich mit dem 31. Dezember 2024, sie können sich
 aber wegen des Frühjahrs 2020 um bis zu 40 Tage verlängert haben. Ab dem 11. Februar 2025 ist eine Rückforderung nur dann
 ausgeschlossen, wenn keine Handlung der Behörde die Frist verlängert, unterbrochen oder gehemmt hat (§ 4 Abs 3 PubFG). -/
@@ -60,8 +60,8 @@ ergeben (§ 7 Abs 3 PresseFG). Das ist nur ein Zwischenwert und nicht die ausgez
 theorem frage_presse_wochen_offen :
     AustrianLawLean.PresseFG.Foerderung.wertWoche AustrianLawLean.PresseFG.Foerderung.Lesart.gesamtfaktor 2000 ≠ AustrianLawLean.PresseFG.Foerderung.wertWoche AustrianLawLean.PresseFG.Foerderung.Lesart.jePaket 2000 := by decide
 
-/-- **Frage:** Österreich: Ist ein Ansuchen um Presseförderung für 2026, das am 1. April 2026 einlangt, noch rechtzeitig? **Antwort:**
-Nein, das Ansuchen muss in den ersten drei Monaten des Jahres einlangen (§ 3 Abs 1 PresseFG). Der letzte Tag war Dienstag,
+/-- **Frage:** Österreich: Ist ein Ansuchen um Presseförderung für 2026, das am 1. April 2026 eingebracht wird, noch rechtzeitig? **Antwort:**
+Nein, das Ansuchen ist in den ersten drei Monaten des Jahres einzubringen (§ 3 Abs 1 PresseFG). Der letzte Tag war Dienstag,
 der 31. März 2026. -/
 theorem frage_presse_april :
     AustrianLawLean.PresseFG.Foerderung.ansuchenFristgerecht 2026 ⟨2026, 4, 1⟩ = .nein := by decide +kernel

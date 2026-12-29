@@ -279,4 +279,16 @@ theorem altbestand_lesarten_noe : zuruecknahmeAltbestand true false false ≠ zu
 example : indikationsStand ⟨2026, 3, 2⟩ none ⟨2026, 9, 3⟩ .nein = some .fraglich ∧
     indikationsStand ⟨2026, 3, 2⟩ none ⟨2026, 9, 2⟩ .nein = some .nochOffen := by decide +kernel
 
+/-- Geltungsbeginn: am Tag davor keine Antwort, ab dem ersten Tag eine; dazu letzter Tag und Tag danach der einzelnen Fristen. -/
+theorem geltung_und_fristen_noe :
+    nachweisEinJahr ⟨2019, 6, 1⟩ ⟨2019, 12, 31⟩ = none ∧ nachweisEinJahr ⟨2019, 6, 1⟩ ⟨2020, 1, 1⟩ = some true ∧
+    nachweisEinJahr ⟨2026, 3, 1⟩ ⟨2027, 3, 1⟩ = some true ∧ nachweisEinJahr ⟨2026, 3, 1⟩ ⟨2027, 3, 2⟩ = some false ∧
+    nachweisDreiMonate ⟨2026, 3, 1⟩ ⟨2026, 6, 1⟩ = some true ∧ nachweisDreiMonate ⟨2026, 3, 1⟩ ⟨2026, 6, 2⟩ = some false ∧
+    indikationsgutachtenAktuell ⟨2026, 3, 1⟩ ⟨2026, 9, 1⟩ = some true ∧ indikationsgutachtenAktuell ⟨2026, 3, 1⟩ ⟨2026, 9, 2⟩ = some false ∧
+    strafrahmen ⟨2014, 12, 31⟩ = none ∧ strafrahmen ⟨2015, 1, 1⟩ = some 220000 ∧
+    stellvertreterRechtzeitig ⟨2020, 11, 17⟩ ⟨2020, 12, 1⟩ = none ∧ stellvertreterRechtzeitig ⟨2020, 11, 18⟩ ⟨2020, 12, 1⟩ = some .ja ∧
+    beanstandungRechtzeitig ⟨2027, 1, 12⟩ ⟨2027, 3, 12⟩ = some .ja ∧ beanstandungRechtzeitig ⟨2027, 1, 12⟩ ⟨2027, 3, 15⟩ = some .nein ∧
+    indikationenAnzeigeRechtzeitig ⟨2027, 1, 12⟩ ⟨2027, 7, 12⟩ = some .ja ∧
+    indikationsStand ⟨2019, 12, 31⟩ none ⟨2021, 1, 1⟩ .ja = none := by decide +kernel
+
 end AustrianLawLean.NoeHKG.Heilvorkommen

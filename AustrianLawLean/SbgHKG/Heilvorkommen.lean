@@ -238,4 +238,15 @@ example : strafrahmen ⟨2007, 6, 1⟩ = some 730000 := by decide
 example : fiktionStand ⟨2026, 3, 31⟩ none ⟨2026, 7, 1⟩ .nein = some .fraglich ∧
     indikationsStand ⟨2026, 3, 2⟩ none ⟨2026, 9, 3⟩ .offen = some .fraglich := by decide +kernel
 
+/-- Geltungsbeginn: am Tag davor keine Antwort, ab dem ersten Tag eine; dazu letzter Tag und Tag danach der einzelnen Fristen. -/
+theorem geltung_und_fristen_sbg :
+    nachweisAktuell ⟨2009, 6, 1⟩ ⟨2009, 12, 27⟩ = none ∧ nachweisAktuell ⟨2009, 6, 1⟩ ⟨2009, 12, 28⟩ = some true ∧
+    strafrahmen ⟨2007, 6, 1⟩ = some 730000 ∧
+    indikationsgutachtenAktuell ⟨2003, 1, 1⟩ ⟨2003, 4, 30⟩ = none ∧ indikationsgutachtenAktuell ⟨2003, 1, 1⟩ ⟨2003, 5, 1⟩ = some true ∧
+    indikationsgutachtenAktuell ⟨2026, 3, 1⟩ ⟨2027, 3, 1⟩ = some true ∧ indikationsgutachtenAktuell ⟨2026, 3, 1⟩ ⟨2027, 3, 2⟩ = some false ∧
+    indikationsStand ⟨2003, 4, 30⟩ none ⟨2004, 1, 1⟩ .ja = none ∧ indikationsStand ⟨2003, 5, 1⟩ none ⟨2004, 1, 1⟩ .ja = some .fiktion ∧
+    indikationenAnzeigeRechtzeitig ⟨2027, 1, 12⟩ ⟨2027, 7, 12⟩ = some .ja ∧
+    wiederaufnahmeAnzeigeRechtzeitig ⟨2027, 1, 12⟩ ⟨2027, 2, 2⟩ = some .ja ∧
+    wiederaufnahmeAnzeigeRechtzeitig ⟨2027, 1, 12⟩ ⟨2027, 2, 3⟩ = some .nein := by decide +kernel
+
 end AustrianLawLean.SbgHKG.Heilvorkommen

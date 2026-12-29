@@ -3139,9 +3139,10 @@ theorem kuranstalt_stellvertreter_fristen :
     KHKG.Heilvorkommen.stellvertreterRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 3, 2⟩ = some .nein ∧
     OoeHKG.Heilvorkommen.stellvertreterRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 3, 1⟩ = some .ja ∧
     OoeHKG.Heilvorkommen.stellvertreterRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 3, 2⟩ = some .nein ∧
-    NoeHKG.Heilvorkommen.stellvertreterRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 4, 6⟩ = some .nein ∧
-    NoeHKG.Heilvorkommen.stellvertreterRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 3, 2⟩ = some .ja ∧
-    SbgHKG.Heilvorkommen.stellvertreterRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 3, 2⟩ = some .ja := by decide +kernel
+    NoeHKG.Heilvorkommen.stellvertreterRechtzeitig ⟨2027, 1, 12⟩ ⟨2027, 4, 13⟩ = some .nein ∧
+    NoeHKG.Heilvorkommen.stellvertreterRechtzeitig ⟨2027, 1, 12⟩ ⟨2027, 4, 12⟩ = some .ja ∧
+    SbgHKG.Heilvorkommen.stellvertreterRechtzeitig ⟨2027, 1, 12⟩ ⟨2027, 4, 13⟩ = some .nein ∧
+    SbgHKG.Heilvorkommen.stellvertreterRechtzeitig ⟨2027, 1, 12⟩ ⟨2027, 4, 12⟩ = some .ja := by decide +kernel
 
 /-- Kärnten: alte Kuranstaltsbewilligungen sind bis 1. Jänner 2030 anzupassen. -/
 theorem kuranstalt_altbewilligung_2030 :

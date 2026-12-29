@@ -561,4 +561,11 @@ def anteiligGekuerzt (betrag mittel gesamt : Nat) : Nat :=
 /-- Beispiel: Gesamtbetrag 2 000 bei Mitteln von 1 000: jeder Betrag halbiert sich; ohne Überschreitung bleibt alles. -/
 example : anteiligGekuerzt 1000 1000 2000 = 500 ∧ anteiligGekuerzt 1000 2000 2000 = 1000 := by decide
 
+/-- Jahre, deren Frist durch das Frühjahr 2020 lief (2015 bis 2019), und die Jahre daneben: 2014 und 2020 ohne Verlängerung. -/
+theorem rueckforderung_jahre_pubfg :
+    rueckforderungNochMoeglich 2015 ⟨2020, 12, 31⟩ .ja = some ja ∧ rueckforderungNochMoeglich 2015 ⟨2021, 2, 9⟩ .ja = some offen ∧
+    rueckforderungNochMoeglich 2015 ⟨2021, 2, 10⟩ .ja = some nein ∧
+    rueckforderungNochMoeglich 2014 ⟨2019, 12, 31⟩ .ja = some ja ∧
+    rueckforderungNochMoeglich 2020 ⟨2025, 12, 31⟩ .ja = some ja ∧ rueckforderungNochMoeglich 2020 ⟨2026, 1, 2⟩ .ja = some nein := by decide +kernel
+
 end AustrianLawLean.PubFG.Foerderung

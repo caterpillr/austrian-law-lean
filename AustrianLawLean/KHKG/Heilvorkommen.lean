@@ -330,4 +330,15 @@ example : indikationsStand ⟨2026, 1, 10⟩ none ⟨2026, 9, 1⟩ .ja = some .f
     indikationsStand ⟨2026, 1, 10⟩ none ⟨2026, 9, 1⟩ .nein = some .fraglich ∧
     kuranstaltsordnungStand ⟨2026, 1, 10⟩ none ⟨2026, 9, 1⟩ .offen = some .fraglich := by decide +kernel
 
+/-- Geltungsbeginn: am Tag davor keine Antwort, ab dem ersten Tag eine; dazu letzter Tag und Tag danach der einzelnen Fristen. -/
+theorem geltung_und_fristen_ktn :
+    nachweisAktuell ⟨2021, 1, 1⟩ ⟨2021, 3, 31⟩ = none ∧ nachweisAktuell ⟨2021, 1, 1⟩ ⟨2021, 4, 1⟩ = some true ∧
+    strafrahmen ⟨2021, 3, 31⟩ = none ∧ strafrahmen ⟨2021, 4, 1⟩ = some 500000 ∧
+    indikationsStand ⟨2013, 12, 31⟩ none ⟨2015, 1, 1⟩ .ja = none ∧ indikationsStand ⟨2014, 1, 1⟩ none ⟨2015, 1, 1⟩ .ja = some .fiktion ∧
+    kuranstaltsordnungStand ⟨2021, 3, 31⟩ none ⟨2021, 7, 1⟩ .ja = none ∧ kuranstaltsordnungStand ⟨2021, 4, 1⟩ none ⟨2021, 7, 1⟩ .ja = some .fiktion ∧
+    gemeindeMeldungRechtzeitig ⟨2027, 1, 12⟩ ⟨2027, 7, 12⟩ = some .ja ∧ gemeindeMeldungRechtzeitig ⟨2027, 1, 12⟩ ⟨2027, 7, 13⟩ = some .nein ∧
+    ausnuetzungRechtzeitig ⟨2027, 1, 12⟩ ⟨2029, 1, 12⟩ = some .ja ∧ ausnuetzungRechtzeitig ⟨2027, 1, 12⟩ ⟨2029, 1, 13⟩ = some .nein ∧
+    entschaedigungBegehrenRechtzeitig ⟨2027, 1, 12⟩ ⟨2028, 1, 12⟩ = some .ja ∧
+    entschaedigungBegehrenRechtzeitig ⟨2027, 1, 12⟩ ⟨2028, 1, 13⟩ = some .nein := by decide +kernel
+
 end AustrianLawLean.KHKG.Heilvorkommen
