@@ -40,6 +40,13 @@ Gesamttext in der Anlage) betrifft das Jahr 2023.
   Kärnten‘), weil beide dasselbe Merkmal nennen. Den Hauptwohnsitz ersetzt er nicht (`abs6_ersetzt_keinen_hauptwohnsitz`).
 * Abs 6 spricht von ‚Änderungen‘: Außer Acht bleibt der Wechsel nur, wer vorher in Kärnten war.
 * Abs 7 nennt die Gewaltbedrohung in beiden Zweigen, auch für §§ 12 bis 17 (Wortlaut).
+* ‚Gewaltbedrohung (§ 18)‘: § 18 Abs 1 spricht von Gewalt durch Angehörige oder Lebensgefährten. Die Eingabe `gewalt` meint eine solche
+  Bedrohung; ob der Verweis Gewalt anderer Personen ausschließt, ist offen und nicht entschieden.
+* Abs 5 Z 7 gilt nach dem Wortlaut auch für eine Einrichtung nach Abs 6, wenn sie Lebensunterhalt und Wohnbedarf vollständig deckt:
+  Abs 6 betrifft nur den Aufenthalt (`z7_auch_in_gesundheitseinrichtung`). Die Gegenlesart, Abs 6 setze den Anspruch dort voraus,
+  führt das Modell nicht.
+* Ob die von Z 6 ausgenommene Leistung nach § 9 K-PBG eine ‚in Z 4 oder 6 genannte Leistung‘ im Sinn der Z 7 ist, sagt der Text nicht:
+  In einer voll deckenden Einrichtung mit nur dieser Leistung ist der Ausschluss `offen`.
 * §§ 18 bis 20 an Personen, die schon Abs 1 bis 5 erfüllen, bleiben möglich; Abs 7 erweitert den Kreis nur.
 
 ## Rechtsprechung
@@ -53,7 +60,8 @@ KLVwG-118/2/2024, KLVwG-1961/8/2022, KLVwG-1037/5/2021; laut Normenfeld zu § 6 
 * **Kurzzeit- und Übergangspflege schließen nicht aus (`kurzzeitpflege_schliesst_nicht_aus`):** Abs 5 Z 6 nimmt die Leistungen nach
   § 9 K-PBG aus; andere Leistungen nach diesem Gesetz oder nach dem Chancengleichheitsgesetz schließen aus.
 * **§§ 18 bis 20 auch für Asylwerber, subsidiär Schutzberechtigte und ohne Wohnsitz (`abs7_oeffnet_18_bis_20`):** im Einzelfall, bei
-  rechtmäßigem Aufenthalt und Härte oder Gewaltbedrohung. Für §§ 12 bis 17 bleibt es bei den Ausschlüssen (`abs7_nicht_12_bis_17`).
+  rechtmäßigem Aufenthalt und Härte oder Gewaltbedrohung. Für §§ 12 bis 17 bleiben Asylwerber und subsidiär Schutzberechtigte ausgeschlossen (`asyl_subsidiaer_12_bis_17_nie`), und ohne
+  Hauptwohnsitz bleibt es im Beispiel bei nein (`abs7_nicht_12_bis_17`).
 * **Die Gewaltbedrohung genügt neben der Härte (`gewalt_genuegt`):** `KtnSHG.Anspruch.anspruch` kennt dafür keine eigene Eingabe.
 
 ## Nicht modelliert
@@ -100,7 +108,8 @@ structure Versorgung where
   kurzzeitig : Wertung
   /-- In einer sonstigen stationären Einrichtung, die Lebensunterhalt und Wohnbedarf vollständig deckt (Z 7). -/
   stationaerGedeckt : Bool
-  /-- Dort werden Leistungen nach diesem Gesetz oder in Z 4 oder 6 genannte Leistungen erbracht (Z 7). -/
+  /-- Dort werden Leistungen nach diesem Gesetz oder in Z 4 oder 6 genannte Leistungen erbracht (Z 7); die Leistung nach § 9 K-PBG
+      zählt hier nicht mit, sie steht in `pflegeParagraph9`. -/
   genannteLeistungenDort : Bool
 
 /-- Keine Versorgung und keine Einrichtung. -/
@@ -116,8 +125,8 @@ def ausschlussZ6 (v : Versorgung) : Wertung :=
 
 /-- § 6 Abs 5 Z 7: ausgeschlossen?
     @key 20000380/p6/abs5/z7 -/
-def ausschlussZ7 (v : Versorgung) : Bool :=
-  v.stationaerGedeckt && !v.genannteLeistungenDort
+def ausschlussZ7 (v : Versorgung) : Wertung :=
+  if v.stationaerGedeckt && !v.genannteLeistungenDort then (if v.pflegeParagraph9 then offen else ja) else nein
 
 /-- Wohnsitz und Aufenthalt nach § 6 Abs 1, 2 und 6. -/
 structure Aufenthalt where
@@ -153,11 +162,11 @@ def aufenthaltErfuellt (stichtag : Datum) (a : Aufenthalt) : Wertung :=
     if a.tatsaechlichKtn then ja
     else if a.gesundheitseinrichtung && a.vorherTatsaechlichKtn then a.medizinischUndInDauer else nein
   oder (und (ofBool a.hauptwohnsitzKtn) tatsaechlich)
-    (ofBool (Datum.lt stichtag ⟨2025, 1, 1⟩ && a.obdachlosBestaetigt))
+    (ofBool (Datum.lt stichtag ⟨2025, 1, 1⟩ && a.obdachlosBestaetigt && a.tatsaechlichKtn))
 
 /-- Abs 5 Z 6 und 7 in der Fassung des Stichtags. -/
 def versorgungsAusschluss (stichtag : Datum) (v : Versorgung) : Wertung :=
-  if Datum.lt stichtag ⟨2025, 1, 1⟩ then nein else oder (ausschlussZ6 v) (ofBool (ausschlussZ7 v))
+  if Datum.lt stichtag ⟨2025, 1, 1⟩ then nein else oder (ausschlussZ6 v) (ausschlussZ7 v)
 
 /-- Abs 1 bis 5 samt Abs 6: Status, Aufenthalt und Ausschlüsse. Die Felder `wohnsitzUndAufenthaltKtn`, `anderweitigVersorgt` und
     `stationaer` von `p` werden nicht gelesen; an ihre Stelle treten `a` und `v`. `haerte` ist die Ausnahme von Abs 3 und 4. Status,
@@ -204,11 +213,17 @@ theorem sozialpaedagogisch_nach_dauer :
     ausschlussZ6 { musterOhne with sozialpaedagogisch := true, kurzzeitig := nein } = ja ∧
     ausschlussZ6 { musterOhne with sozialpaedagogisch := true, kurzzeitig := offen } = offen := by decide
 
-/-- Abs 5 Z 7: nur die Einrichtung ohne die genannten Leistungen schließt aus. -/
+/-- Abs 5 Z 7: nur die Einrichtung ohne die genannten Leistungen schließt aus; mit bloß der Leistung nach § 9 K-PBG offen. -/
 theorem stationaer_nur_ohne_leistungen :
-    ausschlussZ7 { musterOhne with stationaerGedeckt := true } = true ∧
-    ausschlussZ7 { musterOhne with stationaerGedeckt := true, genannteLeistungenDort := true } = false ∧
-    ausschlussZ7 musterOhne = false := by decide
+    ausschlussZ7 { musterOhne with stationaerGedeckt := true } = ja ∧
+    ausschlussZ7 { musterOhne with stationaerGedeckt := true, genannteLeistungenDort := true } = nein ∧
+    ausschlussZ7 { musterOhne with stationaerGedeckt := true, pflegeParagraph9 := true } = offen ∧
+    ausschlussZ7 musterOhne = nein := by decide
+
+/-- Lesart nach dem Wortlaut: Auch während einer medizinischen Behandlung nach Abs 6 schließt Z 7 aus, wenn die Einrichtung alles deckt. -/
+theorem z7_auch_in_gesundheitseinrichtung :
+    persoenlich ⟨2026, 3, 1⟩ .paragraphen12bis17 Anspruch.musterStaatsbuerger musterBehandlungAuswaerts
+      { musterOhne with stationaerGedeckt := true } nein = some nein := by decide
 
 /-- Abs 5 Z 6 und 7 wirken ab 1. Jänner 2025. -/
 theorem versorgung_ab_2025 :
@@ -228,10 +243,9 @@ theorem abs6_behandlung :
     persoenlich ⟨2026, 3, 1⟩ .paragraphen12bis17 Anspruch.musterStaatsbuerger
         { musterBehandlungAuswaerts with vorherTatsaechlichKtn := false } musterOhne nein = some nein := by decide
 
-/-- Abs 6 ersetzt den Hauptwohnsitz nicht (ab 2025, ohne Abs 2): für alle Lagen ohne Hauptwohnsitz. -/
-theorem abs6_ersetzt_keinen_hauptwohnsitz (a : Aufenthalt) (h : a.hauptwohnsitzKtn = false) :
-    aufenthaltErfuellt ⟨2025, 1, 1⟩ a = nein := by
-  have hz : Datum.lt ⟨2025, 1, 1⟩ ⟨2025, 1, 1⟩ = false := by decide
+/-- Abs 6 ersetzt den Hauptwohnsitz nicht (ab 2025, ohne Abs 2): für jeden Tag ab 1. Jänner 2025 und alle Lagen ohne Hauptwohnsitz. -/
+theorem abs6_ersetzt_keinen_hauptwohnsitz (t : Datum) (hz : Datum.lt t ⟨2025, 1, 1⟩ = false) (a : Aufenthalt)
+    (h : a.hauptwohnsitzKtn = false) : aufenthaltErfuellt t a = nein := by
   cases ha : a.medizinischUndInDauer <;>
     simp [aufenthaltErfuellt, h, hz, ha, ofBool, und, oder]
 
@@ -265,6 +279,15 @@ theorem abs7_nicht_12_bis_17 :
     persoenlich ⟨2026, 3, 1⟩ .paragraphen12bis17 { Anspruch.musterStaatsbuerger with haerteAusnahme := ja }
         { musterKtn with hauptwohnsitzKtn := false } musterOhne ja = some nein := by decide
 
+/-- Für jeden Tag und jede Lage: Asylwerber und subsidiär Schutzberechtigte haben nach §§ 12 bis 17 nie ein `ja` oder `offen`. -/
+theorem asyl_subsidiaer_12_bis_17_nie (t : Datum) (p : Anspruch.Person) (hp : p.status = .asylwerber ∨ p.status = .subsidiaer)
+    (a : Aufenthalt) (v : Versorgung) (h : Wertung) : kern t p a v h = nein := by
+  unfold kern
+  rcases hp with hp | hp <;> simp only [Anspruch.anspruch, hp] <;>
+    cases aufenthaltErfuellt t a <;> cases versorgungsAusschluss t v <;> simp [und, nicht]
+
+example : kern ⟨2026, 3, 1⟩ { Anspruch.musterFremd 72 with status := .subsidiaer } musterKtn musterOhne ja = nein := by decide
+
 /-- Abs 7: Die Gewaltbedrohung genügt ohne Härte, in beiden Gruppen; ohne beides bleibt es vor fünf Jahren bei nein. -/
 theorem gewalt_genuegt :
     persoenlich ⟨2026, 3, 1⟩ .paragraphen12bis17 (Anspruch.musterFremd 12) musterKtn musterOhne ja = some ja ∧
@@ -273,11 +296,10 @@ theorem gewalt_genuegt :
     persoenlich ⟨2026, 3, 1⟩ .paragraphen18bis20 { Anspruch.musterFremd 12 with status := .asylwerber } musterKtn
         musterOhne ja = some ja := by decide
 
-/-- Wer die Voraussetzungen ohne Abs 7 erfüllt, verliert §§ 18 bis 20 nicht: für alle Personen und Lagen. -/
-theorem kern_reicht_fuer_18_bis_20 (p : Anspruch.Person) (a : Aufenthalt) (v : Versorgung) (g : Wertung)
-    (h : kern ⟨2026, 3, 1⟩ p a v nein = ja) :
-    persoenlich ⟨2026, 3, 1⟩ .paragraphen18bis20 p a v g = some ja := by
-  have hz : Datum.lt ⟨2026, 3, 1⟩ ⟨2023, 5, 1⟩ = false := by decide
+/-- Wer die Voraussetzungen ohne Abs 7 erfüllt, verliert §§ 18 bis 20 nicht: für jeden Tag ab 1. Mai 2023, alle Personen und Lagen. -/
+theorem kern_reicht_fuer_18_bis_20 (t : Datum) (hz : Datum.lt t ⟨2023, 5, 1⟩ = false) (p : Anspruch.Person) (a : Aufenthalt)
+    (v : Versorgung) (g : Wertung) (h : kern t p a v nein = ja) :
+    persoenlich t .paragraphen18bis20 p a v g = some ja := by
   simp [persoenlich, hz, h, oder]
 
 example : kern ⟨2026, 3, 1⟩ Anspruch.musterStaatsbuerger musterKtn musterOhne nein = ja := by decide
