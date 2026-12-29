@@ -1,0 +1,15 @@
+digraph "Die vier Wochen sind vorbei\nUnsicher? Sofort Einspruch erheben." {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Die vier Wochen sind vorbei\nUnsicher? Sofort Einspruch erheben."; labelloc=t; fontname="Helvetica";
+  "zfehler" [label="Wurde falsch zugestellt?\n(falsche Adresse, nie\nerhalten, verreist)", URL="docs/AustrianLawLean/ZPO/Mahnverfahren245.html#AustrianLawLean.ZPO.Mahnverfahren245.einspruchFristEnde", tooltip="Wurde falsch zugestellt? (falsche Adresse, nie erhalten, verreist)", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40030230/NOR40030230.html", fillcolor="#dbe9f7"];
+  "ereignis" [label="Hat Sie etwas Unerwartetes\ngehindert (Krankheit, Irrtum\nohne großes Verschulden)?", URL="docs/AustrianLawLean/ZPO/VersaeumungWiedereinsetzung.html#AustrianLawLean.ZPO.VersaeumungWiedereinsetzung.wiedereinsetzungPflicht", tooltip="Hat Sie etwas Unerwartetes gehindert (Krankheit, Irrtum ohne großes Verschulden)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12020279/NOR12020279.html", fillcolor="#f2f2f2"];
+  "zust" [label="Offen: Vielleicht läuft die Frist\nnoch nicht. Sofort Einspruch und\ndie Vollstreckbarkeit aufheben\nlassen. Auch Wiedereinsetzung\nbinnen 14 Tagen, ab dem Tag,\nan dem Sie davon erfahren.", URL="docs/AustrianLawLean/ZPO/Mahnverfahren245.html#AustrianLawLean.ZPO.Mahnverfahren245.einspruchFristEnde", tooltip="Offen: Vielleicht läuft die Frist noch nicht. Sofort Einspruch und die Vollstreckbarkeit aufheben lassen. Auch Wiedereinsetzung binnen 14 Tagen, ab dem Tag, an dem Sie davon erfahren.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40030230/NOR40030230.html", fillcolor="#d0d0d0", peripheries=2];
+  "wieder" [label="Wiedereinsetzung binnen 14 Tagen,\nsobald das Hindernis weg ist, beim\nGericht des Zahlungsbefehls, mit\nGründen, Belegen und Einspruch.\nNicht verlängerbar.", URL="docs/AustrianLawLean/ZPO/VersaeumungWiedereinsetzung.html#AustrianLawLean.ZPO.VersaeumungWiedereinsetzung.wiedereinsetzungsfristEnde", tooltip="Wiedereinsetzung binnen 14 Tagen, sobald das Hindernis weg ist, beim Gericht des Zahlungsbefehls, mit Gründen, Belegen und Einspruch. Nicht verlängerbar.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12020281/NOR12020281.html", fillcolor="#d0d0d0", peripheries=2];
+  "spaet" [label="Offen: Ein Einspruch kommt wohl\nzu spät. Trotzdem Zustellung und\nWiedereinsetzung (14 Tage ab\nWegfall des Hindernisses) prüfen\nlassen. Raten, Schuldenberatung.", URL="docs/AustrianLawLean/ZPO/Mahnverfahren245.html#AustrianLawLean.ZPO.Mahnverfahren245.einspruchZurueckzuweisen", tooltip="Offen: Ein Einspruch kommt wohl zu spät. Trotzdem Zustellung und Wiedereinsetzung (14 Tage ab Wegfall des Hindernisses) prüfen lassen. Raten, Schuldenberatung.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40030232/NOR40030232.html", fillcolor="#d0d0d0", peripheries=2];
+  "zfehler" -> "zust" [label="ja"];
+  "zfehler" -> "ereignis" [label="nein"];
+  "ereignis" -> "wieder" [label="ja"];
+  "ereignis" -> "spaet" [label="nein"];
+}

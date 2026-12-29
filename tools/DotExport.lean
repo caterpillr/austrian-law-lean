@@ -16,8 +16,14 @@ import AustrianLawLean.ASVG.DiagrammHinterbliebene
 import AustrianLawLean.ASVG.DiagrammAnmeldung
 import AustrianLawLean.ASVG.DiagrammInvaliditaet
 import AustrianLawLean.ASVG.DiagrammWitwenpension
+import AustrianLawLean.ASVG.DiagrammBescheidSv
+import AustrianLawLean.ASVG.DiagrammMitversicherung
+import AustrianLawLean.ASVG.DiagrammJobEnde
 import AustrianLawLean.FAGG.DiagrammRuecktritt
 import AustrianLawLean.KSchG.DiagrammLieferung
+import AustrianLawLean.ABGB.DiagrammErbfolge
+import AustrianLawLean.ABGB.DiagrammPflichtteil
+import AustrianLawLean.ABGB.DiagrammErbschaft
 import AustrianLawLean.ArbVG.DiagrammAnfechtung
 import AustrianLawLean.MSchG.DiagrammKuendigungsschutz
 import AustrianLawLean.AngG.DiagrammKuendigungsfrist
@@ -34,6 +40,9 @@ import AustrianLawLean.MRG.DiagrammUmbau
 import AustrianLawLean.VStG.DiagrammStrafzettel
 import AustrianLawLean.AVG.DiagrammBescheid
 import AustrianLawLean.ZustG.DiagrammHinterlegung
+import AustrianLawLean.EO.DiagrammPfaendung
+import AustrianLawLean.ZPO.DiagrammEinspruch
+import AustrianLawLean.IO.DiagrammPrivatkonkurs
 import AustrianLawLean.VwGVG.DiagrammSaeumnis
 import AustrianLawLean.BAO.DiagrammFinanzamt
 import AustrianLawLean.VwGG.DiagrammHoechstgericht
@@ -103,6 +112,21 @@ def beispiele : List (String × Diagramm) :=
     ("emrk-eingriff", EMRK.EingriffAblauf.pfadBeispiel),
     ("darf-das-weg", Aufbewahrung.DiagrammDarfDasWeg.diagramm),
     ("baum-faellen", Draussen.DiagrammBaum.diagramm),
+    ("erbe-start", ABGB.DiagrammErbfolge.startDiagramm),
+    ("erbe-partner", ABGB.DiagrammErbfolge.partnerDiagramm),
+    ("erbe-ohne-partner", ABGB.DiagrammErbfolge.ohneDiagramm),
+    ("erbe-ferner", ABGB.DiagrammErbfolge.fernDiagramm),
+    ("erbe-eigentum", ABGB.DiagrammErbfolge.eigentumDiagramm),
+    ("erbe-wohnung", ABGB.DiagrammErbfolge.wohnDiagramm),
+    ("pflichtteil-wer", ABGB.DiagrammPflichtteil.werDiagramm),
+    ("pflichtteil-enterbt", ABGB.DiagrammPflichtteil.enterbtDiagramm),
+    ("pflichtteil-frist", ABGB.DiagrammPflichtteil.fristDiagramm),
+    ("pflichtteil-schenkung", ABGB.DiagrammPflichtteil.schenkDiagramm),
+    ("erbschaft-erklaeren", ABGB.DiagrammErbschaft.erklaerDiagramm),
+    ("erbschaft-ausschlagen", ABGB.DiagrammErbschaft.ausDiagramm),
+    ("erbschaft-frist", ABGB.DiagrammErbschaft.fristDiagramm),
+    ("erbschaft-vorher", ABGB.DiagrammErbschaft.vorherDiagramm),
+    ("erbschaft-geld", ABGB.DiagrammErbschaft.geldDiagramm),
     ("testament-form", Formvorschriften.DiagrammTestament.diagramm),
     ("fischen-darf-ich", JagdFischerei.DiagrammFischen.diagramm),
     ("stufenbau", Grundlagen.StufenbauDiagramm.stufenbau),
@@ -156,6 +180,15 @@ def beispiele : List (String × Diagramm) :=
     ("urne-zuhause", Bestattung.Diagramm.diagramm),
     ("wahlen-gemeinde", Wahlen.DiagrammGemeinde.diagramm),
     ("polizeikontrolle", SPG.DiagrammAusweis.diagramm),
+    ("sv-bescheid-art", ASVG.DiagrammBescheidSv.artDiagramm),
+    ("sv-bescheid-verwaltung", ASVG.DiagrammBescheidSv.verwaltungDiagramm),
+    ("sv-bescheid-versaeumt", ASVG.DiagrammBescheidSv.versaeumtDiagramm),
+    ("sv-mitvers-kind", ASVG.DiagrammMitversicherung.kindDiagramm),
+    ("sv-mitvers-partner", ASVG.DiagrammMitversicherung.partnerDiagramm),
+    ("sv-mitvers-beitrag", ASVG.DiagrammMitversicherung.beitragDiagramm),
+    ("sv-job-weiter", ASVG.DiagrammJobEnde.weiterDiagramm),
+    ("sv-job-schutz", ASVG.DiagrammJobEnde.schutzDiagramm),
+    ("sv-job-danach", ASVG.DiagrammJobEnde.danachDiagramm),
     ("sv-unfall-art", ASVG.DiagrammArbeitsunfall.artDiagramm),
     ("sv-unfall-unterwegs", ASVG.DiagrammArbeitsunfall.unterwegsDiagramm),
     ("sv-unfall-rente", ASVG.DiagrammArbeitsunfall.renteDiagramm),
@@ -218,6 +251,16 @@ def beispiele : List (String × Diagramm) :=
     ("strafverfuegung", VStG.DiagrammStrafzettel.verfuegungDiagramm),
     ("hinterlegung", ZustG.DiagrammHinterlegung.hinterlegungDiagramm),
     ("zustellung-andere", ZustG.DiagrammHinterlegung.andereDiagramm),
+    ("zahlungsbefehl-schreiben", ZPO.DiagrammEinspruch.schreibenDiagramm),
+    ("zahlungsbefehl-einspruch", ZPO.DiagrammEinspruch.befehlDiagramm),
+    ("privatkonkurs-weg", IO.DiagrammPrivatkonkurs.wegDiagramm),
+    ("privatkonkurs-plan", IO.DiagrammPrivatkonkurs.planDiagramm),
+    ("privatkonkurs-rest", IO.DiagrammPrivatkonkurs.restDiagramm),
+    ("zahlungsbefehl-vorbei", ZPO.DiagrammEinspruch.vorbeiDiagramm),
+    ("exekution-lohn", EO.DiagrammPfaendung.lohnDiagramm),
+    ("exekution-konto", EO.DiagrammPfaendung.kontoDiagramm),
+    ("exekution-sachen", EO.DiagrammPfaendung.sachenDiagramm),
+    ("exekution-wehr", EO.DiagrammPfaendung.wehrDiagramm),
     ("saeumnis", VwGVG.DiagrammSaeumnis.behoerdeDiagramm),
     ("saeumnis-finanzamt", VwGVG.DiagrammSaeumnis.abgabenDiagramm),
     ("fristsetzung", VwGVG.DiagrammSaeumnis.gerichtDiagramm),

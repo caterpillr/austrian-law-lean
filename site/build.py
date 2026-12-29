@@ -318,10 +318,17 @@ DIAGRAMM_SEITEN = [
     ("site/sv-anmeldung-diagramm.md", "diagramme/sv-anmeldung.html"),
     ("site/sv-invaliditaet-diagramm.md", "diagramme/sv-invaliditaet.html"),
     ("site/sv-witwenpension-diagramm.md", "diagramme/sv-witwenpension.html"),
+    ("site/sv-bescheid-diagramm.md", "diagramme/sv-bescheid.html"),
+    ("site/sv-mitversicherung-diagramm.md", "diagramme/sv-mitversicherung.html"),
+    ("site/sv-jobende-diagramm.md", "diagramme/sv-jobende.html"),
     ("site/kaufen-diagramme.md", "diagramme/kaufen.html"),
     ("site/mangel-diagramm.md", "diagramme/mangel.html"),
     ("site/ruecktritt-diagramm.md", "diagramme/ruecktritt.html"),
     ("site/lieferung-diagramm.md", "diagramme/lieferung.html"),
+    ("site/erbe-diagramme.md", "diagramme/erbe.html"),
+    ("site/erbfolge-diagramm.md", "diagramme/erbfolge.html"),
+    ("site/pflichtteil-diagramm.md", "diagramme/pflichtteil.html"),
+    ("site/erbschaft-diagramm.md", "diagramme/erbschaft.html"),
     ("site/miete-diagramme.md", "diagramme/miete.html"),
     ("site/kuendigung-miete-diagramm.md", "diagramme/kuendigung-miete.html"),
     ("site/befristung-diagramm.md", "diagramme/befristung.html"),
@@ -332,6 +339,10 @@ DIAGRAMM_SEITEN = [
     ("site/umbau-diagramm.md", "diagramme/umbau.html"),
     ("site/bescheid-diagramm.md", "diagramme/bescheid.html"),
     ("site/hinterlegung-diagramm.md", "diagramme/hinterlegung.html"),
+    ("site/schulden-diagramme.md", "diagramme/schulden.html"),
+    ("site/exekution-diagramm.md", "diagramme/exekution.html"),
+    ("site/zahlungsbefehl-diagramm.md", "diagramme/zahlungsbefehl.html"),
+    ("site/privatkonkurs-diagramm.md", "diagramme/privatkonkurs.html"),
     ("site/saeumnis-diagramm.md", "diagramme/saeumnis.html"),
     ("site/finanzamt-diagramm.md", "diagramme/finanzamt.html"),
     ("site/hoechstgericht-diagramm.md", "diagramme/hoechstgericht.html"),
@@ -1947,6 +1958,7 @@ def sortier_schluessel(titel: str) -> tuple:
 # deren Seite. Die Gruppen sind dieselben wie bei den Fällen.
 FRAGEN_ZU_DATEI = {"Wohnungseigentum": "Wohnungseigentum", "Mietrecht": "Miete"}
 FRAGEN_GRUPPE = {
+    "AntiSlapp": 7,  # AustrianLawLean/Fragen/AntiSlapp.lean (§§ 62a, 73c, 408, 422, 423 ZPO, Art 4 ASRUN)
     "StiftungUmwelthaftung": 4,  # AustrianLawLean/Fragen/StiftungUmwelthaftung.lean (BUHG §§ 2 bis 18, BStFG §§ 8 bis 27)
     "VerfahrenSozialversicherung": 2,  # AustrianLawLean/Fragen/VerfahrenSozialversicherung.lean (ASVG §§ 361 bis 416)
     "MehrfachGeringfuegigDienstordnung": 2,  # AustrianLawLean/Fragen/MehrfachGeringfuegigDienstordnung.lean (ASVG §§ 460c, 471g bis 471m)

@@ -14,6 +14,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/ASVG/DiagrammBescheidSv.lean",
         "AustrianLawLean/BFAVG/Beschwerde.lean",
         "AustrianLawLean/Faelle/Informationsbegehren.lean",
         "AustrianLawLean/Faelle/Strafverfuegung.lean",
@@ -32,6 +33,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/ASVG/DiagrammBescheidSv.lean",
         "AustrianLawLean/AVG/Entscheidungsfrist.lean",
         "AustrianLawLean/Faelle/Informationsbegehren.lean",
         "AustrianLawLean/Faelle/UmweltinformationVergleich.lean",
@@ -49,6 +51,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/ASVG/DiagrammBescheidSv.lean",
         "AustrianLawLean/VwGVG/Beschwerde.lean"
       ]
     },

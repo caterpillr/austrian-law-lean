@@ -52,6 +52,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/ASVG/DiagrammBescheidSv.lean",
         "AustrianLawLean/AVG/Fristen.lean",
         "AustrianLawLean/ArbVG/EuropaSchluss202.lean",
         "AustrianLawLean/ArbVG/Kuendigungsverfahren.lean",
@@ -101,6 +102,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/ASVG/DiagrammBescheidSv.lean",
         "AustrianLawLean/AVG/Bescheid.lean"
       ]
     },
