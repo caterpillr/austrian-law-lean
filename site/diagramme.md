@@ -4,6 +4,12 @@ Mit ein paar Fragen kommen Sie zum Ergebnis, etwa zu Arbeit, Führerschein oder 
 
 <p class="hinweiszeile">Die Diagramme zeigen, was das Modell rechnet, nicht, wie ein Gericht entscheiden würde. <a href="index.html#haftungsausschluss">Keine Rechtsauskunft</a>.</p>
 
+## Themen
+
+<div class="entry">
+  <a class="entry-card" href="diagramme/behoerde.html"><b>Strafe, Bescheid, Behörde</b><span>Strafzettel, Bescheid, Brief bei der Post, Höchstgerichte, untätige Behörde, Finanzamt.</span></a>
+</div>
+
 ## Arbeit
 
 <div class="entry">

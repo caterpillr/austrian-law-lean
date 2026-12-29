@@ -3339,6 +3339,7 @@ import AustrianLawLean.Grundlagen.DatumOrdnung
 import AustrianLawLean.Grundlagen.DatumZurueck
 import AustrianLawLean.Grundlagen.Diagramm
 import AustrianLawLean.Grundlagen.DiagrammLinks
+import AustrianLawLean.Grundlagen.Entscheidungsbaum
 import AustrianLawLean.Grundlagen.Fassungsstichtag
 import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.Grundlagen.FristendeWerktag
@@ -6623,6 +6624,7 @@ import AustrianLawLean.VolksAG.Kollegium
 import AustrianLawLean.VolksAG.Kommissionen
 import AustrianLawLean.VStG.AbaenderungVonAmtsWegen52
 import AustrianLawLean.VStG.Beschuldigte32a
+import AustrianLawLean.VStG.DiagrammStrafzettel
 import AustrianLawLean.VStG.Festnahme34b
 import AustrianLawLean.VStG.GeldstrafenKosten54b
 import AustrianLawLean.VStG.Jugendliche58
