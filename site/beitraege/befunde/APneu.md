@@ -1,0 +1,2 @@
+## Neu, noch nicht eingeordnet
+- **Dienstrechtsmandat: Vorstellung, Außer-Kraft-Treten und Aufhebung trotz Kenntnis; Amtshilfe: Betragsschwelle 1 500 Euro und Fünf- beziehungsweise Zehnjahresgrenze.** Die Fristen des DVG (zwei Wochen, Frühjahr 2020 mitgerechnet) und die Ausnahmen des § 15 EU-VollstrAHG sind mit Eingaben modelliert; § 13 Abs 4 DVG bleibt zwischen zwei Grenzen offen, weil der Text nicht sagt, welche verdrängt.
