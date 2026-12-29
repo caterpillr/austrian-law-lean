@@ -9,7 +9,7 @@ import AustrianLawLean.EO.Bewilligungsverfahren54b
 /-!
 # Entscheidungsbaum ‚Zahlungsbefehl bekommen: Was tun?‘
 
-Der Baum folgt §§ 248, 249, 448, 73, 146, 148, 252 ZPO (`NOR40030230`, `NOR40030232`, `NOR40030268`, `NOR40030166`, `NOR12020279`, `NOR12020281`, `NOR40105047`), Art 16 VO (EG) Nr. 1896/2006 und § 54c EO (`NOR40234037`), Stand 29. Dezember 2026. Drei Bilder: welches Schreiben, was beim österreichischen Zahlungsbefehl, und was nach den vier Wochen.
+Der Baum folgt §§ 248, 249, 448, 73, 146, 148, 252 ZPO (`NOR40030230`, `NOR40030232`, `NOR40030268`, `NOR40030166`, `NOR12020279`, `NOR12020281`, `NOR40105047`), § 56 ASGG (Arbeits- und Sozialgerichte wenden das bezirksgerichtliche Mahnverfahren an, daher kein Anwalt nötig), Art 16 VO (EG) Nr. 1896/2006 und § 54c EO (`NOR40234037`), Stand 29. Dezember 2026. Drei Bilder: welches Schreiben, was beim österreichischen Zahlungsbefehl, und was nach den vier Wochen.
 
 Fristen rechnen `ZPO.Mahnverfahren245.einspruchFristEnde`, `ZPO.VersaeumungWiedereinsetzung.wiedereinsetzungsfristEnde` und `EO.Bewilligungsverfahren54b`.
 
@@ -73,7 +73,7 @@ def linkB (n : Lean.Name) : String := docs `AustrianLawLean.ZPO.Bezirksgericht44
 def schreibenBaum : Baum LageSchreiben BlattSchreiben :=
   .fragen2 "zb" "Steht „Zahlungsbefehl“\neines österreichischen\nGerichts darauf?" LageSchreiben.zahlungsbefehl "NOR40030230" (linkM `einspruchFristEnde) .nachfragen
     (.blatt .weiter)
-    (.fragen2 "europa" "Ist es ein „Europäischer\nZahlungsbefehl“?" LageSchreiben.europaeisch "NOR40105047" (linkE `einspruchsfristEuropaTage) .nachfragen
+    (.fragen2 "europa" "Ist es ein Europäischer\nZahlungsbefehl?" LageSchreiben.europaeisch "NOR40105047" (linkE `einspruchsfristEuropaTage) .nachfragen
       (.blatt .europa)
       (.fragen2 "exek" "Ist es eine Bewilligung\nder Exekution (Pfändung)?" LageSchreiben.exekution "NOR40234037" (linkX `einspruch54c) .nachfragen
         (.blatt .exekution)
@@ -118,7 +118,7 @@ inductive BlattBefehl where
 def befehlBaum : Baum LageBefehl BlattBefehl :=
   .fragen2 "vorbei" "Sind seit der Zustellung\nschon vier Wochen vorbei?" LageBefehl.vorbei "NOR40030230" (linkM `einspruchFristEnde) .nachfragen
     (.blatt .spaeter)
-    (.fragen2 "gericht" "Steht „Bezirksgericht“\nganz oben?" LageBefehl.bezirksgericht "NOR40030268" (linkB `einspruchOhneAnwaltsvertretung) .nachfragen
+    (.fragen2 "gericht" "Steht oben Bezirksgericht\noder Arbeits- und\nSozialgericht?" LageBefehl.bezirksgericht "NOR40030268" (linkB `einspruchOhneAnwaltsvertretung) .nachfragen
       (.blatt .bg) (.blatt .lg))
 
 def vorbeiBaum : Baum LageBefehl BlattBefehl :=

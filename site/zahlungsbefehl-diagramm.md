@@ -23,6 +23,7 @@ Ein Zahlungsbefehl ist ein Befehl des Gerichts, eine Summe zu zahlen. Tun Sie ni
 * **Die Frist beginnt mit der Zustellung.** Liegt das Schreiben bei der Post, gilt es oft schon ab dem ersten Tag der Abholfrist als zugestellt: [Brief bei der Post hinterlegt](hinterlegung-diagramm.md).
 * **Ende am Wochenende oder Feiertag:** Dann haben Sie bis zum nächsten Werktag Zeit. Geben Sie den Einspruch trotzdem früh auf.
 * **Sie bestreiten nur einen Teil:** Schreiben Sie genau, welchen. Sonst gilt Ihr Einspruch für alles. Den Rest sollten Sie zahlen, sonst wird dieser Teil verbindlich.
+* **Arbeitssachen:** Beim Arbeits- und Sozialgericht gelten die Regeln des Bezirksgerichts, auch wenn es ein Landesgericht ist (§ 56 ASGG): Einspruch ohne Anwalt.
 * **Beim Bezirksgericht** können Sie den Einspruch auch bei dem Gericht an Ihrem Aufenthaltsort mündlich aufnehmen lassen.
 * **Nach dem Einspruch** kommt ein Termin bei Gericht. Gehen Sie hin: Sonst kann auf Antrag des Gegners ein Versäumungsurteil gegen Sie ergehen.
 * **Zustellung falsch?** Dann läuft die Frist vielleicht gar nicht. Beim Gericht kann man die Aufhebung der Bestätigung beantragen, dass der Titel vollstreckbar ist.

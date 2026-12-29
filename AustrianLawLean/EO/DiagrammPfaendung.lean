@@ -200,7 +200,7 @@ def BlattWehr.kasten : BlattWehr → Kasten
   | .klage => ⟨"klage", "Klage beim Gericht, das die\nExekution bewilligt hat. Keine\nfeste Frist, solange sie läuft.\nAlle Gründe zugleich.\nAufschiebung beantragen.", .ende, "NOR40233549", linkW `einwendung35⟩
   | .davor => ⟨"davor", "Offen: Diese Klage hilft nicht.\nLäuft noch eine Frist gegen\ndas Urteil oder den Zahlungs-\nbefehl, nützen Sie sie sofort.", .ende, "NOR40233549", linkW `einwendung35⟩
   | .beschwerde => ⟨"beschwerde", "Beschwerde beim Exekutions-\ngericht: binnen 14 Tagen ab\nKenntnis vom Vollzug.", .ende, "NOR40233586", linkR `beschwerde68⟩
-  | .knapp => ⟨"knapp-b", "Offen: Raten vereinbaren und\nSchuldenberatung. Ein Privat-\nkonkurs stoppt neue\nPfändungen (eigener Baum).", .ende, "NOR40233791", linkW `einwendung35⟩
+  | .knapp => ⟨"knapp-b", "Offen: Raten vereinbaren und\nSchuldenberatung. Ein Privat-\nkonkurs kann neue Pfändungen\nfür alte Schulden stoppen.", .ende, "NOR40233791", linkW `einwendung35⟩
   | .nachfragen => ⟨"nachfragen", "Offen: Rechnen Sie mit 14 Tagen\nab Zustellung. Amtstag beim\nBezirksgericht oder\nSchuldenberatung.", .ende, "NOR40234042", linkR `rekursfristTage65⟩
 
 def wehrDiagramm : Diagramm :=

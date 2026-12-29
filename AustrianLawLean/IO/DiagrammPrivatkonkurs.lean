@@ -111,16 +111,16 @@ def linkE (n : Lean.Name) : String := docs `AustrianLawLean.IO.Eroeffnungsantrag
 def wegBaum : Baum LageWeg BlattWeg :=
   .fragen2 "einig" "Stimmen alle Gläubiger\neinem Nachlass oder\nRaten ohne Gericht zu?" LageWeg.einig "NOR40236931" (linkE `antragspflichtig) .nachfragen
     (.blatt .aussergericht)
-    (.fragen2 "unternehmen" "Führen Sie derzeit\nein Unternehmen?" LageWeg.unternehmen "NOR40236984" (linkA `offenePlaene) .nachfragen
+    (.fragen2 "unternehmen" "Führen Sie beim Antrag\nein Unternehmen?" LageWeg.unternehmen "NOR40236984" (linkA `offenePlaene) .nachfragen
       (.blatt .unternehmen)
-      (.fragen2 "frueher" "Lief in den letzten 10\nJahren schon ein Abschöpfungs-\nverfahren (Befreiung oder\nAbbruch)?" LageWeg.frueher "NOR40236981" (linkS `inZehnJahren) .nachfragen
+      (.fragen2 "frueher" "Wurde vor weniger als 10\nJahren eine Abschöpfung\neingeleitet (dann Befreiung\noder Abbruch)?" LageWeg.frueher "NOR40236981" (linkS `inZehnJahren) .nachfragen
         (.blatt .sperre)
-        (.fragen2 "einkommen" "Verdienen Sie deutlich\nmehr als das\nExistenzminimum?" LageWeg.einkommen "NOR40236981" (linkS `Angebot.genuegt) .nachfragen
+        (.fragen2 "einkommen" "Verdienen Sie in den\nnächsten 3 Jahren deutlich\nüber dem Existenzminimum?" LageWeg.einkommen "NOR40236981" (linkS `Angebot.genuegt) .nachfragen
           (.blatt .zahlungsplan) (.blatt .ohneEinkommen))))
 
 def BlattWeg.kasten : BlattWeg → Kasten
   | .aussergericht => ⟨"aussergericht", "Einigung schriftlich\nfesthalten. Sie bindet\nnur, wer zustimmt.\nSchuldenberatung hilft.", .ende, "NOR40236931", linkE `antragspflichtig⟩
-  | .unternehmen => ⟨"unternehmen-b", "Offen: Anderes Verfahren\nbeim Landesgericht.\nBei Zahlungsunfähigkeit\nAntrag ohne Zögern,\nspätestens nach 60 Tagen.", .ende, "NOR40236931", linkE `antragspflichtig⟩
+  | .unternehmen => ⟨"unternehmen-b", "Offen: Zuständig ist das\nLandesgericht; Zahlungsplan\nund Abschöpfung gibt es auch\ndort. Antrag ohne Zögern,\nspätestens nach 60 Tagen.", .ende, "NOR40236931", linkE `antragspflichtig⟩
   | .sperre => ⟨"sperre", "Offen: Ein neuer\nZahlungsplan ist wohl\nunzulässig. Andere Wege\nmit Schuldenberatung prüfen.", .ende, "NOR40236981", linkS `inZehnJahren⟩
   | .zahlungsplan => ⟨"zahlungsplan", "Antrag beim Bezirksgericht\nmit Zahlungsplan: Quote nach\ndrei Jahren Einkommen, bis\nsieben Jahre Zeit. Zugleich\ndas Abschöpfungsverfahren\nbeantragen.", .ende, "NOR40236981", linkS `Angebot.genuegt⟩
   | .ohneEinkommen => ⟨"ohneEinkommen", "Zahlungsplan auch ohne\nZahlungen möglich.\nZugleich das Abschöpfungs-\nverfahren beantragen.", .ende, "NOR40236981", linkS `Angebot.genuegt⟩
@@ -130,11 +130,11 @@ def BlattWeg.kasten : BlattWeg → Kasten
 
 def planBaum : Baum LagePlan BlattPlan :=
   .fragen2 "beantragt" "Haben Sie das Abschöpfungs-\nverfahren spätestens mit dem\nZahlungsplan beantragt?" LagePlan.beantragt "NOR40236984" (linkA `rechtzeitig) .nachfragen
-    (.fragen2 "frueher20" "Lief in den letzten 20\nJahren schon eines\n(Befreiung oder Abbruch)?" LagePlan.frueher "NOR40236985" (linkA `verbraucher_heute_fuenf_jahre) .nachfragen
+    (.fragen2 "frueher20" "Wurde vor weniger als 20\nJahren eine Abschöpfung\neingeleitet (dann Befreiung\noder Abbruch)?" LagePlan.frueher "NOR40236985" (linkA `verbraucher_heute_fuenf_jahre) .nachfragen
       (.blatt .sperre)
       (.fragen2 "vorwurf" "Kann ein Gläubiger etwas\nvorwerfen (falsche Angaben,\nVerschleudern, Arbeit\nabgelehnt, Verurteilung)?" LagePlan.vorwurf "NOR40236985" (linkA `Hindernis.liegtVor) .nachfragen
         (.blatt .hindernis)
-        (.fragen2 "unternehmer" "Führen Sie ein\nUnternehmen?" LagePlan.unternehmer "NOR40236984" (linkA `offenePlaene) .nachfragen
+        (.fragen2 "unternehmer" "Führen Sie beim Antrag auf\nAbschöpfung ein Unternehmen?" LagePlan.unternehmer "NOR40236984" (linkA `offenePlaene) .nachfragen
           (.blatt .tilgung) (.blatt .abschoepfung))))
     (.blatt .zuSpaet)
 
@@ -157,7 +157,7 @@ def restEnde : Baum LageRest BlattRest :=
 def restBaum : Baum LageRest BlattRest :=
   .fragen2 "strafe" "Ist die Schuld eine\nGeldstrafe?" LageRest.strafe "NOR40118534" (linkR `befreit) .nachfragen
     (.blatt .strafe)
-    (.fragen2 "vorsatz" "Haben Sie jemandem\nvorsätzlich geschadet\n(zum Beispiel Betrug)?" LageRest.vorsatz "NOR12037296" (linkR `befreit) .nachfragen
+    (.fragen2 "vorsatz" "Kommt die Schuld aus einer\nvorsätzlichen Schädigung\n(zum Beispiel Betrug)?" LageRest.vorsatz "NOR12037296" (linkR `befreit) .nachfragen
       (.fragen2 "abschoepfung" "Endet es mit dem\nAbschöpfungsverfahren?" LageRest.abschoepfung "NOR12037296" (linkR `befreit) .nachfragen
         (.blatt .vorsatz) restEnde)
       restEnde)
@@ -166,14 +166,13 @@ def BlattRest.kasten : BlattRest → Kasten
   | .strafe => ⟨"strafe-b", "Sie bleibt. Geldstrafen\nfallen nicht weg.\nÜber Raten mit der\nBehörde sprechen.", .ende, "NOR40118534", linkR `befreit⟩
   | .vorsatz => ⟨"vorsatz-b", "Offen: Nach dem\nAbschöpfungsverfahren\nbleibt sie. Mit der\nSchuldenberatung prüfen.", .ende, "NOR12037296", linkR `befreit⟩
   | .vergessen => ⟨"vergessen", "Sie bleibt wahrscheinlich.\nLäuft das Verfahren noch:\nden Gläubiger sofort\nangeben.", .ende, "NOR12037296", linkR `befreit⟩
-  | .buerge => ⟨"buerge-b", "Sie werden befreit, der\nBürge haftet weiter und\nkann nichts von Ihnen\nzurückholen.", .ende, "NOR40118534", linkR `Verlangen.moeglich⟩
-  | .erlassen => ⟨"erlassen", "Der unbezahlte Rest\nfällt mit der Befreiung\nbzw. dem erfüllten\nZahlungsplan weg.", .ende, "NOR40118534", linkR `befreit⟩
+  | .buerge => ⟨"buerge-b", "Sie werden befreit. Bürgen\nund Mitschuldner haften\nweiter und holen sich nichts\nvon Ihnen zurück.", .ende, "NOR40118534", linkR `Verlangen.moeglich⟩
+  | .erlassen => ⟨"erlassen", "Der unbezahlte Rest fällt\nweg. Pfandrechte und neue\nSchulden seit der Eröffnung\nbleiben.", .ende, "NOR40118534", linkR `befreit⟩
   | .nachfragen => ⟨"nachfragen", "Unklar: Schulden-\nberatung fragen.", .ende, "NOR40118534", linkR `befreit⟩
 
 /-! ## Der Vergleich mit dem Modell -/
 
-/-- Der erste Weg: Ohne Einigung und ohne Unternehmen zählt die Sperre nach zehn Jahren, sonst das Einkommen.
-    * @key p194/abs2/z4 -/
+/-- Der erste Weg: Ohne Einigung und ohne Unternehmen zählt die Sperre nach zehn Jahren, sonst das Einkommen. -/
 theorem weg_wie_modell :
     auswerten ⟨.nein, .nein, .ja, .nein⟩ wegBaum = .sperre ∧ (Schuldenregulierung.inZehnJahren (some (⟨2020, 3, 1⟩, .restschuldbefreiung)) ⟨2027, 1, 4⟩ ⟨2027, 2, 1⟩) = .ja ∧
     auswerten ⟨.nein, .nein, .nein, .nein⟩ wegBaum = .ohneEinkommen ∧ (⟨0, 36000, .ja⟩ : Schuldenregulierung.Angebot).genuegt = .ja ∧

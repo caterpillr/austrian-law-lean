@@ -176,42 +176,42 @@
 <!-- knapp&#45;b -->
 <g id="node10" class="node">
 <title>knapp&#45;b</title>
-<g id="a_node10"><a xlink:href="docs/AustrianLawLean/EO/Einwendungen35.html#AustrianLawLean.EO.Einwendungen35.einwendung35" xlink:title="Offen: Raten vereinbaren und Schuldenberatung. Ein Privat&#45; konkurs stoppt neue Pfändungen (eigener Baum).">
-<path fill="#d0d0d0" stroke="black" d="M439.75,-66C439.75,-66 284.25,-66 284.25,-66 278.25,-66 272.25,-60 272.25,-54 272.25,-54 272.25,-16 272.25,-16 272.25,-10 278.25,-4 284.25,-4 284.25,-4 439.75,-4 439.75,-4 445.75,-4 451.75,-10 451.75,-16 451.75,-16 451.75,-54 451.75,-54 451.75,-60 445.75,-66 439.75,-66"/>
-<path fill="none" stroke="black" d="M443.75,-70C443.75,-70 280.25,-70 280.25,-70 274.25,-70 268.25,-64 268.25,-58 268.25,-58 268.25,-12 268.25,-12 268.25,-6 274.25,0 280.25,0 280.25,0 443.75,0 443.75,0 449.75,0 455.75,-6 455.75,-12 455.75,-12 455.75,-58 455.75,-58 455.75,-64 449.75,-70 443.75,-70"/>
-<text xml:space="preserve" text-anchor="middle" x="362" y="-51.55" font-family="Helvetica,sans-Serif" font-size="11.00">Offen: Raten vereinbaren und</text>
-<text xml:space="preserve" text-anchor="middle" x="362" y="-38.05" font-family="Helvetica,sans-Serif" font-size="11.00">Schuldenberatung. Ein Privat&#45;</text>
-<text xml:space="preserve" text-anchor="middle" x="362" y="-24.55" font-family="Helvetica,sans-Serif" font-size="11.00">konkurs stoppt neue</text>
-<text xml:space="preserve" text-anchor="middle" x="362" y="-11.05" font-family="Helvetica,sans-Serif" font-size="11.00">Pfändungen (eigener Baum).</text>
+<g id="a_node10"><a xlink:href="docs/AustrianLawLean/EO/Einwendungen35.html#AustrianLawLean.EO.Einwendungen35.einwendung35" xlink:title="Offen: Raten vereinbaren und Schuldenberatung. Ein Privat&#45; konkurs kann neue Pfändungen für alte Schulden stoppen.">
+<path fill="#d0d0d0" stroke="black" d="M441.88,-66C441.88,-66 278.12,-66 278.12,-66 272.12,-66 266.12,-60 266.12,-54 266.12,-54 266.12,-16 266.12,-16 266.12,-10 272.12,-4 278.12,-4 278.12,-4 441.88,-4 441.88,-4 447.88,-4 453.88,-10 453.88,-16 453.88,-16 453.88,-54 453.88,-54 453.88,-60 447.88,-66 441.88,-66"/>
+<path fill="none" stroke="black" d="M445.88,-70C445.88,-70 274.12,-70 274.12,-70 268.12,-70 262.12,-64 262.12,-58 262.12,-58 262.12,-12 262.12,-12 262.12,-6 268.12,0 274.12,0 274.12,0 445.88,0 445.88,0 451.88,0 457.88,-6 457.88,-12 457.88,-12 457.88,-58 457.88,-58 457.88,-64 451.88,-70 445.88,-70"/>
+<text xml:space="preserve" text-anchor="middle" x="360" y="-51.55" font-family="Helvetica,sans-Serif" font-size="11.00">Offen: Raten vereinbaren und</text>
+<text xml:space="preserve" text-anchor="middle" x="360" y="-38.05" font-family="Helvetica,sans-Serif" font-size="11.00">Schuldenberatung. Ein Privat&#45;</text>
+<text xml:space="preserve" text-anchor="middle" x="360" y="-24.55" font-family="Helvetica,sans-Serif" font-size="11.00">konkurs kann neue Pfändungen</text>
+<text xml:space="preserve" text-anchor="middle" x="360" y="-11.05" font-family="Helvetica,sans-Serif" font-size="11.00">für alte Schulden stoppen.</text>
 </a>
 </g>
 </g>
 <!-- knapp&#45;&gt;knapp&#45;b -->
 <g id="edge9" class="edge">
 <title>knapp&#45;&gt;knapp&#45;b</title>
-<path fill="none" stroke="black" d="M453.9,-142.07C439.71,-125.69 417.9,-100.52 399.09,-78.81"/>
-<polygon fill="black" stroke="black" points="401.97,-76.79 392.78,-71.52 396.68,-81.37 401.97,-76.79"/>
-<text xml:space="preserve" text-anchor="middle" x="420" y="-91.25" font-family="Helvetica,sans-Serif" font-size="10.00">ja</text>
+<path fill="none" stroke="black" d="M453.61,-142.07C439.16,-125.69 416.95,-100.52 397.79,-78.81"/>
+<polygon fill="black" stroke="black" points="400.59,-76.7 391.35,-71.52 395.34,-81.33 400.59,-76.7"/>
+<text xml:space="preserve" text-anchor="middle" x="419" y="-91.25" font-family="Helvetica,sans-Serif" font-size="10.00">ja</text>
 </g>
 <!-- nachfragen -->
 <g id="node11" class="node">
 <title>nachfragen</title>
 <g id="a_node11"><a xlink:href="docs/AustrianLawLean/EO/Rekurs65.html#AustrianLawLean.EO.Rekurs65.rekursfristTage65" xlink:title="Offen: Rechnen Sie mit 14 Tagen ab Zustellung. Amtstag beim Bezirksgericht oder Schuldenberatung.">
-<path fill="#d0d0d0" stroke="black" d="M662,-66C662,-66 490,-66 490,-66 484,-66 478,-60 478,-54 478,-54 478,-16 478,-16 478,-10 484,-4 490,-4 490,-4 662,-4 662,-4 668,-4 674,-10 674,-16 674,-16 674,-54 674,-54 674,-60 668,-66 662,-66"/>
-<path fill="none" stroke="black" d="M666,-70C666,-70 486,-70 486,-70 480,-70 474,-64 474,-58 474,-58 474,-12 474,-12 474,-6 480,0 486,0 486,0 666,0 666,0 672,0 678,-6 678,-12 678,-12 678,-58 678,-58 678,-64 672,-70 666,-70"/>
-<text xml:space="preserve" text-anchor="middle" x="576" y="-51.55" font-family="Helvetica,sans-Serif" font-size="11.00">Offen: Rechnen Sie mit 14 Tagen</text>
-<text xml:space="preserve" text-anchor="middle" x="576" y="-38.05" font-family="Helvetica,sans-Serif" font-size="11.00">ab Zustellung. Amtstag beim</text>
-<text xml:space="preserve" text-anchor="middle" x="576" y="-24.55" font-family="Helvetica,sans-Serif" font-size="11.00">Bezirksgericht oder</text>
-<text xml:space="preserve" text-anchor="middle" x="576" y="-11.05" font-family="Helvetica,sans-Serif" font-size="11.00">Schuldenberatung.</text>
+<path fill="#d0d0d0" stroke="black" d="M664,-66C664,-66 492,-66 492,-66 486,-66 480,-60 480,-54 480,-54 480,-16 480,-16 480,-10 486,-4 492,-4 492,-4 664,-4 664,-4 670,-4 676,-10 676,-16 676,-16 676,-54 676,-54 676,-60 670,-66 664,-66"/>
+<path fill="none" stroke="black" d="M668,-70C668,-70 488,-70 488,-70 482,-70 476,-64 476,-58 476,-58 476,-12 476,-12 476,-6 482,0 488,0 488,0 668,0 668,0 674,0 680,-6 680,-12 680,-12 680,-58 680,-58 680,-64 674,-70 668,-70"/>
+<text xml:space="preserve" text-anchor="middle" x="578" y="-51.55" font-family="Helvetica,sans-Serif" font-size="11.00">Offen: Rechnen Sie mit 14 Tagen</text>
+<text xml:space="preserve" text-anchor="middle" x="578" y="-38.05" font-family="Helvetica,sans-Serif" font-size="11.00">ab Zustellung. Amtstag beim</text>
+<text xml:space="preserve" text-anchor="middle" x="578" y="-24.55" font-family="Helvetica,sans-Serif" font-size="11.00">Bezirksgericht oder</text>
+<text xml:space="preserve" text-anchor="middle" x="578" y="-11.05" font-family="Helvetica,sans-Serif" font-size="11.00">Schuldenberatung.</text>
 </a>
 </g>
 </g>
 <!-- knapp&#45;&gt;nachfragen -->
 <g id="edge10" class="edge">
 <title>knapp&#45;&gt;nachfragen</title>
-<path fill="none" stroke="black" d="M484.1,-142.07C498.29,-125.69 520.1,-100.52 538.91,-78.81"/>
-<polygon fill="black" stroke="black" points="541.32,-81.37 545.22,-71.52 536.03,-76.79 541.32,-81.37"/>
-<text xml:space="preserve" text-anchor="middle" x="539.41" y="-91.25" font-family="Helvetica,sans-Serif" font-size="10.00">nein</text>
+<path fill="none" stroke="black" d="M484.39,-142.07C498.84,-125.69 521.05,-100.52 540.21,-78.81"/>
+<polygon fill="black" stroke="black" points="542.66,-81.33 546.65,-71.52 537.41,-76.7 542.66,-81.33"/>
+<text xml:space="preserve" text-anchor="middle" x="540.53" y="-91.25" font-family="Helvetica,sans-Serif" font-size="10.00">nein</text>
 </g>
 </g>
 </svg>

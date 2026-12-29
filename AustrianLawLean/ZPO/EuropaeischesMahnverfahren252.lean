@@ -378,7 +378,7 @@ theorem abs7_beispiele :
 
 /-! ## Einspruchsfrist der Verordnung -/
 
-/-- Die Frist für den Einspruch gegen den Europäischen Zahlungsbefehl in Tagen: Er „muss innerhalb von 30 Tagen ab dem Tag der Zustellung des Zahlungsbefehls an den Antragsgegner versandt werden“ (Art 16 Abs 2 VO (EG) Nr. 1896/2006; Text über CELLAR, CELEX 32006R1896, abgerufen am 29. Dezember 2026). Die verhandlungsfreie Zeit zählt nicht (§ 252 Abs 6 ZPO, `verhandlungsfreieZeitWirkt`). -/
+/-- Die Frist für den Einspruch gegen den Europäischen Zahlungsbefehl in Tagen: Nach Art 16 Abs 2 ist er binnen dieser Tage ab Zustellung an den Antragsgegner zu versenden (Art 16 Abs 2 VO (EG) Nr. 1896/2006; Text über CELLAR, CELEX 32006R1896, abgerufen am 29. Dezember 2026). Die verhandlungsfreie Zeit hemmt die Frist nicht (§ 252 Abs 6 ZPO, `verhandlungsfreieZeitWirkt`). -/
 def einspruchsfristEuropaTage : Nat := 30
 
 /-- **Beispiel:** dreißig Tage. -/
