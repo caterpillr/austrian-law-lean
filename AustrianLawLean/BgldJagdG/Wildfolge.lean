@@ -80,8 +80,9 @@ def langwaffeErlaubt : Vertrag → Option Bool
 
 /-- Pflichten der Schützin oder des Schützen nach dem Schuss. -/
 inductive Pflicht where
-  /-- Abs 2: Anschuss, Fluchtrichtung und Übertrittsstelle kenntlich machen; Jagdnachbarn verständigen. -/
-  | kennzeichnenUndVerstaendigen
+  /-- Abs 2: Anschuss, Fluchtrichtung und nach Möglichkeit die Übertrittsstelle kenntlich machen. Für die Verständigung des
+      Jagdnachbarn und die Nachsuche muss die oder der Jagdausübungsberechtigte sorgen (§ 60 Abs 3). -/
+  | kennzeichnen
   /-- Abs 3 Z 2: aufbrechen, versorgen, ohne Verzug benachrichtigen, bei Verderbsgefahr verwahren. -/
   | versorgenUndBenachrichtigen
   /-- Abs 3 Z 3: bergen, ehestens benachrichtigen, zur Verfügung halten. -/
@@ -94,10 +95,10 @@ inductive Pflicht where
     Schützen; `schalenwild`: es ist Schalenwild. -/
 def pflicht (v : Vertrag) (verendetInSicht schalenwild : Bool) : Pflicht :=
   match v with
-  | .keiner => .kennzeichnenUndVerstaendigen
+  | .keiner => .kennzeichnen
   | .besonders => .nachVertrag
   | .grundsaetzlich =>
-      if !verendetInSicht then .kennzeichnenUndVerstaendigen
+      if !verendetInSicht then .kennzeichnen
       else if schalenwild then .versorgenUndBenachrichtigen
       else .bergenUndBenachrichtigen
 
@@ -159,7 +160,7 @@ theorem erfolgreiche_nachsuche_teilt (v : Vertrag) (s e : Bool) (a : Berechtigt 
 example : weiterbejagen .keiner = .nein ∧ weiterbejagen .grundsaetzlich = .offen ∧ weiterbejagen .besonders = .offen ∧
     langwaffeErlaubt .grundsaetzlich = some false ∧ langwaffeErlaubt .keiner = none := by decide
 
-example : pflicht .keiner true true = .kennzeichnenUndVerstaendigen ∧ pflicht .grundsaetzlich false true = .kennzeichnenUndVerstaendigen ∧
+example : pflicht .keiner true true = .kennzeichnen ∧ pflicht .grundsaetzlich false true = .kennzeichnen ∧
     pflicht .grundsaetzlich true true = .versorgenUndBenachrichtigen ∧ pflicht .grundsaetzlich true false = .bergenUndBenachrichtigen ∧
     pflicht .besonders true true = .nachVertrag := by decide
 
@@ -173,6 +174,6 @@ example : abschussplan ⟨true, false, true⟩ = .werDieTrophaeeBekommt ∧ absc
 example : strafrahmen true true = (360, 3600) ∧ strafrahmen true false = (36, 1800) ∧ strafrahmen false true = (36, 1800) := by decide
 
 example : pflichtAm ⟨2017, 4, 30⟩ .keiner false true = none ∧
-    pflichtAm ⟨2017, 5, 1⟩ .keiner false true = some .kennzeichnenUndVerstaendigen := by decide
+    pflichtAm ⟨2017, 5, 1⟩ .keiner false true = some .kennzeichnen := by decide
 
 end AustrianLawLean.BgldJagdG.Wildfolge

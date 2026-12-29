@@ -32,6 +32,11 @@ belegt nicht, dass es keine gibt.
 * **Fristenden:** Fällt der Tag drei Monate nach der letzten Prüfung auf ein Wochenende oder einen Feiertag, ist bis
   zum nächsten Werktag `offen`, ob § 33 Abs 2 AVG verschiebt.
 
+## Lesarten
+
+* „frühestens nach drei Monaten“: Am Tag, der dem letzten Prüfungstag drei Monate später entspricht, läuft die Frist noch
+  (Zählweise wie bei Monatsfristen), dort also `nein`.
+
 ## Geltungsbeginn
 
 § 63 gilt in der gerechneten Fassung seit 4. Juli 2024 (LGBl. Nr. 37/2024); die Fassung davor verlangte für die Zulassung auch die
