@@ -971,6 +971,7 @@ import AustrianLawLean.BFAVG.Beschwerde
 import AustrianLawLean.BFAVG.Privatleben
 import AustrianLawLean.BFAVG.Schubhaftkontrolle
 import AustrianLawLean.BgldBauG.Querschnitt
+import AustrianLawLean.BgldBodSchG.Bodenschutz
 import AustrianLawLean.BgldBuG.Ausschank
 import AustrianLawLean.BgldBuG.Betrieb
 import AustrianLawLean.BgldBZG.Bienenstand
@@ -2232,6 +2233,7 @@ import AustrianLawLean.Fragen.Familienzeitbonus
 import AustrianLawLean.Fragen.FamilienzeitbonusPersonen
 import AustrianLawLean.Fragen.FamilieUndEhe
 import AustrianLawLean.Fragen.Feiertage
+import AustrianLawLean.Fragen.FeldschutzBoden
 import AustrianLawLean.Fragen.Feuerpolizei
 import AustrianLawLean.Fragen.FeuerpolizeiHeizung
 import AustrianLawLean.Fragen.Feuerwehr
@@ -5874,6 +5876,7 @@ import AustrianLawLean.TirCampG.Betrieb
 import AustrianLawLean.TirCampG.Bewilligung
 import AustrianLawLean.TirCampG.Strafen
 import AustrianLawLean.TirCampG.Verfahren
+import AustrianLawLean.TirFeldSchG.Feldschutz
 import AustrianLawLean.TirFischG.Anlagen
 import AustrianLawLean.TirFischG.Aufsicht
 import AustrianLawLean.TirFischG.Fischkarte

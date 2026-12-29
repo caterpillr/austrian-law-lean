@@ -1916,6 +1916,7 @@ FRAGEN_GRUPPE = {
     "Berufspruefungen": 7,  # AustrianLawLean/Fragen/Berufspruefungen.lean (NPG, ABAG)
     "Rechtsanwaltspruefung": 7,  # AustrianLawLean/Fragen/Rechtsanwaltspruefung.lean (RAPG)
     "UmwelthaftungLaender": 7,  # AustrianLawLean/Fragen/UmwelthaftungLaender.lean (Bgld. UHG, Stmk. UHG: § 16 Abs 2, § 14, § 15, § 17)
+    "FeldschutzBoden": 7,  # AustrianLawLean/Fragen/FeldschutzBoden.lean (TirFeldSchG, BgldBodSchG)
     "GrundversorgungLand": 7,  # AustrianLawLean/Fragen/GrundversorgungLand.lean (Grundversorgungsgesetze der Länder)
     "LohndumpingHinweise": 2,  # AustrianLawLean/Fragen/LohndumpingHinweise.lean (HSchG §§ 9, 11, 13, 24, 28; FWBG Anhang I, § 5a; SBBG § 5, § 8a)
     "UebergangArbeitslosigkeitPension": 2,  # AustrianLawLean/Fragen/UebergangArbeitslosigkeitPension.lean (SUG, ÜHG)

@@ -973,6 +973,7 @@
 | [`BFAVG/Privatleben.lean`](AustrianLawLean/BFAVG/Privatleben.lean) | § 9 BFA-VG (Schutz des Privat- und Familienlebens: Ausspruch, Folge, Sperre), VwGH Ra 2022/17/0201, Ra 2026/20/0426, Ra 2023/17/0076 | `ausspruch_nie_offen`, `dringend_geboten_zulaessig`, `dauerhaft_fuehrt_zu_titel`, `unter_fuenf_jahren_keine_sperre`, `acht_jahre_ohne_abs53_gesperrt`, `emrk_anschluss` |
 | [`BFAVG/Schubhaftkontrolle.lean`](AustrianLawLean/BFAVG/Schubhaftkontrolle.lean) | § 22a BFA-VG (Überprüfung der Schubhaft durch das Bundesverwaltungsgericht: Termine, Aktenvorlage) | `entscheidung_nie_frueher`, `termine_abstand_vier_wochen`, `vorlage_eine_woche_vor_termin` |
 | [`BgldBauG/Querschnitt.lean`](AustrianLawLean/BgldBauG/Querschnitt.lean) | §§ 16, 17 Bgld. BauG 1997 | `gartenhaus_randfaelle`, `ueber_schwelle_none`, `mitteilungsfrist_tage` |
+| [`BgldBodSchG/Bodenschutz.lean`](AustrianLawLean/BgldBodSchG/Bodenschutz.lean) | §§ 5, 7, 15 Burgenländisches Bodenschutzgesetz | `befristung_drei_jahre`, `wiese_ohne_hygienisierung_verboten`, `kompost_frost_nicht_verboten`, `strafe_grenzen` |
 | [`BgldBuG/Ausschank.lean`](AustrianLawLean/BgldBuG/Ausschank.lean) | §§ 6, 8, 9 Bgld BuG | `dauer_grenzen`, `dauer_sechs_monate`, `rechtzeitig_schliesst_frist` |
 | [`BgldBuG/Betrieb.lean`](AustrianLawLean/BgldBuG/Betrieb.lean) | §§ 2, 3, 4, 7, 8, 10 Bgld BuG | `zukaufHoechstmengeKg_le`, `aenderungsanzeige_grenzen` |
 | [`BgldBZG/Bienenstand.lean`](AustrianLawLean/BgldBZG/Bienenstand.lean) | §§ 3, 9, 10, 13 Bgld. Bienenzuchtgesetz | `bgld_verkehrsweg_trotz_zustimmung` |
@@ -4985,6 +4986,7 @@
 | [`TirCampG/Bewilligung.lean`](AustrianLawLean/TirCampG/Bewilligung.lean) | § 6 Abs 1 lit a bis c, § 16 Abs 1, § 17 Abs 4 TirCampG, mit Stichtagen | `kurzzeit_grenze`, `mobilheim_grenze`, `mobilheim_altbestand`, `halb_grenze`, `groesse_stichtag`, `strafe_stichtag`, `lvwg_terrassen` |
 | [`TirCampG/Strafen.lean`](AustrianLawLean/TirCampG/Strafen.lean) | § 16 Abs 1 und 3 TirCampG: Tatbestand, Höchststrafe, Gemeindeanteil | `mobilheim_ohne_anzeige_straflos`, `strafrahmen_je_tat` |
 | [`TirCampG/Verfahren.lean`](AustrianLawLean/TirCampG/Verfahren.lean) | § 4 Abs 4, 5, 8 und 9, § 6 Abs 2, § 9, § 17 Abs 3 und 5 TirCampG | `schweigen_erlaubt`, `vorher_verboten`, `spaete_untersagung`, `meldung_sonntag`, `hemmung_verlaengert_tircamp` |
+| [`TirFeldSchG/Feldschutz.lean`](AustrianLawLean/TirFeldSchG/Feldschutz.lean) | §§ 6, 7, 10 Tiroler Feldschutzgesetz 2000 | `mindestabstand_grenze`, `auftrag_fuenf_jahre`, `c_strafbar_nur_solange` |
 | [`TirFischG/Anlagen.lean`](AustrianLawLean/TirFischG/Anlagen.lean) | Tiroler Fischereigesetz 2020 §§ 34 bis 37 (Fischzucht, Angelteich, Netzgehege, Aufzuchtgewässer) | `zucht_durch_schweigen` |
 | [`TirFischG/Aufsicht.lean`](AustrianLawLean/TirFischG/Aufsicht.lean) | Tiroler Fischereigesetz 2020 §§ 39, 40, 43 (Aufsichtsorgan: Eignung, Bestätigung, Befugnisse) | `getilgt_schadet_nicht_tir` |
 | [`TirFischG/Fischkarte.lean`](AustrianLawLean/TirFischG/Fischkarte.lean) | Tiroler Fischereigesetz 2020 §§ 16, 18 (Fischerkarte ab 14) | `tirolKarteVoraussetzungen`, `versagungACDE` |
