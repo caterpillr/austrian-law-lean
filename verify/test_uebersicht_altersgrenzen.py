@@ -25,6 +25,7 @@ SOLL = [
     ("ungeboren", "§ 22 ABGB", "NOR12017712", "ABGB/Rechtsfaehigkeit", "0e5d214ae6"),
     ("kleinkindgruppeSbg", "§ 19a + § 19b S.KBBG", "LSB40030581 LSB40030204", "SbgKBBG/Gruppen", "b3300001c6"),
     ("karenz", "§ 15 + § 15a + § 15b Mutterschutzgesetz", "NOR40255811 NOR40255812 NOR40255813", "MSchG/Mutterschutz", "9a625ce290"),
+    ("noeVaterKarenz", "§ 4 NÖ Vater-Karenzurlaubsgesetz", "LNO40003188", "NOeVKG/Karenzurlaub", "49dc922676"),
     ("familienbeihilfeStufe", "§ 8 Familienlastenausgleichsgesetz", "NOR40269646", "FLAG/Familienbeihilfe", "e1902cad4e"),
     ("kindergartenpflicht", "Burgenland + Kärnten + Niederösterreich + Oberösterreich + Salzburg + Steiermark + Tirol + Vorarlberg + Wien", "LBG40026986 LKT40017880 LNO40064971 LOO40019756 LSB40030582 LST40036585 LTI40051531 LVB40043028 LWI40013501", "Altersgrenzen/Uebersicht", "acd238342c"),
     ("traktorMitfahren", "§ 106 Kraftfahrgesetz", "NOR40251915", "KFG/Mitfahren", "8cf763fb98"),
@@ -41,6 +42,7 @@ SOLL = [
     ("religionAnhoeren", "§ 2 Kindererziehungsgesetz", "NOR12121494", "RelKEG/Kindererziehung", "3e2706a511"),
     ("pflegeSpital", "§ 16 Urlaubsgesetz", "NOR40255835", "UrlG/Pflegefreistellung", "de94734d73"),
     ("spitalSteiermarkGemeinde", "§ 30b Steiermärkisches Gemeinde-Vertragsbedienstetengesetz", "LST40030908", "StmkGVBG/Freistellung", "37f73d359b"),
+    ("zuschussKaernten", "§ 8 Kärntner Familienförderungsgesetz", "LKT40019945", "KFFG/Familienzuschuss", "1afd64120f"),
     ("religionNichtGegenWillen", "§ 5 Kindererziehungsgesetz", "NOR12121497", "RelKEG/Kindererziehung", "3bbaf26eec"),
     ("fingerabdruck", "§ 8 Passgesetz", "NOR40105904", "PassG/Ausstellung", "ac46d4039e"),
     ("radAllein", "§ 65 + § 68a Straßenverkehrsordnung", "NOR40276988 NOR40276991", "StVO/Alter", "e12514b574"),
@@ -241,7 +243,7 @@ ZAHLEN = "13 drei 12 vier 207 16 18 18 212 16 0 250 9 31 18 21 18 170 24 27 18 2
 
 # Prüfsumme der Seite ohne die Tabellen der Abschnitte: Einleitung, Sprungleiste, Überschriften, Ländertabelle, Hinweise,
 # Verweise. Wer sie ändert, trägt den neuen Wert ein.
-REST = "6ea759f4df97c2ad"
+REST = "6a8162cbcc5c5292"
 
 # Die Abschnitte der Seite: Kennung im Modul, Überschrift, Text in der Sprungleiste, Anker
 ABSCHNITTE = [("bis13", "Bis 13 Jahre", "Bis 13", "bis-13-jahre"), ("mit14", "14 Jahre", "14", "14-jahre"),

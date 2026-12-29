@@ -309,6 +309,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-26",
       "dateien": [
+        "AustrianLawLean/OoeGO/Mandat.lean",
         "AustrianLawLean/OoeGO/Vorstand.lean"
       ]
     },
@@ -464,6 +465,332 @@
       "land": "Oberösterreich",
       "dateien": [
         "AustrianLawLean/OoeGO/Aufsicht.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. GO 1990",
+      "gesetzesnummer": "10000288",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LOO40027105",
+      "hash": "sha256:a53b9d2035475112de111f9a8fbfcfea5ab02866d01c26c4260383cb54ef9a1c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/OoeGO/Name.lean"
+      ],
+      "historisch": [
+        "LOO40019316"
+      ]
+    },
+    {
+      "kurz": "Oö. GO 1990",
+      "gesetzesnummer": "10000288",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "4a",
+      "dokumentnummer": "LOO40014345",
+      "hash": "sha256:68fa76f6dd5260efd574d60cb0fd1144a6df7713169cb728b5c1d6dc7c1e514f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/OoeGO/Name.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. GO 1990",
+      "gesetzesnummer": "10000288",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LOO40014346",
+      "hash": "sha256:2de603afb0d2679f23be417a99390235afdaa4b5659152124281fdf3264b2fce",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/OoeGO/Name.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. GO 1990",
+      "gesetzesnummer": "10000288",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LOO40019322",
+      "hash": "sha256:a2592222d6c42026f749c901acca574e29bb2f0e10faa716bb9c712c01f6ca55",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/OoeGO/Name.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. GO 1990",
+      "gesetzesnummer": "10000288",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LOO12003715",
+      "hash": "sha256:ef0ce5264329c1140be09f976e5eb5728126caa27e529b20ee3a744964ab104f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/OoeGO/Gemeindegebiet.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. GO 1990",
+      "gesetzesnummer": "10000288",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LOO40019318",
+      "hash": "sha256:90a6049d16bb28526b7cf73e32d10e7752fbc97d91e7b3c726514d0e1854e8e6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/OoeGO/Gemeindegebiet.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. GO 1990",
+      "gesetzesnummer": "10000288",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LOO12003717",
+      "hash": "sha256:bd85617630c3115748d7668de13947d243c4ea64d7b5110d6274e10d02121c16",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/OoeGO/Gemeindegebiet.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. GO 1990",
+      "gesetzesnummer": "10000288",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "9a",
+      "dokumentnummer": "LOO40019361",
+      "hash": "sha256:435ca358ff546a70b7151198e4cc4d84613cbed2d8f9aa1783642bd33465cabb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/OoeGO/Gemeindegebiet.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. GO 1990",
+      "gesetzesnummer": "10000288",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LOO40019319",
+      "hash": "sha256:7d32c24ce54c3f94a1ae7b85b766fae9fcd6ee33a497895a7c9ca868b631deb5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/OoeGO/Gemeindegebiet.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. GO 1990",
+      "gesetzesnummer": "10000288",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LOO40019320",
+      "hash": "sha256:5a07ac3d2f9d466cc37ce273476ddb33a4ff75f74360870926165a637ed96d06",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/OoeGO/Gemeindegebiet.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. GO 1990",
+      "gesetzesnummer": "10000288",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LOO40025954",
+      "hash": "sha256:d7a19d842d1a2c5acb7f0f00a26c4440582f532ad760f2ce6e9b08af55a8dde2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/OoeGO/Gemeindegebiet.lean"
+      ],
+      "historisch": [
+        "LOO40019321"
+      ]
+    },
+    {
+      "kurz": "Oö. GO 1990",
+      "gesetzesnummer": "10000288",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "13a",
+      "dokumentnummer": "LOO40015225",
+      "hash": "sha256:0bc7d80f70eb4b8d238e490eedcbbe78b599c3e64b41542825ab430218e2eb01",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/OoeGO/Gemeindegebiet.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. GO 1990",
+      "gesetzesnummer": "10000288",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "LOO40026256",
+      "hash": "sha256:0e97030c0c768f90dd3529ebb407b07675e7fcc12342ba36ba55da95c09998a0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/OoeGO/Mandat.lean"
+      ],
+      "historisch": [
+        "LOO40019323"
+      ]
+    },
+    {
+      "kurz": "Oö. GO 1990",
+      "gesetzesnummer": "10000288",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LOO12003728",
+      "hash": "sha256:6691a65154b258a78f010c85007671189ecd661756ba82d096ffa3156b801c9c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/OoeGO/Mandat.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. GO 1990",
+      "gesetzesnummer": "10000288",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "LOO40026258",
+      "hash": "sha256:8498596953d6ec48d16d0b597193ba7969769579ea2fff913c9fbe4900d5b057",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/OoeGO/Mandat.lean"
+      ],
+      "historisch": [
+        "LOO40019325"
+      ]
+    },
+    {
+      "kurz": "Oö. GO 1990",
+      "gesetzesnummer": "10000288",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "LOO40002350",
+      "hash": "sha256:3c56353376d967cbca838277140cdcfcf07dd61266148e22ad02e054b773a068",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/OoeGO/Mandat.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. GO 1990",
+      "gesetzesnummer": "10000288",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "LOO40019326",
+      "hash": "sha256:9d1d0df5bb382e8da8cbf2ae14879fb066dc45ce594fee6562253adf053472d0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/OoeGO/Mandat.lean"
+      ],
+      "historisch": [
+        "LOO40013593"
+      ]
+    },
+    {
+      "kurz": "Oö. GO 1990",
+      "gesetzesnummer": "10000288",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "LOO40002353",
+      "hash": "sha256:2b24d5a2159049c6cae111842841411f098b89e82bcfdc7ea0f2bb0a8b139fe7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/OoeGO/Vorstandswahl.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. GO 1990",
+      "gesetzesnummer": "10000288",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "LOO40002393",
+      "hash": "sha256:35005a477134f4509d12637d779009bea4f4a024d3b042e1addf140ef8f582c5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/OoeGO/Vorstandswahl.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. GO 1990",
+      "gesetzesnummer": "10000288",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "LOO40002394",
+      "hash": "sha256:1f7ebda84243032816e82b2087530169fa169410787b770f0701716a7ce4c15c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/OoeGO/Vorstandswahl.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. GO 1990",
+      "gesetzesnummer": "10000288",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "LOO40002395",
+      "hash": "sha256:1a2158cde1dbf0ad436f23ee6419446b674ceb4c3af5528edc2ef3f6e00a4ce1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/OoeGO/Vorstandswahl.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. GO 1990",
+      "gesetzesnummer": "10000288",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "LOO40025955",
+      "hash": "sha256:6e8a0ac4caaf4e10a6855216fb62370c3ef67ec7e2d79d20424c9a28209d869d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/OoeGO/Vorstandswahl.lean"
+      ],
+      "historisch": [
+        "LOO40002354"
       ]
     }
   ]

@@ -238,6 +238,13 @@ SOLL = [
      'https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40196055/NOR40196055.html',
      'AustrianLawLean/ASchG/Arbeitnehmerpflichten.lean',
      '· · ·'),
+    ('hinweisdaten', 'Hinweisgeber-Meldestelle (intern oder extern): personenbezogene Daten aus Hinweisen',
+     '5 Jahre aufheben, länger, solange ein schon eingeleitetes Verfahren sie braucht; danach löschen',
+     'letzte Verarbeitung oder Übermittlung', 'Pflicht',
+     '§ 8 HSchG',
+     'https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40251203/NOR40251203.html',
+     'AustrianLawLean/HSchG/Hinweisgeber.lean',
+     '· · ·'),
     ('arzt', 'Ärztin oder Arzt',
      'mindestens 10 Jahre aufheben',
      'nennt das Gesetz nicht', 'Einsicht, die erste Kopie gratis',
@@ -358,7 +365,7 @@ BEISPIELE = [
     ("12. März 2029", "tagNr 2029 3 12"), ("1. Jänner 2034", "2034 ⟨.nein, .nein⟩"), ("10. März 2036", "⟨2036, 3, 10⟩"),
 ]
 # Ab dieser Zeile (gezählt ab 0) beginnt die Berufstabelle ohne Spalte „Pflicht oder klug“.
-ERSTE_BERUFSZEILE = 32
+ERSTE_BERUFSZEILE = 33
 
 fehler: list[str] = []
 

@@ -43,7 +43,7 @@ Abfrage `ris.py judikatur "ASVG §203 Abs1" --gericht Justiz --text`.
 * **RS0084203 (OGH):** »In den Fällen, in denen durch die Änderung der Verhältnisse ein
   Rentenanspruch erst entsteht, muß der Grad der Minderung der Erwerbsfähigkeit des Versehrten durch
   mehr als drei Monate geändert werden.« Das Modell prüft nur den Regelfall (Dauer ab dem
-  Versicherungsfall), nicht die Änderung der Verhältnisse.
+  Versicherungsfall); die Änderung der Verhältnisse rechnet `ASVG/Rentenaenderung183`.
 * **RS0106723 (OGH):** Für die Bewertung des Ausmaßes des unfallbedingten Schadens kommt es »auf die
   Verhältnisse im Zeitpunkt des Eintrittes der Schädigung« an. Der Grad der Minderung der
   Erwerbsfähigkeit ist daher Eingabe des Aufrufers (Stand zum Zeitpunkt des Versicherungsfalls).

@@ -1,0 +1,221 @@
+{
+  "land": "Niederösterreich",
+  "gesetzesnummer": "20000959",
+  "indizes": [
+    "92 Sozialrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "NÖ GrundversorgungsG",
+      "gesetzesnummer": "20000959",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LNO40072723",
+      "hash": "sha256:2d269208ae2e60152d73a956037ca352a3ae72234c92e088a37b654c2a8b4860",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/NOeGrvG/Gesetz.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ GrundversorgungsG",
+      "gesetzesnummer": "20000959",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LNO40015352",
+      "hash": "sha256:c9411881dd885754310f5a70830a57af7dc30adcf47cd80328df08dbeffd16e0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/NOeGrvG/Gesetz.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ GrundversorgungsG",
+      "gesetzesnummer": "20000959",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LNO40063205",
+      "hash": "sha256:3e33d0612cd5d1be8e4e69ad32e90d3203daf8b748eb5eb08dfe26c37061b4aa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/NOeGrvG/Gesetz.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ GrundversorgungsG",
+      "gesetzesnummer": "20000959",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LNO40072726",
+      "hash": "sha256:545348d08088cec14edff517fd368ab63b32251886571c62188a69b78dfd48d3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/NOeGrvG/Gesetz.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ GrundversorgungsG",
+      "gesetzesnummer": "20000959",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LNO40072728",
+      "hash": "sha256:f0be481e5b9a4d9e006b72b635637bab59e0bf6721fc5139937e35e3b55785e3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/NOeGrvG/Gesetz.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ GrundversorgungsG",
+      "gesetzesnummer": "20000959",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "7a",
+      "dokumentnummer": "LNO40049870",
+      "hash": "sha256:fb01d02d57f65308b32192a9741cb6ac8ee156efd3240eea5f2ad22905bde81b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/NOeGrvG/Gesetz.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ GrundversorgungsG",
+      "gesetzesnummer": "20000959",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LNO40072733",
+      "hash": "sha256:46546734a0fbe5c9d9ad5de9923e53ad2d0cd63e8b6256dcea77aa2a7b1835d0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/NOeGrvG/Gesetz.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ GrundversorgungsG",
+      "gesetzesnummer": "20000959",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LNO40009752",
+      "hash": "sha256:3d758532c2d3a7b949ddf5c8e2c8943553784a2d3491e15084390b033fcd0137",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/NOeGrvG/Gesetz.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ GrundversorgungsG",
+      "gesetzesnummer": "20000959",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LNO40009753",
+      "hash": "sha256:7a747a189ec5c489875f57fd919e390bc0e2065e144b1c2db542300ffe6174a4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/NOeGrvG/Gesetz.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ GrundversorgungsG",
+      "gesetzesnummer": "20000959",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LNO40009755",
+      "hash": "sha256:45acae70258b90b2af340bb8754f8de3de03697b94daefb85bb37eb9ee32fcfe",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/NOeGrvG/Gesetz.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ GrundversorgungsG",
+      "gesetzesnummer": "20000959",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LNO40009757",
+      "hash": "sha256:292c509943d858786d244d684bf86feef6819f762b5bb6fc67c8463d1da600bc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/NOeGrvG/Gesetz.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ GrundversorgungsG",
+      "gesetzesnummer": "20000959",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LNO40072742",
+      "hash": "sha256:55952db9242bb77437f221bf00e7a9fdba889cb956855053b7369fe4919057d9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/NOeGrvG/Gesetz.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ GrundversorgungsG",
+      "gesetzesnummer": "20000959",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "LNO40009765",
+      "hash": "sha256:d7efd85a9eed25f40955f0a8fbddf59bb4ff46f06c9e45032af83d38375137d6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/NOeGrvG/Gesetz.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ GrundversorgungsG",
+      "gesetzesnummer": "20000959",
+      "land": "Niederösterreich",
+      "dateien": [
+        "AustrianLawLean/NOeGrvG/Gesetz.lean"
+      ],
+      "art": "§",
+      "nummer": "0",
+      "dokumentnummer": "LNO40072755",
+      "ohne_normtext": "2026-12-29"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "NÖ GrundversorgungsG §3",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/NOeGrvG/Gesetz.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "NÖ GrundversorgungsG §12",
+      "gericht": "Lvwg",
+      "dateien": [
+        "AustrianLawLean/NOeGrvG/Gesetz.lean"
+      ]
+    }
+  ]
+}

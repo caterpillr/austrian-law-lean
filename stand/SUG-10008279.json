@@ -1,0 +1,167 @@
+{
+  "gesetzesnummer": "10008279",
+  "indizes": [
+    "62 Arbeitsmarktverwaltung"
+  ],
+  "normen": [
+    {
+      "kurz": "SUG",
+      "gesetzesnummer": "10008279",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40124849",
+      "hash": "sha256:379ac50824f7e95dba6822fec4a0a80496fbc778d805e0b327931041a6efb113",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "historisch": [
+        "NOR40059378"
+      ],
+      "dateien": [
+        "AustrianLawLean/SUG/Anspruch.lean"
+      ]
+    },
+    {
+      "kurz": "SUG",
+      "gesetzesnummer": "10008279",
+      "art": "§",
+      "nummer": "1a",
+      "dokumentnummer": "NOR40235910",
+      "hash": "sha256:283f44cf068059377f43aa353f5bd908adec3473303ae958b0497c6629a41920",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/SUG/Anspruch.lean"
+      ]
+    },
+    {
+      "kurz": "SUG",
+      "gesetzesnummer": "10008279",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40009822",
+      "hash": "sha256:2cddd8ed5d9ee881e1fda1d2b9ced29c076fc29abf59a346e21be7ab9e5ad1c1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/SUG/Leistung.lean"
+      ]
+    },
+    {
+      "kurz": "SUG",
+      "gesetzesnummer": "10008279",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40108835",
+      "hash": "sha256:35711c2a93743e9c314728ac86ed8f46cb5cc9b4cad73f1d9d773ab44e6fb74d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/SUG/Anspruch.lean"
+      ]
+    },
+    {
+      "kurz": "SUG",
+      "gesetzesnummer": "10008279",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40124850",
+      "hash": "sha256:0ac0c3f367968d473b3c70988683dfcdfb60033b38eab5ec87a2886eb193d867",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/SUG/Leistung.lean"
+      ]
+    },
+    {
+      "kurz": "SUG",
+      "gesetzesnummer": "10008279",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR12096596",
+      "hash": "sha256:039b563d76610a6d46b7fecee2e534b383cea5cb4501699e551e77e821c7f0c7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/SUG/Anspruch.lean"
+      ]
+    },
+    {
+      "kurz": "SUG",
+      "gesetzesnummer": "10008279",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40210887",
+      "hash": "sha256:a696c262d488d2fed6a74cace8359df332714c2a7f1510ca91e992f0ecc7c2ae",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/SUG/Leistung.lean"
+      ]
+    },
+    {
+      "kurz": "SUG",
+      "gesetzesnummer": "10008279",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40210890",
+      "hash": "sha256:3dcb1887d4a58c9807838c561c26f27bbb217884112382eda2595d1a8a569df9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/SUG/Leistung.lean"
+      ]
+    },
+    {
+      "kurz": "SUG",
+      "gesetzesnummer": "10008279",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40210891",
+      "hash": "sha256:e1262a28dc62d9cf7adfd8ea94493ef7cae493f9ebeeb949539dcb1e9578cea6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/SUG/Anspruch.lean"
+      ]
+    },
+    {
+      "kurz": "SUG",
+      "gesetzesnummer": "10008279",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40108836",
+      "hash": "sha256:00d856d748eae62a5fcff5a3993da776e663b67dc23c0970747f4ca14a390cdc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/SUG/Leistung.lean"
+      ]
+    },
+    {
+      "kurz": "SUG",
+      "gesetzesnummer": "10008279",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR40210893",
+      "hash": "sha256:748f68f182565685cfb2f5d9bb39119e3073e3e45f3fcdf6f5422f843fd82b58",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/SUG/Leistung.lean"
+      ]
+    },
+    {
+      "kurz": "SUG",
+      "gesetzesnummer": "10008279",
+      "art": "Art",
+      "nummer": "5",
+      "dokumentnummer": "NOR40235911",
+      "hash": "sha256:bd9499481611884ad2df3d69e27a9125a81c2efe6e602610a610fba02a3fa865",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/SUG/Anspruch.lean"
+      ]
+    }
+  ]
+}

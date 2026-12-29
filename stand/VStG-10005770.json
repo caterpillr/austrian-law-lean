@@ -212,6 +212,7 @@
         "AustrianLawLean/KtnCPG/Strafen.lean",
         "AustrianLawLean/NOeCPG/Strafen.lean",
         "AustrianLawLean/OoeFLG/Wirkungen.lean",
+        "AustrianLawLean/PsychThG/Strafen.lean",
         "AustrianLawLean/SKAG/Betrieb.lean",
         "AustrianLawLean/StKAG/Betrieb.lean",
         "AustrianLawLean/StmkLBG/Strafen.lean",
@@ -393,7 +394,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
-        "AustrianLawLean/NOeCPG/Strafen.lean"
+        "AustrianLawLean/NOeCPG/Strafen.lean",
+        "AustrianLawLean/PsychThG/Strafen.lean"
       ]
     },
     {
