@@ -1,10 +1,12 @@
-import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Heilvorkommen.Fristen
 
 /-!
-# Tiroler Heilvorkommen- und Kurortegesetz 2004 (Tir. HKG): Nachweise, Nutzungsbewilligung, Sperre, Strafe
+# Tiroler Heilvorkommen- und Kurortegesetz 2004 (Tir. HKG): Nachweise, Fristen, Nutzungsbewilligung, Sperre, Strafe
 
 Fassung: RIS, Landesrecht Tirol, Gesetzesnummer `20000191`, Stand der Abfrage 29. Dezember 2026 (LGBl. Nr. 24/2004 in der geltenden Fassung).
-Dokumentnummern: § 6 `LTI40035769` (seit 1. Januar 2014), § 17 `LTI40049873` (seit 1. Januar 2024), § 25 `LTI40049877` (seit 1. Januar 2024).
+Dokumentnummern: § 2 `LTI40043257` (seit 1. Januar 2020), § 6 `LTI40035769` (seit 1. Januar 2014), § 8 `LTI40033665`, § 14 `LTI40033669`
+(beide seit 25. April 2012), § 11 `LTI40043259` (seit 1. Januar 2020), § 17 `LTI40049873`, § 18 `LTI40049874`, § 19
+`LTI40049875`, § 25 `LTI40049877` (seit 1. Januar 2024).
 
 Zitate (wörtlich nach dem RIS-Text):
 * **§ 6 Abs 3 Tir. HKG:** „Die Nachweise dürfen im Zeitpunkt der Antragstellung nicht älter als ein Jahr sein.“
@@ -12,6 +14,11 @@ Zitate (wörtlich nach dem RIS-Text):
 * **§ 6 Abs 5 Tir. HKG:** „Eine Nutzungsbewilligung nach Abs. 1 darf nur erteilt werden, wenn a) die Anerkennung nach § 2 vorliegt, b) die hygienisch und technisch einwandfreie Fassung der Heilquellen […] nachgewiesen wird, c) bei ortsgebundener Nutzung eines Heilvorkommens gewährleistet ist, dass auch am Ort der Anwendung der Mindestgehalt […] vorhanden ist […] und d) bei ortsgebundener Nutzung ein behindertengerechter Betrieb gewährleistet ist.“
 * **§ 17 Abs 1 Tir. HKG:** Die Bezirksverwaltungsbehörde hat „die teilweise oder gänzliche Sperre von Kuranstalten zu verfügen, wenn die Kuranstalt ohne die nach § 16 Abs. 1 oder 10 erforderliche Bewilligung betrieben wird.“ Sie „kann“ die Sperre verfügen, wenn „die Bedingungen oder Auflagen der Bewilligung nicht erfüllt sind, dieser Missstand nicht in einer für den Kurbetrieb angemessenen Frist behoben wird und dadurch der ordnungsgemäße Betrieb der Kuranstalt nicht mehr gewährleistet ist.“
 * **§ 25 Abs 1 Tir. HKG:** „ist von der Bezirksverwaltungsbehörde mit einer Geldstrafe bis zu 5.000,- Euro zu bestrafen. Der Versuch ist strafbar.“
+* **§ 2 Abs 3 und 7 Tir. HKG:** „Die Nachweise dürfen im Zeitpunkt der Antragstellung nicht älter als ein Jahr sein.“ Neue Indikationen sind „mindestens sechs Monate vorher“ anzuzeigen; sie „gelten als anerkannt, wenn die Bezirksverwaltungsbehörde nicht binnen sechs Monaten nach dem Einlangen der Anzeige ihre Anführung oder Anwendung untersagt oder wenn sie ihrer Anführung oder Anwendung ausdrücklich zustimmt.“
+* **§ 8 Abs 1 Tir. HKG:** „mindestens alle 20 Jahre eine Vollanalyse entsprechend der Anlage III bzw. V und mindestens alle fünf Jahre eine Kontrollanalyse“
+* **§ 14 Abs 1 Tir. HKG:** Gemeinden heilklimatischer Kurorte und Luftkurorte haben „alle fünf Jahre ein Gutachten darüber erstellen zu lassen“.
+* **§ 18 Abs 2 Tir. HKG:** „Wird der Betrieb nicht innerhalb von zwei Monaten nach dem Einlangen der Anzeige untersagt oder stimmt die Behörde ausdrücklich zu, so gilt der Betrieb durch den neuen Rechtsträger als genehmigt.“
+* **§ 19 Abs 3 Tir. HKG:** Die Kuranstaltsordnung gilt als genehmigt, wenn sie „nicht innerhalb von zwei Monaten nach dem Einlangen der Anzeige für unzulässig erklärt“ wird oder die Behörde ausdrücklich zustimmt.
 
 Annahmen (Lesarten):
 (1) Monate und Jahre sind kalendarisch gerechnet (Klemmregel des Grundlagenmoduls). Der Jahrestag zählt noch als aktuell (Grenze eingeschlossen; Lesart).
@@ -19,10 +26,13 @@ Annahmen (Lesarten):
 (3) § 6 Abs 5 lit c und d gelten nur bei ortsgebundener Nutzung; bei anderer Nutzung entfallen sie.
 (4) § 17 Abs 1 Satz 1 („zu verfügen“) verlangt die Sperre; Satz 2 („kann“) gibt eine Befugnis. Die Befugnis ist nicht die Pflicht.
 (5) Die Fassung von § 25 gilt seit 1. Januar 2024; für frühere Taten gibt das Modell `none` aus.
+(6) Fristenden an freien Tagen und das Frühjahr 2020 behandelt `Heilvorkommen.Fristen`. Das Nachweisalter ist keine laufende Frist und wird nicht verschoben.
 
 ## Geltungsbeginn
 
-§ 6 gilt in der Fassung seit 1. Januar 2014 (LTI40035769), § 17 und § 25 seit 1. Januar 2024 (LTI40049873, LTI40049877). Nachweis und Strafe haben einen Stichtag; die Funktionen zu § 6 Abs 5 und zu § 17 haben keinen Stichtag und gelten nur für die Fassungen ab 2024 (§ 17) bzw. 2014 (§ 6 Abs 5), die gelesen sind.
+§ 6 gilt in der Fassung seit 1. Januar 2014, § 2 und § 11 seit 1. Januar 2020, § 8 und § 14 seit 25. April 2012, § 17 bis § 19 und § 25 seit 1. Januar 2024. Frist-, Nachweis- und Strafefunktionen geben für ältere Sachverhalte `none` aus; die Funktionen zu § 6 Abs 5 und § 17 haben keinen Stichtag und gelten für die gelesenen Fassungen.
+
+**Altbestand (§ 24 Abs 1):** Vor dem Inkrafttreten erteilte Bewilligungen, Erklärungen, Genehmigungen und Anerkennungen bleiben bestehen; für ihre Zurücknahme gilt § 9 sinngemäß. „Ohne Bewilligung“ bei `sperre` meint auch nicht ohne eine solche alte Bewilligung.
 
 ## Rechtsprechung
 
@@ -36,23 +46,25 @@ Im RIS unter dem Titel des Gesetzes abgefragt (Stand 29. Dezember 2026): keine E
 
 ## Nicht modelliert
 
-* § 1 bis § 5 (Begriffe, Anerkennung als Heilquelle, Peloid, sonstige Vorkommen): Tatsachen, nicht modelliert.
+* § 1, § 3 bis § 5 und § 2 Abs 1, 2, 4 bis 6 und 8 (Begriffe, Anerkennung, Kundmachung, Verbote): Tatsachen und Wertungen.
 * § 6 Abs 1 und 2 (Antrag und Bewilligungspflicht), § 6 Abs 6 (Vertriebsbewilligung) und § 6 Abs 7 (Kennzeichnung): nicht modelliert.
-* § 7 bis § 10 (Bezeichnung, wiederkehrende Analysen, Zurücknahme, Information der Landesregierung): nicht modelliert. § 9 (Zurücknahme) ist eine Wertung.
-* § 11 bis § 15 (Kurorte, heilklimatischer Kurort, Gutachten über klimatische Veränderungen, Zurücknahme): nicht modelliert.
+* § 7, § 9, § 10 (Bezeichnung, Zurücknahme, Information der Landesregierung): Wertungen und Behördenpflichten.
+* § 11 außer Arzt- und Apotheken-Schwelle, § 12, § 13, § 15 (Kurorte, Zurücknahme): Wertungen (`Heilvorkommen.Fristen.arztGanzjaehrig`, `Heilvorkommen.Fristen.apothekeGenuegt`).
 * § 16 (Betriebsbewilligung, Antrag, Wirtschaftskammer, elektronische Zustellung): nur Abs 1 als Ursprung der Sperre, sonst nicht modelliert.
 * § 17 Abs 2 und 3 (Sperre bei Missständen nach § 20 Abs 5; Aufhebung auf Antrag): nicht modelliert.
-* § 18 bis § 23a (Verpachtung, Kuranstaltsordnung, sanitäre Aufsicht, Verschwiegenheit, Zurücknahme, Enteignung, Datenverarbeitung): nicht modelliert.
+* § 18 Abs 1 und 3, § 19 Abs 1, 2 und 4 (Anzeigepflichten ohne Frist, Inhalt), § 20 bis § 23a (Aufsicht, Verschwiegenheit, Zurücknahme, Enteignung, Datenverarbeitung): Wertungen und Verfahren.
 * § 24 (Übergangsbestimmungen) und § 26 (Schlussbestimmungen, Außerkrafttreten des Gesetzes LGBl. Nr. 55/1961): nicht modelliert.
 * § 25 Abs 1 Tatbestände lit a bis l und Abs 2 (Verfall): nicht modelliert.
 * Die Fassungen vor den genannten Daten (§ 6 seit 2014, § 17 und § 25 seit 2024) sind nicht gelesen.
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: § 6 Abs 3 und 5, § 17 Abs 1, § 25 Abs 1 Tir. HKG | `nutzung_tirol_ohne_anerkennung`, `sperre_maengel_nur_kann`
+-- Modultabelle: §§ 2, 6, 8, 11, 14, 17, 18, 19, 25 Tir. HKG | `nutzung_tirol_ohne_anerkennung`, `zustimmung_oder_ablauf`
 
 namespace AustrianLawLean.TirHKG.Heilvorkommen
 
 open AustrianLawLean.Grundlagen
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.Heilvorkommen.Fristen
 
 /-- Geltungsbeginn der Fassung der Nachweisregel (Dokumentnummer und Fassungsdatum siehe Dateikopf). -/
 def geltungsbeginnNachweis : Datum := ⟨2014, 1, 1⟩
@@ -124,5 +136,59 @@ theorem strafrahmen_vor_fassung : strafrahmen ⟨2023, 12, 31⟩ = none := by de
 
 /-- Beispiel: Tat am 1. Januar 2024. -/
 example : strafrahmen ⟨2024, 1, 1⟩ = some 500000 := by decide
+
+/-- „Gilt als anerkannt“ bzw. „genehmigt“, wenn die Behörde nicht binnen `n` Monaten untersagt oder wenn sie ausdrücklich
+zustimmt. `ja`: gilt so; `nein`: untersagt oder die Frist läuft noch; `offen`: Fristablauf offen. `none` bei
+unmöglichen Eingaben, auch bei Zustimmung und Untersagung zugleich. -/
+def giltAls (einlangen : Datum) (n : Nat) (untersagtAm : Option Datum) (zugestimmt : Bool) (pruefTag : Datum) :
+    Option Wertung :=
+  match monatsFiktion einlangen n untersagtAm pruefTag with
+  | none => none
+  | some stand =>
+    if zugestimmt then (if untersagtAm.isSome then none else some .ja)
+    else match stand with
+      | .fiktion => some .ja
+      | .fraglich => some .offen
+      | .erledigt => some .nein
+      | .nochOffen => some .nein
+
+/-- § 2 Abs 7 Tir. HKG: Stand der angezeigten neuen Indikationen (sechs Monate). -/
+def indikationenAnerkannt (einlangen : Datum) (untersagtAm : Option Datum) (zugestimmt : Bool) (pruefTag : Datum) :
+    Option Wertung :=
+  if Datum.le ⟨2020, 1, 1⟩ einlangen then giltAls einlangen 6 untersagtAm zugestimmt pruefTag else none
+
+/-- § 2 Abs 7 Tir. HKG: Ist die Anzeige rechtzeitig („mindestens sechs Monate vorher“)? -/
+def indikationenAnzeigeRechtzeitig (anzeige beginn : Datum) : Option Wertung :=
+  if Datum.le ⟨2020, 1, 1⟩ anzeige then some (vorlauf anzeige beginn 6) else none
+
+/-- § 18 Abs 2 Tir. HKG: Betrieb durch den neuen Rechtsträger genehmigt (zwei Monate)? -/
+def uebergangGenehmigt (einlangen : Datum) (untersagtAm : Option Datum) (zugestimmt : Bool) (pruefTag : Datum) :
+    Option Wertung :=
+  if Datum.le geltungsbeginnStrafe einlangen then giltAls einlangen 2 untersagtAm zugestimmt pruefTag else none
+
+/-- § 19 Abs 3 Tir. HKG: Kuranstaltsordnung genehmigt (zwei Monate)? -/
+def kuranstaltsordnungGenehmigt (einlangen : Datum) (unzulaessigAm : Option Datum) (zugestimmt : Bool) (pruefTag : Datum) :
+    Option Wertung :=
+  if Datum.le geltungsbeginnStrafe einlangen then giltAls einlangen 2 unzulaessigAm zugestimmt pruefTag else none
+
+/-- § 14 Abs 1 Tir. HKG: spätester Tag des nächsten Klimagutachtens, fünf Jahre nach dem letzten (**Lesart**: ab dem
+letzten Gutachten). -/
+def klimagutachtenSpaetestens (letztes : Datum) : Datum := Datum.plusJahre letztes 5
+
+/-- Zustimmung wirkt sofort, ohne sie erst der Ablauf der zwei Monate. -/
+theorem zustimmung_oder_ablauf :
+    uebergangGenehmigt ⟨2026, 3, 2⟩ none true ⟨2026, 3, 3⟩ = some .ja ∧
+    uebergangGenehmigt ⟨2026, 3, 2⟩ none false ⟨2026, 5, 4⟩ = some .offen ∧
+    uebergangGenehmigt ⟨2026, 3, 2⟩ none false ⟨2026, 5, 5⟩ = some .ja ∧
+    uebergangGenehmigt ⟨2026, 3, 2⟩ (some ⟨2026, 4, 1⟩) false ⟨2026, 6, 1⟩ = some .nein ∧
+    uebergangGenehmigt ⟨2026, 3, 2⟩ (some ⟨2026, 4, 1⟩) true ⟨2026, 6, 1⟩ = none := by decide +kernel
+
+/-- Weitere Beispiele zu §§ 2, 14 und 19. -/
+example : indikationenAnerkannt ⟨2026, 3, 2⟩ none false ⟨2026, 9, 3⟩ = some .ja ∧
+    indikationenAnerkannt ⟨2026, 3, 2⟩ none false ⟨2026, 9, 2⟩ = some .nein ∧
+    indikationenAnzeigeRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 9, 2⟩ = some .ja ∧
+    indikationenAnzeigeRechtzeitig ⟨2026, 3, 3⟩ ⟨2026, 9, 2⟩ = some .nein ∧
+    kuranstaltsordnungGenehmigt ⟨2023, 12, 31⟩ none true ⟨2024, 1, 2⟩ = none ∧
+    klimagutachtenSpaetestens ⟨2026, 3, 2⟩ = ⟨2031, 3, 2⟩ := by decide +kernel
 
 end AustrianLawLean.TirHKG.Heilvorkommen

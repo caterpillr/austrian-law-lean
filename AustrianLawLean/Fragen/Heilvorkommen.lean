@@ -23,8 +23,8 @@ mit diesem Nachweis gestellt werden?
 theorem frage_kaernten_nachweis : nachweisAktuell ⟨2026, 3, 1⟩ ⟨2027, 3, 2⟩ = some false := by decide
 
 open AustrianLawLean.KHKG.Heilvorkommen in
-/-- **Frage:** Kärnten: Ein Kurort mit 1000 Kurgästen im Jahr: Muss ein Arzt dort anwesend sein?
-    **Antwort:** Ja, ab 1000 Kurgästen im Jahr muss ein Arzt dauernd im Kurort sein (§ 23 Abs 1 lit d K-HKG). -/
+/-- **Frage:** Kärnten: Ein Kurort mit 1000 Kurgästen im Jahr: Kann ein Gebiet nur dann zum Kurort erklärt werden, wenn dort dauernd ein Arzt anwesend ist?
+    **Antwort:** Ja, ab 1000 Kurgästen im Jahr ist das eine Voraussetzung der Erklärung zum Kurort (§ 23 Abs 1 Z 3 lit d K-HKG). -/
 theorem frage_kaernten_arzt : arztRegel 1000 = .arztImKurort := by decide
 
 open AustrianLawLean.NoeHKG.Heilvorkommen in
@@ -42,24 +42,24 @@ theorem frage_noe_kenntnis : kenntnisArzt 13 = none := by decide
 open AustrianLawLean.OoeHKG.Heilvorkommen in
 /-- **Frage:** Oberösterreich: Darf ich für ein anerkanntes Heilvorkommen werben und dabei fälschlich den Eindruck erwecken, dass regelmäßig ein Erfolg zu erwarten ist?
     **Antwort:** Nein, diese Irreführung ist nach § 16 Abs 2 Z 2 Oö. HKG nicht zulässig. -/
-theorem frage_ooe_werbung : werbungStand true true false true false = .unzulaessig := by decide
+theorem frage_ooe_werbung : werbungStand true false true false true false = .unzulaessig := by decide
 
 open AustrianLawLean.OoeHKG.Heilvorkommen in
-/-- **Frage:** Oberösterreich: Muss die Anerkennung zurückgenommen werden, wenn ein schwerer Mangel trotz Aufforderung nicht behoben wird?
-    **Antwort:** Ja, in Oberösterreich ist die Zurücknahme dann Pflicht (§ 18 Z 4 Oö. HKG). -/
+/-- **Frage:** Oberösterreich: Muss eine nach dem Oö. HKG erteilte Anerkennung zurückgenommen werden, wenn ein schwerer Mangel trotz Aufforderung nicht behoben wird?
+    **Antwort:** Ja, die Zurücknahme ist dann Pflicht (§ 18 Z 4 Oö. HKG). Für vor dem Gesetz anerkannte Vorkommen gibt es nur die Befugnis (§ 21 Abs 2). -/
 theorem frage_ooe_zuruecknahme : zuruecknahme false false false true = .pflicht := by decide
 
 open AustrianLawLean.SbgHKG.Heilvorkommen in
 /-- **Frage:** Salzburg: Gilt eine Nutzungsbewilligung als erteilt, wenn drei Monate lang kein Bescheid kommt?
-    **Antwort:** Offen. Die Fiktion des § 6 Abs 4a Sbg. HKG gilt seit dem 28. Dezember 2009 (§ 35 Abs 1); ihr Verhältnis zu den
-    Voraussetzungen des Abs 4 regelt der Text nicht. Bei einem Antrag vom 31. März 2026 endet die Entscheidungsfrist am 30. Juni 2026,
-    frühestens am 1. Juli 2026 gilt die Bewilligung als erteilt. -/
-theorem frage_sbg_fiktion : fiktionFrueheste ⟨2026, 3, 31⟩ = ⟨2026, 7, 1⟩ := by decide
+    **Antwort:** Ja, nach dem Wortlaut (§ 6 Abs 4a Sbg. HKG): Bei einem Antrag vom 31. März 2026 ab dem 1. Juli 2026. Wie
+    sich das zu den Voraussetzungen des Abs 4 verhält, regelt der Text nicht. -/
+theorem frage_sbg_fiktion :
+    fiktionStand ⟨2026, 3, 31⟩ none ⟨2026, 7, 1⟩ = some .fiktion := by decide +kernel
 
 open AustrianLawLean.SbgHKG.Heilvorkommen in
-/-- **Frage:** Salzburg: Muss ein Heilklima-Kurort alle zehn Jahre ein Klimagutachten vorlegen?
-    **Antwort:** Offen. § 16 Abs 1 Sbg. HKG verlangt alle zehn Jahre ein Gutachten; wann die Frist beginnt, sagt der Text nicht. Rechnerisch ergibt sich vom 29. Februar 2016 der 28. Februar 2026. -/
-theorem frage_sbg_klima : klimagutachtenFaellig ⟨2016, 2, 29⟩ = ⟨2026, 2, 28⟩ := by decide
+/-- **Frage:** Salzburg: Muss ein heilklimatischer Kurort alle zehn Jahre ein Klimagutachten vorlegen?
+    **Antwort:** Ja (§ 16 Abs 1 Sbg. HKG). Ab wann die zehn Jahre laufen, sagt der Text nicht. -/
+theorem frage_sbg_klima : klimagutachtenPflicht .heilklimatisch = some true := by decide
 
 open AustrianLawLean.TirHKG.Heilvorkommen in
 /-- **Frage:** Tirol: Darf ich eine Kuranstalt ohne Betriebsbewilligung weiterbetreiben, bis die Sperre verfügt wird?
@@ -70,5 +70,26 @@ open AustrianLawLean.TirHKG.Heilvorkommen in
 /-- **Frage:** Tirol: Kann eine ortsgebundene Nutzung eines Heilvorkommens bewilligt werden, wenn der Betrieb nicht behindertengerecht ist?
     **Antwort:** Nein, eine Nutzungsbewilligung darf nach § 6 Abs 5 lit d Tir. HKG dann nicht erteilt werden. -/
 theorem frage_tirol_behindertengerecht : nutzungAbs5 true true true true false = .nichtErteilbar := by decide
+
+open AustrianLawLean.NoeHKG.Heilvorkommen in
+/-- **Frage:** Niederösterreich: Muss die Anerkennung eines schon vor dem Gesetz anerkannten Heilvorkommens zurückgenommen
+werden, wenn es versiegt ist?
+    **Antwort:** Nein, für diesen Altbestand gibt § 28 Abs 2 NÖ HKG nur eine Befugnis („kann“). -/
+theorem frage_noe_altbestand : zuruecknahmeAltbestand true false false = .kann := by decide
+
+open AustrianLawLean.OoeHKG.Heilvorkommen in
+/-- **Frage:** Oberösterreich: Darf für ein schon vor dem Gesetz anerkanntes Heilvorkommen ohne neue Anerkennung sachlich
+geworben werden?
+    **Antwort:** Offen. Nach § 21 Abs 1 Oö. HKG braucht es keine neue Anerkennung, § 16 Abs 1 verlangt aber eine
+    Anerkennung „gemäß § 2 Abs. 1“. -/
+theorem frage_ooe_altbestand_werbung : werbungStand false true true false false false = .offen := by decide
+
+open AustrianLawLean.TirHKG.Heilvorkommen in
+/-- **Frage:** Tirol: Gilt der Betrieb einer Kuranstalt durch einen neuen Rechtsträger als genehmigt, wenn die Behörde
+zwei Monate lang schweigt?
+    **Antwort:** Ja, nach Ablauf von zwei Monaten ab Einlangen der Anzeige ohne Untersagung (§ 18 Abs 2 Tir. HKG), bei
+    einer Anzeige vom 2. März 2026 also jedenfalls am 5. Mai 2026. -/
+theorem frage_tirol_uebergang : uebergangGenehmigt ⟨2026, 3, 2⟩ none false ⟨2026, 5, 5⟩ = some .ja := by
+  decide +kernel
 
 end AustrianLawLean.Fragen.Heilvorkommen

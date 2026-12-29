@@ -1,11 +1,13 @@
-import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Heilvorkommen.Fristen
 
 /-!
-# NÖ Heilvorkommen- und Kurortegesetz 1978 (NÖ HKG): Nachweise, Kurort-Ausbildung, Erste Hilfe, Zurücknahme, Strafe
+# NÖ Heilvorkommen- und Kurortegesetz 1978 (NÖ HKG): Nachweise, Fristen, Kurort-Arzt, Ausbildung, Erste Hilfe, Zurücknahme, Strafe
 
 Fassung: RIS, Landesrecht Niederösterreich, Gesetzesnummer `20000627`, Stand der Abfrage 29. Dezember 2026.
 Dokumentnummern der hier zitierten Bestimmungen: § 2 `LNO40045041` (seit 1. Januar 2020), § 6 `LNO40045045` (seit 1. Januar 2020),
-§ 11 `LNO40052165` (seit 18. November 2020), § 23 `LNO40045062` (seit 1. Januar 2020), § 26 `LNO40005171` (seit 1. Januar 2015).
+§ 8 `LNO40045047` (seit 1. Januar 2020), § 11 `LNO40052165` (seit 18. November 2020), § 12 `LNO40052166` (seit 18. November
+2020), § 13 `LNO40045052` (seit 1. Januar 2020), § 15 `LNO40005159` (seit 1. Januar 2015), § 16 `LNO40045055`, § 23
+`LNO40045062` (beide seit 1. Januar 2020), § 26 `LNO40005171`, § 28 `LNO40005175` (beide seit 1. Januar 2015).
 
 Zitate (wörtlich nach dem RIS-Text):
 * **§ 2 Abs 3 NÖ HKG:** „Die Nachweise dürfen im Zeitpunkte der Antragstellung nicht älter als ein Jahr sein.“
@@ -14,6 +16,12 @@ Zitate (wörtlich nach dem RIS-Text):
 * **§ 11 Abs 2 lit g NÖ HKG:** „als fachlich qualifiziert gelten Personen, die einen Erste Hilfe Kurs im Ausmaß von 16 Stunden und einen Sanitätsgrundkurs im Ausmaß von 40 Stunden absolviert haben“
 * **§ 23 Abs 1 und 2 NÖ HKG:** Zurücknahme „ist […] zurückzunehmen“, wenn „eine für die Anerkennung oder Erteilung der Bewilligung vorgeschriebene Voraussetzung weggefallen ist oder ein ursprünglich bestandener und noch fortdauernder Mangel nachträglich hervorkommt“; sie „können […] zurückgenommen werden“, wenn „sonstige schwerwiegende Mängel, die geeignet sind, die erwartete Heilwirkung zu beeinträchtigen, trotz Aufforderung innerhalb einer festgesetzten angemessenen Frist nicht behoben werden“.
 * **§ 26 Abs 2 NÖ HKG:** „mit Geld bis zu € 2.200,-, im Falle der Uneinbringlichkeit der Geldstrafe mit Arrest bis 1 Monat zu bestrafen.“
+* **§ 8 Abs 3 lit d Z 3 NÖ HKG:** „bei einer Jahresfrequenz von weniger als 500 Kurgästen die dauernde Anwesenheit eines Arztes wenigstens während der Saison“
+* **§ 12 Abs 3 NÖ HKG:** „ein geeigneter Stellvertreter binnen einer Frist von drei Monaten, gerechnet vom Tode des bisher Berechtigten, nicht bestellt“
+* **§ 13 Abs 3 NÖ HKG:** „Die Kuranstaltenordnung und jede wesentliche Änderung derselben ist der Bezirksverwaltungsbehörde zwei Monate vor Inkrafttreten anzuzeigen.“
+* **§ 15 Abs 1 NÖ HKG:** „mindestens alle zwanzig Jahre eine Vollanalyse (Anhänge III, IV und VI) und mindestens alle fünf Jahre eine Kontrollanalyse“
+* **§ 16 Abs 1 und 2 NÖ HKG:** „binnen sechs Monaten nach Anerkennung als Heilvorkommen“, „ein höchstens sechs Monate altes Gutachten“; „soweit die Landesregierung nicht binnen sechs Monaten nach Erhalt der Meldung deren Anführung oder Anwendung untersagt“
+* **§ 28 Abs 2 NÖ HKG** (Altbestand): Anerkennung oder Nutzung „kann von der Landesregierung zurückgenommen bzw. untersagt werden“.
 
 Annahmen (Lesarten):
 (1) Monate werden kalendarisch gerechnet, mit der Klemmregel des Grundlagenmoduls (fehlt der Tag im Zielmonat, gilt der letzte Tag dieses Monats).
@@ -21,11 +29,15 @@ Annahmen (Lesarten):
 (3) § 11 Abs 2 lit e nennt das Zertifikat mit „insbesondere“: es ist ein Beispiel für den Nachweis der Kenntnisse, nicht der einzige. Ohne Zertifikat ist die Kenntnis nicht widerlegt, sondern offen.
 (4) § 11 Abs 2 lit g sagt „gelten als“ nur für die Kurse; andere Nachweise schließt der Satz nicht aus. Ohne die beiden Kurse ist die Qualifikation daher offen, nicht verneint.
 (5) § 23 Abs 1 nennt die Landesregierung für Anerkennungen und Bewilligungen nach §§ 2, 6, 8, 17 und die Bezirksverwaltungsbehörde für § 11 Abs 1. Die Zuständigkeit ist nicht Teil dieses Moduls.
-(6) Die Nachweis- und Strafefunktionen geben für Anträge und Taten vor den Fassungsdaten `none` aus; die übrigen Funktionen haben keinen Stichtag.
+(6) Nachweis-, Frist- und Strafefunktionen geben für Sachverhalte vor den Fassungsdaten `none` aus; die übrigen Funktionen haben keinen Stichtag.
+(7) Fristenden an freien Tagen und das Frühjahr 2020 behandelt `Heilvorkommen.Fristen`. Das Nachweisalter ist keine laufende Frist und wird nicht verschoben.
+(8) § 28 Abs 2 reiht die Gründe mit Beistrichen; das Modell liest drei Alternativen: versiegt oder aufgebraucht, so verändert, dass der Charakter verloren ist, oder nicht gesetzmäßige Anlagen bzw. Tätigkeit, deren aufgetragene Behebung nicht erfolgt ist.
 
 ## Geltungsbeginn
 
-§ 2 und § 6 gelten seit 1. Januar 2020, § 11 seit 18. November 2020, § 23 seit 1. Januar 2020, § 26 seit 1. Januar 2015 (Fassungsdaten der RIS-Dokumente, siehe Dateikopf). Für frühere Anträge und Taten gibt das Modell `none` aus. Das Übergangsrecht des § 28 Abs 1 (bestehende Anerkennungen und Bewilligungen bleiben) ist nicht modelliert.
+§ 2, § 6, § 8, § 13, § 16 und § 23 gelten seit 1. Januar 2020, § 11 und § 12 seit 18. November 2020, § 15, § 26 und § 28 seit 1. Januar 2015 (Fassungsdaten der RIS-Dokumente). Für frühere Sachverhalte geben die Frist-, Nachweis- und Strafefunktionen `none` aus.
+
+**Altbestand (§ 28 Abs 1 und 2):** Was beim Inkrafttreten behördlich anerkannt war, braucht keine neue Anerkennung oder Bewilligung; für die Zurücknahme gilt dann nicht § 23, sondern die Befugnis des § 28 Abs 2 (`zuruecknahmeAltbestand`).
 
 ## Rechtsprechung
 
@@ -35,27 +47,28 @@ Abgefragt im RIS unter dem Titel des Gesetzes (Stand 29. Dezember 2026). Zitiert
 
 * **Ein Nachweis hat in Niederösterreich zwei verschiedene Fristen:** ein Jahr für die Vollanalyse (§ 2 Abs 3), drei Monate für die Nutzungsbewilligung (§ 6 Abs 3). Die Grenze der drei Monate ist am Monatsende nach der Klemmregel zu rechnen (`nachweisDrei_klemme`; Grenze in `nachweisDrei_grenze`).
 * **Das Zertifikat der Ärztekammer ist ein Beispiel, kein Erfordernis** (§ 11 Abs 2 lit e): ohne es bleibt die Kenntnis offen (`kenntnisArzt_grenze`).
-* **Die Zurücknahme nach § 23 kennt drei Ausgänge:** Pflicht bei Wegfall oder fortdauerndem Mangel, Befugnis bei schweren Mängeln nach Aufforderung, sonst nichts. „Nicht geboten“ ist nicht „nein“ (`zuruecknahme_nie_pflicht_ohne_grund`).
+* **Die Zurücknahme nach § 23 (für Anerkennungen nach diesem Gesetz) kennt drei Ausgänge:** Pflicht bei Wegfall oder fortdauerndem Mangel, Befugnis bei schweren Mängeln nach Aufforderung, sonst nichts. „Nicht geboten“ ist nicht „nein“ (`zuruecknahme_nie_pflicht_ohne_grund`). Für Altbestand gibt es nur die Befugnis (`altbestand_nie_pflicht`).
 
 ## Nicht modelliert
 
 * § 1 bis § 5 (Begriffe, Anerkennung als Heilquelle, Heilpeloid, sonstige Vorkommen mit den Anhängen I bis VII): Analysen und Mindestgehalte sind Tatsachen, nicht modelliert.
-* § 6 Abs 2 lit b bis d (Gutachten, Kohlendioxyd 700 mg/kg, Entzug von Inhaltsstoffen): nicht modelliert, nur Nachweis-Frist in § 6 Abs 3.
-
-* § 8 bis § 10 (Anerkennung als Kurort, Klimafaktoren, Bezeichnung): Wertungen und Gutachten, nicht modelliert. § 8 Abs 3 lit d Z 3 (bei einer Jahresfrequenz unter 500 Kurgästen genügt die ärztliche Anwesenheit wenigstens während der Saison) ist ein eigenes Erfordernis und fehlt hier.
+* § 6 Abs 2 lit a, b und d (Anerkennung, Fassung, Entzug von Inhaltsstoffen): Tatsachen; lit c nur mit der Schwelle für Säuerlinge (`Heilvorkommen.Fristen.saeuerlingBadekurGenuegt`).
+* § 7 (Bezeichnung), § 8 bis § 10 außer der Arzt-Schwelle (Anerkennung als Kurort, Klimafaktoren): Wertungen und Gutachten.
 * § 11 Abs 2 lit a bis d, f, h bis l (Betriebsbewilligung): außer lit e und lit g nicht modelliert; die übrigen Voraussetzungen sind Tatsachen oder Wertungen, die das Gesetz nicht zahlenmäßig fasst.
-* § 12 (Verpachtung und Rechtsübergang), § 13 (Kuranstaltsordnung), § 14 (Verschwiegenheit), § 15 bis § 17 (Analysen, Indikationen, Vertrieb): nicht modelliert.
+* § 12 Abs 1 und 2 (Anzeige, Stellvertreter), § 13 Abs 1, 2 und 4 (Inhalt der Kuranstaltsordnung), § 14 (Verschwiegenheit), § 16 Abs 3 und 4 (sinngemäße Anwendung), § 17 bis § 22 (Vertrieb, Werbung, Aufsicht) und § 24, § 25 (Enteignung, Verfahren): Wertungen und Verfahren. Die Zehn-Jahres-Gutachten des § 15 Abs 2 sind wie in Salzburg zu rechnen und nicht eigens modelliert.
 * § 26 Abs 1 (Tatbestände der Verwaltungsübertretung) und Abs 3 (Verfall): nicht modelliert.
 * § 27a (Notifizierung): ohne Rechtsfolge für die Bürger.
-* § 28 (Übergangsbestimmungen): nicht modelliert; für Anlagen, die vor dem Inkrafttreten bewilligt waren, gilt sie.
+* § 28 Abs 3 bis 5 (einmalige Jahres- und Halbjahresfristen ab dem Inkrafttreten): abgelaufen. § 29, § 30 (Schluss).
 * Die Fassungen vor den genannten Daten (Nachweise nach 2015 und 2019) sind nicht gelesen.
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: § 2 Abs 3, § 6 Abs 3, § 11 Abs 2 lit e und g, § 23 Abs 1 und 2, § 26 Abs 2 NÖ HKG | `nachweisDrei_grenze`, `kenntnisArzt_grenze`
+-- Modultabelle: §§ 2, 6, 8, 11, 12, 13, 15, 16, 23, 26, 28 NÖ HKG | `nachweisDrei_grenze`, `kenntnisArzt_grenze`
 
 namespace AustrianLawLean.NoeHKG.Heilvorkommen
 
 open AustrianLawLean.Grundlagen
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.Heilvorkommen.Fristen
 
 /-- Geltungsbeginn der Fassung der Nachweisregel (Dokumentnummer und Fassungsdatum siehe Dateikopf). -/
 def geltungsbeginnNachweis : Datum := ⟨2020, 1, 1⟩
@@ -136,5 +149,56 @@ theorem strafrahmen_vor_2015 : strafrahmen ⟨2014, 12, 31⟩ = none := by decid
 
 /-- Beispiel: Tat am 1. Januar 2015. -/
 example : strafrahmen ⟨2015, 1, 1⟩ = some 220000 := by decide
+
+/-- § 28 Abs 2 NÖ HKG: Zurücknahme von Anerkennung oder Nutzung aus der Zeit vor dem Gesetz. Sie „kann“ erfolgen; eine
+Pflicht nennt die Bestimmung nicht (Annahme 8). -/
+def zuruecknahmeAltbestand (versiegt charakterVerloren mangelNichtBehoben : Bool) : Zuruecknahme :=
+  if versiegt || charakterVerloren || mangelNichtBehoben then .kann else .nichtGeboten
+
+/-- Für den Altbestand gibt es keine Pflicht zur Zurücknahme. -/
+theorem altbestand_nie_pflicht : ∀ x y z : Bool, zuruecknahmeAltbestand x y z ≠ .pflicht := by decide
+
+/-- Beispiel: auch ein versiegtes altes Vorkommen gibt nur die Befugnis. -/
+example : zuruecknahmeAltbestand true false false = .kann ∧ zuruecknahme true false false = .pflicht := by decide
+
+/-- § 12 Abs 3 NÖ HKG: Ist der Stellvertreter am Tag `bestellung` rechtzeitig bestellt (binnen drei Monaten ab dem Tod)? -/
+def stellvertreterRechtzeitig (tod bestellung : Datum) : Option Wertung :=
+  if Datum.le ⟨2020, 11, 18⟩ tod then monatsfrist tod 3 bestellung else none
+
+/-- § 13 Abs 3 NÖ HKG: Ist die Anzeige der Kuranstaltsordnung rechtzeitig vor dem Inkrafttreten? -/
+def ordnungAnzeigeRechtzeitig (anzeige inkrafttreten : Datum) : Option Wertung :=
+  if Datum.le ⟨2020, 1, 1⟩ anzeige then some (vorlauf anzeige inkrafttreten 2) else none
+
+/-- § 13 Abs 3 NÖ HKG: Ist ein Bescheid der Behörde am Tag `bescheid` noch innerhalb der zwei Monate? Eine Rechtsfolge
+des Fristablaufs nennt der Text nicht. -/
+def beanstandungRechtzeitig (einlangen bescheid : Datum) : Option Wertung :=
+  if Datum.le ⟨2020, 1, 1⟩ einlangen then monatsfrist einlangen 2 bescheid else none
+
+/-- § 16 Abs 1 NÖ HKG: Ist die Anzeige der Indikationen rechtzeitig (binnen sechs Monaten nach der Anerkennung)? -/
+def indikationenAnzeigeRechtzeitig (anerkennung anzeige : Datum) : Option Wertung :=
+  if Datum.le geltungsbeginnNachweis anerkennung then monatsfrist anerkennung 6 anzeige else none
+
+/-- § 16 Abs 1 NÖ HKG: Das Gutachten zur Anzeige ist „höchstens sechs Monate“ alt. -/
+def indikationsgutachtenAktuell (gutachten anzeige : Datum) : Option Bool :=
+  if Datum.le geltungsbeginnNachweis anzeige && Datum.le gutachten anzeige then
+    some (Datum.le anzeige (Datum.plusMonate gutachten 6))
+  else none
+
+/-- § 16 Abs 2 NÖ HKG: Die Indikationen gelten als anerkannt, soweit die Landesregierung nicht binnen sechs Monaten nach
+Erhalt der Meldung untersagt. -/
+def indikationsStand (einlangen : Datum) (untersagungAm : Option Datum) (pruefTag : Datum) : Option Stand :=
+  if Datum.le geltungsbeginnNachweis einlangen then monatsFiktion einlangen 6 untersagungAm pruefTag else none
+
+/-- Beispiele zu §§ 12, 13 und 16: letzter Tag und der Tag danach. -/
+example : stellvertreterRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 6, 2⟩ = some .ja ∧
+    stellvertreterRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 6, 3⟩ = some .nein ∧
+    ordnungAnzeigeRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 5, 2⟩ = some .ja ∧
+    ordnungAnzeigeRechtzeitig ⟨2026, 3, 3⟩ ⟨2026, 5, 2⟩ = some .nein ∧
+    beanstandungRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 5, 4⟩ = some .offen ∧
+    beanstandungRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 5, 5⟩ = some .nein ∧
+    indikationenAnzeigeRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 9, 3⟩ = some .nein ∧
+    indikationsgutachtenAktuell ⟨2026, 3, 2⟩ ⟨2026, 9, 2⟩ = some true ∧
+    indikationsgutachtenAktuell ⟨2026, 3, 2⟩ ⟨2026, 9, 3⟩ = some false ∧
+    indikationsStand ⟨2026, 3, 2⟩ none ⟨2026, 9, 3⟩ = some .fiktion := by decide +kernel
 
 end AustrianLawLean.NoeHKG.Heilvorkommen
