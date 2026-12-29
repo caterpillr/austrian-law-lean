@@ -9,8 +9,9 @@ import AustrianLawLean.Grundlagen.Wertung
 Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, geltende Fassung am 29. Dezember 2026, Gesetzesnummer 10003613, CC BY 4.0. Dokumentnummern:
-§ 6 `NOR40021346` (seit 1. Jänner 2002), § 7 `NOR40021347` (seit 1. Jänner 2002),
-§ 10 `NOR40041918` (seit 12. Juni 2003), § 11 `NOR40021349` (seit 1. Jänner 2002), § 20 `NOR12040244` (seit 1. Jänner 1999, unverändert), § 25 `NOR40021350` (seit 1. Jänner 2002), § 29 `NOR40021351` (Anwendungsbereich der Fassung 2001).
+§ 6 `NOR40021346` (seit 1. Jänner 2002), § 7 `NOR40021347` (seit 1. Jänner 2002), § 10 `NOR40041918` (seit 12. Juni 2003),
+§ 11 `NOR40021349` (seit 1. Jänner 2002), § 20 `NOR12040244` (seit 1. Jänner 1999, unverändert), § 25 `NOR40021350` (seit
+1. Jänner 2002), § 29 `NOR40021351` (Anwendungsbereich der Fassung 2001).
 
 Zitate (Wortlaut des RIS):
 * **§ 6 Abs 2 Satz 1:** „Die Haftpflichtversicherung muß mindestens den Betrag von 406 000 000 Euro je Versicherungsfall zuzüglich
@@ -24,83 +25,96 @@ Zitate (Wortlaut des RIS):
 * **§ 10 Abs 4:** „Eine Verpflichtung zur Deckungsvorsorge besteht nicht, wenn der Bund, ein Land, ein Gemeindeverband oder eine
   Ortsgemeinde mit mehr als 50 000 Einwohnern Halter des Radionuklides ist.“
 * **§ 11 Abs 4 Satz 2:** „Diese Ansprüche sind der Höhe nach mit dem Betrag von höchstens 40 600 Euro je Person begrenzt.“
-* **§ 20 Satz 1 (Auszug):** „Ersatzansprüche nach diesem Bundesgesetz verjähren in drei Jahren von dem Tag an, an dem der
-  Ersatzberechtigte vom Schaden und vom Haftpflichtigen Kenntnis erlangt hat, … aber in 30 Jahren seit dem Eintritt des Schadens.“
+* **§ 20 Satz 1:** „Ersatzansprüche nach diesem Bundesgesetz verjähren in drei Jahren von dem Tag an, an dem der
+  Ersatzberechtigte vom Schaden und vom Haftpflichtigen Kenntnis erlangt hat, ohne Rücksicht auf diese Kenntnis oder bei
+  Herbeiführung des Schadens durch eine oder mehrere gerichtlich strafbare Handlungen, die nur vorsätzlich begangen werden können
+  und mit mehr als einjähriger Freiheitsstrafe bedroht sind, aber in 30 Jahren seit dem Eintritt des Schadens.“
 * **§ 20 Satz 2:** „Für den Ersatz der Kosten von Vorbeugemaßnahmen beginnen diese Fristen frühestens in dem Zeitpunkt, in dem der
   Geschädigte die Kosten getragen hat.“
 * **§ 25 Abs 1 (Auszug):** „… ist mit Geldstrafe bis zu 36 000 Euro zu bestrafen.“
 * **§ 25 Abs 2 (Auszug, Schlussteil):** „… ist mit Geldstrafe bis zu 3 600 Euro zu bestrafen.“
 * **§ 29 Abs 1 Satz 2:** „Es ist auf Schäden anzuwenden, die nach diesem Zeitpunkt verursacht werden.“
+* **§ 29 Abs 3:** „Die §§ 6, 7, 10, 11, 25 und 29 in der Fassung des Bundesgesetzes BGBl. I Nr. 98/2001 treten mit 1. Jänner 2002 in
+  Kraft.“
 * **§ 29 Abs 4:** „§ 11 in der in Abs. 3 genannten Fassung ist auf Schadensereignisse anzuwenden, die sich nach dem 31. Dezember
   2001 ereignet haben. § 25 in der in Abs. 3 genannten Fassung ist auf strafbare Handlungen anzuwenden, die nach dem 31. Dezember
   2001 begangen worden sind.“
 
 Beträge sind in Cent (ganze Zahlen), Zeiten als Datum. Wo eine Fassung nicht modelliert ist, steht `none` bzw. das Ergebnis
-`nichtGeregelt`; für die älteren Fassungen liegt der Wortlaut hier nicht vor.
+`nichtGeregelt` oder `offen`; die älteren Beträge und Fristen liegen hier nicht vor.
 
 ## Geltungsbeginn
 
-Das Gesetz gilt für Schäden, die nach dem 1. Jänner 1999 verursacht werden (§ 29 Abs 1). Die Fassung von 2002 gilt für Ereignisse
-und Taten ab dem 1. Jänner 2002 (§ 29 Abs 4) und die von 2003 für § 10 ab dem 12. Juni 2003. Die Stichtage stehen als
-`stichtag2002` und `stichtag2003` im Modul; vor dem jeweiligen Stichtag liefern die Funktionen `none`, `nichtGeregelt` oder `offen`,
-weil die älteren Beträge und Fristen hier nicht vorliegen.
+Das Gesetz gilt für Schäden, die nach dem 1. Jänner 1999 verursacht werden (§ 29 Abs 1). Die Fassung von 2002 gilt nach § 29 Abs 3
+ab dem 1. Jänner 2002 (für §§ 6, 7, 10, 11, 25 in der Fassung von 2001); § 11 und § 25 gelten nach § 29 Abs 4 für Ereignisse und
+Taten ab dem 1. Jänner 2002. § 10 gilt in der Fassung ab dem 12. Juni 2003. Die Stichtage stehen als `stichtag2002` und
+`stichtag2003` im Modul. Schäden vor dem 1. Jänner 2000 rechnet das Modell nicht (Zähltage vor 2000 sind im Kalender nicht
+richtig); die Verjährung ist dort `offen`.
 
 ## Lesarten (nicht im Wortlaut entschieden)
 
 * **Zwei Teile der Deckung (§§ 6 Abs 2, 7 Abs 2).** Hauptbetrag und Zinsen und Kosten sind je für sich mindestens zu decken; das
-  Modell prüft beide Teile getrennt. Dass der Mindestbetrag je Versicherungsfall genau so zu verstehen ist, ist eine Lesart.
+  Modell prüft beide Teile getrennt. Dass der Mindestbetrag so zu verstehen ist, ist eine Lesart.
 * **Verjährung (§ 20 Satz 1).** Der Wortlaut ist für den Fall einer strafbaren Handlung mehrdeutig („ohne Rücksicht auf diese
-  Kenntnis … aber in 30 Jahren“). Das Modell sagt deshalb nur „nein“ (noch nicht verjährt) bis zum Ende der drei Jahre ab der
-  Kenntnis; das ist in jeder Lesart richtig. Nach dem Ende der drei Jahren steht „offen“, denn Hemmung und Unterbrechung nach dem
-  ABGB werden nicht geprüft. Das Modell sagt nie „verjährt“.
-* **Ende der Frist (§ 20 Satz 1 mit dem Kalender).** Die Verschiebung an Samstagen, Sonntagen und Feiertagen folgt Art 5 EuFrÜb
-  (`Regel.zivilrecht`), wie bei den anderen Haftungsgesetzen des Kalenders. Die Hemmung im Frühjahr 2020 (§§ 1, 2 1. COVID-19-JuBG)
-  wirkt über `HemmungFruehjahr2020`.
+  Kenntnis … aber in 30 Jahren“). Das Modell sagt „nein“ (noch nicht verjährt) nur bis zum früheren von zwei Enden: drei Jahre ab
+  Kenntnis und dreißig Jahre ab dem Schaden. Vor beiden kann in keiner Lesart verjährt sein. Danach steht „offen“, denn Hemmung und
+  Unterbrechung nach dem ABGB werden nicht geprüft. Das Modell sagt nie „verjährt“.
+* **Ende der Frist (§ 20).** Die Verschiebung an Samstagen, Sonntagen und Feiertagen folgt Art 5 EuFrÜb (`Regel.zivilrecht`), wie
+  bei den anderen Haftungsgesetzen des Kalenders. Die Hemmung im Frühjahr 2020 (§§ 1, 2 1. COVID-19-JuBG) wirkt über
+  `HemmungFruehjahr2020`.
 * **Höchstbetrag je Person (§ 11 Abs 4).** „Diese Ansprüche“ nimmt sowohl den Verdienstentgang als auch die angemessene
-  Entschädigung der Beeinträchtigungen auf; die Begrenzung gilt je Person insgesamt (Lesart).
+  Entschädigung der Beeinträchtigungen auf; die Begrenzung gilt je Person insgesamt.
 * **Öffentliche Halter (§ 10 Abs 4).** Die Befreiung gilt für den Halter selbst, nicht für Dritte, denen er das Radionuklid überlässt.
+* **Versicherung unterhalb von 370 GBq (§ 10 Abs 1).** Die Pflicht zur Vorsorge steht fest; ob sie eine Haftpflichtversicherung sein
+  muss, sagt der Text nicht. Das ist `offen`.
 
 ## Nicht modelliert
 
+* **§§ 1 bis 5 (Geltungsbereich, Begriffe, Haftung des Betriebsunternehmers und des Beförderers, Haftungsumfang).** Haftungsgrund und
+  Ausschlüsse (§ 5 Abs 2: Schäden an der Anlage selbst und an Transportmitteln) sind Tatbestände ohne Frist und ohne Zahl. Sie
+  verändern das Ergebnis eines Anspruchs, den das Modell nicht prüft.
 * **§ 6 Abs 1 und § 7 Abs 1, Versicherungspflicht und Sicherstellung (Art und Umfang der Versicherung, Kriegsklausel).** Die
   Zehn-Jahres-Frist nach Betriebsende ist unten als Ende gerechnet; die Versicherungsbedingungen, der Versicherer und die
   Kriegsklausel sind Tatsachen ohne Rechenregel und werden nicht geprüft.
 * **§ 6 Abs 3 und § 7 Abs 4 (Haftungserklärung von Bund und Land).** Die Befreiung von der Versicherungspflicht ist nur als Tatsache
   bekannt, nicht als Wertung; Ermächtigung des Bundesministers für Finanzen nicht geprüft.
+* **§ 7 Abs 1 Satz 1 (Subsidiarität der Pflicht gegenüber einer anderen Pflichtversicherung).** Eine Tatsache, die die Pflicht
+  entfallen lässt; das Modell nimmt die Pflicht nicht zurück.
 * **§ 8 (Versicherer, Mitteilung an die Finanzmarktaufsicht).** Zuständigkeiten, keine Rechtsfolge für Betroffene.
 * **§ 9 Abs 2 (Sorgfaltsbeweis des Halters).** Ein Beweis der Sorgfalt ist eine Tatfrage ohne Rechenregel.
 * **§ 11 Abs 1 bis 3 (Wiederherstellung, Rettungskosten).** Wert- und Gefahrfragen; keine Rechenregel im Wortlaut.
-* **§ 12 (Verursachungsvermutung), § 13 (Auskunftspflichten), § 15, § 16, § 17, § 18, § 19 (Rückgriff).** Zurechnungs- und
-  Beweisregeln, keine Beträge und keine Fristen.
+* **§ 12 (Verursachungsvermutung), § 13 (Auskunftspflichten; Abs 5: Hemmung der Verjährung durch Auskunftsverfahren), § 15
+  (Mitverschulden), § 16, § 17, § 18, § 19 (Rückgriff).** Zurechnungs- und Beweisregeln, keine Beträge. § 13 Abs 5 kann die Frist
+  verlängern: das Modell sagt deshalb nie „verjährt“, und „offen“ nach dem Ende ist nur eine Prüfung, keine Feststellung.
 * **§ 21 (Unwirksamkeit: Schäden an der Person).** Nur als Verbot eines Ausschlusses zu lesen; ein Vertrag wird nicht geprüft.
 * **§ 22 bis § 24 (Gerichtsstand, anzuwendendes Recht, Direktklage).** Verfahren und Kollisionsrecht.
-* **§ 25 (Verfolgungsverjährung und Strafbemessung nach dem VStG).** Das Modell gibt nur den Höchstbetrag, nicht die Verfolgung oder die Bemessung; `Strafe` sagt nichts über den Tatbestand des Halters oder Beförderers, der nicht Verwaltungsübertreter ist.
+* **§ 25 (Verfolgungsverjährung und Strafbemessung nach dem VStG).** Das Modell gibt nur den Höchstbetrag, nicht die Verfolgung oder
+  die Bemessung; `strafe` sagt nichts über Tatbestände, die nicht Verwaltungsübertretung sind, außer der Zuständigkeit der Gerichte.
 * **§ 30 (Bericht an den Nationalrat), § 31 (Außerkrafttreten), § 28 (Vollziehung).** Keine Rechtsfolge für Betroffene.
 
 ## Spannungen
 
-Keine. Für die Anwendung auf Betroffene ist die Rechtsprechung abzufragen (siehe Abschnitt Rechtsprechung).
+Nicht geprüft. Ob Gerichte den Wortlaut anders auslegen, ist offen, weil die Entscheidungen nicht gelesen sind.
 
 ## Rechtsprechung
 
-Abfragen (Stichwort „Atomhaftungsgesetz“ und Kürzel „AtomHG“, alle Gerichte) sind in `RIS-WANT.md` angefordert; die Antworten
-stehen im Prüfblatt. Bis dahin ist kein Rechtssatz zu einem Paragraphen dieses Moduls belegt.
+Der Reader hat am 29. Dezember 2026 Trefferlisten geliefert: Justiz mit dem Stichwort „AtomHG“ (14 Geschäftszahlen), Vwgh, Lvwg
+und Vfgh ohne Treffer zum Titel. Die Entscheidungstexte sind nicht gelesen, und welche Norm sie betreffen, ist nicht geprüft. Bis
+dahin ist kein Rechtssatz zu einem Paragraphen dieses Moduls belegt.
 
 ## Befunde
 
-* Die Deckungssumme einer Betriebsbewilligung ist mit den Beträgen des Gesetzes genau dann ausreichend, wenn beide Teile erreicht
-  sind (`betrieb_deckung_grenze`).
-* Der Halter eines Radionuklids mit mehr als 370 Gigabecquerel hat die Pflicht zur Haftpflichtversicherung ausdrücklich
-  (`radionuklid_schwelle`); Bund, Länder, Gemeindeverbände und Ortsgemeinden über 50 000 Einwohnern haben sie nicht
-  (`radionuklid_befreit`).
-* Der Höchstbetrag je Person gilt nur für Ereignisse ab dem 1. Jänner 2002; für frühere Ereignisse ist das Ergebnis `nichtGeregelt`
-  (`hoechstbetrag_stichtag`).
-* Die Verjährung nach § 20 gibt nie „verjährt“ aus; nach dem Ende der drei Jahre ist das Ergebnis „offen“
-  (`verjaehrung_grenze_atomhg`).
+* Die Mindestdeckung von § 6 Abs 2 gilt in den Beträgen der Fassung von 2002. `betrieb_deckung_grenze` zeigt an den Grenzen: genau
+  erreicht ist sie ausreichend, ein Cent weniger beim Hauptbetrag nicht.
+* Der Halter eines Radionuklids mit mehr als 370 Gigabecquerel hat nach § 10 Abs 2 eine Haftpflichtversicherung; Bund, Länder,
+  Gemeindeverbände und Ortsgemeinden über 50 000 Einwohnern nach § 10 Abs 4 nicht (`radionuklid_schwelle`).
+* Der Höchstbetrag von 40 600 Euro je Person (§ 11 Abs 4) gilt nur für Ereignisse ab dem 1. Jänner 2002 (`hoechstbetrag_stichtag`).
+* Die Verjährung ergibt „nein“ bis zum früheren Ende von drei Jahren ab Kenntnis und dreißig Jahren ab Schaden, danach „offen“. Das
+  Modell sagt nie „verjährt“ (`verjaehrung_grenze_atomhg`, `verjaehrung_30_jahre`).
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: §§ 6, 7, 10, 11, 20, 25 AtomHG, Versicherungsbeträge und Verjährung | `betrieb_deckung_grenze`, `radionuklid_schwelle`, `verjaehrung_grenze_atomhg`
+-- Modultabelle: §§ 6, 7, 10, 11, 20, 25 AtomHG, Versicherungsbeträge und Verjährung | `betrieb_deckung_grenze`, `radionuklid_schwelle`, `verjaehrung_grenze_atomhg`, `verjaehrung_30_jahre`
 
 namespace AustrianLawLean.AtomHG.Haftung
 
@@ -108,21 +122,20 @@ open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Fristende (Fristkalender Ende Regel argKalender)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
+/-! ## Stichtage -/
+
+/-- Stichtag der Fassung von 2002 der §§ 6, 7, 10, 11 und 25 (§ 29 Abs 3) und für Ereignisse und Taten ab dem 1. Jänner 2002 (§ 29 Abs 4). -/
+def stichtag2002 : Datum := ⟨2002, 1, 1⟩
+
+/-- Stichtag der Fassung von 2003 des § 10 (ab 12. Juni 2003, Dokument `NOR40041918`). -/
+def stichtag2003 : Datum := ⟨2003, 6, 12⟩
+
 /-! ## § 6 und § 7: Mindestdeckung (Beträge in Cent) -/
 
 /-- Art des Reaktors nach § 6 Abs 2 (Kernanlage oder Versuchs- beziehungsweise Forschungsreaktor). -/
 inductive Anlageart where
   | kernanlage
   | versuchsOderForschungsreaktor
-
-/-- Stichtag der Fassung von 2002 der §§ 6, 7, 11 und 25 (Ereignisse und Taten ab dem 1. Jänner 2002, § 29 Abs 4). -/
-def stichtag2002 : Datum := ⟨2002, 1, 1⟩
-
-/-- Stichtag der Fassung von 2003 des § 10 (ab 12. Juni 2003, Dokument `NOR40041918`). -/
-def stichtag2003 : Datum := ⟨2003, 6, 12⟩
-
-/-- Stichtag des Inkrafttretens (§ 29 Abs 1): Schäden ab dem 1. Jänner 1999. -/
-def stichtag1999 : Datum := ⟨1999, 1, 1⟩
 
 /-- Hauptbetrag der Mindestdeckung eines Betriebsunternehmers je Versicherungsfall (§ 6 Abs 2): 406 000 000 Euro bzw.
     40 600 000 Euro für Versuchs- oder Forschungsreaktoren, in Cent. -/
@@ -155,8 +168,8 @@ def befoerdererZinsKosten : Material → Nat
 def deckungAusreichend (hauptbetrag zinsKosten minHaupt minZins : Nat) : Bool :=
   decide (minHaupt ≤ hauptbetrag) && decide (minZins ≤ zinsKosten)
 
-/-- Wie `deckungAusreichend`, aber nur für Verträge ab dem Stichtag 2002 (§§ 6 Abs 2, 7 Abs 2 in der Fassung von 2002). Davor `none`:
-    die Beträge der älteren Fassung liegen hier nicht vor. -/
+/-- Wie `deckungAusreichend`, aber nur für Verträge ab dem Stichtag 2002. Davor `none`: die Beträge der älteren Fassung liegen
+    hier nicht vor. -/
 def deckungAusreichendAm (tag : Datum) (hauptbetrag zinsKosten minHaupt minZins : Nat) : Option Bool :=
   if tag.lt stichtag2002 then none else some (deckungAusreichend hauptbetrag zinsKosten minHaupt minZins)
 
@@ -180,7 +193,8 @@ def befreit : Halter → Bool
 def radionuklidSchwelleMBq : Nat := 370000
 
 /-- Deckungspflicht des Halters eines Radionuklids. Befreit (Abs 4): „nein“. Mehr als 370 Gigabecquerel (Abs 2): „ja“, eine
-    Haftpflichtversicherung mit mindestens 4 060 000 Euro. Darunter: „offen“, denn Abs 1 verlangt nur eine Vorsorge „wie sie im redlichen Geschäftsverkehr üblich sind“, deren Ausmaß der Text nicht bestimmt. Die Befreiung steht zuerst. -/
+    Haftpflichtversicherung mit mindestens 4 060 000 Euro. Darunter: „offen“, denn die Pflicht zur Vorsorge (Abs 1) steht fest, ihr
+    Mittel und Ausmaß nach dem Text nicht. Die Befreiung steht zuerst. -/
 def radionuklidDeckung (h : Halter) (aktivitaetMBq : Nat) : Wertung :=
   if befreit h then .nein
   else if decide (radionuklidSchwelleMBq < aktivitaetMBq) then .ja
@@ -205,9 +219,9 @@ inductive Begrenzung where
   | nichtGeregelt
   deriving DecidableEq, Repr
 
-/-- § 11 Abs 4 Satz 2 gilt für Schadensereignisse nach dem 31. Dezember 2001 (§ 29 Abs 4). Für frühere Ereignisse steht die
-    Fassung von 1999 im Gesetz, die hier nicht vorliegt: `nichtGeregelt`. Sonst wird der Anspruch auf den Höchstbetrag je Person
-    gekürzt. -/
+/-- Der Höchstbetrag deckelt nur Ansprüche nach § 11 Abs 4 (Verdienstentgang und Entschädigung der Beeinträchtigungen); Ersatz nach
+    Abs 1 bis 3 wird hier nicht gekürzt. § 29 Abs 4: für Ereignisse vor dem 1. Jänner 2002 steht die ältere Fassung im Gesetz, die
+    hier nicht vorliegt, also `nichtGeregelt`. Sonst wird der Anspruch auf den Höchstbetrag je Person gekürzt. -/
 def ersatzBegrenzt (ereignis : Datum) (anspruch : Nat) : Begrenzung :=
   if ereignis.lt stichtag2002 then .nichtGeregelt
   else .betrag (min anspruch personenHoechstbetrag)
@@ -215,7 +229,8 @@ def ersatzBegrenzt (ereignis : Datum) (anspruch : Nat) : Begrenzung :=
 /-! ## § 6 Abs 1: Zehn Jahre nach Betriebsende -/
 
 /-- § 6 Abs 1 Satz 1: Die Haftpflichtversicherung ist „zumindest bis zum Ablauf von zehn Jahren nach Beendigung des Betriebs“
-    aufrechtzuerhalten. Das Ende rechnet der Kalender; die Verschiebungsregel ist ein Parameter (offene Lesart). -/
+    aufrechtzuerhalten. Das Ende rechnet der Kalender; die Verschiebungsregel ist ein Parameter (Lesart). Vor dem 1. Jänner 2000
+    rechnet das Modell nicht: `none`. -/
 def nachhaftungEnde (r : Regel) (kal : Fristkalender) (betriebsEnde : Datum) : Option Ende :=
   if betriebsEnde.lt ⟨2000, 1, 1⟩ then none
   else some (r.ende kal (betriebsEnde.plusJahre 10).toTag)
@@ -229,19 +244,24 @@ def verjaehrungsBeginn (kenntnis : Datum) (zahlung : Option Datum) : Datum :=
   | none => kenntnis
   | some z => if kenntnis.lt z then z else kenntnis
 
-/-- Das Ende der drei Jahre nach § 20 Satz 1, mit Hemmung im Frühjahr 2020 und der Verschiebung nach der Regel. -/
+/-- Das Ende der drei Jahre ab dem Beginn, mit Hemmung im Frühjahr 2020 und der Verschiebung nach der Regel. -/
 def verjaehrungsEnde (kal : Fristkalender) (beginn : Datum) : Ende :=
   AustrianLawLean.Grundlagen.HemmungFruehjahr2020.endeMonate .zivilrecht kal beginn (·.plusJahre 3)
 
-/-- Verjährung nach § 20 Satz 1 (Lesart, siehe Kopf). „nein“ bis zum Ende der drei Jahre (das gilt in jeder Lesart); danach
-    „offen“. Vor dem 1. Jänner 1999 verursacht, steht das Gesetz nicht (§ 29 Abs 1): „offen“. Kenntnis vor dem Schaden kann
-    nicht stimmen: „offen“. -/
+/-- Das Ende der dreißig Jahre ab dem Schaden (§ 20 Satz 1, „in 30 Jahren seit dem Eintritt des Schadens“). -/
+def verjaehrungsEnde30 (kal : Fristkalender) (schaden : Datum) : Ende :=
+  AustrianLawLean.Grundlagen.HemmungFruehjahr2020.endeMonate .zivilrecht kal schaden (·.plusJahre 30)
+
+/-- Verjährung nach § 20 Satz 1 (Lesart, siehe Kopf). „nein“ nur bis zum früheren von zwei Enden: drei Jahre ab dem Beginn und dreißig
+    Jahre ab dem Schaden. Danach „offen“. Schäden vor dem 1. Jänner 2000 und Tage vor 2000 rechnet das Modell nicht: „offen“.
+    Kenntnis vor dem Schaden kann nicht stimmen: „offen“. -/
 def verjaehrungsWertung (kal : Fristkalender) (schaden kenntnis : Datum) (zahlung : Option Datum) (t : Datum) : Wertung :=
   let beginn := verjaehrungsBeginn kenntnis zahlung
   if t.lt ⟨2000, 1, 1⟩ then .offen
-  else if schaden.lt stichtag1999 then .offen
+  else if schaden.lt ⟨2000, 1, 1⟩ then .offen
   else if beginn.lt schaden then .offen
   else if (verjaehrungsEnde kal beginn).frueh < t.toTag then .offen
+  else if (verjaehrungsEnde30 kal schaden).frueh < t.toTag then .offen
   else .nein
 
 /-! ## § 25: Strafen -/
@@ -279,9 +299,11 @@ namespace AustrianLawLean.AtomHG.Haftung
 
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Fristende (Regel argKalender)
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
 /-- Wer eine Kernanlage betreibt, hat mit 406 000 000 Euro und 40 600 000 Euro Zinsen und Kosten zu decken, der Versuchsreaktor
-    mit 40 600 000 Euro und 4 060 000 Euro: Die Mindestbeträge genau erreicht sind ausreichend, einen Cent weniger ist es nicht. -/
+    mit 40 600 000 Euro und 4 060 000 Euro: Die Mindestbeträge genau erreicht sind ausreichend, einen Cent weniger beim Hauptbetrag
+    nicht. -/
 theorem betrieb_deckung_grenze :
     deckungAusreichend (betriebHauptbetrag .kernanlage) (betriebZinsKosten .kernanlage)
       (betriebHauptbetrag .kernanlage) (betriebZinsKosten .kernanlage) = true ∧
@@ -302,13 +324,20 @@ theorem radionuklid_schwelle :
   decide
 
 /-- Der Höchstbetrag von 40 600 Euro je Person gilt für Ereignisse ab dem 1. Jänner 2002. Ein Anspruch von 50 000 Euro wird auf
-    40 600 Euro gekürzt; für ein Ereignis am 31. Dezember 2001 steht das Gesetz nicht (ältere Fassung, nicht modelliert). -/
+    40 600 Euro gekürzt; für ein Ereignis am 31. Dezember 2001 steht das Gesetz nicht (ältere Fassung, nicht modelliert). Vor dem
+    Stichtag 2002 ist die Deckung `none`, vor dem Stichtag 2003 das Radionuklid `offen`. -/
 theorem hoechstbetrag_stichtag :
     ersatzBegrenzt ⟨2002, 1, 1⟩ 5000000 = .betrag 4060000 ∧
     ersatzBegrenzt ⟨2002, 1, 1⟩ 4060000 = .betrag 4060000 ∧
     ersatzBegrenzt ⟨2001, 12, 31⟩ 5000000 = .nichtGeregelt ∧
     deckungAusreichendAm ⟨2001, 12, 31⟩ 1 1 1 1 = none ∧
     radionuklidDeckungAm ⟨2003, 6, 11⟩ .andere 370001 = .offen := by
+  decide
+
+/-- Nachhaftung: Ein Betrieb endet am 15. März 2015. Zehn Jahre später ist der 15. März 2025 ein Samstag; die Versicherung ist
+    bis Montag, 17. März 2025, aufrechtzuerhalten (Art 5 EuFrÜb als angenommene Regel des Zivilrechts, Lesart). -/
+theorem nachhaftung_ende :
+    nachhaftungEnde Regel.zivilrecht argKalender ⟨2015, 3, 15⟩ = some (.am (⟨2025, 3, 17⟩ : Datum).toTag) := by
   decide
 
 /-- Verjährung: Bei Kenntnis am 1. Juni 2021 endet das Dreijahresende am Samstag, 1. Juni 2024, und rückt nach Art 5 EuFrÜb auf
@@ -318,14 +347,21 @@ theorem verjaehrung_grenze_atomhg :
     verjaehrungsWertung argKalender ⟨2019, 6, 1⟩ ⟨2021, 6, 1⟩ none ⟨2024, 6, 4⟩ = .offen := by
   decide
 
+/-- Die dreißig Jahre ab dem Schaden begrenzen das „nein“ auch dann, wenn die drei Jahre ab Kenntnis noch laufen: Schaden am 1. Juni 2000,
+    Kenntnis am 1. Jänner 2028. Am 1. Dezember 2029 ist es noch „nein“; am 1. Dezember 2030 nicht mehr (die dreißig Jahre enden 2030). -/
+theorem verjaehrung_30_jahre :
+    verjaehrungsWertung argKalender ⟨2000, 6, 1⟩ ⟨2028, 1, 1⟩ none ⟨2029, 12, 1⟩ = .nein ∧
+    verjaehrungsWertung argKalender ⟨2000, 6, 1⟩ ⟨2028, 1, 1⟩ none ⟨2030, 12, 1⟩ = .offen := by
+  decide
+
 /-- Vorbeugekosten: Die Frist beginnt frühestens mit der Zahlung. Kenntnis am 1. Juni 2021, Zahlung am 10. Jänner 2022: die
     drei Jahre laufen ab dem 10. Jänner 2022. Am 1. Juni 2024 ist das noch „nein“. -/
 theorem verjaehrung_vorbeugekosten :
     verjaehrungsWertung argKalender ⟨2019, 6, 1⟩ ⟨2021, 6, 1⟩ (some ⟨2022, 1, 10⟩) ⟨2024, 6, 1⟩ = .nein := by
   decide
 
-/-- Vor dem Inkrafttreten des Gesetzes am 1. Jänner 1999 verursachte Schäden sind nicht geregelt: „offen“. -/
-theorem verjaehrung_vor_1999 :
+/-- Schäden vor dem 1. Jänner 2000 rechnet das Modell nicht: „offen“. -/
+theorem verjaehrung_schaden_vor_2000_atomhg :
     verjaehrungsWertung argKalender ⟨1998, 6, 1⟩ ⟨1998, 6, 1⟩ none ⟨2000, 1, 1⟩ = .offen := by
   decide
 
@@ -337,10 +373,9 @@ theorem strafe_stichtag_atomhg :
     strafe .ohneSicherstellung ⟨2005, 3, 1⟩ true = .gerichtlich := by
   decide
 
-/-- Nachhaftung: Ein Betrieb endet am 15. März 2015. Zehn Jahre später ist der 15. März 2025 ein Samstag; die Versicherung ist
-    bis Montag, 17. März 2025, aufrechtzuerhalten (Art 5 EuFrÜb als Regel des Zivilrechts). -/
-theorem nachhaftung_ende :
-    nachhaftungEnde Regel.zivilrecht argKalender ⟨2015, 3, 15⟩ = some (.am (⟨2025, 3, 17⟩ : Datum).toTag) := by
+/-- Nachhaftung mit Betriebsende am 16. März 2015: Zehn Jahre später ist der 16. März 2025 ein Sonntag; die Versicherung ist bis Montag, 17. März 2025, aufrechtzuerhalten (Lesart der Regel). -/
+theorem nachhaftung_ende_montag :
+    (nachhaftungEnde Regel.zivilrecht argKalender ⟨2015, 3, 16⟩) = some (.am (⟨2025, 3, 17⟩ : Datum).toTag) := by
   decide
 
 end AustrianLawLean.AtomHG.Haftung

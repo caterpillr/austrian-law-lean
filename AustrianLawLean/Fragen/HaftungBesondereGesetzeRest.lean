@@ -28,18 +28,28 @@ theorem frage_deckung_betrieb :
 
 open AustrianLawLean.AtomHG.Haftung in
 /-- **Frage:** Ich halte eine Strahlenquelle mit 400 Gigabecquerel als Privatperson. Muss ich eine Haftpflichtversicherung haben?
-    **Antwort:** Ja, bei mehr als 370 Gigabecquerel ist eine Haftpflichtversicherung mit mindestens 4,06 Millionen Euro Pflicht
-    (§ 10 Abs 2 Atomhaftungsgesetz). Ist die Quelle schwächer, ist das Ausmaß offen. -/
+    **Antwort:** Ja. Bei mehr als 370 Gigabecquerel muss es eine Haftpflichtversicherung mit mindestens 4,06 Millionen Euro sein
+    (§ 10 Abs 2 Atomhaftungsgesetz). Darunter müssen Sie Vorsorge treffen; welche Art, ist offen. -/
 theorem frage_radionuklid_privat :
     radionuklidDeckung .andere 400000 = .ja ∧
     radionuklidDeckung .andere 370000 = .offen := by
   decide
 
 open AustrianLawLean.AtomHG.Haftung in
-/-- **Frage:** Ich habe am 1. Juni 2021 von einem Strahlenschaden und vom Verursacher erfahren. Am 1. Juni 2024 klage ich. Ist der
-    Anspruch verjährt?
-    **Antwort:** Nein, er ist noch nicht verjährt: Die drei Jahre enden erst am Montag, 3. Juni 2024, weil der 1. Juni 2024 ein Samstag
-    ist (§ 20 Atomhaftungsgesetz). Eine Hemmung wird nicht geprüft. -/
+/-- **Frage:** Ich bin am 1. März 2003 durch eine Strahlenbelastung an meiner Arbeit gehindert und habe dadurch einen Verdienstentgang
+    von 50 000 Euro. Wird er mir voll ersetzt?
+    **Antwort:** Nein, höchstens 40 600 Euro je Person (§ 11 Abs 4 Atomhaftungsgesetz); der Höchstbetrag gilt für Ereignisse ab dem
+    1. Jänner 2002. -/
+theorem frage_hoechstbetrag_atomhg :
+    ersatzBegrenzt ⟨2003, 3, 1⟩ 5000000 = .betrag 4060000 := by
+  decide
+
+open AustrianLawLean.AtomHG.Haftung in
+/-- **Frage:** Ich habe am 1. Juni 2021 von einem Strahlenschaden und vom Verursacher erfahren. Der Schaden ist am 1. Juni 2019 entstanden.
+    Am 1. Juni 2024 klage ich. Ist der Anspruch verjährt?
+    **Antwort:** Nein, noch nicht. Die drei Jahre ab Kenntnis enden am 1. Juni 2024, einem Samstag; nach der angenommenen Verschiebungsregel
+    (Art 5 EuFrÜb) am Montag, 3. Juni 2024. Die dreißig Jahre ab dem Schaden sind nicht erreicht. Eine Hemmung wird nicht geprüft
+    (§ 20 Atomhaftungsgesetz). -/
 theorem frage_verjaehrung_atomhg :
     verjaehrungsWertung argKalender ⟨2019, 6, 1⟩ ⟨2021, 6, 1⟩ none ⟨2024, 6, 1⟩ = .nein := by
   decide
@@ -47,12 +57,13 @@ theorem frage_verjaehrung_atomhg :
 /-! ## Heeresentschädigungsgesetz -/
 
 open AustrianLawLean.HEG.Entschaedigung in
-/-- **Frage:** Meine Heeresentschädigung wird neu festgestellt, und die neue Rente samt Zusatzrente ist niedriger als bisher. Bleibt es
-    bei der alten Rente?
-    **Antwort:** Ja, wenn die neue Rente niedriger ist als der aktuelle Betrag der übergeleiteten Versehrtenrente mit der
-    Schwerstbeschädigtenzulage und keine Besserung Ihres Gesundheitszustandes der Grund ist (§ 18 Abs 1 und 2 Heeresentschädigungsgesetz). -/
+/-- **Frage:** Meine Heeresentschädigung wird neu festgestellt, und die neue Rente samt Zusatzrente ist niedriger als bisher. Bleibt es bei
+    der alten Rente?
+    **Antwort:** Ja, wenn die Rente aus dem Heeresversorgungsgesetz übergeleitet ist, die neue Rente niedriger ist als der aktuelle Betrag
+    der Versehrtenrente mit der Schwerstbeschädigtenzulage und keine Besserung Ihres Gesundheitszustandes der Grund ist (§ 18 Abs 1 und 2
+    Heeresentschädigungsgesetz). -/
 theorem frage_besitzstand :
-    neufeststellungRente ⟨2017, 3, 1⟩ 54000 50000 52000 false = .bisherige 54000 := by
+    neufeststellungRente ⟨2017, 3, 1⟩ true 54000 50000 52000 false = .bisherige 54000 := by
   decide
 
 open AustrianLawLean.HEG.Entschaedigung in
@@ -64,9 +75,11 @@ theorem frage_erhoehung :
   decide
 
 open AustrianLawLean.HEG.Entschaedigung in
-/-- **Frage:** Ich habe am 3. März 2017 erfahren, dass sich mein Einkommen geändert hat. Bis wann muss ich es melden?
-    **Antwort:** Bis Freitag, 17. März 2017, wenn zwei Wochen ab dem Tag der Kenntnis gerechnet werden (§ 37 Heeresentschädigungsgesetz;
-    der Tag der Kenntnis zählt nicht mit, siehe Modul). -/
+/-- **Frage:** Ich bekomme eine einkommensabhängige Leistung aus dem Heeresentschädigungsgesetz. Am 3. März 2017 habe ich erfahren, dass
+    sich mein Einkommen geändert hat. Bis wann muss ich es melden?
+    **Antwort:** Bis Freitag, 17. März 2017, wenn zwei Wochen ab dem Tag der Kenntnis gerechnet werden (§ 37 Satz 1
+    Heeresentschädigungsgesetz; der Tag der Kenntnis zählt nicht mit, siehe Modul). Die Anzeigepflicht endet mit der ersten Altersrente
+    (§ 37 Satz 2). -/
 theorem frage_anzeige_heg :
     anzeigeRechtzeitig Regel.zivilrecht argKalender ⟨2017, 3, 3⟩ ⟨2017, 3, 17⟩ = .ja := by
   decide

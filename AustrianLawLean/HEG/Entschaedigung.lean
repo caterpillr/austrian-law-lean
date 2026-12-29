@@ -4,14 +4,18 @@ import AustrianLawLean.Grundlagen.HemmungFruehjahr2020
 import AustrianLawLean.Grundlagen.Wertung
 
 /-!
-# Heeresentschädigungsgesetz: Mindestbemessungsgrundlage, Besitzstand, Erhöhungsbetrag und Anzeige (§§ 3, 18, 26, 37 HEG)
+# Heeresentschädigungsgesetz: Mindestbemessungsgrundlage, Besitzstand, Erhöhungsbetrag, Rentenbeginn und Anzeige (§§ 1, 3, 18, 26, 37 HEG)
 
 Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, geltende Fassung am 29. Dezember 2026, Gesetzesnummer 20009440, CC BY 4.0. Dokumentnummern (alle seit dem
-Inkrafttreten am 1. Juli 2016, § 46 Abs 1): § 3 `NOR40178391`, § 18 `NOR40178406`, § 26 `NOR40178414`, § 37 `NOR40178425`.
+Inkrafttreten am 1. Juli 2016, § 46 Abs 1): § 1 `NOR40190437`, § 3 `NOR40178391`,
+§ 18 `NOR40178406`, § 26 `NOR40178414`, § 37 `NOR40178425`.
 
 Zitate (Wortlaut des RIS):
+* **§ 1 Abs 7 Satz 4:** „Ein Anspruch auf Versehrtenrente fällt abweichend von § 204 ASVG frühestens mit Beginn des Kalendermonats nach
+  dem Eintritt der Schädigung an, sofern der Antrag innerhalb von zwei Jahren nach deren Eintritt gestellt wurde, sonst mit Beginn
+  des Kalendermonats nach der Antragstellung.“
 * **§ 3 Abs 1:** „Liegt die Bemessungsgrundlage für die Rente nach den Bestimmungen der gesetzlichen Unfallversicherung unter der zum
   Zeitpunkt des Rentenanfalles geltenden Mindestbemessungsgrundlage, so ist der Rentenbemessung die Mindestbemessungsgrundlage
   zugrunde zu legen.“
@@ -34,25 +38,32 @@ für andere Jahre als 2016 ist die Mindestbemessungsgrundlage `none`.
 
 ## Geltungsbeginn
 
-Das Gesetz gilt ab dem 1. Juli 2016 (§ 46 Abs 1, `inkrafttreten`). Für Rentenanfälle, Neufeststellungen und Anzeigen davor liefern
-die Funktionen `none`, `nichtGeregelt` oder `offen`: es gilt das HVG, dessen Fassung hier nicht modelliert ist. Die Fassung des § 3 ist
-die von 2016; der Anpassungsfaktor ab 2017 steht nicht im Gesetz.
+Das Gesetz gilt ab dem 1. Juli 2016 (§ 46 Abs 1, `inkrafttreten`). Für Rentenanfälle, Neufeststellungen, Rentenbeginne und Anzeigen
+davor liefern die Funktionen `none`, `nichtGeregelt` oder `offen`: es gilt das HVG, dessen Fassung hier nicht modelliert ist. Die
+Fassung des § 3 ist die von 2016; der Anpassungsfaktor ab 2017 steht nicht im Gesetz. Zeiträume vor dem Jahr 2000 rechnet das Modell
+nicht.
 
 ## Lesarten (nicht im Wortlaut entschieden)
 
 * **Rentenanfall im Jahr (§ 3 Abs 1).** Maßgeblich ist das Kalenderjahr des Rentenanfalls; die Mindestbemessungsgrundlage 2016 gilt
   nur für Anfälle im Jahr 2016.
 * **Besitzstand bei Neufeststellung (§ 18 Abs 1).** Der Vergleich ist der Betrag der neu festgestellten Rente samt Zusatzrente gegen
-  den aktuellen Betrag der übergeleiteten Versehrtenrente samt Schwerstbeschädigtenzulage, beide in Cent. Die „der zuletzt bestehenden rechtskräftig zuerkannten Leistung“ ist eine Eingabe.
+  den aktuellen Betrag der übergeleiteten Versehrtenrente samt Schwerstbeschädigtenzulage, beide in Cent. Die Rente muss nach § 15
+  übergeleitet sein (Eingabe); die „der zuletzt bestehenden rechtskräftig zuerkannten Leistung“ ist eine Eingabe.
 * **„Sinkt unter 50 vH“ (§ 26 Abs 2).** Das Wort „sinkt“ setzt eine frühere Minderung von mindestens 50 vH voraus. War sie schon vorher
   darunter, ist es offen, ob die Vorschrift greift (Lesart; kein Fall des Wortlauts).
 * **Zählweise der zwei Wochen (§ 37).** Die Frist beginnt mit dem Tag, an dem die Veränderung bekannt wird. Der Tag der Kenntnis zählt
   nicht mit (Annahme). Die Verschiebung ist eine Eingabe (`Regel`), weil der Text keine Verschiebungsregel nennt.
+* **Frühjahr 2020 bei § 37.** Die Anzeige ist keine Klage- oder Antragsfrist vor einem Gericht. Liegt die Frist im Zeitraum vom
+  22. März bis 30. April 2020, ist das Ergebnis `offen`; das Modell rechnet die Hemmung nicht (Lesart, ob sie hier gilt).
+* **Rentenbeginn (§ 1 Abs 7 Satz 4).** Die Zweijahresfrist ist als Kalendertag ohne Verschiebung gerechnet (Lesart).
 
 ## Nicht modelliert
 
-* **§ 1 (Anspruchsberechtigte, Dienstbeschädigung, Wegunfälle, Abs 3 bis 15 und Abs 7 mit ASVG-Verweisen).** Die Anerkennung als
-  Dienstbeschädigung folgt aus den ASVG-Kriterien; die Verweise ins ASVG sind nicht gerechnet.
+* **§ 1 Abs 1 bis 6 und Abs 8 bis 9 (Anspruchsberechtigte, Dienstbeschädigung, Wegunfälle, Heilbehandlung, Regress).** Die Anerkennung
+  als Dienstbeschädigung folgt aus den ASVG-Kriterien; die Verweise ins ASVG sind nicht gerechnet. Die übrigen Sätze des § 1 Abs 7
+  (Ausschluss von Integritätsabgeltung, Abfindung und Familiengeld) sind Tatbestände ohne Rechenregel im Modell. Der Rentenbeginn nach
+  Satz 4 ist gerechnet (`rentenbeginnMonat`).
 * **§ 3 für Rentenanfälle außerhalb des Jahres 2016.** Die Anpassungsfaktoren des § 108f ASVG stehen nicht im Gesetz; siehe `none`.
 * **§ 18 Abs 3 und 4 (Herabsetzung der Minderung bei Beschädigten über 50 Jahre; berufskundliche Einschätzung).** Die Voraussetzungen
   (Rentenbezugsdauer, Lebensalter) und die Minderung sind Eingaben, die hier nicht geprüft werden.
@@ -60,6 +71,9 @@ die von 2016; der Anpassungsfaktor ab 2017 steht nicht im Gesetz.
   Richtsätze nach § 293 ASVG und die Valorisierung stehen nicht im Gesetz; sie sind nicht gerechnet.
 * **§ 25 Abs 2 (Einstellung der einkommensabhängigen Leistung bei Überschreiten des Richtsatzes für sechs Monate).** Die Beträge der
   Richtsätze stehen im ASVG und ändern sich jährlich: nicht gerechnet.
+* **§ 26 Abs 1 (Einstellung bei Wegfall der Grundrentenleistung) und § 37 Satz 2 bis 4 (Entfall der Anzeigepflicht nach der ersten
+  Altersrente; Ersatzpflicht für den Schaden aus der Unterlassung).** Wegfall- und Ersatztatbestände sind Tatsachen; das Modell
+  rechnet sie nicht und sagt daher nichts über den Ersatz.
 * **§ 2, § 4 bis § 6, § 8 bis § 9 (Verfahren, Kostenersatz, Datenschutz, Steuerfreiheit, Zusammentreffen).** Zuständigkeiten und
   Verfahrensregeln ohne Rechenregel.
 * **§ 10 bis § 17, § 27 bis § 36, § 38 bis § 43a (Übergangsrecht ab 1. Juli 2016).** Übergangsregeln für Altfälle des HVG; sie betreffen
@@ -68,20 +82,25 @@ die von 2016; der Anpassungsfaktor ab 2017 steht nicht im Gesetz.
 
 ## Spannungen
 
-Keine. Die Rechtsprechung zum Gesetz ist nicht abgefragt (siehe `RIS-WANT.md` der Arbeit); kein Rechtssatz ist belegt.
+Nicht geprüft. Die Rechtsprechung ist nicht gelesen: der Reader hat Trefferlisten geliefert (9 Treffer des VwGH zum Titel), deren
+Entscheidungen noch nicht gelesen sind. Es ist kein Rechtssatz belegt.
 
 ## Befunde
 
-* Eine Mindestbemessungsgrundlage gilt nur für den Rentenanfall im Jahr 2016 und ist für andere Jahre nicht gerechnet
+* Die Mindestbemessungsgrundlage ist nur für den Rentenanfall im Jahr 2016 gerechnet; für andere Jahre steht sie nicht im Gesetz
   (`mindest_2016`).
-* Die neu festgestellte Rente bleibt im Besitzstand, wenn sie unter dem übergeleiteten Betrag liegt; keine Besserung vorausgesetzt
-  (`besitzstand_grenze`).
-* Der Erhöhungsbetrag ist nach § 26 Abs 2 nur einzustellen, wenn die Minderung unter 50 vH sinkt (`erhoehung_grenze`).
-* Die Anzeigefrist von zwei Wochen ist mit dem Kalender gerechnet, die Verschiebung nach der gewählten Regel (`anzeige_frist`).
+* Eine nach § 15 übergeleitete Rente bleibt bei einer Neufeststellung mit der bisherigen Leistung, wenn die neue Rente samt Zusatzrente
+  unter dem übergeleiteten Betrag liegt und keine Besserung der Grund ist (`besitzstand_grenze`).
+* Der Erhöhungsbetrag ist nach § 26 Abs 2 einzustellen, wenn die Minderung unter 50 vH sinkt; liegt sie schon darunter, ist es offen
+  (`erhoehung_grenze_heg`).
+* Die Anzeigefrist von zwei Wochen ist mit dem Kalender gerechnet; liegt sie in der Frühjahrszeit 2020, ist es offen
+  (`anzeige_frist_heg`).
+* Der Rentenbeginn nach § 1 Abs 7 Satz 4 liegt im Kalendermonat nach der Schädigung, wenn der Antrag innerhalb von zwei Jahren kam,
+  sonst im Monat nach dem Antrag (`rentenbeginn_monat`).
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: §§ 3, 18, 26, 37 HEG, Mindestbemessung, Besitzstand, Erhöhungsbetrag, Anzeige | `mindest_2016`, `besitzstand_grenze`, `erhoehung_grenze_heg`, `anzeige_frist_heg`
+-- Modultabelle: §§ 1, 3, 18, 26, 37 HEG, Mindestbemessung, Rentenbeginn, Besitzstand, Erhöhungsbetrag, Anzeige | `mindest_2016`, `rentenbeginn_monat`, `besitzstand_grenze`, `erhoehung_grenze_heg`, `anzeige_frist_heg`
 
 namespace AustrianLawLean.HEG.Entschaedigung
 
@@ -105,21 +124,33 @@ def rentenBemessung (anfall : Datum) (grundlage : Nat) : Option Nat :=
     | none => none
     | some m => some (max grundlage m)
 
+/-- Der Kalendermonat nach dem Monat von `d`, als (Jahr, Monat). -/
+def monatNach (d : Datum) : Nat × Nat :=
+  if decide (d.monat = 12) then (d.jahr + 1, 1) else (d.jahr, d.monat + 1)
+
+/-- Beginn der Versehrtenrente nach § 1 Abs 7 Satz 4 (als Jahr und Monat): der Kalendermonat nach der Schädigung, wenn der Antrag
+    innerhalb von zwei Jahren nach der Schädigung gestellt ist (Antrag am oder vor dem gleichen Tag zwei Jahre später, Lesart);
+    sonst der Kalendermonat nach der Antragstellung. -/
+def rentenbeginnMonat (schaedigung antrag : Datum) : Nat × Nat :=
+  if antrag.le (schaedigung.plusJahre 2) then monatNach schaedigung else monatNach antrag
+
 /-- Ergebnis der Neufeststellung nach § 18 Abs 1 und 2. -/
 inductive Neufeststellung where
   /-- Die zuletzt rechtskräftig zuerkannte Leistung bleibt (in Cent). -/
   | bisherige (cent : Nat)
   /-- Die neu festgestellte Rente samt Zusatzrente gilt (in Cent). -/
   | neue (cent : Nat)
-  /-- Nicht geregelt: vor dem 1. Juli 2016, oder bei Besserung des Gesundheitszustandes (§ 18 Abs 2: Abs 1 gilt nicht). -/
+  /-- Nicht geregelt: vor dem 1. Juli 2016, keine nach § 15 übergeleitete Rente, oder bei Besserung des Gesundheitszustandes
+      (§ 18 Abs 2: Abs 1 gilt nicht). -/
   | nichtGeregelt
   deriving DecidableEq, Repr
 
 /-- § 18 Abs 1 bis 2: Ist die neue Rente samt Zusatzrente (`neu`) geringer als der aktuelle Betrag der übergeleiteten Versehrtenrente
     samt Schwerstbeschädigtenzulage (`aktuell`), bleibt die bisherige Leistung (`bisher`). Ist sie höher oder gleich hoch, gilt die
-    neue. Bei Besserung (Abs 2) oder vor dem Inkrafttreten: `nichtGeregelt`. Alle Beträge in Cent. -/
-def neufeststellungRente (tag : Datum) (bisher neu aktuell : Nat) (besserung : Bool) : Neufeststellung :=
-  if tag.lt inkrafttreten then .nichtGeregelt
+    neue. Bei Besserung (Abs 2), vor dem Inkrafttreten oder für eine Rente, die nicht nach § 15 übergeleitet ist: `nichtGeregelt`.
+    Alle Beträge in Cent. -/
+def neufeststellungRente (tag : Datum) (uebergeleitet : Bool) (bisher neu aktuell : Nat) (besserung : Bool) : Neufeststellung :=
+  if tag.lt inkrafttreten || !uebergeleitet then .nichtGeregelt
   else if besserung then .nichtGeregelt
   else if decide (neu < aktuell) then .bisherige bisher
   else .neue neu
@@ -132,18 +163,21 @@ def erhoehungVerlangtEinstellung (vorher jetzt : Nat) : Wertung :=
   else if decide (50 ≤ vorher) then .ja
   else .offen
 
-/-- Die Rechtsfolge des § 37: Die Frist von zwei Wochen ab dem Tag der Kenntnis ist mit dem Kalender zu rechnen. Die Regel für
-    Samstage, Sonntage und Feiertage ist eine Eingabe (`Regel`), weil der Text keine nennt. -/
+/-- Die Anzeige nach § 37: die Frist von zwei Wochen ab dem Tag der Kenntnis, mit dem Kalender gerechnet. Die Regel für Samstage,
+    Sonntage und Feiertage ist eine Eingabe (`Regel`). Vor 2000 oder vor dem Inkrafttreten: `none`. -/
 def anzeigeEnde (r : Regel) (kal : Fristkalender) (kenntnis : Datum) : Option Ende :=
-  if kenntnis.lt ⟨2000, 1, 1⟩ then none
-  else some (AustrianLawLean.Grundlagen.HemmungFruehjahr2020.ende r kal kenntnis.toTag (kenntnis.toTag + 14))
+  if kenntnis.lt ⟨2000, 1, 1⟩ || kenntnis.lt inkrafttreten then none
+  else some (r.ende kal (kenntnis.toTag + 14))
 
-/-- Rechtzeitig nach § 37: die Anzeige am Tag `anzeige` ist vor dem Ende der Frist (Ende.rechtzeitig). Die Hemmung im Frühjahr 2020
-    (COVID-19-Fristen, `HemmungFruehjahr2020.ende`) wird auf diese Frist als Lesart angewandt: der Text nennt sie nicht. -/
+/-- Rechtzeitig nach § 37: die Anzeige am Tag `anzeige` ist vor dem Ende der Frist (Ende.rechtzeitig). Liegt die Frist ganz oder
+    teilweise im Zeitraum vom 22. März bis 30. April 2020, ist es `offen` (Lesart, siehe Kopf). -/
 def anzeigeRechtzeitig (r : Regel) (kal : Fristkalender) (kenntnis anzeige : Datum) : Wertung :=
   match anzeigeEnde r kal kenntnis with
   | none => .offen
-  | some e => e.rechtzeitig anzeige.toTag
+  | some e =>
+    if decide (AustrianLawLean.Grundlagen.HemmungFruehjahr2020.von ≤ kenntnis.toTag + 14)
+        && decide (kenntnis.toTag ≤ AustrianLawLean.Grundlagen.HemmungFruehjahr2020.bis) then .offen
+    else e.rechtzeitig anzeige.toTag
 
 end AustrianLawLean.HEG.Entschaedigung
 
@@ -161,12 +195,21 @@ theorem mindest_2016 :
     rentenBemessung ⟨2017, 1, 1⟩ 1000000 = none := by
   decide
 
+/-- Rentenbeginn: Schädigung am 10. März 2017, Antrag am 10. März 2019 (genau zwei Jahre): Beginn im April 2017. Antrag einen Tag
+    später: Beginn im April 2019. Schädigung am 5. Dezember 2017, Antrag am 5. Dezember 2019: Beginn Jänner 2018. -/
+theorem rentenbeginn_monat :
+    rentenbeginnMonat ⟨2017, 3, 10⟩ ⟨2019, 3, 10⟩ = (2017, 4) ∧
+    rentenbeginnMonat ⟨2017, 3, 10⟩ ⟨2019, 3, 11⟩ = (2019, 4) ∧
+    rentenbeginnMonat ⟨2017, 12, 5⟩ ⟨2019, 12, 5⟩ = (2018, 1) := by
+  decide
+
 /-- Besitzstand: Die neue Rente von 500 Euro liegt unter den übergeleiteten 520 Euro, also bleiben 540 Euro. Bei 520 Euro gilt die neue
-    Rente (gleich hoch). Bei Besserung gilt die Regel nicht. -/
+    Rente (gleich hoch). Bei Besserung gilt die Regel nicht. Eine Rente, die nicht nach § 15 übergeleitet ist, ist nicht geregelt. -/
 theorem besitzstand_grenze :
-    neufeststellungRente ⟨2017, 3, 1⟩ 54000 50000 52000 false = .bisherige 54000 ∧
-    neufeststellungRente ⟨2017, 3, 1⟩ 54000 52000 52000 false = .neue 52000 ∧
-    neufeststellungRente ⟨2017, 3, 1⟩ 54000 50000 52000 true = .nichtGeregelt := by
+    neufeststellungRente ⟨2017, 3, 1⟩ true 54000 50000 52000 false = .bisherige 54000 ∧
+    neufeststellungRente ⟨2017, 3, 1⟩ true 54000 52000 52000 false = .neue 52000 ∧
+    neufeststellungRente ⟨2017, 3, 1⟩ true 54000 50000 52000 true = .nichtGeregelt ∧
+    neufeststellungRente ⟨2017, 3, 1⟩ false 54000 50000 52000 false = .nichtGeregelt := by
   decide
 
 /-- Erhöhungsbetrag: Sinkt die Minderung von 60 vH auf 49 vH, ist er einzustellen; von 60 auf 50 vH nicht. Ist die Minderung schon
@@ -178,10 +221,13 @@ theorem erhoehung_grenze_heg :
   decide
 
 /-- Anzeigefrist: Kenntnis am 3. März 2017 (ein Freitag), vierzehn Tage später der 17. März 2017 (ein Freitag). Die Anzeige am
-    17. März ist rechtzeitig, am 18. März nicht. -/
+    17. März ist rechtzeitig, am 18. März nicht. Kenntnis am 13. März 2020 (Frist fällt in die Frühjahrszeit): offen. Kenntnis
+    im Jahr 2010 (vor dem Inkrafttreten): offen. -/
 theorem anzeige_frist_heg :
     anzeigeRechtzeitig Regel.zivilrecht argKalender ⟨2017, 3, 3⟩ ⟨2017, 3, 17⟩ = .ja ∧
-    anzeigeRechtzeitig Regel.zivilrecht argKalender ⟨2017, 3, 3⟩ ⟨2017, 3, 18⟩ = .nein := by
+    anzeigeRechtzeitig Regel.zivilrecht argKalender ⟨2017, 3, 3⟩ ⟨2017, 3, 18⟩ = .nein ∧
+    anzeigeRechtzeitig Regel.zivilrecht argKalender ⟨2020, 3, 13⟩ ⟨2020, 4, 30⟩ = .offen ∧
+    anzeigeRechtzeitig Regel.zivilrecht argKalender ⟨2010, 5, 1⟩ ⟨2010, 5, 10⟩ = .offen := by
   decide
 
 end AustrianLawLean.HEG.Entschaedigung
