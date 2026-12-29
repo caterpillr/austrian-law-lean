@@ -231,7 +231,8 @@ example (k : Ausbaukosten) : konkurrenzKosten { k with staendigeBezuege := 0 } =
   staendige_bezuege_unerheblich k 0
 
 /-- **§ 38 Abs 3 und 4**: Wer setzt fest bzw. führt durch: die Vereinbarung, mangels einer solchen die Landesregierung.
-    @key 20000068/p38/abs3
+    @key 20000068/p38/abs3/satz1
+    @nicht-modelliert 20000068/p38/abs3/satz2: Einvernehmen mit der Dienststelle des Bundes, soweit Leistungen des Bundes in Frage kommen
     @key 20000068/p38/abs4 -/
 def teilleistungenNach (vereinbarung : Bool) : String := if vereinbarung then "Vereinbarung" else "Landesregierung"
 

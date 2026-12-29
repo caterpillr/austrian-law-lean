@@ -61,8 +61,8 @@ Entschädigungsregel (kein Schnee und Streugut, kein EisbEG-Verweis in der heuti
 * @nicht-modelliert 20000068/p47/abs1/satz6: Aufforderung an die Beteiligten, Vollmachten und Urkunden vorzuweisen, ohne genannte Rechtsfolge
 * @nicht-modelliert 20000068/p24/abs2: Messpunkt der Abstände, gemessene Entfernung ist Eingabe in `AustrianLawLean.StmkStrG.Bauabstand`
 * @nicht-modelliert 20000068/p27/abs1/satz2: Anhörung der Bezirksforstinspektion; der Verweis auf Abs 3 passt nicht zu den Fällen des § 27 Abs 3, Wortlautfrage
-* @nicht-modelliert 20000068/p47/abs3/satz2-4: Inhalt und Frist der Bedingungen im Bescheid sind Abwägung ohne Maßstab (Satz 1 in
-  `AustrianLawLean.StmkStrG.Enteignungsverfahren`)
+* @nicht-modelliert 20000068/p47/abs3/satz2-4: Pflichtinhalt des Bescheids zu entzogenen Straßenteilen, Vorbehalt und Frist haben
+  keine Rechenregel (Satz 1 in `AustrianLawLean.StmkStrG.Enteignungsverfahren`)
 * § 25 Abs 4 Abstand selbst (Wertung), § 26 Abs 5
   (Rücksichtnahme ohne Rechtsfolge).
 * § 27 Abs 4 Satz 2 (sinngemäße Anwendung des EisbEG für Ermittlung und Ausmaß), Höhe jeder Entschädigung.

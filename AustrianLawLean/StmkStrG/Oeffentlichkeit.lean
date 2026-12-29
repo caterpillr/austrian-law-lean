@@ -36,7 +36,8 @@ Das Gesetz hat in diesen Bestimmungen keine Fristen; die COVID-Fristenunterbrech
   ununterbrochener Übung unmittelbar vor der Einleitung des Feststellungsverfahrens.
 * **Einzige Zufahrt:** Ist der Weg die einzige Zufahrt zu landwirtschaftlich genutzten oder zu bebauten Grundstücken, liegt das dringende
   Verkehrsbedürfnis vor. Die Benützung durch zivilrechtlich Berechtigte bleibt aber außer Betracht: Braucht den Weg so nur, wer ein
-  privates Recht daran hat, trägt die einzige Zufahrt nichts bei. Sonst ist das Bedürfnis eine Wertung der Eingabe, ebenfalls ohne die
+  privates Recht daran hat, trägt die einzige Zufahrt nichts bei. Dazu zählen auch Besucher, Handwerker, Ärzte, Post und
+  Zustelldienste der Berechtigten (VwGH 2009/06/0092, zu einer liegenschaftsgebundenen Vereinbarung). Sonst ist das Bedürfnis eine Wertung der Eingabe, ebenfalls ohne die
   privatrechtlich Berechtigten.
 * **Gehsteig:** VwGH 82/06/0159 stammt von 1985. Seit 20. 8. 2002 verlangt § 25a Abs 1 für das Anlegen und Abändern von Zu- und Abfahrten
   eine Zustimmung (`AustrianLawLean.StmkStrG.Anrainer`). `gehsteigUeberfahrenBestimmungsgemaess` betrifft deshalb nur das Ein- und
@@ -58,6 +59,9 @@ VwGH-Rechtssätze, RIS-Normsuche vom 29. 12. 2026: § 2 91 Treffer (die 50 neues
   begründet bereits ein dringendes Verkehrsbedürfnis.
 * **VwGH 20. 9. 2012, 2009/06/0092** (`ECLI:AT:VWGH:2012:2009060092.X05`): Die einzige Zufahrt zu landwirtschaftlich genutzten oder
   bebauten Grundstücken genügt, »wobei aber die Benützung durch zivilrechtlich Berechtigte außer Betracht zu bleiben hat«.
+* **VwGH 20. 9. 2012, 2009/06/0092** (`ECLI:AT:VWGH:2012:2009060092.X06`): Zu einer liegenschaftsgebundenen Vereinbarung: Auch
+  Besucher, Professionisten, Ärzte, Versorgungsunternehmen und Zustelldienste benützen den Weg auf Grund dieser Vereinbarung, ihre
+  Benützung begründet kein dringendes Verkehrsbedürfnis.
 * **VwGH 5. 11. 2026, Ra 2026/06/0183** (`ECLI:AT:VWGH:2026:RA2026060183.L01`): Niemand hat einen Rechtsanspruch auf die Feststellung der
   Öffentlichkeit einer Straße, sofern das Gesetz nichts Abweichendes regelt.
 * **VwGH 30. 6. 1994, 91/06/0244** (`ECLI:AT:VWGH:1994:1991060244.X02`): Das Feststellungsverfahren setzt voraus, dass die Frage nicht
@@ -73,7 +77,7 @@ VwGH-Rechtssätze, RIS-Normsuche vom 29. 12. 2026: § 2 91 Treffer (die 50 neues
 * **Benützung allein genügt nicht (`uebung_braucht_bedarf`):** Auch jahrzehntelange Benützung macht eine nicht gewidmete Straße nicht
   öffentlich, wenn kein dringendes Verkehrsbedürfnis besteht.
 * **Wer ein privates Recht hat, zählt nicht (`privatberechtigte_zaehlen_nicht`):** Brauchen die einzige Zufahrt nur privatrechtlich
-  Berechtigte, wirkt sie wie keine einzige Zufahrt.
+  Berechtigte und wer zu ihnen kommt, wirkt sie wie keine einzige Zufahrt.
 * **Unter zehn Jahren hilft die Übung nicht (`unter_zehn_jahren`).**
 
 ## Nicht modelliert
@@ -113,7 +117,8 @@ structure Strasse where
   unabhaengigVomWillen : Wertung
   /-- Die Straße ist die einzige Zufahrt zu landwirtschaftlich genutzten oder zu anrainenden bebauten Grundstücken. -/
   einzigeZufahrt : Bool
-  /-- Als einzige Zufahrt brauchen sie nur Personen, die zivilrechtlich dazu berechtigt sind (etwa mit verbüchertem Wegerecht). -/
+  /-- Als einzige Zufahrt brauchen sie nur Personen, die zivilrechtlich dazu berechtigt sind (etwa mit verbüchertem Wegerecht),
+      und wer im Zusammenhang mit deren Wohnen oder Wirtschaften kommt: Besucher, Handwerker, Ärzte, Post und Zustelldienste. -/
   nurPrivatBerechtigte : Bool
   /-- Dringendes Verkehrsbedürfnis aus anderen Gründen, ohne die zivilrechtlich Berechtigten gemessen. -/
   dringenderBedarf : Wertung

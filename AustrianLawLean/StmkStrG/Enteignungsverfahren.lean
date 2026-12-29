@@ -37,6 +37,10 @@ dieses Modul daher nicht.
 * **§ 48 Abs 1:** Nach dem VwGH muss bei der Antragstellung ein rechtskräftiger Bescheid nach § 47 Abs 3 vorliegen, und bei
   Gemeindestraßen ist die Verordnung nach § 8 Abs 3 Voraussetzung. Der Wortlaut spricht nur von den ‚nach § 47 vorgenommenen
   Feststellungen‘.
+* **Übernommene Bundesstraßen (§ 48 Abs 1 Satz 2):** Für Landesstraßen, die aus den Bundesstraßen übernommen wurden und eine
+  Verordnung nach § 4 BStG 1971 hatten, ist der Anspruch ohne Bescheid nach § 47 offen.
+* **Verordnung bei Erhaltung:** § 8 Abs 3 nennt die Erhaltung nicht; fehlt dafür bei Gemeinde- oder Begleitstraßen die Verordnung,
+  ist das Ergebnis offen.
 * **Erhaltung:** § 48 Abs 1 gibt den Anspruch auch für die Erhaltung, § 47 kennt aber nur Neuanlage, Verlegung und Umbau. Ohne Bescheid
   ist der Anspruch für die Erhaltung deshalb offen, nicht verneint.
 * **Interessentenwege:** § 47 gilt für sie nicht, Abs 2 verweist dennoch auf die Bedingungen des Abs 1. Ohne Bescheid oder Verordnung ist
@@ -214,6 +218,8 @@ structure Antrag where
   verordnung : Bool
   /-- Die Notwendigkeit der Enteignung für die Herstellung und Benützung der Straße ist erwiesen. -/
   notwendigkeitErwiesen : Wertung
+  /-- Als Landesstraße aus den Bundesstraßen übernommen, mit früherer Verordnung nach § 4 BStG 1971 (§ 48 Abs 1 Satz 2). -/
+  uebernommeneBundesstrasse : Bool
 
 /-- Ist die Verordnung nach § 8 Abs 3 Voraussetzung (VwGH 96/06/0217, zu Gemeindestraßen)? -/
 def brauchtVerordnung : Gattung → Bool
@@ -223,14 +229,17 @@ def brauchtVerordnung : Gattung → Bool
 /-- Steht schon fest, dass eine Voraussetzung fehlt: der Bescheid beim Straßenbau (außer bei Interessentenwegen) oder die nötige
     Verordnung? -/
 def voraussetzungFehltFeststehend (a : Antrag) : Bool :=
-  (a.anlass == .bau && a.gattung != .interessentenweg && !a.bewilligungRechtskraeftig) ||
-    (brauchtVerordnung a.gattung && !a.verordnung)
+  (a.anlass == .bau && a.gattung != .interessentenweg && !a.bewilligungRechtskraeftig &&
+      !(a.gattung == .landesstrasse && a.uebernommeneBundesstrasse)) ||
+    (a.anlass == .bau && brauchtVerordnung a.gattung && !a.verordnung)
 
 /-- Lässt das Gesetz offen, ob das Fehlende nötig ist: Bescheid bei Erhaltung oder Interessentenweg, Verordnung beim
     Interessentenweg? -/
 def voraussetzungUngeklaert (a : Antrag) : Bool :=
   (!a.bewilligungRechtskraeftig && (a.anlass == .erhaltung || a.gattung == .interessentenweg)) ||
-    (a.gattung == .interessentenweg && !a.verordnung)
+    (a.gattung == .interessentenweg && !a.verordnung) ||
+    (a.anlass == .erhaltung && brauchtVerordnung a.gattung && !a.verordnung) ||
+    (!a.bewilligungRechtskraeftig && a.gattung == .landesstrasse && a.uebernommeneBundesstrasse)
 
 /-- **§ 48 Abs 1 Satz 1 und Abs 2**: Besteht Anspruch auf Enteignung (bei Interessentenwegen: kann die Gemeinde sie beanspruchen)?
     Fehlt eine feststehende Voraussetzung, nein; sonst hängt es an der erwiesenen Notwendigkeit, in den ungeklärten Fällen höchstens offen.
@@ -244,12 +253,12 @@ def enteignungsanspruch (a : Antrag) : Wertung :=
     Bescheid. -/
 theorem erhaltung_nein_nur_ohne_notwendigkeit (a : Antrag) (h : a.anlass = .erhaltung) (hg : a.gattung = .landesstrasse) :
     enteignungsanspruch a = nein ↔ a.notwendigkeitErwiesen = nein := by
-  obtain ⟨g, z, b, v, n⟩ := a
+  obtain ⟨g, z, b, v, n, u⟩ := a
   subst h hg
-  cases b <;> cases v <;> cases n <;> decide
+  cases b <;> cases v <;> cases n <;> cases u <;> decide
 
 /-- Muster: Neubau einer Landesstraße mit rechtskräftiger Bewilligung, Notwendigkeit erwiesen. -/
-def musterAntrag : Antrag := ⟨.landesstrasse, .bau, true, false, ja⟩
+def musterAntrag : Antrag := ⟨.landesstrasse, .bau, true, false, ja, false⟩
 
 example : enteignungsanspruch musterAntrag = ja := by decide
 example : enteignungsanspruch { musterAntrag with bewilligungRechtskraeftig := false } = nein := by decide
@@ -259,6 +268,9 @@ example : enteignungsanspruch { musterAntrag with gattung := .gemeindestrasse } 
 example : enteignungsanspruch { musterAntrag with gattung := .gemeindestrasse, verordnung := true } = ja := by decide
 example : enteignungsanspruch { musterAntrag with anlass := .erhaltung, bewilligungRechtskraeftig := false } = offen := by decide
 example : enteignungsanspruch { musterAntrag with anlass := .erhaltung } = ja := by decide
+example : enteignungsanspruch { musterAntrag with gattung := .gemeindestrasse, anlass := .erhaltung } = offen := by decide
+example : enteignungsanspruch { musterAntrag with bewilligungRechtskraeftig := false, uebernommeneBundesstrasse := true } = offen := by
+  decide
 example : enteignungsanspruch { musterAntrag with gattung := .interessentenweg, verordnung := true } = ja := by decide
 example : enteignungsanspruch { musterAntrag with gattung := .interessentenweg } = offen := by decide
 example : enteignungsanspruch { musterAntrag with gattung := .interessentenweg, verordnung := true, bewilligungRechtskraeftig := false } =

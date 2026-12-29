@@ -17,8 +17,9 @@ open AustrianLawLean.StmkStrG
 
 /-- **Frage:** Ein Weg in der Steiermark führt als einzige Zufahrt zu bewohnten Häusern. Alle benützen ihn seit 20 Jahren frei, gewidmet
     wurde er nie. Ist er eine öffentliche Straße?
-    **Antwort:** Ja, wenn die Benützung ununterbrochen, allgemein, ohne Einschränkung und unabhängig vom Willen des Grundeigentümers war
-    und den Weg nicht nur Leute brauchen, die ohnehin ein eigenes Wegerecht haben (§ 2 Abs 1; zehn Jahre, einzige Zufahrt und
+    **Antwort:** Ja, wenn die Benützung ununterbrochen, allgemein, ohne Einschränkung und unabhängig vom Willen des Grundeigentümers
+    und dritter Personen war und den Weg nicht nur Leute brauchen, die ohnehin ein eigenes Wegerecht haben, samt deren Besuchern,
+    Handwerkern und Zustellern (§ 2 Abs 1; zehn Jahre, einzige Zufahrt und
     Wegerechte nach dem Verwaltungsgerichtshof). -/
 theorem frage_zufahrt_oeffentlich : Oeffentlichkeit.oeffentlich Oeffentlichkeit.musterZufahrt = ja := by decide
 
