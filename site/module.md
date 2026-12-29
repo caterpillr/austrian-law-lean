@@ -3329,9 +3329,11 @@
 | [`KtnVbegG/Volksbegehren.lean`](AustrianLawLean/KtnVbegG/Volksbegehren.lean) | §§ 1, 3, 4, 5, 7, 8, 15, 22 K-VbegG 2023 | `ktn_einleitung_grenze`, `ktn_volksbegehren_grenze`, `ktn_vbeg_abstand_grenze`, `randtag_samstag`, `ktn_sechs_monate_grenze`, `ktn_geltung_grenze` |
 | [`KtnVergRSG/Gebuehren.lean`](AustrianLawLean/KtnVergRSG/Gebuehren.lean) | §§ 11, 12, 21, 24 Abs 3 K-VergRG 2018: Pauschalgebühr mit Ermäßigungen und Index, Ersatz, Mutwillensstrafe | `ktn_deckel_ohne_unterscheidung`, `rundung_stufenweise` |
 | [`KtnVergRSG/Nachpruefung.lean`](AustrianLawLean/KtnVergRSG/Nachpruefung.lean) | § 15 Abs 1 bis 4, § 20 K-VergRG 2018: Nachprüfungsfristen, Ausschreibung, Hemmung im Vorverfahren, Entscheidungsfrist | `ktn_ombudsstelle_letzter_tag`, `ktn_rest_freier_tag_offen` |
+| [`KtnWBFG/Baubeginn.lean`](AustrianLawLean/KtnWBFG/Baubeginn.lean) | §§ 43 und 44 K-WBFG 2017 | `vor_annahme_ohne_zustimmung`, `verfuegung_unter_lebenden` |
 | [`KtnWBFG/Eigenmittelersatz.lean`](AustrianLawLean/KtnWBFG/Eigenmittelersatz.lean) | §§ 23, 24 K-WBFG 2017 (Eigenmittelersatzkredit) | `schwelle_scharf`, `anteil_zu_gross` |
 | [`KtnWBFG/Ersterwerb.lean`](AustrianLawLean/KtnWBFG/Ersterwerb.lean) | §§ 9 Abs 2, 22 K-WBFG 2017 (Ersterwerb, Annuitätenzuschüsse) | `zuschuss_endet` |
 | [`KtnWBFG/Foerderungswerber.lean`](AustrianLawLean/KtnWBFG/Foerderungswerber.lean) | §§ 5 Z 21 und 22, 5a, 15 Abs 3, 22 Abs 1 K-WBFG 2017 | `kuerzung_grenzen`, `einkommen_grenze_scharf`, `ueber_30_prozent_versagt` |
+| [`KtnWBFG/Grundsaetze.lean`](AustrianLawLean/KtnWBFG/Grundsaetze.lean) | §§ 1 Abs 2 Z 11, 2, 8 und 11 K-WBFG 2017 | `entgegen_genau`, `teilbetrag_genau` |
 | [`KtnWBFG/Kuendigung.lean`](AustrianLawLean/KtnWBFG/Kuendigung.lean) | §§ 12, 13, 50 Abs 6 und 7 K-WBFG 2017 | `kuendigungsKlausel`, `krankheit_nur_voruebergehend`, `beruf_drei_jahre` |
 | [`KtnWBFG/Mietwohnbau.lean`](AustrianLawLean/KtnWBFG/Mietwohnbau.lean) | §§ 10, 16 bis 19, 21 K-WBFG 2017 (Mietwohnungen und Wohnheime) | `miete_nur_gbv_gemeinde`, `kredit_deckel`, `option_2022_2023` |
 | [`KtnWBFG/Nutzung.lean`](AustrianLawLean/KtnWBFG/Nutzung.lean) | §§ 5 Z 1, 14, 21 und 22, 14 Abs 2, 33, 42 Abs 5 und 10 K-WBFG 2017 | `aufgabe_ohne_zustimmung`, `vermietung_grenzen` |
