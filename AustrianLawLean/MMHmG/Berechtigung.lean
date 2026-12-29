@@ -6,7 +6,7 @@ import AustrianLawLean.Grundlagen.Datum
 
 Fassung: RIS, geltende Fassung am 29. Dezember 2026. Medizinischer Masseur- und Heilmasseurgesetz (MMHmG),
 Gesetzesnummer `20002351`. Dokumentnummern: § 8 `NOR40204907` (in Kraft seit 1. 7. 2018), § 19 `NOR40078492`; Übergangsrecht
-§§ 80 und 85 (in der Gesamtfassung vom 29. Dezember 2026 gelesen).
+§ 80 `NOR40037490`, § 85 `NOR40168338`.
 
 Zitate (am 29. Dezember 2026 gegen den RIS-Text gelesen):
 * **§ 8 Abs 1 (Eingang):** „Zur Ausübung des Berufs des medizinischen Masseurs sind Personen berechtigt, die“
@@ -30,8 +30,8 @@ gibt für einen früheren Stichtag `offen` zurück.
 
 ## Rechtsprechung
 
-Abgefragt am 29. Dezember 2026: `ris.py judikatur "MMHmG §8"` bei Vwgh (Rechtssätze): 0 Treffer. Suchworte „Vertrauenswürdigkeit
-UND Masseur“ in den Entscheidungstexten bei Vwgh (3 Treffer) und Lvwg (1 Treffer): keine Entscheidung zu § 8 Abs 5 MMHmG.
+Abgefragt am 29. Dezember 2026: `ris.py judikatur "MMHmG §8"` bei Vwgh (Rechtssätze): 0 Treffer. Suchworte ‚Vertrauenswürdigkeit UND
+Masseur‘ in den Entscheidungstexten bei Vwgh (3 Treffer) und Lvwg (1 Treffer): keine Entscheidung zu § 8 Abs 5 MMHmG.
 
 ## Lesarten
 

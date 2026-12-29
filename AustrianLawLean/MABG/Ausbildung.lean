@@ -5,7 +5,8 @@ import AustrianLawLean.Grundlagen.Datum
 # Mindestumfang der Ausbildungen in den medizinischen Assistenzberufen (§§ 20, 21 Medizinische Assistenzberufe-Gesetz)
 
 Fassung: RIS, geltende Fassung am 29. Dezember 2026. Medizinische Assistenzberufe-Gesetz (MABG), Gesetzesnummer `20007997`.
-Dokumentnummern: § 20 `NOR40142493`, § 21 `NOR40142494` (beide in Kraft seit 1. 1. 2013; das RIS führt keine frühere Fassung).
+Dokumentnummern: § 20 `NOR40142493`, § 21 `NOR40142494` (beide in Kraft seit 1. 1. 2013; das RIS führt keine frühere Fassung). Übergangsrecht: § 35 `NOR40142508`, § 35a
+`NOR40161787`, § 35b `NOR40161788` (§§ 35a und 35b seit 25. 4. 2014).
 
 Zitate (am 29. Dezember 2026 gegen den RIS-Text gelesen):
 * **§ 20 Abs 1 (Desinfektionsassistenz):** „Die Ausbildung in der Desinfektionsassistenz umfasst mindestens 650 Stunden, wobei
