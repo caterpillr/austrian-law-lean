@@ -85,10 +85,11 @@ nicht verglichen. Die Übergangsregeln des § 27 Abs 3 bis 5 (laufende Fristen d
   Nachfolger passt, ist nicht geklärt.
 * **Ermessensgruppe:** Wer nur ein Aufenthaltsrecht aus berücksichtigungswürdigen Gründen hat, kann Leistungen bekommen (§ 4 Abs 3);
   das Modell sagt `offen`, nicht `nein`.
-* **Verweigerungsgründe:** § 8 ist eine Befugnis („können“), § 3 Abs 1 Z 3 verlangt aber, dass „keine Gründe … vorliegen“. Das Modell
-  liest das so, dass erst ein Grund, der nach Ermessen und § 9 zur Maßnahme führt, den Anspruch ausschließt (Lesart,
-  Eingabe `verweigerungsgrund`). Nach der Gegenlesart hindert schon jeder Grund des § 8 den Anspruch; ein Beispiel bei `anspruch`
-  zeigt den Unterschied.
+* **Verweigerungsgründe:** § 8 Abs 1 und 2 sind Befugnisse („können“), Abs 3 ist Pflicht („sind“) und betrifft nur
+  fehlende Voraussetzungen des § 3 Abs 1 Z 1 oder 2, die hier ohnehin den Anspruch ausschließen. § 3 Abs 1 Z 3 verlangt,
+  dass „keine Gründe“ nach § 8 „vorliegen“. Zwei Lesarten: **wörtlich** hindert schon jeder vorliegende Grund des § 8
+  Abs 1 oder 2 den Anspruch; nach der **Ermessenslesart** erst ein Grund, der nach Ermessen und § 9 zur Maßnahme führt.
+  Das Modell antwortet nur, wo beide übereinstimmen, sonst `offen` (`keinHindernis`).
 * **Pflicht nach § 8 Abs 3 (`abs3_pflicht`):** Fehlt der Wohnsitz oder eine Voraussetzung (bewiesen für den Wohnsitz), muss verweigert, eingestellt oder eingeschränkt
   werden.
 * **Kürzung (`kuerzung_mindestens_drei_monate`, `gehindert_keine_kuerzung`):** Sie trifft nur subsidiär Schutzberechtigte und
@@ -167,10 +168,11 @@ structure Fall where
   verpflichtetAnderer : Bool
   /-- § 4 Abs 1 Satz 2, Ausnahme: die Leistung ist eine nach dem NÖ Mindestsicherungsgesetz. -/
   nurMindestsicherung : Bool
-  /-- § 3 Abs 1 Z 3 und § 8 Abs 1: es liegt ein Grund für die Verweigerung vor. Lesart: Gemeint ist ein Grund, der nach
-      Ermessen und § 9 (Verhältnismäßigkeit) zur Verweigerung führt; die Gegenlesart, dass schon jeder Grund des § 8 den
-      Anspruch hindert, wird nicht verwendet. -/
+  /-- § 3 Abs 1 Z 3 mit § 8 Abs 1 und 2: Ein Grund für die Verweigerung, Einstellung oder Einschränkung liegt vor
+      (Tatsachen und Wertungen wie in `befugnisAusloeser`). -/
   verweigerungsgrund : Wertung
+  /-- § 8 und § 9: Der Grund führt nach Ermessen und Verhältnismäßigkeit zur Maßnahme. -/
+  massnahmeNachErmessen : Wertung
   /-- § 16 Abs 1: Die Leistungen werden nur auf Antrag gewährt. Kommt die Person der Zuweisung nach, gilt das als Antrag (Abs 1
       Satz 3); nach einer Unterbrechung ist ein neuer Antrag nötig (Abs 2). Beides gehört in diese Eingabe. -/
   antrag : Bool
@@ -206,6 +208,14 @@ def stand2015 : Datum := ⟨2015, 1, 1⟩
 /-- Ein Tag im geltenden Stand, für die Beispiele. -/
 def heute : Datum := ⟨2026, 12, 28⟩
 
+/-- § 3 Abs 1 Z 3: „keine Gründe … vorliegen“. Wörtlich genügt jeder Grund des § 8, nach der Ermessenslesart nur einer,
+    der auch zur Maßnahme führt. Stimmen beide Lesarten überein, gilt das Ergebnis, sonst `offen`. -/
+def keinHindernis (grund massnahme : Wertung) : Wertung :=
+  if nicht grund = nicht (und grund massnahme) then nicht grund else offen
+
+example : keinHindernis nein offen = ja ∧ keinHindernis ja ja = nein ∧ keinHindernis ja nein = offen ∧
+    keinHindernis ja offen = offen ∧ keinHindernis offen nein = offen ∧ keinHindernis offen ja = offen := by decide
+
 /-- § 3 Abs 1 bis 2 und § 4: Anspruch auf Grundversorgung am Tag `tag`; vor `stand2und8` offen. Ein feststehender Ausschluss,
     eine Verpflichtung eines anderen, fehlender Wohnsitz oder fehlende Schutzgruppe ergeben `nein`. Die Ermessensgruppe des § 4
     Abs 3 hat keinen Anspruch, kann aber Leistungen bekommen: `offen`, wenn nichts anderes ausschließt. Sonst entscheiden die
@@ -214,9 +224,9 @@ def anspruch (stichtag : Datum) (f : Fall) : Wertung :=
   if Datum.lt stichtag stand2und8 then offen
   else if ausschlussFeststeht f || verpflichtungFeststeht f || !f.wohnsitzOderBegruendung || !f.antrag || f.inHaft
       || f.nachHaftNichtErschienen then nein
-  else if f.schutz = .ermessensgruppe then und offen (und (nicht f.verweigerungsgrund) f.hilfsbeduerftig)
+  else if f.schutz = .ermessensgruppe then und offen (und (keinHindernis f.verweigerungsgrund f.massnahmeNachErmessen) f.hilfsbeduerftig)
   else if !schutzFeststehend f.schutz then nein
-  else und (nicht (nichtAbschiebbarAusschluss f)) (und (nicht f.verweigerungsgrund) f.hilfsbeduerftig)
+  else und (nicht (nichtAbschiebbarAusschluss f)) (und (keinHindernis f.verweigerungsgrund f.massnahmeNachErmessen) f.hilfsbeduerftig)
 
 /-- **Satz (EU-Staatsangehörige sind nicht „Fremde“):** Wer Staatsangehöriger eines EU- oder EWR-Staates ist, hat seit
     `stand2und8` keinen Anspruch nach diesem Gesetz. -/
@@ -234,7 +244,8 @@ theorem verpflichtung_ausser_mindestsicherung (stichtag : Datum) (ht : Datum.lt 
 def beispielAsylwerber : Fall :=
   { fremd := true, wohnsitzOderBegruendung := true, schutz := .asylverfahren, betreuungAnders := false,
     zugewiesenAnders := false, ohneZuweisung := false, keineFeststellung := false, schuldhaftNichtabschiebbar := nein,
-    hilfsbeduerftig := ja, verpflichtetAnderer := false, nurMindestsicherung := false, verweigerungsgrund := nein, antrag := true, inHaft := false,
+    hilfsbeduerftig := ja, verpflichtetAnderer := false, nurMindestsicherung := false, verweigerungsgrund := nein,
+    massnahmeNachErmessen := nein, antrag := true, inHaft := false,
     nachHaftNichtErschienen := false }
 
 example : anspruch heute beispielAsylwerber = ja := by decide
@@ -325,12 +336,11 @@ example : befugnisAusloeser heute ohneGrund = nein ∧ befugnisAusloeser heute {
     befugnisAusloeser heute { ohneGrund with landVerlassen := offen } = offen ∧
     befugnisAusloeser ⟨2024, 8, 2⟩ ohneGrund = offen := by decide
 
-/-- Die zwei Lesarten zu § 3 Abs 1 Z 3 am Beispiel „Auflage nicht befolgt“: Der Grund des § 8 liegt vor. Führt er nach Ermessen
-    und § 9 nicht zur Maßnahme, bleibt der Anspruch (Lesart des Modells); nach der Gegenlesart, die jeden Grund genügen lässt,
-    wäre `verweigerungsgrund` mit `ja` einzugeben, und er fiele weg. -/
+/-- Die zwei Lesarten zu § 3 Abs 1 Z 3 am Beispiel „Auflage nicht befolgt“: Der Grund liegt vor. Führt er nach Ermessen
+    nicht zur Maßnahme, gehen die Lesarten auseinander (`offen`); führt er dazu, besteht kein Anspruch. -/
 example : befugnisAusloeser heute { ohneGrund with auflageNichtBefolgt := true } = ja ∧
-    anspruch heute { beispielAsylwerber with verweigerungsgrund := nein } = ja ∧
-    anspruch heute { beispielAsylwerber with verweigerungsgrund := ja } = nein := by decide
+    anspruch heute { beispielAsylwerber with verweigerungsgrund := ja, massnahmeNachErmessen := nein } = offen ∧
+    anspruch heute { beispielAsylwerber with verweigerungsgrund := ja, massnahmeNachErmessen := ja } = nein := by decide
 
 /-- § 8 Abs 3: Sind die Leistungsvoraussetzungen des § 3 Abs 1 Z 1 oder 2 nicht oder nicht mehr gegeben, ist zu verweigern,
     einzustellen oder einzuschränken (eine dieser Maßnahmen ist Pflicht). `ja`: die Pflicht steht fest. -/
@@ -395,7 +405,7 @@ example : kuerzungFaellig heute .subsidiaer true false ja ja = ja ∧ kuerzungFa
     Kalenderjahres der Leistung mehr als drei Jahre verstrichen sind. Bis zum 31. Dezember des dritten Folgejahres `nein`, nach
     dem nächsten Werktag `ja`, dazwischen `offen` (Verschiebung eines Endes am Wochenende: nicht angeordnet). Eine Unterbrechung
     (§ 1497 ABGB, nicht modelliert) verkürzt die Frist nie: Vor deren Ablauf bleibt es `nein`, danach ist es `offen`. Für
-    Leistungen vor 2015 `offen`. -/
+    Leistungen vor 2015 `offen`. Ob Fristen, die 2020 liefen, durch die COVID-19-Gesetze gehemmt waren, ist nicht geprüft. -/
 def verjaehrt (leistung heute : Datum) (unterbrochen : Bool) : Wertung :=
   if Datum.lt leistung stand2015 then offen
   else

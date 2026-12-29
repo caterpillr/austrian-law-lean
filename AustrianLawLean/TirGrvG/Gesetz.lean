@@ -264,7 +264,8 @@ example : bescheidVerlangenRechtzeitig ⟨2026, 9, 1⟩ ⟨2027, 9, 1⟩ = ja �
 
 /-- § 12 Abs 1: Ersatzansprüche nach §§ 10 und 11 können nicht mehr geltend gemacht werden, wenn seit Ablauf des Kalenderjahres
     der Gewährung mehr als drei Jahre vergangen sind. `ja`: nicht mehr geltend zu machen. Bis zum 31. Dezember des dritten
-    Folgejahres `nein`, nach dem nächsten Werktag `ja`, dazwischen `offen`. -/
+    Folgejahres `nein`, nach dem nächsten Werktag `ja`, dazwischen `offen`. Ob Fristen, die 2020 liefen, durch die
+    COVID-19-Gesetze gehemmt waren, ist nicht geprüft. -/
 def verjaehrt (leistung heute : Datum) : Wertung :=
   if Datum.lt leistung stand12 then offen
   else nicht (rechtzeitigMitOderOhneVerschiebung ⟨leistung.jahr + 3, 12, 31⟩ heute)

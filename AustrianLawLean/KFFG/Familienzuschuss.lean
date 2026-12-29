@@ -1,3 +1,5 @@
+import AustrianLawLean.Grundlagen.Fristende
+
 /-!
 # Kärntner Familienförderungsgesetz – K-FFG (Familienzuschuss, §§ 3, 5, 6, 8, 9a)
 
@@ -7,7 +9,7 @@ Fassung: RIS, Landesrecht Kärnten, Gesetzesnummer 10000132, abgerufen am 28. De
 Die Bestimmungen sind in den Fassungen vom 1. März 2022 (§ 2, § 5), 1. Jänner 2025 (§ 3, § 6, § 8,
 § 9, § 9a, § 13a, § 18) und 1. September 2025 (§ 11, Anlage 1) in Kraft getreten; die Dokumentnummern
 (LKT…): § 2 LKT40016566, § 3 LKT40019942, § 5 LKT40016568, § 6 LKT40019943, § 8 LKT40019945,
-§ 9a LKT40019947. Der Familienzuschuss ist Gegenstand dieses Moduls; Familienkarte (§ 13a),
+§ 9 LKT40019946, § 9a LKT40019947. Der Familienzuschuss ist Gegenstand dieses Moduls; Familienkarte (§ 13a),
 Familienförderungsbeirat (§§ 10 bis 12), Datenschutz (§ 15) und Abgabenfreiheit (§ 16) sind nicht
 modelliert.
 
@@ -39,8 +41,12 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Das Modell gibt die Fassungen wieder, die das RIS am 28. Dezember 2026 ausweist: § 5 Abs 1 ab 1. März 2022,
 § 3, § 6, § 8, § 9 und § 9a ab 1. Jänner 2025. Die Beträge des § 6 Abs 3 gelten in dieser Fassung; für einen Monat
 vor dem 1. Jänner 2025 ist das Modell nicht geprüft. Seit dem 1. Jänner 2026 gilt die Kärntner Familienzuschussverordnung
-2026 (Gesetzesnummer 20001016, LGBl. Nr. 95/2025) nach § 6 Abs 4. Die konsolidierte Fassung im RIS zeigt
-nur ihren Langtitel, die neuen Beträge sind daher nicht gelesen: `monatsbetragAm` gibt ab diesem Tag `none`. Das Alter des Kindes (§ 5 Abs 1 lit a) wird je Monat geprüft.
+2026 (Gesetzesnummer 20001016, LGBl. Nr. 95/2025, kundgemacht am 23. Dezember 2025) nach § 6 Abs 4; ihre Beträge sind aus
+dem authentischen Landesgesetzblatt gelesen. § 1: ‚bis zu einschließlich 367 Euro 279 Euro; von 368 bis zu 478 Euro 254 Euro; von 479
+bis zu 596 Euro 224 Euro; von 597 bis zu 712 Euro 195 Euro; von 713 bis zu 824 Euro 165 Euro; von 825 bis zu 938 Euro 136 Euro; von 939
+bis zu 1.084 Euro 112 Euro; von 1.085 bis zu 1.188 Euro 62 Euro.‘ § 2: ‚Diese Verordnung tritt mit 1. Jänner 2026 in Kraft.‘
+Ab dem 1. Jänner 2027 sind neue Beträge festzusetzen (§ 6 Abs 4); sie sind nicht gelesen: `monatsbetragAm` gibt dann `none`.
+Das Alter des Kindes (§ 5 Abs 1 lit a) wird je Monat geprüft.
 
 ## Rechtsprechung
 
@@ -51,10 +57,9 @@ Verfassungsgerichtshof unter ihrem Titel) kein Rechtssatz.
 
 ## Befunde
 
-* **Die Stufen sind lückenlos.** Jedes gewichtete Pro-Kopf-Einkommen bis 1 143 Euro (ganze Euro)
-  hat genau einen Monatsbetrag, darüber keinen (`betrag_lueckenlos`). Die Grenze von 1 143,50 Euro
-  ist in ganzen Euro nicht darstellbar: 1 143,50 Euro wird je nach Rundung zu 1 143 oder 1 144
-  (Lesart der Rundung; kein eigener Satz im Modell).
+* **Die Stufen sind lückenlos.** Jedes gewichtete Pro-Kopf-Einkommen bis 1 143 Euro (2025) und bis 1 188 Euro (2026) hat
+  genau einen Monatsbetrag (`betrag_lueckenlos`, `betrag2026_lueckenlos`). Die Grenze „bis zu 1.143,50 Euro“ (2025) wird genau in
+  Cent geprüft: ein Pro-Kopf-Einkommen von genau 1 143,50 Euro zählt, obwohl es auf 1 144 gerundet würde (`grenze_genau`).
 * **Ein Alleinerzieher hat das höhere Gewicht nicht zusätzlich.** Nach § 6 Abs 2 lit d ersetzt
   das Gewicht 1,6 die Gewichte für den Erwachsenen. Die wörtliche Summe 1,0 + 1,6 (+ 0,5 je Kind) würde das
   Gewicht erhöhen und den Pro-Kopf-Betrag senken, der Zuschuss stiege dann eher (`alleinerzieher_nicht_summe`: 210
@@ -65,8 +70,7 @@ Verfassungsgerichtshof unter ihrem Titel) kein Rechtssatz.
   des Monats Geburtstag hat; Eingabe `vollendetInMonat`; `monat_zahlbar_grenze`).
 * **Die Gesamtdauer ist 48 Monate, die Antragsdauer sechs Monate.** Beide Grenzen gelten getrennt
   (`dauer_grenzen`).
-* **Die Stufenbeträge sind die des Gesetzestextes (Stand 2025).** Ab dem 1. Jänner 2026 gelten die Beträge der
-  Verordnung nach § 6 Abs 4; sie sind nicht modelliert (`monatsbetragAm` gibt dort `none`).
+* **Beträge je Jahr.** 2025 gelten die Beträge des Gesetzestextes, 2026 die der Verordnung (LGBl. Nr. 95/2025).
 
 ## Spannungen
 
@@ -78,15 +82,14 @@ Keine.
   Lohnsteuer, Sonderausgaben): das anrechenbare Jahreseinkommen wird als Eingabe übergeben.
 * **Verweis § 5 Abs 1 lit c auf § 7 Abs 2:** § 7 Abs 2 ist entfallen; das gewichtete Pro-Kopf-Einkommen
   ist in § 6 Abs 1 und 2 bestimmt. Das Modell folgt § 6.
-* **Verordnung nach § 6 Abs 4** (Kärntner Familienzuschussverordnung 2026, ab 1. Jänner 2026): die neu
-  festgesetzten Beträge und Einkommensgrenzen.
+* **Verordnungen nach § 6 Abs 4 für die Jahre ab 2027:** nicht gelesen.
 * **Pflege und Erziehung im gemeinsamen Haushalt** (§ 4 erster Satz): die Voraussetzung wird durch die Eingaben
   `foerderungswerber` (§ 2) und `ueberwiegendBetreut` (§ 5 Abs 1 lit g) abgebildet, nicht als eigene Prüfung.
 * **Förderungsgrundsätze** (§ 3): Abs 1 ist ein Ziel ohne Rechtsfolge; Abs 2 gewährt den Zuschuss nur auf Antrag
   (eine Eingabe, nicht als Voraussetzung im Modell); Abs 3 (keine Pfändung) ist nicht modelliert.
 * **Meldung von Änderungen** (§ 9: spätestens vier Wochen nach Kenntnis; nur die Voraussetzungen des § 5 Abs 1
   lit a, b, d, f und g) und **Antrag** (§ 8: Nachforderung von Unterlagen mit einer Frist von mindestens zwei
-  Wochen): Eingaben, nicht als Fristen gerechnet.
+  Wochen): Eingaben, nicht als Fristen gerechnet. Von § 9 ist nur die Höchstfrist von vier Wochen gerechnet.
 * **Familienkarte** (§ 13a), **Familienförderungsbeirat** (§§ 10 bis 12), **Förderung ohne Zuschuss**
   (§ 13), **Datenschutz** (§ 15) und **Abgabenfreiheit** (§ 16).
 * **Rückerstattung** (§ 9a Abs 2 und 3: Teilbeträge, Stundung, Nachsicht) und die **Unterbrechung der
@@ -96,7 +99,7 @@ Keine.
 * **Förderungswerber mit Kind im Haushalt** (§ 2 Abs 1) ist eine eigene Eingabe in `Tatsachen`; ein Wahl-, Stief-
   oder Pflegekind (§ 2 Abs 2) muss der Anwender selbst als Kind im Haushalt angeben.
 * **Härtefall** (§ 5 Abs 2: Kind nicht im Haushalt, Bezug zwischen Elternteil und Kind): nicht modelliert.
-* **Einkommensgrenze in § 5 Abs 1 lit c** wird über die Stufen von § 6 Abs 3 geprüft (Obergrenze 1 143,50 Euro).
+* **Einkommensgrenze in § 5 Abs 1 lit c** wird über die Stufen von § 6 Abs 3 bzw. der Verordnung geprüft.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -131,6 +134,20 @@ def stufen : List (Nat × Nat) :=
 def betragZu (p : Nat) : Option Nat :=
   (stufen.find? (fun s => decide (p ≤ s.1))).map (fun s => s.2)
 
+/-- § 6 Abs 3 (2025): Monatsbetrag aus Jahreseinkommen (Cent) und Gewichtung. Die Obergrenze „1.143,50 Euro“ wird in Cent
+geprüft: Genau 1 143,50 Euro (auf 1 144 gerundet) liegt noch in der letzten Stufe. -/
+def betrag2025 (jahrCent w : Nat) : Option Nat :=
+  let p := proKopfEuro jahrCent w
+  if p = 1144 ∧ 2 * jahrCent ≤ 27444 * w then some 60 else betragZu p
+
+/-- Verordnung LGBl. Nr. 95/2025, § 1 (ab 1. Jänner 2026): Stufen (Obergrenze einschließlich, Monatsbetrag in Euro). -/
+def stufen2026 : List (Nat × Nat) :=
+  [(367, 279), (478, 254), (596, 224), (712, 195), (824, 165), (938, 136), (1084, 112), (1188, 62)]
+
+/-- Monatsbetrag 2026 zum gewichteten Pro-Kopf-Einkommen in ganzen Euro (§ 6 Abs 1: gerundet). -/
+def betragZu2026 (p : Nat) : Option Nat :=
+  (stufen2026.find? (fun s => decide (p ≤ s.1))).map (fun s => s.2)
+
 /-- Die Tatsachen des § 5 Abs 1 (Pflichtangaben, keine Voreinstellung). Lit c wird über das
 Pro-Kopf-Einkommen geprüft, nicht hier. -/
 structure Tatsachen where
@@ -160,18 +177,24 @@ def alterZahlbar (vollendeteMonate : Nat) (vollendetInMonat : Bool) : Bool :=
 
 /-- § 5 Abs 1: alle Voraussetzungen außer dem Alter stehen fest (lit a bis g), und das
 gewichtete Pro-Kopf-Einkommen liegt innerhalb der Grenzbeträge (lit c). -/
-def voraussetzungenFestgestellt (t : Tatsachen) (p : Nat) : Bool :=
+def voraussetzungenFestgestellt (t : Tatsachen) (betrag : Option Nat) : Bool :=
   t.foerderungswerber && t.staatsbuergerschaft && t.hauptwohnsitzKaernten && t.familienbeihilfe
-    && t.angabenRichtig && t.keinKinderbetreuungsgeld && t.ueberwiegendBetreut && (betragZu p).isSome
+    && t.angabenRichtig && t.keinKinderbetreuungsgeld && t.ueberwiegendBetreut && betrag.isSome
 
 /-- § 6 Abs 1 bis 3 mit § 5 Abs 1: Monatsbetrag des Familienzuschusses für einen Monat, in dem
 das Kind noch zahlbar ist (siehe `alterZahlbar`). `none`: keine Förderung, auch ohne Kind im Haushalt
 (§ 2 Abs 1: Förderungswerber mit mindestens einem Kind). Die Beträge sind die des Gesetzestextes (2025).
 `none` heißt: kein Anspruch nach der Regel des § 5 Abs 1; der Zuschuss in Härtefällen (§ 5 Abs 2) ist nicht modelliert. -/
 def monatsbetrag (h : Haushalt) (kinder jahrCent : Nat) (t : Tatsachen) : Option Nat :=
-  let p := proKopfEuro jahrCent (gewichtung h kinder)
+  let b := betrag2025 jahrCent (gewichtung h kinder)
   if kinder = 0 then none
-  else if voraussetzungenFestgestellt t p then betragZu p else none
+  else if voraussetzungenFestgestellt t b then b else none
+
+/-- Wie `monatsbetrag`, mit den Beträgen der Verordnung für 2026. -/
+def monatsbetrag2026 (h : Haushalt) (kinder jahrCent : Nat) (t : Tatsachen) : Option Nat :=
+  let b := betragZu2026 (proKopfEuro jahrCent (gewichtung h kinder))
+  if kinder = 0 then none
+  else if voraussetzungenFestgestellt t b then b else none
 
 /-- § 3 Abs 4: ein Antrag gilt für höchstens sechs Monate. -/
 def antragsdauerZulaessig (monate : Nat) : Bool := decide (monate ≤ 6)
@@ -190,6 +213,24 @@ noch gezahlt. Die Gegenlesart (der Entfall am Ersten zählt schon zur Einstellun
 def letzterZahlungsmonat (entfallMonat : Nat) (amErstenTag gegenlesart : Bool) : Nat :=
   if amErstenTag && gegenlesart then entfallMonat - 1 else entfallMonat
 
+/-- § 9 Satz 1: Eine nachträgliche Änderung oder der Wegfall einer Voraussetzung nach § 5 Abs 1 lit a, b, d, f oder g ist
+„unverzüglich, spätestens jedoch nach vier Wochen ab der Kenntnis“ mitzuteilen. Gerechnet wird nur die Höchstfrist von 28 Tagen:
+`ja` heißt, sie ist eingehalten; ob unverzüglich gemeldet wurde, sagt das Ergebnis nicht. Fällt der 28. Tag auf einen Samstag,
+Sonntag oder Feiertag, ist die Zeit bis zum nächsten Werktag `offen`. `none` vor dem 1. Jänner 2025 (ältere Fassung nicht modelliert). -/
+def meldungHoechstfristGewahrt (kenntnis meldung : Grundlagen.Datum) : Option Grundlagen.Wertung.Wertung :=
+  if Grundlagen.Datum.lt kenntnis ⟨2025, 1, 1⟩ then none
+  else some (Grundlagen.Fristende.rechtzeitigMitOderOhneVerschiebung (Grundlagen.Datum.plusTage kenntnis 28) meldung)
+
+/-- Kenntnis am Montag, 11. Jänner 2027: Der 8. Februar ist rechtzeitig, der 9. nicht. -/
+theorem meldung_hoechstfrist_grenze :
+    meldungHoechstfristGewahrt ⟨2027, 1, 11⟩ ⟨2027, 2, 8⟩ = some .ja ∧
+    meldungHoechstfristGewahrt ⟨2027, 1, 11⟩ ⟨2027, 2, 9⟩ = some .nein := by decide +kernel
+
+/-- Kenntnis am 31. Dezember 2024: keine Aussage; ab dem 1. Jänner 2025 wird gerechnet. -/
+theorem meldung_hoechstfrist_stand :
+    meldungHoechstfristGewahrt ⟨2024, 12, 31⟩ ⟨2025, 1, 2⟩ = none ∧
+    meldungHoechstfristGewahrt ⟨2025, 1, 1⟩ ⟨2025, 1, 2⟩ = some .ja := by decide +kernel
+
 /-- § 9a Abs 4: die Rückforderung verjährt drei Jahre nach Ablauf des Jahres der letzten Auszahlung,
 also ab dem 1. Jänner des vierten Jahres danach (ohne Unterbrechung). Beide Lesarten (‚nach Ablauf
 des Jahres‘ oder ‚ab dem 1. Jänner des folgenden Jahres‘) ergeben dasselbe Ende. Offen und nicht gerechnet:
@@ -201,11 +242,20 @@ def rueckforderungVerjaehrt (letzteAuszahlungsjahr jetzt : Nat) : Bool :=
 /-- Datum als Zahl Jahr·10000 + Monat·100 + Tag, für den Vergleich mit dem Inkrafttreten. -/
 def datumKey (jahr monat tag : Nat) : Nat := jahr * 10000 + monat * 100 + tag
 
-/-- Stichtag (Schlüssel aus `datumKey`): vor dem 1. Jänner 2025 (ältere Fassung) und ab dem 1. Jänner 2026
-(Beträge der Verordnung nach § 6 Abs 4, nicht gelesen) keine Aussage, `none`. -/
+/-- Stichtag (Schlüssel aus `datumKey`): 2025 die Beträge des § 6 Abs 3, 2026 die der Verordnung; vor dem 1. Jänner 2025
+(ältere Fassung) und ab dem 1. Jänner 2027 (Verordnung nicht gelesen) keine Aussage, `none`. -/
 def monatsbetragAm (stichtag : Nat) (h : Haushalt) (kinder jahrCent : Nat) (t : Tatsachen) : Option Nat :=
-  if stichtag < datumKey 2025 1 1 ∨ datumKey 2026 1 1 ≤ stichtag then none
+  if stichtag < datumKey 2025 1 1 ∨ datumKey 2027 1 1 ≤ stichtag then none
+  else if datumKey 2026 1 1 ≤ stichtag then monatsbetrag2026 h kinder jahrCent t
   else monatsbetrag h kinder jahrCent t
+
+/-- Die Grenzen der Stichtage: 1. Jänner 2025 bis 31. Dezember 2026. -/
+example (h : Haushalt) (k j : Nat) (t : Tatsachen) :
+    monatsbetragAm (datumKey 2024 12 31) h k j t = none ∧ monatsbetragAm (datumKey 2027 1 1) h k j t = none ∧
+    monatsbetragAm (datumKey 2025 1 1) h k j t = monatsbetrag h k j t ∧
+    monatsbetragAm (datumKey 2025 12 31) h k j t = monatsbetrag h k j t ∧
+    monatsbetragAm (datumKey 2026 1 1) h k j t = monatsbetrag2026 h k j t := by
+  simp [monatsbetragAm, datumKey]
 
 /-! ## Sätze und Beispiele -/
 
@@ -277,9 +327,23 @@ example : monatsbetragAm (datumKey 2024 12 1) .zweiErwachsene 2 3600000 ⟨true,
 /-- Stichtag: am 1. Jänner 2025 gilt die Fassung, der Betrag ist 60 Euro. -/
 example : monatsbetragAm (datumKey 2025 1 1) .zweiErwachsene 2 3600000 ⟨true, true, true, true, true, true, true⟩ = some 60 := by decide
 
-/-- Stichtag: am 31. Dezember 2025 noch der Gesetzesbetrag, ab dem 1. Jänner 2026 (Verordnung) keine Aussage. -/
+/-- Stichtag: am 31. Dezember 2025 der Gesetzesbetrag, ab 1. Jänner 2026 der Verordnungsbetrag (112 Euro), 2027 keine Aussage. -/
 example : monatsbetragAm (datumKey 2025 12 31) .zweiErwachsene 2 3600000 ⟨true, true, true, true, true, true, true⟩ = some 60
-    ∧ monatsbetragAm (datumKey 2026 1 1) .zweiErwachsene 2 3600000 ⟨true, true, true, true, true, true, true⟩ = none := by decide
+    ∧ monatsbetragAm (datumKey 2026 1 1) .zweiErwachsene 2 3600000 ⟨true, true, true, true, true, true, true⟩ = some 112
+    ∧ monatsbetragAm (datumKey 2027 1 1) .zweiErwachsene 2 3600000 ⟨true, true, true, true, true, true, true⟩ = none := by
+  decide
+
+/-- Grenzen 2026: 1 188 Euro ergibt 62 Euro, 1 189 Euro ist über der Grenze; 367 Euro 279 Euro, 368 Euro 254 Euro. -/
+theorem betrag2026_grenzen : betragZu2026 1188 = some 62 ∧ betragZu2026 1189 = none ∧
+    betragZu2026 367 = some 279 ∧ betragZu2026 368 = some 254 := by decide
+
+set_option maxRecDepth 20000 in
+/-- Lückenlos 2026: jedes ganze Euro bis 1 188 hat genau einen Betrag. -/
+theorem betrag2026_lueckenlos : ∀ n, n < 1189 → (betragZu2026 n).isSome = true := by decide
+
+/-- 2025: Genau 1 143,50 Euro pro Kopf (zwei Erwachsene mit einem Kind, Gewicht 2,3; 31 560,60 Euro im Jahr) zählt,
+ein Cent mehr Jahreseinkommen nicht. -/
+theorem grenze_genau : betrag2025 3156060 230 = some 60 ∧ betrag2025 3156061 230 = none := by decide
 
 end AustrianLawLean.KFFG.Familienzuschuss
 

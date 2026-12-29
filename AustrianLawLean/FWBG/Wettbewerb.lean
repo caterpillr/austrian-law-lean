@@ -8,7 +8,10 @@ Keine Rechtsauskunft. Siehe README.
 Quelle: RIS, Gesetzesnummer 10002393, Fassung vom 28. Dezember 2026 (Abruf für diese Sitzung), CC BY 4.0. Dokumentnummern (NOR):
 § 5a `NOR40240057`, § 5b `NOR40240058`, § 5c `NOR40240059`, § 5g `NOR40240063`, Anhang I `NOR40240067`, Anhang II `NOR40240068`,
 § 11 `NOR40271391`. Der Abschnitt geht auf die Richtlinie (EU) 2019/633 zurück (Umsetzung; der Richtlinientext ist hier nicht Maßstab).
-Die Fassung ist die geltende; § 5a Abs 2 Z 6 ist laut RIS-Anmerkung mit Ablauf des 30. Dezember 2025 außer Kraft. Die Fassung des
+Die Fassung ist die geltende; § 5a Abs 2 Z 6 ist laut RIS-Anmerkung mit Ablauf des 30. Dezember 2025 außer Kraft. Ihr Wortlaut
+und das Außerkrafttreten stehen im Bundesgesetzblatt selbst (BGBl. I Nr. 239/2021, ausgegeben am 31. Dezember 2021): ‚Lieferanten, die einen Jahresumsatz von mehr als 350 Millionen Euro und höchstens 1 Milliarde Euro haben, an Käufer, die einen Jahresumsatz
+von mehr als 5 Milliarden Euro haben.‘ und „§ 5a Abs. 2 Z 6 tritt mit 31. Dezember 2025 außer Kraft.“ Eine Übergangsregel für ältere
+Liefervereinbarungen enthält § 11 Abs 5 für diese Ziffer nicht; das Modell stellt auf den Tag des Verhaltens ab (Lesart). Die Fassung des
 Anhangs I und § 5c stammt aus dem Bundesgesetz BGBl. I Nr. 239/2021; sie gilt nach § 11 Abs 5 seit dem Tag nach der Kundmachung.
 Liefervereinbarungen, die davor abgeschlossen wurden, mussten bis zum 1. Mai 2022 angepasst sein (§ 11 Abs 5 Satz 3). Das Modell
 rechnet nur Sachverhalte nach dieser Fassung.
@@ -26,8 +29,8 @@ Kundmachung (der Tag steht nicht im hier abgerufenen Text). Liefervereinbarungen
 1. Mai 2022 angepasst sein (§ 11 Abs 5 Satz 3). Nur `zahlungZulaessigAbStichtag`, `stornoKurzfristig` und `abschnittAnwendbarAm` prüfen
 das Datum und geben vor dem 1. Mai 2022 `offen` (Stichtag konservativ gewählt). `zahlungZulaessig` und `verbotNach5c` prüfen keinen
 Stichtag; sie gelten für Sachverhalte ab diesem Tag.
-Der Anwendungsbereich ohne Z 6 (außer Kraft seit Ablauf des 30. Dezember 2025) gibt für Lieferanten über 350 Mio. Euro bis zu diesem Tag
-`offen`, weil die außer Kraft getretene Z 6 nicht abgerufen ist.
+Der Anwendungsbereich rechnet die Z 6 (Lieferant über 350 Mio. bis 1 Mrd. Euro, Käufer über 5 Mrd. Euro) bis zum 30. Dezember 2025;
+bei einem öffentlichen Käufer, für den Abs 4 nur Lieferanten bis 350 Mio. Euro nennt, ist dieser Fall `offen`.
 
 ## Lesarten
 
@@ -64,10 +67,9 @@ Der Anwendungsbereich ohne Z 6 (außer Kraft seit Ablauf des 30. Dezember 2025) 
 * § 1 bis § 4 (Verhaltensweisen unter Unternehmern, Lieferpflicht, Versorgungspflicht): Wertungen (‚sachlich gerechtfertigt‘,
   ‚Nahversorgung gefährdet‘), keine Zahl oder Frist. § 8 Abs 1 (Geldstrafe bis 2 180 Euro für Verstöße gegen § 5 Abs 1 und 2, Verweis auf
   § 370 GewO 1973) ist nicht formalisiert: der Betrag ist in der Fassung des RIS genannt, seine Aktualität ist nicht geprüft.
-* § 5a Abs 2 Z 6 (außer Kraft seit Ablauf des 30. Dezember 2025): Anm. des RIS; der Wortlaut ist im RIS-Text nicht enthalten.
 * § 5a Abs 3 (Dienstleistungen nach den Anhängen) und § 5b (Begriffe, Jahresumsatz nach Empfehlung 2003/361/EG): Eingabe, nicht formalisiert.
-* § 5c Abs 3 (Ausnahmen für Schulprogramme, Gesundheitsbehörden, Weinmusterverträge) und Anhang I Z 6 Satz 2: Eingabe `ausnahme` in
-  `verbotNach5c`, deren Voraussetzungen nicht formalisiert sind. § 5c Abs 2 (Wertaufteilungsklausel, Verzug nach UGB) und Abs 5 (Nichtigkeit): nicht modelliert.
+* § 5c Abs 3 (Ausnahmen nur zu Anhang I Z 1 lit a: Schulprogramme, Gesundheitsbehörden, Weinmusterverträge) und Anhang I Z 6 Satz 2
+  (nur zu Z 6): Eingabe `ausnahme` in `verbotNach5c`, deren Voraussetzungen nicht formalisiert sind. § 5c Abs 2 (Wertaufteilungsklausel, Verzug nach UGB) und Abs 5 (Nichtigkeit): nicht modelliert.
 * Anhang I Z 3 bis 11 und Anhang II Z 1 bis 6: Tatbestände, die als Tatfrage in die Eingabe gehen; keine Zahl und keine Frist,
   außer den oben genannten. Die Tatbestände sind nicht formalisiert.
 * § 5g Abs 1 bis 7 und 9 (Verfahren vor der Ermittlungsbehörde): nicht modelliert. Nach § 5g Abs 7 hat die Rechtsmittelbehörde auf
@@ -146,7 +148,7 @@ def stornoKurzfristig (verderblich : Bool) (lieferung storno : Datum) : Wertung 
   else if Datum.lt storno ⟨2022, 5, 1⟩ then .offen
   else if Datum.le storno lieferung && Datum.lt lieferung (Datum.plusTage storno 30) then .ja else .offen
 
-/-- § 5a Abs 2 Z 1 bis 5 (ohne Z 6, siehe `abschnittAnwendbarAm`), Beträge in Cent. Die Umsätze sind Eingaben (nach Empfehlung 2003/361/EG).
+/-- § 5a Abs 2 Z 1 bis 5 (Z 6 bis Ende 2025 siehe `abschnittAnwendbarAm`), Beträge in Cent. Die Umsätze sind Eingaben (nach Empfehlung 2003/361/EG).
     `inEU`: Lieferant oder Käufer ist in der EU niedergelassen (Abs 3, eines von beiden genügt; Eingabe).
     `oeffentlicherKaeufer`: Abs 4 erfasst dann alle Lieferanten bis 350 Mio. Euro. -/
 def abschnittAnwendbar (inEU oeffentlicherKaeufer : Bool) (lieferant kaeufer : Nat) : Bool :=
@@ -163,16 +165,27 @@ theorem zahlung_altvertrag :
     zahlungZulaessigAbStichtag ⟨true, true, ⟨2026, 5, 1⟩, ⟨2026, 5, 4⟩, ⟨2026, 5, 1⟩, ⟨2026, 5, 1⟩, false⟩ ⟨2022, 4, 30⟩ = .offen ∧
     zahlungZulaessigAbStichtag ⟨true, true, ⟨2026, 5, 1⟩, ⟨2026, 5, 4⟩, ⟨2026, 5, 1⟩, ⟨2026, 5, 1⟩, false⟩ ⟨2026, 6, 4⟩ = .nein := by decide +kernel
 
-/-- § 5c Abs 1 und 3: Der Tatbestand (die Praktik entspricht dem Anhang) ist eine Eingabe. Anhang I ist verboten, außer eine Ausnahme
-    trifft zu (`ausnahme`: § 5c Abs 3 für Z 1 lit a, oder Anhang I Z 6 Satz 2; Eingabe). Anhang II ist verboten, außer die Praktik ist
+/-- Die Praktiken des Anhangs I, soweit für die Ausnahmen wesentlich. -/
+inductive PraktikEins where
+  /-- Z 1 lit a: Zahlung bei regelmäßiger Lieferung (Ausnahmen nach § 5c Abs 3). -/
+  | zahlungRegelmaessig
+  /-- Z 6: verweigerte schriftliche Bestätigung (Ausnahme nach Z 6 Satz 2). -/
+  | bestaetigungVerweigert
+  /-- Alle anderen Praktiken des Anhangs I: keine Ausnahme. -/
+  | andere
+
+/-- § 5c Abs 1 und 3: Der Tatbestand (die Praktik entspricht dem Anhang) ist eine Eingabe. Anhang I ist verboten; eine Ausnahme
+    (`ausnahme`, Eingabe) wirkt nur bei Z 1 lit a (§ 5c Abs 3) und bei Z 6 (Anhang I Z 6 Satz 2). Anhang II ist verboten, außer die Praktik ist
     klar und eindeutig vereinbart (`vereinbart`). `nein`: nicht verboten nach § 5c Abs 1. -/
 inductive Anhang where
-  | eins
+  | eins (praktik : PraktikEins)
   | zwei
 
 def verbotNach5c (anhang : Anhang) (vereinbart ausnahme : Bool) : Wertung :=
   match anhang with
-  | .eins => if ausnahme then .nein else .ja
+  | .eins .zahlungRegelmaessig => if ausnahme then .nein else .ja
+  | .eins .bestaetigungVerweigert => if ausnahme then .nein else .ja
+  | .eins .andere => .ja
   | .zwei => if vereinbart then .nein else .ja
 
 /-- § 5g Abs 8 (Geldstrafe bei Auskünften, Cent): 75 000 Euro nach einem Bescheid nach Abs 7 bei keiner, unvollständigen oder
@@ -211,18 +224,38 @@ theorem storno_29_tage :
     stornoKurzfristig true ⟨2026, 6, 10⟩ ⟨2026, 5, 11⟩ = .offen ∧
     stornoKurzfristig false ⟨2026, 6, 10⟩ ⟨2026, 5, 12⟩ = .offen := by decide +kernel
 
-/-- Anwendungsbereich mit Stichtag: vor dem 1. Mai 2022 `offen`; Lieferanten über 350 Mio. Euro bis zum 30. Dezember 2025 `offen`
-    (Z 6 war damals in Kraft, ihr Wortlaut ist nicht abgerufen); danach `ja` oder `nein` nach Z 1 bis 5 und Abs 4. -/
+/-- § 5a Abs 2 Z 6 (bis 30. Dezember 2025 in Kraft, BGBl. I Nr. 239/2021): Lieferant über 350 Mio. bis 1 Mrd. Euro, Käufer über
+    5 Mrd. Euro (Cent). -/
+def z6Erfasst (lieferant kaeufer : Nat) : Bool :=
+  decide (35000000000 < lieferant) && decide (lieferant ≤ 100000000000) && decide (500000000000 < kaeufer)
+
+/-- Anwendungsbereich mit Stichtag: vor dem 1. Mai 2022 `offen`; bis zum 30. Dezember 2025 auch Z 6 (bei öffentlichem Käufer `offen`,
+    weil Abs 4 nur Lieferanten bis 350 Mio. Euro nennt); danach nur Z 1 bis 5 und Abs 4. -/
 def abschnittAnwendbarAm (stichtag : Datum) (inEU oeffentlicherKaeufer : Bool) (lieferant kaeufer : Nat) : Wertung :=
   if Datum.lt stichtag ⟨2022, 5, 1⟩ then .offen
-  else if Datum.le stichtag ⟨2025, 12, 30⟩ && decide (35000000000 < lieferant) then .offen
-  else if abschnittAnwendbar inEU oeffentlicherKaeufer lieferant kaeufer then .ja else .nein
+  else if abschnittAnwendbar inEU oeffentlicherKaeufer lieferant kaeufer then .ja
+  else if Datum.le stichtag ⟨2025, 12, 30⟩ && inEU && z6Erfasst lieferant kaeufer then
+    (if oeffentlicherKaeufer then .offen else .ja)
+  else .nein
 
 theorem abschnitt_am :
     abschnittAnwendbarAm ⟨2021, 12, 1⟩ true false 200000000 200000001 = .offen ∧
-    abschnittAnwendbarAm ⟨2025, 12, 30⟩ true false 35000000001 1000000001 = .offen ∧
+    abschnittAnwendbarAm ⟨2025, 12, 30⟩ true false 35000000001 500000000001 = .ja ∧
+    abschnittAnwendbarAm ⟨2025, 12, 30⟩ true false 35000000001 500000000000 = .nein ∧
+    abschnittAnwendbarAm ⟨2025, 12, 30⟩ true false 100000000001 500000000001 = .nein ∧
+    abschnittAnwendbarAm ⟨2025, 12, 30⟩ true true 35000000001 500000000001 = .offen ∧
+    abschnittAnwendbarAm ⟨2025, 12, 31⟩ true false 35000000001 500000000001 = .nein ∧
     abschnittAnwendbarAm ⟨2026, 1, 1⟩ true false 35000000001 1000000001 = .nein ∧
     abschnittAnwendbarAm ⟨2026, 1, 1⟩ true false 200000001 1000000001 = .ja := by decide +kernel
+
+/-- Stichtage und Grenzen der Z 6: am 30. April 2022 `offen`, ab 1. Mai nicht mehr; der Lieferant mit genau 350 Mio. Euro fällt nicht
+    unter Z 6 (öffentlicher Käufer: Abs 4, `ja`), einen Cent darüber bis genau 1 Mrd. Euro schon. -/
+theorem abschnitt_stichtag_grenzen :
+    abschnittAnwendbarAm ⟨2022, 4, 30⟩ true false 200000000 200000001 = .offen ∧
+    abschnittAnwendbarAm ⟨2022, 5, 1⟩ true false 200000000 200000001 = .ja ∧
+    abschnittAnwendbarAm ⟨2022, 5, 1⟩ true false 200000000 200000000 = .nein ∧
+    z6Erfasst 35000000000 500000000001 = false ∧ z6Erfasst 35000000001 500000000001 = true ∧
+    z6Erfasst 100000000000 500000000001 = true := by decide +kernel
 
 /-- Die Umsatzgrenzen sind genau gezogen: 2 Mio. Euro beim Lieferanten und 2 Mio. Euro beim Käufer sind nicht erfasst; ein Cent mehr
     beim Käufer ist erfasst. Ein Lieferant über 2 Mio. Euro und ein Käufer über 10 Mio. Euro sind erfasst (Z 2). -/
@@ -237,12 +270,16 @@ theorem abschnitt_grenzen :
 
 /-- Das Verbot nach § 5c Abs 1 ist nie `offen`, sobald die Tatfrage beantwortet ist. -/
 theorem verbot_nie_offen (a : Anhang) (v w : Bool) : verbotNach5c a v w ≠ .offen := by
-  cases a <;> cases v <;> cases w <;> decide
+  cases a with
+  | eins p => cases p <;> cases v <;> cases w <;> decide
+  | zwei => cases v <;> cases w <;> decide
 
 /-- § 5c Abs 1: Anhang I ist verboten, Anhang II nur ohne klare Vereinbarung. -/
 theorem verbot_beispiele :
-    verbotNach5c .eins false false = .ja ∧
-    verbotNach5c .eins false true = .nein ∧
+    verbotNach5c (.eins .zahlungRegelmaessig) false false = .ja ∧
+    verbotNach5c (.eins .zahlungRegelmaessig) false true = .nein ∧
+    verbotNach5c (.eins .bestaetigungVerweigert) false true = .nein ∧
+    verbotNach5c (.eins .andere) false true = .ja ∧
     verbotNach5c .zwei true false = .nein ∧
     verbotNach5c .zwei false false = .ja := by decide +kernel
 

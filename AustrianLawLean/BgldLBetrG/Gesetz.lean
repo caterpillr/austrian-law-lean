@@ -94,7 +94,8 @@ Die früheren Fassungen (ab 1. September 2006) sind nicht verglichen.
 ## Nicht modelliert
 
 * § 2 Abs 1 Z 4 und Z 7 nur als Schutzgrund, ohne ihre Einzelheiten.
-* Befugnisgründe des § 5a Abs 1 Z 1 bis 4 und 6, die Regeln zur Wiederaufnahme und zum Quartierbedarf (§ 5a Abs 2 bis 4).
+* Befugnisgründe des § 5a Abs 1 Z 1 bis 4 und 6; bei den Regeln zur Wiederaufnahme und zum Quartierbedarf (§ 5a Abs 2 bis 4)
+  nur die Regelvermutung im Anspruch.
 * Einkommens- und Vermögensanrechnung und Kostenersatz (§ 5 Abs 3 bis 5), Höchstsätze und Freibetrag (§ 9), Krankenhilfe (§ 3 Abs 1).
 * Parteiengehör, Verhältnismäßigkeit und Notversorgung (§ 5a Abs 1 und 5) bei den Befugnisgründen; § 11a Abs 2.
 * §§ 6 bis 8, 10, 12 (Beschäftigung, Minderjährige, Massenflucht, Datenschutz, Verweise).
@@ -168,6 +169,17 @@ structure Fall where
   /-- § 3 Abs 3: Die regelmäßige Anwesenheit an der bekannten Aufenthaltsadresse ist glaubhaft, oder eine Änderung der
       Adresse wird bekannt gegeben. -/
   anwesenheitOderMeldung : Wertung
+  /-- § 5a Abs 2 und 3: Ansuchen um Wiederaufnahme, nachdem das Quartier ohne Angabe von Gründen länger als eine Woche
+      verlassen war („grundsätzlich von nicht gegebener Hilfsbedürftigkeit auszugehen“). -/
+  wiederaufnahmeNachEinerWoche : Bool
+  /-- § 5a Abs 4: Dasselbe Quartier trotz Belehrung und einmaliger Wiederholung des Angebots abgelehnt („grundsätzlich von
+      keinem Quartierbedarf“). -/
+  quartierZweimalAbgelehnt : Bool
+
+/-- § 5a Abs 2 und 4: Die gesetzliche Regel („grundsätzlich“ verneint) lässt Ausnahmen; das Modell sagt dann höchstens `offen`.
+    Abs 4 betrifft den Quartierbedarf; was er für die übrige Grundversorgung bedeutet, sagt der Text nicht. -/
+def regelVermutungGegen (f : Fall) : Wertung :=
+  if f.wiederaufnahmeNachEinerWoche || f.quartierZweimalAbgelehnt then offen else ja
 
 /-- § 2 Abs 4 und Abs 5 Z 1 bis 3: Ausschluss aus den Tatsachen. Die VertriebenenVO-Ausnahme gilt nur für Z 3. -/
 def ausschlussFeststeht (f : Fall) : Bool :=
@@ -191,14 +203,14 @@ def stand11 : Datum := ⟨2015, 12, 5⟩
 /-- § 2 Abs 1 bis 5 und § 3 Abs 2: Anspruch auf Grundversorgung am Tag `tag`. Vor `stand2und3` antwortet das Modell nicht
     (`offen`). Ein feststehender Ausschluss, ein Ruhen oder eine Ausreise ergibt `nein`; kein Schutzgrund ebenfalls, denn § 2
     Abs 1 nennt die Gruppen. Bei Z 3 schließt die festgestellte schuldhafte Nichtabschiebbarkeit aus (§ 2 Abs 5 Z 4). Sonst
-    entscheidet die Hilfsbedürftigkeit. -/
+    entscheidet die Hilfsbedürftigkeit; nach § 5a Abs 2 und 4 höchstens `offen`. -/
 def anspruch (stichtag : Datum) (f : Fall) : Wertung :=
   if Datum.lt stichtag stand2und3 then offen
   else if ausschlussFeststeht f || f.angehalten || f.ausgereist || !f.imBurgenland
       || !schutzgrundFeststehend f.schutz then nein
   else if f.schutz = .nichtAbschiebbar then
-    und (nicht f.schuldhaftFestgestellt) (und f.anwesenheitOderMeldung f.hilfsbeduerftig)
-  else und f.anwesenheitOderMeldung f.hilfsbeduerftig
+    und (nicht f.schuldhaftFestgestellt) (und f.anwesenheitOderMeldung (und f.hilfsbeduerftig (regelVermutungGegen f)))
+  else und f.anwesenheitOderMeldung (und f.hilfsbeduerftig (regelVermutungGegen f))
 
 /-- Ein Tag im geltenden Stand, für die Beispiele. -/
 def heute : Datum := ⟨2026, 12, 28⟩
@@ -213,13 +225,19 @@ theorem ausschluss_geht_vor (stichtag : Datum) (ht : Datum.lt stichtag stand2und
 def beispielAsylwerber : Fall :=
   { schutz := .asylverfahren, euStaat := false, angehalten := false, ausgereist := false,
     betreuungAnders := false, zugewiesenAnders := false, ohneZuweisung := false, vertriebenenVO := false,
-    imBurgenland := true, schuldhaftFestgestellt := .nein, hilfsbeduerftig := .ja, anwesenheitOderMeldung := .ja }
+    imBurgenland := true, schuldhaftFestgestellt := .nein, hilfsbeduerftig := .ja, anwesenheitOderMeldung := .ja,
+    wiederaufnahmeNachEinerWoche := false, quartierZweimalAbgelehnt := false }
 
 example : anspruch heute beispielAsylwerber = ja := by decide
 example : anspruch heute { beispielAsylwerber with anwesenheitOderMeldung := nein } = nein := by decide
 
 /-- Grenze des Stands: am 31. August 2025 offen, ab 1. September 2025 nach dem Text. -/
 example : anspruch ⟨2025, 8, 31⟩ beispielAsylwerber = offen ∧ anspruch ⟨2025, 9, 1⟩ beispielAsylwerber = ja := by decide
+
+/-- § 5a Abs 2 und 4: Die Regelvermutung gegen den Anspruch macht aus einem sicheren `ja` ein `offen`, ein `nein` bleibt. -/
+example : anspruch heute { beispielAsylwerber with wiederaufnahmeNachEinerWoche := true } = offen ∧
+    anspruch heute { beispielAsylwerber with quartierZweimalAbgelehnt := true } = offen ∧
+    anspruch heute { beispielAsylwerber with quartierZweimalAbgelehnt := true, hilfsbeduerftig := nein } = nein := by decide
 
 /-- Beispiel für den Ausschluss: ein EU-Staatsangehöriger mit sonst gleichen Tatsachen. -/
 example : anspruch heute { beispielAsylwerber with euStaat := true } = nein := by decide
@@ -228,6 +246,9 @@ example : anspruch heute { beispielAsylwerber with euStaat := true } = nein := b
 example : anspruch heute { beispielAsylwerber with schutz := .nichtAbschiebbar, schuldhaftFestgestellt := ja } = nein ∧
     anspruch heute { beispielAsylwerber with schutz := .nichtAbschiebbar } = ja ∧
     anspruch heute { beispielAsylwerber with schutz := .nichtAbschiebbar, schuldhaftFestgestellt := offen } = offen := by decide
+
+example : anspruch heute { beispielAsylwerber with schutz := .nichtAbschiebbar, anwesenheitOderMeldung := nein } = nein ∧
+    anspruch heute { beispielAsylwerber with schutz := .nichtAbschiebbar, hilfsbeduerftig := nein } = nein := by decide
 
 /-- **Satz (Ruhen):** Während der Anhaltung ist der Anspruch seit `stand2und3` `nein`, auch bei sicherer Hilfsbedürftigkeit
     (§ 2 Abs 2). Es ist ein Ruhen, nicht das Ende des Anspruchs; das Modell sagt nur über den jeweiligen Zeitpunkt. -/

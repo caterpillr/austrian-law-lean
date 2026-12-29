@@ -58,7 +58,7 @@ gesehenen Treffer sind offen; Verwaltungsgerichtshof: ‚Gewaltschutzeinrichtung
   (`obergrenze_grenzen`, `hoechstens_sechs`).
 * **Der Verlängerungsantrag ist spätestens zwei Wochen vor Fristablauf zu stellen** (§ 4 Abs 4, ‚längstens zwei
   Wochen vor Fristablauf‘, gelesen als ‚spätestens‘): 14 Tage davor sind rechtzeitig (`antrag_grenze_14`). Fällt
-  dieser Tag auf einen arbeitsfreien Tag, sagt der Text nicht, ob ein späterer Antrag noch genügt: offen.
+  dieser Tag auf einen arbeitsfreien Tag, sagt der Text nicht, ob der nächste Werktag noch genügt: bis dahin offen, danach nicht.
 * **Die Tagsätze enden nur bei einer Feststellung innerhalb von 14 Tagen.** Stellt das Land später fest,
   dass die Voraussetzungen fehlen, schweigt der Text; das Ergebnis ist dann offen
   (`tagsatz_nach_14_tagen_offen`). Ab wann die 14 Tage laufen, sagt der Text nicht.
@@ -130,10 +130,10 @@ def tagsatzStopp (feststellung : Option Nat) (voraussetzungenFehlen : Bool) : We
     if voraussetzungenFehlen then (if tage ≤ 14 then .ja else .offen) else .nein
 
 /-- § 4 Abs 4: der Antrag auf Verlängerung ist spätestens zwei Wochen vor Fristablauf einzubringen (Lesart zu
-‚längstens‘). `fristtagFrei`: der 14. Tag davor ist arbeitsfrei; dann ist ein späterer Antrag offen, der Text
-regelt die Verschiebung nicht. -/
-def antragRechtzeitig (tageVorFristablauf : Nat) (fristtagFrei : Bool) : Wertung :=
-  if 14 ≤ tageVorFristablauf then .ja else if fristtagFrei then .offen else .nein
+‚längstens‘). `verschiebung`: Ist der 14. Tag davor arbeitsfrei, die Tage bis zum nächsten Werktag, sonst 0. Ein Antrag,
+der nur durch die Verschiebung noch rechtzeitig wäre, ist `offen`, weil der Text sie nicht regelt; später ist er verspätet. -/
+def antragRechtzeitig (tageVorFristablauf verschiebung : Nat) : Wertung :=
+  if 14 ≤ tageVorFristablauf then .ja else if 14 ≤ tageVorFristablauf + verschiebung then .offen else .nein
 
 /-- Datum als Zahl Jahr·10000 + Monat·100 + Tag, für den Vergleich mit dem Inkrafttreten. -/
 def datumKey (jahr monat tag : Nat) : Nat := jahr * 10000 + monat * 100 + tag
@@ -184,9 +184,10 @@ example : tagsatzStopp (some 5) false = .nein := by decide
 theorem obergrenze_stichtag : obergrenzeAm (datumKey 2022 12 31) true true = none ∧
     obergrenzeAm (datumKey 2023 1 1) true true = some 6 := by decide
 
-/-- § 4 Abs 4: 14 Tage vor Fristablauf sind rechtzeitig, 13 nicht; bei arbeitsfreiem Stichtag offen. -/
-theorem antrag_grenze_14 : antragRechtzeitig 14 false = .ja ∧ antragRechtzeitig 13 false = .nein ∧
-    antragRechtzeitig 13 true = .offen := by decide
+/-- § 4 Abs 4: 14 Tage vor Fristablauf sind rechtzeitig, 13 nicht. Ist der 14. Tag davor ein Sonntag (ein Tag Verschiebung),
+ist der 13. offen, der 12. verspätet. -/
+theorem antrag_grenze_14 : antragRechtzeitig 14 0 = .ja ∧ antragRechtzeitig 13 0 = .nein ∧
+    antragRechtzeitig 13 1 = .offen ∧ antragRechtzeitig 12 1 = .nein := by decide
 
 end AustrianLawLean.StGschEG.Hilfe
 

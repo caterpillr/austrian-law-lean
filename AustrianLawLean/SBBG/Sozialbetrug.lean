@@ -1,19 +1,22 @@
 import AustrianLawLean.Grundlagen.Fristende
 
 /-!
-# Sozialbetrugsbekämpfungsgesetz (SBBG): Widerspruch gegen die Mitteilung, Nicht-Abwicklung von Geldtransaktionen, Löschung, Veröffentlichung
+# Sozialbetrugsbekämpfungsgesetz (SBBG): Widerspruch gegen die Mitteilung, Haftung des Auftraggebers, Nicht-Abwicklung von Geldtransaktionen, Löschung, Veröffentlichung
 
 Keine Rechtsauskunft. Siehe README.
 
 Quelle: RIS, Gesetzesnummer 20009245, Fassung vom 28. Dezember 2026 (Abruf für diese Sitzung), CC BY 4.0. Dokumentnummern (NOR):
-§ 5 `NOR40263075`, § 8 `NOR40273380`, § 8a `NOR40273381`, § 9 `NOR40263079`, § 12 `NOR40280116`.
+§ 5 `NOR40263075`, § 8 `NOR40273380`, § 8a `NOR40273381`, § 9 `NOR40263079`, § 12 `NOR40280116`; § 9 in der Fassung ab 1. Jänner 2027 laut BGBl. I Nr. 62/2026.
 
 ## Geltungsbeginn
 
 Nach § 12 gilt das Gesetz seit dem 1. Jänner 2016 (Abs 1). Nach § 12 Abs 5 (BGBl. I Nr. 108/2024) gelten § 5 Abs 1, 2, 5 und 7, § 8 Abs 1
 bis 5, 7 und 10 sowie § 8a seit dem 1. September 2024 in dieser Fassung. Die Fassungen davor sind nicht abgerufen. Das Modell antwortet
 deshalb für Sachverhalte vor dem 1. September 2024 mit `none`, nie mit „nicht zulässig“. Nach § 12 Abs 7 (BGBl. I Nr. 62/2026) gilt
-ab dem 1. Jänner 2027 eine neue Fassung von § 5 Abs 2, § 7, § 9 und § 9a; die Regeln dieses Moduls sind davon nicht berührt.
+ab dem 1. Jänner 2027 eine neue Fassung von § 5 Abs 2, § 7, § 9 und § 9a. § 9 nennt dann auch die Beiträge zur Krankenversicherung
+und sagt: ‚Die Haftung wird mit der rechtskräftigen Feststellung des Scheinunternehmens begründet und umfasst den Zeitraum ab
+Beauftragung.‘ § 12 Abs 7 enthält keine Übergangsregel für frühere Aufträge; für Ansprüche ab 2027 aus Aufträgen davor gibt das
+Modell `none`.
 
 ## Rechtsprechung
 
@@ -25,7 +28,8 @@ Die Abfrage ‚SBBG‘ in den Entscheidungstexten des VwGH ergab vier Treffer; k
 * Ra 2020/13/0065 (18. Jänner 2021, ECLI:AT:VWGH:2021:RA2020130065.L00): beiläufig zu § 8 Abs 12 (keine Verlängerung der Rechtsmittelfrist).
 * Ro 2019/08/0016 (20. November 2019, ECLI:AT:VWGH:2019:RO2019080016.J00): Pflichtversicherung nach dem ASVG (§ 35a ASVG).
 
-Justiz: die Abfrage warnte, dass in der Justiz-Suche neuere Entscheidungen fehlen; nicht ausgewertet.
+Justiz (29. Dezember 2026): Rechtssätze zu ‚SBBG §9‘ und mit den Suchworten ‚Scheinunternehmen UND wissen musste‘ je 0 Treffer. Die
+Volltexte sind nicht durchsucht; die Abfrage warnte, dass in der Justiz-Suche neuere Entscheidungen fehlen; nicht ausgewertet.
 
 ## Lesarten
 
@@ -41,6 +45,13 @@ Justiz: die Abfrage warnte, dass in der Justiz-Suche neuere Entscheidungen fehle
   sagt nicht eindeutig, ob die Fünf-Jahres-Frist für diese Personen wegfällt. Das Modell rechnet beide Regeln getrennt und entscheidet nicht.
 * § 8 Abs 10: Die Löschungspflicht betrifft nur Veröffentlichungen über natürliche Personen. Für juristische Personen sagt der Text nichts;
   das Modell gibt `none` (nicht geregelt), nie „zulässig“.
+
+* **Haftung des Auftraggebers (§ 9):** Sie tritt „ab der rechtskräftigen Feststellung des Scheinunternehmens“ ein, wenn der
+  Auftraggeber „zum Zeitpunkt der Auftragserteilung wusste oder wissen musste“, dass es sich um ein Scheinunternehmen handelt, und
+  er haftet als Bürge und Zahler (§ 1357 ABGB) für das gesetzliche, verordnete oder kollektivvertragliche Entgelt der Arbeit im
+  Rahmen des Auftrags, auch für die Arbeitnehmer weiterer beauftragter Unternehmen (Abs 2). Ob Wissen oder Wissenmüssen ist eine
+  Wertung des Gerichts. Wurde der Auftrag vor der Feststellung erteilt, sagt die Fassung bis 2026 nicht, ob das genügt: außer bei
+  fehlendem Wissen `offen`. Die Fassung ab 2027 regelt das (Haftung ab Beauftragung).
 
 ## Befunde
 
@@ -67,14 +78,12 @@ Justiz: die Abfrage warnte, dass in der Justiz-Suche neuere Entscheidungen fehle
 * § 8a Abs 1 (Anordnung der Nicht-Abwicklung, Ausnahme des Entgelts für Arbeitnehmer) und Abs 4, 5: Wertungen und Verfahren.
 * § 5 Abs 7 Satz 3 (unverzüglich zu löschen, wenn der Verdacht sich nicht bestätigt): als Eingabe `unbestaetigt` modelliert, die Frage der
   Bestätigung selbst ist nicht formalisiert.
-* § 9 (Haftung für Entgelt, Bürgschaft nach § 1357 ABGB): Ob der Zeitpunkt der Auftragserteilung vor oder nach der Feststellung zählt, ist
-  nach dem Text offen. Nicht modelliert, bis die Lesart feststeht.
-* § 9a und die Fassung ab 1. Jänner 2027 (§ 12 Abs 7): nicht geprüft.
+* § 9 Abs 3 bis 5 der Fassung ab 2027, § 9a und § 12 Abs 7 im Übrigen: nicht geprüft.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 5, 8, 8a, 12 SBBG (Widerspruch gegen die Mitteilung, Nicht-Abwicklung von Geldtransaktionen, Löschung, Veröffentlichung) | `nichtAbwicklung_grenze`, `widerspruch_bao_grenze`
+-- Modultabelle: §§ 5, 8, 8a, 9, 12 SBBG (Haftung des Auftraggebers, Widerspruch gegen die Mitteilung, Nicht-Abwicklung von Geldtransaktionen, Löschung, Veröffentlichung) | `haftung_auftraggeber`, `nichtAbwicklung_grenze`, `widerspruch_bao_grenze`
 
 namespace AustrianLawLean.SBBG.Sozialbetrug
 
@@ -105,29 +114,86 @@ def nichtAbwicklungZulaessig (bescheidTag : Datum) (g : Grund) (verlaengert : Bo
 
 /-- § 8 Abs 7 Satz 1: Widerspruch binnen einer Woche ab Zustellung der Mitteilung (der siebte Tag nach der Zustellung ist der letzte),
     mit der Verschiebung nach § 108 Abs 3 BAO (§ 8 Abs 12). Geprüft wird nur die Zeit; die Form (persönliche Vorsprache, Satz 2) ist
-    vorausgesetzt. Zustellungen vor dem 1. September 2024: `none`. -/
+    vorausgesetzt. Zustellungen vor dem 1. September 2024 und Tage vor der Zustellung (unmögliche Eingabe): `none`. -/
 def widerspruchRechtzeitig (zustellung tag : Datum) : Option Wertung :=
-  if Datum.lt zustellung stichtag2024 then none
+  if Datum.lt zustellung stichtag2024 || Datum.lt tag zustellung then none
   else some (Wertung.ofBool (Datum.le tag (Fristende.fristendeBao108 (Datum.plusTage zustellung 7))))
 
 /-- § 5 Abs 7 Satz 1: Verdachtsdaten sind fünf Jahre nach der ersten Verarbeitung zu löschen. Lesart: Der Jahrestag
     zählt noch. Ein nicht bestätigter Verdacht (`unbestaetigt`, Eingabe) ist sofort zu löschen (Satz 3). -/
 def verdachtsdatenAufbewahrt (ersteVerarbeitung tag : Datum) (unbestaetigt : Bool) : Option Bool :=
-  if Datum.lt tag stichtag2024 then none
+  if Datum.lt tag stichtag2024 || Datum.lt tag ersteVerarbeitung then none
   else if unbestaetigt then some false
   else some (Datum.le tag (Datum.plusJahre ersteVerarbeitung 5))
 
 /-- § 5 Abs 7 Satz 2: Daten von Verurteilten sind zehn Jahre ab der Verurteilung zu löschen (gleiche Lesart). -/
 def verurteiltendatenAufbewahrt (verurteilung tag : Datum) : Option Bool :=
-  if Datum.lt tag stichtag2024 then none
+  if Datum.lt tag stichtag2024 || Datum.lt tag verurteilung then none
   else some (Datum.le tag (Datum.plusJahre verurteilung 10))
 
 /-- § 8 Abs 10: Veröffentlichungen über natürliche Personen sind nach fünf Jahren zu löschen (gleiche Lesart). Für juristische Personen
     sagt der Text nichts: `none` (nicht geregelt), nie ‚zulässig‘. -/
 def veroeffentlichungZulaessig (veroeffentlicht tag : Datum) (natuerlichePerson : Bool) : Option Bool :=
-  if Datum.lt tag stichtag2024 then none
+  if Datum.lt tag stichtag2024 || Datum.lt tag veroeffentlicht then none
   else if !natuerlichePerson then none
   else some (Datum.le tag (Datum.plusJahre veroeffentlicht 5))
+
+/-- § 9: Wessen Ansprüche und welche. -/
+inductive Anspruch where
+  /-- Entgelt (gesetzlich, verordnet, kollektivvertraglich) der beim Scheinunternehmen beschäftigten Arbeitnehmer (Abs 1). -/
+  | entgeltScheinunternehmen
+  /-- Entgelt der Arbeitnehmer eines weiteren beauftragten Unternehmens (Abs 2). -/
+  | entgeltNachfolger
+  /-- Beiträge und Umlagen an die Krankenversicherung (erst ab 2027 erfasst). -/
+  | beitraege
+  /-- Andere Forderungen. -/
+  | anderes
+  deriving DecidableEq, Repr
+
+/-- Die neue Fassung des § 9 (BGBl. I Nr. 62/2026) gilt ab diesem Tag (§ 12 Abs 7). -/
+def stichtag2027 : Datum := ⟨2027, 1, 1⟩
+
+/-- § 9 Abs 1 und 2: Haftet die auftraggebende Unternehmerin am Tag `tag` als Bürgin und Zahlerin? `feststellung`: Tag der
+    Rechtskraft der Feststellung als Scheinunternehmen (`none`: keine). `wissen`: Wusste sie bei der Auftragserteilung oder musste sie
+    wissen, dass Auftragnehmer oder ein nachfolgend beauftragtes Unternehmen Scheinunternehmen sind (Wertung). `imRahmen`: Arbeit im
+    Rahmen dieses Auftrags. Vor dem 1. September 2024, und ab 2027 bei Aufträgen aus der Zeit davor, `none`.
+ -/
+def auftraggeberHaftung (auftrag : Datum) (feststellung : Option Datum) (tag : Datum) (wissen : Wertung) (anspruch : Anspruch)
+    (imRahmen : Bool) : Option Wertung :=
+  if Datum.lt tag stichtag2024 || (!Datum.lt tag stichtag2027 && Datum.lt auftrag stichtag2027) then none
+  else match feststellung with
+    | none => some .nein
+    | some f =>
+      if Datum.lt tag f || !imRahmen || anspruch = .anderes then some .nein
+      else if anspruch = .beitraege && Datum.lt auftrag stichtag2027 then some .nein
+      else if Datum.lt auftrag stichtag2027 && Datum.le auftrag f then some (Wertung.und wissen .offen)
+      else some wissen
+
+/-- § 9: Auftrag nach der Feststellung mit Wissen: Haftung. Vor der Feststellung: keine. Auftrag davor: `offen` oder `nein`. -/
+theorem haftung_auftraggeber :
+    auftraggeberHaftung ⟨2026, 5, 1⟩ (some ⟨2026, 3, 1⟩) ⟨2026, 6, 1⟩ .ja .entgeltScheinunternehmen true = some .ja ∧
+    auftraggeberHaftung ⟨2026, 5, 1⟩ (some ⟨2026, 3, 1⟩) ⟨2026, 6, 1⟩ .ja .entgeltNachfolger true = some .ja ∧
+    auftraggeberHaftung ⟨2026, 5, 1⟩ (some ⟨2026, 3, 1⟩) ⟨2026, 6, 1⟩ .nein .entgeltScheinunternehmen true = some .nein ∧
+    auftraggeberHaftung ⟨2026, 1, 1⟩ (some ⟨2026, 3, 1⟩) ⟨2026, 6, 1⟩ .ja .entgeltScheinunternehmen true = some .offen ∧
+    auftraggeberHaftung ⟨2026, 5, 1⟩ (some ⟨2026, 8, 1⟩) ⟨2026, 6, 1⟩ .ja .entgeltScheinunternehmen true = some .nein ∧
+    auftraggeberHaftung ⟨2026, 5, 1⟩ none ⟨2026, 6, 1⟩ .ja .entgeltScheinunternehmen true = some .nein ∧
+    auftraggeberHaftung ⟨2026, 5, 1⟩ (some ⟨2026, 3, 1⟩) ⟨2026, 6, 1⟩ .ja .beitraege true = some .nein ∧
+    auftraggeberHaftung ⟨2026, 5, 1⟩ (some ⟨2026, 3, 1⟩) ⟨2027, 6, 1⟩ .ja .entgeltScheinunternehmen true = none ∧
+    auftraggeberHaftung ⟨2027, 2, 1⟩ (some ⟨2027, 3, 1⟩) ⟨2027, 6, 1⟩ .ja .beitraege true = some .ja ∧
+    auftraggeberHaftung ⟨2026, 5, 1⟩ (some ⟨2026, 3, 1⟩) ⟨2026, 6, 1⟩ .ja .entgeltScheinunternehmen false = some .nein := by
+  decide +kernel
+
+/-- Die Stichtage der Haftung: ab dem 1. September 2024; am 1. Jänner 2027 gilt für alte Aufträge nichts, für neue § 9 neu. Die
+    Haftung beginnt am Tag der Rechtskraft; ein Auftrag an diesem Tag zählt nach alter Fassung noch als davor erteilt. -/
+theorem haftung_stichtage :
+    auftraggeberHaftung ⟨2024, 1, 1⟩ (some ⟨2024, 3, 1⟩) ⟨2024, 8, 31⟩ .ja .entgeltScheinunternehmen true = none ∧
+    auftraggeberHaftung ⟨2024, 9, 1⟩ none ⟨2024, 9, 1⟩ .ja .entgeltScheinunternehmen true = some .nein ∧
+    auftraggeberHaftung ⟨2027, 1, 1⟩ (some ⟨2027, 1, 1⟩) ⟨2027, 1, 1⟩ .ja .beitraege true = some .ja ∧
+    auftraggeberHaftung ⟨2026, 12, 31⟩ none ⟨2027, 1, 1⟩ .ja .entgeltScheinunternehmen true = none ∧
+    auftraggeberHaftung ⟨2026, 5, 1⟩ (some ⟨2026, 3, 1⟩) ⟨2026, 3, 1⟩ .ja .entgeltScheinunternehmen true = some .ja ∧
+    auftraggeberHaftung ⟨2026, 3, 1⟩ (some ⟨2026, 3, 1⟩) ⟨2026, 6, 1⟩ .ja .entgeltScheinunternehmen true = some .offen ∧
+    auftraggeberHaftung ⟨2027, 1, 1⟩ (some ⟨2027, 3, 1⟩) ⟨2027, 6, 1⟩ .ja .entgeltScheinunternehmen true = some .ja := by
+  decide +kernel
 
 /-- § 8a Abs 2: Der 30. Tag ist noch zulässig, der 31. ohne Verlängerung nicht; nach Z 1 mit Verlängerung ist der 90. Tag der letzte.
     Nach Z 2 hilft auch eine Verlängerung nicht. -/
@@ -148,7 +214,10 @@ theorem nichtAbwicklung_fassung :
 theorem widerspruch_bao_grenze :
     widerspruchRechtzeitig ⟨2026, 12, 1⟩ ⟨2026, 12, 9⟩ = some .ja ∧
     widerspruchRechtzeitig ⟨2026, 12, 1⟩ ⟨2026, 12, 10⟩ = some .nein ∧
-    widerspruchRechtzeitig ⟨2024, 8, 31⟩ ⟨2024, 8, 31⟩ = none := by decide +kernel
+    widerspruchRechtzeitig ⟨2024, 8, 31⟩ ⟨2024, 8, 31⟩ = none ∧
+    widerspruchRechtzeitig ⟨2026, 12, 1⟩ ⟨2026, 11, 30⟩ = none ∧
+    verurteiltendatenAufbewahrt ⟨2026, 1, 10⟩ ⟨2025, 1, 1⟩ = none ∧
+    veroeffentlichungZulaessig ⟨2026, 1, 10⟩ ⟨2025, 1, 1⟩ true = none := by decide +kernel
 
 /-- Verdachtsdaten: aufbewahrt bis zum Jahrestag der ersten Verarbeitung, danach nicht mehr (Lesart); ein nicht bestätigter Verdacht
     ist sofort zu löschen. -/
@@ -156,7 +225,8 @@ theorem verdachtsdaten_grenze :
     verdachtsdatenAufbewahrt ⟨2026, 1, 10⟩ ⟨2031, 1, 10⟩ false = some true ∧
     verdachtsdatenAufbewahrt ⟨2026, 1, 10⟩ ⟨2031, 1, 11⟩ false = some false ∧
     verdachtsdatenAufbewahrt ⟨2026, 1, 10⟩ ⟨2026, 6, 1⟩ true = some false ∧
-    verdachtsdatenAufbewahrt ⟨2026, 1, 10⟩ ⟨2023, 1, 1⟩ false = none := by decide +kernel
+    verdachtsdatenAufbewahrt ⟨2026, 1, 10⟩ ⟨2023, 1, 1⟩ false = none ∧
+    verdachtsdatenAufbewahrt ⟨2026, 1, 10⟩ ⟨2026, 1, 9⟩ false = none := by decide +kernel
 
 /-- Verurteiltendaten: zehn Jahre ab der Verurteilung. -/
 theorem verurteiltendaten_grenze :

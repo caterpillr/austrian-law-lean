@@ -88,6 +88,20 @@
       "dateien": [
         "AustrianLawLean/KFFG/Familienzuschuss.lean"
       ]
+    },
+    {
+      "kurz": "K-FFG",
+      "gesetzesnummer": "10000132",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LKT40019946",
+      "hash": "sha256:aa9761c8638f9064da59c4e66133450690da6df21ae213a5b2507ed2ba1bfd5b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KFFG/Familienzuschuss.lean"
+      ]
     }
   ]
 }

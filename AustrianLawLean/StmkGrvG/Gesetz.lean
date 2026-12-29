@@ -269,13 +269,16 @@ theorem ruhen_ab_24_stunden : ruhenAusloeser heute 23 = nein ∧ ruhenAusloeser 
 /-- § 11 Abs 2: Rückersatzansprüche verjähren, wenn seit Ablauf des Kalenderjahres der Leistung mehr als fünf Jahre verstrichen
     sind. Bis zum 31. Dezember des dritten Folgejahres `nein` (nach keiner der beiden Fassungen verjährt), auch bei Unterbrechung;
     bei Unterbrechung (§ 1497 ABGB) sonst `offen`. Für Leistungen vor dem 12. Juni 2026 stand in Abs 2 eine Frist von drei Jahren
-    (LST40020357) ohne Übergangsregel: `ja` erst, wenn auch die fünf Jahre verstrichen sind, sonst `offen`. Für spätere Leistungen
+    (LST40020357) ohne Übergangsregel: Waren die drei Jahre schon vor dem 12. Juni 2026 verstrichen (Leistungsjahre bis 2022), bleibt
+    die Verjährung (`ja`; die Verlängerung wirkt nach § 5 ABGB nicht zurück). Sonst `ja` erst, wenn auch die fünf Jahre verstrichen
+    sind, bis dahin `offen`. Für spätere Leistungen
     `nein` bis zum 31. Dezember des fünften Folgejahres, `ja` nach dem nächsten Werktag, dazwischen `offen`. Leistungen vor dem
     10. September 2016 (früheres Gesetz) `offen`. -/
 def verjaehrt (leistung heute : Datum) (unterbrochen : Bool) : Wertung :=
   if Datum.lt leistung ⟨2016, 9, 10⟩ then offen
   else if rechtzeitigMitOderOhneVerschiebung ⟨leistung.jahr + 3, 12, 31⟩ heute = ja then nein
   else if unterbrochen then offen
+  else if leistung.jahr + 3 < 2026 && !Datum.lt heute stand43 then ja
   else
     let fuenf := rechtzeitigMitOderOhneVerschiebung ⟨leistung.jahr + 5, 12, 31⟩ heute
     if Datum.lt leistung stand43 then (if fuenf = nein then ja else offen) else nicht fuenf
@@ -286,7 +289,18 @@ def verjaehrt (leistung heute : Datum) (unterbrochen : Bool) : Wertung :=
 theorem verjaehrung_fuenf_jahre : verjaehrt ⟨2026, 7, 1⟩ ⟨2031, 12, 31⟩ false = nein ∧
     verjaehrt ⟨2026, 7, 1⟩ ⟨2032, 2, 1⟩ false = ja ∧ verjaehrt ⟨2025, 7, 1⟩ ⟨2032, 2, 1⟩ false = ja ∧
     verjaehrt ⟨2025, 7, 1⟩ ⟨2029, 6, 1⟩ false = offen ∧ verjaehrt ⟨2025, 7, 1⟩ ⟨2026, 12, 28⟩ false = nein ∧
-    verjaehrt ⟨2020, 5, 1⟩ ⟨2026, 12, 28⟩ false = ja ∧ verjaehrt ⟨2026, 7, 1⟩ ⟨2027, 1, 1⟩ true = nein := by
+    verjaehrt ⟨2020, 5, 1⟩ ⟨2026, 12, 28⟩ false = ja ∧ verjaehrt ⟨2022, 5, 1⟩ ⟨2026, 12, 28⟩ false = ja ∧
+    verjaehrt ⟨2023, 5, 1⟩ ⟨2027, 1, 4⟩ false = offen ∧ verjaehrt ⟨2026, 7, 1⟩ ⟨2027, 1, 1⟩ true = nein := by
+  decide
+
+/-- Die Stichtage: Leistungen ab dem 10. September 2016 werden gerechnet; bei Unterbrechung nach drei Jahren `offen`; die alte
+    dreijährige Frist wirkt erst ab dem 12. Juni 2026. -/
+theorem verjaehrung_stichtage : verjaehrt ⟨2016, 9, 9⟩ ⟨2026, 12, 28⟩ false = offen ∧
+    verjaehrt ⟨2016, 9, 10⟩ ⟨2026, 12, 28⟩ false = ja ∧ verjaehrt ⟨2020, 5, 1⟩ ⟨2026, 12, 28⟩ true = offen ∧
+    verjaehrt ⟨2022, 5, 1⟩ ⟨2026, 6, 12⟩ false = ja ∧ verjaehrt ⟨2022, 5, 1⟩ ⟨2026, 6, 11⟩ false = offen ∧
+    verjaehrt ⟨2026, 6, 12⟩ ⟨2030, 6, 1⟩ false = nein ∧ verjaehrt ⟨2026, 6, 12⟩ ⟨2032, 2, 1⟩ false = ja ∧
+    verjaehrt ⟨2021, 5, 1⟩ ⟨2024, 12, 31⟩ false = nein ∧ verjaehrt ⟨2021, 5, 1⟩ ⟨2025, 1, 2⟩ false = offen ∧
+    verjaehrt ⟨2026, 7, 1⟩ ⟨2032, 1, 2⟩ false = ja := by
   decide
 
 /-- § 15: Änderungen sind „umgehend“, längstens binnen drei Werktagen ab Kenntnis anzuzeigen. `werktage` zählt die Werktage

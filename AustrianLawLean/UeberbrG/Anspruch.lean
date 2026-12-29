@@ -1,5 +1,7 @@
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.AlVG.Ruhen
+import AustrianLawLean.ARG.Feiertage
 
 /-!
 # Überbrückungshilfe für ehemalige Bundesbedienstete (§§ 1, 2, 3, 6, 7 ÜHG)
@@ -42,8 +44,12 @@ antwortet das Modell `offen`: Die frühere Fassung wird nicht gerechnet. Die Üb
   der Ausschluss bei Altersleistungen (§ 22 AlVG) sowie Sperre und Ruhen (§§ 9 bis 11, 16 AlVG) werden als Wertungen
   übernommen.
 * § 3: Vor dem Tag, an dem der AlVG-Anspruch erworben wird, gilt § 1; am Tag selbst `offen`, danach nicht mehr.
-* Ohne Antrag gewährt der Text nichts („auf Antrag“); eine Antragsfrist nennt er nicht, § 2 Abs 1 wendet aber
-  Vorschriften des AlVG an (Geltendmachung), die hier nicht geprüft sind. Das Ergebnis heißt `antragNoetig`.
+* Ohne Antrag gewährt der Text nichts („auf Antrag“); eine Antragsfrist nennt § 1 nicht. § 2 Abs 1 wendet aber das
+  AlVG an, soweit das ÜHG nichts anderes bestimmt, und § 17 AlVG ist nicht ausgenommen: Die Hilfe gebührt frühestens ab
+  Antragstellung (§ 17 Abs 1 AlVG), rückwirkend nur in den Fällen des § 17 Abs 2
+  (gerechnet mit `AlVG.Ruhen.gebuehrtRueckwirkend` und dem Feiertagskalender des ARG). Nach Abs 3 kann die
+  Landesgeschäftsstelle bei einem Fehler der Behörde zu einem früheren Beginn ermächtigen (Ermessen): `offen`.
+* Welcher Tag als Antragstag gilt (Geltendmachung, § 46 AlVG), ist Eingabe.
 
 ## Rechtsprechung
 Abfragen (29. Dezember 2026, Rechtssätze): „ÜHG §1“ beim VwGH und bei der Justiz je 0 Treffer. Die Suche nach dem Wort
@@ -57,7 +63,7 @@ Abfragen (29. Dezember 2026, Rechtssätze): „ÜHG §1“ beim VwGH und bei der
   ‚nein‘.
 
 ## Nicht modelliert
-* Die Regeln des AlVG über Geltendmachung und Beginn (§ 17 AlVG), die § 2 Abs 1 anwendet.
+* Die Regeln des AlVG über die Geltendmachung (§ 46 AlVG), die § 2 Abs 1 anwendet; der Antragstag ist Eingabe.
 * Höhe und Bezugsdauer (§ 2 Abs 1 verweist auf das AlVG), Zuschläge und Zuschüsse (§ 2 Abs 3).
 * Die besondere Überbrückungshilfe und der besondere Versicherungsanspruch (§ 1 Abs 3).
 * § 4 (Krankenversicherung), § 5 (Familienbeihilfe), § 8 (Landesrecht, Vorschuss des Bundes), § 9, § 10.
@@ -85,6 +91,13 @@ inductive Dienstgeber where
   | sonst
   deriving DecidableEq, Repr
 
+/-- Ein Fall der Hinderung nach § 17 Abs 2 AlVG: Grund, Beginn der Arbeitslosigkeit und (bei Z 2 und Z 3) der letzte
+    Tag der Hinderung. -/
+structure Hinderungsfall where
+  grund : AustrianLawLean.AlVG.Ruhen.Hinderung
+  beginn : Datum
+  ende : Datum
+
 /-- Die Tatsachen zu § 1 Abs 1. Alle Felder sind Pflichtfelder. -/
 structure Fakten where
   dienstgeber : Dienstgeber
@@ -102,7 +115,9 @@ structure Fakten where
   kannUndDarfAufnehmen : Wertung
   /-- § 22 AlVG (§ 2 Abs 1): bezieht eine Alterspension, ein Sonderruhegeld, einen Ruhegenuss oder eine vergleichbare
       ausländische Leistung oder erfüllt die Voraussetzungen einer Alterspension, ohne dass die Ausnahme zur
-      Korridorpension (Abs 1 Satz 2) greift. -/
+      Korridorpension (Abs 1 Satz 2) greift. Diese Ausnahme steht in der Fassung bis 31. Dezember 2026; die für 2027
+      kundgemachte Fassung des § 22 Abs 1 (`NOR40280221`) enthält sie nicht mehr. Für Tage ab dem 1. Jänner 2027 ist die
+      Wertung nach der neuen Fassung zu treffen. -/
   altersleistung : Wertung
   /-- Anwartschaft, wie sie bei Versicherungspflicht bestünde (mit der Zurechnung nach § 2 Abs 2). -/
   anwartschaft : Wertung
@@ -110,7 +125,13 @@ structure Fakten where
   inBezugsdauer : Wertung
   /-- Am Tag gesperrt oder ruhend nach den §§ 9 bis 11 und 16 AlVG (§ 2 Abs 1), etwa nach Selbstkündigung. -/
   gesperrtOderRuhend : Wertung
-  antrag : Bool
+  /-- Tag der Antragstellung (§ 17 Abs 1 AlVG mit § 46 AlVG); `none`, wenn noch kein Antrag gestellt ist. -/
+  antragstag : Option Datum
+  /-- § 17 Abs 2 AlVG: Grund, aus dem die rechtzeitige Antragstellung nicht möglich war; `none`, wenn keiner. -/
+  hinderung : Option Hinderungsfall
+  /-- § 17 Abs 3 AlVG: Die verspätete Antragstellung beruht auf einem Fehler der Behörde, der Amtshaftungsfolgen
+      auslösen kann. -/
+  behoerdenfehler : Wertung
   /-- § 3: Tag, an dem ein Anspruch auf entsprechende Leistungen nach dem AlVG erworben wird; `none`, wenn nicht. -/
   alvgAnspruchAb : Option Datum
 
@@ -119,6 +140,9 @@ inductive Ergebnis where
   | zuGewaehren
   /-- Die Voraussetzungen liegen vor, es fehlt der Antrag. -/
   | antragNoetig
+  /-- Der Tag liegt vor der Antragstellung und wird weder nach § 17 Abs 2 AlVG erfasst noch kommt eine Ermächtigung
+      nach Abs 3 in Betracht (§ 17 Abs 1 AlVG). -/
+  | vorAntrag
   | nichtZuGewaehren
   | offen
   /-- Weder § 1 noch § 6 nennt den Dienstgeber. -/
@@ -134,6 +158,15 @@ def vorAlvg (tag : Datum) : Option Datum → Wertung
 /-- Geltungsbeginn der geltenden Fassung des § 1 Abs 1 (§ 13 ÜHG).
     @key 10008193/art3p13 -/
 def geltungsbeginn2013 : Datum := { jahr := 2013, monat := 1, tag := 1 }
+
+/-- Ergebnis, wenn alle übrigen Voraussetzungen vorliegen: nach dem Antrag (§ 17 Abs 1 AlVG), rückwirkend nach
+    § 17 Abs 2, sonst bei möglichem Behördenfehler (Abs 3, Ermessen) `offen`. -/
+def abAntrag (f : Fakten) (a tag : Datum) : Ergebnis :=
+  if Datum.le a tag then .zuGewaehren
+  else if f.hinderung.any (fun h =>
+      AustrianLawLean.AlVG.Ruhen.gebuehrtRueckwirkend AustrianLawLean.ARG.Feiertage.istFeiertag true false h.grund
+        h.beginn h.ende a tag) then .zuGewaehren
+  else if f.behoerdenfehler = nein then .vorAntrag else .offen
 
 /-- Überbrückungshilfe am Tag `tag` (§ 1 Abs 1 mit §§ 3 und 6). Feststehende Ausschlüsse gehen offenen Fragen vor.
     `zuGewaehren` heißt dem Grunde nach; Höhe und Dauer richten sich nach dem AlVG (§ 2 Abs 1).
@@ -153,20 +186,43 @@ def anspruch (f : Fakten) (tag : Datum) : Ergebnis :=
         (Wertung.und f.kannUndDarfAufnehmen (Wertung.nicht f.altersleistung)))
       (vorAlvg tag f.alvgAnspruchAb) with
     | .nein => .nichtZuGewaehren
-    | .offen => .offen
-    | .ja => if f.antrag then .zuGewaehren else .antragNoetig
+    | .offen =>
+        if f.antragstag.any (fun a => decide (abAntrag f a tag = .vorAntrag)) then .vorAntrag else .offen
+    | .ja => match f.antragstag with
+      | none => .antragNoetig
+      | some a => abAntrag f a tag
 
 private def d (j m t : Nat) : Datum := { jahr := j, monat := m, tag := t }
 
 /-- Beispiel: ausgeschieden am 30. Juni 2025, alles erfüllt, Antrag gestellt. -/
 def beispiel : Fakten :=
   { dienstgeber := .bund, ausgenommen := true, ausscheiden := d 2025 6 30, ruhebezug := false, arbeitslos := true,
-    arbeitsfaehig := true, arbeitswillig := true, kannUndDarfAufnehmen := ja, altersleistung := nein, anwartschaft := ja, inBezugsdauer := ja, antrag := true,
+    arbeitsfaehig := true, arbeitswillig := true, kannUndDarfAufnehmen := ja, altersleistung := nein, anwartschaft := ja, inBezugsdauer := ja,
+    antragstag := some (d 2025 7 1), hinderung := none, behoerdenfehler := nein,
     gesperrtOderRuhend := nein, alvgAnspruchAb := none }
 
 example : anspruch beispiel (d 2025 7 1) = .zuGewaehren := by decide
 example : anspruch beispiel (d 2025 6 29) = .nichtZuGewaehren := by decide
-example : anspruch { beispiel with antrag := false } (d 2025 7 1) = .antragNoetig := by decide
+example : anspruch { beispiel with antragstag := none } (d 2025 7 1) = .antragNoetig := by decide
+/- § 17 Abs 1 AlVG: Antrag erst am 1. September: Juli und August sind verloren. -/
+example : anspruch { beispiel with antragstag := some (d 2025 9 1) } (d 2025 7 1) = .vorAntrag := by decide
+example : anspruch { beispiel with antragstag := some (d 2025 9 1) } (d 2025 9 1) = .zuGewaehren := by decide
+example : anspruch { beispiel with antragstag := some (d 2025 9 1), anwartschaft := .offen } (d 2025 7 1)
+    = .vorAntrag := by decide
+/- § 17 Abs 2 Z 1: Ende am Freitag, 28. November 2025, Arbeitslosigkeit ab Samstag, Antrag am Montag. -/
+example : anspruch
+    { beispiel with
+      ausscheiden := d 2025 11 28, antragstag := some (d 2025 12 1),
+      hinderung := some ⟨.wochenendeFeiertag, d 2025 11 29, d 2025 11 29⟩ }
+    (d 2025 11 29) = .zuGewaehren := by decide
+example : anspruch
+    { beispiel with
+      ausscheiden := d 2025 11 28, antragstag := some (d 2025 12 2),
+      hinderung := some ⟨.wochenendeFeiertag, d 2025 11 29, d 2025 11 29⟩ }
+    (d 2025 11 29) = .vorAntrag := by decide
+/- § 17 Abs 3: Behördenfehler, Ermessen. -/
+example : anspruch { beispiel with antragstag := some (d 2025 9 1), behoerdenfehler := ja } (d 2025 7 1)
+    = .offen := by decide
 example : anspruch { beispiel with ruhebezug := true } (d 2025 7 1) = .nichtZuGewaehren := by decide
 example : anspruch { beispiel with ausgenommen := false } (d 2025 7 1) = .nichtZuGewaehren := by decide
 example : anspruch { beispiel with arbeitslos := false } (d 2025 7 1) = .nichtZuGewaehren := by decide

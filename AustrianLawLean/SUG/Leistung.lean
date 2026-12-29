@@ -35,8 +35,8 @@ Zitate:
 
 ## Geltungsbeginn
 § 7 Abs 4 hat mehrere Fassungen (Art. V Abs 18, 20, 26). Die Sätze 7,5 vH (2005 bis 2007) und 7,65 vH (ab 2008)
-stehen in der geltenden Fassung; vor 2005 rechnet das Modell nicht. Zur Fassung ab 2013 sagt die Beachte zu § 7: „Abs. 4 tritt mit dem durch
-Verordnung des Bundesministers für Gesundheit gemäß § 675 Abs. 3 ASVG festgestellten Zeitpunkt außer Kraft“ (vgl. Art. V
+stehen in der geltenden Fassung; vor 2005 rechnet das Modell nicht. Zur Fassung ab 2013 sagt die Beachte zu § 7: ‚Abs. 4 tritt mit dem durch
+Verordnung des Bundesministers für Gesundheit gemäß § 675 Abs. 3 ASVG festgestellten Zeitpunkt außer Kraft‘ (vgl. Art. V
 Abs 26). Diese Verordnung ist nicht gelesen: Der Stand ist eine Eingabe, und unbekannt heißt `none`. § 18 Abs 3 und 4
 in den geltenden Sätzen ab 1. Jänner 2011 (Art. V Abs 24); für frühere Zeiten nicht modelliert.
 
@@ -193,6 +193,7 @@ inductive Abs4 where
 
 /-- KV-Beitragssatz in Hundertstelprozent. `none` vor 2005 und, ab 2013, wenn der Stand des Abs 4 unbekannt ist.
     @key 10008279/p7/abs1/z2
+    @nicht-modelliert 10008279/p7/abs1/satz1: Einleitungssatz zur Krankenversicherung nach dem AlVG (Verweis)
     @nicht-modelliert 10008279/p7/abs2: vorläufige Krankenversicherung (Verweis auf ASVG, GSVG, BSVG)
     @nicht-modelliert 10008279/p7/abs3: Einbehalt in Höhe des ASVG-Pensionistenbeitrags, Satz ist Eingabe in nachAbzug
     @nicht-modelliert 10008279/p7/abs1/z1: Kassenzuständigkeit

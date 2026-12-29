@@ -137,6 +137,10 @@ Verwaltungsgerichten ([§ 71 AVG](https://www.ris.bka.gv.at/Dokumente/Bundesnorm
 
 * **Anonym- und Organstrafverfügung:** Das Geld muss innerhalb der Frist auf dem Konto der Behörde ankommen
   ([§ 49a](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40280810/NOR40280810.html), [§ 50 VStG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40280811/NOR40280811.html)). Überweisen Sie ein paar Tage früher.
+* **Lebensmittel an größere Käufer liefern:** Für Agrar- und Lebensmittelerzeugnisse darf der Käufer nicht mehr als 30 Tage (verderbliche Ware) oder
+  60 Tage (andere Ware) nach dem Lieferzeitraum oder der Lieferung zahlen; legt er den Betrag erst später fest, zählt dieser Tag. Das gilt nur in Umsatzgrenzen: etwa für Lieferanten bis
+  2 Millionen Euro Jahresumsatz bei Käufern mit mehr, in weiteren Stufen bis 350 Millionen Euro, mit eigener Regel für öffentliche Käufer
+  ([§ 5a](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40240057/NOR40240057.html), [Anhang I FWBG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40240067/NOR40240067.html), [Modell](AustrianLawLean/FWBG/Wettbewerb.lean)).
 * **Lenkerauskunft:** Für die Frist genügt die Aufgabe bei der Post am letzten Tag. Erfüllt ist die Pflicht aber erst, wenn die Antwort ankommt;
   geht sie verloren, haben Sie keine Auskunft erteilt. Werden Sie mündlich gefragt, antworten Sie sofort.
 * **Abschussplan (Jagd):** In Wien legen Jagdausübungsberechtigte den Abschussplan bis 31. März jedes Jahres dem Magistrat vor, in Kärnten geben sie ihn bis 1. März des ersten von zwei Jahren der Hegeringleitung bekannt ([§ 75 Wiener Jagdgesetz](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40008260/LWI40008260.html), [§ 57 Kärntner Jagdgesetz](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40020202/LKT40020202.html), [Modell](AustrianLawLean/WrJagdG/Abschuss.lean)).

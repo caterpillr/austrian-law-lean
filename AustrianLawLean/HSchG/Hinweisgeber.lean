@@ -1,12 +1,13 @@
 import AustrianLawLean.Grundlagen.Fristende
 
 /-!
-# HinweisgeberInnenschutzgesetz (HSchG): Geltung der internen Stelle, Fristen, Strafrahmen, Aufbewahrung, Vergeltung
+# HinweisgeberInnenschutzgesetz (HSchG): Geltung der internen Stelle, Schutz, Fristen, Strafrahmen, Aufbewahrung, Vergeltung
 
 Keine Rechtsauskunft. Siehe README.
 
 Quelle: RIS, Gesetzesnummer 20012184, Fassung vom 28. Dezember 2026 (Abruf für diese Sitzung), CC BY 4.0. Dokumentnummern (NOR):
-§ 0 `NOR40251224`, § 8 `NOR40251203`, § 9 `NOR40251204`, § 11 `NOR40251206`, § 13 `NOR40251208`, § 17 `NOR40251212`,
+§ 0 `NOR40251224`, § 2 `NOR40251197`, § 3 `NOR40283206` (ab 24. Dezember 2026), § 6 `NOR40251201`, § 14 `NOR40251209`,
+§ 20 `NOR40251215`, § 8 `NOR40251203`, § 9 `NOR40251204`, § 11 `NOR40251206`, § 13 `NOR40251208`, § 17 `NOR40251212`,
 § 23 `NOR40251218`, § 24 `NOR40251219`, § 28 `NOR40283208` (ab 24. Dezember 2026). Der RIS-Kopf nennt als Beginn des Gesetzes den 25. Februar 2023;
 § 28 Abs 2 setzt die §§ 11 bis 13 für Unternehmen und juristische Personen mit weniger als 250 Beschäftigten auf den 17. Dezember 2023.
 Die RIS-Liste führt die modellierten Bestimmungen (§§ 8, 9, 11, 13, 17, 23, 24) in der Fassung ab dem 25. Februar 2023; die
@@ -18,7 +19,8 @@ beide ändern nichts an den modellierten Bestimmungen, § 28 Abs 1 und 2 sind un
 Keine. Abfragen in den Entscheidungstexten (Justiz, VwGH, VfGH) unter ‚HinweisgeberInnenschutzgesetz‘ und unter dem Kürzel
 ‚HSchG‘ ergaben keinen Treffer. Das RIS sucht die Norm in den Entscheidungstexten und nicht in den Rechtssätzen. Null Treffer
 heißen nur, dass unter dieser Abfrage nichts verzeichnet ist. Die Rechtsprechung zu den Strafbestimmungen (§ 24) und zum
-Vergeltungsschutz (§ 20) ist nicht abgefragt.
+Vergeltungsschutz (§ 20) ist nicht abgefragt. § 6 und § 20 gelten in der Fassung ab dem 25. Februar 2023; vor dem Inkrafttreten
+abgegebene Hinweise sind nicht geprüft (§ 28).
 
 ## Geltungsbeginn
 
@@ -57,6 +59,28 @@ ist nicht als Frist modelliert.
 § 23: Dass eine Maßnahme als Vergeltung erfolgte, ist nicht anzunehmen, wenn ein anderes Motiv überwiegt. Ohne dieses Gegenbild
 bleibt die Vergeltung glaubhaft zu machen. Der Text macht sie nie allein durch das Fehlen eines Gegenbeweises zu ‚ja‘.
 
+## Schutz und Rechtsfolgen
+
+* **§ 2 (Personenkreis):** Hinweisgeberinnen und Hinweisgeber mit laufender oder früherer beruflicher Verbindung (Abs 1 Z 1
+  bis 5), Anteilseignerinnen und Anteilseigner (Abs 2) und für das 4. und 5. Hauptstück auch Unterstützende, Personen im
+  Umkreis und eigene oder verbundene juristische Personen (Abs 3).
+* **§ 3 (sachlich):** Bereiche der Abs 2 bis 5; ausgenommen nach Abs 6 Z 2 und 5 sind unter anderem Informationen unter
+  anwaltlicher Verschwiegenheit und aus Seelsorgegesprächen.
+* **§ 6 Abs 1 Satz 3:** Schutz „ab der Abgabe des Hinweises“, wenn im Zeitpunkt des Hinweises „hinreichende Gründe“ für die
+  Annahme bestehen, dass er wahr ist und in den Geltungsbereich fällt. Beides sind Wertungen. Satz 1 erfasst Hinweise an
+  interne und externe Stellen (und nach Satz 2 an Stellen der Europäischen Union). Wer offenkundig falsch hinweist, hat
+  diese Gründe nicht (§ 6 Abs 4).
+* **§ 14 Abs 2:** Eine Veröffentlichung ist geschützt, wenn vorher gemeldet wurde und keine geeigneten Folgemaßnahmen in den
+  Fristen kamen (Z 1), oder bei hinreichendem Grund zur Befürchtung von Vergeltung oder geringer Erfolgsaussicht (Z 2) oder
+  zur Annahme einer Gefährdung des öffentlichen Interesses (Z 3). Für andere Wege sagt das Gesetz nichts: `offen`.
+* **§ 20:** Maßnahmen „in Vergeltung eines berechtigten Hinweises“ sind „rechtsunwirksam“ (Abs 1, die Liste ist mit
+  „insbesondere“ offen) und verpflichten zu Wiederherstellung, Ersatz und Entschädigung; für die Nachteile des Abs 2 ordnet
+  das Gesetz Ersatz an, von Unwirksamkeit spricht es nicht.
+* **§ 23:** Die Vergeltung ist glaubhaft zu machen; ein überwiegendes anderes Motiv schließt sie aus (`vergeltungAnnahme`).
+
+Ein `nein` zum Schutz nach diesem Gesetz heißt nicht, dass es keinen Schutz gibt: Andere Vorschriften (etwa der
+Kündigungsschutz nach § 105 ArbVG, § 879 ABGB oder Sondergesetze, vgl. § 4 Abs 2) sind nicht geprüft.
+
 ## Befunde
 
 * `bestaetigung_grenze`: Fällt der siebte Tag auf den Feiertag 8. Dezember (Eingang 1. Dezember 2026), endet die Frist am
@@ -66,6 +90,7 @@ bleibt die Vergeltung glaubhaft zu machen. Der Text macht sie nie allein durch d
 * `bestaetigung_karfreitag`: Fällt der siebte Tag auf den Karfreitag (Eingang 19. März 2027), ist der 27. März `offen`.
 * `rueckmeldung_extern_begruendet_offen`: Ob die Begründung für sechs Monate reicht, wird nicht von selbst entschieden. Solange offen,
   ist das Ergebnis nach drei Monaten `offen` und erst nach sechs Monaten `nein`.
+* `unwirksam_nur_bei_schutz`: Ohne Schutzberechtigung und angenommene Vergeltung gibt es nie ein `ja` zur Unwirksamkeit.
 * `vergeltung_ja_nur_glaubhaft`: `ja` gibt es nur, wenn die Glaubhaftmachung gelungen ist (Eingabe); ein überwiegendes anderes Motiv
   ergibt `nein`.
 * `aufbewahrung_jahrestag`: Der Jahrestag der letzten Verarbeitung ist der letzte Tag der Aufbewahrungspflicht (Lesart).
@@ -74,14 +99,12 @@ bleibt die Vergeltung glaubhaft zu machen. Der Text macht sie nie allein durch d
 
 ## Nicht modelliert
 
-* § 2 (persönlicher Geltungsbereich), § 3 (sachlicher Geltungsbereich, Bereiche und Ausnahmen des Abs 6), § 4 (Verhältnis zu anderen
-  Gesetzen): Tatbestandsfragen, die als Eingaben entscheiden; nicht als Regeln formalisiert.
-* § 5 (Begriffe), § 6 (Schutzwürdigkeit: ‚hinreichende Gründe‘ ist eine Wertung), § 7 (Vertraulichkeit), § 8 Abs 1 bis 10 und 12
-  (Datenschutz, Protokollierung), § 10 (Information), § 14 Abs 2 (Veröffentlichung), § 15 und § 16 (externe Stellen, Eignung),
-  § 18 und § 19 (Überprüfung, Statistik): keine Frist und kein Ergebnis, das ein Ja oder Nein in einem Einzelfall ausmacht, oder
-  Wertungen, die ein Gericht trifft.
-* § 20 (Vergeltungsmaßnahmen, Rechtsunwirksamkeit und Schadenersatz), § 21 (Verfahrenshilfe), § 22 (Haftungsbefreiung): Rechtsfolgen ohne
-  Zahl, Frist oder Betrag; Wertungen.
+* § 3 Abs 1 bis 5 (Bereiche) und Abs 6 Z 1, 3 und 4: Die Zugehörigkeit zum Bereich ist Teil der Wertung im Zeitpunkt des
+  Hinweises (§ 6 Abs 1 Satz 3); § 4 (Verhältnis zu anderen Gesetzen) und § 2 Abs 4 (Länderbezug) nicht modelliert.
+* § 5 (Begriffe), § 6 Abs 2 Z 1 bis 3 sind eine Wertung, § 7 (Vertraulichkeit), § 8 Abs 1 bis 10 und 12
+  (Datenschutz, Protokollierung), § 10 (Information), § 15 und § 16 (externe Stellen, Eignung),
+  § 18 und § 19 (Überprüfung, Statistik): keine Frist und kein Ergebnis, das ein Ja oder Nein in einem Einzelfall ausmacht.
+* § 21 (Verfahrenshilfe) und § 22 (Haftungsbefreiung): nicht modelliert.
 * § 24 Z 1 bis 3 (Behinderung, Vergeltung, Verletzung der Vertraulichkeit): der Strafsatz hängt an der Wortlautlesart (oben); die
   Tatbestände selbst sind nicht formalisiert.
 * § 13 Abs 8 Satz 2 und § 17 Abs 5 (Bestätigung von Ergänzungen binnen sieben Kalendertagen): dieselbe Rechnung wie § 9 Abs 1, nicht als Satz ausgeführt.
@@ -94,7 +117,7 @@ bleibt die Vergeltung glaubhaft zu machen. Der Text macht sie nie allein durch d
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 0, 8, 9, 11, 13, 17, 23, 24, 28 HSchG (Geltung der internen Stelle, Fristen, Strafrahmen, Aufbewahrung, Vergeltung) | `bestaetigung_grenze`, `rueckmeldung_extern_begruendet_offen`
+-- Modultabelle: §§ 0, 2, 3, 6, 8, 9, 11, 13, 14, 17, 20, 23, 24, 28 HSchG (Geltung der internen Stelle, Schutz, Fristen, Strafrahmen, Aufbewahrung, Vergeltung) | `unwirksam_nur_bei_schutz`, `bestaetigung_grenze`, `rueckmeldung_extern_begruendet_offen`
 namespace AustrianLawLean.HSchG.Hinweisgeber
 
 open AustrianLawLean.Grundlagen
@@ -117,10 +140,11 @@ def internePflicht (istRechtstraegerNach11 : Bool) (beschaeftigte : Nat) (bereic
   let beginn := if 250 ≤ beschaeftigte then uebergangsfristEnde else inkrafttretenKlein
   istRechtstraegerNach11 && (50 ≤ beschaeftigte || bereich3Abs2) && Datum.le beginn tag
 
-/-- § 9 Abs 1 Satz 1: Eingang eines schriftlichen Hinweises „unverzüglich, spätestens“ nach sieben Kalendertagen bestätigen (nur die
-    Grenze ist hier modelliert). Ein Verzicht der Hinweisgeberin und die Gefahr für ihre Identität (Satz 2) befreien; sie sind Eingaben. -/
-def bestaetigungPflicht (verzichtet identitaetsGefahr : Bool) : Bool :=
-  !(verzichtet || identitaetsGefahr)
+/-- § 9 Abs 1 Satz 2: Der Eingang eines schriftlichen Hinweises ist „unverzüglich, spätestens“ nach sieben Kalendertagen zu bestätigen
+    (nur die Grenze ist hier modelliert). Ein Verzicht der Hinweisgeberin und die Gefahr für ihre Identität befreien; sie sind Eingaben.
+    `none`: Für mündliche Hinweise ordnet Satz 2 nichts an (andere Bestätigungen, etwa § 13 Abs 8, sind nicht gerechnet). -/
+def bestaetigungPflicht (schriftlich verzichtet identitaetsGefahr : Bool) : Option Bool :=
+  if schriftlich then some (!(verzichtet || identitaetsGefahr)) else none
 
 /-- Ob eine Handlung am Tag `tag` rechtzeitig ist, wenn die Frist rechnerisch am Tag `rechnerisch` endet; `regel` ist der Rahmen der
     Verschiebung an freien Tagen. Vor dem Jahr 2000 `offen` (der Kalender zählt erst ab 2000). -/
@@ -172,6 +196,133 @@ def vergeltungAnnahme (glaubhaftGemacht anderesMotivUeberwiegt : Wertung) : Wert
   | .nein => glaubhaftGemacht
   | .offen => if glaubhaftGemacht = .nein then .nein else .offen
 
+/-! ## Schutz (§§ 2, 3, 6, 14, 20) -/
+
+/-- § 2: Wer die Person ist. `sonst` hat keine der genannten Verbindungen. -/
+inductive Personenkreis where
+  /-- Abs 1: berufliche Verbindung (Arbeitnehmer, Bewerber, Praktikant, Selbständige, Organmitglied, Arbeit bei Auftragnehmern). -/
+  | beruflich
+  /-- Abs 2: Anteilseignerin oder Anteilseigner mit beruflicher Verbindung. -/
+  | anteilseigner
+  /-- Abs 3 Z 1: unterstützt die Hinweisgebung. -/
+  | unterstuetzer
+  /-- Abs 3 Z 2: Person im Umkreis. -/
+  | umkreis
+  /-- Abs 3 Z 3: eigene oder verbundene juristische Person. -/
+  | verbundenePerson
+  /-- Keine der Verbindungen. -/
+  | sonst
+  deriving DecidableEq, Repr
+
+/-- § 6 Abs 1 und § 14 Abs 2: Wohin der Hinweis ging. -/
+inductive Weg where
+  /-- Interne Stelle. -/
+  | intern
+  /-- Externe Stelle oder Stelle der Europäischen Union. -/
+  | extern
+  /-- Veröffentlichung (§ 5 Z 15). `zuvorGemeldetOhneMassnahmen` ist § 14 Abs 2 Z 1, `vergeltungsOderAussichtsGrund` Z 2,
+      `gefaehrdungOeffentlich` Z 3. -/
+  | veroeffentlichung (zuvorGemeldetOhneMassnahmen vergeltungsOderAussichtsGrund gefaehrdungOeffentlich : Wertung)
+  /-- Anderes, etwa nur ein Gespräch mit Kolleginnen. -/
+  | anderer
+
+/-- Die Tatsachen und Wertungen zur Schutzberechtigung. -/
+structure Hinweisfall where
+  personenkreis : Personenkreis
+  weg : Weg
+  /-- § 6 Abs 1 Satz 3: hinreichende Gründe, die Angaben im Zeitpunkt des Hinweises für wahr zu halten. -/
+  gruendeWahr : Wertung
+  /-- § 6 Abs 1 Satz 3: hinreichende Gründe, den Hinweis im Zeitpunkt des Hinweises im Geltungsbereich (§ 3) zu sehen. -/
+  gruendeGeltungsbereich : Wertung
+  /-- § 3 Abs 6 Z 2 und 5: Information unter anwaltlicher, notarieller oder wirtschaftstreuhänderischer Verschwiegenheit oder
+      aus einem Seelsorgegespräch. -/
+  informationAusgenommen : Bool
+  /-- § 6 Abs 4: der Hinweis wurde offenkundig falsch gegeben. -/
+  offenkundigFalsch : Wertung
+  /-- § 6 Abs 2: Wird eine klassifizierte Information weitergegeben, die Bedingungen der Z 1 bis 3; `ja`, wenn keine. -/
+  klassifiziertZulaessig : Wertung
+  /-- § 6 Abs 3: anonymer Hinweis, dessen Urheber noch nicht (ohne eigenes Zutun) bekannt wurde. -/
+  anonymUnerkannt : Bool
+
+/-- § 14 Abs 2 und § 6 Abs 1: Ist der Weg vom Schutz umfasst? Ein anderer Weg ist nicht geregelt (`offen`). -/
+def wegGeschuetzt : Weg → Wertung
+  | .intern => .ja
+  | .extern => .ja
+  | .veroeffentlichung a b c => Wertung.oder a (Wertung.oder b c)
+  | .anderer => .offen
+
+/-- § 6: Berechtigter Hinweis und Schutz nach diesem Gesetz (ab der Abgabe). `nein` heißt nur: nicht nach dem HSchG; anderer Schutz
+    (§ 105 ArbVG, § 879 ABGB, Sondergesetze) ist nicht geprüft. Bei unerkannter Anonymität greift der Schutz erst mit dem Bekanntwerden
+    (§ 6 Abs 3): `offen`.
+ -/
+def schutzberechtigt (f : Hinweisfall) : Wertung :=
+  if f.personenkreis = .sonst || f.informationAusgenommen then .nein
+  else
+    let w := Wertung.und (Wertung.und (wegGeschuetzt f.weg) (Wertung.und f.gruendeWahr f.gruendeGeltungsbereich))
+      (Wertung.und (Wertung.nicht f.offenkundigFalsch) f.klassifiziertZulaessig)
+    if f.anonymUnerkannt then Wertung.und w .offen else w
+
+/-- § 20: Art der Maßnahme. -/
+inductive Massnahme where
+  /-- Abs 1 (Kündigung, Versetzung, Verschlechterung und andere; die Liste ist offen). -/
+  | rechtsgeschaeftlich
+  /-- Abs 2 (Mobbing, Ausgrenzung, Rufschädigung, schwarze Liste und andere). -/
+  | tatsaechlich
+  deriving DecidableEq, Repr
+
+/-- Die Rechtsfolgen des § 20. -/
+structure Folgen where
+  /-- Die Maßnahme ist rechtsunwirksam (Abs 1). -/
+  unwirksam : Wertung
+  /-- Wiederherstellung, Ersatz des Vermögensschadens und Entschädigung. -/
+  ersatz : Wertung
+
+/-- § 20 mit § 23: Schutzvoraussetzungen (§ 6) und Vergeltung müssen beide stehen. Die Unwirksamkeit ordnet nur Abs 1 an; für die
+    Nachteile des Abs 2 sagt das Gesetz dazu nichts (`offen`).
+ -/
+def folgen (f : Hinweisfall) (m : Massnahme) (glaubhaftGemacht anderesMotivUeberwiegt : Wertung) : Folgen :=
+  let b := Wertung.und (schutzberechtigt f) (vergeltungAnnahme glaubhaftGemacht anderesMotivUeberwiegt)
+  { unwirksam := match m with
+      | .rechtsgeschaeftlich => b
+      | .tatsaechlich => if b = .nein then .nein else .offen
+    ersatz := b }
+
+/-- Beispiel: Arbeitnehmerin, interner Hinweis mit hinreichenden Gründen. -/
+def hinweisBeispiel : Hinweisfall :=
+  { personenkreis := .beruflich, weg := .intern, gruendeWahr := .ja, gruendeGeltungsbereich := .ja,
+    informationAusgenommen := false, offenkundigFalsch := .nein, klassifiziertZulaessig := .ja, anonymUnerkannt := false }
+
+example : schutzberechtigt hinweisBeispiel = .ja := by decide
+example : schutzberechtigt { hinweisBeispiel with personenkreis := .sonst } = .nein := by decide
+example : schutzberechtigt { hinweisBeispiel with informationAusgenommen := true } = .nein := by decide
+example : schutzberechtigt { hinweisBeispiel with gruendeWahr := .nein } = .nein := by decide
+example : schutzberechtigt { hinweisBeispiel with gruendeGeltungsbereich := .offen } = .offen := by decide
+example : schutzberechtigt { hinweisBeispiel with offenkundigFalsch := .ja } = .nein := by decide
+example : schutzberechtigt { hinweisBeispiel with klassifiziertZulaessig := .nein } = .nein := by decide
+example : schutzberechtigt { hinweisBeispiel with anonymUnerkannt := true } = .offen := by decide
+example : schutzberechtigt { hinweisBeispiel with weg := .extern } = .ja := by decide
+example : schutzberechtigt { hinweisBeispiel with weg := .anderer } = .offen := by decide
+example : schutzberechtigt { hinweisBeispiel with weg := .veroeffentlichung .nein .nein .nein } = .nein := by decide
+example : schutzberechtigt { hinweisBeispiel with weg := .veroeffentlichung .ja .nein .nein } = .ja := by decide
+example : schutzberechtigt { hinweisBeispiel with weg := .veroeffentlichung .nein .ja .nein } = .ja := by decide
+example : schutzberechtigt { hinweisBeispiel with weg := .veroeffentlichung .nein .nein .ja } = .ja := by decide
+example : (folgen hinweisBeispiel .tatsaechlich .nein .nein).unwirksam = .nein ∧
+    (folgen hinweisBeispiel .tatsaechlich .offen .nein).unwirksam = .offen := by decide
+example : (folgen hinweisBeispiel .rechtsgeschaeftlich .ja .nein).unwirksam = .ja ∧
+    (folgen hinweisBeispiel .tatsaechlich .ja .nein).unwirksam = .offen ∧
+    (folgen hinweisBeispiel .tatsaechlich .ja .nein).ersatz = .ja := by decide
+/- Ohne Schutz oder bei überwiegendem anderem Motiv: keine Unwirksamkeit, auch wenn die Vergeltung glaubhaft ist. -/
+example : (folgen { hinweisBeispiel with gruendeWahr := .nein } .rechtsgeschaeftlich .ja .nein).unwirksam = .nein ∧
+    (folgen hinweisBeispiel .rechtsgeschaeftlich .ja .ja).unwirksam = .nein := by decide
+
+/-- Zur Unwirksamkeit gibt es ein `ja` nur bei Schutzberechtigung und angenommener Vergeltung. -/
+theorem unwirksam_nur_bei_schutz (f : Hinweisfall) (m : Massnahme) (g a : Wertung) :
+    (folgen f m g a).unwirksam = .ja → schutzberechtigt f = .ja ∧ vergeltungAnnahme g a = .ja := by
+  unfold folgen
+  generalize schutzberechtigt f = s
+  generalize vergeltungAnnahme g a = v
+  cases m <;> cases s <;> cases v <;> simp [Wertung.und]
+
 /-- Ein Eingang am 1. Dezember 2026 hat den siebten Tag am 8. Dezember, einen Feiertag (Mariä Empfängnis). Das Ende rückt auf den
     9. Dezember: am 9. Dezember `ja`, am 10. Dezember `nein`. Ein Eingang am 30. November 2026 endet am 7. Dezember, einem Montag ohne
     Verschiebung: am 8. Dezember `nein`. -/
@@ -217,7 +368,9 @@ theorem internePflicht_grenzen :
 /-- Beispiele für die Strafe, die Bestätigungspflicht und die Vergeltung. -/
 example : verwaltungsstrafeHoechstbetrag false true = none := rfl
 example : verwaltungsstrafeHoechstbetrag true false = some 4000000 := rfl
-example : bestaetigungPflicht true false = false := rfl
+example : bestaetigungPflicht true true false = some false := rfl
+example : bestaetigungPflicht true false false = some true := rfl
+example : bestaetigungPflicht false false false = none := rfl
 example : vergeltungAnnahme .nein .ja = .nein := rfl
 example : vergeltungAnnahme .ja .nein = .ja := rfl
 example : vergeltungAnnahme .ja .offen = .offen := rfl
