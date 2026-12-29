@@ -63,7 +63,7 @@ Zitate:
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Art 83 Abs 2 B-VG (gesetzlicher Richter, Vorlagepflicht) und Art 144 B-VG (Beschwerde gegen Erkenntnisse der Verwaltungsgerichte: Zulässigkeit, Stattgabe, Ablehnung, Abtretung), § 82 VfGG nur zitiert, VfGH B2300/95, B711/94, E2917/2020 | `richter_gewahrt_iff`, `richter_mangel_schlaegt_offen`, `stattgegeben_iff`, `unzulaessig_schlaegt_offen`, `abs5_unzulaessig`, `abtretung_nie_bei_stattgabe`
+-- Modultabelle: Art 83 Abs 2 B-VG (gesetzlicher Richter, Vorlagepflicht) und Art 144 B-VG (Beschwerde gegen Erkenntnisse der Verwaltungsgerichte: Zulässigkeit, Stattgabe, Ablehnung, Abtretung), § 82 VfGG (Beschwerdefrist), VfGH B2300/95, B711/94, E2917/2020 | `richter_gewahrt_iff`, `richter_mangel_schlaegt_offen`, `stattgegeben_iff`, `unzulaessig_schlaegt_offen`, `abs5_unzulaessig`, `abtretung_nie_bei_stattgabe`
 
 namespace AustrianLawLean.BVG.Beschwerde
 
