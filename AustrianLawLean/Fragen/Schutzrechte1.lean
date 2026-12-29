@@ -21,17 +21,16 @@ open AustrianLawLean.Grundlagen (Datum)
 
 /-- **Frage:** Ich habe mein Muster am 15. März 2020 angemeldet. Kann ich die erste Erneuerungsgebühr noch am 20. März 2025 zahlen?
     **Antwort:** Ja. Für die Zahlung gilt als Ende der Schutzdauer der letzte Tag des Anmeldemonats, also der 31. März 2025 (§ 6
-    letzter Satz MusterSchG 1990). Ob ein Monatsende auf einen Samstag oder Feiertag rückt, sagt § 6 nicht; die Antwort gilt
-    ohne Verschiebung (`Fristfunktion.handlung .keine`). Am 1. April 2025 ist die Zahlung nach dem Wortlaut nicht rechtzeitig; ob eine
-    Nachfrist besteht, sagt § 6 nicht (nicht modelliert). -/
+    letzter Satz MusterSchG 1990). Ob das Monatsende auf einen Werktag rückt, sagt § 6 nicht; gerechnet ist ohne Verschiebung.
+    Für den 1. April 2025 ist die Antwort offen: eine Nachfrist steht nicht in § 6 und ist nicht gelesen. -/
 theorem frage_muster_monatsende :
     (erneuerung (.handlung .keine) argKalender ⟨2020, 3, 15⟩ 1).rechtzeitig ⟨2025, 3, 20⟩ = .ja ∧
-    (erneuerung (.handlung .keine) argKalender ⟨2020, 3, 15⟩ 1).rechtzeitig ⟨2025, 4, 1⟩ = .nein := by
+    (erneuerung (.handlung .keine) argKalender ⟨2020, 3, 15⟩ 1).rechtzeitig ⟨2025, 4, 1⟩ = .offen := by
   decide
 
 /-- **Frage:** Ich habe mein Muster am 29. Februar 2020 angemeldet. Gilt für die vierte Erneuerung dasselbe Monatsende?
-    **Antwort:** Ja, der Monat bleibt der Anmeldemonat. Weil 2040 ein Schaltjahr ist, endet die Zahlungsfrist für die vierte
-    Erneuerung am 29. Februar 2040; die erste endet am 28. Februar 2025 (Schaltjahr-Regel des Datums, § 6 letzter Satz). -/
+    **Antwort:** Ja, der Monat bleibt der Anmeldemonat. Weil 2040 ein Schaltjahr ist, ist das maßgebliche Ende für die vierte
+    Erneuerung der 29. Februar 2040; für die erste ist es der 28. Februar 2025 (Schaltjahr-Regel des Datums, § 6 letzter Satz). -/
 theorem frage_muster_schaltjahr :
     erneuerungsMonatsEnde ⟨2020, 2, 29⟩ 4 = ⟨2040, 2, 29⟩ ∧ erneuerungsMonatsEnde ⟨2020, 2, 29⟩ 1 = ⟨2025, 2, 28⟩ := by
   decide

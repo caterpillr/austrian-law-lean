@@ -22,7 +22,10 @@ Zitat:
   seine Benennung dem Monat entspricht, in den der Anmeldetag fällt.“
 
 Lesarten (nicht im Wortlaut entschieden):
-* **Nummer der Erneuerung.** Die Erneuerung Nr. `k` (1 bis 4) muss bis zum Ende der `k`-ten Fünfjahresperiode gezahlt sein,
+* **Zahlungszeitraum.** § 6 nennt nur das Ende, das für die Zahlung gilt, keinen frühesten Zahlungstag und keine Nachfrist;
+  eine Nachfrist kann in einem anderen Gesetz stehen (nicht gelesen). Das Modell sagt deshalb `ja` nur im letzten Jahr bis zu
+  diesem Ende (Vorsicht: das Jahr ist eine Annahme des Modells, keine Regel des § 6) und sonst `offen`, nie `nein`.
+* **Nummer der Erneuerung.** Für die Erneuerung Nr. `k` (1 bis 4) ist das maßgebliche Ende das der `k`-ten Fünfjahresperiode,
   also `5 · k` Jahre nach dem Anmeldetag. Zählt man den Anmeldetag mit, endet die Periode einen Tag früher; der Satz über den
   letzten Tag des Monats macht daraus für die Zahlung eine Monatsfrist, und darauf stützt sich das Modell.
 * **„viermal“ als Obergrenze.** Eine fünfte Erneuerung ist nach dem Wortlaut nicht möglich; die Gesamtlaufzeit von 25 Jahren
@@ -42,16 +45,15 @@ Rechtsprechung beantwortet.
 Stichtag ist der Anmeldetag. Für Anmeldungen ab dem 27. August 2003 gilt die Fassung `NOR40044449` (`fassungVon`); für frühere
 Anmeldungen gibt `erneuerung` `vorFassung`, nicht eine Frist (siehe Kopf zur Fassung von 1991). Das Datum 27. August 2003 steht im RIS-Kopf
 von § 6 (`NOR40044449`). Die Inkrafttretensbestimmung der Novelle BGBl. I Nr. 81/2003 ist § 46 MuSchG; dort wird § 6 genannt (‚§§ 5a, 6, die Überschrift des § 11 …‘),
-der Absatz ist nicht festgehalten. § 44c Abs 1 (`NOR40059618`) nennt § 6 nicht; ob die Verlängerungsregel für
+in Abs 6. Nach § 46 Abs 4 sind auf Muster, die vor dem 1. Jänner 1991 hinterlegt wurden, die alten Vorschriften weiter anzuwenden. § 44c Abs 1 (`NOR40059618`) nennt § 6 nicht; ob die Verlängerungsregel für
 ältere Muster anders zu lesen ist, bleibt offen.
 
 ## Befunde
 
-* Die Zahlungsfrist für die Erneuerung Nr. `k` liegt immer im Monat des Anmeldetags, `5 · k` Jahre später
-  (`erneuerungsMonatsEnde_monat`, bei gültigem Anmeldedatum).
-* Eine fünfte Erneuerung ist nie rechtzeitig (`fuenfte_nie_rechtzeitig`); die Gesamtlaufzeit nach der Rechnung der Verlängerungen ist 25 Jahre (`gesamtlaufzeit_hoechstens_25`).
-* Mit `Fristfunktion.handlung .keine` endet die Frist am rechnerischen Monatsende. Fällt es auf einen Samstag, rückt mit einer
-  Verschiebungsregel das Ende auf den nächsten Werktag (Beispiele am Ende des Moduls).
+* Das maßgebliche Ende für die Zahlung der Erneuerung Nr. `k` liegt im Monat des Anmeldetags (`erneuerungsMonatsEnde_monat`, bei
+  gültigem Anmeldedatum); nach der Rechnung des Moduls `5 · k` Jahre nach der Anmeldung.
+* Für Anmeldungen ab dem 27. August 2003 gibt es keine fünfte Erneuerung (`fuenfte_nie_rechtzeitig`).
+* Nach dem maßgeblichen Ende sagt das Modell `offen` (Nachfrist nicht gelesen).
 
 ## Nicht modelliert
 
@@ -60,9 +62,9 @@ der Absatz ist nicht festgehalten. § 44c Abs 1 (`NOR40059618`) nennt § 6 nicht
 * **Anmeldungen vor dem 27. August 2003:** nach der Fassung von 1991 (`NOR12035452`, zweimal verlängerbar, Schutz ab
   Veröffentlichung) ist nicht gerechnet; das Ergebnis ist `vorFassung` (offen).
 * **Nachfrist für die Zahlung und Wiedereinsetzung in den vorigen Stand:** § 6 sagt dazu nichts; das Verfahrensrecht ist nicht gelesen.
-  Ob nach dem Monatsende noch gezahlt werden kann, ist deshalb nicht entschieden; das Modell sagt nur, dass die Zahlung nach dem Ende nicht
-  rechtzeitig im Sinne des Wortlauts ist.
-* **§ 44d Abs 4 (alte Erneuerungsgebühr nach § 41 für Muster, deren Gebühr vor dem Inkrafttreten bezahlt wurde):** nicht gerechnet.
+  Ob nach dem maßgeblichen Ende noch gezahlt werden kann, ist deshalb nicht entschieden; das Modell sagt dort `offen`.
+* **§ 44d Abs 4 (Weitergeltung des alten § 41 für Muster, deren Schutzdauer vor dem Inkrafttreten der Novelle BGBl. I Nr. 149/2004
+  endet, und für später endende mit vorher gezahlter Gebühr):** nicht gerechnet.
 * **Verlängerung über die Verordnungsgebühr:** die Höhe der Gebühr steht nicht in § 6 und ist kein Teil dieses Moduls.
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -109,11 +111,14 @@ def erneuerung (f : Fristfunktion) (kal : Fristkalender) (anmeldung : Datum) (k 
     if erneuerungZulaessig k then .frist (erneuerungsfrist f kal anmeldung k) else .nichtZulaessig
   else .vorFassung
 
-/-- Rechtzeitig bezahlt am Tag `zahlung`? `nein` bei einer unzulässigen Erneuerung (§ 6: „viermal“), `offen` vor der Fassung
-    (nicht gerechnet). -/
+/-- Rechtzeitig bezahlt am Tag `zahlung`? `ja` im letzten Jahr bis zum maßgeblichen Ende; davor und danach `offen` (§ 6 nennt
+    weder einen frühesten Zahlungstag noch eine Nachfrist, siehe Kopf). `nein` bei einer unzulässigen Erneuerung (§ 6: „viermal“),
+    `offen` vor der Fassung (nicht gerechnet). -/
 def Erneuerung.rechtzeitig (e : Erneuerung) (zahlung : Datum) : Wertung :=
   match e with
-  | .frist ende => ende.rechtzeitig zahlung.toTag
+  | .frist ende =>
+    if (zahlung.plusJahre 1).toTag < ende.frueh then .offen
+    else if ende.rechtzeitig zahlung.toTag = .ja then .ja else .offen
   | .nichtZulaessig => .nein
   | .vorFassung => .offen
 
@@ -135,13 +140,13 @@ example : erneuerungsMonatsEnde ⟨2020, 2, 29⟩ 4 = ⟨2040, 2, 29⟩ := by de
 
 /-! ## Gesamtlaufzeit und fünfte Erneuerung -/
 
-/-- Rechnerische Gesamtlaufzeit: die Grenze „höchstens 25 Jahre“ (§ 6 Satz 3) ergibt sich aus `5 · (k + 1)` für die letzte zulässige Erneuerung `k ≤ 4`. -/
+/-- Ausgewiesen (reine Rechnung, kein Befund): die Grenze „höchstens 25 Jahre“ (§ 6 Satz 3) ergibt sich aus `5 · (k + 1)` für die letzte zulässige Erneuerung `k ≤ 4`. -/
 theorem gesamtlaufzeit_hoechstens_25 (k : Nat) (hk : erneuerungZulaessig k = true) : 5 * (k + 1) ≤ 25 := by
   unfold erneuerungZulaessig at hk
   simp only [Bool.and_eq_true, decide_eq_true_eq] at hk
   omega
 
-/-- Eine fünfte Erneuerung wird nie rechtzeitig bezahlt, auch nicht am letzten Tag der Frist: der Schutz läuft höchstens 25 Jahre. -/
+/-- Ab der Fassung 2003 gibt es keine fünfte Erneuerung: keine Zahlung ist dafür rechtzeitig. -/
 theorem fuenfte_nie_rechtzeitig (f : Fristfunktion) (kal : Fristkalender) (a z : Datum)
     (ha : fassungVon.le a = true) :
     (erneuerung f kal a 5).rechtzeitig z = .nein := by
@@ -154,9 +159,11 @@ example : erneuerung (.handlung .keine) argKalender ⟨2003, 8, 27⟩ 1 = .frist
 
 /-! ## Grenzfälle: Monatsende und Verschiebung -/
 
-/-- Am letzten Tag des Monats noch rechtzeitig, am ersten Tag danach nicht (ohne Verschiebung). -/
+/-- Am letzten Tag des Monats `ja`, am ersten Tag danach `offen`; mehr als ein Jahr davor ebenfalls `offen` (ohne Verschiebung). -/
 example : (erneuerung (.handlung .keine) argKalender ⟨2020, 3, 15⟩ 1).rechtzeitig ⟨2025, 3, 31⟩ = .ja := by decide
-example : (erneuerung (.handlung .keine) argKalender ⟨2020, 3, 15⟩ 1).rechtzeitig ⟨2025, 4, 1⟩ = .nein := by decide
+example : (erneuerung (.handlung .keine) argKalender ⟨2020, 3, 15⟩ 1).rechtzeitig ⟨2025, 4, 1⟩ = .offen := by decide
+example : (erneuerung (.handlung .keine) argKalender ⟨2020, 3, 15⟩ 1).rechtzeitig ⟨2024, 3, 31⟩ = .ja := by decide
+example : (erneuerung (.handlung .keine) argKalender ⟨2020, 3, 15⟩ 1).rechtzeitig ⟨2024, 3, 30⟩ = .offen := by decide
 
 /-- Die Verschiebung ist ein Parameter: 31. Mai 2025 ist ein Samstag. Ohne Verschiebung endet die Frist am 31. Mai, nach § 33 Abs 2 AVG am
     Montag, dem 2. Juni 2025. Beide Regeln sind Lesarten (siehe Kopf). -/

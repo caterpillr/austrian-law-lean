@@ -18,6 +18,10 @@ dem New Yorker Unterhaltsübereinkommen oder dem Haager Unterhaltsübereinkommen
 
 § 8 Abs 1: „Lässt er diese Frist ungenützt verstreichen, so ist der Antrag von Amts wegen als zurückgenommen zu erklären.“
 
+§ 8 Abs 1 Satz 3 erklärt § 17 Sätze 3 und 4 AußStrG für sinngemäß anwendbar. Satz 3 verlangt, dass die Aufforderung auf die
+Rechtsfolge hinweist und wie eine Klage zugestellt wird (Wortlaut im Modul `AussStrG.Verfahrensfuehrung`). Satz 4
+(Rechtsmittel) ist nicht modelliert.
+
 § 9 Abs 2 Satz 6: „Gehen Zahlungen des Schuldners ein, so dürfen höchstens 25 v. H. dieser Beträge zur Abdeckung der
 Kosten des Vertreters einbehalten werden.“
 
@@ -38,17 +42,19 @@ nichts: `verfahrensweg` gibt dann `none`, die übrigen Funktionen sind nur für 
 
 Keine. Die RIS-Abfragen bei Justiz (Gesetzestitel „Auslandsunterhaltsgesetz“, Stichworte „Auslandsunterhalt“ und
 ‚Unterhaltsgesetz Verfahrenshilfe Gegenseitigkeit‘, je mit Entscheidungstexten) ergaben keine Treffer. Vwgh, Vfgh und Lvwg
-sind für dieses Gesetz nicht abgefragt; die Abfragen zu den einzelnen Bestimmungen stehen im Prüfblatt.
+sind für dieses Gesetz nicht abgefragt.
 
 ## Befunde
 
 * Der Verfahrensweg nach § 4 Abs 1 hängt an einer Tatsache, die das Gesetz nicht selbst feststellt: ob der Staat des
   Antragsgegners nach der Verordnung nach Abs 3 als Gegenseitigkeitsstaat gilt. Das Modell verlangt diese Einordnung als
   Eingabe. ‚Kein Weg nach diesem Gesetz‘ heißt nicht ‚unzulässig‘: § 1 Abs 2 lässt unmittelbare Anträge unberührt.
-* § 8 Abs 1 macht aus einer fehlenden Angabe nach fruchtlosem Fristablauf eine Zurücknahme von Amts wegen. Solange die
-  Frist läuft, ist das Ergebnis offen, und die Angemessenheit der Frist ist eine Wertung, die nicht im Modell steht.
+* § 8 Abs 1 macht aus einer fehlenden Angabe nach fruchtlosem Fristablauf eine Zurücknahme von Amts wegen. Das Modell sagt
+  `zurueckgenommen` nur, wenn die Frist angemessen war und die Aufforderung den Hinweis enthielt und wie eine Klage
+  zugestellt wurde (§ 17 Satz 3 AußStrG); sonst `offen`.
 * Der Einbehalt nach § 9 Abs 2 Satz 6 ist eine Obergrenze, kein fester Betrag. Das Modell rechnet in Cent ohne Rundung:
-  bei 10,01 Euro Zahlungseingang sind 250 Cent zulässig, 251 Cent nicht.
+  bei 10,01 Euro Zahlungseingang sind 250 Cent innerhalb der Grenze, 251 Cent nicht. Innerhalb der Grenze heißt nicht, dass
+  der Einbehalt auch sonst berechtigt ist (§ 9 Abs 2 Satz 5: bewilligte Verfahrenshilfe).
 
 ## Nicht modelliert
 
@@ -68,7 +74,9 @@ sind für dieses Gesetz nicht abgefragt; die Abfragen zu den einzelnen Bestimmun
 * § 19 Abs 2 bis 6 (Übergang vom Auslandsunterhaltsgesetz 1990, Gegenseitigkeitsverordnungen), § 20 bis § 22 (Verweisungen,
   Vollziehung, Sprache).
 * § 15 Abs 2: die Gefahr für die Durchsetzung ist eine Wertung; das Modell führt sie als Eingabe, nicht als Ergebnis.
-* Angemessenheit der Verbesserungsfrist (§ 8 Abs 1) und Wertung „offenbar mutwillig oder aussichtslos“ (§ 10 Abs 2): Eingaben.
+* Angemessenheit der Verbesserungsfrist (§ 8 Abs 1) und Wertung ‚offenbar mutwillig oder aussichtslos‘ (§ 10 Abs 2): Eingaben.
+* Frühjahr 2020: eine Unterbrechung der Verbesserungsfrist wird nicht gerechnet; ‚ungenützt verstrichen‘ ist die Eingabe samt ihr.
+* § 17 Z 2 und die Viermonatsfrist der Rechtshilfe: berechenbar, in diesem Beitrag bewusst nicht modelliert.
 
 ## Stand der Suche
 
@@ -77,7 +85,7 @@ abgefragt; sie sind keine Rechtsprechung, sondern Verordnungsrecht und stehen im
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: §§ 4, 8, 9, 10, 15 AUG | `uebereinkommen_immer_weg`, `grenze_10_01_euro`, `grenze_21_jahre`, `aufschub_91_nein`
+-- Modultabelle: §§ 4, 8, 9, 10, 15 AUG | `uebereinkommen_immer_weg`, `grenze_10_01_euro`, `grenze_21_jahre`, `aufschub_91_offen`
 
 namespace AustrianLawLean.AUG.Verfahren
 
@@ -161,7 +169,7 @@ theorem uebereinkommen_immer_weg (a g : Ort) :
 example : verfahrensweg true { antragsteller := .inland, antragsgegner := .gegenseitigkeitsstaat, uebereinkommen := true }
     = some .beide := by decide
 
-/-- Gegenseitigkeitsweg nur mit einer Partei im Inland (Ausschluss zweier Ausländer ohne Übereinkommen). -/
+/-- Gegenseitigkeitsweg nur mit einer Partei im Inland (ohne Übereinkommen kein Weg für zwei Parteien im Ausland). -/
 theorem gegenseitigkeit_braucht_inland (a g : Ort)
     (h : verfahrensweg true { antragsteller := a, antragsgegner := g, uebereinkommen := false } = some .gegenseitigkeit) :
     a = .inland ∨ g = .inland := by
@@ -176,43 +184,47 @@ inductive Verbesserung where
   | offen
   deriving DecidableEq, Repr
 
-/-- § 8 Abs 1: Fehlt eine notwendige Angabe, Erklärung oder Beilage, ist der Antrag zurückgenommen, wenn die gesetzte
-Frist ungenützt verstrichen ist. `fehlt` und `fristVerstrichenUngenuetzt` sind Tatsachen. Solange die Frist läuft oder
-der Antrag noch nicht nachgebessert ist, ist das Ergebnis offen; die Angemessenheit der Frist ist nicht modelliert. -/
-def verbesserung (fehlt fristVerstrichenUngenuetzt : Bool) : Verbesserung :=
+/-- § 8 Abs 1 mit § 17 Satz 3 AußStrG: Fehlt eine notwendige Angabe, Erklärung oder Beilage und ist die Frist ungenützt
+verstrichen, ist der Antrag zurückgenommen, wenn die Frist angemessen war, die Aufforderung den Hinweis auf die Rechtsfolge
+enthielt und wie eine Klage zugestellt wurde. Fehlt eines davon oder läuft die Frist noch, ist das Ergebnis offen. -/
+def verbesserung (fehlt fristVerstrichenUngenuetzt hinweisErteilt wieKlageZugestellt : Bool) (angemesseneFrist : Wertung) :
+    Verbesserung :=
   if !fehlt then .vollstaendig
-  else if fristVerstrichenUngenuetzt then .zurueckgenommen
+  else if fristVerstrichenUngenuetzt && hinweisErteilt && wieKlageZugestellt && decide (angemesseneFrist = .ja) then .zurueckgenommen
   else .offen
 
-/-- Nur ein fehlender Teil und eine ungenützte, verstrichene Frist führen zur Zurücknahme. -/
-theorem zurueckgenommen_nur_bei_fehlen_und_verstrichener_frist (f v : Bool)
-    (h : verbesserung f v = .zurueckgenommen) : f = true ∧ v = true := by
-  revert h
-  cases f <;> cases v <;> decide
+/-- Eine Zurücknahme setzt alle fünf Voraussetzungen voraus. -/
+theorem zurueckgenommen_nur_bei_fehlen_und_verstrichener_frist (f v h z : Bool) (w : Wertung)
+    (heq : verbesserung f v h z w = .zurueckgenommen) : f = true ∧ v = true ∧ h = true ∧ z = true ∧ w = .ja := by
+  revert heq
+  cases f <;> cases v <;> cases h <;> cases z <;> cases w <;> decide
 
-example : verbesserung false false = .vollstaendig := by decide
-example : verbesserung true false = .offen := by decide
-example : verbesserung true true = .zurueckgenommen := by decide
+example : verbesserung false false false false .offen = .vollstaendig := by decide
+example : verbesserung true false true true .ja = .offen := by decide
+example : verbesserung true true true true .ja = .zurueckgenommen := by decide
+example : verbesserung true true false true .ja = .offen := by decide
+example : verbesserung true true true false .ja = .offen := by decide
+example : verbesserung true true true true .offen = .offen := by decide
 
 /-! ## Einbehalt der Vertreterkosten aus Zahlungseingängen (§ 9 Abs 2 Satz 6) -/
 
-/-- § 9 Abs 2 Satz 6: „höchstens 25 v. H. dieser Beträge“. Gilt für den nach § 9 Abs 2 beigegebenen Rechtsanwalt im Verfahren über einen Antrag aus dem Ausland (§ 9 steht unter „Behandlung von Anträgen aus dem Ausland“). Beträge in Cent. Die Grenze ist eine Obergrenze: die Zahl
-`einbehalt` ist zulässig, wenn 100 · einbehalt ≤ 25 · eingang gilt (Kreuzmultiplikation, ohne Rundung). -/
-def einbehaltZulaessig (eingang einbehalt : Nat) : Bool :=
+/-- § 9 Abs 2 Satz 6: „höchstens 25 v. H. dieser Beträge“. Gilt für den nach § 9 Abs 2 beigegebenen Rechtsanwalt im Verfahren über einen Antrag aus dem Ausland (§ 9 steht unter „Behandlung von Anträgen aus dem Ausland“). Beträge in Cent. Die Grenze ist eine Obergrenze: `true` heißt nur,
+dass sie nicht überschritten ist (ob sonst zum Einbehalt berechtigt wird, ist nicht geprüft). Die Zahl `einbehalt` liegt innerhalb, wenn 100 · einbehalt ≤ 25 · eingang gilt (Kreuzmultiplikation, ohne Rundung). -/
+def einbehaltInnerhalbGrenze (eingang einbehalt : Nat) : Bool :=
   decide (100 * einbehalt ≤ 25 * eingang)
 
-/-- 100 Euro Zahlungseingang: 25 Euro dürfen einbehalten werden, 25,01 Euro nicht. -/
+/-- Ausgewiesen: 100 Euro Zahlungseingang, 25 Euro liegen innerhalb der Grenze, 25,01 Euro nicht. -/
 theorem grenze_100_euro :
-    einbehaltZulaessig 10000 2500 = true ∧ einbehaltZulaessig 10000 2501 = false := by decide
+    einbehaltInnerhalbGrenze 10000 2500 = true ∧ einbehaltInnerhalbGrenze 10000 2501 = false := by decide
 
-/-- 10,01 Euro Zahlungseingang: 250 Cent sind zulässig (25 % davon sind 250,25 Cent), 251 Cent nicht. -/
+/-- Ausgewiesen: 10,01 Euro Zahlungseingang, 250 Cent liegen innerhalb (25 % davon sind 250,25 Cent), 251 Cent nicht. -/
 theorem grenze_10_01_euro :
-    einbehaltZulaessig 1001 250 = true ∧ einbehaltZulaessig 1001 251 = false := by decide
+    einbehaltInnerhalbGrenze 1001 250 = true ∧ einbehaltInnerhalbGrenze 1001 251 = false := by decide
 
 /-- Der Einbehalt ist höchstens ein Viertel des Eingangs, für jeden Betrag. -/
-theorem einbehalt_hoechstens_viertel (eingang e : Nat) (h : einbehaltZulaessig eingang e = true) :
+theorem einbehalt_hoechstens_viertel (eingang e : Nat) (h : einbehaltInnerhalbGrenze eingang e = true) :
     4 * e ≤ eingang := by
-  unfold einbehaltZulaessig at h
+  unfold einbehaltInnerhalbGrenze at h
   simp at h
   omega
 
@@ -234,63 +246,76 @@ structure Verfahrenshilfe where
   /-- Anerkennungs-, Vollstreckbarerklärungs- oder Vollstreckungsverfahren (§ 6 Abs 1 Z 1 und 2). -/
   anerkennungOderVollstreckung : Bool
   /-- Der Antrag ist offenbar mutwillig oder aussichtslos. -/
-  offenbarMutwilligOderAussichtslos : Bool
+  offenbarMutwilligOderAussichtslos : Wertung
 
-/-- § 10 Abs 2 allein. Die Verfahrenshilfe ohne Rücksicht auf Einkommen und Vermögen ist zu gewähren, wenn alle genannten
-Voraussetzungen vorliegen (hinreichende Bedingung nach dem „sofern“ des Textes). Nicht modelliert: die Gegenseitigkeitsverfahren
-nach Abs 1 (ohne Altersgrenze), die übrigen Voraussetzungen der §§ 63 ff ZPO. Die Ausnahme für Anerkennung und Vollstreckung
-nimmt die Prüfung der Aussichten aus. -/
-def ohneEinkommenspruefungNachAbs2 (f : Verfahrenshilfe) : Bool :=
-  f.elternKind && f.antragstellerNach6Abs1 && decide (f.vollendeteJahre < 21) && f.ueberZentraleBehoerde
-    && f.imAuslandAufhaltig && (f.anerkennungOderVollstreckung || !f.offenbarMutwilligOderAussichtslos)
+/-- § 10 Abs 2 allein. Die Verfahrenshilfe ohne Rücksicht auf Einkommen und Vermögen ist zu gewähren (`ja`), wenn alle genannten
+Voraussetzungen vorliegen (hinreichende Bedingung nach dem „sofern“ des Textes). `nein` heißt nur: nicht nach Abs 2. Nicht
+modelliert: die Gegenseitigkeitsverfahren nach Abs 1 (ohne Altersgrenze), Abs 4, die übrigen Voraussetzungen der §§ 63 ff ZPO.
+Bei Anerkennung und Vollstreckung werden die Aussichten nicht geprüft; sonst ist „offenbar mutwillig oder aussichtslos“ eine
+Wertung. -/
+def ohneEinkommenspruefungNachAbs2 (f : Verfahrenshilfe) : Wertung :=
+  if f.elternKind && f.antragstellerNach6Abs1 && decide (f.vollendeteJahre < 21) && f.ueberZentraleBehoerde
+      && f.imAuslandAufhaltig then
+    if f.anerkennungOderVollstreckung then .ja else
+    match f.offenbarMutwilligOderAussichtslos with
+    | .ja => .nein
+    | .nein => .ja
+    | .offen => .offen
+  else .nein
 
 /-- Beispiel: Kind im Ausland, Antrag über eine Zentrale Behörde, keine Aussichtslosigkeit. Das Alter ist der Parameter. -/
 def beispielKind (jahre : Nat) : Verfahrenshilfe :=
   { elternKind := true, antragstellerNach6Abs1 := true, vollendeteJahre := jahre, ueberZentraleBehoerde := true,
-    imAuslandAufhaltig := true, anerkennungOderVollstreckung := false, offenbarMutwilligOderAussichtslos := false }
+    imAuslandAufhaltig := true, anerkennungOderVollstreckung := false, offenbarMutwilligOderAussichtslos := .nein }
 
 /-- Beispiel: Anerkennungsverfahren mit offenbar aussichtslosem Antrag. -/
 def beispielKindAnerkennung : Verfahrenshilfe :=
-  { beispielKind 20 with anerkennungOderVollstreckung := true, offenbarMutwilligOderAussichtslos := true }
+  { beispielKind 20 with anerkennungOderVollstreckung := true, offenbarMutwilligOderAussichtslos := .ja }
 
 /-- Beispiel: Antrag im Erkenntnisverfahren, offenbar aussichtslos. -/
 def beispielKindAussichtslos : Verfahrenshilfe :=
-  { beispielKind 20 with offenbarMutwilligOderAussichtslos := true }
+  { beispielKind 20 with offenbarMutwilligOderAussichtslos := .ja }
 
-/-- „das 21. Lebensjahr noch nicht vollendet hat“: 20 vollendete Jahre gehen, 21 nicht. -/
+/-- Ausgewiesen: „das 21. Lebensjahr noch nicht vollendet hat“: 20 vollendete Jahre gehen, 21 nicht. -/
 theorem grenze_21_jahre :
-    ohneEinkommenspruefungNachAbs2 (beispielKind 20) = true ∧ ohneEinkommenspruefungNachAbs2 (beispielKind 21) = false := by
+    ohneEinkommenspruefungNachAbs2 (beispielKind 20) = .ja ∧ ohneEinkommenspruefungNachAbs2 (beispielKind 21) = .nein := by
   decide
 
 /-- Im Anerkennungs- und Vollstreckungsverfahren wird die Aussichtslosigkeit nicht geprüft. -/
-theorem anerkennung_ohne_aussichtspruefung : ohneEinkommenspruefungNachAbs2 beispielKindAnerkennung = true := by
+theorem anerkennung_ohne_aussichtspruefung : ohneEinkommenspruefungNachAbs2 beispielKindAnerkennung = .ja := by
   decide
 
 /-- Sonst schließt ein offenbar aussichtsloser Antrag die Einkommensfreiheit aus. -/
-theorem aussichtslos_schliesst_aus : ohneEinkommenspruefungNachAbs2 beispielKindAussichtslos = false := by
+theorem aussichtslos_schliesst_aus : ohneEinkommenspruefungNachAbs2 beispielKindAussichtslos = .nein := by
   decide
+
+example : ohneEinkommenspruefungNachAbs2 { beispielKind 20 with offenbarMutwilligOderAussichtslos := .offen } = .offen := by decide
 
 /-! ## Aufschub der Benachrichtigung (§ 15 Abs 2) -/
 
 /-- § 15 Abs 2: Die Benachrichtigung kann „um höchstens 90 Tage“ aufgeschoben werden, wenn die Gefahr für die
-Geltendmachung besteht. `gefahr` ist eine Wertung (Prognose), die das Modell nicht selbst entscheidet. `tage` zählt ganze
-Tage ab der Übermittlung an die ersuchte Zentrale Behörde (Annahme: Kalendertage). Ist der Aufschub länger als 90 Tage,
-ist das `nein`, sonst die Wertung der Gefahr. -/
+Geltendmachung besteht. `gefahr` ist eine Wertung (Prognose). `tage` zählt Kalendertage ab der Übermittlung (Annahme). Ob sich
+die Höchstfrist verschiebt, wenn der 90. Tag auf ein Wochenende oder einen Feiertag fällt, sagt der Text nicht; weil die
+Funktion kein Datum kennt, sind die Tage 91 bis 94 (längste Folge freier Tage) `offen`, außer die Gefahr fehlt. -/
 def aufschubErgebnis (gefahr : Wertung) (tage : Nat) : Wertung :=
-  if tage ≤ 90 then gefahr else .nein
+  if tage ≤ 90 then gefahr
+  else if tage ≤ 94 then (if gefahr = .nein then .nein else .offen)
+  else .nein
 
-/-- Der letzte zulässige Tag: 90 Tage tragen die Wertung `ja`. -/
+/-- Ausgewiesen: am 90. Tag gilt die Wertung der Gefahr. -/
 theorem aufschub_90_ja : aufschubErgebnis .ja 90 = .ja := by decide
 
-/-- Der erste unzulässige Tag: 91 Tage ergeben `nein`, auch bei der Gefahr `ja`. -/
-theorem aufschub_91_nein : aufschubErgebnis .ja 91 = .nein := by decide
+/-- Ausgewiesen: am 91. Tag ist wegen der möglichen Verschiebung offen, am 95. Tag `nein`. -/
+theorem aufschub_91_offen : aufschubErgebnis .ja 91 = .offen ∧ aufschubErgebnis .ja 95 = .nein := by decide
 
-/-- Ohne Gefahr bleibt es bei `nein`, und die Wertung `offen` bleibt `offen`. -/
 example : aufschubErgebnis .offen 30 = .offen := by decide
 example : aufschubErgebnis .nein 30 = .nein := by decide
 
-/-- Über 90 Tage ist jeder Ausgang der Gefahr `nein`. -/
-theorem ueber_90_immer_nein (g : Wertung) : aufschubErgebnis g 91 = .nein := by
-  cases g <;> rfl
+/-- Ab dem 95. Tag ist jeder Ausgang der Gefahr `nein`. -/
+theorem ueber_94_immer_nein (g : Wertung) (t : Nat) (h : 95 ≤ t) : aufschubErgebnis g t = .nein := by
+  unfold aufschubErgebnis
+  have h1 : ¬ t ≤ 90 := by omega
+  have h2 : ¬ t ≤ 94 := by omega
+  simp [h1, h2]
 
 end AustrianLawLean.AUG.Verfahren
