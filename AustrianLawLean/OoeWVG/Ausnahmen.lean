@@ -55,8 +55,8 @@ Zu § 7 (Erlöschen) und zur Antragsfrist ist unter den gelesenen Rechtssätzen 
 
 ## Befunde
 
-* `antragsfrist_grenze_ooeAusnahme`: Der 28. Tag nach Zustellung ist rechtzeitig, der 29. bis 33. Tag sind ungeklärt, ab dem 34. Tag ist
-  der Antrag verspätet.
+* `antragsfrist_grenze_ooeAusnahme`: Zustellung am 1. Juni 2027: am 29. Juni ist der Antrag rechtzeitig, am 30. Juni verspätet; zählt
+  nur die Postaufgabe als rechtzeitig, ist es ungeklärt.
 * `ohne_hinweis_keine_frist`: Ohne den Hinweis aus § 5 Abs 5 läuft die Antragsfrist nicht, auch nach mehr als vier Wochen.
 * `kosten_zu_niedrig_scheitert`: Unter dem Doppelten der durchschnittlichen Anschlusskosten scheitert die Ausnahme, auch
   wenn die übrigen Voraussetzungen erfüllt sind.
