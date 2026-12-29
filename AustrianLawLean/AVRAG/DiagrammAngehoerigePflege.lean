@@ -103,7 +103,7 @@ inductive BlattA where
   deriving DecidableEq, Repr
 
 def artBaum : Baum LageA BlattA :=
-  sicherJa "dienst" "Privater Arbeitsvertrag?\nNicht frei, nicht\narbeitslos, nicht bei\nBund, Land oder\nGemeinde." LageA.dienst norKarenz linkVereinbarung
+  sicherJa "dienst" "Privater Arbeitsvertrag?\nNicht frei, nicht arbeitslos,\nnicht bei Bund, Land oder\nGemeinde, nicht in Land- und\nForstarbeit oder Haushalt." LageA.dienst norKarenz linkVereinbarung
     (sicherJa "kind" "Ist Ihr Kind, auch\nStief- oder Pflegekind,\nschwerst krank?" LageA.kind norKind linkHospiz (.blatt .hospizKind)
       (sicherJa "sterbe" "Wollen Sie einen\nsterbenden Menschen\nbegleiten?" LageA.sterbe norHospiz linkHospiz (.blatt .hospiz)
         (sicherJa "reha" "Ihr Kind unter 14 mit\nbewilligter Reha mit\nAufenthalt?" LageA.reha norReha linkReha (.blatt .reha)

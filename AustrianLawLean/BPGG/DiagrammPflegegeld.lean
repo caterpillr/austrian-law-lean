@@ -310,7 +310,7 @@ def BlattA.kasten : BlattA → Kasten
   | .sperre => { id := "a-sperr", text := "Offen: Im ersten Jahr\nwird ohne wesentliche\nÄnderung zurückgewiesen.\nMit Arztbericht\nsofort beantragen.", nor := nor25, url := linkJahr }
   | .klage => { id := "a-klage", text := "Klage beim Arbeits- und\nSozialgericht, binnen drei\nMonaten ab Zustellung.\nPost am letzten Tag\ngenügt. Sofort bei AK\noder Verband fragen;\ndie Frist läuft weiter.\nZuerkanntes wird\nweitergezahlt.", nor := nor67, url := linkKlage }
   | .klageSpaet => { id := "a-spaet", text := "Offen: Für die Klage\nmeist zu spät. Belehrung\nfalsch? Sofort bei AK\noder Verband fragen.\nBei mehr Bedarf:\nErhöhung mit Befund.", nor := nor67, url := linkKlage }
-  | .befristet => { id := "a-bef", text := "Befristet: Vor Ablauf,\nspätestens binnen drei\nMonaten danach neu\nbeantragen. Braucht sie\nschon mehr Hilfe:\nErhöhung beantragen.", nor := nor9, url := linkBeginn }
+  | .befristet => { id := "a-bef", text := "Befristet: Vor Ablauf,\nspätestens binnen drei\nMonaten danach neu\nbeantragen. Später geht\nauch, kostet aber Monate.\nBraucht sie schon mehr\nHilfe: Erhöhung beantragen.", nor := nor9, url := linkBeginn }
 
 def stufeDiagramm : Diagramm := zeichnen "Pflegegeld: Welche Stufe nach den Stunden?\nNicht sicher? Antrag stellen." BlattS.kasten stufeBaum
 def zuschlagDiagramm : Diagramm := zeichnen "Pflegegeld: Kommt ein Zuschlag dazu?" BlattZ.kasten zuschlagBaum

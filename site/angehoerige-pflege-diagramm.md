@@ -70,7 +70,7 @@ Je Pflegefall kann ihn nur eine Person bekommen. Einzelheiten im [Modell zum Ang
 
 ## Nicht im Baum
 
-Das Gesetz, auf dem die Bilder 1 bis 3 beruhen (AVRAG), gilt nicht für Beschäftigte bei Ländern und Gemeinden, für Land- und Forstarbeiter und für Bundesbedienstete, deren Dienstrecht das Arbeitsverhältnis zwingend regelt. Für Hausgehilfinnen und Hausangestellte gelten seine §§ 12 bis 14b nicht, also auch nicht die Familienhospizkarenz. Für viele dieser Gruppen gibt es eigene, oft ähnliche Regeln. Pflegekarenzgeld gibt es auch dort, ebenso für Arbeitslose, die sich dafür beim AMS abmelden (§ 21c BPGG). Ebenfalls nicht im Baum: freie Dienstverträge, Kollektivverträge, die genaue Höhe des Geldes.
+Das Gesetz, auf dem die Bilder 1 bis 3 beruhen (AVRAG), gilt nicht für Beschäftigte bei Ländern und Gemeinden, für Land- und Forstarbeiter, für Heimarbeit, für Bundesbedienstete, deren Dienstrecht das Arbeitsverhältnis zwingend regelt, und für Stiftungen, Anstalten oder Fonds, für die das Vertragsbedienstetengesetz sinngemäß gilt. Für Hausgehilfinnen und Hausangestellte gelten seine §§ 12 bis 14b nicht, also auch nicht die Familienhospizkarenz. Für viele dieser Gruppen gibt es eigene, oft ähnliche Regeln. Pflegekarenzgeld gibt es auch dort, ebenso für Arbeitslose, die sich dafür beim AMS abmelden (§ 21c BPGG). Ebenfalls nicht im Baum: freie Dienstverträge, Kollektivverträge, die genaue Höhe des Geldes.
 
 ## Was bewiesen ist
 

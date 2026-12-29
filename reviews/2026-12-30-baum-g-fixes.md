@@ -76,3 +76,11 @@ Gate, Vollbau, npm-Bau, `check_snapshots.sh` (keine `Pruefungen`-Module geänder
 ## Bildbreiten
 
 Über 800 pt: `freiheit-psychiatrie` (960), `freiheit-heim` (909), `vertretung-behandlung` (839). Grund sind die neuen Stufen und Kästen; schmaler ginge nur mit stärker gekürzten Texten. Alle anderen geänderten Bilder liegen unter 800 pt.
+
+## Kontrolle danach (Koordinator)
+
+* **Bild 1, Angehörige:** Die Eingangsfrage nimmt jetzt auch Land- und Forstarbeit und Beschäftigung im Haushalt aus (§ 1 Abs 2 Z 2 und Abs 4 AVRAG). Vorher stand das nur auf der Seite, und Hausangestellte lasen von einem Anspruch auf Familienhospizkarenz, den es für sie nach diesem Gesetz nicht gibt. Die Seite nennt zusätzlich Heimarbeit und die Stiftungen, Anstalten und Fonds nach § 1 Abs 2 Z 4.
+* **Bild 6, Pflegegeld:** Der Kasten zum befristeten Pflegegeld sagt jetzt, dass ein Antrag nach den drei Monaten noch geht, aber Monate kostet (§ 9 Abs 1 und 2 BPGG).
+* **Seite Vertretung:** Der Satz zu Besuchen und Post nennt die Bedingung wieder selbst (§ 250 Abs 4 ABGB); durch den eingeschobenen Satz zum Umzug bezog sich „nur dann“ auf etwas anderes.
+* **Rote Prüfungen geklärt:** `zitate`, `stellen` und `quellen` waren rot, weil im örtlichen Zwischenspeicher die Texte von ZPO, JN und EO nach der Anti-SLAPP-Novelle fehlten oder veraltet waren. Nach dem Holen der 15 Dokumente und der ZPO-Gesamtfassung vom 29. Dezember 2026 laufen alle 69 Prüfungen ohne Fehler. Am Repo war dafür nichts zu ändern.
+* Danach alle Bild-Module gebaut, Bilder neu erzeugt, `dot_export.sh --pruefen` OK.
