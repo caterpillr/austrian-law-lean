@@ -2394,6 +2394,7 @@ import AustrianLawLean.Fragen.FischereiVertiefung
 import AustrianLawLean.Fragen.FischereiVorarlberg
 import AustrianLawLean.Fragen.Flugabgabe
 import AustrianLawLean.Fragen.FlurbereinigungPlan
+import AustrianLawLean.Fragen.FlurFristenKtn
 import AustrianLawLean.Fragen.FlurTeilungKtn
 import AustrianLawLean.Fragen.Flurverfassung
 import AustrianLawLean.Fragen.FlurverfassungAbfindung
@@ -4218,6 +4219,7 @@ import AustrianLawLean.KtnFischG.Reviere
 import AustrianLawLean.KtnFLG.Abfindung
 import AustrianLawLean.KtnFLG.Agrargemeinschaft
 import AustrianLawLean.KtnFLG.Flurbereinigung
+import AustrianLawLean.KtnFLG.Fristen
 import AustrianLawLean.KtnFLG.Plan
 import AustrianLawLean.KtnFLG.Regelung
 import AustrianLawLean.KtnFLG.Teilung

@@ -2302,6 +2302,7 @@ FRAGEN_GRUPPE = {
     "CampingplatzBetrieb": 3,  # AustrianLawLean/Fragen/CampingplatzBetrieb.lean (wie die übrigen Campingplatzgesetze)
     "FlurbereinigungPlan": 2,  # AustrianLawLean/Fragen/FlurbereinigungPlan.lean (Landesrecht: Nachbewertung, Ausgleich, Flurbereinigung)
     "FlurTeilungKtn": 2,  # AustrianLawLean/Fragen/FlurTeilungKtn.lean (Landesrecht: Agrargemeinschaften in Kärnten)
+    "FlurFristenKtn": 2,  # AustrianLawLean/Fragen/FlurFristenKtn.lean (Landesrecht: Zusammenlegung in Kärnten)
     "Schuelervertretung": 2,  # AustrianLawLean/Fragen/Schuelervertretung.lean (wie Schulrecht)
     "SchulNebengesetze": 2,  # AustrianLawLean/Fragen/SchulNebengesetze.lean (Schülervertretung, Schulen für Berufstätige; wie Kindergarten)
     "SchuleFuerBerufstaetige": 2,  # AustrianLawLean/Fragen/SchuleFuerBerufstaetige.lean (wie Schulrecht)
