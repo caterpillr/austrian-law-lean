@@ -1,0 +1,3 @@
+## Gericht
+| Gebühr als Sachverständige oder Sachverständiger geltend machen (auch Dolmetscherinnen und Dolmetscher) | 4 Wochen | Abschluss der Tätigkeit | nicht sicher, früher handeln | Der Anspruch geht verloren | [§ 38 GebAG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40238968/NOR40238968.html) · [Modell](AustrianLawLean/GebAG/SachverstaendigeAntrag.lean) |
+| Beschluss über die Gebühr eines Sachverständigen anfechten | 14 Tage | Zustellung | nächster Werktag; Pause im Sommer und zu Weihnachten nur in manchen Verfahren | Der Beschluss wird rechtskräftig | [§ 41 GebAG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40106047/NOR40106047.html) · [Modell](AustrianLawLean/GebAG/SachverstaendigeAntrag.lean) |
