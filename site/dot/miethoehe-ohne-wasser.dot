@@ -1,0 +1,17 @@
+digraph "Ohne Wasser oder WC in der Wohnung" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Ohne Wasser oder WC in der Wohnung"; labelloc=t; fontname="Helvetica";
+  "kd-neu" [label="Seit April 2026 vereinbart?", URL="docs/AustrianLawLean/MRG/Mietzins.html#AustrianLawLean.MRG.Mietzins.kategorieDJeQm", tooltip="Seit April 2026 vereinbart?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273694/NOR40273694.html", fillcolor="#dbe9f7"];
+  "kd-br" [label="War die Wohnung bei\nVertragsabschluss brauchbar?\n(Ein Mangel zählt nur, wenn\nSie ihn gemeldet haben und er\nnicht in drei Monaten behoben\nwurde.)", URL="docs/AustrianLawLean/MRG/Mietzins.html#AustrianLawLean.MRG.Mietzins.kategorieDJeQm", tooltip="War die Wohnung bei Vertragsabschluss brauchbar? (Ein Mangel zählt nur, wenn Sie ihn gemeldet haben und er nicht in drei Monaten behoben wurde.)", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40268862/NOR40268862.html", fillcolor="#f2f2f2"];
+  "h-kd-br" [label="Ohne Wasser oder WC,\nbrauchbar: höchstens 2,25 Euro\nje m² und Monat (befristet 25\n% weniger). Mehr können Sie\nzurückverlangen (Bild 3).", URL="docs/AustrianLawLean/MRG/Mietzins.html#AustrianLawLean.MRG.Mietzins.kategorieDJeQm", tooltip="Ohne Wasser oder WC, brauchbar: höchstens 2,25 Euro je m² und Monat (befristet 25 % weniger). Mehr können Sie zurückverlangen (Bild 3).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273694/NOR40273694.html", fillcolor="#d0d0d0", peripheries=2];
+  "h-kd-s" [label="Ohne Wasser oder WC, nicht\nbrauchbar: höchstens 1,13 Euro\nje m² und Monat (befristet 25\n% weniger). Mehr können Sie\nzurückverlangen (Bild 3).", URL="docs/AustrianLawLean/MRG/Mietzins.html#AustrianLawLean.MRG.Mietzins.kategorieDJeQm", tooltip="Ohne Wasser oder WC, nicht brauchbar: höchstens 1,13 Euro je m² und Monat (befristet 25 % weniger). Mehr können Sie zurückverlangen (Bild 3).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273694/NOR40273694.html", fillcolor="#d0d0d0", peripheries=2];
+  "h-kd-off" [label="Offen: Ob die Wohnung\nbrauchbar war, entscheidet\nüber den Höchstbetrag. Lassen\nSie den Zustand und die Miete\nprüfen.", URL="docs/AustrianLawLean/MRG/Mietzins.html#AustrianLawLean.MRG.Mietzins.kategorieDJeQm", tooltip="Offen: Ob die Wohnung brauchbar war, entscheidet über den Höchstbetrag. Lassen Sie den Zustand und die Miete prüfen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40268862/NOR40268862.html", fillcolor="#d0d0d0", peripheries=2];
+  "h-kd-a" [label="Offen: Sehr niedrige\nHöchstbeträge, vor April 2026\nandere Zahlen als heute.\nLassen Sie den Betrag\nnachrechnen.", URL="docs/AustrianLawLean/MRG/Mietzins.html#AustrianLawLean.MRG.Mietzins.kategorieDJeQm", tooltip="Offen: Sehr niedrige Höchstbeträge, vor April 2026 andere Zahlen als heute. Lassen Sie den Betrag nachrechnen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273694/NOR40273694.html", fillcolor="#d0d0d0", peripheries=2];
+  "kd-neu" -> "kd-br" [label="ja"];
+  "kd-br" -> "h-kd-br" [label="ja"];
+  "kd-br" -> "h-kd-s" [label="nein"];
+  "kd-br" -> "h-kd-off" [label="unklar"];
+  "kd-neu" -> "h-kd-a" [label="nein oder\nweiß nicht"];
+}
