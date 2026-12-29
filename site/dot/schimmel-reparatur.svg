@@ -162,20 +162,21 @@
 <!-- aus -->
 <g id="node8" class="node">
 <title>aus</title>
-<g id="a_node8"><a xlink:href="docs/AustrianLawLean/MRG/Erhaltung.html#AustrianLawLean.MRG.Erhaltung.vermieterMuss" xlink:title="Gilt sicher eine Ausnahme vom Mietrecht (Dienst&#45;, Ferien&#45;, Heimwohnung, kleines Haus ab 2002)?">
-<path fill="#f2f2f2" stroke="black" d="M776.12,-561.75C776.12,-561.75 611.62,-561.75 611.62,-561.75 605.62,-561.75 599.62,-555.75 599.62,-549.75 599.62,-549.75 599.62,-511.75 599.62,-511.75 599.62,-505.75 605.62,-499.75 611.62,-499.75 611.62,-499.75 776.12,-499.75 776.12,-499.75 782.12,-499.75 788.12,-505.75 788.12,-511.75 788.12,-511.75 788.12,-549.75 788.12,-549.75 788.12,-555.75 782.12,-561.75 776.12,-561.75"/>
-<text xml:space="preserve" text-anchor="middle" x="693.88" y="-547.3" font-family="Helvetica,sans-Serif" font-size="11.00">Gilt sicher eine Ausnahme vom</text>
-<text xml:space="preserve" text-anchor="middle" x="693.88" y="-533.8" font-family="Helvetica,sans-Serif" font-size="11.00">Mietrecht (Dienst&#45;, Ferien&#45;,</text>
-<text xml:space="preserve" text-anchor="middle" x="693.88" y="-520.3" font-family="Helvetica,sans-Serif" font-size="11.00">Heimwohnung, kleines Haus ab</text>
-<text xml:space="preserve" text-anchor="middle" x="693.88" y="-506.8" font-family="Helvetica,sans-Serif" font-size="11.00">2002)?</text>
+<g id="a_node8"><a xlink:href="docs/AustrianLawLean/MRG/Erhaltung.html#AustrianLawLean.MRG.Erhaltung.vermieterMuss" xlink:title="Gilt sicher eine Ausnahme vom Mietrecht (Dienst&#45;, Ferien&#45;, Heimwohnung; ab 2002 auch betreutes Wohnen oder kleines Haus)?">
+<path fill="#f2f2f2" stroke="black" d="M775.75,-568.5C775.75,-568.5 612,-568.5 612,-568.5 606,-568.5 600,-562.5 600,-556.5 600,-556.5 600,-505 600,-505 600,-499 606,-493 612,-493 612,-493 775.75,-493 775.75,-493 781.75,-493 787.75,-499 787.75,-505 787.75,-505 787.75,-556.5 787.75,-556.5 787.75,-562.5 781.75,-568.5 775.75,-568.5"/>
+<text xml:space="preserve" text-anchor="middle" x="693.88" y="-554.05" font-family="Helvetica,sans-Serif" font-size="11.00">Gilt sicher eine Ausnahme vom</text>
+<text xml:space="preserve" text-anchor="middle" x="693.88" y="-540.55" font-family="Helvetica,sans-Serif" font-size="11.00">Mietrecht (Dienst&#45;, Ferien&#45;,</text>
+<text xml:space="preserve" text-anchor="middle" x="693.88" y="-527.05" font-family="Helvetica,sans-Serif" font-size="11.00">Heimwohnung; ab 2002 auch</text>
+<text xml:space="preserve" text-anchor="middle" x="693.88" y="-513.55" font-family="Helvetica,sans-Serif" font-size="11.00">betreutes Wohnen oder</text>
+<text xml:space="preserve" text-anchor="middle" x="693.88" y="-500.05" font-family="Helvetica,sans-Serif" font-size="11.00">kleines Haus)?</text>
 </a>
 </g>
 </g>
 <!-- voll&#45;&gt;aus -->
 <g id="edge14" class="edge">
 <title>voll&#45;&gt;aus</title>
-<path fill="none" stroke="black" d="M523.41,-639.8C552.47,-621.38 599.14,-591.79 636.31,-568.24"/>
-<polygon fill="black" stroke="black" points="638.17,-571.2 644.75,-562.89 634.43,-565.29 638.17,-571.2"/>
+<path fill="none" stroke="black" d="M523.41,-639.8C549.73,-623.12 590.48,-597.28 625.54,-575.06"/>
+<polygon fill="black" stroke="black" points="627.41,-578.02 633.99,-569.71 623.67,-572.11 627.41,-578.02"/>
 <text xml:space="preserve" text-anchor="middle" x="625.94" y="-606.5" font-family="Helvetica,sans-Serif" font-size="10.00">nein oder</text>
 <text xml:space="preserve" text-anchor="middle" x="625.94" y="-593.75" font-family="Helvetica,sans-Serif" font-size="10.00">weiß nicht</text>
 </g>
@@ -319,8 +320,8 @@
 <!-- aus&#45;&gt;th&#45;t -->
 <g id="edge16" class="edge">
 <title>aus&#45;&gt;th&#45;t</title>
-<path fill="none" stroke="black" d="M691.65,-499.45C689.85,-474.95 687.32,-440.45 685.43,-414.82"/>
-<polygon fill="black" stroke="black" points="688.93,-414.61 684.7,-404.9 681.95,-415.13 688.93,-414.61"/>
+<path fill="none" stroke="black" d="M691.16,-492.73C689.41,-468.98 687.16,-438.34 685.45,-415"/>
+<polygon fill="black" stroke="black" points="688.94,-414.76 684.71,-405.04 681.96,-415.27 688.94,-414.76"/>
 <text xml:space="preserve" text-anchor="middle" x="714.49" y="-461.5" font-family="Helvetica,sans-Serif" font-size="10.00">nein oder</text>
 <text xml:space="preserve" text-anchor="middle" x="714.49" y="-448.75" font-family="Helvetica,sans-Serif" font-size="10.00">weiß nicht</text>
 </g>
@@ -342,7 +343,7 @@
 <!-- aus&#45;&gt;r&#45;vertrag -->
 <g id="edge15" class="edge">
 <title>aus&#45;&gt;r&#45;vertrag</title>
-<path fill="none" stroke="black" d="M726.18,-499.37C743.94,-480.53 764.42,-454.78 774.88,-427.5 792.88,-380.51 793.21,-323 789.86,-280.69"/>
+<path fill="none" stroke="black" d="M732.47,-492.52C748.57,-474.52 765.64,-451.61 774.88,-427.5 792.88,-380.51 793.21,-323 789.86,-280.69"/>
 <polygon fill="black" stroke="black" points="793.37,-280.61 788.99,-270.97 786.4,-281.24 793.37,-280.61"/>
 <text xml:space="preserve" text-anchor="middle" x="795.85" y="-375.88" font-family="Helvetica,sans-Serif" font-size="10.00">ja</text>
 </g>

@@ -445,11 +445,11 @@ Gesetz, das schon einen Kern hat, Paragraph für Paragraph bis zur Vollständigk
     Richtwert, Kategorie, Befristungsabschlag. §§ 1, 15a, 16 MRG (`MRG.Anwendungsbereich`, `MRG.Mietzins`). Module vorhanden;
     Lagezuschlag bleibt Eingabe.
   - [x] Ablöse verlangt: erlaubt oder verboten, und bis wann zurückfordern? § 27 MRG (`MRG.Abloese`). Vollständig im Modell für § 27.
-  - [ ] Schimmel oder Heizung kaputt: Darf ich weniger zahlen? §§ 1096, 1104, 1105 ABGB (`ABGB.BestandErhaltungZinsbefreiung`,
+  - [x] Schimmel oder Heizung kaputt: Darf ich weniger zahlen? §§ 1096, 1104, 1105 ABGB (`ABGB.BestandErhaltungZinsbefreiung`,
     `ABGB.BestandZinsErlass`, `MRG.Mietvertrag`). Die Höhe der Minderung ist eine Wertung.
-  - [ ] Mieter gestorben oder Wohnung weitergeben: Wer darf bleiben? §§ 12, 14 MRG (`MRG.Eintritt.eintrittsberechtigt`). Module
+  - [x] Mieter gestorben oder Wohnung weitergeben: Wer darf bleiben? §§ 12, 14 MRG (`MRG.Eintritt.eintrittsberechtigt`). Module
     vorhanden.
-  - [ ] Umbauen, Untervermieten: Brauche ich die Zustimmung? §§ 9, 11 MRG, § 16 WEG (`MRG.VeraenderungErsatz`, `WEG.Aenderung`).
+  - [x] Umbauen, Untervermieten: Brauche ich die Zustimmung? §§ 9, 11 MRG, § 16 WEG (`MRG.VeraenderungErsatz`, `WEG.Aenderung`).
     Passt neben den vorhandenen Baum zur Kurzzeitvermietung.
 
   **D. Ende der Arbeit**

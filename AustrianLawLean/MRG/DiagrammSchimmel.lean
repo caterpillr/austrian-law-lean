@@ -173,7 +173,7 @@ def reparaturBaum : Baum LageR BlattR :=
         (nurJa "haus" "Betrifft es Teile für alle\n(Dach, Stiegenhaus, Aufzug,\nZentralheizung)?" (fun l => l.gemeinschaft = .ja) "NOR40167127" (linkE `vermieterMuss) (.blatt .haus)
           (nurJa "th" "Ist es eine mitgemietete\nTherme, ein Boiler oder ein\nHeizgerät?" (fun l => l.therme = .ja) "NOR40167127" (linkE `therme_genuegt) (.blatt .therme)
             (nurJa "ernst" "Ist es ein ernster Schaden des\nHauses (etwa Wasser in der\nMauer)?" (fun l => l.ernsterSchaden = .ja) "NOR40167127" (linkE `vermieterMuss) (.blatt .ernst) (.blatt .klein))))
-        (nurJa "aus" "Gilt sicher eine Ausnahme vom\nMietrecht (Dienst-, Ferien-,\nHeimwohnung, kleines Haus ab\n2002)?" (fun l => l.ausnahme = .ja) "NOR40167127" (linkE `vermieterMuss) (.blatt .vertrag)
+        (nurJa "aus" "Gilt sicher eine Ausnahme vom\nMietrecht (Dienst-, Ferien-,\nHeimwohnung; ab 2002 auch\nbetreutes Wohnen oder\nkleines Haus)?" (fun l => l.ausnahme = .ja) "NOR40167127" (linkE `vermieterMuss) (.blatt .vertrag)
           (nurJa "th-t" "Ist es eine mitgemietete\nTherme, ein Boiler oder ein\nHeizgerät?" (fun l => l.therme = .ja) "NOR40167127" (linkE `thermeTeilzwingend) (.blatt .therme) (.blatt .vertrag)))))
 
 def BlattR.kasten : BlattR → Kasten
