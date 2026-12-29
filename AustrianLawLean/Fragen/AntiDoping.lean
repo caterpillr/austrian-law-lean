@@ -35,13 +35,13 @@ theorem frage_verjaehrung_vor_2021 :
   decide
 
 /-- **Frage:** In meinem Schrank liegt ein Testosteronpflaster mit 80 Milligramm Wirkstoff. Ich will es nicht verkaufen oder weitergeben. Darf ich es besitzen?
-    **Antwort:** Der Besitz allein ist nicht strafbar nach § 28 Abs 2, wenn kein Vorsatz zum Inverkehrbringen oder Anwenden besteht. Ob du es weitergeben wolltest, ist eine Tatfrage. Die Grenzmenge für Testosteron im Pflaster liegt bei 67 Milligramm und wäre überschritten, doch ob die Verordnung von 2015 nach dem jetzigen Gesetz noch gilt, ist offen. -/
+    **Antwort:** Nein. Ohne Vorsatz zum Inverkehrbringen oder Anwenden scheidet § 28 Abs 2 aus, auch bei einer Menge über der Grenzmenge (67 Milligramm für Testosteron im Pflaster). Ob du es weitergeben wolltest, ist eine Tatfrage. -/
 theorem frage_pflaster_ohne_vorsatz :
-    Grenzmengen.besitzStrafbar ⟨2025, 1, 1⟩ "Testosteron" .pflaster .mikrogramm 80000 true nein nein offen = nein := by
+    Grenzmengen.besitzStrafbar ⟨2025, 1, 1⟩ "Testosteron" .pflaster .mikrogramm 80000 true true nein nein offen = nein := by
   decide
 
 /-- **Frage:** Ein Sportler hat Insulin (400 Internationale Einheiten ist die Grenzmenge) in einer Menge von 401 Internationalen Einheiten, aber in Mikrogramm gemessen. Gilt die Grenzmenge?
-    **Antwort:** Nicht geregelt. Die Anlage gibt die Grenzmenge für Insulin nur in Internationalen Einheiten an; eine Menge in Mikrogramm lässt sich nicht vergleichen. Daraus folgt aber nicht, dass der Besitz erlaubt ist. -/
+    **Antwort:** Offen. Die Anlage gibt die Grenzmenge für Insulin nur in Internationalen Einheiten an; eine Menge in Mikrogramm lässt sich nicht vergleichen, das Ergebnis ist „nicht geregelt“. Daraus folgt aber nicht, dass der Besitz erlaubt ist. -/
 theorem frage_insulin_einheit :
     Grenzmengen.pruefe "Insuline" .alle .mikrogramm 401 = .nichtGeregelt := by
   decide
