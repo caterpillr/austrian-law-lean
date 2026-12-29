@@ -475,6 +475,7 @@ import AustrianLawLean.AMG.Werbung
 import AustrianLawLean.AMG.Zulassung
 import AustrianLawLean.AMPFG.Arbeitslosenversicherung
 import AustrianLawLean.AMSG.Weiterbildungsbeihilfe
+import AustrianLawLean.AnerkennungG1874.Anerkennung
 import AustrianLawLean.AngG.Abfertigung23a
 import AustrianLawLean.AngG.AbfertigungAlt
 import AustrianLawLean.AngG.Arbeitsvertrag
@@ -944,6 +945,7 @@ import AustrianLawLean.BEinstG.Beschaeftigungspflicht
 import AustrianLawLean.BEinstG.Diskriminierung
 import AustrianLawLean.BEinstG.Kuendigung
 import AustrianLawLean.BEinstG.TaxeAllaussagen
+import AustrianLawLean.BekenntnisgemeinschaftenG.Rechtspersoenlichkeit
 import AustrianLawLean.Bestattung.Diagramm
 import AustrianLawLean.Bestattung.Uebersicht
 import AustrianLawLean.Betraege.Uebersicht
@@ -2598,6 +2600,7 @@ import AustrianLawLean.Fragen.Rechtspraktikanten
 import AustrianLawLean.Fragen.Register
 import AustrianLawLean.Fragen.RehabilitationUnfall
 import AustrianLawLean.Fragen.Reisepass
+import AustrianLawLean.Fragen.Religionsgesellschaften
 import AustrianLawLean.Fragen.Rettungsdienst
 import AustrianLawLean.Fragen.Rettungsdienst3
 import AustrianLawLean.Fragen.Rettungsdienst4
