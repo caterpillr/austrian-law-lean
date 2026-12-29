@@ -3,6 +3,8 @@ import AustrianLawLean.MMHmG.Ausbildung
 import AustrianLawLean.SbgSBG.Zulassung
 import AustrianLawLean.NOeSBG.Zulassung
 import AustrianLawLean.TirBSFG.Befugnis
+import AustrianLawLean.ASVG.WartezeitPension236
+import AustrianLawLean.ASVG.Ersatzzeiten227
 import AustrianLawLean.ASVG.Heilbehelfe137
 import AustrianLawLean.ASVG.Zahn153
 import AustrianLawLean.Altersgrenzen
@@ -441,6 +443,7 @@ inductive Zeile
   | sterilisation
   | mitversicherungEnde
   | waisenpensionEnde
+  | wartezeitSechsMonate
   | fahrpruefer
   | mediator
   | verjaehrung
@@ -456,12 +459,14 @@ inductive Zeile
   | arbeitslos39
   | ivfFrau
   | ooeKarenzPflegeKind
+  | pensionNachkaufAb40
   | eizellenDritter
   | wehrpflichtEnde
   | arbeitslos52
   | nachtarbeitUntersuchung
   | ivfPartner
   | haertefallInvaliditaet
+  | wartezeitSteigt
   | schwerarbeit
   | regelpensionFrauen
   | abfertigungSelbstkuendigung
@@ -482,6 +487,7 @@ inductive Zeile
 /-- Das Alter jeder Zeile in vollendeten Jahren (bei einer Spanne der früheste Wert). -/
 def alter : Zeile → Nat
   | .ooeKarenzPflegeKind => 40
+  | .pensionNachkaufAb40 => 40
   | .ungeboren => 0
   | .kleinkindgruppeSbg => 1
   | .karenz => 2
@@ -665,6 +671,8 @@ def alter : Zeile → Nat
   | .sterilisation => 25
   | .mitversicherungEnde => 27
   | .waisenpensionEnde => 27
+  | .wartezeitSechsMonate => 27
+  | .wartezeitSteigt => 50
   | .witweUnfallrente => 60
   | .taetigkeitsschutz => 60
   | .witwerUnfallrente => 65
@@ -756,6 +764,9 @@ def beginn : Zeile → Beginn
   | .jungerErwachsenerEnde => .umGeburtstag
   | .mitversicherungEnde => .umGeburtstag
   | .waisenpensionEnde => .umGeburtstag
+  | .wartezeitSechsMonate => .umGeburtstag
+  | .wartezeitSteigt => .umGeburtstag
+  | .pensionNachkaufAb40 => .umGeburtstag
   | .witweUnfallrente => .umGeburtstag
   | .witwerUnfallrente => .umGeburtstag
   | .studienbeihilfe => .umGeburtstag
@@ -897,6 +908,9 @@ def wirkt : Zeile → Nat → Bool
       decide (FLAG.Familienbeihilfe.anspruch { alter := n, erheblichBehindert := true } (some { studium := false }) = .zuAlt)
   | .mitversicherungEnde, n => decide (ASVG.Kindeseigenschaft.angehoerig (lernend n) nein 0 nein = some nein)
   | .waisenpensionEnde, n => decide (ASVG.Kindeseigenschaft.waisenpension (lernend n) false true nein = nein)
+  | .wartezeitSechsMonate, n => !ASVG.WartezeitPension236.vorVollendung27 ⟨2000, 1, 1⟩ ⟨2000 + n, 1, 1⟩
+  | .wartezeitSteigt, n => decide (60 < ASVG.WartezeitPension236.mindestmonate .geminderteArbeitsfaehigkeit (12 * n + 1))
+  | .pensionNachkaufAb40, n => ASVG.Ersatzzeiten227.vollendet40 ⟨2000, 1, 1⟩ ⟨2000 + n, 1, 1⟩
   | .witweUnfallrente, n => decide (ASVG.HinterbliebeneUnfall214.altersgrenze .frau ≤ n)
   | .witwerUnfallrente, n => decide (ASVG.HinterbliebeneUnfall214.altersgrenze .mann ≤ n)
   | .alleinflugSegel, n => ZLPV.Mindestalter.euAlterGenuegt .alleinflugSegel n && ZLPV.Mindestalter.euAlterGenuegt .alleinflugBallon n
@@ -1111,7 +1125,23 @@ theorem wirkt_ab (z : Zeile) (h : nurAlter z = true) (n : Nat) : wirkt z n = tru
   · subst hv
     simp only [wirkt, alter, ASVG.HinterbliebeneUnfall214.altersgrenze]
     exact decide_eq_true_iff
-  cases z <;> (try exact absurd rfl hw) <;> (try exact absurd rfl hk) <;> (try exact absurd rfl ha) <;> (try exact absurd rfl hu) <;> (try exact absurd rfl hv) <;> simp [nurAlter] at h <;> simp [istFlug] at hf <;> simp [istNachgetragen] at hn <;> simp [istFuehrerscheinZusatz] at hm <;> simp only [wirkt, alter] <;> (try exact Altersgrenzen.erreicht_iff_schwelle _ n)
+  by_cases hj : z = .wartezeitSechsMonate
+  · subst hj
+    simp [wirkt, alter, ASVG.WartezeitPension236.vorVollendung27, Datum.vollendetAmAnfang, Datum.geburtstag, Datum.le,
+      Datum.tageImMonat]
+    omega
+  by_cases hp : z = .pensionNachkaufAb40
+  · subst hp
+    simp [wirkt, alter, ASVG.Ersatzzeiten227.vollendet40, Datum.vollendetAmAnfang, Datum.geburtstag, Datum.le,
+      Datum.tageImMonat]
+    omega
+  by_cases hs : z = .wartezeitSteigt
+  · subst hs
+    have m : ASVG.WartezeitPension236.mindestmonate .geminderteArbeitsfaehigkeit (12 * n + 1) =
+        min 180 (60 + (12 * n + 1 - 600)) := rfl
+    simp only [wirkt, alter, m, decide_eq_true_eq]
+    omega
+  cases z <;> (try exact absurd rfl hw) <;> (try exact absurd rfl hk) <;> (try exact absurd rfl ha) <;> (try exact absurd rfl hu) <;> (try exact absurd rfl hv) <;> (try exact absurd rfl hj) <;> (try exact absurd rfl hs) <;> (try exact absurd rfl hp) <;> simp [nurAlter] at h <;> simp [istFlug] at hf <;> simp [istNachgetragen] at hn <;> simp [istFuehrerscheinZusatz] at hm <;> simp only [wirkt, alter] <;> (try exact Altersgrenzen.erreicht_iff_schwelle _ n)
   · simp [RelKEG.Kindererziehung.anzuhoeren]
   · simp [RelKEG.Kindererziehung.umerziehungNurMitWillen]
   · simp [PassG.Ausstellung.ohnePapillarlinien]
@@ -1189,9 +1219,9 @@ def alleZeilen : List Zeile :=
    .familienbeihilfeGrund, .familienbeihilfeKonto, .mitversicherungOhneGrund, .nachtruhe, .unterhaltsvorschuss, .hundGefaehrlich, .bestattung,
    .berufsreife, .sozialbetreuungNoeFach, .motorradAVorbesitz, .alkoholKlasseF, .mopedGutachten, .mopedAlkohol, .studienberechtigungFH, .sozialbetreuungNoeDiplom, .jungerErwachsenerEnde, .lkw, .dreiradB, .waffenKategorieC, .linienpilot, .jugendhilfeEnde, .schischuleKaernten, .jugendvertrauensrat,
    .motorradADirekt, .bus, .familienbeihilfeEnde, .freifahrtEnde, .fischereiausschussWien, .laienrichterArbeit, .familienbeihilfeBehindert, .waffenbesitzkarte, .adoption,
-   .arbeitslosUnter25, .geschworene, .sterilisation, .mitversicherungEnde, .waisenpensionEnde, .fahrpruefer, .mediator, .verjaehrung,
+   .arbeitslosUnter25, .geschworene, .sterilisation, .mitversicherungEnde, .waisenpensionEnde, .wartezeitSechsMonate, .fahrpruefer, .mediator, .verjaehrung,
    .studienbeihilfe, .bundespraesident, .zivildienstEnde, .grundwehrdienstEnde, .schulbeihilfe, .jungfamilieTirol, .jungfamilieStmk, .witwenpensionBefristung, .jungfamilieWien, .arbeitslos39,
-   .ivfFrau, .ooeKarenzPflegeKind, .eizellenDritter, .wehrpflichtEnde, .arbeitslos52, .nachtarbeitUntersuchung, .ivfPartner, .haertefallInvaliditaet, .schwerarbeit, .regelpensionFrauen, .abfertigungSelbstkuendigung, .witweUnfallrente, .taetigkeitsschutz,
+   .ivfFrau, .ooeKarenzPflegeKind, .pensionNachkaufAb40, .eizellenDritter, .wehrpflichtEnde, .arbeitslos52, .nachtarbeitUntersuchung, .ivfPartner, .haertefallInvaliditaet, .wartezeitSteigt, .schwerarbeit, .regelpensionFrauen, .abfertigungSelbstkuendigung, .witweUnfallrente, .taetigkeitsschutz,
    .korridor, .regelpensionMaenner, .witwerUnfallrente, .geschworeneEnde, .laienrichterArbeitEnde, .beamteRuhestand, .reserveOoe, .zugskommandantStmk, .reserveKaernten, .fingerabdruckLoeschungAlter]
 
 /-- Jede Zeile steht in `alleZeilen`, und zwar genau einmal. -/
@@ -1245,10 +1275,10 @@ theorem anzahl_von15bis17 : (zeilenIn .von15bis17).length = 54 := by decide +ker
 theorem anzahl_mit18 : (zeilenIn .mit18).length = 46 := by decide +kernel
 
 /-- Zahl der Einträge im Abschnitt (Sprungleiste der Seite). -/
-theorem anzahl_von19bis28 : (zeilenIn .von19bis28).length = 33 := by decide +kernel
+theorem anzahl_von19bis28 : (zeilenIn .von19bis28).length = 34 := by decide +kernel
 
 /-- Zahl der Einträge im Abschnitt (Sprungleiste der Seite). -/
-theorem anzahl_ab30 : (zeilenIn .ab30).length = 33 := by decide +kernel
+theorem anzahl_ab30 : (zeilenIn .ab30).length = 35 := by decide +kernel
 
 /-- Die Abschnitte hintereinander sind genau die Tabelle: Jede Grenze steht in genau einem Abschnitt, keine fehlt, und die
 Reihenfolge bleibt. -/
@@ -1293,7 +1323,7 @@ def thema : Zeile → Thema
     .zugskommandantStmk | .reserveKaernten => .freizeit
   | .familienbeihilfeStufe | .familienbeihilfeSchulstart | .familienbeihilfeAntrag | .familienbeihilfeGrund | .familienbeihilfeKonto | .mitversicherungOhneGrund | .unterhaltsvorschuss |
     .familienbeihilfeEnde | .freifahrtEnde | .familienbeihilfeBehindert | .arbeitslosUnter25 | .mitversicherungEnde |
-    .waisenpensionEnde | .studienbeihilfe | .schulbeihilfe | .arbeitslos39 | .arbeitslos52 | .schwerarbeit | .jungfamilieTirol | .jungfamilieStmk | .jungfamilieWien |
+    .waisenpensionEnde | .wartezeitSechsMonate | .wartezeitSteigt | .pensionNachkaufAb40 | .studienbeihilfe | .schulbeihilfe | .arbeitslos39 | .arbeitslos52 | .schwerarbeit | .jungfamilieTirol | .jungfamilieStmk | .jungfamilieWien |
     .regelpensionFrauen | .korridor | .regelpensionMaenner | .beamteRuhestand | .mindestsicherungTirol |
     .abfertigungSelbstkuendigung | .selbstPension | .zuschussKaernten | .witweUnfallrente | .witwerUnfallrente |
     .witwenpensionBefristung | .haertefallInvaliditaet | .taetigkeitsschutz => .geldPension

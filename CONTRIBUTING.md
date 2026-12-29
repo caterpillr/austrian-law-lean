@@ -60,8 +60,17 @@ Request mit der höchsten Nummer.
 
 ## Umfang und Takt
 
-- **Lieber größere, abgeschlossene Pakete** als viele kleine PRs: ein Gesetz oder ein Thema mit Modulen, Fragen
-  und einem Fall, oder mehrere zusammengehörige Issues in einem PR.
+- **Ein ganzes Gesetz oder ein großer Teil davon.** Ein PR, der Bestimmungen ergänzt, umfasst ein ganzes kleineres
+  Gesetz oder einen zusammenhängenden Teil eines großen (Abschnitt, Hauptstück), als Richtwert 20 bis 40 Bestimmungen
+  ohne Lücken dazwischen, mit Fragen und nach Möglichkeit einem Fall. Bitte keine einzelnen Paragraphen aus vielen
+  verschiedenen Gesetzen: Review und Zusammenführen kosten je Gesetz fast gleich viel, egal wie klein der Teil ist, und
+  das Gesetz bleibt trotzdem unvollständig.
+- **Bei großen Gesetzen zuerst die Aufteilung:** Im ersten Draft-PR steht, in welche Teile das Gesetz zerfällt und
+  welcher davon jetzt kommt. Die übrigen Teile folgen der Reihe nach, wenn der vorige gemergt ist.
+- **Vorrang haben Gesetze, die viele Menschen betreffen,** und angefangene Gesetze, denen nur noch Teile fehlen. Welche
+  das sind, zeigt die Seite [Gesetze](https://lean-hat-recht.at/gesetze.html).
+- **Klein bleiben dürfen** Fehlerkorrekturen, neue Fassungen und Rechtsprechung zu schon erfassten Stellen, einzelne
+  Issues und die freigegebenen Aufgaben (`agent-ready`). Mehrere zusammengehörige Issues passen gut in einen PR.
 - **Nicht zu viele PRs gleichzeitig.** Jedes Paket bekommt ein volles Review, und das dauert. Lieber warten, bis
   die offenen gemergt sind.
 - **Keine Überschneidung** mit offenen PRs oder mit Modulen, an denen gerade gearbeitet wird (siehe `PLAN.md` und

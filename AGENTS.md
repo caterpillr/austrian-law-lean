@@ -109,7 +109,10 @@ prüfbar und aussagekräftig** ist:
 
 1. **Abgrenzung:** Ein Gesetz oder ein eng zusammengehöriges Themenpaket (z. B. „StGB: Notwehr,
    Versuch, Verjährung & Eigentums-/Körperverletzungsdelikte“ oder „FAGG & Gewährleistung +
-   Dokumentenprüfung Online-AGB“).
+   Dokumentenprüfung Online-AGB“). Seit 29. 12. 2026 gilt: ein ganzes kleineres Gesetz oder ein zusammenhängender Teil
+   eines großen (Abschnitt, Hauptstück; Richtwert 20 bis 40 Bestimmungen ohne Lücken), keine einzelnen Paragraphen aus
+   vielen Gesetzen. Bei großen Gesetzen steht zuerst die Aufteilung fest. Vorrang haben Kerngesetze und angefangene
+   Gesetze. Klein bleiben dürfen Korrekturen, neue Fassungen, Rechtsprechung zu erfassten Stellen und einzelne Issues.
 2. **Mindestumfang eines fertigen Pakets:**
    * Mindestens ein neues oder substanziell ausgebautes Modul mit wortgetreu aus dem RIS
      verifizierten Zitaten, Fassungsdatum, Dokumentnummern (`NOR…`/`L??…`), `## Rechtsprechung`
@@ -681,7 +684,7 @@ Reviews und Vertiefung später zu machen. Die Arbeit läuft so:
    Subagenten die Dateien, die ihm gehören, und die Dateien der anderen Agenten.
 2. **Subagenten (Sonnet)**, einer pro Paket, lesen zuerst `PAKET.md` und arbeiten danach. Sie legen
    nur eigene neue Dateien an (Module, `AustrianLawLean/Fragen/<Thema>.lean`, Fall, Prüfung). Alles
-   Gemeinsame übergeben sie in `paket/APnn.json`. Sie bauen nur ihre eigenen Module, prüfen Zitate
+   Gemeinsame übergeben sie in `paket/APnn.json` (Format: Kopf von `tools/integrieren.py`). Sie bauen nur ihre eigenen Module, prüfen Zitate
    mit `tools/zitate.py` und committen nicht.
 3. **Hauptagent integriert** jedes fertige Paket: `python3 tools/integrieren.py paket/APnn.json`
    (Stand in `stand/`, Tabellenzeilen in die Modulköpfe, dann `AustrianLawLean.lean` und `site/module.md` erzeugt; 3d), PLAN abhaken, Befund in `site/befunde.md`, ganzer Gate
@@ -848,7 +851,7 @@ Hier notiert jeder Agent, was ihm an diesem Ablauf auffällt (neueste oben, mit 
   Unterrichtsjahr. Fragen müssen die Fachbegriffe des Gesetzes verwenden, auch wenn der Alltag sie
   vermischt. Außerdem: Ein Agent nannte eine Altfassung als zweiten `normen`-Eintrag derselben Norm und
   gab `bekannt` als String an. `integrieren.py` trägt so etwas jetzt als `historisch` ein und macht
-  aus dem String eine Liste; `PAKET.md` beschreibt beide Felder.
+  aus dem String eine Liste; der Kopf von `tools/integrieren.py` beschreibt beide Felder.
 * 2026-12-04 (GrEStG, wieder aus der Gegenprüfung): `aufteilen_lohnt_nicht` bewies zuerst die
   falsche Richtung. Der Beweis ging durch, nur sagte der Docstring „nie niedriger“, während die
   Ungleichung „nie höher“ hieß; auch die Rundung wirkte anders als behauptet. Ein grüner Beweis
