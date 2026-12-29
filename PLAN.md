@@ -352,9 +352,10 @@ Gesetz, das schon einen Kern hat, Paragraph für Paragraph bis zur Vollständigk
     Arbeitsunfall: Wer in der Familie bekommt was? 4 Nicht oder falsch angemeldet: Bin ich versichert? 5 Invaliditätspension: Reha oder
     Pension? 6 Witwen- und Witwerpension: befristet oder auf Dauer?
   - Mit den Verfahrensteilen (ab Paket 16): 7 Bescheid der ÖGK oder PVA: Was jetzt?
-  - Kandidaten, am Text zu prüfen: Mitversicherung von Angehörigen; Krankenversicherung nach dem Ende der Arbeit; geringfügig oder
-    mehrere Beschäftigungen; Wahlarzt und Kostenerstattung; Wochengeld; Wiedereingliederungsteilzeit; Selbstversicherung bei Pflege von
-    Angehörigen; Rückforderung zu viel bezahlter Leistungen; Reha und Kur; Arbeitslosengeld (AlVG) und Pflegegeld (BPGG).
+  - Zweite Runde (alle beauftragt, 29. 12. 2026): 8 Mitversicherung von Angehörigen; 9 Job zu Ende: Bin ich noch krankenversichert?
+    10 Geringfügig oder mehrere Beschäftigungen; 11 Wahlarzt und Kostenerstattung; 12 Wochengeld; 13 Wiedereingliederungsteilzeit;
+    14 Pflege von Angehörigen: Selbstversicherung; 15 Zu viel bekommen: Rückforderung; 16 Reha und Kur.
+  - Kandidaten: Arbeitslosengeld (AlVG) und Pflegegeld (BPGG).
 - **Idee für später, zurückgestellt: Schilling-Beträge (28. 12. 2026):** Eine kleine Liste von Beträgen, die im geltenden Recht noch in
   Schilling stehen und heute noch wirken (Freigrenzen, Strafrahmen), mit Umrechnung in Euro. Ohne Gedenkmünzen, alte Budgets und
   Übergangsrecht. Der Nutzen ist derzeit nicht zu sehen, daher nicht begonnen. Anlass: das Register von Offenes Recht.
