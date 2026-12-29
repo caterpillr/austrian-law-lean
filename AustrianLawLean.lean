@@ -2446,6 +2446,7 @@ import AustrianLawLean.Fragen.Kinderbildung
 import AustrianLawLean.Fragen.KinderbildungAusnahmen
 import AustrianLawLean.Fragen.KinderbildungEinrichtung
 import AustrianLawLean.Fragen.KinderbildungInklusion
+import AustrianLawLean.Fragen.KinderbildungKaerntenPersonal
 import AustrianLawLean.Fragen.Kindergarten
 import AustrianLawLean.Fragen.KinderJugendhilfeStmkHilfen
 import AustrianLawLean.Fragen.KinderJugendhilfeTirolEinrichtungen
@@ -3892,8 +3893,11 @@ import AustrianLawLean.KHVG.VersicherungssummeAllaussagen
 import AustrianLawLean.KJBG.Altersgrenzen
 import AustrianLawLean.KJSG.Allaussagen
 import AustrianLawLean.KJSG.Querschnitt
+import AustrianLawLean.KKBBG.Anstellung
+import AustrianLawLean.KKBBG.Aufsicht
 import AustrianLawLean.KKBBG.Besuchsausnahmen
 import AustrianLawLean.KKBBG.Besuchspflicht
+import AustrianLawLean.KKBBG.Bewilligung
 import AustrianLawLean.KKBBG.Foerderung
 import AustrianLawLean.KKBBG.Gruppen
 import AustrianLawLean.KKBBG.GruppenAusnahmen
