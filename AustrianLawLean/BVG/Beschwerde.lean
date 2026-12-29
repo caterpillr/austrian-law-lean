@@ -70,6 +70,29 @@ namespace AustrianLawLean.BVG.Beschwerde
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.EMRK
 
+/-! @nicht-modelliert 10000138/art83/abs1/satz1: Organisation und Zuständigkeit der ordentlichen Gerichte.
+    @nicht-modelliert 10000138/art83/abs1/satz2: Sprengel der Bezirksgerichte.
+    @nicht-modelliert 10000138/art83/abs2/satz2: Anmerkung zum aufgehobenen Absatz.
+    @nicht-modelliert 10000138/art144/abs3/satz2: Sinngemäße Geltung für Ablehnungsbeschlüsse.
+    @nicht-modelliert 10000138/art144/abs4/satz1: Sinngemäße Geltung für Beschlüsse.
+    @nicht-modelliert 10000138/art144/abs4/satz2: Beschwerden gegen Beschlüsse regelt ein Bundesgesetz.
+    @nicht-modelliert 10000245/p82/abs2: Erhebung schon ab Kenntnis vor der Zustellung.
+    @nicht-modelliert 10000245/p82/abs3/satz2: Zustellung des Bescheides durch den Verfassungsgerichtshof.
+    @nicht-modelliert 10000245/p82/abs3a/satz1: Beschwerde nach mündlicher Verkündung.
+    @nicht-modelliert 10000245/p82/abs3a/satz2: Nachweis des Antrags auf Ausfertigung.
+    @nicht-modelliert 10000245/p82/abs3b/satz1: Verzicht auf die Beschwerde.
+    @nicht-modelliert 10000245/p82/abs3b/satz2: Stelle für die Verzichtserklärung.
+    @nicht-modelliert 10000245/p82/abs3b/satz3: Widerruf des Verzichts.
+    @nicht-modelliert 10000245/p82/abs3b/satz4: Belehrung vor dem Verzicht.
+    @nicht-modelliert 10000245/p82/abs4/satz1: Inhalt der Beschwerde.
+    @nicht-modelliert 10000245/p82/abs4/z1: Bezeichnung von Erkenntnis und Gericht.
+    @nicht-modelliert 10000245/p82/abs4/z2: Sachverhalt.
+    @nicht-modelliert 10000245/p82/abs4/z3: Angabe des verletzten Rechts.
+    @nicht-modelliert 10000245/p82/abs4/z4: Begehren.
+    @nicht-modelliert 10000245/p82/abs4/z5: Angaben zur Rechtzeitigkeit.
+    @nicht-modelliert 10000245/p82/abs5/satz1: Anschluss des Erkenntnisses.
+    @nicht-modelliert 10000245/p82/abs5/satz2: Nachweis, wenn nicht zugestellt. -/
+
 /-! ### Art 83 Abs 2 B-VG: gesetzlicher Richter -/
 
 /-- Die Voraussetzungen des gesetzlichen Richters, einzeln benannt. -/
@@ -102,7 +125,8 @@ inductive ErgebnisRichter where
 def garantien83 (r : GesetzlicherRichter) : List (Garantie83 × Wertung) :=
   [(.zustaendig, r.zustaendig), (.vorlagepflicht, r.vorlagepflichtBeachtet)]
 
-/-- Prüfung von Art 83 Abs 2 B-VG. -/
+/-- Prüfung von Art 83 Abs 2 B-VG.
+    @key 10000138/art83/abs2/satz1 -/
 def pruefeRichter (r : GesetzlicherRichter) : ErgebnisRichter :=
   match Garantien.pruefe (garantien83 r) with
   | .gewahrt => .gewahrt
@@ -219,7 +243,10 @@ inductive Ausgang where
   | offen
   deriving DecidableEq, Repr
 
-/-- Prüfung der Beschwerde nach Art 144 B-VG. -/
+/-- Prüfung der Beschwerde nach Art 144 B-VG.
+    @key 10000138/art144/abs1
+    @key 10000138/art144/abs2
+    @key 10000138/art144/abs5 -/
 def pruefeBeschwerde144 (b : Beschwerde144) : Ausgang :=
   match Garantien.pruefe (zulaessigkeit b) with
   | .verletzt g => .unzulaessig g
@@ -272,7 +299,8 @@ theorem abs5_unzulaessig (b : Beschwerde144) (h : b.revisionszulaessigkeit = .ja
 /-- **Satz (die Voreinstellung ist offen):** Ohne Feststellung ist die Zulässigkeit offen. -/
 theorem voreinstellung_offen : pruefeBeschwerde144 ({} : Beschwerde144) = .zulaessigkeitOffen .gegenstand := by decide
 
-/-- Die Abtretung an den VwGH (Abs 3): Antrag und Recht nicht verletzt. -/
+/-- Die Abtretung an den VwGH (Abs 3): Antrag und Recht nicht verletzt.
+    @key 10000138/art144/abs3/satz1 -/
 def abtretungZumVwGH (b : Beschwerde144) : Wertung := Wertung.und b.abtretungAntrag (Wertung.nicht b.rechtVerletzt)
 
 /-- **Satz (keine Abtretung bei Stattgabe):** Ist das Recht verletzt (`ja`), gibt es keine Abtretung. -/

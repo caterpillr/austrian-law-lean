@@ -73,6 +73,11 @@ namespace AustrianLawLean.AVG.Entscheidungsfrist
 
 open AustrianLawLean.AVG.Fristen
 
+/-! @nicht-modelliert 10005768/p32/abs1: Fristen nach Tagen (hier nur Monatsfristen).
+    @nicht-modelliert 10005768/p73/abs1/satz1: Die Frist von sechs Monaten ist als Zahl der Monate Eingabe.
+    @nicht-modelliert 10005768/p73/abs1/satz2: Verbundene Verfahren.
+    @nicht-modelliert 10005768/p73/abs2/satz2: Der Antrag ist bei der Berufungsbehörde einzubringen. -/
+
 /-! ## Die zwei Lesarten -/
 
 /-- Die Lesarten zu § 73 Abs 3 AVG (siehe Dateikopf). -/
@@ -83,7 +88,9 @@ inductive Lesart where
   | gezaehlt
   deriving DecidableEq, Repr
 
-/-- § 73 Abs 3 AVG mit § 32 Abs 2 AVG: Das rechnerische Ende der Entscheidungsfrist von `monate` Monaten (sechs nach Abs 1), die am Tag `einlangen` des Devolutionsantrags beginnt, je nach Lesart. -/
+/-- § 73 Abs 3 AVG mit § 32 Abs 2 AVG: Das rechnerische Ende der Entscheidungsfrist von `monate` Monaten (sechs nach Abs 1), die am Tag `einlangen` des Devolutionsantrags beginnt, je nach Lesart.
+    @key 10005768/p32/abs2
+    @key 10005768/p73/abs3 -/
 def fristEndeRechnerisch (l : Lesart) (monate : Nat) (einlangen : Datum) : Tag :=
   match l with
   | .nichtGezaehlt => (plusMonate einlangen monate).toTag
