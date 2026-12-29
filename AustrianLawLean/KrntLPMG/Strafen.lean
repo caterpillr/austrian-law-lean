@@ -136,7 +136,7 @@ theorem umwelt_a_niedrigster (u : Umwelt) :
   cases u <;> decide
 
 /-- Vor dem Geltungsbeginn gibt das Modell keinen Betrag aus. -/
-theorem strafe_vor_geltungsbeginn (p : Punkt) (w : Bool) :
+theorem strafe_kaernten_vor_geltungsbeginn (p : Punkt) (w : Bool) :
     hoechstbetrag1Am ⟨2019, 10, 17⟩ p w = none := by
   cases p <;> unfold hoechstbetrag1Am geltungsbeginn geltungsbeginnE <;> rfl
 
