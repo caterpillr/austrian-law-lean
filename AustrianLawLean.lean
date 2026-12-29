@@ -2758,6 +2758,7 @@ import AustrianLawLean.Fragen.PensionskasseErtrag
 import AustrianLawLean.Fragen.PensionsleistungenAllaussagen
 import AustrianLawLean.Fragen.PensionZeiten
 import AustrianLawLean.Fragen.Personenstand
+import AustrianLawLean.Fragen.Pflanzenschutz
 import AustrianLawLean.Fragen.Pflege
 import AustrianLawLean.Fragen.Pflegegeld
 import AustrianLawLean.Fragen.PflegegeldUeberleitung1993
@@ -4144,6 +4145,8 @@ import AustrianLawLean.KraftlG.Aufgebot
 import AustrianLawLean.Krankenanstalten.Anstaltsart
 import AustrianLawLean.Krankenanstalten.Kostenbeitrag
 import AustrianLawLean.Krankenanstalten.Vergleich
+import AustrianLawLean.KrntLPMG.Ausbildung
+import AustrianLawLean.KrntLPMG.Strafen
 import AustrianLawLean.KrntSpAG.Spielautomaten
 import AustrianLawLean.KrntSpAG.Spielerschutz
 import AustrianLawLean.KrntTBWG.Bewilligung
@@ -6877,6 +6880,8 @@ import AustrianLawLean.VKG.Karenz
 import AustrianLawLean.VKG.Meldungen
 import AustrianLawLean.VKrG.Verbraucherkredit
 import AustrianLawLean.VKrG.Vertragsform
+import AustrianLawLean.VlbgPflSchG.Bewilligung
+import AustrianLawLean.VlbgPflSchG.Strafen
 import AustrianLawLean.VlbgPKSG.Entschaedigung
 import AustrianLawLean.VlbgTZG.Strafen
 import AustrianLawLean.VoBG.Einleitung

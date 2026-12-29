@@ -1952,6 +1952,7 @@ FRAGEN_GRUPPE = {
     "KassenGremienAufsicht": 2,  # AustrianLawLean/Fragen/KassenGremienAufsicht.lean (ASVG §§ 418 bis 459i)
     "PensionImHeimUndRegress": 2,  # AustrianLawLean/Fragen/PensionImHeimUndRegress.lean (ASVG §§ 105, 324, 332 bis 336)
     "Landesabgaben": 5,  # AustrianLawLean/Fragen/Landesabgaben.lean (Oö. und Tir. AbgG, Triestingtal-Verband)
+    "Pflanzenschutz": 5,  # AustrianLawLean/Fragen/Pflanzenschutz.lean (Vlbg. PflSchG §§ 15, 16, 32; K-LPG §§ 6, 13)
     "AusgleichszulageSelbstversicherung": 2,  # AustrianLawLean/Fragen/AusgleichszulageSelbstversicherung.lean (ASVG §§ 18b, 19a, 31c, 292, 293, 367)
     "Starkstromwege": 4,  # AustrianLawLean/Fragen/Starkstromwege.lean (Starkstromwegegesetze: Leitungsrechte, Enteignung, Fristen)
     "BerufsunfaehigkeitHinterbliebene": 2,  # AustrianLawLean/Fragen/BerufsunfaehigkeitHinterbliebene.lean (ASVG §§ 262, 264 bis 266, 269, 273)
