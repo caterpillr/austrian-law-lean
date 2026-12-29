@@ -437,10 +437,12 @@ import AustrianLawLean.Alltagsfristen.BEinstG
 import AustrianLawLean.Alltagsfristen.BgldJagdG
 import AustrianLawLean.Alltagsfristen.BStFG
 import AustrianLawLean.Alltagsfristen.DVG
+import AustrianLawLean.Alltagsfristen.EO
 import AustrianLawLean.Alltagsfristen.FAGG
 import AustrianLawLean.Alltagsfristen.GBRG
 import AustrianLawLean.Alltagsfristen.GutsAngG
 import AustrianLawLean.Alltagsfristen.HEG
+import AustrianLawLean.Alltagsfristen.IO
 import AustrianLawLean.Alltagsfristen.KKBBG
 import AustrianLawLean.Alltagsfristen.KSchG
 import AustrianLawLean.Alltagsfristen.KtnStrG
@@ -462,6 +464,7 @@ import AustrianLawLean.Alltagsfristen.UrhG
 import AustrianLawLean.Alltagsfristen.VbgLDBG
 import AustrianLawLean.Alltagsfristen.VfGG
 import AustrianLawLean.Alltagsfristen.VwGG
+import AustrianLawLean.Alltagsfristen.ZPO
 import AustrianLawLean.Alltagsfristen.ZPOASRUN
 import AustrianLawLean.ALSAG.Befreiungen
 import AustrianLawLean.ALSAG.Beitrag
@@ -1540,6 +1543,7 @@ import AustrianLawLean.EO.Bewilligung7
 import AustrianLawLean.EO.Bewilligungsverfahren54b
 import AustrianLawLean.EO.Buechereintragung350
 import AustrianLawLean.EO.Datenabfrage427
+import AustrianLawLean.EO.DiagrammPfaendung
 import AustrianLawLean.EO.Dienstbarkeit224
 import AustrianLawLean.EO.Drittschuldner292f
 import AustrianLawLean.EO.Drittschuldnererklaerung300a
@@ -3750,6 +3754,7 @@ import AustrianLawLean.IO.AusschussBeschluesse
 import AustrianLawLean.IO.AussonderungSondermasse
 import AustrianLawLean.IO.Bekanntmachung
 import AustrianLawLean.IO.BestandArbeitsvertrag
+import AustrianLawLean.IO.DiagrammPrivatkonkurs
 import AustrianLawLean.IO.Eigenverwaltung
 import AustrianLawLean.IO.Entlohnung
 import AustrianLawLean.IO.Entlohnungsverfahren
@@ -7344,6 +7349,7 @@ import AustrianLawLean.ZPO.Bezirksgericht438
 import AustrianLawLean.ZPO.Bezirksgericht443
 import AustrianLawLean.ZPO.BildungSchiedsgerichts586
 import AustrianLawLean.ZPO.DiagrammAblauf
+import AustrianLawLean.ZPO.DiagrammEinspruch
 import AustrianLawLean.ZPO.DiagrammVerfahrensgang
 import AustrianLawLean.ZPO.DiagrammVerweise
 import AustrianLawLean.ZPO.DiagrammVerweiseDaten

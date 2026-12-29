@@ -29,6 +29,8 @@ drei Wochen zwischen Ladung und vorbereitender Tagsatzung und vier Wochen für d
 
 ## Mahnverfahren
 
+Sie haben einen Zahlungsbefehl bekommen? Aus Sicht der beklagten Partei: [Zahlungsbefehl bekommen: Was tun?](zahlungsbefehl-diagramm.md)
+
 Geht es nur um Geld, höchstens 75 000 Euro, erlässt das Gericht den Zahlungsbefehl ohne Verhandlung, wenn keines dieser Hindernisse vorliegt:
 
 > **§ 244 Abs 1 ZPO:** „In Rechtsstreitigkeiten über Klagen, mit denen ausschließlich die Zahlung eines 75 000 Euro nicht übersteigenden Geldbetrags begehrt wird, hat das Gericht ohne vorhergehende mündliche Verhandlung und ohne Vernehmung des Beklagten einen durch die Unterlassung des Einspruchs bedingten Zahlungsbefehl zu erlassen, sofern nicht ein Zahlungsauftrag zu erlassen ist (§§ 555 bis 559).“
