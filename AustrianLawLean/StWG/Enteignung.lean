@@ -39,9 +39,10 @@ Bescheid der Verwaltungsbehörde enthaltenen Entschädigungsbeträge als vereinb
 
 ## Befunde
 
-* Wien, ohne Leitungsrechte, verlangt nicht, dass Leitungsrechte nicht ausreichen; Vorarlberg verlangt zusätzlich ein
-  öffentliches Interesse am Bestand (`wien_ohne_leitungsrechtsvorbehalt`, `vbg_oeffentliches_interesse`).
-* Im Burgenland entscheidet über die Höhe der Entschädigung das Landesverwaltungsgericht, sonst ein Landesgericht
+* Wien, ohne Leitungsrechte, verlangt nicht, dass Leitungsrechte nicht ausreichen; Vorarlberg verlangt das ebenfalls nicht,
+  dafür ein öffentliches Interesse am Bestand (`wien_ohne_leitungsrechtsvorbehalt`, `vbg_oeffentliches_interesse`).
+* Nur im Burgenland entscheidet über die Höhe der Entschädigung das Landesverwaltungsgericht; sonst ein Landesgericht
+  (beim Bund nur für Enteignungsanträge ab 2005)
   (`gericht_nur_burgenland_lvwg`).
 * Dem Burgenländischen Gesetz fehlt der Satz über die Einlösung eines durch Dienstbarkeiten wertlos werdenden
   Grundstücks; ob sich das Verlangen aus dem EisbEG ergibt, ist offen (`einloesung_bgld_offen`).
@@ -150,14 +151,18 @@ def mit2020 (ereignis ende tag : Datum) : Wertung :=
 def anrufungNachWortlaut (bescheidErlassen angerufen : Datum) : Wertung :=
   mit2020 bescheidErlassen (bescheidErlassen.plusMonate 3) angerufen
 
-/-- § 20 lit c nach OGH 1 Ob 62/21f: Die Frist beginnt erst, wenn das Enteignungsverfahren auch vor den Höchstgerichten
-    beendet ist (`beendet`). Eine frühere Anrufung ist unzulässig, kann aber heilen: `offen`. -/
-def anrufungNachBeendigung (beendet angerufen : Datum) : Wertung :=
-  if Datum.lt angerufen beendet then .offen else mit2020 beendet (beendet.plusMonate 3) angerufen
+/-- § 20 lit c nach OGH 1 Ob 62/21f: Die Frist beginnt erst, wenn der Entschädigungsbescheid erlassen und das
+    Enteignungsverfahren auch vor den Höchstgerichten beendet ist (`beendet`), also am späteren der beiden Tage (lit b: die
+    Entschädigung kann auch in einem gesonderten Bescheid stehen). Eine frühere Anrufung ist unzulässig, kann aber heilen:
+    `offen`. -/
+def anrufungNachBeendigung (bescheidErlassen beendet angerufen : Datum) : Wertung :=
+  let beginn := if Datum.lt beendet bescheidErlassen then bescheidErlassen else beendet
+  if Datum.lt angerufen beginn then .offen else mit2020 beginn (beginn.plusMonate 3) angerufen
 
 /-- § 20 lit c (Wien § 11 Abs 1 lit c, Stmk § 19 lit c, Vbg § 19 lit c): Ist die Anrufung des Gerichts rechtzeitig?
     `beendet` ist der Tag des ungenützten Ablaufs der Frist für Revision oder Beschwerde gegen das Erkenntnis des
-    Verwaltungsgerichts über die Enteignung oder der Wirksamkeit der höchstgerichtlichen Entscheidung (`none`: unbekannt).
+    Verwaltungsgerichts über die Enteignung oder der Wirksamkeit der höchstgerichtlichen Entscheidung (`none`: unbekannt);
+    wird der Enteignungsbescheid nicht bekämpft, der Tag, an dem er unanfechtbar wird.
     Zum Bund folgt das Modell dem OGH; für die Länder, zu denen keine Entscheidung vorliegt, gilt nur, worin Wortlaut und
     diese Auslegung übereinstimmen. -/
 def anrufungRechtzeitig (g : Gesetz) (stichtag bescheidErlassen : Datum) (beendet : Option Datum) (angerufen : Datum) :
@@ -166,9 +171,18 @@ def anrufungRechtzeitig (g : Gesetz) (stichtag bescheidErlassen : Datum) (beende
   else some (match beendet with
     | none => .offen
     | some e =>
-      let spaet := anrufungNachBeendigung e angerufen
+      let spaet := anrufungNachBeendigung bescheidErlassen e angerufen
       if g = .bund then spaet
       else if anrufungNachWortlaut bescheidErlassen angerufen = spaet then spaet else .offen)
+
+/-- § 20 lit b und c: Ergeht der Entschädigungsbescheid gesondert erst nach dem Ende des Enteignungsverfahrens, läuft die
+    Frist ab dem Bescheid. -/
+theorem spaeter_bescheid :
+    anrufungRechtzeitig .bund ⟨2026, 3, 2⟩ ⟨2026, 9, 1⟩ (some ⟨2026, 3, 2⟩) ⟨2026, 10, 1⟩ = some .ja ∧
+      anrufungRechtzeitig .ooe ⟨2026, 3, 2⟩ ⟨2026, 9, 1⟩ (some ⟨2026, 3, 2⟩) ⟨2026, 10, 1⟩ = some .ja ∧
+      anrufungRechtzeitig .bund ⟨2026, 3, 2⟩ ⟨2026, 9, 1⟩ (some ⟨2026, 3, 2⟩) ⟨2026, 6, 1⟩ = some .offen ∧
+      anrufungRechtzeitig .bund ⟨2026, 3, 2⟩ ⟨2026, 9, 1⟩ (some ⟨2026, 3, 2⟩) ⟨2026, 12, 2⟩ = some .nein := by
+  decide
 
 /-- § 20 lit c Satz 3: Darf der Antrag an das Gericht zurückgezogen werden? Nur mit Zustimmung des Antragsgegners. -/
 def rueckziehungZulaessig (g : Gesetz) (stichtag : Datum) (zustimmungGegner : Bool) : Option Bool :=
@@ -179,9 +193,9 @@ def bescheidbetraegeGeltenAlsVereinbart (g : Gesetz) (stichtag : Datum) (andereV
   if giltAm .enteignung g stichtag = false then none
   else some (if g = .ooe then Wertung.ofBool (!andereVereinbarung) else .offen)
 
-/-- § 20 lit d (Annahme: der Bescheid ist erlassen): Steht die Zahlungsbedingung der Vollstreckung nicht entgegen? Erst wenn Betrag oder Sicherstellung ausbezahlt oder gerichtlich
+/-- § 20 lit d (notwendige Bedingung der Vollstreckung; Annahme: der Bescheid ist erlassen): Steht die Zahlungsbedingung der Vollstreckung nicht entgegen? Erst wenn Betrag oder Sicherstellung ausbezahlt oder gerichtlich
     hinterlegt ist. Wien sagt es nicht. -/
-def enteignungVollstreckbar (g : Gesetz) (stichtag : Datum) (bezahltOderHinterlegt : Bool) : Option Wertung :=
+def enteignungZahlungErfuellt (g : Gesetz) (stichtag : Datum) (bezahltOderHinterlegt : Bool) : Option Wertung :=
   if giltAm .enteignung g stichtag = false then none
   else some (if g = .wien then .offen else Wertung.ofBool bezahltOderHinterlegt)
 
@@ -274,9 +288,9 @@ example : rueckziehungZulaessig .wien ⟨2026, 3, 2⟩ true = some true := by de
 example : bescheidbetraegeGeltenAlsVereinbart .ooe ⟨2026, 3, 2⟩ false = some .ja := by decide
 example : bescheidbetraegeGeltenAlsVereinbart .ooe ⟨2026, 3, 2⟩ true = some .nein := by decide
 example : bescheidbetraegeGeltenAlsVereinbart .bund ⟨2026, 3, 2⟩ false = some .offen := by decide
-example : enteignungVollstreckbar .bund ⟨2026, 3, 2⟩ false = some .nein := by decide
-example : enteignungVollstreckbar .stmk ⟨2026, 3, 2⟩ true = some .ja := by decide
-example : enteignungVollstreckbar .wien ⟨2026, 3, 2⟩ true = some .offen := by decide
+example : enteignungZahlungErfuellt .bund ⟨2026, 3, 2⟩ false = some .nein := by decide
+example : enteignungZahlungErfuellt .stmk ⟨2026, 3, 2⟩ true = some .ja := by decide
+example : enteignungZahlungErfuellt .wien ⟨2026, 3, 2⟩ true = some .offen := by decide
 example : rueckuebereignungRechtzeitig .bund ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ ⟨2027, 3, 2⟩ = some .ja := by decide
 example : rueckuebereignungRechtzeitig .bund ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ ⟨2027, 3, 4⟩ = some .nein := by decide
 /-- Verfahren am 2. März 2020 beendet: die drei Monate fielen in das Frühjahr 2020, der 3. Juni 2020 ist offen. -/

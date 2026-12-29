@@ -41,8 +41,8 @@ theorem frage_ooe_anschlag : kundmachungRechtzeitig .ooe ⟨2026, 3, 2⟩ ⟨202
     **Antwort:** Nein. Die Veröffentlichungsfrist beträgt zwei Wochen, begonnen werden darf erst nach ihrem Ablauf
     (§ 5 Abs 6 Vbg), ab dem 19. März. Bei Bohrungen oder Ausästungen kommt die Verständigung des Eigentümers hinzu. -/
 theorem frage_vbg_vorarbeiten :
-    vbgBeginnZulaessig ⟨2026, 3, 4⟩ ⟨2026, 3, 4⟩ ⟨2026, 3, 18⟩ = some .nein ∧
-      vbgBeginnZulaessig ⟨2026, 3, 4⟩ ⟨2026, 3, 4⟩ ⟨2026, 3, 19⟩ = some .ja := by
+    vbgSperreAbgelaufen ⟨2026, 3, 4⟩ ⟨2026, 3, 4⟩ ⟨2026, 3, 18⟩ = some .nein ∧
+      vbgSperreAbgelaufen ⟨2026, 3, 4⟩ ⟨2026, 3, 4⟩ ⟨2026, 3, 19⟩ = some .ja := by
   decide
 
 /-- **Frage:** Im Burgenland ist die Baubewilligung am 10. Jänner 2024 rechtskräftig geworden, bis 1. März 2027 wurde
@@ -63,8 +63,8 @@ theorem frage_vbg_unterbrechung :
       unterbrechungErloschen .bund beispielAnker ⟨2027, 1, 12⟩ none .nein none .nein = some .nein := by
   decide
 
-/-- **Frage:** Die steirische Behörde hat die Frist für den Baubeginn (10. Jänner 2027) rechtzeitig angesucht um zwei Jahre
-    verlängert. Steht fest, ob die Bewilligung am 1. März 2027 erloschen ist?
+/-- **Frage:** Auf ein rechtzeitiges Ansuchen hat die steirische Behörde die Frist für den Baubeginn (10. Jänner 2027) um zwei
+    Jahre verlängert. Steht fest, ob die Bewilligung am 1. März 2027 erloschen ist?
     **Antwort:** Offen. Die Behörde darf höchstens um ein Jahr verlängern (§ 9 Abs 3 Stmk); ein Bescheid, der darüber
     hinausgeht, ist im Modell weder wirksam noch unwirksam. -/
 theorem frage_stmk_verlaengerung :
@@ -72,7 +72,7 @@ theorem frage_stmk_verlaengerung :
       (some ⟨⟨2026, 12, 1⟩, .ja, some ⟨2029, 1, 10⟩⟩) = some .offen := by
   decide
 
-/-- **Frage:** Muss ich in Wien ein Leitungsrecht auf meinem Grundstück dulden?
+/-- **Frage:** Muss ich für eine Leitung, die nur in Wien liegt, ein Leitungsrecht auf meinem Grundstück dulden?
     **Antwort:** Nein, ein Leitungsrecht gibt es nach dem Wiener Starkstromwegegesetz nicht. Möglich ist die Enteignung
     (§ 10), wenn der dauernde Bestand der Anlage sie erfordert. -/
 theorem frage_wien_leitungsrecht : einraeumung .wien ⟨2026, 3, 2⟩ beispielAntrag = some .nichtGeregelt := by decide
@@ -95,7 +95,7 @@ theorem frage_tirol : anwendung { beispielUeberGrenze with laender := [.tirol] }
 /-- **Frage:** Darf ein Enteignungsbescheid nach dem Bundesgesetz vollstreckt werden, bevor die Entschädigung bezahlt ist?
     **Antwort:** Nein. Vorher muss die Entschädigung oder die vorläufige Sicherstellung an den Enteigneten ausbezahlt oder
     gerichtlich hinterlegt sein (§ 20 lit d). -/
-theorem frage_vollstreckbar : enteignungVollstreckbar .bund ⟨2026, 3, 2⟩ false = some .nein := by decide
+theorem frage_vollstreckbar : enteignungZahlungErfuellt .bund ⟨2026, 3, 2⟩ false = some .nein := by decide
 
 /-- **Frage:** Droht in Oberösterreich für eine ohne Bewilligung errichtete Leitung eine Geldstrafe bis 2 200 Euro?
     **Antwort:** Ja (§ 23 Abs 1 Oö), oder Arrest bis zu sechs Wochen. -/

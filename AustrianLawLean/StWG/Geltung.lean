@@ -55,7 +55,8 @@ nicht anzuwenden ist (Stmk § 24a Abs 1: vor dem 19. Februar 1999 bestehende; O�
 `vonBewilligungAusgenommen` setzt eine danach errichtete Anlage voraus; die Behördenzuständigkeit; das Vorprüfungsverfahren (§ 4);
 Bewilligungsansuchen (§ 6); die Abstimmungs- und Anhörungsregeln des § 7; die Leitungsdokumentation; das Grundsatzgesetz; die
 Zugehörigkeit der Leitungsanlagen (Bund § 22, nach § 28 Abs 4 auch für Altanlagen); der Übergang der Bewilligung auf
-Erwerber (Vbg § 7 Abs 6).
+Erwerber (Vbg § 7 Abs 6); Wien § 7 Abs 3 (ohne Bewilligung errichtete Anlagen sind zu beseitigen) und § 14b Abs 2
+(Pflichten des Betreibers bei der Kontrolle).
 
 Keine Rechtsauskunft. Siehe README.
 -/

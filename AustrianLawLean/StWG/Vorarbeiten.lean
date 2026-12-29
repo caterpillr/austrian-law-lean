@@ -38,10 +38,8 @@ behindern, besteht kein Entschädigungsanspruch.“
 
 * Der Vorlauf der Kundmachung vor den Vorarbeiten ist im Burgenland, in Oberösterreich und beim Bund eine Woche, in
   der Steiermark vier Wochen; Wien kennt keinen, Vorarlberg hat eine zweiwöchige
-  Veröffentlichungsfrist (`vorlaufKundmachung_stmk_viermal`).
-* In der Steiermark ist die Frist der Vorarbeiten auf drei Jahre begrenzt (Verlängerung um höchstens ein Jahr, ohne
-  Satz); die anderen Gesetze nennen keine Höchstdauer (`stmk_frist_hoechstens_drei_jahre`).
-* Die Vorlaufzeit vor dem Baubeginn ist in Oberösterreich doppelt so lang wie beim Bund.
+  Veröffentlichungsfrist (`vorlaufKundmachung`).
+* In der Steiermark ist die Frist der Vorarbeiten auf drei Jahre begrenzt (Verlängerung um höchstens ein Jahr); die anderen Gesetze nennen keine Höchstdauer (`stmk_frist_hoechstens_drei_jahre`).
 
 ## Lesarten
 
@@ -62,15 +60,16 @@ kann (Vbg § 5 Abs 8 nimmt Hypothekargläubiger aus).
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: §§ 5 und 8 Starkstromwegegesetze (Vorarbeiten, Baubeginn) | `vorlaufKundmachung_stmk_viermal`, `stmk_frist_hoechstens_drei_jahre`, `vorlauf_eingehalten`
+-- Modultabelle: §§ 5 und 8 Starkstromwegegesetze (Vorarbeiten, Baubeginn) | `stmk_frist_hoechstens_drei_jahre`, `vorlauf_eingehalten`
 
 namespace AustrianLawLean.StWG
 
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
-/-- Wie viele Tage vor dem Beginn der Vorarbeiten die Kundmachung durch Anschlag spätestens erfolgen muss (§ 5 Abs 3).
-    Wien: keine solche Regel; Vorarlberg: stattdessen eine Veröffentlichungsfrist (`vbgBeginnZulaessig`). -/
+/-- Wie viele Tage vor dem Beginn der Vorarbeiten die Kundmachung spätestens erfolgen muss (§ 5 Abs 3; Oberösterreich verlangt
+    keinen Anschlag).
+    Wien: keine solche Regel; Vorarlberg: stattdessen eine Veröffentlichungsfrist (`vbgSperreAbgelaufen`). -/
 def vorlaufKundmachung : Gesetz → Option Nat
   | .bund => some 7
   | .ooe => some 7
@@ -103,9 +102,10 @@ def kundmachungRechtzeitig (g : Gesetz) (stichtag kundgemacht beginn : Datum) : 
     | some tage => some (vorlaufGewahrt tage kundgemacht beginn)
     | none => some .offen
 
-/-- Vorarlberg § 5 Abs 6: Beginn erst nach Ablauf der zweiwöchigen Veröffentlichungsfrist ab `veroeffentlicht`. Vor dem
+/-- Vorarlberg § 5 Abs 6 (notwendige Bedingung; die Verständigung nach Abs 7 und die Bewilligung prüft diese Funktion nicht):
+    Beginn erst nach Ablauf der zweiwöchigen Veröffentlichungsfrist ab `veroeffentlicht`. Vor dem
     1. Juli 2022 begonnene Kundmachungen laufen nach altem Recht (§ 27 Abs 3), hier `none`. -/
-def vbgBeginnZulaessig (stichtag veroeffentlicht beginn : Datum) : Option Wertung :=
+def vbgSperreAbgelaufen (stichtag veroeffentlicht beginn : Datum) : Option Wertung :=
   if giltAm .vorarbeiten .vbg stichtag = false || giltAm .vorarbeiten .vbg veroeffentlicht = false then none
   else some (match fristOffen (veroeffentlicht.plusTage 14) beginn with
     | .ja => .nein
@@ -182,7 +182,7 @@ theorem vorlauf_eingehalten (tage : Nat) (kundgemacht beginn : Datum) (hj : 2000
   have h2 : ¬ beginn.jahr < 2000 := by omega
   simp [vorlaufGewahrt, h1, h2, h, hw]
 
-/-- Die Steiermark verlangt den vierfachen Vorlauf des Bundes. -/
+/-- Ausgewiesen (entfaltet die Tabelle): Die Steiermark verlangt den vierfachen Vorlauf des Bundes. -/
 theorem vorlaufKundmachung_stmk_viermal :
     vorlaufKundmachung .stmk = (vorlaufKundmachung .bund).map (· * 4) := rfl
 
@@ -206,9 +206,9 @@ example : vorlaufGewahrt 7 ⟨1999, 3, 1⟩ ⟨1999, 3, 20⟩ = .offen := by dec
 example : kundmachungRechtzeitig .wien ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ ⟨2026, 3, 9⟩ = some .offen := by decide
 example : kundmachungRechtzeitig .bund ⟨1960, 1, 1⟩ ⟨2026, 3, 2⟩ ⟨2026, 3, 9⟩ = none := by decide
 /-- Veröffentlicht am Mittwoch, 4. März 2026: der 18. März ist der letzte Tag der Frist. -/
-example : vbgBeginnZulaessig ⟨2026, 3, 4⟩ ⟨2026, 3, 4⟩ ⟨2026, 3, 18⟩ = some .nein := by decide
-example : vbgBeginnZulaessig ⟨2026, 3, 4⟩ ⟨2026, 3, 4⟩ ⟨2026, 3, 19⟩ = some .ja := by decide
-example : vbgBeginnZulaessig ⟨1970, 1, 1⟩ ⟨2026, 3, 4⟩ ⟨2026, 3, 19⟩ = none := by decide
+example : vbgSperreAbgelaufen ⟨2026, 3, 4⟩ ⟨2026, 3, 4⟩ ⟨2026, 3, 18⟩ = some .nein := by decide
+example : vbgSperreAbgelaufen ⟨2026, 3, 4⟩ ⟨2026, 3, 4⟩ ⟨2026, 3, 19⟩ = some .ja := by decide
+example : vbgSperreAbgelaufen ⟨1970, 1, 1⟩ ⟨2026, 3, 4⟩ ⟨2026, 3, 19⟩ = none := by decide
 example : vbgVerstaendigungGewahrt ⟨2026, 3, 4⟩ .ja ⟨2026, 3, 4⟩ ⟨2026, 3, 18⟩ = some .ja := by decide
 example : vbgVerstaendigungGewahrt ⟨2026, 3, 4⟩ .ja ⟨2026, 3, 4⟩ ⟨2026, 3, 11⟩ = some .nein := by decide
 example : vbgVerstaendigungGewahrt ⟨2026, 3, 4⟩ .nein ⟨2026, 3, 4⟩ ⟨2026, 3, 5⟩ = some .ja := by decide

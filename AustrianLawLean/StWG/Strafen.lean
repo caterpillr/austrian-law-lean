@@ -99,7 +99,7 @@ private def wienRahmen (erschwerend : Bool) : Strafbarkeit := .rahmen ⟨210000,
 
 /-- Die Strafbestimmungen: welcher Rahmen gilt für den Verstoß. `erschwerend` hebt in Vorarlberg den Geldrahmen und erlaubt
     in Wien den Arrest neben der Geldstrafe. Vorarlberg kennt keine gesetzliche Abtragungspflicht: Strafbar ist erst das
-    Zuwiderhandeln gegen einen Auftrag der Behörde (§ 23 Abs 1 lit i), den das Delikt nicht angibt (`offen`). -/
+    Zuwiderhandeln gegen einen Auftrag der Behörde (§ 23 Abs 1 lit i), den das Delikt nicht angibt (`offen`). Wien spricht von erschwerenden, Vorarlberg von besonders erschwerenden Umständen; ob sie vorliegen, ist Eingabe. -/
 def strafrahmen (g : Gesetz) (stichtag : Datum) (d : Delikt) (erschwerend : Bool) : Option Strafbarkeit :=
   if giltAm .strafe g stichtag = false then none
   else some (match g, d with

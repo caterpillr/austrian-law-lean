@@ -146,7 +146,7 @@ def entzugGeschuldet (g : Gesetz) (stichtag : Datum) (antragDesBelasteten : Bool
 /-- § 14 Abs 3 (Bund, Oö, Bgld): Schuldet der bisher Belastete Vergütung, weil die geltend gemachte Benützung nicht
     innerhalb von 18 Monaten ab Rechtskraft des Entziehungsbescheides erfolgt ist? -/
 def verguetungNachEntzug (g : Gesetz) (heute rechtskraft : Datum) (benuetzungAm : Option Datum) : Option Wertung :=
-  if giltAm .leitungsrecht g heute = false then none
+  if giltAm .leitungsrecht g heute = false || benuetzungAm.any (fun t => Datum.lt heute t) then none
   else match g with
     | .bund | .ooe | .bgld =>
       let bis := benuetzungAm.getD heute
@@ -181,7 +181,7 @@ def vbgStreitfrageRechtzeitig (stichtag eingelangt anhaengigSeit : Datum) : Opti
 /-- Vbg § 14 Abs 3: Schadenersatz des Belasteten, wenn die angezeigte Nutzung nicht innerhalb von zwei Jahren nach den
     Vorkehrungen erfolgt. -/
 def vbgSchadenersatzDesBelasteten (heute vorkehrungen : Datum) (nutzungAm : Option Datum) : Option Wertung :=
-  if giltAm .leitungsrecht .vbg heute = false then none
+  if giltAm .leitungsrecht .vbg heute = false || nutzungAm.any (fun t => Datum.lt heute t) then none
   else some (Wertung.nicht (fristOffen (vorkehrungen.plusJahre 2) (nutzungAm.getD heute)))
 
 /-- § 17 (Bund, Bgld), § 16 (Stmk, Vbg), § 21 Abs 2 (Oö): Entschädigung für die Beschränkung durch Leitungsrechte. Vorarlberg
@@ -218,6 +218,17 @@ theorem selbst_ausaesten_nach_monat (g : Gesetz) (stichtag e tag : Datum) (gefah
     (h : fristOffen (e.plusMonate 1) tag = .nein) :
     darfSelbstAusaesten g stichtag (some e) tag gefahr true false = some .ja := by
   simp [darfSelbstAusaesten, hs, hg, hv, h, Wertung.nicht, Wertung.oder]
+
+/-- Vor dem Ende des Monats darf der Berechtigte ohne Gefahr im Verzug nicht selbst ausästen. -/
+theorem selbst_ausaesten_vor_monat (g : Gesetz) (stichtag e tag : Datum)
+    (hg : g ≠ .wien) (hv : g ≠ .vbg) (hs : giltAm .leitungsrecht g stichtag = true)
+    (h : fristOffen (e.plusMonate 1) tag = .ja) :
+    darfSelbstAusaesten g stichtag (some e) tag .nein true false = some .nein := by
+  simp [darfSelbstAusaesten, hs, hg, hv, h, Wertung.nicht, Wertung.oder]
+
+/-- Beispiel: Aufforderung am 2. März 2026, ohne Gefahr am 16. März: nein. -/
+example : darfSelbstAusaesten .bund ⟨2026, 3, 2⟩ (some ⟨2026, 3, 2⟩) ⟨2026, 3, 16⟩ .nein true false = some .nein :=
+  selbst_ausaesten_vor_monat _ _ _ _ (by decide) (by decide) (by decide) (by decide)
 
 /-- Ein Antrag, bei dem alle Voraussetzungen erfüllt sind. -/
 def beispielAntrag : Leitungsantrag :=

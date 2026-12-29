@@ -106,7 +106,8 @@ structure Ansuchen where
   gestellt : Datum
   /-- Liegen die Gründe des Gesetzes vor (Planungs- oder Bauarbeiten, in Stmk und Vbg auch weitere)? -/
   gruende : Wertung
-  /-- Neues Ende, wenn die Behörde verlängert hat. -/
+  /-- Neues Ende, wenn die Behörde verlängert hat. Ein abgelehntes Ansuchen wird nicht übergeben (`ansuchen := none`):
+  `none` in diesem Feld heißt noch nicht entschieden. -/
   bewilligtBis : Option Datum
 
 /-- Ist das Ansuchen vor Fristablauf gestellt und noch nicht abgelehnt? Ein Ansuchen ohne Gründe zählt nicht. -/
@@ -147,7 +148,7 @@ def bgldHemmungHoechstens (anker ende : Datum) : Nat :=
     dem Ende, steht der Ablauf nicht fest. -/
 def vielleichtGehemmt (g : Gesetz) (anker ende tag : Datum) : Bool :=
   g = .bgld && bgldHemmungHoechstens anker ende != 0 &&
-    Datum.le tag (ende.plusTage (bgldHemmungHoechstens anker ende))
+    fristOffen (ende.plusTage (bgldHemmungHoechstens anker ende)) tag != .nein
 
 /-- § 10 Abs 1 lit a und b, Abs 2 lit a: der Stand einer Frist ab `anker` am Tag `stichtag`. `ereignis` ist der Tag der
     Handlung (Baubeginn, Fertigstellungsanzeige, Betriebsaufnahme), falls gesetzt; ein Tag nach dem `stichtag` ist eine
@@ -193,7 +194,7 @@ def fristStand (g : Gesetz) (f : Frist) (anker stichtag : Datum) (ereignis : Opt
 def unterbrechungErloschen (g : Gesetz) (beginn stichtag : Datum) (wiederaufnahme : Option Datum)
     (unbegruendetFestgestellt : Wertung) (verlaengertBis : Option Datum) (ansuchenOffen : Wertung) :
     Option Wertung :=
-  if giltAm .erloeschen g stichtag = false then none
+  if giltAm .erloeschen g stichtag = false || wiederaufnahme.any (fun w => Datum.lt stichtag w) then none
   else
     let bis := wiederaufnahme.getD stichtag
     let drei := beginn.plusJahre 3
@@ -273,6 +274,11 @@ example : fristStand .bgld .baubeginn ⟨2019, 3, 1⟩ ⟨2022, 9, 13⟩ none no
 example : fristStand .bgld .baubeginn ⟨2019, 3, 1⟩ ⟨2022, 9, 14⟩ none none = some .erloschen := by decide +kernel
 /-- Eine Frist, die erst nach dem 31. Mai 2021 begann, war nicht gehemmt. -/
 example : bgldHemmungHoechstens ⟨2021, 6, 1⟩ ⟨2024, 6, 1⟩ = 0 := by decide +kernel
+
+/-- Burgenland: Endet die Frist samt der höchstmöglichen Hemmung an einem Samstag, steht der Ablauf auch am folgenden
+    Montag noch nicht fest. -/
+example : fristStand .bgld .baubeginn ⟨2019, 3, 5⟩ ⟨2022, 9, 19⟩ none none = some .offen := by decide
+example : unterbrechungErloschen .bund ⟨2024, 1, 10⟩ ⟨2027, 1, 12⟩ (some ⟨2027, 2, 1⟩) .ja none .nein = none := by decide
 
 /-- Baubewilligung rechtskräftig am Mittwoch, 10. Jänner 2024: Frist für den Baubeginn bis 10. Jänner 2027 (Sonntag),
     für den 11. Jänner offen, ab 12. Jänner erloschen. -/

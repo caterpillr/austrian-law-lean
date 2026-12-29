@@ -48,12 +48,11 @@ theorem leitungsrecht_und_entschaedigung :
       entschaedigungLeitungsrecht .ooe ⟨2026, 3, 2⟩ .ja true = some .ja := by
   decide
 
-/-- Rechtskraft am 10. Jänner 2024, kein Baubeginn bis 1. März 2027: Die Baubewilligung ist erloschen. Damit endet auch das
-    Leitungsrecht (§ 15 Abs 3), und die Anlage ist auf Aufforderung des Eigentümers abzutragen. -/
+/-- Rechtskraft der Baubewilligung am 1. Juni 2026, kein Baubeginn bis 2. Juli 2029: Die Baubewilligung ist erloschen. Damit
+    endet auch das Leitungsrecht (§ 15 Abs 3). -/
 theorem folge_untaetigkeit :
-    fristStand .ooe .baubeginn ⟨2024, 1, 10⟩ ⟨2027, 3, 1⟩ none none = some .erloschen ∧
-      leitungsrechtWirksam .ooe ⟨2027, 3, 1⟩ .ja = some .nein ∧
-      abtragungGeschuldet .ooe ⟨2027, 3, 1⟩ true false false .offen .offen = some .ja := by
+    fristStand .ooe .baubeginn ⟨2026, 6, 1⟩ ⟨2029, 7, 2⟩ none none = some .erloschen ∧
+      leitungsrechtWirksam .ooe ⟨2029, 7, 2⟩ .ja = some .nein := by
   decide
 
 end AustrianLawLean.Faelle.Starkstromleitung
