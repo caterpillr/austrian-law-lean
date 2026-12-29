@@ -55,7 +55,7 @@ theorem frage_vertretung : Kinderbetreuungszulagen.vertretungCent 16180 30 = 0 :
 
 /-- **Frage:** Sie sind pädagogische Fachkraft (ki1, Stufe 12) in einer Integrationsgruppe mit den besonderen
     Anstellungserfordernissen. Gibt es eine Zulage?
-    **Antwort:** Ja, 326,70 Euro im Monat (Beträge seit 1. Juli 2026; September 2026). -/
+    **Antwort:** Ja, 326,70 Euro im Monat (Beträge seit 1. Juli 2026; September 2026; voller Betrag, bei Teilzeit nicht gerechnet). -/
 theorem frage_integrationszulage :
     Kinderbetreuungszulagen.integrationCent ⟨2026, 9, 1⟩ .ki1 true true 12 = some 32670 := by decide
 

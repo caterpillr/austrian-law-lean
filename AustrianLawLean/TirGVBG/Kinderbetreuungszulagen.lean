@@ -24,9 +24,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Gesucht am 29. Dezember 2026 in den Rechtssätzen (Norm ‚G-VBG Tir 2012‘ mit §§ 107, 108, 122, 123, 128, 130) der Justiz, für § 122 auch des
-Landesverwaltungsgerichts, und mit den Wörtern ‚Modellstelle Rückstufung Vertragsbedienstete‘: keine Entscheidung zum G-VBG
-2012.
+Gesucht am 29. Dezember 2026 in den Rechtssätzen der Justiz zur Norm ‚G-VBG Tir 2012‘ für §§ 107 und 108: keine Treffer.
 
 ## Geltungsbeginn
 
@@ -44,7 +42,8 @@ Beträge wurden bisher fast jedes Jahr geändert: Für spätere Monate gilt das 
 * Die Einstufung in die Entlohnungsgruppen ki1 und ki2 und die Stufe: Eingaben.
 * Ob die Anstellungserfordernisse nach § 31 Abs 1 lit d oder e des Tiroler Kinderbildungs- und
   Kinderbetreuungsgesetzes erfüllt sind und eine Integrationsgruppe im Sinn des § 2 Abs 6 betreut wird: Tatsachen.
-* Teilzeit und Aliquotierung der Zulagen (das Gesetz sagt an dieser Stelle nichts).
+* Teilzeit: Die Beträge sind die vollen Tabellenwerte. Ob die Zulagen bei Teilbeschäftigung nach § 49 (mit § 37)
+  anteilig gebühren, rechnet das Modell nicht.
 -/
 
 -- Modultabelle: §§ 107, 108 G-VBG 2012 Tirol: Dienstzulagen für Leitung und Integrationsgruppen | `vertretung_bis_tag_dreissig`, `leitung_monoton_gruppe`
@@ -126,13 +125,23 @@ example : vertretungCent 51430 30 = 0 := vertretung_bis_tag_dreissig 51430 30 (b
 example : vertretungCent 30000 31 = 1000 ∧ vertretungCent 30000 60 = 30000 := by decide +kernel
 
 /-- § 107 Abs 3 und 4: Mehr geleitete Gruppen bringen in jeder Stufe und Entlohnungsgruppe nie weniger. -/
-theorem leitung_monoton_gruppe (g : Gruppe) (s : Nat) (hs : s = 1 ∨ s = 11 ∨ s = 16) (n : Nat) (h1 : 1 ≤ n)
-    (h2 : n ≤ 5) : (leitungCent stand g n s).getD 0 ≤ (leitungCent stand g (n + 1) s).getD 0 := by
+theorem leitung_monoton_gruppe (g : Gruppe) (s : Nat) (hs : 1 ≤ s) (n : Nat) (h1 : 1 ≤ n) (h2 : n ≤ 5) :
+    (leitungCent stand g n s).getD 0 ≤ (leitungCent stand g (n + 1) s).getD 0 := by
+  have h0 : (s == 0) = false := by simp; omega
   have : n = 1 ∨ n = 2 ∨ n = 3 ∨ n = 4 ∨ n = 5 := by omega
-  rcases this with rfl | rfl | rfl | rfl | rfl <;> rcases hs with rfl | rfl | rfl <;> cases g <;> decide
+  have hsp : spalte s = 0 ∨ spalte s = 1 ∨ spalte s = 2 := by
+    unfold spalte; split
+    · exact .inl rfl
+    · split
+      · exact .inr (.inl rfl)
+      · exact .inr (.inr rfl)
+  have hd : Datum.lt stand ⟨2026, 7, 1⟩ = false := by decide
+  unfold leitungCent
+  simp only [h0, hd, Bool.or_self, Bool.false_eq_true, ite_false]
+  rcases this with rfl | rfl | rfl | rfl | rfl <;> rcases hsp with h | h | h <;> rw [h] <;> cases g <;> decide
 
-example : (leitungCent stand .ki2 2 11).getD 0 ≤ (leitungCent stand .ki2 3 11).getD 0 :=
-  leitung_monoton_gruppe .ki2 11 (by decide) 2 (by decide) (by decide)
+example : (leitungCent stand .ki2 2 12).getD 0 ≤ (leitungCent stand .ki2 3 12).getD 0 :=
+  leitung_monoton_gruppe .ki2 12 (by decide) 2 (by decide) (by decide)
 
 /-- § 107: Die Spalten: Stufe 10 und 11, 15 und 16 sind die Grenzen. -/
 theorem spalten_grenzen :
@@ -140,13 +149,24 @@ theorem spalten_grenzen :
       leitungCent stand .ki1 6 16 = some 59190 ∧ leitungCent stand .ki2 1 1 = some 13470 ∧ leitungCent stand .ki2 0 1 = none ∧
       leitungCent stand .ki1 1 0 = none := by decide
 
-/-- § 107 Abs 3 und 4: In jeder Zelle liegt ki1 über ki2. -/
-theorem ki1_mehr (n s : Nat) (h1 : 1 ≤ n) (h2 : n ≤ 6) (hs : s = 1 ∨ s = 11 ∨ s = 16) :
+/-- § 107 Abs 3 und 4: In jeder Stufe und Dienstzulagengruppe liegt ki1 über ki2. -/
+theorem ki1_mehr (n s : Nat) (h1 : 1 ≤ n) (h2 : n ≤ 6) (hs : 1 ≤ s) :
     (leitungCent stand .ki2 n s).getD 0 < (leitungCent stand .ki1 n s).getD 0 := by
+  have h0 : (s == 0) = false := by simp; omega
   have : n = 1 ∨ n = 2 ∨ n = 3 ∨ n = 4 ∨ n = 5 ∨ n = 6 := by omega
-  rcases this with rfl | rfl | rfl | rfl | rfl | rfl <;> rcases hs with rfl | rfl | rfl <;> decide
+  have hsp : spalte s = 0 ∨ spalte s = 1 ∨ spalte s = 2 := by
+    unfold spalte; split
+    · exact .inl rfl
+    · split
+      · exact .inr (.inl rfl)
+      · exact .inr (.inr rfl)
+  have hd : Datum.lt stand ⟨2026, 7, 1⟩ = false := by decide
+  unfold leitungCent
+  simp only [h0, hd, Bool.or_self, Bool.false_eq_true, ite_false]
+  rcases this with rfl | rfl | rfl | rfl | rfl | rfl <;> rcases hsp with h | h | h <;> rw [h] <;> decide
 
-example : (leitungCent stand .ki2 4 16).getD 0 < (leitungCent stand .ki1 4 16).getD 0 := ki1_mehr 4 16 (by decide) (by decide) (by decide)
+example : (leitungCent stand .ki2 4 17).getD 0 < (leitungCent stand .ki1 4 17).getD 0 :=
+  ki1_mehr 4 17 (by decide) (by decide) (by decide)
 
 /-- §§ 107 und 108: Die Beträge gelten ab Juli 2026; für Juni 2026 rechnet das Modell nicht. -/
 theorem betraege_ab_juli_2026 :
@@ -161,12 +181,18 @@ theorem integration_grenzen :
       integrationCent stand .ki2 true true 12 = some 27440 ∧ integrationCent stand .ki1 true false 12 = none ∧
       integrationCent stand .ki1 false true 12 = none := by decide
 
-/-- § 108: ki1 liegt in jeder Stufengruppe über ki2. -/
-theorem integration_ki1_mehr (s : Nat) (hs : s = 1 ∨ s = 6 ∨ s = 12) :
+/-- § 108: ki1 liegt in jeder Stufe über ki2. -/
+theorem integration_ki1_mehr (s : Nat) (hs : 1 ≤ s) :
     (integrationCent stand .ki2 true true s).getD 0 < (integrationCent stand .ki1 true true s).getD 0 := by
-  rcases hs with rfl | rfl | rfl <;> decide
+  have h0 : (s == 0) = false := by simp; omega
+  have hd : Datum.lt stand ⟨2026, 7, 1⟩ = false := by decide
+  unfold integrationCent
+  simp only [h0, hd, Bool.not_true, Bool.or_self, Bool.false_eq_true, ite_false, Option.getD_some]
+  split
+  · decide
+  · split <;> decide
 
-example : (integrationCent stand .ki2 true true 6).getD 0 < (integrationCent stand .ki1 true true 6).getD 0 :=
-  integration_ki1_mehr 6 (by decide)
+example : (integrationCent stand .ki2 true true 9).getD 0 < (integrationCent stand .ki1 true true 9).getD 0 :=
+  integration_ki1_mehr 9 (by decide)
 
 end AustrianLawLean.TirGVBG.Kinderbetreuungszulagen

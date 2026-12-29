@@ -42,9 +42,9 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Gesucht am 29. Dezember 2026 in den Rechtssätzen (Norm ‚G-VBG Tir 2012‘ mit §§ 107, 108, 122, 123, 128, 130) der Justiz, für § 122 auch des
-Landesverwaltungsgerichts, und mit den Wörtern ‚Modellstelle Rückstufung Vertragsbedienstete‘: keine Entscheidung zum G-VBG
-2012.
+Gesucht am 29. Dezember 2026 in den Rechtssätzen der Justiz zur Norm ‚G-VBG Tir 2012‘ für §§ 128 und 130 und mit den
+Wörtern ‚Modellstelle Rückstufung Vertragsbedienstete‘ beim Landesverwaltungsgericht: keine Treffer. §§ 117, 127, 129 und
+139 nicht eigens abgefragt.
 
 **Analogie, nicht zum G-VBG:** OLG Innsbruck 13 Ra 17/23g, 30. August 2023 (RI0100180), hält die Zuordnung zu Modellfunktion und
 Modellstelle nach § 40 des Tiroler Landesbedienstetengesetzes für zwingendes Recht. Das Modell rechnet die Zuordnung nicht,
@@ -59,7 +59,8 @@ für Verwendungsänderungen vor dem 4. Jänner 2020 `offen`.
 
 * **Eine Höherstufung um zwei Klassen ist auf Probe (`probejahr_grenze`):** Sie gilt ein Jahr als befristet; ändert die
   Gemeinde innerhalb des Jahres nichts, wird sie unbefristet.
-* **Die Höherstufung verschiebt den Stichtag nie nach vorne (`hoeherstufung_nie_frueher`):** Anrechenbar ist höchstens die
+* **Die Anrechnung allein verschiebt den Stichtag nie nach vorne (`hoeherstufung_nie_frueher`):** Die Sonderregel für die
+  Stufe 1 kann ihn dagegen nach vorne setzen (`neuer_stichtag_grenze`). Anrechenbar ist höchstens die
   für die neue Stelle geforderte Erfahrungszeit, die zugleich abgezogen wird. Das gilt in der Lesart, dass die
   Einstufung als Verschiebung des Stichtags gerechnet wird.
 * **Wer selbst wegen eines Kindes die Stunden verringert, kann unter zwei Regeln fallen (`teilzeit_und_eigenes_interesse`):**
@@ -244,11 +245,14 @@ structure Gruende where
   erwartungenNichtErfuellt : Bool
   /-- lit d Z 2: Pflichtverletzung, und eine weitere Belassung scheint nicht vertretbar -/
   pflichtverletzungUnvertretbar : Wertung
+  /-- lit d: ein anderer von der Person zu vertretender Grund („insbesondere“ nennt Z 1 und Z 2 nur als Beispiele) -/
+  sonstigerVertretbarerGrund : Wertung
 
 /-- § 130 Abs 2: die Gründe zu vertreten (lit d).
     @key 20000488/p130/abs2/litd -/
 def vertreten (g : Gruende) : Wertung :=
-  Wertung.oder (Wertung.ofBool g.erwartungenNichtErfuellt) g.pflichtverletzungUnvertretbar
+  Wertung.oder (Wertung.ofBool g.erwartungenNichtErfuellt)
+    (Wertung.oder g.pflichtverletzungUnvertretbar g.sonstigerVertretbarerGrund)
 
 /-- § 130 Abs 2: ob eine Rückstufung nach Abs 1 zulässig ist, also ein Grund nach lit a bis d vorliegt. Änderungen der
     Organisation, des Interesses des Dienstgebers oder eine nicht vorsätzlich herbeigeführte Krankheit sind keine Gründe.
@@ -338,6 +342,11 @@ theorem neuer_stichtag_grenze :
     neuerStichtag ⟨2026, 1, 1⟩ ⟨2027, 1, 1⟩ = some ⟨2026, 1, 1⟩ ∧ neuerStichtag ⟨2026, 1, 1⟩ ⟨2026, 1, 1⟩ =
       some ⟨2026, 1, 1⟩ ∧ neuerStichtag ⟨2026, 1, 1⟩ ⟨2025, 1, 1⟩ = some ⟨2025, 1, 1⟩ := by decide +kernel
 
+/-- § 128 Abs 1 letzter Satz: die Zwei-Jahres-Grenze. -/
+theorem zwei_jahres_grenze :
+    neuerStichtag ⟨2026, 1, 1⟩ ⟨2026, 3, 31⟩ = some ⟨2026, 3, 31⟩ ∧
+      neuerStichtag ⟨2026, 1, 1⟩ ⟨2026, 4, 1⟩ = some ⟨2026, 1, 1⟩ := by decide +kernel
+
 /-- § 129: Die Stufe sinkt durch den Wechsel nie. -/
 theorem wechsel_nie_tiefer (derzeit rechnerisch : Nat) : derzeit ≤ (gleicheKlasse derzeit rechnerisch).1 := by
   unfold gleicheKlasse
@@ -349,7 +358,7 @@ example : 5 ≤ (gleicheKlasse 5 3).1 := wechsel_nie_tiefer 5 3
 example : gleicheKlasse 5 3 = (5, true) ∧ gleicheKlasse 3 5 = (5, false) := by decide
 
 /-- Keiner der Gründe. -/
-def musterOhneGrund : Gruende := ⟨false, .nein, false, false, .nein⟩
+def musterOhneGrund : Gruende := ⟨false, .nein, false, false, .nein, .nein⟩
 
 /-- § 130 Abs 3: Ohne Grund nach Abs 2 bleibt das bisherige Entgelt, solange das neue darunter liegt. -/
 theorem bedingte_rueckstufung (alt neu : Nat) (h : neu ≤ alt) :
@@ -380,6 +389,11 @@ theorem vertreten_oder_nicht :
     rueckstufungZulaessig { musterOhneGrund with erwartungenNichtErfuellt := true } = .ja ∧
       rueckstufungZulaessig musterOhneGrund = .nein ∧
       rueckstufungZulaessig { musterOhneGrund with pflichtverletzungUnvertretbar := .offen } = .offen := by decide
+
+/-- § 130 Abs 2 lit d: Auch ein anderer zu vertretender Grund als die beiden Beispiele macht die Rückstufung zulässig. -/
+theorem anderer_vertretbarer_grund :
+    rueckstufungZulaessig { musterOhneGrund with sonstigerVertretbarerGrund := .ja } = .ja ∧
+      wahrungBleibt false { musterOhneGrund with sonstigerVertretbarerGrund := .ja } = .nein := by decide
 
 /-- § 130 Abs 5: Die Wahrung bleibt ohne Grund, endet mit Zustimmung oder höherem Entgelt aus Höherstufung, nicht mit dem
     Ende einer Befristung. -/

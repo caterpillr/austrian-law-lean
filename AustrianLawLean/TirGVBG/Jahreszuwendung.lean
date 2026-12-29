@@ -21,9 +21,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Gesucht am 29. Dezember 2026 in den Rechtssätzen (Norm ‚G-VBG Tir 2012‘ mit §§ 107, 108, 122, 123, 128, 130) der Justiz, für § 122 auch des
-Landesverwaltungsgerichts, und mit den Wörtern ‚Modellstelle Rückstufung Vertragsbedienstete‘: keine Entscheidung zum G-VBG
-2012.
+Zu § 138 wurde nicht gesucht.
 
 ## Geltungsbeginn
 
@@ -64,7 +62,8 @@ def zuwendungCent (stichtagJahr basisCent : Nat) (ausmass : Rat) : Option Rat :=
   if stichtagJahr < 2021 then none else some ((basisCent : Rat) * 1911 / 10000 * ausmass)
 
 /-- § 138 Abs 2: bei Anspruch auf Monatsentgelt an nur `tage` Kalendertagen je ein Dreihundertsechzigstel der Zuwendung.
-    Ab 361 Tagen ergäbe die Rechnung mehr als die ganze Zuwendung; ob sie dort gedeckelt ist, sagt der Text nicht: `none`.
+    Die Funktion ist nur für Jahre ohne durchgehenden Entgeltanspruch. Ab 361 Tagen ergäbe die Rechnung mehr als die
+    ganze Zuwendung; ob sie dort gedeckelt ist, sagt der Text nicht: `none`.
     @key 20000488/p138/abs2 -/
 def anteilCent (voll : Rat) (tage : Nat) : Option Rat :=
   if tage ≤ 360 then some (voll * tage / 360) else none

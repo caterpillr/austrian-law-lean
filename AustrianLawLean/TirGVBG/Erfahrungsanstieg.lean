@@ -38,15 +38,14 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Gesucht am 29. Dezember 2026 in den Rechtssätzen (Norm ‚G-VBG Tir 2012‘ mit §§ 107, 108, 122, 123, 128, 130) der Justiz, für § 122 auch des
-Landesverwaltungsgerichts, und mit den Wörtern ‚Modellstelle Rückstufung Vertragsbedienstete‘: keine Entscheidung zum G-VBG
-2012.
+Gesucht am 29. Dezember 2026 in den Rechtssätzen der Justiz zur Norm ‚G-VBG Tir 2012‘ für §§ 122 und 123 (§ 122 auch beim
+Landesverwaltungsgericht): keine Treffer. §§ 124 und 125 nicht eigens abgefragt.
 
 ## Geltungsbeginn
 
 Das Entlohnungsschema gilt für Dienstverhältnisse, die nach dem 31. Dezember 2019 begründet wurden, und für Übergeführte
-(§ 115 lit b, §§ 158 und 159); eine Optionserklärung wirkte nach § 158 Abs 5 frühestens mit 1. Jänner 2020. Funktionen mit
-Datum geben für Tage davor `none`. § 122 Abs 4 verlangt erst seit 1. Jänner 2026 nicht mehr, dass das Dienstverhältnis
+(§ 115 lit b, §§ 158 und 159); eine Optionserklärung wirkte nach § 158 Abs 5 frühestens mit 1. Jänner 2020. `stufeAm`
+und `fristenGewahrt` geben für Tage davor `none`; `stichtag`, `terminStufe` und `dienstzeitAb` rechnen nur Daten. § 122 Abs 4 verlangt erst seit 1. Jänner 2026 nicht mehr, dass das Dienstverhältnis
 ununterbrochen gedauert hat; `aufzahlungAb` rechnet deshalb nur Aufzahlungen ab 2026. Die Fristen des § 124 Abs 5 sind
 Fristen aus dem Dienstvertrag, keine vor Behörden oder Gerichten; die COVID-19-Sonderregeln für 2020 sind nicht
 anzuwenden.
@@ -66,6 +65,8 @@ anzuwenden.
 * @nicht-modelliert 20000488/p122/abs3: Beginn mit Stufe 1; in `stufeAm` enthalten.
 * @nicht-modelliert 20000488/p122/abs4/satz4: Bei einer Verwendungsänderung ist die Aufzahlung „entsprechend anzupassen“: Sie
   wird mit der neuen Klasse neu gerechnet (`aufzahlungCent`).
+* Nach § 159 Übergeführte: Für sie gilt statt § 122 Abs 4 und § 123 Abs 2 der bisherige Vorrückungsstichtag (§ 159
+  Abs 2); `stichtag` und `aufzahlungAb` sind für sie nicht gedacht.
 * @nicht-modelliert 20000488/p122/abs5: Für Wechsel nach § 45a zählen die nach § 44 berücksichtigten Zeiten: Sie sind in
   die Eingabe `vordienstMonate` von `aufzahlungAb` einzurechnen.
 * @nicht-modelliert 20000488/p124/abs1: Ob eine Zeit zweckdienliche und bedeutsame Berufserfahrung darstellt, ist eine
@@ -116,7 +117,8 @@ def stufeAm (nichtWirksam : Nat) (stichtag tag : Datum) : Option Nat :=
 /-- § 123 Abs 2: der Vorrückungsstichtag. Zum Tag der Anstellung wird die für die Modellstelle geforderte Erfahrungszeit
     `erfahrung` (Monate) hinzugerechnet und die berücksichtigten Zeiten `angerechnet` (Monate) werden abgezogen; übersteigen
     diese die Erfahrungszeit, liegt der Stichtag vor der Anstellung. Teile von Monaten sind nicht gerechnet. Ein Monatsende,
-    das es im Zielmonat nicht gibt, fällt auf den Monatsletzten (**Lesart**).
+    das es im Zielmonat nicht gibt, fällt auf den Monatsletzten (**Lesart**). Nicht für nach § 159 Übergeführte und nach § 45a
+    Gewechselte: Für sie gilt der bisherige Vorrückungsstichtag.
     @key 20000488/p123/abs2/satz2 -/
 def stichtag (anstellung : Datum) (erfahrung angerechnet : Nat) : Option Datum :=
   if angerechnet ≤ erfahrung then some (anstellung.plusMonate (erfahrung - angerechnet))
@@ -124,14 +126,14 @@ def stichtag (anstellung : Datum) (erfahrung angerechnet : Nat) : Option Datum :
 
 /-- § 125: die bei der Einstufung „jedenfalls“ zu berücksichtigenden Monate: Präsenz- oder Zivildienst bis zum Ausmaß der
     gesetzlichen Leistungspflicht, Entwicklungshilfe, soweit sie davon befreit hat, und Zeiten der Kindererziehung innerhalb
-    der ersten beiden Lebensjahre (höchstens 24 Monate je Kind, hier für ein Kind). Dass sich die Zeiten nicht überschneiden
+    der ersten beiden Lebensjahre (`erziehung`: je Kind ein Eintrag, höchstens 24 Monate je Kind). Dass sich die Zeiten nicht überschneiden
     (§ 124 Abs 3), ist vorausgesetzt.
     @key 20000488/p125/t1
     @key 20000488/p125/lita
     @key 20000488/p125/litb
     @key 20000488/p125/litc -/
-def sonstigeMonate (dienst pflicht entwicklungshilfe befreit erziehung : Nat) : Nat :=
-  min dienst pflicht + min entwicklungshilfe befreit + min erziehung 24
+def sonstigeMonate (dienst pflicht entwicklungshilfe befreit : Nat) (erziehung : List Nat) : Nat :=
+  min dienst pflicht + min entwicklungshilfe befreit + (erziehung.map fun m => min m 24).sum
 
 /-- § 124 Abs 5: ob die Fristen für eine Vordienstzeit oder sonstige Zeit gewahrt sind: Mitteilung binnen drei Monaten und
     Nachweis bis zum Ablauf eines Jahres nach dem Tag der Belehrung. `ja` heißt nur: die Fristen sind gewahrt. Ein Fristende
@@ -160,13 +162,18 @@ def naechsterMonatserste (jahrestag : Datum) : Datum :=
     let n := jahrestag.plusMonate 1
     ⟨n.jahr, n.monat, 1⟩
 
+/-- Der spätere der beiden Tage. -/
+def spaeter (a b : Datum) : Datum := if Datum.lt a b then b else a
+
 /-- § 122 Abs 4 Satz 1 und 2: ab wann die Aufzahlung gebührt. Liegt dieser Tag vor 2026, ist er nicht gerechnet (`none`):
     Davor verlangte Abs 4 ein ununterbrochenes Dienstverhältnis (`LTI40050811`), und vor 2020 gab es das Schema nicht.
+    Sind die zehn Jahre schon mit den angerechneten Zeiten voll, gebührt sie nicht vor der Anstellung, sondern ab dem
+    nächsten Monatsersten (bei Anstellung an einem Ersten: sofort; **Lesart**). Für nach § 159 Übergeführte nicht gedacht.
     @key 20000488/p122/abs4/satz1
     @key 20000488/p122/abs4/satz2 -/
 def aufzahlungAb (anstellung : Datum) (vordienstMonate : Nat) : Option Datum :=
   (dienstzeitAb anstellung vordienstMonate).bind fun beginn =>
-    let t := naechsterMonatserste (beginn.plusJahre 10)
+    let t := spaeter (naechsterMonatserste (beginn.plusJahre 10)) (naechsterMonatserste anstellung)
     if Datum.lt t ⟨2026, 1, 1⟩ then none else some t
 
 /-- § 122 Abs 4 Satz 1 und 3: die Höhe der Aufzahlung in Cent. `naechste` ist das Entgelt der gleichen Stufe in der
@@ -234,6 +241,11 @@ theorem aufzahlung_ab_vordienst :
     aufzahlungAb ⟨2026, 3, 15⟩ 96 = some ⟨2028, 4, 1⟩ ∧ aufzahlungAb ⟨2026, 3, 1⟩ 96 = some ⟨2028, 3, 1⟩ := by
   decide +kernel
 
+/-- § 122 Abs 4: Mit zwölf oder zwanzig angerechneten Jahren nicht vor der Anstellung. -/
+theorem aufzahlung_nicht_vor_anstellung :
+    aufzahlungAb ⟨2026, 3, 15⟩ 144 = some ⟨2026, 4, 1⟩ ∧ aufzahlungAb ⟨2040, 1, 1⟩ 240 = some ⟨2040, 1, 1⟩ ∧
+      aufzahlungAb ⟨2026, 3, 1⟩ 120 = some ⟨2026, 3, 1⟩ := by decide +kernel
+
 /-- § 122 Abs 4: die Grenze der Fassung. Zehn Jahre mit Beginn am 1. Jänner 2016 führen auf den 1. Jänner 2026 (gerechnet),
     mit Beginn am 1. Dezember 2015 auf den 1. Dezember 2025 (nicht gerechnet). -/
 theorem aufzahlung_vor_2026 :
@@ -244,7 +256,8 @@ theorem aufzahlung_hoechste_klasse :
     aufzahlungCent 300000 (some 320000) 280000 = 20000 ∧ aufzahlungCent 300000 none 285000 = 15000 := by decide
 
 /-- § 125: Der Präsenzdienst zählt nur bis zur gesetzlichen Pflicht, die Erziehung höchstens 24 Monate. -/
-theorem sonstige_grenzen : sonstigeMonate 12 6 0 0 40 = 30 ∧ sonstigeMonate 6 6 0 0 0 = 6 := by decide
+theorem sonstige_grenzen : sonstigeMonate 12 6 0 0 [40] = 30 ∧ sonstigeMonate 6 6 0 0 [] = 6 ∧
+    sonstigeMonate 0 0 0 0 [30, 24] = 48 := by decide
 
 /-- § 124 Abs 5: Mitteilung am letzten Tag rechtzeitig, am Tag danach nicht. -/
 theorem fristen_grenze :
