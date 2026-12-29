@@ -96,6 +96,14 @@ Justiz 0; `LBG` Vwgh 557) und die Abfrage nach Rechtssätzen zum Gesetz ergaben 
 * § 2 Abs 2 (Verkehrswert als Preis, der bei einer Veräußerung im redlichen Geschäftsverkehr erzielt werden kann): nur der Maßstab im Befund, nicht als Rechnung.
 * § 8 Abs 4 und 5 (anderer Wert als der Verkehrswert; Verzicht auf den Sachverständigen) und Art. 4 Abs 4 (Vollziehung).
 
+Stellen ohne Modell:
+
+@nicht-modelliert 10003036/p2/abs2: Begriff des Verkehrswerts: Maßstab für die Bewertung der Tatsachen, keine Rechnung.
+@nicht-modelliert 10003036/p2/abs3: Ausschluss der besonderen Vorliebe: Wertung der Tatsachen im Gutachten.
+@nicht-modelliert 10003036/art4/abs2/satz1, 10003036/art4/abs2/litb, 10003036/art4/abs2/litc: Anwendung auf anhängige Verlassenschafts- und Exekutionsverfahren und sonst früheres Recht: anderes Gesetz oder Vorrecht, nicht geprüft.
+@nicht-modelliert 10003036/art4/abs3: Außerkrafttreten früherer Vorschriften.
+@nicht-modelliert 10003036/art4/abs4: Vollziehungsklausel.
+
 -/
 
 -- Modultabelle: §§ 1, 2, 9, 10 und Art. 4 LBewG | `lb_geltung_verwaltung`, `lb_anordnung_zaehlt`, `lb_ertrag_zinssatz`, `lb_vollstaendig_braucht_verfahren`
@@ -123,7 +131,9 @@ structure Bewertungsfall where
 
 /-- Gilt dieses Gesetz für die Ermittlung des Werts? § 1 Abs 1: in allen gerichtlichen Verfahren, bei Liegenschaften im Sinn des § 435
     ABGB. § 1 Abs 2: in Verwaltungsverfahren nach Bundesrecht, deren Bescheid mit der Anrufung eines Gerichts außer Kraft tritt, sofern die
-    Verwaltungsvorschriften nichts anderes bestimmen. Bei Landesrecht `offen`. -/
+    Verwaltungsvorschriften nichts anderes bestimmen. Bei Landesrecht `offen`.
+
+    @key 10003036/p1/abs1, 10003036/p1/abs2 -/
 def geltungsbereich (f : Bewertungsfall) : Wertung :=
   if !f.liegenschaftOderRecht then .nein
   else if f.gerichtsverfahren then .ja
@@ -132,7 +142,9 @@ def geltungsbereich (f : Bewertungsfall) : Wertung :=
   else if f.verwaltungsverfahren then .offen
   else .nein
 
-/-- Maßstab nach § 2 Abs 1: der Verkehrswert (`ja`), wenn Gesetz oder Rechtsgeschäft nichts anderes bestimmen; sonst `nein`. -/
+/-- Maßstab nach § 2 Abs 1: der Verkehrswert (`ja`), wenn Gesetz oder Rechtsgeschäft nichts anderes bestimmen; sonst `nein`.
+
+    @key 10003036/p2/abs1 -/
 def verkehrswertMassstab (anderesBestimmt : Wertung) : Wertung :=
   Wertung.nicht anderesBestimmt
 
@@ -143,7 +155,9 @@ inductive Massgeblich where
   | bisher
   deriving DecidableEq, Repr
 
-/-- Die Anordnung zählt (Art. 4 Abs 2 Z 1 lit a). -/
+/-- Die Anordnung zählt (Art. 4 Abs 2 Z 1 lit a).
+
+    @key 10003036/art4/abs1, 10003036/art4/abs2/lita -/
 def massgeblich (angeordnet : Datum) : Massgeblich :=
   if Datum.le ⟨1992, 7, 1⟩ angeordnet then .dieses else .bisher
 
@@ -212,7 +226,9 @@ inductive Mangel where
   | methode
   deriving DecidableEq, Repr
 
-/-- Rechte und Lasten: angegeben und begründet, wenn welche bestehen (§ 9 Abs 2); bei Bewertung nach dem Vorteil die Angaben nach § 10 Abs 5. -/
+/-- Rechte und Lasten: angegeben und begründet, wenn welche bestehen (§ 9 Abs 2); bei Bewertung nach dem Vorteil die Angaben nach § 10 Abs 5.
+
+    @key 10003036/p9/abs2 -/
 def rechteOk (g : Gutachten) : Bool :=
   (!g.rechteVorhanden || g.rechteBegruendet) && (!g.rechteNachVorteil || g.methoden.rechteLasten)
 
@@ -220,7 +236,9 @@ def rechteOk (g : Gutachten) : Bool :=
 def methodeOk (g : Gutachten) : Bool :=
   !g.verfahren.isEmpty && g.verfahren.all (fun m => angegeben m g.methoden)
 
-/-- Die fehlenden Pflichtangaben nach § 9 und § 10. `[]`: vollständig (Prüfung der Form, nicht des Inhalts). -/
+/-- Die fehlenden Pflichtangaben nach § 9 und § 10. `[]`: vollständig (Prüfung der Form, nicht des Inhalts).
+
+    @key 10003036/p9/abs1, 10003036/p10/abs1, 10003036/p10/abs2, 10003036/p10/abs3, 10003036/p10/abs4, 10003036/p10/abs5 -/
 def fehlend (g : Gutachten) : List Mangel :=
   (if g.zweck then [] else [.zweck]) ++
   (if g.stichtag then [] else [.stichtag]) ++

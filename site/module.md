@@ -828,6 +828,7 @@
 | [`AUeG/Pflichten.lean`](AustrianLawLean/AUeG/Pflichten.lean) | §§ 6, 12 AÜG, OGH RS0119354 | `ueberlasser_beendet_nur_bei_wissen_und_aufforderung`, `z9_nur_bei_auswaertsarbeit`, `ende_mitteilung_nur_ab_drei_monaten` |
 | [`AUeG/Vereinbarung.lean`](AustrianLawLean/AUeG/Vereinbarung.lean) | § 11 AÜG, OGH RS0051721, RS0029094 | `mehr_angaben_weniger_maengel`, `grundgehalt_nie_durch_verweis`, `z8_verboten_nur_ohne_sachlichen_grund`, `keine_folgepflicht_bei_verweigerung` |
 | [`Aufbewahrung/DiagrammDarfDasWeg.lean`](AustrianLawLean/Aufbewahrung/DiagrammDarfDasWeg.lean) | Entscheidungsbaum ‚Darf das weg?‘ als Diagramm | `streit_geht_vor`, `unbekannt_behalten`, `darfDasWeg_antwort_hat_pfeil` |
+| [`Aufbewahrung/FMG1999.lean`](AustrianLawLean/Aufbewahrung/FMG1999.lean) | Übersichtsseite Aufbewahrung: Futtermittelbetriebe (§ 18 Abs 2 FMG 1999) | `zahl_futtermittel` |
 | [`Aufbewahrung/Uebersicht.lean`](AustrianLawLean/Aufbewahrung/Uebersicht.lean) | Zeilen der Übersichtsseite Aufbewahren und Löschen | `zahl_steuer`, `zahl_gewaehrleistung`, `zahl_verjaehrung`, `zahl_gesundheit`, `zahl_hinweisdaten`, `beispiel_rechnung` |
 | [`AUG/Verfahren.lean`](AustrianLawLean/AUG/Verfahren.lean) | §§ 4, 8, 9, 10, 15 AUG | `uebereinkommen_immer_weg`, `grenze_10_01_euro`, `grenze_21_jahre`, `aufschub_91_offen` |
 | [`AuslBG/Punkte.lean`](AustrianLawLean/AuslBG/Punkte.lean) | §§ 12, 12a, 12b, 12c AuslBG, Anlagen A bis C, VwGH Ra 2023/09/0009 | `punkte_a_hoechstens_100`, `punkte_b_hoechstens_95`, `punkte_c_hoechstens_115`, `entgelt_schluesselkraft_2026`, `studienabsolvent_ohne_punkte`, `arbeitsmarktpruefung_entfaellt` |
@@ -1093,6 +1094,8 @@
 | [`Betraege/ASVGLuecken.lean`](AustrianLawLean/Betraege/ASVGLuecken.lean) | Übersichtsseite Beträge: freie Station bei der Ausgleichszulage 2026 und 2027 (§ 292 ASVG) | `zeileFreieStation` |
 | [`Betraege/BgldJagdG.lean`](AustrianLawLean/Betraege/BgldJagdG.lean) | Übersichtsseite Beträge: Burgenland, Wild beunruhigen oder ankirren als Nichtjäger (§ 162 Bgld. JagdG) | `zeileJagdfremdBgld` |
 | [`Betraege/EUVollstrAHG.lean`](AustrianLawLean/Betraege/EUVollstrAHG.lean) | Übersichtsseite Beträge: Schwelle der Vollstreckungsamtshilfe in der EU (§ 15 Abs 3 EU-VollstrAHG) | `zeileAmtshilfeSchwelle` |
+| [`Betraege/KtnWBHG.lean`](AustrianLawLean/Betraege/KtnWBHG.lean) | Übersichtsseite Beträge: Wohnbeihilfe Kärnten, Höchstbetrag und Mietzinsgrenze (§ 6 K-WBHG) | `zeileWohnbeihilfeKtnHoechst`, `zeileWohnbeihilfeKtnMietzins` |
+| [`Betraege/OoeWBVO.lean`](AustrianLawLean/Betraege/OoeWBVO.lean) | Übersichtsseite Beträge: Wohnbeihilfe Oberösterreich, Mindestbetrag der Auszahlung (§ 2 Abs 2) | `zeileWohnbeihilfeOoeMindest` |
 | [`Betraege/PatientenEntschaedigung.lean`](AustrianLawLean/Betraege/PatientenEntschaedigung.lean) | Übersichtsseite Beträge: Grenzen der Patientenentschädigung in Niederösterreich, Vorarlberg und im Burgenland | `zeileEntschaedigungNoe`, `betraege_entschaedigung_grenzen` |
 | [`Betraege/TirSBBG.lean`](AustrianLawLean/Betraege/TirSBBG.lean) | Übersichtsseite Beträge: Tirol, Berufsbezeichnung ohne Berechtigung (§ 59 Abs 1 Tiroler SBBG) | `zeileSozialbezeichnungTirol` |
 | [`Betraege/Uebersicht.lean`](AustrianLawLean/Betraege/Uebersicht.lean) | Jahreswerte 2026 und 2027 aus den Fachmodulen (ASVG, BPGG, EStG, EO, FLAG, KBGG, GebG, BStMG, ORF) | `zeileHoechstbeitragsgrundlage`, `zeileRichtsatzAlleinstehend`, `zeileExistenzminimumOhneSonderzahlung` |
@@ -3446,7 +3449,7 @@
 | [`KtnWBFG/Rueckzahlung.lean`](AustrianLawLean/KtnWBFG/Rueckzahlung.lean) | §§ 31, 32, 46 K-WBFG 2017 | `nachlass`, `beihilfe_frisst_nachlass`, `loeschung` |
 | [`KtnWBFG/Sanierung.lean`](AustrianLawLean/KtnWBFG/Sanierung.lean) | §§ 25 bis 29 K-WBFG 2017 (Sanierungsförderung) | `alter_ausnahmen`, `flaeche_200_bis_2022`, `beratung_bis_2019` |
 | [`KtnWBFG/Vergabe.lean`](AustrianLawLean/KtnWBFG/Vergabe.lean) | § 20 K-WBFG 2017 (Übertragung und Vermietung geförderter Wohnungen) | `miete_ohne_toleranz`, `ausnahme_nie_bedarf` |
-| [`KtnWBHG/Beihilfe.lean`](AustrianLawLean/KtnWBHG/Beihilfe.lean) | §§ 6 bis 9 K-WBHG (Wohnbeihilfe, Betriebskostenunterstützung, Fünf-Euro-Grenze) | `wbAusBetrag_bereich`, `zumutbarWohnBK` |
+| [`KtnWBHG/Beihilfe.lean`](AustrianLawLean/KtnWBHG/Beihilfe.lean) | §§ 6 bis 9 K-WBHG (Wohnbeihilfe, Betriebskostenunterstützung, Fünf-Euro-Grenze), Fassungen 2026 und 2027 | `wbAusBetrag_bereich`, `zumutbarWohnBK` |
 | [`KTZG/Strafen.lean`](AustrianLawLean/KTZG/Strafen.lean) | § 19 K-TZG 2020 (Strafrahmen, Behörde, Verfall) | `strafparagraph` |
 | [`LAG/Abfertigung.lean`](AustrianLawLean/LAG/Abfertigung.lean) | § 111 LAG (Abfertigung alt), § 95 LAG in beiden Fassungen (bis 31. 12. 2027, ab 1. 1. 2028, BGBl. I Nr. 88/2026), OGH RS0028953 (Vorgänger) | `prozent_monoton`, `anspruch_ausgaenge`, `faellig_plus_raten`, `fassung_2028_mehr`, `verfuegungsfrist_grenzen`, `verfuegungMoeglichW`, `verfuegungMoeglichW_offen_gdw` |
 | [`LAG/Arbeitszeit.lean`](AustrianLawLean/LAG/Arbeitszeit.lean) | §§ 153, 155, 159, 160 LAG (Normalarbeitszeit, Überstunden, Höchstgrenzen), Rechtsnatur des LAG (Art 11 und 12 B-VG, § 430 LAG, OGH RS0133121) | `grenzen_regel`, `ueberstunden_ist_maximum`, `keine_ueberstunden_in_den_grenzen`, `hoechstgrenzen_grenzen`, `regel_verstoss_hat_ursache` |
@@ -3923,7 +3926,7 @@
 | [`OoeAWG/Tatbestaende.lean`](AustrianLawLean/OoeAWG/Tatbestaende.lean) | § 25 Abs 1 bis 3a Oö AWG 2009 (Tatbestände) | `absatz`, `strafrahmen`, `abbruchTat`, `konzeptTat` |
 | [`OoeAWG/Veranstaltung.lean`](AustrianLawLean/OoeAWG/Veranstaltung.lean) | § 4a Oö AWG 2009 (Veranstaltungen) | `mehrwegPflicht`, `konzeptPflicht`, `speiseGeschirrZulaessig`, `konzeptInhalt` |
 | [`OoeBauO/Querschnitt.lean`](AustrianLawLean/OoeBauO/Querschnitt.lean) | §§ 24, 25, 26 Oö. BauO 1994 | `gartenhaus_randfaelle`, `pool_volumen_egal`, `carport_randfaelle` |
-| [`OoeBQAG/Fristen.lean`](AustrianLawLean/OoeBQAG/Fristen.lean) | §§ 11, 15, 20, 21 Oö. BQAG | `anerkennungEntschieden`, `ausweisNiederlassung`, `ausweisDienstleistung`, `pruefungEntschieden` |
+| [`OoeBQAG/Fristen.lean`](AustrianLawLean/OoeBQAG/Fristen.lean) | §§ 11, 15, 20, 21 Oö. BQAG | `anerkennungEntschieden`, `ausweisNiederlassung`, `ausweisDienstleistung`, `pruefungEntschieden`, `zulaessigNachFristablauf` |
 | [`OoeBZG/Bienenstand.lean`](AustrianLawLean/OoeBZG/Bienenstand.lean) | §§ 3, 8, 9 Oö. Bienenzuchtgesetz | `ooe_heim_grenzen`, `ooe_vereinbarung_hilft_nicht_gegen_beeintraechtigung` |
 | [`OoeBZG/Strafen.lean`](AustrianLawLean/OoeBZG/Strafen.lean) | § 17 Oö. Bienenzuchtgesetz | `ooe_strafrahmen` |
 | [`OoeBZG/Wanderung.lean`](AustrianLawLean/OoeBZG/Wanderung.lean) | §§ 7, 10, 11 Oö. Bienenzuchtgesetz | `ooe_anzeige_acht_tage`, `ooe_untersagung_gruende` |

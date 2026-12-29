@@ -28,7 +28,7 @@ theorem frage_bgld_altfall :
   decide
 
 open AustrianLawLean.KrntIPPC.Strafen in
-/-- **Frage:** Sie betreiben in Kärnten eine IPPC-Anlage und zeigen deren Auflassung nicht an. Wie hoch kann die Geldstrafe sein?
+/-- **Frage:** Sie lassen in Kärnten eine IPPC-Anlage auf und zeigen die Auflassung nicht an. Wie hoch kann die Geldstrafe sein?
 **Antwort:** Bis zu 10 000 Euro (§ 10 Abs 1 lit a und Abs 2 Kärntner IPPC-Anlagengesetz). Ersatzfreiheitsstrafe gibt es nicht (Abs 3). -/
 theorem frage_ktn_auflassung :
     strafe ⟨2026, 6, 1⟩ .allgemein .ja .nein = .geldstrafeBis 10000 := by

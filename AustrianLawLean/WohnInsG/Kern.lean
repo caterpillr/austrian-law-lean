@@ -43,7 +43,8 @@ Zitate (wörtlich, RIS):
   die Erklärung im Ausgleich übersehen hat, sagt der Text nicht.
 * **Ausgleich und Sanierungsverfahren.** Die Ausgleichsordnung ist mit 1. Juli 2010 aufgehoben (BGBl. I Nr. 29/2010): Ein neuer
   Ausgleich kann seither nicht eröffnet werden (`verfahrenUnmoeglich`). Ob das Sanierungsverfahren der Insolvenzordnung ein
-  „Konkurs“ im Sinn des § 1 ist, sagt das Gesetz nicht (`offen`); ohne Erklärung bleibt dort auch das Erlöschen `offen`.
+  „Konkurs“ im Sinn des § 1 ist, sagt das Gesetz nicht (`offen`). § 2 nennt für es weder Gericht noch Voraussetzungen: Das Erlöschen
+  ist `offen`, auch mit einer Erklärung; ohne Antrag oder Sicherstellung bleibt es bei `nein`.
 * **Ohne Antrag (§ 2).** Das Gericht erklärt „auf Antrag“. Fehlt ein Antrag zum Zeitpunkt der Prüfung, ist das Ergebnis `nein` für diesen
   Zeitpunkt; ein späterer Antrag ist eine neue Prüfung.
 * **Zahlung vor der Eröffnung (§ 1).** Der Text verbindet Zahlung und Eröffnung nur durch „und“. Das Modell nimmt die Zahlung als vor der
@@ -79,6 +80,11 @@ Keine. Die Suche im RIS nach dem Titel des Gesetzes (Justiz, Rechtssätze, Stand
 * Art. 11 § 9 (Vollziehung) und das Ausgleichsverfahren nach der Ausgleichsordnung in seinen Einzelheiten.
 * § 1 Satz 1 erfasst nur die Einräumung von Mietrechten (Nutzungsrechten); andere Nutzungsverträge fallen nicht unter das Modell.
 
+Stellen ohne Modell:
+
+@nicht-modelliert 10002568/p1/t1/satz2: Rang bücherlicher Pfandrechte und Anwendung des § 12 IO: Rangfragen im Grundbuch.
+@nicht-modelliert 10002568/p3/t1/satz2: Ausschluss des § 9 Abs 1 Baurechtsgesetz: Folge in einem anderen Gesetz, nicht geprüft.
+
 -/
 
 -- Modultabelle: §§ 1 bis 3 WohnInsG (Art. 11 § 1: Inkrafttreten) | `wi_pfand_beispiel`, `wi_konkurs_braucht_erklaerung`, `wi_ausgleich_grenze_2010`, `wi_vor_inkrafttreten`, `wi_ohne_antrag`
@@ -88,8 +94,8 @@ namespace AustrianLawLean.WohnInsG
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung
 
-/-- Verfahren über das Vermögen des Bauträgers: Konkurs oder Ausgleichsverfahren (§ 1), seit 1. Juli 2010 auch das Sanierungsverfahren
-    der Insolvenzordnung. -/
+/-- Verfahren über das Vermögen des Bauträgers: Konkurs oder Ausgleichsverfahren (§ 1). Dazu als eigener Fall das seit 1. Juli 2010
+    mögliche Sanierungsverfahren der Insolvenzordnung, das § 1 nicht nennt. -/
 inductive Verfahren where
   | konkurs
   | ausgleich
@@ -139,7 +145,9 @@ def inKraft (s : Sachverhalt) : Bool :=
   Datum.le ⟨1983, 1, 1⟩ s.eroeffnet
 
 /-- Der Gegenstand des Pfandrechts nach § 1 und § 3: die Liegenschaft, wenn der Bauträger Eigentümer ist (§ 1); sonst das Baurecht, wenn er
-    Bauberechtigter ist (§ 3 Satz 1); sonst keiner (`none`: das Gesetz trifft den Bauträger nicht). -/
+    Bauberechtigter ist (§ 3 Satz 1); sonst keiner (`none`: das Gesetz trifft den Bauträger nicht).
+
+    @key 10002568/p3/t1/satz1 -/
 def gegenstand (s : Sachverhalt) : Option Gegenstand :=
   if s.eigentuemer then some .liegenschaft
   else if s.bauberechtigter then some .baurecht
@@ -147,7 +155,9 @@ def gegenstand (s : Sachverhalt) : Option Gegenstand :=
 
 /-- Das Pfandrecht des Wohnungsinteressenten nach § 1 (mit § 3). Entsteht, wenn der Bauträger Eigentümer oder Bauberechtigter ist, die
     Zusage schriftlich erfolgte, der Mietgegenstand zu errichten ist, Beträge geleistet wurden, ein Verfahren eröffnet wurde und die
-    Übergabe nicht vor der Eröffnung lag. -/
+    Übergabe nicht vor der Eröffnung lag.
+
+    @key 10002568/p1/t1/satz1 -/
 def pfandrecht (s : Sachverhalt) : Pfandrecht :=
   if !inKraft s then .nochNichtInKraft
   else match s.verfahren, gegenstand s with
@@ -164,12 +174,15 @@ def pfandrecht (s : Sachverhalt) : Pfandrecht :=
 /-- Erlöschen des Pfandrechts nach § 2: Das Konkursgericht (Ausgleichsgericht) erklärt es auf Antrag (des Masse- bzw.
     Ausgleichsverwalters oder des Gläubigerausschusses bzw. -beirats) für erloschen, wenn Finanzierung und
     Ausführung sichergestellt sind und im Konkurs der Masseverwalter erklärt, die Zusicherungen zu erfüllen. Im Ausgleich nennt der Text
-    diese Erklärung nicht (Lesart, siehe Kopf). Ohne Antrag `nein` für den Zeitpunkt. -/
+    diese Erklärung nicht (Lesart, siehe Kopf). Für das Sanierungsverfahren sagt § 2 nichts: offen. Ohne Antrag oder ohne
+    Sicherstellung `nein` für den Zeitpunkt.
+
+    @key 10002568/p2/t1 -/
 def erloeschen (v : Verfahren) (antrag : Bool) (finanzierung ausfuehrung : Wertung) (erklaert : Bool) : Wertung :=
   let erklaerung : Wertung := match v with
     | .konkurs => Wertung.ofBool erklaert
     | .ausgleich => .ja
-    | .sanierung => if erklaert then .ja else .offen
+    | .sanierung => .offen
   Wertung.und (Wertung.ofBool antrag) (Wertung.und (Wertung.und finanzierung ausfuehrung) erklaerung)
 
 /-! ## Muster und Sätze -/
@@ -223,6 +236,11 @@ theorem wi_konkurs_braucht_erklaerung :
     erloeschen .konkurs true .ja .ja true = .ja ∧
     erloeschen .konkurs true .ja .ja false = .nein ∧
     erloeschen .ausgleich true .ja .ja false = .ja := by
+  decide
+
+/-- Im Sanierungsverfahren ist das Erlöschen offen, ob erklärt wurde oder nicht; ohne Antrag oder Sicherstellung `nein`. -/
+example : erloeschen .sanierung true .ja .ja true = .offen ∧ erloeschen .sanierung true .ja .ja false = .offen ∧
+    erloeschen .sanierung false .ja .ja true = .nein ∧ erloeschen .sanierung true .nein .ja true = .nein := by
   decide
 
 /-- Ohne Antrag erklärt das Gericht nichts (`nein` für diesen Zeitpunkt), auch wenn alles andere feststeht. -/

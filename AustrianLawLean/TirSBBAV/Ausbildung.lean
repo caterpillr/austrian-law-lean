@@ -59,6 +59,12 @@ Diese Verordnung rechnet mit keinem Stichtag; die jüngste Änderung der modelli
 * §§ 32 bis 34: nicht modelliert.
 * Anlagen 1 bis 4 (Ausbildungsbestätigung, Zeugnisse): Vordrucke, nicht modelliert.
 
+Stellen ohne Modell:
+
+@nicht-modelliert 20000433/p2@LTI40042686/abs1, 20000433/p3@LTI40052310/abs1, 20000433/p4@LTI40029155/abs1, 20000433/p5/abs1: Gesamtumfang (Theorie und Praxis, Mindestdauer in Jahren, integrierte Pflegeassistenz): Summen der Module sind geprüft, Jahresaufteilung und Integration nicht gerechnet.
+@nicht-modelliert 20000433/p4@LTI40029155/abs3/satz1: Einleitungssatz der Praxisgliederung.
+@nicht-modelliert 20000433/p8/abs2/satz2: Dauer einer Praxisstunde von 60 Minuten: keine Prüfung im Modell.
+
 -/
 -- Modultabelle: §§ 2 bis 5 (Ausbildungsmodule und Praktika der Sozialbetreuungsberufe in Tirol), § 8 (Unterrichtseinheit, Wochenstunden) | `modul_fach_a_deckt_gesetz`, `ue_beispiel`
 
@@ -70,16 +76,24 @@ open AustrianLawLean.TirSBBG
 /-- Summe einer Liste von Stundenzahlen. -/
 def summe (xs : List Nat) : Nat := xs.foldl (· + ·) 0
 
-/-- Module der Fach-Sozialbetreuung A und BA (§ 2 Abs 2 lit a bis h), Unterrichtseinheiten in der Reihenfolge des Verordnungstextes. -/
+/-- Module der Fach-Sozialbetreuung A und BA (§ 2 Abs 2 lit a bis h), Unterrichtseinheiten in der Reihenfolge des Verordnungstextes.
+
+    @key 20000433/p2@LTI40042686/abs2 -/
 def modulFachAB : List Nat := [220, 200, 80, 40, 480, 20, 80, 80]
 
-/-- Module der Fach-Sozialbetreuung BB (§ 3 Abs 2 lit a bis h). -/
+/-- Module der Fach-Sozialbetreuung BB (§ 3 Abs 2 lit a bis h).
+
+    @key 20000433/p3@LTI40052310/abs2 -/
 def modulFachBB : List Nat := [340, 200, 80, 80, 120, 20, 80, 280]
 
-/-- Module der Diplom-Sozialbetreuung A, BA und BB (§ 4 Abs 2 lit a bis e). -/
+/-- Module der Diplom-Sozialbetreuung A, BA und BB (§ 4 Abs 2 lit a bis e).
+
+    @key 20000433/p4@LTI40029155/abs2 -/
 def modulDiplomAufbau : List Nat := [120, 120, 40, 80, 240]
 
-/-- Module der Diplom-Sozialbetreuung F (§ 5 Abs 2 lit a bis i). -/
+/-- Module der Diplom-Sozialbetreuung F (§ 5 Abs 2 lit a bis i).
+
+    @key 20000433/p5/abs2 -/
 def modulDiplomF : List Nat := [340, 200, 200, 80, 480, 20, 80, 80, 320]
 
 theorem modul_fach_a_deckt_gesetz : summe modulFachAB = theorieUE .fach := by decide
@@ -90,19 +104,29 @@ theorem modul_diplom_deckt_gesetz : summe modulDiplomAufbau = theorieUE .diplomA
 
 theorem modul_diplom_f_deckt_gesetz : summe modulDiplomF = theorieUE .diplomF := by decide
 
-/-- Praktika außerhalb der integrierten Ausbildung, Fach A und BA (§ 2 Abs 4 lit a und b): 240 und 160 Stunden. -/
+/-- Praktika außerhalb der integrierten Ausbildung, Fach A und BA (§ 2 Abs 4 lit a und b): 240 und 160 Stunden.
+
+    @key 20000433/p2@LTI40042686/abs4 -/
 def fachPraxisAusserhalbAB : List Nat := [240, 160]
 
-/-- Praktika Fach BB (§ 3 Abs 3 lit a bis c): 320, 160 und 720 Stunden (Summe gleich dem Gesamtumfang). -/
+/-- Praktika Fach BB (§ 3 Abs 3 lit a bis c): 320, 160 und 720 Stunden (Summe gleich dem Gesamtumfang).
+
+    @key 20000433/p3@LTI40052310/abs3 -/
 def fachPraxisBB : List Nat := [320, 160, 720]
 
-/-- Praktika Diplom A und BA (§ 4 Abs 3 lit a und b): 240, 240 und 120 Stunden. -/
+/-- Praktika Diplom A und BA (§ 4 Abs 3 lit a und b): 240, 240 und 120 Stunden.
+
+    @key 20000433/p4@LTI40029155/abs3/lita, 20000433/p4@LTI40029155/abs3/litb -/
 def diplomPraxisAB : List Nat := [240, 240, 120]
 
-/-- Mindestpraktika Diplom F außerhalb der integrierten Ausbildung (§ 5 Abs 4 lit a bis d). -/
+/-- Mindestpraktika Diplom F außerhalb der integrierten Ausbildung (§ 5 Abs 4 lit a bis d).
+
+    @key 20000433/p5/abs4 -/
 def diplomPraxisF : List Nat := [240, 240, 320, 200]
 
-/-- Praktikum Diplom BB (§ 4 Abs 3 lit c): 600 Stunden. -/
+/-- Praktikum Diplom BB (§ 4 Abs 3 lit c): 600 Stunden.
+
+    @key 20000433/p4@LTI40029155/abs3/litc -/
 def diplomPraxisBB : List Nat := [600]
 
 theorem diplom_praxis_bb_summe : summe diplomPraxisBB = praxisStunden .diplomAufbau := by decide
@@ -115,20 +139,28 @@ theorem diplom_praxis_ab_summe : summe diplomPraxisAB = 600 := by decide
 
 theorem diplom_praxis_f_summe : summe diplomPraxisF = 1000 := by decide
 
-/-- Mindestumfang der theoretischen Ausbildung außerhalb der integrierten Ausbildung (§ 2 Abs 3): 400 Unterrichtseinheiten. -/
+/-- Mindestumfang der theoretischen Ausbildung außerhalb der integrierten Ausbildung (§ 2 Abs 3): 400 Unterrichtseinheiten.
+
+    @key 20000433/p2@LTI40042686/abs3 -/
 def fachTheorieAusserhalbUE : Nat := 400
 
-/-- Mindestumfang der theoretischen Ausbildung außerhalb der integrierten Ausbildung (§ 5 Abs 3): 1 000 Unterrichtseinheiten. -/
+/-- Mindestumfang der theoretischen Ausbildung außerhalb der integrierten Ausbildung (§ 5 Abs 3): 1 000 Unterrichtseinheiten.
+
+    @key 20000433/p5/abs3 -/
 def diplomFTheorieAusserhalbUE : Nat := 1000
 
 theorem fach_theorie_ausserhalb_passt : fachTheorieAusserhalbUE ≤ theorieUE .fach := by decide
 
 theorem diplom_f_theorie_ausserhalb_passt : diplomFTheorieAusserhalbUE ≤ theorieUE .diplomF := by decide
 
-/-- Eine Unterrichtseinheit der theoretischen Ausbildung dauert mindestens 45 und höchstens 50 Minuten (§ 8 Abs 2 Satz 1). -/
+/-- Eine Unterrichtseinheit der theoretischen Ausbildung dauert mindestens 45 und höchstens 50 Minuten (§ 8 Abs 2 Satz 1).
+
+    @key 20000433/p8/abs2/satz1 -/
 def ueDauerGueltig (minuten : Nat) : Bool := decide (45 ≤ minuten) && decide (minuten ≤ 50)
 
-/-- Die Dauer der wöchentlichen Ausbildung ist höchstens 40 Wochenstunden (§ 8 Abs 1). -/
+/-- Die Dauer der wöchentlichen Ausbildung ist höchstens 40 Wochenstunden (§ 8 Abs 1).
+
+    @key 20000433/p8/abs1 -/
 def wochenstundenGueltig (stunden : Nat) : Bool := decide (stunden ≤ 40)
 
 /-- Beispiele: 45 und 50 Minuten sind zulässig, 44 Minuten nicht. -/

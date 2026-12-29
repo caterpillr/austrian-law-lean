@@ -52,6 +52,11 @@ Keine Entscheidung zu § 17 Wr. IPPC-AnlG 2013 gefunden (Suche nach dem Titel in
 * Die Vorfassungen des § 17 (vor dem 19. Mai 2022).
 
 Keine Rechtsauskunft. Siehe README.
+
+Stellen ohne Modell:
+
+@nicht-modelliert 20000202/p17/abs3: Strafbarkeit des Versuchs: das Modell beantwortet nur vollendete Taten.
+
 -/
 -- Modultabelle: § 17 Wiener IPPC-Anlagengesetz 2013 (Strafrahmen 21 000, 35 000, 7 000 und 10 000 Euro, Gerichtsvorbehalt, Geltung ab 19. Mai 2022) | `WrIPPC.Strafen.wr_geldstrafe_nur_wenn`
 
@@ -93,7 +98,9 @@ inductive Ergebnis where
   deriving DecidableEq, Repr
 
 /-- Strafe für eine Tat nach § 17 Wr. IPPC-AnlG 2013. Feststehender Tatbestandsausschluss schlägt offene Eingaben; der
-Gerichtsvorbehalt steht vor dem Strafrahmen. Lesart: `stichtag` ist der Tag der Tat. -/
+Gerichtsvorbehalt steht vor dem Strafrahmen. Lesart: `stichtag` ist der Tag der Tat.
+
+    @key 20000202/p17/abs1, 20000202/p17/abs2 -/
 def strafe (stichtag : Datum) (g : Gruppe) (wiederholung : Bool) (tatbestand gerichtlich : Wertung) : Ergebnis :=
   if Datum.lt stichtag fassungSeit then .vorFassung
   else match tatbestand, gerichtlich with

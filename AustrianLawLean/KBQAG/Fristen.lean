@@ -84,6 +84,19 @@ hier kein Rechtssatz; die Lesarten sind Annahmen des Modells, keine Rechtsprechu
 * § 12 Abs 1: gerechnet ist nur die Monatsfrist der Bestätigung; eine Rechtsfolge ihrer Versäumung nennt das Gesetz nicht.
 
 Keine Rechtsauskunft. Siehe README.
+
+Stellen ohne Modell:
+
+@nicht-modelliert 20000212/p12/abs3: Verweis auf § 7 Kärntner Dienstleistungsgesetz für die elektronische Abwicklung: Form des Verfahrens, keine Frist.
+@nicht-modelliert 20000212/p12a/abs1/satz2, 20000212/p12a/abs1/satz3, 20000212/p12a/abs6/satz2: Übermittlung und Verständigung der antragstellenden Person: keine eigene Zahl oder Frist.
+@nicht-modelliert 20000212/p12a/abs4: Anforderung weiterer Informationen innerhalb von zwei Wochen und Ablehnung bei Ausbleiben: die Zwei-Wochen-Frist ist noch nicht gerechnet.
+@nicht-modelliert 20000212/p12a/abs7: Ersetzt den Antrag auf Anerkennung: Verfahrenswirkung ohne Zahl oder Frist.
+@nicht-modelliert 20000212/p16/abs1, 20000212/p16/abs2, 20000212/p16/abs4: Voraussetzungen der Überprüfung, Anhörung der Interessenvertretung und Vorschreibung der Eignungsprüfung: Entscheidungen der Behörde, hier nur die Fristen.
+@nicht-modelliert 20000212/p16/abs5: Eignungsprüfung und Entscheidung binnen eines Monats: noch nicht gerechnet; der Verweis auf § 3 Abs 1 Z 2 lit a ist vermutlich fehlerhaft (gemeint wohl § 16 Abs 3 Z 2 lit a).
+@nicht-modelliert 20000212/p16a/abs1/satz2, 20000212/p16a/abs1/satz3, 20000212/p16a/abs2/satz2: Verständigung, Gültigkeit von 18 Monaten und Abweisung: die Gültigkeitsdauer und die Abweisung sind noch nicht gerechnet.
+@nicht-modelliert 20000212/p16a/abs3, 20000212/p16a/abs4, 20000212/p16a/abs5, 20000212/p16a/abs6, 20000212/p16a/abs7: Erweiterung auf weitere Mitgliedstaaten, Anzeige nach 18 Monaten, Aktualisierung und gelegentliche Erbringung: nicht gerechnet.
+@nicht-modelliert 20000212/p16a/abs8: Frist des Landesverwaltungsgerichts von sechs Wochen: Frist eines anderen Organs, nicht gerechnet.
+
 -/
 
 -- Modultabelle: §§ 12, 12a, 16, 16a K-BQAG | `anerkennungEntschieden`, `ausweisNiederlassung`, `ausweisDienstleistung`, `pruefungEntschieden`
@@ -107,40 +120,52 @@ def inkraftAusweisDienstleistung : Datum := ⟨2016, 1, 18⟩
 def inkraftPruefung : Datum := ⟨2016, 1, 18⟩
 
 /-- § 12 Abs 1: die Behörde hat „längstens innerhalb eines Monats nach dem Einlangen des Antrags“ dessen Einlangen zu bestätigen.
-    Eine Frist der Behörde ab dem Einlangen; ob die Behörde sie einhält, hat keine weitere Rechtsfolge im Gesetz. -/
+    Eine Frist der Behörde ab dem Einlangen; ob die Behörde sie einhält, hat keine weitere Rechtsfolge im Gesetz.
+
+    @key 20000212/p12/abs1 -/
 def einlangenBestaetigt (einlangen tag : Datum) : Option Wertung :=
   abFassung inkraftAnerkennung einlangen (verfahrensfrist einlangen (einlangen.plusMonate 1) tag)
 
 /-- § 12 Abs 2: die Entscheidung über die Anerkennung „spätestens jedoch innerhalb von vier Monaten nach der vollständigen
     Vorlage der erforderlichen Unterlagen“. Ohne Verlängerung, die das Gesetz nicht vorsieht. `vollstaendig` ist der Tag der
-    vollständigen Vorlage. -/
+    vollständigen Vorlage.
+
+    @key 20000212/p12/abs2 -/
 def anerkennungEntschieden (vollstaendig tag : Datum) : Option Wertung :=
   abFassung inkraftAnerkennung vollstaendig (rechtzeitigEntschieden vollstaendig tag 4 false)
 
 /-- § 12a Abs 2 (ein Monat nach dem Zugang des Antrags, §§ 8 und 9) und Abs 3 (zwei Monate nach dem Eingang, § 7): der
     Europäische Berufsausweis für die Niederlassung. `monate` ist 1 oder 2; `verlaengerungen` und `zweiteBegruendet` nach
-    § 12a Abs 6. Vor dem 18. Jänner 2016 `none`. -/
+    § 12a Abs 6. Vor dem 18. Jänner 2016 `none`.
+
+    @key 20000212/p12a/abs2, 20000212/p12a/abs3, 20000212/p12a/abs6/satz1, 20000212/p12a/abs6/satz3 -/
 def ausweisNiederlassung (zugang tag : Datum) (monate verlaengerungen : Nat) (zweiteBegruendet : Bool) : Option Wertung :=
   if Datum.le inkraftAusweisNiederlassung zugang then
     ausstellungRechtzeitig zugang tag monate verlaengerungen zweiteBegruendet
   else none
 
 /-- § 12a Abs 5: gilt der Europäische Berufsausweis als ausgestellt, weil die Frist ohne Entscheidung abgelaufen ist (Gegenseite
-    von `ausweisNiederlassung`). `nein` schließt die Fiktion wegen versäumter Eignungsprüfung (§ 12a Abs 5 mit § 7 Abs 6) nicht aus. -/
+    von `ausweisNiederlassung`). `nein` schließt die Fiktion wegen versäumter Eignungsprüfung (§ 12a Abs 5 mit § 7 Abs 6) nicht aus.
+
+    @key 20000212/p12a/abs5 -/
 def ausweisNiederlassungFiktiv (zugang tag : Datum) (monate verlaengerungen : Nat) (zweiteBegruendet : Bool) : Option Wertung :=
   if Datum.le inkraftAusweisNiederlassung zugang then
     ausstellungFiktiv zugang tag monate verlaengerungen zweiteBegruendet
   else none
 
 /-- § 12a Abs 1: die Echtheit und Gültigkeit der hinterlegten Dokumente ist „innerhalb eines Monats ab vollständiger Vorlage der
-    Dokumente“ zu prüfen (Niederlassung, § 4a Abs 4 Z 1). Frist der Behörde ab `vollstaendig`. -/
+    Dokumente“ zu prüfen (Niederlassung, § 4a Abs 4 Z 1). Frist der Behörde ab `vollstaendig`.
+
+    @key 20000212/p12a/abs1/satz1 -/
 def dokumentenpruefung (vollstaendig tag : Datum) : Option Wertung :=
   abFassung inkraftAusweisNiederlassung vollstaendig (verfahrensfrist vollstaendig (vollstaendig.plusMonate 1) tag)
 
 /-- § 16a Abs 1 und 2: der Europäische Berufsausweis für Dienstleistungen (Niedergelassene, § 4a Abs 2) „innerhalb von drei
     Wochen“ ab `beginn`. `beginn` ist der Tag, an dem die fehlenden Unterlagen eingehen, oder der Ablauf der einwöchigen Frist
     (Eingabe, siehe Kopf). Der Beginntag zählt nicht mit. Vorausgesetzt, nicht geprüft: Niederlassung in Kärnten, Leistung
-    außerhalb, keine Tätigkeit nach § 16 Abs 1 und ein Durchführungsrechtsakt für den Beruf. -/
+    außerhalb, keine Tätigkeit nach § 16 Abs 1 und ein Durchführungsrechtsakt für den Beruf.
+
+    @key 20000212/p16a/abs1/satz1, 20000212/p16a/abs2/satz1 -/
 def ausweisDienstleistung (beginn tag : Datum) : Option Wertung :=
   abFassung inkraftAusweisDienstleistung beginn (verfahrensfrist beginn (beginn.plusTage 21) tag)
 
@@ -154,7 +179,9 @@ def pruefungBeginn (anzeige vollstaendig : Datum) : Datum :=
     Entscheidung in dieser Zeit nicht möglich, sagt das der Schlussteil: Das ist innerhalb des Monats mitzuteilen, die
     Schwierigkeiten sind binnen eines weiteren Monats zu beheben, und der Bescheid ergeht danach innerhalb von zwei Monaten.
     `schwierigkeiten` heißt: innerhalb der Monatsfrist mit Begründung mitgeteilt. `nein` rechnet die Monatsfrist; `ja` oder
-    `offen` gibt `ja` bis zum (auf den Werktag gerückten) Monatsende und danach `offen`. Vor dem 18. Jänner 2016 `none`. -/
+    `offen` gibt `ja` bis zum (auf den Werktag gerückten) Monatsende und danach `offen`. Vor dem 18. Jänner 2016 `none`.
+
+    @key 20000212/p16/abs3 -/
 def pruefungEntschieden (anzeige vollstaendig tag : Datum) (schwierigkeiten : Wertung) : Option Wertung :=
   let b := pruefungBeginn anzeige vollstaendig
   abFassung inkraftPruefung b

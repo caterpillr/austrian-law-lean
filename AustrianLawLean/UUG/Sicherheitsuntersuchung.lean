@@ -107,6 +107,18 @@ beide sind hier nicht modelliert; auch ein Antragsrecht Beteiligter nach § 17 b
 
 Keine Rechtsauskunft. Siehe README.
 
+Stellen ohne Modell:
+
+@nicht-modelliert 20004333/p1/abs3: Ausnahme für Vorfälle mit ausschließlicher Beteiligung der in der Richtlinie 2009/18/EG genannten Schiffe: Schifffahrt, nicht modelliert.
+@nicht-modelliert 20004333/p1/abs5: Gemeinsamer Unfalluntersuchungsbericht bei zivilen und militärischen Fahrzeugen: Zusammenarbeit ohne Zahl oder Frist.
+@nicht-modelliert 20004333/p5/abs1/satz1, 20004333/p5/abs1/z2, 20004333/p5/abs1/z3, 20004333/p5/abs1/s1, 20004333/p5/abs2, 20004333/p5/abs4, 20004333/p5/abs5, 20004333/p5/abs6, 20004333/p5/abs7: Umfang von Schifffahrt und Seilbahn und deren Unfallbegriffe: nur der Bereich Schiene ist modelliert.
+@nicht-modelliert 20004333/p5/abs8, 20004333/p5/abs9, 20004333/p5/abs10, 20004333/p5/abs11, 20004333/p5/abs13, 20004333/p5/abs14, 20004333/p5/abs15: Allgemeine Störung, schwere Störung, Vorfall, Ursachen, schwere Verletzung nach Kriterien a bis f, Sicherheitsuntersuchung und Beauftragte: Begriffe, soweit nicht in den Eingaben; gerechnet werden Schwerverletzte nach Abs 13a.
+@nicht-modelliert 20004333/p9/abs1, 20004333/p9/abs1a, 20004333/p9/abs4, 20004333/p9/abs5, 20004333/p9/abs6: Bestimmung des Beauftragten, Zusammenarbeit an der Grenze, spätere Einleitung, Statistik und Strafverfahren: keine eigene Frist.
+@nicht-modelliert 20004333/p15/abs1, 20004333/p15/abs2, 20004333/p15/abs4, 20004333/p15/abs5, 20004333/p15/abs6: Inhalt, Verteilung, Verwertungsverbot im Strafverfahren und Verordnung zum Untersuchungsbericht: noch nicht gerechnet.
+@nicht-modelliert 20004333/p18/abs1: Sicherung der Akten gegen unbefugten Zugriff: Pflicht ohne Zahl oder Frist.
+@nicht-modelliert 20004333/p27/abs2: Die Strafgelder fließen der Gebietskörperschaft zu: ohne Wirkung auf die Strafe.
+@nicht-modelliert 20004333/p33/abs2, 20004333/p33/abs3: Inkrafttreten späterer Fassungen; die modellierten Stichtage stehen in `fassung2020` und `fassung2012`.
+
 -/
 -- Modultabelle: §§ 5, 9, 15, 17, 18, 19, 27 Unfalluntersuchungsgesetz im Bereich Schiene (schwerer Unfall, Untersuchungspflicht, Fristen, Strafe) | `zug_toetung_genuegt`, `sonstiger_ohne_auswirkung_nicht_schwer`, `uug_gerichtlich_keine_verwaltungsstrafe`
 
@@ -114,7 +126,9 @@ namespace AustrianLawLean.UUG.Sicherheitsuntersuchung
 
 open AustrianLawLean.Grundlagen
 
-/-- Stichtag der Fassung der §§ 5 und 9 seit 23. Dezember 2020. Davor liefert das Modell keine Antwort. -/
+/-- Stichtag der Fassung der §§ 5 und 9 seit 23. Dezember 2020. Davor liefert das Modell keine Antwort.
+
+    @key 20004333/p33/abs1 -/
 def fassung2020 : Datum := ⟨2020, 12, 23⟩
 
 /-- Stichtag der Fassung der §§ 15, 17, 18 und 27 seit 16. Mai 2012. Davor liefert das Modell keine Antwort. -/
@@ -136,7 +150,9 @@ structure Geltung where
   /-- § 1 Abs 4: Heeresvorfall, den eine militärische Untersuchungskommission untersucht. -/
   militaerisch : Wertung.Wertung
 
-/-- Gilt das Gesetz für den Vorfall (§ 1 Abs 1, 2 und 4)? -/
+/-- Gilt das Gesetz für den Vorfall (§ 1 Abs 1, 2 und 4)?
+
+    @key 20004333/p1/abs1, 20004333/p1/abs2, 20004333/p1/abs4, 20004333/p5/abs1/z1 -/
 def gilt (g : Geltung) : Wertung.Wertung :=
   Wertung.Wertung.und g.imBereichSchiene
     (Wertung.Wertung.und
@@ -172,12 +188,16 @@ structure SchieneVorfall where
       `anderer` von Belang). Die Eingabe fasst die Alternativen des Gesetzes zusammen. -/
   sicherheitsauswirkung : Wertung.Wertung
 
-/-- Die Folgen nach § 5 Abs 3: ein Todesopfer oder fünf Schwerverletzte oder beträchtlicher Schaden. -/
+/-- Die Folgen nach § 5 Abs 3: ein Todesopfer oder fünf Schwerverletzte oder beträchtlicher Schaden.
+
+    @key 20004333/p5/abs3, 20004333/p5/abs12, 20004333/p5/abs13a -/
 def folgen (v : SchieneVorfall) : Wertung.Wertung :=
   Wertung.Wertung.oder (Wertung.Wertung.ofBool (decide (1 ≤ v.toetungen) || decide (5 ≤ v.schwerverletzte))) v.schaden2Mio
 
 /-- Ein schwerer Unfall im Bereich Schiene (§ 5 Abs 3): ein Unfall, der bei einer Zugkollision oder Zugentgleisung die Folgen hat, oder
-    ein sonstiger Unfall mit den gleichen Folgen und offensichtlichen Auswirkungen auf die Sicherheit des Betriebes. -/
+    ein sonstiger Unfall mit den gleichen Folgen und offensichtlichen Auswirkungen auf die Sicherheit des Betriebes.
+
+    @key 20004333/p5/abs3 -/
 def schwererUnfall (v : SchieneVorfall) : Wertung.Wertung :=
   Wertung.Wertung.und v.istUnfall
     (match v.art with
@@ -190,14 +210,18 @@ def schwererUnfallZum (vorfall : Datum) (v : SchieneVorfall) : Option Wertung.We
   if Datum.lt vorfall fassung2020 then none else some (schwererUnfall v)
 
 /-- Eine Störung im Bereich Schiene (§ 5 Abs 8a): ein anderes Ereignis als ein Unfall oder schwerer Unfall, das den sicheren Betrieb
-    beeinträchtigt oder beeinträchtigen könnte. -/
+    beeinträchtigt oder beeinträchtigen könnte.
+
+    @key 20004333/p5/abs8a -/
 def stoerung (keinUnfall beeintraechtigtOderKoennte : Wertung.Wertung) : Wertung.Wertung :=
   Wertung.Wertung.und keinUnfall beeintraechtigtOderKoennte
 
 /-- Untersuchungspflicht (§ 9 Abs 2): Schwere Unfälle sind jedenfalls zu untersuchen; andere Vorfälle, wenn zu erwarten ist, dass die
     Untersuchung neue Erkenntnisse bringt (`neueErkenntnis`). Im Bereich Schiene „kann“ die Stelle Unfälle und Störungen untersuchen,
     die unter leicht veränderten Bedingungen zu schweren Unfällen hätten führen können (`beinaheSchwer`); dort bleibt die Pflicht
-    `offen`. Der Text nennt kein `nein`. -/
+    `offen`. Der Text nennt kein `nein`.
+
+    @key 20004333/p9/abs2 -/
 def untersuchungPflicht (schwer neueErkenntnis beinaheSchwer : Wertung.Wertung) : Wertung.Wertung :=
   match Wertung.Wertung.oder schwer (Wertung.Wertung.und neueErkenntnis beinaheSchwer.nicht) with
   | .ja => .ja
@@ -205,30 +229,40 @@ def untersuchungPflicht (schwer neueErkenntnis beinaheSchwer : Wertung.Wertung) 
 
 /-- Entscheidung über die Untersuchung (§ 9 Abs 3): „unverzüglich, spätestens aber zwei Monate nach Eingang der Meldung“. Das
     Modell rechnet nur die Höchstfrist; „unverzüglich“ ist eine Pflicht ohne Zahl und bleibt ungerechnet. `ja`, wenn sie bis zum frühen
-    Ende einlangt, `nein` nach dem späten Ende, sonst `offen` (Lesart der Verschiebung). `none` vor dem 23. Dezember 2020. -/
+    Ende einlangt, `nein` nach dem späten Ende, sonst `offen` (Lesart der Verschiebung). `none` vor dem 23. Dezember 2020.
+
+    @key 20004333/p9/abs3 -/
 def entscheidungRechtzeitig (eingang entschieden : Datum) : Option Wertung.Wertung :=
   if Datum.lt eingang fassung2020 then none
   else some ((Fristende.endeAvgOderArt5 (eingang.plusMonate 2)).rechtzeitig entschieden.toTag)
 
 /-- Verständigung der Eisenbahnagentur und der Sicherheitsbehörde (§ 9 Abs 7): wird eine Untersuchung eingeleitet, innerhalb einer
-    Woche nach der Entscheidung. `entscheidung`: Tag der Entscheidung, eine Untersuchung einzuleiten. -/
+    Woche nach der Entscheidung. `entscheidung`: Tag der Entscheidung, eine Untersuchung einzuleiten.
+
+    @key 20004333/p9/abs7 -/
 def verstaendigungEnde (entscheidung : Datum) : Option Fristende.Ende :=
   if Datum.lt entscheidung fassung2020 then none
   else some (Fristende.endeAvgOderArt5 (entscheidung.plusTage 7))
 
 /-- Veröffentlichung des endgültigen Berichts (§ 15 Abs 3): „möglichst nicht später als zwölf Monate nach dem Vorfall“. Eine Sollfrist,
-    die das Gesetz nicht mit einer Rechtsfolge verbindet; das Modell gibt nur den Richtwert aus. -/
+    die das Gesetz nicht mit einer Rechtsfolge verbindet; das Modell gibt nur den Richtwert aus.
+
+    @key 20004333/p15/abs3 -/
 def veroeffentlichungSoll (vorfall : Datum) : Datum :=
   vorfall.plusMonate 12
 
 /-- Der Sicherheitsbericht über das Vorjahr ist bis zum 30. September des Jahres zu veröffentlichen (§ 19); der Tag ist fest, ohne
-    Verschiebung im Text. -/
+    Verschiebung im Text.
+
+    @key 20004333/p19/t1 -/
 def berichtBis (jahr : Nat) : Datum :=
   ⟨jahr, 9, 30⟩
 
 /-- Wiederaufnahme (§ 17): Neue Tatsachen müssen innerhalb von zehn Jahren nach Fertigstellung des Berichts bekannt werden (`bekannt`)
     (Höchstfrist, Verschiebung offen). Tatsachen, die schon vor der Fertigstellung bekannt waren, sind nach dem Wortlaut nicht „nach
-    Fertigstellung“ bekannt geworden: `offen`. `none` vor dem 16. Mai 2012. -/
+    Fertigstellung“ bekannt geworden: `offen`. `none` vor dem 16. Mai 2012.
+
+    @key 20004333/p17/t1 -/
 def wiederaufnahmeRechtzeitig (fertig bekannt : Datum) : Option Wertung.Wertung :=
   if Datum.lt fertig fassung2012 then none
   else if Datum.lt bekannt fertig then some .offen
@@ -244,7 +278,9 @@ def wiederaufnahmeAnzuordnen (fertig bekannt : Datum) (anderesErgebnis : Wertung
 
 /-- Aufbewahrung der Akten einer Sicherheitsuntersuchung (§ 18 Abs 2; die Funktion rechnet nur Akten einer Untersuchung; für andere
     Akten über Vorfälle liegt nach § 18 Abs 2 Satz 2 eine Frist von 10 Jahren nahe): 20 Jahre bei Unfällen mit Todesopfern, sonst 10 Jahre, ab dem Abschluss des Verfahrens (Tag mit
-    gleicher Zahl; eine Verschiebung wirkt hier nicht, weil keine Handlung an dem Tag hängt). `none` vor dem 16. Mai 2012. -/
+    gleicher Zahl; eine Verschiebung wirkt hier nicht, weil keine Handlung an dem Tag hängt). `none` vor dem 16. Mai 2012.
+
+    @key 20004333/p18/abs2 -/
 def aufbewahrungBis (abschluss : Datum) (mitTodesopfern : Bool) : Option Datum :=
   if Datum.lt abschluss fassung2012 then none
   else some (if mitTodesopfern then abschluss.plusJahre 20 else abschluss.plusJahre 10)
@@ -253,7 +289,9 @@ def aufbewahrungBis (abschluss : Datum) (mitTodesopfern : Bool) : Option Datum :
     Aufzeichnungen, Nichtinformation der zuständigen Stellen). `tatVorliegt` ist die Eingabe, ob eines dieser Verhalten vorliegt
     (einschließlich der Geschütztheit der Information nach § 8). `ja`, wenn es vorliegt und keine gerichtlich strafbare Handlung
     (`gerichtlich`) vorliegt; `nein`, wenn es nicht vorliegt oder gerichtlich strafbar ist; sonst `offen`. Die Höchststrafe ist
-    20 000 Euro, die Ersatzfreiheitsstrafe bis zu sechs Wochen. `none` für Taten vor dem 16. Mai 2012. -/
+    20 000 Euro, die Ersatzfreiheitsstrafe bis zu sechs Wochen. `none` für Taten vor dem 16. Mai 2012.
+
+    @key 20004333/p27/abs1 -/
 def verwaltungsuebertretung (tatVorliegt gerichtlich : Wertung.Wertung) (tat : Datum) : Option Wertung.Wertung :=
   if Datum.lt tat fassung2012 then none
   else some (Wertung.Wertung.und tatVorliegt (Wertung.Wertung.nicht gerichtlich))

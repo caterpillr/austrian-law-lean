@@ -57,6 +57,11 @@ In allen Fassungen ist der Rahmen „mit einer Geldstrafe bis zu 7 270 €“ (O
 ## Beispiele und Sätze
 
 Die Sätze zeigen beide Seiten des Grenzdatums 20. 7. 2002 und den Vorrang der gerichtlichen Tat.
+
+Stellen ohne Modell:
+
+@nicht-modelliert 10011183/p21/abs2: Beschwerde- und Revisionsbefugnis des Bundesamts und Übermittlung der Entscheidungen an dieses: Parteistellung einer Behörde, ohne Wirkung auf den Strafrahmen.
+
 -/
 -- Modultabelle: § 21 Futtermittelgesetz 1999 (Strafrahmen 7 270 €, Verfolgungsfrist ein Jahr, Vorrang gerichtlicher und strengerer Taten) | `fmg1999_strafe_grenze_2002`, `fmg_gerichtlich_vorrangig`
 
@@ -91,7 +96,9 @@ inductive Verfolgungsfrist where
   deriving DecidableEq, Repr
 
 /-- § 21 Abs 1 am Tag `stichtag`, mit § 22 Abs 1 VStG: `gerichtlich` (gerichtlich strafbare Handlung) und `strengere` (andere
-Bestimmung mit strengerer Strafe). `ja` schließt § 21 aus, `offen` bleibt offen, sonst gilt der Höchstbetrag. -/
+Bestimmung mit strengerer Strafe). `ja` schließt § 21 aus, `offen` bleibt offen, sonst gilt der Höchstbetrag.
+
+    @key 10011183/p21/abs1/satz1, 10011183/p21/abs1/z1, 10011183/p21/abs1/z2, 10011183/p21/abs1/z3, 10011183/p21/abs1/z4, 10011183/p21/abs1/z5, 10011183/p21/abs1/z6, 10011183/p21/abs1/z7, 10011183/p21/abs1/z8, 10011183/p21/abs1/z9, 10011183/p21/abs1/z10, 10011183/p21/abs1/z11, 10011183/p21/abs1/z12, 10011183/p21/abs1/s1 -/
 def strafeAm (stichtag : Datum) (gerichtlich strengere : Wertung.Wertung) : Ausgang :=
   if stichtag.lt fassungBeginn then .nichtGelesen
   else match AustrianLawLean.Grundlagen.Wertung.Wertung.oder gerichtlich strengere with

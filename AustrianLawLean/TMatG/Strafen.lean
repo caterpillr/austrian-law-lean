@@ -70,7 +70,9 @@ inductive Ausgang where
   deriving DecidableEq, Repr
 
 /-- § 14 am Tag `stichtag`: `gerichtlich` (Tatbestand einer gerichtlich strafbaren Handlung) und `strengere` (andere Verwaltungsstrafbestimmung
-mit strengerer Strafe) sind Wertungen; eine `ja` schließt § 14 aus, sonst bleibt `offen` offen. -/
+mit strengerer Strafe) sind Wertungen; eine `ja` schließt § 14 aus, sonst bleibt `offen` offen.
+
+    @key 20003102/p14/t1, 20003102/p14/z1, 20003102/p14/z2, 20003102/p14/z3, 20003102/p14/z4, 20003102/p14/z5, 20003102/p14/z6, 20003102/p14/z7, 20003102/p14/z8, 20003102/p14/z9, 20003102/p14/z10, 20003102/p14/z11, 20003102/p14/z12, 20003102/p14/z13, 20003102/p14/z14, 20003102/p14/s1 -/
 def strafeAm (stichtag : Datum) (gerichtlich strengere : Wertung.Wertung) : Ausgang :=
   if stichtag.lt fassungBeginn then .nichtGelesen
   else match AustrianLawLean.Grundlagen.Wertung.Wertung.oder gerichtlich strengere with

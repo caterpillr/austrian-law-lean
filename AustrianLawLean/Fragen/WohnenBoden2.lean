@@ -22,7 +22,8 @@ theorem frage_pfandrecht_liegenschaft :
   decide
 
 /-- **Frage:** Der Bauträger Ihrer künftigen Wohnung in Österreich hat nur das Baurecht und nicht das Grundstück. Haben Sie auch dann ein Pfandrecht?
-    **Antwort:** Ja, aber das Pfandrecht haftet dann am Baurecht und nicht an der Liegenschaft (§ 3 WohnInsG). -/
+    **Antwort:** Ja, unter denselben Voraussetzungen wie beim Eigentümer. Das Pfandrecht haftet dann am Baurecht und nicht an der
+    Liegenschaft (§ 3 WohnInsG). -/
 theorem frage_pfandrecht_baurecht :
     pfandrecht { musterWohnung with eigentuemer := false, bauberechtigter := true } = .entsteht .baurecht := by
   decide

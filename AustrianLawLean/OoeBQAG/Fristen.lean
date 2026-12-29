@@ -7,7 +7,7 @@ Landesrecht Oberösterreich, Gesetzesnummer 20000917 (RIS: Oö. Berufsqualifikat
 Bestätigung des Empfangs und die Entscheidung über die Anerkennung (§ 11 Abs 1 und 2), die Dokumentenprüfung und die Ausstellung
 des Europäischen Berufsausweises für die Niederlassung (§ 20 Abs 1, 2, 3, 5 und 6), die Ausstellung des Europäischen
 Berufsausweises für die Dienstleistung (§ 21 Abs 1 und 2) und die Entscheidung über die Überprüfung der Berufsqualifikation vor
-einer Dienstleistung (§ 15 Abs 2). Die gemeinsamen Bausteine stehen in `Berufsanerkennung.Fristen`.
+einer Dienstleistung (§ 15 Abs 2) und die Folge, wenn dazu kein Bescheid ergeht (§ 15 Abs 5). Die gemeinsamen Bausteine stehen in `Berufsanerkennung.Fristen`.
 
 ## Geltungsbeginn
 
@@ -46,7 +46,7 @@ hier kein Rechtssatz; die Lesarten sind Annahmen des Modells, keine Rechtsprechu
 
 ## Nicht modelliert
 
-* § 15 Abs 2 Z 1 und 2 und Abs 3 bis 5: die Entscheidungen selbst (ohne Überprüfung, mit Eignungsprüfung), die Eignungsprüfung und
+* § 15 Abs 2 Z 1 und 2 und Abs 3 und 4: die Entscheidungen selbst (ohne Überprüfung, mit Eignungsprüfung), die Eignungsprüfung und
   die Frist des Bescheids über sie (Abs 4: ein Monat nach der Entscheidung nach Abs 2 Z 2 lit a, nicht gerechnet).
 * §§ 13 und 14 (Anzeige, Meldepflichten): keine Frist, die hier gerechnet wird.
 * § 20 Abs 4 (Anforderung weiterer Informationen innerhalb von zwei Wochen) und die Ablehnung bei Ausbleiben: nicht gerechnet.
@@ -60,16 +60,28 @@ hier kein Rechtssatz; die Lesarten sind Annahmen des Modells, keine Rechtsprechu
 * §§ 17 bis 19 (Verfahren, Datenverarbeitung): nicht gerechnet, auch nicht die Fristen darin (§ 17 Abs 4 zwei Wochen, § 18 Abs 3
   eine Woche).
 * Warnungen über das IMI binnen drei Tagen (§ 26 Oö. BQAG, Löschung binnen drei Tagen): nicht gerechnet.
-* § 15 Abs 5 (Dienstleistung ohne Bescheid innerhalb der Fristen zulässig) und § 21 Abs 2 Satz 2 (Abweisung innerhalb der Frist):
-  die Gegenseite der Fristfunktionen ist nicht als eigene Funktion gerechnet.
-* § 20 Abs 1 verweist auf § 17 Abs 4 Z 1, das im Landesgesetz der Dienstleistungsfall ist (Dienstleistung in einem anderen
-  Mitgliedstaat, § 15 Abs 1). Ob es sich um
-  einen Redaktionsfehler handelt, ist nicht entschieden; das Modell folgt dem Inhalt (Niederlassung) und nennt die Stelle hier.
+* § 21 Abs 2 Satz 2 (Abweisung innerhalb der Frist): die Gegenseite der Fristfunktion ist nicht als eigene Funktion gerechnet.
+* § 20 Abs 1 nennt die Fälle des § 17 Abs 4 Z 1; Z 1 ist dort die Dienstleistung nach § 15 Abs 1 in einem anderen Mitgliedstaat,
+  Z 2 die Niederlassung. Die Dokumentenprüfung passt also auch für die Dienstleistung; auffällig ist nur, dass Z 2 fehlt. Gerechnet
+  ist die Monatsfrist, ohne sie auf einen der beiden Fälle zu beschränken.
 
 Keine Rechtsauskunft. Siehe README.
+
+Stellen ohne Modell:
+
+@nicht-modelliert 20000917/p15/abs1: Voraussetzung der Überprüfung (Tätigkeit, die Gesundheit oder Sicherheit berührt): als Voraussetzung genannt, nicht geprüft.
+@nicht-modelliert 20000917/p15/abs3: Vorschreibung und Bekanntgabe der Eignungsprüfung: Ergebnis der Überprüfung, keine Frist.
+@nicht-modelliert 20000917/p15/abs4: Eignungsprüfung und Bescheid binnen eines Monats: noch nicht gerechnet.
+@nicht-modelliert 20000917/p20/abs1/satz2, 20000917/p20/abs1/satz3, 20000917/p20/abs6/satz2: Übermittlung, Benachrichtigung und Unterrichtung: keine eigene Zahl oder Frist.
+@nicht-modelliert 20000917/p20/abs4: Anforderung weiterer Informationen innerhalb von zwei Wochen und Ablehnung bei Ausbleiben: noch nicht gerechnet.
+@nicht-modelliert 20000917/p20/abs7: Ersetzt den Antrag auf Anerkennung: Verfahrenswirkung ohne Zahl oder Frist.
+@nicht-modelliert 20000917/p21/abs1/satz2, 20000917/p21/abs1/satz3, 20000917/p21/abs2/satz2: Benachrichtigung, Gültigkeit von 18 Monaten und Abweisung: die Gültigkeitsdauer und die Abweisung sind noch nicht gerechnet.
+@nicht-modelliert 20000917/p21/abs3, 20000917/p21/abs4, 20000917/p21/abs5, 20000917/p21/abs6, 20000917/p21/abs7: Erweiterung, Anzeige nach 18 Monaten, Aktualisierung und gelegentliche Erbringung: nicht gerechnet.
+@nicht-modelliert 20000917/p21/abs8: Frist des Landesverwaltungsgerichts von sechs Wochen: Frist eines anderen Organs, nicht gerechnet.
+
 -/
 
--- Modultabelle: §§ 11, 15, 20, 21 Oö. BQAG | `anerkennungEntschieden`, `ausweisNiederlassung`, `ausweisDienstleistung`, `pruefungEntschieden`
+-- Modultabelle: §§ 11, 15, 20, 21 Oö. BQAG | `anerkennungEntschieden`, `ausweisNiederlassung`, `ausweisDienstleistung`, `pruefungEntschieden`, `zulaessigNachFristablauf`
 
 namespace AustrianLawLean.OoeBQAG
 
@@ -80,31 +92,43 @@ open AustrianLawLean.Berufsanerkennung
 /-- Inkrafttreten der §§ 11, 15, 20 und 21 am 21. Juli 2017 (RIS-Liste der Fassungen; keine frühere Fassung). -/
 def inkraft : Datum := ⟨2017, 7, 21⟩
 
-/-- § 11 Abs 1: der Empfang der Unterlagen ist „innerhalb eines Monats ab Einreichung des Antrags“ zu bestätigen. -/
+/-- § 11 Abs 1: der Empfang der Unterlagen ist „innerhalb eines Monats ab Einreichung des Antrags“ zu bestätigen.
+
+    @key 20000917/p11@LOO40017915/abs1 -/
 def einreichungBestaetigt (einreichung tag : Datum) : Option Wertung :=
   abFassung inkraft einreichung (verfahrensfrist einreichung (einreichung.plusMonate 1) tag)
 
-/-- § 11 Abs 2: die Entscheidung über die Anerkennung „innerhalb von vier Monaten ab vollständiger Einreichung“. -/
+/-- § 11 Abs 2: die Entscheidung über die Anerkennung „innerhalb von vier Monaten ab vollständiger Einreichung“.
+
+    @key 20000917/p11@LOO40017915/abs2 -/
 def anerkennungEntschieden (vollstaendig tag : Datum) : Option Wertung :=
   abFassung inkraft vollstaendig (rechtzeitigEntschieden vollstaendig tag 4 false)
 
-/-- § 20 Abs 1: die Echtheit und Gültigkeit der Dokumente ist „innerhalb eines Monats ab vollständiger Vorlage der Dokumente“ zu prüfen. -/
+/-- § 20 Abs 1: die Echtheit und Gültigkeit der Dokumente ist „innerhalb eines Monats ab vollständiger Vorlage der Dokumente“ zu prüfen.
+
+    @key 20000917/p20/abs1/satz1 -/
 def dokumentenpruefung (vollstaendig tag : Datum) : Option Wertung :=
   abFassung inkraft vollstaendig (verfahrensfrist vollstaendig (vollstaendig.plusMonate 1) tag)
 
 /-- § 20 Abs 2 (ein Monat nach dem Zugang des Antrags, §§ 8 und 9), Abs 3 (zwei Monate nach dem Eingang, § 7): der Europäische
-    Berufsausweis für die Niederlassung. `monate` ist 1 oder 2; `verlaengerungen` und `zweiteBegruendet` nach § 20 Abs 6. -/
+    Berufsausweis für die Niederlassung. `monate` ist 1 oder 2; `verlaengerungen` und `zweiteBegruendet` nach § 20 Abs 6.
+
+    @key 20000917/p20/abs2, 20000917/p20/abs3, 20000917/p20/abs6/satz1, 20000917/p20/abs6/satz3 -/
 def ausweisNiederlassung (zugang tag : Datum) (monate verlaengerungen : Nat) (zweiteBegruendet : Bool) : Option Wertung :=
   if Datum.le inkraft zugang then ausstellungRechtzeitig zugang tag monate verlaengerungen zweiteBegruendet else none
 
 /-- § 20 Abs 5: gilt der Europäische Berufsausweis als ausgestellt, weil die Frist ohne Entscheidung abgelaufen ist (Gegenseite
-    von `ausweisNiederlassung`). `nein` schließt die Fiktion wegen versäumter Eignungsprüfung (§ 20 Abs 5 mit § 7 Abs 7) nicht aus. -/
+    von `ausweisNiederlassung`). `nein` schließt die Fiktion wegen versäumter Eignungsprüfung (§ 20 Abs 5 mit § 7 Abs 7) nicht aus.
+
+    @key 20000917/p20/abs5 -/
 def ausweisNiederlassungFiktiv (zugang tag : Datum) (monate verlaengerungen : Nat) (zweiteBegruendet : Bool) : Option Wertung :=
   if Datum.le inkraft zugang then ausstellungFiktiv zugang tag monate verlaengerungen zweiteBegruendet else none
 
 /-- § 21 Abs 1 und 2: der Europäische Berufsausweis für Dienstleistungen „innerhalb von drei Wochen“ ab `beginn` (Eingabe, siehe Kopf).
     Der Beginntag zählt nicht mit. Vorausgesetzt, nicht geprüft: Niederlassung im Land, Leistung außerhalb, keine Tätigkeit nach
-    § 15 Abs 1 und ein Durchführungsrechtsakt für den Beruf. -/
+    § 15 Abs 1 und ein Durchführungsrechtsakt für den Beruf.
+
+    @key 20000917/p21/abs1/satz1, 20000917/p21/abs2/satz1 -/
 def ausweisDienstleistung (beginn tag : Datum) : Option Wertung :=
   abFassung inkraft beginn (verfahrensfrist beginn (beginn.plusTage 21) tag)
 
@@ -115,7 +139,9 @@ def pruefungBeginn (anzeige vollstaendig : Datum) : Datum :=
 /-- § 15 Abs 2: die Behörde hat „längstens innerhalb eines Monats nach Eingang der Anzeige … sowie der vollständigen Vorlage der
     Unterlagen mit Bescheid zu entscheiden“. Ohne besondere Schwierigkeiten (`schwierigkeiten = nein`) gilt die Monatsfrist mit
     Verschiebung auf einen Werktag. Mit Schwierigkeiten (`ja`, `offen`) ist die Antwort nach dem Monat `offen`, weil die Schlussfrist
-    des Schlussteils hier nicht gerechnet wird. Bis zum (auf den Werktag gerückten) Monatsende ist die Antwort in jedem Fall `ja`. -/
+    des Schlussteils hier nicht gerechnet wird. Bis zum (auf den Werktag gerückten) Monatsende ist die Antwort in jedem Fall `ja`.
+
+    @key 20000917/p15/abs2 -/
 def pruefungEntschieden (anzeige vollstaendig tag : Datum) (schwierigkeiten : Wertung) : Option Wertung :=
   let b := pruefungBeginn anzeige vollstaendig
   abFassung inkraft b
@@ -123,7 +149,38 @@ def pruefungEntschieden (anzeige vollstaendig tag : Datum) (schwierigkeiten : We
       | .nein => verfahrensfrist b (b.plusMonate 1) tag
       | _ => rechtzeitigEntschieden b tag 1 true)
 
+/-- § 15 Abs 5: „Erlässt die Behörde keinen Bescheid gemäß Abs. 2 innerhalb der … Fristen, so ist die Ausübung der … Tätigkeit im
+    Rahmen der Dienstleistungsfreiheit zulässig.“ Zulässig auf diesem Weg (`ja`), wenn die Frist des Abs 2 am Tag `tag` abgelaufen
+    ist, ohne dass bis dahin ein Bescheid (`bescheid`, Tag der Erlassung) rechtzeitig erging; ein rechtzeitiger Bescheid gibt `nein`.
+    Ist die Frist wegen Schwierigkeiten ungewiss, bleibt `offen`. Vorausgesetzt ist eine Tätigkeit nach § 15 Abs 1.
+
+    @key 20000917/p15/abs5 -/
+def zulaessigNachFristablauf (anzeige vollstaendig tag : Datum) (schwierigkeiten : Wertung) (bescheid : Option Datum) :
+    Option Wertung :=
+  let fristAblauf : Option Wertung :=
+    (pruefungEntschieden anzeige vollstaendig tag schwierigkeiten).map Wertung.nicht
+  match bescheid with
+  | none => fristAblauf
+  | some d =>
+    match pruefungEntschieden anzeige vollstaendig d schwierigkeiten with
+    | some .ja => some .nein
+    | some .nein => fristAblauf
+    | some .offen => some .offen
+    | none => none
+
 /-! ## Sätze -/
+
+/-- Beispiel (§ 15 Abs 5): Anzeige und Unterlagen am 2. und 10. Februar 2026, Ende 10. März. Ohne Bescheid ist die Tätigkeit ab
+    11. März zulässig, am 10. März noch nicht; ein rechtzeitiger Bescheid schließt den Weg aus, ein verspäteter nicht. -/
+example : zulaessigNachFristablauf ⟨2026, 2, 2⟩ ⟨2026, 2, 10⟩ ⟨2026, 3, 11⟩ .nein none = some .ja ∧
+    zulaessigNachFristablauf ⟨2026, 2, 2⟩ ⟨2026, 2, 10⟩ ⟨2026, 3, 10⟩ .nein none = some .nein ∧
+    zulaessigNachFristablauf ⟨2026, 2, 2⟩ ⟨2026, 2, 10⟩ ⟨2026, 3, 20⟩ .nein (some ⟨2026, 3, 9⟩) = some .nein ∧
+    zulaessigNachFristablauf ⟨2026, 2, 2⟩ ⟨2026, 2, 10⟩ ⟨2026, 3, 20⟩ .nein (some ⟨2026, 3, 11⟩) = some .ja ∧
+    zulaessigNachFristablauf ⟨2026, 2, 2⟩ ⟨2026, 2, 10⟩ ⟨2026, 3, 11⟩ .offen none = some .offen ∧
+    zulaessigNachFristablauf ⟨2026, 2, 2⟩ ⟨2026, 2, 10⟩ ⟨2026, 6, 11⟩ .ja (some ⟨2026, 5, 1⟩) = some .offen ∧
+    zulaessigNachFristablauf ⟨2017, 7, 20⟩ ⟨2017, 7, 20⟩ ⟨2017, 9, 1⟩ .nein none = none ∧
+    zulaessigNachFristablauf ⟨2017, 7, 20⟩ ⟨2017, 7, 20⟩ ⟨2017, 9, 1⟩ .nein (some ⟨2017, 8, 1⟩) = none := by
+  decide +kernel
 
 /-- Beispiel (Bestätigung): Einreichung am 10. März 2026, Ende 10. April 2026 (Freitag); am 11. April ist die Bestätigung verspätet. -/
 example : einreichungBestaetigt ⟨2026, 3, 10⟩ ⟨2026, 4, 10⟩ = some .ja ∧

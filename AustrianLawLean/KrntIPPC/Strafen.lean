@@ -58,6 +58,12 @@ betrifft § 1, nicht § 10.
 * Die Verweise auf das B-UHG gelten nach § 12 Abs 1 lit g in der Fassung BGBl. I Nr. 74/2018 (die Tatbestände sind Eingaben, nicht gegen das B-UHG geprüft).
 
 Keine Rechtsauskunft. Siehe README.
+
+Stellen ohne Modell:
+
+@nicht-modelliert 20000115/p10/abs3: Keine Ersatzfreiheitsstrafe: im Ergebnis nicht ausgewiesen, weil es nur die Geldstrafe nennt.
+@nicht-modelliert 20000115/p10/abs4: Strafbarkeit des Versuchs: das Modell beantwortet nur vollendete Taten.
+
 -/
 -- Modultabelle: § 10 Ktn. IPPC-Anlagengesetz (Strafrahmen 10 000, 35 000 und 3 000 Euro, Gerichtsvorbehalt nach § 22 VStG, Geltung ab 1. August 2021) | `KrntIPPC.Strafen.krnt_geldstrafe_nur_wenn`
 
@@ -100,7 +106,9 @@ inductive Ergebnis where
   deriving DecidableEq, Repr
 
 /-- Strafe für eine Tat nach § 10 Ktn. IPPC-AnlG. Feststehender Tatbestandsausschluss schlägt offene Eingaben; der
-Gerichtsvorbehalt steht vor dem Strafrahmen. Lesart: `stichtag` ist der Tag der Tat. -/
+Gerichtsvorbehalt steht vor dem Strafrahmen. Lesart: `stichtag` ist der Tag der Tat.
+
+    @key 20000115/p10/abs1, 20000115/p10/abs2, 20000115/p10/abs2a, 20000115/p10/abs2b -/
 def strafe (stichtag : Datum) (g : Gruppe) (tatbestand gerichtlich : Wertung) : Ergebnis :=
   if Datum.lt stichtag fassungSeit then .vorFassung
   else match tatbestand, gerichtlich with

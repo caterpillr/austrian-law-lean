@@ -52,6 +52,11 @@ Die Dauer ist in allen gelesenen Fassungen gleich.
 
 * Ein Lieferschein vom 2. 2. 2024 muss am 2. 2. 2027 noch aufbewahrt werden und am 3. 2. 2027 nicht mehr (Beispiel zum Jahrestag).
 * Vor dem 24. 7. 1999 gibt es keine Antwort.
+
+Stellen ohne Modell:
+
+@nicht-modelliert 10011183/p18/abs1, 10011183/p18/abs3, 10011183/p18/abs4, 10011183/p18/abs5: Mitwirkungs-, Auskunfts- und Meldepflichten der Betriebsinhaber: Verhaltenspflichten ohne eigene Zahl oder Frist; ihre Verletzung ist Tatbestand des § 21 Abs 1 Z 9 (siehe `FMG1999.Strafen`).
+
 -/
 -- Modultabelle: § 18 Abs 2 Futtermittelgesetz 1999 (drei Jahre Aufbewahrung ab Entstehung, Lesart) | `fmg_aufbewahrung_jahrestag`, `fmg_aufbewahrung_vor_1999`
 
@@ -78,7 +83,9 @@ inductive Pflicht where
   deriving DecidableEq, Repr
 
 /-- Die Aufbewahrungspflicht für eine Unterlage, die am Tag `entstanden` entstand, am Tag `stichtag` (Lesart: die Dauer beginnt mit der
-Entstehung). -/
+Entstehung).
+
+    @key 10011183/p18/abs2 -/
 def pflichtAm (entstanden stichtag : Datum) : Pflicht :=
   if stichtag.lt fassungBeginn then .nichtGelesen
   else if stichtag.lt entstanden then .vorEntstehung

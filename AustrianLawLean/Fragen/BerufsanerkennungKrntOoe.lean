@@ -47,12 +47,14 @@ theorem frage_ooe_bestaetigung :
 /-- **Frage:** Ich will in Oberösterreich Dienstleistungen erbringen. Die Behörde hat meine Anzeige am 2. Februar 2026 erhalten, die
     vollständigen Unterlagen kamen am 10. Februar 2026. Muss sie bis zum 10. März 2026 entscheiden?
     **Antwort:** Ja, wenn keine besonderen Schwierigkeiten vorliegen (§ 15 Abs 2 des Oö. Berufsqualifikationen-Anerkennungsgesetzes);
-    dann ist eine Entscheidung am 11. März 2026 verspätet. Hat die Behörde Schwierigkeiten mitgeteilt oder ist das ungeklärt, ist die
-    Antwort nach dem 10. März 2026 offen, weil dann eine längere Frist gilt, die hier nicht gerechnet ist. -/
+    dann ist eine Entscheidung am 11. März 2026 verspätet. Ergeht bis 10. März kein Bescheid, dürfen Sie die Tätigkeit nach § 15
+    Abs 1 im Rahmen der Dienstleistungsfreiheit ausüben (§ 15 Abs 5). Hat die Behörde Schwierigkeiten mitgeteilt oder ist das
+    ungeklärt, ist die Antwort nach dem 10. März 2026 offen. -/
 theorem frage_ooe_pruefung :
     OoeBQAG.pruefungEntschieden ⟨2026, 2, 2⟩ ⟨2026, 2, 10⟩ ⟨2026, 3, 10⟩ .nein = some .ja ∧
     OoeBQAG.pruefungEntschieden ⟨2026, 2, 2⟩ ⟨2026, 2, 10⟩ ⟨2026, 3, 11⟩ .nein = some .nein ∧
-    OoeBQAG.pruefungEntschieden ⟨2026, 2, 2⟩ ⟨2026, 2, 10⟩ ⟨2026, 3, 11⟩ .offen = some .offen := by
+    OoeBQAG.pruefungEntschieden ⟨2026, 2, 2⟩ ⟨2026, 2, 10⟩ ⟨2026, 3, 11⟩ .offen = some .offen ∧
+    OoeBQAG.zulaessigNachFristablauf ⟨2026, 2, 2⟩ ⟨2026, 2, 10⟩ ⟨2026, 3, 11⟩ .nein none = some .ja := by
   decide +kernel
 
 end AustrianLawLean.Fragen.BerufsanerkennungKrntOoe

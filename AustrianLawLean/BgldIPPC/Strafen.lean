@@ -56,6 +56,13 @@ Keine Entscheidung zu § 29 Bgld. IAG gefunden (Suche nach dem Titel in Vwgh, Lv
 * Die Fassungsgrenze 27. April 2021 stammt aus der RIS-Versionsliste; die Kundmachung ist nicht gelesen.
 
 Keine Rechtsauskunft. Siehe README.
+
+Stellen ohne Modell:
+
+@nicht-modelliert 20000607/p29/abs2: Ersatzfreiheitsstrafe bis zu vier Wochen: im Ergebnis nicht ausgewiesen.
+@nicht-modelliert 20000607/p33/abs1, 20000607/p33/abs2, 20000607/p33/abs3, 20000607/p33/abs4, 20000607/p33/abs5, 20000607/p33/abs6, 20000607/p33/abs7, 20000607/p33/abs9: Inkrafttreten und Außerkrafttreten früherer Fassungen und Gesetze; die Vorfassungen der Strafnorm sind nicht modelliert.
+@nicht-modelliert 20000607/p33/abs10: Der Entfall des § 12a mit dem der Kundmachung folgenden Tag ist in `strafeZ5a` nur als offenes Ergebnis berücksichtigt; der Kundmachungstag ist nicht gelesen.
+
 -/
 -- Modultabelle: § 29 Bgld. IPPC-Anlagengesetz (Strafrahmen 3 500 Euro, Gerichtsvorbehalt, Geltung ab 27. April 2021) | `BgldIPPC.Strafen.bgld_geldstrafe_nur_wenn`
 
@@ -64,7 +71,9 @@ namespace AustrianLawLean.BgldIPPC.Strafen
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
-/-- Tag, ab dem die Fassung mit § 29 gilt (RIS: `LBG40023575`, seit 27. April 2021). -/
+/-- Tag, ab dem die Fassung mit § 29 gilt (RIS: `LBG40023575`, seit 27. April 2021).
+
+    @key 20000607/p33/abs8 -/
 def fassungSeit : Datum := ⟨2021, 4, 27⟩
 
 /-- Höchstbetrag der Geldstrafe nach § 29 Abs 1 in Euro. -/
@@ -85,7 +94,9 @@ inductive Ergebnis where
   deriving DecidableEq, Repr
 
 /-- Strafe für eine Tat nach § 29 Abs 1 Bgld. IAG. Feststehender Tatbestandsausschluss schlägt offene Eingaben,
-der Gerichtsvorbehalt steht vor dem Strafrahmen. Für Z 5a gilt `strafeZ5a`. Lesart: `stichtag` ist der Tag der Tat (nicht der Beendigung). -/
+der Gerichtsvorbehalt steht vor dem Strafrahmen. Für Z 5a gilt `strafeZ5a`. Lesart: `stichtag` ist der Tag der Tat (nicht der Beendigung).
+
+    @key 20000607/p29/abs1/z1, 20000607/p29/abs1/z2, 20000607/p29/abs1/z3, 20000607/p29/abs1/z4, 20000607/p29/abs1/z5, 20000607/p29/abs1/z6, 20000607/p29/abs1/z7, 20000607/p29/abs1/z8, 20000607/p29/abs1/z9, 20000607/p29/abs1/z9a, 20000607/p29/abs1/z10, 20000607/p29/abs1/z11, 20000607/p29/abs1/z12, 20000607/p29/abs1/z13, 20000607/p29/abs1/z14, 20000607/p29/abs1/z15, 20000607/p29/abs1/satz1 -/
 def strafe (stichtag : Datum) (tatbestand gerichtlich : Wertung) : Ergebnis :=
   if Datum.lt stichtag fassungSeit then .vorFassung
   else match tatbestand, gerichtlich with
@@ -96,7 +107,9 @@ def strafe (stichtag : Datum) (tatbestand gerichtlich : Wertung) : Ergebnis :=
 
 /-- Strafe für Z 5a, die auf § 12a verweist. § 12a entfällt nach § 33 Abs 10 mit dem der Kundmachung folgenden Tag (30. Dezember
 2025 nach der RIS-Angabe). Wird danach über eine frühere Tat entschieden, verlangt § 1 Abs 2 VStG den Günstigkeitsvergleich; ob das
-Unwerturteil aufrecht bleibt, ist offen. Feststehender Tatbestandsausschluss und gerichtliche Strafbarkeit gelten wie bei `strafe`. -/
+Unwerturteil aufrecht bleibt, ist offen. Feststehender Tatbestandsausschluss und gerichtliche Strafbarkeit gelten wie bei `strafe`.
+
+    @key 20000607/p29/abs1/z5a -/
 def strafeZ5a (stichtag : Datum) (tatbestand gerichtlich : Wertung) : Ergebnis :=
   if Datum.lt stichtag fassungSeit then .vorFassung
   else match tatbestand, gerichtlich with

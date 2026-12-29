@@ -76,6 +76,17 @@ gegen ältere Fassungen geprüft: LTI40043062 und LTI40043063 gelten seit 22. No
 * § 59 Abs 2 in den Verweisen auf §§ 52 und 53: Aufschulungslehrgänge sind nicht modelliert. § 59 Abs 1 verweist auf
   „§§ 5 Abs. 1, 8 Abs. 1 oder 11 Abs. 1“; die gelesenen §§ 5, 8 und 11 sind nicht in Absätze gegliedert.
 
+Stellen ohne Modell:
+
+@nicht-modelliert 20000398/p13/abs2: Nachweis durch Strafregisterbescheinigung oder eidesstattliche Erklärung: Form des Nachweises; die Tatsachen sind Eingaben.
+@nicht-modelliert 20000398/p14/abs1: Nachweis durch ärztliches Zeugnis (mit Herkunftsstaat): Form des Nachweises; die Eignung ist Eingabe.
+@nicht-modelliert 20000398/p15/abs2: Nachweis der fachlichen Eignung durch Unterlagen: Form des Nachweises.
+@nicht-modelliert 20000398/p16/abs1, 20000398/p16/abs3, 20000398/p16/abs4: Nachweisverlangen mit angemessener Frist, Wiederzulassung und Zuständigkeit: Verfahren; die Untersagung ist eine Eingabe.
+@nicht-modelliert 20000398/p19/abs1/satz1, 20000398/p20/abs1/satz1, 20000398/p21/abs1/satz1, 20000398/p21/abs1/satz2, 20000398/p21/abs1/s1, 20000398/p22/abs1/satz1: Einleitungen und Aufteilung auf Ausbildungsjahre: Mindestangaben, nur die Summen werden gerechnet.
+@nicht-modelliert 20000398/p19/abs2, 20000398/p20/abs2, 20000398/p21/abs2, 20000398/p22/abs2: Ausbildungsinhalte und Module: Aufzählung ohne Zahl; die Stunden je Modul stehen in der Verordnung (`TirSBBAV.Ausbildung`).
+@nicht-modelliert 20000398/p19/abs4, 20000398/p20/abs3, 20000398/p20/abs4, 20000398/p21/abs3, 20000398/p22/abs3, 20000398/p22/abs4: Integrierte Ausbildung und Aufteilung der Praxis auf Bereiche: die Stunden sind in der Verordnung geprüft, hier nicht gerechnet.
+@nicht-modelliert 20000398/p45/abs1, 20000398/p45/abs3, 20000398/p45/abs4: Pflicht zur Fortbildung dem Grunde nach, Begriff der Fortbildung und Nachweis: ohne eigene Zahl.
+
 -/
 -- Modultabelle: §§ 5, 8, 11 (Mindestalter, Berufsbezeichnung), §§ 12 bis 16 (Eignung, Nachweise, Untersagung), §§ 19 bis 22 (Ausbildungsumfang), § 45 (Fortbildung), § 59 (Strafen) | `tir_darfFuehren_nie_ja`, `nachweis_30_nov_ende_28_feb`
 
@@ -96,7 +107,9 @@ inductive Stufe where
   | diplomF
   deriving DecidableEq, Repr
 
-/-- Mindestalter für das Führen der Berufsbezeichnung (§ 5 lit a, § 8 lit a, § 11 lit a). -/
+/-- Mindestalter für das Führen der Berufsbezeichnung (§ 5 lit a, § 8 lit a, § 11 lit a).
+
+    @key 20000398/p5/lita, 20000398/p8/lita, 20000398/p11/lita -/
 def mindestalter : Stufe → Nat
   | .heimhelfer => 18
   | .fach => 18
@@ -109,27 +122,35 @@ theorem tir_mindestalter_einheitlich : ∀ s, mindestalter s = 18 := by
   cases s <;> rfl
 
 /-- Theoretische Ausbildung in Unterrichtseinheiten (§ 19 Abs 1 lit a, § 20 Abs 1 lit a, § 21 Abs 1 lit a, § 22 Abs 1 lit a).
-    „zumindest“ (§ 20, § 22) ist hier die Untergrenze; die Diplom-Stufen A, BA, BB sind der weiterführende Teil nach § 21. -/
+    „zumindest“ (§ 20, § 22) ist hier die Untergrenze; die Diplom-Stufen A, BA, BB sind der weiterführende Teil nach § 21.
+
+    @key 20000398/p19/abs1/lita, 20000398/p20/abs1/lita, 20000398/p21/abs1/lita, 20000398/p22/abs1/lita -/
 def theorieUE : Stufe → Nat
   | .heimhelfer => 200
   | .fach => 1200
   | .diplomAufbau => 600
   | .diplomF => 1800
 
-/-- Praktische Ausbildung in Stunden (§ 19 Abs 1 lit b, § 20 Abs 1 lit b, § 21 Abs 1 lit b, § 22 Abs 1 lit b). -/
+/-- Praktische Ausbildung in Stunden (§ 19 Abs 1 lit b, § 20 Abs 1 lit b, § 21 Abs 1 lit b, § 22 Abs 1 lit b).
+
+    @key 20000398/p19/abs1/litb, 20000398/p20/abs1/litb, 20000398/p21/abs1/litb, 20000398/p22/abs1/litb -/
 def praxisStunden : Stufe → Nat
   | .heimhelfer => 200
   | .fach => 1200
   | .diplomAufbau => 600
   | .diplomF => 1800
 
-/-- Davon ambulant (§ 19 Abs 3). -/
+/-- Davon ambulant (§ 19 Abs 3).
+
+    @key 20000398/p19/abs3 -/
 def heimhelferAmbulant : Nat := 120
 
 /-- Davon (teil-)stationär (§ 19 Abs 3). -/
 def heimhelferStationaer : Nat := 80
 
-/-- Fortbildungspflicht in Stunden innerhalb von zwei Jahren (§ 45 Abs 2 lit a bis c). -/
+/-- Fortbildungspflicht in Stunden innerhalb von zwei Jahren (§ 45 Abs 2 lit a bis c).
+
+    @key 20000398/p45/abs2 -/
 def fortbildungStunden : Stufe → Nat
   | .heimhelfer => 16
   | .fach => 32
@@ -163,13 +184,17 @@ def verurteilungTatbestand (a : Strafakte) : Bool :=
   a.vorsaetzlich && a.mehrAlsEinJahr && !a.getilgt
 
 /-- Nicht vertrauenswürdig nach § 13 Abs 1 („und“: lit a und lit b). Fehlt lit a fest, ist das Ergebnis `nein`; sonst
-    entscheidet die Prognose nach lit b. -/
+    entscheidet die Prognose nach lit b.
+
+    @key 20000398/p13/abs1 -/
 def nichtVertrauenswuerdig (a : Strafakte) (prognose : Wertung) : Wertung :=
   if verurteilungTatbestand a then prognose else .nein
 
 /-- Ist ein Nachweis nicht älter als drei Monate, wenn er am `vorlage`-Tag vorgelegt wird (§ 13 Abs 3, § 14 Abs 2)?
     Lesart: Die Frist endet am gleichen Tag drei Monate nach der Ausstellung (`plusMonate`). Ist dieser Tag im Zielmonat
-    nicht vorhanden und daher geklemmt, ist der folgende Tag `offen` (der Text nennt die Klemmregel nicht); danach `nein`. -/
+    nicht vorhanden und daher geklemmt, ist der folgende Tag `offen` (der Text nennt die Klemmregel nicht); danach `nein`.
+
+    @key 20000398/p13/abs3, 20000398/p14/abs2 -/
 def nachweisFrist (ausgestellt vorlage : Datum) : Wertung :=
   let ende := Datum.plusMonate ausgestellt 3
   if Datum.le vorlage ende then .ja
@@ -217,7 +242,9 @@ structure Person where
 /-- Darf die Berufsbezeichnung geführt werden (§ 5, § 8, § 11)? Die Bedingungen sind notwendig, nicht hinreichend: Das Ergebnis ist nie
     `ja` (`tir_darfFuehren_nie_ja`). `nein` bei einer verletzten Bedingung (Alter, Eignung nach § 12 und § 15, Untersagung,
     nicht vertrauenswürdig); sonst `offen`, weil der Text mit dem Erfüllen der Bedingungen noch
-    nicht erlaubt. Vor dem `geltungsbeginn` `offen`. -/
+    nicht erlaubt. Vor dem `geltungsbeginn` `offen`.
+
+    @key 20000398/p5/t1, 20000398/p5/litb, 20000398/p5/s1, 20000398/p8/t1, 20000398/p8/litb, 20000398/p11/t1, 20000398/p11/litb, 20000398/p12/t1, 20000398/p12/lita, 20000398/p12/litb, 20000398/p12/litc, 20000398/p12/litd, 20000398/p15/abs1, 20000398/p16/abs2 -/
 def darfFuehren (s : Stufe) (geburt stichtag : Datum) (p : Person) (prognose : Wertung) : Wertung :=
   if !Datum.le geltungsbeginn stichtag then .offen
   else if p.untersagt then .nein
@@ -256,7 +283,9 @@ inductive Tat where
   | ausbildungOhne
   deriving DecidableEq, Repr
 
-/-- Höchstbetrag der Geldstrafe in Cent (§ 59 Abs 1: 500,– Euro; Abs 2: 5.000,– Euro). -/
+/-- Höchstbetrag der Geldstrafe in Cent (§ 59 Abs 1: 500,– Euro; Abs 2: 5.000,– Euro).
+
+    @key 20000398/p59/abs1, 20000398/p59/abs2 -/
 def hoechstbetragCent : Tat → Nat
   | .fuehrenOhne => 50000
   | .ausbildungOhne => 500000
