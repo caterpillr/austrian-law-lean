@@ -1,0 +1,23 @@
+digraph "Im Heim: Was ist das, und wer prüft es?" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Im Heim: Was ist das, und wer prüft es?"; labelloc=t; fontname="Helvetica";
+  "geh" [label="Wird die Person am\nOrtswechsel gehindert?\n(Gurt, Gitter, Tür,\nSchlafmittel, Drohung)", URL="docs/AustrianLawLean/HeimAufG/Freiheitsbeschraenkung.html#AustrianLawLean.HeimAufG.Freiheitsbeschraenkung.begriff", tooltip="Wird die Person am Ortswechsel gehindert? (Gurt, Gitter, Tür, Schlafmittel, Drohung)", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40192835/NOR40192835.html", fillcolor="#dbe9f7"];
+  "alt" [label="Minderjährig, und das\nist in diesem Alter\nüblich?", URL="docs/AustrianLawLean/HeimAufG/Freiheitsbeschraenkung.html#AustrianLawLean.HeimAufG.Freiheitsbeschraenkung.begriff", tooltip="Minderjährig, und das ist in diesem Alter üblich?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40192835/NOR40192835.html", fillcolor="#f2f2f2"];
+  "zu" [label="Hat die Person selbst\nzugestimmt und konnte\nsie das verstehen?", URL="docs/AustrianLawLean/HeimAufG/Freiheitsbeschraenkung.html#AustrianLawLean.HeimAufG.Freiheitsbeschraenkung.begriff", tooltip="Hat die Person selbst zugestimmt und konnte sie das verstehen?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40192835/NOR40192835.html", fillcolor="#f2f2f2"];
+  "end" [label="Ist die Beschränkung\nschon beendet?", URL="docs/AustrianLawLean/HeimAufG/Nachpruefung.html#AustrianLawLean.HeimAufG.Nachpruefung.nachtraeglich", tooltip="Ist die Beschränkung schon beendet?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40254168/NOR40254168.html", fillcolor="#f2f2f2"];
+  "h-keine" [label="Offen: Keine Beschränkung\nnach dem Gesetz. Andere\nVorwürfe: Rat holen.", URL="docs/AustrianLawLean/HeimAufG/Freiheitsbeschraenkung.html#AustrianLawLean.HeimAufG.Freiheitsbeschraenkung.begriff", tooltip="Offen: Keine Beschränkung nach dem Gesetz. Andere Vorwürfe: Rat holen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40192835/NOR40192835.html", fillcolor="#d0d0d0", peripheries=2];
+  "h-alt" [label="Offen: Dann keine\nBeschränkung nach dem\nGesetz. Zweifel? Die\nBewohnervertretung\nfragen.", URL="docs/AustrianLawLean/HeimAufG/Freiheitsbeschraenkung.html#AustrianLawLean.HeimAufG.Freiheitsbeschraenkung.begriff", tooltip="Offen: Dann keine Beschränkung nach dem Gesetz. Zweifel? Die Bewohnervertretung fragen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40192835/NOR40192835.html", fillcolor="#d0d0d0", peripheries=2];
+  "h-zu" [label="Keine Beschränkung,\nsolange die Person\nzustimmt. Sie kann die\nZustimmung zurückziehen.", URL="docs/AustrianLawLean/HeimAufG/Freiheitsbeschraenkung.html#AustrianLawLean.HeimAufG.Freiheitsbeschraenkung.begriff", tooltip="Keine Beschränkung, solange die Person zustimmt. Sie kann die Zustimmung zurückziehen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40192835/NOR40192835.html", fillcolor="#d0d0d0", peripheries=2];
+  "h-nach" [label="Nachträglich prüfen\nlassen: Antrag der Person\noder ihrer Vertretung.", URL="docs/AustrianLawLean/HeimAufG/Nachpruefung.html#AustrianLawLean.HeimAufG.Nachpruefung.nachtraeglich", tooltip="Nachträglich prüfen lassen: Antrag der Person oder ihrer Vertretung.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40254168/NOR40254168.html", fillcolor="#d0d0d0", peripheries=2];
+  "h-antrag" [label="Antrag beim Bezirks-\ngericht. Es kommt\nbinnen 7 Tagen ins\nHaus. Die Bewohner-\nvertretung hilft.", URL="docs/AustrianLawLean/HeimAufG/Gericht.html#AustrianLawLean.HeimAufG.Gericht.antrag", tooltip="Antrag beim Bezirks- gericht. Es kommt binnen 7 Tagen ins Haus. Die Bewohner- vertretung hilft.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40192839/NOR40192839.html", fillcolor="#d0d0d0", peripheries=2];
+  "geh" -> "h-keine" [label="sicher nein"];
+  "geh" -> "alt" [label="ja oder\nweiß nicht"];
+  "alt" -> "h-alt" [label="ja, sicher"];
+  "alt" -> "zu" [label="nein oder\nweiß nicht"];
+  "zu" -> "h-zu" [label="ja, sicher"];
+  "zu" -> "end" [label="nein oder\nweiß nicht"];
+  "end" -> "h-nach" [label="ja, sicher"];
+  "end" -> "h-antrag" [label="nein oder\nweiß nicht"];
+}

@@ -1,0 +1,23 @@
+digraph "In der Psychiatrie: Wer prüft?" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="In der Psychiatrie: Wer prüft?"; labelloc=t; fontname="Helvetica";
+  "verl" [label="Ist die Person auf\neigenen schriftlichen\nWunsch dort?", URL="docs/AustrianLawLean/UbG/Voraussetzungen.html#AustrianLawLean.UbG.Voraussetzungen.aufVerlangen", tooltip="Ist die Person auf eigenen schriftlichen Wunsch dort?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40245843/NOR40245843.html", fillcolor="#dbe9f7"];
+  "noch" [label="Ist sie schon wieder\nentlassen?", URL="docs/AustrianLawLean/UbG/Ueberpruefung.html#AustrianLawLean.UbG.Ueberpruefung.nachpruefung", tooltip="Ist sie schon wieder entlassen?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40245877/NOR40245877.html", fillcolor="#f2f2f2"];
+  "zul" [label="Hat das Gericht in der\nVerhandlung die Unter-\nbringung erlaubt?", URL="docs/AustrianLawLean/UbG/Kontrolle.html#AustrianLawLean.UbG.Kontrolle.anhoerungSpaetestens", tooltip="Hat das Gericht in der Verhandlung die Unter- bringung erlaubt?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40245864/NOR40245864.html", fillcolor="#f2f2f2"];
+  "drei" [label="Seit dem Ende mehr\nals 3 Jahre vorbei?", URL="docs/AustrianLawLean/UbG/Ueberpruefung.html#AustrianLawLean.UbG.Ueberpruefung.nachpruefung", tooltip="Seit dem Ende mehr als 3 Jahre vorbei?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40245877/NOR40245877.html", fillcolor="#f2f2f2"];
+  "p-verl" [label="Sie kann jederzeit\nwiderrufen, auch ohne\nWorte. Höchstens 6,\nmit neuem Wunsch 10\nWochen.", URL="docs/AustrianLawLean/UbG/Voraussetzungen.html#AustrianLawLean.UbG.Voraussetzungen.aufVerlangen", tooltip="Sie kann jederzeit widerrufen, auch ohne Worte. Höchstens 6, mit neuem Wunsch 10 Wochen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40245843/NOR40245843.html", fillcolor="#d0d0d0", peripheries=2];
+  "p-rek" [label="Rekurs binnen 14 Tagen\nab Zustellung. Auch\nspäter: Antrag auf neue\nPrüfung.", URL="docs/AustrianLawLean/UbG/Kontrolle.html#AustrianLawLean.UbG.Kontrolle.anhoerungSpaetestens", tooltip="Rekurs binnen 14 Tagen ab Zustellung. Auch später: Antrag auf neue Prüfung.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40245864/NOR40245864.html", fillcolor="#d0d0d0", peripheries=2];
+  "p-vor" [label="Das Gericht kommt\nbinnen 4 Tagen.\nPatientenanwaltschaft\nverlangen, zweite\nUntersuchung verlangen.", URL="docs/AustrianLawLean/UbG/Kontrolle.html#AustrianLawLean.UbG.Kontrolle.anhoerungSpaetestens", tooltip="Das Gericht kommt binnen 4 Tagen. Patientenanwaltschaft verlangen, zweite Untersuchung verlangen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40254146/NOR40254146.html", fillcolor="#d0d0d0", peripheries=2];
+  "p-nach" [label="Nachträglich prüfen\nlassen: Antrag beim\nBezirksgericht, bis 3\nJahre nach dem Ende.", URL="docs/AustrianLawLean/UbG/Ueberpruefung.html#AustrianLawLean.UbG.Ueberpruefung.nachpruefung", tooltip="Nachträglich prüfen lassen: Antrag beim Bezirksgericht, bis 3 Jahre nach dem Ende.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40245877/NOR40245877.html", fillcolor="#d0d0d0", peripheries=2];
+  "p-spaet" [label="Offen: Frist wohl vorbei.\nSofort bei der Patienten-\nanwaltschaft fragen.", URL="docs/AustrianLawLean/UbG/Ueberpruefung.html#AustrianLawLean.UbG.Ueberpruefung.nachpruefung", tooltip="Offen: Frist wohl vorbei. Sofort bei der Patienten- anwaltschaft fragen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40245877/NOR40245877.html", fillcolor="#d0d0d0", peripheries=2];
+  "verl" -> "p-verl" [label="ja, sicher"];
+  "verl" -> "noch" [label="nein oder\nweiß nicht"];
+  "noch" -> "zul" [label="sicher nein"];
+  "zul" -> "p-rek" [label="ja, sicher"];
+  "zul" -> "p-vor" [label="nein oder\nweiß nicht"];
+  "noch" -> "drei" [label="ja oder\nweiß nicht"];
+  "drei" -> "p-nach" [label="sicher nein"];
+  "drei" -> "p-spaet" [label="ja oder\nweiß nicht"];
+}

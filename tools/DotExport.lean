@@ -81,6 +81,7 @@ import AustrianLawLean.Wahlen.DiagrammGemeinde
 import AustrianLawLean.JagdFischerei.DiagrammFischen
 import AustrianLawLean.BPGG.DiagrammPflegegeld
 import AustrianLawLean.ABGB.DiagrammVertretung
+import AustrianLawLean.HeimAufG.DiagrammFreiheit
 
 /-!
 # Schreibt die DOT-Dateien der Beispiele (AP 200)
@@ -169,6 +170,9 @@ def beispiele : List (String × Diagramm) :=
     ("vertretung-behandlung", AustrianLawLean.ABGB.DiagrammVertretung.behandlungDiagramm),
     ("vertretung-umzug", AustrianLawLean.ABGB.DiagrammVertretung.umzugDiagramm),
     ("vertretung-verfuegung", AustrianLawLean.ABGB.DiagrammVertretung.verfuegungDiagramm),
+    ("freiheit-ort", AustrianLawLean.HeimAufG.DiagrammFreiheit.ortDiagramm),
+    ("freiheit-heim", AustrianLawLean.HeimAufG.DiagrammFreiheit.heimDiagramm),
+    ("freiheit-psychiatrie", AustrianLawLean.HeimAufG.DiagrammFreiheit.psychDiagramm),
     ("sv-unfall-art", ASVG.DiagrammArbeitsunfall.artDiagramm),
     ("sv-unfall-unterwegs", ASVG.DiagrammArbeitsunfall.unterwegsDiagramm),
     ("sv-unfall-rente", ASVG.DiagrammArbeitsunfall.renteDiagramm),

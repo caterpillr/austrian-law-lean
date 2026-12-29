@@ -973,6 +973,8 @@ inductive Beginn
   | rueckwaertsBezug
   | betriebsbewilligung
   | rueckwaertsHalbjahresEnde
+  /-- Ende der Unterbringung in der Psychiatrie (§ 38a Abs 1 UbG). -/
+  | endeUnterbringung
   | rueckwaertsGewollterBeginn
   | kenntnisScheidungsgrund
   | vertragsabschluss

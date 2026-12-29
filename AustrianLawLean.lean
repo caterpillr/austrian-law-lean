@@ -438,6 +438,7 @@ import AustrianLawLean.Alltagsfristen.FAGG
 import AustrianLawLean.Alltagsfristen.GBRG
 import AustrianLawLean.Alltagsfristen.GutsAngG
 import AustrianLawLean.Alltagsfristen.HEG
+import AustrianLawLean.Alltagsfristen.HeimAufG
 import AustrianLawLean.Alltagsfristen.KKBBG
 import AustrianLawLean.Alltagsfristen.KSchG
 import AustrianLawLean.Alltagsfristen.KtnStrG
@@ -454,6 +455,7 @@ import AustrianLawLean.Alltagsfristen.TAG
 import AustrianLawLean.Alltagsfristen.TirAbgG
 import AustrianLawLean.Alltagsfristen.TirEUBAG
 import AustrianLawLean.Alltagsfristen.TirFeldSchG
+import AustrianLawLean.Alltagsfristen.UbG
 import AustrianLawLean.Alltagsfristen.Uebersicht
 import AustrianLawLean.Alltagsfristen.UrhG
 import AustrianLawLean.Alltagsfristen.VbgLDBG
@@ -3672,6 +3674,7 @@ import AustrianLawLean.HeimarbG.Tarif
 import AustrianLawLean.HeimarbG.Urlaub
 import AustrianLawLean.HeimarbG.UrlaubEnde
 import AustrianLawLean.HeimAufG.Aufhebung
+import AustrianLawLean.HeimAufG.DiagrammFreiheit
 import AustrianLawLean.HeimAufG.Freiheitsbeschraenkung
 import AustrianLawLean.HeimAufG.Geltung
 import AustrianLawLean.HeimAufG.Gericht
