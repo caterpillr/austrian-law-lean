@@ -38,6 +38,11 @@ Zitate (wörtlich, gekürzt mit …):
 * Keine Auslegung der §§ 9a bis 10a gefunden (Suche nach dem Titel des Gesetzes, Stand 29. Dezember 2026; die Treffer bei
   Lvwg betreffen die Bewilligungspflicht und Straferkenntnisse, §§ 1 bis 3 und 12).
 
+## Befunde
+
+* Kärnten verlangt die Karte ab über 70 Euro je Wettabschluss (§ 9b Abs 2); ein Höchsteinsatz steht in den modellierten
+  Bestimmungen nicht.
+
 ## Nicht modelliert
 
 * § 9a Abs 1 bis 5 im Übrigen (Terminalbegriff, Anzeige, Gutachten, Genehmigungsfiktion), § 9b Abs 2 bis 6 im Übrigen
@@ -46,6 +51,8 @@ Zitate (wörtlich, gekürzt mit …):
 
 Keine Rechtsauskunft. Siehe README.
 -/
+
+-- Modultabelle: §§ 9a, 9b, 9c, 10, 10a K-TBWG | `ohne_verlangen_keine_aufhebung`
 
 namespace AustrianLawLean.KrntTBWG
 

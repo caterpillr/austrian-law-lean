@@ -28,9 +28,9 @@ open AustrianLawLean.BgldWettGebG AustrianLawLean.NOeWettG AustrianLawLean.KrntT
     50 Heller. Keine Umrechnung in Euro (das Gesetz regelt sie nicht). -/
 example : gewinstGebuehr 1000 1000 = some 50 := by decide
 
-/-- **Offen** (Burgenland, Anlage 1 Anmerkungen 2 und 3): Kosten 1 001 Heller Gewinn auf 1 000 Heller Einsatz 110 Heller?
-    Der Tarif sagt 110, Anmerkung 3 lässt höchstens 51 zu. -/
-example : gewinstGebuehr 1001 1000 = none ∧ gewinstDeckel 1001 1000 = some 51 := by decide
+/-- **Nein** (Burgenland, Anlage 1 Anmerkung 3): Bei 1 001 Heller Gewinn auf 1 000 Heller Einsatz sind nicht die 110 Heller
+    des Tarifs zu zahlen, Anmerkung 3 lässt höchstens 51 zu. Welcher Betrag bis 51 gilt, ist offen (Anmerkung 2). -/
+example : tarifBetrag 1001 10 = 110 ∧ gewinstDeckel 1001 1000 = some 51 ∧ gewinstGebuehr 1001 1000 = none := by decide
 
 /-- **Ja** (Burgenland, Anlage 1 Anmerkung 1): Bis 20 Heller Gewinn fällt keine Gewinnstgebühr an. -/
 example : gewinstGebuehr 20 1000 = some 0 := by decide
@@ -94,8 +94,8 @@ example : voruebergehendAm ⟨2026, 12, 29⟩ 14 9 = some true := by decide
 example : geldstrafeGeldwaescheAm ⟨2026, 12, 29⟩ = some 22000 := by decide
 
 /-- **Offen** (Kärnten, § 12e Abs 2): Wie hoch ist die Höchststrafe bei einer schweren Geldwäsche-Pflichtverletzung
-    mit einem Nutzen von 100 Euro? Lesart M: eine Million Euro. Lesart N: 200 Euro. Das Gesetz entscheidet es nicht. -/
-example : AustrianLawLean.KrntTBWG.schwerHoechstbetrag { jahr := 2026, monat := 12, tag := 29 } (some 100) = none := by
+    einer gelisteten Bestimmung mit einem Nutzen von 100 Euro? Lesart M: eine Million Euro. Lesart N: 200 Euro. Das Gesetz entscheidet es nicht. -/
+example : AustrianLawLean.KrntTBWG.schwerHoechstbetrag { jahr := 2026, monat := 12, tag := 29 } true (some 100) = none := by
   decide
 
 end AustrianLawLean.Fragen.WettenLaender

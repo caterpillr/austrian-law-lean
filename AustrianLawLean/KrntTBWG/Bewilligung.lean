@@ -27,7 +27,8 @@ Zitate (wörtlich, gekürzt mit …):
   Grenze, wenn mehr als sechs Bewilligungen vorhanden oder mehr als sechs beantragt sind. Sind es nur zusammen mehr als sechs,
   ist es offen (`sammelgrenze`). Lesart der Rechtsfolge: Die Summe der Kreditrahmen aller Bewilligungen ist mit 500 000 Euro
   begrenzt (`gesamtRahmen`), nicht der Betrag je Bewilligung. Lesart in § 1 Abs 4: „im Kalenderjahr“ gilt für beide Grenzen;
-  das Modell nimmt die Zahl der Tage ohne Kalenderjahr-Bezug.
+  das Modell zählt nur die übergebenen Tage und
+  Veranstaltungen, der Aufrufer begrenzt sie auf das Kalenderjahr.
 
 ## Lesarten
 
@@ -39,7 +40,7 @@ Zitate (wörtlich, gekürzt mit …):
 ## Geltungsbeginn
 
 § 5 gilt in der Fassung ab 1. Jänner 2018 (LKT40011978). Die Kreditrahmen-Beträge der Fassung vor 2018 sind nicht geprüft.
-Das Modell nimmt kein Datum an: die Funktionen gelten für die Fassung von 2018 bis heute.
+Die Funktionen mit `…Am` nehmen den Stichtag und geben davor `none`.
 
 ## Rechtsprechung
 
@@ -64,6 +65,8 @@ Das Modell nimmt kein Datum an: die Funktionen gelten für die Fassung von 2018 
 
 Keine Rechtsauskunft. Siehe README.
 -/
+
+-- Modultabelle: §§ 1, 3, 5 K-TBWG | `lesart_bank_grenze`
 
 namespace AustrianLawLean.KrntTBWG
 
