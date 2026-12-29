@@ -3,7 +3,11 @@ import AustrianLawLean.StWG.Gesetze
 /-!
 # Starkstromwege: Vorarbeiten, Baubeginn (§§ 5 und 8)
 
-FASSUNGEN
+**Fassungen** (RIS, abgerufen am 28. und 29. Dezember 2026; wo keine Dokumentnummer steht, nach der Gesamtfassung):
+
+* Bund: § 5 `NOR12069356`, § 8 `NOR12069359` (ab 1. März 1968). Wien: § 5 `LWI40001643`, § 8 `LWI40001646` (ab 2014).
+* Oö: § 5 `LOO40023763`, § 8 `LOO40023765` (ab 1. Jänner 2023), § 21 `LOO12001061`. Stmk: § 5 `LST40005886`.
+* Bgld: § 5 `LBG12001598`, § 8 `LBG12001601` (ab 16. März 1971). Vbg: § 5 `LVB40042499` (ab 1. Juli 2022).
 
 **Wortlaut** (Bund, § 5 Abs 1 Satz 2): „Diese Frist kann verlängert werden, wenn die Vorbereitung des Bauentwurfes dies
 erfordert und vor Ablauf der Frist darum angesucht wird.“ § 5 Abs 3: „Die Bewilligung ist von der Behörde in der

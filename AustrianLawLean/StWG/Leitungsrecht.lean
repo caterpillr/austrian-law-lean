@@ -3,7 +3,15 @@ import AustrianLawLean.StWG.Gesetze
 /-!
 # Starkstromwege: Leitungsrechte (§§ 11 bis 17 Bund, Wien ohne Leitungsrechte)
 
-FASSUNGEN
+**Fassungen** (RIS, abgerufen am 28. und 29. Dezember 2026; wo keine Dokumentnummer steht, nach der Gesamtfassung):
+
+* Bund (ab 1. März 1968): § 11 `NOR12069362`, § 13 `NOR12069364`, § 14 `NOR12069365`, § 15 `NOR12069366`, § 17
+  `NOR12069368`, § 21 `NOR12069372`.
+* Oö: § 11 `LOO12001051`, § 14 `LOO12001054`, § 21 `LOO12001061`. Stmk: § 10 `LST40005891`, § 13 `LST40005894`, § 14
+  `LST40005895`, § 16 `LST40005897`.
+* Bgld: § 11 `LBG12001604`, § 13 `LBG12001606`, § 14 `LBG12001607`, § 15 `LBG12001608`, § 17 `LBG12001610`.
+* Vbg: § 11 `LVB40044982` (ab 1. April 2025; ab 2027 gleichlautend `LVB40045943`), § 13 `LVB40008754`, § 14
+  `LVB40008755`, § 15 `LVB40008766` (ab 2014), § 16 `LVB40008756`.
 
 **Wortlaut** (Bund § 11 Abs 1): „Leitungsrechte einzuräumen, wenn und soweit dies durch die Bewilligung der Errichtung,
 Änderung oder Erweiterung einer elektrischen Leitungsanlage notwendig wird.“ § 13 Abs 2: „Besteht Gefahr im Verzuge oder
@@ -214,6 +222,8 @@ example : einraeumung .ooe ⟨2026, 3, 2⟩ { beispielAntrag with enteignungErfo
 example : einraeumung .stmk ⟨2026, 3, 2⟩ { beispielAntrag with vereinbarungVorhanden := true } = some (.ergebnis .nein) := by decide
 example : einraeumung .stmk ⟨2026, 3, 2⟩ { beispielAntrag with interesseEntgegen := .offen } = some (.ergebnis .offen) := by decide
 example : einraeumung .wien ⟨2026, 3, 2⟩ beispielAntrag = some .nichtGeregelt := by decide
+/-- Vorarlberg § 11 lautet ab 2027 gleich. -/
+example : einraeumung .vbg ⟨2027, 1, 1⟩ beispielAntrag = some (.ergebnis .ja) := by decide
 example : einraeumung .bund ⟨1960, 1, 1⟩ beispielAntrag = none := by decide
 example : leitungsrechtWirksam .bund ⟨2026, 3, 2⟩ .ja = some .nein := by decide
 example : leitungsrechtWirksam .vbg ⟨2026, 3, 2⟩ .nein = some .ja := by decide

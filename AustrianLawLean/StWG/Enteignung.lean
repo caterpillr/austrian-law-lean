@@ -4,7 +4,13 @@ import AustrianLawLean.Grundlagen.GrundverkehrFrist
 /-!
 # Starkstromwege: Enteignung (§§ 18 bis 20 Bund; Wien §§ 10 und 11)
 
-FASSUNGEN
+**Fassungen** (RIS, abgerufen am 28. und 29. Dezember 2026; wo keine Dokumentnummer steht, nach der Gesamtfassung):
+
+* Bund: § 18 `NOR12069369`, § 19 `NOR12069370`, § 20 `NOR40048277` (ab 1. Jänner 2005).
+* Wien: § 10 `LWI40001648`, § 11 `LWI40012966` (ab 1. Dezember 2018). Oö: § 19 `LOO40023506` (ab 20. April 2022).
+* Stmk: § 17 `LST40005898`, § 18 `LST40005899`, § 19 `LST40005900` (ab 21. April 2007).
+* Bgld: § 18 `LBG12001611`, § 19 `LBG12001612`, § 20 `LBG40015488` (ab 2014).
+* Vbg: § 17 `LVB40044983` (ab 1. April 2025; ab 2027 gleichlautend `LVB40045944`), § 19 `LVB40008767` (ab 13. Juli 2007).
 
 **Wortlaut** (Bund § 18): „Wenn der dauernde Bestand der elektrischen Leitungsanlage an einem bestimmten Ort aus
 zwingenden technischen Gründen oder mit Rücksicht auf die unverhältnismäßigen Kosten ihrer Verlegung die Enteignung
@@ -12,8 +18,8 @@ erfordert, sodaß mit den Leitungsrechten nach §§ 11 ff. das Auslangen nicht g
 Abs. 1 lit. b darf nur Gebrauch gemacht werden, wenn die übrigen in Abs. 1 angeführten Maßnahmen nicht ausreichen.“
 § 20 lit c: „binnen drei Monaten ab Erlassung des die Entschädigung bestimmenden Bescheides (lit. b) die Feststellung des
 Entschädigungsbetrages bei jenem Landesgericht begehren“. lit h: „binnen einem Jahr ab Abtragung der elektrischen
-Leitungsanlage gestellten Antrag des früheren Eigentümers“. Art. 32 § 15 (BGBl. I Nr. 112/2003): „Diese Änderung ist nur
-auf Verfahren anzuwenden, bei denen der Antrag auf Enteignung nach dem 31. Dezember 2004 bei der Behörde einlangt.“
+Leitungsanlage gestellten Antrag des früheren Eigentümers“. Nach Art. 32 § 15 (BGBl. I Nr. 112/2003, nur in der Gesamtfassung gelesen) gilt diese Änderung nur für
+Verfahren, in denen der Antrag auf Enteignung nach dem 31. Dezember 2004 bei der Behörde einlangt.
 
 Burgenland § 20 lit c: „die Feststellung des Entschädigungsbetrages beim Landesverwaltungsgericht begehren.“ Vorarlberg
 § 17: „und der Bestand der Leitungsanlage im öffentlichen Interesse liegt,“; § 19 lit c: „beim Landesgericht Feldkirch
@@ -27,6 +33,8 @@ Bescheid der Verwaltungsbehörde enthaltenen Entschädigungsbeträge als vereinb
   bestimmenden Bescheids ausgelöst« (`ogh_gegen_wortlaut`).
 * OGH RS0108421 (5 Ob 2242/96h, zum Tiroler Gesetz; in 2 Ob 10/00k auf das steiermärkische angewendet): Besteht schon
   eine vertragliche Servitut, ist nur die zusätzliche Wertminderung zu entschädigen. Die Höhe ist nicht modelliert.
+* VwGH 26. 5. 1977, 1623/75, zum niederösterreichischen Gesetz (hier nicht modelliert): Die Enteignung zugunsten des
+  Projektes setzt ein bewilligtes Projekt voraus. Das Modell verlangt die Bewilligung als Tatsache nicht eigens.
 
 ## Befunde
 
