@@ -65,6 +65,7 @@ def beschwerdeRechtzeitig (zustellung eingelangt : Datum) : Wertung :=
 
 /-- **Beispiele:** Zustellung am 2. 3. 2026: Die sechs Wochen enden am 13. 4. Zustellung am 13. 11. 2026: das Ende fällt auf den 25. 12. (Freitag, Feiertag), also auf den 28. 12. -/
 theorem beschwerde19_beispiele :
+    beschwerdeRechtzeitig ⟨2026, 3, 3⟩ ⟨2026, 4, 14⟩ = ja ∧ beschwerdeRechtzeitig ⟨2026, 3, 3⟩ ⟨2026, 4, 15⟩ = nein ∧
     beschwerdeRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 4, 13⟩ = ja ∧ beschwerdeRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 4, 14⟩ = nein ∧
     beschwerdeRechtzeitig ⟨2026, 11, 13⟩ ⟨2026, 12, 28⟩ = ja ∧ beschwerdeRechtzeitig ⟨2026, 11, 13⟩ ⟨2026, 12, 29⟩ = nein ∧
     beschwerdeRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 1⟩ = offen ∧ beschwerdeRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ = ja ∧

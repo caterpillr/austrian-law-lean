@@ -80,17 +80,17 @@ def ruhenOderAntrag : Baum LageA BlattA :=
 
 def anspruchBaum : Baum LageA BlattA :=
   sicherNein "beendet" "Ist Ihre Beschäftigung zu\nEnde (höchstens noch\ngeringfügig)?" LageA.beendet "NOR40273685" linkArbl (.blatt .nichtArbeitslos)
-    (sicherNein "verf" "Können Sie arbeiten, mindestens\n20 Stunden pro Woche (16 mit\nKind ohne längere Betreuung),\nund sind Sie bereit?" LageA.verfuegbar "NOR40223006" linkArbl (.blatt .nichtVerfuegbar)
+    (sicherNein "verf" "Können Sie arbeiten,\nmindestens 20 Stunden pro\nWoche (16 mit Kind ohne\nlängere Betreuung), und\nsind Sie bereit?" LageA.verfuegbar "NOR40223006" linkArbl (.blatt .nichtVerfuegbar)
       (sicherJa "erst" "Stellen Sie zum ersten\nMal den Antrag?" LageA.erstmalig "NOR40210695" linkAnw
-        (sicherNein "w1" "52 Wochen versichert in den\nletzten 2 Jahren? (Unter 25:\nauch 26 im letzten Jahr.)" LageA.genugErst "NOR40210695" linkAnw (.blatt .wochenFehlen) ruhenOderAntrag)
+        (sicherNein "w1" "52 Wochen versichert in\nden letzten 2 Jahren?\n(Unter 25: auch 26 im\nletzten Jahr.)" LageA.genugErst "NOR40210695" linkAnw (.blatt .wochenFehlen) ruhenOderAntrag)
         (sicherNein "w2" "28 Wochen versichert im\nletzten Jahr, oder 52 in\n2 Jahren?" LageA.genugWieder "NOR40210695" linkAnw (.blatt .wochenFehlen) ruhenOderAntrag)))
 
 def BlattA.kasten : BlattA → Kasten
-  | .nichtArbeitslos => { id := "a-nicht", text := "Solange Sie mehr als\ngeringfügig beschäftigt sind,\ngibt es kein\nArbeitslosengeld.", nor := "NOR40273685", url := linkArbl }
-  | .nichtVerfuegbar => { id := "a-verf", text := "Dann kein Arbeitslosengeld.\nBei Krankheit: fragen Sie\ndie Krankenkasse.\nSonst das AMS.", nor := "NOR40223006", url := linkArbl }
-  | .wochenFehlen => { id := "a-wochen", text := "Offen: Manche Zeiten (z. B.\nKrankengeld, Karenz, Präsenzdienst)\nverlängern den Zeitraum. Trotzdem\nbeantragen und das AMS\nrechnen lassen.", nor := "NOR40210695", url := linkAnw }
-  | .beantragen => { id := "a-jetzt", text := "Sofort beantragen, am ersten\nTag ohne Arbeit (fällt er\nauf ein Wochenende: am\nnächsten Werktag). Vorher\ngibt es kein Geld.", nor := "NOR40262563", url := linkRuh }
-  | .pruefen => { id := "a-ruht", text := "Anspruch da. Geld ruht z. B.\nsolange Kündigungsentschädigung\noder Urlaubsersatz läuft.\nBescheid prüfen.", nor := "NOR40262563", url := linkRuh }
+  | .nichtArbeitslos => { id := "a-nicht", text := "Solange Sie mehr als\ngeringfügig beschäftigt\nsind, gibt es kein\nArbeitslosengeld.", nor := "NOR40273685", url := linkArbl }
+  | .nichtVerfuegbar => { id := "a-verf", text := "Dann kein\nArbeitslosengeld. Bei\nKrankheit: fragen Sie die\nKrankenkasse. Sonst das\nAMS.", nor := "NOR40223006", url := linkArbl }
+  | .wochenFehlen => { id := "a-wochen", text := "Offen: Manche Zeiten (z.\nB. Krankengeld, Karenz,\nPräsenzdienst) verlängern\nden Zeitraum. Trotzdem\nbeantragen und das AMS\nrechnen lassen.", nor := "NOR40210695", url := linkAnw }
+  | .beantragen => { id := "a-jetzt", text := "Sofort beantragen, am\nersten Tag ohne Arbeit\n(fällt er auf ein\nWochenende: am nächsten\nWerktag). Vorher gibt es\nkein Geld.", nor := "NOR40262563", url := linkRuh }
+  | .pruefen => { id := "a-ruht", text := "Anspruch da. Geld ruht z.\nB. solange\nKündigungsentschädigung\noder Urlaubsersatz läuft.\nBescheid prüfen.", nor := "NOR40262563", url := linkRuh }
 
 /-! ## Zweites Bild: Bezugsdauer -/
 
@@ -114,8 +114,8 @@ inductive BlattD where
 
 def dauerBaum : Baum LageD BlattD :=
   sicherJa "reha" "Berufliche Rehabilitation\nabsolviert (seit 2011)?" LageD.reha "NOR40262564" linkDauer (.blatt .w78)
-    (sicherJa "d50" "Mindestens 50 Jahre alt und\n468 Wochen versichert in den\nletzten 15 Jahren?" LageD.fuenfzig "NOR40262564" linkDauer (.blatt .w52)
-      (sicherJa "d40" "Mindestens 40 Jahre alt und\n312 Wochen versichert in den\nletzten 10 Jahren?" LageD.vierzig "NOR40262564" linkDauer (.blatt .w39)
+    (sicherJa "d50" "Mindestens 50 Jahre alt\nund 468 Wochen versichert\nin den letzten 15 Jahren?" LageD.fuenfzig "NOR40262564" linkDauer (.blatt .w52)
+      (sicherJa "d40" "Mindestens 40 Jahre alt\nund 312 Wochen versichert\nin den letzten 10 Jahren?" LageD.vierzig "NOR40262564" linkDauer (.blatt .w39)
         (sicherJa "d3" "Insgesamt 156 Wochen (3\nJahre) versichert?" LageD.dreiJahre "NOR40262564" linkDauer (.blatt .w30) (.blatt .w20))))
 
 def BlattD.wochen : BlattD → Nat
@@ -126,7 +126,7 @@ def BlattD.kasten : BlattD → Kasten
   | .w52 => { id := "d52", text := "52 Wochen", nor := "NOR40262564", url := linkDauer }
   | .w39 => { id := "d39", text := "39 Wochen", nor := "NOR40262564", url := linkDauer }
   | .w30 => { id := "d30", text := "30 Wochen", nor := "NOR40262564", url := linkDauer }
-  | .w20 => { id := "d20", text := "Mindestens 20 Wochen.\nSind Sie unsicher, fragen Sie\nbeim AMS nach Ihren Zeiten.", nor := "NOR40262564", url := linkDauer }
+  | .w20 => { id := "d20", text := "Mindestens 20 Wochen. Sind\nSie unsicher, fragen Sie\nbeim AMS nach Ihren\nZeiten.", nor := "NOR40262564", url := linkDauer }
 
 /-! ## Drittes Bild: Zuverdienst -/
 
@@ -150,9 +150,9 @@ inductive BlattZ where
 
 def zuverdienstBaum : Baum LageZ BlattZ :=
   sicherNein "gering" "Verdienen Sie höchstens\n551,10 € im Monat?" LageZ.gering "NOR40273685" linkGer (.blatt .zuViel)
-    (sicherJa "z1" "Hatten Sie den Nebenjob schon\n26 Wochen neben Ihrer\nHauptstelle und führen ihn\nweiter?" LageZ.nebenVoll "NOR40273685" linkGer (.blatt .okNeben)
-      (sicherJa "z3" "Schon 365 Tage Arbeitslosengeld\nbezogen und 50 oder älter\noder begünstigt behindert?" LageZ.nachJahr50 "NOR40273685" linkGer (.blatt .ok50)
-        (sicherJa "z2" "Schon 365 Tage Arbeitslosengeld\nbezogen?" LageZ.nachJahr "NOR40273685" linkGer (.blatt .ok26)
+    (sicherJa "z1" "Hatten Sie den Nebenjob\nschon 26 Wochen neben\nIhrer Hauptstelle und\nführen ihn weiter?" LageZ.nebenVoll "NOR40273685" linkGer (.blatt .okNeben)
+      (sicherJa "z3" "Schon 365 Tage\nArbeitslosengeld bezogen\nund 50 oder älter oder\nbegünstigt behindert?" LageZ.nachJahr50 "NOR40273685" linkGer (.blatt .ok50)
+        (sicherJa "z2" "Schon 365 Tage\nArbeitslosengeld bezogen?" LageZ.nachJahr "NOR40273685" linkGer (.blatt .ok26)
           (sicherJa "z4" "Davor 52 Wochen krank\n(mit Krankengeld oder\nReha-Geld)?" LageZ.krank "NOR40273685" linkGer (.blatt .ok26)
             (sicherJa "z5" "AMS-Schulung von mind. 4\nMonaten und 25 Stunden pro\nWoche?" LageZ.schulung "NOR40273685" linkGer (.blatt .okSchulung) (.blatt .nein))))))
 
@@ -162,7 +162,7 @@ def BlattZ.kasten : BlattZ → Kasten
   | .ok50 => { id := "z-50", text := "Erlaubt. Dem AMS melden.\n(Ohne zeitliche Grenze.)", nor := "NOR40273685", url := linkGer }
   | .ok26 => { id := "z-26", text := "Erlaubt für höchstens 26\nWochen. Dem AMS melden.\nDanach endet die Ausnahme.", nor := "NOR40273685", url := linkGer }
   | .okSchulung => { id := "z-sch", text := "Während der Schulung\nerlaubt. Dem AMS melden.", nor := "NOR40273685", url := linkGer }
-  | .nein => { id := "z-nein", text := "Offen oder nicht erlaubt:\nSeit 2026 nur noch in diesen\nFällen. Vor dem ersten Tag\nArbeit das AMS fragen.", nor := "NOR40273685", url := linkGer }
+  | .nein => { id := "z-nein", text := "Offen: Seit 2026 nur noch\nin diesen Fällen erlaubt.\nSonst Geld weg, auch\nRückforderung. Vorher das\nAMS fragen.", nor := "NOR40273685", url := linkGer }
 
 def anspruchDiagramm : Diagramm := zeichnen "Arbeitslosengeld: habe ich Anspruch?" BlattA.kasten anspruchBaum
 def dauerDiagramm : Diagramm := zeichnen "Arbeitslosengeld: wie lange?" BlattD.kasten dauerBaum

@@ -129,6 +129,9 @@ theorem anfechtung15_beispiele :
 /-- **Beispiele:** Zugang Dienstag, 1. 12. 2026. Der fünfte Tag danach ist ein Sonntag (6. 12.): bis dahin `ja`, am Montag offen, am Dienstag (8. 12., Feiertag) offen,
 am Mittwoch `nein`. -/
 theorem begruendung15_beispiele :
+    begruendungAusstellungRechtzeitig ⟨2026, 11, 30⟩ ⟨2026, 12, 5⟩ = ja ∧ begruendungAusstellungRechtzeitig ⟨2026, 11, 30⟩ ⟨2026, 12, 8⟩ = nein ∧
+    begruendungAusstellungRechtzeitig ⟨2026, 11, 30⟩ ⟨2026, 12, 6⟩ = offen ∧
+    ersatzBeiHinnahme .dienstzettel false = false ∧ ersatzBeiHinnahme .dienstzettel true = true ∧ ersatzBeiHinnahme .ablehnungWiedereingliederung true = true ∧
     begruendungVerlangbar .dienstzettel = true ∧ begruendungVerlangbar .mehrfachbeschaeftigung = true ∧ begruendungVerlangbar .ausbildung11b = true ∧
     begruendungVerlangbar .teilzeitAngehoerige14 = true ∧ begruendungVerlangbar .pflegekarenz14c = true ∧
     begruendungVerlangbar .ablehnungWiedereingliederung = false ∧ begruendungVerlangbar .andereMassnahme11bis14 = false ∧

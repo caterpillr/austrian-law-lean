@@ -77,21 +77,21 @@ inductive BlattE where
   deriving DecidableEq, Repr
 
 def nachsichtFrage : Baum LageE BlattE :=
-  sicherJa "wichtig" "Wichtiger Grund? (Neue Stelle,\nGesundheit, Austrittsgrund,\ndrohende Überschuldung,\nSaisonende)" LageE.wichtig "NOR40095433" linkNachsicht
+  sicherJa "wichtig" "Wichtiger Grund? (Neue\nStelle, Gesundheit,\nAustrittsgrund, drohende\nÜberschuldung, Saisonende)" LageE.wichtig "NOR40095433" linkNachsicht
     (.blatt .nachsicht) (.blatt .sperre)
 
 def endeBaum : Baum LageE BlattE :=
-  sicherJa "selbst" "Selbst gekündigt, ausgetreten\noder die einvernehmliche\nAuflösung angeregt?" LageE.selbst "NOR40095433" linkEnde nachsichtFrage
+  sicherJa "selbst" "Selbst gekündigt,\nausgetreten oder die\neinvernehmliche Auflösung\nangeregt?" LageE.selbst "NOR40095433" linkEnde nachsichtFrage
     (sicherJa "schuld" "Wegen eigenem Verschulden\nfristlos entlassen?" LageE.verschuldet "NOR40095433" linkEnde nachsichtFrage
       (sicherJa "einv" "Einvernehmlich, weil der\nArbeitgeber es wollte?" LageE.einvernehmlich "NOR40095433" linkEnde (.blatt .offenEinv)
-        (sicherJa "ag" "Hat der Arbeitgeber gekündigt\noder lief die Befristung ab?" LageE.arbeitgeber "NOR40095433" linkEnde (.blatt .keine) (.blatt .offen))))
+        (sicherJa "ag" "Hat der Arbeitgeber\ngekündigt oder lief die\nBefristung ab?" LageE.arbeitgeber "NOR40095433" linkEnde (.blatt .keine) (.blatt .offen))))
 
 def BlattE.kasten : BlattE → Kasten
   | .keine => { id := "e-keine", text := "Keine Sperre wegen des\nEndes. Sofort beim AMS\nbeantragen.", nor := "NOR40095433", url := linkEnde }
   | .sperre => { id := "e-sperre", text := "Vier Wochen kein Geld, ab\ndem Tag des Endes. Antrag\ntrotzdem sofort stellen.\nBild 3 für den Bescheid.", nor := "NOR40095433", url := linkEnde }
   | .nachsicht => { id := "e-nach", text := "Nachsicht verlangen und\nBelege mitbringen. Dann\nentfällt die Sperre ganz\noder zum Teil.", nor := "NOR40095433", url := linkNachsicht }
-  | .offenEinv => { id := "e-einv", text := "Offen: Entscheidend ist,\nwer die Auflösung wollte.\nHalten Sie das schriftlich\nfest. Zur AK.", nor := "NOR40095433", url := linkEnde }
-  | .offen => { id := "e-offen", text := "Offen: Schildern Sie dem\nAMS genau, wie es geendet\nhat. Zur AK.", nor := "NOR40095433", url := linkEnde }
+  | .offenEinv => { id := "e-einv", text := "Offen: Entscheidend ist,\nwer die Auflösung wollte.\nFesthalten, am besten\nschriftlich. Antrag beim\nAMS trotzdem sofort.", nor := "NOR40095433", url := linkEnde }
+  | .offen => { id := "e-offen", text := "Offen: Schildern Sie dem\nAMS genau, wie es geendet\nhat. Antrag trotzdem\nsofort. Zur AK.", nor := "NOR40095433", url := linkEnde }
 
 /-! ## Zweites Bild: Stelle, Schulung, Maßnahme, Bewerbungen -/
 
@@ -115,7 +115,7 @@ def weigerungBaum : Baum LageS BlattS :=
   sicherNein "verletzt" "Stelle, Schulung oder\nMaßnahme vom AMS abgelehnt\noder vereitelt, oder keine\nBewerbungen nachgewiesen?" LageS.verletzt "NOR40144543" linkDauer
     (.blatt .keine)
     (sicherNein "zumut" "War die Stelle oder der\nAuftrag zumutbar (kein\nwichtiger Grund dagegen)?" LageS.zumutbar "NOR40144543" linkDauer (.blatt .unzumutbar)
-      (.fragen3 "erste" "Ist es das erste Mal seit\nIhrer letzten Anwartschaft?" LageS.erstes "NOR40144543" linkDauer
+      (.fragen3 "erste" "Ist es das erste Mal seit\nIhrer letzten\nAnwartschaft?" LageS.erstes "NOR40144543" linkDauer
         (.blatt .sechs) (.blatt .acht) (.blatt .sechsOderAcht)))
 
 def BlattS.wochen : BlattS → Option Nat
@@ -125,10 +125,10 @@ def BlattS.wochen : BlattS → Option Nat
 
 def BlattS.kasten : BlattS → Kasten
   | .keine => { id := "s-keine", text := "Keine Sperre aus diesem\nGrund.", nor := "NOR40144543", url := linkDauer }
-  | .unzumutbar => { id := "s-unz", text := "Dann keine Sperre. Gründe\nsofort und schriftlich\nnennen, mit Belegen.", nor := "NOR40144543", url := linkDauer }
-  | .sechs => { id := "s-6", text := "Kein Geld solange Sie sich\nweigern, mindestens 6 Wochen.\nNachsicht möglich, z. B. bei\nneuer Arbeit.", nor := "NOR40144543", url := linkDauer }
-  | .acht => { id := "s-8", text := "Kein Geld solange Sie sich\nweigern, mindestens 8 Wochen.\nNachsicht möglich, z. B. bei\nneuer Arbeit.", nor := "NOR40144543", url := linkDauer }
-  | .sechsOderAcht => { id := "s-68", text := "Offen: mindestens 6 Wochen\n(erstes Mal) oder 8 Wochen.\nBescheid prüfen.", nor := "NOR40144543", url := linkDauer }
+  | .unzumutbar => { id := "s-unz", text := "Dann keine Sperre. Gründe\nsofort nennen, am besten\nschriftlich mit Belegen.\nBescheid: 4 Wochen.", nor := "NOR40144543", url := linkDauer }
+  | .sechs => { id := "s-6", text := "Kein Geld solange Sie sich\nweigern, mindestens 6\nWochen. Nachsicht möglich,\nz. B. bei neuer Arbeit.", nor := "NOR40144543", url := linkDauer }
+  | .acht => { id := "s-8", text := "Kein Geld solange Sie sich\nweigern, mindestens 8\nWochen. Nachsicht möglich,\nz. B. bei neuer Arbeit.", nor := "NOR40144543", url := linkDauer }
+  | .sechsOderAcht => { id := "s-68", text := "Offen: mindestens 6 Wochen\n(erstes Mal) oder 8\nWochen. Beschwerde: 4\nWochen ab Zustellung des\nBescheids.", nor := "NOR40144543", url := linkDauer }
 
 /-! ## Drittes Bild: Bescheid und Beschwerde -/
 
@@ -154,9 +154,9 @@ def bescheidBaum : Baum LageB BlattB :=
 
 def BlattB.kasten : BlattB → Kasten
   | .beschwerde => { id := "b-beschw", text := "Beschwerde binnen 4 Wochen\nab Zustellung, schriftlich\nbeim AMS. Sagen Sie, was\nfalsch ist. AK hilft.", nor := "NOR40251684", url := linkBeschw }
-  | .verspaetet => { id := "b-spaet", text := "Offen: Meist zu spät. Gab es\neinen Hinderungsgrund? Dann\nsofort zur AK\n(Wiedereinsetzung).", nor := "NOR40251684", url := linkBeschw }
-  | .verlangen => { id := "b-verl", text := "Bescheid binnen 3 Monaten\nab Zustellung der Mitteilung\nverlangen. Sonst ist die\nSache erledigt.", nor := "NOR40251684", url := linkVerf }
-  | .unklar => { id := "b-unkl", text := "Verlangen Sie schriftlich\neinen Bescheid. Ohne ihn\nkönnen Sie sich nicht\nbeschweren.", nor := "NOR40251684", url := linkVerf }
+  | .verspaetet => { id := "b-spaet", text := "Offen: Meist zu spät. Gab\nes einen Hinderungsgrund?\nDann sofort zur AK\n(Wiedereinsetzung).", nor := "NOR40251684", url := linkBeschw }
+  | .verlangen => { id := "b-verl", text := "Bescheid binnen 3 Monaten\nab Zustellung der\nMitteilung verlangen.\nSonst ist die Sache\nerledigt.", nor := "NOR40251684", url := linkVerf }
+  | .unklar => { id := "b-unkl", text := "Verlangen Sie einen\nBescheid, am besten\nschriftlich. Ohne ihn\nkeine Beschwerde. Antrag\nbeim AMS trotzdem stellen.", nor := "NOR40251684", url := linkVerf }
 
 def endeDiagramm : Diagramm := zeichnen "Sperre nach dem Ende der Arbeit?" BlattE.kasten endeBaum
 def weigerungDiagramm : Diagramm := zeichnen "Sperre wegen abgelehnter Stelle oder Schulung" BlattS.kasten weigerungBaum

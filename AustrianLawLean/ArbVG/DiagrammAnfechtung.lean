@@ -127,7 +127,7 @@ def stelleStellung : Stellung → Fin 4
   | .unbekannt => 3
 
 def stellungFrage (ja nein zu unbekannt : Baum LageW BlattW) : Baum LageW BlattW :=
-  .frage { id := "stellung", text := "Was hat der Betriebsrat\nzur geplanten Kündigung\ngesagt?", zahl := 4,
+  .frage { id := "stellung", text := "Was hat der\nBetriebsrat zur\ngeplanten Kündigung\ngesagt?", zahl := 4,
            antwort := fun i => if i = 0 then "widersprochen" else if i = 1 then "zugestimmt" else if i = 2 then "nichts oder\nunklar" else "weiß ich\nnicht",
            wert := fun l => stelleStellung l.stellung, nor := "NOR40245727", url := linkVerf `anfechtungsfrist }
     fun i => if i = 0 then ja else if i = 1 then nein else if i = 2 then zu else unbekannt
@@ -135,19 +135,19 @@ def stellungFrage (ja nein zu unbekannt : Baum LageW BlattW) : Baum LageW BlattW
 /-- Der Teil mit Betriebsrat (eigenes Bild). -/
 def brBaum : Baum LageW BlattW :=
   stellungFrage
-    (sicherJa "verl" "Haben Sie dem Betriebsrat\ngesagt, dass er die\nKündigung anfechten soll?" LageW.verlangt "NOR40245727" (linkVerf `anfechtungsfrist)
+    (sicherJa "verl" "Haben Sie dem\nBetriebsrat gesagt,\ndass er die Kündigung\nanfechten soll?" LageW.verlangt "NOR40245727" (linkVerf `anfechtungsfrist)
       (.blatt .brVerlangt) (.blatt .brVerlangen))
     (.blatt .brZustimmung) (.blatt .brKeine) (.blatt .brStellungUnklar)
 
 /-- Der Weg bis zum Betriebsrat; `mitBr` kommt, wenn es einen gibt. -/
 def obenBaum (mitBr : Baum LageW BlattW) : Baum LageW BlattW :=
-  sicherJa "amt" "Arbeiten Sie für eine\nBehörde, in Land- oder\nForstwirtschaft oder in\neinem Haushalt?" LageW.ausgenommen "NOR40047754" (linkVerf `brLage)
+  sicherJa "amt" "Arbeiten Sie für eine\nBehörde, in Land- oder\nForstwirtschaft oder\nin einem Haushalt?" LageW.ausgenommen "NOR40047754" (linkVerf `brLage)
     (.blatt .ausnahmeBetrieb)
-    (sicherJa "sonder" "Schwanger, in Karenz, beim\nHeer, behindert mit Bescheid,\nBetriebsrat oder\nSterbebegleitung?" LageW.besonderer "NOR40245727" (linkAnf `ausgang)
+    (sicherJa "sonder" "Schwanger, in Karenz,\nbeim Heer, behindert\nmit Bescheid,\nBetriebsrat oder\nSterbebegleitung?" LageW.besonderer "NOR40245727" (linkAnf `ausgang)
       (.blatt .sonderschutz)
-      (sicherJa "leit" "Führen Sie die Firma\nmaßgeblich mit (Vorstand,\nGeschäftsführung, Leitung)?" LageW.leitend "NOR12097004" (linkVerf `brLage)
+      (sicherJa "leit" "Führen Sie die Firma\nmaßgeblich mit\n(Vorstand,\nGeschäftsführung,\nLeitung)?" LageW.leitend "NOR12097004" (linkVerf `brLage)
         (.blatt .leitend)
-        (.fragen3 "br" "Gibt es in Ihrem Betrieb\neinen Betriebsrat?" LageW.betriebsrat "NOR40091855" (linkVerf `brLage)
+        (.fragen3 "br" "Gibt es in Ihrem\nBetrieb einen\nBetriebsrat?" LageW.betriebsrat "NOR40091855" (linkVerf `brLage)
           mitBr
           (sicherNein "fuenf" "Arbeiten dort dauernd\nmindestens fünf Leute\nab 18 Jahren?" LageW.fuenf "NOR40091855" (linkVerf `brLage) (.blatt .klein) (.blatt .ohneBr))
           (.blatt .brUnklar))))
@@ -157,18 +157,18 @@ def wegBaum : Baum LageW BlattW := obenBaum brBaum
 def wegBildBaum : Baum LageW BlattW := obenBaum (.blatt .weiterBr)
 
 def BlattW.kasten : BlattW → Kasten
-  | .weiterBr => { id := "w-br", text := "Ja: weiter in Bild 2\n(dort, was der Betriebsrat\ngesagt hat).", nor := "NOR40245727", url := linkVerf `anfechtungsfrist }
-  | .ausnahmeBetrieb => { id := "w-amt", text := "Offen: Hier gelten andere\nRegeln. Fragen Sie sofort\nAK oder Gewerkschaft, die\nFrist kann kurz sein.", nor := "NOR40047754", url := linkVerf `brLage }
-  | .sonderschutz => { id := "w-sonder", text := "Zuerst prüfen: Darf er\nüberhaupt kündigen? (Bild\nzum Kündigungsschutz).\nTrotzdem die zwei Wochen\nbeachten.", nor := "NOR40245727", url := linkAnf `ausgang }
-  | .leitend => { id := "w-leit", text := "Kein Schutz nach diesem\nGesetz für die Leitung.\nPrüfen Sie Bild 4 (andere\nGesetze).", nor := "NOR12097004", url := linkVerf `brLage }
-  | .klein => { id := "w-klein", text := "Unter fünf Leuten gilt\ndiese Anfechtung nicht.\nPrüfen Sie Bild 4; fragen\nSie AK oder Gewerkschaft.", nor := "NOR40091855", url := linkVerf `brLage }
-  | .ohneBr => { id := "w-ohne", text := "Klage beim Arbeitsgericht\nbinnen 2 Wochen ab Zugang\nder Kündigung. Weiter:\nBild 3.", nor := "NOR40123098", url := linkVerf `anfechtungsfrist }
-  | .brUnklar => { id := "w-bru", text := "Sofort nachfragen. Klagen\nSie vorsorglich binnen\n2 Wochen ab Zugang und\nverlangen Sie vom Betriebsrat\ndie Anfechtung.", nor := "NOR40245727", url := linkVerf `anfechtungsfrist }
-  | .brZustimmung => { id := "w-zu", text := "Klage binnen 2 Wochen ab\nZugang. Sozialwidrigkeit\nfällt weg; verbotenes Motiv\nbleibt (Bild 3).", nor := "NOR40245727", url := linkVerf `anfechtungsfrist }
-  | .brKeine => { id := "w-keine", text := "Klage binnen 2 Wochen ab\nZugang, ohne den Vergleich\nmit anderen Beschäftigten\n(Bild 3).", nor := "NOR40245727", url := linkVerf `anfechtungsfrist }
-  | .brStellungUnklar => { id := "w-su", text := "Binnen 2 Wochen ab Zugang\nklagen und zugleich vom\nBetriebsrat die Anfechtung\nverlangen.", nor := "NOR40245727", url := linkVerf `anfechtungsfrist }
-  | .brVerlangt => { id := "w-ja", text := "Der Betriebsrat hat 1 Woche.\nTut er nichts, klagen Sie\nselbst: spätestens 3 Wochen\nab Zugang (Bild 3).", nor := "NOR40245727", url := linkVerf `anfechtungsfrist }
-  | .brVerlangen => { id := "w-nein", text := "Heute noch verlangen, auch\nper E-Mail. Ohne Verlangen\ndarf niemand klagen. Auch\nfrühere Gespräche können\nzählen: fragen Sie die AK.", nor := "NOR40245727", url := linkVerf `anfechtungsfrist }
+  | .weiterBr => { id := "w-br", text := "Ja: weiter in Bild 2\n(dort, was der\nBetriebsrat gesagt\nhat).", nor := "NOR40245727", url := linkVerf `anfechtungsfrist }
+  | .ausnahmeBetrieb => { id := "w-amt", text := "Offen: Hier gelten\nandere Regeln. Fragen\nSie sofort AK oder\nGewerkschaft, die\nFrist kann kurz sein.", nor := "NOR40047754", url := linkVerf `brLage }
+  | .sonderschutz => { id := "w-sonder", text := "Zuerst prüfen: Darf er\nüberhaupt kündigen?\n(Bild zum\nKündigungsschutz).\nTrotzdem die zwei\nWochen beachten.", nor := "NOR40245727", url := linkAnf `ausgang }
+  | .leitend => { id := "w-leit", text := "Kein Schutz nach\ndiesem Gesetz für die\nLeitung. Bild 4 prüfen\n(dort oft 14 Tage).", nor := "NOR12097004", url := linkVerf `brLage }
+  | .klein => { id := "w-klein", text := "Unter fünf Leuten gilt\ndiese Anfechtung\nnicht. Bild 4 prüfen\n(oft 14 Tage); sofort\nzur AK.", nor := "NOR40091855", url := linkVerf `brLage }
+  | .ohneBr => { id := "w-ohne", text := "Klage beim\nArbeitsgericht binnen\n2 Wochen ab Zugang der\nKündigung. Weiter:\nBild 3.", nor := "NOR40123098", url := linkVerf `anfechtungsfrist }
+  | .brUnklar => { id := "w-bru", text := "Sofort nachfragen.\nKlagen Sie vorsorglich\nbinnen 2 Wochen ab\nZugang und verlangen\nSie vom Betriebsrat\ndie Anfechtung.", nor := "NOR40245727", url := linkVerf `anfechtungsfrist }
+  | .brZustimmung => { id := "w-zu", text := "Klage binnen 2 Wochen\nab Zugang.\nSozialwidrigkeit fällt\nweg; verbotenes Motiv\nbleibt (Bild 3).", nor := "NOR40245727", url := linkVerf `anfechtungsfrist }
+  | .brKeine => { id := "w-keine", text := "Klage binnen 2 Wochen\nab Zugang, ohne den\nVergleich mit anderen\nBeschäftigten (Bild\n3).", nor := "NOR40245727", url := linkVerf `anfechtungsfrist }
+  | .brStellungUnklar => { id := "w-su", text := "Binnen 2 Wochen ab\nZugang klagen und\nzugleich vom\nBetriebsrat die\nAnfechtung verlangen.", nor := "NOR40245727", url := linkVerf `anfechtungsfrist }
+  | .brVerlangt => { id := "w-ja", text := "Der Betriebsrat hat 1\nWoche. Tut er nichts,\nklagen Sie selbst:\nspätestens 3 Wochen ab\nZugang (Bild 3).", nor := "NOR40245727", url := linkVerf `anfechtungsfrist }
+  | .brVerlangen => { id := "w-nein", text := "Heute noch verlangen,\nauch per E-Mail. Ohne\nVerlangen darf niemand\nklagen. Auch frühere\nGespräche können\nzählen: fragen Sie die\nAK.", nor := "NOR40245727", url := linkVerf `anfechtungsfrist }
 
 /-! ## Zweites Bild: Was prüft das Gericht? -/
 
@@ -195,24 +195,24 @@ inductive BlattG where
   deriving DecidableEq, Repr
 
 def grundBaum : Baum LageG BlattG :=
-  sicherJa "entl" "Fristlos entlassen, und Sie\nhaben dafür sicher einen\nschweren Grund gegeben?" LageG.entlassungsgrund "NOR12097081" linkEntl
+  sicherJa "entl" "Fristlos entlassen,\nund Sie haben dafür\nsicher einen schweren\nGrund gegeben?" LageG.entlassungsgrund "NOR12097081" linkEntl
     (.blatt .grund)
-    (sicherJa "motiv" "Kam die Kündigung wegen\nGewerkschaft, Betriebsrat,\nAnsprüchen, die Sie geltend\nmachen, oder Einberufung?" LageG.motiv "NOR40245727" (linkAnf `motivErfolgreich)
+    (sicherJa "motiv" "Kam die Kündigung\nwegen Gewerkschaft,\nBetriebsrat,\nAnsprüchen, die Sie\ngeltend machen, oder\nEinberufung?" LageG.motiv "NOR40245727" (linkAnf `motivErfolgreich)
       (.blatt .motiv)
-      (sicherNein "monate" "Seit mindestens 6 Monaten\nin diesem Betrieb oder\nUnternehmen?" LageG.sechsMonate "NOR40245727" (linkAnf `sozial)
+      (sicherNein "monate" "Seit mindestens 6\nMonaten in diesem\nBetrieb oder\nUnternehmen?" LageG.sechsMonate "NOR40245727" (linkAnf `sozial)
         (.blatt .kurz)
-        (sicherJa "zust" "Hat der Betriebsrat der\nKündigung ausdrücklich\nzugestimmt?" LageG.zugestimmt "NOR40245727" (linkAnf `sozial)
+        (sicherJa "zust" "Hat der Betriebsrat\nder Kündigung\nausdrücklich\nzugestimmt?" LageG.zugestimmt "NOR40245727" (linkAnf `sozial)
           (.blatt .zustimmung)
-          (sicherNein "inter" "Trifft Sie die Kündigung\nschwer (Einkommen, Alter,\nneue Stelle)?" LageG.interessen "NOR40245727" (linkAnf `sozial)
+          (sicherNein "inter" "Trifft Sie die\nKündigung schwer\n(Einkommen, Alter,\nneue Stelle)?" LageG.interessen "NOR40245727" (linkAnf `sozial)
             (.blatt .leicht) (.blatt .abwaegen)))))
 
 def BlattG.kasten : BlattG → Kasten
-  | .grund => { id := "g-grund", text := "Dann ist die Entlassung\nnicht anfechtbar. Bestreiten\nSie den Grund, klagen Sie\ntrotzdem in der Frist.", nor := "NOR12097081", url := linkEntl }
-  | .motiv => { id := "g-motiv", text := "Offen: Machen Sie den Grund\nglaubhaft. Zeigt der\nArbeitgeber ein anderes,\nwahrscheinlicheres Motiv,\nverlieren Sie diesen Weg.\nNennen Sie auch die\nSozialwidrigkeit.", nor := "NOR40245727", url := linkAnf `motivErfolgreich }
-  | .kurz => { id := "g-kurz", text := "Sozialwidrigkeit zählt noch\nnicht. Es bleiben ein\nverbotenes Motiv und die\nanderen Gesetze (Bild 4).", nor := "NOR40245727", url := linkAnf `sozial }
-  | .zustimmung => { id := "g-zust", text := "Sozialwidrigkeit kann das\nGericht nicht prüfen. Ein\nverbotenes Motiv und Bild 4\nbleiben möglich.", nor := "NOR40245727", url := linkAnf `sozial }
-  | .leicht => { id := "g-leicht", text := "Ohne schwere Folgen ist sie\nnicht sozialwidrig. Ob die\nFolgen schwer sind, urteilt\ndas Gericht: lieber klagen.", nor := "NOR40245727", url := linkAnf `sozial }
-  | .abwaegen => { id := "g-ab", text := "Offen: Das Gericht wägt ab.\nDer Arbeitgeber muss Gründe\nin Ihrer Person oder im\nBetrieb beweisen.\nKlagen Sie in der Frist.", nor := "NOR40245727", url := linkAnf `sozial }
+  | .grund => { id := "g-grund", text := "Dann ist die\nEntlassung nicht\nanfechtbar. Bestreiten\nSie den Grund, klagen\nSie trotzdem in der\nFrist.", nor := "NOR12097081", url := linkEntl }
+  | .motiv => { id := "g-motiv", text := "Offen: Machen Sie den\nGrund glaubhaft. Zeigt\nder Arbeitgeber ein\nanderes,\nwahrscheinlicheres\nMotiv, verlieren Sie\ndiesen Weg. Nennen Sie\nauch die\nSozialwidrigkeit.", nor := "NOR40245727", url := linkAnf `motivErfolgreich }
+  | .kurz => { id := "g-kurz", text := "Sozialwidrigkeit zählt\nnoch nicht. Es bleiben\nein verbotenes Motiv\nund die anderen\nGesetze (Bild 4).", nor := "NOR40245727", url := linkAnf `sozial }
+  | .zustimmung => { id := "g-zust", text := "Sozialwidrigkeit kann\ndas Gericht nicht\nprüfen. Ein verbotenes\nMotiv und Bild 4\nbleiben möglich.", nor := "NOR40245727", url := linkAnf `sozial }
+  | .leicht => { id := "g-leicht", text := "Ohne schwere Folgen\nist sie nicht\nsozialwidrig. Ob die\nFolgen schwer sind,\nurteilt das Gericht:\nlieber klagen.", nor := "NOR40245727", url := linkAnf `sozial }
+  | .abwaegen => { id := "g-ab", text := "Offen: Das Gericht\nwägt ab. Der\nArbeitgeber muss\nGründe in Ihrer Person\noder im Betrieb\nbeweisen. Klagen Sie\nin der Frist.", nor := "NOR40245727", url := linkAnf `sozial }
 
 /-! ## Drittes Bild: Andere Gesetze -/
 
@@ -230,18 +230,18 @@ inductive BlattA where
   deriving DecidableEq, Repr
 
 def andereBaum : Baum LageA BlattA :=
-  sicherNein "beh" "Hat die Kündigung mit einer\nBehinderung zu tun (oder mit\nIhrer Beschwerde darüber)?" LageA.behinderung "NOR40151330" linkBeinst
-    (sicherNein "glb" "Mit Geschlecht, Alter,\nHerkunft, Religion, Weltan-\nschauung, Sexualität oder\nIhrer Beschwerde darüber?" LageA.gleichbehandlung "NOR40151376" linkGlbg
-      (sicherNein "avr" "Mit Dienstzettel, Nebenjob,\nBildungs- oder Pflegekarenz\noder Teilzeit?" LageA.avrag "NOR40260836" linkAvrag
+  sicherNein "beh" "Hat die Kündigung mit\neiner Behinderung zu\ntun (oder mit Ihrer\nBeschwerde darüber)?" LageA.behinderung "NOR40151330" linkBeinst
+    (sicherNein "glb" "Mit Geschlecht, Alter,\nHerkunft, Religion,\nWeltanschauung,\nSexualität oder Ihrer\nBeschwerde darüber?" LageA.gleichbehandlung "NOR40151376" linkGlbg
+      (sicherNein "avr" "Mit Dienstzettel,\nNebenjob, Bildungs-\noder Pflegekarenz oder\nTeilzeit?" LageA.avrag "NOR40260836" linkAvrag
         (.blatt .keines) (.blatt .avrag))
       (.blatt .gleichbehandlung))
     (.blatt .behinderung)
 
 def BlattA.kasten : BlattA → Kasten
-  | .behinderung => { id := "a-beh", text := "Binnen 14 Tagen ab Zugang:\nSchlichtung beim Sozial-\nministeriumservice starten.\nKlage erst danach (auch\nbei mehreren Gründen).", nor := "NOR40157306", url := linkBeinst }
-  | .gleichbehandlung => { id := "a-glb", text := "Klage binnen 14 Tagen ab\nZugang (Anfechtung). Auch\nohne Betriebsrat und im\nkleinen Betrieb.", nor := "NOR40151376", url := linkGlbg }
-  | .avrag => { id := "a-avr", text := "Anfechtbar. Das Gesetz nennt\nkeine Frist: sofort klagen,\nsicher binnen 2 Wochen.\nBegründung schriftlich binnen\n5 Tagen verlangen (bei\nDienstzettel, Nebenjob,\nPflege, Angehörigen).", nor := "NOR40260836", url := linkAvrag }
-  | .keines => { id := "a-kein", text := "Diese Gesetze helfen hier\nnicht. Bild 1 bis 3 gelten;\nfragen Sie AK oder\nGewerkschaft.", nor := "NOR40245727", url := linkAnf `ausgang }
+  | .behinderung => { id := "a-beh", text := "Binnen 14 Tagen ab\nZugang: Schlichtung\nbeim\nSozialministeriumservice\nstarten. Klage erst\ndanach (auch bei\nmehreren Gründen).", nor := "NOR40157306", url := linkBeinst }
+  | .gleichbehandlung => { id := "a-glb", text := "Klage binnen 14 Tagen\nab Zugang\n(Anfechtung). Auch\nohne Betriebsrat und\nim kleinen Betrieb.", nor := "NOR40151376", url := linkGlbg }
+  | .avrag => { id := "a-avr", text := "Anfechtbar. Das Gesetz\nnennt keine Frist:\nsofort klagen, sicher\nbinnen 2 Wochen.\nSchriftliche\nBegründung binnen 5\nTagen verlangen (bei\nDienstzettel,\nNebenjob, Pflege,\nAngehörigen).", nor := "NOR40260836", url := linkAvrag }
+  | .keines => { id := "a-kein", text := "Diese Gesetze helfen\nhier nicht. Bild 1 bis\n3 gelten (2 Wochen);\nfragen Sie AK oder\nGewerkschaft.", nor := "NOR40245727", url := linkAnf `ausgang }
 
 /-! ## Die Bilder -/
 

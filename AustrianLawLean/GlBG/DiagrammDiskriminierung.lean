@@ -45,6 +45,8 @@ def sicherJa {L B : Type} (id text : String) (wert : L → Wertung) (nor url : S
 
 /-- Lage zu beiden Bildern. -/
 structure Lage where
+  /-- Öffentlicher Dienst? -/
+  oeffentlich : Wertung := .offen
   /-- Geht es (auch) um eine Behinderung? -/
   behinderung : Wertung := .offen
   /-- Kündigung, Entlassung oder Auflösung des Probeverhältnisses? -/
@@ -59,6 +61,7 @@ structure Lage where
   entgelt : Wertung := .offen
 
 inductive BlattG where
+  | oeffentlich
   | behindert
   | beendet
   | bewerbung
@@ -69,21 +72,23 @@ inductive BlattG where
   deriving DecidableEq, Repr
 
 def gleichBaum : Baum Lage BlattG :=
+  sicherJa "oeff" "Arbeiten Sie im\nöffentlichen Dienst?" Lage.oeffentlich "NOR40151377" linkFrist (.blatt .oeffentlich) <|
   sicherJa "behind" "Geht es (auch) um eine\nBehinderung?" Lage.behinderung "NOR40151377" linkBeh (.blatt .behindert)
-    (sicherJa "beend" "Gekündigt, entlassen oder\nin der Probezeit aufgelöst?" Lage.beendet "NOR40151376" linkFrist (.blatt .beendet)
+    (sicherJa "beend" "Gekündigt, entlassen\noder in der Probezeit\naufgelöst?" Lage.beendet "NOR40151376" linkFrist (.blatt .beendet)
       (sicherJa "bew" "Nicht eingestellt oder\nnicht befördert?" Lage.bewerbung "NOR40151376" linkFrist (.blatt .bewerbung)
         (sicherJa "sex" "Sexuell belästigt?" Lage.sexuell "NOR40151376" linkFrist (.blatt .sexuell)
-          (sicherJa "belaest" "Belästigt wegen Geschlecht,\nHerkunft, Religion, Alter\noder sexueller Ausrichtung?" Lage.belaestigung "NOR40151376" linkFrist (.blatt .belaestigung)
+          (sicherJa "belaest" "Belästigt wegen\nGeschlecht, Herkunft,\nReligion, Alter oder\nsexueller Ausrichtung?" Lage.belaestigung "NOR40151376" linkFrist (.blatt .belaestigung)
             (sicherJa "entg" "Geht es sicher um Lohn,\nLeistungen oder\nArbeitsbedingungen?" Lage.entgelt "NOR40151376" linkFrist (.blatt .dreiJahre) (.blatt .unklar))))))
 
 def BlattG.kasten : BlattG → Kasten
-  | .behindert => { id := "g-beh", text := "Zuerst zum\nSozialministeriumservice:\nBild 2.", nor := "NOR40151377", url := linkBeh }
-  | .beendet => { id := "g-beend", text := "Klage binnen 14 Tagen ab\nZugang. Nehmen Sie das Ende\nhin: Schadenersatz binnen 6\nMonaten.", nor := "NOR40151377", url := linkFrist }
+  | .oeffentlich => { id := "g-oeff", text := "Offen: Hier gelten\neigene Gesetze, Fristen\nkönnen kurz sein. Sofort\nzur Gleichbehandlungs-\nstelle oder Personal-\nvertretung.", nor := "NOR40151377", url := linkFrist }
+  | .behindert => { id := "g-beh", text := "Zuerst zum\nSozialministeriumservice\n(oft binnen 14 Tagen):\nBild 2.", nor := "NOR40151377", url := linkBeh }
+  | .beendet => { id := "g-beend", text := "Klage binnen 14 Tagen\nab Zugang. Nehmen Sie\ndas Ende hin:\nSchadenersatz binnen 6\nMonaten.", nor := "NOR40151377", url := linkFrist }
   | .bewerbung => { id := "g-bew", text := "Binnen 6 Monaten ab der\nAblehnung einklagen.", nor := "NOR40151377", url := linkFrist }
-  | .sexuell => { id := "g-sex", text := "Binnen 3 Jahren einklagen.\nSofort Beweise sichern.", nor := "NOR40151377", url := linkFrist }
-  | .belaestigung => { id := "g-bel", text := "Binnen einem Jahr einklagen.\nSofort Beweise sichern.", nor := "NOR40151377", url := linkFrist }
-  | .dreiJahre => { id := "g-drei", text := "Verjährung nach 3 Jahren.\nAlte Teile gehen schrittweise\nverloren.", nor := "NOR40151377", url := linkFrist }
-  | .unklar => { id := "g-unkl", text := "Offen: Rechnen Sie mit 14\nTagen und fragen Sie sofort\ndie Gleichbehandlungs-\nanwaltschaft oder die AK.", nor := "NOR40151377", url := linkFrist }
+  | .sexuell => { id := "g-sex", text := "Binnen 3 Jahren\neinklagen. Sofort\nBeweise sichern.", nor := "NOR40151377", url := linkFrist }
+  | .belaestigung => { id := "g-bel", text := "Binnen einem Jahr\neinklagen. Sofort\nBeweise sichern.", nor := "NOR40151377", url := linkFrist }
+  | .dreiJahre => { id := "g-drei", text := "Verjährung nach 3\nJahren. Alte Teile\ngehen schrittweise\nverloren.", nor := "NOR40151377", url := linkFrist }
+  | .unklar => { id := "g-unkl", text := "Offen: Rechnen Sie mit\n14 Tagen und fragen\nSie sofort die Gleich-\nbehandlungsanwalt-\nschaft oder die AK.", nor := "NOR40151377", url := linkFrist }
 
 inductive BlattB where
   | beendet
@@ -94,17 +99,17 @@ inductive BlattB where
   deriving DecidableEq, Repr
 
 def behBaum : Baum Lage BlattB :=
-  sicherJa "b-beend" "Gekündigt, entlassen oder\nin der Probezeit aufgelöst?" Lage.beendet "NOR40151330" linkSchl (.blatt .beendet)
+  sicherJa "b-beend" "Gekündigt, entlassen\noder in der Probezeit\naufgelöst?" Lage.beendet "NOR40151330" linkSchl (.blatt .beendet)
     (sicherJa "b-bew" "Nicht eingestellt oder\nnicht befördert?" Lage.bewerbung "NOR40157306" linkBeh (.blatt .bewerbung)
       (sicherJa "b-bel" "Belästigt?" Lage.belaestigung "NOR40157306" linkBeh (.blatt .belaestigung)
         (sicherJa "b-entg" "Geht es sicher um Lohn,\nLeistungen oder\nArbeitsbedingungen?" Lage.entgelt "NOR40157306" linkBeh (.blatt .dreiJahre) (.blatt .unklar))))
 
 def BlattB.kasten : BlattB → Kasten
-  | .beendet => { id := "bb-beend", text := "Binnen 14 Tagen Schlichtung\nbeim Sozialministeriumservice\nbeantragen. Nach der\nBestätigung 14 Tage für die\nKlage.", nor := "NOR40157306", url := linkSchl }
-  | .bewerbung => { id := "bb-bew", text := "6 Monate. Zuerst\nSchlichtung; sie hält die\nFrist an.", nor := "NOR40157306", url := linkBeh }
-  | .belaestigung => { id := "bb-bel", text := "Ein Jahr. Zuerst\nSchlichtung; sie hält die\nFrist an.", nor := "NOR40157306", url := linkBeh }
-  | .dreiJahre => { id := "bb-drei", text := "3 Jahre Verjährung. Zuerst\nSchlichtung.", nor := "NOR40157306", url := linkBeh }
-  | .unklar => { id := "bb-unkl", text := "Offen: Rechnen Sie mit 14\nTagen. Sofort Schlichtung\nbeantragen und zur AK.", nor := "NOR40157306", url := linkSchl }
+  | .beendet => { id := "bb-beend", text := "Binnen 14 Tagen\nSchlichtung beim\nSozialministeriumservice\nbeantragen. Nach der\nBestätigung 14 Tage für\ndie Klage.", nor := "NOR40157306", url := linkSchl }
+  | .bewerbung => { id := "bb-bew", text := "6 Monate. Zuerst\nSchlichtung; sie hält\ndie Frist an.", nor := "NOR40157306", url := linkBeh }
+  | .belaestigung => { id := "bb-bel", text := "Ein Jahr. Zuerst\nSchlichtung; sie hält\ndie Frist an.", nor := "NOR40157306", url := linkBeh }
+  | .dreiJahre => { id := "bb-drei", text := "3 Jahre Verjährung.\nZuerst Schlichtung.", nor := "NOR40157306", url := linkBeh }
+  | .unklar => { id := "bb-unkl", text := "Offen: Rechnen Sie mit\n14 Tagen. Sofort\nSchlichtung beantragen\nund zur AK.", nor := "NOR40157306", url := linkSchl }
 
 def gleichDiagramm : Diagramm := zeichnen "Benachteiligt im Job: bis wann?" BlattG.kasten gleichBaum
 def behDiagramm : Diagramm := zeichnen "Benachteiligt wegen Behinderung: bis wann?" BlattB.kasten behBaum
@@ -140,7 +145,7 @@ theorem diskr_jedes_blatt : (∀ b : BlattG, b ∈ gleichBaum.blaetter) ∧ (∀
   refine ⟨?_, ?_⟩ <;> intro b <;> cases b <;> decide +kernel
 
 theorem diskr_anfang :
-    gleichDiagramm.knoten.head?.map (·.id) = some "behind" ∧ behDiagramm.knoten.head?.map (·.id) = some "b-beend" := by
+    gleichDiagramm.knoten.head?.map (·.id) = some "oeff" ∧ behDiagramm.knoten.head?.map (·.id) = some "b-beend" := by
   decide +kernel
 
 theorem diskr_verlinkt : alleKnotenVerlinkt gleichDiagramm = true ∧ alleKnotenVerlinkt behDiagramm = true := by

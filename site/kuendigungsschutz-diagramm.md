@@ -4,7 +4,7 @@
 
 Manche Menschen darf der Arbeitgeber nur kündigen, wenn vorher ein Gericht oder der Behindertenausschuss zustimmt. Grundlage sind das Mutterschutzgesetz, das Väter-Karenzgesetz, das Arbeitsplatz-Sicherungsgesetz (Heer und Zivildienst), das Arbeitsverfassungsgesetz (Betriebsrat), § 15a des Arbeitsvertragsrechts-Anpassungsgesetzes und das Behinderteneinstellungsgesetz. Stand 29. Dezember 2026.
 
-**Handeln Sie sofort und schriftlich.** Sagen Sie dem Arbeitgeber, warum Sie geschützt sind, dass Sie die Kündigung nicht annehmen und weiter arbeiten wollen. Es gibt dafür nicht immer eine feste Frist. Wer lange wartet, kann den Schutz trotzdem verlieren.
+**Handeln Sie sofort, am besten schriftlich mit Nachweis.** Sagen Sie dem Arbeitgeber, warum Sie geschützt sind, dass Sie die Kündigung nicht annehmen und weiter arbeiten wollen. Es gibt dafür nicht immer eine feste Frist. Wer lange wartet, kann den Schutz trotzdem verlieren.
 
 ## Bild 1: Schwangerschaft und Geburt
 
@@ -28,7 +28,7 @@ Das Bild gilt für Mütter. Für Väter in Karenz oder Elternteilzeit gilt nach 
 
 ## Was Sie wissen sollten
 
-* **Schwangerschaft melden.** Weiß der Arbeitgeber nichts davon, melden Sie binnen fünf Arbeitstagen nach Zugang der Kündigung, schriftlich, mit ärztlicher Bestätigung, am besten eingeschrieben. Warten Sie nicht auf den letzten Tag.
+* **Schwangerschaft melden.** Weiß der Arbeitgeber nichts davon, melden Sie binnen fünf Arbeitstagen nach Zugang der Kündigung, mit ärztlicher Bestätigung, am besten schriftlich und eingeschrieben. Warten Sie nicht auf den letzten Tag.
 * **Unwirksam heißt nicht erledigt.** Sie müssen sich wehren und zeigen, dass Sie arbeiten wollen. Reden Sie mit der Arbeiterkammer, bevor Sie Geld von der Firma annehmen, das an ein Ende des Arbeitsverhältnisses anknüpft.
 * **Keine Unterschrift ohne Beratung.** Eine einvernehmliche Auflösung ist keine Kündigung. Für manche geschützte Personen braucht sie eigene Formen, zum Beispiel Schriftlichkeit und eine Belehrung.
 * **Lehrlinge** können nach der Probezeit nicht einfach gekündigt werden. Die Regeln stehen im Berufsausbildungsgesetz. Fragen Sie bei der Arbeiterkammer.

@@ -35,7 +35,7 @@ Eine Kündigung braucht eine Frist und endet oft nur zu bestimmten Tagen (dem Te
 
 ## Nicht im Baum
 
-Lehrlinge, Hausbesorger, Land- und Forstwirtschaft, öffentlicher Dienst. Günstigere Regeln in Vertrag und Kollektivvertrag.
+Die Regeln für Lehrlinge und den öffentlichen Dienst, Hausbesorger, Land- und Forstwirtschaft. Günstigere Regeln in Vertrag und Kollektivvertrag.
 
 ## Was bewiesen ist
 

@@ -26,7 +26,7 @@ Im Arbeitsleben darf niemand wegen des Geschlechts, der Herkunft, der Religion o
 
 ## Nicht im Baum
 
-Höhe der Entschädigung, öffentlicher Dienst und Landesgesetze, Diskriminierung außerhalb der Arbeit.
+Höhe der Entschädigung, die Gesetze für den öffentlichen Dienst und die Länder, Diskriminierung außerhalb der Arbeit.
 
 ## Was bewiesen ist
 
