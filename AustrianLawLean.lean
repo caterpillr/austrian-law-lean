@@ -1246,6 +1246,7 @@ import AustrianLawLean.BPGG.AnspruchsuebergangNachlass
 import AustrianLawLean.BPGG.AnspruchsuebergangNachlassAllaussagen
 import AustrianLawLean.BPGG.AusgleichBPGG
 import AustrianLawLean.BPGG.BegutachtungBescheid
+import AustrianLawLean.BPGG.DiagrammPflegegeld
 import AustrianLawLean.BPGG.Einstufung
 import AustrianLawLean.BPGG.Entscheidungstraeger
 import AustrianLawLean.BPGG.Gesetzeskopf

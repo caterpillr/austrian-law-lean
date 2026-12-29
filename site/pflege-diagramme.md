@@ -1,0 +1,11 @@
+# Entscheidungsbäume: Pflege und Vorsorge
+
+[← Alle Entscheidungsbäume](diagramme.md)
+
+Pflegegeld, Vertretung, Freiheitsbeschränkung im Heim, Pflege durch Angehörige: Mit wenigen Fragen sehen Sie, was gilt und was Sie als Nächstes tun. Manche Fristen sind kurz.
+
+<p class="hinweiszeile">Keine Rechtsauskunft (<a href="index.html#haftungsausschluss">Haftungsausschluss</a>).</p>
+
+<div class="entry">
+  <a class="entry-card" href="diagramme/pflegegeld.html"><b>Welche Pflegegeldstufe?</b><span>Stunden, Zuschläge, Mindeststufen, Antrag und Klage.</span></a>
+</div>

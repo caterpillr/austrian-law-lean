@@ -79,6 +79,7 @@ import AustrianLawLean.Bestattung.Diagramm
 import AustrianLawLean.Hundehaltung.DiagrammAnschaffung
 import AustrianLawLean.Wahlen.DiagrammGemeinde
 import AustrianLawLean.JagdFischerei.DiagrammFischen
+import AustrianLawLean.BPGG.DiagrammPflegegeld
 
 /-!
 # Schreibt die DOT-Dateien der Beispiele (AP 200)
@@ -156,6 +157,12 @@ def beispiele : List (String × Diagramm) :=
     ("urne-zuhause", Bestattung.Diagramm.diagramm),
     ("wahlen-gemeinde", Wahlen.DiagrammGemeinde.diagramm),
     ("polizeikontrolle", SPG.DiagrammAusweis.diagramm),
+    ("pflegegeld-stufe", BPGG.DiagrammPflegegeld.stufeDiagramm),
+    ("pflegegeld-hoch", BPGG.DiagrammPflegegeld.hochDiagramm),
+    ("pflegegeld-zuschlag", BPGG.DiagrammPflegegeld.zuschlagDiagramm),
+    ("pflegegeld-mindeststufe", BPGG.DiagrammPflegegeld.mindestDiagramm),
+    ("pflegegeld-antrag", BPGG.DiagrammPflegegeld.antragDiagramm),
+    ("pflegegeld-bescheid", BPGG.DiagrammPflegegeld.bescheidDiagramm),
     ("sv-unfall-art", ASVG.DiagrammArbeitsunfall.artDiagramm),
     ("sv-unfall-unterwegs", ASVG.DiagrammArbeitsunfall.unterwegsDiagramm),
     ("sv-unfall-rente", ASVG.DiagrammArbeitsunfall.renteDiagramm),
