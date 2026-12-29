@@ -1918,8 +1918,10 @@ def sortier_schluessel(titel: str) -> tuple:
 FRAGEN_ZU_DATEI = {"Wohnungseigentum": "Wohnungseigentum", "Mietrecht": "Miete"}
 FRAGEN_GRUPPE = {
     "Starkstromwege": 4,  # AustrianLawLean/Fragen/Starkstromwege.lean (Starkstromwegegesetze: Leitungsrechte, Enteignung, Fristen)
+    "BerufsunfaehigkeitHinterbliebene": 2,  # AustrianLawLean/Fragen/BerufsunfaehigkeitHinterbliebene.lean (ASVG §§ 262, 264 bis 266, 269, 273)
     "InvaliditaetWitwenpension": 2,  # AustrianLawLean/Fragen/InvaliditaetWitwenpension.lean (ASVG §§ 253e, 254, 255, 258)
     "KinderbildungKaerntenPersonal": 2,  # AustrianLawLean/Fragen/KinderbildungKaerntenPersonal.lean (K-KBBG: Anstellung, Bewilligung, Aufsicht)
+    "Ausgleichszulage": 2,  # AustrianLawLean/Fragen/Ausgleichszulage.lean (ASVG §§ 292 bis 307h)
     "Heilvorkommen": 5,  # AustrianLawLean/Fragen/Heilvorkommen.lean
     "MedienFoerderung": 7,  # AustrianLawLean/Fragen/MedienFoerderung.lean (PubFG, PresseFG, PolWerbG)
     "PatientenEntschaedigungLaender": 2,  # AustrianLawLean/Fragen/PatientenEntschaedigungLaender.lean
