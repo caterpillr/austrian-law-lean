@@ -25,8 +25,8 @@ Jede Funktion rechnet ab dem Beginn der zitierten Fassung (`gueltigAb131`, `guel
 
 ## Rechtsprechung
 
-Abgefragt am 29. Dezember 2026 (RIS-Rechtssätze, Norm ‚SchFG § 137‘ und ‚SchFG § 152‘, VwGH und Justiz): keine Treffer. Zu §§ 131,
-133 und 147 nicht abgefragt.
+Abgefragt am 29. Dezember 2026 (RIS-Rechtssätze, Norm ‚SchFG § 137‘ und ‚SchFG § 152‘, VwGH und Justiz): keine Treffer. Zu §§ 131, 133 und 147
+ebenso keine Treffer.
 
 ## Frühere Fassungen
 
@@ -38,7 +38,6 @@ Funktionen setzen ein erfasstes Gewässer voraus.
 
 ## Befunde
 
-* **Ein abgelaufenes Zeugnis kann ebenso verlängert werden** (§ 137 Abs 2, § 152 Abs 1 Satz 2): Der Ablauf allein hindert nicht.
 * **Für sonstige Befähigungsausweise genügt der Nachweis der geistigen und körperlichen Eignung** (§ 152 Abs 1), für
   Sachkundige dagegen Fahrpraxis und Befähigung statt der medizinischen Tauglichkeit (§ 137 Abs 1 Z 2).
 
@@ -60,6 +59,8 @@ von den näheren Bestimmungen der Verordnung ab; sind alle genannten Voraussetzu
 * @nicht-modelliert 10012703/p131/abs4: Voraussetzungen für die Bestellung sachverständiger Ärztinnen und Ärzte (Kriterien nach
   Verordnung); `widerrufBestellung` rechnet nur den Widerruf.
 * @nicht-modelliert 10012703/p131/abs6: Verordnungsermächtigung.
+* @nicht-modelliert 10012703/p152/abs2: Die Verlängerung erfolgt durch einen neuen Ausweis gegen Rückgabe des befristeten; dabei wird
+  nichts gerechnet.
 * @nicht-modelliert 10012703/p133/abs1: Antragsform.
 * @nicht-modelliert 10012703/p147/abs1: Antragsform.
 * Die Prüfung selbst (§§ 134, 148), die Zulassung von Ausbildungsprogrammen (§ 132), die Prüfungsorgane (§§ 135, 150) und die
@@ -183,7 +184,8 @@ def anspruchAus (erfuellt : Wertung) : Anspruch :=
 
 /-- § 133 Abs 2 bis 4 SchFG: Zulassung zur Prüfung für ein Unionsbefähigungszeugnis. `besitztEntsprechendes`: ein
 entsprechendes Zeugnis, bzw. bei der Streckenberechtigung ein für die Abschnitte anerkanntes. Bei Sachkundigen schadet es
-nicht. `none` vor der zitierten Fassung.
+nicht. Die Voraussetzungen des Abs 2 gelten für die Zeugnisse, nicht für die besondere Berechtigung (`.strecke`): dort ist
+nach Abs 4 nur das vorhandene Zeugnis ein Ausschluss, sonst `offen`. `none` vor der zitierten Fassung.
 @key 10012703/p133/abs2
 @key 10012703/p133/abs3
 @key 10012703/p133/abs4 -/
@@ -191,8 +193,9 @@ def zulassungUnion (stichtag : Datum) (ziel : Ziel) (v : Voraussetzungen) (besit
   if Datum.lt stichtag gueltigAb133 then none
   else
     let fehlt := besitztEntsprechendes && decide (ziel ≠ .sachkundige)
-    some (anspruchAus (Wertung.und (Wertung.ofBool (v.mindestalter && v.fahrpraxis && v.ersteHilfe && v.befaehigung && !fehlt))
-      v.tauglichkeit))
+    some (if ziel = .strecke then (if besitztEntsprechendes then .keinAnspruch else .offen)
+      else anspruchAus (Wertung.und (Wertung.ofBool (v.mindestalter && v.fahrpraxis && v.ersteHilfe && v.befaehigung && !fehlt))
+        v.tauglichkeit))
 
 /-- § 147 Abs 2 bis 4 SchFG: Zulassung zur Prüfung für einen sonstigen Befähigungsausweis oder ein Streckenzeugnis.
 `besitztEntsprechendes`: ein Ausweis mit demselben Berechtigungsumfang bzw. ein für die Abschnitte anerkannter. `none` vor der
@@ -214,6 +217,7 @@ Sachkundigen-Zeugnisse. -/
 theorem zulassung_nur_ohne_zeugnis :
     zulassungUnion ⟨2026, 7, 1⟩ .zeugnis musterVoraussetzungen true = some .keinAnspruch ∧
     zulassungUnion ⟨2026, 7, 1⟩ .strecke musterVoraussetzungen true = some .keinAnspruch ∧
+    zulassungUnion ⟨2026, 7, 1⟩ .strecke { musterVoraussetzungen with ersteHilfe := false } false = some .offen ∧
     zulassungUnion ⟨2026, 7, 1⟩ .sachkundige musterVoraussetzungen true = some .nichtsImWegNachDiesenAbsaetzen ∧
     zulassungUnion ⟨2026, 7, 1⟩ .zeugnis musterVoraussetzungen false = some .nichtsImWegNachDiesenAbsaetzen ∧
     zulassungSonstige ⟨2026, 7, 1⟩ musterVoraussetzungen true = some .keinAnspruch ∧
@@ -281,14 +285,5 @@ theorem verlaengerung_nachweise :
     verlaengerungsnachweis ⟨2026, 7, 1⟩ .berechtigungFluessigerdgas = some .offen ∧
     verlaengerungsnachweis ⟨2026, 7, 1⟩ .sachkundige = some .fahrpraxisUndBefaehigung ∧
     verlaengerungsnachweis ⟨2026, 7, 1⟩ .sonstigerAusweis = some .eignung := by decide
-
-/-- § 152 Abs 2 SchFG: Die Verlängerung eines sonstigen Befähigungsausweises erfolgt durch einen neuen Ausweis gegen Rückgabe des
-befristeten. Braucht es die Rückgabe?
-@key 10012703/p152/abs2 -/
-def rueckgabeNoetig (stichtag : Datum) (befristet : Bool) : Option Bool :=
-  if Datum.lt stichtag gueltigAb152 then none else some befristet
-
-/-- § 152 Abs 2: Beim befristeten Ausweis die Rückgabe. -/
-example : rueckgabeNoetig ⟨2026, 7, 1⟩ true = some true ∧ rueckgabeNoetig ⟨2026, 7, 1⟩ false = some false := by decide
 
 end AustrianLawLean.SchFG.Tauglichkeit
