@@ -4985,11 +4985,15 @@
 | [`TirGVBG/Dienstverhaeltnis.lean`](AustrianLawLean/TirGVBG/Dienstverhaeltnis.lean) | §§ 6 Abs 4 bis 6, 94 Abs 1, 95 Abs 1 und 2 G-VBG 2012 (Tirol) | `tir_frist_grenzen`, `tir_probezeit_grenze`, `tir_befristung_grenze`, `tir_form_grenze` |
 | [`TirGVBG/Ende.lean`](AustrianLawLean/TirGVBG/Ende.lean) | §§ 81, 93 Abs 3, 94 Abs 2 lit g bis i, 95 Abs 2, 151 G-VBG 2012 (Tirol) | `tir_vielfaches_grenzen`, `tir_austritt_grenze`, `tir_abfertigung_ausschluss` |
 | [`TirGVBG/Entgeltfortzahlung.lean`](AustrianLawLean/TirGVBG/Entgeltfortzahlung.lean) | §§ 70, 71 G-VBG 2012 (Tirol) | `tir_dauer_grenzen`, `tir_bezug_grenzen`, `tir_jahr_ende` |
+| [`TirGVBG/Erfahrungsanstieg.lean`](AustrianLawLean/TirGVBG/Erfahrungsanstieg.lean) | §§ 122 bis 125 G-VBG 2012 Tirol: Erfahrungsanstieg und Aufzahlung im Entlohnungsschema Gesundheit und Sozialbetreuung | `dreizehn_vorrueckungen`, `stichtag_vor_und_nach_anstellung` |
 | [`TirGVBG/Fahrtkosten.lean`](AustrianLawLean/TirGVBG/Fahrtkosten.lean) | §§ 64, 64a G-VBG 2012 Tirol: Fahrtkostenzuschuss und Jahresticket | `zuschuss_hoechstens_auslagen`, `ansuchen_offen` |
 | [`TirGVBG/Freistellung.lean`](AustrianLawLean/TirGVBG/Freistellung.lean) | §§ 88, 89, 89a, 90, 92 G-VBG 2012 (Tirol) | `pflege_wochen`, `zweite_woche_grenze`, `rehab_vier_wochen` |
 | [`TirGVBG/Herabsetzung.lean`](AustrianLawLean/TirGVBG/Herabsetzung.lean) | §§ 31 bis 34 G-VBG 2012 (Tirol) | `tir_unter_30_nur_mit_kbg`, `atz_hoechstdauer_faellt`, `pflege_grenze` |
+| [`TirGVBG/Jahreszuwendung.lean`](AustrianLawLean/TirGVBG/Jahreszuwendung.lean) | § 138 G-VBG 2012 Tirol: außerordentliche jährliche Zuwendung | `tageweise_ueber_voll`, `voll_bei_vollzeit` |
 | [`TirGVBG/Karenz.lean`](AustrianLawLean/TirGVBG/Karenz.lean) | §§ 83 Abs 3 und 4, 84 Abs 1 und 4, 85 Abs 1 und 5, 86 Abs 2 bis 4, 87 Abs 1 und 2 G-VBG 2012 (Tirol) | `ende_am_monatsende`, `bildungsteilzeit_grenze`, `anrechnung_hoechstens_dauer` |
+| [`TirGVBG/Kinderbetreuungszulagen.lean`](AustrianLawLean/TirGVBG/Kinderbetreuungszulagen.lean) | §§ 107, 108 G-VBG 2012 Tirol: Dienstzulagen für Leitung und Integrationsgruppen | `vertretung_bis_tag_dreissig`, `leitung_monoton_gruppe` |
 | [`TirGVBG/Mehrleistung.lean`](AustrianLawLean/TirGVBG/Mehrleistung.lean) | § 29 G-VBG 2012 (Tirol) | `meldung_wochenende`, `sonntag_nie_freizeit`, `abzugelten_grenze` |
+| [`TirGVBG/Stufenwechsel.lean`](AustrianLawLean/TirGVBG/Stufenwechsel.lean) | §§ 127 bis 130 G-VBG 2012 Tirol: Höherstufung, Wechsel und Rückstufung im Entlohnungsschema Gesundheit und Sozialbetreuung | `hoeherstufung_nie_frueher`, `wechsel_nie_tiefer` |
 | [`TirGVBG/Urlaub.lean`](AustrianLawLean/TirGVBG/Urlaub.lean) | §§ 74, 75, 76 Abs 2, 78, 79, 150 G-VBG 2012 (Tirol) | `tir_urlaub_grenze`, `tir_eintritt_grenze`, `tir_verfall_grenze` |
 | [`TirGVBG/Vorrueckung.lean`](AustrianLawLean/TirGVBG/Vorrueckung.lean) | §§ 43 bis 45 G-VBG 2012 Tirol: Vorrückung, Vorrückungsstichtag, Überstellung | `stichtag_erster_april`, `sonstige_hoechstens` |
 | [`TirGVBG/Zulagen.lean`](AustrianLawLean/TirGVBG/Zulagen.lean) | §§ 46, 48, 49, 55 bis 58, 68, 68a G-VBG 2012 Tirol: Zulagen und Kinderzulage | `pflegezulage_stufengrenzen`, `vdz_sprung_a` |
