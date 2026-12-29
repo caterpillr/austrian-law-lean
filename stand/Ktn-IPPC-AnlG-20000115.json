@@ -1,0 +1,21 @@
+{
+  "land": "Kärnten",
+  "gesetzesnummer": "20000115",
+  "normen": [
+    {
+      "kurz": "Ktn. IPPC-AnlG",
+      "gesetzesnummer": "20000115",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LKT40015718",
+      "hash": "sha256:08b279a45d2a2ebe2c16739bd7629f2c0538561a565ef868a10da6dbbb8fc19f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KrntIPPC/Strafen.lean",
+        "AustrianLawLean/Fragen/AnlagenStrafen.lean"
+      ]
+    }
+  ]
+}

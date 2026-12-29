@@ -1068,6 +1068,7 @@
 | [`BgldGWO/Wahlrecht.lean`](AustrianLawLean/BgldGWO/Wahlrecht.lean) | §§ 16 bis 19a GWO Bgld (Wahlrecht, Wohnsitz, Ausschluss, Wählbarkeit) | `wohnsitz_mittelpunkt`, `hauptwohnsitz_und_ausschlussgrund`, `ausschluss_grenzen` |
 | [`BgldGWO/Wahlvorschlag.lean`](AustrianLawLean/BgldGWO/Wahlvorschlag.lean) | §§ 3, 31, 106 GWO Bgld (Stichtag, Frist 58 Tage mit Verschiebung, Unterschriften) | `bgld_frist_karfreitag`, `fristEnde_nie_frueher`, `bgld_stichtag_grenzen` |
 | [`BgldHKV/Ueberpruefung.lean`](AustrianLawLean/BgldHKV/Ueberpruefung.lean) | §§ 39 Abs 1, 42a Abs 1 Bgld. HKV 2019 | `zwoelf_kw_grenze`, `fassungsgrenze_offen`, `verordnung_gegen_gesetz` |
+| [`BgldIPPC/Strafen.lean`](AustrianLawLean/BgldIPPC/Strafen.lean) | § 29 Bgld. IPPC-Anlagengesetz (Strafrahmen 3 500 Euro, Gerichtsvorbehalt, Geltung ab 27. April 2021) | `BgldIPPC.Strafen.bgld_geldstrafe_nur_wenn` |
 | [`BgldJagdG/Abschuss.lean`](AustrianLawLean/BgldJagdG/Abschuss.lean) | §§ 82, 84, 85, 162 Burgenländisches Jagdgesetz 2017: Rehwildplan bis 1. Februar, Schweigen bis 1. April, 20 % Toleranz, Strafen | `toleranz_aufgerundet`, `plan_gilt_nur_rehwild` |
 | [`BgldJagdG/Grund.lean`](AustrianLawLean/BgldJagdG/Grund.lean) | § 20 Burgenländisches Jagdgesetz 2017: Ruhen der Jagd auf Hausgärten und auf Antrag für fest eingefriedete Grundstücke | `bgld_weidezaun_kein_antrag` |
 | [`BgldJagdG/Jagdausschuss.lean`](AustrianLawLean/BgldJagdG/Jagdausschuss.lean) | §§ 22 bis 31 Burgenländisches Jagdgesetz 2017: Stimmen nach Fläche, Wahlfristen, 30-Prozent-Schwelle, Ladung und Beschlussfähigkeit des Jagdausschusses | `teilung_mehr_stimmen`, `stimmen_je_fuenf`, `beschlussfaehig_offen_bgld_jagd` |
@@ -3147,6 +3148,7 @@
 | [`KOVG/Zusatzrente.lean`](AustrianLawLean/KOVG/Zusatzrente.lean) | §§ 12, 13, 14, 16, 17 KOVG | `zusatzrente_differenz`, `familienzulage_2026`, `kind_alter` |
 | [`KraftlG/Aufgebot.lean`](AustrianLawLean/KraftlG/Aufgebot.lean) | §§ 1, 2, 7, 8, 9, 12, 14, 17 KraftlG 1951 | `inhaber_laengste`, `anmeldung_samstag`, `kraftlos_grenze`, `verlustanzeige_grenze` |
 | [`Krankenanstalten/Vergleich.lean`](AustrianLawLean/Krankenanstalten/Vergleich.lean) | § 74 StKAG, § 52 Oö. KAG 1997, § 62 SKAG, § 41a Tir KAG (Vergleich 2026) | `ooe_le_tirol`, `stmk_teurer_als_ooe` |
+| [`KrntIPPC/Strafen.lean`](AustrianLawLean/KrntIPPC/Strafen.lean) | § 10 Ktn. IPPC-Anlagengesetz (Strafrahmen 10 000, 35 000 und 3 000 Euro, Gerichtsvorbehalt nach § 22 VStG, Geltung ab 1. August 2021) | `KrntIPPC.Strafen.krnt_geldstrafe_nur_wenn` |
 | [`KrntTBWG/Bewilligung.lean`](AustrianLawLean/KrntTBWG/Bewilligung.lean) | §§ 1, 3, 5 K-TBWG | `lesart_bank_grenze` |
 | [`KrntTBWG/Strafen.lean`](AustrianLawLean/KrntTBWG/Strafen.lean) | §§ 12, 12e K-TBWG | `lesarten_schwer_verschieden` |
 | [`KrntTBWG/Wettschutz.lean`](AustrianLawLean/KrntTBWG/Wettschutz.lean) | §§ 9a, 9b, 9c, 10, 10a K-TBWG | `ohne_verlangen_keine_aufhebung` |
@@ -6144,6 +6146,7 @@
 | [`WrGarG/Stellplatzverpflichtung.lean`](AustrianLawLean/WrGarG/Stellplatzverpflichtung.lean) | §§ 50, 50a, 50b Wiener Garagengesetz 2008 | `spanne_exakt_gdw`, `kompensation_hoechstens_zehn_prozent`, `bedarf_monoton` |
 | [`WrGarG/Tankstellen.lean`](AustrianLawLean/WrGarG/Tankstellen.lean) | §§ 26, 40 bis 47 Wiener Garagengesetz 2008 | `erste_oberirdisch_zwoelf`, `korrosion_haelfte`, `betrieb_nur_nach_behebung` |
 | [`WrGWO/Wahlrecht.lean`](AustrianLawLean/WrGWO/Wahlrecht.lean) | §§ 16, 42 GWO 1996, §§ 13, 31 WStV (Wahlrecht Wien) | `eu_nur_bezirk`, `buergermeister_vom_gemeinderat` |
+| [`WrIPPC/Strafen.lean`](AustrianLawLean/WrIPPC/Strafen.lean) | § 17 Wiener IPPC-Anlagengesetz 2013 (Strafrahmen 21 000, 35 000, 7 000 und 10 000 Euro, Gerichtsvorbehalt, Geltung ab 19. Mai 2022) | `WrIPPC.Strafen.wr_geldstrafe_nur_wenn` |
 | [`WrJagdG/Abschuss.lean`](AustrianLawLean/WrJagdG/Abschuss.lean) | §§ 69, 71, 72, 74 bis 77, 79, 129 und 130 Wiener Jagdgesetz: Schonzeit, Verkaufsverbot, Abschussplan bis 31. März, Zwangsabschuss, Abschussliste, Strafrahmen, Verfall | `abweichung_mit_begruendung`, `verkauf_grenze` |
 | [`WrJagdG/Grund.lean`](AustrianLawLean/WrJagdG/Grund.lean) | §§ 5 und 9 Wiener Jagdgesetz: Eigenjagd ab 115 Hektar, Ruhen der Jagd in Hausgärten und auf Antrag bei fester Umfriedung | `fest_auf_antrag` |
 | [`WrJagdG/Jagdkarte.lean`](AustrianLawLean/WrJagdG/Jagdkarte.lean) | §§ 50, 51, 53, 54 Wiener Jagdgesetz | `unter_sechzehn_nein`, `sechzehn_grenze`, `keine_gewaehr_offen`, `gast_ohne_berechtigung` |
