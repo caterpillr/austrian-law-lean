@@ -7,11 +7,13 @@ import AustrianLawLean.Grundlagen.Wertung
 Keine Rechtsauskunft. Siehe README.
 
 Bund, Gesetzesnummer 20008766. §§ 47 und 48 stehen im Abschnitt ‚Disziplinarstrafen für Soldaten, die den Grundwehrdienst leisten‘
-(§ 46) und gelten für diese Soldaten außerhalb eines Einsatzes. Während eines Einsatzes gelten für alle Soldaten die Maßgaben des
-§ 80 Abs 2 (Geldbuße höchstens 20 vH, Ausgangsverbot höchstens 21 Tage; § 79 Abs 1 bestimmt den Einsatz). Für andere Soldaten
+(§ 46) und gelten für diese Soldaten außerhalb eines Einsatzes. Für Pflichtverletzungen, die während eines Einsatzes begangen werden,
+gelten für alle Soldaten die Maßgaben des § 80 Abs 2 (Geldbuße höchstens 20 vH, Ausgangsverbot höchstens 21 Tage; § 79 Abs 1), solange
+der Einsatz bei der Entscheidung noch läuft: Wird das Verfahren erst danach eingeleitet oder ist es bis dahin nicht abgeschlossen, ist
+dieses Hauptstück nicht mehr anzuwenden (§ 82 Abs 3). Für andere Soldaten
 (§ 51 ff) regeln §§ 47 und 48 nichts; das Modell antwortet dort `offen`.
 
-Fassung des § 47 Abs 1 (`NOR40235230`) seit 1. August 2021 (§ 89 Abs 6 HDG); die Vorfassung vom 22. Jänner 2014 bis 31. Juli 2021
+Fassung des § 47 (`NOR40235230`) seit 1. August 2021 (neu gefasst wurde damals Abs 3a, § 89 Abs 6 HDG); die Vorfassung vom 22. Jänner 2014 bis 31. Juli 2021
 (`NOR40160870`) ist nicht gelesen. § 48 (`NOR40160871`) steht seit dem 22. Jänner 2014 im RIS, ohne frühere Fassung in der Liste.
 
 ## Geltungsbeginn
@@ -40,13 +42,15 @@ Im abgefragten VwGH-Bestand zu HDG 2014 gibt es keine Entscheidung zur Höhe der
 ## Befunde
 
 * Die Geldbuße ist eine Obergrenze für die **Bemessungsgrundlage**, die der Aufrufer als Eingabe übergibt. Der Vergleich ist exakt in
-  ganzen Cent (`100 · Betrag ≤ vH · Bemessungsgrundlage`), ohne Rundung: das Gesetz rundet nicht.
+  ganzen Cent. Beträge sind nach § 77 Abs 3 „nötigenfalls auf ganze Cent kaufmännisch zu runden“; ob das auch für die Obergrenze gilt,
+  sagt der Text nicht. Ein Betrag, der nur die gerundete, nicht die exakte Grenze einhält, ist daher `offen`.
 * Die Lage (Grundwehrdienst außerhalb eines Einsatzes, Einsatz, andere Soldaten) ist eine Eingabe. Im Einsatz gilt 20 vH und 21 Tage
-  (§ 80 Abs 2 Z 1); die Höchstsätze 15 vH und 14 Tage gelten nur außerhalb.
+  (§ 80 Abs 2 Z 1); die Höchstsätze 15 vH und 14 Tage gelten sonst, auch für eine Tat im Einsatz, über die erst danach entschieden wird.
 * Das Ausgangsverbot hat eine Spanne (ein bis 14 Tage, im Einsatz bis 21 Tage). Außerhalb der Spanne antwortet das Modell `nein`,
   weil die Grenzen im Wortlaut stehen.
-* Der teilweise Entzug nach § 48 Abs 2 setzt „überwiegen mildernde Umstände“ voraus. Ohne sichere Feststellung dieser Voraussetzung
-  ist die Frage `offen`, auch dann, wenn die Stundenzahl unpassend ist.
+* Überwiegen mildernde Umstände, so ist nach § 48 Abs 2 nur ein teilweiser Entzug zulässig. Ein teilweiser Entzug geht nie über sechs
+  Stunden (`teilweiserEntzug_ueber_sechs_nein`). Ob er ohne überwiegende mildernde Umstände verhängt werden darf, ist `offen`. Dass die
+  Höchstzahl auch für Soldaten gilt, die außerhalb der Unterkunft wohnen dürfen, ist eine Lesart (§ 48 Abs 2 Satz 3).
 
 ## Nicht modelliert
 
@@ -58,13 +62,15 @@ Im abgefragten VwGH-Bestand zu HDG 2014 gibt es keine Entscheidung zur Höhe der
 * **§ 48 Abs 3 HDG:** Verschärfung des vollen Entzuges (Unterkunftsbereich, Dienstleistung bis zwei Stunden täglich).
 * **§ 48 Abs 4 und 5 HDG:** Ausgehverbote während der Vollstreckung, Anwesenheitskontrolle, Aufschub bei unbilliger Härte.
 * **§ 49 HDG** (Unfähigkeit zur Beförderung, Degradierung), **§ 50 HDG** (Ersatzgeldstrafe), **§ 52 HDG** (Bemessungsgrundlage für
-  Soldaten außerhalb des Grundwehrdienstes), **§ 83 HDG** (Sonderbestimmungen für besondere Dienstleistungen): nicht modelliert.
+  Soldaten außerhalb des Grundwehrdienstes; § 52 Abs 1 begrenzt auch ihre Geldbuße mit 15 vH), **§ 83 HDG** (Sonderbestimmungen für besondere Dienstleistungen): nicht modelliert.
 * **Vorfassung des § 47 Abs 1 vor dem 1. August 2021:** nicht gelesen; `offen`.
 
 ## Fassung und Rechnung
 
 Ganze Cent. Der Betrag einer Geldbuße und die Bemessungsgrundlage sind Zahlen in Cent; ein Monat ist die Eingabe-Einheit der Bezüge.
 -/
+
+-- Modultabelle: §§ 47 Abs 1, 48 Abs 1 und 2, 80 Abs 2 Z 1 HDG 2014 (Höchstmaß von Geldbuße und Ausgangsverbot) | `teilweiserEntzug_ueber_sechs_nein`, `geldbusse_vor_fassung_offen`
 
 namespace AustrianLawLean.HDG.Strafrahmen
 
@@ -75,7 +81,8 @@ def geltungsbeginn : Datum := ⟨2021, 8, 1⟩
 
 /-- Lage des Soldaten, die über die Rahmen entscheidet:
     `grundwehr` = Grundwehrdienst oder Aufschubpräsenzdienst außerhalb eines Einsatzes (§ 46, §§ 47 und 48);
-    `einsatz` = Pflichtverletzung während eines Einsatzes (§ 79 Abs 1; Maßgaben des § 80 Abs 2 für alle Soldaten);
+    `einsatz` = Pflichtverletzung während eines Einsatzes begangen und bei noch laufendem Einsatz entschieden (§§ 79, 82 Abs 3; Maßgaben
+    des § 80 Abs 2 für alle Soldaten); Ausbildungsdienst bis zum sechsten Monat zählt nach § 83 als `grundwehr`;
     `sonstige` = andere Soldaten (§ 51 ff), für die §§ 47 und 48 nichts regeln. -/
 inductive Lage where
   | grundwehr
@@ -93,13 +100,17 @@ def geldbussenSatz : Lage → Option Nat
   | .einsatz => some 20
   | .sonstige => none
 
-/-- Geldbuße nach § 47 Abs 1 HDG 2014 (mit § 80 Abs 2 Z 1 lit a im Einsatz): `ja`, wenn sie im Höchstrahmen liegt; `nein`, wenn nicht
-    (die Bemessungsgrundlage ist Eingabe und als richtig vorausgesetzt); `offen` vor dem 1. August 2021 und bei anderen Soldaten.
-    Die Entscheidung am Tag der Verkündung oder Unterfertigung ist maßgeblich (Lesart). -/
+/-- Geldbuße nach § 47 Abs 1 HDG 2014 (mit § 80 Abs 2 Z 1 lit a im Einsatz): `ja`, wenn sie im exakten Höchstrahmen liegt; `offen`,
+    wenn sie nur die nach § 77 Abs 3 kaufmännisch gerundete Grenze einhält; sonst `nein` (die Bemessungsgrundlage ist Eingabe und als
+    richtig vorausgesetzt); `offen` vor dem 1. August 2021 und bei anderen Soldaten. Maßgeblich ist der Tag der Verkündung oder
+    Unterfertigung (Lesart). -/
 def geldbusseZulaessig (lage : Lage) (entscheidung : Datum) (bemessungsgrundlage betrag : Nat) : Grundlagen.Wertung.Wertung :=
   match geldbussenSatz lage with
   | some vh =>
-    if Datum.le geltungsbeginn entscheidung then Grundlagen.Wertung.Wertung.ofBool (imHoechstrahmen vh bemessungsgrundlage betrag)
+    if Datum.le geltungsbeginn entscheidung then
+      if imHoechstrahmen vh bemessungsgrundlage betrag then .ja
+      else if 100 * betrag ≤ vh * bemessungsgrundlage + 50 then .offen
+      else .nein
     else .offen
   | none => .offen
 
@@ -116,15 +127,18 @@ def ausgangsverbotTage (lage : Lage) (tage : Nat) : Grundlagen.Wertung.Wertung :
   | some hoechst => if 1 ≤ tage ∧ tage ≤ hoechst then .ja else .nein
   | none => .offen
 
-/-- Teilweiser Entzug des Ausganges nach § 48 Abs 2 HDG 2014 (nur bei überwiegenden mildernden Umständen): eine bestimmte Anzahl
-    ganzer Stunden, höchstens sechs. Lesart: null Stunden ist kein teilweiser Entzug. Nur wenn die mildernden Umstände feststehen
-    (`ja`), antwortet das Modell nach der Stundenzahl; sonst ist die Frage `offen` (auch `nein` für die Umstände ergibt keine Antwort
-    über den teilweisen Entzug, weil der Text dann den vollen Entzug nicht ausschließt). Bei anderen Soldaten `offen`. -/
+/-- Teilweiser Entzug des Ausganges nach § 48 Abs 2 HDG 2014: eine bestimmte Anzahl ganzer Stunden, höchstens sechs; mehr (oder null,
+    Lesart) ist `nein`. Ein passendes Ausmaß ist `ja`, wenn die mildernden Umstände überwiegen, sonst `offen` (der Text schreibt den
+    teilweisen Entzug nur für diesen Fall vor). Bei anderen Soldaten `offen`. -/
 def teilweiserEntzug (lage : Lage) (mildernd : Grundlagen.Wertung.Wertung) (stunden : Nat) : Grundlagen.Wertung.Wertung :=
-  match lage, mildernd with
-  | .sonstige, _ => .offen
-  | _, .ja => if 1 ≤ stunden ∧ stunden ≤ 6 then .ja else .nein
-  | _, _ => .offen
+  match lage with
+  | .sonstige => .offen
+  | _ =>
+    if 1 ≤ stunden ∧ stunden ≤ 6 then
+      match mildernd with
+      | .ja => .ja
+      | _ => .offen
+    else .nein
 
 /-! ## Beispiele -/
 
@@ -138,8 +152,11 @@ example : geldbusseZulaessig .grundwehr ⟨2022, 1, 10⟩ 100000 15001 = .nein :
 example : geldbusseZulaessig .einsatz ⟨2022, 1, 10⟩ 100000 20000 = .ja ∧
     geldbusseZulaessig .einsatz ⟨2022, 1, 10⟩ 100000 20001 = .nein := by decide
 
-/-- Beispiel ohne Rundung: bei einer Bemessungsgrundlage von 1.001 Cent liegt die Grenze bei 150,15 Cent; 150 Cent sind zulässig,
-    151 Cent nicht. -/
+/-- Beispiel Rundung: bei 1.001 Cent liegt die Grenze bei 150,15 Cent (150 ja, 151 nein); bei 1.010 Cent bei 151,5 Cent: 152 Cent
+    halten nur die gerundete Grenze ein (`offen`), 153 Cent nicht. -/
+example : geldbusseZulaessig .grundwehr ⟨2022, 1, 10⟩ 1010 151 = .ja ∧ geldbusseZulaessig .grundwehr ⟨2022, 1, 10⟩ 1010 152 = .offen ∧
+    geldbusseZulaessig .grundwehr ⟨2022, 1, 10⟩ 1010 153 = .nein := by decide
+
 example : geldbusseZulaessig .grundwehr ⟨2022, 1, 10⟩ 1001 150 = .ja := by decide
 
 example : geldbusseZulaessig .grundwehr ⟨2022, 1, 10⟩ 1001 151 = .nein := by decide
@@ -158,25 +175,36 @@ example : ausgangsverbotTage .grundwehr 1 = .ja ∧ ausgangsverbotTage .grundweh
 /-- Beispiel Ausgangsverbot im Einsatz: 21 Tage zulässig, 22 Tage nicht. -/
 example : ausgangsverbotTage .einsatz 21 = .ja ∧ ausgangsverbotTage .einsatz 22 = .nein := by decide
 
-/-- Beispiel teilweiser Entzug: sechs Stunden mit festgestellten mildernden Umständen zulässig, sieben Stunden nicht; ohne Feststellung
-    `offen`, auch bei `nein` für die Umstände. -/
+/-- Beispiel teilweiser Entzug: sechs Stunden mit überwiegenden mildernden Umständen zulässig, sieben Stunden nie; drei Stunden ohne
+    Feststellung `offen`. -/
 example : teilweiserEntzug .grundwehr .ja 6 = .ja ∧ teilweiserEntzug .grundwehr .ja 7 = .nein ∧
-    teilweiserEntzug .grundwehr .offen 3 = .offen ∧ teilweiserEntzug .grundwehr .nein 3 = .offen := by decide
+    teilweiserEntzug .grundwehr .offen 7 = .nein ∧ teilweiserEntzug .grundwehr .offen 3 = .offen ∧
+    teilweiserEntzug .grundwehr .nein 3 = .offen := by decide
 
 /-! ## Sätze -/
 
-/-- **Satz (nicht-trivial):** Ab dem Geltungsbeginn ist eine Geldbuße, die höchstens 15 vH der Bemessungsgrundlage beträgt und außerhalb
+/-- Ausgewiesen (entfaltet die Definition): Ab dem Geltungsbeginn ist eine Geldbuße, die höchstens 15 vH der Bemessungsgrundlage beträgt und außerhalb
     des Einsatzes verhängt wird, `ja`. -/
 theorem geldbusse_ja_im_hoechstrahmen (e : Datum) (bg betrag : Nat)
     (he : Datum.le geltungsbeginn e = true) (hb : 100 * betrag ≤ 15 * bg) :
     geldbusseZulaessig .grundwehr e bg betrag = .ja := by
   unfold geldbusseZulaessig geldbussenSatz imHoechstrahmen
-  simp [he, hb, Grundlagen.Wertung.Wertung.ofBool]
+  simp [he, hb]
 
 /-- **Satz:** Vor dem Geltungsbeginn antwortet das Modell für die Geldbuße nie `ja` oder `nein` (die Vorfassung ist nicht gelesen). -/
 theorem geldbusse_vor_fassung_offen (lage : Lage) (e : Datum) (bg betrag : Nat) (he : Datum.le geltungsbeginn e = false) :
     geldbusseZulaessig lage e bg betrag = .offen := by
   unfold geldbusseZulaessig
   cases geldbussenSatz lage <;> simp [he]
+
+/-- **Satz:** Bei Soldaten im Grundwehrdienst oder im Einsatz ist ein teilweiser Entzug von mehr als sechs Stunden nie zulässig,
+    gleich wie die mildernden Umstände liegen. -/
+theorem teilweiserEntzug_ueber_sechs_nein (lage : Lage) (m : Grundlagen.Wertung.Wertung) (stunden : Nat)
+    (hl : lage ≠ .sonstige) (hs : 6 < stunden) : teilweiserEntzug lage m stunden = .nein := by
+  have h : ¬ (1 ≤ stunden ∧ stunden ≤ 6) := by omega
+  cases lage <;> simp [teilweiserEntzug, h] at hl ⊢
+
+example : teilweiserEntzug .einsatz .offen 7 = .nein :=
+  teilweiserEntzug_ueber_sechs_nein _ _ _ (by decide) (by decide)
 
 end AustrianLawLean.HDG.Strafrahmen

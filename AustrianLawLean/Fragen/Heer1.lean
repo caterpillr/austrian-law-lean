@@ -17,7 +17,7 @@ open AustrianLawLean.MBFG.Geldleistungen AustrianLawLean.MBFG.Verjaehrung
 open AustrianLawLean.Grundlagen
 
 /-- **Frage:** Die Disziplinarbehörde in Österreich hat am 10. Jänner 2020 von einer Pflichtverletzung erfahren, die am 1. Dezember 2019
-    geendet hat. Kann sie das Disziplinarverfahren am 10. Juli 2020 einleiten?
+    geendet hat. Ein Einsatz läuft nicht. Kann sie das Disziplinarverfahren am 10. Juli 2020 noch fristgerecht einleiten?
     **Antwort:** Ja. Die Halbjahresfrist des § 3 Abs 1 Z 1 HDG 2014 endet am 10. Juli 2020, und die Dreijahresfrist des Z 2 läuft bis 2022. -/
 theorem frage_einleitung_halbjahr :
     einleitungRechtzeitig ⟨2020, 1, 10⟩ ⟨2019, 12, 1⟩ ⟨2020, 7, 10⟩ = Grundlagen.Wertung.Wertung.ja := by

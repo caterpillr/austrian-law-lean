@@ -52,7 +52,7 @@ Keine Entscheidung zu § 13a MBFG 2004 ist abgefragt; die Regel ist nach dem Wor
 Datumsangaben als `Datum` (Jahr, Monat, Tag). Dreijahresfrist mit `Datum.plusJahre`.
 -/
 
--- Modultabelle: § 13a MBFG 2004 (Verjährung, Rückforderung) | `anspruch_ja_in_frist`
+-- Modultabelle: § 13a MBFG 2004 (Verjährung, Rückforderung) | `anspruch_nie_nein`
 
 namespace AustrianLawLean.MBFG.Verjaehrung
 
@@ -97,7 +97,7 @@ example : rueckforderungRechtzeitig ⟨2017, 2, 1⟩ ⟨2020, 2, 1⟩ = .ja := b
 
 /-! ## Satz -/
 
-/-- **Satz (nicht-trivial):** Liegt das frühere der beiden Ereignisse in der Fassung, die Geltendmachung danach und innerhalb von drei
+/-- Ausgewiesen (entfaltet die Definition): Liegt das frühere der beiden Ereignisse in der Fassung, die Geltendmachung danach und innerhalb von drei
     Jahren nach ihm, so antwortet das Modell `ja`. -/
 theorem anspruch_ja_in_frist (entstanden geltend : Datum) (h0 : Datum.le entstanden geltend = true)
     (h1 : Datum.le geltungsbeginn entstanden = true)
@@ -105,5 +105,10 @@ theorem anspruch_ja_in_frist (entstanden geltend : Datum) (h0 : Datum.le entstan
     anspruchGeltendGemacht entstanden geltend = .ja := by
   unfold anspruchGeltendGemacht
   simp [h0, h1, h2]
+
+/-- **Satz:** Die Frist des § 13a Abs 1 führt im Modell nie zu `nein`, weil Hemmung und Unterbrechung (Abs 4) nicht gerechnet sind. -/
+theorem anspruch_nie_nein (entstanden geltend : Datum) : anspruchGeltendGemacht entstanden geltend ≠ .nein := by
+  unfold anspruchGeltendGemacht
+  split <;> simp
 
 end AustrianLawLean.MBFG.Verjaehrung

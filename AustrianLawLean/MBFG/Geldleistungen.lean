@@ -50,8 +50,10 @@ Keine Entscheidung zu § 6 MBFG 2004 ist abgefragt; die Rechnung folgt dem Wortl
   ist eine Eingabe; die Beträge sind nicht als Tabelle modelliert.
 * **Begriff der Einkünfte nach § 5 Abs 2 ASVG** (Geringfügigkeitsgrenze): Eingabe als `Wertung`, nicht als Betrag.
 * **Entfernung über 50 km** (§ 6 Abs 2): Eingabe, nicht aus Wegstrecken berechnet.
-* **§ 3 Abs 3 und § 8 Abs 2 MBFG** (Anspruchsverlust bei Abbruch der Berufsförderung; Einstellung der Geldleistung bei Verhinderung):
-  nicht modelliert. Ein Anspruch kann danach ruhen oder erlöschen, auch wenn die Eingaben ihn bejahen.
+* **§ 3 Abs 3 MBFG** (Verlust des Anspruchs auf Berufsförderung bei bestimmter vorzeitiger Beendigung des Dienstverhältnisses, auch durch
+  Entlassung nach § 53 HDG), **§ 3 Abs 5** (der Bewilligungsbescheid tritt ohne Fortschrittsnachweis außer Kraft), **§ 5 Abs 3**
+  (Ende des Kostenersatzes) und **§ 8 Abs 2** (Einstellung der Geldleistung bei Verhinderung): nicht modelliert. Ein Anspruch kann
+  danach ruhen oder wegfallen, auch wenn die Eingaben ihn bejahen.
 * **§ 7 MBFG** (Übergenüsse), **§ 9 bis § 11 MBFG** (Sozialversicherung, Überbrückungshilfe, Bundesrechenzentrum): nicht modelliert.
 
 ## Fassung und Rechnung

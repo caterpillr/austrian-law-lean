@@ -15,8 +15,9 @@ abgefragt, die Vorfassung vom 22. Jänner 2014 bis 8. Juli 2019 (`NOR40160826`) 
 Die modellierte Fassung gilt für Vorgänge ab dem 9. Juli 2019 (`geltungsbeginn`). Kenntnis, Ende der
 Pflichtverletzung, Einleitung und Bestrafung müssen alle auf oder nach diesem Tag liegen; sonst
 antwortet das Modell `offen` (Vorfassung nicht modelliert). Übergangsrecht im Sinn von § 90 HDG
-betrifft nur Kommissionsverfahren vor 2014 und die Disziplinarkommission bis 30. September 2020;
-es ändert an § 3 nichts, ist aber für Altverfahren zu prüfen.
+betrifft Kommissionsverfahren vor 2014 und die bei der Disziplinarkommission anhängigen Verfahren, für die nach § 90 Abs 3 bis
+30. September 2020 die alte Rechtslage weiter gilt. An § 3 änderte die 2. Dienstrechts-Novelle 2019 laut § 89 Abs 3 nur Abs 4 Z 2, der
+hier nicht modelliert ist.
 
 ## Zitate
 
@@ -42,10 +43,11 @@ Weitere Entscheidung VwGH Ra 2026/09/0024 (13. 5. 2026) betrifft die Suspendieru
 ## Befunde
 
 * Die Fristen des § 3 Abs 1 Z 1 und Z 2 sind **kumulativ** („und“): Eine Einleitung ist nur rechtzeitig, wenn sie innerhalb
-  beider Fristen liegt (`einleitungRechtzeitig_ja_wenn`).
-* Die Fristen allein antworten nie `nein`: Hemmung (§ 3 Abs 4), die Verlängerung durch eine strafgerichtliche Frist (§ 3 Abs 3) und
+  beider Fristen liegt (`einleitungRechtzeitig_ja_gdw`, mit den weiteren Bedingungen Fassung und Einleitung nicht vor der Kenntnis).
+* Die Einleitungsfristen allein antworten nie `nein` (`einleitungRechtzeitig_nie_nein`): Hemmung (§ 3 Abs 4), die Verlängerung durch eine strafgerichtliche Frist (§ 3 Abs 3) und
   eine Verschiebung des Fristendes (siehe unten) können jede Frist verlängern. Eine verstrichene Frist ist daher `offen`, nicht `nein`.
-  Ein `nein` gibt es nur dort, wo der Text eine Voraussetzung nennt, die feststeht: eine Bestrafung vor der Einleitung.
+  Ein `nein` gibt es nur dort, wo der Text eine Voraussetzung nennt, die feststeht: eine Bestrafung vor der Einleitung, oder bei einer
+  vor einem Einsatz begangenen Pflichtverletzung eine Einleitung oder Bestrafung während dieses Einsatzes (§ 82 Abs 1 und 2).
 * Die sechsmonatige Frist (Z 1) entfällt nach § 3 Abs 3 Satz 2, wenn eine längere strafrechtliche Verjährung gilt. Das Modell
   nimmt Abs 3 nicht an; daher bleibt ein Verstoß gegen Z 1 `offen`.
 
@@ -62,8 +64,11 @@ Weitere Entscheidung VwGH Ra 2026/09/0024 (13. 5. 2026) betrifft die Suspendieru
 * **Zeitraum 22. März bis 30. April 2020 (COVID-19-Fristenregeln):** nicht geprüft. Ob die Fristenregeln der COVID-19-Gesetze die
   Verfolgungsfrist des § 3 berühren, ist an keiner Quelle nachgelesen; das Modell gibt deshalb nie `nein`, sondern `offen`, wo eine Frist
   verstrichen ist.
-* **Einsatz (§ 82 Abs 1 HDG):** Während eines Einsatzes ist die Einleitung nicht zulässig, und die Frist ist gehemmt. Die Eingabe
-  `einsatz` (§ 79) setzt das Ergebnis auf `offen`, wenn der Einsatz nicht sicher verneint ist. Die Regeln selbst sind nicht modelliert.
+* **Einsatz (§ 82 Abs 1 und 2 HDG):** Für Pflichtverletzungen, die vor einem Einsatz begangen wurden, ist die Einleitung während des
+  Einsatzes nicht zulässig, und ein schon eingeleitetes Verfahren ist bis zum Ende des Einsatzes unterbrochen. Die Eingabe `vorEinsatz`
+  von `bestrafungFristgerecht` bildet das ab; `einleitungRechtzeitig` prüft nur die Fristen des § 3. Die Hemmung der Fristen ist nicht gerechnet.
+* **Weitere Voraussetzungen einer Bestrafung:** Unterbrechung des Verfahrens (§ 5 Abs 3), Einstellung ex lege (§ 62 Abs 4) und die
+  Regeln bei Ausscheiden aus dem Dienst (§ 85 Abs 7) sind nicht modelliert; `bestrafungFristgerecht` sagt nichts über sie.
 * **Verfahrensfristen (§ 23 HDG, AVG §§ 32 und 33):** Ob die Fristenregeln des AVG für die Frist des § 3 gelten, ist eine offene Lesart;
   das Modell rechnet nur Kalendertage ohne Verschiebung.
 * **Einleitung mit Wiederaufnahme (§ 36 Abs 6 HDG):** nicht modelliert.
@@ -76,7 +81,7 @@ bei Monatsende nach der Klemmregel von `Datum.plusMonate`). Die Dreijahresfrist 
 Dass der letzte Tag mit dem Tag gleicher Zahl endet, ist eine Lesart (Zählweise im Wortlaut nicht geregelt).
 -/
 
--- Modultabelle: § 3 HDG 2014 (Verfolgung und Bestrafung, Fassung seit 9. Juli 2019) | `einleitungRechtzeitig_ja_wenn`
+-- Modultabelle: § 3 HDG 2014 (Verfolgung und Bestrafung, Fassung seit 9. Juli 2019) | `einleitungRechtzeitig_ja_gdw`, `einleitungRechtzeitig_nie_nein`
 
 namespace AustrianLawLean.HDG.Verjaehrung
 
@@ -103,9 +108,10 @@ def eingehalten (ende ereignis : Datum) : Grundlagen.Wertung.Wertung :=
 def inFassung (ds : List Datum) : Bool := ds.all (fun d => Datum.le geltungsbeginn d)
 
 /-- Einleitung des Disziplinarverfahrens nach § 3 Abs 1 HDG 2014 (Z 1 und Z 2, kumulativ). Eingaben: Tag der Kenntnis durch eine
-    Disziplinarbehörde (Z 1), Tag der Beendigung der Pflichtverletzung (Z 2), Tag der Einleitung. Vor `geltungsbeginn` `offen`. -/
+    Disziplinarbehörde (Z 1), Tag der Beendigung der Pflichtverletzung (Z 2), Tag der Einleitung. Vor `geltungsbeginn` und bei einer
+    Einleitung vor der Kenntnis (unmögliche Eingabe) `offen`. -/
 def einleitungRechtzeitig (kenntnis beendigung einleitung : Datum) : Grundlagen.Wertung.Wertung :=
-  if inFassung [kenntnis, beendigung, einleitung] then
+  if inFassung [kenntnis, beendigung, einleitung] && Datum.le kenntnis einleitung then
     Grundlagen.Wertung.Wertung.und (eingehalten (halbjahresfristEnde kenntnis) einleitung)
       (eingehalten (dreijahresfristEnde beendigung) einleitung)
   else .offen
@@ -118,15 +124,18 @@ def bestrafungRechtzeitig (einleitung bestrafung : Datum) : Grundlagen.Wertung.W
     else .nein
   else .offen
 
-/-- Darf wegen der Pflichtverletzung bestraft werden (§ 3 Abs 1 und 2 HDG 2014, Fristen allein)? Eingabe `einsatz` (Pflichtverletzung
-    während eines Einsatzes, § 82 Abs 1): `ja` nur bei festgestelltem `nein` (kein Einsatz) und eingehaltenen Fristen; sonst `offen`.
-    Das Modell rechnet nicht mit Hemmung oder Abs 3. -/
-def bestrafungZulaessig (kenntnis beendigung einleitung bestrafung : Datum) (einsatz : Grundlagen.Wertung.Wertung) :
+/-- Ist die Bestrafung nach den Fristen des § 3 Abs 1 und 2 HDG 2014 und nach § 82 Abs 1 und 2 noch möglich? Eingabe `vorEinsatz`: Die
+    Pflichtverletzung wurde vor einem Einsatz begangen, und Einleitung oder Bestrafung fällt in diesen Einsatz (dann `nein`). Eine
+    Bestrafung vor der Einleitung ist immer `nein`. Über andere Voraussetzungen (§§ 5 Abs 3, 62 Abs 4, 85 Abs 7), Hemmung und § 3 Abs 3
+    sagt die Funktion nichts. -/
+def bestrafungFristgerecht (kenntnis beendigung einleitung bestrafung : Datum) (vorEinsatz : Grundlagen.Wertung.Wertung) :
     Grundlagen.Wertung.Wertung :=
-  match einsatz with
+  if inFassung [einleitung, bestrafung] && !Datum.le einleitung bestrafung then .nein
+  else match vorEinsatz with
   | .nein => Grundlagen.Wertung.Wertung.und (einleitungRechtzeitig kenntnis beendigung einleitung)
       (bestrafungRechtzeitig einleitung bestrafung)
-  | _ => .offen
+  | .ja => if inFassung [einleitung, bestrafung] then .nein else .offen
+  | .offen => .offen
 
 /-! ## Beispiele und Sätze -/
 
@@ -144,25 +153,46 @@ example : einleitungRechtzeitig ⟨2019, 7, 8⟩ ⟨2019, 7, 8⟩ ⟨2019, 8, 1�
 
 /-- Beispiel: Kenntnis und Ende am 1. Februar 2021, Einleitung am 1. März 2021, Bestrafung am 1. März 2022 (§ 3 Abs 1 und 2 HDG,
     alle Fristen eingehalten). -/
-example : bestrafungZulaessig ⟨2021, 2, 1⟩ ⟨2021, 2, 1⟩ ⟨2021, 3, 1⟩ ⟨2022, 3, 1⟩ .nein = .ja := by decide
+example : bestrafungFristgerecht ⟨2021, 2, 1⟩ ⟨2021, 2, 1⟩ ⟨2021, 3, 1⟩ ⟨2022, 3, 1⟩ .nein = .ja := by decide
 
 /-- Beispiel: Bestrafung vor der Einleitung (1. 1. 2021 bei Einleitung 1. 3. 2021) ist `nein`. -/
 example : bestrafungRechtzeitig ⟨2021, 3, 1⟩ ⟨2021, 1, 1⟩ = .nein := by decide
 
-/-- Beispiel: Einsatz nicht festgestellt `offen`. -/
-example : bestrafungZulaessig ⟨2021, 2, 1⟩ ⟨2021, 2, 1⟩ ⟨2021, 3, 1⟩ ⟨2022, 3, 1⟩ .offen = .offen := by decide
+/-- Beispiel: vor einem Einsatz begangen und währenddessen verfolgt (§ 82 Abs 1) `nein`; Bestrafung vor der Einleitung `nein`, auch wenn
+    der Einsatz ungeklärt ist. -/
+example : bestrafungFristgerecht ⟨2021, 2, 1⟩ ⟨2021, 2, 1⟩ ⟨2021, 3, 1⟩ ⟨2022, 3, 1⟩ .ja = .nein ∧
+    bestrafungFristgerecht ⟨2021, 2, 1⟩ ⟨2021, 2, 1⟩ ⟨2021, 3, 1⟩ ⟨2021, 1, 1⟩ .offen = .nein := by decide
 
-/-- **Satz (nicht-trivial):** Liegt die Einleitung innerhalb beider Fristen des § 3 Abs 1 HDG und sind alle Daten in der Fassung, so antwortet das Modell `ja`. -/
-theorem einleitungRechtzeitig_ja_wenn (kenntnis beendigung einleitung : Datum)
-    (h : inFassung [kenntnis, beendigung, einleitung] = true)
-    (h1 : Datum.le einleitung (halbjahresfristEnde kenntnis) = true)
-    (h2 : Datum.le einleitung (dreijahresfristEnde beendigung) = true) :
-    einleitungRechtzeitig kenntnis beendigung einleitung = .ja := by
-  unfold einleitungRechtzeitig eingehalten Grundlagen.Wertung.Wertung.und
-  simp [h, h1, h2]
+/-- Beispiel: Einleitung vor der Kenntnis ist eine unmögliche Eingabe (`offen`). -/
+example : einleitungRechtzeitig ⟨2021, 3, 1⟩ ⟨2021, 2, 1⟩ ⟨2021, 2, 15⟩ = .offen := by decide
+
+/-- Beispiel: Einsatz nicht festgestellt `offen`. -/
+example : bestrafungFristgerecht ⟨2021, 2, 1⟩ ⟨2021, 2, 1⟩ ⟨2021, 3, 1⟩ ⟨2022, 3, 1⟩ .offen = .offen := by decide
+
+/-- **Satz:** `einleitungRechtzeitig` antwortet genau dann `ja`, wenn alle Daten in der Fassung liegen, die Einleitung nicht vor der
+    Kenntnis liegt und sie beide Fristen des § 3 Abs 1 HDG wahrt. -/
+theorem einleitungRechtzeitig_ja_gdw (kenntnis beendigung einleitung : Datum) :
+    einleitungRechtzeitig kenntnis beendigung einleitung = .ja ↔
+      inFassung [kenntnis, beendigung, einleitung] = true ∧ Datum.le kenntnis einleitung = true ∧
+        Datum.le einleitung (halbjahresfristEnde kenntnis) = true ∧
+        Datum.le einleitung (dreijahresfristEnde beendigung) = true := by
+  unfold einleitungRechtzeitig eingehalten
+  cases hf : inFassung [kenntnis, beendigung, einleitung] <;> cases hk : Datum.le kenntnis einleitung <;>
+    cases h1 : Datum.le einleitung (halbjahresfristEnde kenntnis) <;>
+    cases h2 : Datum.le einleitung (dreijahresfristEnde beendigung) <;>
+    simp [Grundlagen.Wertung.Wertung.und]
+
+/-- **Satz:** Die Einleitungsfristen allein ergeben nie `nein`. -/
+theorem einleitungRechtzeitig_nie_nein (kenntnis beendigung einleitung : Datum) :
+    einleitungRechtzeitig kenntnis beendigung einleitung ≠ .nein := by
+  unfold einleitungRechtzeitig eingehalten
+  cases inFassung [kenntnis, beendigung, einleitung] <;> cases Datum.le kenntnis einleitung <;>
+    cases Datum.le einleitung (halbjahresfristEnde kenntnis) <;>
+    cases Datum.le einleitung (dreijahresfristEnde beendigung) <;>
+    simp [Grundlagen.Wertung.Wertung.und]
 
 /-- Beispiel für den Satz: Kenntnis 10. Jänner 2020, Einleitung 10. Juli 2020, Ende 1. Dezember 2019 erfüllen die Voraussetzungen. -/
 example : einleitungRechtzeitig ⟨2020, 1, 10⟩ ⟨2019, 12, 1⟩ ⟨2020, 7, 10⟩ = .ja :=
-  einleitungRechtzeitig_ja_wenn _ _ _ (by decide) (by decide) (by decide)
+  (einleitungRechtzeitig_ja_gdw _ _ _).mpr (by decide)
 
 end AustrianLawLean.HDG.Verjaehrung
