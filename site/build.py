@@ -2063,6 +2063,7 @@ FRAGEN_GRUPPE = {
     "PflegeverhaeltnisseStmkTirol": 1,  # AustrianLawLean/Fragen/PflegeverhaeltnisseStmkTirol.lean (Kinder- und Jugendhilfe, Pflege)
     "KinderJugendhilfeStmkHilfen": 1,  # AustrianLawLean/Fragen/KinderJugendhilfeStmkHilfen.lean (Kinder- und Jugendhilfe)
     "PflegeverhaeltnisseWienKaernten": 1,  # AustrianLawLean/Fragen/PflegeverhaeltnisseWienKaernten.lean (Kinder- und Jugendhilfe, Pflege)
+    "KtnStrassenErhaltung": 3,  # AustrianLawLean/Fragen/KtnStrassenErhaltung.lean (Winterdienst, Kreuzungen, Trassenverfahren in Kärnten)
     "StrassenKosten": 3,  # AustrianLawLean/Fragen/StrassenKosten.lean (Straßenkosten, Tunnelvideo)
     "LandesdienstOoeKarenzPraktikum": 2,  # AustrianLawLean/Fragen/LandesdienstOoeKarenzPraktikum.lean (Oö. LVBG §§ 9a bis 72c)
     "StrassenLaermMaut": 3,  # AustrianLawLean/Fragen/StrassenLaermMaut.lean (Umgebungslärm Vbg und Ktn, Maut Vbg)
