@@ -12,7 +12,7 @@ Dateikopf der Module). Keine Rechtsauskunft. Siehe README.
 namespace AustrianLawLean.Fragen.KinderbildungKaerntenPersonal
 
 open AustrianLawLean.KKBBG.Anstellung in
-/-- **Frage:** Kann jemand mit Bachelor Elementarpädagogik und zwei Dienstjahren in Kärnten ohne Leitungslehrgang
+/-- **Frage:** Kann jemand mit Bachelor Elementarpädagogik und zwei ununterbrochenen Dienstjahren in Kärnten ohne Leitungslehrgang
 Kindergartenleiterin werden (ab September 2026)?
 **Antwort:** Ja, soweit es die fachlichen Erfordernisse betrifft (§§ 27 und 28 K-KBBG). -/
 theorem frage_kaernten_bachelor_leitung :
@@ -33,8 +33,8 @@ theorem frage_kaernten_hort_allein :
     ersatz ⟨2027, 1, 1⟩ .nein (.hort false .nein) musterErsatz = some .nein := by decide
 
 open AustrianLawLean.KKBBG.Bewilligung in
-/-- **Frage:** Ist in Kärnten ein Umbau erlaubt, wenn die Landesregierung drei Monate lang nicht auf die Anzeige reagiert?
-**Antwort:** Ja, der abweichende Betrieb ist dann zulässig (§ 8 Abs 4 K-KBBG). Am Stichtag nach Ablauf der Frist:
+/-- **Frage:** Ist in Kärnten nach einem angezeigten Umbau der abweichende Betrieb zulässig, wenn die Landesregierung drei Monate lang nicht auf die Anzeige reagiert?
+**Antwort:** Ja (§ 8 Abs 4 K-KBBG); ob der Umbau baurechtlich erlaubt ist, ist damit nicht gesagt. Am Stichtag nach Ablauf der Frist:
 Anzeige am 8. Februar 2027, geprüft am 11. Mai 2027. -/
 theorem frage_kaernten_schweigen_umbau :
     abweichenderBetrieb ⟨2027, 1, 1⟩ (some ⟨2027, 2, 8⟩) .keine ⟨2027, 5, 11⟩ = some .ja := by decide +kernel
@@ -44,13 +44,13 @@ open AustrianLawLean.KKBBG.Bewilligung in
 entscheidet?
 **Antwort:** Nein. Ohne Bewilligung ist der Betrieb nicht zulässig (§ 6 Abs 1 K-KBBG). -/
 theorem frage_kaernten_schweigen_bewilligung :
-    betriebZulaessig ⟨2027, 6, 1⟩ false = some .nein := by decide
+    betriebZulaessig ⟨2027, 6, 1⟩ false false false = some .nein := by decide
 
 open AustrianLawLean.KKBBG.Aufsicht in
-/-- **Frage:** Beginnt in Kärnten die Aufsicht über ein Schulkind im Hort schon, wenn es das Haus betritt?
+/-- **Frage:** Beginnt in Kärnten die Aufsicht über ein Schulkind im Hort schon, wenn es das Haus betritt und sich noch
+niemand um das Kind kümmert?
 **Antwort:** Nein, nach § 16 Abs 2 lit b K-KBBG erst mit der ordnungsgemäßen Anmeldung beim pädagogischen Personal. -/
 theorem frage_kaernten_hort_anmeldung :
-    aufsichtspflicht ⟨2027, 1, 7⟩
-      { musterSchulkind with ordnungsgemaessAngemeldet := false, uebernommen := true } = some false := by decide
+    aufsichtspflicht ⟨2027, 1, 7⟩ { musterSchulkind with ordnungsgemaessAngemeldet := false } = some .nein := by decide
 
 end AustrianLawLean.Fragen.KinderbildungKaerntenPersonal
