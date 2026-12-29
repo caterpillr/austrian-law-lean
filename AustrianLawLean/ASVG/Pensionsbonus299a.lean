@@ -133,14 +133,17 @@ inductive Bonus where
 /-- Betrag als Ergebnis. -/
 def ausBetrag (n : Nat) : Bonus := if n = 0 then .keiner else .hoehe n
 
-/-- § 299a Abs 1, 3 und 5: Der Bonus gebührt, solange der rechtmäßige, gewöhnliche Aufenthalt im Inland besteht. Bei Paaren im
+/-- § 299a Abs 1, 3 und 5: Der Bonus gebührt nur zur Pension aus eigener Pensionsversicherung (oder zur Ausgleichszulage nach
+    § 293 Abs 1 lit a, die eine solche Pension voraussetzt); `eigenePension` ist auch wahr, wenn daneben eine
+    Hinterbliebenenpension läuft. Er gebührt, solange der rechtmäßige, gewöhnliche Aufenthalt im Inland besteht. Bei Paaren im
     gemeinsamen Haushalt (Partner rechtmäßig im Inland) zählt Abs 5; gäben die Abs 1 und 3 mehr, ist es offen.
     @key 10008147/p299a/abs1
     @key 10008147/p299a/abs5 -/
-def bonus (b : Betraege) (aufenthalt : Wertung) (paarImHaushalt : Bool) (monate ge partner : Nat) : Bonus :=
+def bonus (b : Betraege) (aufenthalt : Wertung) (eigenePension paarImHaushalt : Bool) (monate ge partner : Nat) : Bonus :=
   match aufenthalt with
   | nein => .keiner
   | w =>
+    if !eigenePension then .keiner else
     let eigen := bonusEigen b monate ge
     let paar := bonusPaar b monate ge partner
     let ergebnis : Bonus :=
@@ -152,17 +155,23 @@ def b2027 : Betraege := ⟨146563, 19940, 175093, 50856, 236341, 50802⟩
 
 /-- Befund: Mit 40 Jahren Beitragszeit ist der Bonus höher als mit 30; die Grenze gilt ‚nicht übersteigt‘. -/
 theorem asvg_bonus_40_jahre_hoeher :
-    bonus b2027 ja false 480 120000 0 = .hoehe 50856 ∧ bonus b2027 ja false 479 120000 0 = .hoehe 19940 ∧
-    bonus b2027 ja false 359 120000 0 = .keiner ∧ bonus b2027 ja false 360 146562 0 = .hoehe 1 ∧
-    bonus b2027 ja false 360 146563 0 = .keiner ∧ bonus b2027 ja false 480 175092 0 = .hoehe 1 ∧
-    bonus b2027 nein false 480 120000 0 = .keiner ∧ bonus b2027 offen false 480 120000 0 = .offen ∧
-    bonus b2027 offen false 480 200000 0 = .keiner := by decide +kernel
+    bonus b2027 ja true false 480 120000 0 = .hoehe 50856 ∧ bonus b2027 ja true false 479 120000 0 = .hoehe 19940 ∧
+    bonus b2027 ja true false 359 120000 0 = .keiner ∧ bonus b2027 ja true false 360 146562 0 = .hoehe 1 ∧
+    bonus b2027 ja true false 360 146563 0 = .keiner ∧ bonus b2027 ja true false 480 175092 0 = .hoehe 1 ∧
+    bonus b2027 nein true false 480 120000 0 = .keiner ∧ bonus b2027 offen true false 480 120000 0 = .offen ∧
+    bonus b2027 offen true false 480 200000 0 = .keiner := by decide +kernel
 
 /-- Befund: Bei Paaren zählt das Einkommen beider; gäbe die Einzelregel mehr, bleibt es offen. -/
 theorem asvg_bonus_paar :
-    bonus b2027 ja true 480 180000 40000 = .hoehe 16341 ∧ bonus b2027 ja true 480 120000 0 = .offen ∧
-    bonus b2027 ja true 480 180000 0 = .hoehe 50802 ∧ bonus b2027 ja true 360 180000 500000 = .keiner ∧
-    bonus b2027 ja true 360 120000 500000 = .offen ∧ bonus b2027 ja true 479 180000 0 = .keiner := by decide +kernel
+    bonus b2027 ja true true 480 180000 40000 = .hoehe 16341 ∧ bonus b2027 ja true true 480 120000 0 = .offen ∧
+    bonus b2027 ja true true 480 180000 0 = .hoehe 50802 ∧ bonus b2027 ja true true 360 180000 500000 = .keiner ∧
+    bonus b2027 ja true true 360 120000 500000 = .offen ∧ bonus b2027 ja true true 479 180000 0 = .keiner := by decide +kernel
+
+/-- Befund: Ohne eigene Pension, etwa nur mit Witwenpension, gibt es keinen Bonus. -/
+theorem asvg_bonus_nur_eigene_pension :
+    bonus b2027 ja false false 480 120000 0 = .keiner ∧ bonus b2027 ja true false 480 120000 0 = .hoehe 50856 ∧
+    bonus b2027 ja false true 480 180000 40000 = .keiner ∧ bonus b2027 offen false false 480 120000 0 = .keiner := by
+  decide +kernel
 
 /-- § 299a Abs 6 Satz 2: Haben beide den Anspruch nach Abs 5, gebührt der Bonus zu der früher entstandenen Pension; `none`
     bei gleichem Tag.

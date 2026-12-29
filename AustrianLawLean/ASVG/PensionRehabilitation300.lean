@@ -29,6 +29,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 OGH (Justiz) abgefragt am 29. Dezember 2026 (‚ASVG §300‘: 8, ‚§302‘: 1, ‚§303‘: 5, ‚§305‘: 2, ‚§306‘: 8, ‚§307‘: 2, ‚§307b‘: 2,
 ‚§307d‘: 1, übrige §§ 304, 306a, 307a, 307c, 307e bis 307h: je höchstens 1, teils 0). VwGH und VfGH nicht abgefragt.
 * **OGH RS0084894** (`ECLI:AT:OGH0002:1994:RS0084894`): »Der Versicherungsträger ist verpflichtet, die Leistungen der Rehabilitation nach pflichtgemäßem Ermessen zu erbringen, er hat jedoch keinen Bescheid zu erlassen.«
+* **OGH RS0117386** (`ECLI:AT:OGH0002:2003:RS0117386`): »Bei Pflichtleistungen ohne individuellen Rechtsanspruch kann in Ansehung dieser Leistungen gegen eine Ermessensentscheidung des Versicherungsträgers beim Arbeits- und Sozialgericht Klage wegen gesetzwidriger Ermessensübung erhoben werden« Kein Bescheid (RS0084894) heißt also nicht: kein Rechtsschutz; bei Kuren (RS0108711, keine Pflichtleistung) greift der Satz nicht. Die Klage ist nicht modelliert.
 * **OGH RS0108711** (`ECLI:AT:OGH0002:1997:RS0108711`): »Bei der Gewährung von Kuraufenthalten handelt es sich in allen Fällen (auch in denen des § 155 ASVG) nicht um Pflichtleistungen der Versicherungsträger«.
 * **OGH RS0116252** (`ECLI:AT:OGH0002:2002:RS0116252`): »Dem entsprechend besteht für Pensionisten auch kein Anspruch auf Übergangsgeld.«
 * **OGH RS0113477** (`ECLI:AT:OGH0002:2000:RS0113477`): »gebührt das Übergangsgeld nur für die konkrete Dauer der Maßnahme.«
@@ -111,7 +112,8 @@ open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung
 open AustrianLawLean.Grundlagen.Wertung.Wertung
 
-/-- Wer eine Maßnahme der Pensionsversicherung begehrt. -/
+/-- Wer eine Maßnahme der Pensionsversicherung für sich begehrt; Angehörige und Waisenpensionsbezieher mit Behinderung
+    beurteilt `angehoerigenReha` (§ 301 Abs 2). -/
 inductive Person where
   | versichert
   | rehabilitationsgeld
@@ -119,8 +121,6 @@ inductive Person where
   | pensionGemindert
   | knappschaftspension
   | alterspension
-  /-- Angehörige oder Waisenpensionsbezieher. -/
-  | angehoerige
   deriving DecidableEq, Repr
 
 /-- Art der Maßnahme (§§ 302 bis 304). -/
@@ -145,7 +145,6 @@ def aufgabenbereich (p : Person) (m : Massnahme) (arbeitskraftHerabgesunken : We
   | .versichert | .rehabilitationsgeld | .pensionGemindert => arbeitskraftHerabgesunken
   | .alterspension => if m = .klinik ∨ m = .ambulant then ja else nein
   | .knappschaftspension => nein
-  | .angehoerige => nein
 
 /-- § 300 Abs 1 und § 301 Abs 1 Satz 2: Gewährung: außerhalb des Aufgabenbereichs nie, sonst Ermessen (also offen).
     @key 10008147/p301/abs1/satz2 -/
@@ -158,11 +157,9 @@ theorem asvg_reha_nie_anspruch :
     aufgabenbereich .rehabilitationsgeld .beruflich ja = ja ∧ aufgabenbereich .alterspension .klinik nein = ja ∧
     aufgabenbereich .alterspension .ambulant offen = ja ∧ aufgabenbereich .alterspension .beruflich ja = nein ∧
     aufgabenbereich .alterspension .andereMedizinisch ja = nein ∧ aufgabenbereich .knappschaftspension .klinik ja = nein ∧
-    gewaehrung .pensionGemindert .sozial ja = offen ∧ aufgabenbereich .angehoerige .klinik ja = nein ∧
-    gewaehrung .angehoerige .klinik ja = nein ∧ gewaehrung .versichert .klinik offen = offen ∧
+    gewaehrung .pensionGemindert .sozial ja = offen ∧ gewaehrung .versichert .klinik offen = offen ∧
     gewaehrung .versichert .klinik nein = nein := by
-  refine ⟨?_, by decide, by decide, by decide, by decide, by decide, by decide, by decide, by decide, by decide, by decide,
-    by decide, by decide⟩
+  refine ⟨?_, by decide, by decide, by decide, by decide, by decide, by decide, by decide, by decide, by decide, by decide⟩
   intro p m w; unfold gewaehrung; split <;> simp
 
 /-- § 301 Abs 2: Maßnahmen für Angehörige und Waisenpensionisten mit Behinderung: nur Klinik (§ 302 Abs 1 Z 1) oder soziale
@@ -225,7 +222,7 @@ def beruflicheMassnahmen (p : Person) (antrag : Bool) : Wertung :=
 
 theorem asvg_beruflich_nur_auf_antrag :
     beruflicheMassnahmen .versichert false = nein ∧ beruflicheMassnahmen .versichert true = offen ∧
-    beruflicheMassnahmen .alterspension true = nein ∧ beruflicheMassnahmen .angehoerige true = nein := by decide
+    beruflicheMassnahmen .alterspension true = nein := by decide
 
 /-- Zuschussarten des § 201 Abs 2. -/
 inductive Zuschussart where
@@ -388,24 +385,6 @@ inductive Unterbringungsgeld where
   | taggeld
   deriving DecidableEq, Repr
 
-/-- § 307e Abs 1 Satz 1: Nur wenn ein Krankengeldanspruch nach § 139 Abs 1 bis 4 weggefallen ist: Familiengeld bei Angehörigen,
-    sonst Taggeld.
-    @key 10008147/p307e/abs1/satz1 -/
-def unterbringungsgeld (untergebracht krankengeldWeggefallen hatAngehoerige : Bool) : Option Unterbringungsgeld :=
-  if untergebracht && krankengeldWeggefallen then
-    some (if hatAngehoerige then .familiengeld else .taggeld)
-  else none
-
-/-- § 307e Abs 2 Satz 2: Bemessungsgrundlage für Weiter- und Selbstversicherte: 30 mal Beitragsgrundlage, höchstens 30 mal
-    (Höchstbeitragsgrundlage plus ein Sechstel), also 35 mal die Höchstbeitragsgrundlage je Tag.
-    @key 10008147/p307e/abs2/satz2 -/
-def bemessungsgrundlageFreiwillige (beitragsgrundlageTag hbgTag : Nat) : Nat := min (30 * beitragsgrundlageTag) (35 * hbgTag)
-
-theorem asvg_unterbringungsgeld :
-    unterbringungsgeld true true true = some .familiengeld ∧ unterbringungsgeld true true false = some .taggeld ∧
-    unterbringungsgeld true false true = none ∧ unterbringungsgeld false true true = none ∧
-    bemessungsgrundlageFreiwillige 10000 24700 = 300000 ∧ bemessungsgrundlageFreiwillige 30000 24700 = 864500 := by decide
-
 /-- § 307f Satz 2: Familien- und Taggeld entfallen für Bezieher einer eigenen Pension (außer pflichtversicherte oder ruhende
     nach § 90) und für Bezieher von Sonderunterstützung.
     @key 10008147/p307f/t1/satz2 -/
@@ -416,6 +395,32 @@ theorem asvg_pensionist_kein_taggeld :
     unterbringungsgeldAusgeschlossen true false false false = true ∧ unterbringungsgeldAusgeschlossen true true false false = false ∧
     unterbringungsgeldAusgeschlossen true false true false = false ∧ unterbringungsgeldAusgeschlossen false false false true = true ∧
     unterbringungsgeldAusgeschlossen false false false false = false := by decide
+
+/-- § 307e Abs 1 Satz 1: Nur wenn ein Krankengeldanspruch nach § 139 Abs 1 bis 4 weggefallen ist: Familiengeld bei Angehörigen,
+    sonst Taggeld. Nicht für die nach § 307f Satz 2 Ausgeschlossenen.
+    @key 10008147/p307e/abs1/satz1 -/
+def unterbringungsgeld (untergebracht krankengeldWeggefallen hatAngehoerige eigenePension pflichtversichert ruhtNach90
+    sonderunterstuetzung : Bool) : Option Unterbringungsgeld :=
+  if untergebracht && krankengeldWeggefallen
+      && !unterbringungsgeldAusgeschlossen eigenePension pflichtversichert ruhtNach90 sonderunterstuetzung then
+    some (if hatAngehoerige then .familiengeld else .taggeld)
+  else none
+
+/-- § 307e Abs 2 Satz 2: Bemessungsgrundlage für Weiter- und Selbstversicherte: 30 mal Beitragsgrundlage, höchstens 30 mal
+    (Höchstbeitragsgrundlage plus ein Sechstel), also 35 mal die Höchstbeitragsgrundlage je Tag.
+    @key 10008147/p307e/abs2/satz2 -/
+def bemessungsgrundlageFreiwillige (beitragsgrundlageTag hbgTag : Nat) : Nat := min (30 * beitragsgrundlageTag) (35 * hbgTag)
+
+theorem asvg_unterbringungsgeld :
+    unterbringungsgeld true true true false false false false = some .familiengeld ∧
+    unterbringungsgeld true true false false false false false = some .taggeld ∧
+    unterbringungsgeld true false true false false false false = none ∧
+    unterbringungsgeld false true true false false false false = none ∧
+    unterbringungsgeld true true true true false false false = none ∧
+    unterbringungsgeld true true true true true false false = some .familiengeld ∧
+    unterbringungsgeld true true true true false true false = some .familiengeld ∧
+    unterbringungsgeld true true false false false false true = none ∧
+    bemessungsgrundlageFreiwillige 10000 24700 = 300000 ∧ bemessungsgrundlageFreiwillige 30000 24700 = 864500 := by decide
 
 /-- Gegenstand der Begutachtung. -/
 inductive Gegenstand where

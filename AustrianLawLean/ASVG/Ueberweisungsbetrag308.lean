@@ -12,6 +12,8 @@ Zitate:
 * **§ 308 Abs 1 ASVG:** „in der Höhe von je 22,8 % der Berechnungsgrundlage nach Abs. 6“ „und von je 3,25 % dieser Berechnungsgrundlage“
 * **§ 308 Abs 1a ASVG:** „so hat der Versicherungsträger abweichend von Abs. 1 einen Überweisungsbetrag zu leisten“
 * **§ 310 ASVG:** „alle Ansprüche und Berechtigungen aus der Pensionsversicherung, die aus den Versicherungsmonaten erfließen“
+* **§ 311 Abs 3 ASVG:** „können innerhalb der im § 312 angegebenen Frist einen Erstattungsbetrag (§ 308 Abs. 3)“
+* **§ 312 ASVG:** „binnen 18 Monaten nach dem Ausscheiden“ „so sind die Überweisungsbeträge unverzüglich zu leisten bzw. zurückzuzahlen“
 * **§ 313 Abs 2 ASVG:** „erst ab dem 61. Kalendermonat nach dem Austritt aus dem pensionsversicherungsfreien Dienstverhältnis leistungswirksam“
 * **§ 314 Abs 4 ASVG:** „7 vH der für Arbeiter in Betracht kommenden Berechnungsgrundlage nach § 308 Abs. 6.“
 * **§ 314 Abs 5 ASVG:** „Der Überweisungsbetrag ist binnen 18 Monaten nach dem Ausscheiden nach Abs. 1 zu leisten“
@@ -59,9 +61,9 @@ Keine Rechtsauskunft. Siehe README.
 * @nicht-modelliert 10008147/p308/abs3/s1/satz2: Verweis auf § 107a.
 * @nicht-modelliert 10008147/p308/abs5: Zuständigkeit zwischen den Versicherungsträgern.
 * @nicht-modelliert 10008147/p309: Fälligkeit zwischen Versicherungsträger und Dienstgeber (Rahmen).
-* @nicht-modelliert 10008147/p311: Überweisung des früheren Dienstgebers an den Versicherungsträger (Verrechnung, Rahmen).
+* @nicht-modelliert 10008147/p311: Außer Abs 3 Satz 2: Überweisung des früheren Dienstgebers an den Versicherungsträger (Verrechnung, Rahmen).
 * @nicht-modelliert 10008147/p311a: Verweis auf § 311 beim Ende der Versicherungsfreiheit (Verrechnung, Rahmen).
-* @nicht-modelliert 10008147/p312: Fälligkeit der Überweisungsbeträge zwischen Dienstgeber und Träger (Rahmen).
+* @nicht-modelliert 10008147/p312/abs1/satz2: Aufwertung bei verspäteter Zahlung.
 * @nicht-modelliert 10008147/p313/abs1: Geltung der überwiesenen Monate als Versicherungsmonate: Eingabe der Wartezeit.
 * @nicht-modelliert 10008147/p314/abs6: Geltung als Beitragsmonate: Eingabe der Wartezeit.
 * @nicht-modelliert 10008147/p314a/t1: Aufgehoben (BGBl. Nr. 411/1996).
@@ -106,11 +108,24 @@ theorem asvg_abs1a_stichtage :
     nachAbs1a ⟨2004, 12, 31⟩ ⟨1976, 1, 1⟩ false true false false = true ∧
     nachAbs1a ⟨2005, 1, 1⟩ ⟨1976, 1, 1⟩ false true false false = false := by decide +kernel
 
+/-- Ob ein Überweisungsbetrag nach Abs 1 zu leisten ist, und wenn nicht, warum. -/
+inductive Ueberweisungsstand where
+  | zuLeisten
+  /-- Keiner, weil der Dienstgeber keinen Versicherungsmonat anrechnet. -/
+  | nichtsAngerechnet
+  /-- Keiner aus einem anderen Grund; dazu sagt Abs 3 nichts. -/
+  | andererGrund
+  deriving DecidableEq, Repr
+
 /-- § 308 Abs 3 und Schlussteil Satz 1: Erstattung der Beiträge zur Höherversicherung und für nachgekaufte Zeiten auf Antrag,
-    auch wenn kein Überweisungsbetrag zu leisten ist.
+    wenn ein Überweisungsbetrag zu leisten ist, und auch dann, wenn keiner zu leisten ist, weil nichts angerechnet wird.
     @key 10008147/p308/abs3/satz1
     @key 10008147/p308/abs3/s1/satz1 -/
-def erstattungsPflicht (antrag ueberweisungLeistet : Bool) : Bool := antrag && (ueberweisungLeistet || !ueberweisungLeistet)
+def erstattungsPflicht (antrag : Bool) (stand : Ueberweisungsstand) : Wertung :=
+  if !antrag then nein
+  else match stand with
+    | .andererGrund => offen
+    | _ => ja
 
 /-- § 308 Abs 3 Z 1 und 2: Erstattungsbetrag: die Beiträge (Cent), je aufgewertet mit dem Faktor ihres Entrichtungsjahres
     (in Tausendsteln); Ergebnis in Tausendsteln eines Cents.
@@ -119,7 +134,8 @@ def erstattungsPflicht (antrag ueberweisungLeistet : Bool) : Bool := antrag && (
 def erstattungsbetrag (beitraege : List (Nat × Nat)) : Nat := (beitraege.map (fun b => b.1 * b.2)).sum
 
 theorem asvg_erstattung_auch_ohne_anrechnung :
-    erstattungsPflicht true false = true ∧ erstattungsPflicht true true = true ∧ erstattungsPflicht false false = false ∧
+    erstattungsPflicht true .nichtsAngerechnet = ja ∧ erstattungsPflicht true .zuLeisten = ja ∧
+    erstattungsPflicht true .andererGrund = offen ∧ erstattungsPflicht false .nichtsAngerechnet = nein ∧
     erstattungsbetrag [(1000, 2000), (500, 1000)] = 2500000 ∧ erstattungsbetrag [] = 0 := by decide
 
 /-- Empfänger der Höherversicherungsbeiträge. -/
@@ -203,6 +219,11 @@ def anspruecheAusMonat (ueberwiesenOderErstattet : Bool) : Wertung := if ueberwi
 
 theorem asvg_monate_erloschen : anspruecheAusMonat true = nein ∧ anspruecheAusMonat false = offen := by decide
 
+/-- Der erste Tag des 61. Kalendermonats nach dem Austrittsmonat. -/
+def einundsechzigsterMonat (austritt : Datum) : Datum :=
+  let m := austritt.monat - 1 + 61
+  ⟨austritt.jahr + m / 12, m % 12 + 1, 1⟩
+
 /-- § 313 Abs 2: Ab wann überwiesene Monate zählen: ab dem 61. Kalendermonat nach dem Austritt, spätestens ab dem Monatsersten
     nach dem Anfallsalter (dieser Tag selbst, wenn er Monatserster ist); ohne Wartezeit bei geminderter Arbeitsfähigkeit,
     Erwerbsunfähigkeit oder Tod ohne Versorgungsgenuss (`none`: keine Wartezeit).
@@ -212,8 +233,7 @@ theorem asvg_monate_erloschen : anspruecheAusMonat true = nein ∧ anspruecheAus
 def leistungswirksamAb (austritt anfallsalterTag : Datum) (ausgenommen : Bool) : Option Datum :=
   if ausgenommen then none
   else
-    let m := austritt.monat - 1 + 61
-    let spaet : Datum := ⟨austritt.jahr + m / 12, m % 12 + 1, 1⟩
+    let spaet := einundsechzigsterMonat austritt
     let frueh := VersicherungsfallPension223.naechsterErster anfallsalterTag
     some (if Datum.lt frueh spaet then frueh else spaet)
 
@@ -224,6 +244,41 @@ theorem asvg_leistungswirksam_61_monate :
     leistungswirksamAb ⟨2027, 12, 1⟩ ⟨2099, 1, 1⟩ false = some ⟨2033, 1, 1⟩ ∧
     leistungswirksamAb ⟨2027, 1, 15⟩ ⟨2028, 6, 1⟩ true = none ∧
     leistungswirksamAb ⟨2027, 7, 15⟩ ⟨2099, 1, 1⟩ false = some ⟨2032, 8, 1⟩ := by decide +kernel
+
+/-- § 311 Abs 3 Satz 2: Wer (Dienstnehmer:in oder anspruchsberechtigte Hinterbliebene) bei der Aufnahme einen Erstattungsbetrag
+    erhalten hat und für wen ein Überweisungsbetrag nach Abs 1 geleistet wird, kann ihn zurückzahlen.
+    @key 10008147/p311/abs3/satz2 -/
+def darfZurueckzahlen (ueberweisungGeleistet erstattungErhalten : Bool) : Wertung :=
+  if ueberweisungGeleistet && erstattungErhalten then ja else nein
+
+/-- Bis wann nach § 312 zurückzuzahlen ist. -/
+inductive Rueckzahlungsfrist where
+  /-- Bis die Monate leistungswirksam werden (erster Tag des 61. Monats). -/
+  | bisLeistungswirksam (zeitpunkt : Datum)
+  /-- Binnen 18 Monaten nach dem Ausscheiden, bis zu diesem Tag. -/
+  | achtzehnMonate (ende : Datum)
+  | unverzueglich
+  /-- Pensionsantrag in einem Fall des Abs 2: welche Regel vorgeht, sagt der Text nicht sicher. -/
+  | offen
+  deriving DecidableEq, Repr
+
+/-- § 312 Abs 1 und 2: Werden die Monate erst ab dem 61. Monat leistungswirksam (§ 313 Abs 2), läuft die Frist bis dahin; sonst
+    18 Monate nach dem Ausscheiden, bei einem Pensionsantrag unverzüglich.
+    @key 10008147/p312/abs1/satz1
+    @key 10008147/p312/abs2 -/
+def rueckzahlungsfrist (austritt anfallsalterTag : Datum) (ausgenommen pensionsantrag : Bool) : Rueckzahlungsfrist :=
+  if leistungswirksamAb austritt anfallsalterTag ausgenommen = some (einundsechzigsterMonat austritt) then
+    if pensionsantrag then .offen else .bisLeistungswirksam (einundsechzigsterMonat austritt)
+  else if pensionsantrag then .unverzueglich else .achtzehnMonate (austritt.plusMonate 18)
+
+/-- Befund: In der Regel bleibt für die Rückzahlung Zeit bis zum 61. Monat, sonst 18 Monate, bei Pensionsantrag unverzüglich. -/
+theorem asvg_rueckzahlung_erstattung :
+    darfZurueckzahlen true true = ja ∧ darfZurueckzahlen true false = nein ∧ darfZurueckzahlen false true = nein ∧
+    rueckzahlungsfrist ⟨2027, 1, 15⟩ ⟨2099, 1, 1⟩ false false = .bisLeistungswirksam ⟨2032, 2, 1⟩ ∧
+    rueckzahlungsfrist ⟨2027, 1, 15⟩ ⟨2028, 6, 1⟩ false false = .achtzehnMonate ⟨2028, 7, 15⟩ ∧
+    rueckzahlungsfrist ⟨2027, 1, 15⟩ ⟨2099, 1, 1⟩ true false = .achtzehnMonate ⟨2028, 7, 15⟩ ∧
+    rueckzahlungsfrist ⟨2027, 1, 15⟩ ⟨2028, 6, 1⟩ false true = .unverzueglich ∧
+    rueckzahlungsfrist ⟨2027, 1, 15⟩ ⟨2099, 1, 1⟩ false true = .offen := by decide +kernel
 
 /-- § 314 Abs 1 bis 3: Überweisung für ausgeschiedene Geistliche und Ordensangehörige: nicht beim Ausscheiden durch Tod; bei
     widerruflicher oder befristeter Versorgung erst nach deren Wegfall.

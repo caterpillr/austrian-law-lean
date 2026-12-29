@@ -3,9 +3,9 @@ import AustrianLawLean.ASVG.VersicherungsfallPension223
 import AustrianLawLean.Grundlagen.Fristende
 
 /-!
-# Höhe, Beginn, Ende und Jahresausgleich der Ausgleichszulage (§ 296 ASVG)
+# Höhe, Beginn, Ende und Jahresausgleich der Ausgleichszulage (§§ 296, 298 Abs 2 ASVG)
 
-Fassung: RIS, geltende Fassung am 29. Dezember 2026, CC BY 4.0, ASVG (Gesetzesnummer `10008147`): § 296 (`NOR40270822`).
+Fassung: RIS, geltende Fassung am 29. Dezember 2026, CC BY 4.0, ASVG (Gesetzesnummer `10008147`): § 296 (`NOR40270822`), § 298 Abs 2 (`NOR40114517`).
 
 Zitate:
 * **§ 296 Abs 1 ASVG:** „gebührt in der Höhe des Unterschiedes zwischen der Summe aus Pension, Nettoeinkommen (§ 292)“
@@ -15,6 +15,7 @@ Zitate:
   „so wird sie mit dem Ende des der Änderung vorangehenden Monates wirksam.“
 * **§ 296 Abs 4 ASVG:** „so ist dieser Überbezug gegen die Pensionsnachzahlung aufzurechnen.“
 * **§ 296 Abs 5 ASVG:** „bis 31. März des folgenden Kalenderjahres die Durchführung eines Jahresausgleiches beantragen.“
+* **§ 298 Abs 2 ASVG:** „innerhalb von zwei Monaten nach ihrer Zustellung nicht nach“ „mit dem dem Ablauf von weiteren zwei Monaten folgenden Monatsersten zurückzuhalten.“
 * **§ 296 Abs 6 Z 2 ASVG:** „ist anstelle des Richtsatzes die Pensionshöhe anzusetzen“
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
@@ -62,13 +63,15 @@ Keine Rechtsauskunft. Siehe README.
 
 ## Nicht modelliert
 
+* @nicht-modelliert 10008147/p298/abs1: Anzeigepflicht, gerechnet in `Meldungen`.
+* @nicht-modelliert 10008147/p298/abs3: Mitteilungen der Sozialhilfeträger.
 * @nicht-modelliert 10008147/p296/abs2/satz1: Zeitpunkt der erstmaligen Feststellung (RS0104907: keine eigene Voraussetzung).
 * @nicht-modelliert 10008147/p296/abs2/satz5: Siehe Spannungen: Verweis auf Satz 4 für die Herabsetzung, dort gerechnet; die Erhöhung ist unklar.
 * @nicht-modelliert 10008147/p296/abs6/satz1: Einleitungssatz der Grundsätze.
 * @nicht-modelliert 10008147/p296/abs6/z1/satz2: Richtsatz der Sonderzahlungen: Eingabe in der Liste der Monatsansätze.
 -/
 
--- Modultabelle: § 296 ASVG, OGH RS0104907, RS0114062 | `asvg_az_hoehe_differenz`, `asvg_az_antrag_ein_monat_rueckwirkend`, `asvg_jahresausgleich_bis_31_maerz`
+-- Modultabelle: §§ 296, 298 Abs 2 ASVG, OGH RS0104907, RS0114062 | `asvg_az_hoehe_differenz`, `asvg_az_antrag_ein_monat_rueckwirkend`, `asvg_jahresausgleich_bis_31_maerz`
 
 set_option autoImplicit false
 
@@ -229,5 +232,32 @@ def jahresausgleichBetrag (ansaetze : List Nat) (gebuehrtUndAnzurechnen : Nat) :
 theorem asvg_jahresausgleich_teiljahr :
     jahresausgleichBetrag [135157, 135157] 270000 = 314 ∧ jahresausgleichBetrag [135157] 135157 = 0 ∧
     jahresausgleichBetrag [135157] 200000 = 0 ∧ jahresausgleichBetrag [] 0 = 0 := by decide
+
+/-- § 298 Abs 2 Satz 1: Spätestens in diesem Abstand (Monate) muss der Träger zur Meldung auffordern.
+    @key 10008147/p298/abs2/satz1 -/
+def aufforderungsAbstandMonate (zweifelAmAufenthalt : Bool) : Nat := if zweifelAmAufenthalt then 12 else 36
+
+/-- § 298 Abs 2 Satz 2: Letzter Tag der zwei Monate nach Zustellung der Aufforderung (ohne Verschiebung an freien Tagen).
+    @key 10008147/p298/abs2/satz2 -/
+def meldefristEnde (zustellung : Datum) : Datum := zustellung.plusMonate 2
+
+/-- § 298 Abs 2 Satz 2: Ab wann die Zulage zurückzuhalten ist, wenn der Aufforderung nicht nachgekommen wird: mit dem
+    Monatsersten, der auf den Ablauf weiterer zwei Monate folgt. -/
+def zurueckhaltungAb (zustellung : Datum) : Datum :=
+  VersicherungsfallPension223.naechsterErster ((zustellung.plusMonate 4).plusTage 1)
+
+/-- § 298 Abs 2 Satz 3: Nachzahlung, wenn die Meldung nachgeholt ist oder der Träger sonst Kenntnis hat und die Zulage nicht
+    wegzufallen hat.
+    @key 10008147/p298/abs2/satz3 -/
+def nachzuzahlen (meldungOderKenntnis hatWegzufallen : Bool) : Wertung :=
+  if meldungOderKenntnis && !hatWegzufallen then ja else nein
+
+/-- Befund: Wer der Aufforderung nicht binnen zwei Monaten folgt, dem wird die Zulage nach weiteren zwei Monaten
+    zurückgehalten; sie wird nachgezahlt, wenn die Meldung kommt. -/
+theorem asvg_az_meldeaufforderung :
+    aufforderungsAbstandMonate true = 12 ∧ aufforderungsAbstandMonate false = 36 ∧
+    meldefristEnde ⟨2027, 1, 15⟩ = ⟨2027, 3, 15⟩ ∧ zurueckhaltungAb ⟨2027, 1, 15⟩ = ⟨2027, 6, 1⟩ ∧
+    zurueckhaltungAb ⟨2027, 1, 31⟩ = ⟨2027, 6, 1⟩ ∧ zurueckhaltungAb ⟨2027, 2, 1⟩ = ⟨2027, 7, 1⟩ ∧
+    nachzuzahlen true false = ja ∧ nachzuzahlen true true = nein ∧ nachzuzahlen false false = nein := by decide +kernel
 
 end AustrianLawLean.ASVG.AusgleichszulageFeststellung
