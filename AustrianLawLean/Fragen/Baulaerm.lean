@@ -17,7 +17,7 @@ open AustrianLawLean.WrBaulaermG.Baulaerm
 open AustrianLawLean.KrntWegfreiheitG.Wegfreiheit
 
 /-- **Frage:** In Wien baut eine Firma von 21.00 bis 23.00 Uhr mit einem Bagger am Nachbarhaus, ohne Bewilligung und ohne Gefahr. Darf sie das?
-    **Antwort:** Nein. In Wien ist Baulärm während der Nachtstunden, also zwischen 20.00 Uhr und 6.00 Uhr früh, grundsätzlich verboten. Ausnahmen gibt es nur bei rechtskräftiger Bewilligung, bei einer unmittelbaren Gefahr oder für den Betrieb öffentlicher Leitungen (§ 4 Abs 1, 3 und 5 Wr BaulärmG). -/
+    **Antwort:** Nein. In Wien ist Baulärm während der Nachtstunden, also zwischen 20.00 Uhr und 6.00 Uhr früh, grundsätzlich verboten. Ausnahmen gibt es nur bei rechtskräftiger Bewilligung (mit einem gesetzlichen Grund), bei einer unmittelbaren Gefahr oder für den Betrieb öffentlicher Leitungen (§ 4 Abs 1, 3 und 5 Wr BaulärmG). -/
 theorem frage_nachts_21_uhr :
     nachtarbeitStehtNichtEntgegen ⟨1260, 1380, false, nein, nein, nein⟩ = nein := by
   decide
@@ -35,20 +35,20 @@ theorem frage_beginn_sechs_uhr :
   decide
 
 /-- **Frage:** Ein Bauherr in Wien sagt, leisere Maschinen würden sein Projekt um sechs Prozent teurer machen. Bekommt er dann eine Ausnahme von den Lärmgrenzen?
-    **Antwort:** Das Gesetz nennt eine Belastung von mehr als fünf Prozent der geschätzten Gesamtkosten als „jedenfalls“ unverhältnismäßig. Damit ist der wirtschaftliche Grund da. Ob die Behörde eine Ausnahme erteilt, hängt auch davon ab, ob öffentliche Interessen, etwa die Gesundheit der Nachbarschaft, entgegenstehen; das ist hier offen (§ 2 Abs 4, § 3 Abs 5 und 6 Wr BaulärmG). -/
+    **Antwort:** Angenommen, die Mehrkosten stehen fest: Das Gesetz nennt eine Belastung von mehr als fünf Prozent der geschätzten Gesamtkosten als „jedenfalls“ unverhältnismäßig. Damit ist der wirtschaftliche Grund da. Ob die Behörde eine Ausnahme erteilt, hängt auch davon ab, ob öffentliche Interessen, etwa die Gesundheit der Nachbarschaft, entgegenstehen; das ist hier offen (§ 3 Abs 5 lit b und Abs 6 Wr BaulärmG). -/
 theorem frage_kosten_sechs_prozent :
     kostenGrund 6000000 100000000 = ja ∧
     grenzwertAusnahmeNichtAusgeschlossen (ausnahmegrund offen (kostenGrund 6000000 100000000)) offen = offen := by
   decide
 
 /-- **Frage:** Der Bauherr in Wien hat genau fünf Prozent Mehrkosten. Ist damit alles entschieden?
-    **Antwort:** Das ist offen. Die Fünf-Prozent-Grenze in § 2 Abs 4 ist nur eine hinreichende Grenze; bei fünf Prozent oder weniger sagt das Gesetz nicht, ob die Kosten unverhältnismäßig sind. -/
+    **Antwort:** Das ist offen. Die Fünf-Prozent-Grenze in § 3 Abs 5 lit b ist nur eine hinreichende Grenze; bei fünf Prozent oder weniger sagt das Gesetz nicht, ob die Kosten unverhältnismäßig sind. -/
 theorem frage_kosten_fuenf_prozent :
     kostenGrund 5000000 100000000 = offen := by
   decide
 
 /-- **Frage:** Im Kärntner Bergland sperrt ein Waldbesitzer einen Privatweg, der dem Tourismus offen steht, für eine Treibjagd, die 15 Tage dauert. Darf er das?
-    **Antwort:** Nein. Nach § 2 Abs 1 des Kärntner Gesetzes über die Wegfreiheit im Berglande darf eine Treibjagd höchstens 14 Tage dauern. Dass dann die Sperre insgesamt entfällt, sagt der Text nicht ausdrücklich; nach der Lesart dieser Auskunft ist die Sperre hier nicht zulässig. -/
+    **Antwort:** Nein. Nach § 2 Abs 1 des Kärntner Gesetzes über die Wegfreiheit im Berglande darf eine Treibjagd höchstens 14 Tage dauern. Dass dann die Sperre insgesamt entfällt, sagt der Text nicht ausdrücklich; nach der Lesart des Modells ist die Sperre hier nicht zulässig (Gegenlesart: die ersten 14 Tage wären gedeckt). -/
 theorem frage_kaernten_15_tage :
     absperrungStehtNichtEntgegen ⟨⟨2026, 10, 1⟩, ⟨2026, 10, 15⟩, ⟨2026, 10, 5⟩, ⟨2026, 10, 5⟩, 0, true, true, ja⟩ = nein := by
   decide

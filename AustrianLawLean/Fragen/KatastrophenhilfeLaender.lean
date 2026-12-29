@@ -26,7 +26,7 @@ theorem frage_noe_entschaedigung :
 
 /-- **Frage:** In Niederösterreich ist das Ende der Katastrophe am 1. März 2028. Bis wann muss ich meine Entschädigung spätestens schriftlich
     geltend machen?
-    **Antwort:** Ja, bis zum 1. März 2029, dem gleichnamigen Tag im folgenden Jahr (§ 21 Abs 2). Wer am 2. März 2029 anmeldet, ist zu spät. Offen bleibt,
+    **Antwort:** Bis zum 1. März 2029, dem gleichnamigen Tag im folgenden Jahr (§ 21 Abs 2). Wer am 2. März 2029 anmeldet, ist zu spät. Offen bleibt,
     ob das Ende der Katastrophe der Tag ist, an dem die Verordnung aufgehoben wird (Lesart). -/
 theorem frage_katastrophenhilfelaender_noe_frist :
     geltendmachungRechtzeitig ⟨2028, 3, 1⟩ ⟨2029, 3, 1⟩ = .ja ∧

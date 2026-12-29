@@ -37,6 +37,8 @@ Zivildienstgesetz und zum Rettungswesen), nicht zu §§ 15 oder 18. Vwgh, Vfgh u
   Anmeldung `ja`, am Endtag und davor `offen`. Eine verspätete Anmeldung (`rechtzeitig` = `nein`) ergibt `nein` („bei sonstigem Verlust“). Das Gesetz nennt das Bezirksgericht am Ort der Handlung (Zuständigkeit nicht geprüft).
 * **Kosten sind Entschädigungen (§ 14 Abs 2)**: Das Modell rechnet die Kosten nicht gesondert; die Entschädigung gilt als Kostenposten des Landes.
 
+* **Vor Ablauf der sechs Monate** gibt `gerichtsweg` `offen` (Lesart). Gegenlesart: `nein`, weil die Voraussetzung noch nicht erfüllt ist.
+
 ## Geltungsbeginn
 
 § 15 gilt seit dem 1. Juli 1999 (`inkrafttreten`). Für Kenntnisse vor diesem Tag antwortet das Modell `offen`.

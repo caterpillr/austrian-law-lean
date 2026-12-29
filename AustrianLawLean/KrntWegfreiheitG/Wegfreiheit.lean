@@ -68,7 +68,7 @@ Die Bestimmung gilt seit 16. Mai 1923 (LGBl. Nr. 18/1923) und wurde im RIS nicht
   Fristenbausteine (`Fristfunktion.rueckwaerts`). Das Modell rechnet sie nicht selbst.
 * § 2 Abs 3 (Bürgermeister verhindert oder beseitigt eine unzulässige Absperrung, von Amts wegen oder auf Antrag): Behördenhandeln.
   `ja` von `absperrungStehtNichtEntgegen` heißt nur, dass Abs 1 die Sperre nicht ausschließt; es sagt nichts über Abs 2 oder 3.
-* § 3 bis § 4 (Enteignung, Zwangsbenützung, Hütten): Verfahren nach Landesrecht, kein Stand für Fristen.
+* § 3 bis § 4 (Enteignung, Zwangsbenützung, Hütten): Verfahren nach Landesrecht, keine Fristen modelliert.
 * § 5 (Ödland außerhalb von Wald, Weide und Mähgebiet ist frei): keine Zahl und keine Frist.
 * § 6 Abs 1 und 2, § 7 (Zuständigkeit, Einvernehmen, Verfahren nach §§ 46 bis 49 Gefahrenpolizeiordnung): Zuständigkeit ohne
   Rechtsfolge in diesem Modell; die Fassung von § 6 und § 7 (2014) ist nicht Teil des Moduls.
@@ -141,17 +141,19 @@ structure Absperrung where
     Jagd- oder Waldgründen), ist das Ergebnis `offen`. Sonst gehen die Tatsachen vor: Fehlt eine, ist das Ergebnis `nein`. Sonst
     gilt die Dauer der Treibjagd und die Wertung „unerläßlich“ zusammen (Kleene-„und“). `ja` heißt nur, dass Abs 1 die Sperre
     nicht ausschließt; es sagt nichts zu einer Anzeige nach Abs 2 oder zu einem Einschreiten nach Abs 3.
-    @key 10000006/p2/abs1 -/
+    @key 10000006/p2/abs1
+    Endet die Sperre vor ihrem Beginn (unmögliche Eingabe), ist das Ergebnis `offen`. -/
 def absperrungStehtNichtEntgegen (a : Absperrung) : Wert :=
   if vor2000 a.jagdBeginn || vor2000 a.jagdEnde || vor2000 a.sperrBeginn || vor2000 a.sperrEnde then offen
   else if !a.privatwegOffen || !a.ausRuecksichtAufJagd then offen
+  else if Datum.lt a.sperrEnde a.sperrBeginn then offen
   else if inJagdzeit a.jagdBeginn a.jagdEnde a.sperrBeginn a.sperrEnde
       && sommerSperreOk a.sperrBeginn a.sperrEnde a.bisherigeSommersperren then
     Wertung.Wertung.und (treibjagdDauerWertung a.jagdBeginn a.jagdEnde) a.unerlaesslich
   else nein
 
 /-- Die Fassung gilt seit 16. Mai 1923 (LGBl. Nr. 18/1923). Vor diesem Tag ist nichts entschieden: `offen`, nie eine Rechnung.
-    @key 10000006/p2 -/
+    -/
 def absperrungMitStichtag (stichtag : Datum) (a : Absperrung) : Wert :=
   if Datum.lt stichtag ⟨1923, 5, 16⟩ then offen else absperrungStehtNichtEntgegen a
 
@@ -159,35 +161,36 @@ def absperrungMitStichtag (stichtag : Datum) (a : Absperrung) : Wert :=
     „unerläßlich“ ausfällt. -/
 theorem zu_lange_treibjagd_nein (a : Absperrung)
     (h1 : vor2000 a.jagdBeginn = false) (h2 : vor2000 a.jagdEnde = false)
-    (h3 : vor2000 a.sperrBeginn = false) (h4 : vor2000 a.sperrEnde = false)
+    (h3 : vor2000 a.sperrBeginn = false) (h4 : vor2000 a.sperrEnde = false) (ho : Datum.lt a.sperrEnde a.sperrBeginn = false)
     (hp : a.privatwegOffen = true) (hr : a.ausRuecksichtAufJagd = true)
     (hj : inJagdzeit a.jagdBeginn a.jagdEnde a.sperrBeginn a.sperrEnde = true)
     (hs : sommerSperreOk a.sperrBeginn a.sperrEnde a.bisherigeSommersperren = true)
     (hd : treibjagdDauerWertung a.jagdBeginn a.jagdEnde = nein) :
     absperrungStehtNichtEntgegen a = nein := by
-  simp [absperrungStehtNichtEntgegen, h1, h2, h3, h4, hp, hr, hj, hs, hd, Wertung.Wertung.und]
+  simp [absperrungStehtNichtEntgegen, ho, h1, h2, h3, h4, hp, hr, hj, hs, hd, Wertung.Wertung.und]
 
 /-- **Satz:** Im Sommer ist nach einer früheren Sommersperre desselben Weges keine weitere Sperre zulässig (§ 2 Abs 1 Satz 3). -/
 theorem sommer_zweite_sperre_nein (a : Absperrung)
     (h1 : vor2000 a.jagdBeginn = false) (h2 : vor2000 a.jagdEnde = false)
-    (h3 : vor2000 a.sperrBeginn = false) (h4 : vor2000 a.sperrEnde = false)
+    (h3 : vor2000 a.sperrBeginn = false) (h4 : vor2000 a.sperrEnde = false) (ho : Datum.lt a.sperrEnde a.sperrBeginn = false)
     (hp : a.privatwegOffen = true) (hr : a.ausRuecksichtAufJagd = true)
     (hj : inJagdzeit a.jagdBeginn a.jagdEnde a.sperrBeginn a.sperrEnde = true)
     (hs : sommerBeruehrt a.sperrBeginn a.sperrEnde = true) (hb : a.bisherigeSommersperren ≠ 0) :
     absperrungStehtNichtEntgegen a = nein := by
-  simp [absperrungStehtNichtEntgegen, sommerSperreOk, h1, h2, h3, h4, hp, hr, hj, hs, hb]
+  simp [absperrungStehtNichtEntgegen, sommerSperreOk, ho, h1, h2, h3, h4, hp, hr, hj, hs, hb]
 
 /-- **Satz:** Eine Sperre außerhalb der Zeit der Treibjagd ist nicht zulässig (§ 2 Abs 1 Satz 1, erster Teil). -/
 theorem sperre_nach_der_jagd_nein (a : Absperrung)
     (h1 : vor2000 a.jagdBeginn = false) (h2 : vor2000 a.jagdEnde = false)
-    (h3 : vor2000 a.sperrBeginn = false) (h4 : vor2000 a.sperrEnde = false)
+    (h3 : vor2000 a.sperrBeginn = false) (h4 : vor2000 a.sperrEnde = false) (ho : Datum.lt a.sperrEnde a.sperrBeginn = false)
     (hp : a.privatwegOffen = true) (hr : a.ausRuecksichtAufJagd = true)
     (hj : inJagdzeit a.jagdBeginn a.jagdEnde a.sperrBeginn a.sperrEnde = false) :
     absperrungStehtNichtEntgegen a = nein := by
-  simp [absperrungStehtNichtEntgegen, h1, h2, h3, h4, hp, hr, hj]
+  simp [absperrungStehtNichtEntgegen, ho, h1, h2, h3, h4, hp, hr, hj]
 
 /-- Die Sommerregel betrifft nur Juni bis August: eine Sperre im September nach einer früheren Sommersperre ist erlaubt. -/
-theorem sommer_september_erlaubt : sommerSperreOk ⟨2026, 9, 1⟩ ⟨2026, 9, 10⟩ 1 = true := by
+theorem sommer_september_erlaubt :
+    absperrungStehtNichtEntgegen ⟨⟨2026, 9, 1⟩, ⟨2026, 9, 10⟩, ⟨2026, 9, 2⟩, ⟨2026, 9, 3⟩, 1, true, true, ja⟩ = ja := by
   decide
 
 /-- Dauer: der 1. bis 14. Oktober sind 14 Tage, der 1. bis 15. Oktober 15 Tage (§ 2 Abs 1 Satz 2). -/
@@ -221,6 +224,10 @@ example : absperrungMitStichtag ⟨1922, 10, 1⟩ ⟨⟨2026, 10, 1⟩, ⟨2026,
 
 /-- Beispiel für `offen` vor 2000: der Kalenderbaustein rechnet nicht (Geltungsbeginn im Kopf). -/
 example : treibjagdDauerWertung ⟨1990, 10, 1⟩ ⟨1990, 10, 14⟩ = offen := by
+  decide
+
+/-- Unmögliche Eingabe: Sperrende vor Sperrbeginn. -/
+example : absperrungStehtNichtEntgegen ⟨⟨2026, 10, 1⟩, ⟨2026, 10, 14⟩, ⟨2026, 10, 6⟩, ⟨2026, 10, 5⟩, 0, true, true, ja⟩ = offen := by
   decide
 
 end AustrianLawLean.KrntWegfreiheitG.Wegfreiheit

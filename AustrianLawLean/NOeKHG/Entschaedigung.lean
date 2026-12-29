@@ -44,7 +44,7 @@ VwGH, Landesverwaltungsgerichten, VfGH und Justiz) ohne Treffer. Das Modul stüt
   rückt er nach `antragsfrist` (§ 33 Abs 2 AVG oder Art 5 EuFrÜb, Lesart: das Gesetz ordnet die Verschiebung nicht ausdrücklich an).
   Berührt die Frist die Zeit vom 22. März bis 30. April 2020, ist das Ergebnis bis zum verlängerten Ende `offen` (COVID-19-VwBG § 2).
 * **Gerichtsweg ohne Frist (`gerichtsweg`)**: Für die Festsetzung durch das Landesgericht nennt das Gesetz keine Frist. Das Modell lässt den Weg
-  nach mehr als einem Jahr ab Geltendmachung offen, sobald keine Einigung zustande kam (`ja`); am Jahrestag selbst und davor `offen`. Die Rechtzeitigkeit der Geltendmachung wird nicht geprüft. Die Lesart, ob die Einigung innerhalb
+  nach mehr als einem Jahr ab Geltendmachung offen, sobald keine Einigung zustande kam (`ja`); am Jahrestag selbst und davor `offen`. Ein verspätet geltend gemachter Anspruch kommt nicht vor Gericht (Eingabe `rechtzeitig`). Die Lesart, ob die Einigung innerhalb
   dieses Jahres Voraussetzung ist, bleibt offen.
 * **Kostenersatz (`kostenersatz`)**: Der Ersatz setzt Vorsatz oder grobe Fahrlässigkeit voraus; `vorsatzOderGrob` ist eine Wertung (Eingabe).
 
@@ -114,14 +114,18 @@ def geltendmachungRechtzeitig (ende geltend : Datum) : Wertung :=
   if Datum.lt ende inkrafttreten then .offen
   else antragsfrist ende (ende.plusJahre 1) geltend
 
-/-- Der Gerichtsweg nach § 21 Abs 2 Satz 3 und 4. `einigung` (Wertung, Eingabe): ob eine Einigung zustande kam. Eine Einigung schließt den
+/-- Der Gerichtsweg nach § 21 Abs 2 Satz 3 und 4. `einigung` (Wertung, Eingabe): ob eine Einigung zustande kam; `rechtzeitig` (Wertung, Eingabe):
+    ob der Anspruch nach Satz 1 rechtzeitig geltend gemacht wurde (`geltendmachungRechtzeitig`), sonst `nein`. Eine Einigung schließt den
     Gerichtsweg aus (`nein`). Ohne Einigung ist der Weg frei (`ja`), wenn seit der Geltendmachung mehr als ein Jahr vergangen ist (am Jahrestag selbst `offen`); davor `offen`,
     weil das Gesetz für den Gerichtsantrag keine Frist nennt und die Einigung ein Jahr lang angestrebt werden soll. -/
-def gerichtsweg (geltend tag : Datum) (einigung : Wertung) : Wertung :=
-  match einigung with
-  | .ja => .nein
+def gerichtsweg (geltend tag : Datum) (rechtzeitig einigung : Wertung) : Wertung :=
+  match rechtzeitig with
+  | .nein => .nein
   | .offen => .offen
-  | .nein => if Datum.lt (geltend.plusJahre 1) tag then .ja else .offen
+  | .ja => match einigung with
+    | .ja => .nein
+    | .offen => .offen
+    | .nein => if Datum.lt (geltend.plusJahre 1) tag then .ja else .offen
 
 /-- Grenze der Jahresfrist: Ende der Katastrophe am 1. März 2028; das Ende ist der 1. März 2029 (Donnerstag, kein freier Tag). Am 1. März 2029
     rechtzeitig, am 2. März 2029 nicht mehr. -/
@@ -139,10 +143,11 @@ example : geltendmachungRechtzeitig ⟨2016, 9, 1⟩ ⟨2017, 1, 1⟩ = .offen :
 
 /-- Gerichtsweg: ohne Einigung erst nach einem Jahr ab Geltendmachung; mit Einigung nie. -/
 theorem noekhg_gerichtsweg_grenze :
-    gerichtsweg ⟨2018, 6, 1⟩ ⟨2019, 5, 31⟩ .nein = .offen ∧
-    gerichtsweg ⟨2018, 6, 1⟩ ⟨2019, 6, 1⟩ .nein = .offen ∧
-    gerichtsweg ⟨2018, 6, 1⟩ ⟨2019, 6, 2⟩ .nein = .ja ∧
-    gerichtsweg ⟨2018, 6, 1⟩ ⟨2019, 6, 2⟩ .ja = .nein := by decide +kernel
+    gerichtsweg ⟨2018, 6, 1⟩ ⟨2019, 5, 31⟩ .ja .nein = .offen ∧
+    gerichtsweg ⟨2018, 6, 1⟩ ⟨2019, 6, 1⟩ .ja .nein = .offen ∧
+    gerichtsweg ⟨2018, 6, 1⟩ ⟨2019, 6, 2⟩ .ja .nein = .ja ∧
+    gerichtsweg ⟨2018, 6, 1⟩ ⟨2019, 6, 2⟩ .ja .ja = .nein ∧
+    gerichtsweg ⟨2018, 6, 1⟩ ⟨2019, 6, 2⟩ .nein .nein = .nein := by decide +kernel
 
 /-! ## § 20 Abs 3 und 4: Schäden der Helfer und Kostenersatz -/
 

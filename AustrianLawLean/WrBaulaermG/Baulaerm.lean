@@ -2,7 +2,7 @@ import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
 
 /-!
-# Wiener Baulärmgesetz: Nachtarbeit, Ausnahmen und Kostengrenze (§§ 2 bis 4 und 6 Wr BaulärmG 1973)
+# Wiener Baulärmgesetz: Nachtarbeit, Ausnahmen und Kostengrenze (§§ 2 bis 4 Wr BaulärmG 1973)
 
 Gesetz: Gesetz zum Schutz gegen Baulärm (Wien), LGBl. Nr. 16/1973 (‚Wr BaulärmG 1973‘), Gesetzesnummer 20000056.
 
@@ -18,6 +18,7 @@ Zitate (RIS, CC BY 4.0):
 * **§ 4 Abs 5 Satz 2:** „Darunter fallen auch Arbeiten, die notwendig sind, um einen ungestörten Betrieb öffentlicher Ver- und Entsorgungsleitungen zu gewährleisten.“
 * **§ 2 Abs 4 Satz 2:** „eine unverhältnismäßige Höhe ist jedenfalls dann gegeben, wenn die Belastung mehr als 5% der geschätzten Gesamtkosten des Projektes beträgt.“
 * **§ 3 Abs 5:** „Die Behörde kann über Antrag von den Grenzwerten der nach Abs. 1 oder 2 zu erlassenden Verordnungen Ausnahmen bewilligen, wenn anderenfalls die Bauführung“ (lit a: „in Ansehung der technischen Erfordernisse nicht durchgeführt werden könnte oder“; lit b: „einen erheblichen wirtschaftlichen Aufwand erfordern würde“).
+* **§ 3 Abs 5 lit b (Auszug):** „Eine unverhältnismäßige Höhe ist jedenfalls dann gegeben, wenn die Belastung mehr als 5% der geschätzten Gesamtkosten des Projektes beträgt.“
 * **§ 3 Abs 6 Satz 1:** „Die Ausnahmebewilligung nach Abs. 5 ist nur dann zu erteilen, wenn nicht öffentliche Interessen, insbesondere solche der Gesundheit der Nachbarschaft, entgegenstehen.“
 * **§ 6:** „… mit Geldstrafe bis zu 21 000 Euro …“
 
@@ -50,6 +51,7 @@ die Bestimmungen, die das Modell nennt, keine frühere Fassung. Für eine Bauarb
 * **Zeitraum:** Die Arbeit läuft von `beginn` bis `ende`; ist `ende` kleiner als `beginn`, läuft sie über Mitternacht. Berührt sie
   irgendeine Minute der Nacht, ist sie so, wie geplant, ohne Ausnahme nicht zulässig (Lesart; verboten ist nach § 4 Abs 1 die
   Arbeit während der Nachtstunden, der Tagesteil ist für sich nicht verboten).
+* Die Arbeit dauert weniger als 24 Stunden; sind Beginn und Ende gleich, ist die Antwort `offen`.
 * Beträge in Cent (Gesamtkosten, Belastung). Die Schätzung der Gesamtkosten ist eine Eingabe (§ 2 Abs 4 Satz 3 und 4).
 * Die Bewilligung nach § 4 Abs 1 gilt nur für die Arbeiten, die sie nennt; die Auflagen des § 4 Abs 2 sind nicht geprüft.
 * **Bewilligung ohne Grund (Lesart):** Ist eine Ausnahme rechtskräftig, aber keiner der Gründe lit a bis c nachgewiesen, sagt der
@@ -58,7 +60,7 @@ die Bestimmungen, die das Modell nennt, keine frühere Fassung. Für eine Bauarb
 ## Befunde
 
 * **Nachtarbeit ist ohne Bewilligung verboten, wenn keine Gefahr und keine Versorgungsleitung im Spiel ist
-  (`nacht_ohne_bewilligung_und_gefahr_verboten`):** Eine rechtskräftige Bewilligung, eine unmittelbare Gefahr (§ 4 Abs 5 Satz 1) oder
+  (`nacht_ohne_bewilligung_und_gefahr_verboten`):** Eine rechtskräftige Bewilligung mit einem Grund nach lit a bis c (ohne Grund: offen), eine unmittelbare Gefahr (§ 4 Abs 5 Satz 1) oder
   die Sicherung eines Leitungsbetriebs (§ 4 Abs 5 Satz 2) sind die Wege; das Modell kennt keine anderen.
 * **Eine Arbeit, die in die Nacht hineinreicht, ist nachts (`nacht_beginn_vor_sechs_uhr_ist_nacht`):** Ein Arbeitsbeginn um 5.30 Uhr
   oder ein Ende nach 20.00 Uhr genügt, um das Verbot auszulösen.
@@ -136,22 +138,23 @@ def bewilligungGreift (f : NachtFall) : Wert :=
     bei Gefahr oder für Leitungen); `nein`: verboten; `offen`: die Wertung ist nicht entschieden. Berührt die Arbeit die Nacht
     nicht, gilt das Verbot nicht. @key 20000056/p4/abs1/satz1 -/
 def nachtarbeitStehtNichtEntgegen (f : NachtFall) : Wert :=
-  if beruehrtNachtzeit f.beginn f.ende then
+  if f.beginn = f.ende then offen
+  else if beruehrtNachtzeit f.beginn f.ende then
     Wertung.Wertung.oder (Wertung.Wertung.oder f.gefahr f.leitungen) (bewilligungGreift f)
   else ja
 
 /-- Die Fassung gilt seit 1. Jänner 2002 (RIS, § 4 Abs 1 bis 5). Für einen früheren Stichtag (Tag der Bauarbeit) ist nichts
-    entschieden: `offen`, nie die heutige Regel. @key 20000056/p4 -/
+    entschieden: `offen`, nie die heutige Regel. -/
 def nachtarbeitMitStichtag (stichtag : Datum) (f : NachtFall) : Wert :=
   if Datum.lt stichtag ⟨2002, 1, 1⟩ then offen else nachtarbeitStehtNichtEntgegen f
 
-/-- Mehr als fünf Prozent der geschätzten Gesamtkosten (§ 2 Abs 4 Satz 2): hinreichend, nicht notwendig. Beträge in Cent.
+/-- Mehr als fünf Prozent der geschätzten Gesamtkosten (§ 3 Abs 5 lit b; gleichlautend § 2 Abs 4 Satz 2): hinreichend, nicht notwendig. Beträge in Cent.
     @key 20000056/p2/abs4/satz2 -/
 def ueberFuenfProzentFestgestellt (belastungCent gesamtkostenCent : Nat) : Bool :=
   decide (5 * gesamtkostenCent < 100 * belastungCent)
 
 /-- Erheblicher wirtschaftlicher Aufwand (§ 3 Abs 5 lit b, mit der Grenze aus § 2 Abs 4 Satz 2): `ja` über fünf Prozent, sonst
-    `offen`, nie `nein`, weil die Fünf-Prozent-Grenze nur hinreichend ist. @key 20000056/p3/abs5/litb
+    `offen`, nie `nein`, weil die Fünf-Prozent-Grenze nur hinreichend ist. Ohne Gesamtkosten (0) ebenfalls `offen`. @key 20000056/p3/abs5/litb
     @nicht-modelliert 20000056/p2/abs1: unbestimmte Pflichten („soweit technisch möglich“), nicht als Eingabe geführt
     @nicht-modelliert 20000056/p2/abs2: Fensterschutz, Maßnahmen nach technischer Möglichkeit, Wertung ohne Rechenregel
     @nicht-modelliert 20000056/p2/abs3: Strom statt Verbrennungsmotor; feste Maschinenliste mit Verordnungsvorbehalt
@@ -160,7 +163,8 @@ def ueberFuenfProzentFestgestellt (belastungCent gesamtkostenCent : Nat) : Bool 
     @nicht-modelliert 20000056/p2/abs4/satz4: behördliche Überprüfung der Kostenvoranschläge
     @nicht-modelliert 20000056/p2/abs5: Verantwortung bei fehlendem Bauführer, Zuordnung der Person -/
 def kostenGrund (belastungCent gesamtkostenCent : Nat) : Wert :=
-  if ueberFuenfProzentFestgestellt belastungCent gesamtkostenCent then ja else offen
+  if gesamtkostenCent = 0 then offen
+  else if ueberFuenfProzentFestgestellt belastungCent gesamtkostenCent then ja else offen
 
 /-- Gründe für eine Grenzwert-Ausnahme nach § 3 Abs 5 lit a oder b: technisch nicht möglich oder erheblicher Aufwand.
     @key 20000056/p3/abs5 -/
@@ -182,20 +186,24 @@ def grenzwertAusnahmeNichtAusgeschlossen (grund entgegenstehendeInteressen : Wer
   Wertung.Wertung.und grund (Wertung.Wertung.nicht entgegenstehendeInteressen)
 
 /-- Tagsüber verbietet § 4 Abs 1 nichts. -/
-theorem tagsueber_steht_nicht_entgegen (f : NachtFall) (h : beruehrtNachtzeit f.beginn f.ende = false) :
+theorem tagsueber_steht_nicht_entgegen (f : NachtFall) (hne : f.beginn ≠ f.ende) (h : beruehrtNachtzeit f.beginn f.ende = false) :
     nachtarbeitStehtNichtEntgegen f = ja := by
-  simp [nachtarbeitStehtNichtEntgegen, h]
+  simp [nachtarbeitStehtNichtEntgegen, hne, h]
 
 /-- **Satz:** Berührt die Arbeit die Nacht, ohne rechtskräftige Bewilligung, ohne Gefahr und ohne Leitungsbetrieb, ist sie verboten
     (§ 4 Abs 1, 3 und 5). Die Gründe des Modells sind die einzigen, die das Verbot aufheben. -/
-theorem nacht_ohne_bewilligung_und_gefahr_verboten (f : NachtFall) (h : beruehrtNachtzeit f.beginn f.ende = true)
+theorem nacht_ohne_bewilligung_und_gefahr_verboten (f : NachtFall) (hne : f.beginn ≠ f.ende) (h : beruehrtNachtzeit f.beginn f.ende = true)
     (hb : f.bewilligtRechtskraeftig = false) (hg : f.gefahr = nein) (hl : f.leitungen = nein) :
     nachtarbeitStehtNichtEntgegen f = nein := by
-  simp [nachtarbeitStehtNichtEntgegen, bewilligungGreift, h, hb, hg, hl, Wertung.Wertung.oder]
+  simp [nachtarbeitStehtNichtEntgegen, bewilligungGreift, hne, h, hb, hg, hl, Wertung.Wertung.oder]
 
-/-- **Satz:** Eine Arbeit, die vor 6.00 Uhr beginnt oder nach 20.00 Uhr endet, berührt die Nacht (§ 4 Abs 1). -/
+/-- **Satz:** Eine Arbeit, die vor 6.00 Uhr beginnt, berührt die Nacht (§ 4 Abs 1). -/
 theorem nacht_beginn_vor_sechs_uhr_ist_nacht (beginn ende : Nat) (h : beginn < 360) :
     beruehrtNachtzeit beginn ende = true := by
+  simp [beruehrtNachtzeit, h]
+
+/-- **Satz:** Eine Arbeit, die nach 20.00 Uhr endet, berührt die Nacht (§ 4 Abs 1). -/
+theorem nacht_ende_nach_zwanzig_uhr_ist_nacht (beginn ende : Nat) (h : 1200 < ende) : beruehrtNachtzeit beginn ende = true := by
   simp [beruehrtNachtzeit, h]
 
 /-- Eine Bewilligung ohne Rechtskraft wirkt nicht (§ 4 Abs 3). -/
@@ -211,13 +219,20 @@ theorem fuenf_prozent_genau_offen : kostenGrund 5000000 100000000 = offen := by
 theorem fuenf_prozent_ueber_ist_ja : kostenGrund 6000000 100000000 = ja := by
   decide
 
+/-- Bis einschließlich fünf Prozent ist die Frage offen (entfaltet die Definition). -/
+theorem fuenf_prozent_nicht_ueber_offen (b g : Nat) (h : ¬ 5 * g < 100 * b) : kostenGrund b g = offen := by
+  unfold kostenGrund ueberFuenfProzentFestgestellt
+  simp [h]
+
+example : kostenGrund 5000001 100000000 = ja ∧ kostenGrund 1 0 = offen := by decide
+
 /-- Entgegenstehende öffentliche Interessen schließen die Ausnahme aus, für jede Begründung (§ 3 Abs 6). -/
 theorem grenzwert_entgegen_nein (g : Wert) : grenzwertAusnahmeNichtAusgeschlossen g ja = nein := by
   cases g <;> decide
 
 /-- Ohne Grund nach § 3 Abs 5 ist die Ausnahme ausgeschlossen. -/
-theorem grenzwert_ohne_grund_nein : grenzwertAusnahmeNichtAusgeschlossen nein offen = nein := by
-  decide
+theorem grenzwert_ohne_grund_nein (i : Wert) : grenzwertAusnahmeNichtAusgeschlossen nein i = nein := by
+  cases i <;> decide
 
 /-- Arbeit über Mitternacht (22.00 bis 2.00 Uhr) berührt die Nacht. -/
 example : beruehrtNachtzeit 1320 120 = true ∧ nachtarbeitStehtNichtEntgegen ⟨1320, 120, false, nein, nein, nein⟩ = nein := by decide

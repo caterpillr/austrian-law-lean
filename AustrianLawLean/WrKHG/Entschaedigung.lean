@@ -34,7 +34,7 @@ VwGH, Landesverwaltungsgerichten, Justiz) ohne Treffer. Das Modul stützt sich a
 * **Schadenersatz nur bei Frist oder Nachweis (`schadenFristEingehalten`)**: Nach sechs Monaten ab Schadenseintritt zählt nur noch der Nachweis,
   dass der Berechtigte nicht in der Lage war, fristgerecht anzumelden. Das Modell verwendet `Wertung.oder`: Ist die Frist eingehalten, ist die
   Antwort `ja`; ist der Nachweis erbracht, `ja`; sonst die Frist-Antwort. Den Nachweis legt die Eingabe fest.
-* **Ende der sechs Monate (`schadenFristEingehalten`, `gerichtsweg`)**: Das Ende ist der gleichnamige Tag im sechsten Monat danach (`Datum.plusMonate`),
+* **Ende der sechs Monate (`schadenFristEingehalten`)**: Das Ende ist der gleichnamige Tag im sechsten Monat danach (`Datum.plusMonate`),
   ein freier Endtag rückt nach `antragsfrist` (§ 33 Abs 2 AVG oder Art 5 EuFrÜb). Lesart: Das Landesgesetz ordnet die Verschiebung nicht ausdrücklich
   an. Berührt die Frist die Zeit vom 22. März bis 30. April 2020, ist das Ergebnis bis zum verlängerten Ende `offen` (COVID-19-VwBG § 2).
 * **Gericht nur ohne Einigung nach sechs Monaten (`gerichtsweg`)** (ein bloßer Zeitablauf: der Endtag rückt hier nicht, Lesart): Der Gerichtsweg setzt voraus, dass keine Vereinbarung zustande kommt. Ohne Einigung
@@ -47,12 +47,17 @@ VwGH, Landesverwaltungsgerichten, Justiz) ohne Treffer. Das Modul stützt sich a
 * **Kostenersatz (`kostenersatz`)**: Der Ersatz setzt Mutwillen, Vorsatz oder grobe Fahrlässigkeit voraus; `verschulden` ist eine Wertung (Eingabe).
   § 21 Abs 1 (die Gemeinde trägt die Kosten, soweit nicht anderes bestimmt ist) ist nur als Zitat aufgenommen.
 
+* **Vor Ablauf der sechs Monate** gibt `gerichtsweg` `offen` (Lesart, weil eine Einigung noch möglich ist). Gegenlesart: `nein`, weil die
+  Voraussetzung nach dem Wortlaut noch nicht erfüllt ist.
+
 ## Geltungsbeginn
 
 Das Gesetz gilt seit dem 1. Jänner 2014 (`inkrafttreten`). Nur `schadenFristEingehalten` prüft das Datum; `gerichtsweg` und `entschaedigung` tun es nicht. Für Vorfälle davor antwortet `schadenFristEingehalten` `offen`, weil das frühere Wiener Katastrophenhilfegesetz
 (LGBl. für Wien Nr. 8/1978) gilt und hier nicht modelliert ist. Die RIS-Liste führt für §§ 21 bis 23 keine frühere Fassung.
 
 ## Nicht modelliert
+
+* § 6 Abs 2 und 3 (Entschädigung für die Duldung von Alarmeinrichtungen) und § 17.
 
 * § 22 Abs 1 („angemessene Entschädigung“): die Höhe wird nicht gerechnet, es gibt keine Rechnungsregel im Gesetz.
 * § 23 Abs 1 (Heilungskosten, Invaliditätsrente nach den Grundsätzen der Sozialhilfe, Bestattungskosten, Unterhalt der Hinterbliebenen): die
@@ -85,7 +90,8 @@ inductive Grund where
 
 /-- Anspruch auf Entschädigung nach § 22 Abs 1. `schutz` (Wertung, Eingabe): die Maßnahme diente dem Betroffenen selbst oder seinen Angehörigen zum
     unmittelbaren Schutz vor Personen- oder Sachschäden. Bei Schäden nach § 18 schließt das den Anspruch aus (`nicht schutz`). Bei Leistungen
-    nach §§ 19 und 20 gebührt die Entschädigung, wenn die Leistung auf Anordnung erbracht wurde (`aufAnordnung`, Tatsache). -/
+    nach §§ 19 und 20 gebührt die Entschädigung, wenn die Leistung auf Anordnung erbracht wurde (`aufAnordnung`, Tatsache). Diente die
+    Maßnahme nur teilweise dem eigenen Schutz („insoweit“), ist `schutz` als `offen` einzugeben. -/
 def entschaedigung (grund : Grund) (aufAnordnung : Bool) (schutz : Wertung) : Wertung :=
   match grund with
   | .massnahmeSchaden => Wertung.nicht schutz
@@ -110,7 +116,7 @@ def gerichtsweg (anmeldung tag : Datum) (einigung : Wertung) : Wertung :=
   | .offen => .offen
   | .nein => if Datum.lt (anmeldung.plusMonate 6) tag then .ja else .offen
 
-/-- Grenze der Sechs-Monats-Frist: Anmeldung am 1. März 2021, ohne Einigung ab dem 1. September 2021 Gericht; am 31. August 2021 noch nicht. -/
+/-- Grenze der Sechs-Monats-Frist: Anmeldung am 1. März 2021, ohne Einigung ab dem 2. September 2021 Gericht; bis einschließlich 1. September offen. -/
 theorem wrkhg_gerichtsweg_grenze :
     gerichtsweg ⟨2021, 3, 1⟩ ⟨2021, 8, 31⟩ .nein = .offen ∧
     gerichtsweg ⟨2021, 3, 1⟩ ⟨2021, 9, 1⟩ .nein = .offen ∧
