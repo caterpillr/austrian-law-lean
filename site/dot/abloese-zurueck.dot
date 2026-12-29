@@ -1,0 +1,19 @@
+digraph "Ablöse bezahlt: bis wann zurückfordern?" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Ablöse bezahlt: bis wann zurückfordern?"; labelloc=t; fontname="Helvetica";
+  "g" [label="Haben Sie schon bezahlt?", URL="docs/AustrianLawLean/MRG/Abloese.html#AustrianLawLean.MRG.Abloese.verbotenerBetrag", tooltip="Haben Sie schon bezahlt?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40021888/NOR40021888.html", fillcolor="#dbe9f7"];
+  "u" [label="Haben Sie danach etwas\nunterschrieben, das auf die\nRückzahlung verzichtet oder\ndie Schuld anerkennt?", URL="docs/AustrianLawLean/MRG/Abloese.html#AustrianLawLean.MRG.Abloese.verbotenerBetrag", tooltip="Haben Sie danach etwas unterschrieben, das auf die Rückzahlung verzichtet oder die Schuld anerkennt?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40021888/NOR40021888.html", fillcolor="#f2f2f2"];
+  "z" [label="Liegt die Zahlung sicher noch\nkeine zehn Jahre zurück?", URL="docs/AustrianLawLean/MRG/Abloese.html#AustrianLawLean.MRG.Abloese.rueckforderungVerjaehrt27", tooltip="Liegt die Zahlung sicher noch keine zehn Jahre zurück?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40021888/NOR40021888.html", fillcolor="#f2f2f2"];
+  "r-unter" [label="Offen: Ein Verzicht nach dem\nEinzug kann wirken, wenn keine\nZwangslage mehr bestand. Das\nmuss die Gegenseite beweisen.\nPrüfen lassen, bevor Sie\naufgeben.", URL="docs/AustrianLawLean/MRG/Abloese.html#AustrianLawLean.MRG.Abloese.verbotenerBetrag", tooltip="Offen: Ein Verzicht nach dem Einzug kann wirken, wenn keine Zwangslage mehr bestand. Das muss die Gegenseite beweisen. Prüfen lassen, bevor Sie aufgeben.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40021888/NOR40021888.html", fillcolor="#d0d0d0", peripheries=2];
+  "r-recht" [label="Noch rechtzeitig: Antrag bei\nder Schlichtungsstelle Ihrer\nGemeinde, sonst beim\nBezirksgericht, gegen den, der\ndas Geld bekommen hat. Mit\nZinsen (die Zinsen nur für\ndrei Jahre).", URL="docs/AustrianLawLean/MRG/Abloese.html#AustrianLawLean.MRG.Abloese.rueckforderungVerjaehrt27", tooltip="Noch rechtzeitig: Antrag bei der Schlichtungsstelle Ihrer Gemeinde, sonst beim Bezirksgericht, gegen den, der das Geld bekommen hat. Mit Zinsen (die Zinsen nur für drei Jahre).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40021888/NOR40021888.html", fillcolor="#d0d0d0", peripheries=2];
+  "r-spaet" [label="Offen: Nach zehn Jahren ab der\nZahlung ist der Anspruch meist\nverjährt. Lief ein Verfahren\noder wurde die Frist\nangehalten, kann es anders\nsein. Datum der Zahlung\nprüfen.", URL="docs/AustrianLawLean/MRG/Abloese.html#AustrianLawLean.MRG.Abloese.rueckforderungVerjaehrt27", tooltip="Offen: Nach zehn Jahren ab der Zahlung ist der Anspruch meist verjährt. Lief ein Verfahren oder wurde die Frist angehalten, kann es anders sein. Datum der Zahlung prüfen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40021888/NOR40021888.html", fillcolor="#d0d0d0", peripheries=2];
+  "r-noch" [label="Offen: Verzichten Sie im\nVoraus auf nichts, ein solcher\nVerzicht gilt nicht. Verlangen\nSie für jede Zahlung eine\nQuittung mit Zweck.", URL="docs/AustrianLawLean/MRG/Abloese.html#AustrianLawLean.MRG.Abloese.verbotenerBetrag", tooltip="Offen: Verzichten Sie im Voraus auf nichts, ein solcher Verzicht gilt nicht. Verlangen Sie für jede Zahlung eine Quittung mit Zweck.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40021888/NOR40021888.html", fillcolor="#d0d0d0", peripheries=2];
+  "g" -> "u" [label="ja"];
+  "u" -> "r-unter" [label="ja"];
+  "u" -> "z" [label="nein oder\nweiß nicht"];
+  "z" -> "r-recht" [label="ja"];
+  "z" -> "r-spaet" [label="nein oder\nweiß nicht"];
+  "g" -> "r-noch" [label="nein oder\nweiß nicht"];
+}

@@ -4,7 +4,7 @@ import AustrianLawLean.MRG.Mietvertrag
 /-!
 # Anwendungsbereich des MRG: Voll-, Teil- und Ausnahmebereich (§ 1 Abs 1 bis 5 MRG)
 
-Fassung: RIS, geltende Fassung am 4. Dezember 2026. MRG § 1 (`NOR40105099`), Gesetzesnummer 10002531.
+Fassung: RIS, geltende Fassung am 4. Dezember 2026; § 49d, § 1 alt und § 20 WGG am 29. Dezember 2026. MRG § 1 (`NOR40105099`), Gesetzesnummer 10002531.
 
 Zitate:
 * **§ 1 Abs 1 MRG (Auszug):** „Dieses Bundesgesetz gilt für die Miete von Wohnungen, einzelnen
@@ -45,6 +45,11 @@ Zitate:
   Hauptstückes, gelten für Mietgegenstände in einem Wirtschaftspark, das ist eine wirtschaftliche Einheit
   von ausschließlich zu Geschäftszwecken genutzten Gebäuden und Liegenschaften in (auf) denen jedoch nicht
   überwiegend Handelsgewerbe im Sinne der Gewerbeordnung 1973 betrieben werden.“
+
+* **§ 49d Abs 2 MRG (`NOR40026138`):** „§ 1 Abs. 2 und 4, § 16 und § 30 Abs. 2 jeweils in der Fassung der Mietrechtsnovelle 2001, BGBl. I Nr. 161/2001, gelten für Mietverträge, die nach dem 31. Dezember 2001 geschlossen wurden.“
+* **§ 1 Abs 4 Z 2 MRG, Fassung bis 31. Dezember 2001 (`NOR12037203`):** „Wohnungen in einem Wohnhaus mit nicht mehr als zwei selbständigen Wohnungen, wobei Wohnräume, die nachträglich durch einen Ausbau des Dachbodens neu geschaffen wurden oder werden, nicht zählen,“
+  Für solche Verträge gilt also die Teilanwendung mit Kündigungsschutz; die Vollausnahmen des heutigen Abs 2 Z 1a und 5 gibt es nicht. Gezählt werden nur Wohnungen (Parameter `geschaeftsraeume`).
+* **§ 20 Abs 1 Z 1 lit b WGG (`NOR40244831`):** Die §§ 25 bis 42a MRG (darunter Kündigungsschutz und § 29) sind „auch in den Fällen anzuwenden, in denen § 1 des Mietrechtsgesetzes anderes bestimmt“. Deshalb geht die Zuordnung zur gemeinnützigen Bauvereinigung der Vollausnahme vor.
 
 ## Rechtsprechung
 
@@ -106,9 +111,11 @@ des OGH.
   gemeinnützigen Bauvereinigung (Abs 3) oder nicht im MRG (`neubau_nach_1953_nie_voll`). In der
   Teilanwendung gelten nur §§ 14, 16b, 29 bis 36, 45, 46 und 49, also nicht die Mietzinsgrenze des § 16
   (`teil_gilt_kein_richtwert`).
-* **Die Vollausnahme geht dem Teilanwendungsbereich vor:** Ein Haus mit höchstens zwei Wohnungen ist
-  auch dann ausgenommen, wenn es nach 1953 gebaut wurde (`vollausnahme_geht_vor`): dann gelten weder
+* **Die Vollausnahme geht dem Teilanwendungsbereich vor:** Ein Haus mit höchstens zwei Wohnungen oder Geschäftsräumlichkeiten ist
+  bei einem Vertrag ab 2002 auch dann ausgenommen, wenn es nach 1953 gebaut wurde (`vollausnahme_geht_vor`): dann gelten weder
   Kündigungsschutz noch Befristungsregeln des MRG (`ausnahme_ohne_mrg_schutz`).
+* **Alte Verträge im Zweiwohnungshaus:** Bei Abschluss bis 31. Dezember 2001 liegt ein Zweiwohnungshaus im Teilanwendungsbereich (`zweiwohnungshaus_vor_2002_teil`).
+* **Gemeinnützige Bauvereinigung vor Vollausnahme:** `gemeinnuetzig_geht_vor`. Das Modell sagt damit nur, dass § 20 WGG maßgeblich ist, nicht dass das MRG voll gilt.
 * **Der Wirtschaftspark ist ein kleinerer Teilanwendungsbereich:** Es gelten nur §§ 14 und 29 bis 36,
   also keine Kaution nach § 16b (`wirtschaftspark_ohne_kaution`). Liegt zugleich ein Fall des Abs 4 vor,
   gelten beide Absätze nebeneinander und das Ergebnis ist `.teil` (`beispiel_grenzfaelle`). Ein
@@ -178,6 +185,10 @@ structure Objekt where
   /-- Abs 2 Z 5: Zahl der selbständigen Wohnungen oder Geschäftsräumlichkeiten im Gebäude zum
       Mietbeginn, ohne nachträglich durch Dachbodenausbau geschaffene Räume. -/
   selbstaendigeObjekte : Nat := 10
+  /-- Davon Geschäftsräumlichkeiten: die alte Fassung des Abs 4 Z 2 zählt nur Wohnungen. -/
+  geschaeftsraeume : Nat := 0
+  /-- § 49d Abs 2 MRG: Tag des Vertragsabschlusses; § 1 Abs 2 und 4 idF der Mietrechtsnovelle 2001 gelten nur für Verträge nach dem 31. Dezember 2001. -/
+  vertragsschluss : Datum := ⟨2010, 1, 1⟩
   /-- Abs 3: Gebäude von einer gemeinnützigen Bauvereinigung im eigenen Namen errichtet. -/
   gemeinnuetzigeBauvereinigung : Bool := false
   /-- Abs 4 Z 1, Z 3: Datum der Baubewilligung des Gebäudes. -/
@@ -242,12 +253,20 @@ def ausnahmeZ3 (o : Objekt) : Bool :=
   | some m => m ≤ 6 && (!o.wohnung || (o.kategorieAB && o.berufszweitwohnung &&
       o.gewoehnlicherAufenthaltAnderswo))
 
+/-- § 49d Abs 2 MRG: Wurde der Vertrag nach dem 31. Dezember 2001 geschlossen? -/
+def nachNovelle2001 (o : Objekt) : Bool := Datum.lt ⟨2001, 12, 31⟩ o.vertragsschluss
+
+/-- Abs 4 Z 2 in der Fassung bis 2001: Wohnung in einem Wohnhaus mit nicht mehr als zwei selbständigen Wohnungen, Vertrag bis 31. Dezember 2001. -/
+def zweiwohnungshausAlt (o : Objekt) : Bool :=
+  !nachNovelle2001 o && o.wohnung && decide (o.selbstaendigeObjekte - o.geschaeftsraeume ≤ 2)
+
 /-- Abs 2: Liegt eine der Vollausnahmen Z 1, 1a, 2, 3, 4, 5 vor? Z 1a, 2 und 4 nennen „Wohnungen“ (oder
-    Wohnräume) und gelten daher nur für Wohnungen, nicht für Geschäftsräumlichkeiten. -/
+    Wohnräume) und gelten daher nur für Wohnungen, nicht für Geschäftsräumlichkeiten. Z 1a und 5
+    kamen erst mit der Mietrechtsnovelle 2001 und gelten nur für Verträge ab 2002 (§ 49d Abs 2). -/
 def vollausnahmeGilt (o : Objekt) : Bool :=
-  o.betriebsRaum || (o.wohnung && o.karitativ) || (o.wohnung && o.dienstwohnung) || ausnahmeZ3 o ||
+  o.betriebsRaum || (nachNovelle2001 o && o.wohnung && o.karitativ) || (o.wohnung && o.dienstwohnung) || ausnahmeZ3 o ||
     (o.wohnung && o.freizeitzweitwohnung && o.gewoehnlicherAufenthaltAnderswo) ||
-    o.selbstaendigeObjekte ≤ 2
+    (nachNovelle2001 o && decide (o.selbstaendigeObjekte ≤ 2))
 
 /-- Datum der Baubewilligung liegt nach dem Stichtag. -/
 def nach (d stichtag : Datum) : Bool := Datum.lt stichtag d
@@ -262,10 +281,12 @@ def teilanwendung (o : Objekt) : Bool :=
   -- Z 2a: Zubau nach dem 30. September 2006
   (o.entstehung == .zubau && nach o.baubewilligungAusbau ⟨2006, 9, 30⟩) ||
   -- Z 3: Wohnungseigentum in einem Gebäude mit Baubewilligung nach dem 8. Mai 1945
-  (o.wohnungseigentum && nach o.baubewilligungGebaeude ⟨1945, 5, 8⟩)
+  (o.wohnungseigentum && nach o.baubewilligungGebaeude ⟨1945, 5, 8⟩) ||
+  -- Z 2 in der Fassung bis 2001 (§ 49d Abs 2)
+  zweiwohnungshausAlt o
 
-/-- § 1 MRG: Einordnung eines Mietgegenstands. Reihenfolge nach dem Wortlaut: Abs 1 (Raummiete), Abs 2
-    (Vollausnahme), Abs 3 (gemeinnützige Bauvereinigung), Abs 4 (Teilanwendung), Abs 5
+/-- § 1 MRG: Einordnung eines Mietgegenstands. Reihenfolge: Abs 1 (Raummiete), Abs 3 (gemeinnützige Bauvereinigung,
+    die nach § 20 Abs 1 Z 1 lit b WGG auch in den Fällen des § 1 anderen Inhalts gilt), Abs 2 (Vollausnahme), Abs 4 (Teilanwendung), Abs 5
     (Wirtschaftspark: nur Geschäftsräumlichkeiten, „ausschließlich zu Geschäftszwecken genutzt“), sonst
     Vollanwendung. Trifft Abs 4 und Abs 5 zugleich zu (ein Geschäftsraum im Wirtschaftspark, dessen
     Gebäude nach 1953 ohne öffentliche Mittel neu errichtet wurde), gelten die Vorschriften beider
@@ -274,8 +295,8 @@ def teilanwendung (o : Objekt) : Bool :=
     des Wortlauts („gelten für“ in beiden Absätzen), keine Aussage des Gesetzes. -/
 def bereich (o : Objekt) : Bereich :=
   if !o.raummiete then .nichtImMRG
-  else if vollausnahmeGilt o then .vollausnahme
   else if o.gemeinnuetzigeBauvereinigung then .gemeinnuetzig
+  else if vollausnahmeGilt o then .vollausnahme
   else if teilanwendung o then .teil
   else if o.wirtschaftspark && !o.wohnung then .wirtschaftspark
   else .voll
@@ -327,11 +348,26 @@ theorem teil_gilt_kein_richtwert :
     gilt .teil .kaution16b = some true ∧ gilt .teil .eintritt14 = some true := by
   decide
 
-/-- Abs 2 vor Abs 4: Ein Objekt in einem Gebäude mit höchstens zwei selbständigen Objekten ist
-    Vollausnahme, auch wenn ein Fall des Abs 4 vorläge. -/
-theorem vollausnahme_geht_vor (o : Objekt) (hr : o.raummiete = true) (h : o.selbstaendigeObjekte ≤ 2) :
+/-- Abs 2 vor Abs 4: Ein Objekt in einem Gebäude mit höchstens zwei selbständigen Objekten ist bei einem Vertrag ab 2002
+    Vollausnahme, auch wenn ein Fall des Abs 4 vorläge (außer bei gemeinnützigen Bauvereinigungen). -/
+theorem vollausnahme_geht_vor (o : Objekt) (hr : o.raummiete = true) (h : o.selbstaendigeObjekte ≤ 2)
+    (hv : nachNovelle2001 o = true) (hg : o.gemeinnuetzigeBauvereinigung = false) :
     bereich o = .vollausnahme := by
-  simp [bereich, vollausnahmeGilt, hr, h]
+  simp [bereich, vollausnahmeGilt, hr, h, hv, hg]
+
+/-- § 20 Abs 1 Z 1 lit b WGG: Bei einer gemeinnützigen Bauvereinigung entscheidet § 20 WGG, auch wo § 1 MRG sonst eine Ausnahme vorsähe. -/
+theorem gemeinnuetzig_geht_vor (o : Objekt) (hr : o.raummiete = true) (hg : o.gemeinnuetzigeBauvereinigung = true) :
+    bereich o = .gemeinnuetzig := by
+  simp [bereich, hr, hg]
+
+/-- § 49d Abs 2 MRG: Bei Abschluss bis 2001 ist eine Wohnung im Zweiwohnungshaus Teilanwendung (mit Kündigungsschutz), sofern kein anderer
+    Ausnahmegrund vorliegt. -/
+theorem zweiwohnungshaus_vor_2002_teil (o : Objekt) (hr : o.raummiete = true) (hw : o.wohnung = true)
+    (h : o.selbstaendigeObjekte ≤ 2) (hv : nachNovelle2001 o = false) (hg : o.gemeinnuetzigeBauvereinigung = false)
+    (ha : vollausnahmeGilt o = false) : bereich o = .teil := by
+  have hz : zweiwohnungshausAlt o = true := by
+    simp [zweiwohnungshausAlt, hv, hw]; omega
+  simp [bereich, hr, hg, ha, teilanwendung, hz]
 
 /-- Abs 4 und Abs 5: Alles, was im Wirtschaftspark gilt (§§ 14, 29 bis 36), gilt auch im Teilanwendungsbereich;
     der Teilanwendungsbereich kennt darüber hinaus § 16b, § 45, § 46 und § 49. Das ist die Grundlage für die
@@ -423,6 +459,32 @@ theorem beispiel_grenzfaelle :
     bereich { wohnung := false, freizeitzweitwohnung := true, gewoehnlicherAufenthaltAnderswo := true }
       = .voll := by
   decide
+
+/-- Zweifamilienhaus: Vertrag 1998 ist Teilanwendung, Vertrag 2003 Vollausnahme; mit Geschäftslokal und zwei Wohnungen gilt 2003 die
+    Vollanwendung, 1998 die Teilanwendung. -/
+theorem beispiel_zweiwohnungshaus :
+    bereich { selbstaendigeObjekte := 2, vertragsschluss := ⟨1998, 5, 1⟩ } = .teil ∧
+    bereich { selbstaendigeObjekte := 2, vertragsschluss := ⟨2003, 5, 1⟩ } = .vollausnahme ∧
+    bereich { selbstaendigeObjekte := 2, vertragsschluss := ⟨2001, 12, 31⟩ } = .teil ∧
+    bereich { selbstaendigeObjekte := 3, geschaeftsraeume := 1, vertragsschluss := ⟨2003, 5, 1⟩ } = .voll ∧
+    bereich { selbstaendigeObjekte := 3, geschaeftsraeume := 1, vertragsschluss := ⟨1998, 5, 1⟩ } = .teil ∧
+    bereich { selbstaendigeObjekte := 2, gemeinnuetzigeBauvereinigung := true } = .gemeinnuetzig := by
+  decide
+
+/-- **Befund:** Die Stichtage sind ausschließlich: am Tag selbst gilt noch die alte Lage, einen Tag später die neue. -/
+theorem beispiel_stichtage :
+    bereich { selbstaendigeObjekte := 2, vertragsschluss := ⟨2001, 12, 31⟩ } = .teil ∧
+    bereich { selbstaendigeObjekte := 2, vertragsschluss := ⟨2002, 1, 1⟩ } = .vollausnahme ∧
+    bereich { selbstaendigeObjekte := 3, vertragsschluss := ⟨1998, 1, 1⟩ } = .voll ∧
+    bereich { betriebsRaum := true } = .vollausnahme ∧
+    bereich { karitativ := true, vertragsschluss := ⟨2001, 12, 31⟩ } = .voll ∧
+    bereich { karitativ := true, vertragsschluss := ⟨2002, 1, 1⟩ } = .vollausnahme ∧
+    bereich { entstehung := .dachbodenausbauOderAufbau, baubewilligungAusbau := ⟨2001, 12, 31⟩ } = .voll ∧
+    bereich { entstehung := .dachbodenausbauOderAufbau, baubewilligungAusbau := ⟨2002, 1, 1⟩ } = .teil ∧
+    bereich { entstehung := .zubau, baubewilligungAusbau := ⟨2006, 9, 30⟩ } = .voll ∧
+    bereich { entstehung := .zubau, baubewilligungAusbau := ⟨2006, 10, 1⟩ } = .teil ∧
+    bereich { wohnungseigentum := true, baubewilligungGebaeude := ⟨1945, 5, 8⟩ } = .voll ∧
+    bereich { wohnungseigentum := true, baubewilligungGebaeude := ⟨1945, 5, 9⟩ } = .teil := by decide
 
 /-- Die Einordnung kann für Prüfung 2 übersetzt werden; wo es keine Entsprechung gibt, bleibt `none`. -/
 theorem beispiel_uebersetzung :
