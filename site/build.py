@@ -301,6 +301,10 @@ DIAGRAMM_SEITEN = [
     ("site/polizeikontrolle-diagramm.md", "diagramme/polizeikontrolle.html"),
     ("site/behoerde-diagramme.md", "diagramme/behoerde.html"),
     ("site/strafzettel-diagramm.md", "diagramme/strafzettel.html"),
+    ("site/kaufen-diagramme.md", "diagramme/kaufen.html"),
+    ("site/mangel-diagramm.md", "diagramme/mangel.html"),
+    ("site/ruecktritt-diagramm.md", "diagramme/ruecktritt.html"),
+    ("site/lieferung-diagramm.md", "diagramme/lieferung.html"),
     ("site/bescheid-diagramm.md", "diagramme/bescheid.html"),
     ("site/hinterlegung-diagramm.md", "diagramme/hinterlegung.html"),
     ("site/saeumnis-diagramm.md", "diagramme/saeumnis.html"),
@@ -1918,6 +1922,7 @@ def sortier_schluessel(titel: str) -> tuple:
 FRAGEN_ZU_DATEI = {"Wohnungseigentum": "Wohnungseigentum", "Mietrecht": "Miete"}
 FRAGEN_GRUPPE = {
     "PensionImHeimUndRegress": 2,  # AustrianLawLean/Fragen/PensionImHeimUndRegress.lean (ASVG §§ 105, 324, 332 bis 336)
+    "AusgleichszulageSelbstversicherung": 2,  # AustrianLawLean/Fragen/AusgleichszulageSelbstversicherung.lean (ASVG §§ 18b, 19a, 31c, 292, 293, 367)
     "Starkstromwege": 4,  # AustrianLawLean/Fragen/Starkstromwege.lean (Starkstromwegegesetze: Leitungsrechte, Enteignung, Fristen)
     "BerufsunfaehigkeitHinterbliebene": 2,  # AustrianLawLean/Fragen/BerufsunfaehigkeitHinterbliebene.lean (ASVG §§ 262, 264 bis 266, 269, 273)
     "InvaliditaetWitwenpension": 2,  # AustrianLawLean/Fragen/InvaliditaetWitwenpension.lean (ASVG §§ 253e, 254, 255, 258)

@@ -1,0 +1,2 @@
+## Pension und Pflege
+| Ausgleichszulage: Wohnen und volle Verpflegung umsonst (freie Station), angerechnet mit | 386,43 € je Monat | 399,57 € je Monat | [§ 292 ASVG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40270819/NOR40270819.html), [BGBl. II 386/2026](https://www.ris.bka.gv.at/Dokumente/BgblAuth/BGBLA_2026_II_386/BGBLA_2026_II_386.html) · [Modell](AustrianLawLean/ASVG/Nettoeinkommen292.lean) |

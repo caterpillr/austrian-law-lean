@@ -425,7 +425,9 @@ import AustrianLawLean.Alltagsfristen.ASVG12
 import AustrianLawLean.Alltagsfristen.ASVG13
 import AustrianLawLean.Alltagsfristen.AVG
 import AustrianLawLean.Alltagsfristen.BAO
+import AustrianLawLean.Alltagsfristen.FAGG
 import AustrianLawLean.Alltagsfristen.KKBBG
+import AustrianLawLean.Alltagsfristen.KSchG
 import AustrianLawLean.Alltagsfristen.KtnStrG
 import AustrianLawLean.Alltagsfristen.SchFG
 import AustrianLawLean.Alltagsfristen.StWG
@@ -655,6 +657,7 @@ import AustrianLawLean.ASVG.AusgleichszulageAnspruch
 import AustrianLawLean.ASVG.AusgleichszulageFeststellung
 import AustrianLawLean.ASVG.Auskunft42
 import AustrianLawLean.ASVG.Auszahlung104
+import AustrianLawLean.ASVG.Beitraege31c73
 import AustrianLawLean.ASVG.BeitraegeFreiwillig76
 import AustrianLawLean.ASVG.Beitragsgrundlage
 import AustrianLawLean.ASVG.BeitragsgrundlageAllaussagen
@@ -666,6 +669,7 @@ import AustrianLawLean.ASVG.BemessungKrankengeld
 import AustrianLawLean.ASVG.Bemessungsgrundlage242
 import AustrianLawLean.ASVG.BemessungUnfall
 import AustrianLawLean.ASVG.Berufsunfaehigkeit273
+import AustrianLawLean.ASVG.Bescheid367
 import AustrianLawLean.ASVG.Dienstgeber35
 import AustrianLawLean.ASVG.Dienstgeberhaftung
 import AustrianLawLean.ASVG.Dienstgebermeldung34
@@ -702,6 +706,7 @@ import AustrianLawLean.ASVG.Leistungszustaendigkeit126
 import AustrianLawLean.ASVG.Lohnabzug60
 import AustrianLawLean.ASVG.Meldungen
 import AustrianLawLean.ASVG.Mutterschaft157
+import AustrianLawLean.ASVG.Nettoeinkommen292
 import AustrianLawLean.ASVG.NeutraleZeiten234
 import AustrianLawLean.ASVG.PensionRehabilitation300
 import AustrianLawLean.ASVG.Pensionsanfall86
@@ -715,9 +720,11 @@ import AustrianLawLean.ASVG.Rentenaenderung183
 import AustrianLawLean.ASVG.Rentenanfall204
 import AustrianLawLean.ASVG.Rezeptgebuehr
 import AustrianLawLean.ASVG.RezeptgebuehrAufwertung
+import AustrianLawLean.ASVG.Richtsatz293
 import AustrianLawLean.ASVG.Rueckforderung69
 import AustrianLawLean.ASVG.Ruhen89
 import AustrianLawLean.ASVG.Schutzfrist122
+import AustrianLawLean.ASVG.Selbstversicherung77
 import AustrianLawLean.ASVG.Sozialhilfeersatz324
 import AustrianLawLean.ASVG.Teilversicherung7
 import AustrianLawLean.ASVG.Uebergangsrente211
@@ -1013,6 +1020,7 @@ import AustrianLawLean.Bestattung.Uebersicht
 import AustrianLawLean.Betraege.ASVG10
 import AustrianLawLean.Betraege.ASVG11
 import AustrianLawLean.Betraege.ASVG12
+import AustrianLawLean.Betraege.ASVGLuecken
 import AustrianLawLean.Betraege.Uebersicht
 import AustrianLawLean.BewHG.Anordnung
 import AustrianLawLean.BewHG.Bewaehrungshelfer
@@ -1951,7 +1959,9 @@ import AustrianLawLean.Faelle.Zivildienst
 import AustrianLawLean.Faelle.ZugangZumAmt
 import AustrianLawLean.Faelle.Zugbegleiterin
 import AustrianLawLean.Faelle.ZweiFuenfer
+import AustrianLawLean.FAGG.DiagrammRuecktritt
 import AustrianLawLean.FAGG.Formgebote
+import AustrianLawLean.FAGG.Geltungsbereich
 import AustrianLawLean.FAGG.OnlineRuecktritt
 import AustrianLawLean.FAGG.Ruecktrittsfrist
 import AustrianLawLean.FAGG.Verbraucherkauf
@@ -2164,6 +2174,7 @@ import AustrianLawLean.Fragen.AufzuegeKaernten
 import AustrianLawLean.Fragen.AufzuegeVerfahren
 import AustrianLawLean.Fragen.Aufzugsbetrieb
 import AustrianLawLean.Fragen.Ausgleichszulage
+import AustrianLawLean.Fragen.AusgleichszulageSelbstversicherung
 import AustrianLawLean.Fragen.AuslandBeglaubigung
 import AustrianLawLean.Fragen.AuslBGPunkte
 import AustrianLawLean.Fragen.Auslegung
@@ -4037,6 +4048,7 @@ import AustrianLawLean.KryptowaehrungsVO.Anschaffungskosten
 import AustrianLawLean.KSchG.Angeld
 import AustrianLawLean.KSchG.Anmerkungsartikel
 import AustrianLawLean.KSchG.Auslandsbezug
+import AustrianLawLean.KSchG.DiagrammLieferung
 import AustrianLawLean.KSchG.Geltungsbereich
 import AustrianLawLean.KSchG.GemischterZweck
 import AustrianLawLean.KSchG.Gerichtsstand
@@ -6708,6 +6720,7 @@ import AustrianLawLean.VfGG.WahlanfechtungVerfahrenVfGH
 import AustrianLawLean.VfGG.WahlanfechtungVfGH
 import AustrianLawLean.VfGG.Zusammensetzung
 import AustrianLawLean.VGG.Behelfe
+import AustrianLawLean.VGG.DiagrammMangel
 import AustrianLawLean.VGG.Digital
 import AustrianLawLean.VGG.Frist
 import AustrianLawLean.VGG.Garantie

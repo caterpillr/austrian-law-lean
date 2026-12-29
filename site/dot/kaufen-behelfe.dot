@@ -1,0 +1,23 @@
+digraph "Was darf ich verlangen? Zuerst Reparatur oder Austausch, dann Preis oder Geld zurück.\nKlagefrist: Gewährleistungsfrist plus 3 Monate. Schreiben allein wahrt sie nicht." {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Was darf ich verlangen? Zuerst Reparatur oder Austausch, dann Preis oder Geld zurück.\nKlagefrist: Gewährleistungsfrist plus 3 Monate. Schreiben allein wahrt sie nicht."; labelloc=t; fontname="Helvetica";
+  "grund" [label="Hat der Händler die Reparatur\nabgelehnt, zu spät oder ohne Erfolg\ngemacht, oder ist der Mangel sehr\nschwer (etwa gefährlich)?", URL="docs/AustrianLawLean/VGG/Behelfe.html#AustrianLawLean.VGG.Behelfe.behelfeW", tooltip="Hat der Händler die Reparatur abgelehnt, zu spät oder ohne Erfolg gemacht, oder ist der Mangel sehr schwer (etwa gefährlich)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40279640/NOR40279640.html", fillcolor="#dbe9f7"];
+  "gering" [label="Ist der Mangel nur eine Kleinigkeit?\n(Das muss der Händler beweisen.)", URL="docs/AustrianLawLean/VGG/Behelfe.html#AustrianLawLean.VGG.Behelfe.behelfeW", tooltip="Ist der Mangel nur eine Kleinigkeit? (Das muss der Händler beweisen.)", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40279640/NOR40279640.html", fillcolor="#f2f2f2"];
+  "geht" [label="Gehen Reparatur und Austausch,\noder ist etwas davon unmöglich\noder viel zu teuer?", URL="docs/AustrianLawLean/VGG/Behelfe.html#AustrianLawLean.VGG.Behelfe.behelfeW", tooltip="Gehen Reparatur und Austausch, oder ist etwas davon unmöglich oder viel zu teuer?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40279640/NOR40279640.html", fillcolor="#f2f2f2"];
+  "minderung" [label="Sie dürfen den Preis mindern. Zurück-\ngeben dürfen Sie nicht. Schreiben Sie\ndem Händler, welchen Betrag Sie\nzurückwollen.", URL="docs/AustrianLawLean/VGG/Behelfe.html#AustrianLawLean.VGG.Behelfe.behelfeW", tooltip="Sie dürfen den Preis mindern. Zurück- geben dürfen Sie nicht. Schreiben Sie dem Händler, welchen Betrag Sie zurückwollen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40279640/NOR40279640.html", fillcolor="#d0d0d0", peripheries=2];
+  "aufloesung" [label="Sie wählen: Preis mindern oder den\nKauf auflösen. Schreiben Sie dem\nHändler. Bei Auflösung geben Sie die\nSache zurück, er zahlt die Kosten.", URL="docs/AustrianLawLean/VGG/Behelfe.html#AustrianLawLean.VGG.Behelfe.behelfeW", tooltip="Sie wählen: Preis mindern oder den Kauf auflösen. Schreiben Sie dem Händler. Bei Auflösung geben Sie die Sache zurück, er zahlt die Kosten.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40279640/NOR40279640.html", fillcolor="#d0d0d0", peripheries=2];
+  "wahl" [label="Sie wählen: Reparatur oder Austausch,\nkostenlos und in angemessener Zeit.\nGeld zurück gibt es jetzt noch nicht.", URL="docs/AustrianLawLean/VGG/Behelfe.html#AustrianLawLean.VGG.Behelfe.behelfeW", tooltip="Sie wählen: Reparatur oder Austausch, kostenlos und in angemessener Zeit. Geld zurück gibt es jetzt noch nicht.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40279640/NOR40279640.html", fillcolor="#d0d0d0", peripheries=2];
+  "andere" [label="Verlangen Sie das, was geht\n(Reparatur oder Austausch). Die Kosten\nträgt der Händler. Geht beides nicht,\nfragen Sie nach Preis oder Geld zurück.", URL="docs/AustrianLawLean/VGG/Behelfe.html#AustrianLawLean.VGG.Behelfe.behelfeW", tooltip="Verlangen Sie das, was geht (Reparatur oder Austausch). Die Kosten trägt der Händler. Geht beides nicht, fragen Sie nach Preis oder Geld zurück.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40279640/NOR40279640.html", fillcolor="#d0d0d0", peripheries=2];
+  "offen-grund" [label="Offen: Setzen Sie eine klare Frist\nfür Reparatur oder Austausch, am\nbesten schriftlich. Läuft sie ab,\nfragen Sie eine Beratung.", URL="docs/AustrianLawLean/VGG/Behelfe.html#AustrianLawLean.VGG.Behelfe.behelfeW", tooltip="Offen: Setzen Sie eine klare Frist für Reparatur oder Austausch, am besten schriftlich. Läuft sie ab, fragen Sie eine Beratung.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40279640/NOR40279640.html", fillcolor="#d0d0d0", peripheries=2];
+  "grund" -> "gering" [label="ja"];
+  "gering" -> "minderung" [label="ja, bewiesen"];
+  "gering" -> "aufloesung" [label="nein oder\nunklar"];
+  "grund" -> "geht" [label="nein"];
+  "geht" -> "wahl" [label="beides\ngeht"];
+  "geht" -> "andere" [label="nur eines\ngeht"];
+  "geht" -> "gering" [label="keines\ngeht"];
+  "geht" -> "offen-grund" [label="weiß nicht"];
+  "grund" -> "offen-grund" [label="unklar"];
+}

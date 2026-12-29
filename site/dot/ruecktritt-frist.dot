@@ -1,0 +1,23 @@
+digraph "Bis wann muss ich zurücktreten?\nUnsicher bei einer Frage? Sofort erklären." {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Bis wann muss ich zurücktreten?\nUnsicher bei einer Frage? Sofort erklären."; labelloc=t; fontname="Helvetica";
+  "belehrt" [label="Wurden Sie über das Rücktrittsrecht\nbelehrt?", URL="docs/AustrianLawLean/FAGG/Ruecktrittsfrist.html#AustrianLawLean.FAGG.Ruecktrittsfrist.rechtzeitig", tooltip="Wurden Sie über das Rücktrittsrecht belehrt?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40162338/NOR40162338.html", fillcolor="#dbe9f7"];
+  "v1" [label="Sind mehr als 14 Tage vergangen?\nWare: seit Erhalt (mehrere Pakete: dem\nletzten; Liefer-Abo: dem ersten). Sonst:\nseit Vertrag. (Letzter Tag frei: bis zum\nnächsten Werktag.)", URL="docs/AustrianLawLean/FAGG/Ruecktrittsfrist.html#AustrianLawLean.FAGG.Ruecktrittsfrist.rechtzeitig", tooltip="Sind mehr als 14 Tage vergangen? Ware: seit Erhalt (mehrere Pakete: dem letzten; Liefer-Abo: dem ersten). Sonst: seit Vertrag. (Letzter Tag frei: bis zum nächsten Werktag.)", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40162337/NOR40162337.html", fillcolor="#f2f2f2"];
+  "v2" [label="Sind seit der Belehrung UND seit\nErhalt (sonst: Vertrag) jeweils mehr\nals 14 Tage vergangen? (Belehrung\nerst nach mehr als einem Jahr:\nwählen Sie „nie“.)", URL="docs/AustrianLawLean/FAGG/Ruecktrittsfrist.html#AustrianLawLean.FAGG.Ruecktrittsfrist.rechtzeitig", tooltip="Sind seit der Belehrung UND seit Erhalt (sonst: Vertrag) jeweils mehr als 14 Tage vergangen? (Belehrung erst nach mehr als einem Jahr: wählen Sie „nie“.)", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40162338/NOR40162338.html", fillcolor="#f2f2f2"];
+  "v3" [label="Sind mehr als ein Jahr und 14 Tage\nvergangen, ab Erhalt (Ware) oder\nVertrag (sonst)?", URL="docs/AustrianLawLean/FAGG/Ruecktrittsfrist.html#AustrianLawLean.FAGG.Ruecktrittsfrist.rechtzeitig", tooltip="Sind mehr als ein Jahr und 14 Tage vergangen, ab Erhalt (Ware) oder Vertrag (sonst)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40162338/NOR40162338.html", fillcolor="#f2f2f2"];
+  "vorbei" [label="Der Rücktritt ist zu spät. Manche\nHändler erlauben länger (AGB lesen).\nPrüfen Sie auch Mangel (Gewähr-\nleistung) oder Kündigung.", URL="docs/AustrianLawLean/FAGG/Ruecktrittsfrist.html#AustrianLawLean.FAGG.Ruecktrittsfrist.rechtzeitig", tooltip="Der Rücktritt ist zu spät. Manche Händler erlauben länger (AGB lesen). Prüfen Sie auch Mangel (Gewähr- leistung) oder Kündigung.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40162337/NOR40162337.html", fillcolor="#d0d0d0", peripheries=2];
+  "jetzt" [label="Treten Sie jetzt zurück: formlos,\nam besten schriftlich. Es reicht,\ndass Sie die Erklärung rechtzeitig\nabschicken. Nachweis aufheben.", URL="docs/AustrianLawLean/FAGG/Ruecktrittsfrist.html#AustrianLawLean.FAGG.Ruecktrittsfrist.rechtzeitig", tooltip="Treten Sie jetzt zurück: formlos, am besten schriftlich. Es reicht, dass Sie die Erklärung rechtzeitig abschicken. Nachweis aufheben.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40162339/NOR40162339.html", fillcolor="#d0d0d0", peripheries=2];
+  "nachfragen" [label="Offen: Rechnen Sie mit dem früheren\nTag und erklären Sie den Rücktritt\nsofort.", URL="docs/AustrianLawLean/FAGG/Ruecktrittsfrist.html#AustrianLawLean.FAGG.Ruecktrittsfrist.rechtzeitig", tooltip="Offen: Rechnen Sie mit dem früheren Tag und erklären Sie den Rücktritt sofort.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40162337/NOR40162337.html", fillcolor="#d0d0d0", peripheries=2];
+  "belehrt" -> "v1" [label="ja,\nbeim Kauf"];
+  "v1" -> "vorbei" [label="ja"];
+  "v1" -> "jetzt" [label="nein"];
+  "belehrt" -> "v2" [label="erst\nspäter"];
+  "v2" -> "vorbei" [label="ja"];
+  "v2" -> "jetzt" [label="nein"];
+  "belehrt" -> "v3" [label="nie"];
+  "v3" -> "vorbei" [label="ja"];
+  "v3" -> "jetzt" [label="nein"];
+  "belehrt" -> "nachfragen" [label="weiß\nnicht"];
+}
