@@ -16,6 +16,9 @@ import AustrianLawLean.ASVG.DiagrammHinterbliebene
 import AustrianLawLean.ASVG.DiagrammAnmeldung
 import AustrianLawLean.ASVG.DiagrammInvaliditaet
 import AustrianLawLean.ASVG.DiagrammWitwenpension
+import AustrianLawLean.ASVG.DiagrammBescheidSv
+import AustrianLawLean.ASVG.DiagrammMitversicherung
+import AustrianLawLean.ASVG.DiagrammJobEnde
 import AustrianLawLean.FAGG.DiagrammRuecktritt
 import AustrianLawLean.KSchG.DiagrammLieferung
 import AustrianLawLean.ABGB.DiagrammErbfolge
@@ -199,6 +202,15 @@ def beispiele : List (String × Diagramm) :=
     ("angehoerige-karenz", AustrianLawLean.AVRAG.DiagrammAngehoerigePflege.karenzDiagramm),
     ("angehoerige-betrieb", AustrianLawLean.AVRAG.DiagrammAngehoerigePflege.betriebDiagramm),
     ("angehoerige-geld", AustrianLawLean.AVRAG.DiagrammAngehoerigePflege.geldDiagramm),
+    ("sv-bescheid-art", ASVG.DiagrammBescheidSv.artDiagramm),
+    ("sv-bescheid-verwaltung", ASVG.DiagrammBescheidSv.verwaltungDiagramm),
+    ("sv-bescheid-versaeumt", ASVG.DiagrammBescheidSv.versaeumtDiagramm),
+    ("sv-mitvers-kind", ASVG.DiagrammMitversicherung.kindDiagramm),
+    ("sv-mitvers-partner", ASVG.DiagrammMitversicherung.partnerDiagramm),
+    ("sv-mitvers-beitrag", ASVG.DiagrammMitversicherung.beitragDiagramm),
+    ("sv-job-weiter", ASVG.DiagrammJobEnde.weiterDiagramm),
+    ("sv-job-schutz", ASVG.DiagrammJobEnde.schutzDiagramm),
+    ("sv-job-danach", ASVG.DiagrammJobEnde.danachDiagramm),
     ("sv-unfall-art", ASVG.DiagrammArbeitsunfall.artDiagramm),
     ("sv-unfall-unterwegs", ASVG.DiagrammArbeitsunfall.unterwegsDiagramm),
     ("sv-unfall-rente", ASVG.DiagrammArbeitsunfall.renteDiagramm),

@@ -119,6 +119,7 @@
       "hash_stand": "2026-12-26",
       "dateien": [
         "AustrianLawLean/ASGG/Sozialklage67.lean",
+        "AustrianLawLean/ASVG/DiagrammBescheidSv.lean",
         "site/gerichte.md"
       ]
     },
