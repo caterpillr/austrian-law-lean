@@ -1,6 +1,9 @@
 {
   "land": "Vorarlberg",
   "gesetzesnummer": "20000393",
+  "indizes": [
+    "50 Gesundheitswesen"
+  ],
   "normen": [
     {
       "kurz": "Vlbg PKSG",

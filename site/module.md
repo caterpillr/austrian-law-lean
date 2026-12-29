@@ -3228,6 +3228,7 @@
 | [`KrntTBWG/Bewilligung.lean`](AustrianLawLean/KrntTBWG/Bewilligung.lean) | §§ 1, 3, 5 K-TBWG | `lesart_bank_grenze` |
 | [`KrntTBWG/Strafen.lean`](AustrianLawLean/KrntTBWG/Strafen.lean) | §§ 12, 12e K-TBWG | `lesarten_schwer_verschieden` |
 | [`KrntTBWG/Wettschutz.lean`](AustrianLawLean/KrntTBWG/Wettschutz.lean) | §§ 9a, 9b, 9c, 10, 10a K-TBWG | `ohne_verlangen_keine_aufhebung` |
+| [`KrntWegfreiheitG/Wegfreiheit.lean`](AustrianLawLean/KrntWegfreiheitG/Wegfreiheit.lean) | § 2 Gesetz über die Wegfreiheit im Berglande (Kärnten) | `zu_lange_treibjagd_nein`, `sommer_zweite_sperre_nein`, `sperre_nach_der_jagd_nein` |
 | [`KryptowaehrungsVO/Anschaffungskosten.lean`](AustrianLawLean/KryptowaehrungsVO/Anschaffungskosten.lean) | §§ 1 bis 7 KryptowährungsVO, § 27a Abs 4 Z 3a EStG | `verkauf_erhaelt_kosten`, `verkauf_alles_verbraucht_alles`, `beispiel_durchschnitt` |
 | [`KSchG/Angeld.lean`](AustrianLawLean/KSchG/Angeld.lean) | § 7 KSchG, §§ 908, 909, 1336 ABGB, OGH RS0118732, RS0120185, RS0125848, RS0127531 | `erwiesen_nie_ueber_vereinbart`, `ganz_erlassen_moeglich`, `massstab_reugeld_werkvertrag`, `reurecht_unternehmer_keine_analogie` |
 | [`KSchG/Anmerkungsartikel.lean`](AustrianLawLean/KSchG/Anmerkungsartikel.lean) | Anmerkungsartikel des KSchG (Umsetzungshinweise, Art. 5 § 2 Widerspruchsregel, Art. 10 § 2, Anlage 1) | `ausschluss_braucht_erfassung`, `ausschluss_braucht_widerspruch`, `ausschluss_beispiele` |
@@ -6173,6 +6174,7 @@
 | [`WrAufzG/Pruefung.lean`](AustrianLawLean/WrAufzG/Pruefung.lean) | § 11 Abs 2 Wiener Aufzugsgesetz 2006 (Intervalle, Toleranz, Stichtag) | `rechtzeitig`, `nie_nein_in_der_toleranz`, `ausser_betrieb_nie_nein` |
 | [`WrAufzG/Sicherheitspruefung.lean`](AustrianLawLean/WrAufzG/Sicherheitspruefung.lean) | § 22 Wiener Aufzugsgesetz 2006 (Sicherheitsprüfung, Maßnahmenfristen, Verständigung) | `fristAbs4_monoton`, `massnahmenFrist_nie_spaeter`, `verstaendigung_nur_mit_mangel` |
 | [`WrAufzG/Verfahren.lean`](AustrianLawLean/WrAufzG/Verfahren.lean) | §§ 3, 5 bis 8, 21, 26 Wiener Aufzugsgesetz 2006 (wesentliche Änderung, Vorprüfung, Abnahme, Anzeige, Übergang) | `wesentlich`, `foerderhoehe_senken_nicht_wesentlich`, `auflageEntfaellt` |
+| [`WrBaulaermG/Baulaerm.lean`](AustrianLawLean/WrBaulaermG/Baulaerm.lean) | §§ 2 bis 4 und § 6 Wiener Baulärmgesetz 1973 | `nacht_ohne_bewilligung_und_gefahr_verboten`, `fuenf_prozent_genau_offen`, `grenzwert_entgegen_nein` |
 | [`WrBaumSchG/Abgabe.lean`](AustrianLawLean/WrBaumSchG/Abgabe.lean) | § 9 Wiener Baumschutzgesetz | `satz_wechsel`, `baum_festsetzung_faelle`, `baum_kundmachung_grenze` |
 | [`WrBaumSchG/Bewilligung.lean`](AustrianLawLean/WrBaumSchG/Bewilligung.lean) | §§ 4 bis 7, 9, 11a Wiener Baumschutzgesetz | `ersatz_angefangene_15`, `ersatz_z4_wie_gemeindeabg`, `einheitssatz_wechsel`, `anspruch_monoton` |
 | [`WrBaumSchG/Draussen.lean`](AustrianLawLean/WrBaumSchG/Draussen.lean) | Wiener Ersatzbäume (§ 7 Abs 2) und Schutzschwelle für die Übersicht | `ersatzbaum_unter_40` |

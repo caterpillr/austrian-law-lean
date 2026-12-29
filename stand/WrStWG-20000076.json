@@ -1,6 +1,9 @@
 {
   "land": "Wien",
   "gesetzesnummer": "20000076",
+  "indizes": [
+    "10 Bau- und Bodenrecht sowie Recht der Technik (B)"
+  ],
   "normen": [
     {
       "kurz": "WrStWG",
