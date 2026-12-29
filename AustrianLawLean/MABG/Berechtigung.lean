@@ -71,6 +71,7 @@ Lesart, dass „jedenfalls“ andere Gründe zulässt; ein Höchstgericht ist da
 * @nicht-modelliert 20007997/p25/abs1: welche Dienstgeber und ob sie alle Kenntnisse vermitteln: Eingabe `dienstverhaeltnis`.
 * @nicht-modelliert 20007997/p25/abs2: Ort der theoretischen Ausbildung und Bewilligung.
 * @nicht-modelliert 20007997/p25/abs3: Theorie-Praxis-Transfer (keine Rechtsfolge für die Berechtigung).
+* @nicht-modelliert 20007997/p37/abs2: Berufsbezeichnung (kein Zugang zum Beruf).
 * @nicht-modelliert 20007997/p18: Berufsausübung, Anordnungen des Arztes und der Berufspflichten (Pflichten nach der Berechtigung).
 * @nicht-modelliert 20007997/p19: Entziehung der Berufsberechtigung (Verfahren, Behörde).
 * @nicht-modelliert 20007997/p41: Verwaltungsübertretungen (Geldstrafen bis 5 000 Euro). Die Verjährung nach dem VStG ist
@@ -136,7 +137,10 @@ inductive Weg where
 /-- Inkrafttreten der gelesenen Fassung des § 14 (`NOR40204903`). -/
 def fassungAb : Datum := ⟨2018, 7, 1⟩
 
-/-- Berechtigung zu einem Stichtag: vor dem 1. 7. 2018 `offen`; Übergangsweg `offen`. -/
+/-- @key 20007997/p37/abs1
+@key 20007997/p37/abs3
+
+Berechtigung zu einem Stichtag: vor dem 1. 7. 2018 `offen`; Übergangsweg `offen`. -/
 def berechtigtW (stichtag : Datum) (w : Weg) (p : Person) : Wertung :=
   if Datum.le fassungAb stichtag then
     match w with

@@ -53,6 +53,10 @@ Abgefragt am 29. Dezember 2026: `ris.py judikatur "MABG §20"` bei Vwgh, je als 
 
 ## Nicht modelliert
 
+* @nicht-modelliert 20007997/p35a/abs1: Berechtigung zur Ordinationsassistenz aus früheren Seminaren (Antrag).
+* @nicht-modelliert 20007997/p35a/abs2: Antragsfrist bis 30. 6. 2015 (abgelaufen).
+* @nicht-modelliert 20007997/p35b/abs1: Berechtigung aus der Sanitätsausbildung im Bundesheer (Antrag).
+* @nicht-modelliert 20007997/p35b/abs2: Antragsfrist bis 30. 6. 2015 (abgelaufen).
 * @nicht-modelliert 20007997/p20/abs8: Anordnung und Anleitung in der praktischen Ausbildung (kein Rechenwert).
 * Inhalt der Fachbereichsarbeit und Prüfungen.
 * Schulen (§ 22), Lehrgänge, Bewilligung durch den Landeshauptmann, berufliche Erstausbildung,
@@ -157,6 +161,8 @@ def ausbildungenNach21 (f : Fachassistenz) : Bool :=
   decide (3 ≤ f.assistenzAusbildungen) || (f.pflegeOderMasseur && decide (1 ≤ f.assistenzAusbildungen))
 
 /-- @key 20007997/p21
+@key 20007997/p35a/abs3
+@key 20007997/p35b/abs3
 
 § 21 Abs 1 und 2, für Personen nach §§ 35 bis 35b mit § 35 Abs 6 (mindestens zwei weitere Ausbildungen). -/
 def fachassistenzW (f : Fachassistenz) : Wertung :=
