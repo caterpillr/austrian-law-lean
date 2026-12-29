@@ -83,13 +83,23 @@ def stelle(basis: str, eigen: str, fremd: str, summen: list[str]) -> str | None:
     return "".join(aus + b[pos:])
 
 
+def zeigen_roh(*a: str) -> str:
+    return subprocess.run(["git", *a], cwd=ROOT, check=True, capture_output=True, text=True).stdout
+
+
 def datei(pfad: str, summen: list[str]) -> int:
     """Führt eine Datei im Konflikt zusammen; Rückgabe: Zahl der offenen Stellen."""
     with tempfile.TemporaryDirectory() as t:
         namen = []
         for stufe in (2, 1, 3):
             p = pathlib.Path(t) / str(stufe)
-            p.write_bytes(subprocess.run(["git", "show", f":{stufe}:{pfad}"], cwd=ROOT, check=True, capture_output=True).stdout)
+            inhalt = subprocess.run(["git", "show", f":{stufe}:{pfad}"], cwd=ROOT, check=True, capture_output=True).stdout
+            if stufe == 1 and b"\n<<<<<<<<< " in inhalt:
+                # mehrere gemeinsame Vorfahren (Branches, die einander gemergt haben): git legt eine Basis mit
+                # Konfliktmarken an; stattdessen einen der Vorfahren nehmen
+                mb = zeigen_roh("merge-base", "HEAD", "MERGE_HEAD").split()[0]
+                inhalt = zeigen_roh("show", f"{mb}:{pfad}").encode()
+            p.write_bytes(inhalt)
             namen.append(str(p))
         text = subprocess.run(["git", "merge-file", "-p", "--diff3", "-L", "eigen", "-L", "basis", "-L", "fremd", *namen],
                               capture_output=True, text=True).stdout
