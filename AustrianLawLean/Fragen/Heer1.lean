@@ -30,7 +30,7 @@ theorem frage_ausgang_fuenfzehn :
   decide
 
 /-- **Frage:** In Österreich wird im Oktober 2024 gegen einen Soldaten im Grundwehrdienst außerhalb eines Einsatzes eine Geldbuße von 150 Euro verhängt, seine Bemessungsgrundlage
-    beträgt 1.000 Euro. Ist das zulässig?
+    beträgt 1.000 Euro. Ist diese Höhe zulässig?
     **Antwort:** Ja. Nach § 47 Abs 1 HDG 2014 darf die Geldbuße höchstens 15 vH der Bemessungsgrundlage betragen. Bei 150,01 Euro wäre es nein. -/
 theorem frage_geldbusse_oktober_2024 :
     geldbusseZulaessig .grundwehr ⟨2024, 10, 15⟩ 100000 15000 = Grundlagen.Wertung.Wertung.ja ∧
@@ -45,8 +45,8 @@ theorem frage_beihilfe_2000 :
   decide
 
 /-- **Frage:** Ich habe in Österreich am 1. März 2016 einen Anspruch nach dem Militärberufsförderungsgesetz erworben und mache ihn am
-    1. März 2019 geltend. Ist er verjährt?
-    **Antwort:** Das ist nicht der Fall: Die Dreijahresfrist des § 13a Abs 1 MBFG 2004 ist eingehalten. Wird der Anspruch später geltend
+    1. März 2019 geltend. Ist das rechtzeitig?
+    **Antwort:** Ja. Die Dreijahresfrist des § 13a Abs 1 MBFG 2004 ist eingehalten. Wird der Anspruch später geltend
     gemacht, ist das offen, weil Hemmung und Unterbrechung nicht gerechnet sind. -/
 theorem frage_verjaehrung_2019 :
     anspruchGeltendGemacht ⟨2016, 3, 1⟩ ⟨2019, 3, 1⟩ = Grundlagen.Wertung.Wertung.ja := by

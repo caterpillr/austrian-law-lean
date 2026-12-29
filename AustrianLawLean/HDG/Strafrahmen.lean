@@ -21,6 +21,8 @@ Fassung des § 47 (`NOR40235230`) seit 1. August 2021 (neu gefasst wurde damals 
 Für § 47 Abs 1 gilt die modellierte Fassung für Entscheidungen ab dem 1. August 2021 (`geltungsbeginn`); eine frühere
 Entscheidung antwortet `offen`. Lesart: maßgeblich ist die Fassung am Tag der Entscheidung (§ 47 Abs 3 nennt den Zeitpunkt der
 Verkündung oder Unterfertigung als Bezugspunkt; die Übergangsregel § 89 Abs 6 nennt nur das Inkrafttreten).
+Die Funktionen zu § 48 (`ausgangsverbotTage`, `teilweiserEntzug`) nehmen keinen Tag: Sie gelten für die Fassung seit dem
+22. Jänner 2014; die Rechtslage davor (HDG 2002) ist nicht gelesen.
 
 ## Zitate
 

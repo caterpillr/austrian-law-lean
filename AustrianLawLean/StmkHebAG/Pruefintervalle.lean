@@ -27,8 +27,9 @@ Zitate:
 ## Geltungsbeginn
 
 Das Gesetz gilt seit dem 1. Mai 2016 (§ 26 Abs 1). Vor diesem Tag ist jedes Ergebnis `offen`. Ob es schon vor seiner Kundmachung
-gilt, ist nicht geprüft (das Kundmachungsdatum wurde nicht gelesen). Übergangsbestimmungen: § 25 betrifft nur die Aufzugsprüfer
-und berührt die Fristen in §§ 8 und 9 nicht.
+gilt, ist nicht geprüft (das Kundmachungsdatum wurde nicht gelesen). Übergangsbestimmungen: § 25 Abs 1 lässt am 1. Mai 2016
+anhängige Verfahren nach dem alten Recht zu Ende führen (nicht modelliert), Abs 2 und 3 betreffen die Aufzugsprüfer; die Fristen in
+§§ 8 und 9 nennt § 25 nicht.
 Frühjahr 2020: Die Überprüfungsfristen sind Pflichten des Betreibers, keine Verfahrens- oder Gerichtsfristen. Ob die COVID-19-Hemmungen
 auf Stichtage im März und April 2020 wirken, ist nicht geprüft; das Modell rechnet ohne Hemmung, und das ist eine Lesart, die im
 Paket offen benannt ist.
