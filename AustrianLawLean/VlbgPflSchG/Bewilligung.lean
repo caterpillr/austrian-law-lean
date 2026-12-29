@@ -53,6 +53,8 @@ Abgefragt am 29. 12. 2026 im RIS (Norm ‚Pflanzenschutzgesetz Vlbg‘ beim Lvwg
   beruflich Verwendenden. Abs 1 gilt zusätzlich.
 * **Ausweis mit Ausnahmen (`Berufsverwender.abs1`):** Ohne Ausweis ist die berufliche Verwendung nur in den zwei Fällen des
   Abs 1 lit a und b erlaubt, jeweils unter Anleitung. Ob diese Fälle vorliegen, ist Eingabe.
+* **Ein Ergebnis bei drei oder mehr Bestrafungen:** das Modell kennt nur die älteste und die jüngste Bestrafung. Liegt die mittlere
+  innerhalb der Frist, die älteste und die jüngste nicht, ändert das nichts; das ist eine offene Stelle des Textes, keine Entscheidung.
 * **Verlässlichkeit (`Strafregister.unzuverlaessig`):** Zwei Gründe, jeder kann allein genügen. Lit a verlangt eine gerichtliche
   Verurteilung wegen PSM-Delikten, die nicht getilgt ist. Lit b verlangt mindestens zwei einschlägige Bestrafungen und die
   Frist-Lesart; wo die Lesarten auseinandergehen, ist das Ergebnis `offen`.
@@ -126,6 +128,8 @@ example : Mittel.abs1 ⟨false, false, true⟩ = .stehtNichtEntgegen := rfl
 structure Privat where
   /-- Beruflich verwendende Person (§ 2 Abs 2 lit b); dann gilt § 15 Abs 4 nicht. -/
   beruflich : Bool
+  /-- Ein nur für die berufliche Verwendung zugelassenes Mittel: nach § 2 Abs 2 lit b gilt die Person dann als beruflich verwendend. -/
+  beruflichZugelassen : Bool
   /-- Mittel für den Haus- und Kleingartenbereich zugelassen. -/
   zugelassenHausKleingarten : Bool
   /-- Geringes Risiko nach Art 47 der Verordnung (EG) 1107/2009 (lit a). -/
@@ -136,25 +140,26 @@ structure Privat where
 
 /-- § 15 Abs 4: Haus- und Kleingartenzulassung und (lit a oder lit b). Die Bedingungen sind notwendig. -/
 def Privat.abs4 (p : Privat) : Ergebnis :=
-  if p.beruflich then .nichtErfasst
+  if p.beruflich || p.beruflichZugelassen then .nichtErfasst
   else if p.zugelassenHausKleingarten && (p.geringesRisiko || p.nurBiosubstanzen) then .stehtNichtEntgegen
   else .verboten
 
 /-- Ein Ergebnis „steht nicht entgegen“ setzt die Zulassung für den Haus- und Kleingartenbereich voraus, und die Person
     darf nicht beruflich spritzen. -/
 theorem privat_zulassung_notwendig (p : Privat) :
-    p.abs4 = .stehtNichtEntgegen → p.zugelassenHausKleingarten = true ∧ p.beruflich = false := by
+    p.abs4 = .stehtNichtEntgegen →
+      p.zugelassenHausKleingarten = true ∧ p.beruflich = false ∧ p.beruflichZugelassen = false := by
   cases p with
-  | mk b z g n => cases b <;> cases z <;> cases g <;> cases n <;> decide
+  | mk b bz z g n => cases b <;> cases bz <;> cases z <;> cases g <;> cases n <;> decide
 
 /-- Beispiel: Gartenmittel mit Zulassung und geringem Risiko steht nicht entgegen. -/
-example : Privat.abs4 ⟨false, true, true, false⟩ = .stehtNichtEntgegen := rfl
+example : Privat.abs4 ⟨false, false, true, true, false⟩ = .stehtNichtEntgegen := rfl
 
 /-- Beispiel: ein nur landwirtschaftlich zugelassenes Mittel ist für Private verboten. -/
-example : Privat.abs4 ⟨false, false, true, true⟩ = .verboten := rfl
+example : Privat.abs4 ⟨false, false, false, true, true⟩ = .verboten := rfl
 
 /-- Beispiel: beruflich Verwendende fallen nicht unter § 15 Abs 4. -/
-example : Privat.abs4 ⟨true, false, false, false⟩ = .nichtErfasst := rfl
+example : Privat.abs4 ⟨true, false, false, false, false⟩ = .nichtErfasst := rfl
 
 /-- Tatsachen zur beruflichen Verwendung (§ 16 Abs 1). -/
 structure Berufsverwender where
@@ -260,7 +265,11 @@ example : unzuverlaessigAm ⟨2021, 3, 31⟩ ⟨false, 2, ⟨2020, 1, 1⟩, ⟨2
   decide
 
 /-- Die Fortbildung ist aktuell, wenn der Antrag nicht nach dem Tag der Teilnahme plus zwei Jahre liegt (§ 16 Abs 8). -/
-def fortbildungAktuell (teilnahme antrag : Datum) : Bool := Datum.le antrag (teilnahme.plusJahre 2)
+def fortbildungAktuell (teilnahme antrag : Datum) : Bool :=
+  Datum.le teilnahme antrag && Datum.le antrag (teilnahme.plusJahre 2)
+
+/-- Ein Kurs nach dem Antrag ist unmöglich und zählt nicht als aktuell. -/
+example : fortbildungAktuell ⟨2026, 3, 1⟩ ⟨2026, 2, 28⟩ = false := by decide
 
 /-- Beispiel: Schaltjahr. Teilnahme am 29. 2. 2024, Antrag am 28. 2. 2026 (Klemmregel): noch aktuell; am 1. 3. 2026 nicht mehr. -/
 example : fortbildungAktuell ⟨2024, 2, 29⟩ ⟨2026, 2, 28⟩ = true ∧

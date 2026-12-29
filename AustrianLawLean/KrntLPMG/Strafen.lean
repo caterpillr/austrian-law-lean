@@ -21,7 +21,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Geltungsbeginn
 
 Die Fassung seit 18. Oktober 2019 (`LKT40013314`) enthält die Beträge. Für Taten vor diesem Tag gilt eine frühere Fassung
-(nicht modelliert); `hoechstbetrag1Am` gibt dafür `none` aus.
+(nicht modelliert); `hoechstbetrag1Am` gibt dafür `none` aus. Lit e des Abs 1 gilt nach Anlage 1 erst seit 14. Dezember 2019.
 
 ## Rechtsprechung
 
@@ -29,9 +29,10 @@ Abgefragt am 29. 12. 2026 im RIS (Norm ‚Kärntner Landes-Pflanzenschutzmittelg
 
 ## Befunde
 
-* **Schlussteil für alle Punkte (`Tat1`):** Der Satz am Ende des Abs 1 nennt die Zuständigkeitsgrenze der Landesgesetzgebung
-  („soweit … in den Angelegenheiten der Gesetzgebung des Landes“). Er gilt für alle Punkte a bis e, nicht nur für lit e. Das Modell
-  führt die Grenze als Wertung `landesgesetzgebung` für jede Tat und gibt sie unverändert weiter.
+* **Schlussteil nur bei lit e (`Tat1.ausgang`), Lesart:** Der Satz am Ende des Abs 1 („soweit … in den Angelegenheiten der Gesetzgebung
+  des Landes“) hängt grammatisch an lit e: „diese“ sind dort die unmittelbar anwendbaren Bestimmungen, „verstößt“ ist das Prädikat.
+  Die Gliederungsmarke des Textes nennt alle Punkte davor. Das Modell folgt dem Satzbau. Die andere Lesart würde auch für lit a bis d
+  die Zuständigkeit verlangen; dann wäre das Ergebnis für diese Punkte `offen`, wo die Zuständigkeit offen ist.
 * **Der Wiederholungsfall nur bei lit b (`strafe_wiederholung_nur_b`):** Abs 2 nennt ihn nur für den Fall der lit b; die Beträge der
   übrigen Punkte bleiben gleich.
 * **Was ein Wiederholungsfall ist, sagt das Gesetz nicht.** Die Tatsache ist Eingabe des Aufrufers.
@@ -83,9 +84,15 @@ def hoechstbetragUmwelt : Umwelt → Nat
 /-- Geltungsbeginn der Fassung von § 13 (RIS `LKT40013314`, seit 18. 10. 2019). -/
 def geltungsbeginn : Datum := ⟨2019, 10, 18⟩
 
-/-- Höchstbetrag am Tag `stichtag`: vor dem Geltungsbeginn nichts (`none`). -/
+/-- Lit e des Abs 1 (Verstöße gegen unmittelbar anwendbare EU-Bestimmungen) tritt nach Anlage 1 erst am 14. 12. 2019 in Kraft. -/
+def geltungsbeginnE : Datum := ⟨2019, 12, 14⟩
+
+/-- Höchstbetrag am Tag `stichtag`: vor dem Geltungsbeginn des Punktes nichts (`none`). -/
 def hoechstbetrag1Am (stichtag : Datum) (p : Punkt) (wiederholt : Bool) : Option Nat :=
-  if Datum.le geltungsbeginn stichtag then some (hoechstbetrag1 p wiederholt) else none
+  let ab := match p with
+    | .e => geltungsbeginnE
+    | _ => geltungsbeginn
+  if Datum.le ab stichtag then some (hoechstbetrag1 p wiederholt) else none
 
 /-- Ausgang einer Tat nach § 13 Abs 1: keine Landesstrafe, offen, oder ein Höchstbetrag in Cent. -/
 inductive Ausgang where
@@ -103,12 +110,15 @@ structure Tat1 where
   /-- Wiederholungsfall (Tatsache, Eingabe; das Gesetz definiert ihn nicht). -/
   wiederholt : Bool
 
-/-- Der Ausgang: `ja` gibt den Höchstbetrag des Punktes, `nein` heißt: dieses Gesetz strafft die Tat nicht, `offen` bleibt offen. -/
+/-- Der Ausgang. Lit a bis d haben eigene Verben und sind nicht an die Landeszuständigkeit gebunden. Nur lit e trägt
+    den Satz „soweit … Gesetzgebung des Landes beziehen“: `ja` gibt den Höchstbetrag, `nein` heißt: dieses Gesetz strafft
+    die Tat nicht, `offen` bleibt offen. -/
 def Tat1.ausgang (t : Tat1) : Ausgang :=
-  match t.landesgesetzgebung with
-  | .nein => .keinLandesrecht
-  | .offen => .offen
-  | .ja => .hoechstens (hoechstbetrag1 t.punkt t.wiederholt)
+  if t.punkt ≠ .e then .hoechstens (hoechstbetrag1 t.punkt t.wiederholt)
+  else match t.landesgesetzgebung with
+    | .nein => .keinLandesrecht
+    | .offen => .offen
+    | .ja => .hoechstens (hoechstbetrag1 t.punkt t.wiederholt)
 
 /-- Die Wiederholung erhöht nur den Betrag des lit b. -/
 theorem strafe_wiederholung_nur_b (p : Punkt) (h : p ≠ .b) :
@@ -128,8 +138,11 @@ theorem umwelt_a_niedrigster (u : Umwelt) :
 /-- Vor dem Geltungsbeginn gibt das Modell keinen Betrag aus. -/
 theorem strafe_vor_geltungsbeginn (p : Punkt) (w : Bool) :
     hoechstbetrag1Am ⟨2019, 10, 17⟩ p w = none := by
-  unfold hoechstbetrag1Am geltungsbeginn
-  rfl
+  cases p <;> unfold hoechstbetrag1Am geltungsbeginn geltungsbeginnE <;> rfl
+
+/-- Lit e gilt erst ab 14. 12. 2019: am 13. 12. 2019 nichts, lit a schon. -/
+example : hoechstbetrag1Am ⟨2019, 12, 13⟩ .e false = none ∧ hoechstbetrag1Am ⟨2019, 12, 13⟩ .a false = some 250000 := by
+  decide
 
 /-- Beispiel: lit b ohne Wiederholung 3.500 Euro. -/
 example : hoechstbetrag1 .b false = 350000 := rfl
@@ -147,10 +160,13 @@ example : hoechstbetragUmwelt .a = 1500000 ∧ hoechstbetragUmwelt .e = 3500000 
 /-- Beispiel: die Landeszuständigkeit ist gegeben: lit b, höchstens 3.500 Euro. -/
 example : Tat1.ausgang ⟨.b, .ja, false⟩ = .hoechstens 350000 := rfl
 
-/-- Beispiel: die Tat betrifft keine Landesgesetzgebung: keine Landesstrafe. -/
-example : Tat1.ausgang ⟨.c, .nein, false⟩ = .keinLandesrecht := rfl
+/-- Beispiel: lit e, keine Landesgesetzgebung: keine Landesstrafe. -/
+example : Tat1.ausgang ⟨.e, .nein, false⟩ = .keinLandesrecht := rfl
 
-/-- Beispiel: die Zuständigkeit ist offen: kein Betrag wird genannt. -/
-example : Tat1.ausgang ⟨.d, .offen, true⟩ = .offen := rfl
+/-- Beispiel: lit e, Zuständigkeit offen: kein Betrag wird genannt. -/
+example : Tat1.ausgang ⟨.e, .offen, true⟩ = .offen := rfl
+
+/-- Beispiel: lit c hängt nach dem Satzbau nicht an der Landeszuständigkeit. -/
+example : Tat1.ausgang ⟨.c, .nein, false⟩ = .hoechstens 250000 := rfl
 
 end AustrianLawLean.KrntLPMG.Strafen

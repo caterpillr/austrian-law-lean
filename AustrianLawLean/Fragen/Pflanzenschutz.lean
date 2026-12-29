@@ -18,11 +18,11 @@ open AustrianLawLean.VlbgPflSchG.Bewilligung AustrianLawLean.VlbgPflSchG.Strafen
 open AustrianLawLean.KrntLPMG.Ausbildung AustrianLawLean.KrntLPMG.Strafen
 open AustrianLawLean.Grundlagen AustrianLawLean.Grundlagen.Wertung
 
-/-- **Frage:** Darf ich in Vorarlberg im Garten ein Pflanzenschutzmittel verwenden, das nur für die Landwirtschaft zugelassen ist?
-    **Antwort:** Nein. Nach § 15 Abs 4 dürfen Privatpersonen nur Mittel verwenden, die für den Haus- und Kleingartenbereich
-    zugelassen sind. Das Verbot gilt auch dann, wenn das Mittel als Mittel mit geringem Risiko eingestuft wäre. -/
+/-- **Frage:** Darf ich in Vorarlberg im Garten ein Pflanzenschutzmittel verwenden, das nur für die berufliche Verwendung zugelassen ist?
+    **Antwort:** Nein, nicht ohne Ausweis. Wer es verwendet, gilt als beruflich Verwendender (§ 2 Abs 2 lit b). Dann braucht er einen
+    Pflanzenschutzmittelausweis (§ 16 Abs 1); § 15 Abs 4 greift für ihn nicht. -/
 theorem frage_garten_nur_landwirtschaft :
-    Privat.abs4 ⟨false, false, true, true⟩ = .verboten := rfl
+    Berufsverwender.abs1 ⟨true, false, false, false, false, false, false⟩ = .verboten := rfl
 
 /-- **Frage:** Darf ein Lehrling in Vorarlberg ohne eigenen Pflanzenschutzmittelausweis beruflich spritzen, wenn ein ausgewiesener
     Ausbildner ihn anleitet und dabei beaufsichtigt?
@@ -53,7 +53,7 @@ theorem frage_zwei_bestrafungen :
     **Antwort:** Ja. Nach § 6 Abs 9 verlängert sie sich um sechs Jahre, wenn der Kurs mindestens fünf Stunden dauert und nicht mehr als
     vier Jahre vor dem Ablauf absolviert wurde. Ein Kurs nach dem Ablauf würde den Weg nicht öffnen. -/
 theorem frage_kaernten_verlaengerung :
-    verlaengerungAbs9 ⟨2030, 6, 1⟩ ⟨2027, 6, 1⟩ 6 = .ja ∧ verlaengerungAbs9 ⟨2030, 6, 1⟩ ⟨2030, 7, 1⟩ 6 = .offen := by
+    verlaengerungAbs9 ⟨2030, 6, 1⟩ ⟨2027, 6, 1⟩ 6 .ja = .ja ∧ verlaengerungAbs9 ⟨2030, 6, 1⟩ ⟨2030, 7, 1⟩ 6 .ja = .offen := by
   decide
 
 /-- **Frage:** Wie hoch kann die Strafe in Kärnten sein, wenn ich Pflanzenschutzmittel verwende und dabei eine Maßnahme nach § 12a nicht
