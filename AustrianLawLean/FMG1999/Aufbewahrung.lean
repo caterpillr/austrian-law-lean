@@ -26,7 +26,7 @@ Die Dauer ist in allen gelesenen Fassungen gleich.
 ## Was modelliert ist
 
 * Die Dauer von drei Jahren (`dauerJahre`) ab dem Tag, an dem die Unterlage entstand (`pflichtAm`).
-* Das Ergebnis `besteht` (bis zum Tag vor dem Jahrestag), `erloschen` (ab dem Jahrestag) oder `vorEntstehung` (der Stichtag liegt vor dem
+* Das Ergebnis `besteht` (bis einschließlich Jahrestag), `erloschen` (ab dem Tag danach) oder `vorEntstehung` (der Stichtag liegt vor dem
   Entstehungstag).
 
 ## Lesarten und Annahmen
@@ -103,7 +103,7 @@ theorem fmg_aufbewahrung_vor_1999 :
 theorem beginn_lesart : pflichtAm ⟨2024, 12, 1⟩ ⟨2027, 12, 15⟩ ≠ pflichtAm ⟨2024, 12, 31⟩ ⟨2027, 12, 15⟩ := by
   decide
 
-/-- Nicht-Trivial: Eine Unterlage vor ihrer Entstehung hat keine Pflicht, die schon läuft. -/
+/-- Beispiel: Am Tag vor der Entstehung der Unterlage läuft noch keine Pflicht. -/
 theorem fmg_vor_entstehung_keine_frist : pflichtAm ⟨2024, 5, 1⟩ ⟨2024, 4, 30⟩ = .vorEntstehung := by
   decide
 

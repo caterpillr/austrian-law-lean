@@ -41,8 +41,8 @@ theorem frage_bahn_akten_todesopfer :
 /-- **Frage:** Droht Ihnen in Österreich eine Geldstrafe bis 20 000 Euro, wenn Sie im Dezember 2026 geschützte Informationen über einen Vorfall weitergeben
 und dabei keine gerichtlich strafbare Handlung begehen?
 **Antwort:** Ja, wenn die Information nach dem Gesetz geschützt ist. Das ist dann eine Verwaltungsübertretung, die die
-Bezirksverwaltungsbehörde mit bis zu 20 000 Euro ahndet (§ 27 Abs 1 Unfalluntersuchungsgesetz). Ob die Information geschützt ist, prüft
-das Modell nicht; es nimmt es als Eingabe. -/
+Bezirksverwaltungsbehörde mit bis zu 20 000 Euro ahndet (§ 27 Abs 1 Unfalluntersuchungsgesetz). Ob die Information geschützt ist, ist hier
+nicht geprüft. -/
 theorem frage_bahn_weitergabe_strafe :
     verwaltungsuebertretung .ja .nein ⟨2026, 12, 1⟩ = some .ja ∧ geldstrafeHoechstEuro = 20000 := by
   decide +kernel

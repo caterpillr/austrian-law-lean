@@ -19,7 +19,7 @@ open AustrianLawLean.KtnWBHG.Beihilfe AustrianLawLean.OoeWBVO.Beihilfe AustrianL
 /-- **Frage:** Ich wohne allein in Kärnten in einer Mietwohnung mit 45 m², zahle 400 Euro Miete und 100 Euro Betriebskosten und habe
 1.000 Euro im Monat. Bekomme ich Wohnbeihilfe?
 **Antwort:** Ja, 325 Euro im Monat, wenn Sie die übrigen Voraussetzungen erfüllen (K-WBHG § 6). Ihr Einkommen ist so niedrig, dass
-nichts davon zumutbar ist; gerechnet wird mit 50 m², weil die Wohnung unter 50 m² zählt. Der Mietzins liegt unter 11,66 Euro je m². -/
+nichts davon zumutbar ist; gerechnet wird mit 50 m², weil kleinere Wohnungen wie eine mit 50 m² zählen. Der Mietzins liegt unter 11,66 Euro je m². -/
 theorem frage_ktn_allein_1000 :
     wohnbeihilfe ⟨2026, 1, 1⟩
       { personen := 1, kinderUndBehinderte := 0, flaeche := 45, wohnkosten := 400, betriebskosten := 100, zuschuesse := 0,
@@ -48,11 +48,18 @@ theorem frage_ooe_allein_24000 :
 
 /-- **Frage:** Ich wohne allein in Oberösterreich und verdiene 12.000 Euro im Jahr. Bekomme ich Wohnbeihilfe?
 **Antwort:** Das ist offen. Die Rechnung (45 m², 600 Euro, keine Eigenpension, keine Neuvermietung) hängt davon ab. Der Verordnungstext sagt nicht, ob der zumutbare Wohnungsaufwand bei so niedrigem Einkommen null ist
-oder nicht berechnet werden kann (Oö. Wohnbeihilfen-Verordnung § 4 Abs 1). Wäre er null, bekämen Sie bis zu 166,50 Euro im Monat (45 m² mal 3,70 Euro). -/
+oder unter null sinkt (Oö. Wohnbeihilfen-Verordnung § 4 Abs 1). Bei null bekämen Sie 166,50 Euro im Monat (45 m² mal 3,70 Euro), sonst
+den Höchstbetrag von 300 Euro. -/
 theorem frage_ooe_allein_12000_offen :
     hoehe ⟨2026, 1, 1⟩ .offen
       { personen := 1, erheblichBehinderteKinder := 0, erwerbsgemindert := 0, jahreseinkommen := 12000, eigenpension := false, mindesteinkommen := true }
-      { flaeche := 45, aufwand := 600, neuvermietung := false, gemeinnuetzig := false, neuvermietungAb2023 := false } = .nichtGeregelt := by
+      { flaeche := 45, aufwand := 600, neuvermietung := false, gemeinnuetzig := false, neuvermietungAb2023 := false } = .nichtGeregelt ∧
+    hoehe ⟨2026, 1, 1⟩ .ja
+      { personen := 1, erheblichBehinderteKinder := 0, erwerbsgemindert := 0, jahreseinkommen := 12000, eigenpension := false, mindesteinkommen := true }
+      { flaeche := 45, aufwand := 600, neuvermietung := false, gemeinnuetzig := false, neuvermietungAb2023 := false } = .leistung (16650 / 100) ∧
+    hoehe ⟨2026, 1, 1⟩ .nein
+      { personen := 1, erheblichBehinderteKinder := 0, erwerbsgemindert := 0, jahreseinkommen := 12000, eigenpension := false, mindesteinkommen := true }
+      { flaeche := 45, aufwand := 600, neuvermietung := false, gemeinnuetzig := false, neuvermietungAb2023 := false } = .leistung 300 := by
   decide +kernel
 
 /-- **Frage:** Ich wohne mit meinem Partner und einem Kind in Oberösterreich, 80 m², zahle 1.000 Euro Miete und wir haben

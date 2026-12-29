@@ -84,7 +84,7 @@ theorem strafe_grenze_2004 :
     strafeAm ⟨2004, 1, 1⟩ .nein .nein = .verwaltungsuebertretung 1500000 := by
   decide
 
-/-- Nicht-Trivial: Die gerichtlich strafbare Handlung schließt § 14 aus, für jede Wertung der anderen Vorrangregel. -/
+/-- Die gerichtlich strafbare Handlung schließt § 14 aus, für jede Wertung der anderen Vorrangregel. -/
 theorem tmatg_gerichtlich_nicht_vu (d : Datum) (h : d.lt fassungBeginn = false) (s : Wertung.Wertung) :
     strafeAm d .ja s = .vorrangig := by
   cases s <;> simp [strafeAm, h, AustrianLawLean.Grundlagen.Wertung.Wertung.oder]

@@ -27,10 +27,9 @@ theorem frage_tir_alter_fach :
 theorem frage_tir_heimhelfer_fortbildung :
     TirSBBG.fortbildungStunden .heimhelfer = 16 := by decide
 
-/-- **Frage:** Ihr Strafregisterauszug wurde am 30. November 2026 ausgestellt. Bis wann dürfen Sie ihn in Tirol noch vorlegen?
-    **Antwort:** Offen für den 1. März 2027. Bis zum 28. Februar 2027 ist der Nachweis nicht älter als drei Monate (§ 13 Abs 3
-    Tiroler SBBG). Ob der 1. März 2027 noch dazugehört, lässt der Text offen, weil der Februar keinen 30. Tag hat und der 28. Februar 2027 ein Sonntag ist; das Modell nennt ihn
-    deshalb `offen`. -/
+/-- **Frage:** Ihr Strafregisterauszug wurde am 30. November 2026 ausgestellt. Können Sie ihn in Tirol am 1. März 2027 noch vorlegen?
+    **Antwort:** Das ist offen. Bis zum 28. Februar 2027 ist er sicher nicht älter als drei Monate. Ob der 1. März noch dazugehört, sagt
+    das Gesetz nicht: Der Februar hat keinen 30. Tag, und der 28. Februar 2027 ist ein Sonntag (§ 13 Abs 3 Tiroler SBBG). -/
 theorem frage_tir_strafregister_frist :
     TirSBBG.nachweisFrist ⟨2026, 11, 30⟩ ⟨2027, 3, 1⟩ = .offen := by decide
 

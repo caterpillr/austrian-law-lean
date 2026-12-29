@@ -103,9 +103,9 @@ beide sind hier nicht modelliert; auch ein Antragsrecht Beteiligter nach § 17 b
 * § 8 (Geheimhaltung, Fassung seit 1. September 2025): ob eine Information nach diesem Gesetz geschützt ist, geht als Tatsache in die Tat
   ein (§ 27 Abs 1), das Modell prüft es nicht.
 * § 27 Abs 2 (Verteilung der Strafgelder) und die Schuld- und Strafbemessung nach dem VStG (nicht modelliert).
+* § 15 Abs 4 Z 4 verweist auf „§ 9 Abs. 5“; das Strafverfahren steht seit 2020 in Abs 6 (mutmaßlicher Redaktionsfehler, nicht entschieden).
 
 Keine Rechtsauskunft. Siehe README.
-* § 15 Abs 4 Z 4 verweist auf „§ 9 Abs. 5“; das Strafverfahren steht seit 2020 in Abs 6 (mutmaßlicher Redaktionsfehler, nicht entschieden).
 
 -/
 -- Modultabelle: §§ 5, 9, 15, 17, 18, 19, 27 Unfalluntersuchungsgesetz im Bereich Schiene (schwerer Unfall, Untersuchungspflicht, Fristen, Strafe) | `zug_toetung_genuegt`, `sonstiger_ohne_auswirkung_nicht_schwer`, `uug_gerichtlich_keine_verwaltungsstrafe`
