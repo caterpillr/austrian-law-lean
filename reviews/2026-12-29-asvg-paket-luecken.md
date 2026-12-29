@@ -111,3 +111,7 @@ bzw. keine Alltagsbeträge. Kein Gate, kein Vollbau.
 
 **Offen:** § 136 Abs 1 und 2 (Begriff der Heilmittel, Abrechnung mit Apotheken) nicht modelliert. §§ 179, 181 und 333 sind in
 `BemessungUnfall` und `Dienstgeberhaftung` modelliert, aber ohne Schlüssel.
+
+## Gate
+
+Volles Gate am 29. Dezember 2026 auf `c5dee1e46`: alle Spalten 0, auch die Negativkontrollen (gelaufen und grün).
