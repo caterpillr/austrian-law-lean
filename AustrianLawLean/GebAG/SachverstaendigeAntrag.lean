@@ -41,7 +41,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Geltungsbeginn
 
 Gelesen: §§ 69 und 69a, Art XIV BGBl. I Nr. 30/2009, Art 17 § 19 BGBl. I Nr. 111/2007, Art 16 Abs 7 BGBl. I Nr. 52/2009. § 38 Abs 1 (14 Tage) ab
-dem 1. 1. 2008, vier Wochen für Tätigkeiten ab dem 1. 7. 2022; § 39 Abs 1a für Anträge ab dem 1. 4. 2009; §§ 40 und 52 (300 Euro) ab dem 1. 9. 2013,
+dem 1. 1. 2008, vier Wochen für Tätigkeiten ab dem 1. 7. 2022 (ab dann auch die kaufmännische Rundung nach § 39 Abs 2, davor seit 2011 Abrunden); § 39 Abs 1a für Anträge ab dem 1. 4. 2009; §§ 40 und 52 (300 Euro) ab dem 1. 9. 2013,
 § 40 (200 Euro) ab dem 1. 4. 2009; § 41 für Entscheidungen ab dem 1. 7. 2009; davor `none`.
 
 ## Rechtsprechung
@@ -70,6 +70,7 @@ ersten zehn gelesen).
 
 * **Die Antragsfrist ist seit dem 1. Juli 2022 doppelt so lang (`frist_verdoppelt`):** Vier Wochen statt 14 Tage, maßgeblich ist der Tag, an dem die
   Tätigkeit vorgenommen wurde.
+* **Die Rundung hat sich gedreht (`gebuehrenRundung`):** Bis 30. Juni 2022 wurde auf volle Euro abgerundet, seither wird kaufmännisch gerundet.
 * **Der Revisor braucht zwei Schwellen (`revisor_beide_schwellen`):** Zustellung an ihn bei verzeichneten Beträgen über 300 Euro, sein
   Rechtsmittel nur, wenn er die Aberkennung von mehr als 50 Euro beantragt.
 
@@ -138,8 +139,21 @@ example : aeusserungsfristAusreichend (tagNr 2026 1 1) 6 = some .nein ∧ aeusse
     aeusserungsfristAusreichend (tagNr 2026 1 1) 13 = some .offen ∧ aeusserungsfristAusreichend (tagNr 2026 1 1) 14 = some .ja ∧
     aeusserungsfristAusreichend (tagNr 2009 3 31) 14 = none := by decide
 
+/-- § 39 Abs 2 in der Fassung mit Abrundung: Gebührenansprüche nach dem 31. 12. 2010 (Art 39 BGBl. I Nr. 111/2010). -/
+def inkraftAbrunden : Tag := tagNr 2011 1 1
+
 /-- **§ 39 Abs 2:** kaufmännisch auf volle Euro (halbe nach oben), angewandt auf einen Gebührenbetrag in Cent. -/
 def aufEuro (cent : Nat) : Nat := (cent + 50) / 100 * 100
+
+/-- **§ 39 Abs 2 je nach Tag der Tätigkeit:** ab dem 1. 7. 2022 kaufmännisch auf volle Euro (§ 69a Abs 4), ab dem 1. 1. 2011 auf volle Euro
+    abgerundet (`NOR40124522`); davor `none` (nicht modelliert: die Fassung ab April 2009 rundete auf volle 10 Cent auf). -/
+def gebuehrenRundung (taetigkeit : Tag) (cent : Nat) : Option Nat :=
+  if taetigkeit < inkraftAbrunden then none
+  else if taetigkeit < inkraftVierWochen then some (cent / 100 * 100)
+  else some (aufEuro cent)
+
+example : gebuehrenRundung (tagNr 2022 6 30) 1099 = some 1000 ∧ gebuehrenRundung (tagNr 2022 7 1) 1099 = some 1100 ∧
+    gebuehrenRundung (tagNr 2011 1 1) 1050 = some 1000 ∧ gebuehrenRundung (tagNr 2010 12 31) 1050 = none := by decide
 
 /-- Der gerundete Betrag weicht höchstens 50 Cent ab und ist ganzzahlig in Euro. -/
 theorem aufEuro_grenzen (c : Nat) : aufEuro c % 100 = 0 ∧ aufEuro c ≤ c + 50 ∧ c < aufEuro c + 50 := by
