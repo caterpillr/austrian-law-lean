@@ -58,7 +58,7 @@ Masseur‘ in den Entscheidungstexten bei Vwgh (3 Treffer) und Lvwg (1 Treffer):
 * **Verurteilung allein schließt nicht aus (`verurteilung_allein_genuegt_nicht`):** Ohne Befürchtung einer Wiederholung und ohne
   andere Gründe macht eine nicht getilgte Verurteilung nach § 8 Abs 5 nicht vertrauensunwürdig.
 * **Befürchtung ohne Verurteilung zählt hier nicht (`befuerchtung_ohne_verurteilung_unerheblich`).**
-* **Ein fehlendes Merkmal entscheidet allein (`fehlend_schlaegt_offen`).**
+* **Ein fehlendes Tatsachenmerkmal (Handlungsfähigkeit, Eignung, Sprache, Nachweis) entscheidet allein (`fehlend_schlaegt_offen`).**
 
 ## Nicht modelliert
 
@@ -187,13 +187,15 @@ theorem befuerchtung_ohne_verurteilung_unerheblich (p : Person) (h : p.verurteil
 example : vertrauenswuerdigW { musterErfuellt with wiederholungBefuerchtet := ja } = ja :=
   befuerchtung_ohne_verurteilung_unerheblich _ rfl
 
-/-- Fehlen die Sprachkenntnisse, ist das Ergebnis „nein“, auch bei offenen Wertungen. -/
-theorem fehlend_schlaegt_offen (p : Person) (h : p.sprachkenntnisse = false) : voraussetzungenW p = nein := by
+/-- Fehlt eines der vier Tatsachenmerkmale, ist das Ergebnis „nein“, auch bei offenen Wertungen. -/
+theorem fehlend_schlaegt_offen (p : Person) (h : p.handlungsfaehig = false ∨ p.gesundheitlichGeeignet = false ∨
+    p.sprachkenntnisse = false ∨ p.qualifikationsnachweis = false) : voraussetzungenW p = nein := by
   cases hf : p.handlungsfaehig <;> cases hg : p.gesundheitlichGeeignet <;>
-    cases hq : p.qualifikationsnachweis <;> cases hv : vertrauenswuerdigW p <;>
-    simp [voraussetzungenW, und, ofBool, h, hf, hg, hq, hv]
+    cases hs : p.sprachkenntnisse <;> cases hq : p.qualifikationsnachweis <;>
+    cases hv : vertrauenswuerdigW p <;>
+    simp [voraussetzungenW, und, ofBool, hf, hg, hs, hq, hv] <;> simp [hf, hg, hs, hq] at h
 
 example : voraussetzungenW { musterVerurteiltMitGefahr with sprachkenntnisse := false, wiederholungBefuerchtet := offen } = nein :=
-  fehlend_schlaegt_offen _ rfl
+  fehlend_schlaegt_offen _ (Or.inr (Or.inr (Or.inl rfl)))
 
 end AustrianLawLean.MMHmG.Berechtigung

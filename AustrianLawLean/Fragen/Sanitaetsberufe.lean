@@ -31,7 +31,8 @@ genügt der folgende Montag?
     **Antwort:** Offen. Bis zum 12. ist die Frist gewahrt, ab dem 15. nicht mehr; ob sie sich vom Samstag auf den Montag
     verschiebt, sagt § 17 Abs 3 MMHmG nicht. -/
 theorem frage_masseur_dreijahre :
-    abschlussRechtzeitigW ⟨2027, 1, 12⟩ ⟨2030, 1, 14⟩ = offen := by decide
+    abschlussRechtzeitigW ⟨2027, 1, 12⟩ ⟨2030, 1, 12⟩ = ja ∧ abschlussRechtzeitigW ⟨2027, 1, 12⟩ ⟨2030, 1, 14⟩ = offen ∧
+      abschlussRechtzeitigW ⟨2027, 1, 12⟩ ⟨2030, 1, 15⟩ = nein := by decide
 
 open AustrianLawLean.MMHmG.Berechtigung in
 /-- **Frage:** Ist man als medizinischer Masseur schon wegen einer nicht getilgten Freiheitsstrafe für eine Vorsatztat nicht

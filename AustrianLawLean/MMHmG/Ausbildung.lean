@@ -93,11 +93,20 @@ def stundenPraxis : Nat := 875
 § 17 Abs 1: die beiden Teile ergeben 1 690 Stunden (ausgewiesen: rechnet nur die Zahlen des Gesetzes zusammen). -/
 theorem stunden_summe : stundenTheorie + stundenPraxis = 1690 := by decide
 
+/-- Inkrafttreten des § 17 (`NOR40037427`). -/
+def ausbildungAb : Datum := ⟨2003, 4, 1⟩
+
 /-- @key 20002351/p17/abs3
 
-§ 17 Abs 3: Abschluss „längstens innerhalb von drei Jahren“; bei einem freien Tag als Ende bis zum nächsten Werktag `offen`. -/
+§ 17 Abs 3: Abschluss „längstens innerhalb von drei Jahren“; bei einem freien Tag als Ende bis zum nächsten Werktag `offen`. Bei Beginn vor dem
+1. 4. 2003 und bei Abschluss vor Beginn ebenfalls `offen`. -/
 def abschlussRechtzeitigW (beginn abschluss : Datum) : Wertung :=
-  rechtzeitigMitOderOhneVerschiebung (beginn.plusJahre 3) abschluss
+  if Datum.le ausbildungAb beginn ∧ Datum.le beginn abschluss then
+    rechtzeitigMitOderOhneVerschiebung (beginn.plusJahre 3) abschluss
+  else offen
+
+example : abschlussRechtzeitigW ⟨2003, 3, 31⟩ ⟨2004, 1, 1⟩ = offen ∧
+    abschlussRechtzeitigW ⟨2027, 1, 12⟩ ⟨2026, 1, 1⟩ = offen := by decide
 
 /-- Werktag als Ende: 10. 1. 2030 ja, 11. 1. 2030 nein. -/
 example : abschlussRechtzeitigW ⟨2027, 1, 10⟩ ⟨2030, 1, 10⟩ = ja ∧
@@ -180,11 +189,12 @@ def verkuerztStundenAb : Datum := ⟨2015, 3, 1⟩
 
 /-- @key 20002351/p26/abs1
 
-§ 26 Abs 1: Zulassung zur verkürzten Ausbildung am `stichtag`; vor dem 1. 9. 2015 `offen`. `massage` ist Z 1 (Berechtigung zum
-Massagegewerbe oder Befähigungsprüfung nach dem 1. 10. 1986). -/
-def verkuerztZulassungW (stichtag : Datum) (massage gesundheitlichGeeignet : Bool) (vertrauenswuerdig : Wertung) : Wertung :=
+§ 26 Abs 1: Zulassung zur verkürzten Ausbildung am `stichtag`; vor dem 1. 9. 2015 `offen`. Z 1 hat zwei Wege: die Berechtigung
+zum Massagegewerbe nach § 94 Z 48 GewO 1994, ausgenommen ganzheitlich in sich geschlossene Systeme (`gewerbe`), oder die nach
+dem 1. 10. 1986 erfolgreich abgeschlossene Befähigungsprüfung (`pruefung`). -/
+def verkuerztZulassungW (stichtag : Datum) (gewerbe pruefung gesundheitlichGeeignet : Bool) (vertrauenswuerdig : Wertung) : Wertung :=
   if Datum.le verkuerztAb stichtag then
-    und (ofBool massage) (und (ofBool gesundheitlichGeeignet) vertrauenswuerdig)
+    und (ofBool (gewerbe || pruefung)) (und (ofBool gesundheitlichGeeignet) vertrauenswuerdig)
   else offen
 
 /-- @key 20002351/p26/abs2
@@ -195,8 +205,10 @@ def verkuerztStunden (beginn : Datum) : Option Nat :=
   if Datum.le verkuerztStundenAb beginn then some 580 else none
 
 example : verkuerztStunden ⟨2015, 2, 28⟩ = none ∧ verkuerztStunden ⟨2015, 3, 1⟩ = some 580 := by decide
-example : verkuerztZulassungW ⟨2015, 8, 31⟩ true true ja = offen ∧ verkuerztZulassungW ⟨2015, 9, 1⟩ true true ja = ja ∧
-    verkuerztZulassungW ⟨2026, 12, 29⟩ false true ja = nein ∧ verkuerztZulassungW ⟨2026, 12, 29⟩ true false ja = nein ∧
-    verkuerztZulassungW ⟨2026, 12, 29⟩ true true offen = offen := by decide
+example : verkuerztZulassungW ⟨2015, 8, 31⟩ true false true ja = offen ∧
+    verkuerztZulassungW ⟨2015, 9, 1⟩ true false true ja = ja ∧ verkuerztZulassungW ⟨2026, 12, 29⟩ false true true ja = ja ∧
+    verkuerztZulassungW ⟨2026, 12, 29⟩ false false true ja = nein ∧
+    verkuerztZulassungW ⟨2026, 12, 29⟩ true true false ja = nein ∧
+    verkuerztZulassungW ⟨2026, 12, 29⟩ true true true offen = offen := by decide
 
 end AustrianLawLean.MMHmG.Ausbildung

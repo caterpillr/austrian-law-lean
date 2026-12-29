@@ -6,7 +6,7 @@ import AustrianLawLean.Grundlagen.Datum
 
 Fassung: RIS, geltende Fassung am 29. Dezember 2026. Musiktherapiegesetz (MusThG), Gesetzesnummer `20005868`.
 Dokumentnummer von § 12: `NOR40261843` (in Kraft seit 1. 1. 2025); § 15 `NOR40261848`, § 16a `NOR40261859` (in Kraft seit 1. 1.
-2025), § 36 `NOR40261855`.
+2025), § 36 `NOR40261855`; § 15a `NOR40261857`.
 
 Zitate (am 29. Dezember 2026 gegen den RIS-Text gelesen):
 * **§ 12 Abs 1:** „Zur eigenverantwortlichen Berufsausübung der Musiktherapie bedarf es des Nachweises der Erfüllung der
@@ -27,7 +27,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0. Keine
 
 § 12 gilt in der Fassung seit 1. 1. 2025 (`NOR40261843`). Die Fassung 2018 bis 2024 (`NOR40205095`, am 2024-06-01 gelesen) nennt
 dieselben vier allgemeinen Voraussetzungen und dieselben besonderen; nur die Gliederung und der Wortlaut der gesundheitlichen
-Eignung weichen ab („die zur Erfüllung der Berufspflichten erforderliche gesundheitliche Eignung“). `ausuebungW`
+Eignung und der Vertrauenswürdigkeit weichen ab („die zur Erfüllung der Berufspflichten erforderliche gesundheitliche Eignung“). `ausuebungW`
 gibt für einen Stichtag vor dem 1. 7. 2018 `offen` zurück, weil die Fassung vor 2018 nicht gelesen ist. Die nach § 36 (Antrag bis zwei Jahre nach dem
 Inkrafttreten am 1. 7. 2009) Eingetragenen sind weiter berechtigt (§ 36 Abs 3); für sie ersetzt die Eingabe `eingetragenNach36`
 die besondere Voraussetzung.
@@ -47,12 +47,16 @@ Abgefragt am 29. Dezember 2026: `ris.py judikatur "MusThG §12"` bei Vwgh, je al
   ihnen nur die Sprachkenntnisse, die § 36 Abs 1 nicht verlangt, gibt es `offen`.
 * **Ruhen (§ 16a):** Solange die Berechtigung ruht, darf nicht ausgeübt werden. § 16a gilt seit 1. 1. 2025; für frühere
   Stichtage gibt das Modell beim Ruhen `offen`.
-* **Dienstleistungsverkehr (§ 15):** Vorübergehend ohne Eintragung; die Bedingungen des § 15 sind nicht modelliert (`offen`).
+* **Vorübergehend ohne Eintragung (§§ 15, 15a):** Dienstleister nach § 15 und Lehrpersonen nach § 15a Abs 1 (Lehre, Forschung,
+  Fortbildung im Rahmen anerkannter Ausbildungseinrichtungen) brauchen keine Eintragung; ihre Bedingungen sind nicht modelliert
+  (Eingabe `voruebergehend`, Ergebnis `offen`).
+* **Fortbildung nach § 36 Abs 5:** Wer nach § 36 Abs 1 Z 7 eingetragen ist und die besondere Fortbildung ungerechtfertigt
+  nicht erfüllt, verliert eine Voraussetzung (Eingabe `fortbildungVersaeumt`, nur mit `eingetragenNach36` wirksam).
 
 ## Befunde
 
 * **Ohne Eintragung kein „ja“ (`fehlend_schlaegt_offen_mt`).**
-* **Ruhen schlägt alles (`ruhen_schliesst_aus`).**
+* **Ruhen schlägt ab 1. 1. 2025 alles (`ruhen_schliesst_aus`).**
 
 ## Nicht modelliert
 
@@ -68,6 +72,9 @@ Abgefragt am 29. Dezember 2026: `ris.py judikatur "MusThG §12"` bei Vwgh, je al
 * @nicht-modelliert 20005868/p16a/abs3: Wiederausübung nach Rücknahme oder Ablauf des Verzichts: ebenfalls in der Eingabe `ruht`.
 * @nicht-modelliert 20005868/p36: Voraussetzungen der damaligen Eintragung (nur ihr Ergebnis als Eingabe).
 * @nicht-modelliert 20005868/p15: Bedingungen des freien Dienstleistungsverkehrs.
+* @nicht-modelliert 20005868/p15a/abs1: Voraussetzungen der Lehrtätigkeit (Sitz im Ausland, anerkannte Ausbildungseinrichtung):
+  nur über die Eingabe `voruebergehend` (`offen`).
+* @nicht-modelliert 20005868/p15a/abs2: Meldepflicht der Ausbildungseinrichtung eine Woche vor Aufnahme der Tätigkeit.
 * @nicht-modelliert 20005868/p17: Entziehung der Berufsberechtigung (Verfahren).
 
 Keine Rechtsauskunft. Siehe README.
@@ -97,6 +104,8 @@ structure Person where
   eingetragenNach36 : Bool
   /-- § 12 Abs 1: Eintragung in die Musiktherapeutenliste. -/
   eingetragen : Bool
+  /-- § 36 Abs 5: besondere Fortbildung ungerechtfertigt nicht erfüllt (nur nach § 36 Abs 1 Z 7 Eingetragene). -/
+  fortbildungVersaeumt : Bool
 
 /-- § 12 Abs 3, für nach § 36 Eingetragene ersetzt. -/
 def besondere (p : Person) : Bool := p.ausbildungAbgeschlossen || p.gleichgehalten || (p.eingetragenNach36 && p.eingetragen)
@@ -113,7 +122,7 @@ def voraussetzungenW (p : Person) : Wertung :=
     (und (ofBool p.gesundheitlichGeeignet)
       (und (spracheW p)
         (und p.vertrauenswuerdig
-          (ofBool (besondere p && p.eingetragen)))))
+          (ofBool (besondere p && p.eingetragen && !(p.eingetragenNach36 && p.fortbildungVersaeumt))))))
 
 /-- Inkrafttreten der gelesenen Vorfassung des § 12 (`NOR40205095`, 1. 7. 2018; die heutige seit 1. 1. 2025). -/
 def fassungAb : Datum := ⟨2018, 7, 1⟩
@@ -123,16 +132,17 @@ def ruhenAb : Datum := ⟨2025, 1, 1⟩
 
 /-- @key 20005868/p16a/abs1
 
-Darf am `stichtag` eigenverantwortlich ausgeübt werden, soweit §§ 12, 15 und 16a es betreffen. -/
-def ausuebungW (stichtag : Datum) (ruht dienstleister : Bool) (p : Person) : Wertung :=
+Darf am `stichtag` eigenverantwortlich ausgeübt werden, soweit §§ 12, 15, 15a und 16a es betreffen. -/
+def ausuebungW (stichtag : Datum) (ruht voruebergehend : Bool) (p : Person) : Wertung :=
   if Datum.le fassungAb stichtag then
-    if ruht then (if Datum.le ruhenAb stichtag then nein else offen) else if dienstleister then offen else voraussetzungenW p
+    if ruht then (if Datum.le ruhenAb stichtag then nein else offen) else if voruebergehend then offen else voraussetzungenW p
   else offen
 
 /-- Muster: alles erfüllt, Ausbildung abgeschlossen, eingetragen. -/
 def musterErfuellt : Person :=
   { handlungsfaehig := true, gesundheitlichGeeignet := true, sprachkenntnisse := true, vertrauenswuerdig := ja,
-    ausbildungAbgeschlossen := true, gleichgehalten := false, eingetragenNach36 := false, eingetragen := true }
+    ausbildungAbgeschlossen := true, gleichgehalten := false, eingetragenNach36 := false, eingetragen := true,
+    fortbildungVersaeumt := false }
 
 example : voraussetzungenW musterErfuellt = ja := by decide
 example : voraussetzungenW { musterErfuellt with vertrauenswuerdig := offen } = offen := by decide
@@ -141,6 +151,8 @@ example : voraussetzungenW { musterErfuellt with ausbildungAbgeschlossen := fals
     voraussetzungenW { musterErfuellt with ausbildungAbgeschlossen := false, eingetragenNach36 := true } = ja ∧
     voraussetzungenW { musterErfuellt with sprachkenntnisse := false } = nein ∧
     voraussetzungenW { musterErfuellt with sprachkenntnisse := false, eingetragenNach36 := true } = offen := by decide
+example : voraussetzungenW { musterErfuellt with eingetragenNach36 := true, fortbildungVersaeumt := true } = nein ∧
+    voraussetzungenW { musterErfuellt with fortbildungVersaeumt := true } = ja := by decide
 example : ausuebungW ⟨2018, 6, 30⟩ false false musterErfuellt = offen ∧
     ausuebungW ⟨2018, 7, 1⟩ false false musterErfuellt = ja ∧
     ausuebungW ⟨2024, 12, 31⟩ true false musterErfuellt = offen ∧
