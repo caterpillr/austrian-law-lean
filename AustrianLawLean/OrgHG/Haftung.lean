@@ -1,0 +1,235 @@
+import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Wertung
+
+/-!
+# Organhaftpflichtgesetz: Verjährung, Aufrechnung, Aufforderungsverfahren (§§ 5, 6, 7 OrgHG)
+
+Keine Rechtsauskunft. Siehe README.
+
+Fassung: RIS, geltende Fassung am 29. Dezember 2026, Gesetzesnummer 10000442, CC BY 4.0. Dokumentnummern:
+§ 5 `NOR40147757` (seit 1. März 2013), § 6 `NOR12006799` (seit 1. Jänner 1968), § 7 `NOR12006800`
+(seit 1. Jänner 1968), § 13 `NOR40270765` (Inkrafttreten der Fassungen).
+
+Zitate (Wortlaut des RIS):
+* **§ 5 Satz 1:** „Ersatzansprüche nach § 1 Abs. 1 verjähren in drei Jahren nach Ablauf des Tages, an dem der
+  Schaden dem Rechtsträger bekanntgeworden ist, keinesfalls aber vor einem Jahr nach Eintritt der Rechtskraft einer
+  rechtsverletzenden Entscheidung oder Verfügung.“
+* **§ 5 Satz 2:** „Ist dem Rechtsträger der Schaden nicht bekanntgeworden oder ist der Schaden aus einer gerichtlich
+  strafbaren Handlung, die nur vorsätzlich begangen werden kann und mit mehr als einjähriger Freiheitsstrafe bedroht
+  ist, entstanden, so verjährt der Ersatzanspruch erst nach zehn Jahren nach der Entstehung des Schadens.“
+* **§ 6 Abs 1:** „Die Aufrechnung von Ansprüchen des Rechtsträgers nach diesem Bundesgesetz gegen Ansprüche auf
+  Geldleistungen, die dem Haftpflichtigen aus seiner Eigenschaft als Organ des Rechtsträgers diesem gegenüber
+  zustehen, ist nur zulässig, wenn innerhalb von zwei Wochen ab Zustellung einer schriftlichen Aufrechnungserklärung
+  dieser vom Organ nicht widersprochen wird. Die Aufrechnungserklärung hat eine Belehrung über das Widerspruchsrecht
+  zu enthalten.“
+* **§ 6 Abs 2:** „Abs. 1 gilt nicht für die Aufrechnung auf Grund einer rechtskräftigen gerichtlichen Entscheidung.“
+* **§ 7 Satz 1:** „Der Rechtsträger hat das Organ, gegen das er den Ersatzanspruch geltend machen will, zunächst zur
+  Anerkennung des Anspruches schriftlich aufzufordern.“
+* **§ 7 Satz 3 (Auszug):** „Kommt dem Rechtsträger binnen drei Monaten nach Zustellung der Aufforderung zur
+  Anerkennung des Ersatzanspruches an das Organ eine Erklärung über sein Begehren nicht zu, wird der Ersatz innerhalb
+  dieser Frist ganz oder zum Teil verweigert oder wird der Aufrechnungserklärung fristgerecht (§ 6 Abs. 1)
+  widersprochen, so kann der Rechtsträger den Ersatzanspruch durch Klage gegen das Organ geltend machen.“
+* **§ 7 Satz 4:** „Enthält die fristgerecht abgegebene Erklärung des haftpflichtigen Organs lediglich den Widerspruch
+  gegen die Aufrechnungserklärung, so kann der Ersatzanspruch frühestens nach Ablauf von drei Monaten ab Zustellung
+  der Aufforderung zur Anerkennung gerichtlich geltend gemacht werden.“
+
+## Lesarten (nicht im Wortlaut entschieden)
+
+* **Zählweise.** „Nach Ablauf des Tages“ und „binnen drei Monaten“ werden als Jahrestag bzw. Monatstag gezählt: Die
+  Frist endet mit dem Jahrestag (Monatstag) selbst; verjährt ist erst der Tag danach. Der Ende-Tag selbst ist im
+  Modell nicht verschoben (siehe „Nicht modelliert“).
+* **Zwei Wochen (§ 6 Abs 1).** Gerechnet ab dem Tag der Zustellung: Der 14. Tag danach ist der letzte Tag.
+* **Notwendige Bedingung.** § 6 Abs 1 sagt „nur zulässig, wenn …“: Die Nichtwiderspruch-Bedingung ist notwendig,
+  nicht hinreichend. Ist sie erfüllt, bleibt das Ergebnis „offen“, weil der Wortlaut die übrigen Voraussetzungen
+  einer Aufrechnung (Gegenforderung, Fälligkeit) nicht nennt.
+* **Belehrung (§ 6 Abs 1 Satz 2).** Der Wortlaut sagt, was die Erklärung „zu enthalten hat“, aber nicht, welche
+  Rechtsfolge eine fehlende Belehrung hat. Ohne Belehrung ist das Ergebnis deshalb „offen“, nie „nein“.
+
+## Befunde
+
+* **Bei § 5 Satz 2 ist die Zehnjahresfrist die maßgebliche.** Fällt der Schaden unter Satz 2 (unbekannt oder
+  vorsätzlich strafbar), gilt die Zehnjahresfrist ab Entstehung; die Dreijahresfrist ab Kenntnis wird nicht angesetzt.
+* **Die Mindestfrist nach der Rechtskraft wirkt nur auf die Dreijahresfrist.** Ist die Rechtskraft spät, verschiebt
+  sie das Ende; ist der Schaden früh bekannt, bleibt sie ohne Wirkung.
+* **Der Widerspruch gegen die Aufrechnung hat keine Rechtsfolge außerhalb der Frist.** Nach den zwei Wochen ist ein
+  Widerspruch für die Zulässigkeit der Aufrechnung unerheblich; das Modell sagt dann nur „offen“, nicht „ja“.
+* **Ein Klagerecht entsteht erst mit dem Ablauf der Dreimonatsfrist.** Der Wortlaut lässt eine frühere Klage nur
+  nach einer Verweigerung innerhalb der Frist zu; das ist im Modell mit einem Tag für die Verweigerung abgebildet.
+
+## Rechtsprechung
+
+* OGH 9 ObA 29/91 (Rechtssatz RS0071046, 10. April 1991, ECLI:AT:OGH0002:1991:RS0071046) zu § 7: Das
+  Aufforderungsverfahren ist keine zwingend angeordnete Vergleichsverhandlung, sondern nur ein dem
+  Rechtsstreit vorgeschaltetes Mahnverfahren. Es hat weder Einfluss auf Beginn noch auf Ablauf der
+  Verjährungsfrist. Das Modell folgt dem: § 7 ist in den Verjährungsfunktionen nicht als Hemmung angesetzt.
+* OGH 9 ObA 29/91 (Rechtssatz RS0050312, ECLI:AT:OGH0002:1991:RS0050312) zu § 5 und § 7: Das Aufforderungsverfahren
+  hemmt nicht den Lauf der Verjährungsfrist; eine analoge Anwendung des § 6 AHG ist nicht geboten. Eine Analogie auf
+  das AHG wird im Modell nicht gezogen.
+* OGH 9 ObA 2300/96t (Rechtssatz RS0108014, ECLI:AT:OGH0002:1997:RS0108014) zu § 7: Die Nichteinhaltung des
+  Aufforderungsverfahrens begründet die Unzulässigkeit des Rechtsweges. Eine Prozessvoraussetzung, die das Modell
+  nicht abbildet (siehe „Nicht modelliert“).
+* OGH 9 ObA 2300/96t (Rechtssatz RS0108017, ECLI:AT:OGH0002:1997:RS0108017) zu § 1 und § 5: Ein unmittelbar Geschädigter
+  ist der Bund, wenn er Kosten trägt, die uneinbringlich erscheinen; die Verjährung beginnt, wenn feststeht, dass der
+  Schaden wirksam und unabwendbar ist. Das Modell setzt den Tag der Kenntnis als Eingabe und prüft die Frage nicht.
+* OGH 9 ObA 2300/96t (Rechtssatz RS0050301, ECLI:AT:OGH0002:1991:RS0050301) zu § 5: Die Anforderungen an den Beginn der
+  Verjährung nach AHG und OrgHG sind eher geringer als im allgemeinen Schadenersatzrecht; der Lauf beginnt nicht erst
+  mit Eintritt aller Schadensfolgen. Das Modell übernimmt den Tag der Kenntnis als Eingabe.
+
+Zusammenfassende Wiedergabe der Rechtssätze, keine wörtliche Übernahme.
+
+## Geltungsbeginn
+
+* Die Fassung des § 5 gilt seit 1. März 2013 (§ 13 Abs 2 Z 1: „mit Ablauf des Monats der Kundmachung dieses
+  Bundesgesetzes“). Für Schäden, die davor entstanden sind, ist die Frage, welche Fassung gilt, nicht geprüft. Das
+  Modell gibt dort `offen`. Die frühere Fassung ist nicht modelliert.
+
+## Nicht modelliert
+
+* **§ 1 (Haftungsgrund)** und **§ 2** (Ausschluss bei Rechtsmittel-Möglichkeit, Weisung, Rechtsprechungsentscheid):
+  Tatbestandsfragen, keine Frist.
+* **§ 3 (Billigkeit, Mäßigung oder Erlass)**: eine Wertung des Gerichts. Im Modell nicht entschieden.
+* **§ 4 (Kollegialorgan)**: Haftung der Stimmführer, eine Zurechnungsfrage.
+* **§ 5 und das Ende am Feiertag oder Samstag**: der Wortlaut verschiebt das Ende nicht ausdrücklich; ob das
+  allgemeine Verfahrensrecht (§ 33 AVG bzw. § 903 ABGB) ein Ende auf den nächsten Werktag verschiebt, ist nicht
+  entschieden. Wegen dieser Frage liefert das Modell nach dem Jahrestag „offen“.
+* **Hemmung und Unterbrechung** (§ 1497 ABGB und Ähnliches) über den Wortlaut der §§ 5 bis 7 hinaus.
+* **§ 6 Abs 2**: nur der Verweis auf die Rechtskraft wird als Ausnahme gelesen; die Aufrechnung selbst ist nicht
+  modelliert.
+* **§§ 8 bis 11** (Verfahren, Zuständigkeit, Geheimhaltung).
+
+Ende des Modellteils.
+
+-/
+
+-- Modultabelle: §§ 5, 6, 7 OrgHG, Verjährung, Aufrechnung, Aufforderung und Klage | `verjaehrung_grenze_organhaftung`, `aufrechnung_frist`, `klage_nach_dreimonatsfrist`
+
+set_option autoImplicit false
+
+namespace AustrianLawLean.OrgHG.Haftung
+
+open AustrianLawLean.Grundlagen (Datum)
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
+
+/-- Beginn der geltenden Fassung des § 5 (§ 13 Abs 2 Z 1). Für frühere Schäden ist die Fassung nicht geprüft. -/
+def fassungStichtag : Datum := ⟨2013, 3, 1⟩
+
+/-- Zehn-Jahres-Frist nach § 5 Satz 2 (unbekannt oder vorsätzliche Straftat mit mehr als einjähriger Freiheitsstrafe). -/
+def zehnJahresFall (unbekannt strafbar : Bool) : Bool := unbekannt || strafbar
+
+/-- Ende der Dreijahresfrist nach § 5 Satz 1. Lesart: der Jahrestag des Tages der Kenntnis; nicht früher als der Jahrestag
+    der Rechtskraft (ein Jahr). -/
+def kurzesEnde (kenntnis rechtskraft : Datum) : Datum :=
+  let a := kenntnis.plusJahre 3
+  let b := rechtskraft.plusJahre 1
+  if a.lt b then b else a
+
+/-- Ende der Zehnjahresfrist nach § 5 Satz 2. -/
+def langesEnde (entstehung : Datum) : Datum := entstehung.plusJahre 10
+
+/-- Das maßgebliche Ende nach § 5. -/
+def verjaehrungsEnde (unbekannt strafbar : Bool) (kenntnis rechtskraft entstehung : Datum) : Datum :=
+  if zehnJahresFall unbekannt strafbar then langesEnde entstehung else kurzesEnde kenntnis rechtskraft
+
+/-- Verjährung nach § 5. Bis zum Jahrestag des Endes „nein“ (nicht verjährt; dieser Schluss hängt nicht von einer
+    Verschiebung ab, denn eine Verschiebung kann das Ende nur hinausschieben). Danach „offen“, bis die Verschiebung
+    geklärt ist. Für Schäden vor dem `fassungStichtag` „offen“. -/
+def verjaehrungsWertung (unbekannt strafbar : Bool) (kenntnis rechtskraft entstehung t : Datum) : Wertung :=
+  if entstehung.lt fassungStichtag then .offen
+  else if (verjaehrungsEnde unbekannt strafbar kenntnis rechtskraft entstehung).lt t then .offen
+  else .nein
+
+/-- Die Frist des § 6 Abs 1: zwei Wochen ab Zustellung. Lesart: der 14. Tag danach ist der letzte Tag. -/
+def aufrechnungFristEnde (zustellung : Datum) : Datum := zustellung.plusTage 14
+
+/-- Die Aufrechnung auf Grund des Abs 1 oder des Abs 2. -/
+inductive Aufrechnung where
+  /-- Abs 2: auf Grund einer rechtskräftigen gerichtlichen Entscheidung. Abs 1 gilt nicht. -/
+  | rechtskraeftig
+  /-- Abs 1: Erklärung zugestellt am `zustellung`; `belehrt` gibt an, ob die Belehrung enthalten ist; `widerspruch`
+      ist der Tag eines Widerspruchs des Organs, `none` für keinen. -/
+  | erklaerung (zustellung : Datum) (belehrt : Bool) (widerspruch : Option Datum)
+
+/-- Ergebnis der Prüfung nach § 6. Die Belehrung ist Pflichtinhalt ohne genannte Rechtsfolge: fehlt sie, bleibt es
+    `offen`. Ein fristgerechter Widerspruch macht die Aufrechnung nicht zulässig („nein“); ohne ihn ist die notwendige
+    Bedingung erfüllt, aber nicht hinreichend („offen“). -/
+def aufrechnungWertung : Aufrechnung → Wertung
+  | .rechtskraeftig => .offen
+  | .erklaerung _ _ none => .offen
+  | .erklaerung zustellung _ (some d) =>
+      if (aufrechnungFristEnde zustellung).lt d then .offen else .nein
+
+/-- Die Antwort des Organs auf die Aufforderung nach § 7. -/
+inductive Antwort where
+  /-- Keine Erklärung des Rechtsträgers binnen drei Monaten. -/
+  | keineErklaerung
+  /-- Ersatz ganz oder zum Teil verweigert am `am` (innerhalb der Frist). -/
+  | verweigert (am : Datum)
+  /-- Nur Widerspruch gegen die Aufrechnung am `am`. -/
+  | nurWiderspruchAufrechnung (am : Datum)
+
+/-- Die Klage nach § 7 ist möglich, wenn die Voraussetzungen des Satzes 3 oder 4 erfüllt sind. Das Modell prüft nur
+    die Fristen; Verfahrensvoraussetzungen (Rechtsweg, siehe Rechtsprechung oben) stehen nicht darin. -/
+def klageMoeglich (aufforderung t : Datum) : Antwort → Bool
+  | .keineErklaerung => (aufforderung.plusMonate 3).lt t
+  | .verweigert am => !((aufforderung.plusMonate 3).lt am) && !(t.lt am)
+  | .nurWiderspruchAufrechnung _ => (aufforderung.plusMonate 3).lt t
+
+end AustrianLawLean.OrgHG.Haftung
+
+namespace AustrianLawLean.OrgHG.Haftung
+
+open AustrianLawLean.Grundlagen (Datum)
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
+
+/-! ## Beispiele und Sätze -/
+
+/-- Kenntnis am 10. Jänner 2020, Entstehung und Rechtskraft am 1. Juni 2019: das Ende ist der 10. Jänner 2023. -/
+example : kurzesEnde ⟨2020, 1, 10⟩ ⟨2019, 6, 1⟩ = ⟨2023, 1, 10⟩ := by decide
+
+/-- Ist die Rechtskraft spät, liegt das Ende später (Mindestfrist ein Jahr nach der Rechtskraft). -/
+example : kurzesEnde ⟨2020, 1, 10⟩ ⟨2023, 6, 1⟩ = ⟨2024, 6, 1⟩ := by decide
+
+/-- Am Jahrestag des Endes ist der Anspruch nicht verjährt, am Tag danach „offen“. -/
+theorem verjaehrung_grenze_organhaftung :
+    verjaehrungsWertung false false ⟨2020, 1, 10⟩ ⟨2019, 6, 1⟩ ⟨2019, 6, 1⟩ ⟨2023, 1, 10⟩ = .nein ∧
+    verjaehrungsWertung false false ⟨2020, 1, 10⟩ ⟨2019, 6, 1⟩ ⟨2019, 6, 1⟩ ⟨2023, 1, 11⟩ = .offen := by
+  decide
+
+/-- Bei unbekanntem Schaden gilt die Zehnjahresfrist ab Entstehung, nicht die Dreijahresfrist ab Kenntnis. -/
+theorem zehn_jahre_statt_drei :
+    verjaehrungsEnde true false ⟨2020, 1, 10⟩ ⟨2019, 6, 1⟩ ⟨2015, 3, 2⟩ = ⟨2025, 3, 2⟩ := by
+  decide
+
+/-- Die Zehnjahresfrist gilt auch bei einer vorsätzlichen Straftat, die bekannt geworden ist. -/
+theorem zehn_jahre_bei_straftat :
+    verjaehrungsEnde false true ⟨2020, 1, 10⟩ ⟨2019, 6, 1⟩ ⟨2015, 3, 2⟩ = ⟨2025, 3, 2⟩ := by
+  decide
+
+/-- Schaden vor dem Stichtag der Fassung: „offen“. -/
+example : verjaehrungsWertung false false ⟨2020, 1, 10⟩ ⟨2019, 6, 1⟩ ⟨2012, 12, 31⟩ ⟨2013, 1, 1⟩ = .offen := by
+  decide
+
+/-- Eine Aufrechnung mit Belehrung: ein Widerspruch am 14. Tag nach der Zustellung ist fristgerecht („nein“), am
+    15. Tag nicht („offen“). Ohne Widerspruch bleibt es „offen“. -/
+theorem aufrechnung_frist :
+    aufrechnungWertung (.erklaerung ⟨2024, 3, 1⟩ true (some ⟨2024, 3, 15⟩)) = .nein ∧
+    aufrechnungWertung (.erklaerung ⟨2024, 3, 1⟩ true (some ⟨2024, 3, 16⟩)) = .offen ∧
+    aufrechnungWertung (.erklaerung ⟨2024, 3, 1⟩ true none) = .offen := by
+  decide
+
+/-- Fehlt die Belehrung, ist das Ergebnis „offen“, weil der Wortlaut keine Rechtsfolge nennt. -/
+theorem belehrung_ohne_rechtsfolge :
+    aufrechnungWertung (.erklaerung ⟨2024, 3, 1⟩ false none) = .offen := by
+  decide
+
+/-- Der § 7-Fall: nach drei Monaten ohne Erklärung ist die Klage möglich, am Monatstag selbst nicht. -/
+theorem klage_nach_dreimonatsfrist :
+    klageMoeglich ⟨2024, 3, 1⟩ ⟨2024, 6, 1⟩ .keineErklaerung = false ∧
+    klageMoeglich ⟨2024, 3, 1⟩ ⟨2024, 6, 2⟩ .keineErklaerung = true := by
+  decide
+
+/-- Nur ein Widerspruch gegen die Aufrechnung: auch hier erst nach den drei Monaten. -/
+example : klageMoeglich ⟨2024, 3, 1⟩ ⟨2024, 5, 1⟩ (.nurWiderspruchAufrechnung ⟨2024, 4, 1⟩) = false := by
+  decide
+
+end AustrianLawLean.OrgHG.Haftung
