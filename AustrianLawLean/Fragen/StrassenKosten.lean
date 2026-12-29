@@ -1,12 +1,12 @@
 import AustrianLawLean.KtnStrG.Kostentragung
 import AustrianLawLean.KtnStrG.Einreihung
-import AustrianLawLean.KtnStrG.Laerm
+import AustrianLawLean.KtnStrG.Tunnel
 import AustrianLawLean.VbgStrG.Tunnel
 
 /-!
-# Fragen: Straßenkosten, Öffentlichkeit, Lärmkarten und Tunnelvideo in Kärnten und Vorarlberg
+# Fragen: Straßenkosten, Öffentlichkeit und Tunnelvideo in Kärnten und Vorarlberg
 
-Beispielfragen an die Module `KtnStrG.Kostentragung`, `KtnStrG.Einreihung`, `KtnStrG.Laerm`, `KtnStrG.Tunnel` und
+Beispielfragen an die Module `KtnStrG.Kostentragung`, `KtnStrG.Einreihung`, `KtnStrG.Tunnel` und
 `VbgStrG.Tunnel`. Die Antworten gelten im Modell (siehe Dateikopf der Module), Stand der Landesgesetze laut RIS am 28. 12. 2026.
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -44,12 +44,6 @@ theorem frage_ktn_bescheid :
 (§ 60 Abs 2)?
 **Antwort:** Ja. Der Privateigentümer kann die Ablösung des Grunds verlangen. -/
 theorem frage_ktn_abloese : AustrianLawLean.KtnStrG.Einreihung.abloeseVerlangbar true true = true := by decide
-
-/-- **Frage:** Eine Straße in Kärnten hat genau drei Millionen Kraftfahrzeuge im Jahr. Ist sie eine Hauptverkehrsstraße im Sinn
-des Lärmteils (§ 66 lit g)?
-**Antwort:** Nein. Das Gesetz verlangt mehr als drei Millionen. -/
-theorem frage_ktn_hauptverkehrsstrasse :
-    AustrianLawLean.KtnStrG.Laerm.hauptverkehrsstrasse true 3_000_000 = false := by decide
 
 /-- **Frage:** Ein Videobild aus einem Tunnel auf einer Kärntner Landesstraße wurde vor vier Tagen aufgezeichnet, es gab keine
 Gefahr. Darf es noch erkennbar gespeichert sein (§ 63a Abs 3)?
