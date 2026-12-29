@@ -179,14 +179,14 @@ def freizeitMinuten (stichtag : Datum) (art : Art) (sonnOderFeiertag mitGeld abg
     | .mehrstunde => if mitGeld then minuten else (5 * minuten : Rat) / 4
 
 /-- Ausgewiesen: entfaltet nur die Definition. An Sonn- und Feiertagen ist für keine Art des Mehrdienstes Freizeit vorgesehen. -/
-theorem sonntag_nie_freizeit (s : Datum) (a : Art) (g z e : Bool) (m : Nat) (h : Datum.lt s seit2023 = false)
+theorem sonntag_nie_freizeit_sbg_gemeinde (s : Datum) (a : Art) (g z e : Bool) (m : Nat) (h : Datum.lt s seit2023 = false)
     (ha : a ≠ .abs6) : freizeitMinuten s a true g z e m = some 0 := by
   cases a <;> simp_all [freizeitMinuten]
 
 example : freizeitMinuten ⟨2027, 1, 1⟩ .abs6 false false false false 60 = some 60 := by decide +kernel
 example : freizeitMinuten ⟨2027, 1, 1⟩ .abs6 true false true false 60 = some 60 := by decide +kernel
 
-example : freizeitMinuten ⟨2027, 1, 1⟩ .mehrstunde true true false false 480 = some 0 := sonntag_nie_freizeit _ _ _ _ _ _ (by decide) (by decide)
+example : freizeitMinuten ⟨2027, 1, 1⟩ .mehrstunde true true false false 480 = some 0 := sonntag_nie_freizeit_sbg_gemeinde _ _ _ _ _ _ (by decide) (by decide)
 
 example : freizeitMinuten ⟨2027, 1, 1⟩ .ueberstunde false false false false 60 = some 90 := by decide +kernel
 example : freizeitMinuten ⟨2027, 1, 1⟩ .ueberstunde false true false false 60 = some 60 := by decide +kernel

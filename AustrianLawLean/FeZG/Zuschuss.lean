@@ -43,7 +43,7 @@ Zitate:
   (Abzüge schon abgezogen). Die Abzüge des § 2 Abs 3 FeZG berechnet das Modell nicht (siehe ‚Nicht modelliert‘).
 * **Doppelbezug (§ 3 Abs 1 Z 1 FeZG):** `doppelbezug` ist wahr, wenn der Antragsteller schon für einen Zugang (gleich wo)
   einen Zuschuss bezieht oder wenn im Haushalt schon einer bezogen wird („pro Haushalt nur eine Zuschussleistung“).
-* **Ergebnis ‚kein‘:** Der Wortlaut schließt den Anspruch aus. Das ist nicht ‚nicht geregelt‘: Das Gesetz
+* **Ergebnis ‚kein‘:** Der Wortlaut schließt den Anspruch aus. Das Gesetz
   nennt die Voraussetzung ausdrücklich als notwendige Bedingung.
 
 ## Modell
@@ -56,7 +56,7 @@ ist das Ergebnis `kein`, auch wenn eine Wertung `offen` ist.
 ## Geltungsbeginn
 
 Die modellierte Fassung gilt für Sachverhalte ab 1. Jänner 2024 (§ 16 Abs 8, Fassung BGBl. I Nr. 112/2023). Für frühere
-Sachverhalte gibt die Funktion `anspruch` kein Ergebnis, sondern `nichtGeregelt`; die Tatsache `nachFassung2024` ist dieser
+Sachverhalte gibt die Funktion `anspruch` kein Ergebnis, sondern `nichtGeprueft`; die Tatsache `nachFassung2024` ist dieser
 Stichtag. Geprüft: § 16 Abs 1 bis 8 (Inkrafttreten 1. 1. 2001 und die Einzelfassungen), § 13 (Übergang).
 
 ## Befunde
@@ -81,7 +81,7 @@ Stichtag. Geprüft: § 16 Abs 1 bis 8 (Inkrafttreten 1. 1. 2001 und die Einzelfa
   Fälle ohne Wirkung.
 * **§ 16:** Inkrafttreten nur als Modellgrenze (`nachFassung2024`); die Fassungen 2002, 2014, 2016, 2019, 2021 sind nicht
   nachgerechnet.
-* **Frühere Fassung (vor 1. 1. 2024):** kein Ergebnis (`nichtGeregelt`), auch nicht die damalige
+* **Frühere Fassung (vor 1. 1. 2024):** kein Ergebnis (`nichtGeprueft`), auch nicht die damalige
   Einkommensgrenze für Z 1 bis 8.
 
 ## Rechtsprechung
@@ -98,7 +98,7 @@ namespace AustrianLawLean.FeZG
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
-/-- Zuschussausgang der Prüfung. `kein` heißt ‚der Wortlaut schließt den Anspruch aus‘, `nichtGeregelt` heißt
+/-- Zuschussausgang der Prüfung. `kein` heißt ‚der Wortlaut schließt den Anspruch aus‘, `nichtGeprueft` heißt
 ‚dieser Sachverhalt fällt nicht in die modellierte Fassung‘. -/
 inductive Zuschussausgang where
   /-- Die Voraussetzungen des § 3 Abs 1 und 2 sind nach dem Wortlaut erfüllt. Der Zuschuss ist nach Antrag und Bescheid zu gewähren (§ 4, § 9 Abs 1). -/
@@ -107,8 +107,8 @@ inductive Zuschussausgang where
   | offen
   /-- Der Wortlaut schließt den Anspruch aus: eine Voraussetzung fehlt. -/
   | kein
-  /-- Der Sachverhalt fällt vor den 1. 1. 2024 (nicht modelliert). -/
-  | nichtGeregelt
+  /-- Der Sachverhalt fällt vor den 1. 1. 2024: Die frühere Fassung ist nicht geprüft. -/
+  | nichtGeprueft
   deriving DecidableEq, Repr
 
 /-- Die Tatsachen und Wertungen, die § 3 FeZG verlangt. -/
@@ -179,7 +179,7 @@ def anspruchWertung (l : Lage) (g : Grund) : Wertung :=
 /-- Der Zuschussausgang für einen Antragsteller und eine Gruppe. Vor dem 1. 1. 2024 (`nachFassung2024 = false`) gibt es
 kein Ergebnis (nicht modelliert). -/
 def anspruch (l : Lage) (g : Grund) : Zuschussausgang :=
-  if !l.nachFassung2024 then .nichtGeregelt
+  if !l.nachFassung2024 then .nichtGeprueft
   else match anspruchWertung l g with
     | Wertung.ja => .anspruch
     | Wertung.offen => .offen
@@ -205,8 +205,8 @@ theorem doppelbezug_schliesst_aus (l : Lage) (g : Grund) (h : l.doppelbezug = tr
   cases g <;> simp [anspruch, anspruchWertung, pruefeFuer, pruefeAbs2, pruefeAbs1, pruefeAbsHeim, h, hf, Wertung.und]
 
 /-- Vor dem 1. 1. 2024 gibt das Modell kein Ergebnis aus. -/
-theorem vor_fassung_nicht_geregelt (l : Lage) (g : Grund) (h : l.nachFassung2024 = false) :
-    anspruch l g = .nichtGeregelt := by
+theorem vor_fassung_nicht_geprueft (l : Lage) (g : Grund) (h : l.nachFassung2024 = false) :
+    anspruch l g = .nichtGeprueft := by
   simp [anspruch, h]
 
 /-- Eine offene Wertung `nichtVorgeschoben` bleibt offen, wenn sonst alles erfüllt ist (Bezug nach Z 1 bis 7).

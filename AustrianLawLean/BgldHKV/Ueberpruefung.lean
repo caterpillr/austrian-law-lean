@@ -1,3 +1,7 @@
+import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Fristende
+import AustrianLawLean.Grundlagen.Wertung
+
 /-!
 # Burgenländische Heizungs- und Klimaanlagenverordnung 2019: Überprüfung von Klimaanlagen und Wärmepumpen, Inspektion von Heizungs- und Klimaanlagen
 
@@ -20,6 +24,11 @@ Modelliert ist die Fassung ab dem Stichtag 13. Oktober 2021, dem Fassungsdatum l
 
 Am 28. Dezember 2026 abgefragt: `ris.py judikatur "Burgenländische Heizungs- und Klimaanlagenverordnung" --gericht Lvwg --text` (0 Treffer) und `ris.py judikatur --suchworte "Burgenland Heizungsanlage Klimaanlage Überprüfung" --gericht Vwgh --entscheidungstexte --text` (0 Treffer); bei den Landesverwaltungsgerichten zusätzlich mit den Suchworten ‚Heizungsanlage Überprüfung Burgenland Klimaanlage‘ in den Entscheidungstexten (0 Treffer). Zu § 39 Abs 1 und § 42a Abs 1 ist keine Entscheidung verzeichnet. Der Justizbereich ist nicht abgefragt. Dieses Modul trifft keine Rechtsprechungsaussage.
 
+## Fristen (§ 39 Abs 1)
+
+Die Verordnung sagt nicht, ob ein Ende an einem freien Tag rückt: bis zum rechnerischen Tag `ja`, nach dem verschobenen `nein`, dazwischen
+`offen`. Am Monatsletzten sind beim Zeitfenster beide Zählweisen offen.
+
 ## Befunde
 
 * **Die Fassung hat sich am 13. Oktober 2021 geändert.** Bis dahin erfasste § 39 Abs 1 nur Klimaanlagen „mit einer Nennleistung von mehr als 12 kW“, Wärmepumpen nicht; seither gelten Klimaanlagen und Wärmepumpen „ab 12 kW“. Für Sachverhalte vor dem Stichtag liefert die Funktion deshalb `offen` über 12 000 W (`klimaWaermepumpePruefung`, Parameter `vorStichtag`; Satz `fassungsgrenze_offen`); bis 12 000 W bleibt es nicht geregelt. Die Übergangsbestimmungen am Ende der Verordnung enthalten keine Regel zu dieser Schwelle.
@@ -29,7 +38,7 @@ Am 28. Dezember 2026 abgefragt: `ris.py judikatur "Burgenländische Heizungs- un
 
 ## Nicht modelliert
 
-* § 39 Abs 1 Fristen: die Frist „spätestens vier Wochen nach Inbetriebnahme“ und das Zeitfenster der wiederkehrenden Überprüfung (drei Monate vor bis ein Monat nach dem spätesten Zeitpunkt, ohne Verschiebung des nächsten Termins). Die Verschiebung eines Fristendes an einem Feiertag oder Wochenende regelt die Verordnung nicht; ohne Fristkalender ist dafür nichts gerechnet.
+* § 39 Abs 1: welcher der späteste Zeitpunkt einer wiederkehrenden Überprüfung ist (Eingabe).
 * § 39 Abs 2 bis 5 (Anlagendatenblatt, Prüfbericht, Datenbank, Meldung an die Kontrollstelle) und § 42a Abs 2 bis 4 (Inspektionsbericht, Anlage 2.6, vier Wochen für die Datenbank).
 * § 32 Abs 1 (Prüfbericht binnen 14 Tagen) betrifft Feuerungsanlagen, nicht dieses Modul.
 * Das Ergebnis der Überprüfung, Prüfberechtigte nach § 37 des Gesetzes und die Frage, ob eine Anlage „zugänglich“ oder eine Wärmepumpe „Klimaanlage“ im Sinn des Gesetzes ist; die Nennleistung ist hier als Zahl in Watt eingegeben.
@@ -69,6 +78,54 @@ def inspektionGesetz (leistungW : Nat) : Intervall :=
 /-- Die Antwort des Modells zu § 42a: über 70 kW `offen`, weil Verordnung (zwölf Jahre) und Gesetz (fünf bzw. drei Jahre, mit Ausnahmen) verschiedene Fristen nennen. -/
 def inspektionPflicht (leistungW : Nat) : Intervall :=
   if 70000 < leistungW then .offen else .nichtGeregelt
+
+open AustrianLawLean.Grundlagen (Datum)
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.Grundlagen.Fristende (rechtzeitigMitOderOhneVerschiebung)
+
+/-- § 39 Abs 1 Satz 1: erstmalige Überprüfung spätestens vier Wochen nach Inbetriebnahme. `none`, wenn die Anlage unter 12 kW hat.
+Für Inbetriebnahmen vor dem 13. Oktober 2021 oder eine Prüfung vor der Inbetriebnahme `offen`. -/
+def erstpruefungRechtzeitig (leistungW : Nat) (inbetriebnahme pruefung : Datum) : Option Wertung :=
+  if leistungW < 12000 then none
+  else some (
+    if Datum.lt inbetriebnahme ⟨2021, 10, 13⟩ || Datum.lt pruefung inbetriebnahme then .offen
+    else rechtzeitigMitOderOhneVerschiebung (inbetriebnahme.plusTage 28) pruefung)
+
+/-- Der Tag drei Monate vor `e` (am Monatsletzten der gleiche Tag oder der Monatsletzte: frühere bzw. spätere Zählweise). -/
+def dreiMonateVor (e : Datum) : Datum × Datum :=
+  let gm := e.jahr * 12 + (e.monat - 1) - 3
+  let j := gm / 12
+  let m := gm % 12 + 1
+  let a : Datum := ⟨j, m, min e.tag (Datum.tageImMonat j m)⟩
+  (a, if e.tag == Datum.tageImMonat e.jahr e.monat then ⟨j, m, Datum.tageImMonat j m⟩ else a)
+
+/-- Der Tag einen Monat nach `e`, in beiden Zählweisen. -/
+def einMonatNach (e : Datum) : Datum × Datum :=
+  let a := e.plusMonate 1
+  (a, if e.tag == Datum.tageImMonat e.jahr e.monat then ⟨a.jahr, a.monat, Datum.tageImMonat a.jahr a.monat⟩ else a)
+
+/-- § 39 Abs 1 Satz 4: Liegt die wiederkehrende Überprüfung am `tag` im Zeitfenster von drei Monaten vor bis einem Monat nach dem
+spätesten Zeitpunkt? Zwischen den Zählweisen am Rand `offen`, am Ende auch die Frage des freien Tages. -/
+def wiederkehrendeImFenster (spaetester tag : Datum) : Wertung :=
+  let (a1, a2) := dreiMonateVor spaetester
+  let (b1, b2) := einMonatNach spaetester
+  if Datum.lt tag a1 then .nein
+  else if Datum.lt tag a2 then .offen
+  else if Datum.le tag b1 then .ja
+  else if rechtzeitigMitOderOhneVerschiebung b2 tag = .nein then .nein else .offen
+
+/-- Inbetriebnahme am 1. März 2027: vier Wochen später ist Montag, der 29. März (Ostermontag): offen bis zum Dienstag danach. -/
+theorem erstpruefung_grenze :
+    erstpruefungRechtzeitig 12000 ⟨2027, 3, 8⟩ ⟨2027, 4, 5⟩ = some .ja ∧
+    erstpruefungRechtzeitig 12000 ⟨2027, 3, 8⟩ ⟨2027, 4, 6⟩ = some .nein ∧
+    erstpruefungRechtzeitig 11999 ⟨2027, 3, 8⟩ ⟨2027, 4, 6⟩ = none ∧
+    erstpruefungRechtzeitig 12000 ⟨2027, 3, 8⟩ ⟨2027, 3, 7⟩ = some .offen := by
+  decide +kernel
+
+/-- Spätester Zeitpunkt 15. Juni 2027: vom 15. März bis 15. Juli. -/
+example : wiederkehrendeImFenster ⟨2027, 6, 15⟩ ⟨2027, 3, 14⟩ = .nein ∧ wiederkehrendeImFenster ⟨2027, 6, 15⟩ ⟨2027, 3, 15⟩ = .ja ∧
+    wiederkehrendeImFenster ⟨2027, 6, 15⟩ ⟨2027, 7, 15⟩ = .ja ∧ wiederkehrendeImFenster ⟨2027, 6, 15⟩ ⟨2027, 7, 16⟩ = .nein ∧
+    wiederkehrendeImFenster ⟨2027, 4, 30⟩ ⟨2027, 1, 30⟩ = .offen := by decide +kernel
 
 /-- Grenze der Überprüfung nach § 39 Abs 1: genau 12 000 W (seit 13. Oktober 2021) ist erfasst, 11 999 W nicht. -/
 theorem zwoelf_kw_grenze :
@@ -114,5 +171,15 @@ example : klimaWaermepumpePruefung 15000 true = .offen := by decide
 /-- Nicht-Leerheit der Inspektion: unter und über der Grenze von 70 000 W. -/
 example : inspektionPflicht 90000 = .offen := by decide
 example : inspektionPflicht 50000 = .nichtGeregelt := by decide
+
+/-- Ränder: Stichtag 13. Oktober 2021, Prüfung am Tag der Inbetriebnahme; Ende des Zeitfensters am Monatsletzten und an einem
+    freien Tag `offen`. -/
+theorem ueberpruefung_raender :
+    erstpruefungRechtzeitig 12000 ⟨2021, 10, 12⟩ ⟨2021, 10, 20⟩ = some .offen ∧
+    erstpruefungRechtzeitig 12000 ⟨2021, 10, 13⟩ ⟨2021, 10, 13⟩ = some .ja ∧
+    wiederkehrendeImFenster ⟨2027, 4, 30⟩ ⟨2027, 5, 31⟩ = .offen ∧
+    wiederkehrendeImFenster ⟨2027, 4, 29⟩ ⟨2027, 5, 31⟩ = .offen ∧
+    wiederkehrendeImFenster ⟨2027, 5, 31⟩ ⟨2027, 7, 1⟩ = .nein ∧
+    wiederkehrendeImFenster ⟨2027, 6, 30⟩ ⟨2027, 7, 31⟩ = .offen := by decide +kernel
 
 end AustrianLawLean.BgldHKV.Ueberpruefung

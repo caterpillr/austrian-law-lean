@@ -42,7 +42,7 @@ theorem frage_ohne_berechtigung :
     § 54a Abs 1 Z 4 Hebammengesetz diese Pflicht?
     **Antwort:** Nein. Die Pflicht steht seit 30. Oktober 2019 in § 6a, und Z 4 nennt § 6 und § 7 Abs 1, aber nicht § 6a
     (§ 54a Abs 1 Z 4 Hebammengesetz). Ob der Verstoß trotzdem über § 6 Abs 1 strafbar ist, ist offen. -/
-theorem frage_anzeige :
+theorem frage_anzeige_hebamme :
     Strafen.genannt .neu (Strafen.anzeigeAnordnung ⟨2026, 12, 29⟩) = false ∧
     Strafen.befund ⟨2026, 12, 29⟩ (.zuwiderhandeln .p6aAnzeige .ja) .nein = some .offen := by
   refine ⟨?_, by decide +kernel⟩

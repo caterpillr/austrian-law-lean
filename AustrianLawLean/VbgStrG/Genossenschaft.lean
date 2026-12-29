@@ -59,7 +59,8 @@ open AustrianLawLean.VbgStrG.Zustimmung (seit ab2013)
     @nicht-modelliert 20000752/p23@LVB40009685/abs3: Verzeichnis der Behörde, Einsicht für jedermann.
     @nicht-modelliert 20000752/p23@LVB40009685/abs5: Straßenerhalter ist die Genossenschaft. -/
 def beschlussZweiDrittel (stichtag : Datum) (jaStimmen alleStimmen : Nat) : Option Bool :=
-  seit ab2013 stichtag (decide (0 < alleStimmen ∧ 2 * alleStimmen ≤ 3 * jaStimmen))
+  if alleStimmen < jaStimmen then none
+  else seit ab2013 stichtag (decide (0 < alleStimmen ∧ 2 * alleStimmen ≤ 3 * jaStimmen))
 
 /-- **§ 23 Abs 2 Satz 2**: Ist die Erklärung am `tag` der Behörde rechtzeitig mitgeteilt? Binnen zwei Wochen ab der Erklärung; ob
     ein Ende an einem freien Tag rückt, ist zwischen § 33 AVG und dem Europäischen Fristenübereinkommen offen
@@ -86,7 +87,8 @@ def geschaeftsfuehrerMoeglich (stichtag : Datum) (mitglieder : Nat) : Option Boo
 /-- **§ 27 Abs 1 Satz 1**: Ist mit einfacher Mehrheit der abgegebenen Stimmen gewählt?
     @key 20000752/p27/abs1/satz1 -/
 def einfacheMehrheit (stichtag : Datum) (jaStimmen abgegebene : Nat) : Option Bool :=
-  seit ab2013 stichtag (decide (abgegebene < 2 * jaStimmen))
+  if abgegebene < jaStimmen then none
+  else seit ab2013 stichtag (decide (abgegebene < 2 * jaStimmen))
 
 /-- **§ 27 Abs 1 Satz 4**: Sind Namen und Anschriften der Gewählten der Behörde rechtzeitig bekanntgegeben? Innert einer Woche nach
     der Wahl, Ende wie bei `erklaerungRechtzeitig`.
@@ -120,7 +122,8 @@ def rechtspersoenlich (stichtag : Datum) (verfuegt vertragAnerkannt : Bool) : Op
     Genossenschaftsgebiet (Cent), nicht nach Köpfen.
     @key 20000752/p25/abs3/satz3 -/
 def mehrheitNachEinheitswert (stichtag : Datum) (zustimmendCent gesamtCent : Nat) : Option Bool :=
-  seit ab2013 stichtag (decide (gesamtCent < 2 * zustimmendCent))
+  if gesamtCent < zustimmendCent then none
+  else seit ab2013 stichtag (decide (gesamtCent < 2 * zustimmendCent))
 
 /-- **§ 25 Abs 3 Sätze 1 und 2**: Muss die Behörde die Bildung der Genossenschaft verfügen? Auf Antrag der Mehrheit, wenn die
     Voraussetzungen des Abs 1 vorliegen und die Straße offensichtlich auch der Minderheit zum Vorteil gereicht.
@@ -189,7 +192,8 @@ inductive Rueckersatz where
     verschobenem Ende (`Grundlagen.Fristende.rechtzeitigAvgOderArt5`) ist das Ergebnis `offen`.
     @key 20000752/p26/abs3/litb -/
 def rueckersatz (zahlung antrag bescheid : Datum) : Option Rueckersatz :=
-  seit ab2013 antrag (
+  if antrag.lt zahlung || bescheid.lt antrag then none
+  else seit ab2013 antrag (
     if (zahlung.plusJahre 6).lt antrag then
       (if rechtzeitigAvgOderArt5 (zahlung.plusJahre 6) antrag = .nein then .ausgeschlossen else .offen)
     else if (zahlung.plusJahre 6).lt bescheid then .offen
@@ -241,7 +245,9 @@ def aufloesungZuGenehmigen (stichtag : Datum) (beschluss verbindlichkeitenGesich
 /-- **Genau zwei Drittel aller Stimmen genügen, eine Stimme weniger nicht.** Allgemein für 3n Stimmen. -/
 theorem beschluss_genau_zwei_drittel (stichtag : Datum) (h : stichtag.lt ab2013 = false) (n : Nat) (hn : 0 < n) :
     beschlussZweiDrittel stichtag (2 * n) (3 * n) = some true ∧ beschlussZweiDrittel stichtag (2 * n - 1) (3 * n) = some false := by
-  simp only [beschlussZweiDrittel, seit, h, Bool.false_eq_true, ite_false, Option.some.injEq, decide_eq_true_eq,
+  have h1 : ¬ 3 * n < 2 * n := by omega
+  have h2 : ¬ 3 * n < 2 * n - 1 := by omega
+  simp only [beschlussZweiDrittel, seit, h, h1, h2, Bool.false_eq_true, ite_false, Option.some.injEq, decide_eq_true_eq,
     decide_eq_false_iff_not]
   omega
 
@@ -322,5 +328,15 @@ example : ausscheidenMoeglich ⟨2026, 1, 1⟩ true true false .nein = some .ja 
 example : umzulegen ⟨2026, 1, 1⟩ 1000 300 = some 700 ∧ umzulegen ⟨2026, 1, 1⟩ 1000 1200 = some 0 := by decide
 example : behoerdeEntscheidetStreit ⟨2026, 1, 1⟩ true false = some true ∧ behoerdeEntscheidetStreit ⟨2026, 1, 1⟩ true true = some false ∧
     behoerdeEntscheidetStreit ⟨2026, 1, 1⟩ false false = some false := by decide
+
+/-- Unmögliche Eingaben (mehr Ja-Stimmen als Stimmen, Antrag vor der Zahlung, Bescheid vor dem Antrag) werden nicht entschieden. -/
+theorem unmoegliche_eingaben_genossenschaft :
+    beschlussZweiDrittel ⟨2026, 1, 1⟩ 5 3 = none ∧ einfacheMehrheit ⟨2026, 1, 1⟩ 5 3 = none ∧
+    mehrheitNachEinheitswert ⟨2026, 1, 1⟩ 5 3 = none ∧ rueckersatz ⟨2026, 1, 1⟩ ⟨2025, 1, 1⟩ ⟨2026, 2, 1⟩ = none ∧
+    rueckersatz ⟨2025, 1, 1⟩ ⟨2026, 2, 1⟩ ⟨2026, 1, 1⟩ = none := by decide +kernel
+
+/-- Alle Stimmen dafür ist die Grenze der möglichen Eingaben, auch bei einer einzigen Stimme. -/
+theorem alle_stimmen_dafuer :
+    beschlussZweiDrittel ⟨2026, 1, 1⟩ 1 1 = some true ∧ einfacheMehrheit ⟨2026, 1, 1⟩ 3 3 = some true := by decide +kernel
 
 end AustrianLawLean.VbgStrG.Genossenschaft

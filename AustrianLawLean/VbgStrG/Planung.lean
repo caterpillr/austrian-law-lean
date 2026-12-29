@@ -37,7 +37,7 @@ Keine bekannt.
 
 ## Nicht modelliert
 
-* §§ 9 und 17 (Pflicht zur Umweltprüfung), 10 Abs 1, 2 und 4 bis 9, 11, 18, 19 (Umweltprüfung und Veröffentlichung im Übrigen).
+* §§ 9 und 17 (Pflicht zur Umweltprüfung), 10 Abs 1, 2 und 4 bis 9, 16 Abs 4 Satz 1, 11, 18, 19 (Umweltprüfung und Veröffentlichung im Übrigen).
 * § 12 Abs 1, 3, 7, 8, 10 und § 20 Abs 1, 3, 8, 9 (Begriff, weitere Straßen, Form der Verordnung, Auflassung, Anhörung).
 * § 13 (Beauftragung der Gemeinde), § 14 Abs 5 (Streit entscheidet die Landesregierung) und Abs 6 (Verweis auf § 21).
 * § 16 Abs 3 und 6; § 56 Abs 2 bis 5.
@@ -169,9 +169,10 @@ def erhalter : Ebene → Erhalter
     @nicht-modelliert 20000752/p10/abs9: Überwachung durch die Landesregierung.
     @nicht-modelliert 20000752/p16/t1: Fassungsvermerk.
     @nicht-modelliert 20000752/p16/abs1: Soll-Vorschrift zur Erstellung und zum Inhalt des Konzepts.
+    @nicht-modelliert 20000752/p16/abs2/satz2: Der Korridor ist Planungsgrundlage für die Verordnung nach § 20; die Folge steht in § 20 Abs 4 (siehe `korridorNoetig`).
+    @nicht-modelliert 20000752/p16/abs4/satz1: Mitwirkung der Bevölkerung ‚in angemessener Weise‘, eine Wertung ohne weiteren Tatbestand; das Mindestmaß (Veröffentlichung) rechnet `langGenug`.
     @nicht-modelliert 20000752/p16/abs3: Grundsätze, Abstimmung mit Nachbargemeinden, Anhörung der Landesregierung.
     @nicht-modelliert 20000752/p16/abs6: Grundsätzliche Aussagen eines räumlichen Entwicklungsplans gelten als Konzept.
-    @nicht-modelliert 20000752/p56/abs1/satz2: Hinweis auf die Möglichkeit zur Stellungnahme.
     @nicht-modelliert 20000752/p56/abs2: Schriftliche Stellungnahme jeder Person zum Aktionsplan.
     @nicht-modelliert 20000752/p56/abs3: Würdigung der Stellungnahmen.
     @nicht-modelliert 20000752/p56/abs4: Veröffentlichung des beschlossenen Aktionsplans.
@@ -201,6 +202,30 @@ def mindestdauer : Veroeffentlichung → Nat
 /-- War lange genug veröffentlicht? Für Veröffentlichungen, die ab dem 1. 7. 2022 begonnen haben (`beginn`). -/
 def langGenug (beginn : Datum) (v : Veroeffentlichung) (tage : Nat) : Option Bool :=
   seit ab2022 beginn (decide (mindestdauer v ≤ tage))
+
+/-- **§ 10 Abs 3 Satz 1 und 3, § 16 Abs 4 Satz 2 und 3, § 56 Abs 1**: Sind Mindestdauer und Pflichthinweis erfüllt? Beim Entwurf
+    muss die Veröffentlichung auf die Möglichkeit zur Stellungnahme bzw. zu Änderungsvorschlägen hinweisen (`hinweisEnthalten`);
+    die Veröffentlichung eines Rechtserwerbs (§ 20 Abs 6) kennt keinen Hinweis. `true` sagt nur, dass diese beiden Erfordernisse
+    erfüllt sind.
+    @key 20000752/p10/abs3/satz3
+    @key 20000752/p16/abs4/satz3
+    @key 20000752/p56/abs1/satz2 -/
+def dauerUndHinweisErfuellt (beginn : Datum) (v : Veroeffentlichung) (tage : Nat) (hinweisEnthalten : Bool) : Option Bool :=
+  (langGenug beginn v tage).map (fun lang => lang && (v == .rechtserwerb || hinweisEnthalten))
+
+/-- Wer nach § 10 Abs 3 Satz 2 von der Veröffentlichung des Korridorentwurfs zu verständigen sein kann. -/
+inductive Stelle where
+  | amtDerLandesregierung
+  | gemeinde
+  | oeffentlicheStelle
+  | raumplanungsgemeinschaft
+  deriving DecidableEq, Repr
+
+/-- **§ 10 Abs 3 Satz 2**: Ist die Stelle von der Veröffentlichung zu verständigen? Das Amt der Landesregierung immer; die anderen
+    genannten, deren Interessen durch den Korridor wesentlich berührt werden (Wertung).
+    @key 20000752/p10/abs3/satz2 -/
+def zuVerstaendigen (stichtag : Datum) (s : Stelle) (wesentlichBeruehrt : Wertung) : Option Wertung :=
+  seit ab2022 stichtag (if s == .amtDerLandesregierung then .ja else wesentlichBeruehrt)
 
 /-! ## Kosten (§ 14) -/
 
@@ -283,6 +308,11 @@ example : erklaerungNichtAufgeschoben ⟨2026, 1, 1⟩ .land true false false �
     erklaerungNichtAufgeschoben ⟨2022, 6, 30⟩ .gemeinde false true true ⟨2025, 1, 1⟩ 14 = none ∧
     erklaerungNichtAufgeschoben ⟨2026, 1, 1⟩ .gemeinde false true false ⟨2015, 1, 1⟩ 0 = none ∧
     erklaerungNichtAufgeschoben ⟨2026, 1, 1⟩ .gemeinde true true false ⟨2015, 1, 1⟩ 0 = some true := by decide
+example : dauerUndHinweisErfuellt ⟨2026, 1, 1⟩ .korridorEntwurf 28 true = some true ∧
+    dauerUndHinweisErfuellt ⟨2026, 1, 1⟩ .korridorEntwurf 28 false = some false ∧
+    dauerUndHinweisErfuellt ⟨2026, 1, 1⟩ .rechtserwerb 14 false = some true ∧
+    zuVerstaendigen ⟨2026, 1, 1⟩ .amtDerLandesregierung .nein = some .ja ∧ zuVerstaendigen ⟨2026, 1, 1⟩ .gemeinde .nein = some .nein ∧
+    zuVerstaendigen ⟨2026, 1, 1⟩ .raumplanungsgemeinschaft .offen = some .offen := by decide
 example : erhalter .land = .land ∧ erhalter .gemeinde = .gemeinde := by decide
 example : aenderungsvorschlagBerechtigt ⟨2026, 1, 1⟩ true false = some true ∧
     aenderungsvorschlagBerechtigt ⟨2026, 1, 1⟩ false true = some true ∧

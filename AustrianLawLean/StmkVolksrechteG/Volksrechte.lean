@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Fristende
+import AustrianLawLean.Grundlagen.GrundverkehrFrist
 import AustrianLawLean.Grundlagen.Wertung
 
 /-!
@@ -50,6 +51,9 @@ Nur die mit `…Ab` gekennzeichneten Funktionen geben vor dem Datum `none`; die 
 * **Fristen (§ 190):** §§ 32 und 33 AVG in der Fassung von 2004: Der Tag des Ereignisses zählt nicht mit; ein Ende an einem Samstag, Sonntag,
   Feiertag oder Karfreitag rückt auf den nächsten Werktag (`fristende`; der 24. Dezember kam erst 2013 ins AVG und zählt nicht). Die Tage
   des Postenlaufes werden nicht eingerechnet (§ 33 Abs 3 AVG): Die Eingabe ist der Tag der Postaufgabe oder Abgabe.
+* **Frühjahr 2020:** Ob die Fristen dieses Gesetzes unter das COVID-19-Verwaltungsrechtliche Begleitgesetz fielen (verfahrenseinleitende
+  Anträge, Entscheidungsfristen, anhängige Verfahren), ist nicht entschieden: Lief eine Frist über den 22. März bis 30. April 2020, wird
+  aus `nein` bis zum verlängerten Ende `offen`, `ja` bleibt.
 * **Sechs Wochen nach Fassung (§ 52 Abs 2):** Das rechnerische Ende ist der 42. Tag danach.
 * **„Frühestens vier Wochen“ (§ 20):** Lesart: der 28. Tag nach der Kundmachung ist der früheste Tag des Beginns; der Beginn am 28. Tag selbst ist erlaubt.
 * **Ende der Eintragungsfrist (§ 20):** Acht Tage ab dem Samstag: der Beginn zählt mit, der achte Tag ist ein Samstag (Beginn + 7 Tage). Das Ende
@@ -77,10 +81,10 @@ Für die modellierten Bestimmungen liegt damit keine Rechtsprechung vor, die ein
   innerhalb der Vier-Monats-Grenze. Grenzen beidseitig (`eintragung_ende_grenze`): der 24. April 2027 ist zulässig, der 1. Mai 2027 offen (Lesart „diesem Zeitpunkt“), der 29. Mai 2027 nicht.
 * **Abstimmungstag (`abstimmungstagStmk`):** Drei Monate nach der Kundmachung ist der Sonntag 4. April 2027 noch zulässig, der 11. April 2027
   nicht (`abstimmungstag_frist_grenze`). Am Feiertag ist es eine Eingabe.
-* **Gleichstand (`gleichstand_offen`):** Bei gleich vielen gültigen „ja“ und „nein“ ist das Gesetz nicht angenommen und nicht abgelehnt; ob es
+* **Gleichstand (`gleichstand_offen_stmk_volksrechte`):** Bei gleich vielen gültigen „ja“ und „nein“ ist das Gesetz nicht angenommen und nicht abgelehnt; ob es
   kundzumachen ist, bleibt offen (siehe Wortlautfragen).
 * **Schwellen:** 17.000 für ein Volksbegehren (§ 14 Abs 3), 50.000 für Antrag und Abstimmung (§ 40, § 52 Abs 2, § 55), 50 Gemeinden (§ 52 Abs 2 lit b, § 59).
-  Für 17.000 und 50.000 sind die Grenzen beidseitig gesichert (`volksbegehren_grenze`, `antrag_grenze`); die 50 Gemeinden sind nur über `gemeindenAntragGenugAb` geprüft.
+  Für 17.000 und 50.000 sind die Grenzen beidseitig gesichert (`volksbegehren_grenze`, `antrag_grenze_stmk_volksrechte`); die 50 Gemeinden sind nur über `gemeindenAntragGenugAb` geprüft.
 
 ## Wortlautfragen
 
@@ -106,12 +110,13 @@ Für die modellierten Bestimmungen liegt damit keine Rechtsprechung vor, die ein
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 14, 18, 20, 40, 42, 52, 55, 58, 59, 63, 67, 70, 81, 190 Stmk VolksrechteG, keine eigenen Rechtssätze | `eintragung_ende_grenze`, `abstimmungstag_frist_grenze`, `gleichstand_offen`
+-- Modultabelle: §§ 14, 18, 20, 40, 42, 52, 55, 58, 59, 63, 67, 70, 81, 190 Stmk VolksrechteG, keine eigenen Rechtssätze | `eintragung_ende_grenze`, `abstimmungstag_frist_grenze`, `gleichstand_offen_stmk_volksrechte`
 
 namespace AustrianLawLean.StmkVolksrechteG
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Fristende (Regel argKalender)
+open AustrianLawLean.Grundlagen.GrundverkehrFrist (offenBis beruehrt2020 verlaengertAntrag verlaengertEntscheidung spaeter)
 
 /-! ## Fristende -/
 
@@ -121,12 +126,33 @@ def fristende (rechnerisch : AustrianLawLean.Grundlagen.Datum) : AustrianLawLean
   if rechnerisch.jahr < 2000 then rechnerisch  -- die Tageszählung beginnt 2000; `binnen` gibt davor `offen`
   else AustrianLawLean.Grundlagen.Datum.ofTag (Regel.zpo126.verschiebe (argKalender .offen) true rechnerisch.toTag)
 
-/-- Rechtzeitig ist eine Handlung am Tag `tag` zwischen dem Ereignis `ab` (einschließlich) und dem verschobenen Ende. Für
-Ereignisse vor 2000 rechnet das Modell nicht (`offen`). -/
+/-- Frühjahr 2020: ein `nein` für eine Frist, die am `ab` begann und über den 22. März bis 30. April 2020 lief, wird `offen`, solange
+`tag` nicht nach dem spätesten verlängerten Ende liegt (`GrundverkehrFrist.offenBis`). `verlaengert` ist das nach § 2 Abs 1
+COVID-19-VwBG verlängerte Ende; dazu kommt der Neubeginn am 1. Mai 2020 nach § 1 Abs 1. Vor dem Ereignis bleibt es `nein`. -/
+def mitFruehjahr2020 (ab : AustrianLawLean.Grundlagen.Datum) (tage : Nat) (verlaengert tag : AustrianLawLean.Grundlagen.Datum)
+    (w : Wertung) : Wertung :=
+  let ende := AustrianLawLean.Grundlagen.Datum.plusTage ab tage
+  if AustrianLawLean.Grundlagen.Datum.lt tag ab then w
+  else offenBis w (beruehrt2020 ab ende)
+    (AustrianLawLean.Grundlagen.GrundverkehrFrist.endeAvgOderArt5
+      (spaeter verlaengert (AustrianLawLean.Grundlagen.Datum.plusTage ⟨2020, 5, 1⟩ tage))) tag
+
+/-- Die Rechnung ohne das Frühjahr 2020: rechtzeitig zwischen dem Ereignis `ab` (einschließlich) und dem verschobenen Ende. -/
+def binnenRechnerisch (ab : AustrianLawLean.Grundlagen.Datum) (tage : Nat) (tag : AustrianLawLean.Grundlagen.Datum) : Wertung :=
+  Wertung.ofBool (AustrianLawLean.Grundlagen.Datum.le ab tag &&
+    AustrianLawLean.Grundlagen.Datum.le tag (fristende (AustrianLawLean.Grundlagen.Datum.plusTage ab tage)))
+
+/-- Frist für ein Anbringen: Rechtzeitig zwischen dem Ereignis und dem verschobenen Ende; im Frühjahr 2020 statt `nein` `offen`
+bis zum verlängerten Ende. Für Ereignisse vor 2000 rechnet das Modell nicht (`offen`). -/
 def binnen (ab : AustrianLawLean.Grundlagen.Datum) (tage : Nat) (tag : AustrianLawLean.Grundlagen.Datum) : Wertung :=
   if ab.jahr < 2000 then .offen
-  else Wertung.ofBool (AustrianLawLean.Grundlagen.Datum.le ab tag &&
-    AustrianLawLean.Grundlagen.Datum.le tag (fristende (AustrianLawLean.Grundlagen.Datum.plusTage ab tage)))
+  else mitFruehjahr2020 ab tage (verlaengertAntrag ab (AustrianLawLean.Grundlagen.Datum.plusTage ab tage)) tag (binnenRechnerisch ab tage tag)
+
+/-- Wie `binnen` für eine Frist der Behörde (Entscheidung, Auflage): im Frühjahr 2020 nach § 2 Abs 1 Z 2 verlängert. -/
+def binnenBehoerde (ab : AustrianLawLean.Grundlagen.Datum) (tage : Nat) (tag : AustrianLawLean.Grundlagen.Datum) : Wertung :=
+  if ab.jahr < 2000 then .offen
+  else mitFruehjahr2020 ab tage (verlaengertEntscheidung ab (AustrianLawLean.Grundlagen.Datum.plusTage ab tage)) tag
+    (binnenRechnerisch ab tage tag)
 
 /-- § 14 Abs 3: ein Volksbegehren liegt vor bei mindestens 17.000 Stimmberechtigten (Unterstützer sind Eingabe). -/
 def volksbegehrenSchwelle : Nat := 17000
@@ -145,7 +171,7 @@ def antragAufAbstimmungGenug (unterschriften : Nat) : Bool := decide (antragSchw
 
 /-- § 18 Abs 1, § 42 Abs 1 und § 58 Abs 1: Entscheidung über den Antrag innerhalb von vier Wochen (Ende nach `fristende`, nie vor dem
     Eingang). -/
-def entscheidungRechtzeitig (eingang entscheid : AustrianLawLean.Grundlagen.Datum) : Wertung := binnen eingang 28 entscheid
+def entscheidungRechtzeitig (eingang entscheid : AustrianLawLean.Grundlagen.Datum) : Wertung := binnenBehoerde eingang 28 entscheid
 
 /-- § 52 Abs 2: Das Verlangen auf Volksabstimmung ist binnen sechs Wochen nach der Fassung des Gesetzesbeschlusses zu stellen
     (Annahme: ein Verlangen am Tag der Fassung folgt dem Beschluss). -/
@@ -201,10 +227,7 @@ def abstimmungstagStmk (kundmachung tag : AustrianLawLean.Grundlagen.Datum) (fei
     (Wertung.und (if tag.wochentag = 6 then .ja else feiertag) (Wertung.nicht wahltag))
 
 /-- § 67 Abs 2: die Stimmlisten liegen spätestens am 21. Tag nach der Kundmachung der Verordnung auf (Ende nach `fristende`). -/
-def auflageRechtzeitig (kundmachung auflage : AustrianLawLean.Grundlagen.Datum) : Wertung :=
-  if kundmachung.jahr < 2000 then .offen
-  else Wertung.ofBool (AustrianLawLean.Grundlagen.Datum.le kundmachung auflage &&
-    AustrianLawLean.Grundlagen.Datum.le auflage (fristende (AustrianLawLean.Grundlagen.Datum.plusTage kundmachung 21)))
+def auflageRechtzeitig (kundmachung auflage : AustrianLawLean.Grundlagen.Datum) : Wertung := binnenBehoerde kundmachung 21 auflage
 
 /-- § 70 Abs 1: die Kategorien eines Stimmzettels (`nichtamtlich` ist ein anderer als der amtliche Stimmzettel, `unklar` fasst die Fälle zusammen, in denen nicht eindeutig erkennbar ist, ob „ja“ oder
     „nein“ gestimmt wurde). -/
@@ -250,7 +273,7 @@ def gemeindenAntragGenugAb (stichtag : AustrianLawLean.Grundlagen.Datum) (gemein
   mitFassung ⟨2015, 1, 1⟩ stichtag (decide (gemeindenSchwelle ≤ gemeinden))
 
 /-- Beispiele der Fassungsgrenze: ein Verfahren im Jahr 2014 hat für § 52 keine Antwort, ab dem 1. Jänner 2015 schon. -/
-theorem fassung_grenze :
+theorem fassung_grenze_stmk_volksrechte :
     ergebnisAb ⟨2014, 12, 31⟩ 51 50 = none ∧ ergebnisAb ⟨2015, 1, 1⟩ 51 50 = some .angenommen := by
   decide +kernel
 
@@ -260,10 +283,10 @@ theorem fassung_grenze :
 theorem volksbegehren_grenze : volksbegehrenVorliegt 17000 = true ∧ volksbegehrenVorliegt 16999 = false := by decide
 
 /-- Grenze der Antrags-Schwelle: 50.000 reichen, 49.999 nicht. -/
-theorem antrag_grenze : antragAufAbstimmungGenug 50000 = true ∧ antragAufAbstimmungGenug 49999 = false := by decide
+theorem antrag_grenze_stmk_volksrechte : antragAufAbstimmungGenug 50000 = true ∧ antragAufAbstimmungGenug 49999 = false := by decide
 
 /-- § 52 Abs 1: Gleichstand (50 zu 50) ist weder Annahme noch Ablehnung, die Kundmachung offen. -/
-theorem gleichstand_offen :
+theorem gleichstand_offen_stmk_volksrechte :
     ergebnis 50 50 = .weder ∧ kundzumachen 50 50 = .offen ∧ kundzumachen 51 50 = .ja ∧ kundzumachen 50 51 = .nein := by decide
 
 /-- § 20 bei Kundmachung am 4. Jänner 2027: Beginn am Samstag 24. April `ja`, am 1. Mai `offen` (die beiden Lesarten gehen auseinander),
@@ -284,7 +307,7 @@ theorem abstimmungstag_frist_grenze :
   decide +kernel
 
 /-- § 63 Abs 2: an einem Wahltag ist die Abstimmung ausgeschlossen. -/
-theorem wahltag_ausgeschlossen : abstimmungstagStmk ⟨2027, 1, 4⟩ ⟨2027, 4, 4⟩ .offen .ja = .nein := by decide +kernel
+theorem wahltag_ausgeschlossen_stmk_volksrechte : abstimmungstagStmk ⟨2027, 1, 4⟩ ⟨2027, 4, 4⟩ .offen .ja = .nein := by decide +kernel
 
 /-- § 40: Antrag am 21. Tag nach dem Ereignis ist noch rechtzeitig, am 22. Tag nicht mehr (Montag 1. Februar 2027 ist 21 Tage nach dem
     Montag 11. Jänner 2027); vor dem Ereignis `nein`. -/
@@ -293,8 +316,16 @@ theorem antrag_drei_wochen :
       antragNachJahresfristRechtzeitig ⟨2027, 1, 11⟩ ⟨2026, 1, 1⟩ = .nein := by
   decide +kernel
 
+/-- Frühjahr 2020: Gesetzesbeschluss am 16. März 2020, rechnerisches Ende der sechs Wochen am 27. April: ein Verlangen am 30. April ist
+    `offen`, am 31. Juli 2020 `nein`, am Tag vor dem Beschluss `nein`. -/
+theorem verlangen_fruehjahr2020 :
+    verlangenRechtzeitig ⟨2020, 3, 16⟩ ⟨2020, 4, 30⟩ = .offen ∧ verlangenRechtzeitig ⟨2020, 3, 16⟩ ⟨2020, 7, 31⟩ = .nein ∧
+    verlangenRechtzeitig ⟨2020, 3, 16⟩ ⟨2020, 3, 15⟩ = .nein ∧ entscheidungRechtzeitig ⟨2020, 3, 16⟩ ⟨2020, 4, 15⟩ = .offen ∧
+    antragNachJahresfristRechtzeitig ⟨2020, 3, 16⟩ ⟨2020, 4, 7⟩ = .offen := by
+  decide +kernel
+
 /-- § 70 Abs 1: eindeutig beantwortete Zettel sind gültig, der Zettel mit beiden Kreuzen nicht. -/
-theorem gueltig_grenze : gueltig .ja = true ∧ gueltig .beides = false := by decide
+theorem gueltig_grenze_stmk_volksrechte : gueltig .ja = true ∧ gueltig .beides = false := by decide
 
 /-- § 52 Abs 2 (42 Tage): Fassung am 4. Jänner 2027, Verlangen am Montag 15. Februar 2027 ja, am 16. Februar nein. -/
 theorem verlangen_grenze :
@@ -302,7 +333,7 @@ theorem verlangen_grenze :
   decide +kernel
 
 /-- § 18 Abs 1 (28 Tage): Eingang am 4. Jänner 2027, Entscheidung am 1. Februar ja, am 2. Februar nein. -/
-theorem entscheidung_grenze :
+theorem entscheidung_grenze_stmk_volksrechte :
     entscheidungRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 2, 1⟩ = .ja ∧ entscheidungRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 2, 2⟩ = .nein := by
   decide +kernel
 
@@ -316,6 +347,19 @@ theorem verlangen_feiertag :
 /-- § 59 Abs 1: 50 Gemeinden reichen, 49 nicht (Fassung ab 1. Jänner 2015). -/
 theorem gemeinden_grenze :
     gemeindenAntragGenugAb ⟨2015, 1, 1⟩ 50 = some true ∧ gemeindenAntragGenugAb ⟨2015, 1, 1⟩ 49 = some false := by
+  decide +kernel
+
+/-- Ränder: am Tag des Ereignisses rechtzeitig, vor 2000 `offen`; Auflage am 21. Tag; im Frühjahr 2020 reicht das `offen` bis zum
+    Neubeginn am 1. Mai samt Dauer (Freitag, 12. Juni bzw. 29. Mai 2020). -/
+theorem frist_raender_stmk :
+    verlangenRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 1, 4⟩ = .ja ∧ verlangenRechtzeitig ⟨1999, 12, 31⟩ ⟨2000, 1, 5⟩ = .offen ∧
+    verlangenRechtzeitig ⟨2000, 1, 3⟩ ⟨2000, 1, 4⟩ = .ja ∧ entscheidungRechtzeitig ⟨1999, 12, 31⟩ ⟨2000, 1, 5⟩ = .offen ∧
+    entscheidungRechtzeitig ⟨2000, 1, 3⟩ ⟨2000, 1, 3⟩ = .ja ∧
+    auflageRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 1, 25⟩ = .ja ∧ auflageRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 1, 26⟩ = .nein ∧
+    verlangenRechtzeitig ⟨2020, 3, 16⟩ ⟨2020, 6, 12⟩ = .offen ∧ verlangenRechtzeitig ⟨2020, 3, 16⟩ ⟨2020, 6, 13⟩ = .nein ∧
+    entscheidungRechtzeitig ⟨2020, 3, 16⟩ ⟨2020, 5, 29⟩ = .offen ∧ entscheidungRechtzeitig ⟨2020, 3, 16⟩ ⟨2020, 5, 30⟩ = .nein ∧
+    auflageRechtzeitig ⟨2027, 1, 5⟩ ⟨2027, 1, 26⟩ = .ja ∧ auflageRechtzeitig ⟨2027, 1, 5⟩ ⟨2027, 1, 27⟩ = .nein ∧
+    entscheidungRechtzeitig ⟨2020, 4, 15⟩ ⟨2020, 6, 8⟩ = .offen ∧ auflageRechtzeitig ⟨2020, 4, 15⟩ ⟨2020, 5, 27⟩ = .offen := by
   decide +kernel
 
 end AustrianLawLean.StmkVolksrechteG

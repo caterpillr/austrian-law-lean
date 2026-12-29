@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Fristende
+import AustrianLawLean.Grundlagen.GrundverkehrFrist
 import AustrianLawLean.Grundlagen.Wertung
 
 /-!
@@ -62,6 +63,9 @@ Form (RIS „ab“); § 7 seit 23. Dezember 2021; § 8 unverändert seit 4. Okto
   mit; ein Ende an einem Samstag, Sonntag, Feiertag oder Karfreitag rückt auf den nächsten Werktag, der 24. Dezember zählt nicht dazu
   (`fristende`). Die Tage des Postenlaufes werden eingerechnet (§ 88 Abs 3 LTWO): Die Eingabe ist der Tag des Einlangens. Lesart: § 24
   erfasst auch die Entscheidungsfrist der Landesregierung (§ 6) und die Anfechtung (§ 21).
+* **Frühjahr 2020:** Ob die Fristen dieses Gesetzes unter das COVID-19-Verwaltungsrechtliche Begleitgesetz oder die Regeln für den
+  Verfassungsgerichtshof fielen, ist nicht entschieden: Lief eine Frist über den 22. März bis 30. April 2020, wird aus `nein` bis zum
+  verlängerten Ende `offen`, `ja` bleibt.
 * **Vier Monate (§ 8):** Lesart: Zwischen dem verschobenen und dem rechnerischen Ende ist offen, ob § 88 LTWO den Höchstabstand verlängert.
 * **Anfechtung (§ 21):** `anfechtungFristUndUnterstuetzung` prüft nur Frist und Zahl der Unterstützer; die Form der Unterstützungserklärungen,
   den Bevollmächtigten und den Anfechtungsgrund setzt es voraus (Annahme).
@@ -108,12 +112,13 @@ zur Anfechtung. Eine Abfrage beim Justiz entfällt (Volksabstimmung nach Landesr
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 1, 4, 6, 7, 8, 9, 12, 15, 16, 21, 22, 24 Bgld VolksabstG, keine Rechtssätze | `spannung_beispiel`, `gleichstand_nein`, `entscheidung_grenze`
+-- Modultabelle: §§ 1, 4, 6, 7 Abs 1 bis 3, 8, 9, 12, 15, 16, 21, 22, 24 Bgld VolksabstG, keine Rechtssätze | `spannung_beispiel`, `gleichstand_nein`, `entscheidung_grenze_bgld_abst`
 
 namespace AustrianLawLean.BgldVolksabstG
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Fristende (Regel argKalender)
+open AustrianLawLean.Grundlagen.GrundverkehrFrist (offenBis beruehrt2020 verlaengertAntrag verlaengertEntscheidung spaeter)
 
 /-! ## Fristende -/
 
@@ -123,12 +128,33 @@ def fristende (rechnerisch : AustrianLawLean.Grundlagen.Datum) : AustrianLawLean
   if rechnerisch.jahr < 2000 then rechnerisch  -- die Tageszählung beginnt 2000; `binnen` gibt davor `offen`
   else AustrianLawLean.Grundlagen.Datum.ofTag (Regel.zpo126.verschiebe (argKalender .offen) true rechnerisch.toTag)
 
-/-- Rechtzeitig ist eine Handlung am Tag `tag` zwischen dem Ereignis `ab` (einschließlich) und dem verschobenen Ende. Für
-Ereignisse vor 2000 rechnet das Modell nicht (`offen`). -/
+/-- Frühjahr 2020: ein `nein` für eine Frist, die am `ab` begann und über den 22. März bis 30. April 2020 lief, wird `offen`, solange
+`tag` nicht nach dem spätesten verlängerten Ende liegt (`GrundverkehrFrist.offenBis`). `verlaengert` ist das nach § 2 Abs 1
+COVID-19-VwBG verlängerte Ende; dazu kommt der Neubeginn am 1. Mai 2020 nach § 1 Abs 1. Vor dem Ereignis bleibt es `nein`. -/
+def mitFruehjahr2020 (ab : AustrianLawLean.Grundlagen.Datum) (tage : Nat) (verlaengert tag : AustrianLawLean.Grundlagen.Datum)
+    (w : Wertung) : Wertung :=
+  let ende := AustrianLawLean.Grundlagen.Datum.plusTage ab tage
+  if AustrianLawLean.Grundlagen.Datum.lt tag ab then w
+  else offenBis w (beruehrt2020 ab ende)
+    (AustrianLawLean.Grundlagen.GrundverkehrFrist.endeAvgOderArt5
+      (spaeter verlaengert (AustrianLawLean.Grundlagen.Datum.plusTage ⟨2020, 5, 1⟩ tage))) tag
+
+/-- Die Rechnung ohne das Frühjahr 2020: rechtzeitig zwischen dem Ereignis `ab` (einschließlich) und dem verschobenen Ende. -/
+def binnenRechnerisch (ab : AustrianLawLean.Grundlagen.Datum) (tage : Nat) (tag : AustrianLawLean.Grundlagen.Datum) : Wertung :=
+  Wertung.ofBool (AustrianLawLean.Grundlagen.Datum.le ab tag &&
+    AustrianLawLean.Grundlagen.Datum.le tag (fristende (AustrianLawLean.Grundlagen.Datum.plusTage ab tage)))
+
+/-- Frist für ein Anbringen: Rechtzeitig zwischen dem Ereignis und dem verschobenen Ende; im Frühjahr 2020 statt `nein` `offen`
+bis zum verlängerten Ende. Für Ereignisse vor 2000 rechnet das Modell nicht (`offen`). -/
 def binnen (ab : AustrianLawLean.Grundlagen.Datum) (tage : Nat) (tag : AustrianLawLean.Grundlagen.Datum) : Wertung :=
   if ab.jahr < 2000 then .offen
-  else Wertung.ofBool (AustrianLawLean.Grundlagen.Datum.le ab tag &&
-    AustrianLawLean.Grundlagen.Datum.le tag (fristende (AustrianLawLean.Grundlagen.Datum.plusTage ab tage)))
+  else mitFruehjahr2020 ab tage (verlaengertAntrag ab (AustrianLawLean.Grundlagen.Datum.plusTage ab tage)) tag (binnenRechnerisch ab tage tag)
+
+/-- Wie `binnen` für eine Frist der Behörde (Entscheidung, Auflage): im Frühjahr 2020 nach § 2 Abs 1 Z 2 verlängert. -/
+def binnenBehoerde (ab : AustrianLawLean.Grundlagen.Datum) (tage : Nat) (tag : AustrianLawLean.Grundlagen.Datum) : Wertung :=
+  if ab.jahr < 2000 then .offen
+  else mitFruehjahr2020 ab tage (verlaengertEntscheidung ab (AustrianLawLean.Grundlagen.Datum.plusTage ab tage)) tag
+    (binnenRechnerisch ab tage tag)
 
 /-- § 4 Abs 1: mindestens 12 000 zum Landtag Wahlberechtigte (dieselbe Zahl wie in § 1 Abs 1). -/
 def antragsSchwelle : Nat := 12000
@@ -144,7 +170,20 @@ theorem zusammenzaehlen_reicht : antragStattzugeben (7000 + 5000) .ja = .ja := b
 
 /-- § 6 Abs 1 Satz 1: „innerhalb von vier Wochen“. Der Tag des Eingangs zählt nicht mit, die Frist endet am 28. Tag danach, verschoben nach
     `fristende`. Eine Entscheidung vor dem Eingang ist `nein`. -/
-def entscheidungRechtzeitig (eingang entscheid : AustrianLawLean.Grundlagen.Datum) : Wertung := binnen eingang 28 entscheid
+def entscheidungRechtzeitig (eingang entscheid : AustrianLawLean.Grundlagen.Datum) : Wertung := binnenBehoerde eingang 28 entscheid
+
+/-- § 7 Abs 1: Die Landesregierung ordnet die Volksabstimmung innerhalb von zwei Wochen ab Rechtskraft der Entscheidung nach § 6
+    Abs 2 durch Verordnung an (Fristende wie oben; im Frühjahr 2020 `offen` statt `nein`). -/
+def anordnungRechtzeitig (rechtskraft verordnung : AustrianLawLean.Grundlagen.Datum) : Wertung := binnenBehoerde rechtskraft 14 verordnung
+
+/-- § 7 Abs 1 (Fassung seit 23. Dezember 2021). -/
+def anordnungRechtzeitigAb (stichtag rechtskraft verordnung : AustrianLawLean.Grundlagen.Datum) : Option Wertung :=
+  if AustrianLawLean.Grundlagen.Datum.le ⟨2021, 12, 23⟩ stichtag then some (anordnungRechtzeitig rechtskraft verordnung) else none
+
+/-- § 7 Abs 1: Rechtskraft am 4. Jänner 2027, der 14. Tag ist Montag, der 18. Jänner. -/
+theorem anordnung_grenze :
+    anordnungRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 1, 18⟩ = .ja ∧ anordnungRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 1, 19⟩ = .nein := by
+  decide +kernel
 
 /-- Ein Tag ist als Abstimmungstag zulässig, wenn er ein Sonntag ist (§ 7 Abs 2 lit a). Ist er keiner, entscheidet der öffentliche Ruhetag
     (Lesart: gesetzlicher Feiertag), eine Eingabe. Zusätzlich darf an dem Tag keine Wahl in einen allgemeinen Vertretungskörper stattfinden
@@ -244,7 +283,7 @@ def aufschubAngezeigtRechtzeitigAb (stichtag beschluss anzeige : AustrianLawLean
   mitFassung ⟨2005, 7, 27⟩ stichtag (aufschubAngezeigtRechtzeitig beschluss anzeige)
 
 /-- Beispiele der Fassungsgrenze: ein Verfahren von 2004 hat noch keine Antwort; ab dem 27. Juli 2005 gilt die Regel. -/
-theorem fassung_grenze :
+theorem fassung_grenze_bgld_abst :
     antragStattzugebenAb ⟨2004, 12, 31⟩ 12000 .ja = none ∧ antragStattzugebenAb ⟨2005, 7, 27⟩ 12000 .ja = some .ja := by
   decide +kernel
 
@@ -260,14 +299,14 @@ theorem eindeutig_ja : kundmachungWortlaut 10 6 2 = .ja := by decide +kernel
 theorem gleichstand_nein : kundmachungWortlaut 100 4 4 = .nein := by decide +kernel
 
 /-- Grenze der Unterschriften: 12 000 gültige reichen, 11 999 nicht. -/
-theorem antrag_grenze : antragStattzugeben 12000 .ja = .ja ∧ antragStattzugeben 11999 .ja = .nein := by decide +kernel
+theorem antrag_grenze_bgld_abst : antragStattzugeben 12000 .ja = .ja ∧ antragStattzugeben 11999 .ja = .nein := by decide +kernel
 
 /-- Grenze der Anfechtung: 200 Unterstützer reichen, 199 nicht. -/
 theorem anfechtung_unterstuetzung_grenze :
     anfechtungFristUndUnterstuetzung 200 .ja = .ja ∧ anfechtungFristUndUnterstuetzung 199 .ja = .nein := by decide +kernel
 
 /-- Entscheidungsfrist (§ 6 Abs 1): Eingang am Montag 4. Jänner 2027, der 28. Tag ist der Montag 1. Februar 2027, der 29. ist zu spät. -/
-theorem entscheidung_grenze :
+theorem entscheidung_grenze_bgld_abst :
     entscheidungRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 2, 1⟩ = .ja ∧ entscheidungRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 2, 2⟩ = .nein := by
   decide +kernel
 
@@ -283,6 +322,13 @@ theorem anfechtung_grenze :
     anfechtungRechtzeitig ⟨2026, 12, 17⟩ ⟨2026, 12, 24⟩ = .ja ∧ anfechtungRechtzeitig ⟨2026, 12, 17⟩ ⟨2026, 12, 28⟩ = .nein ∧
     anfechtungRechtzeitig ⟨2026, 12, 19⟩ ⟨2026, 12, 28⟩ = .ja ∧ anfechtungRechtzeitig ⟨2026, 12, 19⟩ ⟨2026, 12, 29⟩ = .nein ∧
     anfechtungRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 1, 3⟩ = .nein := by
+  decide +kernel
+
+/-- Frühjahr 2020: Kundmachung am 16. März 2020, eine Woche später Ende: eine Anfechtung am 30. April ist `offen`, am 1. September
+    `nein`; die Anzeige vom 15. März (vor dem Beschluss) bleibt `nein`. -/
+theorem fruehjahr2020_beispiel :
+    anfechtungRechtzeitig ⟨2020, 3, 16⟩ ⟨2020, 4, 30⟩ = .offen ∧ anfechtungRechtzeitig ⟨2020, 3, 16⟩ ⟨2020, 9, 1⟩ = .nein ∧
+    aufschubAngezeigtRechtzeitig ⟨2020, 3, 16⟩ ⟨2020, 3, 15⟩ = .nein ∧ entscheidungRechtzeitig ⟨2020, 3, 16⟩ ⟨2020, 4, 30⟩ = .offen := by
   decide +kernel
 
 /-- § 8: Ein Abstimmungstag vor dem Beharrungsbeschluss ist keiner. -/
@@ -305,9 +351,23 @@ theorem kundmachung_vierzehn_tage : kundmachungAmVierzehnTage ⟨2027, 1, 10⟩ 
 theorem sonntag_zulaessig : abstimmungstagZulaessig ⟨2027, 1, 10⟩ .offen .nein = .ja := by decide +kernel
 
 /-- § 7 Abs 3: Eine Wahl am Sonntag schließt den Abstimmungstag aus. -/
-theorem wahltag_ausgeschlossen : abstimmungstagZulaessig ⟨2027, 1, 10⟩ .ja .ja = .nein := by decide +kernel
+theorem wahltag_ausgeschlossen_bgld_abst : abstimmungstagZulaessig ⟨2027, 1, 10⟩ .ja .ja = .nein := by decide +kernel
 
 /-- § 15 Abs 2: eindeutig beantwortete Zettel sind gültig, die übrigen nicht. -/
-theorem gueltig_grenze : gueltig .ja = true ∧ gueltig .beides = false := by decide +kernel
+theorem gueltig_grenze_bgld_abst : gueltig .ja = true ∧ gueltig .beides = false := by decide +kernel
+
+/-- Ränder: am Tag des Ereignisses rechtzeitig, vor 2000 `offen`; § 7 Abs 1 ab dem 23. Dezember 2021; im Frühjahr 2020 reicht das
+    `offen` bis zum Neubeginn am 1. Mai samt Dauer (8. Mai bzw. 29. Mai 2020). -/
+theorem frist_raender_bgld_abst :
+    anfechtungRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 1, 4⟩ = .ja ∧ anfechtungRechtzeitig ⟨1999, 12, 31⟩ ⟨2000, 1, 5⟩ = .offen ∧
+    anfechtungRechtzeitig ⟨2000, 1, 3⟩ ⟨2000, 1, 4⟩ = .ja ∧ entscheidungRechtzeitig ⟨1999, 12, 31⟩ ⟨2000, 1, 5⟩ = .offen ∧
+    entscheidungRechtzeitig ⟨2000, 1, 3⟩ ⟨2000, 1, 3⟩ = .ja ∧
+    anordnungRechtzeitigAb ⟨2021, 12, 22⟩ ⟨2027, 1, 4⟩ ⟨2027, 1, 18⟩ = none ∧
+    anordnungRechtzeitigAb ⟨2021, 12, 23⟩ ⟨2027, 1, 4⟩ ⟨2027, 1, 18⟩ = some .ja ∧
+    anfechtungRechtzeitig ⟨2020, 3, 16⟩ ⟨2020, 5, 8⟩ = .offen ∧ anfechtungRechtzeitig ⟨2020, 3, 16⟩ ⟨2020, 5, 9⟩ = .nein ∧
+    entscheidungRechtzeitig ⟨2020, 3, 16⟩ ⟨2020, 5, 29⟩ = .offen ∧ entscheidungRechtzeitig ⟨2020, 3, 16⟩ ⟨2020, 5, 30⟩ = .nein ∧
+    anordnungRechtzeitig ⟨2027, 1, 5⟩ ⟨2027, 1, 19⟩ = .ja ∧ anordnungRechtzeitig ⟨2027, 1, 5⟩ ⟨2027, 1, 20⟩ = .nein ∧
+    entscheidungRechtzeitig ⟨2020, 4, 15⟩ ⟨2020, 6, 8⟩ = .offen ∧ anordnungRechtzeitig ⟨2020, 4, 24⟩ ⟨2020, 5, 20⟩ = .offen := by
+  decide +kernel
 
 end AustrianLawLean.BgldVolksabstG

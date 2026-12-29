@@ -36,7 +36,7 @@ theorem frage_sbg_geschenk : SbgGVBG.Pflichten.einordnen true .nein .nein = some
 /-- **Frage:** Sie arbeiten bei einer Salzburger Gemeinde und leisten an einem Sonntag eine angeordnete Überstunde. Bekommen Sie
 dafür einen Freizeitausgleich?
 **Antwort:** Nein. An Sonn- und Feiertagen sieht das Gesetz keinen Freizeitausgleich vor (§ 30 Abs 2 bis 4). -/
-theorem frage_sbg_sonntag :
+theorem frage_sbg_gemeinde_sonntag :
     SbgGVBG.Mehrdienst.freizeitMinuten ⟨2027, 3, 7⟩ .ueberstunde true false false false 60 = some 0 := by decide +kernel
 
 /-- **Frage:** Eine Überstunde an einem Werktag wird in einer Salzburger Gemeinde nur in Freizeit ausgeglichen. Ihre Stunden sind nicht

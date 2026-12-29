@@ -18,7 +18,7 @@ open AustrianLawLean.BgldVolksabstG in
 /-- **Frage:** Reichen im Burgenland 12.000 gültige Unterschriften, damit die Landesregierung eine Volksabstimmung über einen Landtagsbeschluss
     anordnen muss?
     **Antwort:** Ja, wenn der Antrag auch formgerecht ist und kein Ausnahmefall nach § 1 Abs 2 vorliegt (§ 4 Abs 1, § 6 Abs 2 des Burgenländischen Volksabstimmungsgesetzes). Unter 12.000 Unterschriften
-    ist der Antrag abzuweisen. Die Form ist im Modell eine Eingabe. -/
+    ist der Antrag abzuweisen. -/
 theorem frage_bgld_antrag : antragStattzugeben 12000 .ja = .ja ∧ antragStattzugeben 11999 .ja = .nein := by decide
 
 open AustrianLawLean.BgldVolksabstG in
@@ -45,7 +45,7 @@ theorem frage_stmk_eintragung : eintragungsbeginnZulaessig ⟨2027, 1, 4⟩ ⟨2
 open AustrianLawLean.StmkVolksrechteG in
 /-- **Frage:** Darf in der Steiermark die Volksabstimmung am Sonntag 4. April 2027 stattfinden, wenn die Verordnung am 4. Jänner 2027 kundgemacht wurde?
     **Antwort:** Ja. Nach § 63 Abs 1 muss der Tag ein Sonntag oder gesetzlicher Feiertag innerhalb von drei Monaten nach der Kundmachung sein;
-    der 4. April 2027 ist ein Sonntag und liegt noch im Zeitraum (Wahltag ausgeschlossen, Eingabe). -/
+    der 4. April 2027 ist ein Sonntag in diesem Zeitraum. An einem Wahltag darf die Abstimmung nicht stattfinden. -/
 theorem frage_stmk_abstimmungstag :
     abstimmungstagStmk ⟨2027, 1, 4⟩ ⟨2027, 4, 4⟩ .offen .nein = .ja := by decide +kernel
 
@@ -54,6 +54,6 @@ open AustrianLawLean.StmkVolksrechteG in
     abgegeben werden?
     **Antwort:** Offen. Eine unbedingte Mehrheit (§ 52 Abs 1) gibt es nicht, angenommen ist er also nicht. Art 72 Abs 7 L-VG verlangt die
     Kundmachung aller nicht abgelehnten Beschlüsse, sagt aber nicht, ob ein Beschluss bei Gleichstand abgelehnt ist. -/
-theorem frage_stmk_gleichstand : ergebnis 50 50 = .weder ∧ kundzumachen 50 50 = .offen := by decide
+theorem frage_stmk_volksabstimmung_gleichstand : ergebnis 50 50 = .weder ∧ kundzumachen 50 50 = .offen := by decide
 
 end AustrianLawLean.Fragen.Volksrechte

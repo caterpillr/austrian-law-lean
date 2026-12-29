@@ -254,7 +254,8 @@ def genehmigungZuErteilen (tag : Datum) (vorgaben hoehe system : Wertung) : Opti
 
 /-- **§ 68 Satz 1**: Gilt eine Genehmigung nach § 24 Abs 3 oder § 32 Abs 3 alter Fassung als Genehmigung nach § 58e? Wenn sie beim
     Inkrafttreten (10. 8. 2024) aufrecht war.
-    @key 20000752/p68/t1/satz1 -/
+    @key 20000752/p68/t1/satz1
+    @key 20000752/p68/t1/satz3 -/
 def altgenehmigungGiltAls58e (nachAltemRecht aufrechtBeimInkrafttreten : Bool) : Bool :=
   nachAltemRecht && aufrechtBeimInkrafttreten
 
@@ -262,7 +263,8 @@ def altgenehmigungGiltAls58e (nachAltemRecht aufrechtBeimInkrafttreten : Bool) :
     Aufwendungen erheblich übersteigen; bei Altgenehmigungen auch, wenn die Voraussetzungen des § 58e Abs 2 fehlen. `nein` heißt nur:
     kein Widerruf nach diesen Sätzen.
     @key 20000752/p58e/abs3
-    @key 20000752/p68/t1/satz2 -/
+    @key 20000752/p68/t1/satz2
+    @key 20000752/p68/t1/satz4 -/
 def zuWiderrufen (tag : Datum) (altgenehmigung : Bool) (voraussetzungenFehlen einnahmenErheblichUeber : Wertung) : Option Wertung :=
   seit ab2024 tag (Wertung.oder einnahmenErheblichUeber (Wertung.und (.ofBool altgenehmigung) voraussetzungenFehlen))
 
