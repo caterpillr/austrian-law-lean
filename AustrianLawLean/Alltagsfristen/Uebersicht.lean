@@ -1,4 +1,7 @@
 import AustrianLawLean.ASVG.Faelligkeit58
+import AustrianLawLean.ASVG.Beitragszeiten225
+import AustrianLawLean.ASVG.Ersatzzeiten227
+import AustrianLawLean.ASVG.VersicherungsmonatPension231
 import AustrianLawLean.ASVG.Rentenanfall204
 import AustrianLawLean.ASVG.Rueckforderung69
 import AustrianLawLean.ASVG.Eintreibung64
@@ -271,7 +274,7 @@ Gelesen am 25. Dezember 2026 (RIS Justiz).
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Zeilen der Übersichtsseite Fristen im Alltag | `dauer_passt_ktn_pflege_lager`, `dauer_passt_landeskuendigung`, `dauer_passt_ooe_karenzurlaub_pflege`, `dauer_passt_ooe_freijahr`, `dauer_passt_katastrophenhilfe`, `dauer_passt_landesbewerbung`, `dauer_passt_ooeWasserAusnahme`, `dauer_passt_sbg_tageseltern`, `dauer_passt_jagd_widerspruch`, `dauer_passt_jagd_kaution`, `dauer_passt_karenz_kinderzulage`, `dauer_passt_karenz_spaeter_klima_zuschuss`, `dauer_passt_stmk_wohnbelege`, `sbg_kinderschutzkonzept_bestand`, `dauer_passt_vertragsbedienstete_laender`, `frei_passt_vertragsbedienstete_laender`, `dauer_passt_vbgBauschaden`, `dauer_passt_verwaltung`, `dauer_passt_gericht`, `dauer_passt_notweg`, `dauer_passt_neue`, `frei_passt_verwaltung`, `frei_passt_gericht`, `frei_passt_privatrecht`, `grenze_neue_zeilen`, `grenze_privatrecht`, `dauer_passt_firma`, `dauer_passt_elternschaft`, `dauer_passt_familienbeihilfe`, `wirkt_karenz_ablehnung`, `frei_passt_elternschaft`, `frei_passt_firma`, `jahresabschluss_covid_tabelle`, `jahresabschluss_covid_dauer`, `dauer_passt_behoerde_gericht`, `dauer_passt_versicherung`, `dauer_passt_wohnen`, `dauer_passt_arbeit_familie`, `dauer_passt_hinterbliebene`, `frei_passt_nachhol_behoerde`, `frei_passt_nachhol_privat`, `beispiel_voranmeldung`, `arbeitszeit_hinweise`, `wirkt_grundverkehr`, `frei_passt_grundverkehr`, `dauer_passt_schulwiderspruch`, `dauer_passt_schugbkvWiderspruch`, `dauer_passt_schugbkvFernbleiben`, `wirkt_theoriepruefung`, `wirkt_code111Anrechnung`, `wirkt_pruefungsabsage`, `dauer_passt_spital_tirol`, `dauer_passt_spital_zinsen`, `dauer_passt_wahl`, `wirkt_verlustbestaetigung`, `wirkt_auslandsfuehrerschein`, `wirkt_einreise`, `wirkt_internationaler_fuehrerschein`, `sozialversicherung_klage`, `dauer_passt_zivildienst_wetten_zufahrt`, `dauer_passt_stmk_bgld`, `dauer_passt_jagdschutz_gemeindegut`, `dauer_passt_strassenrecht`, `dauer_passt_sozialversicherung`, `dauer_passt_stmk_gemeindedienst`, `dauer_passt_rhpg`, `dauer_passt_muster`, `dauer_passt_halbl`, `dauer_passt_orgh_aufrechnung`, `beispiel_arbeitslosKind`, `beispiel_wohnsitz`
+-- Modultabelle: Zeilen der Übersichtsseite Fristen im Alltag | `dauer_passt_ktn_pflege_lager`, `dauer_passt_landeskuendigung`, `dauer_passt_ooe_karenzurlaub_pflege`, `dauer_passt_ooe_freijahr`, `dauer_passt_katastrophenhilfe`, `dauer_passt_landesbewerbung`, `dauer_passt_ooeWasserAusnahme`, `dauer_passt_sbg_tageseltern`, `dauer_passt_jagd_widerspruch`, `dauer_passt_jagd_kaution`, `dauer_passt_karenz_kinderzulage`, `dauer_passt_karenz_spaeter_klima_zuschuss`, `dauer_passt_stmk_wohnbelege`, `sbg_kinderschutzkonzept_bestand`, `dauer_passt_vertragsbedienstete_laender`, `frei_passt_vertragsbedienstete_laender`, `dauer_passt_vbgBauschaden`, `dauer_passt_verwaltung`, `dauer_passt_gericht`, `dauer_passt_notweg`, `dauer_passt_neue`, `frei_passt_verwaltung`, `frei_passt_gericht`, `frei_passt_privatrecht`, `grenze_neue_zeilen`, `grenze_privatrecht`, `dauer_passt_firma`, `dauer_passt_elternschaft`, `dauer_passt_familienbeihilfe`, `wirkt_karenz_ablehnung`, `frei_passt_elternschaft`, `frei_passt_firma`, `jahresabschluss_covid_tabelle`, `jahresabschluss_covid_dauer`, `dauer_passt_behoerde_gericht`, `dauer_passt_versicherung`, `dauer_passt_wohnen`, `dauer_passt_arbeit_familie`, `dauer_passt_hinterbliebene`, `frei_passt_nachhol_behoerde`, `frei_passt_nachhol_privat`, `beispiel_voranmeldung`, `arbeitszeit_hinweise`, `wirkt_grundverkehr`, `frei_passt_grundverkehr`, `dauer_passt_schulwiderspruch`, `dauer_passt_schugbkvWiderspruch`, `dauer_passt_schugbkvFernbleiben`, `wirkt_theoriepruefung`, `wirkt_code111Anrechnung`, `wirkt_pruefungsabsage`, `dauer_passt_spital_tirol`, `dauer_passt_spital_zinsen`, `dauer_passt_wahl`, `wirkt_verlustbestaetigung`, `wirkt_auslandsfuehrerschein`, `wirkt_einreise`, `wirkt_internationaler_fuehrerschein`, `sozialversicherung_klage`, `dauer_passt_zivildienst_wetten_zufahrt`, `dauer_passt_stmk_bgld`, `dauer_passt_jagdschutz_gemeindegut`, `dauer_passt_strassenrecht`, `dauer_passt_sozialversicherung`, `dauer_passt_pensionsversicherung8`, `dauer_passt_stmk_gemeindedienst`, `dauer_passt_rhpg`, `dauer_passt_muster`, `dauer_passt_halbl`, `dauer_passt_orgh_aufrechnung`, `beispiel_arbeitslosKind`, `beispiel_wohnsitz`
 
 namespace AustrianLawLean.Alltagsfristen.Uebersicht
 
@@ -409,6 +412,9 @@ inductive Zeile
   | weiterPensionAntrag
   | selbstGeringfuegigAntrag
   | beitragGeringfuegig
+  | freiwilligeZwoelfMonate
+  | nachkaufZahlen
+  | nachentrichtung68aZahlen
   | krankmeldung
   | versPolizze
   | versGruppe
@@ -731,6 +737,9 @@ def dauer : Zeile → Dauer
   | .weiterPensionAntrag => .monate 6
   | .selbstGeringfuegigAntrag => .wochen 6
   | .beitragGeringfuegig => .monate 2
+  | .freiwilligeZwoelfMonate => .monate 12
+  | .nachkaufZahlen => .monate 3
+  | .nachentrichtung68aZahlen => .monate 3
   | .krankmeldung => .wochen 1
   | .wiedereingliederungAntreten => .monate 1
   | .sbgWiedereingliederungAntreten => .monate 1
@@ -1016,6 +1025,9 @@ inductive Beginn
   | ausscheidenPension
   | beginnGeringfuegig
   | ablaufBeitragsmonat
+  | ablaufBeitragszeitraum
+  | verstaendigungNachkauf
+  | vorschreibungBeitraege
   | beginnArbeitsunfaehigkeit
   | widerrufZivildienst
   | eintrittZivildienstpflicht
@@ -1235,6 +1247,9 @@ def beginn : Zeile → Beginn
   | .weiterPensionAntrag => .ausscheidenPension
   | .selbstGeringfuegigAntrag => .beginnGeringfuegig
   | .beitragGeringfuegig => .ablaufBeitragsmonat
+  | .freiwilligeZwoelfMonate => .ablaufBeitragszeitraum
+  | .nachkaufZahlen => .verstaendigungNachkauf
+  | .nachentrichtung68aZahlen => .vorschreibungBeitraege
   | .krankmeldung => .beginnArbeitsunfaehigkeit
   | .wiedereingliederungAntreten => .endeArbeitsunfaehigkeit
   | .sbgWiedereingliederungAntreten => .endeArbeitsunfaehigkeit
@@ -1398,7 +1413,7 @@ def frei : Zeile → Frei
   | .jahresabschlussAufstellen | .jahresabschlussEinreichen => .ohneHeiligabend
   | .mieterKuendigung => .keine
   | .arbeitnehmerveranlagung | .kreditRuecktritt | .kuendigungsentschaedigung | .bbpgErhoehungAntrag => .nichtErfasst
-  | .jahresabschlussVersammlung | .teilzeitAnkuendigen | .karenzAustritt | .bbpgVersorgungAntrag | .selbstKrankenNahtlos | .weiterPensionAntrag | .selbstGeringfuegigAntrag | .beitragGeringfuegig | .krankmeldung | .wiedereingliederungAntreten | .sbgWiedereingliederungAntreten | .seilbahnPruefung | .seilbahnPruefungVerlaengerung | .sbgPflegekarenzAntrag | .ooeKarenzurlaubPflegeAntrag | .ooeFreijahrAntrag => .offen
+  | .jahresabschlussVersammlung | .teilzeitAnkuendigen | .karenzAustritt | .bbpgVersorgungAntrag | .selbstKrankenNahtlos | .weiterPensionAntrag | .selbstGeringfuegigAntrag | .beitragGeringfuegig | .freiwilligeZwoelfMonate | .nachkaufZahlen | .nachentrichtung68aZahlen | .krankmeldung | .wiedereingliederungAntreten | .sbgWiedereingliederungAntreten | .seilbahnPruefung | .seilbahnPruefungVerlaengerung | .sbgPflegekarenzAntrag | .ooeKarenzurlaubPflegeAntrag | .ooeFreijahrAntrag => .offen
   | .geldstrafeZahlen | .steuerNachzahlung | .finanzAufhebung => .auchHeiligabend
   | .versaeumungWiderspruch | .exekutionEinspruch | .exekutionRekurs | .versRuecktritt | .erstpraemie | .folgepraemie | .versKlage | .versVerjaehrung | .wegBeschluss | .wegVerwaltung | .mietErsatz | .mieterAufwand | .vermieterSchaden | .aufteilung => .ohneHeiligabend
   | .abfertigungErklaerung | .bvKasseBeitritt | .bvKasseAufforderung | .abfertigungTod | .selbstKasseWaehlen | .selbstBeitragWeiter | .selbstFreiwillig | .selbstErklaerung => .ohneHeiligabend
@@ -2337,6 +2352,18 @@ theorem dauer_passt_sozialversicherung :
     ASVG.FreiwilligeVersicherung16.beitragsFristEnde19a ⟨2027, 1, 11⟩ =
       ASVG.FreiwilligeVersicherung16.monatsletzter
         ((dauer .beitragGeringfuegig).ab (ASVG.FreiwilligeVersicherung16.monatsletzter ⟨2027, 1, 11⟩)) := by decide +kernel
+
+/-- Pensionsversicherung: freiwillige Beiträge binnen zwölf Monaten (§ 225 Abs 1 Z 3 ASVG), Nachkauf von Schul- und Studienzeiten
+    ohne Teilbeträge binnen drei Monaten (§ 227 Abs 4 Z 2 ASVG), verjährte Beiträge nach dem Stichtag binnen drei Monaten ab
+    Vorschreibung (§ 230 Abs 2 lit c ASVG). Am rechnerisch letzten Tag ist man in der Frist. -/
+theorem dauer_passt_pensionsversicherung8 :
+    ASVG.Beitragszeiten225.binnenZwoelfMonaten (Grundlagen.Fristende.argKalender .offen) ⟨2027, 1, 11⟩
+      ((dauer .freiwilligeZwoelfMonate).ab ⟨2027, 1, 11⟩) none = .ja ∧
+    ASVG.Ersatzzeiten227.neuFestsetzung (Grundlagen.Fristende.argKalender .offen) false .nein ⟨2027, 1, 11⟩
+      (some ((dauer .nachkaufZahlen).ab ⟨2027, 1, 11⟩)) ⟨2027, 6, 1⟩ = .nein ∧
+    ASVG.VersicherungsmonatPension231.unwirksamNach230 (Grundlagen.Fristende.argKalender .offen)
+      ((dauer .nachentrichtung68aZahlen).ab ⟨2027, 1, 11⟩) ⟨2027, 2, 1⟩ false
+      (some (.nachentrichtung68a ⟨2027, 1, 11⟩)) = .nein := by decide +kernel
 
 /-- Salzburger Landesdienst, § 22b Abs 5 L-VBG: ein Monat nach dem Ende des Anlassfalles. -/
 theorem dauer_passt_sbgWiedereingliederungAntreten :

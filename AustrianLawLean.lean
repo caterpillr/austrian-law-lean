@@ -640,6 +640,7 @@ import AustrianLawLean.ASVG.Beitragsgrundlage
 import AustrianLawLean.ASVG.BeitragsgrundlageAllaussagen
 import AustrianLawLean.ASVG.Beitragshaftung67
 import AustrianLawLean.ASVG.Beitragssaetze51
+import AustrianLawLean.ASVG.Beitragszeiten225
 import AustrianLawLean.ASVG.Bemessung181a
 import AustrianLawLean.ASVG.BemessungKrankengeld
 import AustrianLawLean.ASVG.BemessungUnfall
@@ -648,6 +649,7 @@ import AustrianLawLean.ASVG.Dienstgeberhaftung
 import AustrianLawLean.ASVG.Dienstgebermeldung34
 import AustrianLawLean.ASVG.Eintreibung64
 import AustrianLawLean.ASVG.Entgelt49
+import AustrianLawLean.ASVG.Ersatzzeiten227
 import AustrianLawLean.ASVG.Faelligkeit58
 import AustrianLawLean.ASVG.Formalversicherung21
 import AustrianLawLean.ASVG.FreiwilligeVersicherung16
@@ -668,6 +670,7 @@ import AustrianLawLean.ASVG.Leistungszustaendigkeit126
 import AustrianLawLean.ASVG.Lohnabzug60
 import AustrianLawLean.ASVG.Meldungen
 import AustrianLawLean.ASVG.Mutterschaft157
+import AustrianLawLean.ASVG.NeutraleZeiten234
 import AustrianLawLean.ASVG.Pensionsanpassung2027
 import AustrianLawLean.ASVG.Pflichtversicherung
 import AustrianLawLean.ASVG.Rehabilitationsgeld143a
@@ -689,10 +692,13 @@ import AustrianLawLean.ASVG.Verjaehrung68
 import AustrianLawLean.ASVG.Versehrtenrente
 import AustrianLawLean.ASVG.VersicherungsBeginn10
 import AustrianLawLean.ASVG.VersicherungsEnde11
+import AustrianLawLean.ASVG.VersicherungsfallPension223
+import AustrianLawLean.ASVG.VersicherungsmonatPension231
 import AustrianLawLean.ASVG.Verzugszinsen59
 import AustrianLawLean.ASVG.Vollversicherung4
 import AustrianLawLean.ASVG.Vorsorge132
 import AustrianLawLean.ASVG.Wartezeit124
+import AustrianLawLean.ASVG.WartezeitPension236
 import AustrianLawLean.ASVG.Wiedereingliederung143d
 import AustrianLawLean.ASVG.Wochengeld
 import AustrianLawLean.ASVG.Zahn153
@@ -2591,6 +2597,7 @@ import AustrianLawLean.Fragen.Patientenrechte
 import AustrianLawLean.Fragen.Pensionskasse
 import AustrianLawLean.Fragen.PensionskasseErtrag
 import AustrianLawLean.Fragen.PensionsleistungenAllaussagen
+import AustrianLawLean.Fragen.PensionZeiten
 import AustrianLawLean.Fragen.Personenstand
 import AustrianLawLean.Fragen.Pflege
 import AustrianLawLean.Fragen.Pflegegeld
