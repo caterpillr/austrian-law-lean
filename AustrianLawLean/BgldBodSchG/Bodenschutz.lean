@@ -52,7 +52,7 @@ Nicht abgefragt.
   für lit f; das Verbot bei durchgefrorenen Böden in Abs 2 gilt nur für Klärschlamm, nicht für Müllkompost.
 * `strafe_grenzen`: Die Geldstrafe nach § 15 Abs 1 liegt zwischen 145 und 7.300 Euro, nach Abs 2 zwischen 36
   und 2.200 Euro; die Grenzen sind beidseitig gesetzt (14 500 Cent ja, 14 499 nein; 730 000 Cent ja,
-  730 001 nein).
+  730 001 nein; Abs 2: 3 600 Cent ja, 3 599 nein; 220 000 Cent ja, 220 001 nein).
 
 ## Nicht modelliert
 
@@ -68,9 +68,12 @@ Nicht abgefragt.
 * § 8 und § 9 (Lieferschein, Abnehmerverzeichnis, Aufbewahrungsfrist von zehn Jahren nach § 15 Abs 1 lit e).
 * § 3 und § 4 (Düngung, Gülle und Jauche, Düngeverordnung): Wortlaut, nicht gerechnet; nur die Strafbestimmung
   § 15 Abs 2 ist im Muster angelegt, die Einzeltatbestände nicht.
-* § 10 bis § 13 (Verordnung, Ausnahme-Befugnisse, Überwachungsprogramm, Versuche und Beratung), § 14 (Behörden),
+* § 10 (Verordnung zu Abs 1 lit a bis g), § 11 (Befehls- und Zwangsgewalt), § 12 (Kontrolle des Belastungsgrades,
+  Bodenschutzprogramm), § 13 (Versuche und Beratung), § 14 (Behörden),
   § 16 (Inkrafttreten: §§ 6, 8, 9 am 1. 1. 1991; § 14 nach Fassung LGBl. Nr. 63/2018 am Tag nach Kundmachung).
 * Die Ersatzfreiheitsstrafe nach § 15 Abs 1 (vier Tage bis sechs Wochen): nicht modelliert.
+* Die Befristung nach § 5 Abs 3 ist als ganze Zahl von Jahren eingegeben; Bruchteile (drei Jahre und sechs
+  Monate) sind nicht darstellbar.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -112,7 +115,8 @@ structure Flaeche where
   /-- § 7 Abs 1 lit b: die Frist „mindestens vier Wochen vor der ersten Mahd … bis vor der letzten Nutzung“
   ist für diese Fläche erfüllt. Lesart und Tatfrage: offen (siehe „Nicht modelliert“). -/
   mahdFensterAktiv : Bool
-  /-- § 7 Abs 1 lit c: wassergesättigt oder mit Schnee bedeckt. -/
+  /-- § 7 Abs 1 lit c: wassergesättigt oder mit Schnee bedeckt. Lesart: „oder“, jeder der beiden Umstände
+  verbietet allein (der Wortlaut „und“ ließe auch die Lesart beider Umstände zu; offen). -/
   wassergesaettigtOderSchnee : Bool
   /-- § 7 Abs 1 lit d: Feldfutter steht auf dem Boden. -/
   feldfutter : Bool
@@ -188,6 +192,11 @@ def rahmenAbs2 : Rahmen := { minCent := 3600, maxCent := 220000 }
 /-- Eine Geldstrafe in Cent liegt im Rahmen, wenn beide Grenzen gelten. -/
 def strafeImRahmen (r : Rahmen) (cent : Nat) : Bool :=
   decide (r.minCent ≤ cent) && decide (cent ≤ r.maxCent)
+
+theorem strafe_grenzen_abs2 :
+    strafeImRahmen rahmenAbs2 3600 = true ∧ strafeImRahmen rahmenAbs2 3599 = false ∧
+      strafeImRahmen rahmenAbs2 220000 = true ∧ strafeImRahmen rahmenAbs2 220001 = false := by
+  decide
 
 theorem strafe_grenzen :
     strafeImRahmen rahmenAbs1 14500 = true ∧ strafeImRahmen rahmenAbs1 14499 = false ∧

@@ -5,15 +5,15 @@ Quelle: RIS, Gesamttext in Kraft am 29. Dezember 2026, Lizenz CC BY 4.0. Dokumen
 zitierten Bestimmungen: § 6 `LTI40035642` (seit 1. 1. 2014), § 7 `LTI40007983` (seit 13. 9. 2000),
 § 10 `LTI40039722` (seit 1. 5. 2017). Frühere Fassungen von § 6 (bis 31. 12. 2013) und § 10 (bis
 30. 4. 2017) sind nicht gelesen. Die Funktionen geben die Rechtslage ab diesen
-Daten wieder, nicht die für früher begangene Fälle.
+Daten wieder; für früher begangene Fälle sind sie nicht beurteilt.
 
 ## Geltungsbeginn
 
 § 13 (`LTI40039547`) Abs 1: das Gesetz tritt „mit dem Ablauf des Tages der Kundmachung“ in Kraft (in der Fassung ab 13. 9.
 2000; § 13 Abs 2 hebt das Tiroler Feldschutzgesetz, LGBl. Nr. 8/1989, auf). Übergangsregeln für Fälle davor
 gibt es im Gesetz nicht. Die Pflicht des § 6 gilt in der Fassung ab 1. 1. 2014, die Strafdrohung des § 10 in
-der Fassung ab 1. 5. 2017. Für Vorgänge davor gibt das Modell kein Ergebnis (`none`), sondern verweist auf
-die frühere Fassung, die nicht gelesen ist.
+der Fassung ab 1. 5. 2017. Die Höchstbeträge geben für Taten davor `none` (`hoechstCentAb`); für § 6 und § 10
+lit c ist das Modell für Vorgänge davor nicht beurteilt.
 
 § 6 Abs 1: „Grundflächen, die bisher nicht Wald waren, sind bei der Umwandlung in Wald […] entlang der
 Grenze zu fremden landwirtschaftlichen Grundflächen in einer Breite von zehn Metern von forstlichem
@@ -42,8 +42,8 @@ von der Bezirksverwaltungsbehörde mit einer Geldstrafe bis zu 7.000,– Euro zu
 
 ## Rechtsprechung
 
-Nicht abgefragt. Das Modell hängt an keiner Entscheidung; die Fälle, die ein Gericht zu § 7 Abs 4 oder
-§ 10 Abs 1 lit c entschieden hat, sind offen.
+Nicht abgefragt. Das Modell stützt sich auf keine Entscheidung; ob Gerichte § 7 Abs 4 oder § 10 Abs 1 lit c
+anders gelesen haben, ist offen.
 
 ## Befunde
 
@@ -56,9 +56,9 @@ Nicht abgefragt. Das Modell hängt an keiner Entscheidung; die Fälle, die ein G
   nicht mehr; bei Naturverjüngung entscheidet der Überschirmungsgrad von 5/10 (`auftrag_ueberschirmung`).
 * `auftrag_ausschluss_bleibt`: Ist der Auftrag nach § 7 Abs 4 ausgeschlossen, bleibt er es bei jeder
   späteren Frist (Ausschluss ist monoton).
-* `c_strafbar_nur_solange`: Die Verwaltungsübertretung des § 10 Abs 1 lit c gibt es nur, solange ein
-  Auftrag noch erteilt werden darf. Ist er ausgeschlossen, endet die Strafbarkeit nach dieser Litera
-  (Wortlaut „solange“).
+* `c_strafbar_nur_solange`: Die Strafbarkeit nach § 10 Abs 1 lit c verlangt den Verstoß gegen § 6 Abs 1 und,
+  dass ein Auftrag noch erteilt werden darf (Wortlaut „solange“). Ist der Auftrag ausgeschlossen, bleibt der
+  Verstoß nach dieser Litera straflos.
 * `strafe_klaerschlamm_hoechst`: Die Höchststrafe für das Ausbringen von Klärschlamm (7.000 Euro, § 10
   Abs 3) ist die höchste der drei Stufen.
 
@@ -73,7 +73,7 @@ Nicht abgefragt. Das Modell hängt an keiner Entscheidung; die Fälle, die ein G
   Beseitigungsauftrags nach § 7 Abs 1 („innerhalb einer angemessen festzusetzenden Frist“): Tatfrage, nicht modelliert.
 * § 6 und § 10 in ihren früheren Fassungen (vor 1. 1. 2014 und vor 1. 5. 2017): nicht gelesen.
 * § 8 und § 9 (Klärschlamm-Verbot, Entfernungsauftrag): das Verbot ist im Gesetz unbedingt, aber die Frist
-  zur Entfernung ist nicht geregelt; nicht modelliert.
+  verlangt eine von der Behörde im Bescheid angemessen festzusetzende Frist; nicht modelliert.
 * § 10 Abs 4 (Versuch ist strafbar) und Abs 5 (die Geldstrafe fließt der Gemeinde zu), § 11 (Betreten),
   § 12 (Gemeinde, eigener Wirkungsbereich), § 12a (Umsetzung der Richtlinie 86/278/EWG), § 13 (Inkrafttreten,
   Außerkrafttreten des Feldschutzgesetzes 1989).
@@ -99,6 +99,10 @@ structure Grundflaeche where
   umwandlungDurchBewuchs : Bool
   /-- § 6 Abs 1: Abstand des forstlichen Bewuchses zur Grenze, in Zentimetern. -/
   abstandCm : Nat
+  /-- § 6 Abs 1: die Grenze verläuft zu fremden landwirtschaftlichen Grundflächen. -/
+  grenzeZuFremderLandwirtschaft : Bool
+  /-- § 6 Abs 3: Aufforstung (Säen oder Pflanzen) im Unterschied zur Naturverjüngung. -/
+  aufforstung : Bool
   /-- § 6 Abs 2: Verpflichtung durch Gesetz, Verordnung oder Entscheidung. -/
   pflichtDurchGesetzOderBescheid : Bool
   /-- § 6 Abs 2: die Aufforstung ist eine Ersatzaufforstung nach § 18 Forstgesetz 1975. -/
@@ -109,15 +113,19 @@ aufgeforstet, ohne Pflichtaufforstung. -/
 def musterGrundflaeche : Grundflaeche :=
   { bisherKeinWald := true
     umwandlungDurchBewuchs := true
+    grenzeZuFremderLandwirtschaft := true
+    aufforstung := true
     abstandCm := 1000
     pflichtDurchGesetzOderBescheid := false
     ersatzaufforstung := false }
 
-/-- § 6 Abs 1 und 2: die Verpflichtung zur Freihaltung trifft die Grundfläche. Die Ausnahme gilt nur für
-eine Pflichtaufforstung, die keine Ersatzaufforstung ist. -/
+/-- § 6 Abs 1 und 2: die Verpflichtung zur Freihaltung trifft eine bisher nicht bewaldete Grundfläche an
+fremdem landwirtschaftlichem Grund, die durch Aufforstung oder Naturverjüngung umgewandelt wird. Die
+Ausnahme des Abs 2 gilt nur für eine Aufforstung in Erfüllung einer Pflicht, die keine Ersatzaufforstung
+ist; die Naturverjüngung ist nicht befreit. -/
 def verpflichtetNach6 (g : Grundflaeche) : Bool :=
-  g.bisherKeinWald && g.umwandlungDurchBewuchs &&
-    !(g.pflichtDurchGesetzOderBescheid && !g.ersatzaufforstung)
+  g.bisherKeinWald && g.umwandlungDurchBewuchs && g.grenzeZuFremderLandwirtschaft &&
+    !(g.aufforstung && g.pflichtDurchGesetzOderBescheid && !g.ersatzaufforstung)
 
 /-- § 6 Abs 1: die Verpflichtung besteht und der Bewuchs steht näher als zehn Meter an der Grenze. -/
 def mindestabstandVerletzt (g : Grundflaeche) : Bool :=
@@ -129,10 +137,26 @@ theorem mindestabstand_grenze :
       mindestabstandVerletzt { musterGrundflaeche with abstandCm := 1000 } = false := by
   decide
 
-/-- § 6 Abs 2: eine Pflichtaufforstung ist ausgenommen, eine Ersatzaufforstung nicht. -/
+/-- § 6 Abs 2: eine Pflichtaufforstung ist ausgenommen, eine Ersatzaufforstung nicht, eine
+Naturverjüngung in Erfüllung einer Pflicht ebenfalls nicht (Abs 2 nennt nur die Aufforstung). -/
 theorem pflicht_ausgenommen :
     verpflichtetNach6 { musterGrundflaeche with pflichtDurchGesetzOderBescheid := true, abstandCm := 500 }
       = false := by
+  decide
+
+theorem naturverjuengung_nicht_ausgenommen :
+    verpflichtetNach6
+      { musterGrundflaeche with
+        pflichtDurchGesetzOderBescheid := true
+        aufforstung := false
+        abstandCm := 500 } = true := by
+  decide
+
+theorem nicht_fremde_grenze_frei :
+    mindestabstandVerletzt
+      { musterGrundflaeche with
+        grenzeZuFremderLandwirtschaft := false
+        abstandCm := 500 } = false := by
   decide
 
 theorem ersatz_nicht_ausgenommen :
@@ -158,7 +182,8 @@ structure Bewuchsstand where
   aufforstungMonate : Option Nat
   /-- Naturverjüngung: Bewuchs ist nicht angepflanzt, sondern aufgekommen. -/
   naturverjuengung : Bool
-  /-- Überschirmungsgrad der Grundfläche in Zehnteln. -/
+  /-- Höchster bisher erreichter Überschirmungsgrad in Zehnteln („erreicht wurde“: einmal erreicht,
+  bleibt er erreicht, auch wenn der Bewuchs später lichter wird). -/
   ueberschirmungZehntel : Nat
   /-- § 7 Abs 4 lit b: die Grundfläche gilt nach § 4 Abs 2 und 3 Forstgesetz als Wald. -/
   alsWaldGilt : Bool
@@ -190,8 +215,8 @@ theorem auftrag_ueberschirmung :
         { musterBewuchsstand with naturverjuengung := true, ueberschirmungZehntel := 5 } = true := by
   decide
 
-/-- Der Ausschluss bleibt bei jeder späteren Frist bestehen: ist die Frist von fünf Jahren erreicht, bleibt
-der Auftrag ausgeschlossen, wie lang der Zeitraum auch wird. -/
+/-- Für lit a: der Ausschluss bleibt bei jeder späteren Frist bestehen; ist die Frist von fünf Jahren
+erreicht, bleibt der Auftrag ausgeschlossen, wie lang der Zeitraum auch wird. -/
 theorem auftrag_ausschluss_bleibt (m : Nat) (h : 60 ≤ m) :
     auftragAusgeschlossen { musterBewuchsstand with aufforstungMonate := some m } = true := by
   simp [auftragAusgeschlossen, musterBewuchsstand, h]
@@ -231,18 +256,23 @@ theorem hoechst_stichtag :
     hoechstCentAb true Tat.feldfrevel = some 220000 ∧ hoechstCentAb false Tat.feldfrevel = none := by
   decide
 
-/-- § 10 Abs 1 lit c: die Tat ist nur strafbar, solange ein Beseitigungsauftrag nach § 7 Abs 1 noch
-erteilt werden darf. Eingabe ist die Lage nach § 7 Abs 4. -/
-def strafbarLitC (auftragNochMoeglich : Bool) : Bool := auftragNochMoeglich
+/-- § 10 Abs 1 lit c: strafbar ist der Verstoß gegen die Freihaltung nach § 6 Abs 1, und zwar nur, solange
+ein Beseitigungsauftrag nach § 7 Abs 1 erteilt werden darf (Eingaben: Verstoß und „nicht ausgeschlossen“). -/
+def strafbarLitC (verstossGegen6 : Bool) (auftragNochMoeglich : Bool) : Bool :=
+  verstossGegen6 && auftragNochMoeglich
 
-/-- Die Strafbarkeit nach lit c endet genau dann, wenn § 7 Abs 4 den Auftrag ausschließt. -/
-theorem c_strafbar_nur_solange (b : Bewuchsstand) :
-    strafbarLitC (!auftragAusgeschlossen b) = false ↔ auftragAusgeschlossen b = true := by
-  simp [strafbarLitC]
+/-- Die Strafbarkeit nach lit c verlangt den Verstoß und, dass der Auftrag noch möglich ist. -/
+theorem c_strafbar_nur_solange (v a : Bool) :
+    strafbarLitC v (!a) = true ↔ (v = true ∧ a = false) := by
+  cases v <;> cases a <;> simp [strafbarLitC]
 
 theorem c_strafbar_beispiele :
-    strafbarLitC (!auftragAusgeschlossen { musterBewuchsstand with aufforstungMonate := some 59 }) = true ∧
-      strafbarLitC (!auftragAusgeschlossen { musterBewuchsstand with aufforstungMonate := some 60 }) = false := by
+    strafbarLitC (mindestabstandVerletzt { musterGrundflaeche with abstandCm := 500 })
+        (!auftragAusgeschlossen { musterBewuchsstand with aufforstungMonate := some 59 }) = true ∧
+      strafbarLitC (mindestabstandVerletzt { musterGrundflaeche with abstandCm := 500 })
+        (!auftragAusgeschlossen { musterBewuchsstand with aufforstungMonate := some 60 }) = false ∧
+      strafbarLitC (mindestabstandVerletzt musterGrundflaeche)
+        (!auftragAusgeschlossen { musterBewuchsstand with aufforstungMonate := some 59 }) = false := by
   decide
 
 theorem strafe_klaerschlamm_hoechst :
