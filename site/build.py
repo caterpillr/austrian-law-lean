@@ -301,10 +301,22 @@ DIAGRAMM_SEITEN = [
     ("site/polizeikontrolle-diagramm.md", "diagramme/polizeikontrolle.html"),
     ("site/behoerde-diagramme.md", "diagramme/behoerde.html"),
     ("site/strafzettel-diagramm.md", "diagramme/strafzettel.html"),
+    ("site/sozialversicherung-diagramme.md", "diagramme/sozialversicherung.html"),
+    ("site/sv-arbeitsunfall-diagramm.md", "diagramme/sv-arbeitsunfall.html"),
+    ("site/sv-krankengeld-diagramm.md", "diagramme/sv-krankengeld.html"),
+    ("site/sv-tod-diagramm.md", "diagramme/sv-tod.html"),
+    ("site/sv-anmeldung-diagramm.md", "diagramme/sv-anmeldung.html"),
+    ("site/sv-invaliditaet-diagramm.md", "diagramme/sv-invaliditaet.html"),
+    ("site/sv-witwenpension-diagramm.md", "diagramme/sv-witwenpension.html"),
     ("site/kaufen-diagramme.md", "diagramme/kaufen.html"),
     ("site/mangel-diagramm.md", "diagramme/mangel.html"),
     ("site/ruecktritt-diagramm.md", "diagramme/ruecktritt.html"),
     ("site/lieferung-diagramm.md", "diagramme/lieferung.html"),
+    ("site/miete-diagramme.md", "diagramme/miete.html"),
+    ("site/kuendigung-miete-diagramm.md", "diagramme/kuendigung-miete.html"),
+    ("site/befristung-diagramm.md", "diagramme/befristung.html"),
+    ("site/miethoehe-diagramm.md", "diagramme/miethoehe.html"),
+    ("site/abloese-diagramm.md", "diagramme/abloese.html"),
     ("site/bescheid-diagramm.md", "diagramme/bescheid.html"),
     ("site/hinterlegung-diagramm.md", "diagramme/hinterlegung.html"),
     ("site/saeumnis-diagramm.md", "diagramme/saeumnis.html"),
@@ -1923,6 +1935,7 @@ FRAGEN_ZU_DATEI = {"Wohnungseigentum": "Wohnungseigentum", "Mietrecht": "Miete"}
 FRAGEN_GRUPPE = {
     "VerfahrenSozialversicherung": 2,  # AustrianLawLean/Fragen/VerfahrenSozialversicherung.lean (ASVG §§ 361 bis 416)
     "PensionImHeimUndRegress": 2,  # AustrianLawLean/Fragen/PensionImHeimUndRegress.lean (ASVG §§ 105, 324, 332 bis 336)
+    "Landesabgaben": 5,  # AustrianLawLean/Fragen/Landesabgaben.lean (Oö. und Tir. AbgG, Triestingtal-Verband)
     "AusgleichszulageSelbstversicherung": 2,  # AustrianLawLean/Fragen/AusgleichszulageSelbstversicherung.lean (ASVG §§ 18b, 19a, 31c, 292, 293, 367)
     "Starkstromwege": 4,  # AustrianLawLean/Fragen/Starkstromwege.lean (Starkstromwegegesetze: Leitungsrechte, Enteignung, Fristen)
     "BerufsunfaehigkeitHinterbliebene": 2,  # AustrianLawLean/Fragen/BerufsunfaehigkeitHinterbliebene.lean (ASVG §§ 262, 264 bis 266, 269, 273)
@@ -1945,6 +1958,7 @@ FRAGEN_GRUPPE = {
     "SozialunterstuetzungLaender": 2,  # AustrianLawLean/Fragen/SozialunterstuetzungLaender.lean (StWUG § 4, StWUG-DVO §§ 4, 5)
     "Seuchen": 1,  # AustrianLawLean/Fragen/Seuchen.lean (CHlG, TBG, TBG-MeldeV, AIDS-G, GeschlKG)
     "AuslandBeglaubigung": 1,  # AustrianLawLean/Fragen/AuslandBeglaubigung.lean (AUG)
+    "KonsularBeglaubigung": 1,  # AustrianLawLean/Fragen/KonsularBeglaubigung.lean (ApostilleG, KBeglG)
     "Tierzucht": 4,  # AustrianLawLean/Fragen/Tierzucht.lean (Landes-Tierzuchtgesetze: Strafparagraphen der sieben Länder)
     "GemeindedienstSbgBezug": 2, "SchischuleAusbildung": 2, "OoeSozialhilfeTraeger": 2,  # Landesrecht: Gem-VBG Salzburg, Tiroler Schischulgesetz, Oö. SHG
     "HoefeNotwege": 1,  # AustrianLawLean/Fragen/HoefeNotwege.lean (Nachbarrecht, Notweg)
@@ -1961,8 +1975,11 @@ FRAGEN_GRUPPE = {
     "BeitragsschuldenUndHaftung": 2,  # AustrianLawLean/Fragen/BeitragsschuldenUndHaftung.lean (ASVG §§ 60 bis 70a)
     "KrankengeldUndSpital": 2,  # AustrianLawLean/Fragen/KrankengeldUndSpital.lean (ASVG §§ 137 bis 168)
     "TirBSFG": 2,  # AustrianLawLean/Fragen/TirBSFG.lean (Tiroler Bergsportführergesetz, TBSFG §§ 1, 2, 4, 9)
+    "NOeSportG": 2,  # AustrianLawLean/Fragen/NOeSportG.lean (NÖ Sportgesetz §§ 15, 26b, 28)
+    "StBSpGDVO": 2,  # AustrianLawLean/Fragen/StBSpGDVO.lean (StBSpG-DVO §§ 2, 7, 12, 42)
     "Feuerpolizei": 3,  # AustrianLawLean/Fragen/Feuerpolizei.lean (Rauchfangkehrer, Feuerbeschau, Brandschutz in NÖ und Vorarlberg)
     "Krankenbehandlung": 2,  # AustrianLawLean/Fragen/Krankenbehandlung.lean (ASVG §§ 116 bis 135)
+    "Kassenvertrag": 2,  # AustrianLawLean/Fragen/Kassenvertrag.lean (ASVG §§ 131, 343, 348, 350)
     "AbfertigungNeu": 2,  # AustrianLawLean/Fragen/AbfertigungNeu.lean (BMSVG §§ 7, 14 bis 17, 24)
     "Vorsorgekasse": 2,  # AustrianLawLean/Fragen/Vorsorgekasse.lean (BMSVG §§ 25 bis 38)
     "Selbstaendigenvorsorge": 2,  # AustrianLawLean/Fragen/Selbstaendigenvorsorge.lean (BMSVG §§ 47, 52, 55, 58, 62, 64)
@@ -1975,6 +1992,7 @@ FRAGEN_GRUPPE = {
     "StrassenMautVbg": 3,  # AustrianLawLean/Fragen/StrassenMautVbg.lean (Maut, Genossenschaft, öffentlicher Weg in Vorarlberg)
     "GemeindedienstSbgPflichten": 2,  # AustrianLawLean/Fragen/GemeindedienstSbgPflichten.lean
     "Volksrechte": 3,  # AustrianLawLean/Fragen/Volksrechte.lean (Volksbegehren und Volksabstimmung in Burgenland und Steiermark)
+    "VolksrechteSteiermarkGemeinde": 7,  # AustrianLawLean/Fragen/VolksrechteSteiermarkGemeinde.lean (Stmk. Volksrechtegesetz: Gemeinde)
     "MutterschutzOeffentlicherDienst": 2,  # AustrianLawLean/Fragen/MutterschutzOeffentlicherDienst.lean (MSchG §§ 16 bis 37)
     "ArbeitBesondereBerufe": 2,  # AustrianLawLean/Fragen/ArbeitBesondereBerufe.lean (KA-AZG §§ 3, 4, 6, 7; BäckAG §§ 2 bis 9; BZG §§ 2, 4)
     "ArbeitszeitImAlltag": 2,  # AustrianLawLean/Fragen/ArbeitszeitImAlltag.lean (§§ 1 bis 12d AZG)
@@ -2265,6 +2283,7 @@ FRAGEN_GRUPPE = {
     "GaragenUmfang": 6,
     "GaragenTechnik": 6,
     "Verwaltungsvollstreckung": 6,  # AustrianLawLean/Fragen/Verwaltungsvollstreckung.lean (VVG, VEG, KraftlG)
+    "AmtshilfeDienstrecht": 6,  # AustrianLawLean/Fragen/AmtshilfeDienstrecht.lean (DVG 1984, EU-VollstrAHG)
     "Flurverfassung": 2,  # AustrianLawLean/Fragen/Flurverfassung.lean (Landesrecht: Flurverfassung, Zusammenlegung und Agrargemeinschaften)
     "FlurverfassungAbfindung": 2,  # AustrianLawLean/Fragen/FlurverfassungAbfindung.lean (Landesrecht: Abfindung in der Zusammenlegung)
     "FlurverfassungWirkungen": 2,  # AustrianLawLean/Fragen/FlurverfassungWirkungen.lean (Landesrecht: Flurverfassung, Wirkungen und Gemeinschaften)

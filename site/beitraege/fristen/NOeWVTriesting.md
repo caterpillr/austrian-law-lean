@@ -1,0 +1,2 @@
+### Wahlen, Zivildienst, Gewerbe und Weiteres
+| Triestingtal-Wasserverband: als Liegenschaftseigentümer eine Veränderung beim Wasserbezug schriftlich anzeigen (die Frist kann auf Antrag verlängert werden) | 2 Wochen | Eintritt der Änderung | nicht sicher, früher handeln | Verwaltungsstrafe bis 215 Euro möglich | [§ 29 Triestingtal-Verbandsgesetz](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40006258/LNO40006258.html) · [Modell](AustrianLawLean/NOeWVTriesting/Strafen.lean) |

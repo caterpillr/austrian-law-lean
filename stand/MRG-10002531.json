@@ -13,6 +13,10 @@
       "hash": "sha256:5cf195b5ff5626f0daef993e158de0e718501327cf03add65e1f2e98c8eea584",
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
+      "historisch": [
+        "NOR12037203"
+      ],
+      "notiz": "Altfassung NOR12037203 (Abs 4 Z 2 bis 31. Dezember 2001, § 49d Abs 2) in MRG/Anwendungsbereich.lean zitiert.",
       "dateien": [
         "AustrianLawLean/EO/Mietzins382k.lean",
         "AustrianLawLean/Faelle/Altbauwohnung.lean",

@@ -10,8 +10,18 @@ import AustrianLawLean.ZPO.DiagrammVerweise
 import AustrianLawLean.ZPO.DiagrammWiedereinsetzung
 import AustrianLawLean.SPG.DiagrammAusweis
 import AustrianLawLean.VGG.DiagrammMangel
+import AustrianLawLean.ASVG.DiagrammArbeitsunfall
+import AustrianLawLean.ASVG.DiagrammKrankengeld
+import AustrianLawLean.ASVG.DiagrammHinterbliebene
+import AustrianLawLean.ASVG.DiagrammAnmeldung
+import AustrianLawLean.ASVG.DiagrammInvaliditaet
+import AustrianLawLean.ASVG.DiagrammWitwenpension
 import AustrianLawLean.FAGG.DiagrammRuecktritt
 import AustrianLawLean.KSchG.DiagrammLieferung
+import AustrianLawLean.MRG.DiagrammKuendigung
+import AustrianLawLean.MRG.DiagrammBefristung
+import AustrianLawLean.MRG.DiagrammMiethoehe
+import AustrianLawLean.MRG.DiagrammAbloese
 import AustrianLawLean.VStG.DiagrammStrafzettel
 import AustrianLawLean.AVG.DiagrammBescheid
 import AustrianLawLean.ZustG.DiagrammHinterlegung
@@ -115,12 +125,49 @@ def beispiele : List (String × Diagramm) :=
     ("urne-zuhause", Bestattung.Diagramm.diagramm),
     ("wahlen-gemeinde", Wahlen.DiagrammGemeinde.diagramm),
     ("polizeikontrolle", SPG.DiagrammAusweis.diagramm),
+    ("sv-unfall-art", ASVG.DiagrammArbeitsunfall.artDiagramm),
+    ("sv-unfall-unterwegs", ASVG.DiagrammArbeitsunfall.unterwegsDiagramm),
+    ("sv-unfall-rente", ASVG.DiagrammArbeitsunfall.renteDiagramm),
+    ("sv-krankengeld-anspruch", ASVG.DiagrammKrankengeld.anspruchDiagramm),
+    ("sv-krankengeld-dauer", ASVG.DiagrammKrankengeld.dauerDiagramm),
+    ("sv-krankengeld-wieder", ASVG.DiagrammKrankengeld.wiederDiagramm),
+    ("sv-tod-wer", ASVG.DiagrammHinterbliebene.werDiagramm),
+    ("sv-tod-partner", ASVG.DiagrammHinterbliebene.partnerDiagramm),
+    ("sv-tod-familie", ASVG.DiagrammHinterbliebene.familieDiagramm),
+    ("sv-tod-antrag", ASVG.DiagrammHinterbliebene.antragDiagramm),
+    ("sv-anmeldung-art", ASVG.DiagrammAnmeldung.artDiagramm),
+    ("sv-anmeldung-tun", ASVG.DiagrammAnmeldung.tunDiagramm),
+    ("sv-invalid-pension", ASVG.DiagrammInvaliditaet.ivDiagramm),
+    ("sv-invalid-dauer", ASVG.DiagrammInvaliditaet.dauerDiagramm),
+    ("sv-invalid-schutz", ASVG.DiagrammInvaliditaet.schutzDiagramm),
+    ("sv-witwen-stand", ASVG.DiagrammWitwenpension.standDiagramm),
+    ("sv-witwen-ehe", ASVG.DiagrammWitwenpension.eheDiagramm),
+    ("sv-witwen-geschieden", ASVG.DiagrammWitwenpension.geschiedenDiagramm),
     ("kaufen-art", VGG.DiagrammMangel.artDiagramm),
     ("kaufen-maengel", VGG.DiagrammMangel.fristDiagramm),
     ("kaufen-behelfe", VGG.DiagrammMangel.behelfDiagramm),
     ("kaufen-privat", VGG.DiagrammMangel.privatDiagramm),
     ("lieferung", KSchG.DiagrammLieferung.diagramm),
     ("lieferung-gefahr", KSchG.DiagrammLieferung.gefahrDiagramm),
+    ("kuendigung-start", MRG.DiagrammKuendigung.startDiagramm),
+    ("kuendigung-grund", MRG.DiagrammKuendigung.grundDiagramm),
+    ("kuendigung-eigenbedarf", MRG.DiagrammKuendigung.bedarfDiagramm),
+    ("kuendigung-zahlen", MRG.DiagrammKuendigung.zahlDiagramm),
+    ("kuendigung-zeit", MRG.DiagrammKuendigung.zeitDiagramm),
+    ("befristung-endet", MRG.DiagrammBefristung.endetDiagramm),
+    ("befristung-dauer", MRG.DiagrammBefristung.dauerDiagramm),
+    ("befristung-abgelaufen", MRG.DiagrammBefristung.abgelaufenDiagramm),
+    ("befristung-weitergelaufen", MRG.DiagrammBefristung.weitergelaufenDiagramm),
+    ("befristung-frueher", MRG.DiagrammBefristung.frueherDiagramm),
+    ("befristung-jahr", MRG.DiagrammBefristung.jahrDiagramm),
+    ("miethoehe-geltung", MRG.DiagrammMiethoehe.geltungDiagramm),
+    ("miethoehe-hoehe", MRG.DiagrammMiethoehe.hoeheDiagramm),
+    ("miethoehe-ohne-wasser", MRG.DiagrammMiethoehe.kategorieDDiagramm),
+    ("miethoehe-frist", MRG.DiagrammMiethoehe.fristDiagramm),
+    ("abloese-erlaubt", MRG.DiagrammAbloese.erlaubtDiagramm),
+    ("abloese-moebel", MRG.DiagrammAbloese.moebelDiagramm),
+    ("abloese-weitere", MRG.DiagrammAbloese.weitereDiagramm),
+    ("abloese-zurueck", MRG.DiagrammAbloese.rueckDiagramm),
     ("ruecktritt", FAGG.DiagrammRuecktritt.diagramm),
     ("ruecktritt-ausnahme", FAGG.DiagrammRuecktritt.ausnahmeDiagramm),
     ("ruecktritt-frist", FAGG.DiagrammRuecktritt.fristDiagramm),

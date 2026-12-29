@@ -1,0 +1,26 @@
+digraph "Bin ich versichert?\nDie Versicherung entsteht von selbst, die Anmeldung ist nur die Meldung an die Kasse." {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Bin ich versichert?\nDie Versicherung entsteht von selbst, die Anmeldung ist nur die Meldung an die Kasse."; labelloc=t; fontname="Helvetica";
+  "art" [label="Welchen Vertrag haben Sie?", URL="docs/AustrianLawLean/ASVG/Pflichtversicherung.html#AustrianLawLean.ASVG.Pflichtversicherung.versicherung", tooltip="Welchen Vertrag haben Sie?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40264322/NOR40264322.html", fillcolor="#dbe9f7"];
+  "grenze" [label="Verdienen Sie im Monat mit allen Jobs\nzusammen mehr als 551,10 Euro (2026\nund 2027)?", URL="docs/AustrianLawLean/ASVG/Pflichtversicherung.html#AustrianLawLean.ASVG.Pflichtversicherung.geringfuegig", tooltip="Verdienen Sie im Monat mit allen Jobs zusammen mehr als 551,10 Euro (2026 und 2027)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40264322/NOR40264322.html", fillcolor="#f2f2f2"];
+  "teil" [label="Nur wegen Beginn, Ende oder Unter-\nbrechung im Monat (für 1 Monat oder\nunbefristet vereinbart), wegen Kurzarbeit,\noder Hausbesorger nach dem Haus-\nbesorgergesetz (nicht in Karenz oder\nMutterschutz)?", URL="docs/AustrianLawLean/ASVG/Pflichtversicherung.html#AustrianLawLean.ASVG.Pflichtversicherung.geringfuegig", tooltip="Nur wegen Beginn, Ende oder Unter- brechung im Monat (für 1 Monat oder unbefristet vereinbart), wegen Kurzarbeit, oder Hausbesorger nach dem Haus- besorgergesetz (nicht in Karenz oder Mutterschutz)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40264322/NOR40264322.html", fillcolor="#f2f2f2"];
+  "frei" [label="Für eine Firma, einen Verein oder eine\nöffentliche Stelle, gegen Entgelt, meist selbst,\nohne wesentliche eigene Betriebsmittel, und\nnicht schon nach GSVG, BSVG oder FSVG\n(oder als Künstler, Kammerberuf) versichert?", URL="docs/AustrianLawLean/ASVG/Pflichtversicherung.html#AustrianLawLean.ASVG.Pflichtversicherung.versicherung", tooltip="Für eine Firma, einen Verein oder eine öffentliche Stelle, gegen Entgelt, meist selbst, ohne wesentliche eigene Betriebsmittel, und nicht schon nach GSVG, BSVG oder FSVG (oder als Künstler, Kammerberuf) versichert?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40264322/NOR40264322.html", fillcolor="#f2f2f2"];
+  "voll" [label="Voll versichert (krank, Unfall, Pension),\nab dem ersten Arbeitstag, auch ohne\nAnmeldung. Zweites Bild: Was tun?\nAusnahmen: etwa Beamte.", URL="docs/AustrianLawLean/ASVG/VersicherungsBeginn10.html#AustrianLawLean.ASVG.VersicherungsBeginn10.beginn", tooltip="Voll versichert (krank, Unfall, Pension), ab dem ersten Arbeitstag, auch ohne Anmeldung. Zweites Bild: Was tun? Ausnahmen: etwa Beamte.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40262577/NOR40262577.html", fillcolor="#d0d0d0", peripheries=2];
+  "unfall" [label="Geringfügig: nur unfallversichert.\nKranken- und Pensionsversicherung gibt\nes freiwillig (Selbstversicherung bei\nder Krankenkasse).", URL="docs/AustrianLawLean/ASVG/Pflichtversicherung.html#AustrianLawLean.ASVG.Pflichtversicherung.selbstversicherungGeringfuegig", tooltip="Geringfügig: nur unfallversichert. Kranken- und Pensionsversicherung gibt es freiwillig (Selbstversicherung bei der Krankenkasse).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40264322/NOR40264322.html", fillcolor="#d0d0d0", peripheries=2];
+  "offen" [label="Offen: Fragen Sie bei Ihrer Kranken-\nkasse (ÖGK) oder der Arbeiterkammer,\nob Sie versichert sind.", URL="docs/AustrianLawLean/ASVG/Pflichtversicherung.html#AustrianLawLean.ASVG.Pflichtversicherung.versicherung", tooltip="Offen: Fragen Sie bei Ihrer Kranken- kasse (ÖGK) oder der Arbeiterkammer, ob Sie versichert sind.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40264322/NOR40264322.html", fillcolor="#d0d0d0", peripheries=2];
+  "selbst" [label="Offen: Selbständige (auch freie Verträge,\ndie § 4 Abs 4 nicht erfasst) haben eigene\nRegeln. Sind Sie in Wahrheit angestellt,\nverlangen Sie einen Bescheid der Kasse.", URL="docs/AustrianLawLean/ASVG/Pflichtversicherung.html#AustrianLawLean.ASVG.Pflichtversicherung.versicherung", tooltip="Offen: Selbständige (auch freie Verträge, die § 4 Abs 4 nicht erfasst) haben eigene Regeln. Sind Sie in Wahrheit angestellt, verlangen Sie einen Bescheid der Kasse.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40264322/NOR40264322.html", fillcolor="#d0d0d0", peripheries=2];
+  "art" -> "grenze" [label="Dienst- oder\nArbeitsvertrag\n(auch Heim-\narbeit)"];
+  "grenze" -> "voll" [label="ja"];
+  "grenze" -> "teil" [label="nein"];
+  "teil" -> "voll" [label="ja"];
+  "teil" -> "unfall" [label="nein"];
+  "grenze" -> "offen" [label="weiß nicht"];
+  "art" -> "frei" [label="freier\nDienstvertrag"];
+  "frei" -> "grenze" [label="ja"];
+  "frei" -> "selbst" [label="nein"];
+  "art" -> "voll" [label="Lehrvertrag"];
+  "art" -> "selbst" [label="Werkvertrag,\nselbständig"];
+  "art" -> "offen" [label="weiß nicht"];
+}
