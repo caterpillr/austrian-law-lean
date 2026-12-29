@@ -43,6 +43,12 @@ und 5 sind in allen drei Fassungen gleich.
 
 * **§ 4 Abs 3 (`LKT40020738`, Auszug):** „Die Richtlinien binden das Land und entfalten keine Außenwirkungen.“
 
+## Geltungsbeginn
+
+Das Gesetz gilt seit 1. Jänner 2018 (§ 50 Abs 1) und nur für Vorhaben, deren Förderung danach beantragt wurde (Abs 6 und 7,
+Eingabe `gilt`). § 43 hat drei Fassungen (ab 1. Jänner 2018, 10. Dezember 2019 und 1. Jänner 2023), § 44 ist unverändert. Für frühere
+Tage ist das Ergebnis `none`.
+
 ## Annahmen
 
 * **Anwendungsbereich:** Die Eingabe `gilt` ist das Ergebnis von `Grundsaetze.anwendbar` (§ 50 Abs 6 und 7).
@@ -286,7 +292,7 @@ theorem zustimmung_abschnitt_zwei (u : Unterlagen) (s : Datum) (hs : Datum.lt s 
 example : zustimmungZulaessig .abschnittZwei musterUnterlagen true ⟨2026, 1, 1⟩ = some true :=
   (zustimmung_abschnitt_zwei _ _ (by decide)).mpr ⟨rfl, rfl, Or.inr rfl⟩
 
-theorem zustimmung_beispiele :
+theorem ktnwbfg_zustimmung_beispiele :
     zustimmungZulaessig .abschnittZwei { musterUnterlagen with baurechtlichGedeckt := false } true ⟨2026, 1, 1⟩ = some false ∧
     zustimmungZulaessig .abschnittZwei { musterUnterlagen with ueberwachungZugestimmt := false } true ⟨2026, 1, 1⟩
       = some false ∧
@@ -359,7 +365,7 @@ theorem anspruch_und_ausfuehrung :
     ausfuehrungGedeckt false false true ⟨2026, 1, 1⟩ = some false ∧ ausfuehrungGedeckt true true true ⟨2017, 12, 31⟩ = none ∧
     ausfuehrungGedeckt true true false ⟨2026, 1, 1⟩ = none := by decide
 
-theorem widerruf_grenzen :
+theorem ktnwbfg_widerruf_grenzen :
     widerrufMoeglich false false true ⟨2026, 1, 1⟩ = some true ∧ widerrufMoeglich false true true ⟨2026, 1, 1⟩ = some false ∧
     widerrufMoeglich true false true ⟨2026, 1, 1⟩ = none ∧ widerrufMoeglich false false true ⟨2017, 12, 31⟩ = none ∧
     widerrufMoeglich false false false ⟨2026, 1, 1⟩ = none := by decide
@@ -380,7 +386,7 @@ theorem auszahlungsanspruch_auch_fuer_baukosten (gilt : Bool) (s : Datum) :
 
 example : zugriffMoeglich (.exekutionAufAuszahlung true) true ⟨2026, 1, 1⟩ = some false := by decide
 
-theorem zugriff_grenzen :
+theorem ktnwbfg_zugriff_grenzen :
     zugriffMoeglich .exekutionDurchDritte true ⟨2018, 1, 1⟩ = some false ∧
     zugriffMoeglich .verfuegungVonTodesWegen true ⟨2026, 1, 1⟩ = none ∧
     zugriffMoeglich .abtretung true ⟨2017, 12, 31⟩ = none ∧ zugriffMoeglich .abtretung false ⟨2026, 1, 1⟩ = none := by decide
