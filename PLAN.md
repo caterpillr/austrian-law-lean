@@ -487,14 +487,14 @@ Gesetz, das schon einen Kern hat, Paragraph für Paragraph bis zur Vollständigk
   - Erledigt 2026-12-29 auf `baum-f`: drei Seiten unter `diagramme/schulden.html`, Bericht `reviews/2026-12-29-baum-f.md`.
 
   **G. Pflege und Vorsorge**
-  - [ ] Welche Pflegegeldstufe steht mir zu? § 4 BPGG mit Einstufungsverordnung (`BPGG.Einstufung`, `BPGG.Pflegegeld.stufe`).
+  - [x] Welche Pflegegeldstufe steht mir zu? § 4 BPGG mit Einstufungsverordnung (`BPGG.Einstufung`, `BPGG.Pflegegeld.stufe`).
     Module vorhanden; Stundenbedarf als Eingabe.
-  - [ ] Jemand kann nicht mehr selbst entscheiden: Vollmacht, gesetzliche oder gerichtliche Erwachsenenvertretung? §§ 239 bis 276 ABGB, Vorsorgevollmacht §§ 260 ff,
+  - [x] Jemand kann nicht mehr selbst entscheiden: Vollmacht, gesetzliche oder gerichtliche Erwachsenenvertretung? §§ 239 bis 276 ABGB, Vorsorgevollmacht §§ 260 ff,
     gesetzliche Vertretung §§ 268 ff, gerichtliche §§ 271 ff (`ABGB.Erwachsenenschutz`, `ErwachsenenvertretungBestellung`). Patientenverfügung als Nebenbaum (§§ 2 bis 11 PatVG,
     `PatVG.Patientenverfuegung`).
-  - [ ] Im Heim oder Spital festgehalten: Ist das erlaubt, wer prüft? §§ 2 bis 7, 11, 12, 19a HeimAufG, §§ 3, 8, 10, 18, 20 UbG (`HeimAufG`, `UbG`).
+  - [x] Im Heim oder Spital festgehalten: Ist das erlaubt, wer prüft? §§ 2 bis 7, 11, 12, 19a HeimAufG, §§ 3, 8, 10, 18, 20 UbG (`HeimAufG`, `UbG`).
     Module vorhanden; Gefahr ist eine Feststellung.
-  - [ ] Angehörige pflegen: Pflegekarenz, Teilzeit, Familienhospiz; welches Geld? §§ 14a bis 14d AVRAG, §§ 21c bis 21f
+  - [x] Angehörige pflegen: Pflegekarenz, Teilzeit, Familienhospiz; welches Geld? §§ 14a bis 14d AVRAG, §§ 21c bis 21f
     BPGG (`BPGG.Pflegekarenzgeld`). Es fehlen die §§ 14a bis 14d AVRAG selbst (Anspruch gegen den Arbeitgeber).
 
   **H. Kind, Trennung, Unterhalt**

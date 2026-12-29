@@ -139,6 +139,11 @@ theorem pflegekarenz_beispiele :
     vereinbarungMoeglich 3 3 false .urlg16 = .ja ∧ vereinbarungMoeglich 2 3 false .urlg16 = .nein ∧ vereinbarungMoeglich 12 2 false .urlg16 = .nein ∧
     vereinbarungMoeglich 12 1 true .urlg16 = .ja ∧ vereinbarungMoeglich 12 0 true .urlg16 = .nein ∧ vereinbarungMoeglich 12 4 false .erweitert = .offen ∧
     rechtsanspruch 6 12 3 false .urlg16 = .ja ∧ rechtsanspruch 5 12 3 false .urlg16 = .nein ∧ rechtsanspruch 6 1 3 false .urlg16 = .offen ∧
+    vereinbarungMoeglich 12 3 false .andere = .nein ∧
+    rechtsanspruch 6 3 3 false .urlg16 = .ja ∧ rechtsanspruch 6 2 3 false .urlg16 = .offen ∧ rechtsanspruch 6 12 1 true .urlg16 = .ja ∧
+    rechtsanspruch 6 12 3 false .erweitert = .offen ∧ rechtsanspruch 6 1 3 false .erweitert = .offen ∧ rechtsanspruch 6 1 3 false .andere = .nein ∧
+    dauerZulaessig 0 = false ∧ dauerZulaessig 3 = true ∧ teilzeitStundenZulaessig 10 = true ∧
+    rueckkehrFruehestensNachTagen false true false = some 14 ∧ rueckkehrFruehestensNachTagen false false true = some 14 ∧
     rechtsanspruchWochen true = 2 ∧ rechtsanspruchWochen false = 4 ∧ angerechnet 4 12 = 8 ∧
     dauerZulaessig 1 = true ∧ dauerZulaessig 4 = false ∧ teilzeitStundenZulaessig 9 = false ∧
     erneutVereinbar 0 false = true ∧ erneutVereinbar 1 true = true ∧ erneutVereinbar 1 false = false ∧ erneutVereinbar 2 true = false ∧

@@ -200,6 +200,9 @@ def jahresbetrag2026 (s : Stufe) : Nat := jahresbetrag betraege2026 s
 @key p9/abs1 -/
 def beginnMonat (antragsMonat : Nat) : Nat := antragsMonat + 1
 
+/-- Beispiel: Antrag im Monat 12 wirkt ab Monat 13. -/
+theorem beginnMonat_beispiel : beginnMonat 12 = 13 := by decide
+
 /-- Wirksamkeit bei Veränderung des Pflegebedarfs (§ 9 Abs 5 Z 1 und 2): Monate werden fortlaufend
     gezählt. Gibt den ersten Monat zurück, ab dem die neue Stufe gilt. Bei Erhöhung ist `monat` der
     Monat der Geltendmachung (oder der amtswegigen Feststellung), die Erhöhung gilt ab dem Folgemonat.

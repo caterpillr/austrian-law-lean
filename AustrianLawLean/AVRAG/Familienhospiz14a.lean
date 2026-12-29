@@ -123,6 +123,7 @@ def rehaVorlageTage : Nat := 7
 theorem familienhospiz_beispiele :
     sterbebegleitungVerlangbar .erweitert false true = true ∧ sterbebegleitungVerlangbar .andere true true = false ∧
     sterbebegleitungVerlangbar .urlg16 false false = false ∧
+    sterbebegleitungVerlangbar .urlg16 false true = true ∧
     hoechstdauer false = (3, 6) ∧ hoechstdauer true = (5, 9) ∧
     erneutMoeglich true 1 .offen = .offen ∧ erneutMoeglich true 2 .ja = .nein ∧ erneutMoeglich false 0 .ja = .nein ∧
     arbeitstage false = 5 ∧ arbeitstage true = 10 ∧ vorlaeufigZulaessig false = true ∧ vorlaeufigZulaessig true = false ∧
