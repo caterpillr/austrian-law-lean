@@ -8,8 +8,7 @@ import AustrianLawLean.LandesabgabenStrafen.Rahmen
 Keine Rechtsauskunft. Siehe README.
 
 Quelle: RIS, Gesetz Gemeindewasserleitungsverband der Triestingtal- und Südbahngemeinden (Gesetzesnummer 20000669),
-Gesamtfassung abgerufen am 29. Dezember 2026. Der Volltext steht im Zwischenspeicher
-(`state/topics/grundsteuer-abgaben-1/NÖ-20000669.txt`); die Gesamtfassung gilt seit 30. Dezember 2025.
+Gesamtfassung abgerufen am 29. Dezember 2026; die Gesamtfassung gilt seit 30. Dezember 2025.
 
 ## Geltungsbeginn
 
@@ -26,6 +25,8 @@ des Gesetzes; alle Geldbeträge der Ordnung sind Eingaben. Die Beträge in § 24
 **§ 5 Abs 1:** „… beschlußfähig, wenn wenigstens die Hälfte der Mitglieder anwesend ist und die anwesenden Mitglieder mehr als die Hälfte der Stimmen vertreten.“
 
 **§ 5 Abs 3:** „… die absolute Mehrheit der von den anwesenden Mitgliedern vertretenen Stimmen erforderlich.“
+
+**§ 21 Abs 3 (Schlussteil):** „Zu diesen Beträgen werden die Kosten der Herstellung der Anschlußleitung sowie der Lieferung und Installation des Wasserzählers hinzugerechnet.“
 
 **§ 21 Abs 4:** „… durch die Zahl 41 dividiert und das Ergebnis mit dem beantragten Stundenbedarf (Abs. 2) vervielfacht wird.“
 
@@ -50,21 +51,24 @@ Tabelle des § 21 Abs 3 (Faktoren je Innendurchmesser: 20 mm 0,9; 25 mm 1,8; 32 
   Verbrauch gerechnet („Bruchteile werden nicht berücksichtigt“ = abrunden). Die Zahl gilt drei Jahre; das Modell rechnet eine Zahl
   für einen Stichtag.
 * Die Beschlussfähigkeit (§ 5 Abs 1) ist eine Tatsachenprüfung (Anwesende, Stimmen) und gilt für die Vollversammlung. Die
-  „absolute Mehrheit“ (§ 5 Abs 3) ist die Mehrheit von mehr als der Hälfte der anwesenden Stimmen; „soweit in diesem Gesetze nichts
-  anderes bestimmt ist“ (Eingabe) bleibt offen.
+  „absolute Mehrheit“ (§ 5 Abs 3) ist die Mehrheit von mehr als der Hälfte der anwesenden Stimmen; wo das Gesetz eine andere
+  Mehrheit bestimmt (etwa § 2 Abs 1: zwei Drittel; Eingabe `andereMehrheitBestimmt`), gibt das Modell kein Ergebnis.
 * Die Verrechnungsgröße (§ 24 Abs 3) wird mit dem Durchfluss in Zehntel m³/h eingegeben, damit die Grenzen (5, 10, 15 … m³/h) ohne
   Bruch gelten. Die Klasse oberhalb 40 m³/h hat als Verrechnungsgröße den Mittelwert ihrer Grenzen (45, 55, …), nach dem Wortlaut
   „jeweiliger Mittelwert“.
 * Rundung: Das Gesetz rundet die Tarifposten nicht vor; ist ein Betrag nicht ganz in Cent, gibt das Modell `none` aus.
-* § 21 Abs 4 („beantragter Stundenbedarf“) verlangt die Einheit des Stundenbedarfs; das Modell nimmt sie als Eingabe an.
+* § 21 Abs 4 (beantragter Stundenbedarf) verlangt die Einheit des Stundenbedarfs; das Modell nimmt sie als Eingabe an.
+* § 21 Abs 2 bemisst Anschlüsse ab 80 mm nach dem Stundenbedarf, Abs 3 führt 80 mm in der Faktortabelle und Abs 4 spricht von
+  größeren Durchmessern. `tarifpost` rechnet die Tarifpost der Tabelle (für 80 mm die Rechengröße des Abs 4); ob ein Anschluss mit
+  genau 80 mm die Tarifpost zahlt oder nach Abs 4 rechnet, entscheidet das Modell nicht.
 
 ## Rechtsprechung
 
-Der Leser hat 18 LVwG-Treffer zu „Triestingtal“ (Niederösterreich, 2018 bis 2026) gesehen und eine Entscheidung gespeichert:
-LVwG NÖ AV-91/001-2024 (30. Jänner 2024, `LVWGT_NI_20240130_LVwG_AV_91_001_2024_00`). Sie zitiert den Wortlaut des § 24 Abs 1 und 2
-(Bereitstellungsgebühr, „mindestens € 1,80 pro m 3 /h“) und eine Wassergebührenordnung mit 18,00 Euro je m³/h (§ 5 Abs 1 der
-Ordnung). Das Gesetz wird dort nicht namentlich genannt; die Zuordnung beruht allein auf dem Wortlaut. Der Vwgh-Treffer Ra 2024/07/0065
-betrifft das NÖ Wasserleitungsanschlussgesetz, nicht dieses Gesetz. Die Ältesten (2001 und früher) sind nicht gelesen.
+Am 29. Dezember 2026 abgefragt: Wortsuche „Triestingtal“, 18 Treffer beim LVwG Niederösterreich, 25 beim VwGH; gelesen sind
+LVwG NÖ AV-91/001-2024 (30. Jänner 2024, `LVWGT_NI_20240130_LVwG_AV_91_001_2024_00`) und VwGH Ra 2024/07/0065. Die erste
+Entscheidung zitiert den Wortlaut des § 24 Abs 1 und 2 (Bereitstellungsgebühr, Mindestbetrag je m³/h) und eine
+Wassergebührenordnung mit 18,00 Euro je m³/h; sie nennt das Gesetz nicht namentlich, die Zuordnung beruht auf dem Wortlaut.
+Die zweite betrifft das NÖ Wasserleitungsanschlussgesetz. Die übrigen Treffer sind nicht gelesen.
 
 ## Befunde
 
@@ -72,7 +76,8 @@ betrifft das NÖ Wasserleitungsanschlussgesetz, nicht dieses Gesetz. Die Ältest
   in 10er-Schritten dem Mittelwert.
 * `bereitstellungsgebuehr`: Die Gebühr ist die Verrechnungsgröße mal Betrag; der Mindestbetrag von 1,80 Euro je m³/h gilt nach dem
   Gesetzestext, ein darunter liegender Betrag ist `none`.
-* `ergaenzungsgebuehr` und `wasserbezugsgebuehr`: Eine Verringerung der Grundlage ist im Gesetz nicht geregelt, deshalb `none`.
+* `ergaenzungsgebuehr`: Eine Verringerung der Grundlage ist im Gesetz nicht geregelt, deshalb `none`; `wasserbezugsgebuehr` gibt
+  bei einem gefallenen Zählerstand (ungültige Eingabe) `none`.
 * `stimmen`: Die Gemeinde mit dem geringsten Verbrauch hat genau eine Stimme; die Stimmen wachsen mit dem Vielfachen des geringsten
   Verbrauchs, Bruchteile fallen weg.
 
@@ -85,6 +90,7 @@ betrifft das NÖ Wasserleitungsanschlussgesetz, nicht dieses Gesetz. Die Ältest
 * § 23 (Sonderanschlussgebühr): nur die Obergrenze (Bauaufwand) als Eingabe, nicht die Voraussetzung des Abs 1.
 * § 26 Abs 3 (keine Ermäßigung bei Einschränkung nach dem Wasserleitungsanschlussgesetz, Druckabfall, Änderung der Beschaffenheit):
   nicht modelliert; das NÖ-Wasserleitungsanschlussgesetz ist im Modul `NOeWLAG` modelliert.
+* § 5 Abs 5 und 6 (Umlaufweg mit einfacher Mehrheit): nicht modelliert.
 * § 30 (Entstehen des Anspruchs und Gebührenschuldner): nicht modelliert.
 * § 32 (Verfahren nach der BAO): nicht modelliert.
 * § 35 (Übergangsbestimmungen: Wassergebührenordnung binnen eines Jahres anzupassen, Fassungen 2019 und 2020): nicht modelliert;
@@ -98,7 +104,7 @@ betrifft das NÖ Wasserleitungsanschlussgesetz, nicht dieses Gesetz. Die Ältest
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: §§ 5, 21 bis 25, 27 Triestingtal-Verband | `stimmen`, `bereitstellungsgebuehr`, `tarifpost`, `wohnhausanlage`
+-- Modultabelle: §§ 5, 21 bis 25, 27 Triestingtal-Verband | `stimmen_minimum`, `verrechnungsgroesse_monoton`
 
 namespace AustrianLawLean.NOeWVTriesting.Gebuehren
 
@@ -128,26 +134,32 @@ example : stimmen 0 100 = none := by decide
 
 /-- § 5 Abs 1: beschlussfähig, wenn wenigstens die Hälfte der Mitglieder anwesend ist und die anwesenden Mitglieder mehr als die
     Hälfte der Stimmen vertreten. Eingaben: Mitglieder, anwesende Mitglieder, Stimmen insgesamt und der Anwesenden. -/
-def beschlussfaehig (mitglieder anwesend stimmenGesamt stimmenAnwesend : Nat) : Bool :=
-  decide (mitglieder ≤ 2 * anwesend) && decide (stimmenGesamt < 2 * stimmenAnwesend)
+def beschlussfaehig (mitglieder anwesend stimmenGesamt stimmenAnwesend : Nat) : Option Bool :=
+  if mitglieder < anwesend ∨ stimmenGesamt < stimmenAnwesend then none
+  else some (decide (mitglieder ≤ 2 * anwesend) && decide (stimmenGesamt < 2 * stimmenAnwesend))
 
 /-- Beispiel: Drei von fünf Mitgliedern mit 60 von 100 Stimmen: beschlussfähig. -/
-example : beschlussfaehig 5 3 100 60 = true := by decide
+example : beschlussfaehig 5 3 100 60 = some true := by decide
 
 /-- Grenze: Zwei von fünf Mitgliedern sind zu wenig, auch mit mehr als der Hälfte der Stimmen. -/
-example : beschlussfaehig 5 2 100 60 = false := by decide
+example : beschlussfaehig 5 2 100 60 = some false := by decide
 
 /-- Grenze: Genau die Hälfte der Stimmen reicht nicht („mehr als die Hälfte“). -/
-example : beschlussfaehig 4 2 100 50 = false := by decide
+example : beschlussfaehig 4 2 100 50 = some false := by decide
 
-/-- § 5 Abs 3: absolute Mehrheit der von den anwesenden Mitgliedern vertretenen Stimmen (mehr als die Hälfte). -/
-def absoluteMehrheit (ja anwesend : Nat) : Bool := decide (anwesend < 2 * ja)
+/-- Unmöglich: mehr Anwesende als Mitglieder. -/
+example : beschlussfaehig 4 5 100 60 = none := by decide
+
+/-- § 5 Abs 3: absolute Mehrheit der von den anwesenden Mitgliedern vertretenen Stimmen (mehr als die Hälfte). `none`, wenn das
+    Gesetz für den Gegenstand eine andere Mehrheit bestimmt oder die Eingaben unmöglich sind. -/
+def absoluteMehrheit (andereMehrheitBestimmt : Bool) (ja anwesend : Nat) : Option Bool :=
+  if andereMehrheitBestimmt || decide (anwesend < ja) then none else some (decide (anwesend < 2 * ja))
 
 /-- Beispiel: 51 von 100 Stimmen: Mehrheit. -/
-example : absoluteMehrheit 51 100 = true := by decide
+example : absoluteMehrheit false 51 100 = some true := by decide
 
 /-- Grenze: 50 von 100 Stimmen: keine absolute Mehrheit. -/
-example : absoluteMehrheit 50 100 = false := by decide
+example : absoluteMehrheit false 50 100 = some false ∧ absoluteMehrheit true 51 100 = none := by decide
 
 /-- § 24 Abs 3: Verrechnungsgröße in m³/h je Klasse des maximal zulässigen Durchflusses. Die Eingabe ist der Durchfluss in
     Zehntel m³/h, damit die Grenzen 5, 10, 15 … m³/h ohne Bruch gelten. Oberhalb von 40 m³/h der Mittelwert der Klasse
@@ -168,14 +180,21 @@ example : verrechnungsgroesse 50 = 3 ∧ verrechnungsgroesse 51 = 7 ∧ verrechn
 example : verrechnungsgroesse 301 = 35 ∧ verrechnungsgroesse 400 = 35 ∧ verrechnungsgroesse 401 = 45 ∧
     verrechnungsgroesse 500 = 45 ∧ verrechnungsgroesse 501 = 55 := by decide
 
-/-- § 24 Abs 2: Der Bereitstellungsbetrag beträgt mindestens 1,80 Euro je m³/h (in Cent: 180). -/
-def bereitstellungsbetragZulaessig (betragCent : Nat) : Bool := decide (180 ≤ betragCent)
+/-- Mit wachsendem Durchfluss sinkt die Verrechnungsgröße nie. -/
+theorem verrechnungsgroesse_monoton (a b : Nat) (h : a ≤ b) : verrechnungsgroesse a ≤ verrechnungsgroesse b := by
+  unfold verrechnungsgroesse
+  repeat' split
+  all_goals omega
+
+/-- § 24 Abs 2: Der Bereitstellungsbetrag beträgt mindestens 1,80 Euro je m³/h (in Cent: 180). Geprüft ist nur der Mindestbetrag,
+    nicht die Ertragsgrenze von 25 % des Jahresaufwands. -/
+def mindestbetragEingehalten (betragCent : Nat) : Bool := decide (180 ≤ betragCent)
 
 /-- § 24 Abs 2 und Abs 4: Bereitstellungsgebühr in Cent: Verrechnungsgröße mal Betrag; ohne Wasserzähler (`zaehler = false`)
     keine Gebühr (`0`); ein Betrag unter dem Mindestbetrag ist `none`. -/
 def bereitstellungsgebuehr (zaehler : Bool) (durchflussZehntel betragCent : Nat) : Option Nat :=
   if !zaehler then some 0
-  else if bereitstellungsbetragZulaessig betragCent then some (verrechnungsgroesse durchflussZehntel * betragCent)
+  else if mindestbetragEingehalten betragCent then some (verrechnungsgroesse durchflussZehntel * betragCent)
   else none
 
 /-- Beispiel: Durchfluss 25 m³/h (Eingabe 250 Zehntel), Betrag 1,80 Euro: 25 · 180 = 4.500 Cent. -/
@@ -201,7 +220,8 @@ example : wasserbezugsgebuehr 1000 1120 150 = some 18000 := by decide
 /-- Ungültig: Der Zählerstand ist gefallen. -/
 example : wasserbezugsgebuehr 1120 1000 150 = none := by decide
 
-/-- § 25 Abs 5: Herabsetzung für Großverbraucher um höchstens 30 %: der neue Betrag liegt zwischen 70 % und 100 % des normalen. -/
+/-- § 25 Abs 5: Herabsetzung um höchstens 30 %: der neue Betrag liegt zwischen 70 % und 100 % des normalen. Dass es sich um eine
+    Unternehmung oder einen Betrieb mit größerem Wasserverbrauch handelt, ist vorausgesetzt. -/
 def grossabnehmerZulaessig (normal reduziert : Nat) : Bool :=
   decide (reduziert ≤ normal) && decide (7 * normal ≤ 10 * reduziert)
 
@@ -240,29 +260,31 @@ def faktorZehntel : Nat → Option Nat
   | 80 => some 431
   | _ => none
 
-/-- § 21 Abs 3: Tarifpost in Cent: der Grundbetrag mal dem Faktor des Durchmessers. Ohne glatte Cent-Zahl: `none`. -/
-def tarifpost (grundbetragCent durchmesserMm : Nat) : Option Nat :=
+/-- § 21 Abs 3: Tarifpost in Cent: der Grundbetrag mal dem Faktor des Durchmessers, dazu die Kosten der Anschlussleitung und des
+    Wasserzählers. Ohne glatte Cent-Zahl: `none`. -/
+def tarifpost (grundbetragCent durchmesserMm leitungUndZaehlerCent : Nat) : Option Nat :=
   match faktorZehntel durchmesserMm with
   | none => none
-  | some f => if (grundbetragCent * f) % 10 = 0 then some (grundbetragCent * f / 10) else none
+  | some f =>
+    if (grundbetragCent * f) % 10 = 0 then some (grundbetragCent * f / 10 + leitungUndZaehlerCent) else none
 
-/-- Beispiel: Grundbetrag 1.000 Euro, 20 mm: 900 Euro. -/
-example : tarifpost 100000 20 = some 90000 := by decide
+/-- Beispiel: Grundbetrag 1.000 Euro, 20 mm, 500 Euro für Leitung und Zähler: 1.400 Euro. -/
+example : tarifpost 100000 20 50000 = some 140000 := by decide
 
 /-- Grenze: Ein Grundbetrag, der mit 0,9 keine glatte Cent-Zahl ergibt, ist `none`. -/
-example : tarifpost 1001 20 = none := by decide
+example : tarifpost 1001 20 0 = none := by decide
 
 /-- § 21 Abs 4: Anschlüsse über 80 mm: Tarifpost 80 mm durch 41 mal Stundenbedarf (Einheit: Eingabe). -/
 def grossAnschluss (tarif80Cent stundenbedarf : Nat) : Option Nat :=
-  if tarif80Cent % 41 = 0 then some (tarif80Cent / 41 * stundenbedarf) else none
+  if (tarif80Cent * stundenbedarf) % 41 = 0 then some (tarif80Cent * stundenbedarf / 41) else none
 
-/-- Beispiel: 80-mm-Tarifpost 4.100 Euro, Stundenbedarf 3: 300 Euro je Einheit. -/
+/-- Beispiel: 80-mm-Tarifpost 4.100 Euro, Stundenbedarf 3: 300 Euro Anschlussgebühr. -/
 example : grossAnschluss 410000 3 = some 30000 := by decide
 
 /-- § 21 Abs 5: Wohnhausanlage: erste Wohneinheit so viel wie die 20-mm-Tarifpost, jede weitere ein Drittel davon.
-    Ohne glatte Drittel-Zahl `none`; keine Wohnung `none`. -/
+    Braucht es Drittel (mehr als eine Wohnung) und geht die Teilung nicht auf, `none`; keine Wohnung `none`. -/
 def wohnhausanlage (tarif20Cent wohnungen : Nat) : Option Nat :=
-  if wohnungen = 0 ∨ tarif20Cent % 3 ≠ 0 then none
+  if wohnungen = 0 ∨ (1 < wohnungen ∧ tarif20Cent % 3 ≠ 0) then none
   else some (tarif20Cent + (wohnungen - 1) * (tarif20Cent / 3))
 
 /-- Beispiel: 3.000 Euro Tarifpost, vier Wohnungen: 3.000 + 3 · 1.000 = 6.000 Euro. -/

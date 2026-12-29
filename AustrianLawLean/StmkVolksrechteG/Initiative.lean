@@ -68,7 +68,7 @@ LVwG Steiermark 6. 6. 2025, LVwG 41.9-4709/2024, ECLI:AT:LVWGST:2025:LVwG.41.9.4
 unterstützt, hat im Verfahren keine Parteistellung; auch der Stellvertreter des Zustellungsbevollmächtigten hat kein eigenes Recht zur
 Beschwerde (beides nicht modelliert; `bevollmaechtigter` in diesem Modul meint den Zustellungsbevollmächtigten selbst).
 
-Gelesen sind die Rechtssätze, nicht die Entscheidungstexte dieser beiden Erkenntnisse.
+Gelesen sind die Rechtssätze, nicht die Entscheidungstexte dieser beiden Entscheidungen.
 
 ## Befunde
 
@@ -232,7 +232,8 @@ def initiativeEntscheidungRechtzeitig (einbringung entscheidung : Datum) : Wertu
   binnenBehoerde einbringung 28 entscheidung
 
 /-- § 119 Abs 3 (ebenso § 158 Abs 3): erneutes Einbringen durch den Zustellungsbevollmächtigten innerhalb von sechs Wochen,
-    nur wenn aus formalen Gründen nicht genügend Unterstützungen vorlagen (nicht bei anderen Mängeln, LVwG 41.8-4015/2014). Beginn:
+    nur wenn aus formalen Gründen nicht genügend Unterstützungen vorlagen (nicht bei anderen Mängeln, LVwG 41.8-4015/2014 zu §§ 119
+    Abs 3 und 121 Abs 2; für § 158 Abs 3 ist das eine **Analogie**). Vor Zustellung und Verlautbarung `offen`. Beginn:
     Zustellung oder Verlautbarung (der Text nennt keinen); gehen die beiden Fristenden verschieden aus, `offen`.
     @key 20000542/p119/abs3
     @key 20000542/p158/abs3 -/
@@ -240,7 +241,8 @@ def ergaenzungZulaessig (nurZuWenigUnterstuetzungen : Wertung) (bevollmaechtigte
     (zustellung verlautbarung einbringung : Datum) : Wertung :=
   let a := binnen zustellung 42 einbringung
   let b := binnen verlautbarung 42 einbringung
-  let frist := if a = b then a
+  let frist := if Datum.lt einbringung zustellung && Datum.lt einbringung verlautbarung then .offen
+    else if a = b then a
     else if (a == .ja && Datum.le einbringung verlautbarung) || (b == .ja && Datum.le einbringung zustellung) then .ja
     else .offen
   Wertung.und nurZuWenigUnterstuetzungen (Wertung.und (Wertung.ofBool bevollmaechtigter) frist)
@@ -272,7 +274,8 @@ theorem ergaenzung_nur_bevollmaechtigter (w : Wertung) (z v e : Datum) : ergaenz
     Initiative oder vom Zustellungsbevollmächtigten.
     @key 20000542/p120 -/
 def initiativeEinspruchZulaessig (bevollmaechtigter : Bool) (stimmberechtigte : Nat) (verlautbarung einspruch : Datum) : Wertung :=
-  Wertung.und (Wertung.ofBool (bevollmaechtigter || decide (20 ≤ stimmberechtigte))) (binnen verlautbarung 28 einspruch)
+  Wertung.und (Wertung.ofBool (bevollmaechtigter || decide (20 ≤ stimmberechtigte)))
+    (if Datum.le verlautbarung einspruch then binnen verlautbarung 28 einspruch else .offen)
 
 /-- § 122 Abs 1: Behandlung und Entscheidung innerhalb eines Jahres ab `beginn` (Eingabe).
     @key 20000542/p122/abs1 -/

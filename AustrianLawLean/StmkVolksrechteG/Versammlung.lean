@@ -49,6 +49,8 @@ geben vor dem jeweils ersten dieser Tage `none`.
 * **Frist zur Erläuterung (§ 186 Abs 5):** Die Befreiung des Organs setzt eine mindestens zweiwöchige Frist voraus, die abgelaufen ist, ohne
   dass rechtzeitig erläutert wurde; vorher bleibt die Pflicht bestehen.
 * **Eine Woche vorher (§ 179 Abs 2):** rückwärts gerechnet und nicht verschoben, auch wenn der Tag ein Samstag, Sonntag oder Feiertag ist.
+* **Name und Adresse (§ 181 Abs 2, § 185 Abs 2):** „Nicht zu behandeln“ ordnet der Text nur für anonyme Schreiben an (bei Eingaben auch
+  für solche ohne erkennbares Begehren). Wer nicht anonym ist, aber Name oder Adresse nicht vollständig angibt: `offen`.
 * **Fehlender Hinweis (§ 182 Abs 3 Satz 3, § 186 Abs 5 Satz 3):** Die Folge eines fehlenden Hinweises nennt der Text nicht: `offen`.
 
 ## Rechtsprechung
@@ -81,7 +83,7 @@ Zu §§ 177 bis 186 keine Rechtssätze in der Abfrage vom 28. Dezember 2026.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 177 bis 179, 181, 182, 185 und 186 Stmk VolksrechteG (Gemeindeversammlung, Eingaben, Beschwerden) | `versammlung_teil_bis_300`, `stmkvolksrechteg_anonym_nie`, `erlaeuterung_beschwerde_grenze`
+-- Modultabelle: §§ 177 bis 179, 181, 182, 185 und 186 Stmk VolksrechteG (Gemeindeversammlung, Eingaben, Beschwerden) | `versammlung_teil_bis_300`, `erlaeuterung_beschwerde_grenze`
 
 namespace AustrianLawLean.StmkVolksrechteG
 
@@ -169,17 +171,26 @@ theorem versammlung_fristen_grenze :
 
 /-! ## Eingaben (§§ 181, 182) -/
 
+/-- § 181 Abs 2 und § 185 Abs 2: anonym heißt nein; nicht anonym, aber Name und Adresse unvollständig, heißt `offen`. -/
+def mitNameUndAdresse (anonym nameUndAdresse : Bool) : Wertung :=
+  if anonym then .nein else if nameUndAdresse then .ja else .offen
+
 /-- § 181 Abs 2: zu behandeln ist eine Eingabe mit Name und Adresse, die ein Begehren oder eine Anregung allgemeiner Art erkennen lässt. Ein
     erkennbares Begehren, das nicht allgemeiner Art ist, gibt `offen`.
     @key 20000542/p181/abs2 -/
-def eingabeZuBehandeln (nameUndAdresse : Bool) (begehrenErkennbar allgemeineArt : Wertung) : Wertung :=
-  Wertung.und (Wertung.ofBool nameUndAdresse) (Wertung.und begehrenErkennbar (Wertung.oder allgemeineArt .offen))
+def eingabeZuBehandeln (anonym nameUndAdresse : Bool) (begehrenErkennbar allgemeineArt : Wertung) : Wertung :=
+  Wertung.und (mitNameUndAdresse anonym nameUndAdresse) (Wertung.und begehrenErkennbar (Wertung.oder allgemeineArt .offen))
 
 /-- § 182 Abs 2: Mitteilung über das Einlangen innerhalb von zwei Wochen; `none` heißt, dass keine solche Mitteilung geschuldet ist
-    (mündlich oder umgehend behandelt).
+    (mündlich, umgehend behandelt oder nicht zu behandeln, `zuBehandeln` aus `eingabeZuBehandeln`). Ist offen, ob die Eingabe zu
+    behandeln ist, ist auch die Mitteilung `offen`.
     @key 20000542/p182/abs2 -/
-def eingangsmitteilung (schriftlich umgehendBehandelt : Bool) (eingang mitteilung : Datum) : Option Wertung :=
-  if schriftlich && !umgehendBehandelt then some (binnenBehoerde eingang 14 mitteilung) else none
+def eingangsmitteilung (zuBehandeln : Wertung) (schriftlich umgehendBehandelt : Bool) (eingang mitteilung : Datum) : Option Wertung :=
+  if !(schriftlich && !umgehendBehandelt) then none
+  else match zuBehandeln with
+    | .nein => none
+    | .ja => some (binnenBehoerde eingang 14 mitteilung)
+    | .offen => some .offen
 
 /-- § 182 Abs 3: Gibt der eingeladene Unterzeichner keine Erläuterung, ist das Organ nicht verpflichtet, weiterzubehandeln. `ja` heißt:
     nicht mehr verpflichtet. `bleibtAus`: ob feststeht, dass keine Erläuterung kommt (der Text nennt keine Frist).
@@ -188,14 +199,18 @@ def eingabeBehandlungEntfaellt (erforderlich eingeladen mitHinweis : Bool) (blei
   if !(erforderlich && eingeladen) then .nein
   else Wertung.und bleibtAus (if mitHinweis then .ja else .offen)
 
-/-- Eine anonyme Eingabe ist nie zu behandeln. -/
-theorem stmkvolksrechteg_anonym_nie (b a : Wertung) : eingabeZuBehandeln false b a = .nein := by cases b <;> cases a <;> rfl
+/-- Eine anonyme Eingabe ist nicht zu behandeln (entfaltet die Definition). -/
+theorem stmkvolksrechteg_anonym_nie (n : Bool) (b a : Wertung) : eingabeZuBehandeln true n b a = .nein := by
+  cases n <;> cases b <;> cases a <;> rfl
 
 theorem eingabe_grenze :
-    eingabeZuBehandeln true .ja .ja = .ja ∧ eingabeZuBehandeln true .nein .ja = .nein ∧ eingabeZuBehandeln true .ja .nein = .offen ∧
-    eingangsmitteilung false false ⟨2027, 1, 4⟩ ⟨2027, 1, 18⟩ = none ∧ eingangsmitteilung true true ⟨2027, 1, 4⟩ ⟨2027, 1, 18⟩ = none ∧
-    eingangsmitteilung true false ⟨2027, 1, 4⟩ ⟨2027, 1, 18⟩ = some .ja ∧
-    eingangsmitteilung true false ⟨2027, 1, 4⟩ ⟨2027, 1, 19⟩ = some .nein ∧
+    eingabeZuBehandeln false true .ja .ja = .ja ∧ eingabeZuBehandeln false true .nein .ja = .nein ∧
+    eingabeZuBehandeln false true .ja .nein = .offen ∧ eingabeZuBehandeln false false .ja .ja = .offen ∧
+    eingangsmitteilung .ja false false ⟨2027, 1, 4⟩ ⟨2027, 1, 18⟩ = none ∧ eingangsmitteilung .ja true true ⟨2027, 1, 4⟩ ⟨2027, 1, 18⟩ = none ∧
+    eingangsmitteilung .nein true false ⟨2027, 1, 4⟩ ⟨2027, 1, 18⟩ = none ∧
+    eingangsmitteilung .offen true false ⟨2027, 1, 4⟩ ⟨2027, 1, 18⟩ = some .offen ∧
+    eingangsmitteilung .ja true false ⟨2027, 1, 4⟩ ⟨2027, 1, 18⟩ = some .ja ∧
+    eingangsmitteilung .ja true false ⟨2027, 1, 4⟩ ⟨2027, 1, 19⟩ = some .nein ∧
     eingabeBehandlungEntfaellt true true true .ja = .ja ∧ eingabeBehandlungEntfaellt true true false .ja = .offen ∧
     eingabeBehandlungEntfaellt true true true .nein = .nein ∧ eingabeBehandlungEntfaellt true true true .offen = .offen ∧
     eingabeBehandlungEntfaellt false true true .ja = .nein := by
@@ -206,11 +221,11 @@ theorem eingabe_grenze :
 /-- § 185 Abs 1 und 2: eine Beschwerde in Angelegenheiten des selbständigen Wirkungsbereiches, mit Name und Adresse, ist zu behandeln;
     schriftlich oder mündlich.
     @key 20000542/p185 -/
-def beschwerdeZuBehandeln (nameUndAdresse : Bool) (selbstaendigerWirkungsbereich : Wertung) : Wertung :=
-  Wertung.und (Wertung.ofBool nameUndAdresse) selbstaendigerWirkungsbereich
+def beschwerdeZuBehandeln (anonym nameUndAdresse : Bool) (selbstaendigerWirkungsbereich : Wertung) : Wertung :=
+  Wertung.und (mitNameUndAdresse anonym nameUndAdresse) selbstaendigerWirkungsbereich
 
 /-- § 186 Abs 1 Satz 1, je Punkt der Beschwerde: Ein Punkt ist aufzuklären, soweit ihm keine Geheimhaltungspflicht oder andere Bestimmung
-    entgegensteht. Steht nur einem Teil der Beschwerde etwas entgegen, bleibt der Rest aufzuklären.
+    entgegensteht. Gerechnet wird je Punkt.
     @key 20000542/p186/abs1/satz1 -/
 def punktAufzuklaeren (entgegenstehend : Wertung) : Wertung := Wertung.nicht entgegenstehend
 
@@ -240,7 +255,8 @@ theorem erlaeuterung_beschwerde_grenze :
     beschwerdeBehandlungEntfaellt true true false false true 14 .ja = .offen ∧
     beschwerdeBehandlungEntfaellt true true true true true 14 .ja = .nein ∧
     beschwerdeBehandlungEntfaellt true false true false true 14 .ja = .nein ∧
-    beschwerdeZuBehandeln false .ja = .nein ∧ beschwerdeZuBehandeln true .ja = .ja ∧ punktAufzuklaeren .ja = .nein ∧
+    beschwerdeZuBehandeln true true .ja = .nein ∧ beschwerdeZuBehandeln false true .ja = .ja ∧
+    beschwerdeZuBehandeln false false .ja = .offen ∧ punktAufzuklaeren .ja = .nein ∧
     punktAufzuklaeren .nein = .ja ∧
     beschwerdeMitteilung true ⟨2027, 1, 4⟩ ⟨2027, 2, 1⟩ = none ∧
     beschwerdeMitteilung false ⟨2027, 1, 4⟩ ⟨2027, 1, 18⟩ = some .ja ∧
@@ -249,8 +265,8 @@ theorem erlaeuterung_beschwerde_grenze :
 /-! ## Fassungsgrenzen -/
 
 /-- § 181 Abs 2, gleichlautend seit 1. Jänner 1987. -/
-def eingabeZuBehandelnAb (stichtag : Datum) (nameUndAdresse : Bool) (begehrenErkennbar allgemeineArt : Wertung) : Option Wertung :=
-  mitFassung ⟨1987, 1, 1⟩ stichtag (eingabeZuBehandeln nameUndAdresse begehrenErkennbar allgemeineArt)
+def eingabeZuBehandelnAb (stichtag : Datum) (anonym nameUndAdresse : Bool) (begehrenErkennbar allgemeineArt : Wertung) : Option Wertung :=
+  mitFassung ⟨1987, 1, 1⟩ stichtag (eingabeZuBehandeln anonym nameUndAdresse begehrenErkennbar allgemeineArt)
 
 /-- § 186 Abs 5, gleichlautend seit 12. Oktober 1990. -/
 def beschwerdeBehandlungEntfaelltAb (stichtag : Datum) (erforderlich eingeladen mitHinweis fristgerechtErlaeutert fristAbgelaufen : Bool)
@@ -259,7 +275,7 @@ def beschwerdeBehandlungEntfaelltAb (stichtag : Datum) (erforderlich eingeladen 
     (beschwerdeBehandlungEntfaellt erforderlich eingeladen mitHinweis fristgerechtErlaeutert fristAbgelaufen fristTage angemessen)
 
 theorem eingaben_fassung_grenze :
-    eingabeZuBehandelnAb ⟨1986, 12, 31⟩ true .ja .ja = none ∧ eingabeZuBehandelnAb ⟨1987, 1, 1⟩ true .ja .ja = some .ja ∧
+    eingabeZuBehandelnAb ⟨1986, 12, 31⟩ false true .ja .ja = none ∧ eingabeZuBehandelnAb ⟨1987, 1, 1⟩ false true .ja .ja = some .ja ∧
     beschwerdeBehandlungEntfaelltAb ⟨1990, 10, 11⟩ true true true false true 14 .ja = none ∧
     beschwerdeBehandlungEntfaelltAb ⟨1990, 10, 12⟩ true true true false true 14 .ja = some .ja := by decide +kernel
 

@@ -41,6 +41,10 @@ seit 1. Jänner 1987 (§ 194). Am 14. Oktober 2005 laufende Verfahren sind nach 
 Volksabstimmung verlangen (nicht modelliert). Die mit `…Ab`
 bezeichneten Funktionen nehmen als `stichtag` den Tag der Einleitung und geben davor `none`.
 
+Bis 31. August 2025 gab es daneben den Abschnitt ‚Initiative mit nachfolgender Volksabstimmung‘ (§§ 124 bis 129, außer Kraft nach
+§ 195 Abs 12). Sein Text ist nicht gelesen und nicht modelliert. Ohne gleichzeitigen Beschluss gibt `abstimmungFindetStattAb` deshalb
+für einen `stichtag` vor dem 1. September 2025 `none`.
+
 ## Lesarten
 
 * **§ 145 Abs 2:** Mehrere Zettel zählen als einer, wenn alle gleich beantwortet sind (lit a) oder genau ein Zettel gültig ist und alle anderen
@@ -59,7 +63,8 @@ nicht gelesen. Weitere Rechtssätze zu §§ 130 bis 154 führte die Abfrage vom 
 ## Befunde
 
 * **Nur der Gemeinderat:** Nach der heutigen Fassung kommt eine Volksabstimmung in der Gemeinde nur zustande, wenn der Gemeinderat sie
-  gleichzeitig mit dem Beschluss beschließt. Ein Verlangen der Bürger kennt § 130 nicht (`ohne_gemeinderatsbeschluss_keine_abstimmung`).
+  gleichzeitig mit dem Beschluss beschließt (seit 1. September 2025; vorher gab es die §§ 124 bis 129). Ein Verlangen der Bürger kennt
+  § 130 nicht.
 
 ## Wortlautfragen
 
@@ -73,7 +78,7 @@ nicht gelesen. Weitere Rechtssätze zu §§ 130 bis 154 führte die Abfrage vom 
 
 * § 132 (Bekanntmachung der abstimmungspflichtigen Beschlüsse), § 137 Abs 1 (unverzügliche Anordnung) und Abs 3, § 140, § 142 Abs 3
   (Verweise auf die Gemeindewahlordnungen), § 143 Abs 1 lit a und c und Abs 2, § 144, § 145 Abs 1 (eindeutiger Zettel: `gueltig`) und Abs 3,
-  §§ 147 bis 151 (Wahlhandlung, Ermittlung, Niederschrift, Verlautbarung), § 153 Abs 1. Bei § 138 prüft das Modell nur den Beginn der Auflage
+  §§ 147 bis 151 (Wahlhandlung, Ermittlung, Niederschrift, Verlautbarung), § 153 Abs 1 und 2, §§ 124 bis 129 in der Fassung bis 31. August 2025. Bei § 138 prüft das Modell nur den Beginn der Auflage
   und die Lokale am Tag, nicht, ob die Unterlagen bis zum Tag durchgehend auflagen.
 * Rechtsfolgen ohne Rechnung, nicht modelliert: § 189 (kein Widerspruchsrecht nach Art 21 DSGVO), § 191 (Rechtsmittelbelehrung), § 192
   (keine Verwaltungsabgaben).
@@ -83,12 +88,13 @@ nicht gelesen. Weitere Rechtssätze zu §§ 130 bis 154 führte die Abfrage vom 
 * @nicht-modelliert 20000542/p142/abs3: Verweis auf die Gemeindewahlordnungen.
 * @nicht-modelliert 20000542/p145/abs1: eindeutiger amtlicher Stimmzettel: dieselbe Regel wie § 70 Abs 1 (`gueltig`).
 * @nicht-modelliert 20000542/p145/abs3: Beilagen und Zusätze bleiben ohne Wirkung.
+* @nicht-modelliert 20000542/p153/abs2: Richtigstellung eines Ermittlungsfehlers, ohne eigene Rechenregel.
 * @nicht-modelliert 20000542/p153/abs1: Zuständigkeit des Gemeinderates und Begründungspflicht.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 130, 137 bis 142, 145, 152 bis 154 Stmk VolksrechteG (Volksabstimmung in der Gemeinde) | `ohne_gemeinderatsbeschluss_keine_abstimmung`, `zettel_widerspruch_ungueltig`, `beschluss_gilt_grenze`
+-- Modultabelle: §§ 130, 137 bis 142, 145, 152 bis 154 Stmk VolksrechteG (Volksabstimmung in der Gemeinde) | `zettel_widerspruch_ungueltig`, `beschluss_gilt_grenze`
 
 namespace AustrianLawLean.StmkVolksrechteG
 
@@ -104,7 +110,7 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 def abstimmungFindetStatt (gleichzeitigBeschlossen : Bool) (eigenerWirkungsbereich personenOderWahl : Wertung) : Wertung :=
   Wertung.und (Wertung.ofBool gleichzeitigBeschlossen) (initiativeGegenstandZulaessig eigenerWirkungsbereich personenOderWahl)
 
-/-- Ohne gleichzeitigen Beschluss des Gemeinderates gibt es nie eine Volksabstimmung. -/
+/-- Ohne gleichzeitigen Beschluss des Gemeinderates gibt es nach § 130 keine Volksabstimmung (entfaltet die Definition). -/
 theorem ohne_gemeinderatsbeschluss_keine_abstimmung (e p : Wertung) : abstimmungFindetStatt false e p = .nein := by
   cases e <;> cases p <;> rfl
 
@@ -113,7 +119,7 @@ theorem ohne_gemeinderatsbeschluss_keine_abstimmung (e p : Wertung) : abstimmung
     @key 20000542/p154 -/
 def beschlussGilt (ja nein : Nat) : Wertung := kundzumachen ja nein
 
-/-- Eine Stimme mehr entscheidet, die Zahl der Stimmberechtigten spielt keine Rolle. -/
+/-- Eine Stimme mehr entscheidet; bei Gleichstand offen. -/
 theorem beschluss_gilt_grenze : beschlussGilt 101 100 = .ja ∧ beschlussGilt 100 101 = .nein ∧ beschlussGilt 100 100 = .offen ∧
     beschlussGilt 1 0 = .ja := by decide
 
@@ -192,7 +198,7 @@ def kuvert {α : Type} [BEq α] (zettel : List (Option α)) : Kuvert α :=
       if rest.isEmpty || zettel.all Option.isSome then .gueltig a else .offen
     else .ungueltig
 
-/-- Widersprechen sich zwei gültige Zettel, ist das Kuvert ungültig, gleich was sonst darin liegt. -/
+/-- Zum Beispiel: Widersprechen sich zwei gültige Zettel, ist das Kuvert ungültig, auch neben einem ungültigen Zettel. -/
 theorem zettel_widerspruch_ungueltig :
     kuvert [some true, some false] = .ungueltig ∧ kuvert [some true, some false, none] = .ungueltig ∧
     kuvert [some true, some true] = .gueltig true ∧ kuvert [some false, none, none] = .gueltig false ∧
@@ -220,22 +226,20 @@ def abstimmungEinspruchZulaessig (stimmberechtigte : Nat) (verlautbarung einspru
     @key 20000542/p153/abs3 -/
 def verfahrenAufzuheben (rechtswidrig einflussMoeglich : Wertung) : Wertung := Wertung.und rechtswidrig einflussMoeglich
 
-/-- § 153 Abs 2 (ebenso § 175 Abs 2): eine Unrichtigkeit in der Ermittlung wird richtiggestellt.
-    @key 20000542/p153/abs2 -/
-def ergebnisRichtigzustellen (unrichtig : Wertung) : Wertung := unrichtig
-
 /-- Einspruch am 28. Tag mit 20 Personen ja, am 29. Tag oder mit 19 nein; ohne möglichen Einfluss keine Aufhebung. -/
 theorem einspruch_abstimmung_grenze :
     abstimmungEinspruchZulaessig 20 ⟨2027, 1, 4⟩ ⟨2027, 2, 1⟩ = .ja ∧ abstimmungEinspruchZulaessig 20 ⟨2027, 1, 4⟩ ⟨2027, 2, 2⟩ = .nein ∧
     abstimmungEinspruchZulaessig 19 ⟨2027, 1, 4⟩ ⟨2027, 2, 1⟩ = .nein ∧ verfahrenAufzuheben .ja .nein = .nein ∧
-    verfahrenAufzuheben .ja .ja = .ja ∧ ergebnisRichtigzustellen .ja = .ja := by decide +kernel
+    verfahrenAufzuheben .ja .ja = .ja := by decide +kernel
 
 /-! ## Fassungsgrenze -/
 
-/-- § 130 Abs 2 für ein am `stichtag` eingeleitetes Verfahren; vor dem 14. Oktober 2005 gibt das Modell keine Antwort (§ 193a). -/
+/-- § 130 Abs 2 für ein am `stichtag` eingeleitetes Verfahren; vor dem 14. Oktober 2005 gibt das Modell keine Antwort (§ 193a). Ohne
+    gleichzeitigen Beschluss auch vor dem 1. September 2025 keine Antwort, weil bis dahin die §§ 124 bis 129 galten. -/
 def abstimmungFindetStattAb (stichtag : Datum) (gleichzeitig : Bool) (eigenerWirkungsbereich personenOderWahl : Wertung) :
     Option Wertung :=
-  mitFassung ⟨2005, 10, 14⟩ stichtag (abstimmungFindetStatt gleichzeitig eigenerWirkungsbereich personenOderWahl)
+  if !gleichzeitig && Datum.lt stichtag ⟨2025, 9, 1⟩ then none
+  else mitFassung ⟨2005, 10, 14⟩ stichtag (abstimmungFindetStatt gleichzeitig eigenerWirkungsbereich personenOderWahl)
 
 /-- § 152 in der Fassung seit 14. Oktober 2005. -/
 def abstimmungEinspruchZulaessigAb (stichtag : Datum) (stimmberechtigte : Nat) (verlautbarung einspruch : Datum) : Option Wertung :=
@@ -243,6 +247,7 @@ def abstimmungEinspruchZulaessigAb (stichtag : Datum) (stimmberechtigte : Nat) (
 
 theorem abstimmung_fassung_grenze :
     abstimmungFindetStattAb ⟨2005, 10, 13⟩ true .ja .nein = none ∧ abstimmungFindetStattAb ⟨2005, 10, 14⟩ true .ja .nein = some .ja ∧
+    abstimmungFindetStattAb ⟨2025, 8, 31⟩ false .ja .nein = none ∧ abstimmungFindetStattAb ⟨2025, 9, 1⟩ false .ja .nein = some .nein ∧
     abstimmungEinspruchZulaessigAb ⟨2005, 10, 13⟩ 20 ⟨2027, 1, 4⟩ ⟨2027, 2, 1⟩ = none := by decide +kernel
 
 end AustrianLawLean.StmkVolksrechteG

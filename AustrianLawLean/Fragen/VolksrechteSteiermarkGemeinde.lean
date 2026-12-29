@@ -35,14 +35,13 @@ theorem frage_stmk_zwei_fragen : frageZulaessig .ja .ja 2 = .nein := zwei_fragen
     **Antwort:** Nein. Eine Befragung betrifft künftige Entscheidungen und Planungen sowie Fragen der Vollziehung
     (§ 155 Abs 1 Steiermärkisches Volksrechtegesetz). Ist über das Projekt alles beschlossen und rechtskräftig bewilligt, ist sie nach der
     Rechtsprechung des Landesverwaltungsgerichts Steiermark nicht mehr zulässig. -/
-theorem frage_stmk_bauprojekt : befragungGegenstandZulaessig .offen .ja .nein .ja .ja = .nein := fertig_genehmigtes_projekt _ _ _
+theorem frage_stmk_bauprojekt : befragungGegenstandZulaessig .offen .ja .nein .ja .ja .ja = .nein := fertig_genehmigtes_projekt _ _ _
 
 /-- **Frage:** Können Sie als Bürgerin oder Bürger in Ihrer steirischen Gemeinde selbst eine Volksabstimmung über einen Beschluss des
     Gemeinderates erzwingen?
-    **Antwort:** Nein, eine Volksabstimmung findet nur statt, wenn der Gemeinderat sie gleich mit dem Beschluss beschließt
-    (§ 130 Abs 2 Steiermärkisches Volksrechtegesetz). Sie können aber eine Initiative oder eine Volksbefragung anstoßen. -/
-theorem frage_stmk_abstimmung_erzwingen : abstimmungFindetStatt false .ja .nein = .nein :=
-  ohne_gemeinderatsbeschluss_keine_abstimmung _ _
+    **Antwort:** Nein. Seit 1. September 2025 findet eine Volksabstimmung nur statt, wenn der Gemeinderat sie gleich mit dem Beschluss
+    beschließt (§ 130 Abs 2 Steiermärkisches Volksrechtegesetz). Sie können aber eine Initiative oder eine Volksbefragung anstoßen. -/
+theorem frage_stmk_abstimmung_erzwingen : abstimmungFindetStattAb ⟨2027, 1, 4⟩ false .ja .nein = some .nein := by decide +kernel
 
 /-- **Frage:** Sie stecken bei einer Abstimmung in Ihrer steirischen Gemeinde aus Versehen zwei Stimmzettel ins Kuvert, auf einem „Ja“, auf dem
     anderen „Nein“. Zählt Ihre Stimme?
@@ -53,7 +52,7 @@ theorem frage_stmk_zwei_zettel : kuvert [some true, some false] = .ungueltig := 
 /-- **Frage:** Sie ärgern sich über die Gemeinde in der Steiermark und schreiben ihr anonym eine Beschwerde. Muss sie sich damit befassen?
     **Antwort:** Nein, anonyme Beschwerden werden nicht behandelt
     (§ 185 Abs 2 Steiermärkisches Volksrechtegesetz). -/
-theorem frage_stmk_anonym : beschwerdeZuBehandeln false .ja = .nein := by decide
+theorem frage_stmk_anonym : beschwerdeZuBehandeln true false .ja = .nein := by decide
 
 /-- **Frage:** Sie haben Ihrer steirischen Gemeinde am 4. Jänner 2027 mit Name und Adresse schriftlich etwas vorgeschlagen, und sie kann sich nicht sofort damit
     befassen. Muss sie Ihnen bis 18. Jänner 2027 schreiben, dass die Eingabe angekommen ist?
@@ -61,8 +60,9 @@ theorem frage_stmk_anonym : beschwerdeZuBehandeln false .ja = .nein := by decide
     erreichen ist (§ 182 Abs 2 Steiermärkisches Volksrechtegesetz). Das gilt nicht für anonyme Eingaben und solche, die kein Begehren
     erkennen lassen (§ 181 Abs 2). -/
 theorem frage_stmk_eingangsmitteilung :
-    eingangsmitteilung true false ⟨2027, 1, 4⟩ ⟨2027, 1, 18⟩ = some .ja ∧
-    eingangsmitteilung true false ⟨2027, 1, 4⟩ ⟨2027, 1, 19⟩ = some .nein := by decide +kernel
+    eingangsmitteilung .ja true false ⟨2027, 1, 4⟩ ⟨2027, 1, 18⟩ = some .ja ∧
+    eingangsmitteilung .ja true false ⟨2027, 1, 4⟩ ⟨2027, 1, 19⟩ = some .nein ∧
+    eingangsmitteilung (eingabeZuBehandeln true false .ja .ja) true false ⟨2027, 1, 4⟩ ⟨2027, 1, 18⟩ = none := by decide +kernel
 
 /-- **Frage:** Sie wollen in Ihrer steirischen Gemeinde mit 3.000 Wahlberechtigten eine Gemeindeversammlung zu einem Thema. Genügen 150
     Unterschriften?

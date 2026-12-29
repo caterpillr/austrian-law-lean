@@ -37,7 +37,7 @@ bezeichneten Funktionen geben vor dem jeweils modellierten Tag `none`.
 * **Schwellen:** wie bei der Initiative (`schwelleGemeinde`, `schwelleTeil`).
 * **Mehrere Fragen:** Fragen, die zueinander nicht im Verhältnis von Frage und Unterfrage stehen, sind unzulässig (Anwendung des Rechtssatzes
   VwGH Ra 2017/01/0118).
-* **Bauprojekt:** Sind alle Beschlüsse gefasst und die Bescheide rechtskräftig, ist die Befragung nicht mehr zulässig (LVwG-Rechtssatz, unten).
+* **Bauprojekt:** Bei einem Bauprojekt (Eingabe `bauprojekt`) gilt: Sind alle Beschlüsse gefasst und die Bescheide rechtskräftig, ist die Befragung nicht mehr zulässig (LVwG-Rechtssatz, unten).
   Fehlt eines davon, folgt daraus nicht, dass sie zulässig ist.
 * **Unterschriften und Zeit:** wie in `StmkVolksrechteG.Volksrechte`. Die Vorlaufzeit der Auflage (§ 160) wird rückwärts gerechnet und
   nicht verschoben.
@@ -58,17 +58,18 @@ Bevollmächtigte in diesem Modul meinen daher stimmberechtigte Personen. VwGH 88
 Müllbeseitigung gehören zum eigenen Wirkungsbereich (Beispiel zur Wertung `eigenerWirkungsbereich`).
 
 VwGH 24. 10. 2013, 2013/01/0126: Der Stellvertreter kann nicht für den Zustellungsbevollmächtigten Beschwerde an den VwGH erheben (nicht
-modelliert). Von diesen Erkenntnissen sind die Rechtssätze gelesen, nicht die Entscheidungstexte.
+modelliert). Von diesen Entscheidungen sind die Rechtssätze gelesen, nicht die Entscheidungstexte.
 
 ## Befunde
 
 * **Zwei Fragen:** Zwei selbständige Fragen machen den Antrag unzulässig, eine Frage mit Unterfragen nicht (`zwei_fragen_unzulaessig`).
-* **Bauprojekt:** Ist alles beschlossen und bewilligt, hilft auch die nötige Zahl an Unterschriften nicht (`fertig_genehmigtes_projekt`).
+* **Bauprojekt:** Ist bei einem Bauprojekt alles beschlossen und bewilligt, ist der Gegenstand unzulässig, unabhängig von den
+  Unterschriften; diese prüft `befragungVerlangt` getrennt (`fertig_genehmigtes_projekt`).
 * **Zahl der Unterschriften:** Auf Verlangen des Gemeinderates ist keine einzige Unterschrift nötig (`gemeinderat_braucht_keine_unterschriften`).
 
 ## Nicht modelliert
 
-* § 155 Abs 2 (Teile der Gemeinde, nur über die Schwelle), § 156 Abs 3, § 157 Abs 1, 3 Satz 2 und 3 und Abs 4, § 158 Abs 2, § 159 (Verordnung),
+* § 155 Abs 2 (Teile der Gemeinde, nur über die Schwelle), § 156 Abs 3, § 157 Abs 1, 3 Satz 2 und 3 und Abs 4, § 158 Abs 2, § 159 (Verordnung samt Mindestinhalt nach Abs 2),
   § 162, §§ 165 und 166 (Befragungsblatt), § 167 Abs 1 und 3, § 168, §§ 169 bis 173 (Verfahren, Ermittlung, Niederschrift, Verlautbarung),
   § 176 (Beratung und Entscheidung des zuständigen Organs; das Gesetz sagt nicht, dass das Ergebnis es bindet, und das Modell rechnet keine
   Bindung).
@@ -99,13 +100,14 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
     keine Personalfrage oder Wahl; nicht mehr über ein fertig beschlossenes und rechtskräftig bewilligtes Bauprojekt.
     @key 20000542/p155/abs1
     @key 20000542/p155/abs3 -/
-def befragungGegenstandZulaessig (kuenftig eigenerWirkungsbereich personenOderWahl alleBeschluesseGefasst bescheideRechtskraeftig : Wertung) :
+def befragungGegenstandZulaessig (kuenftig eigenerWirkungsbereich personenOderWahl bauprojekt alleBeschluesseGefasst
+    bescheideRechtskraeftig : Wertung) :
     Wertung :=
   Wertung.und (Wertung.und kuenftig (initiativeGegenstandZulaessig eigenerWirkungsbereich personenOderWahl))
-    (Wertung.nicht (Wertung.und alleBeschluesseGefasst bescheideRechtskraeftig))
+    (Wertung.nicht (Wertung.und bauprojekt (Wertung.und alleBeschluesseGefasst bescheideRechtskraeftig)))
 
-/-- Sind alle Beschlüsse gefasst und die Bescheide rechtskräftig, ist der Gegenstand nie zulässig. -/
-theorem fertig_genehmigtes_projekt (k e p : Wertung) : befragungGegenstandZulaessig k e p .ja .ja = .nein := by
+/-- Ist bei einem Bauprojekt alles beschlossen und rechtskräftig bewilligt, ist der Gegenstand unzulässig. -/
+theorem fertig_genehmigtes_projekt (k e p : Wertung) : befragungGegenstandZulaessig k e p .ja .ja .ja = .nein := by
   cases k <;> cases e <;> cases p <;> rfl
 
 /-- § 156 Abs 2: die Frage ist kurz und eindeutig, beantwortbar mit ja oder nein oder durch Zustimmung zu einer von mehreren
@@ -114,7 +116,7 @@ theorem fertig_genehmigtes_projekt (k e p : Wertung) : befragungGegenstandZulaes
 def frageZulaessig (kurzUndEindeutig beantwortbar : Wertung) (selbstaendigeFragen : Nat) : Wertung :=
   Wertung.und (Wertung.und kurzUndEindeutig beantwortbar) (Wertung.ofBool (decide (selbstaendigeFragen = 1)))
 
-/-- Zwei selbständige Fragen sind unzulässig, gleich wie klar sie sind. -/
+/-- Zwei selbständige Fragen sind unzulässig, gleich wie klar sie sind (entfaltet die Definition). -/
 theorem zwei_fragen_unzulaessig (k b : Wertung) : frageZulaessig k b 2 = .nein := by
   cases k <;> cases b <;> rfl
 
@@ -129,9 +131,9 @@ example : frageZulaessig .ja .ja 1 = .ja ∧ frageZulaessig .offen .ja 1 = .offe
     @key 20000542/p156/abs1
     @key 20000542/p156/abs6
     @key 20000542/p157/abs3/satz1 -/
-def befragungsantragVollstaendig (gegenstand begruendung bevollmaechtigte frageInListe erklaerung teilbefragung teilBezeichnet : Bool) :
-    Bool :=
-  gegenstand && begruendung && bevollmaechtigte && frageInListe && erklaerung && (!teilbefragung || teilBezeichnet)
+def befragungsantragVollstaendig (gegenstand begruendung bevollmaechtigte frageInListe erklaerung begruendungInListe teilbefragung
+    teilBezeichnet : Bool) : Bool :=
+  gegenstand && begruendung && bevollmaechtigte && frageInListe && erklaerung && begruendungInListe && (!teilbefragung || teilBezeichnet)
 
 /-- § 155 Abs 4 lit a und c, § 156 Abs 4, § 157 Abs 2: hinreichend verlangt, vom Gemeinderat oder mit genug verschiedenen Unterschriften.
     Ob der Gegenstand zulässig ist (§ 155 Abs 1 und 3, `befragungGegenstandZulaessig`) und der Antrag §§ 156, 157 entspricht, ist damit
@@ -148,7 +150,7 @@ def befragungVerlangt (gemeinderat : Bool) (stimmberechtigte : Nat) (eintragunge
 def befragungTeilVerlangt (gemeinderat : Bool) (stimmberechtigteImTeil : Nat) (eintragungen : List Nat) : Option Bool :=
   if gemeinderat then some true else genugTeil stimmberechtigteImTeil (unterstuetzungen eintragungen)
 
-/-- Auf Verlangen des Gemeinderates braucht es keine Unterschrift. -/
+/-- Auf Verlangen des Gemeinderates braucht es keine Unterschrift (entfaltet die Definition). -/
 theorem gemeinderat_braucht_keine_unterschriften (n : Nat) :
     befragungVerlangt true n [] = some true ∧ befragungTeilVerlangt true n [] = some true := by
   simp [befragungVerlangt, befragungTeilVerlangt]
@@ -159,10 +161,11 @@ theorem befragung_schwellen_grenze :
     befragungVerlangt false 30 [1, 2, 3, 1] = some true ∧ befragungVerlangt false 30 [1, 2, 2] = some false ∧
     befragungTeilVerlangt false 500 (List.range 50) = some true ∧ befragungTeilVerlangt false 500 (List.range 49) = some false ∧
     befragungTeilVerlangt false 500 (List.range 49 ++ [0]) = some false ∧
-    befragungsantragVollstaendig true true false true true false false = false ∧
-    befragungsantragVollstaendig true true true true true false false = true ∧
-    befragungsantragVollstaendig true true true true true true false = false ∧
-    befragungsantragVollstaendig true true true true true true true = true := by decide +kernel
+    befragungsantragVollstaendig true true false true true true false false = false ∧
+    befragungsantragVollstaendig true true true true true true false false = true ∧
+    befragungsantragVollstaendig true true true true true false false false = false ∧
+    befragungsantragVollstaendig true true true true true true true false = false ∧
+    befragungsantragVollstaendig true true true true true true true true = true := by decide +kernel
 
 /-- § 158 Abs 1: Bescheid des Gemeinderates innerhalb von vier Wochen.
     @key 20000542/p158/abs1/satz1 -/

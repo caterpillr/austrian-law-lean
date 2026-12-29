@@ -18,7 +18,7 @@ Bausteine:
 * `verkuerzungsVerstoss`: die Verwaltungsübertretung der vorsätzlichen und der fahrlässigen Verkürzung (Oö. AbgG §§ 10 und 11,
   Tir. AbgG §§ 7 und 8). Die Schuldform ist eine Wertung, die Verletzung der Pflicht und die Verkürzung sind Tatsachen.
 * `fristVerpasst` und `zahlungsverzug`: „nicht spätestens am fünften Tag nach ihrer Fälligkeit“ (Oö. AbgG § 12 Abs 1, Tir. AbgG § 9 Abs 1).
-  Das Gesetz ordnet keine Verschiebung an. Fällt der fünfte Tag auf einen Samstag, Sonntag oder Feiertag, ist die Frist
+  Das Gesetz ordnet keine Verschiebung an. Fällt der fünfte Tag auf einen Samstag, Sonntag, Feiertag, Karfreitag oder 24. Dezember (§ 108 Abs 3 BAO), ist die Frist
   nach der Verfahrensvorschrift bis zum nächsten Werktag verschiebbar; ob sie das tut, ist eine offene Lesart. Bis zu diesem
   Werktag ist das Ergebnis `offen`, danach `ja`.
 * `strukturinfoPflichtig`: Tir. AbgG § 13 Abs 2 und § 33a Abs 2 des Triestingtal-Gesetzes: „mindestens 10.000 m³ Wasser pro Tag
@@ -75,12 +75,13 @@ def wertungUnd : AustrianLawLean.Grundlagen.Wertung.Wertung → AustrianLawLean.
 example : wertungUnd .nein .offen = .nein ∧ wertungUnd .ja .offen = .offen ∧ wertungUnd .ja .ja = .ja := by decide
 
 /-- Frist-Verstoß: `tage` Tage nach dem Ereignis, Frist `frist` Tage. Ein Verstoß (`ja`) liegt nach dem Ende der Frist vor.
-    Fällt das Ende auf einen Nichtwerktag (Eingabe), verschiebt sich die Frist höchstens bis zum nächsten Werktag, `tageBisWerktag`
-    Tage später (Eingabe); bis dahin ist das Ergebnis `offen`, danach `ja`. Ohne Nichtwerktag ist die Frist fest. -/
+    Fällt das Ende auf einen Nichtwerktag (Eingabe: Samstag, Sonntag, Feiertag, Karfreitag oder 24. Dezember), verschiebt sich die
+    Frist höchstens bis zum nächsten Werktag, `tageBisWerktag` Tage später (Eingabe); bis dahin ist das Ergebnis `offen`, danach
+    `ja`. Ein Nichtwerktag mit `tageBisWerktag = 0` ist widersprüchlich und ergibt `offen`. Ohne Nichtwerktag ist die Frist fest. -/
 def fristVerpasst (frist tage : Nat) (fristendeKeinWerktag : Bool) (tageBisWerktag : Nat) :
     AustrianLawLean.Grundlagen.Wertung.Wertung :=
   if tage ≤ frist then .nein
-  else if fristendeKeinWerktag && tage ≤ frist + tageBisWerktag then .offen
+  else if fristendeKeinWerktag && (tageBisWerktag == 0 || tage ≤ frist + tageBisWerktag) then .offen
   else .ja
 
 /-- Zahlungsverzug: die Frist sind fünf Tage nach Fälligkeit (Oö. AbgG § 12 Abs 1, Tir. AbgG § 9 Abs 1). -/
@@ -101,7 +102,7 @@ example : zahlungsverzug 6 true 2 = .offen ∧ zahlungsverzug 7 true 2 = .offen 
 
 /-- Die Verwaltungsübertretung der Verkürzung (Oö. AbgG §§ 10, 11; Tir. AbgG §§ 7, 8): die Schuldform ist eine Wertung,
     die Verletzung der abgabenrechtlichen Pflicht und die Verkürzung sind Tatsachen. Ohne Verkürzung oder ohne Pflichtverletzung
-    gibt es keinen Verstoß. -/
+    gibt es keine vollendete Verkürzung; ein strafbarer Versuch ist damit nicht ausgeschlossen (nicht modelliert). -/
 def verkuerzungsVerstoss (schuld : AustrianLawLean.Grundlagen.Wertung.Wertung) (pflichtVerletzt verkuerzt : Bool) :
     AustrianLawLean.Grundlagen.Wertung.Wertung :=
   if !verkuerzt || !pflichtVerletzt then .nein else schuld

@@ -1,0 +1,2 @@
+### Wahlen, Zivildienst, Gewerbe und Weiteres
+| Steiermark, Gemeinde: Einspruch gegen das Ergebnis einer Volksabstimmung (mindestens 20 Stimmberechtigte) | 4 Wochen | Verlautbarung des Ergebnisses | nicht sicher, früher handeln | Der Einspruch ist verspätet | [§ 152 Stmk. VolksrechteG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40009114/LST40009114.html) · [Modell](AustrianLawLean/StmkVolksrechteG/GemeindeAbstimmung.lean) |

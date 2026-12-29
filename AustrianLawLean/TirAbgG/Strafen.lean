@@ -7,18 +7,15 @@ Keine Rechtsauskunft. Siehe README.
 
 Quelle: RIS, Abgabengesetz, Tiroler (Gesetzesnummer 20000424), Gesamtfassung abgerufen am 29. Dezember 2026.
 Dokumente der geltenden Fassung: § 7 `LTI40039739` (seit 1. Mai 2017), § 8 `LTI40043271` (seit 1. Jänner 2020),
-§ 9 `LTI40043874` (seit 7. April 2020), § 13 `LTI40049189` (seit 22. April 2023). Der Volltext steht im Zwischenspeicher
-(`state/topics/grundsteuer-abgaben-1/Tir-20000424.txt`).
+§ 9 `LTI40043874` (seit 7. April 2020), § 13 `LTI40049189` (seit 22. April 2023).
 
 ## Geltungsbeginn
 
-Frühere Fassungen sind jetzt gelesen (RIS-Auftrag, Punkt 4): § 7 von 1. 1. 2014 bis 30. 4. 2017 (LGBl 97/2009 idF 150/2012), § 8 von 1. 5. 2017 bis 31. 12. 2019 , § 9 von 1. 5. 2017 bis 6. 4. 2020. Die
-Strafsätze und Ersatzstrafen sind in diesen Fassungen dieselben; geändert hat sich vor allem der Verweis in § 8 und § 9 (auf
-„§ 8 oder § 9“, später „§ 7 oder § 8“). Der Wrapper `hoechstbetragFuer` bleibt trotzdem bei den Anfangsdaten, weil die Tatbestands-
-fassung der Verweise anders war; für frühere Taten ist das Ergebnis `none`, auch wo die Beträge gleich sind.
-
 Jede Vorschrift gilt von ihrem Beginn an (`fassungBeginn`): § 7 ab 1. Mai 2017, § 8 ab 1. Jänner 2020, § 9 ab 7. April 2020,
-§ 13 ab 22. April 2023. Die früheren Fassungen (§ 7 bis 30. April 2017, § 8 und § 9 bis 6. April 2020) sind nicht gelesen; `hoechstbetragFuer` liefert für Taten davor `none`, nicht die Beträge der geltenden Fassung.
+§ 13 ab 22. April 2023. Die früheren Fassungen (§ 7 vom 1. Jänner 2014 bis 30. April 2017, `LTI40034755`; § 8 und § 9 vom
+1. Mai 2017, `LTI40039740`, `LTI40039741`) sind gelesen: Die Strafsätze sind dieselben, die Verweise auf die anderen Tatbestände
+lauten anders, und § 7 trat in der Fassung bis 30. April 2017 auch hinter gerichtlich strafbare Handlungen zurück. Ihre
+Tatbestände sind nicht modelliert; `hoechstbetragFuer` liefert für Taten vor dem Beginn `none`, auch wo die Beträge gleich sind.
 § 13 ist keine Strafnorm; das Modell kennt nur die Schwellen, die Fassung ab 2023 gilt für die Pflicht.
 
 ## Wortlaut
@@ -43,29 +40,29 @@ Verwaltungsstrafbehörde ist nach § 4 Abs 4 die Bezirksverwaltungsbehörde.
 * § 7 Abs 1 und § 9 Abs 1 gelten „sofern die Tat nicht eine nach anderen Abgabenvorschriften strafbare Verwaltungsübertretung
   darstellt“ bzw. ohne Tatbestand nach § 7 oder § 8: Diese Subsidiarität ist Eingabe.
 * Die Schuldform des § 7 (Vorsatz) ist eine Wertung der Eingabe; § 8 verlangt Fahrlässigkeit als Wertung; § 9 nennt keine Schuldform.
-* Der fünfte Tag nach Fälligkeit wird wie beim Oö. Abgabengesetz behandelt: Fällt er auf einen Nichtwerktag, ist die Verschiebung
-  eine offene Lesart und das Ergebnis `offen`.
+* Der fünfte Tag nach Fälligkeit wird wie beim Oö. Abgabengesetz behandelt: Fällt er auf einen Samstag, Sonntag, Feiertag, Karfreitag oder 24. Dezember, ist die
+  Verschiebung eine offene Lesart und das Ergebnis `offen`.
+* Ein Verstoß setzt Verschulden voraus; wo die Vorschrift keine Schuldform nennt (§ 9), ist das Verschulden eine Wertung der Eingabe.
 * § 13 Abs 2: Die Schwellen gelten nach dem Wortlaut für „Gemeinden“, nicht nur für jene mit ausgeschriebenen Gebühren. Das Modell
   folgt dem Wortlaut; die Verbindung zu Abs 1 ist eine Lesart.
 
 ## Rechtsprechung
 
-Der Zwischenspeicher hat zu §§ 7 bis 9 keinen geprüften Rechtssatz. Die Abfrage steht im RIS-Auftrag
-(`work/landesabgaben-strafen-wasserverband/RIS-WANT.md`, Punkt 1); belegt ist: LVwG Tirol 2020/29/0705-6 (27. November 2020, `LVWGT_TI_20201127_LVwG_2020_29_0705_6_00`) zitiert § 7 und § 8
-wörtlich und sagt, die Strafhöhe bemesse sich nach dem Verkürzungsbetrag pro Delikt, gedeckelt mit 25.000 Euro (§ 8). Zur fahrlässigen
-Verkürzung verlangt § 8, dass der Abgabepflichtige eine Verletzung der Offenlegungs-, Anzeige- oder Wahrheitspflicht zu verantworten
-hat. Die Entscheidung ist ein Beleg für die Lesart, nicht für die Auslegung der Abs 2. Der Treffer LVwG-2025/49/0588-2 (§ 3 Abs 1)
-ist nicht gelesen. Der Vwgh-Treffer zu „Abgabengesetz Tirol“ betrifft die Abgabenordnung Tirol und nicht dieses Gesetz.
+Am 29. Dezember 2026 abgefragt: VwGH „Tiroler Abgabengesetz“ und „TirAbgG“ je ohne Treffer; die Wortsuche beim LVwG ergab
+25 Treffer. Gelesen ist LVwG Tirol 2020/29/0705-6 (27. November 2020, `LVWGT_TI_20201127_LVwG_2020_29_0705_6_00`): Die
+Entscheidung zitiert § 7 und § 8 wörtlich und sagt, die Strafhöhe bemesse sich nach dem Verkürzungsbetrag pro Delikt, gedeckelt
+mit 25.000 Euro (§ 8). Zum Schaden führt sie aus, er sei nicht dadurch ausgeschlossen, »dass es später tatsächlich – aber eben
+verspätet – zur Bemessung (Selbstbemessung) und Entrichtung der Abgabe kommt«. Die übrigen Treffer sind nicht gelesen.
 
 ## Befunde
 
 * `hoechstbetrag`: Hinterziehung zwei Mal den verkürzten Betrag, höchstens 50.000 Euro; fahrlässige Verkürzung einmal, höchstens
   25.000 Euro; selbst zu berechnende Abgabe 10.000 Euro; sonstige Ordnungswidrigkeit 1.000 Euro.
-* `verkuerzung_bewirkt`: Die Verkürzung liegt nicht nur bei nicht entrichteten Abgaben vor, sondern auch bei einem Verzicht oder einer
-  Nachsicht (§ 7 Abs 2 lit c), unabhängig davon, ob ein Bescheid nötig war.
-* `hinterziehung_ohne_verkuerzung`: Ohne bewirkte Verkürzung gibt es keinen Verstoß nach § 7, auch bei Vorsatz.
-* `selbstberechnet`: Der Zahlungsverzug wird nicht strafbar, wenn die Höhe und die Gründe bis zum fünften Tag bekanntgegeben sind; am
-  verschiebbaren fünften Tag ist das Ergebnis `offen`.
+* `verkuerzungBewirkt_bei_verzicht`: Ein Verzicht oder eine Nachsicht ist immer eine Verkürzung (§ 7 Abs 2 lit c).
+* `keine_vollendete_hinterziehung_ohne_verkuerzung`: Ohne bewirkte Verkürzung ist § 7 Abs 1 nicht vollendet; der Versuch ist nach
+  § 7 Abs 3 strafbar und nicht modelliert.
+* `selbstberechnet`: Wer Höhe und Gründe bis zum fünften Tag bekanntgibt, ist nach § 9 Abs 1 nicht strafbar. Fällt der fünfte Tag
+  auf einen Nichtwerktag, ist das Ergebnis danach bis zum nächsten Werktag `offen`.
 
 ## Nicht modelliert
 
@@ -79,7 +76,7 @@ ist nicht gelesen. Der Vwgh-Treffer zu „Abgabengesetz Tirol“ betrifft die Ab
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: §§ 7 bis 9 und § 13 Tir. AbgG | `hoechstbetrag`, `verkuerzungBewirkt`, `selbstberechnet`, `hinterziehung`
+-- Modultabelle: §§ 7 bis 9 und § 13 Tir. AbgG | `verkuerzungBewirkt_bei_verzicht`, `keine_vollendete_hinterziehung_ohne_verkuerzung`
 
 namespace AustrianLawLean.TirAbgG.Strafen
 
@@ -125,19 +122,26 @@ def hoechstbetragFuer (t : Tat) (verkuerzt : Nat) (stichtag : Datum) : Option Na
 /-- § 7 Abs 2: Die Verkürzung ist bewirkt, wenn a) eine bescheidpflichtige Abgabe nicht oder zu niedrig festgesetzt ist,
     b) eine nicht bescheidpflichtige Abgabe den Abgabenvorschriften zuwider nicht oder nur teilweise entrichtet ist, oder
     c) auf den Anspruch verzichtet oder nachgesehen wurde. Ein Zahlungsaufschub, der nach den Vorschriften erlaubt ist, ist keine
-    Verkürzung (lit b verlangt „den Abgabenvorschriften zuwider“). Alle Argumente sind Tatsachen. -/
-def verkuerzungBewirkt (bescheidpflichtig richtigFestgesetzt vollstaendigEntrichtet abgabenvorschriftenZuwider verzichtOderNachsicht : Bool) : Bool :=
-  (bescheidpflichtig && !richtigFestgesetzt) || (!bescheidpflichtig && abgabenvorschriftenZuwider && !vollstaendigEntrichtet) ||
-    verzichtOderNachsicht
+    Verkürzung (lit b verlangt „den Abgabenvorschriften zuwider“). Festsetzung und Entrichtung zählen nur, wenn sie rechtzeitig
+    sind: Eine verspätete Bemessung schließt die Verkürzung nicht aus. Alle Argumente sind Tatsachen. -/
+def verkuerzungBewirkt (bescheidpflichtig rechtzeitigRichtigFestgesetzt rechtzeitigVollstaendigEntrichtet abgabenvorschriftenZuwider
+    verzichtOderNachsicht : Bool) : Bool :=
+  (bescheidpflichtig && !rechtzeitigRichtigFestgesetzt) ||
+    (!bescheidpflichtig && abgabenvorschriftenZuwider && !rechtzeitigVollstaendigEntrichtet) || verzichtOderNachsicht
+
+/-- Ein Verzicht oder eine Nachsicht ist eine Verkürzung, gleich wie die übrigen Tatsachen liegen (§ 7 Abs 2 lit c). -/
+theorem verkuerzungBewirkt_bei_verzicht (a b c d : Bool) : verkuerzungBewirkt a b c d true = true := by
+  simp [verkuerzungBewirkt]
 
 /-- § 7 Abs 1: Verstoß, wenn der Täter Abgabepflichtiger (oder für ihn Handelnder) ist, nicht eine andere Abgabenvorschrift
     greift, eine Pflicht verletzt und eine Verkürzung bewirkt ist. Die Schuldform ist eine Wertung. -/
-def hinterziehung (taeterAbgabepflichtig andereVorschrift pflichtVerletzt verkuerzt : Bool)
+def vollendeteHinterziehung (taeterAbgabepflichtig andereVorschrift pflichtVerletzt verkuerzt : Bool)
     (vorsatz : AustrianLawLean.Grundlagen.Wertung.Wertung) : AustrianLawLean.Grundlagen.Wertung.Wertung :=
   if !taeterAbgabepflichtig || andereVorschrift then .nein
   else AustrianLawLean.LandesabgabenStrafen.verkuerzungsVerstoss vorsatz pflichtVerletzt verkuerzt
 
-/-- § 8: wie § 7, mit Fahrlässigkeit als Schuldform und ohne den Vorrang des § 7 Abs 1 (eine Eingabe). -/
+/-- § 8: fahrlässige Verkürzung. Ist zugleich ein vorsätzlicher Verstoß nach § 7 Abs 1 oder eine andere Vorschrift einschlägig, scheidet
+    § 8 aus (Eingabe `andereVorschrift`). -/
 def fahrlaessig (taeterAbgabepflichtig andereVorschrift pflichtVerletzt verkuerzt : Bool)
     (fahrlaessigkeit : AustrianLawLean.Grundlagen.Wertung.Wertung) : AustrianLawLean.Grundlagen.Wertung.Wertung :=
   if !taeterAbgabepflichtig || andereVorschrift then .nein
@@ -147,15 +151,17 @@ def fahrlaessig (taeterAbgabepflichtig andereVorschrift pflichtVerletzt verkuerz
     sind bis dahin nicht bekanntgegeben, und kein Tatbestand nach § 7 oder § 8 und keine andere Vorschrift greift.
     Eingaben: Tage, Nichtwerktag des fünften Tages, Tage bis zum nächsten Werktag. -/
 def selbstberechnet (selbstZuBerechnen hoeheUndGruendeBekanntgegeben : Bool) (tageNachFaelligkeit : Nat)
-    (fuenfterTagKeinWerktag tatbestandAnderer andereVorschrift : Bool) (tageBisWerktag : Nat) :
-    AustrianLawLean.Grundlagen.Wertung.Wertung :=
+    (fuenfterTagKeinWerktag tatbestandAnderer andereVorschrift : Bool) (tageBisWerktag : Nat)
+    (verschulden : AustrianLawLean.Grundlagen.Wertung.Wertung) : AustrianLawLean.Grundlagen.Wertung.Wertung :=
   if !selbstZuBerechnen || hoeheUndGruendeBekanntgegeben || tatbestandAnderer || andereVorschrift then .nein
-  else AustrianLawLean.LandesabgabenStrafen.zahlungsverzug tageNachFaelligkeit fuenfterTagKeinWerktag tageBisWerktag
+  else AustrianLawLean.LandesabgabenStrafen.wertungUnd verschulden
+    (AustrianLawLean.LandesabgabenStrafen.zahlungsverzug tageNachFaelligkeit fuenfterTagKeinWerktag tageBisWerktag)
 
 /-- § 9 Abs 2: Verstoß, wenn der Täter Abgabepflichtiger (oder für ihn Handelnder) ist, einer der Tatbestände (lit a bis c) erfüllt ist
-    und keine andere Vorschrift greift. -/
-def ordnungVerstoss (taeterAbgabepflichtig tatbestandErfuellt andereVorschrift : Bool) : Bool :=
-  taeterAbgabepflichtig && tatbestandErfuellt && !andereVorschrift
+    und keine andere Vorschrift greift. Das Verschulden ist eine Wertung. -/
+def ordnungVerstoss (taeterAbgabepflichtig tatbestandErfuellt andereVorschrift : Bool)
+    (verschulden : AustrianLawLean.Grundlagen.Wertung.Wertung) : AustrianLawLean.Grundlagen.Wertung.Wertung :=
+  if taeterAbgabepflichtig && tatbestandErfuellt && !andereVorschrift then verschulden else .nein
 
 /-- Beispiel: Hinterziehung von 25.000 Euro verkürztem Betrag, Kappe greift genau bei 25.000 Euro. -/
 example : hoechstbetrag .hinterziehung 2499999 = 4999998 ∧ hoechstbetrag .hinterziehung 2500000 = 5000000 := by decide
@@ -182,28 +188,30 @@ example : verkuerzungBewirkt false true false false false = false ∧ verkuerzun
 /-- Verzicht allein genügt (lit c). -/
 example : verkuerzungBewirkt false true true false true = true := by decide
 
-/-- Ohne bewirkte Verkürzung gibt es keinen Verstoß nach § 7, auch bei Vorsatz. -/
-theorem hinterziehung_ohne_verkuerzung (t a p : Bool) (w : AustrianLawLean.Grundlagen.Wertung.Wertung) :
-    hinterziehung t a p false w = .nein := by
+/-- Ohne bewirkte Verkürzung ist § 7 Abs 1 nicht vollendet, auch bei Vorsatz. Der Versuch (§ 7 Abs 3) ist davon nicht erfasst. -/
+theorem keine_vollendete_hinterziehung_ohne_verkuerzung (t a p : Bool) (w : AustrianLawLean.Grundlagen.Wertung.Wertung) :
+    vollendeteHinterziehung t a p false w = .nein := by
   cases w <;> cases t <;> cases a <;> cases p <;> rfl
 
 /-- Beispiel: Vorsatz offen, alle übrigen Voraussetzungen erfüllt: offen. -/
-example : hinterziehung true false true true .offen = .offen := by decide
+example : vollendeteHinterziehung true false true true .offen = .offen := by decide
 
 /-- Beispiel: Vorsatz gegeben, aber eine andere Vorschrift greift: § 7 scheidet aus. -/
-example : hinterziehung true true true true .ja = .nein := by decide
+example : vollendeteHinterziehung true true true true .ja = .nein := by decide
 
 /-- § 9 Abs 1: Bekanntgabe von Höhe und Gründen vor dem Ablauf schließt den Verstoß aus. -/
-example : selbstberechnet true true 9 false false false 0 = .nein := by decide
+example : selbstberechnet true true 9 false false false 0 .ja = .nein := by decide
 
 /-- Grenze: am fünften Tag kein Verstoß, am sechsten Werktag Verstoß. -/
-example : selbstberechnet true false 5 false false false 0 = .nein ∧ selbstberechnet true false 6 false false false 0 = .ja := by decide
+example : selbstberechnet true false 5 false false false 0 .ja = .nein ∧ selbstberechnet true false 6 false false false 0 .ja = .ja ∧
+    selbstberechnet true false 6 false false false 0 .offen = .offen := by decide
 
 /-- Grenze: am sechsten Tag, wenn der fünfte Tag ein Nichtwerktag ist und der nächste Werktag zwei Tage später: offen. -/
-example : selbstberechnet true false 6 true false false 2 = .offen := by decide
+example : selbstberechnet true false 6 true false false 2 .ja = .offen := by decide
 
 /-- § 9 Abs 2: der Tatbestand allein genügt nicht; ein Abgabepflichtiger muss ihn begehen, eine andere Vorschrift schließt aus. -/
-example : ordnungVerstoss true true false = true ∧ ordnungVerstoss true true true = false ∧ ordnungVerstoss false true false = false := by decide
+example : ordnungVerstoss true true false .ja = .ja ∧ ordnungVerstoss true true true .ja = .nein ∧ ordnungVerstoss false true false .ja = .nein ∧
+    ordnungVerstoss true true false .offen = .offen := by decide
 
 /-- § 13 Abs 2: Schwellen des Wasserpreis-Gesetzes; siehe `LandesabgabenStrafen.strukturinfoPflichtig`. -/
 example : AustrianLawLean.LandesabgabenStrafen.strukturinfoPflichtig 10000 0 = true := by decide

@@ -7,15 +7,14 @@ Keine Rechtsauskunft. Siehe README.
 
 Quelle: RIS, Oö. Abgabengesetz (Gesetzesnummer 20000583), Gesamtfassung abgerufen am 29. Dezember 2026.
 Dokumente: § 10 `LOO40010135`, § 11 `LOO40010136`, § 12 `LOO40010137`, § 14 `LOO40010139` (je seit 1. Jänner 2010).
-Der Volltext steht im Zwischenspeicher der Fassung (`state/topics/grundsteuer-abgaben-1/OÖ-20000583.txt`).
 
 ## Geltungsbeginn
 
 §§ 10 bis 12 und 14 gelten seit 1. Jänner 2010 in dieser Fassung. `hoechstbetragFuer` liefert für Taten vor diesem Tag `none`.
-§ 9 (seit 1. September 2026 „Entfallen“, davor eine frühere Fassung) ist nicht modelliert: Das Modell kennt weder den
-früheren Inhalt von § 9 noch die Strafe für Taten vor dem 1. September 2026 nach dieser Vorschrift.
-Dasselbe gilt für § 1 Abs 1 (‚mit Ausnahme der Landes- und Gemeindeverwaltungsabgaben‘): Die Verwaltungsabgaben stehen
-außerhalb; die Abgrenzung der Verwaltungsabgaben prüft das Modell nicht; die Eingabe muss sie beachten.
+§ 9 ist seit 1. September 2026 entfallen. Bis 31. August 2026 regelte er die Verletzung der abgabenrechtlichen
+Geheimhaltungspflicht, die das Gericht nach § 310 bzw. § 121 StGB zu bestrafen hatte (`LOO40010134`); das ist nicht modelliert.
+Ebenso stehen die Landes- und Gemeindeverwaltungsabgaben (§ 1 Abs 1) außerhalb; ob eine Abgabe darunter fällt, prüft das
+Modell nicht.
 
 ## Wortlaut
 
@@ -40,13 +39,12 @@ Verwaltungsstrafbehörde ist nach § 2 Abs 3 die Bezirksverwaltungsbehörde.
 * § 12 Abs 1 ist nach dem Wortlaut („ohne hiedurch den Tatbestand des § 10 oder des § 11 zu verwirklichen“) subsidiär; die Eingabe
   `tatbestand10oder11` trägt das. Die Vorsätzlichkeit ist eine Wertung der Eingabe.
 * Der fünfte Tag nach Fälligkeit: Das Gesetz ordnet keine Verschiebung auf den nächsten Werktag an. Fällt der fünfte Tag auf einen
-  Samstag, Sonntag oder Feiertag, ergibt ein Verzug am folgenden Tag `offen`, bis die anzuwendende Verfahrensvorschrift geklärt ist.
+  Samstag, Sonntag, Feiertag, Karfreitag oder 24. Dezember (§ 108 Abs 3 BAO), ergibt ein Verzug bis zum nächsten Werktag `offen`, bis die anzuwendende Verfahrensvorschrift geklärt ist.
 
 ## Rechtsprechung
 
-Die Abfrage nach dem Titel „Oö. Abgabengesetz“ bei Vwgh und Lvwg ergab im Zwischenspeicher keinen Rechtssatz. Die Abfrage zu
-§§ 10 bis 12 steht im RIS-Auftrag (`work/landesabgaben-strafen-wasserverband/RIS-WANT.md`, Punkt 2); bis zu ihrer Antwort ist
-kein Ergebnis durch eine Entscheidung belegt.
+Am 29. Dezember 2026 abgefragt: Die Wortsuche beim VwGH ergab 6 Treffer, deren Kurzinformation das Oö. Abgabengesetz nicht
+nennt (nicht gelesen), beim LVwG keinen Treffer. Kein Ergebnis dieses Moduls ist durch eine Entscheidung belegt.
 
 ## Befunde
 
@@ -55,11 +53,12 @@ kein Ergebnis durch eine Entscheidung belegt.
 * `hinterziehung_hoch_wie_fahrlaessig`: Der Höchstbetrag der Hinterziehung ist nie niedriger als der der fahrlässigen Verkürzung
   (gleicher verkürzter Betrag).
 * `sonstigeAbgabe`: Der Zahlungsverzug nach dem fünften Tag ist nur strafbar, wenn die Abgabe selbst zu berechnen ist und die Höhe
-  nicht bis dahin bekanntgegeben wurde; sonst ergibt sich `nein`. Am verschiebbaren fünften Tag ist es `offen`.
+  nicht bis dahin bekanntgegeben wurde; sonst ergibt sich `nein`. Fällt der fünfte Tag auf einen Nichtwerktag, ist es danach bis zum
+  nächsten Werktag `offen`.
 
 ## Nicht modelliert
 
-* § 9 (siehe Geltungsbeginn): früherer Inhalt und Fassung vor dem 1. September 2026 nicht gelesen.
+* § 9 in der Fassung bis 31. August 2026 (Geheimhaltungspflicht, Gerichtsstrafe).
 * § 12 Abs 2: die einzelnen Verstöße (Anzeige-, Aufzeichnungs-, Beleg- und Erwirkungspflichten) sind nicht je geprüft; nur der
   Höchstbetrag ist modelliert.
 * Subsidiarität des § 12 gegenüber § 10 und § 11 und gegenüber anderen Abgabenvorschriften: Eingabe, nicht geprüft.
@@ -69,7 +68,7 @@ kein Ergebnis durch eine Entscheidung belegt.
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: §§ 10 bis 12 und 14 Oö. AbgG | `hoechstbetrag`, `OoeAbgG.Strafen.sonstigeAbgabe`, `hinterziehung`
+-- Modultabelle: §§ 10 bis 12 und 14 Oö. AbgG | `hinterziehung_hoch_wie_fahrlaessig`
 
 namespace AustrianLawLean.OoeAbgG.Strafen
 
