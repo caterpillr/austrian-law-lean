@@ -121,6 +121,17 @@ def gesamtRahmen (vorhanden beantragt : Nat) : Option Nat :=
 def voruebergehend (tage veranstaltungen : Nat) : Bool :=
   decide (tage ≤ 14) || decide (veranstaltungen ≤ 3)
 
+/-- Summe der Kreditrahmen (§ 5 Abs 1a) am Tag `stichtag`; `none` vor dem Beginn der modellierten Fassung. -/
+def gesamtRahmenAm (stichtag : Datum) (vorhanden beantragt : Nat) : Option Nat :=
+  if Datum.lt stichtag fassungAb then none else gesamtRahmen vorhanden beantragt
+
+/-- Vorübergehende Tätigkeit (§ 1 Abs 4) am Tag `stichtag`; `none` vor dem Beginn der modellierten Fassung. -/
+def voruebergehendAm (stichtag : Datum) (tage veranstaltungen : Nat) : Option Bool :=
+  if Datum.lt stichtag fassungAb then none else some (voruebergehend tage veranstaltungen)
+
+example : gesamtRahmenAm ⟨2017, 12, 31⟩ 0 7 = none ∧ voruebergehendAm ⟨2017, 12, 31⟩ 14 0 = none ∧
+    voruebergehendAm ⟨2018, 1, 1⟩ 14 0 = some true := by decide
+
 /-! ## Sätze und Beispiele -/
 
 /-- Beispiel Stichtag: vor dem 1. Jänner 2018 keine Aussage, danach die Lesart. -/

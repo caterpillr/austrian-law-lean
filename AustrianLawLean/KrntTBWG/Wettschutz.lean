@@ -36,7 +36,7 @@ Zitate (wörtlich, gekürzt mit …):
 ## Rechtsprechung
 
 * Keine Auslegung der §§ 9a bis 10a gefunden (Suche nach dem Titel des Gesetzes, Stand 29. Dezember 2026; die Treffer bei
-  Lvwg betreffen Straferkenntnisse nach § 12).
+  Lvwg betreffen die Bewilligungspflicht und Straferkenntnisse, §§ 1 bis 3 und 12).
 
 ## Nicht modelliert
 

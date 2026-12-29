@@ -93,6 +93,17 @@ theorem lesarten_gleich_gdw (n : Nat) : schwerLesartM (some n) = schwerLesartN (
   simp only [schwerLesartM, schwerLesartN]
   omega
 
+/-- Höchstbetrag nach § 12 Abs 3 am Tag `stichtag`; `none` vor dem Beginn der modellierten Fassung. -/
+def geldstrafeVerwaltungAm (stichtag : Datum) : Option Nat :=
+  if Datum.lt stichtag strafenAb then none else some geldstrafeVerwaltung
+
+/-- Höchstbetrag nach § 12e Abs 1 am Tag `stichtag`; `none` vor dem Beginn der modellierten Fassung. -/
+def geldstrafeGeldwaescheAm (stichtag : Datum) : Option Nat :=
+  if Datum.lt stichtag strafenAb then none else some geldstrafeGeldwaesche
+
+example : geldstrafeVerwaltungAm ⟨2019, 12, 16⟩ = none ∧ geldstrafeVerwaltungAm ⟨2019, 12, 17⟩ = some 7260 ∧
+    geldstrafeGeldwaescheAm ⟨2019, 12, 17⟩ = some 22000 := by decide
+
 /-! ## Sätze und Beispiele -/
 
 /-- Beispiele: vor dem 17. Dezember 2019 keine Aussage; bei 100 Euro Nutzen offen; ab 500 000 Euro eindeutig. -/
