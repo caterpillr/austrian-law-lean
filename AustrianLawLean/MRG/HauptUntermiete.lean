@@ -157,7 +157,6 @@ Trefferzahl wurden nur die ersten zehn abgefragt.
 * @nicht-modelliert p6/abs4/satz2: Verbindung der Entscheidung über den Auftrag mit der Bewilligung eines erhöhten Hauptmietzinses auf Antrag: Verfahrensverbindung, die Voraussetzungen der Erhöhung stehen in `MRG.Hauptmietzinserhoehung` (§§ 18 ff)
 * @nicht-modelliert p7/abs2/satz1: Verweis auf § 6 zur Durchsetzung des Anspruchs auf Wiederherstellung: die Auftrags- und Antragsregeln stehen in den Definitionen zu § 6
 * @nicht-modelliert p8/abs1/satz1: Gebrauchsrecht des Hauptmieters „dem Vertrag gemäß“: Verweis auf den Vertragsinhalt, keine Rechenregel
-* @nicht-modelliert p8/abs1/satz2: Wartungs- und Instandhaltungspflicht des Hauptmieters so, dass dem Vermieter und den anderen Mietern kein Nachteil erwächst: Wertung ohne Zahl oder Frist (Abgrenzung zu den Erhaltungspflichten des Vermieters nach § 3, der im Paket 2 steht)
 * @nicht-modelliert p8/abs1/satz3: Anzeigepflicht bei ernsten Schäden „ohne Verzug“ bei sonstigem Schadenersatz: keine Frist in Tagen, keine Betragsregel
 
 Keine Rechtsauskunft. Siehe README.

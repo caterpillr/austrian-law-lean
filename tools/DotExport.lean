@@ -22,6 +22,9 @@ import AustrianLawLean.MRG.DiagrammKuendigung
 import AustrianLawLean.MRG.DiagrammBefristung
 import AustrianLawLean.MRG.DiagrammMiethoehe
 import AustrianLawLean.MRG.DiagrammAbloese
+import AustrianLawLean.MRG.DiagrammSchimmel
+import AustrianLawLean.MRG.DiagrammNachfolge
+import AustrianLawLean.MRG.DiagrammUmbau
 import AustrianLawLean.VStG.DiagrammStrafzettel
 import AustrianLawLean.AVG.DiagrammBescheid
 import AustrianLawLean.ZustG.DiagrammHinterlegung
@@ -168,6 +171,17 @@ def beispiele : List (String × Diagramm) :=
     ("abloese-moebel", MRG.DiagrammAbloese.moebelDiagramm),
     ("abloese-weitere", MRG.DiagrammAbloese.weitereDiagramm),
     ("abloese-zurueck", MRG.DiagrammAbloese.rueckDiagramm),
+    ("schimmel-minderung", MRG.DiagrammSchimmel.minderungDiagramm),
+    ("schimmel-zahlen", MRG.DiagrammSchimmel.zahlenDiagramm),
+    ("schimmel-reparatur", MRG.DiagrammSchimmel.reparaturDiagramm),
+    ("nachfolge-geltung", MRG.DiagrammNachfolge.geltungDiagramm),
+    ("nachfolge-eintritt", MRG.DiagrammNachfolge.eintrittDiagramm),
+    ("nachfolge-lebensgefaehrte", MRG.DiagrammNachfolge.lgDiagramm),
+    ("nachfolge-miete", MRG.DiagrammNachfolge.mieteDiagramm),
+    ("nachfolge-abtretung", MRG.DiagrammNachfolge.abtretenDiagramm),
+    ("umbau-miete", MRG.DiagrammUmbau.umbauDiagramm),
+    ("umbau-eigentum", MRG.DiagrammUmbau.eigentumDiagramm),
+    ("umbau-untervermieten", MRG.DiagrammUmbau.untervermietDiagramm),
     ("ruecktritt", FAGG.DiagrammRuecktritt.diagramm),
     ("ruecktritt-ausnahme", FAGG.DiagrammRuecktritt.ausnahmeDiagramm),
     ("ruecktritt-frist", FAGG.DiagrammRuecktritt.fristDiagramm),

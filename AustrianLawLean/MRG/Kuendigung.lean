@@ -397,6 +397,21 @@ private theorem foldl_oder_mono {α : Type} (f g : α → Grundlagen.Wertung.Wer
   | x :: xs, _, _, hab =>
       foldl_oder_mono f g hf xs _ _ (Grundlagen.Wertung.Wertung.oder_mono hab (hf x))
 
+/-- § 30 Abs 2 Z 4 Satz 2 MRG: Die teilweise Weitergabe einer Wohnung kommt der gänzlichen gleich, wenn die nicht
+    weitergegebenen Teile nicht regelmäßig dem Wohnbedürfnis des Mieters oder der Eintrittsberechtigten dienen. Ergebnis ist
+    die Eingabe `ganzWeitergegeben` für Z 4. -/
+def weitergabeGilt30Z4 (ganz teilweise : Bool) (restRegelmaessigVerwendet : Grundlagen.Wertung.Wertung) :
+    Grundlagen.Wertung.Wertung :=
+  Grundlagen.Wertung.Wertung.oder (Grundlagen.Wertung.Wertung.ofBool ganz)
+    (Grundlagen.Wertung.Wertung.und (Grundlagen.Wertung.Wertung.ofBool teilweise)
+      (Grundlagen.Wertung.Wertung.nicht restRegelmaessigVerwendet))
+
+/-- **Satz:** Ganze Weitergabe zählt immer; eine teilweise nur, wenn der Rest nicht regelmäßig dem Wohnen dient. -/
+theorem teilweise_weitergabe_gleich_ganz (w : Grundlagen.Wertung.Wertung) :
+    weitergabeGilt30Z4 true false w = .ja ∧ weitergabeGilt30Z4 false false w = .nein ∧
+    weitergabeGilt30Z4 false true .nein = .ja ∧ weitergabeGilt30Z4 false true .ja = .nein ∧
+    weitergabeGilt30Z4 false true .offen = .offen := by cases w <;> decide
+
 /-- § 30 Abs 1 und 2 MRG: Alle Gründe, deren Vorliegen feststeht (`liegtVor l g = ja`). Offene Gründe
     stehen in `offeneGruende`. -/
 def feststehendeGruende (l : Lage) : List Grund :=
