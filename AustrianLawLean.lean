@@ -421,6 +421,7 @@ import AustrianLawLean.AktG.Zweigniederlassung254
 import AustrianLawLean.AlkStG.Steuer
 import AustrianLawLean.AlkStG.Steuerschuld
 import AustrianLawLean.Alltagsfristen.ASVG11
+import AustrianLawLean.Alltagsfristen.ASVG12
 import AustrianLawLean.Alltagsfristen.AVG
 import AustrianLawLean.Alltagsfristen.BAO
 import AustrianLawLean.Alltagsfristen.FAGG
@@ -654,6 +655,8 @@ import AustrianLawLean.ASVG.Auftraggeberhaftung67a
 import AustrianLawLean.ASVG.AusgleichszulageAnspruch
 import AustrianLawLean.ASVG.AusgleichszulageFeststellung
 import AustrianLawLean.ASVG.Auskunft42
+import AustrianLawLean.ASVG.Auszahlung104
+import AustrianLawLean.ASVG.Beitraege31c73
 import AustrianLawLean.ASVG.BeitraegeFreiwillig76
 import AustrianLawLean.ASVG.Beitragsgrundlage
 import AustrianLawLean.ASVG.BeitragsgrundlageAllaussagen
@@ -665,11 +668,13 @@ import AustrianLawLean.ASVG.BemessungKrankengeld
 import AustrianLawLean.ASVG.Bemessungsgrundlage242
 import AustrianLawLean.ASVG.BemessungUnfall
 import AustrianLawLean.ASVG.Berufsunfaehigkeit273
+import AustrianLawLean.ASVG.Bescheid367
 import AustrianLawLean.ASVG.Dienstgeber35
 import AustrianLawLean.ASVG.Dienstgeberhaftung
 import AustrianLawLean.ASVG.Dienstgebermeldung34
 import AustrianLawLean.ASVG.Eintreibung64
 import AustrianLawLean.ASVG.Entgelt49
+import AustrianLawLean.ASVG.Entziehung99
 import AustrianLawLean.ASVG.Ersatzzeiten227
 import AustrianLawLean.ASVG.Faelligkeit58
 import AustrianLawLean.ASVG.Formalversicherung21
@@ -697,6 +702,7 @@ import AustrianLawLean.ASVG.Leistungszustaendigkeit126
 import AustrianLawLean.ASVG.Lohnabzug60
 import AustrianLawLean.ASVG.Meldungen
 import AustrianLawLean.ASVG.Mutterschaft157
+import AustrianLawLean.ASVG.Nettoeinkommen292
 import AustrianLawLean.ASVG.NeutraleZeiten234
 import AustrianLawLean.ASVG.PensionRehabilitation300
 import AustrianLawLean.ASVG.Pensionsanfall86
@@ -710,8 +716,11 @@ import AustrianLawLean.ASVG.Rentenaenderung183
 import AustrianLawLean.ASVG.Rentenanfall204
 import AustrianLawLean.ASVG.Rezeptgebuehr
 import AustrianLawLean.ASVG.RezeptgebuehrAufwertung
+import AustrianLawLean.ASVG.Richtsatz293
 import AustrianLawLean.ASVG.Rueckforderung69
+import AustrianLawLean.ASVG.Ruhen89
 import AustrianLawLean.ASVG.Schutzfrist122
+import AustrianLawLean.ASVG.Selbstversicherung77
 import AustrianLawLean.ASVG.Teilversicherung7
 import AustrianLawLean.ASVG.Uebergangsrente211
 import AustrianLawLean.ASVG.Ueberweisungsbetrag308
@@ -725,6 +734,7 @@ import AustrianLawLean.ASVG.VersicherungsBeginn10
 import AustrianLawLean.ASVG.VersicherungsEnde11
 import AustrianLawLean.ASVG.VersicherungsfallPension223
 import AustrianLawLean.ASVG.VersicherungsmonatPension231
+import AustrianLawLean.ASVG.Verwirkung88
 import AustrianLawLean.ASVG.Verzugszinsen59
 import AustrianLawLean.ASVG.Vollversicherung4
 import AustrianLawLean.ASVG.Vorsorge132
@@ -735,6 +745,7 @@ import AustrianLawLean.ASVG.Witwenpension258
 import AustrianLawLean.ASVG.Witwenpensionsausmass264
 import AustrianLawLean.ASVG.Wochengeld
 import AustrianLawLean.ASVG.Zahn153
+import AustrianLawLean.ASVG.Zuschlaege113
 import AustrianLawLean.AsylG.Aufenthaltsberechtigung
 import AustrianLawLean.AsylG.Familienverfahren
 import AustrianLawLean.AsylG.Schutzstatus
@@ -1003,6 +1014,8 @@ import AustrianLawLean.Bestattung.Diagramm
 import AustrianLawLean.Bestattung.Uebersicht
 import AustrianLawLean.Betraege.ASVG10
 import AustrianLawLean.Betraege.ASVG11
+import AustrianLawLean.Betraege.ASVG12
+import AustrianLawLean.Betraege.ASVGLuecken
 import AustrianLawLean.Betraege.Uebersicht
 import AustrianLawLean.BewHG.Anordnung
 import AustrianLawLean.BewHG.Bewaehrungshelfer
@@ -2156,6 +2169,7 @@ import AustrianLawLean.Fragen.AufzuegeKaernten
 import AustrianLawLean.Fragen.AufzuegeVerfahren
 import AustrianLawLean.Fragen.Aufzugsbetrieb
 import AustrianLawLean.Fragen.Ausgleichszulage
+import AustrianLawLean.Fragen.AusgleichszulageSelbstversicherung
 import AustrianLawLean.Fragen.AuslandBeglaubigung
 import AustrianLawLean.Fragen.AuslBGPunkte
 import AustrianLawLean.Fragen.Auslegung
@@ -2575,6 +2589,7 @@ import AustrianLawLean.Fragen.Lebensalter
 import AustrianLawLean.Fragen.Lebensmittel
 import AustrianLawLean.Fragen.Lehrerdienstrecht
 import AustrianLawLean.Fragen.Leiharbeit
+import AustrianLawLean.Fragen.Leistungsbezug
 import AustrianLawLean.Fragen.LeistungshoeheAllaussagen
 import AustrianLawLean.Fragen.Lenkberechtigung
 import AustrianLawLean.Fragen.LohndumpingHinweise

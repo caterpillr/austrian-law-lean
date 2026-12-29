@@ -12,7 +12,8 @@ Bestimmung schlicht modellieren, Schwieriges wird Eingabe oder „Nicht modellie
   Liste), `python3 tools/saetze.py <Kurz> "§ N"` (Stellen mit Schlüssel). Sparsam, mit Pause, nicht parallel.
 * `python3 tools/paket_vorbereiten.py <Nr> --pakete <Liste> --gesetz <Kurz> --aus <Verzeichnis>` liefert Stellen
   (`stellen.md`, die Arbeitsliste), Rechtssätze, Modulgerüste und belegte Namen (`namen.md`: nicht verwenden).
-* Zuerst lesen: vorhandene Module zum Gesetz und zur selben Frage. Nicht doppelt modellieren, nicht widersprechen,
+* Zuerst lesen: vorhandene Module zum Gesetz und zur selben Frage. Auch nach Kurzschlüsseln suchen (`grep -rn 'p18b/' AustrianLawLean`): Der Stellenbericht
+  nennt Module ohne Schlüssel nicht. Nicht doppelt modellieren, nicht widersprechen,
   Gerechnetes (auch anderer Gesetze) importieren, eine ältere Funktion zur selben Frage aus der neuen definieren.
   Prüfen, welche Dokumente schon erfasst sind.
 * Geltung je Modul angeben (ab wann es gilt); widersprechen sich RIS und
@@ -21,7 +22,7 @@ Bestimmung schlicht modellieren, Schwieriges wird Eingabe oder „Nicht modellie
 ## 2. Modul (A 3.2)
 
 `AustrianLawLean/<Gesetz>/<Thema>.lean`, ohne Umlaute. Kopf `/-! … -/`: Titel, wörtliche Zitate (RIS, CC BY 4.0,
-Fassungsdatum, Zeile „Fassung:“ mit § und `NOR…`), dann `## Rechtsprechung`, `## Spannungen`, `## Befunde`,
+Fassungsdatum, Zeile „Fassung:“ mit § und `NOR…`, genau in der Form „§ 51 (`NOR40250135`)“ ohne Zusatz in der Klammer, sonst fehlt der Eintrag in `stand/`), dann `## Rechtsprechung`, `## Spannungen`, `## Befunde`,
 `## Annahmen`, `## Nicht modelliert`, Schluss „Keine Rechtsauskunft. Siehe README.“. Definitionen nennen im Docstring die Stelle. Unter dem Kopf die Zeile
 ``-- Modultabelle: §§ … GESETZ, OGH RS… | `satz_a`, `satz_b` ``.
 
