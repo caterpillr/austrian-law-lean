@@ -1008,7 +1008,11 @@ Wie belastbar „geprüft“ ist:
 ### Offen
 
 - Entscheidungen der Höchstgerichte wurden meist nur über die Zitate im Modul gelesen, nicht neu aus dem RIS.
-- Europawahl, Anfechtungsfrist: Die Aussage zu VfGH WI2/2014 (Fristbeginn mit Zustellung nach Einspruch) steht in keinem Zitat des Moduls und wurde nicht nachgelesen.
+- Europawahl, Anfechtungsfrist (erledigt): Die Aussage zu VfGH WI2/2014 (Fristbeginn mit Zustellung nach Einspruch) ist im Kopf von `EuWO/Wahlvorschlag.lean` wörtlich zitiert (Punkt 1.3).
 - Pflegegeld: Die Allaussagen im Modul rechnen nur mit den Stunden und lassen die Mindesteinstufungen des § 4a BPGG aus. Der Befund ist berichtigt, das Modul nicht.
 - Die Fehler aus der Nachprüfung lassen erwarten, dass auch in den als unverändert geführten Einträgen noch einzelne verlorene Ausnahmen stecken.
 - Kein Lean-Bau und kein vollständiges Gate.
+
+### Gegenlesen des dritten Durchgangs
+
+Stichprobe am Normtext: §§ 7, 19 JGG, § 198 StPO, §§ 464, 501, 502 ZPO, § 4a BPGG, § 48 K-StrG 2017, § 6 K-SHG 2021, § 3 TMSG, § 22 Bgld. SHG 2024, § 35 NÖ SAG, § 7 Tiroler WFG 1991, § 4 Wr. VG, § 96 EStG, § 107 LAG 2021, § 49e BezG. Eine Ergänzung: Beim Ruhebezug nach dem Bezügegesetz fehlte der Bundespräsident (§ 49e Abs 2). Der Kopf von `BPGG/PflegegeldAllaussagen.lean` sagt jetzt, dass die Sätze nur § 4 Abs 2 betreffen und § 4a eine höhere Mindesteinstufung geben kann.
