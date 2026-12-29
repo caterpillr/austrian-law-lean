@@ -1,0 +1,36 @@
+digraph "Bescheid bekommen: Berufung oder Beschwerde?\nUnsicher bei einer Frage? Lesen Sie die Belehrung am Ende des Bescheides." {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Bescheid bekommen: Berufung oder Beschwerde?\nUnsicher bei einer Frage? Lesen Sie die Belehrung am Ende des Bescheides."; labelloc=t; fontname="Helvetica";
+  "gemeinde" [label="Hat eine Gemeinde in ihrer eigenen\nSache entschieden, etwa Baurecht?\n(Bürgermeister, Gemeindevorstand)", URL="docs/AustrianLawLean/AVG/Berufung.html#AustrianLawLean.AVG.Berufung.erstesRechtsmittel", tooltip="Hat eine Gemeinde in ihrer eigenen Sache entschieden, etwa Baurecht? (Bürgermeister, Gemeindevorstand)", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40211953/NOR40211953.html", fillcolor="#dbe9f7"];
+  "genannt" [label="Steht am Ende des Bescheides,\ndass Sie Berufung erheben können?", URL="docs/AustrianLawLean/AVG/Berufung.html#AustrianLawLean.AVG.Berufung.erstesRechtsmittel", tooltip="Steht am Ende des Bescheides, dass Sie Berufung erheben können?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40211953/NOR40211953.html", fillcolor="#f2f2f2"];
+  "bfrist" [label="Sind seit der Zustellung schon\nzwei Wochen vergangen?", URL="docs/AustrianLawLean/AVG/Berufung.html#AustrianLawLean.AVG.Berufung.berufungRechtzeitig", tooltip="Sind seit der Zustellung schon zwei Wochen vergangen?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40148227/NOR40148227.html", fillcolor="#f2f2f2"];
+  "bwirkung" [label="Steht im Bescheid, dass eine\nBerufung ihn nicht aufschiebt?", URL="docs/AustrianLawLean/AVG/Berufung.html#AustrianLawLean.AVG.Berufung.aufschiebendeWirkung", tooltip="Steht im Bescheid, dass eine Berufung ihn nicht aufschiebt?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40148228/NOR40148228.html", fillcolor="#f2f2f2"];
+  "g-frist" [label="Sind seit der Zustellung schon\nvier Wochen vergangen?", URL="docs/AustrianLawLean/VwGVG/Beschwerde.html#AustrianLawLean.VwGVG.Beschwerde.beschwerdefristEnde", tooltip="Sind seit der Zustellung schon vier Wochen vergangen?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40235305/NOR40235305.html", fillcolor="#f2f2f2"];
+  "g-wirkung" [label="Steht im Bescheid, dass eine\nBeschwerde ihn nicht aufschiebt?", URL="docs/AustrianLawLean/VwGVG/Vorverfahren.html#AustrianLawLean.VwGVG.Vorverfahren.beschwerdeHatteWirkung", tooltip="Steht im Bescheid, dass eine Beschwerde ihn nicht aufschiebt?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40235307/NOR40235307.html", fillcolor="#f2f2f2"];
+  "s-frist" [label="Sind seit der Zustellung schon\nvier Wochen vergangen?", URL="docs/AustrianLawLean/VwGVG/Beschwerde.html#AustrianLawLean.VwGVG.Beschwerde.beschwerdefristEnde", tooltip="Sind seit der Zustellung schon vier Wochen vergangen?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40235305/NOR40235305.html", fillcolor="#f2f2f2"];
+  "s-wirkung" [label="Steht im Bescheid, dass eine\nBeschwerde ihn nicht aufschiebt?", URL="docs/AustrianLawLean/VwGVG/Vorverfahren.html#AustrianLawLean.VwGVG.Vorverfahren.beschwerdeHatteWirkung", tooltip="Steht im Bescheid, dass eine Beschwerde ihn nicht aufschiebt?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40235307/NOR40235307.html", fillcolor="#f2f2f2"];
+  "berufung-z" [label="Die Berufung kommt zu spät. War die\nBelehrung falsch oder die Zustellung\nmangelhaft, fragen Sie sofort nach.", URL="docs/AustrianLawLean/AVG/Berufung.html#AustrianLawLean.AVG.Berufung.berufungRechtzeitig", tooltip="Die Berufung kommt zu spät. War die Belehrung falsch oder die Zustellung mangelhaft, fragen Sie sofort nach.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40148227/NOR40148227.html", fillcolor="#d0d0d0", peripheries=2];
+  "berufung-s" [label="Berufung binnen zwei Wochen. Der\nBescheid gilt trotzdem sofort: Halten\nSie ihn vorerst ein.", URL="docs/AustrianLawLean/AVG/Berufung.html#AustrianLawLean.AVG.Berufung.aufschiebendeWirkung", tooltip="Berufung binnen zwei Wochen. Der Bescheid gilt trotzdem sofort: Halten Sie ihn vorerst ein.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40148228/NOR40148228.html", fillcolor="#d0d0d0", peripheries=2];
+  "berufung" [label="Berufung binnen zwei Wochen bei der\nBehörde, die entschieden hat.\nMit Antrag und Begründung. Der\nBescheid wird vorerst nicht wirksam.", URL="docs/AustrianLawLean/AVG/Berufung.html#AustrianLawLean.AVG.Berufung.berufungRechtzeitig", tooltip="Berufung binnen zwei Wochen bei der Behörde, die entschieden hat. Mit Antrag und Begründung. Der Bescheid wird vorerst nicht wirksam.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40148227/NOR40148227.html", fillcolor="#d0d0d0", peripheries=2];
+  "beschwerde-z" [label="Die Beschwerde kommt zu spät. War\ndie Belehrung falsch oder die\nZustellung mangelhaft, fragen Sie\nsofort nach.", URL="docs/AustrianLawLean/VwGVG/Beschwerde.html#AustrianLawLean.VwGVG.Beschwerde.beschwerdefristEnde", tooltip="Die Beschwerde kommt zu spät. War die Belehrung falsch oder die Zustellung mangelhaft, fragen Sie sofort nach.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40235305/NOR40235305.html", fillcolor="#d0d0d0", peripheries=2];
+  "beschwerde-s" [label="Beschwerde binnen vier Wochen. Der\nBescheid gilt trotzdem sofort: Halten\nSie ihn vorerst ein. Das Gericht\nentscheidet darüber rasch.", URL="docs/AustrianLawLean/VwGVG/Vorverfahren.html#AustrianLawLean.VwGVG.Vorverfahren.beschwerdeHatteWirkung", tooltip="Beschwerde binnen vier Wochen. Der Bescheid gilt trotzdem sofort: Halten Sie ihn vorerst ein. Das Gericht entscheidet darüber rasch.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40235307/NOR40235307.html", fillcolor="#d0d0d0", peripheries=2];
+  "beschwerde" [label="Beschwerde ans Verwaltungsgericht,\nbinnen vier Wochen, einzubringen\nbei der Behörde. Meist wirkt der\nBescheid bis zur Entscheidung nicht.", URL="docs/AustrianLawLean/VwGVG/Beschwerde.html#AustrianLawLean.VwGVG.Beschwerde.beschwerdefristEnde", tooltip="Beschwerde ans Verwaltungsgericht, binnen vier Wochen, einzubringen bei der Behörde. Meist wirkt der Bescheid bis zur Entscheidung nicht.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40235305/NOR40235305.html", fillcolor="#d0d0d0", peripheries=2];
+  "gemeinde" -> "genannt" [label="ja"];
+  "genannt" -> "bfrist" [label="ja"];
+  "bfrist" -> "berufung-z" [label="ja"];
+  "bfrist" -> "bwirkung" [label="nein"];
+  "bwirkung" -> "berufung-s" [label="ja"];
+  "bwirkung" -> "berufung" [label="nein"];
+  "genannt" -> "g-frist" [label="nein"];
+  "g-frist" -> "beschwerde-z" [label="ja"];
+  "g-frist" -> "g-wirkung" [label="nein"];
+  "g-wirkung" -> "beschwerde-s" [label="ja"];
+  "g-wirkung" -> "beschwerde" [label="nein"];
+  "gemeinde" -> "s-frist" [label="nein"];
+  "s-frist" -> "beschwerde-z" [label="ja"];
+  "s-frist" -> "s-wirkung" [label="nein"];
+  "s-wirkung" -> "beschwerde-s" [label="ja"];
+  "s-wirkung" -> "beschwerde" [label="nein"];
+}

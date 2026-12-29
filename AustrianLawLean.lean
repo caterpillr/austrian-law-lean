@@ -776,6 +776,7 @@ import AustrianLawLean.AVG.BegruendungVerkuendung
 import AustrianLawLean.AVG.Berufung
 import AustrianLawLean.AVG.Bescheid
 import AustrianLawLean.AVG.Beweise
+import AustrianLawLean.AVG.DiagrammBescheid
 import AustrianLawLean.AVG.Entscheidungsfrist
 import AustrianLawLean.AVG.Erlassung
 import AustrianLawLean.AVG.Erledigung
