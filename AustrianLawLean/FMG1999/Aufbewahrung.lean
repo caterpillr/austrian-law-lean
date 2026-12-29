@@ -10,13 +10,15 @@ Fassung: RIS, Futtermittelgesetz 1999 (Gesetzesnummer 10011183), § 18 Abs 2 in 
   drei Jahren aufzubewahren.“
 * `NOR40033586` (20. 7. 2002 bis 24. 7. 2020): derselbe Satz.
 
-Die Dauer ist in beiden gelesenen Fassungen gleich. Die Fassung 24. 7. 1999 bis 19. 7. 2002 ist nicht gelesen.
+* `NOR12143661` (24. 7. 1999 bis 19. 7. 2002): derselbe Satz.
+
+Die Dauer ist in allen gelesenen Fassungen gleich.
 
 ## Geltungsbeginn und Stände
 
-* Das Modell rechnet ab dem 20. 7. 2002 (`fassungBeginn`). Vorher gibt es keine Antwort (`nichtGelesen`).
+* Das Modell rechnet ab dem 24. 7. 1999 (`fassungBeginn`). Vorher gibt es keine Antwort (`nichtGelesen`).
 * Nach § 20 Abs 2 sind auch die Unterlagen über Lieferanten und Abnehmer von Futtermitteln, Vormischungen und Zusatzstoffen (und über
-  Erzeugnisse, die zu deren Herstellung dienen) aufzubewahren, ‚§ 18 Abs. 1 bis 3 ist anzuwenden‘ (Gesamttext vom 29. 12. 2026, nicht im Zwischenspeicher geprüft). Das Modell rechnet sie als Unterlagen
+  Erzeugnisse, die zu deren Herstellung dienen) aufzubewahren, ‚§ 18 Abs. 1 bis 3 ist anzuwenden‘ (Gesamttext vom 29. 12. 2026). Das Modell rechnet sie als Unterlagen
   nach § 18 Abs 1 (Lesart: Adressat die Betriebsinhaber, die Futtermittel in Verkehr bringen oder herstellen).
 * Die Aufzählung, welche Unterlagen gemeint sind, steht in § 18 Abs 1 (Z 1 bis 5: Orte, Auskünfte, Urkunden und schriftliche
   Aufzeichnungen wie Lieferscheine, Rezepturen, Geschäftsaufzeichnungen, Mitarbeit). Das Modell rechnet nicht, welche Unterlage darunter fällt.
@@ -30,8 +32,8 @@ Die Dauer ist in beiden gelesenen Fassungen gleich. Die Fassung 24. 7. 1999 bis 
 ## Lesarten und Annahmen
 
 * **Beginn der Dauer (Lesart):** Der Wortlaut sagt „für eine Dauer von drei Jahren“, nicht ab wann. Das Modell nimmt den Tag an, an dem die
-  Unterlage entstand (Eingabe `entstanden`). Beispiel: Ein Lieferschein vom 1. 12. 2024 besteht am 2. 2. 2027 noch; ein Beginn erst mit dem
-  Ende des Geschäftsjahres 2024 (am 31. 12. 2024) würde dasselbe Ergebnis, aber um Wochen verschoben, geben. Das Modell wählt die Entstehung
+  Unterlage entstand (Eingabe `entstanden`). Beispiel (`beginn_lesart`): Für einen Lieferschein vom 1. 12. 2024 ist die Pflicht am 15. 12. 2027
+  erloschen; liefe die Dauer erst ab dem 31. 12. 2024 (Ende des Geschäftsjahres), bestünde sie noch. Das Modell wählt die Entstehung
   und sagt nicht, dass der Beginn später sein könnte.
 * **Zählweise (Lesart):** Die Dauer endet mit dem Tag, der dem Entstehungstag der Zahl nach entspricht (Jahrestag): Am Jahrestag besteht die
   Pflicht noch, am Tag danach nicht. Der Wortlaut sagt das nicht ausdrücklich; die Zählung folgt der üblichen Berechnung voller Jahre
@@ -44,22 +46,21 @@ Die Dauer ist in beiden gelesenen Fassungen gleich. Die Fassung 24. 7. 1999 bis 
 
 * § 18 Abs 1 (die Pflichten selbst) und die Strafbarkeit einer Verletzung (§ 21 Abs 1 Z 9, siehe `FMG1999.Strafen`).
 * Andere Aufbewahrungspflichten (Unternehmens- und Abgabenrecht) sind nicht geprüft; sie können länger laufen.
-* Aufbewahrungspflichten aus anderen Gesetzen (etwa Unternehmensrecht oder Abgabenrecht) und die Vorgaben der Unionsverordnungen.
-* Die Fassung vom 24. 7. 1999 bis 19. 7. 2002 (nicht gelesen).
+* Die Vorgaben der Unionsverordnungen.
 
 ## Beispiele und Sätze
 
 * Ein Lieferschein vom 2. 2. 2024 muss am 2. 2. 2027 noch aufbewahrt werden und am 3. 2. 2027 nicht mehr (Beispiel zum Jahrestag).
-* Vor dem 20. 7. 2002 gibt es keine Antwort.
+* Vor dem 24. 7. 1999 gibt es keine Antwort.
 -/
--- Modultabelle: § 18 Abs 2 Futtermittelgesetz 1999 (drei Jahre Aufbewahrung ab Entstehung, Lesart) | `fmg_aufbewahrung_jahrestag`, `fmg_aufbewahrung_vor_2002`
+-- Modultabelle: § 18 Abs 2 Futtermittelgesetz 1999 (drei Jahre Aufbewahrung ab Entstehung, Lesart) | `fmg_aufbewahrung_jahrestag`, `fmg_aufbewahrung_vor_1999`
 
 namespace AustrianLawLean.FMG1999.Aufbewahrung
 
 open AustrianLawLean.Grundlagen
 
-/-- Beginn der gelesenen Fassung des § 18 Abs 2 (BGBl. I Nr. 110/2002, in Kraft 20. 7. 2002, `NOR40033586`). -/
-def fassungBeginn : Datum := ⟨2002, 7, 20⟩
+/-- Beginn der gelesenen Fassung des § 18 Abs 2 (in Kraft 24. 7. 1999, `NOR12143661`). -/
+def fassungBeginn : Datum := ⟨1999, 7, 24⟩
 
 /-- Dauer in Jahren nach § 18 Abs 2 („für eine Dauer von drei Jahren“). -/
 def dauerJahre : Nat := 3
@@ -72,7 +73,7 @@ inductive Pflicht where
   | erloschen
   /-- Der Stichtag liegt vor dem Entstehungstag der Unterlage. -/
   | vorEntstehung
-  /-- Vor dem 20. 7. 2002: die Fassung ist nicht gelesen. -/
+  /-- Vor dem 24. 7. 1999: die Fassung ist nicht gelesen. -/
   | nichtGelesen
   deriving DecidableEq, Repr
 
@@ -91,11 +92,15 @@ theorem fmg_aufbewahrung_jahrestag :
     pflichtAm ⟨2024, 2, 2⟩ ⟨2027, 2, 3⟩ = .erloschen := by
   decide
 
-/-- Ausgewiesen (wertet die Definition aus). Grenze der Fassung: am Vortag des 20. 7. 2002 nicht gelesen, am Tag selbst ist die Unterlage
-(eingetragen am 20. 7. 2002) noch nicht erloschen. -/
-theorem fmg_aufbewahrung_vor_2002 :
-    pflichtAm ⟨2002, 7, 19⟩ ⟨2002, 7, 19⟩ = .nichtGelesen ∧
-    pflichtAm ⟨2002, 7, 20⟩ ⟨2002, 7, 20⟩ = .besteht := by
+/-- Ausgewiesen (wertet die Definition aus). Grenze der Fassung: am Vortag des 24. 7. 1999 nicht gelesen, am Tag selbst besteht die Pflicht. -/
+theorem fmg_aufbewahrung_vor_1999 :
+    pflichtAm ⟨1999, 7, 23⟩ ⟨1999, 7, 23⟩ = .nichtGelesen ∧
+    pflichtAm ⟨1999, 7, 24⟩ ⟨1999, 7, 24⟩ = .besteht := by
+  decide
+
+/-- Die Lesart zum Beginn ändert das Ergebnis: Ab Entstehung (1. 12. 2024) ist die Pflicht am 15. 12. 2027 erloschen, ab dem
+31. 12. 2024 bestünde sie noch. -/
+theorem beginn_lesart : pflichtAm ⟨2024, 12, 1⟩ ⟨2027, 12, 15⟩ ≠ pflichtAm ⟨2024, 12, 31⟩ ⟨2027, 12, 15⟩ := by
   decide
 
 /-- Nicht-Trivial: Eine Unterlage vor ihrer Entstehung hat keine Pflicht, die schon läuft. -/

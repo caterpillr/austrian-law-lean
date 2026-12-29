@@ -4,15 +4,15 @@ import AustrianLawLean.Berufsanerkennung.Fristen
 # Kärnten: Fristen nach dem Kärntner Berufsqualifikationen-Anerkennungsgesetz (K-BQAG)
 
 Landesrecht Kärnten, Gesetzesnummer 20000212 (RIS: Kärntner Berufsqualifikationen-Anerkennungsgesetz, K-BQAG). Modelliert sind
-die Bestätigung des Einlangens und die Entscheidung über die Anerkennung (§ 12 Abs 1 und 2), die Ausstellung des Europäischen
-Berufsausweises für die Niederlassung (§ 12a Abs 2, 3, 5 und 6), die Ausstellung des Europäischen Berufsausweises für die
+die Bestätigung des Einlangens und die Entscheidung über die Anerkennung (§ 12 Abs 1 und 2), die Dokumentenprüfung und die
+Ausstellung des Europäischen Berufsausweises für die Niederlassung (§ 12a Abs 1, 2, 3, 5 und 6), die Ausstellung des Europäischen Berufsausweises für die
 Dienstleistung (§ 16a Abs 1 und 2) und die Entscheidung über die Überprüfung der Berufsqualifikation vor einer Dienstleistung
 (§ 16 Abs 3). Die gemeinsamen Bausteine (Monate, Verlängerung, Fiktion, Frühjahr 2020) stehen in `Berufsanerkennung.Fristen`.
 
 ## Geltungsbeginn
 
-Gerechnet wird nach den Fassungen laut RIS (Stand 29. Dezember 2026). Die Fristen haben in allen Fassungen, die im Zwischenspeicher
-des RIS vorliegen, denselben Wortlaut gehabt (gelesen, nicht nur verglichen):
+Gerechnet wird nach den Fassungen laut RIS (Stand 29. Dezember 2026). Die Fristen der §§ 12, 12a und 16a haben in allen gelesenen Fassungen denselben
+Wortlaut gehabt:
 
 * § 12 Abs 1 und 2 (Verfahrensvorschriften für die Anerkennung): seit 1. März 2009 (bis 30. Oktober 2020) und seit
   31. Oktober 2020 (`LKT40015068`); beide Fassungen: „längstens innerhalb eines Monats“ und „innerhalb von vier Monaten“.
@@ -21,7 +21,7 @@ des RIS vorliegen, denselben Wortlaut gehabt (gelesen, nicht nur verglichen):
 * § 16a Abs 1 und 2 (Europäischer Berufsausweis-Dienstleistung): seit 18. Jänner 2016 (im RIS nachgelesen); die Fassung seit
   1. Dezember 2018 (`LKT40012574`) hat dieselben Fristen.
 * § 16 Abs 3 (Überprüfung der Berufsqualifikation): seit 18. Jänner 2016 (`LKT40010612`). Die Fassung vom 1. März 2009
-  ist nicht gelesen; für Verfahren davor gibt es keine Antwort (`none`).
+  bis 17. Jänner 2016 war anders (Zeitplan, zwei Monate) und ist nicht gerechnet; für Verfahren davor gibt es keine Antwort (`none`).
 
 Vor dem jeweiligen Stichtag antwortet die Funktion mit `none`. Die Stichtage stehen in den Funktionen (`inkraft…`).
 
@@ -31,7 +31,8 @@ Vor dem jeweiligen Stichtag antwortet die Funktion mit `none`. Die Stichtage ste
   Tag mit derselben Zahl im Zielmonat endet die Frist (ohne solchen Tag der letzte Tag des Monats).
 * **Wochen (Annahme).** Drei Wochen sind 21 Tage ab dem Tag des Beginns; der Beginntag zählt nicht mit.
 * **Freier Endtag.** Samstag, Sonntag und Feiertag rücken auf den nächsten Werktag (§ 33 Abs 2 AVG, nach VwGH Ra 2018/14/0286
-  auch für Behördenfristen, wie in `Berufsanerkennung.Fristen`). Der Karfreitag und der 24. Dezember bleiben `offen`. Das
+  auch für Behördenfristen, wie in `Berufsanerkennung.Fristen`). Der Karfreitag und der 24. Dezember bleiben `offen`, weil
+  offen ist, ob dafür § 33 Abs 2 AVG oder Art 5 EuFrÜb gilt. Das
   Landesgesetz sagt dazu nichts.
 * **Beginn der Frist in § 16 Abs 3.** Die Frist läuft „nach Eingang der erstmaligen Anzeige … sowie der vollständigen Vorlage der
   Unterlagen“. Gerechnet wird ab dem späteren der beiden Tage (Lesart: „sowie“ nennt beide Voraussetzungen).
@@ -46,9 +47,9 @@ Vor dem jeweiligen Stichtag antwortet die Funktion mit `none`. Die Stichtage ste
   Wochen“; das Modell rechnet die Verlängerung nur als Obergrenze (Lesart, konservativ): zwischen dem ursprünglichen Ende und dem
   um die Verlängerungen erweiterten Ende ist die Antwort `offen`, nicht `ja`.
 * **Frühjahr 2020.** Nach dem COVID-19-Verwaltungsrechtlichen Begleitgesetz (§§ 1, 2) sind Fristen der Behörde für die Zeit vom
-  22. März bis 30. April 2020 gehemmt oder verlängert; die Fristen rechnen `Berufsanerkennung.verfahrensfrist`: Ein Ende in diesem
-  Zeitraum oder davor ist bis zum verlängerten Ende `offen`.
-* **Ausstellung ist Zugang oder Eingang (§ 12a Abs 2 und 3).** Der Tag, an dem der Antrag des Herkunftsstaats bei der Behörde
+  22. März bis 30. April 2020 gehemmt oder verlängert; die Fristen rechnen `Berufsanerkennung.verfahrensfrist`: Eine Frist, die
+  diesen Zeitraum berührt, ist bis zum verlängerten Ende `offen`.
+* **Zugang oder Eingang (§ 12a Abs 2 und 3).** Der Tag, an dem der Antrag des Herkunftsstaats bei der Behörde
   ankommt, wird als `zugang` eingegeben.
 
 ## Rechtsprechung
@@ -60,11 +61,12 @@ hier kein Rechtssatz; die Lesarten sind Annahmen des Modells, keine Rechtsprechu
 
 ## Nicht modelliert
 
-* § 4a bis § 4e, § 12a Abs 4, § 16a Abs 3 bis 6 (IMI-Verfahren, Anforderung weiterer Informationen innerhalb von zwei Wochen mit
-  Ablehnung bei Ausbleiben, Erweiterung des Europäischen Berufsausweises, Anzeige nach 18 Monaten): keine Frist, die hier gerechnet
-  wird, oder eine Eingabe.
-* § 12a Abs 6 ist in `ausweisNiederlassung` gerechnet; der Eignungstest nach § 7 Abs 6 (sechs Monate) ist nicht gerechnet, weil er
-  keine Frist der Behörde im Verfahren des § 12a ist, sondern an § 7 hängt.
+* § 4a bis § 4e, § 12a Abs 4, § 16a Abs 3 bis 7 (IMI-Verfahren, Anforderung weiterer Informationen, Erweiterung des Europäischen
+  Berufsausweises, Anzeige nach 18 Monaten): nicht gerechnet, auch nicht die Fristen darin (§ 4a Abs 4 zwei Wochen, § 4b Abs 3
+  eine Woche).
+* § 16 Abs 5 (Bescheid binnen eines Monats): nicht modelliert. Er verweist auf „§ 3 Abs. 1 Z 2 lit. a“; § 3 Abs 1 hat keine
+  solche Stelle (gemeint ist wohl Abs 3 Z 2 lit a).
+* § 12a Abs 6 ist in `ausweisNiederlassung` gerechnet; der Eignungstest nach § 7 Abs 6 (sechs Monate) ist nicht gerechnet.
 * § 16a Abs 8: Entscheidung des Landesverwaltungsgerichts binnen sechs Wochen (Beschwerde ohne Beschwerdevorentscheidung):
   Frist eines anderen Organs, nicht gerechnet.
 * § 16 Abs 1, 2 und 4: Voraussetzungen der Überprüfung und Anhörung der Interessenvertretung.
@@ -79,8 +81,7 @@ hier kein Rechtssatz; die Lesarten sind Annahmen des Modells, keine Rechtsprechu
   hier nicht gerechnet sind; § 11 Abs 6 (Bescheinigungen, die nicht älter als drei Monate sein dürfen) ist keine Frist der Behörde.
 * §§ 11 Abs 1 bis 5, 13, 14, 15 (Unterlagen, Berufsbezeichnungen, Anzeigepflichten): keine Frist, die hier gerechnet wird.
 * § 19b Abs 2 und 5 (Warnung über das IMI binnen drei Tagen, Löschung binnen drei Tagen): nicht gerechnet.
-* § 12 Abs 1 („längstens innerhalb eines Monats … zu bestätigen“) ist modelliert, die Bestätigung selbst nicht; sie ist eine Pflicht der
-  Behörde ohne Rechtsfolge im Gesetz.
+* § 12 Abs 1: gerechnet ist nur die Monatsfrist der Bestätigung; eine Rechtsfolge ihrer Versäumung nennt das Gesetz nicht.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -102,7 +103,7 @@ def inkraftAusweisNiederlassung : Datum := ⟨2016, 1, 18⟩
 /-- Fassung des § 16a seit dem 18. Jänner 2016; die Fristen sind bis heute gleich (im RIS nachgelesen). -/
 def inkraftAusweisDienstleistung : Datum := ⟨2016, 1, 18⟩
 
-/-- Fassung des § 16 seit dem 18. Jänner 2016 (`LKT40010612`); die Fassung 2009 ist nicht gelesen. -/
+/-- Fassung des § 16 seit dem 18. Jänner 2016 (`LKT40010612`); die frühere Fassung ist anders und nicht gerechnet. -/
 def inkraftPruefung : Datum := ⟨2016, 1, 18⟩
 
 /-- § 12 Abs 1: die Behörde hat „längstens innerhalb eines Monats nach dem Einlangen des Antrags“ dessen Einlangen zu bestätigen.
@@ -125,7 +126,7 @@ def ausweisNiederlassung (zugang tag : Datum) (monate verlaengerungen : Nat) (zw
   else none
 
 /-- § 12a Abs 5: gilt der Europäische Berufsausweis als ausgestellt, weil die Frist ohne Entscheidung abgelaufen ist (Gegenseite
-    von `ausweisNiederlassung`). -/
+    von `ausweisNiederlassung`). `nein` schließt die Fiktion wegen versäumter Eignungsprüfung (§ 12a Abs 5 mit § 7 Abs 6) nicht aus. -/
 def ausweisNiederlassungFiktiv (zugang tag : Datum) (monate verlaengerungen : Nat) (zweiteBegruendet : Bool) : Option Wertung :=
   if Datum.le inkraftAusweisNiederlassung zugang then
     ausstellungFiktiv zugang tag monate verlaengerungen zweiteBegruendet
@@ -138,7 +139,8 @@ def dokumentenpruefung (vollstaendig tag : Datum) : Option Wertung :=
 
 /-- § 16a Abs 1 und 2: der Europäische Berufsausweis für Dienstleistungen (Niedergelassene, § 4a Abs 2) „innerhalb von drei
     Wochen“ ab `beginn`. `beginn` ist der Tag, an dem die fehlenden Unterlagen eingehen, oder der Ablauf der einwöchigen Frist
-    (Eingabe, siehe Kopf). Der Beginntag zählt nicht mit. -/
+    (Eingabe, siehe Kopf). Der Beginntag zählt nicht mit. Vorausgesetzt, nicht geprüft: Niederlassung in Kärnten, Leistung
+    außerhalb, keine Tätigkeit nach § 16 Abs 1 und ein Durchführungsrechtsakt für den Beruf. -/
 def ausweisDienstleistung (beginn tag : Datum) : Option Wertung :=
   abFassung inkraftAusweisDienstleistung beginn (verfahrensfrist beginn (beginn.plusTage 21) tag)
 
@@ -148,18 +150,17 @@ def pruefungBeginn (anzeige vollstaendig : Datum) : Datum :=
   if Datum.le anzeige vollstaendig then vollstaendig else anzeige
 
 /-- § 16 Abs 3: die Behörde hat „längstens innerhalb eines Monats“ zu entscheiden, ob die Überprüfung der Berufsqualifikation
-    zur Eignungsprüfung führt oder ob die Dienstleistung ohne Prüfung zulässig ist. Der Entscheidungszeitpunkt `tag` ist
-    Eingabe. Der Schlussteil (`[Schlussteil zu allen Punkten davor]`): Sind wegen besonderer Schwierigkeiten die Überprüfung
-    innerhalb eines Monats und die Mitteilung nicht möglich, ist das mitzuteilen, die Schwierigkeiten sind innerhalb eines Monats
-    zu beheben und der Bescheid ergeht innerhalb von zwei Monaten danach. `schwierigkeiten` ist Eingabe: `nein` rechnet die
-    Monatsfrist; `ja` oder `offen` gibt `ja` bis zum Monatsende und danach `offen` (die verlängerte Frist ist nicht gerechnet).
-    Vor dem 18. Jänner 2016 `none`. -/
+    zur Eignungsprüfung führt oder ob die Dienstleistung ohne Prüfung zulässig ist. Ist wegen besonderer Schwierigkeiten eine
+    Entscheidung in dieser Zeit nicht möglich, sagt das der Schlussteil: Das ist innerhalb des Monats mitzuteilen, die
+    Schwierigkeiten sind binnen eines weiteren Monats zu beheben, und der Bescheid ergeht danach innerhalb von zwei Monaten.
+    `schwierigkeiten` heißt: innerhalb der Monatsfrist mit Begründung mitgeteilt. `nein` rechnet die Monatsfrist; `ja` oder
+    `offen` gibt `ja` bis zum (auf den Werktag gerückten) Monatsende und danach `offen`. Vor dem 18. Jänner 2016 `none`. -/
 def pruefungEntschieden (anzeige vollstaendig tag : Datum) (schwierigkeiten : Wertung) : Option Wertung :=
   let b := pruefungBeginn anzeige vollstaendig
   abFassung inkraftPruefung b
     (match schwierigkeiten with
       | .nein => verfahrensfrist b (b.plusMonate 1) tag
-      | _ => if Datum.le tag (b.plusMonate 1) then .ja else .offen)
+      | _ => rechtzeitigEntschieden b tag 1 true)
 
 /-! ## Sätze -/
 
@@ -193,6 +194,30 @@ example : pruefungEntschieden ⟨2026, 2, 2⟩ ⟨2026, 2, 10⟩ ⟨2026, 3, 10�
     pruefungEntschieden ⟨2026, 2, 2⟩ ⟨2026, 2, 10⟩ ⟨2026, 3, 11⟩ .nein = some .nein ∧
     pruefungEntschieden ⟨2026, 2, 2⟩ ⟨2026, 2, 10⟩ ⟨2026, 3, 11⟩ .offen = some .offen := by
   decide +kernel
+
+/-- Beispiel (Dokumentenprüfung): Vollständig am 10. März 2026, Ende 10. April 2026. -/
+example : dokumentenpruefung ⟨2026, 3, 10⟩ ⟨2026, 4, 10⟩ = some .ja ∧
+    dokumentenpruefung ⟨2026, 3, 10⟩ ⟨2026, 4, 11⟩ = some .nein := by
+  decide +kernel
+
+/-- Beispiel (Prüfung, Wochenende): Das Monatsende fällt auf Sonntag, 10. Mai 2026. Am Montag, 11. Mai, ist die Entscheidung auch
+    bei ungeklärten Schwierigkeiten rechtzeitig. -/
+example : pruefungEntschieden ⟨2026, 4, 10⟩ ⟨2026, 4, 10⟩ ⟨2026, 5, 11⟩ .nein = some .ja ∧
+    pruefungEntschieden ⟨2026, 4, 10⟩ ⟨2026, 4, 10⟩ ⟨2026, 5, 11⟩ .offen = some .ja := by
+  decide +kernel
+
+/-- Mitgeteilte oder ungeklärte Schwierigkeiten verschlechtern nichts: Was ohne sie rechtzeitig ist, ist es auch mit ihnen. -/
+theorem krnt_pruefung_schwierigkeiten_nie_strenger (a v tag : Datum) (s : Wertung)
+    (h : pruefungEntschieden a v tag .nein = some .ja) : pruefungEntschieden a v tag s = some .ja := by
+  cases s
+  case nein => exact h
+  all_goals
+    unfold pruefungEntschieden abFassung at h ⊢
+    unfold rechtzeitigEntschieden entscheidungsEnde
+    dsimp only at h ⊢
+    split at h
+    · simp_all
+    · simp at h
 
 /-- Ausgewiesen (entfaltet die Definition): Eine zweite Verlängerung des Europäischen Berufsausweises für die Niederlassung ohne
     besonderen Grund ist unmöglich, und zwar vor und nach dem Stichtag. -/

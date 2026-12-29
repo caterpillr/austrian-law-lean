@@ -56,25 +56,26 @@ Die Suche im RIS (Stand 29. Dezember 2026: `LiegenschaftsbewertungsG 1992`, Vwgh
 Justiz 0; `LBG` Vwgh 557) und die Abfrage nach Rechtssätzen zum Gesetz ergaben für die modellierten Stellen:
 
 * VwGH, Ro 2023/16/0009, 22. Mai 2025, ECLI:AT:VWGH:2025:RO2023160009.J02: Auslegung: »Weder der Bestimmung des § 26 Abs. 1 GGG noch jener
-  des § 2 Abs. 2 LBG ist entnehmbar, dass nur dingliche Rechte bzw. Lasten wertbeeinflussend sein können.« Ein Rechtsprechungssatz, da er über
+  des § 2 Abs. 2 LBG ist entnehmbar, dass nur dingliche Rechte bzw. Lasten wertbeeinflussend sein können.« Ein Rechtssatz, der über
   den Wortlaut von § 2 Abs 2 hinausgeht (er betrifft obligatorische Rechte, die den Verkehrswert beeinflussen).
 * VwGH, Ra 2021/13/0117, 24. Jänner 2022, ECLI:AT:VWGH:2022:RA2021130117.L06: Zu § 3 Abs 3: »Eine allgemeine (abstrakte) Bewertung des
-  Belastungs- und Veräußerungsverbotes scheidet aus« (Verweis auf VwGH 22.10.2013, 2012/10/0141). Rechtsprechungssatz zur Bewertung von
+  Belastungs- und Veräußerungsverbotes scheidet aus« (Verweis auf VwGH 22.10.2013, 2012/10/0141). Rechtssatz zur Bewertung von
   Rechten und Lasten nach dem Vorteil (§ 3 Abs 3), nicht modelliert.
 * VwGH, Ra 2022/11/0186, 12. September 2024, ECLI:AT:VWGH:2024:RA2022110186.L03: »Beim ortsüblichen Verkehrswert … handelt es sich um einen Preis,
   nicht aber ein ‚Preisband‘ (vgl. § 2 Abs. 2 Liegenschaftsbewertungsgesetz).« Das bestätigt den Wortlaut von § 2 Abs 2 zum Preis; es ist ein
-  Rechtsprechungssatz nur insoweit, als er den Preis gegen das Preisband abgrenzt, und betrifft das NÖ GVG 2007.
+  Rechtssatz nur insoweit, als er den Preis gegen das Preisband abgrenzt, und betrifft das NÖ GVG 2007.
 * Die übrigen Treffer zu § 2 Abs 2 (VwGH Ra 2020/16/0052, Ro 2019/16/0014, Ra 2019/16/0122, Ra 2022/16/0031) geben den Wortlaut von § 2 Abs 2
-  als Stammrechtssatz zum Gerichtsgebührengesetz wieder; sie gehören als Quelle in den Kopf, nicht als Rechtsprechungssatz.
-* VwGH, Ra 2020/11/0196, 25. Februar 2022, ECLI:AT:VWGH:2022:RA2020110196.L05: Zu § 1: Auch wenn das Landesgesetz die Bewertung nicht ausdrücklich nach dem Gesetz anordnet, ergibt sich dies aus § 1 (Anwendung auf ein Landesgesetz).
+  als Stammrechtssatz zum Gerichtsgebührengesetz wieder; sie gehören als Quelle in den Kopf, nicht als eigener Rechtssatz.
+* VwGH, Ra 2020/11/0196, 25. Februar 2022, ECLI:AT:VWGH:2022:RA2020110196.L05: Zum Salzburger Grundverkehrsgesetz 2001: »so ergibt sich dies im vorliegenden Fall bereits aus § 1 LiegenschaftsbewertungsG 1992.« Der Rechtssatz betrifft diesen Fall.
+* VwGH, 2006/02/0060, 31. März 2006, ECLI:AT:VWGH:2006:2006020060.X04: Zum Vorarlberger Grundverkehrsgesetz, das auf dieses Gesetz nicht verweist: Der Unabhängige Verwaltungssenat habe es bei der Ermittlung des ortsüblichen Preises »jedenfalls nicht die Bestimmungen des LiegenschaftsbewertungsG 1992 anzuwenden«. Die Lesart `offen` für Landesrecht bleibt, weil ein Landesgesetz auf dieses Gesetz verweisen kann.
 * LVwG Vorarlberg, LVwG-301-19/2018-R14, 5. Dezember 2019, LVWGR_VO_20191205_LVwG_301_19_2018_R14_01: »Das verwaltungsgerichtliche Verfahren ist vom Geltungsbereich des Liegenschaftsbewertungsgesetzes umfasst.« Das bestätigt den Geltungsbereich in gerichtlichen Verfahren (§ 1 Abs 1), auf die die Verwaltungsgerichte erkennen.
 * Art. 4 und Übergangsfragen: keine Rechtsprechung im Treffersatz.
 * § 9 und § 10 (Pflichtangaben des Gutachtens): Abfragen nach Rechtssätzen für Vwgh und Justiz und nach Entscheidungstexten für Vwgh (Stand
-  29. Dezember 2026) ergaben keinen Treffer. Die Pflichtangaben stehen deshalb ohne Rechtsprechungssatz da.
+  29. Dezember 2026) ergaben keinen Treffer. Die Pflichtangaben stehen deshalb ohne Rechtssatz da.
 
 ## Befunde
 
-* **Der Verkehrswert ist ein Preis, kein Preisband.** Die Funktion `verkehrswertMassstab` gibt nur an, ob der Verkehrswert der Maßstab ist; sie
+* **Der Verkehrswert ist der Maßstab.** Die Funktion `verkehrswertMassstab` gibt nur an, ob der Verkehrswert der Maßstab ist; sie
   gibt keinen Betrag aus.
 * **Die Anordnung entscheidet, nicht der Stichtag.** Eine Bewertung, die am 30. Juni 1992 angeordnet wurde, folgt den bisherigen Vorschriften,
   auch wenn der Stichtag nach dem 1. Juli 1992 liegt; eine am 1. Juli 1992 angeordnete folgt diesem Gesetz (`lb_anordnung_zaehlt`).
@@ -111,7 +112,7 @@ structure Bewertungsfall where
   liegenschaftOderRecht : Bool
   /-- Das Verwaltungsverfahren beruht auf einer bundesgesetzlichen Verwaltungsvorschrift (§ 1 Abs 2). -/
   bundesrecht : Bool
-  /-- Gerichtliches Verfahren (§ 1 Abs 1). -/
+  /-- Gerichtliches Verfahren (§ 1 Abs 1), auch ein Verfahren vor einem Verwaltungsgericht. -/
   gerichtsverfahren : Bool
   /-- Verwaltungsverfahren, dessen Bescheid mit der Anrufung eines Gerichts außer Kraft tritt (§ 1 Abs 2, erster Teil). -/
   verwaltungsverfahren : Bool
@@ -156,15 +157,15 @@ inductive Methode where
 
 /-- Die Angaben, die § 10 je Verfahren verlangt. Alle Felder sind Pflichtangaben. -/
 structure MethodenAngaben where
-  /-- § 10 Abs 1: Vergleichsobjekte angeführt, Kaufpreise angegeben, Zu- und Abschläge, Auf- und Abwertungen und Berichtigungen begründet. -/
+  /-- § 10 Abs 1: Vergleichsobjekte mit ihren Wertbestimmungsmerkmalen angeführt, Kaufpreise angegeben, Zu- und Abschläge, Auf- und Abwertungen und Berichtigungen begründet. -/
   vergleich : Bool
-  /-- § 10 Abs 2: die Wahl des Kapitalisierungszinssatzes begründet. -/
+  /-- § 10 Abs 2: die Wahl des Kapitalisierungszinssatzes (Kapitalisierungsfaktors) begründet. -/
   ertrag : Bool
-  /-- § 10 Abs 3: Raum- oder Flächenmeterpreise und Indices angegeben; Baumängel, Reparaturbedarf und Abschläge gesondert beziffert. -/
+  /-- § 10 Abs 3: Raum- oder Flächenmeterpreise und Indices angegeben; Bauschäden, Baumängel, Reparaturbedarf und Abschläge gesondert beziffert. -/
   sach : Bool
   /-- § 10 Abs 4: die zugrunde gelegten Umstände und die Berücksichtigung des redlichen Geschäftsverkehrs dargestellt. -/
   andere : Bool
-  /-- § 10 Abs 5: Vor- und Nachteile der Rechte oder Lasten beschrieben, ihre Dauer angegeben, die Bewertung begründet. -/
+  /-- § 10 Abs 5: Vorteil des Berechtigten und Nachteil des Belasteten beschrieben, ihre Dauer angegeben, die Bewertung begründet. -/
   rechteLasten : Bool
 
 /-- Die Angabe nach § 10 für ein Verfahren. -/
@@ -268,7 +269,7 @@ theorem lb_geltung_landesrecht_gericht :
     geltungsbereich { musterVerwaltung with liegenschaftOderRecht := false } = .nein := by
   decide
 
-/-- Verkehrswert ist der Maßstab, solange nichts anderes bestimmt ist. Ein Preisband ist nicht der Maßstab (§ 2 Abs 2 spricht von einem Preis). -/
+/-- Verkehrswert ist der Maßstab, solange nichts anderes bestimmt ist.  -/
 theorem lb_verkehrswert_beispiel :
     verkehrswertMassstab .nein = .ja ∧ verkehrswertMassstab .ja = .nein ∧ verkehrswertMassstab .offen = .offen := by
   decide

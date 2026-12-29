@@ -8,7 +8,7 @@ Keine Rechtsauskunft. Siehe README.
 Fassung: RIS, Gesamttext in Kraft am 29. Dezember 2026, Gesetzesnummer 20000433 (Tirol). Modelliert werden § 2 (LTI40042686, seit
 23. August 2019), § 3 (LTI40052310), § 4 (LTI40029155, seit 23. Juli 2010), § 5 (LTI40052311) und § 8 (LTI40029159). Die jüngste Änderung
 der modellierten Stellen ist vom 31. Mai 2025 (§§ 3 und 5). Die Verordnung ist die Ausführung des Tiroler Sozialbetreuungsberufegesetzes
-(§§ 19 bis 22 dort, Modul `AustrianLawLean.TirSBBG.Zulassung`). Die Summen der Ausbildungsmodule werden dort gegen die Stunden des Gesetzes geprüft.
+(§§ 19 bis 22 dort, Modul `AustrianLawLean.TirSBBG.Zulassung`). Die Summen der Ausbildungsmodule werden hier gegen die Stunden des Gesetzes geprüft.
 
 § 2 Abs 2 (Auszug): „Die theoretische Ausbildung umfasst folgende Ausbildungsmodule im jeweils nachstehenden Mindestausmaß:“ mit
 a) Persönlichkeitsbildung 220 UE, b) Sozialbetreuung allgemein 200 UE, c) Humanwissenschaftliche Grundbildung 80 UE, d) Politische Bildung und
@@ -21,7 +21,7 @@ Wochenstunden zu betragen.“
 
 ## Geltungsbeginn
 
-Diese Verordnung rechnet mit keinem Stichtag: `geltungsbeginn` (31. Mai 2025) ist nur als Angabe geführt. Die Module der §§ 2 und 4 sind älter
+Diese Verordnung rechnet mit keinem Stichtag; die jüngste Änderung der modellierten Stellen ist vom 31. Mai 2025. Die Module der §§ 2 und 4 sind älter
 (23. August 2019 und 23. Juli 2010); für frühere Fassungen ist nichts gerechnet.
 
 ## Befunde
@@ -29,35 +29,34 @@ Diese Verordnung rechnet mit keinem Stichtag: `geltungsbeginn` (31. Mai 2025) is
 * **Die Module ergeben genau die Stunden des Gesetzes:** Fach-Sozialbetreuung A und BA sowie BB je 1 200 UE (§ 2 Abs 2 und § 3 Abs 2),
   Diplom A, BA und BB 600 UE (§ 4 Abs 2), Diplom F 1 800 UE (§ 5 Abs 2). `modul_fach_a_deckt_gesetz` u. a. zeigen die Summen
   gegen `TirSBBG.theorieUE` (Kreuzprüfung mit dem Gesetzesmodul).
-* **Die Mindestpraktika außerhalb der integrierten Ausbildung:** Fach A und BA je 400 Stunden (240 und 160), Diplom A und BA je 600 (240, 240, 120),
+* **Die Praktika außerhalb der integrierten Ausbildung:** Fach A und BA je 400 Stunden (240 und 160), Diplom A und BA je 600 (240, 240, 120),
   Diplom F mindestens 1 000 (240, 240, 320, 200). Die Summe der Diplom-F-Praktika ist kein Ersatz für das Gesamtmaß: § 5 Abs 4 nennt ein Mindestmaß.
-* **Fach BB:** Die Praktikumsmindestwerte von § 3 Abs 3 (320, 160 und 720 Stunden) ergeben zusammen 1 200 Stunden. Nach § 3 Abs 3 ist die
+* **Fach BB:** Die Praktikumswerte von § 3 Abs 3 (320, 160 und 720 Stunden) ergeben zusammen 1 200 Stunden. Nach § 3 Abs 3 ist die
   praktische Ausbildung des Moduls „Unterstützung bei der Basisversorgung“ darin abgedeckt, die 48 Stunden zählen also zu den 1 200 Stunden
   (Wortlaut „abgedeckt“).
-* **Diplom BB:** Das Spezialpraktikum von 600 Stunden steht nach § 4 Abs 3 lit c als Schlussteil (RIS-Gliederung: ‚Schlussteil zu allen Unterpunkten dieses Punkts‘);
-  das Modell liest es als Praktikum des Schwerpunkts BB (Lesart). Keine Liste im Text nennt dafür die 600 Stunden ausdrücklich. Der Schlussteil ist dem Wortlaut nach zu ‚allen Unterpunkten dieses Punkts‘ gesetzt (RIS-Gliederung); ob es auch A und BA trifft, ist offen,
-  und das Modell nimmt es für A und BA nicht an.
+* **Diplom BB:** Das Spezialpraktikum von 600 Stunden steht in § 4 Abs 3 lit c (`diplomPraxisBB`).
 * **Einzelne Stunden sind keine Ausbildungstage:** `ueDauerGueltig` prüft die Dauer einer Unterrichtseinheit (45 bis 50 Minuten),
   `wochenstundenGueltig` die Wochenstunden (höchstens 40). Beide Regeln sind Beispiel-Prüfungen, keine Ausbildungsplanung.
 
 ## Rechtsprechung
 
-* Suche im RIS (Stand 29. 12. 2026): zum Titel „Tiroler Sozialbetreuungsberufe-Ausbildungsverordnung“ keine Entscheidung in VwGH, LVwG und
-  VfGH. Keine Entscheidung klärt daher die Lesart zum Fach BB oder zum Diplom BB.
+* Suche im RIS (Stand 29. 12. 2026): zum Titel ‚Tiroler Sozialbetreuungsberufe-Ausbildungsverordnung‘ keine Entscheidung in VwGH, LVwG und
+  VfGH. Keine Entscheidung klärt daher die Zählung beim Fach BB.
 
 ## Nicht modelliert
 
-* § 2 Abs 1 und § 2 Abs 3 Satz 2: Die Pflegeassistenz (1 600 Stunden, mindestens die Hälfte theoretisch und ein Drittel praktisch) ist
+* § 2 Abs 1 Satz 2: Die Pflegeassistenz (1 600 Stunden, mindestens die Hälfte theoretisch und ein Drittel praktisch) ist
   integriert; ihre Aufteilung wird nicht gerechnet. Die Mindestmaße außerhalb der Integration (400 UE, § 2 Abs 3) sind als Konstanten erfasst,
   ohne Aufteilung auf die Module.
-* § 3 Abs 2 (Basisversorgung 118 UE, Supervision im Modul) und § 3 Abs 3 (Praxis ‚abgedeckt‘): Stunden der Module sind erfasst, die Art der Aufsicht ist nicht gerechnet.
+* § 3 Abs 1 (Basisversorgung 118 Stunden, Supervision im Modul) und § 3 Abs 3 (Praxis ‚abgedeckt‘): Stunden der Module sind erfasst, die Art der Aufsicht ist nicht gerechnet.
 * § 4 Abs 1 (Ausbildungszeit des Diplomaufbaus, mindestens ein Ausbildungsjahr) und § 5 Abs 1 (drei Ausbildungsjahre): Aufteilung auf
   Jahre ist nicht gerechnet.
 * § 5 Abs 4 Gesamtpraktika (240 ambulant, 240 Lernfamilien, 320 Behinderteneinrichtungen, 200 sozialpädagogisch): als Mindestmaße erfasst, die
   Summe der Diplom-F-Praktika über alle vier Einrichtungsarten wird nicht mit dem Gesamtumfang verglichen.
 * § 6, § 7 (didaktische Grundsätze, Ausstattung), § 9 bis § 12 (Unterbrechung, Einsatz fachkompetenter Personen, gemeinsamer Unterricht,
   Praktikum nach zwei Monaten theoretischer Ausbildung in § 12 Abs 4): nicht gerechnet, Verfahrensregeln.
-* §§ 13 bis 26 (Einzelprüfungen, Beurteilung, Wiederholen, Fach- und Diplomprüfung): keine Stunde und kein Datum.
+* §§ 13 bis 26 (Einzelprüfungen, Beurteilung, Wiederholen, Fach- und Diplomprüfung): Zahlen und Fristen darin noch nicht modelliert.
+* §§ 32 bis 34: nicht modelliert.
 * Anlagen 1 bis 4 (Ausbildungsbestätigung, Zeugnisse): Vordrucke, nicht modelliert.
 
 -/
@@ -67,9 +66,6 @@ namespace AustrianLawLean.TirSBBAV
 
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.TirSBBG
-
-/-- Geltungsbeginn der modellierten Fassung (jüngste Änderung der §§ 3 und 5, 31. Mai 2025). Davor `offen`. -/
-def geltungsbeginn : Datum := { jahr := 2025, monat := 5, tag := 31 }
 
 /-- Summe einer Liste von Stundenzahlen. -/
 def summe (xs : List Nat) : Nat := xs.foldl (· + ·) 0
@@ -94,17 +90,22 @@ theorem modul_diplom_deckt_gesetz : summe modulDiplomAufbau = theorieUE .diplomA
 
 theorem modul_diplom_f_deckt_gesetz : summe modulDiplomF = theorieUE .diplomF := by decide
 
-/-- Mindestpraktika außerhalb der integrierten Ausbildung, Fach A und BA (§ 2 Abs 4 lit a und b): 240 und 160 Stunden. -/
+/-- Praktika außerhalb der integrierten Ausbildung, Fach A und BA (§ 2 Abs 4 lit a und b): 240 und 160 Stunden. -/
 def fachPraxisAusserhalbAB : List Nat := [240, 160]
 
-/-- Mindestpraktika Fach BB (§ 3 Abs 3 lit a bis c): 320, 160 und 720 Stunden (Summe gleich dem Gesamtumfang; siehe Befunde, offen). -/
+/-- Praktika Fach BB (§ 3 Abs 3 lit a bis c): 320, 160 und 720 Stunden (Summe gleich dem Gesamtumfang). -/
 def fachPraxisBB : List Nat := [320, 160, 720]
 
-/-- Mindestpraktika Diplom A und BA (§ 4 Abs 3 lit a und b): 240, 240 und 120 Stunden. -/
+/-- Praktika Diplom A und BA (§ 4 Abs 3 lit a und b): 240, 240 und 120 Stunden. -/
 def diplomPraxisAB : List Nat := [240, 240, 120]
 
 /-- Mindestpraktika Diplom F außerhalb der integrierten Ausbildung (§ 5 Abs 4 lit a bis d). -/
 def diplomPraxisF : List Nat := [240, 240, 320, 200]
+
+/-- Praktikum Diplom BB (§ 4 Abs 3 lit c): 600 Stunden. -/
+def diplomPraxisBB : List Nat := [600]
+
+theorem diplom_praxis_bb_summe : summe diplomPraxisBB = praxisStunden .diplomAufbau := by decide
 
 theorem fach_praxis_ab_summe : summe fachPraxisAusserhalbAB = 400 := by decide
 

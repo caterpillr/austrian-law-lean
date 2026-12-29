@@ -8,7 +8,7 @@ Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, Gesamtfassung des Unfalluntersuchungsgesetzes (Gesetzesnummer 20004333), geltende Fassung am 29. Dezember 2026,
 CC BY 4.0. Zitierte Bestimmungen (RIS-Dokumentnummern der geltenden Fassung): § 5 `NOR40228492` (seit 23. Dezember 2020), § 9
-`NOR40228494` (seit 23. Dezember 2020), § 15 `NOR40139240`, § 17 `NOR40139242`, § 18 `NOR40139243`, § 19 `NOR40139244` und § 27 `NOR40139257` (seit 16. Mai 2012). Der Bereich Schiene ist hier vollständig; Schifffahrt, Seilbahnen und Zivilluftfahrt sind
+`NOR40228494` (seit 23. Dezember 2020), § 15 `NOR40139240`, § 17 `NOR40139242`, § 18 `NOR40139243`, § 19 `NOR40139244` und § 27 `NOR40139257` (seit 16. Mai 2012). Modelliert ist nur der Bereich Schiene, und auch dieser nur in Teilen (siehe „Nicht modelliert“); Schifffahrt, Seilbahnen und Zivilluftfahrt sind
 nicht modelliert.
 
 Zitate (Wortlaut nach dem RIS):
@@ -53,7 +53,7 @@ Fassungen (Fassung ab Stichtag, sonst `none`): Für die Entscheidung über die U
 Begriffe (§ 5) gilt die Fassung seit 23. Dezember 2020; für die Fristen des § 17 und § 18 und für § 27 die Fassung seit 16. Mai 2012.
 Die datierten Funktionen (`schwererUnfallZum`, `entscheidungRechtzeitig`, `wiederaufnahmeRechtzeitig`, `aufbewahrungBis`,
 `verwaltungsuebertretung`) geben vor diesen Tagen `none`; die übrigen Funktionen rechnen die jetzige Fassung ohne Datum. Gelesen sind inzwischen die früheren Fassungen: § 17 und § 18 hatten 2006 bis 2012
-zehn Jahre für die Wiederaufnahme und 30 und 20 Jahre für die Aufbewahrung (`NOR40069558`); § 5 hatte 2017 bis 2020 einen anderen
+zehn Jahre für die Wiederaufnahme und 30 und 20 Jahre für die Aufbewahrung (`NOR40069557`, `NOR40069558`); § 5 hatte 2017 bis 2020 einen anderen
 Wortlaut zu Abs 3 (`NOR40194195`); § 9 hatte bis 2020 keine Frist von zwei Monaten (`NOR40166278`).
 
 ## Geltungsbeginn
@@ -71,13 +71,15 @@ Abgefragt am 29. Dezember 2026 (RIS, Justiz, VwGH, VfGH, Landesverwaltungsgerich
 „Sicherheitsuntersuchungsstelle“, „schwerer Unfall“ mit „Schienenfahrzeug“ oder „Eisenbahn“, „Sicherheitsuntersuchung“ mit „Frist“):
 keine Entscheidung zu den Fristen der §§ 9, 17, 18 oder zur Strafe nach § 27. Treffer: VwGH 2007/13/0041 (Vergleich in einer
 Umsatzsteuerfrage), VfGH UA79/2022 (Organbezeichnung), Landesverwaltungsgerichte (Sonderrechte nach § 2 und § 6 UUG 2005, keine
-Fristen), VwGH 2012/12/0119 und 2013/12/0101 (Dienstrecht der Stelle). Dieses Modul zitiert keinen Rechtssatz.
+Fristen), VwGH 2012/12/0119 und 2013/12/0101 (Dienstrecht der Stelle). BVwG: W187 2271707-1 (1. August 2023: die Ablehnung einer
+Wiederaufnahme nach § 17 ist kein Bescheid; Fall der Luftfahrt) und W219 2003444-1 (31. Oktober 2014, Antrag nach § 17, eingestellt);
+beide sind hier nicht modelliert; auch ein Antragsrecht Beteiligter nach § 17 bildet das Modell nicht ab. Dieses Modul zitiert keinen Rechtssatz.
 
 ## Befunde
 
 * Ein schwerer Unfall im Bereich Schiene liegt bei einer Zugkollision oder Zugentgleisung schon mit einem einzigen Todesopfer innerhalb
   von 30 Tagen vor (`zug_toetung_genuegt`); bei einem anderen Unfall gilt die Schwelle nur, wenn die Auswirkung auf die Sicherheit des
-  Betriebes offensichtlich ist (`sonstiger_ohne_auswirkung_nicht_schwer`).
+  Betriebes (oder das Sicherheitsmanagement) offensichtlich ist (`sonstiger_ohne_auswirkung_nicht_schwer`).
 * Schwere Unfälle sind jedenfalls zu untersuchen; für andere Vorfälle gibt das Modell kein `nein`, weil der Text es nicht sagt
   (`untersuchungPflicht`, Beispiel `leicht_offen`).
 * Die Entscheidung über die Untersuchung ist eine Höchstfrist; das Ende steht zwischen dem rechnerischen Tag und dem verschobenen Tag
@@ -96,13 +98,15 @@ Fristen), VwGH 2012/12/0119 und 2013/12/0101 (Dienstrecht der Stelle). Dieses Mo
   § 16 (Sicherheitsempfehlungen), § 20 (Vorfallstatistik), § 21 bis § 25 (Zivilluftfahrt, Zusammenarbeit der Behörden, Drittstaaten,
   Untersuchungsberichte aus Drittstaaten, Verkehrssicherheitsbeirat), § 26 (EU-Umsetzung).
 * § 15 Abs 3 zwölf Monate: „möglichst nicht später“ ist eine Sollfrist ohne Rechtsfolge im Gesetz (`veroeffentlichungSoll`, keine
-  Frist im Sinne des Modells). Zwischenberichte nach einem Jahr: nicht modelliert.
+  Frist im Sinne des Modells). Zwischenberichte nach § 15 Abs 3 (jährlich): eine Pflicht der Stelle, noch nicht modelliert.
 * § 28 (Übergangsbestimmungen Luftfahrt und Schifffahrt), § 29 (Personal), § 30 (Verweisung), § 31 (Sprache).
 * § 8 (Geheimhaltung, Fassung seit 1. September 2025): ob eine Information nach diesem Gesetz geschützt ist, geht als Tatsache in die Tat
   ein (§ 27 Abs 1), das Modell prüft es nicht.
 * § 27 Abs 2 (Verteilung der Strafgelder) und die Schuld- und Strafbemessung nach dem VStG (nicht modelliert).
 
 Keine Rechtsauskunft. Siehe README.
+* § 15 Abs 4 Z 4 verweist auf „§ 9 Abs. 5“; das Strafverfahren steht seit 2020 in Abs 6 (mutmaßlicher Redaktionsfehler, nicht entschieden).
+
 -/
 -- Modultabelle: §§ 5, 9, 15, 17, 18, 19, 27 Unfalluntersuchungsgesetz im Bereich Schiene (schwerer Unfall, Untersuchungspflicht, Fristen, Strafe) | `zug_toetung_genuegt`, `sonstiger_ohne_auswirkung_nicht_schwer`, `uug_gerichtlich_keine_verwaltungsstrafe`
 
@@ -121,10 +125,15 @@ def fassung2012 : Datum := ⟨2012, 5, 16⟩
     Eisenbahnunternehmen eingesetzt, und kein anderer Staat untersucht ihn; die militärische Untersuchung ist ausgenommen.
     Jede Eingabe ist eine Wertung, weil die Fälle (etwa die Genehmigung) Auslegung verlangen können. -/
 structure Geltung where
+  /-- § 5 Abs 1 Z 1: Vorfall im Bereich Schiene. -/
   imBereichSchiene : Wertung.Wertung
+  /-- Vorfall im Inland. -/
   inland : Wertung.Wertung
+  /-- Außerhalb Österreichs, Fahrzeug in Österreich genehmigt oder eingesetzt. -/
   auslandOesterreichisch : Wertung.Wertung
+  /-- Ein anderer Staat untersucht. -/
   anderStaatUntersucht : Wertung.Wertung
+  /-- § 1 Abs 4: Heeresvorfall, den eine militärische Untersuchungskommission untersucht. -/
   militaerisch : Wertung.Wertung
 
 /-- Gilt das Gesetz für den Vorfall (§ 1 Abs 1, 2 und 4)? -/
@@ -176,7 +185,7 @@ def schwererUnfall (v : SchieneVorfall) : Wertung.Wertung :=
      | .zugEntgleisung => folgen v
      | .anderer => Wertung.Wertung.und (folgen v) v.sicherheitsauswirkung)
 
-/-- Die Fassung seit 23. Dezember 2020 wird mit dem Datum des Vorfalls gewählt: davor `none` (die frühere Fassung ist nicht gelesen). -/
+/-- Die Fassung seit 23. Dezember 2020 wird mit dem Datum des Vorfalls gewählt: davor `none` (die frühere Fassung ist nicht gerechnet). -/
 def schwererUnfallZum (vorfall : Datum) (v : SchieneVorfall) : Option Wertung.Wertung :=
   if Datum.lt vorfall fassung2020 then none else some (schwererUnfall v)
 
@@ -186,10 +195,11 @@ def stoerung (keinUnfall beeintraechtigtOderKoennte : Wertung.Wertung) : Wertung
   Wertung.Wertung.und keinUnfall beeintraechtigtOderKoennte
 
 /-- Untersuchungspflicht (§ 9 Abs 2): Schwere Unfälle sind jedenfalls zu untersuchen; andere Vorfälle, wenn zu erwarten ist, dass die
-    Untersuchung neue Erkenntnisse bringt (`neueErkenntnis`). Ob ein solcher Vorfall untersucht wird, ist sonst eine Entscheidung der
-    Stelle; der Text nennt kein `nein`, daher `offen`. -/
-def untersuchungPflicht (schwer neueErkenntnis : Wertung.Wertung) : Wertung.Wertung :=
-  match Wertung.Wertung.oder schwer neueErkenntnis with
+    Untersuchung neue Erkenntnisse bringt (`neueErkenntnis`). Im Bereich Schiene „kann“ die Stelle Unfälle und Störungen untersuchen,
+    die unter leicht veränderten Bedingungen zu schweren Unfällen hätten führen können (`beinaheSchwer`); dort bleibt die Pflicht
+    `offen`. Der Text nennt kein `nein`. -/
+def untersuchungPflicht (schwer neueErkenntnis beinaheSchwer : Wertung.Wertung) : Wertung.Wertung :=
+  match Wertung.Wertung.oder schwer (Wertung.Wertung.und neueErkenntnis beinaheSchwer.nicht) with
   | .ja => .ja
   | _ => .offen
 
@@ -200,7 +210,8 @@ def entscheidungRechtzeitig (eingang entschieden : Datum) : Option Wertung.Wertu
   if Datum.lt eingang fassung2020 then none
   else some ((Fristende.endeAvgOderArt5 (eingang.plusMonate 2)).rechtzeitig entschieden.toTag)
 
-/-- Verständigung der Eisenbahnagentur und der Sicherheitsbehörde (§ 9 Abs 7): innerhalb einer Woche nach der Entscheidung. -/
+/-- Verständigung der Eisenbahnagentur und der Sicherheitsbehörde (§ 9 Abs 7): wird eine Untersuchung eingeleitet, innerhalb einer
+    Woche nach der Entscheidung. `entscheidung`: Tag der Entscheidung, eine Untersuchung einzuleiten. -/
 def verstaendigungEnde (entscheidung : Datum) : Option Fristende.Ende :=
   if Datum.lt entscheidung fassung2020 then none
   else some (Fristende.endeAvgOderArt5 (entscheidung.plusTage 7))
@@ -221,15 +232,18 @@ def berichtBis (jahr : Nat) : Datum :=
 def wiederaufnahmeRechtzeitig (fertig bekannt : Datum) : Option Wertung.Wertung :=
   if Datum.lt fertig fassung2012 then none
   else if Datum.lt bekannt fertig then some .offen
-  else some ((Fristende.endeAvgOderArt5 (fertig.plusJahre 10)).rechtzeitig bekannt.toTag)
+  else if Datum.le bekannt (fertig.plusJahre 10) then some .ja
+  else some (match (Fristende.endeAvgOderArt5 (fertig.plusJahre 10)).rechtzeitig bekannt.toTag with
+    | .nein => .nein
+    | _ => .offen)
 
 /-- Die Wiederaufnahme ist anzuordnen (§ 17), wenn die Tatsachen rechtzeitig bekannt wurden und ein anderes Ergebnis zu erwarten ist
     (`anderesErgebnis`). -/
 def wiederaufnahmeAnzuordnen (fertig bekannt : Datum) (anderesErgebnis : Wertung.Wertung) : Option Wertung.Wertung :=
   (wiederaufnahmeRechtzeitig fertig bekannt).map (fun r => Wertung.Wertung.und r anderesErgebnis)
 
-/-- Aufbewahrung der Akten einer Sicherheitsuntersuchung (§ 18 Abs 2; die übrigen Akten über Vorfälle nach § 18 Abs 1 haben keine
-    Frist im Gesetz und sind hier nicht gerechnet): 20 Jahre bei Unfällen mit Todesopfern, sonst 10 Jahre, ab dem Abschluss des Verfahrens (Tag mit
+/-- Aufbewahrung der Akten einer Sicherheitsuntersuchung (§ 18 Abs 2; die Funktion rechnet nur Akten einer Untersuchung; für andere
+    Akten über Vorfälle liegt nach § 18 Abs 2 Satz 2 eine Frist von 10 Jahren nahe): 20 Jahre bei Unfällen mit Todesopfern, sonst 10 Jahre, ab dem Abschluss des Verfahrens (Tag mit
     gleicher Zahl; eine Verschiebung wirkt hier nicht, weil keine Handlung an dem Tag hängt). `none` vor dem 16. Mai 2012. -/
 def aufbewahrungBis (abschluss : Datum) (mitTodesopfern : Bool) : Option Datum :=
   if Datum.lt abschluss fassung2012 then none
@@ -263,10 +277,11 @@ def beispielSonstigerUnfall : SchieneVorfall :=
     sicherheitsauswirkung := .nein }
 
 /-- Die Zugkollision mit einem Todesopfer ist ein schwerer Unfall, sobald sie ein Unfall ist. -/
-theorem zug_toetung_genuegt (v : SchieneVorfall) (hu : v.istUnfall = .ja) (ha : v.art = .zugKollision)
+theorem zug_toetung_genuegt (v : SchieneVorfall) (hu : v.istUnfall = .ja) (ha : v.art ≠ .anderer)
     (ht : 1 ≤ v.toetungen) :
     schwererUnfall v = .ja := by
-  simp [schwererUnfall, folgen, hu, ha, ht, Wertung.Wertung.oder, Wertung.Wertung.und, Wertung.Wertung.ofBool]
+  cases h : v.art <;>
+    simp_all [schwererUnfall, folgen, Wertung.Wertung.oder, Wertung.Wertung.und, Wertung.Wertung.ofBool]
 
 /-- Bei einem sonstigen Unfall ohne offensichtliche Auswirkung auf die Sicherheit des Betriebes ist er kein schwerer Unfall. -/
 theorem sonstiger_ohne_auswirkung_nicht_schwer (v : SchieneVorfall) (ha : v.art = .anderer)
@@ -292,10 +307,16 @@ example : schwererUnfall { beispielZugUnglueck with toetungen := 0, schwerverlet
 example : schwererUnfall { beispielZugUnglueck with toetungen := 0, schwerverletzte := 5 } = .ja := by decide +kernel
 
 /-- Ein schwerer Unfall ist jedenfalls zu untersuchen (§ 9 Abs 2 erster Satz), auch wenn keine neue Erkenntnis erwartet wird. -/
-example : untersuchungPflicht .ja .nein = .ja := by decide +kernel
+example : untersuchungPflicht .ja .nein .nein = .ja := by decide +kernel
+
+example : untersuchungPflicht .nein .ja .nein = .ja ∧ untersuchungPflicht .nein .ja .ja = .offen := by decide +kernel
+
+example : gilt ⟨.ja, .ja, .nein, .nein, .nein⟩ = .ja ∧ gilt ⟨.ja, .nein, .ja, .ja, .nein⟩ = .nein := by decide +kernel
+
+example : entscheidungRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 5, 4⟩ = some .ja := by decide +kernel
 
 /-- Bei einem Vorfall, der nicht schwer ist und dessen Erkenntnisgewinn offen ist, bleibt die Pflicht offen (`leicht_offen`). -/
-theorem leicht_offen : untersuchungPflicht .nein .offen = .offen := by decide +kernel
+theorem leicht_offen : untersuchungPflicht .nein .offen .nein = .offen := by decide +kernel
 
 /-- Eine gerichtlich strafbare Handlung ist keine Verwaltungsübertretung nach § 27 (Taten ab 16. Mai 2012). -/
 theorem uug_gerichtlich_keine_verwaltungsstrafe (tat : Datum) (h : Datum.lt tat fassung2012 = false) :
@@ -318,5 +339,14 @@ example : aufbewahrungBis ⟨2024, 3, 1⟩ false = some ⟨2034, 3, 1⟩ := by d
 example : aufbewahrungBis ⟨2024, 2, 29⟩ false = some ⟨2034, 2, 28⟩ := by decide +kernel
 
 example : berichtBis 2026 = ⟨2026, 9, 30⟩ := rfl
+
+example : schwererUnfallZum ⟨2020, 12, 22⟩ beispielZugUnglueck = none ∧
+    schwererUnfallZum ⟨2020, 12, 23⟩ beispielZugUnglueck = some .ja := by decide +kernel
+example : stoerung .ja .ja = .ja ∧ stoerung .nein .ja = .nein := by decide +kernel
+example : (verstaendigungEnde ⟨2020, 12, 22⟩).isNone = true := by decide +kernel
+example : wiederaufnahmeRechtzeitig ⟨2012, 5, 15⟩ ⟨2020, 1, 1⟩ = none ∧
+    wiederaufnahmeRechtzeitig ⟨2016, 3, 1⟩ ⟨2026, 3, 2⟩ = some .offen ∧
+    wiederaufnahmeRechtzeitig ⟨2016, 3, 1⟩ ⟨2026, 3, 3⟩ = some .nein := by decide +kernel
+example : wiederaufnahmeAnzuordnen ⟨2016, 3, 1⟩ ⟨2026, 3, 1⟩ .ja = some .ja := by decide +kernel
 
 end AustrianLawLean.UUG.Sicherheitsuntersuchung

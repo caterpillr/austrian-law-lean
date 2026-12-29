@@ -24,7 +24,7 @@ Keine Rechtsauskunft. Siehe README.
 
 ## Geltungsbeginn
 
-Das Modell hat den Text der Fassung, die seit 1. August 2021 gilt (§ 10 `LKT40015718`). Alle Fassungen vor dem 1. August 2021 (laut RIS-Versionsliste ab 1. Jänner 2014 und älter) sind nicht gelesen. Für Taten vor dem 1. August 2021 antwortet `strafe`
+Das Modell hat den Text der Fassung, die seit 1. August 2021 gilt (§ 10 `LKT40015718`). Alle Fassungen vor dem 1. August 2021 sind nicht gelesen. Für Taten vor dem 1. August 2021 antwortet `strafe`
 mit `vorFassung`. Die Tatzeit ist eine Eingabe (Tag der Tat, Lesart).
 
 ## Gerichtsvorbehalt

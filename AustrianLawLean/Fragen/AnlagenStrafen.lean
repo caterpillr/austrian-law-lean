@@ -46,8 +46,8 @@ theorem frage_ktn_vermeidung :
 open AustrianLawLean.WrIPPC.Strafen in
 /-- **Frage:** Sie betreiben in Wien eine genehmigungspflichtige Anlage ohne Genehmigung und wurden dafür schon einmal bestraft.
 Wie hoch kann die Strafe sein?
-**Antwort:** Bis zu 35 000 Euro (§ 17 Abs 1 Wiener IPPC-Anlagengesetz 2013, Wiederholungsfall). Ob es ein Wiederholungsfall ist (ob eine Vorstrafe getilgt ist, ist nicht geprüft),
-bestimmt das Gesetz nicht; das Modell nimmt die Tatsache als Eingabe. -/
+**Antwort:** Bis zu 35 000 Euro (§ 17 Abs 1 Wiener IPPC-Anlagengesetz 2013, Wiederholungsfall). Was ein Wiederholungsfall ist, bestimmt das Gesetz nicht; das Modell nimmt ihn als Eingabe.
+Ob getilgte Vorstrafen zählen, ist nicht geprüft. -/
 theorem frage_wien_wiederholung :
     strafe ⟨2026, 6, 1⟩ .abs1 true .ja .nein = .geldstrafeBis 35000 := by
   decide

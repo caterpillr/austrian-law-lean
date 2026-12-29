@@ -28,7 +28,8 @@ theorem frage_krnt_anerkennung :
     den Europäischen Berufsausweis für Dienstleistungen sind am Sonntag, dem 1. März 2026, eingegangen. Bis wann muss er ausgestellt sein?
     **Antwort:** Bis zum Ende der Frist von drei Wochen ab dem Eingang. Sie endet am Sonntag, dem 22. März 2026; der nächste Werktag ist der
     23. März 2026 (§ 16a Abs 1 und 2 des Kärntner Berufsqualifikationen-Anerkennungsgesetzes). Am 24. März 2026 ist die Ausstellung verspätet.
-    Waren die Unterlagen von Anfang an vollständig, beginnt die Frist erst nach der Wochenfrist; das ist hier nicht gerechnet. -/
+    Waren die Unterlagen von Anfang an vollständig, beginnt die Frist erst nach der Wochenfrist; das ist hier nicht gerechnet.
+    Vorausgesetzt ist, dass es für Ihren Beruf den Europäischen Berufsausweis gibt und Ihre Tätigkeit keine nach § 16 Abs 1 ist (Berufe, die die öffentliche Gesundheit oder Sicherheit berühren). -/
 theorem frage_krnt_ausweis_dienstleistung :
     KBQAG.ausweisDienstleistung ⟨2026, 3, 1⟩ ⟨2026, 3, 23⟩ = some .ja ∧
     KBQAG.ausweisDienstleistung ⟨2026, 3, 1⟩ ⟨2026, 3, 24⟩ = some .nein := by

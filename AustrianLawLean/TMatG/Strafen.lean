@@ -11,12 +11,12 @@ Wortlaut (Auszug): wer die Taten Z 1 bis 14 begeht, „sofern die Tat nicht den 
 strafbaren Handlung erfüllt oder nach anderen Verwaltungsstrafbestimmungen mit strengerer Strafe bedroht ist, eine Verwaltungsübertretung
 und ist von der Bezirksverwaltungsbehörde mit einer Geldstrafe bis zu 15 000 Euro zu bestrafen.“
 
-Die Fassung 1. 1. 2004 bis 11. 1. 2013 ist nicht gelesen.
+Die Fassung 1. 1. 2004 bis 11. 1. 2013 (`NOR40048335`) nennt denselben Rahmen und denselben Vorrang.
 
 ## Geltungsbeginn und Stände
 
-* Der Rahmen 15 000 Euro gilt ab 12. 1. 2013 (`fassungBeginn`). Vorher gibt es keine Antwort (`nichtGelesen`).
-* Die Fassung vom 1. 1. 2004 bis 11. 1. 2013 steht noch aus (`RIS-WANT.md`). Sie kann einen anderen Rahmen haben.
+* Der Rahmen 15 000 Euro gilt ab 1. 1. 2004 (`fassungBeginn`). Vorher gibt es keine Antwort (`nichtGelesen`). Die Tatbestände haben sich
+  geändert; das Modell rechnet nur den Rahmen und den Vorrang.
 
 ## Was modelliert ist
 
@@ -31,28 +31,28 @@ Die Fassung 1. 1. 2004 bis 11. 1. 2013 ist nicht gelesen.
 
 * **Zwei Vorrangregeln:** „sofern … nicht … oder …“ nennt beide Ausnahmen. Die Tat ist nur dann eine Verwaltungsübertretung, wenn keine
   der beiden gilt. Ist eine der beiden `ja`, entfällt § 14; ist keine `ja`, aber eine `offen`, bleibt es offen.
-* **Tatzeit:** Der Rahmen gilt für Taten, die am oder nach dem 12. 1. 2013 begangen werden (Eingabe `stichtag`).
+* **Tatzeit:** Der Rahmen gilt für Taten, die am oder nach dem 1. 1. 2004 begangen werden (Eingabe `stichtag`).
 
 ## Nicht modelliert
 
 * Die Tatbestände einzeln (etwa Z 1 Registrierung, Z 9 Ablieferung tierischer Nebenprodukte): Sie stehen als Rahmen für alle Taten
   nebeneinander. Die Pflichten selbst (§§ 3 bis 13) sind nicht formalisiert.
 * Das Verwaltungsstrafgesetz 1991 (Strafbemessung, Verfolgung, Kumulation) und die Schuldform.
-* Die Fassung 1. 1. 2004 bis 11. 1. 2013 (nicht gelesen).
+* Die Aufbewahrungspflicht nach § 4 (mindestens zwei Jahre).
 
 ## Beispiele und Sätze
 
-* Die Grenze 12. 1. 2013: am Vortag nicht gelesen, am Tag selbst die Verwaltungsübertretung bis 15 000 €.
+* Die Grenze 1. 1. 2004: am Vortag nicht gelesen, am Tag selbst die Verwaltungsübertretung bis 15 000 €.
 * Eine Tat, die einen gerichtlichen Tatbestand erfüllt, fällt aus § 14 heraus.
 -/
--- Modultabelle: § 14 Tiermaterialiengesetz (Strafrahmen 15 000 €, zwei Vorrangregeln des Schlussteils) | `strafe_grenze_2013`, `tmatg_gerichtlich_nicht_vu`
+-- Modultabelle: § 14 Tiermaterialiengesetz (Strafrahmen 15 000 €, zwei Vorrangregeln des Schlussteils) | `strafe_grenze_2004`, `tmatg_gerichtlich_nicht_vu`
 
 namespace AustrianLawLean.TMatG.Strafen
 
 open AustrianLawLean.Grundlagen
 
-/-- Beginn der gelesenen Fassung des § 14 (`NOR40146589`, in Kraft 12. 1. 2013). -/
-def fassungBeginn : Datum := ⟨2013, 1, 12⟩
+/-- Beginn der gelesenen Fassung des § 14 (`NOR40048335`, in Kraft 1. 1. 2004). -/
+def fassungBeginn : Datum := ⟨2004, 1, 1⟩
 
 /-- Höchstbetrag „bis zu 15 000 Euro“ in Cent. -/
 def hoechstbetragCent : Nat := 1500000
@@ -65,7 +65,7 @@ inductive Ausgang where
   | vorrangig
   /-- Nicht entschieden. -/
   | offen
-  /-- Vor dem 12. 1. 2013: die Fassung des § 14 ist nicht gelesen. -/
+  /-- Vor dem 1. 1. 2004: die Fassung des § 14 ist nicht gelesen. -/
   | nichtGelesen
   deriving DecidableEq, Repr
 
@@ -78,13 +78,13 @@ def strafeAm (stichtag : Datum) (gerichtlich strengere : Wertung.Wertung) : Ausg
     | .offen => .offen
     | .nein => .verwaltungsuebertretung hoechstbetragCent
 
-/-- Ausgewiesen (wertet die Definition aus). Grenze 12. 1. 2013: am Vortag nicht gelesen, am Tag selbst 15 000 €. -/
-theorem strafe_grenze_2013 :
-    strafeAm ⟨2013, 1, 11⟩ .nein .nein = .nichtGelesen ∧
-    strafeAm ⟨2013, 1, 12⟩ .nein .nein = .verwaltungsuebertretung 1500000 := by
+/-- Ausgewiesen (wertet die Definition aus). Grenze 1. 1. 2004: am Vortag nicht gelesen, am Tag selbst 15 000 €. -/
+theorem strafe_grenze_2004 :
+    strafeAm ⟨2003, 12, 31⟩ .nein .nein = .nichtGelesen ∧
+    strafeAm ⟨2004, 1, 1⟩ .nein .nein = .verwaltungsuebertretung 1500000 := by
   decide
 
-/-- Nicht-Trivial: Die gerichtlich strafbare Handlung schließt § 14 aus, ob die andere Vorrangregel `ja` oder `nein` ist. -/
+/-- Nicht-Trivial: Die gerichtlich strafbare Handlung schließt § 14 aus, für jede Wertung der anderen Vorrangregel. -/
 theorem tmatg_gerichtlich_nicht_vu (d : Datum) (h : d.lt fassungBeginn = false) (s : Wertung.Wertung) :
     strafeAm d .ja s = .vorrangig := by
   cases s <;> simp [strafeAm, h, AustrianLawLean.Grundlagen.Wertung.Wertung.oder]

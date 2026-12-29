@@ -8,11 +8,16 @@ Keine Rechtsauskunft. Siehe README.
 Fassung: RIS, Landesrecht Kärnten, Kärntner Wohnbeihilfegesetz, Gesetzesnummer `20000951`, Stand 29. Dezember 2026. Dokumentnummern
 der zitierten Fassungen: § 6 `LKT40020782` (ab 1. Jänner 2026; vorher `LKT40020269` 1. Juni bis 31. Dezember 2025 und `LKT40019878`),
 § 7 `LKT40019879` (ab 1. Jänner 2025, unverändert), § 8 `LKT40020783` (ab 1. Jänner 2026), § 9 `LKT40020784` (ab 1. Jänner 2026, Abs 7
-unverändert seit 2025). Modelliert ist nur die Fassung für Bewilligungen, die im Jahr 2026 beginnen; für andere Jahre antwortet das
+unverändert seit 2025). Dazu die Kärntner Wohnbeihilfeverordnung 2026 (LGBl. Nr. 72/2025, erlassen nach § 8 Abs 4),
+Gesetzesnummer `20001003`: § 1 `LKT40020742` (ab 1. Jänner 2026). Sie setzt für 2026 die Einkommensgrenzen 1.027, 1.233, 1.438, 1.643
+und 1.849 Euro an die Stelle der im Gesetzestext genannten 1.000 bis 1.800 Euro; das Modell rechnet mit den Grenzen der Verordnung.
+Die Beträge gelten für Monate bis Dezember 2026: Ab 1. Jänner 2027 werden auch laufende Leistungen neu bemessen (LGBl. Nr. 95/2026,
+dazu die Verordnung 2027, LGBl. Nr. 79/2026; beide nicht modelliert). Modelliert ist nur die Fassung für Bewilligungen, die im Jahr 2026 beginnen; für andere Jahre antwortet das
 Modell `nichtGeregelt`, weil die Beträge jährlich per Verordnung valorisiert werden (§ 8 Abs 4) und ab 2027 neu gelten.
 
 Zitate (wörtlich, RIS, CC BY 4.0):
 
+* **Kärntner Wohnbeihilfeverordnung 2026 § 1:** „für den Einkommensteil bis zu 1.027 Euro“
 * **§ 6 Abs 2:** „maximal jedoch im Ausmaß einer Wohnungsgröße von 50m2 für eine Person und 10m2 für jede weitere im gemeinsamen
   Haushalt lebende Person“
 * **§ 6 Abs 4:** „Übersteigt der im Mietvertrag festgelegte, gesetzlich zulässige Hauptmietzins bzw. das Entgelt gemäß dem
@@ -33,8 +38,8 @@ Lesarten (der Wortlaut lässt die Frage offen):
 
 * **Ergebnis des § 6 Abs 1:** „ergibt sich aus … abzüglich …, maximal jedoch den tatsächlich geleisteten Wohn- und Betriebskosten“.
   Modelliert: min(förderrelevant minus zumutbar; tatsächlich geleistet). Die Deckelung gilt also für das Ergebnis.
-* **Stufen des § 6 Abs 6:** Die Einkommensteile zwischen den Grenzen werden stetig gerechnet (1.000,01 Euro: 30 % des Teils über
-  1.000 Euro); der Unterschied zu einer Rechnung mit Cent-Lücke beträgt höchstens 0,01 Euro je Stufe.
+* **Stufen des § 6 Abs 6:** Die Einkommensteile zwischen den Grenzen werden stetig gerechnet (1.027,01 Euro: 30 % des Teils über
+  1.027 Euro); der Unterschied zu einer Rechnung mit Cent-Lücke beträgt höchstens 0,01 Euro je Stufe.
 * **Fläche bei der Mietzinsgrenze (§ 6 Abs 4):** Der Hauptmietzins je m² wird mit der tatsächlichen Wohnungsgröße gerechnet,
   nicht mit der fiktiven Größe nach § 6 Abs 3.
 * **Zuschüsse (§ 8 Abs 1):** Der Abzug trifft die förderrelevanten Kosten, nicht die tatsächlich geleisteten.
@@ -42,8 +47,8 @@ Lesarten (der Wortlaut lässt die Frage offen):
 Nicht modelliert: § 2 (Leistungsarten; kein gleichzeitiger Bezug nach Abs 2), § 3 Z 1 bis 5 (Begriffe; Eingaben sind schon die
 Kosten), § 4 (persönliche Voraussetzungen, Abwesenheit, Nahestehende), § 5 (Einkommen nach EStG: die Eingabe `einkommen` ist das
 Ergebnis des § 5 Abs 2 bis 7; Einkommensteile nach Abs 3 und 4 sind nicht nachgerechnet), § 6 Abs 5 (Pauschalmiete, 61,54 %; nicht als Eingabe geführt, die Eingabe `wohnkosten` ist der Hauptmietzins),
-§ 6 Abs 7 Satz 2 (Begriff Mensch mit Behinderung; die Eingabe zählt sie), § 8 Abs 3 (Todesfall, Zeitraum von drei Jahren), § 8 Abs 4 (Valorisierung),
-§ 9 Abs 1 bis 6a (Antrag, Fristen, Dauer, Rückwirkung), § 10 bis § 12 (Meldepflicht, Einstellung, Rückzahlung, Daten),
+§ 6 Abs 7 Satz 2 (Begriff Mensch mit Behinderung; die Eingabe zählt sie), § 8 Abs 3 (Todesfall, Zeitraum von drei Jahren), § 8 Abs 4 (Valorisierung; nur die Grenzen der Verordnung 2026 sind eingesetzt),
+§ 9 Abs 1 bis 6a (Antrag, Fristen, Dauer, Rückwirkung), § 10 (Meldepflicht; Satz 1 bis 3: Neubemessung und ab wann der neue Betrag ausbezahlt wird), § 11 und § 12 (Einstellung, Rückzahlung, Daten),
 § 14 und Anlage 1 (Übergang vom K-WBFG 2017 und Art. II bis V).
 -/
 
@@ -57,7 +62,8 @@ open AustrianLawLean.Grundlagen
 structure Antrag where
   /-- Zahl der im gemeinsamen Haushalt lebenden Personen, die Antragstellerin oder Antragsteller mitgezählt. -/
   personen : Nat
-  /-- § 6 Abs 7: minderjährige haushaltsangehörige Kinder (§ 3 Z 5) und Menschen mit Behinderung; je 200 Euro höhere Stufengrenzen. -/
+  /-- § 6 Abs 7: minderjährige haushaltsangehörige Kinder (§ 3 Z 5) und Menschen mit Behinderung; je 200 Euro höhere Stufengrenzen.
+      Ob ein Kind mit Behinderung einmal oder zweimal zählt, sagt der Text nicht; die Zahl ist eine Eingabe. -/
   kinderUndBehinderte : Nat
   /-- Tatsächliche Wohnungsgröße in m² (§ 3 Z 2). Muss größer als null sein. -/
   flaeche : Rat
@@ -98,15 +104,15 @@ def minR (a b : Rat) : Rat := if a ≤ b then a else b
 def anteil (e lo hi : Rat) : Rat :=
   if e ≤ lo then 0 else if e ≤ hi then e - lo else hi - lo
 
-/-- § 6 Abs 6 und 7: zumutbare Wohn- und Betriebskosten je Monat (Fassung 2026). Die Einkommensgrenzen 1.000, 1.200, 1.400, 1.600 und
-    1.800 Euro steigen je Kind oder Mensch mit Behinderung um 200 Euro; die Anteile sind 0 %, 30 %, 40 %, 50 %, 60 % und 70 % (über 1.800 Euro). -/
+/-- § 6 Abs 6 und 7: zumutbare Wohn- und Betriebskosten je Monat (Grenzen der Wohnbeihilfeverordnung 2026 § 1).
+    Die Einkommensgrenzen 1.027, 1.233, 1.438, 1.643 und 1.849 Euro steigen je Kind oder Mensch mit Behinderung um 200 Euro; die Anteile sind 0 %, 30 %, 40 %, 50 %, 60 % und 70 % (über 1.849 Euro). -/
 def zumutbarWohnBK (einkommen : Rat) (kinderUndBehinderte : Nat) : Rat :=
   let v : Rat := 200 * (kinderUndBehinderte : Rat)
-  let t1 : Rat := 1000 + v
-  let t2 : Rat := 1200 + v
-  let t3 : Rat := 1400 + v
-  let t4 : Rat := 1600 + v
-  let t5 : Rat := 1800 + v
+  let t1 : Rat := 1027 + v
+  let t2 : Rat := 1233 + v
+  let t3 : Rat := 1438 + v
+  let t4 : Rat := 1643 + v
+  let t5 : Rat := 1849 + v
   let oberhalb : Rat := if einkommen ≤ t5 then 0 else einkommen - t5
   3 / 10 * anteil einkommen t1 t2 + 4 / 10 * anteil einkommen t2 t3
     + 5 / 10 * anteil einkommen t3 t4 + 6 / 10 * anteil einkommen t4 t5 + 7 / 10 * oberhalb
@@ -125,7 +131,7 @@ def wbAusBetrag (roh : Rat) (obergrenze : Rat) : WBAusgang :=
   let betrag : Rat := if roh ≤ obergrenze then roh else obergrenze
   if betrag < 5 then .unterFuenfEuro else .leistung betrag
 
-/-- § 6 Abs 1 bis 8: Wohnbeihilfe für einen Bewilligungszeitraum, der 2026 beginnt. Der Mietzins über 11,66 Euro je m² (§ 6 Abs 4)
+/-- § 6 Abs 1 bis 8: Wohnbeihilfe je Monat (bis Dezember 2026) für einen Bewilligungszeitraum, der 2026 beginnt. Der Mietzins über 11,66 Euro je m² (§ 6 Abs 4)
     schließt zuerst aus. -/
 def wohnbeihilfe (stichtag : Grundlagen.Datum) (a : Antrag) : WBAusgang :=
   if stichtag.jahr ≠ 2026 ∨ a.personen = 0 ∨ a.flaeche ≤ 0 then .nichtGeregelt
@@ -138,7 +144,7 @@ def wohnbeihilfe (stichtag : Grundlagen.Datum) (a : Antrag) : WBAusgang :=
       let tat := a.wohnkosten + a.betriebskosten
       wbAusBetrag (minR (fwb - zum) tat) 500
 
-/-- § 7 Abs 1 bis 5: Betriebskostenunterstützung; die zumutbaren Betriebskosten betragen 38,46 % der zumutbaren Wohn- und
+/-- § 7 Abs 1 bis 5: Betriebskostenunterstützung je Monat (bis Dezember 2026); die zumutbaren Betriebskosten betragen 38,46 % der zumutbaren Wohn- und
     Betriebskosten, die Höchstgrenze 38,46 % von 500 Euro. Der Aufrufer prüft, dass die Antragstellerin oder der Antragsteller (Mit-)Eigentum, Fruchtgenuss oder ein Wohnrecht hat (§ 4 Abs 1 Z 5); der Kreis ist weiter als Eigentum allein. -/
 def betriebskostenunterstuetzung (stichtag : Grundlagen.Datum) (a : Antrag) : WBAusgang :=
   if stichtag.jahr ≠ 2026 ∨ a.personen = 0 ∨ a.flaeche ≤ 0 then .nichtGeregelt
@@ -167,16 +173,19 @@ example : wohnbeihilfe ⟨2026, 1, 1⟩
       einkommen := 1000 } = .leistung 325 := by
   decide +kernel
 
-/-- Beispiel: 1.500 Euro Einkommen: die Stufen 1.000 bis 1.200 (30 %, 60 Euro), 1.200 bis 1.400 (40 %, 80 Euro) und 1.400 bis
-    1.500 (50 %, 50 Euro) ergeben 190 Euro zumutbar. -/
-example : zumutbarWohnBK 1500 0 = 190 := by decide +kernel
+/-- Beispiel: 1.500 Euro Einkommen: die Stufen 1.027 bis 1.233 (30 %, 61,80 Euro), 1.233 bis 1.438 (40 %, 82 Euro) und 1.438 bis
+    1.500 (50 %, 31 Euro) ergeben 174,80 Euro zumutbar. -/
+example : zumutbarWohnBK 1500 0 = 1748 / 10 := by decide +kernel
+
+/-- Beispiel: An der ersten Grenze der Verordnung ist noch nichts zumutbar. -/
+example : zumutbarWohnBK 1027 0 = 0 := by decide +kernel
 
 example : wohnbeihilfe ⟨2026, 1, 1⟩
     { personen := 1, kinderUndBehinderte := 0, flaeche := 45, wohnkosten := 400, betriebskosten := 100, zuschuesse := 0,
-      einkommen := 1500 } = .leistung 135 := by
+      einkommen := 1500 } = .leistung (1502 / 10) := by
   decide +kernel
 
-/-- Beispiel: 2.000 Euro Einkommen: zumutbar 500 Euro, mehr als die 325 Euro förderrelevanten Kosten; der Betrag liegt unter 5 Euro,
+/-- Beispiel: 2.000 Euro Einkommen: zumutbar 475,60 Euro, mehr als die 325 Euro förderrelevanten Kosten; der Betrag liegt unter 5 Euro,
     also nichts. -/
 example : wohnbeihilfe ⟨2026, 1, 1⟩
     { personen := 1, kinderUndBehinderte := 0, flaeche := 50, wohnkosten := 400, betriebskosten := 100, zuschuesse := 0,
@@ -195,18 +204,24 @@ example : wohnbeihilfe ⟨2026, 1, 1⟩
       einkommen := 0 } = .leistung 500 := by
   decide +kernel
 
-/-- Beispiel: Ein Kind (oder Mensch mit Behinderung) verschiebt die Stufen um 200 Euro: 1.500 Euro ergeben 100 Euro zumutbar. -/
-example : zumutbarWohnBK 1500 1 = 100 := by decide +kernel
+/-- Beispiel: Ein Kind (oder Mensch mit Behinderung) verschiebt die Stufen um 200 Euro: 1.500 Euro ergeben 88,60 Euro zumutbar. -/
+example : zumutbarWohnBK 1500 1 = 886 / 10 := by decide +kernel
 
-/-- Beispiel Betriebskostenunterstützung: 125 Euro förderrelevant, 38,46 % von 190 Euro zumutbar: 51,926 Euro. -/
+/-- Beispiel Betriebskostenunterstützung: 125 Euro förderrelevant, 38,46 % von 174,80 Euro zumutbar: 57,77192 Euro. -/
 example : betriebskostenunterstuetzung ⟨2026, 1, 1⟩
     { personen := 1, kinderUndBehinderte := 0, flaeche := 50, wohnkosten := 400, betriebskosten := 100, zuschuesse := 0,
-      einkommen := 1500 } = .leistung (51926 / 1000) := by
+      einkommen := 1500 } = .leistung (5777192 / 100000) := by
   decide +kernel
 
 /-- Beispiel: Die Grenze von fünf Euro: 4,99 Euro werden nicht geleistet, 5 Euro schon. -/
 example : wbAusBetrag (499 / 100) 500 = .unterFuenfEuro := by decide +kernel
 example : wbAusBetrag 5 500 = .leistung 5 := by decide +kernel
+
+/-- Beispiel: 583 Euro auf 50 m² sind genau 11,66 Euro je m²; die Grenze ist nicht überschritten. -/
+example : wohnbeihilfe ⟨2026, 1, 1⟩
+    { personen := 1, kinderUndBehinderte := 0, flaeche := 50, wohnkosten := 583, betriebskosten := 100, zuschuesse := 0,
+      einkommen := 1000 } = .leistung 325 := by
+  decide +kernel
 
 /-- Jahr 2027: nicht geregelt. -/
 example : wohnbeihilfe ⟨2027, 1, 1⟩

@@ -17,7 +17,7 @@ Zitate (wörtlich, RIS):
   zu erfüllen.“
 * § 3: „Ist der Bauträger nicht Liegenschaftseigentümer, sondern Bauberechtigter, so gelten die §§ 1 und 2 mit der Maßgabe, daß das
   Pfandrecht nicht an der Liegenschaft, sondern am Baurecht haftet.“
-* Art. 11 § 1: „Dieses Bundesgesetz tritt mit 1. Jänner 1983 in Kraft.“
+* Art. 11 § 1 (Inkrafttreten, sinngemäß): Das Bundesgesetz gilt seit 1. Jänner 1983.
 
 ## Geltungsbeginn
 
@@ -41,6 +41,9 @@ Zitate (wörtlich, RIS):
 * **Ausgleich ohne Erklärung (§ 2).** Der Text verlangt die Erklärung „im Fall des Konkurses“ und sonst nicht. Das Modell nimmt darum
   im Ausgleichsverfahren keine Erklärung des Ausgleichsverwalters als Voraussetzung. Das ist die wörtliche Lesart; ob der Gesetzgeber
   die Erklärung im Ausgleich übersehen hat, sagt der Text nicht.
+* **Ausgleich und Sanierungsverfahren.** Die Ausgleichsordnung ist mit 1. Juli 2010 aufgehoben (BGBl. I Nr. 29/2010): Ein neuer
+  Ausgleich kann seither nicht eröffnet werden (`verfahrenUnmoeglich`). Ob das Sanierungsverfahren der Insolvenzordnung ein
+  „Konkurs“ im Sinn des § 1 ist, sagt das Gesetz nicht (`offen`); ohne Erklärung bleibt dort auch das Erlöschen `offen`.
 * **Ohne Antrag (§ 2).** Das Gericht erklärt „auf Antrag“. Fehlt ein Antrag zum Zeitpunkt der Prüfung, ist das Ergebnis `nein` für diesen
   Zeitpunkt; ein späterer Antrag ist eine neue Prüfung.
 * **Zahlung vor der Eröffnung (§ 1).** Der Text verbindet Zahlung und Eröffnung nur durch „und“. Das Modell nimmt die Zahlung als vor der
@@ -51,12 +54,12 @@ Zitate (wörtlich, RIS):
 ## Rechtsprechung
 
 Keine. Die Suche im RIS nach dem Titel des Gesetzes (Justiz, Rechtssätze, Stand 29. Dezember 2026) ergab keinen Treffer; die Suche nach
-„Wohnungsinteressent“ in der Justiz in der Justiz blieb ohne Rechtssatz zu § 1 bis § 3. Das Modell hat deshalb keinen Rechtsprechungssatz.
+„Wohnungsinteressent“ in der Justiz blieb ohne Rechtssatz zu § 1 bis § 3. Das Modell hat deshalb keinen Rechtsprechungssatz.
 
 ## Befunde
 
 * **Das Pfandrecht hängt an mehreren Tatsachen zugleich.** Fehlt die schriftliche Zusage, die Zahlung, die Errichtung oder die Eröffnung vor der
-  Übergabe, entsteht nichts (`wi_ohne_zahlung`, `wi_uebergabe_vor_eroeffnung`, `wi_nicht_zu_errichten`).
+  Übergabe, entsteht nichts (`wi_ohne_zahlung`, `wi_uebergabe_vor_eroeffnung`, `wi_nicht_zu_errichten`, `wi_ohne_zusage`).
 * **Im Konkurs braucht das Erlöschen die Erklärung des Masseverwalters, im Ausgleich nicht.** Gleiche Tatsachen, verschiedenes Ergebnis
   (`wi_konkurs_braucht_erklaerung`). Der Text stellt die Unterscheidung selbst her.
 * **Die Verweisung auf die Ausgleichsordnung ist ins Leere gegangen.** § 1 verweist in der jetzigen Fassung auf „§ 12 AO“ mit dem Vermerk
@@ -74,22 +77,23 @@ Keine. Die Suche im RIS nach dem Titel des Gesetzes (Justiz, Rechtssätze, Stand
 * Der Begriff des Bauträgers und des Wohnungsinteressenten (wer als Bauträger gilt, welche Zusage „schriftlich“ ist): Tatfragen, als Eingaben
   geführt.
 * Art. 11 § 9 (Vollziehung) und das Ausgleichsverfahren nach der Ausgleichsordnung in seinen Einzelheiten.
-* Das Sanierungsverfahren: ein Ausgleich nach der aufgehobenen Ausgleichsordnung ist für Eröffnungen ab 2027 nicht geprüft; das Modell gibt dafür `entsteht`, wie der Text es nennt.
 * § 1 Satz 1 erfasst nur die Einräumung von Mietrechten (Nutzungsrechten); andere Nutzungsverträge fallen nicht unter das Modell.
 
 -/
 
--- Modultabelle: §§ 1 bis 3 WohnInsG (Art. 11 § 1: Inkrafttreten) | `wi_pfand_beispiel`, `wi_konkurs_braucht_erklaerung`, `wi_vor_inkrafttreten`, `wi_ohne_antrag`
+-- Modultabelle: §§ 1 bis 3 WohnInsG (Art. 11 § 1: Inkrafttreten) | `wi_pfand_beispiel`, `wi_konkurs_braucht_erklaerung`, `wi_ausgleich_grenze_2010`, `wi_vor_inkrafttreten`, `wi_ohne_antrag`
 
 namespace AustrianLawLean.WohnInsG
 
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung
 
-/-- Verfahren über das Vermögen des Bauträgers: Konkurs oder Ausgleichsverfahren (§ 1). -/
+/-- Verfahren über das Vermögen des Bauträgers: Konkurs oder Ausgleichsverfahren (§ 1), seit 1. Juli 2010 auch das Sanierungsverfahren
+    der Insolvenzordnung. -/
 inductive Verfahren where
   | konkurs
   | ausgleich
+  | sanierung
   deriving DecidableEq, Repr
 
 /-- Gegenstand des Pfandrechts: die Liegenschaft (§ 1) oder das Baurecht (§ 3). -/
@@ -99,11 +103,14 @@ inductive Gegenstand where
   deriving DecidableEq, Repr
 
 /-- Ergebnis von § 1 und § 3. `keinPfandrecht`: der Tatbestand ist aus den Tatsachen nicht erfüllt (feststehend). `nochNichtInKraft`: das
-    Verfahren wurde vor dem Inkrafttreten am 1. Jänner 1983 eröffnet (Art. 11 § 1). -/
+    Verfahren wurde vor dem Inkrafttreten am 1. Jänner 1983 eröffnet (Art. 11 § 1). `verfahrenUnmoeglich`: ein Verfahren dieser Art konnte
+    an diesem Tag nicht eröffnet werden. `offen`: das Gesetz sagt es nicht. -/
 inductive Pfandrecht where
   | entsteht (g : Gegenstand)
   | keinPfandrecht
   | nochNichtInKraft
+  | verfahrenUnmoeglich
+  | offen
   deriving DecidableEq, Repr
 
 /-- Die Tatsachen des § 1 und § 3. Alle Felder sind Pflichtangaben, ohne Voreinstellung.
@@ -144,18 +151,25 @@ def gegenstand (s : Sachverhalt) : Option Gegenstand :=
 def pfandrecht (s : Sachverhalt) : Pfandrecht :=
   if !inKraft s then .nochNichtInKraft
   else match s.verfahren, gegenstand s with
-    | some _, some g =>
-      if s.schriftlichZugesichert && s.zuErrichten && s.zahlungGeleistet && !s.uebergabeVorEroeffnung then .entsteht g
+    | some v, some g =>
+      if s.schriftlichZugesichert && s.zuErrichten && s.zahlungGeleistet && !s.uebergabeVorEroeffnung then
+        let neu := Datum.le ⟨2010, 7, 1⟩ s.eroeffnet
+        match v with
+        | .konkurs => .entsteht g
+        | .ausgleich => if neu then .verfahrenUnmoeglich else .entsteht g
+        | .sanierung => if neu then .offen else .verfahrenUnmoeglich
       else .keinPfandrecht
     | _, _ => .keinPfandrecht
 
-/-- Erlöschen des Pfandrechts nach § 2: Das Konkursgericht (Ausgleichsgericht) erklärt es auf Antrag für erloschen, wenn Finanzierung und
+/-- Erlöschen des Pfandrechts nach § 2: Das Konkursgericht (Ausgleichsgericht) erklärt es auf Antrag (des Masse- bzw.
+    Ausgleichsverwalters oder des Gläubigerausschusses bzw. -beirats) für erloschen, wenn Finanzierung und
     Ausführung sichergestellt sind und im Konkurs der Masseverwalter erklärt, die Zusicherungen zu erfüllen. Im Ausgleich nennt der Text
     diese Erklärung nicht (Lesart, siehe Kopf). Ohne Antrag `nein` für den Zeitpunkt. -/
 def erloeschen (v : Verfahren) (antrag : Bool) (finanzierung ausfuehrung : Wertung) (erklaert : Bool) : Wertung :=
   let erklaerung : Wertung := match v with
     | .konkurs => Wertung.ofBool erklaert
     | .ausgleich => .ja
+    | .sanierung => if erklaert then .ja else .offen
   Wertung.und (Wertung.ofBool antrag) (Wertung.und (Wertung.und finanzierung ausfuehrung) erklaerung)
 
 /-! ## Muster und Sätze -/
@@ -222,7 +236,20 @@ theorem wi_offen_bleibt :
     erloeschen .ausgleich true .nein .offen true = .nein := by
   decide
 
-/-- Satz: Ein Pfandrecht entsteht nur, wenn Zusage, Errichtung, Zahlung und die Übergabe vor der Eröffnung nach § 1 vorliegen und ein Verfahren eröffnet ist. -/
+/-- Ein Ausgleich konnte bis 30. Juni 2010 eröffnet werden, seit 1. Juli 2010 nicht mehr; beim Sanierungsverfahren ist es offen. -/
+theorem wi_ausgleich_grenze_2010 :
+    pfandrecht { musterWohnung with verfahren := some .ausgleich, eroeffnet := ⟨2010, 6, 30⟩ } = .entsteht .liegenschaft ∧
+    pfandrecht { musterWohnung with verfahren := some .ausgleich, eroeffnet := ⟨2010, 7, 1⟩ } = .verfahrenUnmoeglich ∧
+    pfandrecht { musterWohnung with verfahren := some .sanierung, eroeffnet := ⟨2010, 6, 30⟩ } = .verfahrenUnmoeglich ∧
+    pfandrecht { musterWohnung with verfahren := some .sanierung } = .offen := by
+  decide
+
+/-- Ohne schriftliche Zusage entsteht kein Pfandrecht. -/
+theorem wi_ohne_zusage : pfandrecht { musterWohnung with schriftlichZugesichert := false } = .keinPfandrecht := by
+  decide
+
+/-- Satz: Ein Pfandrecht entsteht nur, wenn Zusage, Errichtung und Zahlung vorliegen, ein Verfahren eröffnet ist und der
+    Mietgegenstand nicht schon vor der Eröffnung übergeben war. (Eigentum oder Baurecht und Inkrafttreten stehen nicht im Schluss.) -/
 theorem wi_entsteht_nur_wenn (s : Sachverhalt) (g : Gegenstand) (h : pfandrecht s = .entsteht g) :
     s.schriftlichZugesichert = true ∧ s.zuErrichten = true ∧ s.zahlungGeleistet = true ∧
     s.uebergabeVorEroeffnung = false ∧ s.verfahren.isSome = true := by

@@ -7,33 +7,35 @@ import AustrianLawLean.Grundlagen.Wertung
 Keine Rechtsauskunft. Siehe README.
 
 Fassungen (RIS, Futtermittelgesetz 1999, Gesetzesnummer 10011183):
-* `NOR40152546`, in Kraft 1. 1. 2014 bis 24. 7. 2020: § 21 Abs 1 beginnt mit „Wer … 1. … 12. …“ und nennt als Vorrang „sofern die Tat nicht den
+* `NOR40033589` (20. 7. 2002 bis 20. 6. 2013) und `NOR40152413` (bis 31. 12. 2013): derselbe Rahmen, dieselbe Gerichtsklausel und
+  dieselbe Frist wie die folgende Fassung.
+* `NOR40152546`, in Kraft 1. 1. 2014 bis 24. 7. 2020: § 21 Abs 1 nennt als Vorrang „sofern die Tat nicht den
   Tatbestand einer in die Zuständigkeit der Gerichte fallenden strafbaren Handlung bildet oder nach anderen Bestimmungen einer strengeren Strafe
   unterliegt“; § 21 Abs 2: „Die Frist für die Verfolgungsverjährung beträgt ein Jahr.“
 * `NOR40224915`, in Kraft ab 25. 7. 2020: § 21 Abs 1 nur mit dem Vorrang „sofern die Tat nicht nach anderen Bestimmungen einer strengeren Strafe
   unterliegt“; die Gerichtsklausel und die Frist fehlen.
-In beiden Fassungen ist der Rahmen „mit einer Geldstrafe bis zu 7 270 €“ (Obergrenze) gleich.
+In allen Fassungen ist der Rahmen „mit einer Geldstrafe bis zu 7 270 €“ (Obergrenze) gleich.
 
 ## Geltungsbeginn und Stände
 
-* Vor dem 1. 1. 2014 ist keine Fassung gelesen (`nichtGelesen`). Die Fassungen 2002 bis 2013 stehen noch aus (`RIS-WANT.md`).
-* Die Gerichtsklausel gilt nur bis einschließlich 24. 7. 2020 (Fassung `NOR40152546`). Ab 25. 7. 2020 gilt nach dem Wortlaut nur der Vorrang
-  der strengeren anderen Bestimmung; eine gerichtlich strafbare Tat fällt dann nach dem Wortlaut nicht aus § 21 heraus. Das Modell führt das so.
-* Die Verfolgungsfrist des § 21 Abs 2 gilt nur in der Fassung 1. 1. 2014 bis 24. 7. 2020. Ab 25. 7. 2020 sagt das Gesetz nichts; das Modell
-  antwortet dann „nicht geregelt“, nicht „nein“. Es verweist auf das Verwaltungsstrafgesetz (§ 31), das nicht modelliert ist.
+* Vor dem 20. 7. 2002 ist keine Fassung gelesen (`nichtGelesen`).
+* **Gerichtlich strafbare Taten:** Bis 24. 7. 2020 ordnet § 21 Abs 1 den Vorrang selbst an. Für die Zeit danach folgt er aus § 22 Abs 1 VStG
+  (`NOR40147707`): „Soweit die Verwaltungsvorschriften nicht anderes bestimmen, ist eine Tat als Verwaltungsübertretung nur dann strafbar,
+  wenn sie nicht den Tatbestand einer in die Zuständigkeit der Gerichte fallenden strafbaren Handlung bildet.“ § 21 bestimmt nichts anderes.
+* **Verfolgungsfrist:** Bis 24. 7. 2020 ein Jahr nach § 21 Abs 2; danach ein Jahr nach § 31 Abs 1 VStG (`NOR40205633`). Den Beginn regelt
+  § 31 Abs 1 VStG (Abschluss der Tätigkeit, Ende des Verhaltens oder späterer Erfolg).
 
 ## Was modelliert ist
 
 * Der Höchstbetrag 727 000 Cent (7 270 €) für die Taten des § 21 Abs 1 (`hoechstbetragCent`).
-* Die Vorrangregeln: `gerichtlich` (nur bis 24. 7. 2020) und `strengere` (immer), beide als Eingabe mit Wertung. Eine `ja` nimmt die Tat aus
+* Die Vorrangregeln: `gerichtlich` und `strengere`, beide als Eingabe mit Wertung. Ein `ja` nimmt die Tat aus
   § 21 heraus, `offen` bleibt offen. Die Verknüpfung der beiden ist `oder`.
-* Die Verfolgungsfrist von einem Jahr (`verfolgungsfrist`) als Länge, abhängig vom Tag der Tat.
+* Die Verfolgungsfrist von einem Jahr (`verfolgungsfrist`) als Länge.
 
 ## Lesarten und Annahmen
 
-* **Tatzeit maßgeblich:** Die Fassung richtet sich nach dem Tag der Tat (Eingabe `stichtag` bzw. `tat`). Für eine Tat vor dem 25. 7. 2020, deren
-  Verfolgung erst danach geschieht, nimmt das Modell die Frist des Tatzeitpunkts als gegeben (Lesart; der Übergang ist im Gesetz nicht geregelt).
-* **Beginn der Verfolgungsfrist:** Der Wortlaut nennt nur die Länge, nicht den Beginn. Das Modell rechnet keinen Endtag.
+* **Tatzeit maßgeblich:** Die Fassung richtet sich nach dem Tag der Tat (Eingabe `stichtag` bzw. `tat`).
+* **Beginn und Ende der Verfolgungsfrist:** Das Modell rechnet keinen Endtag.
 * **Zuständigkeit:** Die Bezirksverwaltungsbehörde steht im Wortlaut; das Modell prüft sie nicht.
 * **Tatbestand:** Ob eine Tat Z 1 bis 12 erfüllt, ist Tatsache des Falls und nicht berechnet.
 
@@ -48,88 +50,72 @@ In beiden Fassungen ist der Rahmen „mit einer Geldstrafe bis zu 7 270 €“ (
 * Der Ort der Tat. Das Landesverwaltungsgericht Niederösterreich hat am 6. 8. 2025 (LVwG-S-604/001-2025,
   ECLI:AT:LVWGNI:2025:LVwG.S.604.001.2025) als Rechtssatz festgehalten, das Futtermittelgesetz kenne für Übertretungen nach § 21 Abs 1 Z 4 keine
   Tatortregel. Ein Landesverwaltungsgericht bindet andere Gerichte nicht; daraus ist hier nichts abgeleitet.
+* § 19 Abs 1 (Ersatz von Untersuchungsgebühren im Straferkenntnis neben der Strafe).
 * § 21 Abs 2 in der Fassung ab 2020 (Beschwerde- und Revisionsbefugnis des Bundesamts für Ernährungssicherheit).
-* Die Fassungen des § 21 vor dem 1. 1. 2014 (nicht gelesen).
+* Die Fassungen des § 21 vor dem 20. 7. 2002 (nicht gelesen).
 
 ## Beispiele und Sätze
 
-Die Sätze zeigen beide Seiten der Grenzdaten 1. 1. 2014 und 24. 7. 2020 und den Vorrang der gerichtlichen Tat nur in der Fassung bis 2020.
+Die Sätze zeigen beide Seiten des Grenzdatums 20. 7. 2002 und den Vorrang der gerichtlichen Tat.
 -/
--- Modultabelle: § 21 Futtermittelgesetz 1999 (Strafrahmen 7 270 €, Verfolgungsfrist 2014 bis 2020, Vorrang gerichtlicher und strengerer Taten) | `strafe_grenze_2014`, `verfolgung_grenze_2020`, `gerichtlich_nur_bis_2020`
+-- Modultabelle: § 21 Futtermittelgesetz 1999 (Strafrahmen 7 270 €, Verfolgungsfrist ein Jahr, Vorrang gerichtlicher und strengerer Taten) | `fmg1999_strafe_grenze_2002`, `fmg_gerichtlich_vorrangig`
 
 namespace AustrianLawLean.FMG1999.Strafen
 
 open AustrianLawLean.Grundlagen
 
-/-- Beginn der gelesenen Fassung des § 21 (BGBl. I Nr. 189/2013, in Kraft 1. 1. 2014, `NOR40152546`). Davor ist keine Fassung gelesen. -/
-def fassungBeginn : Datum := ⟨2014, 1, 1⟩
+/-- Beginn der ältesten gelesenen Fassung des § 21 (`NOR40033589`, in Kraft 20. 7. 2002). Davor ist keine Fassung gelesen. -/
+def fassungBeginn : Datum := ⟨2002, 7, 20⟩
 
-/-- Letzter Tag der Fassung mit Gerichtsklausel und Verfolgungsfrist (`NOR40152546`, außer Kraft 24. 7. 2020). -/
-def fristFassungEnde : Datum := ⟨2020, 7, 24⟩
-
-/-- Höchstbetrag der Geldstrafe „bis zu 7 270 €“ in Cent (§ 21 Abs 1, `NOR40152546` und `NOR40224915`). -/
+/-- Höchstbetrag der Geldstrafe „bis zu 7 270 €“ in Cent (§ 21 Abs 1, alle gelesenen Fassungen). -/
 def hoechstbetragCent : Nat := 727000
 
 /-- Ausgang des § 21 für eine Tat an einem Tag. -/
 inductive Ausgang where
   /-- Verwaltungsübertretung, Geldstrafe bis zum angegebenen Höchstbetrag (Cent). -/
   | verwaltungsuebertretung (hoechstCent : Nat)
-  /-- Gerichtlich strafbar (bis 24. 7. 2020) oder nach anderen Bestimmungen strenger strafbar: § 21 greift nicht. -/
+  /-- Gerichtlich strafbar oder nach anderen Bestimmungen strenger strafbar: § 21 greift nicht. -/
   | vorrangig
   /-- Nicht entschieden. -/
   | offen
-  /-- Vor dem 1. 1. 2014: die Fassung des § 21 ist nicht gelesen. -/
+  /-- Vor dem 20. 7. 2002: die Fassung des § 21 ist nicht gelesen. -/
   | nichtGelesen
   deriving DecidableEq, Repr
 
 /-- Die Verfolgungsfrist, die der Wortlaut ausdrücklich nennt. -/
 inductive Verfolgungsfrist where
-  /-- Ein Jahr (§ 21 Abs 2 in der Fassung 1. 1. 2014 bis 24. 7. 2020). -/
+  /-- Ein Jahr (§ 21 Abs 2 bis 24. 7. 2020, seither § 31 Abs 1 VStG). -/
   | einJahr
-  /-- Im Gesetz nicht geregelt (Fassung ab 25. 7. 2020; es gilt das VStG, nicht modelliert). -/
-  | nichtGeregelt
-  /-- Vor dem 1. 1. 2014: nicht gelesen. -/
+  /-- Vor dem 20. 7. 2002: nicht gelesen. -/
   | nichtGelesen
   deriving DecidableEq, Repr
 
-/-- § 21 Abs 1 am Tag `stichtag`. `gerichtlich` (gerichtlich strafbare Handlung) gilt nur bis 24. 7. 2020, `strengere` (andere
-Bestimmung mit strengerer Strafe) immer. `ja` schließt § 21 aus, `offen` bleibt offen, sonst gilt der Höchstbetrag. -/
+/-- § 21 Abs 1 am Tag `stichtag`, mit § 22 Abs 1 VStG: `gerichtlich` (gerichtlich strafbare Handlung) und `strengere` (andere
+Bestimmung mit strengerer Strafe). `ja` schließt § 21 aus, `offen` bleibt offen, sonst gilt der Höchstbetrag. -/
 def strafeAm (stichtag : Datum) (gerichtlich strengere : Wertung.Wertung) : Ausgang :=
   if stichtag.lt fassungBeginn then .nichtGelesen
-  else
-    let vorrang := if stichtag.le fristFassungEnde then AustrianLawLean.Grundlagen.Wertung.Wertung.oder gerichtlich strengere
-      else strengere
-    match vorrang with
+  else match AustrianLawLean.Grundlagen.Wertung.Wertung.oder gerichtlich strengere with
     | .ja => .vorrangig
     | .offen => .offen
     | .nein => .verwaltungsuebertretung hoechstbetragCent
 
-/-- § 21 Abs 2 (Fassung 2014 bis 2020) für eine Tat am Tag `tat`: die Verfolgungsfrist. -/
+/-- Die Verfolgungsfrist für eine Tat am Tag `tat` (§ 21 Abs 2 bis 24. 7. 2020, danach § 31 Abs 1 VStG: jeweils ein Jahr). -/
 def verfolgungsfrist (tat : Datum) : Verfolgungsfrist :=
-  if tat.lt fassungBeginn then .nichtGelesen
-  else if tat.le fristFassungEnde then .einJahr
-  else .nichtGeregelt
+  if tat.lt fassungBeginn then .nichtGelesen else .einJahr
 
-/-- Ausgewiesen (wertet die Definitionen aus). Grenze 1. 1. 2014: am Vortag nicht gelesen, am Tag selbst der Rahmen von 7 270 €. -/
-theorem strafe_grenze_2014 :
-    strafeAm ⟨2013, 12, 31⟩ .nein .nein = .nichtGelesen ∧
-    strafeAm ⟨2014, 1, 1⟩ .nein .nein = .verwaltungsuebertretung 727000 := by
+/-- Ausgewiesen (wertet die Definitionen aus). Grenze 20. 7. 2002: am Vortag nicht gelesen, am Tag selbst der Rahmen von 7 270 €. -/
+theorem fmg1999_strafe_grenze_2002 :
+    strafeAm ⟨2002, 7, 19⟩ .nein .nein = .nichtGelesen ∧
+    strafeAm ⟨2002, 7, 20⟩ .nein .nein = .verwaltungsuebertretung 727000 := by
   decide
 
-/-- Ausgewiesen (wertet die Definitionen aus). Grenze der Verfolgungsfrist: am 24. 7. 2020 gilt die Frist von einem Jahr, am 25. 7. 2020 ist sie
-im Gesetz nicht mehr geregelt. -/
-theorem verfolgung_grenze_2020 :
-    verfolgungsfrist ⟨2020, 7, 24⟩ = .einJahr ∧
-    verfolgungsfrist ⟨2020, 7, 25⟩ = .nichtGeregelt := by
-  decide
+/-- Eine gerichtlich strafbare Tat ist zu keinem gelesenen Zeitpunkt Verwaltungsübertretung (§ 21 Abs 1 bzw. § 22 Abs 1 VStG). -/
+theorem fmg_gerichtlich_vorrangig (d : Datum) (h : d.lt fassungBeginn = false) (s : Wertung.Wertung) :
+    strafeAm d .ja s = .vorrangig := by
+  cases s <;> simp [strafeAm, h, AustrianLawLean.Grundlagen.Wertung.Wertung.oder]
 
-/-- Nicht-Trivial: Die gerichtliche Tat fällt bis 24. 7. 2020 aus § 21 heraus, danach nicht (Wortlaut: die Gerichtsklausel fehlt ab 25. 7. 2020).
-Der Wert der Eingabe `gerichtlich` ist danach ohne Wirkung. -/
-theorem gerichtlich_nur_bis_2020 :
-    strafeAm ⟨2016, 3, 1⟩ .ja .nein = .vorrangig ∧
-    strafeAm ⟨2021, 3, 1⟩ .ja .nein = .verwaltungsuebertretung 727000 ∧
-    strafeAm ⟨2021, 3, 1⟩ .ja .nein = strafeAm ⟨2021, 3, 1⟩ .nein .nein := by
-  decide
+example : strafeAm ⟨2021, 3, 1⟩ .ja .nein = .vorrangig :=
+  fmg_gerichtlich_vorrangig _ (by decide) _
 
 /-- Beispiel (Vorrang einer strengeren Strafe): Ist nicht festgestellt, ob eine andere Bestimmung strenger ist, bleibt der Ausgang offen. -/
 theorem fmg_strafe_beispiel_offen : strafeAm ⟨2026, 12, 29⟩ .nein .offen = .offen := by

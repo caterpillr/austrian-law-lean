@@ -115,6 +115,12 @@ theorem wiederholung_erhoeht (g : Gruppe) : hoechstbetrag g false < hoechstbetra
 theorem abs2_niedriger (w : Bool) : hoechstbetrag .abs2 w < hoechstbetrag .abs1 w := by
   cases w <;> decide
 
+theorem wr_geldstrafe_hoechstens (t : Datum) (g : Gruppe) (w : Bool) (tb ga : Wertung) (e : Nat)
+    (h : strafe t g w tb ga = .geldstrafeBis e) : e ≤ 35000 := by
+  have := wr_geldstrafe_nur_wenn t g w tb ga e h
+  rw [this.2.2]
+  cases g <;> cases w <;> simp [hoechstbetrag]
+
 theorem wr_vor_fassung_keine_strafe (t : Datum) (h : Datum.lt t fassungSeit = true) (g : Gruppe) (w : Bool) (tb ga : Wertung) :
     strafe t g w tb ga = .vorFassung := by
   unfold strafe

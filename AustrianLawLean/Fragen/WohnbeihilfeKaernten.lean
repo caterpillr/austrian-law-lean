@@ -5,8 +5,10 @@ import AustrianLawLean.OoeWBVO.Beihilfe
 # Fragen: Wohnbeihilfe in Kärnten und Oberösterreich (K-WBHG und Oö. Wohnbeihilfen-Verordnung 2012)
 
 Beispielfragen an die Module `KtnWBHG.Beihilfe` und `OoeWBVO.Beihilfe`. Die Antworten gelten für Bewilligungen, die im Jahr 2026
-beginnen. Geprüft ist nur die Höhe; ob Sie die übrigen Voraussetzungen erfüllen (Staatsbürgerschaft, Hauptmietverhältnis,
-Wohnbedürfnis, Einkommensnachweis), ist nicht geprüft. Die Beträge werden jedes Jahr angepasst.
+beginnen. Geprüft ist nur die Höhe (in Oberösterreich dazu das Mindesteinkommen als Annahme: Jemand im Haushalt verdient über
+der Geringfügigkeitsgrenze; Sie sind nicht Studentin, Student, Schülerin oder Schüler mit nur halber Wohnbeihilfe); ob Sie die übrigen Voraussetzungen erfüllen (Staatsbürgerschaft, Hauptmietverhältnis,
+Wohnbedürfnis, Einkommensnachweis), ist nicht geprüft. Die Beträge werden jedes Jahr angepasst: Die Antworten für Kärnten gelten für Monate
+bis Dezember 2026, ab 1. Jänner 2027 wird neu bemessen.
 Keine Rechtsauskunft. Siehe README.
 -/
 
@@ -26,7 +28,7 @@ theorem frage_ktn_allein_1000 :
 
 /-- **Frage:** Ich wohne allein in Kärnten mit 50 m², zahle 400 Euro Miete und 100 Euro Betriebskosten und verdiene 2.000 Euro im
 Monat. Bekomme ich Wohnbeihilfe?
-**Antwort:** Nein. Von Ihrem Einkommen gelten 500 Euro als zumutbar für Wohnung und Betriebskosten; dann bleibt weniger als 5 Euro
+**Antwort:** Nein. Von Ihrem Einkommen gelten 475,60 Euro als zumutbar für Wohnung und Betriebskosten; dann bleibt weniger als 5 Euro
 übrig, also wird nichts geleistet (K-WBHG §§ 6 und 9 Abs 7). -/
 theorem frage_ktn_allein_2000 :
     wohnbeihilfe ⟨2026, 1, 1⟩
@@ -40,7 +42,7 @@ ich Wohnbeihilfe?
 Wohnbeihilfen-Verordnung §§ 3 und 4). Daran scheitert die Förderung. -/
 theorem frage_ooe_allein_24000 :
     hoehe ⟨2026, 1, 1⟩ .offen
-      { personen := 1, erheblichBehinderteKinder := 0, erwerbsgemindert := 0, jahreseinkommen := 24000, eigenpension := false }
+      { personen := 1, erheblichBehinderteKinder := 0, erwerbsgemindert := 0, jahreseinkommen := 24000, eigenpension := false, mindesteinkommen := true }
       { flaeche := 40, aufwand := 450, neuvermietung := false, gemeinnuetzig := false, neuvermietungAb2023 := false } = .unterSiebenEuro := by
   decide +kernel
 
@@ -49,7 +51,7 @@ theorem frage_ooe_allein_24000 :
 oder nicht berechnet werden kann (Oö. Wohnbeihilfen-Verordnung § 4 Abs 1). Wäre er null, bekämen Sie bis zu 166,50 Euro im Monat (45 m² mal 3,70 Euro). -/
 theorem frage_ooe_allein_12000_offen :
     hoehe ⟨2026, 1, 1⟩ .offen
-      { personen := 1, erheblichBehinderteKinder := 0, erwerbsgemindert := 0, jahreseinkommen := 12000, eigenpension := false }
+      { personen := 1, erheblichBehinderteKinder := 0, erwerbsgemindert := 0, jahreseinkommen := 12000, eigenpension := false, mindesteinkommen := true }
       { flaeche := 45, aufwand := 600, neuvermietung := false, gemeinnuetzig := false, neuvermietungAb2023 := false } = .nichtGeregelt := by
   decide +kernel
 
@@ -59,7 +61,7 @@ theorem frage_ooe_allein_12000_offen :
 (Oö. Wohnbeihilfen-Verordnung §§ 3 und 4). -/
 theorem frage_ooe_dreipersonen_36000 :
     hoehe ⟨2026, 1, 1⟩ .offen
-      { personen := 3, erheblichBehinderteKinder := 0, erwerbsgemindert := 0, jahreseinkommen := 36000, eigenpension := false }
+      { personen := 3, erheblichBehinderteKinder := 0, erwerbsgemindert := 0, jahreseinkommen := 36000, eigenpension := false, mindesteinkommen := true }
       { flaeche := 80, aufwand := 1000, neuvermietung := false, gemeinnuetzig := false, neuvermietungAb2023 := false } = .leistung (6870 / 100) := by
   decide +kernel
 

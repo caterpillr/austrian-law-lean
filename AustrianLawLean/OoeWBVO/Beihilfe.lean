@@ -12,8 +12,13 @@ Stand 29. Dezember 2026. Dokumentnummern: § 2 `LOO40024265` (ab 1. August 2023)
 Bewilligungszeiträume, die im Jahr 2026 beginnen. Für andere Jahre antwortet das Modell `nichtGeregelt`: Ab 1. Jänner 2027 gelten
 andere Gewichte und Grenzen (künftige Fassungen laut RIS), und Art. 2 verweist für ältere Zeiträume auf frühere Fassungen.
 
+Dazu die Voraussetzung des Mindesteinkommens nach dem Oö. Wohnbauförderungsgesetz 1993, Gesetzesnummer `10000366`,
+§ 23 `LOO40022909`: Ohne Einkommen über der Geringfügigkeitsgrenze ist die Wohnbeihilfe unzulässig; Ausnahmen in § 23 Abs 6,
+§ 24 Abs 3a und § 4 Abs 5 der Verordnung. Ob das zutrifft, ist eine Eingabe.
+
 Zitate (wörtlich, RIS, CC BY 4.0):
 
+* **Oö. Wohnbauförderungsgesetz 1993 § 23 Abs 4:** „Die Gewährung einer Wohnbeihilfe ist unzulässig, wenn der Förderungswerber kein Einkommen“
 * **§ 2 Abs 2:** „Eine Wohnbeihilfe wird nur dann ausbezahlt, wenn der Betrag mindestens 7 Euro monatlich erreicht.“
 * **§ 2 Abs 3:** „Die Höhe der Wohnbeihilfe wird mit 300 Euro monatlich begrenzt“
 * **§ 2 Abs 3a:** „nicht höher als 7 Euro, bzw. bei Neuvermietung ab 1. Jänner 2023 nicht höher als 8 Euro, ist“
@@ -43,7 +48,7 @@ Lesarten (keine ausdrückliche Regel im Wortlaut):
   gesetzt wird. Das Modell führt die Frage als Eingabe `untergrenze`: `.ja` setzt null, `.nein` rechnet den negativen Wert,
   `.offen` antwortet `nichtGeregelt`.
 
-Nicht modelliert: § 1 (Voraussetzungen nach §§ 23 ff. Oö. WFG 1993, Untermiete nach § 23 Abs 2a), § 2 Abs 4 (Dauer und Beginn),
+Nicht modelliert: § 1 (übrige Voraussetzungen nach §§ 23 ff. Oö. WFG 1993 außer § 23 Abs 4, Untermiete nach § 23 Abs 2a), § 2 Abs 4 (Dauer und Beginn),
 § 3 Abs 1 (Abzüge nach §§ 21 und 24 MRG, § 14 WGG, die Eingabe ist der bereits gekürzte Aufwand), § 3 Abs 4 (Nachweis),
 § 4 Abs 4 (Unterhalt und Waisenrenten, Eingabe ist das Haushaltseinkommen), § 4 Abs 5 (Studierende, Präsenzdiener: volle oder
 halbe Wohnbeihilfe, nicht als Eingabe), § 5 (Änderung, Geburt, Todesfall), Art. 2 (Übergangsrecht für andere Jahre).
@@ -68,6 +73,9 @@ structure Haushalt where
   jahreseinkommen : Rat
   /-- Eigenpension aus einem eigenen Versicherungsverhältnis (§ 3 Abs 3, Pensionsbonus). Eingabe. -/
   eigenpension : Bool
+  /-- § 23 Abs 4 Oö. WFG 1993: wahr, wenn jemand im Haushalt ein Einkommen über der Geringfügigkeitsgrenze erzielt oder eine Ausnahme
+      greift (§ 23 Abs 6, § 24 Abs 3a, § 4 Abs 5 der Verordnung). -/
+  mindesteinkommen : Bool
 
 /-- Angaben über die Wohnung. Alle Felder sind Pflichtfelder. -/
 structure Wohnung where
@@ -80,7 +88,7 @@ structure Wohnung where
   neuvermietung : Bool
   /-- Neuvermietung ab dem 1. Jänner 2023 (Grenze 8 Euro je m²; sonst 7 Euro). Eingabe. -/
   neuvermietungAb2023 : Bool
-  /-- Wohnung einer gemeinnützigen Bauvereinigung (§ 2 Abs 3a, dann keine Grenze von 8 Euro). Eingabe. -/
+  /-- Wohnung einer gemeinnützigen Bauvereinigung (§ 2 Abs 3a, dann keine Grenze von 7 bzw. 8 Euro). Eingabe. -/
   gemeinnuetzig : Bool
 
 /-- Ergebnis nach §§ 2 bis 4. Jeder Ausgang sagt, warum er so ausfällt. -/
@@ -89,8 +97,10 @@ inductive HoehenAusgang where
   | leistung (euro : Rat)
   /-- § 2 Abs 2: Der Betrag erreicht nicht 7 Euro im Monat; dann wird nichts ausbezahlt. -/
   | unterSiebenEuro
-  /-- § 2 Abs 3a: Neuvermietung ohne gemeinnützige Bauvereinigung über 8 Euro je m²: die Förderung ist nicht zu gewähren. -/
+  /-- § 2 Abs 3a: Neuvermietung ohne gemeinnützige Bauvereinigung über 7 bzw. 8 Euro je m²: die Förderung ist nicht zu gewähren. -/
   | neuvermietungZuHoch
+  /-- § 23 Abs 4 Oö. WFG 1993: kein Einkommen über der Geringfügigkeitsgrenze und keine Ausnahme; die Wohnbeihilfe ist unzulässig. -/
+  | keinMindesteinkommen
   /-- Der Verordnungstext sagt zu diesem Fall nichts, oder das Jahr des Laufzeitbeginns ist nicht 2026. -/
   | nichtGeregelt
   deriving DecidableEq, Repr
@@ -139,10 +149,11 @@ def ausBetrag (roh : Rat) : HoehenAusgang :=
   if betrag < 7 then .unterSiebenEuro else .leistung betrag
 
 /-- § 2 Abs 1 bis 3: Höhe der Wohnbeihilfe für einen Bewilligungszeitraum, der im Jahr 2026 beginnt. Reihenfolge: nicht geregelt
-    (Jahr, Personen, Fläche), dann der Ausschluss bei Neuvermietung (feststehend, vor der Untergrenze), dann Höhe (Aufwand minus
+    (Jahr, Personen, Fläche), dann das Mindesteinkommen, dann der Ausschluss bei Neuvermietung (feststehend, vor der Untergrenze), dann Höhe (Aufwand minus
     zumutbarer Aufwand) und die Grenzen. -/
 def hoehe (stichtag : Grundlagen.Datum) (untergrenze : Grundlagen.Wertung.Wertung) (h : Haushalt) (w : Wohnung) : HoehenAusgang :=
   if stichtag.jahr ≠ 2026 ∨ h.personen = 0 ∨ w.flaeche ≤ 0 then .nichtGeregelt
+  else if h.mindesteinkommen = false then .keinMindesteinkommen
   else if w.neuvermietung = true ∧ w.gemeinnuetzig = false ∧
       w.aufwand / w.flaeche > (if w.neuvermietungAb2023 = true then 8 else 7) then .neuvermietungZuHoch
   else
@@ -164,37 +175,45 @@ theorem ausBetrag_bereich (roh x : Rat) (hx : ausBetrag roh = .leistung x) : 7 �
 /-- Beispiel (Alleinlebende, 24.000 Euro im Jahr, 40 m², 450 Euro Aufwand): der zumutbare Aufwand übersteigt den angerechneten,
     also keine Auszahlung. -/
 example : hoehe ⟨2026, 1, 1⟩ .offen
-    { personen := 1, erheblichBehinderteKinder := 0, erwerbsgemindert := 0, jahreseinkommen := 24000, eigenpension := false }
+    { personen := 1, erheblichBehinderteKinder := 0, erwerbsgemindert := 0, jahreseinkommen := 24000, eigenpension := false, mindesteinkommen := true }
     { flaeche := 40, aufwand := 450, neuvermietung := false, gemeinnuetzig := false, neuvermietungAb2023 := false } = .unterSiebenEuro := by
   decide +kernel
 
 /-- Beispiel: Alleinlebende mit 12.000 Euro im Jahr, 45 m², 600 Euro Aufwand. Die Untergrenze entscheidet: bei `.offen` nicht
     geregelt, bei `.ja` (null) gilt der volle Höchstbetrag von 3,70 Euro je m². -/
 example : hoehe ⟨2026, 1, 1⟩ .offen
-    { personen := 1, erheblichBehinderteKinder := 0, erwerbsgemindert := 0, jahreseinkommen := 12000, eigenpension := false }
+    { personen := 1, erheblichBehinderteKinder := 0, erwerbsgemindert := 0, jahreseinkommen := 12000, eigenpension := false, mindesteinkommen := true }
     { flaeche := 45, aufwand := 600, neuvermietung := false, gemeinnuetzig := false, neuvermietungAb2023 := false } = .nichtGeregelt := by
   decide +kernel
 
 example : hoehe ⟨2026, 1, 1⟩ .ja
-    { personen := 1, erheblichBehinderteKinder := 0, erwerbsgemindert := 0, jahreseinkommen := 12000, eigenpension := false }
+    { personen := 1, erheblichBehinderteKinder := 0, erwerbsgemindert := 0, jahreseinkommen := 12000, eigenpension := false, mindesteinkommen := true }
     { flaeche := 45, aufwand := 600, neuvermietung := false, gemeinnuetzig := false, neuvermietungAb2023 := false } = .leistung (16650 / 100) := by
   decide +kernel
 
 /-- Beispiel: Dreipersonenhaushalt, 36.000 Euro im Jahr, 80 m²: Die Angemessenheit ist 75 m², der Höchstsatz 277,50 Euro. -/
 example : hoehe ⟨2026, 1, 1⟩ .offen
-    { personen := 3, erheblichBehinderteKinder := 0, erwerbsgemindert := 0, jahreseinkommen := 36000, eigenpension := false }
+    { personen := 3, erheblichBehinderteKinder := 0, erwerbsgemindert := 0, jahreseinkommen := 36000, eigenpension := false, mindesteinkommen := true }
     { flaeche := 80, aufwand := 1000, neuvermietung := false, gemeinnuetzig := false, neuvermietungAb2023 := false } = .leistung (6870 / 100) := by
   decide +kernel
 
-/-- Beispiel: Vierpersonenhaushalt ohne Einkommen, der Höchstbetrag von 300 Euro greift. -/
+/-- Beispiel: Vierpersonenhaushalt ohne Einkommen, für den eine Ausnahme vom Mindesteinkommen greift (etwa § 23 Abs 6 Z 1):
+    der Höchstbetrag von 300 Euro greift. -/
 example : hoehe ⟨2026, 1, 1⟩ .ja
-    { personen := 4, erheblichBehinderteKinder := 0, erwerbsgemindert := 0, jahreseinkommen := 0, eigenpension := false }
+    { personen := 4, erheblichBehinderteKinder := 0, erwerbsgemindert := 0, jahreseinkommen := 0, eigenpension := false, mindesteinkommen := true }
     { flaeche := 90, aufwand := 1000, neuvermietung := false, gemeinnuetzig := false, neuvermietungAb2023 := false } = .leistung 300 := by
+  decide +kernel
+
+/-- Beispiel: derselbe Haushalt ohne Ausnahme: unzulässig (§ 23 Abs 4). -/
+example : hoehe ⟨2026, 1, 1⟩ .ja
+    { personen := 4, erheblichBehinderteKinder := 0, erwerbsgemindert := 0, jahreseinkommen := 0, eigenpension := false,
+      mindesteinkommen := false }
+    { flaeche := 90, aufwand := 1000, neuvermietung := false, gemeinnuetzig := false, neuvermietungAb2023 := false } = .keinMindesteinkommen := by
   decide +kernel
 
 /-- Beispiel: Neuvermietung über 8 Euro je m² ohne gemeinnützige Bauvereinigung: nein. -/
 example : hoehe ⟨2026, 1, 1⟩ .ja
-    { personen := 1, erheblichBehinderteKinder := 0, erwerbsgemindert := 0, jahreseinkommen := 12000, eigenpension := false }
+    { personen := 1, erheblichBehinderteKinder := 0, erwerbsgemindert := 0, jahreseinkommen := 12000, eigenpension := false, mindesteinkommen := true }
     { flaeche := 45, aufwand := 600, neuvermietung := true, gemeinnuetzig := false, neuvermietungAb2023 := false } = .neuvermietungZuHoch := by
   decide +kernel
 
@@ -204,25 +223,25 @@ example : ausBetrag 7 = .leistung 7 := by decide +kernel
 
 /-- Jahr 2027: Die Fassung von 2026 gilt nicht, das Modell schweigt. -/
 example : hoehe ⟨2027, 1, 1⟩ .ja
-    { personen := 1, erheblichBehinderteKinder := 0, erwerbsgemindert := 0, jahreseinkommen := 12000, eigenpension := false }
+    { personen := 1, erheblichBehinderteKinder := 0, erwerbsgemindert := 0, jahreseinkommen := 12000, eigenpension := false, mindesteinkommen := true }
     { flaeche := 45, aufwand := 600, neuvermietung := false, gemeinnuetzig := false, neuvermietungAb2023 := false } = .nichtGeregelt := by
   decide +kernel
 
 /-- Grenzfall vor dem Geltungsbeginn: Ein Bewilligungszeitraum, der am letzten Tag von 2025 beginnt, fällt nicht unter diese Fassung. -/
 example : hoehe ⟨2025, 12, 31⟩ .ja
-    { personen := 1, erheblichBehinderteKinder := 0, erwerbsgemindert := 0, jahreseinkommen := 12000, eigenpension := false }
+    { personen := 1, erheblichBehinderteKinder := 0, erwerbsgemindert := 0, jahreseinkommen := 12000, eigenpension := false, mindesteinkommen := true }
     { flaeche := 45, aufwand := 600, neuvermietung := false, gemeinnuetzig := false, neuvermietungAb2023 := false } = .nichtGeregelt := by
   decide +kernel
 
 /-- Grenze 7 Euro je m² vor 2023: 300 Euro Aufwand auf 40 m² (7,50 Euro je m²) sind bei Neuvermietung vor 2023 zu viel. -/
 example : hoehe ⟨2026, 1, 1⟩ .ja
-    { personen := 1, erheblichBehinderteKinder := 0, erwerbsgemindert := 0, jahreseinkommen := 12000, eigenpension := false }
+    { personen := 1, erheblichBehinderteKinder := 0, erwerbsgemindert := 0, jahreseinkommen := 12000, eigenpension := false, mindesteinkommen := true }
     { flaeche := 40, aufwand := 300, neuvermietung := true, gemeinnuetzig := false, neuvermietungAb2023 := false } = .neuvermietungZuHoch := by
   decide +kernel
 
 /-- Ab 2023 gilt 8 Euro je m²: derselbe Aufwand von 7,50 Euro je m² ist zulässig. -/
 example : hoehe ⟨2026, 1, 1⟩ .ja
-    { personen := 1, erheblichBehinderteKinder := 0, erwerbsgemindert := 0, jahreseinkommen := 12000, eigenpension := false }
+    { personen := 1, erheblichBehinderteKinder := 0, erwerbsgemindert := 0, jahreseinkommen := 12000, eigenpension := false, mindesteinkommen := true }
     { flaeche := 40, aufwand := 300, neuvermietung := true, gemeinnuetzig := false, neuvermietungAb2023 := true } = .leistung 148 := by
   decide +kernel
 

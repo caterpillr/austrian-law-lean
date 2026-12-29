@@ -1,15 +1,16 @@
 import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.GerichtsfristFruehjahr2020
 
 /-!
-# Eisenbahnbuchanlegungsgesetz: Verfahrensfristen bei der Anlegung der Eisenbahnbücher (§§ 19, 22, 25, 36, 42, 43)
+# Eisenbahnbuchanlegungsgesetz: Verfahrensfristen bei der Anlegung der Eisenbahnbücher (§§ 19, 22, 23, 25, 35, 36, 42, 43)
 
 Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, Gesamtfassung des Eisenbahnbuchanlegungsgesetzes (Gesetzesnummer 10011186), geltende Fassung am
 29. Dezember 2026, CC BY 4.0. Das Gesetz ist mit dem Tag seiner Kundmachung wirksam (§ 55 Abs 1; RGBl. Nr. 70/1874;
 RIS: seit 2. Juni 1874). Die hier modellierten Bestimmungen stehen im RIS unverändert seit 1874: § 19 `NOR12144001`,
-§ 22 `NOR12144004`, § 25 `NOR12144007`, § 36 `NOR12144018`, § 42 `NOR12144024`, § 43 `NOR12144025`. Geändert wurden 2002
+§ 22 `NOR12144004`, § 23 `NOR12144005`, § 25 `NOR12144007`, § 35 `NOR12144017`, § 36 `NOR12144018`, § 42 `NOR12144024`, § 43 `NOR12144025`. Geändert wurden 2002
 und 2003 nur § 53, § 55 und § 44 Abs 5 (nicht modelliert).
 
 Zitate (Wortlaut nach dem RIS):
@@ -38,6 +39,10 @@ Verschiebung (Lesart): Ob ein Fristende, das auf einen Samstag, Sonntag, Feierta
 rückt, sagt dieses Gesetz nicht. Das Modell rechnet beide Enden (Regel `zpo126`, § 126 Abs 2 ZPO) und lässt die Frage dazwischen
 `offen`. Der Endpunkt eines Edicts ist ein vom Gericht bezeichneter Kalendertag; ob er rückt, ist deshalb eine offene Lesart.
 
+Frühjahr 2020 (1. COVID-19-JuBG §§ 1 und 2): Fristen im gerichtlichen Verfahren waren unterbrochen. Die Recursfrist rechnet
+das Modell neu ab dem 1. Mai 2020 (`Grundlagen.GerichtsfristFruehjahr2020`). Für die Anmeldefrist eines Edicts wird ein `nein`,
+das den Zeitraum berührt, zu `offen`.
+
 ## Geltungsbeginn
 
 Das Modell gilt für die Fassung seit der Kundmachung 1874 (RIS-Stand 29. 12. 2026). Die Fristen dieses Gesetzes sind damit
@@ -47,7 +52,7 @@ berühren diese Fristen nicht.
 ## Rechtsprechung
 
 Abgefragt am 29. Dezember 2026 (RIS): „Eisenbahnbuch“ in der Justiz (21 Treffer), im VwGH (37 Treffer), „Eisenbahneinlage“ (keine
-Treffer), „Eisenbahnbuchanlegungsgesetz“ (OGH 5 Ob 218/02y, RS0116898 zu § 44 Abs 2 des Gesetzes, nicht modelliert), „Frist“ mit
+Treffer), ‚Eisenbahnbuchanlegungsgesetz‘ (OGH 5 Ob 218/02y, RS0116898 zu § 44 Abs 2 des Gesetzes, nicht modelliert), „Frist“ mit
 „Eisenbahnbuch“ (keine Frist des Gesetzes betroffen), „Anmeldung“ mit „Eisenbahngrundstücke“ (kein Treffer zum Gesetz). Zu den
 Fristen der §§ 19, 22, 25, 36, 42 und 43 gibt es keinen Treffer. Die Abfrage ist nur mit den gespeicherten Seiten geprüft (rund
 die Hälfte der Treffer). Dieses Modul zitiert keinen Rechtssatz.
@@ -65,6 +70,8 @@ die Hälfte der Treffer). Dieses Modul zitiert keinen Rechtssatz.
 
 ## Nicht modelliert
 
+* §§ 1 bis 18, darunter die Fristen des § 12 (drei Monate) und des § 16 Abs 2 (Edictalfrist drei Monate).
+* § 23 Abs 2.
 * § 19 Abs 2 bis 3 (Beilagen zum Gesuch), § 20 (Lasten, die nicht eingetragen werden: Zustimmung der Berechtigten oder Aufforderung),
   § 21 (Prüfung durch das Bezirksgericht), § 22 Abs 1, 3 bis 6 (Mängel, Inhalt und Kundmachung des Edicts) außer dem Endpunkt, § 24
   (Aufbewahrung des Gesuchs), § 25 Abs 2 (Form der Anmeldung).
@@ -81,7 +88,7 @@ die Hälfte der Treffer). Dieses Modul zitiert keinen Rechtssatz.
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: §§ 19, 22, 25, 35, 36, 42, 43 Eisenbahnbuchanlegungsgesetz (Verfahrensfristen, Anmeldung, Widerspruch) | `anmeldung_vor_endpunkt_ja`, `widerspruch_ja_nur_bei_spaeter_verstaendigung`
+-- Modultabelle: §§ 19, 22, 23, 25, 35, 36, 42, 43 Eisenbahnbuchanlegungsgesetz (Verfahrensfristen, Anmeldung, Widerspruch) | `anmeldung_vor_endpunkt_ja`, `widerspruch_ja_nur_bei_spaeter_verstaendigung`
 
 namespace AustrianLawLean.EisbuchG.Verfahren
 
@@ -99,7 +106,8 @@ def wirksamkeit : Datum := ⟨1874, 6, 2⟩
 /-- § 19 Abs 1 erster Satz: Das Gesuch für Bahnen, die noch nicht im Betrieb stehen, drei Monate nach dem Ende der Grundeinlösung
     im Sprengel (`grundeinloesungEnde`). -/
 def gesuchEnde19 (grundeinloesungEnde : Datum) : Fristende.Ende :=
-  ende (grundeinloesungEnde.plusMonate 3)
+  if Datum.lt grundeinloesungEnde ⟨1874, 6, 2⟩ then ende (Datum.plusMonate ⟨1874, 6, 2⟩ 6)
+  else ende (grundeinloesungEnde.plusMonate 3)
 
 /-- § 19 Abs 1 zweiter Satz: War die Grundeinlösung bei Wirksamkeit schon beendet, sechs Monate nach Wirksamkeit. -/
 def gesuchEnde19Bereits : Fristende.Ende :=
@@ -119,15 +127,15 @@ def gesuchEnde36 (bestaetigt : Datum) : Fristende.Ende :=
 def edictFristZulaessig (anschlag endpunkt : Datum) : Wertung.Wertung :=
   Wertung.Wertung.ofBool (Datum.le (anschlag.plusTage 42) endpunkt && Datum.le endpunkt (anschlag.plusMonate 3))
 
-/-- § 22 Abs 2 mit § 25 Abs 1 und 3, ohne die Hemmung von 2020: Eine Anmeldung am Tag `angemeldet` ist `ja`, wenn sie bis zum Endpunkt
+/-- § 22 Abs 2 mit § 25 Abs 1 und 3, ohne die Unterbrechung von 2020: Eine Anmeldung am Tag `angemeldet` ist `ja`, wenn sie bis zum Endpunkt
     einlangt, sonst `nein`; dazwischen `offen`, soweit die Verschiebung des Endpunkts offen ist (`ende`). Eine Erstreckung oder
     Wiedereinsetzung gibt es nicht. -/
 def anmeldungRechtzeitigOhneHemmung (endpunkt angemeldet : Datum) : Wertung.Wertung :=
   (ende endpunkt).rechtzeitig angemeldet.toTag
 
 /-- Die Anmeldung nach § 22 Abs 2 mit § 25 Abs 1 und 3 (`anmeldungRechtzeitigOhneHemmung`). Ein Edict, dessen Frist (`anschlag` bis
-    `endpunkt`) den Zeitraum vom 22. März bis 30. April 2020 berührt, war nach dem COVID-19-Recht gehemmt (1. COVID-19-JuBG §§ 1 und 2; der
-    Gesetzestext ist für dieses Paket nicht im RIS-Abruf gelesen, siehe Kopf). Dort wird ein `nein` zu `offen`, weil der
+    `endpunkt`) den Zeitraum vom 22. März bis 30. April 2020 berührt, war nach dem COVID-19-Recht unterbrochen (1. COVID-19-JuBG §§ 1
+    und 2, siehe Kopf). Dort wird ein `nein` zu `offen`, weil der
     verlängerte Endpunkt nicht gerechnet ist. -/
 def anmeldungRechtzeitig (anschlag endpunkt angemeldet : Datum) : Wertung.Wertung :=
   let beruehrt := Datum.le anschlag ⟨2020, 4, 30⟩ && Datum.le ⟨2020, 3, 22⟩ endpunkt
@@ -137,7 +145,8 @@ def anmeldungRechtzeitig (anschlag endpunkt angemeldet : Datum) : Wertung.Wertun
 /-- § 25 Abs 4 mit § 22 Abs 6: Die Verständigung muss mindestens 14 Tage vor Ablauf der Edictalfrist erfolgen. Der Ablauf ist
     `ende endpunkt`: zwischen dem Kalendertag und seiner möglichen Verschiebung. Rückwärts gerechnet ist der späteste Tag 14 Tage vor
     dem Ablauf; fällt er auf einen Sonntag oder Feiertag, ist der frühere Werktag die andere Lesart (`vorangehenderWerktag`,
-    § 903 Satz 3 ABGB spiegelbildlich). `ja`: rechtzeitig nach allen Lesarten, `nein`: zu spät nach allen, sonst `offen`. -/
+    § 903 Satz 3 ABGB spiegelbildlich). `ja`: rechtzeitig nach allen Lesarten, `nein`: zu spät nach allen, sonst `offen`. Ein Berechtigter,
+    der nie verständigt wurde, ist mit einem Tag nach dem Ablauf einzugeben. -/
 def verstaendigungRechtzeitig (endpunkt verstaendigt : Datum) : Wertung.Wertung :=
   let e := ende endpunkt
   let lo := Fristende.vorangehenderWerktag (Fristende.argKalender .offen) (e.frueh - 14)
@@ -155,15 +164,23 @@ def widerspruchFiktiv (endpunkt verstaendigt : Datum) (zustimmung verpflichtet :
 
 /-- § 23 Abs 1: Ein dingliches Recht, das erst nach dem Tag des Anschlags des Edicts erworben wird, bleibt bei der Aufnahme
     unberücksichtigt. `ja`: der Erwerb liegt nach dem Tag des Anschlags; `nein`: davor; am Tag des Anschlags selbst `offen`, weil der
-    Wortlaut („erst an dem Tage … aber nach diesem Tage“) dort nicht eindeutig ist. -/
+    Wortlaut („erst an dem Tage … aber nach diesem Tage“) dort nicht eindeutig ist. Vorausgesetzt, nicht geprüft: Das Recht wird
+    gegen die Besitzvorgänger der Unternehmung erworben. -/
 def unberuecksichtigt (anschlag erwerb : Datum) : Wertung.Wertung :=
   if Datum.lt anschlag erwerb then .ja
   else if erwerb = anschlag then .offen
   else .nein
 
-/-- § 43 Abs 2: Die Recursfrist beträgt 14 Tage ab der Zustellung (der Tag der Zustellung zählt nicht mit). -/
+/-- § 43 Abs 2: Die Recursfrist beträgt 14 Tage ab der Zustellung (der Tag der Zustellung zählt nicht mit). War die Frist im
+    Frühjahr 2020 unterbrochen, beginnt sie mit dem 1. Mai 2020 neu (1. COVID-19-JuBG § 1 Abs 1). -/
 def recursEnde (zugestellt : Datum) : Fristende.Ende :=
-  ende (zugestellt.plusTage 14)
+  if GerichtsfristFruehjahr2020.unterbrochen zugestellt.toTag (ende (zugestellt.plusTage 14)).spaet then
+    ende (Datum.plusTage ⟨2020, 5, 1⟩ 14)
+  else ende (zugestellt.plusTage 14)
+
+/-- Zustellung am 20. März 2020: Die Frist läuft ab dem 1. Mai neu und endet am 15. Mai 2020. -/
+example : (recursEnde ⟨2020, 3, 20⟩).frueh = Datum.toTag ⟨2020, 5, 15⟩ ∧ (recursEnde ⟨2026, 3, 2⟩).frueh = Datum.toTag ⟨2026, 3, 16⟩ := by
+  decide +kernel
 
 /-- Die Fristen dieses Moduls. -/
 inductive Frist where
@@ -205,10 +222,11 @@ theorem anmeldung_vor_endpunkt_ja (endpunkt angemeldet : Datum)
   rw [Fristende.aus_frueh]
   exact h
 
-/-- Ein Widerspruch gilt nur als angemeldet, wenn die Verständigung nicht rechtzeitig war. -/
+/-- Ein Widerspruch gilt nur als angemeldet, wenn die Verständigung zu spät kam, keine Zustimmung vorliegt und der Berechtigte zu
+    verständigen war. -/
 theorem widerspruch_ja_nur_bei_spaeter_verstaendigung (endpunkt verstaendigt : Datum) (z v : Wertung.Wertung)
     (h : widerspruchFiktiv endpunkt verstaendigt z v = .ja) :
-    verstaendigungRechtzeitig endpunkt verstaendigt = .nein := by
+    verstaendigungRechtzeitig endpunkt verstaendigt = .nein ∧ z = .nein ∧ v = .ja := by
   unfold widerspruchFiktiv at h
   cases hr : verstaendigungRechtzeitig endpunkt verstaendigt <;> cases z <;> cases v <;>
     simp_all [Wertung.Wertung.und, Wertung.Wertung.nicht]
@@ -237,10 +255,18 @@ example : widerspruchFiktiv ⟨2026, 4, 13⟩ ⟨2026, 4, 1⟩ .nein .nein = .ne
 
 example : widerspruchFiktiv ⟨2026, 4, 13⟩ ⟨2026, 4, 1⟩ .offen .ja = .offen := by decide +kernel
 
+example : unberuecksichtigt ⟨2026, 3, 2⟩ ⟨2026, 3, 3⟩ = .ja ∧ unberuecksichtigt ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ = .offen := by decide +kernel
+
 example : verlaengerbar .anmeldung22 .ja = .nein := rfl
 
 example : verlaengerbar .gesuch19 .nein = .offen := rfl
 
 example : verlaengerbar .gesuch36 .ja = .offen := rfl
+
+example : (gesuchEnde19 ⟨1873, 1, 1⟩).frueh = gesuchEnde19Bereits.frueh ∧
+    (gesuchEnde19 ⟨1880, 1, 15⟩).frueh = Datum.toTag ⟨1880, 4, 15⟩ := by decide +kernel
+example : vorlageEnde35.frueh = Datum.toTag ⟨1875, 6, 2⟩ ∧
+    (gesuchEnde36 ⟨1880, 1, 15⟩).frueh = Datum.toTag ⟨1880, 4, 15⟩ := by decide +kernel
+example : anmeldungRechtzeitig ⟨2020, 3, 2⟩ ⟨2020, 4, 15⟩ ⟨2020, 4, 20⟩ = .offen := by decide +kernel
 
 end AustrianLawLean.EisbuchG.Verfahren
