@@ -53,6 +53,7 @@ Tage ist das Ergebnis `none`.
 
 * **§ 2a Abs 1 (nicht gerechnet):** Ein Förderungsprogramm aus Bundesmitteln darf von den Bestimmungen dieses Gesetzes abweichen,
   soweit erforderlich, möglicherweise auch von den §§ 43 und 44. Die Antworten gelten ohne eine solche Abweichung.
+  § 2a tritt mit Ablauf des 31. Dezember 2026 außer Kraft (Art. II Abs 2 LGBl Nr 46/2024); zu früheren Zusicherungen § 50 Abs 16.
 * **Antrag vor 2023, Baubeginn ab 2023:** Die Funktion richtet sich nach dem Tag des Baubeginns (**Lesart**). Gegenlesart: Die mit dem
   Antrag nach dem früheren Abs 6 entstandene Befugnis zum Beginn bleibt. Eine Übergangsregel dazu ist im RIS-Wortlaut nicht zu sehen.
 * **§ 44a Abs 2** (betraute Dritte) und **§ 50 Abs 9 Satz 2** (das am 1. Jänner 2018 geltende Wohnbauprogramm gilt als Programm nach

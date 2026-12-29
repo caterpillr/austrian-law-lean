@@ -51,7 +51,8 @@ Für frühere Tage und ältere Vorhaben ist das Ergebnis `none`.
   § 50 Abs 7 das Wohnbauprogramm; diese Regel steht in `anwendbar`. Alle übrigen Funktionen nehmen ihr Ergebnis als Eingabe
   `gilt` und geben ohne sie nichts aus.
 * **§ 2a Abs 1:** Ein Förderungsprogramm aus Bundesmitteln darf von den Voraussetzungen dieses Gesetzes abweichen. Die Funktionen
-  rechnen nicht dieses Programm.
+  rechnen nicht dieses Programm. § 2a tritt mit Ablauf des 31. Dezember 2026 außer Kraft (Art. II Abs 2 LGBl Nr 46/2024); vorher
+  zugesicherte Förderungen laufen weiter (§ 50 Abs 16).
 * **Stichtag:** `none` vor dem 1. Jänner 2018. Für § 2 gilt das auch: Die Abs 2, 3, 5 und 7 wurden seither nicht geändert. Beim
   Verbot für fossile Heizungen ist der Stichtag der Tag, an dem gefördert wird (**Lesart**).
 * § 2 Abs 3 nennt notwendige Bedingungen. `stehtEntgegen` sagt nur, ob Abs 3 oder Abs 7 der Förderung entgegensteht (`.nein` = steht
