@@ -101,7 +101,7 @@ die Antwort `offen` (Lesart: weder Verschiebung noch ihr Ausbleiben ordnet der T
 (§ 2 Abs 1 Z 1 COVID-19-VwBG, Lesart). Ein Ende vor dem 1. Jänner 2020 lag im Bereich der nicht gelesenen Vorfassung
 (`offen`). -/
 def fristOffen (ereignis ende tag : Datum) : Wertung :=
-  if Datum.lt ende fassungStichtag then .offen
+  if Datum.lt ende fassungStichtag || Datum.lt tag ⟨2000, 1, 1⟩ then .offen
   else GrundverkehrFrist.offenBis ((GrundverkehrFrist.endeMitOderOhne ende).rechtzeitig tag.toTag)
     (GrundverkehrFrist.beruehrt2020 ereignis ende)
     (GrundverkehrFrist.endeAvgOderArt5 (GrundverkehrFrist.verlaengertAntrag ereignis ende)) tag

@@ -10,7 +10,7 @@ Die Zeilen der Beträge-Seite, gebunden an die Funktionen der drei Module.
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: Übersichtsseite Beträge: Grenzen der Patientenentschädigung in Niederösterreich, Vorarlberg und im Burgenland | `zeileEntschaedigungNoe`, `entschaedigung_grenzen`
+-- Modultabelle: Übersichtsseite Beträge: Grenzen der Patientenentschädigung in Niederösterreich, Vorarlberg und im Burgenland | `zeileEntschaedigungNoe`, `betraege_entschaedigung_grenzen`
 
 namespace AustrianLawLean.Betraege.PatientenEntschaedigung
 
@@ -36,7 +36,7 @@ theorem zeileEntschaedigungVlbg : vlbgGrenzen .j2026 = [500000, 4500000] ∧ vlb
 theorem zeileEntschaedigungBgld : bgldGrenze .j2026 = [2500000] ∧ bgldGrenze .j2027 = [2500000] := by decide
 
 /-- Die Grenzen an den Funktionen: bis zum Betrag der Zeile ja, einen Cent darüber nicht mehr ohne Weiteres. -/
-theorem entschaedigung_grenzen :
+theorem betraege_entschaedigung_grenzen :
     NOePPAG.Entschaedigung.hoechstbetragSteht ⟨2026, 12, 29⟩ 3000000 .nein = .ja ∧
     NOePPAG.Entschaedigung.hoechstbetragSteht ⟨2026, 12, 29⟩ 3000001 .nein = .nein ∧
     VlbgPKSG.Entschaedigung.hoechstgrenze ⟨2026, 12, 29⟩ 500000 .nein = .ja ∧
