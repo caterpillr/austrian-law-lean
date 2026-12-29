@@ -1,0 +1,51 @@
+{
+  "land": "Tirol",
+  "gesetzesnummer": "20000613",
+  "normen": [
+    {
+      "kurz": "TirEUBAG",
+      "gesetzesnummer": "20000613",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LTI40037771",
+      "dateien": [
+        "AustrianLawLean/TirEUBAG/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "TirEUBAG",
+      "gesetzesnummer": "20000613",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LTI40037772",
+      "dateien": [
+        "AustrianLawLean/TirEUBAG/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "TirEUBAG",
+      "gesetzesnummer": "20000613",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LTI40037778",
+      "notiz": "nur im Modulkopf genannt (Abs 2, Verweis für § 17 Abs 3)",
+      "dateien": [
+        "AustrianLawLean/TirEUBAG/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "TirEUBAG",
+      "gesetzesnummer": "20000613",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LTI40037779",
+      "dateien": [
+        "AustrianLawLean/TirEUBAG/Fristen.lean"
+      ]
+    }
+  ]
+}

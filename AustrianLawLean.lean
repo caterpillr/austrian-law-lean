@@ -957,6 +957,7 @@ import AustrianLawLean.BEinstG.Diskriminierung
 import AustrianLawLean.BEinstG.Kuendigung
 import AustrianLawLean.BEinstG.TaxeAllaussagen
 import AustrianLawLean.BekenntnisgemeinschaftenG.Rechtspersoenlichkeit
+import AustrianLawLean.Berufsanerkennung.Fristen
 import AustrianLawLean.Bestattung.Diagramm
 import AustrianLawLean.Bestattung.Uebersicht
 import AustrianLawLean.Betraege.Uebersicht
@@ -2190,6 +2191,7 @@ import AustrianLawLean.Fragen.CampingplatzWeitere
 import AustrianLawLean.Fragen.Datenschutz
 import AustrianLawLean.Fragen.Denkmalschutz
 import AustrianLawLean.Fragen.DienstgeberabgabeAllgemein
+import AustrianLawLean.Fragen.DienstleistungBerufe
 import AustrianLawLean.Fragen.Dienstleistungsscheck
 import AustrianLawLean.Fragen.Dienstnehmerhaftung
 import AustrianLawLean.Fragen.Dienstrecht
@@ -5859,6 +5861,7 @@ import AustrianLawLean.TirCampG.Betrieb
 import AustrianLawLean.TirCampG.Bewilligung
 import AustrianLawLean.TirCampG.Strafen
 import AustrianLawLean.TirCampG.Verfahren
+import AustrianLawLean.TirEUBAG.Fristen
 import AustrianLawLean.TirFischG.Anlagen
 import AustrianLawLean.TirFischG.Aufsicht
 import AustrianLawLean.TirFischG.Fischkarte
@@ -6428,6 +6431,7 @@ import AustrianLawLean.VbgKHG.Entschaedigung
 import AustrianLawLean.VbgKHG.Strafen
 import AustrianLawLean.VbgKJG.Querschnitt
 import AustrianLawLean.VbgKJG.Uebertretung
+import AustrianLawLean.VbgLDBG.Fristen
 import AustrianLawLean.VbgLSG.Draussen
 import AustrianLawLean.VbgLSG.Hundehaltung
 import AustrianLawLean.VbgLTWG.Wahlrecht

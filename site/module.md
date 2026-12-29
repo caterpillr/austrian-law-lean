@@ -4975,6 +4975,7 @@
 | [`TirCampG/Bewilligung.lean`](AustrianLawLean/TirCampG/Bewilligung.lean) | § 6 Abs 1 lit a bis c, § 16 Abs 1, § 17 Abs 4 TirCampG, mit Stichtagen | `kurzzeit_grenze`, `mobilheim_grenze`, `mobilheim_altbestand`, `halb_grenze`, `groesse_stichtag`, `strafe_stichtag`, `lvwg_terrassen` |
 | [`TirCampG/Strafen.lean`](AustrianLawLean/TirCampG/Strafen.lean) | § 16 Abs 1 und 3 TirCampG: Tatbestand, Höchststrafe, Gemeindeanteil | `mobilheim_ohne_anzeige_straflos`, `strafrahmen_je_tat` |
 | [`TirCampG/Verfahren.lean`](AustrianLawLean/TirCampG/Verfahren.lean) | § 4 Abs 4, 5, 8 und 9, § 6 Abs 2, § 9, § 17 Abs 3 und 5 TirCampG | `schweigen_erlaubt`, `vorher_verboten`, `spaete_untersagung`, `meldung_sonntag`, `hemmung_verlaengert_tircamp` |
+| [`TirEUBAG/Fristen.lean`](AustrianLawLean/TirEUBAG/Fristen.lean) | §§ 8, 9, 16 TirEUBAG | `entscheidung_vor_inkraft_keine_antwort` |
 | [`TirFischG/Anlagen.lean`](AustrianLawLean/TirFischG/Anlagen.lean) | Tiroler Fischereigesetz 2020 §§ 34 bis 37 (Fischzucht, Angelteich, Netzgehege, Aufzuchtgewässer) | `zucht_durch_schweigen` |
 | [`TirFischG/Aufsicht.lean`](AustrianLawLean/TirFischG/Aufsicht.lean) | Tiroler Fischereigesetz 2020 §§ 39, 40, 43 (Aufsichtsorgan: Eignung, Bestätigung, Befugnisse) | `getilgt_schadet_nicht_tir` |
 | [`TirFischG/Fischkarte.lean`](AustrianLawLean/TirFischG/Fischkarte.lean) | Tiroler Fischereigesetz 2020 §§ 16, 18 (Fischerkarte ab 14) | `tirolKarteVoraussetzungen`, `versagungACDE` |
@@ -5542,6 +5543,7 @@
 | [`VbgKHG/Entschaedigung.lean`](AustrianLawLean/VbgKHG/Entschaedigung.lean) | § 25 Vbg. Katastrophenhilfegesetz | `hoechstbetrag_stunde_grenze`, `geltendmachung_grenze` |
 | [`VbgKHG/Strafen.lean`](AustrianLawLean/VbgKHG/Strafen.lean) | § 36 Vbg. Katastrophenhilfegesetz | `uebertretung_ohne_verschulden_nein`, `vbg_hoechstbetrag_cent` |
 | [`VbgKJG/Uebertretung.lean`](AustrianLawLean/VbgKJG/Uebertretung.lean) | § 21 Abs 2 Vbg. KJG | `zu_hause_keine_uebertretung` |
+| [`VbgLDBG/Fristen.lean`](AustrianLawLean/VbgLDBG/Fristen.lean) | §§ 10, 22, 25 VbgLDBG | `fiktion_nur_nach_frist` |
 | [`VbgLSG/Draussen.lean`](AustrianLawLean/VbgLSG/Draussen.lean) | Lärm (§§ 1, 2), Betteln (§ 7) und Bewilligung (§ 8) im Vbg. LSG | `vbg_stilles_betteln`, `vbg_haus_zu_haus` |
 | [`VbgLSG/Hundehaltung.lean`](AustrianLawLean/VbgLSG/Hundehaltung.lean) | § 6 Vorarlberger Landes-Sicherheitsgesetz, Kampfhunde-Verordnung | `vbg_nur_spielplaetze` |
 | [`VbgLTWG/Wahlrecht.lean`](AustrianLawLean/VbgLTWG/Wahlrecht.lean) | §§ 19, 21 LTWG Vorarlberg (Wahlrecht, Auslandsregel) | `ausland_waehlt_nicht_waehlbar` |

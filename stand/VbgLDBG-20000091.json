@@ -1,0 +1,39 @@
+{
+  "land": "Vorarlberg",
+  "gesetzesnummer": "20000091",
+  "normen": [
+    {
+      "kurz": "VbgLDBG",
+      "gesetzesnummer": "20000091",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LVB40001283",
+      "dateien": [
+        "AustrianLawLean/VbgLDBG/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "VbgLDBG",
+      "gesetzesnummer": "20000091",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "LVB40011740",
+      "dateien": [
+        "AustrianLawLean/VbgLDBG/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "VbgLDBG",
+      "gesetzesnummer": "20000091",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "LVB40011743",
+      "dateien": [
+        "AustrianLawLean/VbgLDBG/Fristen.lean"
+      ]
+    }
+  ]
+}
