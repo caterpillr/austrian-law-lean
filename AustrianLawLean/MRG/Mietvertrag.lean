@@ -12,9 +12,9 @@ Fassung: RIS, geltende Fassung am 3. Dezember 2026.
 * KSchG: § 6 (NOR40274264, in Kraft seit 1. Jänner 2026).
 
 § 1 Abs 4 MRG (Auszug, Teilanwendungsbereich): „Die §§ 14, 16b, 29 bis 36, 45, 46 und 49, nicht jedoch
-die übrigen Bestimmungen des I. und II. Hauptstückes, gelten für [u. a. nach dem 30. Juni 1953 ohne
-öffentliche Mittel neu errichtete Gebäude, Dachbodenausbauten ab 2002, Eigentumswohnungen in nach dem
-8. Mai 1945 errichteten Gebäuden].“
+die übrigen Bestimmungen des I. und II. Hauptstückes, gelten für“ unter anderem nach dem 30. Juni 1953 ohne
+öffentliche Mittel neu errichtete Gebäude, Dachbodenausbauten ab 2002 und Eigentumswohnungen in nach dem
+8. Mai 1945 errichteten Gebäuden (Umschreibung).
 
 § 3 Abs 2 Z 2a MRG: „Die Erhaltung im Sinn des Abs. 1 umfaßt: […] 2a. die Arbeiten, die zur Erhaltung
 von mitvermieteten Heizthermen, mitvermieteten Warmwasserboilern und sonstigen mitvermieteten
@@ -64,12 +64,12 @@ wenn sie unter Berücksichtigung aller Umstände des Falles einen Teil gröblich
 sind besonders solche Vertragsbestimmungen […] jedenfalls nicht verbindlich, nach denen […] 5. dem
 Unternehmer auf sein Verlangen für seine Leistung ein höheres als das bei der Vertragsschließung
 bestimmte Entgelt zusteht, es sei denn, daß der Vertrag bei Vorliegen der vereinbarten Voraussetzungen
-für eine Entgeltänderung auch eine Entgeltsenkung vorsieht […].
-(2) […] 4. dem Unternehmer […] für seine innerhalb von zwei Monaten nach der Vertragsschließung zu
+für eine Entgeltänderung auch eine Entgeltsenkung vorsieht […].“
+„(2) […] 4. dem Unternehmer […] für seine innerhalb von zwei Monaten nach der Vertragsschließung zu
 erbringende Leistung ein höheres als das ursprünglich bestimmte Entgelt zusteht, es sei denn, es handelt
 sich um ein Dauerschuldverhältnis, das darauf angelegt ist, dass die Leistung des Unternehmers nicht
-innerhalb von zwei Monaten nach der Vertragsschließung vollständig zu erbringen ist;
-(3) Eine in Allgemeinen Geschäftsbedingungen oder Vertragsformblättern enthaltene Vertragsbestimmung ist
+innerhalb von zwei Monaten nach der Vertragsschließung vollständig zu erbringen ist;“
+„(3) Eine in Allgemeinen Geschäftsbedingungen oder Vertragsformblättern enthaltene Vertragsbestimmung ist
 unwirksam, wenn sie unklar oder unverständlich abgefaßt ist.“
 
 Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.

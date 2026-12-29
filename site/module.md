@@ -431,6 +431,7 @@
 | [`Alltagsfristen/KKBBG.lean`](AustrianLawLean/Alltagsfristen/KKBBG.lean) | Übersichtsseite Fristen: Kärnten, Antrag, Anzeige und Auflassung einer Kinderbetreuung (§§ 6, 8, 9 K-KBBG) | `kkbbg_antrag_vier_monate`, `kkbbg_auflassung_vier_wochen` |
 | [`Alltagsfristen/KSchG.lean`](AustrianLawLean/Alltagsfristen/KSchG.lean) | Übersichtsseite Fristen: Ware ohne Vereinbarung binnen 30 Tagen (§ 7a KSchG) | `kschg_lieferung_dreissig_tage` |
 | [`Alltagsfristen/KtnStrG.lean`](AustrianLawLean/Alltagsfristen/KtnStrG.lean) | Übersichtsseite Fristen: Beschwerde gegen eine Kärntner Straßenbewilligung (§ 13 K-StrG) | `ktnstrg_beschwerde_vier_wochen` |
+| [`Alltagsfristen/MRG.lean`](AustrianLawLean/Alltagsfristen/MRG.lean) | Übersichtsseite Fristen: verbotene Ablöse zehn Jahre lang zurückfordern (§ 27 Abs 3 MRG) | `mrg_abloese_zehn_jahre` |
 | [`Alltagsfristen/SchFG.lean`](AustrianLawLean/Alltagsfristen/SchFG.lean) | Übersichtsseite Fristen: Bewilligung einer Schifffahrtsanlage erlischt nach mehr als drei Jahren Unterbrechung (§ 55 SchFG) | `schfg_steg_drei_jahre` |
 | [`Alltagsfristen/StWG.lean`](AustrianLawLean/Alltagsfristen/StWG.lean) | Übersichtsseite Fristen: Rückübereignung nach Abtragung einer Starkstromleitung (§ 20 lit h StWG 1968) | `stwg_rueckuebereignung_ein_jahr` |
 | [`Alltagsfristen/TirEUBAG.lean`](AustrianLawLean/Alltagsfristen/TirEUBAG.lean) | Übersichtsseite Fristen: Anpassungslehrgang oder Ergänzungsprüfung nach der Anerkennung (§ 9 Abs 4 Tir. EU-BAG) | `tireubag_ausgleich_vier_jahre` |

@@ -429,6 +429,7 @@ import AustrianLawLean.Alltagsfristen.FAGG
 import AustrianLawLean.Alltagsfristen.KKBBG
 import AustrianLawLean.Alltagsfristen.KSchG
 import AustrianLawLean.Alltagsfristen.KtnStrG
+import AustrianLawLean.Alltagsfristen.MRG
 import AustrianLawLean.Alltagsfristen.SchFG
 import AustrianLawLean.Alltagsfristen.StWG
 import AustrianLawLean.Alltagsfristen.TirEUBAG

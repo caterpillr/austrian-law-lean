@@ -61,6 +61,24 @@ def nurJa {L B : Type} (id text : String) (wert : L → Bool) (nor url : String)
   .frage { id, text, zahl := 2, antwort := fun i => if i = 0 then "ja" else "nein oder\nweiß nicht", wert := fun l => if wert l then 0 else 1, nor, url }
     fun i => if i = 0 then ja else sonst
 
+/-- Eine Frage, bei der nur ein sicheres Nein den linken Weg nimmt; ‚ja‘ und ‚weiß nicht‘ gehen gemeinsam weiter. -/
+def sicherNein {L B : Type} (id text : String) (wert : L → Wertung) (nor url : String) (nein sonst : Baum L B) : Baum L B :=
+  .frage { id, text, zahl := 2, antwort := fun i => if i = 0 then "sicher nein" else "ja oder\nweiß nicht", wert := fun l => if wert l = .nein then 0 else 1, nor, url }
+    fun i => if i = 0 then nein else sonst
+
+/-! ## Die Geltungsfragen, in jedem Bild gleich und in derselben Reihenfolge -/
+
+/-- Zuerst: gemeinnützig? (§ 20 Abs 1 Z 1 lit b WGG geht der Ausnahme vor.) -/
+def gbvText : String := "Genossenschafts- oder\ngemeinnützige Wohnung? (Dann\ngilt der Kündigungsschutz auch\nim kleinen Haus.)"
+
+/-- Danach: die Ausnahmen des § 1 Abs 2 MRG; die Zwei-Wohnungs-Ausnahme erst für Verträge ab 2002 (§ 49d Abs 2). -/
+def ausnahmeText : String := "Ausnahme vom Mietrecht?\n(Dienst-, Heim-, betreute oder\nFerienwohnung, berufliche\nZweitwohnung bis 6 Monate,\noder Haus mit höchstens 2\nWohnungen oder Lokalen UND\nVertrag ab 2002; später\nausgebaute Dachräume zählen\nnicht)"
+
+/-- Gemeinnützig → `schutz`; sonst die Ausnahmen: sicher keine → `schutz`, sonst `ausn`. -/
+def geltungsFragen {L B : Type} (gbv ausnahme : L → Wertung) (schutz ausn : Baum L B) : Baum L B :=
+  nurJa "gbv" gbvText (fun l => gbv l = .ja) "NOR40244831" linkGeltung schutz
+    (sicherNein "ausnahme" ausnahmeText ausnahme "NOR40105099" linkGeltung schutz ausn)
+
 /-! ## Erstes Bild: Was ist gekommen? -/
 
 /-- Was der Mieter bekommen hat. -/
@@ -79,6 +97,8 @@ structure LageS where
   vorbei : Wertung
   /-- Gilt für die Wohnung eine Ausnahme vom Mietrechtsgesetz (§ 1 Abs 2 MRG)? -/
   ausnahme : Wertung
+  /-- Genossenschafts- oder gemeinnützige Wohnung? -/
+  gbv : Wertung := .offen
 
 inductive BlattS where
   | einwenden
@@ -91,24 +111,23 @@ inductive BlattS where
   deriving DecidableEq, Repr
 
 def startBaum : Baum LageS BlattS :=
-  nurJa "urt-f" "Haben Sie schon ein Urteil oder\neinen Räumungstermin?" (fun l => l.post = .titel) "NOR12032525" linkAufschub (.blatt .titel)
-    (nurJa "auf" "Kommt vom Gericht eine Aufkündigung\noder ein Übergabsauftrag?" (fun l => l.post = .aufkuendigung) "NOR40105103" (linkKuend `formWirksam)
-      (.fragen2 "vorbei" "Sind seit der Zustellung schon vier\nWochen vorbei? (Gelber Zettel: ab dem\nersten Tag der Abholfrist)" LageS.vorbei "NOR12039902" (linkZpo `einwendungsfristEnde562) .einwenden
+  nurJa "urt-f" "Haben Sie schon ein Urteil\noder einen Räumungstermin?" (fun l => l.post = .titel) "NOR12032525" linkAufschub (.blatt .titel)
+    (nurJa "auf" "Kommt vom Gericht eine\nAufkündigung oder ein\nÜbergabsauftrag?" (fun l => l.post = .aufkuendigung) "NOR40105103" (linkKuend `formWirksam)
+      (nurJa "vorbei" "Ist die Frist sicher vorbei?\n(Vier Wochen ab Zustellung;\nendet sie an Wochenende oder\nFeiertag, noch am nächsten\nWerktag. Gelber Zettel: ab\nAbholbeginn, nach Reise oft\nspäter.)" (fun l => l.vorbei = .ja) "NOR12039902" (linkZpo `einwendungsfristEnde562)
         (.blatt .versaeumt) (.blatt .einwenden))
       (nurJa "kl" "Kommt vom Gericht eine Klage\nauf Räumung?" (fun l => l.post = .klage) "NOR40105103" (linkKuend `nachzahlungRettet) (.blatt .klage)
-        (nurJa "br" "Haben Sie nur einen Brief, eine\nE-Mail oder ein Gespräch?" (fun l => l.post = .brief) "NOR40105103" (linkKuend `formWirksam)
-          (nurJa "ausnahme" "Gilt eine Ausnahme vom Mietrecht,\noder sind Sie unsicher? (Haus mit\nhöchstens zwei Wohnungen, Dienst-,\nFerien- oder Heimwohnung)" (fun l => l.ausnahme ≠ .nein) "NOR40105099" linkGeltung
-            (.blatt .briefOffen) (.blatt .brief))
+        (nurJa "br" "Haben Sie nur einen Brief,\neine E-Mail oder ein Gespräch?" (fun l => l.post = .brief) "NOR40105103" (linkKuend `formWirksam)
+          (geltungsFragen LageS.gbv LageS.ausnahme (.blatt .brief) (.blatt .briefOffen))
           (.blatt .nachfragen))))
 
 def BlattS.kasten : BlattS → Kasten
-  | .einwenden => ⟨"einwenden", "Handeln Sie jetzt: Einwendungen beim\nGericht, das im Schreiben steht, binnen\nvier Wochen ab Zustellung. Schriftlich\noder dort mündlich zu Protokoll. Sonst\nmüssen Sie räumen. Schreiben Sie auch,\nwenn es spät kam. Weiter: Bild 2.", .ende, "NOR12039902", linkZpo `einwendungsfristEnde562⟩
-  | .versaeumt => ⟨"versaeumt", "Offen: Wahrscheinlich rechtskräftig.\nGehen Sie heute zum Gericht. War die\nZustellung fehlerhaft, oder hat Sie\netwas ohne grobes Verschulden abge-\nhalten: Wiedereinsetzung, 14 Tage ab\nEnde des Hindernisses. Sonst Bild 5.", .ende, "NOR40105103", linkZpo `einwendungsfristEnde562⟩
-  | .klage => ⟨"klage", "Gehen Sie zum Gerichtstermin oder\nantworten Sie in der Frist im Schreiben.\nSonst Versäumungsurteil. Bei Mietrück-\nstand: alles zahlen (Bild 4). Ein Anwalt\nist am Bezirksgericht nicht Pflicht.", .ende, "NOR40105103", linkKuend `nachzahlungRettet⟩
-  | .brief => ⟨"brief", "Das ist keine Kündigung: Ihr Vermieter\nkann nur über das Gericht kündigen.\nNichts unterschreiben, keine Schlüssel\nzurückgeben. Miete weiterzahlen. Eine\nwirksame Befristung endet von selbst.\nSteht „sofortige Auflösung“ darin:\ngleich beraten lassen.", .ende, "NOR40105103", linkKuend `formWirksam⟩
-  | .briefOffen => ⟨"brief-offen", "Offen: Außerhalb des Mietrechtsgesetzes\nkann ein Brief wirken, auch ohne Grund.\nLassen Sie Brief und Vertrag sofort\nprüfen. Nichts unterschreiben, keine\nSchlüssel zurückgeben.", .ende, "NOR40105099", linkGeltung⟩
-  | .titel => ⟨"titel", "Offen: Gehen Sie heute zum Bezirks-\ngericht. Gegen ein Urteil gibt es nur\nkurze Fristen. Zum Aufschub siehe\nBild 5. Nichts unterschreiben.", .ende, "NOR12032525", linkAufschub⟩
-  | .nachfragen => ⟨"s-nachfragen", "Offen: Schauen Sie auf den Absender.\nKommt es vom Gericht, läuft eine Frist,\nmeist vier Wochen oder kürzer. Bringen\nSie es heute zum Gericht oder zur\nMietberatung.", .ende, "NOR12039902", linkZpo `einwendungsfristEnde562⟩
+  | .einwenden => ⟨"einwenden", "Handeln Sie jetzt:\nEinwendungen beim Gericht, das\nim Schreiben steht, binnen\nvier Wochen ab Zustellung,\nschriftlich oder dort zu\nProtokoll. Sonst müssen Sie\nräumen. Zur Ladung danach\nunbedingt hingehen. Weiter:\nBild 2.", .ende, "NOR12039902", linkZpo `einwendungsfristEnde562⟩
+  | .versaeumt => ⟨"versaeumt", "Offen: War die Zustellung\nfehlerhaft oder waren Sie\nverreist, läuft die Frist\nvielleicht noch: sofort\nEinwendungen UND\nWiedereinsetzung beantragen\n(14 Tage ab Ende des\nHindernisses). Heute zum\nGericht. Sonst Bild 5.", .ende, "NOR40105103", linkZpo `einwendungsfristEnde562⟩
+  | .klage => ⟨"klage", "Gehen Sie unbedingt zum\nGerichtstermin. Ein Brief\nersetzt das nicht. Sonst\nVersäumungsurteil. Steht im\nSchreiben eine Frist, halten\nSie auch die ein.\nMietrückstand: alles zahlen\n(Bild 4). Ein Anwalt ist am\nBezirksgericht nicht Pflicht.", .ende, "NOR40105103", linkKuend `nachzahlungRettet⟩
+  | .brief => ⟨"brief", "Das ist keine Kündigung: Ihr\nVermieter kann nur über das\nGericht kündigen. Nichts\nunterschreiben, keine\nSchlüssel zurückgeben. Miete\nweiterzahlen. Eine wirksame\nBefristung endet von selbst.\nSteht „sofortige Auflösung“\ndarin: gleich beraten lassen.", .ende, "NOR40105103", linkKuend `formWirksam⟩
+  | .briefOffen => ⟨"brief-offen", "Offen: Außerhalb des\nMietrechtsgesetzes kann ein\nBrief wirken, auch ohne Grund.\nLassen Sie Brief und Vertrag\nsofort prüfen. Nichts\nunterschreiben, keine\nSchlüssel zurückgeben.", .ende, "NOR40105099", linkGeltung⟩
+  | .titel => ⟨"titel", "Offen: Gehen Sie heute zum\nBezirksgericht. Gegen ein\nUrteil gibt es nur kurze\nFristen. Zum Aufschub siehe\nBild 5. Nichts unterschreiben.", .ende, "NOR12032525", linkAufschub⟩
+  | .nachfragen => ⟨"s-nachfragen", "Offen: Schauen Sie auf den\nAbsender. Kommt es vom\nGericht, läuft eine Frist,\nmeist vier Wochen oder kürzer.\nBringen Sie es heute zum\nGericht oder zur Mietberatung.", .ende, "NOR12039902", linkZpo `einwendungsfristEnde562⟩
 
 /-! ## Zweites Bild: Trägt der Grund? -/
 
@@ -142,10 +161,17 @@ structure LageG where
   ersatz : Wertung
   /-- Durch Kauf oder Schenkung erworben und bis zum Kündigungstermin keine zehn Jahre? -/
   gekauftKurz : Wertung
+  /-- Genossenschafts- oder gemeinnützige Wohnung? -/
+  gbv : Wertung := .offen
+  /-- Waren Sie schon Mieter, als er (oder sein Erblasser) erwarb? (RS0117127) -/
+  mieterBeimErwerb : Wertung := .offen
+  /-- Ist das Schreiben ein Übergabsauftrag? -/
+  uebergabe : Wertung := .offen
 
 inductive BlattG where
   | ausnahme
   | keinGrund
+  | uebergabe
   | bedarfBild
   | rueckstand
   | keinRueckstand
@@ -161,43 +187,47 @@ inductive BlattG where
 
 def bedarfBaum : Baum LageG BlattG :=
   let gekauft : Baum LageG BlattG :=
-    nurJa "gekauft" "Gekauft oder geschenkt bekommen, und\nbis zum Kündigungstermin weniger als\nzehn Jahre?" (fun l => l.gekauftKurz = .ja) "NOR40026135" (linkKuend `zehnJahreErfuellt)
-      (.blatt .sperre) (.blatt .bedarfOffen)
+    sicherNein "gekauft" "Gekauft oder geschenkt\nbekommen (auch so geerbt), und\nbis zum Kündigungstermin\nweniger als zehn Jahre?" LageG.gekauftKurz "NOR40026135" (linkKuend `zehnJahreErfuellt)
+      (.blatt .bedarfOffen)
+      (sicherNein "mieter" "Waren Sie schon Mieter, als er\n(oder der Erblasser) erworben\nhat?" LageG.mieterBeimErwerb "NOR40026135" (linkKuend `zehnJahreErfuellt) (.blatt .bedarfOffen) (.blatt .sperre))
   let kinder : Baum LageG BlattG :=
-    nurJa "ersatz" "Bietet man Ihnen eine\nErsatzwohnung an?" (fun l => l.ersatz ≠ .nein) "NOR40026135" (linkKuend `liegtVor) (.blatt .bedarfOffen) gekauft
+    sicherNein "ersatz" "Steht in der Kündigung ein\nErsatzangebot oder ein\nVorbehalt dazu?" LageG.ersatz "NOR40026135" (linkKuend `liegtVor) gekauft (.blatt .bedarfOffen)
   let eltern : Baum LageG BlattG :=
-    nurJa "ersatz-e" "Bietet man Ihnen eine Ersatzwohnung\nan? (Für Eltern und Großeltern nötig.)" (fun l => l.ersatz ≠ .nein) "NOR40026135" (linkKuend `liegtVor) (.blatt .bedarfOffen) (.blatt .eltern)
-  nurJa "haelfte" "Gehört dem Vermieter weniger als die\nHälfte des Hauses oder der Wohnung?" (fun l => l.unterHaelfte = .ja) "NOR40026135" (linkKuend `liegtVor) (.blatt .haelfte)
-    (nurJa "wer-k" "Braucht der Vermieter sie für sich,\nKinder oder Enkel?" (fun l => l.wer = .selbstOderKinder) "NOR40026135" (linkKuend `liegtVor) kinder
+    sicherNein "ersatz-e" "Steht in der Kündigung ein\nErsatzangebot oder ein\nVorbehalt dazu? (Für Eltern\nund Großeltern nötig.)" LageG.ersatz "NOR40026135" (linkKuend `liegtVor) (.blatt .eltern) (.blatt .bedarfOffen)
+  nurJa "haelfte" "Ist der Vermieter bloß\nMiteigentümer mit weniger als\nder Hälfte?" (fun l => l.unterHaelfte = .ja) "NOR40026135" (linkKuend `liegtVor) (.blatt .haelfte)
+    (nurJa "wer-k" "Braucht der Vermieter sie für\nsich, Kinder oder Enkel?" (fun l => l.wer = .selbstOderKinder) "NOR40026135" (linkKuend `liegtVor) kinder
       (nurJa "wer-e" "Braucht er sie für Eltern oder\nGroßeltern?" (fun l => l.wer = .eltern) "NOR40026135" (linkKuend `liegtVor) eltern
-        (nurJa "wer-a" "Ist es jemand anderer, etwa Geschwister\noder Partner?" (fun l => l.wer = .andere) "NOR40026135" (linkKuend `liegtVor) (.blatt .bedarfAndere) (.blatt .bedarfOffen))))
+        (nurJa "wer-a" "Ist es jemand anderer, etwa\nGeschwister oder Partner?" (fun l => l.wer = .andere) "NOR40026135" (linkKuend `liegtVor) (.blatt .bedarfAndere) (.blatt .bedarfOffen))))
 
 def grundBaum : Baum LageG BlattG :=
   let mahnung : Baum LageG BlattG :=
-    nurJa "mahnung" "Sind Sie sicher, dass bei Zustellung\ndieser Rückstand NICHT bestand: keine\nMahnung, unter 8 Tagen oder nicht\nlänger als sonst?" (fun l => l.rueckstandGemahnt = .nein) "NOR40026135" (linkKuend `liegtVor)
+    nurJa "mahnung" "Traf bei Zustellung sicher\neines zu: keine Mahnung,\nRückstand unter 8 Tagen, oder\nnicht länger als sonst?" (fun l => l.rueckstandGemahnt = .nein) "NOR40026135" (linkKuend `liegtVor)
       (.blatt .keinRueckstand) (.blatt .rueckstand)
   let weitere : Baum LageG BlattG :=
-    nurJa "g-verh" "Geht es um Ihr Verhalten oder\nschlechten Gebrauch der Wohnung?" (fun l => l.grund = .verhalten) "NOR40026135" (linkKuend `liegtVor) (.blatt .verhalten)
-      (nurJa "g-nutz" "Heißt es, Sie benützen die Wohnung\nnicht oder haben sie weitergegeben?" (fun l => l.grund = .nutzung) "NOR40026135" (linkKuend `liegtVor) (.blatt .nutzung) (.blatt .sonst))
-  nurJa "g-ausnahme" "Gilt eine Ausnahme vom Mietrecht?\n(siehe Bild 1)" (fun l => l.ausnahme = .ja) "NOR40105099" linkGeltung (.blatt .ausnahme)
-    (nurJa "g-keiner" "Nennt die Kündigung gar keinen Grund?" (fun l => l.grund = .keiner) "NOR40105103" (linkKuend `ausgang) (.blatt .keinGrund)
-      (nurJa "g-miete" "Geht es um Mietrückstand?" (fun l => l.grund = .rueckstand) "NOR40026135" (linkKuend `liegtVor) mahnung
-        (nurJa "g-eigen" "Geht es um Eigenbedarf?" (fun l => l.grund = .eigenbedarf) "NOR40026135" (linkKuend `liegtVor) (.blatt .bedarfBild) weitere)))
+    nurJa "g-verh" "Geht es um Ihr Verhalten oder\nschlechten Gebrauch der\nWohnung?" (fun l => l.grund = .verhalten) "NOR40026135" (linkKuend `liegtVor) (.blatt .verhalten)
+      (nurJa "g-nutz" "Heißt es, Sie benützen die\nWohnung nicht oder haben sie\nweitergegeben?" (fun l => l.grund = .nutzung) "NOR40026135" (linkKuend `liegtVor) (.blatt .nutzung) (.blatt .sonst))
+  nurJa "g-ueb" "Ist es ein Übergabsauftrag\n(Vertragsende einer\nBefristung)?" (fun l => l.uebergabe = .ja) "NOR40105065" (linkZpo `einwendungsfristEnde567) (.blatt .uebergabe)
+    (geltungsFragen LageG.gbv LageG.ausnahme
+      (nurJa "g-keiner" "Nennt die Kündigung gar keinen Grund?" (fun l => l.grund = .keiner) "NOR40105103" (linkKuend `ausgang) (.blatt .keinGrund)
+        (nurJa "g-miete" "Geht es um Mietrückstand?" (fun l => l.grund = .rueckstand) "NOR40026135" (linkKuend `liegtVor) mahnung
+          (nurJa "g-eigen" "Geht es um Eigenbedarf?" (fun l => l.grund = .eigenbedarf) "NOR40026135" (linkKuend `liegtVor) (.blatt .bedarfBild) weitere)))
+      (.blatt .ausnahme))
 
 def BlattG.kasten : BlattG → Kasten
-  | .ausnahme => ⟨"g-aus", "Offen: Ohne Mietrechtsgesetz braucht\nder Vermieter meist keinen Grund.\nPrüfen Sie Frist, Termin und Vertrag\nund erheben Sie Einwendungen.", .ende, "NOR40105099", linkGeltung⟩
+  | .ausnahme => ⟨"g-aus", "Offen: Ohne Mietrechtsgesetz\nbraucht der Vermieter meist\nkeinen Grund. Prüfen Sie\nFrist, Termin und Vertrag und\nerheben Sie Einwendungen.", .ende, "NOR40105099", linkGeltung⟩
+  | .uebergabe => ⟨"g-ueb-box", "Offen: Dann geht es um das\nEnde der Befristung, nicht um\nKündigungsgründe: siehe\n„Befristeter Vertrag“. Erheben\nSie trotzdem Einwendungen\nbinnen vier Wochen.", .ende, "NOR40105065", linkZpo `einwendungsfristEnde567⟩
   | .bedarfBild => ⟨"g-bedarfbild", "Weiter im dritten Bild:\nEigenbedarf.", .ende, "NOR40026135", linkKuend `liegtVor⟩
-  | .keinGrund => ⟨"g-kein", "Ohne Grund trägt die Kündigung nicht.\nErheben Sie trotzdem Einwendungen,\nsonst wird sie rechtskräftig.", .ende, "NOR40105103", linkKuend `ausgang⟩
-  | .rueckstand => ⟨"g-rueck", "Offen: Mietrückstand ist ein Grund.\nZahlen kann die Kündigung noch\nbeseitigen: Bild 4.", .ende, "NOR40105103", linkKuend `nachzahlungRettet⟩
-  | .keinRueckstand => ⟨"g-kein-rueck", "Dann liegt dieser Grund nicht vor:\nbestreiten Sie ihn in den Einwendungen.\nZahlen Sie Offenes trotzdem.", .ende, "NOR40026135", linkKuend `liegtVor⟩
-  | .haelfte => ⟨"g-haelfte", "Wegen Eigenbedarf kann er so nicht\nkündigen: ihm muss mindestens die\nHälfte gehören. Trotzdem Einwendungen.", .ende, "NOR40026135", linkKuend `liegtVor⟩
-  | .eltern => ⟨"g-eltern", "Für Eltern oder Großeltern reicht\nEigenbedarf nur mit Ersatzwohnung.\nSo trägt er nicht. Trotzdem Einwendungen.", .ende, "NOR40026135", linkKuend `liegtVor⟩
-  | .sperre => ⟨"g-sperre", "Offen: Meist gilt eine Sperre von zehn\nJahren. Ausnahme: Schon der Vorbesitzer\nhätte wegen desselben Bedarfs kündigen\nkönnen. Nennen Sie die Sperre in den\nEinwendungen.", .ende, "NOR40026135", linkKuend `zehnJahreErfuellt⟩
-  | .bedarfOffen => ⟨"g-bedarf", "Offen: Er muss dringenden Bedarf be-\nweisen, oft auch, dass ihn die Absage\nhärter trifft als Sie der Auszug. Das\nGericht wägt ab.", .ende, "NOR40026135", linkKuend `liegtVor⟩
-  | .bedarfAndere => ⟨"g-andere", "Offen: Als Eigenbedarf meist nicht genug.\nAnders, wenn der Vertrag schriftlich\neinen Grund nennt oder Sie Unter-\nmieter sind. Trotzdem Einwendungen.", .ende, "NOR40026135", linkKuend `liegtVor⟩
-  | .verhalten => ⟨"g-verhalten", "Offen: Es zählt nur erheblich nach-\nteiliger Gebrauch, nichts Geringfügiges.\nAuch Mitbewohner zählen. Sammeln Sie\nBelege und Zeugen.", .ende, "NOR40026135", linkKuend `liegtVor⟩
-  | .nutzung => ⟨"g-nutzung", "Offen: Es zählt, ob Sie oder nahe An-\ngehörige dort wirklich wohnen. Fort\nwegen Kur, Ausbildung oder Beruf schadet\nbeim bloßen Nichtbenützen nicht.", .ende, "NOR40026135", linkKuend `liegtVor⟩
-  | .sonst => ⟨"g-sonst", "Offen: Jeder angeführte Grund wird\neinzeln geprüft, neue darf er nicht\nnachschieben. Lassen Sie sich beraten.", .ende, "NOR40105103", linkKuend `tragendeGruende⟩
+  | .keinGrund => ⟨"g-kein", "Ohne Grund trägt eine\nAufkündigung nicht (anders\nbeim Übergabsauftrag). Erheben\nSie trotzdem Einwendungen,\nsonst wird sie rechtskräftig.", .ende, "NOR40105103", linkKuend `ausgang⟩
+  | .rueckstand => ⟨"g-rueck", "Offen: Mietrückstand ist ein\nGrund. Zahlen kann die\nKündigung noch beseitigen:\nBild 4.", .ende, "NOR40105103", linkKuend `nachzahlungRettet⟩
+  | .keinRueckstand => ⟨"g-kein-rueck", "Dann liegt dieser Grund nicht\nvor: bestreiten Sie ihn in den\nEinwendungen. Zahlen Sie\nOffenes trotzdem, und prüfen\nSie jeden weiteren Grund.", .ende, "NOR40026135", linkKuend `liegtVor⟩
+  | .haelfte => ⟨"g-haelfte", "Offen: Ein bloßer\nMiteigentümer braucht meist\ndie Hälfte (auch zusammen).\nWohnungseigentümer der\nWohnung, wer sie allein nutzen\ndarf (etwa Fruchtgenuss,\nBenützungsregelung), kann\nkündigen. Trotzdem\nEinwendungen.", .ende, "NOR40026135", linkKuend `liegtVor⟩
+  | .eltern => ⟨"g-eltern", "Offen: Für Eltern oder\nGroßeltern trägt Eigenbedarf\nmeist nur mit Ersatzwohnung,\naußer der Mietvertrag nennt\nden Grund schriftlich.\nTrotzdem Einwendungen.", .ende, "NOR40026135", linkKuend `liegtVor⟩
+  | .sperre => ⟨"g-sperre", "Offen: Meist gilt eine Sperre\nvon zehn Jahren. Ausnahme:\nSchon der Vorbesitzer hätte\nwegen desselben Bedarfs\nkündigen können. Nennen Sie\ndie Sperre in den\nEinwendungen.", .ende, "NOR40026135", linkKuend `zehnJahreErfuellt⟩
+  | .bedarfOffen => ⟨"g-bedarf", "Offen: Er muss dringenden\nBedarf beweisen, oft auch,\ndass ihn die Absage härter\ntrifft als Sie der Auszug. Das\nGericht wägt ab.", .ende, "NOR40026135", linkKuend `liegtVor⟩
+  | .bedarfAndere => ⟨"g-andere", "Offen: Als Eigenbedarf meist\nnicht genug. Anders, wenn der\nVertrag schriftlich einen\nGrund nennt oder Sie\nUntermieter sind. Trotzdem\nEinwendungen.", .ende, "NOR40026135", linkKuend `liegtVor⟩
+  | .verhalten => ⟨"g-verhalten", "Offen: Es zählt nur erheblich\nnachteiliger Gebrauch, nichts\nGeringfügiges. Auch\nMitbewohner zählen, wenn Sie\nnichts dagegen tun, obwohl Sie\nkönnten. Sammeln Sie Belege\nund Zeugen.", .ende, "NOR40026135", linkKuend `liegtVor⟩
+  | .nutzung => ⟨"g-nutzung", "Offen: Es zählt, ob Sie oder\nnahe Angehörige dort wirklich\nwohnen. Fort wegen Kur,\nAusbildung oder Beruf schadet\nbeim bloßen Nichtbenützen\nnicht.", .ende, "NOR40026135", linkKuend `liegtVor⟩
+  | .sonst => ⟨"g-sonst", "Offen: Jeder angeführte Grund\nwird einzeln geprüft, neue\ndarf er nicht nachschieben.\nLassen Sie sich beraten.", .ende, "NOR40105103", linkKuend `tragendeGruende⟩
 
 /-! ## Drittes Bild: Nachzahlen -/
 
@@ -222,22 +252,22 @@ inductive BlattN where
 
 def zahlBaum : Baum LageN BlattN :=
   let grob : Baum LageN BlattN :=
-    .fragen3 "grob" "Waren Sie grob nachlässig? (Wenige\nTage, kurzer Engpass oder Irrtum über\ndie Höhe sprechen dagegen.)" LageN.grob "NOR40105103" (linkKuend `nachzahlungRettet)
+    .fragen3 "grob" "Waren Sie grob nachlässig?\n(Wenige Tage, kurzer Engpass\noder Irrtum über die Höhe\nsprechen dagegen.)" LageN.grob "NOR40105103" (linkKuend `nachzahlungRettet)
       (.blatt .grob) (.blatt .rettet) (.blatt .grobOffen)
   let zu : Baum LageN BlattN :=
-    nurJa "zu" "Ist die letzte Verhandlung in erster\nInstanz schon geschlossen?" (fun l => l.geschlossen = .ja) "NOR40105103" (linkKuend `rechtzeitigEntrichtet) (.blatt .zuSpaet) grob
+    nurJa "zu" "Ist die letzte Verhandlung in\nerster Instanz schon\ngeschlossen?" (fun l => l.geschlossen = .ja) "NOR40105103" (linkKuend `rechtzeitigEntrichtet) (.blatt .zuSpaet) grob
   let einw : Baum LageN BlattN :=
-    nurJa "einw" "Ist es eine Räumungsklage, oder haben\nSie gegen die Kündigung schon Einwen-\ndungen erhoben?" (fun l => l.einwendungen = .ja) "NOR40105103" (linkKuend `nachzahlungRettet) zu (.blatt .einwenden)
-  nurJa "verf" "Läuft schon ein Gerichtsverfahren\nwegen des Rückstands?" (fun l => l.verfahren = .ja) "NOR40105103" (linkKuend `nachzahlungRettet)
+    nurJa "einw" "Ist es eine Räumungsklage,\noder haben Sie gegen die\nKündigung schon Einwendungen\nerhoben?" (fun l => l.einwendungen = .ja) "NOR40105103" (linkKuend `nachzahlungRettet) zu (.blatt .einwenden)
+  nurJa "verf" "Läuft schon ein\nGerichtsverfahren wegen des\nRückstands?" (fun l => l.verfahren = .ja) "NOR40105103" (linkKuend `nachzahlungRettet)
     einw (.blatt .ohne)
 
 def BlattN.kasten : BlattN → Kasten
-  | .ohne => ⟨"n-ohne", "Offen: Zahlen Sie den Rückstand sofort\nund schreiben Sie dazu, wofür. Schauen\nSie, ob ein Schreiben vom Gericht kam;\ndann läuft eine Frist.", .ende, "NOR40105103", linkKuend `nachzahlungRettet⟩
-  | .einwenden => ⟨"n-einw", "Erst Einwendungen erheben (vier Wochen\nab Zustellung). Zahlen allein rettet die\nWohnung nicht. Zahlen Sie gleichzeitig\nalles.", .ende, "NOR40105103", linkKuend `nachzahlungRettet⟩
-  | .zuSpaet => ⟨"n-zu", "Offen: Meist hilft Zahlen jetzt nicht\nmehr gegen die Kündigung. Zahlen Sie\ntrotzdem und fragen Sie sofort, ob eine\nBerufung hilft.", .ende, "NOR40105103", linkKuend `rechtzeitigEntrichtet⟩
-  | .grob => ⟨"n-grob", "Offen: Bei grobem Verschulden hilft die\nZahlung nicht. Zahlen Sie trotzdem, und\nzwar alles: ob es grob war, entscheidet\ndas Gericht.", .ende, "NOR40105103", linkKuend `nachzahlungRettet⟩
-  | .rettet => ⟨"n-rettet", "Zahlen Sie vor Ende der Verhandlung\nalles Offene, auch was inzwischen fällig\nwurde. Sieht das Gericht kein grobes Ver-\nschulden, wird die Kündigung oder Auflö-\nsung aufgehoben. Kosten meist ersetzen.", .ende, "NOR40105103", linkKuend `nachzahlungRettet⟩
-  | .grobOffen => ⟨"n-offen", "Offen: Zahlen Sie alles so bald wie\nmöglich, vor Ende der Verhandlung, und\nerklären Sie dem Gericht, warum es zu\nspät war.", .ende, "NOR40105103", linkKuend `nachzahlungRettet⟩
+  | .ohne => ⟨"n-ohne", "Offen: Zahlen Sie den\nRückstand sofort und schreiben\nSie dazu, wofür. Schauen Sie,\nob ein Schreiben vom Gericht\nkam; dann läuft eine Frist.", .ende, "NOR40105103", linkKuend `nachzahlungRettet⟩
+  | .einwenden => ⟨"n-einw", "Erst Einwendungen erheben\n(vier Wochen ab Zustellung).\nZahlen allein rettet die\nWohnung nicht. Zahlen Sie\ngleichzeitig alles.", .ende, "NOR40105103", linkKuend `nachzahlungRettet⟩
+  | .zuSpaet => ⟨"n-zu", "Offen: Meist hilft Zahlen\njetzt nicht mehr gegen die\nKündigung. Zahlen Sie trotzdem\nund fragen Sie sofort, ob eine\nBerufung hilft.", .ende, "NOR40105103", linkKuend `rechtzeitigEntrichtet⟩
+  | .grob => ⟨"n-grob", "Offen: Bei grobem Verschulden\nhilft die Zahlung nicht.\nZahlen Sie trotzdem, und zwar\nalles: ob es grob war,\nentscheidet das Gericht.", .ende, "NOR40105103", linkKuend `nachzahlungRettet⟩
+  | .rettet => ⟨"n-rettet", "Zahlen Sie vor Ende der\nVerhandlung alles Offene, auch\nwas inzwischen fällig wurde.\nErklären Sie, warum es zu spät\nwar: Das müssen Sie beweisen.\nIst der Betrag strittig,\nverlangen Sie einen Beschluss.\nOhne grobes Verschulden wird\naufgehoben.", .ende, "NOR40105103", linkKuend `nachzahlungRettet⟩
+  | .grobOffen => ⟨"n-offen", "Offen: Zahlen Sie alles so\nbald wie möglich, vor Ende der\nVerhandlung, und erklären Sie\ndem Gericht, warum es zu spät\nwar.", .ende, "NOR40105103", linkKuend `nachzahlungRettet⟩
 
 /-! ## Viertes Bild: Zeit zum Ausziehen -/
 
@@ -255,6 +285,8 @@ structure LageR where
   ausnahme : Wertung
   stand : Stand
   obdachlos : Wertung
+  /-- Genossenschafts- oder gemeinnützige Wohnung? -/
+  gbv : Wertung := .offen
 
 inductive BlattR where
   | ausnahme
@@ -268,49 +300,52 @@ inductive BlattR where
 
 def zeitBaum : Baum LageR BlattR :=
   let obd : Baum LageR BlattR :=
-    nurJa "obd" "Sind Sie sicher, dass Ihnen keine\nObdachlosigkeit droht?" (fun l => l.obdachlos = .nein) "NOR12032525" linkAufschub (.blatt .keinAufschub) (.blatt .aufschub)
-  nurJa "r-ausnahme" "Gilt eine Ausnahme vom Mietrecht?\n(siehe Bild 1)" (fun l => l.ausnahme = .ja) "NOR40105099" linkGeltung (.blatt .ausnahme)
+    nurJa "obd" "Sind Sie sicher, dass Ihnen\nkeine Obdachlosigkeit droht?" (fun l => l.obdachlos = .nein) "NOR12032525" linkAufschub (.blatt .keinAufschub) (.blatt .aufschub)
+  geltungsFragen LageR.gbv LageR.ausnahme
     (nurJa "r-selbst-f" "Haben Sie selbst gekündigt?" (fun l => l.stand = .selbstGekuendigt) "NOR40008330" linkRaeum (.blatt .selbst)
-      (nurJa "r-vor-f" "Gibt es noch kein Urteil und keine\nrechtskräftige Kündigung?" (fun l => l.stand = .vorUrteil) "NOR40008330" linkRaeum (.blatt .vorUrteil)
+      (nurJa "r-vor-f" "Gibt es noch kein Urteil und\nkeine rechtskräftige\nKündigung?" (fun l => l.stand = .vorUrteil) "NOR40008330" linkRaeum (.blatt .vorUrteil)
         (nurJa "r-kuend" "Wurde Ihnen rechtskräftig gekündigt?" (fun l => l.stand = .gekuendigt) "NOR12032525" linkAufschub obd
           (nurJa "r-urt" "Ist es ein Räumungsurteil\nohne Kündigung?" (fun l => l.stand = .raeumungsurteil) "NOR12032525" linkAufschub (.blatt .urteil) (.blatt .nachfragen)))))
+    (.blatt .ausnahme)
 
 def BlattR.kasten : BlattR → Kasten
-  | .ausnahme => ⟨"r-aus", "Offen: Die Verlängerungen des Miet-\nrechts gelten dann nicht. Fragen Sie\nsofort beim Bezirksgericht oder bei\nder Mietberatung.", .ende, "NOR40105099", linkGeltung⟩
-  | .vorUrteil => ⟨"r-vor", "Beantragen Sie noch vor dem Urteil eine\nlängere Räumungsfrist: höchstens neun\nMonate, mit wichtigen Gründen, wenn der\nVermieter dadurch keinen unverhältnis-\nmäßigen Nachteil hat.", .ende, "NOR40008330", linkRaeum⟩
-  | .aufschub => ⟨"r-aufschub", "Offen: Beantragen Sie beim Bezirksgericht\nden Aufschub der Räumung. Meist bis drei\nMonate, mehr nur bei besonderen Gründen.\nEr muss dem Vermieter zumutbar sein.\nZahlen Sie für die Wohnung weiter.", .ende, "NOR12032525", linkAufschub⟩
-  | .keinAufschub => ⟨"r-kein", "Dieser Aufschub setzt drohende Obdach-\nlosigkeit voraus. Reden Sie mit dem\nVermieter und mit einer Delogierungs-\nberatung.", .ende, "NOR12032525", linkAufschub⟩
-  | .urteil => ⟨"r-urteil", "Offen: Nach einem Räumungsurteil ohne\nKündigung ist dieser Aufschub nicht\nausdrücklich vorgesehen. Fragen Sie\nsofort beim Gericht.", .ende, "NOR12032525", linkAufschub⟩
-  | .selbst => ⟨"r-selbst", "Diese Verlängerungen gibt es nach\neigener Kündigung nicht. Reden Sie\nmit dem Vermieter.", .ende, "NOR40008330", linkRaeum⟩
-  | .nachfragen => ⟨"r-nachfragen", "Offen: Bringen Sie alle Gerichtsschreiben\nheute zum Bezirksgericht oder zur\nMietberatung.", .ende, "NOR12032525", linkAufschub⟩
+  | .ausnahme => ⟨"r-aus", "Offen: Trifft eine Ausnahme\nsicher zu, gibt es diese\nVerlängerungen nicht. Fragen\nSie sofort beim Bezirksgericht\noder bei der Mietberatung.", .ende, "NOR40105099", linkGeltung⟩
+  | .vorUrteil => ⟨"r-vor", "Beantragen Sie noch vor dem\nUrteil eine längere\nRäumungsfrist: höchstens neun\nMonate, mit wichtigen Gründen,\nwenn der Vermieter dadurch\nkeinen unverhältnismäßigen\nNachteil hat.", .ende, "NOR40008330", linkRaeum⟩
+  | .aufschub => ⟨"r-aufschub", "Offen: Beantragen Sie beim\nBezirksgericht den Aufschub\nder Räumung. Meist bis drei\nMonate, mehr nur bei\nbesonderen Gründen. Er muss\ndem Vermieter zumutbar sein.\nZahlen Sie für die Wohnung\nweiter.", .ende, "NOR12032525", linkAufschub⟩
+  | .keinAufschub => ⟨"r-kein", "Dieser Aufschub setzt drohende\nObdachlosigkeit voraus. Reden\nSie mit dem Vermieter und mit\neiner Delogierungsberatung.", .ende, "NOR12032525", linkAufschub⟩
+  | .urteil => ⟨"r-urteil", "Offen: Nach einem\nRäumungsurteil ohne Kündigung\nist dieser Aufschub nicht\nausdrücklich vorgesehen.\nBeantragen Sie ihn trotzdem\nbeim Bezirksgericht und zahlen\nSie für die Wohnung weiter.", .ende, "NOR12032525", linkAufschub⟩
+  | .selbst => ⟨"r-selbst", "Diese Verlängerungen gibt es\nnach eigener Kündigung nicht.\nReden Sie mit dem Vermieter.", .ende, "NOR40008330", linkRaeum⟩
+  | .nachfragen => ⟨"r-nachfragen", "Offen: Bringen Sie alle\nGerichtsschreiben heute zum\nBezirksgericht oder zur\nMietberatung.", .ende, "NOR12032525", linkAufschub⟩
 
 def startDiagramm : Diagramm :=
-  zeichnen "Der Vermieter will Sie los: Was ist zu tun?\nUnsicher? Handeln Sie, als ob eine Frist schon läuft." BlattS.kasten startBaum
+  zeichnen "Der Vermieter will Sie los:\nWas ist zu tun? Unsicher?\nHandeln Sie, als ob eine Frist\nschon läuft." BlattS.kasten startBaum
 
 def grundDiagramm : Diagramm :=
-  zeichnen "Gerichtliche Kündigung: Trägt der Grund?\nEinwendungen erheben Sie in jedem Fall binnen vier Wochen." BlattG.kasten grundBaum
+  zeichnen "Gerichtliche Kündigung: Trägt\nder Grund? Einwendungen\nerheben Sie in jedem Fall\nbinnen vier Wochen." BlattG.kasten grundBaum
 
 def bedarfDiagramm : Diagramm :=
-  zeichnen "Kündigung wegen Eigenbedarfs: Trägt er?\nEinwendungen erheben Sie in jedem Fall binnen vier Wochen." BlattG.kasten bedarfBaum
+  zeichnen "Kündigung wegen Eigenbedarfs:\nTrägt er? Einwendungen erheben\nSie in jedem Fall binnen vier\nWochen." BlattG.kasten bedarfBaum
 
 def zahlDiagramm : Diagramm :=
-  zeichnen "Mietrückstand: Rettet Nachzahlen die Wohnung?\nUnsicher? Zahlen Sie alles und erheben Sie Einwendungen." BlattN.kasten zahlBaum
+  zeichnen "Mietrückstand: Rettet\nNachzahlen die Wohnung?\nUnsicher? Zahlen Sie alles und\nerheben Sie Einwendungen." BlattN.kasten zahlBaum
 
 def zeitDiagramm : Diagramm :=
-  zeichnen "Wie viel Zeit bleibt zum Ausziehen?\nUnsicher? Fragen Sie noch heute." BlattR.kasten zeitBaum
+  zeichnen "Wie viel Zeit bleibt zum\nAusziehen? Unsicher? Fragen\nSie noch heute." BlattR.kasten zeitBaum
 
 /-! ## Vergleich mit dem Modell -/
 
-/-- **Satz:** Die Antwort ‚Brief‘: Gilt das Mietrechtsgesetz (keine Ausnahme), ist der Brief keine Kündigung, weil der Vermieter nur gerichtlich kündigen kann; in der Vollausnahme gelten diese Regeln nicht,
-    der Baum sagt dann und bei ‚weiß nicht‘ ‚offen‘. In Voll-, Teilbereich und Wirtschaftspark gelten die §§ 29 bis 36. -/
-theorem kuendigung_form_wie_modell (v : Wertung) :
+/-- **Satz:** Die Antwort ‚Brief‘: Gilt das Mietrechtsgesetz (keine Ausnahme oder gemeinnützige Wohnung), ist der Brief keine Kündigung, weil der Vermieter nur gerichtlich
+    kündigen kann; in der Vollausnahme gelten diese Regeln nicht, der Baum sagt dann und bei ‚weiß nicht‘ ‚offen‘. In Voll-, Teilbereich und Wirtschaftspark gelten die
+    §§ 29 bis 36. Vor Fristablauf (auch bei ‚weiß nicht‘) führt eine Aufkündigung zu den Einwendungen. -/
+theorem kuendigung_form_wie_modell (v g : Wertung) :
     Kuendigung.formWirksam .vermieter .schriftlich = false ∧ Kuendigung.formWirksam .vermieter .muendlich = false ∧ Kuendigung.formWirksam .vermieter .gerichtlich = true ∧
     Anwendungsbereich.gilt .voll .befristungKuendigung29bis36 = some true ∧ Anwendungsbereich.gilt .teil .befristungKuendigung29bis36 = some true ∧
     Anwendungsbereich.gilt .wirtschaftspark .befristungKuendigung29bis36 = some true ∧ Anwendungsbereich.gilt .vollausnahme .befristungKuendigung29bis36 = some false ∧
-    auswerten ⟨.brief, v, .nein⟩ startBaum = .brief ∧ auswerten ⟨.brief, v, .ja⟩ startBaum = .briefOffen ∧ auswerten ⟨.brief, v, .offen⟩ startBaum = .briefOffen ∧
-    auswerten ⟨.aufkuendigung, .nein, v⟩ startBaum = .einwenden ∧ auswerten ⟨.aufkuendigung, .offen, v⟩ startBaum = .einwenden ∧
-    auswerten ⟨.aufkuendigung, .ja, v⟩ startBaum = .versaeumt := by
-  refine ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
+    auswerten ⟨.brief, v, .nein, g⟩ startBaum = .brief ∧ auswerten ⟨.brief, v, g, .ja⟩ startBaum = .brief ∧
+    auswerten ⟨.brief, v, .ja, .nein⟩ startBaum = .briefOffen ∧ auswerten ⟨.brief, v, .offen, .offen⟩ startBaum = .briefOffen ∧
+    auswerten ⟨.aufkuendigung, .nein, v, g⟩ startBaum = .einwenden ∧ auswerten ⟨.aufkuendigung, .offen, v, g⟩ startBaum = .einwenden ∧
+    auswerten ⟨.aufkuendigung, .ja, v, g⟩ startBaum = .versaeumt := by
+  refine ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, ?_, ?_, rfl, rfl, rfl, rfl, rfl⟩ <;> cases g <;> rfl
 
 /-- **Satz:** Vier Wochen ab Zustellung (§ 562 ZPO, ab der Zustellung am Montag, 2. März 2026, bis Montag, 30. März); fällt der letzte Tag auf den Karsamstag, endet die Frist am Dienstag nach Ostern. -/
 theorem kuendigung_einwendungsfrist :
@@ -318,42 +353,46 @@ theorem kuendigung_einwendungsfrist :
     ZPO.Aufkuendigung560.einwendungsfristEnde562 Grundlagen.Fristende.kalender2026 (⟨2026, 3, 7⟩ : Datum).toTag = (⟨2026, 4, 7⟩ : Datum).toTag := by
   decide +kernel
 
-/-- Die Angaben zum Eigenbedarf als Modellfall, im ungünstigsten Fall für den Mieter (dringender Bedarf, größerer Nachteil beim Vermieter). -/
-def modellBedarf (l : LageG) : Kuendigung.Eigenbedarf :=
+/-- Die Angaben zum Eigenbedarf als Modellfall, im ungünstigsten Fall für den Mieter (dringender Bedarf, größerer Nachteil beim Vermieter). `mindestensHaelfte` steht für die Berechtigung
+nach § 30 Abs 3 Satz 3 (auch Wohnungseigentum oder Nutzungsrecht). -/
+def modellBedarf (l : LageG) (mindestensHaelfte : Bool) : Kuendigung.Eigenbedarf :=
   { person := match l.wer with | .selbstOderKinder => .verwandteAbsteigend | .eltern => .verwandteAufsteigend | .andere => .andere | .unklar => .vermieterSelbst
     dringend := .ja
     unverhaeltnismaessigGroessererNachteil := .ja
     ersatzWirdBeschafft := decide (l.ersatz ≠ .nein)
-    jahreSeitErwerbUnterLebenden := if l.gekauftKurz = .ja then some 9 else none
-    mindestensHaelfteEigentum := decide (l.unterHaelfte ≠ .ja) }
+    jahreSeitErwerbUnterLebenden := if l.gekauftKurz ≠ .nein ∧ l.mieterBeimErwerb ≠ .nein then some 9 else none
+    mindestensHaelfteEigentum := mindestensHaelfte }
 
-/-- Sagt der Kasten, dass Eigenbedarf nach Z 8 und Z 9 nicht trägt? -/
+/-- Sagt der Kasten, dass Eigenbedarf nach Z 8 und Z 9 (meist) nicht trägt? -/
 def traegtNicht : BlattG → Bool
-  | .haelfte | .eltern | .sperre | .bedarfAndere => true
+  | .eltern | .sperre | .bedarfAndere => true
   | _ => false
 
-/-- **Satz:** Für jede Antwort, mit bekannter Person: Der Baum sagt beim Eigenbedarf genau dann, dass er nicht (oder wegen der Sperre meist nicht) trägt, wenn weder Z 8 noch Z 9 im Modell vorliegen, auch wenn dringender Bedarf und
-    größerer Nachteil beim Vermieter unterstellt werden. -/
-theorem eigenbedarf_wie_modell (ersatz gekauft haelfte : Wertung) (wer : Wer) (hw : wer ≠ .unklar) :
-    let l : LageG := ⟨.nein, .eigenbedarf, .offen, haelfte, wer, ersatz, gekauft⟩
-    traegtNicht (auswerten l bedarfBaum) = true ↔
-      Kuendigung.liegtVor { eigenbedarf := modellBedarf l } .z8 = .nein ∧ Kuendigung.liegtVor { eigenbedarf := modellBedarf l } .z9 = .nein := by
-  cases wer <;> first | exact absurd rfl hw | (cases ersatz <;> cases gekauft <;> cases haelfte <;> decide)
+/-- **Satz:** Für jede Antwort, mit bekannter Person und ohne bloße Minderheitsbeteiligung: Der Baum sagt beim Eigenbedarf genau dann, dass er (meist) nicht trägt, wenn weder Z 8 noch Z 9 im Modell
+    vorliegen, auch wenn dringender Bedarf und größerer Nachteil beim Vermieter unterstellt werden. Bei bloßer Minderheitsbeteiligung sagt der Baum ‚offen‘ und nennt die Ausnahmen; ohne solche
+    Ausnahme liegen Z 8 und Z 9 nach dem Modell nicht vor. -/
+theorem eigenbedarf_wie_modell (ersatz gekauft mieter haelfte : Wertung) (wer : Wer) (hw : wer ≠ .unklar) :
+    let l : LageG := ⟨.nein, .eigenbedarf, .offen, haelfte, wer, ersatz, gekauft, .nein, mieter, .nein⟩
+    (haelfte ≠ .ja → (traegtNicht (auswerten l bedarfBaum) = true ↔
+      Kuendigung.liegtVor { eigenbedarf := modellBedarf l true } .z8 = .nein ∧ Kuendigung.liegtVor { eigenbedarf := modellBedarf l true } .z9 = .nein)) ∧
+    (haelfte = .ja → auswerten l bedarfBaum = .haelfte ∧
+      Kuendigung.liegtVor { eigenbedarf := modellBedarf l false } .z8 = .nein ∧ Kuendigung.liegtVor { eigenbedarf := modellBedarf l false } .z9 = .nein) := by
+  cases wer <;> first | exact absurd rfl hw | (cases ersatz <;> cases gekauft <;> cases mieter <;> cases haelfte <;> decide)
 
 /-- **Satz:** ‚Dieser Grund liegt nicht vor‘ steht genau dann, wenn Z 1 nach dem Modell fehlt (Mahnung, mindestens acht Tage, länger als üblich). -/
 theorem rueckstand_wie_modell (mahnung : Bool) (tage ueblich : Nat) (l : LageG)
-    (h : l = ⟨.nein, .rueckstand, .ofBool (mahnung && decide (8 ≤ tage) && decide (ueblich < tage)), .nein, .unklar, .nein, .nein⟩) :
+    (h : l = ⟨.nein, .rueckstand, .ofBool (mahnung && decide (8 ≤ tage) && decide (ueblich < tage)), .nein, .unklar, .nein, .nein, .nein, .nein, .nein⟩) :
     auswerten l grundBaum = .keinRueckstand ↔
       Kuendigung.liegtVor { mahnungNachFaelligkeit := mahnung, rueckstandTage := tage, ueblicheFristTage := ueblich } .z1 = .nein := by
   subst h
-  have e : ∀ b : Bool, auswerten (⟨.nein, .rueckstand, .ofBool b, .nein, .unklar, .nein, .nein⟩ : LageG) grundBaum = .keinRueckstand ↔ Wertung.ofBool b = .nein := by
+  have e : ∀ b : Bool, auswerten (⟨.nein, .rueckstand, .ofBool b, .nein, .unklar, .nein, .nein, .nein, .nein, .nein⟩ : LageG) grundBaum = .keinRueckstand ↔ Wertung.ofBool b = .nein := by
     intro b; cases b <;> decide
   exact e _
 
 /-- **Satz:** Eine Kündigung ohne angeführten Grund ist nach dem Modell in keiner Lage begründet. -/
 theorem ohne_grund_nicht_begruendet (l : Kuendigung.Lage) (grob : Wertung) (z : Bool) :
     Kuendigung.ausgang l [] grob z = .nichtBegruendet ∧
-    auswerten (⟨.nein, .keiner, .offen, .nein, .unklar, .nein, .nein⟩ : LageG) grundBaum = .keinGrund := by
+    auswerten (⟨.nein, .keiner, .offen, .nein, .unklar, .nein, .nein, .nein, .nein, .nein⟩ : LageG) grundBaum = .keinGrund := by
   refine ⟨?_, rfl⟩
   simp [Kuendigung.ausgang, Kuendigung.andererAngefuehrterGrund]
 
@@ -373,36 +412,37 @@ theorem raeumungszeit_wie_modell (z : Wertung) :
     TeilkuendigungRaeumung.raeumungsfristVerlaengerbar 9 true .ja .nein = .nein ∧ Verfahren.aufschubZulaessig .nein z = .nein ∧
     Verfahren.regelAufschubEingehalten 3 = true ∧ Verfahren.regelAufschubEingehalten 4 = false ∧
     Verfahren.weitererAufschub 2 3 .ja = .nein ∧
-    auswerten ⟨.nein, .gekuendigt, .nein⟩ zeitBaum = .keinAufschub ∧ auswerten ⟨.nein, .gekuendigt, .ja⟩ zeitBaum = .aufschub ∧
-    auswerten ⟨.ja, .gekuendigt, .ja⟩ zeitBaum = .ausnahme := by
+    auswerten ⟨.nein, .gekuendigt, .nein, .nein⟩ zeitBaum = .keinAufschub ∧ auswerten ⟨.nein, .gekuendigt, .ja, .nein⟩ zeitBaum = .aufschub ∧
+    auswerten ⟨.ja, .gekuendigt, .ja, .nein⟩ zeitBaum = .ausnahme := by
   refine ⟨by decide, by decide, by decide, by cases z <;> rfl, by decide, by decide, by decide, rfl, rfl, rfl⟩
 
 /-! ## Jedes Ergebnis ist erreichbar und das Bild in Ordnung -/
 
 /-- **Satz:** Jedes Ergebnis der Bilder ist erreichbar. -/
 theorem kuendigung_jedes_blatt :
-    [(⟨.aufkuendigung, .nein, .nein⟩ : LageS), ⟨.aufkuendigung, .ja, .nein⟩, ⟨.klage, .nein, .nein⟩, ⟨.brief, .nein, .nein⟩, ⟨.brief, .nein, .ja⟩, ⟨.titel, .nein, .nein⟩,
-      ⟨.unklar, .nein, .nein⟩].map (auswerten · startBaum) = [.einwenden, .versaeumt, .klage, .brief, .briefOffen, .titel, .nachfragen] ∧
-    [(⟨.ja, .keiner, .nein, .nein, .unklar, .nein, .nein⟩ : LageG), ⟨.nein, .keiner, .nein, .nein, .unklar, .nein, .nein⟩,
-      ⟨.nein, .rueckstand, .ja, .nein, .unklar, .nein, .nein⟩, ⟨.nein, .rueckstand, .nein, .nein, .unklar, .nein, .nein⟩,
-      ⟨.nein, .eigenbedarf, .nein, .nein, .unklar, .nein, .nein⟩, ⟨.nein, .verhalten, .nein, .nein, .unklar, .nein, .nein⟩,
-      ⟨.nein, .nutzung, .nein, .nein, .unklar, .nein, .nein⟩, ⟨.nein, .sonst, .nein, .nein, .unklar, .nein, .nein⟩].map (auswerten · grundBaum) =
-      [.ausnahme, .keinGrund, .rueckstand, .keinRueckstand, .bedarfBild, .verhalten, .nutzung, .sonst] ∧
-    [(⟨.nein, .eigenbedarf, .nein, .ja, .unklar, .nein, .nein⟩ : LageG), ⟨.nein, .eigenbedarf, .nein, .nein, .eltern, .nein, .nein⟩,
-      ⟨.nein, .eigenbedarf, .nein, .nein, .selbstOderKinder, .nein, .ja⟩, ⟨.nein, .eigenbedarf, .nein, .nein, .selbstOderKinder, .nein, .nein⟩,
-      ⟨.nein, .eigenbedarf, .nein, .nein, .andere, .nein, .nein⟩].map (auswerten · bedarfBaum) = [.haelfte, .eltern, .sperre, .bedarfOffen, .bedarfAndere] ∧
+    [(⟨.aufkuendigung, .nein, .nein, .nein⟩ : LageS), ⟨.aufkuendigung, .ja, .nein, .nein⟩, ⟨.klage, .nein, .nein, .nein⟩, ⟨.brief, .nein, .nein, .nein⟩, ⟨.brief, .nein, .ja, .nein⟩,
+      ⟨.titel, .nein, .nein, .nein⟩, ⟨.unklar, .nein, .nein, .nein⟩].map (auswerten · startBaum) = [.einwenden, .versaeumt, .klage, .brief, .briefOffen, .titel, .nachfragen] ∧
+    [(⟨.ja, .keiner, .nein, .nein, .unklar, .nein, .nein, .nein, .nein, .nein⟩ : LageG), ⟨.nein, .keiner, .nein, .nein, .unklar, .nein, .nein, .nein, .nein, .ja⟩,
+      ⟨.nein, .keiner, .nein, .nein, .unklar, .nein, .nein, .nein, .nein, .nein⟩, ⟨.nein, .rueckstand, .ja, .nein, .unklar, .nein, .nein, .nein, .nein, .nein⟩,
+      ⟨.nein, .rueckstand, .nein, .nein, .unklar, .nein, .nein, .nein, .nein, .nein⟩, ⟨.nein, .eigenbedarf, .nein, .nein, .unklar, .nein, .nein, .nein, .nein, .nein⟩,
+      ⟨.nein, .verhalten, .nein, .nein, .unklar, .nein, .nein, .nein, .nein, .nein⟩, ⟨.nein, .nutzung, .nein, .nein, .unklar, .nein, .nein, .nein, .nein, .nein⟩,
+      ⟨.nein, .sonst, .nein, .nein, .unklar, .nein, .nein, .nein, .nein, .nein⟩].map (auswerten · grundBaum) =
+      [.ausnahme, .uebergabe, .keinGrund, .rueckstand, .keinRueckstand, .bedarfBild, .verhalten, .nutzung, .sonst] ∧
+    [(⟨.nein, .eigenbedarf, .nein, .ja, .unklar, .nein, .nein, .nein, .nein, .nein⟩ : LageG), ⟨.nein, .eigenbedarf, .nein, .nein, .eltern, .nein, .nein, .nein, .nein, .nein⟩,
+      ⟨.nein, .eigenbedarf, .nein, .nein, .selbstOderKinder, .nein, .ja, .nein, .ja, .nein⟩, ⟨.nein, .eigenbedarf, .nein, .nein, .selbstOderKinder, .nein, .nein, .nein, .nein, .nein⟩,
+      ⟨.nein, .eigenbedarf, .nein, .nein, .andere, .nein, .nein, .nein, .nein, .nein⟩].map (auswerten · bedarfBaum) = [.haelfte, .eltern, .sperre, .bedarfOffen, .bedarfAndere] ∧
     [(⟨.nein, .nein, .nein, .nein⟩ : LageN), ⟨.ja, .nein, .nein, .nein⟩, ⟨.ja, .ja, .ja, .nein⟩, ⟨.ja, .ja, .nein, .ja⟩, ⟨.ja, .ja, .nein, .nein⟩,
       ⟨.ja, .ja, .nein, .offen⟩].map (auswerten · zahlBaum) = [.ohne, .einwenden, .zuSpaet, .grob, .rettet, .grobOffen] ∧
-    [(⟨.ja, .unklar, .nein⟩ : LageR), ⟨.nein, .vorUrteil, .nein⟩, ⟨.nein, .gekuendigt, .ja⟩, ⟨.nein, .gekuendigt, .nein⟩, ⟨.nein, .raeumungsurteil, .nein⟩,
-      ⟨.nein, .selbstGekuendigt, .nein⟩, ⟨.nein, .unklar, .nein⟩].map (auswerten · zeitBaum) = [.ausnahme, .vorUrteil, .aufschub, .keinAufschub, .urteil, .selbst, .nachfragen] := by
+    [(⟨.ja, .unklar, .nein, .nein⟩ : LageR), ⟨.nein, .vorUrteil, .nein, .nein⟩, ⟨.nein, .gekuendigt, .ja, .nein⟩, ⟨.nein, .gekuendigt, .nein, .nein⟩, ⟨.nein, .raeumungsurteil, .nein, .nein⟩,
+      ⟨.nein, .selbstGekuendigt, .nein, .nein⟩, ⟨.nein, .unklar, .nein, .nein⟩].map (auswerten · zeitBaum) = [.ausnahme, .vorUrteil, .aufschub, .keinAufschub, .urteil, .selbst, .nachfragen] := by
   decide +kernel
 
 theorem kuendigung_anfang :
     (startDiagramm.knoten.filter (fun k => decide (k.art = .anfang))).map (·.id) = ["urt-f"] ∧
-    (grundDiagramm.knoten.filter (fun k => decide (k.art = .anfang))).map (·.id) = ["g-ausnahme"] ∧
+    (grundDiagramm.knoten.filter (fun k => decide (k.art = .anfang))).map (·.id) = ["g-ueb"] ∧
     (bedarfDiagramm.knoten.filter (fun k => decide (k.art = .anfang))).map (·.id) = ["haelfte"] ∧
     (zahlDiagramm.knoten.filter (fun k => decide (k.art = .anfang))).map (·.id) = ["verf"] ∧
-    (zeitDiagramm.knoten.filter (fun k => decide (k.art = .anfang))).map (·.id) = ["r-ausnahme"] := by decide +kernel
+    (zeitDiagramm.knoten.filter (fun k => decide (k.art = .anfang))).map (·.id) = ["gbv"] := by decide +kernel
 
 /-- **Satz:** Jeder Kasten ‚Offen‘ steht in seinem Bild. -/
 theorem kuendigung_offen_sichtbar :
@@ -421,5 +461,22 @@ theorem kuendigung_pfeile_eindeutig :
     (startDiagramm.kanten.map fun k => k.von ++ "|" ++ k.beschriftung).Nodup ∧ (grundDiagramm.kanten.map fun k => k.von ++ "|" ++ k.beschriftung).Nodup ∧ (bedarfDiagramm.kanten.map fun k => k.von ++ "|" ++ k.beschriftung).Nodup ∧
     (zahlDiagramm.kanten.map fun k => k.von ++ "|" ++ k.beschriftung).Nodup ∧ (zeitDiagramm.kanten.map fun k => k.von ++ "|" ++ k.beschriftung).Nodup := by
   decide +kernel
+
+/-- **Satz:** Die Pfeile stehen am richtigen Ast: links ‚ja‘ beziehungsweise ‚sicher nein‘, der andere sagt, wohin ‚weiß nicht‘ geht. -/
+theorem pfeile_richtig_beschriftet :
+    ((nurJa "q" "t" (fun b : Bool => b) "" "" (.blatt "a") (.blatt "b")).kanten id).map (fun k => (k.nach, k.beschriftung)) =
+      [("a", "ja"), ("b", "nein oder\nweiß nicht")] ∧
+    ((sicherNein "q" "t" (fun w : Wertung => w) "" "" (.blatt "a") (.blatt "b")).kanten id).map (fun k => (k.nach, k.beschriftung)) =
+      [("a", "sicher nein"), ("b", "ja oder\nweiß nicht")] := by decide +kernel
+
+/-- **Satz:** In jedem Bild wird zuerst nach der gemeinnützigen Wohnung und dann nach der Ausnahme gefragt, mit demselben Wortlaut. -/
+theorem geltungsfragen_wortlaut :
+    ((geltungsFragen (fun w : Wertung => w) (fun w => w) (.blatt "s") (.blatt "a")).fragen.map (·.text)) = [gbvText, ausnahmeText] := by
+  decide +kernel
+
+/-- **Befund:** Wer die Wohnung für jemand anderen braucht (etwa Geschwister), bekommt den Kasten dazu. -/
+theorem eigenbedarf_andere :
+    auswerten (⟨.nein, .eigenbedarf, .offen, .nein, .andere, .offen, .offen, .nein, .offen, .nein⟩ : LageG) bedarfBaum = .bedarfAndere := by
+  decide
 
 end AustrianLawLean.MRG.DiagrammKuendigung
