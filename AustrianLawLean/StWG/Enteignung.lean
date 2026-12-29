@@ -22,7 +22,11 @@ Bescheid der Verwaltungsbehörde enthaltenen Entschädigungsbeträge als vereinb
 
 ## Rechtsprechung
 
-FALLRECHT
+* OGH 21. 4. 2021, 1 Ob 62/21f, ECLI:AT:OGH0002:2021:0010OB00062.21F.0421.000, zum Bundesgesetz: »Die Frist nach § 20
+  lit c StarkstromwegeG von drei Monaten wird nicht bereits mit der (erstinstanzlichen) Erlassung des die Entschädigung
+  bestimmenden Bescheids ausgelöst« (`ogh_gegen_wortlaut`).
+* OGH RS0108421 (5 Ob 2242/96h, zum Tiroler Gesetz; in 2 Ob 10/00k auf das steiermärkische angewendet): Besteht schon
+  eine vertragliche Servitut, ist nur die zusätzliche Wertminderung zu entschädigen. Die Höhe ist nicht modelliert.
 
 ## Befunde
 
@@ -33,6 +37,18 @@ FALLRECHT
 * Burgenland kennt die Einlösung eines durch Dienstbarkeiten wertlos werdenden Grundstücks nicht; nur die
   Teilenteignung gibt ein Verlangen auf das ganze Grundstück (`einloesung_bgld_ohne_dienstbarkeit`).
 * Das Eigentum wird in allen Gesetzen erst abgetreten, wenn die milderen Maßnahmen nicht reichen (`eigentum_nur_ultima_ratio`).
+
+## Spannungen
+
+### Die Frist zur Anrufung des Gerichts beginnt nicht schon mit der Erlassung des Bescheides
+**Art:** Höchstgericht
+
+**Wortlaut:** § 20 lit c StWG 1968: „binnen drei Monaten ab Erlassung des die Entschädigung bestimmenden Bescheides“
+
+**Rechtsprechung:** OGH 1 Ob 62/21f, 21. 4. 2021: »Die Frist nach § 20 lit c StarkstromwegeG von drei Monaten wird nicht
+bereits mit der (erstinstanzlichen) Erlassung des die Entschädigung bestimmenden Bescheids ausgelöst«
+
+**Modell:** folgt für den Bund dem OGH, für die Länder nur, wo beide Lesarten übereinstimmen (`ogh_gegen_wortlaut`).
 
 ## Lesarten
 
@@ -52,7 +68,7 @@ die Verständigungen und das Verfahren nach dem Eisenbahn-Enteignungsentschädig
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: §§ 18 bis 20 Starkstromwegegesetze (Enteignung, Entschädigungsgericht, Fristen) | `eigentum_nur_ultima_ratio`, `gericht_nur_burgenland_lvwg`, `vbg_oeffentliches_interesse`, `wien_ohne_leitungsrechtsvorbehalt`, `einloesung_bgld_ohne_dienstbarkeit`
+-- Modultabelle: §§ 18 bis 20 Starkstromwegegesetze (Enteignung, Entschädigungsgericht, Fristen) | `eigentum_nur_ultima_ratio`, `gericht_nur_burgenland_lvwg`, `vbg_oeffentliches_interesse`, `wien_ohne_leitungsrechtsvorbehalt`, `einloesung_bgld_ohne_dienstbarkeit`, `ogh_gegen_wortlaut`
 
 namespace AustrianLawLean.StWG
 
@@ -119,10 +135,29 @@ def mit2020 (ereignis ende tag : Datum) : Wertung :=
   offenBis (fristOffen ende tag) (beruehrt2020 ereignis ende)
     (endeAvgOderArt5 (verlaengertAntrag ereignis ende)) tag
 
-/-- § 20 lit c: Wird das Gericht innerhalb von drei Monaten ab Erlassung des Entschädigungsbescheides angerufen? -/
-def anrufungRechtzeitig (g : Gesetz) (stichtag bescheidErlassen angerufen : Datum) : Option Wertung :=
+/-- § 20 lit c nach dem Wortlaut: drei Monate ab Erlassung des Entschädigungsbescheides. -/
+def anrufungNachWortlaut (bescheidErlassen angerufen : Datum) : Wertung :=
+  mit2020 bescheidErlassen (bescheidErlassen.plusMonate 3) angerufen
+
+/-- § 20 lit c nach OGH 1 Ob 62/21f: Die Frist beginnt erst, wenn das Enteignungsverfahren auch vor den Höchstgerichten
+    beendet ist (`beendet`). Eine frühere Anrufung ist unzulässig, kann aber heilen: `offen`. -/
+def anrufungNachBeendigung (beendet angerufen : Datum) : Wertung :=
+  if Datum.lt angerufen beendet then .offen else mit2020 beendet (beendet.plusMonate 3) angerufen
+
+/-- § 20 lit c (Wien § 11 Abs 1 lit c, Stmk § 19 lit c, Vbg § 19 lit c): Ist die Anrufung des Gerichts rechtzeitig?
+    `beendet` ist der Tag des ungenützten Ablaufs der Frist für Revision oder Beschwerde gegen das Erkenntnis des
+    Verwaltungsgerichts über die Enteignung oder der Wirksamkeit der höchstgerichtlichen Entscheidung (`none`: unbekannt).
+    Zum Bund folgt das Modell dem OGH; für die Länder, zu denen keine Entscheidung vorliegt, gilt nur, worin Wortlaut und
+    diese Auslegung übereinstimmen. -/
+def anrufungRechtzeitig (g : Gesetz) (stichtag bescheidErlassen : Datum) (beendet : Option Datum) (angerufen : Datum) :
+    Option Wertung :=
   if giltAm .enteignung g stichtag = false then none
-  else some (mit2020 bescheidErlassen (bescheidErlassen.plusMonate 3) angerufen)
+  else some (match beendet with
+    | none => .offen
+    | some e =>
+      let spaet := anrufungNachBeendigung e angerufen
+      if g = .bund then spaet
+      else if anrufungNachWortlaut bescheidErlassen angerufen = spaet then spaet else .offen)
 
 /-- § 20 lit c Satz 3: Darf der Antrag an das Gericht zurückgezogen werden? Nur mit Zustimmung des Antragsgegners. -/
 def rueckziehungZulaessig (g : Gesetz) (stichtag : Datum) (zustimmungGegner : Bool) : Option Bool :=
@@ -208,9 +243,22 @@ example : entschaedigungsgericht .bund ⟨2026, 3, 2⟩ ⟨2005, 1, 1⟩ = some 
 example : entschaedigungsgericht .bund ⟨2026, 3, 2⟩ ⟨2004, 12, 31⟩ = some .bisherigesRecht := by decide
 example : entschaedigungsgericht .vbg ⟨2026, 3, 2⟩ ⟨2025, 1, 1⟩ = some .landesgerichtFeldkirch := by decide
 example : entschaedigungsgericht .bgld ⟨2026, 3, 2⟩ ⟨2025, 1, 1⟩ = some .landesverwaltungsgericht := by decide
-/-- Bescheid am 2. März 2026 erlassen: die drei Monate enden am 2. Juni, einem Dienstag. -/
-example : anrufungRechtzeitig .bund ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ ⟨2026, 6, 2⟩ = some .ja := by decide
-example : anrufungRechtzeitig .bund ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ ⟨2026, 6, 3⟩ = some .nein := by decide
+/-- Bescheid am 2. März 2026, Enteignungsverfahren beendet am 1. Juli 2026: Nach dem Wortlaut endete die Frist am
+    2. Juni, nach dem OGH läuft sie bis 1. Oktober, einem Donnerstag. -/
+theorem ogh_gegen_wortlaut :
+    anrufungNachWortlaut ⟨2026, 3, 2⟩ ⟨2026, 8, 3⟩ = .nein ∧
+      anrufungRechtzeitig .bund ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ (some ⟨2026, 7, 1⟩) ⟨2026, 8, 3⟩ = some .ja := by
+  decide
+
+example : anrufungRechtzeitig .bund ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ (some ⟨2026, 7, 1⟩) ⟨2026, 10, 1⟩ = some .ja := by decide
+example : anrufungRechtzeitig .bund ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ (some ⟨2026, 7, 1⟩) ⟨2026, 10, 2⟩ = some .nein := by decide
+/-- Vor Beendigung des Verfahrens angerufen. -/
+example : anrufungRechtzeitig .bund ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ (some ⟨2026, 7, 1⟩) ⟨2026, 6, 1⟩ = some .offen := by decide
+example : anrufungRechtzeitig .bund ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ none ⟨2026, 6, 1⟩ = some .offen := by decide
+/-- Länder: Wortlaut und OGH gehen auseinander, daher offen; sie stimmen nach Ablauf beider Fristen überein. -/
+example : anrufungRechtzeitig .ooe ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ (some ⟨2026, 7, 1⟩) ⟨2026, 8, 3⟩ = some .offen := by decide
+example : anrufungRechtzeitig .ooe ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ (some ⟨2026, 7, 1⟩) ⟨2026, 10, 2⟩ = some .nein := by decide
+example : anrufungRechtzeitig .bgld ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ (some ⟨2026, 3, 2⟩) ⟨2026, 6, 2⟩ = some .ja := by decide
 example : rueckziehungZulaessig .wien ⟨2026, 3, 2⟩ false = some false := by decide
 example : rueckziehungZulaessig .wien ⟨2026, 3, 2⟩ true = some true := by decide
 example : bescheidbetraegeGeltenAlsVereinbart .ooe ⟨2026, 3, 2⟩ false = some .ja := by decide
@@ -221,8 +269,8 @@ example : enteignungVollstreckbar .stmk ⟨2026, 3, 2⟩ true = some .ja := by d
 example : enteignungVollstreckbar .wien ⟨2026, 3, 2⟩ true = some .offen := by decide
 example : rueckuebereignungRechtzeitig .bund ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ ⟨2027, 3, 2⟩ = some .ja := by decide
 example : rueckuebereignungRechtzeitig .bund ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ ⟨2027, 3, 4⟩ = some .nein := by decide
-/-- Bescheid am 2. März 2020: die drei Monate fielen in das Frühjahr 2020, der 3. Juni 2020 ist offen. -/
-example : anrufungRechtzeitig .bgld ⟨2026, 3, 2⟩ ⟨2020, 3, 2⟩ ⟨2020, 6, 3⟩ = some .offen := by decide
+/-- Verfahren am 2. März 2020 beendet: die drei Monate fielen in das Frühjahr 2020, der 3. Juni 2020 ist offen. -/
+example : anrufungRechtzeitig .bund ⟨2026, 3, 2⟩ ⟨2019, 9, 2⟩ (some ⟨2020, 3, 2⟩) ⟨2020, 6, 3⟩ = some .offen := by decide
 example : dienstbarkeitenAufzuheben .ooe ⟨2026, 3, 2⟩ .ja true = some .ja := by decide
 example : dienstbarkeitenAufzuheben .ooe ⟨2026, 3, 2⟩ .ja false = some .nein := by decide
 

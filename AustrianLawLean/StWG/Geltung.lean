@@ -23,13 +23,18 @@ Stand der Technik dienen, gehen nicht über den Rahmen der erteilten Bewilligung
 
 ## Rechtsprechung
 
-Keine eigene zu diesen Bestimmungen.
+* VwGH 2. 4. 2009, 2007/05/0244 (Stmk § 3 Abs 2), ECLI:AT:VWGH:2009:2007050244.X00, als Rechtssatz wiedergegeben in VwGH
+  8. 9. 2021, Ra 2018/04/0180, ECLI:AT:VWGH:2021:RA2018040180.L01: »die Ausnahme von der Bewilligungspflicht nur insoweit,
+  als nach dem Inhalt und dem Umfang des eingereichten Vorhabens keine Zwangsrechte begründet werden sollen«
+  (`zwangsrechte_keine_ausnahme`). Die Steiermark sagt das im Modell wie der Bund.
 
 ## Befunde
 
 * Die Kompetenz folgt der Trasse: Überquert die Leitung die Grenze zweier Länder, gilt nur das Bundesgesetz, auch in
   Ländern ohne Ausführungsgesetz im Modell (`zwei_laender_bund`).
 * Eine Freileitung über 1 000 Volt ist nie nach Z 1 ausgenommen, auch nicht unter 45 000 Volt (`freileitung_ueber_1000_nicht_z1`).
+* Anlagen, die beim Inkrafttreten rechtmäßig bestanden, sind nicht berührt; Vorarlberg fingiert stattdessen eine
+  Bewilligung (`vbg_altanlage_bewilligt`).
 * Werden Zwangsrechte gebraucht, ist keine Anlage ausgenommen (`zwangsrechte_keine_ausnahme`).
 
 ## Geltungsbeginn
@@ -38,12 +43,14 @@ Jede Funktion mit Stichtag antwortet vor dem Beginn der modellierten Fassung (`f
 
 ## Nicht modelliert
 
-Die Gesetze von Kärnten, Niederösterreich, Salzburg und Tirol; die Behördenzuständigkeit; das Vorprüfungsverfahren (§ 4);
+Die Gesetze von Kärnten, Niederösterreich, Salzburg und Tirol; die bei Inkrafttreten oder einer Novelle anhängigen
+Verfahren, die nach den früheren Vorschriften zu Ende zu führen sind (Bund § 28 Abs 3 und 5, Wien § 17 Abs 3 und 4, Vbg
+§ 25 Abs 3, Bgld § 25 Abs 3 und 4, Oö und Stmk ebenso); Vorarlbergs § 25 Abs 4 und 5 (Novellen); die Behördenzuständigkeit; das Vorprüfungsverfahren (§ 4);
 Bewilligungsansuchen (§ 6); die Abstimmungs- und Anhörungsregeln des § 7; die Leitungsdokumentation; das Grundsatzgesetz.
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: §§ 1 bis 3 Starkstromwegegesetze (Geltungsbereich, Bewilligungsausnahmen, Änderungen) | `zwei_laender_bund`, `zwangsrechte_keine_ausnahme`, `freileitung_ueber_1000_nicht_z1`
+-- Modultabelle: §§ 1 bis 3 Starkstromwegegesetze (Geltungsbereich, Bewilligungsausnahmen, Änderungen) | `zwei_laender_bund`, `zwangsrechte_keine_ausnahme`, `freileitung_ueber_1000_nicht_z1`, `vbg_altanlage_bewilligt`
 
 namespace AustrianLawLean.StWG
 
@@ -161,6 +168,23 @@ def aenderungBewilligungsbeduerftig (g : Gesetz) (stichtag : Datum) (a : Aenderu
     | .wien, .instandhaltungOderErtuechtigung => some .nein
     | _, _ => some .offen
 
+/-- Was die Übergangsbestimmungen über Anlagen sagen, die beim Inkrafttreten rechtmäßig bestanden. -/
+inductive Altanlage where
+  /-- Die Bestimmungen des Gesetzes berühren die Anlage nicht. -/
+  | unberuehrt
+  /-- Die Anlage gilt als nach diesem Gesetz bewilligt (Vorarlberg). -/
+  | giltAlsBewilligt
+  /-- Die Übergangsregel greift nicht: Es gilt das Gesetz. -/
+  | keineAusnahme
+  deriving DecidableEq, Repr
+
+/-- § 28 Abs 1 Bund, § 17 Abs 1 Wien, § 25 Abs 1 Oö, Bgld und Vbg, § 24 Stmk. `bestandBeiInkrafttreten`: bestand die
+    Anlage nach den bisher geltenden Bestimmungen rechtmäßig, als das Gesetz in Kraft trat? -/
+def altanlage (g : Gesetz) (bestandBeiInkrafttreten : Bool) : Altanlage :=
+  if !bestandBeiInkrafttreten then .keineAusnahme
+  else if g = .vbg then .giltAlsBewilligt
+  else .unberuehrt
+
 /-- Überquert die Anlage eine Ländergrenze, gilt das Bundesgesetz. -/
 theorem zwei_laender_bund (a : Anlage) (l m : Bundesland) (rest : List Bundesland)
     (h : a.laender.eraseDups = l :: m :: rest) (hs : istStarkstrom a.volt a.watt = true)
@@ -178,6 +202,14 @@ theorem zwangsrechte_keine_ausnahme (g : Gesetz) (stichtag : Datum) (f : Ausnahm
 theorem freileitung_ueber_1000_nicht_z1 (f : Ausnahmefall) (hf : f.freileitung = true) (hv : 1000 < f.volt) :
     z1 f = false := by
   simp [z1, hf, hv]
+
+/-- Nur Vorarlberg fingiert für Altanlagen eine Bewilligung. -/
+theorem vbg_altanlage_bewilligt (g : Gesetz) : altanlage g true = .giltAlsBewilligt ↔ g = .vbg := by
+  cases g <;> simp [altanlage]
+
+example : altanlage .vbg true = .giltAlsBewilligt := by decide
+example : altanlage .bund true = .unberuehrt := by decide
+example : altanlage .wien false = .keineAusnahme := by decide
 
 /-- Eine 30 000-Volt-Freileitung von Wien nach Niederösterreich: Bundesgesetz. -/
 def beispielUeberGrenze : Anlage :=
