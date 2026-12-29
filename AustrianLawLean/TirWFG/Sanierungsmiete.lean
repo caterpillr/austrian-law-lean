@@ -28,8 +28,7 @@ Zitate (wörtlich, Auszüge in „…“):
 
 ## Rechtsprechung
 
-Abgefragt am 29. 12. 2026 mit `ris.py judikatur`: die Norm ‚TWFG §27‘ (Justiz) und die Volltextsuche zu § 27 betreffen § 28 nicht; zu § 28
-keine eigene Abfrage mit Treffern.
+Für § 28 wurde keine eigene Abfrage gemacht.
 
 ## Befunde
 
@@ -42,6 +41,8 @@ keine eigene Abfrage mit Treffern.
 * Abs 3: Sind mehrere im Wesentlichen selbständige Trakte vorhanden und das Vorhaben nur für einen, zählen die Mietgegenstände dieses Trakts;
   der Aufrufer nennt die Zahl des betroffenen Trakts.
 * Die Zahl der zustimmenden Mieter wird wie im Text nach vermieteten Mietgegenständen gezählt, nicht nach Personen.
+
+* Abs 4: „unter Berücksichtigung“ der Reserve wird als voller Abzug von den Kosten gerechnet.
 
 ## Nicht modelliert
 
@@ -63,6 +64,10 @@ def fassung28 : Datum := ⟨2014, 1, 1⟩
 
 /-- Eine Vereinbarung über die Erhöhung nach geförderter Sanierung. -/
 structure Vereinbarung where
+  /-- § 28 Abs 1: Für die Sanierung wurde eine Förderung gewährt. -/
+  sanierungGefoerdert : Bool
+  /-- Die Förderung stammt aus einem früheren Gesetz; § 45 Abs 9 nennt § 28 nicht. -/
+  altesGesetz : Bool
   /-- Tag des Abschlusses der Vereinbarung. -/
   stichtag : Datum
   /-- § 2 Abs 8 lit a bis e. -/
@@ -77,10 +82,10 @@ structure Vereinbarung where
   belastungNachAufteilung : Bool
 
 /-- § 28 Abs 2: Sind alle Mieter gebunden? `none`, wenn die Angaben unmöglich sind (mehr Zustimmungen als Mietgegenstände, keiner
-    vermietet) oder vor dem 1. Jänner 2014.
+    vermietet), ohne geförderte Sanierung, bei alter Förderung (§ 28 sagt dazu nichts) oder vor dem 1. Jänner 2014.
     @key 20000205/p28/abs2 -/
 def alleGebunden (v : Vereinbarung) : Option Bool :=
-  if Datum.lt v.stichtag fassung28 || v.vermietet == 0 || decide (v.vermietet < v.zustimmend) then none
+  if Datum.lt v.stichtag fassung28 || v.altesGesetz || !v.sanierungGefoerdert || v.vermietet == 0 || decide (v.vermietet < v.zustimmend) then none
   else some (v.vorhabenLitAbisE && v.gemeinsameTeile && decide (3 * v.vermietet ≤ 4 * v.zustimmend) && v.belastungNachAufteilung)
 
 /-- § 28 Abs 4 Satz 1: Obergrenze der Erhöhung in Cent: die Kosten abzüglich der Mietzinsreserve bzw. Rückstellung, nie unter 0; `none` vor
@@ -91,7 +96,7 @@ def erhoehungHoechstens (stichtag : Datum) (kostenCent reserveCent : Nat) : Opti
 
 /-- Acht Mietgegenstände, sechs stimmen zu. -/
 def musterVereinbarung : Vereinbarung :=
-  { stichtag := ⟨2026, 3, 1⟩, vorhabenLitAbisE := true, gemeinsameTeile := true, vermietet := 8, zustimmend := 6,
+  { sanierungGefoerdert := true, altesGesetz := false, stichtag := ⟨2026, 3, 1⟩, vorhabenLitAbisE := true, gemeinsameTeile := true, vermietet := 8, zustimmend := 6,
     belastungNachAufteilung := true }
 
 /-- Genau drei Viertel binden, einer weniger nicht. -/
@@ -129,6 +134,9 @@ example : alleGebunden { musterVereinbarung with vorhabenLitAbisE := false } = s
     alleGebunden { musterVereinbarung with gemeinsameTeile := false } = some false ∧
     alleGebunden { musterVereinbarung with zustimmend := 9 } = none ∧ alleGebunden { musterVereinbarung with vermietet := 0, zustimmend := 0 } = none ∧
     alleGebunden { musterVereinbarung with stichtag := ⟨2013, 12, 31⟩ } = none := by decide
+
+example : alleGebunden { musterVereinbarung with sanierungGefoerdert := false } = none ∧
+    alleGebunden { musterVereinbarung with altesGesetz := true } = none := by decide
 
 example : erhoehungHoechstens ⟨2026, 1, 1⟩ 100000 30000 = some 70000 ∧ erhoehungHoechstens ⟨2026, 1, 1⟩ 100000 100000 = some 0 ∧
     erhoehungHoechstens ⟨2026, 1, 1⟩ 100000 130000 = some 0 ∧ erhoehungHoechstens ⟨2013, 12, 31⟩ 1 0 = none := by decide

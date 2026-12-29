@@ -66,6 +66,10 @@ Abgefragt am 29. 12. 2026 mit `ris.py judikatur`: die Norm ‚TWFG §19‘ (Just
   Frühjahr 2020 (COVID-19-VwBG) auch für diese privatrechtliche Förderung gilt, ist nicht entschieden: Ein `nein` wird dort `offen`.
 * Ein Eigenheim ist ein Wohnhaus (§ 2 Abs 1); Satz 1 gilt daher auch für seine Errichtung, Satz 2 ist die Ausnahme mit Zustimmung.
   Ohne Zustimmung ist ein Ansuchen nach Baubeginn verspätet. Beim Erwerb nennt nur Satz 2 eine Frist: ohne Zustimmung nach dem Erwerb `offen`.
+* Ein Erwerb, der kein Ersterwerb ist, fällt unter § 15 Abs 1 lit a; ob dann Satz 2 oder Satz 4 gilt, entscheidet das Modell nicht
+  (`erwerbSonstig`, `offen`). Dasselbe gilt für Wohnungen für Dienstnehmer (§ 15 Abs 1 lit c), die hier nicht eigens geführt sind.
+* „Fälle des § 19 Abs. 3“ in § 21 Abs 1 werden als die Fälle gelesen, in denen das Ansuchen nach Baubeginn zulässig ist; der
+  Aufrufer nennt sie.
 * Die sechs Monate des Satzes 2 laufen bei der Errichtung ab dem Baubeginn, beim Erwerb ab dem Erwerb.
 * Sanierung: Das Gesetz nennt nur Zuschüsse; ein Förderungskredit für die Sanierung hat hier keine Frist (`offen`).
 
@@ -109,8 +113,10 @@ inductive Vorhaben where
   | errichtung (baubeginn : Datum)
   /-- Errichtung eines Eigenheimes (Sätze 1 und 2). -/
   | eigenheim (baubeginn : Datum) (zustimmung : Bool)
-  /-- Erwerb eines Wohnhauses, einer Wohnung oder eines Wohnheimes (Satz 2). -/
+  /-- Ersterwerb eines Wohnhauses oder einer Wohnung (§ 5 Abs 1 lit b; Satz 2). -/
   | erwerb (erwerb : Datum) (zustimmung : Bool)
+  /-- Anderer Erwerb: Förderung nach § 15 Abs 1 lit a; Satz 2 (ab Erwerb) und Satz 4 (ab Vollendung) stehen nebeneinander. -/
+  | erwerbSonstig
   /-- Zuschüsse für die Sanierung (Satz 3); `abgerechnet = none`: noch nicht abgerechnet. -/
   | sanierungZuschuss (vollendet : Datum) (abgerechnet : Option Datum)
   /-- Förderungskredit für die Sanierung: Satz 3 nennt ihn nicht. -/
@@ -127,9 +133,9 @@ def inFrist (k : Fristkalender) (beginn : Datum) (monate : Nat) (tag : Datum) : 
   else
     let ende := beginn.plusMonate monate
     let t := ende.toTag
-    GrundverkehrFrist.offenBis ((Ende.aus t (Regel.zivilrecht.ende k t).spaet).rechtzeitig tag.toTag)
-      (GrundverkehrFrist.beruehrt2020 beginn ende)
-      (GrundverkehrFrist.endeAvgOderArt5 (GrundverkehrFrist.verlaengertAntrag beginn ende)) tag
+    AustrianLawLean.Grundlagen.GrundverkehrFrist.offenBis ((Ende.aus t (Regel.zivilrecht.ende k t).spaet).rechtzeitig tag.toTag)
+      (AustrianLawLean.Grundlagen.GrundverkehrFrist.beruehrt2020 beginn ende)
+      (AustrianLawLean.Grundlagen.GrundverkehrFrist.endeAvgOderArt5 (AustrianLawLean.Grundlagen.GrundverkehrFrist.verlaengertAntrag beginn ende)) tag
 
 /-- Ist ein Ansuchen am Tag `tag` vor dem Beginn (`ja`), am selben Tag (`offen`) oder danach (`nein`)? -/
 def vorEreignis (ereignis tag : Datum) : Wertung :=
@@ -161,6 +167,7 @@ def ansuchenRechtzeitig (tag : Datum) (v : Vorhaben) (k : Fristkalender := argKa
         let b := inFrist k r 18 tag
         if a = .ja ∧ b = .ja then .ja else if a = .nein ∧ b = .nein then .nein else .offen
     | .sanierungKredit => .offen
+    | .erwerbSonstig => .offen
     | .sonstiges vollendet => inFrist k vollendet 6 tag
 
 /-- § 19 Abs 3 Satz 1: Nach dem Baubeginn ist das Ansuchen für die Errichtung (außer Eigenheim) verspätet. -/
@@ -180,7 +187,7 @@ theorem ansuchen_frueh_bleibt (tag baubeginn : Datum) (z : Bool) (h : Datum.lt t
     ansuchenRechtzeitig tag (.errichtung baubeginn) = some .ja ∧ ansuchenRechtzeitig tag (.eigenheim baubeginn z) = some .ja := by
   simp [ansuchenRechtzeitig, vorEreignis, mitZustimmung, h, h1]
 
-/-- Die Zustimmung schadet beim Eigenheim nie: Was ohne sie rechtzeitig ist, ist es auch mit ihr, für einen Tag vor dem Baubeginn. -/
+/-- Ohne Zustimmung ist das Ansuchen für ein Eigenheim nach dem Baubeginn verspätet. -/
 theorem eigenheim_ohne_zustimmung_nach_baubeginn (tag baubeginn : Datum) (h : Datum.lt tag ab2000 = false)
     (h1 : Datum.lt tag baubeginn = false) (h2 : tag ≠ baubeginn) :
     ansuchenRechtzeitig tag (.eigenheim baubeginn false) = some .nein := by
@@ -218,7 +225,7 @@ def einkommenZugrunde (bescheidCent lohnzettelCent : Nat) (besondersWuerdig : We
     | .nein => some lohnzettelCent
     | _ => none
 
-/-- Ist der Bescheid nicht kleiner als der Lohnzettel, kommt es auf den besonderen Fall nicht an. -/
+/-- Jedes zugrunde gelegte Einkommen erreicht mindestens das des Lohnzettels. -/
 theorem einkommen_mindestens_lohnzettel (b l n : Nat) (w : Wertung) (h : einkommenZugrunde b l w = some n) : l ≤ n := by
   unfold einkommenZugrunde at h
   split at h
@@ -231,24 +238,28 @@ inductive Zeitraum where
   | letzteDreiMonate
   deriving DecidableEq, Repr
 
-/-- § 19 Abs 5: Darf von diesem Zeitraum ausgegangen werden? Eine Befugnis, keine Pflicht: `true` heißt nur, dass Abs 5 ihn nicht
-    ausschließt, wenn es zur Ermittlung der regelmäßigen Verhältnisse nötig scheint.
+/-- § 19 Abs 5: Darf von diesem Zeitraum ausgegangen werden? Eine Befugnis, keine Pflicht: `some true` heißt nur, dass Abs 5 ihn nicht
+    ausschließt. Die letzten drei Monate nennt Abs 5 nur für Nachweise nach Abs 4 lit a; für andere sagt er nichts (`none`).
     @key p19/abs5 -/
-def zeitraumZulaessig (z : Zeitraum) (fuerBeihilfe notwendig : Bool) : Bool :=
-  notwendig && !(fuerBeihilfe && z == .letzteDreiJahre)
+def zeitraumZulaessig (z : Zeitraum) (nachweisNachLitA fuerBeihilfe notwendig : Bool) : Option Bool :=
+  if z == .letzteDreiMonate && !nachweisNachLitA then none
+  else some (notwendig && !(fuerBeihilfe && z == .letzteDreiJahre))
 
 /-! ## Zusicherung (§ 20) -/
 
 /-- § 20 Abs 3: Höchstbetrag der zusätzlichen Rückzahlung bei Wohnungen für Dienstnehmer („bis zur halben Höhe“); `none` vor dem
-    1. Juli 2012 oder ohne Kündigung wegen zweckwidriger Verwendung.
+    1. Juli 2012 oder wenn nicht alle drei Voraussetzungen vorliegen: Wohnung für Dienstnehmer, Kündigung oder Fälligstellung, wegen
+    zweckwidriger Verwendung.
     @key p20/abs3 -/
-def zusatzRueckzahlungHoechstens (stichtag : Datum) (zweckwidrig : Bool) (foerderungsbetragCent : Nat) : Option Rat :=
-  if Datum.lt stichtag fassung20Ab || !zweckwidrig then none else some ((foerderungsbetragCent : Rat) / 2)
+def zusatzRueckzahlungHoechstens (stichtag : Datum) (dienstnehmerWohnung gekuendigtOderFaellig zweckwidrig : Bool)
+    (foerderungsbetragCent : Nat) : Option Rat :=
+  if Datum.lt stichtag fassung20Ab || !(dienstnehmerWohnung && gekuendigtOderFaellig && zweckwidrig) then none else some ((foerderungsbetragCent : Rat) / 2)
 
-/-- § 20 Abs 7: Darf die Zusicherung widerrufen werden? Eine Befugnis („kann“).
+/-- § 20 Abs 7: Darf die Zusicherung vor der Zuzählung widerrufen werden? Eine Befugnis („kann“); nach der Zuzählung sagt Abs 7
+    nichts (`none`).
     @key p20/abs7 -/
 def widerrufMoeglich (stichtag : Datum) (schonZugezaehlt alleVoraussetzungenErfuellt : Bool) : Option Bool :=
-  if Datum.lt stichtag fassung20Ab then none else some (!schonZugezaehlt && !alleVoraussetzungenErfuellt)
+  if Datum.lt stichtag fassung20Ab || schonZugezaehlt then none else some (!alleVoraussetzungenErfuellt)
 
 /-- Wie über den Anspruch verfügt wird. -/
 inductive Verfuegung where
@@ -348,13 +359,16 @@ example : einkommenZugrunde 100 200 .nein = some 200 ∧ einkommenZugrunde 100 2
 /-- Der allgemeine Satz am Beispiel. -/
 example : (200 : Nat) ≤ 200 := einkommen_mindestens_lohnzettel 100 200 200 .nein rfl
 
-example : zeitraumZulaessig .letzteDreiJahre false true = true ∧ zeitraumZulaessig .letzteDreiJahre true true = false ∧
-    zeitraumZulaessig .letzteDreiMonate true true = true ∧ zeitraumZulaessig .letzteDreiMonate false false = false := by decide
+example : zeitraumZulaessig .letzteDreiJahre false false true = some true ∧ zeitraumZulaessig .letzteDreiJahre true true true = some false ∧
+    zeitraumZulaessig .letzteDreiMonate true true true = some true ∧ zeitraumZulaessig .letzteDreiMonate false false true = none ∧
+    zeitraumZulaessig .letzteDreiMonate true false false = some false := by decide
 
-example : zusatzRueckzahlungHoechstens ⟨2026, 1, 1⟩ true 10000001 = some (10000001 / 2) ∧
-    zusatzRueckzahlungHoechstens ⟨2026, 1, 1⟩ false 100 = none ∧ zusatzRueckzahlungHoechstens ⟨2012, 6, 30⟩ true 100 = none := by decide +kernel
+example : zusatzRueckzahlungHoechstens ⟨2026, 1, 1⟩ true true true 10000001 = some (10000001 / 2) ∧
+    zusatzRueckzahlungHoechstens ⟨2026, 1, 1⟩ false true true 100 = none ∧ zusatzRueckzahlungHoechstens ⟨2026, 1, 1⟩ true false true 100 = none ∧
+    zusatzRueckzahlungHoechstens ⟨2026, 1, 1⟩ true true false 100 = none ∧ zusatzRueckzahlungHoechstens ⟨2012, 6, 30⟩ true true true 100 = none := by
+  decide +kernel
 
-example : widerrufMoeglich ⟨2026, 1, 1⟩ false false = some true ∧ widerrufMoeglich ⟨2026, 1, 1⟩ true false = some false ∧
+example : widerrufMoeglich ⟨2026, 1, 1⟩ false false = some true ∧ widerrufMoeglich ⟨2026, 1, 1⟩ true false = none ∧
     widerrufMoeglich ⟨2026, 1, 1⟩ false true = some false ∧ widerrufMoeglich ⟨2012, 6, 30⟩ false false = none := by decide
 
 example : verfuegungAusgeschlossen .abtretung = some true ∧ verfuegungAusgeschlossen .vonTodesWegen = none ∧
