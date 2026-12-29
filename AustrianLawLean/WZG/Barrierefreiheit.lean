@@ -16,7 +16,7 @@ Zitate (wörtlich):
   Verwaltungsverfahren des Rechtsträgers erforderlich sind).
 * **§ 2 Abs 3 lit b WZG:** „vor dem 23. September 2020 veröffentlicht wurden“ (aufgezeichnete zeitbasierte Medien).
 * **§ 2 Abs 3 lit g WZG:** „die vor dem 23. September 2019 veröffentlicht wurden, bis diese Websites grundlegend überarbeitet werden“.
-* **§ 2 Abs 3 lit i WZG:** „nach dem 23. September 2019 aktualisiert oder überarbeitet wurden“ (Archive).
+* **§ 2 Abs 3 lit i WZG:** Archive, die weder für laufende Verfahren benötigt noch „nach dem 23. September 2019 aktualisiert oder überarbeitet“ wurden.
 * **§ 4 Abs 3 WZG** (Satz 1): „binnen zwei Monaten bekannt zu geben“.
 * **§ 10 WZG** (Z 1 und 2): „Websites, die zu diesem Zeitpunkt noch nicht veröffentlicht wurden, ab dem 23. September 2019“ und
   „Websites, die zu diesem Zeitpunkt bereits veröffentlicht wurden, ab dem 23. September 2020“; Z 3: „mobile Anwendungen ab dem
@@ -35,14 +35,14 @@ Zitate (wörtlich):
   Pflicht ist offen.
 * **Antwortfrist (§ 4 Abs 3):** „binnen zwei Monaten“ zählt Kalendermonate ab Eingang (`Datum.plusMonate`, am Monatsende geklemmt).
   Ob ein Tag am Wochenende oder Feiertag auf den nächsten Werktag rückt, sagt das Gesetz nicht: Es gilt weder § 33 AVG noch Art 5
-  EuFrÜb ausdrücklich. Das Modell gibt darum nie `nein`, sondern `offen` nach Ablauf der rechnerischen Frist (Lesart, siehe Modell).
+  EuFrÜb ausdrücklich. Das Modell gibt nach dem rechnerischen Ende `offen` bis 14 Tage danach und sonst `nein` (Lesart: die Verschiebung verlegt das Ende nur um wenige Tage). Liegt die Frist im Frühjahr 2020, bleibt sie `offen`, weil eine Hemmung sie verlängert.
   Die Hemmung nach dem COVID-19-Recht (2020-03-22 bis 2020-04-30) würde eine Frist nur verlängern: Eine Antwort innerhalb der
   rechnerischen Frist bleibt also rechtzeitig, und eine spätere Antwort wird schon jetzt nicht als versäumt (`nein`) gewertet.
 
 ## Modell
 
 Die Tatsachen (Daten, `buerodatei`, `laufendBenoetigt`, `aufgezeichnet`, `live`, `geschlossen`, `grundlegendUeberarbeitet`,
-`archiv`, `vorInkrafttretenVeroeffentlicht`) sind Pflichtfelder ohne Voreinstellung. Feststehende Ausnahmen aus den Daten gehen
+`archiv`, `andereAusnahme`, `vorInkrafttretenVeroeffentlicht`) sind Pflichtfelder ohne Voreinstellung. Feststehende Ausnahmen aus den Daten gehen
 vor der offenen Wertung der lit j: Steht eine Ausnahme aus Datum oder Art der Veröffentlichung fest, ist das Ergebnis `nein`, auch
 wenn lit j offen ist.
 
@@ -58,7 +58,7 @@ Die Anforderungen gelten nach § 10 ab 23. September 2019 (Websites, die zum Ink
 
 ## Nicht modelliert
 
-* § 2 Abs 1 (Rechtsträger: Bund, Einrichtungen im Allgemeininteresse, Schlussteil): Anwendungsbereich als Eingabe vorausgesetzt.
+* § 2 Abs 1 (Rechtsträger des Bundes und erfasste Einrichtungen): vorausgesetzt, nicht eingegeben; ein Rechtsträger außerhalb des Anwendungsbereichs wird nicht geprüft.
 * § 2 Abs 1 Schlussteil (Ausnahme für öffentlich-rechtliche Rundfunkanstalten, Sendeauftrag): nicht modelliert.
 * § 2 Abs 3 lit d, e, f, h (siehe oben): Tatsachenfragen ohne Datum, nicht eingegeben.
 * § 3 Abs 2 (harmonisierte Normen als Vermutung): nicht modelliert; keine Rechnung.
@@ -69,10 +69,10 @@ Die Anforderungen gelten nach § 10 ab 23. September 2019 (Websites, die zum Ink
 ## Quellen
 
 * RIS, Fassung 29. 12. 2026 (`GF_20010727`, `.ris-cache`). Rechtsprechung: die Suche nach „Web-Zugänglichkeits-Gesetz“ bei Vwgh,
-  Lvwg und Vfgh findet keinen Rechtssatz zu diesem Gesetz.
+  Lvwg und Vfgh findet keinen Rechtssatz zu diesem Gesetz; Justiz ist nicht abgefragt.
 -/
 
--- Modultabelle: § 2 Abs 3 lit a bis c, g, i und j, § 4 Abs 3, § 10 WZG | `pflicht_nein_bei_ausnahme`, `antwortInFrist`
+-- Modultabelle: § 2 Abs 3 lit a bis c, g, i und j, § 4 Abs 3, § 10 WZG | `Inhalt.pflicht`, `antwortInFrist`
 
 namespace AustrianLawLean.WZG
 
@@ -87,7 +87,7 @@ inductive Art where
   | mobileApp
   deriving DecidableEq, Repr
 
-/-- § 2 Abs 3 lit a und b: 23. September 2018 (Bürodateien). -/
+/-- § 2 Abs 3 lit a: 23. September 2018 (Bürodateien). -/
 def stichtag2018 : Datum := ⟨2018, 9, 23⟩
 
 /-- § 2 Abs 3 lit g und i sowie § 10 Z 1: 23. September 2019. -/
@@ -129,6 +129,8 @@ structure Inhalt where
   grundlegendUeberarbeitet : Bool
   /-- Ausschließlich Archivinhalte (lit i). -/
   archiv : Bool
+  /-- Eine andere Ausnahme nach lit d, e, f oder h (Tatsache als Wertung, ohne Voreinstellung). -/
+  andereAusnahme : Wertung
   /-- Unverhältnismäßige Belastung (lit j): Wertung ohne Voreinstellung. -/
   unverhaeltnismaessig : Wertung
 
@@ -145,28 +147,37 @@ def Inhalt.ausnahmeDatum (i : Inhalt) : Bool :=
 def Inhalt.pflicht (i : Inhalt) (heute : Datum) : Wertung :=
   if i.ausnahmeDatum then .nein
   else if Datum.lt heute (anwendungsbeginn i.art i.vorInkrafttretenVeroeffentlicht) then .nein
-  else match i.unverhaeltnismaessig with
-    | .ja => .nein
-    | .nein => .ja
-    | .offen => .offen
+  else match i.andereAusnahme, i.unverhaeltnismaessig with
+    | .ja, _ => .nein
+    | _, .ja => .nein
+    | .nein, .nein => .ja
+    | _, _ => .offen
 
-/-- § 4 Abs 3 Satz 1: Antwort „binnen zwei Monaten“ ab Eingang. Innerhalb des rechnerischen Endes (gleicher Tag, Monatsende
-    geklemmt) `ja`. Danach `offen`, nie `nein`: ob der Tag am Wochenende oder Feiertag verschoben wird, ist nicht geregelt
-    (Lesart, siehe Kopf). -/
+/-- Beginn und Ende des Frühjahrs 2020 (COVID-19-Hemmung). Fundstelle im Repo: `Grundlagen/HemmungFruehjahr2020`; nicht im
+    RIS-Text dieses Gesetzes, noch nicht am RIS geprüft. -/
+def frueh2020Beginn : Datum := ⟨2020, 3, 22⟩
+def frueh2020Ende : Datum := ⟨2020, 4, 30⟩
+
+/-- § 4 Abs 3 Satz 1: Antwort „binnen zwei Monaten“ ab Eingang (`plusMonate`, Monatsende geklemmt). Bis zum Ende `ja`. Danach:
+    im Frühjahr 2020 `offen` (Hemmung), bis 14 Tage nach dem Ende `offen` (Verschiebung, Lesart), sonst `nein`. -/
 def antwortInFrist (eingang antwort : Datum) : Wertung :=
-  if Datum.le antwort (Datum.plusMonate eingang 2) then .ja else .offen
+  let ende := Datum.plusMonate eingang 2
+  if Datum.le antwort ende then .ja
+  else if Datum.le eingang frueh2020Ende && Datum.le frueh2020Beginn ende then .offen
+  else if Datum.le antwort (Datum.plusTage ende 14) then .offen
+  else .nein
 
 /-- Ausgewiesen (entfaltet nur die Definition): Ein Inhalt mit feststehender Ausnahme ist nicht pflichtig. -/
 theorem pflicht_nein_bei_ausnahme (i : Inhalt) (heute : Datum) (h : i.ausnahmeDatum = true) :
     i.pflicht heute = .nein := by
   simp [Inhalt.pflicht, h]
 
-/-- Ein Beispielinhalt: eine Website ohne Ausnahme, mit allen Tatsachen auf „nein“ und lit j offen gesetzt. -/
+/-- Ein Beispielinhalt: eine Website ohne Ausnahme, mit allen Tatsachen auf „nein“ und lit j auf „nein“ gesetzt. -/
 def beispielInhalt (veroeffentlicht aenderung : Datum) : Inhalt :=
   { art := .website, veroeffentlicht := veroeffentlicht, letzteAenderung := aenderung,
     vorInkrafttretenVeroeffentlicht := false, buerodatei := false, laufendBenoetigt := false,
     aufgezeichnet := false, live := false, geschlossen := false, grundlegendUeberarbeitet := false,
-    archiv := false, unverhaeltnismaessig := .nein }
+    archiv := false, andereAusnahme := .nein, unverhaeltnismaessig := .nein }
 
 /-- Beispiel: Die Stichtage sind scharf. Ein Archiv, zuletzt am 23. September 2019 geändert, ist ausgenommen; am 24. September
     2019 nicht mehr. -/
@@ -207,5 +218,21 @@ example : (({ beispielInhalt ⟨2019, 9, 22⟩ ⟨2019, 9, 22⟩ with geschlosse
     Sonntag; ob die Frist auf den 1. März rückt, ist offen. Antwort am 28. Februar: `ja`; am 1. März: `offen`. -/
 example : antwortInFrist ⟨2026, 12, 29⟩ ⟨2027, 2, 28⟩ = .ja := by decide
 example : antwortInFrist ⟨2026, 12, 29⟩ ⟨2027, 3, 1⟩ = .offen := by decide
+
+/-- Beispiel: Bürodatei am Stichtag 23. September 2018 ist nicht ausgenommen (lit a: „vor“ dem Stichtag). -/
+example : (({ beispielInhalt ⟨2018, 9, 23⟩ ⟨2018, 9, 23⟩ with buerodatei := true })).ausnahmeDatum = false := by decide
+/-- Beispiel: Aufgezeichnetes Medium vor dem 23. September 2020 ausgenommen, am Stichtag nicht. -/
+example : (({ beispielInhalt ⟨2020, 9, 22⟩ ⟨2020, 9, 22⟩ with aufgezeichnet := true })).ausnahmeDatum = true := by decide
+example : (({ beispielInhalt ⟨2020, 9, 23⟩ ⟨2020, 9, 23⟩ with aufgezeichnet := true })).ausnahmeDatum = false := by decide
+/-- Beispiel: Mobile Anwendung: Anforderungen ab dem 23. Juni 2021 (§ 10 Z 3). -/
+example : (({ beispielInhalt ⟨2019, 1, 1⟩ ⟨2019, 1, 1⟩ with art := .mobileApp })).pflicht ⟨2021, 6, 22⟩ = .nein := by decide
+example : (({ beispielInhalt ⟨2019, 1, 1⟩ ⟨2019, 1, 1⟩ with art := .mobileApp })).pflicht ⟨2021, 6, 23⟩ = .ja := by decide
+/-- Beispiel: Eine andere Ausnahme (lit d, e, f, h) schlägt die Pflicht; `offen` lässt sie offen. -/
+example : (({ beispielInhalt ⟨2019, 10, 1⟩ ⟨2019, 10, 1⟩ with andereAusnahme := .ja })).pflicht ⟨2026, 12, 29⟩ = .nein := by decide
+example : (({ beispielInhalt ⟨2019, 10, 1⟩ ⟨2019, 10, 1⟩ with andereAusnahme := .offen })).pflicht ⟨2026, 12, 29⟩ = .offen := by decide
+/-- Beispiel: Nach dem Ende ist eine Antwort bis 14 Tage später `offen`, danach `nein`. Im Frühjahr 2020 bleibt es `offen`. -/
+example : antwortInFrist ⟨2026, 12, 29⟩ ⟨2027, 3, 14⟩ = .offen := by decide
+example : antwortInFrist ⟨2026, 12, 29⟩ ⟨2027, 3, 20⟩ = .nein := by decide
+example : antwortInFrist ⟨2020, 3, 1⟩ ⟨2020, 6, 1⟩ = .offen := by decide
 
 end AustrianLawLean.WZG
