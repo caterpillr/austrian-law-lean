@@ -5,21 +5,21 @@ import AustrianLawLean.Grundlagen.Wertung
 # Bundes-Umwelthaftungsgesetz: Anwendungsbereich, Kostenbefreiung, Strafrahmen, Übergang
 
 Fassung: RIS, Bundes-Umwelthaftungsgesetz (Gesetzesnummer `20006304`), Gesamttext in Kraft am 29. Dezember 2026
-(Abruf 29. 12. 2026, 01:51, Zwischenspeicher `state/topics/bundes-gleichstellung-senioren-1/Bund-20006304.txt`).
+(Abruf 29. 12. 2026, Gesamttext).
 Fassung: § 2 (`NOR40134812`), seit 29. Dezember 2011
 Fassung: § 3 (`NOR40105864`), seit 20. Juni 2009
 Fassung: § 8 (`NOR40151695`), seit 1. Jänner 2014 (Abs 3 gleich wie seit 20. Juni 2009, siehe unten)
 Fassung: § 14 (`NOR40105875`), seit 20. Juni 2009
-Fassung: § 18 (`NOR40209169`), seit 23. November 2018 (Z 1 bis 3 gleich wie in der Vorfassung `NOR40105879`, bis 22. November 2018)
+Fassung: § 18 (`NOR40209169`), seit 23. November 2018 (Z 1 bis 3 gleich wie in der Vorfassung bis 22. November 2018)
 
 ## Geltungsbeginn
 
-Das Gesetz gilt seit 20. Juni 2009: Der Leserbericht zur Vorfassung (`NOR40105879`, Kopf) nennt BGBl. I Nr. 55/2009 mit
+Das Gesetz gilt seit 20. Juni 2009: Die Vorfassung bis 22. November 2018 nennt BGBl. I Nr. 55/2009 mit
 Inkrafttreten 20. Juni 2009. Für Schäden durch Emissionen vor diesem Tag sagt § 18 Z 1, dass das Gesetz nicht anzuwenden ist.
 Die Strafbestimmung § 14 steht im RIS ohne frühere Fassung. Der Wortlaut von § 8 Abs 3 (Z 1, Z 2 und Schlussteil) ist in den
-Fassungen 2009 bis 2011 (`NOR40105869`), 2011 bis 2013 (`NOR40134813`) und seit 2014 (`NOR40151695`) gleich, geprüft durch
+Fassungen 2009 bis 2011, 2011 bis 2013 und seit 2014 (`NOR40151695`) gleich, geprüft durch
 Vergleich der Texte; geändert hat sich nur § 8 Abs 5 (Rechtsnachfolger). § 18 Z 1 bis 3 sind gleich wie in der Vorfassung
-bis 22. November 2018 (Leserbericht). Der Schlussteil des § 18 ist in der Vorfassung nicht verglichen.
+bis 22. November 2018 (Vergleich der Texte). Der Schlussteil des § 18 ist in der Vorfassung nicht verglichen.
 
 ## Was der Text sagt
 
@@ -53,7 +53,8 @@ oder Vorfällen mehr als 30 Jahre vergangen sind“ (Z 3).
 * **Inkrafttreten:** 20. Juni 2009 (Fassungsdatum des RIS). Eingabe ist das Datum der Emission, nicht das des Schadens.
 * **„Mehr als 30 Jahre“:** Am Jahrestag selbst sind 30 Jahre noch nicht „mehr als 30 Jahre vergangen“. Gezählt wird mit
   `Datum.plusJahre` (gleicher Monat und Tag, Schaltjahr-Regel des Grundlagenmoduls). Das ist eine Zählweise, kein Wortlaut.
-* **„Unzweifelhaft beendet“** (§ 18 Z 2) ist eine Tatfrage mit Beweismaß: Eingabe `Wertung`, Voreinstellung `offen`.
+* **„Unzweifelhaft beendet“** (§ 18 Z 2): Eingabe `taetigkeitVorInkraftBeendet`. `ja` = nachgewiesen; `nein` oder Zweifel = nicht nachgewiesen (Beweislast zugunsten des Fortbestehens, KLVwG-691/6/2016); `offen` = noch nicht geprüft. Keine Voreinstellung.
+* **Prüfungstag** (§ 18 Z 3): Die Eingabe `heute` ist der Tag der Prüfung; der Text nennt keinen Tag (Annahme).
 * **Nachweis** (§ 8 Abs 3) ist eine Eingabe mit Beweisergebnis: `ja` heißt „nachgewiesen“, `offen` heißt „noch nicht entschieden“.
 * **Behördenauftrag** (§ 8 Abs 3 Z 2) ist eine Tatsache: Ein Auftrag oder eine Anordnung liegt vor, wenn die Eingabe `ja` ist.
 * **Höchstbeträge** (§ 14): Die Beträge gelten in der Fassung seit 2009 unverändert (kein Fassungseintrag im RIS).
@@ -61,10 +62,13 @@ oder Vorfällen mehr als 30 Jahre vergangen sind“ (Z 3).
 
 ## Rechtsprechung
 
-Gesucht am 29. Dezember 2026 nach dem Titel „Bundes-Umwelthaftungsgesetz“ in Vwgh, Lvwg und Vfgh (vorab, Titelsuche): kein
-Treffer. In der Justiz (Leserbericht vom 29. 12. 2026, Nr. 7 und 8): kein Treffer zum Titel und keiner zu „Umwelthaftung Übergangsbestimmung“.
-Ein Treffer (OGH 11 Ob 214/22k, 20. 9. 2023) nennt das Wort „Umwelthaftungsgesetz“ nur für ein Landesgesetz, nicht für dieses Bundesgesetz.
-Nicht gesucht: Bvwg; Vwgh und Vfgh mit „UHG § 18“. Ein Rechtssatz wird in diesem Modul nicht angeführt.
+Titelsuche am 29. Dezember 2026 in Vwgh, Lvwg und Vfgh: kein Treffer zum Titel. Justiz: kein Treffer zum Titel und keiner zu
+‚Umwelthaftung Übergangsbestimmung‘. Ein OGH-Treffer (11 Ob 214/22k, 20. 9. 2023) nennt das Wort nur für ein Landesgesetz.
+Einschlägig ist der Beschluss des Landesverwaltungsgerichts Kärnten KLVwG-691/6/2016 (27. 10. 2016) zu § 18 Z 1 und Z 2 sowie
+§ 2 Abs 2: Das Wort „unzweifelhaft“ in § 18 Z 2 ist nach diesem Beschluss eine Beweislastregelung zugunsten des Fortbestehens der
+Tätigkeit. Daraus folgt die Eingabe oben: Zweifel gelten als nicht nachgewiesen. Der Beschluss ist ein Landesverwaltungsgericht,
+kein Höchstgericht, und ist nur in den für diese Frage nötigen Teilen gelesen. Nicht gelesen und nicht angeführt sind weitere
+Entscheidungen zu B-UHG (VwGH, Lvwg 2019). Bvwg: kein Treffer (Abfrage am 29. 12. 2026).
 
 ## Befunde
 
@@ -117,7 +121,7 @@ def mehrAlsDreissigJahre (emission heute : Datum) : Bool :=
     @key 20006304/p18/z1
     @key 20006304/p18/z2
     @key 20006304/p18/z3 -/
-def uebergangsausschluss (emission heute : Datum) (taetigkeitVorInkraftBeendet : Wertung) : Wertung :=
+def uebergangAnwendbar (emission heute : Datum) (taetigkeitVorInkraftBeendet : Wertung) : Wertung :=
   if Datum.lt emission inkrafttreten then nein
   else if mehrAlsDreissigJahre emission heute then nein
   else nicht taetigkeitVorInkraftBeendet
@@ -126,8 +130,8 @@ def uebergangsausschluss (emission heute : Datum) (taetigkeitVorInkraftBeendet :
     @key 20006304/p18/z1 -/
 theorem vor_inkraft_ausgeschlossen (emission heute : Datum) (t : Wertung)
     (h : Datum.lt emission inkrafttreten = true) :
-    uebergangsausschluss emission heute t = nein := by
-  simp [uebergangsausschluss, h]
+    uebergangAnwendbar emission heute t = nein := by
+  simp [uebergangAnwendbar, h]
 
 /-- Satz: Am Jahrestag der Emission ist die 30-Jahre-Grenze des § 18 Z 3 noch nicht überschritten,
     am Tag danach schon (Zählweise: Annahme im Kopf). Beispiel: Emission am 1. März 2010.
@@ -139,15 +143,15 @@ theorem dreissig_jahre_am_jahrestag :
 
 /-- Beispiel (nicht leer): Eine Emission am 1. März 2010, Stand 2. März 2040, Tätigkeit beendet ist `offen`:
     das Ergebnis ist `nein`, weil Z 3 feststeht. -/
-example : uebergangsausschluss ⟨2010, 3, 1⟩ ⟨2040, 3, 2⟩ offen = nein := by
+example : uebergangAnwendbar ⟨2010, 3, 1⟩ ⟨2040, 3, 2⟩ offen = nein := by
   decide
 
 /-- Beispiel (nicht leer): Emission 1. Juli 2012, Tätigkeit nachweislich vor dem 20. Juni 2009 beendet, Stand 2026: `nein`. -/
-example : uebergangsausschluss ⟨2012, 7, 1⟩ ⟨2026, 12, 29⟩ ja = nein := by
+example : uebergangAnwendbar ⟨2012, 7, 1⟩ ⟨2026, 12, 29⟩ ja = nein := by
   decide
 
 /-- Beispiel (nicht leer): Emission 1. Juli 2012, Tätigkeit nicht beendet, Stand 2026: `ja`. -/
-example : uebergangsausschluss ⟨2012, 7, 1⟩ ⟨2026, 12, 29⟩ nein = ja := by
+example : uebergangAnwendbar ⟨2012, 7, 1⟩ ⟨2026, 12, 29⟩ nein = ja := by
   decide
 
 /-- § 2 Abs 2: Ohne festgestellten Zusammenhang ist das Gesetz bei unklar abgegrenzter Verschmutzung nicht anzuwenden.
@@ -182,6 +186,7 @@ example : ausgenommen nein ja nein nein = ja := by
     `behoerdenAuftrag` und `nichtEigeneEmission` bilden Z 2 zusammen. `ja` heißt „Kosten nicht zu tragen“.
     @key 20006304/p8/abs3/z1
     @key 20006304/p8/abs3/z2
+    @key 20006304/p8/abs3/s1
     @nicht-modelliert 20006304/p8/abs1: Kostenumfang nach § 4 Z 12 und Verordnungsermächtigung; kein Betrag im Gesetz
     @nicht-modelliert 20006304/p8/abs2: Sicherheitsleistung in Höhe des geschätzten Aufwands; kein Ergebnis über eine Schwelle
     @nicht-modelliert 20006304/p8/abs4: Rechtsnachfolge bei Gesamtrechtsnachfolge; Rechtsfolge ohne Schwelle
@@ -264,16 +269,16 @@ theorem gerichtlich_nicht_nach_gesetz : strafbarNachGesetz ja = nein := rfl
 theorem gerichtlich_offen_bleibt_offen : strafbarNachGesetz offen = offen := rfl
 
 /-- Randtag (nach dem Modell nachgerechnet): Die Emission am letzten Tag vor dem Inkrafttreten ist ausgeschlossen, am ersten Tag nicht. -/
-example : uebergangsausschluss ⟨2009, 6, 19⟩ ⟨2026, 12, 29⟩ nein = nein := by
+example : uebergangAnwendbar ⟨2009, 6, 19⟩ ⟨2026, 12, 29⟩ nein = nein := by
   decide
 
 /-- Randtag (nach dem Modell nachgerechnet): Die Emission am Tag des Inkrafttreten ist nicht ausgeschlossen. -/
-example : uebergangsausschluss ⟨2009, 6, 20⟩ ⟨2026, 12, 29⟩ nein = ja := by
+example : uebergangAnwendbar ⟨2009, 6, 20⟩ ⟨2026, 12, 29⟩ nein = ja := by
   decide
 
 /-- Randtag (nach dem Modell nachgerechnet): Am 30. Jahrestag (20. Juni 2039) ist die Frist des § 18 Z 3 noch nicht überschritten, am 21. Juni 2039 schon. -/
-example : uebergangsausschluss ⟨2009, 6, 20⟩ ⟨2039, 6, 20⟩ nein = ja ∧
-    uebergangsausschluss ⟨2009, 6, 20⟩ ⟨2039, 6, 21⟩ nein = nein := by
+example : uebergangAnwendbar ⟨2009, 6, 20⟩ ⟨2039, 6, 20⟩ nein = ja ∧
+    uebergangAnwendbar ⟨2009, 6, 20⟩ ⟨2039, 6, 21⟩ nein = nein := by
   decide
 
 end AustrianLawLean.BUHG
