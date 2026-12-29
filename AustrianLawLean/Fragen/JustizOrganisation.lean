@@ -1,11 +1,12 @@
 import AustrianLawLean.RPflG.Vorstellung
 import AustrianLawLean.RPflG.Verlassenschaft
+import AustrianLawLean.RPflG.Wirkungskreis
 import AustrianLawLean.StAGDV.Aufbewahrung
 
 /-!
 # Fragen: Rechtspfleger, Verlassenschaft und Aufbewahrung bei der Staatsanwaltschaft
 
-Beispielfragen an die Module `RPflG.Vorstellung`, `RPflG.Verlassenschaft` und `StAGDV.Aufbewahrung`. Die Antworten gelten für die Fassungen
+Beispielfragen an die Module `RPflG.Vorstellung`, `RPflG.Verlassenschaft`, `RPflG.Wirkungskreis` und `StAGDV.Aufbewahrung`. Die Antworten gelten für die Fassungen
 vom 30. Dezember 2026 (Stichtage im Kopf der Module). Keine Rechtsauskunft. Siehe README.
 -/
 
@@ -16,6 +17,7 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Fristende (kalender2026)
 open AustrianLawLean.RPflG.Vorstellung (vorstellungRechtzeitig)
 open AustrianLawLean.RPflG.Verlassenschaft (Verlassenschaft Zustaendigkeit zustaendigkeit)
+open AustrianLawLean.RPflG.Wirkungskreis (musterOhneVorbehalt zustaendigPflegschaft zustaendigFirmenbuch zustaendigVerwahrnis)
 open AustrianLawLean.StAGDV.Aufbewahrung (Art Ausscheiden ausscheiden beginnAktenlager)
 
 /-- **Frage:** Der Rechtspfleger hat in Österreich am Montag, 2. März 2026, eine Entscheidung zugestellt. Kann ich dagegen am Montag, 16. März 2026,
@@ -46,9 +48,10 @@ theorem frage_verlassenschaft_unternehmer :
     zustaendigkeit (tagNr 2026 6 1) ⟨some 1000000, false, false, .offen⟩ = .offen := by
   decide
 
-/-- **Frage:** Wie lange hebt eine Staatsanwaltschaft in Österreich ihre Akten auf?
-    **Antwort:** Das ist grundsätzlich dreißig Jahre (Art. 1 § 27 Abs 1 StAG-DV). Unterlagen über eine Strafsache, bei der kein Ermittlungsverfahren
-    eingeleitet oder das Verfahren ohne Ermittlung eingestellt wurde, dürfen schon nach zehn Jahren ausgeschieden werden (Abs 3 Z 1); die Ermittlungsakten selbst nennt das nicht. Unterlagen von geschichtlichem, wissenschaftlichem oder politischem Interesse bleiben dauernd (§ 28 Abs 1 Z 1).
+/-- **Frage:** Hebt eine Staatsanwaltschaft in Österreich ihre Akten dreißig Jahre lang auf?
+    **Antwort:** Ja, grundsätzlich (Art. 1 § 27 Abs 1 StAG-DV). Unterlagen über eine Strafsache, bei der kein Ermittlungsverfahren
+    eingeleitet oder das Verfahren ohne Ermittlung eingestellt wurde, dürfen schon nach zehn Jahren ausgeschieden werden (Abs 3 Z 1). Unterlagen von
+    geschichtlichem, wissenschaftlichem oder politischem Interesse bleiben dauernd (§ 28 Abs 1 Z 1 StAG-DV).
 -/
 theorem frage_aufbewahrung_dauer :
     ausscheiden (tagNr 2026 12 29) .allgemein (beginnAktenlager ⟨2016, 5, 10⟩) .nein false = .pflichtAb ⟨2047, 1, 1⟩ ∧
@@ -62,6 +65,45 @@ theorem frage_aufbewahrung_dauer :
 theorem frage_aufbewahrung_berichte :
     ausscheiden (tagNr 2026 12 29) .sechsJahre ⟨2017, 1, 1⟩ .nein false = .erlaubtAb ⟨2023, 1, 1⟩ ∧
     ausscheiden (tagNr 2015 11 27) .sechsJahre ⟨2010, 1, 1⟩ .nein false = .fassungNichtModelliert := by
+  decide
+
+/-- **Frage:** Sie streiten in Österreich um die Obsorge für Ihr Kind. Entscheidet darüber eine Rechtspflegerin oder ein Rechtspfleger?
+    **Antwort:** Nein, über Obsorge und persönliche Kontakte entscheidet die Richterin oder der Richter (§ 19 Abs 2 Z 2 RPflG).
+-/
+theorem frage_rpfl_obsorge :
+    zustaendigPflegschaft (tagNr 2026 6 1) ⟨.obsorgeOderKontakte, false, .offen, musterOhneVorbehalt⟩ = .richter := by
+  decide
+
+/-- **Frage:** Sie sind in Österreich volljährig und wollen Unterhalt von Ihrem Vater. Ist dafür der Rechtspfleger zuständig?
+    **Antwort:** Ja, grundsätzlich (§ 19 Abs 1 Z 4 RPflG). Die Richterin oder der Richter entscheidet etwa dann, wenn ausländisches Recht anzuwenden ist
+    (§ 16 Abs 2 Z 6 RPflG), und kann eine Sache an sich ziehen (§ 9 RPflG).
+-/
+theorem frage_rpfl_unterhalt :
+    zustaendigPflegschaft (tagNr 2026 6 1) ⟨.unterhaltVolljaehriger, false, .offen, musterOhneVorbehalt⟩ = .rechtspfleger ∧
+    zustaendigPflegschaft (tagNr 2026 6 1) ⟨.unterhaltVolljaehriger, false, .offen, ⟨false, false, false, false, true⟩⟩ = .richter := by
+  decide
+
+/-- **Frage:** Ihr minderjähriges Kind hat in Österreich 180 000 Euro Vermögen. Überwacht ein Rechtspfleger die Verwaltung dieses Geldes?
+    **Antwort:** Nein, über 150 000 Euro ist das der Richterin oder dem Richter vorbehalten (§ 19 Abs 2 Z 4 RPflG).
+-/
+theorem frage_rpfl_kindesvermoegen :
+    zustaendigPflegschaft (tagNr 2026 6 1) ⟨.vermoegensueberwachung (some 18000000), false, .offen, musterOhneVorbehalt⟩ = .richter := by
+  decide
+
+/-- **Frage:** Sie gründen in Österreich eine GmbH mit 35 000 Euro Stammkapital. Trägt sie ein Rechtspfleger in das Firmenbuch ein?
+    **Antwort:** Ja, grundsätzlich; erst ab 100 000 Euro Stammkapital ist die erste Eintragung der Richterin oder dem Richter vorbehalten (§ 22 Abs 2 Z 1 lit b
+    RPflG).
+-/
+theorem frage_rpfl_gmbh :
+    zustaendigFirmenbuch (tagNr 2026 6 1) (.ersteEintragungGmbH (some 3500000)) musterOhneVorbehalt = .rechtspfleger ∧
+    zustaendigFirmenbuch (tagNr 2026 6 1) (.ersteEintragungGmbH (some 10000000)) musterOhneVorbehalt = .richter := by
+  decide
+
+/-- **Frage:** Ein österreichisches Gericht will eine hinterlegte Sache im Wert von 25 000 Euro einziehen. Macht das ein Rechtspfleger?
+    **Antwort:** Nein, der Rechtspfleger zieht nur Verwahrnisse bis 10 000 Euro Wert ein (§ 20 Abs 2 RPflG).
+-/
+theorem frage_rpfl_verwahrnis :
+    zustaendigVerwahrnis (tagNr 2026 6 1) (some 2500000) musterOhneVorbehalt = .richter := by
   decide
 
 end AustrianLawLean.Fragen.JustizOrganisation
