@@ -129,7 +129,8 @@ Fassungsdatum, Zeile „Fassung:“ mit § und `NOR…`), dann `## Rechtsprechun
   Registereintrag (A 3.2). Keine Platzhalter (`__`, `UNGELESEN`, `ZUORDNEN`).
 * Jede zitierte NOR-Nummer, auch Vorfassungen (`historisch`), steht in `stand/`.
 * **Spannungen** (A 4.8): Wortlaut und Rechtsprechung oder Materialien gehen belegt auseinander: `###`-Eintrag mit
-  **Art**, **Wortlaut**, **Rechtsprechung**, **Modell**; feststellen, nicht entscheiden. Reine Wortlautfragen als
+  **Art** (Ergänzung, Einschränkung, Analogie, Unionsrecht, Höchstgericht, Materialien, Gerichte, Novelle,
+  Verwaltungspraxis), **Wortlaut**, **Rechtsprechung**, **Modell**; feststellen, nicht entscheiden. Reine Wortlautfragen als
   Aufzählung unter fettem Satz. Fehler im Gesetzestext selbst: `site/fehler/` (A 4.8a).
 * In Code-Schrift nur existierende, eindeutige Deklarationen und Module; Parameter, Felder und Wörter wie `offen`,
   `besteht`, `nichtGeregelt` in Prosa und Spannungen als Text (Link-Prüfung; Ausnahmen `site/code-ohne-api.txt`).
@@ -151,7 +152,9 @@ Fassungsdatum, Zeile „Fassung:“ mit § und `NOR…`), dann `## Rechtsprechun
   `site/fristen.md`, `altersgrenzen.md`, `meldepflichten.md`, `betraege.md`, `aufbewahrung.md`, samt Ausnahmen, mit
   Satz. Der Bericht sagt, was ergänzt wurde oder warum nichts. Nicht in diese Dateien schreiben, sondern je Gesetz
   `site/beitraege/<seite>/<Gesetz>.md`, ein Modul im Übersichtsordner und `verify/beitraege/<seite>/<Gesetz>.json`
-  (Form: A 3 „Übersichtsseiten mitziehen“; Prüfung `verify/test_uebersicht_beitraege.py`).
+  (Form: A 3 „Übersichtsseiten mitziehen“; Vorlage zum Kopieren: `UrhG.md`/`.json` unter `fristen`, dazu
+  `Alltagsfristen/UrhG.lean`). Erst nach `integrieren.py` (die Dokumente müssen in `stand/` stehen)
+  `python3 verify/test_uebersicht_beitraege.py --summen` für die Prüfsummen, dann ohne Schalter prüfen.
   Links ab Wurzel; Fragenseiten-Namen aus der ganzen Überschrift.
 * Neues Gesetz: Gesetzesseite (`site/gesetze/liste.json`, `gesetze_gliederung.py abholen`, A 3 „Gesetzesseiten“) und
   `THEMA_GESETZ` in `site/build.py`. Neue ZPO- oder StPO-Module ändern die Verweisdiagramme (A 3d, 3.3).

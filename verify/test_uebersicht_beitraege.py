@@ -50,6 +50,7 @@ THEMEN = {"familieRecht": "Familie und Recht", "schuleAusbildung": "Schule und A
           "gesundheitKoerper": "Gesundheit und Körper", "waehlenStaat": "Wählen und Staat", "freizeit": "Freizeit",
           "geldPension": "Geld und Pension"}
 ADRESSE = re.compile(r"https://www\.ris\.bka\.gv\.at/Dokumente/(?:Bundes|Landes)normen/((?:NOR|L[A-Z]{2})\d+)/\1\.html"
+                     r"|https://www\.ris\.bka\.gv\.at/Dokumente/BgblAuth/(BGBLA_\d{4}_I{1,3}_\d+)/\2\.html"
                      r"|https://eur-lex\.europa\.eu/legal-content/DE/TXT/\?uri=CELEX:[0-9A-Z-]+")
 
 
