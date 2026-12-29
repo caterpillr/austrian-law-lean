@@ -12,19 +12,20 @@ Fassung: RIS, geltende Fassung am 29. Dezember 2026. § 26: LVB40038695 (seit de
 § 26 Abs 4 Vlbg. TZG: „Die Behörde ist vom Ausgang des Strafverfahrens in Kenntnis zu setzen.“
 
 Im Modell: Geldstrafe bis 7.300 Euro durch die Bezirkshauptmannschaft; der Versuch ist strafbar.
-Der Paragraph sagt nichts zur Ersatzfreiheitsstrafe, zum Verfall und zur Subsidiarität. Abs 4 ist eine Mitteilungspflicht
+Der Paragraph sagt nichts zur Ersatzfreiheitsstrafe, zum Verfall und zur Subsidiarität. Für die Ersatzfreiheitsstrafe gilt § 16
+Abs 2 VStG: höchstens zwei Wochen. Abs 4 ist eine Mitteilungspflicht
 an die Behörde und hier nicht modelliert.
 
 ## Geltungsbeginn
 
-Diese Fassung von § 26 gilt seit 4. September 2019 (RIS-Verzeichnis, Fassung am 29. Dezember 2026). Das RIS führt für § 26 keine frühere Fassung. Für Taten vor diesem Tag antwortet das Modell `nichtGeregelt`; was das frühere Gesetz bestimmte, ist nicht gelesen. Inkrafttreten und Übergangsbestimmungen des Gesetzes sind hier nicht geprüft.
+Diese Fassung von § 26 gilt seit 4. September 2019 (RIS-Verzeichnis, Fassung am 29. Dezember 2026). Das RIS führt für § 26 keine frühere Fassung. Für Taten vor diesem Tag antwortet das Modell `nichtGeregelt`; was das frühere Gesetz bestimmte, ist nicht gelesen. Anhängige Verwaltungsstrafverfahren bei Inkrafttreten regelt § 27 Abs 8 (nicht modelliert; das Modell antwortet für Taten vor diesem Tag nicht).
 
 ## Nicht modelliert
 
 * Die Tatbestände des Abs 1 (Buchstaben a bis x: Anerkennung, Zuchtprogramme, Meldungen, Besamung, Verpflichtungen nach der
   EU-Tierzuchtverordnung). Hier nicht gelesen.
-* Die Ersatzfreiheitsstrafe: im Gesetz nicht geregelt. Ob das Landes-Verwaltungsstrafrecht etwas bestimmt, ist nicht gelesen.
 * Die Mitteilungspflicht nach Abs 4 und die Strafbemessung im Einzelfall.
+* Die Vorschreibung von Kosten für Maßnahmen nach Art. 47 der Verordnung (EU) 2016/1012 neben der Verwaltungsstrafe (§ 20).
 
 Keine Rechtsauskunft. Siehe README.
 -/

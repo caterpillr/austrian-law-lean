@@ -7,21 +7,22 @@ Fassung: RIS, geltende Fassung am 29. Dezember 2026. § 19: LTI40042375 (seit de
 
 § 19 Abs 1 Tir. TZG 2019 (Auszug): „begeht eine Verwaltungsübertretung und ist von der Bezirksverwaltungsbehörde mit einer Geldstrafe bis zu 7.300,- Euro zu bestrafen.“
 
-§ 19 Abs 2 Tir. TZG 2019 (Auszug): „kann gegenüber jeder Person, der Samen, Eizellen oder Embryonen gehören, von der Bezirksverwaltungsbehörde ausgesprochen werden.“ Der Verfall erfasst zusätzlich Samen, der mit Erbfehlern behaftet ist.
+§ 19 Abs 2 Tir. TZG 2019 (Auszug): „Der Verfall von Samen, Eizellen oder Embryonen, die entgegen den Bestimmungen dieses Gesetzes oder von Verordnungen aufgrund dieses Gesetzes in Verkehr gebracht, abgegeben oder verwendet werden, und von Samen, der mit Erbfehlern behaftet ist, kann gegenüber jeder Person, der Samen, Eizellen oder Embryonen gehören, von der Bezirksverwaltungsbehörde ausgesprochen werden.“
 
 Im Modell: Geldstrafe bis 7.300 Euro durch die Bezirksverwaltungsbehörde, Verfall als Befugnis.
-Der Paragraph sagt nichts zur Ersatzfreiheitsstrafe, zum Versuch und zur Subsidiarität.
+Der Paragraph sagt nichts zur Ersatzfreiheitsstrafe, zum Versuch und zur Subsidiarität; insoweit gilt das VStG
+(`Tierzucht.Strafrahmen`): Ersatzfreiheitsstrafe höchstens zwei Wochen, Versuch nicht strafbar.
 
 ## Geltungsbeginn
 
-Diese Fassung von § 19 gilt seit 1. Mai 2019 (RIS-Verzeichnis, Fassung am 29. Dezember 2026). Das RIS führt für § 19 keine frühere Fassung. Für Taten vor diesem Tag antwortet das Modell `nichtGeregelt`; was das frühere Gesetz bestimmte, ist nicht gelesen. Inkrafttreten und Übergangsbestimmungen des Gesetzes sind hier nicht geprüft.
+Diese Fassung von § 19 gilt seit 1. Mai 2019 (RIS-Verzeichnis, Fassung am 29. Dezember 2026). Das RIS führt für § 19 keine frühere Fassung. Für Taten vor diesem Tag antwortet das Modell `nichtGeregelt`; was das frühere Gesetz bestimmte, ist nicht gelesen. Anhängige Verwaltungsstrafverfahren bei Inkrafttreten regelt § 21 Abs 8 (nicht modelliert; das Modell antwortet für Taten vor diesem Tag nicht).
 
 ## Nicht modelliert
 
 * Die Tatbestände des Abs 1 (Anerkennung, Zuchtprogramme, Anzeigepflichten, Besamung, Verpflichtungen nach der Verordnung (EU) 2016/1012).
   Hier nicht gelesen.
-* Die Ersatzfreiheitsstrafe und der Versuch: im Gesetz nicht geregelt. Ob das Landes-Verwaltungsstrafrecht etwas bestimmt, ist nicht gelesen.
 * Strafbemessung im Einzelfall und Verjährung.
+* Die Vorschreibung von Kosten für Maßnahmen nach Art. 47 der Verordnung (EU) 2016/1012 neben der Verwaltungsstrafe (§ 17).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -41,11 +42,11 @@ def strafparagraph : Strafparagraph where
   hoechstbetragEuro := .wert 7300
   ersatzfreiheitWochen := .schweigt "§ 19 nennt keine Ersatzfreiheitsstrafe"
   versuchStrafbar := .schweigt "§ 19 sagt nichts zum Versuch"
-  verfall := .wert true
+  verfall := .wert .rechtswidrigOderErbfehlerSamen
   subsidiaer := .schweigt "§ 19 enthält keine Subsidiaritätsklausel"
 
 /-- Beispiel: Der Verfall ist im Paragraphen eine Befugnis, der Versuch steht nicht drin. -/
-example : strafparagraph.verfall = .wert true ∧ strafparagraph.versuchStrafbar ≠ .wert true := by
+example : strafparagraph.verfall = .wert .rechtswidrigOderErbfehlerSamen ∧ strafparagraph.versuchStrafbar ≠ .wert true := by
   decide
 
 end AustrianLawLean.TirTZG

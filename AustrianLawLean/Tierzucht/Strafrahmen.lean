@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Geregelt
+import AustrianLawLean.VStG.Jugendliche58
 
 /-!
 # Landes-Tierzuchtgesetze: Strafrahmen
@@ -10,10 +11,14 @@ Strafparagraphen; hier steht nur, welche Angaben ein Strafparagraph macht und wa
 
 Fassung: RIS, geltende Fassungen am 29. Dezember 2026 (Dokumentnummern je Land im Kopf der Datei des Landes).
 
-Jedes Feld ist `Geregelt`: `wert` heißt, das Gesetz sagt es ausdrücklich; `schweigt` heißt, der Strafparagraph
-sagt dazu nichts. Ein Schweigen ist weder Null noch „nein“ und wird nicht aus einem anderen Gesetz ergänzt. Ob
-das Verwaltungsstrafrecht des Landes etwas anderes bestimmt, ist hier nicht gelesen (siehe „Nicht modelliert“
-in den Dateien der Länder).
+Jedes Feld ist `Geregelt`: `wert` heißt, der Strafparagraph sagt es selbst; `schweigt` heißt, er sagt dazu nichts.
+Was dann gilt, steht nicht in den Feldern, sondern in den Prüfungen: Das Verwaltungsstrafgesetz 1991 (VStG, Bundesrecht,
+Gesetzesnummer `10005770`) gilt auch für Übertretungen nach Landesgesetzen, soweit diese nichts anderes bestimmen.
+
+* **§ 8 VStG** (`NOR12063090`), Abs 1: „Sofern eine Verwaltungsvorschrift den Versuch einer Verwaltungsübertretung ausdrücklich für strafbar erklärt, unterliegt der Strafe, wer vorsätzlich eine zur wirklichen Ausübung führende Handlung unternimmt.“ Abs 2: „Wegen Versuches wird nicht bestraft, wer aus freien Stücken die Ausführung aufgibt oder verhindert oder den Erfolg abwendet.“
+* **§ 16 Abs 2 VStG** (`NOR12063098`): „Die Ersatzfreiheitsstrafe darf das Höchstmaß der für die Verwaltungsübertretung angedrohten Freiheitsstrafe und, wenn keine Freiheitsstrafe angedroht und nicht anderes bestimmt ist, zwei Wochen nicht übersteigen.“ Keiner der sieben Strafparagraphen droht eine Freiheitsstrafe an.
+* **§ 22 Abs 1 VStG** (`NOR40147707`): „Soweit die Verwaltungsvorschriften nicht anderes bestimmen, ist eine Tat als Verwaltungsübertretung nur dann strafbar, wenn sie nicht den Tatbestand einer in die Zuständigkeit der Gerichte fallenden strafbaren Handlung bildet.“
+* **§ 58 Abs 2 VStG:** Bei Jugendlichen ab 16 darf auch die Ersatzfreiheitsstrafe zwei Wochen nicht übersteigen (Modul `VStG.Jugendliche58`).
 
 ## Geltungsbeginn
 
@@ -41,6 +46,24 @@ inductive Strafbehoerde where
   | magistrat
   deriving DecidableEq, Repr
 
+/-- Was der Verfall nach dem Strafparagraphen erfasst. -/
+inductive VerfallUmfang where
+  /-- Samen, Eizellen oder Embryonen, die entgegen den Vorschriften in Verkehr gebracht, abgegeben oder verwendet
+  werden (Kärnten § 19 Abs 2). -/
+  | rechtswidrigVerwendet
+  /-- Dazu Samen, der mit Erbfehlern behaftet ist (Tirol § 19 Abs 2). -/
+  | rechtswidrigOderErbfehlerSamen
+  deriving DecidableEq, Repr
+
+/-- Der Gegenstand, um dessen Verfall es geht. -/
+inductive Gegenstand where
+  | samen
+  | eizelle
+  | embryo
+  /-- Alles andere (Tier, Gerät, Unterlage). -/
+  | sonstiges
+  deriving DecidableEq, Repr
+
 /-- Die Angaben eines Strafparagraphen eines Landes-Tierzuchtgesetzes. -/
 structure Strafparagraph where
   /-- Kurzname des Gesetzes, z. B. „K-TZG 2020“. -/
@@ -58,8 +81,8 @@ structure Strafparagraph where
   ersatzfreiheitWochen : Geregelt Nat
   /-- Der Versuch ist strafbar (`wert true`). -/
   versuchStrafbar : Geregelt Bool
-  /-- Der Verfall von Samen, Eizellen oder Embryonen kann ausgesprochen werden (`wert true`). -/
-  verfall : Geregelt Bool
+  /-- Was nach dem Strafparagraphen für verfallen erklärt werden kann. -/
+  verfall : Geregelt VerfallUmfang
   /-- Die Verwaltungsübertretung entfällt, soweit die Tat den Tatbestand einer gerichtlich strafbaren Handlung
   erfüllt (`wert true`). -/
   subsidiaer : Geregelt Bool
@@ -70,15 +93,13 @@ def nenntWert {α : Type} : Geregelt α → Bool
   | .wert _ => true
   | .schweigt _ => false
 
-/-- Ausgang einer Prüfung gegen einen Höchstbetrag oder eine Höchstdauer. `nichtGeregelt` heißt: der Paragraph
-nennt keine Grenze oder die Tat liegt vor dem Beginn dieser Fassung; das Modell rechnet keine Grenze ein (weder
-„zulässig“ noch „unzulässig“). -/
+/-- Ausgang einer Prüfung gegen einen Höchstbetrag oder eine Höchstdauer. `innerhalbGrenze` heißt nur, dass die
+Obergrenze eingehalten ist, nicht dass die Strafe richtig bemessen ist. `nichtGeregelt`: die Tat liegt vor dem Beginn
+dieser Fassung, oder das Modell kennt für den Fall keine Grenze. -/
 inductive Hoechstgrenze where
-  /-- Der Wert liegt innerhalb der Grenze. -/
-  | zulaessig
-  /-- Der Wert überschreitet die genannte Grenze. -/
+  | innerhalbGrenze
+  /-- Der Wert überschreitet die Grenze. -/
   | ueberschritten
-  /-- Der Paragraph nennt keine Grenze. -/
   | nichtGeregelt
   deriving DecidableEq, Repr
 
@@ -86,19 +107,68 @@ inductive Hoechstgrenze where
 def fassungsstand : Datum := { jahr := 2026, monat := 12, tag := 29 }
 
 /-- Prüft eine Geldstrafe in Euro, die für eine Tat am Tag `tat` verhängt wird, gegen den Höchstbetrag des
-Paragraphen. Vor dem Beginn der Fassung `nichtGeregelt`. -/
+Paragraphen. Die Mindeststrafe (§ 13 VStG) wird nicht geprüft. Vor dem Beginn der Fassung `nichtGeregelt`. -/
 def pruefeGeldstrafe (r : Strafparagraph) (tat : Datum) (euro : Nat) : Hoechstgrenze :=
   if tat.lt r.inkraft then .nichtGeregelt else
   match r.hoechstbetragEuro with
-  | .wert h => if euro ≤ h then .zulaessig else .ueberschritten
+  | .wert h => if euro ≤ h then .innerhalbGrenze else .ueberschritten
   | .schweigt _ => .nichtGeregelt
 
-/-- Prüft eine Ersatzfreiheitsstrafe in Wochen für eine Tat am Tag `tat` gegen die im Paragraphen genannte
-Höchstdauer. Vor dem Beginn der Fassung `nichtGeregelt`. -/
-def pruefeErsatzfreiheit (r : Strafparagraph) (tat : Datum) (wochen : Nat) : Hoechstgrenze :=
-  if tat.lt r.inkraft then .nichtGeregelt else
+/-- Höchstmaß der Ersatzfreiheitsstrafe in Tagen für Erwachsene: die Wochen des Paragraphen (er bestimmt dann
+„anderes“), sonst die zwei Wochen des § 16 Abs 2 VStG. -/
+def ersatzHoechstTage (r : Strafparagraph) : Nat :=
   match r.ersatzfreiheitWochen with
-  | .wert h => if wochen ≤ h then .zulaessig else .ueberschritten
+  | .wert w => 7 * w
+  | .schweigt _ => 14
+
+/-- Prüft eine Ersatzfreiheitsstrafe in Tagen für eine Tat am Tag `tat`, je nach Altersstufe des Täters zur Tatzeit.
+Ab 16 höchstens 14 Tage (§ 58 Abs 2 VStG), auch wo das Land drei Wochen nennt. Unter 16 sagt der Text nichts
+Ausdrückliches (siehe `VStG.Jugendliche58.ersatzfreiheitsstrafeImRahmen`), unter 14 ist die Tat nicht strafbar (§ 4
+VStG); beide Fälle geben `nichtGeregelt`. -/
+def pruefeErsatzfreiheit (r : Strafparagraph) (tat : Datum) (alter : VStG.Jugendliche58.Stufe) (tage : Nat) :
+    Hoechstgrenze :=
+  if tat.lt r.inkraft then .nichtGeregelt else
+  match alter with
+  | .erwachsen => if tage ≤ ersatzHoechstTage r then .innerhalbGrenze else .ueberschritten
+  | .ab16 => if tage ≤ Nat.min 14 (ersatzHoechstTage r) then .innerhalbGrenze else .ueberschritten
+  | .unter16 => .nichtGeregelt
+  | .unmuendig => .nichtGeregelt
+
+/-- Ob ein Versuch nach § 8 VStG der Strafe unterliegt: Der Paragraph erklärt ihn ausdrücklich für strafbar, der
+Täter handelt vorsätzlich, die Handlung führt zur wirklichen Ausübung, und er gibt nicht aus freien Stücken auf
+(oder verhindert die Ausführung oder wendet den Erfolg ab). Schweigt der Paragraph, ist die Antwort nein. `none` vor
+dem Beginn der Fassung. Schuldfähigkeit und Rechtfertigung werden nicht geprüft. -/
+def versuchErfasst (r : Strafparagraph) (tat : Datum) (vorsaetzlich zurAusfuehrungFuehrend freiwilligAbgestanden : Bool) :
+    Option Bool :=
+  if tat.lt r.inkraft then none else
+  some ((match r.versuchStrafbar with | .wert b => b | .schweigt _ => false) &&
+    vorsaetzlich && zurAusfuehrungFuehrend && !freiwilligAbgestanden)
+
+/-- Ob die Verwaltungsstrafbarkeit entfällt, weil die Tat den Tatbestand einer in die Zuständigkeit der Gerichte
+fallenden strafbaren Handlung bildet (§ 22 Abs 1 VStG; in Niederösterreich im Paragraphen wiederholt). Keines der
+sieben Gesetze bestimmt anderes. `none` vor dem Beginn der Fassung. -/
+def entfaelltWegenGericht (r : Strafparagraph) (tat : Datum) (gerichtlichStrafbar : Bool) : Option Bool :=
+  if tat.lt r.inkraft then none else some gerichtlichStrafbar
+
+/-- Ergebnis der Prüfung des Verfalls nach dem Strafparagraphen. -/
+inductive Verfall where
+  /-- Der Verfall „kann“ ausgesprochen werden: Ermessen der Behörde. -/
+  | imErmessen
+  /-- Der Verfall nach dem Strafparagraphen erfasst den Gegenstand nicht. -/
+  | nichtErfasst
+  /-- Der Paragraph sieht keinen Verfall vor, oder die Tat liegt vor dem Beginn der Fassung. -/
+  | nichtGeregelt
+  deriving DecidableEq, Repr
+
+/-- Verfall nach dem Strafparagraphen: nur Samen, Eizellen oder Embryonen, die entgegen den Vorschriften in Verkehr
+gebracht, abgegeben oder verwendet werden (`rechtswidrig`), in Tirol auch Samen mit Erbfehlern. -/
+def pruefeVerfall (r : Strafparagraph) (tat : Datum) (g : Gegenstand) (rechtswidrig erbfehler : Bool) : Verfall :=
+  if tat.lt r.inkraft then .nichtGeregelt else
+  match r.verfall with
   | .schweigt _ => .nichtGeregelt
+  | .wert u =>
+    if (g != .sonstiges && rechtswidrig) ||
+        (u == .rechtswidrigOderErbfehlerSamen && g == .samen && erbfehler) then .imErmessen
+    else .nichtErfasst
 
 end AustrianLawLean.Tierzucht

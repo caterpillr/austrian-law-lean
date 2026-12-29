@@ -12,18 +12,18 @@ Fassung: RIS, geltende Fassung am 29. Dezember 2026. § 22: LNO40049498 (seit de
 § 22 Abs 3 NÖ TZG 2020: „Die Strafgelder fließen dem Land zu.“
 
 Im Modell: Geldstrafe bis 7.300 Euro, Ersatzfreiheitsstrafe bis drei Wochen, Behörde nach Abs 2, Subsidiarität nach Abs 1.
-Der Paragraph sagt nichts zum Versuch und nichts zum Verfall.
+Der Paragraph sagt nichts zum Versuch und nichts zum Verfall; nach § 8 Abs 1 VStG ist der Versuch deshalb nicht strafbar.
 
 ## Geltungsbeginn
 
-Diese Fassung von § 22 gilt seit 18. August 2020 (RIS-Verzeichnis, Fassung am 29. Dezember 2026). Das RIS führt für § 22 keine frühere Fassung. Für Taten vor diesem Tag antwortet das Modell `nichtGeregelt`; was das frühere Gesetz bestimmte, ist nicht gelesen. Inkrafttreten und Übergangsbestimmungen des Gesetzes sind hier nicht geprüft.
+Diese Fassung von § 22 gilt seit 18. August 2020 (RIS-Verzeichnis, Fassung am 29. Dezember 2026). Das RIS führt für § 22 keine frühere Fassung. Für Taten vor diesem Tag antwortet das Modell `nichtGeregelt`; was das frühere Gesetz bestimmte, ist nicht gelesen. Anhängige Verwaltungsstrafverfahren bei Inkrafttreten regelt § 23 Abs 6 (nicht modelliert; das Modell antwortet für Taten vor diesem Tag nicht).
 
 ## Nicht modelliert
 
 * Die Tatbestände des Abs 1 (Ziffern 1 bis 27: Anerkennung, Zuchtprogramme, Meldepflichten, Besamung, Verpflichtungen nach der
   Verordnung (EU) 2016/1012). Hier nicht gelesen.
-* Der Versuch und der Verfall: im Gesetz nicht geregelt. Ob das Landes-Verwaltungsstrafrecht etwas bestimmt, ist nicht gelesen.
 * Die Strafbemessung im Einzelfall und die Verjährung.
+* Die Vorschreibung von Kosten für Maßnahmen nach Art. 47 der Verordnung (EU) 2016/1012 neben der Verwaltungsstrafe (§ 18).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -48,7 +48,7 @@ def strafparagraph : Strafparagraph where
   subsidiaer := .wert true
 
 /-- Beispiel: Die Ersatzfreiheitsstrafe ist im Text genannt, der Verfall nicht. -/
-example : strafparagraph.ersatzfreiheitWochen = .wert 3 ∧ strafparagraph.verfall ≠ .wert true := by
+example : strafparagraph.ersatzfreiheitWochen = .wert 3 ∧ strafparagraph.verfall ≠ .wert .rechtswidrigVerwendet := by
   decide
 
 end AustrianLawLean.NOeTZG

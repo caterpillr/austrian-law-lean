@@ -10,17 +10,17 @@ Fassung: RIS, geltende Fassung am 29. Dezember 2026. § 19: LWI40015620 (seit de
 § 19 Abs 2 Wr. TZG 2021: „Der Versuch ist strafbar.“
 
 Im Modell: Geldstrafe bis 7.300 Euro durch den Magistrat; der Versuch ist strafbar.
-Der Paragraph sagt nichts zur Ersatzfreiheitsstrafe, zum Verfall und zur Subsidiarität.
+Der Paragraph sagt nichts zur Ersatzfreiheitsstrafe, zum Verfall und zur Subsidiarität. Für die Ersatzfreiheitsstrafe gilt § 16
+Abs 2 VStG: höchstens zwei Wochen.
 
 ## Geltungsbeginn
 
-Diese Fassung von § 19 gilt seit 5. November 2022 (RIS-Verzeichnis, Fassung am 29. Dezember 2026). Das RIS führt für § 19 keine frühere Fassung. Für Taten vor diesem Tag antwortet das Modell `nichtGeregelt`; was das frühere Gesetz bestimmte, ist nicht gelesen. Inkrafttreten und Übergangsbestimmungen des Gesetzes sind hier nicht geprüft.
+Diese Fassung von § 19 gilt seit 5. November 2022 (RIS-Verzeichnis, Fassung am 29. Dezember 2026). Das RIS führt für § 19 keine frühere Fassung. Für Taten vor diesem Tag antwortet das Modell `nichtGeregelt`; was das frühere Gesetz bestimmte, ist nicht gelesen. Eine eigene Regel über anhängige Strafverfahren bei Inkrafttreten wurde im Gesetzestext nicht gefunden.
 
 ## Nicht modelliert
 
 * Die Tatbestände des Abs 1 (Ziffern 1 bis 26: Anerkennung, Zuchtprogramme, Meldungen, Besamung, Verpflichtungen nach der
   Verordnung (EU) 2016/1012). Hier nicht gelesen.
-* Die Ersatzfreiheitsstrafe: im Gesetz nicht geregelt. Ob das Landes-Verwaltungsstrafrecht etwas bestimmt, ist nicht gelesen.
 * Strafbemessung im Einzelfall und Verjährung.
 
 Keine Rechtsauskunft. Siehe README.
