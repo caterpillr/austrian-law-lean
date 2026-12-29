@@ -30,14 +30,14 @@ früherer § 101 war seit 1983 aufgehoben.
 
 ## Rechtsprechung
 
-Abgefragt am 23. Dezember 2026, Justiz: § 92c (6 Treffer, alle gelesen), § 92d (0), § 101 (6), § 101a (1). Nicht abgefragt: VwGH und VfGH.
+Abgefragt am 23. Dezember 2026, Justiz: § 92b (heute § 92c; 6 Treffer, alle gelesen), § 92c (heute § 92d; 0), § 101 (6), § 101a (1). Nicht abgefragt: VwGH und VfGH.
 Die vor 2022 ergangenen Sätze unter ‚§ 92b‘ betreffen den Gesellschaftsgerichtsstand, also den heutigen § 92d.
 
 * § 92c, OGH **RS0134717** (`ECLI:AT:OGH0002:2024:RS0134717`, 6Ob236/23h): »Das Recht auf Datenschutz ist ein Persönlichkeitsrecht.« Einordnung: Zum Begriff des Persönlichkeitsrechts; ob das Recht verletzt ist, ist Eingabe.
 * § 92c, OGH **RS0134715** (`ECLI:AT:OGH0002:2024:RS0134715`, 6Ob236/23h): »Für den von § 92b JN vorausgesetzten Bezug der Streitigkeit auf eine Verletzung von Persönlichkeitsrechten in einem elektronischen Kommunikationsnetz sind elektronische Verarbeitungs- und Speichervorgänge maßgeblich.« Einordnung: Die Verletzung muss sich auf elektronische Verarbeitungs- und Speichervorgänge beziehen; Eingabe zum Netz.
-* § 92d, OGH **RS0046436** (`ECLI:AT:OGH0002:1988:RS0046436`, 7Ob698/88): »Die Eigenzuständigkeit des § 51 Abs 1 Z 6 JN entspricht dem durch die ZVN 1983 neu geschaffenen Wahlgerichtsstand des § 92 b JN (hier: die Auflösung der Gesellschaft hat keinen Einfluß auf die Zuständigkeit).« Einordnung: Zum damaligen § 92c (heute § 92d): Er entspricht der Eigenzuständigkeit des § 51 Abs 1 Z 6.
+* § 92d, OGH **RS0046436** (`ECLI:AT:OGH0002:1988:RS0046436`, 7Ob698/88): »Die Eigenzuständigkeit des § 51 Abs 1 Z 6 JN entspricht dem durch die ZVN 1983 neu geschaffenen Wahlgerichtsstand des § 92 b JN (hier: die Auflösung der Gesellschaft hat keinen Einfluß auf die Zuständigkeit).« Einordnung: Zum damaligen § 92b (heute § 92d): Er entspricht der Eigenzuständigkeit des § 51 Abs 1 Z 6.
 * § 92d, OGH **RS0046398** (`ECLI:AT:OGH0002:1993:RS0046398`, 1Ob1669/93): »Auch ein Rechtsstreit betreffend die Haftung des Geschäftsführers eines persönlich haftenden Gesellschafters der Gesellschaft fällt unter § 51 Abs 1 Z 6 JN und damit unter § 92 b JN.« Einordnung: Reichweite des § 51 Abs 1 Z 6; die Einordnung als solche Streitigkeit ist Eingabe `Handelssachen.Tatbestand`.
-* § 92d, OGH **RS0046399** (`ECLI:AT:OGH0002:1993:RS0046399`, 1Ob1669/93): »Selbst wenn die zuständigkeitsbegründende gesellschaftsrechtliche Position in der Folge verloren geht, bleibt die örtliche Zuständigkeit des Gerichtes des Sitzes der Gesellschaft erhalten.« Einordnung: Zum damaligen § 92c: Der Sitzgerichtsstand bleibt, auch wenn die Stellung später verloren geht (Zeitpunkt, nicht gerechnet).
+* § 92d, OGH **RS0046399** (`ECLI:AT:OGH0002:1993:RS0046399`, 1Ob1669/93): »Selbst wenn die zuständigkeitsbegründende gesellschaftsrechtliche Position in der Folge verloren geht, bleibt die örtliche Zuständigkeit des Gerichtes des Sitzes der Gesellschaft erhalten.« Einordnung: Zum damaligen § 92b: Der Sitzgerichtsstand bleibt, auch wenn die Stellung später verloren geht (Zeitpunkt, nicht gerechnet).
 * § 92d, OGH **RS0116702** (`ECLI:AT:OGH0002:2002:RS0116702`, 4Ob169/02k): »Macht ein Gesellschafter gegen andere Gesellschafter einen Anspruch mit der Behauptung geltend, die Beklagten hätten ihn durch ihr treuwidriges und sittenwidriges Verhalten als Altgesellschafter geschädigt; sie seien - neben den anderen Altgesellschaftern - für die falschen Angaben in den für die Akquisition von Neugesellschaftern dienenden Unterlagen verantwortlich; die Einlagen der Neugesellschafter seien dazu bestimmt gewesen, eine qualifizierte Unterkapitalisierung der Gesellschaft zu beseitigen, dann fällt das jedenfalls unter den vom Gesetz verwendeten Begriff "verantwortlich gemacht hat", so dass der Zuständigkeitstatbestand des § 51 Abs 1 Z 6 und jener des § 92b JN gegeben ist.« Einordnung: Treuwidriges Verhalten von Altgesellschaftern fällt unter § 51 Abs 1 Z 6 und diesen Gerichtsstand; Eingabe.
 * § 101, OGH **RS0119721** (`ECLI:AT:OGH0002:2005:RS0119721`, 10Nc3/05f): »Gemäß dem durch die Zivilverfahrens-Novelle 2004, BGBl I 2004/128, neu geschaffenen Wahlgerichtsstand des § 101 JN ist für Rechtsstreitigkeiten aus einer Beförderung, die dem Übereinkommen vom 19. März 1956 über den Beförderungsvertrag im Internationalen Straßengüterverkehr (CMR) unterliegt, auch das Gericht zuständig, in dessen Sprengel der Ort der Übernahme des Gutes oder der für die Ablieferung des Gutes vorgesehene Ort liegt. Dieser Wahlgerichtsstand wurde zur Verfahrensvereinfachung und -beschleunigung sowie zur Vermeidung von Kosten geschaffen, um in jenen Fällen, in denen es nicht ohnedies ein (örtlich) zuständiges Gericht gibt, die Notwendigkeit einer Ordination durch den Obersten Gerichtshof zu vermeiden.« Einordnung: Zweck des § 101; die Regel selbst folgt dem Wortlaut.
 * § 101, OGH **RS0119645** (`ECLI:AT:OGH0002:2005:RS0119645`, 5Nc3/05v): »In Verfahren, in denen die Klage oder der verfahrenseinleitende Antrag nach dem 31. Dezember 2004 bei Gericht eingelangt ist, bestimmt das Gesetz selbst die örtliche Zuständigkeit für Klagen aus CMR, sodass sich eine Ordination erübrigt.« Einordnung: Für Klagen nach dem 31. Dezember 2004 keine Ordination nötig; bestätigt den Stichtag.
@@ -123,7 +123,7 @@ def netzGerichtsstand (klageAm : Datum) (persoenlichkeitsrechtVerletzt imElektro
   if Datum.lt klageAm zvn2022Klage then .nichtInKraft
   else angebotBei (persoenlichkeitsrechtVerletzt.und imElektronischenNetz) (eingetreten ++ droht)
 
-/-- Ab diesem Tag (Art XVII § 2 Abs 1 Z 12 ZVN 1983: Klagen nach dem 31. Dezember 1985) die Regel des heutigen § 92d, damals als § 92c. -/
+/-- Ab diesem Tag (Art XVII § 2 Abs 1 Z 12 ZVN 1983: Klagen nach dem 31. Dezember 1985) die Regel des heutigen § 92d, damals als § 92b. -/
 def par92dKlage : Datum := ⟨1986, 1, 1⟩
 
 /-- § 92d: die Streitigkeiten des § 51 Abs 1 Z 6 ohne Klagen gegen Dritte, am Sitz der Gesellschaft. `nichtInKraft` vor dem 1. Jänner 1986 heißt
@@ -139,13 +139,15 @@ def gesellschaftsGerichtsstand (klageAm : Datum) (arbeitsrechtssache : Bool) (st
 /-- Ab diesem Tag bei Gericht eingelangte Klagen: § 101 in der Fassung der Zivilverfahrens-Novelle 2004. -/
 def cmrKlage : Datum := ⟨2005, 1, 1⟩
 
-/-- § 92b (neu, Klagen nach dem 23. Dezember 2026): Klage auf Ersatz der Kosten oder des Schadens gegen einen Beklagten mit Wohnsitz außerhalb der EU aus einem missbräuchlichen Verfahren gegen öffentliche Beteiligung in einem Drittstaat: auch beim allgemeinen Gerichtsstand des Klägers.
+/-- § 92b (neu, Klagen nach dem 23. Dezember 2026): Klage auf Ersatz der Kosten oder des Schadens gegen einen Beklagten mit Wohnsitz außerhalb der EU aus einem missbräuchlichen Verfahren gegen öffentliche Beteiligung vor dem Gericht eines Drittstaats (`vorDrittstaatsgericht`; `verfahrenMissbraeuchlich` und `gegenOeffentlicheBeteiligung` sind getrennte Wertungen): auch beim allgemeinen Gerichtsstand des Klägers.
 @key 10001697/p92b/t1
 @key 10001697/p123/abs5/satz2 -/
-def drittstaatsGerichtsstand (klageAm : Datum) (klageAufErsatz beklagterAusserhalbEU : Bool) (verfahrenMissbraeuchlich : Wertung)
+def drittstaatsGerichtsstand (klageAm : Datum) (klageAufErsatz beklagterAusserhalbEU vorDrittstaatsgericht : Bool)
+    (verfahrenMissbraeuchlich gegenOeffentlicheBeteiligung : Wertung)
     (allgemeinerGerichtsstandDesKlaegers : Option Nat) : Angebot :=
   if Datum.lt klageAm slappKlage then .nichtInKraft
-  else if klageAufErsatz && beklagterAusserhalbEU then angebotBei verfahrenMissbraeuchlich allgemeinerGerichtsstandDesKlaegers.toList
+  else if klageAufErsatz && beklagterAusserhalbEU && vorDrittstaatsgericht then
+    angebotBei (verfahrenMissbraeuchlich.und gegenOeffentlicheBeteiligung) allgemeinerGerichtsstandDesKlaegers.toList
   else .keiner
 
 /-- § 101: Beförderung nach der CMR: auch das Gericht am Ort der Übernahme oder am für die Ablieferung vorgesehenen Ort. Die Orte
@@ -178,7 +180,7 @@ theorem jnNetzNebenSchaden :
     Wahlgerichtsstand.schadensGerichtsstaende .reinerVermoegensschaden [7] = [] ∧
       netzGerichtsstand ⟨2026, 3, 2⟩ .ja .ja [7] [] = .gerichte [7] := by decide
 
-/-- § 92d: Arbeitsrechtssachen und Klagen gegen Dritte sind ausgenommen; die Regel gleicht dem alten § 92c. -/
+/-- § 92d: Arbeitsrechtssachen und Klagen gegen Dritte sind ausgenommen; die Regel gleicht dem alten § 92b. -/
 theorem jnGesellschaftGleichAltemRecht :
     gesellschaftsGerichtsstand ⟨1986, 1, 1⟩ false .ja .nein (some 2) = .gerichte [2] ∧
       gesellschaftsGerichtsstand ⟨1985, 12, 31⟩ false .ja .nein (some 2) = .nichtInKraft ∧
@@ -207,12 +209,15 @@ theorem jnFlugBeideOrte :
 
 /-- § 92b: beide Seiten des Stichtags und jede Voraussetzung. -/
 theorem jnDrittstaatsGerichtsstand :
-    drittstaatsGerichtsstand ⟨2026, 12, 24⟩ true true .ja (some 4) = .gerichte [4] ∧
-      drittstaatsGerichtsstand ⟨2026, 12, 23⟩ true true .ja (some 4) = .nichtInKraft ∧
-      drittstaatsGerichtsstand ⟨2027, 1, 1⟩ false true .ja (some 4) = .keiner ∧
-      drittstaatsGerichtsstand ⟨2027, 1, 1⟩ true false .ja (some 4) = .keiner ∧
-      drittstaatsGerichtsstand ⟨2027, 1, 1⟩ true true .nein (some 4) = .keiner ∧
-      drittstaatsGerichtsstand ⟨2027, 1, 1⟩ true true .offen (some 4) = .offen ∧
-      drittstaatsGerichtsstand ⟨2027, 1, 1⟩ true true .ja none = .keiner := by decide
+    drittstaatsGerichtsstand ⟨2026, 12, 24⟩ true true true .ja .ja (some 4) = .gerichte [4] ∧
+      drittstaatsGerichtsstand ⟨2026, 12, 23⟩ true true true .ja .ja (some 4) = .nichtInKraft ∧
+      drittstaatsGerichtsstand ⟨2027, 1, 1⟩ false true true .ja .ja (some 4) = .keiner ∧
+      drittstaatsGerichtsstand ⟨2027, 1, 1⟩ true false true .ja .ja (some 4) = .keiner ∧
+      drittstaatsGerichtsstand ⟨2027, 1, 1⟩ true true false .ja .ja (some 4) = .keiner ∧
+      drittstaatsGerichtsstand ⟨2027, 1, 1⟩ true true true .nein .ja (some 4) = .keiner ∧
+      drittstaatsGerichtsstand ⟨2027, 1, 1⟩ true true true .ja .nein (some 4) = .keiner ∧
+      drittstaatsGerichtsstand ⟨2027, 1, 1⟩ true true true .offen .ja (some 4) = .offen ∧
+      drittstaatsGerichtsstand ⟨2027, 1, 1⟩ true true true .ja .offen (some 4) = .offen ∧
+      drittstaatsGerichtsstand ⟨2027, 1, 1⟩ true true true .ja .ja none = .keiner := by decide
 
 end AustrianLawLean.JN.WahlgerichtsstandNetzUndReise

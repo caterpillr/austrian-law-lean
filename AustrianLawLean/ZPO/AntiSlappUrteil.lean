@@ -44,7 +44,7 @@ Materialien: ErläutRV 720 BlgNR 28. GP, „Zu Z 6 (§ 408 Abs. 1)“ bis „Zu 
 
 **Rechtsprechung:** Keine gefunden. ErläutRV 720 BlgNR 28. GP, ‚Allgemeiner Teil‘: Art 8 brauche keine eigene Umsetzung, weil die §§ 235 ff die Rücknahme streng regeln.
 
-**Modell:** `geldstrafePflicht` verlangt, dass ein Urteil ergeht (Eingabe); ohne Urteil ist die Strafe ausgeschlossen. Ob das Unionsrecht eine andere Auslegung verlangt, entscheidet das Modell nicht.
+**Modell:** `geldstrafePflicht` verlangt, dass ein Urteil ergeht (Eingabe); ohne Urteil regelt § 423 nichts (`nichtGeregelt`). Ob das Unionsrecht eine andere Auslegung verlangt, entscheidet das Modell nicht.
 
 ### Feste Geldstrafe vom Dreifachen: verhältnismäßig?
 
@@ -67,7 +67,7 @@ Materialien: ErläutRV 720 BlgNR 28. GP, „Zu Z 6 (§ 408 Abs. 1)“ bis „Zu 
 
 * **Entschädigung (`entschaedigung_beispiele`, `alte_klage_nur_mutwillig`):** Für Klagen nach dem 23. Dezember 2026 genügt neben offenbarem Mutwillen auch eine missbräuchliche oder offensichtlich unbegründete Klage gegen öffentliche Beteiligung; davor nur der offenbare Mutwille.
 * **Vertretungskosten (`vertretungskosten_beispiele`):** Kosten der Rechtsvertretung kommen dazu, soweit sie nicht vom Kostenersatz gedeckt und nicht überhöht sind.
-* **Geldstrafe (`geldstrafe_dreifach`, `geldstrafe_beispiele`):** Die Strafe ist das Dreifache des Streitwerts, ohne Höchstbetrag und ohne Ermessen des Gerichts; bei 5 000 Euro Streitwert 15 000 Euro (Beispiel der Materialien). Ohne Urteil gibt es sie nach dem Wortlaut nicht.
+* **Geldstrafe (`geldstrafe_dreifach`, `geldstrafe_beispiele`):** Die Strafe ist das Dreifache des Streitwerts, ohne Höchstbetrag und ohne Ermessen des Gerichts; bei 5 000 Euro Streitwert 15 000 Euro (Beispiel der Materialien). Ohne Urteil sieht der Wortlaut sie nicht vor.
 * **Veröffentlichung (`veroeffentlichung_frist_beispiele`):** Der Antrag ist spätestens vier Wochen nach Rechtskraft zu stellen; fällt das Ende auf einen arbeitsfreien Tag, ist der nächste Werktag der letzte.
 
 **Annahmen:**
@@ -84,7 +84,7 @@ Materialien: ErläutRV 720 BlgNR 28. GP, „Zu Z 6 (§ 408 Abs. 1)“ bis „Zu 
 
 ## Mutationstest
 
-`tools/mutiere.py`: 61 Mutanten, 54 gültig, 47 getötet, 7 überlebt, 7 ungültig; jeder Satz hat einen brechenden Mutanten, jede Definition einen Killer. Die 7 Überlebenden vertauschen nur die Argumente von `Wertung.oder`, von `slappFeststellung` und von `tagesfristEnde` (Summe aus Ereignistag und Dauer); alle drei sind vertauschbar, also gleichwertig.
+`tools/mutiere.py`: 69 Mutanten, 64 gültig, 57 getötet, 7 überlebt, 5 ungültig; jeder Satz hat einen brechenden Mutanten, jede Definition einen Killer. Die 7 Überlebenden vertauschen nur die Argumente von `Wertung.oder`, von `slappFeststellung` und von `tagesfristEnde` (Summe aus Ereignistag und Dauer); alle drei sind vertauschbar, also gleichwertig.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -119,10 +119,11 @@ def vertretungskostenAnteil (klageEingebracht : Tag) (kosten abgedeckt ueberhoeh
 
 /-! ## Drittstaatsverfahren (§ 408a) -/
 
-/-- **§ 408a:** Kann das Gericht den Entschädigungsbetrag auch in einem inländischen Verfahren über eine Klage auf Ersatz der Kosten oder des Schadens bestimmen? Bei der Klage auf Ersatz, wenn das Drittstaatsverfahren gegen öffentliche Beteiligung missbräuchlich war oder die Klage dort nach inländischem Recht als offensichtlich unbegründet anzusehen ist: `besteht` (Befugnis).
+/-- **§ 408a:** Kann das Gericht den Entschädigungsbetrag auch in einem inländischen Verfahren über eine Klage auf Ersatz der Kosten oder des Schadens bestimmen? Bei der Klage auf Ersatz, wenn das Drittstaatsverfahren gegen öffentliche Beteiligung missbräuchlich war oder die Klage dort nach inländischem Recht als offensichtlich unbegründet anzusehen ist: `besteht` (Befugnis). „Nach § 408“: auf Antrag der siegenden Partei (§ 408 Abs 1); ohne Antrag oder Obsiegen `nichtGeregelt`.
     * @key 10001699/p408a/t1 -/
-def entschaedigung408a (klageEingebracht : Tag) (klageAufErsatz : Bool) (drittstaatVerfahrenMissbraeuchlich drittstaatKlageUnbegruendet : Wertung) : Ausgang :=
-  if neuesRecht klageEingebracht && klageAufErsatz then
+def entschaedigung408a (klageEingebracht : Tag) (klageAufErsatz antragDerSiegenden antragstellerObsiegt : Bool)
+    (drittstaatVerfahrenMissbraeuchlich drittstaatKlageUnbegruendet : Wertung) : Ausgang :=
+  if neuesRecht klageEingebracht && klageAufErsatz && antragDerSiegenden && antragstellerObsiegt then
     Ausgang.ausWertung (Wertung.oder drittstaatVerfahrenMissbraeuchlich drittstaatKlageUnbegruendet)
   else .nichtGeregelt
 
@@ -132,15 +133,12 @@ def entschaedigung408a (klageEingebracht : Tag) (klageAufErsatz : Bool) (drittst
 def slappFeststellung (offensichtlichUnbegruendetGegenBeteiligung missbraeuchlichGegenBeteiligung : Wertung) : Wertung :=
   Wertung.oder offensichtlichUnbegruendetGegenBeteiligung missbraeuchlichGegenBeteiligung
 
-/-- **§ 422 Abs 1 Satz 1:** Hat das Gericht dem Beklagten die Befugnis zur Veröffentlichung des Urteils zuzusprechen? Bei Klage nach dem 23. Dezember 2026, Antrag des Beklagten und festgestelltem Fall: `besteht` (Pflicht); fehlt eines, `ausgeschlossen`.
+/-- **§ 422 Abs 1 Satz 1:** Hat das Gericht dem Beklagten die Befugnis zur Veröffentlichung des Urteils zuzusprechen? Bei Klage nach dem 23. Dezember 2026, Antrag des Beklagten und festgestelltem Fall: `besteht` (Pflicht); sonst regelt der Satz nichts (`nichtGeregelt`).
     * @key 10001699/p422/abs1/satz1 -/
 def veroeffentlichungsbefugnis (klageEingebracht : Tag) (antragDesBeklagten : Bool) (unbegruendet missbrauch : Wertung) : Ausgang :=
   if neuesRecht klageEingebracht && antragDesBeklagten then
-    match slappFeststellung unbegruendet missbrauch with
-    | .ja => .besteht
-    | .nein => .ausgeschlossen
-    | .offen => .offen
-  else .ausgeschlossen
+    Ausgang.ausWertung (slappFeststellung unbegruendet missbrauch)
+  else .nichtGeregelt
 
 /-- **§ 422 Abs 2 Satz 1:** Letzter Tag für den Antrag: vier Wochen nach Rechtskraft des Urteils, als Parteifrist verschoben nach § 126 Abs 2.
     * @key 10001699/p422/abs2/satz1 -/
@@ -164,17 +162,19 @@ inductive Form422 where
 def formEntscheidung422 (antragNachSchlussDerVerhandlung : Bool) : Form422 :=
   if antragNachSchlussDerVerhandlung then .beschlussNachRechtskraft else .imUrteil
 
-/-- **§ 422 Abs 3 Satz 1:** Hat das Gericht erster Instanz die Veröffentlichungskosten festzusetzen und dem Kläger den Ersatz aufzutragen? Auf Antrag des Beklagten ja.
+/-- **§ 422 Abs 3 Satz 1:** Hat das Gericht erster Instanz die Veröffentlichungskosten festzusetzen und dem Kläger den Ersatz aufzutragen? Auf Antrag des Beklagten ja, wenn ihm die Befugnis zur Veröffentlichung zugesprochen ist (Abs 1); sonst `nichtGeregelt`.
     * @key 10001699/p422/abs3/satz1 -/
-def kostenfestsetzungPflicht (antragDesBeklagten : Bool) : Ausgang := if antragDesBeklagten then .besteht else .nichtGeregelt
+def kostenfestsetzungPflicht (befugnisZugesprochen antragDesBeklagten : Bool) : Ausgang :=
+  if befugnisZugesprochen && antragDesBeklagten then .besteht else .nichtGeregelt
 
-/-- **§ 422 Abs 3 Satz 2:** Kann das Gericht dem Kläger die Vorauszahlung binnen vier Wochen auftragen? Auf Antrag des Beklagten (Befugnis).
+/-- **§ 422 Abs 3 Satz 2:** Kann das Gericht dem Kläger die Vorauszahlung binnen vier Wochen auftragen? Auf Antrag des Beklagten, dem die Befugnis zugesprochen ist (Befugnis); sonst `nichtGeregelt`.
     * @key 10001699/p422/abs3/satz2 -/
-def vorauszahlungAuftragbar (antragDesBeklagten : Bool) : Ausgang := if antragDesBeklagten then .besteht else .nichtGeregelt
+def vorauszahlungAuftragbar (befugnisZugesprochen antragDesBeklagten : Bool) : Ausgang :=
+  if befugnisZugesprochen && antragDesBeklagten then .besteht else .nichtGeregelt
 
-/-- **§ 422 Abs 3 Satz 2:** Ende der Zahlungsfrist von vier Wochen nach dem Auftrag.
+/-- **§ 422 Abs 3 Satz 2:** Ende der Zahlungsfrist von vier Wochen ab Zustellung des Auftrags (§ 124: eine richterliche Frist beginnt mit der Zustellung, ohne Zustellbedarf mit der Verkündung).
     * @key 10001699/p422/abs3/satz2 -/
-def vorauszahlungsfristEnde (k : Fristkalender) (auftrag : Tag) : Tag := tagesfristEnde k auftrag 28
+def vorauszahlungsfristEnde (k : Fristkalender) (zustellung : Tag) : Tag := tagesfristEnde k zustellung 28
 
 /-- **§ 422 Abs 3 Satz 3:** Ist der Lauf der Veröffentlichungsfrist am Tag `tag` gehemmt? Ab dem Antrag auf Erlag der Kosten bis zum Einlangen der Vorauszahlung oder der Abweisung (`ende`): davor ausgeschlossen, dazwischen ja; der Tag `ende` selbst ist offen; danach ausgeschlossen. Ohne `ende` (noch offen) hemmt der Antrag fort.
     * @key 10001699/p422/abs3/satz3 -/
@@ -188,22 +188,19 @@ def fristGehemmt422 (antrag : Tag) (ende : Option Tag) (tag : Tag) : Ausgang :=
     * @key 10001699/p422/abs3/satz4 -/
 def mehrbetrag (vorauszahlung tatsaechlicheKosten : Nat) : Nat := vorauszahlung - tatsaechlicheKosten
 
-/-- **§ 422 Abs 4:** Hat der Medienunternehmer ohne unnötigen Aufschub zu veröffentlichen? Auf Grund eines rechtskräftigen Urteils oder eines anderen vollstreckbaren Exekutionstitels ja.
+/-- **§ 422 Abs 4:** Hat der Medienunternehmer ohne unnötigen Aufschub zu veröffentlichen? Auf Grund eines rechtskräftigen Urteils oder eines anderen vollstreckbaren Exekutionstitels ja, und zwar die Veröffentlichung, zu der der Titel nach Abs 1 befugt; ohne zugesprochene Befugnis `nichtGeregelt`.
     * @key 10001699/p422/abs4 -/
-def veroeffentlichungsPflichtMedium (rechtskraeftigesUrteil andererVollstreckbarerTitel : Bool) : Ausgang :=
-  if rechtskraeftigesUrteil || andererVollstreckbarerTitel then .besteht else .nichtGeregelt
+def veroeffentlichungsPflichtMedium (befugnisZugesprochen rechtskraeftigesUrteil andererVollstreckbarerTitel : Bool) : Ausgang :=
+  if befugnisZugesprochen && (rechtskraeftigesUrteil || andererVollstreckbarerTitel) then .besteht else .nichtGeregelt
 
 /-! ## Sanktion (§ 423) -/
 
-/-- **§ 423 Abs 1:** Hat das Gericht dem Kläger zugleich mit dem Urteil eine Geldstrafe aufzuerlegen? Bei Klage nach dem 23. Dezember 2026, ergehendem Urteil und festgestelltem Fall: `besteht` (Pflicht); sonst `ausgeschlossen`.
+/-- **§ 423 Abs 1:** Hat das Gericht dem Kläger zugleich mit dem Urteil eine Geldstrafe aufzuerlegen? Bei Klage nach dem 23. Dezember 2026, ergehendem Urteil und festgestelltem Fall: `besteht` (Pflicht); sonst regelt der Absatz nichts (`nichtGeregelt`).
     * @key 10001699/p423/abs1 -/
 def geldstrafePflicht (klageEingebracht : Tag) (urteilErgeht : Bool) (unbegruendet missbrauch : Wertung) : Ausgang :=
   if neuesRecht klageEingebracht && urteilErgeht then
-    match slappFeststellung unbegruendet missbrauch with
-    | .ja => .besteht
-    | .nein => .ausgeschlossen
-    | .offen => .offen
-  else .ausgeschlossen
+    Ausgang.ausWertung (slappFeststellung unbegruendet missbrauch)
+  else .nichtGeregelt
 
 /-- **§ 423 Abs 2:** Die Höhe der Geldstrafe in Cent: das Dreifache des Streitwerts.
     * @key 10001699/p423/abs2 -/
@@ -240,21 +237,28 @@ theorem vertretungskosten_beispiele :
     vertretungskostenAnteil (tagNr 2026 12 23) 1000000 0 0 = none := by decide +kernel
 
 theorem drittstaat_beispiele :
-    entschaedigung408a (tagNr 2027 1 1) true .ja .nein = .besteht ∧ entschaedigung408a (tagNr 2027 1 1) true .nein .ja = .besteht ∧
-    entschaedigung408a (tagNr 2027 1 1) true .nein .nein = .nichtGeregelt ∧ entschaedigung408a (tagNr 2027 1 1) true .offen .nein = .offen ∧
-    entschaedigung408a (tagNr 2027 1 1) false .ja .ja = .nichtGeregelt ∧ entschaedigung408a (tagNr 2026 12 23) true .ja .ja = .nichtGeregelt := by
+    entschaedigung408a (tagNr 2027 1 1) true true true .ja .nein = .besteht ∧
+    entschaedigung408a (tagNr 2027 1 1) true true true .nein .ja = .besteht ∧
+    entschaedigung408a (tagNr 2027 1 1) true true true .nein .nein = .nichtGeregelt ∧
+    entschaedigung408a (tagNr 2027 1 1) true true true .offen .nein = .offen ∧
+    entschaedigung408a (tagNr 2027 1 1) false true true .ja .ja = .nichtGeregelt ∧
+    entschaedigung408a (tagNr 2027 1 1) true false true .ja .ja = .nichtGeregelt ∧
+    entschaedigung408a (tagNr 2027 1 1) true true false .ja .ja = .nichtGeregelt ∧
+    entschaedigung408a (tagNr 2026 12 23) true true true .ja .ja = .nichtGeregelt := by
   decide +kernel
 
 theorem veroeffentlichung_beispiele :
     veroeffentlichungsbefugnis (tagNr 2027 1 1) true .ja .nein = .besteht ∧ veroeffentlichungsbefugnis (tagNr 2027 1 1) true .nein .ja = .besteht ∧
-    veroeffentlichungsbefugnis (tagNr 2027 1 1) true .nein .nein = .ausgeschlossen ∧ veroeffentlichungsbefugnis (tagNr 2027 1 1) true .offen .nein = .offen ∧
-    veroeffentlichungsbefugnis (tagNr 2027 1 1) false .ja .ja = .ausgeschlossen ∧ veroeffentlichungsbefugnis (tagNr 2026 12 23) true .ja .ja = .ausgeschlossen ∧
+    veroeffentlichungsbefugnis (tagNr 2027 1 1) true .nein .nein = .nichtGeregelt ∧ veroeffentlichungsbefugnis (tagNr 2027 1 1) true .offen .nein = .offen ∧
+    veroeffentlichungsbefugnis (tagNr 2027 1 1) false .ja .ja = .nichtGeregelt ∧ veroeffentlichungsbefugnis (tagNr 2026 12 23) true .ja .ja = .nichtGeregelt ∧
     formEntscheidung422 true = .beschlussNachRechtskraft ∧ formEntscheidung422 false = .imUrteil ∧
-    kostenfestsetzungPflicht true = .besteht ∧ kostenfestsetzungPflicht false = .nichtGeregelt ∧
-    vorauszahlungAuftragbar true = .besteht ∧ vorauszahlungAuftragbar false = .nichtGeregelt ∧
+    kostenfestsetzungPflicht true true = .besteht ∧ kostenfestsetzungPflicht true false = .nichtGeregelt ∧
+    kostenfestsetzungPflicht false true = .nichtGeregelt ∧
+    vorauszahlungAuftragbar true true = .besteht ∧ vorauszahlungAuftragbar true false = .nichtGeregelt ∧
+    vorauszahlungAuftragbar false true = .nichtGeregelt ∧
     mehrbetrag 100000 70000 = 30000 ∧ mehrbetrag 70000 100000 = 0 ∧
-    veroeffentlichungsPflichtMedium true false = .besteht ∧ veroeffentlichungsPflichtMedium false true = .besteht ∧
-    veroeffentlichungsPflichtMedium false false = .nichtGeregelt := by decide +kernel
+    veroeffentlichungsPflichtMedium true true false = .besteht ∧ veroeffentlichungsPflichtMedium true false true = .besteht ∧
+    veroeffentlichungsPflichtMedium true false false = .nichtGeregelt ∧ veroeffentlichungsPflichtMedium false true true = .nichtGeregelt := by decide +kernel
 
 /-- Rechtskraft am Montag, 4. Jänner 2027: letzter Tag ist der 1. Februar; am 2. Februar ist der Antrag verspätet. Rechtskraft am 5. Dezember 2026: der 2. Jänner 2027 ist ein Samstag, letzter Tag ist Montag, der 4. Jänner. -/
 theorem veroeffentlichung_frist_beispiele :
@@ -275,8 +279,8 @@ theorem hemmung_beispiele :
 
 theorem geldstrafe_beispiele :
     geldstrafePflicht (tagNr 2027 1 1) true .ja .nein = .besteht ∧ geldstrafePflicht (tagNr 2027 1 1) true .nein .ja = .besteht ∧
-    geldstrafePflicht (tagNr 2027 1 1) true .nein .nein = .ausgeschlossen ∧ geldstrafePflicht (tagNr 2027 1 1) true .offen .nein = .offen ∧
-    geldstrafePflicht (tagNr 2027 1 1) false .ja .ja = .ausgeschlossen ∧ geldstrafePflicht (tagNr 2026 12 23) true .ja .ja = .ausgeschlossen ∧
+    geldstrafePflicht (tagNr 2027 1 1) true .nein .nein = .nichtGeregelt ∧ geldstrafePflicht (tagNr 2027 1 1) true .offen .nein = .offen ∧
+    geldstrafePflicht (tagNr 2027 1 1) false .ja .ja = .nichtGeregelt ∧ geldstrafePflicht (tagNr 2026 12 23) true .ja .ja = .nichtGeregelt ∧
     geldstrafeHoehe423 500000 = 1500000 ∧ geldstrafeFliesstDemBund = .besteht ∧ geldstrafeVonAmtsWegenVollzogen = .besteht := by decide +kernel
 
 /-- Die Geldstrafe ist stets das Dreifache des Streitwerts. -/

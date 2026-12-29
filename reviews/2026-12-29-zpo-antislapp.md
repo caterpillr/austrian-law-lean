@@ -66,3 +66,20 @@ Fristen: Antrag auf Urteilsveröffentlichung (§ 422). Die Klagebeantwortungsfri
 ## Commit
 
 Branch `zpo-antislapp`, nicht gepusht.
+
+## Nacharbeit (Review vom 29. Dezember 2026)
+
+Alle elf Funde aus `2026-12-29-zpo-antislapp-review.md` eingearbeitet, keiner abgelehnt.
+
+* K2-1: `beiziehung73c` gibt ohne Antrag, bei früherer Klage oder ohne Aufgabe `nichtGeregelt`.
+* „ausgeschlossen“ entfällt ebenso in `fruehabweisung`, `veroeffentlichungsbefugnis` und `geldstrafePflicht`.
+* K2-2: Kostenfestsetzung, Vorauszahlung und Medienpflicht verlangen `befugnisZugesprochen`.
+* K2-3: `entschaedigung408a` verlangt Antrag und Obsiegen.
+* K3-1: `drittstaatsGerichtsstand` hat eigene Eingaben für Drittstaatsgericht und öffentliche Beteiligung.
+* K2-4, K4-1, K4-2: Fragen neu gefasst (gerichtliche Beurteilung und Zuerkennung, Frist der Klagebeantwortung nach § 230).
+* K4-3, K4-4: frühere JN-Bezeichnungen und alte Nummern in den Abfrageprotokollen.
+* K4-5: `vorauszahlungsfristEnde` rechnet ab Zustellung. K4-6: Befundtext.
+* § 485: Die Spannung steht schon in `Berufungszuruecknahme484` (Art Novelle); kein Issue und keine Fehlerseite angelegt.
+
+Geprüft: `--wfail` für die geänderten Module und Fragen, `mutiere.py -j 1` (AntiSlapp, AntiSlappUrteil, JN-Wahlgerichtsstände: alle Überlebenden gleichwertig),
+`check_sources.sh`, Übersichtstests, `zpo_verweise.py --pruefen`, `stellen.py`. Kein Gate.

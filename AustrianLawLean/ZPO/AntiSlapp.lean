@@ -81,7 +81,7 @@ Materialien: ErläutRV 720 BlgNR 28. GP, „Zu Z 1 (§ 62a)“ bis „Zu Z 5 (§
 
 ## Mutationstest
 
-`tools/mutiere.py`: 69 Mutanten, 67 gültig, 54 getötet, 13 überlebt, 2 ungültig; jeder Satz hat einen brechenden Mutanten, jede Definition einen Killer. Überlebende: Vertauschungen von Argumenten bei `Wertung.und` und `Wertung.oder` (vertauschbar) und der Austausch von `neuesRecht` durch `inKraftASRUN` (beide rechnen denselben Vergleich mit dem Tag der Kundmachung; `neuesRecht` zählt den Tag der Klage, `inKraftASRUN` den Stichtag). `kostenersatzUnterstuetzung` ist eine Konstante ohne gültigen Mutanten.
+`tools/mutiere.py`: 66 Mutanten, 66 gültig, 54 getötet, 12 überlebt, 0 ungültig; jeder Satz hat einen brechenden Mutanten, jede Definition einen Killer. Überlebende: Vertauschungen von Argumenten bei `Wertung.und` und `Wertung.oder` (vertauschbar) und der Austausch von `neuesRecht` durch `inKraftASRUN` (beide rechnen denselben Vergleich mit dem Tag der Kundmachung; `neuesRecht` zählt den Tag der Klage, `inKraftASRUN` den Stichtag). `kostenersatzUnterstuetzung` ist eine Konstante ohne gültigen Mutanten.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -180,18 +180,14 @@ inductive Unterstuetzer where
   | andere
   deriving DecidableEq, Repr
 
-/-- **§ 73c Abs 1:** Darf der Beklagte die Person zu seiner persönlichen Unterstützung beiziehen? Bei Klage nach dem 23. Dezember 2026, einem der Anträge nach § 239 Abs 3 Z 1a oder Z 3 2. oder 3. Fall, für Funktionäre, Arbeitnehmer oder ehrenamtliche Mitarbeiter einer Einrichtung, zu deren Aufgaben die Unterstützung eines Beklagten in solchen Verfahren gehört (Wertung `aufgabe`): `besteht`. Für andere Personen regelt der Absatz nichts; fehlt Antrag, neues Recht oder Aufgabe, ist die Beiziehung `ausgeschlossen`.
+/-- **§ 73c Abs 1:** Darf der Beklagte die Person zu seiner persönlichen Unterstützung beiziehen? Bei Klage nach dem 23. Dezember 2026, einem der Anträge nach § 239 Abs 3 Z 1a oder Z 3 2. oder 3. Fall, für Funktionäre, Arbeitnehmer oder ehrenamtliche Mitarbeiter einer Einrichtung, zu deren Aufgaben die Unterstützung eines Beklagten in solchen Verfahren gehört (Wertung `aufgabe`): `besteht`. § 73c Abs 1 gibt ein Recht („so kann er … beiziehen“), ohne ein „nur“: Fehlt Antrag, neues Recht oder Aufgabe oder ist die Person eine andere, regelt der Absatz nichts (`nichtGeregelt`; eine öffentliche Verhandlung steht ohnehin offen).
     * @key 10001699/p73c/abs1/satz1
     * @key 10001699/p73c/abs1/satz2 -/
 def beiziehung73c (klageEingebracht : Tag) (antrag : AntragSlapp) (person : Unterstuetzer) (aufgabe : Wertung) : Ausgang :=
-  if !neuesRecht klageEingebracht || antrag == .keiner then .ausgeschlossen
+  if !neuesRecht klageEingebracht || antrag == .keiner then .nichtGeregelt
   else match person with
     | .andere => .nichtGeregelt
-    | _ =>
-      match aufgabe with
-      | .ja => .besteht
-      | .nein => .ausgeschlossen
-      | .offen => .offen
+    | _ => Ausgang.ausWertung aufgabe
 
 /-- **§ 73c Abs 2 Satz 1:** Hat die unterstützende Person die Stellung einer Vertrauensperson? Die beigezogene ja (`besteht`); sonst `nichtGeregelt`.
     * @key 10001699/p73c/abs2/satz1 -/
@@ -212,14 +208,11 @@ def kostenersatzUnterstuetzung : Ausgang := .ausgeschlossen
 
 /-! ## Frühe Klagsabweisung (§ 239 Abs 3 Z 1a, § 262) -/
 
-/-- **§ 239 Abs 3 Z 1a mit Art 4 § 1:** Was folgt für den Antrag auf frühe Abweisung der Klage? Bei Klage nach dem 23. Dezember 2026 und einer Klage gegen öffentliche Beteiligung, die offensichtlich unbegründet ist, `besteht` die Abweisung (der Antrag ist darauf gerichtet; ErläutRV „Zu Z 5“: dann ist abzuweisen); ist eines feststehend nicht der Fall, `ausgeschlossen`, die Abweisung zu diesem Zeitpunkt zu gewähren; bei früherer Klage gibt es den Antrag nicht (`nichtGeregelt`).
+/-- **§ 239 Abs 3 Z 1a mit Art 4 § 1:** Was folgt für den Antrag auf frühe Abweisung der Klage? Bei Klage nach dem 23. Dezember 2026 und einer Klage gegen öffentliche Beteiligung, die offensichtlich unbegründet ist, `besteht` die Abweisung (der Antrag ist darauf gerichtet; ErläutRV „Zu Z 5“: dann ist abzuweisen); ist eines feststehend nicht der Fall, bei früherer Klage oder ohne Antrag regelt Z 1a nichts (`nichtGeregelt`).
     * @key 10001699/p239/abs3/z1 -/
 def fruehabweisung (klageEingebracht : Tag) (antragGestellt : Bool) (gegenOeffentlicheBeteiligung offensichtlichUnbegruendetIst : Wertung) : Ausgang :=
   if !neuesRecht klageEingebracht || !antragGestellt then .nichtGeregelt
-  else match Wertung.und gegenOeffentlicheBeteiligung offensichtlichUnbegruendetIst with
-    | .ja => .besteht
-    | .nein => .ausgeschlossen
-    | .offen => .offen
+  else Ausgang.ausWertung (Wertung.und gegenOeffentlicheBeteiligung offensichtlichUnbegruendetIst)
 
 /-- **§ 262 Abs 1 Satz 1:** Hat das Gericht vor der Entscheidung über den Antrag den Kläger anzuhören und ihm Gelegenheit zu weiterem Tatsachenvorbringen zu geben? Bei dem Antrag nach Z 1a: `besteht`.
     * @key 10001699/p262/abs1/satz1 -/
@@ -274,18 +267,18 @@ theorem unterstuetzung_beispiele :
     beiziehung73c (tagNr 2027 1 1) .sicherheitKosten .arbeitnehmer .ja = .besteht ∧
     beiziehung73c (tagNr 2027 1 1) .sicherheitEntschaedigung .ehrenamtlich .ja = .besteht ∧
     beiziehung73c (tagNr 2027 1 1) .fruehabweisung .andere .ja = .nichtGeregelt ∧
-    beiziehung73c (tagNr 2027 1 1) .fruehabweisung .funktionaer .nein = .ausgeschlossen ∧
+    beiziehung73c (tagNr 2027 1 1) .fruehabweisung .funktionaer .nein = .nichtGeregelt ∧
     beiziehung73c (tagNr 2027 1 1) .fruehabweisung .funktionaer .offen = .offen ∧
-    beiziehung73c (tagNr 2027 1 1) .keiner .funktionaer .ja = .ausgeschlossen ∧
-    beiziehung73c (tagNr 2026 12 23) .fruehabweisung .funktionaer .ja = .ausgeschlossen ∧
+    beiziehung73c (tagNr 2027 1 1) .keiner .funktionaer .ja = .nichtGeregelt ∧
+    beiziehung73c (tagNr 2026 12 23) .fruehabweisung .funktionaer .ja = .nichtGeregelt ∧
     stellungAlsVertrauensperson true = .besteht ∧ stellungAlsVertrauensperson false = .nichtGeregelt ∧
     begleitungErlaubt true true = .besteht ∧ begleitungErlaubt true false = .nichtGeregelt ∧ begleitungErlaubt false true = .nichtGeregelt ∧
     verstaendigungPflicht true = .besteht ∧ verstaendigungPflicht false = .nichtGeregelt ∧
     kostenersatzUnterstuetzung = .ausgeschlossen := by decide +kernel
 
 theorem fruehabweisung_beispiele :
-    fruehabweisung (tagNr 2027 1 1) true .ja .ja = .besteht ∧ fruehabweisung (tagNr 2027 1 1) true .ja .nein = .ausgeschlossen ∧
-    fruehabweisung (tagNr 2027 1 1) true .nein .ja = .ausgeschlossen ∧ fruehabweisung (tagNr 2027 1 1) true .offen .ja = .offen ∧
+    fruehabweisung (tagNr 2027 1 1) true .ja .ja = .besteht ∧ fruehabweisung (tagNr 2027 1 1) true .ja .nein = .nichtGeregelt ∧
+    fruehabweisung (tagNr 2027 1 1) true .nein .ja = .nichtGeregelt ∧ fruehabweisung (tagNr 2027 1 1) true .offen .ja = .offen ∧
     fruehabweisung (tagNr 2027 1 1) false .ja .ja = .nichtGeregelt ∧ fruehabweisung (tagNr 2026 12 23) true .ja .ja = .nichtGeregelt ∧
     anhoerungDesKlaegers (tagNr 2027 1 1) .fruehabweisung = .besteht ∧ anhoerungDesKlaegers (tagNr 2027 1 1) .sicherheitKosten = .nichtGeregelt ∧
     anhoerungDesKlaegers (tagNr 2026 12 23) .fruehabweisung = .nichtGeregelt ∧
