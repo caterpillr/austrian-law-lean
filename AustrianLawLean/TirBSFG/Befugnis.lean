@@ -12,7 +12,8 @@ Zitierkürzel TBSFG). Modelliert ist die Fassung ab 3. Juli 2021: § 1 (`LTI4004
 weil § 1 Abs 4 lit c (Sportvereine) erst mit dieser Fassung gilt. § 4 hat seit 1. Jänner 2020 (`LTI40043242`) denselben Wortlaut
 bis auf die Namen des EU-Berufsgesetzes; vor dem 1. Jänner 2020 lautete Abs 1 lit a „eigenberechtigt“ (`LTI40037653`, 2016 bis 2019),
 darum gibt das Modell für Anträge davor kein Urteil (`Verleihung.nichtGeregelt`). § 9 Abs 1 bis 4 gilt im selben Wortlaut seit
-1. Juli 2014 (`LTI40036513`); § 2 Abs 1 seit 2017 (`LTI40039589`), § 2 Abs 3 hatte damals den Ausflugsverkehr (heute § 2a).
+1. Juli 2014 (`LTI40036513`). § 2 in der Fassung ab 31. März 2017 (`LTI40039589`) verwies in Abs 1 auf die Abs 2 bis 6; der
+Ausflugsverkehr stand dort in Abs 4 bis 6 (heute § 2a).
 (CC BY 4.0)
 
 Zitate (wörtlich):
@@ -45,7 +46,8 @@ Zitate (wörtlich):
 1. **Tätigkeit (§ 1 Abs 1)** ist eine Eingabe: Führen, Begleiten oder Unterweisen in einem der vier Bereiche. Die Einordnung
    einer konkreten Tätigkeit ist eine Rechtsfrage, die das Modell nicht entscheidet.
 2. **Erwerbsmäßig (§ 1 Abs 2)** ist mit Entgelt oder sonstigem wirtschaftlichen Vorteil erfüllt. Ohne beides steht im Text nichts,
-   das „nein“ trüge: das Ergebnis ist `offen` (Lesart: der Begriff bleibt offen, wo der Text schweigt).
+   das „nein“ trüge: das Ergebnis ist `offen` (Lesart: der Begriff bleibt offen, wo der Text schweigt). Gegenlesart: Abs 2
+   definiert abschließend, dann wäre es „nein“. `vorteil` heißt: auf einen wirtschaftlichen Vorteil gerichtet.
 3. **Verlässlichkeit (§ 4 Abs 2)** ist eine Fiktion mit Tatbestand: wer nach den dort genannten Kategorien verurteilt ist und die
    Verurteilung weder getilgt ist noch der Auskunftsbeschränkung unterliegt, gilt als nicht verlässlich. Die Kategorie ist eine
    Eingabe (Rechtsfrage: welches Delikt fällt darunter). Der übrige Teil von lit b bleibt Wertung.
@@ -57,20 +59,22 @@ Zitate (wörtlich):
    Samstag, Sonntag oder Feiertag rückt, ordnet der Text nicht. Das Modell zählt jeden Tag gleich und verschiebt nichts; eine
    Verschiebung würde ein Dokument länger gültig machen. Das ist eine offene Lesart, keine Antwort des Modells.
 6. **Ausstellungsdatum** ist die Eingabe `Option Datum` (`none` heißt: Unterlage fehlt). Ein Datum nach dem Antragstag gilt nicht.
-10. **Prüfung und Qualifikation (§ 4 Abs 4 Satz 1 und 3)**: Satz 1 verlangt das Prüfungszeugnis. Eine anerkannte Qualifikation nach
-    dem EU-Berufsgesetz ersetzt es nur nach Satz 3 (dort nicht gelesen); das Modell verlangt deshalb ohne Prüfungszeugnis
-    `unvollstaendig` (Lesart).
 7. **Haftpflicht (§ 4 Abs 1 lit c)**: Ob die Versicherung „ausreichend“ ist, hängt an der Mindestversicherungssumme nach einer
    Verordnung der Landesregierung (§ 4 Abs 5 Satz 2), die nicht gelesen ist. Das Modell nimmt das Ergebnis als Wertung auf.
 8. **Entscheidungszeitpunkt (§ 9 Abs 2)**: Die Voraussetzungen werden zum Zeitpunkt der Entscheidung über den Entzug geprüft,
    nicht zum Zeitpunkt der Verleihung (LVwG Tirol 2025, siehe unten).
 9. **Verzicht (§ 9 Abs 4)**: Ein früherer Zeitpunkt als das Einlangen ist vom Text nicht gedeckt; das Modell nimmt das Einlangen
    (Lesart).
+10. **Prüfung (§ 4 Abs 4)**: `pruefungAbgelegt` meint die Berg- und Schiführerprüfung oder eine sie ersetzende oder anerkannte
+    Prüfung (§ 11 Abs 6 und 7, § 38 Abs 2; nicht geprüft). Ein Prüfungstag nach dem Antragstag zählt nicht. Die Befreiung des
+    § 4 Abs 4 Satz 3 betrifft nur die Fortbildung.
+11. **Befugnis (§ 2 Abs 1)**: `befugt` meint eine Befugnis, die gerade die ausgeübte Tätigkeit umfasst (etwa §§ 3, 15, 20, 25a;
+    der Umfang ist nicht geprüft).
 
 ## Geltungsbeginn
 
 § 1 gilt in dieser Fassung ab 3. Juli 2021; `geltung` gibt vor diesem Stichtag `nichtGeregelt` aus. § 4 gilt im hier modellierten Wortlaut
-ab 1. Jänner 2020 (Antragstag; `verleihung` gibt davor `nichtGeregelt` aus). § 2 Abs 1 ist seit 2017 unverändert, § 9 Abs 1 bis 4 seit
+ab 1. Jänner 2020 (Antragstag; `verleihung` gibt davor `nichtGeregelt` aus). § 2 gilt hier in der geltenden Fassung, § 9 Abs 1 bis 4 seit
 1. Juli 2014; ältere Sachverhalte sind nicht geprüft. `ausuebung` und `entzugGeboten` haben keinen Stichtag und beurteilen nur
 die Lage am Tag der Prüfung.
 
@@ -84,17 +88,17 @@ folgenden Entscheidungen; die übrigen Treffer sind nicht gelesen.
   Gesetzeswortlaut als nicht verlässlich anzusehen. Eine Nachsichtserteilung sieht das Tir BergsportführerG nicht vor.«
   Die zweite Hälfte bestätigt nur, dass das Gesetz keine Nachsicht vorsieht; das Modell nimmt keine Nachsicht an.
 * **LVwG Tirol 28. 4. 2025, LVwG-2025/41/0722-2** (ECLI:AT:LVWGTI:2025:LVwG.2025.41.0722.2), §§ 9, 16, 17: Entziehung einer
-  Befugnis, weil die Haftpflichtversicherung über die Gruppen-Versicherung des Verbandes mit dem nicht bezahlten Mitgliedsbeitrag
+  Befugnis als Bergwanderführer, weil die Haftpflichtversicherung über die Gruppen-Versicherung des Verbandes mit dem nicht bezahlten Mitgliedsbeitrag
   weggefallen war. Die Beschwerde hatte Erfolg; nach der Begründung bestand die ausreichende Haftpflichtversicherung zum
   Entscheidungszeitpunkt wieder, weil der Beitrag nachbezahlt war. Stützt Annahme 8 und das Eingabefeld `haftpflichtAusreichend`
   als Wertung zum Entscheidungszeitpunkt.
-* **LVwG Tirol 4. 9. 2024, LVwG-2024/29/1973-9** (ECLI:AT:LVWGTI:2024:LVwG.2024.29.1973.9), §§ 4, 9, 17: gleicher Sachverhalt, die
+* **LVwG Tirol 4. 9. 2024, LVwG-2024/29/1973-9** (ECLI:AT:LVWGTI:2024:LVwG.2024.29.1973.9), §§ 4, 9, 17 (Befugnis als Bergwanderführer): gleicher Sachverhalt, die
   Beschwerde hatte ebenfalls Erfolg.
 
 ## Befunde
 
 * `unter_18_ausgeschlossen`: Steht das Alter am Antragstag fest unter 18, ist das Ergebnis `ausgeschlossen`, für jede Belegung
-  der übrigen Wertungen und Nachweise. Beispiele für die Fiktion des Abs 2, die verneinte Entscheidungsfähigkeit und die verneinte
+  der übrigen Wertungen und Nachweise (für Anträge ab 1. Jänner 2020). Beispiele für die Fiktion des Abs 2 und die verneinte
   Sprache stehen bei `verleihung`.
 * `tilgung_hebt_fiktion`: Eine getilgte Verurteilung löst die Fiktion des § 4 Abs 2 nicht aus.
 * `ohne_entgelt_kein_nein`: Fehlen Entgelt und Vorteil, ist die Erwerbsmäßigkeit `offen`, nicht „nein“ (Schweigen ist nicht nein).
@@ -106,8 +110,9 @@ folgenden Entscheidungen; die übrigen Treffer sind nicht gelesen.
 * **§ 1 Abs 1**: Die Einordnung der Tätigkeit in die vier Bereiche (Eingabe, nicht geprüft). **§ 1 Abs 3** (Schilaufen als Oberbegriff) und
   **§ 1 Abs 4 lit b** (Unterricht an inländischen Schulen, Art 14 und 14a B-VG) sind nur als Eingabe berücksichtigt.
 * **§ 2 Abs 2 und 3**: Der Schischulbetrieb nach § 7 Abs 1 lit c des Tiroler Schischulgesetzes 1995 und die Vereinsregel sind
-  als Eingaben berücksichtigt, nicht als Recht geprüft. **§ 2a** (Ausflugsverkehr aus anderen Ländern und Staaten, mit Fachlichkeit
-  nach Abs 2) ist nicht modelliert; **§ 2 Abs 4** (mitzuführender Ausweis) ebenso.
+  als Eingaben berücksichtigt, nicht als Recht geprüft. **§ 2a** (Ausflugsverkehr aus anderen Ländern und Staaten) geht nur als
+  Wertung `ausflugsverkehr` ein, seine Voraussetzungen sind nicht modelliert; **§ 2 Abs 4** (mitzuführender Ausweis) ist nicht
+  modelliert.
 * **§ 4 Abs 1 lit b, Abs 3**: Ob die körperliche und geistige Eignung und die fachliche Befähigung im Einzelfall vorliegen, ist die Wertung
   `verlaesslichUndGeeignet`; das ärztliche Zeugnis selbst wird nur als Dokument mit Datum geführt.
 * **§ 4 Abs 2 Satz 2 bis 5**: Strafregisterauskunft durch die Behörde (Satz 2), Nachweis und Ersatzerklärung bei fremden Staatsangehörigen (Satz 3 bis 5; nur das
@@ -122,7 +127,7 @@ folgenden Entscheidungen; die übrigen Treffer sind nicht gelesen.
 * **§ 13 Abs 2 und 4**: Die vierjährige Fortbildungspflicht und die Befreiung ab dem 65. Lebensjahr sind nicht modelliert; die Zahl der
   versäumten Termine ist die Eingabe von `entzugGeboten`.
 * **§ 37 und § 36a**: Strafbarkeit (auch das Anbieten gilt als Ausübung) und die örtliche Zuständigkeit sind nicht modelliert.
-  **§ 38 und § 39**: Übergang und Inkrafttreten (1998 Gesetz außer Kraft) sind nur mit den Fassungsgrenzen berücksichtigt. Die Novelle
+  **§ 38 und § 39**: Übergang und Inkrafttreten (Außerkrafttreten des Tiroler Bergführergesetzes von 1988) sind nur mit den Fassungsgrenzen berücksichtigt. Die Novelle
   LGBl. Nr. 3/2026 betrifft § 35 (Disziplinarausschuss), nicht die modellierten Paragraphen.
 * **§§ 13 bis 25n, 26 bis 36b, 37 bis 39**: Fortbildung, Prüfungen, Bergwanderführer, Schluchtenführer, Sportkletterlehrer,
   Aufsicht, Verband, Disziplinar, Strafbestimmungen (§ 37 Abs 1 lit a und die Übergangsbestimmung § 38) sind nicht modelliert;
@@ -183,23 +188,33 @@ inductive Ausuebung where
   | nichtAusgeschlossen
   /-- Ohne Befugnis und ohne Ausnahme nach Abs 2 oder 3 darf nicht ausgeübt werden. -/
   | ausgeschlossen
+  /-- Ob der Ausflugsverkehr des § 2a die Tätigkeit ohne Befugnis erlaubt, ist offen. -/
+  | offen
   deriving DecidableEq, Repr
 
-/-- Die Ausnahmen des § 2 Abs 2 und 3 (Eingaben). -/
+/-- Die Ausnahmen des § 2 Abs 2 und 3 und des § 2a (Eingaben). -/
 structure Ausnahmefall where
   /-- § 2 Abs 2: Schischulinhaber führen im Rahmen des Schischulbetriebes Schitouren (§ 7 Abs 1 lit c Tiroler Schischulgesetz 1995). -/
   schischulbetrieb : Bool
+  /-- § 2 Abs 3: ein in- oder ausländischer alpiner Verein übt aus. -/
+  alpinerVerein : Bool
   /-- § 2 Abs 3 lit a: die Tätigkeit wird ausschließlich für Mitglieder und durch Mitglieder ausgeübt. -/
   nurMitglieder : Bool
   /-- § 2 Abs 3 lit b: weder die ausübenden Mitglieder noch der Verein erhalten ein den Aufwand übersteigendes Entgelt. -/
   ohneUeberschussEntgelt : Bool
+  /-- § 2a Abs 1 oder 3: Ausflugsverkehr aus einem anderen Land oder Staat, dessen Voraussetzungen erfüllt sind. -/
+  ausflugsverkehr : Wertung.Wertung
 
-/-- § 2 Abs 1: `befugt` ist die Eingabe ‚Befugnis nach diesem Gesetz besteht‘. Ohne Befugnis hilft nur eine Ausnahme. -/
+/-- § 2 Abs 1: `befugt` ist die Eingabe ‚eine Befugnis nach diesem Gesetz, die diese Tätigkeit umfasst, besteht‘. Ohne sie
+helfen nur die Ausnahmen des § 2 Abs 2 und 3 und der Ausflugsverkehr des § 2a. -/
 def ausuebung (befugt : Bool) (x : Ausnahmefall) : Ausuebung :=
   if befugt then .nichtAusgeschlossen
   else if x.schischulbetrieb then .nichtAusgeschlossen
-  else if x.nurMitglieder && x.ohneUeberschussEntgelt then .nichtAusgeschlossen
-  else .ausgeschlossen
+  else if x.alpinerVerein && x.nurMitglieder && x.ohneUeberschussEntgelt then .nichtAusgeschlossen
+  else match x.ausflugsverkehr with
+    | .ja => .nichtAusgeschlossen
+    | .nein => .ausgeschlossen
+    | .offen => .offen
 
 /-! ## § 4: Verleihung der Befugnis -/
 
@@ -311,6 +326,7 @@ def verleihung (a : Antrag) : Verleihung :=
     || !frischBis a.haftpflichtNachweis a.antragstag
     || (a.auslaender && !frischBis a.strafNachweis a.antragstag)
     || a.pruefungAbgelegt.isNone
+    || a.pruefungAbgelegt.any (fun pr => a.antragstag.lt pr)
     || fortbildungFehlt
   let feststehendNein : Bool :=
     !volljaehrig a.geburtstag a.antragstag
@@ -426,16 +442,25 @@ theorem geltung_fassung_grenze :
 example : geltung ⟨2026, 6, 1⟩ true true false ⟨false, false, true⟩ = .giltNicht := by decide
 
 /-- § 2 Abs 1: Wer befugt ist, steht der Ausübung nicht entgegen (nur notwendige Bedingung, keine Erlaubnis). -/
-example : ausuebung true ⟨false, false, false⟩ = .nichtAusgeschlossen := by decide
+example : ausuebung true ⟨false, false, false, false, .nein⟩ = .nichtAusgeschlossen := by decide
 
-/-- § 2 Abs 1: Ohne Befugnis und ohne Ausnahme darf nicht ausgeübt werden. Ein Nichtmitglied-Verein mit Entgelt fällt darunter. -/
+/-- § 2 Abs 1: Ohne Befugnis, ohne Ausnahme und ohne Ausflugsverkehr darf nicht ausgeübt werden. -/
 theorem ausuebung_ohne_befugnis (x : Ausnahmefall) (hs : x.schischulbetrieb = false)
-    (hv : (x.nurMitglieder && x.ohneUeberschussEntgelt) = false) : ausuebung false x = .ausgeschlossen := by
-  simp [ausuebung, hs, hv]
+    (hv : (x.alpinerVerein && x.nurMitglieder && x.ohneUeberschussEntgelt) = false) (ha : x.ausflugsverkehr = .nein) :
+    ausuebung false x = .ausgeschlossen := by
+  simp [ausuebung, hs, hv, ha]
 
-/-- § 2 Abs 3, Grenze: nur wenn beide Bedingungen gelten, ist der Verein ausgenommen. -/
-example : ausuebung false ⟨false, true, false⟩ = .ausgeschlossen ∧
-    ausuebung false ⟨false, true, true⟩ = .nichtAusgeschlossen := by decide
+/-- § 2 Abs 3, Grenze: nur ein alpiner Verein, der beide Bedingungen erfüllt, ist ausgenommen. -/
+example : ausuebung false ⟨false, true, true, false, .nein⟩ = .ausgeschlossen ∧
+    ausuebung false ⟨false, false, true, true, .nein⟩ = .ausgeschlossen ∧
+    ausuebung false ⟨false, true, true, true, .nein⟩ = .nichtAusgeschlossen := by decide
+
+/-- § 2a: Ausflugsverkehr steht ohne Befugnis nicht entgegen; ist er ungeklärt, bleibt es offen. -/
+example : ausuebung false ⟨false, false, false, false, .ja⟩ = .nichtAusgeschlossen ∧
+    ausuebung false ⟨false, false, false, false, .offen⟩ = .offen := by decide
+
+/-- § 4 Abs 4: Eine Prüfung, die erst nach dem Antragstag abgelegt wird, zählt nicht. -/
+example : verleihung { musterAntrag with pruefungAbgelegt := some ⟨2030, 1, 1⟩ } = .unvollstaendig := by decide
 
 /-- § 9 Abs 4: Verzicht mit Einlangen; ein späterer Zeitpunkt in der Erklärung zählt, ein früherer nicht. -/
 example : verzichtWirksam ⟨2026, 3, 1⟩ none = ⟨2026, 3, 1⟩ ∧
@@ -445,8 +470,8 @@ example : verzichtWirksam ⟨2026, 3, 1⟩ none = ⟨2026, 3, 1⟩ ∧
 /-- § 9 Abs 2 lit b, Grenze: zwei versäumte Fortbildungen reichen nicht, die dritte verlangt den Entzug. -/
 theorem entzug_ab_drei : entzugGeboten false 2 false = false ∧ entzugGeboten false 3 false = true := by decide
 
-/-- Ausnahmen mit Wahrheitswert wahr: Schischulbetrieb erlaubt, Ausschluss verlangt den Entzug. -/
-example : ausuebung false ⟨true, false, false⟩ = .nichtAusgeschlossen ∧ entzugGeboten false 0 true = true := by decide
+/-- Schischulbetrieb steht nicht entgegen; ein Ausschluss verlangt den Entzug. -/
+example : ausuebung false ⟨true, false, false, false, .nein⟩ = .nichtAusgeschlossen ∧ entzugGeboten false 0 true = true := by decide
 
 /-- Fortbildungsbestätigung von 2000 genügt nicht; die Teilnahme muss innerhalb der letzten vier Jahre liegen. -/
 example : verleihung { musterAntrag with pruefungAbgelegt := some ⟨2020, 6, 15⟩, fortbildung := some ⟨2000, 1, 1⟩ } = .unvollstaendig := by
@@ -469,7 +494,7 @@ example : verleihung { musterAntrag with auslaender := true, strafNachweis := no
 example : verleihung { musterAntrag with fremdsprachig := true, deutsch := .nein } = .ausgeschlossen := by decide
 
 /-- § 2 Abs 3: Ohne Mitgliedschaftsbeschränkung ist der Verein nicht ausgenommen. -/
-example : ausuebung false ⟨false, false, true⟩ = .ausgeschlossen := by decide
+example : ausuebung false ⟨false, true, false, true, .nein⟩ = .ausgeschlossen := by decide
 
 /-- § 9 Abs 2 lit a: ein nachträglich weggefallenes Erfordernis verlangt den Entzug. -/
 example : entzugGeboten true 0 false = true := by decide

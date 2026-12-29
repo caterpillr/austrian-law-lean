@@ -34,10 +34,11 @@ theorem frage_fortbildung_nach_vier_jahren : fortbildungNoetig ⟨2022, 5, 31⟩
   decide
 
 /-- **Frage:** Darf ich in Tirol ohne Befugnis gegen Entgelt Schitouren führen, wenn ich nicht im Rahmen eines Schischulbetriebes
-arbeite und nicht als Mitglied eines alpinen Vereins für dessen Mitglieder führe?
+arbeite, nicht als alpiner Verein für dessen Mitglieder führe und nicht im Ausflugsverkehr aus einem anderen Land oder Staat
+komme (§ 2a)?
 **Antwort:** Nein, im Modell: nach § 2 Abs 1 dürfen Bergsportführertätigkeiten nur von Befugten ausgeübt werden; die
-Ausnahmen des Abs 2 und 3 greifen hier nicht. -/
-theorem frage_ohne_befugnis : ausuebung false ⟨false, false, false⟩ = .ausgeschlossen := by
+Ausnahmen des § 2 Abs 2 und 3 und des § 2a greifen hier nicht. -/
+theorem frage_ohne_befugnis : ausuebung false ⟨false, false, false, false, .nein⟩ = .ausgeschlossen := by
   decide
 
 end AustrianLawLean.Fragen.TirBSFG
