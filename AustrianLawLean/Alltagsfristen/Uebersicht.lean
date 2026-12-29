@@ -86,6 +86,8 @@ import AustrianLawLean.ArbVG.Kuendigungsverfahren
 import AustrianLawLean.UrlG.Verjaehrung
 import AustrianLawLean.EheG.Scheidung
 import AustrianLawLean.ZPO.Besitzstoerung454
+import AustrianLawLean.NWG.Notweg
+import AustrianLawLean.RPG.Dauer
 import AustrianLawLean.StPO.Beendigung
 import AustrianLawLean.KSchG.Immobiliengeschaefte
 import AustrianLawLean.ABGB.DienstvertragAufloesung
@@ -248,7 +250,7 @@ Gelesen am 25. Dezember 2026 (RIS Justiz).
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Zeilen der Übersichtsseite Fristen im Alltag | `dauer_passt_sbg_tageseltern`, `dauer_passt_jagd_widerspruch`, `dauer_passt_jagd_kaution`, `dauer_passt_stmk_wohnbelege`, `sbg_kinderschutzkonzept_bestand`, `dauer_passt_vertragsbedienstete_laender`, `frei_passt_vertragsbedienstete_laender`, `dauer_passt_vbgBauschaden`, `dauer_passt_verwaltung`, `dauer_passt_gericht`, `dauer_passt_neue`, `frei_passt_verwaltung`, `frei_passt_gericht`, `frei_passt_privatrecht`, `grenze_neue_zeilen`, `grenze_privatrecht`, `dauer_passt_firma`, `dauer_passt_elternschaft`, `dauer_passt_familienbeihilfe`, `wirkt_karenz_ablehnung`, `frei_passt_elternschaft`, `frei_passt_firma`, `jahresabschluss_covid_tabelle`, `jahresabschluss_covid_dauer`, `dauer_passt_behoerde_gericht`, `dauer_passt_versicherung`, `dauer_passt_wohnen`, `dauer_passt_arbeit_familie`, `dauer_passt_hinterbliebene`, `frei_passt_nachhol_behoerde`, `frei_passt_nachhol_privat`, `beispiel_voranmeldung`, `arbeitszeit_hinweise`, `wirkt_grundverkehr`, `frei_passt_grundverkehr`, `dauer_passt_schulwiderspruch`, `dauer_passt_schugbkvWiderspruch`, `dauer_passt_schugbkvFernbleiben`, `wirkt_theoriepruefung`, `wirkt_code111Anrechnung`, `wirkt_pruefungsabsage`, `dauer_passt_spital_tirol`, `dauer_passt_spital_zinsen`, `dauer_passt_wahl`, `wirkt_verlustbestaetigung`, `wirkt_auslandsfuehrerschein`, `wirkt_einreise`, `wirkt_internationaler_fuehrerschein`, `sozialversicherung_klage`, `dauer_passt_zivildienst_wetten_zufahrt`, `dauer_passt_stmk_bgld`, `dauer_passt_jagdschutz_gemeindegut`, `dauer_passt_strassenrecht`, `dauer_passt_sozialversicherung`, `dauer_passt_stmk_gemeindedienst`, `dauer_passt_karenz_kinderzulage`, `dauer_passt_karenz_spaeter_klima_zuschuss`, `beispiel_arbeitslosKind`, `beispiel_wohnsitz`
+-- Modultabelle: Zeilen der Übersichtsseite Fristen im Alltag | `dauer_passt_sbg_tageseltern`, `dauer_passt_jagd_widerspruch`, `dauer_passt_jagd_kaution`, `dauer_passt_karenz_kinderzulage`, `dauer_passt_karenz_spaeter_klima_zuschuss`, `dauer_passt_stmk_wohnbelege`, `sbg_kinderschutzkonzept_bestand`, `dauer_passt_vertragsbedienstete_laender`, `frei_passt_vertragsbedienstete_laender`, `dauer_passt_vbgBauschaden`, `dauer_passt_verwaltung`, `dauer_passt_gericht`, `dauer_passt_notweg`, `dauer_passt_neue`, `frei_passt_verwaltung`, `frei_passt_gericht`, `frei_passt_privatrecht`, `grenze_neue_zeilen`, `grenze_privatrecht`, `dauer_passt_firma`, `dauer_passt_elternschaft`, `dauer_passt_familienbeihilfe`, `wirkt_karenz_ablehnung`, `frei_passt_elternschaft`, `frei_passt_firma`, `jahresabschluss_covid_tabelle`, `jahresabschluss_covid_dauer`, `dauer_passt_behoerde_gericht`, `dauer_passt_versicherung`, `dauer_passt_wohnen`, `dauer_passt_arbeit_familie`, `dauer_passt_hinterbliebene`, `frei_passt_nachhol_behoerde`, `frei_passt_nachhol_privat`, `beispiel_voranmeldung`, `arbeitszeit_hinweise`, `wirkt_grundverkehr`, `frei_passt_grundverkehr`, `dauer_passt_schulwiderspruch`, `dauer_passt_schugbkvWiderspruch`, `dauer_passt_schugbkvFernbleiben`, `wirkt_theoriepruefung`, `wirkt_code111Anrechnung`, `wirkt_pruefungsabsage`, `dauer_passt_spital_tirol`, `dauer_passt_spital_zinsen`, `dauer_passt_wahl`, `wirkt_verlustbestaetigung`, `wirkt_auslandsfuehrerschein`, `wirkt_einreise`, `wirkt_internationaler_fuehrerschein`, `sozialversicherung_klage`, `dauer_passt_zivildienst_wetten_zufahrt`, `dauer_passt_stmk_bgld`, `dauer_passt_jagdschutz_gemeindegut`, `dauer_passt_strassenrecht`, `dauer_passt_sozialversicherung`, `dauer_passt_stmk_gemeindedienst`, `beispiel_arbeitslosKind`, `beispiel_wohnsitz`
 
 namespace AustrianLawLean.Alltagsfristen.Uebersicht
 
@@ -352,6 +354,7 @@ inductive Zeile
   | rekurs
   | wiedereinsetzung
   | besitzstoerung
+  | notwegEntschaedigung
   | strafurteil
   | exekutionEinspruch
   | exekutionRekurs
@@ -548,6 +551,7 @@ def dauer : Zeile → Dauer
   | .rekurs => .tage 14
   | .wiedereinsetzung => .tage 14
   | .besitzstoerung => .tage 30
+  | .notwegEntschaedigung => .wochen 4
   | .strafurteil => .tage 3
   | .onlineKauf => .tage 14
   | .ruecktrittUmstaende => .wochen 1
@@ -1026,6 +1030,7 @@ def beginn : Zeile → Beginn
   | .berufung => .zustellungUrteil
   | .wiedereinsetzung => .wegfallHindernis
   | .besitzstoerung => .kenntnisStoerung
+  | .notwegEntschaedigung => .rechtskraft
   | .strafurteil => .verkuendung
   | .onlineKauf => .erhaltWare
   | .ruecktrittUmstaende => .erkennenUndBelehrung
@@ -1272,7 +1277,7 @@ def frei : Zeile → Frei
   | .bescheidbeschwerde | .polizeibeschwerde | .einspruchStrafverfuegung | .anonymverfuegung | .organmandat | .vorstellung | .vorlageantrag
   | .finanzamtBeschwerde | .finanzamtVorlage | .kuendigungsanfechtung | .sozialhilfeBeschwerdeBgld => .auchHeiligabend
   | .zahlungsbefehl | .klagebeantwortung | .wiedereinsetzung | .aufkuendigungEinwendungen | .besitzstoerung | .strafurteil
-  | .rekursAusserstreit => .ohneHeiligabend
+  | .rekursAusserstreit | .notwegEntschaedigung => .ohneHeiligabend
   | .kjhtMassnahme | .kjhtMassnahmeBeendet => .ohneHeiligabend
   | .berufung | .rekurs => .ruht
   | .onlineKauf | .ruecktrittUmstaende | .gewaehrleistungWare | .gewaehrleistungImmobilie | .gewaehrleistungSonstige
@@ -1300,6 +1305,17 @@ def frei : Zeile → Frei
   | .karenzVerlaengern => .offen
 
 /-! ## Die Fristen der Zeilen sind die der Fachfunktionen -/
+
+/-- Notweg (§ 14 Satz 1 Notwegegesetz): Bei Rechtskraft am 12. Jänner 2027 rechnet das Modul das Ende mit der Dauer der Tabelle. -/
+theorem dauer_passt_notweg :
+    NWG.Notweg.vierWochenEnde ⟨2027, 1, 12⟩ = .am ((dauer .notwegEntschaedigung).ab ⟨2027, 1, 12⟩).toTag := by decide +kernel
+
+/-- Gerichtspraxis (§§ 3 Abs 1, 14 Abs 1 RPG): Wer nicht antritt, behält die Zulassung nur mit Rechtfertigung und Antritt spätestens
+am zwölften Arbeitstag; die schriftliche Erklärung zur Unterbrechung oder Beendigung braucht zehn Arbeitstage Vorlauf. -/
+theorem gerichtspraxis_rpg :
+    RPG.Dauer.ausserKraft false false .ja true 12 = .nein ∧ RPG.Dauer.ausserKraft false false .ja true 13 = .ja ∧
+    RPG.Dauer.unterbrechungserklaerungEingehalten true 10 = true ∧
+    RPG.Dauer.unterbrechungserklaerungEingehalten true 9 = false := by decide
 
 /-- Führerschein: Nachschulung und zweite Ausbildungsphase rechnen mit der Dauer der Tabelle. -/
 theorem wirkt_fuehrerschein (k : Grundlagen.Fristende.Fristkalender) (a e t : Datum) :

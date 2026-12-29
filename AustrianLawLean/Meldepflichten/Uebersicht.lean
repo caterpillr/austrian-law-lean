@@ -11,6 +11,9 @@ import AustrianLawLean.OoeLVBG.Nebenbeschaeftigung
 import AustrianLawLean.NOeJagdG.Abschuss
 import AustrianLawLean.BgldJagdG.Abschuss
 import AustrianLawLean.MeldeG.Meldepflicht
+import AustrianLawLean.PsychThG.Pflichten
+import AustrianLawLean.PsychThG.Dienstleistung
+import AustrianLawLean.StmkTanzG.Betrieb
 import AustrianLawLean.ZTG.Ausuebung
 import AustrianLawLean.StmkGVBG.Aufnahme
 import AustrianLawLean.MeldeG.Amtswege
@@ -913,6 +916,24 @@ theorem haus_pflegeeinrichtung_ooe :
     OoeSHG.Einrichtungen.meldungRechtzeitig .aufnahme ⟨2027, 3, 1⟩ ⟨2027, 1, 5⟩ = some .nein ∧
     OoeSHG.Einrichtungen.meldungRechtzeitig .einstellung ⟨2027, 6, 1⟩ ⟨2027, 3, 9⟩ = some .ja ∧
     OoeSHG.Einrichtungen.meldungRechtzeitig .einstellung ⟨2027, 6, 1⟩ ⟨2027, 3, 10⟩ = some .nein := by decide +kernel
+
+/-- Psychotherapie (§ 52 Abs 1 PThG 2024): Die Beendigung der Berufsausübung ist binnen eines Monats mitzuteilen (hier ein Monatsende
+an einem Werktag). -/
+theorem arbeit_psychotherapie_ende :
+    PsychThG.Pflichten.meldungRechtzeitig ⟨2027, 1, 12⟩ ⟨2027, 2, 12⟩ = some .ja ∧
+    PsychThG.Pflichten.meldungRechtzeitig ⟨2027, 1, 12⟩ ⟨2027, 2, 13⟩ = some .nein := by decide +kernel
+
+/-- Psychotherapie aus dem Ausland (§ 34 Abs 2 und 3 PThG 2024): Ohne Meldung kein Beginn mit Aufenthalt, außer bei Dringlichkeit;
+die Meldung ist jährlich zu erneuern. -/
+theorem arbeit_psychotherapie_dienstleistung :
+    PsychThG.Dienstleistung.beginnZulaessig ⟨true, false, .nein, .keine⟩ = .nein ∧
+    PsychThG.Dienstleistung.beginnZulaessig ⟨true, false, .ja, .keine⟩ = .ja ∧
+    PsychThG.Dienstleistung.meldungDeckt ⟨2027, 2, 1⟩ ⟨2028, 2, 2⟩ false = some .nein := by decide +kernel
+
+/-- Tanzschule in der Steiermark (§ 16): Ruhen und Wiederaufnahme binnen drei Wochen anzeigen (1. bis 22. März 2027). -/
+theorem arbeit_tanzschule_ruhen_stmk :
+    StmkTanzG.Betrieb.ruhendmeldungRechtzeitig ⟨2027, 8, 1⟩ ⟨2027, 3, 1⟩ ⟨2027, 3, 22⟩ = some .ja ∧
+    StmkTanzG.Betrieb.ruhendmeldungRechtzeitig ⟨2027, 8, 1⟩ ⟨2027, 3, 1⟩ ⟨2027, 3, 23⟩ = some .nein := by decide +kernel
 
 /-- Fangmeldung in Tirol: Wer eine Jahreslizenz hat, meldet die entnommenen Tiere bis 15. Jänner des Folgejahres (§ 20 Abs 4 Tir.
 Fischereigesetz 2020). -/

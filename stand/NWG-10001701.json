@@ -1,0 +1,163 @@
+{
+  "gesetzesnummer": "10001701",
+  "indizes": [
+    "20/13 Sonstiges Privatrecht Allgemein"
+  ],
+  "normen": [
+    {
+      "kurz": "NWG",
+      "gesetzesnummer": "10001701",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40046868",
+      "hash": "sha256:2303cca2c795b65bbea76b9698ed1aa867b4859b5ea410b300b86f08005ecbf3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/NWG/Notweg.lean"
+      ]
+    },
+    {
+      "kurz": "NWG",
+      "gesetzesnummer": "10001701",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR12021360",
+      "hash": "sha256:91eda1a4986cdadf361171e8f38303c2e607f722c5cace77b9fad2ec812d586e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/NWG/Notweg.lean"
+      ]
+    },
+    {
+      "kurz": "NWG",
+      "gesetzesnummer": "10001701",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR12021362",
+      "hash": "sha256:2b8f5954535e1cbd8b77b60a39682ff9ca13a91b5b78f9b0cb7469847e9fdd15",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/NWG/Notweg.lean"
+      ]
+    },
+    {
+      "kurz": "NWG",
+      "gesetzesnummer": "10001701",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR12021366",
+      "hash": "sha256:fc24f8b6b634866aa963185e6fccf3444c0d8abc97dbc42e9fcb41bc1a98357c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/NWG/Notweg.lean"
+      ]
+    },
+    {
+      "kurz": "NWG",
+      "gesetzesnummer": "10001701",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40046874",
+      "hash": "sha256:24f341be40264f5cfbdc58a409c7f81fc34abc2dc9415b86e13b44275b14e4b3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/NWG/Notweg.lean",
+        "AustrianLawLean/Fragen/HoefeNotwege.lean"
+      ]
+    },
+    {
+      "kurz": "NWG",
+      "gesetzesnummer": "10001701",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40046875",
+      "hash": "sha256:e52a426d034985fbed0436b68fe3c51b9a77b081a4e78b2a3780a49eea882fe2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/NWG/Notweg.lean"
+      ]
+    },
+    {
+      "kurz": "NWG",
+      "gesetzesnummer": "10001701",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR40046876",
+      "hash": "sha256:1e701cc1a2ce3f65908b0d1c27c5f6e7ee8dfb4b827fa1d23aa24c1909776304",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/NWG/Notweg.lean"
+      ]
+    },
+    {
+      "kurz": "NWG",
+      "gesetzesnummer": "10001701",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "NOR40046885",
+      "hash": "sha256:70b40706516cc6b145ab2672e1069b0cab028d3f88bbc44471fda7b806875d59",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/NWG/Notweg.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "NWG",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/NWG/Notweg.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "NWG §1",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/NWG/Notweg.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "NWG §2",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/NWG/Notweg.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "NWG §4",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/NWG/Notweg.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "NWG §14",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/NWG/Notweg.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "NWG §16",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/NWG/Notweg.lean"
+      ]
+    }
+  ]
+}
