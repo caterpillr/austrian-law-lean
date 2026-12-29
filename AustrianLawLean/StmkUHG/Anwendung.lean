@@ -36,9 +36,9 @@ Keine Entscheidung zu § 15 oder § 17 Stmk. UHG gefunden (siehe Umwelthaftung/A
 
 ## Befunde
 
-* Der Gerichtsvorbehalt gilt durchgehend: bis 2013 nach § 15 Abs 4 (Fassung 2012), seit 2014 nach § 22 Abs 1 VStG. Der Entfall des § 15
-  Abs 4 hat daher am Ergebnis nichts geändert.
-* Die Duldungspflicht (§ 5 Abs 5, § 6 Abs 4, § 7 Abs 4) hat im Stmk. UHG keine Strafdrohung in § 15: `nichtGeregelt`.
+* Der Gerichtsvorbehalt gilt durchgehend: bis 2013 nach § 15 Abs 4 (Fassung 2012), seit 2014 nach § 22 Abs 1 VStG. Nach dieser Lesart des Wortlauts hat der
+  Entfall des § 15 Abs 4 am Ergebnis nichts geändert.
+* § 15 Stmk. UHG droht für die Verletzung von Duldungspflichten keine Strafe an (anders als § 14 Abs 1 Z 2 Bgld. UHG): `nichtGeregelt`.
 * Die Grenze des Inkrafttretens liegt beim 11. Februar 2010: Eine Emission am 10. Februar 2010 ist ausgeschlossen,
   am 11. Februar 2010 nicht durch Z 1 (Grenzbeispiel unten).
 
@@ -50,7 +50,7 @@ Keine Entscheidung zu § 15 oder § 17 Stmk. UHG gefunden (siehe Umwelthaftung/A
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: §§ 15, 17 bis 19 Stmk. Umwelthaftungsgesetz (zeitlicher Anwendungsbereich, Strafrahmen, Gerichtsvorbehalt) | `StmkUHG.Anwendung.anwendung`, `StmkUHG.Anwendung.strafe`
+-- Modultabelle: §§ 15, 17 bis 19 Stmk. Umwelthaftungsgesetz (zeitlicher Anwendungsbereich, Strafrahmen, Gerichtsvorbehalt) | `StmkUHG.Anwendung.vor_inkrafttreten_keine_strafe`
 
 namespace AustrianLawLean.StmkUHG.Anwendung
 
@@ -74,6 +74,14 @@ def strafe (f : Zeitfall) (p : Pflicht) (gerichtlich : Wertung) : Strafe :=
     | _ => .nichtGeregelt
   else
     strafeMitGericht (anwendung f) p gerichtlich
+
+/-- § 17 Z 1 Stmk. UHG: Für eine Emission vor dem Inkrafttreten gibt es nach diesem Gesetz keine Strafe, was auch immer sonst
+    vorliegt. -/
+theorem vor_inkrafttreten_keine_strafe (f : Zeitfall) (p : Pflicht) (g : Wertung)
+    (h : Datum.lt f.emission inkrafttreten = true) : strafe f p g = .keineNachDiesemGesetz := by
+  have ha : (anwendung f).wertung = .nein := by
+    simp [anwendung, Umwelthaftung.anwendung, h, Umwelthaftung.Anwendung.wertung]
+  cases p <;> simp [strafe, ha, strafeMitGericht]
 
 /-! ## Beispiele -/
 
@@ -104,5 +112,8 @@ example : anwendung ⟨⟨2010, 2, 11⟩, none, .offen, ⟨2040, 2, 12⟩⟩ = .
 
 /-- Bei Nichtanwendung gibt es keine Strafe nach diesem Gesetz. -/
 example : strafe ⟨⟨2010, 2, 10⟩, none, .offen, pruef⟩ .vermeidung .offen = .keineNachDiesemGesetz := by decide
+
+example : strafe ⟨⟨2005, 6, 1⟩, none, .offen, pruef⟩ .duldung .ja = .keineNachDiesemGesetz :=
+  vor_inkrafttreten_keine_strafe _ _ _ (by decide)
 
 end AustrianLawLean.StmkUHG.Anwendung

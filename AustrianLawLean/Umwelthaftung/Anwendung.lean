@@ -76,8 +76,8 @@ des Stmk. UHG, nicht die Übergangsregel.
 * Verfolgungsverjährung (§ 31 VStG; seit 1. Juli 2013 ein Jahr bis zur Verfolgungshandlung, drei Jahre bis zur
   Verjährung): gilt für die Verwaltungsübertretung, ist nicht modelliert, weil die Verfolgungshandlungen (§ 32 Abs 2 VStG)
   Tatsachen sind, die das Modell nicht kennt.
-* § 22 Abs 2 VStG (mehrere Taten) und § 1 Abs 1 VStG (Strafbarkeit nur bei vorheriger Strafdrohung): nicht geprüft; die
-  Strafbarkeit wird im Modell nicht als Frage gestellt.
+* § 22 Abs 2 VStG (mehrere Taten) und § 1 Abs 1 VStG (Strafbarkeit nur bei vorheriger Strafdrohung): nicht geprüft; das Modell
+  setzt sie voraus.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -139,9 +139,11 @@ def taetigkeitVorInkraftBeendet (k : Datum) (f : Zeitfall) : Wertung :=
 /-- § 16 Abs 2 Bgld. UHG bzw. § 17 Stmk. UHG: Anwendbarkeit bei Inkrafttreten am Tag `k`.
     Z 1 (Emission vor `k`) und Z 3 (mehr als 30 Jahre seit der Emission bis zum Prüftag) stehen fest und gehen
     vor der offenen Z 2. Die Grenzen sind: Emission am Tag `k` gilt als „nach dem Inkrafttreten“; „mehr als 30
-    Jahre“ heißt, dass der Prüftag nach dem Tag liegt, an dem 30 Jahre vergangen sind. -/
+    Jahre“ heißt, dass der Prüftag nach dem Tag liegt, an dem 30 Jahre vergangen sind. Ein Prüftag vor der Emission ist eine
+    unmögliche Eingabe und bleibt `offen`. -/
 def anwendung (k : Datum) (f : Zeitfall) : Anwendung :=
   if Datum.lt f.emission k then .nichtVorInkraft
+  else if Datum.lt f.pruefTag f.emission then .offen
   else if Datum.lt (Datum.plusJahre f.emission 30) f.pruefTag then .nichtNach30Jahren
   else match taetigkeitVorInkraftBeendet k f with
     | .ja => .nichtTaetigkeitVorInkraftBeendet
@@ -203,13 +205,6 @@ def wertung : Strafe → Wertung
 
 end Strafe
 
-/-- Strafrahmen ohne die Frage des Gerichtsvorbehalts: Feststehende Nichtanwendung geht vor. -/
-def strafeAllgemein (a : Anwendung) (p : Pflicht) : Strafe :=
-  match a.wertung with
-  | .nein => .keineNachDiesemGesetz
-  | .ja => .bisZu (hoechstbetrag p)
-  | .offen => .offen
-
 /-- Strafrahmen mit Gerichtsvorbehalt (Bgld. UHG § 14 Abs 4; Stmk. UHG § 15 Abs 4 bis 2013, seither § 22 Abs 1 VStG; `gericht` ist die Tatfrage „gerichtlich strafbar“). Ein feststehender Gerichtsvorbehalt gilt auch
     dann, wenn die Anwendbarkeit offen ist: Eine Strafe nach diesem Gesetz gibt es dann in keinem Fall. -/
 def strafeMitGericht (a : Anwendung) (p : Pflicht) (gericht : Wertung) : Strafe :=
@@ -248,6 +243,9 @@ example : anwendung k0 ⟨⟨2015, 6, 1⟩, some ⟨2010, 1, 12⟩, .ja, p0⟩ =
 example : anwendung k0 ⟨⟨2010, 1, 12⟩, none, .offen, ⟨2040, 1, 12⟩⟩ = .offen := by decide
 example : anwendung k0 ⟨⟨2010, 1, 12⟩, none, .offen, ⟨2040, 1, 13⟩⟩ = .nichtNach30Jahren := by decide
 
+/-- Unmögliche Eingabe (Prüftag vor der Emission): kein Ergebnis. -/
+example : anwendung k0 ⟨⟨2030, 1, 1⟩, none, .nein, p0⟩ = .offen := by decide
+
 /-- Feststehender Ausschluss schlägt eine offene Tätigkeitsfrage. -/
 example : anwendung k0 ⟨⟨2009, 6, 1⟩, none, .offen, p0⟩ = .nichtVorInkraft := by decide
 
@@ -256,26 +254,14 @@ example : (Anwendung.anwendbar).wertung = .ja := by decide
 example : (Anwendung.offen).wertung = .offen := by decide
 example : (Anwendung.nichtVorInkraft).wertung = .nein := by decide
 
-/-- Der Strafrahmen folgt dem Gesetz: bei Nichtanwendung gibt es keine Strafe. -/
-example : strafeAllgemein .nichtVorInkraft .auskunft = .keineNachDiesemGesetz := by decide
-example : strafeAllgemein .anwendbar .auskunft = .bisZu 15000 := by decide
-example : strafeAllgemein .offen .sanierung = .offen := by decide
-
 /-- Gerichtsvorbehalt wirkt auch bei offener Anwendbarkeit, nicht aber gegen einen feststehenden Ausschluss. -/
 example : strafeMitGericht .offen .vermeidung .ja = .keineGerichtsvorbehalt := by decide
 example : strafeMitGericht .nichtNach30Jahren .vermeidung .ja = .keineNachDiesemGesetz := by decide
 example : strafeMitGericht .anwendbar .duldung .nein = .bisZu 3500 := by decide
 
-/-- Grenzen der Geldstrafen: die Obergrenzen der drei Stufen. -/
+/-- Ausgewiesen (wertet die Definition aus). Grenzen der Geldstrafen: die Obergrenzen der drei Stufen. -/
 theorem hoechstbetrag_stufen :
     hoechstbetrag .verstaendigung = 3500 ∧ hoechstbetrag .auskunft = 15000 ∧ hoechstbetrag .sanierung = 35000 := by
   decide
-
-/-- Ausgewiesen (entfaltet nur die Definition): Bei anwendbarem Gesetz ist die Strafe die Obergrenze der Stufe der
-    Pflicht; der Satz bindet den Strafrahmen an die Tabelle `hoechstbetrag`. Er beweist nicht, dass jede Strafe niedriger ist. -/
-theorem strafe_anwendbar_eq :
-    ∀ p : Pflicht, strafeAllgemein .anwendbar p = .bisZu (hoechstbetrag p) := by
-  intro p
-  rfl
 
 end AustrianLawLean.Umwelthaftung

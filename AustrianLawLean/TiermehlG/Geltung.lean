@@ -14,7 +14,7 @@ führt drei Gesetze der Familie ‚Tiergesundheit, Tierarzneien und Futtermittel
 * Tiermehl-Gesetz-Anpassungsverordnung 2004, RIS 20003501: Art 2 Inkrafttreten 1. Mai 2004 (`NOR40054475`).
 
 **Wichtig: Die Anpassungsverordnungen sind im RIS-Gesamttext des Tiermehl-Gesetzes nicht eingearbeitet.** Der Gesamttext zeigt
-den Wortlaut von 2001 (etwa § 1 „Zielbestimmung“ und § 2 Abs 1 ohne den Zusatz von 2002). Ob und wie weit ein Wortlaut gilt, hängt
+den Wortlaut von 2001 (etwa § 1 ‚Zielbestimmung‘ und § 2 Abs 1 ohne den Zusatz von 2002). Ob und wie weit ein Wortlaut gilt, hängt
 deshalb an den Tagen des Inkrafttretens. Das Modell wendet die Anpassungen ab ihrem Tag an (Lesart: Die Verordnungen sind
 eigenständige, gleichrangige Maßgaben zum Gesetz, und keine spätere Verordnung hebt sie auf). Zu prüfen ist, ob ein
 Verfahren, eine Tat oder eine Bewilligung in einen früheren Tag fällt (Stichtag).
@@ -24,7 +24,7 @@ Verfahren, eine Tat oder eine Bewilligung in einen früheren Tag fällt (Stichta
 Der Stichtag ist die Eingabe `stichtag` jeder Funktion, die von einem Tag abhängt. Wer nach einem älteren Sachverhalt fragt, bekommt
 seine Fassung, nicht die heutige.
 
-* Vor `gelesenAb` (11. Juli 2001) gibt das Modell keine Antwort („nicht geregelt“): Die Fassungen von § 2, § 3 und § 4 vom
+* Vor `gelesenAb` (11. Juli 2001) gibt das Modell keine Antwort (Fassung nicht gelesen): Die Fassungen von § 2, § 3 und § 4 vom
   1. Jänner bis 10. Juli 2001 (frühere Fassungen, im Gesamttext nicht gelesen) sind nicht gelesen.
 * `grundfassung`: ab 11. Juli 2001 bis 31. März 2002 (Fassung von § 3 NOR40019341 und § 8 seit 1. 1. 2002 NOR40019343).
 * `anpassung2002`: ab 1. April 2002 bis 30. April 2004 (Anpassungsverordnung 2002, § 1 Z 1 bis 3).
@@ -64,14 +64,14 @@ def anpassung2002Tag : Datum := ⟨2002, 4, 1⟩
 /-- Inkrafttreten der Anpassungsverordnung 2004 (Art 2). -/
 def anpassung2004Tag : Datum := ⟨2004, 5, 1⟩
 
-/-- Die Fassung, die am Tag `d` gilt; `none`, wenn das Gesetz an diesem Tag noch nicht in Kraft ist (nicht geregelt). -/
+/-- Die Fassung, die am Tag gilt; `none` vor dem 11. Juli 2001: Diese Fassungen sind nicht gelesen (das Gesetz gilt seit 1. Jänner 2001). -/
 def stand (stichtag : Datum) : Option Stand :=
   if stichtag.lt gelesenAb then none
   else if stichtag.lt anpassung2002Tag then some .grundfassung
   else if stichtag.lt anpassung2004Tag then some .anpassung2002
   else some .anpassung2004
 
-/-- Vor dem Inkrafttreten gibt es kein Ergebnis. -/
+/-- Ausgewiesen: Vor der ersten gelesenen Fassung gibt das Modell kein Ergebnis. -/
 theorem stand_vor_gelesenAb (d : Datum) (h : d.lt gelesenAb = true) : stand d = none := by
   simp [stand, h]
 
@@ -83,12 +83,12 @@ theorem anpassung2002_vor_2004 : anpassung2002Tag.lt anpassung2004Tag = true := 
 theorem stand_erster_tag : stand gelesenAb = some .grundfassung := by
   decide
 
-/-- Beispiel: am 31. März 2002 gilt noch die Grundfassung, am 1. April 2002 schon die Anpassung 2002 (Grenzfall). -/
+/-- Ausgewiesen (wertet die Definition aus). Beispiel: am 31. März 2002 gilt noch die Grundfassung, am 1. April 2002 schon die Anpassung 2002 (Grenzfall). -/
 theorem stand_grenze_2002 :
     stand ⟨2002, 3, 31⟩ = some .grundfassung ∧ stand ⟨2002, 4, 1⟩ = some .anpassung2002 := by
   decide
 
-/-- Beispiel: am 30. April 2004 gilt noch die Anpassung 2002, am 1. Mai 2004 die Anpassung 2004 (Grenzfall). -/
+/-- Ausgewiesen (wertet die Definition aus). Beispiel: am 30. April 2004 gilt noch die Anpassung 2002, am 1. Mai 2004 die Anpassung 2004 (Grenzfall). -/
 theorem stand_grenze_2004 :
     stand ⟨2004, 4, 30⟩ = some .anpassung2002 ∧ stand ⟨2004, 5, 1⟩ = some .anpassung2004 := by
   decide

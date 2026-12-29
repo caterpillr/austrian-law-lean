@@ -16,15 +16,15 @@ open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.TiermehlG.Verfuetterung 
 open AustrianLawLean.TiermehlG.Geltung
 
 /-- **Frage:** Durfte ich Fischmehl an Schweine verfüttern, wenn die Bedingungen der Entscheidung 2001/9/EG eingehalten waren (Fassung vom 11. Juli 2001 bis 31. März 2002)?
-    **Antwort:** Ja (§ 3 Abs 2 Z 1 Tiermehl-Gesetz in dieser Fassung). Seit 1. Mai 2004 ist die Frage offen (Anpassungsverordnung 2004). Schweine sind keine Wiederkäuer; das Modell nimmt die
+    **Antwort:** Ja (§ 3 Abs 2 Z 1 Tiermehl-Gesetz in dieser Fassung). Seit 1. Mai 2004 hängt die Antwort an den Ausnahmen des EU-Rechts, die nicht modelliert sind. Schweine sind keine Wiederkäuer; das Modell nimmt die
     Bedingungen als festgestellt an. Sind sie nicht erfüllt, gilt das Verbot (Nein). Das Verbot selbst gilt nur für Nutztiere zur Nahrungsmittelproduktion. -/
 theorem frage_schwein_fischmehl :
     ergebnis .grundfassung (fischmehlSchwein .ja) = .ausgenommen ∧
     ergebnis .grundfassung (fischmehlSchwein .nein) = .verboten ∧
-    ergebnis .anpassung2004 (fischmehlSchwein .ja) = .offen := by
+    ergebnis .anpassung2004 (fischmehlSchwein .offen) = .offen := by
   exact ⟨rfl, rfl, rfl⟩
 
-/-- **Frage:** Durfte ich Fischmehl an Rinder verfüttern, auch wenn alle Bedingungen erfüllt waren (Fassung 2001 bis 2002)?
+/-- **Frage:** Durfte ich Fischmehl an Rinder verfüttern, auch wenn alle Bedingungen erfüllt waren (Fassung vom 11. Juli 2001 bis 31. März 2002)?
     **Antwort:** Nein. § 3 Abs 2 Z 1 nennt nur „andere Tiere als Wiederkäuer“; für Rinder ist die Ausnahme nicht da. -/
 theorem frage_rind_fischmehl : ergebnis .grundfassung (fischmehlRind .ja) = .verboten := by
   rfl
@@ -36,9 +36,9 @@ theorem frage_strafe_verfuettern :
     strafeAm ⟨2002, 2, 1⟩ .verfuettern = some 436000 ∧ strafeAm ⟨2001, 12, 31⟩ .verfuettern = none := by
   decide
 
-/-- **Frage:** Gilt die Ausnahme für Milch an Nutztiere noch seit dem 1. Mai 2004?
-    **Antwort:** Offen. Die Anpassungsverordnung 2004 streicht die Ausnahmen des alten § 3 Abs 2; ob Milch danach überhaupt unter die
-    neuen Begriffe fällt, entscheidet das Modell nicht. Bis 30. April 2004 war Milch ausgenommen. -/
+/-- **Frage:** Ist es seit dem 1. Mai 2004 verboten, Milch an Rinder zu verfüttern?
+    **Antwort:** Offen. Satz 2 des neuen § 3 Abs 1 erfasst tierische Proteine für Wiederkäuer dem Wortlaut nach, aber § 3 Abs 2 nimmt aus, was
+    das EU-Recht ausnimmt, und das ist nicht modelliert. Bis 30. April 2004 war Milch nach § 3 Abs 2 Z 4 ausgenommen. -/
 theorem frage_milch_2004 :
     ergebnis .anpassung2002 { nutztierNahrung := true, wiederkaeuer := true, vtp := true, ausnahme := .milch, bedingungen := .offen } = .ausgenommen ∧ ergebnis .anpassung2004 { nutztierNahrung := true, wiederkaeuer := true, vtp := true, ausnahme := .milch, bedingungen := .offen } = .offen := by
   constructor <;> rfl

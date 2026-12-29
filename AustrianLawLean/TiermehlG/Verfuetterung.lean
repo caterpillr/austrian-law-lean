@@ -29,11 +29,11 @@ enthalten ihre Inkraftsetzung (§ 2 bzw. Art 2).
   Zusatzstoffzubereitungen“ gehören zu diesen Bedingungen; ob sie eine weitere Voraussetzung oder eine zweite Verwendung nennen, entscheidet
   das Modell nicht (im Zweifel `offen` eingeben).
 * **Fassung 2004** (§ 3 Abs 1 bis 3): Satz 1 verbietet die dort genannten Stoffe an Nutztiere, Satz 2 tierische Proteine und tierisches Fett an
-  Wiederkäuer. Lesart: Satz 2 gilt ohne den Begriff „Nutztier“, den er nicht nennt; Satz 1 behält ihn. Ob eine Ausnahme nach EU-Recht vorliegt, prüft
-  das Modell nicht: Ohne geltend gemachte Ausnahme ist das Ergebnis `verboten` (unter der Annahme, dass keine EU-Ausnahme gilt), mit einer
-  geltend gemachten Ausnahme `offen`. Wer ein Nutztier ist, bestimmt seit 2004 die Verordnung (EG) Nr. 1774/2002 (§ 2 Abs 1 in der Fassung
-  2004), die nicht modelliert ist: Ist das Tier kein Nutztier zur Nahrungsmittelproduktion (etwa ein Pelztier), ist das Ergebnis `offen`.
-  (Die EU-Verordnungen sind nicht modelliert.)
+  Wiederkäuer. Lesart: Satz 2 gilt ohne den Begriff „Nutztier“, den er nicht nennt; Satz 1 behält ihn. Nach Abs 2 gilt das Verbot nicht, sofern
+  die Verordnungen (EG) Nr. 999/2001 und 1774/2002 oder darauf beruhende Vorschriften Ausnahmen festlegen. Diese sind nicht modelliert und
+  nicht gelesen: Ob eine greift, ist die Eingabe `bedingungen` (`ja` ausgenommen, `nein` verboten, `offen` offen); das Feld `ausnahme` wird
+  ab 2004 nicht gelesen. Wer ein Nutztier ist, bestimmt seit 2004 die Verordnung (EG) Nr. 1774/2002: Ist das Tier kein Nutztier zur
+  Nahrungsmittelproduktion (etwa ein Pelztier) und kein Wiederkäuer, ist das Ergebnis `offen`.
 
 ## Lesarten und Annahmen (bitte lesen)
 
@@ -42,10 +42,8 @@ enthalten ihre Inkraftsetzung (§ 2 bzw. Art 2).
   Wiederkäuer schon) oder ein Futtermittel, das ihn enthält (§ 3 Abs 3).
 * **Eingabe `wiederkaeuer`** bezieht sich auf die Tiere, an die verfüttert wird (§ 3 Abs 2 Z 1, Z 3, Z 5: „in der Ernährung für
   andere Tiere als Wiederkäuer“).
-* **Eier (Anpassung 2002, § 3 Abs 2 Z 4 neu)**: Der Wortlaut nennt „Milch und Milchprodukten sowie Eiern und Eiprodukten“. Das Modell
-  kennt dafür keinen eigenen Fall: Eier sind als `milch` einzugeben, und dann gilt die Ausnahme ab 1. April 2002 zu Recht. Für 2001 gibt
-  es keine Eier-Ausnahme; ein Eintrag als `milch` mit einem Datum vor dem 1. April 2002 wäre falsch. Ob Eier unter die Erweiterung des
-  § 2 Abs 1 fallen, ist nicht geprüft (`vtp` ist einzugeben).
+* **Eier (Anpassung 2002, § 3 Abs 2 Z 4 neu)**: „Milch und Milchprodukten sowie Eiern und Eiprodukten“. Eier haben einen eigenen Fall
+  (`Ausnahme.eier`): vor dem 1. April 2002 ohne Ausnahme, danach ausgenommen.
 * **Z 2 (Gelatine)** nennt die Herkunft der Gelatine („von anderen Tieren als Wiederkäuern“) und den Zweck („zur Umhüllung von Zusatzstoffen“).
   Beides fasst das Modell in `bedingungen` (Lesart; die Tatsachen müssen festgestellt sein). Die Richtlinie 70/524/EWG bestimmt nur die Zusatzstoffe.
 * **Bedingungen sind notwendig:** Ist die Ausnahme an Bedingungen geknüpft, die nicht festgestellt sind, ist das Ergebnis `offen`;
@@ -57,14 +55,16 @@ enthalten ihre Inkraftsetzung (§ 2 bzw. Art 2).
 * Die Entscheidung 2001/9/EG und die Richtlinie 70/524/EWG: als Bedingungen eingegeben.
 * § 4 (Herstellen, In-Verkehr-Bringen, Einfuhr, Ausfuhr, Deklaration), § 5 (Sicherstellung, entfällt 2004), § 6 (Abfälle),
   § 7 (Verordnungsermächtigung): nicht modelliert; § 4 Abs 5 (undeklarierte VTP gelten als erfasst) nicht.
-* Die EU-Verordnungen 999/2001 und 1774/2002 selbst.
+* Die EU-Verordnungen 999/2001 und 1774/2002 selbst, auch ob und in welcher Fassung sie heute noch gelten (nicht geprüft).
+* § 1 in der Fassung 2004: Er erlaubt die Verwendung tierischer Nebenprodukte in Futter- oder Düngemitteln nur nach den beiden
+  EU-Verordnungen. Dieses Gebot (Düngemittel eingeschlossen) ist nicht modelliert.
 * Die Fassung von § 2 und § 3 vom 1. 1. bis 10. 7. 2001 (`stand` gibt dafür `none`).
 
 ## Beispiele und Sätze
 
 Jeder Satz wird an einem Beispiel gezeigt; `Fall` nennt die Tatsachen. Hauptsatz: Ohne Ausnahme und bei einem Stoff und Nutztier
-ist die Verfütterung verboten, in jeder Fassung (`verboten_ohne_ausnahme`). Der Wiederkäuer-Vorbehalt ist der Grund, warum
-Fischmehl an Rinder verboten bleibt, auch wenn die Bedingungen erfüllt sind (`wiederkaeuer_schliesst_fischmehl_aus`).
+ist die Verfütterung verboten (`verboten_ohne_ausnahme`, ab 2004 ohne EU-Ausnahme). Der Wiederkäuer-Vorbehalt ist der Grund, warum
+Fischmehl an Rinder in der Grundfassung verboten bleibt, auch wenn die Bedingungen erfüllt sind (`wiederkaeuer_schliesst_fischmehl_aus`).
 -/
 -- Modultabelle: § 2 Abs 1, § 3 Abs 1 und 2 Tiermehl-Gesetz (Verbot der Verfütterung, Ausnahmen Z 1 bis 5), Anpassungen 2002 und 2004 | `verboten_ohne_ausnahme`, `wiederkaeuer_schliesst_fischmehl_aus`, `beispiel_schwein_fischmehl_erfuellt`
 
@@ -82,8 +82,10 @@ inductive Ausnahme where
   | gelatine
   /-- § 3 Abs 2 Z 3: Dicalciumphosphate und hydrolysierte Proteine in der Ernährung für andere Tiere als Wiederkäuer, unter den Bedingungen der Entscheidung 2001/9/EG. -/
   | dicalciumHydrolysat
-  /-- § 3 Abs 2 Z 4: Milch und Milchprodukte an Nutztiere (Grundfassung; Anpassung 2002: auch Eier und Eiprodukte). -/
+  /-- § 3 Abs 2 Z 4: Milch und Milchprodukte an Nutztiere. -/
   | milch
+  /-- § 3 Abs 2 Z 4 in der Fassung der Anpassung 2002: Eier und Eiprodukte (vorher keine Ausnahme). -/
+  | eier
   /-- § 3 Abs 2 Z 5: zum menschlichen Verzehr geeignetes tierisches Fett in der Ernährung für andere Tiere als Wiederkäuer und als Bestandteil von Zusatzstoffzubereitungen (Bedingungen siehe Kopf). -/
   | fett
   deriving DecidableEq, Repr
@@ -98,7 +100,7 @@ structure Fall where
   vtp : Bool
   /-- Die Ausnahme, auf die sich berufen wird (`keine`, wenn keine). -/
   ausnahme : Ausnahme
-  /-- Tatsache: die Bedingungen der Ausnahme (Entscheidung 2001/9/EG; bei Gelatine Herkunft und Umhüllungszweck; bei Fett die Voraussetzungen der Z 5) sind erfüllt. `offen`, wenn nicht festgestellt. -/
+  /-- Tatsache: die Bedingungen der Ausnahme (Entscheidung 2001/9/EG; bei Gelatine Herkunft und Umhüllungszweck; bei Fett die Voraussetzungen der Z 5) sind erfüllt. Ab 1. Mai 2004: eine Ausnahme nach EU-Recht (§ 3 Abs 2 n. F.) greift. `offen`, wenn nicht festgestellt. -/
   bedingungen : Wertung
 
 /-- Das Ergebnis. `nichtErfasst` ist nicht „erlaubt“: andere Regeln gelten weiter. -/
@@ -119,24 +121,26 @@ def bedingungsAusgang : Wertung → Ergebnis
   | .nein => .verboten
   | .offen => .offen
 
-/-- Das Ergebnis des § 3 in der Fassung `s`. Fassung 2004: Satz 2 (Wiederkäuer) gilt ohne den Begriff „Nutztier“; für andere Tiere, die keine
-Nutztiere zur Nahrungsmittelproduktion sind, und bei geltend gemachter Ausnahme nach EU-Recht ist das Ergebnis `offen`. Fassung bis 2004:
-Ausnahmen des § 3 Abs 2. -/
+/-- Das Ergebnis des § 3 in der Fassung `s`. Bis 2004: Ausnahmen des § 3 Abs 2 (`ausnahme`, `bedingungen`). Fassung 2004: Satz 2
+(Wiederkäuer) gilt ohne den Begriff „Nutztier“; andere Tiere, die keine Nutztiere zur Nahrungsmittelproduktion sind, bleiben `offen`;
+sonst entscheidet, ob eine Ausnahme nach EU-Recht greift (`bedingungen`). -/
 def ergebnis (s : Stand) (f : Fall) : Ergebnis :=
   match s with
   | .anpassung2004 =>
       if !f.vtp then .nichtErfasst
       else if !f.wiederkaeuer && !f.nutztierNahrung then .offen
-      else if f.ausnahme = .keine then .verboten else .offen
+      else bedingungsAusgang f.bedingungen
   | _ =>
       if !f.nutztierNahrung || !f.vtp then .nichtErfasst
       else match f.ausnahme with
         | .keine => .verboten
         | .milch => .ausgenommen
+        | .eier => if s = .grundfassung then .verboten else .ausgenommen
         | .gelatine => bedingungsAusgang f.bedingungen
         | .fischmehl | .dicalciumHydrolysat =>
             if f.wiederkaeuer then .verboten else bedingungsAusgang f.bedingungen
-        | .fett => if f.wiederkaeuer then .verboten else bedingungsAusgang f.bedingungen
+        | .fett =>
+            if f.wiederkaeuer then (if f.bedingungen = .nein then .verboten else .offen) else bedingungsAusgang f.bedingungen
 
 /-- Das Ergebnis am Tag `d`; `none`, wenn für diesen Tag keine Fassung gelesen ist. -/
 def ergebnisAm (stichtag : AustrianLawLean.Grundlagen.Datum) (f : Fall) : Option Ergebnis :=
@@ -150,13 +154,13 @@ def fischmehlSchwein (b : Wertung) : Fall :=
 def fischmehlRind (b : Wertung) : Fall :=
   { nutztierNahrung := true, wiederkaeuer := true, vtp := true, ausnahme := .fischmehl, bedingungen := b }
 
-/-- Hauptsatz: Ohne Ausnahme ist die Verfütterung eines Stoffs des § 2 Abs 1 an Nutztiere verboten, in jeder Fassung,
-für Wiederkäuer und andere Tiere und unabhängig von den Bedingungen. -/
-theorem verboten_ohne_ausnahme (s : Stand) (w : Bool) (b : Wertung) :
-    ergebnis s { nutztierNahrung := true, wiederkaeuer := w, vtp := true, ausnahme := .keine, bedingungen := b } = .verboten := by
-  cases s <;> cases w <;> cases b <;> rfl
+/-- Ohne Ausnahme (bis 2004: keine des § 3 Abs 2 geltend gemacht; ab 2004: keine nach EU-Recht, `bedingungen = .nein`) ist die
+Verfütterung eines erfassten Stoffs an Nutztiere zur Nahrungsmittelproduktion verboten, in jeder gelesenen Fassung. -/
+theorem verboten_ohne_ausnahme (s : Stand) (w : Bool) :
+    ergebnis s { nutztierNahrung := true, wiederkaeuer := w, vtp := true, ausnahme := .keine, bedingungen := .nein } = .verboten := by
+  cases s <;> cases w <;> rfl
 
-/-- Der Wiederkäuer-Vorbehalt: Fischmehl an Rinder bleibt verboten, auch wenn die Bedingungen erfüllt sind. -/
+/-- Der Wiederkäuer-Vorbehalt (Grundfassung): Fischmehl an Rinder bleibt verboten, auch wenn die Bedingungen erfüllt sind. -/
 theorem wiederkaeuer_schliesst_fischmehl_aus (b : Wertung) : ergebnis .grundfassung (fischmehlRind b) = .verboten := by
   cases b <;> rfl
 
@@ -177,8 +181,8 @@ theorem beispiel_nicht_erfasst :
     ergebnis .grundfassung { nutztierNahrung := false, wiederkaeuer := false, vtp := true, ausnahme := .keine, bedingungen := .offen } = .nichtErfasst := by
   rfl
 
-/-- Beispiel: Milch an Nutztiere ist nach der Fassung 2002 ausgenommen, nach der Fassung 2004 nicht mehr sicher
-(`offen`: die Ausnahme ist gestrichen, und ob Milch unter die neuen Begriffe fällt, ist eine offene Lesart). -/
+/-- Beispiel: Milch an Wiederkäuer ist nach der Fassung 2002 ausgenommen. Nach der Fassung 2004 erfasst Satz 2 sie dem Wortlaut nach; ob eine
+Ausnahme des EU-Rechts greift, ist nicht festgestellt: `offen`. -/
 theorem beispiel_milch_2002_und_2004 :
     ergebnis .anpassung2002 { nutztierNahrung := true, wiederkaeuer := true, vtp := true, ausnahme := .milch, bedingungen := .offen } = .ausgenommen ∧
     ergebnis .anpassung2004 { nutztierNahrung := true, wiederkaeuer := true, vtp := true, ausnahme := .milch, bedingungen := .offen } = .offen := by
@@ -196,6 +200,20 @@ theorem beispiel_fett :
     ergebnis .grundfassung { nutztierNahrung := true, wiederkaeuer := false, vtp := true, ausnahme := .fett, bedingungen := .ja } = .ausgenommen ∧
     ergebnis .grundfassung { nutztierNahrung := true, wiederkaeuer := false, vtp := true, ausnahme := .fett, bedingungen := .nein } = .verboten := by
   constructor <;> rfl
+
+/-- Beispiel: Eier waren vor dem 1. April 2002 nicht ausgenommen, danach schon. -/
+theorem beispiel_eier :
+    ergebnis .grundfassung { nutztierNahrung := true, wiederkaeuer := false, vtp := true, ausnahme := .eier, bedingungen := .offen } = .verboten ∧
+    ergebnis .anpassung2002 { nutztierNahrung := true, wiederkaeuer := false, vtp := true, ausnahme := .eier, bedingungen := .offen } = .ausgenommen := by
+  constructor <;> rfl
+
+/-- Beispiel (Z 2 und Z 3): Gelatine nur mit erfüllten Voraussetzungen; Dicalciumphosphat nicht an Wiederkäuer. -/
+theorem beispiel_gelatine_dicalcium :
+    ergebnis .grundfassung { nutztierNahrung := true, wiederkaeuer := true, vtp := true, ausnahme := .gelatine, bedingungen := .ja } = .ausgenommen ∧
+    ergebnis .grundfassung { nutztierNahrung := true, wiederkaeuer := false, vtp := true, ausnahme := .gelatine, bedingungen := .offen } = .offen ∧
+    ergebnis .grundfassung { nutztierNahrung := true, wiederkaeuer := false, vtp := true, ausnahme := .dicalciumHydrolysat, bedingungen := .ja } = .ausgenommen ∧
+    ergebnis .grundfassung { nutztierNahrung := true, wiederkaeuer := true, vtp := true, ausnahme := .dicalciumHydrolysat, bedingungen := .ja } = .verboten := by
+  refine ⟨rfl, rfl, rfl, rfl⟩
 
 /-- Beispiel über den Stichtag: am 31. Dezember 2000 ist keine Fassung gelesen; am 1. April 2002 gilt die Fassung 2002. -/
 theorem beispiel_stichtag :

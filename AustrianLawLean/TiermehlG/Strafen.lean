@@ -27,8 +27,8 @@ Inkrafttreten (Abs 1) und die Fassung des § 8 (Abs 2).
 * Der Vorrang der gerichtlich strafbaren Handlung: „sofern die Tat nicht den Tatbestand einer in die Zuständigkeit der Gerichte
   fallenden strafbaren Handlung bildet“. Das ist eine Wertung, die die Eingabe trägt (`gerichtlich : Wertung`); `ja` nimmt den Fall aus § 8,
   `offen` bleibt offen (`ausgang`).
-* Die Fassung: Der Strafrahmen gilt nach dem Stichtag 1. Jänner 2002 (§ 9 Abs 2). Für Taten davor gibt das Modell keine Antwort
-  (`strafeAm` = `none`): Die Fassung des § 8 vom 7. März bis 31. Dezember 2001 (frühere Fassung, nicht gelesen) und die erste Fassung vom
+* Die Fassung: Der Strafrahmen gilt ab dem 1. Jänner 2002 (§ 9 Abs 2). Für Taten davor gibt das Modell keine Antwort
+  (`strafeAm` = `none`): Die Fassung des § 8 vom 7. März bis 31. Dezember 2001 (nicht gelesen) und die erste Fassung vom
   1. Jänner bis 6. März 2001 (frühere Fassung, nicht gelesen) sind nicht gelesen.
 
 ## Lesarten und Annahmen
@@ -100,11 +100,11 @@ def ausgang (t : Tat) (gerichtlich : Wertung) : Ausgang :=
   | .nein => .verwaltungsuebertretung (hoechstbetrag t)
   | .offen => .offen
 
-/-- Der Höchstbetrag am Tag `d`; `none`, wenn für diesen Tag die Fassung des § 8 nicht gelesen ist (vor 1. 1. 2002). -/
+/-- Der Höchstbetrag für den vom Aufrufer gewählten Tatbestand (ab 1. April 2002 ist offen, ob ein Verstoß unter Z 1 oder Z 4 fällt) am Tag der Tat; `none`, wenn für diesen Tag die Fassung des § 8 nicht gelesen ist (vor 1. 1. 2002). -/
 def strafeAm (stichtag : Datum) (t : Tat) : Option Nat :=
   if stichtag.lt strafFassung then none else some (hoechstbetrag t)
 
-/-- Die Höchstbeträge sind genau die Beträge des Wortlauts: 4 360 € (Z 1) und 7 270 € (Z 2 bis 4), in Cent. -/
+/-- Ausgewiesen (wertet die Definition aus). Die Höchstbeträge sind genau die Beträge des Wortlauts: 4 360 € (Z 1) und 7 270 € (Z 2 bis 4), in Cent. -/
 theorem hoechstbetrag_beispiele :
     hoechstbetrag .verfuettern = 436000 ∧ hoechstbetrag .inVerkehr = 727000 ∧
     hoechstbetrag .herstellen = 727000 ∧ hoechstbetrag .verordnung = 727000 := by
@@ -115,11 +115,11 @@ theorem verfuettern_niedriger : ∀ t : Tat, t ≠ .verfuettern → hoechstbetra
   intro t ht
   cases t <;> first | exact absurd rfl ht | decide
 
-/-- Gerichtlich strafbare Taten fallen aus § 8 heraus, unabhängig vom Tatbestand. -/
+/-- Ausgewiesen (wertet die Definition aus). Gerichtlich strafbare Taten fallen aus § 8 heraus, unabhängig vom Tatbestand. -/
 theorem gerichtlich_nicht_vu (t : Tat) : ausgang t .ja = .gerichtlichStrafbar := by
   rfl
 
-/-- Beispiel (Grenzfall 1. Jänner 2002): ab diesem Tag gilt der Rahmen des § 8; am Vortag ist er nicht gelesen. -/
+/-- Ausgewiesen (wertet die Definition aus). Beispiel (Grenzfall 1. Jänner 2002): ab diesem Tag gilt der Rahmen des § 8; am Vortag ist er nicht gelesen. -/
 theorem strafe_grenze_2002 :
     strafeAm ⟨2001, 12, 31⟩ .verfuettern = none ∧ strafeAm ⟨2002, 1, 1⟩ .verfuettern = some 436000 := by
   decide

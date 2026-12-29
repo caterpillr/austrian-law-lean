@@ -20,7 +20,7 @@ Keine Rechtsauskunft. Siehe README.
 
 ## Geltungsbeginn
 
-Inkrafttreten: 12. Jänner 2010 (Annahme: das RIS gibt für die Stammfassung „seit 2010-01-12“ an; das
+Inkrafttreten: 12. Jänner 2010 (Annahme: das RIS gibt für die Stammfassung ‚seit 2010-01-12‘ an; das
 Kundmachungsdatum steht im Auszug nicht, § 16 Abs 1 verlangt den Tag nach der Kundmachung). Die Fassung 2010 bis
 2013 (`LBG40009891`, `LBG40009889`) und die Fassung ab 2014 (`LBG40015793`, `LBG40015792`) stimmen in § 16 Abs 2 und in
 den Strafrahmen überein; der Gerichtsvorbehalt des § 14 Abs 4 ist nach der Lesart in der Sache gleich (2014 nur genauer gefasst:
@@ -36,7 +36,7 @@ Die Abfrage nach dem Gesetzestitel (Vwgh, Lvwg, Vfgh) ergab keinen Rechtssatz zu
 ## Befunde
 
 * Die Klausel des § 14 Abs 4 (`strafe`) nimmt die Strafe nur weg, wenn die gerichtliche Strafbarkeit feststeht;
-  ist sie offen, bleibt die Verwaltungsstrafe offen (Beispiele oben).
+  ist sie offen, bleibt die Verwaltungsstrafe offen (Beispiele unten).
 * Der Tag des Inkrafttretens (`inkrafttreten`) setzt für Schäden die Grenze: Emissionen am 11. Jänner 2010 sind
   ausgeschlossen, am 12. Jänner 2010 nicht durch Z 1 (Grenzbeispiel oben).
 
@@ -49,7 +49,7 @@ Die Abfrage nach dem Gesetzestitel (Vwgh, Lvwg, Vfgh) ergab keinen Rechtssatz zu
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: §§ 14 und 16 Bgld. Umwelthaftungsgesetz (zeitlicher Anwendungsbereich, Strafrahmen, Gerichtsvorbehalt) | `BgldUHG.Anwendung.anwendung`, `BgldUHG.Anwendung.strafe`
+-- Modultabelle: §§ 14 und 16 Bgld. Umwelthaftungsgesetz (zeitlicher Anwendungsbereich, Strafrahmen, Gerichtsvorbehalt) | `BgldUHG.Anwendung.vor_inkrafttreten_keine_strafe`
 
 namespace AustrianLawLean.BgldUHG.Anwendung
 
@@ -66,6 +66,12 @@ def anwendung (f : Zeitfall) : Anwendung := Umwelthaftung.anwendung inkrafttrete
 /-- § 14 Abs 1 bis 4 Bgld. UHG: Strafe für die Pflicht, mit dem Gerichtsvorbehalt des Abs 4 (`gericht`). -/
 def strafe (f : Zeitfall) (p : Pflicht) (gericht : Wertung) : Strafe :=
   strafeMitGericht (anwendung f) p gericht
+
+/-- § 16 Abs 2 Z 1 Bgld. UHG: Für eine Emission vor dem Inkrafttreten gibt es nach diesem Gesetz keine Strafe, was auch immer sonst
+    vorliegt. -/
+theorem vor_inkrafttreten_keine_strafe (f : Zeitfall) (p : Pflicht) (g : Wertung)
+    (h : Datum.lt f.emission inkrafttreten = true) : strafe f p g = .keineNachDiesemGesetz := by
+  simp [strafe, anwendung, Umwelthaftung.anwendung, h, strafeMitGericht, Umwelthaftung.Anwendung.wertung]
 
 /-! ## Beispiele -/
 
@@ -89,5 +95,8 @@ example : strafe ⟨⟨2015, 6, 1⟩, some ⟨2015, 1, 1⟩, .nein, pruef⟩ .au
 /-- Fällt die Emission vor das Inkrafttreten, gibt es keine Strafe nach diesem Gesetz, auch wenn der
     Gerichtsvorbehalt offen ist. -/
 example : strafe ⟨⟨2009, 6, 1⟩, none, .offen, pruef⟩ .vermeidung .offen = .keineNachDiesemGesetz := by decide
+
+example : strafe ⟨⟨2005, 6, 1⟩, none, .offen, pruef⟩ .sanierung .ja = .keineNachDiesemGesetz :=
+  vor_inkrafttreten_keine_strafe _ _ _ (by decide)
 
 end AustrianLawLean.BgldUHG.Anwendung
