@@ -1929,6 +1929,7 @@ FRAGEN_GRUPPE = {
     "Ausgleichszulage": 2,  # AustrianLawLean/Fragen/Ausgleichszulage.lean (ASVG §§ 292 bis 307h)
     "Heilvorkommen": 5,  # AustrianLawLean/Fragen/Heilvorkommen.lean
     "MedienFoerderung": 7,  # AustrianLawLean/Fragen/MedienFoerderung.lean (PubFG, PresseFG, PolWerbG)
+    "MedienZugang": 7,  # AustrianLawLean/Fragen/MedienZugang.lean (FernsehExklG, ZugKG)
     "PatientenEntschaedigungLaender": 2,  # AustrianLawLean/Fragen/PatientenEntschaedigungLaender.lean
     "AntidiskriminierungLaender": 2,  # AustrianLawLean/Fragen/AntidiskriminierungLaender.lean (Bgld. GADG, K-LGlBG 2022, ADG Vbg, Tir. GlBG: Entschädigung, Fristen, Beweislast)
     "Berufspruefungen": 7,  # AustrianLawLean/Fragen/Berufspruefungen.lean (NPG, ABAG)

@@ -1965,6 +1965,7 @@ import AustrianLawLean.FamZeitbG.Hoehe
 import AustrianLawLean.FamZeitbG.Personenkreis
 import AustrianLawLean.FeiertagsruheG.Feiertage
 import AustrianLawLean.FeiertagsruheG.Vergleich
+import AustrianLawLean.FernsehExklG.Exklusivrechte
 import AustrianLawLean.FeZG.Zuschuss
 import AustrianLawLean.FeZGV.Hoehe
 import AustrianLawLean.FHG.Abschluss
@@ -2599,6 +2600,7 @@ import AustrianLawLean.Fragen.LohnsteuerBesondereAllaussagen
 import AustrianLawLean.Fragen.Maut
 import AustrianLawLean.Fragen.Mediation
 import AustrianLawLean.Fragen.MedienFoerderung
+import AustrianLawLean.Fragen.MedienZugang
 import AustrianLawLean.Fragen.Meinung
 import AustrianLawLean.Fragen.Meldepflicht
 import AustrianLawLean.Fragen.Meldungen
@@ -7315,6 +7317,7 @@ import AustrianLawLean.ZTG.Disziplinar
 import AustrianLawLean.ZTG.Erloeschen
 import AustrianLawLean.ZTG.Gesellschaft
 import AustrianLawLean.ZTG.Kammer
+import AustrianLawLean.ZugKG.Zugangskontrolle
 import AustrianLawLean.ZustG.Ausland
 import AustrianLawLean.ZustG.DiagrammHinterlegung
 import AustrianLawLean.ZustG.ElektronischeZustellung
