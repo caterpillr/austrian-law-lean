@@ -10,8 +10,8 @@ stand diese Fassung schon am 31. Dezember 2025; am 1. Jänner 2025 galt die Vorf
 Zitate:
 * **§ 15a Satz 1 AVRAG:** „Der Arbeitnehmer kann ab Bekanntgabe einer in § 14a Abs. 1 § 14b oder 14e vorgesehenen Maßnahme und bis zum Ablauf von vier Wochen nach deren Ende
   rechtswirksam weder gekündigt noch entlassen werden.“
-* **§ 15a Satz 2 AVRAG:** „Abweichend vom ersten Satz kann eine Kündigung oder Entlassung rechtswirksam ausgesprochen werden, wenn vorher die Zustimmung des zuständigen Arbeits-
-  und Sozialgerichts eingeholt wurde.“
+* **§ 15a Satz 2 AVRAG:** „Abweichend vom ersten Satz kann eine Kündigung oder Entlassung rechtswirksam ausgesprochen werden, wenn vorher die Zustimmung des zuständigen 
+  Arbeits- und Sozialgerichts eingeholt wurde.“
 * **§ 15a Satz 4 AVRAG:** „Dasselbe gilt bei der Begleitung von schwersterkrankten Kindern.“
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.

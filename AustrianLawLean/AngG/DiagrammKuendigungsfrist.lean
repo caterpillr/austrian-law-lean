@@ -69,7 +69,7 @@ structure LageF where
   /-- Arbeiterin oder Arbeiter mit altem Saison-Kollektivvertrag mit kürzeren Fristen? -/
   saison : Wertung := .offen
   /-- Volle Dienstjahre; `none` heißt: weiß nicht. -/
-  jahre : Option Nat := none
+  jahre : Option Nat
 
 inductive BlattF where
   | sonder
@@ -211,7 +211,7 @@ theorem ag_wie_modell (n : Nat) :
 
 /-- **Satz:** Das zweite Bild nennt einen Monat, wie das Modell es für Angestellte und Arbeiter tut; für freie Dienstnehmer sind es vier oder sechs Wochen. -/
 theorem an_wie_modell :
-    auswerten { sonder := .nein, befristet := .nein, probe := .nein, frei := .nein, bedarf := .nein } anBaum = .monat ∧
+    auswerten { sonder := .nein, befristet := .nein, probe := .nein, frei := .nein, bedarf := .nein, jahre := none } anBaum = .monat ∧
     (∀ n, gesetzlicheAnFrist .angestellter n = .monate 1 ∧ gesetzlicheAnFrist .arbeiter n = .monate 1) ∧
     gesetzlicheAnFrist .freierDienstnehmer 1 = .wochen 4 ∧ gesetzlicheAnFrist .freierDienstnehmer 2 = .wochen 6 := by
   exact ⟨rfl, fun _ => ⟨rfl, rfl⟩, rfl, rfl⟩

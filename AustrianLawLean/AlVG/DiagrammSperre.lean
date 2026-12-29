@@ -16,7 +16,7 @@ Beschwerde (§ 47 AlVG, `NOR40251684`; § 7 Abs 4 VwGVG). Stand 29. Dezember 202
 
 ## Befunde
 
-* **Befund:** Die Sperre nach § 11 endet am 28. Tag, der Verlust nach § 10 dauert sechs oder acht Wochen (`dauer_wie_modell`).
+* **Befund:** Die Sperre nach § 11 endet am 28. Tag, der Verlust nach § 10 dauert sechs oder acht Wochen (`sperrdauer_wie_modell`).
 
 ## Zweifel
 
@@ -29,7 +29,7 @@ Beschwerde (§ 47 AlVG, `NOR40251684`; § 7 Abs 4 VwGVG). Stand 29. Dezember 202
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 10, 11, 47 AlVG (Entscheidungsbaum zur Sperre) | `sperre_jedes_blatt`, `dauer_wie_modell`, `sperre_vorsicht`
+-- Modultabelle: §§ 10, 11, 47 AlVG (Entscheidungsbaum zur Sperre) | `sperre_jedes_blatt`, `sperrdauer_wie_modell`, `sperre_vorsicht`
 
 set_option autoImplicit false
 
@@ -166,7 +166,7 @@ def bescheidDiagramm : Diagramm := zeichnen "Sperre: was tun gegen den Bescheid?
 
 /-- **Satz:** Die Zahlen der Kästen stehen im Modell: Die Sperre nach § 11 endet am 28. Tag, der Verlust nach § 10 dauert mindestens sechs Wochen beim ersten Mal und acht danach, und gegen den
 Bescheid sind vier Wochen Zeit. -/
-theorem dauer_wie_modell :
+theorem sperrdauer_wie_modell :
     AustrianLawLean.AlVG.Sanktionen.sperrfristEnde ⟨2027, 3, 1⟩ = ⟨2027, 3, 28⟩ ∧
     AustrianLawLean.AlVG.Sanktionen.mindestdauerWochen 1 false = BlattS.sechs.wochen ∧
     AustrianLawLean.AlVG.Sanktionen.mindestdauerWochen 2 false = BlattS.acht.wochen ∧

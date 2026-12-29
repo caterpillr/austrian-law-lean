@@ -27,6 +27,20 @@ Die Voraussetzungen des Anspruchs selbst (Grad der Behinderung) sind nicht gepr�
 
 ## Nicht modelliert
 
+* @nicht-modelliert 10008253/p14/abs1: Welche Bescheide und Pässe als Nachweis gelten; die Zugehörigkeit gibt der Aufrufer an.
+* @nicht-modelliert 10008253/p14/abs2/satz1: Feststellung auf Antrag durch das Sozialministeriumservice; Zuständigkeit und Verfahren.
+* @nicht-modelliert 10008253/p14/abs2/satz2: Ärztliche Sachverständige, Verfahrensregel.
+* @nicht-modelliert 10008253/p14/abs2/satz5: Erlöschen der Begünstigungen nach einer Aberkennung; der Baum fragt nach dem aufrechten Bescheid.
+* @nicht-modelliert 10008253/p14/abs2a: Vertrauensperson bei der Untersuchung, Verfahrensrecht.
+* @nicht-modelliert 10008253/p14/abs3: Verordnungsermächtigung zur Einschätzung des Grades der Behinderung.
+* @nicht-modelliert 10008253/p14/abs4: Antrag bei unzuständiger Stelle: Als Eingang gibt der Aufrufer den Tag an, der nach diesem Absatz zählt.
+* @nicht-modelliert 10008253/p14/abs5: Sperrfrist für einen Antrag auf Neufestsetzung, ohne Bezug zur Kündigung.
+* @nicht-modelliert 10008253/p14/abs6: Mitwirkungspflicht im Verfahren und Einstellung bei Verletzung, Verfahrensrecht.
+* @nicht-modelliert 10008253/p14/abs7: Anhörung vor Leistungen aus dem Ausgleichstaxfonds.
+* @nicht-modelliert 10008253/p14/abs8: Ersatz von Reisekosten.
+* @nicht-modelliert 10008253/p19/abs1a: Verfahren der Beamten vor den Dienstbehörden.
+* @nicht-modelliert 10008253/p19/abs2: Elektronisch erstellte Bescheide brauchen keine Unterschrift.
+* @nicht-modelliert 10008253/p19/abs3: Berichtigung von Schreib- und Rechenfehlern in Bescheiden.
 * @nicht-modelliert 10008253/p19/abs1/satz2: Frist der Behörde für die Beschwerdevorentscheidung, keine Handlungsfrist für Betroffene.
 * @nicht-modelliert 10008253/p19/abs1/satz3: Neuerungsverbot im Verfahren vor dem Verwaltungsgericht, Verfahrensregel ohne Rechtsfolge für die Kündigung.
 

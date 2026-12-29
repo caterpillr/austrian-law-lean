@@ -5,7 +5,7 @@ import AustrianLawLean.Grundlagen.WertungSchnittstelle
 # Kündigung wegen Dienstzettel, Nebenjob oder Teilzeit anfechten (§ 15 AVRAG)
 
 Fassung: RIS, geltende Fassung am 29. Dezember 2026, CC BY 4.0, Arbeitsvertragsrechts-Anpassungsgesetz (Gesetzesnummer `10008872`): § 15 (`NOR40260836`).
-Diese Fassung gilt laut RIS ab 28. März 2024 (bis 27. März 2024 `NOR40255846`, ohne Dienstzettel, Mehrfachbeschäftigung und Aus- und Fortbildung nach § 11b).
+Diese Fassung gilt laut RIS ab 28. März 2024 (die Vorfassung war ohne Dienstzettel, Mehrfachbeschäftigung und Aus- und Fortbildung nach § 11b).
 
 Zitate:
 * **§ 15 Abs 1 Satz 1 AVRAG** (Auszug): „Eine Kündigung, die wegen des Verlangens des Arbeitnehmers nach Ausstellung eines Dienstzettels nach § 2, einer zulässigen
