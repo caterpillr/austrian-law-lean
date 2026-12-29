@@ -19,3 +19,9 @@ Durchsicht vom 29. Dezember 2026 (Gesetzestext und Aussagen der Sätze). Klasse 
 | Sätze ‚vor‘ dem Stichtag nur für einen Tag (3) | Für jedes Datum vor dem Stichtag bewiesen. |
 | `hinweis_mangel_nur_bei_pflicht` schwächer als der Docstring (3) | Als Äquivalenz bewiesen. |
 | Sätze, die nur eine Definition entfalten (3) | Im Docstring ausgewiesen. |
+
+## Nachtrag aus der Schlussprüfung
+
+| Fund (Klasse) | Erledigung |
+|---|---|
+| § 3 Z 3 nimmt nur den Präsidenten des Handelsgerichts Wien aus, nicht die Urkunden dieses Gerichts; das Modell gab dafür `offen` (2) | Zuständig ist der Präsident des anderen Gerichtshofs im Sprengel; Satz `zustaendig_handelsgericht_anderer_praesident`, Frage und Befund berichtigt. |

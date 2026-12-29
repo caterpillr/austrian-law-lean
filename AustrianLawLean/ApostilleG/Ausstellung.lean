@@ -44,9 +44,10 @@ oder § 6. Die Überbeglaubigung ist nicht abgefragt.
 
 ## Befunde
 
-* Der Präsident des Handelsgerichts Wien ist vom Gesetz ausgenommen (§ 3 Z 3). Für eine Urkunde, die dieses Gericht ausgestellt
-  hat, nennt das Gesetz keinen Zuständigen ausdrücklich. Naheliegend ist der Präsident eines anderen Gerichtshofs im Sprengel,
-  das ist aber eine Lesart. Das Modell gibt dort `offen` (`zustaendig_handelsgericht_offen`), nicht den Landeshauptmann.
+* § 3 Z 3 nimmt den Präsidenten des Handelsgerichts Wien von der Zuständigkeit aus, nicht die Urkunden dieses Gerichts: Es ist ein
+  ‚anderes Gericht‘ als die in Z 1 genannten. Für seine Urkunden ist der Präsident jenes anderen mit Zivilrechtssachen befassten
+  Gerichtshofs erster Instanz zuständig, in dessen Sprengel sie ausgestellt sind (`zustaendig_handelsgericht_anderer_praesident`).
+  Welches Gericht das ist, sagt das Apostillegesetz nicht; das Modell nennt es nicht.
 * § 6 Abs 2 sagt nicht, woran der 1. Juli 2017 anknüpft. Das Modell nimmt den Tag der Apostille (Lesart). Knüpfte man an den Tag der
   Urkunde an, wäre für eine ältere Urkunde mit späterer Apostille die frühere Fassung maßgeblich, während das Modell die neue anwendet.
 * Das Ergebnis gilt für die Papier-Apostille nach § 3. Für die elektronische Apostille nach § 4 (und die Urkunden des Abs 2) gibt
@@ -73,7 +74,7 @@ oder § 6. Die Überbeglaubigung ist nicht abgefragt.
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: § 3 Z 1 bis 4, § 5, § 6 Abs 2 ApostilleG | `zustaendig_handelsgericht_offen`, `bundesorgan_minister`
+-- Modultabelle: § 3 Z 1 bis 4, § 5, § 6 Abs 2 ApostilleG | `zustaendig_handelsgericht_anderer_praesident`, `bundesorgan_minister`
 
 namespace AustrianLawLean.ApostilleG.Ausstellung
 
@@ -91,7 +92,7 @@ inductive Aussteller where
   /-- § 3 Z 3: anderes Gericht als die in Z 1 lit e und f genannten, staatsanwaltschaftliche Behörde oder Notar (ohne
   Handelsgericht Wien). -/
   | gericht
-  /-- § 3 Z 3 Satz 1 Ausnahme: das Handelsgericht Wien. -/
+  /-- § 3 Z 3: das Handelsgericht Wien als ausstellendes Gericht. Seine Urkunden fallen unter Z 3, sein Präsident ist nicht zuständig. -/
   | handelsgerichtWien
   /-- § 3 Z 3: Notariatskammer oder Rechtsanwaltskammer, nur soweit sie in Vollziehung behördlicher Aufgaben des Bundes tätig
   werden (Eingabe `vollziehung`). -/
@@ -107,6 +108,7 @@ inductive Aussteller where
 inductive Zustaendiger where
   | bundesminister
   | berufsvertretungsbehoerde
+  /-- Z 3: Präsident des Gerichtshofs erster Instanz, in dessen Sprengel die Urkunde ausgestellt ist; nie der des Handelsgerichts Wien. -/
   | praesidentDesGerichtshofs
   | landeshauptmann
   | landesregierung
@@ -135,14 +137,13 @@ structure Urkundenfall where
   deriving DecidableEq, Repr
 
 /-- Zuständigkeit für die Apostille nach § 3 Z 1 bis 4, in der Fassung ab 1. Juli 2017. Die Reihenfolge folgt dem Gesetz:
-zuerst Z 1, dann Z 2, dann Z 3 (ohne HG Wien), dann Z 4. Das Modell fragt nicht, ob ein Gericht oder eine Kammer
+zuerst Z 1, dann Z 2, dann Z 3, dann Z 4. Das Modell fragt nicht, ob ein Gericht oder eine Kammer
 zu Recht gehandelt hat. -/
 def zustaendig (f : Urkundenfall) : Zustaendiger :=
   match f.aussteller with
   | .bundesorgan => .bundesminister
   | .berufsvertretungAuszug => .berufsvertretungsbehoerde
-  | .handelsgerichtWien => .offen
-  | .gericht => if f.imSprengel then .praesidentDesGerichtshofs else .offen
+  | .gericht | .handelsgerichtWien => if f.imSprengel then .praesidentDesGerichtshofs else .offen
   | .kammer => match f.vollziehung with
     | .bund => if f.imSprengel then .praesidentDesGerichtshofs else .offen
     | .land => if f.inEinemBundesland then .landesregierung else .offen
@@ -200,15 +201,15 @@ theorem gericht_im_sprengel (f : Urkundenfall) (ha : f.aussteller = .gericht) (h
 /-- Nicht-Leerheit: ein Landesgericht im Sprengel bekommt den Präsidenten des Gerichtshofs. -/
 example : zustaendig beispielLandesgericht = .praesidentDesGerichtshofs := rfl
 
-/-- Die Ausnahme des Handelsgerichts Wien in § 3 Z 3 führt nicht zu einem anderen Zuständigen, sondern zu `offen`:
-das Gesetz nennt für seine Urkunden keinen Zuständigen ausdrücklich (Lesart, entfaltet die Definition). -/
-theorem zustaendig_handelsgericht_offen (f : Urkundenfall) (ha : f.aussteller = .handelsgerichtWien) :
-    zustaendig f = .offen := by
+/-- Auch für eine Urkunde des Handelsgerichts Wien ist ein Präsident nach Z 3 zuständig, wenn sie in dessen Sprengel ausgestellt ist; die
+Ausnahme in Z 3 trifft nur den Präsidenten des Handelsgerichts selbst (entfaltet die Definition). -/
+theorem zustaendig_handelsgericht_anderer_praesident (f : Urkundenfall) (ha : f.aussteller = .handelsgerichtWien)
+    (hs : f.imSprengel = true) : zustaendig f = .praesidentDesGerichtshofs := by
   unfold zustaendig
-  simp [ha]
+  simp [ha, hs]
 
-/-- Nicht-Leerheit: das Beispiel des Handelsgerichts Wien bekommt `offen`. -/
-example : zustaendig beispielHandelsgericht = .offen := rfl
+/-- Nicht-Leerheit: das Beispiel des Handelsgerichts Wien bekommt den Präsidenten eines anderen Gerichtshofs. -/
+example : zustaendig beispielHandelsgericht = .praesidentDesGerichtshofs := rfl
 
 /-- Eine Urkunde des Landes (Z 4 lit b) bekommt die Landesregierung, eine des Bundes (Z 4 lit a) den Landeshauptmann. -/
 example : zustaendig beispielLandesbehoerde = .landesregierung := rfl

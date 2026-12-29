@@ -25,10 +25,10 @@ theorem frage_praesidentschaftskanzlei_minister :
 
 open AustrianLawLean.ApostilleG.Ausstellung in
 /-- **Frage:** Wer stellt die Apostille für eine Urkunde des Handelsgerichts Wien aus?
-**Antwort:** Das ist nicht ausdrücklich geregelt: § 3 Z 3 Apostillegesetz nimmt das Handelsgericht Wien aus. Das Modell sagt dort
-„offen“. -/
-theorem frage_handelsgericht_offen :
-    zustaendig beispielHandelsgericht = .offen := rfl
+**Antwort:** Der Präsident jenes anderen mit Zivilrechtssachen befassten Gerichtshofs erster Instanz, in dessen Sprengel sie ausgestellt
+ist (§ 3 Z 3 Apostillegesetz). Der Präsident des Handelsgerichts Wien selbst ist ausgenommen. -/
+theorem frage_handelsgericht_anderer_praesident :
+    zustaendig beispielHandelsgericht = .praesidentDesGerichtshofs := rfl
 
 open AustrianLawLean.KBeglG.Vermerke in
 /-- **Frage:** Kann die österreichische Botschaft eine Kopie einer in Österreich ausgestellten Urkunde für eine Verwendung in
