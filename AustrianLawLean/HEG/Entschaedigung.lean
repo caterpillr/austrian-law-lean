@@ -76,8 +76,8 @@ nicht.
   Richtsätze nach § 293 ASVG und die Valorisierung stehen nicht im Gesetz; sie sind nicht gerechnet.
 * **§ 25 Abs 2 (Einstellung der einkommensabhängigen Leistung bei Überschreiten des Richtsatzes für sechs Monate).** Die Beträge der
   Richtsätze stehen im ASVG und ändern sich jährlich: nicht gerechnet.
-* **§ 26 Abs 1 (Einstellung bei Wegfall der Grundrentenleistung) und § 37 Satz 2 bis 4 (Entfall der Anzeigepflicht nach der ersten
-  Meldung einer aus Altersgründen gewährten Pension; Ersatzpflicht für den Schaden aus der Unterlassung).** Wegfall- und Ersatztatbestände sind Tatsachen; das Modell
+* **§ 26 Abs 1 (Einstellung bei Wegfall der Grundrentenleistung) und § 37 Satz 3 und 4 (Ersatzpflicht für den
+  Schaden aus der Unterlassung).** Der Entfall der Anzeigepflicht nach Satz 2 ist die Eingabe `nachErsterPensionsmeldung`. Wegfall- und Ersatztatbestände sind Tatsachen; das Modell
   rechnet sie nicht und sagt daher nichts über den Ersatz.
 * **§ 2, § 4 bis § 6, § 8 bis § 9 (Verfahren, Kostenersatz, Datenschutz, Steuerfreiheit, Zusammentreffen).** Zuständigkeiten und
   Verfahrensregeln ohne Rechenregel.
@@ -187,10 +187,13 @@ def anzeigeEnde (r : Regel) (kal : Fristkalender) (kenntnis : Datum) : Option En
   if kenntnis.lt ⟨2000, 1, 1⟩ || kenntnis.lt inkrafttreten then none
   else some (r.ende kal (kenntnis.toTag + 14))
 
-/-- Rechtzeitig nach § 37: die Anzeige am Tag `anzeige` ist vor dem Ende der Frist (Ende.rechtzeitig). Liegt die Frist ganz oder
+/-- Rechtzeitig nach § 37: die Anzeige am Tag `anzeige` ist vor dem Ende der Frist (Ende.rechtzeitig). Nach der ersten Meldung einer aus
+    Altersgründen gewährten Pension (`nachErsterPensionsmeldung`, Satz 2) entfällt die Anzeigepflicht: dann `none`. Liegt die Frist ganz oder
     teilweise im Zeitraum vom 22. März bis 30. April 2020, ist es `offen` (Lesart, siehe Kopf), außer die Anzeige kommt ohnehin
     spätestens am rechnerisch letzten Tag. -/
-def anzeigeRechtzeitig (r : Regel) (kal : Fristkalender) (kenntnis anzeige : Datum) : Wertung :=
+def anzeigeRechtzeitig (r : Regel) (kal : Fristkalender) (nachErsterPensionsmeldung : Bool) (kenntnis anzeige : Datum) :
+    Option Wertung :=
+  if nachErsterPensionsmeldung then none else some <|
   match anzeigeEnde r kal kenntnis with
   | none => .offen
   | some e =>
@@ -248,11 +251,28 @@ theorem erhoehung_grenze_heg :
     17. März ist rechtzeitig, am 18. März nicht. Kenntnis am 13. März 2020 (Frist fällt in die Frühjahrszeit): offen. Kenntnis
     im Jahr 2010 (vor dem Inkrafttreten): offen. -/
 theorem anzeige_frist_heg :
-    anzeigeRechtzeitig Regel.zivilrecht argKalender ⟨2017, 3, 3⟩ ⟨2017, 3, 17⟩ = .ja ∧
-    anzeigeRechtzeitig Regel.zivilrecht argKalender ⟨2017, 3, 3⟩ ⟨2017, 3, 18⟩ = .nein ∧
-    anzeigeRechtzeitig Regel.zivilrecht argKalender ⟨2020, 3, 13⟩ ⟨2020, 4, 30⟩ = .offen ∧
-    anzeigeRechtzeitig Regel.zivilrecht argKalender ⟨2020, 4, 1⟩ ⟨2020, 4, 2⟩ = .ja ∧
-    anzeigeRechtzeitig Regel.zivilrecht argKalender ⟨2010, 5, 1⟩ ⟨2010, 5, 10⟩ = .offen := by
+    anzeigeRechtzeitig Regel.zivilrecht argKalender false ⟨2017, 3, 3⟩ ⟨2017, 3, 17⟩ = some .ja ∧
+    anzeigeRechtzeitig Regel.zivilrecht argKalender false ⟨2017, 3, 3⟩ ⟨2017, 3, 18⟩ = some .nein ∧
+    anzeigeRechtzeitig Regel.zivilrecht argKalender false ⟨2020, 3, 13⟩ ⟨2020, 4, 30⟩ = some .offen ∧
+    anzeigeRechtzeitig Regel.zivilrecht argKalender false ⟨2020, 4, 1⟩ ⟨2020, 4, 2⟩ = some .ja ∧
+    anzeigeRechtzeitig Regel.zivilrecht argKalender false ⟨2010, 5, 1⟩ ⟨2010, 5, 10⟩ = some .offen ∧
+    anzeigeRechtzeitig Regel.zivilrecht argKalender true ⟨2017, 3, 3⟩ ⟨2017, 3, 18⟩ = none := by
   decide
+
+/-! ## Grenzen (Mutationsprüfung)
+
+Andere Tage in der Schranke 1. 1. 2000 von `anzeigeEnde` sind gleichwertig: Vor dem 1. 7. 2016 gibt es ohnehin `none`. -/
+
+theorem heg_grenzen :
+    erhoehungVerlangtEinstellung 50 49 = .ja ∧ erhoehungVerlangtEinstellung 49 45 = .offen ∧
+    anzeigeEnde Regel.zivilrecht argKalender ⟨2016, 6, 30⟩ = none ∧
+    anzeigeEnde Regel.zivilrecht argKalender ⟨2017, 3, 3⟩ =
+      some (Regel.zivilrecht.ende argKalender (Datum.toTag ⟨2017, 3, 17⟩)) ∧
+    anzeigeEnde Regel.zivilrecht argKalender ⟨2016, 7, 1⟩ =
+      some (Regel.zivilrecht.ende argKalender (Datum.toTag ⟨2016, 7, 15⟩)) ∧
+    anzeigeRechtzeitig Regel.zivilrecht argKalender false ⟨2020, 4, 1⟩ ⟨2020, 4, 15⟩ = some .ja ∧
+    anzeigeRechtzeitig Regel.zivilrecht argKalender false ⟨2020, 3, 8⟩ ⟨2020, 4, 30⟩ = some .offen ∧
+    anzeigeRechtzeitig Regel.zivilrecht argKalender false ⟨2020, 3, 7⟩ ⟨2020, 4, 30⟩ = some .nein ∧
+    anzeigeRechtzeitig Regel.zivilrecht argKalender false ⟨2020, 4, 30⟩ ⟨2020, 5, 20⟩ = some .offen := by decide +kernel
 
 end AustrianLawLean.HEG.Entschaedigung

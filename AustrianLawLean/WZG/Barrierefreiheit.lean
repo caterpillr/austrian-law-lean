@@ -70,7 +70,7 @@ Die Anforderungen gelten nach § 10 ab 23. September 2019 (Websites, die zum Ink
 
 ## Quellen
 
-* RIS, Fassung 29. 12. 2026 (`GF_20010727`, `.ris-cache`). Rechtsprechung: die Suche nach „Web-Zugänglichkeits-Gesetz“ bei Vwgh,
+* RIS, Fassung 29. 12. 2026 (`GF_20010727`, `.ris-cache`). Rechtsprechung: die Suche nach ‚Web-Zugänglichkeits-Gesetz‘ bei Vwgh,
   Lvwg und Vfgh findet keinen Rechtssatz zu diesem Gesetz; Justiz ist nicht abgefragt.
 -/
 

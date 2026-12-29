@@ -119,15 +119,16 @@ example : standortAbstandNichtEntgegen 100 .offen = .offen := by
 /-- Höchstdauer des Weiterbetriebs nach § 8 Abs 2 in Monaten („längstens einem Jahr“). -/
 def weiterbetriebHoechstMonate : Nat := 12
 
-/-- Steht die von der Behörde festgesetzte Frist des Weiterbetriebs nach § 8 Abs 2 Satz 1 der Höchstdauer nicht entgegen?
-Eine Frist von höchstens zwölf Monaten genügt dieser Grenze; eine längere nicht. Die Frist selbst ist eine Eingabe, Satz 2 ist
-nicht geprüft. -/
-def weiterbetriebFristZulaessig (monate : Nat) : Wertung :=
-  if monate ≤ weiterbetriebHoechstMonate then .ja else .nein
+/-- Ist die von der Behörde festgesetzte Frist des Weiterbetriebs nach § 8 Abs 2 zulässig? Länger als zwölf Monate ist `nein`
+(Satz 1). Sonst muss sie so bestimmt sein, dass mit ihrem Ablauf ein neuer Bewilligungsinhaber die Landesausspielungen durchführen
+kann (Satz 2, `neuerInhaberKannUebernehmen`, Eingabe). -/
+def weiterbetriebFristZulaessig (monate : Nat) (neuerInhaberKannUebernehmen : Wertung) : Wertung :=
+  if monate ≤ weiterbetriebHoechstMonate then neuerInhaberKannUebernehmen else .nein
 
 /-- Zwölf Monate genügen der Höchstdauer, dreizehn nicht (Grenzfall „längstens einem Jahr“). -/
 theorem krnt_weiterbetrieb_zwoelf_ja_dreizehn_nein :
-    weiterbetriebFristZulaessig 12 = .ja ∧ weiterbetriebFristZulaessig 13 = .nein := by
+    weiterbetriebFristZulaessig 12 .ja = .ja ∧ weiterbetriebFristZulaessig 13 .ja = .nein ∧
+    weiterbetriebFristZulaessig 12 .nein = .nein ∧ weiterbetriebFristZulaessig 6 .offen = .offen := by
   decide
 
 /-! ## § 12 Abs 3, 4 und 9: Bewilligung eines Glücksspielautomaten -/
@@ -193,5 +194,13 @@ example : (GlueckspielAntrag.mk 12 12 12 51 60 50 .ja .ja).hindertNichtErteilung
 /-- Beispiel: Antragsangaben nicht geprüft, sonst alles erfüllt: offen. -/
 example : (GlueckspielAntrag.mk 12 12 12 50 60 50 .ja .offen).hindertNichtErteilung = .offen := by
   decide
+
+/-! ## Grenzen (Mutationsprüfung)
+
+Vertauschte Argumente in `Wertung.und` sind gleichwertig. -/
+
+theorem krnt_salon_grenzen :
+    salonAnzahlZulaessig 9 = .nein ∧ salonAnzahlZulaessig 10 = .ja ∧ salonAnzahlZulaessig 50 = .ja ∧
+    salonAnzahlZulaessig 51 = .nein ∧ standortAbstandNichtEntgegen 99 .ja = .nein := by decide
 
 end AustrianLawLean.KrntSpAG

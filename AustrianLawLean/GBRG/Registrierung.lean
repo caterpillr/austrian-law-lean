@@ -44,6 +44,8 @@ Die Abschnitte 4 und 5 (§§ 15 bis 25) gelten seit 1. 7. 2018 (§ 29 Abs 3); `f
 Modell `offen` aus. Dokumentnummern der geltenden Fassungen: § 15 `NOR40242671` (ab 1. 7. 2022), § 17 `NOR40186859`, § 18 `NOR40192686`
 (ab 1. 7. 2018); § 24 `NOR40186866` (ab 1. 7. 2018).
 
+Fassung: RIS, Gesetzesnummer `20009644`: § 22 (`NOR40192688`).
+
 ## Rechtsprechung
 
 Abgefragt am 29. Dezember 2026. Die Entscheidungen bestätigen nur den Wortlaut, sie sind hier Quelle, nicht Rechtsprechungssatz. Ein
@@ -235,7 +237,7 @@ def entscheidungRechtzeitigW (vollstaendig entscheidung : Datum) : Wertung :=
   if Datum.lt vollstaendig fassung15Ab then offen
   else rechtzeitigMitOderOhneVerschiebung (vollstaendig.plusMonate 3) entscheidung
 
-/-- @key 20009644/p15/abs10
+/-- @key 20009644/p15/abs10/satz3
 Nachreichen des Qualifikationsnachweises binnen eines Monats nach dem Abschluss der österreichischen Ausbildung. Nur für Personen, die
 unmittelbar nach dem Abschluss arbeiten wollen (`unmittelbarNachAbschluss`); sonst `offen` (keine Nachfrist im Text). Der Text nennt
 keinen Beginn der Frist: Nach einem Monat ab dem Abschluss ist das Ergebnis deshalb `offen`, nie `nein`; sie könnte erst mit dem Antrag beginnen. -/

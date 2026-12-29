@@ -168,13 +168,14 @@ def meldefristRechnerisch (geburt : Datum) : Option Datum :=
 
 /-! ## Teilung (§ 3 Abs 1) -/
 
-/-- § 3 Abs 1 Satz 1: „zweimal geteilt“. Lesart: zwei Teile des Vaters (drei Teile insgesamt, abwechselnd mit der Mutter); mehr als
-zwei Teile sind nicht zulässig (`nein`). Die Zahl der Teile ist eine Eingabe. Nicht geprüft: der Wechsel mit der Mutter und die
-Mindestdauer je Teil (§ 3 Abs 1 Satz 3); der Wert gilt nur für die Zahl der Teile. -/
-def teileZulaessig (vaterTeile : Nat) : Wertung.Wertung :=
-  if vaterTeile ≤ 2 then .ja else .nein
+/-- § 3 Abs 1: „zweimal geteilt“. Lesart: zwei Teile des Vaters (drei Teile insgesamt, abwechselnd mit der Mutter); ohne Teil oder mit
+mehr als zwei Teilen `nein`. Außerdem muss jeder Karenzteil mindestens zwei Monate betragen (`jederTeilZweiMonate`, Satz 3) und
+abwechselnd mit der Mutter in Anspruch genommen werden (`abwechselndMitMutter`, Satz 1); beides sind Eingaben. -/
+def teileZulaessig (vaterTeile : Nat) (jederTeilZweiMonate abwechselndMitMutter : Wertung.Wertung) : Wertung.Wertung :=
+  if vaterTeile = 0 || 2 < vaterTeile then .nein else Wertung.Wertung.und jederTeilZweiMonate abwechselndMitMutter
 
-example : teileZulaessig 2 = .ja ∧ teileZulaessig 3 = .nein := by decide +kernel
+example : teileZulaessig 2 .ja .ja = .ja ∧ teileZulaessig 3 .ja .ja = .nein ∧ teileZulaessig 0 .ja .ja = .nein ∧
+    teileZulaessig 1 .nein .ja = .nein ∧ teileZulaessig 1 .ja .nein = .nein ∧ teileZulaessig 1 .offen .ja = .offen := by decide +kernel
 
 /-! ## Aufschub (§ 4 Abs 1) -/
 
@@ -208,5 +209,25 @@ def kuendigungsschutzEnde (karenzEndeTag : Datum) : Option Datum :=
   if Datum.lt karenzEndeTag fassungsbeginn then none else some (karenzEndeTag.plusTage 28)
 
 example : kuendigungsschutzEnde ⟨2028, 12, 31⟩ = some ⟨2029, 1, 28⟩ := by decide +kernel
+
+/-! ## Grenzen (Mutationsprüfung)
+
+Die Beispieldaten `mutterBeispiel` sind Testdaten, keine Regel. Vertauschte Argumente in `Wertung.und` (`teileZulaessig`) sind
+gleichwertig. -/
+
+theorem ooe_vkg_fassungsbeginn_grenze :
+    fruehesterBeginn ⟨⟨2024, 10, 1⟩, false, none⟩ = some ⟨2024, 11, 27⟩ ∧ fruehesterBeginn ⟨⟨2024, 9, 30⟩, false, none⟩ = none ∧
+    karenzEnde ⟨2024, 10, 1⟩ false = some ⟨2026, 7, 31⟩ ∧ karenzEndeGeteilt ⟨2024, 10, 1⟩ = some ⟨2026, 9, 30⟩ ∧
+    karenzEndeGeteilt ⟨2024, 9, 30⟩ = none ∧
+    meldefristRechnerisch ⟨2024, 10, 1⟩ = some ⟨2024, 11, 26⟩ ∧ meldefristRechnerisch ⟨2024, 9, 30⟩ = none ∧
+    meldefristRechnerisch ⟨2027, 3, 1⟩ = some ⟨2027, 4, 26⟩ ∧
+    kuendigungsschutzEnde ⟨2024, 10, 1⟩ = some ⟨2024, 10, 29⟩ := by decide +kernel
+
+theorem ooe_vkg_aufschub_grenzen :
+    aufschubBis ⟨2027, 3, 1⟩ = ⟨2034, 2, 28⟩ ∧
+    aufschubZeitlichMoeglich ⟨2024, 9, 30⟩ ⟨2025, 1, 1⟩ false false = .offen ∧
+    aufschubZeitlichMoeglich ⟨2024, 10, 1⟩ ⟨2025, 1, 1⟩ false false = .ja ∧
+    aufschubZeitlichMoeglich ⟨2027, 3, 1⟩ ⟨2028, 11, 30⟩ true false = .ja ∧
+    aufschubZeitlichMoeglich ⟨2027, 3, 1⟩ ⟨2028, 12, 1⟩ true false = .nein := by decide +kernel
 
 end AustrianLawLean.OoeVaeKG.Karenz

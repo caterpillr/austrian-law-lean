@@ -6,12 +6,16 @@ import AustrianLawLean.Grundlagen.Fristende
 
 Keine Rechtsauskunft. Siehe README.
 
-Gemeinsam für das Tiroler Höferechtsgesetz (Gesetzesnummer 10001710) und das Kärntner Erbhöfegesetz 1990 (Gesetzesnummer 10002891). Das Anerbengesetz
-(Gesetzesnummer 10001969) ist nicht in diesem Paket; sein § 18 Abs 1 meint den „inneren Wert des seinerzeitigen Übernahmspreises“, nicht den Nennbetrag,
-und fällt deshalb nicht unter diese Regel. Gleich ist der Wortlaut dieser Regeln:
+Gemeinsam für das Tiroler Höferechtsgesetz (Gesetzesnummer 10001710) und das Kärntner Erbhöfegesetz 1990 (Gesetzesnummer 10002891). Das
+Anerbengesetz ist nicht in diesem Paket und wird hier nicht zitiert.
 
-* **Versorgung minderjähriger Abkömmlinge** „längstens bis zur Volljährigkeit“: THRG § 23 Abs 1 („längstens aber bis zum Eintritt der Volljährigkeit“),
-  AnerbG § 13 Abs 1 („längstens bis zur Volljährigkeit“). Das KEHG (§ 16 Abs 1) ist anders gefasst und hier nicht eingeordnet (siehe dort).
+Dokumentnummern der zitierten Fassungen: THRG § 22 `NOR12035059`, § 23 `NOR40214155`, § 25 `NOR40173256`; KEHG § 13 `NOR12034997`,
+§ 21 `NOR40173219`, § 22 `NOR40173220`.
+
+Gleich ist der Wortlaut dieser Regeln:
+
+* **Versorgung minderjähriger Abkömmlinge** „längstens aber bis zum Eintritt der Volljährigkeit“: THRG § 23 Abs 1. Das KEHG (§ 16 Abs 1) ist
+  anders gefasst und hier nicht eingeordnet (siehe dort).
 * **Nachtragserbteilung**: „innerhalb von zehn Jahren nach dem Tod des Verstorbenen oder, falls er minderjährig ist, nach dem Eintritt der
   Volljährigkeit“ (THRG § 25 Abs 1; KEHG § 21 Abs 1 mit „binnen zehn Jahren“, sonst inhaltsgleich). Der Mehrbetrag ist der Erlös über den Übernahmswert, abzüglich der Verbesserungen
   (THRG § 25 Abs 1; KEHG § 21 Abs 1). Das Antragsrecht „erlischt drei Jahre nach der Einverleibung des Eigentumsrechts des
@@ -27,9 +31,9 @@ verschobenen; dazwischen ist das Ergebnis `offen`.
 
 ## Geltungsbeginn
 
-Die Regeln gelten in den Fassungen, die das RIS für die drei Gesetze führt: THRG § 25 seit 31. 7. 2015, § 23 Abs 1 seit 1. 6. 2019; KEHG §§ 21 und 22
-seit 1. 1. 2017 (§ 24 Abs 4), § 2 Abs 1 seit 1. 6. 2019; AnerbG § 18 seit 1. 1. 2017, § 13 Abs 1 seit 1. 6. 2019. Jede Funktion gibt für Vorgänge vor dem
-1. Juni 2019 `offen` (`mitFassung`), weil die früheren Fassungen hier nicht gelesen sind. Die Übergangsbestimmungen (Art 2 THRG, Art 3 AnerbG,
+Die Regeln gelten in den Fassungen, die das RIS für die beiden Gesetze führt: THRG § 25 seit 31. 7. 2015, § 23 Abs 1 seit 1. 6. 2019; KEHG §§ 21 und 22
+seit 1. 1. 2017 (§ 24 Abs 4), § 2 Abs 1 seit 1. 6. 2019. Jede Funktion gibt für Vorgänge vor dem
+1. Juni 2019 `offen` (`mitFassung`), weil die früheren Fassungen hier nicht gelesen sind. Die Übergangsbestimmungen (Art 2 THRG,
 § 24 KEHG) knüpfen die Nachtragserbteilung an die Übertragung nach dem 1. Jänner 1990, nicht an den Erbfall.
 
 ## Annahmen

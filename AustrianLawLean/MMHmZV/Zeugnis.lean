@@ -10,6 +10,9 @@ Zeugnisse und Ausbildungsbestätigungen nach dem Medizinischer Masseur- und Heil
 Anlagen 1 bis 17 sind Muster. Formalisiert wird hier nur, welche Bestätigung und welches Zeugnis nach welchem Paragraphen auszustellen
 sind, wann sie auszufolgen sind und welche Frist dafür gilt. Der Inhalt der Muster (Angaben, Beurteilungen) ist nicht modelliert.
 
+Fassung: RIS, Gesetzesnummer `20005139`: § 1 (`NOR40174841`), § 2 (`NOR40085119`), § 3 (`NOR40174838`), § 4 (`NOR40085121`),
+§ 5 (`NOR40085122`), § 6 (`NOR40085123`), § 7 (`NOR40085124`), § 7a (`NOR40174840`), § 10 (`NOR40174839`).
+
 Zitate (am 29. Dezember 2026 gegen den RIS-Text gelesen):
 * **§ 2 Abs 1:** „Nach erfolgreich abgelegter kommissioneller Prüfung zum medizinischen Masseur/zur medizinischen Masseurin sind eine
   Ausbildungsbestätigung und ein Zeugnis gemäß dem Muster der Anlagen 1 und 2 auszustellen.“
@@ -129,7 +132,8 @@ inductive Ergebnis where
 /-- Der Tag, ab dem die Verordnung in der modellierten Fassung gilt. -/
 def fassungAb : Datum := ⟨2006, 12, 1⟩
 
-/-- Der Tag, ab dem § 7a und die Nennung in § 1 Abs 1 gelten (BGBl. II Nr. 271/2015, § 10). -/
+/-- Der Tag, ab dem § 7a und die Nennung in § 1 Abs 1 gelten (BGBl. II Nr. 271/2015, § 10).
+    @key 20005139/p10/t1 -/
 def basisAb : Datum := ⟨2015, 9, 1⟩
 
 /-- Der Tag, ab dem die Fassung des § 3 gilt (Änderung 2015; Lesart, siehe Kopf). -/

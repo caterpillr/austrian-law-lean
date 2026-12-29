@@ -20,7 +20,9 @@ Luftlinie von einer Schule. Darf ich das?
     **Antwort:** Nein. Ein Automatensalon muss mindestens 100 Meter Luftlinie von Schulen, Verkehrsknoten, Sportplätzen,
     Schülerheimen, Horten und Geschäftsstellen des Arbeitsmarktservice entfernt sein; diesen Mindestabstand gibt es ohne
     Ausnahme (§ 10 Abs 5 K-SGAG). Zwölf Automaten sind zulässig, weil ein Salon zehn bis 50 Automaten haben muss (§ 10 Abs 2).
-    Bei 100 Metern hängt die Antwort davon ab, ob der Standort den Kinder- und Spielerschutz tatsächlich nicht gefährdet. -/
+    Bei 100 Metern hängt die Antwort davon ab, ob der Standort den Kinder- und Spielerschutz tatsächlich nicht gefährdet; außerdem muss er
+    300 Meter (Gemeinde bis 10 000 Einwohner) oder 150 Meter (größere Gemeinde) von einem bestehenden Automatensalon entfernt sein
+    (§ 10 Abs 4 lit b und c). -/
 theorem frage_kaernten_abstand :
     standortAbstandNichtEntgegen 80 .offen = .nein ∧
     standortAbstandNichtEntgegen 100 .offen = .offen ∧

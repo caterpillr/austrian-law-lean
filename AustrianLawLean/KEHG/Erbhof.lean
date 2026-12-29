@@ -15,7 +15,7 @@ Fassung 2019). Die Wortlaute stehen im Zwischenspeicher, zitate.py prüft sie ge
 Das Gesetz tritt am 1. Jänner 1990 in Kraft (§ 24 Abs 1). Es gilt für Erbfälle, in denen der Verstorbene nach dem Inkrafttreten verstirbt (§ 24 Abs 2);
 § 21 und § 22 gelten, wenn der Übernehmer nach dem Inkrafttreten überträgt (§ 24 Abs 3). Die modellierten Paragraphen haben ihre heutige Fassung
 seit 2017, 2018 bzw. 2019 (§ 24 Abs 4 bis 6). Für Erbfälle und Übertragungen vor dem 1. Juni 2019 gibt jede Funktion, die eine Fassungsregel anwendet, `offen` (`mitFassung`), weil die früheren Fassungen
-hier nicht gelesen sind. Die Geltung nach dem Todestag (`geltungsbereichW`, § 24 Abs 2) hängt nur am Todesdatum und ist nicht so begrenzt; § 21 und § 22 knüpfen an
+hier nicht gelesen sind. Die Geltung nach dem Todestag (`geltungsbereichW`, § 24 Abs 2) gibt vor dem 1. 1. 2017 `offen` (§ 24 Abs 4: § 1 in der Fassung des ErbRÄG 2015 gilt erst seither); § 21 und § 22 knüpfen an
 die Übertragung (§ 24 Abs 3), nicht an den Erbfall. Vor 1990 gilt das Gesetz vom 16. September 1903 (§ 25 Abs 1), das hier nicht modelliert ist.
 
 ## Modelliert
@@ -115,12 +115,14 @@ def istErbhofW (tod : Datum) (hofstelle landForstlich : Bool) (flaecheAr : Nat) 
 /-- Geltung für die gesetzliche Erbteilung (§ 1 Abs 1 und 3, § 24 Abs 2): Der Erbhof liegt in Kärnten, sich zur Übernahme bereit erklärt jemand, und der
     Verstorbene ist nach dem Inkrafttreten (1. 1. 1990) verstorben. Der Verstorbene muss allein oder gemeinsam mit Ehegatte, Elternteil oder Kind
     Eigentümer gewesen sein (`eigentumAlleinOderFamilie`, § 1 Abs 1). Bei gewillkürter Nachfolge (`gesetzlicheErbfolge = false`, § 1 Abs 2, Voraussetzungen nicht
-    modelliert) ist das Ergebnis `offen`. Vor 1990 gilt das Gesetz von 1903 (§ 25 Abs 1), nicht hier. -/
+    modelliert) ist das Ergebnis `offen`. Für Todesfälle vor dem 1. 1. 2017 ebenfalls `offen`, weil § 1 in der Fassung des Erbrechts-Änderungsgesetzes 2015
+    erst seit diesem Tag gilt (§ 24 Abs 4). Vor 1990 gilt das Gesetz von 1903 (§ 25 Abs 1), nicht hier. -/
 def geltungsbereichW (inKaernten uebernahmeBereit eigentumAlleinOderFamilie gesetzlicheErbfolge : Bool) (tod : Datum) : Wertung :=
   if !inKaernten then .nein
   else if !uebernahmeBereit then .nein
   else if !eigentumAlleinOderFamilie then .nein
   else if Datum.le tod ⟨1989, 12, 31⟩ then .nein
+  else if Datum.le tod ⟨2016, 12, 31⟩ then .offen
   else if !gesetzlicheErbfolge then .offen
   else .ja
 
@@ -144,7 +146,8 @@ def nachtragPflicht (tod volljaehrig uebertragung : Datum) (minderjaehrigBeiTod 
   let w := mitFassung uebertragung
     (nachtragsPflicht (rechtzeitig (nachtragsfristRechnerisch tod volljaehrig minderjaehrigBeiTod) uebertragung)
       anFamilie (offenerBetrag erloes uebernahmswert verbesserungen verwendet) verkuerzung)
-  if weitereGeradeLinie || tausch then Wertung.und .offen w else w
+  if Datum.lt uebertragung tod then .offen
+  else if weitereGeradeLinie || tausch then Wertung.und .offen w else w
 
 /-- Ist das Antragsrecht auf Nachtragserbteilung am Tag `antrag` noch da (§ 22 Abs 2 Satz 2)? Es erlischt drei Jahre nach der Einverleibung des
     Eigentumsrechts des Erwerbers. -/
@@ -167,8 +170,9 @@ example : istErbhof true true 500 600001 100000 = false ∧ istErbhofW ⟨2026, 
 example : istErbhofW ⟨2026, 1, 1⟩ true true 499 600000 100000 = .nein := by decide
 example : istErbhofW ⟨2018, 1, 1⟩ true true 1000 600000 100000 = .offen := by decide
 
-example : geltungsbereichW true true true true ⟨1990, 1, 1⟩ = .ja := by decide
+example : geltungsbereichW true true true true ⟨1990, 1, 1⟩ = .offen := by decide
 example : geltungsbereichW true true true true ⟨1989, 12, 31⟩ = .nein := by decide
+example : geltungsbereichW true true true true ⟨2016, 12, 31⟩ = .offen ∧ geltungsbereichW true true true true ⟨2017, 1, 1⟩ = .ja := by decide
 example : geltungsbereichW false true true true ⟨2026, 1, 1⟩ = .nein := by decide
 example : geltungsbereichW true false true true ⟨2026, 1, 1⟩ = .nein := by decide
 
@@ -212,5 +216,13 @@ example : nachtragPflicht ⟨2020, 6, 15⟩ ⟨2030, 1, 1⟩ ⟨2022, 6, 15⟩ f
 example : nachtragPflicht ⟨2020, 6, 15⟩ ⟨2030, 1, 1⟩ ⟨2022, 6, 15⟩ false false false true 15000000 10000000 0 0 .ja = .offen := by decide
 /-- Solange der Nachkomme auf dem Hof erhalten wird, ist seine Abfindung nicht sofort zu zahlen. -/
 example : sofortFaelligW ⟨2028, 6, 1⟩ ⟨2029, 3, 2⟩ false true = .nein := by decide
+
+/-- Eine Übertragung vor dem Tod liegt nicht „nach dem Tod“; die analoge Anwendung bei Übergabe zu Lebzeiten ist nicht gerechnet, daher `offen`. -/
+example : nachtragPflicht ⟨2025, 6, 15⟩ ⟨2030, 1, 1⟩ ⟨2025, 6, 14⟩ false false false false 15000000 10000000 0 0 .ja = .offen ∧
+    nachtragPflicht ⟨2025, 6, 15⟩ ⟨2030, 1, 1⟩ ⟨2025, 6, 15⟩ false false false false 15000000 10000000 0 0 .ja = .ja := by decide
+
+/-- War der Anerbe beim Tod minderjährig, laufen die zehn Jahre ab der Volljährigkeit (hier 1. 1. 2030). -/
+example : nachtragPflicht ⟨2020, 6, 15⟩ ⟨2030, 1, 1⟩ ⟨2031, 6, 15⟩ true false false false 15000000 10000000 0 0 .ja = .ja ∧
+    nachtragPflicht ⟨2020, 6, 15⟩ ⟨2030, 1, 1⟩ ⟨2031, 6, 15⟩ false false false false 15000000 10000000 0 0 .ja = .nein := by decide
 
 end AustrianLawLean.KEHG.Erbhof

@@ -25,7 +25,7 @@ def dauer : Zeile → Dauer
   | .atomschaden => .jahre 3
 
 def beginn : Zeile → Beginn
-  | .atomschaden => .kenntnisVomSchaden
+  | .atomschaden => .kenntnisSchaden
 
 def frei : Zeile → Frei
   | .atomschaden => .ohneHeiligabend

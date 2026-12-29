@@ -34,8 +34,10 @@ def frei : Zeile → Frei
 theorem heg_anzeige_zwei_wochen :
     dauer .einkommensaenderung = .wochen 2 ∧
     AustrianLawLean.HEG.Entschaedigung.anzeigeRechtzeitig AustrianLawLean.Grundlagen.Fristende.Regel.zivilrecht
-      AustrianLawLean.Grundlagen.Fristende.argKalender ⟨2017, 3, 3⟩ ⟨2017, 3, 17⟩ = ja ∧
+      AustrianLawLean.Grundlagen.Fristende.argKalender false ⟨2017, 3, 3⟩ ⟨2017, 3, 17⟩ = some ja ∧
     AustrianLawLean.HEG.Entschaedigung.anzeigeRechtzeitig AustrianLawLean.Grundlagen.Fristende.Regel.zivilrecht
-      AustrianLawLean.Grundlagen.Fristende.argKalender ⟨2017, 3, 3⟩ ⟨2017, 3, 18⟩ = nein := by decide +kernel
+      AustrianLawLean.Grundlagen.Fristende.argKalender false ⟨2017, 3, 3⟩ ⟨2017, 3, 18⟩ = some nein ∧
+    AustrianLawLean.HEG.Entschaedigung.anzeigeRechtzeitig AustrianLawLean.Grundlagen.Fristende.Regel.zivilrecht
+      AustrianLawLean.Grundlagen.Fristende.argKalender true ⟨2017, 3, 3⟩ ⟨2017, 3, 18⟩ = none := by decide +kernel
 
 end AustrianLawLean.Alltagsfristen.HEG

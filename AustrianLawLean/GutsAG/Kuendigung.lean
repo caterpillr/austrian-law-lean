@@ -46,7 +46,7 @@ Abfrage im RIS (29. 12. 2026): OGH-Wortsuche „Gutsangestelltengesetz“ 19 Tre
   Voraussetzung ‚vorübergehender Bedarf‘ ist eine Wertung.
 * § 16 Abs 2 (Dienstverhältnis auf Probe, höchstens ein Monat): ein Rechtssatz des VwGH (2000/08/0180) beschreibt den Probedienst, die Regel selbst ist nicht modelliert.
 * § 19 (Kündigung nur schriftlich, sonst unwirksam): Formvorschrift, die beim Einzelfall zu prüfen ist.
-* § 20 Abs 2 (kein Anspruch auf Freizeit, wenn eine Pension mit Bescheinigung besteht) und Abs 3 (Kollektivvertrag): nicht geprüft.
+* § 20 Abs 3 (abweichende Regelungen durch Kollektivvertrag): nicht eingegeben. Ob die Bescheinigung nach Abs 2 ausgestellt wurde, ist eine Eingabe.
 * § 21 (Dienstwohnung bis zum Ende der Frist) und § 23 (Tod des Dienstnehmers, Räumungsfristen): Wohnung als Entgelt, nicht gerechnet.
 * § 22 (Abfertigung): siehe `GutsAG/Abfertigung.lean`.
 
@@ -102,10 +102,13 @@ Frist. `none` heißt: dieser Paragraph gibt hier kein Recht. -/
 def fuenfJahresRecht (lebenszeitOderLaenger : Bool) (bisherMonate : Nat) : Option Frist :=
   if lebenszeitOderLaenger && decide (60 ≤ bisherMonate) then some (.monate 6) else none
 
-/-- Freizeit während der Kündigungsfrist bei Kündigung durch den Dienstgeber (§ 20 Abs 1): ein Fünftel der regelmäßigen
-wöchentlichen Arbeitszeit, in Minuten, auf die nächste ganze Minute aufgerundet. -/
-def freizeitMinuten (wochenMinuten : Nat) : Nat :=
-  (wochenMinuten + 4) / 5
+/-- Freizeit während der Kündigungsfrist (§ 20 Abs 1 und 2): ein Fünftel der regelmäßigen wöchentlichen Arbeitszeit, in Minuten, auf die
+nächste ganze Minute aufgerundet. Nur bei Kündigung durch den Dienstgeber (`kuendigungDurchDienstgeber`) und auf Verlangen (`verlangt`);
+nicht bei einem Pensionsanspruch mit Bescheinigung der vorläufigen Krankenversicherung (`pensionMitBescheinigung`, Abs 2). Sonst `none`.
+Ein abweichender Kollektivvertrag (Abs 3) ist nicht eingegeben. -/
+def freizeitMinuten (kuendigungDurchDienstgeber verlangt pensionMitBescheinigung : Bool) (wochenMinuten : Nat) : Option Nat :=
+  if kuendigungDurchDienstgeber = false || verlangt = false || pensionMitBescheinigung = true then none
+  else some ((wochenMinuten + 4) / 5)
 
 /-! ## Beispiele an den Grenzen -/
 
@@ -127,12 +130,21 @@ example : fuenfJahresRecht true 59 = none := by decide
 example : fuenfJahresRecht true 60 = some (.monate 6) := by decide
 example : fuenfJahresRecht false 120 = none := by decide
 
-example : freizeitMinuten 2400 = 480 := by decide
-example : freizeitMinuten 2401 = 481 := by decide
+example : freizeitMinuten true true false 2400 = some 480 := by decide
+example : freizeitMinuten true true false 2401 = some 481 := by decide
+example : freizeitMinuten false true false 2400 = none ∧ freizeitMinuten true false false 2400 = none ∧
+    freizeitMinuten true true true 2400 = none := by decide
 
 /-- Die Freizeit ist mindestens ein Fünftel der Wochenarbeitszeit und höchstens eine Minute mehr. -/
-theorem gutsangestellte_freizeit_fuenftel (m : Nat) : m ≤ 5 * freizeitMinuten m ∧ 5 * freizeitMinuten m < m + 5 := by
-  unfold freizeitMinuten
+theorem gutsangestellte_freizeit_fuenftel (m f : Nat) (h : freizeitMinuten true true false m = some f) :
+    m ≤ 5 * f ∧ 5 * f < m + 5 := by
+  have : f = (m + 4) / 5 := by simpa [freizeitMinuten] using h.symm
   omega
+
+/-! ## Grenzen (Mutationsprüfung) -/
+
+example : dienstgeberFrist ⟨2018, 1, 1⟩ 24 = some (.monate 2) := by decide
+example : dienstgeberFrist ⟨2024, 5, 1⟩ 179 = some (.monate 3) ∧ dienstgeberFrist ⟨2024, 5, 1⟩ 180 = some (.monate 4) ∧
+    dienstgeberFrist ⟨2024, 5, 1⟩ 299 = some (.monate 4) := by decide
 
 end AustrianLawLean.GutsAG.Kuendigung

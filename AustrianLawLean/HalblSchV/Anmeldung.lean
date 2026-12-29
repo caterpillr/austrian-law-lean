@@ -29,7 +29,7 @@ Lesarten (nicht im Wortlaut entschieden):
 * **Zweitexemplar (§ 4 Abs 1 Satz 2).** Ob Original und Zweitexemplar die getrennte Einreichung des Satzes 1 ersetzen, sagt „können auch“ nicht: ohne Trennung, aber mit Zweitexemplar, ist das Ergebnis `offen`.
 * **Herleitung nach § 3 Abs 3 HlSchG.** Die Angaben des § 2 Abs 4 gelten nur, wenn sich der Anspruch aus dieser Vorschrift ergibt (Eingabe `herleitung`).
 
-Rechtsprechung: Abfragen am 29. Dezember 2026 (Titel „Halbleiterschutz-Verordnung“, mit Text und nur Rechtssätze, in Justiz, Vwgh, Vfgh, Lvwg; „HlSchV § 2“ und „HlSchV § 3“ in denselben Gerichten) ohne Treffer. Zu § 4 wurde kein eigener Suchbegriff abgefragt; der Titel deckt ihn ab.
+Rechtsprechung: Abfragen am 29. Dezember 2026 (Titel ‚Halbleiterschutz-Verordnung‘, mit Text und nur Rechtssätze, in Justiz, Vwgh, Vfgh, Lvwg; „HlSchV § 2“ und „HlSchV § 3“ in denselben Gerichten) ohne Treffer. Zu § 4 wurde kein eigener Suchbegriff abgefragt; der Titel deckt ihn ab.
 
 ## Geltungsbeginn
 
@@ -146,7 +146,8 @@ def Antrag.herleitungsangaben (a : Antrag) : Wertung :=
     ofBool (a.herkunftAngegeben && a.zustimmungAngegeben && a.ersteVerwertungEuAngegeben)
   else ja
 
-/-- Die Angaben des Antrags nach § 2 Abs 1 bis 4. Ein feststehender Mangel ist `nein`, auch wenn anderes offen bleibt. -/
+/-- Die Angaben des Antrags nach § 2 Abs 1 bis 4. Ein feststehender Mangel ist `nein`, auch wenn anderes offen bleibt.
+    @key 10002875/p2/abs1/satz1 -/
 def Antrag.angaben (a : Antrag) : Wertung :=
   und a.anmelderAngaben (und a.titelWert (und a.verwertungsangabe a.herleitungsangaben))
 
@@ -161,6 +162,7 @@ structure Unterlagen where
   deriving Repr
 
 /-- § 3 Abs 1: mindestens eine der drei Arten ist eingereicht (Lesart zu „oder“).
+    @key 10002875/p3/abs1/satz1
     @key 10002875/p3/abs1/z1
     @key 10002875/p3/abs1/z2
     @key 10002875/p3/abs1/z3 -/

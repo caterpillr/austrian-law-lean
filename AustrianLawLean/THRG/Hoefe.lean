@@ -105,7 +105,8 @@ def nachtragPflicht (tod volljaehrig uebertragung : Datum) (minderjaehrigBeiTod 
   let w := mitFassung uebertragung
     (nachtragsPflicht (rechtzeitig (nachtragsfristRechnerisch tod volljaehrig minderjaehrigBeiTod) uebertragung)
       anFamilie (offenerBetrag erloes uebernahmswert verbesserungen verwendet) verkuerzung)
-  if weitereGeradeLinie || tausch then Wertung.und .offen w else w
+  if Datum.lt uebertragung tod then .offen
+  else if weitereGeradeLinie || tausch then Wertung.und .offen w else w
 
 /-! ## Beispiele -/
 
@@ -143,5 +144,13 @@ example : nachtragPflicht ⟨2020, 6, 15⟩ ⟨2030, 1, 1⟩ ⟨2022, 6, 15⟩ f
 example : sofortFaelligW ⟨2028, 6, 1⟩ ⟨2029, 3, 2⟩ false true = .nein := by decide
 
 example : versorgungMinderjaehrigW ⟨2008, 6, 15⟩ ⟨2026, 6, 14⟩ true .nein .ja = .nein := by decide
+
+/-- Eine Übertragung vor dem Tod liegt nicht „nach dem Tod“; die analoge Anwendung bei Übergabe zu Lebzeiten ist nicht gerechnet, daher `offen`. -/
+example : nachtragPflicht ⟨2025, 6, 15⟩ ⟨2030, 1, 1⟩ ⟨2025, 6, 14⟩ false false false false 15000000 10000000 0 0 .ja = .offen ∧
+    nachtragPflicht ⟨2025, 6, 15⟩ ⟨2030, 1, 1⟩ ⟨2025, 6, 15⟩ false false false false 15000000 10000000 0 0 .ja = .ja := by decide
+
+/-- War der Anerbe beim Tod minderjährig, laufen die zehn Jahre ab der Volljährigkeit (hier 1. 1. 2030). -/
+example : nachtragPflicht ⟨2020, 6, 15⟩ ⟨2030, 1, 1⟩ ⟨2031, 6, 15⟩ true false false false 15000000 10000000 0 0 .ja = .ja ∧
+    nachtragPflicht ⟨2020, 6, 15⟩ ⟨2030, 1, 1⟩ ⟨2031, 6, 15⟩ false false false false 15000000 10000000 0 0 .ja = .nein := by decide
 
 end AustrianLawLean.THRG.Hoefe
