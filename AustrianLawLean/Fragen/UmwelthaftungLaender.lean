@@ -53,8 +53,8 @@ theorem frage_stmk_auskunft_gerichtlich :
 
 /-- **Frage:** Nach dem Steiermärkischen Umwelthaftungsgesetz (Fassung seit 1. Jänner 2014): Kann eine nicht erteilte
     Auskunft bis 15 000 Euro kosten, wenn die Tat nicht gerichtlich strafbar ist?
-    **Antwort:** Ja, bis 15 000 Euro (§ 15 Abs 2 Stmk. UHG), wenn das Gesetz zeitlich anwendbar ist (Emission und Tätigkeit nach dem 11. Februar
-    2010); der Vorbehalt betrifft nur gerichtlich strafbare Taten. -/
+    **Antwort:** Ja, bis 15 000 Euro (§ 15 Abs 2 Stmk. UHG), wenn das Gesetz zeitlich anwendbar ist (Emission ab dem 11. Februar 2010,
+    Tätigkeit nicht unzweifelhaft vorher beendet); der Vorbehalt betrifft nur gerichtlich strafbare Taten. -/
 theorem frage_stmk_auskunft_strafe :
     AustrianLawLean.StmkUHG.Anwendung.strafe ⟨⟨2015, 6, 1⟩, some ⟨2015, 1, 1⟩, .nein, ⟨2026, 12, 29⟩⟩ .auskunft .nein =
       .bisZu 15000 := by

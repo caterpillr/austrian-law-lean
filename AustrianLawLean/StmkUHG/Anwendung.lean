@@ -32,7 +32,7 @@ LGBl. Nr. 87/2013 sind nicht gelesen). Für das Ergebnis ist der Tag der Tat dam
 ## Rechtsprechung
 
 Keine Entscheidung zu § 15 oder § 17 Stmk. UHG gefunden (siehe Umwelthaftung/Anwendung.lean). Der VwGH
-1Ra 2018/07/0453 (28. Mai 2020, ECLI:AT:VWGH:2020:RA2018070453.L00) betrifft die Anordnungen nach §§ 5 bis 7.
+Ra 2018/07/0453 (28. Mai 2020, ECLI:AT:VWGH:2020:RA2018070453.L00) betrifft die Anordnungen nach §§ 5 bis 7.
 
 ## Befunde
 

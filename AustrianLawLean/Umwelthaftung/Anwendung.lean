@@ -46,7 +46,7 @@ Die Strafbestimmung: Der Gerichtsvorbehalt steht im Bgld. UHG (§ 14 Abs 4) in a
 Keine Entscheidung zu § 16 Abs 2 Bgld. UHG oder zu § 17 Stmk. UHG und keine zu § 14 bzw. § 15 (Strafbestimmungen)
 gefunden. Abgefragt bei Vwgh (Umwelthaftungsgesetz mit Umweltschaden, mit UHG und Burgenland bzw. Stmk.), Lvwg (ab
 2010 und ab 2014) und Vfgh, Justiz nur Rechtssätze (Umwelthaftung mit Schadenersatz; ohne Treffer). Der VwGH
-1Ra 2018/07/0453 (28. Mai 2020, ECLI:AT:VWGH:2020:RA2018070453.L00) betrifft Anordnungen nach § 5 Abs 4, §§ 6 und 7
+Ra 2018/07/0453 (28. Mai 2020, ECLI:AT:VWGH:2020:RA2018070453.L00) betrifft Anordnungen nach § 5 Abs 4, §§ 6 und 7
 des Stmk. UHG, nicht die Übergangsregel.
 
 ## Befunde
@@ -94,7 +94,8 @@ structure Zeitfall where
   emission : Datum
   /-- Tag, an dem die Tätigkeit beendet wurde, auf die der Schaden zurückgeht. `none` heißt: keine Angabe. -/
   taetigkeitEnde : Option Datum
-  /-- Ist die Beendigung vor dem Inkrafttreten unzweifelhaft? Eine Wertung, ohne Voreinstellung. -/
+  /-- War die Tätigkeit unzweifelhaft vor dem Inkrafttreten beendet? Eine Wertung, ohne Voreinstellung. Liegt `taetigkeitEnde` am Tag des
+      Inkrafttretens oder später, geht dieser Tag vor. -/
   unzweifelhaft : Wertung
   /-- Tag der Prüfung (Lesart, siehe Geltungsbeginn): Maßstab für „mehr als 30 Jahre vergangen“. -/
   pruefTag : Datum
@@ -127,13 +128,12 @@ def wertung : Anwendung → Wertung
 end Anwendung
 
 /-- Z 2 als Wertung: Die Tätigkeit war unzweifelhaft vor dem Inkrafttreten `k` beendet.
-    Endete sie am Tag `k` oder später, ist Z 2 ausgeschlossen (`nein`). Fehlt die Angabe, ist es `offen`, außer die
-    Wertung sagt `nein`: dann scheidet Z 2 ohne Datum aus. -/
+    Endete sie am Tag `k` oder später, ist Z 2 ausgeschlossen (`nein`). Fehlt der Tag, entscheidet allein
+    die Wertung: Steht fest, dass die Tätigkeit unzweifelhaft vorher beendet war (oder dass sie es nicht war), kommt es auf den
+    genauen Tag nicht an. -/
 def taetigkeitVorInkraftBeendet (k : Datum) (f : Zeitfall) : Wertung :=
   match f.taetigkeitEnde with
-  | none => match f.unzweifelhaft with
-    | .nein => .nein
-    | _ => .offen
+  | none => f.unzweifelhaft
   | some e => if Datum.lt e k then f.unzweifelhaft else .nein
 
 /-- § 16 Abs 2 Bgld. UHG bzw. § 17 Stmk. UHG: Anwendbarkeit bei Inkrafttreten am Tag `k`.
@@ -154,7 +154,7 @@ def anwendung (k : Datum) (f : Zeitfall) : Anwendung :=
 inductive Pflicht where
   /-- § 14 Abs 1 Z 1 bzw. § 15 Abs 1: Verständigung nach § 5 Abs 2 oder § 6 Abs 1 Z 1, nicht oder nicht unverzüglich. -/
   | verstaendigung
-  /-- § 14 Abs 1 Z 2 Bgld. UHG: Duldungspflichten nach § 5 Abs 5, § 6 Abs 4 oder § 7 Abs 4. Der Stmk. UHG hat dafür keine Strafdrohung. -/
+  /-- § 14 Abs 1 Z 2 Bgld. UHG: Duldungspflichten nach § 5 Abs 5, § 6 Abs 4 oder § 7 Abs 4. Das Stmk. UHG hat dafür keine Strafdrohung. -/
   | duldung
   /-- § 14 Abs 2 bzw. § 15 Abs 2: Auskünfte nach § 5 Abs 3 oder § 6 Abs 2, Behinderung von Kontrollen. -/
   | auskunft
@@ -226,7 +226,10 @@ example : anwendung k0 ⟨⟨2010, 1, 11⟩, none, .offen, p0⟩ = .nichtVorInkr
 /-- Ein Tätigkeitsende ohne Datum, aber mit „nicht unzweifelhaft“: Z 2 scheidet aus, das Gesetz bleibt anwendbar. -/
 example : anwendung k0 ⟨⟨2015, 6, 1⟩, none, .nein, p0⟩ = .anwendbar := by decide
 
-/-- Emission am Tag des Inkrafttreten: noch nicht Z 1 (Grenze). -/
+/-- Unzweifelhaft vorher beendet, der genaue Tag ist nicht bekannt: Z 2 schließt aus. -/
+example : anwendung k0 ⟨⟨2015, 6, 1⟩, none, .ja, p0⟩ = .nichtTaetigkeitVorInkraftBeendet := by decide
+
+/-- Emission am Tag des Inkrafttretens: noch nicht Z 1 (Grenze). -/
 example : anwendung k0 ⟨⟨2010, 1, 12⟩, none, .offen, p0⟩ = .offen := by decide
 
 /-- Z 2 nur mit unzweifelhafter Beendigung vor dem Inkrafttreten. -/
@@ -235,7 +238,7 @@ example : anwendung k0 ⟨⟨2015, 6, 1⟩, some ⟨2009, 12, 31⟩, .ja, p0⟩ 
 /-- Tätigkeit beendet, aber nicht unzweifelhaft: Z 2 greift nicht, das Gesetz gilt. -/
 example : anwendung k0 ⟨⟨2015, 6, 1⟩, some ⟨2009, 12, 31⟩, .nein, p0⟩ = .anwendbar := by decide
 
-/-- Tätigkeit am Tag des Inkrafttreten oder später beendet: Z 2 ist ausgeschlossen. -/
+/-- Tätigkeit am Tag des Inkrafttretens oder später beendet: Z 2 ist ausgeschlossen. -/
 example : anwendung k0 ⟨⟨2015, 6, 1⟩, some ⟨2010, 1, 12⟩, .ja, p0⟩ = .anwendbar := by decide
 
 /-- Z 3 erst nach 30 Jahren ab der Emission: Am 12. Jänner 2040 ist der Ablauf noch nicht überschritten,

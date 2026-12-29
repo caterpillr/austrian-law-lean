@@ -66,3 +66,7 @@ Klasse 1: 3 (Befunde 1 bis 3). Klasse 2: 5 (Befunde 4 bis 8). Klasse 3: 3. Klass
 | 12 „in der Sache gleich“, § 2 Abs 2 Bgld. | „Lesart“ ergänzt; § 2 Abs 2 steht auch im Bgld. UHG (mit „oder eine nicht klar abgegrenzte sonstige Schädigung“), jetzt für beide unter „Nicht modelliert“ genannt |
 
 Die Zeilen 4 und 5 sind durch die geänderte Erledigung von Befund 3 überholt: `lesart` und `vorbehaltGilt` gibt es nicht mehr, der Tag der Tat ist ohne Bedeutung.
+
+Nachtrag der Schlussprüfung: `taetigkeitVorInkraftBeendet` gab ohne Enddatum bei der Wertung `ja` noch `offen`; steht die unzweifelhafte
+Beendigung fest, schließt Z 2 aber auch ohne genauen Tag aus. Jetzt entscheidet ohne Datum allein die Wertung (Beispiel ergänzt). Die
+Geschäftszahl des VwGH lautet Ra 2018/07/0453 (vorher „1Ra“).

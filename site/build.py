@@ -1912,7 +1912,7 @@ FRAGEN_GRUPPE = {
     "AntidiskriminierungLaender": 2,  # AustrianLawLean/Fragen/AntidiskriminierungLaender.lean (Bgld. GADG, K-LGlBG 2022, ADG Vbg, Tir. GlBG: Entschädigung, Fristen, Beweislast)
     "Berufspruefungen": 7,  # AustrianLawLean/Fragen/Berufspruefungen.lean (NPG, ABAG)
     "Rechtsanwaltspruefung": 7,  # AustrianLawLean/Fragen/Rechtsanwaltspruefung.lean (RAPG)
-    "UmwelthaftungLaender": 2,  # AustrianLawLean/Fragen/UmwelthaftungLaender.lean (Bgld. UHG, Stmk. UHG: § 16 Abs 2, § 14, § 15, § 17)
+    "UmwelthaftungLaender": 7,  # AustrianLawLean/Fragen/UmwelthaftungLaender.lean (Bgld. UHG, Stmk. UHG: § 16 Abs 2, § 14, § 15, § 17)
     "GrundversorgungLand": 7,  # AustrianLawLean/Fragen/GrundversorgungLand.lean (Grundversorgungsgesetze der Länder)
     "LohndumpingHinweise": 2,  # AustrianLawLean/Fragen/LohndumpingHinweise.lean (HSchG §§ 9, 11, 13, 24, 28; FWBG Anhang I, § 5a; SBBG § 5, § 8a)
     "UebergangArbeitslosigkeitPension": 2,  # AustrianLawLean/Fragen/UebergangArbeitslosigkeitPension.lean (SUG, ÜHG)
@@ -2014,6 +2014,7 @@ FRAGEN_GRUPPE = {
     "SbgLandesbedienstete": 2,  # AustrianLawLean/Fragen/SbgLandesbedienstete.lean (Landesrecht: Vertragsbedienstete Salzburg)
     "SbgLandesdienstAuszeiten": 2,  # AustrianLawLean/Fragen/SbgLandesdienstAuszeiten.lean (Landesrecht: Auszeiten im Salzburger Landesdienst)
     "SeilbahnBetrieb": 6,  # AustrianLawLean/Fragen/SeilbahnBetrieb.lean
+    "TiermehlG": 6,  # AustrianLawLean/Fragen/TiermehlG.lean (Verfütterungsverbot, Strafrahmen)
     "Tierrecht": 6,  # AustrianLawLean/Fragen/Tierrecht.lean
     "Tierversuche": 6,  # AustrianLawLean/Fragen/Tierversuche.lean
     "Tiertransport": 6,  # AustrianLawLean/Fragen/Tiertransport.lean

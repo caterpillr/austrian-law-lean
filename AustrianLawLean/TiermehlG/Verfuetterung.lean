@@ -142,7 +142,7 @@ def ergebnis (s : Stand) (f : Fall) : Ergebnis :=
         | .fett =>
             if f.wiederkaeuer then (if f.bedingungen = .nein then .verboten else .offen) else bedingungsAusgang f.bedingungen
 
-/-- Das Ergebnis am Tag `d`; `none`, wenn für diesen Tag keine Fassung gelesen ist. -/
+/-- Das Ergebnis am Tag `stichtag`; `none`, wenn für diesen Tag keine Fassung gelesen ist. -/
 def ergebnisAm (stichtag : AustrianLawLean.Grundlagen.Datum) (f : Fall) : Option Ergebnis :=
   (stand stichtag).map (fun s => ergebnis s f)
 

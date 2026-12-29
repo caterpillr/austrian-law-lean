@@ -15,8 +15,9 @@ führt drei Gesetze der Familie ‚Tiergesundheit, Tierarzneien und Futtermittel
 
 **Wichtig: Die Anpassungsverordnungen sind im RIS-Gesamttext des Tiermehl-Gesetzes nicht eingearbeitet.** Der Gesamttext zeigt
 den Wortlaut von 2001 (etwa § 1 ‚Zielbestimmung‘ und § 2 Abs 1 ohne den Zusatz von 2002). Ob und wie weit ein Wortlaut gilt, hängt
-deshalb an den Tagen des Inkrafttretens. Das Modell wendet die Anpassungen ab ihrem Tag an (Lesart: Die Verordnungen sind
-eigenständige, gleichrangige Maßgaben zum Gesetz, und keine spätere Verordnung hebt sie auf). Zu prüfen ist, ob ein
+deshalb an den Tagen des Inkrafttretens. Das Modell wendet die Anpassungen ab ihrem Tag an (Lesart: § 7 ermächtigt
+zu ‚Ergänzungen zu und Abweichungen von‘ den Bestimmungen des Gesetzes, und beide Verordnungen ordnen an, das Gesetz mit ihren Maßgaben
+anzuwenden; das RIS führt beide als geltend). Zu prüfen ist, ob ein
 Verfahren, eine Tat oder eine Bewilligung in einen früheren Tag fällt (Stichtag).
 
 ## Geltungsbeginn und Stände

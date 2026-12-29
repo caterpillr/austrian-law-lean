@@ -38,7 +38,7 @@ Die Abfrage nach dem Gesetzestitel (Vwgh, Lvwg, Vfgh) ergab keinen Rechtssatz zu
 * Die Klausel des § 14 Abs 4 (`strafe`) nimmt die Strafe nur weg, wenn die gerichtliche Strafbarkeit feststeht;
   ist sie offen, bleibt die Verwaltungsstrafe offen (Beispiele unten).
 * Der Tag des Inkrafttretens (`inkrafttreten`) setzt für Schäden die Grenze: Emissionen am 11. Jänner 2010 sind
-  ausgeschlossen, am 12. Jänner 2010 nicht durch Z 1 (Grenzbeispiel oben).
+  ausgeschlossen, am 12. Jänner 2010 nicht durch Z 1 (Grenzbeispiel unten).
 
 ## Nicht modelliert
 
