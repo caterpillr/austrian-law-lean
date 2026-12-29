@@ -1,5 +1,6 @@
 import AustrianLawLean.EMRK.Garantien
 import AustrianLawLean.EMRK.Rechtsbehelfe
+import AustrianLawLean.VfGG.WahlanfechtungVerfahrenVfGH
 
 /-!
 # Gesetzlicher Richter und Beschwerde an den Verfassungsgerichtshof: Art 83 Abs 2 und Art 144 B-VG
@@ -43,7 +44,7 @@ Zitate:
 
 ## Nicht modelliert
 
-* Die Berechnung der Beschwerdefrist des § 82 Abs 1 VfGG (sechs Wochen ab Zustellung; Abs 2 und 3: Kenntnis, Verfahrenshilfe) und die übrigen Formvorschriften (Anwaltspflicht, Eingabengebühr: `VfGG.Eingabengebuehr`); das Feld `fristGewahrt` nimmt der Aufrufer aus dem Fall.
+* § 82 Abs 2 VfGG (früheste Erhebung ab Kenntnis), Abs 3a, Abs 3b Satz 2 bis 4 (Verzicht und Widerruf) und die übrigen Formvorschriften (Anwaltspflicht, Eingabengebühr: `VfGG.Eingabengebuehr`); das Feld `fristGewahrt` von `Beschwerde144` nimmt der Aufrufer aus dem Fall, die Frist selbst rechnet `beschwerdefristGewahrt`.
 * Wann ein Verwaltungsgericht „entscheidet“ (Erkenntnis gegen Beschluss), Beschwerden gegen Beschlüsse nach Abs 4 (das Bundesgesetz bestimmt es), Beschwerden nach Art 144 Abs 1 wegen Anwendung gesetzwidriger Verordnungen im Einzelnen.
 * Die Bedeutung der Entscheidung für Art 13 EMRK (ob die Beschwerde an den VfGH eine wirksame Beschwerde im Sinne des Art 13 ist, `EMRK.Rechtsbehelfe`).
 * Der gesetzliche Richter im Einzelnen (Geschäftsverteilung, Besetzung, Wechsel von Senatsmitgliedern), die Entscheidung des VwGH über die Revision.
@@ -62,12 +63,35 @@ Zitate:
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Art 83 Abs 2 B-VG (gesetzlicher Richter, Vorlagepflicht) und Art 144 B-VG (Beschwerde gegen Erkenntnisse der Verwaltungsgerichte: Zulässigkeit, Stattgabe, Ablehnung, Abtretung), § 82 VfGG nur zitiert, VfGH B2300/95, B711/94, E2917/2020 | `richter_gewahrt_iff`, `richter_mangel_schlaegt_offen`, `stattgegeben_iff`, `unzulaessig_schlaegt_offen`, `abs5_unzulaessig`, `abtretung_nie_bei_stattgabe`
+-- Modultabelle: Art 83 Abs 2 B-VG (gesetzlicher Richter, Vorlagepflicht) und Art 144 B-VG (Beschwerde gegen Erkenntnisse der Verwaltungsgerichte: Zulässigkeit, Stattgabe, Ablehnung, Abtretung), § 82 VfGG (Beschwerdefrist), VfGH B2300/95, B711/94, E2917/2020 | `richter_gewahrt_iff`, `richter_mangel_schlaegt_offen`, `stattgegeben_iff`, `unzulaessig_schlaegt_offen`, `abs5_unzulaessig`, `abtretung_nie_bei_stattgabe`
 
 namespace AustrianLawLean.BVG.Beschwerde
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.EMRK
+
+/-! @nicht-modelliert 10000138/art83/abs1/satz1: Organisation und Zuständigkeit der ordentlichen Gerichte.
+    @nicht-modelliert 10000138/art83/abs1/satz2: Sprengel der Bezirksgerichte.
+    @nicht-modelliert 10000138/art83/abs2/satz2: Anmerkung zum aufgehobenen Absatz.
+    @nicht-modelliert 10000138/art144/abs3/satz2: Sinngemäße Geltung für Ablehnungsbeschlüsse.
+    @nicht-modelliert 10000138/art144/abs4/satz1: Sinngemäße Geltung für Beschlüsse.
+    @nicht-modelliert 10000138/art144/abs4/satz2: Beschwerden gegen Beschlüsse regelt ein Bundesgesetz.
+    @nicht-modelliert 10000245/p82/abs2: Erhebung schon ab Kenntnis vor der Zustellung.
+    @nicht-modelliert 10000245/p82/abs3/satz2: Zustellung des Bescheides durch den Verfassungsgerichtshof.
+    @nicht-modelliert 10000245/p82/abs3a/satz1: Beschwerde nach mündlicher Verkündung.
+    @nicht-modelliert 10000245/p82/abs3a/satz2: Nachweis des Antrags auf Ausfertigung.
+    @nicht-modelliert 10000245/p82/abs3b/satz1: Verzicht auf die Beschwerde.
+    @nicht-modelliert 10000245/p82/abs3b/satz2: Stelle für die Verzichtserklärung.
+    @nicht-modelliert 10000245/p82/abs3b/satz3: Widerruf des Verzichts.
+    @nicht-modelliert 10000245/p82/abs3b/satz4: Belehrung vor dem Verzicht.
+    @nicht-modelliert 10000245/p82/abs4/satz1: Inhalt der Beschwerde.
+    @nicht-modelliert 10000245/p82/abs4/z1: Bezeichnung von Erkenntnis und Gericht.
+    @nicht-modelliert 10000245/p82/abs4/z2: Sachverhalt.
+    @nicht-modelliert 10000245/p82/abs4/z3: Angabe des verletzten Rechts.
+    @nicht-modelliert 10000245/p82/abs4/z4: Begehren.
+    @nicht-modelliert 10000245/p82/abs4/z5: Angaben zur Rechtzeitigkeit.
+    @nicht-modelliert 10000245/p82/abs5/satz1: Anschluss des Erkenntnisses.
+    @nicht-modelliert 10000245/p82/abs5/satz2: Nachweis, wenn nicht zugestellt. -/
 
 /-! ### Art 83 Abs 2 B-VG: gesetzlicher Richter -/
 
@@ -101,7 +125,8 @@ inductive ErgebnisRichter where
 def garantien83 (r : GesetzlicherRichter) : List (Garantie83 × Wertung) :=
   [(.zustaendig, r.zustaendig), (.vorlagepflicht, r.vorlagepflichtBeachtet)]
 
-/-- Prüfung von Art 83 Abs 2 B-VG. -/
+/-- Prüfung von Art 83 Abs 2 B-VG.
+    @key 10000138/art83/abs2/satz1 -/
 def pruefeRichter (r : GesetzlicherRichter) : ErgebnisRichter :=
   match Garantien.pruefe (garantien83 r) with
   | .gewahrt => .gewahrt
@@ -166,6 +191,37 @@ structure Beschwerde144 where
   abtretungAntrag : Wertung := .offen
   deriving DecidableEq, Repr
 
+/-! ## Die Beschwerdefrist (§ 82 VfGG) -/
+
+open AustrianLawLean.Grundlagen.Fristende (Fristkalender) in
+/-- **§ 82 Abs 3 VfGG:** Beginn der Beschwerdefrist. Ohne rechtzeitigen Antrag auf Verfahrenshilfe die Zustellung; mit rechtzeitigem Antrag die Zustellung des Bestellungsbescheides an den Rechtsanwalt (Satz 1) oder des
+abweisenden Beschlusses an die Partei (Satz 3); solange darüber nicht entschieden ist, steht der Beginn nicht fest (`none`).
+@key 10000245/p82/abs1/satz2
+@key 10000245/p82/abs3/satz1
+@key 10000245/p82/abs3/satz3 -/
+def beschwerdefristBeginn (zustellung : Nat) (verfahrenshilfeRechtzeitig : Bool) (entscheidungZugestellt : Option Nat) : Option Nat :=
+  if verfahrenshilfeRechtzeitig then entscheidungZugestellt else some zustellung
+
+/-- **§ 82 Abs 1 Satz 1 VfGG:** Ist die Beschwerde binnen sechs Wochen ab `beginn` erhoben (beim Postweg zählt die Aufgabe)? Die Rechtzeitigkeit folgt beiden Lesarten der Verschiebung eines freien Fristendes
+(`WahlanfechtungVerfahrenVfGH.fristgerechtLesarten`): dazwischen `offen`.
+@key 10000245/p82/abs1/satz1 -/
+def beschwerdefristGewahrt (k : Grundlagen.Fristende.Fristkalender) (beginn : Nat) (e : VfGG.WahlanfechtungVerfahrenVfGH.Einbringung) : Wertung :=
+  VfGG.WahlanfechtungVerfahrenVfGH.fristgerechtLesarten k beginn 6 e
+
+/-- **§ 82 Abs 3b Satz 5 VfGG:** Wurde das Erkenntnis mündlich verkündet, ist die Beschwerde nur nach einem Antrag eines Berechtigten auf Ausfertigung (§ 29 Abs 4 VwGVG) zulässig. `false` heißt: aus diesem Grund unzulässig.
+@key 10000245/p82/abs3b/satz5 -/
+def beschwerdeNachVerkuendungZulaessig (muendlichVerkuendet antragVonBerechtigtem : Bool) : Bool := !muendlichVerkuendet || antragVonBerechtigtem
+
+/-- **Beispiele:** Zustellung am Montag 2. Februar 2026: sechs Wochen enden am Montag 16. März; an diesem Tag rechtzeitig, am 17. März nicht. Ohne Entscheidung über den rechtzeitigen Antrag auf Verfahrenshilfe steht
+kein Beginn fest; nach mündlicher Verkündung ohne Antrag unzulässig. -/
+theorem beschwerdefrist82_beispiele :
+    beschwerdefristBeginn 100 false none = some 100 ∧ beschwerdefristBeginn 100 true none = none ∧ beschwerdefristBeginn 100 true (some 120) = some 120 ∧
+    beschwerdefristGewahrt {} (AustrianLawLean.AVG.Fristen.tagNr 2026 2 2) ⟨false, 0, AustrianLawLean.AVG.Fristen.tagNr 2026 3 16⟩ = .ja ∧
+    beschwerdefristGewahrt {} (AustrianLawLean.AVG.Fristen.tagNr 2026 2 2) ⟨false, 0, AustrianLawLean.AVG.Fristen.tagNr 2026 3 17⟩ = .nein ∧
+    beschwerdeNachVerkuendungZulaessig true false = false ∧ beschwerdeNachVerkuendungZulaessig true true = true ∧
+    beschwerdeNachVerkuendungZulaessig false false = true := by
+  decide +kernel
+
 /-- Die Zulässigkeitsvoraussetzungen als Liste: feste vier Einträge. -/
 def zulaessigkeit (b : Beschwerde144) : List (Zulaessigkeit × Wertung) :=
   [(.gegenstand, b.gegenstandErkenntnis), (.behauptung, b.behauptung),
@@ -187,7 +243,10 @@ inductive Ausgang where
   | offen
   deriving DecidableEq, Repr
 
-/-- Prüfung der Beschwerde nach Art 144 B-VG. -/
+/-- Prüfung der Beschwerde nach Art 144 B-VG.
+    @key 10000138/art144/abs1
+    @key 10000138/art144/abs2
+    @key 10000138/art144/abs5 -/
 def pruefeBeschwerde144 (b : Beschwerde144) : Ausgang :=
   match Garantien.pruefe (zulaessigkeit b) with
   | .verletzt g => .unzulaessig g
@@ -240,7 +299,8 @@ theorem abs5_unzulaessig (b : Beschwerde144) (h : b.revisionszulaessigkeit = .ja
 /-- **Satz (die Voreinstellung ist offen):** Ohne Feststellung ist die Zulässigkeit offen. -/
 theorem voreinstellung_offen : pruefeBeschwerde144 ({} : Beschwerde144) = .zulaessigkeitOffen .gegenstand := by decide
 
-/-- Die Abtretung an den VwGH (Abs 3): Antrag und Recht nicht verletzt. -/
+/-- Die Abtretung an den VwGH (Abs 3): Antrag und Recht nicht verletzt.
+    @key 10000138/art144/abs3/satz1 -/
 def abtretungZumVwGH (b : Beschwerde144) : Wertung := Wertung.und b.abtretungAntrag (Wertung.nicht b.rechtVerletzt)
 
 /-- **Satz (keine Abtretung bei Stattgabe):** Ist das Recht verletzt (`ja`), gibt es keine Abtretung. -/

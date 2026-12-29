@@ -9,6 +9,12 @@ import AustrianLawLean.ZPO.DiagrammVerfahrensgang
 import AustrianLawLean.ZPO.DiagrammVerweise
 import AustrianLawLean.ZPO.DiagrammWiedereinsetzung
 import AustrianLawLean.SPG.DiagrammAusweis
+import AustrianLawLean.VStG.DiagrammStrafzettel
+import AustrianLawLean.AVG.DiagrammBescheid
+import AustrianLawLean.ZustG.DiagrammHinterlegung
+import AustrianLawLean.VwGVG.DiagrammSaeumnis
+import AustrianLawLean.BAO.DiagrammFinanzamt
+import AustrianLawLean.VwGG.DiagrammHoechstgericht
 import AustrianLawLean.BMSVG.DiagrammAbfertigung
 import AustrianLawLean.MSchG.DiagrammSchwangerArbeit
 import AustrianLawLean.MSchG.DiagrammElternteilzeit
@@ -106,6 +112,19 @@ def beispiele : List (String × Diagramm) :=
     ("urne-zuhause", Bestattung.Diagramm.diagramm),
     ("wahlen-gemeinde", Wahlen.DiagrammGemeinde.diagramm),
     ("polizeikontrolle", SPG.DiagrammAusweis.diagramm),
+    ("strafzettel", VStG.DiagrammStrafzettel.zettelDiagramm),
+    ("strafverfuegung", VStG.DiagrammStrafzettel.verfuegungDiagramm),
+    ("hinterlegung", ZustG.DiagrammHinterlegung.hinterlegungDiagramm),
+    ("zustellung-andere", ZustG.DiagrammHinterlegung.andereDiagramm),
+    ("saeumnis", VwGVG.DiagrammSaeumnis.behoerdeDiagramm),
+    ("saeumnis-finanzamt", VwGVG.DiagrammSaeumnis.abgabenDiagramm),
+    ("fristsetzung", VwGVG.DiagrammSaeumnis.gerichtDiagramm),
+    ("finanzamt", BAO.DiagrammFinanzamt.bescheidDiagramm),
+    ("finanzamt-zahlen", BAO.DiagrammFinanzamt.zahlenDiagramm),
+    ("hoechstgericht", VwGG.DiagrammHoechstgericht.diagramm),
+    ("bescheid", AVG.DiagrammBescheid.bescheidDiagramm),
+    ("bescheid-klage", AVG.DiagrammBescheid.klageDiagramm),
+    ("bescheid-vorentscheidung", AVG.DiagrammBescheid.vorentscheidungDiagramm),
     ("abfertigung", BMSVG.DiagrammAbfertigung.diagramm),
     ("schwanger-arbeit", MSchG.DiagrammSchwangerArbeit.diagramm),
     ("elternteilzeit", MSchG.DiagrammElternteilzeit.diagramm),

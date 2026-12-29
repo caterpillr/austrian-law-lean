@@ -277,7 +277,8 @@ Sie bis spätestens 31. Dezember 2027 ein Kinderschutzkonzept und eine Ansprechp
   Versäumungs- und Anerkenntnisurteilen und in einigen weiteren Verfahren.
 * **Anwalt:** Die Berufung geht an ein höheres Gericht; dort brauchen Sie in der Regel eine Rechtsanwältin oder einen Rechtsanwalt, was
   Geld kostet ([§ 27 ZPO](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40106053/NOR40106053.html); in Arbeits- und Sozialsachen gelten andere Regeln).
-* Revision und Beschwerden an den Verfassungsgerichtshof haben eigene Fristen; sie sind hier nicht erfasst.
+* Die Revision an den Obersten Gerichtshof und Anträge an den Verfassungsgerichtshof nach dem Urteil haben eigene Regeln; sie sind hier nicht
+  erfasst. Die Fristen für Revision und Beschwerde gegen Entscheidungen der Verwaltungsgerichte stehen oben unter „Bescheide und Strafen“.
 * Manche Rekurse haben vier Wochen statt 14 Tage; das steht in [§ 521 ZPO](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40105052/NOR40105052.html).
 * **Exekution:** Beim Einspruch gegen eine vereinfacht bewilligte Exekution können Sie nur vorbringen, dass ein passender vollstreckbarer
   Titel fehlt oder nicht mit dem Antrag übereinstimmt ([§ 54c EO](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40234037/NOR40234037.html)). Im Exekutionsverfahren gibt es keine Pause im
