@@ -64,7 +64,10 @@ inductive Ergebnis where
   | vorFassung
   deriving DecidableEq, Repr
 
-/-- Beginn der Fassung des § 22 (§ 35 Abs 1). -/
+/-- Beginn der Fassung des § 22 (§ 35 Abs 1).
+    @nicht-modelliert 20011421/p36/abs1: Übergang anhängiger Verfahren; nur für Verstöße vor 2021, dort `vorFassung` und `offen`.
+    @nicht-modelliert 20011421/p36/abs2: Verfahren nach dem ADBG 2007; nur für Verstöße vor 2021.
+    @nicht-modelliert 20011421/p36/abs3: Fristen der Sportorganisationen für ihre Pflichten nach § 24; keine Verjährung. -/
 def fassungBeginn : Datum := { jahr := 2021, monat := 1, tag := 1 }
 
 /-- Die Frist des § 22 in Jahren. -/
