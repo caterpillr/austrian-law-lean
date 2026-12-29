@@ -1,0 +1,58 @@
+import AustrianLawLean.VVG.Zwangsmittel
+import AustrianLawLean.VEG.Einziehung
+import AustrianLawLean.KraftlG.Aufgebot
+
+/-!
+# Fragen: Verwaltungsvollstreckung, Verwahrung und Kraftloserklärung
+
+Beispielfragen an die Module `VVG.Zwangsmittel`, `VEG.Einziehung` und `KraftlG.Aufgebot`. Die Antworten gelten im Modell; die Annahmen
+(Lesarten, Fassungen, Eingaben) stehen in den Kopfteilen der Module. Die Fassungen der RIS-Abfragen vom 29. Dezember 2026.
+Keine Rechtsauskunft. Siehe README.
+-/
+
+namespace AustrianLawLean.Fragen.Verwaltungsvollstreckung
+
+/-! ## Zwangsgeld und Haft nach dem Verwaltungsvollstreckungsgesetz -/
+
+open AustrianLawLean.VVG.Zwangsmittel in
+/-- **Frage:** Die Behörde droht mir am 15. März 2026 ein Zwangsgeld von 2 500 Euro an, weil ich eine Duldung nicht erfülle. Ist das zulässig?
+    **Antwort:** Nein, nach § 5 Abs 3 VVG sind es je Fall höchstens 2 000 Euro, soweit keine Verwaltungsvorschrift etwas anderes bestimmt. -/
+theorem frage_zwangsgeld_hoechst : zwangsgeldBetragZulaessig ⟨2026, 3, 15⟩ 250000 .nein = .nein := by decide
+
+open AustrianLawLean.VVG.Zwangsmittel in
+/-- **Frage:** Im Jänner 2021 soll mich die Vollstreckungsbehörde mit Haft zu einer Leistung zwingen. Ist Haft als Zwangsmittel zulässig?
+    **Antwort:** Offen, das Modell kennt die Fassung vor dem 1. Jänner 2022 nicht vollständig; ab 2022 nennt § 5 Abs 1 die Haft ausdrücklich. -/
+theorem frage_haft_2021 : haftAlsZwangsmittelZulaessig ⟨2021, 1, 15⟩ = .offen := by decide
+
+/-! ## Gerichtliche Verwahrung und Einziehung -/
+
+open AustrianLawLean.VEG.Einziehung in
+/-- **Frage:** Ein Gericht hat im Mai 2025 Bargeld von 10 000 Euro verwahrt. Darf der Bund es am 2. Mai 2026 einziehen?
+    **Antwort:** Ja, nach § 7 Abs 1 VEG ist ein Verwahrnis bis 10 000 Euro nach einem Jahr einzuziehen, sofern keine Hemmung nach § 8 besteht. -/
+theorem frage_einziehung_ein_jahr : einziehungZulaessig ⟨2025, 5, 1⟩ ⟨2026, 5, 2⟩ 1000000 false = .ja := by decide
+
+open AustrianLawLean.VEG.Einziehung in
+/-- **Frage:** Die Verwahrung besteht aus zwei Teilen zu je 5 000 Euro. Gilt die Einjahresfrist?
+    **Antwort:** Ja, die Teile werden zusammengerechnet (§ 7 Abs 1 Satz 2 VEG); die Summe von 10 000 Euro liegt noch in der Einjahresfrist. -/
+theorem frage_zwei_teile : einziehungsfristJahre (wertGesamt [500000, 500000]) = 1 := by decide
+
+/-! ## Aufgebot und Kraftloserklärung -/
+
+open AustrianLawLean.KraftlG.Aufgebot in
+/-- **Frage:** Ich habe im März 2026 mein Sparbuch verloren. Das Aufgebot wurde am 16. März 2026 in die Ediktsdatei aufgenommen.
+    Kann ich mich am 16. März 2027 noch melden?
+    **Antwort:** Ja, für Inhaberpapiere beträgt die Aufgebotsfrist ein Jahr (§ 7 Z 1 KraftlG), der 16. März 2027 ist kein freier Tag. -/
+theorem frage_sparbuch_anmeldung : anmeldungFristgerecht .inhaberpapier ⟨2026, 3, 16⟩ ⟨2027, 3, 16⟩ = .ja := by decide
+
+open AustrianLawLean.KraftlG.Aufgebot in
+/-- **Frage:** Das Aufgebot einer sonstigen Urkunde begann am 15. März 2026. Darf das Gericht die Urkunde am 15. September 2026 schon für
+    kraftlos erklären?
+    **Antwort:** Nein, die Frist von sechs Monaten (§ 7 Z 3 KraftlG) läuft an diesem Tag noch; der Beschluss setzt den fruchtlosen Ablauf voraus (§ 12 Abs 2). -/
+theorem frage_kraftlos_zu_frueh : kraftloserklaerungZulaessig .sonstige ⟨2026, 3, 15⟩ ⟨2026, 9, 15⟩ = .nein := by decide
+
+open AustrianLawLean.KraftlG.Aufgebot in
+/-- **Frage:** Der Anzeiger soll am 1. Juni 2026 noch eine Verlustanzeige bringen, die im März 2026 begonnen hat. Ist das noch zulässig?
+    **Antwort:** Nein, nach § 14 Abs 2 KraftlG läuft die Bekanntmachung höchstens bis zum Ende des zweiten Kalendermonats nach ihrem Beginn, also bis 31. Mai 2026. -/
+theorem frage_verlustanzeige_zu_spaet : verlustanzeigeLaeuft ⟨2026, 3, 15⟩ ⟨2026, 6, 1⟩ = .nein := by decide
+
+end AustrianLawLean.Fragen.Verwaltungsvollstreckung
