@@ -204,7 +204,8 @@
       "hash_stand": "2026-12-24",
       "dateien": [
         "AustrianLawLean/TirWFG/Altfoerderungen.lean",
-        "AustrianLawLean/TirWFG/Eigentum.lean"
+        "AustrianLawLean/TirWFG/Eigentum.lean",
+        "AustrianLawLean/TirWFG/Mietzins.lean"
       ]
     },
     {
@@ -218,7 +219,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-26",
       "dateien": [
-        "AustrianLawLean/TirWFG/Gleichstellung.lean"
+        "AustrianLawLean/TirWFG/Gleichstellung.lean",
+        "AustrianLawLean/TirWFG/Mietzins.lean"
       ]
     },
     {
@@ -345,6 +347,94 @@
       "hash_stand": "2026-12-28",
       "dateien": [
         "AustrianLawLean/TirWFG/Gremien.lean"
+      ]
+    },
+    {
+      "kurz": "TWFG 1991",
+      "gesetzesnummer": "20000205",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LTI40049847",
+      "hash": "sha256:88f510f2f5bd97e298305d59b82a29d6ac393d2721f143ca450869692c2013e4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/TirWFG/Ansuchen.lean"
+      ],
+      "historisch": [
+        "LTI40046192",
+        "LTI40006192",
+        "LTI40033767",
+        "LTI40045114"
+      ]
+    },
+    {
+      "kurz": "TWFG 1991",
+      "gesetzesnummer": "20000205",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "LTI40033768",
+      "hash": "sha256:61a0c55538c9a9e018a06ed70da2e5a3fac5300835d620eacdfd5baedcfa7eff",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/TirWFG/Ansuchen.lean"
+      ]
+    },
+    {
+      "kurz": "TWFG 1991",
+      "gesetzesnummer": "20000205",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "LTI40006194",
+      "hash": "sha256:9b3540d082ac9491724cfdb9236768d8a7c2c104ffc2a55589a1fc5d8574860b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/TirWFG/Ansuchen.lean"
+      ],
+      "historisch": [
+        "LTI40046194"
+      ]
+    },
+    {
+      "kurz": "TWFG 1991",
+      "gesetzesnummer": "20000205",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "LTI40033773",
+      "hash": "sha256:e71d72f408958604a51815b4bd85565b283bd8b57d5a994739cf8df581f53788",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/TirWFG/Mietzins.lean"
+      ],
+      "historisch": [
+        "LTI40046198",
+        "LTI40006200"
+      ]
+    },
+    {
+      "kurz": "TWFG 1991",
+      "gesetzesnummer": "20000205",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "LTI40034915",
+      "hash": "sha256:17f68907527369ad5befcea33b802afc25c84c43772671910c0b005dd45215f3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/TirWFG/Sanierungsmiete.lean"
+      ],
+      "historisch": [
+        "LTI40046199",
+        "LTI40006201",
+        "LTI40033774"
       ]
     }
   ],
