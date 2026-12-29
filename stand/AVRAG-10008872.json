@@ -204,6 +204,32 @@
       "dateien": [
         "AustrianLawLean/ASVG/Wiedereingliederung143d.lean"
       ]
+    },
+    {
+      "kurz": "AVRAG",
+      "gesetzesnummer": "10008872",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40260836",
+      "hash": "sha256:88233d32cb7706871dfbd3bbd8308eda4238b18605cddc08da7f55427e368f3b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/AVRAG/Kuendigungsschutz15.lean"
+      ]
+    },
+    {
+      "kurz": "AVRAG",
+      "gesetzesnummer": "10008872",
+      "art": "§",
+      "nummer": "15a",
+      "dokumentnummer": "NOR40268858",
+      "hash": "sha256:a8674e22a2ce9047dd7295d2c053446271c79c4936fbaa0706c376ae93c05be9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/AVRAG/Sterbebegleitung15a.lean"
+      ]
     }
   ],
   "judikatur": [

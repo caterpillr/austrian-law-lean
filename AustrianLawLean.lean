@@ -427,7 +427,9 @@ import AustrianLawLean.Alltagsfristen.ASVG14
 import AustrianLawLean.Alltagsfristen.ASVG16
 import AustrianLawLean.Alltagsfristen.AtomHG
 import AustrianLawLean.Alltagsfristen.AVG
+import AustrianLawLean.Alltagsfristen.AVRAG
 import AustrianLawLean.Alltagsfristen.BAO
+import AustrianLawLean.Alltagsfristen.BEinstG
 import AustrianLawLean.Alltagsfristen.BgldJagdG
 import AustrianLawLean.Alltagsfristen.BStFG
 import AustrianLawLean.Alltagsfristen.DVG
@@ -473,6 +475,8 @@ import AustrianLawLean.AlVG.AltersteilzeitgeldAllaussagen
 import AustrianLawLean.AlVG.Anspruchsvoraussetzungen
 import AustrianLawLean.AlVG.Arbeitslosengeld
 import AustrianLawLean.AlVG.Arbeitslosigkeit
+import AustrianLawLean.AlVG.DiagrammArbeitslosengeld
+import AustrianLawLean.AlVG.DiagrammSperre
 import AustrianLawLean.AlVG.Einmalzahlungen66
 import AustrianLawLean.AlVG.Evaluierung83
 import AustrianLawLean.AlVG.Gesetzeskopf
@@ -527,6 +531,7 @@ import AustrianLawLean.AngG.Arbeitsvertrag
 import AustrianLawLean.AngG.Aufloesung19
 import AustrianLawLean.AngG.Austritt26
 import AustrianLawLean.AngG.DiagrammFristlos26
+import AustrianLawLean.AngG.DiagrammKuendigungsfrist
 import AustrianLawLean.AngG.Entgeltfortzahlung
 import AustrianLawLean.AngG.Entlassung
 import AustrianLawLean.AngG.Geltung1
@@ -554,6 +559,7 @@ import AustrianLawLean.ArbVG.Betriebsratsschutz
 import AustrianLawLean.ArbVG.BetriebsratsschutzAllaussagen
 import AustrianLawLean.ArbVG.Betriebsvereinbarung
 import AustrianLawLean.ArbVG.Betriebsvereinbarung97
+import AustrianLawLean.ArbVG.DiagrammAnfechtung
 import AustrianLawLean.ArbVG.Einigungsamt141
 import AustrianLawLean.ArbVG.EuropaeischeGenossenschaft254
 import AustrianLawLean.ArbVG.EuropaGeltung171
@@ -910,6 +916,8 @@ import AustrianLawLean.AVRAG.Ausbildungskosten
 import AustrianLawLean.AVRAG.Betriebsuebergang
 import AustrianLawLean.AVRAG.Dienstzettel
 import AustrianLawLean.AVRAG.Konkurrenzklausel
+import AustrianLawLean.AVRAG.Kuendigungsschutz15
+import AustrianLawLean.AVRAG.Sterbebegleitung15a
 import AustrianLawLean.AVRAG.Weiterbildung
 import AustrianLawLean.AWG.Abfallbegriff
 import AustrianLawLean.AWG.Ausstufung
@@ -1060,6 +1068,7 @@ import AustrianLawLean.BDG.Urlaub
 import AustrianLawLean.BDG.Verwendung
 import AustrianLawLean.Befunde.Register
 import AustrianLawLean.BEinstG.Beschaeftigungspflicht
+import AustrianLawLean.BEinstG.Beschwerde19
 import AustrianLawLean.BEinstG.Diskriminierung
 import AustrianLawLean.BEinstG.Kuendigung
 import AustrianLawLean.BEinstG.TaxeAllaussagen
@@ -3407,6 +3416,7 @@ import AustrianLawLean.GKTG.Zahlung
 import AustrianLawLean.GlBG.Beendigung
 import AustrianLawLean.GlBG.Belaestigung
 import AustrianLawLean.GlBG.Bewerbung
+import AustrianLawLean.GlBG.DiagrammDiskriminierung
 import AustrianLawLean.GlBG.Fristen
 import AustrianLawLean.GlBG.GueterRechtsfolgen
 import AustrianLawLean.GlBG.Guetter
@@ -4507,6 +4517,7 @@ import AustrianLawLean.MSchG.ArbeitszeitStillen6
 import AustrianLawLean.MSchG.Aufloesung
 import AustrianLawLean.MSchG.BefristungEntgelt10
 import AustrianLawLean.MSchG.DiagrammElternteilzeit
+import AustrianLawLean.MSchG.DiagrammKuendigungsschutz
 import AustrianLawLean.MSchG.DiagrammSchwangerArbeit
 import AustrianLawLean.MSchG.Dienstwohnung16
 import AustrianLawLean.MSchG.Entlassungsschutz

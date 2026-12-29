@@ -1,0 +1,19 @@
+digraph "Gekündigt: andere Gesetze" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Gekündigt: andere Gesetze"; labelloc=t; fontname="Helvetica";
+  "beh" [label="Hat die Kündigung mit\neiner Behinderung zu\ntun (oder mit Ihrer\nBeschwerde darüber)?", URL="docs/AustrianLawLean/BEinstG/Diskriminierung.html#AustrianLawLean.BEinstG.Diskriminierung.klageStatus", tooltip="Hat die Kündigung mit einer Behinderung zu tun (oder mit Ihrer Beschwerde darüber)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40151330/NOR40151330.html", fillcolor="#dbe9f7"];
+  "glb" [label="Mit Geschlecht, Alter,\nHerkunft, Religion,\nWeltanschauung,\nSexualität oder Ihrer\nBeschwerde darüber?", URL="docs/AustrianLawLean/GlBG/Beendigung.html#AustrianLawLean.GlBG.Beendigung.rechtsbehelf", tooltip="Mit Geschlecht, Alter, Herkunft, Religion, Weltanschauung, Sexualität oder Ihrer Beschwerde darüber?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40151376/NOR40151376.html", fillcolor="#f2f2f2"];
+  "avr" [label="Mit Dienstzettel,\nNebenjob, Weiterbildung,\nBildungs- oder\nPflegekarenz oder\nsolcher Teilzeit?", URL="docs/AustrianLawLean/AVRAG/Kuendigungsschutz15.html#AustrianLawLean.AVRAG.Kuendigungsschutz15.anfechtung15", tooltip="Mit Dienstzettel, Nebenjob, Weiterbildung, Bildungs- oder Pflegekarenz oder solcher Teilzeit?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40260836/NOR40260836.html", fillcolor="#f2f2f2"];
+  "a-kein" [label="Diese Gesetze helfen\nhier nicht. Bild 1 bis\n3 gelten (2 Wochen);\nfragen Sie AK oder\nGewerkschaft.", URL="docs/AustrianLawLean/ArbVG/Kuendigungsanfechtung.html#AustrianLawLean.ArbVG.Kuendigungsanfechtung.ausgang", tooltip="Diese Gesetze helfen hier nicht. Bild 1 bis 3 gelten (2 Wochen); fragen Sie AK oder Gewerkschaft.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40245727/NOR40245727.html", fillcolor="#d0d0d0", peripheries=2];
+  "a-avr" [label="Anfechtbar. Das Gesetz\nnennt keine Frist:\nsofort klagen, sicher\nbinnen 2 Wochen.\nBegründung binnen 5\nTagen schriftlich\nverlangen (bei\nDienstzettel, Nebenjob,\nWeiterbildung, Pflege,\nAngehörigen).", URL="docs/AustrianLawLean/AVRAG/Kuendigungsschutz15.html#AustrianLawLean.AVRAG.Kuendigungsschutz15.anfechtung15", tooltip="Anfechtbar. Das Gesetz nennt keine Frist: sofort klagen, sicher binnen 2 Wochen. Begründung binnen 5 Tagen schriftlich verlangen (bei Dienstzettel, Nebenjob, Weiterbildung, Pflege, Angehörigen).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40260836/NOR40260836.html", fillcolor="#d0d0d0", peripheries=2];
+  "a-glb" [label="Klage binnen 14 Tagen\nab Zugang\n(Anfechtung). Auch\nohne Betriebsrat und\nim kleinen Betrieb.", URL="docs/AustrianLawLean/GlBG/Beendigung.html#AustrianLawLean.GlBG.Beendigung.rechtsbehelf", tooltip="Klage binnen 14 Tagen ab Zugang (Anfechtung). Auch ohne Betriebsrat und im kleinen Betrieb.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40151376/NOR40151376.html", fillcolor="#d0d0d0", peripheries=2];
+  "a-beh" [label="Binnen 14 Tagen ab\nZugang: Schlichtung\nbeim\nSozialministeriumservice\nstarten. Klage erst\ndanach (auch bei\nmehreren Gründen).", URL="docs/AustrianLawLean/BEinstG/Diskriminierung.html#AustrianLawLean.BEinstG.Diskriminierung.klageStatus", tooltip="Binnen 14 Tagen ab Zugang: Schlichtung beim Sozialministeriumservice starten. Klage erst danach (auch bei mehreren Gründen).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40157306/NOR40157306.html", fillcolor="#d0d0d0", peripheries=2];
+  "beh" -> "glb" [label="sicher nein"];
+  "glb" -> "avr" [label="sicher nein"];
+  "avr" -> "a-kein" [label="sicher nein"];
+  "avr" -> "a-avr" [label="ja oder\nweiß nicht"];
+  "glb" -> "a-glb" [label="ja oder\nweiß nicht"];
+  "beh" -> "a-beh" [label="ja oder\nweiß nicht"];
+}

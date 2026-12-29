@@ -1,0 +1,15 @@
+digraph "Kündigungsschutz: Heer und Zivildienst" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Kündigungsschutz: Heer und Zivildienst"; labelloc=t; fontname="Helvetica";
+  "dienst" [label="Heer oder Zivildienst:\nAls die Kündigung kam\neinberufen, im Dienst oder\nEnde höchstens 1 Monat her\n(unter 2 Monaten Dienst:\nhalbe Dauer)?", URL="docs/AustrianLawLean/APSG/Kuendigungsschutz.html#AustrianLawLean.APSG.Kuendigungsschutz.wirkung", tooltip="Heer oder Zivildienst: Als die Kündigung kam einberufen, im Dienst oder Ende höchstens 1 Monat her (unter 2 Monaten Dienst: halbe Dauer)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40047448/NOR40047448.html", fillcolor="#dbe9f7"];
+  "dbek" [label="Wusste Ihr Arbeitgeber\nsicher davon?", URL="docs/AustrianLawLean/APSG/Kuendigungsschutz.html#AustrianLawLean.APSG.Kuendigungsschutz.wirkung", tooltip="Wusste Ihr Arbeitgeber sicher davon?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40047448/NOR40047448.html", fillcolor="#f2f2f2"];
+  "d-weiter" [label="Weiter in Bild 5.", URL="docs/AustrianLawLean/ArbVG/Betriebsratsschutz.html#AustrianLawLean.ArbVG.Betriebsratsschutz.kuendigungWirkung120", tooltip="Weiter in Bild 5.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12097095/NOR12097095.html", fillcolor="#d0d0d0", peripheries=2];
+  "d-ja" [label="Nur mit Zustimmung des\nGerichts, sonst\nunwirksam. Sofort\nwidersprechen, am besten\nschriftlich. Bei langen\nDiensten endet der Schutz\nfrüher. Unsicher? Auch\nbinnen 2 Wochen ab\nZugang anfechten.", URL="docs/AustrianLawLean/APSG/Kuendigungsschutz.html#AustrianLawLean.APSG.Kuendigungsschutz.wirkung", tooltip="Nur mit Zustimmung des Gerichts, sonst unwirksam. Sofort widersprechen, am besten schriftlich. Bei langen Diensten endet der Schutz früher. Unsicher? Auch binnen 2 Wochen ab Zugang anfechten.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40047448/NOR40047448.html", fillcolor="#d0d0d0", peripheries=2];
+  "d-meld" [label="Offen: Sofort mitteilen,\nmit Einberufung. Hilft bis\n3 Arbeitstage nach Zugang,\nwenn sie höchstens 14 Tage\nalt war. Zusätzlich binnen\n2 Wochen ab Zugang\nanfechten.", URL="docs/AustrianLawLean/APSG/Kuendigungsschutz.html#AustrianLawLean.APSG.Kuendigungsschutz.wirkung", tooltip="Offen: Sofort mitteilen, mit Einberufung. Hilft bis 3 Arbeitstage nach Zugang, wenn sie höchstens 14 Tage alt war. Zusätzlich binnen 2 Wochen ab Zugang anfechten.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40047448/NOR40047448.html", fillcolor="#d0d0d0", peripheries=2];
+  "dienst" -> "d-weiter" [label="sicher nein"];
+  "dienst" -> "dbek" [label="ja oder\nweiß nicht"];
+  "dbek" -> "d-ja" [label="ja, sicher"];
+  "dbek" -> "d-meld" [label="nein oder\nweiß nicht"];
+}
