@@ -8,7 +8,7 @@ frühere oder spätere Fassung (Stand 29. Dezember 2026). Wortlaut im Zwischensp
 Die Anlage ist eine Tabelle mit Rechtsfolge (sie setzt die Grenzmenge nach § 28 Abs 7 ADBG 2021 fest), deshalb
 steht sie hier als Daten, nicht als Lean-Logik. Jede Zeile ist ein Stoff mit einer Menge, je Zubereitungsform, wo der
 Text sie unterscheidet. Die Menge ist in Mikrogramm (`mg`, `mikro`) oder in Internationalen Einheiten (`ie`),
-je nach Angabe im Text. Der Text gibt die Mengen „bezogen auf die Reinsubstanz des Wirkstoffes“ an (§ 28 Abs 7
+je nach Angabe im Text. Der Text gibt die Mengen ‚bezogen auf die Reinsubstanz des Wirkstoffes‘ an (§ 28 Abs 7
 ADBG 2021), das ist eine Eingabe, keine Umrechnung im Modell.
 
 Zusammenstellung: Die Namen stehen genau so im Text. Die Lesart für „ausgenommen Pflaster 67 mg“ (Testosteron):
