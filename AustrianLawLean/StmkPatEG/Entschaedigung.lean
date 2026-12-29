@@ -8,8 +8,7 @@ import AustrianLawLean.Grundlagen.GrundverkehrFrist
 Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, geltende Fassung am 29. Dezember 2026 (Gesetzesnummer `20000022`): § 3 (`LST40020014`, seit 9. Juni 2016), § 5
-(`LST40020016`, seit 9. Juni 2016), § 11 (`LST40022818`, seit 10. Juli 2018). Die Vorfassungen bis 8. Juni 2016 (§ 3 `LST40000188`,
-§ 5 `LST40000190`) sind gelesen, aber nicht modelliert: § 3 Abs 2 nannte 22.000 Euro, § 5 Abs 3 erklärte den Antrag bei anhängigem
+(`LST40020016`, seit 9. Juni 2016), § 11 (`LST40022818`, seit 10. Juli 2018). Die Vorfassungen bis 8. Juni 2016 (§§ 3 und 5) sind gelesen, aber nicht modelliert: § 3 Abs 2 nannte 22.000 Euro, § 5 Abs 3 erklärte den Antrag bei anhängigem
 Verfahren für ‚unzulässig‘. Für Tage davor antworten die Funktionen mit Stichtag `offen` (die Rechenfunktionen ohne Stichtag, `rueckzahlungCent` und `abdeckungRestanspruch`, rechnen nur Beträge). Quelle: Rechtsinformationssystem des Bundes (RIS) bzw. Landesrecht Steiermark, CC BY 4.0.
 
 **Was nicht modelliert ist.** Die Entscheidung über die Höhe nach schadenersatzrechtlichen Grundsätzen (§ 3 Abs 2 Satz 2) und die
@@ -47,6 +46,8 @@ nicht angewendet.
 ## Rechtsprechung
 
 Suche nach dem Titel ‚Patientenentschädigungsgesetz‘ (Steiermark) im RIS ergab keinen Rechtssatz (Stand 29. Dezember 2026).
+Die Suche mit dem Wort ‚Patientenentschädigung‘ fand beim VwGH ältere Entscheidungen zum Krankenanstaltenrecht; keine der zehn
+neuesten legt dieses Gesetz aus.
 
 ## Befunde
 

@@ -9,7 +9,7 @@ Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, geltende Fassung am 29. Dezember 2026 (Gesetzesnummer `20000122`): § 2 (`LTI40053869`, seit 30. Dezember 2025),
 § 17 (`LTI40041796`, seit 1. Jänner 2019), § 3 (`LTI40015488`, seit 12. September 2001),
-§ 9 (`LTI40049866`, seit 1. Jänner 2024), § 14 (`LTI40049867`, seit 1. Jänner 2024). Die Vorfassung des § 2 (bis 29. Dezember 2025, `LTI40015487`) ist gelesen, aber
+§ 9 (`LTI40049866`, seit 1. Jänner 2024), § 14 (`LTI40049867`, seit 1. Jänner 2024). Die Vorfassung des § 2 (bis 29. Dezember 2025) ist gelesen, aber
 nicht modelliert: Sie kannte nur die nicht eindeutig gegebene Haftung, nicht den Fall der seltenen, schwerwiegenden Komplikation.
 Für Tage davor antwortet `voraussetzung` `offen`. Quelle: Rechtsinformationssystem des Bundes (RIS) bzw. Landesrecht Tirol,
 CC BY 4.0.
@@ -36,7 +36,9 @@ nicht angewendet.
 
 ## Rechtsprechung
 
-Suche nach dem Titel ‚Tiroler Patientenentschädigungsfonds-Gesetz‘ im RIS ergab keinen Rechtssatz (Stand 29. Dezember 2026).
+Suche nach dem Titel ‚Tiroler Patientenentschädigungsfonds-Gesetz‘ im RIS ergab keinen Rechtssatz (Stand 29. Dezember 2026). Die Suche mit dem Wort
+‚Patientenentschädigungsfonds‘ fand eine Entscheidung des OGH (22. November 2011, 4 Ob 144/11x), die den Tiroler Fonds nur im
+Sachverhalt nennt und das Gesetz nicht auslegt.
 
 ## Befunde
 
