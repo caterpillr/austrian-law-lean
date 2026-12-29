@@ -7,7 +7,8 @@ import AustrianLawLean.Grundlagen.Fristende
 
 Fassung: RIS, geltende Fassung am 29. Dezember 2026. Medizinischer Masseur- und Heilmasseurgesetz (MMHmG),
 Gesetzesnummer `20002351`. Dokumentnummern: § 17 `NOR40037427` (in Kraft seit 1. 4. 2003; das RIS führt keine spätere Fassung), § 18 `NOR40078491`
-(in Kraft seit 24. 6. 2006).
+(in Kraft seit 24. 6. 2006), § 26 `NOR40168331` (in Kraft seit
+1. 9. 2015; § 26 Abs 2 gilt nach § 89 Abs 7 für Ausbildungen, die ab 1. 3. 2015 begonnen werden).
 
 Zitate (am 29. Dezember 2026 gegen den RIS-Text gelesen):
 * **§ 17 Abs 1:** „Die Ausbildung zum medizinischen Masseur umfasst 1. einen theoretischen Unterricht einschließlich praktischer
@@ -21,6 +22,13 @@ Zitate (am 29. Dezember 2026 gegen den RIS-Text gelesen):
 * **§ 18 Abs 2:** „Vom Erfordernis des Abs. 1 Z 4 kann in Einzelfällen abgesehen werden, wenn die Person, die sich um die
   Aufnahme bewirbt, ein solches Maß an Allgemeinbildung sowie an physischer und psychischer Reife nachweist, das erwarten lässt,
   dass sie der theoretischen und praktischen Ausbildung zu folgen vermag.“
+* **§ 26 Abs 1:** „Personen, die 1. zur Ausübung des Gewerbes der Massage gemäß § 94 Z 48 GewO 1994, ausgenommen ganzheitlich in
+  sich geschlossener Systeme im Sinne der Massage-Verordnung BGBl. II Nr. 68/2003, berechtigt sind oder die Befähigungsprüfung
+  nach dem 1. Oktober 1986 erfolgreich abgeschlossen haben und 2. die zur Erfüllung der Berufspflichten als medizinischer Masseur
+  erforderliche gesundheitliche Eignung sowie Vertrauenswürdigkeit besitzen, sind berechtigt, eine verkürzte Ausbildung zum
+  medizinischen Masseur zu absolvieren.“
+* **§ 26 Abs 2:** „Die Ausbildung besteht aus einer praktischen Ausbildung im Rahmen der Ausbildung zum medizinischen Masseur im
+  Gesamtumfang von 580 Stunden.“
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0. Keine Rechtsauskunft. Siehe README.
 
@@ -28,7 +36,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0. Keine
 
 Die Ausbildungsdauer (§ 17 Abs 1 und 3) gilt unverändert seit 1. 4. 2003. Die Aufnahme (§ 18) gilt in der Fassung seit 24. 6. 2006
 (`NOR40078491`); die Fassung vom 1. 4. 2003 (`NOR40037428`, am 2005-06-01 gelesen) verlangte statt „gesundheitlicher Eignung“ eine
-„körperliche und geistige Eignung (§ 8 Abs. 3 und 4)“. Alter (Z 1) und Schulstufe (Z 4) standen schon dort. `aufnahmeAm` gibt für
+„körperliche und geistige Eignung (§ 8 Abs. 3 und 4)“. Alter (Z 1) und Schulstufe (Z 4) standen schon dort. `aufnahmeVoraussetzungenW` gibt für
 einen Stichtag vor dem 24. 6. 2006 `offen`.
 
 ## Rechtsprechung
@@ -61,12 +69,13 @@ Abgefragt am 29. Dezember 2026: `ris.py judikatur "MMHmG §18"` bei Vwgh, je als
 * @nicht-modelliert 20002351/p18/abs3: die Entscheidung über die Aufnahme durch den Träger.
 * @nicht-modelliert 20002351/p18/abs4: Auswahlkriterien der Bewerber (Ermessen, Wertung ohne Zahl).
 * @nicht-modelliert 20002351/p18/abs5: Blindheit schließt die Aufnahme nicht aus; das Modell führt Blindheit nicht als Merkmal.
+* @nicht-modelliert 20002351/p26/abs3: das Zeugnis über die verkürzte Ausbildung (Ausstellung durch die Leitung).
 * @nicht-modelliert 20002351/p19: Ausschluss von der Ausbildung (Verfahren, Anhörung).
-* Modul A und B (§§ 20 bis 28), Ausbildungsleitung, kommissionelle Prüfung, Anrechnungen, Verordnung.
+* Modul A und B (§§ 20 bis 25 und 28), Ausbildungsleitung, kommissionelle Prüfung, Anrechnungen, Verordnung.
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: §§ 17, 18 Medizinischer Masseur- und Heilmasseurgesetz | `ohne_schulstufe_nie_ja`
+-- Modultabelle: §§ 17, 18, 26 Medizinischer Masseur- und Heilmasseurgesetz | `ohne_schulstufe_nie_ja`
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung
 open AustrianLawLean.Grundlagen AustrianLawLean.Grundlagen.Fristende
@@ -162,5 +171,32 @@ theorem ohne_schulstufe_nie_ja (b : Bewerbung) (h : b.neunteSchulstufe = false) 
 
 example : aufnahmeVoraussetzungenW { musterAufnahme with neunteSchulstufe := false, reifeNachgewiesen := ja } ≠ ja :=
   ohne_schulstufe_nie_ja _ rfl
+
+/-- Stichtag, ab dem die gelesene Fassung des § 26 gilt (`NOR40168331`). -/
+def verkuerztAb : Datum := ⟨2015, 9, 1⟩
+
+/-- § 89 Abs 7: § 26 Abs 2 gilt für Ausbildungen, die ab diesem Tag begonnen werden. -/
+def verkuerztStundenAb : Datum := ⟨2015, 3, 1⟩
+
+/-- @key 20002351/p26/abs1
+
+§ 26 Abs 1: Zulassung zur verkürzten Ausbildung am `stichtag`; vor dem 1. 9. 2015 `offen`. `massage` ist Z 1 (Berechtigung zum
+Massagegewerbe oder Befähigungsprüfung nach dem 1. 10. 1986). -/
+def verkuerztZulassungW (stichtag : Datum) (massage gesundheitlichGeeignet : Bool) (vertrauenswuerdig : Wertung) : Wertung :=
+  if Datum.le verkuerztAb stichtag then
+    und (ofBool massage) (und (ofBool gesundheitlichGeeignet) vertrauenswuerdig)
+  else offen
+
+/-- @key 20002351/p26/abs2
+
+§ 26 Abs 2: praktische Stunden der verkürzten Ausbildung; `none` für Ausbildungen, die vor dem 1. 3. 2015 begonnen wurden
+(dann gilt eine frühere Fassung, die das Modell nicht führt). -/
+def verkuerztStunden (beginn : Datum) : Option Nat :=
+  if Datum.le verkuerztStundenAb beginn then some 580 else none
+
+example : verkuerztStunden ⟨2015, 2, 28⟩ = none ∧ verkuerztStunden ⟨2015, 3, 1⟩ = some 580 := by decide
+example : verkuerztZulassungW ⟨2015, 8, 31⟩ true true ja = offen ∧ verkuerztZulassungW ⟨2015, 9, 1⟩ true true ja = ja ∧
+    verkuerztZulassungW ⟨2026, 12, 29⟩ false true ja = nein ∧ verkuerztZulassungW ⟨2026, 12, 29⟩ true false ja = nein ∧
+    verkuerztZulassungW ⟨2026, 12, 29⟩ true true offen = offen := by decide
 
 end AustrianLawLean.MMHmG.Ausbildung

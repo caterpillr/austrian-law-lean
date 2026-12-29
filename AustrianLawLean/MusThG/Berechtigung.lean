@@ -27,7 +27,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0. Keine
 
 § 12 gilt in der Fassung seit 1. 1. 2025 (`NOR40261843`). Die Fassung 2018 bis 2024 (`NOR40205095`, am 2024-06-01 gelesen) nennt
 dieselben vier allgemeinen Voraussetzungen und dieselben besonderen; nur die Gliederung und der Wortlaut der gesundheitlichen
-Eignung weichen ab („die zur Erfüllung der Berufspflichten erforderliche gesundheitliche Eignung“). `eigenverantwortlichAm`
+Eignung weichen ab („die zur Erfüllung der Berufspflichten erforderliche gesundheitliche Eignung“). `ausuebungW`
 gibt für einen Stichtag vor dem 1. 7. 2018 `offen` zurück, weil die Fassung vor 2018 nicht gelesen ist. Die nach § 36 (Antrag bis zwei Jahre nach dem
 Inkrafttreten am 1. 7. 2009) Eingetragenen sind weiter berechtigt (§ 36 Abs 3); für sie ersetzt die Eingabe `eingetragenNach36`
 die besondere Voraussetzung.
@@ -59,7 +59,11 @@ Abgefragt am 29. Dezember 2026: `ris.py judikatur "MusThG §12"` bei Vwgh, je al
   postsekundären Ausbildung (nur als Eingabe gleichgehalten).
 * @nicht-modelliert 20005868/p14: EWR-Anerkennung, Anpassungslehrgang und Eignungsprüfung (Verfahren, nicht Voraussetzung im Modell).
 * @nicht-modelliert 20005868/p13: die mitverantwortliche Berufsausübung (eigene Voraussetzungen, eigener Abschnitt).
-* @nicht-modelliert 20005868/p35: Verwaltungsübertretungen (Geldstrafen bis 4 000 Euro und bis 25 000 Euro); VStG-Fristen nicht gelesen.
+* @nicht-modelliert 20005868/p35: Verwaltungsübertretungen (Geldstrafen bis 4 000, 25 000 und 2 500 Euro; Verjährungsfrist nach
+  § 35 Abs 5 ein Jahr).
+* @nicht-modelliert 20005868/p16a/abs2: Verzicht und sein Wirksamwerden mit Eintreffen der Meldung: ob die Berechtigung am
+  Stichtag ruht, ist die Eingabe `ruht`.
+* @nicht-modelliert 20005868/p16a/abs3: Wiederausübung nach Rücknahme oder Ablauf des Verzichts: ebenfalls in der Eingabe `ruht`.
 * @nicht-modelliert 20005868/p36: Voraussetzungen der damaligen Eintragung (nur ihr Ergebnis als Eingabe).
 * @nicht-modelliert 20005868/p15: Bedingungen des freien Dienstleistungsverkehrs.
 * @nicht-modelliert 20005868/p17: Entziehung der Berufsberechtigung (Verfahren).

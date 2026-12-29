@@ -25,7 +25,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0. Keine
 ## Geltungsbeginn
 
 § 14 gilt in der Fassung seit 1. 7. 2018. Die ältere Fassung (2013 bis 2018, `NOR40142487`) hatte keine „handlungsfähig“-Regel
-in Z 1a; das Modell wertet deshalb nur die Fassung seit 1. 7. 2018 aus. `voraussetzungenAm` gibt für einen früheren Stichtag
+in Z 1a; das Modell wertet deshalb nur die Fassung seit 1. 7. 2018 aus. `berechtigtW` gibt für einen früheren Stichtag
 `offen`.
 
 ## Rechtsprechung
