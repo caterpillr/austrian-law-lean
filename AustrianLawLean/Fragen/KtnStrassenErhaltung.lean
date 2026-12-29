@@ -34,7 +34,7 @@ erhalten?
 **Antwort:** Nein. Beide Gemeinden sind zu gleichen Teilen zur Herstellung und Erhaltung verpflichtet (§ 22 Abs 2). -/
 theorem frage_ktn_grenzstrasse : gemeindeAnteil ⟨2027, 1, 10⟩ true false = some (1 / 2) := by decide +kernel
 
-/-- **Frage:** Eine Brücke führt eine Verbindungsstraße über eine Landesstraße in Kärnten. Erhält die Landesverwaltung die Brücke?
+/-- **Frage:** Eine Brücke führt eine Verbindungsstraße über eine Landesstraße in Kärnten. Sie wurde weder zu einer höheren Straßengruppe erklärt (§ 5 Abs 3) noch ist sie ein früheres Bundesstraßen-Bauwerk (§ 30 Abs 4). Erhält die Landesverwaltung die Brücke?
 **Antwort:** Nein. Die Überbrückung erhält, wer die Straße erhält, in deren Zug sie liegt, hier die Erhaltungspflichtigen der
 Verbindungsstraße (§ 30 Abs 2). -/
 theorem frage_ktn_bruecke :
@@ -69,6 +69,6 @@ theorem frage_ktn_trassenbeschwerde :
 /-- **Frage:** Ist in Kärnten ein Nachbar, dessen Grundstück die Trasse nicht berührt, Partei im Bewilligungsverfahren für eine
 Straße?
 **Antwort:** Nein. Parteien sind außer dem Antragsteller nur die örtlich in Betracht kommenden Gemeinden (§ 13 Abs 3). -/
-theorem frage_ktn_nachbar_partei : partei ⟨2027, 1, 10⟩ .andere = some false := by decide
+theorem frage_ktn_nachbar_partei : partei ⟨2027, 1, 10⟩ .andere = some .keine := by decide
 
 end AustrianLawLean.Fragen.KtnStrassenErhaltung
