@@ -1,0 +1,105 @@
+{
+  "gesetzesnummer": "20002351",
+  "indizes": [
+    "82/03 Ärzte, sonstiges Sanitätspersonal"
+  ],
+  "normen": [
+    {
+      "kurz": "MMHmG",
+      "gesetzesnummer": "20002351",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40204907",
+      "hash": "sha256:306c8ea9caf22d27a533b59896f02d41601335c0a00e0f337d9c231acffa8742",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/MMHmG/Berechtigung.lean"
+      ],
+      "historisch": [
+        "NOR40078489"
+      ]
+    },
+    {
+      "kurz": "MMHmG",
+      "gesetzesnummer": "20002351",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR40037427",
+      "hash": "sha256:7345a0a7f0e9370a7e5f673ad030de0e4b91be931e28e9aac2ee910ec0f1e3c0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/MMHmG/Ausbildung.lean"
+      ]
+    },
+    {
+      "kurz": "MMHmG",
+      "gesetzesnummer": "20002351",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR40078491",
+      "hash": "sha256:62297f88fa6266013c263b1c0d00b9ca7798ee24f188b42a65bbe8d60183894a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/MMHmG/Ausbildung.lean"
+      ],
+      "historisch": [
+        "NOR40037428"
+      ]
+    },
+    {
+      "kurz": "MMHmG",
+      "gesetzesnummer": "20002351",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR40078492",
+      "hash": "sha256:4163c09a70fcd4f78464484f9b3c0f2395f4dfdd05e6125a234a6021f8c2dbc8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/MMHmG/Berechtigung.lean"
+      ]
+    },
+    {
+      "kurz": "MMHmG",
+      "gesetzesnummer": "20002351",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "NOR40168331",
+      "hash": "sha256:e5277e61515fae4d0f7997393a25376a9498e60d1983d65d3e29cd93bb168006",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/MMHmG/Ausbildung.lean"
+      ]
+    },
+    {
+      "kurz": "MMHmG",
+      "gesetzesnummer": "20002351",
+      "art": "§",
+      "nummer": "80",
+      "dokumentnummer": "NOR40037490",
+      "hash": "sha256:372549ee6f1f1876d7e96c52fbe5aac6bf3f17983d6e9ab5cf9e358f56aba99d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/MMHmG/Berechtigung.lean"
+      ]
+    },
+    {
+      "kurz": "MMHmG",
+      "gesetzesnummer": "20002351",
+      "art": "§",
+      "nummer": "85",
+      "dokumentnummer": "NOR40168338",
+      "hash": "sha256:623d155519bde75776dd537b8a104d8d91a58b74c7990a3197301ea3c97fcc16",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/MMHmG/Berechtigung.lean"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "land": "Burgenland",
+  "gesetzesnummer": "10000189",
+  "indizes": [
+    "4450 Alarm, Katastrophenhilfe, Warnung"
+  ],
+  "normen": [
+    {
+      "kurz": "Bgld. KHG",
+      "land": "Burgenland",
+      "gesetzesnummer": "10000189",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "LBG40015884",
+      "hash": "sha256:e2ee215b678589109eee3bd744ce315eba5dc4c2ba3c7ce3e79035504e1bbc87",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/BgldKHG/Entschaedigung.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. KHG",
+      "land": "Burgenland",
+      "gesetzesnummer": "10000189",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "LBG40015886",
+      "hash": "sha256:07b5d2ad00a1ed8ca1b1ea7d4d96a3ed173768ea9d694e3d291c1c873861a3c3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/BgldKHG/Entschaedigung.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. KHG",
+      "land": "Burgenland",
+      "gesetzesnummer": "10000189",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "LBG40017940",
+      "hash": "sha256:77d6ec9ffeec39b29d3fe34c0da535d1d2b1ae308ef9ad4a76d45fd559ad345a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/BgldKHG/Strafen.lean"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,163 @@
+{
+  "gesetzesnummer": "10002803",
+  "indizes": [
+    "27/02 Notare"
+  ],
+  "normen": [
+    {
+      "kurz": "NPG",
+      "gesetzesnummer": "10002803",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR12036322",
+      "hash": "sha256:adefa1af1dc93251a847742f8ce0af66776e79c0be062b1b7500a981b346229a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/NotPG/Pruefung.lean"
+      ],
+      "historisch": [
+        "NOR12034185"
+      ]
+    },
+    {
+      "kurz": "NPG",
+      "gesetzesnummer": "10002803",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40095108",
+      "hash": "sha256:f9a999614af15a036e25780259ea7fc903f1925da1d3ba804002b939d9aa8d09",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/NotPG/Pruefung.lean"
+      ]
+    },
+    {
+      "kurz": "NPG",
+      "gesetzesnummer": "10002803",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR12034192",
+      "hash": "sha256:d56ee8e904b5a0b47ba00d15551b00e18d33af1e5c4d666b22dc6a8431c5341d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/NotPG/Pruefung.lean"
+      ]
+    },
+    {
+      "kurz": "NPG",
+      "gesetzesnummer": "10002803",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40280245",
+      "hash": "sha256:0ea242dff4b1238092b596b34c64f3922655595ba16fa362d0cb461f98e09847",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/NotPG/Pruefung.lean"
+      ],
+      "historisch": [
+        "NOR12034193"
+      ]
+    },
+    {
+      "kurz": "NPG",
+      "gesetzesnummer": "10002803",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR40221887",
+      "hash": "sha256:86b3758e831289f7fa42f120743bdc68e6c0f79824f372f15c5578fb3bad2aa3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/NotPG/Pruefung.lean"
+      ]
+    },
+    {
+      "kurz": "NPG",
+      "gesetzesnummer": "10002803",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR40280246",
+      "hash": "sha256:56409d82036ef67fc17ae8442c8bfde4f44a4216c841c06b061facec5992598c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/NotPG/Pruefung.lean"
+      ],
+      "historisch": [
+        "NOR12034201"
+      ]
+    },
+    {
+      "kurz": "NPG",
+      "gesetzesnummer": "10002803",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR40280247",
+      "hash": "sha256:f8006dedda2506cd2939b05ab46c7b37ca2bb127901299702e37122501aa4a42",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/NotPG/Pruefung.lean"
+      ],
+      "historisch": [
+        "NOR12034202"
+      ]
+    },
+    {
+      "kurz": "NPG",
+      "gesetzesnummer": "10002803",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "NOR12034206",
+      "hash": "sha256:2615050b497a12f187c0182a47d6439aab60e7e996a8681510c1237583afd272",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/NotPG/Pruefung.lean"
+      ]
+    },
+    {
+      "kurz": "NPG",
+      "gesetzesnummer": "10002803",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "NOR12034207",
+      "hash": "sha256:37753cc3f3612022dc27187ce657bd9213285959c2a2e7b902864001fdfc001a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/NotPG/Pruefung.lean"
+      ]
+    },
+    {
+      "kurz": "NPG",
+      "gesetzesnummer": "10002803",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "NOR12034208",
+      "hash": "sha256:9a5d9f927928d1217a051ebf617b12bbb63c1eb6b775720ac0540d69193646a1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/NotPG/Pruefung.lean"
+      ]
+    },
+    {
+      "kurz": "NPG",
+      "gesetzesnummer": "10002803",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "NOR40280248",
+      "hash": "sha256:11084100ab752f3b2ad3aebfce85eb45a6e274a935f3addfefc0dbd596105be3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/NotPG/Pruefung.lean"
+      ]
+    }
+  ]
+}
