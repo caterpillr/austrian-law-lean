@@ -109,6 +109,8 @@ import AustrianLawLean.KFFG.Familienzuschuss
 import AustrianLawLean.KtnBStG.Anzeige
 import AustrianLawLean.KtnBStG.Totenbeschau
 import AustrianLawLean.StmkLBG.Totenbeschau
+import AustrianLawLean.OoeLVBG.KarenzurlaubPflege
+import AustrianLawLean.KKJHG.Pflege
 
 /-!
 # Meldepflichten im Überblick: die Zeilen der Übersichtsseite
@@ -947,5 +949,15 @@ Fischereigesetz 2020). -/
 theorem fischen_jahreslizenz_tir :
     TirFischG.jahreslizenzMeldung 2026 ⟨2027, 1, 15⟩ = some .ja ∧
     TirFischG.jahreslizenzMeldung 2026 ⟨2027, 1, 16⟩ = some .nein := by decide +kernel
+
+/-- Oö. Landesdienst: Fällt während des Karenzurlaubs zur Pflege eine Voraussetzung weg, ist das binnen zwei Wochen zu melden
+    (§ 49 Abs 4 Oö. LVBG). Wegfall 1. März 2027: der 15. März ist rechtzeitig, der 16. nicht. -/
+theorem arbeit_karenz_pflege_ooe :
+    OoeLVBG.KarenzurlaubPflege.meldungRechtzeitig .art5 ⟨2027, 3, 1⟩ ⟨2027, 3, 15⟩ = some .ja ∧
+    OoeLVBG.KarenzurlaubPflege.meldungRechtzeitig .art5 ⟨2027, 3, 1⟩ ⟨2027, 3, 16⟩ = some .nein := by decide +kernel
+
+/-- Kärnten: Die Übernahme eines Pflegekindes auf Grund der Bewilligung ist unverzüglich anzuzeigen (§ 27 Abs 6 K-KJHG). -/
+theorem kind_pflegekind_anzeige_ktn :
+    KKJHG.Pflege.uebernahmeAnzeige true ⟨2027, 1, 4⟩ = some .unverzueglich := by decide +kernel
 
 end AustrianLawLean.Meldepflichten.Uebersicht

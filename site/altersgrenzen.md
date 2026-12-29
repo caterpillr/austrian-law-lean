@@ -5,7 +5,7 @@ Voraussetzungen erfüllen.
 
 <p class="hinweiszeile">Inoffiziell, keine Rechtsauskunft. Stand 26. Dezember 2026. Verbindlich ist nur der kundgemachte Text.</p>
 
-**Nach Alter:** [Bis 13 (32)](#bis-13-jahre) · [14 (28)](#14-jahre) · [15 bis 17 (54)](#15-bis-17-jahre) · [18 (43)](#18-jahre) · [19 bis 28 (31)](#19-bis-28-jahre) · [Ab 30 (27)](#ab-30-jahren)
+**Nach Alter:** [Bis 13 (32)](#bis-13-jahre) · [14 (28)](#14-jahre) · [15 bis 17 (54)](#15-bis-17-jahre) · [18 (43)](#18-jahre) · [19 bis 28 (31)](#19-bis-28-jahre) · [Ab 30 (28)](#ab-30-jahren)
 
 **Weiter unten:** [Außerdem wissen](#was-sie-auerdem-wissen-sollten) · [Feuerwehr, Jagd, Fischerei](#feuerwehr-jagd-und-fischerei) · [„Mit 18“](#was-heit-mit-18) · [Pensionsalter der Frauen](#regelpensionsalter-der-frauen) · [Alkohol und Tabak](#jugendschutz-alkohol-und-tabak)
 
@@ -240,6 +240,7 @@ Mit 18 sind Sie volljährig; viele Gesetze knüpfen daran an.
 | 40 | Geld und Pension | Bei der Wiener Wohnbauförderung gilt Ihr Haushalt nur als Jungfamilie, solange kein Mitglied so alt ist. | am Geburtstag | [§ 2 Wiener Wohnbauförderungsgesetz](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40017738/LWI40017738.html) · [Modell](AustrianLawLean/WWFSG/Grundbegriffe.lean) |
 | 40 | Geld und Pension | Mit 312 Wochen Arbeit in zehn Jahren gibt es 39 statt 30 Wochen Arbeitslosengeld. | am Geburtstag | [§ 18 Arbeitslosenversicherungsgesetz](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40262564/NOR40262564.html) · [Modell](AustrianLawLean/AlVG/Arbeitslosengeld.lean) |
 | 40 | Gesundheit und Körper | Die Kinderwunsch-Förderung (IVF-Fonds) gibt es nur, wenn die Frau bei Beginn noch keine 40 ist. | um den Geburtstag | [§ 4 IVF-Fonds-Gesetz](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40235176/NOR40235176.html) · [Modell](AustrianLawLean/IVFFondsG/Anspruch.lean) |
+| 40 | Arbeit | Oberösterreich, Vertragsbedienstete des Landes: Den Karenzurlaub zur Pflege Ihres behinderten Kindes gibt es längstens bis zu seinem 40. Geburtstag (weitere Voraussetzungen gelten). | am Geburtstag | [§ 49 Oö. LVBG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40011662/LOO40011662.html) · [Modell](AustrianLawLean/OoeLVBG/KarenzurlaubPflege.lean) |
 | 45 | Gesundheit und Körper | Eizellen einer Spenderin bekommt eine Frau nur, solange sie noch keine 45 ist. | um den Geburtstag | [§ 3 Fortpflanzungsmedizingesetz](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40168491/NOR40168491.html) · [Modell](AustrianLawLean/FMedG/Zulaessigkeit.lean) |
 | 50 | Wählen und Staat | Die Wehrpflicht endet im Regelfall. | um den Geburtstag | [§ 10 Wehrgesetz](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40218180/NOR40218180.html) · [Modell](AustrianLawLean/WG/Wehrpflicht.lean) |
 | 50 | Geld und Pension | Mit 468 Wochen Arbeit in 15 Jahren gibt es 52 Wochen Arbeitslosengeld. | am Geburtstag | [§ 18 Arbeitslosenversicherungsgesetz](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40262564/NOR40262564.html) · [Modell](AustrianLawLean/AlVG/Arbeitslosengeld.lean) |
