@@ -1949,6 +1949,7 @@ FRAGEN_GRUPPE = {
     "Schutzrechte1": 2,  # AustrianLawLean/Fragen/Schutzrechte1.lean (MuSchG § 6, HlSchG § 8)
     "Religionsgesellschaften": 2,  # AustrianLawLean/Fragen/Religionsgesellschaften.lean (RRBG 1998 § 11, Anerkennungsgesetz 1874 §§ 1, 11)
     "SozialbetreuungsberufeLaender": 2,  # AustrianLawLean/Fragen/SozialbetreuungsberufeLaender.lean (NÖ SBBG 2007, S.SBBG)
+    "SozialbetreuungsberufeTirol": 2,  # AustrianLawLean/Fragen/SozialbetreuungsberufeTirol.lean (Tiroler SBBG, Tiroler SBBAV)
     "Pflichtversicherung": 2,  # AustrianLawLean/Fragen/Pflichtversicherung.lean (ASVG §§ 1 bis 22a)
     "Sanitaetsberufe": 1,  # AustrianLawLean/Fragen/Sanitaetsberufe.lean (MMHmG, MABG, MusThG)
     "AntiDoping": 1,  # AustrianLawLean/Fragen/AntiDoping.lean (ADBG 2021: Verjährung, Grenzmengen)

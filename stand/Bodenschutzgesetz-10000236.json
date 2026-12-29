@@ -1,6 +1,9 @@
 {
   "land": "Burgenland",
   "gesetzesnummer": "10000236",
+  "indizes": [
+    "6160 Bodenschutz, Klärschlamm"
+  ],
   "normen": [
     {
       "kurz": "Bodenschutzgesetz",

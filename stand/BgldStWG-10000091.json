@@ -1,6 +1,9 @@
 {
   "land": "Burgenland",
   "gesetzesnummer": "10000091",
+  "indizes": [
+    "7810 Starkstromwege"
+  ],
   "normen": [
     {
       "kurz": "BgldStWG",

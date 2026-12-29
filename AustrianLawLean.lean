@@ -2771,6 +2771,7 @@ import AustrianLawLean.Fragen.SonntagsarbeitBranchen
 import AustrianLawLean.Fragen.SonntagsarbeitImAlltag
 import AustrianLawLean.Fragen.Sozialbeitraege
 import AustrianLawLean.Fragen.SozialbetreuungsberufeLaender
+import AustrianLawLean.Fragen.SozialbetreuungsberufeTirol
 import AustrianLawLean.Fragen.Sozialgericht
 import AustrianLawLean.Fragen.Sozialhilfe
 import AustrianLawLean.Fragen.SozialhilfeAnsprueche
@@ -6059,6 +6060,8 @@ import AustrianLawLean.TirOBG.Bewilligung
 import AustrianLawLean.TirOBG.Strafen
 import AustrianLawLean.TirOBG.Verfahren
 import AustrianLawLean.TirPatEG.Entschaedigung
+import AustrianLawLean.TirSBBAV.Ausbildung
+import AustrianLawLean.TirSBBG.Zulassung
 import AustrianLawLean.TirSG.Pflichten
 import AustrianLawLean.TirSG.Sammlung
 import AustrianLawLean.TirStrG.Anrainer

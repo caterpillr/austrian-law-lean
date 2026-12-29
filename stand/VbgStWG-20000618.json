@@ -1,6 +1,9 @@
 {
   "land": "Vorarlberg",
   "gesetzesnummer": "20000618",
+  "indizes": [
+    "81 Elektrizität"
+  ],
   "normen": [
     {
       "kurz": "VbgStWG",
