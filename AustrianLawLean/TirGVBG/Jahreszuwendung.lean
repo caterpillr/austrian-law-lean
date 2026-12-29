@@ -92,7 +92,7 @@ theorem ab_2021 : zuwendungCent 2020 400000 1 = none ∧ zuwendungCent 2021 4000
     zahlungsfrist ⟨2020, 6, 30⟩ = none := by decide +kernel
 
 /-- § 138 Abs 2: 360 Tage geben die ganze Zuwendung, 180 die halbe. -/
-theorem anteil_grenzen :
+theorem zuwendungsanteil_grenzen :
     anteilCent 76440 360 = some 76440 ∧ anteilCent 76440 180 = some 38220 ∧ anteilCent 76440 0 = some 0 := by
   decide +kernel
 
@@ -111,7 +111,7 @@ theorem tageweise_ueber_voll (voll : Rat) (h : 0 < voll) (tage : Nat) (ht : 361 
 example : (76440 : Rat) < 76440 * (364 : Nat) / 360 := (tageweise_ueber_voll 76440 (by decide) 364 (by decide)).2
 
 /-- § 138 Abs 3: Ende am 14. Dezember: Frist bis 14. Jänner; ab dem 15. Dezember gilt Satz 2 nicht. -/
-theorem zahlungsfrist_grenze :
+theorem zuwendung_zahlungsfrist_grenze :
     zahlungsfrist ⟨2026, 12, 14⟩ = some (Regel.zivilrecht.ende argKalender (⟨2027, 1, 14⟩ : Datum).toTag) ∧
       zahlungsfrist ⟨2026, 12, 15⟩ = none := by decide +kernel
 

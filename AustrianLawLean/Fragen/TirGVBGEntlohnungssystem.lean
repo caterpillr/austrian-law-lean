@@ -50,7 +50,7 @@ theorem frage_gleiche_klasse : Stufenwechsel.gleicheKlasse 5 4 = (5, true) := by
 /-- **Frage:** Sie leiten vertretungsweise eine Kindertagesstätte für 30 Kalendertage. Bekommen Sie dafür die
     Leitungszulage?
     **Antwort:** Nein, erst ab dem 31. Kalendertag, je Tag ein Dreißigstel. -/
-theorem frage_vertretung : Kinderbetreuungszulagen.vertretungCent 16180 30 = 0 :=
+theorem frage_vertretungszulage : Kinderbetreuungszulagen.vertretungCent 16180 30 = 0 :=
   Kinderbetreuungszulagen.vertretung_bis_tag_dreissig 16180 30 (by decide)
 
 /-- **Frage:** Sie sind pädagogische Fachkraft (ki1, Stufe 12) in einer Integrationsgruppe mit den besonderen
@@ -65,7 +65,7 @@ theorem frage_integrationszulage :
 theorem frage_zuwendung_frist :
     Jahreszuwendung.zahlungsfrist ⟨2026, 12, 14⟩ =
       some (Fristende.Regel.zivilrecht.ende Fristende.argKalender (⟨2027, 1, 14⟩ : Datum).toTag) :=
-  Jahreszuwendung.zahlungsfrist_grenze.1
+  Jahreszuwendung.zuwendung_zahlungsfrist_grenze.1
 
 /-- **Frage:** Ihre Gemeinde stuft Sie im Pflegeheim am 1. März 2026 um zwei Entlohnungsklassen höher. Ist das sofort
     dauerhaft?
@@ -74,6 +74,6 @@ theorem frage_zuwendung_frist :
 theorem frage_probejahr :
     Stufenwechsel.alsBefristet 8 10 ⟨2026, 3, 1⟩ ⟨2027, 2, 28⟩ = some true ∧
       Stufenwechsel.alsBefristet 8 10 ⟨2026, 3, 1⟩ ⟨2027, 3, 1⟩ = some false :=
-  ⟨Stufenwechsel.probejahr_grenze.1, Stufenwechsel.probejahr_grenze.2.1⟩
+  ⟨Stufenwechsel.hoeherstufung_probejahr_grenze.1, Stufenwechsel.hoeherstufung_probejahr_grenze.2.1⟩
 
 end AustrianLawLean.Fragen.TirGVBGEntlohnungssystem

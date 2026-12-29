@@ -175,7 +175,7 @@ theorem betraege_ab_juli_2026 :
   decide
 
 /-- § 108 Abs 2 und 3: die Grenzen der Stufengruppen. -/
-theorem integration_grenzen :
+theorem integrationszulage_grenzen :
     integrationCent stand .ki1 true true 5 = some 16370 ∧ integrationCent stand .ki1 true true 6 = some 22960 ∧
       integrationCent stand .ki1 true true 11 = some 22960 ∧ integrationCent stand .ki1 true true 12 = some 32670 ∧
       integrationCent stand .ki2 true true 12 = some 27440 ∧ integrationCent stand .ki1 true false 12 = none ∧
