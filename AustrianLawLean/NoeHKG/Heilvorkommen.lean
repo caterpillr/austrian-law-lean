@@ -21,7 +21,7 @@ Annahmen (Lesarten):
 (3) § 11 Abs 2 lit e nennt das Zertifikat mit „insbesondere“: es ist ein Beispiel für den Nachweis der Kenntnisse, nicht der einzige. Ohne Zertifikat ist die Kenntnis nicht widerlegt, sondern offen.
 (4) § 11 Abs 2 lit g sagt „gelten als“ nur für die Kurse; andere Nachweise schließt der Satz nicht aus. Ohne die beiden Kurse ist die Qualifikation daher offen, nicht verneint.
 (5) § 23 Abs 1 nennt die Landesregierung für Anerkennungen und Bewilligungen nach §§ 2, 6, 8, 17 und die Bezirksverwaltungsbehörde für § 11 Abs 1. Die Zuständigkeit ist nicht Teil dieses Moduls.
-(6) Die Fassungsdaten gelten für die zitierten Bestimmungen. Für Taten und Anträge davor ist die frühere Fassung nicht gelesen; die Funktionen geben dann `none` aus.
+(6) Die Nachweis- und Strafefunktionen geben für Anträge und Taten vor den Fassungsdaten `none` aus; die übrigen Funktionen haben keinen Stichtag.
 
 ## Geltungsbeginn
 
@@ -33,7 +33,7 @@ Abgefragt im RIS unter dem Titel des Gesetzes (Stand 29. Dezember 2026). Zitiert
 
 ## Befunde
 
-* **Ein Nachweis hat in Niederösterreich zwei verschiedene Fristen:** ein Jahr für die Vollanalyse (§ 2 Abs 3), drei Monate für die Nutzungsbewilligung (§ 6 Abs 3). Die Grenze der drei Monate ist am Monatsende nach der Klemmregel zu rechnen (`nachweisDrei_grenze`).
+* **Ein Nachweis hat in Niederösterreich zwei verschiedene Fristen:** ein Jahr für die Vollanalyse (§ 2 Abs 3), drei Monate für die Nutzungsbewilligung (§ 6 Abs 3). Die Grenze der drei Monate ist am Monatsende nach der Klemmregel zu rechnen (`nachweisDrei_klemme`; Grenze in `nachweisDrei_grenze`).
 * **Das Zertifikat der Ärztekammer ist ein Beispiel, kein Erfordernis** (§ 11 Abs 2 lit e): ohne es bleibt die Kenntnis offen (`kenntnisArzt_grenze`).
 * **Die Zurücknahme nach § 23 kennt drei Ausgänge:** Pflicht bei Wegfall oder fortdauerndem Mangel, Befugnis bei schweren Mängeln nach Aufforderung, sonst nichts. „Nicht geboten“ ist nicht „nein“ (`zuruecknahme_nie_pflicht_ohne_grund`).
 
@@ -41,7 +41,7 @@ Abgefragt im RIS unter dem Titel des Gesetzes (Stand 29. Dezember 2026). Zitiert
 
 * § 1 bis § 5 (Begriffe, Anerkennung als Heilquelle, Heilpeloid, sonstige Vorkommen mit den Anhängen I bis VII): Analysen und Mindestgehalte sind Tatsachen, nicht modelliert.
 * § 6 Abs 2 lit b bis d (Gutachten, Kohlendioxyd 700 mg/kg, Entzug von Inhaltsstoffen): nicht modelliert, nur Nachweis-Frist in § 6 Abs 3.
-* § 6 Abs 4a (Entscheidungsfrist von drei Monaten mit Genehmigungsfiktion): nicht modelliert; der Text ist nicht im Modell, weil die Verbindung zur Fiktion und ihrer Frist eine Frage der Fristberechnung ist.
+
 * § 8 bis § 10 (Anerkennung als Kurort, Klimafaktoren, Bezeichnung): Wertungen und Gutachten, nicht modelliert. § 8 Abs 3 lit d Z 3 (bei einer Jahresfrequenz unter 500 Kurgästen genügt die ärztliche Anwesenheit wenigstens während der Saison) ist ein eigenes Erfordernis und fehlt hier.
 * § 11 Abs 2 lit a bis d, f, h bis l (Betriebsbewilligung): außer lit e und lit g nicht modelliert; die übrigen Voraussetzungen sind Tatsachen oder Wertungen, die das Gesetz nicht zahlenmäßig fasst.
 * § 12 (Verpachtung und Rechtsübergang), § 13 (Kuranstaltsordnung), § 14 (Verschwiegenheit), § 15 bis § 17 (Analysen, Indikationen, Vertrieb): nicht modelliert.
@@ -89,7 +89,7 @@ theorem nachweisDrei_klemme :
 example : nachweisEinJahr ⟨2026, 3, 15⟩ ⟨2026, 9, 1⟩ = some true ∧
     nachweisDreiMonate ⟨2026, 3, 15⟩ ⟨2026, 9, 1⟩ = some false := by decide
 
-/-- Ergebnis der Kenntnis-Frage nach § 11 Abs 2 lit e. `none` heißt offen: der Zertifikats-Nachweis ist nur ein Beispiel. -/
+/-- Ergebnis der Kenntnis-Frage nach § 11 Abs 2 lit e. Zwei Wochen gelten als 14 Kalendertage (Lesart). `none` heißt offen: der Zertifikats-Nachweis ist nur ein Beispiel. -/
 def kenntnisArzt (zertifikatTage : Nat) : Option Bool :=
   if 14 ≤ zertifikatTage then some true else none
 

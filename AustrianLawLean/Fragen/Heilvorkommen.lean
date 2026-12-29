@@ -40,9 +40,9 @@ open AustrianLawLean.NoeHKG.Heilvorkommen in
 theorem frage_noe_kenntnis : kenntnisArzt 13 = none := by decide
 
 open AustrianLawLean.OoeHKG.Heilvorkommen in
-/-- **Frage:** Oberösterreich: Darf ich für ein anerkanntes Heilvorkommen werben, dass regelmäßig ein Erfolg zu erwarten ist?
-    **Antwort:** Nein, diese Aussage ist nach § 16 Abs 2 Z 2 Oö. HKG nicht zulässig. -/
-theorem frage_ooe_werbung : werbungStand true false true false = .unzulaessig := by decide
+/-- **Frage:** Oberösterreich: Darf ich für ein anerkanntes Heilvorkommen werben und dabei fälschlich den Eindruck erwecken, dass regelmäßig ein Erfolg zu erwarten ist?
+    **Antwort:** Nein, diese Irreführung ist nach § 16 Abs 2 Z 2 Oö. HKG nicht zulässig. -/
+theorem frage_ooe_werbung : werbungStand true true false true false = .unzulaessig := by decide
 
 open AustrianLawLean.OoeHKG.Heilvorkommen in
 /-- **Frage:** Oberösterreich: Muss die Anerkennung zurückgenommen werden, wenn ein schwerer Mangel trotz Aufforderung nicht behoben wird?
@@ -51,18 +51,19 @@ theorem frage_ooe_zuruecknahme : zuruecknahme false false false true = .pflicht 
 
 open AustrianLawLean.SbgHKG.Heilvorkommen in
 /-- **Frage:** Salzburg: Gilt eine Nutzungsbewilligung als erteilt, wenn drei Monate lang kein Bescheid kommt?
-    **Antwort:** Offen. Die Fiktion des § 6 Abs 4a Sbg. HKG gibt es, ihr Verhältnis zu den Voraussetzungen des Abs 4 regelt der Text
-    nicht. Frühestens am 30. Juni 2026 wäre sie für einen Antrag vom 31. März 2026 denkbar. -/
-theorem frage_sbg_fiktion : fiktionFrueheste ⟨2026, 3, 31⟩ = ⟨2026, 6, 30⟩ := by decide
+    **Antwort:** Offen. Die Fiktion des § 6 Abs 4a Sbg. HKG gilt seit dem 28. Dezember 2009 (§ 35 Abs 1); ihr Verhältnis zu den
+    Voraussetzungen des Abs 4 regelt der Text nicht. Bei einem Antrag vom 31. März 2026 endet die Entscheidungsfrist am 30. Juni 2026,
+    frühestens am 1. Juli 2026 gilt die Bewilligung als erteilt. -/
+theorem frage_sbg_fiktion : fiktionFrueheste ⟨2026, 3, 31⟩ = ⟨2026, 7, 1⟩ := by decide
 
 open AustrianLawLean.SbgHKG.Heilvorkommen in
 /-- **Frage:** Salzburg: Muss ein Heilklima-Kurort alle zehn Jahre ein Klimagutachten vorlegen?
-    **Antwort:** Ja, alle zehn Jahre nach § 16 Abs 1 Sbg. HKG; wann die Frist zu laufen beginnt, sagt der Text nicht, das Beispiel rechnet ab dem 29. Februar 2016 zum 28. Februar 2026. -/
+    **Antwort:** Offen. § 16 Abs 1 Sbg. HKG verlangt alle zehn Jahre ein Gutachten; wann die Frist beginnt, sagt der Text nicht. Rechnerisch ergibt sich vom 29. Februar 2016 der 28. Februar 2026. -/
 theorem frage_sbg_klima : klimagutachtenFaellig ⟨2016, 2, 29⟩ = ⟨2026, 2, 28⟩ := by decide
 
 open AustrianLawLean.TirHKG.Heilvorkommen in
 /-- **Frage:** Tirol: Darf ich eine Kuranstalt ohne Betriebsbewilligung weiterbetreiben, bis die Sperre verfügt wird?
-    **Antwort:** Nein, die Bezirksverwaltungsbehörde muss in diesem Fall die Sperre verfügen (§ 17 Abs 1 Tir. HKG). -/
+    **Antwort:** Nein. Der Betrieb einer Kuranstalt bedarf nach § 16 Abs 1 Tir. HKG einer Bewilligung; ohne sie verfügt die Bezirksverwaltungsbehörde die Sperre (§ 17 Abs 1). -/
 theorem frage_tirol_sperre : sperre true false false false = .pflicht := by decide
 
 open AustrianLawLean.TirHKG.Heilvorkommen in

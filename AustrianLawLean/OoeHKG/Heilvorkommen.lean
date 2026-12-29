@@ -16,9 +16,9 @@ Zitate (wörtlich nach dem RIS-Text):
 
 Annahmen (Lesarten):
 (1) § 2 Abs 3 nennt keinen Zeitpunkt, von dem an das Jahr gerechnet wird. Das Modell verlangt den Bezugstag als Eingabe; es gibt keine Voreinstellung. Die Lesart „Antragstellung“ ist im Modul nur als Beispiel benutzt, nicht als Regel.
-(2) Monate und Jahre sind kalendarisch gerechnet (Klemmregel des Grundlagenmoduls).
-(3) § 16 Abs 1 und 2 sind notwendige Bedingungen („darf nur“, „darf weder“). Erfüllt eine Werbung sie nicht, ist sie unzulässig. Erfüllt sie alle, folgt daraus nur, dass § 16 einer Werbung nicht entgegensteht; ob sie sonst zulässig ist (§ 7 Abs 3, § 14), sagt dieses Modul nicht.
-(4) § 18 nennt vier Gründe, zwei davon mit Aufforderung. Anders als in Niederösterreich („kann“ bei schweren Mängeln) ist die Zurücknahme hier in allen vier Fällen Pflicht.
+(2) Monate und Jahre sind kalendarisch gerechnet (Klemmregel des Grundlagenmoduls). Der Jahrestag zählt noch als aktuell (Grenze eingeschlossen; Lesart).
+(3) § 16 Abs 1 und 2 sind notwendige Bedingungen („darf nur“, „darf weder“). Erfüllt eine Werbung sie nicht, ist sie unzulässig. Erfüllt sie alle (einschließlich des deutlich erkennbaren Werbecharakters nach Abs 1), folgt daraus nur, dass § 16 einer Werbung nicht entgegensteht; ob sie sonst zulässig ist (andere Vorschriften), sagt dieses Modul nicht.
+(4) § 18 nennt vier Gründe; nur Z 4 verlangt eine fruchtlose Aufforderung. Anders als in Niederösterreich („kann“ bei schweren Mängeln) ist die Zurücknahme hier in allen vier Fällen Pflicht.
 (5) Die Fassung von § 20 gilt seit 25. April 2020 (LGBl. Nr. 36/2020). Für frühere Taten ist die frühere Fassung nicht gelesen; die Funktion gibt dann `none` aus.
 
 ## Geltungsbeginn
@@ -85,22 +85,25 @@ inductive WerbungStand where
   deriving DecidableEq, Repr
 
 /-- Die drei Aussagen des § 16 Abs 2 Z 1 bis 3 sind Tatsachen der Werbung. -/
-def werbungStand (anerkannt uebertreibung erfolgserwartung widerspruchZurBezeichnung : Bool) : WerbungStand :=
-  if anerkannt && !uebertreibung && !erfolgserwartung && !widerspruchZurBezeichnung then .stehtNichtEntgegen
+def werbungStand (anerkannt werbecharakter uebertreibung erfolgserwartung widerspruchZurBezeichnung : Bool) : WerbungStand :=
+  if anerkannt && werbecharakter && !uebertreibung && !erfolgserwartung && !widerspruchZurBezeichnung then .stehtNichtEntgegen
   else .unzulaessig
 
 /-- Werbung für ein nicht anerkanntes Heilvorkommen ist unzulässig (§ 16 Abs 1). -/
-theorem werbung_ohne_anerkennung : ∀ x y z : Bool, werbungStand false x y z = .unzulaessig := by decide
+theorem werbung_ohne_anerkennung : ∀ w x y z : Bool, werbungStand false w x y z = .unzulaessig := by decide
 
 /-- Beispiel: eine Werbung mit einer Erfolgserwartung steht entgegen (§ 16 Abs 2 Z 2). -/
-example : werbungStand true false true false = .unzulaessig := by decide
+example : werbungStand true true false true false = .unzulaessig := by decide
 
 /-- Beispiel: eine anerkannte, sachliche Werbung steht § 16 nicht entgegen. -/
-example : werbungStand true false false false = .stehtNichtEntgegen := by decide
+example : werbungStand true true false false false = .stehtNichtEntgegen := by decide
+
+/-- Beispiel: getarnte Werbung (kein deutlicher Werbecharakter) steht § 16 Abs 1 entgegen. -/
+example : werbungStand true false false false false = .unzulaessig := by decide
 
 /-- § 16 Abs 2 Z 1 bis 3: die Aussage allein macht die Werbung unzulässig, auch wenn das Heilvorkommen anerkannt ist. -/
-theorem werbung_kein_hindernis_nur_bei_allen : ∀ x y z : Bool, werbungStand true x y z = .stehtNichtEntgegen ↔
-    (x = false ∧ y = false ∧ z = false) := by decide
+theorem werbung_kein_hindernis_nur_bei_allen : ∀ w x y z : Bool, werbungStand true w x y z = .stehtNichtEntgegen ↔
+    (w = true ∧ x = false ∧ y = false ∧ z = false) := by decide
 
 /-- Ergebnis des § 18 Oö. HKG. -/
 inductive Zuruecknahme where
@@ -110,8 +113,8 @@ inductive Zuruecknahme where
 
 /-- § 18 Oö. HKG: Zurücknahme bei Versiegen, Wegfall einer Voraussetzung, fortdauerndem Mangel oder schwerem Mangel
 nach fruchtloser Aufforderung. In jedem dieser Fälle ist die Zurücknahme Pflicht. -/
-def zuruecknahme (versiegt wegfall fortdauernderMangel schwerNichtBehoben : Bool) : Zuruecknahme :=
-  if versiegt || wegfall || fortdauernderMangel || schwerNichtBehoben then .pflicht else .nichtGeboten
+def zuruecknahme (versiegt wegfall mangelVerweigerungGerechtfertigt schwerNichtBehoben : Bool) : Zuruecknahme :=
+  if versiegt || wegfall || mangelVerweigerungGerechtfertigt || schwerNichtBehoben then .pflicht else .nichtGeboten
 
 /-- Anders als in Niederösterreich ist der schwere Mangel allein eine Pflicht: der Ausgang ist `pflicht`. -/
 theorem zuruecknahme_oe_pflicht : zuruecknahme false false false true = .pflicht := by decide
