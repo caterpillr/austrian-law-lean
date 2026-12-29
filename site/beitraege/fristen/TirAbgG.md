@@ -1,0 +1,2 @@
+### Steuer
+| Tirol: selbst zu berechnende Landes- oder Gemeindeabgabe zahlen (nicht strafbar, wenn Sie der Abgabenbehörde bis dahin die Höhe und die Gründe bekanntgeben) | 5 Tage | Fälligkeit der Abgabe | nicht sicher, früher handeln | Verwaltungsstrafe bis 10.000 Euro möglich | [§ 9 Tir. AbgG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40043874/LTI40043874.html) · [Modell](AustrianLawLean/TirAbgG/Strafen.lean) |
