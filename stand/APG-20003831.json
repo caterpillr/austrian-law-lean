@@ -90,6 +90,34 @@
         "AustrianLawLean/APG/Pension.lean"
       ],
       "notiz": "Abs 2 zitiert"
+    },
+    {
+      "kurz": "APG",
+      "gesetzesnummer": "20003831",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40247726",
+      "hash": "sha256:deee8e41c9282f294f9e5d5e6a7917ccaf3c8fcfd00fd9cf5b856452af048290",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/HinterbliebeneAbfindung266.lean",
+        "AustrianLawLean/ASVG/Witwenpensionsausmass264.lean"
+      ]
+    },
+    {
+      "kurz": "APG",
+      "gesetzesnummer": "20003831",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40270639",
+      "hash": "sha256:fdc7fb6046951632e6972b5377913ce28cb74bbdae9d643eaae041261ee9f16d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/HinterbliebeneAbfindung266.lean",
+        "AustrianLawLean/ASVG/Witwenpensionsausmass264.lean"
+      ]
     }
   ],
   "judikatur": [

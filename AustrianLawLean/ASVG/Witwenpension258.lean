@@ -239,7 +239,7 @@ theorem asvg_weitergewaehrung_dauerhaft :
   decide +kernel
 
 /-- § 100 Abs 1 lit b und § 258 Abs 2 Schlussteil Satz 2: Der Anspruch, befristet oder nicht, erlischt mit der Verheiratung oder mit der
-    Begründung einer eingetragenen Partnerschaft. Die Abfertigung nach § 265 (nicht für die befristete Pension) ist nicht modelliert.
+    Begründung einer eingetragenen Partnerschaft. Die Abfertigung nach § 265 (nicht für die befristete Pension) steht in `ASVG.HinterbliebeneAbfindung266`.
     @key 10008147/p258/abs2/s1/satz2 -/
 def erlischt (verheiratet eingetragenePartnerschaft : Bool) : Bool := verheiratet || eingetragenePartnerschaft
 
