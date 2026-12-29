@@ -12,7 +12,7 @@ import AustrianLawLean.KrntTBWG.Wettschutz
 # Fragen: Wettunternehmer in Burgenland, Niederösterreich und Kärnten
 
 Beispielfragen an die Module `BgldWettGebG`, `NOeWettG` und `KrntTBWG`. Die Antworten gelten im Modell
-(Fassung am 29. Dezember 2026, siehe die Köpfe der Module). Jede Antwort beginnt mit Ja, Nein oder Offen.
+(Fassung am 29. Dezember 2026, siehe die Köpfe der Module). Jede Antwort beginnt mit Ja, Nein, Offen oder dem Betrag.
 Die Beträge der Abgabe in Niederösterreich sind Eingaben (Anmerkungen des RIS, nicht gegen die Kundmachung geprüft).
 
 Keine Rechtsauskunft. Siehe README.
@@ -24,78 +24,116 @@ open AustrianLawLean.BgldWettGebG AustrianLawLean.NOeWettG AustrianLawLean.KrntT
 
 /-! ## Burgenland -/
 
-/-- **Ja** (Burgenland, § 4 und Anlage 1): Bei 1 000 Heller Gewinn auf 1 000 Heller Einsatz beträgt die Gewinstgebühr
-    50 Heller. Keine Umrechnung in Euro (das Gesetz regelt sie nicht). -/
-example : gewinstGebuehr 1000 1000 = some 50 := by decide
+/-- **Frage:** Burgenland: Fällt bei 1 000 Heller Gewinn auf 1 000 Heller Einsatz eine Gewinstgebühr von 50 Heller an?
+    **Antwort:** Ja (§ 4, Anlage 1). Das Gesetz regelt keine Umrechnung in Euro. -/
+theorem frage_bgld_gewinstgebuehr :
+    gewinstGebuehr 1000 1000 = some 50 := by
+  decide
 
-/-- **Nein** (Burgenland, Anlage 1 Anmerkung 3): Bei 1 001 Heller Gewinn auf 1 000 Heller Einsatz sind nicht die 110 Heller
-    des Tarifs zu zahlen, Anmerkung 3 lässt höchstens 51 zu. Welcher Betrag bis 51 gilt, ist offen (Anmerkung 2). -/
-example : tarifBetrag 1001 10 = 110 ∧ gewinstDeckel 1001 1000 = some 51 ∧ gewinstGebuehr 1001 1000 = none := by decide
+/-- **Frage:** Burgenland: Sind bei 1 001 Heller Gewinn auf 1 000 Heller Einsatz die 110 Heller des Tarifs zu zahlen?
+    **Antwort:** Nein. Anlage 1 Anmerkung 3 lässt höchstens 51 Heller zu; welcher Betrag bis dahin gilt, ist offen. -/
+theorem frage_bgld_stufengrenze :
+    tarifBetrag 1001 10 = 110 ∧ gewinstDeckel 1001 1000 = some 51 ∧ gewinstGebuehr 1001 1000 = none := by
+  decide
 
-/-- **Ja** (Burgenland, Anlage 1 Anmerkung 1): Bis 20 Heller Gewinn fällt keine Gewinnstgebühr an. -/
-example : gewinstGebuehr 20 1000 = some 0 := by decide
+/-- **Frage:** Burgenland: Bleibt ein Gewinn von 20 Heller gebührenfrei?
+    **Antwort:** Ja (Anlage 1 Anmerkung 1). -/
+theorem frage_bgld_freigrenze :
+    gewinstGebuehr 20 1000 = some 0 := by
+  decide
 
-/-- **Ja** (Burgenland, § 11 Abs 2), für Taten ab dem 26. Mai 2020: Ist der Gewinn nicht zu beziffern, beträgt die
-    Höchststrafe bei einer schweren Übertretung der §§ 2a bis 2h eine Million Euro. Annahme: die Wertung „schwerwiegend,
-    wiederholt oder systematisch“ ist erfüllt. -/
-example : AustrianLawLean.BgldWettGebG.schwerHoechstbetrag { jahr := 2026, monat := 12, tag := 29 } none = some 1000000 := by decide
+/-- **Frage:** Burgenland: Kann eine schwerwiegende, wiederholte oder systematische Übertretung der §§ 2a bis 2h eine Million Euro kosten?
+    **Antwort:** Ja, wenn sich der Gewinn nicht beziffern lässt, für Taten ab dem 26. Mai 2020 (§ 11 Abs 2). -/
+theorem frage_bgld_strafe :
+    BgldWettGebG.schwerHoechstbetrag ⟨2026, 12, 29⟩ none = some 1000000 := by
+  decide
 
-/-- **Ja** (Burgenland, § 2a Abs 7): Wer mit einer Wette 2 000,01 Euro gewinnt, muss sich bei der Auszahlung ausweisen. -/
-example : ausweisBeiGewinn ⟨2026, 12, 29⟩ 200001 = some true := by decide
+/-- **Frage:** Burgenland: Muss sich ausweisen, wer mit einer Wette 2 000,01 Euro gewinnt?
+    **Antwort:** Ja, bei der Auszahlung (§ 2a Abs 7). -/
+theorem frage_bgld_ausweis :
+    ausweisBeiGewinn ⟨2026, 12, 29⟩ 200001 = some true := by
+  decide
 
-/-- **Nein** (Burgenland, § 9 Abs 1): 47 Stunden vor der Veranstaltung ist die Anzeige des Buchmachers zu spät. -/
-example : anzeigeRechtzeitig ⟨2026, 12, 29⟩ (47 * 60) = some false := by decide
+/-- **Frage:** Burgenland: Genügt es, die Veranstaltung 47 Stunden vorher anzuzeigen?
+    **Antwort:** Nein, die Anzeige muss spätestens 48 Stunden vorher erstattet sein (§ 9 Abs 1). -/
+theorem frage_bgld_anzeige :
+    anzeigeRechtzeitig ⟨2026, 12, 29⟩ (47 * 60) = some false := by
+  decide
 
 /-! ## Niederösterreich -/
 
-/-- **Ja** (NÖ, § 23 Abs 2): Ein Wettterminal, das in einem Monat mit 30 Tagen an 15 Tagen in Betrieb war, wird für den
-    ganzen Monat abgerechnet. Mit dem Betrag 226 Euro (Anmerkung des RIS zu 2026) sind es 22 600 Cent. -/
-example : monatsAbgabeCent 22600 15 30 = some 22600 := by decide
+/-- **Frage:** NÖ: Ist die volle Monatsabgabe fällig, wenn ein Wettterminal an 15 von 30 Tagen in Betrieb war?
+    **Antwort:** Ja (§ 23 Abs 2). Die 226 Euro sind der Betrag der RIS-Anmerkung für 2026. -/
+theorem frage_noe_halber_monat :
+    monatsAbgabeCent 22600 15 30 = some 22600 := by
+  decide
 
-/-- **Nein** (NÖ, § 23 Abs 2): An 14 Tagen eines Monats mit 30 Tagen ist die volle Abgabe nicht fällig, nur der
-    anteilige Teil (14/30). Im Modell abgeschnitten auf 10 546 Cent; die Rundung ist offen. -/
-example : monatsAbgabeCent 22600 14 30 = some 10546 := by decide
+/-- **Frage:** NÖ: Was kostet ein Terminal, das an 12 von 30 Tagen in Betrieb war, beim Betrag von 175 Euro?
+    **Antwort:** 70 Euro, den Anteil der Kalendertage (§ 23 Abs 2). Geht die Teilung nicht in Cent auf, ist die Rundung offen. -/
+theorem frage_noe_anteilig :
+    monatsAbgabeCent 17500 12 30 = some 7000 ∧ monatsAbgabeCent 22600 14 30 = none := by
+  decide
 
-/-- **Ja** (NÖ, § 23 Abs 3 mit § 108 Abs 3 BAO): Die Abrechnung für März 2027 darf noch am 18. Mai 2027 vorgelegt
-    werden, weil der 15. Mai ein Samstag ist und darauf Pfingstmontag folgt. -/
-example : abrechnungsFrist { jahr := 2027, monat := 3, tag := 1 } = some { jahr := 2027, monat := 5, tag := 18 } := by
+/-- **Frage:** NÖ: Darf die Abrechnung für März 2027 noch am 18. Mai 2027 vorgelegt werden?
+    **Antwort:** Ja, nach der Lesart, dass § 108 Abs 3 BAO gilt: Der 15. Mai ist ein Samstag vor Pfingsten (§ 23 Abs 3). -/
+theorem frage_noe_abrechnung :
+    abrechnungsFrist ⟨2027, 3, 1⟩ = some ⟨2027, 5, 18⟩ := by
   decide +kernel
 
-/-- **Ja** (NÖ, § 30 Abs 2): Die Wettterminalabgabe gilt ab dem 1. Jänner 2021, nicht davor. -/
-example : abgabeGilt { jahr := 2021, monat := 1, tag := 1 } = true := by decide
+/-- **Frage:** NÖ: War die Wettterminalabgabe schon für 2020 zu zahlen?
+    **Antwort:** Nein, der Abschnitt gilt ab dem 1. Jänner 2021 (§ 30 Abs 2). -/
+theorem frage_noe_abgabe_2020 :
+    abgabeGilt ⟨2020, 12, 31⟩ = false ∧ abgabeGilt ⟨2021, 1, 1⟩ = true := by
+  decide
 
-/-- **Nein** (NÖ, § 8 Abs 1 Z 2): 600 Euro auf eine einzige Wette darf der Wettunternehmer nicht annehmen. -/
-example : verbotenAlterOderEinsatz ⟨2026, 12, 29⟩ 30 60000 = some true := by decide
+/-- **Frage:** NÖ: Darf der Wettunternehmer 600 Euro auf eine einzige Wette annehmen?
+    **Antwort:** Nein (§ 8 Abs 1 Z 2). -/
+theorem frage_noe_einsatz :
+    verbotenAlterOderEinsatz ⟨2026, 12, 29⟩ 30 60000 = some true := by
+  decide
 
-/-- **Ja** (NÖ, § 13 Abs 2): Am Wettterminal braucht auch ein Einsatz von 5 Euro die Wettkundenkarte. -/
-example : karteNoetig ⟨2026, 12, 29⟩ true 500 = some true := by decide
+/-- **Frage:** NÖ: Braucht man am Wettterminal auch für 5 Euro Einsatz eine Wettkundenkarte?
+    **Antwort:** Ja (§ 13 Abs 2). -/
+theorem frage_noe_karte :
+    karteNoetig ⟨2026, 12, 29⟩ true 500 = some true := by
+  decide
 
 /-! ## Kärnten -/
 
-/-- **Ja** (Kärnten, § 9a Abs 4 Z 6): Um 3 Uhr früh darf am Wettterminal nicht gewettet werden. -/
-example : terminalSperrzeit ⟨2026, 12, 29⟩ 180 = some true := by decide
-
-/-- **Nein** (Kärnten, § 9b Abs 5): Ein Jahr nach der Selbstsperre kann sie auch auf schriftliches Verlangen nicht
-    aufgehoben werden. -/
-example : aufhebungMoeglich ⟨2027, 3, 1⟩ ⟨2028, 3, 1⟩ true = some .nein := by decide
-
-/-- **Offen** (Kärnten, § 5 Abs 1): Reicht eine Bankbestätigung über genau 72 600 Euro für einen festen Standort?
-    „Wenigstens“ sagt ja, „übersteigen“ sagt nein. Das Gesetz entscheidet es nicht. -/
-example : reicht .festerStandort .wenigstens 72600 = true ∧ reicht .festerStandort .uebersteigen 72600 = false := by
+/-- **Frage:** Kärnten: Darf um 3 Uhr früh am Wettterminal gewettet werden?
+    **Antwort:** Nein, von 2 bis 8 Uhr ist das nicht zu ermöglichen (§ 9a Abs 4 Z 6). -/
+theorem frage_krnt_nacht :
+    terminalSperrzeit ⟨2026, 12, 29⟩ 180 = some true := by
   decide
 
-/-- **Ja** (Kärnten, § 1 Abs 4): Eine Tätigkeit von höchstens zwei Wochen (Lesart: 14 Kalendertage) ist vorübergehend,
-    auch an mehr als drei Veranstaltungen. Annahme: die Befugnis nach § 1 Abs 3 liegt vor und die Anzeige ist erstattet;
-    ob „im Kalenderjahr“ auch die Zeitgrenze betrifft, ist eine offene Lesart und hier nicht berücksichtigt. -/
-example : voruebergehendAm ⟨2026, 12, 29⟩ 14 9 = some true := by decide
+/-- **Frage:** Kärnten: Kann eine Selbstsperre nach einem Jahr auf schriftliches Verlangen aufgehoben werden?
+    **Antwort:** Nein, frühestens nach zwei Jahren (§ 9b Abs 5). -/
+theorem frage_krnt_selbstsperre :
+    aufhebungMoeglich ⟨2027, 3, 1⟩ ⟨2028, 3, 1⟩ true = some .nein := by
+  decide
 
-/-- **Ja** (Kärnten, § 12e Abs 1), wenn die Verletzung nicht schwerwiegend, wiederholt oder systematisch ist: Die
-    Geldstrafe beträgt höchstens 22 000 Euro. Bei schweren Fällen gilt Abs 2 (siehe die nächste Frage). -/
-example : geldstrafeGeldwaescheAm ⟨2026, 12, 29⟩ = some 22000 := by decide
+/-- **Frage:** Kärnten: Genügt für einen festen Standort ein Kreditrahmen von genau 72 600 Euro?
+    **Antwort:** Offen: Nach „wenigstens“ ja, nach „übersteigen“ nein (§ 5 Abs 1). -/
+theorem frage_krnt_bankgarantie :
+    betragReicht .festerStandort .wenigstens 72600 = true ∧ betragReicht .festerStandort .uebersteigen 72600 = false := by
+  decide
 
-/-- **Offen** (Kärnten, § 12e Abs 2): Wie hoch ist die Höchststrafe bei einer schweren Geldwäsche-Pflichtverletzung
-    einer gelisteten Bestimmung mit einem Nutzen von 100 Euro? Lesart M: eine Million Euro. Lesart N: 200 Euro. Das Gesetz entscheidet es nicht. -/
-example : AustrianLawLean.KrntTBWG.schwerHoechstbetrag { jahr := 2026, monat := 12, tag := 29 } true (some 100) = none := by
+/-- **Frage:** Kärnten: Ist eine Tätigkeit von 14 Tagen mit neun Veranstaltungen noch vorübergehend?
+    **Antwort:** Ja, nach der Lesart des Modells: Es genügt, dass eine der beiden Grenzen eingehalten ist; der Aufrufer zählt die Tage und Veranstaltungen des Kalenderjahres. Die Befugnis nach § 1 Abs 3 und die Anzeige sind vorausgesetzt. -/
+theorem frage_krnt_voruebergehend :
+    voruebergehendAm ⟨2026, 12, 29⟩ 14 9 = some true := by
+  decide
+
+/-- **Frage:** Kärnten: Ist die Strafe für eine Verletzung der Geldwäschepflichten, die nicht schwerwiegend, wiederholt oder systematisch ist, mit 22 000 Euro begrenzt?
+    **Antwort:** Ja (§ 12e Abs 1). -/
+theorem frage_krnt_strafe :
+    geldstrafeGeldwaescheAm ⟨2026, 12, 29⟩ = some 22000 := by
+  decide
+
+/-- **Frage:** Kärnten: Wie hoch ist die Höchststrafe für einen schweren Verstoß gegen eine in § 12e Abs 2 aufgezählte Bestimmung bei 100 Euro Nutzen?
+    **Antwort:** Offen: eine Million Euro oder 200 Euro, je nach Lesart. Für nicht aufgezählte Bestimmungen bleibt es bei 22 000 Euro. -/
+theorem frage_krnt_strafe_schwer :
+    KrntTBWG.schwerHoechstbetrag ⟨2026, 12, 29⟩ true (some 100) = none ∧ KrntTBWG.schwerHoechstbetrag ⟨2026, 12, 29⟩ false (some 100) = some 22000 := by
   decide
 
 end AustrianLawLean.Fragen.WettenLaender

@@ -81,7 +81,8 @@ inductive LiveGegenstand where
 def liveWetteUnzulaessig (stichtag : Datum) (g : LiveGegenstand) : Option Bool :=
   if Datum.lt stichtag schutzAb then none else some (decide (g = .sonstiges))
 
-/-- § 15 Abs 1 Z 2: Lösen Einsatz oder Auszahlung die Sorgfaltspflichten aus (über 2 000 Euro)? `some false`: nur dieser Auslöser greift nicht. -/
+/-- § 15 Abs 1 Z 2: Lösen Einsatz oder Auszahlung die Sorgfaltspflichten aus (über 2 000 Euro)? `betragCent` ist bei
+    zusammenhängenden Vorgängen deren Summe. `some false`: nur dieser Auslöser greift nicht. -/
 def sorgfaltBetrag (stichtag : Datum) (betragCent : Nat) : Option Bool :=
   if Datum.lt stichtag schutzAb then none else some (decide (200000 < betragCent))
 
@@ -92,19 +93,21 @@ def sorgfaltTransfer (stichtag : Datum) (betragCent : Nat) : Option Bool :=
 /-- § 4 Abs 1: Hält eine Bewilligung von `von` bis `ende` die Höchstdauer von 10 Jahren ein? `stichtag` ist der Tag der
     Erteilung. -/
 def dauerZulaessig (stichtag von ende : Datum) : Option Wertung :=
-  if Datum.lt stichtag schutzAb then none
+  if Datum.lt stichtag schutzAb ∨ Datum.lt ende von then none
   else some (if Datum.lt ende (von.plusJahre 10) then .ja else if Datum.lt (von.plusJahre 10) ende then .nein else .offen)
 
-/-- § 4 Abs 2 mit § 31 Abs 6: Steht der Mindestabstand (mehr als 100 m Gehweg) nicht entgegen? `tabakfachgeschaeft`: eine
-    der beiden Wettannahmestellen liegt in einem Tabakfachgeschäft; `altbestand`: Die Stelle durfte beim Inkrafttreten nach dem
-    alten Gesetz betrieben werden, dann gilt der Mindestabstand nicht. -/
-def abstandGewahrt (stichtag : Datum) (gehwegCm : Nat) (tabakfachgeschaeft altbestand : Bool) : Option Bool :=
+/-- § 4 Abs 2 mit § 31 Abs 6: Steht der Mindestabstand (mehr als 100 m Gehweg zwischen Wettannahmestellen außerhalb des
+    Veranstaltungsortes) nicht entgegen? `amVeranstaltungsort`: eine der beiden Wettannahmestellen liegt am Veranstaltungsort;
+    `tabakfachgeschaeft`: eine der beiden liegt in einem Tabakfachgeschäft; `altbestand`: Die geprüfte Wettannahmestelle durfte
+    beim Inkrafttreten nach dem alten Gesetz betrieben werden (Lesart: dann gilt der Abstand für sie nicht). -/
+def abstandGewahrt (stichtag : Datum) (gehwegCm : Nat) (amVeranstaltungsort tabakfachgeschaeft altbestand : Bool) :
+    Option Bool :=
   if Datum.lt stichtag schutzAb then none
-  else some (altbestand || tabakfachgeschaeft || decide (10000 < gehwegCm))
+  else some (amVeranstaltungsort || altbestand || tabakfachgeschaeft || decide (10000 < gehwegCm))
 
 /-- § 5 Abs 1 Z 3: Reicht eine Bankgarantie (150 000 Euro, Gültigkeit von `von` bis `ende` zumindest ein Jahr)? -/
 def garantieReicht (stichtag : Datum) (betragCent : Nat) (von ende : Datum) : Option Wertung :=
-  if Datum.lt stichtag schutzAb then none
+  if Datum.lt stichtag schutzAb ∨ Datum.lt ende von then none
   else some (if betragCent < 15000000 then .nein
     else if Datum.le (von.plusJahre 1) ende then .ja
     else if Datum.lt (ende.plusTage 1) (von.plusJahre 1) then .nein else .offen)
@@ -133,16 +136,18 @@ example : dauerZulaessig ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ ⟨2036, 12, 31⟩ = 
     dauerZulaessig ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ ⟨2037, 1, 2⟩ = some .nein := by decide
 
 /-- Genau 100 m reichen nicht. -/
-example : abstandGewahrt ⟨2026, 12, 29⟩ 10000 false false = some false ∧
-    abstandGewahrt ⟨2026, 12, 29⟩ 10001 false false = some true ∧ abstandGewahrt ⟨2026, 12, 29⟩ 0 true false = some true ∧
-    abstandGewahrt ⟨2026, 12, 29⟩ 0 false true = some true := by decide
+example : abstandGewahrt ⟨2026, 12, 29⟩ 10000 false false false = some false ∧
+    abstandGewahrt ⟨2026, 12, 29⟩ 10001 false false false = some true ∧
+    abstandGewahrt ⟨2026, 12, 29⟩ 5000 true false false = some true ∧
+    abstandGewahrt ⟨2026, 12, 29⟩ 0 false true false = some true ∧
+    abstandGewahrt ⟨2026, 12, 29⟩ 0 false false true = some true := by decide
 
 example : garantieReicht ⟨2027, 1, 1⟩ 15000000 ⟨2027, 1, 1⟩ ⟨2028, 1, 1⟩ = some .ja ∧
     garantieReicht ⟨2027, 1, 1⟩ 14999999 ⟨2027, 1, 1⟩ ⟨2030, 1, 1⟩ = some .nein ∧
     garantieReicht ⟨2027, 1, 1⟩ 15000000 ⟨2027, 1, 1⟩ ⟨2027, 12, 31⟩ = some .offen ∧
     garantieReicht ⟨2027, 1, 1⟩ 15000000 ⟨2027, 1, 1⟩ ⟨2027, 12, 30⟩ = some .nein := by decide
 
-/-- Wer am Schalter ohne Karte am Schalter setzt, liegt jedenfalls unter dem Verbotsbetrag von 500 Euro. -/
+/-- Wer am Schalter ohne Karte setzt, liegt jedenfalls unter dem Verbotsbetrag von 500 Euro. -/
 theorem ohne_karte_unter_hoechsteinsatz (s : Datum) (alter e : Nat) (ha : 18 ≤ alter)
     (h : karteNoetig s false e = some false) : verbotenAlterOderEinsatz s alter e = some false := by
   unfold karteNoetig at h

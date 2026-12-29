@@ -28,6 +28,7 @@ import AustrianLawLean.ZDG.Widerruf
 import AustrianLawLean.ZDG.Erloeschen
 import AustrianLawLean.ZDG.Zivildiensterklaerung
 import AustrianLawLean.WrWettG.Spielerschutz
+import AustrianLawLean.KrntTBWG.Wettschutz
 import AustrianLawLean.BgldStrG.Benuetzung
 import AustrianLawLean.OoeStrG.Bauwerksverfahren
 import AustrianLawLean.SbgStrG.Enteignung
@@ -344,6 +345,7 @@ inductive Zeile
   | zivildienstErklaerungSperre
   | waffenverbotZivildienst
   | wettenSelbstsperre
+  | wettenSelbstsperreKtn
   | zufahrtBurgenland
   | stmkJagdschutzKurs
   | tirJagdschutzFortbildung
@@ -651,6 +653,7 @@ def dauer : Zeile → Dauer
   | .zivildienstErklaerungSperre => .jahre 1
   | .waffenverbotZivildienst => .jahre 15
   | .wettenSelbstsperre => .jahre 2
+  | .wettenSelbstsperreKtn => .jahre 2
   | .zufahrtBurgenland => .wochen 6
   | .ooeZaunZustimmung => .wochen 6
   | .lenkerauskunft => .wochen 2
@@ -982,6 +985,7 @@ inductive Beginn
   | widerrufZivildienst
   | eintrittZivildienstpflicht
   | einlangenSperre
+  | einlangenSperreUnternehmen
   | einlangenAnsuchen
   | letzteKursbestaetigung
   | fortbildungsfristBeginn
@@ -1166,6 +1170,7 @@ def beginn : Zeile → Beginn
   | .zivildienstErklaerungSperre => .widerrufZivildienst
   | .waffenverbotZivildienst => .eintrittZivildienstpflicht
   | .wettenSelbstsperre => .einlangenSperre
+  | .wettenSelbstsperreKtn => .einlangenSperreUnternehmen
   | .zufahrtBurgenland => .einlangenAnsuchen
   | .ooeZaunZustimmung => .schriftlicherAntrag
   | .sbgVorarbeitenSchaden => .kenntnisVomSchaden
@@ -1350,7 +1355,7 @@ def frei : Zeile → Frei
   | .abfertigungErklaerung | .bvKasseBeitritt | .bvKasseAufforderung | .abfertigungTod | .selbstKasseWaehlen | .selbstBeitragWeiter | .selbstFreiwillig | .selbstErklaerung => .ohneHeiligabend
   | .betretungsverbot | .beihilfeRueckwirkend | .vorlaeufigerFuehrerschein | .verlustBestaetigung | .weiterfahrenBefristung | .gutachtenAlter | .auslandsFuehrerschein | .auslandsFuehrerscheinEinreise | .auslandsFuehrerscheinLkw | .fuehrerscheinAblauf | .lenkberechtigungLkw | .internationalFuehrerschein | .uebungsfahrten => .keine
   | .waehlerverzeichnisBerichtigung | .waehlerverzeichnisBeschwerde | .wahlkarteAntrag | .wahlbehoerdeEntschaedigungAntrag | .wahlkartenAuskunft | .krankenschutzNachJob | .krankenschutzNachVersicherung | .wochengeldNachJob => .keine
-  | .zivildienstErklaerungSperre | .waffenverbotZivildienst | .wettenSelbstsperre => .keine
+  | .zivildienstErklaerungSperre | .waffenverbotZivildienst | .wettenSelbstsperre | .wettenSelbstsperreKtn => .keine
   | .zivildienstWiderruf | .zivildienstAufnahme | .zufahrtBurgenland => .offen
   | .ooeZaunZustimmung | .sbgVorarbeitenSchaden | .sbgVorarbeitenGericht | .noeWiederherstellung | .tirRueckuebereignung
   | .bgldRettungEntschaedigung => .offen
@@ -2188,6 +2193,12 @@ theorem dauer_passt_zivildienst_wetten_zufahrt :
     WrWettG.Spielerschutz.aufhebungMoeglich ⟨2024, 5, 10⟩ ((dauer .wettenSelbstsperre).ab ⟨2024, 5, 10⟩) = false ∧
     WrWettG.Spielerschutz.aufhebungMoeglich ⟨2024, 5, 10⟩ (Datum.plusTage ((dauer .wettenSelbstsperre).ab ⟨2024, 5, 10⟩) 1) = true ∧
     BgldStrG.Benuetzung.anschlussFristTage = 7 * (dauer .zufahrtBurgenland).zahl := by
+  decide +kernel
+
+/-- § 9b Abs 5 K-TBWG: Am zweiten Jahrestag der Selbstsperre ist die Aufhebung im Modell noch offen, am Tag danach möglich. -/
+theorem dauer_passt_wetten_kaernten :
+    KrntTBWG.aufhebungMoeglich ⟨2027, 3, 1⟩ ((dauer .wettenSelbstsperreKtn).ab ⟨2027, 3, 1⟩) true = some .offen ∧
+    KrntTBWG.aufhebungMoeglich ⟨2027, 3, 1⟩ (Datum.plusTage ((dauer .wettenSelbstsperreKtn).ab ⟨2027, 3, 1⟩) 1) true = some .ja := by
   decide +kernel
 
 /-- Nationalratswahl 2024 (Stichtag 9. Juli): Berichtigung bis zum 30. Tag danach, Beschwerde zwei Tage ab Zustellung,

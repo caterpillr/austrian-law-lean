@@ -3630,7 +3630,7 @@
 | [`NOeVAG/Geltung.lean`](AustrianLawLean/NOeVAG/Geltung.lean) | §§ 1, 2, 13 NÖ Veranstaltungsgesetz | `ausnahme`, `verboten`, `filmbesuch`, `begleitung_grenze_14` |
 | [`NOeVAG/Verfahren.lean`](AustrianLawLean/NOeVAG/Verfahren.lean) | §§ 3, 7, 8, 8a, 10, 12 NÖ Veranstaltungsgesetz | `unterbrechungspflicht`, `untersagungZulaessig`, `verlaesslich7`, `staetteBewilligungsfrei` |
 | [`NOeVKG/Karenzurlaub.lean`](AustrianLawLean/NOeVKG/Karenzurlaub.lean) | §§ 2, 3, 4, 5 Abs 1, 6, 7, 10 NÖ VKUG (Vater-Karenzurlaub), keine Entscheidung | `frueheste_karenz_beispiele`, `dauer_grenze_zwei_monate`, `aufschub_frist_beispiele` |
-| [`NOeWettG/Strafen.lean`](AustrianLawLean/NOeWettG/Strafen.lean) | § 28 NÖ Wettgesetz | `NOeWettG.schwerGeldstrafeLesartAAm` (Lesart A) |
+| [`NOeWettG/Strafen.lean`](AustrianLawLean/NOeWettG/Strafen.lean) | § 28 NÖ Wettgesetz | `lesarten_AB_verschieden` |
 | [`NOeWettG/Wettschutz.lean`](AustrianLawLean/NOeWettG/Wettschutz.lean) | §§ 4, 5, 8, 13, 15, 31 NÖ Wettgesetz | `ohne_karte_unter_hoechsteinsatz` |
 | [`NOeWettG/Wettterminalabgabe.lean`](AustrianLawLean/NOeWettG/Wettterminalabgabe.lean) | §§ 21 bis 23, 30 NÖ Wettgesetz | `monatsAbgabe_voll`, `monatsAbgabe_le` |
 | [`NOeWLAG/Anschlusszwang.lean`](AustrianLawLean/NOeWLAG/Anschlusszwang.lean) | §§ 1, 2 NÖ WLAG | `grenze_50m_zwang`, `feststehend_schlaegt_offen_noeAnschluss` |

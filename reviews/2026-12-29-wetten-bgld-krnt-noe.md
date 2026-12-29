@@ -16,8 +16,8 @@ Pfade relativ zu `AustrianLawLean/`. Klassen: 1 falsches Ergebnis, 2 falsche Aus
 4. **Fragen/WettenLaender.lean:24.** „**Offen**“ bei einer im Modell bestimmten Zahl (50 h); die offene Euro-Umrechnung ist nicht gefragt. Die Annahmen fehlen (Aufrundung nach Anm. 2, Anm. 3 nicht umgesetzt).
 5. **KrntTBWG/Bewilligung.lean:48.** „In den fünf neuesten Entscheidungen … kommt § 5 nicht vor“. Falsch: Die Entscheidung KLVwG-688-689/9/2023 im Zwischenspeicher nennt „eine Bestätigung der Kreditwürdigkeit gemäß § 5“ und § 5 Abs 1 lit a (in wiedergegebenem Gesetzestext). Richtig wäre: § 5 wird nicht ausgelegt.
 6. **BgldWettGebG/Gebuehren.lean:59.** „§ 4 … ohne Abzüge (§ 5 Abs 2 Standgeld, erwiesene Wettgewinne)“. Diese Abzüge gehören zur Pauschalgebühr des § 5, nicht zur Gewinstgebühr des § 4.
-7. **work/wetten-bgld-krnt-noe/UEBERSICHT.md (Kärnten).** „Vorübergehende Tätigkeit als Wettunternehmer ohne Bewilligung: höchstens zwei Wochen oder … drei Veranstaltungen“. § 1 Abs 3 beschränkt das auf § 2 Abs 1 lit a und auf Inhaber einer Bewilligung (lit b oder anderes Land) bzw. gleichgestellte EWR-Personen; Abs 4 verlangt eine Anzeige eine Woche vorher. So liest es sich als Freibrief für jeden. Die Zeile gehört vor dem Einsetzen ergänzt.
-8. **UEBERSICHT.md (Burgenland).** „Ordnungsstrafe für Verstöße gegen die Wettregeln bis 2 180 Euro“ ohne § 11 Abs 2 (schwere Verstöße gegen §§ 2a bis 2h bis 1 000 000 Euro bzw. zweifacher Gewinn). „Bgld. Wettgebührengesetz“ ist kein belegter Titel.
+7. **Vorschlag für die Übersichtsseite (Kärnten).** „Vorübergehende Tätigkeit als Wettunternehmer ohne Bewilligung: höchstens zwei Wochen oder … drei Veranstaltungen“. § 1 Abs 3 beschränkt das auf § 2 Abs 1 lit a und auf Inhaber einer Bewilligung (lit b oder anderes Land) bzw. gleichgestellte EWR-Personen; Abs 4 verlangt eine Anzeige eine Woche vorher. So liest es sich als Freibrief für jeden. Die Zeile gehört vor dem Einsetzen ergänzt.
+8. **Vorschlag für die Übersichtsseite (Burgenland).** „Ordnungsstrafe für Verstöße gegen die Wettregeln bis 2 180 Euro“ ohne § 11 Abs 2 (schwere Verstöße gegen §§ 2a bis 2h bis 1 000 000 Euro bzw. zweifacher Gewinn). „Bgld. Wettgebührengesetz“ ist kein belegter Titel.
 
 ### Klasse 3
 
@@ -38,7 +38,7 @@ Pfade relativ zu `AustrianLawLean/`. Klassen: 1 falsches Ergebnis, 2 falsche Aus
 20. **BgldWettGebG/Strafen.lean:99:** „für eine leichte Übertretung“: § 11 Abs 1 gilt für „Jede Übertretung“.
 21. **BgldWettGebG/Gebuehren.lean, Geltungsbeginn:** „(Änderung von 5 auf 6 Prozent …)“ liest sich, als stamme die Erhöhung aus der Fassung 1920; der Text belegt nur die Erhöhung gegenüber dem Gesetz von 1890.
 22. **KrntTBWG/Strafen.lean:30:** „Vorher galten Pflichten nach dem Gesetz in anderer Fassung“ ist nicht geprüft.
-23. **ABGLEICH.md:** „LGBl. 20001287“ ist die Gesetzesnummer.
+23. **Arbeitsnotiz:** „LGBl. 20001287“ ist die Gesetzesnummer.
 
 ## Nachgeprüft ohne Befund
 
@@ -86,9 +86,9 @@ Der Tabellensatz verstößt also mit und ohne Rundung.
 | 17 falsche Satzbezüge (Klasse 4) | Behoben: „zweiter Satz“; „Die Abgabe“. |
 | 18 2021 als Gesetzestext (Klasse 4) | Behoben im Doc: 2021 ist Gesetzestext, ab 2022 Anmerkungen. |
 | 19 Satz über Lesart (Klasse 4) | Behoben. |
-| 20 „leichte Übertretung“ (Klasse 4) | Nicht geändert: der Begriff steht nur im Kopf als Umschreibung des Abs 1; im Fragen-Text kein Gesetzeszitat. Offen für den Vorbereiter. |
+| 20 „leichte Übertretung“ (Klasse 4) | Nicht geändert: der Begriff steht nur im Kopf als Umschreibung des Abs 1; im Fragen-Text kein Gesetzeszitat. Später geändert. |
 | 21 Fassung 1920 bei 6 Prozent (Klasse 4) | Nicht geändert: die RIS-Fassungsliste nennt 4. Mai 1920 für § 3; die Erhöhung steht im Wortlaut dieser Fassung. |
 | 22 Satz über frühere Pflichten (Klasse 4) | Behoben. |
-| 23 „LGBl.“ bei Gesetzesnummer (Klasse 4) | Behoben in ABGLEICH. |
+| 23 „LGBl.“ bei Gesetzesnummer (Klasse 4) | Behoben in der Arbeitsnotiz. |
 
 Offen nach dieser Erledigung: Die Befunde zu Anlage 1 Anm. 3 und zu § 11 Abs 2 / § 12e Abs 2 bleiben offen, weil das Gesetz die Lesart nicht entscheidet.

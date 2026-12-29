@@ -114,7 +114,7 @@ example : schwerHoechstbetrag { jahr := 2020, monat := 5, tag := 26 } none = som
 example : schwerHoechstbetrag { jahr := 2026, monat := 12, tag := 29 } (some 100) = none := by decide
 example : schwerHoechstbetrag { jahr := 2026, monat := 12, tag := 29 } (some 500000) = some 1000000 := by decide
 
-/-- Beispiel: Ordnungsstrafe 2 180 Euro, nicht mehr, für eine leichte Übertretung. -/
+/-- Beispiel: Ordnungsstrafe 2 180 Euro, je Ordnungsstrafe nach § 11 Abs 1. -/
 example : ordnungsstrafeHoechstbetrag = 2180 := by decide
 
 end AustrianLawLean.BgldWettGebG

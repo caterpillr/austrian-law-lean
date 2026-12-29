@@ -48,8 +48,9 @@ Stand am 29. Dezember 2026. Ein Betrag zu einem früheren Zeitpunkt ist nicht mo
   (Quote 2, 5 Prozent, Gebühr 50 Heller) bleiben 1 950 Heller übrig. Bei 1 001 Heller Gewinn (10 Prozent, Tarifbetrag 110 Heller)
   blieben nur 1 891 Heller (`verteilungsregel_verletzt`). Nach Anmerkung 3 dürfte die Gebühr dort höchstens 51 Heller betragen
   (`gewinstDeckel`); das ist nicht durch 10 teilbar (Anmerkung 2). Wie beides zusammengeht, sagt das Gesetz nicht: Wo der
-  Tarifbetrag über dem Deckel liegt, gibt `gewinstGebuehr` deshalb `none`. Bei 1 000 Heller Einsatz betrifft das Gewinne
-  von 1 001 bis 1 059 Heller; ab 1 060 Heller sind es wieder 110 Heller.
+  Tarifbetrag über dem Deckel liegt, gibt `gewinstGebuehr` deshalb `none`. Bei 1 000 Heller Einsatz gibt es so einen Bereich
+  an jeder Stufengrenze, an der ersten bei Gewinnen von 1 001 bis 1 059 Heller; ab 1 060 Heller gibt das Modell wieder eine
+  Gebühr an (zunächst 110 Heller).
 * **Die Beträge in Heller sind nicht in Euro umgerechnet.** Siehe ‚Einheiten‘.
 
 ## Nicht modelliert
@@ -57,8 +58,8 @@ Stand am 29. Dezember 2026. Ein Betrag zu einem früheren Zeitpunkt ist nicht mo
 * § 6 Abs 3 und 4 (Buchwetten: Einsatzgebühr nur auf den tatsächlich geleisteten Einsatz; Rückvergütung bei Rückgängigmachung):
   der Einsatz ist der geleistete Betrag als Eingabe, die Rückvergütung ist nicht modelliert.
 * §§ 1 bis 2i (Bewilligung, Geldwäsche): einzelne Schwellen stehen in `BgldWettGebG.Sorgfalt`, das Übrige ist nicht modelliert.
-* § 3 Abs 3 (Außerkrafttreten des § 6 des Gesetzes von 1890 für Buchmacherwetten): Rechtsfolge nur für den
-  Wortlaut vor 1920; nicht als Rechnung modelliert.
+* § 3 Abs 3 (Außerkrafttreten des § 6 des Gesetzes von 1890 für Buchmacherwetten): betrifft das Gesetz von 1890; keine Rechnung.
+* § 6 Abs 1 und 2, §§ 7 und 8 (wer die Gebühren entrichtet, Urkunden, Verfahren): ändern keinen Betrag, nicht modelliert.
 * § 5 Abs 2 (Ermittlung des Gesamtgewinns, Abzug des Standgeldes): der Gesamtgewinn ist Eingabe.
 * § 5 Abs 3 und 4: nicht modelliert.
 * § 13a (Belohnung der Anzeiger): Anteil 20 Prozent, Gebühr-Erhöhung und Ordnungsstrafe; nicht modelliert.
@@ -98,7 +99,8 @@ def tarifBetrag (gewinn p : Nat) : Nat :=
 /-- Die nächstniedrigere Tarifstufe zu einem Fall: die höchste Quote `k` dieser Stufe und ihr Satz (Anlage 1, Tabelle).
     `none` in der ersten Stufe. -/
 def vorstufe (gewinn einsatz : Nat) : Option (Nat × Nat) :=
-  if gewinn + einsatz ≤ 2 * einsatz then none
+  if einsatz = 0 then none
+  else if gewinn + einsatz ≤ 2 * einsatz then none
   else if gewinn + einsatz ≤ 3 * einsatz then some (2, 5)
   else if gewinn + einsatz ≤ 6 * einsatz then some (3, 10)
   else if gewinn + einsatz ≤ 11 * einsatz then some (6, 15)
@@ -141,16 +143,16 @@ def pauschalGebuehr (gesamtGewinn : Int) : Option Nat :=
     Tag gibt das Modell keine Gebühr an (die Fassung von 1919 ist nicht geprüft). -/
 def fassungAb : Datum := { jahr := 1920, monat := 5, tag := 4 }
 
-/-- Gewinnstgebühr am Tag `stichtag` (Fassung ab 4. Mai 1920); `none` vor diesem Tag. -/
+/-- Gewinstgebühr am Tag `stichtag` (Fassung ab 4. Mai 1920); `none` vor diesem Tag. -/
 def gewinstGebuehrAm (stichtag : Datum) (gewinn einsatz : Nat) : Option Nat :=
   if Datum.lt stichtag fassungAb then none else gewinstGebuehr gewinn einsatz
 
 /-- Beginn der modellierten Fassung des § 5. -/
 def pauschaleAb : Datum := ⟨2017, 7, 26⟩
 
-/-- Einsatzgebühr (§ 3 Abs 2) am Tag `stichtag`; `none` vor dem Beginn der modellierten Fassung. -/
+/-- Einsatzgebühr (§ 3 Abs 2) am Tag `stichtag`; `none` vor dem Beginn der modellierten Fassung und ohne Einsatz. -/
 def einsatzGebuehrAm (stichtag : Datum) (einsatz : Nat) : Option Nat :=
-  if Datum.lt stichtag fassungAb then none else some (einsatzGebuehr einsatz)
+  if Datum.lt stichtag fassungAb ∨ einsatz = 0 then none else some (einsatzGebuehr einsatz)
 
 /-- Totalisatorgebühr (§ 3 Abs 1) am Tag `stichtag`; `none` vor dem Beginn der modellierten Fassung. -/
 def totalisatorGebuehrAm (stichtag : Datum) (gesamtEinsatz : Nat) : Option Nat :=
@@ -165,13 +167,18 @@ example : einsatzGebuehrAm ⟨2026, 12, 29⟩ 100 = some 10 ∧ totalisatorGebue
 
 /-! ## Sätze und Beispiele -/
 
+/-- Jede Tarifstufe und der unmögliche Einsatz von 0. -/
+example : gewinstSatz 3000 1000 = some 15 ∧ gewinstSatz 8000 1000 = some 20 ∧ gewinstSatz 15000 1000 = some 30 ∧
+    gewinstSatz 25000 1000 = some 40 ∧ gewinstSatz 100 0 = none ∧ gewinstDeckel 100 0 = none ∧
+    einsatzGebuehrAm ⟨2026, 12, 29⟩ 0 = none := by decide
+
 /-- Beispiel Tarifstufen: Quote genau 2 (Gewinn 1000, Einsatz 1000) fällt in die 5-Prozent-Stufe. -/
 example : gewinstSatz 1000 1000 = some 5 := by decide
 
 /-- Beispiel: Quote 2,001 fällt in die 10-Prozent-Stufe. -/
 example : gewinstSatz 1001 1000 = some 10 := by decide
 
-/-- Beispiel Grenze ‚bis 20 Heller‘: kein Gewinnstgebühr bei 20 Heller, Gebühr bei 21 Heller. -/
+/-- Beispiel Grenze ‚bis 20 Heller‘: keine Gewinstgebühr bei 20 Heller, Gebühr bei 21 Heller. -/
 example : gewinstGebuehr 20 1000 = some 0 := by decide
 example : gewinstGebuehr 21 1000 = some 10 := by decide
 
@@ -209,6 +216,8 @@ theorem anmerkung3_eingehalten (g e f k p : Nat) (hf : gewinstGebuehr g e = some
     k * e - tarifBetrag ((k - 1) * e) p ≤ g + e - f := by
   have hk : k * e < g + e := by
     unfold vorstufe at hv
+    split at hv
+    · cases hv
     split at hv
     · cases hv
     split at hv

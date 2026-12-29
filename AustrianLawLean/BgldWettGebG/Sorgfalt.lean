@@ -8,6 +8,7 @@ Keine Rechtsauskunft. Siehe README.
 Fassung: RIS, Landesrecht Burgenland, Gesetzesnummer 20000338, geltende Fassung am 29. Dezember 2026.
 § 2a (LBG40019413), § 2b (LBG40019414), beide ab 26. Juli 2017; § 2e (LBG40023156), § 2g (LBG40023157), beide ab
 19. Dezember 2020; § 9 (LBG40005333), § 10 (LBG40005334), beide aus 1919. 
+
 ## Geltungsbeginn
 
 §§ 2a und 2b gelten in den genannten Fassungen ab dem 26. Juli 2017, §§ 2e und 2g ab dem 19. Dezember 2020. §§ 9 und 10
@@ -89,6 +90,9 @@ def erhoehteGebuehr (stichtag : Datum) (offenerBetrag : Nat) : Option Nat :=
   if Datum.lt stichtag altbestandAb then none else some (10 * offenerBetrag)
 
 /-! ## Sätze und Beispiele -/
+
+example : anzeigeRechtzeitig ⟨1919, 8, 31⟩ 2880 = none ∧ erhoehteGebuehr ⟨1919, 8, 31⟩ 30 = none ∧
+    garantieInGrenze ⟨2017, 7, 25⟩ 1 = none ∧ meldungDrittland ⟨2020, 12, 18⟩ true 125001 0 = none := by decide
 
 example : ausweisBeiGewinn ⟨2026, 12, 29⟩ 200000 = some false ∧ ausweisBeiGewinn ⟨2026, 12, 29⟩ 200001 = some true ∧
     ausweisBeiGewinn ⟨2017, 7, 25⟩ 200001 = none := by decide

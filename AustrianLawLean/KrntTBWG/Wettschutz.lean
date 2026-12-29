@@ -40,13 +40,13 @@ Zitate (wörtlich, gekürzt mit …):
 
 ## Befunde
 
-* Kärnten verlangt die Karte ab über 70 Euro je Wettabschluss (§ 9b Abs 2); ein Höchsteinsatz steht in den modellierten
+* Kärnten verlangt die Karte bei mehr als 70 Euro je Wettabschluss (§ 9b Abs 2); ein Höchsteinsatz steht in den modellierten
   Bestimmungen nicht.
 
 ## Nicht modelliert
 
 * § 9a Abs 1 bis 5 im Übrigen (Terminalbegriff, Anzeige, Gutachten, Genehmigungsfiktion), § 9b Abs 2 bis 6 im Übrigen
-  (Karteninhalt, Verzeichnisse, Fortbildung), § 9c im Übrigen (Verweise auf das FM-GwG), § 10 Satz 2 und 3 (Auflagen),
+  (Karteninhalt, Verzeichnisse, Fortbildung), § 9b Abs 7 bis 10, § 9c im Übrigen (Verweise auf das FM-GwG), § 10 Satz 2 und 3 (Auflagen),
   § 10a Abs 1 (verbotene Ereignisse), § 12g (Verjährung von drei und fünf Jahren: Fristrechnung nach § 31 VStG).
 
 Keine Rechtsauskunft. Siehe README.
@@ -65,7 +65,8 @@ def schutzAb : Datum := ⟨2019, 12, 17⟩
 /-- Beginn der modellierten Fassung der §§ 10 und 10a. -/
 def nebenAb : Datum := ⟨2017, 1, 1⟩
 
-/-- § 9b Abs 1: Sind Minderjährige von der Wette auszuschließen? `alter` in vollendeten Jahren. -/
+/-- § 9b Abs 1: Sind Minderjährige von der Wette auszuschließen? `alter` in vollendeten Jahren. `some false` heißt nur:
+    Das Alter steht nicht entgegen (Sperren sind gesondert). -/
 def ausschlussWegenAlter (stichtag : Datum) (alter : Nat) : Option Bool :=
   if Datum.lt stichtag schutzAb then none else some (decide (alter < 18))
 
@@ -94,7 +95,7 @@ def tagesUmsatzSchwelle (stichtag : Datum) (umsatzCent : Nat) : Option Bool :=
 /-- § 10: Hält eine erstmalige Bewilligung von `von` bis `ende` die Höchstdauer von drei Jahren ein? `stichtag` ist der
     Tag der Erteilung. -/
 def erstdauerZulaessig (stichtag von ende : Datum) : Option Wertung :=
-  if Datum.lt stichtag nebenAb then none
+  if Datum.lt stichtag nebenAb ∨ Datum.lt ende von then none
   else some (if Datum.lt ende (von.plusJahre 3) then .ja else if Datum.lt (von.plusJahre 3) ende then .nein else .offen)
 
 /-- Gegenstand einer Livewette (§ 10a Abs 2). -/
@@ -104,7 +105,7 @@ inductive LiveWette where
   | sonstiges
   deriving DecidableEq, Repr
 
-/-- § 10a Abs 2: Ist die Livewette verboten? -/
+/-- § 10a Abs 2: Ist die Livewette verboten? `some false` heißt nur: Abs 2 verbietet sie nicht (Abs 1 bleibt). -/
 def liveVerboten (stichtag : Datum) (w : LiveWette) : Option Bool :=
   if Datum.lt stichtag nebenAb then none else some (decide (w = .sonstiges))
 

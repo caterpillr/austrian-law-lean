@@ -40,8 +40,8 @@ für Verfahren aus der Übergangszeit macht das Modell keine Aussage. `schwerGel
 * **Lesart A ergibt bei 100 Euro Gewinn 200 Euro Höchstbetrag, bei 50 000 Euro Gewinn 100 000 Euro.** Bei beziffertem
   Gewinn unterscheiden sich A und B erst oberhalb von 10 000 Euro. Die Entscheidung zwischen ihnen ist im Code nicht getroffen: die Funktion
   heißt `schwerGeldstrafeLesartA` und zeigt Lesart A, der Kopf nennt B.
-* **Lesart C** (nicht im Code): die Höchststrafe ist das Größere aus 20 000 Euro und dem Zweifachen des Gewinns. Auch sie ist `offen`; sie weicht auch unter 10 000 Euro von A ab.
-* Die datierte Funktion `schwerGeldstrafeLesartAAm` und `schwerGeldstrafeLesartA` setzen Lesart A; die Lesarten B und C sind nur im Text genannt.
+* **Lesart C** (nicht im Code): die Höchststrafe ist das Größere aus 20 000 Euro und dem Zweifachen des Gewinns. Auch sie ist `offen`; sie weicht nur unter 10 000 Euro von A ab.
+* Die datierte Funktion `schwerGeldstrafeLesartAAm` und `schwerGeldstrafeLesartA` setzen Lesart A; Lesart C ist nur im Text genannt.
 * Ohne schwere Übertretung gilt nur der Betrag des Abs 2 (20 000 Euro).
 
 ## Nicht modelliert
@@ -57,7 +57,7 @@ für Verfahren aus der Übergangszeit macht das Modell keine Aussage. `schwerGel
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 28 NÖ Wettgesetz | `NOeWettG.schwerGeldstrafeLesartAAm` (Lesart A)
+-- Modultabelle: § 28 NÖ Wettgesetz | `lesarten_AB_verschieden`
 
 namespace AustrianLawLean.NOeWettG
 
@@ -72,6 +72,14 @@ def schwerGeldstrafeLesartA (gewinn : Option Nat) : Nat :=
   match gewinn with
   | some g => 2 * g
   | none => 1000000
+
+/-- Lesart B: Der Höchstbetrag des Abs 2 (20 000 Euro) bleibt daneben als Obergrenze. -/
+def schwerGeldstrafeLesartB (gewinn : Option Nat) : Nat :=
+  min (schwerGeldstrafeLesartA gewinn) geldstrafeAllgemein
+
+/-- Die Lesarten A und B ergeben bei 50 000 Euro Gewinn verschiedene Höchstbeträge. -/
+theorem lesarten_AB_verschieden :
+    schwerGeldstrafeLesartA (some 50000) = 100000 ∧ schwerGeldstrafeLesartB (some 50000) = 20000 := by decide
 
 /-- § 28 gilt nach dem RIS-Fassungsdatum ab dem 1. August 2020 (LNO40049333). Vor diesem Tag gilt dieses Gesetz nicht
     (der Vorläufer, LGBl. 7030, ist nicht geprüft); das Modell gibt dann keinen Höchstbetrag an. -/

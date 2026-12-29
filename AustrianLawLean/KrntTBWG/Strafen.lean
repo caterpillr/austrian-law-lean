@@ -55,6 +55,7 @@ hat der Zwischenspeicher keine Fassung von § 12e (die Fassungsliste zeigt keine
 * § 12 Abs 5 (Verfall von Wettterminals nach § 17 VStG): nicht modelliert.
 * § 12e Abs 1 und 2 zu den Pflichten nach § 9c (Verweise auf das FM-GwG): die Pflichten selbst nicht modelliert.
 * § 12e Abs 3 (Veröffentlichung nach § 37 Abs 2 bis 6 FM-GwG): nicht modelliert.
+* § 12 Abs 4 (Versuch), §§ 12f bis 12h (juristische Personen, Verjährung, Strafbemessung).
 * § 12i (Verwendung der eingenommenen Geldstrafen): nicht modelliert.
 
 Keine Rechtsauskunft. Siehe README.
@@ -85,7 +86,7 @@ def schwerLesartN (nutzen : Option Nat) : Nat :=
   | some n => 2 * n
   | none => 1000000
 
-/-- §§ 12 und 12e gelten nach dem RIS-Fassungsdatum ab dem 17. Dezember 2019 (LKT40014420, LKT40014411). -/
+/-- Die modellierten Fassungen der §§ 12 und 12e gelten nach dem RIS-Fassungsdatum ab dem 17. Dezember 2019 (LKT40014420, LKT40014411). -/
 def strafenAb : Datum := { jahr := 2019, monat := 12, tag := 17 }
 
 /-- Höchstbetrag bei schwerwiegenden, wiederholten oder systematischen Verstößen am Tag `stichtag`. `gelistet`: Die verletzte

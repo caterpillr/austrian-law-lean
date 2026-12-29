@@ -29,7 +29,8 @@ als **Eingabe** an. `anmerkungsBetrag` gibt nur die Werte der Anmerkungen wieder
 ## Lesarten
 
 * **Rundung der anteiligen Abgabe.** § 23 Abs 2 sagt „dem Anteil der Kalendertage entsprechend anteilig“, ohne Rundung.
-  Das Modell schneidet Cent ab (`monatsAbgabeCent`). Ob kaufmännisch gerundet wird, ist `offen`.
+  Ob kaufmännisch gerundet oder abgeschnitten wird, ist `offen`: Geht die Teilung nicht in ganzen Cent auf,
+  gibt `monatsAbgabeCent` `none`.
 * **Kalendertage.** Gezählt werden Kalendertage, in denen das Terminal aufgestellt oder in Betrieb genommen war. Das Modell nimmt die Zahl als Eingabe.
 * **Frist.** § 23 Abs 3 nennt den 15. Tag. Die Wettterminalabgabe ist eine Landesabgabe, für die die Bundesabgabenordnung gilt
   (BAO § 1; Lesart, § 24 nennt die Abgabenbehörde). Fällt der 15. auf einen Samstag, Sonntag, Feiertag, Karfreitag oder
@@ -46,8 +47,8 @@ die vor 2021 aufgestellt waren (die Übergangsregel des § 31 Abs 1 bis 7 ist ni
 * **Die Abgabe ist eine Schwelle, kein Mittel.** Bei einem Monat mit 30 Tagen und 15 Betriebstagen ist die volle Abgabe fällig,
   bei 14 Tagen nur 14/30 davon. Bei einem Monat mit 31 Tagen liegt die Schwelle bei 16 Tagen (2 · 15 = 30 < 31).
   Die Schwelle ist „zumindest die Hälfte“, also `2 · tage ≥ monatsTage` (siehe `halbe_schwelle_31`).
-* **Der Betrag hängt am Jahr.** Dieselbe Anzahl Tage ergibt im Jahr 2026 und im Jahr 2027 verschiedene Beträge, weil § 22 Abs 2
-  valorisiert. Ohne Eingabe des Betrags gibt es keine Euro-Aussage.
+* **Der Betrag hängt am Jahr.** § 22 Abs 2 valorisiert; nach den Anmerkungen des RIS (nicht gegen die Kundmachung geprüft) sind es
+  2026 und 2027 verschiedene Beträge. Ohne Eingabe des Betrags gibt es keine Euro-Aussage.
 
 ## Nicht modelliert
 
@@ -86,16 +87,18 @@ def anmerkungsBetrag : Nat → Option Nat
 /-- Abgabe für einen Kalendermonat und ein Terminal in Cent (§ 23 Abs 2).
     `betragCent`: Monatsbetrag in Cent (Eingabe, siehe Kopf); `tage`: Kalendertage in Betrieb;
     `monatsTage`: Kalendertage des Monats. Zumindest die Hälfte der Tage (`monatsTage ≤ 2 * tage`):
-    voller Betrag. Sonst anteilig, abgeschnitten (Lesart der Rundung, siehe Kopf).
-    `none` bei unmöglichen Eingaben (ein Monat hat 28 bis 31 Tage, mehr Betriebstage als Monatstage gibt es nicht). -/
+    voller Betrag. Sonst anteilig.
+    `none` bei unmöglichen Eingaben (ein Monat hat 28 bis 31 Tage, mehr Betriebstage als Monatstage gibt es nicht) und wo der
+    Anteil nicht in ganzen Cent aufgeht (Rundung offen, siehe Kopf). -/
 def monatsAbgabeCent (betragCent tage monatsTage : Nat) : Option Nat :=
   if monatsTage < 28 ∨ 31 < monatsTage ∨ monatsTage < tage then none
-  else some (if monatsTage ≤ 2 * tage then betragCent else betragCent * tage / monatsTage)
+  else if monatsTage ≤ 2 * tage then some betragCent
+  else if betragCent * tage % monatsTage = 0 then some (betragCent * tage / monatsTage) else none
 
-/-- Abgabe am Monat `stichtag` in Cent: `none`, wenn die Abgabe an diesem Tag nicht gilt (vor dem 1. Jänner 2021)
-    oder die Eingaben unmöglich sind. -/
-def monatsAbgabeAm (stichtag : Datum) (betragCent tage monatsTage : Nat) : Option Nat :=
-  if abgabeGilt stichtag then monatsAbgabeCent betragCent tage monatsTage else none
+/-- Abgabe für den Kalendermonat von `stichtag` in Cent; die Zahl der Monatstage folgt aus dem Datum. `none`, wenn die
+    Abgabe an diesem Tag nicht gilt (vor dem 1. Jänner 2021), die Eingaben unmöglich sind oder die Rundung offen ist. -/
+def monatsAbgabeAm (stichtag : Datum) (betragCent tage : Nat) : Option Nat :=
+  if abgabeGilt stichtag then monatsAbgabeCent betragCent tage (Datum.tageImMonat stichtag.jahr stichtag.monat) else none
 
 /-- Ende der Frist für Abrechnung und Entrichtung (§ 23 Abs 3): der 15. des zweitfolgenden Kalendermonats,
     verschoben nach § 108 Abs 3 BAO (Lesart, siehe Kopf). `none` für Monate vor 2021. -/
@@ -105,13 +108,15 @@ def abrechnungsFrist (monat : Datum) : Option Datum :=
 
 /-! ## Sätze und Beispiele -/
 
+example : abrechnungsFrist ⟨2020, 12, 1⟩ = none := by decide
+
 /-- Beispiel: Die Abgabe gilt am 1. Jänner 2021 und nicht am 31. Dezember 2020. -/
 example : abgabeGilt { jahr := 2021, monat := 1, tag := 1 } = true := by decide
 example : abgabeGilt { jahr := 2020, monat := 12, tag := 31 } = false := by decide
 
 /-- Beispiel Stichtag: vor dem 1. Jänner 2021 keine Abgabe, danach die volle Monatsabgabe. -/
-example : monatsAbgabeAm { jahr := 2020, monat := 12, tag := 1 } 22600 15 30 = none := by decide
-example : monatsAbgabeAm { jahr := 2021, monat := 1, tag := 1 } 22600 15 30 = some 22600 := by decide
+example : monatsAbgabeAm { jahr := 2020, monat := 12, tag := 1 } 17500 16 = none := by decide
+example : monatsAbgabeAm { jahr := 2021, monat := 1, tag := 1 } 17500 16 = some 17500 := by decide
 
 /-- Beispiel Valorisierung: 2026 sind es 226 Euro (Anmerkung des RIS, nicht Gesetzestext). -/
 example : anmerkungsBetrag 2026 = some 226 := by decide
@@ -125,16 +130,18 @@ example : abrechnungsFrist { jahr := 2027, monat := 4, tag := 1 } = some { jahr 
 example : abrechnungsFrist { jahr := 2027, monat := 3, tag := 1 } = some { jahr := 2027, monat := 5, tag := 18 } := by
   decide +kernel
 
-/-- Beispiel Schwelle, 30 Tage: 15 Tage ergeben den vollen Monatsbetrag, 14 Tage nur einen Teil. -/
+/-- Beispiel Schwelle, 30 Tage: 15 Tage ergeben den vollen Monatsbetrag, 12 Tage von 175 Euro genau 70 Euro. Bei 14 Tagen
+    und 226 Euro geht die Teilung nicht auf; die Rundung ist offen. -/
 example : monatsAbgabeCent 22600 15 30 = some 22600 := by decide
-example : monatsAbgabeCent 22600 14 30 = some 10546 := by decide
+example : monatsAbgabeCent 17500 12 30 = some 7000 := by decide
+example : monatsAbgabeCent 22600 14 30 = none := by decide
 
 /-- Beispiel: 31 Betriebstage in einem Monat mit 30 Tagen sind unmöglich. -/
 example : monatsAbgabeCent 22600 31 30 = none := by decide
 
 /-- Befund Schwelle, 31 Tage: 15 Tage sind zu wenig (2 · 15 = 30 < 31), 16 Tage ergeben den vollen Betrag. -/
 theorem halbe_schwelle_31 :
-    monatsAbgabeCent 22600 15 31 = some 10935 ∧ monatsAbgabeCent 22600 16 31 = some 22600 := by
+    monatsAbgabeCent 31000 15 31 = some 15000 ∧ monatsAbgabeCent 31000 16 31 = some 31000 := by
   decide
 
 /-- Ist zumindest die Hälfte der Tage erreicht, ist der Betrag voll (§ 23 Abs 2 erster Satz). -/
@@ -148,11 +155,13 @@ theorem monatsAbgabe_le (b t n x : Nat) (h : monatsAbgabeCent b t n = some x) : 
   unfold monatsAbgabeCent at h
   split at h
   · cases h
+  split at h
+  · cases h; exact Nat.le_refl b
+  split at h
   · cases h
-    split
-    · exact Nat.le_refl b
-    · exact Nat.div_le_of_le_mul (by
-        rw [Nat.mul_comm n b]
-        exact Nat.mul_le_mul (Nat.le_refl b) (by omega))
+    exact Nat.div_le_of_le_mul (by
+      rw [Nat.mul_comm n b]
+      exact Nat.mul_le_mul (Nat.le_refl b) (by omega))
+  · cases h
 
 end AustrianLawLean.NOeWettG

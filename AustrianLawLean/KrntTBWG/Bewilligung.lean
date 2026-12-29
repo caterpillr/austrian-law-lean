@@ -26,7 +26,7 @@ Zitate (wörtlich, gekürzt mit …):
 * **Die Sammelgrenze in § 5 Abs 1a ist zweideutig.** ‚und/oder‘: Sicher greift die
   Grenze, wenn mehr als sechs Bewilligungen vorhanden oder mehr als sechs beantragt sind. Sind es nur zusammen mehr als sechs,
   ist es offen (`sammelgrenze`). Lesart der Rechtsfolge: Die Summe der Kreditrahmen aller Bewilligungen ist mit 500 000 Euro
-  begrenzt (`gesamtRahmen`), nicht der Betrag je Bewilligung. Lesart in § 1 Abs 4: „im Kalenderjahr“ gilt für beide Grenzen;
+  begrenzt (`mindestRahmenGesamt`), nicht der Betrag je Bewilligung. Lesart in § 1 Abs 4: „im Kalenderjahr“ gilt für beide Grenzen;
   das Modell zählt nur die übergebenen Tage und
   Veranstaltungen, der Aufrufer begrenzt sie auf das Kalenderjahr.
 
@@ -58,6 +58,7 @@ Die Funktionen mit `…Am` nehmen den Stichtag und geben davor `none`.
   Veranstaltungen sind modelliert; die Herkunft der Befugnis ist eine Voraussetzung, die der Aufrufer prüft.
 * § 1 Abs 4 zweiter Satz (Anzeige ‚spätestens eine Woche vor Beginn‘ mit Bewilligung, Bestätigung, Zustimmung des Veranstalters):
   eine Rückwärtsfrist, die das Modell nicht rechnet. Ob ein Wochenende oder ein Feiertag sie vorverlegt, ist nicht geregelt und daher `offen`.
+* § 3 Abs 1 lit d, soweit er die Unwiderruflichkeit und die Dauer von mindestens einem Jahr verlangt.
 * § 3 Abs 1 lit a bis c und e sowie Abs 1a (Geschäftsfähigkeit, Staatsbürgerschaft, Zuverlässigkeit, fachliche Befähigung,
   Wettreglement, Präventionsbeauftragter): eigene Voraussetzungen, nicht in dieser Datei.
 * § 5 Abs 2 (Erlöschen mit dem Auslaufen der Bestätigung, Erneuerung um mindestens ein Jahr): Fristrechnung über Kalenderdaten,
@@ -92,8 +93,9 @@ def mindest : Antragsart → Nat
   | .veranstaltung => 7260
   | .festerStandort => 72600
 
-/-- Reicht eine Bankbestätigung über `betrag` Euro? Nach der gewählten Lesart. -/
-def reicht (art : Antragsart) (v : Vergleich) (betrag : Nat) : Bool :=
+/-- Reicht der Betrag einer Bankbestätigung über `betrag` Euro? Unwiderruflichkeit und Mindestdauer von einem Jahr
+    (§ 3 Abs 1 lit d) sind nicht geprüft. Nach der gewählten Lesart. -/
+def betragReicht (art : Antragsart) (v : Vergleich) (betrag : Nat) : Bool :=
   match v with
   | .wenigstens => decide (mindest art ≤ betrag)
   | .uebersteigen => decide (mindest art < betrag)
@@ -102,8 +104,8 @@ def reicht (art : Antragsart) (v : Vergleich) (betrag : Nat) : Bool :=
 def fassungAb : Datum := { jahr := 2018, monat := 1, tag := 1 }
 
 /-- Bankbestätigung am Tag `stichtag`: `none` vor dem 1. Jänner 2018 (die Beträge vor 2018 sind nicht geprüft). -/
-def reichtAm (stichtag : Datum) (art : Antragsart) (v : Vergleich) (betrag : Nat) : Option Bool :=
-  if Datum.lt stichtag fassungAb then none else some (reicht art v betrag)
+def betragReichtAm (stichtag : Datum) (art : Antragsart) (v : Vergleich) (betrag : Nat) : Option Bool :=
+  if Datum.lt stichtag fassungAb then none else some (betragReicht art v betrag)
 
 /-- Greift die Sammelgrenze des § 5 Abs 1a? `vorhanden`: Bewilligungen in Kärnten; `beantragt`: beantragte Bewilligungen
     für feste Standorte. `offen`, wenn nur die Summe mehr als sechs ergibt (siehe Kopf). -/
@@ -111,61 +113,64 @@ def sammelgrenze (vorhanden beantragt : Nat) : Wertung :=
   if 6 < vorhanden ∨ 6 < beantragt then .ja
   else if 6 < vorhanden + beantragt then .offen else .nein
 
-/-- Summe der Kreditrahmen in Euro für alle vorhandenen und beantragten festen Standorte (vorhanden: als feste Standorte
+/-- Erforderliche Summe (wenigstens) der Kreditrahmen in Euro für alle vorhandenen und beantragten festen Standorte (vorhanden: als feste Standorte
     angenommen): `72 600` je Standort, bei greifender Sammelgrenze höchstens 500 000. `none`, wenn die Grenze offen ist. -/
-def gesamtRahmen (vorhanden beantragt : Nat) : Option Nat :=
+def mindestRahmenGesamt (vorhanden beantragt : Nat) : Option Nat :=
   match sammelgrenze vorhanden beantragt with
   | .ja => some (min (mindest .festerStandort * (vorhanden + beantragt)) 500000)
   | .nein => some (mindest .festerStandort * (vorhanden + beantragt))
   | .offen => none
 
 /-- Vorübergehende Tätigkeit nach § 1 Abs 4: höchstens 14 Kalendertage („zwei Wochen“) oder höchstens drei
-    Veranstaltungen im Kalenderjahr; eine der beiden Grenzen genügt. -/
+    Veranstaltungen im Kalenderjahr; eine der beiden Grenzen genügt. Die Grenze der Veranstaltungen setzt mindestens eine
+    Veranstaltung voraus (Lesart). -/
 def voruebergehend (tage veranstaltungen : Nat) : Bool :=
-  decide (tage ≤ 14) || decide (veranstaltungen ≤ 3)
+  decide (tage ≤ 14) || (decide (1 ≤ veranstaltungen) && decide (veranstaltungen ≤ 3))
 
 /-- Summe der Kreditrahmen (§ 5 Abs 1a) am Tag `stichtag`; `none` vor dem Beginn der modellierten Fassung. -/
-def gesamtRahmenAm (stichtag : Datum) (vorhanden beantragt : Nat) : Option Nat :=
-  if Datum.lt stichtag fassungAb then none else gesamtRahmen vorhanden beantragt
+def mindestRahmenGesamtAm (stichtag : Datum) (vorhanden beantragt : Nat) : Option Nat :=
+  if Datum.lt stichtag fassungAb then none else mindestRahmenGesamt vorhanden beantragt
 
 /-- Vorübergehende Tätigkeit (§ 1 Abs 4) am Tag `stichtag`; `none` vor dem Beginn der modellierten Fassung. -/
 def voruebergehendAm (stichtag : Datum) (tage veranstaltungen : Nat) : Option Bool :=
   if Datum.lt stichtag fassungAb then none else some (voruebergehend tage veranstaltungen)
 
-example : gesamtRahmenAm ⟨2017, 12, 31⟩ 0 7 = none ∧ voruebergehendAm ⟨2017, 12, 31⟩ 14 0 = none ∧
+example : mindestRahmenGesamtAm ⟨2017, 12, 31⟩ 0 7 = none ∧ voruebergehendAm ⟨2017, 12, 31⟩ 14 0 = none ∧
     voruebergehendAm ⟨2018, 1, 1⟩ 14 0 = some true := by decide
 
 /-! ## Sätze und Beispiele -/
 
 /-- Beispiel Stichtag: vor dem 1. Jänner 2018 keine Aussage, danach die Lesart. -/
-example : reichtAm { jahr := 2017, monat := 12, tag := 31 } .festerStandort .wenigstens 80000 = none := by decide
-example : reichtAm { jahr := 2018, monat := 1, tag := 1 } .festerStandort .wenigstens 80000 = some true := by decide
+example : betragReichtAm { jahr := 2017, monat := 12, tag := 31 } .festerStandort .wenigstens 80000 = none := by decide
+example : betragReichtAm { jahr := 2018, monat := 1, tag := 1 } .festerStandort .wenigstens 80000 = some true := by decide
 
 /-- Beispiel Mindestbetrag: 72 600 Euro für einen festen Standort. -/
 example : mindest .festerStandort = 72600 := by decide
 
 /-- Beispiel: 80 000 Euro reichen für einen festen Standort (beide Lesarten). -/
-example : reicht .festerStandort .wenigstens 80000 = true := by decide
-example : reicht .festerStandort .uebersteigen 80000 = true := by decide
+example : betragReicht .festerStandort .wenigstens 80000 = true := by decide
+example : betragReicht .festerStandort .uebersteigen 80000 = true := by decide
 
 /-- Befund § 5 Abs 1: bei genau 72 600 Euro entscheiden die Lesarten verschieden. -/
 theorem lesart_bank_grenze :
-    reicht .festerStandort .wenigstens 72600 = true ∧
-      reicht .festerStandort .uebersteigen 72600 = false := by
+    betragReicht .festerStandort .wenigstens 72600 = true ∧
+      betragReicht .festerStandort .uebersteigen 72600 = false := by
   decide
 
 /-- Beispiel Veranstaltung: 7 260 Euro reichen nach der Lesart „wenigstens“. -/
-example : reicht .veranstaltung .wenigstens 7260 = true := by decide
+example : betragReicht .veranstaltung .wenigstens 7260 = true := by decide
 
 /-- Beispiele Sammelgrenze: sieben beantragte Standorte; sechs; vier vorhandene und drei beantragte. -/
 example : sammelgrenze 0 7 = .ja ∧ sammelgrenze 0 6 = .nein ∧ sammelgrenze 4 3 = .offen := by decide
 
 /-- Beispiele Summe: sieben Standorte 500 000 Euro (statt 508 200), sechs Standorte 435 600 Euro, 4 + 3 offen. -/
-example : gesamtRahmen 0 7 = some 500000 ∧ gesamtRahmen 0 6 = some 435600 ∧ gesamtRahmen 4 3 = none := by decide
+example : mindestRahmenGesamt 0 7 = some 500000 ∧ mindestRahmenGesamt 0 6 = some 435600 ∧ mindestRahmenGesamt 4 3 = none := by decide
 
 /-- Beispiel § 1 Abs 4: 14 Tage oder drei Veranstaltungen sind vorübergehend; 15 Tage und vier Veranstaltungen nicht. -/
 example : voruebergehend 14 0 = true := by decide
 example : voruebergehend 15 3 = true := by decide
 example : voruebergehend 15 4 = false := by decide
+example : voruebergehend 365 0 = false := by decide
+example : betragReichtAm ⟨2026, 12, 29⟩ .festerStandort .uebersteigen 72600 = some false := by decide
 
 end AustrianLawLean.KrntTBWG

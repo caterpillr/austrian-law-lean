@@ -91,6 +91,8 @@ import AustrianLawLean.WrFischG.Fischkarte
 import AustrianLawLean.WrFwG.Mitglieder
 import AustrianLawLean.WrJagdG.Jagdkarte
 import AustrianLawLean.WrWettG.Spielerschutz
+import AustrianLawLean.NOeWettG.Wettschutz
+import AustrianLawLean.KrntTBWG.Wettschutz
 import AustrianLawLean.ZivMediatG.Eintragung
 import AustrianLawLean.ABGB.Adoption
 import AustrianLawLean.ABGB.KindEinwilligung
@@ -2236,6 +2238,13 @@ theorem landtagWaehlbar_hoechstens (l : Grundlagen.Bundesland) (n : Nat)
 
 /-- § 19 Abs 1, § 25 Abs 1 Z 1 Wiener Wettengesetz: Wetten erst ab 18. -/
 theorem wetten_ab (g s : Datum) : WrWettG.Spielerschutz.volljaehrig g s = Datum.vollendetAmAnfang g s (alter .wetten) := rfl
+
+/-- § 8 Abs 1 Z 1 NÖ Wettgesetz und § 9b Abs 1 K-TBWG: mit 17 Jahren verboten, mit 18 steht das Alter nicht entgegen. -/
+theorem wetten_ab_noe_kaernten :
+    NOeWettG.verbotenAlterOderEinsatz ⟨2026, 12, 29⟩ (alter .wetten - 1) 0 = some true ∧
+    NOeWettG.verbotenAlterOderEinsatz ⟨2026, 12, 29⟩ (alter .wetten) 0 = some false ∧
+    KrntTBWG.ausschlussWegenAlter ⟨2026, 12, 29⟩ (alter .wetten - 1) = some true ∧
+    KrntTBWG.ausschlussWegenAlter ⟨2026, 12, 29⟩ (alter .wetten) = some false := by decide
 
 /-- § 4 Abs 3 BRPG: Zur letzten Teilprüfung der Berufsreifeprüfung erst ab 19. -/
 theorem berufsreife_ab (a : BRPG.Zugang.Antritt) (hl : a.letzteTeilpruefung = true)
