@@ -34,3 +34,6 @@ Geprüft: `AUG/Verfahren.lean`, `Fragen/AuslandBeglaubigung.lean`, Befund in `si
 
 ## Erledigung
 1: behoben: `verbesserung` verlangt Hinweis, Zustellung wie eine Klage und eine angemessene Frist, sonst `offen`; § 17 Satz 3 zitiert. 2: Befundtext berichtigt. 3: umbenannt in `einbehaltInnerhalbGrenze`. 4: `Wertung`. 5: Tage 91 bis 94 `offen`. 6, 7, 8, 9, 10, 11: im Text ergänzt bzw. berichtigt. Der Dateiname `AuslandBeglaubigung` bleibt (Name der Fragengruppe).
+
+## Schlusskontrolle
+**Klasse 1**, `aufschubErgebnis`: Die längste Folge freier Tage nach § 33 Abs 2 AVG hat fünf Tage, nicht vier (24. bis 28. Dezember 2025, Mittwoch bis Sonntag). Der 95. Tag war deshalb zu Unrecht sicher `nein`. Behoben: Tage 91 bis 95 `offen`, ab dem 96. Tag `nein` (`ueber_95_immer_nein`).

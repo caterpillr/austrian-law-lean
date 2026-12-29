@@ -34,3 +34,6 @@ Zahlen und Grenzen (140 000; 1 340 000; 4/365; 2 Wochen; 3 Monate; 3, 10, 30 Jah
 * 6 und 7: Befund neu gefasst; er sagt jetzt, dass das Modell das Klagerecht nach Ablauf ohne Erklärung nie bejaht.
 * 9: Widerspruch vor der Zustellung und Verweigerung vor der Aufforderung ergeben `offen`.
 * 10, 11: Anmerkung des RIS genannt, Wortlaut der Antwort geändert. 12 (Klasse 3): nur die überflüssige Zeile entfernt.
+
+## Schlusskontrolle
+**Klasse 3**, `RHPG/Haftung.lean`, „Nicht modelliert“ zu § 8 Satz 2: Die Verjährung beginnt mit dem Tod dessen, der Unterhalt zu gewähren hatte, nicht des Unterhaltsberechtigten. Text berichtigt.

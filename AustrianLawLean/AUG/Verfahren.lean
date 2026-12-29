@@ -296,26 +296,28 @@ example : ohneEinkommenspruefungNachAbs2 { beispielKind 20 with offenbarMutwilli
 /-- § 15 Abs 2: Die Benachrichtigung kann „um höchstens 90 Tage“ aufgeschoben werden, wenn die Gefahr für die
 Geltendmachung besteht. `gefahr` ist eine Wertung (Prognose). `tage` zählt Kalendertage ab der Übermittlung (Annahme). Ob sich
 die Höchstfrist verschiebt, wenn der 90. Tag auf ein Wochenende oder einen Feiertag fällt, sagt der Text nicht; weil die
-Funktion kein Datum kennt, sind die Tage 91 bis 94 (längste Folge freier Tage) `offen`, außer die Gefahr fehlt. -/
+Funktion kein Datum kennt, sind die Tage 91 bis 95 `offen`, außer die Gefahr fehlt. Fünf Tage
+sind die längste Folge freier Tage nach § 33 Abs 2 AVG (Mittwoch, 24. Dezember, bis Sonntag, 28. Dezember, etwa 2025). -/
 def aufschubErgebnis (gefahr : Wertung) (tage : Nat) : Wertung :=
   if tage ≤ 90 then gefahr
-  else if tage ≤ 94 then (if gefahr = .nein then .nein else .offen)
+  else if tage ≤ 95 then (if gefahr = .nein then .nein else .offen)
   else .nein
 
 /-- Ausgewiesen: am 90. Tag gilt die Wertung der Gefahr. -/
 theorem aufschub_90_ja : aufschubErgebnis .ja 90 = .ja := by decide
 
-/-- Ausgewiesen: am 91. Tag ist wegen der möglichen Verschiebung offen, am 95. Tag `nein`. -/
-theorem aufschub_91_offen : aufschubErgebnis .ja 91 = .offen ∧ aufschubErgebnis .ja 95 = .nein := by decide
+/-- Ausgewiesen: am 91. und am 95. Tag ist wegen der möglichen Verschiebung offen, am 96. Tag `nein`. -/
+theorem aufschub_91_offen : aufschubErgebnis .ja 91 = .offen ∧ aufschubErgebnis .ja 95 = .offen ∧
+    aufschubErgebnis .ja 96 = .nein := by decide
 
 example : aufschubErgebnis .offen 30 = .offen := by decide
 example : aufschubErgebnis .nein 30 = .nein := by decide
 
-/-- Ab dem 95. Tag ist jeder Ausgang der Gefahr `nein`. -/
-theorem ueber_94_immer_nein (g : Wertung) (t : Nat) (h : 95 ≤ t) : aufschubErgebnis g t = .nein := by
+/-- Ab dem 96. Tag ist jeder Ausgang der Gefahr `nein`. -/
+theorem ueber_95_immer_nein (g : Wertung) (t : Nat) (h : 96 ≤ t) : aufschubErgebnis g t = .nein := by
   unfold aufschubErgebnis
   have h1 : ¬ t ≤ 90 := by omega
-  have h2 : ¬ t ≤ 94 := by omega
+  have h2 : ¬ t ≤ 95 := by omega
   simp [h1, h2]
 
 end AustrianLawLean.AUG.Verfahren

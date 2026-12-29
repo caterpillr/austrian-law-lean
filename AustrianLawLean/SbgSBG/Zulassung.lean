@@ -171,15 +171,17 @@ def nichtVertrauenswuerdig (a : Strafakte) (prognose : Wertung) : Wertung :=
 
 /-- Darf die Berufsbezeichnung geführt werden (§ 23 Abs 1, § 24 Abs 2)? `qualifikation` ist der Qualifikationsnachweis nach § 23 Abs 3
 (auch nach § 30 Abs 2 bis 6); `altausbildung` ist eine Heimhilfe-Ausbildung, für die § 30 Abs 1 oder 7 ein eigenes Recht gibt;
-`untersagt` ist eine aufrechte Untersagung nach § 24 Abs 2. Untersagung, fehlendes Alter und, ohne Altausbildung, fehlende Eignung,
-Vertrauenswürdigkeit oder Qualifikation geben `nein`; eine Altausbildung und eine offene Prognose `offen`; sonst `ja`. Vor dem
+`untersagt` ist eine aufrechte Untersagung nach § 24 Abs 2. Eine Untersagung gibt `nein`, eine Altausbildung bei der Heimhilfe `offen`,
+auch unter 18 (§ 30 Abs 7 wiederholt das Mindestalter nicht, § 30 Abs 2 bis 5 schon). Sonst geben fehlendes Alter, fehlende Eignung,
+Vertrauenswürdigkeit oder Qualifikation `nein`, eine offene Prognose `offen`, alles Übrige `ja`. Für die anderen Stufen zählt die
+Heimhilfe-Altausbildung nicht. Vor dem
 `geltungsbeginn` `offen`. -/
 def darfFuehren (s : Stufe) (geburt stichtag : Datum) (qualifikation altausbildung gesundheit untersagt : Bool)
     (a : Strafakte) (prognose : Wertung) : Wertung :=
   if !Datum.le geltungsbeginn stichtag then .offen
   else if untersagt then .nein
+  else if altausbildung && s == .heimhelfer then .offen
   else if altersErfuellt s geburt stichtag = .nein then .nein
-  else if altausbildung then .offen
   else if !gesundheit || !qualifikation then .nein
   else match nichtVertrauenswuerdig a prognose with
     | .ja => .nein
@@ -264,6 +266,11 @@ example : darfFuehren .diplom ⟨2008, 3, 1⟩ ⟨2026, 3, 1⟩ true false true 
 /-- Ohne Qualifikationsnachweis: `nein`; mit Altausbildung nach § 30: `offen`. -/
 example : darfFuehren .heimhelfer ⟨2000, 3, 1⟩ ⟨2026, 3, 1⟩ false false true false ⟨false, false, true⟩ .offen = .nein := by decide
 example : darfFuehren .heimhelfer ⟨1970, 3, 1⟩ ⟨2026, 3, 1⟩ false true true false ⟨false, false, true⟩ .offen = .offen := by decide
+
+/-- Unter 18 mit Altausbildung: bei der Heimhilfe `offen` (§ 30 Abs 7 nennt kein Alter), bei der Fach-Sozialbetreuung `nein`. -/
+example : darfFuehren .heimhelfer ⟨2008, 9, 1⟩ ⟨2026, 3, 1⟩ false true true false ⟨false, false, true⟩ .offen = .offen := by decide
+example : darfFuehren .heimhelfer ⟨2008, 9, 1⟩ ⟨2026, 3, 1⟩ true false true false ⟨false, false, true⟩ .offen = .nein := by decide
+example : darfFuehren .fach ⟨2008, 9, 1⟩ ⟨2026, 3, 1⟩ true true true false ⟨false, false, true⟩ .offen = .nein := by decide
 
 /-- Untersagung nach § 24 Abs 2 oder fehlende Eignung: `nein`. -/
 example : darfFuehren .fach ⟨2000, 3, 1⟩ ⟨2026, 3, 1⟩ true false true true ⟨false, false, true⟩ .offen = .nein := by decide

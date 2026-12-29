@@ -39,3 +39,6 @@ Gegenstand: `NOeSBG/Zulassung.lean`, `SbgSBG/Zulassung.lean`, `Fragen/Sozialbetr
 4. Behoben: Inhalt des Erkenntnisses LVwG-AV-160/001-2021 im Kopf.
 5. bis 7. Behoben (ausgewiesene Sätze markiert, Modultabellen, Fragen, Wortlaut der Köpfe).
 8. Übersichtszeilen setzt die Vorbereitung des Beitrags; Zeile zum Betrag präzisiert.
+
+## Schlusskontrolle
+**Klasse 1**, `SbgSBG.darfFuehren`: § 30 Abs 7 berechtigt Personen mit einer alten Heimhilfe-Ausbildung, ohne § 23 Abs 1 Z 1 (Mindestalter) zu nennen; Abs 2 bis 5 nennen ihn ausdrücklich. Unter 18 gab das Modell auch dort sicher `nein`. Behoben: bei der Heimhilfe mit Altausbildung `offen`; für die anderen Stufen zählt die Heimhilfe-Altausbildung nicht mehr. `sozialbetreuungSbg_ab` gilt ohne Altausbildung.

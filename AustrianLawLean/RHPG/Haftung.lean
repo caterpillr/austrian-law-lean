@@ -129,7 +129,7 @@ Zusammenfassende Wiedergabe der Rechtssätze, keine wörtliche Übernahme.
   Hemmung.
 * **Art. 32 Z 5 und Art. 10 und 41** (Übergangsbestimmungen der früheren Änderungen): nur soweit in „Geltungsbeginn“
   genannt.
-* **§ 8 Satz 2** (Beginn mit dem Tod des Unterhaltsberechtigten): nur als Eingabe `kenntnisOderTod`; wann welches Datum gilt, ist nicht geregelt im Modell, und ein fehlender Kenntnisstand (nur die Dreißigjahresfrist) ist nicht ausdrückbar.
+* **§ 8 Satz 2** (Beginn mit dem Tod dessen, der Unterhalt zu gewähren hatte): nur als Eingabe `kenntnisOderTod`; wann welches Datum gilt, ist nicht geregelt im Modell, und ein fehlender Kenntnisstand (nur die Dreißigjahresfrist) ist nicht ausdrückbar.
 * **Kenntnis.** Der Tag der Kenntnis von Schaden und Person des Ersatzpflichtigen ist eine Eingabe; das Modell prüft
   ihn nicht, auch nicht den späteren der beiden Tage.
 -/

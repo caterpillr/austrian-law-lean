@@ -2134,12 +2134,12 @@ theorem assistenzKinderbetreuungVbg_ab (n : Nat) (h : n < alter .assistenzKinder
   omega
 
 /-- § 23 Abs 1 und 2 S.SBBG: Ist das Mindestalter noch nicht erreicht, darf die Berufsbezeichnung nicht geführt werden
-(Stichtag ab dem Geltungsbeginn der Fassung, sonst `offen`). -/
-theorem sozialbetreuungSbg_ab (s : SbgSBG.Stufe) (geburt stichtag : Datum) (q alt g u : Bool) (a : SbgSBG.Strafakte)
+(Stichtag ab dem Geltungsbeginn der Fassung, sonst `offen`; ohne alte Heimhilfe-Ausbildung nach § 30 Abs 1 oder 7). -/
+theorem sozialbetreuungSbg_ab (s : SbgSBG.Stufe) (geburt stichtag : Datum) (q g u : Bool) (a : SbgSBG.Strafakte)
     (p : Grundlagen.Wertung.Wertung) (ha : SbgSBG.mindestalter s = alter .sozialbetreuungSbg)
     (hs : Datum.le SbgSBG.geltungsbeginn stichtag = true)
     (h : Datum.vollendetAmAnfang geburt stichtag (alter .sozialbetreuungSbg) = false) :
-    SbgSBG.darfFuehren s geburt stichtag q alt g u a p = .nein := by
+    SbgSBG.darfFuehren s geburt stichtag q false g u a p = .nein := by
   have h2 : SbgSBG.altersErfuellt s geburt stichtag = .nein := by
     simp [SbgSBG.altersErfuellt, hs, ha, h]
   simp [SbgSBG.darfFuehren, hs, h2]
