@@ -1136,6 +1136,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-26",
       "dateien": [
+        "AustrianLawLean/ASVG/MehrfachGeringfuegig471g.lean",
         "AustrianLawLean/ASVG/Pflichtversicherung.lean"
       ],
       "notiz": "mehrfache geringfügige Beschäftigung"
@@ -8185,6 +8186,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-29",
       "dateien": [
+        "AustrianLawLean/ASVG/Bedienstete460.lean",
         "AustrianLawLean/ASVG/DachverbandRichtlinien.lean",
         "AustrianLawLean/ASVG/Erstattungsfaehigkeit30b.lean"
       ]
@@ -8325,6 +8327,357 @@
       "hash_stand": "2026-12-29",
       "dateien": [
         "AustrianLawLean/ASVG/Ecard31a.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "460",
+      "dokumentnummer": "NOR40270832",
+      "hash": "sha256:50156f37c535173b6b064621847a53ea459d4d71fffb3673fcce48671a566e9b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Bedienstete460.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "460a",
+      "dokumentnummer": "NOR40270833",
+      "hash": "sha256:bd032faea81cc4b20cebdb75933f6585b4095616d8249cf0b6ccc220c9f6a56e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Bedienstete460.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "460b",
+      "dokumentnummer": "NOR40163069",
+      "hash": "sha256:bafc58d8df4c31d1d37aebd4eaa61115ceb70d78848d2d664265901e3e822e6c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Bedienstete460.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "460c",
+      "dokumentnummer": "NOR40211195",
+      "hash": "sha256:16b71d279fbe45f1ae8ce0a3648d8376e04aef9fa686475bd4c848d25c74d42e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Bedienstete460.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "460d",
+      "dokumentnummer": "NOR40218999",
+      "hash": "sha256:92e48ac32f46b2352417835413fcc032be1921dfd8ad228148132b93cfe45f3a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Bedienstete460.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "460e",
+      "dokumentnummer": "NOR40250353",
+      "hash": "sha256:fb00eb5e542fea174d2bd1a3006be5fbff53a753af0fd7052f99676872d5a5d1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Bedienstete460.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "460f",
+      "dokumentnummer": "NOR40254803",
+      "hash": "sha256:50315e9b40e8edc90e40891f7b1e35507c5c81bdffe9d4618cb07569c409fe12",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Bedienstete460.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "589",
+      "dokumentnummer": "NOR40016628",
+      "hash": "sha256:7ac17fb0c89e00d3f1b58e477d6d68705f1cdfebbac9a160dfc55708e13a6309",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Bedienstete460.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "684",
+      "dokumentnummer": "NOR40163075",
+      "hash": "sha256:a4f1fb48be69006b2249075e5d3427bd69b6470e11ceb8624fcd069cc3fbef61",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Bedienstete460.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "471g",
+      "dokumentnummer": "NOR40172564",
+      "hash": "sha256:024c0df27548a7ea8429c69e6a39d5c0e926237af071d724fc4c0fe5026a7c74",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/MehrfachGeringfuegig471g.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "471h",
+      "dokumentnummer": "NOR40064798",
+      "hash": "sha256:710c161b92c3e48d6873b8de26f525be3849a8ac07df2e3d0f2fcf894482b801",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/MehrfachGeringfuegig471g.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "471i",
+      "dokumentnummer": "NOR40264376",
+      "hash": "sha256:260f7132a526bde601eabc8e1bf80b527b5517d0b8ad06d22df4c4e897350920",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/MehrfachGeringfuegig471g.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "471j",
+      "dokumentnummer": "NOR12115955",
+      "hash": "sha256:c1f6fc0bbd25c3d0e5ba303a2a5fbf1046f177f45dae7ff78493f4f9eab4fcb4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/MehrfachGeringfuegig471g.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "471k",
+      "dokumentnummer": "NOR12115956",
+      "hash": "sha256:52654c8434094dadb75063752f5a20ab632770699c6606affdee0c493cc406ad",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/MehrfachGeringfuegig471g.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "471l",
+      "dokumentnummer": "NOR12115957",
+      "hash": "sha256:6a2687bf883459663e5488310503d75f6a62538eb49bc717172318f11c3dea53",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/MehrfachGeringfuegig471g.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "471m",
+      "dokumentnummer": "NOR40201629",
+      "hash": "sha256:c68f29b4c95f60c936b9174221bb64dd0cf55ac2cca9e8d348be7b43fdbed49a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/MehrfachGeringfuegig471g.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "479",
+      "dokumentnummer": "NOR40211198",
+      "hash": "sha256:55523b44e53f8c7cad50dec9cf1cb0960855d6ec7cffef58997fb633d7428632",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Pensionsinstitut479.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "480",
+      "dokumentnummer": "NOR40134270",
+      "hash": "sha256:fadd2dcd6b040d4ec43ace459265fb14384a83ff62fb10bbc4bbcc22b95aa888",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Pensionsinstitut479.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "481",
+      "dokumentnummer": "NOR40134271",
+      "hash": "sha256:e064e851dbf3fde0f87d2c62505317aff7d99206065d7f0c66a0e14a9d6c7e5e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Pensionsinstitut479.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "482",
+      "dokumentnummer": "NOR40134272",
+      "hash": "sha256:152b40b7a49c194b0e7b3559d11fd11a4c3b40056ac72afdc6b49d1351dc0a20",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Pensionsinstitut479.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "483",
+      "dokumentnummer": "NOR40134273",
+      "hash": "sha256:70ab68df7e63076ec9e99c4b46a05a54445b3385f967505359680d05be34489c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Pensionsinstitut479.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "484",
+      "dokumentnummer": "NOR40154331",
+      "hash": "sha256:0f7994bd96e6dfd364e25e12f13b4772c8166ffe642c4444ee1e46f1d40955a7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Pensionsinstitut479.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "485",
+      "dokumentnummer": "NOR40154332",
+      "hash": "sha256:8b2aee14d57ce1efd5a4fa62afd580560c32a366ddeb1b301e5cc39894a081b0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Pensionsinstitut479.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "486",
+      "dokumentnummer": "NOR40154333",
+      "hash": "sha256:1a6e78123d6b03d8a53a00793a3254ae0121a0447d1c1d07a0b263cd98efe2f8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Pensionsinstitut479.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "487",
+      "dokumentnummer": "NOR40154334",
+      "hash": "sha256:07d692b26699bc9a8e602ddb7aca85d69bfed39995365cb3983b627346a456ca",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Pensionsinstitut479.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "488",
+      "dokumentnummer": "NOR40154335",
+      "hash": "sha256:f0433574c78d1ba516a707f0918bffcefc803e2bb2b22c4353e55fa9aaddec6b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Pensionsinstitut479.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "489",
+      "dokumentnummer": "NOR40154337",
+      "hash": "sha256:651017d2db6c675f97e58d32bffb4b82fb08ece534093449fb7621a87e3b8aeb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/Pensionsinstitut479.lean"
       ]
     }
   ],

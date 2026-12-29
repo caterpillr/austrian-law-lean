@@ -25,7 +25,7 @@ Bestimmung schlicht modellieren, Schwieriges wird Eingabe oder „Nicht modellie
 Fassungsdatum, Zeile „Fassung:“ mit § und `NOR…`, genau in der Form „§ 51 (`NOR40250135`)“ ohne Zusatz in der Klammer, sonst fehlt der Eintrag in `stand/`), dann `## Rechtsprechung`, `## Spannungen`, `## Befunde`,
 `## Annahmen`, `## Nicht modelliert`, Schluss „Keine Rechtsauskunft. Siehe README.“. Definitionen nennen im Docstring die Stelle. Unter dem Kopf die Zeile
 ``-- Modultabelle: §§ … GESETZ, OGH RS… | `satz_a`, `satz_b` ``.
-Die Schlussbestimmungen des eigenen Gesetzes nach Befristungen, Außerkrafttreten und verlängerten Fristen durchsuchen.
+Die Schlussbestimmungen des eigenen Gesetzes nach Befristungen, Außerkrafttreten und verlängerten Fristen durchsuchen; nur ergänzend gelesene Bestimmungen stehen in einem eigenen Absatz, nicht unter „Fassung:“.
 
 * Lean-4-Core ohne Mathlib. Verboten: `sorry`, `axiom`, `native_decide`, `#exit`, `debug.`,
   `implemented_by`. Geld in Cent, Quoten ganzzahlig oder `Rat`. Verweise sind Imports.

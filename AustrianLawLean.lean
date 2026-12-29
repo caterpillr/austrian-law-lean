@@ -697,6 +697,7 @@ import AustrianLawLean.ASVG.AusgleichszulageAnspruch
 import AustrianLawLean.ASVG.AusgleichszulageFeststellung
 import AustrianLawLean.ASVG.Auskunft42
 import AustrianLawLean.ASVG.Auszahlung104
+import AustrianLawLean.ASVG.Bedienstete460
 import AustrianLawLean.ASVG.Beitraege31c73
 import AustrianLawLean.ASVG.BeitraegeFreiwillig76
 import AustrianLawLean.ASVG.Beitragsgrundlage
@@ -762,6 +763,7 @@ import AustrianLawLean.ASVG.Leistungen116
 import AustrianLawLean.ASVG.Leistungsantrag361
 import AustrianLawLean.ASVG.Leistungszustaendigkeit126
 import AustrianLawLean.ASVG.Lohnabzug60
+import AustrianLawLean.ASVG.MehrfachGeringfuegig471g
 import AustrianLawLean.ASVG.Meldungen
 import AustrianLawLean.ASVG.Mitwirkung457
 import AustrianLawLean.ASVG.Mutterschaft157
@@ -771,6 +773,7 @@ import AustrianLawLean.ASVG.PensionRehabilitation300
 import AustrianLawLean.ASVG.Pensionsanfall86
 import AustrianLawLean.ASVG.Pensionsanpassung2027
 import AustrianLawLean.ASVG.Pensionsbonus299a
+import AustrianLawLean.ASVG.Pensionsinstitut479
 import AustrianLawLean.ASVG.Pflichtversicherung
 import AustrianLawLean.ASVG.Rehabilitationsgeld143a
 import AustrianLawLean.ASVG.RehabilitationUnfall198
@@ -2719,6 +2722,7 @@ import AustrianLawLean.Fragen.Maut
 import AustrianLawLean.Fragen.Mediation
 import AustrianLawLean.Fragen.MedienFoerderung
 import AustrianLawLean.Fragen.MedienZugang
+import AustrianLawLean.Fragen.MehrfachGeringfuegigDienstordnung
 import AustrianLawLean.Fragen.Meinung
 import AustrianLawLean.Fragen.Meldepflicht
 import AustrianLawLean.Fragen.Meldungen
