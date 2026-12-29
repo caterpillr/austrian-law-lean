@@ -22,7 +22,10 @@ nach der Beseitigung, Änderung oder Absicherung der Leitungsanlage“.
 
 ## Rechtsprechung
 
-FALLRECHT
+* VwGH 2. 4. 2009, 2007/05/0244, ECLI:AT:VWGH:2009:2007050244.X00 (Stmk): Leitungsrechte setzen eine Bewilligung voraus;
+  »Die Regelungen über die Leitungsrechte nach dem hier anzuwendenden Stmk. Starkstromwegegesetz 1971 (§§ 10 ff leg. cit.)
+  setzen somit eine Bewilligung im Sinne des § 3 Abs. 1 leg. cit. voraus.«
+  Das Feld `notwendig` meint deshalb die Notwendigkeit durch eine erteilte Bewilligung (§ 11 Abs 1).
 
 ## Befunde
 
@@ -80,7 +83,7 @@ inductive Einraeumung where
 
 /-- § 11 Abs 1 und 2 (Vbg § 11 Abs 1 und 3): Ist das Leitungsrecht einzuräumen? -/
 def einraeumung (g : Gesetz) (stichtag : Datum) (a : Leitungsantrag) : Option Einraeumung :=
-  if giltAm .leitungsrecht g stichtag = false then none
+  if giltAm .einraeumung g stichtag = false then none
   else if g = .wien then some .nichtGeregelt
   else
     let grund := Wertung.und a.notwendig (Wertung.und (Wertung.nicht a.enteignungErforderlich)
@@ -182,7 +185,7 @@ def schadenersatz (g : Gesetz) (stichtag : Datum) (schadenDurchAnlage : Wertung)
 
 /-- Wien hat keine Leitungsrechte. -/
 theorem keine_leitungsrechte_in_wien (stichtag : Datum) (a : Leitungsantrag)
-    (h : giltAm .leitungsrecht .wien stichtag = true) : einraeumung .wien stichtag a = some .nichtGeregelt := by
+    (h : giltAm .einraeumung .wien stichtag = true) : einraeumung .wien stichtag a = some .nichtGeregelt := by
   simp [einraeumung, h]
 
 /-- Nur beim Bund steht fest, dass Ersitzung und Verjährung ausgeschlossen sind. -/

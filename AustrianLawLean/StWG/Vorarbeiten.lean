@@ -25,7 +25,10 @@ behindern, besteht kein Entschädigungsanspruch.“
 
 ## Rechtsprechung
 
-FALLRECHT
+* VfGH 14. 10. 2004, V 129/03, ECLI:AT:VFGH:2004:V129.2003 (§ 5 StWG 1968): Die Bewilligung der Vorarbeiten ist gegenüber
+  dem Berechtigten Bescheid und gegenüber den Grundeigentümern Verordnung; die Kundmachung nach § 5 Abs 3 ist abschließend.
+  Eine fehlerhafte Kundmachung in einer Gemeinde nimmt die Duldungspflicht dort. Das Modell prüft nur den Zeitpunkt der
+  Kundmachung, nicht ihre Form.
 
 ## Befunde
 

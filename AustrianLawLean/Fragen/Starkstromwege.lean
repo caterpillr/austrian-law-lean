@@ -110,4 +110,12 @@ theorem frage_ooe_strafe :
     **Antwort:** Nein: § 22 Abs 1 verlangt Vorsatz oder grobe Fahrlässigkeit. -/
 theorem frage_stmk_schuld : verschuldenReicht .stmk ⟨2026, 3, 2⟩ .leichteFahrlaessigkeit = some false := by decide
 
+/-- **Frage:** Ich habe den Entschädigungsbescheid nach dem Bundesgesetz am 2. März 2026 bekommen, die Enteignung aber
+    noch bekämpft; dieses Verfahren war am 1. Juli 2026 beendet. Ist meine Anrufung des Landesgerichts am 3. August 2026
+    verspätet?
+    **Antwort:** Nein: Nach OGH 1 Ob 62/21f beginnen die drei Monate erst mit der Beendigung des Enteignungsverfahrens. -/
+theorem frage_anrufung :
+    anrufungRechtzeitig .bund ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ (some ⟨2026, 7, 1⟩) ⟨2026, 8, 3⟩ = some .ja := by
+  decide
+
 end AustrianLawLean.Fragen.Starkstromwege

@@ -17,7 +17,8 @@ Strafbarkeit fahrlässiges Verhalten.“
 
 ## Rechtsprechung
 
-FALLRECHT
+Keine Entscheidung zu den Strafbestimmungen der Starkstromwegegesetze unter den jeweils ersten zehn Treffern der
+RIS-Suchen „Starkstromwegegesetz“ (OGH, VwGH, VfGH; 28. Dezember 2026).
 
 ## Befunde
 

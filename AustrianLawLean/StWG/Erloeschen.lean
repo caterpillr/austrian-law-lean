@@ -17,7 +17,8 @@ ihren weiteren Bestand sprechen. Eine Fristverlängerung ist nur möglich, wenn 
 
 ## Rechtsprechung
 
-FALLRECHT
+Zum Erlöschen der Bewilligung selbst wurde keine Entscheidung gefunden (RIS-Suchen „Starkstromwegegesetz Erlöschen
+Bewilligung“ bei OGH und VwGH, 28. Dezember 2026: fünf Treffer, keiner legt die Fristen aus).
 
 ## Befunde
 
