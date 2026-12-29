@@ -174,6 +174,7 @@
       "nummer": "5",
       "dokumentnummer": "NOR40264322",
       "dateien": [
+        "AustrianLawLean/ASVG/DiagrammAnmeldung.lean",
         "AustrianLawLean/ASVG/Pflichtversicherung.lean",
         "AustrianLawLean/ASVG/Vollversicherung4.lean",
         "AustrianLawLean/Faelle/Freiwilligenjahr.lean",
@@ -406,6 +407,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/ASVG/DiagrammKrankengeld.lean",
         "AustrianLawLean/ASVG/Krankengeld.lean",
         "AustrianLawLean/ASVG/KrankengeldLuecken138.lean",
         "AustrianLawLean/ASVG/Wochengeld.lean",
@@ -423,6 +425,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/ASVG/DiagrammKrankengeld.lean",
         "AustrianLawLean/ASVG/Krankengeld.lean",
         "AustrianLawLean/ASVG/KrankengeldLuecken138.lean",
         "AustrianLawLean/Faelle/Krankengeldbezug.lean"
@@ -454,6 +457,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/ASVG/DiagrammKrankengeld.lean",
         "AustrianLawLean/ASVG/Krankengeld.lean",
         "AustrianLawLean/ASVG/KrankengeldLuecken138.lean",
         "AustrianLawLean/Faelle/Krankengeldbezug.lean"
@@ -517,6 +521,7 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/ASVG/Arbeitsunfall.lean",
+        "AustrianLawLean/ASVG/DiagrammArbeitsunfall.lean",
         "AustrianLawLean/Faelle/Wegunfall.lean"
       ]
     },
@@ -574,6 +579,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/ASVG/DiagrammArbeitsunfall.lean",
         "AustrianLawLean/ASVG/Versehrtenrente.lean",
         "AustrianLawLean/Faelle/Wegunfall.lean"
       ]
@@ -920,6 +926,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-22",
       "dateien": [
+        "AustrianLawLean/ASVG/DiagrammAnmeldung.lean",
         "AustrianLawLean/ASVG/Dienstgebermeldung34.lean",
         "AustrianLawLean/NSchG/Monat.lean"
       ],
@@ -1308,6 +1315,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-28",
       "dateien": [
+        "AustrianLawLean/ASVG/DiagrammAnmeldung.lean",
         "AustrianLawLean/ASVG/VersicherungsBeginn10.lean"
       ]
     },
@@ -1858,6 +1866,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-28",
       "dateien": [
+        "AustrianLawLean/ASVG/DiagrammInvaliditaet.lean",
         "AustrianLawLean/ASVG/Rehabilitationsgeld143a.lean"
       ]
     },
@@ -1897,6 +1906,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-28",
       "dateien": [
+        "AustrianLawLean/ASVG/DiagrammInvaliditaet.lean",
         "AustrianLawLean/ASVG/Rehabilitationsgeld143a.lean"
       ]
     },
@@ -2669,6 +2679,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-28",
       "dateien": [
+        "AustrianLawLean/ASVG/DiagrammAnmeldung.lean",
         "AustrianLawLean/ASVG/Lohnabzug60.lean"
       ]
     },
@@ -2823,6 +2834,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-28",
       "dateien": [
+        "AustrianLawLean/ASVG/DiagrammAnmeldung.lean",
         "AustrianLawLean/ASVG/Verjaehrung68.lean"
       ]
     },
@@ -3656,6 +3668,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-29",
       "dateien": [
+        "AustrianLawLean/ASVG/DiagrammHinterbliebene.lean",
         "AustrianLawLean/ASVG/HinterbliebeneUnfall214.lean"
       ]
     },
@@ -3695,6 +3708,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-29",
       "dateien": [
+        "AustrianLawLean/ASVG/DiagrammHinterbliebene.lean",
         "AustrianLawLean/ASVG/HinterbliebeneUnfall214.lean"
       ]
     },
@@ -3734,6 +3748,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-29",
       "dateien": [
+        "AustrianLawLean/ASVG/DiagrammHinterbliebene.lean",
         "AustrianLawLean/ASVG/KinderElternUnfall218.lean"
       ]
     },
@@ -4085,6 +4100,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-29",
       "dateien": [
+        "AustrianLawLean/ASVG/DiagrammInvaliditaet.lean",
         "AustrianLawLean/ASVG/Invaliditaetspension254.lean",
         "AustrianLawLean/ASVG/Knappschaft275.lean"
       ]
@@ -4099,6 +4115,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-29",
       "dateien": [
+        "AustrianLawLean/ASVG/DiagrammWitwenpension.lean",
         "AustrianLawLean/ASVG/Witwenpension258.lean"
       ],
       "historisch": [
@@ -4366,6 +4383,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-29",
       "dateien": [
+        "AustrianLawLean/ASVG/DiagrammInvaliditaet.lean",
         "AustrianLawLean/ASVG/WartezeitPension236.lean"
       ]
     },
@@ -4418,6 +4436,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-29",
       "dateien": [
+        "AustrianLawLean/ASVG/DiagrammHinterbliebene.lean",
+        "AustrianLawLean/ASVG/DiagrammWitwenpension.lean",
         "AustrianLawLean/ASVG/Pensionsanfall86.lean",
         "AustrianLawLean/ASVG/Verwirkung88.lean"
       ]
@@ -5767,6 +5787,32 @@
       "notiz": "§ 314a aufgehoben durch BGBl. Nr. 411/1996; das Dokument enthält nur den Aufhebungsvermerk",
       "dateien": [
         "AustrianLawLean/ASVG/Ueberweisungsbetrag308.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "410",
+      "dokumentnummer": "NOR40151859",
+      "hash": "sha256:874f650cc37c70ee32a8aefa9fb1dc6ef4475328cc9e840a6083e3678b6700ea",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/DiagrammAnmeldung.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "361",
+      "dokumentnummer": "NOR40167641",
+      "hash": "sha256:0ef55e5f6e8502f3a7f8a8fda33b1992e47775d2e18a41ca0e8be697963e60d5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/ASVG/DiagrammInvaliditaet.lean"
       ]
     }
   ],

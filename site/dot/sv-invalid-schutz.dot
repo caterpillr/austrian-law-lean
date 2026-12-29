@@ -1,0 +1,24 @@
+digraph "Was zählt bei der Prüfung? Berufsschutz, Tätigkeitsschutz, Härtefall." {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Was zählt bei der Prüfung? Berufsschutz, Tätigkeitsschutz, Härtefall."; labelloc=t; fontname="Helvetica";
+  "sechzig" [label="Ab 60 und 10 Jahre (in den letzten 15)\nin einer Tätigkeit, der Sie jetzt nicht\nmehr nachgehen können?", URL="docs/AustrianLawLean/ASVG/Invaliditaet255.html#AustrianLawLean.ASVG.Invaliditaet255.taetigkeitsschutz", tooltip="Ab 60 und 10 Jahre (in den letzten 15) in einer Tätigkeit, der Sie jetzt nicht mehr nachgehen können?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40275020/NOR40275020.html", fillcolor="#dbe9f7"];
+  "beruf" [label="Haben Sie einen Beruf erlernt\noder angelernt?", URL="docs/AustrianLawLean/ASVG/Invaliditaet255.html#AustrianLawLean.ASVG.Invaliditaet255.berufsschutz", tooltip="Haben Sie einen Beruf erlernt oder angelernt?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40275020/NOR40275020.html", fillcolor="#f2f2f2"];
+  "monate" [label="In den letzten 15 Jahren 90 Monate in\ndiesem Beruf? (Ausbildung kürzer her:\nhalb so viele Monate seit dem Abschluss,\nmindestens 12)", URL="docs/AustrianLawLean/ASVG/Invaliditaet255.html#AustrianLawLean.ASVG.Invaliditaet255.gefordert", tooltip="In den letzten 15 Jahren 90 Monate in diesem Beruf? (Ausbildung kürzer her: halb so viele Monate seit dem Abschluss, mindestens 12)", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40275020/NOR40275020.html", fillcolor="#f2f2f2"];
+  "haerte" [label="Ab 50, seit 12 Monaten arbeitslos, 360\nVersicherungs- davon 240 Beitragsmonate,\nnur noch leichte Arbeit im Sitzen, und\nbinnen eines Jahres kaum eine Stelle?", URL="docs/AustrianLawLean/ASVG/Invaliditaet255.html#AustrianLawLean.ASVG.Invaliditaet255.haertefall", tooltip="Ab 50, seit 12 Monaten arbeitslos, 360 Versicherungs- davon 240 Beitragsmonate, nur noch leichte Arbeit im Sitzen, und binnen eines Jahres kaum eine Stelle?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40275020/NOR40275020.html", fillcolor="#f2f2f2"];
+  "taetigkeit" [label="Tätigkeitsschutz: Es zählt, ob Sie\ndiese eine Tätigkeit (mit zumutbaren\nÄnderungen) noch ausüben können.", URL="docs/AustrianLawLean/ASVG/Invaliditaet255.html#AustrianLawLean.ASVG.Invaliditaet255.taetigkeitsschutz", tooltip="Tätigkeitsschutz: Es zählt, ob Sie diese eine Tätigkeit (mit zumutbaren Änderungen) noch ausüben können.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40275020/NOR40275020.html", fillcolor="#d0d0d0", peripheries=2];
+  "schutz" [label="Berufsschutz: Verwiesen werden dürfen\nSie nur auf Berufe Ihrer Gruppe. Invalid,\nwenn die Leistung unter die Hälfte sinkt.", URL="docs/AustrianLawLean/ASVG/Invaliditaet255.html#AustrianLawLean.ASVG.Invaliditaet255.berufsschutz", tooltip="Berufsschutz: Verwiesen werden dürfen Sie nur auf Berufe Ihrer Gruppe. Invalid, wenn die Leistung unter die Hälfte sinkt.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40275020/NOR40275020.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-haerte" [label="Härtefall: auch ohne Berufsschutz\nkann Invalidität bejaht werden.", URL="docs/AustrianLawLean/ASVG/Invaliditaet255.html#AustrianLawLean.ASVG.Invaliditaet255.haertefall", tooltip="Härtefall: auch ohne Berufsschutz kann Invalidität bejaht werden.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40275020/NOR40275020.html", fillcolor="#d0d0d0", peripheries=2];
+  "alle" [label="Kein Schutz: Es zählt jede zumutbare\nArbeit am Arbeitsmarkt. Invalid nur, wenn Sie nicht\nmehr die Hälfte des üblichen Entgelts\nverdienen können.", URL="docs/AustrianLawLean/ASVG/Invaliditaet255.html#AustrianLawLean.ASVG.Invaliditaet255.invalid", tooltip="Kein Schutz: Es zählt jede zumutbare Arbeit am Arbeitsmarkt. Invalid nur, wenn Sie nicht mehr die Hälfte des üblichen Entgelts verdienen können.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40275020/NOR40275020.html", fillcolor="#d0d0d0", peripheries=2];
+  "b-offen" [label="Offen: Sammeln Sie Zeugnisse und\nBeschäftigungszeiten und lassen Sie sich\n(AK, Pensionsversicherung) beraten.", URL="docs/AustrianLawLean/ASVG/Invaliditaet255.html#AustrianLawLean.ASVG.Invaliditaet255.berufsschutz", tooltip="Offen: Sammeln Sie Zeugnisse und Beschäftigungszeiten und lassen Sie sich (AK, Pensionsversicherung) beraten.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40275020/NOR40275020.html", fillcolor="#d0d0d0", peripheries=2];
+  "sechzig" -> "taetigkeit" [label="ja"];
+  "sechzig" -> "beruf" [label="nein"];
+  "beruf" -> "monate" [label="ja"];
+  "monate" -> "schutz" [label="ja"];
+  "monate" -> "haerte" [label="nein"];
+  "haerte" -> "k-haerte" [label="ja"];
+  "haerte" -> "alle" [label="nein"];
+  "beruf" -> "haerte" [label="nein"];
+  "sechzig" -> "b-offen" [label="unklar"];
+}
