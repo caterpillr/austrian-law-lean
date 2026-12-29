@@ -153,11 +153,7 @@ inductive RuecktrittsAusnahme where
   deriving DecidableEq, Repr
 
 /-- § 18 Abs 4: Kippt ein unerbetener Besuch (in der Wohnung oder auf einem Ausflug) einen Teil der Ausnahmen? Er hat stattgefunden trotz erkennbaren Widerspruchs (Z 1),
-    zwischen 20 und 7 Uhr oder an Sonn- oder Feiertag (Z 2), mit Zahlung von mehr als 250 € am Tag des Abschlusses im Beisein des Unternehmers (Z 3) oder gegen die GewO (Z 4).
-    * @key 20008847/p18/abs4/z1
-    * @key 20008847/p18/abs4/z2
-    * @key 20008847/p18/abs4/z3
-    * @key 20008847/p18/abs4/z4 -/
+    zwischen 20 und 7 Uhr oder an Sonn- oder Feiertag (Z 2), mit Zahlung von mehr als 250 € am Tag des Abschlusses im Beisein des Unternehmers (Z 3) oder gegen die GewO (Z 4). -/
 def unterDruck (unerbeten trotzWiderspruch nachtOderFeiertag : Bool) (sofortZahlungCent : Nat) (gegenGewO : Bool) : Bool :=
   unerbeten && (trotzWiderspruch || nachtOderFeiertag || decide (25000 < sofortZahlungCent) || gegenGewO)
 
@@ -177,28 +173,7 @@ structure FernabsatzKauf where
   deriving DecidableEq, Repr
 
 /-- Greift eine wirksame Ausnahme vom Rücktrittsrecht nach § 18 Abs 1 bis 4 FAGG? § 18 Abs 4 nimmt bei unerbetenem Besuch unter Druck (`unterDruck`, nur bei außerhalb von
-    Geschäftsräumen geschlossenen Verträgen) die Ausnahmen Z 1 lit a, Z 2, Z 3 und Z 5 zurück, sonst keine.
-    * @key 20008847/p18/abs1/satz1
-    * @key 20008847/p18/abs1/z1/satz1
-    * @key 20008847/p18/abs1/z1/lita
-    * @key 20008847/p18/abs1/z1/litb
-    * @key 20008847/p18/abs1/z2
-    * @key 20008847/p18/abs1/z3
-    * @key 20008847/p18/abs1/z4
-    * @key 20008847/p18/abs1/z5
-    * @key 20008847/p18/abs1/z6
-    * @key 20008847/p18/abs1/z7
-    * @key 20008847/p18/abs1/z8
-    * @key 20008847/p18/abs1/z9
-    * @key 20008847/p18/abs1/z10
-    * @key 20008847/p18/abs1/z11/satz1
-    * @key 20008847/p18/abs1/z11/lita
-    * @key 20008847/p18/abs1/z11/litb
-    * @key 20008847/p18/abs1/z11/litc
-    * @key 20008847/p18/abs2/satz1
-    * @key 20008847/p18/abs2/satz2
-    * @key 20008847/p18/abs3
-    * @key 20008847/p18/abs4/satz1 -/
+    Geschäftsräumen geschlossenen Verträgen) die Ausnahmen Z 1 lit a, Z 2, Z 3 und Z 5 zurück, sonst keine. -/
 def ausnahmeGreift (k : FernabsatzKauf) : Bool :=
   let druckAusschluss := k.ort == .ausserhalbGeschaeftsraeume && k.unerbetenerBesuchUnterDruck
   match k.ausnahme with
@@ -237,34 +212,26 @@ def ruecktrittsfristTage (k : FernabsatzKauf) (beginn : Grundlagen.Datum) : Nat 
 /-- Muss der Verbraucher die Rücksendekosten tragen (§ 15 Abs 2 FAGG)?
     Die Kosten entfallen nur, wenn der Unternehmer sie übernimmt oder die Unterrichtung über die
     Kostentragungspflicht (§ 4 Abs 1 Z 9) unterlassen hat — nicht allein wegen fehlender
-    Rücktrittsbelehrung (§ 4 Abs 1 Z 8).
-    * @key 20008847/p15/abs2 -/
+    Rücktrittsbelehrung (§ 4 Abs 1 Z 8). -/
 def verbraucherTraegtRuecksendekosten (k : FernabsatzKauf) (unternehmerUebernimmt : Bool) : Bool :=
   !unternehmerUebernimmt && k.ueberRuecksendekostenBelehrt
 
-/-- Kann der Verbraucher überhaupt für einen Wertverlust der Ware haften (§ 15 Abs 4 FAGG)?
-    * @key 20008847/p15/abs4/satz1
-    * @key 20008847/p15/abs4/satz2 -/
+/-- Kann der Verbraucher überhaupt für einen Wertverlust der Ware haften (§ 15 Abs 4 FAGG)? -/
 def wertersatzMoeglich (k : FernabsatzKauf) (ueberPruefungHinausGenutzt : Bool) : Bool :=
   k.ueberRuecktrittsrechtBelehrt && ueberPruefungHinausGenutzt
 
 /-- § 14 Abs 1, § 15 Abs 1: letzter rechnerischer Tag, an dem die Ware abzusenden (ab Abgabe der Erklärung) und das Geld zurückzuzahlen ist (ab Zugang der Erklärung): 14 Tage.
-    Die Verschiebung an freien Tagen ist nicht gerechnet.
-    * @key 20008847/p14/abs1/satz1
-    * @key 20008847/p15/abs1/satz1
-    * @key 20008847/p15/abs1/satz2 -/
+    Die Verschiebung an freien Tagen ist nicht gerechnet. -/
 def rueckabwicklungEnde (tag : Nat) : Nat := tag + 14
 
 /-- § 15 Abs 1: Muss der Verbraucher die Ware zurückstellen? Nicht, wenn der Unternehmer angeboten hat, sie abzuholen; die Frist ist gewahrt, wenn sie bis zum Ende abgesendet wird. -/
 def rueckstellungGewahrt (abholungAngeboten : Bool) (erklaerung absendung : Nat) : Bool :=
   abholungAngeboten || decide (absendung ≤ rueckabwicklungEnde erklaerung)
 
-/-- § 14 Abs 3: Der Unternehmer darf die Rückzahlung beim Warenkauf zurückhalten, bis er die Ware hat oder einen Nachweis der Rücksendung.
-    * @key 20008847/p14/abs3 -/
+/-- § 14 Abs 3: Der Unternehmer darf die Rückzahlung beim Warenkauf zurückhalten, bis er die Ware hat oder einen Nachweis der Rücksendung. -/
 def rueckzahlungZurueckhaltbar (wareZurueck nachweisRuecksendung : Bool) : Bool := !wareZurueck && !nachweisRuecksendung
 
-/-- § 15 Abs 3: Muss der Unternehmer die Ware selbst abholen? Nur außerhalb von Geschäftsräumen, wenn sie beim Vertragsschluss in die Wohnung geliefert wurde und üblicherweise nicht per Post versandt wird.
-    * @key 20008847/p15/abs3 -/
+/-- § 15 Abs 3: Muss der Unternehmer die Ware selbst abholen? Nur außerhalb von Geschäftsräumen, wenn sie beim Vertragsschluss in die Wohnung geliefert wurde und üblicherweise nicht per Post versandt wird. -/
 def abholpflicht (ort : AbschlussOrt) (inDieWohnungGeliefert nichtPostueblich : Bool) : Bool :=
   ort == .ausserhalbGeschaeftsraeume && inDieWohnungGeliefert && nichtPostueblich
 

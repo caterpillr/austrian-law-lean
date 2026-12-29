@@ -392,13 +392,11 @@ def Sache.jahre : Sache → Nat
   | .beweglich => 2
   | .unbeweglich => 3
 
-/-- Ende der Gewährleistungsfrist nach § 933 Abs 1 (bei Sachmängeln ab Übergabe).
-    * @key 10001622/p933/abs1/satz1 -/
+/-- Ende der Gewährleistungsfrist nach § 933 Abs 1 (bei Sachmängeln ab Übergabe). -/
 def gewaehrleistungEnde (s : Sache) (uebergabe : Datum) : Tag := Verjaehrung.endeNach s.jahre uebergabe
 
 /-- Ende der Verjährung der Gewährleistungsrechte nach § 933 Abs 3 Satz 1: drei Monate nach Ablauf der
-    Gewährleistungsfrist (Monatsrechnung nach § 902 Abs 2).
-    * @key 10001622/p933/abs3/satz1 -/
+    Gewährleistungsfrist (Monatsrechnung nach § 902 Abs 2). -/
 def verjaehrungEnde (s : Sache) (uebergabe : Datum) : Tag :=
   (plusMonate (plusJahre uebergabe s.jahre) 3).toTag
 
