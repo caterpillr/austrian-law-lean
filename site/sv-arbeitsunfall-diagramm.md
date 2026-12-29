@@ -22,8 +22,8 @@ Sie haben sich in der Arbeit, am Weg, in der Pause oder bei Telearbeit verletzt?
 
 * **Sofort melden.** Sagen Sie es dem Arbeitgeber und dem Arzt. Der Arbeitgeber muss binnen fünf Tagen melden, wenn Sie mehr als drei Tage arbeitsunfähig sind. Tut er das nicht, können Sie selbst den Antrag bei der Unfallversicherung stellen.
 * **Behandlung.** Zuerst zahlt Ihre Krankenkasse. Die Unfallversicherung leistet, soweit dort kein Anspruch besteht.
-* **Versehrtenrente.** Die Erwerbsfähigkeit muss länger als drei Monate nach dem Unfall um mindestens ein Fünftel gemindert sein. Bei Schülerinnen, Schülern, Studierenden, Kindergartenkindern und bei Berufskrankheiten, die nicht auf der Liste stehen, um mindestens die Hälfte. Den Grad stellt die Versicherung mit einem Gutachten fest.
-* **Frist.** Wird binnen zwei Jahren weder ein Antrag gestellt noch von Amts wegen entschieden, beginnt die Leistung erst später. Eine rechtzeitige Unfallmeldung kann das retten.
+* **Versehrtenrente.** Die Erwerbsfähigkeit muss länger als drei Monate nach dem Unfall um mindestens ein Fünftel gemindert sein. Bei Unfällen beim Besuch von Schule, Universität oder Kindergarten (nicht im Job, in der Lehre oder bei vorgeschriebener Praxis) und bei Berufskrankheiten, die nicht auf der Liste stehen, um mindestens die Hälfte. Mehrere Unfälle zusammen können eine Gesamtrente ergeben. Den Grad stellt die Versicherung mit einem Gutachten fest.
+* **Frist.** Wird binnen zwei Jahren weder ein Antrag gestellt noch die Rente von Amts wegen festgestellt, beginnt die Leistung erst mit dem Antrag. Eine rechtzeitige Unfallmeldung hilft nur ab ihrem Einlangen, nicht rückwirkend ab dem Unfall.
 * **Verbotenes Verhalten.** Auch wenn Sie gegen eine Vorschrift verstoßen haben, kann es ein Arbeitsunfall sein.
 
 ## Nicht im Baum
@@ -32,4 +32,4 @@ Berufskrankheiten im Einzelnen, Höhe der Rente, Übergangsgeld, Rehabilitation,
 
 ## Was bewiesen ist
 
-Die [Sätze zum Baum](AustrianLawLean/ASVG/DiagrammArbeitsunfall.lean) vergleichen die Bilder bei gegebenen Antworten mit den Modellen. Verglichen sind Weg, Pause, Telearbeit, Rentenschwelle und Behandlung; ob ein Zusammenhang mit der Arbeit besteht und wie stark die Erwerbsfähigkeit gemindert ist, beantworten Sie selbst. Nicht bewiesen ist, dass die Texte in den Kästen das Gesetz richtig wiedergeben.
+Die [Sätze zum Baum](AustrianLawLean/ASVG/DiagrammArbeitsunfall.lean) vergleichen die Bilder bei gegebenen Antworten mit den Modellen. Verglichen sind Weg, Pause, Telearbeit, Rentenschwelle (samt der Frage nach der Versicherung) und Behandlung; ob ein Zusammenhang mit der Arbeit besteht und wie stark die Erwerbsfähigkeit gemindert ist, beantworten Sie selbst. Nicht bewiesen ist, dass die Texte in den Kästen das Gesetz richtig wiedergeben.

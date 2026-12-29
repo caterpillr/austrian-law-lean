@@ -79,7 +79,7 @@ def jungFrage : Baum Lage Blatt :=
     (.blatt .dauer) (.blatt .befristet)
 
 def altFrage : Baum Lage Blatt :=
-  .fragen2 "pens" "War die verstorbene Person bei der\nHeirat schon in Alters- oder\nInvaliditätspension?" Lage.pensionistenHeirat "NOR40264355" (lW `fallPensionistenehe) .nachfragen
+  .fragen2 "pens" "Hatte die verstorbene Person bei der\nHeirat schon eine zuerkannte Alters-,\nInvaliditäts- oder Berufsunfähigkeits-\npension?" Lage.pensionistenHeirat "NOR40264355" (lW `fallPensionistenehe) .nachfragen
     (.fragen2 "abst" "Reicht die Ehedauer zum Altersunter-\nschied? (bis 20 Jahre Unterschied: 3 J.;\nbis 25: 5 J.; mehr als 25: 10 J.)" Lage.altersEhe "NOR40264355" (lW `abstandHoechstens) .nachfragen
       (.blatt .dauer) (.blatt .befristet))
     (.fragen2 "zwei" "Hat die Ehe mindestens\n2 Jahre gedauert?" Lage.zweiJahre "NOR40264355" (lW `fallSpaeteEhe) .nachfragen
@@ -88,7 +88,7 @@ def altFrage : Baum Lage Blatt :=
         (.blatt .befristet) (.blatt .dauer)))
 
 def eheBaum : Baum Lage Blatt :=
-  .fragen3 "ausn" "Gibt es ein Kind aus der Ehe (oder vorher\ngemeinsam), Schwangerschaft beim Tod,\nKind der Person mit Waisenpension im\nHaushalt, frühere Ehe miteinander oder\nHeirat vor dem 12. Juni 1949?" Lage.ausnahme "NOR40264355" (lW `ausnahme)
+  .fragen3 "ausn" "Gibt es ein Kind aus der Ehe (oder vorher\ngemeinsam), Schwangerschaft beim Tod,\nKind der Person mit Waisenpension im\nHaushalt, eine frühere Ehe miteinander\n(bei deren Fortdauer die Pension nicht\nausgeschlossen wäre) oder Heirat vor\ndem 12. Juni 1949?" Lage.ausnahme "NOR40264355" (lW `ausnahme)
     (.blatt .dauer)
     (.fragen2 "j35" "Waren Sie beim Tod noch\nnicht 35 Jahre alt?" Lage.unter35 "NOR40264355" (lW `vollendet) .nachfragen
       jungFrage altFrage)
@@ -110,8 +110,8 @@ def standBaum : Baum Lage Blatt := standAnfang eheBaum
 
 def Blatt.kasten : Blatt → Kasten
   | .weiter => ⟨"weiter", "Weiter im\nzweiten Bild.", .ende, "NOR40264355", lW `befristet⟩
-  | .dauer => ⟨"dauer", "Pension auf Dauer (bis zur Wiederheirat).\nAntrag binnen 6 Monaten, dann ab dem\nTag nach dem Tod. Abgelehnt: Klage\nbinnen 3 Monaten.", .ende, "NOR40264355", lW `befristet⟩
-  | .befristet => ⟨"befristet", "Befristet: 30 Monate nach Ende des Todes-\nmonats. Danach weiter nur bei dauerhafter\nInvalidität, Antrag binnen 3 Monaten.\nAntrag jetzt binnen 6 Monaten.\nEndet bei Wiederheirat.", .ende, "NOR40264355", lW `befristungsende⟩
+  | .dauer => ⟨"dauer", "Pension auf Dauer (bis zur Wiederheirat),\nwenn die Versicherungsmonate reichen.\nAntrag binnen 6 Monaten, dann ab dem\nTag nach dem Tod. Abgelehnt: Klage\nbinnen 3 Monaten.", .ende, "NOR40264355", lW `befristet⟩
+  | .befristet => ⟨"befristet", "Befristet: 30 Monate nach Ende des Todes-\nmonats. Danach weiter nur bei dauerhafter\nInvalidität, Antrag binnen 3 Monaten.\nVersicherungsmonate müssen reichen.\nAntrag jetzt binnen 6 Monaten.\nEndet bei Wiederheirat.", .ende, "NOR40264355", lW `befristungsende⟩
   | .geschieden => ⟨"geschieden", "Im dritten Bild: Unterhalt für\nGeschiedene. Antrag binnen 6 Monaten.", .ende, "NOR40264355", lW `geschiedenAnspruch⟩
   | .keine => ⟨"keine", "Keine Witwen- oder Witwerpension für\nLebensgefährten. Kinder können Waisen-\npension bekommen.", .ende, "NOR40264355", lW `grundanspruch⟩
   | .nachfragen => ⟨"offen", "Offen: Stellen Sie den Antrag bei der\nPensionsversicherung binnen 6 Monaten\nnach dem Tod und lassen Sie prüfen.", .ende, "NOR40264341", lW `befristet⟩
@@ -134,7 +134,7 @@ inductive BlattG where
   deriving DecidableEq, Repr
 
 def geschiedenBaum : Baum LageG BlattG :=
-  .fragen3 "neu" "Haben Sie wieder geheiratet?" LageG.neueEhe "NOR40264355" (lW `geschiedenAnspruch)
+  .fragen3 "neu" "Haben Sie wieder geheiratet oder eine\neingetragene Partnerschaft geschlossen?" LageG.neueEhe "NOR40264355" (lW `geschiedenAnspruch)
     (.blatt .neu)
     (.fragen2 "titel" "War zum Tod Unterhalt geschuldet oder\nbezahlt, nach Urteil, Vergleich oder Vertrag\nvor der Scheidung (Höhe bestimmbar)?" LageG.titel "NOR40264355" (lW `geschiedenAnspruch) .offen
       (.blatt .pension)
@@ -145,7 +145,7 @@ def geschiedenBaum : Baum LageG BlattG :=
     (.blatt .offen)
 
 def BlattG.kasten : BlattG → Kasten
-  | .pension => ⟨"g-pension", "Pension für Geschiedene möglich. Dauer\nwie bei Ehegatten (befristet oder auf\nDauer). Höhe richtet sich nach § 264.\nAntrag binnen 6 Monaten.", .ende, "NOR40264355", lW `geschiedenAnspruch⟩
+  | .pension => ⟨"g-pension", "Pension für Geschiedene möglich, wenn\ndie Versicherungsmonate reichen. Dauer\nwie bei Ehegatten (befristet oder auf\nDauer), Höhe nach § 264.\nAntrag binnen 6 Monaten.", .ende, "NOR40264355", lW `geschiedenAnspruch⟩
   | .keine => ⟨"g-keine", "Keine Pension für Geschiedene. Kinder\nkönnen Waisenpension bekommen.", .ende, "NOR40264355", lW `geschiedenAnspruch⟩
   | .neu => ⟨"g-neu", "Keine Pension, solange Sie neu\nverheiratet sind.", .ende, "NOR40264355", lW `geschiedenAnspruch⟩
   | .offen => ⟨"g-offen", "Offen: Unterlagen (Urteil, Vergleich,\nÜberweisungen) sammeln und beraten\nlassen. Antrag binnen 6 Monaten.", .ende, "NOR40264355", lW `geschiedenAnspruch⟩

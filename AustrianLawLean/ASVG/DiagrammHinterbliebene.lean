@@ -9,7 +9,7 @@ import AustrianLawLean.ASVG.Verwirkung88
 Fassung: RIS, geltende Fassung vom 29. Dezember 2026, CC BY 4.0, ASVG (Gesetzesnummer `10008147`): § 86 (`NOR40264341`), § 215
 (`NOR40154301`), § 217 (`NOR40264351`), § 219 (`NOR12093715`).
 
-Drei Bilder: (1) Ehegatten, eingetragene Partner und Geschiedene (§§ 215 bis 217 ASVG, `NOR40154301`, `NOR40264351`), (2) Kinder, Eltern, Großeltern und Geschwister (§§ 218, 219 ASVG, `NOR12093715`), (3) Ab wann gibt es die Rente? (§§ 86 Abs 4, 214 ASVG, `NOR40264341`). Stand 29. Dezember 2026.
+Vier Bilder: (1) Wer sind Sie, mit den Geschiedenen, (2) Ehegatten und eingetragene Partner (§§ 215 bis 217 ASVG, `NOR40154301`, `NOR40264351`), (3) Kinder, Eltern, Großeltern und Geschwister (§§ 218, 219 ASVG, `NOR12093715`), (4) Ab wann gibt es die Rente? (§§ 86 Abs 4, 214 ASVG, `NOR40264341`). Stand 29. Dezember 2026.
 Die Weichen kommen aus `ASVG.HinterbliebeneUnfall214`, `ASVG.KinderElternUnfall218` und `ASVG.Verwirkung88`; die Vergleichssätze stehen unten.
 
 ## Befunde
@@ -81,6 +81,7 @@ inductive Blatt where
   | elternNein
   | andere
   | weiter
+  | weiterPartner
   | nachfragen
   deriving DecidableEq, Repr
 
@@ -89,10 +90,11 @@ def lK (n : Lean.Name) : String := docs `AustrianLawLean.ASVG.KinderElternUnfall
 def lA : String := docs `AustrianLawLean.ASVG.Verwirkung88 `AustrianLawLean.ASVG.Verwirkung88.unfallAnfall
 
 def partnerFrage : Baum Lage Blatt :=
-  .fragen2 "aus" "Erst nach dem Unfall geheiratet, Tod\nim ersten Ehejahr, ohne gemeinsames\nKind und ohne Schwangerschaft?" Lage.ausschluss "NOR40264351" (lU `ausgeschlossen217) .nachfragen
+  .fragen3 "aus" "Erst nach dem Unfall geheiratet, Tod\nim ersten Ehejahr, ohne gemeinsames\nKind und ohne Schwangerschaft?" Lage.ausschluss "NOR40264351" (lU `ausgeschlossen217)
     (.blatt .pNein)
     (.fragen2 "alt" "Sind Sie 60 (Frau) oder 65 (Mann),\noder seit mehr als 3 Monaten\nmindestens halb erwerbsunfähig?" Lage.erhoeht "NOR40154301" (lU `hundertsatz) .nachfragen
       (.blatt .p40) (.blatt .p20))
+    (.blatt .nachfragen)
 
 def kindFrage : Baum Lage Blatt :=
   .fragen2 "u18" "Ist das Kind noch keine 18?" Lage.unter18 "NOR40154301" (lK `waisenrente) .nachfragen
@@ -100,20 +102,23 @@ def kindFrage : Baum Lage Blatt :=
     (.fragen2 "weiter" "Ausbildung (bis 27), erwerbsunfähig\nseit 18 oder Ausbildungsende oder\n(bis 27) Freiwilligendienst?" Lage.weiter "NOR40154301" (lK `waisenrente) .nachfragen
       (.blatt .waiseAntrag) (.blatt .waiseNein))
 
-def werBaum : Baum Lage Blatt :=
+/-- Wer fragt? `partner` setzt bei Ehegatten und eingetragenen Partnern fort. -/
+def werAnfang (partner : Baum Lage Blatt) : Baum Lage Blatt :=
   .frage { id := "wer", text := "Wer sind Sie?", zahl := 5
            antwort := fun i => if i = 0 then "verheiratet\noder ein-\ngetragene\nPartner" else if i = 1 then "geschieden" else if i = 2 then "Kind, Eltern,\nGroßeltern,\nGeschwister" else if i = 3 then "Lebens-\ngefährte,\nandere" else "weiß nicht"
            wert := fun l => match l.wer with | .partner => 0 | .geschieden => 1 | .kind => 2 | .elternGeschwister => 2 | .andere => 3 | .unklar => 4
            nor := "NOR40154301", url := lU `rente } fun i =>
     match i with
-    | ⟨0, _⟩ => partnerFrage
-    | ⟨1, _⟩ => .fragen2 "unt" "Musste oder hat die Person Ihnen Unter-\nhalt gezahlt (Urteil, Vergleich, Vertrag,\nsonst 10 Jahre Ehe und im letzten Jahr\nregelmäßig), und sind Sie nicht neu\nverheiratet?" Lage.unterhalt "NOR40154301" (lU `geschiedenenRente) .nachfragen
+    | ⟨0, _⟩ => partner
+    | ⟨1, _⟩ => .fragen2 "unt" "Musste oder hat die Person Ihnen Unter-\nhalt gezahlt (Urteil, Vergleich, Vertrag vor Scheidung,\nsonst im ganzen letzten Jahr regelmäßig\nbei mindestens 10 Jahren Ehe), und sind Sie nicht neu\nverheiratet?" Lage.unterhalt "NOR40154301" (lU `geschiedenenRente) .nachfragen
         (.blatt .geschieden) (.blatt .geschiedenNein)
     | ⟨2, _⟩ => .blatt .weiter
     | ⟨3, _⟩ => .blatt .andere
     | ⟨_, _⟩ => .blatt .nachfragen
 
-/-- Zweites Bild: Kinder, Eltern, Großeltern und Geschwister. -/
+def werBaum : Baum Lage Blatt := werAnfang partnerFrage
+
+/-- Drittes Bild: Kinder, Eltern, Großeltern und Geschwister. -/
 def familieBaum : Baum Lage Blatt :=
   .frage { id := "familie", text := "Sind Sie ein Kind der verstorbenen\nPerson oder Eltern, Großeltern\noder Geschwister?", zahl := 3
            antwort := fun i => if i = 0 then "Kind" else if i = 1 then "Eltern,\nGroßeltern,\nGeschwister" else "weiß nicht"
@@ -131,38 +136,49 @@ def Blatt.kasten : Blatt → Kasten
   | .pNein => ⟨"p-nein", "Keine Witwen- oder Witwerrente aus\nder Unfallversicherung. Kinder können\nRente bekommen. Fragen Sie nach.", .ende, "NOR40264351", lU `ausgeschlossen217⟩
   | .geschieden => ⟨"gesch", "Rente in Höhe des Unterhalts, meist\nhöchstens 20 % (Ausnahmen bei langer\nEhe). Antrag stellen.", .ende, "NOR40154301", lU `geschiedenenRente⟩
   | .geschiedenNein => ⟨"gesch-nein", "Keine Rente für Geschiedene. Kinder\nkönnen trotzdem Rente bekommen.", .ende, "NOR40154301", lU `geschiedenenRente⟩
-  | .waise => ⟨"waise", "Waisenrente 20 % je Kind, Vollwaise\n30 %. Nicht für Enkel. Die 2-Jahres-\nRegel beachten (Bild 3).", .ende, "NOR40154301", lK `waisenrente⟩
+  | .waise => ⟨"waise", "Waisenrente 20 % je Kind, Vollwaise\n30 %. Nicht für Enkel. Die 2-Jahres-\nRegel beachten (Bild 4).", .ende, "NOR40154301", lK `waisenrente⟩
   | .waiseAntrag => ⟨"waise-antrag", "Waisenrente, aber nur auf besonderen\nAntrag (20 %, Vollwaise 30 %).\nAntrag jetzt stellen.", .ende, "NOR40154301", lK `waisenrente⟩
   | .waiseNein => ⟨"waise-nein", "Keine Waisenrente (ab 18 ohne\nAusbildung, Erwerbsunfähigkeit oder\nFreiwilligendienst).", .ende, "NOR40154301", lK `waisenrente⟩
   | .eltern => ⟨"eltern", "Rente möglich, zusammen 20 %, aber nur\nsoweit Witwe und Kinder das Höchstmaß\nnicht ausschöpfen. Eltern vor Groß-\neltern vor Geschwistern\n(bis 18, in Ausbildung länger).", .ende, "NOR12093715", lK `elternSatz⟩
   | .elternNein => ⟨"eltern-nein", "Keine Eltern- oder Geschwisterrente.", .ende, "NOR12093715", lK `elternGeschwisterAnspruch⟩
   | .andere => ⟨"andere", "Keine Hinterbliebenenrente. Haben Sie\ndie Bestattung bezahlt, gibt es einen\nTeilersatz der Kosten (siehe\nText unter den Bildern).", .ende, "NOR40154301", lU `empfaenger⟩
-  | .weiter => ⟨"familie", "Kinder, Eltern, Großeltern und\nGeschwister: weiter im zweiten Bild.", .ende, "NOR40154301", lK `waisenrente⟩
+  | .weiter => ⟨"familie", "Kinder, Eltern, Großeltern und\nGeschwister: weiter im dritten Bild.", .ende, "NOR40154301", lK `waisenrente⟩
+  | .weiterPartner => ⟨"partner", "Weiter im\nzweiten Bild.", .ende, "NOR40154301", lU `rente⟩
   | .nachfragen => ⟨"offen", "Offen: Stellen Sie den Antrag bei der\nUnfallversicherung (AUVA) und lassen\nSie sich beraten (Arbeiterkammer).", .ende, "NOR40154301", lU `rente⟩
 
-/-! ## Zweites Bild: Ab wann gibt es die Rente? -/
+/-! ## Viertes Bild: Ab wann gibt es die Rente? -/
 
 structure LageA where
-  /-- Antrag oder Verfahren binnen zwei Jahren nach dem Unfall (oder Unfallmeldung in dieser Zeit)? -/
+  /-- Antrag oder amtswegige Feststellung binnen zwei Jahren (oder die zwei Jahre noch nicht um)? -/
   rechtzeitig : Wertung
+  /-- Sonst: Ist binnen zwei Jahren eine Unfallmeldung beim Träger eingelangt? -/
+  meldung : Wertung
 
 inductive BlattA where
   | abTod
+  | abMeldung
   | abAntrag
   | offen
   deriving DecidableEq, Repr
 
 def antragBaum : Baum LageA BlattA :=
-  .fragen3 "zwei" "Ist der Unfall weniger als 2 Jahre her,\noder wurde in den ersten 2 Jahren\nder Unfall gemeldet, ein Antrag\ngestellt oder von Amts wegen geprüft?" LageA.rechtzeitig "NOR40264341" lA
-    (.blatt .abTod) (.blatt .abAntrag) (.blatt .offen)
+  .fragen3 "zwei" "Ist der Unfall weniger als 2 Jahre her,\noder wurde die Rente in den ersten\n2 Jahren beantragt oder von Amts\nwegen festgestellt?" LageA.rechtzeitig "NOR40264341" lA
+    (.blatt .abTod)
+    (.fragen2 "meld" "Ist in den ersten 2 Jahren eine\nUnfallmeldung bei der Versicherung\neingelangt?" LageA.meldung "NOR40264341" lA .offen
+      (.blatt .abMeldung) (.blatt .abAntrag))
+    (.blatt .offen)
 
 def BlattA.kasten : BlattA → Kasten
-  | .abTod => ⟨"ab-tod", "Antrag jetzt stellen. Die Rente läuft\ndann ab dem Tag nach dem Tod (oder\nab Entstehen des Anspruchs).", .ende, "NOR40264341", lA⟩
+  | .abTod => ⟨"ab-tod", "Antrag jetzt stellen. Die Rente läuft ab\ndem Beginn des Anspruchs.", .ende, "NOR40264341", lA⟩
+  | .abMeldung => ⟨"ab-meldung", "Sofort beantragen. Die Rente läuft erst\nab dem Einlangen der Meldung, die Zeit\ndavor ist verloren. Nur wenn jetzt noch\nein Rentenanspruch besteht.", .ende, "NOR40264341", lA⟩
   | .abAntrag => ⟨"ab-antrag", "Die Rente läuft meist erst ab dem\nAntrag. Sofort stellen.", .ende, "NOR40264341", lA⟩
   | .offen => ⟨"a-offen", "Offen: Stellen Sie den Antrag sofort\nbei der Unfallversicherung.", .ende, "NOR40264341", lA⟩
 
 def werDiagramm : Diagramm :=
-  zeichnen "Tödlicher Arbeitsunfall: Wer bekommt eine Rente aus der Unfallversicherung?\nZusätzlich kann es eine Pension geben (Antrag binnen 6 Monaten). Unsicher? Antrag stellen." Blatt.kasten werBaum
+  zeichnen "Tödlicher Arbeitsunfall: Wer bekommt eine Rente aus der Unfallversicherung?\nZusätzlich kann es eine Pension geben (Antrag binnen 6 Monaten). Unsicher? Antrag stellen." Blatt.kasten (werAnfang (.blatt .weiterPartner))
+
+def partnerDiagramm : Diagramm :=
+  zeichnen "Tödlicher Arbeitsunfall: Witwen- oder Witwerrente (auch eingetragene Partner)" Blatt.kasten partnerFrage
 
 def familieDiagramm : Diagramm :=
   zeichnen "Tödlicher Arbeitsunfall: Rente für Kinder, Eltern, Großeltern und Geschwister.\nUnsicher? Antrag stellen." Blatt.kasten familieBaum
@@ -216,11 +232,13 @@ theorem ht_kind_wie_modell :
       auswerten { lage .kind with unter18 := .nein, weiter := .nein } familieBaum = .waiseNein) := by
   decide +kernel
 
-/-- **Satz:** Zum Antrag folgt das Bild `unfallAnfall` (§ 86 Abs 4): binnen zwei Jahren ab dem Entstehen, danach ab der Einleitung. -/
+/-- **Satz:** Zum Antrag folgt das Bild `unfallAnfall` (§ 86 Abs 4): rechtzeitig ab dem Entstehen, mit bloßer Unfallmeldung ab deren Einlangen, sonst ab der
+    Einleitung. -/
 theorem ht_antrag_wie_modell :
-    Verwirkung88.unfallAnfall ⟨2027, 1, 12⟩ ⟨2027, 1, 13⟩ ⟨2029, 1, 12⟩ none .ja = some ⟨2027, 1, 13⟩ ∧
-    Verwirkung88.unfallAnfall ⟨2027, 1, 12⟩ ⟨2027, 1, 13⟩ ⟨2029, 6, 1⟩ none .ja = some ⟨2029, 6, 1⟩ ∧
-    auswerten ⟨.ja⟩ antragBaum = .abTod ∧ auswerten ⟨.nein⟩ antragBaum = .abAntrag := by
+    (Verwirkung88.unfallAnfall ⟨2027, 1, 12⟩ ⟨2027, 1, 13⟩ ⟨2029, 1, 12⟩ none .ja = some ⟨2027, 1, 13⟩ ∧ auswerten ⟨.ja, .offen⟩ antragBaum = .abTod) ∧
+    (Verwirkung88.unfallAnfall ⟨2027, 1, 12⟩ ⟨2027, 1, 13⟩ ⟨2029, 6, 1⟩ (some ⟨2028, 3, 7⟩) .ja = some ⟨2028, 3, 7⟩ ∧
+      auswerten ⟨.nein, .ja⟩ antragBaum = .abMeldung) ∧
+    (Verwirkung88.unfallAnfall ⟨2027, 1, 12⟩ ⟨2027, 1, 13⟩ ⟨2029, 6, 1⟩ none .ja = some ⟨2029, 6, 1⟩ ∧ auswerten ⟨.nein, .nein⟩ antragBaum = .abAntrag) := by
   decide +kernel
 
 /-- **Satz:** Eltern: Ohne überwiegenden Unterhalt keine Rente (`elternGeschwisterAnspruch`), mit ihm und Bedürftigkeit ja. -/
@@ -231,17 +249,17 @@ theorem ht_eltern_wie_modell :
   decide +kernel
 
 theorem ht_offen_sichtbar :
-    offeneGezeichnet Blatt.kasten [werBaum] = true ∧ offeneGezeichnet Blatt.kasten [familieBaum] = true ∧ offeneGezeichnet BlattA.kasten [antragBaum] = true := by
+    offeneGezeichnet Blatt.kasten [werAnfang (.blatt .weiterPartner)] = true ∧ offeneGezeichnet Blatt.kasten [partnerFrage] = true ∧ offeneGezeichnet Blatt.kasten [familieBaum] = true ∧ offeneGezeichnet BlattA.kasten [antragBaum] = true := by
   decide +kernel
 
-theorem ht_verlinkt : alleKnotenVerlinkt werDiagramm = true ∧ alleKnotenVerlinkt familieDiagramm = true ∧ alleKnotenVerlinkt antragDiagramm = true := by
+theorem ht_verlinkt : alleKnotenVerlinkt werDiagramm = true ∧ alleKnotenVerlinkt partnerDiagramm = true ∧ alleKnotenVerlinkt familieDiagramm = true ∧ alleKnotenVerlinkt antragDiagramm = true := by
   decide +kernel
 
-theorem ht_wohlgeformt : werDiagramm.Wohlgeformt ∧ familieDiagramm.Wohlgeformt ∧ antragDiagramm.Wohlgeformt := by decide +kernel
+theorem ht_wohlgeformt : werDiagramm.Wohlgeformt ∧ partnerDiagramm.Wohlgeformt ∧ familieDiagramm.Wohlgeformt ∧ antragDiagramm.Wohlgeformt := by decide +kernel
 
 /-- **Satz:** Von jedem Kasten führt zu jeder Antwort höchstens ein Pfeil. -/
 theorem ht_pfeile_eindeutig :
-    (werDiagramm.kanten.map fun k => k.von ++ "|" ++ k.beschriftung).Nodup ∧ (familieDiagramm.kanten.map fun k => k.von ++ "|" ++ k.beschriftung).Nodup ∧
+    (werDiagramm.kanten.map fun k => k.von ++ "|" ++ k.beschriftung).Nodup ∧ (partnerDiagramm.kanten.map fun k => k.von ++ "|" ++ k.beschriftung).Nodup ∧ (familieDiagramm.kanten.map fun k => k.von ++ "|" ++ k.beschriftung).Nodup ∧
     (antragDiagramm.kanten.map fun k => k.von ++ "|" ++ k.beschriftung).Nodup := by
   decide +kernel
 
@@ -257,46 +275,40 @@ def proben : List Lage := [Wer.partner, .geschieden, .kind, .elternGeschwister, 
       [Wertung.ja, .nein, .offen].map fun w => { lage p with unter18 := w },
       [Wertung.ja, .nein, .offen].map fun w => { lage p with weiter := w },
       [Wertung.ja, .nein, .offen].map fun w => { lage p with abhaengig := w }].flatten)
-def probenA : List LageA := [Wertung.ja, .nein, .offen].map fun a => ⟨a⟩
+def probenA : List LageA := [Wertung.ja, .nein, .offen].flatMap fun a => [Wertung.ja, .nein, .offen].map fun b => ⟨a, b⟩
 
 /-- **Satz:** Jede Probe endet in dem hier genannten Kasten. -/
 theorem ht_proben :
-    (proben.map fun l => auswerten l werBaum) =
-      [.p20, .pNein, .p20, .nachfragen, .p40, .p20, .nachfragen, .p20, .p20, .p20, .p20, .p20, .p20, .p20, .p20, .p20, .p20, .p20, .p20, .geschieden,
-      .geschieden, .geschieden, .geschieden, .geschieden, .geschieden, .geschieden, .geschieden, .geschiedenNein, .nachfragen, .geschieden,
-      .geschieden, .geschieden, .geschieden, .geschieden, .geschieden, .geschieden, .geschieden, .geschieden, .weiter, .weiter, .weiter, .weiter,
-      .weiter, .weiter, .weiter, .weiter, .weiter, .weiter, .weiter, .weiter, .weiter, .weiter, .weiter, .weiter, .weiter, .weiter, .weiter, .weiter,
-      .weiter, .weiter, .weiter, .weiter, .weiter, .weiter, .weiter, .weiter, .weiter, .weiter, .weiter, .weiter, .weiter, .weiter, .weiter, .weiter,
-      .weiter, .weiter, .andere, .andere, .andere, .andere, .andere, .andere, .andere, .andere, .andere, .andere, .andere, .andere, .andere, .andere,
-      .andere, .andere, .andere, .andere, .andere, .nachfragen, .nachfragen, .nachfragen, .nachfragen, .nachfragen, .nachfragen, .nachfragen,
-      .nachfragen, .nachfragen, .nachfragen, .nachfragen, .nachfragen, .nachfragen, .nachfragen, .nachfragen, .nachfragen, .nachfragen, .nachfragen,
-      .nachfragen] ∧
-    (proben.map fun l => auswerten l familieBaum) =
-      [.nachfragen, .nachfragen, .nachfragen, .nachfragen, .nachfragen, .nachfragen, .nachfragen, .nachfragen, .nachfragen, .nachfragen, .nachfragen,
-      .nachfragen, .nachfragen, .nachfragen, .nachfragen, .nachfragen, .nachfragen, .nachfragen, .nachfragen, .nachfragen, .nachfragen, .nachfragen,
-      .nachfragen, .nachfragen, .nachfragen, .nachfragen, .nachfragen, .nachfragen, .nachfragen, .nachfragen, .nachfragen, .nachfragen, .nachfragen,
-      .nachfragen, .nachfragen, .nachfragen, .nachfragen, .nachfragen, .waise, .waise, .waise, .waise, .waise, .waise, .waise, .waise, .waise, .waise,
-      .waise, .waiseAntrag, .nachfragen, .waise, .waise, .waise, .waise, .waise, .waise, .eltern, .eltern, .eltern, .eltern, .eltern, .eltern,
-      .eltern, .eltern, .eltern, .eltern, .eltern, .eltern, .eltern, .eltern, .eltern, .eltern, .eltern, .elternNein, .nachfragen, .nachfragen,
-      .nachfragen, .nachfragen, .nachfragen, .nachfragen, .nachfragen, .nachfragen, .nachfragen, .nachfragen, .nachfragen, .nachfragen, .nachfragen,
-      .nachfragen, .nachfragen, .nachfragen, .nachfragen, .nachfragen, .nachfragen, .nachfragen, .nachfragen, .nachfragen, .nachfragen, .nachfragen,
-      .nachfragen, .nachfragen, .nachfragen, .nachfragen, .nachfragen, .nachfragen, .nachfragen, .nachfragen, .nachfragen, .nachfragen, .nachfragen,
-      .nachfragen, .nachfragen, .nachfragen, .nachfragen] ∧
-    (probenA.map fun l => auswerten l antragBaum) =
-      [.abTod, .abAntrag, .offen] := by
+    (proben.map fun l => auswerten l werBaum) = [.p20, .pNein, .p20, .nachfragen, .p40, .p20, .nachfragen, .p20, .p20, .p20, .p20, .p20, .p20, .p20, .p20, .p20, .p20, .p20, .p20,
+       .geschieden, .geschieden, .geschieden, .geschieden, .geschieden, .geschieden, .geschieden, .geschieden, .geschiedenNein,
+       .nachfragen, .geschieden, .geschieden, .geschieden, .geschieden, .geschieden, .geschieden, .geschieden, .geschieden, .geschieden,
+       .weiter, .weiter, .weiter, .weiter, .weiter, .weiter, .weiter, .weiter, .weiter, .weiter, .weiter, .weiter, .weiter, .weiter,
+       .weiter, .weiter, .weiter, .weiter, .weiter, .weiter, .weiter, .weiter, .weiter, .weiter, .weiter, .weiter, .weiter, .weiter,
+       .weiter, .weiter, .weiter, .weiter, .weiter, .weiter, .weiter, .weiter, .weiter, .weiter, .andere, .andere, .andere, .andere,
+       .andere, .andere, .andere, .andere, .andere, .andere, .andere, .andere, .andere, .andere, .andere, .andere, .andere, .andere,
+       .andere, .nachfragen, .nachfragen, .nachfragen, .nachfragen, .nachfragen, .nachfragen, .nachfragen, .nachfragen, .nachfragen,
+       .nachfragen, .nachfragen, .nachfragen, .nachfragen, .nachfragen, .nachfragen, .nachfragen, .nachfragen, .nachfragen, .nachfragen] ∧
+    (proben.map fun l => auswerten l familieBaum) = [.nachfragen, .nachfragen, .nachfragen, .nachfragen, .nachfragen, .nachfragen, .nachfragen, .nachfragen, .nachfragen, .nachfragen,
+       .nachfragen, .nachfragen, .nachfragen, .nachfragen, .nachfragen, .nachfragen, .nachfragen, .nachfragen, .nachfragen, .nachfragen,
+       .nachfragen, .nachfragen, .nachfragen, .nachfragen, .nachfragen, .nachfragen, .nachfragen, .nachfragen, .nachfragen, .nachfragen,
+       .nachfragen, .nachfragen, .nachfragen, .nachfragen, .nachfragen, .nachfragen, .nachfragen, .nachfragen, .waise, .waise, .waise,
+       .waise, .waise, .waise, .waise, .waise, .waise, .waise, .waise, .waiseAntrag, .nachfragen, .waise, .waise, .waise, .waise, .waise,
+       .waise, .eltern, .eltern, .eltern, .eltern, .eltern, .eltern, .eltern, .eltern, .eltern, .eltern, .eltern, .eltern, .eltern,
+       .eltern, .eltern, .eltern, .eltern, .elternNein, .nachfragen, .nachfragen, .nachfragen, .nachfragen, .nachfragen, .nachfragen,
+       .nachfragen, .nachfragen, .nachfragen, .nachfragen, .nachfragen, .nachfragen, .nachfragen, .nachfragen, .nachfragen, .nachfragen,
+       .nachfragen, .nachfragen, .nachfragen, .nachfragen, .nachfragen, .nachfragen, .nachfragen, .nachfragen, .nachfragen, .nachfragen,
+       .nachfragen, .nachfragen, .nachfragen, .nachfragen, .nachfragen, .nachfragen, .nachfragen, .nachfragen, .nachfragen, .nachfragen,
+       .nachfragen, .nachfragen, .nachfragen] ∧
+    (probenA.map fun l => auswerten l antragBaum) = [.abTod, .abTod, .abTod, .abMeldung, .abAntrag, .offen, .offen, .offen, .offen] := by
   decide +kernel
 
 /-- **Satz:** Die Pfeile der Bilder, je Ausgang, Antwort und Ziel. -/
 theorem ht_kanten :
-    (werDiagramm.kanten.map fun k => k.von ++ "|" ++ k.beschriftung ++ "|" ++ k.nach) =
-      ["wer|verheiratet\noder ein-\ngetragene\nPartner|aus", "aus|ja|p-nein", "aus|nein|alt", "alt|ja|p40", "alt|nein|p20", "wer|geschieden|unt",
-       "unt|ja|gesch", "unt|nein|gesch-nein", "wer|Kind, Eltern,\nGroßeltern,\nGeschwister|familie", "wer|Lebens-\ngefährte,\nandere|andere",
-       "wer|weiß nicht|offen"] ∧
-    (familieDiagramm.kanten.map fun k => k.von ++ "|" ++ k.beschriftung ++ "|" ++ k.nach) =
-      ["familie|Kind|u18", "u18|ja|waise", "u18|nein|weiter", "weiter|ja|waise-antrag", "weiter|nein|waise-nein",
+    (werDiagramm.kanten.map fun k => k.von ++ "|" ++ k.beschriftung ++ "|" ++ k.nach) = ["wer|verheiratet\noder ein-\ngetragene\nPartner|partner", "wer|geschieden|unt", "unt|ja|gesch", "unt|nein|gesch-nein", "wer|Kind, Eltern,\nGroßeltern,\nGeschwister|familie", "wer|Lebens-\ngefährte,\nandere|andere", "wer|weiß nicht|offen"] ∧
+    (partnerDiagramm.kanten.map fun k => k.von ++ "|" ++ k.beschriftung ++ "|" ++ k.nach) = ["aus|ja|p-nein", "aus|nein|alt", "alt|ja|p40", "alt|nein|p20", "aus|unklar|offen"] ∧
+    (familieDiagramm.kanten.map fun k => k.von ++ "|" ++ k.beschriftung ++ "|" ++ k.nach) = ["familie|Kind|u18", "u18|ja|waise", "u18|nein|weiter", "weiter|ja|waise-antrag", "weiter|nein|waise-nein",
        "familie|Eltern,\nGroßeltern,\nGeschwister|abh", "abh|ja|eltern", "abh|nein|eltern-nein", "familie|weiß nicht|offen"] ∧
-    (antragDiagramm.kanten.map fun k => k.von ++ "|" ++ k.beschriftung ++ "|" ++ k.nach) =
-      ["zwei|ja|ab-tod", "zwei|nein|ab-antrag", "zwei|unklar|a-offen"] := by
+    (antragDiagramm.kanten.map fun k => k.von ++ "|" ++ k.beschriftung ++ "|" ++ k.nach) = ["zwei|ja|ab-tod", "zwei|nein|meld", "meld|ja|ab-meldung", "meld|nein|ab-antrag", "zwei|unklar|a-offen"] := by
   decide +kernel
 
 end AustrianLawLean.ASVG.DiagrammHinterbliebene

@@ -161,6 +161,7 @@ Fassungsdatum, Zeile „Fassung:“ mit § und `NOR…`, genau in der Form „§
   Links ab Wurzel; Fragenseiten-Namen aus der ganzen Überschrift.
 * Neues Gesetz: Gesetzesseite (`site/gesetze/liste.json`, `gesetze_gliederung.py abholen`, A 3 „Gesetzesseiten“) und
   `THEMA_GESETZ` in `site/build.py`. Neue ZPO- oder StPO-Module ändern die Verweisdiagramme (A 3d, 3.3).
+* Entscheidungsbäume: jeden Kasten und jede Frage Wort für Wort mit dem Normtext vergleichen, nicht nur mit dem Modell; nach der Versicherung oder dem Vertrag fragen, nicht nach der Person.
 
 ## 7. Stand, Prüfen, Abgeben
 

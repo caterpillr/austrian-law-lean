@@ -4,15 +4,19 @@
 
 Ein Mensch ist bei der Arbeit, am Arbeitsweg oder an einer Berufskrankheit gestorben. Die Unfallversicherung kennt Renten für bestimmte Angehörige und einen Teilersatz der Bestattungskosten (§§ 214 bis 219 des Allgemeinen Sozialversicherungsgesetzes). Stand 29. Dezember 2026.
 
-## Bild 1: Ehegatten, Partner, Geschiedene
+## Bild 1: Wer sind Sie?
 
 <!-- SVG:sv-tod-wer|Entscheidungsbaum: Hinterbliebenenrenten aus der Unfallversicherung -->
 
-## Bild 2: Kinder, Eltern, Großeltern, Geschwister
+## Bild 2: Ehegatten und eingetragene Partner
+
+<!-- SVG:sv-tod-partner|Entscheidungsbaum: Witwen- und Witwerrente aus der Unfallversicherung -->
+
+## Bild 3: Kinder, Eltern, Großeltern, Geschwister
 
 <!-- SVG:sv-tod-familie|Entscheidungsbaum: Renten für Kinder, Eltern, Großeltern und Geschwister -->
 
-## Bild 3: Ab wann läuft die Rente?
+## Bild 4: Ab wann läuft die Rente?
 
 <!-- SVG:sv-tod-antrag|Entscheidungsbaum: Antragsfrist -->
 
@@ -20,7 +24,7 @@ Ein Mensch ist bei der Arbeit, am Arbeitsweg oder an einer Berufskrankheit gesto
 
 ## Was Sie wissen sollten
 
-* **Antrag stellen.** Die Unfallversicherung handelt auch von Amts wegen. Warten Sie trotzdem nicht: Nach zwei Jahren beginnt die Leistung sonst erst mit dem Antrag.
+* **Antrag stellen.** Die Unfallversicherung handelt auch von Amts wegen. Warten Sie trotzdem nicht: Nach zwei Jahren beginnt die Leistung sonst erst mit dem Antrag, bei bloßer Unfallmeldung erst mit deren Einlangen.
 * **Zusätzlich die Pension.** Aus der Pensionsversicherung kann es eine Witwen-, Witwer- oder Waisenpension geben. Den Antrag stellen Sie binnen sechs Monaten.
 * **Bestattungskosten.** Wer die Bestattung bezahlt hat, bekommt einen Teilersatz: meist ein Fünfzehntel der Bemessungsgrundlage, mindestens das Eineinhalbfache eines Richtsatzes, höchstens die tatsächlichen Kosten. Ein Rest geht an Angehörige, die im Haushalt gelebt haben.
 * **Deckel.** Alle Renten zusammen haben ein Höchstmaß. Eltern und Geschwister bekommen nur, was Witwe und Kinder frei lassen.

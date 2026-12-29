@@ -15,7 +15,7 @@ Die Weichen kommen aus `ASVG.Arbeitsunfall`, `ASVG.Versehrtenrente` und `ASVG.Un
 ## Befunde
 
 * **Befund:** In der Pause zählt der Weg, auch nach Hause; das Essen selbst nur in der Nähe der Arbeit, nicht in der eigenen Wohnung (`au_pause_wie_modell`).
-* **Befund:** Die Rente beginnt bei 20 Prozent, bei Schülern, Studierenden, Kindergartenkindern und bestimmten Berufskrankheiten bei 50 Prozent, jeweils über drei Monate (`au_rente_wie_modell`).
+* **Befund:** Die Rente beginnt bei 20 Prozent; bei Unfällen beim Besuch von Schule, Universität oder Kindergarten und bei bestimmten Berufskrankheiten bei 50 Prozent, jeweils über drei Monate (`au_rente_wie_modell`, `au_schwelle_wie_modell`).
 
 ## Spannungen
 
@@ -32,7 +32,7 @@ Berufskrankheiten im Einzelnen, § 176 (gleichgestellte Unfälle) als eigener We
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Arbeitsunfall als Entscheidungsbaum (§§ 175, 176, 189, 191, 203 ASVG) | `au_weg_wie_modell`, `au_pause_wie_modell`, `au_tele_wie_modell`, `au_rente_wie_modell`, `au_heilbehandlung_wie_modell`
+-- Modultabelle: Arbeitsunfall als Entscheidungsbaum (§§ 175, 176, 189, 191, 203 ASVG) | `au_weg_wie_modell`, `au_pause_wie_modell`, `au_tele_wie_modell`, `au_rente_wie_modell`, `au_schwelle_wie_modell`, `au_heilbehandlung_wie_modell`
 
 set_option autoImplicit false
 
@@ -101,12 +101,12 @@ def l203 (n : Lean.Name) : String := docs `AustrianLawLean.ASVG.Versehrtenrente 
 def l189 (n : Lean.Name) : String := docs `AustrianLawLean.ASVG.Unfallheilbehandlung189 (`AustrianLawLean.ASVG.Unfallheilbehandlung189 ++ n)
 
 def arbeitFrage : Baum Lage Blatt :=
-  .fragen2 "dienst" "Während der Arbeitszeit und bei etwas,\ndas zur Arbeit gehört?" Lage.dienstlich "NOR40264390" (l175 `arbeitsunfall) .nachfragen
+  .fragen2 "dienst" "Hängt der Unfall nach Ort, Zeit und\nUrsache mit der Arbeit zusammen?" Lage.dienstlich "NOR40264390" (l175 `arbeitsunfall) .nachfragen
     (.blatt .ja) (.blatt .keinDienstlich)
 
 def wegFrage : Baum Lage Blatt :=
   .frage { id := "weg", text := "Welcher Weg war es?", zahl := 4
-           antwort := fun i => if i = 0 then "Weg zur oder\nvon der Arbeit\n(auch Kind\nbringen)" else if i = 1 then "privater\nUmweg" else if i = 2 then "Weg zum\nArzt" else "weiß nicht,\ngemischt"
+           antwort := fun i => if i = 0 then "Weg zur oder\nvon der Arbeit\n(auch Kind mit\nAufsicht\nbringen)" else if i = 1 then "privater\nUmweg" else if i = 2 then "Weg zum\nArzt" else "weiß nicht,\ngemischt"
            wert := fun l => match l.weg with | .direkt => 0 | .privat => 1 | .arzt => 2 | .unklar => 3
            nor := "NOR40264390", url := l175 `wegGeschuetzt } fun i =>
     match i with
@@ -129,9 +129,9 @@ def pauseFrage : Baum Lage Blatt :=
     | ⟨_, _⟩ => .blatt .nachfragen
 
 def teleFrage : Baum Lage Blatt :=
-  .fragen2 "teld" "Während der Arbeitszeit und\ndirekt für die Arbeit?" Lage.dienstlich "NOR40264390" (l175 `telearbeitUnfall) .nachfragen
+  .fragen2 "teld" "Hängt der Unfall nach Zeit und\nUrsache mit der Arbeit zusammen?" Lage.dienstlich "NOR40264390" (l175 `telearbeitUnfall) .nachfragen
     (.blatt .ja)
-    (.fragen2 "telort" "Arbeiten Sie dort zu Hause, bei\nAngehörigen oder im Coworking\nin der Nähe?" Lage.telEng "NOR40264390" (l175 `engerenSinn) .nachfragen
+    (.fragen2 "telort" "Arbeiten Sie dort an Ihrem Wohnsitz,\noder bei nahen Angehörigen oder im\nCoworking (in der Nähe oder so weit\nwie Ihr Arbeitsweg)?" Lage.telEng "NOR40264390" (l175 `engerenSinn) .nachfragen
       (.blatt .telWege) (.blatt .telWeit))
 
 def auBaum : Baum Lage Blatt :=
@@ -159,13 +159,13 @@ def unterwegsBaum : Baum Lage Blatt :=
 
 def Blatt.kasten : Blatt → Kasten
   | .ja => ⟨"au", "Meist Arbeitsunfall. Sofort dem\nArbeitgeber und dem Arzt sagen.\nIm dritten Bild: Was steht mir zu?", .ende, "NOR40264390", l175 `arbeitsunfall⟩
-  | .keinDienstlich => ⟨"nicht-dienst", "Meist kein Arbeitsunfall. Ausnahmen:\nvom Chef angeordnet, Arbeitsgerät,\nBetriebsrat, Rettung. Melden Sie\nden Unfall trotzdem.", .ende, "NOR40264390", l175 `sondertatbestand⟩
+  | .keinDienstlich => ⟨"nicht-dienst", "Meist kein Arbeitsunfall. Er kann\ntrotzdem zählen: Klo oder Essen (zweites\nBild), Auftrag der Firma, Arbeitsgerät,\nBetriebsrat, beruflicher Kurs, Rettung.\nMelden Sie den Unfall trotzdem.", .ende, "NOR40264390", l175 `sondertatbestand⟩
   | .wegPrivat => ⟨"weg-privat", "Auf dem privaten Umweg meist kein\nSchutz. Ausnahmen: Arzt, Bank zum\nAbheben des Lohns, Fahrgemeinschaft.\nBei Zweifel trotzdem melden.", .ende, "NOR40264390", l175 `privates_wegstueck_ungeschuetzt⟩
   | .arztNein => ⟨"arzt-nein", "Meist kein Schutz. Ausnahme: Die\nUntersuchung ist vorgeschrieben oder\nvon Versicherung oder Firma angeordnet.\nBei Zweifel trotzdem melden.", .ende, "NOR40264390", l175 `sondertatbestand⟩
-  | .pauseNein => ⟨"pause-nein", "Meist kein Arbeitsunfall: Nur der Weg\nund das Essen nahe der Arbeit zählen.\nMelden Sie ihn trotzdem.", .ende, "NOR40264390", l175 `sondertatbestand⟩
-  | .telWege => ⟨"tel-wege", "Offen: Zu Hause zählen Wege wie bei\neiner Arbeitsstätte (Kind, Arzt, Essen).\nMelden Sie den Unfall und lassen Sie\nprüfen.", .ende, "NOR40264390", l175 `wegGeschuetztTelearbeit⟩
+  | .pauseNein => ⟨"pause-nein", "Meist kein Arbeitsunfall: Nur der Weg\n(auch heim) und das Essen nahe der\nArbeit zählen.\nMelden Sie ihn trotzdem.", .ende, "NOR40264390", l175 `sondertatbestand⟩
+  | .telWege => ⟨"tel-wege", "Offen: Dort zählen Wege wie bei\neiner Arbeitsstätte (Kind, Arzt, Essen).\nMelden Sie den Unfall und lassen Sie\nprüfen.", .ende, "NOR40264390", l175 `wegGeschuetztTelearbeit⟩
   | .telWeit => ⟨"tel-weit", "Anderswo (Café, Urlaubsort) zählen\nWege und Pausen meist nicht.\nBei Zweifel trotzdem melden.", .ende, "NOR40264390", l175 `weites_telearbeit_ohne_wegschutz⟩
-  | .freizeit => ⟨"freizeit", "Meist kein Arbeitsunfall. Ausnahmen:\netwa Rettung eines Menschen, Blut-\nspende, Betriebsrat (§ 176). Die\nBehandlung zahlt die Krankenkasse.", .ende, "NOR40264390", l175 `gleichgestellt⟩
+  | .freizeit => ⟨"freizeit", "Meist kein Arbeitsunfall. Ausnahmen (§ 176):\netwa Freiwillige bei Feuerwehr oder\nRettung, Rettung eines Menschen, Blut-\nspende, berufliche Kurse, Betriebsrat.\nBehandlung: Krankenkasse.", .ende, "NOR40264390", l175 `gleichgestellt⟩
   | .weiter => ⟨"weg-pause", "Unfall am Weg oder in der Pause:\nweiter im zweiten Bild.", .ende, "NOR40264390", l175 `wegGeschuetzt⟩
   | .nachfragen => ⟨"offen", "Offen: Melden Sie den Unfall sofort\n(Firma, Arzt) und stellen Sie den\nAntrag bei der Unfallversicherung\n(AUVA). Arbeiterkammer fragen.", .ende, "NOR40264390", l175 `arbeitsunfall⟩
 
@@ -173,7 +173,7 @@ def Blatt.kasten : Blatt → Kasten
 
 /-- Lage zur Rente; alles darf unbekannt sein. -/
 structure LageR where
-  /-- Schüler, Studierende, Kindergartenkind (außer vorgeschriebenes Praktikum) oder Einzelfall-Berufskrankheit? -/
+  /-- Unfall beim Besuch von Schule, Universität oder Kindergarten (§ 203 Abs 2, `strengeSchwelleUnfall`) oder Berufskrankheit, die nicht auf der Liste steht? -/
   streng : Wertung
   /-- Über drei Monate hinaus mindestens 20 Prozent gemindert? -/
   ab20 : Wertung
@@ -190,14 +190,14 @@ def renteFrage (id text : String) (wert : LageR → Wertung) : Baum LageR BlattR
   .fragen2 id text wert "NOR40121022" (l203 `anspruch) .offen (.blatt .rente) (.blatt .keine)
 
 def renteBaum : Baum LageR BlattR :=
-  .fragen3 "streng" "Sind Sie Schüler, Studentin oder im\nKindergarten (nicht: Pflichtpraktikum),\noder ist es eine Krankheit, die nicht\nauf der Berufskrankheiten-Liste steht?" LageR.streng "NOR40121022" (l203 `mindestgrad)
+  .fragen3 "streng" "Ist der Unfall beim Besuch von Schule,\nUni oder Kindergarten passiert (nicht: Job,\nLehre, Pflichtpraktikum), oder ist es eine\nKrankheit, die nicht auf der Berufs-\nkrankheiten-Liste steht?" LageR.streng "NOR40121022" (l203 `mindestgrad)
     (renteFrage "mde50" "Sind Sie länger als drei Monate nach\ndem Unfall um mindestens die Hälfte\nweniger erwerbsfähig? (Gutachten)" LageR.ab50)
     (renteFrage "mde20" "Sind Sie länger als drei Monate nach\ndem Unfall um mindestens ein Fünftel\nweniger erwerbsfähig? (Gutachten)" LageR.ab20)
     (.blatt .offen)
 
 def BlattR.kasten : BlattR → Kasten
-  | .rente => ⟨"rente", "Versehrtenrente für die Dauer der\nMinderung. Ohne Antrag oder Meldung\nbinnen 2 Jahren erst ab Antrag.\nKlage gegen den Bescheid: 4 Wochen.", .ende, "NOR40121022", l203 `anspruch⟩
-  | .keine => ⟨"keine-rente", "Keine Rente. Die Behandlung bleibt.\nWird es schlechter, neu beantragen.\nGegen einen Bescheid: 4 Wochen\nKlagefrist.", .ende, "NOR40121022", l203 `anspruch⟩
+  | .rente => ⟨"rente", "Versehrtenrente für die Dauer der\nMinderung. Antrag oder Feststellung\nbinnen 2 Jahren: ab Beginn des An-\nspruchs. Nur Unfallmeldung: ab deren\nEinlangen. Sonst ab dem Antrag.\nKlage gegen den Bescheid: 4 Wochen.", .ende, "NOR40121022", l203 `anspruch⟩
+  | .keine => ⟨"keine-rente", "Keine Rente. Mehrere Unfälle zusammen\nab einem Fünftel (in den Sonderfällen\nder Hälfte): Gesamtrente. Wird es\nschlechter, neu beantragen.\nGegen einen Bescheid: 4 Wochen Klage.", .ende, "NOR40121022", l203 `anspruch⟩
   | .offen => ⟨"rente-offen", "Offen: Stellen Sie den Antrag bei der\nUnfallversicherung und lassen Sie den\nGrad begutachten. Frist im Bescheid\nbeachten.", .ende, "NOR40121022", l203 `anspruch⟩
 
 def artDiagramm : Diagramm :=
@@ -207,7 +207,7 @@ def unterwegsDiagramm : Diagramm :=
   zeichnen "Unfall am Weg oder in der Pause: War es ein Arbeitsunfall?\nUnsicher? Melden Sie den Unfall trotzdem sofort." Blatt.kasten unterwegsBaum
 
 def renteDiagramm : Diagramm :=
-  zeichnen "Was steht mir zu? Behandlung: zuerst die Krankenkasse, die Unfallversicherung ergänzt.\nMelden: Der Arbeitgeber meldet binnen 5 Tagen ab mehr als 3 Tagen Arbeitsunfähigkeit." BlattR.kasten renteBaum
+  zeichnen "Was steht mir zu? Behandlung: zuerst die Krankenkasse, die Unfallversicherung ergänzt.\nMelden: Der Arbeitgeber meldet Unfälle mit mehr als 3 Tagen Arbeitsunfähigkeit binnen 5 Tagen." BlattR.kasten renteBaum
 
 /-! ## Vergleich mit dem Modell -/
 
@@ -257,6 +257,16 @@ theorem au_rente_wie_modell (streng : Bool) (grad : Nat) :
   rw [e]
   unfold Versehrtenrente.anspruch Versehrtenrente.mindestgrad
   cases streng <;> simp <;> omega
+
+/-- **Satz:** Die erste Rentenfrage fragt nach der Versicherung, aus der der Unfall stammt, nicht nach der Person (§ 203 Abs 2): Ein Unfall im Job
+    (auch eines Studierenden oder Lehrlings) gibt ab 20 Prozent Rente, einer beim Uni-Besuch erst ab 50; die vorgeschriebene Praxis zählt wie der Job. -/
+theorem au_schwelle_wie_modell :
+    auswerten ⟨.ofBool (Versehrtenrente.strengeSchwelleUnfall false false), .ja, .nein⟩ renteBaum = .rente ∧
+    Versehrtenrente.anspruch (Versehrtenrente.strengeSchwelleUnfall false false) 30 4 = true ∧
+    auswerten ⟨.ofBool (Versehrtenrente.strengeSchwelleUnfall true false), .ja, .nein⟩ renteBaum = .keine ∧
+    Versehrtenrente.anspruch (Versehrtenrente.strengeSchwelleUnfall true false) 30 4 = false ∧
+    Versehrtenrente.strengeSchwelleUnfall true true = false := by
+  decide
 
 /-- **Satz:** Ohne Anspruch aus der Krankenversicherung gibt die Unfallversicherung Heilbehandlung (§ 191 Abs 1), mit vollem Anspruch nicht. -/
 theorem au_heilbehandlung_wie_modell :
@@ -310,7 +320,7 @@ theorem au_kanten :
       ["wo|bei der\nArbeit|dienst", "dienst|ja|au", "dienst|nein|nicht-dienst", "wo|Homeoffice,\nTelearbeit|teld", "teld|ja|au", "teld|nein|telort",
        "telort|ja|tel-wege", "telort|nein|tel-weit", "wo|am Weg oder\nin der Pause|weg-pause", "wo|Freizeit|freizeit", "wo|weiß nicht|offen"] ∧
     (unterwegsDiagramm.kanten.map fun k => k.von ++ "|" ++ k.beschriftung ++ "|" ++ k.nach) =
-      ["unterwegs|am Weg|weg", "weg|Weg zur oder\nvon der Arbeit\n(auch Kind\nbringen)|au", "weg|privater\nUmweg|weg-privat",
+      ["unterwegs|am Weg|weg", "weg|Weg zur oder\nvon der Arbeit\n(auch Kind mit\nAufsicht\nbringen)|au", "weg|privater\nUmweg|weg-privat",
        "weg|Weg zum\nArzt|arzt", "arzt|ja|au", "arzt|nein|arzt-nein", "weg|weiß nicht,\ngemischt|offen", "unterwegs|in der\nPause|pause",
        "pause|Weg zum\nEssen nahe\noder heim|au", "pause|beim Essen\nnahe der\nArbeit|au", "pause|beim Essen\nzu Hause|pause-nein",
        "pause|weiter weg,\nnicht zu\nHause|pause-nein", "pause|weiß nicht|offen", "unterwegs|weiß nicht|offen"] ∧
