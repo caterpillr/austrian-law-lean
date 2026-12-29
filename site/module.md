@@ -5273,6 +5273,7 @@
 | [`TirVAG/Veranstalter.lean`](AustrianLawLean/TirVAG/Veranstalter.lean) | §§ 5, 6a, 16, 18 Tiroler Veranstaltungsgesetz 2003 | `dreimal_nie_verlaesslich`, `konzept_grenze`, `ordnerdienst_grenze` |
 | [`TirVAG/Vollzug.lean`](AustrianLawLean/TirVAG/Vollzug.lean) | §§ 8, 10, 25, 26, 32, 33 Abs 2 Tiroler Veranstaltungsgesetz (Zuständigkeit, Einstellung, Räumung, Auflagen, Verfall) | `einstellung_gruende`, `bezirk_schlaegt_gemeinde` |
 | [`TirWFG/Altfoerderungen.lean`](AustrianLawLean/TirWFG/Altfoerderungen.lean) | § 45 Abs 1 bis 5, 8, 9 TWFG 1991 | `regelQuelle`, `loeschungAlt`, `verwaltungskostenbeitrag` |
+| [`TirWFG/Ansuchen.lean`](AustrianLawLean/TirWFG/Ansuchen.lean) | §§ 19 bis 21 TWFG 1991 | `am_baubeginn_offen`, `sanierung_zwischen_offen`, `ansuchen_frueh_bleibt` |
 | [`TirWFG/Beihilfe.lean`](AustrianLawLean/TirWFG/Beihilfe.lean) | §§ 11, 17 Abs 4 TWFG 1991 | `anspruchsvoraussetzungen`, `ueber_viertel_immer_belastet`, `einstellungsGrund` |
 | [`TirWFG/Buergschaft.lean`](AustrianLawLean/TirWFG/Buergschaft.lean) | §§ 12, 22 TWFG 1991 | `rueckstandGedeckt`, `zahlungNachBedingung`, `vorrangEinraeumbar` |
 | [`TirWFG/Eigentum.lean`](AustrianLawLean/TirWFG/Eigentum.lean) | §§ 9 Abs 4, 25, 26, 33, 45 Abs 9 und 10 TWFG 1991 | `loeschungsAnspruch`, `nachlassHoechstens`, `beguenstigt_sperrt_fuenf_jahre` |
@@ -5281,7 +5282,9 @@
 | [`TirWFG/Gremien.lean`](AustrianLawLean/TirWFG/Gremien.lean) | §§ 37, 38, 40, 41, 42 TWFG 1991 | `vorschlagsrechte`, `beschlussfaehig`, `fachausschuss_ohne_vorsitz` |
 | [`TirWFG/Kreditbedingungen.lean`](AustrianLawLean/TirWFG/Kreditbedingungen.lean) | §§ 6, 23 Abs 3 und 4, 31, 32 TWFG 1991 | `kreditZulaessig`, `fixzins_ohne_deckel`, `hoechstsatz_negativer_euribor` |
 | [`TirWFG/Kuendigung.lean`](AustrianLawLean/TirWFG/Kuendigung.lean) | §§ 23, 24, 45 Abs 9 TWFG 1991 | `kuendigungsPflicht`, `faelligstellungMoeglich`, `vorwohnung_eigentum` |
+| [`TirWFG/Mietzins.lean`](AustrianLawLean/TirWFG/Mietzins.lean) | § 27 TWFG 1991 | `neu_vergeben_vier_nicht_drei`, `neuvermietung_mrg`, `gesamtbetrag_monoton` |
 | [`TirWFG/Nutzung.lean`](AustrianLawLean/TirWFG/Nutzung.lean) | § 18 Abs 3 bis 5 TWFG 1991 | `ausnahme_nie_ausgeschlossen`, `miete_ohne_staatsbuergerschaft` |
+| [`TirWFG/Sanierungsmiete.lean`](AustrianLawLean/TirWFG/Sanierungsmiete.lean) | § 28 Abs 2 bis 4 TWFG 1991 | `drei_viertel_genau`, `mehr_zustimmung_bindet`, `ohne_aufteilung_keine_bindung` |
 | [`TJG/Aufenthalt.lean`](AustrianLawLean/TJG/Aufenthalt.lean) | §§ 14, 16 TJG (Veranstaltungen, Gasträume, Nächtigung) | `kinder_begleitet_bis_24`, `gasthaus_kind_allein_nie` |
 | [`TKBG/Anmeldung.lean`](AustrianLawLean/TKBG/Anmeldung.lean) | § 22d TKBG (Tirol): Anmeldung für das Kinderbetreuungsjahr, Zeitfenster, Hortplätze, Meldewege | `hort_und_andere`, `maerz_nach_ende` |
 | [`TKBG/Aufnahme.lean`](AustrianLawLean/TKBG/Aufnahme.lean) | § 22e TKBG (Tirol): Fristen der Zuweisung, Verweigerung der Aufnahme, Reihung, Teilbesuch, Betriebskinder | `vorrang_antisymm`, `mahnung_muendlich` |

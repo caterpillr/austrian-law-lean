@@ -2932,6 +2932,7 @@ import AustrianLawLean.Fragen.TirGVBGEntlohnungssystem
 import AustrianLawLean.Fragen.TirGVBGTeilzeit
 import AustrianLawLean.Fragen.TirMindestsicherungVerfahren
 import AustrianLawLean.Fragen.TirWFGAlt
+import AustrianLawLean.Fragen.TirWFGMiete
 import AustrianLawLean.Fragen.Todeserklaerung
 import AustrianLawLean.Fragen.Tourismusabgaben
 import AustrianLawLean.Fragen.UebergangArbeitslosigkeitPension
@@ -6210,6 +6211,7 @@ import AustrianLawLean.TirVAG.Untersagung
 import AustrianLawLean.TirVAG.Veranstalter
 import AustrianLawLean.TirVAG.Vollzug
 import AustrianLawLean.TirWFG.Altfoerderungen
+import AustrianLawLean.TirWFG.Ansuchen
 import AustrianLawLean.TirWFG.Beihilfe
 import AustrianLawLean.TirWFG.Buergschaft
 import AustrianLawLean.TirWFG.Eigentum
@@ -6218,7 +6220,9 @@ import AustrianLawLean.TirWFG.Gleichstellung
 import AustrianLawLean.TirWFG.Gremien
 import AustrianLawLean.TirWFG.Kreditbedingungen
 import AustrianLawLean.TirWFG.Kuendigung
+import AustrianLawLean.TirWFG.Mietzins
 import AustrianLawLean.TirWFG.Nutzung
+import AustrianLawLean.TirWFG.Sanierungsmiete
 import AustrianLawLean.TJG.Aufenthalt
 import AustrianLawLean.TJG.Querschnitt
 import AustrianLawLean.TKBG.Anmeldung
