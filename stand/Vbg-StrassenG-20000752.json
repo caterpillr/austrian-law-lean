@@ -338,6 +338,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
+        "AustrianLawLean/VbgStrG/Maut.lean",
         "AustrianLawLean/VbgStrG/Pflichten.lean"
       ]
     },
@@ -512,8 +513,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-28",
       "dateien": [
-        "AustrianLawLean/VbgStrG/Widmung.lean",
-        "AustrianLawLean/VbgStrG/Gebuehren.lean"
+        "AustrianLawLean/VbgStrG/Gebuehren.lean",
+        "AustrianLawLean/VbgStrG/Maut.lean",
+        "AustrianLawLean/VbgStrG/Widmung.lean"
       ],
       "historisch": [
         "LVB40009691"
@@ -544,7 +546,12 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-28",
       "dateien": [
-        "AustrianLawLean/VbgStrG/Planung.lean"
+        "AustrianLawLean/VbgStrG/Planung.lean",
+        "AustrianLawLean/VbgStrG/Umgebungslaerm.lean"
+      ],
+      "historisch": [
+        "LVB40009706",
+        "LVB40041439"
       ]
     },
     {
@@ -558,7 +565,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-28",
       "dateien": [
-        "AustrianLawLean/VbgStrG/Gebuehren.lean"
+        "AustrianLawLean/VbgStrG/Gebuehren.lean",
+        "AustrianLawLean/VbgStrG/Maut.lean"
       ]
     },
     {
@@ -572,7 +580,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-28",
       "dateien": [
-        "AustrianLawLean/VbgStrG/Gebuehren.lean"
+        "AustrianLawLean/VbgStrG/Gebuehren.lean",
+        "AustrianLawLean/VbgStrG/Maut.lean"
       ]
     },
     {
@@ -586,7 +595,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-28",
       "dateien": [
-        "AustrianLawLean/VbgStrG/Gebuehren.lean"
+        "AustrianLawLean/VbgStrG/Gebuehren.lean",
+        "AustrianLawLean/VbgStrG/Maut.lean"
       ]
     },
     {
@@ -600,7 +610,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-28",
       "dateien": [
-        "AustrianLawLean/VbgStrG/Gebuehren.lean"
+        "AustrianLawLean/VbgStrG/Gebuehren.lean",
+        "AustrianLawLean/VbgStrG/Maut.lean"
       ]
     },
     {
@@ -614,7 +625,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-28",
       "dateien": [
-        "AustrianLawLean/VbgStrG/Gebuehren.lean"
+        "AustrianLawLean/VbgStrG/Gebuehren.lean",
+        "AustrianLawLean/VbgStrG/Maut.lean"
       ]
     },
     {
@@ -659,7 +671,126 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-28",
       "dateien": [
-        "AustrianLawLean/VbgStrG/Gebuehren.lean"
+        "AustrianLawLean/VbgStrG/Gebuehren.lean",
+        "AustrianLawLean/VbgStrG/Maut.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. StraßenG",
+      "gesetzesnummer": "20000752",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "40",
+      "dokumentnummer": "LVB40041435",
+      "hash": "sha256:df602144e15b32e8b3ad29b8440b5ce7ce7c41c6a3cbaa820cb1f6231bb72e3a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "historisch": [
+        "LVB40009698"
+      ],
+      "dateien": [
+        "AustrianLawLean/VbgStrG/Tunnel.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. StraßenG",
+      "gesetzesnummer": "20000752",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LVB40009666",
+      "hash": "sha256:937fde2021d53ce9d8f2f2eacb98a24493c706c8143f23f5fa241c043cd93b2e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/VbgStrG/Umgebungslaerm.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. StraßenG",
+      "gesetzesnummer": "20000752",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "53",
+      "dokumentnummer": "LVB40009703",
+      "hash": "sha256:82422d7f699aad49e40fa7fe62c44b8b594c659639ba0160a5e0a89de211da7c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/VbgStrG/Umgebungslaerm.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. StraßenG",
+      "gesetzesnummer": "20000752",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "54",
+      "dokumentnummer": "LVB40009704",
+      "hash": "sha256:f5d65c1ace6791741633505ae0b9091f95bb38c7b907e09cdcb8b1f462a11b33",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/VbgStrG/Umgebungslaerm.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. StraßenG",
+      "gesetzesnummer": "20000752",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "55",
+      "dokumentnummer": "LVB40042552",
+      "hash": "sha256:afc0af41be591765340ca261cf02fa5747d8d0b5148aa7e1d6bab87d70465c54",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/VbgStrG/Umgebungslaerm.lean"
+      ],
+      "historisch": [
+        "LVB40009705"
+      ]
+    },
+    {
+      "kurz": "Vbg. StraßenG",
+      "gesetzesnummer": "20000752",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "57",
+      "dokumentnummer": "LVB40009707",
+      "hash": "sha256:7aceee7442bec3f9d68ee90897bca094a6f184e1ebe57df1f5242703326a3a8f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/VbgStrG/Umgebungslaerm.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. StraßenG",
+      "gesetzesnummer": "20000752",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "58d",
+      "dokumentnummer": "LVB40044392",
+      "hash": "sha256:e7e4dbf3a8dd3b3333d05fad100c2a56f2c0032edf4647bcb1805d5462cd8690",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/VbgStrG/Maut.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. StraßenG",
+      "gesetzesnummer": "20000752",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "67",
+      "dokumentnummer": "LVB40042554",
+      "hash": "sha256:a6b20d5450f00674e7adcc0c1bd2b92d8d44cff7756d3a24f6425b59ce3ad958",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/VbgStrG/Umgebungslaerm.lean"
       ]
     }
   ],

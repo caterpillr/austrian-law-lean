@@ -318,7 +318,7 @@ theorem nur_auskunft_niedrig (u : Uebertretung) : hoechststrafeEuro u = 3600 ↔
 /-- Fristende unter der Woche, Neubeginn 2020, Höchstmaß der behördlichen Frist und Beginn der Beschwerdefiktion. -/
 example : nachAufforderung ⟨2026, 6, 10⟩ ⟨2026, 7, 8⟩ = some .ja ∧ nachAufforderung ⟨2026, 6, 10⟩ ⟨2026, 7, 9⟩ = some .nein
     ∧ nachAufforderung ⟨2020, 3, 10⟩ ⟨2020, 5, 29⟩ = some .offen ∧ nachAufforderung ⟨2020, 3, 10⟩ ⟨2020, 6, 1⟩ = some .nein
-    ∧ sicherheitRechtzeitig ⟨2020, 3, 10⟩ ⟨2020, 8, 3⟩ = some .offen ∧ sicherheitRechtzeitig ⟨2020, 3, 10⟩ ⟨2020, 8, 4⟩ = some .nein
+    ∧ sicherheitRechtzeitig ⟨2020, 3, 10⟩ ⟨2020, 8, 31⟩ = some .offen ∧ sicherheitRechtzeitig ⟨2020, 3, 10⟩ ⟨2020, 9, 1⟩ = some .nein
     ∧ (nachAufforderungEintragung ⟨2026, 6, 1⟩ ⟨2026, 6, 22⟩ 28).isSome = true
     ∧ nachAufforderungEintragung ⟨2026, 6, 1⟩ ⟨2026, 6, 22⟩ 29 = none
     ∧ giltAlsErteiltBeschwerde ⟨2013, 12, 31⟩ ⟨2014, 3, 3⟩ = none

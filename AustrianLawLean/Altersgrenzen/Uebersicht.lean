@@ -174,6 +174,7 @@ import AustrianLawLean.FSG.Anhaenger2
 import AustrianLawLean.FSG.Fahrpruefer34
 import AustrianLawLean.FSG.Mindestalter6
 import AustrianLawLean.FSG.Moped18
+import AustrianLawLean.OoeLVBG.KarenzurlaubPflege
 import AustrianLawLean.FSG.AndereDokumente32
 import AustrianLawLean.FSG.AuslaendischerFuehrerschein23
 
@@ -442,6 +443,7 @@ inductive Zeile
   | jungfamilieWien
   | arbeitslos39
   | ivfFrau
+  | ooeKarenzPflegeKind
   | eizellenDritter
   | wehrpflichtEnde
   | arbeitslos52
@@ -463,6 +465,7 @@ inductive Zeile
 
 /-- Das Alter jeder Zeile in vollendeten Jahren (bei einer Spanne der früheste Wert). -/
 def alter : Zeile → Nat
+  | .ooeKarenzPflegeKind => 40
   | .ungeboren => 0
   | .kleinkindgruppeSbg => 1
   | .karenz => 2
@@ -789,7 +792,7 @@ def nurAlter : Zeile → Bool
   | .selbstPension | .alkohol | .waehlenEU | .waehlenLandtag | .gemeindeWaehlen | .gemeindeWaehlbar | .adoption | .bundespraesident | .zivildienstEnde | .wehrpflichtEnde | .schwerarbeit
   | .korridor | .regelpensionFrauen | .regelpensionMaenner | .waffenbesitzkarte | .waffeMitBewilligung
   | .lehrlingFahrschule | .lehrlingTheorie | .uebungsfahrt | .lehrlingPraxis
-  | .schilehrerTirol | .treiberJagd | .angelteichTirol | .polizeiHeimbringen | .fingerabdruckLoeschungKind | .fingerabdruckLoeschungAlter | .familienbeihilfeSchulstart | .karenz | .noeVaterKarenz | .familienbeihilfeStufe | .fischerkarte | .elternteilzeit | .tirHerabsetzungKind | .traktorMitfahren | .mopedMitfahren | .motorradMitfahren | .radKindersitz | .tretrollerAllein | .radfahrausweis | .pflegeSpital | .spitalSteiermarkGemeinde | .zuschussKaernten | .spitalSalzburgGemeinde | .radAllein | .rollschuheAllein | .fuhrwerkHof | .reitenHof | .zugmaschineLangsam | .reitenAllein | .fuhrwerkLenken | .feuerwerkF1 | .pflegeKind | .verfahrenSelbst | .schuelerkarte | .mindestsicherungTirol | .abstammungAuskunft | .idAustria | .piercing | .kindersitz | .feuerwehr | .jagdkarte | .tattoo | .schoenheit | .feuerwerkF2 | .betriebsratWaehlen | .volksbegehren | .sozialjahr | .kinderbetreuungTirol | .betriebsratWaehlbar | .gewerbe | .beamte | .wanderfuehrerVbg | .konzessionBergfuehrerVbg | .anwaerterVbg | .bergsportfuehrerSbg | .assistenzKinderbetreuungVbg | .sozialbetreuungSbg | .lebendspende | .sterbeverfuegung | .keimzellspende | .spitalsbeitrag | .feuerwerkF3 | .solarium | .landtagWaehlbar | .wetten | .bordellZutritt | .jungfamilieTirol | .jungfamilieWien | .berufsreife | .arbeitslosUnter25 | .geschworene | .sterilisation | .fahrpruefer | .mediator | .verjaehrung | .schulbeihilfe | .arbeitslos39 | .ivfFrau | .eizellenDritter | .arbeitslos52 | .nachtarbeitUntersuchung | .ivfPartner | .geschworeneEnde | .laienrichterArbeit | .laienrichterArbeitEnde | .beamteRuhestand | .radhelm | .staatsbuergerschaft | .ebikeHelm | .integrationskurs | .rollerHelm | .aufsichtRad | .nachtruhe | .unterhaltsvorschuss | .bestattung | .schilehrerKaernten | .schilehrerSalzburg | .studienberechtigungFH | .schischuleKaernten | .abfertigungSelbstkuendigung | .jugendvertrauensrat | .kleinkindgruppeSbg | .jugendlichenuntersuchung | .reserveOoe | .zugskommandantStmk | .reserveKaernten | .jungfamilieStmk | .heilbehelfeFrei | .zahnspange | .jugendfischerausweisVbg => false
+  | .schilehrerTirol | .treiberJagd | .angelteichTirol | .polizeiHeimbringen | .fingerabdruckLoeschungKind | .fingerabdruckLoeschungAlter | .familienbeihilfeSchulstart | .karenz | .noeVaterKarenz | .familienbeihilfeStufe | .fischerkarte | .elternteilzeit | .tirHerabsetzungKind | .traktorMitfahren | .mopedMitfahren | .motorradMitfahren | .radKindersitz | .tretrollerAllein | .radfahrausweis | .pflegeSpital | .spitalSteiermarkGemeinde | .zuschussKaernten | .spitalSalzburgGemeinde | .radAllein | .rollschuheAllein | .fuhrwerkHof | .reitenHof | .zugmaschineLangsam | .reitenAllein | .fuhrwerkLenken | .feuerwerkF1 | .pflegeKind | .verfahrenSelbst | .schuelerkarte | .mindestsicherungTirol | .abstammungAuskunft | .idAustria | .piercing | .kindersitz | .feuerwehr | .jagdkarte | .tattoo | .schoenheit | .feuerwerkF2 | .betriebsratWaehlen | .volksbegehren | .sozialjahr | .kinderbetreuungTirol | .betriebsratWaehlbar | .gewerbe | .beamte | .wanderfuehrerVbg | .konzessionBergfuehrerVbg | .anwaerterVbg | .bergsportfuehrerSbg | .assistenzKinderbetreuungVbg | .sozialbetreuungSbg | .lebendspende | .sterbeverfuegung | .keimzellspende | .spitalsbeitrag | .feuerwerkF3 | .solarium | .landtagWaehlbar | .wetten | .bordellZutritt | .jungfamilieTirol | .jungfamilieWien | .berufsreife | .arbeitslosUnter25 | .geschworene | .sterilisation | .fahrpruefer | .mediator | .verjaehrung | .schulbeihilfe | .arbeitslos39 | .ivfFrau | .eizellenDritter | .arbeitslos52 | .nachtarbeitUntersuchung | .ivfPartner | .geschworeneEnde | .laienrichterArbeit | .laienrichterArbeitEnde | .beamteRuhestand | .radhelm | .staatsbuergerschaft | .ebikeHelm | .integrationskurs | .rollerHelm | .aufsichtRad | .nachtruhe | .unterhaltsvorschuss | .bestattung | .schilehrerKaernten | .schilehrerSalzburg | .studienberechtigungFH | .schischuleKaernten | .abfertigungSelbstkuendigung | .jugendvertrauensrat | .kleinkindgruppeSbg | .jugendlichenuntersuchung | .reserveOoe | .zugskommandantStmk | .reserveKaernten | .jungfamilieStmk | .heilbehelfeFrei | .zahnspange | .jugendfischerausweisVbg | .ooeKarenzPflegeKind => false
   | _ => true
 
 /-- Ein Kind im Alter `n` in Ausbildung, ohne Hochschule. -/
@@ -1147,7 +1150,7 @@ def alleZeilen : List Zeile :=
    .motorradADirekt, .bus, .familienbeihilfeEnde, .freifahrtEnde, .fischereiausschussWien, .laienrichterArbeit, .familienbeihilfeBehindert, .waffenbesitzkarte, .adoption,
    .arbeitslosUnter25, .geschworene, .sterilisation, .mitversicherungEnde, .waisenpensionEnde, .fahrpruefer, .mediator, .verjaehrung,
    .studienbeihilfe, .bundespraesident, .zivildienstEnde, .grundwehrdienstEnde, .schulbeihilfe, .jungfamilieTirol, .jungfamilieStmk, .jungfamilieWien, .arbeitslos39,
-   .ivfFrau, .eizellenDritter, .wehrpflichtEnde, .arbeitslos52, .nachtarbeitUntersuchung, .ivfPartner, .schwerarbeit, .regelpensionFrauen, .abfertigungSelbstkuendigung,
+   .ivfFrau, .ooeKarenzPflegeKind, .eizellenDritter, .wehrpflichtEnde, .arbeitslos52, .nachtarbeitUntersuchung, .ivfPartner, .schwerarbeit, .regelpensionFrauen, .abfertigungSelbstkuendigung,
    .korridor, .regelpensionMaenner, .geschworeneEnde, .laienrichterArbeitEnde, .beamteRuhestand, .reserveOoe, .zugskommandantStmk, .reserveKaernten, .fingerabdruckLoeschungAlter]
 
 /-- Jede Zeile steht in `alleZeilen`, und zwar genau einmal. -/
@@ -1204,7 +1207,7 @@ theorem anzahl_mit18 : (zeilenIn .mit18).length = 44 := by decide +kernel
 theorem anzahl_von19bis28 : (zeilenIn .von19bis28).length = 31 := by decide +kernel
 
 /-- Zahl der Einträge im Abschnitt (Sprungleiste der Seite). -/
-theorem anzahl_ab30 : (zeilenIn .ab30).length = 27 := by decide +kernel
+theorem anzahl_ab30 : (zeilenIn .ab30).length = 28 := by decide +kernel
 
 /-- Die Abschnitte hintereinander sind genau die Tabelle: Jede Grenze steht in genau einem Abschnitt, keine fehlt, und die
 Reihenfolge bleibt. -/
@@ -1234,7 +1237,7 @@ def thema : Zeile → Thema
     .schischuleKaernten => .schuleAusbildung
   | .karenz | .noeVaterKarenz | .elternteilzeit | .tirHerabsetzungKind | .pflegeSpital | .spitalSteiermarkGemeinde | .spitalSalzburgGemeinde | .pflegeKind | .leichteArbeit | .dienstvertrag | .jugendlich |
     .betriebsratWaehlen | .sozialjahr | .kinderbetreuungTirol | .berufspilot | .betriebsratWaehlbar | .jugendvertrauensrat | .gewerbe | .beamte | .wanderfuehrerVbg | .konzessionBergfuehrerVbg | .anwaerterVbg | .bergsportfuehrerSbg | .assistenzKinderbetreuungVbg | .sozialbetreuungSbg | .arbeitsschutzEnde |
-    .nachtruhe | .linienpilot | .mediator | .nachtarbeitUntersuchung => .arbeit
+    .nachtruhe | .linienpilot | .mediator | .nachtarbeitUntersuchung | .ooeKarenzPflegeKind => .arbeit
   | .traktorMitfahren | .mopedMitfahren | .motorradMitfahren | .radKindersitz | .tretrollerAllein | .radfahrausweis | .radAllein | .rollschuheAllein | .radhelm | .kindersitz | .ebikeHelm | .moped | .motorradA1 | .traktor | .langsamFahrzeug | .dreiradB | .rollerHelm |
     .aufsichtRad | .fuhrwerkHof | .reitenHof | .zugmaschineLangsam | .reitenAllein | .fuhrwerkLenken | .lehrlingFahrschule | .l17 | .lehrlingTheorie | .uebungsfahrt | .lehrlingPraxis | .auto | .motorradA2 | .lkwC1 | .feuerwehrFuehrerschein | .motorradAVorbesitz | .alkoholKlasseF | .lkw | .motorradADirekt | .bus | .fahrpruefer | .mopedOhneEinwilligung | .auslandsFuehrerschein | .mopedGutachten | .mopedAlkohol => .verkehr
   | .behandlung | .piercing | .tattoo | .schoenheit | .tabak | .lebendspende | .sterbeverfuegung | .keimzellspende |
@@ -2530,6 +2533,13 @@ theorem zahnspange_bis :
     ASVG.Zahn153.spange ⟨2012, 3, 1⟩ ⟨2030, 2, 28⟩ ⟨2030, 2, 28⟩ ja = ja ∧
     ASVG.Zahn153.spange ⟨2012, 3, 1⟩ ((⟨2012, 3, 1⟩ : Datum).plusJahre (alter .zahnspange))
       ((⟨2012, 3, 1⟩ : Datum).plusJahre (alter .zahnspange)) ja = nein := by
+  decide +kernel
+
+/-- Oö. Landesdienst: Karenzurlaub zur Pflege eines behinderten Kindes längstens bis zum 40. Geburtstag (§ 49 Abs 1 Oö. LVBG);
+    geboren am 1. März 1987: am 28. Februar 2027 noch, am 1. März 2027 nicht mehr. -/
+theorem ooeKarenzPflegeKind_bis :
+    OoeLVBG.KarenzurlaubPflege.unter40 ⟨1987, 3, 1⟩ ⟨2027, 2, 28⟩ = ja ∧
+    OoeLVBG.KarenzurlaubPflege.unter40 ⟨1987, 3, 1⟩ ((⟨1987, 3, 1⟩ : Datum).plusJahre (alter .ooeKarenzPflegeKind)) = nein := by
   decide +kernel
 
 end AustrianLawLean.Altersgrenzen.Uebersicht

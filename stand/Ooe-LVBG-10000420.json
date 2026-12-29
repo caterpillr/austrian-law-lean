@@ -348,7 +348,8 @@
       "hash_stand": "2026-12-26",
       "land": "Oberösterreich",
       "dateien": [
-        "AustrianLawLean/OoeLVBG/Freistellungen.lean"
+        "AustrianLawLean/OoeLVBG/Freistellungen.lean",
+        "AustrianLawLean/OoeLVBG/KarenzurlaubPflege.lean"
       ]
     },
     {
@@ -683,6 +684,138 @@
       "hash_stand": "2026-12-28",
       "dateien": [
         "AustrianLawLean/OoeLVBG/Bezuege.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. LVBG",
+      "gesetzesnummer": "10000420",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "9a",
+      "dokumentnummer": "LOO40025408",
+      "hash": "sha256:46d92ea7aa69a0c1f6eae1179856623d763e2352a48a482f11775f5c79f0ede1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/OoeLVBG/Geschenke.lean"
+      ],
+      "historisch": [
+        "LOO40015965"
+      ]
+    },
+    {
+      "kurz": "Oö. LVBG",
+      "gesetzesnummer": "10000420",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "25b",
+      "dokumentnummer": "LOO40015967",
+      "hash": "sha256:2fd4c8af02752c03737436a0c29a53fd6c809b18ebedbf0ae8a42103d75b92fa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/OoeLVBG/Freijahr.lean"
+      ],
+      "historisch": [
+        "LOO40007969"
+      ]
+    },
+    {
+      "kurz": "Oö. LVBG",
+      "gesetzesnummer": "10000420",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "40",
+      "dokumentnummer": "LOO40003790",
+      "hash": "sha256:8eade67ba0c4f4ed00e313527efece8f64f2271f76e34f9534255494ef1164f0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/OoeLVBG/Urlaubsvorgriff.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. LVBG",
+      "gesetzesnummer": "10000420",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "43",
+      "dokumentnummer": "LOO12005967",
+      "hash": "sha256:74c2af74fecb3b757a016801981e9321e6d44d9da04831a4cb0a8cabe3af9fa7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/OoeLVBG/Urlaubsvorgriff.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. LVBG",
+      "gesetzesnummer": "10000420",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "49",
+      "dokumentnummer": "LOO40011662",
+      "hash": "sha256:f3456590a9d4cedd88c96c71a0c3a89fbc5b6c76897f25e60413f3d431f0751d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/OoeLVBG/KarenzurlaubPflege.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. LVBG",
+      "gesetzesnummer": "10000420",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "73a",
+      "dokumentnummer": "LOO40012349",
+      "hash": "sha256:cf0b078bf51839097b1251a1719161767ffa7937063afb8c20b06cc7b4e61e0e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/OoeLVBG/KarenzurlaubPflege.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. LVBG",
+      "gesetzesnummer": "10000420",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "72a",
+      "dokumentnummer": "LOO40005768",
+      "hash": "sha256:de983f670f10fe9ba7e9c6fa0ed684b90aafed647e39dfd122eccb0a09452b0a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/OoeLVBG/Praktikum.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. LVBG",
+      "gesetzesnummer": "10000420",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "72b",
+      "dokumentnummer": "LOO40005769",
+      "hash": "sha256:1817aa29c26166660f5176695918815fb87eaec6fac4fa5752c898ce797bc7c0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/OoeLVBG/Praktikum.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. LVBG",
+      "gesetzesnummer": "10000420",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "72c",
+      "dokumentnummer": "LOO40000936",
+      "hash": "sha256:578d13295b0365d0105d4a05ad005ddd1dd2166532c4d33e4d7980127b182a87",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/OoeLVBG/Praktikum.lean"
       ]
     }
   ],

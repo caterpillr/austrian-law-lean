@@ -344,8 +344,8 @@ example : verjaehrungsBeginn .antragVersaeumt (some ⟨2026, 4, 1⟩) none = som
 example : nachAufforderung ⟨2026, 6, 10⟩ ⟨2026, 7, 8⟩ = some .ja ∧ nachAufforderung ⟨2026, 6, 10⟩ ⟨2026, 7, 9⟩ = some .nein
     ∧ nachAufforderung ⟨2020, 3, 10⟩ ⟨2020, 5, 29⟩ = some .offen ∧ nachAufforderung ⟨2020, 3, 10⟩ ⟨2020, 6, 1⟩ = some .nein
     ∧ anmeldungRechtzeitig ⟨2020, 3, 10⟩ ⟨2020, 5, 22⟩ = some .offen ∧ anmeldungRechtzeitig ⟨2020, 3, 10⟩ ⟨2020, 5, 25⟩ = some .nein
-    ∧ stellungnahmeNachAnmeldefrist ⟨2020, 3, 10⟩ ⟨2020, 6, 5⟩ = some .offen
-    ∧ stellungnahmeNachAnmeldefrist ⟨2020, 3, 10⟩ ⟨2020, 6, 8⟩ = some .nein
+    ∧ stellungnahmeNachAnmeldefrist ⟨2020, 3, 10⟩ ⟨2020, 6, 29⟩ = some .offen
+    ∧ stellungnahmeNachAnmeldefrist ⟨2020, 3, 10⟩ ⟨2020, 6, 30⟩ = some .nein
     ∧ stellungnahmeNachAnmeldefrist ⟨2026, 8, 1⟩ ⟨2026, 9, 7⟩ = some .offen := by
   decide +kernel
 

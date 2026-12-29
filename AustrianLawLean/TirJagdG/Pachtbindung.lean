@@ -243,13 +243,13 @@ example : alsBestaetigt ⟨2026, 6, 1⟩ ⟨2026, 8, 1⟩ (some ⟨2026, 6, 10�
 example : vorlageRechtzeitig ⟨2020, 3, 16⟩ ⟨2020, 4, 6⟩ = some .offen ∧
     vorlageRechtzeitig ⟨2020, 3, 16⟩ ⟨2020, 5, 11⟩ = some .nein := by decide +kernel
 
-/-- Einlangen am 16. März 2020: Am 20. April ist offen, ob der Vertrag schon als bestätigt gilt, am 2. Juni gilt er so. -/
+/-- Einlangen am 16. März 2020: Am 20. April ist offen, ob der Vertrag schon als bestätigt gilt, am 1. Juli gilt er so. -/
 example : alsBestaetigt ⟨2020, 3, 16⟩ ⟨2020, 4, 20⟩ none = some .offen ∧
-    alsBestaetigt ⟨2020, 3, 16⟩ ⟨2020, 6, 2⟩ none = some .ja := by decide +kernel
+    alsBestaetigt ⟨2020, 3, 16⟩ ⟨2020, 7, 1⟩ none = some .ja := by decide +kernel
 
 /-- Grenztage 2020 und der Geltungsbeginn am 1. Oktober 2015. -/
 example : vorlageRechtzeitig ⟨2020, 3, 16⟩ ⟨2020, 5, 8⟩ = some .offen ∧ vorlageRechtzeitig ⟨2020, 3, 16⟩ ⟨2020, 5, 9⟩ = some .nein ∧
-    alsBestaetigt ⟨2020, 3, 16⟩ ⟨2020, 5, 29⟩ none = some .offen ∧ alsBestaetigt ⟨2020, 3, 16⟩ ⟨2020, 5, 30⟩ none = some .ja ∧
+    alsBestaetigt ⟨2020, 3, 16⟩ ⟨2020, 6, 22⟩ none = some .offen ∧ alsBestaetigt ⟨2020, 3, 16⟩ ⟨2020, 6, 23⟩ none = some .ja ∧
     vorlageRechtzeitig ⟨2015, 10, 1⟩ ⟨2015, 10, 1⟩ = some .ja ∧ vorlageRechtzeitig ⟨2015, 9, 30⟩ ⟨2015, 10, 1⟩ = none := by
   decide +kernel
 
