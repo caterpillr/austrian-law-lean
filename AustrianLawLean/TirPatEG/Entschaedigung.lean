@@ -7,7 +7,7 @@ import AustrianLawLean.Grundlagen.Datum
 Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, geltende Fassung am 29. Dezember 2026 (Gesetzesnummer `20000122`): § 2 (`LTI40053869`, seit 30. Dezember 2025),
-§ 17 (`LTI40041796`, seit 1. Jänner 2019). Die Vorfassung des § 2 (`LTI40015487`, bis 29. Dezember 2025) ist nicht gelesen;
+§ 17 (`LTI40041796`, seit 1. Jänner 2019). Die Vorfassung des § 2 (bis 29. Dezember 2025) ist nicht gelesen;
 für Tage davor antwortet jede Funktion `offen`. Quelle: Rechtsinformationssystem des Bundes (RIS) bzw. Landesrecht Tirol,
 CC BY 4.0.
 
@@ -20,7 +20,7 @@ Richtlinien der Landesregierung (§ 4). Das Modell kennt deshalb keine Grenze un
 ## Geltungsbeginn
 
 Das Gesetz tritt mit dem Ablauf des Tages der Kundmachung in Kraft (§ 17 Abs 1). Die Fassung des § 2 gilt laut RIS seit 30. Dezember 2025
-(`LTI40053869`; die Vorfassung `LTI40015487` ist nicht gelesen), die des § 17 seit 1. Jänner 2019 (`LTI40041796`). Davor antworten die Funktionen mit Stichtag
+(`LTI40053869`; die Vorfassung ist nicht gelesen), die des § 17 seit 1. Jänner 2019 (`LTI40041796`). Davor antworten die Funktionen mit Stichtag
 `offen`. Die Übergangsregel des § 17 Abs 2 (Schäden nach dem 31. Dezember 2000) gilt für alle Fälle; sie steht in `schadenNachStichtag`.
 Gelesen: §§ 2, 17 samt Anmerkungen.
 

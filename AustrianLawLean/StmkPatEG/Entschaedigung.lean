@@ -8,7 +8,7 @@ import AustrianLawLean.Grundlagen.Fristende
 Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, geltende Fassung am 29. Dezember 2026 (Gesetzesnummer `20000022`): § 3 (`LST40020014`, seit 9. Juni 2016), § 5
-(`LST40020016`, seit 9. Juni 2016). Die Vorfassungen (`LST40000188`, `LST40000190`, bis 8. Juni 2016) sind nicht gelesen; für Tage
+(`LST40020016`, seit 9. Juni 2016). Die Vorfassungen (bis 8. Juni 2016) sind nicht gelesen; für Tage
 davor antwortet jede Funktion `offen`. Quelle: Rechtsinformationssystem des Bundes (RIS) bzw. Landesrecht Steiermark, CC BY 4.0.
 
 **Was nicht modelliert ist.** Die Entscheidung über die Höhe nach schadenersatzrechtlichen Grundsätzen (§ 3 Abs 2 Satz 2) und die
