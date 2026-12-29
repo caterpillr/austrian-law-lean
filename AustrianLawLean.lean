@@ -2578,6 +2578,7 @@ import AustrianLawLean.Fragen.RuecktrittFreieTage
 import AustrianLawLean.Fragen.RufbereitschaftUndStundenaufzeichnung
 import AustrianLawLean.Fragen.Sammlungen
 import AustrianLawLean.Fragen.SammlungenPflichten
+import AustrianLawLean.Fragen.Sanitaetsberufe
 import AustrianLawLean.Fragen.SbgLandesbedienstete
 import AustrianLawLean.Fragen.SbgLandesdienstAuszeiten
 import AustrianLawLean.Fragen.SbgVeranstaltungsrecht
@@ -4108,6 +4109,8 @@ import AustrianLawLean.LTWO.Ausschluss
 import AustrianLawLean.LTWO.Mandate
 import AustrianLawLean.LWKammer.Landarbeiterkammer
 import AustrianLawLean.LWKammer.Umlage
+import AustrianLawLean.MABG.Ausbildung
+import AustrianLawLean.MABG.Berechtigung
 import AustrianLawLean.MaklerG.Allgemein
 import AustrianLawLean.MaklerG.Beendigung
 import AustrianLawLean.MaklerG.Gesetzeskopf
@@ -4133,6 +4136,8 @@ import AustrianLawLean.MinBestG.Ergaenzungssteuer
 import AustrianLawLean.MinStG.Agrardiesel
 import AustrianLawLean.MinStG.Steuersaetze
 import AustrianLawLean.MinStG.Steuerschuld
+import AustrianLawLean.MMHmG.Ausbildung
+import AustrianLawLean.MMHmG.Berechtigung
 import AustrianLawLean.MRG.AbgabenrechtlicheVorschriften
 import AustrianLawLean.MRG.Abloese
 import AustrianLawLean.MRG.AbrechnungUntermietzins
@@ -4199,6 +4204,7 @@ import AustrianLawLean.MTDG.Kompetenzen
 import AustrianLawLean.MTDG.Notfall
 import AustrianLawLean.MTDG.Pflichten
 import AustrianLawLean.MTDG.Vorbehalt
+import AustrianLawLean.MusThG.Berechtigung
 import AustrianLawLean.NAeG.Namensaenderung
 import AustrianLawLean.NAG.DauerFamilie
 import AustrianLawLean.NAG.Meldungen
