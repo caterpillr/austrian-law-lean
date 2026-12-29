@@ -54,7 +54,7 @@ Klasse 1: 3 (Befunde 1 bis 3). Klasse 2: 5 (Befunde 4 bis 8). Klasse 3: 3. Klass
 |---|---|
 | 1 Duldung Stmk. | behoben: `Strafe.nichtGeregelt` (W-Sicht offen) für die Duldung im Stmk.-Modul; Kopf und Docstrings berichtigt, „gleich“ nur für Beträge |
 | 2 Tätigkeitsende ohne Datum | behoben: `taetigkeitVorInkraftBeendet` gibt `nein`, wenn die Wertung `nein` ist; Beispiel ergänzt |
-| 3 § 22 Abs 1 VStG | nicht übernommen: Die Lesart, ob der Entfall des Vorbehalts „anderes bestimmen“ ist, bleibt `offen` (AGENTS: offene Lesarten nicht im Code entscheiden). Die Gegenlesart (Vorbehalt gilt nach § 22 Abs 1 VStG) steht im Befund; für eine Entscheidung fehlen die Materialien zur Novelle LGBl. Nr. 87/2013 |
+| 3 § 22 Abs 1 VStG | übernommen (zweite Durchsicht): Das Stmk. UHG bestimmt seit 2014 nichts anderes, also gilt der Vorbehalt des § 22 Abs 1 VStG; der Parameter `lesart` ist entfallen, die Frage wird mit „Nein“ beantwortet. Die Materialien zu LGBl. Nr. 87/2013 sind nicht gelesen |
 | 4 Befund widerspricht Code | behoben: Tat- und Rechtsfrage getrennt (`tat`, `gerichtlich`, `lesart`); Befund neu gefasst |
 | 5 Tatzeit | behoben: Tatzeit wirkt im Stmk. über `vorbehaltGilt`; Kopf nennt § 1 Abs 2 VStG |
 | 6 Frage „Stilllegung nicht geklärt“ | behoben: Eingabe `some ⟨2009,12,31⟩` mit `.offen` |
@@ -63,4 +63,6 @@ Klasse 1: 3 (Befunde 1 bis 3). Klasse 2: 5 (Befunde 4 bis 8). Klasse 3: 3. Klass
 | 9 widersprüchliche Vergleichsaussagen | behoben: „nicht verglichen“ gestrichen, Fassungen 2010/2012/2014 verglichen |
 | 10 § 5 Abs 4 statt Abs 7 | behoben: „§ 5 Abs 7“ |
 | 11 Grenzbeispiele Stmk. 2040 | behoben: zwei Beispiele im Stmk.-Modul |
-| 12 „in der Sache gleich“, § 2 Abs 2 Bgld. | „Lesart“ ergänzt; § 2 Abs 2 Bgld. nicht vorhanden (geprüft: die Phrase fehlt im Bgld.-Text), daher nur für Stmk. genannt |
+| 12 „in der Sache gleich“, § 2 Abs 2 Bgld. | „Lesart“ ergänzt; § 2 Abs 2 steht auch im Bgld. UHG (mit „oder eine nicht klar abgegrenzte sonstige Schädigung“), jetzt für beide unter „Nicht modelliert“ genannt |
+
+Die Zeilen 4 und 5 sind durch die geänderte Erledigung von Befund 3 überholt: `lesart` und `vorbehaltGilt` gibt es nicht mehr, der Tag der Tat ist ohne Bedeutung.

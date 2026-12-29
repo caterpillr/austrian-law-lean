@@ -68,9 +68,9 @@ des Stmk. UHG, nicht die Übergangsregel.
   des Landes den Verschiebungsrahmen vorgibt.
 * Anhang 1 (Tätigkeiten): eine Liste mit Rechtsfolge; nicht als Daten abgebildet.
 * Die Strafhöhe innerhalb des Rahmens (§ 19 VStG) und die Verjährung der Verwaltungsübertretung.
-* Stmk. § 2 Abs 2: Bei einer nicht klar abgegrenzten Verschmutzung ist das Gesetz „nur dann anzuwenden, wenn ein ursächlicher Zusammenhang
-  zwischen dem Schaden und den Tätigkeiten einzelner Betreiberinnen/Betreiber festgestellt werden kann“. Das ist eine notwendige Bedingung, die im Modell als
-  Eingabe fehlt; die Anwendbarkeit hier ist daher nur die zeitliche Frage nach § 17.
+* Bgld. § 2 Abs 2 und Stmk. § 2 Abs 2: Bei einer nicht klar abgegrenzten Verschmutzung (Bgld. auch: sonstigen Schädigung) ist das
+  Gesetz nur anzuwenden, wenn ein ursächlicher Zusammenhang zwischen dem Schaden und den Tätigkeiten einzelner Betreiber festgestellt werden
+  kann. Diese notwendige Bedingung fehlt im Modell als Eingabe; die Anwendbarkeit hier ist daher nur die zeitliche Frage (§ 16 bzw. § 17).
 * Das Verhältnis zum Bundes-UHG (B-UHG), auf das beide Gesetze an einzelnen Stellen verweisen (etwa Bgld. § 5 Abs 7),
   ist nicht geprüft.
 * Verfolgungsverjährung (§ 31 VStG; seit 1. Juli 2013 ein Jahr bis zur Verfolgungshandlung, drei Jahre bis zur
