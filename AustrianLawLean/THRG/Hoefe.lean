@@ -22,10 +22,10 @@ wenn der Anerbe nach dem Inkrafttreten überträgt (Art. 2 Z 2 Abs 2). Die model
 * `sofortFaelligW`: die sofortige Fälligkeit bei Veräußerung vor Ablauf der Frist, außer an Ehegatte, Elternteil oder Kind (§ 22 Abs 3).
 * `versorgungMinderjaehrigW`: die Versorgung minderjähriger Nachkommen „bis zu ihrer Selbsterhaltungsfähigkeit, längstens aber bis zum Eintritt der
   Volljährigkeit“ (§ 23 Abs 1).
-* `nachtragPflicht`: die Nachtragserbteilung (§ 25 Abs 1 bis 4; Verwendung für Grundstücke, die der Bewirtschaftung dienen, als Eingabe; § 25 Abs 5
-  Antragsrecht als Eingabe).
+* `nachtragPflicht`: die Nachtragserbteilung (§ 25 Abs 1 bis 4; Verwendung für Grundstücken, die der Bewirtschaftung dienen, als Eingabe). § 25 Abs 5
+  (Antragsrecht) ist nicht modelliert.
 
-Die Zehnjahresfrist, der Mehrbetrag und das Erlöschen des Antragsrechts sind dieselben wie im Anerbengesetz und im Kärntner Erbhöfegesetz; sie stehen
+Die Zehnjahresfrist, der Mehrbetrag und das Erlöschen des Antragsrechts sind dieselben wie im Kärntner Erbhöfegesetz; sie stehen
 im gemeinsamen Modul `Hoefe/Gemeinsam.lean`.
 
 ## Annahmen
@@ -39,13 +39,15 @@ im gemeinsamen Modul `Hoefe/Gemeinsam.lean`.
 
 ## Befunde
 
-* **Anders als im Anerbengesetz verlangt das Tiroler Gesetz für die Verwendung des Mehrbetrags keine „gleichwertigen“ Grundstücke.** § 25 Abs 4 Z 1 nennt
-  „Grundstücke, die der Bewirtschaftung des Hofes dienen“ oder die Erhaltung der Leistungsfähigkeit. Die Eingabe `verwendet` zählt nur solche Verwendungen.
+* **Das Tiroler Gesetz verlangt für die Verwendung des Mehrbetrags keine „gleichwertigen“ Grundstücke.** § 25 Abs 4 Z 1 nennt
+  „Grundstücken, die der Bewirtschaftung des Hofes dienen“ oder die Erhaltung der Leistungsfähigkeit. Die Eingabe `verwendet` zählt nur solche Verwendungen.
 * **COVID-19 (2020-03-22 bis 2020-04-30):** Die Fristen dieser Regeln sind solche des materiellen Rechts; die Hemmungsregeln der COVID-19-Gesetze sind hier nicht angewandt, Fristen, die in diese Zeit fielen, sind nicht geprüft.
-* **Die Versorgung endet mit der Volljährigkeit, auch wenn der Nachkomme sich noch nicht selbst erhält.** Am Tag des 18. Geburtstags endet sie (`versorgungW`,
-  Beispiel unten). Ob die Nachkommen „auf dem Hof aufwachsen“, ist eine Tatsache, die das Modell nicht prüft.
+* **Die Versorgung nach Abs 1 endet mit der Volljährigkeit, auch wenn der Nachkomme sich noch nicht selbst erhält.** Am Tag des 18. Geburtstags endet sie
+  (`versorgungW`, Beispiel unten). Abs 2 (volljährige Nachkommen mit schwerer Beeinträchtigung, soweit der Hof es leisten kann) ist nicht modelliert; für
+  sie gibt die Funktion `nein`, das ist nicht die Antwort des Gesetzes. Ob die Nachkommen „auf dem Hof aufwachsen“, ist eine Tatsache, die das Modell
+  nicht prüft.
 * **Die Stundung kann nicht gegen den Willen der Abfindungsberechtigten verlängert werden** (§ 22 Abs 1 Satz 3). Das Modell gibt für eine Frist über drei
-  Jahre `nein`; eine Verlängerung mit Zustimmung ist nicht gerechnet.
+  Jahre `nein`, wenn das Gericht entscheidet; einigen sich die Miterben, gibt es `none` (keine gerichtliche Stundung).
 
 ## Nicht modelliert
 
@@ -54,19 +56,20 @@ im gemeinsamen Modul `Hoefe/Gemeinsam.lean`.
   ist eine Wertung), § 19 (Zurücktreten, Wahlrecht): Rangregeln und Wertungen.
 * § 20 und § 21 (Erbteilung, Übernahmswert, Zugehör): billiges Ermessen und Schätzung.
 * § 24 (Ausgedinge und Fruchtgenuss des überlebenden Ehegatten): Wertungen und Fristen bis zur Volljährigkeit des Anerben (in § 24 Abs 2 bis dahin; im
-  Anerbengesetz bis zum 25. Lebensjahr, siehe dort).
+  Anerbengesetz bis zum 25. Lebensjahr; dieses Gesetz ist nicht in diesem Paket).
 * § 25 Abs 2 (Zwangsversteigerung) und § 26 (Verfügungsfreiheit, Pflichtteil, gewillkürte Erbfolge): Verweise und Wertungen.
 * § 27 (Gemeindewälder, Fideikommiss und Lehen), § 28 (Wirksamkeit mit der Eröffnung des Grundbuchs, alte Vorschriften), § 29 (Vollziehung): ohne
   Rechtsfolge für den Einzelfall.
 
 ## Rechtsprechung
 
-Abfrage `judikatur "Tiroler Höferechtsgesetz"` im RIS: keine Rechtssätze zu diesem Gesetz (Verwaltungsgerichtshof, Landesverwaltungsgericht,
-Verfassungsgerichtshof). Justiz-Entscheidungen zu § 22, § 23 und § 25 sind in dieser Sitzung nicht gelesen; die Lesarten oben sind als Annahmen genannt.
-Die Nachtragserbteilung ist gemeinsam mit dem Kärntner und dem Anerbengesetz geregelt; ihre Rechtsprechung steht dort (`Hoefe/Gemeinsam.lean`).
+Abfrage `judikatur "Tiroler Höferechtsgesetz"` im RIS: keine Rechtssätze im Verwaltungsgerichtshof, Landesverwaltungsgericht und Verfassungsgerichtshof.
+In der Justiz gibt es Rechtssätze unter der Kurzbezeichnung „Tir HöfeG“ (RS0128826, RS0128827 zu § 25, im Review genannt); sie sind in dieser Fassung nicht
+gelesen. Die Lesarten oben sind deshalb Annahmen; die Nachtragserbteilung ist gemeinsam mit dem Kärntner Gesetz geregelt (`Hoefe/Gemeinsam.lean`).
 
 Keine Rechtsauskunft. Siehe README.
 -/
+-- Modultabelle: §§ 22, 23, 25 Tiroler Höferechtsgesetz (Stundung, Versorgung, Nachtragserbteilung) | `stundungW`, `nachtragPflicht`
 
 namespace AustrianLawLean.THRG.Hoefe
 
@@ -74,9 +77,10 @@ open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Hoefe.Gemeinsam
 
-/-- Die Stundung der Abfindung (§ 22 Abs 1 Satz 2) bis `ende`; höchstens drei Jahre ab der Rechtskraft der Einantwortung. -/
-def stundungW (antrag : Wertung) (ende rechtskraft : Datum) : Wertung :=
-  mitFassung rechtskraft (stundungZulaessigW antrag ende rechtskraft)
+/-- Die Stundung der Abfindung (§ 22 Abs 1 Satz 2) bis `ende`; höchstens drei Jahre ab der Rechtskraft der Einantwortung. Nur wenn sich die Miterben nicht
+    einigen (`mangelsEinigung`); sonst `none`. -/
+def stundungW (mangelsEinigung : Bool) (antrag : Wertung) (ende rechtskraft : Datum) : Option Wertung :=
+  if mangelsEinigung then some (mitFassung rechtskraft (stundungZulaessigW antrag ende rechtskraft)) else none
 
 /-- Werden die Ansprüche sofort fällig (§ 22 Abs 3)? Ja, bei Veräußerung vor Ablauf der Frist an jemand anderen als Ehegatte, Elternteil oder Kind. -/
 def sofortFaelligW (uebertragung frist : Datum) (anFamilie : Bool) : Wertung :=
@@ -96,14 +100,16 @@ def nachtragPflicht (tod volljaehrig uebertragung : Datum) (minderjaehrigBeiTod 
 
 /-! ## Beispiele -/
 
-example : stundungW .ja ⟨2029, 3, 2⟩ ⟨2026, 3, 2⟩ = .ja := by decide
-example : stundungW .ja ⟨2029, 3, 3⟩ ⟨2026, 3, 2⟩ = .nein := by decide
-example : stundungW .nein ⟨2029, 3, 2⟩ ⟨2026, 3, 2⟩ = .nein := by decide
-example : stundungW .ja ⟨2029, 3, 2⟩ ⟨2019, 5, 31⟩ = .offen := by decide
+example : stundungW true .ja ⟨2029, 3, 2⟩ ⟨2026, 3, 2⟩ = some .ja := by decide
+example : stundungW true .ja ⟨2029, 3, 3⟩ ⟨2026, 3, 2⟩ = some .nein := by decide
+example : stundungW true .nein ⟨2029, 3, 2⟩ ⟨2026, 3, 2⟩ = some .nein := by decide
+example : stundungW true .ja ⟨2029, 3, 2⟩ ⟨2019, 5, 31⟩ = some .offen := by decide
+example : stundungW false .ja ⟨2029, 3, 2⟩ ⟨2026, 3, 2⟩ = none := by decide
 
 example : sofortFaelligW ⟨2028, 6, 1⟩ ⟨2029, 3, 2⟩ false = .ja := by decide
 example : sofortFaelligW ⟨2028, 6, 1⟩ ⟨2029, 3, 2⟩ true = .nein := by decide
-example : sofortFaelligW ⟨2029, 3, 2⟩ ⟨2029, 3, 2⟩ false = .nein := by decide
+example : sofortFaelligW ⟨2029, 3, 3⟩ ⟨2029, 3, 2⟩ false = .nein := by decide
+example : sofortFaelligW ⟨2029, 3, 2⟩ ⟨2029, 3, 2⟩ false = .ja := by decide
 
 /-- Am Tag vor dem 18. Geburtstag ist der Nachkomme noch zu versorgen; am Geburtstag endet die Versorgung. -/
 example : versorgungMinderjaehrigW ⟨2008, 6, 15⟩ ⟨2026, 6, 14⟩ true .nein = .ja := by decide
