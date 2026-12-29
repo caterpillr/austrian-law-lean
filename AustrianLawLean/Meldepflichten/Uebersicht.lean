@@ -1,5 +1,4 @@
 import AustrianLawLean.GSG.Anwender
-import AustrianLawLean.SchFG.Untersuchung
 import AustrianLawLean.Umwelthaftung.Anwendung
 import AustrianLawLean.TBG.Meldeverordnung
 import AustrianLawLean.AIDSG.AIDS
@@ -988,10 +987,5 @@ theorem arbeit_heilvorkommen_indikationen :
 theorem arbeit_heilvorkommen_indikationen_tir :
     TirHKG.Heilvorkommen.indikationenAnzeigeRechtzeitig ⟨2027, 3, 2⟩ ⟨2027, 9, 2⟩ = some .ja ∧
     TirHKG.Heilvorkommen.indikationenAnzeigeRechtzeitig ⟨2027, 3, 3⟩ ⟨2027, 9, 2⟩ = some .nein := by decide +kernel
-
-/-- Zugelassenes Schiff oder Boot (§ 105 Abs 1 SchFG): Ein neuer Hauptwohnsitz ist unverzüglich anzuzeigen. -/
-theorem umzug_boot :
-    SchFG.Untersuchung.anzeigepflichtig ⟨2027, 1, 12⟩ .hauptwohnsitzOderSitz = some true ∧
-    SchFG.Untersuchung.anzeigepflichtig ⟨2027, 1, 12⟩ .andere = some false := by decide
 
 end AustrianLawLean.Meldepflichten.Uebersicht

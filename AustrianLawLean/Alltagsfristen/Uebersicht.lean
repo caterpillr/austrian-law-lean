@@ -59,7 +59,6 @@ import AustrianLawLean.VEG.Einziehung
 import AustrianLawLean.VwGVG.Beschwerde
 import AustrianLawLean.BgldSHG.Verfahren
 import AustrianLawLean.BUAG.Todesfall
-import AustrianLawLean.KtnStrG.Bewilligung
 import AustrianLawLean.BgldGlBG.Entschaedigung
 import AustrianLawLean.KtnLGlBG.Entschaedigung
 import AustrianLawLean.TirGlBG.Entschaedigung
@@ -283,7 +282,7 @@ Gelesen am 25. Dezember 2026 (RIS Justiz).
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Zeilen der Übersichtsseite Fristen im Alltag | `dauer_passt_ktn_pflege_lager`, `dauer_passt_patientenfonds`, `dauer_passt_landeskuendigung`, `dauer_passt_ooe_karenzurlaub_pflege`, `dauer_passt_ooe_freijahr`, `dauer_passt_katastrophenhilfe`, `dauer_passt_landesbewerbung`, `dauer_passt_ooeWasserAusnahme`, `dauer_passt_sbg_tageseltern`, `dauer_passt_jagd_widerspruch`, `dauer_passt_jagd_kaution`, `dauer_passt_karenz_kinderzulage`, `dauer_passt_karenz_spaeter_klima_zuschuss`, `dauer_passt_stmk_wohnbelege`, `sbg_kinderschutzkonzept_bestand`, `dauer_passt_vertragsbedienstete_laender`, `frei_passt_vertragsbedienstete_laender`, `dauer_passt_vbgBauschaden`, `dauer_passt_verwaltung`, `dauer_passt_gericht`, `dauer_passt_notweg`, `dauer_passt_neue`, `frei_passt_verwaltung`, `frei_passt_gericht`, `frei_passt_privatrecht`, `grenze_neue_zeilen`, `grenze_privatrecht`, `dauer_passt_firma`, `dauer_passt_elternschaft`, `dauer_passt_familienbeihilfe`, `wirkt_karenz_ablehnung`, `frei_passt_elternschaft`, `frei_passt_firma`, `jahresabschluss_covid_tabelle`, `jahresabschluss_covid_dauer`, `dauer_passt_behoerde_gericht`, `dauer_passt_versicherung`, `dauer_passt_wohnen`, `dauer_passt_arbeit_familie`, `dauer_passt_hinterbliebene`, `frei_passt_nachhol_behoerde`, `frei_passt_nachhol_privat`, `beispiel_voranmeldung`, `arbeitszeit_hinweise`, `wirkt_grundverkehr`, `frei_passt_grundverkehr`, `dauer_passt_schulwiderspruch`, `dauer_passt_schugbkvWiderspruch`, `dauer_passt_schugbkvFernbleiben`, `wirkt_theoriepruefung`, `wirkt_code111Anrechnung`, `wirkt_pruefungsabsage`, `dauer_passt_spital_tirol`, `dauer_passt_spital_zinsen`, `dauer_passt_wahl`, `wirkt_verlustbestaetigung`, `wirkt_auslandsfuehrerschein`, `wirkt_einreise`, `wirkt_internationaler_fuehrerschein`, `sozialversicherung_klage`, `dauer_passt_zivildienst_wetten_zufahrt`, `dauer_passt_stmk_bgld`, `dauer_passt_jagdschutz_gemeindegut`, `dauer_passt_strassenrecht`, `dauer_passt_sozialversicherung`, `dauer_passt_pensionsversicherung8`, `hinweise_pensionsstichtag`, `dauer_passt_stmk_gemeindedienst`, `dauer_passt_rhpg`, `dauer_passt_muster`, `dauer_passt_halbl`, `dauer_passt_orgh_aufrechnung`, `beispiel_arbeitslosKind`, `beispiel_wohnsitz`, `dauer_passt_ktn_strassenbeschwerde`
+-- Modultabelle: Zeilen der Übersichtsseite Fristen im Alltag | `dauer_passt_ktn_pflege_lager`, `dauer_passt_patientenfonds`, `dauer_passt_landeskuendigung`, `dauer_passt_ooe_karenzurlaub_pflege`, `dauer_passt_ooe_freijahr`, `dauer_passt_katastrophenhilfe`, `dauer_passt_landesbewerbung`, `dauer_passt_ooeWasserAusnahme`, `dauer_passt_sbg_tageseltern`, `dauer_passt_jagd_widerspruch`, `dauer_passt_jagd_kaution`, `dauer_passt_karenz_kinderzulage`, `dauer_passt_karenz_spaeter_klima_zuschuss`, `dauer_passt_stmk_wohnbelege`, `sbg_kinderschutzkonzept_bestand`, `dauer_passt_vertragsbedienstete_laender`, `frei_passt_vertragsbedienstete_laender`, `dauer_passt_vbgBauschaden`, `dauer_passt_verwaltung`, `dauer_passt_gericht`, `dauer_passt_notweg`, `dauer_passt_neue`, `frei_passt_verwaltung`, `frei_passt_gericht`, `frei_passt_privatrecht`, `grenze_neue_zeilen`, `grenze_privatrecht`, `dauer_passt_firma`, `dauer_passt_elternschaft`, `dauer_passt_familienbeihilfe`, `wirkt_karenz_ablehnung`, `frei_passt_elternschaft`, `frei_passt_firma`, `jahresabschluss_covid_tabelle`, `jahresabschluss_covid_dauer`, `dauer_passt_behoerde_gericht`, `dauer_passt_versicherung`, `dauer_passt_wohnen`, `dauer_passt_arbeit_familie`, `dauer_passt_hinterbliebene`, `frei_passt_nachhol_behoerde`, `frei_passt_nachhol_privat`, `beispiel_voranmeldung`, `arbeitszeit_hinweise`, `wirkt_grundverkehr`, `frei_passt_grundverkehr`, `dauer_passt_schulwiderspruch`, `dauer_passt_schugbkvWiderspruch`, `dauer_passt_schugbkvFernbleiben`, `wirkt_theoriepruefung`, `wirkt_code111Anrechnung`, `wirkt_pruefungsabsage`, `dauer_passt_spital_tirol`, `dauer_passt_spital_zinsen`, `dauer_passt_wahl`, `wirkt_verlustbestaetigung`, `wirkt_auslandsfuehrerschein`, `wirkt_einreise`, `wirkt_internationaler_fuehrerschein`, `sozialversicherung_klage`, `dauer_passt_zivildienst_wetten_zufahrt`, `dauer_passt_stmk_bgld`, `dauer_passt_jagdschutz_gemeindegut`, `dauer_passt_strassenrecht`, `dauer_passt_sozialversicherung`, `dauer_passt_pensionsversicherung8`, `hinweise_pensionsstichtag`, `dauer_passt_stmk_gemeindedienst`, `dauer_passt_rhpg`, `dauer_passt_muster`, `dauer_passt_halbl`, `dauer_passt_orgh_aufrechnung`, `beispiel_arbeitslosKind`, `beispiel_wohnsitz`
 
 namespace AustrianLawLean.Alltagsfristen.Uebersicht
 
@@ -306,7 +305,6 @@ inductive Zeile
   | sozialhilfeBeschwerdeBgld
   | sozialhilfeBescheidBgld
   | geldstrafeZahlen
-  | ktnStrassenBeschwerde
   | finanzamtBeschwerde
   | finanzamtVorlage
   | arbeitnehmerveranlagung
@@ -692,7 +690,6 @@ def dauer : Zeile → Dauer
   | .jahresabschlussVersammlung => .monate 8
   | .jahresabschlussEinreichen => .monate 9
   | .geldstrafeZahlen => .wochen 2
-  | .ktnStrassenBeschwerde => .wochen 4
   | .spitalRueckstandTirol => .wochen 2
   | .spitalZinsen => .wochen 6
   | .waehlerverzeichnisBerichtigung => .tage 30
@@ -1206,7 +1203,6 @@ def beginn : Zeile → Beginn
   | .allgemeineVerjaehrung => .nichtgebrauch
   | .jahresabschlussAufstellen | .jahresabschlussVersammlung | .jahresabschlussEinreichen => .geschaeftsjahrEnde
   | .geldstrafeZahlen => .rechtskraft
-  | .ktnStrassenBeschwerde => .zustellung
   | .lenkerauskunft => .zustellung
   | .abschleppen => .aufforderungAbholen
   | .kennzeichenHinterlegt => .hinterlegungKennzeichen
@@ -1443,7 +1439,7 @@ def frei : Zeile → Frei
   | .mieterKuendigung => .keine
   | .arbeitnehmerveranlagung | .kreditRuecktritt | .kuendigungsentschaedigung | .bbpgErhoehungAntrag => .nichtErfasst
   | .jahresabschlussVersammlung | .teilzeitAnkuendigen | .karenzAustritt | .bbpgVersorgungAntrag | .selbstKrankenNahtlos | .weiterPensionAntrag | .selbstGeringfuegigAntrag | .beitragGeringfuegig | .freiwilligeZwoelfMonate | .nachkaufZahlen | .nachentrichtung68aZahlen | .krankmeldung | .wiedereingliederungAntreten | .sbgWiedereingliederungAntreten | .seilbahnPruefung | .seilbahnPruefungVerlaengerung | .sbgPflegekarenzAntrag | .ooeKarenzurlaubPflegeAntrag | .ooeFreijahrAntrag => .offen
-  | .geldstrafeZahlen | .steuerNachzahlung | .finanzAufhebung | .ktnStrassenBeschwerde => .auchHeiligabend
+  | .geldstrafeZahlen | .steuerNachzahlung | .finanzAufhebung => .auchHeiligabend
   | .versaeumungWiderspruch | .exekutionEinspruch | .exekutionRekurs | .versRuecktritt | .erstpraemie | .folgepraemie | .versKlage | .versVerjaehrung | .wegBeschluss | .wegVerwaltung | .mietErsatz | .mieterAufwand | .vermieterSchaden | .aufteilung => .ohneHeiligabend
   | .abfertigungErklaerung | .bvKasseBeitritt | .bvKasseAufforderung | .abfertigungTod | .selbstKasseWaehlen | .selbstBeitragWeiter | .selbstFreiwillig | .selbstErklaerung => .ohneHeiligabend
   | .betretungsverbot | .beihilfeRueckwirkend | .vorlaeufigerFuehrerschein | .verlustBestaetigung | .weiterfahrenBefristung | .gutachtenAlter | .auslandsFuehrerschein | .auslandsFuehrerscheinEinreise | .auslandsFuehrerscheinLkw | .fuehrerscheinAblauf | .lenkberechtigungLkw | .internationalFuehrerschein | .uebungsfahrten => .keine
@@ -3273,15 +3269,5 @@ theorem kuranstalt_stellvertreter_fristen :
 theorem kuranstalt_altbewilligung_2030 :
     KHKG.Heilvorkommen.altbewilligungZuWiderrufen false false ⟨2030, 1, 1⟩ = some .nein ∧
     KHKG.Heilvorkommen.altbewilligungZuWiderrufen false false ⟨2030, 1, 3⟩ = some .ja := by decide +kernel
-
-/-- Kärnten, Beschwerde gegen eine Straßenbewilligung (§ 13 Abs 9 K-StrG): Bei Kundmachung am Freitag, 8. Jänner 2027, gilt der
-    Bescheid am 22. Jänner als zugestellt; der 19. Februar ist rechtzeitig, der 20. nicht. Endet die Frist an einem Samstag
-    (Kundmachung 9. Jänner), zählt der folgende Montag noch, der Dienstag nicht. -/
-theorem dauer_passt_ktn_strassenbeschwerde :
-    (KtnStrG.Bewilligung.beschwerdeEnde ⟨2027, 1, 8⟩).map (fun e =>
-      (e.rechtzeitig ((dauer .ktnStrassenBeschwerde).ab ⟨2027, 1, 22⟩).toTag, e.rechtzeitig (Datum.toTag ⟨2027, 2, 20⟩))) = some (.ja, .nein) ∧
-    (KtnStrG.Bewilligung.beschwerdeEnde ⟨2027, 1, 9⟩).map (fun e =>
-      (e.rechtzeitig (Datum.toTag ⟨2027, 2, 22⟩), e.rechtzeitig (Datum.toTag ⟨2027, 2, 23⟩))) = some (.ja, .nein) ∧
-    frei .ktnStrassenBeschwerde = .auchHeiligabend := by decide +kernel
 
 end AustrianLawLean.Alltagsfristen.Uebersicht
