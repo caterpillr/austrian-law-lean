@@ -1235,6 +1235,7 @@ import AustrianLawLean.BSpG.Konzession
 import AustrianLawLean.BSpG.Sicherstellung
 import AustrianLawLean.BSpG.Strafe
 import AustrianLawLean.BSpG.Zinsen
+import AustrianLawLean.BStFG.Schwellen
 import AustrianLawLean.BStMG.Mautprellerei
 import AustrianLawLean.BStMG.Mautschuldner
 import AustrianLawLean.BStMG.Vignette
@@ -1259,6 +1260,7 @@ import AustrianLawLean.BUAG.Urlaub
 import AustrianLawLean.BUAG.Urlaubsentgelt
 import AustrianLawLean.BUAG.Winterfeiertage
 import AustrianLawLean.BUAG.Zuschlaege
+import AustrianLawLean.BUHG.Anwendung
 import AustrianLawLean.Buschenschank.Fristen
 import AustrianLawLean.BVergG.Direktvergabe
 import AustrianLawLean.BVergG.Schwellenwerte
@@ -2807,6 +2809,7 @@ import AustrianLawLean.Fragen.SteuerbescheidAufheben
 import AustrianLawLean.Fragen.SteuerbescheidUndBuecher
 import AustrianLawLean.Fragen.SteuererklaerungUndBetriebspruefung
 import AustrianLawLean.Fragen.SteuerschuldUndRatenzahlung
+import AustrianLawLean.Fragen.StiftungUmwelthaftung
 import AustrianLawLean.Fragen.Strafprozess
 import AustrianLawLean.Fragen.StrafregisterAuskunft
 import AustrianLawLean.Fragen.Strafvollzug
