@@ -422,6 +422,7 @@ import AustrianLawLean.AlkStG.Steuer
 import AustrianLawLean.AlkStG.Steuerschuld
 import AustrianLawLean.Alltagsfristen.ASVG11
 import AustrianLawLean.Alltagsfristen.ASVG12
+import AustrianLawLean.Alltagsfristen.ASVG13
 import AustrianLawLean.Alltagsfristen.AtomHG
 import AustrianLawLean.Alltagsfristen.AVG
 import AustrianLawLean.Alltagsfristen.BAO
@@ -677,9 +678,11 @@ import AustrianLawLean.ASVG.Bescheid367
 import AustrianLawLean.ASVG.Dienstgeber35
 import AustrianLawLean.ASVG.Dienstgeberhaftung
 import AustrianLawLean.ASVG.Dienstgebermeldung34
+import AustrianLawLean.ASVG.DienstgeberRegress334
 import AustrianLawLean.ASVG.Eintreibung64
 import AustrianLawLean.ASVG.Entgelt49
 import AustrianLawLean.ASVG.Entziehung99
+import AustrianLawLean.ASVG.ErsatzVersicherungstraeger315
 import AustrianLawLean.ASVG.Ersatzzeiten227
 import AustrianLawLean.ASVG.Faelligkeit58
 import AustrianLawLean.ASVG.Formalversicherung21
@@ -702,6 +705,7 @@ import AustrianLawLean.ASVG.Kostenerstattung
 import AustrianLawLean.ASVG.Krankenbehandlung133
 import AustrianLawLean.ASVG.Krankengeld
 import AustrianLawLean.ASVG.KrankengeldLuecken138
+import AustrianLawLean.ASVG.Legalzession332
 import AustrianLawLean.ASVG.Leistungen116
 import AustrianLawLean.ASVG.Leistungszustaendigkeit126
 import AustrianLawLean.ASVG.Lohnabzug60
@@ -726,6 +730,7 @@ import AustrianLawLean.ASVG.Rueckforderung69
 import AustrianLawLean.ASVG.Ruhen89
 import AustrianLawLean.ASVG.Schutzfrist122
 import AustrianLawLean.ASVG.Selbstversicherung77
+import AustrianLawLean.ASVG.Sozialhilfeersatz324
 import AustrianLawLean.ASVG.Teilversicherung7
 import AustrianLawLean.ASVG.Uebergangsrente211
 import AustrianLawLean.ASVG.Ueberweisungsbetrag308
@@ -2676,6 +2681,7 @@ import AustrianLawLean.Fragen.ParteienMeldung
 import AustrianLawLean.Fragen.ParteienSpendenGrenzen
 import AustrianLawLean.Fragen.PatientenEntschaedigungLaender
 import AustrianLawLean.Fragen.Patientenrechte
+import AustrianLawLean.Fragen.PensionImHeimUndRegress
 import AustrianLawLean.Fragen.Pensionskasse
 import AustrianLawLean.Fragen.PensionskasseErtrag
 import AustrianLawLean.Fragen.PensionsleistungenAllaussagen
