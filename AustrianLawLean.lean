@@ -3024,6 +3024,7 @@ import AustrianLawLean.Fragen.SteuerbescheidAufheben
 import AustrianLawLean.Fragen.SteuerbescheidUndBuecher
 import AustrianLawLean.Fragen.SteuererklaerungUndBetriebspruefung
 import AustrianLawLean.Fragen.SteuerschuldUndRatenzahlung
+import AustrianLawLean.Fragen.StiftungenLaender
 import AustrianLawLean.Fragen.StiftungUmwelthaftung
 import AustrianLawLean.Fragen.StmkStrassenOeffentlich
 import AustrianLawLean.Fragen.Strafprozess
@@ -4441,6 +4442,7 @@ import AustrianLawLean.KtnProstG.Querschnitt
 import AustrianLawLean.KtnProstG.Verfahren
 import AustrianLawLean.KtnRDG.Beitraege
 import AustrianLawLean.KtnRDG.Rettungsdienst
+import AustrianLawLean.KtnSFG.Fristen
 import AustrianLawLean.KtnSG.Pflichten
 import AustrianLawLean.KtnSG.Sammlung
 import AustrianLawLean.KtnSHG.Anspruch
@@ -7473,6 +7475,7 @@ import AustrianLawLean.WrProstG.Querschnitt
 import AustrianLawLean.WrProstG.Verfahren
 import AustrianLawLean.WrPSMG.Strafen
 import AustrianLawLean.WrPSMG.Verwendung
+import AustrianLawLean.WrSFG.Fristen
 import AustrianLawLean.WrSG.Pflichten
 import AustrianLawLean.WrSG.Sammlung
 import AustrianLawLean.WrTanzG.Anerkennung
