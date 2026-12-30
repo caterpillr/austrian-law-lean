@@ -20,6 +20,17 @@ Nicht eigens abgefragt; `VerG.Aufbewahrung` hat am 25. Dezember 2026 zu § 22 ke
 
 ## Nicht modelliert
 
+* @nicht-modelliert p21/abs1/satz1: Sorge für die Finanzlage; kein Schwellenwert.
+* @nicht-modelliert p21/abs1/satz2: Einrichtung eines Rechnungswesens; Wertung.
+* @nicht-modelliert p21/abs1/satz4: Dauer des Rechnungsjahrs.
+* @nicht-modelliert p21/abs2: Prüfung durch die Rechnungsprüfer.
+* @nicht-modelliert p21/abs3: Inhalt des Prüfungsberichts.
+* @nicht-modelliert p21/abs4: Umgang mit dem Prüfungsbericht.
+* @nicht-modelliert p21/abs5: Mitgliederversammlung bei schweren Verstößen.
+* @nicht-modelliert p22/abs2/satz2: Anwendung der UGB-Vorschriften.
+* @nicht-modelliert p22/abs2/satz3: Angaben im Anhang.
+* @nicht-modelliert p22/abs2/satz4: Aufgaben des Abschlussprüfers.
+* @nicht-modelliert p22/abs2/satz5: Wegfall der Prüfungspflicht.
 * § 22 Abs 3: Rechnungskreise öffentlicher Förderungen mit gleichwertiger Prüfung bleiben bei den Schwellen außer Betracht.
 * Die Prüfung durch Rechnungsprüfer (§ 21 Abs 2 bis 5) und die sinngemäß anzuwendenden Bestimmungen des UGB.
 
