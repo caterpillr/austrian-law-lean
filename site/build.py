@@ -2365,6 +2365,7 @@ FRAGEN_GRUPPE = {
     "SozialhilfeNiederoesterreich": 2,  # AustrianLawLean/Fragen/SozialhilfeNiederoesterreich.lean
     "JugendschutzUebersicht": 2,  # AustrianLawLean/Fragen/JugendschutzUebersicht.lean
     "EuropawahlWahltag": 7,  # AustrianLawLean/Fragen/EuropawahlWahltag.lean
+    "Wahlkammern": 7,  # AustrianLawLean/Fragen/Wahlkammern.lean (Landwirtschaftskammer-Wahlen, NÖ)
     "HeimarbeitTarife": 2,  # AustrianLawLean/Fragen/HeimarbeitTarife.lean
     "KleingartenAnlagen": 3,  # AustrianLawLean/Fragen/KleingartenAnlagen.lean
     "Gesellschafterdarlehen": 5,  # AustrianLawLean/Fragen/Gesellschafterdarlehen.lean
