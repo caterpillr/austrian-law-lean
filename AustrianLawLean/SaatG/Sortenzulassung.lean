@@ -1,6 +1,7 @@
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.ARG.Feiertage
+import AustrianLawLean.Grundlagen.Fristende
 
 /-!
 # Saatgutgesetz 1997: Dauer, Verlängerung und Ende der Sortenzulassung, Einwendungen (§§ 55, 59, 60)
@@ -19,51 +20,57 @@ Fassung: § 60 (`NOR40033481`), Saatgutgesetz 1997 (Gesetzesnummer `10011033`), 
 Fassung: § 55 (`NOR40033476`), Saatgutgesetz 1997 (Gesetzesnummer `10011033`), seit 20. Juli 2002. Die Fassung 1997 ist
 gelesen: derselbe Fristwortlaut, nur die Behörde heißt Sortenzulassungsbehörde; gleiche Regel wie bei § 60.
 
-Übergangsrecht: Das Gesetz enthält keine Übergangsregel für bestehende Sortenzulassungen; § 73 betrifft nur das
-Zuchtbuch und das Sortenverzeichnis, § 80 Abs 3 nur den Strafrahmen des § 71 (`SaatG/Strafen.lean`). Die Frühjahrs-
-Hemmung 2020 (COVID-19-VwBG §§ 1 und 2: Fristen zwischen 22. März und 30. April 2020 wurden gehemmt) ist für die
-Einwendungsfrist des § 55 berücksichtigt (siehe `einwendungAusgang`). Für den Antrag nach § 60 Abs 3 berührt sie nichts:
-das Fristende ist der 31. Dezember, der außerhalb dieses Zeitraums liegt.
+Übergangsrecht: §§ 74 bis 76 (Übergang, darunter die nach dem Pflanzenzuchtgesetz und dem Saatgutgesetz 1937
+zugelassenen Sorten) sind nicht gelesen. `endeOhneVerlaengerung` gibt für Zulassungsjahre vor 1998 `none` aus. § 80 Abs 3
+betrifft den Strafrahmen des § 71 (`SaatG/Strafen.lean`).
+
+Frühjahr 2020: Berührt die Einwendungsfrist des § 55 die Zeit vom 22. März bis 30. April 2020, ist der Ausgang nach dem
+rechnerischen Ende `offen` (`einwendungAusgang`). Ob § 1 (Unterbrechung) oder § 2 (Nichteinrechnung) COVID-19-VwBG diese
+Frist erfasst, ist nicht geprüft. Für den Antrag nach § 60 Abs 3 ändert sich nichts: das Fristende ist ein 31. Dezember.
 
 ## Was der Text sagt und Annahmen
 
-Feiertage: `ARG/Feiertage.lean`. Ein Fristende auf einem Samstag, Sonntag oder Feiertag wird vom Text nicht verschoben
-geregelt. Bei einer Frist, die zu einem Tag vor dem Ereignis zählt (Antrag „spätestens zwei Jahre vor Ablauf“), gilt
-nur der frühere Werktag als sicher rechtzeitig; das Ende selbst ist `offen` (Lesart: beide Enden rechnen, dazwischen
-`offen`). Bei einer Frist nach dem Ereignis (Einwendung) gilt der nächste Werktag als offen. Ob § 33 Abs 2 AVG gilt,
-ist nicht entschieden.
+Ein Fristende auf einem Samstag, Sonntag, Feiertag, Karfreitag oder 24. Dezember: Der Text des Saatgutgesetzes regelt
+die Verschiebung nicht. Ob § 33 Abs 2 AVG gilt, ist nicht entschieden. Bei einer Frist, die vor dem Ereignis zählt
+(Antrag „spätestens zwei Jahre vor Ablauf“), gilt nur der frühere Werktag als sicher rechtzeitig, bis zum nächsten Werktag
+ist der Ausgang `offen`. Bei einer Frist nach dem Ereignis (Einwendung) ist er bis zum nächsten Werktag `offen`. Der
+24. Dezember gilt hier in allen Jahren als frei (§ 33 Abs 2 AVG nennt ihn erst seit März 2013; das macht nur das `offen`
+breiter).
+
+Der Eingang zählt: Ob eine rechtzeitige Aufgabe zur Post genügt (§ 33 Abs 3 AVG), ist bei §§ 55 und 60 nicht geprüft.
 
 Zählweise der Einwendungsfrist (§ 55 Abs 1, „innerhalb von drei Monaten nach Veröffentlichung“): Annahme, dass der
 Tag der Veröffentlichung nicht mitzählt und das Ende der Tag im dritten Monat danach ist (`Datum.plusMonate`; fehlt
-der Tag, der letzte des Monats, § 902 Abs 2 ABGB als Lesart).
+der Tag, der letzte des Monats; § 32 Abs 2 AVG als Lesart).
 
 ## Nicht modelliert
 
 * § 60 Abs 1 Z 1 und Z 2 (Voraussetzungen der Verlängerung: unterscheidbar, homogen, beständig; Anbau- und Marktbedeutung)
-  und § 60 Abs 2 (Erbkomponenten): Die Verlängerung wird als zulässig eingegeben, nicht geprüft.
+  und § 60 Abs 2 (Erbkomponenten): Sie werden unterstellt, nicht geprüft.
 * § 60 Abs 4 („Die Sortenzulassung gilt bis zur rechtskräftigen Erledigung des Antrages weiter.“): nicht modelliert; er
   verschiebt den Ablauf über das Datum des § 59 Abs 1 hinaus.
-* § 55 Abs 1: Der Postlauf (Einlangen nach Aufgabe) ist nicht geregelt; der Eingangstag zählt.
+* §§ 55, 60: der Postlauf (§ 33 Abs 3 AVG); §§ 74 bis 76 (Übergang).
 * § 61, § 62, § 64 (Aufhebung der Bezeichnung und der Zulassung): nur der Erlöschensgrund „Aufhebung von Amts wegen“ in
   `letzteAbgabe`, ohne Frist.
-* Die Fassungen von § 55 und § 60 vor 20. Juli 2002 sind nicht gelesen.
+* Die Fassungen von § 55 und § 60 vor 20. Juli 2002 sind gelesen, aber nicht modelliert.
 
 ## Befunde
 
-* Eine Zulassung im Jahr J endet am 31. Dezember J+10, nicht zehn Jahre nach dem Tag (Satz `endeOhneVerlaengerung_zehn_jahre`).
-* Die rückwärts gezählte Antragsfrist fällt am Sonntag 31. Dezember 2034 nicht still auf den 29. oder 2. Jänner: die
-  Spanne vom letzten sicheren bis zum letzten möglichen Werktag ist `offen` (Satz `antragsfrist_zwei_jahre`).
+* Das Ende zählt nach Kalenderjahren, nicht nach dem Tag der Zulassung (Lesart des § 59 Abs 1; Beispiel
+  `endeOhneVerlaengerung_zehn_jahre`).
+* Lesart: Die rückwärts gezählte Antragsfrist wird an einem Sonntag nicht still auf den Werktag davor oder danach gelegt;
+  dazwischen ist der Ausgang `offen` (Beispiel `antragsfrist_zwei_jahre`).
 
 ## Rechtsprechung
 
-Abfrage am 30. Dezember 2026 über den Reader (`RIS-WEB.md`, Nr. 1 bis 3): OGH, VwGH, VfGH, BVwG und LVwG enthalten keine
-Entscheidung zu §§ 55, 59 und 60 Saatgutgesetz 1997; die Treffer zum Gesetz betreffen andere Paragraphen (§ 42, § 71, § 72).
-Materialien und Fassungen: § 60 Abs 3 lautete in der Fassung 1997 „ein Jahr vor Ablauf“, ab 8. Juli 2000 „zwei Jahre vor Ablauf“.
+Norm- und Wortsuche im RIS am 30. Dezember 2026 (Justiz, VwGH, VfGH, BVwG, LVwG): keine Entscheidung gefunden, die
+§ 55, § 59 oder § 60 Saatgutgesetz 1997 auslegt. BVwG 29. 1. 2018, W147 2147175-1 (ECLI:AT:BVWG:2018:W147.2147175.1.00),
+gibt den Wortlaut in einer Sache über eine Sortenzulassung (§§ 46 ff) wieder. Materialien wurden nicht gelesen.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 55 Abs 1, § 59 Abs 1 bis 3, § 60 Abs 1 bis 3 Saatgutgesetz 1997 | `endeOhneVerlaengerung_zehn_jahre`, `antragsfrist_zwei_jahre`, `verlaengerung_hoechstens_zehn`, `letzteAbgabe_ausser_aufhebung_grenze`, `einwendung_drei_monate_ausgang`, `einwendung_covid_2020`
+-- Modultabelle: § 55 Abs 1, § 59 Abs 1 bis 3, § 60 Abs 1 (Höchstdauer) und 3 Saatgutgesetz 1997 | `endeOhneVerlaengerung_zehn_jahre`, `antragsfrist_zwei_jahre`, `verlaengerung_hoechstens_zehn`, `letzteAbgabe_ausser_aufhebung_grenze`, `einwendung_drei_monate_ausgang`, `einwendung_covid_2020`
 
 namespace AustrianLawLean.SaatG.Sortenzulassung
 
@@ -72,8 +79,11 @@ open AustrianLawLean.Grundlagen
 /-- Beginn der Fassung von § 55 und § 60 (20. Juli 2002). -/
 def fassungBeginn : Datum := ⟨2002, 7, 20⟩
 
-/-- Kein Werktag: Samstag (Wochentag 5), Sonntag (6) oder Feiertag (`ARG/Feiertage.lean`). -/
-def nichtWerktag (d : Datum) : Bool := decide (5 ≤ d.wochentag) || ARG.Feiertage.istFeiertag d
+/-- Kein Werktag im Sinn des § 33 Abs 2 AVG (Lesart, siehe Kopf): Samstag (Wochentag 5), Sonntag (6), Feiertag
+    (`ARG/Feiertage.lean`), Karfreitag oder 24. Dezember. -/
+def nichtWerktag (d : Datum) : Bool :=
+  decide (5 ≤ d.wochentag) || ARG.Feiertage.istFeiertag d ||
+    Grundlagen.Fristende.istKarfreitag (AVG.Fristen.tagNr d.jahr d.monat d.tag) || (d.monat == 12 && d.tag == 24)
 
 /-- Der nächste Werktag ab `d`, nach höchstens `n` Schritten. -/
 def naechsterWerktag : Nat → Datum → Datum
@@ -105,12 +115,21 @@ def ausgang (stichtag ende eingang : Datum) : Ausgang :=
 
 /-- § 59 Abs 1 Satz 1: „bis zum Ende des zehnten auf die Zulassung folgenden Kalenderjahres“. Die Zulassung im Jahr
     `zulassungsjahr` gilt bis zum 31. Dezember des Jahres `zulassungsjahr + 10`. Das Tagesdatum der Zulassung spielt
-    keine Rolle (Lesart der Kalenderjahre). -/
-def endeOhneVerlaengerung (zulassungsjahr : Nat) : Datum := ⟨zulassungsjahr + 10, 12, 31⟩
+    keine Rolle (Lesart der Kalenderjahre). Für Zulassungsjahre vor 1998 `none` (Übergangsrecht nicht gelesen).
+
+    @key 10011033/p59/abs1 -/
+def endeOhneVerlaengerung (zulassungsjahr : Nat) : Option Datum :=
+  if 1998 ≤ zulassungsjahr then some ⟨zulassungsjahr + 10, 12, 31⟩ else none
 
 /-- § 60 Abs 3: „spätestens zwei Jahre vor Ablauf der Sortenzulassung“ (Lesart: Ablauf ist der 31. Dezember des Jahres
     `ablaufJahr`, also ist der Antrag spätestens am 31. Dezember des Jahres `ablaufJahr - 2` einzubringen). Gilt für
-    `ablaufJahr ≥ 2`. -/
+    `ablaufJahr ≥ 2`.
+
+    @key 10011033/p60/abs3
+    @nicht-modelliert 10011033/p60/abs1/z1: Sorte noch unterscheidbar, homogen und beständig; Prüfung durch die Behörde.
+    @nicht-modelliert 10011033/p60/abs1/z2: Anbau- und Marktbedeutung; Wertung der Behörde.
+    @nicht-modelliert 10011033/p60/abs2: Ausnahme für Erbkomponenten von Abs 1 Z 2, das nicht modelliert ist.
+    @nicht-modelliert 10011033/p60/abs4: Weitergelten bis zur rechtskräftigen Erledigung; kein Datum. -/
 def antragsfrist (ablaufJahr : Nat) : Datum := ⟨ablaufJahr - 2, 12, 31⟩
 
 /-- Ausgang eines Verlängerungsantrags, der am Tag `eingang` beim Bundesamt eingeht, für eine Zulassung mit Ablauf im
@@ -127,12 +146,14 @@ def antragAusgang (ablaufJahr : Nat) (eingang : Datum) : Ausgang :=
   else .verspaetet
 
 /-- § 60 Abs 1 Satz 1: Die Verlängerung erfolgt „um jeweils höchstens zehn Jahre“. Eine Verlängerung um mehr als zehn
-    Jahre ist nicht zulässig. -/
-def verlaengerungZulaessig (um : Nat) : Bool := decide (um ≤ 10)
+    Jahre ist nicht zulässig, eine Verlängerung um null Jahre keine.
+
+    @key 10011033/p60/abs1/satz1 -/
+def verlaengerungZulaessig (um : Nat) : Bool := decide (1 ≤ um) && decide (um ≤ 10)
 
 /-- Ende der Sortenzulassung nach einer Verlängerung um `um` Jahre, wenn die Verlängerung zulässig ist (Lesart: die
-    Verlängerung stellt den Ablauf auf den 31. Dezember des Jahres `ablaufJahr + um`). Sonst `none`, weil der Text
-    eine solche Verlängerung nicht vorsieht. -/
+    Verlängerung stellt den Ablauf auf den 31. Dezember des Jahres `ablaufJahr + um`; die Voraussetzungen des § 60
+    Abs 1 werden unterstellt). Sonst `none`, weil der Text eine solche Verlängerung nicht vorsieht. -/
 def endeNachVerlaengerung (ablaufJahr um : Nat) : Option Datum :=
   if verlaengerungZulaessig um then some ⟨ablaufJahr + um, 12, 31⟩ else none
 
@@ -152,7 +173,10 @@ inductive ErloeschenGrund where
 /-- § 59 Abs 3, Schlussteil („zu allen Punkten davor“): Erlischt die Sortenzulassung durch Zeitablauf, Abweisung eines
     Verlängerungsantrags oder Verzicht, so ist die Anerkennung oder Zulassung und das Inverkehrbringen von Saatgut dieser
     Sorte „bis längstens 30. Juni des dritten Jahres nach Erlöschen der Sortenzulassung“ zulässig. Bei Aufhebung von
-    Amts wegen sagt der Text nichts: `none`. -/
+    Amts wegen sagt der Text nichts: `none`.
+
+    @key 10011033/p59/abs2
+    @key 10011033/p59/abs3 -/
 def letzteAbgabe (g : ErloeschenGrund) (erloeschenJahr : Nat) : Option Datum :=
   match g with
   | .zeitablauf => some ⟨erloeschenJahr + 3, 6, 30⟩
@@ -164,36 +188,39 @@ def letzteAbgabe (g : ErloeschenGrund) (erloeschenJahr : Nat) : Option Datum :=
     Lesart der Monatsrechnung: der Tag im dritten Monat danach, fehlt er, der letzte Tag dieses Monats. -/
 def einwendungsEnde (veroeffentlicht : Datum) : Datum := Datum.plusMonate veroeffentlicht 3
 
-/-- Die Frist des § 55 Abs 1 berührt die Frühjahrs-Hemmung 2020 (22. März bis 30. April 2020): Sie endet dann in diesem
-    Zeitraum oder danach, und ihr Ende verschiebt sich um die gehemmten Tage (COVID-19-VwBG §§ 1 und 2). Die Länge der
-    Verschiebung ist nicht gerechnet. -/
+/-- @nicht-modelliert 10011033/p55/abs2: Aufforderung zu einer neuen Bezeichnung in „angemessener Frist“; keine Zahl.
+
+    Die Frist des § 55 Abs 1 berührt den Zeitraum 22. März bis 30. April 2020 (Verfahrensfristen nach dem COVID-19-VwBG).
+    Wie sich ihr Ende dann verschiebt, ist nicht gerechnet. -/
 def covidBeruehrt (veroeffentlicht : Datum) : Bool :=
   Datum.le ⟨2020, 3, 22⟩ (naechsterWerktag 6 (einwendungsEnde veroeffentlicht)) && Datum.le veroeffentlicht ⟨2020, 4, 30⟩
 
 /-- Ausgang einer Einwendung gegen die Sortenbezeichnung, eingebracht am Tag `eingang`. Eine Einwendung vor oder am Tag
     der Veröffentlichung nennt § 55 Abs 1 nicht (`offen`). Liegt der Eingang nach dem
-    Ende und hat die Frist die Frühjahrs-Hemmung 2020 berührt, ist der Ausgang `offen`: die verschobene Frist ist hier
-    nicht gerechnet, und eine Einwendung nach dem Ende ist dann nicht sicher verspätet. -/
+    Ende und hat die Frist den Zeitraum im Frühjahr 2020 berührt, ist der Ausgang `offen`: die verschobene Frist ist hier
+    nicht gerechnet. Ein Eingang vor dem 20. Juli 2002 gibt `offen` (die Fassung 1997 ist nicht modelliert).
+
+    @key 10011033/p55/abs1 -/
 def einwendungAusgang (veroeffentlicht eingang : Datum) : Ausgang :=
   if Datum.le eingang veroeffentlicht then .offen
   else if covidBeruehrt veroeffentlicht && Datum.lt (einwendungsEnde veroeffentlicht) eingang then .offen
   else ausgang eingang (einwendungsEnde veroeffentlicht) eingang
 
-/-- Die Verlängerung hat eine Obergrenze: zehn Jahre sind zulässig, elf nicht. -/
+/-- Beispiel zur Definition: zehn Jahre Verlängerung sind zulässig, elf nicht. -/
 theorem verlaengerung_hoechstens_zehn :
     verlaengerungZulaessig 10 = true ∧ verlaengerungZulaessig 11 = false := by
   decide
 
-/-- Wer nach einer Verlängerung um zehn Jahre den Ablauf 2036 erreicht, kann bis 2046 verlängern; elf Jahre sind
-    nicht zulässig. Die Verlängerung bis 31. Dezember 2046 ist eine Lesart (Ablauf am Jahresende). -/
+/-- Beispiel zur Definition: Eine Verlängerung um zehn Jahre ab dem Ablauf 2036 endet (Lesart) am 31. Dezember 2046;
+    elf Jahre sind nicht zulässig. -/
 theorem endeNachVerlaengerung_beispiel :
     endeNachVerlaengerung 2036 10 = some ⟨2046, 12, 31⟩ ∧ endeNachVerlaengerung 2036 11 = none := by
   decide
 
 /-- § 59 Abs 1: Eine Zulassung im Jahr 2026 endet am 31. Dezember 2036, auch wenn sie am 31. Dezember 2026 erteilt
-    wurde: das sind zehn Kalenderjahre danach, nicht zehn Jahre nach dem Tag. Beispiel für die Zählweise. -/
+    wurde: das sind zehn Kalenderjahre danach, nicht zehn Jahre nach dem Tag. Beispiel zur Definition. -/
 theorem endeOhneVerlaengerung_zehn_jahre :
-    endeOhneVerlaengerung 2026 = ⟨2036, 12, 31⟩ ∧ endeOhneVerlaengerung 2026 ≠ ⟨2037, 12, 31⟩ := by
+    endeOhneVerlaengerung 2026 = some ⟨2036, 12, 31⟩ ∧ endeOhneVerlaengerung 1985 = none := by
   decide
 
 /-- § 60 Abs 3: Für einen Ablauf am 31. Dezember 2036 ist der Antrag spätestens am 31. Dezember 2034 einzubringen.
@@ -208,8 +235,15 @@ theorem antragsfrist_zwei_jahre :
     antragAusgang 2036 ⟨2035, 1, 3⟩ = .verspaetet := by
   decide
 
+/-- Karfreitag und 24. Dezember: Endet die Einwendungsfrist am Karfreitag, 26. März 2027, oder am 24. Dezember 2027,
+    ist ein Eingang am nächsten Werktag `offen`, nicht `verspaetet`. -/
+theorem einwendung_karfreitag_heiligabend :
+    einwendungAusgang ⟨2026, 12, 26⟩ ⟨2027, 3, 30⟩ = .offen ∧
+    einwendungAusgang ⟨2027, 9, 24⟩ ⟨2027, 12, 27⟩ = .offen := by
+  decide
+
 /-- § 59 Abs 3 Schlussteil: Erlischt die Zulassung 2040 durch Zeitablauf, ist das Inverkehrbringen bis 30. Juni 2043
-    zulässig, nicht mehr am 1. Juli 2043. Bei Aufhebung von Amts wegen gibt es keine solche Frist (`none`). -/
+    zulässig. Bei Aufhebung von Amts wegen gibt es keine solche Frist (`none`). -/
 theorem letzteAbgabe_ausser_aufhebung_grenze :
     letzteAbgabe .zeitablauf 2040 = some ⟨2043, 6, 30⟩ ∧
     letzteAbgabe .verzicht 2040 = some ⟨2043, 6, 30⟩ ∧
@@ -236,8 +270,8 @@ theorem einwendung_drei_monate_ausgang :
     einwendungAusgang ⟨2027, 8, 31⟩ ⟨2027, 12, 1⟩ = .verspaetet := by
   decide
 
-/-- Frühjahr 2020: Eine Einwendung zu einer am 15. Jänner 2020 veröffentlichten Sortenbezeichnung endet ohne Hemmung am
-    15. April 2020 (die Frist berührt die Hemmung). Am 15. April ist sie rechtzeitig; danach ist der Ausgang `offen`, weil die
+/-- Frühjahr 2020: Die Einwendungsfrist zu einer am 15. Jänner 2020 veröffentlichten Sortenbezeichnung endet rechnerisch
+    am 15. April 2020. Am 15. April ist sie rechtzeitig; danach ist der Ausgang `offen`, weil die
     verschobene Frist nicht gerechnet ist. -/
 theorem einwendung_covid_2020 :
     covidBeruehrt ⟨2020, 1, 15⟩ = true ∧

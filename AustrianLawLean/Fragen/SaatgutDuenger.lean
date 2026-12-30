@@ -16,46 +16,51 @@ namespace AustrianLawLean.Fragen.SaatgutDuenger
 open AustrianLawLean.SaatG.Sortenzulassung AustrianLawLean.SaatG.Strafen AustrianLawLean.DuengMG.Zulassung
 open AustrianLawLean.Grundlagen
 
-/-- **Frage:** Ist in Österreich ein Antrag auf Verlängerung einer Sortenzulassung, die 2036 abläuft, am 3. Jänner 2035
-    noch rechtzeitig?
-    **Antwort:** Nein. Der Antrag ist spätestens zwei Jahre vor Ablauf einzubringen (§ 60 Abs 3 Saatgutgesetz 1997), also
-    bis 31. Dezember 2034. Dieser Tag ist ein Sonntag; für den 31. Dezember 2034 und den 2. Jänner 2035 (Feiertag am
-    1. Jänner davor) ist die Verschiebung auf einen Werktag nicht geregelt, dort ist es offen. Am 3. Jänner 2035 ist der
-    Antrag zu spät. -/
+/-- **Frage:** Ihre Sortenzulassung läuft in Österreich Ende 2036 ab und Ihr Antrag auf Verlängerung kommt erst am
+    3. Jänner 2035 bei der Behörde an. Ist er rechtzeitig?
+    **Antwort:** Nein. Er muss spätestens zwei Jahre vor dem Ablauf eingebracht sein; bis Freitag, 29. Dezember 2034, sind
+    Sie sicher rechtzeitig. Ob danach noch der 2. Jänner 2035 genügt, ist offen, und ob das Aufgabedatum bei der Post
+    zählt, wurde nicht geprüft (§ 60 Abs 3 Saatgutgesetz 1997). -/
 theorem frage_saatgut_verlaengerung :
-    antragsfrist 2036 = ⟨2034, 12, 31⟩ ∧
-    antragAusgang 2036 ⟨2035, 1, 3⟩ = .verspaetet ∧
-    antragAusgang 2036 ⟨2035, 1, 2⟩ = .offen := by
+    antragAusgang 2036 ⟨2034, 12, 29⟩ = .rechtzeitig ∧
+    antragAusgang 2036 ⟨2034, 12, 31⟩ = .offen ∧
+    antragAusgang 2036 ⟨2035, 1, 2⟩ = .offen ∧
+    antragAusgang 2036 ⟨2035, 1, 3⟩ = .verspaetet := by
   decide
 
-/-- **Frage:** Gilt in Österreich eine Sortenzulassung, die im Jahr 2026 erteilt wurde, bis zum 31. Dezember 2036?
-    **Antwort:** Ja, wenn sie nicht vorher verlängert oder beendet wird (§ 59 Abs 1 Saatgutgesetz 1997: bis zum Ende des
-    zehnten auf die Zulassung folgenden Kalenderjahres). -/
+/-- **Frage:** Eine Saatgutsorte wird in Österreich im Jahr 2026 zugelassen. Gilt die Zulassung bis Ende 2036?
+    **Antwort:** Ja, wenn sie nicht vorzeitig beendet wird. Sie gilt bis zum Ende des zehnten Kalenderjahres nach der
+    Zulassung und kann verlängert werden (§ 59 Abs 1 Saatgutgesetz 1997). -/
 theorem frage_saatgut_dauer :
-    endeOhneVerlaengerung 2026 = ⟨2036, 12, 31⟩ := by
+    endeOhneVerlaengerung 2026 = some ⟨2036, 12, 31⟩ := by
   decide
 
-/-- **Frage:** Darf in Österreich eine Geldstrafe nach § 71 Abs 1 Z 1 Saatgutgesetz 1997 bei einem Wiederholungsfall
-    (das zweite Mal genetisch verändertes Saatgut in Verkehr bringen, § 5 Abs 6) höher sein als 21 800 Euro?
-    **Antwort:** Nein. Der Höchstbetrag ist 21 800 Euro; bei der ersten Tat sind es 14 530 Euro. -/
+/-- **Frage:** Sie wurden in Österreich schon einmal bestraft, weil Sie genetisch verändertes Saatgut verkauft haben, und
+    tun es wieder. Kann die Geldstrafe mehr als 21 800 Euro betragen?
+    **Antwort:** Nein, nach dem Saatgutgesetz sind es höchstens 21 800 Euro, beim ersten Mal 14 530 Euro. Ist die Tat
+    gerichtlich strafbar oder nach einer anderen Vorschrift strenger bedroht, gilt diese (§ 71 Abs 1 Saatgutgesetz 1997). -/
 theorem frage_saatgut_strafe :
-    hoechststrafe ⟨2026, 5, 1⟩ .z1l true = some 21800 ∧ hoechststrafe ⟨2026, 5, 1⟩ .z1l false = some 14530 := by
+    hoechststrafe ⟨2026, 5, 1⟩ .z1l true = some 21800 ∧ hoechststrafe ⟨2026, 5, 1⟩ .z1l false = some 14530 ∧
+    subsidiaritaet .ja .nein = .nein ∧ subsidiaritaet .nein .ja = .nein := by
   decide
 
-/-- **Frage:** Kann mir in Österreich eine Strafe drohen, wenn ich ein Düngeprodukt am 2. März 2026 zu verkaufen beginne und
-    der Behörde am selben Tag melde?
-    **Antwort:** Offen. Die Meldung ist „vor Aufnahme der Tätigkeit“ abzugeben (§ 16 Düngemittelgesetz 2021); meldet man
-    am Tag davor, ist es rechtzeitig. Ob der Tag der Aufnahme selbst genügt, sagt der Text nicht, deshalb ist die
-    Strafbarkeit nach § 19 Abs 1 Z 2 `offen`. Wer gar nicht meldet, dem droht eine Strafe bis 4 000 Euro. -/
+/-- **Frage:** Sie beginnen in Österreich am 2. März 2026, Dünger zu verkaufen, und melden das der Behörde erst am selben
+    Tag. Droht Ihnen eine Strafe?
+    **Antwort:** Das ist offen. Die Meldung muss vor der Aufnahme der Tätigkeit erfolgen; am Tag davor wäre sie
+    rechtzeitig. Wer gar nicht meldet, dem drohen bis zu 4 000 Euro. Ausgenommen sind etwa Produkte nur für
+    Zierwasserpflanzen (§§ 1 Abs 5, 16 und 19 Düngemittelgesetz 2021). -/
 theorem frage_duenger_meldung :
-    meldungStrafbar ⟨2026, 3, 2⟩ (some ⟨2026, 3, 2⟩) = .offen ∧
-    meldungStrafbar ⟨2026, 3, 2⟩ none = .ja := by
+    meldungStrafbar false ⟨2026, 3, 2⟩ (some ⟨2026, 3, 2⟩) = .offen ∧
+    meldungStrafbar false ⟨2026, 3, 2⟩ (some ⟨2026, 3, 1⟩) = .nein ∧
+    meldungStrafbar false ⟨2026, 3, 2⟩ none = .ja ∧
+    meldungStrafbar true ⟨2026, 3, 2⟩ none = .nein ∧
+    StrafZiffer.z2.hoechstbetrag = 4000 := by
   decide
 
-/-- **Frage:** Darf die Behörde in Österreich eine Düngemittel-Zulassung für zwölf Jahre befristen?
-    **Antwort:** Nein. Die Befristung darf höchstens zehn Jahre betragen (§ 9 Abs 5 Düngemittelgesetz 2021). -/
+/-- **Frage:** Darf die Behörde in Österreich einen Dünger für zwölf Jahre zulassen?
+    **Antwort:** Nein, die Zulassung wird für höchstens zehn Jahre erteilt (§ 9 Abs 5 Düngemittelgesetz 2021). -/
 theorem frage_duenger_befristung :
-    zulassungsEnde ⟨2026, 3, 15⟩ 12 = none ∧ zulassungsEnde ⟨2026, 3, 15⟩ 10 = some ⟨2036, 3, 15⟩ := by
+    zulassungsEnde ⟨2026, 3, 15⟩ 12 = .unzulaessig ∧ zulassungsEnde ⟨2026, 3, 15⟩ 10 = .endet ⟨2036, 3, 15⟩ := by
   decide
 
 end AustrianLawLean.Fragen.SaatgutDuenger

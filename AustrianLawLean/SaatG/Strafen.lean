@@ -5,37 +5,34 @@ import AustrianLawLean.Grundlagen.Wertung
 # Saatgutgesetz 1997: Verwaltungsstrafen (§ 71 Abs 1 bis 2)
 
 RIS, Saatgutgesetz 1997 (Gesetzesnummer `10011033`), geltende Fassung am 30. Dezember 2026.
+
 ## Geltungsbeginn
 
-Das Gesetz tritt am 1. Juli 1997 in Kraft (§ 80 Abs 1). § 80 Abs 3 setzt § 71 Abs 1 Z 1 und Z 2 in der Fassung BGBl. I Nr. 108/2001 mit 1. Jänner 2002 in Kraft.
-Fassung: § 71 (`NOR40054026`), Saatgutgesetz 1997 (Gesetzesnummer `10011033`), seit 16. Juli 2004. Frühere Fassungen (2002, 2000, 1997)
-sind nicht gelesen; für eine Tat vor dem 16. Juli 2004 gibt das Modell `none` aus, weil der Höchstbetrag dort nicht
-geprüft ist.
+Das Gesetz tritt am 1. Juli 1997 in Kraft (§ 80 Abs 1). § 80 Abs 3 setzt § 71 Abs 1 Z 1 und Z 2 in der Fassung BGBl. I
+Nr. 108/2001 mit 1. Jänner 2002 in Kraft.
+
+Fassung: § 71 (`NOR40054026`), Saatgutgesetz 1997 (Gesetzesnummer `10011033`), seit 16. Juli 2004. Die Fassungen 2000 und
+2002 sind gelesen, aber nicht modelliert: Z 1 lit l und Z 2 lit f lauteten dort anders als heute. Die Stammfassung des
+§ 71 wurde nicht gelesen. Für eine Tat vor dem 16. Juli 2004 gibt das Modell `none` aus.
 
 Die Beträge stehen im Gesetz selbst (14 530 €, 21 800 €, 3 630 €, 7 270 €). Die Anmerkungen des RIS zu § 71 nennen
 keine Wertanpassung.
-
-Nicht modelliert: die Verfolgungsverjährung von zwei Jahren (§ 71 Abs 3; ihr Beginn richtet sich nach dem VStG und
-ist nicht geprüft), der Verfall (§ 72) und die Strafbarkeit des Versuchs (§ 71 Abs 2; sie ändert keinen Betrag).
 
 ## Nicht modelliert
 
 * Verfolgungsverjährung (§ 71 Abs 3, zwei Jahre): ihr Beginn richtet sich nach dem VStG und ist nicht geprüft.
 * Verfall (§ 72) und die Strafbarkeit des Versuchs (§ 71 Abs 2): kein Einfluss auf den Betrag hier.
-* Die Tatbestände der Z 1 und Z 2 sind nur als Gruppen eingegeben; ob eine Tat einen Tatbestand erfüllt (etwa „Saatgut“
-  nach § 7), wird nicht geprüft.
-* Fassungen von § 71 vor 16. Juli 2004 (2002, 2000, 1997) sind nicht gelesen.
+* Die Tatbestände sind nur als Gruppen eingegeben; ob eine Tat einen Tatbestand erfüllt, wird nicht geprüft.
 
 ## Befunde
 
-* Die Beträge sind Höchstbeträge; der Wiederholungsfall ist nie niedriger (Satz `wiederholung_nie_niedriger`).
-* § 5 Abs 5 und Abs 6 liegen in verschiedenen Gruppen (Satz `fuenf_abs5_und_abs6`): Die Gruppe folgt dem Absatz, nicht dem Paragraphen.
+* § 5 Abs 5 und Abs 6 liegen in verschiedenen Gruppen: Die Gruppe folgt dem Absatz (Beispiel `fuenf_abs5_und_abs6`).
 
 ## Rechtsprechung
 
-Abfrage am 30. Dezember 2026 über den Reader (`RIS-WEB.md`, Nr. 4): VwGH 1999/07/0083 und 1999/07/0086 wenden § 71 in
-der Fassung 2000 an (Beträge in Schilling); keine Entscheidung zu den Beträgen der geltenden Fassung. Der Wortlaut der
-Beträge 2002 und heute ist gleich (`RIS-WEB.md`, Nr. 8 und 9).
+Norm- und Wortsuche im RIS am 30. Dezember 2026: VwGH 16. 9. 1999, 99/07/0086, hebt einen Bescheid auf, soweit er nach
+§ 71 Abs 1 Z 2 lit c in Verbindung mit § 15 Abs 1 (Stammfassung) bestraft hat. VwGH 15. 7. 1999, 99/07/0083, nennt § 71
+bei der Einordnung des Verfalls. Zu den Beträgen der geltenden Fassung wurde keine Entscheidung gefunden.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -58,7 +55,7 @@ inductive Gruppe where
   deriving DecidableEq, Repr
 
 /-- Höchstbetrag der Geldstrafe in Euro je Gruppe; `wiederholt` ist die Tatsache, dass der Täter schon einmal
-    bestraft wurde (Eingabe ohne Vorgabewert). -/
+    bestraft wurde (Lesart des „Wiederholungsfalls“; Eingabe ohne Vorgabewert). -/
 def Gruppe.hoechstbetrag : Gruppe → Bool → Nat
   | .z1, false => 14530
   | .z1, true => 21800
@@ -124,7 +121,13 @@ def gruppe : Tatbestand → Gruppe
   | .z2a | .z2b | .z2c | .z2d | .z2e | .z2f | .z2g | .z2h | .z2i | .z2j | .z2k | .z2l => .z2
 
 /-- Höchstbetrag der Geldstrafe für eine Tat nach § 71 Abs 1, begangen am `stichtag` (Tag der Tat). Vor dem 16. Juli 2004 gibt es
-    keinen geprüften Wortlaut: `none`. -/
+    keinen geprüften Wortlaut: `none`.
+
+    @key 10011033/p71/abs1/z1
+    @key 10011033/p71/abs1/z2
+    @nicht-modelliert 10011033/p71/abs2: Strafbarkeit des Versuchs; ändert keinen Betrag.
+    @nicht-modelliert 10011033/p71/abs3: Verfolgungsverjährung von zwei Jahren; Beginn nach dem VStG nicht geprüft.
+    @nicht-modelliert 10011033/p71/abs4: Übermittlung an die anzeigende Behörde; behördeninterne Pflicht. -/
 def hoechststrafe (stichtag : Datum) (t : Tatbestand) (wiederholt : Bool) : Option Nat :=
   if Datum.lt stichtag fassungBeginn then none else some ((gruppe t).hoechstbetrag wiederholt)
 
@@ -132,19 +135,21 @@ def hoechststrafe (stichtag : Datum) (t : Tatbestand) (wiederholt : Bool) : Opti
     Gerichte fallenden strafbaren Handlung bildet oder nach anderen Bestimmungen mit strengerer Strafe bedroht ist“).
     Eingaben: `gerichtlich` (die Tat bildet den Tatbestand einer gerichtlich strafbaren Handlung) und `andereStrengere`
     (eine andere Bestimmung droht strengere Strafe). Ergebnis: `ja`, wenn § 71 hier gilt; `nein`, wenn eine der beiden
-    Fragen mit `ja` beantwortet ist; `offen`, wenn keine `ja` ist und eine offen bleibt. -/
+    Fragen mit `ja` beantwortet ist; `offen`, wenn keine `ja` ist und eine offen bleibt.
+
+    @key 10011033/p71/abs1/satz1 -/
 def subsidiaritaet (gerichtlich andereStrengere : Wertung.Wertung) : Wertung.Wertung :=
   Wertung.Wertung.nicht (Wertung.Wertung.oder gerichtlich andereStrengere)
 
-/-- § 5 Abs 5 und Abs 6 liegen in verschiedenen Gruppen: Abs 6 (genetisch verändertes Saatgut) mit 14 530 €, Abs 5 mit
-    3 630 €. Die Gruppen teilen sich nicht nach dem Paragraphen allein, sondern nach dem Absatz. -/
+/-- Beispiel zur Definition: § 5 Abs 5 und Abs 6 liegen in verschiedenen Gruppen: Abs 6 (genetisch verändertes Saatgut) mit 14 530 €, Abs 5 mit
+    3 630 €. -/
 theorem fuenf_abs5_und_abs6 :
     gruppe .z1l = .z1 ∧ gruppe .z2k = .z2 ∧
     hoechststrafe ⟨2026, 5, 1⟩ .z1l false = some 14530 ∧
     hoechststrafe ⟨2026, 5, 1⟩ .z2k false = some 3630 := by
   decide
 
-/-- Beispiele der Höchstbeträge: Ein Verstoß nach § 71 Abs 1 Z 1 im Mai 2026 kostet höchstens 14 530 €, beim zweiten
+/-- Beispiele zur Definition: Ein Verstoß nach § 71 Abs 1 Z 1 im Mai 2026 kostet höchstens 14 530 €, beim zweiten
     Mal höchstens 21 800 €. Eine Z 2-Tat (zum Beispiel Kennzeichnung, § 15 Abs 1) höchstens 3 630 € und beim zweiten
     Mal 7 270 €. Vor dem 16. Juli 2004 nennt das Modell keinen Betrag. -/
 theorem hoechststrafe_beispiele :
