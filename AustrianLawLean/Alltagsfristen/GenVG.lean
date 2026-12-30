@@ -6,6 +6,10 @@ import AustrianLawLean.GenVerschG.Austritt
 
 Eine Zeile der Fristen-Seite.
 
+## Geltungsbeginn
+
+§ 9 gilt in der gelesenen Fassung seit 1991; die Zeile gibt den Stand vom 30. Dezember 2026 wieder.
+
 Keine Rechtsauskunft. Siehe README.
 -/
 -- Modultabelle: Übersichtsseite Fristen: nach der Verschmelzung einer Genossenschaft kündigen (§ 9 GenVG) | `genvg_fristen_uebersicht`

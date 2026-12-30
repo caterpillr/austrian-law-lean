@@ -6,6 +6,10 @@ import AustrianLawLean.StmkHSchG.Hinweisgeber
 
 Eine Zeile der Fristen-Seite, für Landes-, Gemeinde- und Gemeindeverbandsbedienstete.
 
+## Geltungsbeginn
+
+§ 20 gilt in der gelesenen Fassung seit dem 27. Februar 2026; bei früherer Kenntnis antwortet die Funktion `offen`.
+
 Keine Rechtsauskunft. Siehe README.
 -/
 -- Modultabelle: Übersichtsseite Fristen: Steiermark, Maßnahme wegen eines Hinweises bekämpfen (§ 20 StHSchG) | `sthschg_fristen_uebersicht`

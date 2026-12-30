@@ -7,6 +7,10 @@ import AustrianLawLean.WHLKG.Maengel
 
 Zwei Zeilen der Fristen-Seite. Ob ein Ende an einem freien Tag rückt, bleibt offen.
 
+## Geltungsbeginn
+
+Die Zeilen geben den Stand vom 30. Dezember 2026 wieder; frühere Fassungen behandeln die Module in `WHLKG`.
+
 Keine Rechtsauskunft. Siehe README.
 -/
 -- Modultabelle: Übersichtsseite Fristen: Wien, neue Heizung überprüfen und bei überschrittenen Werten sanieren (§§ 23, 25 WHLKG) | `whlkg_fristen_uebersicht`
