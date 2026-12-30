@@ -4007,8 +4007,14 @@
 | [`OoeLBG/Totenbeschau.lean`](AustrianLawLean/OoeLBG/Totenbeschau.lean) | §§ 2, 3, 5 bis 8, 10 bis 14 Oö. Leichenbestattungsgesetz 1985 | `frueher_genannte_entlasten`, `uneinigkeit_gleichen_grades`, `obduktion_erst_nach_beschau` |
 | [`OoeLBG/Ueberfuehrung.lean`](AustrianLawLean/OoeLBG/Ueberfuehrung.lean) | §§ 18 bis 20, 22 bis 25, 27, 29 Oö. Leichenbestattungsgesetz 1985 | `ueberfuehrung_bewilligung`, `gebeine_frei` |
 | [`OoeLTWO/Wahlrecht.lean`](AustrianLawLean/OoeLTWO/Wahlrecht.lean) | §§ 1, 20, 27 Oö. LWO (Wahlrecht, Stichtag) | `ooe_lt_ohne_hauptwohnsitz_nichts` |
+| [`OoeLuftEG/Abnahme.lean`](AustrianLawLean/OoeLuftEG/Abnahme.lean) | § 22 Oö. LuftEG 2002 (Abnahme) | `ooelufteg_stillstand_grenze`, `vorlaeufig_seit_2026` |
+| [`OoeLuftEG/Bewilligung.lean`](AustrianLawLean/OoeLuftEG/Bewilligung.lean) | §§ 19 Abs 1 und 2, 21 Abs 1, 42 Abs 1 bis 3 Oö. LuftEG 2002 (Bewilligung, Anzeige) | `bewilligung38_verdraengt`, `gas_anzeige_ab_1MW`, `lager_grenzen` |
+| [`OoeLuftEG/Inspektion.lean`](AustrianLawLean/OoeLuftEG/Inspektion.lean) | § 29a Oö. LuftEG 2002 (Inspektion, Intervalle) | `genau_100kW`, `ueberdimensioniert_grenze` |
 | [`OoeLuftEG/Kehrpflicht.lean`](AustrianLawLean/OoeLuftEG/Kehrpflicht.lean) | §§ 32 Abs 3, 36 Abs 1 Oö. LuftEG 2002 (Dichtheit, Anzeige) | — |
+| [`OoeLuftEG/Maengel.lean`](AustrianLawLean/OoeLuftEG/Maengel.lean) | § 28 Oö. LuftEG 2002 (Mängelbehebung, Kontrolle, Anzeige) | `ooelufteg_frist_grenzen`, `ueber_hundert` |
+| [`OoeLuftEG/Strafen.lean`](AustrianLawLean/OoeLuftEG/Strafen.lean) | § 47 Abs 2 bis 4 Oö. LuftEG 2002 (Strafrahmen, Verfall) | `ab_1MW_hoeher`, `inspektion_nicht_veranlasst_offen` |
 | [`OoeLuftEG/Ueberpruefung.lean`](AustrianLawLean/OoeLuftEG/Ueberpruefung.lean) | §§ 25 Abs 1, 31a Abs 1 Oö. LuftEG 2002 | `lit_b_jaehrlich`, `ww_grenze`, `grenze_15kw`, `klima_grenze` |
+| [`OoeLuftEG/Verfahren.lean`](AustrianLawLean/OoeLuftEG/Verfahren.lean) | §§ 20, 21 Abs 3 bis 5, 24, 29 Oö. LuftEG 2002 (Erlöschen, Untersagungsfrist, Auflassung) | `ueberschneidung_beide`, `beginn_unvollstaendig` |
 | [`OoeLVBG/Abfertigung.lean`](AustrianLawLean/OoeLVBG/Abfertigung.lean) | §§ 51 Abs 6 und 7, 56 OÖ LVBG, Abfertigung und Ausschlussfristen | `monatsbezuege_stufen`, `selbstkuendigung_mit_kind` |
 | [`OoeLVBG/Arbeitszeit.lean`](AustrianLawLean/OoeLVBG/Arbeitszeit.lean) | §§ 23a bis 23f Oö. LVBG (Höchstdienstzeit, Pausen, Ruhezeiten, Nachtarbeit, Ausnahmen) | `tagesgrenze`, `ruhe_verlaengerung`, `ooe_ausnahmen_dienstzeit` |
 | [`OoeLVBG/Ausbildungskosten.lean`](AustrianLawLean/OoeLVBG/Ausbildungskosten.lean) | § 59 Oö. LVBG (Ersatz der Ausbildungskosten, Sechzigstel, Ausnahmen) | `sechzigstel_grenzen`, `bezuege_nur_schwelle` |
