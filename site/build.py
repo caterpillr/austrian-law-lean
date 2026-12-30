@@ -2095,6 +2095,7 @@ FRAGEN_GRUPPE = {
     "SchwangerArbeiten": 2,  # AustrianLawLean/Fragen/SchwangerArbeiten.lean (MSchG §§ 4 bis 14)
     "KarenzUndElternteilzeit": 2,  # AustrianLawLean/Fragen/KarenzUndElternteilzeit.lean (MSchG §§ 15c bis 15r)
     "NoeVaterKarenzurlaub": 2,  # AustrianLawLean/Fragen/NoeVaterKarenzurlaub.lean (NÖ VKUG 2000)
+    "NoeElternkarenz": 2,  # AustrianLawLean/Fragen/NoeElternkarenz.lean (NÖ MSchLG, NÖ VKUG 2000)
     "FeZG": 3,  # AustrianLawLean/Fragen/FeZG.lean (FeZG §§ 3, 5, 10 und FeZGV §§ 1, 2: Telefonzuschuss)
     "HebammenZugang": 1,  # AustrianLawLean/Fragen/HebammenZugang.lean
     "FeuerpolizeiHeizung": 3,  # AustrianLawLean/Fragen/FeuerpolizeiHeizung.lean (Heizungs- und Klimaanlagen, Kehrpflicht in Bgld., Oö., Sbg., Wien)

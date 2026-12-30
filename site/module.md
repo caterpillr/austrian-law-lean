@@ -3975,7 +3975,10 @@
 | [`NOeMSchG/Foerderung2027.lean`](AustrianLawLean/NOeMSchG/Foerderung2027.lean) | §§ 12, 13 und 15 NÖ MSchG 2000 ab 2027 (Altersgrenze 24, Fördersätze 30 und 15 %, Übergang 2027 bis 2030) | `foerderung_hoechstens_45`, `uebergang_kleine_hoechstens_2026` |
 | [`NOeMSchG/Schulgeld.lean`](AustrianLawLean/NOeMSchG/Schulgeld.lean) | § 6 NÖ MSchG 2000 (Schulgeld, erhöhtes Schulgeld, Ermäßigung bis 50 %), Rechtsprechung: keine Treffer | `ermaessigung_hoechst_genau` |
 | [`NOeMSchG/Statut.lean`](AustrianLawLean/NOeMSchG/Statut.lean) | §§ 5, 8 und 10 NÖ MSchG 2000 (Aufnahme, Abmeldung, Statut mit Genehmigungsfiktion, Musikschulplan) | `seit_september_2026_ohne_statutform`, `ohne_untersagung_genehmigt`, `genehmigung_2020` |
+| [`NoeMSchLG/Arbeitszeit.lean`](AustrianLawLean/NoeMSchLG/Arbeitszeit.lean) | §§ 5 bis 8 NÖ MSchLG (Nachtarbeit, Sonn- und Feiertagsarbeit, Überstunden, Stillzeit), keine Entscheidung | `noemschlg_nachtarbeit_grenzen`, `ueberstunden_neun` |
+| [`NoeMSchLG/Karenz.lean`](AustrianLawLean/NoeMSchLG/Karenz.lean) | §§ 15a bis 15d, 15h NÖ MSchLG (Teilung, Aufschub, Adoption, Verhinderung), keine Entscheidung | `verhinderung_nur_aufgezaehlt`, `aufschub_schuleintritt_grenzen` |
 | [`NoeMSchLG/Mutterschutz.lean`](AustrianLawLean/NoeMSchLG/Mutterschutz.lean) | §§ 2, 4 Abs 1, 9 Abs 1, 15 Abs 3, 4, 6, 15b Abs 1, 15f Abs 2 und 3 NÖ MSchLG (Mutter, Karenz, Teilzeit), keine Entscheidung | `schutzEnde_beispiele`, `karenzEndeSpaetestens`, `aufschubZeitlichMoeglich` |
+| [`NoeMSchLG/Teilzeit.lean`](AustrianLawLean/NoeMSchLG/Teilzeit.lean) | §§ 15f Abs 2 bis 7, 9, 10 und 15g Abs 1 NÖ MSchLG (Teilzeit), keine Entscheidung | `teilzeit_dauer_beispiele`, `teilzeitEndeMit_ohne_anrechnung` |
 | [`NOeNSchG/Draussen.lean`](AustrianLawLean/NOeNSchG/Draussen.lean) | NÖ NSchG: Wohnmobile im Grünland (§ 6 Z 3), Baumschutz durch Gemeinderatsverordnung (§ 15) | `noe_zelt_nicht_genannt`, `noe_baum_verordnung_gilt` |
 | [`NOeOeffnV/Ergaenzung.lean`](AustrianLawLean/NOeOeffnV/Ergaenzung.lean) | § 2 Abs 5 und 6, §§ 4 und 6 NÖ Öffnungszeitenverordnung 2003 | `noe_fruehe_stunde_zaehlt`, `noe_suesswaren_drei_stunden_mehr` |
 | [`NOeOeffnV/Offenhaltezeiten.lean`](AustrianLawLean/NOeOeffnV/Offenhaltezeiten.lean) | §§ 2, 3 und 5 NÖ Öffnungszeitenverordnung 2003 (Zeiten je Ort und Tag, Fläche am Flughafen) | `noe_verordnung_nie_nein` |
@@ -4013,6 +4016,7 @@
 | [`NOeVAG/Geltung.lean`](AustrianLawLean/NOeVAG/Geltung.lean) | §§ 1, 2, 13 NÖ Veranstaltungsgesetz | `ausnahme`, `verboten`, `filmbesuch`, `begleitung_grenze_14` |
 | [`NOeVAG/Verfahren.lean`](AustrianLawLean/NOeVAG/Verfahren.lean) | §§ 3, 7, 8, 8a, 10, 12 NÖ Veranstaltungsgesetz | `unterbrechungspflicht`, `untersagungZulaessig`, `verlaesslich7`, `staetteBewilligungsfrei` |
 | [`NOeVKG/Karenzurlaub.lean`](AustrianLawLean/NOeVKG/Karenzurlaub.lean) | §§ 2, 3, 4, 5 Abs 1, 6, 7, 10 NÖ VKUG (Vater-Karenzurlaub), keine Entscheidung | `frueheste_karenz_beispiele`, `dauer_grenze_zwei_monate`, `aufschub_frist_beispiele` |
+| [`NOeVKG/Teilzeit.lean`](AustrianLawLean/NOeVKG/Teilzeit.lean) | §§ 8, 11 bis 13 NÖ VKUG (Adoption, Teilzeit, Meldung, spätere Karenz), keine Entscheidung | `adoption_grenzen`, `teilzeit_monate_beispiele` |
 | [`NOeWettG/Strafen.lean`](AustrianLawLean/NOeWettG/Strafen.lean) | § 28 NÖ Wettgesetz | `schwer_hoeher_gdw` |
 | [`NOeWettG/Wettschutz.lean`](AustrianLawLean/NOeWettG/Wettschutz.lean) | §§ 4, 5, 8, 13, 15, 31 NÖ Wettgesetz | `ohne_karte_unter_hoechsteinsatz` |
 | [`NOeWettG/Wettterminalabgabe.lean`](AustrianLawLean/NOeWettG/Wettterminalabgabe.lean) | §§ 21 bis 23, 30 NÖ Wettgesetz | `monatsAbgabe_voll`, `monatsAbgabe_le` |
