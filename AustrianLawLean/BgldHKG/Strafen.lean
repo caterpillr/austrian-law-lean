@@ -36,7 +36,7 @@ Am 30. Dezember 2026 abgefragt wie in den Modulen `Ueberpruefung` und `Maengel`:
 
 ## Nicht modelliert
 
-* Die übrigen Ziffern des § 51 Abs 1 (Inverkehrbringen, Prüfberechtigte, Überwachungsstelle, mittelgroße Anlagen, Daten) und Abs 3 (Verwendung der Strafgelder).
+* Die übrigen Ziffern des § 51 Abs 1 (Inverkehrbringen, Prüfberechtigte, Überwachungsstelle, mittelgroße Anlagen nach Z 36, Daten) und Abs 3 (Verwendung der Strafgelder).
 * Verjährung, Vorsatz, Fahrlässigkeit, Strafbemessung und das Verwaltungsstrafverfahren (VStG); ob eine Pflicht für die Anlage besteht (Ausnahmen nach § 25 Abs 2 sind im Modul `Ueberpruefung`).
 
 Keine Rechtsauskunft. Siehe README.
@@ -84,7 +84,7 @@ def pruefungUebertretung (p : Pflichtgrundlage) (veranlasst : Bool) (versaeumtAm
     | .umfassendNichtStandard => .offen
     | _ => .ja
 
-/-- § 51 Abs 1 Z 27: ein nach § 32 Abs 1 oder 2 aufgezeigter Mangel. `frist = none`: es wurde keine Frist gesetzt; `saniertAm = none`:
+/-- § 51 Abs 1 Z 27: ein nach § 32 Abs 1 oder 2 aufgezeigter Mangel (nicht Mängel nach § 47 an mittelgroßen Anlagen, die Z 36 nennt). `frist = none`: es wurde keine Frist gesetzt; `saniertAm = none`:
 nicht saniert. Ohne gesetzte Frist: saniert `nein`, nicht saniert `offen`. -/
 def mangelUebertretung (frist : Option Datum) (saniertAm : Option Datum) (heute : Datum) : Wertung :=
   match frist with

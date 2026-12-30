@@ -40,10 +40,15 @@ Am 30. Dezember 2026 abgefragt wie im Modul `Ueberpruefung`, dazu `ris.py judika
 * **Die Nachfrist der Überwachungsstelle verkürzt die Zwölfwochenfrist der Behörde** (`nachfrist_verkuerzt`).
 * **In der Heizsaison gibt es ohne Gefahr in Verzug kein Benützungsverbot** (`kein_verbot_in_der_heizsaison`). Was die Heizsaison ist, sagt das Gesetz nicht; das Modell nimmt sie als Eingabe.
 
+## Reichweite
+
+Das Gesetz erfasst Heizungsanlagen und Blockheizkraftwerke, die Räume (oder Räume und Warmwasser) beheizen (§ 2 Abs 2). Anlagen, die nach gewerbe-, abfall- oder elektrizitätsrechtlichen Vorschriften des Bundes genehmigt werden müssen, unterliegen nur dem Inverkehrbringen und der Überprüfung (§ 2 Abs 3). Beides setzt das Modell als gegeben voraus. Für mittelgroße Feuerungsanlagen (§ 3 Z 35: 1 MW bis unter 50 MW) gelten nach § 47 bei anderen Mängeln eine angemessene Frist statt der Fristen des § 32 (§ 47 Abs 1 bis 3: § 32 Abs 3, 4 und 6 bis 9 sinngemäß).
+
 ## Nicht modelliert
 
 * § 32 Abs 3 (Nachweis der Behebung gegenüber der oder dem Prüfberechtigten, neuerliche Überprüfung), Abs 4 Satz 1 und 2 (Vermerk und Verständigung der Überwachungsstelle).
 * § 32 Abs 5 (Bemühungen der Behörde und deren Dokumentation), Abs 7 (Entfernung unzulässiger Brennstoffe), Abs 8 (Maßnahmen bei Gefahr im Verzug, außer dass er im Abs 6 das Verbot nicht aufschiebt).
+* § 47 Abs 4 (Aussetzen des Betriebs bei Verstoß gegen § 46 Abs 7), § 44 (Zusammenrechnung mehrerer mittelgroßer Anlagen).
 * Die Bescheide selbst, Zustellung (HKVO § 34 Abs 3) und das Verfahren nach dem AVG; § 36 (Mängel an Klimaanlagen und Wärmepumpen).
 
 Keine Rechtsauskunft. Siehe README.
@@ -73,7 +78,9 @@ inductive Sanierung where
   | hoechstensBis (tag : Datum)
   /-- § 32 Abs 5b: so rasch, ohne vermeidbare Verzögerungen. -/
   | soRasch
-  /-- § 32 Abs 2 nennt Feuerungsanlagen ab 1 MW für andere Mängel nicht. -/
+  /-- § 47 Abs 1: andere Mängel an mittelgroßen Feuerungsanlagen: ohne vermeidbare Verzögerungen innerhalb einer angemessenen Frist. -/
+  | angemesseneFrist
+  /-- Ab 50 MW nennt weder § 32 Abs 2 noch § 47 eine Frist für andere Mängel. -/
   | nichtGeregelt
   | offen
   deriving DecidableEq, Repr
@@ -85,7 +92,8 @@ def sanierungsfrist (m : Mangel) (brennW : Nat) (bhkw : Bool) (festgestellt : Da
   else match m with
     | .emissionen => if 100000 ≤ brennW then .soRasch else .hoechstensBis (festgestellt.plusTage 56)
     | .nurAbgasverlust => if 100000 ≤ brennW then .offen else .hoechstensBis (festgestellt.plusTage 56)
-    | .sonstiger => if bhkw || decide (brennW < 1000000) then .hoechstensBis (festgestellt.plusTage 56) else .nichtGeregelt
+    | .sonstiger => if bhkw || decide (brennW < 1000000) then .hoechstensBis (festgestellt.plusTage 56)
+      else if brennW < 50000000 then .angemesseneFrist else .nichtGeregelt
 
 /-- Ist die Frist, die die oder der Prüfberechtigte setzt, zulässig? Höchstens 56 Tage ab Feststellung, bei den in Abs 1 und 2
 erfassten Fällen (Abs 1 Satz 1, Abs 2). `none`, wo keine feste Höchstfrist gilt. -/
@@ -124,8 +132,11 @@ def behoerdenfristEnde (einlangen : Datum) (nachfristTage : Nat) : Option Datum 
   if Datum.lt einlangen stichtag2021 || !nachfristZulaessig nachfristTage then none
   else some (einlangen.plusTage (84 - nachfristTage))
 
-/-- § 32 Abs 5a Satz 1: Muss die Behörde am `tag` die Behebung mit Bescheid auftragen? -/
-def bescheidFaellig (einlangen : Datum) (nachfristTage : Nat) (behoben verweigert : Bool) (tag : Datum) : Option Wertung :=
+/-- § 32 Abs 5a Satz 1: Muss die Behörde am `tag` die Behebung mit Bescheid auftragen?
+Für andere Mängel an mittelgroßen Feuerungsanlagen (1 MW bis unter 50 MW) gilt stattdessen § 47 Abs 3; dort `none` (`mittelgrossAndererMangel`). -/
+def bescheidFaellig (einlangen : Datum) (nachfristTage : Nat) (behoben verweigert : Bool) (tag : Datum)
+    (mittelgrossAndererMangel : Bool := false) : Option Wertung :=
+  if mittelgrossAndererMangel then none else
   (behoerdenfristEnde einlangen nachfristTage).map fun ende =>
     if behoben then .nein
     else match rechtzeitigMitOderOhneVerschiebung ende tag with
@@ -141,6 +152,8 @@ inductive Hoechstfrist where
   /-- Z 2: höchstens drei Jahre; bei lit b nach Ermessen der Behörde, ohne Anspruch darauf. -/
   | dreiJahre
   | soRasch
+  /-- § 47 Abs 3: angemessene Frist (mittelgroße Feuerungsanlage, anderer Mangel). -/
+  | angemesseneFrist
   | offen
   deriving DecidableEq, Repr
 
@@ -148,6 +161,8 @@ inductive Hoechstfrist where
 structure Umstaende where
   mangel : Mangel
   brennW : Nat
+  /-- Blockheizkraftwerk (§ 47 nennt nur Feuerungsanlagen). -/
+  bhkw : Bool
   /-- Kann der Mangel durch Wartung oder Reparatur behoben werden? -/
   wartungOderReparaturReicht : Wertung
   /-- Muss die Anlage oder ein wesentlicher Bauteil erneuert werden? -/
@@ -167,6 +182,8 @@ Achtwochenfrist nur, wenn Wartung oder Reparatur nicht genügen und erneuert wer
 def hoechstfrist (u : Umstaende) : Hoechstfrist :=
   if 100000 ≤ u.brennW && u.mangel = .emissionen then .soRasch
   else if 100000 ≤ u.brennW && u.mangel = .nurAbgasverlust then .offen
+  else if u.mangel = .sonstiger && !u.bhkw && 1000000 ≤ u.brennW then
+    (if u.brennW < 50000000 then .angemesseneFrist else .offen)
   else if 100000 ≤ u.brennW then .achtWochen
   else match u.wartungOderReparaturReicht, u.erneuerungNoetig with
     | .ja, _ => .achtWochen
@@ -224,7 +241,9 @@ example : sanierungsfrist .emissionen 100000 false ⟨2027, 1, 4⟩ = .soRasch �
 /-- Die Arten des Mangels und die Grenzen: andere Mängel bei Anlagen ab 1 MW sind nicht geregelt, bei BHKW wohl. -/
 theorem sanierung_arten :
     sanierungsfrist .sonstiger 999999 false ⟨2027, 1, 4⟩ = .hoechstensBis ⟨2027, 3, 1⟩ ∧
-    sanierungsfrist .sonstiger 1000000 false ⟨2027, 1, 4⟩ = .nichtGeregelt ∧
+    sanierungsfrist .sonstiger 1000000 false ⟨2027, 1, 4⟩ = .angemesseneFrist ∧
+    sanierungsfrist .sonstiger 49999999 false ⟨2027, 1, 4⟩ = .angemesseneFrist ∧
+    sanierungsfrist .sonstiger 50000000 false ⟨2027, 1, 4⟩ = .nichtGeregelt ∧
     sanierungsfrist .sonstiger 5000000 true ⟨2027, 1, 4⟩ = .hoechstensBis ⟨2027, 3, 1⟩ ∧
     sanierungsfrist .nurAbgasverlust 100000 false ⟨2027, 1, 4⟩ = .offen ∧
     sanierungsfrist .nurAbgasverlust 99999 false ⟨2027, 1, 4⟩ = .hoechstensBis ⟨2027, 3, 1⟩ ∧
@@ -255,7 +274,8 @@ theorem bgldhkg_bescheid_grenze :
     bescheidFaellig ⟨2027, 1, 11⟩ 0 false false ⟨2027, 4, 5⟩ = some .nein ∧
     bescheidFaellig ⟨2027, 1, 11⟩ 0 false false ⟨2027, 4, 6⟩ = some .ja ∧
     bescheidFaellig ⟨2027, 1, 11⟩ 0 false true ⟨2027, 4, 5⟩ = some .offen ∧
-    bescheidFaellig ⟨2027, 1, 11⟩ 0 true true ⟨2027, 4, 6⟩ = some .nein := by
+    bescheidFaellig ⟨2027, 1, 11⟩ 0 true true ⟨2027, 4, 6⟩ = some .nein ∧
+    bescheidFaellig ⟨2027, 1, 11⟩ 0 false false ⟨2027, 4, 6⟩ true = none := by
   decide +kernel
 
 /-- Fällt das Ende auf den Ostermontag (29. März 2027), ist der Tag danach offen. -/
@@ -263,7 +283,7 @@ example : bescheidFaellig ⟨2027, 1, 4⟩ 0 false false ⟨2027, 3, 30⟩ = som
     bescheidFaellig ⟨2027, 1, 4⟩ 0 false false ⟨2027, 3, 31⟩ = some .ja := by decide +kernel
 
 /-- Gastherme mit 20 kW, Erneuerung nötig, Überschreitung innerhalb der Grenzen. -/
-def musterUmstaende : Umstaende := ⟨.emissionen, 20000, .nein, .ja, 100, 20, .nein⟩
+def musterUmstaende : Umstaende := ⟨.emissionen, 20000, false, .nein, .ja, 100, 20, .nein⟩
 
 /-- Die Verlängerung auf drei Jahre braucht beide Grenzen der lit a oder lit b. -/
 theorem hoechstfrist_grenzen :
@@ -279,7 +299,10 @@ theorem hoechstfrist_grenzen :
     hoechstfrist { musterUmstaende with brennW := 99999 } = .dreiJahre ∧
     hoechstfrist { musterUmstaende with brennW := 100000 } = .soRasch ∧
     hoechstfrist { musterUmstaende with brennW := 100000, mangel := .nurAbgasverlust } = .offen ∧
-    hoechstfrist { musterUmstaende with brennW := 100000, mangel := .sonstiger } = .achtWochen := by
+    hoechstfrist { musterUmstaende with brennW := 100000, mangel := .sonstiger } = .achtWochen ∧
+    hoechstfrist { musterUmstaende with brennW := 1000000, mangel := .sonstiger } = .angemesseneFrist ∧
+    hoechstfrist { musterUmstaende with brennW := 1000000, mangel := .sonstiger, bhkw := true } = .achtWochen ∧
+    hoechstfrist { musterUmstaende with brennW := 50000000, mangel := .sonstiger } = .offen := by
   decide
 
 /-- In der Heizsaison ohne Gefahr in Verzug wird kein Benützungsverbot ausgesprochen. -/
