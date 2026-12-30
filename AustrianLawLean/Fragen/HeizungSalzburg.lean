@@ -41,9 +41,9 @@ theorem frage_meldung_kesseltausch :
   decide +kernel
 
 /-- **Frage:** Sie wollen in Salzburg Heizöl leicht in einem Kessel mit 100 kW verfeuern. Ist das erlaubt?
-    **Antwort:** Nein, Heizöl leicht ist erst in Anlagen mit mehr als 400 kW Nennwärmeleistung zulässig (§ 21 Abs 1 Salzburger Heizungsanlagen-Verordnung 2010). -/
+    **Antwort:** Nein, Heizöl leicht ist erst in Feuerungsanlagen mit mehr als 400 kW Nennwärmeleistung zulässig (§ 21 Abs 1 Salzburger Heizungsanlagen-Verordnung 2010). -/
 theorem frage_heizoel_leicht :
-    zulaessig .heizoelLeicht 100000 110000 ⟨2026, 11, 2⟩ = .nein := by
+    zulaessig (.heizoelLeicht 20) false 100000 110000 ⟨2026, 11, 2⟩ = .nein := by
   decide
 
 /-- **Frage:** Ihr Gebäude in Salzburg ist ein Wohnhaus mit 1 200 m² Geschoßfläche. Braucht die Heizung einen Wärmemengenzähler?

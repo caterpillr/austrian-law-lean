@@ -110,7 +110,7 @@ theorem uebermittlungsfrist :
     uebermittlungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 4, 26⟩ = .ja ∧ uebermittlungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 4, 27⟩ = .nein := by
   decide +kernel
 
-/-- § 12 Abs 4 Satz 1: Das Anlagendatenblatt stellt das Prüforgan der erstmaligen Überprüfung längstens binnen zwei Wochen zur Verfügung.
+/-- § 12 Abs 4 Satz 1: Das Anlagendatenblatt stellt das Prüforgan der erstmaligen Überprüfung längstens binnen zwei Wochen zur Verfügung. Ab wann die zwei Wochen laufen, sagt der Text nicht; die Zählung ab der erstmaligen Überprüfung ist eine Lesart.
 
 @key 20000675/p12/abs4 -/
 def datenblattRechtzeitig (erstpruefung uebergabe : Datum) : Wertung :=
@@ -131,9 +131,19 @@ theorem sbgheizv_aufbewahrung_grenze : aufbewahrungJahre 999999 = none ∧ aufbe
 
 /-! ## Ausstattung (§§ 14, 15) -/
 
+/-- § 14 Abs 1 Satz 1 und 2: Heizungsanlagen brauchen eine Messeinrichtung für den jährlichen Brennstoffverbrauch, außer er ist durch andere Nachweise einfach ermittelbar.
+
+@key 20000675/p14/t1/satz1
+@key 20000675/p14/t1/satz2 -/
+def messeinrichtungNoetig (verbrauchAndersEinfachErmittelbar : Wertung) : Wertung := verbrauchAndersEinfachErmittelbar.nicht
+
+theorem messeinrichtung_faelle :
+    messeinrichtungNoetig .ja = .nein ∧ messeinrichtungNoetig .nein = .ja ∧ messeinrichtungNoetig .offen = .offen := by
+  decide
+
 /-- § 14 Abs 1 Satz 3: Wärmemengenzähler in Wohngebäuden mit über 1 000 m² Geschoßfläche (`flaecheQm` in Quadratmetern).
 
-@key 20000675/p14 -/
+@key 20000675/p14/t1/satz3 -/
 def waermemengenzaehlerPflicht (wohngebaeude : Bool) (flaecheQm : Nat) : Bool :=
   wohngebaeude && decide (1000 < flaecheQm)
 
@@ -142,15 +152,18 @@ theorem zaehler_grenze :
     waermemengenzaehlerPflicht false 5000 = false := by
   decide
 
-/-- § 15 Abs 1: Abmessungen einer Messöffnung für die einfache Überprüfung ohne Herstelleröffnung (Maße in Millimetern; `rohr` ist der Rohrdurchmesser). Abweichungen bei unverhältnismäßig großem Aufwand (§ 15 Abs 5) sind hier nicht berücksichtigt.
+/-- § 15 Abs 1: Abmessungen einer Messöffnung für die einfache Überprüfung ohne Herstelleröffnung (Maße in Millimetern; `rohr` ist der Rohrdurchmesser; `abstandUmlenkung`: Abstand zu einer Abgasumlenkung davor, `none` ohne Umlenkung).
+Nur die Maße werden geprüft, nicht der gerade Teil des Verbindungsstücks, die Verschließbarkeit und die Zugänglichkeit. Abweichungen bei unverhältnismäßig großem Aufwand (§ 15 Abs 5) sind hier nicht berücksichtigt.
 
 @key 20000675/p15/abs1 -/
-def messoeffnungEinfachPasst (rohr oeffnung abstandFeuerstaette auslauf : Nat) : Bool :=
-  decide (12 ≤ oeffnung) && decide (2 * rohr ≤ abstandFeuerstaette) && decide (rohr ≤ auslauf)
+def messoeffnungEinfachPasst (rohr oeffnung abstandFeuerstaette : Nat) (abstandUmlenkung : Option Nat) (auslauf : Nat) : Bool :=
+  decide (12 ≤ oeffnung) && decide (2 * rohr ≤ abstandFeuerstaette) && (abstandUmlenkung.all fun a => decide (2 * rohr ≤ a)) &&
+    decide (rohr ≤ auslauf)
 
 theorem messoeffnung_grenzen :
-    messoeffnungEinfachPasst 150 12 300 150 = true ∧ messoeffnungEinfachPasst 150 11 300 150 = false ∧
-    messoeffnungEinfachPasst 150 12 299 150 = false ∧ messoeffnungEinfachPasst 150 12 300 149 = false := by
+    messoeffnungEinfachPasst 150 12 300 none 150 = true ∧ messoeffnungEinfachPasst 150 11 300 none 150 = false ∧
+    messoeffnungEinfachPasst 150 12 299 none 150 = false ∧ messoeffnungEinfachPasst 150 12 300 (some 300) 150 = true ∧
+    messoeffnungEinfachPasst 150 12 300 (some 299) 150 = false ∧ messoeffnungEinfachPasst 150 12 300 none 149 = false := by
   decide
 
 /-- § 15 Abs 2: Abstände der Messöffnung für die umfassende Überprüfung: mindestens das Fünffache des Innendurchmessers vor und das Zweifache nach den Öffnungen ohne störende Einbauten.
@@ -200,8 +213,10 @@ def ab21 : Datum := ⟨2021, 7, 1⟩
 
 /-- Brennstoffarten, soweit § 21 an ihnen eine Grenze anknüpft. -/
 inductive Brennstoff where
-  | heizoelLeicht
-  | heizoelMittel
+  /-- `schwefel` in Hundertstel Massenprozent. -/
+  | heizoelLeicht (schwefel : Nat)
+  /-- `schwefel` in Hundertstel Massenprozent. -/
+  | heizoelMittel (schwefel : Nat)
   | heizoelSchwer
   /-- Braun- und Steinkohle, Briketts, Koks; `schwefelMgProMJ` in mg je MJ. -/
   | kohle (schwefelMgProMJ : Nat)
@@ -215,56 +230,61 @@ inductive Brennstoff where
   | sonstig (geeignet bewilligt : Bool)
 
 /-- § 21: Darf der Brennstoff verfeuert werden? `.ja` heißt: diese Bestimmung steht (nach den modellierten Grenzen) nicht im Weg.
+`bhkw`: Blockheizkraftwerk. Die Tabelle erlaubt die drei Heizöle „nur in Feuerungsanlagen“ über der Grenze; ob sie im Blockheizkraftwerk zulässig sind, bleibt offen (Lesart). Ein zu hoher Schwefelgehalt schadet immer.
 
 @key 20000675/p21/abs1
 @key 20000675/p21/abs2
 @key 20000675/p21/abs3 -/
-def zulaessig (b : Brennstoff) (nwlW bwlW : Nat) (stichtag : Datum) : Wertung :=
+def zulaessig (b : Brennstoff) (bhkw : Bool) (nwlW bwlW : Nat) (stichtag : Datum) : Wertung :=
   if Datum.lt stichtag ab21 then .offen else
   match b with
-  | .heizoelLeicht => if 400000 < nwlW then .ja else .nein
-  | .heizoelMittel =>
-    if 5000000 < nwlW && 5000000 < bwlW then .ja
+  | .heizoelLeicht s => if 20 < s then .nein else if bhkw then .offen else if 400000 < nwlW then .ja else .nein
+  | .heizoelMittel s =>
+    if 40 < s then .nein
+    else if bhkw then .offen
+    else if 5000000 < nwlW && 5000000 < bwlW then .ja
     else if 5000000 < nwlW || 5000000 < bwlW then .offen else .nein
-  | .heizoelSchwer => if 10000000 < bwlW then .ja else .nein
+  | .heizoelSchwer => if bhkw then .offen else if 10000000 < bwlW then .ja else .nein
   | .kohle s => if s ≤ (if 400000 < nwlW then 200 else 300) then .ja else .nein
   | .petrolkoks => .nein
   | .stueckholz natur w => if natur && decide (w ≤ 20) then .ja else .nein
   | .anzuendmaterial nur => if nur then .ja else .nein
   | .sonstig geeignet bewilligt => if geeignet && bewilligt then .ja else .nein
 
-/-- Heizöl leicht erst über 400 kW Nennwärmeleistung. -/
+/-- Heizöl leicht erst über 400 kW Nennwärmeleistung und höchstens 0,20 % Schwefel; im Blockheizkraftwerk offen. -/
 theorem heizoel_leicht_grenze :
-    zulaessig .heizoelLeicht 400000 450000 ⟨2026, 1, 1⟩ = .nein ∧ zulaessig .heizoelLeicht 400001 450000 ⟨2026, 1, 1⟩ = .ja := by
+    zulaessig (.heizoelLeicht 20) false 400000 450000 ⟨2026, 1, 1⟩ = .nein ∧ zulaessig (.heizoelLeicht 20) false 400001 450000 ⟨2026, 1, 1⟩ = .ja ∧
+    zulaessig (.heizoelLeicht 21) false 400001 450000 ⟨2026, 1, 1⟩ = .nein ∧ zulaessig (.heizoelLeicht 20) true 400001 450000 ⟨2026, 1, 1⟩ = .offen ∧
+    zulaessig (.heizoelMittel 41) false 6000000 6000000 ⟨2026, 1, 1⟩ = .nein ∧ zulaessig (.heizoelMittel 40) false 6000000 6000000 ⟨2026, 1, 1⟩ = .ja := by
   decide
 
 /-- Heizöl mittel: liegt nur eine der Leistungen über 5 MW, ist die Antwort offen; schwer nur nach der Brennstoffwärmeleistung. -/
 theorem heizoel_mittel_leistungsart :
-    zulaessig .heizoelMittel 4900000 5400000 ⟨2026, 1, 1⟩ = .offen ∧ zulaessig .heizoelMittel 5500000 6000000 ⟨2026, 1, 1⟩ = .ja ∧
-    zulaessig .heizoelMittel 5000000 5000000 ⟨2026, 1, 1⟩ = .nein ∧
-    zulaessig .heizoelSchwer 11000000 10000000 ⟨2026, 1, 1⟩ = .nein ∧ zulaessig .heizoelSchwer 9000000 10000001 ⟨2026, 1, 1⟩ = .ja := by
+    zulaessig (.heizoelMittel 30) false 4900000 5400000 ⟨2026, 1, 1⟩ = .offen ∧ zulaessig (.heizoelMittel 30) false 5500000 6000000 ⟨2026, 1, 1⟩ = .ja ∧
+    zulaessig (.heizoelMittel 30) false 5000000 5000000 ⟨2026, 1, 1⟩ = .nein ∧
+    zulaessig .heizoelSchwer false 11000000 10000000 ⟨2026, 1, 1⟩ = .nein ∧ zulaessig .heizoelSchwer false 9000000 10000001 ⟨2026, 1, 1⟩ = .ja := by
   decide
 
 /-- Kohle über 400 kW Nennwärmeleistung darf weniger Schwefel haben; Stückholz höchstens 20 % Wassergehalt. -/
 theorem kohle_und_holz_grenzen :
-    zulaessig (.kohle 300) 400000 450000 ⟨2026, 1, 1⟩ = .ja ∧ zulaessig (.kohle 300) 400001 450000 ⟨2026, 1, 1⟩ = .nein ∧
-    zulaessig (.kohle 200) 400001 450000 ⟨2026, 1, 1⟩ = .ja ∧
-    zulaessig (.stueckholz true 20) 20000 25000 ⟨2026, 1, 1⟩ = .ja ∧ zulaessig (.stueckholz true 21) 20000 25000 ⟨2026, 1, 1⟩ = .nein ∧
-    zulaessig (.anzuendmaterial false) 20000 25000 ⟨2026, 1, 1⟩ = .nein ∧ zulaessig (.sonstig true false) 20000 25000 ⟨2026, 1, 1⟩ = .nein ∧
-    zulaessig .petrolkoks 20000 25000 ⟨2021, 6, 30⟩ = .offen := by
+    zulaessig (.kohle 300) false 400000 450000 ⟨2026, 1, 1⟩ = .ja ∧ zulaessig (.kohle 300) false 400001 450000 ⟨2026, 1, 1⟩ = .nein ∧
+    zulaessig (.kohle 200) false 400001 450000 ⟨2026, 1, 1⟩ = .ja ∧
+    zulaessig (.stueckholz true 20) false 20000 25000 ⟨2026, 1, 1⟩ = .ja ∧ zulaessig (.stueckholz true 21) false 20000 25000 ⟨2026, 1, 1⟩ = .nein ∧
+    zulaessig (.anzuendmaterial false) false 20000 25000 ⟨2026, 1, 1⟩ = .nein ∧ zulaessig (.sonstig true false) false 20000 25000 ⟨2026, 1, 1⟩ = .nein ∧
+    zulaessig .petrolkoks false 20000 25000 ⟨2021, 6, 30⟩ = .offen := by
   decide
 
 /-! ## Altanlagen und Übergangsrecht (§§ 38, 39) -/
 
-/-- § 38 Abs 4: Sind die Emissionsgrenzwerte des 4. Abschnitts auf dieses Blockheizkraftwerk anzuwenden? Vor dem 1. Juli 2010 errichtete unter 1 MW sind ausgenommen (`false`).
+/-- § 38 Abs 4, nur für Blockheizkraftwerke: Vor dem 1. Juli 2010 errichtete unter 1 MW sind von den Emissionsgrenzwerten des 4. Abschnitts ausgenommen (`false`). `true` heißt nur, dass diese Ausnahme nicht greift.
 
 @key 20000675/p38/abs4 -/
-def grenzwerteAnwendbar (bwlW : Nat) (errichtet : Datum) : Bool :=
+def nichtVonAltausnahmeErfasst (bwlW : Nat) (errichtet : Datum) : Bool :=
   !(decide (bwlW < 1000000) && Datum.lt errichtet ⟨2010, 7, 1⟩)
 
 theorem bhkw_alt_ausgenommen :
-    grenzwerteAnwendbar 999999 ⟨2010, 6, 30⟩ = false ∧ grenzwerteAnwendbar 999999 ⟨2010, 7, 1⟩ = true ∧
-    grenzwerteAnwendbar 1000000 ⟨2005, 1, 1⟩ = true := by
+    nichtVonAltausnahmeErfasst 999999 ⟨2010, 6, 30⟩ = false ∧ nichtVonAltausnahmeErfasst 999999 ⟨2010, 7, 1⟩ = true ∧
+    nichtVonAltausnahmeErfasst 1000000 ⟨2005, 1, 1⟩ = true := by
   decide
 
 /-- Welche Fassung der Emissionsgrenzwerte für Blockheizkraftwerke des § 39 Abs 4 gilt. -/
@@ -314,6 +334,7 @@ Nicht modellierte Stellen mit Grund:
 @nicht-modelliert 20000675/p12/abs1: Verweis auf das Baupolizeigesetz 1997 und das Gassicherheitsgesetz
 @nicht-modelliert 20000675/p12/abs5: Einzelraumheizgeräte werden nur nicht in der Datenbank erfasst, ohne Zahl; die Meldepflicht des Abs 2 bleibt
 @nicht-modelliert 20000675/p12/abs6: aufgehoben durch LGBl Nr 52/2019
+@nicht-modelliert 20000675/p14/t1/satz4-9: Abs 2 und 3 (Förderdruck, Nebenluft, Verbrennungsluft, Betriebsbereitschaftsverluste), technische Ausstattung ohne Zahl
 @nicht-modelliert 20000675/p15/abs3: Messöffnung am Blockheizkraftwerk, die reproduzierbare Ergebnisse zulässt, ohne Maß
 @nicht-modelliert 20000675/p15/abs4: Einzelraumheizgeräte brauchen eine Messöffnung nur bei der außerordentlichen Überprüfung, ohne Maß
 @nicht-modelliert 20000675/p15/abs5: Abweichung bei unverhältnismäßig großem Aufwand (Wertung) mit Dokumentation im Prüfbericht
@@ -326,7 +347,7 @@ Nicht modellierte Stellen mit Grund:
 @nicht-modelliert 20000675/p39/abs2/satz1: Inkrafttreten der Novelle LGBl Nr 52/2019
 @nicht-modelliert 20000675/p39/abs3: Inkrafttreten der Novelle LGBl Nr 62/2020
 @nicht-modelliert 20000675/p39/abs5: Inkrafttreten der Novelle LGBl Nr 50/2021 (Stichtag von § 21 und § 26)
-@nicht-modelliert 20000675/p39/abs6: Inkrafttreten der Novelle LGBl Nr 18/2022 (Stichtag von § 12 und § 23)
+@nicht-modelliert 20000675/p39/abs6: Inkrafttreten der Novelle LGBl Nr 18/2022 (Stichtag von § 12; die Funktionen zu § 23 haben keinen Stichtag)
 -/
 
 end AustrianLawLean.SbgHeizV.Errichtung

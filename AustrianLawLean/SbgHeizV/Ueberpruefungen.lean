@@ -25,7 +25,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Geltungsbeginn
 
 Funktionen mit einem Tag (Inbetriebnahme, Überprüfung, Feststellung des Mangels) antworten vor dem Beginn der hier modellierten Fassung mit `offen` (ältere Fassungen sind nicht gelesen);
-die übrigen (Intervalle, `altanlageFaellig`, `messungEntfaellt`, `stilllegungAufzutragen`) geben nur die heutige Fassung wieder. Für Feuerungsanlagen, die vor dem 1. Juli 2010 errichtet wurden, richtet sich die wiederkehrende Überprüfung nach dem Stichjahr des § 38 Abs 3 Z 1
+die übrigen (Intervalle, `altanlageFaellig`, `messungEntfaellt`, `stilllegungWegenFristablauf`) geben nur die heutige Fassung wieder. Für Feuerungsanlagen, die vor dem 1. Juli 2010 errichtet wurden, richtet sich die wiederkehrende Überprüfung nach dem Stichjahr des § 38 Abs 3 Z 1
 (`altanlageFaellig`), nicht nach dem Jahrestag der Inbetriebnahme.
 
 `einfachIntervall`, `umfassendIntervall` und `wiederkehrend` setzen voraus, dass die Anlage nicht nach § 24 Abs 1 ausgenommen ist (zuerst `pflichtAbs1` fragen).
@@ -56,7 +56,7 @@ Am 30. Dezember 2026 abgefragt: `ris.py judikatur "Heizungsanlagen-Verordnung" -
 * § 25 Abs 1 Z 2 (unter 50 kW, zweijährlich) und Z 3 (raumluftabhängige Gasgeräte ohne mechanische Abgasanlage, jährlich) treffen beide auf ein kleines solches Gerät zu; das Modell nimmt die
   besondere Regel (jährlich), so wie Z 1 diese Geräte ausdrücklich ausnimmt (Lesart).
 * „Blockheizkraftwerken und Feuerungsanlagen ab 100 kW“ (§ 29 Abs 4a): ob die Leistungsschwelle auch für Blockheizkraftwerke gilt, ist offen.
-* Eine Anlage, die zugleich nur Ausfallreserve (Z 1) und in isolierter Lage (Z 2) ist: die zweijährliche Kontrolle der Z 1 gegen die Ausnahme der Z 2; offen.
+* Eine Anlage, die zugleich nur Ausfallreserve (Z 1) und in isolierter Lage (Z 2) ist: die zweijährliche Kontrolle der Z 1 gegen die Ausnahme der Z 2 (ebenso gegen Z 3 oder Z 4); offen.
 
 ## Nicht modelliert
 
@@ -362,7 +362,7 @@ example : wiederkehrend ⟨2000000, 1800000, false, false, false, false, false�
 def erstmaligRechtzeitig (inbetriebnahme pruefung : Datum) : Wertung :=
   if Datum.lt inbetriebnahme ab26 then .offen else fristgerecht (vierWochenNach inbetriebnahme) pruefung
 
-/-- Inbetriebnahme am 4. Mai 2026: letzter Tag ist der 1. Juni 2026 (Montag), der 2. Juni ist zu spät; vom Samstag 3. Juli 2027 rückt die Frage nur auf `offen`. -/
+/-- Inbetriebnahme am 4. Mai 2026: letzter Tag ist der 1. Juni 2026 (Montag), der 2. Juni ist zu spät. Endet die Frist am Samstag, 3. Juli 2027, bleibt Montag, der 5. Juli, offen. -/
 theorem erstmalig_frist :
     erstmaligRechtzeitig ⟨2026, 5, 4⟩ ⟨2026, 6, 1⟩ = .ja ∧ erstmaligRechtzeitig ⟨2026, 5, 4⟩ ⟨2026, 6, 2⟩ = .nein ∧
     erstmaligRechtzeitig ⟨2027, 6, 5⟩ ⟨2027, 7, 3⟩ = .ja ∧ erstmaligRechtzeitig ⟨2027, 6, 5⟩ ⟨2027, 7, 5⟩ = .offen ∧
@@ -394,6 +394,8 @@ structure Anlass where
 inductive Faelligkeit where
   | bis (ende : Datum)
   | unverzueglich
+  /-- Jedenfalls bis `ende`, vielleicht unverzüglich (Umbau, Anzeichen offen). -/
+  | spaetestens (ende : Datum)
   | keine
   | offen
   deriving DecidableEq, Repr
@@ -407,14 +409,15 @@ def ausserordentlich (a : Anlass) (ereignis : Datum) : Faelligkeit :=
   else match a.anzeichen with
     | .ja => .unverzueglich
     | .nein => if a.umbau then .bis (vierWochenNach ereignis) else .keine
-    | .offen => .offen
+    | .offen => if a.umbau then .spaetestens (vierWochenNach ereignis) else .offen
 
 /-- Ein Brennerwechsel am 2. November 2026 ist bis 30. November 2026 zu überprüfen. -/
 theorem brennerwechsel :
     ausserordentlich ⟨true, .nein⟩ ⟨2026, 11, 2⟩ = .bis ⟨2026, 11, 30⟩ ∧
     ausserordentlich ⟨false, .nein⟩ ⟨2026, 11, 2⟩ = .keine ∧
     ausserordentlich ⟨true, .ja⟩ ⟨2026, 11, 2⟩ = .unverzueglich ∧
-    ausserordentlich ⟨true, .offen⟩ ⟨2026, 11, 2⟩ = .offen ∧
+    ausserordentlich ⟨true, .offen⟩ ⟨2026, 11, 2⟩ = .spaetestens ⟨2026, 11, 30⟩ ∧
+    ausserordentlich ⟨false, .offen⟩ ⟨2026, 11, 2⟩ = .offen ∧
     ausserordentlich ⟨true, .nein⟩ ⟨2015, 7, 14⟩ = .offen := by
   decide +kernel
 
@@ -511,11 +514,18 @@ theorem abgasverlust_lesarten_offen :
   decide
 
 /-- Ist die Sanierung am Tag `saniert` noch in der Höchstfrist? Bis 56 Tage nach der Feststellung ist sie es bei den Fristen von acht Wochen, einem und drei Jahren; danach ist sie
-bei acht Wochen verspätet und bei den längeren Fristen offen (die Frist steht im Prüfbericht). Ohne Höchstfrist (ab 100 kW) offen. -/
+bei acht Wochen verspätet; bei den längeren Fristen ist sie bis zum Höchstmaß von einem bzw. drei Jahren offen (die Frist steht im Prüfbericht) und danach verspätet. Ohne Höchstfrist (ab 100 kW) offen. -/
 def sanierungRechtzeitig (m : Mangel) (feststellung saniert : Datum) : Wertung :=
   match sanierungsfrist m feststellung with
   | .achtWochen => fristgerecht (feststellung.plusTage 56) saniert
-  | .einJahr | .dreiJahre => (match fristgerecht (feststellung.plusTage 56) saniert with | .ja => .ja | _ => .offen)
+  | .einJahr =>
+    (match fristgerecht (feststellung.plusTage 56) saniert with
+     | .ja => .ja
+     | _ => (match fristgerecht (feststellung.plusMonate 12) saniert with | .nein => .nein | _ => .offen))
+  | .dreiJahre =>
+    (match fristgerecht (feststellung.plusTage 56) saniert with
+     | .ja => .ja
+     | _ => (match fristgerecht (feststellung.plusMonate 36) saniert with | .nein => .nein | _ => .offen))
   | .soRaschWieMoeglich | .offen => .offen
 
 /-- Reicht Wartung, gilt die Frist von acht Wochen. Festgestellt am 1. Oktober 2026: der 26. November ist der 56. Tag, der 27. November ist zu spät; bei 100 kW ist nichts entschieden. -/
@@ -523,7 +533,11 @@ theorem sbgheizv_acht_wochen :
     sanierungRechtzeitig { musterMangel with nichtDurchWartung := false } ⟨2026, 10, 1⟩ ⟨2026, 11, 26⟩ = .ja ∧
     sanierungRechtzeitig { musterMangel with nichtDurchWartung := false } ⟨2026, 10, 1⟩ ⟨2026, 11, 27⟩ = .nein ∧
     sanierungRechtzeitig musterMangel ⟨2026, 10, 1⟩ ⟨2026, 11, 27⟩ = .offen ∧
-    sanierungRechtzeitig { musterMangel with bwlW := 100000 } ⟨2026, 10, 1⟩ ⟨2026, 11, 27⟩ = .offen := by
+    sanierungRechtzeitig { musterMangel with bwlW := 100000 } ⟨2026, 10, 1⟩ ⟨2026, 11, 27⟩ = .offen ∧
+    sanierungRechtzeitig musterMangel ⟨2026, 10, 1⟩ ⟨2029, 10, 1⟩ = .offen ∧
+    sanierungRechtzeitig musterMangel ⟨2026, 10, 1⟩ ⟨2029, 12, 1⟩ = .nein ∧
+    sanierungRechtzeitig { musterMangel with emissionPromille := 1500 } ⟨2026, 10, 1⟩ ⟨2027, 10, 1⟩ = .offen ∧
+    sanierungRechtzeitig { musterMangel with emissionPromille := 1500 } ⟨2026, 10, 1⟩ ⟨2027, 10, 5⟩ = .nein := by
   decide +kernel
 
 /-- § 29 Abs 5: nach der Behebung ist binnen vier Wochen neu nach § 25 zu überprüfen.
@@ -568,13 +582,13 @@ theorem info_frist :
 /-- § 30 Abs 3 Satz 2 erster Fall (nicht der zweite zu Kleinfeuerungen): Stilllegung bei fruchtlosem Ablauf der Frist zur Behebung von Mängeln nach § 29 Abs 3.
 
 @key 20000675/p30/abs3/satz2 -/
-def stilllegungAufzutragen (mangelNachAbs3 fristAbgelaufen behoben : Bool) : Bool :=
+def stilllegungWegenFristablauf (mangelNachAbs3 fristAbgelaufen behoben : Bool) : Bool :=
   mangelNachAbs3 && fristAbgelaufen && !behoben
 
 /-- Im ersten Fall führt nur der unbehobene Mangel nach Abs 3 mit abgelaufener Frist zur Stilllegung. -/
 theorem stilllegung_erster_fall :
-    stilllegungAufzutragen true true false = true ∧ stilllegungAufzutragen true false false = false ∧
-    stilllegungAufzutragen true true true = false ∧ stilllegungAufzutragen false true false = false := by
+    stilllegungWegenFristablauf true true false = true ∧ stilllegungWegenFristablauf true false false = false ∧
+    stilllegungWegenFristablauf true true true = false ∧ stilllegungWegenFristablauf false true false = false := by
   decide
 
 /-! ## Prüfbericht (§ 25 Abs 4, § 27 Abs 3) -/
