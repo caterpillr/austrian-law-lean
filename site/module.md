@@ -1170,6 +1170,9 @@
 | [`BgldGO/Vorstand.lean`](AustrianLawLean/BgldGO/Vorstand.lean) | §§ 17 Abs 1, 26, 41 Abs 1 und 2 BgldGO 2003 | `bgld_absetzung_braucht_beteiligung`, `bgld_absetzung_grenzen_beispiel`, `bgld_vorstand_groesse`, `bgld_misstrauen_vorstandsmitglied_offen` |
 | [`BgldGWO/Wahlrecht.lean`](AustrianLawLean/BgldGWO/Wahlrecht.lean) | §§ 16 bis 19a GWO Bgld (Wahlrecht, Wohnsitz, Ausschluss, Wählbarkeit) | `wohnsitz_mittelpunkt`, `hauptwohnsitz_und_ausschlussgrund`, `ausschluss_grenzen` |
 | [`BgldGWO/Wahlvorschlag.lean`](AustrianLawLean/BgldGWO/Wahlvorschlag.lean) | §§ 3, 31, 106 GWO Bgld (Stichtag, Frist 58 Tage mit Verschiebung, Unterschriften) | `bgld_frist_karfreitag`, `fristEnde_nie_frueher`, `bgld_stichtag_grenzen` |
+| [`BgldHKG/Maengel.lean`](AustrianLawLean/BgldHKG/Maengel.lean) | § 32 Bgld. HKG | `ab_100kw_keine_frist`, `nachfrist_verkuerzt`, `kein_verbot_in_der_heizsaison` |
+| [`BgldHKG/Strafen.lean`](AustrianLawLean/BgldHKG/Strafen.lean) | § 51 Abs 1 Z 19, 20, 27, 30, Abs 2 Bgld. HKG | `zwoelf_kw_ohne_strafe`, `melden_grenze` |
+| [`BgldHKG/Ueberpruefung.lean`](AustrianLawLean/BgldHKG/Ueberpruefung.lean) | §§ 25, 27, 28, 30 Bgld. HKG | `einfach_vier_jahre_grenze`, `umfassend_grenzen`, `fenster_umfassend` |
 | [`BgldHKV/Ueberpruefung.lean`](AustrianLawLean/BgldHKV/Ueberpruefung.lean) | §§ 39 Abs 1, 42a Abs 1 Bgld. HKV 2019 | `zwoelf_kw_grenze`, `fassungsgrenze_offen`, `verordnung_gegen_gesetz` |
 | [`BgldIPPC/Strafen.lean`](AustrianLawLean/BgldIPPC/Strafen.lean) | § 29 Bgld. IPPC-Anlagengesetz (Strafrahmen 3 500 Euro, Gerichtsvorbehalt, Geltung ab 27. April 2021) | `BgldIPPC.Strafen.bgld_geldstrafe_nur_wenn` |
 | [`BgldJagdG/Abschuss.lean`](AustrianLawLean/BgldJagdG/Abschuss.lean) | §§ 82, 84, 85, 162 Burgenländisches Jagdgesetz 2017: Rehwildplan bis 1. Februar, Schweigen bis 1. April, 20 % Toleranz, Strafen | `toleranz_aufgerundet`, `plan_gilt_nur_rehwild` |
