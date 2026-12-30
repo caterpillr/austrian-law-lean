@@ -15,37 +15,51 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
 /-! ## Darf ich das Zertifizierungsverfahren für den Titel „Ingenieur“ beginnen? (§ 2 IngG 2017) -/
 
-/-- Ja. Ich habe eine Reifeprüfung an einer höheren technischen Lehranstalt in Österreich abgelegt und danach 36 Monate fachbezogene Praxis mit durchschnittlich 20 Wochenstunden gemacht. Dann dürfen Sie das Verfahren beginnen; ob der Titel verliehen wird, entscheidet erst das Fachgespräch (§ 2 Z 1 lit a und b, § 5 Abs 5). -/
+/-- **Frage:** Ich habe die Reife- und Diplomprüfung an einer höheren technischen Lehranstalt in Österreich abgelegt und danach 36 Monate
+    fachbezogen gearbeitet, im Schnitt 20 Wochenstunden. Kann ich das Zertifizierungsverfahren für den Titel „Ingenieur“ beginnen?
+    **Antwort:** Ja. Ob der Titel verliehen wird, entscheidet erst das Fachgespräch (§ 2 Z 1 lit a und b, § 5 Abs 5 IngG 2017). -/
 theorem frage_antrag_ja :
     zulassung (.reifeDiplom .ja) ⟨36, 20, .ja, 0⟩ = .ja := by
   decide
 
-/-- Offen. Ich habe ein Jahr vor der Reifeprüfung und zwei Jahre danach Praxis gemacht. Der Wortlaut sagt „nachfolgenden“; nach dem VwGH (zum Ingenieurgesetz 2006) kann auch Praxis vor der Prüfung zählen, wenn die gehobenen Kenntnisse schon vorhanden waren. Das Modell entscheidet das nicht (§ 2 Z 1 lit b). Reicht die Zeit nach der Prüfung allein, schadet die Praxis davor nicht. -/
+/-- **Frage:** Ich habe ein Jahr vor der Reife- und Diplomprüfung und zwei Jahre danach fachbezogen gearbeitet. Reicht das in Österreich für das
+    Zertifizierungsverfahren?
+    **Antwort:** Offen. Das Gesetz spricht von einer „nachfolgenden“ Praxis von mindestens drei Jahren. Nach dem VwGH zum früheren Ingenieurgesetz 2006 kann
+    auch Praxis vor der Prüfung zählen, wenn die gehobenen Kenntnisse schon vorhanden waren; das Modell entscheidet das nicht. Reicht die
+    Zeit nach der Prüfung allein, schadet die Praxis davor nicht (§ 2 Z 1 lit b IngG 2017). -/
 theorem frage_praxis_vor_pruefung_offen :
     zulassung (.reifeDiplom .ja) ⟨24, 20, .ja, 12⟩ = .offen ∧
     zulassung (.reifeDiplom .ja) ⟨60, 20, .ja, 12⟩ = .ja := by
   decide
 
-/-- Nein. Ich habe nur 35 Monate Praxis, also keine drei Jahre (§ 2 Z 1 lit b). -/
+/-- **Frage:** Ich habe nach der Reife- und Diplomprüfung 35 Monate fachbezogen gearbeitet, davor nicht. Kann ich in Österreich schon das
+    Zertifizierungsverfahren für den Titel „Ingenieur“ beginnen?
+    **Antwort:** Nein. Nötig sind mindestens drei Jahre, also 36 Monate (§ 2 Z 1 lit b IngG 2017). -/
 theorem frage_zu_kurze_praxis_nein :
     zulassung (.reifeDiplom .ja) ⟨35, 20, .ja, 0⟩ = .nein := by
   decide
 
 /-! ## Bekomme ich den Funktionsanteil der Taxe zurück, wenn ich nicht zum Fachgespräch komme? (§ 9 Abs 2 IngG 2017) -/
 
-/-- Nein, der Betrag verfällt. Ich habe den Termin des Fachgesprächs versäumt und drei Tage vorher abgesagt, und die Teilnahme war für mich möglich (§ 9 Abs 2 Satz 3: mindestens eine Woche vorher). -/
+/-- **Frage:** Ich habe meinen Termin für das Fachgespräch zum Ingenieurtitel in Österreich erst drei Tage vorher abgesagt, obwohl ich hätte
+    kommen können. Bekomme ich den Teil der Taxe zurück, der auf das Fachgespräch entfällt?
+    **Antwort:** Nein, er verfällt. Die Absage muss mindestens eine Woche vor dem Termin mitgeteilt sein (§ 9 Abs 2 Satz 3 IngG 2017). -/
 theorem frage_taxe_verfaellt_nein :
     rueckzahlung 50000 false true 3 .nein = .verfallen := by
   decide
 
-/-- Ja, den Funktionsanteil. Ich habe den Termin versäumt, aber ohne mein Verschulden nicht teilnehmen können (§ 9 Abs 2 Satz 3). Im Verfahren nach § 6 ist der Anteil die Hälfte der Taxe (§ 3 IngG-DV 2018): bei 1 000 Euro Taxe bekomme ich 500 Euro zurück. -/
+/-- **Frage:** Ich konnte ohne mein Verschulden nicht zum Fachgespräch für den Ingenieurtitel in Österreich kommen und habe erst drei Tage
+    vorher abgesagt. Bekomme ich den Teil der Taxe zurück, der auf das Fachgespräch entfällt?
+    **Antwort:** Ja (§ 9 Abs 2 Satz 3 IngG 2017). Im land- und forstwirtschaftlichen Verfahren nach § 6 ist das die Hälfte der Taxe (§ 3 IngG-DV
+    2018): bei 1 000 Euro Taxe also 500 Euro. -/
 theorem frage_taxe_ohne_verschulden_ja :
     rueckzahlung 50000 false true 3 .ja = .betrag 50000 := by
   decide
 
 /-! ## Darf ich mich „Ing.“ nennen, ohne den Titel zu haben? (§ 12 IngG 2017) -/
 
-/-- Nein. Wer die Bezeichnung „Ingenieur“ ohne Berechtigung führt, begeht eine Verwaltungsübertretung und wird von der Bezirksverwaltungsbehörde mit einer Geldstrafe von 200 Euro bis zu 15 000 Euro bestraft (§ 12 Z 1). -/
+/-- **Frage:** Darf ich mich in Österreich „Ingenieur“ nennen, ohne dazu berechtigt zu sein?
+    **Antwort:** Nein. Das ist eine Verwaltungsübertretung mit einer Geldstrafe von 200 Euro bis zu 15 000 Euro (§ 12 Z 1 IngG 2017). -/
 theorem frage_ing_ohne_titel_strafbar :
     verstossWertung .fuehrenOhneBerechtigung .nein .nein false = .ja ∧
     strafrahmenCent = (20000, 1500000) := by
@@ -53,12 +67,18 @@ theorem frage_ing_ohne_titel_strafbar :
 
 /-! ## Wie hoch ist die Zertifizierungstaxe, und wohin geht sie? (§ 3 IngG-DV 2018, Verfahren nach § 6 IngG 2017) -/
 
-/-- Ein Zehntel des Referenzbetrags, aufgerundet auf den nächsthöheren Zehnerbetrag (§ 3 Satz 1 IngG-DV 2018). Ja, bei einem Referenzbetrag von 10 000,01 Euro sind es 1 010 Euro; der Referenzbetrag steht nicht im Modell. -/
+/-- **Frage:** Der Referenzbetrag des Gehaltsgesetzes wäre 10 000,01 Euro. Zahle ich in Österreich für das land- und forstwirtschaftliche
+    Zertifizierungsverfahren dann 1 010 Euro?
+    **Antwort:** Ja. Die Taxe ist ein Zehntel des Referenzbetrags, aufgerundet auf den nächsthöheren Zehnerbetrag (§ 3 Satz 1 IngG-DV 2018). Der
+    Betrag ist nur ein Rechenbeispiel; den geltenden Referenzbetrag nennt das Modell nicht. -/
 theorem frage_taxe_hoehe :
     AustrianLawLean.IngG.Durchfuehrung2018.taxe 1000001 = 101000 := by
   decide
 
-/-- Ja, bei 1 000 Euro Taxe gehen 500 Euro als Funktionsentschädigung an die Kommission (je Mitglied 250 Euro), 450 Euro an die Hochschule und 50 Euro in die Rückstellung (§ 3 Satz 2 bis 4 IngG-DV 2018). -/
+/-- **Frage:** Ich zahle in Österreich 1 000 Euro Taxe für das land- und forstwirtschaftliche Zertifizierungsverfahren zum Ingenieurtitel.
+    Bekommen die beiden Mitglieder der Kommission davon zusammen die Hälfte?
+    **Antwort:** Ja, je 250 Euro. 450 Euro gehen an die Hochschule für Agrar- und Umweltpädagogik, 50 Euro in eine Rückstellung (§ 3 Satz 2 bis 4
+    IngG-DV 2018). -/
 theorem frage_taxe_aufteilung :
     AustrianLawLean.IngG.Durchfuehrung2018.funktionsanteil 100000 = 50000 ∧
     AustrianLawLean.IngG.Durchfuehrung2018.funktion_je_mitglied 100000 = 25000 ∧

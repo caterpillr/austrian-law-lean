@@ -17,8 +17,7 @@ Die Beispiele nehmen die Ausgangsbeträge an; sie gelten nicht für ein spätere
 
 ## Quellen
 
-Zitate sind gegen den RIS-Text gelesen (`.ris-cache`, `tools/zitate.py`). Rechtsprechung: Suche nach dem Titel in Vwgh, Lvwg, Vfgh und Justiz:
-keine Entscheidung (siehe unten).
+Zitate sind gegen den RIS-Text gelesen (`.ris-cache`, `tools/zitate.py`). Rechtsprechung: siehe unten.
 
 ## Rechtsprechung
 

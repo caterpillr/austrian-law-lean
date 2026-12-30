@@ -14,12 +14,12 @@ namespace AustrianLawLean.Fragen.Gemeindeverbaende
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
-/-- **Frage:** Ihre Gemeinde in Oberösterreich ist Mitglied eines Gemeindeverbandes. Die Gemeinderatswahl war am Sonntag, 28. März 2027.
-    Muss der Verbandsvorstand spätestens am 28. September 2027 neu gewählt sein?
+/-- **Frage:** Ihre Gemeinde in Oberösterreich ist Mitglied eines Gemeindeverbandes. Die Gemeinderatswahl ist am Sonntag, 3. Oktober 2027.
+    Muss der Verbandsvorstand spätestens am 3. April 2028 neu gewählt sein?
     **Antwort:** Ja, wenn der Verband einen Verbandsvorstand hat. Die Neuwahl muss spätestens innerhalb von sechs Monaten nach der Gemeinderatswahl erfolgen (§ 8 Abs 3 Oö. Gemeindeverbändegesetz). -/
 theorem frage_ooe_vorstand_neuwahl :
-    OoeGemVerbG.vorstandNeuwahlFrist ⟨2027, 3, 28⟩ = some (AustrianLawLean.Grundlagen.Fristende.Ende.am (Datum.toTag ⟨2027, 9, 28⟩)) ∧
-      OoeGemVerbG.rechtzeitig (OoeGemVerbG.vorstandNeuwahlFrist ⟨2027, 3, 28⟩) ⟨2027, 9, 28⟩ = some .ja := by
+    OoeGemVerbG.vorstandNeuwahlFrist ⟨2027, 10, 3⟩ = some (AustrianLawLean.Grundlagen.Fristende.Ende.am (Datum.toTag ⟨2028, 4, 3⟩)) ∧
+      OoeGemVerbG.rechtzeitig (OoeGemVerbG.vorstandNeuwahlFrist ⟨2027, 10, 3⟩) ⟨2028, 4, 3⟩ = some .ja := by
   decide
 
 /-- **Frage:** Ihre Gemeinde in Oberösterreich muss für einen Gemeindeverband einen Vertreter nachwählen. Die Vertreter wurden am Montag, 28. Juni 2027 gewählt.
