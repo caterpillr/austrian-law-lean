@@ -59,7 +59,7 @@ Beginnen Sie mit Bild 1 und folgen Sie der Ursache. Oft gelten mehrere Wege nebe
 * **Fristen laufen.** Für Ansprüche bei Kraftfahrzeugen gilt eine Anzeige binnen drei Monaten, für Schadenersatz allgemein eine Verjährung von drei Jahren.
 * **Neues Produktrecht.** Eine EU-Richtlinie sieht für Produkte ab dem 9. Dezember 2026 neue Regeln vor. In Österreich liegt dazu erst ein Entwurf vor (Regierungsvorlage, noch nicht beschlossen).
 
-Siehe auch: [Arbeitsunfall](sv-arbeitsunfall-diagramm.md), [Bescheid](bescheid-diagramm.md), [Reklamieren](mangel-diagramm.md), [Hunde](hunde.md).
+Siehe auch: [Bis wann klagen?](schaden-frist-diagramm.md), [Arbeitsunfall](sv-arbeitsunfall-diagramm.md), [Bescheid](bescheid-diagramm.md), [Reklamieren](mangel-diagramm.md), [Hunde](hunde.md).
 
 ## Nicht im Baum
 

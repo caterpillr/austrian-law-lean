@@ -45,6 +45,7 @@ import AustrianLawLean.ABGB.Darlehen
 import AustrianLawLean.ABGB.Deliktsunfaehigkeit
 import AustrianLawLean.ABGB.DiagrammErbfolge
 import AustrianLawLean.ABGB.DiagrammErbschaft
+import AustrianLawLean.ABGB.DiagrammKlagefrist
 import AustrianLawLean.ABGB.DiagrammPflichtteil
 import AustrianLawLean.ABGB.DiagrammSchaden
 import AustrianLawLean.ABGB.DiagrammSchadenSonder

@@ -303,6 +303,7 @@ DIAGRAMM_SEITEN = [
     ("site/fristlos-diagramm.md", "diagramme/fristlos.html"),
     ("site/schaden-diagramme.md", "diagramme/schaden.html"),
     ("site/schaden-wer-diagramm.md", "diagramme/schaden-wer.html"),
+    ("site/schaden-frist-diagramm.md", "diagramme/schaden-frist.html"),
     ("site/arbeit-diagramme.md", "diagramme/arbeit.html"),
     ("site/kuendigung-anfechten-diagramm.md", "diagramme/kuendigung-anfechten.html"),
     ("site/kuendigungsschutz-diagramm.md", "diagramme/kuendigungsschutz.html"),

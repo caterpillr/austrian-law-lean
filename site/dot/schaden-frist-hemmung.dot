@@ -1,0 +1,23 @@
+digraph "Was hält die Frist auf?\nUnsicher bei einer Frage? Rechtzeitig klagen." {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Was hält die Frist auf?\nUnsicher bei einer Frage? Rechtzeitig klagen."; labelloc=t; fontname="Helvetica";
+  "anerk" [label="Hat die andere Seite\nIhren Anspruch\nanerkannt, auch durch\nTeilzahlung darauf?", URL="docs/AustrianLawLean/ABGB/Verjaehrung.html#AustrianLawLean.ABGB.Verjaehrung.lauf", tooltip="Hat die andere Seite Ihren Anspruch anerkannt, auch durch Teilzahlung darauf?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12019245/NOR12019245.html", fillcolor="#dbe9f7"];
+  "klage" [label="Haben Sie geklagt\n(auch als\nPrivatbeteiligte im\nStrafverfahren) und\nbetreiben Sie das\nweiter?", URL="docs/AustrianLawLean/ABGB/Verjaehrung.html#AustrianLawLean.ABGB.Verjaehrung.klageWirkt", tooltip="Haben Sie geklagt (auch als Privatbeteiligte im Strafverfahren) und betreiben Sie das weiter?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12019245/NOR12019245.html", fillcolor="#f2f2f2"];
+  "vgl" [label="Verhandeln Sie über\neinen Vergleich?", URL="docs/AustrianLawLean/ABGB/VerjaehrungHemmung.html#AustrianLawLean.ABGB.VerjaehrungHemmung.klageFolge", tooltip="Verhandeln Sie über einen Vergleich?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12019245/NOR12019245.html", fillcolor="#f2f2f2"];
+  "kuenf" [label="Ist schon ein Schaden\nda, und können später\nweitere Folgen kommen\n(z. B. Spätfolgen)?", URL="docs/AustrianLawLean/ABGB/VerjaehrungSchadenersatz.html#AustrianLawLean.ABGB.VerjaehrungSchadenersatz.ende", tooltip="Ist schon ein Schaden da, und können später weitere Folgen kommen (z. B. Spätfolgen)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12019236/NOR12019236.html", fillcolor="#f2f2f2"];
+  "h-neu" [label="Die Frist wird\nunterbrochen und läuft\nneu. Beweis aufheben\n(Schreiben, Zahlung).", URL="docs/AustrianLawLean/ABGB/Verjaehrung.html#AustrianLawLean.ABGB.Verjaehrung.lauf", tooltip="Die Frist wird unterbrochen und läuft neu. Beweis aufheben (Schreiben, Zahlung).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12019245/NOR12019245.html", fillcolor="#d0d0d0", peripheries=2];
+  "h-klage" [label="Die Klage unterbricht,\nwenn Sie das Verfahren\nohne ungewöhnliche\nUntätigkeit\nfortsetzen.", URL="docs/AustrianLawLean/ABGB/Verjaehrung.html#AustrianLawLean.ABGB.Verjaehrung.klageWirkt", tooltip="Die Klage unterbricht, wenn Sie das Verfahren ohne ungewöhnliche Untätigkeit fortsetzen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12019245/NOR12019245.html", fillcolor="#d0d0d0", peripheries=2];
+  "h-vgl" [label="Gespräche verlängern\ndie Frist nicht.\nKlagen Sie vor Ablauf.\nBrechen die Gespräche\nab, sofort klagen.\nSpätfolgen mit\nFeststellungsklage\nsichern.", URL="docs/AustrianLawLean/ABGB/VerjaehrungHemmung.html#AustrianLawLean.ABGB.VerjaehrungHemmung.klageFolge", tooltip="Gespräche verlängern die Frist nicht. Klagen Sie vor Ablauf. Brechen die Gespräche ab, sofort klagen. Spätfolgen mit Feststellungsklage sichern.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12019245/NOR12019245.html", fillcolor="#d0d0d0", peripheries=2];
+  "h-fest" [label="Für künftige Folgen\neine Feststellungs-\nklage einbringen,\nbevor die Frist abläuft.\nSonst können sie\nverjähren. Mahnungen\nunterbrechen nichts.", URL="docs/AustrianLawLean/ABGB/VerjaehrungSchadenersatz.html#AustrianLawLean.ABGB.VerjaehrungSchadenersatz.ende", tooltip="Für künftige Folgen eine Feststellungs- klage einbringen, bevor die Frist abläuft. Sonst können sie verjähren. Mahnungen unterbrechen nichts.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12019236/NOR12019236.html", fillcolor="#d0d0d0", peripheries=2];
+  "h-nichts" [label="Mahnungen, Briefe und\nE-Mails unterbrechen\nnichts. Nur Klage oder\nAnerkenntnis.", URL="docs/AustrianLawLean/ABGB/VerjaehrungHemmung.html#AustrianLawLean.ABGB.VerjaehrungHemmung.klageFolge", tooltip="Mahnungen, Briefe und E-Mails unterbrechen nichts. Nur Klage oder Anerkenntnis.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12019245/NOR12019245.html", fillcolor="#d0d0d0", peripheries=2];
+  "anerk" -> "h-neu" [label="ja"];
+  "anerk" -> "klage" [label="nein"];
+  "klage" -> "h-klage" [label="ja"];
+  "klage" -> "vgl" [label="nein"];
+  "vgl" -> "h-vgl" [label="ja"];
+  "vgl" -> "kuenf" [label="nein"];
+  "kuenf" -> "h-fest" [label="ja"];
+  "kuenf" -> "h-nichts" [label="nein"];
+}

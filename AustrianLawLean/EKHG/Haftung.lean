@@ -2,12 +2,12 @@ import AustrianLawLean.ABGB.Schadenersatz
 import AustrianLawLean.Grundlagen.Wertung
 
 /-!
-# Gefährdungshaftung nach dem EKHG (§§ 1, 2, 3, 5, 6, 7, 8, 9, 15, 16, 18 EKHG)
+# Gefährdungshaftung nach dem EKHG (§§ 1, 2, 3, 5, 6, 7, 8, 9, 15, 16, 17, 18 EKHG)
 
 Fassung: RIS, geltende Fassung am 4. Dezember 2026, CC BY 4.0. Eisenbahn- und Kraftfahrzeug-
 haftpflichtgesetz, Gesetzesnummer `10001981`: § 1 (`NOR12026251`), § 2 (`NOR40055770`), § 5
 (`NOR12026255`), § 7 (`NOR12026257`), § 8 (`NOR12026258`), § 9 (`NOR12026259`), § 15
-(`NOR40241345`), § 16 (`NOR40241346`), § 3 (`NOR40055771`), § 6 (`NOR12026256`), § 18 (`NOR12026269`).
+(`NOR40241345`), § 16 (`NOR40241346`), § 17 (`NOR12026268`), § 3 (`NOR40055771`), § 6 (`NOR12026256`), § 18 (`NOR12026269`).
 Die §§ 3, 6 und 18 wurden am 30. Dezember 2026 ergänzt (geltende Fassung).
 
 Zitate:
@@ -74,6 +74,9 @@ Zitate:
   nicht ein, wenn die Anzeige infolge eines vom Ersatzberechtigten nicht zu vertretenden Umstands
   unterblieben ist oder der Ersatzpflichtige innerhalb der bezeichneten Frist auf andere Weise von dem
   Schaden Kenntnis erhalten hat.“
+* **§ 17 Abs 1 EKHG:** „Die in diesem Bundesgesetz festgesetzten Ersatzansprüche verjähren in drei Jahren von dem Zeitpunkt an, in dem der
+  Ersatzberechtigte von dem Schaden und von der Person des Ersatzpflichtigen Kenntnis erlangt, ohne Rücksicht auf diese Kenntnis in 30 Jahren
+  vom Unfall an.“
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0. (Die Beträge stehen im
 RIS mit Leerzeichen als Tausendertrennung; sie werden hier nicht hochgerechnet.)
@@ -260,7 +263,7 @@ Beträge, nichts zum Mitverschulden), Materialien 1959 nicht gefunden. (4) Die V
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 1, 2, 3, 5, 6, 7, 9, 15, 16, 18 EKHG, OGH RS0058461, RS0058467, RS0058840, RS0153202, 2 Ob 224/65, 2 Ob 25/78, 2 Ob 252/03b, ErläutRV 470 BlgNR VIII. GP | `fehler_verhindert_ausschluss`, `tier_allein_genuegt_nicht`, `verreissen_haftet_trotz_sorgfalt`, `befreit_ohne_gegenausnahme`, `anderer_verlauf_offen`, `tiereigentuemer_wortlaut_anders`, `kapital_nie_ueber_hoechstbetrag`, `rentengrenze_sinkt_mit_kapital`, `verringerung_summe_hoechstens_hoechstbetrag`, `anzeige_wahrt`, `ueberlassen_halter_bleibt`
+-- Modultabelle: §§ 1, 2, 3, 5, 6, 7, 9, 15, 16, 17, 18 EKHG, OGH RS0058461, RS0058467, RS0058840, RS0153202, 2 Ob 224/65, 2 Ob 25/78, 2 Ob 252/03b, ErläutRV 470 BlgNR VIII. GP | `fehler_verhindert_ausschluss`, `tier_allein_genuegt_nicht`, `verreissen_haftet_trotz_sorgfalt`, `befreit_ohne_gegenausnahme`, `anderer_verlauf_offen`, `tiereigentuemer_wortlaut_anders`, `kapital_nie_ueber_hoechstbetrag`, `rentengrenze_sinkt_mit_kapital`, `verringerung_summe_hoechstens_hoechstbetrag`, `anzeige_wahrt`, `ueberlassen_halter_bleibt`
 
 namespace AustrianLawLean.EKHG.Haftung
 
@@ -712,5 +715,16 @@ example :
     anzeigeVerlust false .nein .nein = .ja ∧ anzeigeVerlust false .ja .nein = .nein ∧
     anzeigeVerlust false .nein .offen = .offen := by
   decide
+
+/-! ## Verjährung (§ 17) -/
+
+/-- § 17 Abs 1: drei Jahre ab Kenntnis von Schaden und Ersatzpflichtigem. -/
+def verjaehrungJahre : Nat := 3
+
+/-- § 17 Abs 1: ohne Rücksicht auf die Kenntnis 30 Jahre ab dem Unfall. -/
+def hoechstfristJahre : Nat := 30
+
+/-- Beispiel zu § 17: die Fristen im Wortlaut. -/
+example : verjaehrungJahre = 3 ∧ hoechstfristJahre = 30 := by decide
 
 end AustrianLawLean.EKHG.Haftung

@@ -1,0 +1,27 @@
+digraph "Welche Frist gilt für Ihren Anspruch?\nMehrere Ansprüche? Die kürzeste Frist zuerst beachten." {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Welche Frist gilt für Ihren Anspruch?\nMehrere Ansprüche? Die kürzeste Frist zuerst beachten."; labelloc=t; fontname="Helvetica";
+  "amt" [label="Ersatz vom Staat\n(Amtshaftung)?", URL="docs/AustrianLawLean/AHG/Haftung.html#AustrianLawLean.AHG.Haftung.klagefrist", tooltip="Ersatz vom Staat (Amtshaftung)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40153328/NOR40153328.html", fillcolor="#dbe9f7"];
+  "prod" [label="Haftung nach dem\nProdukthaftungsgesetz?", URL="docs/AustrianLawLean/PHG/Haftung.html#AustrianLawLean.PHG.Haftung.erloschen", tooltip="Haftung nach dem Produkthaftungsgesetz?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12036592/NOR12036592.html", fillcolor="#f2f2f2"];
+  "kfz" [label="Haftung des Halters\neines Autos, Motorrads\noder einer Bahn ohne\nVerschulden?", URL="docs/AustrianLawLean/EKHG/Haftung.html#AustrianLawLean.EKHG.Haftung.verjaehrungJahre", tooltip="Haftung des Halters eines Autos, Motorrads oder einer Bahn ohne Verschulden?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12026268/NOR12026268.html", fillcolor="#f2f2f2"];
+  "eigen" [label="Wollen Sie Geld von\nIhrer eigenen\nVersicherung aus Ihrem\nVertrag?", URL="docs/AustrianLawLean/VersVG/Verjaehrung.html#AustrianLawLean.VersVG.Verjaehrung.verjaehrt", tooltip="Wollen Sie Geld von Ihrer eigenen Versicherung aus Ihrem Vertrag?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40138454/NOR40138454.html", fillcolor="#f2f2f2"];
+  "rech" [label="Geht es um eine\nRechnung, Miete oder\nLohn (kein\nSchadenersatz)?", URL="docs/AustrianLawLean/ABGB/Verjaehrung.html#AustrianLawLean.ABGB.Verjaehrung.Frist.jahre", tooltip="Geht es um eine Rechnung, Miete oder Lohn (kein Schadenersatz)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40108842/NOR40108842.html", fillcolor="#f2f2f2"];
+  "w-amt" [label="3 Jahre ab Kenntnis\ndes Schadens\n(mindestens 1 Jahr\nnach Rechtskraft).\nSonst 10 Jahre ab dem\nSchaden. Zuerst\nschriftlich\nauffordern.", URL="docs/AustrianLawLean/AHG/Haftung.html#AustrianLawLean.AHG.Haftung.klagefrist", tooltip="3 Jahre ab Kenntnis des Schadens (mindestens 1 Jahr nach Rechtskraft). Sonst 10 Jahre ab dem Schaden. Zuerst schriftlich auffordern.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40153328/NOR40153328.html", fillcolor="#d0d0d0", peripheries=2];
+  "w-prod" [label="3 Jahre ab Kenntnis.\nNach 10 Jahren ab\nVerkauf in den Handel\nist Schluss, auch ohne\nKenntnis. Daneben\nVerschulden (Bild 2).", URL="docs/AustrianLawLean/PHG/Haftung.html#AustrianLawLean.PHG.Haftung.erloschen", tooltip="3 Jahre ab Kenntnis. Nach 10 Jahren ab Verkauf in den Handel ist Schluss, auch ohne Kenntnis. Daneben Verschulden (Bild 2).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12036592/NOR12036592.html", fillcolor="#d0d0d0", peripheries=2];
+  "w-kfz" [label="3 Jahre ab Kenntnis\nvon Schaden und\nHalter, höchstens 30\nJahre ab Unfall.\nAußerdem Anzeige in 3\nMonaten! Daneben\nVerschulden (Bild 2).", URL="docs/AustrianLawLean/EKHG/Haftung.html#AustrianLawLean.EKHG.Haftung.verjaehrungJahre", tooltip="3 Jahre ab Kenntnis von Schaden und Halter, höchstens 30 Jahre ab Unfall. Außerdem Anzeige in 3 Monaten! Daneben Verschulden (Bild 2).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12026268/NOR12026268.html", fillcolor="#d0d0d0", peripheries=2];
+  "w-versvg" [label="3 Jahre. Lehnt Ihr\nVersicherer begründet\nab, oft nur noch 1\nJahr zum Klagen (bis\nMai 2027). Lesen Sie\ndas\nAblehnungsschreiben!", URL="docs/AustrianLawLean/VersVG/Verjaehrung.html#AustrianLawLean.VersVG.Verjaehrung.verjaehrt", tooltip="3 Jahre. Lehnt Ihr Versicherer begründet ab, oft nur noch 1 Jahr zum Klagen (bis Mai 2027). Lesen Sie das Ablehnungsschreiben!", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40138454/NOR40138454.html", fillcolor="#d0d0d0", peripheries=2];
+  "w-rech" [label="3 Jahre ab Fälligkeit\n(bei Rechnungen: ab\ndem Tag, an dem man\nabrechnen konnte).", URL="docs/AustrianLawLean/ABGB/Verjaehrung.html#AustrianLawLean.ABGB.Verjaehrung.Frist.jahre", tooltip="3 Jahre ab Fälligkeit (bei Rechnungen: ab dem Tag, an dem man abrechnen konnte).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40108842/NOR40108842.html", fillcolor="#d0d0d0", peripheries=2];
+  "w-normal" [label="Allgemeine Frist für\nSchadenersatz: Bild 2.\nGegen die\nHaftpflichtversicherung\ndes anderen gilt\ndieselbe wie gegen\nihn.", URL="docs/AustrianLawLean/ABGB/VerjaehrungSchadenersatz.html#AustrianLawLean.ABGB.VerjaehrungSchadenersatz.ende", tooltip="Allgemeine Frist für Schadenersatz: Bild 2. Gegen die Haftpflichtversicherung des anderen gilt dieselbe wie gegen ihn.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12019236/NOR12019236.html", fillcolor="#d0d0d0", peripheries=2];
+  "amt" -> "w-amt" [label="ja"];
+  "amt" -> "prod" [label="nein"];
+  "prod" -> "w-prod" [label="ja"];
+  "prod" -> "kfz" [label="nein"];
+  "kfz" -> "w-kfz" [label="ja"];
+  "kfz" -> "eigen" [label="nein"];
+  "eigen" -> "w-versvg" [label="ja"];
+  "eigen" -> "rech" [label="nein"];
+  "rech" -> "w-rech" [label="ja"];
+  "rech" -> "w-normal" [label="nein"];
+}

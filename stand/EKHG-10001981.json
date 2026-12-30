@@ -152,6 +152,19 @@
       "dateien": [
         "AustrianLawLean/EKHG/Haftung.lean"
       ]
+    },
+    {
+      "kurz": "EKHG",
+      "gesetzesnummer": "10001981",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR12026268",
+      "hash": "sha256:909b39ff182df70a7016d8e0a9d168747ab44c946e8b2938bf43bdf684c04802",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/EKHG/Haftung.lean"
+      ]
     }
   ],
   "judikatur": [
