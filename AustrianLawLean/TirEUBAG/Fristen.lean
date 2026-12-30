@@ -36,21 +36,12 @@ eingelangt oder beantragt sind, gibt es nach diesem Gesetz keine Antwort: `none`
 
 ## Nicht modelliert
 
-* § 8 Abs 1 bis 5: Voraussetzungen der Anerkennung und Auflagen (Anpassungslehrgang oder Ergänzungsprüfung nach Wahl
-  des Antragstellers, Abweisung bei Niveau nach Art 11 lit e der Richtlinie 2005/36/EG). Keine Frist; im Modell nicht.
-* § 8 Abs 2 bis 4 und § 9 Abs 1, 3 und 5: Umfang des Lehrgangs und der Prüfung (Eingabe), Verordnung nach § 9 Abs 5.
-* § 15 Abs 2: Bestätigung und Mängelbehebungsauftrag nach § 13 Abs 3 AVG; die Mängelfrist ist eine Eingabe.
-* § 16 Abs 1 bis 6 und § 17: Voraussetzungen und das Verfahren des Europäischen Berufsausweises. Die Frist von drei
-  Wochen nach der Frist des § 15 Abs 2 (§ 17 Abs 3) ist nicht gerechnet: deren Ende ist im Gesetz nicht zahlenmäßig
-  bestimmt (Lesart wie in `VbgLDBG`, § 25 Abs 6); ohne Mängelbehebungsauftrag (eine Woche nach § 15 Abs 2) ist er ebenfalls
-  nicht gerechnet. Nicht gerechnet ist auch die Entscheidungsfrist des
-  Landesverwaltungsgerichts von sechs Wochen (§ 17 Abs 5, Beschwerde ohne Beschwerdevorentscheidung).
-* § 19 Abs 1: die Monatsfrist für die Prüfung der IMI-Dokumente bei Anträgen nach Art 4d der Richtlinie
-  2005/36/EG ist nicht gerechnet.
+* §§ 7 bis 11 ohne die Fristen: in `TirEUBAG.Anerkennung`.
+* §§ 13, 15 Abs 2, 16 Abs 1 bis 6, 17 Abs 1, 3 und 4, § 19 Abs 1 und § 22 Abs 2 und 4: in `TirEUBAG.Berufsausweis`.
+  Nicht gerechnet ist die Entscheidungsfrist des Landesverwaltungsgerichts von sechs Wochen (§ 17 Abs 5).
 * § 8 Abs 6: das Wort „unverzüglich“ vor der Monatsfrist und der Mängelbehebungsauftrag in derselben Frist sind nicht
   gerechnet; die Monatsfrist ist nur die Obergrenze.
-* §§ 20 bis 23: die Vorwarnung über das IMI binnen drei Tagen (§ 22 Abs 2 und 4) ist nicht gerechnet; die übrigen
-  Verwaltungszusammenarbeits-Pflichten haben keine Frist.
+* §§ 20, 21 und 23: Verwaltungszusammenarbeit und Bescheinigungen haben keine Frist.
 
 Keine Rechtsauskunft. Siehe README.
 -/
