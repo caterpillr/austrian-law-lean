@@ -6,8 +6,10 @@ import AustrianLawLean.ZDG.Aufschub
 # Entscheidungsbaum ‚Zivildienst statt Wehrdienst, Aufschub: Bis wann, was gilt?‘
 
 Sieben Bilder: Kann ich die Zivildiensterklärung noch abgeben (§§ 1, 5a, 6 Abs 6 ZDG), Einberufung und Grundwehrdienst (§ 1 Abs 2), Abgabe und Waffenverbot (§§ 1, 5,
-5a), Aufschub und Befreiung beim Wehrdienst (§§ 25, 26, 26a WG 2001) und beim Zivildienst (§§ 13, 14 ZDG). Fassung: RIS, 30. Dezember 2026. ZDG und die §§ 24
-bis 26a WG 2001 gelten für die gefragten Punkte auch ab 1. Jänner 2027 (die Wehrdienstreform, BGBl I 127/2026, ändert sie nicht).
+5a), Aufschub und Befreiung beim Wehrdienst (§§ 25, 26, 26a WG 2001) und beim Zivildienst (§§ 13, 14 ZDG). 
+
+Fassung: RIS, 30. Dezember 2026. ZDG und die §§ 24
+bis 26a WG 2001 (Gesetzesnummer `20001612`, § 25 `NOR40032920`, § 26a `NOR40155284`) gelten für die gefragten Punkte auch ab 1. Jänner 2027 (die Wehrdienstreform, BGBl I 127/2026, ändert sie nicht).
 
 ## Befunde
 

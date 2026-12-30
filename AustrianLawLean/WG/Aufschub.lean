@@ -4,7 +4,7 @@ import AustrianLawLean.Grundlagen.Aufschubgrenze
 /-!
 # Befreiung und Aufschub des Grundwehrdienstes (§ 26 WG 2001)
 
-Fassung: RIS, geltende Fassung am 5. Dezember 2026, CC BY 4.0. WG 2001 § 26 (`NOR40218189`).
+Fassung: RIS, geltende Fassung am 5. Dezember 2026, CC BY 4.0. WG 2001 § 26 (`NOR40218189`), Gesetzesnummer `20001612`; § 25 (`NOR40032920`), § 26a (`NOR40155284`) ab 30. Dezember 2026 für den Baum gelesen.
 
 Zitate:
 * **§ 26 Abs 1 WG 2001:** „Taugliche Wehrpflichtige sind, soweit zwingende militärische Erfordernisse

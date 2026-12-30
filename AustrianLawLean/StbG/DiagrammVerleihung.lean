@@ -6,7 +6,9 @@ import AustrianLawLean.StbG.Erwerb
 
 Sieben Bilder: andere Wege (§§ 7, 14, 57, 58c, 10 Abs 4, 12 Abs 1 Z 2, 13 StbG), Aufenthaltsdauer (§§ 10, 11a, 12, 16, 17), Ausschlüsse (§ 10 Abs 1 Z 2 bis 6 und 8, Abs 2,
 § 15) sowie Einkommen, Deutsch, Prüfung und bisherige Staatsangehörigkeit (§§ 10 Abs 1 Z 7, Abs 3, 10a, 19, 20). Die Fragen zur Dauer stützen sich auf `StbG.Verleihung`, die übrigen
-Weichen auf `StbG.Erwerb`, `StbG.Lebensunterhalt` und `StbG.Verleihung`. Fassung: RIS, 30. Dezember 2026; für 2027 ist keine Änderung kundgemacht.
+Weichen auf `StbG.Erwerb`, `StbG.Lebensunterhalt` und `StbG.Verleihung`. 
+
+Fassung: RIS, 30. Dezember 2026; für 2027 ist keine Änderung kundgemacht. Gesetzesnummer `10005579`; zitiert unter anderem § 14 (`NOR40243222`), § 19 (`NOR40112634`).
 
 ## Befunde
 

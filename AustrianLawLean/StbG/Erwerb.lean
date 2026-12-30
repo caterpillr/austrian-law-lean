@@ -37,6 +37,35 @@ namespace AustrianLawLean.StbG.Erwerb
 open Grundlagen
 open Grundlagen.Datum
 
+/-! ## Nicht modellierte Bestimmungen
+
+@nicht-modelliert 10005579/p10a/abs1: Nachweise selbst, in `StbG.Verleihung.nachweiseErfuellt`.
+@nicht-modelliert 10005579/p10a/abs2: Ausnahmen, als Parameter `ausnahme` in `StbG.Verleihung`.
+@nicht-modelliert 10005579/p10a/abs4: Ersatz des Deutschnachweises, Teil des Nachweises.
+@nicht-modelliert 10005579/p10a/abs4a: Ersatz des Prüfungsnachweises, Teil des Nachweises.
+@nicht-modelliert 10005579/p10a/abs5: Prüfung durch die Landesregierung, Verfahren.
+@nicht-modelliert 10005579/p10a/abs6: Verordnungsermächtigung.
+@nicht-modelliert 10005579/p10a/abs7: Vorbereitung und Verfahren.
+@nicht-modelliert 10005579/p16/abs2: Sonderfall der Erstreckung, nicht gefragt.
+@nicht-modelliert 10005579/p17/abs1a: Sonderfall der Erstreckung auf Kinder.
+@nicht-modelliert 10005579/p17/abs2: Sonderfall der Erstreckung auf Kinder.
+@nicht-modelliert 10005579/p17/abs4: Sonderfall der Erstreckung.
+@nicht-modelliert 10005579/p57/abs1: Voraussetzungen der Anzeige, Wertungen.
+@nicht-modelliert 10005579/p57/abs4: Wirkung der Anzeige.
+@nicht-modelliert 10005579/p57/abs5: Erstreckung.
+@nicht-modelliert 10005579/p58c/abs1: Personenkreis, Tatsachen.
+@nicht-modelliert 10005579/p58c/abs1a: Personenkreis, Tatsachen.
+@nicht-modelliert 10005579/p58c/abs2: Personenkreis, Tatsachen.
+@nicht-modelliert 10005579/p58c/abs3: Anzeige der Nachkommen, Tatsachen.
+@nicht-modelliert 10005579/p58c/abs4: Anzeige, Tatsachen.
+@nicht-modelliert 10005579/p58c/abs6: Verfahren.
+@nicht-modelliert 10005579/p58c/abs7: Verfahren.
+@nicht-modelliert 10005579/p58c/abs8: Verfahren.
+@nicht-modelliert 10005579/p58c/abs9: Verfahren.
+@nicht-modelliert 10005579/p58c/abs10: Verfahren.
+@nicht-modelliert 10005579/p7/abs2: Geburt nach dem Tod eines Elternteils, Sonderfall.
+@nicht-modelliert 10005579/p7/abs3: Erwerb im Ausland bei sonst eintretender Staatenlosigkeit, nur im Text. -/
+
 /-- § 7 Abs 1: Erwerb mit der Geburt. `mutter` und `vaterStaatsbuerger` meinen den Zeitpunkt der Geburt; `vaterNachAbgb` heißt: Er ist Vater nach § 144
     Abs 1 ABGB (Ehe, Anerkenntnis oder gerichtliche Feststellung).
     @key 10005579/p7/abs1/z1

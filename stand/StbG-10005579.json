@@ -209,6 +209,45 @@
       "dateien": [
         "AustrianLawLean/StbG/Verlust.lean"
       ]
+    },
+    {
+      "kurz": "StbG",
+      "gesetzesnummer": "10005579",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "NOR40205580",
+      "hash": "sha256:e51a0b770b0a249bf06b14756f0c4a371a7602119400abe7f23fe9d5eb216607",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StbG/DiagrammVerlust.lean"
+      ]
+    },
+    {
+      "kurz": "StbG",
+      "gesetzesnummer": "10005579",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40243222",
+      "hash": "sha256:3a2777b574c36522d44067908871dec8a4c8872aeecf07504d0f73f83a009da7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StbG/DiagrammVerleihung.lean"
+      ]
+    },
+    {
+      "kurz": "StbG",
+      "gesetzesnummer": "10005579",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR40112634",
+      "hash": "sha256:bb72662b85622f4395854fb9f3851947b1d5fff3243c705f0e8c178ee197c703",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StbG/DiagrammVerleihung.lean"
+      ]
     }
   ],
   "judikatur": [

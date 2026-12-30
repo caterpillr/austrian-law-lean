@@ -108,7 +108,10 @@ structure Erwerb where
     der fremden Staatsangehörigkeit vorliegt und die Beibehaltung nicht bewilligt wurde; bei nicht
     voll Handlungsfähigen zusätzlich nur mit der Willenserklärung des Vertreters vor dem Erwerb, der
     Genehmigung des Pflegschaftsgerichts, wenn der Vertreter nicht Elternteil ist, und ab dem
-    14. Lebensjahr der eigenen ausdrücklichen Zustimmung. -/
+    14. Lebensjahr der eigenen ausdrücklichen Zustimmung.
+    @key 10005579/p27/abs1
+    @key 10005579/p27/abs2
+    @key 10005579/p27/abs3 -/
 def verliert (e : Erwerb) : Bool :=
   e.willenserklaerung && !e.beibehaltungBewilligt
     && (e.vollHandlungsfaehig
@@ -190,7 +193,11 @@ def beibehaltungGrund (interesseRepublik bedingungenZ1 : Wertung) (minderjaehrig
     @key 10005579/p28/abs3 -/
 def bewilligungWirkt (bewilligt erworben : Grundlagen.Datum) : Bool := Grundlagen.Datum.le erworben (Grundlagen.Datum.plusMonate bewilligt 24)
 
-/-! ## § 29: Erstreckung des Verlusts auf Kinder -/
+/-! ## § 29: Erstreckung des Verlusts auf Kinder
+
+@nicht-modelliert 10005579/p28/abs4: Form des Antrags (Unterschrift, Zustimmung, Genehmigung), nur im Text der Bäume.
+@nicht-modelliert 10005579/p28/abs5: Schriftform des Bescheids.
+@nicht-modelliert 10005579/p29/abs2: Erstreckung auf Wahlkinder, im Baum nur mitgenannt. -/
 
 /-- § 29 Abs 1: Der Verlust eines Elternteils (§ 27) erstreckt sich auf das Kind, wenn es minderjährig und ledig ist, dem Elternteil von Rechts wegen in die
     fremde Staatsangehörigkeit folgt (oder folgen würde), der andere Elternteil nicht Staatsbürger bleibt und, ab 14, das Kind zugestimmt hat (§ 27 Abs 3).
@@ -202,8 +209,8 @@ def erstrecktAufKind (elternteilVerliert minderjaehrigLedig folgtVonRechtsWegen 
 
 /-- § 32: Ist die Staatsbürgerschaft zu entziehen? Nur bei freiwilligem Eintritt; bei nicht voll Handlungsfähigen gilt § 27 Abs 2 sinngemäß
     (`vertretung` heißt: dessen Voraussetzungen sind erfüllt). Die Entziehung geschieht durch Bescheid.
-    @key 10005579/p32/satz1
-    @key 10005579/p32/satz2 -/
+    @key 10005579/p32/t1/satz1
+    @key 10005579/p32/t1/satz2 -/
 def entziehungMilitaerdienst (freiwillig vollHandlungsfaehig vertretung : Bool) : Bool := freiwillig && (vollHandlungsfaehig || vertretung)
 
 example : beibehaltungGrund .ja .ja false .nein false .nein = .ja ∧ beibehaltungGrund .ja .nein false .ja false .ja = .nein ∧

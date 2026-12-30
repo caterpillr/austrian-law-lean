@@ -320,6 +320,17 @@ example :
     informationRechtzeitig ⟨2027, 2, 9⟩ ⟨2027, 3, 1⟩ = false := by
   decide
 
+/-! ## Nicht modellierte Absätze
+
+@nicht-modelliert 10005603/p5/abs1: Information im Stellungsverfahren.
+@nicht-modelliert 10005603/p5/abs2: Wohin und wie die Erklärung geht, nur im Text der Bäume.
+@nicht-modelliert 10005603/p5/abs3: Weiterleitung durch die Behörden.
+@nicht-modelliert 10005603/p5/abs4: Bescheid; Ergebnis in `ausgang`.
+@nicht-modelliert 10005603/p5/abs5: Waffenverbot, in `waffenverbot` ohne Ausnahmen.
+@nicht-modelliert 10005603/p5a/abs1: Ausschlussgründe, als Felder der Lage.
+@nicht-modelliert 10005603/p5a/abs3: Mängel, in `maengel`.
+@nicht-modelliert 10005603/p5a/abs4: Bescheid über Mängel. -/
+
 /-! Grenztage zum Ruhen nach Widerruf (§ 6 Abs 6). -/
 example : ruht { widerrufAm := some ⟨2027, 3, 1⟩ } ⟨2027, 2, 28⟩ = false ∧ ruht { widerrufAm := some ⟨2027, 3, 1⟩ } ⟨2027, 3, 1⟩ = true ∧
     ruht { widerrufAm := some ⟨2027, 3, 1⟩ } ⟨2028, 3, 1⟩ = true ∧ ruht { widerrufAm := some ⟨2027, 3, 1⟩ } ⟨2028, 3, 2⟩ = false ∧

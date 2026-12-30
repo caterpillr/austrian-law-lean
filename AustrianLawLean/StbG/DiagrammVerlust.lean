@@ -6,7 +6,7 @@ import AustrianLawLean.StbG.Verlust
 
 Sechs Bilder: Ich habe die fremde Staatsangehörigkeit schon (§§ 27, 28), ich war damals nicht voll handlungsfähig (§ 27 Abs 2 und 3), ein Elternteil hat die
 Staatsbürgerschaft verloren (§ 29), ich habe sie noch nicht (§§ 28, 30) und fremder Militärdienst (§ 32). Alle Ergebnisse stützen sich auf `StbG.Verlust`.
-Fassung: RIS, 30. Dezember 2026; für 2027 ist keine Änderung kundgemacht.
+Fassung: RIS, 30. Dezember 2026; für 2027 ist keine Änderung kundgemacht. Gesetzesnummer `10005579`; zitiert unter anderem § 30 (`NOR40205580`).
 
 ## Befunde
 
