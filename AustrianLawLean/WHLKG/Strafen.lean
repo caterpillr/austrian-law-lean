@@ -38,14 +38,17 @@ Dieses Modul trifft keine Rechtsprechungsaussage.
 ## Befunde
 
 * Die Höchststrafe ist seit 2017 unverändert: 21 000 Euro, Ersatzfreiheitsstrafe bis zu sechs Wochen (`whlkg_strafe_hoechstens`).
+* Die Z 1 bis 5 des § 34 Abs 1 nennen weder § 12 (Errichtung und Anzeigen) noch § 14b (Gebäudeautomatisierung)
+  (`ungenannte_pflichten`). Die Nichterfüllung eines rechtskräftigen Auftrags (Z 7) und von Bescheidauflagen (Z 5) bleibt davon
+  unberührt. Das Verbot bestimmter Brennstoffe (§ 19) wird über § 20 Abs 1 Z 3 erfasst.
 
 ## Nicht modelliert
 
-* Die Tatbestände des Abs 1 im Einzelnen (Z 1 bis 4, 6 und 7), Abs 3 Satz 2 (Mitverantwortung bei mangelnder Sorgfalt).
+* Die Tatbestände des Abs 1 Z 4, 6 und 7 (Bescheide, unbefugte Überprüfung, rechtskräftige Aufträge), Abs 3 Satz 2 (Mitverantwortung bei mangelnder Sorgfalt).
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: § 34 Abs 2 und 3 WHLKG 2015 | `whlkg_strafe_hoechstens`, `verwaltung_an_stelle`
+-- Modultabelle: § 34 Abs 1 bis 3 WHLKG 2015 | `whlkg_strafe_hoechstens`, `verwaltung_an_stelle`, `ungenannte_pflichten`
 
 namespace AustrianLawLean.WHLKG.Strafen
 
@@ -63,7 +66,7 @@ def giltAb : Datum := ⟨2017, 12, 19⟩
 
 /-- § 34 Abs 2: bis zu 21 000 Euro, Ersatzfreiheitsstrafe bis zu sechs Wochen; für eine Tat vor dem 19. Dezember 2017 `none`.
 @key 20000505/p34/abs2
-@nicht-modelliert 20000505/p34/abs1: Tatbestände im Einzelnen; `strafrahmen` setzt eine Übertretung nach Abs 1 voraus
+@nicht-modelliert 20000505/p34/abs3/satz2: Mitverantwortung bei mangelnder Sorgfalt in Auswahl oder Aufsicht, eine Wertung ohne Maß
 @nicht-modelliert 20000505/p34/abs4: Ausschluss des § 33a VStG, keine eigene Rechnung -/
 def strafrahmen (tat : Datum) : Option Rahmen :=
   if Datum.lt tat giltAb then none else some ⟨2100000, 6⟩
@@ -83,6 +86,38 @@ Vorwissen begangen wurde. Sonst sagt Satz 1 nichts über die Verantwortung.
 @key 20000505/p34/abs3/satz1 -/
 def anStelle (verwaltet veranlasstDurchEigentuemer vorwissenDesEigentuemers : Bool) : Verantwortlich :=
   if verwaltet && !veranlasstDurchEigentuemer && !vorwissenDesEigentuemers then .verwaltung else .nichtNachAbs3
+
+/-- Vorschriften des Gesetzes, die eine Pflicht oder ein Verbot enthalten. -/
+inductive Vorschrift where
+  | p3
+  | p11a
+  | p11iAbs1
+  | p12
+  | p14
+  | p14aAbs1
+  | p14aAbs3
+  | p14b
+  | p14c
+  | p20
+  | p20a
+  | p21
+  | p22
+  | p22a
+  | p23
+  | p23a
+  | p24
+  | p25
+  | p26
+  | p30
+  deriving DecidableEq, Repr
+
+/-- § 34 Abs 1 Z 1, 2, 3 und 5: Ist die Verletzung dieser Vorschrift unmittelbar genannt? Stand seit 15. Juli 2026, davor `none`.
+@key 20000505/p34/abs1 -/
+def genannt (tat : Datum) (v : Vorschrift) : Option Bool :=
+  if Datum.lt tat ⟨2026, 7, 15⟩ then none else some
+    (match v with
+    | .p12 | .p14 | .p14aAbs1 | .p14b | .p14c => false
+    | _ => true)
 
 /-! ## Sätze -/
 
@@ -105,5 +140,12 @@ theorem verwaltung_an_stelle :
     anStelle true false false = .verwaltung ∧ anStelle true true false = .nichtNachAbs3 ∧
     anStelle true false true = .nichtNachAbs3 ∧ anStelle false false false = .nichtNachAbs3 := by
   decide
+
+/-- § 12, § 14b und die Anforderung des § 14a Abs 1 sind in den Z 1 bis 5 nicht genannt, § 14a Abs 3 und die Überprüfungspflichten schon. -/
+theorem ungenannte_pflichten :
+    let t : Datum := ⟨2026, 12, 30⟩
+    genannt t .p12 = some false ∧ genannt t .p14b = some false ∧ genannt t .p14aAbs1 = some false ∧
+    genannt t .p14aAbs3 = some true ∧ genannt t .p22a = some true ∧ genannt t .p20 = some true ∧
+    genannt ⟨2026, 7, 14⟩ .p20 = none := by decide
 
 end AustrianLawLean.WHLKG.Strafen

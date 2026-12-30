@@ -2,9 +2,13 @@ import AustrianLawLean.WHLKG.Heizanlagen
 import AustrianLawLean.WHLKG.Maengel
 import AustrianLawLean.WHLKG.Inspektion
 import AustrianLawLean.WHLKG.Strafen
+import AustrianLawLean.WHLKG.Grenzwerte
+import AustrianLawLean.WHLKG.Mittelgross
+import AustrianLawLean.WHLKG.Betreiber
+import AustrianLawLean.WHLKG.Effizienz
 
 /-!
-# Fragen: Heizung in Wien (Überprüfung, Mängel, Inspektion, Strafen)
+# Fragen: Heizung in Wien (Überprüfung, Grenzwerte, Mängel, Inspektion, Anzeigen, Strafen)
 
 Beispielfragen an die Module zum Wiener Heizungs-, Lüftungs- und Klimaanlagengesetz 2015. Die Antworten gelten im Modell (siehe
 Dateikopf der Module). Keine Rechtsauskunft. Siehe README.
@@ -12,6 +16,7 @@ Dateikopf der Module). Keine Rechtsauskunft. Siehe README.
 
 namespace AustrianLawLean.Fragen.WienHeizung
 
+open AustrianLawLean.WHLKG
 open AustrianLawLean.WHLKG.Heizanlagen AustrianLawLean.WHLKG.Maengel AustrianLawLean.WHLKG.Inspektion AustrianLawLean.WHLKG.Strafen
 
 /-- **Frage:** Sie haben in Wien eine Gastherme mit 24 kW. Muss sie alle zwei Jahre überprüft werden?
@@ -77,5 +82,68 @@ theorem frage_inspektion_60kw : inspektion ⟨2026, 12, 29⟩ (muster .heizung 6
     **Antwort:** Ja, das ist die Höchststrafe für Verstöße gegen die Prüfpflichten. Wird die Geldstrafe nicht bezahlt, ist eine
     Ersatzfreiheitsstrafe von bis zu sechs Wochen festzusetzen (§ 34 Abs 1 und 2 WHLKG). -/
 theorem frage_wienheizung_strafe : imRahmen ⟨2026, 12, 29⟩ 2100000 6 = some true ∧ imRahmen ⟨2026, 12, 29⟩ 2100001 0 = some false := by decide
+
+/-- **Frage:** Sie haben in Wien eine Gastherme mit 24 kW. Darf der Rauchfangkehrer 150 mg Kohlenmonoxid je Kubikmeter messen?
+
+    **Antwort:** Nein. Bei Gasgeräten unter 50 kW sind höchstens 100 mg erlaubt, nur bei Warmwasserbereitern 200 mg (§ 16 Abs 1
+    WHLKG). -/
+theorem frage_wien_gastherme_co :
+    (Grenzwerte.klein .gas .uebrige 24000 .co).eingehalten 150 = .nein ∧
+    (Grenzwerte.klein .gas .warmwasserbereiter 24000 .co).eingehalten 150 = .ja := by decide
+
+/-- **Frage:** Sie heizen in Wien mit einem händisch beschickten Holzkessel mit 30 kW. Darf der Abgasverlust 20 % betragen?
+
+    **Antwort:** Ja. Für händisch beschickte Feuerungen für feste Brennstoffe unter 50 kW liegt die Grenze bei 20 %, für automatisch
+    beschickte bei 19 % (§ 16 Abs 1 WHLKG). -/
+theorem frage_wien_holzkessel_verlust :
+    (Grenzwerte.klein .festHaendisch .uebrige 30000 .abgasverlust).eingehalten 20 = .ja ∧
+    (Grenzwerte.klein .festAutomatisch .uebrige 30000 .abgasverlust).eingehalten 20 = .nein := by decide
+
+/-- **Frage:** Sie betreiben in Wien seit 2015 einen Gaskessel mit 2 MW Feuerungswärmeleistung. Gelten für ihn schon die neuen
+Grenzwerte für mittelgroße Anlagen?
+
+    **Antwort:** Nein. Für vor dem 20. Dezember 2018 in Betrieb genommene Anlagen von 1 bis 5 MW gelten sie ab dem 1. Jänner 2030;
+    andere Grenzwerte bleiben davon unberührt (§ 18a Abs 2 Z 1 WHLKG). -/
+theorem frage_wien_mittelgross_alt :
+    Mittelgross.grenze ⟨2026, 12, 30⟩ (Mittelgross.muster 2000 ⟨2015, 1, 1⟩ .sonstige .erdgas) .nox = .nochNicht := by decide
+
+/-- **Frage:** Sie nehmen in Wien einen neuen Gaskessel mit 2 MW in Betrieb. Liegt die Grenze für Stickoxide bei 100 mg je
+Kubikmeter?
+
+    **Antwort:** Ja. Für nach dem 19. Dezember 2018 in Betrieb genommene Erdgaskessel dieser Größe sind es 100 mg je Normkubikmeter
+    (§ 18a Abs 2 Z 4 WHLKG). -/
+theorem frage_wien_mittelgross_neu :
+    Mittelgross.grenze ⟨2026, 12, 30⟩ (Mittelgross.muster 2000 ⟨2026, 1, 1⟩ .sonstige .erdgas) .nox = .hoechstens 100 := by decide
+
+/-- **Frage:** Ihre neue Kesselanlage in Wien hat 2 MW und läuft nur 300 Stunden im Jahr. Sind Sie von den Grenzwerten befreit?
+
+    **Antwort:** Das ist offen. Seit Juli 2022 nennt das Gesetz nur „bestehende“ Anlagen, ohne den Ausdruck zu erklären, spricht aber
+    daneben weiter von neueren Anlagen (§ 18a Abs 4 WHLKG). -/
+theorem frage_wien_wenige_stunden :
+    Mittelgross.befreit ⟨2026, 12, 30⟩ (Mittelgross.muster 2000 ⟨2026, 1, 1⟩ .sonstige .erdgas) [300, 300, 300, 300, 300]
+      = .offen := by decide
+
+/-- **Frage:** Sie haben in Wien eine Feuerungsanlage mit 25 MW. Genügt eine Messung alle drei Jahre?
+
+    **Antwort:** Nein. Über 20 MW ist jährlich zu messen; alle drei Jahre reicht nur von 1 bis 20 MW (§ 22a Abs 1 WHLKG). -/
+theorem frage_wien_messung_jaehrlich : Betreiber.messabstand 25000 = some 1 ∧ Betreiber.messabstand 20000 = some 3 := by decide
+
+/-- **Frage:** Sie tauschen in Wien den Ölkessel gegen einen Gaskessel, und die Thermostatregelung in jedem Raum würde 3 500 Euro
+kosten, der ersetzte Kessel 10 000 Euro. Müssen Sie sie einbauen?
+
+    **Antwort:** Nein, nach der Kostengrenze nicht: Bei fossilen Erzeugern gilt der Einbau nur bis unter 30 % der Gesamtkosten des
+    ersetzten Kessels als wirtschaftlich (§ 14a Abs 2 und 4 WHLKG). -/
+theorem frage_wien_thermostate :
+    Effizienz.regelungWirtschaftlich ⟨2026, 12, 30⟩ .fossilFluessigOderGas 350000 1000000 = some .nein ∧
+    Effizienz.regelungPflicht ⟨2026, 12, 30⟩ false true .nein = some .nein := by decide
+
+/-- **Frage:** Ihr Bürohaus in Wien hat eine Heizanlage mit 150 kW, und eine Gebäudeautomatisierung rechnet sich. Haben Sie dafür
+bis Ende 2029 Zeit?
+
+    **Antwort:** Ja. Für Nicht-Wohngebäude mit mehr als 70 kW ist bis zum 31. Dezember 2029 auszurüsten, über 290 kW gibt es für die
+    Automatisierung keine solche Frist (§ 14b Abs 1 und 1a WHLKG). -/
+theorem frage_wien_buerohaus :
+    Effizienz.ausruestung ⟨2026, 12, 30⟩ false 150000 .ja .automatisierung = some (.bis ⟨2029, 12, 31⟩) ∧
+    Effizienz.ausruestung ⟨2026, 12, 30⟩ false 300000 .ja .automatisierung = some .besteht := by decide
 
 end AustrianLawLean.Fragen.WienHeizung
