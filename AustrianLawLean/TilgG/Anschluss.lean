@@ -146,8 +146,13 @@ theorem gewerbeausschluss_endet_nach_fuenf_jahren (v : Verurteilung) (b jetzt : 
     have h1 : ¬ (1080 < strafmass v) := by omega
     have h2 : ¬ (360 < strafmass v) := by omega
     simp [hj, hu, h1, h2]
+  have hg5 : grundfristJahre v = 5 := by
+    unfold grundfristJahre
+    split
+    · rfl
+    · exact hb5
   have hf : einzelfristMonate v = 60 := by
-    simp [einzelfristMonate, hv, hb5]
+    simp [einzelfristMonate, hv, hg5]
   have hend : tilgungsende [v] v = .am (b + 60) := by
     simp only [tilgungsende, he, Bool.false_eq_true, ite_false]
     have hfl : [v].filter (fun w => !eigenstaendig w) = [v] := by simp [he]

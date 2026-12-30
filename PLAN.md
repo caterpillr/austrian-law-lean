@@ -541,10 +541,10 @@ Gesetz, das schon einen Kern hat, Paragraph für Paragraph bis zur Vollständigk
     (`GewO.DiagrammBetriebsanlage`, `Freistellungsverordnung`).
 
   **L. Beschuldigt oder Opfer**
-  - [ ] Wann ist meine Vorstrafe getilgt, und muss ich sie angeben? §§ 1 bis 6 TilgG (`TilgG.Tilgungsfrist`). Module vorhanden;
+  - [x] Wann ist meine Vorstrafe getilgt, und muss ich sie angeben? §§ 1 bis 6 TilgG (`TilgG.Tilgungsfrist`). Module vorhanden;
     das Angeben-Müssen ist beim Bau zu prüfen.
-  - [ ] Steuer nicht gemeldet: Wirkt die Selbstanzeige noch? § 29 FinStrG (`FinStrG.Selbstanzeige`). Module vorhanden.
-  - [ ] Opfer einer Straftat: Welche Hilfe vom Staat? VOG (`VOG.Anspruch`, `Leistungen`), Opferrechte nach der StPO
+  - [x] Steuer nicht gemeldet: Wirkt die Selbstanzeige noch? § 29 FinStrG (`FinStrG.Selbstanzeige`). Module vorhanden.
+  - [x] Opfer einer Straftat: Welche Hilfe vom Staat? VOG (`VOG.Anspruch`, `Leistungen`), Opferrechte nach der StPO
     (`StPO.OpferSchutzInformation`). Module vorhanden.
 
   **M. Schule und Studium**
