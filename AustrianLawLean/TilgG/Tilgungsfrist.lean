@@ -218,7 +218,7 @@ structure Verurteilung where
   /-- § 3 Abs 1 Z 1: Jugendstraftaten nach §§ 12 oder 13 JGG 1988. -/
   jugendAbsehenOderVorbehalt : Bool := false
   /-- § 3 Abs 1 Z 2 letzter Halbsatz: nur wegen Jugendstraftaten verurteilt (außerhalb der Z 1). -/
-  nurJugend : Bool := false
+  nurJugend : Wertung := .offen
   /-- § 4a, § 5 Abs 2. -/
   gruppe : Deliktgruppe := .sonstige
   /-- § 5 Abs 2 Satz 2: Das Gericht hat die Tilgbarkeit ausgesprochen. -/
@@ -271,10 +271,13 @@ def untilgbar (v : Verurteilung) : Bool :=
 def verlaengerungAktiv (v : Verurteilung) : Bool :=
   (v.unbedingt || v.unterbringung) && decide (v.gruppe ≠ .sonstige) && !v.verlaengerungBeendet
 
+/-- Steht fest, dass nur Jugendstraftaten abgeurteilt wurden? Offen zählt nicht: Es bleibt die längere Frist. -/
+def nurJugendFestgestellt (v : Verurteilung) : Bool := v.nurJugend == .ja
+
 /-- § 3 Abs 1: Grundfrist in Jahren für eine einzelne Verurteilung. Z 2 letzter Halbsatz: ‚außer im Falle der Z 1 nur wegen
     Jugendstraftaten‘ sind es fünf Jahre, gleich wie hoch die Strafe ist; bei Unterbringung bleibt es vorsichtig bei Z 4. -/
 def grundfristJahre (v : Verurteilung) : Nat :=
-  if v.nurJugend && !v.jugendAbsehenOderVorbehalt && !v.unterbringung then 5
+  if nurJugendFestgestellt v && !v.jugendAbsehenOderVorbehalt && !v.unterbringung then 5
   else basisJahre v.jugendAbsehenOderVorbehalt v.unterbringung (strafmass v)
 
 /-- § 3 mit § 4a: Einzelfrist in Monaten. Sexualliste: um das Einfache, also doppelt; sonstiger 10.
@@ -390,11 +393,11 @@ theorem ausland_beispiele :
 
 /-- § 3 Abs 1 Z 2: Nur wegen Jugendstraftaten: fünf Jahre auch bei zwei oder vier Jahren Strafe; die Z 1 bleibt bei drei. -/
 theorem nurJugend_fuenf_jahre :
-    einzelfristMonate { rechtskraft := 0, freiheitTage := 720, nurJugend := true } = 60 ∧
-    einzelfristMonate { rechtskraft := 0, freiheitTage := 1440, nurJugend := true } = 60 ∧
+    einzelfristMonate { rechtskraft := 0, freiheitTage := 720, nurJugend := .ja } = 60 ∧
+    einzelfristMonate { rechtskraft := 0, freiheitTage := 1440, nurJugend := .ja } = 60 ∧
     einzelfristMonate { rechtskraft := 0, freiheitTage := 1440 } = 180 ∧
-    einzelfristMonate { rechtskraft := 0, jugendAbsehenOderVorbehalt := true, nurJugend := true } = 36 ∧
-    einzelfristMonate { rechtskraft := 0, unterbringung := true, nurJugend := true } = 180 ∧
+    einzelfristMonate { rechtskraft := 0, jugendAbsehenOderVorbehalt := true, nurJugend := .ja } = 36 ∧
+    einzelfristMonate { rechtskraft := 0, unterbringung := true, nurJugend := .ja } = 180 ∧
     einzelfristMonate { rechtskraft := 0, ersatzTage := 1200 } = 60 := by
   decide
 

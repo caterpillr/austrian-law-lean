@@ -252,7 +252,7 @@ def angebenDiagramm : Diagramm :=
 def lageDauer (v : Verurteilung) : Lage :=
   { sexualVerlaengert := .ofBool (verlaengerungAktiv v), sexualListe := .ofBool (v.gruppe = .sexualliste),
     unterbringung := .ofBool v.unterbringung, jugendOhneStrafe := .ofBool v.jugendAbsehenOderVorbehalt,
-    nurJugend := .ofBool v.nurJugend, ueber3 := .ofBool (decide (1080 < strafmass v)), ueber1 := .ofBool (decide (360 < strafmass v)) }
+    nurJugend := .ofBool (nurJugendFestgestellt v), ueber3 := .ofBool (decide (1080 < strafmass v)), ueber1 := .ofBool (decide (360 < strafmass v)) }
 
 /-- Die Grundfrist in Jahren, die ein Kasten ohne Verlängerung nennt. -/
 def Blatt.jahre : Blatt → Option Nat
@@ -273,7 +273,7 @@ theorem dauer_wie_modell (v : Verurteilung) (hk : v.unterbringung = false ∨ v.
   refine ⟨?_, ?_, ?_⟩
   · intro h
     simp only [dauerBaum, Baum.fragen2, Baum.fragen3, auswerten, Frage.janein, Frage.dreifach, drei, lageDauer, h, Wertung.ofBool, stelle]
-    cases hu : v.unterbringung <;> cases hj : v.jugendAbsehenOderVorbehalt <;> cases hn : v.nurJugend <;>
+    cases hu : v.unterbringung <;> cases hj : v.jugendAbsehenOderVorbehalt <;> cases hn : nurJugendFestgestellt v <;>
       by_cases h3 : 1080 < strafmass v <;> by_cases h1 : 360 < strafmass v <;>
       first
         | (rw [hu, hj] at hk; simp at hk; done)
