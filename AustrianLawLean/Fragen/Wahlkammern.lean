@@ -19,7 +19,7 @@ open AustrianLawLean.NOeLWO.Ermittlung
 theorem noe_frage_vier_prozent : sperrklausel 1000 35 = false := by
   decide
 
-/-- **Frage:** Bei der Landes-Wahl der Landwirtschaftskammer in Niederösterreich gibt es drei Sitze. Die Parteien haben 70, 25, 4 und 1 gültige Stimmen (zusammen 100).
+/-- **Frage:** Bei der Landes-Wahl der Landwirtschaftskammer in Niederösterreich gibt es drei Sitze (Rechenbeispiel; das Gesetz nennt 36 Mitglieder). Die Parteien haben 70, 25, 4 und 1 gültige Stimmen (zusammen 100).
     Wie viele Sitze bekommt jede Partei?
     **Antwort:** Ja, die erste Partei bekommt zwei Sitze, die zweite einen, die dritte und die vierte keinen. Die vierte Partei
     liegt unter 4 % und ist von vornherein nicht berücksichtigt (§ 74 Abs 1 und 4 NÖ LWO 2018). Die Wahlzahl ist 25, und
@@ -27,7 +27,7 @@ theorem noe_frage_vier_prozent : sperrklausel 1000 35 = false := by
 theorem noe_frage_drei_sitze : landesMandate 3 100 [70, 25, 4, 1] = some [2, 1, 0, 0] := by
   decide
 
-/-- **Frage:** Bei einer Bezirkswahl der Landwirtschaftskammer in Niederösterreich gibt es drei Sitze. Die Listen haben 100, 60 und 30 Stimmen. Wie viele Sitze
+/-- **Frage:** Bei einer Bezirkswahl der Landwirtschaftskammer in Niederösterreich gibt es drei Sitze (Rechenbeispiel). Die Listen haben 100, 60 und 30 Stimmen. Wie viele Sitze
     bekommt jede Liste, und wie viele Mandate sind damit vergeben?
     **Antwort:** Ja: zwei, einen und keinen; insgesamt drei (§ 67 Abs 3 und 4 NÖ LWO 2018). Für Bezirks-Wahlen gibt es keine
     4-Prozent-Grenze; angenommen: die Stimmen sind die gültigen Stimmen des Bezirks. -/

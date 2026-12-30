@@ -6,7 +6,7 @@ import AustrianLawLean.Grundlagen.Datum
 Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, Landesrecht in der geltenden Fassung am 31. Dezember 2026 (Gesamtfassung), CC BY 4.0.
-NÖ Landwirtschaftskammer-Wahlordnung 2018 (Gesetzesnummer `20001219`). Dokumentnummern (NOR): § 67 `LNO40037560`,
+NÖ Landwirtschaftskammer-Wahlordnung 2018 (Gesetzesnummer `20001219`). Dokumentnummern (RIS, `LNO…`): § 67 `LNO40037560`,
 § 74 `LNO40037567`, § 84 `LNO40037577`. Die Paragraphen 66 bis 79 haben im RIS je nur eine Fassung, seit dem
 24. Oktober 2019; für eine Wahl vor diesem Tag gilt das Modell nicht (Geltungsbeginn unten).
 
@@ -21,7 +21,8 @@ Zitate (wörtlich):
 
 ## Geltungsbeginn
 
-Die §§ 67 und 74 gelten in der Fassung seit dem 24. Oktober 2019 (RIS: eine Fassung, keine frühere). Die Funktionen `mandateAm` und `landesMandateAm`
+Die §§ 67 und 74 gelten in der Fassung seit dem 24. Oktober 2019 (RIS: eine Fassung, keine frühere). § 89 Abs 1 knüpft die Anwendung an eine Ausschreibung; ob sie zusätzlich verlangt ist, ist nicht geprüft und steht offen.
+Die Funktionen `mandateAm` und `landesMandateAm`
 nehmen den Wahltag und geben vor dem 24. Oktober 2019 `none` (das Modell kennt die frühere Ordnung nicht); die reinen Funktionen
 `mandate` und `landesMandate` gelten nur für eine Wahl in der Fassung seit diesem Tag.
 
@@ -46,12 +47,13 @@ und sind hier nicht modelliert. Die Modelle dieser Datei sind der Gesetzeswortla
 
 (1) Die Teilzahlen sind die Brüche `s / k` (Hälfte, Drittel, …), gerechnet ohne Rundung: Verglichen wird mit Kreuzmultiplikation,
 weil der Gesetzestext die Teilzahlen als Zahlen nebeneinander schreibt. (2) Die Wahlzahl ist die `n`-größte Zahl der Liste aller
-Parteisummen und Teilzahlen (absteigend, `n` ist die Zahl der zu besetzenden Stellen; die Zahl der Stellen ist eine Eingabe,
-aus der Wahlausschreibung nach § 1 bzw. § 2). Teilzahlen über `n` hinaus braucht man nicht. (3) Die Mandatszahl je Partei ist
-`⌊s · k / w⌋` mit der Wahlzahl `w = w_s / k` (Bruch, Zähler `w_s`, Nenner `k`), also die Zahl der Teilzahlen, die die Wahlzahl erreicht.
+Parteisummen und Teilzahlen (absteigend, `n` ist die Zahl der zu besetzenden Stellen; `n` ist eine Eingabe. § 1 nennt 36 Mitglieder
+für die Landes-Landwirtschaftskammer und 15 bis 46 je Bezirkskammer; das Modell prüft das nicht, die kleinen Zahlen in den Beispielen sind Rechenbeispiele). Teilzahlen über `n` hinaus braucht man nicht. (3) Die Mandatszahl je Partei ist
+`⌊s / w⌋ = ⌊s · k / w_s⌋` mit der Wahlzahl `w = w_s / k` (Zähler `w_s`, Nenner `k`), also die Zahl der Teilzahlen, die die Wahlzahl erreicht.
 (4) `mandate` gibt nur ein Ergebnis, wenn die Summe der Mandate genau `n` ist. Ist sie größer (Gleichstand, § 74 Abs 5 Satz 2 bzw.
-§ 67 Abs 4 Satz 2), verlangt der Text ein Los; das Modell sagt dazu nichts und gibt `none` zurück. (5) Die Sperrklausel nimmt die
-abgegebenen gültigen Stimmen als Nenner (`gesamt`), also die Summe aller Parteisummen einschließlich der Parteien unter 4 %.
+§ 67 Abs 4 Satz 2), verlangt der Text ein Los; das Modell gibt dann `none` zurück, auch für die unstrittigen Mandate (das Los selbst liegt außerhalb des Modells). (5) Die Sperrklausel nimmt die
+abgegebenen gültigen Stimmen als Nenner (`gesamt`). `landesMandate` gibt `none` zurück, wenn `gesamt` nicht die Summe aller Parteisummen ist
+(Parteien unter 4 % gehören dazu).
 
 ## Nicht modelliert
 
@@ -63,7 +65,9 @@ Ersatzmitglieder, Ergänzungsvorschlag in 14 Tagen nach § 79 mit Stichtag 1. J�
 das Los selbst (das Ergebnis des Losentscheids ist eine Eingabe, nicht berechnet); die Wahlvorschläge (§§ 28 bis 36), die
 Wählerverzeichnisse und die Wahlkarte (§§ 16 bis 27, 43 bis 44), die Stimmabgabe (§§ 37 bis 60), die Ungültigkeit einzelner
 Stimmzettel (§ 60, Eingabe der Stimmenzahl). § 84: die Fristen dieses Gesetzes werden von Sonn- und Ruhetagen nicht gehemmt; das
-Ende einer Frist wird nicht verschoben (Wortlaut Abs 1); die Frist selbst wird in diesem Modell nicht gerechnet.
+Abs 1 sagt, dass Beginn und Lauf durch Sonn- und Ruhetage nicht behindert werden und dass die Behörden für einen Fristablauf an
+solchem Tag vorsorgen; ob das Ende verschoben wird, sagt der Wortlaut nicht ausdrücklich (ein Schluss, nicht modelliert). Die Frist selbst
+wird in diesem Modell nicht gerechnet. § 36 Abs 1 und 2 (nur ein Wahlvorschlag: keine Ermittlung) ist ebenfalls nicht modelliert.
 -/
 
 namespace AustrianLawLean.NOeLWO.Ermittlung
@@ -114,7 +118,9 @@ def sperrklausel (gesamt s : Nat) : Bool := gesamt ≤ 25 * s
 /-- Die Verteilung in die Landes-Landwirtschaftskammer nach § 74 Abs 3 Z 5 bis Abs 5: Parteien unter der Sperrklausel gehen
     mit null Stimmen in die Wahlzahl ein und erhalten daher kein Mandat. -/
 def landesMandate (n gesamt : Nat) (summen : List Nat) : Option (List Nat) :=
-  mandate n (summen.map fun s => if sperrklausel gesamt s then s else 0)
+  if summen.foldr (· + ·) 0 = gesamt then
+    mandate n (summen.map fun s => if sperrklausel gesamt s then s else 0)
+  else none
 
 /-- Schwelle exakt: die Sperrklausel gilt genau dann, wenn `4 · gesamt ≤ 100 · s`, also mindestens 4 % der Stimmen. -/
 theorem noe_sperrklausel_iff (gesamt s : Nat) : sperrklausel gesamt s = true ↔ 4 * gesamt ≤ 100 * s := by
@@ -144,7 +150,7 @@ theorem noe_beispiel_land : landesMandate 3 100 [70, 25, 4, 1] = some [2, 1, 0, 
 /-- Erster Tag der Fassung, die das Modell trägt (RIS: §§ 67 und 74 seit dem 24. Oktober 2019). -/
 def fassungBeginn : Datum := ⟨2019, 10, 24⟩
 
-/-- Die Mandatsverteilung für eine Wahl am `stichtag` (§ 67 bzw. § 74 in der Fassung seit 24. Oktober 2019): vor diesem Tag
+/-- Die Mandatsverteilung für eine Wahl am `stichtag` (im Modell der Wahltag; § 2 Abs 1 meint einen anderen Tag) (§ 67 bzw. § 74 in der Fassung seit 24. Oktober 2019): vor diesem Tag
     `none`, weil das Modell die frühere Ordnung nicht kennt; sonst `mandate`. -/
 def mandateAm (stichtag : Datum) (n : Nat) (summen : List Nat) : Option (List Nat) :=
   if Datum.lt stichtag fassungBeginn then none else mandate n summen
@@ -161,6 +167,11 @@ theorem noe_vor_fassung_offen :
 /-- Grenzfall am ersten Tag: die Wahl am 24. Oktober 2019 wird nach dem Modell beurteilt. -/
 theorem noe_am_fassungsbeginn :
     landesMandateAm ⟨2019, 10, 24⟩ 3 100 [70, 25, 4, 1] = some [2, 1, 0, 0] := by
+  decide
+
+/-- Widerspruch in den Eingaben: die Summe der Parteien (1 000) passt nicht zu den gültigen Stimmen (100); das Modell gibt `none`
+    zurück und rechnet keine Mandate für eine Partei mit 3 %. -/
+theorem noe_gesamt_widerspruch : landesMandate 36 100 [970, 30] = none := by
   decide
 
 end AustrianLawLean.NOeLWO.Ermittlung
