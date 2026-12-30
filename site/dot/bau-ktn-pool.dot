@@ -1,0 +1,22 @@
+digraph "Schwimmbecken in Kärnten" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Schwimmbecken in Kärnten"; labelloc=t; fontname="Helvetica";
+  "pool0" [label="Ist es ein fest eingebautes\nBecken (kein Planschbecken zum\nAbbauen)?", URL="docs/AustrianLawLean/KBO/Querschnitt.html#AustrianLawLean.KBO.verfahren", tooltip="Ist es ein fest eingebautes Becken (kein Planschbecken zum Abbauen)?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40020954/LKT40020954.html", fillcolor="#dbe9f7"];
+  "pool1" [label="Sicher keine Schutzzone und\nkein geschütztes Ortsbild?", URL="docs/AustrianLawLean/KBO/Querschnitt.html#AustrianLawLean.KBO.verfahren", tooltip="Sicher keine Schutzzone und kein geschütztes Ortsbild?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40020954/LKT40020954.html", fillcolor="#f2f2f2"];
+  "pool3" [label="Steht das Becken im Freien\n(nicht in einem Gebäude)?", URL="docs/AustrianLawLean/KBO/Querschnitt.html#AustrianLawLean.KBO.verfahren", tooltip="Steht das Becken im Freien (nicht in einem Gebäude)?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40020954/LKT40020954.html", fillcolor="#f2f2f2"];
+  "pool2" [label="Höchstens 80 m³ Rauminhalt?", URL="docs/AustrianLawLean/KBO/Querschnitt.html#AustrianLawLean.KBO.verfahren", tooltip="Höchstens 80 m³ Rauminhalt?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40020954/LKT40020954.html", fillcolor="#f2f2f2"];
+  "pool-mit" [label="Zuerst schriftlich der\nBaubehörde mitteilen,\ndann beginnen. Niemand\nprüft vorab; Abstände\nund Widmung gelten.", URL="docs/AustrianLawLean/KBO/Querschnitt.html#AustrianLawLean.KBO.verfahren", tooltip="Zuerst schriftlich der Baubehörde mitteilen, dann beginnen. Niemand prüft vorab; Abstände und Widmung gelten.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40020954/LKT40020954.html", fillcolor="#d0d0d0", peripheries=2];
+  "pool-bew" [label="Baubewilligung nötig.\nErst beginnen, wenn\nsie rechtskräftig ist.\nBeginn binnen einer\nWoche melden.", URL="docs/AustrianLawLean/KBO/Querschnitt.html#AustrianLawLean.KBO.verfahren", tooltip="Baubewilligung nötig. Erst beginnen, wenn sie rechtskräftig ist. Beginn binnen einer Woche melden.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40015646/LKT40015646.html", fillcolor="#d0d0d0", peripheries=2];
+  "pool-offen" [label="Offen: Noch nicht\nbeginnen, erst\ndas Bauamt fragen.", URL="docs/AustrianLawLean/KBO/Querschnitt.html#AustrianLawLean.KBO.verfahren", tooltip="Offen: Noch nicht beginnen, erst das Bauamt fragen.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40020954/LKT40020954.html", fillcolor="#d0d0d0", peripheries=2];
+  "pool-offen2" [label="Offen: vielleicht\nkein Verfahren nötig.\nVorher das Bauamt\nfragen.", URL="docs/AustrianLawLean/KBO/Querschnitt.html#AustrianLawLean.KBO.verfahren", tooltip="Offen: vielleicht kein Verfahren nötig. Vorher das Bauamt fragen.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40020954/LKT40020954.html", fillcolor="#d0d0d0", peripheries=2];
+  "pool0" -> "pool1" [label="ja"];
+  "pool1" -> "pool3" [label="ja"];
+  "pool3" -> "pool2" [label="ja"];
+  "pool2" -> "pool-mit" [label="ja"];
+  "pool2" -> "pool-bew" [label="nein oder\nweiß nicht"];
+  "pool3" -> "pool-offen" [label="nein oder\nweiß nicht"];
+  "pool1" -> "pool-offen" [label="nein oder\nweiß nicht"];
+  "pool0" -> "pool-offen2" [label="nein oder\nweiß nicht"];
+}

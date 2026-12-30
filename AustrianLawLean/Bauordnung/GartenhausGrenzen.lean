@@ -120,7 +120,7 @@ theorem grenze_salzburg (f : Nat) :
 theorem grenze_steiermark (f : Nat) :
     Bauordnung.verfahren .steiermark (haus f) Lage.hausgarten =
       some (if f ≤ qm 40 then .mitteilung else .bewilligung) := by
-  simp only [haus, Bauordnung.verfahren, StmkBauG.verfahren, StmkBauG.meldung, Lage.hausgarten, qm, meter, Widmung.istBauland]
+  simp only [haus, Bauordnung.verfahren, StmkBauG.verfahren, StmkBauG.meldung, StmkBauG.nebengebaeudeMasse, Lage.hausgarten, qm, meter, Widmung.istBauland]
   by_cases h4000 : f ≤ 4000
   all_goals simp [*]
 
@@ -251,7 +251,7 @@ theorem hoehe_seite_ohne_einfluss (land : Bundesland) (f h s : Nat) (hh : h ≤ 
   cases land <;>
   simp [haus, Bauordnung.verfahren, WrBO.verfahren, WrBO.gartenhausFrei, NOeBO.verfahren,
     NOeBO.gartenhuetteFrei, OoeBauO.verfahren, OoeBauO.kleinbauFrei, SbgBauPolG.verfahren,
-    SbgBauPolG.nebenanlageFrei, StmkBauG.verfahren, StmkBauG.meldung, TBO.verfahren, TBO.schuppenFrei,
+    SbgBauPolG.nebenanlageFrei, StmkBauG.verfahren, StmkBauG.meldung, StmkBauG.nebengebaeudeMasse, TBO.verfahren, TBO.schuppenFrei,
     VbgBauG.verfahren, KBO.verfahren, BgldBauG.verfahren, BgldBauG.widmungOk, Lage.hausgarten, qm, meter,
     hh, Nat.le_trans hh (by decide : 250 ≤ 280), Nat.le_trans hh (by decide : 250 ≤ 300),
     Nat.le_trans hh (by decide : 250 ≤ 350), Nat.le_trans hs (by decide : 300 ≤ 400), Nat.le_trans hh (by decide : 250 ≤ 500)]

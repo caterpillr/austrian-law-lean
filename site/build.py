@@ -358,6 +358,16 @@ DIAGRAMM_SEITEN = [
     ("site/schimmel-diagramm.md", "diagramme/schimmel.html"),
     ("site/nachfolge-diagramm.md", "diagramme/nachfolge.html"),
     ("site/umbau-diagramm.md", "diagramme/umbau.html"),
+    ("site/bauen-diagramme.md", "diagramme/bauen.html"),
+    ("site/bauen-wien-diagramm.md", "diagramme/bauen-wien.html"),
+    ("site/bauen-niederoesterreich-diagramm.md", "diagramme/bauen-niederoesterreich.html"),
+    ("site/bauen-oberoesterreich-diagramm.md", "diagramme/bauen-oberoesterreich.html"),
+    ("site/bauen-salzburg-diagramm.md", "diagramme/bauen-salzburg.html"),
+    ("site/bauen-steiermark-diagramm.md", "diagramme/bauen-steiermark.html"),
+    ("site/bauen-tirol-diagramm.md", "diagramme/bauen-tirol.html"),
+    ("site/bauen-vorarlberg-diagramm.md", "diagramme/bauen-vorarlberg.html"),
+    ("site/bauen-kaernten-diagramm.md", "diagramme/bauen-kaernten.html"),
+    ("site/bauen-burgenland-diagramm.md", "diagramme/bauen-burgenland.html"),
     ("site/bescheid-diagramm.md", "diagramme/bescheid.html"),
     ("site/hinterlegung-diagramm.md", "diagramme/hinterlegung.html"),
     ("site/schulden-diagramme.md", "diagramme/schulden.html"),
@@ -540,7 +550,7 @@ THEMA_GESETZ = {
        "VbVG VerG WiEReG UWG KartG WettbG PSG StiftEG OeZG BVergG LandesVergabe KtnVergRSG SbgVergKG VbgVergNG BgldVergRSG StmkVergRSG GebG NoVAG MinStG NEHG ALSAG LFAbgabe LandesAbg Einfuhr PakStG FlugAbgG VersStG EKEG URG HAG BgldKFBG "
        "ElAbgG ErdgasAbgG KohleAbgG EnAbgVergG EKBSG EKBFG Energieabgaben TabStG AlkStG BierStG TabMG SchaumwStG KfzStG "
        "WrTanzG OoeTanzG StmkTanzG WKG AKG LWKammer WerbeAbgG KatFG DigiStG StabAbgG MinBestG ZuwAbgG VfGG VwGG BVwAbgV KGG PunzG TAeG ZTG FSchStG TourismusAbg GemeindeAbg AbgEO "
-       "BgldBuG KtnBuG NOeBuG StmkBuG WrBuG Tanzschulen TSchischG SbgSSchG KtnSSchG KtnMSchG NOeMSchG OoeMSchG TirMSchG VbgOeffnV NOeOeffnV StmkOeffnV SbgOeffnV",
+       "BgldBuG KtnBuG NOeBuG StmkBuG WrBuG Tanzschulen TSchischG SbgSSchG KtnSSchG NOeSportG KtnMSchG NOeMSchG OoeMSchG TirMSchG VbgOeffnV NOeOeffnV StmkOeffnV SbgOeffnV",
     6: "AGesVG AVG VStG VwGVG ZustG StGB StPO GSchG JGG SMG SPG WaffGG StVO FSG KFG WaffG PyroTG TSchG TTG TVG TilgG StRegG GSpG BStMG WrParkG WrVG "
        "NOeVAG StmkVAG KtnVAG TirVAG VbgVAG SbgVAG NOeHHG WrTHG TNRSG VOG LFG ZLPV GelverkG KflG GuetbefG SeilbG SchFG StVG BewHG EisbG WLSG StLSG OoePolStG Landespolizeistrafrecht OoeHHG BgldLSG KtnLSiG SbgLSG TirLPG VbgLSG "
        "FSGGV LandesProstitution OoeProstG KtnProstG NOeProstG StmkProstG WrProstG WrWettG StEG",
@@ -1979,6 +1989,7 @@ def sortier_schluessel(titel: str) -> tuple:
 # deren Seite. Die Gruppen sind dieselben wie bei den Fällen.
 FRAGEN_ZU_DATEI = {"Wohnungseigentum": "Wohnungseigentum", "Mietrecht": "Miete"}
 FRAGEN_GRUPPE = {
+    "SbgBezuegeKollegialorgane": 3,  # AustrianLawLean/Fragen/SbgBezuegeKollegialorgane.lean (Salzburg: Sitzungsgeld, Beitrag § 23a Bezügegesetz 1992)
     "Objektivierung": 2,  # AustrianLawLean/Fragen/Objektivierung.lean (K-OG Kärnten: Aufnahme in den Landesdienst)
     "SbgLehrerPVWO": 2,  # AustrianLawLean/Fragen/SbgLehrerPVWO.lean (Lehrer-Personalvertretungswahl Salzburg)
     "HeizungBurgenland": 3,  # AustrianLawLean/Fragen/HeizungBurgenland.lean (Heizungen: Überprüfung, Mängel, Strafen)
@@ -1989,9 +2000,11 @@ FRAGEN_GRUPPE = {
     "BerufsanerkennungKrntOoe": 7,  # AustrianLawLean/Fragen/BerufsanerkennungKrntOoe.lean (Berufsanerkennung Kärnten und Oberösterreich: Fristen)
     "SozialbetreuungsberufeTirol": 2,  # AustrianLawLean/Fragen/SozialbetreuungsberufeTirol.lean (Tiroler Sozialbetreuungsberufe)
     "AnlagenStrafen": 6,  # AustrianLawLean/Fragen/AnlagenStrafen.lean (IPPC-Anlagengesetze Burgenland, Kärnten, Wien: Strafen)
+    "BgldGemeindebezuege": 6,  # AustrianLawLean/Fragen/BgldGemeindebezuege.lean (Bezüge der Gemeindeorgane im Burgenland)
     "OeffisBahn1Rest": 6,  # AustrianLawLean/Fragen/OeffisBahn1Rest.lean (Unfalluntersuchung Schiene, Eisenbahnbuchanlegung)
     "WohnbeihilfeKaernten": 3,  # AustrianLawLean/Fragen/WohnbeihilfeKaernten.lean (K-WBHG, Oö. Wohnbeihilfen-VO)
     "WohnenBoden2": 3,  # AustrianLawLean/Fragen/WohnenBoden2.lean (WohnInsG, LBewG)
+    "ZulagenBundRest": 3,  # AustrianLawLean/Fragen/ZulagenBundRest.lean (Auslandszulage und Bereitstellungsprämie des Bundes)
     "AntiSlapp": 7,  # AustrianLawLean/Fragen/AntiSlapp.lean (§§ 62a, 73c, 408, 422, 423 ZPO, Art 4 ASRUN)
     "Baulaerm": 2,  # AustrianLawLean/Fragen/Baulaerm.lean (Wr BaulärmG 1973 §§ 2 bis 4, 6; Kärnten Wegfreiheit § 2 Abs 1)
     "StiftungUmwelthaftung": 4,  # AustrianLawLean/Fragen/StiftungUmwelthaftung.lean (BUHG §§ 2 bis 18, BStFG §§ 8 bis 27)
@@ -2058,7 +2071,7 @@ FRAGEN_GRUPPE = {
     "BeitragsschuldenUndHaftung": 2,  # AustrianLawLean/Fragen/BeitragsschuldenUndHaftung.lean (ASVG §§ 60 bis 70a)
     "KrankengeldUndSpital": 2,  # AustrianLawLean/Fragen/KrankengeldUndSpital.lean (ASVG §§ 137 bis 168)
     "TirBSFG": 2,  # AustrianLawLean/Fragen/TirBSFG.lean (Tiroler Bergsportführergesetz, TBSFG §§ 1, 2, 4, 9)
-    "NOeSportG": 2,  # AustrianLawLean/Fragen/NOeSportG.lean (NÖ Sportgesetz §§ 15, 26b, 28)
+    "NOeSportG": 2,  # AustrianLawLean/Fragen/NOeSportG.lean (NÖ Sportgesetz §§ 15 bis 30h)
     "StBSpGDVO": 2,  # AustrianLawLean/Fragen/StBSpGDVO.lean (StBSpG-DVO §§ 2, 7, 12, 42)
     "Feuerpolizei": 3,  # AustrianLawLean/Fragen/Feuerpolizei.lean (Rauchfangkehrer, Feuerbeschau, Brandschutz in NÖ und Vorarlberg)
     "Krankenbehandlung": 2,  # AustrianLawLean/Fragen/Krankenbehandlung.lean (ASVG §§ 116 bis 135)
@@ -2219,6 +2232,7 @@ FRAGEN_GRUPPE = {
     "FeuerwehrLaender": 6, "FeuerwehrVertiefung": 6, "FeuerwehrFunktionen": 6,  # AustrianLawLean/Fragen/FeuerwehrLaender.lean
     "GemeindeVertragsbedienstete": 2,  # AustrianLawLean/Fragen/GemeindeVertragsbedienstete.lean
     "GemeindedienstUrlaubAufloesung": 2,  # AustrianLawLean/Fragen/GemeindedienstUrlaubAufloesung.lean
+    "PersonalvertretungGemeinde": 2,  # AustrianLawLean/Fragen/PersonalvertretungGemeinde.lean (Gemeinde-Personalvertretung Steiermark)
     "GemeindedienstStmkAufnahme": 2,  # AustrianLawLean/Fragen/GemeindedienstStmkAufnahme.lean
     "GemeindeBediensteteBezug": 2,  # AustrianLawLean/Fragen/GemeindeBediensteteBezug.lean
     "GemeindeBediensteteTirol": 2,  # AustrianLawLean/Fragen/GemeindeBediensteteTirol.lean
@@ -2405,6 +2419,7 @@ FRAGEN_GRUPPE = {
     "HeerStrafrecht": 2,  # AustrianLawLean/Fragen/HeerStrafrecht.lean (MilStG 1970 §§ 6 bis 9, 12, 14, 17)
     "BauAbstaendeAufzug": 2,  # AustrianLawLean/Fragen/BauAbstaendeAufzug.lean (Landesrecht: Abstände und Aufzug in OÖ und Sbg)
     "SachverstaendigenGebuehr": 7,  # AustrianLawLean/Fragen/SachverstaendigenGebuehr.lean (GebAG §§ 25 bis 58)
+    "ZulagenBund": 3,  # AustrianLawLean/Fragen/ZulagenBund.lean (Einsatzzulage im Bundesheer, Prüfungstaxen des Bundes)
 }
 
 

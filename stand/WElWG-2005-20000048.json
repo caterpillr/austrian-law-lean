@@ -1,0 +1,54 @@
+{
+  "land": "Wien",
+  "gesetzesnummer": "20000048",
+  "indizes": [
+    "10 Bau- und Bodenrecht sowie Recht der Technik (B)"
+  ],
+  "normen": [
+    {
+      "kurz": "WElWG 2005",
+      "land": "Wien",
+      "gesetzesnummer": "20000048",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LWI40018281",
+      "hash": "sha256:b31fd6ec4efda5bfaac26a37c52aee9932a4ce3cdca6896bc22a0b04b893c69f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/Bauordnung/DiagrammWien.lean"
+      ],
+      "notiz": "Elektrizitätsrecht"
+    },
+    {
+      "kurz": "WElWG 2005",
+      "land": "Wien",
+      "gesetzesnummer": "20000048",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LWI40017149",
+      "hash": "sha256:31b2240c2ef0c5029864974211976e2548c631874e20f71ea42555a8c229d7f2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/Bauordnung/DiagrammWien.lean"
+      ],
+      "notiz": "Elektrizitätsrecht"
+    },
+    {
+      "kurz": "WElWG 2005",
+      "land": "Wien",
+      "gesetzesnummer": "20000048",
+      "art": "§",
+      "nummer": "6a",
+      "dokumentnummer": "LWI40017150",
+      "hash": "sha256:7b96775ae7d24ac14e1e560499d190ec4fa85ecfd948036d5b2eee7e1de8c9d3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/Bauordnung/DiagrammWien.lean"
+      ],
+      "notiz": "Elektrizitätsrecht"
+    }
+  ]
+}
