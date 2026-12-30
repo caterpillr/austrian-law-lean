@@ -2031,6 +2031,7 @@ FRAGEN_GRUPPE = {
     "SozialbetreuungsberufeTirol": 2,  # AustrianLawLean/Fragen/SozialbetreuungsberufeTirol.lean (Tiroler Sozialbetreuungsberufe)
     "StatistikGeodaten1": 7,  # AustrianLawLean/Fragen/StatistikGeodaten1.lean (Umweltinformation in Salzburg: Fristen)
     "AnlagenStrafen": 6,  # AustrianLawLean/Fragen/AnlagenStrafen.lean (IPPC-Anlagengesetze Burgenland, Kärnten, Wien: Strafen)
+    "BauprodukteLaender": 6,  # AustrianLawLean/Fragen/BauprodukteLaender.lean (Bauprodukte-Strafen Burgenland, Niederösterreich, Steiermark)
     "BgldGemeindebezuege": 6,  # AustrianLawLean/Fragen/BgldGemeindebezuege.lean (Bezüge der Gemeindeorgane im Burgenland)
     "OeffisBahn1Rest": 6,  # AustrianLawLean/Fragen/OeffisBahn1Rest.lean (Unfalluntersuchung Schiene, Eisenbahnbuchanlegung)
     "WohnbeihilfeKaernten": 3,  # AustrianLawLean/Fragen/WohnbeihilfeKaernten.lean (K-WBHG, Oö. Wohnbeihilfen-VO)

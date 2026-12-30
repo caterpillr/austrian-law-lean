@@ -26,14 +26,15 @@ Annahme (Lesart): Die Verfallsbedingung wird als Wertung geführt. `sichergestel
 `sichergestellt = .nein` eröffnet ihn als Befugnis (das Wort „können“ ist eine Befugnis, keine Pflicht), `.offen` bleibt offen.
 Ob die Tat selbst vorliegt, ist eine Tatfrage und kommt als Eingabe, nicht aus dem Modell.
 
-Zum Geltungsbeginn: Die Fassung jedes Gesetzes hat ihr eigenes Datum und steht im Kopf des Länder-Moduls. Dort gibt das
-Modell für Taten vor diesem Datum `nichtGeregelt` aus, nie einen Rahmen der neueren Fassung.
+Zum Geltungsbeginn: Die Fassung jedes Gesetzes hat ihr eigenes Datum und steht im Kopf des Länder-Moduls. Nur `ergebnis`
+prüft das Datum; `verfall`, `zufluss` und `dauerdelikt` kennen es nicht. Sie sind für Taten vor dem Geltungsbeginn nicht
+anzuwenden (Annahme des Aufrufers).
 
 ## Nicht modelliert
 
 * Verjährung (Bgld § 26 Abs 4, NÖ ohne Regel, Stmk § 23 Abs 4 Satz 2) und § 31 VStG: nur als Text.
 * Strafbemessung innerhalb des Rahmens (VStG § 19), Versuch, Teilnahme, Zusammentreffen mit anderen Strafnormen.
-* Verfahren, die bei Inkrafttreten anhängig waren (Übergangsbestimmungen der Länder, Abs 1 und 2).
+* Verfahren, die bei Inkrafttreten anhängig waren (Bgld: keine Übergangsregel für Strafen; NÖ § 26 Abs 1 und 5; Stmk § 24 Abs 1 und § 24a).
 
 Keine Rechtsauskunft. Siehe README.
 -/

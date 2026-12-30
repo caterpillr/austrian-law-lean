@@ -38,7 +38,7 @@ open AustrianLawLean.NOeBauprodG.Strafen in
 Österreichischen Institut für Bautechnik zu (§ 24 Abs 1 Z 1, Abs 3 und Abs 4 NÖ Bauprodukte- und Marktüberwachungsgesetz 2013). Die
 Tat war am 1. März 2026 begangen und ist keine gerichtlich strafbare Handlung. -/
 theorem frage_noe_ohne_ce :
-    ergebnis ⟨2026, 3, 1⟩ (.n 1) false = .rahmen ⟨none, 50000⟩ := by
+    ergebnis ⟨2026, 3, 1⟩ (.n 1) false = .rahmen ⟨none, 50000⟩ ∧ zufluss (.n 1) = some .institut := by
   decide
 
 open AustrianLawLean.NOeBauprodG.Strafen in
