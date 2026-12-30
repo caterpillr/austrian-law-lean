@@ -1,0 +1,20 @@
+{
+  "land": "Wien",
+  "gesetzesnummer": "20000162",
+  "normen": [
+    {
+      "kurz": "Wr. ArchivG",
+      "land": "Wien",
+      "gesetzesnummer": "20000162",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LWI40012711",
+      "hash": "sha256:ab9be325cca951154237a155c335627995fb0b83c1c0c132723ae030d5e9278d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/WrAG/Schutzfrist.lean"
+      ]
+    }
+  ]
+}

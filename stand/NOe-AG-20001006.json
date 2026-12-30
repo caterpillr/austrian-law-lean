@@ -1,0 +1,20 @@
+{
+  "land": "Niederösterreich",
+  "gesetzesnummer": "20001006",
+  "normen": [
+    {
+      "kurz": "NÖ AG",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20001006",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LNO40079793",
+      "hash": "sha256:1efdd150d3af74736b21ac7671eeb0eda7de33a343ba5a99c51881bd75ff7922",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/NOeAG/Schutzfrist.lean"
+      ]
+    }
+  ]
+}

@@ -2740,6 +2740,7 @@ import AustrianLawLean.Fragen.Landesabgaben
 import AustrianLawLean.Fragen.Landesabgaben1
 import AustrianLawLean.Fragen.Landesabgaben2
 import AustrianLawLean.Fragen.Landesabgabenuebersicht
+import AustrianLawLean.Fragen.Landesarchive
 import AustrianLawLean.Fragen.LandesbedienstetenKarenz
 import AustrianLawLean.Fragen.LandesdienstOoeKarenzPraktikum
 import AustrianLawLean.Fragen.LandesOeffnungszeiten
@@ -4204,6 +4205,7 @@ import AustrianLawLean.KKJHG.Einrichtungen
 import AustrianLawLean.KKJHG.JungeErwachsene
 import AustrianLawLean.KKJHG.Pflege
 import AustrianLawLean.KKJHG.Strafen
+import AustrianLawLean.KLAG.Schutzfrist
 import AustrianLawLean.KlGG.Aufkuendigung
 import AustrianLawLean.KlGG.Aufwendungen
 import AustrianLawLean.KlGG.Begriff
@@ -4486,6 +4488,7 @@ import AustrianLawLean.LandesAbg.Windkraft
 import AustrianLawLean.LandesAbg.WindkraftAllaussagen
 import AustrianLawLean.LandesAbg.Wohnsitzabgaben
 import AustrianLawLean.LandesabgabenStrafen.Rahmen
+import AustrianLawLean.Landesarchive.Schutzfrist
 import AustrianLawLean.Landespolizeistrafrecht.Rahmen
 import AustrianLawLean.Landespolizeistrafrecht.Tatbestaende
 import AustrianLawLean.Landespolizeistrafrecht.Vergleich
@@ -4757,6 +4760,7 @@ import AustrianLawLean.NO.VerwahrungUndPflichten
 import AustrianLawLean.NO.VollstreckbarerNotariatsakt
 import AustrianLawLean.NO.Wirkungskreis
 import AustrianLawLean.NO.ZentraleRegister
+import AustrianLawLean.NOeAG.Schutzfrist
 import AustrianLawLean.NOeAufzO.Betrieb
 import AustrianLawLean.NOeAufzO.Pruefung
 import AustrianLawLean.NOeAufzO.Sicherheitspruefung
@@ -4935,6 +4939,7 @@ import AustrianLawLean.OFG.Rentenfuersorge
 import AustrianLawLean.OFG.Tatbestaende
 import AustrianLawLean.OFG.Verfahren
 import AustrianLawLean.OoeAbgG.Strafen
+import AustrianLawLean.OOeAG.Schutzfrist
 import AustrianLawLean.OoeAufzG.Betrieb
 import AustrianLawLean.OoeAufzG.Pruefung
 import AustrianLawLean.OoeAufzG.Sicherheitspruefung
@@ -7266,6 +7271,7 @@ import AustrianLawLean.WMG.Mindeststandards
 import AustrianLawLean.WMG.MindeststandardsAllaussagen
 import AustrianLawLean.WMG.Zeitreihe
 import AustrianLawLean.WohnInsG.Kern
+import AustrianLawLean.WrAG.Schutzfrist
 import AustrianLawLean.WrAufzG.Betrieb
 import AustrianLawLean.WrAufzG.Pruefung
 import AustrianLawLean.WrAufzG.Sicherheitspruefung
