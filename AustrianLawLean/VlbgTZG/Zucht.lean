@@ -91,7 +91,7 @@ def gemeindeMussSorgen (rindOderSchwein : Bool) (erforderlich : Wertung) : Wertu
     Vier Wochen; ein Ende an einem freien Tag und das Frühjahr 2020 rechnet `Halter.ueberpruefungRechtzeitig`.
     @key p7/abs5 -/
 def ueberpruefungRechtzeitig (unterrichtet antrag : Datum) : Wertung :=
-  Halter.ueberpruefungRechtzeitig unterrichtet antrag
+  Halter.ueberpruefungRechtzeitig ⟨2019, 9, 4⟩ unterrichtet antrag
 
 /-- § 10 Tierzuchtgesetz (Vorarlberg): Muss nach einer Belegung im Natursprung am Tag `belegung` ein Belegschein ausgefolgt und darüber aufgezeichnet
     werden? Nicht in Betriebssystemen mit gemeinsamer Herde (Abs 2). Vor dem Inkrafttreten: offen.
@@ -117,6 +117,10 @@ example : zugestimmtDurchSchweigen true ⟨2026, 3, 2⟩ ⟨2026, 3, 31⟩ none 
     zugestimmtDurchSchweigen true ⟨2026, 3, 2⟩ ⟨2026, 6, 1⟩ (some ⟨2026, 3, 30⟩) .ja = .nein ∧
     umlageCent 120000 3 12 = some 30000 ∧ umlageCent 100000 1 3 = none ∧
     gemeindeMussSorgen false .ja = .nein ∧ gemeindeMussSorgen true .offen = .offen ∧ anerkennung ⟨2026, 3, 2⟩ false .ja = .nein := by
+  decide +kernel
+
+/-- Vor dem Inkrafttreten rechnet keine der Fristen. -/
+example : ueberpruefungRechtzeitig ⟨2018, 3, 2⟩ ⟨2018, 3, 3⟩ = .offen := by
   decide +kernel
 
 /-! Stellen ohne eigenes Modell:

@@ -18,6 +18,8 @@ war, darf weiterhin tätig sein.
 
 ## Nicht modelliert
 
+* Ob das Tier überhaupt unter das Gesetz fällt (Rinder, Schweine, Schafe, Ziegen, Equiden).
+* Ob eine nach dem Tilgungsgesetz getilgte Verurteilung innerhalb der fünf Jahre noch zählt.
 * Die Anforderungen an den Samen selbst (§ 8, Parameter `entspricht`), § 9 Abs 3 und 4 (Inhalt des Besamungsscheins,
   Tierzuchtbescheinigung), die Verwendung von Embryonen (§§ 10, 11).
 * § 12 Abs 5 bis 7 (Form der Nachweise, Einsicht in das Strafregister), Abs 8 (Bescheinigung oder Bescheid als Folge),
@@ -73,15 +75,18 @@ def nachweisGueltig (ausgestellt vorgelegt : Datum) : Bool := Halter.nachweisFri
     sein? Siehe `Halter.voruebergehend`.
     @key p12/abs9 @key p12/abs10 @key p12/abs11 @key p12/abs12 -/
 def voruebergehend (niedergelassen reglementiert : Bool) (monate : Nat) (meldung : Option Datum) (andereMeldung : Bool)
-    (tag : Datum) : Halter.Taetigkeit :=
-  if Datum.lt tag inkraft then .offen else Halter.voruebergehend niedergelassen reglementiert monate meldung andereMeldung tag
+    (geeignet verlaesslichW : Wertung) (tag : Datum) : Halter.Taetigkeit :=
+  if Datum.lt tag inkraft then .offen
+  else Halter.voruebergehend niedergelassen reglementiert monate meldung andereMeldung geeignet verlaesslichW tag
 
-example : voruebergehend true true 0 (some ⟨2024, 6, 1⟩) false ⟨2026, 6, 1⟩ = .keinHindernis ∧
-    voruebergehend true true 0 (some ⟨2024, 6, 1⟩) false ⟨2026, 6, 2⟩ = .hindernis ∧
-    voruebergehend true false 11 (some ⟨2026, 1, 1⟩) false ⟨2026, 6, 1⟩ = .hindernis ∧
-    voruebergehend true false 12 (some ⟨2026, 1, 1⟩) false ⟨2026, 6, 1⟩ = .keinHindernis ∧
-    voruebergehend true true 0 none true ⟨2026, 6, 1⟩ = .keinHindernis ∧
-    voruebergehend false true 120 none true ⟨2026, 6, 1⟩ = .hindernis := by
+example : voruebergehend true true 0 (some ⟨2024, 6, 1⟩) false .ja .ja ⟨2026, 6, 1⟩ = .keinHindernis ∧
+    voruebergehend true true 0 (some ⟨2024, 6, 1⟩) false .ja .ja ⟨2026, 6, 2⟩ = .hindernis ∧
+    voruebergehend true false 11 (some ⟨2026, 1, 1⟩) false .ja .ja ⟨2026, 6, 1⟩ = .hindernis ∧
+    voruebergehend true false 12 (some ⟨2026, 1, 1⟩) false .ja .ja ⟨2026, 6, 1⟩ = .keinHindernis ∧
+    voruebergehend true true 0 none true .ja .ja ⟨2026, 6, 1⟩ = .keinHindernis ∧
+    voruebergehend false true 120 none true .ja .ja ⟨2026, 6, 1⟩ = .hindernis ∧
+    voruebergehend true true 0 none true .ja .nein ⟨2026, 6, 1⟩ = .hindernis ∧
+    voruebergehend true true 0 none true .offen .ja ⟨2026, 6, 1⟩ = .offen := by
   decide +kernel
 
 /-- Muster: eine ausgebildete, verlässliche Person, die die Tätigkeit angezeigt hat. -/

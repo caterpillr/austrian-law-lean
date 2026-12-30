@@ -52,19 +52,21 @@ def genehmigtDurchSchweigen (eingelangt heute : Datum) (einwand : Option Datum) 
     Vier Wochen; ein Ende an einem freien Tag und das Frühjahr 2020 rechnet `Halter.ueberpruefungRechtzeitig`.
     @key p3/abs4 -/
 def ueberpruefungRechtzeitig (unterrichtet antrag : Datum) : Wertung :=
-  Halter.ueberpruefungRechtzeitig unterrichtet antrag
+  Halter.ueberpruefungRechtzeitig ⟨2019, 12, 24⟩ unterrichtet antrag
 
 /-- § 2 Abs 3 Oö. Tierzuchtgesetz 2019: Frist der Behörde, die beabsichtigte Verweigerung der Anerkennung mitzuteilen:
     60 Tage ab der Antragstellung.
     @key p2/abs3 -/
 def mitteilungsfristLaeuft (antrag heute : Datum) : Wertung :=
-  GrundverkehrFrist.behoerdenfrist antrag (Datum.plusTage antrag 60) heute
+  if Datum.lt antrag ⟨2019, 12, 24⟩ then .offen
+  else GrundverkehrFrist.behoerdenfrist antrag (Datum.plusTage antrag 60) heute
 
 /-- § 2 Abs 4 Oö. Tierzuchtgesetz 2019: Frist der Behörde von 90 Tagen für die Entscheidung nach dem Antrag auf
     Überprüfung (Beginn mit dem Antrag als Lesart).
     @key p2/abs4 -/
 def entscheidungsfristLaeuft (verlangt heute : Datum) : Wertung :=
-  GrundverkehrFrist.behoerdenfrist verlangt (Datum.plusTage verlangt 90) heute
+  if Datum.lt verlangt ⟨2019, 12, 24⟩ then .offen
+  else GrundverkehrFrist.behoerdenfrist verlangt (Datum.plusTage verlangt 90) heute
 
 /-- § 2 Abs 2 Oö. Tierzuchtgesetz 2019: Sitz in Oberösterreich und die Anforderungen der Verordnung (EU) 2016/1012.
     @key p2/abs2 -/
@@ -93,6 +95,12 @@ example : genehmigtDurchSchweigen ⟨2026, 3, 2⟩ ⟨2026, 3, 30⟩ none .ja = 
     genehmigtDurchSchweigen ⟨2026, 3, 2⟩ ⟨2026, 3, 31⟩ none .ja = .ja ∧
     mitteilungsfristLaeuft ⟨2026, 3, 2⟩ ⟨2026, 4, 30⟩ = .ja ∧ mitteilungsfristLaeuft ⟨2026, 3, 2⟩ ⟨2026, 5, 5⟩ = .nein ∧
     entscheidungsfristLaeuft ⟨2026, 3, 2⟩ ⟨2026, 6, 2⟩ = .nein ∧ anerkennung ⟨2026, 3, 2⟩ false .ja = .nein := by
+  decide +kernel
+
+/-- Vor dem Inkrafttreten rechnet keine der Fristen. -/
+example : ueberpruefungRechtzeitig ⟨2018, 3, 2⟩ ⟨2018, 3, 3⟩ = .offen ∧
+    entscheidungsfristLaeuft ⟨2018, 3, 2⟩ ⟨2018, 3, 3⟩ = .offen ∧
+    mitteilungsfristLaeuft ⟨2018, 3, 2⟩ ⟨2018, 3, 3⟩ = .offen := by
   decide +kernel
 
 /-! Stellen ohne eigenes Modell:

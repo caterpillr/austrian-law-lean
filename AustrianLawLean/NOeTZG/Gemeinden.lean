@@ -85,8 +85,8 @@ def pflichtErfuellt (stichtag : Datum) (faehige gestellt : Nat) (haltungsbeitrag
     gemeinschaftlicher Zuchtverwendung: ein Viertel ab 100 nachgewiesenen Rinderbelegungen im Jahr, ein Achtel ab 50. Darunter
     und ohne solche Verwendung nennt der Text keinen Beitrag (`none`).
     @key p20/abs2 -/
-def anschaffungsAnteil (gemeinschaftlich : Bool) (belegungen kosten : Nat) : Option Nat :=
-  if !gemeinschaftlich then none
+def anschaffungsAnteil (oeffentlichOderGemeinschaftlich : Bool) (belegungen kosten : Nat) : Option Nat :=
+  if !oeffentlichOderGemeinschaftlich then none
   else if 100 ≤ belegungen then some ((kosten + 3) / 4)
   else if 50 ≤ belegungen then some ((kosten + 7) / 8)
   else none
@@ -94,10 +94,10 @@ def anschaffungsAnteil (gemeinschaftlich : Bool) (belegungen kosten : Nat) : Opt
 /-- § 20 Abs 2 letzter Satz: Der Mindestbeitrag kann auf den durchschnittlichen Fleischpreis für vergleichbare
     Mastkategorien begrenzt werden. `deckel`: der angewandte Höchstbetrag, `none`, wenn die Gemeinde nicht begrenzt.
     @key p20/abs2 -/
-def anschaffungMindestbeitrag (stichtag : Datum) (gemeinschaftlich : Bool) (belegungen kosten : Nat)
+def anschaffungMindestbeitrag (stichtag : Datum) (oeffentlichOderGemeinschaftlich : Bool) (belegungen kosten : Nat)
     (deckel : Option Nat) : Mindestbeitrag :=
   if Datum.lt stichtag inkraft then .offen
-  else match anschaffungsAnteil gemeinschaftlich belegungen kosten with
+  else match anschaffungsAnteil oeffentlichOderGemeinschaftlich belegungen kosten with
     | none => .nichtGenannt
     | some a => .cent (match deckel with | none => a | some d => min a d)
 
@@ -112,7 +112,7 @@ theorem anschaffung_mit_deckel_le (t : Datum) (g : Bool) (b k d a : Nat) (ht : D
   refine ⟨min a d, ?_, Nat.min_le_left a d⟩
   simp [anschaffungMindestbeitrag, ht, h]
 
-/-- Der Anteil ist mindestens ein Viertel bzw. ein Achtel der Kosten und kleiner als das um einen Cent. -/
+/-- Ab 100 Belegungen ist der Anteil ein Viertel der Kosten, auf den Cent aufgerundet. -/
 theorem anschaffungsAnteil_viertel (b k a : Nat) (hb : 100 ≤ b) (h : anschaffungsAnteil true b k = some a) :
     k ≤ 4 * a ∧ 4 * a < k + 4 := by
   simp [anschaffungsAnteil, hb] at h

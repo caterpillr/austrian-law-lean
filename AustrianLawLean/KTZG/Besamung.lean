@@ -18,6 +18,8 @@ beim Inkrafttreten 2020 rechtmäßig tätig war, darf weiterhin tätig sein.
 
 ## Nicht modelliert
 
+* Ob das Tier überhaupt unter das Gesetz fällt (Rinder, Schweine, Schafe, Ziegen, Equiden).
+* Ob eine nach dem Tilgungsgesetz getilgte Verurteilung innerhalb der fünf Jahre noch zählt.
 * Die Anforderungen an den Samen selbst (§ 8, Parameter `entspricht`), § 9 Abs 3 und 4, die Verwendung von Embryonen.
 * § 12 Abs 6 bis 8 (Bescheinigung oder Bescheid als Folge, Gleichgestellte, Mitteilungen), § 13 (Anerkennung nach dem
   Kärntner Berufsqualifikationen-Anerkennungsgesetz).

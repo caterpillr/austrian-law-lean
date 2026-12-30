@@ -3,7 +3,7 @@ import AustrianLawLean.Tierzucht.Halter
 /-!
 # Tierzuchtgesetz (Vorarlberg): wer künstlich besamen darf
 
-Gesetzesnummer `20001506`. Fassung: RIS, geltende Fassung am 29. Dezember 2026: § 12 (`LVB40038681`), § 13 (`LVB40038682`), § 27 (`LVB40038696`). Alle seit dem 4. September 2019.
+Gesetzesnummer `20001506`. Fassung: RIS, geltende Fassung am 29. Dezember 2026: § 12 (`LVB40038681`), § 13 (`LVB40038682`), § 15 (`LVB40038684`), § 27 (`LVB40038696`). Alle seit dem 4. September 2019.
 
 § 13 Abs 3: „Die Verlässlichkeit einer Person ist jedenfalls dann nicht gegeben, wenn diese in den vorangegangenen fünf Jahren wegen Tierquälerei oder Übertretung von tierschutz-, tierzucht- oder veterinärrechtlichen Bestimmungen rechtskräftig von einem Gericht verurteilt worden ist.“
 
@@ -20,6 +20,8 @@ tätig sein.
 
 ## Nicht modelliert
 
+* Ob das Tier überhaupt unter das Gesetz fällt (Rinder, Schweine, Schafe, Ziegen, Equiden).
+* Ob eine nach dem Tilgungsgesetz getilgte Verurteilung innerhalb der fünf Jahre noch zählt.
 * Die Anforderungen an den Samen selbst (§ 11, Parameter `entspricht`), § 12 Abs 4 und 6.
 * § 13 Abs 5 bis 7 und 13 (Form der Nachweise, Bescheinigung oder Bescheid, Mitteilungen), Abs 12 (Europäischer
   Berufsausweis bei der Meldung), § 14 (Anerkennung, partieller Berufszugang).
@@ -57,9 +59,11 @@ def verlaesslich (v : Option Halter.Verurteilung) (bewertung : Wertung) (tag : D
 def besamen (tag : Datum) (p : Halter.Person) : Halter.Taetigkeit := Halter.besamen fassung inkraft tag p
 
 /-- § 12 Abs 1 und 7 Tierzuchtgesetz (Vorarlberg): Darf der Samen verwendet werden? `selberBetrieb`: Das besamte Tier wird im selben Betrieb gehalten wie
-    das Spendertier.
-    @key p12/abs7 @key p12/abs1 -/
-def samenVerwendbar (entspricht : Wertung) (selberBetrieb : Bool) : Wertung := Halter.samenVerwendbar entspricht selberBetrieb
+    das Spendertier. `verboten`: Die Landesregierung hat die Verwendung des Samens dieses Spendertieres wegen eines Erbfehlers
+    mit Verordnung verboten (§ 15 Abs 5 und 6); das geht auch der Verwendung im eigenen Betrieb vor (Lesart).
+    @key p12/abs7 @key p12/abs1 @key p15/abs5 @key p15/abs6 -/
+def samenVerwendbar (verboten : Bool) (entspricht : Wertung) (selberBetrieb : Bool) : Wertung :=
+  if verboten then .nein else Halter.samenVerwendbar entspricht selberBetrieb
 
 /-- § 12 Abs 5 Tierzuchtgesetz (Vorarlberg): Sind die Daten zur Besamung am Tag `tag` noch aufzubewahren? Fünf Jahre ab Verwendung des Samens.
     @key p12/abs5 -/
@@ -74,15 +78,18 @@ def nachweisGueltig (ausgestellt vorgelegt : Datum) : Bool := Halter.nachweisFri
     sein? Siehe `Halter.voruebergehend`.
     @key p13/abs8 @key p13/abs9 @key p13/abs10 @key p13/abs11 -/
 def voruebergehend (niedergelassen reglementiert : Bool) (monate : Nat) (meldung : Option Datum) (andereMeldung : Bool)
-    (tag : Datum) : Halter.Taetigkeit :=
-  if Datum.lt tag inkraft then .offen else Halter.voruebergehend niedergelassen reglementiert monate meldung andereMeldung tag
+    (geeignet verlaesslichW : Wertung) (tag : Datum) : Halter.Taetigkeit :=
+  if Datum.lt tag inkraft then .offen
+  else Halter.voruebergehend niedergelassen reglementiert monate meldung andereMeldung geeignet verlaesslichW tag
 
-example : voruebergehend true true 0 (some ⟨2024, 6, 1⟩) false ⟨2026, 6, 1⟩ = .keinHindernis ∧
-    voruebergehend true true 0 (some ⟨2024, 6, 1⟩) false ⟨2026, 6, 2⟩ = .hindernis ∧
-    voruebergehend true false 11 (some ⟨2026, 1, 1⟩) false ⟨2026, 6, 1⟩ = .hindernis ∧
-    voruebergehend true false 12 (some ⟨2026, 1, 1⟩) false ⟨2026, 6, 1⟩ = .keinHindernis ∧
-    voruebergehend true true 0 none true ⟨2026, 6, 1⟩ = .keinHindernis ∧
-    voruebergehend false true 120 none true ⟨2026, 6, 1⟩ = .hindernis := by
+example : voruebergehend true true 0 (some ⟨2024, 6, 1⟩) false .ja .ja ⟨2026, 6, 1⟩ = .keinHindernis ∧
+    voruebergehend true true 0 (some ⟨2024, 6, 1⟩) false .ja .ja ⟨2026, 6, 2⟩ = .hindernis ∧
+    voruebergehend true false 11 (some ⟨2026, 1, 1⟩) false .ja .ja ⟨2026, 6, 1⟩ = .hindernis ∧
+    voruebergehend true false 12 (some ⟨2026, 1, 1⟩) false .ja .ja ⟨2026, 6, 1⟩ = .keinHindernis ∧
+    voruebergehend true true 0 none true .ja .ja ⟨2026, 6, 1⟩ = .keinHindernis ∧
+    voruebergehend false true 120 none true .ja .ja ⟨2026, 6, 1⟩ = .hindernis ∧
+    voruebergehend true true 0 none true .ja .nein ⟨2026, 6, 1⟩ = .hindernis ∧
+    voruebergehend true true 0 none true .offen .ja ⟨2026, 6, 1⟩ = .offen := by
   decide +kernel
 
 /-- Muster: eine ausgebildete, verlässliche Person, die die Tätigkeit angezeigt hat. -/
@@ -99,7 +106,7 @@ example : besamen ⟨2026, 6, 1⟩ (.besamungstechniker muster) = .keinHindernis
 example : verlaesslich (some ⟨.tierquaelerei, .ordentlichesGericht, ⟨2023, 6, 1⟩⟩) .ja ⟨2026, 6, 1⟩ = .nein ∧
     verlaesslich (some ⟨.tierquaelerei, .behoerde, ⟨2023, 6, 1⟩⟩) .ja ⟨2026, 6, 1⟩ = .ja ∧
     verlaesslich (some ⟨.tierquaelerei, .ordentlichesGericht, ⟨2021, 5, 31⟩⟩) .ja ⟨2026, 6, 1⟩ = .ja ∧
-    samenVerwendbar .nein true = .ja ∧ samenVerwendbar .nein false = .nein ∧
+    samenVerwendbar false .nein true = .ja ∧ samenVerwendbar false .nein false = .nein ∧ samenVerwendbar true .ja true = .nein ∧
     datenAufbewahren ⟨2026, 3, 10⟩ ⟨2031, 3, 10⟩ = true ∧ datenAufbewahren ⟨2026, 3, 10⟩ ⟨2031, 3, 11⟩ = false ∧
     nachweisGueltig ⟨2026, 1, 15⟩ ⟨2026, 4, 15⟩ = true ∧ nachweisGueltig ⟨2026, 1, 15⟩ ⟨2026, 4, 16⟩ = false := by
   decide +kernel
@@ -109,6 +116,10 @@ example : verlaesslich (some ⟨.tierquaelerei, .ordentlichesGericht, ⟨2023, 6
 @nicht-modelliert p12/abs3: Besamungsschein und Aufzeichnungen: Formpflicht ohne eigene Entscheidung im Modell.
 @nicht-modelliert p12/abs4: Mindestangaben der Aufzeichnungen (Katalog).
 @nicht-modelliert p12/abs6: Zuchtbescheinigungen auf Verlangen; Form und Empfänger ohne Entscheidung für die Frage, wer besamen darf.
+@nicht-modelliert p15/abs1: Meldepflicht über züchterische Vorkommnisse ohne Frist in Tagen.
+@nicht-modelliert p15/abs2: Bescheid gegen die gewinnende Besamungsstation mit Ermessen; er betrifft die Abgabe.
+@nicht-modelliert p15/abs3: Aufhebung des Bescheides durch die Behörde.
+@nicht-modelliert p15/abs4: Gutachten und Mitteilungen der Behörde.
 @nicht-modelliert p13/abs6: Sinngemäße Geltung für gleichgestellte Staatsangehörige; die Gleichstellung richtet sich nach Unionsrecht und Staatsverträgen.
 @nicht-modelliert p13/abs7: Bescheinigung oder Untersagungsbescheid ist die Folge der Prüfung; ein Bescheid geht als Eingabe `untersagt` ein.
 @nicht-modelliert p13/abs12: Meldung mit Europäischem Berufsausweis: Sonderweg nach dem Landes-Dienstleistungs- und Berufsqualifikationsgesetz, nicht gelesen.
