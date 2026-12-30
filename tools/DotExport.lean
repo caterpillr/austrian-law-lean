@@ -126,6 +126,7 @@ import AustrianLawLean.Bauordnung.DiagrammBurgenland
 import AustrianLawLean.SchUG.DiagrammAufsteigen
 import AustrianLawLean.StudFG.DiagrammStudienbeihilfe
 import AustrianLawLean.UG.DiagrammStudienbeitrag
+import AustrianLawLean.StbG.DiagrammVerleihung
 
 /-!
 # Schreibt die DOT-Dateien der Beispiele (AP 200)
@@ -506,6 +507,13 @@ def beispiele : List (String × Diagramm) :=
     ("beitrag-ausserordentlich", UG.DiagrammStudienbeitrag.diagramm6),
     ("beitrag-zahlen", UG.DiagrammStudienbeitrag.diagramm7),
     ("beitrag-zurueck", UG.DiagrammStudienbeitrag.diagramm8),
+    ("staat-wege", StbG.DiagrammVerleihung.diagramm1),
+    ("staat-dauer", StbG.DiagrammVerleihung.diagramm2),
+    ("staat-dauer2", StbG.DiagrammVerleihung.diagramm3),
+    ("staat-ausschluss", StbG.DiagrammVerleihung.diagramm4),
+    ("staat-ausschluss2", StbG.DiagrammVerleihung.diagramm5),
+    ("staat-antrag", StbG.DiagrammVerleihung.diagramm6),
+    ("staat-nachweis", StbG.DiagrammVerleihung.diagramm7),
     ("betrieb-neu", GewO.DiagrammBetriebsanlage.diagramm1),
     ("betrieb-uebernehmen", GewO.DiagrammBetriebsanlage.diagramm2),
     ("betrieb-aendern", GewO.DiagrammBetriebsanlage.diagramm2b),

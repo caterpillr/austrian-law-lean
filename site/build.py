@@ -314,6 +314,8 @@ DIAGRAMM_SEITEN = [
     ("site/aufsteigen-diagramm.md", "diagramme/aufsteigen.html"),
     ("site/studienbeihilfe-diagramm.md", "diagramme/studienbeihilfe.html"),
     ("site/studienbeitrag-diagramm.md", "diagramme/studienbeitrag.html"),
+    ("site/aufenthalt-diagramme.md", "diagramme/aufenthalt.html"),
+    ("site/staatsbuergerschaft-diagramm.md", "diagramme/staatsbuergerschaft.html"),
     ("site/kuendigung-anfechten-diagramm.md", "diagramme/kuendigung-anfechten.html"),
     ("site/kuendigungsschutz-diagramm.md", "diagramme/kuendigungsschutz.html"),
     ("site/kuendigungsfrist-diagramm.md", "diagramme/kuendigungsfrist.html"),

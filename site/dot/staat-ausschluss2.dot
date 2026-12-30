@@ -1,0 +1,23 @@
+digraph "Bild 5: Was schließt aus? Teil 2" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Bild 5: Was schließt aus? Teil 2"; labelloc=t; fontname="Helvetica";
+  "verbot" [label="Läuft ein Verfahren zur\nAufenthaltsbeendigung, oder\ngibt es eine Ausweisung, ein\nEinreiseverbot oder eine\nEU-Rückführung gegen Sie, oder\nein fremdenrechtliches\nHindernis?", URL="docs/AustrianLawLean/StbG/Verleihung.html#AustrianLawLean.StbG.Verleihung.Allgemein", tooltip="Läuft ein Verfahren zur Aufenthaltsbeendigung, oder gibt es eine Ausweisung, ein Einreiseverbot oder eine EU-Rückführung gegen Sie, oder ein fremdenrechtliches Hindernis?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40278073/NOR40278073.html", fillcolor="#dbe9f7"];
+  "verw" [label="Wurden Sie mehrmals wegen\nschwerer\nVerwaltungsübertretungen\nbestraft (etwa Alkohol am\nSteuer, ohne Führerschein,\nFremdenrecht)?", URL="docs/AustrianLawLean/StbG/Verleihung.html#AustrianLawLean.StbG.Verleihung.Allgemein", tooltip="Wurden Sie mehrmals wegen schwerer Verwaltungsübertretungen bestraft (etwa Alkohol am Steuer, ohne Führerschein, Fremdenrecht)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40278073/NOR40278073.html", fillcolor="#f2f2f2"];
+  "sich" [label="Gibt es Zweifel an Ihrer\nHaltung zur Republik,\nSicherheitsbedenken,\nExtremismus oder schädliche\nKontakte zu fremden Staaten?", URL="docs/AustrianLawLean/StbG/Verleihung.html#AustrianLawLean.StbG.Verleihung.allgemeinErfuellt", tooltip="Gibt es Zweifel an Ihrer Haltung zur Republik, Sicherheitsbedenken, Extremismus oder schädliche Kontakte zu fremden Staaten?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40278073/NOR40278073.html", fillcolor="#f2f2f2"];
+  "aufverbot" [label="Derzeit nicht. Fragen Sie eine\nRechtsberatung, was das\nHindernis beendet und wann.", URL="docs/AustrianLawLean/StbG/Verleihung.html#AustrianLawLean.StbG.Verleihung.Allgemein", tooltip="Derzeit nicht. Fragen Sie eine Rechtsberatung, was das Hindernis beendet und wann.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40278073/NOR40278073.html", fillcolor="#d0d0d0", peripheries=2];
+  "verwaltung" [label="Derzeit nicht. Nach der Tilgung\nder Strafen wieder prüfen.", URL="docs/AustrianLawLean/StbG/Verleihung.html#AustrianLawLean.StbG.Verleihung.Allgemein", tooltip="Derzeit nicht. Nach der Tilgung der Strafen wieder prüfen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40278073/NOR40278073.html", fillcolor="#d0d0d0", peripheries=2];
+  "sicherheit" [label="Offen: Die Behörde wägt das ab.\nLassen Sie sich beraten, bevor\nSie den Antrag stellen.", URL="docs/AustrianLawLean/StbG/Verleihung.html#AustrianLawLean.StbG.Verleihung.Allgemein", tooltip="Offen: Die Behörde wägt das ab. Lassen Sie sich beraten, bevor Sie den Antrag stellen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40278073/NOR40278073.html", fillcolor="#d0d0d0", peripheries=2];
+  "weiter6" [label="Weiter mit Bild 6.", URL="docs/AustrianLawLean/StbG/Verleihung.html#AustrianLawLean.StbG.Verleihung.allgemeinErfuellt", tooltip="Weiter mit Bild 6.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40278073/NOR40278073.html", fillcolor="#d0d0d0", peripheries=2];
+  "ausschlussoffen" [label="Offen: Holen Sie einen\nStrafregisterauszug und Ihre\nAufenthaltsunterlagen und\nfragen Sie die Behörde.", URL="docs/AustrianLawLean/StbG/Verleihung.html#AustrianLawLean.StbG.Verleihung.allgemeinErfuellt", tooltip="Offen: Holen Sie einen Strafregisterauszug und Ihre Aufenthaltsunterlagen und fragen Sie die Behörde.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40278073/NOR40278073.html", fillcolor="#d0d0d0", peripheries=2];
+  "verbot" -> "aufverbot" [label="ja"];
+  "verbot" -> "verw" [label="nein"];
+  "verw" -> "verwaltung" [label="ja"];
+  "verw" -> "sich" [label="nein"];
+  "sich" -> "sicherheit" [label="ja"];
+  "sich" -> "weiter6" [label="nein"];
+  "sich" -> "ausschlussoffen" [label="unklar"];
+  "verw" -> "ausschlussoffen" [label="unklar"];
+  "verbot" -> "ausschlussoffen" [label="unklar"];
+}

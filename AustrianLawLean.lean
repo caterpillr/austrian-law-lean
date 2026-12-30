@@ -5854,6 +5854,8 @@ import AustrianLawLean.SPG.Zwang
 import AustrianLawLean.StabAbgG.Abgabe
 import AustrianLawLean.StAGDV.Aufbewahrung
 import AustrianLawLean.StartWG.Kern
+import AustrianLawLean.StbG.DiagrammVerleihung
+import AustrianLawLean.StbG.Erwerb
 import AustrianLawLean.StbG.Lebensunterhalt
 import AustrianLawLean.StbG.Verleihung
 import AustrianLawLean.StbG.Verlust
