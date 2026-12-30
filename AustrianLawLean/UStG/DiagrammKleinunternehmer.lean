@@ -87,7 +87,7 @@ structure Lage1 where
   bis605 : Wertung
 
 def bild0 : Baum Lage1 Blatt :=
-  .fragen2 "unternehmer" "Haben Sie selbstständig\nlaufend Einnahmen: Verkauf,\nLeistungen oder Vermietung?" Lage1.unternehmer "NOR40273856" (linkK `lage) .offen
+  .fragen2 "unternehmer" "Haben Sie selbstständig\nlaufend Einnahmen: Verkauf,\nLeistungen oder Vermietung?" Lage1.unternehmer "NOR12055146" (linkK `lage) .offen
     (.fragen2 "inland" "Betreiben Sie Ihr\nUnternehmen in Österreich?" Lage1.inland "NOR40273856" (linkK `lage) .offen
       (.fragen3 "andere" "Ganz oder teilweise ohnehin\nsteuerfrei (etwa Arzt,\nTherapie, Versicherungen,\nGeschäftsmiete)?" Lage1.andereBefreiung "NOR40273856" (linkK `lage)
         (.blatt .andereFrei) (.blatt .zurGrenze) (.blatt .offen))

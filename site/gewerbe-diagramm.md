@@ -134,6 +134,7 @@ Bei diesen reglementierten Gewerben prüft die Behörde zuerst Ihre Zuverlässig
 ## Was Sie wissen sollten
 
 * **Nebenberuflich zählt auch.** Die Anstellung ändert nichts an der Gewerbeordnung. Als Angestellte dürfen Sie nach § 7 Angestelltengesetz aber nicht ohne Erlaubnis des Arbeitgebers ein eigenes kaufmännisches Unternehmen führen oder in dessen Branche handeln. Fragen Sie vorher nach und holen Sie die Zustimmung am besten schriftlich ein.
+* **Musik, Lesungen, Theater, Kino, Zeitungen, Strom:** Auftritte mit Musik oder Lesungen, Theater, Kinos, Schausteller, das Herausgeben von Zeitungen und Zeitschriften und Elektrizitätsunternehmen fallen nicht unter die Gewerbeordnung (§ 2 Abs 1 Z 17, 18 und 20). Andere Gesetze können gelten, etwa das Veranstaltungsrecht des Landes.
 * **Verkauf im Internet:** Wer öfter Waren verkauft, um damit zu verdienen, handelt gewerblich. Wer nur eigene gebrauchte Sachen ohne Gewinnabsicht verkauft, meist nicht.
 * **Fahrten mit dem Auto:** Die Beförderung von Personen (Taxi, Mietwagen) braucht eine Konzession (§ 2 Gelegenheitsverkehrs-Gesetz). Für Güter braucht es sie bei Kraftfahrzeugen über 3,5 Tonnen, im grenzüberschreitenden Verkehr schon über 2,5 Tonnen (§§ 1, 2 Güterbeförderungsgesetz), mit Ausnahmen (§ 4). Vorher bei der Wirtschaftskammer fragen.
 * **Anmelden:** bei der Bezirkshauptmannschaft oder beim Magistrat des Standorts, mit Ausweis und, wo nötig, Befähigungsbelegen. Ab der vollständigen Anmeldung zählt es, nicht ab dem ersten Schreiben. Fehlt eine Voraussetzung, stellt die Behörde das mit Bescheid fest und untersagt die Ausübung; eine Strafe wegen Arbeitens ohne Berechtigung bleibt daneben möglich (§ 340 Abs 3).
@@ -145,7 +146,7 @@ Bei diesen reglementierten Gewerben prüft die Behörde zuerst Ihre Zuverlässig
 
 ## Nicht im Baum
 
-Gesellschaften und Vereine, die Gesetze für Personen- und Güterbeförderung, Fortführen eines übernommenen Betriebs, Nebenrechte, Industriebetriebe, verbotene Tätigkeiten und andere Gesetze (etwa Berufsrecht für Ärztinnen und Ärzte, Landwirtschaftsrecht, Privatzimmervermietung nach Landesrecht).
+Gesellschaften und Vereine, weitere Ausnahmen des § 2 (etwa Bergbau, Sprengmittel, Essen und Trinken bei gemeinnützigen Festen), die Gesetze für Personen- und Güterbeförderung, Fortführen eines übernommenen Betriebs, Nebenrechte, Industriebetriebe, verbotene Tätigkeiten und andere Gesetze (etwa Berufsrecht für Ärztinnen und Ärzte, Landwirtschaftsrecht, Privatzimmervermietung nach Landesrecht).
 
 ## Was bewiesen ist
 

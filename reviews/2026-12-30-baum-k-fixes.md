@@ -75,3 +75,11 @@ Nicht gelaufen: Gate, voller Bau, npm-Bau.
 ## Meldung an den Hauptthread: UStG 1994
 
 Die vier Fehler von `stellen` liegen in `UStG/BinnenmarktUndEinfuhr.lean` (§ 28 Abs 70 bis 72). Die Gesamtfassung zum 30. Dezember 2026 (im eigenen `.ris-cache`, im Schwesterprojekt noch nicht) enthält erstmals BGBl. I Nr. 129/2026 (AbgÄG 2026). Gegenüber der Fassung vom 26. Dezember ändern sich: § 28 (bisheriger zweiter Abs 70 wird Abs 71, neuer Abs 72 mit Inkrafttreten am 1. Jänner 2027 für § 3 Abs 3a Z 2, § 7 Abs 1 Z 3 lit c, § 25b Abs 1 Z 1, Art 3 Abs 6 und Art 25a Abs 1a), eine Anmerkung zu § 6 Abs 1 Z 19 und Anlage 1. Das Modul habe ich nicht geändert. Die im Kleinunternehmer-Baum verwendeten Bestimmungen (§§ 2, 3a, 6 Abs 1 Z 16 und 27, 11, 19, 21, Art 1, 3 Abs 5, 21, 28) zeigen im Textvergleich keine Änderung.
+
+## Kontrolle durch den Koordinator
+
+Nachgelesen am Normtext: §§ 2, 13, 14, 39, 74, 76a, 78, 80, 80a, 87, 94 (maschinell gegen die Liste verglichen, vollständig), 95, 340, 358 und 359b GewO; §§ 2, 6 Abs 1 Z 16 und 27, 6 Abs 3, 19, 21 Abs 6 und Art 1 UStG. Dabei geändert:
+
+* **Ausnahmen (§ 2 Abs 1):** Musikalische und literarische Darbietungen (Z 17), periodische Druckwerke (Z 18), Elektrizitätsunternehmen (Z 20) und der Buschenschank (Z 5) endeten bei „Gewerbeberechtigung nötig“. Sie stehen jetzt in den Fragen, im Modell (`eigenesRecht`, `buschenschank`) und auf der Seite.
+* **Kasten „eigene Gesetze“:** „Vor dem Anfangen klären“ statt „Vorher nicht anfangen“; nicht jede dieser Tätigkeiten braucht eine Erlaubnis.
+* **Kleinunternehmer, erste Frage:** verlinkt jetzt § 2 UStG statt § 6.

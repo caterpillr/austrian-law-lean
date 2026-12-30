@@ -19,6 +19,7 @@ Zitate:
   von gesetzlichen Verpflichtungen erfolgt.“
 * **§ 2 Abs 1 Z 1 GewO:** „die Land- und Forstwirtschaft (Abs. 2 und 3);“
 * **§ 2 Abs 1 Z 2 GewO:** „die Nebengewerbe der Land- und Forstwirtschaft (Abs. 4);“
+* **§ 2 Abs 1 Z 5 GewO:** „den Buschenschank (Abs. 9);“
 * **§ 2 Abs 1 Z 7 GewO:** „die literarische Tätigkeit, die Ausübung der schönen Künste (Abs. 11) sowie die Ausübung des Selbstverlages der Urheber;“
 * **§ 2 Abs 1 Z 8 GewO:** „die gegen Stunden- oder Taglohn oder gegen Werksentgelt zu leistenden Verrichtungen einfachster Art;“
 * **§ 2 Abs 1 Z 9 GewO:** „die nach ihrer Eigenart und ihrer Betriebsweise in die Gruppe der häuslichen Nebenbeschäftigungen fallenden und durch die gewöhnlichen Mitglieder des eigenen
@@ -28,6 +29,8 @@ Zitate:
 * **§ 2 Abs 1 Z 11 GewO** (Auszug): „die Ausübung der Heilkunde, der Psychotherapie und des psychologischen Berufes im Bereich des Gesundheitswesens“ (weiter Dentisten, Hebammen,
   Tierärzte, Apotheker, Pflege- und andere Gesundheitsberufe)
 * **§ 2 Abs 1 Z 12 GewO** (Auszug): „die Ausübung der Erwerbszweige des Privatunterrichtes und der Erziehung“
+* **§ 2 Abs 1 Z 17 GewO:** „den Betrieb von Theatern und Lichtspieltheatern und von Unternehmen öffentlicher Belustigungen und Schaustellungen aller Art, musikalische und
+  literarische Darbietungen;“
 * **§ 2 Abs 11 Satz 1 GewO:** „Unter Ausübung der schönen Künste im Sinne dieses Bundesgesetzes (Abs. 1 Z 7) ist die eigenschöpferische Tätigkeit in einem Kunstzweig zu verstehen.“
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
@@ -47,7 +50,7 @@ Abfrage (30. Dezember 2026): `ris.py judikatur --gericht Vwgh --suchworte "häus
 
 ## Nicht modelliert
 
-* Die übrigen Ziffern des § 2 Abs 1 (Z 3 bis 6, 13 bis 25) und die Einzelheiten der Land- und Forstwirtschaft (Abs 2 bis 10, etwa Zukaufgrenzen und Buschenschank); die
+* Die übrigen Ziffern des § 2 Abs 1 (Z 3, 4, 6, 13, 21 und 23 bis 25) und die Einzelheiten der Land- und Forstwirtschaft (Abs 2 bis 10, etwa Zukaufgrenzen und Buschenschank); die
   Restaurierung (Abs 11 Satz 2): sie sind für die Leitfrage seltene Sonderfälle und stehen im Ergebnis als Wertung der Eingabe.
 * @nicht-modelliert 10007517/p1/abs1: Gerechnet oder als Eingabe geführt in `Gewerbe` (Gewerbsmäßigkeit), hier nicht wiederholt.
 * @nicht-modelliert 10007517/p1/abs2: Gerechnet oder als Eingabe geführt in `Gewerbe` (Gewerbsmäßigkeit), hier nicht wiederholt.
@@ -66,12 +69,9 @@ Abfrage (30. Dezember 2026): `ris.py judikatur --gericht Vwgh --suchworte "häus
 * @nicht-modelliert 10007517/p2/abs1/z4/litf: Besondere Ausnahme, nach der der Baum nicht fragt.
 * @nicht-modelliert 10007517/p2/abs1/z4/litg: Besondere Ausnahme, nach der der Baum nicht fragt.
 * @nicht-modelliert 10007517/p2/abs1/z4/s1: Besondere Ausnahme, nach der der Baum nicht fragt.
-* @nicht-modelliert 10007517/p2/abs1/z5: Besondere Ausnahme, nach der der Baum nicht fragt.
 * @nicht-modelliert 10007517/p2/abs1/z6: Besondere Ausnahme, nach der der Baum nicht fragt.
 * @nicht-modelliert 10007517/p2/abs1/z13: Besondere Ausnahme, nach der der Baum nicht fragt.
 * @nicht-modelliert 10007517/p2/abs1/z14/satz2: Besondere Ausnahme, nach der der Baum nicht fragt.
-* @nicht-modelliert 10007517/p2/abs1/z18: Besondere Ausnahme, nach der der Baum nicht fragt.
-* @nicht-modelliert 10007517/p2/abs1/z20: Besondere Ausnahme, nach der der Baum nicht fragt.
 * @nicht-modelliert 10007517/p2/abs1/z21: Besondere Ausnahme, nach der der Baum nicht fragt.
 * @nicht-modelliert 10007517/p2/abs1/z23: Besondere Ausnahme, nach der der Baum nicht fragt.
 * @nicht-modelliert 10007517/p2/abs1/z24: Besondere Ausnahme, nach der der Baum nicht fragt.
@@ -149,6 +149,8 @@ inductive Fall2 where
   | landForst (gehoertDazu : Wertung)
   /-- Z 2: Nebengewerbe der Land- und Forstwirtschaft (Abs 4). -/
   | nebengewerbe (gehoertDazu : Wertung)
+  /-- Z 5: Buschenschank (Abs 9). -/
+  | buschenschank (imSinnDesAbs9 : Wertung)
   /-- Z 7 mit Abs 11: eigenschöpferische Kunst, Literatur, Selbstverlag. -/
   | kunst (eigenschoepferisch : Wertung)
   /-- Z 8: Verrichtungen einfachster Art gegen Stunden- oder Taglohn oder Werksentgelt. -/
@@ -159,7 +161,8 @@ inductive Fall2 where
   | freierBeruf (imRahmenDerBerufsausuebung : Wertung)
   /-- Z 12: Privatunterricht und Erziehung. -/
   | unterricht (unterrichtOderErziehung : Wertung)
-  /-- Z 14 bis 17, 19 und 22: Bank-, Versicherungs-, Verkehrsunternehmen, Theater und Schaustellungen, Berg- und Schiführer, Wetten; dafür gelten eigene Gesetze. -/
+  /-- Z 14 bis 20 und 22: Bank-, Versicherungs-, Verkehrsunternehmen, Theater, Kino, Schaustellungen, musikalische und literarische Darbietungen, periodische Druckwerke, Berg- und Schiführer,
+      Elektrizitätsunternehmen, Wetten; dafür gelten eigene Gesetze. -/
   | eigenesRecht (faellt : Wertung)
   deriving DecidableEq, Repr
 
@@ -167,6 +170,7 @@ inductive Fall2 where
     * @key 10007517/p2/abs1/satz1
     * @key 10007517/p2/abs1/z1
     * @key 10007517/p2/abs1/z2
+    * @key 10007517/p2/abs1/z5
     * @key 10007517/p2/abs1/z7
     * @key 10007517/p2/abs1/z8
     * @key 10007517/p2/abs1/z9
@@ -177,11 +181,13 @@ inductive Fall2 where
     * @key 10007517/p2/abs1/z15
     * @key 10007517/p2/abs1/z16
     * @key 10007517/p2/abs1/z17
+    * @key 10007517/p2/abs1/z18
     * @key 10007517/p2/abs1/z19
+    * @key 10007517/p2/abs1/z20
     * @key 10007517/p2/abs1/z22
     * @key 10007517/p2/abs11/satz1 -/
 def ausnahme2 (tag : Datum) : Fall2 → Option Wertung
-  | .landForst w | .nebengewerbe w | .kunst w | .einfachsteArbeit w | .freierBeruf w | .unterricht w | .eigenesRecht w => seit fassung2 tag w
+  | .landForst w | .nebengewerbe w | .buschenschank w | .kunst w | .einfachsteArbeit w | .freierBeruf w | .unterricht w | .eigenesRecht w => seit fassung2 tag w
   | .haeuslich art haushalt => seit fassung2 tag (Wertung.und art haushalt)
 
 /-! ## Sätze -/
@@ -199,7 +205,8 @@ theorem haeuslich_beides :
 /-- **Satz:** Jede der anderen Ziffern folgt ihrem Merkmal; der erste Tag der Fassung zählt, der Tag davor nicht. -/
 theorem ausnahme2_grenzen :
     ausnahme2 ⟨2026, 12, 29⟩ (.landForst .ja) = some .ja ∧ ausnahme2 ⟨2026, 12, 28⟩ (.landForst .ja) = none ∧
-    ausnahme2 ⟨2026, 12, 30⟩ (.nebengewerbe .nein) = some .nein ∧ ausnahme2 ⟨2026, 12, 30⟩ (.kunst .ja) = some .ja ∧
+    ausnahme2 ⟨2026, 12, 30⟩ (.nebengewerbe .nein) = some .nein ∧ ausnahme2 ⟨2026, 12, 30⟩ (.buschenschank .ja) = some .ja ∧
+    ausnahme2 ⟨2026, 12, 30⟩ (.kunst .ja) = some .ja ∧
     ausnahme2 ⟨2026, 12, 30⟩ (.einfachsteArbeit .offen) = some .offen ∧ ausnahme2 ⟨2026, 12, 30⟩ (.freierBeruf .ja) = some .ja ∧
     ausnahme2 ⟨2026, 12, 30⟩ (.unterricht .nein) = some .nein ∧ ausnahme2 ⟨2026, 12, 30⟩ (.haeuslich .nein .nein) = some .nein ∧
     ausnahme2 ⟨2026, 12, 28⟩ (.haeuslich .ja .ja) = none ∧

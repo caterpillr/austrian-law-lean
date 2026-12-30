@@ -63,11 +63,13 @@ structure Lage1 where
   /-- Ertrag oder sonstiger wirtschaftlicher Vorteil gewollt. -/
   ertrag : Wertung
   zimmer : Wertung
+  /-- Auch Nebengewerbe und Buschenschank. -/
   landForst : Wertung
   freierBeruf : Wertung
+  /-- Eigenschöpferische Kunst, musikalische und literarische Darbietungen (§ 2 Abs 1 Z 17), Unterricht. -/
   kunstUnterricht : Wertung
   haeuslichOderEinfach : Wertung
-  /-- Bank, Zahlungsdienst, Versicherung, Wetten, Theater, Berg- oder Schiführer, Bahn, Schiff, Flug, Linienbus. -/
+  /-- Bank, Zahlungsdienst, Versicherung, Wetten, Theater, Kino, Schausteller, Zeitung, Stromerzeuger, Berg- oder Schiführer, Bahn, Schiff, Flug, Linienbus. -/
   eigenesGesetz : Wertung
 
 inductive Blatt where
@@ -103,15 +105,15 @@ def bild1 : Baum Lage1 Blatt :=
 
 /-- Die Ausnahmen, wenn die Tätigkeit nach Bild 1 gewerbsmäßig ist. -/
 def bild1b : Baum Lage1 Blatt :=
-  .fragen3 "eigenes" "Bank, Zahlungsdienst,\nVersicherung, Wetten,\nTheater, Berg- oder\nSkiführer, Bahn, Schiff,\nFlug, Linienbus?" Lage1.eigenesGesetz "NOR40282671" (linkB `ausnahme2)
+  .fragen3 "eigenes" "Bank, Zahlungsdienst,\nVersicherung, Wetten,\nTheater, Kino, Schausteller,\nZeitung, Stromerzeuger,\nBerg- oder Skiführer, Bahn,\nSchiff, Flug, Linienbus?" Lage1.eigenesGesetz "NOR40282671" (linkB `ausnahme2)
     (.blatt .eigenesOffen)
     (.fragen3 "zimmer" "Geht es ums Vermieten\nvon Zimmern, Wohnungen\noder Ferienwohnungen?" Lage1.zimmer "NOR40194284" (linkB `ausnahme2)
       (.blatt .zimmerOffen)
-      (.fragen2 "land" "Land- oder Forstwirtschaft\n(auch Nebengewerbe)?" Lage1.landForst "NOR40282671" (linkB `ausnahme2) .nachfragen
+      (.fragen2 "land" "Land- oder Forstwirtschaft\n(auch Nebengewerbe,\nBuschenschank)?" Lage1.landForst "NOR40282671" (linkB `ausnahme2) .nachfragen
         (.blatt .ausgenommen)
-        (.fragen2 "beruf" "Gesetzlich geregelter\nGesundheitsberuf (etwa\nArzt, Psychotherapie, Pflege\nmit Ausbildung, Hebamme,\nTierarzt, Apotheke), Anwalt,\nNotar,\nZiviltechniker, bestellte\nSteuerberatung oder\nBuchhaltung?" Lage1.freierBeruf "NOR40282671" (linkB `ausnahme2) .nachfragen
+        (.fragen2 "beruf" "Gesetzlich geregelter\nGesundheitsberuf (etwa\nArzt, Psychotherapie, Pflege\nmit Ausbildung, Hebamme,\nTierarzt, Apotheke), Anwalt,\nNotar, Ziviltechniker,\nbestellte Steuerberatung\noder Buchhaltung?" Lage1.freierBeruf "NOR40282671" (linkB `ausnahme2) .nachfragen
           (.blatt .ausgenommen)
-          (.fragen2 "kunst" "Selbst geschaffene Kunst\noder Literatur,\nPrivatunterricht,\nErziehung?" Lage1.kunstUnterricht "NOR40282671" (linkB `ausnahme2) .nachfragen
+          (.fragen2 "kunst" "Selbst geschaffene Kunst\noder Literatur, Auftritte\nmit Musik oder Lesungen,\nPrivatunterricht,\nErziehung?" Lage1.kunstUnterricht "NOR40282671" (linkB `ausnahme2) .nachfragen
             (.blatt .ausgenommen)
             (.fragen3 "haus" "Wie Hausarbeit, nebenbei,\nnur von den Leuten im\nHaushalt, oder einfachste\nLohnarbeit?" Lage1.haeuslichOderEinfach "NOR40282671" (linkB `ausnahme2)
               (.blatt .hausOffen) (.blatt .gewerbe) (.blatt .hausOffen)))))
@@ -173,7 +175,7 @@ def Blatt.kasten : Blatt → Kasten
   | .ausgenommen => ⟨"ausgenommen", "Nicht nach der Gewerbe-\nordnung, soweit die Ausnahme\nwirklich passt. Betreuung,\nMassage, Fußpflege, Lebens-,\nSozial- und Unternehmens-\nberatung sind Gewerbe. Eigene\nGesetze und Kammern: klären,\nob Sie dürfen.", .ende, "NOR40282671", linkB `ausnahme2⟩
   | .hausOffen => ⟨"haus-offen", "Offen, vielleicht\nausgenommen. Bei der\nWirtschaftskammer fragen,\nbis dahin nicht anfangen.", .ende, "NOR40282671", linkB `ausnahme2⟩
   | .gewerblich => ⟨"gewerblich", "Gewerblich. Jetzt die\nAusnahmen prüfen:\nBild 2.", .ende, "NOR40204188", linkG `gewerbsmaessig⟩
-  | .eigenesOffen => ⟨"eigenes-offen", "Offen: Nicht nach der\nGewerbeordnung, aber eigene\nGesetze verlangen oft eine\nKonzession oder Erlaubnis.\nVorher nicht anfangen.", .ende, "NOR40282671", linkB `ausnahme2⟩
+  | .eigenesOffen => ⟨"eigenes-offen", "Offen: Nicht nach der\nGewerbeordnung, aber eigene\nGesetze verlangen oft eine\nKonzession oder Erlaubnis.\nVor dem Anfangen klären.", .ende, "NOR40282671", linkB `ausnahme2⟩
   | .gewerbe => ⟨"gewerbe", "Gewerbeberechtigung nötig.\nWeiter mit Bild 3.", .ende, "NOR40204188", linkG `einordnung⟩
   | .nachfragen => ⟨"nachfragen", "Offen: Vor dem\nAnfangen bei Behörde\noder Wirtschafts-\nkammer fragen.", .ende, "NOR40204188", linkG `einordnung⟩
   | .nichtEigenberechtigt => ⟨"nichteigen", "Selbst anmelden geht nicht.\nIm Erbfall gibt es einen Weg\nmit Vertreter und\nGeschäftsführer.", .ende, "NOR40032551", linkV `anmeldungTrotzdem8⟩
