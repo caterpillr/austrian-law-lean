@@ -24,3 +24,8 @@ Jede Frist am Wortlaut im RIS gelesen, Fassung vom 30. Dezember 2026 und vom 2. 
 * **Salzburg:** Die Spalte sagt „7 Tage“, das Gesetz zählt Werktage. Das steht im Text der Zeile und daneben in der Spalte „Ab wann“; die Übersicht kennt die Einheit Werktage nicht.
 * **Tirol, Straßenmusik vor mehr als 1 000 Personen:** Welche der beiden Fristen gilt, sagt das Gesetz nicht. Die Zeile rät zur längeren.
 * **Freie Tage:** Ob der letzte Tag vorrückt, ist bei allen Zeilen offen.
+
+## Prüfungen
+
+* `lake build --wfail` für das neue Modul (mit allen Modulen, die es importiert).
+* Mutation von `dauer`: 34 von 34 gültigen Mutanten getötet. `beginn` und `frei` prüft nur der Vergleich mit der Seite.

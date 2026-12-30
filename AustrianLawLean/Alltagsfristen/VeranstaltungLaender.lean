@@ -146,7 +146,7 @@ theorem veranstaltung_ktn :
 /-- Sieben Werktage genügen, sechs nicht; mit besonderen Umständen genügen drei, zwei nicht. -/
 theorem veranstaltung_sbg :
     SbgVAG.Anmeldung.rechtzeitig ⟨2027, 6, 7⟩ (dauer .sbgAnmeldung).zahl .nein = some .ja ∧
-    SbgVAG.Anmeldung.rechtzeitig ⟨2027, 6, 7⟩ 6 .nein = some .nein ∧
+    SbgVAG.Anmeldung.rechtzeitig ⟨2027, 6, 7⟩ ((dauer .sbgAnmeldung).zahl - 1) .nein = some .nein ∧
     SbgVAG.Anmeldung.rechtzeitig ⟨2027, 6, 7⟩ 3 .ja = some .ja ∧
     SbgVAG.Anmeldung.rechtzeitig ⟨2027, 6, 7⟩ 2 .ja = some .nein := by decide +kernel
 
