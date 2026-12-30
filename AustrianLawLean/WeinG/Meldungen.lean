@@ -1,0 +1,175 @@
+import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.ARG.Feiertage
+
+/-!
+# Weingesetz 2009: Ernte-, Erzeugungs- und Bestandsmeldung (§ 29 Abs 1 bis 3)
+
+Fassung: RIS, Weingesetz 2009 (Gesetzesnummer `20006524`), geltende Fassung am 30. Dezember 2026.
+§ 29 in der Fassung `NOR40181275` (Fassung ab 14. Juni 2016). Frühere Fassungen hat der Reader gelesen: bis 6. August 2013 mit Meldung an die Gemeinde und ohne 3 000-Liter-Schwelle; bis 13. Juni 2016 mit der Schwelle wie heute. Das Modell rechnet nur die Fassung ab 14. Juni 2016; jeder Stichtag davor gibt `offen`.
+
+Feiertage: `ARG/Feiertage.lean` (Mariä Himmelfahrt, 15. August, ist ein Feiertag).
+
+## Geltungsbeginn
+
+Frühjahr 2020: Ob die COVID-19-Hemmung (22. März bis 30. April 2020) eine Meldefrist berührt, ist hier nicht geprüft. Das Modell rechnet nur den Stichtag gegen den Beginn der Fassung; Meldefristen gegenüber einer Verwaltungsbehörde sind keine Verfahrensfristen, für sie fehlt der Nachweis, deshalb bleibt das ein offener Punkt.
+
+Die Fristen nach § 29 gelten in dieser Fassung ab 14. Juni 2016. Ein Stichtag vor diesem Tag ergibt in `ausgang` nie
+`rechtzeitig` oder `verspaetet`, sondern `offen`.
+
+## Was der Text sagt
+
+§ 29 Abs 1 Satz 1: Jeder Erzeuger von Trauben hat eine Erntemeldung abzugeben. Satz 2: Wer mehr als 3 000 Liter Wein
+gewonnen hat, hat mit Stichtag 30. November jährlich bis zum 15. Dezember eine Ernte- und Erzeugungsmeldung sowie ein
+aktualisiertes Stammdatenerhebungsblatt abzugeben. Die Abgabe bei der Gemeinde ist möglich, wenn die elektronische
+Übermittlung unzumutbar ist oder eine geringere Menge an Trauben erzeugt wird.
+
+§ 29 Abs 2 Satz 1: Jeder Erzeuger von Trauben hat eine Bestandsmeldung abzugeben. Satz 2: Wer mehr als 3 000 Liter
+Wein gewonnen hat, hat mit Stichtag 31. Juli jährlich bis zum 15. August eine Bestandsmeldung abzugeben.
+
+§ 29 Abs 3: Erzeuger mit mehr als 3 000 Liter gewonnenem Wein sowie Personen, die mehr als 3 000 Liter Wein und sonstige Erzeugnisse lagern oder seit der letzten Bestandsmeldung als
+Zugang verbucht hat, hat mit Stichtag 31. Juli jährlich bis zum 15. August eine Meldung über Bestände, Zu- und Abgänge
+zu erstatten.
+
+## Annahmen (Lesarten)
+
+* **Schwelle:** „mehr als 3 000 Liter“ ist eine echte Grenze: genau 3 000 Liter lösen die Pflicht nicht aus, 3 001 Liter
+  schon (Satz `schwelle_genau_nicht_mehr`).
+* **Fristende:** Der Text nennt „bis zum 15. Dezember“ und „bis zum 15. August“, aber keine Verschiebung auf einen
+  Werktag. Fällt die Frist auf einen Samstag, Sonntag oder Feiertag, gibt das Modell für den Tag bis zum nächsten Werktag
+  `offen` aus: ob dann die Verschiebung gilt, sagt der Text nicht (Lesart: beide Enden, dazwischen offen).
+* **Übermittlungsweg:** Die Abgabe bei der Gemeinde wird hier nicht unterschieden; Eingaben gelten für beide Wege
+  gleich, der Eingang bei der Gemeinde zählt wie der bei der Weindatenbank (Lesart).
+* **Schwelle bei Lager und Zugang (Abs 3):** Die Schwelle von 3 000 Liter gilt für Bestand und Zugang je für sich (Lesart).
+* **Gewonnener Wein:** Eingabe in Litern; das Modell rechnet nicht um.
+
+## Rechtsprechung
+
+Abgefragt am 30. Dezember 2026 über den Reader. Die Norm-Suche § 29 liefert bei Justiz, Vwgh und Vfgh keine Treffer; beim Lvwg drei Entscheidungen (keine Rechtssätze; die Rechtssätze sind nicht gelesen):
+
+* LVwG Niederösterreich, LVwG-S-1995/001-2024, 19. 12. 2024: Strafhöhe herabgesetzt; die Bestandsmeldung zum 31. 7. 2023 sei bis spätestens 15. 8. 2023 nicht ordnungsgemäß erstattet worden. Die Anwendung des 15. August ohne Verschiebung ist angenommen, nicht erörtert.
+* LVwG Niederösterreich, LVwG-S-487/001-2026, 17. 3. 2026: Straferkenntnis wegen örtlicher Unzuständigkeit der Behörde aufgehoben, ohne Sachprüfung (Tatzeit 16. 8. 2025).
+* LVwG Wien, VGW-022/056/4185/2022, 3. 10. 2022: Straferkenntnis aufgehoben und das Verfahren nach § 45 Abs 1 Z 1 VStG eingestellt, weil § 61 Abs 1 Z 4 die Bestandsmeldung nach Abs 3 nicht erfasst.
+
+Keine Entscheidung erörtert eine Verschiebung des 15. August; das stützt die Lesart nicht, die Frage bleibt offen.
+
+## Befunde
+
+* Die Schwelle von 3 000 Liter ist für die Frist der Ernte- und Erzeugungsmeldung und für die Bestandsmeldung dieselbe
+  (Satz `schwelle_genau_nicht_mehr`); ohne die Schwelle hat die Erntemeldung nach Satz 1 keine Frist im Text, und die Bestandsmeldung unter 3 000 Liter ohne Frist ist `offen` (Satz `frist_ohne_schwelle_offen`).
+* Fällt das Fristende auf einen Samstag, Sonntag oder den 15. August, ist die Eingabe am ersten Werktag danach nicht
+  `verspaetet`, sondern `offen` (Satz `frist_15_august_2027_sonntag`).
+
+## Nicht modelliert
+
+* § 29 Abs 1 Satz 1 (Erntemeldung für jeden Erzeuger): ohne Frist im Text; die Pflicht selbst ist nicht als Ergebnis
+  gerechnet.
+* § 29 Abs 1 Satz 3 (wiederholte Zuwiderhandlung: kein Antrag auf Prüfnummer für Qualitätswein): nicht modelliert, weil
+  es die Zahl der früheren Verstöße braucht.
+* § 61 Abs 1 Z 4 (Verwaltungsübertretung, Geldstrafe bis zu 1 820 €, wenn die Erntemeldung, die Bestandsmeldung oder das Stammdatenblatt „nicht bis zu einem vorgeschriebenen Stichtag“ abgegeben wird): nicht modelliert. Die Vorschrift erfasst nur § 29 Abs 1 und 2, nicht Abs 3 (LVwG Wien VGW-022/056/4185/2022 hat deshalb eingestellt).
+* Die Pflicht der Weinhandelsbetriebe und Winzergenossenschaften (§ 29 Abs 2 Satz 4, Abs 3 Satz 4): nicht modelliert; das Modell rechnet nur Erzeuger und Lagerbesitzer nach Abs 1 bis 3 mit der Schwelle.
+* § 74 Abs 7: die Fassung von § 29 nach BGBl. I Nr. 91/2023 tritt erst mit einer Verordnung in Kraft; diese Fassung ist nicht modelliert. Offen ist, ob dieser
+  Stichtag das Fristende des § 29 ist; die Erntemeldung nach Abs 1 Satz 1 hat keinen Stichtag im Text. Verfolgungsfristen
+  (VStG § 31) nicht geprüft.
+* Das Stammdatenerhebungsblatt: nicht modelliert.
+* § 29 Abs 1 Satz 2 Gemeinde-Abgabe und Verschiebung: nur als offene Lesart oben.
+
+Keine Rechtsauskunft. Siehe README.
+-/
+
+-- Modultabelle: § 29 Abs 1 bis 3 WeinG 2009 | `schwelle_genau_nicht_mehr`, `frist_15_dezember_2026_rechtzeitig`, `frist_15_august_2027_sonntag`, `frist_15_august_2026_samstag`
+
+namespace AustrianLawLean.WeinG.Meldungen
+
+open AustrianLawLean.Grundlagen
+
+/-- Beginn der geltenden Fassung von § 29 (`NOR40181275`). -/
+def fassungBeginn : Datum := ⟨2016, 6, 14⟩
+
+/-- Die Schwelle „mehr als 3 000 Liter“ (§ 29 Abs 1 Satz 2, Abs 2 Satz 2 und Abs 3). -/
+def schwelleLiter : Nat := 3000
+
+/-- Ob die Menge an Wein über der Schwelle „mehr als 3 000 Liter“ liegt. -/
+def mehrAlsSchwelle (liter : Nat) : Bool := decide (schwelleLiter < liter)
+
+/-- Ernte- und Erzeugungsmeldung mit Frist 15. Dezember ist nach § 29 Abs 1 Satz 2 nur für Erzeuger mit mehr als
+    3 000 Liter gewonnenem Wein vorgeschrieben. -/
+def erzeugungsmeldungMitFrist (gewonnenLiter : Nat) : Bool := mehrAlsSchwelle gewonnenLiter
+
+/-- Frist der Ernte- und Erzeugungsmeldung im Jahr `jahr` (§ 29 Abs 1 Satz 2: „bis zum 15. Dezember“). -/
+def ernteFrist (jahr : Nat) : Datum := ⟨jahr, 12, 15⟩
+
+/-- Frist der Bestandsmeldung im Jahr `jahr` (§ 29 Abs 2 Satz 2 und Abs 3: „bis zum 15. August“). -/
+def bestandFrist (jahr : Nat) : Datum := ⟨jahr, 8, 15⟩
+
+/-- Kein Werktag: Samstag (Wochentag 5), Sonntag (6) oder Feiertag (`ARG/Feiertage.lean`). -/
+def nichtWerktag (d : Datum) : Bool := decide (5 ≤ d.wochentag) || ARG.Feiertage.istFeiertag d
+
+/-- Der nächste Werktag ab `d`, nach höchstens `n` Schritten. -/
+def naechsterWerktag : Nat → Datum → Datum
+  | 0, d => d
+  | n + 1, d => if nichtWerktag d then naechsterWerktag n (Datum.folgetag d) else d
+
+/-- Ausgang einer Meldung nach dem Tag des Eingangs. -/
+inductive Ausgang where
+  /-- Der Eingang liegt bis zum Fristende. -/
+  | rechtzeitig
+  /-- Der Eingang liegt nach dem Fristende, auch nach einer möglichen Verschiebung auf den nächsten Werktag. -/
+  | verspaetet
+  /-- Der Eingang liegt nach einem Fristende, das auf einen Nicht-Werktag fällt, und vor dem nächsten Werktag: ob die
+      Verschiebung gilt, sagt der Text nicht. -/
+  | offen
+  deriving DecidableEq, Repr
+
+/-- Ausgang einer Meldung mit Fristende `ende` und Eingang am Tag `eingang`. `stichtag` ist der Tag, an dem die Meldung
+    nach dieser Fassung zu beurteilen ist; liegt er vor dem Beginn der Fassung, ist der Ausgang `offen`. -/
+def ausgang (stichtag ende eingang : Datum) : Ausgang :=
+  if Datum.lt stichtag fassungBeginn then .offen
+  else if Datum.le eingang ende then .rechtzeitig
+  else if Datum.le eingang (naechsterWerktag 6 ende) then .offen
+  else .verspaetet
+
+/-- Ausgang mit Schwelle: ohne mehr als 3 000 Liter nennt der Text keine Frist, also `offen`. -/
+def ausgangMitFrist (gewonnenLiter : Nat) (stichtag ende eingang : Datum) : Ausgang :=
+  if mehrAlsSchwelle gewonnenLiter then ausgang stichtag ende eingang else .offen
+
+/-- Die Schwelle ist eine echte Grenze: 3 000 Liter lösen die Pflicht nicht aus, 3 001 Liter schon. Der Schritt zur
+    nächsten Menge ist der kleinste mögliche. -/
+theorem schwelle_genau_nicht_mehr :
+    mehrAlsSchwelle 3000 = false ∧ mehrAlsSchwelle 3001 = true := by
+  decide
+
+/-- Wer am 15. Dezember 2026 meldet, ist rechtzeitig; am 16. Dezember 2026 (ein Mittwoch, Werktag) ist es zu spät. Mit 3 000 Liter (nicht mehr) ist es `offen`. -/
+theorem frist_15_dezember_2026_rechtzeitig :
+        ausgangMitFrist 3001 ⟨2026, 12, 1⟩ (ernteFrist 2026) ⟨2026, 12, 15⟩ = .rechtzeitig ∧
+    ausgangMitFrist 3001 ⟨2026, 12, 1⟩ (ernteFrist 2026) ⟨2026, 12, 16⟩ = .verspaetet ∧
+    ausgangMitFrist 3000 ⟨2026, 12, 1⟩ (ernteFrist 2026) ⟨2026, 12, 16⟩ = .offen := by
+  decide
+
+/-- Der 15. August 2027 ist ein Sonntag und ein Feiertag. Am 13. August (Freitag) ist die Meldung rechtzeitig, am
+    16. August (erster Werktag danach) ist es `offen`, am 17. August `verspaetet`. -/
+theorem frist_15_august_2027_sonntag :
+    ausgangMitFrist 3001 ⟨2027, 1, 1⟩ (bestandFrist 2027) ⟨2027, 8, 13⟩ = .rechtzeitig ∧
+    ausgangMitFrist 3001 ⟨2027, 1, 1⟩ (bestandFrist 2027) ⟨2027, 8, 16⟩ = .offen ∧
+    ausgangMitFrist 3001 ⟨2027, 1, 1⟩ (bestandFrist 2027) ⟨2027, 8, 17⟩ = .verspaetet := by
+  decide
+
+/-- Der 15. August 2026 ist ein Samstag und ein Feiertag: am 17. August (Montag) `offen`, am 18. August `verspaetet`. -/
+theorem frist_15_august_2026_samstag :
+    ausgangMitFrist 3001 ⟨2026, 1, 1⟩ (bestandFrist 2026) ⟨2026, 8, 14⟩ = .rechtzeitig ∧
+    ausgangMitFrist 3001 ⟨2026, 1, 1⟩ (bestandFrist 2026) ⟨2026, 8, 17⟩ = .offen ∧
+    ausgangMitFrist 3001 ⟨2026, 1, 1⟩ (bestandFrist 2026) ⟨2026, 8, 18⟩ = .verspaetet := by
+  decide
+
+/-- Ein Stichtag vor dem Beginn der Fassung ist offen, auch bei rechtzeitigem Eingang (Beispiel: Frist 15. Dezember 2015,
+    Eingang 10. Dezember 2015). -/
+theorem vor_fassungsbeginn_offen :
+    ausgang ⟨2015, 12, 1⟩ ⟨2015, 12, 15⟩ ⟨2015, 12, 10⟩ = .offen := by
+  decide
+
+/-- Ohne mehr als 3 000 Liter nennt der Text keine Frist: die Bestandsmeldung ist ohne Frist `offen`, nicht verspätet. -/
+theorem frist_ohne_schwelle_offen :
+    ausgangMitFrist 3000 ⟨2027, 1, 1⟩ (bestandFrist 2027) ⟨2027, 9, 1⟩ = .offen := by
+  decide
+
+end AustrianLawLean.WeinG.Meldungen
