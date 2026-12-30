@@ -785,6 +785,7 @@
 | [`ASVG/Bemessungsgrundlage242.lean`](AustrianLawLean/ASVG/Bemessungsgrundlage242.lean) | §§ 241 bis 247a, 251, 251a ASVG (Beitragsgrundlagen, Höchstbeträge, Berichtigung) | `asvg_hoechstbetrag_35fach`, `asvg_berichtigung_voraussetzungen` |
 | [`ASVG/BemessungUnfall.lean`](AustrianLawLean/ASVG/BemessungUnfall.lean) | §§ 178 bis 182, 205 ASVG, Kundmachung BGBl. II Nr. 263/2025, OGH RS0084400, RS0110072, RS0110094 | `festbetraege_2026_aus_2025`, `bemessung_le_hoechst`, `kappung_reihenfolge`, `abs2_hat_vorrang`, `unter_sechs_wochen_vergleichsperson`, `schueler_monoton` |
 | [`ASVG/Berufskrankheit671.lean`](AustrianLawLean/ASVG/Berufskrankheit671.lean) | § 671 Abs 3 ASVG (Berufskrankheiten-Altfälle) | `asvg_altfall_erfasst`, `asvg_altfall_beginn` |
+| [`ASVG/Berufskrankheitenliste.lean`](AustrianLawLean/ASVG/Berufskrankheitenliste.lean) | Anlage 1 ASVG (Berufskrankheiten), § 798 Abs 2, OGH RS0084346, RS0134626 | `asvg_anl1_aufgabe_noetig`, `asvg_anl1_unternehmen`, `asvg_798_altfall` |
 | [`ASVG/Berufsunfaehigkeit273.lean`](AustrianLawLean/ASVG/Berufsunfaehigkeit273.lean) | §§ 270 bis 274 ASVG (Berufsunfähigkeit, Pension, Rehabilitation), OGH RS0084962, RS0130217 | `asvg_berufsschutz_angestellte`, `asvg_berufsunfaehig_wege` |
 | [`ASVG/Bescheid367.lean`](AustrianLawLean/ASVG/Bescheid367.lean) | § 367 ASVG, OGH RS0130606, RS0085557, RS0135222 | `asvg_bescheid_kasse`, `asvg_bescheid_medrehab` |
 | [`ASVG/Bestandsschutz694.lean`](AustrianLawLean/ASVG/Bestandsschutz694.lean) | §§ 677 Abs 2, 689 Abs 4 und 8, 694 Abs 3, 710 Abs 2 ASVG (Bestandsschutz) | `asvg_bestandsschutz694`, `asvg_unstaendige_bleiben` |
@@ -860,6 +861,7 @@
 | [`ASVG/NsVerfolgte500.lean`](AustrianLawLean/ASVG/NsVerfolgte500.lean) | §§ 500 bis 506 ASVG (Begünstigung, Nachentrichtung, Verfahren), OGH RS0085654, RS0083178 | `asvg_502_beitrag_2027`, `asvg_506_ohne_bescheinigung_abs4`, `asvg_506_beginn_nicht_vor_mai_1945` |
 | [`ASVG/PensionRehabilitation300.lean`](AustrianLawLean/ASVG/PensionRehabilitation300.lean) | §§ 300 bis 307h ASVG, OGH RS0084894, RS0116252 | `asvg_reha_nie_anspruch`, `asvg_uebergangsgeld_ohne_reha_geld`, `asvg_vertrauensperson` |
 | [`ASVG/Pensionsanfall86.lean`](AustrianLawLean/ASVG/Pensionsanfall86.lean) | § 86 Abs 3 ASVG (Anfall der Pensionen, Antragsfristen, Aufgabe der Tätigkeit), OGH RS0127739 | `asvg_hinterbliebene_sechs_monate`, `asvg_pension_anfall_monat` |
+| [`ASVG/Pensionsanpassung2023bis2026.lean`](AustrianLawLean/ASVG/Pensionsanpassung2023bis2026.lean) | §§ 775, 783, 790, 807, 814, 815, 823 ASVG (Pensionsanpassungen 2023 bis 2027) | `asvg_anpassung_ohne_sprung`, `asvg_erste_anpassung_je_jahr`, `asvg_anpassung_anteil_bis_grenze` |
 | [`ASVG/Pensionsanpassung2027.lean`](AustrianLawLean/ASVG/Pensionsanpassung2027.lean) | § 823 Abs 1, § 108h Abs 1a ASVG | `an_der_grenze`, `hoechstens_204_44`, `haelfte_bei_stichtag2026` |
 | [`ASVG/Pensionsbonus299a.lean`](AustrianLawLean/ASVG/Pensionsbonus299a.lean) | § 299a ASVG, OGH RS0133765 | `asvg_bonus_40_jahre_hoeher`, `asvg_bonus_monate_deckel`, `asvg_bonus_paar` |
 | [`ASVG/Pensionsinstitut479.lean`](AustrianLawLean/ASVG/Pensionsinstitut479.lean) | §§ 479 bis 489 ASVG, OGH RS0129136 | `asvg_b19_leistungsfaehig`, `asvg_b19_halbe_anpassung`, `asvg_b19_haftung` |
@@ -884,6 +886,7 @@
 | [`ASVG/Teilversicherung7.lean`](AustrianLawLean/ASVG/Teilversicherung7.lean) | §§ 7, 8 ASVG | `asvg_selbstaendige_nur_unfall`, `asvg_kindererziehung_48_monate` |
 | [`ASVG/Traegerzustaendigkeit.lean`](AustrianLawLean/ASVG/Traegerzustaendigkeit.lean) | §§ 23 bis 30 ASVG (Träger, Zuständigkeit, Dachverband), OGH RS0083755, RS0083753 | `asvg_krankenkasse_oegk`, `asvg_drei_monate_bleibt`, `asvg_auva_ausser_z2` |
 | [`ASVG/Uebergang507.lean`](AustrianLawLean/ASVG/Uebergang507.lean) | §§ 507 bis 538z ASVG (Übergangsrecht, soweit noch wirksam) | `asvg_522k_betrag`, `asvg_522_neues_recht` |
+| [`ASVG/Uebergang782bis828.lean`](AustrianLawLean/ASVG/Uebergang782bis828.lean) | §§ 782 und 817 ASVG (Übergangsregeln zur Frauenpension und zu NS-Verfolgten) | `asvg_782_beispiele`, `asvg_817_beginn` |
 | [`ASVG/UebergangPension658.lean`](AustrianLawLean/ASVG/UebergangPension658.lean) | § 256 aF, §§ 658, 669, 695 ASVG, OGH RS0085134, RS0085389 | `asvg_weitergewaehrung_altrecht`, `asvg_erstattung_nur_nicht_beruecksichtigt` |
 | [`ASVG/Uebergangsrente211.lean`](AustrianLawLean/ASVG/Uebergangsrente211.lean) | §§ 211, 212 ASVG, OGH RS0123299, RS0083675 | `asvg_211_deckel`, `asvg_212_stufen`, `asvg_212_anrechnung` |
 | [`ASVG/Ueberweisungsbetrag308.lean`](AustrianLawLean/ASVG/Ueberweisungsbetrag308.lean) | §§ 308 bis 314a ASVG | `asvg_ueberweisung_satz`, `asvg_monate_erloschen`, `asvg_leistungswirksam_61_monate` |

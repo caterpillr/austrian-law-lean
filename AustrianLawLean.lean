@@ -788,6 +788,7 @@ import AustrianLawLean.ASVG.BemessungKrankengeld
 import AustrianLawLean.ASVG.Bemessungsgrundlage242
 import AustrianLawLean.ASVG.BemessungUnfall
 import AustrianLawLean.ASVG.Berufskrankheit671
+import AustrianLawLean.ASVG.Berufskrankheitenliste
 import AustrianLawLean.ASVG.Berufsunfaehigkeit273
 import AustrianLawLean.ASVG.Bescheid367
 import AustrianLawLean.ASVG.Bestandsschutz694
@@ -863,6 +864,7 @@ import AustrianLawLean.ASVG.NeutraleZeiten234
 import AustrianLawLean.ASVG.NsVerfolgte500
 import AustrianLawLean.ASVG.PensionRehabilitation300
 import AustrianLawLean.ASVG.Pensionsanfall86
+import AustrianLawLean.ASVG.Pensionsanpassung2023bis2026
 import AustrianLawLean.ASVG.Pensionsanpassung2027
 import AustrianLawLean.ASVG.Pensionsbonus299a
 import AustrianLawLean.ASVG.Pensionsinstitut479
@@ -887,6 +889,7 @@ import AustrianLawLean.ASVG.Sozialhilfeersatz324
 import AustrianLawLean.ASVG.Teilversicherung7
 import AustrianLawLean.ASVG.Traegerzustaendigkeit
 import AustrianLawLean.ASVG.Uebergang507
+import AustrianLawLean.ASVG.Uebergang782bis828
 import AustrianLawLean.ASVG.UebergangPension658
 import AustrianLawLean.ASVG.Uebergangsrente211
 import AustrianLawLean.ASVG.Ueberweisungsbetrag308
@@ -2439,6 +2442,7 @@ import AustrianLawLean.Fragen.Arzneimittel
 import AustrianLawLean.Fragen.AssoziierteAllaussagen
 import AustrianLawLean.Fragen.AStGStellen
 import AustrianLawLean.Fragen.AsvgAltfaelle
+import AustrianLawLean.Fragen.AsvgRehageldBerufskrankheit
 import AustrianLawLean.Fragen.Asyl
 import AustrianLawLean.Fragen.Aufbewahren
 import AustrianLawLean.Fragen.Aufenthalt

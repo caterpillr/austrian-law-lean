@@ -7,7 +7,7 @@ import AustrianLawLean.VStG.Verjaehrung
 # Aufwertung und Anpassung, Abgabenfreiheit, Strafen und Zuschläge (§§ 108 bis 115 ASVG)
 
 Fassung: RIS, geltende Fassung vom 29. Dezember 2026, CC BY 4.0, ASVG (Gesetzesnummer `10008147`): § 108 (`NOR40248131`), § 108a
-(`NOR40114513`), § 108c (`NOR12093577`), § 108f (`NOR40190813`), § 108g (`NOR40110965`), § 108i (`NOR40248133`), § 108k (`NOR40248132`), § 108l
+(`NOR40114513`), § 108c (`NOR12093577`), § 108f (`NOR40190813`), § 108g (`NOR40110965`), § 108i (`NOR40248133`; 2026 bis 2028 nicht anzuwenden, § 810 Abs 5 `NOR40269758` und § 824 Abs 3 `NOR40279637`), § 108k (`NOR40248132`), § 108l
 (`NOR40021948`), § 109 (`NOR40211062`), § 110 (`NOR40211063`), § 111 (`NOR40223710`), § 111a (`NOR40264385`), § 112 (`NOR40172557`),
 § 112a (`NOR40154295`), § 113 (`NOR40260732`), § 114 (`NOR40206236`), § 115 (`NOR40172567`); Vorfassung zu § 113 `NOR40172558` (historisch).
 § 108 gilt in dieser Fassung bis 31. Dezember 2026 (ab 1. Jänner 2027 die neue, hier nicht gerechnet), § 113 ab 29. März 2024.
@@ -56,6 +56,9 @@ Keine Rechtsauskunft. Siehe README.
 ## Nicht modelliert
 
 * @nicht-modelliert 10008147/p108/abs1: Auftrag an den Bundesminister, die Werte jährlich zu ermitteln und kundzumachen: Behördenpflicht.
+* @nicht-modelliert 10008147/p810/abs3: Geringfügigkeitsgrenze 2026; gerechnet in `ASVG.Pflichtversicherung.grenze2026`.
+* @nicht-modelliert 10008147/p824/abs2: Inkrafttreten anderer Bestimmungen mit 1. Jänner 2027.
+* @nicht-modelliert 10008147/p824/abs2a: Geringfügigkeitsgrenze 2027; gerechnet in `ASVG.Pflichtversicherung.grenze2027`.
 * @nicht-modelliert 10008147/p108/abs3/satz1: Höchstbeitragsgrundlage: gerechnet in `ASVG.Beitragsgrundlage`.
 * @nicht-modelliert 10008147/p108/abs3/satz2: Dieselbe Höchstbeitragsgrundlage der Folgejahre.
 * @nicht-modelliert 10008147/p108/abs3/satz3: Rundung der Höchstbeitragsgrundlage, in `ASVG.Beitragsgrundlage`.
@@ -167,17 +170,34 @@ inductive KrankenLeistung where
   | krankengeldAlvg41
   deriving DecidableEq, Repr
 
-/-- § 108i: Wird die Bemessungsgrundlage zum 1. Jänner mit dem Anpassungsfaktor vervielfacht? Wenn der Bemessungszeitraum im Vorjahr liegt; Krankengeld nur
-    nach Satzung, nicht nach § 141 Abs 5 und § 41 Abs 1 AlVG.
+/-- § 108i mit § 774 Satz 2, § 810 Abs 5 und § 824 Abs 3: Wird die Bemessungsgrundlage zum 1. Jänner des Jahres `jahr` mit dem Anpassungsfaktor
+    vervielfacht? Die Anpassung erfolgt erstmalig zum 1. Jänner 2023 (vorher `none`: hier nicht gerechnet); 2026 und 2027 (§ 810 Abs 5) und 2028 (§ 824 Abs 3) ist § 108i
+    nicht anzuwenden. Sonst: wenn der Bemessungszeitraum im Vorjahr liegt; Krankengeld nur nach Satzung, nicht nach § 141 Abs 5 und § 41 Abs 1 AlVG.
     @key 10008147/p108i/abs1/satz1
     @key 10008147/p108i/abs1/satz2
-    @key 10008147/p108i/abs2 -/
-def angepasst (art : KrankenLeistung) (bemessungImVorjahr satzungKg : Bool) : Bool :=
-  bemessungImVorjahr && (match art with
+    @key 10008147/p108i/abs2
+    @key 10008147/p774/t1/satz2
+    @key 10008147/p810/abs5
+    @key 10008147/p824/abs3 -/
+def angepasst (jahr : Nat) (art : KrankenLeistung) (bemessungImVorjahr satzungKg : Bool) : Option Bool :=
+  if jahr < 2023 then none
+  else if jahr = 2026 ∨ jahr = 2027 ∨ jahr = 2028 then some false
+  else some (bemessungImVorjahr && (match art with
     | .rehageld => true
     | .wiedereingliederungsgeld => true
     | .krankengeld => satzungKg
-    | _ => false)
+    | _ => false))
+
+/-- **Satz (Aussetzung 2026 bis 2028):** Für jede Leistung und jede Eingabe: 2026, 2027 und 2028 wird nicht angepasst. -/
+theorem asvg_108i_ausgesetzt (art : KrankenLeistung) (v s : Bool) :
+    angepasst 2026 art v s = some false ∧ angepasst 2027 art v s = some false ∧ angepasst 2028 art v s = some false := by
+  simp [angepasst]
+
+/-- Beispiele: vor und nach der Aussetzung wird angepasst. -/
+theorem asvg_108i_grenzjahre :
+    angepasst 2022 .rehageld true false = none ∧ angepasst 2023 .rehageld true false = some true ∧
+    angepasst 2025 .rehageld true false = some true ∧ angepasst 2029 .rehageld true false = some true ∧
+    angepasst 2025 .krankengeld true false = some false ∧ angepasst 2025 .rehageld false true = some false := by decide
 
 /-! ## Abgabenfreiheit (§§ 109, 110) -/
 
@@ -438,10 +458,10 @@ theorem asvg_richtwert_und_renten :
     richtwert [30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30] = some 1030 ∧ richtwert [30] = none ∧
     richtwert [-10, -10, -10, -10, -10, -10, -10, -10, -10, -10, -10, -10] = some 990 ∧
     renteNachAnpassung true 100000 5000 1029 = 107900 ∧ renteNachAnpassung false 100000 5000 1029 = 105000 ∧
-    bemessungFortgeschrieben 100000 [1029, 1030] = 105987 ∧ angepasst .rehageld true false = true ∧
-    angepasst .wiedereingliederungsgeld true false = true ∧ angepasst .krankengeld true true = true ∧
-    angepasst .krankengeld true false = false ∧ angepasst .krankengeld141Abs5 true true = false ∧
-    angepasst .krankengeldAlvg41 true true = false ∧ angepasst .rehageld false true = false := by
+    bemessungFortgeschrieben 100000 [1029, 1030] = 105987 ∧ angepasst 2025 .rehageld true false = some true ∧
+    angepasst 2025 .wiedereingliederungsgeld true false = some true ∧ angepasst 2025 .krankengeld true true = some true ∧
+    angepasst 2025 .krankengeld true false = some false ∧ angepasst 2025 .krankengeld141Abs5 true true = some false ∧
+    angepasst 2025 .krankengeldAlvg41 true true = some false ∧ angepasst 2025 .rehageld false true = some false := by
   refine ⟨by decide, by decide, by decide, by decide, by decide, by decide, by decide, by decide, by decide, by decide, by decide,
     by decide, by decide⟩
 

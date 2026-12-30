@@ -683,7 +683,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/ASVG/BemessungUnfall.lean"
+        "AustrianLawLean/ASVG/BemessungUnfall.lean",
+        "AustrianLawLean/ASVG/Pensionsanpassung2023bis2026.lean"
       ],
       "notiz": "Abs 1 Satz 1 zitiert: Sonderregel der Pensionserhöhung 2026"
     },
@@ -11207,6 +11208,147 @@
       "hash_stand": "2026-12-30",
       "dateien": [
         "AustrianLawLean/ASVG/Anwendungsregeln718.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "775",
+      "dokumentnummer": "NOR40248142",
+      "hash": "sha256:23ad72b99a7c6947e9e98a9da94dc74b0cbc0a5821707bbd9ccaea47d98a6a3c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/ASVG/Pensionsanpassung2023bis2026.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "783",
+      "dokumentnummer": "NOR40252086",
+      "hash": "sha256:82f8c8a3fe7ed1a87fdd8e65b49fe02652f977e574c52400c428822ac4b9ab71",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/ASVG/Pensionsanpassung2023bis2026.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "790",
+      "dokumentnummer": "NOR40256478",
+      "hash": "sha256:a292b1a7d432e751c17989e7a3be639935a02c17633c86e569dc9007a408cc76",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/ASVG/Pensionsanpassung2023bis2026.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "807",
+      "dokumentnummer": "NOR40265291",
+      "hash": "sha256:2afcb30db8316e288363cceb4f966d7d13594e29e1c52b753fb75b4966a63eac",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/ASVG/Pensionsanpassung2023bis2026.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "815",
+      "dokumentnummer": "NOR40272325",
+      "hash": "sha256:79dce9337251a5a53e93e0e2f6bcd95b8091090b0a28bf822ac3bedc801f7e4b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/ASVG/Pensionsanpassung2023bis2026.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "Anl.",
+      "nummer": "1",
+      "dokumentnummer": "NOR40264384",
+      "dateien": [
+        "AustrianLawLean/ASVG/Berufskrankheitenliste.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "798",
+      "dokumentnummer": "NOR40260729",
+      "hash": "sha256:80ba3cf38a9609c14c12dd937dba6756942eb61d84a67649350112f2bea2bc8f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/ASVG/Berufskrankheitenliste.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "803",
+      "dokumentnummer": "NOR40264383",
+      "hash": "sha256:c6c6ec386e60f478e43d02610c375cc457b6b5d2138d56ba6afc96479265dcb0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/ASVG/Berufskrankheitenliste.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "782",
+      "dokumentnummer": "NOR40251094",
+      "hash": "sha256:3267ca973ff5ffcc55b17cad39c854a7abdf5f58ce17199286f22f0d91a97e1c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/ASVG/Uebergang782bis828.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "817",
+      "dokumentnummer": "NOR40275011",
+      "hash": "sha256:c40c2178091f48494b777baacdbd5047b30f6cca69e8b720e1ae32d8119e2d8b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/ASVG/Uebergang782bis828.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "795",
+      "dokumentnummer": "NOR40259079",
+      "hash": "sha256:cf9bf19f33bb5c5efdd6b7a0f10dc3867c76eeae06b885a99216978173171aac",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/ASVG/Ecard31a.lean",
+        "AustrianLawLean/ASVG/Uebergang782bis828.lean"
       ]
     }
   ],

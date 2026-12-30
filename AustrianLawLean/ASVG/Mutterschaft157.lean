@@ -214,7 +214,8 @@ structure Sonder where
 /-- § 163 Abs 1: Sonderwochengeld in Karenz ohne Wochengeldanspruch, wenn er ohne Karenz bestünde, oder wenn nach der Geburt des Kindes
     ein Anspruch aus der Selbstversicherung nach § 19a bestand. § 163 gilt, wenn der Zeitpunkt nach § 120 Z 3 (`eintritt`) nach dem
     31. August 2022 liegt (§ 800 Abs 1 ASVG, rückwirkend); davor gab es die Leistung nicht.
-    @key 10008147/p163/abs1 -/
+    @key 10008147/p163/abs1
+    @key 10008147/p800/abs1 -/
 def sonderwochengeld (s : Sonder) (eintritt : Datum) : Wertung :=
   if !(⟨2022, 8, 31⟩ : Datum).lt eintritt || !s.karenz || s.wochengeldAnspruch then nein
   else oder s.ohneKarenzAnspruch s.anspruchNachSelbstversicherung

@@ -103,13 +103,17 @@ inductive Pauschale where
 
 /-- Ab 1. 1. 2026 gilt die alte Festsetzung weiter, bis für den Erwerbszweig neu festgesetzt ist; davor ist die frühere Fassung
     nicht gerechnet (keine Angabe). Die zweite Eingabe ist der Tag, ab dem die neue Festsetzung gilt.
-    @key p44/abs3/satz1 -/
+    @key p44/abs3/satz1
+    @key p816/abs2 -/
 def pauschaleMassgeblich (tag : Datum) (neuSeit : Option Datum) : Option Pauschale :=
   if Datum.lt tag ⟨2026, 1, 1⟩ then none
   else if neuSeit.any (fun n => Datum.le n tag) then some .neueFestsetzung else some .alteFestsetzung
 
 /-- § 816 Abs 3: Verjährt das Recht, Beiträge auf Trinkgeld über den alten Pauschalbeträgen festzustellen, mit 1. 1. 2026? Ja,
-    wenn bis 30. 9. 2026 neue Pauschalbeträge verlautbart wurden, sonst nicht. -/
+    wenn bis 30. 9. 2026 neue Pauschalbeträge verlautbart wurden, sonst nicht.
+    @key p816/abs3/satz1
+    @key p816/abs3/satz2
+    @key p816/abs3/satz3 -/
 def verjaehrtUeberschreitenderTrinkgeld (verlautbart : Option Datum) : Bool :=
   verlautbart.any (fun v => Datum.le v ⟨2026, 9, 30⟩)
 
