@@ -69,7 +69,7 @@ theorem frage_zivildienst_dauer :
 /-! ## Wehrdienstreform: Dauer und Geld ab 2027 -/
 
 open WG.Grundwehrdienst in
-/-- **Frage:** Sie werden 2027 zum ersten Mal für tauglich befunden. Wie lange dauert Ihr Wehrdienst? **Antwort:** Sieben oder neun Monate:
+/-- **Frage:** Sie werden 2027 in Österreich zum ersten Mal für tauglich befunden. Wie lange dauert Ihr Wehrdienst? **Antwort:** Sieben oder neun Monate:
     sechs Monate Grundwehrdienst und danach als Zeitsoldat einen Monat, wenn Sie für eine Funktion in der Einsatzorganisation in Betracht
     kommen, sonst drei (§ 23 Abs 1 und 2 WG 2001). Im ersten Fall kommen 60 Tage Milizübungen dazu (§ 23 Abs 3). Über die Dauer werden Sie
     bis zum Ende des dritten Monats benachrichtigt. -/
@@ -79,7 +79,7 @@ theorem frage_wehrdienst_dauer_neu :
   decide +kernel
 
 open WG.Grundwehrdienst in
-/-- **Frage:** Sie waren schon 2026 tauglich und rücken erst 2028 ein. Gelten die neuen sieben oder neun Monate für Sie? **Antwort:** Nein,
+/-- **Frage:** Sie waren in Österreich schon 2026 tauglich und rücken erst 2028 ein. Gelten die neuen sieben oder neun Monate für Sie? **Antwort:** Nein,
     Sie leisten sechs Monate Grundwehrdienst ohne verpflichtenden Zeitsoldaten; es zählt, wann Sie zum ersten Mal tauglich waren
     (§ 61 Abs 38 WG 2001). -/
 theorem frage_wehrdienst_tauglich_2026 :
@@ -87,7 +87,7 @@ theorem frage_wehrdienst_tauglich_2026 :
   decide +kernel
 
 open HGG.Bezuege in
-/-- **Frage:** Sie werden 2027 erstmals tauglich. Wie viel Geld bekommen Sie im Monat als Grundwehrdiener? **Antwort:** Etwa 1 000 Euro
+/-- **Frage:** Sie werden 2027 in Österreich erstmals tauglich. Wie viel Geld bekommen Sie im Monat als Grundwehrdiener? **Antwort:** Etwa 1 000 Euro
     (Monatsgeld und Grundvergütung, 28,4 Prozent des Referenzbetrags; beim Betrag vom Juli 2026 sind das 1 000,35 Euro; der für 2027 steht
     noch nicht fest). Wer schon vor 2027 tauglich war, bekommt nach altem Recht 625,57 Euro (§§ 3, 5 und 61 Abs 21 HGG 2001). -/
 theorem frage_grundwehrdienst_geld_neu :
@@ -109,7 +109,7 @@ theorem frage_kuendigung_nach_mitteilung :
   decide
 
 open APSG.Kuendigungsschutz in
-/-- **Frage:** Mein Grundwehrdienst endet am 31. Dezember 2027 (Sie waren schon 2026 tauglich und müssen nicht anschließend als Zeitsoldat
+/-- **Frage:** Mein Grundwehrdienst in Österreich endet am 31. Dezember 2027 (Sie waren schon 2026 tauglich und müssen nicht anschließend als Zeitsoldat
     dienen). Bin ich bis einschließlich 31. Jänner 2028
     vor Kündigung geschützt? **Antwort:** Ja, der Schutz endet bei einem Grundwehrdienst von sechs Monaten
     einen Monat nach dessen Beendigung (§ 13 Abs 1 Z 4 APSG). -/

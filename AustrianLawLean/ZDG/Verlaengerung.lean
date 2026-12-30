@@ -64,6 +64,27 @@ der Verordnung. Wird die Verordnung erst ein Jahr später erlassen, weicht der B
 
 ## Nicht modelliert
 
+* @nicht-modelliert 10005603/p1/t1: Zivildiensterklärung, siehe `ZDG.Zivildiensterklaerung`.
+* @nicht-modelliert 10005603/p1/z1: Gewissensgründe als Inhalt der Erklärung, siehe `ZDG.Zivildiensterklaerung`.
+* @nicht-modelliert 10005603/p1/z2: Zivildienstwille als Inhalt der Erklärung, siehe `ZDG.Zivildiensterklaerung`.
+* @nicht-modelliert 10005603/p1/abs2: Ausübung und Ruhen des Rechts, siehe `ZDG.Zivildiensterklaerung`.
+* @nicht-modelliert 10005603/p1/abs3: Form und Ausschluss der Erklärung, siehe `ZDG.Zivildiensterklaerung`.
+* @nicht-modelliert 10005603/p1/abs4: Befreiung von der Wehrpflicht, siehe `ZDG.Zivildiensterklaerung`.
+* @nicht-modelliert 10005603/p1/abs5/satz1-3: Zivildienst außerhalb des Bundesheeres und Geldansprüche, Einleitung zur Dauer.
+* @nicht-modelliert 10005603/p1/abs5a/satz3: Verweis auf § 7b.
+* @nicht-modelliert 10005603/p1/abs6/satz2: keine zusätzliche Teilung nach § 7 Abs 3.
+* @nicht-modelliert 10005603/p1/abs7/satz2-3: Träger des zweiten Teils und Festlegung im Zuweisungsbescheid.
+* @nicht-modelliert 10005603/p7b/abs2: Anschluss und Ausbildung während der Verlängerung, ohne Zahl.
+* @nicht-modelliert 10005603/p7b/abs3: Entscheidung durch Bescheid und Stellung der verlängerten Dienstzeit.
+* @nicht-modelliert 10005603/p7b/abs4/satz2: Wirksamkeit des Widerrufs; `widerrufMoeglich` prüft nur den Zeitpunkt.
+* @nicht-modelliert 10005603/p7b/abs5/satz3-4: Ansprüche nach Wirksamkeit der Kündigung.
+* @nicht-modelliert 10005603/p12c/abs1: Freiwilligendienst statt Zivildienst, gerechnet in `ZDG.Freiwilligendienst`.
+* @nicht-modelliert 10005603/p12c/abs2: Zertifikat und Anrechnung, gerechnet in `ZDG.Freiwilligendienst`.
+* @nicht-modelliert 10005603/p12c/abs3: Verordnungsermächtigung und Zahl 590, ohne Folge im Modell.
+* @nicht-modelliert 10005603/p12c/abs4/satz2: Zuweisung noch nicht Zugewiesener.
+* @nicht-modelliert 10005603/p12c/abs4/satz3: Träger der Ersatzleistung.
+* @nicht-modelliert 10005603/p12c/abs4/satz5: Ansprüche während der Ersatzleistung.
+* @nicht-modelliert 10005603/p12c/abs5/satz1: Verpflichtung zur Ersatzleistung.
 * Die Verordnung selbst, ihr Zeitpunkt und die Zählung der Grundwehrdiener.
 * § 7b Abs 2 (Anschluss, Ausbildung), Entscheidung durch Bescheid (Abs 3 Satz 1), Folgen der Kündigung für Ansprüche (Abs 5
   Satz 3 und 4).
@@ -92,33 +113,47 @@ def abAusZaehljahr (jahr antretende : Nat) : Option Datum :=
   if unterschritten antretende then some ⟨jahr + 2, 1, 1⟩ else none
 
 /-- § 1 Abs 5 Z 1: Verlängert sich der ordentliche Zivildienst bei diesem Zuweisungstermin? `verlaengerungAb` ist der erste
-    Zuweisungstermin, ab dem die durch Verordnung festgestellte Verlängerung gilt (`none`: keine Verordnung). -/
+    Zuweisungstermin, ab dem die durch Verordnung festgestellte Verlängerung gilt (`none`: keine Verordnung).
+    @key 10005603/p1/abs5/z1 -/
 def verlaengert (verlaengerungAb : Option Datum) (zuweisung : Datum) : Bool :=
   match verlaengerungAb with
   | none => false
   | some ab => !Datum.lt zuweisung ab
 
-/-- § 1 Abs 5a: Darf der Zivildienst auf Antrag um zwei Monate länger geleistet werden? Ja für Dienste nach Abs 5 Z 1, die sich nicht
-    schon verlängern und ab dem 29. Dezember 2026 laufen. -/
-def freiwilligeVerlaengerungMoeglich (verlaengerungAb : Option Datum) (zuweisung heute : Datum) : Bool :=
-  !Datum.lt heute abNovelle2026 && !verlaengert verlaengerungAb zuweisung
+/-- § 1 Abs 5a mit § 7b Abs 1: Ist eine freiwillige Verlängerung ausgeschlossen? `.nein`: vor dem 29. Dezember 2026, bei Diensten,
+    die sich schon nach Abs 5 Z 1 verlängern, bei Antritt vor 2006 (Abs 5 Z 2) oder bei Verfügung durch die Zivildienstkommission
+    (Z 3), und wenn für den Antrag am Tag `heute` die Frist von drei Monaten vor `ende` (letzter Diensttag) abgelaufen ist. Sonst
+    `.offen`: Antrag, Zustimmung des Rechtsträgers und Bescheid sind noch nötig, ein Recht folgt daraus nicht.
+    @key 10005603/p1/abs5a/satz1-2
+    @key 10005603/p1/abs5/z2
+    @key 10005603/p1/abs5/z3 -/
+def freiwilligeVerlaengerung (verlaengerungAb : Option Datum) (antritt zuweisung heute ende : Datum) (kommissionVerfuegt : Bool) :
+    Wertung :=
+  if Datum.lt heute abNovelle2026 || verlaengert verlaengerungAb zuweisung || Datum.lt antritt ⟨2006, 1, 1⟩ || kommissionVerfuegt ||
+      Datum.lt ende (Datum.plusMonate heute 3) then .nein
+  else .offen
 
 /-- § 7b Abs 1: Ist der Antrag spätestens drei Monate vor Ablauf des ordentlichen Zivildienstes (`ende`: letzter Diensttag) und mit
     Zustimmung des Rechtsträgers eingebracht? **Lesart:** drei Monate vorwärts vom Antragstag (§ 903 ABGB-Zählung), keine
-    Verschiebung. -/
+    Verschiebung.
+    @key 10005603/p7b/t1 -/
 def antragZulaessig (antrag ende : Datum) (zustimmungRechtstraeger : Bool) : Bool :=
   zustimmungRechtstraeger && !Datum.lt ende (Datum.plusMonate antrag 3)
 
 /-- § 7b Abs 4: Kann der Antrag noch widerrufen werden? Bis zum Beginn der verlängerten Dienstzeit (`beginn`: ihr erster Tag).
-    **Lesart:** der erste Tag selbst zählt nicht mehr dazu. -/
+    **Lesart:** der erste Tag selbst zählt nicht mehr dazu.
+    @key 10005603/p7b/abs4/satz1 -/
 def widerrufMoeglich (heute beginn : Datum) : Bool := Datum.lt heute beginn
 
 /-- § 7b Abs 5: Die Kündigung der verlängerten Dienstzeit wirkt mit Ablauf des Tages der Einbringung; anlasslos. Bestehen am Tag
-    `tag` nach einer Kündigung vom Tag `eingebracht` noch Dienstpflichten? -/
+    `tag` nach einer Kündigung vom Tag `eingebracht` noch Dienstpflichten?
+    @key 10005603/p7b/abs5/satz1-2 -/
 def dienstpflichtNachKuendigung (eingebracht tag : Datum) : Bool := !Datum.lt eingebracht tag
 
 /-- § 1 Abs 6 und 7: Teile der Dauer in Monaten, wenn die Teilung zu gewähren ist. Nur bei verlängertem (elfmonatigem) Dienst, auf
-    Antrag vor der Zuweisung mit gleichzeitig eingebrachter Zustimmung der Einrichtung. -/
+    Antrag vor der Zuweisung mit gleichzeitig eingebrachter Zustimmung der Einrichtung.
+    @key 10005603/p1/abs6/satz1
+    @key 10005603/p1/abs7/satz1 -/
 def teilung (verlaengerungAb : Option Datum) (zuweisung : Datum) (antragVorZuweisung zustimmung : Bool) : Option (Nat × Nat) :=
   if verlaengert verlaengerungAb zuweisung && antragVorZuweisung && zustimmung then some (9, 2) else none
 
@@ -137,14 +172,19 @@ theorem kuendigung_beidseitig :
     dienstpflichtNachKuendigung ⟨2027, 3, 1⟩ ⟨2027, 3, 1⟩ = true ∧
     dienstpflichtNachKuendigung ⟨2027, 3, 1⟩ ⟨2027, 3, 2⟩ = false := by decide
 
-/-- Beispiele: Verlängerung beidseitig am Termin; freiwillig ab 29. 12. 2026, nicht am Tag davor und nicht zusätzlich zur
-    verpflichtenden; Antrag genau drei Monate vor dem Ende, einen Tag später nicht, ohne Zustimmung nie; Widerruf bis zum Vortag;
+/-- Beispiele: Verlängerung beidseitig am Termin; freiwillig ab 29. 12. 2026 möglich (`offen`), nicht am Tag davor, nicht zusätzlich
+    zur verpflichtenden, nicht bei Antritt vor 2006 oder Kommissionsverfügung, nicht nach Ende der Antragsfrist; Antrag genau drei Monate vor dem Ende, einen Tag später nicht, ohne Zustimmung nie; Widerruf bis zum Vortag;
     Teilung 9 und 2 nur mit Antrag und Zustimmung. -/
 example :
     verlaengert (some ⟨2029, 1, 1⟩) ⟨2028, 12, 31⟩ = false ∧ verlaengert (some ⟨2029, 1, 1⟩) ⟨2029, 1, 1⟩ = true ∧
-    freiwilligeVerlaengerungMoeglich none ⟨2027, 1, 1⟩ ⟨2026, 12, 29⟩ = true ∧
-    freiwilligeVerlaengerungMoeglich none ⟨2027, 1, 1⟩ ⟨2026, 12, 28⟩ = false ∧
-    freiwilligeVerlaengerungMoeglich (some ⟨2029, 1, 1⟩) ⟨2029, 1, 1⟩ ⟨2029, 3, 1⟩ = false ∧
+    freiwilligeVerlaengerung none ⟨2027, 1, 4⟩ ⟨2027, 1, 4⟩ ⟨2026, 12, 29⟩ ⟨2027, 9, 30⟩ false = .offen ∧
+    freiwilligeVerlaengerung none ⟨2027, 1, 4⟩ ⟨2027, 1, 4⟩ ⟨2026, 12, 28⟩ ⟨2027, 9, 30⟩ false = .nein ∧
+    freiwilligeVerlaengerung (some ⟨2029, 1, 1⟩) ⟨2029, 1, 1⟩ ⟨2029, 1, 1⟩ ⟨2029, 3, 1⟩ ⟨2029, 11, 30⟩ false = .nein ∧
+    freiwilligeVerlaengerung none ⟨2006, 1, 1⟩ ⟨2006, 1, 1⟩ ⟨2027, 1, 4⟩ ⟨2027, 9, 30⟩ false = .offen ∧
+    freiwilligeVerlaengerung none ⟨2005, 12, 31⟩ ⟨2005, 12, 31⟩ ⟨2027, 1, 4⟩ ⟨2027, 9, 30⟩ false = .nein ∧
+    freiwilligeVerlaengerung none ⟨2027, 1, 4⟩ ⟨2027, 1, 4⟩ ⟨2027, 1, 4⟩ ⟨2027, 9, 30⟩ true = .nein ∧
+    freiwilligeVerlaengerung none ⟨2027, 1, 4⟩ ⟨2027, 1, 4⟩ ⟨2027, 6, 30⟩ ⟨2027, 9, 30⟩ false = .offen ∧
+    freiwilligeVerlaengerung none ⟨2027, 1, 4⟩ ⟨2027, 1, 4⟩ ⟨2027, 7, 1⟩ ⟨2027, 9, 30⟩ false = .nein ∧
     antragZulaessig ⟨2027, 6, 30⟩ ⟨2027, 9, 30⟩ true = true ∧ antragZulaessig ⟨2027, 7, 1⟩ ⟨2027, 9, 30⟩ true = false ∧
     antragZulaessig ⟨2027, 6, 30⟩ ⟨2027, 9, 30⟩ false = false ∧
     widerrufMoeglich ⟨2027, 9, 30⟩ ⟨2027, 10, 1⟩ = true ∧ widerrufMoeglich ⟨2027, 10, 1⟩ ⟨2027, 10, 1⟩ = false ∧
@@ -155,12 +195,15 @@ example :
 /-! ## Ehrenamtliche Ersatzleistung bei elf Monaten (§ 12c Abs 4 und 5) -/
 
 /-- § 12c Abs 4: Ist die Vereinbarung über die 400 Stunden rechtzeitig vorgelegt (bis zum Beginn des sechsten Monats ab `beginn`)?
-    **Lesart:** Der erste Tag des sechsten Monats zählt noch. -/
+    **Lesart:** Der erste Tag des sechsten Monats zählt noch.
+    @key 10005603/p12c/abs4/satz1 -/
 def ersatzVorlageRechtzeitig (beginn vorlage : Datum) : Bool := !Datum.lt (Datum.plusMonate beginn 5) vorlage
 
 /-- § 12c Abs 4 und 5: Monate, die noch als ordentlicher Zivildienst zu leisten sind. Bei Auflösung der Vereinbarung oder nach fünf
     Jahren ohne Nachweis zwei; mit Nachweis keine; solange die fünf Jahre laufen und nichts vorliegt, ist die Verpflichtung gehemmt
-    und noch nicht entschieden (`none`). -/
+    und noch nicht entschieden (`none`).
+    @key 10005603/p12c/abs4/satz4
+    @key 10005603/p12c/abs5/satz2-3 -/
 def nachzuholendeMonate (nachgewiesen aufgeloest fristAbgelaufen : Bool) : Option Nat :=
   if aufgeloest then some 2
   else if nachgewiesen then some 0

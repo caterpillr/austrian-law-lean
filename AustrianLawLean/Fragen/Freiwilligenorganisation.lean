@@ -42,11 +42,12 @@ theorem frage_staatspreis :
 
 /-- **Frage:** Sie fragen nach dem Geld für den Freiwilligendienst im Ausland. Sah das Gesetz 2022 weniger als drei Millionen Euro im
     Jahr vor?
-    **Antwort:** Ja. Damals standen 1,2 Millionen Euro im Gesetz. Drei Millionen standen dort ab dem 1. September 2023. Ab 2027
-    sind es 3,45 Millionen. -/
+    **Antwort:** Ja. Damals standen 1,2 Millionen Euro im Gesetz. Drei Millionen standen dort ab dem 1. September 2023. 2027 und 2028
+    sind es 3,45 Millionen, ab 2029 sind es 3,9 Millionen. -/
 theorem frage_auslandsdienst_2022 :
     zuwendungCent .auslandsdienst ⟨2022, 6, 1⟩ none = some 120000000 ∧
     zuwendungCent .auslandsdienst ⟨2026, 1, 1⟩ none = some 300000000 ∧
+    zuwendungCent .auslandsdienst ⟨2029, 1, 1⟩ none = some 390000000 ∧
     zuwendungCent .auslandsdienst ⟨2027, 1, 1⟩ none = some 345000000 := by decide
 
 open FreiwG.Rat in

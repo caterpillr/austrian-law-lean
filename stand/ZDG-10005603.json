@@ -19,7 +19,7 @@
         "AustrianLawLean/ZDG/Verlaengerung.lean",
         "AustrianLawLean/ZDG/Zivildiensterklaerung.lean"
       ],
-      "notiz": "Abs 1 bis 5; künftige Fassung (datum 2028-01-01) unverändert",
+      "notiz": "Abs 1 bis 7 (Fassung seit 29. Dezember 2026)",
       "historisch": [
         "NOR40249159"
       ]
@@ -123,7 +123,7 @@
         "AustrianLawLean/ZDG/Freiwilligendienst.lean",
         "AustrianLawLean/ZDG/Verlaengerung.lean"
       ],
-      "notiz": "Verfassungsbestimmung; Abs 1 Z 1 und Abs 2 modelliert",
+      "notiz": "Verfassungsbestimmung; Abs 1 und 2 (ZDG.Freiwilligendienst), Abs 4 und 5 (ZDG.Verlaengerung) modelliert",
       "historisch": [
         "NOR40176866"
       ]

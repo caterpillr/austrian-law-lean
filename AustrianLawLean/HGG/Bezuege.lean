@@ -181,7 +181,8 @@ Kalendermonat dieser Ausbildung“ (§ 5 Abs 3), nicht für jeden Monat der Frei
   die Freiwilligenprämie nach § 5 Abs 2 in der Fassung ab 1. 1. 2023); alle Beispiele liegen nach dem 1. 1. 2023.
 * Die Höhe der Fahrtkostenvergütung nach der Reisegebührenvorschrift (§ 7 Abs 1 letzter Satz), die Gebiete ohne
   Massenbeförderungsmittel (§ 7 Abs 1 Z 2, § 8 Abs 5), die Netzkarte (§ 8a), der Ersatz nach § 8 Abs 4.
-* Vom Wehrdienstreformgesetz nur § 5 und § 61 Abs 21; die Änderungen zum Zeitsoldaten in §§ 3, 6, 9b, 24, 52 und 56 nicht.
+* Vom Wehrdienstreformgesetz nur § 5 und § 61 Abs 21; §§ 3, 6 und 9b stehen in `HGG.Besoldung`, die Änderungen in §§ 24, 52
+  und 56 sind nicht modelliert.
 * Der Zivildienst selbst (Zuschläge nach § 25a Abs 2 Z 2 ZDG, Verpflegung, Wohnkosten): Verglichen wird nur die
   Grundvergütung.
 
@@ -397,38 +398,43 @@ inductive Praemien where
 
 /-- Der Monatsbezug eines Grundwehrdieners für einen vollen Kalendermonat (Cent): Monatsgeld (§ 3 Abs 1), Grundvergütung
     oder im Einsatz die erhöhte Grundvergütung (§ 5 Abs 1 Z 1 und 2), dazu die Prämien (§ 5 Abs 2 und 3; mit
-    `.freiwilligenUndKader` ein Monat der vorbereitenden Milizausbildung, Lesart (7)). Ohne Dienstgradzulage (§ 4). -/
-def monatsbezug (f : Feststellung) (einsatz : Bool) (p : Praemien) : Nat :=
-  f.monatsgeld + (if einsatz then f.erhoehteGrundverguetung else f.grundverguetung) +
-    (match p with
-     | .keine => 0
-     | .freiwilligen => f.freiwilligenpraemie
-     | .freiwilligenUndKader => f.freiwilligenpraemie + f.kaderausbildungspraemie)
+    `.freiwilligenUndKader` ein Monat der vorbereitenden Milizausbildung, Lesart (7)). Ohne Dienstgradzulage (§ 4). `none`: ab 2027
+    erstmals tauglich (§ 61 Abs 21), dann gilt `monatsbezugNach`. -/
+def monatsbezug (erstmalsTauglich : Datum) (f : Feststellung) (einsatz : Bool) (p : Praemien) : Option Nat :=
+  if WG.Grundwehrdienst.altesRecht erstmalsTauglich then
+    some (f.monatsgeld + (if einsatz then f.erhoehteGrundverguetung else f.grundverguetung) +
+      (match p with
+       | .keine => 0
+       | .freiwilligen => f.freiwilligenpraemie
+       | .freiwilligenUndKader => f.freiwilligenpraemie + f.kaderausbildungspraemie))
+  else none
 
 /-- Beträge ab 1. 7. 2026: 625,57 € ohne Prämien, 1 410,70 € mit beiden Prämien, 1 013,38 € im Einsatz; sechs volle Monate
     ohne Prämien 3 753,42 €. -/
 theorem monatsbezug_2026 :
-    monatsbezug feststellung2026 false .keine = 62557 ∧
-    monatsbezug feststellung2026 false .freiwilligen = 114899 ∧
-    monatsbezug feststellung2026 false .freiwilligenUndKader = 141070 ∧
-    monatsbezug feststellung2026 true .keine = 101338 ∧
-    6 * monatsbezug feststellung2026 false .keine = 375342 := by decide
+    monatsbezug ⟨2026, 3, 2⟩ feststellung2026 false .keine = some 62557 ∧
+    monatsbezug ⟨2026, 3, 2⟩ feststellung2026 false .freiwilligen = some 114899 ∧
+    monatsbezug ⟨2026, 3, 2⟩ feststellung2026 false .freiwilligenUndKader = some 141070 ∧
+    monatsbezug ⟨2026, 3, 2⟩ feststellung2026 true .keine = some 101338 ∧
+    monatsbezug ⟨2027, 1, 1⟩ feststellung2026 false .keine = none ∧
+    monatsbezug ⟨2026, 12, 31⟩ feststellung2026 false .keine = some 62557 := by decide +kernel
 
 /-- Nach dem Gesetz bringt der Einsatz für jeden Bezugsansatz nie weniger, weil 20,31 vH mehr ist als 9,3 vH (für die
     Beträge der Verordnungen folgt das mit `verordnungen_nachgerechnet`, siehe das Beispiel unten). -/
-theorem einsatz_nie_weniger (r : Nat) (p : Praemien) :
-    monatsbezug (ausGesetz r) false p ≤ monatsbezug (ausGesetz r) true p := by
-  simp only [monatsbezug, ausGesetz, betrag, rundeKaufm, satzGrundverguetung, satzErhoehteGrundverguetung,
-    Bool.false_eq_true, ↓reduceIte]
+theorem einsatz_nie_weniger (t : Datum) (r : Nat) (p : Praemien) (h : WG.Grundwehrdienst.altesRecht t = true) :
+    ∃ a b, monatsbezug t (ausGesetz r) false p = some a ∧ monatsbezug t (ausGesetz r) true p = some b ∧ a ≤ b := by
+  simp only [monatsbezug, h, ↓reduceIte, Option.some.injEq, exists_and_left, exists_eq_left', ausGesetz, betrag, rundeKaufm,
+    satzGrundverguetung, satzErhoehteGrundverguetung, Bool.false_eq_true]
   omega
 
 /-! ## Freiwilligen- und Kaderausbildungsprämie: Anspruch und Monate (§ 5 Abs 2 und 3) -/
 
 /-- § 5 Abs 2: Ob die Freiwilligenprämie zusteht. Die freiwillige Meldung ist eine Tatsache; ob Wehrpflichtige „auf Grund
     ihrer Eignung und des voraussichtlichen militärischen Bedarfes“ für die Heranbildung „in Betracht kommen“, eine Wertung. Ohne Meldung
-    steht „nein“ fest, gleich wie die Wertung ausfällt. -/
-def freiwilligenpraemie (gemeldet : Bool) (inBetracht : Wertung) : Wertung :=
-  if gemeldet then inBetracht else .nein
+    steht „nein“ fest, gleich wie die Wertung ausfällt. Wer ab 2027 erstmals tauglich ist, hat nach § 61 Abs 21 den neuen § 5, der
+    keine Freiwilligenprämie kennt (§ 5 Abs 2 neu gibt die Kaderfunktionsprämie, `kaderfunktionspraemie`). -/
+def freiwilligenpraemie (erstmalsTauglich : Datum) (gemeldet : Bool) (inBetracht : Wertung) : Wertung :=
+  if WG.Grundwehrdienst.altesRecht erstmalsTauglich && gemeldet then inBetracht else .nein
 
 /-- § 5 Abs 3: Die Kaderausbildungsprämie setzt den Anspruch auf die Freiwilligenprämie und die Einteilung zur
     vorbereitenden Milizausbildung (Tatsache) voraus. -/
@@ -436,8 +442,8 @@ def kaderausbildungspraemie (freiwilligen : Wertung) (eingeteilt : Bool) : Wertu
   if eingeteilt then freiwilligen else .nein
 
 /-- Ohne Meldung steht fest: keine Freiwilligenprämie, und damit keine Kaderausbildungsprämie, für jede Wertung. -/
-theorem ohne_meldung_keine_praemie (w : Wertung) (e : Bool) :
-    freiwilligenpraemie false w = .nein ∧ kaderausbildungspraemie (freiwilligenpraemie false w) e = .nein := by
+theorem ohne_meldung_keine_praemie (t : Datum) (w : Wertung) (e : Bool) :
+    freiwilligenpraemie t false w = .nein ∧ kaderausbildungspraemie (freiwilligenpraemie t false w) e = .nein := by
   cases e <;> simp [freiwilligenpraemie, kaderausbildungspraemie]
 
 /-- Die Kaderausbildungsprämie steht nur zu, wenn die Freiwilligenprämie zusteht. -/
@@ -445,9 +451,10 @@ theorem kader_nur_mit_freiwilligen (w : Wertung) (e : Bool) (h : kaderausbildung
   cases e <;> simp_all [kaderausbildungspraemie]
 
 /-- Alle Ausgänge: gemeldet und in Betracht `ja`; gemeldet und offen `offen`; gemeldet und nicht in Betracht `nein`. -/
-example : freiwilligenpraemie true .ja = .ja ∧ freiwilligenpraemie true .offen = .offen ∧
-    freiwilligenpraemie true .nein = .nein ∧ kaderausbildungspraemie .ja true = .ja ∧
-    kaderausbildungspraemie .ja false = .nein := by decide
+example : freiwilligenpraemie ⟨2026, 3, 2⟩ true .ja = .ja ∧ freiwilligenpraemie ⟨2026, 3, 2⟩ true .offen = .offen ∧
+    freiwilligenpraemie ⟨2026, 3, 2⟩ true .nein = .nein ∧ kaderausbildungspraemie .ja true = .ja ∧
+    kaderausbildungspraemie .ja false = .nein ∧ freiwilligenpraemie ⟨2026, 12, 31⟩ true .ja = .ja ∧
+    freiwilligenpraemie ⟨2027, 1, 1⟩ true .ja = .nein := by decide +kernel
 
 /-- Laufende Nummer des Kalendermonats eines Datums (Jänner 2000 und Februar 2000 folgen aufeinander). -/
 def monatsNr (d : Datum) : Nat := d.jahr * 12 + d.monat
@@ -576,9 +583,10 @@ theorem vergueteteKilometer_grenze : vergueteteKilometer 320 = 320 ∧ verguetet
 
 /-- `einsatz_nie_weniger` mit dem Bezugsansatz 2026: Mit `verordnungen_nachgerechnet` gilt es auch für die Beträge der
     Verordnung (625,57 € ohne, 1 013,38 € mit Einsatz). -/
-example : monatsbezug feststellung2026 false .keine ≤ monatsbezug feststellung2026 true .keine := by
+example : ∃ a b, monatsbezug ⟨2026, 3, 2⟩ feststellung2026 false .keine = some a ∧
+    monatsbezug ⟨2026, 3, 2⟩ feststellung2026 true .keine = some b ∧ a ≤ b := by
   rw [← (verordnungen_nachgerechnet).1]
-  exact einsatz_nie_weniger 352235 .keine
+  exact einsatz_nie_weniger _ 352235 .keine (by decide +kernel)
 
 /-- `getrennt_gerundet_hoechstens_ein_cent` in beide Richtungen: 2025 ein Cent weniger (`getrennt_gerundet_weicht_ab`); ein
     Cent mehr etwa bei einem Bezugsansatz von 6 Cent (Rechenbeispiel ohne praktische Bedeutung: 1 + 1 gegen 1 Cent). -/
@@ -588,9 +596,10 @@ example : betrag satzMonatsgeld 6 + betrag satzGrundverguetung 6 = betrag 1776 6
 
 /-- `ohne_meldung_keine_praemie` und `kader_nur_mit_freiwilligen` an einem Grundwehrdiener, der sich nicht meldet, und an einem,
     dessen Eignung offen ist. -/
-example : freiwilligenpraemie false .ja = .nein ∧ kaderausbildungspraemie (freiwilligenpraemie false .ja) true = .nein ∧
-    kaderausbildungspraemie (freiwilligenpraemie true .offen) true ≠ .ja :=
-  ⟨(ohne_meldung_keine_praemie .ja true).1, (ohne_meldung_keine_praemie .ja true).2, by decide⟩
+example : freiwilligenpraemie ⟨2026, 3, 2⟩ false .ja = .nein ∧
+    kaderausbildungspraemie (freiwilligenpraemie ⟨2026, 3, 2⟩ false .ja) true = .nein ∧
+    kaderausbildungspraemie (freiwilligenpraemie ⟨2026, 3, 2⟩ true .offen) true ≠ .ja :=
+  ⟨(ohne_meldung_keine_praemie _ .ja true).1, (ohne_meldung_keine_praemie _ .ja true).2, by decide +kernel⟩
 
 /-- `praemie_spaeter_nie_mehr` am Grundwehrdienst vom 6. 7. 2026 bis 5. 1. 2027: Meldung am 31. 10. gegen 1. 11. 2026. -/
 example : praemienMonate ⟨2026, 7, 6⟩ ⟨2027, 1, 5⟩ ⟨2026, 11, 1⟩ ≤ praemienMonate ⟨2026, 7, 6⟩ ⟨2027, 1, 5⟩ ⟨2026, 10, 31⟩ :=

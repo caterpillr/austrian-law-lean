@@ -230,7 +230,7 @@ SOLL = [
     ("ooeKarenzPflegeKind", "§ 49 Oö. LVBG", "LOO40011662", "OoeLVBG/KarenzurlaubPflege", "9b5ecb917e"),
     ("pensionNachkaufAb40", "§ 227 ASVG", "NOR40124981", "ASVG/Ersatzzeiten227", "a291d8302f"),
     ("eizellenDritter", "§ 3 Fortpflanzungsmedizingesetz", "NOR40168491", "FMedG/Zulaessigkeit", "aa15d7ead1"),
-    ("wehrpflichtEnde", "§ 10 Wehrgesetz", "NOR40218180", "WG/Wehrpflicht", "adf52181af"),
+    ("wehrpflichtEnde", "§ 10 Wehrgesetz", "NOR40218180", "WG/Wehrpflicht", "a5c893e108"),
     ("arbeitslos52", "§ 18 Arbeitslosenversicherungsgesetz", "NOR40262564", "AlVG/Arbeitslosengeld", "da04f9a724"),
     ("nachtarbeitUntersuchung", "§ 12b Arbeitszeitgesetz", "NOR40034220", "AZG/Nachtarbeit12a", "414af3c5de"),
     ("ivfPartner", "§ 4 IVF-Fonds-Gesetz", "NOR40235176", "IVFFondsG/Anspruch", "2f1e188008"),

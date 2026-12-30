@@ -192,8 +192,8 @@ def abNovelle2010 : Datum := ⟨2010, 11, 1⟩
 
 /-- §§ 58 Abs 1 und 1a, 60 und 63: Welche Bestimmung greift? Alle setzen voraus, dass der Zuweisung nicht Folge geleistet wird (`tage`
     größer null). Zuerst das Gericht (§ 60 ist nachrangig; § 58 Abs 1a verlangt Vorsatz, § 7 Abs 1 StGB), dann § 60 bei Überschreiten der
-    Schwelle, sonst § 63 bei Vorsatz. Ist offen, ob er sich für immer entziehen will, bleibt das Ergebnis offen.
-    @key 10005603/p58/abs1 -/
+    Schwelle, sonst § 63 bei Vorsatz. Ist offen, ob er sich für immer entziehen will, bleibt das Ergebnis offen. Alte Fassung (bis
+    28. Dezember 2026), ohne Stellenschlüssel: Die Nummern meinen jetzt den neuen Text. -/
 def einordnen (n : Nichtfolge) : Tatbestand :=
   if n.tage = 0 then .keiner
   else if n.fuerImmer = .ja ∨ (3 ≤ n.vorstrafen ∧ n.vorsaetzlich = .ja) then .gericht58

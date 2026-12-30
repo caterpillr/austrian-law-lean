@@ -62,6 +62,15 @@ Keine Rechtsprechung zur neuen Fassung abgefragt (sie gilt erst ab 2027).
 
 ## Nicht modelliert
 
+* Die Gesamtdauer der Milizübungen (§ 21 Abs 1: 150, 120 und 30 Tage) samt der Anrechnung der 60 Pflichttage darauf (§ 23 Abs 5:
+  „Die auf Grund einer Verpflichtung zur Leistung von Milizübungen nach Abs. 3 geleisteten Tage sind auf die Gesamtdauer nach § 21 Abs. 1
+  Z 1 und 2 jeweils anzurechnen.“), die freiwillige Meldung samt Verständigungsfrist (§ 21 Abs 2) und die Verpflichtung durch
+  Auswahlbescheid (§ 21 Abs 3 und 4).
+* § 24 Abs 1 (Einberufung spätestens vier Wochen vorher, auch vor der neuerlichen Einberufung zum Wehrdienst als Zeitsoldat),
+  § 28 Abs 5, § 38 Abs 3, § 38b Abs 3 bis 6 (Ausbildungsdienst) und § 45 außer Abs 1a.
+* Die bis 31. Dezember 2026 geltende Fassung für Wehrpflichtige, die vorher erstmals tauglich waren (§ 61 Abs 38): Das Modul
+  sagt nur, dass die neue Pflicht sie nicht trifft. Ihr freiwilliger Wehrdienst als Zeitsoldat (§ 23 alt, bis zu sechs, ausnahmsweise
+  weitere vier Monate) ist nicht modelliert.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -99,14 +108,37 @@ def benachrichtigungRechtzeitig (gwdBeginn information : Datum) : Bool := Datum.
 def milizPflichtTage (erstmalsTauglich : Datum) (eignung : Bool) : Nat :=
   if altesRecht erstmalsTauglich || !eignung then 0 else 60
 
-/-- § 23 Abs 4 Z 2: Darf die erste Milizübung nach Abs 3 an `tag` beginnen? Frühestens zwölf Monate nach vollständig geleistetem
-    Grundwehrdienst (`gwdEnde`: Tag der Entlassung). -/
-def ersteMilizuebungZulaessig (gwdEnde tag : Datum) : Bool := Datum.le (Datum.plusMonate gwdEnde 12) tag
+/-- § 23 Abs 4 Z 1: Genügt die Information über den voraussichtlichen Zeitpunkt der ersten Milizübung? `ja`, wenn sie bis zum
+    Ablauf des dritten Monats kommt; später nur, soweit militärische Rücksichten entgegenstehen (dann gilt die Pflicht nicht). -/
+def milizInformationGenuegt (gwdBeginn information : Datum) (ruecksichtenEntgegen : Wertung) : Wertung :=
+  (Wertung.ofBool (benachrichtigungRechtzeitig gwdBeginn information)).oder ruecksichtenEntgegen
 
-/-- § 21 Abs 1 letzter Satz: Ist die Heranziehung im Umfang von `tage` innerhalb von zwei Kalenderjahren zulässig? Darüber nur, wenn
-    zwingende militärische Erfordernisse es verlangen (Wertung). -/
-def milizuebungInZweiJahren (tage : Nat) (zwingendErforderlich : Wertung) : Wertung :=
-  if tage ≤ 30 then .ja else zwingendErforderlich
+/-- § 23 Abs 4 Z 2: Darf die erste Milizübung nach Abs 3 an `tag` beginnen? Frühestens zwölf Monate nach vollständig geleistetem
+    Grundwehrdienst (`gwdEnde`: Tag der Entlassung), „sofern militärische Rücksichten nicht entgegenstehen“: Stehen sie entgegen,
+    gilt die Schranke nicht. -/
+def ersteMilizuebungZulaessig (gwdEnde tag : Datum) (ruecksichtenEntgegen : Wertung) : Wertung :=
+  (Wertung.ofBool (Datum.le (Datum.plusMonate gwdEnde 12) tag)).oder ruecksichtenEntgegen
+
+/-- § 21 Abs 1 letzter Satz: Wer wird zu Milizübungen herangezogen? -/
+inductive Erwerbsstatus where
+  | unselbstaendig
+  | selbstaendig
+  /-- Weder noch (Studierende, Arbeitslose und andere). -/
+  | sonstige
+  deriving DecidableEq, Repr
+
+/-- § 21 Abs 1 letzter Satz: Lässt dieser Satz die Heranziehung im Umfang von `tage` innerhalb von zwei Kalenderjahren zu? `none`:
+    Der Satz setzt für diesen Fall keine Grenze (unselbständig mit Zustimmung des Arbeitgebers, sonstige Personen, vor 2027
+    Selbständige); ob eine andere Regel greift, sagt das nicht. Bei Unselbständigen ohne Zustimmung gilt die Grenze von 30 Tagen,
+    bei Selbständigen ab 2027 dazu „nach Maßgabe ihrer wirtschaftlichen Interessen“ (Wertung `interessenGewahrt`). Darüber nur, wenn
+    zwingende militärische Erfordernisse es verlangen. -/
+def milizuebungInZweiJahren (stichtag : Datum) (status : Erwerbsstatus) (zustimmungArbeitgeber : Bool) (interessenGewahrt : Wertung)
+    (tage : Nat) (zwingendErforderlich : Wertung) : Option Wertung :=
+  let grenze : Wertung := if tage ≤ 30 then .ja else zwingendErforderlich
+  match status with
+  | .unselbstaendig => if zustimmungArbeitgeber then none else some grenze
+  | .selbstaendig => if Datum.lt stichtag abReform then none else some (interessenGewahrt.und grenze)
+  | .sonstige => none
 
 /-- § 21 Abs 3 Satz 3: Höchstens 12 vH der Stellungspflichtigen eines Jahres dürfen zu weiteren Milizübungen verpflichtet werden (samt
     Freiwilligen). -/
@@ -140,8 +172,20 @@ theorem altes_recht_trotz_spaeterer_einberufung (gwd eignung : Bool) :
 example :
     zeitsoldatMonate ⟨2027, 3, 1⟩ false true = 0 ∧ zeitsoldatRest 3 2 = 1 ∧ zeitsoldatRest 1 3 = 0 ∧
     benachrichtigungRechtzeitig ⟨2027, 4, 1⟩ ⟨2027, 6, 30⟩ = true ∧ benachrichtigungRechtzeitig ⟨2027, 4, 1⟩ ⟨2027, 7, 1⟩ = false ∧
-    ersteMilizuebungZulaessig ⟨2027, 9, 30⟩ ⟨2028, 9, 29⟩ = false ∧ ersteMilizuebungZulaessig ⟨2027, 9, 30⟩ ⟨2028, 9, 30⟩ = true ∧
-    milizuebungInZweiJahren 30 .nein = .ja ∧ milizuebungInZweiJahren 31 .nein = .nein ∧ milizuebungInZweiJahren 31 .offen = .offen ∧
+    ersteMilizuebungZulaessig ⟨2027, 9, 30⟩ ⟨2028, 9, 29⟩ .nein = .nein ∧
+    ersteMilizuebungZulaessig ⟨2027, 9, 30⟩ ⟨2028, 9, 30⟩ .nein = .ja ∧
+    ersteMilizuebungZulaessig ⟨2027, 9, 30⟩ ⟨2028, 9, 29⟩ .offen = .offen ∧
+    ersteMilizuebungZulaessig ⟨2027, 9, 30⟩ ⟨2028, 9, 29⟩ .ja = .ja ∧
+    milizInformationGenuegt ⟨2027, 4, 1⟩ ⟨2027, 6, 30⟩ .nein = .ja ∧ milizInformationGenuegt ⟨2027, 4, 1⟩ ⟨2027, 7, 1⟩ .nein = .nein ∧
+    milizInformationGenuegt ⟨2027, 4, 1⟩ ⟨2027, 7, 1⟩ .offen = .offen ∧
+    milizuebungInZweiJahren ⟨2027, 1, 1⟩ .unselbstaendig false .ja 30 .nein = some .ja ∧
+    milizuebungInZweiJahren ⟨2027, 1, 1⟩ .unselbstaendig false .ja 31 .nein = some .nein ∧
+    milizuebungInZweiJahren ⟨2027, 1, 1⟩ .unselbstaendig false .ja 31 .offen = some .offen ∧
+    milizuebungInZweiJahren ⟨2027, 1, 1⟩ .unselbstaendig true .ja 31 .nein = none ∧
+    milizuebungInZweiJahren ⟨2027, 1, 1⟩ .selbstaendig false .ja 30 .nein = some .ja ∧
+    milizuebungInZweiJahren ⟨2027, 1, 1⟩ .selbstaendig false .offen 30 .nein = some .offen ∧
+    milizuebungInZweiJahren ⟨2026, 12, 31⟩ .selbstaendig false .ja 30 .nein = none ∧
+    milizuebungInZweiJahren ⟨2027, 1, 1⟩ .sonstige false .ja 31 .nein = none ∧
     anteilZulaessig 12 100 = true ∧ anteilZulaessig 13 100 = false ∧ auswahlBis ⟨2027, 9, 30⟩ = ⟨2029, 9, 30⟩ ∧
     dienstfreistellungTage ⟨2027, 1, 1⟩ .nein = some 7 ∧ dienstfreistellungTage ⟨2027, 1, 1⟩ .offen = none ∧
     dienstfreistellungTage ⟨2027, 1, 1⟩ .ja = some 0 ∧ dienstfreistellungTage ⟨2026, 12, 31⟩ .nein = some 0 := by

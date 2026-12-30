@@ -78,8 +78,8 @@ Z 1 bis 4 und 6 sind älter). `inBetracht`, `keineBedarfsanmeldung` und `unterSi
 
 ## Annahmen und Lesarten
 
-* § 4 Abs 3 Satz 2 und 3 werden als abschließende Begriffsbestimmungen gelesen: Fehlt ein Merkmal, liegt die wesensgemäße Leitung oder
-  Beschäftigung nicht vor.
+* § 4 Abs 3 Satz 2 und 3 sagen, wann die wesensgemäße Leitung oder Beschäftigung „vorliegt, wenn …“. Das ist eine hinreichende
+  Bedingung; ob es daneben andere Wege gibt, sagt der Text nicht: Fehlt ein Merkmal, ist das Ergebnis `offen`, kein Umkehrschluss.
 * ‚in den letzten drei Jahren‘ und ‚drei Jahre lang‘: Der Nachweis bzw. die Anmeldung zählt bis einschließlich des gleich bezeichneten
   Tages drei Jahre später. Hat es nie einen Nachweis gegeben und ist die Anerkennung jünger als drei Jahre, ist es offen.
 * Fällt der Jahrestag auf einen freien Tag, sind die Tage bis zum nächsten Werktag offen (Lesart zu § 33 Abs 2 AVG; Gegenlesart: reiner
@@ -191,24 +191,26 @@ example : anerkennungsfaehig .gebietskoerperschaft .ja .ja true ⟨2027, 1, 4⟩
     anerkennungsfaehig .gebietskoerperschaft .ja .nein true ⟨2027, 1, 4⟩ = some .nein ∧
     anerkennungsfaehig .gebietskoerperschaft .ja .ja true ⟨2019, 6, 30⟩ = none := by decide
 
-/-- § 4 Abs 3 Satz 2 (seit 29. Dezember 2026): Liegt die wesensgemäße Leitung vor? Früher `none`.
+/-- § 4 Abs 3 Satz 2 (seit 29. Dezember 2026): Liegt die wesensgemäße Leitung vor? „liegt vor, wenn“ ist eine hinreichende
+    Bedingung: Fehlt ein Merkmal, ist es `.offen`, nicht `nein`. Früher `none`.
     @key 10005603/p4/abs3/s1/satz1 -/
-def leitungWesensgemaess (stichtag : Datum) (ein_vorgesetzterVollzeit waehrendArbeitszeitVorgesetzter : Bool) : Option Bool :=
+def leitungWesensgemaess (stichtag : Datum) (ein_vorgesetzterVollzeit waehrendArbeitszeitVorgesetzter : Bool) : Option Wertung :=
   if Datum.lt stichtag Verlaengerung.abNovelle2026 then none
-  else some (ein_vorgesetzterVollzeit && waehrendArbeitszeitVorgesetzter)
+  else some (if ein_vorgesetzterVollzeit && waehrendArbeitszeitVorgesetzter then .ja else .offen)
 
 /-- § 4 Abs 3 Satz 3 (seit 29. Dezember 2026): Liegt die wesensgemäße Beschäftigung vor? `inZugewiesener`: tätig in der zugewiesenen
-    Einrichtung; `einsatzstellenAmTag`: Zahl der Einsatzstellen, in denen er sonst an einem Arbeitstag tätig ist. Früher `none`.
+    Einrichtung; `einsatzstellenAmTag`: Zahl der Einsatzstellen, in denen er sonst an einem Arbeitstag tätig ist. Auch hier nur
+    hinreichend: sonst `.offen`. Früher `none`.
     @key 10005603/p4/abs3/s1/satz2 -/
-def beschaeftigungWesensgemaess (stichtag : Datum) (inZugewiesener : Bool) (einsatzstellenAmTag : Nat) : Option Bool :=
+def beschaeftigungWesensgemaess (stichtag : Datum) (inZugewiesener : Bool) (einsatzstellenAmTag : Nat) : Option Wertung :=
   if Datum.lt stichtag Verlaengerung.abNovelle2026 then none
-  else some (inZugewiesener || einsatzstellenAmTag == 1)
+  else some (if inZugewiesener || einsatzstellenAmTag == 1 then .ja else .offen)
 
 example :
-    leitungWesensgemaess ⟨2027, 1, 4⟩ true true = some true ∧ leitungWesensgemaess ⟨2027, 1, 4⟩ false true = some false ∧
-    leitungWesensgemaess ⟨2027, 1, 4⟩ true false = some false ∧ leitungWesensgemaess ⟨2026, 12, 28⟩ true true = none ∧
-    beschaeftigungWesensgemaess ⟨2027, 1, 4⟩ true 3 = some true ∧ beschaeftigungWesensgemaess ⟨2027, 1, 4⟩ false 1 = some true ∧
-    beschaeftigungWesensgemaess ⟨2027, 1, 4⟩ false 2 = some false ∧ beschaeftigungWesensgemaess ⟨2027, 1, 4⟩ false 0 = some false ∧
+    leitungWesensgemaess ⟨2027, 1, 4⟩ true true = some .ja ∧ leitungWesensgemaess ⟨2027, 1, 4⟩ false true = some .offen ∧
+    leitungWesensgemaess ⟨2027, 1, 4⟩ true false = some .offen ∧ leitungWesensgemaess ⟨2026, 12, 28⟩ true true = none ∧
+    beschaeftigungWesensgemaess ⟨2027, 1, 4⟩ true 3 = some .ja ∧ beschaeftigungWesensgemaess ⟨2027, 1, 4⟩ false 1 = some .ja ∧
+    beschaeftigungWesensgemaess ⟨2027, 1, 4⟩ false 2 = some .offen ∧ beschaeftigungWesensgemaess ⟨2027, 1, 4⟩ false 0 = some .offen ∧
     beschaeftigungWesensgemaess ⟨2026, 12, 28⟩ false 1 = none := by decide
 
 /-! ## Plätze: die Überschreitung (§ 4 Abs 1 Z 2) -/
@@ -436,7 +438,7 @@ example :
   decide
 
 /-! Grenztage und Grenzzahlen (Gegenproben zur Mutationsprüfung). -/
-example : leitungWesensgemaess ⟨2026, 12, 29⟩ true true = some true ∧
-    beschaeftigungWesensgemaess ⟨2026, 12, 29⟩ true 1 = some true := by decide
+example : leitungWesensgemaess ⟨2026, 12, 29⟩ true true = some .ja ∧
+    beschaeftigungWesensgemaess ⟨2026, 12, 29⟩ true 1 = some .ja := by decide
 
 end AustrianLawLean.ZDG.Einrichtung

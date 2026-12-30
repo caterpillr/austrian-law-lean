@@ -2,6 +2,8 @@ import AustrianLawLean.ZDG.Zuweisung
 import AustrianLawLean.ZDG.Aufschub
 import AustrianLawLean.ZDG.Dienstfreistellung
 import AustrianLawLean.ZDG.Strafen
+import AustrianLawLean.ZDG.Verlaengerung
+import AustrianLawLean.ZDG.Zivildiensterklaerung
 
 /-!
 # Fragen: Zivildienst im Dienst
@@ -49,11 +51,44 @@ theorem frage_aufschub_nachteil :
     aufschubZwei ⟨2027, 3, 1⟩ ⟨2004, 6, 2⟩ ⟨true, .nein, false, false, true, .offen, false, .nein⟩ = .offen := by
   decide +kernel
 
+/-! ## Dauer und Waffenverbot -/
+
+open ZDG.Verlaengerung in
+/-- **Frage:** Werden Sie 2027 in Österreich zum Zivildienst zugewiesen: Müssen Sie dann elf statt neun Monate dienen? **Antwort:** Nein.
+    Elf Monate gibt es erst, wenn eine Verordnung feststellt, dass in einem Kalenderjahr weniger als 13 875 Wehrpflichtige den
+    Grundwehrdienst erstmals angetreten haben; sie gilt für Zuweisungen ab dem 1. Jänner des übernächsten Jahres, also frühestens ab 2028,
+    wenn 2026 darunter lag. Am 30. Dezember 2026 war keine solche Verordnung gefunden. Sehen Sie in Ihrem Zuweisungsbescheid nach oder
+    fragen Sie die Zivildienstserviceagentur. (§ 1 Abs 5 Z 1 ZDG; Inkrafttreten der Regel: Lesart, siehe
+    [Fehlerseite](site/fehler/zdg-76c-abs-39-xx-xxxx-202x.md)) -/
+theorem frage_elf_monate :
+    verlaengert none ⟨2027, 3, 1⟩ = false ∧ abAusZaehljahr 2026 13874 = some ⟨2028, 1, 1⟩ ∧ abAusZaehljahr 2026 13875 = none := by
+  decide
+
+open ZDG.Verlaengerung in
+/-- **Frage:** Ihr Zivildienst in Österreich endet am 30. September 2027. Können Sie ihn freiwillig um zwei Monate verlängern? **Antwort:**
+    Ja, Sie können es beantragen, ein Anspruch ist es nicht: Der Antrag muss spätestens am 30. Juni 2027 bei der
+    Zivildienstserviceagentur sein, der Rechtsträger Ihrer Einrichtung muss zustimmen, und es braucht einen Bescheid. Ausgenommen sind
+    Dienste, die sich schon nach der Verordnung verlängern. Bis zum Beginn der zusätzlichen Zeit können Sie den Antrag schriftlich
+    widerrufen. Fragen Sie zuerst Ihre Einrichtung, ob sie zustimmt. (§§ 1 Abs 5a, 7b ZDG) -/
+theorem frage_freiwillig_verlaengern :
+    freiwilligeVerlaengerung none ⟨2027, 1, 4⟩ ⟨2027, 1, 4⟩ ⟨2027, 6, 30⟩ ⟨2027, 9, 30⟩ false = .offen ∧
+    antragZulaessig ⟨2027, 6, 30⟩ ⟨2027, 9, 30⟩ true = true ∧ antragZulaessig ⟨2027, 7, 1⟩ ⟨2027, 9, 30⟩ true = false := by
+  decide
+
+open ZDG.Zivildiensterklaerung in
+/-- **Frage:** Ihre Zivildienstpflicht in Österreich beginnt am 1. März 2027. Wie lange dürfen Sie dann bestimmte Waffen nicht besitzen?
+    **Antwort:** 20 Jahre, also bis zum 1. März 2047; Ausnahmen sind möglich. Bis 28. Dezember 2026 waren es 15 Jahre. Das
+    Bundesgesetzblatt nennt für die Änderung keinen Tag („XX. XXXX. 202X“); wir rechnen mit dem 29. Dezember 2026. Vor einem Erwerb
+    fragen Sie bei der Waffenbehörde nach. (§ 5 Abs 5 ZDG; siehe [Fehlerseite](site/fehler/zdg-76c-abs-39-xx-xxxx-202x.md)) -/
+theorem frage_waffenverbot_zwanzig :
+    waffenverbot ⟨2027, 3, 1⟩ ⟨2027, 2, 1⟩ ⟨2027, 3, 1⟩ = .bis ⟨2047, 3, 1⟩ := by
+  decide +kernel
+
 /-! ## Freistellung und Krankheit -/
 
 open ZDG.Dienstfreistellung in
 /-- **Frage:** Sie arbeiten fünf Tage in der Woche und leisten neun Monate Zivildienst. Haben Sie zehn Arbeitstage frei
-    (Dienstfreistellung)? **Antwort:** Ja, zehn Arbeitstage. Auf die Hälfte, also fünf Tage, dürfen Sie ungeteilt bestehen (die Funktion zählt halbe Tage). (§ 23a Abs 2 und 3 ZDG) -/
+    (Dienstfreistellung)? **Antwort:** Ja, zehn Arbeitstage. Auf die Hälfte, also fünf Tage am Stück, haben Sie Anspruch. (§ 23a Abs 2 und 3 ZDG) -/
 theorem frage_zehn_tage : ausmass .fuenfTage false = 10 ∧ ungeteiltHalbtage ⟨2027, 3, 1⟩ .fuenfTage false = some 10 := by
   decide
 
