@@ -90,6 +90,7 @@ def meldungNachVater (vaterBeginn vaterEnde : Datum) (verbotEnde : Option Datum)
   let e := meldungNachMutter vaterBeginn vaterEnde verbotEnde tag
   match verbotEnde with
   | some v =>
+    if v.jahr < 2000 || tag.jahr < 2000 then .offen else
     if !Datum.le (fristEnde vaterBeginn 3) vaterEnde && e == .nein
         && decide (tag.toTag ≤ (Fristende.Regel.art5.ende Fristende.argKalender v.toTag).spaet) then .offen
     else e

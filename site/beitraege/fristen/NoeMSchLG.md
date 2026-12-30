@@ -1,3 +1,3 @@
-### Arbeit
+## Arbeit
 | Niederösterreich, Landesbedienstete: Väterteilzeit ohne eigene Karenz zum frühestmöglichen Beginn melden | 8 Wochen | Geburt | nicht sicher, früher handeln | Die Meldung ist verspätet; fragen Sie beim Dienstgeber nach | [§ 11 Abs 6 NÖ VKUG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40003195/LNO40003195.html) · [Modell](AustrianLawLean/NOeVKG/Teilzeit.lean) |
 | Niederösterreich, Landesbedienstete: als Mutter Teilzeit im Anschluss an eine Karenz von mindestens drei Monaten melden | 3 Monate | rückwärts vom Ende der Karenz | nicht sicher, früher handeln | Die Meldung ist verspätet; fragen Sie beim Dienstgeber nach | [§ 15f Abs 7 NÖ MSchLG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40057644/LNO40057644.html) · [Modell](AustrianLawLean/NoeMSchLG/Teilzeit.lean) |
