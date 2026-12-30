@@ -7,7 +7,8 @@ import AustrianLawLean.Grundlagen.Fristende
 
 Fassung: RIS, Steiermärkisches Gesundheitsfondsgesetz 2017 – StGFG 2017 (Gesetzesnummer `20001413`), geltende
 Fassung am 30. Dezember 2026: § 13 (`LST40033740`), § 14 (`LST40033741`), § 15 (`LST40033742`), § 19 (`LST40033744`),
-§ 20 (`LST40033745`).
+§ 20 (`LST40033745`). Die Gesetzesnummer `20001413` trägt im Bestand auch ein Bundesgesetz; die Schlüssel tragen deshalb die
+Dokumentnummer.
 
 Wortlaut § 13 Abs 1 Satz 2: „Eine Einberufung hat auch binnen vier Wochen zu erfolgen, wenn dies mindestens sieben Mitglieder unter gleichzeitiger Angabe des Grundes schriftlich verlangen.“
 
@@ -80,33 +81,38 @@ keine Entscheidung wird zitiert.
 
 ## Nicht modelliert
 
-@nicht-modelliert 20001413/p13/abs2: Verfügung der oder des Vorsitzenden in dringenden Fällen anstelle eines Beschlusses; kein Abstimmungsergebnis, hängt an unbestimmten Begriffen (nicht rückgängig zu machender Nachteil).
-@nicht-modelliert 20001413/p13/abs3: Form und nachträgliche Vorlage solcher Verfügungen.
-@nicht-modelliert 20001413/p13/abs4: Vertretung des Fonds nach außen.
-@nicht-modelliert 20001413/p13/abs5: Gesundheitskonferenz mindestens einmal in drei Jahren; eine Veranstaltung, keine Sitzung und kein Beschluss der Plattform.
-@nicht-modelliert 20001413/p15/abs2: Einberufung nach der Geschäftsordnung; Eingabe `geladen`.
-@nicht-modelliert 20001413/p15/abs4/satz3: Einleitungssatz zu den Z 1 bis 5.
-@nicht-modelliert 20001413/p14/abs2: Aufforderung zur Entsendung unter Fristsetzung (angemessene Frist, unbestimmt); die Folge für die Vollzähligkeit ist Eingabe `NichtEntsandt`.
-@nicht-modelliert 20001413/p14/abs3: Erlöschen der Funktion (Verzicht, Tod, Widerruf, neuer Landtag); die Besetzung wird als gegeben übergeben.
-@nicht-modelliert 20001413/p14/abs4: Neue Entsendung nach dem Zusammentritt des Landtages.
-@nicht-modelliert 20001413/p15/abs1: Vorsitz und Stellvertretung; der Vorsitz ist nur für die Stichstimme von Bedeutung.
-@nicht-modelliert 20001413/p15/abs4/z3/satz2: Berücksichtigung der bisherigen Vertragslage.
-@nicht-modelliert 20001413/p15/abs4/z3/satz3: Wer finanzielle Folgen plan- und vertragswidriger Beschränkungen trägt; eine Kostenregel, keine Beschlussregel.
-@nicht-modelliert 20001413/p15/abs5: Landtagsparteien und Kammern entsenden Vertreter ohne Stimmrecht.
-@nicht-modelliert 20001413/p15/abs6: Teilnahme weiterer Personen ohne Stimmrecht.
-@nicht-modelliert 20001413/p15/abs7/satz2: Beiziehung von Expertinnen und Experten; sie stimmen nicht mit.
-@nicht-modelliert 20001413/p15/abs8: Auskunftsrecht über finanzierungs- und planungsrelevante Angelegenheiten.
-@nicht-modelliert 20001413/p15/abs9: Ausschüsse und Präsidium.
-@nicht-modelliert 20001413/p15/abs10: Wirtschafts- und Kontrollausschuss.
-@nicht-modelliert 20001413/p15/abs11: Fachbeirat für gendergerechte Gesundheit.
-@nicht-modelliert 20001413/p15/abs12: Qualitätssicherungskommission.
-@nicht-modelliert 20001413/p15/abs13: Vorgaben für die Geschäftsordnung (Einberufung drei Wochen, Anträge zehn Tage, Umlauf vierzehn Tage, Protokolleinwände vier Wochen); die Fristen wirken erst durch die Geschäftsordnung, die nicht gelesen ist.
-@nicht-modelliert 20001413/p15/abs14: Geschäftsordnung der Ausschüsse und Fachbeiräte.
-@nicht-modelliert 20001413/p19/abs2: Sinngemäße Anwendung von § 14 Abs 2 bis 5 auf die Kurien.
-@nicht-modelliert 20001413/p20/abs1: Co-Vorsitz.
-@nicht-modelliert 20001413/p20/abs3/satz3: Entscheidung der Kurie der Sozialversicherung nach deren Recht: Eingabe `svEntscheidung`.
-@nicht-modelliert 20001413/p20/abs6: Vorgaben für die Geschäftsordnung der Landes-Zielsteuerungskommission.
-@nicht-modelliert 20001413/p20/abs7: Präsidium und Beiräte.
+@nicht-modelliert 20001413/p13@LST40033740/abs2: Verfügung der oder des Vorsitzenden in dringenden Fällen anstelle eines Beschlusses; kein Abstimmungsergebnis, hängt an unbestimmten Begriffen (nicht rückgängig zu machender Nachteil).
+@nicht-modelliert 20001413/p13@LST40033740/abs3: Form und nachträgliche Vorlage solcher Verfügungen.
+@nicht-modelliert 20001413/p13@LST40033740/abs4: Vertretung des Fonds nach außen.
+@nicht-modelliert 20001413/p13@LST40033740/abs5: Gesundheitskonferenz mindestens einmal in drei Jahren; eine Veranstaltung, keine Sitzung und kein Beschluss der Plattform.
+@nicht-modelliert 20001413/p15@LST40033742/abs2: Einberufung nach der Geschäftsordnung; Eingabe `geladen`.
+@nicht-modelliert 20001413/p15@LST40033742/abs4/satz3: Einleitungssatz zu den Z 1 bis 5.
+@nicht-modelliert 20001413/p14@LST40033741/abs2: Aufforderung zur Entsendung unter Fristsetzung (angemessene Frist, unbestimmt); die Folge für die Vollzähligkeit ist Eingabe `NichtEntsandt`.
+@nicht-modelliert 20001413/p14@LST40033741/abs3: Erlöschen der Funktion (Verzicht, Tod, Widerruf, neuer Landtag); die Besetzung wird als gegeben übergeben.
+@nicht-modelliert 20001413/p14@LST40033741/abs4: Neue Entsendung nach dem Zusammentritt des Landtages.
+@nicht-modelliert 20001413/p14@LST40033741/abs5/satz1: Benennung von Ersatzmitgliedern; die Rechnung zählt die vertretene Person, nicht wer für sie stimmt.
+@nicht-modelliert 20001413/p14@LST40033741/abs5/satz2: Sinngemäße Geltung der Abs 1 bis 4 für Ersatzmitglieder; wer sie sind, ist nicht Gegenstand der Eingaben.
+@nicht-modelliert 20001413/p14@LST40033741/abs5/satz3: Wer vertreten darf (Ersatzmitglied, Vollmacht) wird nicht geprüft; die Gültigkeit einer Vertretung ist Tatfrage, gezählt wird je vertretene Person.
+@nicht-modelliert 20001413/p14@LST40033741/abs5/satz4: Anmerkung zu den Änderungen, kein Regelungsinhalt.
+@nicht-modelliert 20001413/p20@LST40033745/abs2/satz2: Ob eine Stimmrechtsübertragung schriftlich für den Einzelfall erfolgte, wird nicht geprüft; die eingegebenen Stimmen gelten als die gültigen.
+@nicht-modelliert 20001413/p15@LST40033742/abs1: Vorsitz und Stellvertretung; der Vorsitz ist nur für die Stichstimme von Bedeutung.
+@nicht-modelliert 20001413/p15@LST40033742/abs4/z3/satz2: Berücksichtigung der bisherigen Vertragslage.
+@nicht-modelliert 20001413/p15@LST40033742/abs4/z3/satz3: Wer finanzielle Folgen plan- und vertragswidriger Beschränkungen trägt; eine Kostenregel, keine Beschlussregel.
+@nicht-modelliert 20001413/p15@LST40033742/abs5: Landtagsparteien und Kammern entsenden Vertreter ohne Stimmrecht.
+@nicht-modelliert 20001413/p15@LST40033742/abs6: Teilnahme weiterer Personen ohne Stimmrecht.
+@nicht-modelliert 20001413/p15@LST40033742/abs7/satz2: Beiziehung von Expertinnen und Experten; sie stimmen nicht mit.
+@nicht-modelliert 20001413/p15@LST40033742/abs8: Auskunftsrecht über finanzierungs- und planungsrelevante Angelegenheiten.
+@nicht-modelliert 20001413/p15@LST40033742/abs9: Ausschüsse und Präsidium.
+@nicht-modelliert 20001413/p15@LST40033742/abs10: Wirtschafts- und Kontrollausschuss.
+@nicht-modelliert 20001413/p15@LST40033742/abs11: Fachbeirat für gendergerechte Gesundheit.
+@nicht-modelliert 20001413/p15@LST40033742/abs12: Qualitätssicherungskommission.
+@nicht-modelliert 20001413/p15@LST40033742/abs13: Vorgaben für die Geschäftsordnung (Einberufung drei Wochen, Anträge zehn Tage, Umlauf vierzehn Tage, Protokolleinwände vier Wochen); die Fristen wirken erst durch die Geschäftsordnung, die nicht gelesen ist.
+@nicht-modelliert 20001413/p15@LST40033742/abs14: Geschäftsordnung der Ausschüsse und Fachbeiräte.
+@nicht-modelliert 20001413/p19@LST40033744/abs2: Sinngemäße Anwendung von § 14 Abs 2 bis 5 auf die Kurien.
+@nicht-modelliert 20001413/p20@LST40033745/abs1: Co-Vorsitz.
+@nicht-modelliert 20001413/p20@LST40033745/abs3/satz3: Entscheidung der Kurie der Sozialversicherung nach deren Recht: Eingabe `svEntscheidung`.
+@nicht-modelliert 20001413/p20@LST40033745/abs6: Vorgaben für die Geschäftsordnung der Landes-Zielsteuerungskommission.
+@nicht-modelliert 20001413/p20@LST40033745/abs7: Präsidium und Beiräte.
 
 Die übrigen Paragraphen des Gesetzes (Aufgaben, Mittel, Geschäftsführung, Strukturplan, Sanktionen, Schiedskommission,
 Daten) sind nicht modelliert.
@@ -156,8 +162,7 @@ def vollzaehlig : NichtEntsandt := ⟨0, 0, 0, 0⟩
 
 /-- Nicht mehr Stimmen als entsandte Mitglieder je Gruppe (§ 14 Abs 1: 6, 6, 1 und 8 Sitze).
 
-@key 20001413/p14/abs1
-@key 20001413/p14/abs5
+@key 20001413/p14@LST40033741/abs1
 -/
 def Abstimmung.moeglich (a : Abstimmung) (f : NichtEntsandt) : Bool :=
   decide (a.landJa + a.landNein + f.land ≤ 6 ∧ a.svJa + a.svNein + f.sv ≤ 6 ∧ a.bundJa + a.bundNein + f.bund ≤ 1 ∧
@@ -180,7 +185,7 @@ inductive Angelegenheit where
 
 /-- Die Stimmen je Mitglied des Landes: in Angelegenheiten des Fonds sechs, sonst eine.
 
-@key 20001413/p15/abs4/z1/satz1
+@key 20001413/p15@LST40033742/abs4/z1/satz1
 -/
 def landStimmen : Angelegenheit → Nat
   | .fonds => 6
@@ -198,8 +203,8 @@ def Abstimmung.neinStimmen (a : Abstimmung) (g : Angelegenheit) : Nat :=
 (Lesart: ohne eine abgegebene Stimme `offen`). `vorsitzJa` ist `offen`, wenn keine
 Stimme des Vorsitzes bekannt ist, etwa weil er weder anwesend noch vertreten ist.
 
-@key 20001413/p15/abs4/satz1
-@key 20001413/p15/abs4/satz2
+@key 20001413/p15@LST40033742/abs4/satz1
+@key 20001413/p15@LST40033742/abs4/satz2
 -/
 def mehrheit (ja nein : Nat) (vorsitzJa : Wertung) : Wertung :=
   if nein < ja then .ja
@@ -217,7 +222,7 @@ def seitenMehrheit (ja nein : Nat) : Wertung :=
 (§ 15 Abs 4 Z 2). Bezugsgröße: alle Sitze, die entsandten oder die abgegebenen Stimmen; jeweils zusammen oder je
 Gruppe (Lesarten).
 
-@key 20001413/p15/abs4/z2
+@key 20001413/p15@LST40033742/abs4/z2
 -/
 def dreiViertelZustimmung (a : Abstimmung) (f : NichtEntsandt) : Wertung :=
   let ja := a.landJa + a.svJa + a.bundJa
@@ -254,10 +259,10 @@ def vorNovelle (stichtag : Datum) : Bool :=
 /-- **Beschluss** der Gesundheitsplattform in einer Sitzung am `stichtag`, ohne das Vetorecht des Bundes: `ja` gefasst,
 `nein` nicht gefasst, `offen` vor dem 18. Dezember 2024, bei unmöglichen Zahlen oder offener Lesart.
 
-@key 20001413/p15/abs4/z1
-@key 20001413/p15/abs4/z3/satz1
-@key 20001413/p15/abs4/z4
-@key 20001413/p15/abs7/satz1
+@key 20001413/p15@LST40033742/abs4/z1
+@key 20001413/p15@LST40033742/abs4/z3/satz1
+@key 20001413/p15@LST40033742/abs4/z4
+@key 20001413/p15@LST40033742/abs7/satz1
 -/
 def beschluss (stichtag : Datum) (g : Angelegenheit) (a : Abstimmung) (vorsitzJa : Wertung) (f : NichtEntsandt) : Wertung :=
   if vorNovelle stichtag then .offen else beschlussNeu g a vorsitzJa f
@@ -266,8 +271,8 @@ def beschluss (stichtag : Datum) (g : Angelegenheit) (a : Abstimmung) (vorsitzJa
 darunter `land` und `sv`; `dachverband` sagt, ob auch das Mitglied ohne Stimmrecht vertreten ist. Gerechnet wird
 jede Lesart der Bezugsgröße.
 
-@key 20001413/p15/abs3
-@key 20001413/p14/abs2
+@key 20001413/p15@LST40033742/abs3
+@key 20001413/p14@LST40033741/abs2
 -/
 def beschlussfaehigkeit (stichtag : Datum) (geladen : Wertung) (f : NichtEntsandt) (anwesend land sv : Nat)
     (dachverband : Bool) : Wertung :=
@@ -288,11 +293,11 @@ beider Kurien anwesend, Stimmenmehrheit in der Kurie des Landes (bei Gleichstand
 Einvernehmen mit der Kurie der Sozialversicherung (`svEntscheidung`). `landJa` und `landNein` sind die Stimmen der
 Kurie des Landes einschließlich übertragener.
 
-@key 20001413/p19/abs1
-@key 20001413/p20/abs2
-@key 20001413/p20/abs3/satz1
-@key 20001413/p20/abs3/satz2
-@key 20001413/p20/abs4
+@key 20001413/p19@LST40033744/abs1
+@key 20001413/p20@LST40033745/abs2/satz1
+@key 20001413/p20@LST40033745/abs3/satz1
+@key 20001413/p20@LST40033745/abs3/satz2
+@key 20001413/p20@LST40033745/abs4
 -/
 def lzkBeschluss (stichtag : Datum) (geladen : Wertung) (landJa landNein landAnwesend svAnwesend : Nat)
     (vorsitzJa : Wertung) (svEntscheidung : Wertung) : Wertung :=
@@ -307,8 +312,8 @@ def lzkBeschluss (stichtag : Datum) (geladen : Wertung) (landJa landNein landAnw
 /-- **Wirksamkeit** eines Beschlusses mit dem Vetorecht des Bundes (§ 15 Abs 4 Z 5, § 20 Abs 5): er scheitert nur, wenn
 der Bund das Veto ausübt und ein Vetogrund vorliegt.
 
-@key 20001413/p15/abs4/z5
-@key 20001413/p20/abs5/satz1
+@key 20001413/p15@LST40033742/abs4/z5
+@key 20001413/p20@LST40033745/abs5/satz1
 -/
 def wirksam (beschluss ausgeuebt verstoss : Wertung) : Wertung :=
   mitVeto beschluss ausgeuebt verstoss
@@ -316,27 +321,33 @@ def wirksam (beschluss ausgeuebt verstoss : Wertung) : Wertung :=
 /-- Das schriftliche Veto des an der Sitzung der Landes-Zielsteuerungskommission verhinderten Bundes (§ 20 Abs 5
 Satz 2).
 
-@key 20001413/p20/abs5/satz2
+@key 20001413/p20@LST40033745/abs5/satz2
 -/
 def bundesvetoSchriftlich (sitzung eingang : Datum) (verhindert schriftlich begruendet : Bool) : Wertung :=
   schriftlichesVeto sitzung eingang verhindert schriftlich begruendet
 
-/-- **Wurde die Gesundheitsplattform im Jahr oft genug einberufen?** (§ 13 Abs 1 Satz 1): nach Bedarf, jedenfalls aber
-zweimal jährlich. Weniger als zwei Einberufungen genügen nie; ab zwei kommt es darauf an, ob der Bedarf gedeckt ist
-(Wertung). Lesart: ‚jährlich‘ meint das Kalenderjahr; die Zahl der Einberufungen in diesem Jahr ist Eingabe.
+/-- **Wurde die Gesundheitsplattform im Kalenderjahr `jahr` oft genug einberufen?** (§ 13 Abs 1 Satz 1): nach Bedarf,
+jedenfalls aber zweimal jährlich. Lesart: ‚jährlich‘ meint das Kalenderjahr; `einberufungen` ist die Zahl der
+Einberufungen in diesem Jahr, `stichtag` der Tag der Frage. Vor 2018 `offen`. Läuft das Jahr noch (Stichtag bis 31.
+Dezember), ist die Antwort nur dann `nein`, wenn der Bedarf schon nicht gedeckt ist, sonst `offen`. Nach Ablauf des
+Jahres genügen weniger als zwei nie; ab zwei kommt es darauf an, ob der Bedarf gedeckt ist (Wertung).
 
-@key 20001413/p13/abs1/satz1
+@key 20001413/p13@LST40033740/abs1/satz1
 -/
-def genugEinberufen (einberufungenImJahr : Nat) (bedarfGedeckt : Wertung) : Wertung :=
-  if einberufungenImJahr < 2 then .nein else bedarfGedeckt
+def genugEinberufen (jahr : Nat) (stichtag : Datum) (einberufungen : Nat) (bedarfGedeckt : Wertung) : Wertung :=
+  if jahr < 2018 then .offen
+  else if Datum.le stichtag ⟨jahr, 12, 31⟩ then (if bedarfGedeckt = .nein then .nein else .offen)
+  else if einberufungen < 2 then .nein else bedarfGedeckt
 
-example : genugEinberufen 1 .ja = .nein ∧ genugEinberufen 2 .ja = .ja ∧ genugEinberufen 2 .nein = .nein ∧
-    genugEinberufen 2 .offen = .offen := by decide
+example : genugEinberufen 2025 ⟨2026, 1, 1⟩ 1 .ja = .nein ∧ genugEinberufen 2025 ⟨2026, 1, 1⟩ 2 .ja = .ja ∧
+    genugEinberufen 2025 ⟨2026, 1, 1⟩ 2 .nein = .nein ∧ genugEinberufen 2025 ⟨2026, 1, 1⟩ 2 .offen = .offen ∧
+    genugEinberufen 2025 ⟨2025, 12, 31⟩ 1 .ja = .offen ∧ genugEinberufen 2025 ⟨2025, 6, 30⟩ 2 .nein = .nein ∧
+    genugEinberufen 2018 ⟨2019, 1, 1⟩ 2 .ja = .ja ∧ genugEinberufen 2017 ⟨2019, 1, 1⟩ 2 .ja = .offen := by decide
 
 /-- **Pflicht zur Einberufung auf Verlangen** (§ 13 Abs 1 Satz 2): mindestens sieben Mitglieder, schriftlich, mit
 Angabe des Grundes. Mehr als 22 Unterschriften gibt es nicht (`none`).
 
-@key 20001413/p13/abs1/satz2
+@key 20001413/p13@LST40033740/abs1/satz2
 -/
 def einberufungVerlangt (mitglieder : Nat) (schriftlich grundAngegeben : Bool) : Option Bool :=
   if 22 < mitglieder then none else some (decide (7 ≤ mitglieder) && schriftlich && grundAngegeben)
@@ -345,7 +356,7 @@ def einberufungVerlangt (mitglieder : Nat) (schriftlich grundAngegeben : Bool) :
 und nach Art 5 EuFrÜb (Samstag, Sonntag, Feiertag); wo beide auseinanderfallen, `offen`. Nicht zählbar und daher `offen`
 sind Verlangen vor 2018 und eine Einberufung vor dem Zugang des Verlangens.
 
-@key 20001413/p13/abs1/satz2
+@key 20001413/p13@LST40033740/abs1/satz2
 -/
 def einberufungRechtzeitig (k : Fristkalender) (zugang einberufen : Datum) : Wertung :=
   let zaehlbar := !Datum.lt zugang ⟨2018, 1, 1⟩ && !Datum.lt einberufen zugang
@@ -463,5 +474,10 @@ example : beschluss ⟨2024, 12, 17⟩ .fonds ⟨6, 0, 0, 6, 0, 0, 0, 0⟩ .nein
     beschlussfaehigkeit ⟨2024, 12, 17⟩ .ja vollzaehlig 12 6 6 false = .offen := by decide
 example : wirksam .ja .ja .ja = .nein ∧ wirksam .ja .nein .ja = .ja := by decide
 example : bundesvetoSchriftlich ⟨2025, 6, 10⟩ ⟨2025, 6, 17⟩ true true true = .ja := by decide
+
+-- Mutation: In `genugEinberufen` sind „31. Dezember“ → „13. Monat“ oder „32. Dezember“ gleichwertig (kein Datum liegt dazwischen).
+/-- Gewicht der Landesstimmen und Reihenfolge der Eingaben beim Veto. -/
+example : landStimmen .fonds = 6 ∧ landStimmen .sonstige = 1 ∧ wirksam .ja .nein .ja = .ja ∧ wirksam .ja .ja .nein = .ja ∧
+    wirksam .nein .ja .ja = .nein := by decide
 
 end AustrianLawLean.StGFG2017.Beschlussfassung

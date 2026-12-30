@@ -1,6 +1,9 @@
 {
   "land": "Vorarlberg",
   "gesetzesnummer": "20000747",
+  "indizes": [
+    "91 Baurecht"
+  ],
   "normen": [
     {
       "kurz": "BauprodG Vbg",

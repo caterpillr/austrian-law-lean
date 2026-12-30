@@ -1,6 +1,9 @@
 {
   "land": "Oberösterreich",
   "gesetzesnummer": "20000754",
+  "indizes": [
+    "50 Gesundheitswesen"
+  ],
   "normen": [
     {
       "kurz": "Oö. GFG 2013",
@@ -14,6 +17,23 @@
       "hash_stand": "2026-12-30",
       "dateien": [
         "AustrianLawLean/OoGFG2013/Beschlussfassung.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. GFG 2013",
+      "gesetzesnummer": "20000754",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LOO40025875",
+      "hash": "sha256:b75b3de6359fae42ad03c0ad4bbbb2e3166375b3fa35ee5e63ba96d85fdce0a7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/OoGFG2013/Beschlussfassung.lean"
+      ],
+      "historisch": [
+        "LOO40018245"
       ]
     },
     {

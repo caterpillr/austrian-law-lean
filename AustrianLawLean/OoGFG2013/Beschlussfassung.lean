@@ -26,6 +26,11 @@ nach den früheren Regeln zustande kamen, gelten insoweit als Beschlüsse nach n
 Aussetzung von Fristen im Frühjahr 2020 betrifft Verfahren vor Behörden und Gerichten; die Wochenfrist für das Veto in
 einem Gremium wird davon nicht berührt.
 
+§ 8 Abs 3 verlangte den gesondert ausgewiesenen Anteil in der Fassung `LOO40018245` (abgefragt zum 1. Juni 2024) „jährlich
+in den Jahren 2013 bis 2022“; ohne Befristung gilt er erst in der Fassung `LOO40025875`. Art. II Abs 2 des LGBl. Nr. 22/2025
+nennt § 8 nicht; die neue Fassung gilt mit Ablauf des 13. März 2025 (Art. II Abs 1). Für die Vergabe in Sitzungen vom 1.
+Jänner 2023 bis 13. März 2025 liefert `beschluss` deshalb `offen` (Lesart: maßgeblich ist der Sitzungstag).
+
 ## Rechtsprechung
 
 Abgefragt am 30. Dezember 2026 (Trefferzahlen): ‚GFG 2013‘ VwGH 0, LVwG 0; ‚Gesundheitsplattform‘ VwGH 28, VfGH 15,
@@ -157,6 +162,11 @@ def dreiViertel (ja nein : Nat) : Wertung :=
 def vorBeginn (stichtag : Datum) : Bool :=
   Datum.lt stichtag ⟨2014, 1, 1⟩
 
+/-- Zeitraum, in dem § 8 Abs 3 keinen Anteil verlangte: 1. Jänner 2023 bis 13. März 2025 (Fassung `LOO40018245` nennt nur
+die Jahre 2013 bis 2022). -/
+def anteilNichtVorgesehen (stichtag : Datum) : Bool :=
+  Datum.le ⟨2023, 1, 1⟩ stichtag && Datum.le stichtag ⟨2025, 3, 13⟩
+
 /-- **Beschluss** der Gesundheitsplattform in einer Sitzung am `stichtag`, ohne die Vetorechte.
 
 @key 20000754/p9/abs2/z1
@@ -165,6 +175,7 @@ def vorBeginn (stichtag : Datum) : Bool :=
 -/
 def beschluss (stichtag : Datum) (g : Angelegenheit) (a : Abstimmung) : Wertung :=
   if vorBeginn stichtag || !a.moeglich stichtag then .offen
+  else if g = .vergabeAnteil ∧ anteilNichtVorgesehen stichtag = true then .offen
   else match g with
   | .fonds => einfacheMehrheit a.landJa a.landNein
   | .gesundheitspolitisch =>
@@ -276,6 +287,8 @@ theorem vergabe_braucht_beide (s : Datum) (a : Abstimmung) (h : beschluss s .ver
   unfold beschluss einfacheMehrheit at h
   split at h
   · exact absurd h (by decide)
+  split at h
+  · exact absurd h (by decide)
   · by_cases h1 : a.landNein < a.landJa
     · by_cases h2 : a.svNein < a.svJa
       · exact ⟨h1, h2⟩
@@ -303,6 +316,13 @@ example : wirksamPlattform .gesundheitspolitisch .ja .nein .nein true .keines = 
 example : beschluss ⟨2025, 6, 1⟩ .fonds ⟨4, 2, 0, 6, 0, 1⟩ = .ja ∧
     beschluss ⟨2025, 6, 1⟩ .vergabeAnteil ⟨4, 2, 0, 6, 0, 1⟩ = .nein ∧
     beschluss ⟨2025, 6, 1⟩ .fonds ⟨3, 3, 6, 0, 1, 0⟩ = .nein := by decide
+/-- Vergabe zwischen 2023 und dem 13. März 2025: offen; bis Ende 2022 und ab 14. März 2025 gerechnet. Die Übertragung
+ist davon nicht betroffen. -/
+example : beschluss ⟨2022, 12, 31⟩ .vergabeAnteil ⟨5, 0, 5, 0, 0, 0⟩ = .ja ∧
+    beschluss ⟨2023, 1, 1⟩ .vergabeAnteil ⟨5, 0, 5, 0, 0, 0⟩ = .offen ∧
+    beschluss ⟨2025, 3, 13⟩ .vergabeAnteil ⟨6, 0, 6, 0, 0, 0⟩ = .offen ∧
+    beschluss ⟨2025, 3, 14⟩ .vergabeAnteil ⟨6, 0, 6, 0, 0, 0⟩ = .ja ∧
+    beschluss ⟨2024, 6, 1⟩ .uebertragung ⟨6, 0, 6, 0, 0, 0⟩ = .ja := by decide
 /-- Drei Viertel: neun Ja gegen drei Nein genügen, acht gegen vier nicht. -/
 example : beschluss ⟨2025, 6, 1⟩ .gesundheitspolitisch ⟨6, 0, 3, 3, 0, 0⟩ = .ja ∧
     beschluss ⟨2025, 6, 1⟩ .gesundheitspolitisch ⟨6, 0, 2, 4, 0, 0⟩ = .nein := by decide
@@ -341,5 +361,7 @@ example : lzkBeschluss ⟨2025, 6, 1⟩ .ja 6 3 6 3 2 1 .ja = .ja ∧
     lzkBeschluss ⟨2013, 12, 31⟩ .ja 5 4 5 4 4 0 .ja = .offen := by decide
 example : lzkWirksam .ja .ja .ja = .nein ∧ lzkWirksam .ja .ja .nein = .ja := by decide
 example : bundesvetoSchriftlich ⟨2025, 6, 10⟩ ⟨2025, 6, 18⟩ true true true = .offen := by decide
+
+example : lzkWirksam .nein .nein .nein = .nein ∧ lzkWirksam .ja .nein .ja = .ja := by decide
 
 end AustrianLawLean.OoGFG2013.Beschlussfassung

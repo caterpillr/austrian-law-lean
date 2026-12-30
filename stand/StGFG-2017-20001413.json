@@ -1,6 +1,9 @@
 {
   "land": "Steiermark",
   "gesetzesnummer": "20001413",
+  "indizes": [
+    "9450 Finanzierung des Gesundheitswesens, Gesundheitsfonds"
+  ],
   "normen": [
     {
       "kurz": "StGFG 2017",

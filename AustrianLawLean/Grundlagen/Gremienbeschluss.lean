@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Lesarten
 
 /-!
 # Bausteine für Beschlüsse von Gremien: mehrere Lesarten, Vetorecht, schriftliches Veto
@@ -17,11 +18,15 @@ open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
 /-- Das Ergebnis mehrerer Lesarten: `ja`, wenn alle die Voraussetzung erfüllt sehen, `nein`, wenn keine, sonst
-`offen`. -/
+`offen`. Verallgemeinert `Grundlagen.Lesarten.sichtBool` auf beliebig viele Lesarten (`einig_zwei`). -/
 def einig (lesarten : List Bool) : Wertung :=
   if lesarten.all (· == true) then .ja
   else if lesarten.all (· == false) then .nein
   else .offen
+
+/-- Bei zwei Lesarten ist `einig` dieselbe Sicht wie `Grundlagen.Lesarten.sichtBool`. -/
+theorem einig_zwei (a b : Bool) : einig [a, b] = Lesarten.sichtBool a b := by
+  cases a <;> cases b <;> rfl
 
 /-- Ein Beschluss mit Vetorecht: er bleibt nur dann ohne Wirkung, wenn das Veto ausgeübt wird **und** ein
 Vetogrund vorliegt (Verstoß gegen das Recht, die Vereinbarungen, den Zielsteuerungsvertrag oder Beschlüsse der
