@@ -53,7 +53,8 @@ open AustrianLawLean.Grundlagen.Wertung
     Disziplinarstrafe vom Tag `strafe` ist nicht zulässig (`nein`). Ab dem Tag der Drei-Jahres-Grenze und danach `offen`. Vor der Strafe
     (`am < strafe`) und vor dem Geltungsbeginn `geltungsbeginn` der Fassung `offen`.
     `strafe` ist in der Steiermark der Tag der rechtskräftigen Verhängung. Tirol § 13 Abs 1 sagt nur ‚verhängt‘; ob dort eine noch nicht
-    rechtskräftige Strafe sperrt, ist nicht entschieden (Lesart). -/
+    rechtskräftige Strafe sperrt, ist nicht entschieden (Lesart).
+    @key 20000110/p12/abs3/satz1 @key 20000110/p18/abs3/satz1 @key 20000562/p13/abs1 -/
 def strafSperreWertung (geltungsbeginn strafe am : Datum) : Wertung :=
   if Datum.lt am geltungsbeginn then .offen
   else if Datum.le strafe am && Datum.lt am (Datum.plusMonate strafe 36) then .nein

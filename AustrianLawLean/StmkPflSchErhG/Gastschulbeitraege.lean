@@ -67,6 +67,8 @@ Gastschulbeitrag entfallen lässt. Das Modell folgt § 35 Abs 2.
 
 -/
 
+-- Modultabelle: § 35 StPEG 2004 (Gastschulbeiträge) | `auslosung_ohne_hauptwohnsitz`
+
 namespace AustrianLawLean.StmkPflSchErhG.Gastschulbeitraege
 
 open AustrianLawLean.Grundlagen

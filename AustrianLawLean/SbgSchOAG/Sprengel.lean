@@ -67,6 +67,8 @@ Abs 9) aus einer anderen Abfrage betrifft ebenfalls anderes. Das Modell trägt d
 
 -/
 
+-- Modultabelle: §§ 23, 35, 35a Salzburger Schulorganisations-Ausführungsgesetz 1995 (Aufnahme, Zustimmung, Fiktion der Bewilligung) | `fiktion_braucht_zustimmung`, `aufnahme_sprengelangehoerig_pflicht`
+
 namespace AustrianLawLean.SbgSchOAG.Sprengel
 
 open AustrianLawLean.Grundlagen
@@ -102,7 +104,8 @@ darf abgelehnt werden). `sprengelangehoerig`: § 35 Abs 2 (das Kind gehört dem 
 § 23 Abs 2 Z 2 (`aufnahmeSprengelfremd`) und Z 3 (`zugelassen`: die Bildungsdirektion hat den sprengelfremden Schulbesuch nach § 35a
 zugelassen) nebeneinander: Aufnahmepflicht nach Z 2 mit Zulassung ist `pflicht`, Ablehnbarkeit ohne Zulassung ist `ablehnbar`, in den
 übrigen Fällen `offen` (siehe Lesarten). Angenommen ist, dass die Frage nach lit a (‚nicht in gleicher Weise‘) in `litAB` schon
-beantwortet ist. -/
+beantwortet ist.
+    @key p35a/abs1 -/
 def aufnahme (schulrechtlichZulaessig sprengelangehoerig litAB zugelassen : Bool) (personalErhoeht : Wertung.Wertung) : Aufnahme :=
   if !schulrechtlichZulaessig then .ablehnbar
   else if sprengelangehoerig then .pflicht
@@ -113,7 +116,8 @@ def aufnahme (schulrechtlichZulaessig sprengelangehoerig litAB zugelassen : Bool
 
 /-- § 35a Abs 3 Satz 1: der Schulerhalter der Wahlschule kann die Zustimmung verweigern, außer in den Fällen des § 23 Abs 2 Z 2
 (Lesart: die Fälle mit Aufnahmepflicht). Das Argument ist das Ergebnis von `aufnahmeSprengelfremd` (die Frage stellt sich vor der
-Zulassung), nur für sprengelfremde Kinder. -/
+Zulassung), nur für sprengelfremde Kinder.
+    @key p35a/abs3/satz1 -/
 def zustimmungVerweigerbar : Aufnahme → Wertung.Wertung
   | .pflicht => .nein
   | .ablehnbar => .ja
@@ -134,19 +138,22 @@ def Untersagungsgruende.gesamt (g : Untersagungsgruende) : Wertung.Wertung :=
   Wertung.Wertung.oder g.personalressourcen (Wertung.Wertung.oder g.ueberfuellung g.minderungOrganisation)
 
 /-- § 35a Abs 4 Satz 3: die Bildungsdirektion hat zu untersagen, wenn ein Grund feststeht. Das ist eine Pflicht der Behörde
-(`ja`), keine Voraussetzung der Fiktion (siehe Lesarten). Ausgewiesen: dieselbe Wertung wie `Untersagungsgruende.gesamt`. -/
+(`ja`), keine Voraussetzung der Fiktion (siehe Lesarten). Ausgewiesen: dieselbe Wertung wie `Untersagungsgruende.gesamt`.
+    @key p35a/abs4/satz3 @key p35a/abs4/z1 @key p35a/abs4/z2 @key p35a/abs4/z3 -/
 def untersagungGeboten (g : Untersagungsgruende) : Wertung.Wertung := g.gesamt
 
 /-- § 35a Abs 4 Satz 1: die Bewilligung gilt als erteilt, wenn eine Zustimmung nach Abs 1 Z 1 vorliegt und die Bildungsdirektion
 innerhalb der Frist des Abs 5 nicht untersagt. `fristOhneUntersagung` ist die Tatsache ‚innerhalb der Frist nicht untersagt‘
 (`ja`), die Gegenteil-Tatsache (`nein`) oder offen (etwa bei einer Hemmung, siehe `fristOhneUntersagungMit2020`). Ohne Zustimmung
-`nein`. -/
+`nein`.
+    @key p35a/abs4/satz1 -/
 def bewilligungFiktiv (zustimmung : Bool) (fristOhneUntersagung : Wertung.Wertung) : Wertung.Wertung :=
   if !zustimmung then .nein else fristOhneUntersagung
 
 /-- § 35a Abs 5: Entscheidungsfrist drei Monate, abweichend von § 73 AVG. Nach dem Text beginnt die Frist frühestens vier Monate
 vor dem beabsichtigten Schulbesuch zu laufen, sagt aber nicht wann; `beginn` ist deshalb eine Eingabe. Das Ergebnis ist das rechnerische Ende
-(Lesart: Monatsrechnung mit Klemmregel, keine Verschiebung auf einen Werktag). -/
+(Lesart: Monatsrechnung mit Klemmregel, keine Verschiebung auf einen Werktag).
+    @key p35a/abs5 -/
 def entscheidungsfristRechnerisch (beginn : Datum) : Datum := Datum.plusMonate beginn 3
 
 /-- Die Frist ohne Untersagung mit der Hemmung im Frühjahr 2020: läuft die Frist (vom Beginn bis zum rechnerischen Ende) durch die Zeit
@@ -234,5 +241,15 @@ theorem frist_2020_nein_bleibt :
 theorem fiktion_am_stichtag_vor_fassung :
     bewilligungFiktivAm ⟨2018, 12, 31⟩ true .ja = none := by
   decide
+
+/-! Stellen ohne eigenes Modell:
+
+@nicht-modelliert p35a/abs2/satz1: Antragsrecht; der Antrag ist keine Eingabe der Funktionen.
+@nicht-modelliert p35a/abs2/satz2: Sollfrist von drei Monaten ohne genannte Rechtsfolge.
+@nicht-modelliert p35a/abs2/satz3: Anhörung des Schulerhalters: Verfahrensschritt; seine Zustimmung ist Eingabe.
+@nicht-modelliert p35a/abs3/satz2: Formlose Einstellung des Verfahrens ist nicht modelliert.
+@nicht-modelliert p35a/abs3/satz3: Die Zweiwochenfrist für den Bescheidantrag ist noch nicht gerechnet.
+@nicht-modelliert p35a/abs4/satz2: Ausstellung der Bescheinigung ohne Wirkung auf die Fiktion.
+-/
 
 end AustrianLawLean.SbgSchOAG.Sprengel

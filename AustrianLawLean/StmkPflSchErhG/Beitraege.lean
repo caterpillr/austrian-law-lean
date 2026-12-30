@@ -59,6 +59,8 @@ Terminen des § 37 ist keine Aussage daraus übernommen, die Volltexte sind nich
 
 -/
 
+-- Modultabelle: §§ 30, 37 StPEG 2004 (Kostenanteile, Verteilung 20 : 20 : 60, Vorschreibung und Abrechnung) | `vorschreibung_grenze`, `teilbetraege_mit_beschwerde`
+
 namespace AustrianLawLean.StmkPflSchErhG.Beitraege
 
 open AustrianLawLean.Grundlagen
@@ -100,27 +102,32 @@ der 30. November des Jahres `jahr` (der Vorschreibung; die Kosten betreffen das 
 def vorschreibungsEnde (jahr : Nat) : Datum := ⟨jahr, 11, 30⟩
 
 /-- Ist eine Vorschreibung am Tag `tag` im Jahr `jahr` rechtzeitig? Bis 30. November `ja`. Danach: ist der 30. November ein Samstag,
-Sonntag oder Feiertag (`endtagNichtSaSoFeiertag = false`), bis zum 2. Dezember `offen` (Lesart: Verschiebung um höchstens zwei Tage), sonst `nein`. -/
+Sonntag oder Feiertag (`endtagNichtSaSoFeiertag = false`), bis zum 2. Dezember `offen` (Lesart: Verschiebung um höchstens zwei Tage), sonst `nein`.
+    @key p37/abs1 -/
 def vorschreibungRechtzeitig (jahr : Nat) (endtagNichtSaSoFeiertag : Bool) (tag : Datum) : Wertung.Wertung :=
   if Datum.le tag (vorschreibungsEnde jahr) then .ja
   else if !endtagNichtSaSoFeiertag && Datum.le tag ⟨jahr, 12, 2⟩ then .offen
   else .nein
 
-/-- § 37 Abs 2 Satz 1: Abrechnung spätestens vier Monate nach Ablauf des Kalenderjahres (Rechnung vom 31. Dezember; Monatsklemme). -/
+/-- § 37 Abs 2 Satz 1: Abrechnung spätestens vier Monate nach Ablauf des Kalenderjahres (Rechnung vom 31. Dezember; Monatsklemme).
+    @key p37/abs2/satz1 -/
 def abrechnungsEnde (jahr : Nat) : Datum := Datum.plusMonate ⟨jahr, 12, 31⟩ 4
 
-/-- § 37 Abs 2 Satz 2: für die Landeshauptstadt Graz bis zum Ende des auf den Abrechnungszeitraum folgenden Jahres. -/
+/-- § 37 Abs 2 Satz 2: für die Landeshauptstadt Graz bis zum Ende des auf den Abrechnungszeitraum folgenden Jahres.
+    @key p37/abs2/satz2 -/
 def abrechnungsEndeGraz (jahr : Nat) : Datum := ⟨jahr + 1, 12, 31⟩
 
 /-- § 37 Abs 4: zwei gleiche Teilbeträge, je am 31. März und 30. September fällig, wenn keine Beschwerde erhoben wurde.
 `none`, wenn eine Beschwerde erhoben wurde (dann gilt Abs 4 nicht) oder wenn der Betrag nicht in zwei gleiche
-ganze Cent teilbar ist (der Text regelt keine Rundung). -/
+ganze Cent teilbar ist (der Text regelt keine Rundung).
+    @key p37/abs4 -/
 def teilbetraege (keineBeschwerde : Bool) (betragCent : Nat) : Option (Nat × Nat) :=
   if !keineBeschwerde then none
   else if betragCent % 2 = 0 then some (betragCent / 2, betragCent / 2)
   else none
 
-/-- Die Fälligkeitstage der beiden Teilbeträge im Jahr `jahr` (§ 37 Abs 4). -/
+/-- Die Fälligkeitstage der beiden Teilbeträge im Jahr `jahr` (§ 37 Abs 4).
+    @key p37/abs4 -/
 def teilbetragsFaelligkeiten (jahr : Nat) : Datum × Datum := (⟨jahr, 3, 31⟩, ⟨jahr, 9, 30⟩)
 
 /-- Der Zähler des § 30 Abs 3 am Stichtag: vor dem 5. Oktober 2023 `none`. -/
@@ -175,5 +182,12 @@ theorem teilbetraege_mit_beschwerde (betrag : Nat) : teilbetraege false betrag =
 theorem zaehler_vor_fassung :
     gewichteterZaehlerAm ⟨2023, 10, 4⟩ 1 1 0 1 1 1 = none := by
   decide
+
+/-! Stellen ohne eigenes Modell:
+
+@nicht-modelliert p37/abs2/satz3: Feststellung des Ergebnisses mit Bescheid: Form ohne eigene Rechnung.
+@nicht-modelliert p37/abs3: Entfallen.
+@nicht-modelliert p37/abs5: Ersatz bei Sprengeln anderer Bundesländer samt Fristen von drei Monaten und einem Monat ist nicht gerechnet.
+-/
 
 end AustrianLawLean.StmkPflSchErhG.Beitraege

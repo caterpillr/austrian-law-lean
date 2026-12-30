@@ -101,10 +101,12 @@ open AustrianLawLean.Grundlagen.Wertung
 /-- Beginn der Fassung von § 12 und § 18 (seit 6. Jänner 2022; Dokumentnummern `LST40028708`, `LST40028712`). -/
 def geltungsbeginn2022 : Datum := ⟨2022, 1, 6⟩
 
-/-- Erster Tag nach der fünfjährigen Bestellungsdauer der Leistungsfeststellungskommission (§ 12 Abs 1), bestellt zum 1. Jänner `j`. -/
+/-- Erster Tag nach der fünfjährigen Bestellungsdauer der Leistungsfeststellungskommission (§ 12 Abs 1), bestellt zum 1. Jänner `j`.
+    @key 20000110/p12/abs1/satz1 -/
 def ersterTagNachLf (j : Nat) : Datum := ⟨j + 5, 1, 1⟩
 
-/-- Erster Tag nach der vierjährigen Bestellungsdauer der Disziplinarkommission (§ 18 Abs 1), bestellt zum 1. Jänner `j`. -/
+/-- Erster Tag nach der vierjährigen Bestellungsdauer der Disziplinarkommission (§ 18 Abs 1), bestellt zum 1. Jänner `j`.
+    @key 20000110/p18/abs1/satz1 -/
 def ersterTagNachDk (j : Nat) : Datum := ⟨j + 4, 1, 1⟩
 
 /-- Ausgewiesen: Eine Bestellung zum 1. Jänner 2022 läuft bis zum 31. Dezember 2026; der erste Tag danach ist der 1. Jänner 2027. -/
@@ -114,7 +116,8 @@ example : ersterTagNachLf 2022 = ⟨2027, 1, 1⟩ := rfl
 example : ersterTagNachDk 2022 = ⟨2026, 1, 1⟩ := rfl
 
 /-- Strafsperre (§ 12 Abs 3 Leistungsfeststellung, § 18 Abs 3 Disziplinarkommission; Fassung seit 6. 1. 2022): vor diesem Tag `offen`,
-    sonst die gemeinsame Sperre aus `Sperren`. -/
+    sonst die gemeinsame Sperre aus `Sperren`.
+    @key 20000110/p12/abs3/satz1 @key 20000110/p18/abs3/satz1 -/
 def strafSperreStmk (strafe am : Datum) : Wertung :=
   AustrianLawLean.LehrerDiensthoheit.Sperren.strafSperreWertung geltungsbeginn2022 strafe am
 
@@ -126,7 +129,8 @@ example : strafSperreStmk ⟨2018, 2, 1⟩ ⟨2020, 2, 1⟩ = .offen := by decid
 
 /-- Vorschlag der Lehrervertreter nach Aufforderung (§ 12 Abs 9, Fassung seit 6. 1. 2022): Ist der Vorschlag innerhalb der Frist rechtmäßig erstattet, ist die
     Bestellung nicht ohne Vorschlag (`nein`). Fehlt er, und ist die Sechswochenfrist ab der Aufforderung `aufforderung` am Tag `am` vorbei, ist die
-    Bestellung ohne Vorschlag vorzunehmen (`ja`). Bis zum spätesten möglichen Fristende (Lesart) `offen`. Vor dem 6. Jänner 2022 `offen`. -/
+    Bestellung ohne Vorschlag vorzunehmen (`ja`). Bis zum spätesten möglichen Fristende (Lesart) `offen`. Vor dem 6. Jänner 2022 `offen`.
+    @key 20000110/p12/abs9 -/
 def ohneVorschlagWertung (aufforderung am : Datum) (rechtzeitigRechtmaessig : Bool) : Wertung :=
   if Datum.lt am geltungsbeginn2022 then .offen
   else if rechtzeitigRechtmaessig then .nein
@@ -156,7 +160,8 @@ structure Ruhefakten where
   /-- Ordentlicher oder außerordentlicher Präsenzdienst oder Zivildienst. -/
   praesenzOderZivildienst : Bool
 
-/-- Ruht die Mitgliedschaft? Ja, wenn eine der fünf Tatsachen vorliegt. -/
+/-- Ruht die Mitgliedschaft? Ja, wenn eine der fünf Tatsachen vorliegt.
+    @key 20000110/p12/abs4 @key 20000110/p18/abs4 -/
 def ruhtFestgestellt (f : Ruhefakten) : Bool :=
   f.disziplinarverfahrenOffen || f.suspendiert || f.ausserDienststellt || f.urlaubUeberDreiMonate || f.praesenzOderZivildienst
 
@@ -167,7 +172,8 @@ example : ruhtFestgestellt ⟨false, false, false, true, false⟩ = true := rfl
 example : ruhtFestgestellt ⟨false, false, false, false, false⟩ = false := rfl
 
 /-- Beschlussfähigkeit der Leistungsfeststellungskommission (§ 14 Abs 1): Vorsitz und mindestens zwei Mitglieder anwesend, dann `ja`
-    (Lesart: der Satz nennt die Anwesenheit als hinreichende Voraussetzung); sonst `offen`. Ohne Datum; gilt für die Fassung seit 1. 8. 2014. -/
+    (Lesart: der Satz nennt die Anwesenheit als hinreichende Voraussetzung); sonst `offen`. Ohne Datum; gilt für die Fassung seit 1. 8. 2014.
+    @key 20000110/p14/abs1 -/
 def lfBeschlussfaehigWertung (vorsitzAnwesend : Bool) (mitglieder : Nat) : Wertung :=
   if vorsitzAnwesend && 2 ≤ mitglieder then .ja else .offen
 
@@ -178,7 +184,8 @@ example : lfBeschlussfaehigWertung true 2 = .ja := by decide
 example : lfBeschlussfaehigWertung false 3 = .offen := by decide
 
 /-- Beschluss der Leistungsfeststellungskommission (§ 14 Abs 2 und 3): einfache Mehrheit. Bei Gleichstand entscheidet die Stimme des
-    Vorsitzenden, der mitzählt. Eine Stimmenthaltung gibt es nicht (§ 14 Abs 2 Satz 2). -/
+    Vorsitzenden, der mitzählt. Eine Stimmenthaltung gibt es nicht (§ 14 Abs 2 Satz 2).
+    @key 20000110/p14/abs2 @key 20000110/p14/abs3/satz2 -/
 def lfBeschluss (ja nein : Nat) (vorsitzJa : Bool) : Wertung :=
   if ja + nein = 0 then .offen
   else if nein < ja then .ja
@@ -218,5 +225,33 @@ example : dkBeschlussfaehigWertung true 3 = .ja := by decide
 
 /-- Ausgewiesen: Mit nur zwei Mitgliedern bleibt es `offen`. -/
 example : dkBeschlussfaehigWertung true 2 = .offen := by decide
+
+/-! Stellen ohne eigenes Modell:
+
+@nicht-modelliert 20000110/p12/abs1/satz2: Zahl der Ersatzmitglieder; die Besetzung der Kommission wird nicht geprüft.
+@nicht-modelliert 20000110/p12/abs2: Ergänzungsbestellung für den Rest der Funktionsdauer ist nicht modelliert.
+@nicht-modelliert 20000110/p12/abs3/satz2: Bestellungsverbot bei ruhender oder endender Mitgliedschaft ist nicht mit der Bestellung verbunden.
+@nicht-modelliert 20000110/p12/abs5: Die Gründe für das Ende der Mitgliedschaft sind nicht modelliert.
+@nicht-modelliert 20000110/p12/abs5a: Abberufung aus wichtigem Grund: Wertung der Landesregierung, nicht modelliert.
+@nicht-modelliert 20000110/p12/abs6: Ersatzbestellung aus anderen Dienststellen ist nicht modelliert.
+@nicht-modelliert 20000110/p12/abs7: Entfallen.
+@nicht-modelliert 20000110/p12/abs8: Bestellung nach Vorschlag und Stärkeverhältnis; die Verhältnisrechnung ist nicht modelliert.
+@nicht-modelliert 20000110/p12/abs10: Vorschläge für die übrigen Bediensteten mit Sechswochenfrist; ohneVorschlagWertung bildet nur Abs 9 (Lehrpersonen) ab.
+@nicht-modelliert 20000110/p12/abs11: Fortsetzung der Tätigkeit bis zur Neubestellung ist nicht modelliert.
+@nicht-modelliert 20000110/p18/abs1/satz2: Zahl der Ersatzmitglieder; die Besetzung der Kommission wird nicht geprüft.
+@nicht-modelliert 20000110/p18/abs2: Ergänzungsbestellung für den Rest der Funktionsdauer ist nicht modelliert.
+@nicht-modelliert 20000110/p18/abs3/satz2: Bestellungsverbot bei ruhender oder endender Mitgliedschaft ist nicht mit der Bestellung verbunden.
+@nicht-modelliert 20000110/p18/abs5: Die Gründe für das Ende der Mitgliedschaft sind nicht modelliert.
+@nicht-modelliert 20000110/p18/abs5a: Abberufung aus wichtigem Grund: Wertung der Landesregierung, nicht modelliert.
+@nicht-modelliert 20000110/p18/abs6: Ersatzbestellung aus anderen Dienststellen ist nicht modelliert.
+@nicht-modelliert 20000110/p18/abs7: Entfallen.
+@nicht-modelliert 20000110/p18/abs1/satz3: Personenkreis der Mitglieder wird nicht geprüft.
+@nicht-modelliert 20000110/p18/abs8: Bestellung nach Vorschlag und Stärkeverhältnis; die Verhältnisrechnung ist nicht modelliert.
+@nicht-modelliert 20000110/p18/abs9: Sechswochenfrist wie § 12 Abs 9; ohneVorschlagWertung ist nur an die Leistungsfeststellungskommission gebunden (Fassung § 12).
+@nicht-modelliert 20000110/p18/abs10: Vorschläge für die übrigen Bediensteten mit Sechswochenfrist sind nicht modelliert.
+@nicht-modelliert 20000110/p18/abs11: Fortsetzung der Tätigkeit bis zur Neubestellung ist nicht modelliert.
+@nicht-modelliert 20000110/p14/abs3/satz1: Reihenfolge der Stimmabgabe ändert das Ergebnis der Zählung nicht und ist nicht modelliert.
+@nicht-modelliert 20000110/p14/abs4: Weisungsfreiheit, Aufsicht und Auskunftspflicht ohne berechenbare Rechtsfolge im Modell.
+-/
 
 end AustrianLawLean.StmkLDHG

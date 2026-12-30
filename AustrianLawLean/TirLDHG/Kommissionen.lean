@@ -106,7 +106,8 @@ def geltungsbeginnBis2019 : Datum := ⟨2019, 1, 1⟩
     `LTI40054385`). -/
 def geltungsbeginn17 : Datum := ⟨2024, 1, 1⟩
 
-/-- Strafsperre nach § 13 Abs 1 (Fassung seit 1. 1. 2019): vor diesem Tag `offen`, sonst die gemeinsame Sperre aus `Sperren`. -/
+/-- Strafsperre nach § 13 Abs 1 (Fassung seit 1. 1. 2019): vor diesem Tag `offen`, sonst die gemeinsame Sperre aus `Sperren`.
+    @key 20000562/p13/abs1 -/
 def strafSperreTir (strafe am : Datum) : Wertung :=
   AustrianLawLean.LehrerDiensthoheit.Sperren.strafSperreWertung geltungsbeginnBis2019 strafe am
 
@@ -117,7 +118,8 @@ example : strafSperreTir ⟨2024, 6, 1⟩ ⟨2026, 7, 1⟩ = .nein := by decide
 example : strafSperreTir ⟨2015, 6, 1⟩ ⟨2018, 7, 1⟩ = .offen := by decide
 
 /-- Funktionsdauer (§ 14): Fünf Jahre ab dem Beginn `beginn`. Lesart: Der erste Tag nach der Dauer ist der Tag, der fünf Jahre
-    (60 Monate) nach dem Beginn liegt. Ab dann bleiben die Mitglieder bis zur Neubestellung im Amt; das modelliert diese Funktion nicht. -/
+    (60 Monate) nach dem Beginn liegt. Ab dann bleiben die Mitglieder bis zur Neubestellung im Amt; das modelliert diese Funktion nicht.
+    @key 20000562/p14/t1/satz1 -/
 def funktionsdauerEndeLesart (beginn : Datum) : Datum :=
   Datum.plusMonate beginn 60
 
@@ -135,7 +137,8 @@ structure Ruhefakten where
   /-- Lit c: Urlaub oder sonstige dienstfreie Zeit, die länger als drei Monate dauert. -/
   urlaubOderFreiUeberDreiMonate : Bool
 
-/-- Ruht die Mitgliedschaft nach § 15 Abs 1? Ja, wenn eine der vier Eingaben vorliegt (lit a bis c, lit b in zwei Feldern). -/
+/-- Ruht die Mitgliedschaft nach § 15 Abs 1? Ja, wenn eine der vier Eingaben vorliegt (lit a bis c, lit b in zwei Feldern).
+    @key 20000562/p15/abs1 -/
 def ruhtFestgestellt (f : Ruhefakten) : Bool :=
   f.disziplinarverfahrenOffen || f.suspendiertOderAusser || f.praesenzAusbildungOderZivil || f.urlaubOderFreiUeberDreiMonate
 
@@ -160,7 +163,8 @@ structure Endefakten where
   /-- Lit f: nicht mehr der Schulart zugewiesen, für die die Bestellung erfolgt ist. -/
   nichtMehrSchulart : Bool
 
-/-- Endet die Mitgliedschaft nach § 15 Abs 2? Ja, wenn einer der sechs Gründe als Tatsache vorliegt. -/
+/-- Endet die Mitgliedschaft nach § 15 Abs 2? Ja, wenn einer der sechs Gründe als Tatsache vorliegt.
+    @key 20000562/p15/abs2 -/
 def endetFestgestellt (f : Endefakten) : Bool :=
   f.abberufen || f.neuBestelltNachAblauf || f.disziplinarstrafeRechtskraeftig || f.ausDemDienststand || f.verzicht || f.nichtMehrSchulart
 
@@ -171,14 +175,16 @@ example : endetFestgestellt ⟨false, false, false, false, true, false⟩ = true
 example : endetFestgestellt ⟨false, false, false, false, false, false⟩ = false := rfl
 
 /-- Dienststand (§ 13 Abs 2): Die auf Vorschlag der Zentralausschüsse zu bestellenden Mitglieder müssen Landeslehrer des Dienststandes sein (Eingabe: ob die Person das ist).
-    Ist das nicht so, ist die Bestellung ausgeschlossen (`nein`); sonst bleibt es `offen`. -/
+    Ist das nicht so, ist die Bestellung ausgeschlossen (`nein`); sonst bleibt es `offen`.
+    @key 20000562/p13/abs2 -/
 def dienststandWertung (imDienststand : Bool) : Wertung :=
   if imDienststand then .offen else .nein
 
 /-- Ausgewiesen: Ein Landeslehrer im Ruhestand kann auf Vorschlag nicht bestellt werden. -/
 example : dienststandWertung false = .nein := rfl
 
-/-- Die Unvereinbarkeit mit einem Laienrichteramt (§ 13 Abs 3 und 4) ist eine Ausschlussbedingung: Liegt sie vor, `nein`; sonst `offen`. -/
+/-- Die Unvereinbarkeit mit einem Laienrichteramt (§ 13 Abs 3 und 4) ist eine Ausschlussbedingung: Liegt sie vor, `nein`; sonst `offen`.
+    @key 20000562/p13/abs3-4 -/
 def laienrichterWertung (gleichzeitigLaienrichter : Bool) : Wertung :=
   if gleichzeitigLaienrichter then .nein else .offen
 
@@ -252,5 +258,12 @@ def entlassungEinstimmigTir (am : Datum) (nein : Nat) : Wertung :=
 
 /-- Ausgewiesen: Eine Gegenstimme schließt die Entlassung aus. -/
 example : entlassungEinstimmigTir ⟨2026, 7, 1⟩ 1 = .nein := by decide
+
+/-! Stellen ohne eigenes Modell:
+
+@nicht-modelliert 20000562/p14/t1/satz2: Verbleib im Amt bis zur Neubestellung hängt an einer Tatsache, die das Modell nicht kennt.
+@nicht-modelliert 20000562/p15/abs3: Abberufung wegen dauernder Unfähigkeit oder Pflichtverletzung: Wertung, nicht modelliert.
+@nicht-modelliert 20000562/p15/abs4: Ersatzbestellung für den Rest der Funktionsdauer ist nicht modelliert.
+-/
 
 end AustrianLawLean.TirLDHG

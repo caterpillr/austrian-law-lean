@@ -60,6 +60,8 @@ Modell trägt keinen Rechtssatz zu § 40a oder § 40b.
 
 -/
 
+-- Modultabelle: §§ 40a, 40b Salzburger Schulorganisations-Ausführungsgesetz 1995 (Schulsachaufwand, Wohnsitzwechsel) | `anspruch_ohne_a35a_nicht_geregelt`, `beitrag_vor_aufnahme_nicht_geregelt`
+
 namespace AustrianLawLean.SbgSchOAG.Schulsachaufwand
 
 open AustrianLawLean.Grundlagen
