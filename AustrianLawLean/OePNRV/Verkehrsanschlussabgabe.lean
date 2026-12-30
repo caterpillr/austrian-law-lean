@@ -74,7 +74,8 @@ Wortabfrage „Verkehrsanschlußabgabe“ (Justiz, VwGH, VfGH, LVwG; Rechtssätz
 
 ## Nicht modelliert
 
-* § 31 (Qualitätskriterien für Bundesmittel), §§ 24 bis 26 (Bundesmittel), §§ 29 bis 30c (Schüler- und Lehrlingsfreifahrt,
+* § 31 (Qualitätskriterien für Bundesmittel), §§ 24 und 25 (Bundesmittel; § 26 Abs 3 und 4 und § 30b Abs 2 stehen im Modul
+  `AustrianLawLean.OePNRV.Bundesmittel`), §§ 29 bis 30c (Schüler- und Lehrlingsfreifahrt,
   Sondertarife, Transparenz): keine Abgabe, nicht Ziel dieses Moduls.
 * § 32 Abs 1 (Ausschreibung durch die Gemeinde): nur als Eingabe `beschlossen`, nicht die Gemeindeordnung.
 * Gewerbliche Betriebsanlage (§ 32 Abs 2 und 3): als Voraussetzung angenommen, nicht als Eingabe geprüft.
