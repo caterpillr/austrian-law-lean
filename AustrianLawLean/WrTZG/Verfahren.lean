@@ -14,7 +14,7 @@ Gesetzesnummer 20000666. Fassung: RIS, geltende Fassung am 29. Dezember 2026: §
 
 ## Geltungsbeginn
 
-Die Fassungen gelten laut RIS seit 5. November 2022 (§ 22 Abs 1: Ablauf des Tages der Kundmachung). Für Ereignisse davor antwortet das
+Die Fassungen gelten laut RIS seit 5. November 2022 (§ 22 Abs 1: Ablauf des Tages der Kundmachung). Die Funktionen mit Ereignistag antworten davor
 Modell `none`. Zuchtprogramme der beim Inkrafttreten nach dem Gesetz LGBl. Nr. 9/2010 rechtmäßig tätigen Zuchtverbände gelten als
 genehmigt (§ 20 Abs 1).
 
@@ -97,19 +97,16 @@ example : anzeige beispielAnzeige ⟨2026, 3, 31⟩ = some .giltAlsGenehmigt
     ∧ anzeige { beispielAnzeige with einlangen := ⟨2022, 11, 4⟩ } ⟨2026, 3, 31⟩ = none := by
   decide +kernel
 
-/-- § 3 Abs 1 und 6: Die Durchführung eines Zuchtprogramms hat sich auf das gesamte Landesgebiet zu erstrecken. -/
-def gebietErfuellt (ganzWien : Bool) : Bool := ganzWien
-
-/-- § 3 Abs 9: Mit Aussetzung, Entziehung oder endgültiger Einstellung im Hauptsitzland erlischt das Recht, das Programm in Wien
-    durchzuführen. -/
-def rechtInWien (ausgesetztOderEntzogen endgueltigEingestellt : Bool) : Bool :=
-  !(ausgesetztOderEntzogen || endgueltigEingestellt)
+/-- § 3 Abs 9: Mit Aussetzung, Entziehung oder endgültiger Einstellung im Hauptsitzland geht das Recht verloren, das Programm in Wien
+    durchzuführen. `false` heißt nur, dass Abs 9 es nicht nimmt. -/
+def rechtVerlorenNachAbs9 (ausgesetztOderEntzogen endgueltigEingestellt : Bool) : Bool :=
+  ausgesetztOderEntzogen || endgueltigEingestellt
 
 /-- § 18 Abs 4: Das Zuchtbuch ist nach Einstellung der Führung am Tag `tag` noch aufzubewahren. -/
 def zuchtbuchAufzubewahren (einstellung tag : Datum) : Bool := fuenfJahreLaufen einstellung tag
 
-example : gebietErfuellt false = false ∧ rechtInWien false false = true ∧ rechtInWien true false = false
-    ∧ rechtInWien false true = false
+example : rechtVerlorenNachAbs9 false false = false ∧ rechtVerlorenNachAbs9 true false = true
+    ∧ rechtVerlorenNachAbs9 false true = true
     ∧ zuchtbuchAufzubewahren ⟨2026, 3, 10⟩ ⟨2031, 3, 10⟩ = true ∧ zuchtbuchAufzubewahren ⟨2026, 3, 10⟩ ⟨2031, 3, 11⟩ = false := by
   decide +kernel
 

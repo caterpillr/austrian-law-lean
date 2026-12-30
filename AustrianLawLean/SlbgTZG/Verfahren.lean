@@ -25,6 +25,8 @@ Inkrafttreten nach dem Gesetz 2009 rechtmäßig tätigen Zuchtverbände mit Sitz
 * § 2 Abs 7: Ob der Entzug vor Ablauf der sechs Monate ausgesprochen werden darf, lässt der Text offen. Die sechs Monate laufen für den
   Zuchtverband als Verfahrensfrist (§ 33 Abs 2 AVG).
 * § 5 Abs 3 nennt keinen Beginn der vier Wochen; sie laufen im Modell ab dem Einlangen der Anzeige.
+* § 5 Abs 2 verlangt die Untersagung bei fehlendem Landesgebiet oder Verweigerungsgründen; ob bei Schweigen der Behörde die Genehmigung
+  nach Abs 3 dennoch eintritt, lässt der Text offen (Eingabe `verweigerungsgrund`).
 * § 3 Abs 6: Die Genehmigung ist ab dem auf das Einlangen folgenden Tag ausgesetzt bzw. erloschen.
 
 ## Nicht modelliert
@@ -76,9 +78,10 @@ structure Sitzverlegung where
   entschiedenAm : Option Datum
   deriving DecidableEq, Repr
 
-/-- § 2 Abs 5 Z 2: Besteht die Salzburger Anerkennung am Tag `tag` noch? Ohne Antrag bis zum Ende des sechsten Monats; mit Antrag
+/-- § 2 Abs 5 Z 2: Ist die Salzburger Anerkennung am Tag `tag` nicht durch die Verlegung erloschen? (Andere Gründe, etwa der Entzug,
+    sind nicht geprüft.) Ohne Antrag bis zum Ende des sechsten Monats; mit Antrag
     (bis dahin gestellt) bis zur rechtskräftigen Entscheidung. -/
-def anerkennungBesteht (s : Sitzverlegung) (tag : Datum) : Option Wertung :=
+def nichtDurchVerlegungErloschen (s : Sitzverlegung) (tag : Datum) : Option Wertung :=
   if Datum.lt s.verlegt inkraft || Datum.lt tag s.verlegt then none
   else some <|
     match s.antragAm with
@@ -96,20 +99,20 @@ def anerkennungBesteht (s : Sitzverlegung) (tag : Datum) : Option Wertung :=
 /-- Ein rechtzeitig gestellter, noch nicht entschiedener Antrag beim neuen Sitz hält die Anerkennung an jedem Tag aufrecht. -/
 theorem antrag_haelt_die_anerkennung (v a tag : Datum) (h0 : Datum.lt v inkraft = false) (h1 : Datum.lt tag v = false)
     (ha : Datum.le a (endeSechsterMonat v) = true) :
-    anerkennungBesteht ⟨v, some a, none⟩ tag = some .ja := by
-  simp [anerkennungBesteht, h0, h1, ha]
+    nichtDurchVerlegungErloschen ⟨v, some a, none⟩ tag = some .ja := by
+  simp [nichtDurchVerlegungErloschen, h0, h1, ha]
 
 /-- Verlegung am 15. März 2026. -/
 def beispielVerlegung : Sitzverlegung := ⟨⟨2026, 3, 15⟩, none, none⟩
 
-example : anerkennungBesteht beispielVerlegung ⟨2026, 9, 30⟩ = some .ja
-    ∧ anerkennungBesteht beispielVerlegung ⟨2026, 10, 1⟩ = some .nein
-    ∧ anerkennungBesteht { beispielVerlegung with antragAm := some ⟨2026, 9, 30⟩ } ⟨2027, 5, 1⟩ = some .ja
-    ∧ anerkennungBesteht { beispielVerlegung with antragAm := some ⟨2026, 10, 1⟩ } ⟨2027, 5, 1⟩ = some .nein
-    ∧ anerkennungBesteht { beispielVerlegung with antragAm := some ⟨2026, 4, 1⟩, entschiedenAm := some ⟨2026, 6, 1⟩ } ⟨2026, 5, 31⟩ = some .ja
-    ∧ anerkennungBesteht { beispielVerlegung with antragAm := some ⟨2026, 4, 1⟩, entschiedenAm := some ⟨2026, 6, 1⟩ } ⟨2026, 6, 2⟩ = some .nein
-    ∧ anerkennungBesteht { beispielVerlegung with antragAm := some ⟨2026, 4, 1⟩, entschiedenAm := some ⟨2026, 6, 1⟩ } ⟨2026, 6, 1⟩ = some .offen
-    ∧ anerkennungBesteht beispielVerlegung ⟨2026, 3, 14⟩ = none := by
+example : nichtDurchVerlegungErloschen beispielVerlegung ⟨2026, 9, 30⟩ = some .ja
+    ∧ nichtDurchVerlegungErloschen beispielVerlegung ⟨2026, 10, 1⟩ = some .nein
+    ∧ nichtDurchVerlegungErloschen { beispielVerlegung with antragAm := some ⟨2026, 9, 30⟩ } ⟨2027, 5, 1⟩ = some .ja
+    ∧ nichtDurchVerlegungErloschen { beispielVerlegung with antragAm := some ⟨2026, 10, 1⟩ } ⟨2027, 5, 1⟩ = some .nein
+    ∧ nichtDurchVerlegungErloschen { beispielVerlegung with antragAm := some ⟨2026, 4, 1⟩, entschiedenAm := some ⟨2026, 6, 1⟩ } ⟨2026, 5, 31⟩ = some .ja
+    ∧ nichtDurchVerlegungErloschen { beispielVerlegung with antragAm := some ⟨2026, 4, 1⟩, entschiedenAm := some ⟨2026, 6, 1⟩ } ⟨2026, 6, 2⟩ = some .nein
+    ∧ nichtDurchVerlegungErloschen { beispielVerlegung with antragAm := some ⟨2026, 4, 1⟩, entschiedenAm := some ⟨2026, 6, 1⟩ } ⟨2026, 6, 1⟩ = some .offen
+    ∧ nichtDurchVerlegungErloschen beispielVerlegung ⟨2026, 3, 14⟩ = none := by
   decide +kernel
 
 /-- § 2 Abs 5 Z 1: Der erste Tag, an dem die Anerkennung nach der Verständigung von der endgültigen Einstellung nicht mehr besteht: der
@@ -183,30 +186,42 @@ example : entzugGeboten beispielGruende ⟨2026, 3, 1⟩ = .nein
 
 /-- Zustand der Genehmigung eines Zuchtprogramms nach § 3 Abs 6. -/
 inductive Programmstand where
-  | genehmigt
+  /-- Die Mitteilung nach Abs 6 hat noch nicht gewirkt. -/
+  | unberuehrt
   | ausgesetzt
+  /-- Nach der vorübergehenden Einstellung wurde die Fortsetzung mitgeteilt; ob die Aussetzung damit endet, sagt der Text nicht. -/
+  | fortsetzungMitgeteilt
   | erloschen
   deriving DecidableEq, Repr
 
 /-- § 3 Abs 6: Der Stand am Tag `tag` nach dem Einlangen der Mitteilung über die vorübergehende oder endgültige Einstellung. Die
-    Wirkung tritt mit dem folgenden Tag ein. -/
-def programmstand (einlangen : Datum) (endgueltig : Bool) (tag : Datum) : Programmstand :=
-  if Datum.lt einlangen tag then (if endgueltig then .erloschen else .ausgesetzt) else .genehmigt
+    Wirkung tritt mit dem folgenden Tag ein. Die Fortsetzung verlangt eine vorherige Verständigung. -/
+def programmstand (einlangen : Datum) (endgueltig : Bool) (fortsetzung : Option Datum) (tag : Datum) : Programmstand :=
+  if !Datum.lt einlangen tag then .unberuehrt
+  else if endgueltig then .erloschen
+  else match fortsetzung with
+    | some f => if Datum.lt f tag then .fortsetzungMitgeteilt else .ausgesetzt
+    | none => .ausgesetzt
 
-example : programmstand ⟨2026, 3, 1⟩ true ⟨2026, 3, 1⟩ = .genehmigt
-    ∧ programmstand ⟨2026, 3, 1⟩ true ⟨2026, 3, 2⟩ = .erloschen
-    ∧ programmstand ⟨2026, 3, 1⟩ false ⟨2026, 3, 2⟩ = .ausgesetzt := by
+example : programmstand ⟨2026, 3, 1⟩ true none ⟨2026, 3, 1⟩ = .unberuehrt
+    ∧ programmstand ⟨2026, 3, 1⟩ true none ⟨2026, 3, 2⟩ = .erloschen
+    ∧ programmstand ⟨2026, 3, 1⟩ false none ⟨2026, 3, 2⟩ = .ausgesetzt
+    ∧ programmstand ⟨2026, 3, 1⟩ false (some ⟨2026, 4, 1⟩) ⟨2026, 4, 1⟩ = .ausgesetzt
+    ∧ programmstand ⟨2026, 3, 1⟩ false (some ⟨2026, 4, 1⟩) ⟨2026, 4, 2⟩ = .fortsetzungMitgeteilt := by
   decide +kernel
+
+/-- § 5 Abs 6 und § 6 Abs 5: Mit Aussetzung, Widerruf oder endgültiger Einstellung im Herkunftsland geht das Recht verloren, das
+    Programm in Salzburg durchzuführen. `false` heißt nur, dass diese Bestimmungen es nicht nehmen. -/
+def rechtVerlorenNachHerkunft (ausgesetztOderWiderrufen endgueltigEingestellt : Bool) : Bool :=
+  ausgesetztOderWiderrufen || endgueltigEingestellt
+
+example : rechtVerlorenNachHerkunft false false = false ∧ rechtVerlorenNachHerkunft true false = true
+    ∧ rechtVerlorenNachHerkunft false true = true := by decide
 
 /-- § 5 Abs 2 und 3: Anzeige eines in einem anderen Bundesland anerkannten Zuchtverbands. `einwandTraegt` ist hier die Mitteilung, dass
     die Untersagung geprüft wird (sie braucht keine Begründung). -/
 def anzeige (a : Anzeige) (tag : Datum) : Option Anzeigestand :=
   if Datum.lt a.einlangen inkraft then none else anzeigestand { a with einwandTraegt := .ja } tag
-
-/-- § 5 Abs 3: Schon die bloße Mitteilung, dass geprüft wird, verhindert die Genehmigung durch Schweigen, ohne Rücksicht auf die
-    Eingabe zur Begründung. -/
-theorem pruefmitteilung_genuegt (a : Anzeige) (tag : Datum) (w : Wertung) :
-    anzeige { a with einwandTraegt := w } tag = anzeige a tag := rfl
 
 example : anzeige beispielAnzeige ⟨2026, 3, 31⟩ = some .giltAlsGenehmigt
     ∧ anzeige { beispielAnzeige with einwandAm := some ⟨2026, 3, 30⟩, einwandTraegt := .nein } ⟨2026, 4, 1⟩ = some .einwandErhoben

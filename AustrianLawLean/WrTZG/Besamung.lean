@@ -39,6 +39,9 @@ Besamungstechniker oder Eigenbestandsbesamer tätig war, darf die Tätigkeit wei
 * Die Inhalte von Belegschein, Besamungsschein und Embryoübertragungsschein und die Übermittlung an eine bestimmte Stelle.
 * Die Anerkennung ausländischer Ausbildungen (§ 13, Wiener Dienstleistungsgesetz).
 * Die Verordnungsermächtigungen (§ 17).
+* Tierzuchtbescheinigungen nach Belegung und Besamung (§ 7 Abs 3, § 9 Abs 4), die Vorsorge gegen unbeabsichtigtes Decken (§ 7
+  Abs 4), die Verwendung von Embryonen und die Unterlagen dazu (§ 11 Abs 1 und 3).
+* Die bis zum Ablauf ihrer fünf Jahre fortgeltenden Aufbewahrungspflichten aus dem früheren Gesetz (§ 20 Abs 2).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -70,49 +73,62 @@ structure Samen where
   bescheinigungMit : Bool
   deriving DecidableEq, Repr
 
-/-- § 8 Z 1: Die Identifizierung ist erforderlich, außer beim Zuchtschwein, wenn das Programm sie nicht fordert. -/
-def identifizierungErfuellt (s : Samen) : Bool :=
-  s.identifiziert || (s.spender == .schwein && !s.programmFordertIdentifizierung)
+/-- § 8 Z 1: Identifizierung, außer beim Zuchtschwein, wenn das Programm sie nicht fordert. Ob „Zuchtschweine“ auch die
+    Hybridzuchtschweine meint, ist offen. -/
+def identifizierungErfuellt (s : Samen) : Wertung :=
+  if s.identifiziert then .ja
+  else if s.programmFordertIdentifizierung then .nein
+  else match s.spender with
+    | .schwein => .ja
+    | .hybridschwein => .offen
+    | _ => .nein
 
 /-- § 8 Wr. TZG 2021: Alle notwendigen Voraussetzungen, Samen in Verkehr zu bringen oder abzugeben, sind erfüllt (die
     veterinärrechtlichen Vorschriften bleiben unberührt). `none` vor dem Geltungsbeginn. -/
-def abgabeStehtNichtEntgegen (s : Samen) (tag : Datum) : Option Bool :=
+def abgabeStehtNichtEntgegen (s : Samen) (tag : Datum) : Option Wertung :=
   if Datum.lt tag inkraft then none
-  else some (identifizierungErfuellt s && samenPruefungErfuellt s.spender s.pruefung && s.gekennzeichnet
-    && (!s.bescheinigungVerlangt || s.bescheinigungMit))
+  else some (Wertung.und (identifizierungErfuellt s) (Wertung.ofBool (samenPruefungErfuellt s.spender s.pruefung
+    && s.gekennzeichnet && (!s.bescheinigungVerlangt || s.bescheinigungMit))))
 
 /-- § 9 Abs 1 und 5: Samen darf zur künstlichen Besamung verwendet werden, wenn er den Anforderungen des § 8 entspricht oder das Tier
     im selben Betrieb gehalten wird wie das Spendertier. -/
-def verwendungStehtNichtEntgegen (s : Samen) (selberBetrieb : Bool) (tag : Datum) : Option Bool :=
-  (abgabeStehtNichtEntgegen s tag).map (fun a => selberBetrieb || a)
+def verwendungStehtNichtEntgegen (s : Samen) (selberBetrieb : Bool) (tag : Datum) : Option Wertung :=
+  (abgabeStehtNichtEntgegen s tag).map (fun a => Wertung.oder (Wertung.ofBool selberBetrieb) a)
 
 /-- § 9 Abs 5: Im selben Betrieb steht § 9 Abs 1 auch ohne jede Voraussetzung des § 8 nicht entgegen. -/
 theorem selber_betrieb_immer (s : Samen) (tag : Datum) (h : Datum.lt tag inkraft = false) :
-    verwendungStehtNichtEntgegen s true tag = some true := by
-  simp [verwendungStehtNichtEntgegen, abgabeStehtNichtEntgegen, h]
+    verwendungStehtNichtEntgegen s true tag = some .ja := by
+  simp only [verwendungStehtNichtEntgegen, abgabeStehtNichtEntgegen, h, Bool.false_eq_true, ite_false, Option.map_some,
+    Option.some.injEq, Wertung.ofBool]
+  generalize Wertung.und _ _ = a
+  cases a <;> rfl
 
 /-- Außerhalb desselben Betriebs schließt ein Zuchtstier ohne Zuchtwertschätzung, aber mit Leistungsprüfung, die Verwendung aus, was
     auch immer sonst gegeben ist. -/
 theorem samen_anderer_betrieb_ohne_pruefung (s : Samen) (tag : Datum) (h : Datum.lt tag inkraft = false)
     (hr : s.spender = .rind) (hl : s.pruefung.leistungsgeprueft = true) (hz : s.pruefung.zuchtwertgeschaetzt = false) :
-    verwendungStehtNichtEntgegen s false tag = some false := by
+    verwendungStehtNichtEntgegen s false tag = some .nein := by
   obtain ⟨sp, ⟨l, z, e, f⟩, i, pi, g, v, m⟩ := s
   simp only at hr hl hz
   subst hr hl hz
-  simp [verwendungStehtNichtEntgegen, abgabeStehtNichtEntgegen, h, samenPruefungErfuellt]
+  simp only [verwendungStehtNichtEntgegen, abgabeStehtNichtEntgegen, h, samenPruefungErfuellt, Bool.false_eq_true, ite_false,
+    Option.map_some, Option.some.injEq, Bool.false_and, Bool.not_false, Bool.not_true, Bool.or_false]
+  generalize identifizierungErfuellt _ = a
+  cases a <;> rfl
 
 /-- Ein Samenangebot vom Zuchtschwein ohne Identifizierung, weil das Programm sie nicht fordert. -/
 def beispielSchweinesamen : Samen :=
   ⟨.schwein, ⟨true, false, false, false⟩, false, false, true, false, false⟩
 
-example : abgabeStehtNichtEntgegen beispielSchweinesamen ⟨2026, 3, 1⟩ = some true
-    ∧ abgabeStehtNichtEntgegen { beispielSchweinesamen with programmFordertIdentifizierung := true } ⟨2026, 3, 1⟩ = some false
-    ∧ abgabeStehtNichtEntgegen { beispielSchweinesamen with spender := .ziege } ⟨2026, 3, 1⟩ = some false
-    ∧ abgabeStehtNichtEntgegen { beispielSchweinesamen with bescheinigungVerlangt := true } ⟨2026, 3, 1⟩ = some false
+example : abgabeStehtNichtEntgegen beispielSchweinesamen ⟨2026, 3, 1⟩ = some .ja
+    ∧ abgabeStehtNichtEntgegen { beispielSchweinesamen with spender := .hybridschwein } ⟨2026, 3, 1⟩ = some .offen
+    ∧ abgabeStehtNichtEntgegen { beispielSchweinesamen with programmFordertIdentifizierung := true } ⟨2026, 3, 1⟩ = some .nein
+    ∧ abgabeStehtNichtEntgegen { beispielSchweinesamen with spender := .ziege } ⟨2026, 3, 1⟩ = some .nein
+    ∧ abgabeStehtNichtEntgegen { beispielSchweinesamen with bescheinigungVerlangt := true } ⟨2026, 3, 1⟩ = some .nein
     ∧ abgabeStehtNichtEntgegen beispielSchweinesamen ⟨2022, 11, 4⟩ = none
-    ∧ abgabeStehtNichtEntgegen beispielSchweinesamen ⟨2022, 11, 5⟩ = some true
-    ∧ verwendungStehtNichtEntgegen { beispielSchweinesamen with gekennzeichnet := false } false ⟨2026, 3, 1⟩ = some false
-    ∧ verwendungStehtNichtEntgegen { beispielSchweinesamen with gekennzeichnet := false } true ⟨2026, 3, 1⟩ = some true := by
+    ∧ abgabeStehtNichtEntgegen beispielSchweinesamen ⟨2022, 11, 5⟩ = some .ja
+    ∧ verwendungStehtNichtEntgegen { beispielSchweinesamen with gekennzeichnet := false } false ⟨2026, 3, 1⟩ = some .nein
+    ∧ verwendungStehtNichtEntgegen { beispielSchweinesamen with gekennzeichnet := false } true ⟨2026, 3, 1⟩ = some .ja := by
   decide +kernel
 
 /-- Ein Angebot von Eizellen oder Embryonen (§ 10). -/
@@ -168,6 +184,8 @@ structure Person where
   verwaltungsstrafen : List Datum
   /-- § 12 Abs 4: Die Aufnahme der Tätigkeit wurde der Behörde angezeigt. -/
   angezeigt : Bool
+  /-- Ob die Person im Übrigen verlässlich ist (Abs 1). Die gesetzlichen Ausschlussgründe gehen vor. -/
+  verlaesslich : Wertung
   /-- § 12 Abs 6 oder § 16 Abs 3 Z 6: Die Behörde hat die Tätigkeit mit Bescheid untersagt. -/
   untersagt : Bool
   /-- § 20 Abs 3: war beim Inkrafttreten rechtmäßig nach dem Gesetz LGBl. Nr. 9/2010 tätig. -/
@@ -207,20 +225,40 @@ inductive Taetigkeit where
   | offen
   deriving DecidableEq, Repr
 
+/-- § 12 Abs 1 und 3: Die Verlässlichkeit. Ein gesetzlicher Ausschlussgrund verneint sie; sonst entscheidet die Wertung. -/
+def zuverlaessig (p : Person) (tag : Datum) : Wertung :=
+  match verlaesslichkeit p tag with
+  | .nicht => .nein
+  | .offen => Wertung.und .offen p.verlaesslich
+  | .keinAusschlussgrund => p.verlaesslich
+
 /-- § 12 Abs 1, 4 und 6, § 20 Abs 3: steht § 12 der Tätigkeit am Tag `tag` entgegen? `none` vor dem Geltungsbeginn. -/
 def taetigkeit (p : Person) (tag : Datum) : Option Taetigkeit :=
   if Datum.lt tag inkraft then none
   else some <|
     if p.untersagt then .unzulaessig
-    else if p.altberechtigt then
-      (if verlaesslichkeit p tag == .keinAusschlussgrund then .keinHindernis else .offen)
-    else if p.ausbildung == .nein || verlaesslichkeit p tag == .nicht || !p.angezeigt then .unzulaessig
-    else if p.ausbildung == .offen || verlaesslichkeit p tag == .offen then .offen
+    else if p.altberechtigt then (if zuverlaessig p tag == .ja then .keinHindernis else .offen)
+    else if p.ausbildung == .nein || zuverlaessig p tag == .nein || !p.angezeigt then .unzulaessig
+    else if p.ausbildung == .offen || zuverlaessig p tag == .offen then .offen
     else .keinHindernis
+
+/-- Ohne feststehende Verlässlichkeit steht § 12 nie sicher nicht entgegen. -/
+theorem ohne_verlaesslichkeit_nie_frei (p : Person) (tag : Datum) (h : zuverlaessig p tag ≠ .ja) :
+    taetigkeit p tag ≠ some .keinHindernis := by
+  unfold taetigkeit
+  generalize zuverlaessig p tag = w at h ⊢
+  generalize p.ausbildung = a
+  generalize p.untersagt = u
+  generalize p.altberechtigt = b
+  generalize p.angezeigt = z
+  split
+  · simp
+  · revert h
+    cases w <;> cases a <;> cases u <;> cases b <;> cases z <;> decide
 
 /-- Zwei Verwaltungsstrafen in den letzten fünf Jahren genügen, eine nicht; ein einziges Gerichtsurteil genügt. -/
 def beispielPerson : Person :=
-  ⟨.ja, none, [⟨2024, 1, 10⟩], true, false, false⟩
+  ⟨.ja, none, [⟨2024, 1, 10⟩], true, .ja, false, false⟩
 
 example : taetigkeit beispielPerson ⟨2026, 3, 1⟩ = some .keinHindernis
     ∧ taetigkeit { beispielPerson with verwaltungsstrafen := [⟨2024, 1, 10⟩, ⟨2025, 5, 5⟩] } ⟨2026, 3, 1⟩ = some .unzulaessig
@@ -256,6 +294,13 @@ def aufzubewahren (beginn tag : Datum) : Bool := fuenfJahreLaufen beginn tag
 
 example : belegscheinNoetig false = true ∧ belegscheinNoetig true = false
     ∧ aufzubewahren ⟨2026, 3, 10⟩ ⟨2031, 3, 10⟩ = true ∧ aufzubewahren ⟨2026, 3, 10⟩ ⟨2031, 3, 11⟩ = false := by
+  decide +kernel
+
+/-- § 7 Abs 1 und 2: Belegschein und Aufzeichnung über die Belegung sind am Tag `tag` noch aufzubewahren; in der gemeinsamen Herde gibt es sie
+    nicht. -/
+def belegAufzubewahren (gemeinsameHerde : Bool) (belegung tag : Datum) : Bool := !gemeinsameHerde && fuenfJahreLaufen belegung tag
+
+example : belegAufzubewahren false ⟨2026, 3, 10⟩ ⟨2031, 3, 10⟩ = true ∧ belegAufzubewahren true ⟨2026, 3, 10⟩ ⟨2027, 1, 1⟩ = false := by
   decide +kernel
 
 end AustrianLawLean.WrTZG.Besamung
