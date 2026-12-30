@@ -303,6 +303,13 @@ def studienerfolgNachgewiesen (art : Studienart) (semester ects : Nat) : Option 
   | .ects n => some (decide (n ≤ ects))
   | .nichtModelliert => none
 
+/-- Beispiele an den Grenzen: fünf, sechs, sieben und acht Semester ohne Abschnitte; Doktorat nach fünf Semestern. -/
+example :
+    nachweisFuer .bachelorOderDiplom 5 = .ects 30 ∧ nachweisFuer .bachelorOderDiplom 6 = .ects 90 ∧
+    nachweisFuer .bachelorOderDiplom 7 = .ects 90 ∧ nachweisFuer .bachelorOderDiplom 8 = .ects 120 ∧
+    nachweisFuer .doktorat 5 = .ects 12 ∧ nachweisFuer .doktorat 6 = .nichtModelliert := by
+  decide
+
 /-- § 20 Abs 1 Z 2 und 4 bei Diplomstudien mit Studienabschnitten: nach den ersten beiden Semestern 30 ECTS, ab sechs
     zurückgelegten Semestern 90 ECTS, wenn der erste Abschnitt mindestens sechs Semester Studienzeit hat. Die 120 ECTS
     (Z 4a) gelten nur ohne Abschnitte. Die Diplomprüfung je Abschnitt (Z 3) rechnet das Modell nicht.

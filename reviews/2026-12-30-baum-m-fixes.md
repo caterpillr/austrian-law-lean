@@ -96,6 +96,8 @@ Diff und Bilder am Normtext gelesen (§§ 3, 5, 6, 15, 17 bis 20, 48 bis 51 Stud
 * **Privatuniversität** (Bild 1a): Die erste Frage nennt nun die öffentliche Universität, damit eine nicht geförderte Privatuniversität nicht mit „ja“ durchgeht.
 * **Laufendes Asylverfahren** (Studienbeitrag, Bild 2b): § 1 Z 6 Personengruppenverordnung nennt auch § 13 AsylG; in der Frage ergänzt.
 
+Mutation von `nachweisFuer`: acht Überlebende an älteren Grenzen (90 und 120 ECTS, Doktorat); Grenzbeispiele ergänzt.
+
 ## Zweifel
 
 * Ob ein Master ab dem sechsten Semester 90 ECTS braucht (§ 20 Abs 1 Z 4) oder 20 genügen.
