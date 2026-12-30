@@ -280,11 +280,11 @@ theorem stmk_pv_weg5 (a : Antworten) (p : Photovoltaik) (l : Lage) (h0 : a 0 = t
   refine ⟨by simp [pvBaum, nurJa, auswerten, h0, h1, h2, h3, h4, h5], ?_⟩
   modell [H0, H1, H2, H3, H4, H5]
 
-theorem stmk_pv_weg6 (a : Antworten) (p : Photovoltaik) (l : Lage) (h0 : a 0 = true) (h1 : a 1 = false) (h2 : a 4 = true) (h3 : a 5 = true) (h4 : a 6 = false) (H0 : l.schutzzone = false) (H1 : p.aufBauwerk = false) (H2 : p.leistung ≤ kilowatt 500) (H3 : p.leistung ≤ kilowatt 100) (H4 : 350 < p.hoehe) :
+theorem stmk_pv_weg6 (a : Antworten) (p : Photovoltaik) (l : Lage) (h0 : a 0 = true) (h1 : a 1 = false) (h2 : a 4 = true) (h3 : a 5 = true) (h4 : a 6 = false) (H0 : l.schutzzone = false) (H1 : p.aufBauwerk = false) (H2 : p.leistung ≤ kilowatt 500) (_H3 : p.leistung ≤ kilowatt 100) (H4 : 350 < p.hoehe) :
     auswerten a pvBaum = pv_vereinf ∧
       verfahren .steiermark (.photovoltaik p) l = some .bewilligungVereinfacht ∧ start .steiermark .bewilligungVereinfacht = some .nachRechtskraft := by
   refine ⟨by simp [pvBaum, nurJa, auswerten, h0, h1, h2, h3, h4], ?_, by decide⟩
-  modell [H0, H1, H2, H3, H4]
+  modell [H0, H1, H2, H4]
 
 theorem stmk_pv_weg7 (a : Antworten) (p : Photovoltaik) (l : Lage) (h0 : a 0 = true) (h1 : a 1 = false) (h2 : a 4 = true) (h3 : a 5 = false) (H0 : l.schutzzone = false) (H1 : p.aufBauwerk = false) (H2 : p.leistung ≤ kilowatt 500) (H3 : kilowatt 100 < p.leistung) :
     auswerten a pvBaum = pv_vereinf ∧

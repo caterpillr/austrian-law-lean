@@ -184,11 +184,11 @@ theorem tirol_zn_weg3 (a : Antworten) (h sk : Nat) (m : Bool) (l : Lage) (h0 : a
   refine ⟨by simp [znBaum, nurJa, auswerten, h0, h1, h2, h3], ?_, by decide⟩
   modell [H0, H2, H3]
 
-theorem tirol_zn_weg4 (a : Antworten) (h sk : Nat) (m : Bool) (l : Lage) (h0 : a 0 = true) (h1 : a 1 = true) (h2 : a 2 = false) (h3 : a 4 = false) (H0 : l.schutzzone = false) (H2 : 150 < h) (H3 : 200 < h) :
+theorem tirol_zn_weg4 (a : Antworten) (h sk : Nat) (m : Bool) (l : Lage) (h0 : a 0 = true) (h1 : a 1 = true) (h2 : a 2 = false) (h3 : a 4 = false) (H0 : l.schutzzone = false) (_H2 : 150 < h) (H3 : 200 < h) :
     auswerten a znBaum = zn_offen ∧
       verfahren .tirol (.einfriedung h sk m) l = none := by
   refine ⟨by simp [znBaum, nurJa, auswerten, h0, h1, h2, h3], ?_⟩
-  modell [H0, H2, H3]
+  modell [H0, H3]
 
 theorem tirol_zn_weg5 (a : Antworten) (h0 : a 0 = true) (h1 : a 1 = false) (h2 : a 5 = true) (h3 : a 6 = true) :
     auswerten a znBaum = zn_frei := by
