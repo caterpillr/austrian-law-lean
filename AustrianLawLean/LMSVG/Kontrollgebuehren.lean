@@ -18,7 +18,7 @@ seit 26. 10. 2022), § 3 (`NOR40193130`, seit 1. 7. 2017), § 4 (`NOR40193131`, 
 * § 1 Abs 1 Z 2 (Fassung BGBl. II Nr. 46/2010) und Abs 3 gelten seit dem 1. Juli 2010 (§ 7 Abs 2).
 * Für frühere Stichtage geben die Funktionen `none`.
 
-**Die Beträge der Verordnung sind nicht die Beträge, die heute vorgeschrieben werden.** § 64 Abs 6 LMSVG valorisiert die Gebühren nach Abs 4 seit 2016 und lässt die neuen Beträge auf der Homepage des Ministeriums
+**Die Beträge der Verordnung sind nicht die Beträge, die heute vorgeschrieben werden.** § 61 Abs 4 und § 64 Abs 6 LMSVG (die §§ 2 bis 4 nennen beide): § 64 Abs 6 valorisiert die Gebühren nach Abs 4 seit 2016 und lässt die neuen Beträge auf der Homepage des Ministeriums
 kundmachen (`LMSVG.Valorisierung`). Entscheidungen des LVwG Tirol nennen eine ‚Kundmachung 2020‘ über die Valorisierung auch der Beträge dieser Verordnung. Diese Kundmachungen wurden nicht gelesen. Alle Gebührenfunktionen nehmen die Beträge darum als Eingabe: `Saetze` für § 2, `Zuschlaege` für §§ 3 und 4; `verordnungssaetze` und `verordnungszuschlaege` sind die Ausgangsbeträge aus dem RIS
 und nicht die heute vorgeschriebenen.
 
@@ -65,6 +65,7 @@ Volltextsuche in Entscheidungstexten des LVwG: 4 Treffer (LVwG Tirol, etwa LVwG-
 6. Die Zuschläge des § 3 und § 4 je 100 oder 1000 Stück werden nicht gerundet: Ergibt sich kein ganzer Centbetrag, gibt das Modell `none`.
 7. `absage` rechnet die Rüstzeit nach § 5 Abs 4 auch dann, wenn das Aufsichtsorgan nicht anwesend war; wie das zur Obergrenze der Anwesenheit (Abs 8) steht, sagt die Verordnung nicht (Lesart: Abs 4 geht vor).
 8. In die Minuten einer Untersuchung sind die 15 Minuten vor der angemeldeten Schlachtzeit (§ 5 Abs 1) und die Zeit für Aufzeichnungen nach § 8 FlUVO (§ 5 Abs 6) schon einzurechnen.
+   Ob die Mindestzeit nach § 5 Abs 2 (FlUVO Anhang I) eingehalten ist, prüft das Modell nicht.
 
 ## Befunde
 
@@ -145,7 +146,7 @@ def grossbetriebErfasst (grossvieheinheiten gefluegelStueck wildfleischTonnen : 
   Valorisierung.bundestarif grossvieheinheiten gefluegelStueck wildfleischTonnen zerlegungsbetrieb zerlegtTonnen
 
 /-- § 1 Abs 1 Z 2: Fällt die Hygienekontrolle nach § 31 Abs 1 LMSVG unter die Verordnung? Zugelassene Betriebe (§ 10 Abs 1 oder 8) und Betriebe, die wöchentlich mehr als fünf Tonnen entbeintes Fleisch be- oder
-    verarbeiten und direkt an den Endverbraucher abgeben. `none` vor dem 1. Juli 2010.
+    verarbeiten und direkt an den Endverbraucher abgeben. `none` vor dem 1. Juli 2010. Gerechnet ist mit dem heutigen Wortlaut; die Fassung des § 1 vor dem 26. Oktober 2022 ist nicht verglichen.
 
 @key p1/abs1/z2 -/
 def hygiene31Erfasst (stichtag : Datum) (zugelassen : Bool) (entbeintKgJeWoche : Nat) (direktAnEndverbraucher : Bool) : Option Bool :=
@@ -160,7 +161,7 @@ def hygiene31Erfasst (stichtag : Datum) (zugelassen : Bool) (entbeintKgJeWoche :
 def viertelstunden (minuten : Nat) : Nat :=
   minuten / 15 + (if 5 < minuten % 15 then 1 else 0)
 
-/-- § 5 Abs 3 und 4: die erfasste Zeit eines Aufsichtsorgans in Minuten: Untersuchung oder Kontrolle (samt § 5 Abs 1 und 6, Annahme 8), vom Betrieb verursachte Wartezeit (ohne die vorher festgelegten Arbeitspausen) und je Rüstzeit zehn Minuten.
+/-- § 5 Abs 3 und 4: die erfasste Zeit eines Aufsichtsorgans in Minuten: Untersuchung oder Kontrolle (samt § 5 Abs 1 und 6, Annahme 8), vom Betrieb verursachte Wartezeit (ohne die vorher festgelegten Arbeitspausen) und je Rüstzeit zehn Minuten. Die Mindestzeit nach § 5 Abs 2 wird nicht geprüft.
 
 @key p5/abs3
 @key p5/abs4 -/
@@ -268,7 +269,10 @@ theorem zuschlag_samstag_nacht :
     zeitgebuehr verordnungssaetze ⟨2026, 12, 30⟩ (.weiterer false) false .samstagTag 1 = some 1575 ∧
     zeitgebuehr verordnungssaetze ⟨2026, 12, 30⟩ (.weiterer false) false .sonnOderFeiertag 1 = some 2100 ∧
     zeitgebuehr verordnungssaetze ⟨2026, 12, 30⟩ .hygiene31 false .samstagTag 1 = some 2025 ∧
-    zeitgebuehr verordnungssaetze ⟨2026, 12, 30⟩ .hygiene31 false .werktagNacht 1 = some 2700 := by decide
+    zeitgebuehr verordnungssaetze ⟨2026, 12, 30⟩ .hygiene31 false .werktagNacht 1 = some 2700 ∧
+    zeitgebuehr verordnungssaetze ⟨2026, 12, 30⟩ .erstuntersucher false .sonnOderFeiertag 1 = some 3300 ∧
+    zeitgebuehr verordnungssaetze ⟨2026, 12, 30⟩ (.weiterer false) false .werktagTag 1 = some 1050 ∧
+    zeitgebuehr verordnungssaetze ⟨2026, 12, 30⟩ .hygiene31 false .werktagTag 1 = some 1350 := by decide
 
 /-- Die Fassungen: Der weitere Untersucher im Zerlegungsbetrieb hat am 25. 10. 2022 den Satz von 10,50 Euro, am 26. 10. 2022 ist er offen; der Fachassistent einer Gebietskörperschaft ist davor offen und
     danach wie jeder weitere; vor dem 1. 7. 2010 rechnet das Modell nichts. -/
@@ -420,7 +424,7 @@ def verstossProbenZuschlag (z : Zuschlaege) (stichtag : Datum) (tiere kostenCent
 theorem probe_ohne_befund (v u : Bool) (h : v = false ∨ u = false) : probeZuTragen v u false false = false := by
   cases v <;> cases u <;> simp_all [probeZuTragen]
 
-/-- Die anderen beiden Fälle genügen ohne jeden Befund; mit Befund und Untauglichkeit ebenso. -/
+/-- Mit den Ausgangsbeträgen der Verordnung. Die anderen beiden Fälle genügen ohne jeden Befund; mit Befund und Untauglichkeit ebenso. -/
 theorem probe_beispiele :
     probeZuTragen true true false false = true ∧ probeZuTragen true false false false = false ∧
     probeZuTragen false false true false = true ∧ probeZuTragen false false false true = true ∧
@@ -429,7 +433,7 @@ theorem probe_beispiele :
     verstossProbenZuschlag (verordnungszuschlaege 2026) ⟨2026, 12, 30⟩ 2 0 = some 1032 ∧
     verstossProbenZuschlag (verordnungszuschlaege 2017) ⟨2017, 6, 30⟩ 2 0 = none := by decide
 
-/-- Rückstandszuschlag: 10 Rinder 6,90 Euro, 1000 Hühner 1,59 Euro, 500 Hühner ergeben keinen ganzen Cent (offen), 100 Puten 1,59 Euro, 100 Kaninchen 0,79 Euro, Schweine 0,18 und Schafe 0,25 Euro je Stück. -/
+/-- Mit den Ausgangsbeträgen der Verordnung. Rückstandszuschlag: 10 Rinder 6,90 Euro, 1000 Hühner 1,59 Euro, 500 Hühner ergeben keinen ganzen Cent (offen), 100 Puten 1,59 Euro, 100 Kaninchen 0,79 Euro, Schweine 0,18 und Schafe 0,25 Euro je Stück. -/
 theorem rueckstand_beispiele :
     rueckstandsZuschlag (verordnungszuschlaege 2026) ⟨2026, 12, 30⟩ .rindOderEinhufer 10 = some 690 ∧
     rueckstandsZuschlag (verordnungszuschlaege 2026) ⟨2026, 12, 30⟩ .huhnOderWildgefluegel 1000 = some 159 ∧
@@ -440,7 +444,7 @@ theorem rueckstand_beispiele :
     rueckstandsZuschlag (verordnungszuschlaege 2026) ⟨2017, 7, 1⟩ .schafZiegeWild 2 = some 50 ∧
     rueckstandsZuschlag (verordnungszuschlaege 2026) ⟨2017, 6, 30⟩ .schwein 3 = none := by decide
 
-/-- Trichinen: ein Ansatz 14,10 + 45 Euro, zwei Ansätze 28,20 + 60 Euro, ohne Sachaufwand 60 Euro, am Sonntag der Personalaufwand doppelt. -/
+/-- Mit den Ausgangsbeträgen der Verordnung. Trichinen: ein Ansatz 14,10 + 45 Euro, zwei Ansätze 28,20 + 60 Euro, ohne Sachaufwand 60 Euro, am Sonntag der Personalaufwand doppelt. -/
 theorem trichinen_beispiele :
     trichinenZuschlag (verordnungszuschlaege 2026) ⟨2026, 12, 30⟩ 1 false false false false .werktagTag = some 5910 ∧
     trichinenZuschlag (verordnungszuschlaege 2026) ⟨2026, 12, 30⟩ 2 false false false false .werktagTag = some 8820 ∧
@@ -500,7 +504,7 @@ theorem nachverrechnung_alle_jahre (z : Nat → Zuschlaege) (e : Erzeugnis) (l :
   | nil => rfl
   | cons j l ih => simp [nachverrechnung, ih]
 
-/-- Milch 2025 (100 Tonnen, nicht kontrolliert) und 2026 (200 Tonnen): 27 Euro; 2016 gilt noch der frühere Betrag von 5 Cent je Tonne; 2017 ist offen. -/
+/-- Mit den Ausgangsbeträgen der Verordnung. Milch 2025 (100 Tonnen, nicht kontrolliert) und 2026 (200 Tonnen): 27 Euro; 2016 gilt noch der frühere Betrag von 5 Cent je Tonne; 2017 ist offen. -/
 theorem paragraph4_beispiele :
     nachverrechnung verordnungszuschlaege .rohmilchTonnen [⟨2025, 100, false⟩, ⟨2026, 200, true⟩] = some 2700 ∧
     nachverrechnung verordnungszuschlaege .rohmilchTonnen [⟨2016, 100, false⟩, ⟨2018, 100, false⟩] = some 1400 ∧

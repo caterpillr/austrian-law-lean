@@ -56,7 +56,7 @@ Ausschlussvoraussetzungen der §§ 27, 28, 36, 38 und 41.
 ## Befunde
 
 * **Zur Ausbildung in Venenzugang und Infusion wird nur zugelassen, wer die Berechtigung zur Arzneimittellehre hat**
-  (§ 38 Abs 2; `venenzugang_nur_mit_arzneimittel`), umgekehrt nicht. Das betrifft den Zugang zur Ausbildung, nicht die
+  (§ 38 Abs 2; `venenzugang_nur_mit_arzneimittel`). Das betrifft den Zugang zur Ausbildung, nicht die
   Ausübung.
 
 ## Nicht modelliert

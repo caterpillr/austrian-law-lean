@@ -11,7 +11,7 @@ Fassung: RIS, Genossenschaftsspaltungsgesetz (Gesetzesnummer `20010364`), gelten
 Dokumentnummern: § 2 (`NOR40263729`, seit 1. Jänner 2025), § 3 (`NOR40208730`), § 7 (`NOR40263730`, seit 1. Jänner 2025; Abs 1 Satz 1 schon in `NOR40208734`,
 2019 bis 2024), § 8 (`NOR40263731`, seit 1. Jänner 2025; Abs 1 bis 3 unverändert seit `NOR40208735`), § 9 (`NOR40208736`), § 10 (`NOR40208737`),
 § 17 (`NOR40208744`), § 18 (`NOR40208745`). Das Gesetz gilt seit 1. Jänner 2019 (§ 25 Abs 1). Der Wortlaut der hier modellierten Sätze ist seit 2019
-unverändert, nur § 2 Abs 2 Z 4 (Anm. ergänzt), § 7 Abs 1 Satz 2 und § 8 Abs 4 wurden 2025 geändert; sie sind nicht modelliert.
+unverändert, nur § 2 Abs 1 Z 4 (Anm. ergänzt), § 7 Abs 1 Satz 2 und § 8 Abs 4 wurden 2025 geändert; sie sind nicht modelliert.
 
 ## Geltungsbeginn
 
@@ -21,17 +21,21 @@ unverändert, nur § 2 Abs 2 Z 4 (Anm. ergänzt), § 7 Abs 1 Satz 2 und § 8 Abs
 
 * **COVID-Hemmung 2020 (22. März bis 30. April 2020)**: Sie betrifft Verfahrensfristen vor Gerichten und Behörden. Die Gesellschaftsfristen (Kündigung, Befriedigung, Mitteilung, Meldung der Gläubiger nach § 18 Abs 2) werden hier nicht als gehemmt behandelt; ob die Hemmung auf sie wirkt, ist nicht im RIS nachgelesen (offen). Die Verjährung (§ 3 Abs 4) ist `offen`, sobald die Frist den Zeitraum berührt.
 
-* **Fristen: der Verschiebungsrahmen ist ein Parameter** (Beispiele mit `Regel.zivilrecht`; ob § 903 ABGB, Art 5 EuFrÜb oder die Verfahrensregel § 126 Abs 2 ZPO gilt, ist nicht nachgelesen und offen). Das Gesetz nennt weder einen Rahmen für Verschiebungen noch
-  eine Zählweise. Die Monatsfrist endet am gleichen Tag des letzten Monats, am Monatsende am letzten Tag des Monats. Fällt das Ende auf einen freien Tag,
-  rückt es nach dem Rahmen, den der Aufrufer wählt (Beispiele: `Regel.zivilrecht`, § 903 ABGB). Das gilt auch für die Verjährung in § 3 Abs 4 und für die
-  Fristen der Gläubiger: Keine Frist wird still verschoben oder still nicht verschoben.
+* **Fristen: der Verschiebungsrahmen ist ein Parameter** (Beispiele mit `Regel.zivilrecht`, das ist Art 5 EuFrÜb; ob § 903 ABGB, Art 5 EuFrÜb oder die Verfahrensregel § 126 Abs 2 ZPO gilt, ist nicht nachgelesen und offen). Das Gesetz nennt weder einen Rahmen für Verschiebungen noch
+  eine Zählweise. Die Monatsfrist endet am gleichen Tag des letzten Monats, am Monatsende am letzten Tag des Monats. Bei Handlungsfristen (Kündigung,
+  Befriedigung, Mitteilung, Meldung der Gläubiger, Verjährung) rückt ein Ende auf einem freien Tag nach dem Rahmen des Aufrufers.
+* **Wartefrist vor der Auszahlung** (§ 10 Abs 2): Die sechs Monate sind ein bloßer Zeitablauf und werden nicht verschoben.
+* **Schlussbilanz** (§ 2 Abs 3): „Neun Monate vor der Anmeldung“ wird rückwärts gerechnet, fehlt der Tag im Zielmonat, gilt der Monatsletzte. Liegt der
+  Stichtag davor, lässt aber die Vorwärtsfrist ab Stichtag (neun Monate, Ende auf freien Tag verschoben) die Anmeldung noch zu, ist das Ergebnis `offen`.
 * **„Einen Monat vor dem Tag der Beschlussfassung“** (§ 7 Abs 1): Gemeint ist der gleiche Tag im Vormonat. Fehlt er dort, ist der letzte Tag des
-  Vormonats die Grenze (Monatsende wie § 902 Abs 2 ABGB, rückwärts gelesen). Einreichungen danach sind `nein`.
+  Vormonats die Grenze (Monatsende wie § 902 Abs 2 ABGB, rückwärts gelesen). Fällt die Grenze auf einen Sonn- oder Feiertag, ist eine
+  Einreichung nach dem Werktag davor bis zu diesem Tag `offen` (Rückwärtsfrist, ob sie sich verschiebt, sagt das Gesetz nicht). Danach ist es `nein`.
 * **Zwei Generalversammlungen** (§ 8 Abs 2 Satz 3): Zwei Drittel der abgegebenen Stimmen in jeder der beiden Versammlungen; der Abstand ist ein Monat, mit dem Monatsende nach § 902 Abs 2 ABGB.
 
 ## Befunde
 
-* **Die Schlussbilanz muss rechtzeitig sein** (`schlussbilanzRechtzeitig`): Ein Stichtag mehr als neun Monate vor der Anmeldung ist ein `nein`.
+* **Die Schlussbilanz muss rechtzeitig sein** (`schlussbilanzRechtzeitig`): Ein Stichtag mehr als neun Monate vor der Anmeldung ist ein `nein`, außer die
+  Verschiebung eines Fristendes auf einem freien Tag ließe die Anmeldung noch zu (dann `offen`).
   Ein Stichtag nach der Anmeldung ist ebenfalls `nein`, denn er liegt nicht ‚vor‘ der Anmeldung.
 * **Die Mehrheit ist eine Zahl** (`zweiDrittel`, `neunZehntel`): Bei 60 Ja-Stimmen von 90 abgegebenen reichen zwei Drittel. Bei der nicht
   verhältniswahrenden Spaltung braucht es zusätzlich neun Zehntel insgesamt und zwei Drittel je Gruppe (`nichtVerhaeltniswahrend`).
@@ -114,7 +118,7 @@ def vormonat (d : Datum) : Nat × Nat :=
 
 /-- **§ 7 Abs 1 Satz 1 (Einreichung des Spaltungsplans):** Der Plan ist „mindestens einen Monat vor dem Tag der Beschlussfassung“ beim Gericht
     einzureichen. Lesart: Der Monat wird rückwärts mit dem Monatsende gerechnet (wie § 902 Abs 2 ABGB vorwärts): Fehlt der Tag im Vormonat, ist
-    der letzte Tag dieses Monats die Grenze. Einreichung bis zur Grenze `ja`, danach `nein`, am Tag der Beschlussfassung oder später `nein`.
+    der letzte Tag dieses Monats die Grenze. Fällt sie auf einen Sonn- oder Feiertag, ist der Zeitraum nach dem Werktag davor `offen` (`Fristfunktion.rueckwaerts`). Die Veröffentlichung nach § 7 Abs 1 ist nicht modelliert. Einreichung bis zur (sicheren) Grenze `ja`, danach `nein`, am Tag der Beschlussfassung oder später `nein`.
     Vor dem Inkrafttreten `offen`.
     * @key p7/abs1/satz1 -/
 def einreichungRechtzeitig (einreichung beschluss : Datum) : Wertung :=
@@ -122,7 +126,9 @@ def einreichungRechtzeitig (einreichung beschluss : Datum) : Wertung :=
   let grenze : Datum := ⟨j, m, min beschluss.tag (Datum.tageImMonat j m)⟩
   if Datum.lt beschluss inkrafttreten then .offen
   else if Datum.le beschluss einreichung then .nein
-  else Wertung.ofBool (Datum.le einreichung grenze)
+  else match Fristfunktion.rueckwaerts.ende (argKalender .offen) grenze.toTag with
+    | .am g => Wertung.ofBool (decide (einreichung.toTag ≤ g))
+    | .offen f s => if einreichung.toTag ≤ f then .ja else if s < einreichung.toTag then .nein else .offen
 
 /-- **§ 8 Abs 1 und 2, § 8 Abs 3 Z 2 und 3 (zwei Drittel):** Mehrheit von mindestens zwei Dritteln der abgegebenen Stimmen, also `2 · abgegeben ≤ 3 · ja`.
     Ohne abgegebene Stimmen und bei mehr Ja- als abgegebenen Stimmen gibt es kein Ergebnis (`none`). Ob Enthaltungen zählen, regelt das Gesetz nicht:
@@ -158,7 +164,8 @@ def nichtVerhaeltniswahrend (ja abgegeben : Nat) (fortbestand : Bool) (uebertrag
 /-- **§ 8 Abs 2 Satz 3 (Veto des Revisors):** Ein Beschluss mit zwei Dritteln in zwei Generalversammlungen, zwischen denen mindestens ein Monat liegt.
     Die zweite Versammlung muss mindestens auf den Tag `erste.plusMonate 1` fallen (§ 902 Abs 2 ABGB: fehlt der Tag, der letzte des Monats).
     Ein zu kurzer Abstand ist `nein`, denn die Bedingung fehlt. Ohne Stimmen oder mit mehr Ja-Stimmen als abgegebenen gibt es kein Ergebnis (`none`),
-    das wird zuerst geprüft. Vor dem Inkrafttreten `offen`.
+    das wird zuerst geprüft. Vor dem Inkrafttreten `offen`. Annahmen: Der Revisor hat aus den Gründen des § 5 Abs 1 oder Abs 2 Z 1 bis 3
+    widersprochen, die beiden Versammlungen folgen aufeinander, und bei nicht verhältniswahrender Spaltung gilt Abs 3 zusätzlich.
     * @key p8/abs2/satz3 -/
 def vetoBeschluss (erste zweite : Datum) (ja1 abg1 ja2 abg2 : Nat) : Option Wertung :=
   match zweiDrittel ja1 abg1, zweiDrittel ja2 abg2 with
@@ -173,44 +180,36 @@ def neunMonateZurueckKlemme (a : Datum) : Datum :=
   let (j, m) := if 9 < a.monat then (a.jahr, a.monat - 9) else (a.jahr - 1, a.monat + 3)
   ⟨j, m, min a.tag (Datum.tageImMonat j m)⟩
 
-/-- Die zurückgerechnete Grenze mit Verschiebung nach `Fristfunktion.rueckwaerts` (Werktag vorher), für den Fall ohne Monatsklemme. -/
-def rueckwaertsRechtzeitig (e : Ende) (tag : Nat) : Wertung :=
-  match e with
-  | .am t => Wertung.ofBool (decide (t ≤ tag))
-  | .offen f s => if s ≤ tag then .ja else if tag < f then .nein else .offen
-
 /-- **§ 2 Abs 3 Satz 3 (Schlussbilanz):** Der Stichtag liegt „höchstens neun Monate vor der Anmeldung“. Die Grenze ist „neun Monate vor“ der
-    Anmeldung; fehlt der Tag im Monat der Grenze, gilt der letzte Tag dieses Monats (Lesart, Kopf). Stichtag auf oder nach der Grenze und vor
-    der Anmeldung `ja`, davor `nein`, nach der Anmeldung `nein`. Liegt der Tag der Grenze auf einem freien Tag, entscheidet der Werktag davor
-    (`Fristfunktion.rueckwaerts`). Gilt die Anmeldung vor dem 1. Jänner 2019 nicht, gibt es kein Ergebnis (`none`); das Datum des Stichtags allein
-    entscheidet nicht über das Inkrafttreten, denn das Gesetz regelt die Anmeldung.
+    Anmeldung, fehlt der Tag im Zielmonat, der Monatsletzte (Lesart, Kopf). Stichtag auf oder nach der Grenze `ja`, nach der Anmeldung `nein`. Liegt
+    der Stichtag vor der Grenze, ist es `offen`, wenn die Anmeldung noch bis zum verschobenen Ende der neun Monate ab Stichtag erfolgt ist
+    (Gegenlesart der Vorwärtsfrist), sonst `nein`. Vor dem 1. Jänner 2019 angemeldet gibt es kein Ergebnis (`none`).
     * @key p2/abs3/satz3 -/
 def schlussbilanzRechtzeitig (stichtag anmeldung : Datum) : Option Wertung :=
   if Datum.lt anmeldung inkrafttreten then none
   else if Datum.lt anmeldung stichtag then some .nein
-  else
-    let g := neunMonateZurueckKlemme anmeldung
-    let klemmt := anmeldung.tag > Datum.tageImMonat g.jahr g.monat
-    if klemmt then some (Wertung.ofBool (Datum.le g stichtag))
-    else some (rueckwaertsRechtzeitig (Fristfunktion.rueckwaerts.ende (argKalender .offen) g.toTag) stichtag.toTag)
+  else if Datum.le (neunMonateZurueckKlemme anmeldung) stichtag then some .ja
+  else match (Regel.zivilrecht.ende (argKalender .offen) (stichtag.plusMonate 9).toTag).rechtzeitig anmeldung.toTag with
+    | .nein => some .nein
+    | _ => some .offen
 
 /-- **§ 10 Abs 2 Satz 4 (Auszahlung) und § 2 Abs 2 Satz 3 (bare Zuzahlung, siehe `barZuzahlungZulaessig`):** Keine Auszahlung vor Ablauf von sechs Monaten seit der
-    Veröffentlichung. Der Ablauftag selbst zählt noch zu den sechs Monaten: `nein`; am Tag danach `ja`. Nur wenn das Ende auf einen freien Tag fällt
-    und der Verschiebungsrahmen nicht feststeht, ist es `offen` zwischen den beiden Enden. -/
-def nichtVorSechsMonaten (r : Regel) (veroeffentlichung t : Datum) : Wertung :=
-  Wertung.nicht (innerhalbMonate r veroeffentlichung t 6)
+    Veröffentlichung. Der Ablauftag selbst zählt noch zu den sechs Monaten: `nein`; am Tag danach `ja`. Bloßer Zeitablauf: Ein Ende auf einem freien Tag
+    wird nicht verschoben (Lesart, Kopf). -/
+def nichtVorSechsMonaten (veroeffentlichung t : Datum) : Wertung :=
+  Wertung.nicht (innerhalbMonate Regel.keine veroeffentlichung t 6)
 
 /-- **§ 10 Abs 2 Satz 2 (Auszahlung an ein kündigendes Mitglied):** Die Auszahlung ist nur zulässig, wenn die Gläubiger nach § 18 befriedigt oder
     sichergestellt sind (Eingabe `glaeubigerBefriedigt`) und nicht vor Ablauf von sechs Monaten seit der Veröffentlichung (§ 18 Abs 2).
     * @key p10/abs2/satz4 -/
-def auszahlungZulaessig (r : Regel) (veroeffentlichung t : Datum) (glaeubigerBefriedigt : Wertung) : Wertung :=
-  Wertung.und glaeubigerBefriedigt (nichtVorSechsMonaten r veroeffentlichung t)
+def auszahlungZulaessig (veroeffentlichung t : Datum) (glaeubigerBefriedigt : Wertung) : Wertung :=
+  Wertung.und glaeubigerBefriedigt (nichtVorSechsMonaten veroeffentlichung t)
 
 /-- **§ 2 Abs 2 Satz 3 (bare Zuzahlung bei Nominalwertspaltung):** Dieselben Bedingungen wie bei der Auszahlung: frühestens sechs Monate nach der
     Veröffentlichung des Gläubigeraufrufs und nicht vor der Befriedigung oder Sicherstellung der Gläubiger.
     * @key p2/abs2/satz3 -/
-def barZuzahlungZulaessig (r : Regel) (veroeffentlichung t : Datum) (glaeubigerBefriedigt : Wertung) : Wertung :=
-  auszahlungZulaessig r veroeffentlichung t glaeubigerBefriedigt
+def barZuzahlungZulaessig (veroeffentlichung t : Datum) (glaeubigerBefriedigt : Wertung) : Wertung :=
+  auszahlungZulaessig veroeffentlichung t glaeubigerBefriedigt
 
 /-- **§ 9 Abs 3 (Kündigung und Wahlrecht):** Innerhalb von sechs Monaten seit der Eintragung der Spaltung in das Firmenbuch.
     * @key p9/abs3 -/
@@ -233,10 +232,14 @@ def glaeubigerMeldungRechtzeitig (r : Regel) (veroeffentlichung t : Datum) : Wer
   innerhalbMonate r veroeffentlichung t 6
 
 /-- **§ 3 Abs 4 Satz 2 (Verjährung der Ersatzansprüche):** Die Ansprüche verjähren in fünf Jahren seit dem Tag, an dem die Eintragung als bekannt gemacht gilt.
-    Der Rahmen `r` bestimmt, ob das Ende verschoben wird (Kopf): ohne Verschiebung ist das Ende fest, mit ihr gelten beide Enden.
+    Ein Ende auf einem freien Tag rückt nach dem Rahmen `r`. Berührt die Frist den Zeitraum der COVID-Hemmung 2020, ist sie verlängert, um wie viel, ist
+    nicht geprüft: `ja` bis zum ungehemmten Ende, `nein` erst nach 63 Monaten, dazwischen `offen`. Vor 2019 `offen`.
     * @key p3/abs4 -/
 def klageNichtVerjaehrt (r : Regel) (bekanntmachung t : Datum) : Wertung :=
-  if Datum.le bekanntmachung ⟨2020, 4, 30⟩ && Datum.le ⟨2020, 3, 22⟩ ((bekanntmachung.plusJahre 5)) then .offen
+  if Datum.le bekanntmachung ⟨2020, 4, 30⟩ && Datum.le ⟨2020, 3, 22⟩ ((bekanntmachung.plusJahre 5)) then
+    if innerhalbMonate r bekanntmachung t 60 = .ja then .ja
+    else if innerhalbMonate r bekanntmachung t 63 = .nein then .nein
+    else .offen
   else innerhalbMonate r bekanntmachung t 60
 
 /-- **§ 3 Abs 1 Satz 1 (Mindestgeschäftsanteilskapital):** Ist ein Mindestkapital festgesetzt (`mindestAlt`), muss die Summe der Kapitalien der
@@ -249,11 +252,13 @@ def mindestkapitalSteht (summeNeu : Nat) (mindestAlt : Option Nat) : Wertung :=
 
 /-! ## Beispiele und Sätze -/
 
-/-- Beispiele für die Schlussbilanz: neun Monate genau, einen Tag darüber, ein Stichtag nach der Anmeldung, eine Anmeldung vor dem Inkrafttreten,
-    und eine Anmeldung am 30. November, deren Grenze (28. Februar) klemmt. -/
+/-- Beispiele für die Schlussbilanz: neun Monate genau, ein Tag darüber; ein Stichtag, dessen neun Monate an einem Sonntag enden (`offen`); ein
+    Stichtag nach der Anmeldung; eine Anmeldung vor dem Inkrafttreten; eine Anmeldung am 30. November, deren Grenze (28. Februar) klemmt. -/
 theorem schlussbilanz_neun_monate :
-    schlussbilanzRechtzeitig ⟨2026, 3, 28⟩ ⟨2026, 12, 28⟩ = some .ja ∧
-    schlussbilanzRechtzeitig ⟨2026, 3, 27⟩ ⟨2026, 12, 28⟩ = some .nein ∧
+    schlussbilanzRechtzeitig ⟨2026, 3, 29⟩ ⟨2026, 12, 29⟩ = some .ja ∧
+    schlussbilanzRechtzeitig ⟨2026, 3, 28⟩ ⟨2026, 12, 29⟩ = some .nein ∧
+    schlussbilanzRechtzeitig ⟨2026, 3, 27⟩ ⟨2026, 12, 28⟩ = some .offen ∧
+    schlussbilanzRechtzeitig ⟨2023, 3, 31⟩ ⟨2024, 1, 2⟩ = some .offen ∧
     schlussbilanzRechtzeitig ⟨2026, 12, 29⟩ ⟨2026, 12, 28⟩ = some .nein ∧
     schlussbilanzRechtzeitig ⟨2018, 6, 1⟩ ⟨2018, 7, 1⟩ = none ∧
     schlussbilanzRechtzeitig ⟨2018, 12, 31⟩ ⟨2019, 3, 29⟩ = some .ja ∧
@@ -263,17 +268,20 @@ theorem schlussbilanz_neun_monate :
   decide
 
 /-- Beispiele für die Einreichung: einen Monat vor dem 27. März ist der 27. Februar die letzte Grenze; einen Monat vor dem 31. März ist es der 28. Februar
-    (Monatsende), und danach ist es `nein`. -/
+    (Monatsende); ein Samstag bleibt die Grenze. Fällt sie auf einen Sonntag (1. März 2026), ist dieser Tag `offen`, danach `nein`. -/
 theorem genspaltg_einreichung_beispiele :
     einreichungRechtzeitig ⟨2026, 2, 27⟩ ⟨2026, 3, 27⟩ = .ja ∧
     einreichungRechtzeitig ⟨2026, 2, 28⟩ ⟨2026, 3, 27⟩ = .nein ∧
+    einreichungRechtzeitig ⟨2026, 2, 27⟩ ⟨2026, 3, 31⟩ = .ja ∧
     einreichungRechtzeitig ⟨2026, 2, 28⟩ ⟨2026, 3, 31⟩ = .ja ∧
+    einreichungRechtzeitig ⟨2026, 3, 1⟩ ⟨2026, 4, 1⟩ = .offen ∧
+    einreichungRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 4, 1⟩ = .nein ∧
     einreichungRechtzeitig ⟨2026, 3, 1⟩ ⟨2026, 3, 31⟩ = .nein ∧
     einreichungRechtzeitig ⟨2026, 3, 30⟩ ⟨2026, 3, 31⟩ = .nein ∧
     einreichungRechtzeitig ⟨2026, 3, 31⟩ ⟨2026, 3, 31⟩ = .nein := by
   decide
 
-/-- Beispiele für die Mehrheiten: genau zwei Drittel reichen, eins von zwei nicht; neun Zehntel verlangen mehr; ohne Gruppen gibt es keine
+/-- Beispiele für die Mehrheiten: genau zwei Drittel reichen; neun Zehntel verlangen mehr; ohne Gruppen gibt es keine
     Spaltung zur Neugründung (`none`). -/
 theorem genspaltg_mehrheit_grenzen :
     zweiDrittel 2 3 = some .ja ∧ zweiDrittel 59 90 = some .nein ∧ zweiDrittel 0 0 = none ∧
@@ -304,12 +312,21 @@ theorem genspaltg_sechs_monate_beispiel :
     innerhalbMonate Regel.zivilrecht ⟨2018, 6, 1⟩ ⟨2018, 7, 1⟩ 3 = .offen := by
   decide
 
-/-- Ein Beispiel für die Auszahlung: Die Gläubiger sind befriedigt, aber die sechs Monate laufen noch; ist der Monat um, ist es zulässig. -/
+/-- Ein Beispiel für die Auszahlung: Solange die sechs Monate laufen, ist sie unzulässig; das Ende am Sonntag, 28. Februar 2027, wird nicht verschoben. -/
 theorem auszahlung_beispiel :
-    auszahlungZulaessig Regel.zivilrecht ⟨2026, 3, 2⟩ ⟨2026, 8, 31⟩ .ja = .nein ∧
-    auszahlungZulaessig Regel.zivilrecht ⟨2026, 3, 2⟩ ⟨2026, 9, 3⟩ .ja = .ja ∧
-    auszahlungZulaessig Regel.zivilrecht ⟨2026, 3, 2⟩ ⟨2026, 9, 3⟩ .nein = .nein ∧
-    auszahlungZulaessig Regel.zivilrecht ⟨2026, 3, 2⟩ ⟨2026, 9, 3⟩ .offen = .offen := by
+    auszahlungZulaessig ⟨2026, 3, 2⟩ ⟨2026, 8, 31⟩ .ja = .nein ∧
+    auszahlungZulaessig ⟨2026, 3, 2⟩ ⟨2026, 9, 3⟩ .ja = .ja ∧
+    auszahlungZulaessig ⟨2026, 8, 31⟩ ⟨2027, 2, 28⟩ .ja = .nein ∧
+    auszahlungZulaessig ⟨2026, 8, 31⟩ ⟨2027, 3, 1⟩ .ja = .ja ∧
+    auszahlungZulaessig ⟨2026, 3, 2⟩ ⟨2026, 9, 3⟩ .nein = .nein ∧
+    auszahlungZulaessig ⟨2026, 3, 2⟩ ⟨2026, 9, 3⟩ .offen = .offen := by
+  decide
+
+/-- Die Verjährung bei Bekanntmachung am 3. Juni 2019, deren fünf Jahre den Zeitraum der COVID-Hemmung berühren. -/
+theorem verjaehrung_hemmung_beispiel :
+    klageNichtVerjaehrt Regel.zivilrecht ⟨2019, 6, 3⟩ ⟨2020, 1, 1⟩ = .ja ∧
+    klageNichtVerjaehrt Regel.zivilrecht ⟨2019, 6, 3⟩ ⟨2024, 7, 1⟩ = .offen ∧
+    klageNichtVerjaehrt Regel.zivilrecht ⟨2019, 6, 3⟩ ⟨2031, 1, 1⟩ = .nein := by
   decide
 
 /-- Ein Beschluss mit `ja` nach `zweiDrittel` hat mindestens zwei Drittel der abgegebenen Stimmen: `2 · abgegeben ≤ 3 · ja`. (Nur diese

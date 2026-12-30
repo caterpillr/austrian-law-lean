@@ -42,15 +42,14 @@ Fundstelle. Es gibt also keine Entscheidung, die § 11 auslegt.
   Punkte der Z 2 bis 1.000 Euro. Die Gruppe ist genau die aus dem Wortlaut (Satz `wrpsmg_gruppe_hoch_genau`).
 * **Keine Wiederholung in diesem Gesetz:** Anders als in der Steiermark kennt § 11 keinen
   erhöhten Höchstbetrag für den Wiederholungsfall. Die Höchstbeträge gelten für jede Tat gleich.
-* **Die Selbstgefährdung schließt die Strafe aus (`selbstgefaehrdungAusgeschlossen`):** Abs 3 nennt das Gesetz nicht näher. Das
-  Modell nimmt Selbstgefährdung als Eingabe (Wertung); `ja`: der Ausschluss greift, die Tat ist nicht strafbar; `nein`: er greift
-  nicht; `offen` bleibt offen.
+* **Die Selbstgefährdung schließt die Strafe aus (`strafbar`):** Abs 3 nennt das Gesetz nicht näher. Das
+  Modell nimmt Selbstgefährdung als Eingabe (Wertung); ist sie `ja`, ist die Tat nicht strafbar.
 * **Nachrang (`verwaltungsuebertretung`):** Eine Verwaltungsübertretung liegt nur vor, „sofern die Tat nicht den Tatbestand einer in
   die Zuständigkeit der ordentlichen Gerichte fallenden strafbaren Handlung bildet“ (§ 11 Abs 1). Das ist eine Eingabe.
-* **Lichtbildausweis (Z 2 lit d) verweist auf § 4 Abs 3 (Lesart):** Die Pflicht, einen Lichtbildausweis mitzuführen, steht in § 4 Abs 4
-  und gilt nur, wenn die Bescheinigung kein Lichtbild hat. Z 2 lit d nennt aber § 4 Abs 3 (dort: die Bescheinigung mitführen und
-  vorweisen). Das Modell übernimmt die Strafe als Tatbestand `lichtbild1000` und entscheidet die Frage nicht; das ist ein
-  mutmaßlicher Verweisfehler im Gesetz (offen, siehe PR-Text).
+* **Z 2 lit c und lit d nennen je den Absatz davor (mutmaßlicher Verweisfehler, offen):** Die Pflicht, die Bescheinigung mitzuführen und vorzuweisen,
+  steht in § 4 Abs 3, lit c nennt § 4 Abs 2. Die Pflicht zum Lichtbildausweis steht in § 4 Abs 4 (nur bei einer gleichwertigen Bescheinigung ohne
+  Lichtbild), lit d nennt § 4 Abs 3. Die Vorfassung (`LWI40010731`) nannte Abs 3 und 4. Das Modell übernimmt die Strafen als Tatbestände und
+  entscheidet die Frage nicht.
 * **Höchstbetrag ist eine Grenze, kein fester Betrag (`hoechstens_5000`):** „bis zu“ nennt die oberste Grenze. Eine Mindeststrafe
   nennt das Gesetz nicht; das Modell setzt keine.
 * **Verfolgungsverjährung** (Abs 4): ein Jahr nach § 31 Abs 1 VStG; nicht gerechnet.
@@ -70,7 +69,7 @@ Zuordnung der übrigen Stellen:
 
 -/
 
--- Modultabelle: § 11 Abs 1 bis 4 Wr. PflSchMG (Geldstrafen 5.000 und 1.000 Euro, Selbstgefährdung) | `wrpsmg_strafe_vor_geltungsbeginn`, `selbst_ausschluss`
+-- Modultabelle: § 11 Abs 1 bis 4 Wr. PflSchMG (Geldstrafen 5.000 und 1.000 Euro, Selbstgefährdung) | `wrpsmg_strafe_vor_geltungsbeginn`, `hoechstens_5000`
 
 namespace AustrianLawLean.WrPSMG.Strafen
 
@@ -125,19 +124,19 @@ def geltungsbeginn : Datum := ⟨2024, 12, 14⟩
 def hoechstbetragAm (stichtag : Datum) (t : Tatbestand) : Option Nat :=
   if Datum.le geltungsbeginn stichtag then some (hoechstbetrag t) else none
 
-/-- Ob der Ausschluss des § 11 Abs 3 greift („Die Selbstgefährdung ist nicht strafbar“). `ja`: die Tat ist nicht strafbar;
-    `nein`: der Ausschluss greift nicht; `offen`: offen. `selbst` ist eine Eingabe.
-
-@key p11/abs3 -/
-def selbstgefaehrdungAusgeschlossen (selbst : Wertung) : Wertung :=
-  selbst
-
 /-- Ob die Tat eine Verwaltungsübertretung nach § 11 Abs 1 ist. `gerichtlich` ist eine Eingabe: bildet die Tat den Tatbestand
     einer gerichtlich strafbaren Handlung, ist sie es nicht.
 
 @key p11/abs1 -/
-def verwaltungsuebertretung (gerichtlich : Wertung) : Wertung :=
-  Wertung.nicht gerichtlich
+def verwaltungsuebertretung (tatbestandErfuellt gerichtlich : Wertung) : Wertung :=
+  Wertung.und tatbestandErfuellt (Wertung.nicht gerichtlich)
+
+/-- Ob die Tat strafbar ist: Verwaltungsübertretung nach Abs 1 und keine bloße Selbstgefährdung („Die Selbstgefährdung ist nicht
+    strafbar“, Abs 3). `selbstgefaehrdung` ist eine Eingabe.
+
+@key p11/abs3 -/
+def strafbar (tatbestandErfuellt gerichtlich selbstgefaehrdung : Wertung) : Wertung :=
+  Wertung.und (verwaltungsuebertretung tatbestandErfuellt gerichtlich) (Wertung.nicht selbstgefaehrdung)
 
 /-- Vor dem 14. 12. 2024 gibt das Modell keinen Betrag aus. -/
 theorem wrpsmg_strafe_vor_geltungsbeginn (t : Tatbestand) :
@@ -153,17 +152,17 @@ theorem wrpsmg_gruppe_hoch_genau (t : Tatbestand) :
 theorem hoechstens_5000 (t : Tatbestand) : hoechstbetrag t ≤ 500000 := by
   cases t <;> decide
 
-/-- Ist die Selbstgefährdung festgestellt, greift der Ausschluss. -/
-theorem selbst_ausschluss (s : Wertung) (h : s = .ja) :
-    selbstgefaehrdungAusgeschlossen s = .ja := by
+/-- Ist die Selbstgefährdung festgestellt, ist die Tat nicht strafbar. -/
+theorem selbst_ausschluss (t g s : Wertung) (h : s = .ja) :
+    strafbar t g s = .nein := by
   subst h
-  rfl
+  cases t <;> cases g <;> rfl
 
 /-- Ist die Tat gerichtlich strafbar, gibt es keine Verwaltungsübertretung (Nachrang nach § 11 Abs 1). -/
-theorem wien_nachrangig (g : Wertung) (h : g = .ja) :
-    verwaltungsuebertretung g = .nein := by
+theorem wien_nachrangig (t g : Wertung) (h : g = .ja) :
+    verwaltungsuebertretung t g = .nein := by
   subst h
-  rfl
+  cases t <;> rfl
 
 /-- Beispiel: Pflicht nach § 4 Abs 1 (Z 1 lit a): bis 5.000 Euro. -/
 example : hoechstbetrag .pflichten5000 = 500000 := rfl
@@ -174,13 +173,13 @@ example : hoechstbetrag .lichtbild1000 = 100000 := rfl
 /-- Beispiel: am 30. 12. 2026 gilt für die Untersagung 5.000 Euro. -/
 example : hoechstbetragAm ⟨2026, 12, 30⟩ .untersagung5000 = some 500000 := by decide
 
-/-- Beispiel: Selbstgefährdung festgestellt: der Ausschluss greift. -/
-example : selbstgefaehrdungAusgeschlossen .ja = .ja := rfl
-
-/-- Beispiel: Selbstgefährdung nicht festgestellt: offen bleibt offen. -/
-example : selbstgefaehrdungAusgeschlossen .offen = .offen := rfl
+/-- Beispiel: Selbstgefährdung festgestellt: nicht strafbar; ungewiss: offen. -/
+example : strafbar .ja .nein .ja = .nein ∧ strafbar .ja .nein .offen = .offen ∧ strafbar .ja .nein .nein = .ja := by decide
 
 /-- Beispiel: keine gerichtliche Strafbarkeit: Verwaltungsübertretung. -/
-example : verwaltungsuebertretung .nein = .ja := rfl
+example : verwaltungsuebertretung .ja .nein = .ja := rfl
+
+/-- Beispiel: eine erlaubte Tat ist keine Übertretung. -/
+example : verwaltungsuebertretung .nein .nein = .nein := rfl
 
 end AustrianLawLean.WrPSMG.Strafen

@@ -62,7 +62,7 @@ keine Entscheidung zu den Stundenzahlen und zur Prüfungskommission.
 
 ## Befunde
 
-* **Die Summen des Gesetzes stimmen** (`stundensummen`): Modul 2 160 + 40 + 280 = 480, Venenzugang 10 + 40 = 50, Intubation 30 + 80 = 110.
+* **Die Summen des Gesetzes stimmen** (`stundensummen`, ausgewiesen: reine Zahlenrechnung): Modul 2 160 + 40 + 280 = 480, Venenzugang 10 + 40 = 50, Intubation 30 + 80 = 110.
 * **Zwei von drei Mitgliedern genügen nur, wenn alle geladen wurden und der Vorsitz (oder sein Stellvertreter) dabei ist**
   (`ohne_vorsitz_nicht_beschlussfaehig`, `ungeladen_nicht_beschlussfaehig`).
 
@@ -94,7 +94,7 @@ Zuordnung der übrigen Stellen:
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: §§ 30, 32, 34, 35, 39, 40, 42 bis 44, 47 SanG (Stunden, Prüfung) | `stundensummen`, `ohne_vorsitz_nicht_beschlussfaehig`
+-- Modultabelle: §§ 30, 32, 34, 35, 39, 40, 42 bis 44, 47 SanG (Stunden, Prüfung) | `ohne_vorsitz_nicht_beschlussfaehig`
 
 namespace AustrianLawLean.SanG.Umfang
 
@@ -172,7 +172,7 @@ def berufsmodul (gesundheitsberuf : Bool) (alle haelfte : Wertung.Wertung) : Ber
   if !gesundheitsberuf then .ganz
   else if alle = .ja then .befreit
   else if alle = .nein && haelfte = .ja then .verkuerzt
-  else if alle = .nein && haelfte = .nein then .ganz
+  else if haelfte = .nein then .ganz
   else .offen
 
 /-- § 47 Abs 2: die Mindestvoraussetzungen für Lehrsanitäter; `true` heißt nicht, dass die Person geeignet ist
@@ -269,7 +269,7 @@ example : abstimmen 4 0 true = none := by decide
 
 /-! ## Sätze -/
 
-/-- § 35 Abs 2, § 40 Abs 1, § 42 Abs 1: Die Gesamtzahlen des Gesetzes sind die Summen der Teile, und wer die Teile
+/-- Ausgewiesen (Zahlenrechnung). § 35 Abs 2, § 40 Abs 1, § 42 Abs 1: Die Gesamtzahlen des Gesetzes sind die Summen der Teile, und wer die Teile
 genau erreicht, erfüllt die jeweilige Ausbildung. -/
 theorem stundensummen :
     160 + 40 + 280 = 480 ∧ 10 + 40 = 50 ∧ 30 + 80 = 110 ∧

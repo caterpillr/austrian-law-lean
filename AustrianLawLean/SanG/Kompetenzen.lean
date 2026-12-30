@@ -40,7 +40,7 @@ Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 § 9 Abs 1 Z 3a und 3b (Abstriche, Blut für Antikörpertests) stehen seit dem 1. Juli 2023 unbefristet im Gesetz (§ 64 Abs 12); vorher
 galten sie nur befristet im Rahmen der Pandemie, für diese Tage gibt `taetigkeit` `none`. Die übrigen Tätigkeiten gelten seit dem
 1. Juli 2002 (§ 64 Abs 1); vorher gibt `taetigkeit` `none`. Die Blutentnahme aus der Kapillare (§ 9 Abs 1 Z 1) kam später in das Gesetz und ist
-nicht als eigene Tätigkeit geführt. `allgemeine`, `besondere` und `aufsichtAusreichend` kennen keinen Tag und gelten für heute.
+nicht als eigene Tätigkeit geführt. `allgemeine`, `besondere`, `besondereBefristet` und `aufsichtAusreichend` prüfen keinen Geltungsbeginn und gelten für heute.
 
 ## Lesarten
 
@@ -50,7 +50,8 @@ nicht als eigene Tätigkeit geführt. `allgemeine`, `besondere` und `aufsichtAus
   lebensrettenden Sofortmaßnahmen nach Abs 1 Z 4 angewandt. Dass der Notarzt anzufordern ist, ist eine Pflicht, keine Bedingung.
 * **§ 12 Abs 2, Ende der zwei Jahre:** der zahlengleiche Tag (§ 902 Abs 2 ABGB, am 29. Februar der 28.) ist `offen`, davor ja, danach nein.
   Lief die Berechtigung während des 22. März 2020 bis 21. März 2021, ist wegen § 64 Abs 9 (nicht gerechnet) bis ein Jahr nach dem
-  rechnerischen Ende `offen` statt `nein` (länger als die ausgenommene Zeit kann die Frist nicht werden).
+  rechnerischen Ende `offen` statt `nein` (länger als die ausgenommene Zeit kann die Frist nicht werden). Das ist großzügig: War nur ein kurzer Teil
+  der Laufzeit ausgenommen, endet die Berechtigung in Wahrheit früher.
 * **Qualifikation ist nicht Berechtigung:** `taetigkeit` fragt nur, ob die Tätigkeit vom Tätigkeitsbereich gedeckt ist. Ruhen, Entziehung und
   Befristung (§§ 14, 25, 26) sind gesondert zu prüfen (`SanG.Ruhen`, `SanG.Berufsberechtigung`).
 

@@ -20,8 +20,11 @@ Die Fassung von 2010 gilt nach § 18 Abs 3 seit 1. August 2010; davor gibt das M
 ## Lesarten (nicht vom Gesetz angeordnet)
 
 * **Fristen: der Rahmen ist ein Parameter** (Erinnerung nach § 6 Abs 1, Vollstreckbarkeit nach § 8 Abs 3). Das Gesetz nennt keinen Rahmen für
-  Verschiebungen; der Rahmen ist ein Parameter `r`, die Aufrufer setzen ihn (hier beispielhaft `Regel.zivilrecht`). Fällt das Ende auf einen freien Tag, ist
-  es `offen`, nicht der nächste Werktag.
+  Verschiebungen; der Rahmen ist ein Parameter `r`, die Aufrufer setzen ihn (hier beispielhaft `Regel.zivilrecht`). Fällt das Ende auf einen freien Tag,
+  rückt es nach `r`. Bei § 8 Abs 3 („nach Ablauf des 14. Tages“) ist auch die Gegenlesart ohne Verschiebung denkbar; dann wäre die Berechnung früher
+  vollstreckbar.
+* **Haftung bei Auflösung** (§ 3 Abs 3): Angenommen ist, dass die Haftung bei der Auflösung nicht erloschen war und kein Ausscheiden durch Übertragung
+  vorliegt. Das Ergebnis steht vor der Anrechnung nach Abs 4.
 * **Der Tag der öffentlichen Bekanntmachung** ist der Tag, an dem die Insolvenzdatei die Berechnung zeigt. Die Erinnerungsfrist des § 6 Abs 1 und die
   Vollstreckbarkeit des § 8 Abs 3 rechnen vom Tag der jeweiligen Bekanntmachung (die Berechnung selbst oder der Genehmigungsbeschluss des § 8 Abs 2).
 * **Anteil nach dem Verhältnis** (§ 3 Abs 2): Gleiche Verteilung nach den Geschäftsanteilen, wenn das Statut nichts anderes bestimmt. Ein Statut mit
@@ -51,11 +54,11 @@ keine Treffer. Zu den modellierten Sätzen gibt es keine Rechtsprechung im RIS. 
   Rechtsfolge ohne Frist oder Zahl; die Einordnung des einzelnen Anspruchs ist eine Tatsachenfrage.
 * @nicht-modelliert p2: Aufstellung der Beitragsberechnung: Verfahrenspflicht des Masseverwalters, ohne Frist.
 * @nicht-modelliert p3/abs1: Volleinzahlung der Geschäftsanteile vor den Nachschüssen: Eingabe (noch nicht fällige Beträge), keine Rechnung im Modell; der Abgang des Modells ist der Restabgang danach. Ein Statut mit anderer Verteilung des Verlustes (Abs 2) ist Eingabe, das Modell rechnet nur den Schlüssel der Geschäftsanteile.
-* @nicht-modelliert p3/abs4: Anrechnung eines Beitrags eines früher ausgeschiedenen Genossenschafters auf den Nachschuss: Rechenposten der Eingabe.
+* @nicht-modelliert p3/abs4: Anrechnung eines Beitrags eines früher ausgeschiedenen Genossenschafters auf den Nachschuss: nicht gerechnet, das Ergebnis steht vor der Anrechnung.
 * @nicht-modelliert p8/abs1: Ausfertigungen der genehmigten Berechnung an den Masseverwalter und den Vorstand (Zustellung): keine Frist.
 * @nicht-modelliert p8/abs2: Beschluss über die Genehmigung und seine Bekanntmachung: Eingabe des Datums (`genehmigungBekanntmachung`), Hinweis an die Beteiligten ohne Frist.
 * @nicht-modelliert p15/abs1: Sinngemäße Anwendung bei fehlendem Vermögen: Zuständigkeit der Liquidatoren oder des Vorstands, keine Frist.
-* @nicht-modelliert p3/abs3/satz2: Ausgeschiedene Genossenschafter sind nur subsidiär nachschusspflichtig, wenn der Erwerber nicht zahlt: Eingabe des Erwerberbetrags.
+* @nicht-modelliert p3/abs3/satz2: Ausgeschiedene Genossenschafter sind nur subsidiär nachschusspflichtig, wenn der Erwerber nicht zahlt: nicht gerechnet (Annahme im Kopf).
 * @nicht-modelliert p4: Uneinbringliche Beiträge und das Verteilen auf die übrigen: Ermessen des Masseverwalters (Anhörung des Gläubigerausschusses).
 * @nicht-modelliert p5: Namen in der Beitragsberechnung und Begründung bei nicht berücksichtigten Genossenschaftern: Form.
 * @nicht-modelliert p6/abs2: Unmittelbare Benachrichtigung der Beteiligten: Pflicht ohne Frist.
@@ -86,12 +89,14 @@ open AustrianLawLean.Grundlagen.Fristende (Regel argKalender)
 def inkrafttretenFassung : Datum := ⟨2010, 8, 1⟩
 
 /-- **§ 6 Abs 1 (Erinnerung gegen die Beitragsberechnung):** Die Erinnerung ist binnen 14 Tagen anzubringen. Ereignis ist die öffentliche Bekanntmachung
-    (`bekanntmachung`); der Ereignistag zählt nicht mit. Ein Ende auf einen freien Tag ist `offen` nach der Lesart oben. Vor 2010 `offen`.
+    (`bekanntmachung`); der Ereignistag zählt nicht mit. Ein Ende auf einen freien Tag rückt nach `r` (Lesart oben). Vor 2010 `offen`.
+    Berührt die Frist den Zeitraum der COVID-Hemmung 2020, ist sie bis zum ungehemmten Ende jedenfalls gewahrt (`ja`), danach `offen`.
     * @key p6/abs1 -/
 def erinnerungRechtzeitig (r : Regel) (bekanntmachung t : Datum) : Wertung :=
   let ende := bekanntmachung.plusTage 14
   if Datum.lt bekanntmachung inkrafttretenFassung then .offen
-  else if Datum.le bekanntmachung ⟨2020, 4, 30⟩ && Datum.le ⟨2020, 3, 22⟩ ende then .offen
+  else if Datum.le bekanntmachung ⟨2020, 4, 30⟩ && Datum.le ⟨2020, 3, 22⟩ ende then
+    if Datum.le t ende then .ja else .offen
   else (r.ende (argKalender .offen) ende.toTag).rechtzeitig t.toTag
 
 /-- **§ 8 Abs 3 (Vollstreckbarkeit der genehmigten Beitragsberechnung):** „nach Ablauf des 14. Tages, von der öffentlichen Bekanntmachung an“. Das
@@ -104,10 +109,11 @@ def vollstreckbarAb (r : Regel) (genehmigungBekanntmachung t : Datum) : Wertung 
 /-- **§ 3 Abs 2 (Nachschuss nach dem Verhältnis der Geschäftsanteile):** Der Anteil eines Genossenschafters am Restabgang (der Abgang nach der
     Volleinzahlung des § 3 Abs 1, Eingabe `abgang`) ist `abgang · anteil / summe`. Er wird auf die Haftung begrenzt („bis zur vollen Höhe ihrer Haftung“).
     Ist der abgerundete Anteil schon höher als die Haftung, ist das Ergebnis die Haftung, ganz gleich, wie der Rest gerundet wird. Sonst muss der
-    Anteil ohne Rest aufgehen; sonst `none`, denn das Gesetz sagt nicht, wie zu runden ist. Ohne Summe der Anteile gibt es kein Ergebnis.
+    Anteil ohne Rest aufgehen; sonst `none`, denn das Gesetz sagt nicht, wie zu runden ist. Ohne Summe der Anteile oder bei einem Anteil über der Summe
+    gibt es kein Ergebnis. Annahme zur Haftung bei Auflösung und zur Anrechnung nach Abs 4: siehe Kopf.
     * @key p3/abs2 -/
 def nachschussNachVerhaeltnis (abgang anteil summe haftung : Nat) : Option Nat :=
-  if summe = 0 then none
+  if summe = 0 ∨ summe < anteil then none
   else if haftung ≤ (abgang * anteil) / summe then some haftung
   else if (abgang * anteil) % summe ≠ 0 then none
   else some ((abgang * anteil) / summe)
@@ -141,7 +147,8 @@ theorem nachschuss_beispiel :
     nachschussNachVerhaeltnis 900 1 3 200 = some 200 ∧
     nachschussNachVerhaeltnis 1000 1 3 200 = some 200 ∧
     nachschussNachVerhaeltnis 1000 1 3 500 = none ∧
-    nachschussNachVerhaeltnis 900 1 0 500 = none := by
+    nachschussNachVerhaeltnis 900 1 0 500 = none ∧
+    nachschussNachVerhaeltnis 900 5 3 2000 = none := by
   decide
 
 /-- Beispiele für das Unterbleiben: gedeckte Kosten schließen es aus (`nein`), offene Deckung lässt es offen, und das Ergebnis `ja` gibt es nie. -/
@@ -172,8 +179,7 @@ theorem nachschuss_hoechstens_haftung (abgang anteil summe haftung x : Nat)
 theorem unterbleiben_nie_ja (w : Wertung) : unterbleibenMoeglich w ≠ .ja := by
   cases w <;> decide
 
-/-- Eine Berechnung, die nach der Erinnerungsfrist liegt, ist vollstreckbar, solange die Erinnerung nicht mehr rechtzeitig ist (`vollstreckbarAb` ist
-    die Verneinung der Frist). Ein `ja` bei der Vollstreckbarkeit schließt ein `ja` bei der Erinnerung aus. -/
+/-- Bei demselben Bekanntmachungsdatum schließt ein `ja` bei `vollstreckbarAb` ein `ja` bei der Erinnerung aus. -/
 theorem vollstreckbar_schliesst_erinnerung_aus (r : Regel) (b t : Datum) :
     vollstreckbarAb r b t = .ja → erinnerungRechtzeitig r b t ≠ .ja := by
   intro h hj

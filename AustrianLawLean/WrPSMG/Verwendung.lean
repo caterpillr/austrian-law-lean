@@ -45,7 +45,7 @@ Fundstelle. Der Begriff „Waldfläche“ nach dem Forstgesetz 1975 ist hier ein
 * **Die Ausnahmen des Abs 3 sind verschieden (Gesetzeswortlaut, Abs 3):** Die Anordnungen und EU-Vorschriften gelten ohne Fläche;
   die Z 1 bis 6 nennen Flächen. Das Modell führt alle als eine Ausnahme und benennt die Art.
 * **Übergangsregel des § 12 Abs 3** (Mittel vor dem 14. 12. 2024 erworben, verwendbar bis 31. 12. 2025): ein Ergebnis gilt nur ab dem 1. 1. 2026; die Erwerbsfrage ist nicht im Modell.
-* **Keine Zulassung im Modell:** Ob ein Mittel zugelassen ist (§ 3, § 5 Abs 1), ist Eingabe und hier nicht geprüft.
+* **Keine Zulassung im Modell:** Dass ein Mittel zugelassen ist (§ 3, § 5 Abs 1), wird vorausgesetzt.
 
 ## Befunde
 
@@ -92,8 +92,9 @@ inductive Flaeche where
   | sonstige
   deriving DecidableEq, Repr
 
-/-- Die Ausnahmen des § 6a Abs 3: Anordnungen und EU-Vorschriften, und die Flächen Z 1 bis 6. -/
+/-- Die Ausnahmen des § 6a Abs 3: Anordnungen, internationale Abkommen und EU-Vorschriften, und die Flächen Z 1 bis 6. -/
 inductive Ausnahme where
+  /-- EU-Vorschriften, internationale Abkommen und behördliche Anordnungen. -/
   | behoerdlich
   | forschung
   | gleisOderFlugfeld
@@ -197,5 +198,9 @@ example : personSteht ⟨true, false, true⟩ = .ja := rfl
 
 /-- Beispiel: am 30. 12. 2026 gilt die Regel; vor dem 1. 1. 2026 gibt es keine Antwort (siehe Kopf). -/
 example : zulaessigAm ⟨2026, 12, 30⟩ ⟨.sonstige, true, false, none, false⟩ = some .ja := by decide
+
+/-- Beispiel: Grenztag: am 31. 12. 2025 noch keine Antwort, am 1. 1. 2026 die Regel. -/
+example : zulaessigAm ⟨2025, 12, 31⟩ ⟨.sonstige, true, false, none, false⟩ = none ∧
+    zulaessigAm ⟨2026, 1, 1⟩ ⟨.sonstige, true, false, none, false⟩ = some .ja := by decide
 
 end AustrianLawLean.WrPSMG.Verwendung

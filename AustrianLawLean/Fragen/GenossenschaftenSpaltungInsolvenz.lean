@@ -15,11 +15,11 @@ open AustrianLawLean.GenSpaltG.Spaltung AustrianLawLean.GenInsG.Beitraege
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Fristende (Regel)
 
-/-- **Frage:** In Österreich will unsere Genossenschaft sich spalten. Die Schlussbilanz ist auf den 28. März 2026 gestellt, die Spaltung wird am 28. Dezember 2026 angemeldet. Ist die Bilanz rechtzeitig?
-    **Antwort:** Ja. Nach § 2 Abs 3 des Genossenschaftsspaltungsgesetzes darf der Stichtag höchstens neun Monate vor der Anmeldung liegen; der 28. März ist genau neun Monate davor. Ein Stichtag am 27. März wäre zu alt. -/
+/-- **Frage:** In Österreich will unsere Genossenschaft sich spalten. Die Schlussbilanz ist auf den 29. März 2026 gestellt, die Spaltung wird am 29. Dezember 2026 angemeldet. Ist die Bilanz rechtzeitig?
+    **Antwort:** Ja. Nach § 2 Abs 3 des Genossenschaftsspaltungsgesetzes darf der Stichtag höchstens neun Monate vor der Anmeldung liegen; der 29. März ist genau neun Monate davor. Ein Stichtag am 28. März wäre zu alt. -/
 theorem frage_schlussbilanz :
-    schlussbilanzRechtzeitig ⟨2026, 3, 28⟩ ⟨2026, 12, 28⟩ = some .ja ∧
-    schlussbilanzRechtzeitig ⟨2026, 3, 27⟩ ⟨2026, 12, 28⟩ = some .nein := by
+    schlussbilanzRechtzeitig ⟨2026, 3, 29⟩ ⟨2026, 12, 29⟩ = some .ja ∧
+    schlussbilanzRechtzeitig ⟨2026, 3, 28⟩ ⟨2026, 12, 29⟩ = some .nein := by
   decide
 
 /-- **Frage:** In Österreich stimmen bei der Generalversammlung über die Spaltung 60 von 90 abgegebenen Stimmen zu. Reicht das?
@@ -50,7 +50,7 @@ theorem frage_erinnerung_vollstreckung :
   decide
 
 /-- **Frage:** In Österreich besitze ich ein Drittel der Geschäftsanteile, der Abgang beträgt 9 Euro, meine Haftung ist 2 Euro. Muss ich 3 Euro Nachschuss zahlen?
-    **Antwort:** Nein. Nach § 3 Abs 2 des Genossenschaftsinsolvenzgesetzes zahlt man nach dem Verhältnis der Geschäftsanteile, höchstens bis zur Haftung; das sind hier 2 Euro. Ein Statut mit anderer Verteilung ist nicht geprüft. -/
+    **Antwort:** Nein. Nach § 3 Abs 2 des Genossenschaftsinsolvenzgesetzes zahlt man nach dem Verhältnis der Geschäftsanteile, höchstens bis zur Haftung; das sind hier 2 Euro. Vorausgesetzt ist, dass Ihre Haftung bei der Auflösung noch bestand; Beiträge früher Ausgeschiedener werden noch angerechnet. Ein Statut mit anderer Verteilung ist nicht geprüft. -/
 theorem frage_nachschuss :
     nachschussNachVerhaeltnis 900 1 3 200 = some 200 ∧
     nachschussNachVerhaeltnis 900 1 3 500 = some 300 := by

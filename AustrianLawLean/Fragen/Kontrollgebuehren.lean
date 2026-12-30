@@ -16,13 +16,14 @@ open AustrianLawLean.ForstG.Bewuchshoehe
 
 /-! ## Fleischuntersuchung -/
 
-/-- **Frage:** Ich führe in Österreich einen großen Schlachtbetrieb und habe eine Schlachtung angemeldet, die dann ausfällt. Muss ich trotzdem etwas für die Fleischuntersuchung bezahlen? **Antwort:** Ja. Es werden
-    zehn Minuten Rüstzeit je Untersuchungsplatz als angefangene Viertelstunde und der Verwaltungsaufwand verrechnet (§ 2 Abs 2 und § 5 Abs 4 LMSVG-Kontrollgebührenverordnung). -/
+/-- **Frage:** Ich führe in Österreich einen großen Schlachtbetrieb und habe eine Schlachtung angemeldet, die dann ausfällt. Muss ich trotzdem etwas für die Fleischuntersuchung bezahlen? **Antwort:** Ja. Bei
+    einem Untersuchungsplatz werden zehn Minuten Rüstzeit, verrechnet als angefangene Viertelstunde, und der Verwaltungsaufwand bezahlt. Vorgeschrieben werden angepasste
+    Beträge, nicht die ursprünglichen der Verordnung (§ 2 Abs 2 und § 5 Abs 4 LMSVG-Kontrollgebührenverordnung). -/
 theorem frage_schlachtung_abgesagt :
     absage verordnungssaetze ⟨2026, 12, 30⟩ = some 4835 := absage_beispiel.1
 
 /-- **Frage:** Ist die Fleischuntersuchung in meinem großen Schlachtbetrieb in Österreich am Samstag teurer als unter der Woche? **Antwort:** Ja. Die Zeitgebühr ist am Samstag zwischen 5.30 und 22 Uhr um die Hälfte höher,
-    der Verwaltungsaufwand bleibt gleich (§ 2 Abs 3 LMSVG-Kontrollgebührenverordnung). -/
+    der Verwaltungsaufwand bleibt gleich. Vorgeschrieben werden angepasste Beträge, nicht die ursprünglichen der Verordnung (§ 2 Abs 3 LMSVG-Kontrollgebührenverordnung). -/
 theorem frage_samstagszuschlag :
     zeitgebuehr verordnungssaetze ⟨2026, 12, 30⟩ .erstuntersucher false .samstagTag 1 = some 2475 ∧
     zeitgebuehr verordnungssaetze ⟨2026, 12, 30⟩ .erstuntersucher false .werktagTag 1 = some 1650 :=

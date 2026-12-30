@@ -44,14 +44,14 @@ Fundstelle. Die Begriffe „Ausbildungsbescheinigung“ und „Verkauf und Vertr
   als notwendige Bedingung. Fehlt sie, ist das Ergebnis `nein`, sonst `ja` (= § 6 steht nicht entgegen). Ausgenommen ist die
   Dienstleistungsfreiheit des § 9 (Niederlassung außerhalb Österreichs mit einer Bescheinigung nach Art 5 der Richtlinie 2009/128/EG):
   dort ist die Bescheinigung eine andere, nicht modellierte Eingabe.
-* **Beratung im Verkauf ist ausgenommen (`verkaufsberatung_frei`):** Der Satz „soweit es sich nicht um die Beratung im Rahmen des
+* **Beratung im Verkauf ist von § 6 Abs 3 nicht erfasst (`verkaufsberatung_frei`):** Der Satz „soweit es sich nicht um die Beratung im Rahmen des
   Verkaufs und Vertriebs … handelt“ nimmt diese Beratung aus Abs 3 aus. Sonst braucht der Berater die volle Geschäftsfähigkeit und
   die Bescheinigung.
 
 ## Nicht modelliert
 
 * **§ 1 Abs 3 und § 9** (Ausnahme des Geltungsbereichs für Forstflächen und jagdbare Tiere; Dienstleistungsfreiheit): nicht modelliert;
-  für Fälle, die dort liegen, gibt das Modell keine Antwort.
+  solche Fälle darf der Aufrufer nicht eingeben.
 * **Abs 4 bis 13** (Ausstellung, fachliche Eignung nach Abs 5, Zuverlässigkeit nach Abs 6 mit den Verurteilungen und Bestrafungen
   der letzten fünf Jahre, Gültigkeit von sechs Jahren, Ungültigkeit, Gleichwertigkeit ausländischer Bescheinigungen): nicht modelliert.
   Der Besitz einer gültigen Bescheinigung ist Eingabe (`bescheinigung`); das Modell prüft nicht, wie sie zustande kommt.
@@ -89,7 +89,8 @@ structure Person where
   schwanger : Bool
   /-- Tatsache: verwendet Pflanzenschutzmittel im Rahmen einer beruflichen Tätigkeit (§ 6 Abs 2). -/
   beruflich : Bool
-  /-- Tatsache: im Besitz einer gültigen Ausbildungsbescheinigung (§ 6 Abs 2 und 3). -/
+  /-- Tatsache: im Besitz einer gültigen Ausbildungsbescheinigung (§ 6 Abs 2 und 3) oder einer gleichwertigen bzw. gleichgestellten
+      Bescheinigung (§ 6 Abs 12, § 9). -/
   bescheinigung : Bool
   /-- Tatsache: berät über Pflanzenschutz (§ 6 Abs 3). -/
   berater : Bool
@@ -141,7 +142,7 @@ theorem sbgpsmg_beruflich_ohne_bescheinigung_nein (p : Person) (h14 : p.alterJah
     · rw [hs] at hh; exact Bool.false_ne_true hh
   simp [verwendungSteht, h, hb, hz]
 
-/-- Verkaufsberatung ist frei, auch ohne Bescheinigung und Geschäftsfähigkeit. -/
+/-- Verkaufsberatung ist von § 6 Abs 3 nicht erfasst, auch ohne Bescheinigung und Geschäftsfähigkeit. -/
 theorem verkaufsberatung_frei (p : Person) (hb : p.berater = true) (hv : p.verkaufsberatung = true) :
     beratungSteht p = .ja := by
   simp [beratungSteht, hb, hv]
@@ -169,5 +170,9 @@ example : beratungSteht ⟨30, false, false, true, true, false, false⟩ = .nein
 
 /-- Beispiel: am 30. 12. 2026 gilt die Regel. -/
 example : stehtNichtEntgegenAm ⟨2026, 12, 30⟩ ⟨30, false, false, false, false, false, false⟩ = some .ja := by decide
+
+/-- Beispiel: Grenztag: am 26. 11. 2015 gilt die Regel, am Tag davor gibt das Modell keine Antwort. -/
+example : stehtNichtEntgegenAm ⟨2015, 11, 26⟩ ⟨30, false, false, false, false, false, false⟩ = some .ja ∧
+    stehtNichtEntgegenAm ⟨2015, 11, 25⟩ ⟨30, false, false, false, false, false, false⟩ = none := by decide
 
 end AustrianLawLean.SbgPSMG.Verwendung

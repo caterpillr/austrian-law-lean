@@ -63,13 +63,13 @@ ausgefüllt; sie sind Eingaben des Modells.
 * **Ohne Bescheinigung und mit beruflicher Verwendung ist kein „ja“ (`berufliche_ohne_bescheinigung_kein_ja`):** Abs 2 nennt die
   Bescheinigung als notwendige Bedingung. Fehlt sie, und trifft keine Ausnahme zu, ist das Ergebnis `nein`.
 * **Nicht beruflich und ohne Ausnahme: nein.** Wer nicht beruflich verwendet, nicht nur Haus- und Kleingartenmittel verwendet
-  und keine Ausnahme nach Z 2 oder Z 3 hat, verstößt gegen Abs 1 (§ 20 Abs 1 Z 1).
+  keine Ausbildungsbescheinigung und keine Ausnahme nach Z 2 oder Z 3 hat, verstößt gegen Abs 1 (§ 20 Abs 1 Z 1).
 
 ## Nicht modelliert
 
 * **§ 1 Abs 4** (Ausnahme für jagdbare Tiere): der Geltungsbereich ist nicht modelliert; ein Fall, der dort liegt, fällt aus dem Modell.
-* **§ 3 Abs 3 bis 17** (Register, Kennzeichnung, Aufbrauchsfrist, Aufzeichnungen, Luftfahrzeuge): eigene Pflichten; sie stehen
-  in den Strafen als Punkte und sind hier nicht gerechnet. Die Aufzeichnungspflicht des Abs 8 wurde mit Wirkung vom 10. 6. 2026
+* **§ 3 Abs 3 bis 17** (Register, Kennzeichnung, Aufbrauchsfrist, Aufzeichnungen, Luftfahrzeuge): eigene Pflichten, hier nicht gerechnet; eigene
+  Strafpunkte gibt es nur bis Abs 13. Die Aufzeichnungspflicht des Abs 8 wurde mit Wirkung vom 10. 6. 2026
   geändert (§ 22b: Aufzeichnungen 2026 brauchen kein elektronisches Format).
 * **Die Ausbildungsbescheinigung selbst** (§ 6: Ausstellung, Gültigkeit, Verlängerung, Verlässlichkeit): nicht modelliert; das
   Modell nimmt den Besitz als Tatsache (`bescheinigung`).
@@ -217,5 +217,8 @@ example : erlaubt ⟨false, false, none, false, false, .offen, false, false⟩ =
 
 /-- Beispiel: am 30. 12. 2026 gilt die Regel. -/
 example : erlaubtAm ⟨2026, 12, 30⟩ ⟨false, false, none, false, false, .offen, false, false⟩ = some .nein := by decide
+
+/-- Beispiel: am ersten Geltungstag, dem 26. 11. 2015, gibt das Modell eine Antwort. -/
+example : erlaubtAm ⟨2015, 11, 26⟩ ⟨false, false, none, false, false, .offen, false, false⟩ = some .nein := by decide
 
 end AustrianLawLean.StmkPSMG.Ausbildung

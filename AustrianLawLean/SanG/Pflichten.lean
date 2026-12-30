@@ -67,11 +67,11 @@ Verschwiegenheit `none`. Die Aufbewahrungsfristen der §§ 5 und 60 gelten seit 
 ## Befunde
 
 * **Bei unmittelbarer Gefahr befreit der Wille des Patienten nicht von der Anzeige** (gezeigt für den Fall der Z 1 ohne andere Ausnahmen) (`gefahr_hebt_willen_auf`).
-* **Aufzeichnungen ab 2012 sind zehn, ältere sieben Jahre aufzubewahren** (§ 60; `sang_aufbewahrung_grenze`).
+* **Aufzeichnungen ab 2012 sind zehn, ältere sieben Jahre aufzubewahren** (§ 60, Mindestdauer; `sang_aufbewahrung_grenze`, ausgewiesen).
 
 ## Nicht modelliert
 
-* **§ 5 Abs 1 und 2** (Dokumentation, Einsicht und Kopien). § 7 Abs 2 steht nur als Ausnahme von der Verschwiegenheit in `offenlegungZulaessig`.
+* **§ 5 Abs 1 und 2** (Dokumentation, Einsicht und Kopien). § 7 Abs 1 und 2 stehen als Gründe zur Offenlegung in `offenlegungZulaessig`; die Einsicht nach § 5 Abs 2 ist nicht modelliert.
 * **Sonstige Anzeige- und Mitteilungspflichten** (§ 37 B-KJHG selbst, § 80 StPO) und die Strafbarkeit (§ 53, in `SanG.Strafen`).
 * **Beginn und Ende der Aufbewahrungsfrist:** Der Text nennt die Dauer, nicht den Beginn.
 
@@ -83,7 +83,7 @@ Zuordnung der übrigen Stellen:
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: §§ 5 Abs 3, 5a, 6, 7, 60 SanG (Anzeige, Verschwiegenheit) | `gefahr_hebt_willen_auf`, `sang_aufbewahrung_grenze`
+-- Modultabelle: §§ 5 Abs 3, 5a, 6, 7, 60 SanG (Anzeige, Verschwiegenheit) | `gefahr_hebt_willen_auf`
 
 namespace AustrianLawLean.SanG.Pflichten
 
@@ -100,11 +100,13 @@ def aufbewahrungJahre (massnahme : Datum) : Option Nat :=
 
 /-- Umstände der §§ 5a Abs 1 bis 3. Die drei Ziffern des Abs 1 können zugleich vorliegen. -/
 structure Lage where
-  /-- Z 1: Tod, schwere Körperverletzung oder Vergewaltigung. -/
+  /-- Z 1: Durch eine gerichtlich strafbare Handlung wurde der Tod, eine schwere Körperverletzung oder eine Vergewaltigung herbeigeführt. -/
   schwereFolge : Bool
-  /-- Z 2: Kinder oder Jugendliche. -/
+  /-- Z 2: Durch eine gerichtlich strafbare Handlung werden oder wurden Kinder oder Jugendliche misshandelt, gequält, vernachlässigt oder
+  sexuell missbraucht. -/
   kinderJugendliche : Bool
-  /-- Z 3: wehrlose Volljährige. -/
+  /-- Z 3: Durch eine gerichtlich strafbare Handlung werden oder wurden nicht handlungs- oder entscheidungsfähige oder wehrlose Volljährige
+  misshandelt, gequält, vernachlässigt oder sexuell missbraucht. -/
   wehrloseVolljaehrige : Bool
   /-- Ist der Verdacht begründet (§ 5a Abs 1)? -/
   begruendet : Wertung.Wertung
@@ -157,7 +159,7 @@ def unterbleibenAbs3 (l : Lage) : Wertung.Wertung :=
 def anzeigepflicht (stichtag : Datum) (l : Lage) : Option Anzeige :=
   if Datum.lt stichtag ⟨2019, 10, 30⟩ then none
   else some <|
-    if !(l.schwereFolge || l.kinderJugendliche || l.wehrloseVolljaehrige) || l.begruendet = .nein then .keinePflicht
+    if !(l.schwereFolge || l.kinderJugendliche || l.wehrloseVolljaehrige) || l.begruendet = .nein || l.inBeruflicherTaetigkeit = .nein then .keinePflicht
     else match ausnahmeAbs2 l with
       | .ja => .keinePflicht
       | a =>
@@ -176,8 +178,10 @@ structure Offenlegung where
   anzeigeOderMitteilung : Bool
   /-- § 7 Abs 2: für die Betreuung, Behandlung oder Pflege erforderliche Auskunft an andere Gesundheitsberufe. -/
   gesundheitsberufErforderlich : Wertung.Wertung
+  /-- § 7 Abs 1: Auskunft an den Patienten, dessen gesetzliche Vertretung oder eine vom Patienten als auskunftsberechtigt benannte Person. -/
+  auskunftNachAbs1 : Bool
 
-/-- § 6 und § 7 Abs 2: Darf offengelegt werden? `ja` = ja. `none` vor dem 30. Oktober 2019 (Abs 3 lautete anders).
+/-- § 6 und § 7: Darf offengelegt werden? `ja` = ja. `none` vor dem 30. Oktober 2019 (Abs 3 lautete anders).
 
 @key p6/abs2
 @key p6/abs3
@@ -185,7 +189,7 @@ structure Offenlegung where
 def offenlegungZulaessig (stichtag : Datum) (o : Offenlegung) : Option Wertung.Wertung :=
   if Datum.lt stichtag ⟨2019, 10, 30⟩ then none
   else some <| Wertung.Wertung.oder
-    (Wertung.Wertung.oder (Wertung.Wertung.ofBool (o.gesetzlicheMeldung || o.entbunden || o.anzeigeOderMitteilung))
+    (Wertung.Wertung.oder (Wertung.Wertung.ofBool (o.gesetzlicheMeldung || o.entbunden || o.anzeigeOderMitteilung || o.auskunftNachAbs1))
       o.hoeherwertigeInteressen)
     (Wertung.Wertung.oder o.kostentraegerErforderlich o.gesundheitsberufErforderlich)
 
@@ -222,6 +226,7 @@ example : anzeigepflicht ⟨2027, 1, 1⟩
 example : anzeigepflicht ⟨2027, 1, 1⟩
     { beispielKind with verdaechtigerAngehoeriger := true, kindeswohlErfordert := .ja, mitteilungAnKinderUndJugendhilfe := true } =
       some .darfUnterbleiben := by decide
+example : anzeigepflicht ⟨2027, 1, 1⟩ { beispielKind with inBeruflicherTaetigkeit := .nein } = some .keinePflicht := by decide
 /-- Zugleich schwere Körperverletzung (Z 1): nicht „darf unterbleiben“. -/
 example : anzeigepflicht ⟨2027, 1, 1⟩
     { beispielKind with schwereFolge := true, verdaechtigerAngehoeriger := true, kindeswohlErfordert := .ja,
@@ -237,7 +242,7 @@ example : aufbewahrungJahre ⟨2012, 1, 1⟩ = some 10 := by decide
 example : aufbewahrungJahre ⟨2002, 6, 30⟩ = none := by decide
 
 /-- Muster: kein Ausnahmegrund. -/
-def beispielGeheim : Offenlegung := ⟨false, .nein, false, .nein, false, .nein⟩
+def beispielGeheim : Offenlegung := ⟨false, .nein, false, .nein, false, .nein, false⟩
 
 example : offenlegungZulaessig ⟨2027, 1, 1⟩ beispielGeheim = some .nein := by decide
 example : offenlegungZulaessig ⟨2027, 1, 1⟩ { beispielGeheim with entbunden := true } = some .ja := by decide
@@ -246,6 +251,7 @@ example : offenlegungZulaessig ⟨2027, 1, 1⟩ { beispielGeheim with gesetzlich
 example : offenlegungZulaessig ⟨2027, 1, 1⟩ { beispielGeheim with kostentraegerErforderlich := .ja } = some .ja := by decide
 example : offenlegungZulaessig ⟨2027, 1, 1⟩ { beispielGeheim with anzeigeOderMitteilung := true } = some .ja := by decide
 example : offenlegungZulaessig ⟨2027, 1, 1⟩ { beispielGeheim with gesundheitsberufErforderlich := .ja } = some .ja := by decide
+example : offenlegungZulaessig ⟨2027, 1, 1⟩ { beispielGeheim with auskunftNachAbs1 := true } = some .ja := by decide
 example : offenlegungZulaessig ⟨2019, 10, 29⟩ { beispielGeheim with entbunden := true } = none := by decide
 example : auskunftsberechtigt .patient = some true := by decide
 example : auskunftsberechtigt .andere = none := by decide
@@ -264,7 +270,7 @@ example : anzeigepflicht ⟨2027, 1, 1⟩ ⟨true, false, false, .ja, .ja, true,
     some .pflicht :=
   gefahr_hebt_willen_auf ⟨2027, 1, 1⟩ (by decide) true true
 
-/-- § 60: die Grenze zwischen sieben und zehn Jahren liegt am Jahreswechsel 2011/2012. -/
+/-- Ausgewiesen (entfaltet die Definition). § 60: die Grenze zwischen sieben und zehn Jahren liegt am Jahreswechsel 2011/2012. -/
 theorem sang_aufbewahrung_grenze (t : Datum) (h1 : Datum.lt t ⟨2002, 7, 1⟩ = false) :
     aufbewahrungJahre t = some (if Datum.le t ⟨2011, 12, 31⟩ then 7 else 10) := by
   unfold aufbewahrungJahre

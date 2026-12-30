@@ -138,7 +138,7 @@ theorem hoehen_tabelle :
     [some 800, some 800, some 600, some 600, some 600, some 600, some 600, some 600, some 600, some 600,
       some 100, some 100, some 100, some 100, some 100, some 300] := by decide
 
-/-- Birken mit 4 m sind bei halber Überschirmung noch nicht erfasst, mit 6 m schon; Zirben mit 1 m sind erfasst, mit 99 cm nicht; bei 49 % Überschirmung nichts davon. -/
+/-- Birken mit 4 m sind bei halber Überschirmung noch nicht erfasst, mit 6 m schon; Zirben mit 1 m sind erfasst, mit 99 cm nicht; bei 49 % auch die Zirbe nicht. -/
 theorem birke_und_zirbe :
     neubewaldungNachArt .birke 50 400 ⟨2026, 12, 30⟩ = some false ∧ neubewaldungNachArt .birke 50 600 ⟨2026, 12, 30⟩ = some true ∧
     neubewaldungNachArt .birke 50 599 ⟨2026, 12, 30⟩ = some false ∧
@@ -148,11 +148,16 @@ theorem birke_und_zirbe :
     neubewaldungNachArt (.andere true) 50 300 ⟨2026, 12, 30⟩ = some true ∧ neubewaldungNachArt (.andere false) 50 300 ⟨2026, 12, 30⟩ = none ∧
     neubewaldungNachArt .moorbirke 50 400 ⟨2026, 12, 30⟩ = some true := by decide
 
-/-- Der Götterbaum hat bis 2. März 2026 die Höhe von 6 m, ab 3. März 2026 gibt das Modell keine; vor dem 25. Jänner 2003 rechnet es für keine Art. -/
+/-- Der Götterbaum hat bis 2. März 2026 die Höhe von 6 m, ab 3. März 2026 gibt das Modell keine; vor dem 25. Jänner 2003 rechnet es nicht (allgemein: `vor_verordnung_keine_hoehe`). -/
 theorem goetterbaum_stichtag :
     bewuchshoeheCm .goetterbaum ⟨2026, 3, 2⟩ = some 600 ∧ bewuchshoeheCm .goetterbaum ⟨2026, 3, 3⟩ = none ∧
     bewuchshoeheCm .birke ⟨2003, 1, 25⟩ = some 600 ∧ bewuchshoeheCm .birke ⟨2003, 1, 24⟩ = none ∧
     neubewaldungNachArt .goetterbaum 80 900 ⟨2026, 12, 30⟩ = none := by decide
+
+/-- Vor dem 25. Jänner 2003 gibt das Modell für keine Art eine Höhe. -/
+theorem vor_verordnung_keine_hoehe (art : Baumart) (d : Datum) (h : Datum.lt d ⟨2003, 1, 25⟩ = true) :
+    bewuchshoeheCm art d = none := by
+  simp [bewuchshoeheCm, h]
 
 /-- Gemischter Bewuchs: Birke und Hasel haben dieselbe Höhe, Birke und Zirbe nicht. -/
 theorem gemischt_beispiele :
