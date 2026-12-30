@@ -6020,8 +6020,12 @@ import AustrianLawLean.StbG.Erwerb
 import AustrianLawLean.StbG.Lebensunterhalt
 import AustrianLawLean.StbG.Verleihung
 import AustrianLawLean.StbG.Verlust
+import AustrianLawLean.StBSpGDVO.Anerkennung
 import AustrianLawLean.StBSpGDVO.Ausbildung
+import AustrianLawLean.StBSpGDVO.Eignungstest
+import AustrianLawLean.StBSpGDVO.Lehrgang
 import AustrianLawLean.StBSpGDVO.Nachweise
+import AustrianLawLean.StBSpGDVO.Pruefung
 import AustrianLawLean.StEG.Anspruch
 import AustrianLawLean.StEG.Hoehe
 import AustrianLawLean.StEG.Verfahren
