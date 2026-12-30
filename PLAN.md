@@ -548,11 +548,11 @@ Gesetz, das schon einen Kern hat, Paragraph für Paragraph bis zur Vollständigk
     (`StPO.OpferSchutzInformation`). Module vorhanden.
 
   **M. Schule und Studium**
-  - [ ] Nicht genügend im Zeugnis: Darf ich aufsteigen, muss ich wiederholen? §§ 18, 19, 22, 23, 25, 27 SchUG
+  - [x] Nicht genügend im Zeugnis: Darf ich aufsteigen, muss ich wiederholen? §§ 18, 19, 22, 23, 25, 27 SchUG
     (`SchUG.Aufsteigen`, `AufsteigenSonderfaelle`). Module vorhanden.
-  - [ ] Studienbeihilfe: Bekomme ich sie, und was passiert beim Studienwechsel? §§ 6, 7, 17, 18, 20, 26, 30 bis 32, 48, 50, 51
+  - [x] Studienbeihilfe: Bekomme ich sie, und was passiert beim Studienwechsel? §§ 6, 7, 17, 18, 20, 26, 30 bis 32, 48, 50, 51
     StudFG (`StudFG.Beihilfe`, `Studienwechsel`). Module vorhanden.
-  - [ ] Muss ich Studienbeitrag zahlen? §§ 62, 91, 92 UG (`UG.Studienbeitrag`). Module vorhanden.
+  - [x] Muss ich Studienbeitrag zahlen? §§ 62, 91, 92 UG (`UG.Studienbeitrag`). Module vorhanden.
 
   **N. Steuern** (neben den Seiten „Steuern“)
   - [ ] Haus oder Wohnung verkauft: Fällt Immobilienertragsteuer an? §§ 30, 30a EStG (`EStG.Immobilienertragsteuer`). Module vorhanden.

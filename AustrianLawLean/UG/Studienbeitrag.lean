@@ -131,6 +131,8 @@ ist.
 * @nicht-modelliert 20010724/p4/abs2: Art der Nachweise.
 * @nicht-modelliert 20010724/p4/abs3: Nachweis je Semester.
 * @nicht-modelliert 20010724/p4/abs4: Dauer des gewährten Erlasses.
+* @nicht-modelliert 20010724/p4/abs5/satz2: Folge der versäumten Frist (Zahlung), im Baum als Text.
+* @nicht-modelliert 20010724/p4/abs7/satz2: Rückerstattung nur bei der Einrichtung der Zahlung, im Baum als Text.
 * @nicht-modelliert 20010724/p4/abs6: Aufbewahrung der Nachweise.
 * @nicht-modelliert 20010724/p4/abs8: Rückerstattung bei Beurlaubung während des Semesters, in § 92 Abs 5 UG.
 

@@ -25,7 +25,7 @@ Siehe `StudFG/Studienwechsel.lean` (VwGH Ra 2022/16/0036, Ro 2023/10/0024, Ra 20
 
 ## Zweifel
 
-* Wie „höchstens drei Semester über der Studienzeit“ (§ 15 Abs 2 Z 2) bei Unterbrechungen zählt, hängt an Abs 5; die Bilder lassen das offen.
+* Wie die Grenze von drei Semestern über der Studienzeit (§ 15 Abs 2 Z 2) bei Unterbrechungen zählt, hängt an Abs 5; die Bilder lassen das offen.
 * Ob die Zuverdienstgrenze 2027 geändert wird, steht noch nicht fest.
 
 ## Nicht modelliert
