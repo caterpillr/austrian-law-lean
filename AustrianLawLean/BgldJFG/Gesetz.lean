@@ -13,8 +13,8 @@ Die Altersgrenze des § 2 Abs 1 Z 1 steht in dieser Fassung; die Fassungen davor
 Modelliert: § 2 Abs 1 Z 1 (junge Menschen „bis zum 30. Lebensjahr“) und § 5 Abs 9 (Beschlussfähigkeit, einfache Mehrheit,
 Stichentscheid des Vorsitzes).
 
-Nicht modelliert: § 1 (Zielsetzung), § 2 Abs 1 Z 2 bis 6 und Abs 2 bis 3 (Förderberechtigte und Förderzwecke: Wertungen, die
-das Gesetz den Richtlinien überlässt), § 3 (Antrag, Förderwürdigkeit; kein Rechtsanspruch nach Abs 3; Rückforderung nach
+Nicht modelliert: § 1 (Zielsetzung), § 2 Abs 1 Z 2 bis 6 (Förderberechtigte, jeweils mit eigenen Voraussetzungen; Z 5 die
+Gemeinde mit Jugendgemeinderat, Z 6 das nicht gewinnorientierte Projekt) und Abs 2 bis 3 (Förderzwecke), § 3 (Antrag, Förderwürdigkeit; kein Rechtsanspruch nach Abs 3; Rückforderung nach
 Abs 5; Belegnachweis nach Abs 4), § 3a (Basisförderung; Richtlinie), § 4 (Jugendgemeinderäte), § 5 Abs 1 bis 8 und 10 bis 11
 (Bestellung, Vorschläge, Abberufung), § 7 (Landesjugendforum), § 8 (Jugendbericht), § 9 (In- und Außerkrafttreten; die
 Übergangsbestimmungen).
@@ -22,8 +22,7 @@ Abs 5; Belegnachweis nach Abs 4), § 3a (Basisförderung; Richtlinie), § 4 (Jug
 ## Geltungsbeginn
 
 Die Altersgrenze des § 2 Abs 1 Z 1 gilt in der Fassung ab 10. 3. 2023 (LBG40025492; § 9 Abs 7 nennt den 20/2023-Wortlaut).
-Die Regel gilt für Menschen jeden Alters, nicht nur für die Förderungen vor 2023; für frühere Fassungen ist das Modell nicht
-geprüft.
+Die Funktion `altersgrenzeAm` gibt vor dem 10. 3. 2023 `offen`; die früheren Fassungen sind nicht geprüft.
 
 ## Rechtsprechung
 
@@ -33,8 +32,9 @@ Abgefragt am 28. Dezember 2026: `judikatur "Burgenländisches Jugendförderungsg
 
 * Die Altersgrenze hängt an den vollendeten Lebensjahren. Die Zahl 30 ist zwiespältig: Gemeint kann sein, dass man im 30.
   Lebensjahr noch gefördert wird (dann endet die Förderung mit dem 30. Geburtstag), oder dass man das 30. Lebensjahr
-  vollendet haben darf (dann endet sie mit dem 31. Geburtstag). Die beiden Lesarten geben am Tag des 30. Geburtstags
-  verschiedene Ergebnisse; das Modell gibt dort `offen`.
+  vollendet haben darf (dann endet sie mit dem 31. Geburtstag). Die Lesarten trennen sich während des ganzen Jahres nach
+  dem 30. Geburtstag (30 vollendete Jahre); das Modell gibt dort `offen`. Zählweise: vollendete Jahre am Geburtstag (§ 903
+  ABGB; die Lesart mit Ablauf des Vortags verschiebt nur den Tag des Vollendens).
 * Ein Beschluss des Jugendbeirats ist nur bei Stimmengleichheit vom Vorsitz abhängig. Die einfache Mehrheit ist hier aus den
   abgegebenen Ja- und Nein-Stimmen gerechnet (Lesart).
 
@@ -72,7 +72,7 @@ def altersgrenzeAm (stichtag geb tag : Grundlagen.Datum) : W :=
 def beschlussfaehig (mitglieder anwesend : Nat) : Bool :=
   decide (mitglieder ≤ 2 * anwesend)
 
-/-- Ergebnis eines Beschlusses nach § 5 Abs 9. -/
+/-- Ergebnis eines Beschlusses nach § 5 Abs 9 (die Beschlussfähigkeit ist vorher nach `beschlussfaehig` zu prüfen). -/
 inductive Beschluss where
   /-- Angenommen. -/
   | angenommen
