@@ -1,0 +1,149 @@
+{
+  "land": "Burgenland",
+  "gesetzesnummer": "10000510",
+  "indizes": [
+    "0030 Bezüge, Bürgermeisterentschädigung"
+  ],
+  "normen": [
+    {
+      "kurz": "Bgld GBezG",
+      "land": "Burgenland",
+      "gesetzesnummer": "10000510",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LBG12006981",
+      "hash": "sha256:35089e9fde337a0925258ca7fd51c326f16942b00e206f737a3c02896755fa2b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/BgldGBezG/Bezuege.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld GBezG",
+      "land": "Burgenland",
+      "gesetzesnummer": "10000510",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LBG40025455",
+      "hash": "sha256:a87b4fc67bcca89a50683df280e140a9930f600e8912fb3db3d61f3360d01524",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/BgldGBezG/Bezuege.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld GBezG",
+      "land": "Burgenland",
+      "gesetzesnummer": "10000510",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LBG12006984",
+      "hash": "sha256:003fb9f24a598834b3613d9eb3ef6cd9300376c364ffe7b2cef5e3eedd88b11f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/BgldGBezG/Bezuege.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld GBezG",
+      "land": "Burgenland",
+      "gesetzesnummer": "10000510",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LBG12006985",
+      "hash": "sha256:f246f24fce5c2767b6eccfb4aebfc19123236e5d53a0f3dc74914261bf0f0a9d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/BgldGBezG/Bezuege.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld GBezG",
+      "land": "Burgenland",
+      "gesetzesnummer": "10000510",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LBG40025456",
+      "hash": "sha256:9b2da4de6538625ce732330b448c8d22bb894ff3ee5bc2f306988ff0eaff665a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/BgldGBezG/Bezuege.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld GBezG",
+      "land": "Burgenland",
+      "gesetzesnummer": "10000510",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LBG40025457",
+      "hash": "sha256:fc664095bdafcaf182c2684d1e1cf55307c8e87cc6063036b01a3a649a60c1d5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/BgldGBezG/Bezuege.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld GBezG",
+      "land": "Burgenland",
+      "gesetzesnummer": "10000510",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LBG40025458",
+      "hash": "sha256:cee49255ef9378ac506923cdd6f344ec849807499285a69681f8a2613ad22abf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/BgldGBezG/Bezuege.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld GBezG",
+      "land": "Burgenland",
+      "gesetzesnummer": "10000510",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "LBG40018504",
+      "hash": "sha256:1aa199f096c551d97d5fa913e4749222f76e70f505fb3fe948ad2cc6e1dd6497",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/BgldGBezG/Bezuege.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld GBezG",
+      "land": "Burgenland",
+      "gesetzesnummer": "10000510",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "LBG40018505",
+      "hash": "sha256:52fda2e200655af056ccf3647c040881e414ef0cecb30b8509583013f6fa872a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/BgldGBezG/Bezuege.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld GBezG",
+      "land": "Burgenland",
+      "gesetzesnummer": "10000510",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "LBG40025459",
+      "hash": "sha256:6588823487c606eab6dad5b5fe3996461f005ea3da5f8d8adaa0c984fec4505d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/BgldGBezG/Bezuege.lean"
+      ]
+    }
+  ]
+}
