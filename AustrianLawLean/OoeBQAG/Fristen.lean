@@ -72,11 +72,11 @@ Stellen ohne Modell:
 @nicht-modelliert 20000917/p15@LOO40017919/abs1: Voraussetzung der Überprüfung (Tätigkeit, die Gesundheit oder Sicherheit berührt): als Voraussetzung genannt, nicht geprüft.
 @nicht-modelliert 20000917/p15@LOO40017919/abs3: Vorschreibung und Bekanntgabe der Eignungsprüfung: Ergebnis der Überprüfung, keine Frist.
 @nicht-modelliert 20000917/p15@LOO40017919/abs4: Eignungsprüfung und Bescheid binnen eines Monats: noch nicht gerechnet.
-@nicht-modelliert 20000917/p20@LOO40017924/abs1/satz2, 20000917/p20/abs1/satz3, 20000917/p20/abs6/satz2: Übermittlung, Benachrichtigung und Unterrichtung: keine eigene Zahl oder Frist.
+@nicht-modelliert 20000917/p20@LOO40017924/abs1/satz2, 20000917/p20@LOO40017924/abs1/satz3, 20000917/p20@LOO40017924/abs6/satz2: Übermittlung, Benachrichtigung und Unterrichtung: keine eigene Zahl oder Frist.
 @nicht-modelliert 20000917/p20@LOO40017924/abs4: Anforderung weiterer Informationen innerhalb von zwei Wochen und Ablehnung bei Ausbleiben: noch nicht gerechnet.
 @nicht-modelliert 20000917/p20@LOO40017924/abs7: Ersetzt den Antrag auf Anerkennung: Verfahrenswirkung ohne Zahl oder Frist.
-@nicht-modelliert 20000917/p21@LOO40017925/abs1/satz2, 20000917/p21/abs1/satz3, 20000917/p21/abs2/satz2: Benachrichtigung, Gültigkeit von 18 Monaten und Abweisung: die Gültigkeitsdauer und die Abweisung sind noch nicht gerechnet.
-@nicht-modelliert 20000917/p21@LOO40017925/abs3, 20000917/p21/abs4, 20000917/p21/abs5, 20000917/p21/abs6, 20000917/p21/abs7: Erweiterung, Anzeige nach 18 Monaten, Aktualisierung und gelegentliche Erbringung: nicht gerechnet.
+@nicht-modelliert 20000917/p21@LOO40017925/abs1/satz2, 20000917/p21@LOO40017925/abs1/satz3, 20000917/p21@LOO40017925/abs2/satz2: Benachrichtigung, Gültigkeit von 18 Monaten und Abweisung: die Gültigkeitsdauer und die Abweisung sind noch nicht gerechnet.
+@nicht-modelliert 20000917/p21@LOO40017925/abs3, 20000917/p21@LOO40017925/abs4, 20000917/p21@LOO40017925/abs5, 20000917/p21@LOO40017925/abs6, 20000917/p21@LOO40017925/abs7: Erweiterung, Anzeige nach 18 Monaten, Aktualisierung und gelegentliche Erbringung: nicht gerechnet.
 @nicht-modelliert 20000917/p21@LOO40017925/abs8: Frist des Landesverwaltungsgerichts von sechs Wochen: Frist eines anderen Organs, nicht gerechnet.
 
 -/
@@ -113,7 +113,7 @@ def dokumentenpruefung (vollstaendig tag : Datum) : Option Wertung :=
 /-- § 20 Abs 2 (ein Monat nach dem Zugang des Antrags, §§ 8 und 9), Abs 3 (zwei Monate nach dem Eingang, § 7): der Europäische
     Berufsausweis für die Niederlassung. `monate` ist 1 oder 2; `verlaengerungen` und `zweiteBegruendet` nach § 20 Abs 6.
 
-    @key 20000917/p20@LOO40017924/abs2, 20000917/p20/abs3, 20000917/p20/abs6/satz1, 20000917/p20/abs6/satz3 -/
+    @key 20000917/p20@LOO40017924/abs2, 20000917/p20@LOO40017924/abs3, 20000917/p20@LOO40017924/abs6/satz1, 20000917/p20@LOO40017924/abs6/satz3 -/
 def ausweisNiederlassung (zugang tag : Datum) (monate verlaengerungen : Nat) (zweiteBegruendet : Bool) : Option Wertung :=
   if Datum.le inkraft zugang then ausstellungRechtzeitig zugang tag monate verlaengerungen zweiteBegruendet else none
 
@@ -128,7 +128,7 @@ def ausweisNiederlassungFiktiv (zugang tag : Datum) (monate verlaengerungen : Na
     Der Beginntag zählt nicht mit. Vorausgesetzt, nicht geprüft: Niederlassung im Land, Leistung außerhalb, keine Tätigkeit nach
     § 15 Abs 1 und ein Durchführungsrechtsakt für den Beruf.
 
-    @key 20000917/p21@LOO40017925/abs1/satz1, 20000917/p21/abs2/satz1 -/
+    @key 20000917/p21@LOO40017925/abs1/satz1, 20000917/p21@LOO40017925/abs2/satz1 -/
 def ausweisDienstleistung (beginn tag : Datum) : Option Wertung :=
   abFassung inkraft beginn (verfahrensfrist beginn (beginn.plusTage 21) tag)
 
