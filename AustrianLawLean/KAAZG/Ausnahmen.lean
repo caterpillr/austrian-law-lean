@@ -9,7 +9,7 @@ import AustrianLawLean.Grundlagen.Lebensalter
 Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, Krankenanstalten-Arbeitszeitgesetz (Gesetzesnummer `10009051`), Stand 29. Dezember 2026, abgerufen am
-30. Dezember 2026. Dokumentnummern: § 3 (`NOR40165327`), § 4 (`NOR40234838`, seit 1. 7. 2021), § 5 (`NOR40101222`, seit
+30. Dezember 2026. Dokumentnummern: § 4 (`NOR40234838`, seit 1. 7. 2021), § 5 (`NOR40101222`, seit
 1. 9. 2008), § 5a (`NOR40034259`), § 5b (`NOR40034260`) und § 5c (`NOR40034261`), seit 1. 8. 2002; § 6 (`NOR12113185`, seit
 1. 1. 1997), § 7 (`NOR40165329`), § 7a (`NOR40165330`), § 8 (`NOR40165331`), § 11b (`NOR40165334`) und § 12 (`NOR40165332`),
 seit 1. 1. 2015.
@@ -28,6 +28,32 @@ Zitate (Wortlaut der Fassung):
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
+@nicht-modelliert 10009051/p1/abs1: Liste der Einrichtungen; Eingabe `einrichtungUndBeruf`.
+@nicht-modelliert 10009051/p1/abs2: Liste der Gesundheitsberufe; Eingabe `einrichtungUndBeruf`.
+@nicht-modelliert 10009051/p4/abs1: Zulassung verlängerter Dienste durch Betriebsvereinbarung; Eingabe `zugelassen` im Modul `Arbeitszeit`.
+@nicht-modelliert 10009051/p4/abs1a: organisatorische Schutzmaßnahmen, Wertung ohne Rechenregel.
+@nicht-modelliert 10009051/p4/abs1b: Zulassung in den ersten drei Monaten eines Neubetriebs.
+@nicht-modelliert 10009051/p4/abs1c: Benachteiligungsverbot.
+@nicht-modelliert 10009051/p4/abs2: Zulassung im Einvernehmen mit der Personalvertretung.
+@nicht-modelliert 10009051/p4/abs3: Erstreckung auf öffentlich-rechtliche Bedienstete.
+@nicht-modelliert 10009051/p4/abs4: im Modul `Arbeitszeit`.
+@nicht-modelliert 10009051/p4/abs4a: ausgelaufene Ausnahme bis 31. 12. 2020.
+@nicht-modelliert 10009051/p4/abs4b: im Modul `Arbeitszeit` (`ausnahmeStundenAm`).
+@nicht-modelliert 10009051/p4/abs6: abweichender Wochenzeitraum durch Betriebsvereinbarung.
+@nicht-modelliert 10009051/p5/abs4: Verweis auf §§ 19c, 19d, 19g AZG.
+@nicht-modelliert 10009051/p6/abs1: im Modul `Arbeitszeit` (`pauseNoetig`).
+@nicht-modelliert 10009051/p6/abs2: im Modul `Arbeitszeit` (`zweiPausenNoetig`).
+@nicht-modelliert 10009051/p7/abs1: im Modul `Arbeitszeit` (`ruhezeitEingehalten`).
+@nicht-modelliert 10009051/p7/abs3: im Modul `Arbeitszeit` (`ruheNachVerlaengertemDienst`).
+@nicht-modelliert 10009051/p7a/abs1: Befugnis des Kollektivvertrags zur Abweichung vom ARG.
+@nicht-modelliert 10009051/p7a/abs2: Befugnis der Betriebsvereinbarung zur Abweichung vom ARG.
+@nicht-modelliert 10009051/p7a/abs4: abweichender Wochenzeitraum, folgt § 4 Abs 6.
+@nicht-modelliert 10009051/p8/abs2: Einsätze im Bereich der Landesverteidigung.
+@nicht-modelliert 10009051/p8/abs5: Verbot durch Bescheid des Arbeitsinspektorats.
+@nicht-modelliert 10009051/p11b/abs2: Benachteiligungsverbot.
+@nicht-modelliert 10009051/p11b/abs3: Führung eines Verzeichnisses.
+@nicht-modelliert 10009051/p12/abs1b: Verweis auf die Strafen des ARG.
+
 ## Rechtsprechung
 
 Abfragen in den Rechtssätzen (30. 12. 2026): „KA-AZG § 5“ 2 Treffer (Justiz, zu Feiertagen bei freier Diensteinteilung), 0 (VwGH);
@@ -45,7 +71,7 @@ Vor dem Tag, an dem die gelesene Fassung gilt, geben die datierten Funktionen `n
 
 ## Nicht modelliert
 
-* § 3 Abs 4a (Abwesenheiten im Durchrechnungszeitraum): der Satz teilt durch eine „um die Ausfallstage reduzierte Wochenanzahl“,
+* § 3 Abs 4a (Abwesenheiten im Durchrechnungszeitraum): der Satz teilt durch eine ‚um die Ausfallstage reduzierte Wochenanzahl‘,
   ohne zu sagen, wie Tage in Wochen umzurechnen sind.
 * § 4 Abs 1 bis 1c (Zulassung verlängerter Dienste), Abs 6; § 5 Abs 4 (Verweis auf AZG), § 5 Abs 5 Satz 2.
 * § 5d (Information), § 7a Abs 4, § 8 Abs 2 (Landesverteidigung), Abs 5 (Verbot durch Bescheid), § 10, § 11 (Aufzeichnung),
@@ -301,7 +327,7 @@ example : aussergewoehnlich true true true .ja .nein = .nein := geplant_nie_auss
 
 /-- § 8 Abs 1 letzter Satz: Die durchschnittliche Wochenarbeitszeit darf auch im außergewöhnlichen Fall nur mit schriftlicher Zustimmung
     der einzelnen Person verlängert werden. `nein` ohne diese Zustimmung.
-    @key 10009051/p8/abs1/satz2 -/
+    @key 10009051/p8/abs1/s1/satz2 -/
 def wochenschnittVerlaengerbar (fall : Wertung) (schriftlicheZustimmung : Bool) : Wertung :=
   if schriftlicheZustimmung then fall else .nein
 
@@ -323,17 +349,23 @@ example : ausnahmeVereinbar false .ja .ja .ja = .nein := by decide
 
 /-- § 8 Abs 4: Die Anzeige an das Arbeitsinspektorat ist „ehestens, längstens aber binnen vier Tagen nach Beginn der Arbeiten“ zu
     erstatten. Fällt der vierte Tag auf einen freien Tag, ist der Zeitraum bis zum nächsten Werktag `offen` (Lesart zu § 33 Abs 2 AVG).
-    Ob die Anzeige „ehestens“ war, bleibt offen: `ja` heißt nur, dass die Höchstfrist eingehalten ist. `none` vor dem 1. 1. 2015.
+    Ob die Anzeige „ehestens“ war, bleibt offen: `ja` heißt nur, dass die Höchstfrist eingehalten ist. Lag das Fristende zwischen dem
+    22. 3. und dem 30. 4. 2020, ist eine verspätete Anzeige `offen` (Unterbrechungen der COVID-19-Gesetze). `none` vor dem 1. 1. 2015.
     @key 10009051/p8/abs4 -/
 def anzeigeHoechstfrist (beginn anzeige : Datum) : Option Wertung :=
   if !Datum.le ⟨2015, 1, 1⟩ beginn then none
-  else some (Fristende.rechtzeitigMitOderOhneVerschiebung (Datum.plusTage beginn 4) anzeige)
+  else
+    let ende := Datum.plusTage beginn 4
+    let w := Fristende.rechtzeitigMitOderOhneVerschiebung ende anzeige
+    some (if Datum.le ⟨2020, 3, 22⟩ ende && Datum.le ende ⟨2020, 4, 30⟩ && w == .nein then .offen else w)
 
 /-- Beginn Mittwoch, 4. 11. 2026: der vierte Tag ist Sonntag, 8. 11.; am Montag, 9. 11., ist es offen. -/
 example : anzeigeHoechstfrist ⟨2026, 11, 4⟩ ⟨2026, 11, 8⟩ = some .ja := by decide
 example : anzeigeHoechstfrist ⟨2026, 11, 4⟩ ⟨2026, 11, 9⟩ = some .offen := by decide
 example : anzeigeHoechstfrist ⟨2026, 11, 4⟩ ⟨2026, 11, 10⟩ = some .nein := by decide
 example : anzeigeHoechstfrist ⟨2014, 12, 31⟩ ⟨2015, 1, 2⟩ = none := by decide
+/-- Frühjahr 2020: die verspätete Anzeige ist offen. -/
+example : anzeigeHoechstfrist ⟨2020, 4, 1⟩ ⟨2020, 5, 8⟩ = some .offen := by decide +kernel
 
 /-! ## Widerruf der Zustimmung (§ 11b Abs 1) -/
 
@@ -348,10 +380,11 @@ example : zustimmungWirksam false false = false := by decide
 
 /-- § 11b Abs 1: Widerruf mit acht Wochen Vorankündigung für den nächsten Zeitraum, der am `periodenbeginn` beginnt. Liegen mindestens
     57 Tage zwischen Widerruf und Beginn, `ja`; genau 56 `offen` (Zählung der acht Wochen nicht geregelt), weniger `nein` (dann wirkt er
-    erst für einen späteren Zeitraum).
+    erst für einen späteren Zeitraum). Für Widerrufe vor dem 1. 1. 2015 `offen` (andere Fassung).
     @key 10009051/p11b/abs1/satz2 -/
 def widerrufWirksam (widerruf periodenbeginn : Datum) : Wertung :=
-  if widerruf.toTag + 57 ≤ periodenbeginn.toTag then .ja
+  if !Datum.le ⟨2015, 1, 1⟩ widerruf then .offen
+  else if widerruf.toTag + 57 ≤ periodenbeginn.toTag then .ja
   else if widerruf.toTag + 56 = periodenbeginn.toTag then .offen
   else .nein
 
@@ -361,15 +394,19 @@ example : widerrufWirksam ⟨2027, 1, 4⟩ ⟨2027, 3, 1⟩ = .offen := by decid
 example : widerrufWirksam ⟨2027, 1, 5⟩ ⟨2027, 3, 1⟩ = .nein := by decide
 
 /-- Wer früher widerruft, steht nie schlechter: wirkt ein Widerruf, so wirkt jeder frühere. -/
-theorem widerruf_frueher (w w' p : Datum) (h : w'.toTag ≤ w.toTag) (hw : widerrufWirksam w p = .ja) :
-    widerrufWirksam w' p = .ja := by
+theorem widerruf_frueher (w w' p : Datum) (h15 : Datum.le ⟨2015, 1, 1⟩ w' = true) (h : w'.toTag ≤ w.toTag)
+    (hw : widerrufWirksam w p = .ja) : widerrufWirksam w' p = .ja := by
   unfold widerrufWirksam at hw ⊢
+  rw [h15]
   split at hw
-  · rw [ite_eq_left (by omega)]
-  · split at hw <;> cases hw
+  · cases hw
+  · split at hw
+    · simp only [Bool.not_true, Bool.false_eq_true, ↓reduceIte]
+      rw [ite_eq_left (by omega)]
+    · split at hw <;> cases hw
 
 example : widerrufWirksam ⟨2026, 12, 1⟩ ⟨2027, 3, 1⟩ = .ja :=
-  widerruf_frueher ⟨2027, 1, 3⟩ ⟨2026, 12, 1⟩ ⟨2027, 3, 1⟩ (by decide) (by decide)
+  widerruf_frueher ⟨2027, 1, 3⟩ ⟨2026, 12, 1⟩ ⟨2027, 3, 1⟩ (by decide) (by decide) (by decide)
 
 /-! ## Strafen (§ 12) -/
 
