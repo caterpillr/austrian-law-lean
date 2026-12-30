@@ -1,0 +1,35 @@
+digraph "Umsatzgrenze für 2027 (Geschäftsjahr = Kalenderjahr)" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Umsatzgrenze für 2027 (Geschäftsjahr = Kalenderjahr)"; labelloc=t; fontname="Helvetica";
+  "ab" [label="Beginnt das\nGeschäftsjahr am\n1.1.2027 oder später?", URL="docs/AustrianLawLean/UGB/Rechnungslegung.html#AustrianLawLean.UGB.Rechnungslegung.neueWerte", tooltip="Beginnt das Geschäftsjahr am 1.1.2027 oder später?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40283046/NOR40283046.html", fillcolor="#dbe9f7"];
+  "ueb" [label="Haben Sie einen Betrieb\nübernommen, dessen\nVorgänger bilanzieren\nmusste?", URL="docs/AustrianLawLean/UGB/Rechnungslegung.html#AustrianLawLean.UGB.Rechnungslegung.pflicht", tooltip="Haben Sie einen Betrieb übernommen, dessen Vorgänger bilanzieren musste?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40283046/NOR40283046.html", fillcolor="#f2f2f2"];
+  "hoch" [label="Umsatz im Vorjahr 2026\nmindestens 1.500.000\nEuro (je Betrieb)?", URL="docs/AustrianLawLean/UGB/Rechnungslegung.html#AustrianLawLean.UGB.Rechnungslegung.ueberschreitungCent", tooltip="Umsatz im Vorjahr 2026 mindestens 1.500.000 Euro (je Betrieb)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40283046/NOR40283046.html", fillcolor="#f2f2f2"];
+  "zwei" [label="Umsatz 2024 und auch\n2025 je mehr als\n1.000.000 Euro?", URL="docs/AustrianLawLean/UGB/Rechnungslegung.html#AustrianLawLean.UGB.Rechnungslegung.schwelleCent", tooltip="Umsatz 2024 und auch 2025 je mehr als 1.000.000 Euro?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40283046/NOR40283046.html", fillcolor="#f2f2f2"];
+  "unter" [label="Umsatz 2025 und auch\n2026 je höchstens\n1.000.000 Euro?", URL="docs/AustrianLawLean/UGB/Rechnungslegung.html#AustrianLawLean.UGB.Rechnungslegung.schwelleCent", tooltip="Umsatz 2025 und auch 2026 je höchstens 1.000.000 Euro?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40283046/NOR40283046.html", fillcolor="#f2f2f2"];
+  "bisher" [label="Mussten Sie 2026 schon\nbilanzieren?", URL="docs/AustrianLawLean/UGB/Rechnungslegung.html#AustrianLawLean.UGB.Rechnungslegung.pflicht", tooltip="Mussten Sie 2026 schon bilanzieren?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40283046/NOR40283046.html", fillcolor="#f2f2f2"];
+  "b-nachfolge" [label="Offen: Meist gilt die\nPflicht schon ab dem\nnächsten Jahr, außer\nder übernommene Betrieb\nlag zwei Jahre\ndarunter. Führen Sie\nBücher und fragen Sie\nnach.", URL="docs/AustrianLawLean/UGB/Rechnungslegung.html#AustrianLawLean.UGB.Rechnungslegung.pflicht", tooltip="Offen: Meist gilt die Pflicht schon ab dem nächsten Jahr, außer der übernommene Betrieb lag zwei Jahre darunter. Führen Sie Bücher und fragen Sie nach.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40283046/NOR40283046.html", fillcolor="#d0d0d0", peripheries=2];
+  "b-ja" [label="Ja: Ab diesem\nGeschäftsjahr Bücher\nführen und bilanzieren.\nEinzelunternehmen\nmüssen ins Firmenbuch.", URL="docs/AustrianLawLean/UGB/Rechnungslegung.html#AustrianLawLean.UGB.Rechnungslegung.pflicht", tooltip="Ja: Ab diesem Geschäftsjahr Bücher führen und bilanzieren. Einzelunternehmen müssen ins Firmenbuch.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40283046/NOR40283046.html", fillcolor="#d0d0d0", peripheries=2];
+  "b-nein" [label="Nach dem UGB nein.\nSteuerlich Einnahmen\nund Ausgaben\naufzeichnen, Gewerbe\nauch ein\nWareneingangsbuch.", URL="docs/AustrianLawLean/UGB/Rechnungslegung.html#AustrianLawLean.UGB.Rechnungslegung.pflicht", tooltip="Nach dem UGB nein. Steuerlich Einnahmen und Ausgaben aufzeichnen, Gewerbe auch ein Wareneingangsbuch.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40283046/NOR40283046.html", fillcolor="#d0d0d0", peripheries=2];
+  "b-weiter" [label="Offen: Führen Sie\nweiter Bücher und\nbilanzieren Sie, bis\neine Steuerberatung den\nWegfall bestätigt.", URL="docs/AustrianLawLean/UGB/Rechnungslegung.html#AustrianLawLean.UGB.Rechnungslegung.pflicht", tooltip="Offen: Führen Sie weiter Bücher und bilanzieren Sie, bis eine Steuerberatung den Wegfall bestätigt.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40283046/NOR40283046.html", fillcolor="#d0d0d0", peripheries=2];
+  "b-alt" [label="Begann es vor 2027,\ngelten die alten Werte:\n700.000 Euro in zwei\nJahren oder 1.000.000\nEuro in einem. Siehe\nText.", URL="docs/AustrianLawLean/UGB/Rechnungslegung.html#AustrianLawLean.UGB.Rechnungslegung.pflicht", tooltip="Begann es vor 2027, gelten die alten Werte: 700.000 Euro in zwei Jahren oder 1.000.000 Euro in einem. Siehe Text.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40283046/NOR40283046.html", fillcolor="#d0d0d0", peripheries=2];
+  "ab" -> "ueb" [label="ja"];
+  "ueb" -> "b-nachfolge" [label="ja"];
+  "ueb" -> "hoch" [label="nein"];
+  "hoch" -> "b-ja" [label="ja"];
+  "hoch" -> "zwei" [label="nein"];
+  "zwei" -> "b-ja" [label="ja"];
+  "zwei" -> "unter" [label="nein"];
+  "unter" -> "b-nein" [label="ja"];
+  "unter" -> "bisher" [label="nein"];
+  "bisher" -> "b-weiter" [label="ja"];
+  "bisher" -> "b-nein" [label="nein"];
+  "bisher" -> "b-weiter" [label="unklar"];
+  "unter" -> "b-weiter" [label="unklar"];
+  "zwei" -> "b-weiter" [label="unklar"];
+  "hoch" -> "b-weiter" [label="unklar"];
+  "ueb" -> "b-nachfolge" [label="unklar"];
+  "ab" -> "b-alt" [label="nein"];
+  "ab" -> "b-alt" [label="unklar"];
+}

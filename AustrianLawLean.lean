@@ -6888,6 +6888,7 @@ import AustrianLawLean.UGB.BewertungGrundsaetze
 import AustrianLawLean.UGB.BilanzAnsatzInhalt
 import AustrianLawLean.UGB.BuchfuehrungInventar
 import AustrianLawLean.UGB.BuecherVorlageGericht
+import AustrianLawLean.UGB.DiagrammBuecher
 import AustrianLawLean.UGB.DiagrammRuege
 import AustrianLawLean.UGB.DistanzfrachtZusammengesetzteReise
 import AustrianLawLean.UGB.EigenkapitalGuV
@@ -7286,6 +7287,7 @@ import AustrianLawLean.VerG.Aufbewahrung
 import AustrianLawLean.VerG.Gruendung
 import AustrianLawLean.VerG.Mitgliedschaft
 import AustrianLawLean.VerG.Organe
+import AustrianLawLean.VerG.Rechnungslegung
 import AustrianLawLean.VerG.Statuten
 import AustrianLawLean.Vermoegen.Belastung
 import AustrianLawLean.VersG.Anzeige

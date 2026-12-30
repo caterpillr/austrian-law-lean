@@ -1,0 +1,30 @@
+digraph "Wie groß ist die Gesellschaft?\nAn zwei Stichtagen hintereinander gemessen" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Wie groß ist die Gesellschaft?\nAn zwei Stichtagen hintereinander gemessen"; labelloc=t; fontname="Helvetica";
+  "oeff" [label="Börsennotiert, Bank oder\nVersicherung (öffentliches\nInteresse)?", URL="docs/AustrianLawLean/UGB/Rechnungslegung.html#AustrianLawLean.UGB.Rechnungslegung.klasse", tooltip="Börsennotiert, Bank oder Versicherung (öffentliches Interesse)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40275559/NOR40275559.html", fillcolor="#dbe9f7"];
+  "kleinst" [label="Mindestens zwei überschritten:\nBilanzsumme 450.000, Umsatz\n900.000 Euro, 10 Beschäftigte?", URL="docs/AustrianLawLean/UGB/Rechnungslegung.html#AustrianLawLean.UGB.Rechnungslegung.zaehlKleinst", tooltip="Mindestens zwei überschritten: Bilanzsumme 450.000, Umsatz 900.000 Euro, 10 Beschäftigte?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40275559/NOR40275559.html", fillcolor="#f2f2f2"];
+  "klein" [label="Mindestens zwei überschritten:\nBilanzsumme 6,25 Mio, Umsatz\n12,5 Mio, 50 Beschäftigte?", URL="docs/AustrianLawLean/UGB/Rechnungslegung.html#AustrianLawLean.UGB.Rechnungslegung.zaehlKlein", tooltip="Mindestens zwei überschritten: Bilanzsumme 6,25 Mio, Umsatz 12,5 Mio, 50 Beschäftigte?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40275559/NOR40275559.html", fillcolor="#f2f2f2"];
+  "mittel" [label="Mindestens zwei überschritten:\nBilanzsumme 25 Mio, Umsatz\n50 Mio, 250 Beschäftigte?", URL="docs/AustrianLawLean/UGB/Rechnungslegung.html#AustrianLawLean.UGB.Rechnungslegung.zaehlMittel", tooltip="Mindestens zwei überschritten: Bilanzsumme 25 Mio, Umsatz 50 Mio, 250 Beschäftigte?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40275559/NOR40275559.html", fillcolor="#f2f2f2"];
+  "bet" [label="Investment- oder reine\nBeteiligungsgesellschaft?", URL="docs/AustrianLawLean/UGB/Rechnungslegung.html#AustrianLawLean.UGB.Rechnungslegung.klasse", tooltip="Investment- oder reine Beteiligungsgesellschaft?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40275559/NOR40275559.html", fillcolor="#f2f2f2"];
+  "b-gross" [label="Große\nKapitalgesellschaft.", URL="docs/AustrianLawLean/UGB/Rechnungslegung.html#AustrianLawLean.UGB.Rechnungslegung.klasse", tooltip="Große Kapitalgesellschaft.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40275559/NOR40275559.html", fillcolor="#d0d0d0", peripheries=2];
+  "b-mittel" [label="Mittelgroße\nKapitalgesellschaft.", URL="docs/AustrianLawLean/UGB/Rechnungslegung.html#AustrianLawLean.UGB.Rechnungslegung.klasse", tooltip="Mittelgroße Kapitalgesellschaft.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40275559/NOR40275559.html", fillcolor="#d0d0d0", peripheries=2];
+  "b-klein" [label="Kleine\nKapitalgesellschaft.", URL="docs/AustrianLawLean/UGB/Rechnungslegung.html#AustrianLawLean.UGB.Rechnungslegung.klasse", tooltip="Kleine Kapitalgesellschaft.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40275559/NOR40275559.html", fillcolor="#d0d0d0", peripheries=2];
+  "b-kleinst" [label="Kleinstkapitalgesellsch\naft.", URL="docs/AustrianLawLean/UGB/Rechnungslegung.html#AustrianLawLean.UGB.Rechnungslegung.klasse", tooltip="Kleinstkapitalgesellsch aft.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40275559/NOR40275559.html", fillcolor="#d0d0d0", peripheries=2];
+  "oeff" -> "b-gross" [label="ja"];
+  "oeff" -> "kleinst" [label="nein"];
+  "kleinst" -> "klein" [label="ja"];
+  "klein" -> "mittel" [label="ja"];
+  "mittel" -> "b-gross" [label="ja"];
+  "mittel" -> "b-mittel" [label="nein"];
+  "mittel" -> "b-gross" [label="unklar"];
+  "klein" -> "b-klein" [label="nein"];
+  "klein" -> "b-mittel" [label="unklar"];
+  "kleinst" -> "bet" [label="nein"];
+  "bet" -> "klein" [label="ja"];
+  "bet" -> "b-kleinst" [label="nein"];
+  "bet" -> "klein" [label="unklar"];
+  "kleinst" -> "klein" [label="unklar"];
+  "oeff" -> "klein" [label="unklar"];
+}

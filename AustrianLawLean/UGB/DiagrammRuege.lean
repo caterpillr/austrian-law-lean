@@ -148,22 +148,22 @@ def bild2 : Baum Lage2 Blatt :=
 /-! ## Die Kästen -/
 
 def Blatt.text : Blatt → String
-  | .verbraucher => "Die Rüge nach § 377 gilt\nnicht. Ihre Rechte haben\neigene Fristen (Seiten zum\nKaufen)."
+  | .verbraucher => "Die Rügepflicht für\nUnternehmer gilt nicht.\nIhre Rechte haben eigene\nFristen (Seiten zum\nKaufen)."
   | .keinWarenkauf => "Offen: Die Rüge des UGB\npasst hier nicht ohne\nWeiteres. Prüfen Sie Ihren\nVertrag und melden Sie den\nMangel sofort."
-  | .krass => "Keine Rüge nach § 377 nötig.\nMelden Sie die falsche\nLieferung trotzdem sofort,\ndamit nichts strittig wird."
-  | .erhalten => "Ihre Ansprüche gehen nicht\ndurch § 377 verloren. Die\nFristen für Gewährleistung\nund Klage laufen trotzdem\nweiter."
+  | .krass => "Keine Rüge nötig. Melden\nSie die falsche Lieferung\ntrotzdem sofort, damit\nnichts strittig wird."
+  | .erhalten => "Ihre Ansprüche gehen durch\ndie Rügepflicht nicht\nverloren. Die Fristen für\nGewährleistung und Klage\nlaufen trotzdem weiter."
   | .rechtzeitigOffen => "Offen: Was angemessen ist,\nhängt vom Fall ab. Heben\nSie den Nachweis der\nAbsendung auf und\nverfolgen Sie Ihre\nAnsprüche weiter."
   | .jetztSenden => "Jetzt abschicken: Mangel\ngenau beschreiben,\nNachweis aufheben. Die\nAbsendung genügt, auch\nwenn die Nachricht nicht\nankommt. Steht im Vertrag\neine kürzere Frist, halten\nSie diese ein."
   | .verzicht => "Offen: Melden Sie sofort und\nlassen Sie prüfen, ob die\nVerspätung zählt. Nach einer\nZusage oder einem Versuch\nder Nachbesserung hat der\nVerkäufer in der Regel\ndarauf verzichtet."
   | .arglistJa => "Der Verkäufer kann sich\nnicht auf die versäumte Rüge\nberufen, wenn Sie das\nbeweisen. Melden Sie\ntrotzdem jetzt."
-  | .arglistOffen => "Offen: Können Sie Absicht\noder grobe Fahrlässigkeit\nbeweisen, hilft § 377 dem\nVerkäufer nicht. Melden Sie\nsofort und lassen Sie es\nprüfen."
+  | .arglistOffen => "Offen: Können Sie Absicht\noder grobe Fahrlässigkeit\nbeweisen, hilft die\nversäumte Rüge dem\nVerkäufer nicht. Melden\nSie sofort und lassen Sie\nes prüfen."
   | .vieh => "Bei einem Tiermangel mit\nVermutungsfrist kann sich\nder Verkäufer nicht auf\ndie Rüge berufen. Die\nFristen der Gewährleistung\nlaufen trotzdem."
-  | .verloren => "Verloren sind nach § 377\nGewährleistung,\nSchadenersatz wegen des\nMangels selbst und die\nAnfechtung wegen Irrtums\nüber die Mangelfreiheit.\nAndere Ansprüche (etwa\nSchäden an anderen Sachen)\nnennt § 377 nicht: prüfen\nlassen."
+  | .verloren => "Verloren sind\nGewährleistung,\nSchadenersatz wegen des\nMangels selbst und die\nAnfechtung wegen Irrtums\nüber die Mangelfreiheit.\nAndere Ansprüche (etwa\nSchäden an anderen Sachen)\nbitte prüfen lassen."
   | .weiter => "Vielleicht zu spät. Melden\nSie den Mangel trotzdem\njetzt und sehen Sie in\nBild 2 nach, ob Ausnahmen\nhelfen."
-  | .nichtGeregelt => "§ 379 verlangt hier nichts.\nLassen Sie die Ware trotzdem\nnicht verkommen."
+  | .nichtGeregelt => "Hier verlangt das Gesetz\nnichts. Lassen Sie die\nWare trotzdem nicht\nverkommen."
   | .aufbewahren => "Bewahren Sie die Ware\neinstweilen auf oder sorgen\nSie dafür."
-  | .verkaufen => "Sie dürfen die Ware\nverkaufen lassen (§ 373).\nEine Androhung braucht es\nwegen des Verderbs nicht."
-  | .verkaufOffen => "Offen: Bewahren Sie die Ware\nauf. Einen Notverkauf\nerlaubt § 379 nur bei\ndrohendem Verderb, auf dem\nvorgeschriebenen Weg."
+  | .verkaufen => "Sie dürfen die Ware\nverkaufen lassen. Eine\nAndrohung braucht es wegen\ndes Verderbs nicht."
+  | .verkaufOffen => "Offen: Bewahren Sie die\nWare auf. Ein Notverkauf\nist nur bei drohendem\nVerderb auf dem\nvorgeschriebenen Weg\nerlaubt."
 
 def Blatt.kurz : Blatt → String
   | .verbraucher => "b-verbraucher" | .keinWarenkauf => "b-keinkauf" | .krass => "b-krass"
