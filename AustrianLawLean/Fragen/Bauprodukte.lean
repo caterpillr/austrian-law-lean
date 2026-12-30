@@ -11,8 +11,8 @@ Keine Rechtsauskunft. Siehe README.
 
 namespace AustrianLawLean.Fragen.Bauprodukte
 
-/-- **Frage:** Ich bringe in Wien ein Bauprodukt ohne die nötige CE-Kennzeichnung auf den Markt. Muss ich mit einer Geldstrafe ab 2.500 Euro rechnen?
-    **Antwort:** Ja, wenn die Tat keine gerichtlich strafbare Handlung ist: In Wien liegt der gesetzliche Rahmen zwischen 2.500 und 50.000 Euro (Art. 1 § 24 Abs 1 Z 5 und Abs 2 Wiener Bauproduktegesetz 2013). -/
+/-- **Frage:** Ich bringe in Wien ein Bauprodukt ohne die nötige CE-Kennzeichnung auf den Markt. Sieht das Gesetz dafür mindestens 2.500 Euro Geldstrafe vor?
+    **Antwort:** Ja, wenn die Tat keine gerichtlich strafbare Handlung ist: In Wien liegt der gesetzliche Rahmen zwischen 2.500 und 50.000 Euro (Art. 1 § 24 Abs 1 Z 5 und Abs 2 Wiener Bauproduktegesetz 2013). Ob die Behörde im Einzelfall darunter bleiben kann (§ 20 VStG), ist nicht modelliert. -/
 theorem frage_wien_ce_kennzeichnung :
     WrBauprodG.Strafen.ergebnis ⟨2026, 3, 1⟩ 5 false = .rahmen ⟨some 2500, 50000⟩ := by
   decide

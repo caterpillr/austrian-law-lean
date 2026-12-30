@@ -33,7 +33,8 @@ Einberufung eines Gremiums; die Beschlussregeln beginnen erst später.
 
 Abgefragt am 30. Dezember 2026 (Trefferzahlen): ‚StGFG‘ VwGH 1 (Ra 2018/11/0175), LVwG 1 (LVwG 41.19-1133/2026);
 ‚Gesundheitsplattform‘ VwGH 28, VfGH 15, LVwG 25, OGH 4; ‚Landes-Zielsteuerungskommission‘ VwGH 5, VfGH 11,
-LVwG 16, OGH 0. Gespeichert und angesehen sind nur einzelne Volltexte; keiner davon betrifft diese Beschlussregeln, und
+LVwG 16, OGH 0. Die beiden Treffer zu ‚StGFG‘ sind nicht im Volltext gelesen; nach der Trefferliste betreffen sie eine
+Krankenanstalt und die Informationsfreiheit (Landesrechnungshof). Gespeichert und angesehen sind nur einzelne Volltexte; keiner davon betrifft diese Beschlussregeln, und
 keine Entscheidung wird zitiert.
 
 ## Befunde
@@ -82,7 +83,7 @@ keine Entscheidung wird zitiert.
 @nicht-modelliert 20001413/p13/abs2: Verfügung der oder des Vorsitzenden in dringenden Fällen anstelle eines Beschlusses; kein Abstimmungsergebnis, hängt an unbestimmten Begriffen (nicht rückgängig zu machender Nachteil).
 @nicht-modelliert 20001413/p13/abs3: Form und nachträgliche Vorlage solcher Verfügungen.
 @nicht-modelliert 20001413/p13/abs4: Vertretung des Fonds nach außen.
-@nicht-modelliert 20001413/p13/abs5: Gesundheitskonferenz.
+@nicht-modelliert 20001413/p13/abs5: Gesundheitskonferenz mindestens einmal in drei Jahren; eine Veranstaltung, keine Sitzung und kein Beschluss der Plattform.
 @nicht-modelliert 20001413/p15/abs2: Einberufung nach der Geschäftsordnung; Eingabe `geladen`.
 @nicht-modelliert 20001413/p15/abs4/satz3: Einleitungssatz zu den Z 1 bis 5.
 @nicht-modelliert 20001413/p14/abs2: Aufforderung zur Entsendung unter Fristsetzung (angemessene Frist, unbestimmt); die Folge für die Vollzähligkeit ist Eingabe `NichtEntsandt`.
@@ -93,6 +94,7 @@ keine Entscheidung wird zitiert.
 @nicht-modelliert 20001413/p15/abs4/z3/satz3: Wer finanzielle Folgen plan- und vertragswidriger Beschränkungen trägt; eine Kostenregel, keine Beschlussregel.
 @nicht-modelliert 20001413/p15/abs5: Landtagsparteien und Kammern entsenden Vertreter ohne Stimmrecht.
 @nicht-modelliert 20001413/p15/abs6: Teilnahme weiterer Personen ohne Stimmrecht.
+@nicht-modelliert 20001413/p15/abs7/satz2: Beiziehung von Expertinnen und Experten; sie stimmen nicht mit.
 @nicht-modelliert 20001413/p15/abs8: Auskunftsrecht über finanzierungs- und planungsrelevante Angelegenheiten.
 @nicht-modelliert 20001413/p15/abs9: Ausschüsse und Präsidium.
 @nicht-modelliert 20001413/p15/abs10: Wirtschafts- und Kontrollausschuss.
@@ -255,7 +257,7 @@ def vorNovelle (stichtag : Datum) : Bool :=
 @key 20001413/p15/abs4/z1
 @key 20001413/p15/abs4/z3/satz1
 @key 20001413/p15/abs4/z4
-@key 20001413/p15/abs7
+@key 20001413/p15/abs7/satz1
 -/
 def beschluss (stichtag : Datum) (g : Angelegenheit) (a : Abstimmung) (vorsitzJa : Wertung) (f : NichtEntsandt) : Wertung :=
   if vorNovelle stichtag then .offen else beschlussNeu g a vorsitzJa f
@@ -319,10 +321,22 @@ Satz 2).
 def bundesvetoSchriftlich (sitzung eingang : Datum) (verhindert schriftlich begruendet : Bool) : Wertung :=
   schriftlichesVeto sitzung eingang verhindert schriftlich begruendet
 
+/-- **Wurde die Gesundheitsplattform im Jahr oft genug einberufen?** (§ 13 Abs 1 Satz 1): nach Bedarf, jedenfalls aber
+zweimal jährlich. Weniger als zwei Einberufungen genügen nie; ab zwei kommt es darauf an, ob der Bedarf gedeckt ist
+(Wertung). Lesart: ‚jährlich‘ meint das Kalenderjahr; die Zahl der Einberufungen in diesem Jahr ist Eingabe.
+
+@key 20001413/p13/abs1/satz1
+-/
+def genugEinberufen (einberufungenImJahr : Nat) (bedarfGedeckt : Wertung) : Wertung :=
+  if einberufungenImJahr < 2 then .nein else bedarfGedeckt
+
+example : genugEinberufen 1 .ja = .nein ∧ genugEinberufen 2 .ja = .ja ∧ genugEinberufen 2 .nein = .nein ∧
+    genugEinberufen 2 .offen = .offen := by decide
+
 /-- **Pflicht zur Einberufung auf Verlangen** (§ 13 Abs 1 Satz 2): mindestens sieben Mitglieder, schriftlich, mit
 Angabe des Grundes. Mehr als 22 Unterschriften gibt es nicht (`none`).
 
-@key 20001413/p13/abs1
+@key 20001413/p13/abs1/satz2
 -/
 def einberufungVerlangt (mitglieder : Nat) (schriftlich grundAngegeben : Bool) : Option Bool :=
   if 22 < mitglieder then none else some (decide (7 ≤ mitglieder) && schriftlich && grundAngegeben)
@@ -331,7 +345,7 @@ def einberufungVerlangt (mitglieder : Nat) (schriftlich grundAngegeben : Bool) :
 und nach Art 5 EuFrÜb (Samstag, Sonntag, Feiertag); wo beide auseinanderfallen, `offen`. Nicht zählbar und daher `offen`
 sind Verlangen vor 2018 und eine Einberufung vor dem Zugang des Verlangens.
 
-@key 20001413/p13/abs1
+@key 20001413/p13/abs1/satz2
 -/
 def einberufungRechtzeitig (k : Fristkalender) (zugang einberufen : Datum) : Wertung :=
   let zaehlbar := !Datum.lt zugang ⟨2018, 1, 1⟩ && !Datum.lt einberufen zugang

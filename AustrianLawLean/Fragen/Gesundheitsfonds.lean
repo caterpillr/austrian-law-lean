@@ -71,10 +71,11 @@ theorem frage_oo_drei_viertel :
     beschluss ⟨2026, 12, 30⟩ .gesundheitspolitisch ⟨6, 0, 2, 4, 0, 0⟩ = .nein := by
   decide
 
-/-- **Frage:** Kann das zuständige Regierungsmitglied in Oberösterreich einen Beschluss des Gesundheitsfonds über
-    dieselbe Angelegenheit auch in der nächsten Sitzung noch einmal durch Veto verhindern?
+/-- **Frage:** Kann das zuständige Regierungsmitglied in Oberösterreich einen Beschluss in
+    derselben Angelegenheit des Fonds auch in der nächsten Sitzung noch einmal durch Veto verhindern?
     **Antwort:** Nein. Nach einem Veto kann frühestens in der nächsten Sitzung beschlossen werden, und dann ist ein
-    neuerliches Veto nicht mehr zulässig (§ 9 Abs 2 Z 5 Oö. Gesundheitsfonds-Gesetz 2013). -/
+    neuerliches Veto nicht mehr zulässig (§ 9 Abs 2 Z 5 Oö. Gesundheitsfonds-Gesetz 2013). Ob das auch für die Vergabe
+    der gesondert ausgewiesenen Mittel (§ 8 Abs 3) gilt, lässt das Modell offen. -/
 theorem frage_oo_zweites_veto :
     wirksamPlattform .fonds .ja .nein .nein true .fruehereSitzung = .ja := by
   decide

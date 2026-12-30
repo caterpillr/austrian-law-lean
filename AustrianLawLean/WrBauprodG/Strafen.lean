@@ -56,7 +56,7 @@ aus; sie werden nicht nach der Fassung von 2021 gerechnet.
   nicht auf dem Markt bereitgestellt werden“. `verfallMoeglich` sagt nur, welche Ziffern erfasst sind.
 * Verjährung (Abs 3 Satz 2, Beginn ab Herstellung des rechtskonformen Zustands) und § 31 VStG: nur als Text, keine Frist gerechnet.
 * Versuch (§ 24 ordnet, anders als Vorarlberg § 36 Abs 6, keine Versuchsstrafbarkeit an), Teilnahme, Zusammentreffen mit anderen Verwaltungsstrafbestimmungen (VStG § 22 Abs 2, § 1 Abs 2 für Taten vor 2022).
-* Strafbemessung innerhalb des Rahmens (VStG § 19), Ersatzfreiheitsstrafe (nur als Text: bis sechs Wochen).
+* Strafbemessung innerhalb des Rahmens (VStG § 19), Unterschreiten des Mindestbetrags (VStG § 20, außerordentliche Milderung), Ersatzfreiheitsstrafe (nur als Text: bis sechs Wochen).
 
 Keine Rechtsauskunft. Siehe README.
 -/

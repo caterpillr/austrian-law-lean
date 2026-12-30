@@ -205,6 +205,10 @@ inductive Vorveto where
 und das des Regierungsmitglieds in Angelegenheiten des Fonds (Z 5). `landVeto`: es wird gegen diesen Beschluss
 eingelegt; `vorveto`: es wurde in dieser Angelegenheit schon früher eingelegt.
 
+**Lesart:** Das erste Veto wirkt auch bei der Vergabe der gesondert ausgewiesenen Mittel, weil § 8 Abs 3 sie als Teil der
+Mittel nach § 8 Abs 2 Z 4 nennt. Gegenlesart: Z 5 meint nur Beschlüsse nach Z 1; dann ginge die Vergabe aus wie die
+Übertragung (das Beispiel unten zeigt beide: `nein` gegen `ja`).
+
 @key 20000754/p9/abs2/z4
 @key 20000754/p9/abs2/z5
 -/

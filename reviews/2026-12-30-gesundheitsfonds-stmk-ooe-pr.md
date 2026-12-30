@@ -52,5 +52,8 @@ Keine.
 Aus der Prüfung der Lean-Aussagen (eigener Prüfer): `landveto_nur_fonds` heißt jetzt `landveto_nicht_gesundheitspolitisch`,
 Docstrings nennen die nicht geprüfte Beschlussfähigkeit, Fragen und Kopf berichtigt; in den Bauprodukte-Modulen sind
 Definitionsentfaltungen gekennzeichnet. Nachrechnung ohne Kenntnis des Modells: alle 13 Antworten der drei Gesetzesgruppen
-stimmen überein; bei elf Vertretenen liest sie den Wortlaut eher als „nein“, das Modell lässt es offen. Nach diesen
-Korrekturen nicht erneut gegengeprüft.
+stimmen überein; bei elf Vertretenen liest sie den Wortlaut eher als „nein“, das Modell lässt es offen. Danach
+Endprüfung durch einen weiteren KI-Agenten gegen den Gesetzestext: § 13 Abs 1 Satz 1 StGFG (zweimal jährlich) war als
+abgedeckt markiert, aber nicht modelliert (jetzt `genugEinberufen`); die Lesart zum ersten Veto bei der Vergabe steht beim
+Satz mit Gegenlesart; die Frage zum zweiten Veto nennt die offene Vergabe; die Frage zur Mindeststrafe in Wien verweist auf
+§ 20 VStG.
