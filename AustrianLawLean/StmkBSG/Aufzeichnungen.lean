@@ -35,8 +35,8 @@ Lesarten (das Gesetz sagt dazu nichts):
 
 ## Befunde
 
-* **Mehr als drei Kalendertage heißt ab vier Tagen (`3 < ausfallTage`).** Die Grenze ist scharf: drei Tage genügen nicht,
-  vier Tage schon.
+* **Mehr als drei Kalendertage heißt ab vier Tagen (`3 < ausfallTage`).** Die Grenze ist scharf: drei Tage genügen nach Z 2
+  nicht, vier Tage schon.
 * **Der Schlussteil gilt für alle drei Ziffern:** Die Fünfjahresfrist betrifft auch Ereignisse nach Z 3 und die tödlichen
   Unfälle nach Z 1 (Schlussteil „zu allen Punkten davor“).
 * **Frist ab Ausscheiden, nicht ab Untersuchung:** Die 40 Jahre des § 46 Abs 6 laufen ab dem Ausscheiden aus dem Dienstverhältnis.
@@ -98,7 +98,14 @@ example : aufzeichnungenBis ⟨2027, 3, 1⟩ = some ⟨2032, 3, 1⟩ ∧ aufzeic
 den Jahrestag nach 40 Jahren zurück, ist das der letzte Tag der Aufbewahrung in der Lesart der Zählweise im Kopf. `none`, wenn
 keine Untersuchungspflicht bestand (keine Unterlagen nach Abs 4), und bei einem Ausscheiden vor dem 1. Mai 2000.
 
-@key 20000224/p46/abs6 -/
+@key 20000224/p46/abs6
+@nicht-modelliert 20000224/p46/abs2: Die Untersuchungszeit gilt als Dienstzeit; keine eigene Rechnung.
+@nicht-modelliert 20000224/p46/abs1: Zugang der Ärzte.
+@nicht-modelliert 20000224/p46/abs3: Inhalt der Sicherheits- und Gesundheitsschutzdokumente.
+@nicht-modelliert 20000224/p46/abs4: Inhalt der Aufzeichnungen (Katalog der Angaben).
+@nicht-modelliert 20000224/p46/abs5: Beilagen zu den Aufzeichnungen.
+@nicht-modelliert 20000224/p46/abs7: Zugang der Bediensteten.
+-/
 def unterlagenBis (untersuchungspflicht : Bool) (ausgeschiedenAm : Datum) : Option Datum :=
   if !untersuchungspflicht then none
   else if Datum.lt ausgeschiedenAm geltungsbeginn then none

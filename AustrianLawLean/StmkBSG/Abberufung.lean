@@ -33,11 +33,11 @@ Lesarten:
 
 ## Nicht modelliert
 
-* Ob im Einzelfall „gröblich“ verstoßen oder ein „unvereinbares Verhalten“ gezeigt wurde (Eingabe `pflichtverstoss`).
+* Ob im Einzelfall „gröblich“ verstoßen oder ein „unvereinbares Verhalten“ gezeigt wurde (Eingaben `groeblichOderWiederholt`, `unvereinbaresVerhalten`).
 * Zuständiges Organ (Landesregierung, Gemeinderat, Verbandsversammlung) und das Verfahren des Bescheids.
 -/
 
--- Modultabelle: § 9 Abs 3 Stmk BSG (Abberufung einer Sicherheitsvertrauensperson) | `pflichtZurAbberufung`, `rechtAusWichtigemGrund`, `verweis_abberufung_nicht_erloeschen`
+-- Modultabelle: § 9 Abs 3 Stmk BSG (Abberufung einer Sicherheitsvertrauensperson) | `pflichtZurAbberufung`, `rechtAusWichtigemGrund`, `disziplinarstrafe_abberufung_und_mitgliedschaft`
 
 namespace AustrianLawLean.StmkBSG.Abberufung
 
@@ -63,24 +63,28 @@ example : pflichtZurAbberufung ⟨2027, 2, 1⟩ false 10 5 = some .ja ∧ pflich
 `offen`. `none` vor dem 30. Jänner 2010, dem Tag, ab dem es dieses Recht gibt.
 
 @key 20000224/p9/abs3 -/
-def rechtAusWichtigemGrund (stichtag : Datum) (voraussetzungenFehlen pflichtverstoss gesundheitlichVerhindert
-    disziplinarOderGerichtsstrafe : Bool) : Option Wertung.Wertung :=
+def rechtAusWichtigemGrund (stichtag : Datum) (voraussetzungenFehlen : Bool)
+    (groeblichOderWiederholt unvereinbaresVerhalten : Wertung.Wertung) (gesundheitlichVerhindert disziplinarOderGerichtsstrafe : Bool) :
+    Option Wertung.Wertung :=
   if Datum.lt stichtag ⟨2010, 1, 30⟩ then none
-  else if voraussetzungenFehlen || pflichtverstoss || gesundheitlichVerhindert || disziplinarOderGerichtsstrafe then some .ja
+  else if voraussetzungenFehlen || groeblichOderWiederholt == .ja || unvereinbaresVerhalten == .ja || gesundheitlichVerhindert
+      || disziplinarOderGerichtsstrafe then some .ja
   else some .offen
 
-example : rechtAusWichtigemGrund ⟨2010, 1, 30⟩ true false false false = some .ja
-    ∧ rechtAusWichtigemGrund ⟨2027, 2, 1⟩ false true false false = some .ja
-    ∧ rechtAusWichtigemGrund ⟨2027, 2, 1⟩ false false true false = some .ja
-    ∧ rechtAusWichtigemGrund ⟨2027, 2, 1⟩ false false false true = some .ja
-    ∧ rechtAusWichtigemGrund ⟨2027, 2, 1⟩ false false false false = some .offen
-    ∧ rechtAusWichtigemGrund ⟨2010, 1, 29⟩ true true true true = none := by
+example : rechtAusWichtigemGrund ⟨2010, 1, 30⟩ true .nein .nein false false = some .ja
+    ∧ rechtAusWichtigemGrund ⟨2027, 2, 1⟩ false .ja .nein false false = some .ja
+    ∧ rechtAusWichtigemGrund ⟨2027, 2, 1⟩ false .nein .ja false false = some .ja
+    ∧ rechtAusWichtigemGrund ⟨2027, 2, 1⟩ false .nein .nein true false = some .ja
+    ∧ rechtAusWichtigemGrund ⟨2027, 2, 1⟩ false .nein .nein false true = some .ja
+    ∧ rechtAusWichtigemGrund ⟨2027, 2, 1⟩ false .offen .offen false false = some .offen
+    ∧ rechtAusWichtigemGrund ⟨2010, 1, 29⟩ true .ja .ja true true = none := by
   decide
 
-/-- Derselbe Verweis: Er eröffnet ab 30. Jänner 2010 das Recht, die Sicherheitsvertrauensperson abzuberufen, lässt aber die
-Mitgliedschaft in der Kommission nicht von selbst erlöschen. -/
-theorem verweis_abberufung_nicht_erloeschen :
-    rechtAusWichtigemGrund ⟨2027, 2, 1⟩ false false false true = some .ja ∧
+/-- Zwei Ergebnisse nebeneinander: Eine Disziplinarstrafe (auch ein Verweis) eröffnet ab 30. Jänner 2010 das Recht zur Abberufung
+einer Sicherheitsvertrauensperson; für ein Kommissionsmitglied ohne eine über den Verweis hinausgehende Strafe, ohne Ausscheiden
+und ohne Versäumnisse stellt `Kommission.mitgliedschaftErlischt` kein Erlöschen fest (`offen`). -/
+theorem disziplinarstrafe_abberufung_und_mitgliedschaft :
+    rechtAusWichtigemGrund ⟨2027, 2, 1⟩ false .nein .nein false true = some .ja ∧
     Kommission.mitgliedschaftErlischt ⟨2027, 2, 1⟩ false false 0 = some .offen := by
   decide
 
