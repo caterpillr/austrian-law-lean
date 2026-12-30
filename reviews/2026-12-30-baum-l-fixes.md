@@ -108,14 +108,15 @@ dieser Bericht.
 
 ## Prüfergebnisse
 
-Stand: nach dem Einmischen von `origin/main` (`06c57a0af`).
+Stand: nach dem zweiten Einmischen von `origin/main` (`b78bf2a8e`); danach `--wfail`, `dot_export.sh --pruefen` und
+`alle.sh` wiederholt: alles grün bis auf die 12 alten Meldungen von `hinweise`.
 
 * `lake build --wfail`: grün für die geänderten Module samt allen, die sie importieren, und für alle Module aus
   `tools/DotExport.lean`. Kein Vollbau, kein Gate, kein npm-Bau.
 * `tools/dot_export.sh --pruefen`: DOT-Dateien stimmen mit Lean überein.
 * Mutation `TilgG/Tilgungsfrist` (`untilgbar`, `verlaengerungAktiv`, `vorJuni2009Festgestellt`): 21 Mutanten, 19 gültig,
   19 getötet, 2 ungültig.
-* `alle.sh` (69 Prüfungen): 66 grün. `modul` und `quellen` waren rot, weil `site/module.md` veraltet war; neu erzeugt, beide
+* `alle.sh`, erster Lauf (69 Prüfungen): 66 grün. `modul` und `quellen` waren rot, weil `site/module.md` veraltet war; neu erzeugt, beide
   danach wiederholt und grün. `hinweise` meldet 12 Fehler in `CORRECTIONS.md` und `PLAN.md`, alle auf Zeilen, die schon auf
   `origin/main` stehen; nicht von diesem Branch, nicht behoben.
 * `stellen`: 0 Fehler, 222 Warnungen, keine zu den Diagrammen (die vier früheren Fehler in `UStG/BinnenmarktUndEinfuhr.lean`
