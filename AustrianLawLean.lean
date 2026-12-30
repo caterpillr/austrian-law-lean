@@ -1198,6 +1198,7 @@ import AustrianLawLean.BgldFLG.Wirkungen
 import AustrianLawLean.BgldFwG.Kosten
 import AustrianLawLean.BgldFwG.Mitglieder
 import AustrianLawLean.BgldGlBG.Entschaedigung
+import AustrianLawLean.BgldGlBG.Verfahren
 import AustrianLawLean.BgldGO.Aufsicht
 import AustrianLawLean.BgldGO.Gemeinderat
 import AustrianLawLean.BgldGO.Haushalt
@@ -2587,6 +2588,7 @@ import AustrianLawLean.Fragen.Gewerbe
 import AustrianLawLean.Fragen.GlaubeUndBildung
 import AustrianLawLean.Fragen.GlBG
 import AustrianLawLean.Fragen.GleichbehandlungRahmen
+import AustrianLawLean.Fragen.GleichbehandlungVerfahren
 import AustrianLawLean.Fragen.Gleichheit
 import AustrianLawLean.Fragen.GlueckspielLaender
 import AustrianLawLean.Fragen.Gluecksspiel
@@ -3670,6 +3672,7 @@ import AustrianLawLean.Grundlagen.HemmungFruehjahr2020
 import AustrianLawLean.Grundlagen.Hoechstdauer
 import AustrianLawLean.Grundlagen.Jugendschutz
 import AustrianLawLean.Grundlagen.Kuendigungstermin
+import AustrianLawLean.Grundlagen.LandesWebzugang
 import AustrianLawLean.Grundlagen.Lebensalter
 import AustrianLawLean.Grundlagen.Lesarten
 import AustrianLawLean.Grundlagen.MaterielleFrist
@@ -4420,6 +4423,7 @@ import AustrianLawLean.KtnJG.Jagdkarte
 import AustrianLawLean.KtnJG.Verbote
 import AustrianLawLean.KtnJG.Wildschaden
 import AustrianLawLean.KtnLGlBG.Entschaedigung
+import AustrianLawLean.KtnLGlBG.Verfahren
 import AustrianLawLean.KtnLSiG.Draussen
 import AustrianLawLean.KtnLSiG.Hundehaltung
 import AustrianLawLean.KtnLWO.Wahlrecht
@@ -6356,6 +6360,7 @@ import AustrianLawLean.TirFischG.Schutz
 import AustrianLawLean.TirFischG.Verband
 import AustrianLawLean.TirFischG.Versagung
 import AustrianLawLean.TirGlBG.Entschaedigung
+import AustrianLawLean.TirGlBG.Verfahren
 import AustrianLawLean.TirGO.Aufsicht
 import AustrianLawLean.TirGO.Gemeindegut
 import AustrianLawLean.TirGO.Gemeinderat

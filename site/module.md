@@ -1194,6 +1194,7 @@
 | [`BgldFwG/Kosten.lean`](AustrianLawLean/BgldFwG/Kosten.lean) | §§ 64, 65, 82 Bgld. FwG 2019 | `antrag_feiertag_offen`, `antrag_fristen_grenzen` |
 | [`BgldFwG/Mitglieder.lean`](AustrianLawLean/BgldFwG/Mitglieder.lean) | §§ 24, 41, 68, 69, 89 Bgld. FwG 2019 | `aufnahme_verurteilung_schlaegt_offen`, `kein_regelwahljahr_schaltjahr`, `periodenende_lesarten` |
 | [`BgldGlBG/Entschaedigung.lean`](AustrianLawLean/BgldGlBG/Entschaedigung.lean) | § 22 Abs 2, § 30 Abs 3, § 32 Abs 1 bis 9, § 33 und § 40 Bgld. GADG, § 39 Abs 2 und 4 | `fristFuer`, `mindestEntschaedigung`, `ersatzBewerbung`, `beweisfolgeEntgelt` |
+| [`BgldGlBG/Verfahren.lean`](AustrianLawLean/BgldGlBG/Verfahren.lean) | §§ 14, 15, 26, 27, 32 Abs 6 bis 9, 50, 67 Abs 9 Bgld. GADG | `aufstiegErsatzBgld`, `antragKommissionBgld`, `beamtenRechtzeitigBgld`, `berichtPflichtBgld` |
 | [`BgldGO/Aufsicht.lean`](AustrianLawLean/BgldGO/Aufsicht.lean) | §§ 86, 86b, 87 und 89 bis 93 Bgld. GemO (Burgenland, Aufsicht) | `innehalten_braucht_beides`, `nichtigkeit_ohne_frist_der_gemo`, `unter_haelfte_muss` |
 | [`BgldGO/Gemeinderat.lean`](AustrianLawLean/BgldGO/Gemeinderat.lean) | §§ 36 Abs 2 und 3, 41 Abs 1 und 2, 42 Abs 1 BgldGO (Burgenland) | `vorlauf_acht_tage`, `vorlauf_erschienen_heilt`, `beschluss_gleichstand_bescheid`, `beschluss_gleichstand_ohne_bescheid` |
 | [`BgldGO/Haushalt.lean`](AustrianLawLean/BgldGO/Haushalt.lean) | §§ 68, 70, 72, 74, 75 und 87 Bgld. GemO (Burgenland) | `nie_fuer_projekt`, `weiteres_darlehen_in_fuenf_jahren`, `verkauf_bis_fuenf_prozent_frei` |
@@ -3458,6 +3459,7 @@
 | [`KtnJG/Verbote.lean`](AustrianLawLean/KtnJG/Verbote.lean) | § 68 Kärntner Jagdgesetz 2000: verbotene Waffen, Munition und Methoden, Fütterungsradius, Nachtjagd, Brackenjagd, Treiber, Aussetzen, Hochsitze | `schrot_grenze`, `hochsitz_ohne_bescheid_offen` |
 | [`KtnJG/Wildschaden.lean`](AustrianLawLean/KtnJG/Wildschaden.lean) | §§ 74 bis 76, 79 Kärntner Jagdgesetz 2000 | `geschuetzte_arten_nie` |
 | [`KtnLGlBG/Entschaedigung.lean`](AustrianLawLean/KtnLGlBG/Entschaedigung.lean) | § 18 Abs 2, § 27 Abs 3, § 30, § 32 Abs 2 und § 36 K-LGlBG 2022 | `mindestSchadenersatz`, `ersatzBewerbungMindestCent`, `beweisfolge` |
+| [`KtnLGlBG/Verfahren.lean`](AustrianLawLean/KtnLGlBG/Verfahren.lean) | §§ 22, 23, 33 Abs 3, 34, 35 Abs 2, 56 K-LGlBG 2022 | `aufstiegErsatzKtn`, `antragKommissionKtn`, `beamtenRechtzeitigKtn`, `fristNachZustellung` |
 | [`KtnLSiG/Draussen.lean`](AustrianLawLean/KtnLSiG/Draussen.lean) | Lärm (§ 2) und Betteln (§ 27) im K-LSiG | `ktn_stilles_gewerbsmaessig`, `ktn_kind` |
 | [`KtnLSiG/Hundehaltung.lean`](AustrianLawLean/KtnLSiG/Hundehaltung.lean) | § 8 Kärntner Landessicherheitsgesetz | `ktn_leine_maulkorb_pflicht` |
 | [`KtnLWO/Wahlrecht.lean`](AustrianLawLean/KtnLWO/Wahlrecht.lean) | §§ 1, 17, 39 Kärntner Landtagswahlordnung: Wahlrecht und Wählbarkeit, Stichtag, Übergang | `ktn_zuzug_nach_stichtag`, `ktn_alte_tat`, `ktn_waehlbar_ja_wahlberechtigt` |
@@ -5373,6 +5375,7 @@
 | [`TirFischG/Verband.lean`](AustrianLawLean/TirFischG/Verband.lean) | Tiroler Fischereigesetz 2020 §§ 44, 47, 48, 51, 52, 54 bis 56, 59 (Verband: Quoren, Disziplinarrecht) | `enthaltung_zaehlt_als_nein_tir`, `ohne_hinweis_kein_quorum` |
 | [`TirFischG/Versagung.lean`](AustrianLawLean/TirFischG/Versagung.lean) | Tiroler Fischereigesetz 2020 §§ 18, 62 Abs 5 (Dauer der Versagung je Grund) | `laeuft_erstes_jahr`, `bemessung_verfeinert` |
 | [`TirGlBG/Entschaedigung.lean`](AustrianLawLean/TirGlBG/Entschaedigung.lean) | § 12 Abs 2, § 20 Abs 1, § 23, § 24, § 67 bis § 70 Tir. GlBG | `mindestEntschaedigung`, `ersatzBewerbung`, `beweisfolgePflicht` |
+| [`TirGlBG/Verfahren.lean`](AustrianLawLean/TirGlBG/Verfahren.lean) | §§ 11b, 11c, 16, 17, 23 Abs 6 bis 9, 42, 46, 56 lit c und d, 88 Abs 4 Tir. GlBG | `aufstiegErsatzTir`, `antragKommissionTir`, `beamtenRechtzeitigTir`, `berichtPflichtTir` |
 | [`TirGO/Aufsicht.lean`](AustrianLawLean/TirGO/Aufsicht.lean) | §§ 86, 109, 118, 119, 121, 123 und 126 TGO 2001 (Tirol) | `gefaehrdung_versagt`, `ohne_grund_zu_erteilen` |
 | [`TirGO/Gemeindegut.lean`](AustrianLawLean/TirGO/Gemeindegut.lean) | §§ 70, 72, 73 Abs 2, 75 Abs 2, 81, 85, 86 Abs 2 und 87 TirGO 2001 | `weide_grenze`, `haftung_nur_befristet_beziffert`, `uebung_vierzig` |
 | [`TirGO/Gemeinderat.lean`](AustrianLawLean/TirGO/Gemeinderat.lean) | §§ 34 Abs 1 und 2, 44, 45 Abs 2 TirGO (Tirol) | `rechtzeitig_ab_fuenf_werktagen`, `rechtzeitig_unter_fuenf_werktagen`, `beschlussfaehig_haelfte_reicht_nicht`, `tir_beschluss_gleichstand_abgelehnt` |
