@@ -7283,6 +7283,7 @@ import AustrianLawLean.VbVG.Vollstreckung
 import AustrianLawLean.VbVG.Weisungen
 import AustrianLawLean.VbVG.Widerruf
 import AustrianLawLean.VEG.Einziehung
+import AustrianLawLean.Veranstaltung.Diagramm
 import AustrianLawLean.VerG.Aufbewahrung
 import AustrianLawLean.VerG.Gruendung
 import AustrianLawLean.VerG.Mitgliedschaft

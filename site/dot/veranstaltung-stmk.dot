@@ -1,0 +1,22 @@
+digraph "Steiermark: Melden, anzeigen oder Bewilligung?" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Steiermark: Melden, anzeigen oder Bewilligung?"; labelloc=t; fontname="Helvetica";
+  "sa" [label="Fällt die Veranstaltung\nunter eine Ausnahme (Liste\nim Text)?", URL="docs/AustrianLawLean/StmkVAG/Geltung.html#AustrianLawLean.StmkVAG.Geltung.ausnahme", tooltip="Fällt die Veranstaltung unter eine Ausnahme (Liste im Text)?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40035704/LST40035704.html", fillcolor="#dbe9f7"];
+  "sg" [label="Ist sie schon durch eine\nGenehmigung gedeckt\n(bewilligte Stätte,\nbewilligte mobile\nVeranstaltung, fremder\nVeranstalter im\ngenehmigten Gasthaus)?", URL="docs/AustrianLawLean/StmkVAG/Anzeige.html#AustrianLawLean.StmkVAG.Anzeige.verfahrenMitStaette", tooltip="Ist sie schon durch eine Genehmigung gedeckt (bewilligte Stätte, bewilligte mobile Veranstaltung, fremder Veranstalter im genehmigten Gasthaus)?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40004493/LST40004493.html", fillcolor="#f2f2f2"];
+  "sr" [label="Mehr als 20.000 Personen,\ninsgesamt oder\ngleichzeitig?", URL="docs/AustrianLawLean/StmkVAG/Anzeige.html#AustrianLawLean.StmkVAG.Anzeige.grossveranstaltung", tooltip="Mehr als 20.000 Personen, insgesamt oder gleichzeitig?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40013086/LST40013086.html", fillcolor="#f2f2f2"];
+  "sk" [label="Höchstens 300 Personen, 8\nbis 23 Uhr, höchstens 3\nTage und keine Gefahr zu\nerwarten?", URL="docs/AustrianLawLean/StmkVAG/Anzeige.html#AustrianLawLean.StmkVAG.Anzeige.kleinveranstaltung", tooltip="Höchstens 300 Personen, 8 bis 23 Uhr, höchstens 3 Tage und keine Gefahr zu erwarten?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40013095/LST40013095.html", fillcolor="#f2f2f2"];
+  "s-aus" [label="Dieses Gesetz gilt\ndafür nicht. Andere\nRegeln (Straße,\nGebäude, Gewerbe,\nJugendschutz) bleiben.", URL="docs/AustrianLawLean/StmkVAG/Geltung.html#AustrianLawLean.StmkVAG.Geltung.ausnahme", tooltip="Dieses Gesetz gilt dafür nicht. Andere Regeln (Straße, Gebäude, Gewerbe, Jugendschutz) bleiben.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40035704/LST40035704.html", fillcolor="#d0d0d0", peripheries=2];
+  "s-meld" [label="Der Behörde schriftlich\nmelden, spätestens 2\nWochen vorher.", URL="docs/AustrianLawLean/StmkVAG/Anzeige.html#AustrianLawLean.StmkVAG.Anzeige.frist", tooltip="Der Behörde schriftlich melden, spätestens 2 Wochen vorher.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40004493/LST40004493.html", fillcolor="#d0d0d0", peripheries=2];
+  "s-antrag" [label="Bewilligung beantragen,\nspätestens 3 Monate\nvorher. Erst mit\nBewilligung beginnen.", URL="docs/AustrianLawLean/StmkVAG/Anzeige.html#AustrianLawLean.StmkVAG.Anzeige.grossveranstaltung", tooltip="Bewilligung beantragen, spätestens 3 Monate vorher. Erst mit Bewilligung beginnen.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40013086/LST40013086.html", fillcolor="#d0d0d0", peripheries=2];
+  "s-anz" [label="Schriftlich anzeigen,\nspätestens 6 Wochen\nvorher. Bis 4 Tage vorher\nkommt Bestätigung oder\nUntersagung. Bis 1.000\nPersonen meist die\nGemeinde.", URL="docs/AustrianLawLean/StmkVAG/Anzeige.html#AustrianLawLean.StmkVAG.Anzeige.frist", tooltip="Schriftlich anzeigen, spätestens 6 Wochen vorher. Bis 4 Tage vorher kommt Bestätigung oder Untersagung. Bis 1.000 Personen meist die Gemeinde.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40013085/LST40013085.html", fillcolor="#d0d0d0", peripheries=2];
+  "sa" -> "s-aus" [label="ja"];
+  "sa" -> "sg" [label="nein"];
+  "sg" -> "s-meld" [label="ja"];
+  "sg" -> "sr" [label="nein"];
+  "sr" -> "s-antrag" [label="ja"];
+  "sr" -> "sk" [label="nein"];
+  "sk" -> "s-meld" [label="ja"];
+  "sk" -> "s-anz" [label="nein"];
+}

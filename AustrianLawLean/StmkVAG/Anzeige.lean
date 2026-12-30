@@ -191,6 +191,10 @@ def verfahren (v : Veranstaltung) : Verfahren :=
     | .offen => .offen
   else .anzeigen
 
+/-- § 7 Abs 1 Z 1 bis 3, § 9 Abs 1: Gedeckt durch eine Genehmigung (Stättenbewilligung, Bewilligung nach § 10 für mobile
+Veranstaltungen, Betriebsanlagengenehmigung eines Gastgewerbes bei fremdem Veranstalter): dann genügt die Meldung. -/
+def verfahrenMitStaette (gedeckt : Bool) (v : Veranstaltung) : Verfahren := if gedeckt then .melden else verfahren v
+
 /-- Frist in Tagen vor Beginn: Meldung zwei Wochen (§ 7 Abs 2), Anzeige sechs Wochen (§ 8 Abs 2).
 Die Bewilligung hat drei Monate (§ 9 Abs 2); Monate werden hier nicht in Tage gerechnet, daher `none`. Bei offener
 Verfahrensart ist auch die Frist offen (`none`: zwei oder sechs Wochen). -/
@@ -388,5 +392,12 @@ example : verfahren { beispielKlein with gleichzeitig := 20001, gesamtPersonen :
 def hoechstStrafeEuro : Nat := 15000
 
 example : hoechstStrafeEuro = 15000 := by decide
+
+/-- **Satz:** Mit Genehmigung genügt auch bei mehr als 20 000 Personen die Meldung, ohne Genehmigung entscheidet `verfahren`. -/
+theorem staette_ersetzt_nur_mit_genehmigung (v : Veranstaltung) :
+    verfahrenMitStaette true v = .melden ∧ verfahrenMitStaette false v = verfahren v := ⟨rfl, rfl⟩
+
+example : verfahrenMitStaette true ⟨30000, 30000, 10, 22, 1, .ja⟩ = .melden ∧
+    verfahrenMitStaette false ⟨30000, 30000, 10, 22, 1, .ja⟩ = .bewilligen := by decide
 
 end AustrianLawLean.StmkVAG.Anzeige

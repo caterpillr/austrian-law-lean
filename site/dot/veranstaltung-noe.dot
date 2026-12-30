@@ -1,0 +1,19 @@
+digraph "Niederösterreich: Wo anmelden?" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Niederösterreich: Wo anmelden?"; labelloc=t; fontname="Helvetica";
+  "na" [label="Fällt die Veranstaltung\nunter eine Ausnahme (Liste\nim Text)?", URL="docs/AustrianLawLean/NOeVAG/Geltung.html#AustrianLawLean.NOeVAG.Geltung.ausnahme", tooltip="Fällt die Veranstaltung unter eine Ausnahme (Liste im Text)?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40086037/LNO40086037.html", fillcolor="#dbe9f7"];
+  "nl" [label="Mehrere Bezirke,\nMotorsport abseits der\nStraße, Freizeitpark oder\ngefährliche Tiere, oder\nMusikfestival mit über\n50.000 Besuchern zugleich?", URL="docs/AustrianLawLean/NOeVAG/Anzeige.html#AustrianLawLean.NOeVAG.Anzeige.zustaendigkeit", tooltip="Mehrere Bezirke, Motorsport abseits der Straße, Freizeitpark oder gefährliche Tiere, oder Musikfestival mit über 50.000 Besuchern zugleich?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40082633/LNO40082633.html", fillcolor="#f2f2f2"];
+  "nb" [label="Mehrere Gemeinden, mehr\nals 3.000 Besucher\nzugleich, oder Schaum-\noder Styroporparty?", URL="docs/AustrianLawLean/NOeVAG/Anzeige.html#AustrianLawLean.NOeVAG.Anzeige.zustaendigkeit", tooltip="Mehrere Gemeinden, mehr als 3.000 Besucher zugleich, oder Schaum- oder Styroporparty?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40082633/LNO40082633.html", fillcolor="#f2f2f2"];
+  "n-aus" [label="Dieses Gesetz gilt\ndafür nicht. Andere\nRegeln (Straße,\nGebäude, Gewerbe,\nJugendschutz) bleiben.", URL="docs/AustrianLawLean/NOeVAG/Geltung.html#AustrianLawLean.NOeVAG.Geltung.ausnahme", tooltip="Dieses Gesetz gilt dafür nicht. Andere Regeln (Straße, Gebäude, Gewerbe, Jugendschutz) bleiben.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40086037/LNO40086037.html", fillcolor="#d0d0d0", peripheries=2];
+  "n-land" [label="Bei der Landesregierung\nschriftlich anmelden,\nspätestens 8 Wochen\nvorher. Umherziehende\nbrauchen dazu eine\nBewilligung.", URL="docs/AustrianLawLean/NOeVAG/Anzeige.html#AustrianLawLean.NOeVAG.Anzeige.anmeldefristTage", tooltip="Bei der Landesregierung schriftlich anmelden, spätestens 8 Wochen vorher. Umherziehende brauchen dazu eine Bewilligung.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40082633/LNO40082633.html", fillcolor="#d0d0d0", peripheries=2];
+  "n-bezirk" [label="Bei der\nBezirkshauptmannschaft\noder dem Magistrat\nanmelden, spätestens 8\nWochen vorher.\nUmherziehende brauchen\ndazu eine Bewilligung.", URL="docs/AustrianLawLean/NOeVAG/Anzeige.html#AustrianLawLean.NOeVAG.Anzeige.anmeldefristTage", tooltip="Bei der Bezirkshauptmannschaft oder dem Magistrat anmelden, spätestens 8 Wochen vorher. Umherziehende brauchen dazu eine Bewilligung.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40082633/LNO40082633.html", fillcolor="#d0d0d0", peripheries=2];
+  "n-gem" [label="Bei der Gemeinde\nschriftlich anmelden,\nspätestens 4 Wochen\nvorher. Umherziehende\nbrauchen dazu eine\nBewilligung.", URL="docs/AustrianLawLean/NOeVAG/Anzeige.html#AustrianLawLean.NOeVAG.Anzeige.anmeldefristTage", tooltip="Bei der Gemeinde schriftlich anmelden, spätestens 4 Wochen vorher. Umherziehende brauchen dazu eine Bewilligung.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40082633/LNO40082633.html", fillcolor="#d0d0d0", peripheries=2];
+  "na" -> "n-aus" [label="ja"];
+  "na" -> "nl" [label="nein"];
+  "nl" -> "n-land" [label="ja"];
+  "nl" -> "nb" [label="nein"];
+  "nb" -> "n-bezirk" [label="ja"];
+  "nb" -> "n-gem" [label="nein"];
+}

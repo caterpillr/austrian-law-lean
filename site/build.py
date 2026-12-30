@@ -310,6 +310,7 @@ DIAGRAMM_SEITEN = [
     ("site/unternehmen-diagramme.md", "diagramme/unternehmen.html"),
     ("site/ruege-diagramm.md", "diagramme/ware-ruegen.html"),
     ("site/buecher-diagramm.md", "diagramme/buecher.html"),
+    ("site/veranstaltung-diagramm.md", "diagramme/veranstaltung.html"),
     ("site/gewerbe-diagramm.md", "diagramme/gewerbe.html"),
     ("site/betriebsanlage-diagramm.md", "diagramme/betriebsanlage.html"),
     ("site/kleinunternehmer-diagramm.md", "diagramme/kleinunternehmer.html"),
