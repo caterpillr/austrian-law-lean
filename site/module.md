@@ -763,6 +763,7 @@
 | [`ASVG/Alterspension253.lean`](AustrianLawLean/ASVG/Alterspension253.lean) | § 253 Abs 1 ASVG (Alterspension) | `asvg_alterspension_alter_und_wartezeit` |
 | [`ASVG/Angehoerige123.lean`](AustrianLawLean/ASVG/Angehoerige123.lean) | § 123 Abs 1 bis 3, 5 bis 11 ASVG (Angehörige), OGH RS0113003 | `asvg_angehoerige_brauchen_inland`, `asvg_pflegende_ab_stufe_drei` |
 | [`ASVG/Anstaltspflege144.lean`](AustrianLawLean/ASVG/Anstaltspflege144.lean) | §§ 144, 145, 148 bis 152 ASVG (Spital, Pflegekostenzuschuss, Hauskrankenpflege), OGH RS0106684, RS0135235, RS0115257 | `asvg_pflegefall_nein`, `asvg_notaufnahme_gleichgestellt`, `asvg_hkp_vier_wochen` |
+| [`ASVG/Anwendungsregeln718.lean`](AustrianLawLean/ASVG/Anwendungsregeln718.lean) | §§ 718, 734, 747, 752, 809 ASVG | `asvg_erstattung_alt`, `asvg_fassung131_ohne_verordnung`, `asvg_telearbeit_zeitraum`, `asvg_impfung747_zeit` |
 | [`ASVG/Arbeitsunfall.lean`](AustrianLawLean/ASVG/Arbeitsunfall.lean) | §§ 175, 176, 177 ASVG, OGH RS0084229, RS0084838, RS0084858, RS0124749, RS0085020, RS0133633 | `arbeitsunfall_gdw`, `privates_wegstueck_ungeschuetzt`, `kinderWeg_ohne_aufsicht`, `verbotswidrig_egal` |
 | [`ASVG/Aufsicht448.lean`](AustrianLawLean/ASVG/Aufsicht448.lean) | §§ 448 bis 456a ASVG | `asvg_au_einspruch_rechtswidrig`, `asvg_au_aufloesung_verwarnungen`, `asvg_au_krankenversicherung_satzung` |
 | [`ASVG/Auftraggeberhaftung67a.lean`](AustrianLawLean/ASVG/Auftraggeberhaftung67a.lean) | §§ 67a bis 67e ASVG (Auftraggeberhaftung bei Bauleistungen) | `asvg_haftungshoechstbetrag67a`, `asvg_befreiung67a` |
@@ -776,6 +777,7 @@
 | [`ASVG/Beitragsgrundlage.lean`](AustrianLawLean/ASVG/Beitragsgrundlage.lean) | §§ 44, 45, 49, 51, 108, 293 ASVG | `ueber_hoechstgrundlage_gleich`, `zwei_jobs_je_einzeln`, `anteile_nie_mehr_als_ganzes` |
 | [`ASVG/BeitragsgrundlageAllaussagen.lean`](AustrianLawLean/ASVG/BeitragsgrundlageAllaussagen.lean) | §§ 45, 51, 108 Abs 3 ASVG (Höchstbeitragsgrundlage und Beiträge für jede Aufwertungszahl und jedes Entgelt) | `hbgFolgejahr_monoton`, `hbgFolgejahr_nie_kleiner`, `hbgFolgejahr_231_sinkt_gdw`, `hbg2027_unter_231_gdw` |
 | [`ASVG/Beitragshaftung67.lean`](AustrianLawLean/ASVG/Beitragshaftung67.lean) | § 67 ASVG (Haftung von Mitdienstgebern, Erwerbern, Nahestehenden und Vertretern) | `asvg_erwerberHaftung67`, `asvg_vertreterHaftung67` |
+| [`ASVG/BeitragsrueckstandCorona733.lean`](AustrianLawLean/ASVG/BeitragsrueckstandCorona733.lean) | §§ 733, 746 ASVG, OGH RS0134278, RS0134282 | `asvg_zinsfrei733_grenzen`, `asvg_anfechtung_nur_abs7bis8c`, `asvg_ief_vier_jahre` |
 | [`ASVG/Beitragssaetze51.lean`](AustrianLawLean/ASVG/Beitragssaetze51.lean) | §§ 51 bis 54 ASVG, VfGH G 219/01, VwGH 2002/08/0248 | `asvg_pauschalbeitrag_summe`, `asvg_zuschuss53b_faelle` |
 | [`ASVG/Beitragszeiten225.lean`](AustrianLawLean/ASVG/Beitragszeiten225.lean) | §§ 224 bis 226 ASVG (Beitragszeiten), OGH RS0083640, RS0126289 | `asvg_beitragszeit_ohne_meldung`, `asvg_freiwillig_zwoelf_monate` |
 | [`ASVG/Bemessung181a.lean`](AustrianLawLean/ASVG/Bemessung181a.lean) | §§ 181a, 182a ASVG, OGH RS0110094, RS0110072 | `asvg_feuerwehr_anderthalb`, `asvg_vierzehntel` |
@@ -861,6 +863,7 @@
 | [`ASVG/Pensionsanpassung2027.lean`](AustrianLawLean/ASVG/Pensionsanpassung2027.lean) | § 823 Abs 1, § 108h Abs 1a ASVG | `an_der_grenze`, `hoechstens_204_44`, `haelfte_bei_stichtag2026` |
 | [`ASVG/Pensionsbonus299a.lean`](AustrianLawLean/ASVG/Pensionsbonus299a.lean) | § 299a ASVG, OGH RS0133765 | `asvg_bonus_40_jahre_hoeher`, `asvg_bonus_monate_deckel`, `asvg_bonus_paar` |
 | [`ASVG/Pensionsinstitut479.lean`](AustrianLawLean/ASVG/Pensionsinstitut479.lean) | §§ 479 bis 489 ASVG, OGH RS0129136 | `asvg_b19_leistungsfaehig`, `asvg_b19_halbe_anpassung`, `asvg_b19_haftung` |
+| [`ASVG/PensionStichtag745.lean`](AustrianLawLean/ASVG/PensionStichtag745.lean) | §§ 726, 736, 745 ASVG, OGH RS0133765 | `asvg_verschont_ohne_bonus`, `asvg_kurzarbeit_rettet_schwerarbeit`, `asvg_bonus726_guenstiger` |
 | [`ASVG/PflegeKindNachtraeglich669.lean`](AustrianLawLean/ASVG/PflegeKindNachtraeglich669.lean) | §§ 669 Abs 3, 688 ASVG (Pflege eines behinderten Kindes nachholen) | `asvg_nachholen_bis_stichtag`, `asvg_nachholen_beitragsgrundlage` |
 | [`ASVG/Pflichtversicherung.lean`](AustrianLawLean/ASVG/Pflichtversicherung.lean) | §§ 4, 5, 7, 18b, 19a ASVG, VwGH Ra 2024/08/0124 | `grenze_genau`, `mehrere_jobs_zusammen`, `lehrling_nie_geringfuegig`, `geringfuegig_antitoton` |
 | [`ASVG/Rehabilitationsgeld143a.lean`](AustrianLawLean/ASVG/Rehabilitationsgeld143a.lean) | §§ 143a bis 143c ASVG (Anspruch, Höhe, Ruhen, Teilrehabilitationsgeld), OGH RS0130706, RS0131769, RS0133427, EuGH C-135/19 | `asvg_rehageld_jahrgang`, `asvg_mindestbetrag_nur_inland` |
@@ -901,7 +904,7 @@
 | [`ASVG/Verwaltungskoerper420.lean`](AustrianLawLean/ASVG/Verwaltungskoerper420.lean) | §§ 418 bis 429, 431 ASVG | `asvg_vk_hauptversammlung_zahl`, `asvg_vk_nie_bei_ausschluss`, `asvg_vk_entsendung_dhondt` |
 | [`ASVG/Verwaltungsverfahren410.lean`](AustrianLawLean/ASVG/Verwaltungsverfahren410.lean) | §§ 409 bis 416 ASVG, OGH RS0106849, RS0000211 | `asvg_zuordnung_bindend`, `asvg_bescheid_auf_verlangen` |
 | [`ASVG/Verwirkung88.lean`](AustrianLawLean/ASVG/Verwirkung88.lean) | §§ 85 bis 88 ASVG (Anfall, Verschollenheit, Verwirkung), OGH RS0134528, RS0113910, RS0118069 | `asvg_verwirkung_strafmass`, `asvg_uv_anfall_zwei_jahre` |
-| [`ASVG/Verzugszinsen59.lean`](AustrianLawLean/ASVG/Verzugszinsen59.lean) | § 59 ASVG (Verzugszinsen) | `asvg_verzugszinsenGeschuldet59`, `asvg_nachsicht59` |
+| [`ASVG/Verzugszinsen59.lean`](AustrianLawLean/ASVG/Verzugszinsen59.lean) | §§ 59, 746 Abs 4 ASVG (Verzugszinsen) | `asvg_verzugszinsenGeschuldet59`, `asvg_nachsicht59`, `asvg_zinssatz746_fenster` |
 | [`ASVG/Vollversicherung4.lean`](AustrianLawLean/ASVG/Vollversicherung4.lean) | §§ 4, 5, 5a, 5b, 6 ASVG | `asvg_zusteller_ab_april_2027`, `asvg_dienstvertrag_schliesst_freien_aus` |
 | [`ASVG/Vorsitz430.lean`](AustrianLawLean/ASVG/Vorsitz430.lean) | §§ 430, 432 bis 437, 441 bis 441g ASVG | `asvg_vs_gleichstand_wechselvorsitz`, `asvg_vs_doppelte_mehrheit`, `asvg_vs_wahl_mehrheit`, `asvg_vs_voranschlag_gleichstand` |
 | [`ASVG/Vorsorge132.lean`](AustrianLawLean/ASVG/Vorsorge132.lean) | §§ 132 bis 132c ASVG (Vorsorge, Jugendlichenuntersuchung, Impfungen), OGH RS0084674 | `asvg_jugendliche_ab_15_bis_18`, `asvg_vorsorge_auch_ohne_versicherung` |

@@ -67,8 +67,7 @@ open ASVG.Kostenerstattung in
 /-- **Frage:** Ich war bei einem Wahlarzt und habe 120 Euro bezahlt. Die Kasse zahlt für dieselbe
     Leistung ihrem Vertragspartner 60 Euro. Bekomme ich 96 Euro (80 Prozent von 120 Euro) zurück?
     **Antwort:** Nein. Die Kasse ersetzt 80 Prozent des Betrags, den sie einem Vertragspartner
-    gezahlt hätte (§ 131 Abs 1 ASVG; für ärztliche Hilfe legt die Satzung die Höhe fest, im Modell
-    mit diesen 80 Prozent angenommen), hier 48 Euro; die Satzungen deckeln die Erstattung außerdem mit dem
+    gezahlt hätte (§ 131 Abs 1 ASVG), hier 48 Euro; die Satzungen deckeln die Erstattung außerdem mit dem
     tatsächlich bezahlten Honorar (hier 120 Euro, also kein Einfluss). Die restlichen 72 Euro tragen Sie
     selbst. -/
 theorem frage_wahlarzt :
