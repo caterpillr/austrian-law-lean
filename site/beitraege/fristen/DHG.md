@@ -1,0 +1,2 @@
+## Arbeit
+| Als Arbeitgeber oder Arbeitnehmer Ersatz, Rückgriff oder Vergütung für einen Schaden bei leichtem Versehen einklagen, nach der Lesart des Modells auch bei entschuldbarer Fehlleistung (nicht bei grobem Versehen und Vorsatz) | 6 Monate | Tag, an dem Sie klagen konnten | nächster Werktag, der 24.12. zählt | Der Anspruch ist erloschen | [§ 6 DHG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12095209/NOR12095209.html) · [Modell](AustrianLawLean/DHG/Fristen.lean) |
