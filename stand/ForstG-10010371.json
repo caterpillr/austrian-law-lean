@@ -30,6 +30,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/ForstG/Bewuchshoehe.lean",
         "AustrianLawLean/ForstG/Wald.lean",
         "AustrianLawLean/ForstG/WaldAllaussagen.lean",
         "AustrianLawLean/ForstG/Waldboden.lean"
