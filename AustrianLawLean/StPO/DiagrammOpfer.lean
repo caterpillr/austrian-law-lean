@@ -84,6 +84,7 @@ structure Lage where
   zeuge : Wertung := .offen
   ersatz : Wertung := .offen
   beweisGeschlossen : Wertung := .offen
+  vorherErklaert : Wertung := .offen
   zuerkannt : Wertung := .offen
   vog : Wertung := .offen
   wegenStrafe : Wertung := .offen
@@ -124,6 +125,7 @@ inductive Blatt where
   | pbVerlangen
   | pbNein
   | pbUnklar
+  | pvErklaert
   | pvSpaet
   | pvJetzt
   | pvSofort
@@ -198,6 +200,7 @@ def p172 : String := "NOR40181047"
 def p87 : String := "NOR40050546"
 def p195 : String := "NOR40267189"
 def p491 : String := "NOR40164043"
+def p366 : String := "NOR40093422"
 def p373a : String := "NOR40093435"
 def v1 : String := "NOR40218026"
 def v7 : String := "NOR40149736"
@@ -234,7 +237,7 @@ def schutzBaum : Baum Lage Blatt :=
 def begleitungBaum : Baum Lage Blatt :=
   jaSonst "u14" "Unter 14 und\nmöglicherweise in der\nsexuellen Selbstbestimmung\nverletzt?" Lage.unter14Sexuell p66b (linkOs `psychosozialJedenfalls)
  (.blatt .pbJedenfalls)
- (Baum.fragen3 "gruppe" "Gewalt, gefährliche\nDrohung, sexuelle Tat,\nausgenützte Abhängigkeit,\nStalking, Verhetzung,\nTerror, Beleidigung oder\nüble Nachrede im Netz,\nAngehörige eines\nTodesopfers, oder als Kind\nZeugin oder Zeuge von\nGewalt?" Lage.gruppe p66b (linkOs `gehoertZurGruppe)
+ (Baum.fragen3 "gruppe" "Gewalt, gefährliche\nDrohung, sexuelle Tat,\nausgenützte Abhängigkeit,\nStalking, Verhetzung oder\nTerror? Im Netz oder per\nTelefon: Cybermobbing,\nBeleidigung, üble Nachrede,\nVerleumdung, Vorwurf einer\nerledigten Straftat?\nAngehörige eines\nTodesopfers? Als Kind\nZeugin oder Zeuge von\nGewalt?" Lage.gruppe p66b (linkOs `gehoertZurGruppe)
  (.blatt .pbVerlangen)
  (neinSonst "zeuge" "Haben Sie als Angehörige\ndie Tat miterlebt, ohne\ndass jemand gestorben ist?" Lage.zeuge p66b (linkOs `gehoertZurGruppe)
  (.blatt .pbNein) (.blatt .pbUnklar))
@@ -243,7 +246,8 @@ def begleitungBaum : Baum Lage Blatt :=
 def privatBaum : Baum Lage Blatt :=
   Baum.fragen3 "ersatz" "Wollen Sie Schadenersatz\noder Schmerzengeld im\nStrafverfahren?" Lage.ersatz p67 (linkR `zurueckweisung)
  (Baum.fragen3 "schluss" "Ist das Beweisverfahren in\nder Hauptverhandlung schon\ngeschlossen?" Lage.beweisGeschlossen p67 (linkR `zurueckweisung)
- (.blatt .pvSpaet) (.blatt .pvJetzt) (.blatt .pvSofort)) (.blatt .pvNein) (.blatt .pvSofort)
+ (Baum.fragen3 "erklaert" "Haben Sie sich schon vorher\nals Privatbeteiligte\nerklärt und die Höhe\ngenannt?" Lage.vorherErklaert p67 (linkR `zurueckweisung)
+ (.blatt .pvErklaert) (.blatt .pvSpaet) (.blatt .pvSofort)) (.blatt .pvJetzt) (.blatt .pvSofort)) (.blatt .pvNein) (.blatt .pvSofort)
 
 def vorschussBaum : Baum Lage Blatt :=
   Baum.fragen3 "zuerkannt" "Wurde Ihnen Ersatz wegen\nTod, Verletzung, Krankheit\noder Vermögensschaden\nrechtskräftig zugesprochen\n(Urteil oder anderer\nExekutionstitel)?" Lage.zuerkannt p373a (linkVs `vorschussGewaehrbar)
@@ -299,7 +303,7 @@ def fristBaum : Baum Lage Blatt :=
 
 def pauschaleBaum : Baum Lage Blatt :=
   jaSonst "ab2013" "Wurde die Tat ab dem\n1. April 2013 begangen?" Lage.tatAb2013 v6a (linkVl `pauschaleCent)
- (Baum.fragen3 "dauer" "Schwere Dauerfolgen für\nlange Zeit (etwa Sehen,\nHören, Sprache, Fort-\npflanzung, Entstellung,\nschweres Leiden, Siechtum,\nBerufsunfähigkeit)?" Lage.dauerfolgen v6a (linkVl `pauschaleCent)
+ (Baum.fragen3 "dauer" "Für immer oder lange Zeit:\nSehen, Hören, Sprache oder\nFortpflanzung verloren oder\nschwer geschädigt, erhebliche\nVerstümmelung, auffallende\nVerunstaltung, Verletzung der\nGenitalien mit bleibenden\nFolgen, schweres Leiden,\nSiechtum oder\nBerufsunfähigkeit?" Lage.dauerfolgen v6a (linkVl `pauschaleCent)
  (Baum.fragen3 "pflege" "Pflegegeld ab Stufe 5\ndeswegen?" Lage.pflege5 v6a (linkVl `pauschaleCent)
  (.blatt .p12) (.blatt .p8k) (.blatt .pUnklar)) (Baum.fragen3 "schwer" "Schwere Verletzung, oder\nlänger als 24 Tage krank\n(auch seelisch) oder\narbeitsunfähig?" Lage.schwer v6a (linkVl `pauschaleCent)
  (Baum.fragen3 "lang" "Dauert die Folge länger\nals 3 Monate?" Lage.laenger3 v6a (linkVl `pauschaleCent)
@@ -319,15 +323,16 @@ def Blatt.kasten : Blatt → Kasten
   | .unklarSchutz => ⟨"k-unklar-schutz", "Offen. Sprechen Sie mit der\nPolizei oder einer\nOpferschutzeinrichtung, ob\nein Verbot oder eine\neinstweilige Verfügung\npasst.", .ende, e382c, linkEo `hoechstdauerMonate⟩
   | .pbJedenfalls => ⟨"k-pb-u14", "Sie haben jedenfalls\nAnspruch auf psychosoziale\nProzessbegleitung.\nVerlangen Sie auch die\njuristische, soweit nötig.\nEine Opferschutzeinrichtung\nhilft. Für Anspruchs-\nberechtigte kostenlos\n(Auskunft des\nBundeskanzleramts).", .ende, p66b, linkOs `psychosozialJedenfalls⟩
   | .pbVerlangen => ⟨"k-pb", "Verlangen Sie psychosoziale\nund juristische\nProzessbegleitung, am\nbesten schon vor der ersten\nEinvernahme. Sie wird\ngewährt, soweit sie zur\nWahrung Ihrer Rechte nötig\nist. Für Anspruchs-\nberechtigte kostenlos\n(Auskunft des\nBundeskanzleramts).", .ende, p66b, linkOs `prozessbegleitungZuGewaehren⟩
-  | .pbNein => ⟨"k-pb-nein", "Keine Prozessbegleitung\nnach diesen Fragen. Im\nZweifel trotzdem fragen.\nAls Privatbeteiligte kann\nVerfahrenshilfe möglich\nsein (Bild 4).", .ende, p67, linkOs `gehoertZurGruppe⟩
+  | .pbNein => ⟨"k-pb-nein", "Keine Prozessbegleitung\nnach diesen Fragen. Im\nZweifel trotzdem fragen.\nAls Privatbeteiligte kann\nVerfahrenshilfe möglich\nsein (Bild 4).", .ende, p66b, linkOs `gehoertZurGruppe⟩
   | .pbUnklar => ⟨"k-pb-unklar", "Offen. Fragen Sie bei einer\nOpferschutzeinrichtung und\nverlangen Sie die\nProzessbegleitung trotzdem.", .ende, p66b, linkOs `gehoertZurGruppe⟩
-  | .pvSpaet => ⟨"k-pv-spaet", "Im Strafverfahren zu spät.\nAnsprüche nur noch mit\nKlage beim Zivilgericht.\nSofort beraten lassen und\nrasch klagen: Verjährung\nbeachten.", .ende, p67, linkR `zurueckweisung⟩
+  | .pvErklaert => ⟨"k-pv-erklaert", "Rechtzeitig. Das\nGericht entscheidet\nmit dem Urteil. Bei\nFreispruch, oder wenn\nes Sie auf den\nZivilweg verweist:\nsofort beraten lassen\nund rasch klagen.", .ende, p366, linkR `zurueckweisung⟩
+  | .pvSpaet => ⟨"k-pv-spaet", "Im Strafverfahren zu\nspät. Ansprüche nur\nnoch mit Klage beim\nZivilgericht. Sofort\nberaten lassen und\nrasch klagen:\nVerjährung beachten.", .ende, p67, linkR `zurueckweisung⟩
   | .pvJetzt => ⟨"k-pv-jetzt", "Erklären Sie sich jetzt als\nPrivatbeteiligte: bei\nPolizei oder\nStaatsanwaltschaft, nach\nder Anklage beim Gericht.\nHöhe spätestens bis zum\nSchluss des Beweis-\nverfahrens nennen.\nJederzeit zurückziehbar.\nOhne juristische Prozess-\nbegleitung: Verfahrenshilfe\n(Anwalt ohne Kosten), wenn\nnötig und Sie ihn nicht\nbezahlen können. Verweist\ndas Gericht Sie auf den\nZivilweg: rasch klagen.", .ende, p67, linkR `zurueckweisung⟩
-  | .pvSofort => ⟨"k-pv-sofort", "Offen, ob noch Zeit ist:\nErklären Sie sich sofort\nals Privatbeteiligte und\nnennen Sie die Höhe. Fragen\nSie beim Gericht nach.", .ende, p67, linkR `zurueckweisung⟩
-  | .pvNein => ⟨"k-pv-nein", "Ohne Erklärung bekommen Sie\nim Strafverfahren keinen\nErsatz. Nicht warten: Das\nVerfahren kann ohne\nVerhandlung enden\n(Diversion, Einstellung,\nStrafverfügung).", .ende, p67, linkR `zurueckweisung⟩
+  | .pvSofort => ⟨"k-pv-sofort", "Offen, ob noch Zeit ist:\nErklären Sie sich sofort\nals Privatbeteiligte und\nnennen Sie die Höhe.\nFragen Sie beim Gericht\nnach.", .ende, p67, linkR `zurueckweisung⟩
+  | .pvNein => ⟨"k-pv-nein", "Ohne Erklärung\nbekommen Sie im\nStrafverfahren keinen\nErsatz. Nicht warten:\nDas Verfahren kann\nohne Verhandlung enden\n(Diversion,\nEinstellung,\nStrafverfügung).", .ende, p67, linkR `zurueckweisung⟩
   | .vsVog => ⟨"k-vs-vog", "Kein Vorschuss, soweit\nIhnen Hilfe nach dem\nVerbrechensopfergesetz\nzusteht (Bilder 9 bis 12).", .ende, p373a, linkVs `vorschussGewaehrbar⟩
-  | .vsAntrag => ⟨"k-vs-antrag", "Beantragen Sie beim\nVorsitzenden des\nStrafgerichts einen\nVorschuss des Bundes. Er\nist möglich, wenn die\nZahlung offenbar an der\nStrafe scheitert. Kein\nVorschuss, wenn Ihnen das\nHinnehmen offenbar zumutbar\nist oder ein Dritter\nzahlen muss; höchstens,\nwas ohne Strafvollzug in\n1 Jahr gezahlt worden wäre.", .ende, p373a, linkVs `vorschussGewaehrbar⟩
-  | .vsZivil => ⟨"k-vs-exek", "Kein Vorschuss. Haben Sie\nein Urteil, treiben Sie das\nGeld damit ein (Exekution).\nSonst lassen Sie prüfen,\nwie Sie Ersatz bekommen.", .ende, p373a, linkVs `vorschussGewaehrbar⟩
+  | .vsAntrag => ⟨"k-vs-antrag", "Beantragen Sie beim\nVorsitzenden des\nStrafgerichts einen\nVorschuss des Bundes. Er\nist möglich, wenn die\nZahlung offenbar an der\nStrafe scheitert. Kein\nVorschuss, wenn Ihnen das\nHinnehmen offenbar zumutbar\nist, bei Gründen wie in\nBild 10 oder soweit ein\nDritter zahlen muss (außer\ndas durchzusetzen ist\nunzumutbar oder offenbar\naussichtslos). Höchstens,\nwas ohne Strafvollzug in\n1 Jahr gezahlt worden wäre.", .ende, p373a, linkVs `vorschussGewaehrbar⟩
+  | .vsZivil => ⟨"k-vs-exek", "Derzeit kein Vorschuss. Ist\ndas Urteil noch nicht\nrechtskräftig: danach noch\neinmal prüfen. Ist es\nrechtskräftig, treiben Sie\ndas Geld damit ein\n(Exekution). Sonst lassen\nSie prüfen, wie Sie Ersatz\nbekommen.", .ende, p373a, linkVs `vorschussGewaehrbar⟩
   | .vsUnklar => ⟨"k-vs-unklar", "Offen. Stellen Sie den\nAntrag, wenn die Strafe das\nZahlen verhindern könnte,\nund lassen Sie sich\nberaten.", .ende, p373a, linkVs `vorschussGewaehrbar⟩
   | .freiAmts => ⟨"k-frei-amts", "Sie werden von selbst\nverständigt, wenn der\nBeschuldigte aus der\nUntersuchungshaft\nfreikommt. Verlangen Sie\ndazu die Verständigung über\nFlucht und Entlassung aus\nder Strafhaft.", .ende, p172, linkOs `besondersSchutzbeduerftig⟩
   | .freiAntrag => ⟨"k-frei-antrag", "Beantragen Sie die\nVerständigung über die\nFreilassung, Flucht und\nEntlassung. Sonst erfahren\nSie davon vielleicht\nnichts.", .ende, p172, linkOs `besondersSchutzbeduerftig⟩
@@ -351,10 +356,10 @@ def Blatt.kasten : Blatt → Kasten
   | .fristGut => ⟨"k-frist-gut", "Antrag beim\nSozialministeriumservice\nstellen, spätestens 3 Jahre\nnach Verletzung oder Tod.\nLeistungen dann ab dem\nMonat, in dem die\nVoraussetzungen erfüllt\nsind.", .ende, v10, linkVt `beginn⟩
   | .fristSpaet => ⟨"k-frist-spaet", "Trotzdem beantragen: Die\nmeisten Leistungen gibt es\ndann erst ab dem Monat nach\ndem Antrag. Die Pauschale\nund die Bestattungskosten\nsind dann in der Regel\nverloren. Die Kosten für\nPsychotherapie sind ohne\nFrist.", .ende, v10, linkVt `beginn⟩
   | .fristKind => ⟨"k-frist-kind", "War das Opfer bei der Tat\nminderjährig: Die Pauschale\ngeht noch bis 3 Jahre nach\nEnde des Strafverfahrens,\nwenn die schwere Verletzung\nbestätigt ist. Andere\nLeistungen: 3 Jahre ab\nVerletzung oder Tod.\nSofort beantragen.", .ende, v10, linkVt `beginn⟩
-  | .p12 => ⟨"k-p12", "Einmalig\n12 000 Euro.", .ende, v6a, linkVl `pauschaleCent⟩
-  | .p8k => ⟨"k-p8", "Einmalig\n8 000 Euro.", .ende, v6a, linkVl `pauschaleCent⟩
-  | .p4 => ⟨"k-p4", "Einmalig\n4 000 Euro.", .ende, v6a, linkVl `pauschaleCent⟩
-  | .p2 => ⟨"k-p2", "Einmalig\n2 000 Euro.", .ende, v6a, linkVl `pauschaleCent⟩
+  | .p12 => ⟨"k-p12", "Einmalig\n12 000 Euro,\nwenn auch die\nBilder 9 bis 11\npassen.", .ende, v6a, linkVl `pauschaleCent⟩
+  | .p8k => ⟨"k-p8", "Einmalig\n8 000 Euro,\nwenn auch die\nBilder 9 bis 11\npassen.", .ende, v6a, linkVl `pauschaleCent⟩
+  | .p4 => ⟨"k-p4", "Einmalig\n4 000 Euro,\nwenn auch die\nBilder 9 bis 11\npassen.", .ende, v6a, linkVl `pauschaleCent⟩
+  | .p2 => ⟨"k-p2", "Einmalig\n2 000 Euro,\nwenn auch die\nBilder 9 bis 11\npassen.", .ende, v6a, linkVl `pauschaleCent⟩
   | .pKeine => ⟨"k-p0", "Keine Pauschale nach\ndiesen Fragen. Heil-\nbehandlung kann\nzustehen. Im Zweifel\ntrotzdem beantragen.", .ende, v6a, linkVl `pauschaleCent⟩
   | .pUnklar => ⟨"k-p-unklar", "Offen. Antrag\nstellen, Befunde\nbeilegen.", .ende, v6a, linkVl `pauschaleCent⟩
   | .evPrivat => ⟨"k-ev-p", "Beantragen Sie beim\nBezirksgericht an Ihrem\nWohnort eine Verfügung zum\nSchutz der Privatsphäre\n(§ 382d EO): etwa Kontakt-,\nVerfolgungs- oder\nVeröffentlichungsverbot,\nbis 1 Jahr. Voraussetzung\nist ein Anspruch auf\nUnterlassung.", .ende, e382d, linkEo `hoechstdauerMonate⟩
@@ -457,11 +462,12 @@ theorem begleitung_wie_modell (g : Prozessbegleitungsgruppe) (sexuell : Bool) (a
     simp [begleitungBaum, jaSonst, neinSonst, Baum.fragen3, auswerten, Frage.dreifach, drei, Wertung.ofBool, stelle, ha,
       Grundlagen.Wertung.Wertung.und, StPO.Verfahrensstellen.vonWertungHinreichend]
 
-/-- **Satz (§ 67 Abs 3 und 4 StPO):** Nach dem Schluss des Beweisverfahrens weist das Modell die Erklärung als verspätet zurück, und Bild 4 sagt ‚zu spät‘. -/
+/-- **Satz (§ 67 Abs 3 und 4 StPO):** Nach dem Schluss des Beweisverfahrens weist das Modell die Erklärung als verspätet zurück, und Bild 4 sagt ‚zu spät‘, außer sie war schon vorher da. -/
 theorem beweisverfahren_wie_modell :
     zurueckweisung false false .beweisverfahrenGeschlossen true = some .verspaetet ∧
     zurueckweisung false true .beweisverfahren true = none ∧
-    auswerten { ersatz := .ja, beweisGeschlossen := .ja } privatBaum = .pvSpaet ∧
+    auswerten { ersatz := .ja, beweisGeschlossen := .ja, vorherErklaert := .nein } privatBaum = .pvSpaet ∧
+    auswerten { ersatz := .ja, beweisGeschlossen := .ja, vorherErklaert := .ja } privatBaum = .pvErklaert ∧
     auswerten { ersatz := .ja, beweisGeschlossen := .nein } privatBaum = .pvJetzt := by
   decide
 
@@ -510,7 +516,7 @@ theorem zahlen_wie_modell :
 /-! ## Erreichbarkeit und Zeichnung -/
 
 /-- **Satz:** Jedes Ergebnis steht in einem Bild. -/
-theorem jedes_blatt : (baeume.flatMap Baum.blaetter).eraseDups.length = 54 := by
+theorem jedes_blatt : (baeume.flatMap Baum.blaetter).eraseDups.length = 55 := by
   decide +kernel
 
 /-- **Satz:** Alle zwölf Bilder sind wohlgeformt, verlinkt, und kein ‚Offen‘-Kasten liegt nur hinter einem nicht gezeichneten Pfeil. -/

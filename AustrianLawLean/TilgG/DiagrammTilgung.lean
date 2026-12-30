@@ -29,9 +29,12 @@ StPO § 491 (`NOR40164043`).
 
 ## Lesarten und Offenes
 
-* **§ 4a Abs 4a:** Der Absatz sagt nur, dass eine verlängerte Frist die Tilgung anderer Urteile weder hindert noch verlängert. Ob
-  andere Urteile die verlängerte Frist des Sexualurteils selbst verlängern, sagt er anders als Abs 4 (Unterbringung) nicht. Das
-  Modell `TilgG.Tilgungsfrist.eigenstaendig` rechnet es eigenständig; Bild 5 sagt ‚offen‘.
+* **§ 4 Abs 4a:** Der Absatz nimmt nach dem Wortlaut nur die **Verlängerung** aus: Sie hindert die Tilgung anderer Urteile weder,
+  noch verlängert sie deren Frist. Ob das Sexualurteil im Übrigen (Grundfrist, Strafe, Zahl) nach Abs 1 und 2 mit den anderen
+  gemeinsam getilgt wird, sagt er anders als Abs 4 (Unterbringung) nicht. Die Erläuterungen (AB 106 BlgNR XXIV. GP zu Art VIII
+  Z 1) sprechen von einer Klarstellung „in Anlehnung“ an die Unterbringung; „Mehrfachverurteilungen“ wegen Sexualstraftaten
+  sollen „hievon jedoch ausgenommen sein“. Das Modell `TilgG.Tilgungsfrist.eigenstaendig` rechnet jedes solche Urteil
+  eigenständig (Lesart); Bild 5 sagt ‚offen‘ und rät, mit der gemeinsamen Tilgung zu rechnen.
 * **Unterbringung und Schuldspruch ohne Strafe zusammen** (§ 3 Abs 1 Z 1 und 4): Das Modell rechnet 3 Jahre, Bild 4 fragt die
   Unterbringung zuerst und sagt 15 Jahre, die längere, sichere Seite; `dauer_wie_modell` schließt diesen Fall aus.
 * **‚Weiß nicht‘** ist eine eigene Antwort mit ‚Offen‘-Kasten oder geht auf die strengere Seite (‚getilgt‘, ‚beschränkt‘, Datum vor
@@ -85,7 +88,6 @@ structure Lage where
   unterbringungDabei : Wertung := .offen
   sexualDabei : Wertung := .offen
   weitereNachUnterbringung : Wertung := .offen
-  weitereAndere : Wertung := .offen
   kurz : Wertung := .offen
   -- Bilder 6 und 7
   getilgt : Wertung := .offen
@@ -105,7 +107,7 @@ inductive Blatt where
   -- Bilder 3 und 4
   | weiterGrund | sexualDoppelt | sexualHalb | j15 | j3 | jugend5 | j15h | j10 | j5 | unklarDauer
   -- Bild 5
-  | getrennt | eineStrafe | eigen | nurKurze | gemeinsam | unklarMehrere
+  | getrennt | eineStrafe | eigen | sexualOffen | nurKurze | gemeinsam | unklarMehrere
   -- Bilder 6 und 7
   | getilgtKein | besondereDrin | mehrereRechnen | weiterBesch | sofortNicht | spaeterNicht | nochDrin | immerDrin | unklarBesch
   -- Bild 8
@@ -183,16 +185,11 @@ def kurzBaum : Baum Lage Blatt :=
   .fragen2 "kurz" "Haben alle (übrigen) Urteile\nbis auf eines je Urteil Haft\nund Ersatzhaft zusammen\nhöchstens 1 Monat?" Lage.kurz p4 (linkT `geringfuegig) .unklarMehrere
     (.blatt .nurKurze) (.blatt .gemeinsam)
 
-/-- Nach einem Sexualurteil, das für sich läuft, bleiben die übrigen gemeinsam. -/
-def weitereBaum : Baum Lage Blatt :=
-  .fragen2 "weitere" "Jedes solche Sexualurteil\nläuft für sich (Bilder 3, 4).\nBleiben noch 2 oder mehr\nandere Urteile?" Lage.weitereAndere p4 (linkT `eigenstaendig) .unklarMehrere
-    kurzBaum (.blatt .eigen)
-
-/-- Die Frage nach einem Sexualurteil, das für sich läuft. -/
+/-- Die Frage nach einem Sexualurteil mit verlängerter Frist: Ob es für sich läuft, ist offen (§ 4 Abs 4a). -/
 def sexualDabeiBaum : Baum Lage Blatt :=
   .fragen2 "eigens" "Ist ein Sexualurteil mit\nunbedingter Haft dabei?" Lage.sexualDabei p4a (linkT `eigenstaendig) .unklarMehrere
-    (jaSonst "altm" "Wurde es vor dem 1. Juni 2009\nausgesprochen?" Lage.vorJuni2009 p9 (linkT `vorJuni2009Festgestellt)
-      kurzBaum weitereBaum)
+    (jaSonst "altm" "Wurde es (bei mehreren:\njedes) vor dem 1. Juni 2009\nausgesprochen?" Lage.vorJuni2009 p9 (linkT `vorJuni2009Festgestellt)
+      kurzBaum (.blatt .sexualOffen))
     kurzBaum
 
 def mehrereBaum : Baum Lage Blatt :=
@@ -238,7 +235,7 @@ def angebenBaum : Baum Lage Blatt :=
 /-! ## Die Texte -/
 
 def Blatt.kasten : Blatt → Kasten
-  | .keineVorstrafe => ⟨"k-keine", "Keine Vorstrafe nach dem\nTilgungsgesetz.\nVerwaltungsstrafe: meist 5\nJahre nach Rechtskraft\ngetilgt. Finanzstrafe vom\nAmt: eigene Fristen.\nDiversion ist kein Urteil.", .ende, "NOR40205659", linkT `Verurteilung⟩
+  | .keineVorstrafe => ⟨"k-keine", "Keine Vorstrafe nach dem\nTilgungsgesetz.\nVerwaltungsstrafe: meist 5\nJahre nach Rechtskraft\ngetilgt. Finanzstrafe vom\nAmt: eigene Fristen.\nDiversion ist kein Urteil.", .ende, p1, linkT `Verurteilung⟩
   | .nieGetilgt => ⟨"k-nie", "Wird nicht getilgt.\nLebenslang: nie, auch kein\nanderes Urteil.\nSexualstraftat über 5 Jahre:\naußer das Gericht erklärt sie\nauf Antrag für tilgbar\n(frühestens 15 Jahre nach\nFristbeginn). Ob dann andere\nUrteile stehen bleiben, ist\noffen. Vor dem 1. Juni 2009\nausgesprochen: Dann gilt das\nfür Sexualstraftaten nicht.", .ende, p5, linkT `untilgbar⟩
   | .weiterBeginn => ⟨"k-weiter2", "Weiter mit Bild 2: Wann\nbeginnt die Frist?", .ende, p2, linkT `beginn⟩
   | .auslandUrteil => ⟨"k-ausland", "Zählt wie ein Urteil hier,\nwenn die Tat auch hier\ngerichtlich strafbar ist und\ndas Verfahren fair war (Art 6\nEMRK). Frist ab Rechtskraft\nplus Strafdauer (Länge: Bild\n3, mehrere: Bild 5). Dort\ngetilgt und mit öffentlicher\nUrkunde bescheinigt: auch\nhier getilgt, nicht bei\nSexualstraftaten. Sonst\noffen: Rechtsberatung.", .ende, p7, linkT `auslandBeginn⟩
@@ -258,12 +255,13 @@ def Blatt.kasten : Blatt → Kasten
   | .unklarDauer => ⟨"k-unklar2", "Offen. Rechnen Sie mit der\nlängsten Frist, die in Frage\nkommt, und lassen Sie das\nUrteil prüfen.", .ende, p3, linkT `basisJahre⟩
   | .getrennt => ⟨"k-getrennt", "Jedes Urteil für sich: Bilder\n3 und 4.", .ende, p4, linkT `vorherUngetilgt⟩
   | .eineStrafe => ⟨"k-eine", "Diese zwei zählen wie ein\nUrteil: Frist nach der Summe\nder Strafen (Bilder 3, 4). Gibt es\nweitere Urteile, rechnen Sie\ndie zwei als eines und gehen\ndieses Bild noch einmal durch.", .ende, p4, linkT `gemeinsamesEnde⟩
-  | .eigen => ⟨"k-eigen", "Jedes Urteil für sich: Bilder\n3 und 4. Bei einem\nSexualurteil ist offen, ob die\nanderen seine Frist\nverlängern: Rechtsberatung.", .ende, p4a, linkT `eigenstaendig⟩
+  | .eigen => ⟨"k-eigen", "Jedes Urteil für sich: Bilder\n3 und 4.", .ende, p4, linkT `eigenstaendig⟩
+  | .sexualOffen => ⟨"k-sexoffen", "Offen. Nur die längere Frist\ndes Sexualurteils (Bild 3)\nhält andere Urteile nicht\nauf. Ob sonst alle nur\ngemeinsam getilgt werden, ist\nnicht geklärt; mehrere\nSexualurteile wohl nur\ngemeinsam. Rechnen Sie\nvorsichtshalber mit\n‚gemeinsam‘ und lassen Sie\ndas Datum ausrechnen. Bis\ndahin gilt nichts als\ngetilgt.", .ende, p4, linkT `eigenstaendig⟩
   | .nurKurze => ⟨"k-kurz", "Die kurzen verlängern nichts,\nund ihre Frist wird nicht\nverlängert. Getilgt wird aber\nerst gemeinsam, wenn die\nletzte Einzelfrist abgelaufen\nist (Bild 3, 4 je Urteil).", .ende, p4, linkT `gemeinsamesEnde⟩
   | .gemeinsam => ⟨"k-gemeinsam", "Alle ungetilgten gemeinsam:\nFrist nach der Summe der\nStrafen, aber mindestens so\nviele Jahre länger als die\nspäteste Einzelfrist, wie\nUrteile über 1 Monat da sind\n(das neue mitgezählt). Datum\nausrechnen lassen.", .ende, p4, linkT `fristLange⟩
   | .unklarMehrere => ⟨"k-unklar3", "Offen. Rechnen Sie nicht\nselbst: Holen Sie alle\nUrteile und eine\nBeratung. Bis dahin gilt\nnichts als getilgt.", .ende, p4, linkT `tilgungsende⟩
   | .getilgtKein => ⟨"k-getilgt", "Steht in keiner\nBescheinigung, auch nicht in\neiner besonderen.", .ende, p1, linkA `getilgt_nie_in_bescheinigung⟩
-  | .besondereDrin => ⟨"k-bes", "Kinder und Pflege:\nSexualstraftaten stehen\ndrin. Terror-Bescheinigung:\nTerror- und staatsfeindliche\nDelikte. Auch bei nur\nbeschränkter Auskunft. Dazu\nbestimmte Weisungen und\nVerbote.", .ende, "NOR40270701", linkA `besondere_bescheinigung_ignoriert_beschraenkung⟩
+  | .besondereDrin => ⟨"k-bes", "Kinder und Pflege:\nSexualstraftaten stehen\ndrin. Terror-Bescheinigung:\nTerror- und staatsfeindliche\nDelikte, Völkermord,\nVerbrechen gegen die\nMenschlichkeit,\nKriegsverbrechen. Auch bei nur\nbeschränkter Auskunft. Dazu\nbestimmte Weisungen und\nVerbote.", .ende, "NOR40270701", linkA `besondere_bescheinigung_ignoriert_beschraenkung⟩
   | .mehrereRechnen => ⟨"k-mehr", "Nur verborgen, wenn jedes\neinzeln nach Bild 7 verborgen\nwäre (auch die 3 Jahre\nWartezeit), es höchstens 4\nsind und alle zusammen\nhöchstens 9 Monate (alle\nTaten vor 21: 18 Monate). Im\nZweifel: steht drin.", .ende, p6, linkA `alles_oder_nichts⟩
   | .weiterBesch => ⟨"k-weiter6", "Weiter mit Bild 7.", .ende, p6, linkA `beschraenktImRegister⟩
   | .sofortNicht => ⟨"k-sofort", "Steht nicht in der normalen\nBescheinigung, ab\nRechtskraft. Getilgt ist es\ndamit nicht.", .ende, p6, linkA `kleine_strafe_sofort_beschraenkt⟩
@@ -513,7 +511,7 @@ theorem mehrere_jedes_blatt :
       { vorherGetilgt := .offen } ].map (auswerten · mehrereBaum) =
     [.getrennt, .eineStrafe, .eigen, .gemeinsam, .nurKurze, .gemeinsam, .unklarMehrere] ∧
     auswerten ({ vorherGetilgt := .nein, zusatz := .nein, unterbringungDabei := .ja, weitereNachUnterbringung := .ja,
-                 sexualDabei := .ja, vorJuni2009 := .nein, weitereAndere := .nein } : Lage) mehrereBaum = .eigen := by
+                 sexualDabei := .ja, vorJuni2009 := .nein } : Lage) mehrereBaum = .sexualOffen := by
   decide +kernel
 
 /-- **Satz:** Jedes Ergebnis der Bilder 6 und 7 ist erreichbar. -/

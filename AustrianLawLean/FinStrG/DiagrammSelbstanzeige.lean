@@ -138,7 +138,7 @@ def sperrBaum : Baum Lage Blatt :=
   .fragen3 "frisch" "Wurden Sie auf frischer Tat\nertappt?" Lage.frisch p29 (linkS `ergebnis)
  (.blatt .spaetFrisch)
  (.fragen3 "verfolg" "Gab es wegen der Tat schon\neine Amtshandlung gegen\nSie, Beteiligte oder\nHehler als Verdächtige?" Lage.verfolgung p14 (linkS `verfolgungVorher)
- (.blatt .spaetVerfolg) (.fragen3 "entdeckt" "War die Tat schon zum Teil\nentdeckt und Sie wussten\ndas? Zoll: auch wenn die\nEntdeckung gleich\nbevorstand." Lage.entdeckt p29 (linkS `ergebnis)
+ (.blatt .spaetVerfolg) (.fragen3 "entdeckt" "War die Tat schon ganz oder\nzum Teil entdeckt und Sie\nwussten das? Zoll: auch wenn die\nEntdeckung gleich\nbevorstand." Lage.entdeckt p29 (linkS `ergebnis)
  (.blatt .spaetEntdeckt) (.fragen3 "zweite" "Schon einmal Selbstanzeige\nfür dieselbe Abgabe und\ndenselben Zeitraum, auch\nwenn es um einen anderen\nBetrag ging? (nicht nur\nVorauszahlungen)" Lage.zweite p29 (linkS `ergebnis)
  (.blatt .spaetZweit) (.blatt .weiter3) (.blatt .unklarSpaet)) (.blatt .unklarSpaet)) (.blatt .unklarSpaet))
  (.blatt .unklarSpaet)
@@ -179,8 +179,8 @@ def verjBaum : Baum Lage Blatt :=
 /-! ## Die Texte -/
 
 def Blatt.kasten : Blatt → Kasten
-  | .kein29 => ⟨"k-kein29", "Keine Straffreiheit: Für\ndiese Meldungen gibt es\nkeine Selbstanzeige.\nTrotzdem mit Verteidigung\nsprechen.", .ende, p49b, linkO `selbstanzeigeregel⟩
-  | .jahrVorbei => ⟨"k-jahr", "Zu spät: Mehr als ein Jahr\nnach Fristende macht eine\nSelbstanzeige hier nicht\nstraffrei. Die Meldung\ntrotzdem nachholen, vorher\nmit der Verteidigung\nbesprechen.", .ende, p49a, linkO `selbstanzeigeregel⟩
+  | .kein29 => ⟨"k-kein29", "Keine Straffreiheit: Für\ndiese Meldungen gibt es\nkeine Selbstanzeige. Haben\nSie auch Steuer zu wenig\ngezahlt, kann sie dafür noch\nwirken: weiter mit Bild 2.\nVorher mit Verteidigung\nsprechen.", .ende, p49b, linkO `selbstanzeigeregel⟩
+  | .jahrVorbei => ⟨"k-jahr", "Zu spät (§§ 49a und 49e\nFinStrG): Mehr als ein Jahr\nnach Fristende macht eine\nSelbstanzeige hier nicht\nstraffrei. Die Meldung\ntrotzdem nachholen, vorher\nmit der Verteidigung\nbesprechen.", .ende, p49a, linkO `selbstanzeigeregel⟩
   | .unklarArt => ⟨"k-unklar-art", "Offen. Klären Sie zuerst,\nwelche Meldung es war. Bis\ndahin nicht auf\nStraffreiheit verlassen.\nVorher Steuerberatung oder\nVerteidigung.", .ende, p29, linkO `selbstanzeigeregel⟩
   | .leicht => ⟨"k-leicht", "War es wirklich nur ein\nleichtes Versehen, liegt\nkeine Hinterziehung oder\ngrob fahrlässige Verkürzung\nvor. Die Steuer bleibt\ngeschuldet. Melden Sie\nvollständig, nennen Sie die\nPersonen und zahlen Sie\ninnerhalb eines Monats, wie\nbei einer Selbstanzeige.\nVorher beraten lassen.", .ende, p8, linkS `ergebnis⟩
   | .weiter2 => ⟨"k-weiter2", "Weiter mit Bild 2: Ist es\nschon zu spät?", .ende, p29, linkS `ergebnis⟩
