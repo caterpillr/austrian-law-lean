@@ -10,8 +10,9 @@ import AustrianLawLean.GewO.Anzeigen345
 
 Sechs Bilder: (1) ob eine neue Anlage eine Genehmigung braucht (§§ 74, 76b GewO, 2. Genehmigungsfreistellungsverordnung), (2) Übernahme (§ 80), (3) Änderung (§§ 80a, 81), (4) welches Verfahren (§ 359b), (5) ab wann
 man bauen und betreiben darf (§ 78), (6) der Gastgarten (§ 76a). Fassung: RIS, Stand 30. Dezember 2026: § 74 (`NOR40194277`), § 76a (`NOR40263413`), § 76b (`NOR40281318`), § 78 (`NOR40150218`),
-§ 80 (`NOR40281311`), § 80a (`NOR40281319`), § 81 (`NOR40277601`), § 345 (`NOR40263419`), § 359b (`NOR40254243`), § 366 (`NOR40281314`); Verordnung § 1 (`NOR40204703`), § 2 (`NOR40204704`).
-Am 1. Jänner 2027 sind alle gelesenen Bestimmungen unverändert.
+§ 80 (`NOR40281311`), § 80a (`NOR40281319`), § 81 (`NOR40277601`), § 345 (`NOR40263419`), § 358 (`NOR40172646`), § 359b (`NOR40254243`), § 366 (`NOR40281314`); Verordnung § 1 (`NOR40204703`), § 2 (`NOR40204704`).
+Am 1. Jänner 2027 sind alle gelesenen Bestimmungen unverändert. Anhang 1 Z 16 lit c und Z 17 lit c EABG (BGBl. I Nr. 47/2026, `NOR40278923`), auf die § 80a Abs 1 schon
+verweist, treten selbst erst am 1. Jänner 2027 in Kraft und wurden in dieser Fassung gelesen.
 
 ## Befunde
 
@@ -21,8 +22,10 @@ Am 1. Jänner 2027 sind alle gelesenen Bestimmungen unverändert.
 ## Zweifel
 
 * **§ 78 im vereinfachten Verfahren:** § 359b Abs 4 lässt den Bescheid als Genehmigungsbescheid gelten; das Bild wendet § 78 deshalb auch auf ihn an. Rechtsprechung dazu wurde nicht gelesen.
+* **§ 80a bei nicht genehmigten Anlagen:** Der Wortlaut verlangt keine genehmigte Anlage, das Bild fragt deshalb vor der Genehmigung nach Ladestationen, PV und Speicher. Das Modell
+  `aenderungFrei80a` führt den Fall vorsichtiger als ‚offen‘.
 * **§ 81 Abs 2 Z 9:** Ob eine Änderung das Emissionsverhalten gar nicht nachteilig beeinflusst, ist eine Wertung; im Zweifel führt das Bild weiter zur Frage nach der Gefährdung.
-* **Übernahme:** § 80 Abs 5 sagt nur, dass der Wechsel die Genehmigung nicht berührt. Ob die Anlage noch so ist wie genehmigt, muss man selbst prüfen; das Bild fragt nur nach Stillstand, Auflassung und Änderung.
+* **Übernahme:** § 80 Abs 5 sagt nur, dass der Wechsel die Genehmigung nicht berührt. Ob die Anlage noch so ist wie genehmigt, muss man selbst prüfen; das Bild fragt nur nach Stillstand, Auflassung und danach, ob alles noch wie im Bescheid ist.
 * **Sonntag und Freistellungsverordnung:** siehe `Freistellungsverordnung`.
 
 ## Nicht modelliert
@@ -33,7 +36,7 @@ Am 1. Jänner 2027 sind alle gelesenen Bestimmungen unverändert.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Betriebsanlagengenehmigung als Entscheidungsbaum | `braucht_wie_modell`, `aendern_wie_modell`, `verfahren_wie_modell`, `beginn_wie_modell`, `gastgarten_wie_modell`
+-- Modultabelle: Betriebsanlagengenehmigung als Entscheidungsbaum | `braucht_wie_modell`, `aendern_wie_modell`, `aendern_80a_wie_modell`, `aendern_ungenehmigt`, `verfahren_wie_modell`, `beginn_wie_modell`, `gastgarten_wie_modell`
 
 set_option autoImplicit false
 
@@ -70,7 +73,9 @@ inductive Blatt where
   | erloschenOffen
   | weiterGilt
   | aendernWeiter
+  | ladeAendernFrei
   | pvFrei
+  | ungenehmigtAendern
   | ausnahmeFrei
   | aenderungNichtNoetig
   | anzeigen
@@ -105,7 +110,7 @@ structure Lage1 where
   eignung : Wertung
 
 def eignung1 : Baum Lage1 Blatt :=
-  .fragen3 "eignung" "Kann der Betrieb jemanden\ngefährden oder stören (Lärm,\nGeruch, Verkehr, Wasser)?" Lage1.eignung "NOR40194277" (linkP `geeignet)
+  .fragen3 "eignung" "Kann der Betrieb, auch durch\nGäste, jemanden gefährden\noder stören (Lärm, Geruch,\nVerkehr, Wasser)?" Lage1.eignung "NOR40194277" (linkP `geeignet)
     (.blatt .noetig) (.blatt .nichtNachAngaben) (.blatt .klaeren)
 
 def bild1 : Baum Lage1 Blatt :=
@@ -114,7 +119,7 @@ def bild1 : Baum Lage1 Blatt :=
       (.blatt .ladestationFrei)
       (.fragen2 "garten" "Geht es nur um einen\nGastgarten?" Lage1.nurGastgarten "NOR40263413" (linkG `betrieb) .klaeren
         (.blatt .gastgartenBild)
-        (.fragen3 "liste" "Befreite Art, etwa Büro,\nFriseur, Laden bis 600 m²\n(Liste unten)?" Lage1.artInListe "NOR40204703" (linkF `artErfasst)
+        (.fragen3 "liste" "Befreite Art, etwa Büro,\nFriseur, Geschäft bis 600 m²\ngesamte Betriebsfläche\n(Liste unten)?" Lage1.artInListe "NOR40204703" (linkF `artErfasst)
           (.fragen2 "zeiten" "Halten Sie deren Zeiten ein\n(meist werktags, Liste\nunten)?" Lage1.zeiten "NOR40204703" (linkF `frei) .klaeren
             (.fragen2 "aussen" "Lüftung oder Klima außen,\nMusik, besonderes Lager\n(Liste unten)?" Lage1.ausschluss "NOR40204704" (linkF `ausgeschlossen) .klaeren
               eignung1 (.blatt .verordnungFrei))
@@ -126,10 +131,16 @@ def bild1 : Baum Lage1 Blatt :=
 
 structure Lage2 where
   genehmigt : Wertung
-  /-- Fünf Jahre oder länger ganz stillgestanden, oder aufgelassen. -/
+  /-- Nie begonnen oder fünf Jahre oder länger ganz stillgestanden, oder aufgelassen. -/
   stillOderAufgelassen : Wertung
-  aendern : Wertung
-  nurPvLadeSpeicher : Wertung
+  /-- Alles noch wie im Bescheid und es bleibt so (Bild 2). -/
+  wieBescheid : Wertung
+  /-- § 80a Abs 1: nur Ladestationen, die zur Anlage gehören. -/
+  nurLadestationen : Wertung
+  /-- § 80a Abs 1: nur PV oder Batteriespeicher, zur Anlage gehörig und ihrem Betrieb dienend. -/
+  nurPvSpeicher : Wertung
+  /-- § 80a Abs 1 mit Anhang 1 Z 16 lit c, Z 17 lit c EABG: kein Speicher, oder ein Speicher dieser Art. -/
+  speicherArt : Wertung
   /-- Ein Fall des § 81 Abs 2 Z 1 bis 6, 8, 10 oder 11. -/
   listenfall : Wertung
   /-- § 81 Abs 2 Z 9: Das Emissionsverhalten wird in keiner Hinsicht nachteilig beeinflusst. -/
@@ -141,29 +152,42 @@ structure Lage2 where
 
 def bild2 : Baum Lage2 Blatt :=
   .fragen2 "genehmigt" "Gibt es für diese Anlage\neine Genehmigung?" Lage2.genehmigt "NOR40277601" (linkP `aenderungGenehmigungspflichtig) .klaeren
-    (.fragen2 "still" "Stand alles 5 Jahre oder\nlänger still, oder wurde\nsie aufgelassen?" Lage2.stillOderAufgelassen "NOR40281311" (linkE `erloschenWegenUnterbrechung) .erloschenOffen
+    (.fragen2 "still" "Nie begonnen, oder 5 Jahre\noder länger ganz still,\noder aufgelassen?" Lage2.stillOderAufgelassen "NOR40281311" (linkE `erloschenWegenUnterbrechung) .erloschenOffen
       (.blatt .erloschenOffen)
-      (.fragen2 "aendern" "Ändern Sie etwas (Maschinen,\nZeiten, Umbau, Art)?" Lage2.aendern "NOR40277601" (linkP `aenderungGenehmigungspflichtig) .klaeren
+      (.fragen3 "gleich" "Ist alles noch wie im\nBescheid, und bleibt es so?" Lage2.wieBescheid "NOR40277601" (linkP `aenderungGenehmigungspflichtig)
+        (.blatt .weiterGilt)
         (.blatt .aendernWeiter)
-        (.blatt .weiterGilt)))
+        (.blatt .klaeren)))
     (.blatt .neueAnlage)
 
-/-- Das Bild zur Änderung, wenn die Anlage genehmigt ist und noch gilt. -/
-def bild2b : Baum Lage2 Blatt :=
-  .fragen2 "pv" "Nur PV, Ladestationen oder\nBatteriespeicher dazu?" Lage2.nurPvLadeSpeicher "NOR40281319" (linkP `freigestellt) .klaeren
-    (.blatt .pvFrei)
-    (.fragen2 "liste81" "Fall aus der Liste unten,\netwa gleichartiger Ersatz?" Lage2.listenfall "NOR40277601" (linkP `ausgenommen) .klaeren
+/-- Die Fragen zur Änderung, wenn die Anlage genehmigt ist. -/
+def aendernGenehmigt : Baum Lage2 Blatt :=
+  .fragen2 "liste81" "Fall aus der Liste unten,\netwa gleichartiger Ersatz?" Lage2.listenfall "NOR40277601" (linkP `ausgenommen) .klaeren
+    (.blatt .ausnahmeFrei)
+    (.fragen3 "emission" "Wird bei Lärm, Abgasen usw.\nüberhaupt nichts\nschlechter?" Lage2.emissionNichtSchlechter "NOR40277601" (linkP `ausgenommen)
       (.blatt .ausnahmeFrei)
-      (.fragen3 "emission" "Wird bei Lärm, Abgasen usw.\nüberhaupt nichts\nschlechter?" Lage2.emissionNichtSchlechter "NOR40277601" (linkP `ausgenommen)
-        (.blatt .ausnahmeFrei)
-        (.fragen3 "stoert" "Kann die Änderung jemanden\ngefährden oder mehr\nstören?" Lage2.stoert "NOR40277601" (linkP `aenderungGenehmigungspflichtig)
-          (.fragen2 "z7" "Bleiben Nachbarn gleich\nbetroffen und alles\nsicher?" Lage2.nachbarnGleich "NOR40277601" (linkP `ausgenommen) .klaeren
-            (.blatt .anzeigen) (.blatt .aenderungNoetig))
-          (.blatt .aenderungNichtNoetig) (.blatt .klaeren))
-        (.fragen3 "stoert" "Kann die Änderung jemanden\ngefährden oder mehr\nstören?" Lage2.stoert "NOR40277601" (linkP `aenderungGenehmigungspflichtig)
-          (.fragen2 "z7" "Bleiben Nachbarn gleich\nbetroffen und alles\nsicher?" Lage2.nachbarnGleich "NOR40277601" (linkP `ausgenommen) .klaeren
-            (.blatt .anzeigen) (.blatt .aenderungNoetig))
-          (.blatt .aenderungNichtNoetig) (.blatt .klaeren))))
+      (.fragen3 "stoert" "Kann die Änderung jemanden\ngefährden oder mehr\nstören?" Lage2.stoert "NOR40277601" (linkP `aenderungGenehmigungspflichtig)
+        (.fragen2 "z7" "Bleiben Nachbarn gleich\nbetroffen und alles\nsicher?" Lage2.nachbarnGleich "NOR40277601" (linkP `ausgenommen) .klaeren
+          (.blatt .anzeigen) (.blatt .aenderungNoetig))
+        (.blatt .aenderungNichtNoetig) (.blatt .klaeren))
+      (.fragen3 "stoert" "Kann die Änderung jemanden\ngefährden oder mehr\nstören?" Lage2.stoert "NOR40277601" (linkP `aenderungGenehmigungspflichtig)
+        (.fragen2 "z7" "Bleiben Nachbarn gleich\nbetroffen und alles\nsicher?" Lage2.nachbarnGleich "NOR40277601" (linkP `ausgenommen) .klaeren
+          (.blatt .anzeigen) (.blatt .aenderungNoetig))
+        (.blatt .aenderungNichtNoetig) (.blatt .klaeren)))
+
+/-- Ladestationen, PV und Speicher zuerst (§ 80a setzt keine genehmigte Anlage voraus), dann die Genehmigung. -/
+def aendernRest : Baum Lage2 Blatt :=
+  .fragen3 "genehmigt" "Ist die Anlage schon\ngenehmigt?" Lage2.genehmigt "NOR40277601" (linkP `aenderungGenehmigungspflichtig)
+    aendernGenehmigt (.blatt .ungenehmigtAendern) (.blatt .ungenehmigtAendern)
+
+def bild2b : Baum Lage2 Blatt :=
+  .fragen3 "lade" "Nur Ladestationen dazu,\ndie zur Anlage gehören?" Lage2.nurLadestationen "NOR40281319" (linkP `freigestellt)
+    (.blatt .ladeAendernFrei)
+    (.fragen3 "pv" "Nur PV oder ein Batterie-\nspeicher dazu, Teil der\nAnlage und für ihren\nBetrieb?" Lage2.nurPvSpeicher "NOR40281319" (linkP `freigestellt)
+      (.fragen3 "speicher" "Kein Speicher, oder einer\nbis 20 kWh in einem Gebäude,\ndas nicht vor allem speichert,\noder bis 1 MWh in eigenem\nSpeicherbau (4 m Abstand,\nnicht Grünland, kein\nSchutzgebiet)?" Lage2.speicherArt "NOR40281319" (linkP `freigestellt)
+        (.blatt .pvFrei) aendernRest (.blatt .klaeren))
+      aendernRest (.blatt .klaeren))
+    (.blatt .klaeren)
 
 /-! ## Bild 3: Welches Verfahren? -/
 
@@ -178,7 +202,7 @@ structure Lage3 where
 def bild3 : Baum Lage3 Blatt :=
   .fragen3 "gross" "Große Industrieanlage (IPPC),\nStörfallbetrieb oder per\nVerordnung ausgenommen?" Lage3.gross "NOR40254243" (linkV `durchzufuehren)
     (.blatt .ordentlich)
-    (.fragen3 "klein" "Höchstens 800 m² und\nhöchstens 300 kW\nAnschlussleistung?" Lage3.klein "NOR40254243" (linkV `kleinUndSchwach)
+    (.fragen3 "klein" "Alle Räume und Flächen\nzusammen höchstens 800 m²\n(nach einer Änderung) und\nhöchstens 300 kW?" Lage3.klein "NOR40254243" (linkV `kleinUndSchwach)
       (.blatt .vereinfacht)
       (.fragen2 "geraete" "Nur Haushalts- oder dafür\nfreigestellte Geräte, oder\nsteht die Art in einer\nVerordnung?" Lage3.geraeteOderArt "NOR40254243" (linkV `tatbestandZ1bis3) .behoerdeEntscheidet
         (.blatt .vereinfacht) (.blatt .ordentlich))
@@ -223,7 +247,7 @@ def bild5 : Baum Lage5 Blatt :=
   .fragen2 "art" "Nur Essen und Trinken,\nhöchstens 75 Plätze?" Lage5.art "NOR40263413" (linkG `voraussetzungen) .klaeren
     (.fragen2 "verbot" "Lautes Reden, Singen, Musik\nverboten und an jedem\nZugang angeschlagen?" Lage5.verbot "NOR40263413" (linkG `voraussetzungen) .klaeren
       (.fragen2 "geschuetzt" "Sind Nachbarn, Umwelt und\nVerkehr nach der Planung\ngeschützt?" Lage5.geschuetzt "NOR40263413" (linkG `voraussetzungen) .klaeren
-        (.fragen2 "uhr" "Nur 8 bis 23 Uhr (an der\nStraße), sonst 9 bis 22 Uhr\n(Gemeinde kann ändern)?" Lage5.zeiten "NOR40263413" (linkG `betrieb) .klaeren
+        (.fragen2 "uhr" "Halten Sie die bei Ihnen\ngeltende Zeit ein (Verordnung\nder Gemeinde, sonst an der\nStraße 8 bis 23, sonst\n9 bis 22 Uhr)?" Lage5.zeiten "NOR40263413" (linkG `betrieb) .klaeren
           (.blatt .gartenFrei) (.blatt .gartenLaenger))
         (.blatt .klaeren))
       (.blatt .gartenErstVerbot))
@@ -231,17 +255,19 @@ def bild5 : Baum Lage5 Blatt :=
 
 def Blatt.kasten : Blatt → Kasten
   | .keineAnlage => ⟨"keine-anlage", "Keine Betriebsanlage nach\nder Gewerbeordnung. Andere\nGesetze gelten daneben.", .ende, "NOR40194277", linkP `betriebsanlage⟩
-  | .klaeren => ⟨"klaeren", "Offen: Bei der Behörde\nnachfragen. Bis dahin nicht\nbauen und nicht betreiben.", .ende, "NOR40281314", linkP `geeignet⟩
-  | .ladestationFrei => ⟨"lade-frei", "Keine Genehmigung. Planen\nund bauen nur Elektro-\ntechniker oder Baumeister,\nregelmäßig prüfen.", .ende, "NOR40281318", linkP `freigestellt⟩
+  | .klaeren => ⟨"klaeren", "Offen: Bei der Behörde\nfragen, notfalls Feststellung\nbeantragen (§ 358). Bis dahin\nnicht bauen, nicht betreiben.", .ende, "NOR40194277", linkP `geeignet⟩
+  | .ladestationFrei => ⟨"lade-frei", "Keine Genehmigung. Planen\nund bauen nur uneinge-\nschränkt befugte Elektro-\ntechniker oder Baumeister,\nregelmäßig prüfen.", .ende, "NOR40281318", linkP `freigestellt⟩
   | .gastgartenBild => ⟨"zum-garten", "Weiter mit Bild 6.", .ende, "NOR40263413", linkG `betrieb⟩
   | .verordnungFrei => ⟨"vo-frei", "Keine Genehmigung nach der\nVerordnung, solange alle\nBedingungen gelten. Baurecht\nund Gewerbe gelten daneben.", .ende, "NOR40204703", linkF `frei⟩
-  | .noetig => ⟨"noetig", "Genehmigung nötig. Ohne sie\nnicht bauen, nicht betreiben.\nWeiter mit Bild 4.", .ende, "NOR40281314", linkP `genehmigungspflichtig⟩
+  | .noetig => ⟨"noetig", "Genehmigung nötig. Ohne sie\nnicht bauen, nicht betreiben.\nWeiter mit Bild 4.", .ende, "NOR40194277", linkP `genehmigungspflichtig⟩
   | .nichtNachAngaben => ⟨"nicht-noetig", "Keine Genehmigung, wenn das\nsicher stimmt. Schon die\nMöglichkeit zählt: im Zweifel\nfragen.", .ende, "NOR40194277", linkP `genehmigungspflichtig⟩
   | .neueAnlage => ⟨"neu", "Ohne Genehmigung gilt sie\nwie eine neue Anlage:\nBild 1 prüfen.", .ende, "NOR40194277", linkP `genehmigungspflichtig⟩
   | .erloschenOffen => ⟨"erloschen", "Offen: Die Genehmigung kann\nerloschen sein. Vor dem\nÖffnen bei der Behörde\nklären.", .ende, "NOR40281311", linkE `erloschenWegenUnterbrechung⟩
   | .weiterGilt => ⟨"weiter-gilt", "Die Genehmigung gilt weiter,\nauch für Sie als neue Person.\nAuflagen einhalten.", .ende, "NOR40281311", linkE `erloschenWegenUnterbrechung⟩
   | .aendernWeiter => ⟨"weiter-aendern", "Sie ändern etwas:\nweiter mit Bild 3.", .ende, "NOR40277601", linkP `aenderungGenehmigungspflichtig⟩
-  | .pvFrei => ⟨"pv-frei", "Keine Genehmigung. Planen\nund bauen nur Elektro-\ntechniker oder Baumeister,\nregelmäßig prüfen.", .ende, "NOR40281319", linkP `freigestellt⟩
+  | .ladeAendernFrei => ⟨"lade-aendern-frei", "Keine Genehmigung. Planen\nund bauen nur uneinge-\nschränkt befugte Elektro-\ntechniker oder Baumeister,\nregelmäßig prüfen.", .ende, "NOR40281319", linkP `freigestellt⟩
+  | .pvFrei => ⟨"pv-frei", "Keine Genehmigung. Planen\nund bauen nur uneinge-\nschränkt befugte Elektro-\ntechniker oder Baumeister,\nregelmäßig prüfen.", .ende, "NOR40281319", linkP `freigestellt⟩
+  | .ungenehmigtAendern => ⟨"ungenehmigt", "Nicht genehmigt oder unklar:\nDie ganze Anlage, so wie sie\ndanach ist, wie neu prüfen:\nBild 1.", .ende, "NOR40194277", linkP `genehmigungspflichtig⟩
   | .ausnahmeFrei => ⟨"ausnahme", "Keine Änderungsgenehmigung.\nBaurecht gilt daneben.", .ende, "NOR40277601", linkP `ausgenommen⟩
   | .aenderungNichtNoetig => ⟨"aendern-frei", "Keine Genehmigung, wenn das\nsicher stimmt. Im Zweifel\nfragen.", .ende, "NOR40277601", linkP `aenderungGenehmigungspflichtig⟩
   | .anzeigen => ⟨"anzeigen", "Vorher anzeigen. Erst nach\ndem Bescheid der Behörde\nso betreiben.", .ende, "NOR40263419", linkA `betriebDerAenderungErlaubt⟩
@@ -249,17 +275,17 @@ def Blatt.kasten : Blatt → Kasten
   | .ordentlich => ⟨"ordentlich", "Ordentliches Verfahren:\nNachbarn sind beteiligt.\nDann Bild 5.", .ende, "NOR40254243", linkV `durchzufuehren⟩
   | .vereinfacht => ⟨"vereinfacht", "Vereinfachtes Verfahren:\nNachbarn dürfen sich äußern,\nsind nur eingeschränkt Partei.\nDann Bild 5.", .ende, "NOR40254243", linkV `durchzufuehren⟩
   | .behoerdeEntscheidet => ⟨"verfahren-offen", "Offen: Die Behörde bestimmt\ndas Verfahren. Ansuchen\nstellen und nachfragen.", .ende, "NOR40254243", linkV `durchzufuehren⟩
-  | .warten => ⟨"warten", "Noch nicht bauen und nicht\nbetreiben: erst den Bescheid\nabwarten.", .ende, "NOR40281314", linkM `darfVorRechtskraft⟩
+  | .warten => ⟨"warten", "Noch nicht bauen und nicht\nbetreiben: erst den Bescheid\nabwarten.", .ende, "NOR40150218", linkM `darfVorRechtskraft⟩
   | .darf => ⟨"darf", "Bauen und betreiben, mit\nallen Auflagen. Baubewilli-\ngung und andere Gesetze\ngesondert.", .ende, "NOR40150218", linkM `darfVorRechtskraft⟩
-  | .vorRechtskraft => ⟨"vor-rk", "Schon bauen und betreiben\nerlaubt, mit allen Auflagen.\nEndet mit dem Urteil,\nlängstens nach 3 Jahren.", .ende, "NOR40150218", linkM `darfVorRechtskraft⟩
+  | .vorRechtskraft => ⟨"vor-rk", "Schon bauen und betreiben\nerlaubt, mit allen Auflagen,\nauf eigenes Risiko. Ab dem\nUrteil gilt, was das Gericht\nsagt; längstens 3 Jahre.", .ende, "NOR40150218", linkM `darfVorRechtskraft⟩
   | .nichtVorRechtskraft => ⟨"nicht-vor-rk", "Nicht bauen und nicht\nbetreiben, bis der Bescheid\nrechtskräftig ist. Im Zweifel\nfragen.", .ende, "NOR40150218", linkM `darfVorRechtskraft⟩
-  | .gartenKeineBefreiung => ⟨"garten-nein", "Die Gartenbefreiung gilt\nnicht. Ob eine Genehmigung\nnötig ist: Bild 1.", .ende, "NOR40263413", linkG `betrieb⟩
+  | .gartenKeineBefreiung => ⟨"garten-nein", "Keine Gartenbefreiung. Vor\ndem Öffnen bei der Behörde\nklären, ob eine Genehmigung\nnötig ist.", .ende, "NOR40263413", linkG `betrieb⟩
   | .gartenErstVerbot => ⟨"garten-verbot", "Erst Verbot und Anschläge,\nvorher gilt die Befreiung\nnicht.", .ende, "NOR40263413", linkG `voraussetzungen⟩
   | .gartenFrei => ⟨"garten-frei", "Keine Genehmigung. Vor dem\nÖffnen mit Unterlagen\nanzeigen. Auf Straßengrund\nzusätzlich StVO-Bewilligung.", .ende, "NOR40263413", linkG `anzeigeVorher⟩
-  | .gartenLaenger => ⟨"garten-laenger", "Für längere Zeiten: bei der\nBehörde fragen, ob eine\nGenehmigung nötig ist.", .ende, "NOR40263413", linkG `betrieb⟩
+  | .gartenLaenger => ⟨"garten-laenger", "Für längere Zeiten: vor dem\nÖffnen bei der Behörde\nklären, ob eine Genehmigung\nnötig ist.", .ende, "NOR40263413", linkG `betrieb⟩
 
 def diagramm1 : Diagramm :=
-  zeichnen "Genehmigung nötig? (Bild 1 von 6)\nUnsicher? Nicht anfangen, fragen." Blatt.kasten bild1
+  zeichnen "Genehmigung nötig? (Bild 1 von 6)\nBei Änderungen: die Anlage so,\nwie sie danach ist. Unsicher? Fragen." Blatt.kasten bild1
 
 def diagramm2 : Diagramm :=
   zeichnen "Betrieb übernehmen (Bild 2 von 6)\nUnsicher? Erst fragen." Blatt.kasten bild2
@@ -311,8 +337,8 @@ theorem braucht_unklar :
     auswerten ⟨.ja, .nein, .nein, .nein, .nein, .nein, .offen⟩ bild1 = .klaeren := by
   decide +kernel
 
-def lage2 (genehmigt still aendern pv liste emission stoert nachbarn : Bool) : Lage2 :=
-  ⟨.ofBool genehmigt, .ofBool still, .ofBool aendern, .ofBool pv, .ofBool liste, .ofBool emission, .ofBool stoert, .ofBool nachbarn⟩
+def lage2 (genehmigt still gleich liste emission stoert nachbarn : Bool) (lade pv speicher : Bool := false) : Lage2 :=
+  ⟨.ofBool genehmigt, .ofBool still, .ofBool gleich, .ofBool lade, .ofBool pv, .ofBool speicher, .ofBool liste, .ofBool emission, .ofBool stoert, .ofBool nachbarn⟩
 
 /-- Die Ausnahme zum Modell: gleichartiger Ersatz (Liste), sonst Z 9 oder Z 7. -/
 def ausnahmeZu (liste emission nachbarn : Bool) : Genehmigungspflicht74.Ausnahme81 :=
@@ -323,27 +349,48 @@ def ausnahmeZu (liste emission nachbarn : Bool) : Genehmigungspflicht74.Ausnahme
 def modell2 (liste emission stoert nachbarn : Bool) : Option Wertung :=
   Genehmigungspflicht74.aenderungGenehmigungspflichtig heute true (.ofBool stoert) (ausnahmeZu liste emission nachbarn) Genehmigungspflicht74.keineFreistellung
 
-/-- **Satz:** Für eine genehmigte, nicht stillgelegte Anlage, die geändert wird und nicht nur PV oder Ladestationen dazubekommt: ‚Änderungsgenehmigung nötig‘ genau dann, wenn das Modell sie bejaht;
+/-- **Satz:** Für eine genehmigte Anlage, die etwas anderes als Ladestationen, PV oder Speicher dazubekommt: ‚Änderungsgenehmigung nötig‘ genau dann, wenn das Modell sie bejaht;
     sonst verneint es sie. -/
 theorem aendern_wie_modell : ∀ liste emission stoert nachbarn : Bool,
-    (auswerten (lage2 true false true false liste emission stoert nachbarn) bild2b = .aenderungNoetig ↔ modell2 liste emission stoert nachbarn = some .ja) ∧
-    (auswerten (lage2 true false true false liste emission stoert nachbarn) bild2b ≠ .aenderungNoetig → modell2 liste emission stoert nachbarn = some .nein) := by
+    (auswerten (lage2 true false false liste emission stoert nachbarn) bild2b = .aenderungNoetig ↔ modell2 liste emission stoert nachbarn = some .ja) ∧
+    (auswerten (lage2 true false false liste emission stoert nachbarn) bild2b ≠ .aenderungNoetig → modell2 liste emission stoert nachbarn = some .nein) := by
   decide +kernel
 
-/-- **Satz:** Beim Anzeigefall (§ 81 Abs 2 Z 7) braucht es keine Änderungsgenehmigung, aber ohne Bescheid der Behörde darf noch nicht so betrieben werden. PV, Ladestationen und Batteriespeicher sind nach
-    dem Modell frei. -/
+/-- **Satz:** An einer genehmigten Anlage sagt Bild 3 ‚keine Genehmigung‘ für Ladestationen genau dann, wenn sie nach § 80a zur Anlage gehören, und für PV oder Speicher genau dann, wenn sie zur Anlage
+    gehören, ihrem Betrieb dienen und (beim Speicher) die Art des Anhangs passt. Für nicht genehmigte Anlagen lässt das Modell die Frage offen; das Bild folgt dem Wortlaut des § 80a. -/
+theorem aendern_80a_wie_modell : ∀ z d a : Bool,
+    (auswerten (lage2 true false false false false false false z) bild2b = .ladeAendernFrei ↔
+      Genehmigungspflicht74.aenderungFrei80a heute true (.ladestationen z) = some .ja) ∧
+    (auswerten (lage2 true false false false false false false false (z && d) a) bild2b = .pvFrei ↔
+      Genehmigungspflicht74.aenderungFrei80a heute true (.batteriespeicher z d a) = some .ja) ∧
+    (auswerten (lage2 true false false false false false false false (z && d) true) bild2b = .pvFrei ↔
+      Genehmigungspflicht74.aenderungFrei80a heute true (.photovoltaik z d) = some .ja) := by
+  decide +kernel
+
+/-- **Satz:** Ohne Genehmigung sagt Bild 3 nie, die Änderung brauche keine; außer bei Ladestationen, PV und Speicher nach § 80a. -/
+theorem aendern_ungenehmigt : ∀ liste emission stoert nachbarn : Bool,
+    auswerten (lage2 false false false liste emission stoert nachbarn) bild2b = .ungenehmigtAendern := by
+  decide +kernel
+
+/-- **Satz:** Beim Anzeigefall (§ 81 Abs 2 Z 7) braucht es keine Änderungsgenehmigung, aber ohne Bescheid der Behörde darf noch nicht so betrieben werden. -/
 theorem aendern_anzeige :
-    auswerten (lage2 true false true false false false true true) bild2b = .anzeigen ∧ modell2 false false true true = some .nein ∧
-    Anzeigen345.betriebDerAenderungErlaubt heute none = some .nein ∧
-    auswerten (lage2 true false true true false false true false) bild2b = .pvFrei ∧
-    Genehmigungspflicht74.aenderungGenehmigungspflichtig heute true .ja (.ohneNachteiligesEmissionsverhalten .nein)
-      { Genehmigungspflicht74.keineFreistellung with errichtung := .photovoltaik true true } = some .nein := by
+    auswerten (lage2 true false false false false true true) bild2b = .anzeigen ∧ modell2 false false true true = some .nein ∧
+    Anzeigen345.betriebDerAenderungErlaubt heute none = some .nein := by
   decide +kernel
 
-/-- **Satz:** Ohne Genehmigung, nach langem Stillstand oder Auflassung sagt das Bild nie ‚gilt weiter‘. -/
-theorem aendern_still : ∀ aendern pv liste emission stoert nachbarn : Bool,
-    auswerten (lage2 false false aendern pv liste emission stoert nachbarn) bild2 = .neueAnlage ∧
-    auswerten (lage2 true true aendern pv liste emission stoert nachbarn) bild2 = .erloschenOffen := by
+/-- **Satz:** ‚Weiß nicht‘ führt in den Bildern 2 und 3 nie zu ‚frei‘ oder ‚gilt weiter‘. -/
+theorem aendern_weiss_nicht :
+    auswerten ⟨.ja, .nein, .offen, .nein, .nein, .nein, .nein, .nein, .nein, .nein⟩ bild2 = .klaeren ∧
+    auswerten ⟨.ja, .nein, .nein, .offen, .nein, .nein, .nein, .nein, .nein, .nein⟩ bild2b = .klaeren ∧
+    auswerten ⟨.ja, .nein, .nein, .nein, .offen, .nein, .nein, .nein, .nein, .nein⟩ bild2b = .klaeren ∧
+    auswerten ⟨.ja, .nein, .nein, .nein, .ja, .offen, .nein, .nein, .nein, .nein⟩ bild2b = .klaeren ∧
+    auswerten ⟨.offen, .nein, .nein, .nein, .nein, .nein, .nein, .nein, .nein, .nein⟩ bild2b = .ungenehmigtAendern := by
+  decide +kernel
+
+/-- **Satz:** Ohne Genehmigung, nach langem Stillstand oder Auflassung sagt Bild 2 nie ‚gilt weiter‘. -/
+theorem aendern_still : ∀ gleich liste emission stoert nachbarn : Bool,
+    auswerten (lage2 false false gleich liste emission stoert nachbarn) bild2 = .neueAnlage ∧
+    auswerten (lage2 true true gleich liste emission stoert nachbarn) bild2 = .erloschenOffen := by
   decide +kernel
 
 def lage3 (gross klein geraete : Bool) : Lage3 := ⟨.ofBool gross, .ofBool klein, .ofBool geraete⟩
@@ -401,11 +448,12 @@ theorem betrieb_jedes_blatt :
       lage1 true false true false false false false, lage1 true false false true true false false, lage1 true false false false false false true,
       lage1 true false false false false false false].map (auswerten · bild1) =
       [.keineAnlage, .klaeren, .ladestationFrei, .gastgartenBild, .verordnungFrei, .noetig, .nichtNachAngaben] ∧
-    [lage2 false false false false false false false false, lage2 true true false false false false false false, lage2 true false false false false false false false,
-      lage2 true false true false false false false false].map (auswerten · bild2) = [.neueAnlage, .erloschenOffen, .weiterGilt, .aendernWeiter] ∧
-    [lage2 true false true true false false false false, lage2 true false true false true false false false, lage2 true false true false false false false false,
-      lage2 true false true false false false true true, lage2 true false true false false false true false].map (auswerten · bild2b) =
-      [.pvFrei, .ausnahmeFrei, .aenderungNichtNoetig, .anzeigen, .aenderungNoetig] ∧
+    [lage2 false false false false false false false, lage2 true true false false false false false, lage2 true false true false false false false,
+      lage2 true false false false false false false].map (auswerten · bild2) = [.neueAnlage, .erloschenOffen, .weiterGilt, .aendernWeiter] ∧
+    [lage2 true false false false false false false true, lage2 true false false false false false false false true true, lage2 false false false false false false false,
+      lage2 true false false true false false false, lage2 true false false false false false false, lage2 true false false false false true true,
+      lage2 true false false false false true false].map (auswerten · bild2b) =
+      [.ladeAendernFrei, .pvFrei, .ungenehmigtAendern, .ausnahmeFrei, .aenderungNichtNoetig, .anzeigen, .aenderungNoetig] ∧
     [lage3 true false false, lage3 false true false, ⟨.offen, .ja, .ja⟩].map (auswerten · bild3) = [.ordentlich, .vereinfacht, .behoerdeEntscheidet] ∧
     [lage4 false false false false, lage4 true true false false, lage4 true false true false, lage4 true false false false].map (auswerten · bild4) =
       [.warten, .darf, .vorRechtskraft, .nichtVorRechtskraft] ∧
@@ -422,7 +470,7 @@ theorem betrieb_offen_sichtbar : offeneGezeichnet Blatt.kasten [bild1] = true �
 /-- **Satz:** Die Bilder beginnen bei der ersten Frage. -/
 theorem betrieb_anfang :
     [diagramm1, diagramm2, diagramm2b, diagramm3, diagramm4, diagramm5].map (fun d => (d.knoten.filter (fun k => decide (k.art = .anfang))).map (·.id)) =
-      [["ortsfest"], ["genehmigt"], ["pv"], ["gross"], ["zugestellt"], ["art"]] := by decide +kernel
+      [["ortsfest"], ["genehmigt"], ["lade"], ["gross"], ["zugestellt"], ["art"]] := by decide +kernel
 
 /-- **Satz:** Jeder Kasten hat einen Link. -/
 theorem betrieb_verlinkt : [diagramm1, diagramm2, diagramm2b, diagramm3, diagramm4, diagramm5].all alleKnotenVerlinkt = true := by

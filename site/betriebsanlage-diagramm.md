@@ -2,7 +2,7 @@
 
 [← Selbstständig](selbstaendig-diagramme.md)
 
-Wer für sein Gewerbe eine Werkstatt, ein Lokal, ein Lager oder Maschinen nutzt, braucht dafür oft eine eigene Genehmigung, zusätzlich zur Gewerbeberechtigung. Die sechs Bilder folgen den §§ 74, 76a, 76b, 78, 80, 80a, 81 und 359b der Gewerbeordnung (GewO) und der 2. Genehmigungsfreistellungsverordnung, Stand 30. Dezember 2026.
+Wer für sein Gewerbe eine Werkstatt, ein Lokal, ein Lager oder Maschinen nutzt, braucht dafür oft eine eigene Genehmigung, zusätzlich zur Gewerbeberechtigung. Die sechs Bilder folgen den §§ 74, 76a, 76b, 78, 80, 80a, 81, 358 und 359b der Gewerbeordnung (GewO) und der 2. Genehmigungsfreistellungsverordnung, Stand 30. Dezember 2026.
 
 ## Bild 1: Brauche ich eine Genehmigung?
 
@@ -44,7 +44,7 @@ Es zählt auch, was Kundschaft und Gäste verursachen können.
 
 ## Welche Arten befreit die Verordnung? (2. Genehmigungsfreistellungsverordnung)
 
-* Geschäfte bis 600 m²; Büros; Lager in geschlossenen Gebäuden bis 600 m².
+* Einzelhandelsgeschäfte mit einer **gesamten Betriebsfläche** bis 600 m² (nicht nur Verkaufsfläche; Lager und Nebenräume zählen mit); Büros; Lager in geschlossenen Gebäuden mit einer Betriebsfläche bis 600 m².
 * Kosmetik, Fußpflege, Friseur, Massage, Bandagisten; Änderungsschneidereien, Schneidereien mit Haushaltsnähmaschinen, Schuhservice; Fotografie.
 * Dentalstudios und Zahntechnik ohne Schmelzofen oder mit Kaminanschluss.
 * Beherbergung bis 30 Gästebetten, wenn das Gebäude nur der Beherbergung, der eigenen Wohnung oder anderem Gewerbe dient, ohne Badeeinrichtungen nach dem Bäderhygienegesetz und höchstens mit Frühstück oder kleinem Imbiss.
@@ -55,9 +55,16 @@ Es zählt auch, was Kundschaft und Gäste verursachen können.
 
 **Die Befreiung gilt nicht**, wenn Lüftungs- oder Wärmetauscherteile außen am Gebäude liegen (auch ein Außengerät einer Klimaanlage), wenn Lagerungen eine besondere Aufbewahrung verlangen, wenn im Lager kennzeichnungspflichtige Gefahrstoffe liegen, wenn musiziert oder Musik abgespielt wird (leise Hintergrundmusik ausgenommen) oder wenn die Lagerung zu den Industrie- oder Störfallstoffen der Gewerbeordnung zählt.
 
-## Welche Änderungen brauchen keine Genehmigung? (§ 81 Abs 2 GewO)
+## Welche Änderungen brauchen keine Genehmigung? (§§ 80a, 81 Abs 2 GewO)
 
-Unter anderem: Änderungen, die die Behörde zugelassen hat oder die Auflagen und Verordnungen erfüllen; der Ersatz durch gleichartige Maschinen; freigestellte Geräte; die Sanierung einer Kesselanlage; die Fortschreibung des Abfallwirtschaftskonzeptes; vorübergehende Änderungen bis sechs Wochen für eine große Kultur- oder Sportveranstaltung ohne Gefahr für Leben und Gesundheit. Änderungen, die für die Nachbarn nichts verschlechtern und niemanden gefährden, müssen Sie **vorher anzeigen**, und Sie dürfen erst nach dem Bescheid der Behörde so betreiben (§ 345 GewO).
+**Ladestationen, PV und Speicher (§ 80a):** Keine Genehmigung braucht die Errichtung von E-Ladestationen, die zur Betriebsanlage gehören, sowie von Photovoltaikanlagen und Batteriespeichern, die zur Anlage gehören **und** ihrem Betrieb dienen. Eine PV-Anlage, die nur Strom verkauft, fällt nicht darunter. Speicher nur in der Art des Anhangs 1 Z 16 lit c oder Z 17 lit c EABG:
+
+* bis 20 kWh in einem Gebäude oder einer baulichen Anlage, deren Hauptzweck nicht das Speichern von Strom ist, oder
+* bis 1 MWh in einem Gebäude oder einer baulichen Anlage, die ausschließlich der Speicherung dient, mindestens 4 Meter Abstand zum nächsten Gebäude hält und weder im Grünland noch in einem Schutzgebiet der Kategorien A bis C steht.
+
+Dieser Anhang selbst gilt erst ab 1. Jänner 2027; § 80a verweist schon jetzt auf ihn. Planen und bauen dürfen nur uneingeschränkt befugte Elektrotechniker oder Baumeister, und die Geräte sind regelmäßig zu prüfen. § 80a verlangt dem Wortlaut nach keine genehmigte Anlage.
+
+**Andere Änderungen (§ 81):** Unter anderem: Änderungen, die die Behörde zugelassen hat oder die Auflagen und Verordnungen erfüllen; der Ersatz durch gleichartige Maschinen; freigestellte Geräte; die Sanierung einer Kesselanlage; die Fortschreibung des Abfallwirtschaftskonzeptes; vorübergehende Änderungen bis sechs Wochen für eine große Kultur- oder Sportveranstaltung ohne Gefahr für Leben und Gesundheit. Änderungen, die für die Nachbarn nichts verschlechtern und niemanden gefährden, müssen Sie **vorher anzeigen**, und Sie dürfen erst nach dem Bescheid der Behörde so betreiben (§ 345 GewO).
 
 ## Was Sie wissen sollten
 
@@ -65,8 +72,9 @@ Unter anderem: Änderungen, die die Behörde zugelassen hat oder die Auflagen un
 * **Ohne Genehmigung** zu bauen oder zu betreiben ist eine Verwaltungsstrafe (§ 366 GewO), auch bei einer Änderung.
 * **Andere Gesetze gelten daneben:** Baubewilligung, Raumordnung, Wasserrecht, Naturschutz. Auch auf Straßengrund braucht der Gastgarten eine Bewilligung nach der Straßenverkehrsordnung und eine Vereinbarung über die Fläche.
 * **Nachbarn** sind Beteiligte, wenn sie durch die Anlage betroffen sein könnten; im vereinfachten Verfahren nur eingeschränkt.
-* **Vor der Rechtskraft** (§ 78 GewO): Sie dürfen bauen und betreiben, wenn Sie die Auflagen einhalten, aber auf eigenes Risiko: Das Gericht kann anders entscheiden.
-* **Unterbrechung und Ende:** Wer länger als sieben Jahre ganz stillsteht, verliert die Genehmigung (§ 80 GewO). Lag die Frist vor dem 30. Oktober 2026, waren es fünf Jahre; fragen Sie nach.
+* **Vor der Rechtskraft** (§ 78 GewO): Sie dürfen bauen und betreiben, wenn Sie die Auflagen einhalten, aber auf eigenes Risiko: Das Gericht kann die Genehmigung aufheben. Das Recht endet mit dem Erkenntnis über die Beschwerde, spätestens drei Jahre nach Zustellung; ab dem Erkenntnis gilt, was das Gericht sagt.
+* **Ob überhaupt eine Genehmigung nötig ist,** kann die Behörde auf Ihren Antrag mit Bescheid feststellen (§ 358 GewO), außer die Pflicht ist offenkundig.
+* **Unterbrechung und Ende:** Die Genehmigung erlischt, wenn der Betrieb nicht binnen sieben Jahren nach der Genehmigung aufgenommen oder mehr als sieben Jahre lang ganz unterbrochen wird (§ 80 GewO). War die alte Fünfjahresfrist vor dem 30. Oktober 2026 schon um, ist sie nicht wieder aufgelebt. Fragen Sie im Zweifel nach.
 
 ## Nicht im Baum
 
@@ -74,4 +82,11 @@ Industrieanlagen (IPPC) und Störfallbetriebe im Einzelnen, Versuchsbetrieb, Gen
 
 ## Was bewiesen ist
 
-Die [Sätze zum Baum](AustrianLawLean/GewO/DiagrammBetriebsanlage.lean) zeigen für die Antworten, die sie nennen: Ohne Gastgarten sagt Bild 1 genau dann „Genehmigung nötig“, wenn das Modell zu [§ 74](AustrianLawLean/GewO/Genehmigungspflicht74.lean) (mit der [Verordnung](AustrianLawLean/GewO/Freistellungsverordnung.lean)) das bejaht; Bild 3 ebenso bei der Änderung; Bild 4 folgt dem [vereinfachten Verfahren](AustrianLawLean/GewO/Vereinfacht359b.lean), Bild 5 dem [§ 78](AustrianLawLean/GewO/Genehmigung77.lean), Bild 6 dem [Gastgarten](AustrianLawLean/GewO/Gastgarten76a.lean). Nicht bewiesen ist, dass die Texte in den Kästen das Gesetz richtig wiedergeben, und nicht, welche Antwort in Ihrem Fall stimmt.
+Die [Sätze zum Baum](AustrianLawLean/GewO/DiagrammBetriebsanlage.lean) vergleichen nur bestimmte Fälle:
+
+* Bild 1 mit [§ 74](AustrianLawLean/GewO/Genehmigungspflicht74.lean) und der [Verordnung](AustrianLawLean/GewO/Freistellungsverordnung.lean) ohne Gastgarten, mit dem Büro als einziger befreiter Art, einem Außengerät als Ausschlussgrund und Nachbarlärm als Eignung.
+* Bild 3 bei genehmigter Anlage mit § 81 (gleichartiger Ersatz, sonst § 81 Abs 2 Z 9 und 7) und mit [§ 80a](AustrianLawLean/GewO/Genehmigungspflicht74.lean). Bei nicht genehmigter Anlage folgt das Bild dem Wortlaut des § 80a, das Modell lässt den Fall offen.
+* Bild 4 mit dem [vereinfachten Verfahren](AustrianLawLean/GewO/Vereinfacht359b.lean), Bild 5 mit [§ 78](AustrianLawLean/GewO/Genehmigung77.lean).
+* Bild 6 mit dem [Gastgarten](AustrianLawLean/GewO/Gastgarten76a.lean), ohne Verordnung der Gemeinde.
+
+Bild 2 hat keinen Vergleich mit dem Modell; nur seine Wege sind geprüft. Nicht bewiesen ist, dass die Texte in den Kästen das Gesetz richtig wiedergeben, und nicht, welche Antwort in Ihrem Fall stimmt.
