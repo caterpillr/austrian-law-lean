@@ -30,7 +30,7 @@ Keine. Eine Suche nach dem Titel der Verordnung ergab keinen Rechtssatz (Vwgh, L
 ## Befunde
 
 * Die Taxe ist ein Vielfaches von 1 000 Cent (10 Euro) und liegt zwischen dem Zehntel des Referenzbetrags und diesem Zehntel zuzüglich 10 Euro (`taxe_untere_schranke`, `taxe_obere_schranke`).
-* Die drei Anteile (50 %, 45 %, 5 %) ergeben zusammen genau die Taxe (`taxe_aufteilung_vollstaendig`); der Funktionsanteil teilt sich in zwei gleiche Teile, weil beide Kommissionsmitglieder gleich bezahlt werden (`funktion_je_mitglied_haelfte`).
+* Die drei Anteile (50 %, 45 %, 5 %) ergeben zusammen genau die Taxe (`taxe_aufteilung_vollstaendig`); der Funktionsanteil teilt sich in zwei Teile, denn nach § 3 Satz 2 IngG-DV 2018 ist er „zu gleichen Teilen“ auf die beiden Mitglieder aufzuteilen (`funktion_je_mitglied_haelfte`, entfaltet nur die Definition).
 
 ## Nicht modelliert
 
@@ -43,7 +43,7 @@ Keine. Eine Suche nach dem Titel der Verordnung ergab keinen Rechtssatz (Vwgh, L
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 3 IngG-DV 2018 (Zertifizierungstaxe, Rundung, Aufteilung 50/45/5) | `taxe_grenzfall`, `taxe_aufteilung_vollstaendig`
+-- Modultabelle: § 3 IngG-DV 2018 (Zertifizierungstaxe, Rundung, Aufteilung 50/45/5) | `taxe_untere_schranke`, `taxe_aufteilung_vollstaendig`
 
 namespace AustrianLawLean.IngG.Durchfuehrung2018
 
@@ -54,9 +54,9 @@ def taxe (referenzbetragCent : Nat) : Nat :=
 /-- Die Verordnung gilt seit dem 19. Juni 2018 (§ 5 Abs 1 erster Satz; Datum laut RIS-Angabe „seit“). -/
 def giltAb : AustrianLawLean.Grundlagen.Datum := ⟨2018, 6, 19⟩
 
-/-- Die Taxe nach § 3 am Tag `tag` (Verfahren nach § 6 IngG 2017): `none` vor dem Inkrafttreten der Verordnung. Ob die Verordnung zum Ingenieurgesetz 2006 weitergilt (§ 5 Abs 2 Satz 2, nur für Anträge vor dem Inkrafttreten des Ingenieurgesetzes 2017), ist nicht modelliert; das Modell antwortet dann nicht. -/
-def taxeAm (tag : AustrianLawLean.Grundlagen.Datum) (referenzbetragCent : Nat) : Option Nat :=
-  if AustrianLawLean.Grundlagen.Datum.lt tag giltAb then none else some (taxe referenzbetragCent)
+/-- Die Taxe nach § 3 für einen Antrag, der am Tag `eingang` einlangt (Verfahren nach § 6 IngG 2017; die Taxe ist nach § 9 Abs 2 IngG 2017 mit Eingang des Antrags fällig): `none` vor dem Inkrafttreten der Verordnung. Ob die Verordnung zum Ingenieurgesetz 2006 weitergilt (§ 5 Abs 2 Satz 2, nur für Anträge vor dem Inkrafttreten des Ingenieurgesetzes 2017), ist nicht modelliert; das Modell antwortet dann nicht. -/
+def taxeAm (eingang : AustrianLawLean.Grundlagen.Datum) (referenzbetragCent : Nat) : Option Nat :=
+  if AustrianLawLean.Grundlagen.Datum.lt eingang giltAb then none else some (taxe referenzbetragCent)
 
 /-- § 3 Satz 2: Funktionsentschädigungen insgesamt (50 %). -/
 def funktionsanteil (taxeCent : Nat) : Nat := taxeCent / 2
@@ -97,9 +97,10 @@ theorem funktion_je_mitglied_haelfte (k : Nat) :
   unfold funktion_je_mitglied funktionsanteil
   omega
 
-/-- Vor dem 19. Juni 2018 gibt es keine Taxe nach dieser Verordnung. -/
-theorem taxeAm_vor_inkrafttreten (r : Nat) : taxeAm ⟨2018, 6, 18⟩ r = none := by
-  simp [taxeAm, giltAb, show AustrianLawLean.Grundlagen.Datum.lt ⟨2018, 6, 18⟩ ⟨2018, 6, 19⟩ = true from by decide]
+/-- Für einen Eingang vor dem 19. Juni 2018 rechnet das Modell keine Taxe nach dieser Verordnung. -/
+theorem taxeAm_vor_inkrafttreten (eingang : AustrianLawLean.Grundlagen.Datum) (r : Nat)
+    (h : AustrianLawLean.Grundlagen.Datum.lt eingang giltAb = true) : taxeAm eingang r = none := by
+  simp [taxeAm, h]
 
 /-- Beispiele (Nicht-Leerheit und Grenzfall). Die Referenzbeträge sind Rechenbeispiele, keine Werte des GehG. Referenzbetrag 10 000,00 Euro: ein Zehntel sind 1 000 Euro, genau ein Vielfaches von 10 Euro, also 1 000 Euro Taxe (Lesart). Referenzbetrag 10 000,01 Euro: ein Zehntel ist 1 000,001 Euro, aufgerundet 1 010 Euro. Aufteilung von 1 000 Euro: Funktionsentschädigung 500 Euro (je Mitglied 250 Euro), Hochschule 450 Euro, Rückstellung 50 Euro. -/
 theorem beispiel_taxe :
@@ -111,7 +112,7 @@ theorem beispiel_taxe :
     rueckstellung 100000 = 5000 := by
   decide
 
-/-- Grenzfall der Aufrundung: Ein Zehntel von genau 10 000 Euro Referenzbetrag bleibt 1 000 Euro (Lesart). Die Gegenlesart („streng höher“) gäbe 1 010 Euro; sie wird hier nicht gerechnet. -/
+/-- Grenzfall der Aufrundung: Ein Zehntel von genau 10 000 Euro Referenzbetrag bleibt 1 000 Euro (Lesart). Die Gegenlesart („streng höher“) gäbe 1 010 Euro; sie wird hier nicht gerechnet (ein Einzelwert, entfaltet nur die Definition). -/
 theorem taxe_grenzfall : taxe 1000000 = 100000 := by
   decide
 

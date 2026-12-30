@@ -15,7 +15,8 @@ Zitate:
 * **§ 2 Z 2:** „Ablegung einer Abschlussprüfung im Ausland (formale Qualifikation), die einer Reife- oder Diplomprüfung gemäß Z 1 lit. a entspricht“.
 * **§ 2 Z 3:** „Ablegung einer Reifeprüfung und Nachweis einer mit der Reife- und Diplomprüfung … fachlich vergleichbaren Qualifikation“ und „mindestens sechsjährigen fachbezogenen Praxistätigkeit gemäß Z 1 lit. b“.
 * **§ 5 Abs 5 Satz 7:** „Das Fachgespräch kann innerhalb desselben Antragsverfahrens einmal wiederholt werden.“
-* **§ 5 Abs 6 Satz 2:** „Sie haben sich als befangen zu erklären, wenn sie in einem Naheverhältnis zur Antragstellerin bzw. zum Antragsteller, zB aufgrund eines Verwandtschaftsverhältnisses oder bei Beschäftigung im selben Unternehmen oder in einem unmittelbaren Konkurrenzunternehmen, stehen bzw. in den vergangenen zwei Jahren standen.“ * **§ 9 Abs 2 Satz 2 und 3:** „Findet kein Fachgespräch statt, wird der auf die Funktionsentschädigung gemäß Abs. 3 entfallende Teil der Taxe an die Antragstellerin oder den Antragsteller zurückbezahlt. Der rückzuzahlende Betrag verfällt jedoch, wenn die Antragstellerin oder der Antragsteller den Termin des Fachgesprächs nicht wahrnimmt und dies der einladenden Stelle nicht mindestens eine Woche vor dem festgesetzten Termin mitgeteilt hat, außer in den Fällen, in denen die Antragstellerin oder der Antragsteller ohne ihr bzw. sein Verschulden am Fachgespräch nicht teilnimmt.“
+* **§ 5 Abs 6 Satz 2:** „Sie haben sich als befangen zu erklären, wenn sie in einem Naheverhältnis zur Antragstellerin bzw. zum Antragsteller, zB aufgrund eines Verwandtschaftsverhältnisses oder bei Beschäftigung im selben Unternehmen oder in einem unmittelbaren Konkurrenzunternehmen, stehen bzw. in den vergangenen zwei Jahren standen.“
+* **§ 9 Abs 2 Satz 2 und 3:** „Findet kein Fachgespräch statt, wird der auf die Funktionsentschädigung gemäß Abs. 3 entfallende Teil der Taxe an die Antragstellerin oder den Antragsteller zurückbezahlt. Der rückzuzahlende Betrag verfällt jedoch, wenn die Antragstellerin oder der Antragsteller den Termin des Fachgesprächs nicht wahrnimmt und dies der einladenden Stelle nicht mindestens eine Woche vor dem festgesetzten Termin mitgeteilt hat, außer in den Fällen, in denen die Antragstellerin oder der Antragsteller ohne ihr bzw. sein Verschulden am Fachgespräch nicht teilnimmt.“
 * **§ 12 Eingang:** „eine von den Bezirksverwaltungsbehörden mit einer Geldstrafe von 200 Euro bis zu 15.000 Euro zu bestrafende Verwaltungsübertretung begeht, wer“ und die Ziffern 1 bis 5.
 
 ## Geltungsbeginn
@@ -24,22 +25,22 @@ Die Regeln dieses Moduls gelten für Verfahren nach dem Ingenieurgesetz 2017, al
 
 ## Rechtsprechung
 
-Abgefragt am 30. Dezember 2026: `judikatur "IngG 2006" --gericht Vwgh` (28 Treffer) und `judikatur "IngG 1973"` (55 Treffer, die Vorgängerregelung und ein anderes Gesetz). Die Rechtssätze betreffen das Ingenieurgesetz 2006. Ob ihr Wortlaut der Fassung 2017 entspricht, ist nicht geprüft; der Wortlaut 2017 sagt „nachfolgend“. Eine Übertragung auf 2017 ist **Analogie** (bei `praxisWertung`):
+Abgefragt am 30. Dezember 2026: `judikatur "IngG 2006" --gericht Vwgh` (28 Treffer) und `judikatur "IngG 1973"` (55 Treffer, darunter auch Entscheidungen zu einem anderen Gesetz). Zum IngG 2017 wurde die Rechtsprechung nicht abgefragt. Die Rechtssätze betreffen das Ingenieurgesetz 2006. Ob ihr Wortlaut der Fassung 2017 entspricht, ist nicht geprüft; der Wortlaut 2017 sagt „nachfolgend“. Eine Übertragung auf 2017 ist **Analogie** (bei `praxisWertung`):
 
 * VwGH 6. 3. 2013, 2012/04/0156, ECLI:AT:VWGH:2013:2012040156.X02: »Die als Verleihungsvoraussetzung geforderte Praxis nach § 2 Z. 1 lit. b IngG 2006 kann nicht erst nach Absolvierung der Prüfungen nach § 2 Z. 1 lit. a IngG 2006 erlangt werden. Das setzt aber voraus, dass schon vor diesen Prüfungen eine Praxis absolviert wird, die gehobene Kenntnisse auf jenen Fachgebieten voraussetzt …«
 * VwGH 8. 5. 2013, 2013/04/0054, ECLI:AT:VWGH:2013:2013040054.X01: Praxis zählt nur in einem Zeitraum, in dem der Bewerber bereits über die gehobenen Kenntnisse verfügte; sie kann auch vor einer Prüfung liegen, wenn die Kenntnisse auf andere Art erworben wurden.
 
-Der Rechtssatz verlangt, dass schon vor der Prüfung eine Praxis mit gehobenen Kenntnissen absolviert wird; der Wortlaut 2017 spricht von einer nachfolgenden Praxis. Das Modell entscheidet diesen Widerspruch nicht: vor dem Abschluss begonnene Praxis ist `offen` (siehe `praxisWertung`).
+Nach dem VwGH (zum IngG 2006) kann also auch Praxis vor der Prüfung zählen, wenn die gehobenen Kenntnisse schon vorhanden waren; verlangt wird sie nicht. Der Wortlaut 2017 sagt „nachfolgenden“. Das Modell entscheidet diese Spannung nicht: Reicht die Dauer erst zusammen mit der Praxis vor dem Abschluss, ist das Ergebnis `offen` (siehe `praxisWertung`).
 
-Keine Entscheidung zu § 5 Abs 6, § 9 Abs 2 und § 12 gefunden, die das Modell verändern würde (Suche nach dem Gesetzestitel: keine Rechtssätze zu diesen Stellen).
+In den ausgewerteten Rechtssätzen zum alten Recht fand sich nichts zu § 5 Abs 6, § 9 Abs 2 und § 12, das das Modell verändern würde; zum IngG 2017 wurde nicht abgefragt.
 
 ## Annahmen (Lesart)
 
 * **Monate:** Die Praxisdauer ist in vollendeten Monaten (Eingabe). „Mindestens dreijährig“ heißt 36 Monate, „sechsjährig“ 72 Monate.
-* **Wochenstunden:** „durchschnittlich zumindest 20 Wochenstunden“: der Durchschnitt (Eingabe `stunden`) muss mindestens 20 betragen. Der Durchschnitt wird über die gesamte Praxistätigkeit gerechnet (Lesart).
-* **Nachfolgend:** § 2 Z 1 lit b verlangt die Praxis nach dem Abschluss der Reife- und Diplomprüfung. Eine Praxis, die davor begonnen wurde (Eingabe `nachAbschluss = false`), ist nicht „ja“, sondern `offen` (VwGH 2013, Lesart).
+* **Wochenstunden:** „durchschnittlich zumindest 20 Wochenstunden“: der Durchschnitt (Eingabe `stunden`) muss mindestens 20 betragen. Dauer und Durchschnitt beziehen sich auf den geltend gemachten Praxiszeitraum, nicht auf die gesamte berufliche Tätigkeit (Lesart).
+* **Nachfolgend:** § 2 Z 1 lit b verlangt die Praxis nach dem Abschluss der Reife- und Diplomprüfung. `monate` sind die vollendeten Monate nach dem Abschluss, `monateDavor` die davor. Reichen die Monate danach, zählt die Praxis davor nicht gegen die Person; reicht erst die Summe, ist es `offen` (VwGH 2013, Lesart).
 * **Befangenheit, Monate:** Die vergangenen zwei Jahre sind 24 vollendete Monate. Ein Naheverhältnis, das vor genau 24 Monaten endete, zählt nicht mehr (Lesart; der Tag des Ablaufs wird nicht gerechnet).
-* **Rückzahlung, Tage:** „mindestens eine Woche vor dem festgesetzten Termin“ sind mindestens sieben volle Kalendertage (Eingabe `tageVorTermin`).
+* **Rückzahlung, Tage:** „mindestens eine Woche vor dem festgesetzten Termin“ heißt: Abstand in Kalendertagen zum Termin mindestens 7 (Eingabe `tageVorTermin`).
 * **Verschulden:** Das Verschulden ist eine Rechtsfrage: Eingabe als `Wertung` (sonst `offen`).
 * **Verschiebung der Mitteilungsfrist:** Das Modell rechnet kein Datum. Ob der letzte Tag der Wochenfrist an einem Samstag, Sonntag oder Feiertag auf den nächsten Werktag rückt (§ 33 AVG oder § 903 ABGB), ist nicht geprüft und eine offene Lesart; `tageVorTermin` zählt nur Tage.
 
@@ -48,7 +49,7 @@ Keine Entscheidung zu § 5 Abs 6, § 9 Abs 2 und § 12 gefunden, die das Modell 
 * Die Voraussetzungen des § 2 sind **notwendig** für das Verfahren („können … absolvieren, wenn“), nicht für die Verleihung. Die Verleihung setzt das bestandene Fachgespräch nach § 5 Abs 5 voraus, das das Modell nicht entscheidet. `zulassung` sagt daher nur, ob der Antrag offen steht, nicht, ob der Titel verliehen wird.
 * Bei der Dauer zählt jeder fehlende Monat: 35 Monate Praxis genügen für Z 1 nicht, 36 Monate schon (`praxis_drei_jahre`).
 * Der Strafrahmen des § 12 ist für alle fünf Tatbestände gleich; die Frage, ob die Tat begangen ist, entscheidet über `verstossWertung`.
-* Ein Verstoß nach § 12 Z 1 bis 3 entfällt, wenn die Berechtigung besteht; Z 4 kommt es auf die Täuschung an, nicht auf die Berechtigung (`htlTaeuschung_unabhaengig`).
+* Ein Verstoß nach § 12 Z 1 bis 3 entfällt, wenn die Berechtigung besteht; Z 4 kommt es auf die Täuschung an, nicht auf die Berechtigung (`htlTaeuschung_unabhaengig`, entfaltet nur die Definition).
 
 ## Nicht modelliert
 
@@ -58,12 +59,12 @@ Keine Entscheidung zu § 5 Abs 6, § 9 Abs 2 und § 12 gefunden, die das Modell 
 * § 9 Abs 1 und 3 (Höhe der Taxe und der Funktionsentschädigung): Verordnungen; Höhe und Aufteilung in `Durchfuehrung2018.taxe`.
 * § 10 (Führung der Bezeichnung „Ing.“): Recht ohne Rechtsfolge-Frage.
 * § 12 Strafbemessung, Verwaltungsstrafverfahren und Verjährung (VStG §§ 22, 31): nicht modelliert; die Frage der Verjährung ist im VStG zu prüfen.
-* § 13 Abs 2 und 3 (Verfahren nach dem Ingenieurgesetz 2006, Altbestand): nicht modelliert.
+* § 13 Abs 2 und 3 (Verfahren nach dem Ingenieurgesetz 2006, Altbestand): nicht modelliert. Die Berechtigung aus § 13 Abs 3 geht in die Eingabe `berechtigt` von `verstossWertung` ein.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 2, 5 Abs 5 und 6, 9 Abs 2, 12 IngG 2017 (Zulassung, Wiederholung, Befangenheit, Rückzahlung der Taxe, Strafrahmen) | `beispiel_praxis`, `beispiel_rueckzahlung`, `beispiel_verstoss_strafe`
+-- Modultabelle: §§ 2, 5 Abs 5 und 6, 9 Abs 2, 12 IngG 2017 (Zulassung, Wiederholung, Befangenheit, Rückzahlung der Taxe, Strafrahmen) | `praxis_vor_abschluss_nicht_ja`, `beispiel_rueckzahlung`, `beispiel_verstoss_strafe`
 
 namespace AustrianLawLean.IngG.Ingenieurgesetz2017
 
@@ -80,14 +81,14 @@ inductive Ausbildung where
 
 /-- Die fachbezogene Praxistätigkeit nach § 2 Z 1 lit b (auch Z 2 lit b und Z 3 lit b). Alle Angaben sind Tatsachen bis auf `fachbezogen`. -/
 structure Praxis where
-  /-- Vollendete Monate der Praxistätigkeit (Tatsache). -/
+  /-- Vollendete Monate der geltend gemachten Praxistätigkeit nach dem Abschluss der Prüfung, „nachfolgenden“ (Tatsache). -/
   monate : Nat
-  /-- Durchschnittliche Wochenstunden über die gesamte Praxistätigkeit (Tatsache). -/
+  /-- Durchschnittliche Wochenstunden im geltend gemachten Praxiszeitraum (Tatsache). -/
   stunden : Rat
-  /-- Die Tätigkeit ist fachbezogen im Sinn des § 2 (Wertung; der Katalog der Tätigkeiten steht in § 2 der Durchführungsverordnung und wird nicht geprüft). -/
+  /-- Die Tätigkeit ist fachbezogen, und die Kenntnisse, Fertigkeiten und Kompetenz wurden in ihr „angewandt, vertieft und erweitert“ (§ 2 Z 1 lit b; eine Wertung für beides; der Katalog der Tätigkeiten steht in § 2 der Durchführungsverordnung und wird nicht geprüft). -/
   fachbezogen : Wertung
-  /-- Die Praxis liegt nach dem Abschluss der Reife- und Diplomprüfung (Tatsache, „nachfolgende“). -/
-  nachAbschluss : Bool
+  /-- Vollendete Monate solcher Praxis vor dem Abschluss der Prüfung (Tatsache). -/
+  monateDavor : Nat
 
 /-- § 2 Z 1 lit b, Z 2 lit b: mindestens drei Jahre (36 Monate); § 2 Z 3 lit b: mindestens sechs Jahre (72 Monate). -/
 def mindestMonate : Ausbildung → Nat
@@ -100,11 +101,14 @@ def ausbildungWertung : Ausbildung → Wertung
   | .ausland e => e
   | .reifeVergleich v => v
 
-/-- § 2 Z 1 lit b: Dauer (Monate), Stunden (mindestens 20) und fachbezogen. Fehlt Dauer oder Stunden, ist es `nein` (Tatsache). Liegt die Praxis vor dem Abschluss der Prüfung, ist es `offen` (VwGH 8. 5. 2013 und 6. 3. 2013 bei § 2 Z 1 lit b IngG 2006; **Analogie**). Sonst entscheidet die Fachbezogenheit. -/
+/-- § 2 Z 1 lit b: Dauer (Monate), Stunden (mindestens 20) und fachbezogen. Weniger als 20 Stunden ist `nein`. Reichen die Monate nach dem Abschluss, ist die Zeit erfüllt. Reicht erst die Summe mit den Monaten davor, ist es `offen` (VwGH 8. 5. 2013 und 6. 3. 2013 bei § 2 Z 1 lit b IngG 2006; **Analogie**). Sonst `nein`. Dazu kommt die Wertung `fachbezogen`. -/
 def praxisWertung (a : Ausbildung) (p : Praxis) : Wertung :=
-  let zeit : Wertung := if p.monate < mindestMonate a || p.stunden < 20 then .nein else .ja
-  let nachher : Wertung := if p.nachAbschluss then .ja else .offen
-  Wertung.und (Wertung.und zeit nachher) p.fachbezogen
+  let zeit : Wertung :=
+    if p.stunden < 20 then .nein
+    else if mindestMonate a ≤ p.monate then .ja
+    else if mindestMonate a ≤ p.monate + p.monateDavor then .offen
+    else .nein
+  Wertung.und zeit p.fachbezogen
 
 /-- § 2 Abs 1: Der Antrag auf das Zertifizierungsverfahren kann gestellt werden, wenn die Voraussetzungen einer der drei Alternativen erfüllt sind. Das ist eine notwendige Bedingung für das Verfahren, nicht die Verleihung des Titels (Befund). -/
 def zulassung (a : Ausbildung) (p : Praxis) : Wertung :=
@@ -151,7 +155,7 @@ def rueckzahlung (anteilCent : Nat) (fachgespraechFand terminVersaeumt : Bool) (
 
 /-- § 12 Z 1 bis 5: Die Tatbestände der Verwaltungsübertretung. -/
 inductive Verstoss where
-  /-- Z 1: Führen der Qualifikationsbezeichnung ohne Berechtigung. -/
+  /-- Z 1: Führen der Qualifikationsbezeichnung, auch in Wortgruppen oder Wortverbindungen, oder Beifügen zum Namen einer Körperschaft, ohne Berechtigung. -/
   | fuehrenOhneBerechtigung
   /-- Z 2: Führen der Standesbezeichnung ohne Berechtigung. -/
   | standesbezeichnungOhne
@@ -163,7 +167,7 @@ inductive Verstoss where
   | unwahreBescheinigung
   deriving DecidableEq, Repr
 
-/-- § 12: Ob der Tatbestand erfüllt ist. Z 1 bis 3 setzen die fehlende Berechtigung voraus, Z 4 die Täuschung, Z 5 die Unwahrheit. -/
+/-- § 12: Ob der Tatbestand erfüllt ist. `berechtigt` erfasst auch die Berechtigung der Inhaberinnen und Inhaber der alten Standesbezeichnung (§ 13 Abs 3). Z 1 bis 3 setzen die fehlende Berechtigung voraus, Z 4 die Täuschung, Z 5 die Unwahrheit. -/
 def verstossWertung (v : Verstoss) (berechtigt taeuscht : Wertung) (unwahr : Bool) : Wertung :=
   match v with
   | .fuehrenOhneBerechtigung | .standesbezeichnungOhne | .htlOhne =>
@@ -176,33 +180,37 @@ def strafrahmenCent : Nat × Nat := (20000, 1500000)
 
 /-- § 2 Z 1 lit b: Die Dauer ist in Monaten zu rechnen. Mit 35 Monaten fehlt die Voraussetzung, mit 36 genügt sie (bei sonst erfüllten Angaben). -/
 theorem praxis_drei_jahre (a : Ausbildung) (h : a = .reifeDiplom .ja) :
-    praxisWertung a ⟨35, 20, .ja, true⟩ = .nein ∧ praxisWertung a ⟨36, 20, .ja, true⟩ = .ja := by
+    praxisWertung a ⟨35, 20, .ja, 0⟩ = .nein ∧ praxisWertung a ⟨36, 20, .ja, 0⟩ = .ja := by
   subst h
   decide
 
 /-- § 2 Z 1 lit b: Die Stunden sind ein Durchschnitt; 19 Stunden genügen nicht, 20 schon. -/
 theorem praxis_zwanzig_stunden :
-    praxisWertung (.reifeDiplom .ja) ⟨36, 19, .ja, true⟩ = .nein ∧
-    praxisWertung (.reifeDiplom .ja) ⟨36, 20, .ja, true⟩ = .ja := by
+    praxisWertung (.reifeDiplom .ja) ⟨36, 19, .ja, 0⟩ = .nein ∧
+    praxisWertung (.reifeDiplom .ja) ⟨36, 20, .ja, 0⟩ = .ja := by
   decide
 
-/-- Vor dem Abschluss begonnene Praxis ist nie `ja`: Der VwGH verlangt gehobene Kenntnisse, und der Wortlaut „nachfolgend“ spricht dagegen. -/
-theorem praxis_vor_abschluss_nicht_ja (a : Ausbildung) (p : Praxis) (h : p.nachAbschluss = false) :
+/-- Reichen die Monate nach dem Abschluss allein nicht, ist das Ergebnis nie `ja`, wie lange auch vorher gearbeitet wurde: Der Wortlaut sagt „nachfolgenden“. -/
+theorem praxis_vor_abschluss_nicht_ja (a : Ausbildung) (p : Praxis) (h : p.monate < mindestMonate a) :
     praxisWertung a p ≠ .ja := by
-  simp only [praxisWertung, h]
-  cases p.fachbezogen <;> split <;> simp [Wertung.und]
+  have h' : ¬ mindestMonate a ≤ p.monate := Nat.not_le.mpr h
+  unfold praxisWertung
+  by_cases hs : p.stunden < 20 <;> by_cases hd : mindestMonate a ≤ p.monate + p.monateDavor <;>
+    cases p.fachbezogen <;> simp [hs, hd, h', Wertung.und]
 
 /-- § 5 Abs 5 Satz 7: Nach einem nicht bestandenen ersten Fachgespräch ist eine Wiederholung zulässig, nach dem zweiten nicht mehr; nach einem bestandenen nicht. -/
 theorem hoechstens_eine_wiederholung : wiederholungZulaessig 1 false = true ∧ wiederholungZulaessig 2 false = false ∧ wiederholungZulaessig 0 false = false ∧ wiederholungZulaessig 1 true = false := by
   decide
 
 /-- § 5 Abs 6: Liegt das Ende des Naheverhältnisses 24 Monate oder mehr zurück, ist die Wertung `nein`, auch wenn die Frage der Nähe offen ist. -/
-theorem befangenheit_nach_zwei_jahren (naheAktuell : Wertung) : befangenheit naheAktuell (some 24) = .nein := by
-  simp [befangenheit]
+theorem befangenheit_nach_zwei_jahren (naheAktuell : Wertung) (m : Nat) (h : 24 ≤ m) :
+    befangenheit naheAktuell (some m) = .nein := by
+  simp [befangenheit, Nat.not_lt.mpr h]
 
-/-- § 5 Abs 6: Vor zwei Jahren endet die Befangenheit nicht, bevor 24 Monate vergangen sind (Lesart). -/
-theorem befangenheit_innerhalb_zwei_jahren (naheAktuell : Wertung) : befangenheit naheAktuell (some 23) = naheAktuell := by
-  simp [befangenheit]
+/-- § 5 Abs 6: Endete das Naheverhältnis vor weniger als 24 vollendeten Monaten, entscheidet weiter die Wertung zur Nähe (Lesart). -/
+theorem befangenheit_innerhalb_zwei_jahren (naheAktuell : Wertung) (m : Nat) (h : m < 24) :
+    befangenheit naheAktuell (some m) = naheAktuell := by
+  simp [befangenheit, h]
 
 /-- § 9 Abs 2 Satz 2: Findet das Fachgespräch statt, gibt es nichts zurück. -/
 theorem rueckzahlung_fachgespraech (t : Nat) (v : Bool) (tage : Nat) (w : Wertung) :
@@ -214,22 +222,22 @@ theorem rueckzahlung_rechtzeitig (t : Nat) (tage : Nat) (w : Wertung) (h : 7 ≤
     rueckzahlung t false true tage w = .betrag t := by
   simp [rueckzahlung, h]
 
-/-- § 9 Abs 2 Satz 3: Wer den Termin ohne rechtzeitige Absage und ohne fehlendes Verschulden versäumt, verliert den Betrag. Sechs Tage sind zu wenig. -/
-theorem rueckzahlung_verfall : rueckzahlung 100000 false true 6 .nein = .verfallen := by
-  decide
+/-- § 9 Abs 2 Satz 3: Wer den Termin ohne rechtzeitige Absage und ohne fehlendes Verschulden versäumt, verliert den Betrag: Ein Abstand unter sieben Tagen ist zu wenig. -/
+theorem rueckzahlung_verfall (t tage : Nat) (h : tage < 7) : rueckzahlung t false true tage .nein = .verfallen := by
+  simp [rueckzahlung, Nat.not_le.mpr h]
 
 /-- § 9 Abs 2 Satz 3: Ohne Verschulden bleibt der Betrag, also nicht `verfallen`. -/
 theorem rueckzahlung_ohne_verschulden (t : Nat) (tage : Nat) (h : tage < 7) :
     rueckzahlung t false true tage .ja = .betrag t := by
   simp [rueckzahlung, Nat.not_le.mpr h]
 
-/-- § 12 Z 4: Die Täuschung hängt nicht an der Berechtigung. -/
+/-- § 12 Z 4: Die Täuschung hängt nicht an der Berechtigung (entfaltet nur die Definition). -/
 theorem htlTaeuschung_unabhaengig (b : Wertung) (t : Wertung) (u : Bool) :
     verstossWertung .htlTaeuschung b t u = t := by
   rfl
 
-/-- § 12 Z 5: Ist die Bescheinigung unwahr, ist der Tatbestand erfüllt (Verschulden und Verjährung nicht geprüft). -/
-theorem unwahr_strafbar (b t : Wertung) : verstossWertung .unwahreBescheinigung b t true = .ja := by
+/-- § 12 Z 5: Ist die Bescheinigung unwahr, ist der Tatbestand erfüllt (Verschulden und Verjährung nicht geprüft; entfaltet nur die Definition). -/
+theorem unwahr_tatbestand (b t : Wertung) : verstossWertung .unwahreBescheinigung b t true = .ja := by
   rfl
 
 /-- § 12 Z 1 bis 3: Wer berechtigt ist, begeht den Verstoß nicht. -/
@@ -238,8 +246,9 @@ theorem berechtigt_kein_verstoss (v : Verstoss) (t : Wertung) (u : Bool) (h : v 
   rcases h with rfl | rfl | rfl <;> rfl
 
 /-- Vor dem 1. Mai 2017 antwortet das Modell für § 2 nicht (`none`). -/
-theorem zulassungAm_vor_giltAb (a : Ausbildung) (p : Praxis) : zulassungAm ⟨2017, 4, 30⟩ a p = none := by
-  simp [zulassungAm, giltAb, show AustrianLawLean.Grundlagen.Datum.lt ⟨2017, 4, 30⟩ ⟨2017, 5, 1⟩ = true from by decide]
+theorem zulassungAm_vor_giltAb (tag : AustrianLawLean.Grundlagen.Datum) (a : Ausbildung) (p : Praxis)
+    (h : AustrianLawLean.Grundlagen.Datum.lt tag giltAb = true) : zulassungAm tag a p = none := by
+  simp [zulassungAm, h]
 
 /-- Beispiele (Nicht-Leerheit): Die Tatbestände mit einem Ergebnis; die Berechtigung offen gibt `offen`. -/
 theorem beispiel_verstoss_strafe :
@@ -251,12 +260,14 @@ theorem beispiel_verstoss_strafe :
     strafrahmenCent = (20000, 1500000) := by
   decide
 
-/-- Beispiele (Nicht-Leerheit): Eine Praxis von 36 Monaten mit 20 Stunden nach dem Abschluss ist zulassungsfähig, sofern die Tätigkeit fachbezogen ist; dieselbe Praxis vor dem Abschluss ist `offen`. -/
+/-- Beispiele (Nicht-Leerheit): Eine Praxis von 36 Monaten mit 20 Stunden nach dem Abschluss ist zulassungsfähig, sofern die Tätigkeit fachbezogen ist; reichen die 36 Monate erst mit einem Jahr vor dem Abschluss, ist es `offen`; ein Jahr davor schadet nicht, wenn die Zeit danach allein reicht. -/
 theorem beispiel_praxis :
-    zulassung (.reifeDiplom .ja) ⟨36, 20, .ja, true⟩ = .ja ∧
-    zulassung (.reifeDiplom .ja) ⟨36, 20, .ja, false⟩ = .offen ∧
-    zulassung (.reifeVergleich .ja) ⟨71, 20, .ja, true⟩ = .nein ∧
-    zulassung (.ausland .nein) ⟨60, 25, .ja, true⟩ = .nein := by
+    zulassung (.reifeDiplom .ja) ⟨36, 20, .ja, 0⟩ = .ja ∧
+    zulassung (.reifeDiplom .ja) ⟨24, 20, .ja, 12⟩ = .offen ∧
+    zulassung (.reifeDiplom .ja) ⟨60, 20, .ja, 12⟩ = .ja ∧
+    zulassung (.reifeDiplom .ja) ⟨23, 20, .ja, 12⟩ = .nein ∧
+    zulassung (.reifeVergleich .ja) ⟨71, 20, .ja, 0⟩ = .nein ∧
+    zulassung (.ausland .nein) ⟨60, 25, .ja, 0⟩ = .nein := by
   decide
 
 theorem beispiel_rueckzahlung :
