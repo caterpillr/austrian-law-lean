@@ -25,7 +25,7 @@ theorem frage_nach_erwerb :
     Ansuchen.ansuchenRechtzeitig ⟨2026, 10, 6⟩ (.erwerb ⟨2026, 4, 3⟩ true) = some .nein := by decide
 
 /-- **Frage:** Sie wollen in Tirol mit dem Bau beginnen, bevor die Förderung zugesichert ist. Dürfen Sie das?
-**Antwort:** Ja, wenn das Land Tirol zustimmt oder wenn Sie zu den Fällen gehören, in denen Sie auch nachträglich ansuchen dürfen (§ 21 Abs 1). -/
+**Antwort:** Ja, wenn das Land Tirol zustimmt oder wenn Sie zu den Fällen gehören, in denen Sie auch nachträglich ansuchen dürfen (§ 21 Abs 1). Sind Sie eine natürliche Person, erfüllen alle Fördervoraussetzungen und lassen die Aufsicht des Landes zu, muss das Land zustimmen; ersuchen Sie um die Zustimmung vor dem Baubeginn (§ 21 Abs 2). -/
 theorem frage_tirwfgmiete_vorzeitiger_baubeginn :
     Ansuchen.baubeginnOhneZusicherung ⟨2026, 5, 4⟩ true false = some true ∧
     Ansuchen.baubeginnOhneZusicherung ⟨2026, 5, 4⟩ false true = some true ∧
@@ -44,7 +44,8 @@ theorem frage_grundkosten_2015 :
 /-- **Frage:** Ihr Vermieter in Tirol will nach einer geförderten Sanierung die Miete erhöhen. Sechs von acht Mietern stimmen zu. Sind Sie gebunden?
 **Antwort:** Ja, wenn die Sanierung gefördert wurde, zu den in § 2 Abs 8 lit a bis e genannten Arten gehört, gemeinsame Teile des Hauses betrifft und
 alle Mieter nach der Aufteilung der Gesamtkosten belastet werden (§ 28 Abs 2) und die Vereinbarung erst nach der Prüfung des
-Förderungsbegehrens durch das Land geschlossen wurde (OGH RS0133478). -/
+Förderungsbegehrens durch das Land geschlossen wurde (OGH RS0133478). Ob die Erhöhung nur das Nötige verlangt, entscheidet auf Antrag eines Mieters die
+Schlichtungsstelle oder das ordentliche Gericht (§ 28 Abs 4). -/
 theorem frage_drei_viertel : Sanierungsmiete.alleGebunden Sanierungsmiete.musterVereinbarung = some true := by decide
 
 end AustrianLawLean.Fragen.TirWFGMiete

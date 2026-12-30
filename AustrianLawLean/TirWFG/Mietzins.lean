@@ -70,7 +70,9 @@ beim VwGH keinen.
 
 * Die Höhe des Mietzinses nach § 46 MRG.
 * @nicht-modelliert 20000205/p27/abs2: Absetzbarkeit der Beträge in der Hauptmietzinsabrechnung.
-* § 27 Abs 4 Satz 2 (Zuführung zur Rückstellung).
+* @nicht-modelliert 20000205/p27/abs4/satz2: Zuführung des Stellplatzmietzinses zur Rückstellung.
+* @nicht-modelliert 20000205/p27/abs5: Bei gerechtfertigter Abwesenheit „kann“ das Land der kostendeckenden Vermietung zustimmen; die
+  Zustimmung ist die ganze Rechtsfolge (Ermessen), die Funktion hätte nur die Eingabe zurückgegeben.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -262,23 +264,21 @@ theorem gesamtbetrag_monoton (l : Lage) (r : Nat) (h : l.ruecklageCent ≤ r) (a
   simp only at e2
   grind
 
-/-! ## Weiter einheben (Abs 3 Satz 1), Stellplätze (Abs 4), Abwesenheit (Abs 5) -/
+/-! ## Weiter einheben (Abs 3 Satz 1) und Stellplätze (Abs 4) -/
 
 /-- § 27 Abs 3 Satz 1: Dürfen die bisher nach lit a oder b geleisteten Beträge weiter eingehoben werden? Nur, wenn noch vor der
     Rückzahlung des Förderungskredits sonstige Kredite getilgt und Eigenmittel abgestattet sind und die Beträge zweckgebunden verwendet
-    werden. -/
-def weiterEinheben (foerderkreditOffen sonstigeGetilgtUndEigenmittelAbgestattet zweckVerwendet : Bool) : Option Bool :=
-  if foerderkreditOffen && sonstigeGetilgtUndEigenmittelAbgestattet then some zweckVerwendet else none
+    werden. Nicht mehr gefördert (Abs 6) oder dem WGG unterliegend (Abs 7): Abs 3 gilt nicht, `none`.
+    @key 20000205/p27/abs3/satz1 -/
+def weiterEinheben (gefoerdert wgg foerderkreditOffen sonstigeGetilgtUndEigenmittelAbgestattet zweckVerwendet : Bool) :
+    Option Bool :=
+  if gefoerdert && !wgg && foerderkreditOffen && sonstigeGetilgtUndEigenmittelAbgestattet then some zweckVerwendet else none
 
-/-- § 27 Abs 4 Satz 1: Überschreitet der Mietzins für einen geförderten Stellplatz das ortsübliche Ausmaß nicht?
-    @key 20000205/p27/abs4 -/
-def stellplatzNichtUeberOrtsueblich (mietCent ortsueblichCent : Nat) : Bool := decide (mietCent ≤ ortsueblichCent)
-
-/-- § 27 Abs 5: Liegt die Zustimmung des Landes zur kostendeckenden Vermietung vor, die Abs 5 bei gerechtfertigter Abwesenheit erlaubt
-    („kann“)? Ohne gerechtfertigte Abwesenheit sagt Abs 5 nichts.
-    @key 20000205/p27/abs5 -/
-def abwesenheitVermietung (gerechtfertigtAbwesend zustimmung : Bool) : Option Bool :=
-  if gerechtfertigtAbwesend then some zustimmung else none
+/-- § 27 Abs 4 Satz 1: Überschreitet der Mietzins für einen geförderten Stellplatz das ortsübliche Ausmaß nicht? `none`, wenn Abs 4 nicht
+    gilt: nicht mehr gefördert (Abs 6) oder dem WGG unterliegend (Abs 7).
+    @key 20000205/p27/abs4/satz1 -/
+def stellplatzNichtUeberOrtsueblich (gefoerdert wgg : Bool) (mietCent ortsueblichCent : Nat) : Option Bool :=
+  if gefoerdert && !wgg then some (decide (mietCent ≤ ortsueblichCent)) else none
 
 /-! ## Beispiele -/
 
@@ -332,8 +332,10 @@ example : eigenmittelGrundlageZulaessig ⟨2026, 1, 1⟩ 20 40 = some true ∧ e
 example : giltAlsGefoerdert false false false = false ∧ giltAlsGefoerdert false false true = true ∧
     giltAlsGefoerdert false true false = true ∧ giltAlsGefoerdert true false false = true := by decide
 
-example : weiterEinheben true true true = some true ∧ weiterEinheben true true false = some false ∧ weiterEinheben false true true = none ∧
-    stellplatzNichtUeberOrtsueblich 5000 5000 = true ∧ stellplatzNichtUeberOrtsueblich 5001 5000 = false ∧
-    abwesenheitVermietung true true = some true ∧ abwesenheitVermietung false true = none := by decide
+example : weiterEinheben true false true true true = some true ∧ weiterEinheben true false true true false = some false ∧
+    weiterEinheben true false false true true = none ∧ weiterEinheben true false true false true = none ∧
+    weiterEinheben false false true true true = none ∧ weiterEinheben true true true true true = none ∧
+    stellplatzNichtUeberOrtsueblich true false 5000 5000 = some true ∧ stellplatzNichtUeberOrtsueblich true false 5001 5000 = some false ∧
+    stellplatzNichtUeberOrtsueblich false false 5000 5000 = none ∧ stellplatzNichtUeberOrtsueblich true true 5000 5000 = none := by decide
 
 end AustrianLawLean.TirWFG.Mietzins

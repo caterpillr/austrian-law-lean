@@ -29,10 +29,12 @@ def beginn : Zeile → Beginn
 def frei : Zeile → Frei
   | .entschaedigungGeltendMachen => .offen
 
-/-- Ein Jahr ab dem Ende der Katastrophe: am Jahrestag rechtzeitig, am Tag danach nicht. -/
+/-- Ein Jahr ab dem Ende der Katastrophe: am Jahrestag rechtzeitig, am Tag danach nicht. Eine Folge der Verspätung nennt das Gesetz
+    nicht: der Gerichtsweg bleibt dann `offen`. -/
 theorem noekhg_entschaedigung_ein_jahr :
     dauer .entschaedigungGeltendMachen = .jahre 1 ∧ AustrianLawLean.NOeKHG.Entschaedigung.geltendmachungRechtzeitig ⟨2028, 3, 1⟩ ⟨2029, 3, 1⟩ = .ja ∧
-    AustrianLawLean.NOeKHG.Entschaedigung.geltendmachungRechtzeitig ⟨2028, 3, 1⟩ ⟨2029, 3, 2⟩ = .nein := by
+    AustrianLawLean.NOeKHG.Entschaedigung.geltendmachungRechtzeitig ⟨2028, 3, 1⟩ ⟨2029, 3, 2⟩ = .nein ∧
+    AustrianLawLean.NOeKHG.Entschaedigung.gerichtsweg ⟨2029, 3, 2⟩ ⟨2030, 3, 3⟩ .nein .nein = .offen := by
   decide +kernel
 
 end AustrianLawLean.Alltagsfristen.NOeKHG

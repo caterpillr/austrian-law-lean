@@ -29,13 +29,13 @@ theorem frage_beginn_530 :
   decide
 
 /-- **Frage:** Eine Baustelle in Wien beginnt um 6.00 Uhr früh. Darf sie beginnen?
-    **Antwort:** Ja, was die Nachtregel betrifft: Nach dem Wortlaut endet die Nachtzeit um 6.00 Uhr früh (§ 4 Abs 1 Wr BaulärmG); andere Vorschriften des Gesetzes und eine Einstellung durch die Behörde können entgegenstehen. Ob die Minute 6.00 Uhr selbst noch zur Nacht zählt, sagt der Text nicht ausdrücklich. -/
+    **Antwort:** Ja, nach der Nachtregel: die Nachtzeit dauert bis 6.00 Uhr früh (§ 4 Abs 1 Wr BaulärmG). Andere Vorschriften des Gesetzes, etwa eine nötige Ausnahme von den Lärmgrenzwerten (§ 3 Abs 7), und eine Einstellung durch die Behörde können trotzdem entgegenstehen. -/
 theorem frage_beginn_sechs_uhr :
     nachtarbeitStehtNichtEntgegen ⟨360, 400, false, nein, nein, nein⟩ = ja := by
   decide
 
 /-- **Frage:** Ein Bauherr in Wien sagt, leisere Maschinen würden sein Projekt um sechs Prozent teurer machen. Bekommt er dann eine Ausnahme von den Lärmgrenzen?
-    **Antwort:** Angenommen, die Mehrkosten stehen fest: Das Gesetz nennt eine Belastung von mehr als fünf Prozent der geschätzten Gesamtkosten als „jedenfalls“ unverhältnismäßig. Damit ist der wirtschaftliche Grund da. Ob die Behörde eine Ausnahme erteilt, hängt auch davon ab, ob öffentliche Interessen, etwa die Gesundheit der Nachbarschaft, entgegenstehen; das ist hier offen (§ 3 Abs 5 lit b und Abs 6 Wr BaulärmG). -/
+    **Antwort:** Angenommen, die Mehrkosten stehen fest: Das Gesetz nennt eine Belastung von mehr als fünf Prozent der geschätzten Gesamtkosten als „jedenfalls“ unverhältnismäßig. Damit ist der wirtschaftliche Grund da. Ob die Behörde eine Ausnahme erteilt, hängt auch davon ab, ob öffentliche Interessen, etwa die Gesundheit der Nachbarschaft, entgegenstehen. Stellen Sie den Antrag bei der Behörde und beginnen Sie erst, wenn die Ausnahme rechtskräftig erteilt ist (§ 3 Abs 5 bis 7 Wr BaulärmG). -/
 theorem frage_kosten_sechs_prozent :
     kostenGrund 6000000 100000000 = ja ∧
     grenzwertAusnahmeNichtAusgeschlossen (ausnahmegrund offen (kostenGrund 6000000 100000000)) offen = offen := by
@@ -47,10 +47,10 @@ theorem frage_kosten_fuenf_prozent :
     kostenGrund 5000000 100000000 = offen := by
   decide
 
-/-- **Frage:** Im Kärntner Bergland sperrt ein Waldbesitzer einen Privatweg, der dem Tourismus offen steht, für eine Treibjagd, die 15 Tage dauert. Darf er das?
-    **Antwort:** Für den 5. Tag bleibt das offen. Nach § 2 Abs 1 des Kärntner Gesetzes über die Wegfreiheit im Berglande darf eine
-    Treibjagd höchstens 14 Tage dauern; ob bei einer längeren die ganze Sperre entfällt oder die ersten 14 Tage gedeckt sind, sagt der
-    Text nicht. Eine Sperre am 15. Tag ist nicht zulässig. -/
+/-- **Frage:** Im Kärntner Bergland sperrt ein Waldbesitzer einen Privatweg, der dem Tourismus offen steht, für eine Treibjagd, die 15 Tage dauert, und sperrt am 5. Tag. Darf er das?
+    **Antwort:** Das ist offen. Nach § 2 Abs 1 des Kärntner Gesetzes über die Wegfreiheit im Berglande darf eine Treibjagd höchstens 14 Tage
+    dauern; ob bei einer längeren die ganze Sperre entfällt oder die ersten 14 Tage gedeckt sind, sagt der Text nicht. Am 15. Tag ist eine
+    Sperre jedenfalls nicht zulässig. -/
 theorem frage_kaernten_15_tage :
     absperrungStehtNichtEntgegen ⟨⟨2026, 10, 1⟩, ⟨2026, 10, 15⟩, ⟨2026, 10, 5⟩, ⟨2026, 10, 5⟩, 0, true, true, ja⟩ = offen ∧
     absperrungStehtNichtEntgegen ⟨⟨2026, 10, 1⟩, ⟨2026, 10, 15⟩, ⟨2026, 10, 15⟩, ⟨2026, 10, 15⟩, 0, true, true, ja⟩ = nein := by

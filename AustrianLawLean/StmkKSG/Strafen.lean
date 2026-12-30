@@ -55,13 +55,16 @@ open AustrianLawLean.Grundlagen.Wertung
 def stichtag : Datum := ⟨2014, 1, 1⟩
 
 /-- Strafbarkeit nach § 18 Abs 1. `tatTag` (Eingabe): der Tag der Tat; vor dem 1. Jänner 2014 `offen`. `begangen` (Tatsache, Eingabe). `verschulden`
-    (Wertung, Eingabe): VStG § 5 Abs 1 bei Z 1 bis 4, „mutwillig“ bei Z 5; die beiden Fälle haben dieselbe Rechtsfolge. Nicht begangen ist `nein`. -/
+    (Wertung, Eingabe): VStG § 5 Abs 1 bei Z 1 bis 4, „mutwillig“ bei Z 5; die beiden Fälle haben dieselbe Rechtsfolge. Nicht begangen ist `nein`.
+    @key 20000308/p18/abs1 -/
 def strafbar (tatTag : Datum) (begangen : Bool) (verschulden : Wertung) : Wertung :=
   if Datum.lt tatTag stichtag then .offen
   else if begangen then verschulden else .nein
 
 /-- Höchstbetrag in Euro nach § 18 Abs 2 und 3 für eine Tat am `tatTag` (für alle Tatbestände gleich). `erschwerend` (Wertung, Eingabe): besonders erschwerende Umstände im Sinne
-    des § 19 Abs 1 VStG. `ja` ergibt 36.336 Euro, `nein` 3.634 Euro, `offen` `none`. Vor dem 1. Jänner 2014 `none` (frühere Fassung nicht gelesen). -/
+    des § 19 Abs 1 VStG. `ja` ergibt 36.336 Euro, `nein` 3.634 Euro, `offen` `none`. Vor dem 1. Jänner 2014 `none` (frühere Fassung nicht gelesen).
+    @key 20000308/p18/abs2
+    @key 20000308/p18/abs3 -/
 def hoechstbetrag (tatTag : Datum) (erschwerend : Wertung) : Option Nat :=
   if Datum.lt tatTag stichtag then none
   else match erschwerend with

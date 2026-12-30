@@ -38,14 +38,19 @@ VwGH, Landesverwaltungsgerichten, VfGH und Justiz) ohne Treffer. Das Modul stüt
   Gesundheit) ist ein eigener Anspruch und hier nicht gerechnet.
 * **Eigenschutz schließt aus (`anspruch`)**: „ausschließlich oder überwiegend“ ist eine Wertung (Eingabe). Ist sie `offen`, bleibt die Antwort
   `offen`.
+* **Tag der Geltendmachung (Lesart):** `geltend` ist der Tag, an dem die schriftliche Geltendmachung bei der Behörde einlangt; ob der Postlauf
+  mitzählt, sagt das Gesetz nicht.
 * **Ende der Katastrophe (`geltendmachungRechtzeitig`)**: Das Gesetz verweist auf § 13 Abs 2 letzter Satz. Dort steht nur, dass die Verordnung über
   die Feststellung der Katastrophe aufzuheben ist, sobald deren Voraussetzungen nicht mehr gegeben sind. Das Modell nimmt den Tag der Aufhebung als
   Ende (Lesart; Eingabe). Das Ende der Frist ist der gleichnamige Tag im nächsten Jahr (`Datum.plusJahre`); fällt er auf einen freien Tag,
   rückt er nach `antragsfrist` (§ 33 Abs 2 AVG oder Art 5 EuFrÜb, Lesart: das Gesetz ordnet die Verschiebung nicht ausdrücklich an).
   Berührt die Frist die Zeit vom 22. März bis 30. April 2020, ist das Ergebnis bis zum verlängerten Ende `offen` (COVID-19-VwBG § 2).
 * **Gerichtsweg ohne Frist (`gerichtsweg`)**: Für die Festsetzung durch das Landesgericht nennt das Gesetz keine Frist. Das Modell lässt den Weg
-  nach mehr als einem Jahr ab Geltendmachung offen, sobald keine Einigung zustande kam (`ja`); am Jahrestag selbst und davor `offen`. Ein verspätet geltend gemachter Anspruch kommt nicht vor Gericht (Eingabe `rechtzeitig`). Die Lesart, ob die Einigung innerhalb
+  nach mehr als einem Jahr ab Geltendmachung offen, sobald keine Einigung zustande kam (`ja`); am Jahrestag selbst und davor `offen`. Die Lesart, ob die Einigung innerhalb
   dieses Jahres Voraussetzung ist, bleibt offen.
+* **Keine Folge der Verspätung genannt:** § 21 Abs 2 Satz 1 verlangt die Geltendmachung binnen eines Jahres, sagt aber anders als Wien
+  (§ 23 Abs 2) und die Steiermark (§ 15 Abs 2) nichts von einem Verlust. Ist `rechtzeitig` nicht `ja`, bleibt der Gerichtsweg darum `offen`;
+  eine Einigung schließt ihn trotzdem aus.
 * **Kostenersatz (`kostenersatz`)**: Der Ersatz setzt Vorsatz oder grobe Fahrlässigkeit voraus; `vorsatzOderGrob` ist eine Wertung (Eingabe).
 
 ## Geltungsbeginn
@@ -86,7 +91,8 @@ def inkrafttreten : Datum := ⟨2016, 9, 2⟩
     nach §§ 16 und 17; ohne diese Eigenschaft gibt § 21 Abs 1 keinen Anspruch (`nein`). `eigenschutz` (Wertung, Eingabe): die Maßnahme diente
     ausschließlich oder überwiegend der Abwehr von Schäden der Verpflichteten oder ihrer Angehörigen. Dann besteht kein Anspruch.
     `verpflichtet` umfasst auch die Duldungspflicht für Signalanlagen nach § 10 Abs 2 (Anspruch gegen die Gemeinde; ‚§ 21 Abs. 1 und 2 gilt sinngemäß‘). Für Einrichtungen, die Gemeinden, Gemeindeverbände und das Land nach § 17 Abs 5 kostenlos zur Verfügung stellen, ist
-    `false` einzugeben. -/
+    `false` einzugeben.
+    @key 20001126/p21/abs1 -/
 def anspruch (verpflichtet : Bool) (eigenschutz : Wertung) : Wertung :=
   if verpflichtet then Wertung.nicht eigenschutz else .nein
 
@@ -108,23 +114,27 @@ example : anspruchNoe ⟨2020, 6, 1⟩ true .nein = .ja ∧ anspruchNoe ⟨2016,
 
 /-- Geltendmachung rechtzeitig, wenn der Anspruch binnen eines Jahres ab dem Ende der Katastrophe schriftlich geltend gemacht wird
     (§ 21 Abs 2 Satz 1). `ende` (Eingabe): der Tag, an dem die Verordnung nach § 13 Abs 2 aufgehoben wird (Lesart). Das Ende der Frist ist
-    der gleichnamige Tag im folgenden Jahr (`Datum.plusJahre`, Klemmregel am 29. Februar); ein freier Endtag rückt nach `antragsfrist`. -/
+    der gleichnamige Tag im folgenden Jahr (`Datum.plusJahre`, Klemmregel am 29. Februar); ein freier Endtag rückt nach `antragsfrist`.
+    @key 20001126/p21/abs2/satz1
+    @nicht-modelliert 20001126/p21/abs2/satz2: Einigung innerhalb eines Jahres „anzustreben“, ohne eigene Rechtsfolge
+    @nicht-modelliert 20001126/p21/abs3: Beitrag des Landes zu den Einsatzkosten; Richtlinie der Landesregierung, keine Rechenregel -/
 def geltendmachungRechtzeitig (ende geltend : Datum) : Wertung :=
   if Datum.lt ende inkrafttreten then .offen
   else antragsfrist ende (ende.plusJahre 1) geltend
 
 /-- Der Gerichtsweg nach § 21 Abs 2 Satz 3 und 4. `einigung` (Wertung, Eingabe): ob eine Einigung zustande kam; `rechtzeitig` (Wertung, Eingabe):
-    ob der Anspruch nach Satz 1 rechtzeitig geltend gemacht wurde (`geltendmachungRechtzeitig`), sonst `nein`. Eine Einigung schließt den
-    Gerichtsweg aus (`nein`). Ohne Einigung ist der Weg frei (`ja`), wenn seit der Geltendmachung mehr als ein Jahr vergangen ist (am Jahrestag selbst `offen`); davor `offen`,
-    weil das Gesetz für den Gerichtsantrag keine Frist nennt und die Einigung ein Jahr lang angestrebt werden soll. -/
+    ob der Anspruch nach Satz 1 rechtzeitig geltend gemacht wurde (`geltendmachungRechtzeitig`). Eine Einigung schließt den
+    Gerichtsweg aus (`nein`). Das Gesetz nennt keine Folge der Verspätung: ist `rechtzeitig` nicht `ja`, ist der Weg `offen`. Ohne Einigung ist der Weg frei (`ja`), wenn seit der Geltendmachung mehr als ein Jahr vergangen ist (am Jahrestag selbst `offen`); davor `offen`,
+    weil das Gesetz für den Gerichtsantrag keine Frist nennt und die Einigung ein Jahr lang angestrebt werden soll.
+    @key 20001126/p21/abs2/satz3
+    @nicht-modelliert 20001126/p21/abs2/satz4: Verfahren vor dem Landesgericht nach dem Eisenbahn-Enteignungsentschädigungsgesetz -/
 def gerichtsweg (geltend tag : Datum) (rechtzeitig einigung : Wertung) : Wertung :=
-  match rechtzeitig with
-  | .nein => .nein
+  match einigung with
+  | .ja => .nein
   | .offen => .offen
-  | .ja => match einigung with
-    | .ja => .nein
-    | .offen => .offen
-    | .nein => if Datum.lt (geltend.plusJahre 1) tag then .ja else .offen
+  | .nein => match rechtzeitig with
+    | .ja => if Datum.lt (geltend.plusJahre 1) tag then .ja else .offen
+    | _ => .offen
 
 /-- Grenze der Jahresfrist: Ende der Katastrophe am 1. März 2028; das Ende ist der 1. März 2029 (Donnerstag, kein freier Tag). Am 1. März 2029
     rechtzeitig, am 2. März 2029 nicht mehr. -/
@@ -146,19 +156,26 @@ theorem noekhg_gerichtsweg_grenze :
     gerichtsweg ⟨2018, 6, 1⟩ ⟨2019, 6, 1⟩ .ja .nein = .offen ∧
     gerichtsweg ⟨2018, 6, 1⟩ ⟨2019, 6, 2⟩ .ja .nein = .ja ∧
     gerichtsweg ⟨2018, 6, 1⟩ ⟨2019, 6, 2⟩ .ja .ja = .nein ∧
-    gerichtsweg ⟨2018, 6, 1⟩ ⟨2019, 6, 2⟩ .nein .nein = .nein := by decide +kernel
+    gerichtsweg ⟨2018, 6, 1⟩ ⟨2019, 6, 2⟩ .nein .nein = .offen ∧
+    gerichtsweg ⟨2018, 6, 1⟩ ⟨2019, 6, 2⟩ .nein .ja = .nein ∧
+    gerichtsweg ⟨2018, 6, 1⟩ ⟨2019, 6, 2⟩ .offen .nein = .offen ∧
+    gerichtsweg ⟨2018, 6, 1⟩ ⟨2019, 6, 2⟩ .ja .offen = .offen := by decide +kernel
 
 /-! ## § 20 Abs 3 und 4: Schäden der Helfer und Kostenersatz -/
 
 /-- Das Land ersetzt den Schaden einer in der Katastrophenhilfe tätigen Person nur insoweit, als er nicht anders abgegolten wird (§ 20 Abs 3).
     `anderweitigAbgegolten` (Wertung, Eingabe): ist der Schaden anderweitig abgegolten? `ja` heißt, das Land zahlt nicht (`nein`); `nein`
-    heißt, das Land zahlt (`ja`); eine teilweise Abgeltung („insoweit“) ist hier `offen`, weil die Quote nicht gerechnet wird. -/
+    heißt, das Land zahlt (`ja`); eine teilweise Abgeltung („insoweit“) ist hier `offen`, weil die Quote nicht gerechnet wird.
+    @key 20001126/p20/abs3
+    @nicht-modelliert 20001126/p20/abs1: Kostentragung zwischen Land und Gemeinden, keine Entscheidung im Einzelfall
+    @nicht-modelliert 20001126/p20/abs2: Einordnung der Entschädigungen als Kosten -/
 def landSchadenersatz (anderweitigAbgegolten : Wertung) : Wertung :=
   Wertung.nicht anderweitigAbgegolten
 
 /-- Kostenersatz nach § 20 Abs 4: Wer vorsätzlich oder grob fahrlässig einen Umstand herbeiführt, der Schutz- und Hilfsmaßnahmen zur Folge hat,
     ersetzt die Kosten des Einsatzes und den Schaden von Land oder Gemeinde. `herbeigefuehrt` und `folge` sind Tatsachen (Eingaben); `vorsatzOderGrob`
-    ist die Verschuldensfrage (Wertung, Eingabe). Ohne Herbeiführung oder ohne Folge gibt es keinen Ersatz (`nein`). -/
+    ist die Verschuldensfrage (Wertung, Eingabe). Ohne Herbeiführung oder ohne Folge gibt es keinen Ersatz (`nein`).
+    @key 20001126/p20/abs4 -/
 def kostenersatz (herbeigefuehrt folge : Bool) (vorsatzOderGrob : Wertung) : Wertung :=
   if herbeigefuehrt && folge then vorsatzOderGrob else .nein
 

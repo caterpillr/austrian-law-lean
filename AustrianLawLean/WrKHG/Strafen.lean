@@ -72,12 +72,14 @@ def hoechststrafe : Tatgruppe → Nat
 
 /-- Strafbarkeit nach § 25 Abs 1 (für beide Gruppen gleich; das Verschulden hat je Gruppe seinen Inhalt). `tatTag` (Eingabe): der Tag der Tat. Vor dem 1. Jänner 2021 `offen` (frühere Fassung nicht gelesen). `begangen`
     (Tatsache, Eingabe): die Handlung oder Unterlassung liegt vor. `verschulden` (Wertung, Eingabe): bei Z 12 mutwillig, vorsätzlich oder grob
-    fahrlässig, bei Z 1 bis 11 das Verschulden nach VStG § 5 Abs 1. Nicht begangen ist `nein`. -/
+    fahrlässig, bei Z 1 bis 11 das Verschulden nach VStG § 5 Abs 1. Nicht begangen ist `nein`.
+    @key 20000075/p25/abs1 -/
 def strafbar (tatTag : Datum) (begangen : Bool) (verschulden : Wertung) : Wertung :=
   if Datum.lt tatTag stichtag then .offen
   else if begangen then verschulden else .nein
 
-/-- Höchstbetrag für eine Tat am `tatTag` in Euro; `none` vor dem 1. Jänner 2021 (frühere Fassung nicht gelesen). -/
+/-- Höchstbetrag für eine Tat am `tatTag` in Euro; `none` vor dem 1. Jänner 2021 (frühere Fassung nicht gelesen).
+    @key 20000075/p25/abs2 -/
 def hoechstbetrag (tatTag : Datum) (g : Tatgruppe) : Option Nat :=
   if Datum.lt tatTag stichtag then none else some (hoechststrafe g)
 

@@ -68,14 +68,16 @@ def inkrafttreten : Datum := ⟨2016, 9, 2⟩
 
 /-- Strafbarkeit nach § 22 Abs 1. `tatTag` (Eingabe): der Tag der Tat. Vor dem 2. September 2016 gilt das frühere Gesetz: `offen`.
     `betreiber` und `begangen` sind Tatsachen (Eingaben), `verschulden` ist die Verschuldensfrage nach VStG § 5 Abs 1 (Wertung, Eingabe).
-    Nicht begangen oder (bei Z 1) kein Betreiber: `nein`. -/
+    Nicht begangen oder (bei Z 1) kein Betreiber: `nein`.
+    @key 20001126/p22/abs1 -/
 def strafbar (tatTag : Datum) (t : Tatbestand) (betreiber begangen : Bool) (verschulden : Wertung) : Wertung :=
   if Datum.lt tatTag inkrafttreten then .offen
   else match t with
     | .betreiberPflicht => if betreiber && begangen then verschulden else .nein
     | .zuwiderhandlung => if begangen then verschulden else .nein
 
-/-- Höchstbetrag der Geldstrafe in Euro (§ 22 Abs 2): 3.600. Vor dem 2. September 2016 `none` (frühere Rechtslage, nicht modelliert). -/
+/-- Höchstbetrag der Geldstrafe in Euro (§ 22 Abs 2): 3.600. Vor dem 2. September 2016 `none` (frühere Rechtslage, nicht modelliert).
+    @key 20001126/p22/abs2 -/
 def hoechstbetrag (tatTag : Datum) : Option Nat :=
   if Datum.lt tatTag inkrafttreten then none else some 3600
 

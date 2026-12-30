@@ -37,6 +37,8 @@ Zivildienstgesetz und zum Rettungswesen), nicht zu §§ 15 oder 18. Vwgh, Vfgh u
   Anmeldung `ja`, am Endtag und davor `offen`. Eine verspätete Anmeldung (`rechtzeitig` = `nein`) ergibt `nein` („bei sonstigem Verlust“). Das Gesetz nennt das Bezirksgericht am Ort der Handlung (Zuständigkeit nicht geprüft).
 * **Entschädigungen zählen zu den Kosten (§ 14 Abs 2)**: Das Modell rechnet die Kosten nicht gesondert; die Entschädigung gilt als Kostenposten des Landes.
 
+* **Tag der Anmeldung (Lesart):** Eingabe ist der Tag, an dem die schriftliche Anmeldung einlangt; ob der Postlauf mitzählt, sagt das
+  Gesetz nicht.
 * **Vor Ablauf der sechs Monate** gibt `gerichtsweg` `offen` (Lesart). Gegenlesart: `nein`, weil die Voraussetzung noch nicht erfüllt ist.
 
 ## Geltungsbeginn
@@ -49,6 +51,8 @@ Zivildienstgesetz und zum Rettungswesen), nicht zu §§ 15 oder 18. Vwgh, Vfgh u
 * § 15 Abs 2 Satz 2 (Übereinkunft, Verfahren außer Streitsachen): nur die Bedingung des Gerichtswegs, kein Verfahren.
 * § 14 Abs 1 (Vollziehungskosten trägt das Land, außer Gemeinden im eigenen Wirkungsbereich; § 16 zum eigenen Wirkungsbereich): nur als Zitat.
 * §§ 11 und 12 (Benützung fremden Gutes, Inanspruchnahme von Hilfsmitteln und Unterkünften): die Leistungspflicht selbst steht in keinem Modul.
+* @nicht-modelliert 20000308/p14/abs1: Kostentragung zwischen Land und Gemeinden, keine Entscheidung im Einzelfall
+* @nicht-modelliert 20000308/p14/abs2: Einordnung der Entschädigungen als Kosten
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -64,20 +68,23 @@ open AustrianLawLean.Grundlagen.GrundverkehrFrist (antragsfrist)
 def inkrafttreten : Datum := ⟨1999, 7, 1⟩
 
 /-- Anspruch auf angemessene Entschädigung nach § 15 Abs 1. `verpflichtet` (Tatsache, Eingabe): Leistungsverpflichteter nach §§ 11 und 12.
-    `eigenschutz` (Wertung, Eingabe): die Maßnahme diente ausschließlich oder überwiegend dem Verpflichteten selbst oder seinen Angehörigen. -/
+    `eigenschutz` (Wertung, Eingabe): die Maßnahme diente ausschließlich oder überwiegend dem Verpflichteten selbst oder seinen Angehörigen.
+    @key 20000308/p15/abs1 -/
 def entschaedigung (verpflichtet : Bool) (eigenschutz : Wertung) : Wertung :=
   if verpflichtet then Wertung.nicht eigenschutz else .nein
 
 /-- Anmeldung rechtzeitig, wenn sie binnen sechs Monaten ab Kenntnis erfolgt (§ 15 Abs 2 Satz 1). `kenntnis` (Eingabe): der Tag der Kenntnis
     vom Anspruch. Das Ende ist der gleichnamige Tag im sechsten Monat danach (`Datum.plusMonate`); ein freier Endtag rückt nach `antragsfrist`.
-    Kenntnis vor dem 1. Juli 1999: `offen`. -/
+    Kenntnis vor dem 1. Juli 1999: `offen`.
+    @key 20000308/p15/abs2/satz1 -/
 def anmeldung (kenntnis anmeldungTag : Datum) : Wertung :=
   if Datum.lt kenntnis inkrafttreten then .offen
   else antragsfrist kenntnis (kenntnis.plusMonate 6) anmeldungTag
 
 /-- Gerichtsweg nach § 15 Abs 2 Satz 2. `rechtzeitig` (Wertung, Eingabe): die Anmeldung erfolgte binnen sechs Monaten ab Kenntnis; sonst ist der
     Anspruch verloren (`bei sonstigem Verlust`), also `nein`. `einigung` (Wertung, Eingabe): ob eine Übereinkunft erzielt wurde. Mit Übereinkunft `nein`.
-    Ohne Übereinkunft `ja`, wenn seit der Anmeldung mehr als sechs Monate vergangen sind (am Endtag selbst `offen`); davor `offen`. -/
+    Ohne Übereinkunft `ja`, wenn seit der Anmeldung mehr als sechs Monate vergangen sind (am Endtag selbst `offen`); davor `offen`.
+    @key 20000308/p15/abs2/satz2 -/
 def gerichtsweg (anmeldungTag tag : Datum) (rechtzeitig einigung : Wertung) : Wertung :=
   match rechtzeitig with
   | .nein => .nein

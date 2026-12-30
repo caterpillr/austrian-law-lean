@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.Fristende
 
 /-!
 # Kärntner Wegfreiheit: Absperrung für die Treibjagd (§ 2 Abs 1 Gesetz über die Wegfreiheit im Berglande)
@@ -50,6 +51,8 @@ Die Bestimmung gilt seit 16. Mai 1923 (LGBl. Nr. 18/1923) und wurde im RIS nicht
   ist die Zahl der früheren Sommersperren desselben Weges (Eingabe).
 * **Folge einer zu langen Treibjagd (offen):** Der Text sagt nur, dass die Dauer 14 Tage nicht überschreiten darf. Ob dann die
   ganze Sperre entfällt oder die ersten 14 Tage gedeckt sind, lässt das Modell offen (`sperrdauerWertung`).
+* **Anzeige (§ 2 Abs 2, Lesart):** 21 Tage zurück vom Beginn der Sperre; fällt das Ende auf einen freien Tag, ist offen, ob es auf den
+  vorangehenden Werktag rückt. Die drei Wochen werden auch auf den Anschlag bezogen.
 * Die Notwendigkeit („unerläßlich“) ist eine Wertung ohne Voreinstellung.
 
 ## Befunde
@@ -65,9 +68,8 @@ Die Bestimmung gilt seit 16. Mai 1923 (LGBl. Nr. 18/1923) und wurde im RIS nicht
 
 * § 1 (Wege im Berglande, Öffnung gegen Entschädigung, Bewilligung durch die Bezirksverwaltungsbehörde): Die Begriffe
   „unentbehrlich“ und „besonders wichtig“ sind Wertungen ohne Rechenregel; Bewilligung und Entschädigung nicht berechnet.
-* § 2 Abs 2 (Anzeige drei Wochen vorher an den Bürgermeister und die alpinen Vereine): Die Pflicht hat im Gesetz keine ausdrückliche
-  Rechtsfolge; die Frist rückwärts zu rechnen (Verschiebung auf den vorangehenden Werktag, Feiertage) ist Sache der
-  Fristenbausteine (`Fristfunktion.rueckwaerts`). Das Modell rechnet sie nicht selbst.
+* § 2 Abs 2: Die Pflicht ist nur als Rechtzeitigkeit gerechnet (`anzeigeRechtzeitig`); ein Versäumnis hat im Gesetz keine ausdrückliche
+  Rechtsfolge. Wer genau anzeigen muss (Waldbesitzer, Unternehmer, Jagdberechtigte), ist nicht geprüft.
 * § 2 Abs 3 (Bürgermeister verhindert oder beseitigt eine unzulässige Absperrung, von Amts wegen oder auf Antrag): Behördenhandeln.
   `ja` von `absperrungStehtNichtEntgegen` heißt nur, dass Abs 1 die Sperre nicht ausschließt; es sagt nichts über Abs 2 oder 3.
 * § 3 bis § 4 (Enteignung, Zwangsbenützung, Hütten): Verfahren nach Landesrecht, keine Fristen modelliert.
@@ -84,6 +86,7 @@ Keine Rechtsauskunft. Siehe README.
 namespace AustrianLawLean.KrntWegfreiheitG.Wegfreiheit
 
 open AustrianLawLean.Grundlagen
+open AustrianLawLean.Grundlagen.Fristende
 open AustrianLawLean.Grundlagen.Wertung.Wertung
 
 /-- Eine Wertung, Typ aus `Grundlagen.Wertung`. -/
@@ -153,17 +156,51 @@ structure Absperrung where
     gilt die Dauer der Treibjagd und die Wertung „unerläßlich“ zusammen (Kleene-„und“). `ja` heißt nur, dass Abs 1 die Sperre
     nicht ausschließt; es sagt nichts zu einer Anzeige nach Abs 2 oder zu einem Einschreiten nach Abs 3.
     @key 10000006/p2/abs1
-    @nicht-modelliert 10000006/p2/abs2: Anzeige drei Wochen vorher; das Gesetz nennt keine Rechtsfolge, das Modell rechnet die Frist nicht
     @nicht-modelliert 10000006/p2/abs3: Einschreiten des Bürgermeisters gegen unzulässige Sperren, Behördenhandeln
-    Endet die Sperre vor ihrem Beginn (unmögliche Eingabe), ist das Ergebnis `offen`. -/
+    Endet die Sperre oder die Treibjagd vor ihrem Beginn (unmögliche Eingabe), ist das Ergebnis `offen`. -/
 def absperrungStehtNichtEntgegen (a : Absperrung) : Wert :=
   if vor2000 a.jagdBeginn || vor2000 a.jagdEnde || vor2000 a.sperrBeginn || vor2000 a.sperrEnde then offen
   else if !a.privatwegOffen || !a.ausRuecksichtAufJagd then offen
-  else if Datum.lt a.sperrEnde a.sperrBeginn then offen
+  else if Datum.lt a.sperrEnde a.sperrBeginn || Datum.lt a.jagdEnde a.jagdBeginn then offen
   else if inJagdzeit a.jagdBeginn a.jagdEnde a.sperrBeginn a.sperrEnde
       && sommerSperreOk a.sperrBeginn a.sperrEnde a.bisherigeSommersperren then
     Wertung.Wertung.und (sperrdauerWertung a.jagdBeginn a.jagdEnde a.sperrEnde) a.unerlaesslich
   else nein
+
+/-- Das Ende der Anzeigefrist vor `sperrBeginn`: „wenigstens drei Wochen vorher“, also 21 Tage zurück. Fällt das rechnerische Ende
+    auf einen freien Tag, ist offen, ob die Frist auf den vorangehenden Werktag rückt (`Fristfunktion.rueckwaerts`, Lesart wie bei
+    allen zurückberechneten Fristen). -/
+def anzeigefristEnde (sperrBeginn : Datum) : Ende :=
+  Fristfunktion.rueckwaerts.ende argKalender (sperrBeginn.toTag - 21)
+
+/-- § 2 Abs 2: Sind Anzeige an Bürgermeister und alpine Vereine und der Anschlag in den Ausgangsorten rechtzeitig, wenn der letzte dieser
+    Schritte am Tag `erledigt` war? Nur die Rechtzeitigkeit: Das Gesetz nennt keine Folge einer verspäteten Anzeige für die Sperre.
+    Lesart: die drei Wochen gelten auch für den Anschlag. Vor 2000 `offen` (Kalenderbaustein).
+    @key 10000006/p2/abs2 -/
+def anzeigeRechtzeitig (sperrBeginn erledigt : Datum) : Wert :=
+  if vor2000 sperrBeginn || vor2000 erledigt then offen
+  else (anzeigefristEnde sperrBeginn).rechtzeitig erledigt.toTag
+
+/-- Beispiel: Sperre ab Montag, 5. Oktober 2026; 21 Tage davor ist Montag, der 14. September. -/
+theorem anzeige_drei_wochen :
+    anzeigeRechtzeitig ⟨2026, 10, 5⟩ ⟨2026, 9, 14⟩ = ja ∧ anzeigeRechtzeitig ⟨2026, 10, 5⟩ ⟨2026, 9, 15⟩ = nein := by
+  decide +kernel
+
+/-- Rechnerisches Ende am Sonntag, 13. September 2026 (Sperre ab 4. Oktober): bis Freitag, 11. September rechtzeitig, am 13. offen,
+    am 14. September zu spät. Vor 2000 offen. -/
+example : anzeigeRechtzeitig ⟨2026, 10, 4⟩ ⟨2026, 9, 11⟩ = ja ∧ anzeigeRechtzeitig ⟨2026, 10, 4⟩ ⟨2026, 9, 13⟩ = offen ∧
+    anzeigeRechtzeitig ⟨2026, 10, 4⟩ ⟨2026, 9, 14⟩ = nein ∧ anzeigeRechtzeitig ⟨1999, 10, 4⟩ ⟨1999, 9, 1⟩ = offen ∧
+    anzeigeRechtzeitig ⟨2000, 1, 30⟩ ⟨1999, 12, 30⟩ = offen := by
+  decide +kernel
+
+/-- Vor 2000 ist nichts entschieden, auch wenn nur der Beginn der Jagd oder der Sperre davor liegt. -/
+example : absperrungStehtNichtEntgegen ⟨⟨1999, 12, 30⟩, ⟨2000, 1, 5⟩, ⟨2000, 1, 2⟩, ⟨2000, 1, 3⟩, 0, true, true, nein⟩ = offen ∧
+    absperrungStehtNichtEntgegen ⟨⟨2000, 1, 1⟩, ⟨2000, 1, 5⟩, ⟨1999, 12, 31⟩, ⟨2000, 1, 2⟩, 0, true, true, ja⟩ = offen := by
+  decide
+
+/-- Unmögliche Eingabe: die Treibjagd endet vor ihrem Beginn. -/
+example : absperrungStehtNichtEntgegen ⟨⟨2026, 10, 14⟩, ⟨2026, 10, 1⟩, ⟨2026, 10, 5⟩, ⟨2026, 10, 6⟩, 0, true, true, ja⟩ = offen := by
+  decide
 
 /-- Die Fassung gilt seit 16. Mai 1923 (LGBl. Nr. 18/1923). Vor diesem Tag ist nichts entschieden: `offen`, nie eine Rechnung.
     -/
@@ -174,32 +211,32 @@ def absperrungMitStichtag (stichtag : Datum) (a : Absperrung) : Wert :=
     `sperrdauerWertung` `nein`), ist sie unzulässig, egal wie die Wertung „unerläßlich“ ausfällt. -/
 theorem zu_lange_treibjagd_nein (a : Absperrung)
     (h1 : vor2000 a.jagdBeginn = false) (h2 : vor2000 a.jagdEnde = false)
-    (h3 : vor2000 a.sperrBeginn = false) (h4 : vor2000 a.sperrEnde = false) (ho : Datum.lt a.sperrEnde a.sperrBeginn = false)
+    (h3 : vor2000 a.sperrBeginn = false) (h4 : vor2000 a.sperrEnde = false) (ho : Datum.lt a.sperrEnde a.sperrBeginn = false) (hjo : Datum.lt a.jagdEnde a.jagdBeginn = false)
     (hp : a.privatwegOffen = true) (hr : a.ausRuecksichtAufJagd = true)
     (hj : inJagdzeit a.jagdBeginn a.jagdEnde a.sperrBeginn a.sperrEnde = true)
     (hs : sommerSperreOk a.sperrBeginn a.sperrEnde a.bisherigeSommersperren = true)
     (hd : sperrdauerWertung a.jagdBeginn a.jagdEnde a.sperrEnde = nein) :
     absperrungStehtNichtEntgegen a = nein := by
-  simp [absperrungStehtNichtEntgegen, ho, h1, h2, h3, h4, hp, hr, hj, hs, hd, Wertung.Wertung.und]
+  simp [absperrungStehtNichtEntgegen, ho, hjo, h1, h2, h3, h4, hp, hr, hj, hs, hd, Wertung.Wertung.und]
 
 /-- **Satz:** Im Sommer ist nach einer früheren Sommersperre desselben Weges keine weitere Sperre zulässig (§ 2 Abs 1 Satz 3). -/
 theorem sommer_zweite_sperre_nein (a : Absperrung)
     (h1 : vor2000 a.jagdBeginn = false) (h2 : vor2000 a.jagdEnde = false)
-    (h3 : vor2000 a.sperrBeginn = false) (h4 : vor2000 a.sperrEnde = false) (ho : Datum.lt a.sperrEnde a.sperrBeginn = false)
+    (h3 : vor2000 a.sperrBeginn = false) (h4 : vor2000 a.sperrEnde = false) (ho : Datum.lt a.sperrEnde a.sperrBeginn = false) (hjo : Datum.lt a.jagdEnde a.jagdBeginn = false)
     (hp : a.privatwegOffen = true) (hr : a.ausRuecksichtAufJagd = true)
     (hj : inJagdzeit a.jagdBeginn a.jagdEnde a.sperrBeginn a.sperrEnde = true)
     (hs : sommerBeruehrt a.sperrBeginn a.sperrEnde = true) (hb : a.bisherigeSommersperren ≠ 0) :
     absperrungStehtNichtEntgegen a = nein := by
-  simp [absperrungStehtNichtEntgegen, sommerSperreOk, ho, h1, h2, h3, h4, hp, hr, hj, hs, hb]
+  simp [absperrungStehtNichtEntgegen, sommerSperreOk, ho, hjo, h1, h2, h3, h4, hp, hr, hj, hs, hb]
 
 /-- **Satz:** Eine Sperre außerhalb der Zeit der Treibjagd ist nicht zulässig (§ 2 Abs 1 Satz 1, erster Teil). -/
 theorem sperre_nach_der_jagd_nein (a : Absperrung)
     (h1 : vor2000 a.jagdBeginn = false) (h2 : vor2000 a.jagdEnde = false)
-    (h3 : vor2000 a.sperrBeginn = false) (h4 : vor2000 a.sperrEnde = false) (ho : Datum.lt a.sperrEnde a.sperrBeginn = false)
+    (h3 : vor2000 a.sperrBeginn = false) (h4 : vor2000 a.sperrEnde = false) (ho : Datum.lt a.sperrEnde a.sperrBeginn = false) (hjo : Datum.lt a.jagdEnde a.jagdBeginn = false)
     (hp : a.privatwegOffen = true) (hr : a.ausRuecksichtAufJagd = true)
     (hj : inJagdzeit a.jagdBeginn a.jagdEnde a.sperrBeginn a.sperrEnde = false) :
     absperrungStehtNichtEntgegen a = nein := by
-  simp [absperrungStehtNichtEntgegen, ho, h1, h2, h3, h4, hp, hr, hj]
+  simp [absperrungStehtNichtEntgegen, ho, hjo, h1, h2, h3, h4, hp, hr, hj]
 
 /-- Die Sommerregel betrifft nur Juni bis August: eine Sperre im September nach einer früheren Sommersperre ist erlaubt. -/
 theorem sommer_september_erlaubt :

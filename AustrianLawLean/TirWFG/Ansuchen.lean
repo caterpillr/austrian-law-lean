@@ -82,6 +82,8 @@ Abgefragt am 29. 12. 2026 mit `ris.py judikatur`: die Norm ‚TWFG §19‘ (Just
 * @nicht-modelliert 20000205/p20/abs4: Information und Hausordnung bei Mietwohnungen.
 * @nicht-modelliert 20000205/p20/abs5: Information und Ausschuss der künftigen Eigentümer.
 * @nicht-modelliert 20000205/p20/abs6: Zustimmung je Teilauszahlung („kann“).
+* @nicht-modelliert 20000205/p21/abs3: Mit der Zustimmung zum vorzeitigen Baubeginn entsteht ein Förderungsanspruch nach Maßgabe der
+  Zusicherung; die Zustimmung ist die ganze Aussage, eine Funktion hätte nur die Eingabe zurückgegeben.
 * @nicht-modelliert 20000205/p21/abs4: Ausführung nach den Unterlagen.
 * @nicht-modelliert 20000205/p21/abs5: Hinweistafel.
 
@@ -256,11 +258,12 @@ def zusatzRueckzahlungHoechstens (stichtag : Datum) (dienstnehmerWohnung gekuend
     (foerderungsbetragCent : Nat) : Option Rat :=
   if Datum.lt stichtag fassung20Ab || !(dienstnehmerWohnung && gekuendigtOderFaellig && zweckwidrig) then none else some ((foerderungsbetragCent : Rat) / 2)
 
-/-- § 20 Abs 7: Darf die Zusicherung vor der Zuzählung widerrufen werden? Eine Befugnis („kann“); nach der Zuzählung sagt Abs 7
-    nichts (`none`).
+/-- § 20 Abs 7: Darf die Zusicherung vor der Zuzählung widerrufen werden? Eine Befugnis („kann“) für den Fall, dass nicht alle
+    Voraussetzungen für die Auszahlung erfüllt sind (`some true`). Sonst `none`: Sind alle erfüllt, sagt Abs 7 nichts (kein „nur“),
+    und nach der Zuzählung gilt er nicht.
     @key p20/abs7 -/
 def widerrufMoeglich (stichtag : Datum) (schonZugezaehlt alleVoraussetzungenErfuellt : Bool) : Option Bool :=
-  if Datum.lt stichtag fassung20Ab || schonZugezaehlt then none else some (!alleVoraussetzungenErfuellt)
+  if Datum.lt stichtag fassung20Ab || schonZugezaehlt || alleVoraussetzungenErfuellt then none else some true
 
 /-- Wie über den Anspruch verfügt wird. -/
 inductive Verfuegung where
@@ -279,11 +282,11 @@ def verfuegungAusgeschlossen : Verfuegung → Option Bool
   | .vonTodesWegen => none
   | _ => some true
 
-/-- § 20 Abs 9: Darf der Bauträger eine an ihn als Zahlstelle ausgezahlte Förderung weiterzahlen? Nur mit Zustimmung des Landes; ist
-    die Förderung nicht an ihn ausgezahlt, sagt Abs 9 nichts (`none`).
+/-- § 20 Abs 9: Darf der Bauträger eine an ihn als Zahlstelle ausgezahlte Förderung weiterzahlen? „Nur mit Zustimmung“: ohne sie
+    `some false`; mit ihr folgt daraus allein kein Ja (`none`). Ist die Förderung nicht an ihn ausgezahlt, sagt Abs 9 nichts (`none`).
     @key p20/abs9 -/
 def bautraegerDarfAuszahlen (anBautraegerAlsZahlstelle zustimmung : Bool) : Option Bool :=
-  if anBautraegerAlsZahlstelle then some zustimmung else none
+  if anBautraegerAlsZahlstelle && !zustimmung then some false else none
 
 /-! ## Vorzeitiger Baubeginn (§ 21) -/
 
@@ -298,10 +301,6 @@ def baubeginnOhneZusicherung (beginn : Datum) (zustimmung fall19Abs3 : Bool) : O
     @key p21/abs2 -/
 def anspruchAufZustimmung (natuerlichePerson alleVoraussetzungen einverstandenMitAufsicht : Bool) : Bool :=
   natuerlichePerson && alleVoraussetzungen && einverstandenMitAufsicht
-
-/-- § 21 Abs 3: Mit der Zustimmung entsteht ein Anspruch auf die Förderung nach Maßgabe der Zusicherung.
-    @key p21/abs3 -/
-def anspruchNachZustimmung (zustimmungErteilt : Bool) : Wertung := if zustimmungErteilt then .ja else .offen
 
 /-! ## Beispiele -/
 
@@ -370,17 +369,18 @@ example : zusatzRueckzahlungHoechstens ⟨2026, 1, 1⟩ true true true 10000001 
   decide +kernel
 
 example : widerrufMoeglich ⟨2026, 1, 1⟩ false false = some true ∧ widerrufMoeglich ⟨2026, 1, 1⟩ true false = none ∧
-    widerrufMoeglich ⟨2026, 1, 1⟩ false true = some false ∧ widerrufMoeglich ⟨2012, 6, 30⟩ false false = none := by decide
+    widerrufMoeglich ⟨2026, 1, 1⟩ false true = none ∧ widerrufMoeglich ⟨2012, 6, 30⟩ false false = none ∧
+    widerrufMoeglich ⟨2012, 7, 1⟩ false false = some true := by decide
 
 example : verfuegungAusgeschlossen .abtretung = some true ∧ verfuegungAusgeschlossen .vonTodesWegen = none ∧
-    bautraegerDarfAuszahlen true false = some false ∧ bautraegerDarfAuszahlen true true = some true ∧
+    bautraegerDarfAuszahlen true false = some false ∧ bautraegerDarfAuszahlen true true = none ∧
     bautraegerDarfAuszahlen false true = none := by decide
 
 example : baubeginnOhneZusicherung ⟨2026, 1, 1⟩ false false = some false ∧ baubeginnOhneZusicherung ⟨2026, 1, 1⟩ false true = some true ∧
     baubeginnOhneZusicherung ⟨2026, 1, 1⟩ true false = some true ∧ baubeginnOhneZusicherung ⟨1996, 9, 30⟩ true true = none := by decide
 
 example : anspruchAufZustimmung true true true = true ∧ anspruchAufZustimmung false true true = false ∧
-    anspruchAufZustimmung true false true = false ∧ anspruchAufZustimmung true true false = false ∧ anspruchNachZustimmung true = .ja ∧ anspruchNachZustimmung false = .offen := by
+    anspruchAufZustimmung true false true = false ∧ anspruchAufZustimmung true true false = false := by
   decide
 
 end AustrianLawLean.TirWFG.Ansuchen

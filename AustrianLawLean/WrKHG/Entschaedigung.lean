@@ -34,6 +34,8 @@ VwGH, Landesverwaltungsgerichten, Justiz) ohne Treffer. Das Modul stützt sich a
 * **Schadenersatz nur bei Frist oder Nachweis (`schadenFristEingehalten`)**: Nach sechs Monaten ab Schadenseintritt zählt nur noch der Nachweis,
   dass der Berechtigte nicht in der Lage war, fristgerecht anzumelden. Das Modell verwendet `Wertung.oder`: Ist die Frist eingehalten, ist die
   Antwort `ja`; ist der Nachweis erbracht, `ja`; sonst die Frist-Antwort. Den Nachweis legt die Eingabe fest.
+* **Tag der Anmeldung (Lesart):** Eingabe ist der Tag, an dem die schriftliche Anmeldung einlangt; ob der Postlauf mitzählt, sagt das
+  Gesetz nicht.
 * **Ende der sechs Monate (`schadenFristEingehalten`)**: Das Ende ist der gleichnamige Tag im sechsten Monat danach (`Datum.plusMonate`),
   ein freier Endtag rückt nach `antragsfrist` (§ 33 Abs 2 AVG oder Art 5 EuFrÜb). Lesart: Das Landesgesetz ordnet die Verschiebung nicht ausdrücklich
   an. Berührt die Frist die Zeit vom 22. März bis 30. April 2020, ist das Ergebnis bis zum verlängerten Ende `offen` (COVID-19-VwBG § 2).
@@ -67,6 +69,8 @@ Datum des RIS (`inkrafttretenLautRIS`), davor `offen`: Das heißt nur ‚nicht g
 * § 21 Abs 1 (Kostentragung durch die Gemeinde, Ausnahme für Einrichtungen und Organisationen auf Grund freiwilliger Zusage oder Vereinbarung).
 * § 22 Abs 2 und § 23 Abs 2: das Verfahren vor der Gemeinde und vor Gericht; der Gerichtsweg ist nur als Bedingung der Antwort modelliert.
 * § 27: die Gemeinde besorgt ihre Aufgaben im eigenen Wirkungsbereich; Auswirkung auf Fristen nicht gerechnet.
+* @nicht-modelliert 20000075/p21/abs1: Kostentragung durch die Gemeinde, keine Entscheidung im Einzelfall
+* @nicht-modelliert 20000075/p23/abs1: Heilungskosten, Invaliditätsrente, Bestattungskosten und Unterhalt; Höhe und Nachrang nicht gerechnet
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -94,7 +98,8 @@ inductive Grund where
 /-- Anspruch auf Entschädigung nach § 22 Abs 1. `schutz` (Wertung, Eingabe): die Maßnahme diente dem Betroffenen selbst oder seinen Angehörigen zum
     unmittelbaren Schutz vor Personen- oder Sachschäden. Bei Schäden nach § 18 schließt das den Anspruch aus (`nicht schutz`). Bei Leistungen
     nach §§ 19 und 20 gebührt die Entschädigung, wenn die Leistung auf Anordnung erbracht wurde (`aufAnordnung`, Tatsache). Diente die
-    Maßnahme nur teilweise dem eigenen Schutz („insoweit“), ist `schutz` als `offen` einzugeben. -/
+    Maßnahme nur teilweise dem eigenen Schutz („insoweit“), ist `schutz` als `offen` einzugeben.
+    @key 20000075/p22/abs1 -/
 def entschaedigung (grund : Grund) (aufAnordnung : Bool) (schutz : Wertung) : Wertung :=
   match grund with
   | .massnahmeSchaden => Wertung.nicht schutz
@@ -112,7 +117,8 @@ theorem entschaedigung_schutz :
 /-! ## § 22 Abs 2: Gerichtsweg -/
 
 /-- Gerichtsweg nach § 22 Abs 2: `einigung` (Wertung, Eingabe): ob mit der Gemeinde eine Vereinbarung zustande kam. Mit Einigung ist der Weg zu
-    Gericht zu (`nein`). Ohne Einigung ist er offen (`ja`), wenn seit der Anmeldung sechs Monate vergangen sind; davor `offen`. -/
+    Gericht zu (`nein`). Ohne Einigung ist er offen (`ja`), wenn seit der Anmeldung sechs Monate vergangen sind; davor `offen`.
+    @key 20000075/p22/abs2 -/
 def gerichtsweg (anmeldung tag : Datum) (einigung : Wertung) : Wertung :=
   match einigung with
   | .ja => .nein
@@ -132,7 +138,8 @@ theorem wrkhg_gerichtsweg_grenze :
 /-- Schadenersatz für Helfer (§ 23 Abs 1) muss binnen sechs Monaten ab Schadenseintritt schriftlich bei der Gemeinde angemeldet sein (§ 23 Abs 2
     Satz 1). `eintritt` (Eingabe): der Tag des Schadenseintritts. Die Frist endet am gleichnamigen Tag im sechsten Monat danach (`Datum.plusMonate`),
     ein freier Endtag rückt nach `antragsfrist`. Nach Fristablauf zählt nur der Nachweis, dass der Berechtigte nicht in der Lage war (`nachweis`,
-    Wertung, Eingabe); `Wertung.oder` drückt beides zusammen aus: fristgerecht ist `ja`, sonst entscheidet der Nachweis. Vor dem Datum des RIS (`inkrafttretenLautRIS`): `offen`. -/
+    Wertung, Eingabe); `Wertung.oder` drückt beides zusammen aus: fristgerecht ist `ja`, sonst entscheidet der Nachweis. Vor dem Datum des RIS (`inkrafttretenLautRIS`): `offen`.
+    @key 20000075/p23/abs2 -/
 def schadenFristEingehalten (eintritt anmeldung : Datum) (nachweis : Wertung) : Wertung :=
   if Datum.lt eintritt inkrafttretenLautRIS then .offen
   else Wertung.oder (antragsfrist eintritt (eintritt.plusMonate 6) anmeldung) nachweis
@@ -151,7 +158,8 @@ example : schadenFristEingehalten ⟨2013, 5, 5⟩ ⟨2013, 6, 1⟩ .nein = .off
 /-! ## § 21 Abs 2: Kostenersatz -/
 
 /-- Kostenersatz an die Gemeinde nach § 21 Abs 2. `begangen` (Tatsache, Eingabe): der Einsatz wurde mutwillig veranlasst oder ein Umstand wurde
-    herbeigeführt, der einen Einsatz zur Folge hat. `verschulden` (Wertung, Eingabe): mutwillig, vorsätzlich oder grob fahrlässig. -/
+    herbeigeführt, der einen Einsatz zur Folge hat. `verschulden` (Wertung, Eingabe): mutwillig, vorsätzlich oder grob fahrlässig.
+    @key 20000075/p21/abs2 -/
 def kostenersatz (begangen : Bool) (verschulden : Wertung) : Wertung :=
   if begangen then verschulden else .nein
 

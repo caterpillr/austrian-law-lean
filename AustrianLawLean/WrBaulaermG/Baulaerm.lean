@@ -57,6 +57,11 @@ die Bestimmungen, die das Modell nennt, keine frühere Fassung. Für eine Bauarb
 * **Bewilligung ohne Grund (Lesart):** Ist eine Ausnahme rechtskräftig, aber keiner der Gründe lit a bis c nachgewiesen, sagt der
   Text nicht, ob die Bewilligung wirkt. Das Ergebnis ist dann offen (`bewilligungGreift`); bei einer Bewilligung mit Grund ist es ja.
 
+## Mutationsprüfung
+
+Der einzige Überlebende bei `nachtarbeitStehtNichtEntgegen` vertauscht die Argumente des Kleene-„oder“; das ist gleichwertig, weil
+die Verknüpfung kommutativ ist.
+
 ## Befunde
 
 * **Nachtarbeit ist ohne Bewilligung verboten, wenn keine Gefahr und keine Versorgungsleitung im Spiel ist
@@ -77,9 +82,7 @@ die Bestimmungen, die das Modell nennt, keine frühere Fassung. Für eine Bauarb
   Verordnungsvorbehalt; die Wertungen sind nicht als Eingabe geführt. § 2 Abs 4 Satz 2 (5 vH) ist modelliert, § 2 Abs 4 Satz 1 und 3 nicht.
 * § 2 Abs 5 (Verantwortung bei fehlendem Bauführer): Zuordnung der Person, nicht die Zulässigkeit.
 * § 3 Abs 1 bis 4 (Emissions- und Immissionsgrenzwerte, Messverfahren): Die Werte stehen in Verordnungen der Landesregierung.
-* § 3 Abs 7: Vor rechtskräftiger Erteilung der Ausnahme von den Grenzwerten (Abs 5) darf nicht begonnen oder fortgesetzt
-  werden, auch tagsüber; nach § 6 strafbar. Nicht modelliert: `grenzwertAusnahmeNichtAusgeschlossen` `ja` sagt nichts über eine
-  erteilte Bewilligung.
+* § 3 Abs 7 ist in `grenzwertArbeitStehtNichtEntgegen` modelliert; die Strafbarkeit nach § 6 nicht.
 * § 3 Abs 8 und § 4 Abs 4 (Entscheidung „in der Regel binnen 4 Wochen“): Ordnungsfrist ohne Rechtsfolge.
 * § 4 Abs 2 (Auflagen, Bedingungen, Befristungen zum Schutz der Nachbarschaft): Ermessen; die Einhaltung ist nicht geprüft.
 * § 4a (Schutzmaßnahmen für Schulen, Kirchen und Krankenanstalten): Ermessen der Behörde, keine Eingabe rechenbar.
@@ -136,11 +139,11 @@ def bewilligungGreift (f : NachtFall) : Wert :=
 
 /-- Steht die Bauarbeit nach § 4 Abs 1, 3 und 5 nicht entgegen? `ja` heißt: das Verbot greift nicht (am Tag, mit Bewilligung,
     bei Gefahr oder für Leitungen); `nein`: verboten; `offen`: die Wertung ist nicht entschieden. Berührt die Arbeit die Nacht
-    nicht, gilt das Verbot nicht. @key 20000056/p4/abs1/satz1 @key 20000056/p4/abs5
+    nicht, gilt das Verbot nicht. Minuten über 1440 sind unmöglich: `offen`. @key 20000056/p4/abs1/satz1 @key 20000056/p4/abs5
     @nicht-modelliert 20000056/p4/abs2: Auflagen, Bedingungen und Befristungen (Ermessen), ihre Einhaltung ist nicht geprüft
     @nicht-modelliert 20000056/p4/abs4: Entscheidung „in der Regel binnen 4 Wochen“, Ordnungsfrist ohne Rechtsfolge -/
 def nachtarbeitStehtNichtEntgegen (f : NachtFall) : Wert :=
-  if f.beginn = f.ende then offen
+  if f.beginn = f.ende || decide (1440 < f.beginn) || decide (1440 < f.ende) then offen
   else if beruehrtNachtzeit f.beginn f.ende then
     Wertung.Wertung.oder (Wertung.Wertung.oder f.gefahr f.leitungen) (bewilligungGreift f)
   else ja
@@ -182,22 +185,38 @@ def ausnahmegrund (technischUnmoeglich kosten : Wert) : Wert :=
     @nicht-modelliert 20000056/p3/abs4: A-Bewertung in dB, Festlegung durch Verordnung
     @nicht-modelliert 20000056/p3/abs6/satz2: Auflagen, Bedingungen und Befristungen (Ermessen, nicht geprüft)
     @nicht-modelliert 20000056/p3/abs6/satz3: die Ausnahme ersetzt nicht die Nachtbewilligung (§ 4); im Modell getrennt
-    @nicht-modelliert 20000056/p3/abs7: Vor rechtskräftiger Erteilung darf nicht begonnen werden; tagsüber nicht modelliert
     @nicht-modelliert 20000056/p3/abs8: Entscheidung „in der Regel binnen 4 Wochen“, Ordnungsfrist ohne Rechtsfolge -/
 def grenzwertAusnahmeNichtAusgeschlossen (grund entgegenstehendeInteressen : Wert) : Wert :=
   Wertung.Wertung.und grund (Wertung.Wertung.nicht entgegenstehendeInteressen)
 
+/-- § 3 Abs 7: Braucht die Bauarbeit eine Ausnahme von den Grenzwerten (§ 3 Abs 5), darf sie vor deren rechtskräftiger Erteilung
+    nicht begonnen oder fortgesetzt werden, auch tagsüber. `ja` heißt nur, dass Abs 7 nicht entgegensteht (die Nachtregel des § 4
+    bleibt). @key 20000056/p3/abs7 -/
+def grenzwertArbeitStehtNichtEntgegen (ausnahmeNoetig : Wert) (rechtskraeftigErteilt : Bool) : Wert :=
+  if rechtskraeftigErteilt then ja else Wertung.Wertung.nicht ausnahmeNoetig
+
+/-- Ohne rechtskräftige Ausnahme ist eine Arbeit, die eine braucht, nicht erlaubt (§ 3 Abs 7). -/
+theorem grenzwert_vor_rechtskraft_nein : grenzwertArbeitStehtNichtEntgegen ja false = nein := by decide
+
+example : grenzwertArbeitStehtNichtEntgegen ja true = ja ∧ grenzwertArbeitStehtNichtEntgegen nein false = ja ∧
+    grenzwertArbeitStehtNichtEntgegen offen false = offen ∧ grenzwertArbeitStehtNichtEntgegen offen true = ja := by decide
+
+/-- Minuten über 1440 sind unmöglich und darum `offen`. -/
+example : nachtarbeitStehtNichtEntgegen ⟨1441, 720, false, nein, nein, nein⟩ = offen ∧
+    nachtarbeitStehtNichtEntgegen ⟨720, 1441, false, nein, nein, nein⟩ = offen ∧
+    nachtarbeitStehtNichtEntgegen ⟨720, 1440, false, nein, nein, nein⟩ = nein := by decide
+
 /-- Tagsüber verbietet § 4 Abs 1 nichts. -/
-theorem tagsueber_steht_nicht_entgegen (f : NachtFall) (hne : f.beginn ≠ f.ende) (h : beruehrtNachtzeit f.beginn f.ende = false) :
-    nachtarbeitStehtNichtEntgegen f = ja := by
-  simp [nachtarbeitStehtNichtEntgegen, hne, h]
+theorem tagsueber_steht_nicht_entgegen (f : NachtFall) (hne : f.beginn ≠ f.ende) (hb : f.beginn ≤ 1440) (he : f.ende ≤ 1440)
+    (h : beruehrtNachtzeit f.beginn f.ende = false) : nachtarbeitStehtNichtEntgegen f = ja := by
+  simp [nachtarbeitStehtNichtEntgegen, hne, Nat.not_lt.mpr hb, Nat.not_lt.mpr he, h]
 
 /-- **Satz:** Berührt die Arbeit die Nacht, ohne rechtskräftige Bewilligung, ohne Gefahr und ohne Leitungsbetrieb, ist sie verboten
     (§ 4 Abs 1, 3 und 5). Die Gründe des Modells sind die einzigen, die das Verbot aufheben. -/
-theorem nacht_ohne_bewilligung_und_gefahr_verboten (f : NachtFall) (hne : f.beginn ≠ f.ende) (h : beruehrtNachtzeit f.beginn f.ende = true)
-    (hb : f.bewilligtRechtskraeftig = false) (hg : f.gefahr = nein) (hl : f.leitungen = nein) :
+theorem nacht_ohne_bewilligung_und_gefahr_verboten (f : NachtFall) (hne : f.beginn ≠ f.ende) (hb1 : f.beginn ≤ 1440) (he : f.ende ≤ 1440)
+    (h : beruehrtNachtzeit f.beginn f.ende = true) (hb : f.bewilligtRechtskraeftig = false) (hg : f.gefahr = nein) (hl : f.leitungen = nein) :
     nachtarbeitStehtNichtEntgegen f = nein := by
-  simp [nachtarbeitStehtNichtEntgegen, bewilligungGreift, hne, h, hb, hg, hl, Wertung.Wertung.oder]
+  simp [nachtarbeitStehtNichtEntgegen, bewilligungGreift, hne, Nat.not_lt.mpr hb1, Nat.not_lt.mpr he, h, hb, hg, hl, Wertung.Wertung.oder]
 
 /-- **Satz:** Eine Arbeit, die vor 6.00 Uhr beginnt, berührt die Nacht (§ 4 Abs 1). -/
 theorem nacht_beginn_vor_sechs_uhr_ist_nacht (beginn ende : Nat) (h : beginn < 360) :

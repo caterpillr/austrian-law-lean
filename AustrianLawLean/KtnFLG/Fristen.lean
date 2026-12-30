@@ -81,7 +81,7 @@ Das Gericht formuliert vorsichtig (‚wohl‘) und wies den Antrag in der Sache 
 
 ## Nicht modelliert
 
-* § 11 Abs 1 Satz 3 zweiter Halbsatz und Satz 4 (Nachrücken des Ersatzmanns, Gültigkeit früherer Beschlüsse), Abs 2 lit a,
+* § 11 Abs 1 Satz 3 (Ausscheiden bei Verlust des Eigentums, Nachrücken des Ersatzmanns) und Satz 4 (Gültigkeit früherer Beschlüsse), Abs 2 lit a,
   b (Ausschreibung, Wahlkörper, Wahlleitung), Abs 3 (Aufgaben).
 * § 17 Abs 3 Satz 1 wird nur als Tatsache geführt (`ausgeschlossenAbs3`), Abs 4 Satz 1 und 2 (wer die Entschädigung trägt) nicht.
 * § 45 Z 3: Bei der Flurbereinigung gibt es keinen Vorstand; Wahl und Genehmigungsfiktion betreffen nur die Zusammenlegung.
@@ -90,6 +90,43 @@ Das Gericht formuliert vorsichtig (‚wohl‘) und wies den Antrag in der Sache 
 * § 20a Abs 5 und 6, § 20b Abs 1, 2, 6, 8 und 9 (Inhalt der Erklärung, Beteiligte, Parteistellung).
 * Die Aufforderung der Parteien nach § 17 Abs 5 Satz 2: Das Gesetz knüpft daran keine Folge für die Frist.
 * § 116 Abs 1 und 4 (Mahnung, Vollstreckung), die Höhe der Zinsen.
+* @nicht-modelliert 10000074/p11/abs2/litb: Wahlleitung durch ein Organ der Agrarbehörde, Organisation
+* @nicht-modelliert 10000074/p11/abs3: Aufgaben des Vorstands (Organisation)
+* @nicht-modelliert 10000074/p11/abs4/satz1: Anwesenheit und Mehrheit für Vorstandsbeschlüsse, interne Beschlussregel, noch nicht gerechnet
+* @nicht-modelliert 10000074/p11/abs4/satz2: Stichentscheid des Obmanns, interne Beschlussregel, noch nicht gerechnet
+* @nicht-modelliert 10000074/p116/abs1: Einmahnung rückständiger Beiträge durch die Gemeinschaft, Verfahrensschritt
+* @nicht-modelliert 10000074/p116/abs4: Vollstreckung nach dem VVG, Verfahren
+* @nicht-modelliert 10000074/p20a/abs1: Aufgabe der UVP (Zweckbestimmung)
+* @nicht-modelliert 10000074/p20a/abs2: Schwellen, ab denen eine UVP nötig ist; Flächen, Höhen und Schutzgebiete noch nicht gerechnet
+* @nicht-modelliert 10000074/p20a/abs3: Einbettung in das Planverfahren (Ablauf)
+* @nicht-modelliert 10000074/p20a/abs4/satz3: Parteistellung des Umweltanwalts, Verweis auf § 20b Abs 9
+* @nicht-modelliert 10000074/p20a/abs4/satz5: Kundmachung der Entscheidung, Behördenpflicht
+* @nicht-modelliert 10000074/p20a/abs5: Begriff der mitwirkenden Behörden
+* @nicht-modelliert 10000074/p20a/abs6: Besetzung des Umweltanwalts
+* @nicht-modelliert 10000074/p20b/abs1: Inhalt der Umweltverträglichkeitserklärung, Behördenpflicht
+* @nicht-modelliert 10000074/p20b/abs2: Übermittlung an mitwirkende Behörden, Behördenpflicht
+* @nicht-modelliert 10000074/p20b/abs5/satz2: Ziele des Planes (ausgeglichener Naturhaushalt), Wertung der Behörde
+* @nicht-modelliert 10000074/p20b/abs5/satz3: Vermeidungsgebot, Wertung der Behörde
+* @nicht-modelliert 10000074/p20b/abs6: Berücksichtigungsgebot bei der Entscheidung
+* @nicht-modelliert 10000074/p20b/abs8: Parteistellung (Personenkreis); Anerkennung als Eingabe in `umweltorganisationRuegt`
+* @nicht-modelliert 10000074/p20b/abs9: Rechte des Umweltanwalts, Rechtsmittelbefugnis
+* @nicht-modelliert 10000074/p20b/abs10/satz2: Revisionsrecht der Umweltorganisation
+* @nicht-modelliert 10000074/p11/abs1/satz3: Ausscheiden bei Verlust des Eigentums und Nachrücken; die Tatsache „nicht mehr Eigentümer“ ist die
+  ganze Voraussetzung, eine Funktion hätte nur die Eingabe zurückgegeben
+* @nicht-modelliert 10000074/p11/abs1/satz1: Geheime Wahl aus der Mitte der Eigentümer, Ablauf der Wahl
+* @nicht-modelliert 10000074/p11/abs1/satz2: Anwesenheit von einem Drittel der Grundeigentümer für die Wahl, noch nicht gerechnet
+* @nicht-modelliert 10000074/p11/abs1/satz4: Gültigkeit früherer Beschlüsse nach dem Ausscheiden, noch nicht gerechnet
+* @nicht-modelliert 10000074/p11/abs2/satz1: Einleitung der Wahlgrundsätze
+* @nicht-modelliert 10000074/p11/abs2/lita: Ausschreibung, Zahl der Sitze und Wahlkörper; Ermessen der Behörde
+* @nicht-modelliert 10000074/p17/abs1/satz1: Aufzählung der unberücksichtigten Verhältnisse; Gruppen als Eingabe in `entschaedigung17`
+* @nicht-modelliert 10000074/p17/abs1/lita: vorübergehende Mehr- oder Minderwerte, Gruppe in `Gegenstand`
+* @nicht-modelliert 10000074/p17/abs1/litb: Obstbäume und Ähnliches, Gruppe in `Gegenstand`
+* @nicht-modelliert 10000074/p17/abs1/litc: örtlich gebundene Belastungen, Gruppe in `Gegenstand`
+* @nicht-modelliert 10000074/p17/abs1/litd: untrennbare Bestandteile, Gruppe in `Gegenstand`
+* @nicht-modelliert 10000074/p17/abs1/lite: nicht landwirtschaftliche Vorrichtungen, Gruppe in `Gegenstand`
+* @nicht-modelliert 10000074/p17/abs4: Kostentragung der Entschädigung und Beseitigung, noch nicht gerechnet
+* @nicht-modelliert 10000074/p17/abs5/satz2: Hinweispflicht der Behörde ohne Folge für die Frist
+
 -/
 
 -- Modultabelle: § 11 Abs 1, 2, 4, § 17 Abs 2, 3, 5, § 20a Abs 4, § 20b Abs 3 bis 5, 7, 10, § 116 Abs 2, 3 K-FLG | `ktnflg_schweigen_genehmigt`, `antrag17_grenze`, `ohne_antrag_uebergang`, `stellungnahme_band`
@@ -110,7 +147,8 @@ def seit2014 : Datum := ⟨2014, 1, 1⟩
 
 /-- § 11 Abs 2 lit c: Jedes Mitglied hat eine Stimme, Miteigentümer haben gemeinsam eine. `alleineigentuemer` zählt die
 Alleineigentümer, `gemeinschaften` die Miteigentümergemeinschaften (die Zahl ihrer Köpfe ist unerheblich). Annahme: Niemand ist in
-beiden Zahlen enthalten; wer allein und zugleich als Miteigentümer beteiligt ist, hat als Mitglied nur eine Stimme. -/
+beiden Zahlen enthalten; wer allein und zugleich als Miteigentümer beteiligt ist, hat als Mitglied nur eine Stimme.
+    @key 10000074/p11/abs2/litc -/
 def stimmen (alleineigentuemer gemeinschaften : Nat) : Nat := alleineigentuemer + gemeinschaften
 
 /-- Ergebnis zwischen zwei Bewerbern um den letzten Sitz. -/
@@ -125,17 +163,14 @@ inductive Wahlausgang where
   | los
   deriving DecidableEq, Repr
 
-/-- § 11 Abs 2 lit d: die meisten Stimmen; bei Gleichstand Stichwahl (`stich`, `none` = noch nicht durchgeführt), dann Los. -/
+/-- § 11 Abs 2 lit d: die meisten Stimmen; bei Gleichstand Stichwahl (`stich`, `none` = noch nicht durchgeführt), dann Los.
+    @key 10000074/p11/abs2/litd -/
 def wahl (a b : Nat) (stich : Option (Nat × Nat)) : Wahlausgang :=
   if b < a then .erster
   else if a < b then .zweiter
   else match stich with
     | none => .stichwahl
     | some (c, d) => if d < c then .erster else if c < d then .zweiter else .los
-
-/-- § 11 Abs 1 Satz 3: Ein gewähltes Mitglied scheidet aus, wenn es nicht oder nicht mehr Eigentümer eines einbezogenen
-Grundstücks ist. -/
-def scheidetAus (istEigentuemer : Bool) : Bool := !istEigentuemer
 
 /-- Welche Wahl die Agrarbehörde ausschreiben muss. -/
 inductive Neubestellung where
@@ -150,7 +185,8 @@ inductive Neubestellung where
   deriving DecidableEq, Repr
 
 /-- § 11 Abs 2 lit e: Neuwahl bei Funktionsunfähigkeit oder Rücktritt, sonst Ergänzungs- oder Neuwahl bei wesentlichen
-Änderungen des Gebiets. -/
+Änderungen des Gebiets.
+    @key 10000074/p11/abs2/lite -/
 def neubestellung (funktionsunfaehig : Wertung) (zurueckgetreten : Bool) (gebietWesentlichGeaendert : Wertung) :
     Neubestellung :=
   match funktionsunfaehig.oder (.ofBool zurueckgetreten), gebietWesentlichGeaendert with
@@ -162,7 +198,11 @@ def neubestellung (funktionsunfaehig : Wertung) (zurueckgetreten : Bool) (gebiet
 /-! ## Genehmigung der Vorstandsbeschlüsse (§ 11 Abs 4) -/
 
 /-- § 11 Abs 4 Satz 5: Versagungsgründe (lit a gesetzwidrig, lit b erschwert die Durchführung, lit c übersteigt die
-Leistungsfähigkeit); einer genügt. -/
+Leistungsfähigkeit); einer genügt.
+    @key 10000074/p11/abs4/satz5
+    @key 10000074/p11/abs4/lita
+    @key 10000074/p11/abs4/litb
+    @key 10000074/p11/abs4/litc -/
 def versagungsgrund (gesetzwidrig erschwert uebersteigtLeistung : Wertung) : Wertung :=
   gesetzwidrig.oder (erschwert.oder uebersteigtLeistung)
 
@@ -183,7 +223,9 @@ inductive Genehmigung where
   deriving DecidableEq, Repr
 
 /-- § 11 Abs 4 Satz 3 und 4. `mitgeteilt` ist der Tag der Mitteilung, `versagt` der Tag, an dem eine Versagung zugestellt
-wurde, `stichtag` der Tag der Frage. Eine Versagung vor der Mitteilung oder nach dem Stichtag ist `offen`. -/
+wurde, `stichtag` der Tag der Frage. Eine Versagung vor der Mitteilung oder nach dem Stichtag ist `offen`.
+    @key 10000074/p11/abs4/satz3
+    @key 10000074/p11/abs4/satz4 -/
 def genehmigung (parteienrechte erteilt : Bool) (mitgeteilt : Datum) (versagt : Option Datum) (stichtag : Datum) :
     Genehmigung :=
   if parteienrechte then .nichtNoetig
@@ -205,7 +247,8 @@ def genehmigung (parteienrechte erteilt : Bool) (mitgeteilt : Datum) (versagt : 
 /-! ## Entschädigung bei nicht berücksichtigten Gegenständen (§ 17) -/
 
 /-- § 17 Abs 5 Satz 1: Antrag binnen zwei Monaten nach dem angeordneten Zeitpunkt der Übernahme. Ein Antrag davor ist
-`offen`. -/
+`offen`.
+    @key 10000074/p17/abs5/satz1 -/
 def antrag17 (uebernahme antrag : Datum) : Wertung :=
   if Datum.lt uebernahme seit1979 || Datum.lt antrag uebernahme then .offen
   else antragsfristAnhaengig uebernahme (Datum.plusMonate uebernahme 2) (Datum.plusMonate covidNeubeginn 2) antrag
@@ -242,7 +285,9 @@ inductive Entschaedigung where
   deriving DecidableEq, Repr
 
 /-- § 17 Abs 2 und 3. `ausgeschlossenAbs3`: Gegenstand nach Abs 3; `antrag`: rechtzeitiger Antrag (`antrag17`), `nein`,
-wenn keiner gestellt wurde. -/
+wenn keiner gestellt wurde.
+    @key 10000074/p17/abs2
+    @key 10000074/p17/abs3 -/
 def entschaedigung17 (g : Gegenstand) (vereinbart ausgeschlossenAbs3 : Bool) (antrag : Wertung) : Entschaedigung :=
   if vereinbart then .nachVereinbarung
   else if ausgeschlossenAbs3 && g == .baeume then .keineNachAbs3
@@ -253,7 +298,8 @@ def entschaedigung17 (g : Gegenstand) (vereinbart ausgeschlossenAbs3 : Bool) (an
 
 /-- § 17 Abs 2 lit b: Der neue Eigentümer hat die Gegenstände der lit b und die Belastungen der lit c und e zu
 übernehmen (mangels anderer Vereinbarung). Gegenstände der lit d muss er nicht übernehmen: Was er „nicht übernehmen will“,
-beseitigt die Gemeinschaft (Abs 4 Satz 3). Zu lit a sagt das Gesetz dazu nichts. -/
+beseitigt die Gemeinschaft (Abs 4 Satz 3). Zu lit a sagt das Gesetz dazu nichts.
+    @key 10000074/p17/abs2/litb -/
 def neuerEigentuemerUebernimmt (g : Gegenstand) (vereinbart : Bool) : Wertung :=
   if vereinbart then .offen
   else match g with
@@ -265,19 +311,23 @@ def neuerEigentuemerUebernimmt (g : Gegenstand) (vereinbart : Bool) : Wertung :=
 
 /-- § 20a Abs 4 Satz 1 und 2: Antrag des Umweltanwalts binnen sechs Wochen (42 Tagen) ab Zustellung der Information.
 `unterlagen`: Die Information hatte die Unterlagen nach Satz 1 angeschlossen; fehlen sie, ist eine sonst verspätete Eingabe
-`offen`. `antrag` ist der Tag, an dem der Antrag als eingebracht gilt (Postlauf nicht gerechnet). -/
+`offen`. `antrag` ist der Tag, an dem der Antrag als eingebracht gilt (Postlauf nicht gerechnet).
+    @key 10000074/p20a/abs4/satz1
+    @key 10000074/p20a/abs4/satz2 -/
 def umweltanwaltAntrag (zustellung : Datum) (unterlagen : Bool) (antrag : Datum) : Wertung :=
   if Datum.lt zustellung seit2014 || Datum.lt antrag zustellung then .offen
   else match antragsfristAnhaengig zustellung (Datum.plusTage zustellung 42) (Datum.plusTage covidNeubeginn 42) antrag with
     | .nein => if unterlagen then .nein else .offen
     | w => w
 
-/-- § 20a Abs 4 Satz 4: Läuft am `stichtag` die Frist von drei Monaten, über den Antrag zu entscheiden, noch? -/
+/-- § 20a Abs 4 Satz 4: Läuft am `stichtag` die Frist von drei Monaten, über den Antrag zu entscheiden, noch?
+    @key 10000074/p20a/abs4/satz4 -/
 def entscheidungsfristOffen (antrag stichtag : Datum) : Wertung :=
   if Datum.lt antrag seit2014 || Datum.lt stichtag antrag then .offen
   else behoerdenfrist antrag (Datum.plusMonate antrag 3) stichtag
 
-/-- § 20b Abs 3 Satz 2 (Lesart, siehe Dateikopf): Stellungnahme des Umweltanwalts oder der Standortgemeinde. -/
+/-- § 20b Abs 3 Satz 2 (Lesart, siehe Dateikopf): Stellungnahme des Umweltanwalts oder der Standortgemeinde.
+    @key 10000074/p20b/abs3 -/
 def stellungnahme4Wochen (fertigstellung zugang tag : Datum) : Wertung :=
   if Datum.lt fertigstellung seit2014 || Datum.lt zugang fertigstellung || Datum.lt tag fertigstellung then .offen
   else if leistungsfristAnhaengig fertigstellung (Datum.plusTage fertigstellung 28) (Datum.plusTage covidNeubeginn 28)
@@ -289,7 +339,8 @@ def stellungnahme4Wochen (fertigstellung zugang tag : Datum) : Wertung :=
 erster und letzter Tag der Auflage. Eine nicht schriftliche oder verfrühte Stellungnahme ist `nein`; eine Auflage von weniger
 als sechs Wochen ist `offen`. Berührt die Auflage den Zeitraum vom 22. März bis 30. April 2020, bleibt eine rechtzeitige
 Stellungnahme rechtzeitig, eine sonst verspätete ist `offen`. Vor der Fassung 2014 ist alles `offen`. Endet die
-Auflage an einem freien Tag, wird mit beiden Regeln gerechnet (`GrundverkehrFrist.endeAvgOderArt5`, **Lesart**). -/
+Auflage an einem freien Tag, wird mit beiden Regeln gerechnet (`GrundverkehrFrist.endeAvgOderArt5`, **Lesart**).
+    @key 10000074/p20b/abs4 -/
 def stellungnahmeAuflage (beginn ende tag : Datum) (schriftlich : Bool) : Wertung :=
   if Datum.lt beginn seit2014 then .offen
   else if !schriftlich || Datum.lt tag beginn then .nein
@@ -299,16 +350,19 @@ def stellungnahmeAuflage (beginn ende tag : Datum) (schriftlich : Bool) : Wertun
   else (GrundverkehrFrist.endeAvgOderArt5 ende).rechtzeitig tag.toTag
 
 /-- § 20b Abs 10 Satz 1: Eine Umweltorganisation darf Umweltschutzvorschriften geltend machen, soweit sie während der
-Auflagefrist schriftliche Einwendungen erhoben hat. `parteistellung` ist die Anerkennung nach Abs 8. -/
+Auflagefrist schriftliche Einwendungen erhoben hat. `parteistellung` ist die Anerkennung nach Abs 8.
+    @key 10000074/p20b/abs10/satz1 -/
 def umweltorganisationRuegt (stichtag : Datum) (parteistellung : Bool) (einwendungInDerFrist : Wertung) : Wertung :=
   if Datum.lt stichtag seit2014 then .offen else (Wertung.ofBool parteistellung).und einwendungInDerFrist
 
 /-- § 20b Abs 5 Satz 1: Vor Abschluss der UVP darf der Plan nicht erlassen werden. `ja` heißt nur, dass diese Vorschrift
-nicht entgegensteht. -/
+nicht entgegensteht.
+    @key 10000074/p20b/abs5/satz1 -/
 def planNichtGesperrt (stichtag : Datum) (uvpPflichtig : Wertung) (abgeschlossen : Bool) : Wertung :=
   if Datum.lt stichtag seit2014 then .offen else if abgeschlossen then .ja else uvpPflichtig.nicht
 
-/-- § 20b Abs 7: Der fertige Plan liegt mindestens zwei Wochen (14 Tage) auf. -/
+/-- § 20b Abs 7: Der fertige Plan liegt mindestens zwei Wochen (14 Tage) auf.
+    @key 10000074/p20b/abs7 -/
 def planauflageGenuegt (stichtag : Datum) (tage : Nat) : Wertung :=
   if Datum.lt stichtag seit2014 then .offen else Wertung.ofBool (decide (14 ≤ tage))
 
@@ -318,7 +372,8 @@ def planauflageGenuegt (stichtag : Datum) (tage : Nat) : Wertung :=
 Tag, an dem der Antrag als eingebracht gilt (Postlauf nicht gerechnet). `fruehereEingabeUnklar`: Die Partei hat sich schon
 innerhalb der zwei Wochen an die Behörde gewendet, ob das ein Antrag war, blieb unklar, und die Behörde hat keinen
 Verbesserungsauftrag erteilt (LVwG Kärnten KLVwG-S4-2066/6/2017, siehe `## Spannungen`); dann ist ein sonst verspäteter
-Antrag `offen`. -/
+Antrag `offen`.
+    @key 10000074/p116/abs2 -/
 def zahlungsstreitAntrag (zustellung antrag : Datum) (fruehereEingabeUnklar : Bool) : Wertung :=
   if Datum.lt zustellung seit1979 || Datum.lt antrag zustellung then .offen
   else match antragsfristAnhaengig zustellung (Datum.plusTage zustellung 14) (Datum.plusTage covidNeubeginn 14) antrag with
@@ -326,7 +381,8 @@ def zahlungsstreitAntrag (zustellung antrag : Datum) (fruehereEingabeUnklar : Bo
     | w => w
 
 /-- § 116 Abs 3: Für rückständige Kostenbeiträge können Verzugszinsen von dem sich aus der Zahlungsaufforderung ergebenden
-Zahlungstermin an berechnet werden. `rueckstaendig`: Der Beitrag ist nicht rechtzeitig bezahlt. -/
+Zahlungstermin an berechnet werden. `rueckstaendig`: Der Beitrag ist nicht rechtzeitig bezahlt.
+    @key 10000074/p116/abs3 -/
 def zinsenBerechenbar (rueckstaendig : Bool) (zahlungstermin tag : Datum) : Bool :=
   rueckstaendig && Datum.le zahlungstermin tag
 
@@ -353,7 +409,7 @@ example : wahl 12 12 none = .stichwahl ∧ wahl 12 12 (some (9, 9)) = .los := gl
 
 /-- Beispiele für die übrigen Ausgänge der Wahl. -/
 example : wahl 13 12 none = .erster ∧ wahl 12 13 none = .zweiter ∧ wahl 5 5 (some (6, 4)) = .erster
-    ∧ wahl 5 5 (some (4, 6)) = .zweiter ∧ stimmen 7 2 = 9 ∧ scheidetAus false = true ∧ scheidetAus true = false := by decide
+    ∧ wahl 5 5 (some (4, 6)) = .zweiter ∧ stimmen 7 2 = 9 := by decide
 
 /-- Beispiele für § 11 Abs 2 lit e. -/
 example : neubestellung .ja false .nein = .neuwahl ∧ neubestellung .nein true .ja = .neuwahl

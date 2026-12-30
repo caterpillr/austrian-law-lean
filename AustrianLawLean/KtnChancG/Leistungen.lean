@@ -77,6 +77,30 @@ jüngsten Treffer abgerufen). Die folgenden Entscheidungen wurden im Text gelese
 * § 22 (Mitwirkung), § 26 (Neubemessung, Rückwirkung), § 27 (Einstellung), § 45 bis § 47 (Vereinbarungen mit Leistungserbringern), § 53
   (Übergang früherer Fassungen).
 * Leistungen nach §§ 8a bis 16 (Überbrückungshilfe, Krankenversicherung, Therapien, Wohnen, Fahrtkosten).
+* @nicht-modelliert 20000218/p5/abs2: Gleichstellung Obdachloser; in der Eingabe zum Aufenthalt enthalten
+* @nicht-modelliert 20000218/p5/abs7: medizinisch begründete Aufenthalte; in der Eingabe berücksichtigt
+* @nicht-modelliert 20000218/p5/abs10: Zuzug nach Kärnten (Einzelarbeitsplatz), eigene Regel, noch nicht gerechnet
+* @nicht-modelliert 20000218/p5/abs12: Zuzug nach Kärnten, Beginn nach dem Monatsende, noch nicht gerechnet
+* @nicht-modelliert 20000218/p7/abs1: Liste der Leistungsarten
+* @nicht-modelliert 20000218/p7/abs2: Rechtsanspruch nach verfügbaren Ressourcen, keine Rechenregel
+* @nicht-modelliert 20000218/p7/abs3: Grundsätze zum Bedarf
+* @nicht-modelliert 20000218/p7/abs4: Grundsatz der Nachhaltigkeit
+* @nicht-modelliert 20000218/p7/abs5: Leistungsformen, stationär mit Zustimmung; Ermessen
+* @nicht-modelliert 20000218/p7/abs5a: Geld- und Sachleistungen, Dauerleistungen; Prognose
+* @nicht-modelliert 20000218/p7/abs6: fachgerechte Erbringung
+* @nicht-modelliert 20000218/p7/abs7: Eignung der Personen
+* @nicht-modelliert 20000218/p7/abs8: Pfändungsverbot und Übertragung mit Zustimmung; nicht gerechnet
+* @nicht-modelliert 20000218/p8/abs1: Begriff des Lebens- und Wohnbedarfs
+* @nicht-modelliert 20000218/p8/abs2/litb: Prozentsätze für Volljährige in Haushaltsgemeinschaft, Aufteilung nach Abs 4, noch nicht gerechnet
+* @nicht-modelliert 20000218/p8/abs2/litf: Zuschlag für Schulungsmaßnahmen, noch nicht gerechnet
+* @nicht-modelliert 20000218/p8/abs3: Härtefallleistungen („dürfen“), Ermessen
+* @nicht-modelliert 20000218/p8/abs4: Aufteilung der Summe nach lit b
+* @nicht-modelliert 20000218/p8/abs5: Alterssicherung („darf“), Ermessen
+* @nicht-modelliert 20000218/p8/abs6: Verweis auf § 12 Abs 5 K-SHG 2021
+* @nicht-modelliert 20000218/p8/abs7: Erhöhung für Ältere und Pflegende ohne Pension, noch nicht gerechnet
+* @nicht-modelliert 20000218/p8/abs8: keine Haushaltsgemeinschaft in betreuten Wohnformen; Tatsache der Eingabe
+* @nicht-modelliert 20000218/p8/abs9: Taschengeld in stationären Einrichtungen, noch nicht gerechnet
+
 -/
 
 -- Modultabelle: §§ 5, 7 Abs 9, 8 Abs 2 K-ChG: Personen, Mindestbetrag, Prozentsätze | `mindestbetrag_unter_fuenf_euro`, `anteil_exakt`
@@ -116,7 +140,12 @@ def fassung5 : Datum := ⟨2023, 5, 1⟩
 
 /-- Voraussetzungen der Person (§ 5 Abs 1, 3, 4, 5 und 6). `zwingend` ist die Wertung nach § 5 Abs 4 („zwingend geboten“).
     Ein ‚nein‘ folgt nur aus Abs 1 (auch Abs 5 lit a, ohne tatsächlichen Aufenthalt), denn Abs 6 erlaubt der Landesregierung,
-    die Voraussetzungen der Abs 3 bis 5 nachzusehen (Ermessen, daher `offen`). -/
+    die Voraussetzungen der Abs 3 bis 5 nachzusehen (Ermessen, daher `offen`).
+    @key 20000218/p5/abs1
+    @key 20000218/p5/abs3
+    @key 20000218/p5/abs4
+    @key 20000218/p5/abs5
+    @key 20000218/p5/abs6 -/
 def personVoraussetzung (stichtag : Datum) (p : Person) (zwingend : Wertung.Wertung) : Option Wertung.Wertung :=
   if Datum.lt stichtag fassung5 then none
   else some
@@ -133,7 +162,8 @@ def fassung7 : Datum := ⟨2024, 11, 29⟩
 
 /-- § 7 Abs 9: „Ein Anspruch auf Leistungen gemäß § 8 besteht ab einem errechneten Mindestbetrag von fünf Euro monatlich.“
     Beträge in Cent; 500 Cent sind fünf Euro. Darunter gibt es keinen Anspruch auf § 8-Leistungen (`nein`);
-    `ja` heißt nur, dass der Mindestbetrag erreicht ist, nicht dass die übrigen Voraussetzungen vorliegen. -/
+    `ja` heißt nur, dass der Mindestbetrag erreicht ist, nicht dass die übrigen Voraussetzungen vorliegen.
+    @key 20000218/p7/abs9 -/
 def mindestbetrag (stichtag : Datum) (monatsbetragCent : Nat) : Option Wertung.Wertung :=
   if Datum.lt stichtag fassung7 then none
   else some (if 500 ≤ monatsbetragCent then .ja else .nein)
@@ -149,21 +179,26 @@ def ab2025 (stichtag : Datum) (x : Option Nat) : Option Nat :=
 def anteil (richtsatz p : Nat) : Option Nat :=
   if (richtsatz * p) % 100 = 0 then some (richtsatz * p / 100) else none
 
-/-- § 8 Abs 2 lit a: alleinstehende oder alleinerziehende Person 100 vH des Richtsatzes. -/
+/-- § 8 Abs 2 lit a: alleinstehende oder alleinerziehende Person 100 vH des Richtsatzes.
+    @key 20000218/p8/abs2/lita
+    @key 20000218/p8/abs2/satz1 -/
 def alleinstehend (stichtag : Datum) (richtsatz : Nat) : Option Nat :=
   ab2025 stichtag (anteil richtsatz 100)
 
-/-- § 8 Abs 2 lit c: in Haushaltsgemeinschaft lebende unterhaltsberechtigte minderjährige Person, 21 vH. -/
+/-- § 8 Abs 2 lit c: in Haushaltsgemeinschaft lebende unterhaltsberechtigte minderjährige Person, 21 vH.
+    @key 20000218/p8/abs2/litc -/
 def haushaltMinderjaehrig (stichtag : Datum) (richtsatz : Nat) : Option Nat :=
   ab2025 stichtag (anteil richtsatz 21)
 
 /-- § 8 Abs 2 lit d: Zuschlag für Alleinerziehende nach der Zahl der minderjährigen Personen (1.: 12 vH, 2.: 9 vH, 3.: 6 vH,
-    jede weitere: 3 vH). Die Nummer `kind` ist 1-basiert; 0 ist keine Person: `none`. -/
+    jede weitere: 3 vH). Die Nummer `kind` ist 1-basiert; 0 ist keine Person: `none`.
+    @key 20000218/p8/abs2/litd -/
 def alleinerziehendZuschlag (stichtag : Datum) (richtsatz kind : Nat) : Option Nat :=
   if kind = 0 then none
   else ab2025 stichtag (anteil richtsatz (if kind = 1 then 12 else if kind = 2 then 9 else if kind = 3 then 6 else 3))
 
-/-- § 8 Abs 2 lit e: behinderungsbedingter Zuschlag pro Person, 18 vH. -/
+/-- § 8 Abs 2 lit e: behinderungsbedingter Zuschlag pro Person, 18 vH.
+    @key 20000218/p8/abs2/lite -/
 def behinderungszuschlag (stichtag : Datum) (richtsatz : Nat) : Option Nat :=
   ab2025 stichtag (anteil richtsatz 18)
 

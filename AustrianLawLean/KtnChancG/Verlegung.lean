@@ -14,8 +14,8 @@ diesem Zeitpunkt vergleichbare Leistungen gewährt“; Abs 13: die Regeln gelten
 ## Geltungsbeginn
 
 Die Fassung ist die des RIS-Abrufs vom 29. 12. 2026; sie gilt seit 1. 5. 2023 (RIS-Index; davor andere Fassung, nicht
-verglichen). Die Funktion nimmt den Beginn der Fassung als Parameter `fassungAb` und gibt `none` aus, wenn der Stichtag
-oder der Tag der Verlegung davor liegt: ‚nicht geprüft‘, nie ‚nein‘.
+verglichen). Die Funktion gibt `none` aus, wenn der Stichtag
+oder der Tag der Verlegung vor `fassungAb` (1. 5. 2023) liegt: ‚nicht geprüft‘, nie ‚nein‘.
 
 ## Zählweise (Lesarten)
 
@@ -44,6 +44,9 @@ oder der Tag der Verlegung davor liegt: ‚nicht geprüft‘, nie ‚nein‘.
 namespace AustrianLawLean.KtnChancG.Verlegung
 
 open AustrianLawLean.Grundlagen
+
+/-- Beginn der gelesenen Fassung des § 5 (RIS-Index). -/
+def fassungAb : Datum := ⟨2023, 5, 1⟩
 
 /-- Der letzte Kalendertag des Monats von `d` (K-ChG § 5 Abs 11). -/
 def monatsEnde (d : Datum) : Datum :=
@@ -77,7 +80,10 @@ structure Wegzug where
   gegenseitigkeit : Wertung.Wertung
   deriving Repr
 
-/-- Die Fortsetzung bei bestehender Gegenseitigkeit (§ 5 Abs 8, 9 und 11). -/
+/-- Die Fortsetzung bei bestehender Gegenseitigkeit (§ 5 Abs 8, 9 und 11).
+    @key 20000218/p5/abs8
+    @key 20000218/p5/abs9
+    @key 20000218/p5/abs11 -/
 def fortsetzung (v : Wegzug) : Ausgang :=
   match v.durchLeistungBedingt with
   | .offen => .offen
@@ -101,8 +107,9 @@ def fortsetzung (v : Wegzug) : Ausgang :=
 
 /-- Die Fortsetzung nach dem Wegzug (§ 5 Abs 8, 9, 11, 13). Gilt die Fassung am Stichtag oder am Tag der Verlegung
     nicht, ist das Ergebnis `none`. Ist die Gegenseitigkeit offen, steht ‚keine‘ trotzdem fest, wenn die Sonderregeln
-    auch mit Gegenseitigkeit nichts gäben. -/
-def wegzug (fassungAb stichtag : Datum) (v : Wegzug) : Option Ausgang :=
+    auch mit Gegenseitigkeit nichts gäben.
+    @key 20000218/p5/abs13 -/
+def wegzug (stichtag : Datum) (v : Wegzug) : Option Ausgang :=
   if Datum.lt stichtag fassungAb || Datum.lt v.tag fassungAb then none
   else match v.gegenseitigkeit with
     | .nein => some .keine
@@ -112,43 +119,43 @@ def wegzug (fassungAb stichtag : Datum) (v : Wegzug) : Option Ausgang :=
 /-! ## Sätze -/
 
 /-- Ohne Gegenseitigkeit gibt es keine Fortsetzung, wenn die Fassung gilt (§ 5 Abs 13: „nur insoweit“). -/
-theorem wegzug_ohne_gegenseitigkeit (fassungAb stichtag : Datum) (v : Wegzug)
+theorem wegzug_ohne_gegenseitigkeit (stichtag : Datum) (v : Wegzug)
     (hf : Datum.lt stichtag fassungAb = false) (ht : Datum.lt v.tag fassungAb = false) (hg : v.gegenseitigkeit = .nein) :
-    wegzug fassungAb stichtag v = some .keine := by
+    wegzug stichtag v = some .keine := by
   simp [wegzug, hf, ht, hg]
 
 /-- Einzelarbeitsplatz: Verlegung am 15. März 2027, anderes Land ab 1. Dezember 2027: bis 15. September 2027. -/
-example : wegzug ⟨2023, 5, 1⟩ ⟨2027, 3, 15⟩
+example : wegzug ⟨2027, 3, 15⟩
     ⟨⟨2027, 3, 15⟩, some ⟨2027, 12, 1⟩, true, .nein, .ja⟩ = some (.bisTag ⟨2027, 9, 15⟩) := by
   decide
 
 /-- Sechs-Monats-Grenze: Beginnt das andere Land am letzten Tag der Frist, ist das Ende offen. -/
-example : wegzug ⟨2023, 5, 1⟩ ⟨2027, 3, 15⟩
+example : wegzug ⟨2027, 3, 15⟩
     ⟨⟨2027, 3, 15⟩, some ⟨2027, 9, 15⟩, true, .nein, .ja⟩ = some .offen := by
   decide
 
 /-- Monatsende: Verlegung am 10. Mai 2027, anderes Land ab 1. Juni 2027: bis 31. Mai 2027. -/
-example : wegzug ⟨2023, 5, 1⟩ ⟨2027, 5, 10⟩
+example : wegzug ⟨2027, 5, 10⟩
     ⟨⟨2027, 5, 10⟩, some ⟨2027, 6, 1⟩, false, .nein, .ja⟩ = some (.bisTag ⟨2027, 5, 31⟩) := by
   decide
 
 /-- Beginnt das andere Land noch im Monat der Verlegung, sagt der Wortlaut nichts. -/
-example : wegzug ⟨2023, 5, 1⟩ ⟨2027, 5, 10⟩
+example : wegzug ⟨2027, 5, 10⟩
     ⟨⟨2027, 5, 10⟩, some ⟨2027, 5, 10⟩, false, .nein, .ja⟩ = some .offen := by
   decide
 
 /-- Durch die Leistung bedingte Verlegung ohne Einzelarbeitsplatz: weiter. -/
-example : wegzug ⟨2023, 5, 1⟩ ⟨2027, 5, 10⟩
+example : wegzug ⟨2027, 5, 10⟩
     ⟨⟨2027, 5, 10⟩, none, false, .ja, .ja⟩ = some .weiter := by
   decide
 
 /-- Offene Gegenseitigkeit, aber auch mit Gegenseitigkeit nichts: ‚keine‘. -/
-example : wegzug ⟨2023, 5, 1⟩ ⟨2027, 5, 10⟩
+example : wegzug ⟨2027, 5, 10⟩
     ⟨⟨2027, 5, 10⟩, some ⟨2027, 5, 1⟩, true, .nein, .offen⟩ = some .keine := by
   decide
 
 /-- Verlegung vor der Fassung: `none`, nicht ‚nein‘. -/
-example : wegzug ⟨2023, 5, 1⟩ ⟨2027, 1, 1⟩
+example : wegzug ⟨2027, 1, 1⟩
     ⟨⟨2023, 4, 30⟩, some ⟨2023, 6, 1⟩, false, .nein, .ja⟩ = none := by
   decide
 
