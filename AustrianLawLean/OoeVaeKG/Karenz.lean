@@ -10,7 +10,7 @@ Keine Rechtsauskunft. Siehe README.
 Fassung: RIS, Landesrecht Oberösterreich, Oö. Väter-Karenzgesetz, Gesetzesnummer 20000108, Abruf am 28. Dezember 2026,
 Fassung am 29. Dezember 2026 (Stand der Gesamtfassung). Die gerechneten Bestimmungen §§ 2, 3, 4 und 12 haben die Fassung
 LGBl. Nr. 79/2024, in Kraft seit 1. Oktober 2024 (Dokumentnummern `LOO40025391` für § 2, `LOO40025392` für § 3,
-`LOO40025393` für § 4; § 12: `LOO40025395`). Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
+`LOO40025393` für § 4; § 12: `LOO40025395`; § 14, seit 1. Jänner 2001: `LOO40000876`). Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Zitate (Wortlaut der Fassung, Auslassungen mit „[…]“):
 * **§ 2 Abs 1**: „Dem männlichen Beamten […] ist auf sein Verlangen Karenz gegen Entfall der Bezüge bis zum Ablauf des 22. Lebensmonats
@@ -81,14 +81,12 @@ geboren wurden.
   nicht gerechnet. Der Verlauf der Monate ist eine Eingabe.
 * § 4 Abs 5 verweist auf „§ 2 Abs. 1 Z 1“, obwohl § 2 Abs 1 keine Ziffern hat; nicht modelliert.
 * § 4 Abs 2 (Verbrauch aus Anlass des Schuleintritts), § 4 Abs 3 (drei Monate Vorlauf), § 4 Abs 4 (Lehrer): nicht gerechnet.
-* § 5 (Adoptiv- und Pflegevater; Karenz von sechs Monaten bei Annahme nach dem zweiten Lebensjahr): nicht modelliert.
-* § 6 (Verhinderung der Mutter, § 12 Abs 5 Verweis): nicht modelliert.
-* § 7 (Recht auf Information), § 8 und § 8a (Bezüge, Urlaub nach dem Oö. MSchG, geringfügige Beschäftigung): nicht modelliert.
-* § 9 und § 10 (Teilzeitbeschäftigung in Höhe von bis zu einer Hälfte; Vater-Teilzeit mit Verlängerung): nicht gerechnet.
-* § 11 (spätere Geltendmachung): nicht gerechnet.
+* §§ 5, 6 (Adoptiv- und Pflegevater, Verhinderung der Mutter), § 8a (Beschäftigung), § 11 (spätere Geltendmachung) und § 12 Abs 2 bis 4: siehe
+  `OoeVaeKG.Adoption`.
+* §§ 9 und 10 (Teilzeit): siehe `OoeVaeKG.Teilzeit`.
+* § 7 (Recht auf Information) und § 8 (Bezüge und Urlaub nach dem Oö. MSchG): nicht modelliert.
 * § 12 Abs 1 Z 1 bis 3 (welche Fälle des Kündigungsschutzes gelten; Z 1 nennt „nach dem Ende einer Karenz (teils)“, der Wortlaut lässt
   die Reichweite offen): die Frist ist für alle Fälle gleich gerechnet.
-* § 12 Abs 3 und 4 (Definitivstellung): nicht modelliert.
 * § 14 Abs 1 (rückwirkendes Inkrafttreten zum 1. Jänner 2001), § 14 Abs 2 und § 15 (Übergangsbestimmungen für Geburten 2000 bis
   2002): durch die Fassungsgrenze 1. Oktober 2024 ausgeschlossen, nicht gerechnet.
 * Das Oö. Mutterschutzgesetz (Beschäftigungsverbot der Mutter, § 4 Abs 1): Dessen Ende ist eine Eingabe (`mutterVerbotEnde`).
