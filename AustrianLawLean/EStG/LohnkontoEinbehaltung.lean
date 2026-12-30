@@ -123,6 +123,8 @@ Beträge in Cent. Die Umstände des Lohnkontos, die Ausnahmen des Abs 4a und der
 * @nicht-modelliert p76/abs2: Verordnungsermächtigung (weitere Daten, Erleichterungen), keine Rechenregel
 
 
+**Änderung BGBl. I Nr. 129/2026** (§ 77 Abs 5, `NOR40282704`, § 124b Z 513): neuer Satz „Änderungen der Lohnsteuerberechnung für das Vorjahr, einschließlich der Berichtigung zu Unrecht einbehaltener Beträge gemäß § 240 Abs. 1 BAO oder der Berechnung der Lohnsteuer unter Berücksichtigung eines Abkommens zur Vermeidung der Doppelbesteuerung oder einer Maßnahme gemäß § 48 BAO, kann der Arbeitgeber durch Aufrollen der Lohnzahlungszeiträume des Vorjahres bis zum 15. Februar vornehmen.“ Modelliert in `aenderungDurchAufrollenZulaessig`.
+
 Keine Rechtsauskunft. Siehe README.
 -/
 
@@ -596,5 +598,21 @@ theorem zeitpunkt_november :
     einbehaltungszeitpunkt 2026 11 true ⟨2026, 12, 15⟩ false = .beiLohnabrechnungErlaubt ∧
     einbehaltungszeitpunkt 2026 11 true ⟨2026, 12, 16⟩ false = .beiJederZahlung ∧
     einbehaltungszeitpunkt 2026 11 true ⟨2027, 1, 15⟩ false = .beiJederZahlung := by decide
+
+/-- § 77 Abs 5 Satz 3 (BGBl. I Nr. 129/2026, in Kraft ab 1. Jänner 2027, erstmalig für das Veranlagungsjahr 2026
+    bzw. Lohnzahlungszeiträume nach dem 31. Dezember 2025, § 124b Z 513): Der Arbeitgeber kann Änderungen der
+    Lohnsteuerberechnung für das Vorjahr (auch Berichtigungen nach § 240 Abs 1 BAO) durch Aufrollen bis zum
+    15. Februar vornehmen. `none` für Vorjahre vor 2026 (der Satz gilt dort nicht), sonst ob bis zum 15. Februar
+    des Folgejahres aufgerollt wird.
+    @key p77/abs5/satz3 -/
+def aenderungDurchAufrollenZulaessig (fuerJahr : Nat) (vorgenommen : Datum) : Option Bool :=
+  if fuerJahr < 2026 then none
+  else some (vorgenommen.jahr = fuerJahr + 1 && Datum.le vorgenommen ⟨fuerJahr + 1, 2, 15⟩)
+
+theorem aufrollen_aenderung_grenzen :
+    aenderungDurchAufrollenZulaessig 2026 ⟨2027, 2, 15⟩ = some true ∧
+    aenderungDurchAufrollenZulaessig 2026 ⟨2027, 2, 16⟩ = some false ∧
+    aenderungDurchAufrollenZulaessig 2026 ⟨2028, 1, 1⟩ = some false ∧
+    aenderungDurchAufrollenZulaessig 2025 ⟨2026, 1, 1⟩ = none := by decide
 
 end AustrianLawLean.EStG.LohnkontoEinbehaltung

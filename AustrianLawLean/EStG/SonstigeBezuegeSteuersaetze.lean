@@ -7,7 +7,7 @@ import AustrianLawLean.Grundlagen.WertungSchnittstelle
 
 Fassung: RIS, geltende Fassung vom 15. Dezember 2026, CC BY 4.0, EStG 1988 (Gesetzesnummer `10004570`): § 67 (`NOR40280879`).
 
-Ab 1. Jänner 2028 gilt § 67 in der Fassung `NOR40280837` (BGBl. I Nr. 88/2026): Abs 8 lit e erfasst dann auch Pensionsabfindungen aus Pensionskassen nach
+Ab 1. Jänner 2028 gilt § 67 in der Fassung `NOR40283076` (BGBl. I Nr. 88/2026): Abs 8 lit e erfasst dann auch Pensionsabfindungen aus Pensionskassen nach
 § 7 Abs 2a PKG, der übrige Wortlaut ist gleich (so schon im Kopf von `Sonderzahlungen`); das Modell rechnet nach der Fassung bis 31. 12. 2027.
 
 Dieses Modul ergänzt `Sonderzahlungen` (Jahressechstel, feste Sätze nach Abs 1, Abfertigung alt und neu, freiwillige Abfertigung nach Abs 6 Z 1 bis 3) um die

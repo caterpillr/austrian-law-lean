@@ -3,7 +3,7 @@ import AustrianLawLean.Grundlagen.Wertung
 /-!
 # Einkunftsarten, Einkommen und zeitliche Zuordnung (§§ 2, 15, 19, 21, 22, 23 EStG 1988)
 
-Fassung: RIS, geltende Fassung vom 15. Dezember 2026, CC BY 4.0, EStG 1988 (Gesetzesnummer `10004570`): § 2 (`NOR40246516`), § 15 (`NOR40254894`), § 19 (`NOR40246107`), § 21 (`NOR40218825`), § 23 (`NOR40078674`), § 22 (`NOR40254896`, abgerufen am 28. Dezember 2026).
+Fassung: RIS, geltende Fassung vom 15. Dezember 2026, CC BY 4.0, EStG 1988 (Gesetzesnummer `10004570`): § 2 (`NOR40246516`), § 15 (`NOR40282694`), § 19 (`NOR40246107`), § 21 (`NOR40218825`), § 23 (`NOR40078674`), § 22 (`NOR40254896`, abgerufen am 28. Dezember 2026).
 
 Das Modul beantwortet, welche Einkunftsart vorliegt und wie das Einkommen aus den Einkünften entsteht (§ 2), was Einnahmen und geldwerte Vorteile sind (§ 15), wann sie zufließen (§ 19), was zu den Einkünften aus Land- und Forstwirtschaft (§ 21) und aus Gewerbebetrieb (§ 23) zählt. Wertungen des Gesetzes (Gewinnabsicht, gewichtiger Grund, kurze Zeit) bleiben Eingaben vom Typ `Wertung`.
 
@@ -66,8 +66,8 @@ Zitate:
   * § 15 Abs 1 Z 3 lit a Satz 2: „Sind die Abnehmer des Arbeitgebers keine Letztverbraucher (beispielsweise Großhandel), ist der um übliche Preisnachlässe verminderte übliche Endpreis des Abgabeortes anzusetzen.“
   * § 15 Abs 1 Z 3 lit b: „Liegen die Voraussetzungen gemäß § 3 Abs. 1 Z 21 vor, ist für Mitarbeiterrabatte der geldwerte Vorteil insoweit mit null zu bemessen.“
   * § 15 Abs 3 Satz 1: „Für Zuwendungen an und von Privatstiftungen sind die Z 1 und 2 zu beachten.“
-  * § 15 Abs 3 Z 1: „Für Zuwendungen an die Privatstiftung gilt Folgendes: Die zugewendeten Wirtschaftsgüter sind mit dem Betrag anzusetzen, der für die Ermittlung von Einkünften beim Stifter im Zeitpunkt der Zuwendung maßgeblich war oder maßgeblich gewesen wäre.“
-  * § 15 Abs 3 Z 2 Satz 1: „Für Zuwendungen der Privatstiftung gilt folgendes:“
+  * § 15 Abs 3 Z 1: „Für Zuwendungen an Privatstiftungen sowie an ausländische Stiftungen oder sonstige Vermögensmassen, die jeweils mit einer nicht unter § 5 Z 6 des Körperschaftsteuergesetzes 1988 fallenden privatrechtlichen Stiftung vergleichbar sind, gilt Folgendes: Die zugewendeten Wirtschaftsgüter sind mit dem Betrag anzusetzen, der für die Ermittlung von Einkünften beim Stifter im Zeitpunkt der Zuwendung maßgeblich war oder maßgeblich gewesen wäre.“
+  * § 15 Abs 3 Z 2 Satz 1: „Für Zuwendungen von Privatstiftungen sowie von ausländischen Stiftungen oder sonstigen Vermögensmassen, die jeweils mit einer nicht unter § 5 Z 6 des Körperschaftsteuergesetzes 1988 fallenden privatrechtlichen Stiftung vergleichbar sind, gilt Folgendes:“
   * § 15 Abs 3 Z 2 lit a: „Die zugewendeten Wirtschaftsgüter und zugewendetes sonstiges Vermögen gelten bei Ermittlung der Einkünfte als angeschafft; zugewendete sonstige geldwerte Vorteile gelten als zugeflossen.“
   * § 15 Abs 3 Z 2 lit b Satz 1: „Die Zuwendungen sind mit dem Betrag anzusetzen, der für das einzelne Wirtschaftsgut, für sonstiges Vermögen oder sonstige geldwerte Vorteile im Zeitpunkt der Zuwendung hätte aufgewendet werden müssen (insbesondere fiktive Anschaffungskosten).“
   * § 15 Abs 3 Z 2 lit b Satz 2: „Die fiktiven Anschaffungskosten sind um negative Anschaffungskosten des zugewendeten Wirtschaftsgutes bzw. negative Buchwerte des zugewendeten sonstigen Vermögens zu vermindern.“
@@ -151,6 +151,8 @@ Kein Mutant überlebt. Definitionen ohne gültigen Mutanten (`einkommensjahr`, `
 * @nicht-modelliert p15/abs3: Zuwendungen an und von Privatstiftungen: Bewertungsregeln, die auf den Ansatz beim Stifter, fiktive Anschaffungskosten und negative Buchwerte verweisen; die dafür nötigen Eingaben (Wertverlauf beim Stifter) gehören zu § 4 Abs 12 und zur Stiftungsbesteuerung außerhalb dieses Pakets.
 * @nicht-modelliert p15/abs4: Verweis auf § 4 Abs 12 (Wertansatz); § 4 steht nicht in diesem Paket, und der Satz enthält keine eigene Rechenregel.
 * @nicht-modelliert p19/abs2/satz4: Vorbehalt zugunsten der Vorschriften über die Gewinnermittlung (kein Rechenschritt, er grenzt nur den Anwendungsbereich des § 19 ab).
+
+**Änderung BGBl. I Nr. 129/2026** (§ 15 Abs 3, `NOR40282694`, seit 29. Dezember 2026): Die Zuwendungsregeln gelten auch für ausländische Stiftungen und Vermögensmassen, die mit einer nicht unter § 5 Z 6 KStG fallenden privatrechtlichen Stiftung vergleichbar sind. Sie sind weiter nicht modelliert.
 
 Keine Rechtsauskunft. Siehe README.
 -/

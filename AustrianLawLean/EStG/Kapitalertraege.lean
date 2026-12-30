@@ -4,8 +4,8 @@ import AustrianLawLean.KStG.Koerperschaftsteuer
 /-!
 # Kapitalertragsteuer auf Ausschüttungen (§§ 27, 27a, 93, 94, 95, 97 EStG 1988)
 
-Fassung: RIS, geltende Fassung am 4. Dezember 2026. EStG 1988 § 27 (`NOR40278425`), § 27a
-(`NOR40263362`), § 93 (`NOR40254915`), § 94 (`NOR40274899`), § 95 (`NOR40274900`), § 97
+Fassung: RIS, geltende Fassung am 4. Dezember 2026. EStG 1988 § 27 (`NOR40282696`), § 27a
+(`NOR40263362`), § 93 (`NOR40282706`), § 94 (`NOR40274899`), § 95 (`NOR40274900`), § 97
 (`NOR40254919`).
 
 Zitate:
@@ -97,6 +97,8 @@ Beteiligung in Hundertstelprozent (10 000 sind 100 %).
   des § 94 Z 2 (Parameter wäre nötig), die Befreiung ausländischer Mutterkörperschaften, Doppelbesteuerungsabkommen,
   Rückzahlung von Einlagen nach § 4 Abs 12 EStG (gesellschaftsrechtliche Einlagenrückzahlung), verdeckte Ausschüttungen.
 * Die Kapitalertragsteuer des § 93 Abs 1a (23 %) ist nur der Satz, kein eigener Fall.
+
+**Änderung BGBl. I Nr. 129/2026** (seit 29. Dezember 2026): § 27 Abs 5 Z 7 erfasst auch vergleichbare ausländische Stiftungen (`NOR40282696`); § 93 Abs 3 verlangt den Abzug bei betrieblichen Einkünften nur noch für „Z 1 bis 3“ (`NOR40282706`). Beides ist im Modell keine Rechengröße.
 
 Keine Rechtsauskunft. Siehe README.
 -/

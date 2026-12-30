@@ -6,7 +6,7 @@ import AustrianLawLean.Grundlagen.Richtlinie
 # Wegzug des Betriebs: Überführung ins Ausland und Ratenzahlung (§ 6 Z 6 EStG 1988)
 
 Fassung: RIS, geltende Fassung am 5. Dezember 2026, CC BY 4.0. EStG 1988 § 6 (`NOR40254928`), § 98
-(`NOR40205210`), § 27 (`NOR40278425`, für den Verweis in lit h).
+(`NOR40205210`), § 27 (`NOR40282696`, für den Verweis in lit h).
 
 Zitate:
 * **§ 6 Z 6 lit a Satz 1 EStG** (gekürzt): „Werden Wirtschaftsgüter eines im Inland gelegenen Betriebes

@@ -4,7 +4,7 @@ import AustrianLawLean.UStG.Kleinunternehmer
 /-!
 # Pauschalierung: Basispauschalierung und Kleinunternehmerpauschalierung (§ 17 EStG 1988)
 
-Fassung: RIS, geltende Fassung am 4. Dezember 2026, CC BY 4.0. EStG 1988 § 17 (`NOR40279889`);
+Fassung: RIS, geltende Fassung am 4. Dezember 2026, CC BY 4.0. EStG 1988 § 17 (`NOR40282695`);
 § 10 (`NOR40279887`) steht im Modul `EStG.Gewinnermittlung`.
 
 Zitate:
@@ -88,6 +88,8 @@ Abgefragt: `ris.py judikatur "EStG 1988 §17" --gericht Vwgh` (70 Treffer, 10 ge
 * Der Wechsel zurück: Die Sperrfristen nach Abs 3 (fünf) und Abs 3a Z 9 (drei Wirtschaftsjahre) sind
   nur als Zahl `sperrfrist` mit einer Prüffunktion modelliert, nicht das Wirtschaftsjahr selbst.
 * Der Betrag der Umsätze „im Sinne des § 125 Abs. 1 der Bundesabgabenordnung“ ist Eingabe.
+
+**Änderung BGBl. I Nr. 129/2026** (§ 17 Abs 1 letzter Satz, `NOR40282695`, in Kraft seit 29. Dezember 2026, ohne eigene Übergangsbestimmung): „Gesondert zu berücksichtigen sind Betriebsausgaben aus Buchwertabgängen, die im Zusammenhang stehen mit Einkünften aus realisierten Wertsteigerungen (bzw. der Entnahme) von Kapitalvermögen im Sinne des § 27 Abs. 3, von Derivaten im Sinne des § 27 Abs. 4 oder Kryptowährungen im Sinne des § 27 Abs. 4a sowie Einkünften aus der Veräußerung (bzw. der Entnahme) von Grundstücken im Sinne des § 30.“ Modelliert in `basisGewinnImJahr`: ab der Veranlagung 2027 abziehbar, 2026 offen.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -312,5 +314,24 @@ theorem mischbetrieb_fall :
     kuPauschaleCent (massgeblichBeiGleichstand false 2000000 2000000) 4000000 = 1800000 ∧
     kuPauschaleCent (massgeblichBeiGleichstand true 2000000 2000000) 4000000 = 800000 := by
   decide
+
+/-! ## Buchwertabgänge (§ 17 Abs 1 letzter Satz, BGBl. I Nr. 129/2026) -/
+
+/-- § 17 Abs 1 letzter Satz (BGBl. I Nr. 129/2026, in Kraft seit 29. Dezember 2026, ohne eigene Übergangsbestimmung):
+    „Gesondert zu berücksichtigen sind Betriebsausgaben aus Buchwertabgängen“, die mit Einkünften aus realisierten
+    Wertsteigerungen (oder der Entnahme) von Kapitalvermögen, aus Derivaten, Kryptowährungen oder Grundstücken
+    zusammenhängen. Gewinn in Cent: Gewinn der Basispauschalierung minus `buchwertabgaengeCent` (nur diese Art,
+    vom Aufrufer genannt). Ab der Veranlagung 2027 abziehbar; 2026 ist offen, ob der Satz schon gilt, und für
+    frühere Jahre nennt der Text den Abzug nicht: Dann `none`, außer es gibt keinen Buchwertabgang.
+    Stelle: § 17 Abs 1 letzter Satz. -/
+def basisGewinnImJahr (jahr : Nat) (t : Taetigkeit) (u zusaetzlich buchwertabgaengeCent : Nat) : Option Int :=
+  if 2027 ≤ jahr ∨ buchwertabgaengeCent = 0 then some (basisGewinn t u zusaetzlich - (buchwertabgaengeCent : Int))
+  else none
+
+theorem buchwertabgang_beispiele :
+    basisGewinnImJahr 2027 .sonstige 10000000 0 2000000 = some 6500000 ∧
+    basisGewinnImJahr 2026 .sonstige 10000000 0 2000000 = none ∧
+    basisGewinnImJahr 2026 .sonstige 10000000 0 0 = some 8500000 ∧
+    basisGewinnImJahr 2027 .beratungUndAehnliche 10000000 1000000 500000 = some 7900000 := by decide
 
 end AustrianLawLean.EStG.Pauschalierung

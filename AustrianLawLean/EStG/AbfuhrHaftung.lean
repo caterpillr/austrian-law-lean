@@ -116,6 +116,8 @@ Beträge in Cent, Prozentsätze abgerundet. Ob die Abfuhr „auffallend gering e
 * @nicht-modelliert p82a/abs6: Antrag des Finanzamts auf Streichung von der HFU-Liste und Zustimmungserfordernis: Ermessen und Verfahren ohne Zahl oder Frist
 
 
+**Änderung BGBl. I Nr. 129/2026** (§ 79 Abs 2, `NOR40282705`, § 124b Z 513): „Werden nach dem 15. Jänner bis zum 15. Februar Bezüge für das Vorjahr ausgezahlt oder eine Neuberechnung der Lohnsteuer vorgenommen, ist die Lohnsteuer bis zum 15. Februar als Lohnsteuer für das Vorjahr abzuführen.“ Neuberechnung in `abfuhrVorjahresNeuberechnung`.
+
 Keine Rechtsauskunft. Siehe README.
 -/
 
@@ -550,5 +552,20 @@ theorem faelligkeit_november :
     fuenfzehnterDesFolgemonats 2026 11 = ⟨2026, 12, 15⟩ ∧ abfuhrFaelligkeit 2026 11 = ⟨2026, 12, 15⟩ ∧
     anmeldungFrist 2026 11 = ⟨2026, 12, 15⟩ ∧ fuenfzehnterDesFolgemonats 2026 1 = ⟨2026, 2, 15⟩ ∧
     haftungUmfasstAbgabe 2026 11 ⟨2026, 12, 15⟩ = true ∧ haftungUmfasstAbgabe 2026 11 ⟨2026, 12, 16⟩ = false := by decide
+
+/-- § 79 Abs 2 Satz 1 in der Fassung des BGBl. I Nr. 129/2026 (§ 124b Z 513: erstmalig für Lohnzahlungszeiträume
+    nach dem 31. Dezember 2025): Auch wenn nach dem 15. Jänner bis zum 15. Februar nur eine Neuberechnung der
+    Lohnsteuer für das Vorjahr vorgenommen wird, ist die Lohnsteuer bis zum 15. Februar abzuführen (`kj` ist das
+    laufende Jahr, `tag` der Tag der Neuberechnung). `none` für `kj` vor 2027 (dort sagt Abs 2 nur etwas zu
+    Bezügen) und außerhalb der Spanne.
+    @key p79/abs2/satz1 -/
+def abfuhrVorjahresNeuberechnung (kj : Nat) (tag : Datum) : Option Datum :=
+  if 2027 ≤ kj then abfuhrVorjahresbezug kj tag true else none
+
+theorem neuberechnung_abfuhr_grenzen :
+    abfuhrVorjahresNeuberechnung 2027 ⟨2027, 1, 16⟩ = some ⟨2027, 2, 15⟩ ∧
+    abfuhrVorjahresNeuberechnung 2027 ⟨2027, 1, 15⟩ = none ∧
+    abfuhrVorjahresNeuberechnung 2027 ⟨2027, 2, 16⟩ = none ∧
+    abfuhrVorjahresNeuberechnung 2026 ⟨2026, 2, 1⟩ = none := by decide
 
 end AustrianLawLean.EStG.AbfuhrHaftung

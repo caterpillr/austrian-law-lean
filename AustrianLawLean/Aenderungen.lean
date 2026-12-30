@@ -1,3 +1,10 @@
+import AustrianLawLean.EStG.SonstigeEinkuenfte
+import AustrianLawLean.EStG.Arbeitgeberleistungen
+import AustrianLawLean.EStG.WegzugFolgen
+import AustrianLawLean.EStG.LohnkontoEinbehaltung
+import AustrianLawLean.EStG.Freibetragsbescheid
+import AustrianLawLean.EStG.Progressionsermaessigung
+import AustrianLawLean.EStG.Pauschalierung
 import AustrianLawLean.LandesAbg.NaturabgabenIndex
 import AustrianLawLean.AngG.Arbeitsvertrag
 import AustrianLawLean.EheG.Ehefaehigkeit
@@ -55,7 +62,7 @@ Zitierte Fassungen (alle in `stand.json` erfasst):
 * EheG § 1: Altfassung bis 31. Juli 2025 (`NOR40192558`) vs. Neufassung ab 1. August 2025 (`NOR40270601`)
 * MRG § 29: Altfassung bis 31. Dezember 2025 (`NOR40105102`) vs. Neufassung ab 1. Jänner 2026 (`NOR40273695`)
 * KSchG § 6 (`NOR40274264`, ab 1. Jänner 2026)
-* EStG 1988 § 33 (`NOR40279893`, 2026; `NOR40279911`, ab 1. Jänner 2027)
+* EStG 1988 § 33 (`NOR40279893`, 2026; `NOR40282789`, ab 1. Jänner 2027)
 * Inflationsanpassungsverordnung 2027 § 3 (`NOR40280617`, BGBl. II Nr. 260/2026)
 * VGG § 10: Altfassung bis 30. September 2026 (`NOR40237871`) vs. Neufassung ab 1. Oktober 2026
   (`NOR40279639`, Warenreparaturrichtlinie-Umsetzungsgesetz, BGBl. I Nr. 60/2026) samt § 12
@@ -80,7 +87,7 @@ Zitierte Fassungen (alle in `stand.json` erfasst):
 * FLAG § 41 Abs 4 lit f: Fassung bis 31. Dezember 2027 (`NOR40279689`) vs. Fassung ab 1. Jänner 2028
   (`NOR40279691`) samt § 55 Abs 72 Z 2 (`NOR40280955`)
 * EStG 1988 § 16 Abs 1 Z 7 und 7a: Fassung bis 31. Dezember 2026 (`NOR40274823`) vs. Fassung ab 1. Jänner 2027
-  (`NOR40279888`, BGBl. I Nr. 62/2026) samt § 124b Z 497 (`NOR40280839`)
+  (`NOR40282687`, BGBl. I Nr. 62/2026) samt § 124b Z 497 (`NOR40280839`)
 * KStG 1988 § 22 Abs 1: Fassung bis 31. Dezember 2027 (`NOR40269396`) vs. Fassung ab 1. Jänner 2028
   (`NOR40279875`, BGBl. I Nr. 62/2026) samt § 26c Z 102 lit a (`NOR40282426`)
 * NoVAG § 3 Abs 2 und 3: Fassung bis 31. Dezember 2026 (`NOR40273766`) vs. Fassung ab 1. Jänner 2027
@@ -102,7 +109,7 @@ Zitierte Fassungen (alle in `stand.json` erfasst):
   des 31. August 2027)
 * Ohne Änderung im Modell (nur Dokumentnummern, Begründung im Kopf der Module und in `stand.json`): EStG § 2
   (`NOR40246516` vs. `NOR40280832`, ab 1. Jänner 2027), § 10 (`NOR40279887` vs. `NOR40279899`, ab 1. Jänner 2027),
-  § 41 (`NOR40274881` vs. `NOR40280878`, ab 1. Jänner 2027), § 67 (`NOR40280879` vs. `NOR40280837`, ab 1. Jänner 2028),
+  § 41 (`NOR40274881` vs. `NOR40282688`, ab 1. Jänner 2027), § 67 (`NOR40280879` vs. `NOR40283076`, ab 1. Jänner 2028),
   KStG § 24 (`NOR40269397` vs. `NOR40279876`, ab 1. Jänner 2028), BAO § 211 (`NOR40274683` vs. `NOR40274685`, ab
   1. Jänner 2027) und die Verordnung über Mitteilungen nach § 109a EStG (BGBl. II Nr. 336/2026, in keinem Modul)
 * UGB § 189 (`NOR40275554` vs. `NOR40283046`, ab Geschäftsjahren ab 1. Jänner 2027, BGBl. I Nr. 130/2026, § 906 Abs 58)
@@ -221,7 +228,7 @@ theorem test_estg_2027_inflationsanpassung :
     EStG.Absetzbetraege.betraege2027.pab = 1044 := by
   decide
 
-/-- Änderungstest 5 (Familienbonus Plus ab 1.1.2027, NOR40279911): Bei zwei Anspruchsberechtigten
+/-- Änderungstest 5 (Familienbonus Plus ab 1.1.2027, NOR40282789): Bei zwei Anspruchsberechtigten
     und einem Kind ab 4 Jahren (ohne erhöhte Familienbeihilfe) ist 100 % / 0 % ab 2027 nicht mehr
     zulässig; maximal 75 % / 25 % bleibt erlaubt, was beim Einverdiener-Paar 500,04 € pro Jahr
     kostet. Bei Kindern unter 4 bleibt 100 % / 0 % zulässig. -/
@@ -508,14 +515,14 @@ Schreibtisch, Drehstuhl, Beleuchtung) für einen vom Arbeitnehmer in der Wohnung
 insgesamt 300 Euro (Höchstbetrag pro Kalenderjahr), wenn der Arbeitnehmer zumindest 26 Telearbeitstage gemäß § 26 Z 9
 lit. a im Kalenderjahr geleistet hat.“
 
-Fassung ab 1. Jänner 2027 (`NOR40279888`): „[…] für ergonomisch geeignetes Mobiliar (insbesondere Schreibtisch, Drehstuhl,
+Fassung ab 1. Jänner 2027 (`NOR40282687`): „[…] für ergonomisch geeignetes Mobiliar (insbesondere Schreibtisch, Drehstuhl,
 Beleuchtung) für einen vom Arbeitnehmer in der Wohnung eingerichteten Arbeitsplatz bis zu insgesamt 300 Euro
 (Höchstbetrag pro Kalenderjahr), wenn der Arbeitnehmer auf Grund einer mit dem Arbeitgeber getroffenen Vereinbarung seine
 berufliche Tätigkeit (auch) in der Wohnung ausgeübt hat.“ Erstmals bei der Veranlagung für 2027 und für
 Lohnzahlungszeiträume, die nach dem 31. Dezember 2026 enden (§ 124b Z 497, `NOR40280839`).
 -/
 
-/-- Änderungstest 15 (EStG § 16 Abs 1 Z 7a ab 1.1.2027, `NOR40274823` vs. `NOR40279888`): Bis 2026 steht der Abzug
+/-- Änderungstest 15 (EStG § 16 Abs 1 Z 7a ab 1.1.2027, `NOR40274823` vs. `NOR40282687`): Bis 2026 steht der Abzug
     für Mobiliar (hier 250 Euro Ausgaben) erst ab 26 Telearbeitstagen zu: bei 20 Tagen nichts, bei 26 Tagen 250 Euro,
     nie mehr als 300 Euro. Ab 2027 kommt es nicht mehr auf die Tage an, sondern auf die Vereinbarung mit dem
     Arbeitgeber: mit Vereinbarung stehen die 250 Euro zu (auch bei wenigen Tagen), ohne Vereinbarung nichts (auch bei
@@ -824,5 +831,44 @@ theorem test_wg_2027_pflichtmonate :
 theorem test_hgg_2027_monatsbezug :
     HGG.Bezuege.monatsbezugNach ⟨2026, 12, 31⟩ 352235 false false = 62557 ∧
     HGG.Bezuege.monatsbezugNach ⟨2027, 1, 1⟩ 352235 false false = 100035 := by decide +kernel
+
+/-- EStG nach BGBl. I Nr. 129/2026: Buchwertabgänge bei der Basispauschalierung (§ 17 Abs 1) ab 2027 abziehbar. -/
+theorem test_estg17_buchwertabgang :
+    EStG.Pauschalierung.basisGewinnImJahr 2027 .sonstige 10000000 0 2000000 = some 6500000 ∧
+    EStG.Pauschalierung.basisGewinnImJahr 2026 .sonstige 10000000 0 2000000 = none := by decide
+
+/-- § 37 Abs 5 Z 3: Bis 2026 muss ein 60-Jähriger die Erwerbstätigkeit einstellen, ab 2027 genügt die Veräußerung. -/
+theorem test_estg37_2027 :
+    EStG.Progressionsermaessigung.ausserordentlichGrundImJahr 2026 true false .nein 60 false 0 0 false false = .nein ∧
+    EStG.Progressionsermaessigung.ausserordentlichGrundImJahr 2027 true false .nein 60 false 0 0 false false = .ja := by decide
+
+/-- § 63 Abs 3: Ab 2027 genügt auch Pflegemehraufwand für den Freibetragsbescheid. -/
+theorem test_estg63_pflege :
+    EStG.Freibetragsbescheid.bescheidAbs3MitPflege ⟨2026, ⟨2026, 3, 1⟩, 0, false, .ja⟩ true = .nichtGeregelt ∧
+    EStG.Freibetragsbescheid.bescheidAbs3MitPflege ⟨2027, ⟨2027, 3, 1⟩, 0, false, .ja⟩ true = .zuErlassen := by decide
+
+/-- § 27 Abs 6 Z 1 lit f: Festsetzung nur wegen Nachweisverletzung ab 29. 12. 2026 ohne spätere Wertminderung. -/
+theorem test_estg27_nachweis :
+    EStG.WegzugFolgen.bemessungBeiFestsetzung ⟨2026, 12, 28⟩ true false 100000 40000 70000 false = 30000 ∧
+    EStG.WegzugFolgen.bemessungBeiFestsetzung ⟨2026, 12, 29⟩ true false 100000 40000 70000 false = 60000 := by decide
+
+/-- § 26 Z 9: Das Telearbeitspauschale ist ab 2027 nicht mehr steuerfrei. -/
+theorem test_estg26_telearbeit_2027 :
+    EStG.Arbeitgeberleistungen.telearbeitspauschaleImJahrFreiCent 2026 100 30000 true = 30000 ∧
+    EStG.Arbeitgeberleistungen.telearbeitspauschaleImJahrFreiCent 2027 100 30000 true = 0 := by decide
+
+/-- § 32 Abs 4 Z 1 und Abs 5: Record-Tag ab 11. 10. 2027 ohne Aufschlag eines Handelstags; Photovoltaik ab 2027. -/
+theorem test_estg32_2027 :
+    EStG.SonstigeEinkuenfte.recordTagNachFassung ⟨2027, 10, 8⟩ ⟨2027, 10, 11⟩ = ⟨2027, 10, 11⟩ ∧
+    EStG.SonstigeEinkuenfte.recordTagNachFassung ⟨2027, 10, 11⟩ ⟨2027, 10, 12⟩ = ⟨2027, 10, 11⟩ ∧
+    EStG.SonstigeEinkuenfte.photovoltaikZurAnderenQuelle 2026 .ja .ja = none ∧
+    EStG.SonstigeEinkuenfte.photovoltaikZurAnderenQuelle 2027 .ja .ja = some .ja := by decide
+
+/-- § 77 Abs 5 und § 33 Abs 7 lit a. -/
+theorem test_estg77_33 :
+    EStG.LohnkontoEinbehaltung.aenderungDurchAufrollenZulaessig 2025 ⟨2026, 2, 1⟩ = none ∧
+    EStG.LohnkontoEinbehaltung.aenderungDurchAufrollenZulaessig 2026 ⟨2027, 2, 1⟩ = some true ∧
+    EStG.Absetzbetraege.kindermehrLitA 2027 true true = .nein ∧
+    EStG.Absetzbetraege.kindermehrLitA 2025 true true = .ja := by decide
 
 end AustrianLawLean.Aenderungen

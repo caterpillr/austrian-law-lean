@@ -3,7 +3,7 @@ import AustrianLawLean.Grundlagen.Wertung
 /-!
 # Schulderlass, Progressionsermäßigung und Patentverwertung (§§ 36, 37, 38 EStG 1988)
 
-Fassung: RIS, geltende Fassung vom 15. Dezember 2026, CC BY 4.0, EStG 1988 (Gesetzesnummer `10004570`): § 36 (`NOR40240429`), § 37 (`NOR40275480`), § 38 (`NOR40087697`).
+Fassung: RIS, geltende Fassung vom 15. Dezember 2026, CC BY 4.0, EStG 1988 (Gesetzesnummer `10004570`): § 36 (`NOR40240429`), § 37 (`NOR40282700`), § 38 (`NOR40087697`).
 
 § 36 mildert die Steuer auf Gewinne aus einem Schulderlass im Insolvenzverfahren; § 37 ermäßigt die Progression (halber Durchschnittssteuersatz für außerordentliche Einkünfte und besondere Waldnutzungen) oder verteilt bestimmte Einkünfte auf drei oder fünf Jahre; § 38 gibt dem Erfinder dieselbe Ermäßigung für Einkünfte aus der Verwertung von Patenten. Das Modul rechnet den Schulderlass, den ermäßigten Satz, die Verteilung samt Grenzen (sieben Jahre, 60. Lebensjahr, 22 000 und 730 Euro) und die Voraussetzungen des § 38 nach. Der Veräußerungsgewinn und sein Freibetrag stehen in `EStG.Mitunternehmerverluste` (§ 24), der Tarif in `EStG.Tarif`.
 
@@ -132,12 +132,22 @@ Keine belegten Spannungen zwischen Wortlaut und Rechtsprechung (keine Rechtssät
 * @nicht-modelliert p37/abs4/z8/satz2: Unterbleiben der Bekanntgabe, wenn die Verteilung für einen anderen Betrieb aufrecht bleiben soll: Verfahrensvorschrift je Betrieb.
 * @nicht-modelliert p37/abs6/satz3: Die Betriebsart ist unmaßgeblich: im Modell ist die Betriebsart keine Eingabe, das Ergebnis hängt nicht von ihr ab.
 * @nicht-modelliert p37/abs6/satz4: Bei Waldnutzungen infolge höherer Gewalt hindert die Behandlung eines Teils der stillen Reserve nach § 12 Abs 7 die Ermäßigung für den Rest nicht: Das Modell rechnet nur mit den Einkünften, die ermäßigt besteuert werden sollen (Eingabe der Höhe), die Teilbehandlung ist keine Eingabe.
+* @nicht-modelliert p37/abs5/z3/litb/satz2: Die Zurückbehaltung eines kapitalistischen Anteils ist unschädlich: keine eigene Rechenregel, sie ist in der Eingabe zum ganzen Mitunternehmeranteil erfasst.
+* @nicht-modelliert p37/abs5/z3/litb/satz4: Die Zurückbehaltung von Wirtschaftsgütern ist unschädlich, wenn die wesentlichen Betriebsgrundlagen übertragen werden: unbestimmter Begriff, fließt in die Eingabe zum ganzen Betrieb ein.
 * @nicht-modelliert p37/abs5/z2/satz2: Beweis der Erwerbsunfähigkeit durch Gutachten eines beeideten, gerichtlich zertifizierten Sachverständigen oder medizinische Beurteilung des Sozialversicherungsträgers: Beweismittelregel; das Ergebnis der Beurteilung ist die `Wertung`-Eingabe `erwerbsunfaehig`.
 * @nicht-modelliert p37/abs7/satz3: Anmerkung: Abs 8 aufgehoben durch BGBl. I Nr. 111/2010; keine Regel.
 * @nicht-modelliert p37/abs9/satz2: Der Antrag ist in der Steuererklärung für das Kalenderjahr zu stellen, dem die Einkünfte zuzurechnen sind: Form- und Verfahrensvorschrift.
 * @nicht-modelliert p37/abs9/satz3: Der Antrag ist unwiderruflich: Bindungswirkung ohne Rechenregel.
 * @nicht-modelliert p37/abs9/satz4: Wiederaufnahme der betreffenden Verfahren: Verfahrensrecht.
 * @nicht-modelliert p38/abs3/satz2: Der aufrechte Patentschutz ist auf Verlangen der Abgabenbehörde nachzuweisen: Beweislastvorschrift.
+
+**Änderung BGBl. I Nr. 129/2026** (§ 37 Abs 5, `NOR40282700`): erstmalig bei der Veranlagung 2027 (§ 124b Z 510, `NOR40282710`); die Zitate oben zu Z 2 und 3 sind die Fassung bis zur Veranlagung 2026 (`NOR40275480`). Neu:
+* § 37 Abs 5 Z 3 Satz 1: „Der Steuerpflichtige hat das 60. Lebensjahr vollendet und ein Betrieb oder Mitunternehmeranteil wird veräußert oder aufgegeben.“
+* § 37 Abs 5 Z 3 lit a: „Die Begünstigung nach dieser Ziffer kann der Steuerpflichtige nur einmal im Leben für alle in einem Veranlagungsjahr anfallenden Veräußerungs- und Aufgabegewinne in Anspruch nehmen.“
+* § 37 Abs 5 Z 3 lit b: „Die Veräußerung oder Aufgabe eines Mitunternehmeranteils begründet keine außerordentlichen Einkünfte, wenn der Gesellschafter zum Zeitpunkt der Veräußerung oder Aufgabe kapitalistischer Mitunternehmer (§ 23a Abs. 2) ist oder in einem Zeitraum von sieben Jahren davor war.“
+* § 124b Z 510 Satz 2: „Für Tätigkeiten ab dem 1. Jänner 2027 liegt eine begünstigungsschädliche Erwerbstätigkeit im Sinne des § 37 Abs. 5 in der Fassung vor dem BGBl. I Nr. 129/2026 nicht vor, wenn die (Betriebs-)Einnahmen aus den ausgeübten Tätigkeiten 55.000 Euro im Kalenderjahr nicht übersteigen.“
+
+Modelliert in `ausserordentlichGrund2027`, `ausserordentlichGrundImJahr` und `altfallSchaedlich`; `ausserordentlichGrund` und `erwerbstaetigkeitLiegtVor` gelten bis 2026. Nicht modelliert: Die Zurückbehaltung von Wirtschaftsgütern und eines kapitalistischen Anteils ist unschädlich (sie fließt in die Eingabe zum ganzen Betrieb ein).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -453,7 +463,7 @@ def ausserordentlichGrund (gestorben : Bool) (erwerbsunfaehig : Wertung) (alterJ
 /-- Abs 5 Schlussteil: Für Veräußerungs- und Übergangsgewinne steht der ermäßigte Steuersatz nur über Antrag
     und nur dann zu, wenn seit der Eröffnung oder dem letzten entgeltlichen Erwerbsvorgang sieben Jahre
     verstrichen sind.
-    @key p37/abs5/s1 -/
+    @key p37/abs5/z3/litb/satz3 -/
 def ermaessigungAbs5Steht (antrag : Bool) (jahreSeitErwerb : Nat) : Bool := antrag && 7 ≤ jahreSeitErwerb
 
 theorem abs5_grenzfaelle :
@@ -521,5 +531,54 @@ theorem rest_im_ersten_jahr_auch_mit_antrag :
     restErfassung 20000 2026 2026 (some .gaenze) = some [(2026, 10000), (2027, 10000)] ∧
     restErfassung 20000 2026 2026 (some .vierteln) = some [(2026, 10000), (2027, 10000)] := by
   decide
+
+/-! ### § 37 Abs 5 ab der Veranlagung 2027 (BGBl. I Nr. 129/2026) -/
+
+/-- § 37 Abs 5 Z 1 bis 3 in der Fassung des BGBl. I Nr. 129/2026, erstmalig bei der Veranlagung 2027 (§ 124b Z 510).
+    Z 3 verlangt nicht mehr, dass die Erwerbstätigkeit eingestellt wird, sondern dass ein Betrieb oder
+    Mitunternehmeranteil veräußert oder aufgegeben wird. Lit a: die Begünstigung nur einmal im Leben für alle in
+    einem Veranlagungsjahr anfallenden Gewinne (`schonInAnspruchGenommen`: in einem früheren Veranlagungsjahr nach
+    dieser neuen Fassung; die Inanspruchnahme nach der alten Fassung ist unschädlich). Lit b: nicht bei
+    kapitalistischem Mitunternehmer (§ 23a Abs 2), jetzt oder in den sieben Jahren davor (`kapitalistisch`). Der
+    ganze Betrieb oder Mitunternehmeranteil muss erfasst sein (`gesamterBetrieb`).
+    @key p37/abs5/satz1, p37/abs5/z1, p37/abs5/z2, p37/abs5/z3/satz1, p37/abs5/z3/lita/satz1, p37/abs5/z3/litb/satz1 -/
+def ausserordentlichGrund2027 (gesamterBetrieb gestorben : Bool) (erwerbsunfaehig : Wertung) (alterJahre : Nat)
+    (schonInAnspruchGenommen kapitalistisch : Bool) : Wertung :=
+  Wertung.und (Wertung.ofBool gesamterBetrieb)
+    (Wertung.oder (Wertung.ofBool gestorben)
+      (Wertung.oder erwerbsunfaehig
+        (Wertung.ofBool (60 ≤ alterJahre && !schonInAnspruchGenommen && !kapitalistisch))))
+
+/-- Welche Fassung des Abs 5 gilt, richtet sich nach dem Veranlagungsjahr (§ 124b Z 510): bis 2026 die alte mit
+    Einstellung der Erwerbstätigkeit, ab 2027 die neue. -/
+def ausserordentlichGrundImJahr (jahr : Nat) (gesamterBetrieb gestorben : Bool) (erwerbsunfaehig : Wertung)
+    (alterJahre : Nat) (taetigkeitBeendet : Bool) (gesamtumsatzCent gesamteEinkuenfteCent : Nat)
+    (schonInAnspruchGenommen kapitalistisch : Bool) : Wertung :=
+  if jahr < 2027 then
+    ausserordentlichGrund gestorben erwerbsunfaehig alterJahre taetigkeitBeendet gesamtumsatzCent gesamteEinkuenfteCent
+  else ausserordentlichGrund2027 gesamterBetrieb gestorben erwerbsunfaehig alterJahre schonInAnspruchGenommen kapitalistisch
+
+/-- § 124b Z 510 Satz 2: Für Tätigkeiten ab dem 1. Jänner 2027 liegt eine für die alte Begünstigung schädliche
+    Erwerbstätigkeit nicht vor, wenn die (Betriebs-)Einnahmen 55 000 Euro im Kalenderjahr nicht übersteigen.
+    `taetigkeitsJahr` ist das Kalenderjahr der Tätigkeit (Cent). Darüber bleibt es bei der alten Definition
+    (Umsatz über 22 000 Euro oder Einkünfte über 730 Euro). -/
+def altfallSchaedlich (taetigkeitsJahr gesamtumsatzCent gesamteEinkuenfteCent einnahmenCent : Nat) : Bool :=
+  erwerbstaetigkeitLiegtVor gesamtumsatzCent gesamteEinkuenfteCent &&
+    !(2027 ≤ taetigkeitsJahr && decide (einnahmenCent ≤ 5500000))
+
+theorem abs5_ab_2027 :
+    ausserordentlichGrundImJahr 2026 true false .nein 60 false 0 0 false false = .nein ∧
+    ausserordentlichGrundImJahr 2027 true false .nein 60 false 0 0 false false = .ja ∧
+    ausserordentlichGrundImJahr 2027 true false .nein 59 false 0 0 false false = .nein ∧
+    ausserordentlichGrundImJahr 2027 true false .nein 60 false 0 0 true false = .nein ∧
+    ausserordentlichGrundImJahr 2027 true false .nein 60 false 0 0 false true = .nein ∧
+    ausserordentlichGrundImJahr 2027 false true .nein 30 false 0 0 false false = .nein ∧
+    ausserordentlichGrundImJahr 2027 true true .nein 30 false 0 0 true true = .ja ∧
+    ausserordentlichGrundImJahr 2027 true false .offen 30 false 0 0 false false = .offen := by decide
+
+theorem abs5_altfall_grenze :
+    altfallSchaedlich 2027 3000000 0 5500000 = false ∧ altfallSchaedlich 2027 3000000 0 5500001 = true ∧
+    altfallSchaedlich 2026 3000000 0 5500000 = true ∧ altfallSchaedlich 2027 0 0 6000000 = false ∧
+    altfallSchaedlich 2026 100000 0 0 = false := by decide
 
 end AustrianLawLean.EStG.Progressionsermaessigung

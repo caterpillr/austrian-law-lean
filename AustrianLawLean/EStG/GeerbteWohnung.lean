@@ -7,7 +7,7 @@ import AustrianLawLean.Grundlagen.Richtlinie
 
 Fassung: RIS, Einkommensteuergesetz 1988 (Gesetzesnummer 10004570). § 30 bis 31. 3. 2012: `NOR40124303`
 (abgefragt mit `--datum 2012-03-31`); § 30 seit 1. 4. 2012, geltende Fassung am 6. Dezember 2026:
-`NOR40279891`; § 124b (Übergangsrecht): `NOR40280839`. Materialien: Regierungsvorlage 1680 der
+`NOR40279891`; § 124b (Übergangsrecht): `NOR40282710`. Materialien: Regierungsvorlage 1680 der
 Beilagen XXIV. GP (1. Stabilitätsgesetz 2012), Erläuterungen, im Original auf parlament.gv.at gelesen.
 
 Zitate (alle wörtlich):
