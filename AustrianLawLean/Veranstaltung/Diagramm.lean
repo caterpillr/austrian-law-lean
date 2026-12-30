@@ -133,7 +133,7 @@ structure LageN where
 
 def noeBaum : Baum LageN Blatt :=
   frag "np" "Allgemein zugänglich (auch\nwenn man Mitglied nur zum\nTeilnehmen wird)?" LageN.oeffentlich "LNO40086037" (link `AustrianLawLean.NOeVAG.Geltung `oeffentlich) true
-    (frag "na" "Fällt die Veranstaltung\nunter eine Ausnahme (Liste\nim Text; Vereinsfeste nach\ndem Verein fallen nicht\ndarunter)?" LageN.ausnahme "LNO40086037"
+    (frag "na" "Fällt die Veranstaltung\nunter eine Ausnahme (Liste\nim Text)? Ein Vereinsfest\nist nicht schon deshalb\nausgenommen." LageN.ausnahme "LNO40086037"
       (link `AustrianLawLean.NOeVAG.Geltung `ausnahme) false (.blatt .nAusnahme)
       (frag "nl" "Mehrere Bezirke,\nMotorsport abseits der\nStraße, Freizeitpark oder\ngefährliche Tiere, oder\nMusikfestival mit über\n50.000 Besuchern zugleich?"
         LageN.land "LNO40082633" (lNoe `zustaendigkeit) true (.blatt .nLand)
@@ -184,7 +184,7 @@ def ktnBaum : Baum LageK Blatt :=
       (link `AustrianLawLean.KtnVAG.Geltung `ausnahme) false (.blatt .kAusnahme)
       (frag "kb" "Zieht sie mit Anlagen von\nOrt zu Ort, mehr als 20.000\nerwartet oder Platz für so\nviele, oder Motorsport,\nBungee, Sommerrodelbahn,\nPaintball, Schießanlage\n(nicht nur Jagd, Waffenbau\nund -handel)?"
         LageK.abc "LKT40011783" (lKtn `antragsfrist) true (.blatt .kAbc)
-        (frag "kc" "Erotische Tanzshow, Höhle\noder Schaubergwerk (nicht\nnach Bergbau- oder\nNaturschutzrecht), Tierschau\noder Wettkampf (nicht Pferde,\nHeer, Polizei, Soziales,\nMedizin, Verbandsprüfung),\noder Rummelgeschäfte wie im\nPrater an festem Ort?"
+        (frag "kc" "Erotische Tanzshow, Höhle\noder Schaubergwerk (nicht\nnach Bergbau- oder\nNaturschutzrecht), Tierschau\noder Wettkampf mit Tieren\n(nicht Pferde, Heer, Polizei,\nSoziales, Medizin,\nVerbandsprüfung), oder\nRummelgeschäfte wie im\nPrater an festem Ort?"
           LageK.defgh "LKT40011783" (lKtn `antragsfrist) true (.blatt .kDefgh)
           (frag "kd" "Ort ungeeignet oder spürbare\nGefahr oder Lärm (aber noch\nzumutbar), oder nachts\n(drinnen 2 bis 6 Uhr,\nsonst 24 bis 6 Uhr)?"
             LageK.ij "LKT40011784" (lKtn `antragsfrist) true (.blatt .kIj) (.blatt .kFrei)))))
@@ -263,7 +263,7 @@ def Blatt.text : Blatt → String
   | .privat => "Keine Anmeldung nach den\nVeranstaltungsgesetzen.\nLärm und Nachbarn:\ntrotzdem Rücksicht."
   | .versammlung => "Kein Veranstaltungsgesetz.\nFür Versammlungen gilt das\nVersammlungsgesetz mit\neigener Anzeige."
   | .land => "Weiter mit dem Bild für\nIhr Bundesland. Burgenland\nund Oberösterreich: siehe\nText."
-  | .wAnmelden => "Beim Magistrat anmelden.\nMobile Anlagen und\nApparate zusätzlich\nanzeigen.\nErst beginnen, wenn der\nOrt als geeignet\nfestgestellt oder die\nKenntnisnahme da ist.\nSchweigen erlaubt nichts.\nFrüh einreichen: bis 3\nMonate Verfahren."
+  | .wAnmelden => "Beim Magistrat anmelden.\nMobile Anlagen und\nApparate zusätzlich\nanzeigen.\nErst beginnen, wenn der\nOrt rechtskräftig als\ngeeignet festgestellt oder\ndie Kenntnisnahme da ist.\nSchweigen erlaubt nichts.\nFrüh einreichen: bis 3\nMonate Verfahren."
   | .wAnzeigen => "Beim Magistrat anzeigen:\nmobile Anlagen (auch\nZelte, Bühnen) 4 Wochen,\neinfache ungefährliche\nAufbauten am Volksfestplatz\n2 Wochen, Musik und\nApparate 1 Woche vorher."
   | .wKeine => "Nach dem Wiener\nVeranstaltungsgesetz\nkeine Anmeldung und\nkeine Anzeige. Es nennt\nkeine Verbotstage. Andere\nRegeln bleiben."
   | .nAusnahme => gehtNicht
@@ -275,7 +275,7 @@ def Blatt.text : Blatt → String
   | .sAntrag => "Bewilligung beantragen,\nspätestens 3 Monate\nvorher. Erst mit\nBewilligung beginnen."
   | .sAnzeigen => "Schriftlich anzeigen,\nspätestens 6 Wochen\nvorher. Bis 4 Tage vorher\nkommt Bestätigung oder\nUntersagung. Bis 1.000\nPersonen meist die\nGemeinde."
   | .kAusnahme => gehtNicht
-  | .kAbc => "Bewilligung bei der\nLandesregierung,\nspätestens 2 Monate\nvorher. Versagt sie nicht\nbinnen 6 Wochen und\nverlängert nicht, gilt sie\nals erteilt. Wanderbetrieb\nmit Berechtigung aus\nanderem Land: nicht nötig."
+  | .kAbc => "Bewilligung bei der\nLandesregierung,\nspätestens 2 Monate\nvorher. Versagt sie nicht\nbinnen 6 Wochen und\nverlängert nicht, gilt sie\nals erteilt. Wanderbetrieb\nmit gleichwertiger\nBerechtigung aus anderem\nLand: nur diese vorlegen."
   | .kDefgh => "Bewilligung bei der\nLandesregierung,\nspätestens 1 Monat vorher.\nVersagt sie nicht binnen 3\nWochen und verlängert\nnicht, gilt sie als\nerteilt."
   | .kIj => "Bewilligung bei der\nGemeinde, spätestens 14\nTage vorher. Bei\nunzumutbarer Störung gibt\nes keine. Schweigen nach 10\nTagen gilt zwar als\nErteilung: lassen Sie es\nbestätigen."
   | .kFrei => "Keine Bewilligung und\nkeine Anmeldung. Ort und\nAnlagen müssen geeignet\noder genehmigt sein. Nicht\nam 24. Dezember; Karfreitag\neingeschränkt, Karsamstag\nerst ab 14 Uhr."

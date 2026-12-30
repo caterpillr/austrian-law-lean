@@ -24,7 +24,7 @@ Ob Sie doppelt Buch führen und eine Bilanz aufstellen müssen, hängt von der R
 * **Umsatzerlöse** sind, was der Verkauf von Produkten und die Dienstleistungen bringen, nach Nachlässen und ohne Umsatzsteuer (§ 189a Z 5 UGB). Gezählt wird je einheitlichem Betrieb.
 * **Ins Firmenbuch:** Wer als Einzelunternehmer bilanzieren muss, muss sich eintragen lassen. Eine Gesellschaft bürgerlichen Rechts über der Grenze muss sich als OG oder KG eintragen lassen (§ 8 UGB).
 * **Freie Berufe** sind nach dem UGB ausgenommen, auch als gewöhnliche OG oder KG. Ausnahme davon: Eine freiberufliche Personengesellschaft, bei der kein Mensch unbeschränkt haftet (etwa eine GmbH & Co KG), bilanziert. Eine GmbH bilanziert immer, gleich in welchem Beruf.
-* **Größenklassen:** Zwei von drei Merkmalen an zwei Stichtagen hintereinander zählen. Bei Neugründung und Umgründung zählt schon der erste Stichtag, bei Aufgabe eines Betriebs oder Teilbetriebs unter Umständen auch. Die Klasse bestimmt, was veröffentlicht und geprüft werden muss.
+* **Größenklassen:** Zwei von drei Merkmalen an zwei Stichtagen hintereinander zählen; die neue Klasse gilt ab dem folgenden Geschäftsjahr. Bei Neugründung und Umgründung zählt schon der erste Stichtag, bei Aufgabe eines Betriebs oder Teilbetriebs unter Umständen auch. Die Klasse bestimmt, was veröffentlicht und geprüft werden muss.
 * **Vereine:** Prüft ein öffentlicher Fördergeber einen Teil gleichwertig, zählt dieser Teil bei den Grenzen nicht mit und wird nicht vom Abschlussprüfer geprüft. Für diesen Teil gelten aber die Rechnungsregeln, die seiner eigenen Größe entsprechen (§ 22 Abs 3 Vereinsgesetz). Die Abschlüsse sind binnen 5 Monaten aufzustellen.
 
 ## Nicht im Baum

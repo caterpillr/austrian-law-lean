@@ -14,7 +14,7 @@ Fest, Konzert, Flohmarkt oder Sportbewerb: Jedes Bundesland hat ein eigenes Vera
 * **Öffentlich?** Die Gesetze gelten nur für öffentliche Veranstaltungen, und was öffentlich ist, ist in jedem Land anders. Eine Hochzeit im Gasthaus mit nur geladenen Gästen ist oft nicht öffentlich, aber nicht überall: In Vorarlberg kann schon ein allgemein zugänglicher Ort genügen, in Tirol kommt es darauf an, ob Eintritt verlangt wird oder ein wirtschaftlicher Vorteil erzielt wird. Deshalb beginnt jedes Länderbild mit dieser Frage.
 * **Verein:** Ein Vereinsfest ist nicht deshalb privat. Kann jeder kommen, ist es öffentlich. Das gilt auch, wenn man nur Mitglied wird, um teilzunehmen.
 * **Straße:** Die Straßenverkehrsordnung verlangt je nach Art eine eigene Meldung: Versammlungen, öffentliche oder ortsübliche Umzüge, volkstümliche Feste, Prozessionen und dergleichen sind drei Tage vorher anzuzeigen (§ 86 StVO). Sportveranstaltungen auf Straßen brauchen eine Bewilligung (§ 64), ebenso jede andere Benützung zu verkehrsfremden Zwecken, etwa Verkaufsstände oder Werbung (§ 82, mit Ausnahmen).
-* **Verbotene Tage:** Niederösterreich, Kärnten und Salzburg verbieten am Karfreitag und am 24. Dezember Veranstaltungen oder störende Veranstaltungen. In Tirol kann es bei Landes- oder Staatstrauer Verbote geben. In den Veranstaltungsgesetzen der anderen Länder haben wir keine Verbotstage gefunden; andere Gesetze sind nicht geprüft.
+* **Verbotene Tage:** Niederösterreich, Burgenland, Kärnten und Salzburg verbieten am Karfreitag und am 24. Dezember störende Veranstaltungen, Kärnten am 24. Dezember sogar alle. In Niederösterreich, im Burgenland und in Tirol kann es bei Landes- oder Staatstrauer Verbote geben. In den Veranstaltungsgesetzen der anderen Länder haben wir keine Verbotstage gefunden; andere Gesetze sind nicht geprüft.
 * **Frist versäumt?** Reichen Sie trotzdem sofort ein und rufen Sie die Behörde an. Beginnen Sie nicht ohne die verlangte Bewilligung oder Bescheinigung. Was bei Verspätung gilt, steht bei den Ländern.
 * **Versammlung:** Eine Kundgebung wird nach dem Versammlungsgesetz angezeigt, nicht nach dem Veranstaltungsgesetz.
 * **Andere Genehmigungen:** Baurecht, [Gewerbe und Betriebsanlage](betriebsanlage-diagramm.md), Jugendschutz, Lärm und Musikrechte gelten daneben.
@@ -44,7 +44,7 @@ Fest, Konzert, Flohmarkt oder Sportbewerb: Jedes Bundesland hat ein eigenes Vera
 
 Wer außerdem mobile Anlagen oder Unterhaltungsapparate aufstellt, muss auch bei einer Anmeldung zusätzlich anzeigen.
 
-Fristen der Anzeige: mobile Anlagen (auch Zelte, Bühnen und andere „fliegende Bauten“, also Aufbauten, die man wieder abbaut) 4 Wochen, einfache ungefährliche Aufbauten an Volksbelustigungsorten 2 Wochen, Musik im Freien oder Zelt und Unterhaltungsapparate 1 Woche. Frist der Anmeldung: Das Gesetz nennt keine. Die Behörde hat für die Entscheidung bis zu 1 Monat, bei über 5.000 Personen bis zu 3 Monate; im vereinfachten Verfahren 2 Wochen oder 1 Monat. Schweigen erlaubt nichts. Ohne Eignungsfeststellung oder Kenntnisnahme darf die Veranstaltung nicht beginnen.
+Fristen der Anzeige: mobile Anlagen (auch Zelte, Bühnen und andere „fliegende Bauten“, also Aufbauten, die man wieder abbaut) 4 Wochen, einfache ungefährliche Aufbauten an Volksbelustigungsorten 2 Wochen, Musik im Freien oder Zelt und Unterhaltungsapparate 1 Woche. Frist der Anmeldung: Das Gesetz nennt keine. Die Behörde hat für die Entscheidung bis zu 1 Monat, bei über 5.000 Personen bis zu 3 Monate; im vereinfachten Verfahren 2 Wochen oder 1 Monat. Schweigen erlaubt nichts. Ohne rechtskräftige Eignungsfeststellung oder, im vereinfachten Verfahren, ohne Kenntnisnahme darf die Veranstaltung nicht beginnen.
 
 ## Niederösterreich
 
@@ -78,7 +78,7 @@ Frist: Gerechnet bis zum Beginn. Fehlt die Anmeldung oder ist sie unvollständig
 
 <!-- SVG:veranstaltung-stmk|Entscheidungsbaum: Veranstaltung in der Steiermark melden, anzeigen oder bewilligen -->
 
-**Öffentlich** ist, was allgemein zugänglich oder allgemein beworben ist. Überwiegend persönlich Geladene sind nicht allgemein, außer die Veranstaltung gehört zeitlich und örtlich zu einem offenen Fest.
+**Öffentlich** ist, was allgemein zugänglich oder allgemein beworben ist. Was überwiegend nur persönlich Geladenen offensteht, ist nicht allgemein zugänglich, außer die Veranstaltung gehört zeitlich und örtlich zu einem offenen Fest.
 
 **Ausnahmen:**
 
@@ -86,7 +86,7 @@ Frist: Gerechnet bis zum Beginn. Fehlt die Anmeldung oder ist sie unvollständig
 2. Veranstaltungen nach anderen Landesgesetzen (etwa Kino, Tanzschule, Schischule, Wetten)
 3. überwiegend Wissenschaft, Studium, Unterricht und Bildung
 4. Schulen, Heime und Kindergärten auf ihrem Gelände
-5. Religionsausübung gesetzlich anerkannter Kirchen und Religionsgesellschaften
+5. Religionsausübung gesetzlich anerkannter Kirchen und Religionsgesellschaften und alles in deren Räumen für die Religionsausübung
 6. politische Versammlungen und überwiegende Parteiwerbung
 7. Körperschaften öffentlichen Rechts zu nationalen Anlässen
 8. Glücksspiel-, Geld- und Unterhaltungsautomaten
@@ -201,6 +201,7 @@ Nicht modelliert. Aus dem Bgld. Veranstaltungsgesetz gelesen:
 * **Pflicht:** Eine **Bewilligung** brauchen Varieté und Revue, Musikfestivals, Zirkus, Tierschauen mit Raubtieren, Veranstaltungen im Umherziehen, solche über mehr als eine Gemeinde und öffentliche Filmvorführungen. Alle anderen sind **schriftlich anzumelden**.
 * **Frist:** Die Anmeldung muss spätestens 1 Woche vor Beginn eingelangt sein. Beginnen dürfen Sie, wenn rechtzeitig angemeldet und nicht untersagt wurde (§ 10 Abs 10). Auch die Stätte muss passen.
 * **Behörde:** Anmeldung bei der Gemeinde; Bewilligungen bei der Bezirksbehörde, für Umherziehende bei der Landesregierung.
+* **Verbotene Tage:** Am Karfreitag und am 24. Dezember sind Veranstaltungen verboten, die stören oder religiöse Gefühle verletzen können (§ 16).
 * **Zu spät:** Werden die verlangten Angaben nicht rechtzeitig vorgelegt, ist zu untersagen (§ 11 Z 6).
 
 ## Oberösterreich (kein Bild)
@@ -211,7 +212,7 @@ Nicht modelliert. Aus dem Oö. Veranstaltungssicherheitsgesetz gelesen:
 * **Ausgenommen** sind unter anderem: Religionsausübung gesetzlich anerkannter Kirchen und Religionsgemeinschaften, auch religiöse Konzerte; Veranstaltungen an Schulen, Universitäten, Kirchen und Heimen durch deren Angehörige, **aber nicht, wenn sie überwiegend unterhalten** (Tanz, Fasching); überwiegend Wissenschaft und Bildung; Volksbrauchtum; Muster- und Warenausstellungen, Messen, Märkte; Film im Gasthaus; ungefährliche oder im üblichen Betrieb bleibende Sportveranstaltungen und Sport auf Straßen nach der StVO; ungefährliche Straßenkunst; was die gewerbliche Betriebsanlagengenehmigung umfasst.
 * **Pflicht:** **Meldung** für Kleinveranstaltungen (ohne Gefahr, bis 300 Personen erwartet), Veranstaltungen mit Bewilligung oder in bewilligten Stätten; **Anzeige** für alle anderen; Wanderbetriebe (Tournee) brauchen eine **Bewilligung**.
 * **Frist:** Meldung 2 Wochen, Anzeige 6 Wochen vorher.
-* **Behörde:** Gemeinde bei Stätten bis 2.500 Personen, sonst Bezirksbehörde; über mehrere Bezirke und für Tourneen die Landesregierung.
+* **Wohin:** Meldung und Anzeige gehen immer an die Gemeinde der Stätte. Über die Anzeige entscheidet sie bei Stätten bis 2.500 Personen, sonst die Bezirksbehörde, über mehrere Bezirke die Landesregierung. Den Antrag für Tourneen richten Sie an die Landesregierung.
 * **Zu spät:** Eine eigene Regel dazu haben wir nicht gefunden.
 
 ## Was bewiesen ist

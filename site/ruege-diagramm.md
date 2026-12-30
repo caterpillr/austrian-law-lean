@@ -2,7 +2,7 @@
 
 [← Verein, Unternehmen, Veranstaltung](unternehmen-diagramme.md)
 
-Haben beide Seiten für ihr Unternehmen gekauft, müssen Sie Mängel der Ware dem Verkäufer mitteilen, sonst verlieren Sie Rechte. Das heißt rügen und steht in §§ 377 bis 381 UGB (Stand 30. Dezember 2026). Das gilt, wenn beide Seiten für ihr Unternehmen gehandelt haben, nicht als Verbraucher (siehe die [Seiten zum Kaufen](kaufen-diagramme.md)) und noch nicht beim Kauf, mit dem ein Mensch sein Unternehmen erst einrichtet (§ 343 Abs 3 UGB). Sitzt der Verkäufer im Ausland, gilt oft das UN-Kaufrecht mit eigenen Regeln.
+Wer Ware für sein Unternehmen von einem anderen Unternehmen kauft, muss dem Verkäufer Mängel rechtzeitig mitteilen, sonst gehen Rechte verloren. Das heißt rügen und steht in §§ 377 bis 381 UGB (Stand 30. Dezember 2026). Es gilt nur, wenn beide Seiten für ihr Unternehmen gehandelt haben, nicht als Verbraucher (siehe die [Seiten zum Kaufen](kaufen-diagramme.md)) und noch nicht beim Kauf, mit dem ein Mensch sein Unternehmen erst einrichtet (§ 343 Abs 3 UGB). Sitzt der Verkäufer im Ausland, gilt oft das UN-Kaufrecht mit eigenen Regeln.
 
 <!-- SVG:ware-ruegen|Entscheidungsbaum: Muss ich als Unternehmer den Mangel rügen, und bis wann? -->
 

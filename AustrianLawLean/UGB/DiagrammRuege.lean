@@ -205,7 +205,7 @@ def Blatt.text : Blatt → String
   | .arglistOffen => "Offen: Können Sie Absicht\noder grobe Fahrlässigkeit\nbeweisen, hilft die\nversäumte Rüge dem\nVerkäufer nicht. Melden\nSie sofort und lassen Sie\nes prüfen."
   | .vieh => "Bei einem Tiermangel\nmit Vermutungsfrist\nkann sich der\nVerkäufer nicht auf\ndie Rüge berufen.\nDie Vermutung hilft\nnur, wenn Sie sofort\nNachricht geben, einen\nSachverständigen holen\noder Beweissicherung\nbeantragen (§ 926\nABGB). Die\nGewährleistungsfristen\nlaufen trotzdem."
   | .viehOffen => "Offen: Klären Sie, ob\neine Vermutungsfrist\ngilt. Melden Sie den\nMangel sofort und\nlassen Sie das Tier\nuntersuchen oder die\nBeweise sichern\n(§ 926 ABGB)."
-  | .verloren => "Verloren sind\nGewährleistung,\nSchadenersatz wegen des\nMangels selbst und die\nAnfechtung wegen Irrtums\nüber die Mangelfreiheit.\nAndere Ansprüche (etwa\nSchäden an anderen Sachen)\nbitte prüfen lassen."
+  | .verloren => "Kam die Anzeige zu spät,\nsind verloren:\nGewährleistung,\nSchadenersatz wegen des\nMangels selbst und die\nAnfechtung wegen Irrtums\nüber die Mangelfreiheit.\nAndere Ansprüche (etwa\nSchäden an anderen Sachen)\nbitte prüfen lassen."
   | .weiter => "Vielleicht zu spät. Melden\nSie den Mangel trotzdem\njetzt und sehen Sie in\nBild 3 nach, ob Ausnahmen\nhelfen."
   | .unkAufbewahren => "Offen: Dann kann das\nUN-Kaufrecht gelten. Wollen\nSie die Ware zurückweisen,\nerhalten Sie sie angemessen\n(Art 86). Melden Sie sich\nsofort beim Verkäufer."
   | .nichtGeregelt => "Nach § 379 UGB trifft Sie\nkeine Aufbewahrungspflicht.\nLassen Sie die Ware\ntrotzdem nicht verkommen."
