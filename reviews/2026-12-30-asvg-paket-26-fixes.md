@@ -54,3 +54,7 @@ Die Nacharbeit ganz gelesen. Am Normtext verglichen: 484/1984 Abs 5 und 14, 684/
 294/1990 Abs 9 und 10, 17/1969 Abs 15 und § 213a Abs 1 ASVG; Fristen und Beginn stimmen. Geändert: Kleinschreibung in einer Begründung und
 der erste Satz des Befunds zur Berufskrankheit (die Krankheit wurde in die Liste aufgenommen, nicht der einzelne Fall anerkannt).
 Nicht nachgelesen: die Übergangsabsätze zur Anerkennung vor 1977 und die Gründe der übrigen nicht gerechneten Dokumente (dazu das Review).
+
+## Gate
+
+Volles Gate am 30. Dezember 2026 auf `acb031552`: alle Spalten 0, auch die Negativkontrollen (gelaufen und grün).
