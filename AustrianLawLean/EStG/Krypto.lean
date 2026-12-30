@@ -3,9 +3,10 @@ import AustrianLawLean.EStG.Kapitalertraege
 /-!
 # Einkünfte aus Kryptowährungen (§§ 27, 27a, 27b, 31 EStG 1988; § 124b Z 384)
 
-Fassung: RIS, geltende Fassung am 5. Dezember 2026. EStG 1988 § 27b (`NOR40254900`), § 27
-(`NOR40278425`), § 27a (`NOR40263362`), § 31 (`NOR40137548`), § 124b (`NOR40280839`), § 20
+Fassung: RIS, geltende Fassung am 30. Dezember 2026. EStG 1988 § 27b (`NOR40254900`), § 27
+(`NOR40282696`), § 27a (`NOR40263362`), § 31 (`NOR40137548`), § 124b (`NOR40282710`), § 20
 (`NOR40248368`).
+Zitate ohne Änderungsvermerk wurden am 5. Dezember 2026 gelesen, damals: § 27 `NOR40278425`, § 124b `NOR40280839`.
 
 Zitate:
 * **§ 27b Abs 1 EStG:** „Einkünfte aus Kryptowährungen (Abs. 4) sind laufende Einkünfte (Abs. 2) und

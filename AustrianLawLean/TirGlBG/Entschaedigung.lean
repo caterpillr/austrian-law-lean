@@ -60,15 +60,15 @@ Das 1. Hauptstück gilt für den Landesdienst (§ 1); im Gemeindedienst und bei 
   Gleichbehandlungskommission; nur Abs 1 bis 9). Die Dauern hier gelten ohne Hemmung.
 * Der Zusatzbeweis bei Belästigung: Der Rechtsträger muss beweisen, dass eine Abhilfe nicht schuldhaft unterlassen wurde
   (§ 24 Abs 3 Satz 3, § 70 Abs 2 Satz 3).
-* Die Ansprüche der Beamtinnen und Beamten (§ 23 Abs 6 bis 10) mit der Dienstbehörde und dem Antrag: die Fristen sind hier nicht
-  erfasst, die Zuständigkeit auch nicht.
+* Die Anträge der Beamtinnen und Beamten (§ 23 Abs 6 bis 9) stehen in `TirGlBG.Verfahren`; die Zuständigkeit (§ 23 Abs 10) ist
+  nicht erfasst.
 * Das Fristende (Wochenende, Feiertag, § 33 AVG oder § 903 ABGB). Hier wird nur die Dauer genannt.
 * Die Höhe der Entschädigung über den Mindestbetrag hinaus (§ 21 und § 68, Bemessungsgrundsatz, kein Betrag).
 * Die Ansprüche bei Entgelt, freiwilligen Sozialleistungen, Aus- und Weiterbildung und sonstigen Arbeitsbedingungen (§§ 13 bis 15,
-  § 18) mit ihren Beträgen: nur die Frist ist erfasst. Die Diskriminierungsgründe der Abschnitte 1 und 2 sind auf das Geschlecht
+  § 18) mit ihren Beträgen: nur die Frist ist erfasst. Der Aufstiegsersatz (§§ 16, 17) steht in `TirGlBG.Verfahren`. Die Diskriminierungsgründe der Abschnitte 1 und 2 sind auf das Geschlecht
   bezogen (§ 24 Abs 1); für die anderen Gründe gilt das Gesetz nach dem Wortlaut nur sinngemäß (§ 35), das ist hier nicht geprüft.
-* Die Gleichbehandlungskommissionen der Gemeinden und die Gleichbehandlungsbeauftragten (§§ 39 bis 59): Organe ohne eigene
-  Rechtsfolge für Betroffene in diesem Modul.
+* Die Organisation der Kommissionen und der Gleichbehandlungsbeauftragten (§§ 39 bis 59); Anträge und Schlichtung (§§ 42, 46)
+  stehen in `TirGlBG.Verfahren`.
 * Die Abgrenzung zur Hoheitsverwaltung im Einzelfall (§ 69 Abs 1): ein Eingabeparameter, hier nicht modelliert.
 * Die Übergangsregel des § 88 Abs 3 (Funktionsträger) und die Vorgängergesetze von 2005.
 

@@ -92,6 +92,8 @@ der Text einen Betrag „festsetzt“, wird nur die Summe und ihre Obergrenze au
 Die Rangfolge Verspätung vor zu geringem Betrag in `bescheidAbs3` ist durch `abs3_grenze_900` festgelegt. Sätze ohne brechenden Mutanten: `ausschluss_genuegt`, `abs3_monoton` (allgemeine Aussagen bzw. Monotonie, der Mutator erzeugt keinen brechenden Mutanten),
 `geltender_freibetrag_beispiele` (`geltenderFreibetrag` hat keinen gültigen Mutanten: jede Änderung ergibt einen Typfehler). Ebenso `bescheidAbs1` und `mitteilungZu`.
 
+**Änderung BGBl. I Nr. 129/2026** (§ 63 Abs 3, `NOR40282702`, ab 1. Jänner 2027): neuer Spiegelstrich „Pflegemehraufwendungen im Sinne des § 34 Abs. 6 dritter und fünfter Teilstrich, die nicht bereits nach Abs. 1 berücksichtigt werden,“. Modelliert in `bescheidAbs3MitPflege`.
+
 Keine Rechtsauskunft. Siehe README.
 -/
 
@@ -522,5 +524,24 @@ theorem abs65_beispiele :
     paragraph65Anwendbar 1989 = true ∧ paragraph65Anwendbar 1988 = false ∧
     widerrufAufMitteilung true = true ∧ widerrufAufMitteilung false = false := by
   decide
+
+/-- § 63 Abs 3 in der Fassung des BGBl. I Nr. 129/2026 (in Kraft ab 1. Jänner 2027, § 124b Z 511): Für
+    Kalenderjahre ab 2027 genügen auch Pflegemehraufwendungen nach § 34 Abs 6 dritter und fünfter Teilstrich, die
+    nicht bereits nach Abs 1 berücksichtigt werden (`pflegemehraufwendungen`). Sie zählen wie Katastrophenschäden
+    ohne Mindestbetrag; Frist und Glaubhaftmachung wie bisher.
+    @key p63/abs3/strich2 -/
+def bescheidAbs3MitPflege (a : Antrag3) (pflegemehraufwendungen : Bool) : Abs3Ergebnis :=
+  bescheidAbs3 (if 2027 ≤ a.kalenderjahr ∧ pflegemehraufwendungen then { a with katastrophenschaeden := true } else a)
+
+theorem pflege_beispiele :
+    bescheidAbs3MitPflege ⟨2027, ⟨2027, 3, 1⟩, 0, false, .ja⟩ true = .zuErlassen ∧
+    bescheidAbs3MitPflege ⟨2027, ⟨2027, 3, 1⟩, 0, false, .ja⟩ false = .nichtGeregelt ∧
+    bescheidAbs3MitPflege ⟨2026, ⟨2026, 3, 1⟩, 0, false, .ja⟩ true = .nichtGeregelt := by decide
+
+/-- Vor 2027 ändert der Pflegemehraufwand nichts. -/
+theorem pflege_vor_2027_unerheblich (a : Antrag3) (h : a.kalenderjahr < 2027) (p : Bool) :
+    bescheidAbs3MitPflege a p = bescheidAbs3 a := by
+  unfold bescheidAbs3MitPflege
+  rw [ite_eq_right (by omega)]
 
 end AustrianLawLean.EStG.Freibetragsbescheid

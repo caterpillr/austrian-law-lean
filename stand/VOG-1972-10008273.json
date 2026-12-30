@@ -30,7 +30,8 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/VOG/Leistungen.lean",
-        "AustrianLawLean/Faelle/Konzertueberfall.lean"
+        "AustrianLawLean/Faelle/Konzertueberfall.lean",
+        "AustrianLawLean/StPO/DiagrammOpfer.lean"
       ]
     },
     {
@@ -59,6 +60,19 @@
       "dateien": [
         "AustrianLawLean/VOG/Ausschluss.lean",
         "AustrianLawLean/Faelle/Konzertueberfall.lean"
+      ]
+    },
+    {
+      "kurz": "VOG 1972",
+      "gesetzesnummer": "10008273",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40278484",
+      "hash": "sha256:32b00b81dba4429e67cc8319e464aef2308b3f38963e611ab6ffbf8c561a4520",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StPO/DiagrammOpfer.lean"
       ]
     },
     {
@@ -103,9 +117,23 @@
       "dateien": [
         "AustrianLawLean/VOG/Leistungen.lean",
         "AustrianLawLean/VOG/Antrag.lean",
-        "AustrianLawLean/Faelle/Konzertueberfall.lean"
+        "AustrianLawLean/Faelle/Konzertueberfall.lean",
+        "AustrianLawLean/StPO/DiagrammOpfer.lean"
       ],
       "notiz": "Abs 13 Satz 2 (Übergangsrecht zu § 6a) und Abs 22 Satz 2 (zu § 10 Abs 1 Satz 1) zitiert"
+    },
+    {
+      "kurz": "VOG 1972",
+      "gesetzesnummer": "10008273",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40149736",
+      "hash": "sha256:cf0dccc8d7ee6de74b072255267b9a5ee6b62e8f367e768af0b33283f6fa7667",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StPO/DiagrammOpfer.lean"
+      ]
     }
   ],
   "judikatur": [

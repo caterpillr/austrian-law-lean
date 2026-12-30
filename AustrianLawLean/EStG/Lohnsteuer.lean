@@ -6,13 +6,14 @@ import AustrianLawLean.EStG.Veranlagung
 /-!
 # Die Jahresrechnung der Arbeitnehmerveranlagung (§§ 2, 16, 18, 33, 34, 39, 41 EStG 1988)
 
-Fassung: RIS, geltende Fassung am 4. Dezember 2026. EStG 1988 § 2 (`NOR40246516`), § 39 (`NOR40263365`).
+Fassung: RIS, geltende Fassung am 30. Dezember 2026. EStG 1988 § 2 (`NOR40246516`), § 39 (`NOR40263365`).
 Ab 1. Jänner 2027 gilt § 2 in der Fassung `NOR40280832` (BGBl. I Nr. 88/2026): Abs 2 nennt dann „der Freibeträge nach den
-§§ 105 und 105a“ statt „des Freibetrags nach § 105“ (neu: Aktivitätsfreibetrag, § 124b Z 500, `NOR40280839`); das Modell
+§§ 105 und 105a“ statt „des Freibetrags nach § 105“ (neu: Aktivitätsfreibetrag, § 124b Z 500, `NOR40282710`); das Modell
 kennt keinen Freibetrag nach § 105 und keinen nach § 105a, die Rechenkette bleibt gleich.
 Dieses Modul bringt nur die Rechenkette zusammen; die einzelnen Bestimmungen stehen in
 `Werbungskosten`, `Sonderausgaben`, `Belastung`, `Sonderzahlungen`, `Veranlagung`, `Tarif` und
 `Absetzbetraege`.
+Zitate ohne Änderungsvermerk wurden am 4. Dezember 2026 gelesen, damals: § 124b `NOR40280839`.
 
 Zitate:
 * **§ 2 Abs 2 EStG:** „Einkommen ist der Gesamtbetrag der Einkünfte aus den im Abs. 3 aufgezählten
