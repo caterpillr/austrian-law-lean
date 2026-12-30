@@ -6,8 +6,8 @@ import AustrianLawLean.VbgVolksabstG.Gemeinde
 Keine Rechtsauskunft. Siehe README.
 
 Quelle: RIS, Landes-Volksabstimmungsgesetz Vorarlberg (Gesetzesnummer 20000076), Gesamtfassung in Kraft am 29. Dezember 2026, abgerufen am
-29. Dezember 2026, CC BY 4.0. Fassung je Bestimmung: § 72 `LVB40001096`, § 73 `LVB40042153`, § 74 `LVB40001098`, § 75 `LVB40035782`,
-§ 76 `LVB40035783`, § 85 `LVB40042403`, § 86 `LVB40042155`, § 89 `LVB40044189`, § 90 `LVB40042157`, § 93 `LVB40044190`.
+29. Dezember 2026, CC BY 4.0. Fassung: § 72 (`LVB40001096`), § 73 (`LVB40042153`), § 74 (`LVB40001098`), § 75 (`LVB40035782`),
+§ 76 (`LVB40035783`), § 85 (`LVB40042403`), § 86 (`LVB40042155`), § 89 (`LVB40044189`), § 90 (`LVB40042157`), § 93 (`LVB40044190`).
 
 Wortlaut (Auszug):
 
