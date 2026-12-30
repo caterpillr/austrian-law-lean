@@ -1,0 +1,2 @@
+### Wahlen, Zivildienst, Gewerbe und Weiteres
+| Pflanzenschutzmittelausweis in Vorarlberg verlängern: Alter der Fortbildung beim Antrag | 2 Jahre | rückwärts vom Antrag | hier nicht geprüft, früher handeln | Die Fortbildung zählt nicht mehr | [§ 16 Vlbg. Pflanzenschutzgesetz](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40041459/LVB40041459.html) · [Modell](AustrianLawLean/VlbgPflSchG/Bewilligung.lean) |

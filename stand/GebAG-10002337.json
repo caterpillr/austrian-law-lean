@@ -186,7 +186,282 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-23",
       "dateien": [
-        "AustrianLawLean/GebAG/Frist.lean"
+        "AustrianLawLean/GebAG/Frist.lean",
+        "AustrianLawLean/GebAG/SachverstaendigeAntrag.lean"
+      ]
+    },
+    {
+      "kurz": "GebAG",
+      "gesetzesnummer": "10002337",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "NOR40164073",
+      "hash": "sha256:0ee080daba7cf6a7af4b1ec7c1a6e57ae5fd94cf27931050772f1b978f65b032",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/GebAG/Sachverstaendige.lean"
+      ],
+      "historisch": [
+        "NOR40095135"
+      ]
+    },
+    {
+      "kurz": "GebAG",
+      "gesetzesnummer": "10002337",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "NOR40214135",
+      "hash": "sha256:34aa9745ff7256916d61a001c5c89feec81ba492592a05024244fcdd9fbb282b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/GebAG/Sachverstaendige.lean"
+      ]
+    },
+    {
+      "kurz": "GebAG",
+      "gesetzesnummer": "10002337",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "NOR40238967",
+      "hash": "sha256:9b7da521de92c678a640d57badd33dbd2dd2249df8f4a8d7ab2891c9809805f2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/GebAG/Sachverstaendige.lean"
+      ]
+    },
+    {
+      "kurz": "GebAG",
+      "gesetzesnummer": "10002337",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "NOR40095139",
+      "hash": "sha256:9f82525f2c201b961949cd89faeea1560c421c6054f9998c46291edb0d53d175",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/GebAG/Sachverstaendige.lean"
+      ]
+    },
+    {
+      "kurz": "GebAG",
+      "gesetzesnummer": "10002337",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "NOR40095140",
+      "hash": "sha256:ea132f5a020589e206cf2db8f5b59540df5c1a78984757e6d79c95552f4a82a3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/GebAG/Sachverstaendige.lean"
+      ]
+    },
+    {
+      "kurz": "GebAG",
+      "gesetzesnummer": "10002337",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "NOR40021656",
+      "hash": "sha256:434f6d48df03d560358f92e70c719e3a10011ac3854f1e86a3fa9eab4c80886d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/GebAG/Sachverstaendige.lean"
+      ]
+    },
+    {
+      "kurz": "GebAG",
+      "gesetzesnummer": "10002337",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "NOR12037750",
+      "hash": "sha256:2d9b4a13a54d6cee75d775605b80681a25b7659dfff8e2582f18fc3a07677664",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/GebAG/Sachverstaendige.lean"
+      ]
+    },
+    {
+      "kurz": "GebAG",
+      "gesetzesnummer": "10002337",
+      "art": "§",
+      "nummer": "69a",
+      "dokumentnummer": "NOR40238972",
+      "hash": "sha256:15aed9e1fd062cc7b240c14b1af61598c0f520b4ea2fb8e9deb4c105aac71a7b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/GebAG/Dolmetscher.lean",
+        "AustrianLawLean/GebAG/Sachverstaendige.lean",
+        "AustrianLawLean/GebAG/SachverstaendigeAntrag.lean"
+      ]
+    },
+    {
+      "kurz": "GebAG",
+      "gesetzesnummer": "10002337",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "NOR40238968",
+      "hash": "sha256:3cb592fe1b4ef4537dacab23724a7ed6d006490ed38a7b1c6e3ed59bd5a8ec86",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/GebAG/SachverstaendigeAntrag.lean"
+      ],
+      "historisch": [
+        "NOR40095141"
+      ]
+    },
+    {
+      "kurz": "GebAG",
+      "gesetzesnummer": "10002337",
+      "art": "§",
+      "nummer": "39",
+      "dokumentnummer": "NOR40238969",
+      "hash": "sha256:e22d31dc5d692d7222dabb4ae9aaf09d0068ba89cba808f6105fca8af7bd9726",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/GebAG/SachverstaendigeAntrag.lean"
+      ],
+      "historisch": [
+        "NOR40124522"
+      ]
+    },
+    {
+      "kurz": "GebAG",
+      "gesetzesnummer": "10002337",
+      "art": "§",
+      "nummer": "40",
+      "dokumentnummer": "NOR40154445",
+      "hash": "sha256:190f83b3751c93f828e91b98425b68142e05c9d1bb2fefa0b20f26b4db323285",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/GebAG/SachverstaendigeAntrag.lean"
+      ],
+      "historisch": [
+        "NOR40105076"
+      ]
+    },
+    {
+      "kurz": "GebAG",
+      "gesetzesnummer": "10002337",
+      "art": "§",
+      "nummer": "41",
+      "dokumentnummer": "NOR40106047",
+      "hash": "sha256:0b7a17e3e4eea734ec0fcf8bac9901e33bf257cb359ed3b44059ac1605c16566",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/GebAG/SachverstaendigeAntrag.lean"
+      ]
+    },
+    {
+      "kurz": "GebAG",
+      "gesetzesnummer": "10002337",
+      "art": "§",
+      "nummer": "42",
+      "dokumentnummer": "NOR40105077",
+      "hash": "sha256:b6e9722d1d0adecfcf594dd01dc45db566c772cd5d3d16275471993a3b4a4d4c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/GebAG/SachverstaendigeAntrag.lean"
+      ]
+    },
+    {
+      "kurz": "GebAG",
+      "gesetzesnummer": "10002337",
+      "art": "§",
+      "nummer": "52",
+      "dokumentnummer": "NOR40154446",
+      "hash": "sha256:0d543a2e0050f606fb0a3664987f07c9ed911ca18b2ebaf7339c07273e15335a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/GebAG/SachverstaendigeAntrag.lean"
+      ]
+    },
+    {
+      "kurz": "GebAG",
+      "gesetzesnummer": "10002337",
+      "art": "§",
+      "nummer": "53",
+      "dokumentnummer": "NOR40238970",
+      "hash": "sha256:87c8dff924be948db27ff2fb2d27d01de84eedc3c7542e2d32e62f18528b8728",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/GebAG/Dolmetscher.lean"
+      ]
+    },
+    {
+      "kurz": "GebAG",
+      "gesetzesnummer": "10002337",
+      "art": "§",
+      "nummer": "54",
+      "dokumentnummer": "NOR40238971",
+      "hash": "sha256:e13a6882c083183555f454547bb0803fa9e2d019ff47865a5be424cd06d35b34",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/GebAG/Dolmetscher.lean"
+      ]
+    },
+    {
+      "kurz": "GebAG",
+      "gesetzesnummer": "10002337",
+      "art": "§",
+      "nummer": "55",
+      "dokumentnummer": "NOR12037761",
+      "hash": "sha256:2e8a114712d8ac0b20f83b55cf5550c3a3d73aee8fcb452ddc3004515a48c6ed",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/GebAG/Laienrichter.lean"
+      ]
+    },
+    {
+      "kurz": "GebAG",
+      "gesetzesnummer": "10002337",
+      "art": "§",
+      "nummer": "56",
+      "dokumentnummer": "NOR12037762",
+      "hash": "sha256:9e407c72c938fa7ef4a2ba69dcd8670495d05dbe3a85c3e5c2cc318e74f82bf3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/GebAG/Laienrichter.lean"
+      ]
+    },
+    {
+      "kurz": "GebAG",
+      "gesetzesnummer": "10002337",
+      "art": "§",
+      "nummer": "57",
+      "dokumentnummer": "NOR12037763",
+      "hash": "sha256:f19143f547252530d22d0ffef6d54e18b030912bd0c76321c472031fbebb8eeb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/GebAG/Laienrichter.lean"
+      ]
+    },
+    {
+      "kurz": "GebAG",
+      "gesetzesnummer": "10002337",
+      "art": "§",
+      "nummer": "58",
+      "dokumentnummer": "NOR40162298",
+      "hash": "sha256:35452a8cdd6292a70bcbb169f36efb379306d62b68a5d964182fd04f8b3f7f1c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/GebAG/Laienrichter.lean"
       ]
     }
   ],
@@ -213,6 +488,46 @@
       "gericht": "Justiz",
       "dateien": [
         "AustrianLawLean/GebAG/Zeuge.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GebAG §38",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GebAG/SachverstaendigeAntrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GebAG §38",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/GebAG/SachverstaendigeAntrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GebAG §25",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/GebAG/Sachverstaendige.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GebAG §25",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GebAG/Sachverstaendige.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GebAG §32",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GebAG/Sachverstaendige.lean"
       ]
     }
   ]
