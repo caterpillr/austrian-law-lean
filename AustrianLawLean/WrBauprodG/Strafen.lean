@@ -31,7 +31,7 @@ Wortsuche fand keine Entscheidung, die § 24 nennt; die Wortsuche fand Entscheid
 
 ## Geltungsbeginn
 
-Art. 2 (Inkrafttreten): „Dieses Gesetz tritt einen Monat nach seiner Kundmachung in Kraft.“ Für § 24 gilt die Fassung
+Das Stammgesetz trat einen Monat nach seiner Kundmachung in Kraft (Art. 2). Für § 24 gilt die Fassung
 `LWI40015481` seit 13. 7. 2022 (Kopf des RIS-Dokuments, Änderung LGBl. Nr. 34/2022). Taten davor: `ergebnis` gibt `nichtGeregelt`
 aus; sie werden nicht nach der Fassung von 2021 gerechnet.
 
