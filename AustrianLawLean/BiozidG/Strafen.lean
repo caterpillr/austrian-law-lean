@@ -2,7 +2,7 @@ import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
 
 /-!
-# Biozidproduktegesetz 2020: Strafbestimmungen (§ 21)
+# Biozidproduktegesetz (BGBl. I Nr. 105/2013): Strafbestimmungen (§ 21 in der Fassung 2020)
 
 Fassung: RIS, Bundesrecht, Biozidproduktegesetz (Gesetzesnummer 20008465), geltende Fassung am 30. Dezember 2026.
 Fassung: § 21 (`NOR40223603`), § 25 (`NOR40256654`).
@@ -33,20 +33,20 @@ gelesen (sie stehen in `NOR40152292`); daher wird keine Strafe davor berechnet.
 
 ## Rechtsprechung
 
-Abfrage im RIS (Normsuche „Biozidproduktegesetz“ bei Vwgh, Lvwg und Vfgh): keine Entscheidung zu § 21 gefunden.
+Titelsuche „Biozidproduktegesetz“ bei Vwgh, Lvwg und Vfgh: kein Rechtssatz gefunden. Eine Normsuche zu § 21 ist nicht gelaufen.
 
 ## Befunde
 
 * **Strafrahmen nach Tatbestand (`strafrahmen`):** Trifft Abs 1 zu, gilt Untergrenze 500 Euro und Obergrenze 20 180 Euro,
   bei Wiederholung 40 360 Euro. Trifft nur Abs 2 zu, gibt es keine Untergrenze, Obergrenze 5 090 Euro, bei Wiederholung 10 180 Euro.
-* **Vorrang des Abs 1:** Ist eine Tat nach Abs 1 strafbar, tritt Abs 2 zurück (`strafrahmen_abs1_vorrang`).
+* **Vorrang des Abs 1:** Ist eine Tat nach Abs 1 strafbar, hängt der Rahmen nicht von Abs 2 ab (`strafrahmen_abs1_vorrang`).
 * **Keine Strafe ohne Tatbestand:** Erfüllt die Tat weder Abs 1 noch Abs 2, ist sie nach diesem Paragraphen nicht strafbar
   (`keinTatbestand`). Das heißt nicht, dass die Handlung nach anderem Recht erlaubt ist.
 
 ## Nicht modelliert
 
 * Tatort bei Verbringen nach Österreich (§ 21 Abs 3), Anwendung der Biozidprodukteverordnung in der Fassung bei Inkrafttreten (Abs 4).
-* Verantwortlichkeit (§ 22), Verfall (§ 19), Verjährung und Strafbemessung nach VStG (§ 31 VStG: ein Jahr seit 1. 7. 2013 nicht geprüft).
+* Verantwortlichkeit (§ 22), Verfall (§ 19), Verjährung (§ 31 VStG) und Strafbemessung nach VStG sind nicht geprüft.
 * Die frühere Fassung von § 21 (vor 18. 7. 2020).
 * Die 20 Tatbestände selbst: Ihre Auslegung ist eine Tatfrage im Einzelfall und hier als Eingabe gehalten.
 
@@ -70,7 +70,7 @@ structure Rahmen where
 
 /-- Eingaben zu einer Tat nach § 21. -/
 structure Tat where
-  /-- Tag der Tat (die Fassung richtet sich danach, § 1 Abs 2 VStG). -/
+  /-- Tag der Tat (grundsätzlich die Fassung zur Tatzeit, § 1 Abs 2 VStG; günstigeres späteres Recht ist hier nicht modelliert). -/
   tatzeit : Datum
   /-- § 21 Abs 1 Z 1 bis 20: die Tat erfüllt einen der Tatbestände (Tatfrage, Eingabe). -/
   abs1 : Wertung
@@ -130,10 +130,10 @@ example : strafrahmen ⟨⟨2020, 7, 18⟩, .ja, .nein, .nein⟩ = .strafbar ⟨
     strafrahmen ⟨⟨2020, 7, 17⟩, .ja, .nein, .nein⟩ = .nichtModelliert := by
   decide
 
-/-- Ist Abs 1 erfüllt, ändert Abs 2 nichts: `ja` bei Abs 1 entscheidet. -/
-theorem strafrahmen_abs1_vorrang (t : Tat) (h : t.abs1 = .ja) (hz : t.tatzeit.lt stichtag = false)
-    (hw : t.wiederholung = .nein) : strafrahmen t = .strafbar ⟨some 50000, 2018000⟩ := by
-  simp [strafrahmen, h, hz, hw]
+/-- Ist Abs 1 erfüllt, hängt der Rahmen nicht von `abs2` ab, für jeden Wert von `abs2` und `wiederholung`. -/
+theorem strafrahmen_abs1_vorrang (t : Tat) (h : t.abs1 = .ja) (w : Wertung) :
+    strafrahmen t = strafrahmen { t with abs2 := w } := by
+  simp [strafrahmen, h]
 
 /-- Ohne Tatbestand nach Abs 1 und Abs 2 gibt es keine Strafe nach diesem Paragraphen (nach dem Stichtag). -/
 theorem keinTatbestand_nach_stichtag (t : Tat) (h1 : t.abs1 = .nein) (h2 : t.abs2 = .nein)
