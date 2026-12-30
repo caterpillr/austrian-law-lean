@@ -91,7 +91,7 @@ def kfzBaum : Baum LageK BlattK :=
 
 def BlattK.kasten : BlattK → Kasten
   | .nicht => ⟨"k-nicht", "Diese Haftung ohne\nVerschulden passt\nnicht. Verschulden\n(Bild 2) und Verträge\nbleiben.", .ende, "NOR12026251", lE `anwendbar⟩
-  | .insasse => ⟨"k-insasse", "Gegen dieses Fahrzeug\nhaften Sie so nicht\nfür Ihre Verletzung.\nGegen ein anderes\nbeteiligtes Fahrzeug\ngilt Bild 11 noch\neinmal: binnen 3\nMonaten anzeigen\n(Bild 12).\nVerschulden, Vertrag\nund Versicherung\nbleiben (Seite\nUnfall).", .ende, "NOR40055771", lE `insasseAusgenommen⟩
+  | .insasse => ⟨"k-insasse", "Für Ihre Verletzung\nhaftet der Halter\ndieses Fahrzeugs so\nnicht.\nGegen ein anderes\nbeteiligtes Fahrzeug\ngilt Bild 11 noch\neinmal: binnen 3\nMonaten anzeigen\n(Bild 12).\nVerschulden, Vertrag\nund Versicherung\nbleiben (Seite\nUnfall).", .ende, "NOR40055771", lE `insasseAusgenommen⟩
   | .benuetzer => ⟨"k-dieb", "Der Benützer haftet\nstatt des Halters. Der\nHalter haftet daneben\nnur, wenn er oder\nseine Leute die\nBenützung schuldhaft\nermöglicht haben.\nZeigen Sie den Unfall\nan (Frist 3 Monate).", .ende, "NOR12026256", lE `benuetzer⟩
   | .frei => ⟨"k-frei", "So haftet der Halter\nnicht. Verschulden\nanderer und Verträge\nbleiben.", .ende, "NOR12026259", lE `haftungAusgeschlossen⟩
   | .haftet => ⟨"k-haftet", "Der Halter haftet auch\nohne Verschulden.\nHöchstens 2.130.000 €\nKapital je Person,\nSachen zusammen\n1.340.000 €, Personen\nzusammen 6.450.000 €\nje Auto. Mitschuld\nkürzt. Anzeige binnen\n3 Monaten!", .ende, "NOR40241345", lE `kapitalHoechstCent⟩

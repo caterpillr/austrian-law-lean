@@ -144,7 +144,7 @@ def BlattD.kasten : BlattD → Kasten
   | .prozessprueft => ⟨"d-prozess", "Offen: Die Frist kann\nnoch laufen. Sofort\nberaten lassen und\nrasch klagen.", .ende, "NOR12019245", lH `klageFolge⟩
   | .meldung => ⟨"d-meld", "Offen: Die erste\nMeldung an die\nHaftpflicht-\nversicherung hemmt nur\nbis zur schriftlichen\nAblehnung, gegen sie\nhöchstens 10 Jahre ab\ndem Unfall. Die\nAufforderung an den\nStaat hemmt höchstens\n3 Monate. Sofort\nklagen.", .ende, "NOR12019245", lH `klageFolge⟩
   | .person => ⟨"d-pers", "Offen: Die Frist kann\nspäter enden, bei\nsolchen Hindernissen\nfrühestens 2 Jahre\nnach deren Ende.\nSofort beraten lassen.", .ende, "NOR40217803", lH `klageFolge⟩
-  | .verjaehrt => ⟨"d-verj", "Wahrscheinlich\nverjährt, wenn der\nSchuldner das einwendet.\nSollen Sie zahlen: nicht\nanerkennen. Wollen Sie\nklagen: erst beraten,\ndann aufgeben.", .ende, "NOR12019236", lS `ende⟩
+  | .verjaehrt => ⟨"d-verj", "Wahrscheinlich\nverjährt, wenn der\nSchuldner das einwendet.\nSollen Sie zahlen: nicht\nanerkennen. Wollen Sie\nklagen: nicht aufgeben,\nbevor Sie beraten\nwurden.", .ende, "NOR12019236", lS `ende⟩
   | .offen => ⟨"d-offen", "Offen: Rechnen Sie ab\ndem frühesten Tag, an\ndem Sie es wissen\nkonnten, und klagen\nSie rasch.", .ende, "NOR12019236", lS `kenntnis⟩
 
 def dreiDiagramm : Diagramm :=
