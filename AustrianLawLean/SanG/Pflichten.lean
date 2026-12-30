@@ -38,6 +38,8 @@ Fassung: RIS, Bundesrecht, Sanitätergesetz (SanG), Gesetzesnummer 20001744, Fas
   Mitteilungspflicht gemäß § 37 Bundes-Kinder- und Jugendhilfegesetz 2013 (B-KJHG 2013), BGBl. I Nr. 69/2013, nachkommt.“
 * **§ 7 Abs 1**: Auskunft an „1. den betroffenen Patienten oder den betreuten Personen, 2. deren gesetzlichen Vertretern oder 3. Personen,
   die von den betroffenen Patienten oder betreuten Personen als auskunftsberechtigt benannt wurden“.
+* **§ 7 Abs 2**: „Sie haben anderen Angehörigen der Gesundheitsberufe, die die betroffenen Personen betreuen, behandeln oder pflegen, die für
+  die Betreuung, Behandlung oder Pflege erforderlichen Auskünfte zu erteilen.“
 
 ## Geltungsbeginn
 
@@ -51,27 +53,31 @@ Verschwiegenheit `none`. Die Aufbewahrungsfristen der §§ 5 und 60 gelten seit 
 * **§ 5a Abs 3 ist „kann“:** `darfUnterbleiben`, keine Pflicht zu schweigen. „gegebenenfalls“ (Kinderschutzeinrichtung) ist keine eigene Eingabe.
 * **§ 6 Abs 3:** nachkommt = die Anzeige- bzw. Mitteilungspflicht besteht und wird erfüllt; die Eingabe sagt nur, ob offengelegt wird, um
   sie zu erfüllen.
+* **§ 5a Abs 3 neben Z 1 oder 3:** Trifft der Verdacht zugleich Z 1 oder Z 3, sagt der Text nicht, ob die Anzeige unterbleiben darf; das
+  Ergebnis ist `offen`.
+* **§ 5a Abs 1:** „in Ausübung der beruflichen Tätigkeit“ ist eine Wertung des Aufrufers; ob ein ehrenamtlicher Einsatz darunterfällt, sagt der
+  Text nicht.
 * **§ 6 Abs 2 Z 4** ist eine Interessenabwägung und als Wertung geführt.
 
 ## Rechtsprechung
 
 * **LVwG Niederösterreich 7. 7. 2026, LVwG-S-1187/001-2025** (ECLI:AT:LVWGNI:2026:LVwG.S.1187.001.2025, zu § 6 SanG): »Es besteht in § 6 SanG eine Regel-Ausnahme-Systematik und es ist daher davon auszugehen, dass das Vorliegen der Voraussetzungen für eine im Einzelfall gerechtfertigte Durchbrechung der Verschwiegenheitspflicht im Wege einer Interessenabwägung streng zu prüfen ist.«
-* Abfragen am 30. 12. 2026 unter ‚SanG‘: nichts zu §§ 5, 5a, 7 und 60.
+* Abfragen am 30. 12. 2026 unter ‚SanG‘ (VwGH 3 Rechtssätze, LVwG 12 Treffer, davon 10 gezeigt, Justiz 0): darin nichts zu §§ 5, 5a, 7 und 60.
 
 ## Befunde
 
-* **Bei unmittelbarer Gefahr hilft der Wille des Patienten nicht** (`gefahr_hebt_willen_auf`).
+* **Bei unmittelbarer Gefahr befreit der Wille des Patienten nicht von der Anzeige** (gezeigt für den Fall der Z 1 ohne andere Ausnahmen) (`gefahr_hebt_willen_auf`).
 * **Aufzeichnungen ab 2012 sind zehn, ältere sieben Jahre aufzubewahren** (§ 60; `sang_aufbewahrung_grenze`).
 
 ## Nicht modelliert
 
-* **§ 5 Abs 1 und 2** (Dokumentation, Einsicht und Kopien), **§ 7 Abs 2** (andere Gesundheitsberufe: Auskünfte, soweit erforderlich).
+* **§ 5 Abs 1 und 2** (Dokumentation, Einsicht und Kopien). § 7 Abs 2 steht nur als Ausnahme von der Verschwiegenheit in `offenlegungZulaessig`.
 * **Sonstige Anzeige- und Mitteilungspflichten** (§ 37 B-KJHG selbst, § 80 StPO) und die Strafbarkeit (§ 53, in `SanG.Strafen`).
 * **Beginn und Ende der Aufbewahrungsfrist:** Der Text nennt die Dauer, nicht den Beginn.
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: §§ 5 Abs 3, 5a, 6, 7 Abs 1, 60 SanG (Anzeige, Verschwiegenheit) | `gefahr_hebt_willen_auf`, `sang_aufbewahrung_grenze`
+-- Modultabelle: §§ 5 Abs 3, 5a, 6, 7, 60 SanG (Anzeige, Verschwiegenheit) | `gefahr_hebt_willen_auf`, `sang_aufbewahrung_grenze`
 
 namespace AustrianLawLean.SanG.Pflichten
 
@@ -83,22 +89,18 @@ def aufbewahrungJahre (massnahme : Datum) : Option Nat :=
   else if Datum.le massnahme ⟨2011, 12, 31⟩ then some 7
   else some 10
 
-/-- § 5a Abs 1: die Art des Verdachts. -/
-inductive Verdacht where
-  /-- Z 1: Tod, schwere Körperverletzung oder Vergewaltigung. -/
-  | schwereFolge
-  /-- Z 2: Kinder oder Jugendliche. -/
-  | kinderJugendliche
-  /-- Z 3: wehrlose Volljährige. -/
-  | wehrloseVolljaehrige
-  | keiner
-  deriving DecidableEq, Repr
-
-/-- Umstände der §§ 5a Abs 1 bis 3. -/
+/-- Umstände der §§ 5a Abs 1 bis 3. Die drei Ziffern des Abs 1 können zugleich vorliegen. -/
 structure Lage where
-  verdacht : Verdacht
+  /-- Z 1: Tod, schwere Körperverletzung oder Vergewaltigung. -/
+  schwereFolge : Bool
+  /-- Z 2: Kinder oder Jugendliche. -/
+  kinderJugendliche : Bool
+  /-- Z 3: wehrlose Volljährige. -/
+  wehrloseVolljaehrige : Bool
   /-- Ist der Verdacht begründet (§ 5a Abs 1)? -/
   begruendet : Wertung.Wertung
+  /-- „in Ausübung der beruflichen Tätigkeit“ (ob ein ehrenamtlicher Einsatz darunterfällt, sagt der Text nicht). -/
+  inBeruflicherTaetigkeit : Wertung.Wertung
   /-- Patient ist volljährig und handlungs- oder entscheidungsfähig. -/
   patientVolljaehrigFaehig : Bool
   anzeigeGegenAusdruecklichenWillen : Bool
@@ -128,40 +130,45 @@ def ausnahmeAbs2 (l : Lage) : Wertung.Wertung :=
       (Wertung.Wertung.und l.vertrauensverhaeltnisBeeintraechtigt keineGefahr))
     (Wertung.Wertung.ofBool (l.meldungAnEinrichtung && l.einrichtungHatAngezeigt))
 
-/-- § 5a Abs 3: nur bei Verdacht nach Z 2. -/
+/-- § 5a Abs 3: nur bei Verdacht nach Z 2. Liegt zugleich ein Fall der Z 1 oder 3 vor, ist offen, ob die Anzeige
+unterbleiben darf. -/
 def unterbleibenAbs3 (l : Lage) : Wertung.Wertung :=
-  Wertung.Wertung.und
-    (Wertung.Wertung.ofBool (l.verdacht = .kinderJugendliche && l.verdaechtigerAngehoeriger && l.mitteilungAnKinderUndJugendhilfe))
+  let kern := Wertung.Wertung.und
+    (Wertung.Wertung.ofBool (l.kinderJugendliche && l.verdaechtigerAngehoeriger && l.mitteilungAnKinderUndJugendhilfe))
     l.kindeswohlErfordert
+  if (l.schwereFolge || l.wehrloseVolljaehrige) && kern ≠ .nein then .offen else kern
 
 /-- § 5a: Anzeigepflicht. Seit 30. Oktober 2019. -/
 def anzeigepflicht (stichtag : Datum) (l : Lage) : Option Anzeige :=
   if Datum.lt stichtag ⟨2019, 10, 30⟩ then none
   else some <|
-    if l.verdacht = .keiner || l.begruendet = .nein then .keinePflicht
+    if !(l.schwereFolge || l.kinderJugendliche || l.wehrloseVolljaehrige) || l.begruendet = .nein then .keinePflicht
     else match ausnahmeAbs2 l with
       | .ja => .keinePflicht
       | a =>
         match unterbleibenAbs3 l with
         | .ja => .darfUnterbleiben
-        | u => if l.begruendet = .ja && a = .nein && u = .nein then .pflicht else .offen
+        | u => if l.begruendet = .ja && l.inBeruflicherTaetigkeit = .ja && a = .nein && u = .nein then .pflicht else .offen
 
 /-- § 6 Abs 2 und 3: Gründe, aus denen offengelegt werden darf. -/
 structure Offenlegung where
   gesetzlicheMeldung : Bool
-  kostentraeger : Bool
+  /-- Z 2: an Sozialversicherungsträger und andere Kostenträger, soweit erforderlich. -/
+  kostentraegerErforderlich : Wertung.Wertung
   entbunden : Bool
   hoeherwertigeInteressen : Wertung.Wertung
   /-- Offenlegung, um der Anzeigepflicht (§ 5a) oder der Mitteilungspflicht (§ 37 B-KJHG) nachzukommen. -/
   anzeigeOderMitteilung : Bool
+  /-- § 7 Abs 2: für die Betreuung, Behandlung oder Pflege erforderliche Auskunft an andere Gesundheitsberufe. -/
+  gesundheitsberufErforderlich : Wertung.Wertung
 
-/-- § 6: Besteht für diese Offenlegung keine Verschwiegenheitspflicht? `ja` = darf offengelegt werden.
-`none` vor dem 30. Oktober 2019 (Abs 3 lautete anders). -/
+/-- § 6 und § 7 Abs 2: Darf offengelegt werden? `ja` = ja. `none` vor dem 30. Oktober 2019 (Abs 3 lautete anders). -/
 def offenlegungZulaessig (stichtag : Datum) (o : Offenlegung) : Option Wertung.Wertung :=
   if Datum.lt stichtag ⟨2019, 10, 30⟩ then none
   else some <| Wertung.Wertung.oder
-    (Wertung.Wertung.ofBool (o.gesetzlicheMeldung || o.kostentraeger || o.entbunden || o.anzeigeOderMitteilung))
-    o.hoeherwertigeInteressen
+    (Wertung.Wertung.oder (Wertung.Wertung.ofBool (o.gesetzlicheMeldung || o.entbunden || o.anzeigeOderMitteilung))
+      o.hoeherwertigeInteressen)
+    (Wertung.Wertung.oder o.kostentraegerErforderlich o.gesundheitsberufErforderlich)
 
 /-- § 7 Abs 1: Wer hat Anspruch auf Auskunft über die gesetzten Maßnahmen? Andere Personen sind nicht geregelt. -/
 inductive Anfragende where
@@ -180,19 +187,24 @@ def auskunftsberechtigt : Anfragende → Option Bool
 
 /-- Muster: Verdacht an einem Kind, begründet, keine Ausnahme. -/
 def beispielKind : Lage :=
-  ⟨.kinderJugendliche, .ja, false, false, .nein, .nein, false, false, false, .nein, false⟩
+  ⟨false, true, false, .ja, .ja, false, false, .nein, .nein, false, false, false, .nein, false⟩
 
 example : anzeigepflicht ⟨2027, 1, 1⟩ beispielKind = some .pflicht := by decide
 example : anzeigepflicht ⟨2019, 10, 29⟩ beispielKind = none := by decide
 example : anzeigepflicht ⟨2019, 10, 30⟩ beispielKind = some .pflicht := by decide
-example : anzeigepflicht ⟨2027, 1, 1⟩ { beispielKind with verdacht := .keiner } = some .keinePflicht := by decide
+example : anzeigepflicht ⟨2027, 1, 1⟩ { beispielKind with kinderJugendliche := false } = some .keinePflicht := by decide
 example : anzeigepflicht ⟨2027, 1, 1⟩ { beispielKind with begruendet := .offen } = some .offen := by decide
+example : anzeigepflicht ⟨2027, 1, 1⟩ { beispielKind with inBeruflicherTaetigkeit := .offen } = some .offen := by decide
 example : anzeigepflicht ⟨2027, 1, 1⟩ { beispielKind with vertrauensverhaeltnisBeeintraechtigt := .ja } = some .keinePflicht := by decide
 example : anzeigepflicht ⟨2027, 1, 1⟩
     { beispielKind with vertrauensverhaeltnisBeeintraechtigt := .ja, unmittelbareGefahr := .ja } = some .pflicht := by decide
 example : anzeigepflicht ⟨2027, 1, 1⟩
     { beispielKind with verdaechtigerAngehoeriger := true, kindeswohlErfordert := .ja, mitteilungAnKinderUndJugendhilfe := true } =
       some .darfUnterbleiben := by decide
+/-- Zugleich schwere Körperverletzung (Z 1): nicht „darf unterbleiben“. -/
+example : anzeigepflicht ⟨2027, 1, 1⟩
+    { beispielKind with schwereFolge := true, verdaechtigerAngehoeriger := true, kindeswohlErfordert := .ja,
+                        mitteilungAnKinderUndJugendhilfe := true } = some .offen := by decide
 example : anzeigepflicht ⟨2027, 1, 1⟩
     { beispielKind with verdaechtigerAngehoeriger := true, kindeswohlErfordert := .ja } = some .pflicht := by decide
 example : anzeigepflicht ⟨2027, 1, 1⟩
@@ -203,26 +215,31 @@ example : aufbewahrungJahre ⟨2011, 12, 31⟩ = some 7 := by decide
 example : aufbewahrungJahre ⟨2012, 1, 1⟩ = some 10 := by decide
 example : aufbewahrungJahre ⟨2002, 6, 30⟩ = none := by decide
 
-example : offenlegungZulaessig ⟨2027, 1, 1⟩ ⟨false, false, true, .nein, false⟩ = some .ja := by decide
-example : offenlegungZulaessig ⟨2027, 1, 1⟩ ⟨false, false, false, .nein, false⟩ = some .nein := by decide
-example : offenlegungZulaessig ⟨2027, 1, 1⟩ ⟨false, false, false, .offen, false⟩ = some .offen := by decide
-example : offenlegungZulaessig ⟨2027, 1, 1⟩ ⟨true, false, false, .nein, false⟩ = some .ja := by decide
-example : offenlegungZulaessig ⟨2027, 1, 1⟩ ⟨false, true, false, .nein, false⟩ = some .ja := by decide
-example : offenlegungZulaessig ⟨2027, 1, 1⟩ ⟨false, false, false, .nein, true⟩ = some .ja := by decide
-example : offenlegungZulaessig ⟨2019, 10, 29⟩ ⟨true, true, true, .ja, true⟩ = none := by decide
+/-- Muster: kein Ausnahmegrund. -/
+def beispielGeheim : Offenlegung := ⟨false, .nein, false, .nein, false, .nein⟩
+
+example : offenlegungZulaessig ⟨2027, 1, 1⟩ beispielGeheim = some .nein := by decide
+example : offenlegungZulaessig ⟨2027, 1, 1⟩ { beispielGeheim with entbunden := true } = some .ja := by decide
+example : offenlegungZulaessig ⟨2027, 1, 1⟩ { beispielGeheim with hoeherwertigeInteressen := .offen } = some .offen := by decide
+example : offenlegungZulaessig ⟨2027, 1, 1⟩ { beispielGeheim with gesetzlicheMeldung := true } = some .ja := by decide
+example : offenlegungZulaessig ⟨2027, 1, 1⟩ { beispielGeheim with kostentraegerErforderlich := .ja } = some .ja := by decide
+example : offenlegungZulaessig ⟨2027, 1, 1⟩ { beispielGeheim with anzeigeOderMitteilung := true } = some .ja := by decide
+example : offenlegungZulaessig ⟨2027, 1, 1⟩ { beispielGeheim with gesundheitsberufErforderlich := .ja } = some .ja := by decide
+example : offenlegungZulaessig ⟨2019, 10, 29⟩ { beispielGeheim with entbunden := true } = none := by decide
 example : auskunftsberechtigt .patient = some true := by decide
 example : auskunftsberechtigt .andere = none := by decide
 
 /-! ## Sätze -/
 
 /-- § 5a Abs 2 Z 1: Besteht unmittelbare Gefahr, befreit der ausdrückliche Wille des Patienten nicht von der Anzeige
-(ohne die anderen Ausnahmen). -/
+(Fall der Z 1, ohne die anderen Ausnahmen). -/
 theorem gefahr_hebt_willen_auf (stichtag : Datum) (h : Datum.lt stichtag ⟨2019, 10, 30⟩ = false) (f w : Bool) :
-    anzeigepflicht stichtag ⟨.schwereFolge, .ja, f, w, .ja, .nein, false, false, false, .nein, false⟩ = some .pflicht := by
-  cases f <;> cases w <;> simp [anzeigepflicht, h, ausnahmeAbs2, unterbleibenAbs3, Wertung.Wertung.ofBool, Wertung.Wertung.oder,
-    Wertung.Wertung.und, Wertung.Wertung.nicht]
+    anzeigepflicht stichtag ⟨true, false, false, .ja, .ja, f, w, .ja, .nein, false, false, false, .nein, false⟩ =
+      some .pflicht := by
+  cases f <;> cases w <;> simp [anzeigepflicht, h, ausnahmeAbs2, unterbleibenAbs3, Wertung.Wertung.ofBool,
+    Wertung.Wertung.oder, Wertung.Wertung.und, Wertung.Wertung.nicht]
 
-example : anzeigepflicht ⟨2027, 1, 1⟩ ⟨.schwereFolge, .ja, true, true, .ja, .nein, false, false, false, .nein, false⟩ =
+example : anzeigepflicht ⟨2027, 1, 1⟩ ⟨true, false, false, .ja, .ja, true, true, .ja, .nein, false, false, false, .nein, false⟩ =
     some .pflicht :=
   gefahr_hebt_willen_auf ⟨2027, 1, 1⟩ (by decide) true true
 

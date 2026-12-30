@@ -33,7 +33,8 @@ Fassung: RIS, Bundesrecht, Sanitätergesetz (SanG), Gesetzesnummer 20001744, Fas
 
 ## Geltungsbeginn
 
-Das Gesetz trat am 1. Juli 2002 in Kraft (§ 64 Abs 1); vorher geben die Funktionen `none`. §§ 27 und 28 lauteten bis 23. Juni 2006
+Das Gesetz trat am 1. Juli 2002 in Kraft (§ 64 Abs 1); vorher geben `aufnahme`, `nfsNachweise` und `ausschluss` `none` (`zugang` und
+`alterErreicht` kennen keinen Tag). §§ 27 und 28 lauteten bis 23. Juni 2006
 `NOR40027468`, `NOR40027469`: Dort hieß es „körperliche und geistige Eignung“ statt gesundheitlicher Eignung, die Voraussetzungen und das
 Mindestalter waren sonst dieselben (verglichen am 30. 12. 2026). Die Eignung ist eine Wertung, das Ergebnis ist in beiden Fassungen gleich.
 
@@ -49,13 +50,14 @@ Mindestalter waren sonst dieselben (verglichen am 30. 12. 2026). Die Eignung ist
 
 ## Rechtsprechung
 
-Abgefragt am 30. 12. 2026 unter ‚SanG‘ (VwGH 3 Rechtssätze, LVwG, Justiz 0): keine Entscheidung zu den Aufnahme- und
+Abgefragt am 30. 12. 2026 unter ‚SanG‘ (VwGH 3 Rechtssätze, LVwG 12 Treffer, davon 10 gezeigt, Justiz 0): keine Entscheidung zu den Aufnahme- und
 Ausschlussvoraussetzungen der §§ 27, 28, 36, 38 und 41.
 
 ## Befunde
 
-* **Für die allgemeine Notfallkompetenz Venenzugang und Infusion braucht man die Berechtigung zur Arzneimittellehre**
-  (`venenzugang_nur_mit_arzneimittel`), umgekehrt nicht.
+* **Zur Ausbildung in Venenzugang und Infusion wird nur zugelassen, wer die Berechtigung zur Arzneimittellehre hat**
+  (§ 38 Abs 2; `venenzugang_nur_mit_arzneimittel`), umgekehrt nicht. Das betrifft den Zugang zur Ausbildung, nicht die
+  Ausübung.
 
 ## Nicht modelliert
 
@@ -155,11 +157,11 @@ inductive Ausschluss where
   deriving DecidableEq, Repr
 
 /-- § 28 Abs 1, 3 und 4. -/
-def ausschluss (tag : Datum) (wiederholungenErschoepft : Bool) (u : Untauglichkeit) (angehoert : Bool) :
+def ausschluss (tag : Datum) (wiederholungenErschoepft zielErreicht : Bool) (u : Untauglichkeit) (angehoert : Bool) :
     Option Ausschluss :=
   if Datum.lt tag inKraft then none
   else some <|
-    if wiederholungenErschoepft then .ausgeschieden
+    if wiederholungenErschoepft && !zielErreicht then .ausgeschieden
     else if u.vertrauenFehlt = .ja || u.eignungFehlt = .ja || u.schwerePflichtverletzung = .ja then
       if angehoert then .ausschlussMoeglich else .offen
     else if u.vertrauenFehlt = .nein && u.eignungFehlt = .nein && u.schwerePflichtverletzung = .nein then .keinGrund
@@ -203,12 +205,14 @@ example : zugang .beatmungIntubation ⟨true, true, false, 900⟩ = false := by 
 example : zugang .arzneimittellehre ⟨true, false, false, 0⟩ = true := by decide
 example : zugang .arzneimittellehre ⟨false, false, false, 0⟩ = false := by decide
 
-example : ausschluss ⟨2027, 1, 1⟩ false ⟨.nein, .ja, .nein⟩ true = some .ausschlussMoeglich := by decide
-example : ausschluss ⟨2027, 1, 1⟩ false ⟨.nein, .ja, .nein⟩ false = some .offen := by decide
-example : ausschluss ⟨2027, 1, 1⟩ false ⟨.nein, .nein, .nein⟩ true = some .keinGrund := by decide
-example : ausschluss ⟨2027, 1, 1⟩ false ⟨.nein, .nein, .offen⟩ true = some .offen := by decide
-example : ausschluss ⟨2027, 1, 1⟩ true ⟨.nein, .nein, .nein⟩ false = some .ausgeschieden := by decide
-example : ausschluss ⟨2002, 6, 30⟩ true ⟨.ja, .ja, .ja⟩ true = none := by decide
+example : ausschluss ⟨2027, 1, 1⟩ false false ⟨.nein, .ja, .nein⟩ true = some .ausschlussMoeglich := by decide
+example : ausschluss ⟨2027, 1, 1⟩ false false ⟨.nein, .ja, .nein⟩ false = some .offen := by decide
+example : ausschluss ⟨2027, 1, 1⟩ false false ⟨.nein, .nein, .nein⟩ true = some .keinGrund := by decide
+example : ausschluss ⟨2027, 1, 1⟩ false false ⟨.nein, .nein, .offen⟩ true = some .offen := by decide
+example : ausschluss ⟨2027, 1, 1⟩ true false ⟨.nein, .nein, .nein⟩ false = some .ausgeschieden := by decide
+/-- Ziel mit der letzten Wiederholung erreicht: kein Ausscheiden. -/
+example : ausschluss ⟨2027, 1, 1⟩ true true ⟨.nein, .nein, .nein⟩ false = some .keinGrund := by decide
+example : ausschluss ⟨2002, 6, 30⟩ true false ⟨.ja, .ja, .ja⟩ true = none := by decide
 
 /-! ## Sätze -/
 
@@ -221,12 +225,12 @@ theorem venenzugang_nur_mit_arzneimittel (v : Vorbildung) (h : v.nka = false) :
 example : zugang .venenzugang ⟨true, false, true, 900⟩ = false :=
   (venenzugang_nur_mit_arzneimittel ⟨true, false, true, 900⟩ rfl).1
 
-/-- § 28 Abs 4: Sind die Wiederholungen ausgeschöpft, braucht es weder einen Grund noch eine Anhörung. -/
+/-- § 28 Abs 4: Ist das Ausbildungsziel nach Ausschöpfen der Wiederholungen nicht erreicht, braucht es weder einen Grund noch eine Anhörung. -/
 theorem ausgeschieden_ohne_entscheidung (tag : Datum) (h : Datum.lt tag inKraft = false) (u : Untauglichkeit) (a : Bool) :
-    ausschluss tag true u a = some .ausgeschieden := by
+    ausschluss tag true false u a = some .ausgeschieden := by
   simp [ausschluss, h]
 
-example : ausschluss ⟨2030, 5, 5⟩ true ⟨.offen, .offen, .offen⟩ false = some .ausgeschieden :=
+example : ausschluss ⟨2030, 5, 5⟩ true false ⟨.offen, .offen, .offen⟩ false = some .ausgeschieden :=
   ausgeschieden_ohne_entscheidung ⟨2030, 5, 5⟩ (by decide) _ _
 
 end AustrianLawLean.SanG.Zulassung
