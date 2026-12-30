@@ -1,0 +1,303 @@
+import AustrianLawLean.BgldHKG.Ueberpruefung
+
+/-!
+# Burgenländisches Heizungs- und Klimaanlagengesetz: Behebung von Mängeln an Feuerungsanlagen (§ 32)
+
+Fassung: RIS, Gesamtfassung am 30. Dezember 2026 (Gesetzesnummer 20001217). Dokumentnummern in Klammern.
+
+Zitate (wörtlich, gekürzt mit […]):
+* **§ 32 Abs 1** (`LBG40023957`, seit 29. September 2021): „[…] ist diese Feuerungsanlage oder das BHKW innerhalb von längstens acht Wochen ab dem Zeitpunkt der Feststellung dieses Mangels zu sanieren.“, „Von der Setzung einer Frist kann abgesehen werden, wenn die Betreiberin oder der Betreiber die Mängelbehebung ausdrücklich verweigert.“
+* **§ 32 Abs 2**: „Andere als unter Abs. 1 fallende Mängel sind bei Feuerungsanlagen unter 1 MW Brennstoffwärmeleistung und Blockheizkraftwerken im Prüfbericht zu vermerken und innerhalb einer acht Wochen nicht überschreitenden Frist zu beheben.“
+* **§ 32 Abs 4**: „der Betreiberin oder dem Betreiber eine Nachfrist von bis zu vier Wochen zur Behebung des Mangels zu setzen“.
+* **§ 32 Abs 5a**: „Wurde der Mangel nicht binnen einer Frist von zwölf Wochen ab Einlangen der Verständigung gemäß Abs. 4 bei der Behörde behoben“, „wobei eine allfällige Nachfrist gemäß Abs. 4 Z 2 auf diese Frist anzurechnen ist“, „binnen einer Frist von höchstens acht Wochen aufzutragen.“, Z 1: „auf höchstens ein Jahr“, Z 2: „auf höchstens drei Jahre“, lit a: „die Emissionsgrenzwerte um nicht mehr als 100% und die Abgasverluste um nicht mehr als 20% überschritten werden oder“.
+* **§ 32 Abs 5b**: „Abweichend von Abs. 1 und 5a sind bei Anlagen mit einer Brennstoffwärmeleistung ab 100 kW die erforderlichen Maßnahmen so rasch zu setzen, dass die Emissionsgrenzwerte ohne vermeidbare Verzögerungen wieder eingehalten werden.“
+* **§ 32 Abs 6**: „Ein Benützungsverbot ist hingegen - abgesehen von Fällen von Gefahr in Verzug - solange nicht auszusprechen, als die Heizsaison andauert.“
+* **§ 32 Abs 9**: „darf die Anlage erst wieder in Betrieb genommen werden, nachdem die Behebung des Mangels oder der Mängel durch eine Prüfberechtigte oder einen Prüfberechtigten überprüft und bestätigt wurde.“
+
+Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
+
+## Geltungsbeginn
+
+Modelliert ist die Fassung des Gesetzes LGBl. Nr. 70/2021, laut RIS seit 29. September 2021. Davor (`LBG40020921`) gab § 32 Abs 1 bei nicht durch Wartung oder Reparatur behebbaren Mängeln bis zu zwei Jahre (Erneuerung der Anlage oder eines wesentlichen Bauteils) bzw. fünf Jahre (bei Überschreitungen bis 100% und 20% **und** Erneuerung); Abs 2 bis 5 lauteten anders, es gab weder Abs 5a noch Abs 5b, und Abs 9 war gleich. Für Sachverhalte vor dem 29. September 2021 geben die Funktionen `offen` oder `none`.
+
+Die Unterbrechung und Verlängerung von Fristen im Frühjahr 2020 (COVID-19-VwBG, 1. COVID-19-JuBG) berührt keine dieser Regeln: Das Modell beantwortet keinen Sachverhalt vor dem 29. September 2021.
+
+## Rechtsprechung
+
+Am 30. Dezember 2026 abgefragt wie im Modul `Ueberpruefung`, dazu `ris.py judikatur --suchworte "Burgenland Feuerungsanlage Mangel nicht saniert Rauchfangkehrer Geldstrafe" --gericht Lvwg --entscheidungstexte`: 0 Treffer. Keine Rechtsprechungsaussage.
+
+## Wortlautfragen ohne eigenen Rechtssatz
+
+**Nicht als Spannung geführt:**
+* **Fristen an freien Tagen.** Ob die acht und zwölf Wochen an einem freien Tag rücken, sagt das Gesetz nicht: bis zum rechnerischen Tag `ja`, nach dem verschobenen `nein`, dazwischen `offen`.
+* **Verweigerung ohne gesetzte Frist.** § 32 Abs 4 Z 1 (Aufforderung binnen bis zu acht Wochen) und Z 3 (Verständigung der Behörde ohne Frist) treffen beide zu; welcher Schritt gilt, bleibt `offen`.
+* **Abs 5b nennt nur die Emissionsgrenzwerte.** Sind bei einer Anlage ab 100 kW nur die Abgasverluste überschritten, sagt das Modell `offen`.
+* **Weitere Verweigerung vor Ablauf der zwölf Wochen.** Abs 5a nennt die Verweigerung als eigenen Grund, aber auch ‚innerhalb dieses Zeitraums‘ für den fehlenden Konsens; vor Ablauf der Frist sagt das Modell bei Verweigerung `offen`.
+
+## Befunde
+
+* **Ab 100 kW Brennstoffwärmeleistung gilt bei Überschreitung der Emissionsgrenzwerte keine feste Frist**, sondern ‚so rasch … ohne vermeidbare Verzögerungen‘ (`ab_100kw_keine_frist`).
+* **Die Nachfrist der Überwachungsstelle verkürzt die Zwölfwochenfrist der Behörde** (`nachfrist_verkuerzt`).
+* **In der Heizsaison gibt es ohne Gefahr in Verzug kein Benützungsverbot** (`kein_verbot_in_der_heizsaison`). Was die Heizsaison ist, sagt das Gesetz nicht; das Modell nimmt sie als Eingabe.
+
+## Nicht modelliert
+
+* § 32 Abs 3 (Nachweis der Behebung gegenüber der oder dem Prüfberechtigten, neuerliche Überprüfung), Abs 4 Satz 1 und 2 (Vermerk und Verständigung der Überwachungsstelle).
+* § 32 Abs 5 (Bemühungen der Behörde und deren Dokumentation), Abs 7 (Entfernung unzulässiger Brennstoffe), Abs 8 (Maßnahmen bei Gefahr im Verzug, außer dass er im Abs 6 das Verbot nicht aufschiebt).
+* Die Bescheide selbst, Zustellung (HKVO § 34 Abs 3) und das Verfahren nach dem AVG; § 36 (Mängel an Klimaanlagen und Wärmepumpen).
+
+Keine Rechtsauskunft. Siehe README.
+-/
+-- Modultabelle: § 32 Bgld. HKG | `ab_100kw_keine_frist`, `nachfrist_verkuerzt`, `kein_verbot_in_der_heizsaison`
+
+namespace AustrianLawLean.BgldHKG.Maengel
+
+open AustrianLawLean.Grundlagen (Datum)
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.Grundlagen.Fristende (rechtzeitigMitOderOhneVerschiebung)
+open AustrianLawLean.BgldHKG.Ueberpruefung (stichtag2021)
+
+/-- Art des Mangels: Überschreitung der Grenzwerte nach der Verordnung oder ein anderer Mangel. -/
+inductive Mangel where
+  /-- Überschreitung der Emissionsgrenzwerte (mit oder ohne Abgasverluste). -/
+  | emissionen
+  /-- Nur die Abgasverluste sind überschritten. -/
+  | nurAbgasverlust
+  /-- Anderer Mangel. -/
+  | sonstiger
+  deriving DecidableEq, Repr
+
+/-- Frist, innerhalb der zu sanieren ist. -/
+inductive Sanierung where
+  /-- Spätestens am genannten Tag (die gesetzte Frist darf kürzer sein). -/
+  | hoechstensBis (tag : Datum)
+  /-- § 32 Abs 5b: so rasch, ohne vermeidbare Verzögerungen. -/
+  | soRasch
+  /-- § 32 Abs 2 nennt Feuerungsanlagen ab 1 MW für andere Mängel nicht. -/
+  | nichtGeregelt
+  | offen
+  deriving DecidableEq, Repr
+
+/-- § 32 Abs 1, 2 und 5b: Welche Frist hat die Betreiberin oder der Betreiber? `brennW` ist die Brennstoffwärmeleistung in Watt,
+`bhkw` sagt, ob es ein Blockheizkraftwerk ist. Acht Wochen sind 56 Tage. -/
+def sanierungsfrist (m : Mangel) (brennW : Nat) (bhkw : Bool) (festgestellt : Datum) : Sanierung :=
+  if Datum.lt festgestellt stichtag2021 then .offen
+  else match m with
+    | .emissionen => if 100000 ≤ brennW then .soRasch else .hoechstensBis (festgestellt.plusTage 56)
+    | .nurAbgasverlust => if 100000 ≤ brennW then .offen else .hoechstensBis (festgestellt.plusTage 56)
+    | .sonstiger => if bhkw || decide (brennW < 1000000) then .hoechstensBis (festgestellt.plusTage 56) else .nichtGeregelt
+
+/-- Ist die Frist, die die oder der Prüfberechtigte setzt, zulässig? Höchstens 56 Tage ab Feststellung, bei den in Abs 1 und 2
+erfassten Fällen (Abs 1 Satz 1, Abs 2). `none`, wo keine feste Höchstfrist gilt. -/
+def gesetzteFristZulaessig (f : Sanierung) (ende : Datum) : Option Wertung :=
+  match f with
+  | .hoechstensBis bis => some (rechtzeitigMitOderOhneVerschiebung bis ende)
+  | _ => none
+
+/-- § 32 Abs 4: Was tut die Überwachungsstelle, nachdem sie vom nicht behobenen Mangel verständigt wurde? -/
+inductive Schritt where
+  /-- Z 1: Aufforderung zur Behebung binnen bis zu acht Wochen (keine Frist war gesetzt). -/
+  | aufforderungBisAchtWochen
+  /-- Z 2: Nachfrist bis zu vier Wochen. -/
+  | nachfristBisVierWochen
+  /-- Z 3: Verständigung der Behörde ohne Frist. -/
+  | behoerdeVerstaendigen
+  | offen
+  deriving DecidableEq, Repr
+
+/-- § 32 Abs 4 Z 1 bis 3. `fristGesetzt`: eine Frist nach Abs 1 wurde gesetzt (sonst im Fall der Verweigerung, Abs 1 Satz 3);
+`verweigert`: die Behebung wird ausdrücklich verweigert. Ohne gesetzte Frist und ohne Verweigerung liegt kein Fall des Abs 1 Satz 3
+vor und das Modell sagt `offen`. -/
+def ueberwachungsstelle (fristGesetzt verweigert : Bool) : Schritt :=
+  match fristGesetzt, verweigert with
+  | true, false => .nachfristBisVierWochen
+  | true, true => .behoerdeVerstaendigen
+  | false, true => .offen
+  | false, false => .offen
+
+/-- § 32 Abs 4 Z 2: Die Nachfrist dauert höchstens 28 Tage. -/
+def nachfristZulaessig (tage : Nat) : Bool := decide (tage ≤ 28)
+
+/-- § 32 Abs 5a: der letzte Tag der Zwölfwochenfrist der Behörde: 84 Tage ab Einlangen der Verständigung, gekürzt um die
+Nachfrist nach Abs 4 Z 2. `none`, wenn die Nachfrist über vier Wochen liegt (kein Fall des Abs 4 Z 2) oder vor dem 29. September 2021. -/
+def behoerdenfristEnde (einlangen : Datum) (nachfristTage : Nat) : Option Datum :=
+  if Datum.lt einlangen stichtag2021 || !nachfristZulaessig nachfristTage then none
+  else some (einlangen.plusTage (84 - nachfristTage))
+
+/-- § 32 Abs 5a Satz 1: Muss die Behörde am `tag` die Behebung mit Bescheid auftragen? -/
+def bescheidFaellig (einlangen : Datum) (nachfristTage : Nat) (behoben verweigert : Bool) (tag : Datum) : Option Wertung :=
+  (behoerdenfristEnde einlangen nachfristTage).map fun ende =>
+    if behoben then .nein
+    else match rechtzeitigMitOderOhneVerschiebung ende tag with
+      | .ja => if verweigert then .offen else .nein
+      | .nein => .ja
+      | .offen => .offen
+
+/-- Höchstfrist, die der Bescheid nach Abs 5a setzen darf. -/
+inductive Hoechstfrist where
+  | achtWochen
+  /-- Z 1: höchstens ein Jahr. -/
+  | einJahr
+  /-- Z 2: höchstens drei Jahre; bei lit b nach Ermessen der Behörde, ohne Anspruch darauf. -/
+  | dreiJahre
+  | soRasch
+  | offen
+  deriving DecidableEq, Repr
+
+/-- Die Umstände eines Bescheids nach § 32 Abs 5a. -/
+structure Umstaende where
+  mangel : Mangel
+  brennW : Nat
+  /-- Kann der Mangel durch Wartung oder Reparatur behoben werden? -/
+  wartungOderReparaturReicht : Wertung
+  /-- Muss die Anlage oder ein wesentlicher Bauteil erneuert werden? -/
+  erneuerungNoetig : Wertung
+  /-- Überschreitung der Emissionsgrenzwerte in Prozent des Grenzwerts. -/
+  emissionenUeberschritten : Nat
+  /-- Überschreitung der Abgasverluste in Prozent. -/
+  abgasverlustUeberschritten : Nat
+  /-- Z 2 lit b: nachgewiesene, besonders berücksichtigungswürdige Gründe in der Person. -/
+  besondereGruende : Wertung
+  deriving DecidableEq, Repr
+
+/-- § 32 Abs 5a Z 1 und 2 mit Abs 5b: Wie lang darf die Frist höchstens sein? Ab 100 kW Brennstoffwärmeleistung gilt bei
+Überschreitung der Emissionsgrenzwerte Abs 5b; sind nur die Abgasverluste betroffen, `offen`. Unter 100 kW verlängert sich die
+Achtwochenfrist nur, wenn Wartung oder Reparatur nicht genügen und erneuert werden muss: auf höchstens drei Jahre, wenn die
+Überschreitungen in den Grenzen der lit a liegen **beide** oder lit b zutrifft, sonst auf höchstens ein Jahr. -/
+def hoechstfrist (u : Umstaende) : Hoechstfrist :=
+  if 100000 ≤ u.brennW && u.mangel = .emissionen then .soRasch
+  else if 100000 ≤ u.brennW && u.mangel = .nurAbgasverlust then .offen
+  else if 100000 ≤ u.brennW then .achtWochen
+  else match u.wartungOderReparaturReicht, u.erneuerungNoetig with
+    | .ja, _ => .achtWochen
+    | _, .nein => .achtWochen
+    | .nein, .ja =>
+      if (decide (u.emissionenUeberschritten ≤ 100) && decide (u.abgasverlustUeberschritten ≤ 20)) then .dreiJahre
+      else match u.besondereGruende with
+        | .ja => .dreiJahre
+        | .nein => .einJahr
+        | .offen => .offen
+    | _, _ => .offen
+
+/-- § 32 Abs 6: Ergebnis zum Benützungsverbot. -/
+inductive Verbot where
+  /-- Die Behörde hat es auszusprechen. -/
+  | auszusprechen
+  /-- Erst nach Ende der Heizsaison. -/
+  | aufgeschoben
+  /-- Die Voraussetzungen des Abs 6 liegen nicht vor. -/
+  | keines
+  | offen
+  deriving DecidableEq, Repr
+
+/-- § 32 Abs 6: Benützungsverbot, wenn der Mangel nach Abs 5a nicht oder nicht ordnungsgemäß innerhalb der Frist beseitigt wurde;
+in der Heizsaison nur bei Gefahr in Verzug. -/
+def benuetzungsverbot (behoben fristAbgelaufen gefahrInVerzug : Bool) (heizsaison : Wertung) : Verbot :=
+  if behoben || !fristAbgelaufen then .keines
+  else if gefahrInVerzug then .auszusprechen
+  else match heizsaison with
+    | .ja => .aufgeschoben
+    | .nein => .auszusprechen
+    | .offen => .offen
+
+/-- § 32 Abs 9: Steht der Wiederinbetriebnahme nichts aus diesem Absatz entgegen? `false`, solange nach einem Verbot die Behebung
+nicht von einer oder einem Prüfberechtigten überprüft und bestätigt ist. `true` heißt nicht, dass die Anlage in Betrieb gehen darf. -/
+def wiederinbetriebnahmeStehtNichtImWeg (verbotAusgesprochen geprueftUndBestaetigt : Bool) : Bool :=
+  !verbotAusgesprochen || geprueftUndBestaetigt
+
+/-! ## Sätze -/
+
+/-- Ab 100 000 W bei Emissionsgrenzwerten keine feste Frist, darunter 56 Tage. -/
+theorem ab_100kw_keine_frist (d : Datum) (h : Datum.lt d stichtag2021 = false) (w : Nat) (bhkw : Bool) :
+    (100000 ≤ w → sanierungsfrist .emissionen w bhkw d = .soRasch) ∧
+    (w < 100000 → sanierungsfrist .emissionen w bhkw d = .hoechstensBis (d.plusTage 56)) := by
+  constructor
+  · intro hw
+    simp [sanierungsfrist, h, hw]
+  · intro hw
+    have : ¬ 100000 ≤ w := by omega
+    simp [sanierungsfrist, h, this]
+
+example : sanierungsfrist .emissionen 100000 false ⟨2027, 1, 4⟩ = .soRasch ∧
+    sanierungsfrist .emissionen 99999 false ⟨2027, 1, 4⟩ = .hoechstensBis ⟨2027, 3, 1⟩ := by decide +kernel
+
+/-- Die Arten des Mangels und die Grenzen: andere Mängel bei Anlagen ab 1 MW sind nicht geregelt, bei BHKW wohl. -/
+theorem sanierung_arten :
+    sanierungsfrist .sonstiger 999999 false ⟨2027, 1, 4⟩ = .hoechstensBis ⟨2027, 3, 1⟩ ∧
+    sanierungsfrist .sonstiger 1000000 false ⟨2027, 1, 4⟩ = .nichtGeregelt ∧
+    sanierungsfrist .sonstiger 5000000 true ⟨2027, 1, 4⟩ = .hoechstensBis ⟨2027, 3, 1⟩ ∧
+    sanierungsfrist .nurAbgasverlust 100000 false ⟨2027, 1, 4⟩ = .offen ∧
+    sanierungsfrist .nurAbgasverlust 99999 false ⟨2027, 1, 4⟩ = .hoechstensBis ⟨2027, 3, 1⟩ ∧
+    sanierungsfrist .emissionen 20000 false ⟨2021, 9, 28⟩ = .offen := by
+  decide +kernel
+
+/-- Feststellung am 4. Jänner 2027: Die gesetzte Frist darf höchstens bis 1. März reichen. -/
+example : gesetzteFristZulaessig (sanierungsfrist .emissionen 20000 false ⟨2027, 1, 4⟩) ⟨2027, 3, 1⟩ = some .ja ∧
+    gesetzteFristZulaessig (sanierungsfrist .emissionen 20000 false ⟨2027, 1, 4⟩) ⟨2027, 3, 2⟩ = some .nein ∧
+    gesetzteFristZulaessig (sanierungsfrist .emissionen 100000 false ⟨2027, 1, 4⟩) ⟨2027, 3, 1⟩ = none := by decide +kernel
+
+theorem bgldhkg_schritte :
+    ueberwachungsstelle true false = .nachfristBisVierWochen ∧ ueberwachungsstelle true true = .behoerdeVerstaendigen ∧
+    ueberwachungsstelle false true = .offen ∧ ueberwachungsstelle false false = .offen ∧
+    nachfristZulaessig 28 = true ∧ nachfristZulaessig 29 = false := by
+  decide
+
+/-- Die Nachfrist zählt auf die zwölf Wochen: Ein Monat Nachfrist verkürzt die Frist der Behörde um 28 Tage. -/
+theorem nachfrist_verkuerzt :
+    behoerdenfristEnde ⟨2027, 1, 4⟩ 0 = some ⟨2027, 3, 29⟩ ∧
+    behoerdenfristEnde ⟨2027, 1, 4⟩ 28 = some ⟨2027, 3, 1⟩ ∧
+    behoerdenfristEnde ⟨2027, 1, 4⟩ 29 = none ∧
+    behoerdenfristEnde ⟨2021, 9, 28⟩ 0 = none := by
+  decide +kernel
+
+/-- Einlangen am 11. Jänner 2027 ohne Nachfrist: Die 84 Tage enden am 5. April. Am 5. April noch nicht, am 6. April muss der Bescheid. -/
+theorem bgldhkg_bescheid_grenze :
+    bescheidFaellig ⟨2027, 1, 11⟩ 0 false false ⟨2027, 4, 5⟩ = some .nein ∧
+    bescheidFaellig ⟨2027, 1, 11⟩ 0 false false ⟨2027, 4, 6⟩ = some .ja ∧
+    bescheidFaellig ⟨2027, 1, 11⟩ 0 false true ⟨2027, 4, 5⟩ = some .offen ∧
+    bescheidFaellig ⟨2027, 1, 11⟩ 0 true true ⟨2027, 4, 6⟩ = some .nein := by
+  decide +kernel
+
+/-- Fällt das Ende auf den Ostermontag (29. März 2027), ist der Tag danach offen. -/
+example : bescheidFaellig ⟨2027, 1, 4⟩ 0 false false ⟨2027, 3, 30⟩ = some .offen ∧
+    bescheidFaellig ⟨2027, 1, 4⟩ 0 false false ⟨2027, 3, 31⟩ = some .ja := by decide +kernel
+
+/-- Gastherme mit 20 kW, Erneuerung nötig, Überschreitung innerhalb der Grenzen. -/
+def musterUmstaende : Umstaende := ⟨.emissionen, 20000, .nein, .ja, 100, 20, .nein⟩
+
+/-- Die Verlängerung auf drei Jahre braucht beide Grenzen der lit a oder lit b. -/
+theorem hoechstfrist_grenzen :
+    hoechstfrist musterUmstaende = .dreiJahre ∧
+    hoechstfrist { musterUmstaende with emissionenUeberschritten := 101 } = .einJahr ∧
+    hoechstfrist { musterUmstaende with abgasverlustUeberschritten := 21 } = .einJahr ∧
+    hoechstfrist { musterUmstaende with emissionenUeberschritten := 101, besondereGruende := .ja } = .dreiJahre ∧
+    hoechstfrist { musterUmstaende with emissionenUeberschritten := 101, besondereGruende := .offen } = .offen ∧
+    hoechstfrist { musterUmstaende with wartungOderReparaturReicht := .ja } = .achtWochen ∧
+    hoechstfrist { musterUmstaende with erneuerungNoetig := .nein } = .achtWochen ∧
+    hoechstfrist { musterUmstaende with wartungOderReparaturReicht := .offen } = .offen ∧
+    hoechstfrist { musterUmstaende with erneuerungNoetig := .offen } = .offen ∧
+    hoechstfrist { musterUmstaende with brennW := 99999 } = .dreiJahre ∧
+    hoechstfrist { musterUmstaende with brennW := 100000 } = .soRasch ∧
+    hoechstfrist { musterUmstaende with brennW := 100000, mangel := .nurAbgasverlust } = .offen ∧
+    hoechstfrist { musterUmstaende with brennW := 100000, mangel := .sonstiger } = .achtWochen := by
+  decide
+
+/-- In der Heizsaison ohne Gefahr in Verzug wird kein Benützungsverbot ausgesprochen. -/
+theorem kein_verbot_in_der_heizsaison (behoben abgelaufen : Bool) :
+    benuetzungsverbot behoben abgelaufen false .ja ≠ .auszusprechen := by
+  cases behoben <;> cases abgelaufen <;> decide
+
+example : benuetzungsverbot false true false .ja = .aufgeschoben := by decide
+example : benuetzungsverbot false true false .nein = .auszusprechen := by decide
+example : benuetzungsverbot false true false .offen = .offen := by decide
+example : benuetzungsverbot false true true .ja = .auszusprechen := by decide
+example : benuetzungsverbot true true true .nein = .keines := by decide
+example : benuetzungsverbot false false false .nein = .keines := by decide
+example : benuetzungsverbot false true false .ja ≠ .auszusprechen := kein_verbot_in_der_heizsaison false true
+
+theorem wiederinbetriebnahme :
+    wiederinbetriebnahmeStehtNichtImWeg true false = false ∧ wiederinbetriebnahmeStehtNichtImWeg true true = true ∧
+    wiederinbetriebnahmeStehtNichtImWeg false false = true := by
+  decide
+
+end AustrianLawLean.BgldHKG.Maengel

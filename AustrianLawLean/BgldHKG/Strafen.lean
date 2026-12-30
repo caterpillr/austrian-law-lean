@@ -1,0 +1,165 @@
+import AustrianLawLean.BgldHKG.Maengel
+
+/-!
+# Burgenländisches Heizungs- und Klimaanlagengesetz: Strafen für Betreiberinnen und Betreiber (§ 51)
+
+Fassung: RIS, Gesamtfassung am 30. Dezember 2026 (Gesetzesnummer 20001217). Dokumentnummern in Klammern.
+
+Zitate (wörtlich, gekürzt mit […]):
+* **§ 51 Abs 1** (`LBG40023971`, seit 29. September 2021): „Eine Verwaltungsübertretung begeht und ist von der Bezirksverwaltungsbehörde mit einer Geldstrafe bis zu 7 200 Euro zu bestrafen, wer“, Z 19: „gemäß § 23 Abs. 2 der Überwachungsstelle nicht oder nicht fristgerecht meldet“, Z 20: „als Betreiberin oder Betreiber eine erstmalige oder wiederkehrende Überprüfung gemäß § 25 Abs. 5, § 26 Abs. 1, 4 und 5, § 27 Abs. 1 und 4 oder § 28 Abs. 5 und 6 nicht veranlasst“, Z 27: „als Betreiberin oder Betreiber einen gemäß § 32 Abs. 1 oder 2 aufgezeigten Mangel nicht oder nicht innerhalb der festgesetzten Frist saniert“, Z 30: „die erstmalige oder wiederkehrende Überprüfung einer Klimaanlage oder Wärmepumpe mit einer Nennleistung von mehr als 12 kW gemäß § 35 Abs. 1 nicht oder nicht rechtzeitig veranlasst“.
+* **§ 51 Abs 2**: „Der Versuch ist strafbar.“
+* **§ 23 Abs 2** (`LBG40023949`): „spätestens innerhalb von vier Wochen nach Inbetriebnahme zu melden“.
+* **§ 35 Abs 1** (`LBG40023960`): „Klimaanlagen und Wärmepumpen mit einer Nennleistung ab 12 kW“.
+
+Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
+
+## Geltungsbeginn
+
+Modelliert ist die Fassung des Gesetzes LGBl. Nr. 70/2021, laut RIS seit 29. September 2021. Die Fassung davor (`LBG40020940`) lautete in Z 20 und Z 30 anders (Z 30 nannte nur Klimaanlagen, Z 19 auch die Meldung an die Behörde). Für Taten vor dem 29. September 2021 sagt das Modell `offen`.
+
+Die Unterbrechung und Verlängerung von Fristen im Frühjahr 2020 (COVID-19-VwBG, 1. COVID-19-JuBG) berührt keine dieser Regeln: Das Modell beantwortet keinen Sachverhalt vor dem 29. September 2021.
+
+## Rechtsprechung
+
+Am 30. Dezember 2026 abgefragt wie in den Modulen `Ueberpruefung` und `Maengel`: keine Entscheidung. Keine Rechtsprechungsaussage.
+
+## Wortlautfragen ohne eigenen Rechtssatz
+
+**Nicht als Spannung geführt:**
+* **Z 20 nennt Absätze, die eine Veranlassungspflicht so nicht enthalten.** § 25 Abs 5 betrifft in der geltenden Fassung die Empfehlung einer Energieberatung durch das Prüforgan, die Veranlassungspflicht steht in § 25 Abs 4; § 26 hat keinen Abs 5; § 27 Abs 4 betrifft die Beurteilung des Abgasverlusts. Eindeutig erfasst sind die erstmalige Überprüfung von Einzelraumheizgeräten (§ 26 Abs 1), die einfache Überprüfung (§ 27 Abs 1) und die umfassende Überprüfung über 400 kW und bei Blockheizkraftwerken (§ 28 Abs 5). Wird nur die umfassende Überprüfung einer Anlage bis 400 kW mit nicht standardisierten biogenen Brennstoffen (§ 28 Abs 1 Z 1 lit a) nicht veranlasst, sagt das Modell `offen`.
+* **§ 51 Abs 1 Z 30 gilt erst über 12 kW, die Pflicht schon ab 12 kW.** Für eine Anlage mit genau 12 kW besteht die Pflicht nach § 35 Abs 1, Z 30 erfasst sie dem Wortlaut nach nicht.
+
+## Befunde
+
+* **Genau 12 kW: Pflicht ohne Strafe.** `zwoelf_kw_ohne_strafe`.
+* **Die Verweise in Z 20 passen nicht mehr zur Zählung der Absätze.** Siehe die Wortlautfragen; das Modell entscheidet nichts zu Lasten der Betreiberin oder des Betreibers.
+
+## Nicht modelliert
+
+* Die übrigen Ziffern des § 51 Abs 1 (Inverkehrbringen, Prüfberechtigte, Überwachungsstelle, mittelgroße Anlagen, Daten) und Abs 3 (Verwendung der Strafgelder).
+* Verjährung, Vorsatz, Fahrlässigkeit, Strafbemessung und das Verwaltungsstrafverfahren (VStG); ob eine Pflicht für die Anlage besteht (Ausnahmen nach § 25 Abs 2 sind im Modul `Ueberpruefung`).
+
+Keine Rechtsauskunft. Siehe README.
+-/
+-- Modultabelle: § 51 Abs 1 Z 19, 20, 27, 30, Abs 2 Bgld. HKG | `zwoelf_kw_ohne_strafe`, `melden_grenze`
+
+namespace AustrianLawLean.BgldHKG.Strafen
+
+open AustrianLawLean.Grundlagen (Datum)
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.Grundlagen.Fristende (rechtzeitigMitOderOhneVerschiebung)
+open AustrianLawLean.BgldHKG.Ueberpruefung (stichtag2021)
+
+/-- § 51 Abs 1: Höchstbetrag der Geldstrafe in Cent (7 200 Euro). -/
+def hoechststrafeCent : Nat := 720000
+
+/-- § 51 Abs 1 Z 19 mit § 23 Abs 2: Wurde die Errichtung oder der Austausch nicht oder nicht fristgerecht gemeldet? `meldung = none`:
+gar nicht gemeldet. Die Frist ist vier Wochen (28 Tage) nach Inbetriebnahme; `heute` ist der Tag der Beurteilung. `ja` heißt: die
+Übertretung ist nach dem Text der Z 19 verwirklicht. -/
+def meldungUebertretung (inbetriebnahme : Datum) (meldung : Option Datum) (heute : Datum) : Wertung :=
+  if Datum.lt inbetriebnahme stichtag2021 then .offen
+  else match rechtzeitigMitOderOhneVerschiebung (inbetriebnahme.plusTage 28) (meldung.getD heute), meldung with
+    | .ja, _ => .nein
+    | .nein, _ => .ja
+    | .offen, _ => .offen
+
+/-- Auf welche Überprüfungspflicht sich das Versäumnis bezieht. -/
+inductive Pflichtgrundlage where
+  /-- § 26 Abs 1: erstmalige Überprüfung eines Einzelraumheizgeräts. -/
+  | einzelraum
+  /-- § 27 Abs 1: einfache Überprüfung. -/
+  | einfach
+  /-- § 28 Abs 5: umfassende Überprüfung über 400 kW oder eines Blockheizkraftwerks. -/
+  | umfassendUeber400OderBhkw
+  /-- § 28 Abs 1 Z 1 lit a: bis 400 kW mit nicht standardisierten biogenen Brennstoffen. -/
+  | umfassendNichtStandard
+  deriving DecidableEq, Repr
+
+/-- § 51 Abs 1 Z 20: Trifft die Ziffer das Nichtveranlassen dieser Überprüfung? Bei nicht standardisierten Brennstoffen bis 400 kW
+`offen`, weil Z 20 § 28 Abs 1 nicht nennt. -/
+def pruefungUebertretung (p : Pflichtgrundlage) (veranlasst : Bool) (versaeumtAm : Datum) : Wertung :=
+  if veranlasst then .nein
+  else if Datum.lt versaeumtAm stichtag2021 then .offen
+  else match p with
+    | .umfassendNichtStandard => .offen
+    | _ => .ja
+
+/-- § 51 Abs 1 Z 27: ein nach § 32 Abs 1 oder 2 aufgezeigter Mangel. `frist = none`: es wurde keine Frist gesetzt; `saniertAm = none`:
+nicht saniert. Ohne gesetzte Frist: saniert `nein`, nicht saniert `offen`. -/
+def mangelUebertretung (frist : Option Datum) (saniertAm : Option Datum) (heute : Datum) : Wertung :=
+  match frist with
+  | none => if saniertAm.isSome then .nein else .offen
+  | some f =>
+    if Datum.lt f stichtag2021 then .offen
+    else match rechtzeitigMitOderOhneVerschiebung f (saniertAm.getD heute), saniertAm with
+      | .ja, _ => .nein
+      | .nein, _ => .ja
+      | .offen, _ => .offen
+
+/-- § 51 Abs 1 Z 30: Klimaanlage oder Wärmepumpe über 12 kW (`leistungW` in Watt); `rechtzeitigVeranlasst` nach § 35 Abs 1. -/
+def klimaUebertretung (leistungW : Nat) (rechtzeitigVeranlasst : Bool) (versaeumtAm : Datum) : Wertung :=
+  if Datum.lt versaeumtAm stichtag2021 then .offen
+  else if 12000 < leistungW && !rechtzeitigVeranlasst then .ja
+  else .nein
+
+/-- § 35 Abs 1: Die Überprüfungspflicht beginnt bei 12 000 W (eingeschlossen). -/
+def klimaPflichtig (leistungW : Nat) : Bool := decide (12000 ≤ leistungW)
+
+/-- § 51 Abs 2: Der Versuch ist strafbar; die Höchststrafe ist auch für ihn 7 200 Euro (`versuch` ändert daran nichts). -/
+def strafrahmenCent (uebertretung : Wertung) (versuch : Bool) : Option Nat :=
+  match uebertretung with
+  | .ja => some hoechststrafeCent
+  | .nein => if versuch then some hoechststrafeCent else none
+  | .offen => none
+
+/-! ## Sätze -/
+
+/-- Inbetriebnahme am 8. März 2027: vier Wochen später ist der 5. April. Meldung an diesem Tag rechtzeitig, am 6. April nicht. -/
+theorem melden_grenze :
+    meldungUebertretung ⟨2027, 3, 8⟩ (some ⟨2027, 4, 5⟩) ⟨2027, 5, 1⟩ = .nein ∧
+    meldungUebertretung ⟨2027, 3, 8⟩ (some ⟨2027, 4, 6⟩) ⟨2027, 5, 1⟩ = .ja ∧
+    meldungUebertretung ⟨2027, 3, 8⟩ none ⟨2027, 4, 5⟩ = .nein ∧
+    meldungUebertretung ⟨2027, 3, 8⟩ none ⟨2027, 4, 6⟩ = .ja ∧
+    meldungUebertretung ⟨2021, 9, 28⟩ none ⟨2027, 1, 1⟩ = .offen := by
+  decide +kernel
+
+theorem bgldhkg_pruefung_faelle :
+    pruefungUebertretung .einfach false ⟨2027, 1, 1⟩ = .ja ∧
+    pruefungUebertretung .einzelraum false ⟨2027, 1, 1⟩ = .ja ∧
+    pruefungUebertretung .umfassendUeber400OderBhkw false ⟨2027, 1, 1⟩ = .ja ∧
+    pruefungUebertretung .umfassendNichtStandard false ⟨2027, 1, 1⟩ = .offen ∧
+    pruefungUebertretung .einfach true ⟨2027, 1, 1⟩ = .nein ∧
+    pruefungUebertretung .einfach false ⟨2021, 9, 28⟩ = .offen := by
+  decide
+
+/-- Frist 1. März 2027 (Montag): am selben Tag saniert keine Übertretung, am 2. März schon; ohne Frist offen. -/
+theorem mangel_grenze :
+    mangelUebertretung (some ⟨2027, 3, 1⟩) (some ⟨2027, 3, 1⟩) ⟨2027, 6, 1⟩ = .nein ∧
+    mangelUebertretung (some ⟨2027, 3, 1⟩) (some ⟨2027, 3, 2⟩) ⟨2027, 6, 1⟩ = .ja ∧
+    mangelUebertretung (some ⟨2027, 3, 1⟩) none ⟨2027, 3, 1⟩ = .nein ∧
+    mangelUebertretung (some ⟨2027, 3, 1⟩) none ⟨2027, 3, 2⟩ = .ja ∧
+    mangelUebertretung none none ⟨2027, 3, 2⟩ = .offen ∧
+    mangelUebertretung none (some ⟨2027, 3, 1⟩) ⟨2027, 3, 2⟩ = .nein ∧
+    mangelUebertretung (some ⟨2021, 9, 28⟩) none ⟨2027, 1, 1⟩ = .offen := by
+  decide +kernel
+
+/-- Genau 12 000 W: pflichtig, aber von Z 30 nicht erfasst. -/
+theorem zwoelf_kw_ohne_strafe :
+    klimaPflichtig 12000 = true ∧ klimaUebertretung 12000 false ⟨2027, 1, 1⟩ = .nein ∧
+    klimaUebertretung 12001 false ⟨2027, 1, 1⟩ = .ja ∧ klimaPflichtig 11999 = false := by
+  decide
+
+example : klimaUebertretung 20000 true ⟨2027, 1, 1⟩ = .nein ∧ klimaUebertretung 20000 false ⟨2021, 9, 28⟩ = .offen := by decide
+
+/-- Jede Geldstrafe, die das Modell angibt, ist der Höchstbetrag von 7 200 Euro. -/
+theorem bgldhkg_strafrahmen_hoechstens (u : Wertung) (v : Bool) (n : Nat) (h : strafrahmenCent u v = some n) : n = hoechststrafeCent := by
+  cases u <;> cases v <;> simp [strafrahmenCent] at h <;> omega
+
+example : (720000 : Nat) = hoechststrafeCent := bgldhkg_strafrahmen_hoechstens .ja false 720000 (by decide)
+
+theorem bgldhkg_strafrahmen_faelle :
+    strafrahmenCent .ja false = some 720000 ∧ strafrahmenCent .nein true = some 720000 ∧ strafrahmenCent .nein false = none ∧
+    strafrahmenCent .offen true = none := by
+  decide
+
+end AustrianLawLean.BgldHKG.Strafen
