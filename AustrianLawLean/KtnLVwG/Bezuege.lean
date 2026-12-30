@@ -6,12 +6,21 @@ import AustrianLawLean.Grundlagen.Lebensalter
 Fassung: RIS, geltende Fassung am 30. Dezember 2026: § 24 Abs 2 bis 4 in LKT40020699 (ab 1. Januar 2026;
 keine spätere Fassung bekannt). Frühere Fassungen (bis 31. Dezember 2025) sind nicht modelliert; die Beträge hier gelten ab 1. Januar 2026. Beträge in ganzen Cent.
 
-Keine Rechtsauskunft. Siehe README.
-
 ## Geltungsbeginn
 
 Die Gehaltstabelle (§ 24 Abs 2) und die Zulagen (§ 24 Abs 3 bis 4) gelten in der Fassung ab 1. Januar 2026.
 Ein Betrag für einen früheren Zeitpunkt ist nicht modelliert.
+
+## Geltungsbereich (Übergangsrecht, nicht vollständig modelliert)
+
+Die Inkrafttretens- und Übergangsbestimmung (Artikel II, LGBl. Nr. 51/2025) bestimmt, dass § 24 in der Fassung
+des Art. I für ab dem Inkrafttreten neu ernannte Landesverwaltungsrichter gilt (Abs 2). Bereits ernannte
+Richter behalten die alte Tabelle (Abs 3), es sei denn, sie geben eine Optionserklärung ab (Abs 4 bis 7).
+Der Text nennt für Artikel II als Inkrafttreten den 1. September 2025, die Fassung im RIS gilt dagegen ab
+1. Januar 2026; dieser Widerspruch ist offen. Das Modell rechnet nur für neu ernannte Richter. Die alte Tabelle
+des Abs 3, die Optionsregeln und der Fall einer Verschlechterung (Abs 6) sind nicht modelliert.
+
+Keine Rechtsauskunft. Siehe README.
 
 ## Quellen
 

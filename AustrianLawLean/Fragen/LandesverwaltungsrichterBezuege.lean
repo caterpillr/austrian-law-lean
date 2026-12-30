@@ -5,7 +5,8 @@ import AustrianLawLean.KtnLVwG.Bezuege
 # Fragen: Bezüge der Landesverwaltungsrichter (Burgenland, Kärnten)
 
 Beispielfragen an die Module `BgldLVwG.Bezugsanpassung` und `KtnLVwG.Bezuege`. Die Antworten gelten im Modell
-(Fassung am 30. Dezember 2026; Geltungsbeginn im Kopf der Module; Beträge in Cent, hier in Euro geschrieben).
+(Fassung am 30. Dezember 2026; Geltungsbeginn und Übergangsrecht im Kopf der Module; Beträge in Cent, hier in Euro
+geschrieben). Die Kärntner Antworten gelten nur für neu ernannte Richter.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -23,27 +24,28 @@ theorem frage_bgld_erhoehung_2027 :
   decide
 
 /-- **Frage:** Kann eine Landesverwaltungsrichterin im Burgenland nach der Erhöhung weniger haben als eine
-    Kollegin mit 0,01 Euro weniger Gehalt?
-    **Antwort:** Ja. Ein Gehalt von 3 010,00 Euro steigt auf 3 068,30 Euro, ein Gehalt von 3 010,01 Euro nur auf
-    3 050,41 Euro (§ 37a Abs 1 Bgld LVwGG). Das folgt unmittelbar aus den Beträgen des Gesetzes. -/
-theorem frage_bgld_nicht_stetig :
+    Kollegin mit weniger Gehalt?
+    **Antwort:** Nein, bei den Gehaltsstufen der Tabelle nicht: Die Reihenfolge bleibt erhalten. Anders wäre es bei
+    Beträgen direkt an einer Grenze: Ein Gehalt von 3 010,00 Euro steigt auf 3 068,30 Euro, eines von 3 010,01 Euro
+    nur auf 3 050,40 Euro (§ 37a Abs 1 Bgld LVwGG). Solche Beträge kommen in der Tabelle nicht vor. -/
+theorem frage_bgld_reihenfolge :
+    (gehalt2028 587250 < gehalt2028 630190 ∧ gehalt2028 948320 > gehalt2028 587250) ∧
     gehalt2027 301001 < gehalt2027 301000 := by
   decide
 
-/-- **Frage:** Ab wann erhält eine Landesverwaltungsrichterin in Kärnten die zweite Gehaltsstufe?
-    **Antwort:** Nach sieben vollendeten Jahren seit dem Vorrückungsstichtag; danach alle vier Jahre eine weitere Stufe,
-    bis zur Stufe 11 nach 43 Jahren (§ 24 Abs 4 des Kärntner Landesverwaltungsgerichtsgesetzes). Nach sechs Jahren
-    bleibt es bei der ersten Stufe. Ob ein Jahr mit dem Tag oder dem Monat beginnt, sagt das Gesetz nicht; das Modell
-    zählt vollendete Jahre. -/
+/-- **Frage:** Erreicht eine neu ernannte Landesverwaltungsrichterin in Kärnten nach sieben vollendeten Jahren ab dem
+    Vorrückungsstichtag die zweite Gehaltsstufe?
+    **Antwort:** Ja, nach sieben vollendeten Jahren, danach alle vier Jahre eine weitere Stufe bis zur Stufe 11 nach
+    43 Jahren (§ 24 Abs 4 des Kärntner Landesverwaltungsgerichtsgesetzes). Nach sechs Jahren bleibt es bei der ersten
+    Stufe. Wie die Jahre gezählt werden, sagt das Gesetz nicht; das Modell zählt wie das Lebensalter. -/
 theorem frage_ktn_vorrueckung :
     stufeNachJahren 6 = 1 ∧ stufeNachJahren 7 = 2 ∧ stufeNachJahren 43 = 11 := by
   decide
 
-/-- **Frage:** Bekommt der Vizepräsident des Kärntner Landesverwaltungsgerichts eine Verwendungszulage von
-    15 Prozent der Gehaltsstufe 1?
-    **Antwort:** Das ist offen. Das Gesetz nennt den Prozentsatz (§ 24 Abs 3), aber 15 Prozent von 6 620,68 Euro
-    sind 993,102 Euro, also kein ganzer Cent, und das Gesetz sagt nichts zur Rundung. Das Modell nennt deshalb
-    keinen Betrag. -/
+/-- **Frage:** Bekommt der Vizepräsident eines Kärntner Landesverwaltungsgerichts, der neu ernannt ist, eine
+    Verwendungszulage von 15 Prozent der Gehaltsstufe 1?
+    **Antwort:** Ja, dem Grunde nach (§ 24 Abs 3). Die Höhe ist offen: 15 Prozent von 6 620,68 Euro sind 993,102 Euro,
+    also kein ganzer Cent, und das Gesetz sagt nichts zur Rundung. Das Modell nennt deshalb keinen Betrag. -/
 theorem frage_ktn_vizepraesident :
     verwendungszulage 15 = none ∧ verwendungszulage 25 = some 165517 := by
   decide
