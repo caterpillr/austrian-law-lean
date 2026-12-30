@@ -55,7 +55,7 @@ kein Rechtssatz zu diesem Gesetz gefunden. Kein Rechtssatz ist zitiert.
   Tatbestand in § 14 Abs 1 Z 5.
 * § 9 (Wiederherstellungsaufträge) und § 10 (Überprüfung): nur der Tatbestand in § 14 Abs 1 Z 3 und Z 4.
 * § 12 (Entschädigung für verunreinigte Bodenerzeugnisse): Rechenregel ohne Frist.
-* § 13 (Burgenländisches Gentechnik-Buch), § 14 Abs 3 bis 5 (Auskunft, Entsorgung): keine Frist.
+* § 13 (Burgenländisches Gentechnik-Buch), § 14 Abs 3 und 4 (Auskunft, Entsorgung): keine Frist; die Subsidiarität nach § 14 Abs 1 Satz 1 ist nicht modelliert.
 * § 15 Abs 3 bis 7 (Richtlinien, Notifikation, Inkrafttreten): nur der Vermerk der Fassungen.
 
 -/

@@ -19,7 +19,7 @@ open AustrianLawLean.KGtVG.Vorsorge AustrianLawLean.BgldGtVG.Vorsorge
 /-- **Frage:** Sie möchten in Kärnten im April gentechnisch veränderte Pflanzen ausbringen. Ihre Anzeige bei der
     Landesregierung geht am 16. Jänner ein, die Nutzung soll am 15. April beginnen. Ist die Anzeige rechtzeitig?
     **Antwort:** Nein. Die Anzeige muss spätestens drei Monate vor der Nutzung eingehen, hier also bis 15. Jänner. Eine
-    Anzeige am 16. Jänner ist zu spät; das ist eine Verwaltungsübertretung (§ 4 Abs 1 und § 14 Abs 1 lit b K-GtVG). -/
+    Anzeige am 16. Jänner ist zu spät; dafür kommt eine Verwaltungsübertretung in Betracht (§ 4 Abs 1 und § 14 Abs 1 lit b K-GtVG). -/
 theorem frage_kaernten_anzeige_zu_spaet :
     anzeigeRechtzeitig KGtVG.Vorsorge.fassungAb ⟨2026, 1, 16⟩ ⟨2026, 4, 15⟩ = .nein := by decide
 
@@ -27,7 +27,7 @@ theorem frage_kaernten_anzeige_zu_spaet :
     15. April weder untersagt noch festgestellt, dass keine Untersagungsgründe entgegenstehen. Dürfen Sie am 16. April
     ausbringen?
     **Antwort:** Ja, wenn für die GVO eine gentechnikrechtliche Zulassung vorliegt (§ 5 Abs 3 K-GtVG). Ist die
-    Zulassung nicht geklärt, ist es offen. Hat die Landesregierung vor dem 15. April auf der Amtstafel kundgemacht, dass
+    Zulassung nicht geklärt, ist es offen. Hat die Landesregierung bis zum 14. April auf der Amtstafel kundgemacht, dass
     ein Untersagungsbescheid zugestellt wird, dürfen Sie sich auf diesen Absatz nicht berufen. -/
 theorem frage_kaernten_ausbringen_nach_frist :
     beispielVerfahren.ausgang ⟨2026, 4, 16⟩ = .erlaubtNachAbs3 := by decide
