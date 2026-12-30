@@ -2,7 +2,7 @@
 titel: Steiermärkisches Geländefahrzeugegesetz: Inkrafttreten am „6. März 2103“ statt 2013
 bestimmung: § 16 Abs 5 Gesetz über die Verwendung von Kraftfahrzeugen im freien Gelände (Geländefahrzeugegesetz), Steiermark
 art: Jahreszahl (Schreibfehler im Landesgesetzblatt)
-issue: 0
+issue: 1562
 modul: AustrianLawLean/StmkGelaendefahrzeugG/Verwendung.lean
 kurz: Die Übergangsbestimmung nennt als Folgetag der Kundmachung den 6. März 2103; die Novelle wurde am 5. März 2013 kundgemacht. Der Fehler steht schon im Landesgesetzblatt. Praktisch hat er keine Folge, weil die betroffene Bestimmung mit 1. Jänner 2014 neu gefasst wurde.
 ---

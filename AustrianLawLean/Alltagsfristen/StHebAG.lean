@@ -62,7 +62,8 @@ theorem stmk_aufzug_kleingueter :
     AustrianLawLean.StmkHebAG.Pruefintervalle.rechtzeitig (.gueterNichtBetretbar true) ⟨2026, 8, 10⟩ ⟨2026, 8, 10⟩ = ja ∧
     AustrianLawLean.StmkHebAG.Pruefintervalle.rechtzeitig (.gueterNichtBetretbar true) ⟨2026, 8, 10⟩ ⟨2026, 8, 11⟩ = nein := by decide +kernel
 
-/-- Sicherheitsprüfung am 2. März 2026: hohes Risiko bis 3. März 2031 (2. März ist ein Sonntag), mittleres bis 2. März 2033. -/
+/-- Sicherheitsprüfung am 2. März 2026: hohes Risiko bis 2. März 2031 (ein Sonntag; der 3. März ist
+offen), mittleres bis 2. März 2033. -/
 theorem stmk_aufzug_nachruestung :
     dauer .nachruestungHoch = .jahre 5 ∧ dauer .nachruestungMittel = .jahre 7 ∧
     AustrianLawLean.StmkHebAG.Pruefintervalle.nachruestungRechtzeitig .hoch ⟨2026, 3, 2⟩ ⟨2031, 3, 2⟩ = ja ∧

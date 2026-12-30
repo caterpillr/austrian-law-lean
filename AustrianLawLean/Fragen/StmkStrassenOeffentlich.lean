@@ -47,7 +47,7 @@ theorem frage_auflassung : Traeger.auflassungGemeindestrasseZulaessig ja = nein 
     Grund besonders hängen?
     **Antwort:** Nein. Der Wert der besonderen Vorliebe bleibt außer Betracht, ebenso die Werterhöhung durch die neue Straße (§ 50 Abs 2
     des Steiermärkischen Landes-Straßenverwaltungsgesetzes). Halten Sie die Entschädigung für zu niedrig, rufen Sie binnen drei Monaten
-    das Landesgericht an. -/
+    ab der Rechtskraft des Enteignungsbescheides das Landesgericht an. -/
 theorem frage_vorliebe (wert vorliebe werterhoehung : Nat) :
     Enteignungsverfahren.massgeblicherWert (wert + vorliebe + werterhoehung) vorliebe werterhoehung = some wert :=
   Enteignungsverfahren.vorliebe_unerheblich _ _ _
