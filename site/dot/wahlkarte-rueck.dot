@@ -1,0 +1,32 @@
+digraph "Wahlkarte: zurück oder ins Wahllokal" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Wahlkarte: zurück oder ins Wahllokal"; labelloc=t; fontname="Helvetica";
+  "lokal" [label="Wollen Sie am Wahltag im\nWahllokal wählen (Karte noch\nnicht benützt)?", URL="docs/AustrianLawLean/NRWO/Wahlkarte.html#AustrianLawLean.NRWO.Wahlkarte.rechtzeitig", tooltip="Wollen Sie am Wahltag im Wahllokal wählen (Karte noch nicht benützt)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40250851/NOR40250851.html", fillcolor="#dbe9f7"];
+  "fertig" [label="Ist die Karte ausgefüllt,\nunterschrieben und zugeklebt?", URL="docs/AustrianLawLean/NRWO/Wahlkarte.html#AustrianLawLean.NRWO.Wahlkarte.rechtzeitig", tooltip="Ist die Karte ausgefüllt, unterschrieben und zugeklebt?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40250843/NOR40250843.html", fillcolor="#f2f2f2"];
+  "ausland-r" [label="Sind Sie gerade im Ausland?", URL="docs/AustrianLawLean/NRWO/Wahlkarte.html#AustrianLawLean.NRWO.Wahlkarte.rechtzeitig", tooltip="Sind Sie gerade im Ausland?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40250843/NOR40250843.html", fillcolor="#f2f2f2"];
+  "botschaft" [label="Geben Sie sie bei Botschaft,\nKonsulat oder österreichischer\nTruppe ab?", URL="docs/AustrianLawLean/NRWO/Wahlkarte.html#AustrianLawLean.NRWO.Wahlkarte.weiterleitungPflicht", tooltip="Geben Sie sie bei Botschaft, Konsulat oder österreichischer Truppe ab?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40250843/NOR40250843.html", fillcolor="#f2f2f2"];
+  "post" [label="Bringen Sie sie bis Samstag,\n9 Uhr, zur Post?\n(Sonntagswahl)", URL="docs/AustrianLawLean/NRWO/Wahlkarte.html#AustrianLawLean.NRWO.Wahlkarte.postZusage", tooltip="Bringen Sie sie bis Samstag, 9 Uhr, zur Post? (Sonntagswahl)", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40250843/NOR40250843.html", fillcolor="#f2f2f2"];
+  "r-lokal" [label="Karte unbenützt und\nAusweis mitnehmen. In\njedem Wahllokal für\nKartenwähler, während\nder Öffnungszeit.", URL="docs/AustrianLawLean/NRWO/Wahlkarte.html#AustrianLawLean.NRWO.Wahlkarte.rechtzeitig", tooltip="Karte unbenützt und Ausweis mitnehmen. In jedem Wahllokal für Kartenwähler, während der Öffnungszeit.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40250851/NOR40250851.html", fillcolor="#d0d0d0", peripheries=2];
+  "r-botschaft" [label="Vertretung: bis zum 6. Tag\nvor dem Wahltag abgeben\n(außerhalb EWR und Schweiz:\n9. Tag), Truppe: 6. Tag.\nSpäter nur, wenn es sich\nnoch ausgeht. Sonst selbst\nschicken: Ankunft 17 Uhr.", URL="docs/AustrianLawLean/NRWO/Wahlkarte.html#AustrianLawLean.NRWO.Wahlkarte.weiterleitungPflicht", tooltip="Vertretung: bis zum 6. Tag vor dem Wahltag abgeben (außerhalb EWR und Schweiz: 9. Tag), Truppe: 6. Tag. Später nur, wenn es sich noch ausgeht. Sonst selbst schicken: Ankunft 17 Uhr.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40250843/NOR40250843.html", fillcolor="#d0d0d0", peripheries=2];
+  "r-auslandpost" [label="Sofort per Post schicken.\nSie muss am Wahltag bis\n17 Uhr bei der Bezirks-\nwahlbehörde sein. Ein Über-\nbringer geht auch.", URL="docs/AustrianLawLean/NRWO/Wahlkarte.html#AustrianLawLean.NRWO.Wahlkarte.rechtzeitig", tooltip="Sofort per Post schicken. Sie muss am Wahltag bis 17 Uhr bei der Bezirks- wahlbehörde sein. Ein Über- bringer geht auch.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40250843/NOR40250843.html", fillcolor="#d0d0d0", peripheries=2];
+  "r-post" [label="Absenden. Es zählt das\nEinlangen: am Wahltag\nbis 17 Uhr bei der\nBezirkswahlbehörde, nicht\nder Poststempel.", URL="docs/AustrianLawLean/NRWO/Wahlkarte.html#AustrianLawLean.NRWO.Wahlkarte.postZusage", tooltip="Absenden. Es zählt das Einlangen: am Wahltag bis 17 Uhr bei der Bezirkswahlbehörde, nicht der Poststempel.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40250843/NOR40250843.html", fillcolor="#d0d0d0", peripheries=2];
+  "r-abgeben" [label="Selbst oder durch jemanden:\nbis Wahltag 17 Uhr zur\nzuständigen Bezirkswahl-\nbehörde, am Wahltag auch zu\njeder (8 bis 17 Uhr) oder in\nein Wahllokal. Post geht,\naber ohne Zusage.", URL="docs/AustrianLawLean/NRWO/Wahlkarte.html#AustrianLawLean.NRWO.Wahlkarte.rechtzeitig", tooltip="Selbst oder durch jemanden: bis Wahltag 17 Uhr zur zuständigen Bezirkswahl- behörde, am Wahltag auch zu jeder (8 bis 17 Uhr) oder in ein Wahllokal. Post geht, aber ohne Zusage.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40250843/NOR40250843.html", fillcolor="#d0d0d0", peripheries=2];
+  "r-unfertig" [label="Ins Wahllokal mit der Karte,\noder: Stimmzettel in das un-\nbeschriftete Kuvert, in die\nKarte, unterschreiben,\nzukleben, zurückschicken.\nSie muss am Wahltag bis\n17 Uhr dort sein.", URL="docs/AustrianLawLean/NRWO/Wahlkarte.html#AustrianLawLean.NRWO.Wahlkarte.rechtzeitig", tooltip="Ins Wahllokal mit der Karte, oder: Stimmzettel in das un- beschriftete Kuvert, in die Karte, unterschreiben, zukleben, zurückschicken. Sie muss am Wahltag bis 17 Uhr dort sein.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40250843/NOR40250843.html", fillcolor="#d0d0d0", peripheries=2];
+  "lokal" -> "r-lokal" [label="ja"];
+  "lokal" -> "fertig" [label="nein"];
+  "fertig" -> "ausland-r" [label="ja"];
+  "ausland-r" -> "botschaft" [label="ja"];
+  "botschaft" -> "r-botschaft" [label="ja"];
+  "botschaft" -> "r-auslandpost" [label="nein"];
+  "botschaft" -> "r-auslandpost" [label="unklar"];
+  "ausland-r" -> "post" [label="nein"];
+  "post" -> "r-post" [label="ja"];
+  "post" -> "r-abgeben" [label="nein"];
+  "post" -> "r-abgeben" [label="unklar"];
+  "ausland-r" -> "botschaft" [label="unklar"];
+  "fertig" -> "r-unfertig" [label="nein"];
+  "fertig" -> "r-unfertig" [label="unklar"];
+  "lokal" -> "fertig" [label="unklar"];
+}

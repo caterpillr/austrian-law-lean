@@ -1,0 +1,28 @@
+digraph "Wahlkarte: Bekomme ich eine?" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Wahlkarte: Bekomme ich eine?"; labelloc=t; fontname="Helvetica";
+  "verzeichnis" [label="Stehen Sie für diese Wahl im\nWählerverzeichnis einer Gemeinde?\n(auch aus dem Ausland)", URL="docs/AustrianLawLean/NRWO/Waehlerverzeichnis.html#AustrianLawLean.NRWO.Waehlerverzeichnis.berichtigungZulaessig", tooltip="Stehen Sie für diese Wahl im Wählerverzeichnis einer Gemeinde? (auch aus dem Ausland)", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40250834/NOR40250834.html", fillcolor="#dbe9f7"];
+  "verhindert" [label="Werden Sie am Wahltag voraus-\nsichtlich verhindert sein (z. B.\nverreist, Ausland, Arbeit,\nkrank, Haft)?", URL="docs/AustrianLawLean/NRWO/Wahlkarte.html#AustrianLawLean.NRWO.Wahlkarte.anspruch", tooltip="Werden Sie am Wahltag voraus- sichtlich verhindert sein (z. B. verreist, Ausland, Arbeit, krank, Haft)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40250833/NOR40250833.html", fillcolor="#f2f2f2"];
+  "vorbei" [label="Ist die Einsicht in das Wähler-\nverzeichnis schon vorbei (Kund-\nmachung der Gemeinde)?", URL="docs/AustrianLawLean/NRWO/Waehlerverzeichnis.html#AustrianLawLean.NRWO.Waehlerverzeichnis.berichtigungZulaessig", tooltip="Ist die Einsicht in das Wähler- verzeichnis schon vorbei (Kund- machung der Gemeinde)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40250824/NOR40250824.html", fillcolor="#f2f2f2"];
+  "aufliegt" [label="Liegt das Verzeichnis gerade\nzur Einsicht auf?", URL="docs/AustrianLawLean/NRWO/Waehlerverzeichnis.html#AustrianLawLean.NRWO.Waehlerverzeichnis.berichtigungZulaessig", tooltip="Liegt das Verzeichnis gerade zur Einsicht auf?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40250824/NOR40250824.html", fillcolor="#f2f2f2"];
+  "a-termine" [label="Weiter mit\nBild 2 (bis wann\nbeantragen).", URL="docs/AustrianLawLean/NRWO/Wahlkarte.html#AustrianLawLean.NRWO.Wahlkarte.antragRechtzeitig", tooltip="Weiter mit Bild 2 (bis wann beantragen).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40250834/NOR40250834.html", fillcolor="#d0d0d0", peripheries=2];
+  "a-kein" [label="Kein Anspruch auf\neine Karte: Wählen\nSie in Ihrem\nWahllokal.", URL="docs/AustrianLawLean/NRWO/Wahlkarte.html#AustrianLawLean.NRWO.Wahlkarte.anspruch", tooltip="Kein Anspruch auf eine Karte: Wählen Sie in Ihrem Wahllokal.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40250833/NOR40250833.html", fillcolor="#d0d0d0", peripheries=2];
+  "a-nicht" [label="Ohne Eintragung\nkeine Wahlkarte.\nLäuft schon ein\nVerfahren oder\ngibt es einen\noffenkundigen\nFehler (etwa\nSchreib- oder\nEDV-Fehler), bei\nder Gemeinde\nfragen.", URL="docs/AustrianLawLean/NRWO/Waehlerverzeichnis.html#AustrianLawLean.NRWO.Waehlerverzeichnis.berichtigungZulaessig", tooltip="Ohne Eintragung keine Wahlkarte. Läuft schon ein Verfahren oder gibt es einen offenkundigen Fehler (etwa Schreib- oder EDV-Fehler), bei der Gemeinde fragen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40250824/NOR40250824.html", fillcolor="#d0d0d0", peripheries=2];
+  "a-berichtigen" [label="Offen:\nBerichtigung bei\nder Gemeinde\nbeantragen. Sie\nmuss vor Ende der\nEinsicht dort\nsein, sonst keine\nWahlkarte.", URL="docs/AustrianLawLean/NRWO/Waehlerverzeichnis.html#AustrianLawLean.NRWO.Waehlerverzeichnis.berichtigungZulaessig", tooltip="Offen: Berichtigung bei der Gemeinde beantragen. Sie muss vor Ende der Einsicht dort sein, sonst keine Wahlkarte.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40188340/NOR40188340.html", fillcolor="#d0d0d0", peripheries=2];
+  "a-vor" [label="Offen: Jetzt bei\nder Gemeinde die\nEintragung in die\nWählerevidenz\nbeantragen. Sobald\ndas Verzeichnis\naufliegt:\nnachsehen.", URL="docs/AustrianLawLean/NRWO/Waehlerverzeichnis.html#AustrianLawLean.NRWO.Waehlerverzeichnis.berichtigungZulaessig", tooltip="Offen: Jetzt bei der Gemeinde die Eintragung in die Wählerevidenz beantragen. Sobald das Verzeichnis aufliegt: nachsehen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40250828/NOR40250828.html", fillcolor="#d0d0d0", peripheries=2];
+  "a-gemeinde" [label="Offen: Heute bei\nder Gemeinde\nfragen, ob Sie im\nVerzeichnis stehen\nund ob die\nEinsicht noch\nläuft. Berichtigen\ngeht nur vor deren\nEnde.", URL="docs/AustrianLawLean/NRWO/Waehlerverzeichnis.html#AustrianLawLean.NRWO.Waehlerverzeichnis.berichtigungZulaessig", tooltip="Offen: Heute bei der Gemeinde fragen, ob Sie im Verzeichnis stehen und ob die Einsicht noch läuft. Berichtigen geht nur vor deren Ende.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40250834/NOR40250834.html", fillcolor="#d0d0d0", peripheries=2];
+  "verzeichnis" -> "verhindert" [label="ja"];
+  "verhindert" -> "a-termine" [label="ja"];
+  "verhindert" -> "a-kein" [label="nein"];
+  "verhindert" -> "a-termine" [label="unklar"];
+  "verzeichnis" -> "vorbei" [label="nein"];
+  "vorbei" -> "a-nicht" [label="ja"];
+  "vorbei" -> "aufliegt" [label="nein"];
+  "aufliegt" -> "a-berichtigen" [label="ja"];
+  "aufliegt" -> "a-vor" [label="nein"];
+  "aufliegt" -> "a-berichtigen" [label="unklar"];
+  "vorbei" -> "a-gemeinde" [label="unklar"];
+  "verzeichnis" -> "a-gemeinde" [label="unklar"];
+}

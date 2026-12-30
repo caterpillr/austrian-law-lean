@@ -1,0 +1,27 @@
+digraph "Wahlkarte: nicht ins Wahllokal" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Wahlkarte: nicht ins Wahllokal"; labelloc=t; fontname="Helvetica";
+  "ausland" [label="Sind Sie am Wahltag\nim Ausland?", URL="docs/AustrianLawLean/NRWO/Wahlkarte.html#AustrianLawLean.NRWO.Wahlkarte.antragRechtzeitig", tooltip="Sind Sie am Wahltag im Ausland?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40250834/NOR40250834.html", fillcolor="#dbe9f7"];
+  "einrichtung" [label="Sind Sie in einem Spital,\nPflegeheim, Wohnheim oder\nin Haft?", URL="docs/AustrianLawLean/NRWO/Wahlkarte.html#AustrianLawLean.NRWO.Wahlkarte.anspruch", tooltip="Sind Sie in einem Spital, Pflegeheim, Wohnheim oder in Haft?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40250854/NOR40250854.html", fillcolor="#f2f2f2"];
+  "anstaltslokal" [label="Gibt es dort ein eigenes\nWahllokal (besonderer\nSprengel)?", URL="docs/AustrianLawLean/NRWO/Wahlkarte.html#AustrianLawLean.NRWO.Wahlkarte.anspruch", tooltip="Gibt es dort ein eigenes Wahllokal (besonderer Sprengel)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40250854/NOR40250854.html", fillcolor="#f2f2f2"];
+  "gebunden" [label="Ist Ihnen der Weg ins Wahllokal\nunmöglich (Mobilität aus\nKrankheit, Alter oder anderem\nGrund eingeschränkt, Haft)?", URL="docs/AustrianLawLean/NRWO/Wahlkarte.html#AustrianLawLean.NRWO.Wahlkarte.anspruch", tooltip="Ist Ihnen der Weg ins Wahllokal unmöglich (Mobilität aus Krankheit, Alter oder anderem Grund eingeschränkt, Haft)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40250833/NOR40250833.html", fillcolor="#f2f2f2"];
+  "o-ausland" [label="Wahlkarte beantragen\n(Fristen: Bild 2), auch\nüber die Botschaft. Stimme:\nBriefwahl, Ankunft Wahltag\n17 Uhr (Bild 6). Für Aus-\nlandsösterreicher auch\nDauerantrag möglich.", URL="docs/AustrianLawLean/NRWO/Wahlkarte.html#AustrianLawLean.NRWO.Wahlkarte.antragRechtzeitig", tooltip="Wahlkarte beantragen (Fristen: Bild 2), auch über die Botschaft. Stimme: Briefwahl, Ankunft Wahltag 17 Uhr (Bild 6). Für Aus- landsösterreicher auch Dauerantrag möglich.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40250834/NOR40250834.html", fillcolor="#d0d0d0", peripheries=2];
+  "o-anstalt" [label="Dort wählen; wer mobil ist,\nmuss hin, zu Bettlägerigen\nkann die Behörde kommen.\nNicht in diesem Sprengel\neingetragen (auch bei glei-\ncher Gemeinde): Wahlkarte\n(Bild 2).", URL="docs/AustrianLawLean/NRWO/Wahlkarte.html#AustrianLawLean.NRWO.Wahlkarte.anspruch", tooltip="Dort wählen; wer mobil ist, muss hin, zu Bettlägerigen kann die Behörde kommen. Nicht in diesem Sprengel eingetragen (auch bei glei- cher Gemeinde): Wahlkarte (Bild 2).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40250854/NOR40250854.html", fillcolor="#d0d0d0", peripheries=2];
+  "o-besuch" [label="Wahlkarte beantragen (Bild 2),\num Besuch der besonderen\nWahlbehörde ersuchen, Räume\nangeben. Nur das Ersuchen\ngeht nachträglich bis Freitag\n12 Uhr. In Haft: Bestätigung\nbeilegen. Fällt der Grund\nweg: Gemeinde verständigen.", URL="docs/AustrianLawLean/NRWO/Wahlkarte.html#AustrianLawLean.NRWO.Wahlkarte.anspruch", tooltip="Wahlkarte beantragen (Bild 2), um Besuch der besonderen Wahlbehörde ersuchen, Räume angeben. Nur das Ersuchen geht nachträglich bis Freitag 12 Uhr. In Haft: Bestätigung beilegen. Fällt der Grund weg: Gemeinde verständigen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40250833/NOR40250833.html", fillcolor="#d0d0d0", peripheries=2];
+  "o-gewoehnlich" [label="Wahlkarte wie\nüblich: Bild 1 und 2.", URL="docs/AustrianLawLean/NRWO/Wahlkarte.html#AustrianLawLean.NRWO.Wahlkarte.anspruch", tooltip="Wahlkarte wie üblich: Bild 1 und 2.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40250834/NOR40250834.html", fillcolor="#d0d0d0", peripheries=2];
+  "o-fragen" [label="Offen: Leitung und Gemeinde\nfragen. Sonst Wahlkarte\nbeantragen (Fristen: Bild 2)\nund um Besuch der besonderen\nWahlbehörde ersuchen. In\nHaft: Bestätigung der\nUnterbringung beilegen.", URL="docs/AustrianLawLean/NRWO/Wahlkarte.html#AustrianLawLean.NRWO.Wahlkarte.anspruch", tooltip="Offen: Leitung und Gemeinde fragen. Sonst Wahlkarte beantragen (Fristen: Bild 2) und um Besuch der besonderen Wahlbehörde ersuchen. In Haft: Bestätigung der Unterbringung beilegen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40250854/NOR40250854.html", fillcolor="#d0d0d0", peripheries=2];
+  "ausland" -> "o-ausland" [label="ja"];
+  "ausland" -> "einrichtung" [label="nein"];
+  "einrichtung" -> "anstaltslokal" [label="ja"];
+  "anstaltslokal" -> "o-anstalt" [label="ja"];
+  "anstaltslokal" -> "gebunden" [label="nein"];
+  "gebunden" -> "o-besuch" [label="ja"];
+  "gebunden" -> "o-gewoehnlich" [label="nein"];
+  "gebunden" -> "o-besuch" [label="unklar"];
+  "anstaltslokal" -> "o-fragen" [label="unklar"];
+  "einrichtung" -> "gebunden" [label="nein"];
+  "einrichtung" -> "o-fragen" [label="unklar"];
+  "ausland" -> "o-ausland" [label="unklar"];
+}

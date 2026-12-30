@@ -1,0 +1,32 @@
+digraph "Demonstration: anzeigen?" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Demonstration: anzeigen?"; labelloc=t; fontname="Helvetica";
+  "veranstalter" [label="Laden Sie ein, organisieren\noder führen Sie, oder treten\nSie als Veranstalter auf?", URL="docs/AustrianLawLean/VersG/Anzeige.html#AustrianLawLean.VersG.Anzeige.pflicht", tooltip="Laden Sie ein, organisieren oder führen Sie, oder treten Sie als Veranstalter auf?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40193087/NOR40193087.html", fillcolor="#dbe9f7"];
+  "versammlung" [label="Kommen mehrere Menschen, um\ngemeinsam zu wirken (Demo,\nKundgebung, Diskussion)? Nur\nFlugblätter oder Infostand: nein", URL="docs/AustrianLawLean/VersG/Begriff.html#AustrianLawLean.VersG.Begriff.einordnen", tooltip="Kommen mehrere Menschen, um gemeinsam zu wirken (Demo, Kundgebung, Diskussion)? Nur Flugblätter oder Infostand: nein", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40193087/NOR40193087.html", fillcolor="#f2f2f2"];
+  "geladen" [label="Kommen nur persönlich\nEingeladene, und Sie lassen\nsonst niemanden hinein?", URL="docs/AustrianLawLean/VersG/Anzeige.html#AustrianLawLean.VersG.Anzeige.pflicht", tooltip="Kommen nur persönlich Eingeladene, und Sie lassen sonst niemanden hinein?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40193087/NOR40193087.html", fillcolor="#f2f2f2"];
+  "wahlbesprechung" [label="Wahlgespräch oder Treffen mit\nAbgeordneten, während eine Wahl\nausgeschrieben ist, nicht unter\nfreiem Himmel?", URL="docs/AustrianLawLean/VersG/Anzeige.html#AustrianLawLean.VersG.Anzeige.pflicht", tooltip="Wahlgespräch oder Treffen mit Abgeordneten, während eine Wahl ausgeschrieben ist, nicht unter freiem Himmel?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12004655/NOR12004655.html", fillcolor="#f2f2f2"];
+  "brauchtum" [label="Hochzeitszug, Begräbnis,\nProzession, Wallfahrt, erlaubter\nGottesdienst, Brauchtumsfest\noder öffentliche Belustigung,\nin der hergebrachten Art?", URL="docs/AustrianLawLean/VersG/Anzeige.html#AustrianLawLean.VersG.Anzeige.pflicht", tooltip="Hochzeitszug, Begräbnis, Prozession, Wallfahrt, erlaubter Gottesdienst, Brauchtumsfest oder öffentliche Belustigung, in der hergebrachten Art?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12004656/NOR12004656.html", fillcolor="#f2f2f2"];
+  "a-gaeste" [label="Keine Anzeige. Bannmeile,\nVermummungsverbot, Auf-\nlösung u. a. gelten trotz-\ndem (Bild 3 bis 5). Auf der\nStraße im Freien: 3 Tage\nvorher melden (StVO).", URL="docs/AustrianLawLean/VersG/Anzeige.html#AustrianLawLean.VersG.Anzeige.pflicht", tooltip="Keine Anzeige. Bannmeile, Vermummungsverbot, Auf- lösung u. a. gelten trotz- dem (Bild 3 bis 5). Auf der Straße im Freien: 3 Tage vorher melden (StVO).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40193087/NOR40193087.html", fillcolor="#d0d0d0", peripheries=2];
+  "a-wahl" [label="Das Versammlungsgesetz\ngilt dafür nicht: Wahl-\ngespräche während einer\nausgeschriebenen Wahl\nsind ausgenommen.", URL="docs/AustrianLawLean/VersG/Anzeige.html#AustrianLawLean.VersG.Anzeige.pflicht", tooltip="Das Versammlungsgesetz gilt dafür nicht: Wahl- gespräche während einer ausgeschriebenen Wahl sind ausgenommen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12004655/NOR12004655.html", fillcolor="#d0d0d0", peripheries=2];
+  "a-brauch" [label="Das Versammlungsgesetz\ngilt dafür nicht. Auf der\nStraße: 3 Tage vorher melden\n(StVO), beim Begräbnis die\nBestattung 24 Stunden.", URL="docs/AustrianLawLean/VersG/Anzeige.html#AustrianLawLean.VersG.Anzeige.pflicht", tooltip="Das Versammlungsgesetz gilt dafür nicht. Auf der Straße: 3 Tage vorher melden (StVO), beim Begräbnis die Bestattung 24 Stunden.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12004656/NOR12004656.html", fillcolor="#d0d0d0", peripheries=2];
+  "a-weiter" [label="Anzeigen: weiter mit\nBild 2.", URL="docs/AustrianLawLean/VersG/Anzeige.html#AustrianLawLean.VersG.Anzeige.pflicht", tooltip="Anzeigen: weiter mit Bild 2.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40193087/NOR40193087.html", fillcolor="#d0d0d0", peripheries=2];
+  "a-keine" [label="Keine Anzeige nach dem\nVersammlungsgesetz. Auf\nStraßen kann eine Bewilli-\ngung nötig sein (Stand,\nAufbauten).", URL="docs/AustrianLawLean/VersG/Anzeige.html#AustrianLawLean.VersG.Anzeige.pflicht", tooltip="Keine Anzeige nach dem Versammlungsgesetz. Auf Straßen kann eine Bewilli- gung nötig sein (Stand, Aufbauten).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40193087/NOR40193087.html", fillcolor="#d0d0d0", peripheries=2];
+  "a-teilnehmer" [label="Sie müssen nichts an-\nzeigen. Wer nur an einer\nnicht angezeigten Ver-\nsammlung teilnimmt, wird\ndafür nicht bestraft. Bei\nAuflösung sofort weg\n(Bild 5).", URL="docs/AustrianLawLean/VersG/Anzeige.html#AustrianLawLean.VersG.Anzeige.pflicht", tooltip="Sie müssen nichts an- zeigen. Wer nur an einer nicht angezeigten Ver- sammlung teilnimmt, wird dafür nicht bestraft. Bei Auflösung sofort weg (Bild 5).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40193087/NOR40193087.html", fillcolor="#d0d0d0", peripheries=2];
+  "veranstalter" -> "versammlung" [label="ja"];
+  "versammlung" -> "geladen" [label="ja"];
+  "geladen" -> "a-gaeste" [label="ja"];
+  "geladen" -> "wahlbesprechung" [label="nein"];
+  "wahlbesprechung" -> "a-wahl" [label="ja"];
+  "wahlbesprechung" -> "brauchtum" [label="nein"];
+  "brauchtum" -> "a-brauch" [label="ja"];
+  "brauchtum" -> "a-weiter" [label="nein"];
+  "brauchtum" -> "a-weiter" [label="unklar"];
+  "wahlbesprechung" -> "brauchtum" [label="unklar"];
+  "geladen" -> "wahlbesprechung" [label="unklar"];
+  "versammlung" -> "a-keine" [label="nein"];
+  "versammlung" -> "geladen" [label="unklar"];
+  "veranstalter" -> "a-teilnehmer" [label="nein"];
+  "veranstalter" -> "a-weiter" [label="unklar"];
+}
