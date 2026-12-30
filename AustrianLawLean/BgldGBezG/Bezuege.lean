@@ -54,27 +54,9 @@ Keine.
 
 @nicht-modelliert 10000510/p25: Einwohnerzahl ist eine Eingabe; Stichtag, Veröffentlichung und Wirkung nach zwei Jahren sind Verfahren der Statistik und nicht geprüft.
 @nicht-modelliert 10000510/p33: Inkrafttreten und Übergangsbestimmungen; vom Stichtag 1. Jänner 2023 (§§ 6, 10, 11, 17) ist nur der des § 6 als Stichtagsfunktion umgesetzt (Geltungsbeginn unten).
-* § 25b: Zuschlag von 25 % bei hauptberuflicher Ausübung, Erklärung (vier Wochen), Mandatsbezug und die Einkünfte-Schranke des Abs 2 Satz 2 bleiben für ein späteres Paket; der Zuschlag gilt nach dem Wortlaut nur für § 6, nicht für §§ 11 und 17.
-* § 26: Pensionsversicherungsbeitrag nach Geburtsjahr (12,55 %, Tabelle Abs 1a) mit Beitragsgrundlage nach §§ 45, 54 ASVG (Höchstbeitragsgrundlage), Ausnahme für pensionsversicherungsfreie Organe (Abs 2) und Stichtag 2013; für ein späteres Paket.
-* § 27: Anrechnungsbetrag (22,8 % bzw. 23,6 %, Sonderregel für Monate mit 11,75 %-Beitrag), Zuständigkeit und Zahlungstermine; für ein späteres Paket.
-* § 9: Obergrenzen „bis zur Höhe“ und das Ermessen des Gemeinderats (Wertung), für ein späteres Paket.
-* § 5: Auszahlung, Rundung des Nettobetrags auf 10 Cent und Fälligkeit am Arbeitstag.
-* § 3: Anfall, Teilmonat (ein Dreißigstel je Tag), Tod und Doppelbezug.
+* §§ 3, 5, 9, 12 bis 16, 18 bis 21, 24, 25a bis 25c: modelliert in `AustrianLawLean.BgldGBezG.monatsBezug` und den Nachbarn (Modul `BgldGBezG/Nebenansprueche.lean`).
+* §§ 26, 27, 29: modelliert im Modul `BgldGBezG/Pension.lean`; vor 2013 keine Antwort (§ 35 Abs 1).
 * § 23: Reisekosten und Kilometergeld (Verweis auf das Reisegebührenrecht der Gemeindebeamten).
-* § 24: Ruhen der Bezüge nach mehr als zweimonatiger Verhinderung.
-* § 25a: Bezugskürzung bei Ruhebezügen des Bundes, der Länder und der Kommission.
-* § 25c: Bezugsfortzahlung (75 %, Dauer, Abzug von Einkünften).
-* § 29: Freiwillige Pensionsvorsorge (Bürgermeister, zehn Elftel).
-* § 35: Übergangsbestimmungen zur Novelle 2013 (Anrechnung vor 2013).
-* § 12: Vizebürgermeister in Eisenstadt; für ein späteres Paket.
-* § 13: übrige Stadtsenatsmitglieder in Eisenstadt; für ein späteres Paket.
-* § 14: besondere Aufgaben in Eisenstadt (Obergrenze, Ermessen); für ein späteres Paket.
-* § 15: sonstige Gemeinderatsmitglieder in Eisenstadt (Obergrenze, Ermessen); für ein späteres Paket.
-* § 16: Stadtbezirksvorsteher in Eisenstadt (Obergrenze, Ermessen); für ein späteres Paket.
-* § 18: Vizebürgermeister in Rust; für ein späteres Paket.
-* § 19: übrige Stadtsenatsmitglieder in Rust; für ein späteres Paket.
-* § 20: besondere Aufgaben in Rust (Obergrenze, Ermessen); für ein späteres Paket.
-* § 21: sonstige Gemeinderatsmitglieder in Rust (Obergrenze, Ermessen); für ein späteres Paket.
 * § 28: Anrechnung als Beitragsmonate (Zählung, keine Rechnung).
 * § 30: Verfahren (Bescheid des Gemeinderats); keine Rechnung.
 * § 30a: Verzicht auf Bezüge und Sitzungsgelder; er ändert den ausgezahlten Betrag. Ob jemand nach einem Verzicht Sitzungsgeld nach § 22 erhält, lässt der Text offen (`erhaeltBezug` ist Eingabe).
