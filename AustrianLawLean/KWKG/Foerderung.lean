@@ -1,0 +1,200 @@
+import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.Datum
+
+/-!
+# KWK-Gesetz: Investitionszuschuss, erneuerte Anlagen und Fristen (§§ 2, 5, 11, 13 KWK-Gesetz)
+
+Fassung: RIS, Gesetzesnummer 20005916, geltende Fassung am 30. Dezember 2026. § 2 `NOR40164186` (seit 1. 2. 2015),
+§ 5 `NOR40164189` (seit 1. 2. 2015), § 11 `NOR40164197` (seit 1. 2. 2015), § 13 `NOR40230506` (seit 8. 1. 2021).
+
+Zitate:
+* **§ 2 KWK-Gesetz:** „Gegenstand dieses Gesetzes ist die Förderung neuer hocheffizienter KWK-Anlagen durch
+  Investitionszuschüsse, soweit diese Anlagen nicht bereits durch andere staatliche Mittel gefördert werden.“
+* **§ 5 Abs 1 Z 8 KWK-Gesetz:** „erneuerte KWK-Anlagen“ sind jene, „deren Kosten der Erneuerung mindestens 50% der Kosten
+  einer Neuinvestition der Gesamtanlage (inklusive Baukörper, exklusive Grundstückskosten) betragen“.
+* **§ 11 Abs 4 KWK-Gesetz:** „Bei Anlagen, die gemäß § 7 in der Fassung des Bundesgesetzes BGBl. I Nr. 13/2009 eine
+  Zusicherung des Investitionszuschusses erhalten haben, gilt der Antrag auf Investitionszuschuss als zurückgezogen und
+  die Zusicherung des Investitionszuschusses als verfallen, wenn die Anlage nicht innerhalb von vier Jahren nach
+  Zusicherung des Investitionszuschusses durch den Bundesminister für Wissenschaft, Forschung und Wirtschaft in Betrieb
+  genommen wird.“ „Diese Frist kann von der Abwicklungsstelle für die Gewährung von Investitionszuschüssen einmal um
+  weitere zwei Jahre verlängert werden, wenn besonders berücksichtigungswürdige Gründe vorliegen.“
+* **§ 13 Abs 4 KWK-Gesetz:** „§ 7 ist auf Förderungen, die bis zum 31. Dezember 2020 gewährt werden, weiterhin
+  anwendbar.“
+
+Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
+
+## Geltungsbeginn
+
+Die Fassungen von §§ 2, 5 und 11 gelten seit 1. 2. 2015, § 13 Abs 4 seit 8. 1. 2021. `verfallenAm` gilt für den
+Beurteilungstag: vor dem 1. 2. 2015 antwortet die Funktion `none`; die Fassung davor ist nicht gelesen. `paragraph7Am`
+antwortet vor dem 8. 1. 2021 mit `none`. Die Hemmung nach den COVID-19-Gesetzen (2020-03-22 bis 2020-04-30,
+COVID-19-VwBG, 1. COVID-19-JuBG) ist nicht geprüft: § 11 Abs 4 ist eine Frist des materiellen Rechts (Inbetriebnahme),
+keine Verfahrensfrist; ein Fristende in diesem Zeitraum ist deshalb als offen zu behandeln und hier nicht entschieden.
+
+## Rechtsprechung
+
+Keine. Suche im RIS nach dem Gesetzestitel (Vwgh, Lvwg, Vfgh, Rechtssätze aller Gerichte) sowie nach § 5, § 8 und § 11
+ohne Treffer; Entscheidungstexte für Vwgh ohne Treffer (Stand 30. 12. 2026, `state/topics/energie-bund-1/INDEX.md`).
+
+## Befunde
+
+* **Nach 2020 gibt es keinen Zuschuss nach diesem Gesetz mehr (`rahmenFuerGewaehrung`):** § 7 ist mit 31. 12. 2020 außer
+  Kraft (§ 13 Abs 4). `rahmen` allein prüft nur Anlage, Effizienz und Nichtförderung; ob § 7 für die Bewilligung noch
+  greift, entscheidet das Datum der Gewährung.
+* **Zusicherungen anderer Fassungen fallen nicht unter § 11 Abs 4 (`verfallen`):** Die Regel gilt nur für Zusicherungen
+  nach § 7 in der Fassung von 2009. Für alle anderen sagt § 11 Abs 4 nichts: `none` (nicht geregelt), nicht `nein`.
+* **Vier Jahre eingehalten ist sicher nicht verfallen (`verfallen_nicht_bis_vier_jahre`):** Bis zum Jahrestag `nein`.
+  Danach hängt es an Verlängerung und Verschiebung: Der Jahrestag kann auf einen Samstag, Sonntag oder Feiertag fallen,
+  und § 903 ABGB könnte das Ende verschieben (Eingabe `verschiebung` in Tagen). Innerhalb dieses Spielraums bleibt es
+  `offen`, danach `ja` (`kwk_beispiel_verschiebung`).
+* **Die Verlängerung ist eine Wertung:** „besonders berücksichtigungswürdige Gründe“ sind ein Ermessen der
+  Abwicklungsstelle; das Modell nimmt sie als Eingabe mit dem Wert `offen` an, nie als `ja`.
+* **Erneuert nur bei mindestens halber Neuinvestition (`erneuert50_grenze`):** Genau 50 % genügen; ganzzahlig:
+  Neuinvestition ≤ 2 · Erneuerung. Mehr Erneuerungskosten machen die Anlage nie weniger erneuert (`erneuert50_monoton`).
+
+**Annahmen:** (1) Die Zusicherung ist das Datum, mit dem der Bundesminister sie erteilt hat (Eingabe). (2) Der Jahrestag
+ist das Fristende (`Datum.plusJahre`). (3) Der spätestmögliche Endtag nach einer Verschiebung ist Eingabe in Tagen; das
+Modell kennt keinen Feiertagskalender. (4) Kosten in Cent; Erneuerung und Neuinvestition ohne Grundstückskosten.
+(5) Lesart zu § 2: Die Eingabe `neu` gilt für neue und erneuerte Anlagen (§ 5 Abs 1 Z 6 und Z 8); bestehende Anlagen
+ohne Erneuerung sind nicht gefördert (`neu = nein`). Das folgt nicht aus dem Wortlaut von § 2 allein, sondern aus § 4
+(Erneuerung) und § 8 Abs 1 („bestehender, neuer oder erneuerter“); deshalb ist es eine Lesart.
+
+## Nicht modelliert
+
+* § 5 Abs 1 Z 6 und Z 8 mit dem Stichtag des Inkrafttretens der KWK-Novelle 2014 (BGBl. I Nr. 72/2014) und dem
+  Baubeginn: Der Text nennt kein Datum, § 13 Abs 2 lässt es von der Genehmigung durch die Kommission abhängen. Der
+  Baubeginn und die Einstufung neu oder erneuert stehen in der Eingabe `neu`; `erneuert50` prüft nur die Kosten.
+* § 5 Abs 1 Z 8 Halbsatz 2 (thermische Kraftwerksanlagen, denen Anlagenteile zur Auskopplung von Wärme neu hinzugefügt
+  werden): Die Einstufung als Erneuerung bleibt Eingabe.
+* § 7 und § 10 (am 31. 12. 2020 außer Kraft): Wortlaut nicht in der Fassung; nur die Weitergeltung nach § 13 Abs 4.
+* § 9 (Abwicklung durch die Abwicklungsstelle, Energiebeirat), § 11 Abs 1 bis 3 (anhängige Verfahren, Verträge,
+  Kontingente), § 12 (EU-Herkunftszertifikate), § 12a (COVID-19: Verlängerung von Fristen nach § 7 Abs 6; die Fristen
+  stehen in dem nicht mehr geltenden § 7 und sind nicht modelliert).
+* § 12 Abs 2: Zertifikate, keine Rechtsfolge für einen Förderwerber.
+* § 3, § 4, § 6, § 14: Umsetzungsakte, Ziele, Verweisungen, Vollziehung.
+
+Keine Rechtsauskunft. Siehe README.
+-/
+
+-- Modultabelle: §§ 2, 5 Abs 1 Z 8, 11 Abs 4, 13 Abs 4 KWK-Gesetz | `rahmen`, `verfallen_nicht_bis_vier_jahre`, `erneuert50_grenze`
+
+namespace AustrianLawLean.KWKG.Foerderung
+
+open AustrianLawLean.Grundlagen
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
+
+/-- § 5 Abs 1 Z 8: erneuerte Anlage, wenn die Kosten der Erneuerung mindestens die Hälfte der Neuinvestition betragen
+    (ganzzahlig: Neuinvestition ≤ 2 · Erneuerung; Beträge in Cent). Die Neuinvestition ist größer als null (Eingabe). -/
+def erneuert50 (erneuerungCent neuinvestCent : Nat) : Bool :=
+  neuinvestCent ≤ 2 * erneuerungCent
+
+/-- § 11 Abs 4 für eine Zusicherung. `unter2009`: Eingabe, ob die Zusicherung nach § 7 Fassung BGBl. I Nr. 13/2009
+    erteilt wurde. `nein`: die Regel gilt nicht, `none` (nicht geregelt). Sonst `nein` (nicht verfallen), `ja`
+    (verfallen) oder `offen`. Ein Ende am Jahrestag selbst oder davor ist `nein`. Mit Verlängerung (`verl = ja`) gilt
+    das Ende nach sechs Jahren, ohne Verlängerung nach vier. `verschiebung` (Tage, Eingabe) ist das Spiel für § 903 ABGB:
+    innerhalb davon `offen`. -/
+def verfallen (zusicherung inbetrieb : Datum) (verl unter2009 : Wertung) (verschiebung : Nat) : Option Wertung :=
+  let e4 := zusicherung.plusJahre 4
+  let e6 := zusicherung.plusJahre 6
+  let r : Wertung :=
+    if Datum.le inbetrieb e4 then .nein
+    else match verl with
+      | .ja =>
+        if Datum.le inbetrieb e6 then .nein
+        else if Datum.le inbetrieb (e6.plusTage verschiebung) then .offen
+        else .ja
+      | .nein =>
+        if Datum.le inbetrieb (e4.plusTage verschiebung) then .offen
+        else .ja
+      | .offen =>
+        if Datum.le inbetrieb (e4.plusTage verschiebung) then .offen
+        else if Datum.le inbetrieb (e6.plusTage verschiebung) then .offen
+        else .ja
+  match unter2009 with
+  | .nein => none
+  | .ja => some r
+  | .offen => some (if r = .nein then .nein else .offen)
+
+/-- Geltungsbeginn der Fassung von § 11 Abs 4 (§§ 2, 5, 11: seit 1. 2. 2015). -/
+def geltungsbeginn : Datum := ⟨2015, 2, 1⟩
+
+/-- Die Fassung von § 11 Abs 4 gilt für den Beurteilungstag `beurteilung` ab 1. 2. 2015; davor `none`. -/
+def verfallenAm (beurteilung zusicherung inbetrieb : Datum) (verl unter2009 : Wertung) (verschiebung : Nat) :
+    Option (Option Wertung) :=
+  if beurteilung.lt geltungsbeginn then none
+  else some (verfallen zusicherung inbetrieb verl unter2009 verschiebung)
+
+/-- § 13 Abs 4: auf Förderungen, die bis zum 31. 12. 2020 gewährt wurden, bleibt § 7 (alte Fassung) anwendbar. -/
+def paragraph7 (gewaehrt : Datum) : Wertung :=
+  if Datum.le gewaehrt ⟨2020, 12, 31⟩ then .ja else .nein
+
+/-- Die Fassung von § 13 Abs 4 gilt ab 8. 1. 2021; davor `none`. -/
+def paragraph7Am (s : Datum) (gewaehrt : Datum) : Option Wertung :=
+  if s.lt ⟨2021, 1, 8⟩ then none else some (paragraph7 gewaehrt)
+
+/-- § 2 mit § 5 Abs 1 Z 8 (`neu`: neue oder erneuerte Anlage), § 8 (`effizienz`) und der Nichtförderung
+    (`anderweitig` ja: ganz anderweitig gefördert). Alle drei müssen gelten. Sagt nichts zu § 7 (siehe
+    `rahmenFuerGewaehrung`). -/
+def rahmen (neu effizienz anderweitig : Wertung) : Wertung :=
+  Wertung.und (Wertung.und neu effizienz) (Wertung.nicht anderweitig)
+
+/-- Der Rahmen für eine am Tag `gewaehrt` bewilligte Förderung: nach dem 31. 12. 2020 `nein` (§ 7 außer Kraft),
+    sonst `rahmen`. -/
+def rahmenFuerGewaehrung (gewaehrt : Datum) (neu effizienz anderweitig : Wertung) : Wertung :=
+  Wertung.und (paragraph7 gewaehrt) (rahmen neu effizienz anderweitig)
+
+theorem erneuert50_grenze :
+    erneuert50 50 100 = true ∧ erneuert50 4999 10000 = false ∧ erneuert50 5000 10000 = true := by
+  decide
+
+theorem erneuert50_monoton (e e' n : Nat) (h : e ≤ e') (hn : erneuert50 e n = true) :
+    erneuert50 e' n = true := by
+  simp only [erneuert50, decide_eq_true_eq] at hn ⊢
+  omega
+
+/-- Geht die Anlage bis zum Jahrestag in Betrieb, ist die Zusicherung nicht verfallen; die Verlängerung und die
+    Verschiebung spielen dann keine Rolle. -/
+theorem verfallen_nicht_bis_vier_jahre (z inb : Datum) (verl unter2009 : Wertung) (v : Nat)
+    (h : Datum.le inb (z.plusJahre 4) = true) :
+    verfallen z inb verl unter2009 v = if unter2009 = .nein then none else some .nein := by
+  cases unter2009 <;> simp [verfallen, h]
+
+/-- Beispiel Verschiebung: Zusicherung am 1. 3. 2010, Jahrestag 1. 3. 2014 (ein Samstag), Verschiebung 2 Tage (Eingabe).
+    Am Jahrestag `nein`; am Sonntag und am Montag (Ende der Verschiebung) `offen`; ab 4. 3. 2014 `ja`
+    (Zusicherung nach der Fassung 2009, keine Verlängerung). -/
+theorem kwk_beispiel_verschiebung :
+    verfallen ⟨2010, 3, 1⟩ ⟨2014, 3, 1⟩ .nein .ja 2 = some .nein ∧
+    verfallen ⟨2010, 3, 1⟩ ⟨2014, 3, 2⟩ .nein .ja 2 = some .offen ∧
+    verfallen ⟨2010, 3, 1⟩ ⟨2014, 3, 3⟩ .nein .ja 2 = some .offen ∧
+    verfallen ⟨2010, 3, 1⟩ ⟨2014, 3, 4⟩ .nein .ja 2 = some .ja := by
+  decide
+
+/-- Verlängerung um zwei Jahre (Eingabe `ja`): bis zum Jahrestag nach sechs Jahren (1. 3. 2016 nach 2010) `nein`. -/
+theorem kwk_beispiel_verlaengerung :
+    verfallen ⟨2010, 3, 1⟩ ⟨2015, 1, 1⟩ .ja .ja 0 = some .nein ∧
+    verfallen ⟨2010, 3, 1⟩ ⟨2016, 3, 1⟩ .ja .ja 0 = some .nein ∧
+    verfallen ⟨2010, 3, 1⟩ ⟨2016, 3, 2⟩ .ja .ja 0 = some .ja := by
+  decide
+
+/-- Zusicherung nicht nach der Fassung 2009: keine Regel, `none` (nicht geregelt), auch bei spätem Betrieb. -/
+theorem kwk_beispiel_nicht_geregelt :
+    verfallen ⟨2016, 3, 1⟩ ⟨2030, 1, 1⟩ .nein .nein 0 = none := by
+  decide
+
+theorem kwk_beispiel_paragraph7 :
+    paragraph7 ⟨2020, 12, 31⟩ = .ja ∧ paragraph7 ⟨2021, 1, 1⟩ = .nein := by
+  decide
+
+/-- Ein feststehendes `nein` schlägt ein offenes: Effizienz nein, neu offen, nicht anderweitig gefördert: `nein`.
+    Eine ganz anderweitig geförderte Anlage (anderweitig `ja`) bekommt keinen Zuschuss nach § 2: `nein`. -/
+theorem rahmen_nein_schlaegt_offen :
+    rahmen .offen .nein .nein = .nein ∧ rahmen .ja .ja .ja = .nein ∧ rahmen .ja .ja .nein = .ja := by
+  decide
+
+/-- Nach dem 31. 12. 2020 gibt es keinen Zuschuss mehr, auch bei sonst erfüllten Voraussetzungen. -/
+theorem kwk_beispiel_nach_2020 :
+    rahmenFuerGewaehrung ⟨2026, 12, 30⟩ .ja .ja .nein = .nein ∧
+    rahmenFuerGewaehrung ⟨2020, 6, 1⟩ .ja .ja .nein = .ja := by
+  decide
+
+end AustrianLawLean.KWKG.Foerderung
