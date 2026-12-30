@@ -46,7 +46,7 @@ Haus geht, Grunderwerbsteuer und Einkommensteuer.
   (`erbe_grunderwerbsteuer`).
 * **Verkauf des Erben.** Verkauft Lena das Haus, wird auf den Anschaffungszeitpunkt der Mutter
   abgestellt (§ 30 Abs 1 EStG, VwGH Ra 2022/13/0086): Angenommen, 1995 war es am 31. März 2012 nicht mehr
-  steuerverfangen, gilt der pauschale Ansatz der Anschaffungskosten mit 80 % des Erlöses; bei 500 000
+  steuerverfangen, gilt der pauschale Ansatz der Anschaffungskosten mit 80 % des Erlöses (bei Verkauf ab 2027; bis 2026 sind es 86 %); bei 500 000
   Euro sind das Einkünfte von 100 000 Euro und 30 000 Euro Immobilienertragsteuer (`lena_verkauft`).
 
 ## Verwendete Normen
