@@ -7,7 +7,7 @@ import AustrianLawLean.Grundlagen.Wertung
 
 Fassung: RIS, geltende Fassung am 30. Dezember 2026, CC BY 4.0, ASVG (Gesetzesnummer `10008147`): § 607 (`NOR40196120`), § 617 (`NOR40251092`).
 
-Ergänzend gelesen: § 253b in der Fassung vom 31. Dezember 2003 (`NOR40024481`, historisch) § 5 APG (`NOR40270638`) und § 16 APG (`NOR40274909`).
+Ergänzend gelesen: § 253b in der Fassung vom 31. Dezember 2003 (`NOR40024481`, historisch), § 5 APG (`NOR40270638`) und § 16 APG (`NOR40274909`).
 
 Die ‚Hacklerregelung‘ in der heutigen Form: Männer ab 62, Frauen je nach Geburtsdatum ab 57 bis 62, wenn genug Beitragsmonate vorliegen. Sie wirkt 2026 noch für Männer ab Jahrgang 1961, 2027 ab Jahrgang 1962 (Jüngere haben noch nicht das 65. Lebensjahr vollendet), und für Frauen, die nach dem Dezember 1965 geboren sind (früher bringt sie gegenüber der Alterspension nichts, `frauen_bis_1965_kein_frueherer_antritt`).
 
