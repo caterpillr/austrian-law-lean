@@ -52,24 +52,24 @@ Straßentunnel-Sicherheitsgesetz). -/
 theorem frage_grossuebung :
     grossuebungsabstand ⟨2023, 6, 1⟩ ⟨2028, 6, 1⟩ = some .nein := by decide
 
-/-- **Frage:** Ein Betreiber will einen offenen österreichischen Autobahntunnel umbauen, was die Sicherheit wesentlich
-verändert. Genügt eine bloße Anzeige?
-**Antwort:** Nein. Bei wesentlichen Änderungen mit erheblichem Einfluss auf die Sicherheitsunterlagen braucht es die
+/-- **Frage:** Ein Betreiber will einen offenen österreichischen Autobahntunnel umbauen. Die Änderung ist wesentlich
+und könnte die Sicherheitsdokumentation erheblich beeinflussen. Genügt eine bloße Anzeige?
+**Antwort:** Nein. Bei solchen Änderungen braucht es die
 Genehmigungsverfahren wie beim Neubau (§ 10 Abs 1 Straßentunnel-Sicherheitsgesetz). -/
 theorem frage_strassentunnelpflichten_umbau :
     weg ⟨2026, 12, 30⟩ .inBetrieb ⟨.ja, .ja, .ja, .ja, false, .nein, false⟩ = .genehmigung := by decide
 
 /-- **Frage:** Ein Betreiber hat am 4. März 2026 eine Änderung an einem österreichischen Autobahntunnel angezeigt und
-keine Antwort bekommen. Darf er am 30. April 2026 damit beginnen?
+keine Antwort bekommen. Die Änderung ist bloß anzeigepflichtig. Darf er am 30. April 2026 damit beginnen?
 **Antwort:** Ja, wenn die Behörde die Änderung weder untersagt noch ein Genehmigungsverfahren eingeleitet hat: Die acht
 Wochen sind dann verstrichen (§ 10 Abs 4 Straßentunnel-Sicherheitsgesetz). -/
 theorem frage_strassentunnelpflichten_acht_wochen :
     vornahmeErlaubt ⟨⟨2026, 3, 4⟩, .nein, none, none, none⟩ ⟨2026, 4, 30⟩ = some .ja := by decide
 
-/-- **Frage:** Bekommt in Österreich ein Bundesland Geld des Bundes für zusätzliche Busse nach dem Nahverkehrsgesetz, wenn
-weder es selbst noch die betroffene Gemeinde etwas beisteuert?
-**Antwort:** Nein. Der Bund gibt diese Mittel nur, wenn Land oder Gemeinde einen gleich hohen Betrag aus eigenen Mitteln
-dazulegen (§ 26 Abs 3 ÖPNRV-G 1999). -/
+/-- **Frage:** Bekommt in Österreich ein Bundesland den Bundesbeitrag zu den Zuweisungen für den Nahverkehr, wenn weder es
+selbst noch die betroffene Gemeinde etwas beisteuert?
+**Antwort:** Nein. Dieser Beitrag setzt einen gleich hohen Betrag aus eigenen Mitteln voraus. Ob das auch für den bundesweiten
+Mindestbetrag im zweiten Satz gilt, ist offen (§ 26 Abs 3 ÖPNRV-G 1999). -/
 theorem frage_ohne_eigenmittel :
     bundesbeitragHoechstensCent ⟨2026, 12, 30⟩ 100000000 0 .ja = some 0 := by decide
 

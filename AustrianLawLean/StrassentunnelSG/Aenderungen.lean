@@ -36,6 +36,9 @@ Lesarten:
 
 * **Ausnahmen von der Anzeigepflicht** (§ 7a Abs 6, § 10 Abs 5) wirken nur, wo sonst eine Anzeige nötig wäre; die
   Genehmigung erheblicher Änderungen lassen sie unberührt.
+* **Acht Wochen und wesentliche Änderung (`vornahmeErlaubt`):** Die Funktion kennt das Vorhaben nicht; sie gilt für die
+  angezeigte Änderung. Ob das Schweigen auch eine Änderung freigibt, die nach § 10 Abs 1 ein Genehmigungsverfahren braucht und
+  bloß angezeigt wurde, ist eine offene Lesart: Das ‚ja‘ setzt eine bloß anzeigepflichtige Änderung voraus.
 * **Gemischter Fall in Betrieb** (nur wesentlich oder nur erheblich für die Dokumentation): in § 10 nicht geregelt, `offen`.
 * **Annahme:** Der Tunnel fällt unter das Gesetz (§ 1, mehr als 500 m, Bundesstraße A oder S; siehe
   `AustrianLawLean.StrassentunnelSG.Geltung`).

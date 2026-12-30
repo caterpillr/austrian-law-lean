@@ -21,7 +21,8 @@ Zitate:
 
 Lesarten:
 * **72 Stunden:** Die Zeiten sind Stunden seit der erstmaligen Aufzeichnung. Die Frist läuft ununterbrochen (Stunden
-  kennen weder Wochenende noch Feiertag, § 903 ABGB nennt nur Tage, Wochen, Monate und Jahre). Ein Bild, das genau
+  kennen weder Wochenende noch Feiertag; § 902 ABGB regelt nur Fristen nach Tagen, Wochen, Monaten und Jahren, und § 903
+  verschiebt nur einen letzten Tag). Ein Bild, das genau
   72 Stunden alt ist, muss noch nicht gelöscht sein, aber nach 72 Stunden schon.
 * **Erforderlichkeit (Z 7):** Ob eine längere Aufbewahrung oder die bessere Qualität „erforderlich“ ist, ist eine
   Wertung. Ein `ja` sagt nur, dass § 4 Abs 5 nicht entgegensteht, nicht, dass keine andere Vorschrift (Datenschutz)
@@ -96,7 +97,7 @@ inductive Loeschstand where
   | nichtModelliert
   deriving DecidableEq, Repr
 
-/-- Alter einer Aufnahme: Stunden seit der erstmaligen Aufzeichnung, Tag der erstmaligen Aufzeichnung und heute. -/
+/-- Alter einer Aufnahme: angefangene Stunden seit der erstmaligen Aufzeichnung (72 Stunden und 30 Minuten sind 73), Tag der erstmaligen Aufzeichnung und heute. -/
 structure Alter where
   stunden : Nat
   erstmals : Datum
@@ -196,7 +197,7 @@ theorem ereignis_nicht_erforderlich :
 theorem vor_2010_video :
     loeschstand .gewoehnlich ⟨100, ⟨2010, 12, 30⟩, ⟨2011, 1, 3⟩⟩ .ja = .nichtModelliert := by decide
 
-/-- Kennzeichen erkennbar ist bei gewöhnlichen Bildern nie zulässig. -/
+/-- Am Stichtag 30. Dezember 2026: Kennzeichen erkennbar ist bei gewöhnlichen Bildern nicht zulässig. -/
 theorem gewoehnlich_nie_erkennbar (e : Wertung) :
     erkennbarkeitZulaessig ⟨2026, 12, 30⟩ .gewoehnlich e = some .nein := by
   cases e <;> decide
@@ -204,7 +205,7 @@ theorem gewoehnlich_nie_erkennbar (e : Wertung) :
 /-- Bei Störung oder Unfall entscheidet die Erforderlichkeit. -/
 theorem unfall_erkennbar : erkennbarkeitZulaessig ⟨2026, 12, 30⟩ .stoerungOderUnfall .ja = some .ja := by decide
 
-/-- Keine Bildfolge an Medien, die eine Person oder ein Kennzeichen erkennen lässt. -/
+/-- Am Stichtag 30. Dezember 2026: keine Bildfolge an Medien, die eine Person oder ein Kennzeichen erkennen lässt. -/
 theorem medien_nie_identifizierend (anfrage manuell : Bool) (b : Wertung) :
     medienuebermittlung ⟨2026, 12, 30⟩ true anfrage manuell b = some .nein := by
   cases anfrage <;> cases manuell <;> cases b <;> decide

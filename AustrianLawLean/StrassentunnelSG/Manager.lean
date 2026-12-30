@@ -43,7 +43,8 @@ Lesarten:
   nicht mehr.
 
 **Annahme:** Der Tunnel fällt unter das Gesetz (§ 1, mehr als 500 m, Bundesstraße A oder S; siehe
-`AustrianLawLean.StrassentunnelSG.Geltung`). Die Funktionen prüfen das nicht.
+`AustrianLawLean.StrassentunnelSG.Geltung`). Die Funktionen prüfen das nicht. `konformitaetRechtzeitig` setzt außerdem voraus,
+dass der Tunnel bei Inkrafttreten schon für den Verkehr freigegeben war (§ 9 Abs 1).
 
 ## Geltungsbeginn
 

@@ -47,7 +47,7 @@ mit diesem Gesetz als Fundstelle.
 
 ## Befunde
 
-* **Das Lagern kostet mehr als das Verwenden (`lagern_teurer_als_verwenden`):** Nach § 20 Abs 1 liegt der Höchstbetrag für das
+* **Höherer Strafrahmen für das Lagern als für das Verwenden (`lagern_teurer_als_verwenden`):** Nach § 20 Abs 1 liegt der Höchstbetrag für das
   Lagern eines abgelaufenen Mittels im Betrieb (Z 6) bei 3.500 Euro, für dessen Verwendung nach Ablauf der Frist (Z 5) bei 1.500 Euro.
 * **In der Aufbrauchsfrist steht Abs 3 nicht entgegen (`aufbrauch_ersetzt_register`):** auch wenn das Mittel nicht mehr eingetragen
   ist. Abs 3 gilt „unter Berücksichtigung der Aufbrauchsfrist“; die anderen Voraussetzungen (Abs 1, 2, 4, 7) bleiben.
@@ -156,7 +156,7 @@ def Mittel.lagern (m : Mittel) (imBetrieb : Bool) (t : Datum) : Lagerung :=
     | .nein => .unzulaessig
     | .offen => .offen
 
-/-- **Lagern kostet mehr als Verwenden:** Der Höchstbetrag nach § 20 Abs 1 Z 6 ist höher als der nach Z 5, auch im
+/-- **Höherer Strafrahmen für das Lagern:** Der Höchstbetrag nach § 20 Abs 1 Z 6 ist höher als der nach Z 5, auch im
     Wiederholungsfall. -/
 theorem lagern_teurer_als_verwenden (w : Bool) :
     Strafen.hoechstbetrag .z5 w < Strafen.hoechstbetrag .z6 w := by

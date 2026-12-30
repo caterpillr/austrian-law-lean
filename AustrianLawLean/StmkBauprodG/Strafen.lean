@@ -12,8 +12,8 @@ Gesetzesnummer `20000036` (RIS, Landesrecht Steiermark). Modelliert ist § 23 in
 `ergebnis` gibt für Taten vor dem 15. 7. 2023 `nichtGeregelt` aus.
 
 Wortlaut (§ 23, Fassung `LST40031078`):
-* Abs 1, Eingang: „Eine Verwaltungsübertretung begeht, wer“; es folgen die Ziffern 1 bis 31. Eine gerichtliche
-  Subsidiarität (wie in NÖ) enthält dieser Absatz nicht.
+* Abs 1, Eingang: „Eine Verwaltungsübertretung begeht, wer“; es folgen die Ziffern 1 bis 31. Eine eigene Regel zur gerichtlichen
+  Subsidiarität enthält dieser Absatz nicht; es gilt § 22 Abs 1 VStG (`NOR40147707`, Wortlaut im Gemeinsamen Modul).
 * Abs 3: „Eine Verwaltungsübertretung nach Abs. 1 Z 24 ist von der Bezirksverwaltungsbehörde mit einer Geldstrafe bis zu
   14.000 Euro, sonstige Verwaltungsübertretungen nach Abs. 1 mit Geldstrafen bis zu 50.000 Euro, im Fall der
   Uneinbringlichkeit mit Ersatzfreiheitsstrafe bis zu sechs Wochen, zu ahnden.“ Ein Mindestbetrag ist nicht genannt.
@@ -25,12 +25,13 @@ Wortlaut (§ 23, Fassung `LST40031078`):
   Bauprodukte nicht auf dem Markt bereitgestellt werden.“
 
 Annahmen: Die Tatzeit ist der Tag, an dem die Tat beginnt (Eingabe). Tat vor dem 15. 7. 2023, die danach andauert, ist
-`nichtGeregelt` (Lesart). Die Ziffer ist die Nummer des Abs 1 (1 bis 31). Ob die Tat den Tatbestand der Ziffer erfüllt,
+`nichtGeregelt` (Lesart; Gegenlesart: Beim Dauerdelikt kommt es auf das Ende der Tat an, hier nicht an Rechtsprechung geprüft). Die Ziffer ist die Nummer des Abs 1 (1 bis 31). Ob die Tat den Tatbestand der Ziffer erfüllt,
 ist eine Tatfrage (Eingabe, nicht geprüft).
 
 ## Rechtsprechung
 
-Die Suche nach dem Titel „Steiermärkisches Bauprodukte- und Marktüberwachungsgesetz“ fand keinen Rechtssatz. Rechtsprechung zu § 23 ist noch nicht abgefragt (RIS-WANT, Reader).
+Abfragen im RIS am 30. Dezember 2026: Zu § 23 wurde bei VwGH, VfGH, LVwG und OGH kein Rechtssatz und keine Entscheidung
+gefunden, die die Strafbestimmung anwendet.
 
 ## Geltungsbeginn
 
@@ -86,12 +87,16 @@ def zufluss (z : Nat) : Option Zufluss :=
 def verfallFaehig (z : Nat) : Bool :=
   decide ((1 ≤ z ∧ z ≤ 7) ∨ (17 ≤ z ∧ z ≤ 20) ∨ z = 22 ∨ z = 23 ∨ (25 ≤ z ∧ z ≤ 29))
 
-/-- Ergebnis für eine Tat, die am `tatbeginn` beginnt, Ziffer `z`. Vor `inkraft` gibt es kein Modell (`nichtGeregelt`). -/
-def ergebnis (tatbeginn : Datum) (z : Nat) : Ergebnis :=
+/-- Ergebnis für eine Tat, die am `tatbeginn` beginnt, Ziffer `z`. Vor `inkraft` gibt es kein Modell (`nichtGeregelt`).
+    `gerichtlich`: bildet die Tat den Tatbestand einer gerichtlich strafbaren Handlung (§ 22 Abs 1 VStG)? -/
+def ergebnis (tatbeginn : Datum) (z : Nat) (gerichtlich : AustrianLawLean.Grundlagen.Wertung.Wertung) : Ergebnis :=
   if Datum.lt tatbeginn inkraft then .nichtGeregelt
   else match rahmenZ z with
-    | some r => .rahmen r
     | none => .nichtGeregelt
+    | some r => match gerichtlich with
+      | .ja => .gerichtlichStrafbar
+      | .nein => .rahmen r
+      | .offen => .offen
 
 /-- Verfall nach Abs 7 als Wertung; `sichergestellt` ist die Eingabe, ob die Wirtschaftsakteurin oder der Wirtschaftsakteur
     sicherstellt, dass die Bauprodukte nicht auf den Markt kommen. -/
@@ -123,14 +128,13 @@ theorem stmkbauprodg_zufluss_geteilt :
   decide
 
 /-- Verfall kommt nur bei den Ziffern von Abs 7 in Frage: für alle anderen Zahlen bleibt er aus, auch bei offener Sicherung. -/
-theorem stmkbauprodg_verfall_nur_faehige :
-    ∀ z : Fin 32, verfallFaehig z.val = false →
-      verfall z.val .ja = .nein ∧ verfall z.val .nein = .nein ∧ verfall z.val .offen = .nein := by
-  decide
+theorem stmkbauprodg_verfall_nur_faehige (z : Nat) (h : verfallFaehig z = false) :
+    verfall z .ja = .nein ∧ verfall z .nein = .nein ∧ verfall z .offen = .nein := by
+  simp [verfall, verfallMoeglichWertung, h]
 
 /-- Beispiel Ziffer 24 (Benutzer nicht unterrichtet), Tat am 1. 3. 2026: Höchststrafe 14.000 Euro, und kein Verfall. -/
 theorem beispiel_z24_2026 :
-    ergebnis ⟨2026, 3, 1⟩ 24 = .rahmen ⟨none, 14000⟩ ∧ verfall 24 .nein = .nein := by
+    ergebnis ⟨2026, 3, 1⟩ 24 .nein = .rahmen ⟨none, 14000⟩ ∧ verfall 24 .nein = .nein := by
   decide
 
 /-- Der Verfall ist eine Befugnis: ohne Sicherung eröffnet er sich, mit Sicherung entfällt er, bei offener Sicherung bleibt er offen. -/
@@ -140,8 +144,8 @@ theorem stmkbauprodg_verfall_nach_sicherung :
 
 /-- Grenze zum Geltungsbeginn: am 14. 7. 2023 nichts Geregeltes; am 15. 7. 2023 gilt auch die neu hinzugekommene Ziffer 30. -/
 theorem stmkbauprodg_grenze_geltungsbeginn :
-    ergebnis ⟨2023, 7, 14⟩ 30 = .nichtGeregelt ∧
-    ergebnis ⟨2023, 7, 15⟩ 30 = .rahmen ⟨none, 50000⟩ := by
+    ergebnis ⟨2023, 7, 14⟩ 30 .nein = .nichtGeregelt ∧
+    ergebnis ⟨2023, 7, 15⟩ 30 .nein = .rahmen ⟨none, 50000⟩ := by
   decide
 
 /-- Die Ziffern mit Verfallsmöglichkeit sind genau 1 bis 7, 17 bis 20, 22, 23 und 25 bis 29 (Abs 7), zwischen 0 und 32. -/
@@ -151,8 +155,15 @@ theorem stmk_verfall_liste :
   decide
 
 /-- Dauerdelikt für alle Ziffern 1 bis 31 (Abs 4), für keine andere Zahl. -/
-theorem stmk_dauerdelikt_alle :
-    (∀ z : Fin 32, dauerdelikt z.val = (1 ≤ z.val ∧ z.val ≤ 31)) ∧ dauerdelikt 0 = false := by
+theorem stmk_dauerdelikt_alle (z : Nat) : dauerdelikt z = true ↔ 1 ≤ z ∧ z ≤ 31 := by
+  simp [dauerdelikt, zifferGueltig]
+
+/-- Beispiel: die Ziffer 31 ist ein Dauerdelikt, die Zahl 32 nicht. -/
+example : dauerdelikt 31 = true ∧ dauerdelikt 32 = false ∧ verfallFaehig 32 = false := by decide
+
+/-- Gerichtliche Subsidiarität (§ 22 Abs 1 VStG): bei gerichtlich strafbarer Tat kein Rahmen, bei offener Frage offen. -/
+theorem stmk_gerichtlich_vorrang :
+    ergebnis ⟨2026, 3, 1⟩ 3 .ja = .gerichtlichStrafbar ∧ ergebnis ⟨2026, 3, 1⟩ 3 .offen = .offen := by
   decide
 
 end AustrianLawLean.StmkBauprodG.Strafen

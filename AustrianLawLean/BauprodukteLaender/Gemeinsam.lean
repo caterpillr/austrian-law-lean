@@ -14,8 +14,12 @@ Steiermark (Steiermärkisches Bauprodukte- und Marktüberwachungsgesetz 2013, §
 * die Verfallsbedingung: Verfall ist möglich, wenn die Wirtschaftsakteurin oder der Wirtschaftsakteur nicht sicherstellt,
   dass die Bauprodukte nicht auf dem Markt bereitgestellt werden (Bgld § 26 Abs 6, NÖ § 24 Abs 6, Stmk § 23 Abs 7).
 
-Die Unterschiede (Ziffern, Beträge, Zufluss der Geldstrafe, Fassungsdatum, gerichtliche Subsidiarität nur in NÖ) stehen
-in den Modulen der Länder.
+Die Unterschiede (Ziffern, Beträge, Zufluss der Geldstrafe, Fassungsdatum) stehen in den Modulen der Länder.
+
+Gerichtliche Subsidiarität gilt in allen drei Ländern: NÖ ordnet sie im Eingang des § 24 Abs 1 selbst an; die §§ 26 (Bgld) und
+23 (Stmk) bestimmen nichts anderes, dort gilt § 22 Abs 1 VStG (`NOR40147707`): „Soweit die Verwaltungsvorschriften nicht anderes
+bestimmen, ist eine Tat als Verwaltungsübertretung nur dann strafbar, wenn sie nicht den Tatbestand einer in die Zuständigkeit
+der Gerichte fallenden strafbaren Handlung bildet.“ Ob das der Fall ist, ist eine Wertung der Eingabe (`gerichtlich`).
 
 Wortlaut der Ersatzfreiheitsstrafe: Bgld § 26 Abs 3 „im Fall der Uneinbringlichkeit der Geldstrafe mit einer
 Ersatzfreiheitsstrafe bis zu sechs Wochen, zu bestrafen“; NÖ § 24 Abs 3 „zugleich für den Fall der Uneinbringlichkeit
@@ -59,8 +63,11 @@ inductive Zufluss where
 inductive Ergebnis where
   /-- Verwaltungsübertretung mit diesem Rahmen. -/
   | rahmen (r : Strafrahmen)
-  /-- Die Tat bildet den Tatbestand einer gerichtlich strafbaren Handlung (nur NÖ, Abs 1 Eingang): keine Verwaltungsübertretung. -/
+  /-- Die Tat bildet den Tatbestand einer gerichtlich strafbaren Handlung (NÖ § 24 Abs 1 Eingang, sonst § 22 Abs 1 VStG):
+      keine Verwaltungsübertretung. -/
   | gerichtlichStrafbar
+  /-- Offen, ob die Tat gerichtlich strafbar ist: kein Strafrahmen und kein Freispruch. -/
+  | offen
   /-- Das Modell sagt nichts: die Ziffer ist kein Tatbestand des Abs 1, oder die Tat liegt vor dem Geltungsbeginn. -/
   | nichtGeregelt
   deriving DecidableEq, Repr

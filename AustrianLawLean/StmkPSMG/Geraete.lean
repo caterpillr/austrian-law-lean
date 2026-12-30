@@ -152,7 +152,7 @@ theorem abstand_nach_2020 (u : Datum) (h : Datum.le ⟨2021, 1, 1⟩ u = true)
   rw [h5, h]
   rfl
 
-/-- Ein Altgerät ohne jede Überprüfung und ohne Ausnahme ist nach dem 28. November 2016 überfällig (26. November 2016 war ein
+/-- Ein Altgerät ohne jede Überprüfung und ohne Ausnahme ist am 29. November 2016 überfällig (26. November 2016 war ein
     Samstag: bis zum Montag, dem 28. November, offen). -/
 theorem altgeraet_ab_2016 :
     (⟨.inGebrauch2012, none, .nein, .nein⟩ : Geraet).ordnungsgemaess ⟨2016, 11, 26⟩ = .ja ∧

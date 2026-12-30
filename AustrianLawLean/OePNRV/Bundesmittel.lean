@@ -76,7 +76,7 @@ namespace AustrianLawLean.OePNRV.Bundesmittel
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
-/-- § 38: Die heutige Fassung der §§ 26 und 30b gilt seit 28. Mai 2015. -/
+/-- Die heutige Fassung der §§ 26 und 30b gilt laut RIS seit 28. Mai 2015 (`NOR40170110`, `NOR40170118`). -/
 def fassungModelliert (stichtag : Datum) : Bool := Datum.le ⟨2015, 5, 28⟩ stichtag
 
 /-- § 26 Abs 3 Satz 2: bundesweiter Mindestbetrag je Jahr, in Cent.
@@ -90,9 +90,10 @@ Gänze zweckentsprechend verwendet werden; sonst ist es 0, bei offener Wertung `
 def bundesbeitragHoechstensCent (stichtag : Datum) (zuweisungen1999Cent eigenmittelCent : Nat)
     (zweckentsprechend : Wertung) : Option Nat :=
   if fassungModelliert stichtag then
-    match zweckentsprechend with
+    if eigenmittelCent = 0 then some 0
+    else match zweckentsprechend with
     | .nein => some 0
-    | .offen => if eigenmittelCent = 0 then some 0 else none
+    | .offen => none
     | .ja =>
       if zuweisungen1999Cent % 2 = 0 then some (min (zuweisungen1999Cent / 2) eigenmittelCent) else none
   else
@@ -122,27 +123,29 @@ theorem beispiel_eigenmittel_kleiner :
 theorem beispiel_haelfte : bundesbeitragHoechstensCent t 1000000 800000 .ja = some 500000 := by decide
 
 /-- Ohne Eigenmittel gibt es nichts. -/
-theorem bundesbeitrag_eigenmittel (z : Nat) (w : Wertung) (hz : z % 2 = 0) :
+theorem bundesbeitrag_eigenmittel (z : Nat) (w : Wertung) :
     bundesbeitragHoechstensCent t z 0 w = some 0 := by
-  cases w <;> simp [bundesbeitragHoechstensCent, show fassungModelliert t = true by decide, hz]
+  simp [bundesbeitragHoechstensCent, show fassungModelliert t = true by decide]
 
-example : bundesbeitragHoechstensCent t 1000000 0 .ja = some 0 := bundesbeitrag_eigenmittel _ _ (by decide)
+example : bundesbeitragHoechstensCent t 1000000 0 .ja = some 0 := bundesbeitrag_eigenmittel _ _
 
 /-- Auch bei beliebig hohen Eigenmitteln nie mehr als die Hälfte. -/
 theorem bundesbeitrag_hoechstens_haelfte (s : Datum) (z e x : Nat) (w : Wertung)
     (h : bundesbeitragHoechstensCent s z e w = some x) : 2 * x ≤ z ∧ x ≤ e := by
   unfold bundesbeitragHoechstensCent at h
   split at h
-  · cases w with
-    | nein => simp at h; omega
-    | offen => simp at h; omega
-    | ja =>
-      by_cases hz : z % 2 = 0
-      · simp [hz] at h
-        have h1 := Nat.min_le_left (z / 2) e
-        have h2 := Nat.min_le_right (z / 2) e
-        omega
-      · simp [hz] at h
+  · split at h
+    · simp at h; omega
+    · cases w with
+      | nein => simp at h; omega
+      | offen => simp at h
+      | ja =>
+        by_cases hz : z % 2 = 0
+        · simp [hz] at h
+          have h1 := Nat.min_le_left (z / 2) e
+          have h2 := Nat.min_le_right (z / 2) e
+          omega
+        · simp [hz] at h
   · simp at h
 
 example : 2 * 500000 ≤ 1000000 ∧ 500000 ≤ 800000 :=

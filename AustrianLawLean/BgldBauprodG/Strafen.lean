@@ -7,12 +7,12 @@ import AustrianLawLean.BauprodukteLaender.Gemeinsam
 Keine Rechtsauskunft. Siehe README.
 
 Gesetzesnummer `20001084` (RIS, Landesrecht Burgenland). Modelliert ist § 26 in der Fassung `LBG40026951`, in Kraft seit
-26. 9. 2024 (Kopf des RIS-Dokuments). Frühere Fassungen (8. 11. 2016 bis 25. 9. 2024, drei Änderungen) sind nicht gelesen und nicht modelliert:
+26. 9. 2024 (Kopf des RIS-Dokuments). Frühere Fassungen (8. 11. 2016 bis 25. 9. 2024, drei ältere Fassungen) sind nicht gelesen und nicht modelliert:
 `ergebnis` gibt für Taten vor dem 26. 9. 2024 `nichtGeregelt` aus.
 
 Wortlaut (§ 26, Fassung `LBG40026951`):
-* Abs 1, Eingang: „Eine Verwaltungsübertretung begeht, wer“; es folgen die Ziffern 1 bis 23. Eine gerichtliche
-  Subsidiarität (wie in NÖ) enthält dieser Absatz nicht.
+* Abs 1, Eingang: „Eine Verwaltungsübertretung begeht, wer“; es folgen die Ziffern 1 bis 23. Eine eigene Regel zur gerichtlichen
+  Subsidiarität enthält dieser Absatz nicht; es gilt § 22 Abs 1 VStG (`NOR40147707`, Wortlaut im Gemeinsamen Modul).
 * Abs 3: „Eine Verwaltungsübertretung ist von der Bezirksverwaltungsbehörde mit einer Geldstrafe von mindestens 2 500 Euro
   bis höchstens 50 000 Euro, im Fall der Uneinbringlichkeit der Geldstrafe mit einer Ersatzfreiheitsstrafe bis zu sechs
   Wochen, zu bestrafen.“
@@ -23,13 +23,14 @@ Wortlaut (§ 26, Fassung `LBG40026951`):
   Bauprodukte nicht auf dem Markt bereitgestellt werden.“
 
 Annahmen: Die Tatzeit ist der Tag, an dem die Tat beginnt (Eingabe). Eine Tat, die vor dem 26. 9. 2024 beginnt und danach
-andauert (Dauerdelikt, Abs 4), ist `nichtGeregelt` (Lesart), nicht die neue Fassung. Die Ziffer ist die Nummer des Abs 1;
+andauert (Dauerdelikt, Abs 4), ist `nichtGeregelt` (Lesart), nicht die neue Fassung; Gegenlesart: Beim Dauerdelikt kommt es
+auf das Ende der Tat an (hier nicht an Rechtsprechung geprüft). Die Ziffer ist die Nummer des Abs 1;
 andere Zahlen sind keine Tatbestände. Ob die Tat den Tatbestand der Ziffer erfüllt, ist eine Tatfrage (Eingabe, nicht geprüft).
 
 ## Rechtsprechung
 
-Die Suche nach dem Titel „Burgenländisches Bauprodukte- und Marktüberwachungsgesetz“ (Vwgh, Lvwg, Vfgh) fand keinen Rechtssatz.
-Rechtsprechung zu § 26 ist noch nicht abgefragt (RIS-WANT, Reader).
+Abfragen im RIS am 30. Dezember 2026: Zu § 26 wurde bei VwGH, LVwG und OGH kein Rechtssatz und keine Entscheidung gefunden,
+die die Strafbestimmung anwendet. Der VfGH-Beschluss 22 V 263/2024 nennt § 26 Abs 1 Z 9 nur im Vorbringen des Antragstellers.
 
 ## Geltungsbeginn
 
@@ -80,12 +81,16 @@ def verfallFaehig (z : Nat) : Bool :=
 /-- Abs 5: Geldstrafen fließen dem Österreichischen Institut für Bautechnik zu. -/
 def zufluss : Zufluss := .institut
 
-/-- Ergebnis für eine Tat, die am `tatbeginn` beginnt, Ziffer `z`. Vor `inkraft` gibt es kein Modell (`nichtGeregelt`). -/
-def ergebnis (tatbeginn : Datum) (z : Nat) : Ergebnis :=
+/-- Ergebnis für eine Tat, die am `tatbeginn` beginnt, Ziffer `z`. Vor `inkraft` gibt es kein Modell (`nichtGeregelt`).
+    `gerichtlich`: bildet die Tat den Tatbestand einer gerichtlich strafbaren Handlung (§ 22 Abs 1 VStG)? -/
+def ergebnis (tatbeginn : Datum) (z : Nat) (gerichtlich : AustrianLawLean.Grundlagen.Wertung.Wertung) : Ergebnis :=
   if Datum.lt tatbeginn inkraft then .nichtGeregelt
   else match rahmenZ z with
-    | some r => .rahmen r
     | none => .nichtGeregelt
+    | some r => match gerichtlich with
+      | .ja => .gerichtlichStrafbar
+      | .nein => .rahmen r
+      | .offen => .offen
 
 /-- Ziffern außerhalb der Liste: `nein` (keine Befugnis). Verfall nach Abs 6 als Wertung; `sichergestellt` ist die Eingabe, ob die Wirtschaftsakteurin oder der Wirtschaftsakteur
     sicherstellt, dass die Bauprodukte nicht auf den Markt kommen. -/
@@ -108,7 +113,7 @@ theorem bgldbauprodg_rahmen_alle_ziffern :
 
 /-- Ohne Ziffer (0, 24) gibt es keinen Rahmen, und das Ergebnis ist „nicht geregelt“, nie eine Strafe: Schweigen ist nicht „nein“. -/
 theorem bgldbauprodg_keine_ziffer_nicht_geregelt :
-    rahmenZ 0 = none ∧ rahmenZ 24 = none ∧ ergebnis ⟨2026, 1, 1⟩ 24 = .nichtGeregelt := by
+    rahmenZ 0 = none ∧ rahmenZ 24 = none ∧ ergebnis ⟨2026, 1, 1⟩ 24 .nein = .nichtGeregelt := by
   decide
 
 /-- Verfall kommt nur bei den Ziffern von Abs 6 in Frage: für alle anderen Ziffern bleibt er aus, auch bei offener Sicherung. -/
@@ -128,14 +133,14 @@ theorem beispiel_z2_kein_verfall :
   decide
 
 /-- Beispiel Z 5, Tat am 1. 3. 2026: Rahmen 2.500 bis 50.000 Euro. -/
-theorem beispiel_z5_2026 :
-    ergebnis ⟨2026, 3, 1⟩ 5 = .rahmen ⟨some 2500, 50000⟩ := by
+theorem bgld_beispiel_z5_2026 :
+    ergebnis ⟨2026, 3, 1⟩ 5 .nein = .rahmen ⟨some 2500, 50000⟩ := by
   decide
 
 /-- Grenze zum Geltungsbeginn: am 25. 9. 2024 nichts Geregeltes, am 26. 9. 2024 der Rahmen der Ziffer 4. -/
 theorem bgldbauprodg_grenze_geltungsbeginn :
-    ergebnis ⟨2024, 9, 25⟩ 4 = .nichtGeregelt ∧
-    ergebnis ⟨2024, 9, 26⟩ 4 = .rahmen ⟨some 2500, 50000⟩ := by
+    ergebnis ⟨2024, 9, 25⟩ 4 .nein = .nichtGeregelt ∧
+    ergebnis ⟨2024, 9, 26⟩ 4 .nein = .rahmen ⟨some 2500, 50000⟩ := by
   decide
 
 /-- Die Liste der Ziffern mit Verfallsmöglichkeit ist genau 1, 3 bis 14, 18, 19 und 21 (Abs 6), zwischen 0 und 24. -/
@@ -143,9 +148,15 @@ theorem bgld_verfall_liste :
     (List.range 24).filter verfallFaehig = [1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 18, 19, 21] := by
   decide
 
-/-- Dauerdelikt nur, soweit der Zustand anhält (Abs 4): ohne Eingabe `ja` kein Dauerdelikt; außerhalb der Ziffern nie. -/
+/-- Dauerdelikt nur, soweit der Zustand anhält (Abs 4): bei `ja` Dauerdelikt, bei offener Eingabe offen, bei `nein` keines; außerhalb der Ziffern nie. -/
 theorem bgld_dauerdelikt_zustand :
-    dauerdelikt 5 .ja = .ja ∧ dauerdelikt 5 .offen = .offen ∧ dauerdelikt 24 .ja = .nein := by
+    dauerdelikt 5 .ja = .ja ∧ dauerdelikt 5 .offen = .offen ∧
+    dauerdelikt 5 .nein = .nein ∧ dauerdelikt 24 .ja = .nein := by
+  decide
+
+/-- Gerichtliche Subsidiarität (§ 22 Abs 1 VStG): bei gerichtlich strafbarer Tat kein Rahmen, bei offener Frage offen. -/
+theorem bgld_gerichtlich_vorrang :
+    ergebnis ⟨2026, 3, 1⟩ 6 .ja = .gerichtlichStrafbar ∧ ergebnis ⟨2026, 3, 1⟩ 6 .offen = .offen := by
   decide
 
 end AustrianLawLean.BgldBauprodG.Strafen

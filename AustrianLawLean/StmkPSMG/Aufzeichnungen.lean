@@ -29,7 +29,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Geltungsbeginn
 
 Die geltende Fassung des § 3 Abs 8 ist am 10. Juni 2026 in Kraft getreten (§ 23a Abs 5). Zwei Tage und drei Jahre werden für
-Verwendungen ab diesem Tag gerechnet, davor `offen` (andere Fassung). § 22b Abs 1 befreit ausdrücklich das ganze Jahr 2026 von der
+Verwendungen ab diesem Tag gerechnet, davor `offen` (andere Fassung). Die früheren Fassungen ab 31. Dezember 2014
+nannten schon zwei Tage und drei Jahre; sie werden trotzdem nicht gerechnet. § 22b Abs 1 befreit ausdrücklich das ganze Jahr 2026 von der
 Umwandlung; für Verwendungen vor 2026 ist auch die Umwandlung `offen`.
 
 ## Rechtsprechung
@@ -72,7 +73,8 @@ open AustrianLawLean.Grundlagen (Datum)
 def geltungsbeginn : Datum := ⟨2026, 6, 10⟩
 
 /-- **Wer Aufzeichnungen führen muss** (§ 3 Abs 8 Satz 1 und Satz 5): berufliche Verwender und Verfügungsberechtigte, die von
-    beruflichen Verwendern anwenden lassen.
+    beruflichen Verwendern anwenden lassen. Als beruflich gilt nach § 2 Z 16 auch jede Person, die über eine
+    Ausbildungsbescheinigung nach § 6 verfügt.
 
 @key p3@LST40036114/abs8/satz1
 @key p3@LST40036114/abs8/satz5 -/
@@ -87,6 +89,8 @@ def aufgezeichnetRechtzeitig (verwendung eintrag : Datum) : Wertung :=
   else Fristende.rechtzeitigMitOderOhneVerschiebung (verwendung.plusTage 2) eintrag
 
 /-- Der letzte Tag für die Umwandlung in das elektronische Format; `none` heißt: keine Umwandlung nötig (Verwendung 2026).
+    Gemeint für Verwendungen ab 2026; für frühere Jahre kannte die damalige Fassung keine Umwandlung
+    (`umgewandeltRechtzeitig` antwortet dort `offen`).
 
 @key p3@LST40036114/abs8/satz3
 @key p22b@LST40036117/abs1

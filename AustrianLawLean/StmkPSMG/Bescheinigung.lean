@@ -65,7 +65,10 @@ mit diesem Gesetz als Fundstelle. Die Lesarten unten sind durch keine Entscheidu
 
 * **Frühjahr 2020:** Die Frist für den Antrag (vor Ablauf; drei Jahre nach dem Fortbildungskurs) kann nach § 2 Abs 1 Z 1
   COVID-19-VwBG um die Zeit vom 22. März bis 30. April 2020 verlängert sein. Ob das auf diese Fristen passt, ist nicht entschieden:
-  Was ohne die Verlängerung `nein` wäre, ist bis zum verlängerten Ende `offen`.
+  Was ohne die Verlängerung `nein` wäre, ist bis zum verlängerten Ende `offen`. Weil das Antragsfenster zwei Jahre lang ist, trifft
+  das auch Bescheinigungen, die bis ins Frühjahr 2022 ablaufen.
+* **Ausbildungsende bei Gewerbeberechtigung und Verkaufsberaterbescheinigung (§ 6 Abs 2 Z 6 und 7):** Welcher Tag für die
+  Dreijahresregel zählt, sagt das Gesetz nicht; er ist eine Eingabe.
 
 ## Befunde
 
@@ -309,8 +312,9 @@ structure Verlaengerung where
   vorgeschichte : Vorgeschichte
   gebuehren : Bool
 
-/-- Der erste Tag des Antragsfensters: zwei Jahre vor dem Ablaufdatum. -/
-def Verlaengerung.fensterBeginn (v : Verlaengerung) : Datum := ⟨v.ablauf.jahr - 2, v.ablauf.monat, v.ablauf.tag⟩
+/-- Der erste Tag des Antragsfensters: zwei Jahre vor dem Ablaufdatum. Fehlt dieser Tag (29. Februar), gilt der 28. Februar. -/
+def Verlaengerung.fensterBeginn (v : Verlaengerung) : Datum :=
+  ⟨v.ablauf.jahr - 2, v.ablauf.monat, if v.ablauf.monat = 2 ∧ v.ablauf.tag = 29 then 28 else v.ablauf.tag⟩
 
 /-- „vor Ablauf der Gültigkeit“ und „frühestens zwei Jahre vor Ablauf“: innerhalb des Fensters `ja`, außerhalb `nein`. Am Ablauftag,
     an einem unmittelbar folgenden Werktag nach einem freien Ablauftag und am zweiten Jahrestag davor `offen`. -/
@@ -321,7 +325,7 @@ def Verlaengerung.fenster (v : Verlaengerung) : Wertung :=
        (if Fristende.rechtzeitigMitOderOhneVerschiebung v.ablauf v.antragstag = .nein then .nein else .offen)
        (GrundverkehrFrist.beruehrt2020 v.fensterBeginn v.ablauf)
        (GrundverkehrFrist.endeAvgOderArt5 (GrundverkehrFrist.verlaengertAntrag v.fensterBeginn v.ablauf)) v.antragstag)
-    (if Datum.lt (v.antragstag.plusJahre 2) v.ablauf then .nein else if v.antragstag.plusJahre 2 = v.ablauf then .offen else .ja)
+    (if Datum.lt v.antragstag v.fensterBeginn then .nein else if v.antragstag = v.fensterBeginn then .offen else .ja)
 
 /-- Der Fortbildungskurs liegt innerhalb der Gültigkeit der zu verlängernden Bescheinigung. Am Ablauftag selbst `offen` (wie
     `gueltigAm`). -/
@@ -330,7 +334,8 @@ def Verlaengerung.fortbildungErfuellt (v : Verlaengerung) : Wertung :=
   | none => .nein
   | some f => und (ofBool (Datum.le v.gueltigAb f)) (gueltigAm v.ablauf f)
 
-/-- **Ob sich die Bescheinigung verlängert** (§ 6 Abs 9). Vor dem 31. 12. 2014 `offen`.
+/-- **Ob sich die Bescheinigung verlängert** (§ 6 Abs 9). Vor dem 31. 12. 2014 `offen`. Die Antwort gilt für den angegebenen Stand:
+    `nein` wegen fehlender Erklärung oder Gebühr heißt ‚noch nicht‘; ein Verbesserungsauftrag (§ 13 Abs 3 AVG) ist nicht gerechnet.
 
 @key p6@LST40018060/abs9 -/
 def Verlaengerung.ergebnis (v : Verlaengerung) : Wertung :=
@@ -506,5 +511,10 @@ example : ({ musterVerlaengerung with ablauf := ⟨2026, 6, 15⟩, antragstag :=
   verlaengerung_nach_ablauf_nein _ (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
 
 example : entziehung .nein true = .ja := entziehung_unverlaesslich true
+
+/-- Ablauf am 29. 2. 2028: am 28. 2. 2026 (zweiter Jahrestag) offen, am Tag davor nein. -/
+example : ({ musterVerlaengerung with ablauf := ⟨2028, 2, 29⟩, antragstag := ⟨2026, 2, 28⟩ } : Verlaengerung).fenster = .offen ∧
+    ({ musterVerlaengerung with ablauf := ⟨2028, 2, 29⟩, antragstag := ⟨2026, 2, 27⟩ } : Verlaengerung).fenster = .nein := by
+  decide +kernel
 
 end AustrianLawLean.StmkPSMG.Bescheinigung
