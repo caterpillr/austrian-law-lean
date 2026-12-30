@@ -1,0 +1,15 @@
+digraph "Sie sind geklagt" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Sie sind geklagt"; labelloc=t; fontname="Helvetica";
+  "klage" [label="Womit wird die\nScheidung verlangt?", URL="docs/AustrianLawLean/EheG/DiagrammTrennung.html#AustrianLawLean.EheG.DiagrammTrennung.startBaum", tooltip="Womit wird die Scheidung verlangt?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40192570/NOR40192570.html", fillcolor="#dbe9f7"];
+  "b-mit" [label="Ist der andere auch\nschuld: im Verfahren\ndie Mitschuld\nbeantragen. Auch wenn\nIhre Klagefrist vorbei\nist, kann das gehen.\nSofort beraten.", URL="docs/AustrianLawLean/EheG/DiagrammTrennung.html#AustrianLawLean.EheG.DiagrammTrennung.startBaum", tooltip="Ist der andere auch schuld: im Verfahren die Mitschuld beantragen. Auch wenn Ihre Klagefrist vorbei ist, kann das gehen. Sofort beraten.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40192570/NOR40192570.html", fillcolor="#d0d0d0", peripheries=2];
+  "b-55" [label="Ist der andere haupt-\nsächlich schuld: das\nim Verfahren fest-\nstellen lassen. Sonst\nverlieren Sie den\nUnterhalt wie in\nder Ehe.\nSofort beraten.", URL="docs/AustrianLawLean/EheG/DiagrammTrennung.html#AustrianLawLean.EheG.DiagrammTrennung.startBaum", tooltip="Ist der andere haupt- sächlich schuld: das im Verfahren fest- stellen lassen. Sonst verlieren Sie den Unterhalt wie in der Ehe. Sofort beraten.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40192570/NOR40192570.html", fillcolor="#d0d0d0", peripheries=2];
+  "b-and" [label="Auch hier kann ein\nAntrag zur Schuld des\nanderen wichtig sein.\nSofort beraten.", URL="docs/AustrianLawLean/EheG/DiagrammTrennung.html#AustrianLawLean.EheG.DiagrammTrennung.startBaum", tooltip="Auch hier kann ein Antrag zur Schuld des anderen wichtig sein. Sofort beraten.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40192570/NOR40192570.html", fillcolor="#d0d0d0", peripheries=2];
+  "b-off" [label="Offen: Klage mitnehmen\nund sofort beraten.", URL="docs/AustrianLawLean/EheG/DiagrammTrennung.html#AustrianLawLean.EheG.DiagrammTrennung.startBaum", tooltip="Offen: Klage mitnehmen und sofort beraten.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40192570/NOR40192570.html", fillcolor="#d0d0d0", peripheries=2];
+  "klage" -> "b-mit" [label="Verschulden"];
+  "klage" -> "b-55" [label="Trennung\nseit 3+ Jahren"];
+  "klage" -> "b-and" [label="anderes\n(Krankheit)"];
+  "klage" -> "b-off" [label="weiß nicht"];
+}

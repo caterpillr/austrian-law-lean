@@ -332,6 +332,8 @@ DIAGRAMM_SEITEN = [
     ("site/trennung-diagramme.md", "diagramme/trennung.html"),
     ("site/kinderbetreuungsgeld-diagramm.md", "diagramme/kinderbetreuungsgeld.html"),
     ("site/unterhaltsvorschuss-diagramm.md", "diagramme/unterhaltsvorschuss.html"),
+    ("site/scheidung-diagramm.md", "diagramme/scheidung.html"),
+    ("site/obsorge-diagramm.md", "diagramme/obsorge.html"),
     ("site/kaufen-diagramme.md", "diagramme/kaufen.html"),
     ("site/mangel-diagramm.md", "diagramme/mangel.html"),
     ("site/ruecktritt-diagramm.md", "diagramme/ruecktritt.html"),
