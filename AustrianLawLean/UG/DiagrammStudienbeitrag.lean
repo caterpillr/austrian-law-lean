@@ -29,10 +29,12 @@ Keine eigene. Siehe `UG/Studienbeitrag.lean`.
 
 * Ob bei mehreren Studien schon die Überschreitung in einem genügt, ist nicht entschieden. Der Wortlaut des § 91 Abs 1 („eines … Studiums“) spricht dafür.
 * Für das Sommersemester 2027 ist für Studierende aus der Ukraine noch nichts geregelt.
+* Ob ein Visum allein eine Aufenthaltsberechtigung ist, die wie ein anderer Titel wirkt, ist offen; der Baum führt dann zur offenen Antwort.
+* Für die Rückzahlung eines trotz Beurlaubung ab Semesterbeginn gezahlten Beitrags nennt die Verordnung keine eigene Frist; der Kasten nennt vorsichtshalber die Frist der Rückerstattung (Auslegung).
 
 ## Nicht modelliert
 
-* Die Zählung der Semester im Einzelfall, die Liste der ärmsten Länder, die Personengruppenverordnung im Einzelnen, die Befreiung nach § 92 Abs 6, die Nachzahlung nach § 92 Abs 3, die doppelte Zahlung bei falschen Angaben (§ 92 Abs 4).
+* Die Zählung der Semester im Einzelfall, die Liste der ärmsten Länder, die Personengruppenverordnung (§ 1, `NOR40213436`) über die in der Frage genannten Gruppen hinaus, die Rückerstattung bei einer Vereinbarung über die Studienleistung (§ 92 Abs 5a), die Befreiung nach § 92 Abs 6, die Nachzahlung nach § 92 Abs 3, die doppelte Zahlung bei falschen Angaben (§ 92 Abs 4).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -62,7 +64,7 @@ inductive Blatt where
   | erlass | erlassOffen
   | zahlen | zahlenDritt
   | gemeldet | sofortZahlen | erloschen | fristOffen
-  | rueck | rueckBeurlaubt | keineRueck | rueckOffen
+  | rueck | rueckUrlaubVorab | rueckBeurlaubt | keineRueck | rueckOffen
   deriving DecidableEq, Repr
 
 structure Lage where
@@ -71,8 +73,10 @@ structure Lage where
   einzeln : Wertung := .offen
   beurlaubt : Wertung := .offen
   gleich : Wertung := .offen
-  student : Wertung := .offen
-  ueber : Wertung := .offen
+  /-- Aufenthaltstitel: 0 Aufenthaltsbewilligung „Student“, 1 anderer Titel, 2 keiner (nur Visum oder Ähnliches). -/
+  student : Option Nat := none
+  /-- Überschreitung: 0 ja, 1 nur in manchen von mehreren Studien, 2 nein. -/
+  ueber : Option Nat := none
   beihilfe : Wertung := .offen
   ausland : Wertung := .offen
   sonst : Wertung := .offen
@@ -83,13 +87,22 @@ structure Lage where
   bezahlt : Wertung := .offen
   nochZeit : Wertung := .offen
   zuviel : Wertung := .offen
-  spaeterUrlaub : Wertung := .offen
+  /-- Beurlaubt und trotzdem bezahlt: 0 ab Semesterbeginn, 1 unerwartet während des Semesters, 2 weder noch. -/
+  urlaubArt : Option Nat := none
 
 /-- Ersetzt Blätter eines Baums durch ganze Teilbäume. -/
 def einsetzen {L : Type} (b : Baum L Blatt) (s : Blatt → Option (Baum L Blatt)) : Baum L Blatt :=
   match b with
   | .blatt x => (s x).getD (.blatt x)
   | .frage f ast => .frage f fun i => einsetzen (ast i) s
+
+/-- Frage mit der Zahl als Antwort; die letzte Antwort gilt für alle größeren Zahlen. -/
+def anzahlFrage {L : Type} (id text : String) (labels : List String) (wert : L → Option Nat) (nor url : String) : Frage L :=
+  { id, text, nor, url, zahl := labels.length + 1
+    antwort := fun i => labels.getD i.val "unklar"
+    wert := fun l => ⟨match wert l with | some n => min n (labels.length - 1) | none => labels.length, by
+      split <;> omega⟩
+    sichtbar := fun _ => true }
 
 /-! ## Die Bilder -/
 
@@ -113,16 +126,20 @@ def bild2a : Baum Lage Blatt :=
 
 /-- Bild 2b: Staatsangehörigkeit und Aufenthaltstitel. -/
 def bild2b : Baum Lage Blatt :=
-  .fragen3 "gleich" "EU oder EWR, oder durch\nVertrag oder Personengruppe\ngleichgestellt?" Lage.gleich "NOR40269698" (linkM `Gruppe)
+  .fragen3 "gleich" "EU oder EWR? Oder gleichgestellt:\nVertrag, Asyl oder subsidiärer\nSchutz, 5 Jahre Hauptwohnsitz hier\nvor der ersten Zulassung (Sie oder\nUnterhaltspflichtige), österr.\nAuslandsschule, Südtiroler Matura,\nStipendium, Diplomat, Journalist?" Lage.gleich "NOR40269698" (linkM `Gruppe)
     (.blatt .weiter3)
-    (.fragen3 "stud" "Haben Sie die\nAufenthaltsbewilligung\n„Student“ (und keinen\nanderen Titel)?" Lage.student "NOR40269698" (linkM `Gruppe)
-      (.blatt .weiter5) (.blatt .weiter3) (.blatt .gruppeOffen))
+    (.frage (anzahlFrage "stud" "Welchen Aufenthaltstitel\nhaben Sie?"
+      ["Aufenthaltsbewilligung Student", "anderer Titel", "keiner, nur Visum o. ä."] Lage.student "NOR40269698" (linkM `Gruppe)) fun i =>
+      match i.val with
+        | 0 => .blatt .weiter5 | 1 => .blatt .weiter3 | 2 => .blatt .gruppeOffen | _ => .blatt .gruppeOffen)
     (.blatt .gruppeOffen)
 
 /-- Bild 3: Studienzeit. -/
 def bild3 : Baum Lage Blatt :=
-  .fragen3 "zeit" "Mehr als zwei Semester über\nder Studienzeit? (Bachelor\nmit 6 Semestern: ab dem 9.,\nDiplom: je Abschnitt)" Lage.ueber "NOR40269698" (linkM `ueberschritten)
-    (.blatt .weiter4) (.blatt .keinBeitrag) (.blatt .zeitOffen)
+  .frage (anzahlFrage "zeit" "Mehr als zwei Semester über\nder Studienzeit? (Bachelor\nmit 6 Semestern: ab dem 9.,\nDiplom: je Abschnitt)"
+      ["ja", "nur in manchen Studien", "nein"] Lage.ueber "NOR40269698" (linkM `ueberschritten)) fun i =>
+    match i.val with
+      | 0 => .blatt .weiter4 | 1 => .blatt .zeitOffen | 2 => .blatt .keinBeitrag | _ => .blatt .zeitOffen
 
 /-- Eine Frage nach einem Erlassgrund: Ja führt zum Erlass, Nein zur nächsten Frage, Weiß nicht zu ‚offen‘. -/
 def grund (id text : String) (wert : Lage → Wertung) (nor url : String) (weiter : Baum Lage Blatt) : Baum Lage Blatt :=
@@ -135,7 +152,7 @@ def fragAusland (w : Baum Lage Blatt) : Baum Lage Blatt :=
   grund "ausl" "In diesem Semester im\nAusland: Austauschprogramm\noder Pflicht laut\nStudienplan?" Lage.ausland "NOR40269699" (linkM `Erlass) w
 
 def fragSonst (w : Baum Lage Blatt) : Baum Lage Blatt :=
-  grund "sonst" "Aus einem der ärmsten\nLänder (Liste) oder von\neiner Partneruni mit\ngegenseitigem Erlass?" Lage.sonst "NOR40269699" (linkM `Erlass) w
+  grund "sonst" "Aus einem der ärmsten\nLänder (Liste), oder zuletzt\nan einer Partneruni mit\ngegenseitigem Erlass?" Lage.sonst "NOR40269699" (linkM `Erlass) w
 
 def fragUkraine (w : Baum Lage Blatt) : Baum Lage Blatt :=
   grund "ukr" "Ukrainische\nStaatsbürgerschaft, im\nWintersemester 2026/27?" Lage.ukraine "NOR40281338" (linkM `Erlass) w
@@ -143,7 +160,7 @@ def fragUkraine (w : Baum Lage Blatt) : Baum Lage Blatt :=
 /-- Bild 4: Erlass für EU, EWR und Gleichgestellte über der Studienzeit. -/
 def bild4 : Baum Lage Blatt :=
   fragBeihilfe <|
-  grund "krank" "Über 2 Monate gehindert:\nKrankheit, Schwangerschaft,\nKind bis 7 Jahre oder\nähnliche Betreuung?" Lage.gehindert "NOR40269699" (linkM `hatErlassgrund) <|
+  grund "krank" "Über 2 Monate gehindert:\nKrankheit, Schwangerschaft,\nKind bis zum 7. Geburtstag\noder späterem Schuleintritt\noder ähnliche Betreuung?" Lage.gehindert "NOR40269699" (linkM `hatErlassgrund) <|
   grund "beh" "Behinderung von mindestens\n50 Prozent festgestellt?" Lage.behinderung "NOR40269699" (linkM `hatErlassgrund) <|
   fragAusland <| fragSonst <| fragUkraine <| .blatt .zahlen
 
@@ -168,8 +185,10 @@ def bild7 : Baum Lage Blatt :=
 def bild8 : Baum Lage Blatt :=
   .fragen3 "zuv" "Studienbeitrag gezahlt,\nobwohl ein Erlassgrund\nbestand?" Lage.zuviel "NOR40246755" (linkM `rueckerstattungAntragBis)
     (.blatt .rueck)
-    (.fragen3 "spaet" "Unerwartet mitten im Semester\nbeurlaubt (bis 30. November\noder 30. April), für mehr als\ndie Hälfte des Semesters?" Lage.spaeterUrlaub "NOR40269699" (linkM `studienbeitrag)
-      (.blatt .rueckBeurlaubt) (.blatt .keineRueck) (.blatt .rueckOffen))
+    (.frage (anzahlFrage "spaet" "Beurlaubt und trotzdem\nbezahlt? Unerwartet im\nSemester zählt nur bis\n30. November (Winter) oder\n30. April (Sommer) und für\nmehr als das halbe Semester."
+      ["ab Semesterbeginn", "unerwartet im Semester", "weder noch"] Lage.urlaubArt "NOR40269699" (linkM `studienbeitrag)) fun i =>
+      match i.val with
+        | 0 => .blatt .rueckUrlaubVorab | 1 => .blatt .rueckBeurlaubt | 2 => .blatt .keineRueck | _ => .blatt .rueckOffen)
     (.blatt .rueckOffen)
 
 /-- Das ganze Verfahren bis zum Ergebnis über den Studienbeitrag. -/
@@ -202,22 +221,23 @@ def Blatt.kasten : Blatt → Kasten
   | .nichtUni => k "k-nicht-uni" "Nicht in diesem Baum: FH,\nPH und Privatuniversität\nhaben eigene Regeln.\nFragen Sie dort." "NOR40269698" (linkM `studienbeitrag)
   | .lehrgang => k "k-lehrgang" "Nicht in diesem Baum: Für\nUniversitätslehrgänge und\nandere Lehrgänge gilt ein\neigener Beitrag. Fragen Sie\ndie Universität." "NOR40269698" (linkM `Gruppe)
   | .artOffen => k "k-art-offen" "Offen: Fragen Sie die\nStudienabteilung, wie Sie\nzugelassen sind. Zahlen Sie,\nwas vorgeschrieben ist." "NOR40269698" (linkM `Gruppe)
-  | .beurlaubt => k "k-url" "Kein Studienbeitrag. Den\nÖH-Beitrag müssen Sie\ntrotzdem zahlen (26,20 Euro\nim Studienjahr 2026/27)." "NOR40269699" (linkM `studienbeitrag)
+  | .beurlaubt => k "k-url" "Kein Studienbeitrag. Den\nÖH-Beitrag müssen Sie\ntrotzdem zahlen (26,20 Euro\nim Studienjahr 2026/27).\nSchon bezahlt: Bild 8." "NOR40269699" (linkM `studienbeitrag)
   | .beurlaubtOffen => k "k-url-offen" "Offen: Sehen Sie im Bescheid\nnach. Bis dahin zahlen Sie\ndie Beiträge, sonst erlischt\ndie Zulassung." "NOR40269699" (linkM `studienbeitrag)
   | .gruppeOffen => k "k-gruppe-offen" "Offen: Fragen Sie die\nStudienabteilung. Zahlen Sie\nbis zur Frist, sonst erlischt\ndie Zulassung. Zu viel\nGezahltes: Bild 8." "NOR40269698" (linkM `Gruppe)
   | .keinBeitrag => k "k-kein" "Kein Studienbeitrag. Den\nÖH-Beitrag zahlen Sie trotzdem\n(26,20 Euro, 2026/27).\nWeiter mit Bild 7." "NOR40269698" (linkM `ueberschritten)
-  | .zeitOffen => k "k-zeit-offen" "Offen: Fragen Sie die\nStudienabteilung nach Ihrer\nSemesterzahl. Zahlen Sie bis\nzur Frist, was die Uni\nvorschreibt." "NOR40269698" (linkM `ueberschritten)
-  | .erlass => k "k-erlass" s!"Erlass beantragen, bis\n{tag (erlassAntragBis .winter)} (Winter) oder\n{tag (erlassAntragBis .sommer)} (Sommer), wenn die\nUni nichts anderes sagt.\nDen ÖH-Beitrag zahlen Sie.\nWeiter mit Bild 7." "NOR40246755" (linkM `erlassAntragBis)
-  | .erlassOffen => k "k-erlass-offen" "Offen: Stellen Sie den Antrag\nauf Erlass mit Nachweisen und\nzahlen Sie, falls er nicht\nrechtzeitig bewilligt ist.\nWeiter mit Bild 7." "NOR40269699" (linkM `hatErlassgrund)
-  | .zahlen => k "k-zahlen" "Zahlen: 363,36 Euro je\nSemester, im Voraus, dazu\nden ÖH-Beitrag (26,20 Euro,\n2026/27). Weiter mit Bild 7." "NOR40269698" (linkM `beitragStandardCent)
-  | .zahlenDritt => k "k-zahlen-dritt" "Zahlen: 726,72 Euro je\nSemester, im Voraus, dazu\nden ÖH-Beitrag (26,20 Euro,\n2026/27). Weiter mit Bild 7." "NOR40269698" (linkM `beitragDrittstaatCent)
+  | .zeitOffen => k "k-zeit-offen" "Offen: Fragen Sie die\nStudienabteilung nach Ihrer\nSemesterzahl, bei mehreren\nStudien auch, ob eines\nschon genügt. Zahlen Sie bis\nzur Frist, was die Uni\nvorschreibt." "NOR40269698" (linkM `ueberschritten)
+  | .erlass => k "k-erlass" s!"Erlass beantragen, bis\n{tag (erlassAntragBis .winter)} (Winter) oder\n{tag (erlassAntragBis .sommer)} (Sommer), wenn die\nUni nichts anderes sagt, an\njeder Uni getrennt. Nachweise\nzu spät: zahlen, dann\nzurückholen (Bild 8). Den\nÖH-Beitrag zahlen Sie.\nWeiter mit Bild 7." "NOR40246755" (linkM `erlassAntragBis)
+  | .erlassOffen => k "k-erlass-offen" "Offen: Beantragen Sie den\nErlass mit Nachweisen, an\njeder Uni getrennt. Ist er\nnicht rechtzeitig bewilligt,\nzahlen Sie und holen den\nBeitrag zurück (Bild 8).\nWeiter mit Bild 7." "NOR40269699" (linkM `hatErlassgrund)
+  | .zahlen => k "k-zahlen" "Zahlen: 363,36 Euro je\nSemester, im Voraus, dazu\nden ÖH-Beitrag (26,20 Euro,\n2026/27). Ukraine: Für\nSommer 2027 gibt es noch\nkeine Regel. Vorher prüfen,\nsonst Rückerstattung\nversuchen. Weiter mit Bild 7." "NOR40269698" (linkM `beitragStandardCent)
+  | .zahlenDritt => k "k-zahlen-dritt" "Zahlen: 726,72 Euro je\nSemester, im Voraus, dazu\nden ÖH-Beitrag (26,20 Euro,\n2026/27). Ukraine: Für\nSommer 2027 gibt es noch\nkeine Regel. Vorher prüfen,\nsonst Rückerstattung\nversuchen. Weiter mit Bild 7." "NOR40269698" (linkM `beitragDrittstaatCent)
   | .gemeldet => k "k-gemeldet" "Gemeldet, wenn die Frist\neingehalten ist. Prüfen Sie\ndie Studienbestätigung." "NOR40269710" (linkM `meldungWirksam)
   | .sofortZahlen => k "k-sofort" "Sofort zahlen. Das Geld muss\nrechtzeitig ankommen. Fragen\nSie die Universität: Ihre\nFrist kann früher enden." "NOR40269710" (linkM `meldungWirksam)
   | .erloschen => k "k-erloschen" "Die Zulassung erlischt ohne\nMeldung. Sie können sich neu\nzulassen lassen. Fragen Sie\ndie Studienabteilung." "NOR40261569" (linkM `meldungWirksam)
   | .fristOffen => k "k-frist-offen" "Offen: Fragen Sie heute die\nStudienabteilung und zahlen\nSie sofort." "NOR40269710" (linkM `meldungWirksam)
   | .rueck => k "k-rueck" s!"Rückerstattung beantragen, wo\nSie bezahlt haben: bis\n{tag (rueckerstattungAntragBis .winter)} (Winter) oder\n{tag (rueckerstattungAntragBis .sommer)} (Sommer)." "NOR40246755" (linkM `rueckerstattungAntragBis)
+  | .rueckUrlaubVorab => k "k-rueck-vorab" s!"Sie schulden keinen\nStudienbeitrag. Verlangen Sie\nihn bei der Uni zurück,\nvorsichtshalber bis\n{tag (rueckerstattungAntragBis .winter)} (Winter) oder\n{tag (rueckerstattungAntragBis .sommer)} (Sommer)." "NOR40269699" (linkM `rueckerstattungAntragBis)
   | .rueckBeurlaubt => k "k-rueck-url" s!"Rückerstattung auf Antrag, bis\n{tag (rueckerstattungAntragBis .winter)} (Winter) oder\n{tag (rueckerstattungAntragBis .sommer)} (Sommer)." "NOR40246755" (linkM `rueckerstattungAntragBis)
-  | .keineRueck => k "k-rueck-nein" "Keine Rückerstattung aus\ndiesen Gründen. Andere Gründe\nfragen Sie bei der Uni." "NOR40269699" (linkM `rueckerstattungAntragBis)
+  | .keineRueck => k "k-rueck-nein" "Keine Rückerstattung aus\ndiesen Gründen. Eine\nVereinbarung über die\nStudienleistung kann sie\nvorsehen. Fragen Sie die Uni." "NOR40269699" (linkM `rueckerstattungAntragBis)
   | .rueckOffen => k "k-rueck-offen" "Offen: Stellen Sie den Antrag\nauf Rückerstattung innerhalb\nder Frist." "NOR40246755" (linkM `rueckerstattungAntragBis)
 
 def diagramm1 : Diagramm := zeichnen "Bild 1a: Welches Studium?" Blatt.kasten bild1
@@ -244,7 +264,7 @@ def klasse : Blatt → Option Ergebnis
 
 /-- **Satz (§§ 91, 92):** Bei feststehenden Antworten liefert der Baum genau das Ergebnis von `studienbeitrag`: für ordentliche Studierende (Bachelor mit sechs Semestern, im achten oder neunten Semester). -/
 theorem beitrag_wie_modell : ∀ (url gleich stud ueber beih ausl sonst ukr krank beh : Bool),
-    let l : Lage := { uni := .ja, ordentlich := .ja, beurlaubt := .ofBool url, gleich := .ofBool gleich, student := .ofBool stud, ueber := .ofBool ueber, beihilfe := .ofBool beih, ausland := .ofBool ausl, sonst := .ofBool sonst, ukraine := .ofBool ukr, gehindert := .ofBool krank, behinderung := .ofBool beh }
+    let l : Lage := { uni := .ja, ordentlich := .ja, beurlaubt := .ofBool url, gleich := .ofBool gleich, student := some (if stud then 0 else 1), ueber := some (if ueber then 0 else 2), beihilfe := .ofBool beih, ausland := .ofBool ausl, sonst := .ofBool sonst, ukraine := .ofBool ukr, gehindert := .ofBool krank, behinderung := .ofBool beh }
     let g : Studienbeitrag.Gruppe := if gleich || !stud then .euEwrGleichgestellt else .drittstaatStudierende
     let e : Erlass := { Erlass.keine with mobilitaet := ausl, gehindert := krank, behinderung50 := beh, beihilfe := beih, ldc := sonst, ukraine := ukr }
     klasse (auswerten l ganz) = some (studienbeitrag g 6 (if ueber then 9 else 8) url e) := by
@@ -278,13 +298,13 @@ theorem beitrag_jedes_blatt :
       [.nichtUni, .artOffen, .weiter1b, .artOffen, .weiter2] ∧
     (([{ einzeln := .ja }, { einzeln := .nein }, { einzeln := .offen }] : List Lage).map (auswerten · bild1b)) = [.weiter6, .lehrgang, .artOffen] ∧
     (([{ beurlaubt := .ja }, { beurlaubt := .nein }, { beurlaubt := .offen }] : List Lage).map (auswerten · bild2a)) = [.beurlaubt, .weiter2b, .beurlaubtOffen] ∧
-    (([{ gleich := .ja }, { gleich := .nein, student := .ja }, { gleich := .offen }] : List Lage).map (auswerten · bild2b)) = [.weiter3, .weiter5, .gruppeOffen] ∧
-    (([{ ueber := .ja }, { ueber := .nein }, { ueber := .offen }] : List Lage).map (auswerten · bild3)) = [.weiter4, .keinBeitrag, .zeitOffen] ∧
+    (([{ gleich := .ja }, { gleich := .nein, student := some 0 }, { gleich := .nein, student := some 1 }, { gleich := .nein, student := some 2 }, { gleich := .offen }] : List Lage).map (auswerten · bild2b)) = [.weiter3, .weiter5, .weiter3, .gruppeOffen, .gruppeOffen] ∧
+    (([{ ueber := some 0 }, { ueber := some 1 }, { ueber := some 2 }, {}] : List Lage).map (auswerten · bild3)) = [.weiter4, .zeitOffen, .keinBeitrag, .zeitOffen] ∧
     (([{ beihilfe := .ja }, { beihilfe := .offen }, { beihilfe := .nein, gehindert := .nein, behinderung := .nein, ausland := .nein, sonst := .nein, ukraine := .nein }] : List Lage).map (auswerten · bild4)) = [.erlass, .erlassOffen, .zahlen] ∧
     auswerten { beihilfe := .nein, ausland := .nein, sonst := .nein, ukraine := .nein } bild5 = .zahlenDritt ∧
     auswerten { rektorat := .nein, ukraine := .nein } bild6 = .zahlen ∧
     (([{ bezahlt := .ja }, { bezahlt := .nein, nochZeit := .ja }, { bezahlt := .nein, nochZeit := .nein }, { bezahlt := .offen }] : List Lage).map (auswerten · bild7)) = [.gemeldet, .sofortZahlen, .erloschen, .fristOffen] ∧
-    (([{ zuviel := .ja }, { zuviel := .nein, spaeterUrlaub := .ja }, { zuviel := .nein, spaeterUrlaub := .nein }, { zuviel := .offen }] : List Lage).map (auswerten · bild8)) = [.rueck, .rueckBeurlaubt, .keineRueck, .rueckOffen] := by
+    (([{ zuviel := .ja }, { zuviel := .nein, urlaubArt := some 0 }, { zuviel := .nein, urlaubArt := some 1 }, { zuviel := .nein, urlaubArt := some 2 }, { zuviel := .offen }] : List Lage).map (auswerten · bild8)) = [.rueck, .rueckUrlaubVorab, .rueckBeurlaubt, .keineRueck, .rueckOffen] := by
   decide +kernel
 
 /-- **Satz:** Jeder Kasten ‚Offen‘, zu dem eine Antwort führt, steht in einem Bild. -/
