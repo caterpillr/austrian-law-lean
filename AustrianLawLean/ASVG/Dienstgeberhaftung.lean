@@ -1,4 +1,5 @@
 import AustrianLawLean.ABGB.Schadenersatz
+import AustrianLawLean.Grundlagen.Wertung
 
 /-!
 # Dienstgeberhaftungsprivileg (§ 333 ASVG)
@@ -143,7 +144,12 @@ inductive Ergebnis where
     nicht. (2) Anderer Schädiger: nicht geregelt. (3) Verkehrsmittel mit erhöhter Haftpflicht:
     Abs 1 und 2 nicht anzuwenden, Haftung des Dienstgebers bis zur Versicherungssumme, bei Vorsatz
     unbegrenzt; für Vertreter und Aufseher keine Regel im Modell (Satz 2 nennt nur den Dienstgeber).
-    (4) Sonst Abs 1 und 2: nur bei Vorsatz Ersatz, gemindert um die Leistungen der Unfallversicherung. -/
+    (4) Sonst Abs 1 und 2: nur bei Vorsatz Ersatz, gemindert um die Leistungen der Unfallversicherung.
+    @key 10008147/p333/abs1/satz1
+    @key 10008147/p333/abs2
+    @key 10008147/p333/abs3/satz1
+    @key 10008147/p333/abs3/satz2
+    @key 10008147/p333/abs4 -/
 def ergebnis (f : Fall) (schaden uvLeistung versicherungssumme : Nat) : Ergebnis :=
   if f.schaden = .sache || !f.arbeitsunfallOderBK then .allgemeineRegeln none
   else if f.schaediger = .anderer then .nichtGeregelt
@@ -153,6 +159,19 @@ def ergebnis (f : Fall) (schaden uvLeistung versicherungssumme : Nat) : Ergebnis
      else .allgemeineRegeln (some versicherungssumme))
   else if f.verschulden = .vorsatz then .ersatzNachAbzugUV (schaden - uvLeistung)
   else .keinErsatz
+
+open AustrianLawLean.Grundlagen.Wertung in
+/-- § 333 Abs 1 Satz 2: Die Einschränkung gilt auch gegenüber den Hinterbliebenen, wenn der Tod auf die Körperverletzung durch den
+    Arbeitsunfall oder auf die Berufskrankheit zurückzuführen ist. Ist er das nicht, sagt der Satz nichts (offen).
+    @key 10008147/p333/abs1/satz2 -/
+def einschraenkungFuerHinterbliebene (todInfolgeVonUnfallOderBK : Wertung) : Wertung :=
+  match todInfolgeVonUnfallOderBK with
+  | .ja => .ja
+  | _ => .offen
+
+open AustrianLawLean.Grundlagen.Wertung in
+example : einschraenkungFuerHinterbliebene .ja = .ja ∧ einschraenkungFuerHinterbliebene .nein = .offen ∧
+    einschraenkungFuerHinterbliebene .offen = .offen := by decide
 
 /-! ## Sätze -/
 

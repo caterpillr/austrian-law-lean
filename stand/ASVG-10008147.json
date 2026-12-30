@@ -567,6 +567,7 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/ASVG/Arbeitsunfall.lean",
+        "AustrianLawLean/ASVG/Gleichgestellt176.lean",
         "AustrianLawLean/Faelle/Wegunfall.lean"
       ]
     },
@@ -984,6 +985,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-23",
       "dateien": [
+        "AustrianLawLean/ASVG/Kinderzuschuss207.lean",
         "AustrianLawLean/Praxisfaelle/ASVGKinderzuschuss.lean"
       ],
       "historisch": [
