@@ -12,7 +12,7 @@ Fassung: RIS 20.12.2026, UStG 1994 § 12 (NOR40263528).
 § 12 Abs 10 Satz 1 (Auszug): „Ändern sich bei einem Gegenstand, den der Unternehmer in seinem Unternehmen als Anlagevermögen verwendet oder nutzt,“
 
 Weitere Bezugspunkte, jeweils nur im beschriebenen Umfang:
-* UStG 1994 § 21 (NOR40265464)
+* UStG 1994 § 21 (NOR40265464; ab 1. Jänner 2027 NOR40273701)
 
 ## Geprüfte Werte
 

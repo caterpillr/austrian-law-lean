@@ -469,4 +469,9 @@ example : (verjaehrungEnde (tagNr 2050 1 1) ⟨2028, 3, 6⟩ argKalender).spaet 
     (Regel.zivilrecht.ende argKalender (plusJahre ⟨2028, 3, 6⟩ 10).toTag).spaet :=
   verjaehrung_hoechstens_zehn_jahre _ _ argKalender (by decide)
 
+/-- § 29 Abs 1: vier Wochen für die schriftliche Anzeige, ab Kenntnis von der Person des Versicherers. -/
+def anzeigeFristWochen : Nat := 4
+
+example : anzeigeFristWochen = 4 := rfl
+
 end AustrianLawLean.KHVG.Direktanspruch
