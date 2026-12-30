@@ -1,4 +1,5 @@
 import AustrianLawLean.ABGB.Schadenersatz
+import AustrianLawLean.Grundlagen.Wertung
 
 /-!
 # Dienstgeberhaftungsprivileg (§ 333 ASVG)
@@ -107,6 +108,14 @@ inductive Schaediger where
   | anderer
   deriving DecidableEq, Repr
 
+/-- Wer Ersatz verlangt. -/
+inductive Anspruchsteller where
+  | versicherter
+  /-- Hinterbliebene; `todInfolge`: Der Tod ist auf die körperliche Verletzung durch den Arbeitsunfall oder auf die Berufskrankheit
+      zurückzuführen. -/
+  | hinterbliebene (todInfolge : Bool)
+  deriving DecidableEq, Repr
+
 /-- Sachverhalt für § 333. -/
 structure Fall where
   /-- Art des Schadens. -/
@@ -120,6 +129,8 @@ structure Fall where
   /-- Der Unfall trat durch ein Verkehrsmittel ein, für dessen Betrieb kraft Gesetzes eine erhöhte
       Haftpflicht besteht (Abs 3 Satz 1). -/
   verkehrsmittelErhoehteHaftpflicht : Bool := false
+  /-- Wer den Anspruch erhebt (Abs 1 Satz 2). -/
+  anspruch : Anspruchsteller := .versicherter
   deriving DecidableEq, Repr
 
 /-- Ergebnis der Prüfung des Haftungsprivilegs. -/
@@ -133,26 +144,45 @@ inductive Ergebnis where
       allgemeinen Haftungsregeln gelten, bei Abs 3 ohne Vorsatz begrenzt auf die Versicherungssumme
       (`some summe`), sonst unbegrenzt (`none`). -/
   | allgemeineRegeln (grenze : Option Nat)
-  /-- Das Modell enthält für diesen Schädiger keine Regel (Arbeitskollegen und andere). -/
+  /-- Das Modell enthält keine Regel: anderer Schädiger (Arbeitskollegen und andere) oder Hinterbliebene, deren Anspruch nicht an einen
+      Tod infolge des Unfalls oder der Berufskrankheit anknüpft. -/
   | nichtGeregelt
   deriving DecidableEq, Repr
 
 /-- § 333: Ergebnis für einen Schaden `schaden` Cent bei Leistungen `uvLeistung` Cent der
     Unfallversicherung und einer Versicherungssumme `versicherungssumme` Cent der Haftpflicht-
     versicherung (nur für Abs 3). Reihenfolge: (1) Sachschaden oder kein Arbeitsunfall: § 333 greift
-    nicht. (2) Anderer Schädiger: nicht geregelt. (3) Verkehrsmittel mit erhöhter Haftpflicht:
+    nicht. (2) Anderer Schädiger, oder Hinterbliebene ohne Tod infolge (Abs 1 Satz 2 sagt dazu nichts): nicht geregelt. (3) Verkehrsmittel mit erhöhter Haftpflicht:
     Abs 1 und 2 nicht anzuwenden, Haftung des Dienstgebers bis zur Versicherungssumme, bei Vorsatz
     unbegrenzt; für Vertreter und Aufseher keine Regel im Modell (Satz 2 nennt nur den Dienstgeber).
-    (4) Sonst Abs 1 und 2: nur bei Vorsatz Ersatz, gemindert um die Leistungen der Unfallversicherung. -/
+    (4) Sonst Abs 1 und 2: nur bei Vorsatz Ersatz, gemindert um die Leistungen der Unfallversicherung.
+    @key 10008147/p333/abs1/satz1
+    @key 10008147/p333/abs1/satz2
+    @key 10008147/p333/abs2
+    @key 10008147/p333/abs3/satz1
+    @key 10008147/p333/abs3/satz2
+    @key 10008147/p333/abs4 -/
 def ergebnis (f : Fall) (schaden uvLeistung versicherungssumme : Nat) : Ergebnis :=
   if f.schaden = .sache || !f.arbeitsunfallOderBK then .allgemeineRegeln none
-  else if f.schaediger = .anderer then .nichtGeregelt
+  else if f.schaediger = .anderer || f.anspruch = .hinterbliebene false then .nichtGeregelt
   else if f.verkehrsmittelErhoehteHaftpflicht then
     (if f.schaediger ≠ .dienstgeber then .nichtGeregelt
      else if f.verschulden = .vorsatz then .allgemeineRegeln none
      else .allgemeineRegeln (some versicherungssumme))
   else if f.verschulden = .vorsatz then .ersatzNachAbzugUV (schaden - uvLeistung)
   else .keinErsatz
+
+/-- § 333 Abs 1 Satz 2: Stirbt der Versicherte infolge der Verletzung, gilt für die Hinterbliebenen dieselbe Einschränkung wie für ihn;
+    ohne Tod infolge sagt der Satz nichts. -/
+example :
+    ergebnis { schaden := .koerper, arbeitsunfallOderBK := true, schaediger := .dienstgeber, verschulden := .grob,
+               anspruch := .hinterbliebene true } 1000 0 0 = .keinErsatz ∧
+    ergebnis { schaden := .koerper, arbeitsunfallOderBK := true, schaediger := .dienstgeber, verschulden := .vorsatz,
+               anspruch := .hinterbliebene true } 1000 400 0 = .ersatzNachAbzugUV 600 ∧
+    ergebnis { schaden := .koerper, arbeitsunfallOderBK := true, schaediger := .dienstgeber, verschulden := .grob,
+               anspruch := .hinterbliebene false } 1000 0 0 = .nichtGeregelt ∧
+    ergebnis { schaden := .koerper, arbeitsunfallOderBK := true, schaediger := .dienstgeber, verschulden := .grob,
+               anspruch := .versicherter } 1000 0 0 = .keinErsatz := by decide
 
 /-! ## Sätze -/
 

@@ -2068,6 +2068,8 @@ FRAGEN_GRUPPE = {
     "PensionUebergang745": 2,  # AustrianLawLean/Fragen/PensionUebergang745.lean (ASVG §§ 736, 745, 747)
     "AsvgRehageldBerufskrankheit": 2,  # AustrianLawLean/Fragen/AsvgRehageldBerufskrankheit.lean (ASVG §§ 108i, 775 bis 823, Anlage 1)
     "AsvgAltfaelle": 2,  # AustrianLawLean/Fragen/AsvgAltfaelle.lean (alte Ansprüche aus der Sozialversicherung)
+    "AsvgUnfall": 2,  # AustrianLawLean/Fragen/AsvgUnfall.lean (Retten ohne Versicherung, Alkohol, Unterbrechung, Kinderzuschuss)
+    "AsvgNachtraege": 2,  # AustrianLawLean/Fragen/AsvgNachtraege.lean (ASVG-Übergangsartikel: späte Anträge)
     "MehrfachGeringfuegigDienstordnung": 2,  # AustrianLawLean/Fragen/MehrfachGeringfuegigDienstordnung.lean (ASVG §§ 460c, 471g bis 471m)
     "KassenGremienAufsicht": 2,  # AustrianLawLean/Fragen/KassenGremienAufsicht.lean (ASVG §§ 418 bis 459i)
     "Krankenkasse": 2,  # AustrianLawLean/Fragen/Krankenkasse.lean (ASVG §§ 23 bis 31d)
