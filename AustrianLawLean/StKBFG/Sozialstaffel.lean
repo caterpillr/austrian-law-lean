@@ -1,0 +1,418 @@
+import AustrianLawLean.Grundlagen.Datum
+
+/-!
+# StKBFG 2019 – Sozialstaffel der Elternbeiträge und Sozialstaffel-Beitragsersatz (§§ 9 und 10)
+
+Keine Rechtsauskunft. Siehe README.
+
+Fassung: RIS, Landesrecht Steiermark, Gesetzesnummer 20001504, abgerufen am 29. Dezember 2026 (letzte Änderung LGBl. Nr. 83/2026).
+§ 9 (`LST40036606`, ab 14. 9. 2026), § 10 (`LST40031030`, ab 11. 9. 2023). Keine Kundmachung der aufgewerteten Beträge
+gelesen (siehe „Geltungsbeginn“).
+
+§ 9 Abs 1 Z 2 (Wortlaut, Auszug): „Für alle Kinder bis zum Schuleintritt, die eine der genannten Einrichtungen besuchen, werden für jene
+Betriebszeiten, in denen die Sozialstaffel angeboten wird, Kostenbeiträge in maximal jener Höhe eingehoben, die sich auf Grund der
+Sozialstaffel gemäß Abs. 2 ergeben.“
+
+§ 9 Abs 2 (Wortlaut, Auszug): „Ausgehend von einer mindestens halbtägigen Einschreibung pro Kind an 5 Tagen pro Woche wird die
+Sozialstaffel laut folgender Tabelle festgesetzt.“ Spaltenkopf: „Maximaler monatlicher Elternbeitrag in Euro für je zwei tägliche
+Betreuungsstunden“.
+
+§ 9 Abs 3 (Wortlaut): „Für weitere Kinder, für die ein haushaltszugehöriger Elternteil Familienbeihilfe bezieht, ist bei der
+Berechnung des Elternbeitrages eine Rückstufung um eine Stufe in der Einkommensstaffel je weiteres Kind vorzunehmen. Für Eltern mit
+mehreren Kindern und einem Familiennettoeinkommen über der Einkommenshöchstgrenze ist die Staffel zum Zweck der Rückstufung in
+Schritten von jeweils € 250,86 fiktiv fortzuführen.“
+
+§ 9 Abs 5 (Wortlaut, Auszug): „Die Höhe des Beitragsersatzes ergibt sich aus der Differenz zwischen dem Kostenbeitrag, den die Eltern
+(Erziehungsberechtigten) des jeweiligen Kindes auf Grund der Sozialstaffel gemäß Abs. 2 in der höchsten Einkommensstufe zu leisten
+hätten, und dem Kostenbeitrag, der sich nach dieser Sozialstaffel auf Grund des ermittelten monatlichen Familiennettoeinkommens
+errechnet.“
+
+§ 9 Abs 6 (Wortlaut, Auszug): „Wenn Eltern (Erziehungsberechtigte) den Erhalterinnen/Erhaltern keine oder unzureichende
+Einkommensunterlagen vorlegen, ist maximal der Elternbeitrag der höchsten Einkommensstufe vorzuschreiben, es kann in diesem Fall kein
+Beitragsersatz gewährt werden.“
+
+§ 10 Abs 4 (Wortlaut, Auszug): „Die errechneten Differenzkosten werden zu 63 % vom Land Steiermark und zu 37 % von der
+Hauptwohnsitzgemeinde des jeweiligen Kindes getragen.“
+
+Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
+
+## Geltungsbeginn
+
+Die Tabellen stehen seit der Fassung LGBl. Nr. 71/2023 (§ 29a Abs 1 Z 1: 11. September 2023) im Gesetz. Sie sind
+wertgesichert: in § 9 Einkommen und Beitrag ab dem Kinderbetreuungsjahr 2024/25 (Abs 9), in § 10 das Einkommen ab 2024/25 und der
+Stundenbeitrag mit Beginn des Kalenderjahres ab 2024 (Abs 7). Die aufgewerteten Beträge stehen nicht im Gesetzestext. Deshalb gibt
+`gesetzstaffel` die Tabellen nur für das Fenster heraus, in dem der Text selbst gilt: § 9 vom 11. September 2023 bis 31. August 2024,
+§ 10 bis 31. Dezember 2023. Für jeden anderen Tag ist die Antwort `none`; die Rechenregeln nehmen dann eine `Staffel` als Eingabe.
+Frühere Fassungen (ab 14. September 2020) hatten andere Tabellen und sind nicht modelliert. Die Fassung vom 14. September 2026
+ändert in § 9 nur Abs 1 Z 1 und 2, Abs 2 zweiter Satz, Abs 5 dritter Satz und Abs 6 (§ 29a Abs 7), nicht die Tabellen.
+
+## Lesarten
+
+* **Rückstufung mit fiktiven Stufen:** Die höchste Stufe beginnt bei 3 135,82 Euro. Über ihr zählt jede weitere Strecke von
+  250,86 Euro als eigene fiktive Stufe; das entspricht der Breite der Stufe darunter (2 884,96 bis 3 135,81).
+* **Ungerade Stundenzahl:** Der Beitrag gilt ‚für je zwei tägliche Betreuungsstunden‘. Für fünf oder sieben Stunden sagt der Text
+  nicht, wie der Rest zählt (`none`). Unter fünf Stunden (keine halbtägige Einschreibung) `none`.
+* **Alter:** Die erste Tabelle gilt ‚ab dem 3. Lebensjahr‘, die zweite für Kinder ‚unter drei Jahren‘ in alterserweiterten Gruppen und
+  Kinderhäusern. Wörtlich beginnt das dritte Lebensjahr mit dem zweiten Geburtstag; dann treffen dort beide Überschriften auf
+  Zweijährige zu (`none`). In Krippen gilt die zweite Tabelle für jedes Alter. In § 10 trennt der dritte Geburtstag klar.
+* **Pflichtjahr:** Nicht über § 8 abgegolten sind die Stunden über 30 in der Woche, bei fünf Tagen also die Stunden über sechs am Tag.
+* **Weitere Kinder:** Die Zahl ist eine Eingabe: jedes weitere Kind mit Familienbeihilfe im Haushalt neben dem betreuten.
+
+## Spannungen
+
+**Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt): Die Überschriften der Tabellen in § 9 Abs 2 überschneiden sich
+für Zweijährige in alterserweiterten Gruppen und Kinderhäusern (‚ab dem 3. Lebensjahr‘ und ‚unter drei Jahren‘).
+
+## Befunde
+
+* **Mehr Geschwister erhöhen den Höchstbeitrag nie, mehr Einkommen senkt ihn nie** (für die Staffeln des Gesetzestextes,
+  `beitrag_monoton_kinder`, `beitrag_monoton_einkommen`).
+* **Ohne Einkommensnachweise höchstens der Höchstbeitrag und kein Ersatz** (§ 9 Abs 6, `ohne_unterlagen_kein_ersatz`).
+* **Beitrag und Ersatz ergänzen einander zum Höchstbeitrag**, wo die Voraussetzungen erfüllt sind (`beitrag_plus_ersatz`).
+
+## Nicht modelliert
+
+* Die Aufwertung der Beträge (§ 9 Abs 9, § 10 Abs 7) und die Verordnung über das Familiennettoeinkommen (§ 9 Abs 4).
+* Die wochenweise Rechnung bei stillgelegten Hauptferien (§ 9 Abs 2 zweiter Satz, Abs 5 dritter und vierter Satz: ein Viertel).
+* Nachzahlung und Rückerstattung bei falschen Unterlagen (§ 9 Abs 6 zweiter Satz), Aufbewahrung und Kontrolle.
+* Verfahren, Bescheid und Auszahlung (§ 9 Abs 7 und 8, § 10 Abs 5 und 6).
+* Die Leistungen nach dem Behindertengesetz und dem Kinder- und Jugendhilfegesetz zählen nicht als Beiträge.
+
+Keine Rechtsauskunft. Siehe README.
+
+@nicht-modelliert p9/abs1/z2/satz1: die Wahl zum Beginn des Betriebsjahres und der einmalige Wechsel sind in der Eingabe `staffelAngeboten` enthalten
+@nicht-modelliert p9/abs4: Verordnung über das Familiennettoeinkommen, nicht gelesen
+@nicht-modelliert p9/abs7: Zuständigkeit und Bescheid
+@nicht-modelliert p9/abs8: Auszahlung an die Erhalterin
+@nicht-modelliert p9/abs9: Wertsicherung mit einem Index, den der Text nicht zahlenmäßig nennt
+@nicht-modelliert p10/abs5: Bescheid des Landes und der Gemeinde
+@nicht-modelliert p10/abs6: Auszahlung
+@nicht-modelliert p10/abs7: Wertsicherung
+-/
+
+namespace AustrianLawLean.StKBFG.Sozialstaffel
+
+open AustrianLawLean.Grundlagen
+
+/-- Eine Sozialstaffel: die zehn Beträge zu den Einkommensstufen. Die neun Obergrenzen der Stufen 1 bis 9 und der Schritt der
+fiktiven Stufen (§ 9 Abs 3) sind Teil der Staffel, damit aufgewertete Staffeln eingegeben werden können. Einkommen in Cent. -/
+structure Staffel where
+  g1 : Nat
+  g2 : Nat
+  g3 : Nat
+  g4 : Nat
+  g5 : Nat
+  g6 : Nat
+  g7 : Nat
+  g8 : Nat
+  g9 : Nat
+  schritt : Nat
+  betraege : List Nat
+  deriving DecidableEq
+
+/-- Die Einkommensgrenzen der Tabellen in § 9 Abs 2 und § 10 Abs 2 (Cent). -/
+def gesetzGrenzen (betraege : List Nat) : Staffel :=
+  ⟨188145, 200689, 213233, 225777, 238321, 250865, 263409, 288495, 313581, 25086, betraege⟩
+
+/-- § 9 Abs 2, erste Tabelle (ab dem 3. Lebensjahr), Cent je zwei tägliche Betreuungsstunden im Monat.
+@key p9/abs2/satz1 -/
+def kindergartenStaffel : Staffel :=
+  gesetzGrenzen [0, 1002, 1504, 2005, 2508, 3011, 3511, 4014, 4516, 5018]
+
+/-- § 9 Abs 2, zweite Tabelle (Krippen und unter Dreijährige), Cent je zwei tägliche Betreuungsstunden im Monat. -/
+def krippenStaffel : Staffel :=
+  gesetzGrenzen [1582, 2584, 3086, 3587, 4090, 4593, 5093, 5596, 6098, 6600]
+
+/-- § 10 Abs 2, erste Tabelle (ab drei Jahren), in Zehntausendstel Euro je Betreuungsstunde (0,5322 Euro = 5322).
+@key p10/abs2 -/
+def tagesmutterStaffelAbDrei : Staffel :=
+  gesetzGrenzen [0, 5322, 8122, 10785, 13448, 16111, 18771, 21572, 24233, 26894]
+
+/-- § 10 Abs 2, zweite Tabelle (unter drei Jahren), in Zehntausendstel Euro je Betreuungsstunde. -/
+def tagesmutterStaffelUnterDrei : Staffel :=
+  gesetzGrenzen [6455, 10543, 12587, 14631, 16675, 18718, 20762, 22806, 24850, 26894]
+
+/-- 1, wenn das Einkommen über der Grenze liegt. -/
+def ueber (grenze einkommen : Nat) : Nat := if grenze < einkommen then 1 else 0
+
+/-- § 9 Abs 2 und 3: die Einkommensstufe, über der höchsten in fiktiven Schritten fortgezählt (Lesart: die höchste Stufe ist
+selbst ein Schritt breit). `einkommen` in Cent, Stufen ab 1. -/
+def stufeFiktiv (s : Staffel) (einkommen : Nat) : Nat :=
+  1 + ueber s.g1 einkommen + ueber s.g2 einkommen + ueber s.g3 einkommen + ueber s.g4 einkommen + ueber s.g5 einkommen +
+    ueber s.g6 einkommen + ueber s.g7 einkommen + ueber s.g8 einkommen + ueber s.g9 einkommen +
+    (einkommen - (s.g9 + 1)) / s.schritt
+
+/-- § 9 Abs 3: Rückstufung um eine Stufe je weiteres Kind, höchstens bis zur ersten, oberhalb der zehnten gedeckelt.
+@key p9/abs3 -/
+def stufe (s : Staffel) (einkommen weitereKinder : Nat) : Nat :=
+  min 10 (max 1 (stufeFiktiv s einkommen - weitereKinder))
+
+/-- Betrag der Stufe (1 bis 10). -/
+def stufenBetrag (s : Staffel) (i : Nat) : Nat := s.betraege.getD (i - 1) 0
+
+/-- § 9 Abs 2 und 3: der Tabellenbetrag für das Einkommen nach der Rückstufung. -/
+def tarif (s : Staffel) (einkommen weitereKinder : Nat) : Nat := stufenBetrag s (stufe s einkommen weitereKinder)
+
+/-- § 9 Abs 2 erster Satz, Spaltenkopf: monatlicher Höchstbeitrag für `stunden` tägliche Betreuungsstunden. Nur gerade
+Stundenzahlen ab sechs (halbtägig sind mindestens fünf); sonst sagt der Text nichts (`none`). -/
+def monatsbeitrag (s : Staffel) (einkommen weitereKinder stunden : Nat) : Option Nat :=
+  if 6 ≤ stunden ∧ stunden % 2 = 0 then some (stunden / 2 * tarif s einkommen weitereKinder) else none
+
+/-- § 9 Abs 1: die erfassten Einrichtungen. -/
+inductive Einrichtung where
+  | krippe
+  | kindergarten
+  | kinderhaus
+  | alterserweitert
+  | heilpaedKooperativ
+  | heilpaedIntegration
+  deriving DecidableEq
+
+/-- Welche Tabelle des § 9 Abs 2 gilt. -/
+inductive Tabelle where
+  | abDrei
+  | unterDrei
+  deriving DecidableEq
+
+/-- § 9 Abs 2, Überschriften der Tabellen: `jahre` sind die vollendeten Lebensjahre. `none`: die Überschriften treffen beide zu
+oder keine. -/
+def tabelle : Einrichtung → Nat → Option Tabelle
+  | .krippe, _ => some .unterDrei
+  | .kindergarten, j => if 2 ≤ j then some .abDrei else none
+  | .heilpaedKooperativ, j => if 2 ≤ j then some .abDrei else none
+  | .heilpaedIntegration, j => if 2 ≤ j then some .abDrei else none
+  | .kinderhaus, j => if 3 ≤ j then some .abDrei else if j < 2 then some .unterDrei else none
+  | .alterserweitert, j => if 3 ≤ j then some .abDrei else if j < 2 then some .unterDrei else none
+
+/-- Die Staffel des Gesetzestextes zur Tabelle. -/
+def Tabelle.staffel : Tabelle → Staffel
+  | .abDrei => kindergartenStaffel
+  | .unterDrei => krippenStaffel
+
+/-- Ende des Fensters, für das die Beträge des § 9 aus dem Text selbst gelten: der 31. August 2024 (vor der ersten Aufwertung). -/
+def fensterEndeAchtNeun : Datum := ⟨2024, 8, 31⟩
+
+/-- Beginn: 11. September 2023 (§ 29a Abs 1 Z 1). -/
+def inkraft2023 : Datum := ⟨2023, 9, 11⟩
+
+/-- § 9: die Staffel des Gesetzestextes, nur für Tage, an denen ihre Beträge gelten; sonst `none` (Aufwertung nach Abs 9). -/
+def gesetzstaffel (t : Tabelle) (stichtag : Datum) : Option Staffel :=
+  if Datum.le inkraft2023 stichtag && Datum.le stichtag fensterEndeAchtNeun then some t.staffel else none
+
+/-- § 10: die Stundenbeiträge des Gesetzestextes, nur bis 31. Dezember 2023 (Abs 7: Aufwertung ab 2024). `unterDrei`:
+das Kind ist noch keine drei Jahre alt. -/
+def gesetzstaffelTagesmutter (unterDrei : Bool) (stichtag : Datum) : Option Staffel :=
+  if Datum.le inkraft2023 stichtag && Datum.le stichtag ⟨2023, 12, 31⟩ then
+    some (if unterDrei then tagesmutterStaffelUnterDrei else tagesmutterStaffelAbDrei)
+  else none
+
+/-- Voraussetzungen des § 9 Abs 1 und Abs 6. -/
+structure Fall where
+  /-- § 9 Abs 1 Z 1: die Voraussetzungen nach § 1 sind für die Gruppe erfüllt. -/
+  gruppeFoerdert : Bool
+  /-- § 9 Abs 1 Z 1: der Personalbeitrag scheitert nur an zu geringen Kinderzahlen. -/
+  nurWegenKinderzahl : Bool
+  /-- § 9 Abs 1 Z 2: die Sozialstaffel wird für die Betriebszeit angeboten. -/
+  staffelAngeboten : Bool
+  /-- § 9 Abs 1 Z 3: das Kind hat den Hauptwohnsitz in der Steiermark. -/
+  wohnsitzSteiermark : Bool
+  /-- § 9 Abs 1 Z 3: ein Elternteil im gemeinsamen Haushalt arbeitet in der Steiermark. -/
+  arbeitsplatzSteiermark : Bool
+  /-- § 9 Abs 6 dritter Satz: ausreichende Einkommensunterlagen liegen vor. -/
+  unterlagen : Bool
+  deriving DecidableEq
+
+/-- § 9 Abs 1: die Voraussetzungen für den Beitragsersatz.
+@key p9/abs1 -/
+def Fall.voraussetzungen (f : Fall) : Bool :=
+  (f.gruppeFoerdert || f.nurWegenKinderzahl) && f.staffelAngeboten && (f.wohnsitzSteiermark || f.arbeitsplatzSteiermark)
+
+/-- § 9 Abs 5 zweiter Satz: nur volle Betriebsmonate, in denen das Kind eingeschrieben ist; § 9 Abs 5 erster Satz: Differenz
+zum Beitrag der höchsten Stufe; § 9 Abs 6 dritter Satz: ohne Unterlagen kein Ersatz. Gerade Stundenzahl ab sechs.
+@key p9/abs5/satz1-2
+@key p9/abs6 -/
+def ersatzMonat (s : Staffel) (f : Fall) (einkommen weitereKinder stunden : Nat) (vollerBetriebsmonat : Bool) : Option Nat :=
+  if 6 ≤ stunden ∧ stunden % 2 = 0 then
+    some (if f.voraussetzungen && f.unterlagen && vollerBetriebsmonat then
+        stunden / 2 * stufenBetrag s 10 - stunden / 2 * tarif s einkommen weitereKinder
+      else 0)
+  else none
+
+/-- § 9 Abs 6 dritter Satz: ohne Unterlagen ist höchstens der Beitrag der höchsten Stufe vorzuschreiben. -/
+def hoechstbeitragMonat (s : Staffel) (f : Fall) (einkommen weitereKinder stunden : Nat) : Option Nat :=
+  if 6 ≤ stunden ∧ stunden % 2 = 0 then
+    some (stunden / 2 * (if f.unterlagen then tarif s einkommen weitereKinder else stufenBetrag s 10))
+  else none
+
+/-- § 9 Abs 1 erster Halbsatz am Ende: für Kinder im verpflichtenden Kinderbetreuungsjahr sind nur Zeiten ersatzfähig, die nicht
+über § 8 abgegolten werden (Lesart: die Stunden über sechs am Tag bei fünf Tagen). -/
+def ersatzfaehigeStunden (imPflichtjahr : Bool) (stunden : Nat) : Nat :=
+  if imPflichtjahr then stunden - 6 else stunden
+
+/-- § 10 Abs 1 Z 1 bis 3: die Voraussetzungen für Arbeitgeberinnen und Arbeitgeber von Tageseltern.
+@key p10/abs1 -/
+def tagesmutterVoraussetzungen (foerderungNachParagraf3 beitragHoechstensStaffel wohnsitzOderArbeitsplatz : Bool) : Bool :=
+  foerderungNachParagraf3 && beitragHoechstensStaffel && wohnsitzOderArbeitsplatz
+
+/-- § 10 Abs 4 erster und zweiter Satz: Beitragsersatz je voller Betreuungsstunde im Monat, in Zehntausendstel Euro. Nur volle
+Kalendermonate; § 10 Abs 3 verweist auf § 9 Abs 3, 4 und 6.
+@key p10/abs3
+@key p10/abs4/satz1-2 -/
+def tagesmutterErsatz (s : Staffel) (voraussetzungen unterlagen vollerMonat : Bool)
+    (einkommen weitereKinder volleStunden : Nat) : Nat :=
+  if voraussetzungen && unterlagen && vollerMonat then
+    volleStunden * (stufenBetrag s 10 - tarif s einkommen weitereKinder)
+  else 0
+
+/-- § 10 Abs 4 dritter Satz: 63 % Land, 37 % Hauptwohnsitzgemeinde; in Millionstel Euro, damit nichts gerundet wird.
+@key p10/abs4/satz3 -/
+def anteile (differenz : Nat) : Nat × Nat := (63 * differenz, 37 * differenz)
+
+/-! ## Sätze -/
+
+theorem ueber_mono (g : Nat) {a b : Nat} (h : a ≤ b) : ueber g a ≤ ueber g b := by
+  unfold ueber; split <;> split <;> omega
+
+/-- Die fiktive Stufe wächst mit dem Einkommen (für jede Staffel). -/
+theorem stufeFiktiv_monoton (s : Staffel) {a b : Nat} (h : a ≤ b) : stufeFiktiv s a ≤ stufeFiktiv s b := by
+  have h1 := ueber_mono s.g1 h
+  have h2 := ueber_mono s.g2 h
+  have h3 := ueber_mono s.g3 h
+  have h4 := ueber_mono s.g4 h
+  have h5 := ueber_mono s.g5 h
+  have h6 := ueber_mono s.g6 h
+  have h7 := ueber_mono s.g7 h
+  have h8 := ueber_mono s.g8 h
+  have h9 := ueber_mono s.g9 h
+  have hd : (a - (s.g9 + 1)) / s.schritt ≤ (b - (s.g9 + 1)) / s.schritt := Nat.div_le_div_right (by omega)
+  unfold stufeFiktiv
+  omega
+
+/-- Die Stufe wächst mit dem Einkommen und sinkt mit der Zahl der weiteren Kinder. -/
+theorem stufe_monoton (s : Staffel) {a b k l : Nat} (h : a ≤ b) (hk : l ≤ k) : stufe s a k ≤ stufe s b l := by
+  have := stufeFiktiv_monoton s h
+  unfold stufe
+  omega
+
+theorem stufe_grenzen (s : Staffel) (e k : Nat) : 1 ≤ stufe s e k ∧ stufe s e k ≤ 10 := by
+  unfold stufe; omega
+
+/-- Eine Staffel, deren Beträge von Stufe zu Stufe nicht fallen. -/
+def Aufsteigend (s : Staffel) : Prop := ∀ i j : Nat, i < 11 → j < 11 → i ≤ j → stufenBetrag s i ≤ stufenBetrag s j
+
+/-- Die vier Staffeln des Gesetzestextes steigen von Stufe zu Stufe nicht ab. -/
+theorem gesetz_aufsteigend :
+    Aufsteigend kindergartenStaffel ∧ Aufsteigend krippenStaffel ∧ Aufsteigend tagesmutterStaffelAbDrei ∧
+      Aufsteigend tagesmutterStaffelUnterDrei := by
+  have h : ∀ s ∈ [kindergartenStaffel, krippenStaffel, tagesmutterStaffelAbDrei, tagesmutterStaffelUnterDrei],
+      ∀ i : Fin 11, ∀ j : Fin 11, i.val ≤ j.val → stufenBetrag s i.val ≤ stufenBetrag s j.val := by decide
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> intro i j hi hj hij <;> exact h _ (by simp) ⟨i, hi⟩ ⟨j, hj⟩ hij
+
+/-- **Mehr Einkommen senkt den Tabellenbetrag nie** (bei aufsteigender Staffel). -/
+theorem beitrag_monoton_einkommen (s : Staffel) (hs : Aufsteigend s) {a b : Nat} (h : a ≤ b) (k : Nat) :
+    tarif s a k ≤ tarif s b k := by
+  have ha := stufe_grenzen s a k
+  have hb := stufe_grenzen s b k
+  exact hs _ _ (by omega) (by omega) (stufe_monoton s h (Nat.le_refl k))
+
+/-- **Mehr weitere Kinder erhöhen den Tabellenbetrag nie** (bei aufsteigender Staffel). -/
+theorem beitrag_monoton_kinder (s : Staffel) (hs : Aufsteigend s) (e : Nat) {k l : Nat} (h : l ≤ k) :
+    tarif s e k ≤ tarif s e l := by
+  have ha := stufe_grenzen s e k
+  have hb := stufe_grenzen s e l
+  exact hs _ _ (by omega) (by omega) (stufe_monoton s (Nat.le_refl e) h)
+
+/-- **Beitrag und Ersatz ergänzen einander zum Höchstbeitrag**, wenn die Voraussetzungen erfüllt sind, die Unterlagen vorliegen,
+der Betriebsmonat voll ist und die Staffel aufsteigt. -/
+theorem beitrag_plus_ersatz (s : Staffel) (hs : Aufsteigend s) (f : Fall) (hv : f.voraussetzungen = true)
+    (hu : f.unterlagen = true) (e k stunden : Nat) (h6 : 6 ≤ stunden) (h2 : stunden % 2 = 0) :
+    ∃ b r, monatsbeitrag s e k stunden = some b ∧ ersatzMonat s f e k stunden true = some r ∧
+      b + r = stunden / 2 * stufenBetrag s 10 := by
+  have hg := stufe_grenzen s e k
+  have hle : tarif s e k ≤ stufenBetrag s 10 := hs _ _ (by omega) (by omega) hg.2
+  have hm : stunden / 2 * tarif s e k ≤ stunden / 2 * stufenBetrag s 10 := Nat.mul_le_mul_left _ hle
+  refine ⟨stunden / 2 * tarif s e k, stunden / 2 * stufenBetrag s 10 - stunden / 2 * tarif s e k, ?_, ?_, by omega⟩
+  · simp [monatsbeitrag, h6, h2]
+  · simp [ersatzMonat, h6, h2, hv, hu]
+
+/-- § 9 Abs 6: ohne Unterlagen gibt es keinen Ersatz, für jede Staffel, jedes Einkommen und jede Kinderzahl. -/
+theorem ohne_unterlagen_kein_ersatz (s : Staffel) (f : Fall) (hu : f.unterlagen = false) (e k stunden : Nat)
+    (voll : Bool) (r : Nat) (h : ersatzMonat s f e k stunden voll = some r) : r = 0 := by
+  unfold ersatzMonat at h
+  split at h
+  · simp [hu] at h; omega
+  · cases h
+
+/-- § 10 Abs 4: die beiden Anteile ergeben zusammen den ganzen Betrag (in Millionstel Euro: das Hundertfache). -/
+theorem anteile_summe (d : Nat) : (anteile d).1 + (anteile d).2 = 100 * d := by
+  simp only [anteile]; omega
+
+/-! ## Beispiele -/
+
+/-- Ein Regelfall: Gruppe gefördert, Staffel angeboten, Wohnsitz in der Steiermark, Unterlagen vorhanden. -/
+def musterFall : Fall := ⟨true, false, true, true, false, true⟩
+
+/-- Grenzen der Stufen: 1 881,45 Euro ist Stufe 1, ein Cent mehr Stufe 2; 3 135,81 ist Stufe 9, 3 135,82 Stufe 10. -/
+theorem stufen_grenzen_beispiel :
+    stufe kindergartenStaffel 188145 0 = 1 ∧ stufe kindergartenStaffel 188146 0 = 2 ∧
+    stufe kindergartenStaffel 313581 0 = 9 ∧ stufe kindergartenStaffel 313582 0 = 10 := by decide
+
+/-- § 9 Abs 3: über der höchsten Grenze: 3 386,67 Euro ist noch fiktive Stufe 10, ein Cent mehr Stufe 11. Mit einem weiteren
+Kind ergibt 3 386,67 Euro Stufe 9, 3 386,68 Euro weiter Stufe 10. -/
+theorem fiktive_stufe_beispiel :
+    stufe kindergartenStaffel 338667 1 = 9 ∧ stufe kindergartenStaffel 338668 1 = 10 ∧
+    stufeFiktiv kindergartenStaffel 338668 = 11 := by decide
+
+/-- § 9 Abs 2: ein Einkommen von 2 500 Euro, Kindergarten, acht Stunden: 4 mal 30,11 Euro. -/
+example : monatsbeitrag kindergartenStaffel 250000 0 8 = some 12044 := by decide
+
+/-- Zwei weitere Kinder stufen um zwei Stufen zurück: von 30,11 auf 20,05 Euro je zwei Stunden. -/
+example : tarif kindergartenStaffel 250000 2 = 2005 ∧ tarif kindergartenStaffel 250000 9 = 0 := by decide
+
+/-- Dreißig Wochenstunden sind sechs am Tag: ungerade Stundenzahlen und weniger als sechs bleiben offen. -/
+example : monatsbeitrag kindergartenStaffel 250000 0 5 = none ∧ monatsbeitrag kindergartenStaffel 250000 0 7 = none ∧
+    monatsbeitrag kindergartenStaffel 250000 0 4 = none := by decide
+
+/-- § 9 Abs 5 und 6: bei acht Stunden und 2 500 Euro beträgt der Ersatz 4 mal (50,18 − 30,11); ohne Unterlagen oder ohne
+vollen Betriebsmonat null. -/
+example : ersatzMonat kindergartenStaffel musterFall 250000 0 8 true = some 8028 ∧
+    ersatzMonat kindergartenStaffel { musterFall with unterlagen := false } 250000 0 8 true = some 0 ∧
+    ersatzMonat kindergartenStaffel musterFall 250000 0 8 false = some 0 := by decide
+
+/-- § 9 Abs 1 Z 1: zu wenige Kinder schaden nicht; ohne Wohnsitz und Arbeitsplatz in der Steiermark keine Förderung. -/
+example : ({ musterFall with gruppeFoerdert := false, nurWegenKinderzahl := true }).voraussetzungen = true ∧
+    ({ musterFall with gruppeFoerdert := false }).voraussetzungen = false ∧
+    ({ musterFall with wohnsitzSteiermark := false, arbeitsplatzSteiermark := true }).voraussetzungen = true ∧
+    ({ musterFall with wohnsitzSteiermark := false }).voraussetzungen = false ∧
+    ({ musterFall with staffelAngeboten := false }).voraussetzungen = false := by decide
+
+/-- § 9 Abs 6: ohne Unterlagen der Höchstbeitrag der Stufe 10. -/
+example : hoechstbeitragMonat kindergartenStaffel { musterFall with unterlagen := false } 100000 0 6 = some 15054 := by decide
+
+/-- § 9 Abs 2 Überschriften: die Zweijährigen in der alterserweiterten Gruppe bleiben offen, in der Krippe gilt Tabelle 2. -/
+theorem tabelle_zweijaehrige :
+    tabelle .alterserweitert 2 = none ∧ tabelle .kinderhaus 1 = some .unterDrei ∧
+    tabelle .alterserweitert 3 = some .abDrei ∧ tabelle .krippe 2 = some .unterDrei ∧
+    tabelle .kindergarten 2 = some .abDrei ∧ tabelle .kindergarten 1 = none := by decide
+
+/-- Geltung: der Text selbst gilt vom 11. September 2023 bis 31. August 2024; davor und danach `none`. -/
+theorem staffel_fenster :
+    gesetzstaffel .abDrei ⟨2023, 9, 10⟩ = none ∧ gesetzstaffel .abDrei ⟨2023, 9, 11⟩ = some kindergartenStaffel ∧
+    gesetzstaffel .unterDrei ⟨2024, 8, 31⟩ = some krippenStaffel ∧ gesetzstaffel .abDrei ⟨2024, 9, 1⟩ = none ∧
+    gesetzstaffelTagesmutter false ⟨2023, 12, 31⟩ = some tagesmutterStaffelAbDrei ∧
+    gesetzstaffelTagesmutter true ⟨2024, 1, 1⟩ = none := by decide
+
+/-- § 10: 100 volle Stunden bei 2 500 Euro, Kind ab drei: 100 mal (2,6894 − 1,6111) Euro = 107,83 Euro, davon 63 % Land. -/
+example : tagesmutterErsatz tagesmutterStaffelAbDrei true true true 250000 0 100 = 1078300 ∧
+    anteile 1078300 = (67932900, 39897100) ∧
+    tagesmutterErsatz tagesmutterStaffelAbDrei true false true 250000 0 100 = 0 := by decide
+
+/-- § 10 Abs 1: alle drei Voraussetzungen. -/
+example : tagesmutterVoraussetzungen true true true = true ∧ tagesmutterVoraussetzungen false true true = false := by decide
+
+/-- § 9 Abs 1 am Ende: im Pflichtjahr sind bei acht Stunden zwei ersatzfähig. -/
+example : ersatzfaehigeStunden true 8 = 2 ∧ ersatzfaehigeStunden false 8 = 8 ∧ ersatzfaehigeStunden true 6 = 0 := by decide
+
+end AustrianLawLean.StKBFG.Sozialstaffel
+
+-- Modultabelle: §§ 9 und 10 StKBFG 2019 (Sozialstaffel der Elternbeiträge und Beitragsersatz) | `beitrag_monoton_einkommen`, `beitrag_plus_ersatz`, `ohne_unterlagen_kein_ersatz`
