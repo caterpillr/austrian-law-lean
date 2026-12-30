@@ -1,0 +1,3 @@
+### Wahlen, Zivildienst, Gewerbe und Weiteres
+| Wien: eine neue Heizung, für die eine Überprüfung vorgeschrieben ist, erstmals überprüfen lassen | 4 Wochen | Inbetriebnahme | nicht sicher, früher handeln | Verwaltungsübertretung | [§ 23 WHLKG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40012090/LWI40012090.html) · [Modell](AustrianLawLean/WHLKG/Heizanlagen.lean) |
+| Wien: eine Heizung sanieren, die die Abgaswerte nicht einhält (Regelfall; bei nötigem Austausch länger) | 8 Wochen | Feststellung des Mangels | nicht sicher, früher handeln | Die Behörde kann die Anlage stilllegen | [§ 25 WHLKG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40012106/LWI40012106.html) · [Modell](AustrianLawLean/WHLKG/Maengel.lean) |

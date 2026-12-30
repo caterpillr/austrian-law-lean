@@ -28,7 +28,7 @@ RIS-Normsuche vom 30. 12. 2026 in den Rechtssätzen von VwGH, VfGH und LVwG (`LS
 
 ## Geltungsbeginn
 
-Der VI. Abschnitt gilt seit 10. 2. 2007. Für frühere Tage gibt das Modell `none`, mit einer Ausnahme: Der erste Termin des § 37a Abs 1
+Der VI. Abschnitt gilt seit 10. 2. 2007. Die Funktionen mit `Option`-Ergebnis geben für frühere Tage `none`; die Terminfunktionen rechnen die Termine des Gesetzes. Eine Besonderheit: Der erste Termin des § 37a Abs 1
 kann nach dem Wortlaut schon 2005 liegen (siehe Spannungen).
 
 ## Spannungen
@@ -169,13 +169,14 @@ def planAuflageEntspricht (a : PlanAuflage) (beginn ende : Datum) : Option Wertu
     (Verlauf.sechsWochen beginn ende))
 
 /-- **§ 37d Abs 2**: Besteht am `tag` das Recht, zum Entwurf Stellung zu nehmen? Jede Person, schriftlich, während der Auflage.
-    `nein` heißt nur, dass Abs 2 das Recht nicht gibt. Freie Tage am Ende und
+    `nein` heißt nur, dass Abs 2 das Recht nicht gibt. `ende` ist das Ende
+    einer ordnungsgemäßen Auflage (die Dauer prüft `planAuflageEntspricht`). Freie Tage am Ende und
     Frühjahr 2020 wie bei § 6.
     @key 20000352/p37d/abs2/satz1
     @nicht-modelliert 20000352/p37d/abs2/satz2: Hinweis in der Kundmachung (Form). -/
 def stellungnahmerecht (k : Fristkalender) (schriftlich : Bool) (beginn ende tag : Datum) : Option Wertung :=
   if beginn.lt abschnittSeit then none else some (Wertung.und (Wertung.ofBool (schriftlich && beginn.le tag))
-    (offenBis (bisSpaetestens k ende tag) (beruehrt2020 beginn ende) (.am (verlaengertAntrag beginn ende).toTag) tag))
+    (offenBis (bisSpaetestens k ende tag) (beruehrt2020 beginn ende) (Verlauf.spaetestes2020 beginn ende) tag))
 
 /-- **Interesse braucht es nur beim Straßenverlauf**: Während der Auflage darf sich jede Person schriftlich zum Aktionsplan äußern; zum
     Straßenverlauf (bei der richtigen Gemeinde) nur, soweit sie ein Interesse glaubhaft macht. -/

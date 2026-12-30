@@ -28,12 +28,13 @@ theorem frage_gvg_zwei_drittel :
     zweiDrittel 60 90 = some .ja ∧ zweiDrittel 59 90 = some .nein := by
   decide
 
-/-- **Frage:** Sie wurden in Österreich zu einer Generalversammlung zu Unrecht nicht zugelassen. Dürfen Sie Ihre Mitgliedschaft in der übernehmenden Genossenschaft kündigen?
-    **Antwort:** Ja (§ 9 Abs 1 Z 2). Wer nicht erschienen ist, kann kündigen, wenn er zu Unrecht nicht zugelassen wurde oder die Versammlung nicht gehörig berufen oder der Gegenstand nicht gehörig angekündigt war. Ohne einen dieser Mängel nein. Hat eine Versammlung aus abgeordneten Genossenschaftern beschlossen, kann jeder Genossenschafter kündigen (§ 9 Abs 2).
+/-- **Frage:** Ihre Genossenschaft in Österreich wurde von einer anderen übernommen, und Sie wurden zur Generalversammlung darüber zu Unrecht nicht zugelassen. Dürfen Sie die neue Mitgliedschaft kündigen?
+    **Antwort:** Ja (§ 9 Abs 1 Z 2). Wer nicht erschienen ist, kann kündigen, wenn er zu Unrecht nicht zugelassen wurde oder die Versammlung nicht gehörig berufen oder der Gegenstand nicht gehörig angekündigt war. Ohne einen dieser Mängel nein. Hat eine Versammlung aus abgeordneten Genossenschaftern beschlossen, kann jeder Genossenschafter kündigen (§ 9 Abs 2). Wer schon vorher Mitglied der übernehmenden Genossenschaft war, hat dieses Recht nicht.
     -/
 theorem frage_gvg_nichtzugelassen :
-    kuendigungsrecht ⟨false, false, false, true, false, false⟩ = true ∧
-    kuendigungsrecht ⟨false, false, false, false, false, false⟩ = false := by
+    kuendigungsrecht ⟨true, false, false, false, true, false, false⟩ = true ∧
+    kuendigungsrecht ⟨true, false, false, false, false, false, false⟩ = false ∧
+    kuendigungsrecht ⟨false, false, false, false, true, false, false⟩ = false := by
   decide
 
 /-- **Frage:** Die Mitteilung des Vorstands ist Ihnen in Österreich am 15. März 2026 zugegangen, die Verschmelzung wurde am 1. Februar 2026 eingetragen. Können Sie am 16. April 2026 noch kündigen?

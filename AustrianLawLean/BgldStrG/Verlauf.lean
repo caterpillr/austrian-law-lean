@@ -32,13 +32,15 @@ kannte § 6 diese Ausnahme nicht. Maßgeblich ist der Tag, an dem die Auflage be
   Eine längere Auflage wird als ausreichend gelesen (**Lesart**).
 * **Acht Tage der Gemeinde:** Ob das Ende an einem freien Tag rückt, sagt das Gesetz nicht.
 * **Frühjahr 2020:** Ob §§ 1 und 6 COVID-19-VwBG die Auflagefrist und die acht Tage erfassen, ist nicht entschieden; nach dem
-  rechnerischen Ende ist die Antwort bis zum verlängerten Ende `offen`.
+  rechnerischen Ende ist die Antwort bis zum spätesten verlängerten Ende `offen` (Nichteinrechnung nach § 2 oder Neubeginn am
+  1. Mai 2020 nach § 1 Abs 1, je mit freiem Tag).
 
 ## Befunde
 
 * **Mehr als 25 Meter (`umlegung_ueber_25m`):** Bei Straßen nach diesem Gesetz (keine Bundesstraßen, § 1 Abs 1) ist der Verlauf
   einer Umlegung erst darzustellen, wenn die Achse um mehr als 25 m abweicht; bei genau 25 m nicht. Bei einem Neubau ist er immer
-  darzustellen. Die Anhörung dazu darf im Fall des Abs 3a entfallen.
+  darzustellen. Die Anhörung dazu darf im Fall des Abs 3a entfallen. Daneben kann nach § 7 Abs 2a Satz 2 ein nochmaliges
+  Anhörungsverfahren entfallen (nach Umweltprüfung); diesen zweiten Grund prüft dieses Modul nicht.
 
 ## Nicht modelliert
 
@@ -48,6 +50,7 @@ kannte § 6 diese Ausnahme nicht. Maßgeblich ist der Tag, an dem die Auflage be
   daraus.
 * Ob Übermittlung und Kundmachung „gleichzeitig“ geschehen (§ 6 Abs 2), die Anhörung der Gemeinden selbst und ob alle eingelangten Äußerungen gesammelt
   übermittelt werden (Abs 3 Satz 2).
+* § 7 Abs 2a Satz 2 (nochmaliges Anhörungsverfahren nach einer Umweltprüfung kann entfallen).
 -/
 
 -- Modultabelle: § 6 Burgenländisches Straßengesetz 2005 (Straßenverlauf, Auflage, Äußerungen) | `umlegung_ueber_25m`, `aeusserung_in_der_frist`
@@ -92,7 +95,8 @@ theorem umlegung_ueber_25m (tag : Datum) (h : tag.lt inKraft = false) (cm : Nat)
 /-- Fassungsbeginn des Abs 3a (LGBl. Nr. 80/2018). -/
 def abs3aSeit : Datum := ⟨2018, 12, 22⟩
 
-/-- **§ 6 Abs 3a**: Darf das Anhörungsverfahren entfallen („kann“, keine Pflicht)? Erforderlich wegen eines Bundesstraßenvorhabens, im
+/-- **§ 6 Abs 3a**: Darf das Anhörungsverfahren nach Abs 3a entfallen („kann“, keine Pflicht; `nein` heißt nur: nicht nach Abs 3a,
+    § 7 Abs 2a Satz 2 ist ein weiterer Grund)? Erforderlich wegen eines Bundesstraßenvorhabens, im
     Verfahren des Bundes dargestellt und die Öffentlichkeit eingebunden. Vor dem 22. 12. 2018 gab es die Ausnahme nicht (`nein`).
     @key 20000352/p6/abs3a -/
 def anhoerungDarfEntfallen (beginn : Datum) (erforderlich dargestellt eingebunden : Wertung) : Option Wertung :=
@@ -131,15 +135,21 @@ structure Aeusserung where
   /-- Bei der Gemeinde eingebracht, auf deren Gebiet sie sich bezieht. -/
   richtigeGemeinde : Bool
 
+/-- Das späteste verlängerte Ende einer Auflage, die ins Frühjahr 2020 fällt: Nichteinrechnung (§ 2 COVID-19-VwBG) oder Neubeginn
+    am 1. Mai 2020 (§ 1 Abs 1), je mit freiem Tag. -/
+def spaetestes2020 (beginn ende : Datum) : Ende :=
+  AustrianLawLean.Grundlagen.GrundverkehrFrist.endeAvgOderArt5 (spaeter (verlaengertAntrag beginn ende) (covidNeubeginn.plusTage (ende.toTag - beginn.toTag)))
+
 /-- **§ 6 Abs 3 Satz 1**: Besteht für diese Äußerung am `tag` das Recht nach Abs 3? `nein` heißt nur, dass Abs 3 es nicht gibt; ob die
     Behörde sie trotzdem beachten darf, regelt die Stelle nicht. Endet die Auflage an einem freien Tag, ist der nächste Werktag
     `offen` (ob das Ende rückt, sagt das Gesetz nicht). Nach dem Ende bleibt es wegen Frühjahr 2020 bis zum
-    verlängerten Ende `offen`, wenn die Auflage in diese Zeit fällt. `none` für eine Auflage vor dem 1. 10. 2005.
+    verlängerten Ende `offen`, wenn die Auflage in diese Zeit fällt. `ende` ist das Ende einer ordnungsgemäßen Auflage (die Dauer
+    prüft `auflageEntspricht`). `none` für eine Auflage vor dem 1. 10. 2005.
     @key 20000352/p6/abs3/satz1 -/
 def aeusserungsrecht (k : Fristkalender) (a : Aeusserung) (beginn ende tag : Datum) : Option Wertung :=
   let form := Wertung.und a.interesse (Wertung.ofBool (a.schriftlich && a.richtigeGemeinde && beginn.le tag))
   seit beginn (Wertung.und form
-    (offenBis (bisSpaetestens k ende tag) (beruehrt2020 beginn ende) (.am (verlaengertAntrag beginn ende).toTag) tag))
+    (offenBis (bisSpaetestens k ende tag) (beruehrt2020 beginn ende) (spaetestes2020 beginn ende) tag))
 
 /-- **Innerhalb der Auflage** hängt das Recht einer schriftlichen Äußerung bei der richtigen Gemeinde nur noch am Interesse. -/
 theorem aeusserung_in_der_frist (k : Fristkalender) (i : Wertung) (beginn ende tag : Datum) (hk : beginn.lt inKraft = false)
@@ -148,17 +158,21 @@ theorem aeusserung_in_der_frist (k : Fristkalender) (i : Wertung) (beginn ende t
   cases i <;> simp [aeusserungsrecht, seit, offenBis, hk, hb, he, Wertung.und, Wertung.ofBool]
 
 /-- **§ 6 Abs 3 Satz 2**: Haben die Gemeinden die Äußerungen binnen acht Tagen nach Ablauf der Auflage an die Landesregierung
-    übermittelt? Nur für Landesstraßen geregelt (`none` sonst). Vor dem Ende der Auflage ist die Antwort `offen` („nach Ablauf“).
-    Endet die Auflage an einem freien Tag und rückt ihr Ende, beginnen auch die acht Tage später: bis dahin `offen`.
+    übermittelt? Nur für Landesstraßen geregelt (`none` sonst). Solange die Auflage nach der Verschiebung noch laufen kann, ist die
+    Antwort `offen` („nach Ablauf“). Rückt das Ende an einem freien Tag oder wegen Frühjahr 2020, beginnen auch die acht Tage
+    später: bis dahin `offen`.
     @key 20000352/p6/abs3/satz2 -/
-def weiterleitung (k : Fristkalender) (landesstrasse : Bool) (ende tag : Datum) : Option Wertung :=
-  if landesstrasse && !ende.lt inKraft then
+def weiterleitung (k : Fristkalender) (landesstrasse : Bool) (beginn ende tag : Datum) : Option Wertung :=
+  if landesstrasse && !beginn.lt inKraft then
     let gerueckt := ende.plusTage ((Regel.zivilrecht.ende k ende.toTag).spaet - ende.toTag)
     let frist := match bisSpaetestens k (ende.plusTage 8) tag with
       | .nein => if bisSpaetestens k (gerueckt.plusTage 8) tag == .nein then .nein else .offen
-      | x => if tag.le ende then .offen else x
-    some (offenBis frist (beruehrt2020 ende (ende.plusTage 8))
-      (.am (verlaengertAntrag ende (ende.plusTage 8)).toTag) tag)
+      | x => if tag.le gerueckt then .offen else x
+    let auflage := if beruehrt2020 beginn ende then Datum.ofTag (spaetestes2020 beginn ende).spaet else ende
+    let acht := if beruehrt2020 ende (ende.plusTage 8) then
+      spaeter (auflage.plusTage 8)
+        (spaeter (verlaengertAntrag ende (ende.plusTage 8)) (covidNeubeginn.plusTage 8)) else auflage.plusTage 8
+    some (offenBis frist (beruehrt2020 beginn ende || beruehrt2020 ende (ende.plusTage 8)) (AustrianLawLean.Grundlagen.GrundverkehrFrist.endeAvgOderArt5 acht) tag)
   else none
 
 /-! ## Beispiele -/
@@ -206,17 +220,22 @@ example : aeusserungsrecht (argKalender .offen) musterAeusserung ⟨2020, 3, 2�
 example : aeusserungsrecht (argKalender .offen) musterAeusserung auflageBeginn auflageEnde ⟨2025, 4, 1⟩ = some .ja :=
   aeusserung_in_der_frist (argKalender .offen) .ja _ _ _ (by decide) (by decide) (by decide +kernel)
 
+-- Auflage vom 10. Februar bis 23. März 2020: Bei Neubeginn am 1. Mai kann sie bis Mitte Juni laufen, die acht Tage noch länger.
+example : aeusserungsrecht (argKalender .offen) musterAeusserung ⟨2020, 2, 10⟩ ⟨2020, 3, 23⟩ ⟨2020, 5, 15⟩ = some .offen ∧
+    weiterleitung (argKalender .offen) true ⟨2020, 2, 10⟩ ⟨2020, 3, 23⟩ ⟨2020, 5, 9⟩ = some .offen ∧
+    weiterleitung (argKalender .offen) true ⟨2020, 2, 10⟩ ⟨2020, 3, 23⟩ ⟨2020, 9, 1⟩ = some .nein := by decide +kernel
+
 -- Endet die Auflage an einem Sonntag (13. April 2025), ist der Montag offen.
 example : aeusserungsrecht (argKalender .offen) musterAeusserung auflageBeginn ⟨2025, 4, 13⟩ ⟨2025, 4, 14⟩ = some .offen ∧
     aeusserungsrecht (argKalender .offen) musterAeusserung auflageBeginn ⟨2025, 4, 13⟩ ⟨2025, 4, 15⟩ = some .nein := by decide +kernel
 
 -- Acht Tage nach dem 14. April 2025 enden am 22. April.
-example : weiterleitung (argKalender .offen) true auflageEnde ⟨2025, 4, 22⟩ = some .ja ∧
-    weiterleitung (argKalender .offen) true auflageEnde ⟨2025, 4, 23⟩ = some .nein ∧
-    weiterleitung (argKalender .offen) false auflageEnde ⟨2025, 4, 22⟩ = none ∧
-    weiterleitung (argKalender .offen) true auflageEnde ⟨2025, 4, 14⟩ = some .offen := by decide +kernel
+example : weiterleitung (argKalender .offen) true auflageBeginn auflageEnde ⟨2025, 4, 22⟩ = some .ja ∧
+    weiterleitung (argKalender .offen) true auflageBeginn auflageEnde ⟨2025, 4, 23⟩ = some .nein ∧
+    weiterleitung (argKalender .offen) false auflageBeginn auflageEnde ⟨2025, 4, 22⟩ = none ∧
+    weiterleitung (argKalender .offen) true auflageBeginn auflageEnde ⟨2025, 4, 14⟩ = some .offen := by decide +kernel
 -- Die Auflage endet am Samstag, 1. März 2025: Acht Tage ab dem gerückten Ende (3. März) reichen bis zum 11. März.
-example : weiterleitung (argKalender .offen) true ⟨2025, 3, 1⟩ ⟨2025, 3, 11⟩ = some .offen ∧
-    weiterleitung (argKalender .offen) true ⟨2025, 3, 1⟩ ⟨2025, 3, 12⟩ = some .nein := by decide +kernel
+example : weiterleitung (argKalender .offen) true ⟨2025, 1, 18⟩ ⟨2025, 3, 1⟩ ⟨2025, 3, 11⟩ = some .offen ∧
+    weiterleitung (argKalender .offen) true ⟨2025, 1, 18⟩ ⟨2025, 3, 1⟩ ⟨2025, 3, 12⟩ = some .nein := by decide +kernel
 
 end AustrianLawLean.BgldStrG.Verlauf

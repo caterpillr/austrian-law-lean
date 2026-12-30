@@ -59,8 +59,9 @@ Dieses Modul trifft keine Rechtsprechungsaussage.
 
 * Gasheizkessel unter 26 kW werden mindestens alle vier Jahre, bis unter 50 kW alle zwei, sonst jährlich überprüft
   (`pruefplan_gas_klein`); Blockheizkraftwerke immer jährlich.
-* Für nicht mit Gas befeuerte Warmwasserbereiter unter 26 kW ordnet die Aufzählung keinen Abstand eindeutig zu
-  (`warmwasser_lesarten`).
+* Für nicht mit Gas befeuerte Warmwasserbereiter unter 26 kW und für solche mit standardisiertem Brennstoff ab 50 kW ordnet die
+  Aufzählung keinen Abstand eindeutig zu (`warmwasser_lesarten`).
+* Für mittelgroße Feuerungsanlagen verlangt § 22a daneben Messungen in kürzeren Abständen; § 22a ist nicht modelliert.
 
 ## Nicht modelliert
 
@@ -118,7 +119,8 @@ structure Ausnahmelage where
   deriving DecidableEq, Repr
 
 /-- § 21 Abs 1 Z 1 bis 4: Ist die Anlage von der Überprüfung ausgenommen? Alle Angaben sind Tatsachen; Z 4 verlangt die
-Feststellung der Überwachungsstelle.
+Feststellung der Überwachungsstelle. Die Angabe zum Blockheizkraftwerk darf nur bei einem Blockheizkraftwerk wahr sein (§ 21 Abs 1
+Z 2); das prüft die Funktion nicht.
 @key 20000505/p21/abs1 -/
 def ausgenommen (l : Ausnahmelage) : Bool :=
   l.nurAusfallreserve || (match l.nachgewieseneStunden with | some h => decide (h ≤ 250) | none => false)

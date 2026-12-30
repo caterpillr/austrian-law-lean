@@ -15,13 +15,14 @@ Vergleichsfassungen: § 1 Abs 1 bis 31. Dezember 2024 (`NOR12032177`), § 4 Abs 
 
 * § 1 Abs 1 gilt in dieser Fassung seit 1. Jänner 2025 (§ 18a, BGBl. I Nr. 133/2024). Davor musste die Haftungsart gleich sein.
 * § 2 ist seit 1980 unverändert.
+* § 4 Abs 3: Lesart: die neun Monate werden vom Tag der Anmeldung zurückgerechnet. Läse man sie vom Stichtag vorwärts, rückte ein Ende am freien Tag auf den nächsten Werktag; wo nur das die Antwort ändert, ist sie `offen`.
 * § 4 Abs 3 gilt in dieser Fassung seit 1. Juli 1993. Für einen Stichtag davor gibt das Modell kein Ergebnis (`none`).
 
 ## Befunde
 
 * **Die Haftungsart war bis Ende 2024 eine Schranke** (`paragraf1Erlaubt`): Verschmelzen Genossenschaften mit verschiedener Haftungsart vor dem 1. Jänner 2025, ist § 1 Abs 1 ein `nein`. Seither steht dieser Paragraph nicht mehr entgegen. Andere Vorschriften (etwa des Genossenschaftsgesetzes) sind damit nicht geprüft.
 * **Die Mehrheit ist eine Zahl, kein Prozent** (`zweiDrittel`): Bei 60 Ja-Stimmen von 90 abgegebenen sind es genau zwei Drittel, und das reicht.
-* **Der Revisor kann die Verschmelzung zweimal verlangen** (`vetoBeschluss`): Sein Veto verlangt zwei Versammlungen mit mindestens einem Monat Abstand; ein zu kurzer Abstand ist ein `nein`, weil die Bedingung fehlt. Offen ist nur das Fenster um das Monatsende.
+* **Spricht sich der Revisor dagegen aus, braucht es zwei Versammlungen** (`vetoBeschluss`): zwei aufeinanderfolgende mit mindestens einem Monat Abstand; ein zu kurzer Abstand ist ein `nein`, weil die Bedingung fehlt. Offen ist nur das Fenster um das Monatsende.
 
 ## Rechtsprechung
 
@@ -42,15 +43,15 @@ Abfrage nach „GenVG“ in der Justiz (6 Treffer) und im VwGH (4 Treffer), gele
 * @nicht-modelliert p4/abs1: Anmeldung durch den Vorstand, Zuständigkeit des Firmenbuchs.
 * @nicht-modelliert p4/abs2: Die Unterlagen der Anmeldung (Vertrag, Gutachten, Niederschriften, Genehmigung) sind Tatsachen.
 * @nicht-modelliert p4/abs3/satz2: Die Schlussbilanz braucht nicht bekanntgemacht zu werden; keine Frist.
-* @nicht-modelliert p15: Übergangsregel für beim Inkrafttreten anhängige Verfahren; das Inkrafttreten der ältesten Fassung ist nicht festgelegt.
+* @nicht-modelliert p15: Übergangsregel für beim Inkrafttreten anhängige Verfahren; das Gesetz gilt seit 11. Juni 1980 (`NOR12032177`), solche Altverfahren rechnet das Modell nicht.
 * @nicht-modelliert p16: Schlussbilanz nach dem Strukturverbesserungsgesetz, für dessen Geltung es keine Daten im Modell gibt.
-* @nicht-modelliert p13: Verschmelzung durch Neubildung: Die Verweise auf das Gesetz von 1873 und die Eintragung der neuen Genossenschaft vor der Verschmelzung sind nicht geprüft.
+* @nicht-modelliert p13: Verschmelzung durch Neubildung (§§ 2 bis 4, § 5 Abs 2 und §§ 6 bis 12 gelten dort sinngemäß): Die Verweise auf das Gesetz von 1873 und die Eintragung der neuen Genossenschaft vor der Verschmelzung sind nicht geprüft.
 * @nicht-modelliert p18: Außerkrafttreten einer deutschen Verordnung von 1939.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 1 Abs 1, 1 Abs 2, 2 Abs 1 und 2, 4 Abs 3 Genossenschaftsverschmelzungsgesetz (Haftungsart, Mehrheit, Revisor-Veto, Schlussbilanz) | `paragraf1Erlaubt`, `aufgeloesteVerschmelzbar`, `zweiDrittel`, `vetoBeschluss`, `schlussbilanzRechtzeitig`
+-- Modultabelle: §§ 1 Abs 1, 1 Abs 2, 2 Abs 1 und 2, 4 Abs 3 Genossenschaftsverschmelzungsgesetz (Haftungsart, Mehrheit, Revisor-Veto, Schlussbilanz) | `paragraf1_grenze_2025`, `zweiDrittel_grenze`, `veto_abstand`, `schlussbilanz_neun_monate`
 
 namespace AustrianLawLean.GenVerschG.Beschluss
 
@@ -102,7 +103,7 @@ def monatsGrenze (beginn : Datum) (n : Nat) : Datum × Datum :=
   else ((⟨j, m, l⟩ : Datum), (⟨j, m, l⟩ : Datum).plusTage (beginn.tag - l))
 
 /-- **§ 2 Abs 2 Satz 3 (Revisor spricht sich gegen die Verschmelzung aus):** Der Beschluss braucht zwei Drittel in zwei Generalversammlungen,
-    zwischen denen mindestens ein Monat liegt. Lesart: zwei Drittel in jeder der beiden. Der zweite Tag ist mindestens der Tag ein Monat nach dem ersten
+    zwischen denen mindestens ein Monat liegt. Lesart: zwei Drittel in jeder der beiden. Vorausgesetzt ist, dass die beiden Versammlungen aufeinanderfolgen. Der zweite Tag ist mindestens der Tag ein Monat nach dem ersten
     (`monatsGrenze`). Ein zu kurzer Abstand ist `nein`, denn die Bedingung fehlt. Liegt der zweite Tag im Klemmfenster (erster Tag am 29. bis 31.),
     ist es `offen`.
     * @key p2/abs2/satz3 -/
@@ -125,11 +126,16 @@ def rueckwaertsRechtzeitig (e : Ende) (tag : Nat) : Wertung :=
   | .am t => Wertung.ofBool (decide (t ≤ tag))
   | .offen f s => if s ≤ tag then .ja else if tag < f then .nein else .offen
 
+/-- Das Ende der vorwärts gelesenen neun Monate seit dem Stichtag, spätester Tag (Gegenlesart, siehe `schlussbilanzRechtzeitig`). -/
+def vorwaertsSpaet (stichtag : Datum) : Nat :=
+  (Regel.zivilrecht.ende (argKalender .offen) (monatsGrenze stichtag 9).2.toTag).spaet
+
 /-- **§ 4 Abs 3 Satz 1 (Schlussbilanz):** Ist die Schlussbilanz für einen höchstens neun Monate vor der Anmeldung liegenden Zeitpunkt aufgestellt?
-    Die Grenze ist zurückgerechnet (`Fristfunktion.rueckwaerts`): Ein Stichtag vor dem Tag „neun Monate vor der Anmeldung“ verletzt sie. Fällt diese
-    Grenze auf einen freien Tag, ist das Ergebnis dazwischen `offen`, weil der Wortlaut keine Verschiebung anordnet. Ein Stichtag nach der Anmeldung ist
-    `nein`. Ist der Tag „neun Monate vor“ im Monat kürzer (Anmeldung am 31. und so weiter), ist es `offen`. Für Stichtage vor dem 1. Juli 1993 gibt es kein Ergebnis (`none`);
-    für Stichtage vor 2000 rechnet der Kalenderbaustein nicht, daher `offen`.
+    Die Grenze ist zurückgerechnet (`Fristfunktion.rueckwaerts`). Fällt sie auf einen freien Tag, ist das Ergebnis dazwischen `offen`, weil der
+    Wortlaut keine Verschiebung anordnet. Hat der Monat neun Monate vorher den Tag der Anmeldung nicht, liegt die Grenze zwischen seinem letzten Tag
+    und dem Tag ohne Klemme (dazwischen `offen`). Wäre die Anmeldung nur nach der vorwärts gelesenen Frist rechtzeitig, ist es `offen`. Ein
+    Stichtag nach der Anmeldung ist `nein`. Für Stichtage vor dem 1. Juli 1993 gibt es kein Ergebnis (`none`); vor 2000 rechnet der
+    Kalenderbaustein nicht (`offen`).
     * @key p4/abs3/satz1 -/
 def schlussbilanzRechtzeitig (stichtag anmeldung : Datum) : Option Wertung :=
   if Datum.lt stichtag ⟨1993, 7, 1⟩ then none
@@ -137,8 +143,16 @@ def schlussbilanzRechtzeitig (stichtag anmeldung : Datum) : Option Wertung :=
   else if stichtag.jahr < 2000 then some .offen
   else
     let g := neunMonateZurueck anmeldung
-    if anmeldung.tag > Datum.tageImMonat g.jahr g.monat then some .offen
-    else some (rueckwaertsRechtzeitig (Fristfunktion.rueckwaerts.ende (argKalender .offen) g.toTag) stichtag.toTag)
+    let l := Datum.tageImMonat g.jahr g.monat
+    let ende (d : Datum) := Fristfunktion.rueckwaerts.ende (argKalender .offen) d.toTag
+    let e : Ende :=
+      if anmeldung.tag ≤ l then ende g
+      else
+        let letzter : Datum := ⟨g.jahr, g.monat, l⟩
+        Ende.offen (ende letzter).frueh (ende (letzter.plusTage (anmeldung.tag - l))).spaet
+    match rueckwaertsRechtzeitig e stichtag.toTag with
+    | .nein => some (if anmeldung.toTag ≤ vorwaertsSpaet stichtag then .offen else .nein)
+    | w => some w
 
 /-! ## Beispiele und Sätze -/
 
@@ -170,13 +184,15 @@ theorem veto_abstand :
     vetoBeschluss ⟨2026, 1, 31⟩ ⟨2026, 3, 3⟩ 2 3 2 3 = some .ja := by
   decide
 
-/-- Beispiele für die Schlussbilanz: neun Monate genau, einen Tag darüber, ein Stichtag nach der Anmeldung, ein Monatsende. -/
+/-- Beispiele für die Schlussbilanz: innerhalb der neun Monate, klar darüber, die offenen Fälle (freier Tag, kurzer Monat), ein Stichtag nach der
+Anmeldung und die alte Fassung. -/
 theorem schlussbilanz_neun_monate :
     schlussbilanzRechtzeitig ⟨2026, 3, 28⟩ ⟨2026, 12, 28⟩ = some .ja ∧
-    schlussbilanzRechtzeitig ⟨2026, 3, 27⟩ ⟨2026, 12, 28⟩ = some .nein ∧
-    schlussbilanzRechtzeitig ⟨2026, 3, 31⟩ ⟨2026, 12, 31⟩ = some .ja ∧
+    schlussbilanzRechtzeitig ⟨2026, 3, 20⟩ ⟨2026, 12, 28⟩ = some .nein ∧
+    schlussbilanzRechtzeitig ⟨2022, 12, 31⟩ ⟨2023, 10, 2⟩ = some .offen ∧
+    schlussbilanzRechtzeitig ⟨2026, 10, 31⟩ ⟨2026, 11, 30⟩ = some .ja ∧
+    schlussbilanzRechtzeitig ⟨2026, 3, 1⟩ ⟨2026, 11, 30⟩ = some .offen ∧
     schlussbilanzRechtzeitig ⟨2026, 1, 31⟩ ⟨2026, 12, 31⟩ = some .nein ∧
-    schlussbilanzRechtzeitig ⟨2026, 5, 31⟩ ⟨2026, 9, 1⟩ = some .ja ∧
     schlussbilanzRechtzeitig ⟨2026, 9, 1⟩ ⟨2026, 8, 31⟩ = some .nein ∧
     schlussbilanzRechtzeitig ⟨1993, 6, 30⟩ ⟨1993, 7, 1⟩ = none := by
   decide

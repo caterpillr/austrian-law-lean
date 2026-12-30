@@ -30,7 +30,7 @@ theorem frage_oelkessel : einfachAlle ⟨.feuerung, .standardisiert, 30000, 3300
 /-- **Frage:** Sie haben in Wien einen Kaminofen. Muss er nach diesem Gesetz regelmäßig überprüft
     werden?
     **Antwort:** Nein. Raumheizgeräte wie Konvektoren sind von der ersten und wiederkehrenden Überprüfung ausgenommen. Ob nach
-    einer Störung eine außerordentliche Überprüfung nötig ist, ist offen, und Kehrpflichten bleiben unberührt (§ 21 Abs 1 WHLKG). -/
+    einer Störung eine außerordentliche Überprüfung nötig ist, ist offen, und die Wartungspflichten nach dem WFPolG 2015 bleiben unberührt (§ 21 Abs 1 WHLKG). -/
 theorem frage_kaminofen :
     pruefplan ⟨2026, 12, 29⟩ ⟨.feuerung, .standardisiert, 8000, 9000⟩ ⟨false, none, false, true, false⟩ = .ausgenommen := by
   decide

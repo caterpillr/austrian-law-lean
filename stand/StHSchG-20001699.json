@@ -10,6 +10,20 @@
       "gesetzesnummer": "20001699",
       "land": "Steiermark",
       "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LST40029379",
+      "hash": "sha256:66cd742f1ebdeefe647168c1a4d228e326b35a2eb5f6efedd83e391cbbdad6a3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StmkHSchG/Hinweisgeber.lean"
+      ]
+    },
+    {
+      "kurz": "StHSchG",
+      "gesetzesnummer": "20001699",
+      "land": "Steiermark",
+      "art": "§",
       "nummer": "8",
       "dokumentnummer": "LST40029384",
       "hash": "sha256:00cf5bff65c1a4d99cca450e48ecb93884edfe33b8c4c82ae4ee2f6c4bc24cc2",

@@ -33,11 +33,11 @@ Abgefragt am 30. Dezember 2026 über den Titel des Gesetzes (Vwgh, Lvwg, Vfgh): 
 ## Befunde
 
 * **Gemeindeverbände ohne Einwohnerklausel:** Anders als Kärnten (§ 7 Abs 1 lit c) befreit in Oberösterreich bei Gemeindeverbänden nur die
-  Zahl der Dienstnehmer (unter 50), so auch in der Steiermark (§ 8 Abs 1 Z 3). Ein Gemeindeverband mit 50 Dienstnehmern und Mitgliedsgemeinden mit wenigen Einwohnern ist pflichtig
+  Zahl der Dienstnehmer (unter 50), so auch in der Steiermark (§ 8 Abs 1 Z 3). Die Einwohner der Mitgliedsgemeinden sind deshalb keine Eingabe; ein Gemeindeverband mit 50 Dienstnehmern ist pflichtig
   (`ooe_gemeindeverband_grenze`).
 * **Die Rückmeldefrist beginnt nicht überall gleich:** Intern zählt sie ab der Bestätigung, bei fehlender Bestätigung ab dem Ablauf der
-  sieben Tage. Extern zählt sie ab dem Eingang (§ 9 Abs 2 Z 6). Das Modul rechnet beide Fälle getrennt (`ooe_rueckmeldung_beginn`).
-* **Anonyme Meldungen:** Der Wortlaut sagt in § 17 Abs 2 nur, dass keine Pflicht besteht, anonymen Meldungen nachzugehen. Ob die Fristen
+  sieben Tage. Extern zählt sie ab dem Eingang (§ 9 Abs 2 Z 6). Das Modul rechnet beide Fälle getrennt (`ooe_rueckmeldung_beginn`, `ooe_externe_rueckmeldung`).
+* **Fristen für anonyme Meldungen sind nicht geregelt:** Der Wortlaut sagt in § 17 Abs 2 nur, dass keine Pflicht besteht, anonymen Meldungen nachzugehen. Ob die Fristen
   des § 6 Abs 3 und 4 für sie gelten, regelt er nicht: `none` (nicht geregelt), keine Frist (`ooe_anonym_keine_frist`).
 
 **Annahmen und Lesarten:**
@@ -55,10 +55,22 @@ gerechnet werden), § 14 (Vertraulichkeit), § 15 (Datenschutz), § 16 (Dokument
 Beweislast), § 19 Abs 1 und 3 (Benachteiligungsverbot, Katalog, andere Vorschriften), § 20 Abs 2 (Zuständigkeit der Bezirksverwaltungsbehörde),
 § 21 (eigener Wirkungsbereich der Gemeinden). Die Frist des § 19 Abs 2 ist hier als Anspruch nach Kenntnis geführt (`ooe_anspruch_beispiel`).
 
+@nicht-modelliert 20001208/p5/abs3-6: Zugang, Dritte, gemeinsamer Betrieb und eigene Systeme einzelner Organe, ohne Schwelle oder Frist
+@nicht-modelliert 20001208/p6/abs1-2: Anforderungen an die Stelle und ihre Besetzung
+@nicht-modelliert 20001208/p6/abs5: Informationspflicht ohne Frist
+@nicht-modelliert 20001208/p9/abs1: Weisungsfreiheit der externen Stelle
+@nicht-modelliert 20001208/p9/abs2/z1-5: Aufgaben der externen Stelle; die Bestätigung nach Z 2 ist offen für eine Vertiefung
+@nicht-modelliert 20001208/p9/abs2/satz1: Einleitungssatz der Aufgabenliste, ohne eigene Regel
+@nicht-modelliert 20001208/p9/abs2/z7-11: Folgemaßnahmen, Mitteilung und Weiterleitung ohne die hier gerechnete Frist
+@nicht-modelliert 20001208/p9/abs3-4: Ermessen bei Geringfügigkeit und Schulung
+@nicht-modelliert 20001208/p19/abs1: Verbot der Vergeltungsmaßnahmen (Wertungen)
+@nicht-modelliert 20001208/p19/abs3: Vorrang anderer Benachteiligungsverbote
+@nicht-modelliert 20001208/p20/abs2: örtliche Zuständigkeit der Behörde
+
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 5, 6, 9, 19 Abs 2, 20 Oö. Hinweis-Schutzgesetz | `ooe_rueckmeldung_beginn`, `ooe_gemeindeverband_grenze`, `ooe_bestaetigung_grenze`, `ooe_strafe_doppelt`
+-- Modultabelle: §§ 5, 6, 9, 19 Abs 2, 20 Oö. Hinweis-Schutzgesetz | `ooe_rueckmeldung_beginn`, `ooe_gemeindeverband_grenze`, `ooe_bestaetigung_grenze`
 
 namespace AustrianLawLean.OoeHSchG.Hinweisgeber
 
@@ -89,7 +101,9 @@ inductive Rechtstraeger where
   | sonstige (arbeitnehmer : Nat)
 
 /-- § 5 Abs 2: Ist der Rechtsträger verpflichtet? Ausgenommen sind Gemeinden mit weniger als 10 000 Einwohnern oder weniger als 50 Dienstnehmern,
-    Gemeindeverbände und sonstige Körperschaften mit weniger als 50 Dienstnehmern beziehungsweise Arbeitnehmern. `nein` nur bei der Befreiung. -/
+    Gemeindeverbände und sonstige Körperschaften mit weniger als 50 Dienstnehmern beziehungsweise Arbeitnehmern. `nein` nur bei der Befreiung.
+    @key 20001208/p5/abs1
+    @key 20001208/p5/abs2 -/
 def internePflicht : Rechtstraeger → Wertung
   | .land => .ja
   | .gemeinde e d => if e < 10000 ∨ d < 50 then .nein else .ja
@@ -102,11 +116,15 @@ theorem ooe_gemeinde_grenze :
     internePflicht (.gemeinde 10000 49) = .nein ∧
     internePflicht (.gemeinde 10000 50) = .ja := by decide +kernel
 
-/-- § 5 Abs 2 Z 2: Der Gemeindeverband hängt nur an der Zahl der Dienstnehmer. Mit 50 Dienstnehmern ist er pflichtig, auch wenn seine
-    Mitgliedsgemeinden wenige Einwohner haben; anders als in Kärnten (`KrntHSchG`). -/
+/-- § 5 Abs 2 Z 2: Der Gemeindeverband hängt nur an der Zahl der Dienstnehmer. Mit 50 Dienstnehmern ist er pflichtig; eine
+    Einwohnerzahl fragt die Norm, anders als in Kärnten (`KrntHSchG`), nicht. -/
 theorem ooe_gemeindeverband_grenze :
     internePflicht (.gemeindeverband 50) = .ja ∧
     internePflicht (.gemeindeverband 49) = .nein := by decide +kernel
+
+/-- Sonstige Rechtsträger: 49 Arbeitnehmer befreien, 50 nicht. -/
+theorem ooe_sonstige_grenze :
+    internePflicht (.sonstige 49) = .nein ∧ internePflicht (.sonstige 50) = .ja := by decide +kernel
 
 /-! ## Fristen der internen Meldestelle (§ 6 Abs 3 und 4) -/
 
@@ -123,17 +141,19 @@ structure Meldung where
 def fristEnde (rechnerisch : Datum) : Ende :=
   Ende.aus rechnerisch.toTag (fristendeAvg33 rechnerisch).toTag
 
-/-- § 6 Abs 3 Z 2: Die Entgegennahme ist innerhalb von sieben Tagen nach dem Eingang schriftlich zu bestätigen. `none` bei anonymen Meldungen. -/
+/-- § 6 Abs 3 Z 2: Die Entgegennahme ist innerhalb von sieben Tagen nach dem Eingang schriftlich zu bestätigen. `none` bei anonymen Meldungen.
+    @key 20001208/p6/abs3 -/
 def bestaetigungEnde (m : Meldung) : Option Ende :=
   if m.anonym || not (zaehlbar m.einlangen) || m.einlangen.toTag < inkrafttreten.toTag then none else some (fristEnde (m.einlangen.plusTage 7))
 
 /-- § 6 Abs 4: Ist der Eingang bestätigt, läuft die Rückmeldefrist drei Monate ab dem Tag der Bestätigung. Ist er nicht bestätigt, läuft sie drei
     Monate ab dem Ablauf der sieben Tage nach dem Eingang. Ist dieser siebte Tag ein freier Tag, gelten beide möglichen Starttage (Lesart wie bei
-    `fristEnde`): das Ende liegt dann zwischen den beiden Fristen. `none` bei anonymen Meldungen. -/
+    `fristEnde`): das Ende liegt dann zwischen den beiden Fristen. `none` bei anonymen Meldungen.
+    @key 20001208/p6/abs4 -/
 def rueckmeldungEnde (m : Meldung) : Option Ende :=
   if m.anonym || not (zaehlbar m.einlangen) || m.einlangen.toTag < inkrafttreten.toTag then none else
   match m.bestaetigt with
-  | some d => some (fristEnde (d.plusMonate 3))
+  | some d => if !(zaehlbar d) || d.toTag < m.einlangen.toTag then none else some (fristEnde (d.plusMonate 3))
   | none =>
     let frueh := m.einlangen.plusTage 7
     let spaet := fristendeAvg33 frueh
@@ -161,6 +181,10 @@ theorem ooe_rueckmeldung_beginn :
     rueckmeldungRechtzeitig ⟨⟨2026, 3, 2⟩, false, none⟩ ⟨2026, 6, 9⟩ = some .ja ∧
     rueckmeldungRechtzeitig ⟨⟨2026, 3, 2⟩, false, none⟩ ⟨2026, 6, 10⟩ = some .nein := by decide +kernel
 
+/-- Eine Bestätigung vor dem Eingang ist unmöglich: keine Antwort. -/
+theorem ooe_bestaetigt_vor_eingang :
+    rueckmeldungEnde ⟨⟨2026, 3, 2⟩, false, some ⟨2026, 1, 5⟩⟩ = none := by decide +kernel
+
 /-- Bestätigung: Eingang am Montag, 2. März 2026, bis Montag, 9. März 2026. Am 10. März zu spät. -/
 theorem ooe_bestaetigung_grenze :
     bestaetigungRechtzeitig ⟨⟨2026, 3, 2⟩, false, none⟩ ⟨2026, 3, 9⟩ = some .ja ∧
@@ -175,26 +199,33 @@ theorem ooe_anonym_keine_frist :
 
 /-- § 9 Abs 2 Z 6: Die Rückmeldung ist spätestens drei Monate nach dem Eingang zu erstatten, in hinreichend begründeten Fällen sechs Monate.
     Anders als intern zählt der Eingang und nicht die Bestätigung. `begruendet` ist die Wertung der Begründung; `offen` ergibt ein Ende zwischen
-    beiden Fristen. -/
--- Nur für nicht anonyme Meldungen aufrufen.
-def externeRueckmeldungEnde (einlangen : Datum) (begruendet : Wertung) : Ende :=
+    beiden Fristen.
+    @key 20001208/p9/abs2/z6 -/
+def externeRueckmeldungEnde (m : Meldung) (begruendet : Wertung) : Option Ende :=
+  if m.anonym || not (zaehlbar m.einlangen) || m.einlangen.toTag < inkrafttreten.toTag then none else some <|
   match begruendet with
-  | .ja => fristEnde (einlangen.plusMonate 6)
-  | .nein => fristEnde (einlangen.plusMonate 3)
-  | .offen => Ende.offen (fristEnde (einlangen.plusMonate 3)).frueh (fristEnde (einlangen.plusMonate 6)).spaet
+  | .ja => fristEnde (m.einlangen.plusMonate 6)
+  | .nein => fristEnde (m.einlangen.plusMonate 3)
+  | .offen => Ende.offen (fristEnde (m.einlangen.plusMonate 3)).frueh (fristEnde (m.einlangen.plusMonate 6)).spaet
 
 /-- Extern ohne Begründung: Eingang 2. März 2026, Rückmeldung bis 2. Juni 2026. Mit Begründung bis 2. September 2026; eine offene Begründung
     lässt die Tage dazwischen offen. -/
 theorem ooe_externe_rueckmeldung :
-    (externeRueckmeldungEnde ⟨2026, 3, 2⟩ .nein).rechtzeitig (⟨2026, 6, 2⟩ : Datum).toTag = .ja ∧
-    (externeRueckmeldungEnde ⟨2026, 3, 2⟩ .nein).rechtzeitig (⟨2026, 6, 3⟩ : Datum).toTag = .nein ∧
-    (externeRueckmeldungEnde ⟨2026, 3, 2⟩ .ja).rechtzeitig (⟨2026, 9, 2⟩ : Datum).toTag = .ja ∧
-    (externeRueckmeldungEnde ⟨2026, 3, 2⟩ .offen).rechtzeitig (⟨2026, 7, 1⟩ : Datum).toTag = .offen := by decide +kernel
+    (externeRueckmeldungEnde ⟨⟨2026, 3, 2⟩, false, none⟩ .nein).map (fun e => e.rechtzeitig (⟨2026, 6, 2⟩ : Datum).toTag) = some .ja ∧
+    (externeRueckmeldungEnde ⟨⟨2026, 3, 2⟩, false, none⟩ .nein).map (fun e => e.rechtzeitig (⟨2026, 6, 3⟩ : Datum).toTag) = some .nein ∧
+    (externeRueckmeldungEnde ⟨⟨2026, 3, 2⟩, false, none⟩ .ja).map (fun e => e.rechtzeitig (⟨2026, 9, 2⟩ : Datum).toTag) = some .ja ∧
+    (externeRueckmeldungEnde ⟨⟨2026, 3, 2⟩, false, none⟩ .offen).map (fun e => e.rechtzeitig (⟨2026, 7, 1⟩ : Datum).toTag) = some .offen := by decide +kernel
+
+/-- Extern wie intern: anonyme Meldungen und Eingänge vor dem Inkrafttreten geben `none`. -/
+theorem ooe_extern_nicht_geregelt :
+    externeRueckmeldungEnde ⟨⟨2026, 3, 2⟩, true, none⟩ .nein = none ∧
+    externeRueckmeldungEnde ⟨⟨2021, 3, 2⟩, false, none⟩ .nein = none := by decide +kernel
 
 /-! ## Schutz (§ 19 Abs 2) und Strafen (§ 20 Abs 1) -/
 
 /-- § 19 Abs 2: Die benachteiligte Person kann binnen sechs Monaten ab Kenntnis der Vergeltungsmaßnahme Wiederherstellung und Ersatz verlangen.
-    Der Tag der Kenntnis zählt nicht mit (Lesart). Die Fassung ist seit der Kundmachung unverändert. -/
+    Der Tag der Kenntnis zählt nicht mit (Lesart). Die Fassung ist seit der Kundmachung unverändert.
+    @key 20001208/p19/abs2 -/
 def anspruchRechtzeitig (kenntnis tag : Datum) : Wertung :=
   if !(zaehlbar kenntnis && zaehlbar tag) || kenntnis.toTag < inkrafttreten.toTag then .offen
   else (fristEnde (kenntnis.plusMonate 6)).rechtzeitig tag.toTag
@@ -204,11 +235,12 @@ theorem ooe_anspruch_beispiel :
     anspruchRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 9, 2⟩ = .ja ∧
     anspruchRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 9, 3⟩ = .nein := by decide +kernel
 
-/-- § 20 Abs 1: Geldstrafe bis zu 5 000 Euro, im Wiederholungsfall bis zu 10 000 Euro, in Cent. Höchstbeträge. -/
+/-- § 20 Abs 1: Geldstrafe bis zu 5 000 Euro, im Wiederholungsfall bis zu 10 000 Euro, in Cent. Höchstbeträge.
+    @key 20001208/p20/abs1 -/
 def hoechststrafeCent (wiederholt : Bool) : Nat :=
   if wiederholt then 1000000 else 500000
 
-/-- Die Wiederholung verdoppelt die Höchststrafe. -/
+/-- Ausgewiesen (entfaltet nur die Definition): Die Wiederholung verdoppelt die Höchststrafe. -/
 theorem ooe_strafe_doppelt :
     hoechststrafeCent false = 500000 ∧
     hoechststrafeCent true = 2 * hoechststrafeCent false := by decide

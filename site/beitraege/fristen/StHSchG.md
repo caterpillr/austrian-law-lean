@@ -1,0 +1,2 @@
+## Arbeit
+| Steiermark, Bedienstete von Land oder Gemeinde: eine Maßnahme als Vergeltung für einen Hinweis für unwirksam erklären lassen | 3 Monate | Sie erfahren von dem Ereignis | nicht sicher, früher handeln | Die Unwirksamkeit kann nicht mehr geltend gemacht werden | [§ 20 StHSchG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40035814/LST40035814.html) · [Modell](AustrianLawLean/StmkHSchG/Hinweisgeber.lean) |

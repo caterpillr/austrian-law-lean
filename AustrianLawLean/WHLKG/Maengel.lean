@@ -84,6 +84,10 @@ structure Mangellage where
 def geringeUeberschreitung (l : Mangellage) : Bool :=
   decide (l.emissionMess ≤ 2 * l.emissionGrenz) && decide (5 * l.verlustMess ≤ 6 * l.verlustGrenz)
 
+/-- Abgasverlust 12,1 % bei einem Grenzwert von 10,0 % (in Zehnteln): relativ gelesen sind das mehr als 20 % darüber, also nicht
+gering. Nach der Gegenlesart in Prozentpunkten (2,1 Punkte) wäre es gering. -/
+example : geringeUeberschreitung ⟨.nein, .nein, .ja, 0, 100, 121, 100⟩ = false ∧ 121 - 100 ≤ 200 := by decide
+
 /-- Die gesetzliche Höchstfrist. -/
 inductive Frist where
   | achtWochen

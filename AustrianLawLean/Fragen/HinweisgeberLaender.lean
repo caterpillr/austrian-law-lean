@@ -27,14 +27,14 @@ theorem frage_krnt_bestaetigung :
 
 open AustrianLawLean.KrntHSchG.Hinweisgeber in
 /-- **Frage:** Muss die Meldestelle in Kärnten meine anonyme Meldung bestätigen?
-    **Antwort:** Nein, eine Bestätigungsfrist gibt es nicht: Das Gesetz gilt nicht für anonyme Meldungen (§ 2 Abs 5 K-HSchG). -/
+    **Antwort:** Nein, nach diesem Gesetz nicht: Das Gesetz gilt nicht für anonyme Meldungen (§ 2 Abs 5 K-HSchG). -/
 theorem frage_krnt_anonym :
     bestaetigungEnde ⟨⟨2026, 3, 2⟩, true⟩ = none := by decide +kernel
 
 /-! ## Oberösterreich -/
 
 open AustrianLawLean.OoeHSchG.Hinweisgeber in
-/-- **Frage:** Muss die Rückmeldung zu meiner Meldung in Oberösterreich vom 2. März 2026, die nicht bestätigt wurde, bis zum 9. Juni 2026 kommen?
+/-- **Frage:** Muss die interne Meldestelle in Oberösterreich die Rückmeldung zu meiner Meldung vom 2. März 2026, die nicht bestätigt wurde, bis zum 9. Juni 2026 geben?
     **Antwort:** Ja, bis 9. Juni 2026. Die Frist läuft drei Monate ab dem Ablauf der sieben Tage nach dem Eingang (§ 6 Abs 4 Oö. Hinweis-Schutzgesetz). -/
 theorem frage_ooe_rueckmeldung :
     rueckmeldungRechtzeitig ⟨⟨2026, 3, 2⟩, false, none⟩ ⟨2026, 6, 9⟩ = some .ja ∧
@@ -58,7 +58,7 @@ theorem frage_stmk_gemeinde :
 open AustrianLawLean.StmkHSchG.Hinweisgeber in
 /-- **Frage:** Ich bin Landesbediensteter in der Steiermark. Kann ich am 2. Juni 2026 noch geltend machen, dass eine Maßnahme wegen meiner Meldung
     unwirksam ist, wenn ich sie am 2. März 2026 erfahren habe?
-    **Antwort:** Ja, am 2. Juni 2026 ist es noch rechtzeitig, am 3. Juni nicht (§ 20 Abs 1 StHSchG: drei Monate ab Kenntnis). -/
+    **Antwort:** Ja, am 2. Juni 2026 ist es noch rechtzeitig, am 3. Juni nicht (§ 20 Abs 1 StHSchG: drei Monate ab Kenntnis). Ob die Maßnahme wirklich unwirksam ist, hängt von weiteren Voraussetzungen ab. -/
 theorem frage_stmk_unwirksamkeit :
     unwirksamkeitRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 6, 2⟩ = .ja ∧
     unwirksamkeitRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 6, 3⟩ = .nein := by decide +kernel

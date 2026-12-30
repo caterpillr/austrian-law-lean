@@ -82,6 +82,27 @@ Verfahren nach diesen Fassungen.
   Abs 5 Satz 1 und 2 (Tagesordnung, Anhörung).
 * § 69a Abs 1 Voraussetzung der wesentlich geänderten Lage und Entscheidungsfrist von drei Tagen, § 64 Abs 1 (Anordnung binnen einer Woche; lit a: obligatorische Volksabstimmung nach dem Gemeindegesetz, nicht gelesen), Abs 2 und 3, Abs 5 nur als Eingabe
   `ausserordentlich`; § 65 (nicht in Kraft), § 66 Abs 1 und 2, §§ 67 bis 69, § 69a Abs 2.
+* @nicht-modelliert 20000076/p28/abs1: Ermittlung der Summen aus Wählerkartei und Eintragungen (Zählvorgang).
+* @nicht-modelliert 20000076/p28/abs2: Ungültigkeit von Eintragungen nach § 14 Abs 2 sinngemäß (nicht gelesen).
+* @nicht-modelliert 20000076/p28/abs3: Versiegelung und Aufbewahrung der Eintragungen.
+* @nicht-modelliert 20000076/p28/abs4: Einsicht des Bevollmächtigten.
+* @nicht-modelliert 20000076/p28/abs5: Niederschrift.
+* @nicht-modelliert 20000076/p28/abs6/satz1: Die Entscheidung selbst; gerechnet ist nur das Viertel (Satz 2).
+* @nicht-modelliert 20000076/p28/abs7: Kundmachung der Entscheidung und Zustellung.
+* @nicht-modelliert 20000076/p29/abs1: Weiterleitung an die Gemeindevertretung nach Feststellung.
+* @nicht-modelliert 20000076/p29/abs3: Anhörungsrecht des Bevollmächtigten.
+* @nicht-modelliert 20000076/p60/abs3: Veröffentlichung und Einsicht nach Zulassung.
+* @nicht-modelliert 20000076/p61/abs2: Stimmberechtigung im Zeitpunkt der Entscheidung (Voraussetzung der gezählten Erklärungen).
+* @nicht-modelliert 20000076/p61/abs5: Auskunft des Bürgermeisters.
+* @nicht-modelliert 20000076/p62/abs3: Zustellung und Kundmachung des Bescheids.
+* @nicht-modelliert 20000076/p62/abs4: Zusammenfassung gleichartiger Anträge.
+* @nicht-modelliert 20000076/p64/abs1: Anordnung durch Verordnung binnen einer Woche.
+* @nicht-modelliert 20000076/p64/abs2: Inhalt der Verordnung.
+* @nicht-modelliert 20000076/p64/abs3: Unwesentliche Textänderungen.
+* @nicht-modelliert 20000076/p25/abs3: Verfall der nicht zurückerstatteten Kaution.
+* @nicht-modelliert 20000076/p59/abs3: Verfall wie bei § 25 Abs 3.
+* @nicht-modelliert 20000076/p66/abs1: Stimmzettel und Abstimmungsverfahren.
+* @nicht-modelliert 20000076/p66/abs2: Inhalt der Abstimmungsbroschüre.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -99,21 +120,27 @@ def fassungGemeinde : Datum := ⟨2022, 7, 1⟩
 
 /-! ## Volksbegehren nach dem Gemeindegesetz -/
 
-/-- § 25 Abs 1 und § 59 Abs 1: Kaution der Gemeindeebene in Euro. -/
+/-- § 25 Abs 1 und § 59 Abs 1: Kaution der Gemeindeebene in Euro.
+    @key 20000076/p25/abs1
+    @key 20000076/p59/abs1 -/
 def kautionGemeinde : Nat := 360
 
-/-- § 25 Abs 2: Rückerstattung beim Volksbegehren: ganz, wenn ein Volksbegehren nach § 28 Abs 2 vorliegt (`vorliegt`) oder der Antrag
-    zurückgezogen wird, halb bei Abweisung oder wenigstens der Hälfte der erforderlichen Eintragungen (`halbe`, aus `halbeErreicht`), sonst nichts. -/
+/-- § 25 Abs 2: Rückerstattung beim Volksbegehren (der Verweis auf § 28 Abs 2 ist wörtlich übernommen, obwohl nach § 28 Abs 6
+    entschieden wird): ganz, wenn ein Volksbegehren nach § 28 Abs 2 vorliegt (`vorliegt`) oder der Antrag
+    zurückgezogen wird, halb bei Abweisung oder wenigstens der Hälfte der erforderlichen Eintragungen (`halbe`, aus `halbeErreicht`), sonst nichts.
+    @key 20000076/p25/abs2 -/
 def kautionErstattungGemeinde (vorliegt zurueckgezogen abgewiesen halbe : Bool) : Nat :=
   if vorliegt || zurueckgezogen then kautionGemeinde
   else if abgewiesen || halbe then kautionGemeinde / 2
   else 0
 
-/-- § 28 Abs 6 Satz 2: wenigstens 25 % der Stimmberechtigten der Gemeinde. -/
+/-- § 28 Abs 6 Satz 2: wenigstens 25 % der Stimmberechtigten der Gemeinde.
+    @key 20000076/p28/abs6/satz2 -/
 def viertelErreicht (stimmberechtigte eintragungen : Nat) : Bool := decide (stimmberechtigte ≤ 4 * eintragungen)
 
 /-- § 29 Abs 2 und § 89 Abs 5: Behandlung in der Gemeindevertretung innerhalb von drei Monaten nach dem Ereignis (Einlangen beziehungsweise
-    Veröffentlichung), eine Frist des Organs. -/
+    Veröffentlichung), eine Frist des Organs.
+    @key 20000076/p29/abs2 -/
 def behandlungInDreiMonaten (ereignis behandlung : Datum) : Wertung :=
   AustrianLawLean.Grundlagen.GrundverkehrFrist.behoerdenfrist ereignis (Datum.plusMonate ereignis 3) behandlung
 
@@ -123,7 +150,8 @@ def behandlungInDreiMonaten (ereignis behandlung : Datum) : Wertung :=
 def unterstuetzerHundertstel (stimmberechtigte : Nat) : Nat :=
   20 * min stimmberechtigte 1500 + 15 * min (stimmberechtigte - 1500) 1500 + 10 * (stimmberechtigte - 3000)
 
-/-- § 61 Abs 1: die erforderliche Zahl an Unterstützern, aufgerundet (Lesart „mindestens“). -/
+/-- § 61 Abs 1: die erforderliche Zahl an Unterstützern, aufgerundet (Lesart „mindestens“).
+    @key 20000076/p61/abs1 -/
 def unterstuetzerErforderlich (stimmberechtigte : Nat) : Nat := (unterstuetzerHundertstel stimmberechtigte + 99) / 100
 
 /-- § 61 Abs 1 und § 62 Abs 1: Genügt die Zahl der bestätigten Unterstützungserklärungen? -/
@@ -166,7 +194,9 @@ theorem vbgGem_unterstuetzer_werte :
 
 /-- § 59 Abs 2 und § 69a Abs 2 Satz 2: Rückerstattung bei der Volksabstimmung: ganz, wenn die Gemeindewahlbehörde die erforderliche Zahl samt
     Bestätigung feststellt, der Antrag zurückgezogen wird oder dem Antrag auf Absage nach § 69a stattgegeben wird (`abgesagt`), halb, wenn der Antrag für unzulässig erklärt wird oder innerhalb der Frist wenigstens die
-    Hälfte der erforderlichen Erklärungen vorgelegt wurde, sonst nichts. `vorgelegt` sind die innerhalb der Frist vorgelegten Erklärungen. -/
+    Hälfte der erforderlichen Erklärungen vorgelegt wurde, sonst nichts. `vorgelegt` sind die innerhalb der Frist vorgelegten Erklärungen.
+    @key 20000076/p59/abs2
+    @key 20000076/p69a/abs2/satz2 -/
 def kautionErstattungAbstimmungGemeinde (stimmberechtigte vorgelegt : Nat) (zurueckgezogen unzulaessig abgesagt : Bool) : Nat :=
   if unterstuetzungGenuegt stimmberechtigte vorgelegt || zurueckgezogen || abgesagt then kautionGemeinde
   else if unzulaessig || halbeErreicht (unterstuetzerErforderlich stimmberechtigte) vorgelegt then kautionGemeinde / 2
@@ -182,7 +212,8 @@ theorem vbgGem_kaution_grenze :
 
 /-! ## Fristen der Unterstützungserklärungen -/
 
-/-- § 60 Abs 2 Satz 2: Die Zehn-Wochen-Frist beginnt spätestens zwei Wochen nach der Entscheidung und nicht vor ihr. -/
+/-- § 60 Abs 2 Satz 2: Die Zehn-Wochen-Frist beginnt spätestens zwei Wochen nach der Entscheidung und nicht vor ihr.
+    @key 20000076/p60/abs2 -/
 def beginnUnterstuetzungZulaessig (entscheidung beginn : Datum) : Wertung :=
   if Datum.lt beginn entscheidung then .nein
   else AustrianLawLean.Grundlagen.GrundverkehrFrist.behoerdenfrist entscheidung (Datum.plusTage entscheidung 14) beginn
@@ -197,26 +228,34 @@ def wochenfrist (beginn tag : Datum) (sicher : Nat) : Wertung :=
     | _ => .offen
 
 /-- § 60 Abs 2 und § 62 Abs 1: Die Vorlage der Erklärungen samt Bestätigung erfolgt innerhalb von zehn Wochen ab Fristbeginn (sicher bis zum 69.,
-    `offen` am 70. Tag nach dem Beginn). -/
+    `offen` am 70. Tag nach dem Beginn).
+    @key 20000076/p62/abs1/satz1 -/
 def vorlageRechtzeitig (beginn vorlage : Datum) : Wertung := wochenfrist beginn vorlage 69
 
 /-- § 61 Abs 3: Eine Erklärung zählt nur, wenn sie innerhalb der ersten acht Wochen der Frist unterschrieben wurde (sicher bis zum 55., `offen` am
-    56. Tag nach dem Beginn). -/
+    56. Tag nach dem Beginn).
+    @key 20000076/p61/abs3 -/
 def unterschriftGueltig (beginn unterschrift : Datum) : Wertung := wochenfrist beginn unterschrift 55
 
-/-- § 61 Abs 4 lit a: Die Bestätigung setzt voraus, dass die Erklärung während der ersten acht Wochen eingelangt ist. -/
+/-- § 61 Abs 4 lit a: Die Bestätigung setzt voraus, dass die Erklärung während der ersten acht Wochen eingelangt ist.
+    @key 20000076/p61/abs4 -/
 def einlangenRechtzeitig (beginn einlangen : Datum) : Wertung := wochenfrist beginn einlangen 55
 
-/-- § 62 Abs 2 Satz 3: neue Erklärungen derselben Personen innerhalb eines Monats nach der Verständigung über die Ungültigkeit. -/
+/-- § 62 Abs 2 Satz 3: neue Erklärungen derselben Personen innerhalb eines Monats nach der Verständigung über die Ungültigkeit.
+    @key 20000076/p62/abs2/satz3 -/
 def nachreichungRechtzeitig (verstaendigung vorlage : Datum) : Wertung :=
   if Datum.lt vorlage verstaendigung then .nein
   else rechtzeitigMitOderOhneVerschiebung (Datum.plusMonate verstaendigung 1) vorlage
 
-/-- § 62 Abs 1 und 2: Feststellung, wenn die Zahl erreicht ist und rechtzeitig vorgelegt wurde. Fehlt die Zahl, weil Erklärungen ungültig sind, und
-    läuft die Nachreichung des Abs 2 noch (`nachreichungMoeglich`), ist `offen`; sonst ist der Antrag abzuweisen (`nein`). -/
+/-- § 62 Abs 1 und 2: Feststellung, wenn die Zahl erreicht ist und rechtzeitig vorgelegt wurde. `vorlage` ist der Tag der ersten Vorlage;
+    `vorgelegt` zählt alle gültigen Erklärungen samt rechtzeitig nachgereichter. Fehlt die Zahl, weil Erklärungen ungültig sind, und
+    ist die Nachreichung des Abs 2 noch möglich (`nachreichungMoeglich`), ist `offen`; die Frist der Nachreichung läuft ab der
+    Verständigung und kann nach den zehn Wochen enden (`nachreichungRechtzeitig`). Sonst ist der Antrag abzuweisen (`nein`).
+    @key 20000076/p62/abs1
+    @key 20000076/p62/abs2 -/
 def durchfuehrungFestzustellen (stimmberechtigte vorgelegt : Nat) (beginn vorlage : Datum) (nachreichungMoeglich : Bool) : Wertung :=
-  Wertung.und (if unterstuetzungGenuegt stimmberechtigte vorgelegt then .ja else if nachreichungMoeglich then .offen else .nein)
-    (vorlageRechtzeitig beginn vorlage)
+  if !unterstuetzungGenuegt stimmberechtigte vorgelegt && nachreichungMoeglich then .offen
+  else Wertung.und (Wertung.ofBool (unterstuetzungGenuegt stimmberechtigte vorgelegt)) (vorlageRechtzeitig beginn vorlage)
 
 /-- § 60 Abs 2 Satz 2: Entscheidung am 1. März 2027; die Frist beginnt spätestens am 15. März 2027. -/
 theorem vbgGem_beginn_grenze :
@@ -241,6 +280,7 @@ theorem vbgGem_durchfuehrung :
     durchfuehrungFestzustellen 2000 375 ⟨2027, 3, 8⟩ ⟨2027, 5, 10⟩ false = .ja ∧
       durchfuehrungFestzustellen 2000 374 ⟨2027, 3, 8⟩ ⟨2027, 5, 10⟩ false = .nein ∧
       durchfuehrungFestzustellen 2000 374 ⟨2027, 3, 8⟩ ⟨2027, 5, 10⟩ true = .offen ∧
+      durchfuehrungFestzustellen 2000 374 ⟨2027, 3, 8⟩ ⟨2027, 6, 1⟩ true = .offen ∧
       durchfuehrungFestzustellen 2000 375 ⟨2027, 3, 8⟩ ⟨2027, 6, 1⟩ false = .nein := by decide +kernel
 
 /-! ## Gemeindevertretung und Abstimmung -/
@@ -264,7 +304,8 @@ inductive GvFolge where
   | vertagungUnzulaessig
   deriving DecidableEq, Repr
 
-/-- § 62 Abs 5: Folge des Beschlusses; `schonVertagt`, wenn die Sache schon einmal vertagt wurde. -/
+/-- § 62 Abs 5: Folge des Beschlusses; `schonVertagt`, wenn die Sache schon einmal vertagt wurde.
+    @key 20000076/p62/abs5 -/
 def gvFolge (schonVertagt : Bool) : GvBeschluss → GvFolge
   | .durchfuehren => .volksabstimmungAnzuordnen
   | .ablehnen => .volksbefragungStattdessen
@@ -278,7 +319,10 @@ theorem vbgGem_vertagung :
 
 /-- § 64 Abs 4 bis 6: Der Abstimmungstag ist ein Sonntag, nicht vor der Kenntnis des Bürgermeisters vom Beschluss und höchstens 84 Tage danach, am
     85. Tag `offen`; nicht am Tag einer Wahl zu einem allgemeinen Vertretungskörper oder zum Europäischen Parlament (`wahltag`). Bei
-    außerordentlichen Verhältnissen (Abs 5, `ausserordentlich` nicht `.nein`) ist die Grenze offen. -/
+    außerordentlichen Verhältnissen (Abs 5, `ausserordentlich` nicht `.nein`) ist die Grenze offen.
+    @key 20000076/p64/abs4
+    @key 20000076/p64/abs5
+    @key 20000076/p64/abs6 -/
 def abstimmungstagGemeinde (kenntnis tag : Datum) (wahltag ausserordentlich : Wertung) : Wertung :=
   let sonntag := Wertung.ofBool (decide (tag.wochentag = 6))
   let imRahmen : Wertung :=
@@ -288,7 +332,8 @@ def abstimmungstagGemeinde (kenntnis tag : Datum) (wahltag ausserordentlich : We
     else .nein
   match ausserordentlich with
   | .nein => Wertung.und sonntag (Wertung.und imRahmen (Wertung.nicht wahltag))
-  | _ => Wertung.und (Wertung.und sonntag (Wertung.nicht wahltag)) (Wertung.oder imRahmen .offen)
+  | _ => Wertung.und (Wertung.und sonntag (Wertung.nicht wahltag))
+      (if !Datum.le kenntnis tag then .nein else Wertung.oder imRahmen .offen)
 
 /-- § 64 Abs 4: Kenntnis am Sonntag 3. Jänner 2027: Sonntag 28. März (84. Tag) zulässig, Sonntag 4. April (91. Tag) nicht. -/
 theorem vbgGem_abstimmungstag_grenze :
@@ -298,7 +343,8 @@ theorem vbgGem_abstimmungstag_grenze :
   decide +kernel
 
 /-- § 66 Abs 3 (auch § 87 Abs 3, Volksbefragung): Die Abstimmungsbroschüre ist mindestens zwei Wochen vor dem Abstimmungstag zuzustellen. Die
-    Frist ist zurückberechnet (`Fristfunktion.rueckwaerts`; vor 2000 `offen`, weil die Tageszählung dort nicht gilt): Weil der 14. Tag davor ein Sonntag ist, ist zwischen dem Freitag davor und ihm `offen`. -/
+    Frist ist zurückberechnet (`Fristfunktion.rueckwaerts`; vor 2000 `offen`, weil die Tageszählung dort nicht gilt): Weil der 14. Tag davor ein Sonntag ist, ist zwischen dem Freitag davor und ihm `offen`.
+    @key 20000076/p66/abs3 -/
 def broschuereRechtzeitig (abstimmung zustellung : Datum) : Wertung :=
   if Datum.lt abstimmung ⟨2000, 1, 1⟩ then .offen
   else (Fristfunktion.rueckwaerts.ende argKalender (abstimmung.toTag - 14)).rechtzeitig zustellung.toTag
@@ -309,7 +355,8 @@ theorem vbgGem_broschuere_grenze :
       broschuereRechtzeitig ⟨2027, 3, 28⟩ ⟨2027, 3, 15⟩ = .nein := by decide +kernel
 
 /-- § 69a Abs 1: Antrag auf Absage wegen wesentlich geänderter Sach- oder Rechtslage bis zum zehnten Tag vor der Abstimmung; zurückberechnet
-    (`Fristfunktion.rueckwaerts`): Ist der zehnte Tag davor dienstfrei, ist er `offen`, und später ist es zu spät. -/
+    (`Fristfunktion.rueckwaerts`; vor 2000 `offen`): Ist der zehnte Tag davor dienstfrei, ist er `offen`, und später ist es zu spät.
+    @key 20000076/p69a/abs1 -/
 def absageAntragRechtzeitig (abstimmung antrag : Datum) : Wertung :=
   if Datum.lt abstimmung ⟨2000, 1, 1⟩ then .offen
   else (Fristfunktion.rueckwaerts.ende argKalender (abstimmung.toTag - 10)).rechtzeitig antrag.toTag
@@ -334,7 +381,8 @@ inductive Beteiligter where
 
 /-- § 60 Abs 1: Grundstückseigentümer bei einer Widmungsfrage haben nach dem Rechtssatz zu LVwG-375-1/2020-R11 keine Parteistellung. Für den
     Bevollmächtigten stützt sich `ja` auf § 60 Abs 1 (Zustellung des Bescheids an ihn) und die Begründung der Entscheidung, nicht auf den
-    Rechtssatz; für andere ist es offen. -/
+    Rechtssatz; für andere ist es offen.
+    @key 20000076/p60/abs1 -/
 def parteistellungZulaessigkeit : Beteiligter → Wertung
   | .bevollmaechtigter => .ja
   | .eigentuemerBeiWidmungsfrage => .nein

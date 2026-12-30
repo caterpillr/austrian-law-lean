@@ -22,8 +22,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Geltungsbeginn
 
 § 23 Abs 1: Das Gesetz gilt seit dem Tag nach der Kundmachung, für die §§ 7, 10, 14 und 19 seit 11. November 2022 unverändert. § 23 Abs 3
-verlangte die Einrichtung der Meldekanäle binnen zwei Monaten (also bis Anfang 2023). Für § 17 Abs 3 steht die Sechs-Monats-Frist nur in der
-Fassung vom 18. November 2025; eine Kenntnis davor ist `offen`, weil die frühere Fassung nicht gelesen ist (`anspruchRechtzeitig`).
+verlangte die Einrichtung der Meldekanäle binnen zwei Monaten (also bis Anfang 2023). Von § 17 Abs 3 ist nur die Fassung vom
+18. November 2025 gelesen; eine Kenntnis davor ist `offen` (`anspruchRechtzeitig`).
 
 ## Rechtsprechung
 
@@ -31,11 +31,11 @@ Abgefragt am 30. Dezember 2026 über den Titel des Gesetzes (Vwgh, Lvwg, Vfgh): 
 
 ## Befunde
 
-* **Ausnahme für Gemeinden nur mit beiden Grenzen:** Eine Gemeinde ist nach dem Wortlaut erst dann von der Pflicht befreit, wenn sie unter 10.000
+* **Gemeinden sind schon mit einer unterschrittenen Grenze befreit:** Eine Gemeinde ist nach dem Wortlaut erst dann von der Pflicht befreit, wenn sie unter 10.000
   Einwohner oder unter 50 Dienstnehmer hat. Pflichtig ist sie also nur, wenn beide Zahlen erreicht sind (`krnt_gemeinde_grenze`).
-* **Keine Frist für anonyme Meldungen:** Nach § 2 Abs 5 gilt das Gesetz nicht für anonyme Meldungen; § 10 Abs 1 Satz 2 nennt sie ausdrücklich für die Pflichten des Abs 1. Die Fristen der Abs 2 und 4 sind für sie ‚nicht geregelt‘: `none` (`krnt_anonym_keine_frist`).
+* **Fristen für anonyme Meldungen sind nicht geregelt:** Nach § 2 Abs 5 gilt das Gesetz nicht für anonyme Meldungen; § 10 Abs 1 Satz 2 nennt sie ausdrücklich für die Pflichten des Abs 1. Die Fristen der Abs 2 und 4 sind für sie ‚nicht geregelt‘: `none` (`krnt_anonym_keine_frist`).
 * **Die Verlängerung auf sechs Monate gibt es nur extern:** § 10 Abs 4 kennt sie nicht, § 14 Abs 7 schon. Intern bleibt es bei drei Monaten
-  (`krnt_rueckmeldung_grenze`).
+  (`krnt_rueckmeldung_grenze`, `krnt_externe_rueckmeldung`).
 * **Rückmeldung nach Einlangen, nicht nach Bestätigung:** Anders als Oberösterreich zählt die Frist in Kärnten ab dem Einlangen der Meldung
   (`Meldung.einlangen`).
 
@@ -52,14 +52,28 @@ Abgefragt am 30. Dezember 2026 über den Titel des Gesetzes (Vwgh, Lvwg, Vfgh): 
 § 2 (Geltungsbereich, Abs 4 Landesvorrang, Abs 6 Ausnahmen für Verschlusssachen, Anwaltsgeheimnis, Beratungsgeheimnis, Strafprozess),
 § 3 (Begriffe), § 4 (Schutzvoraussetzungen: eine Wertung), § 5 (Vertraulichkeit), § 6 und § 6a (Dokumentation und Offenlegung: die
 Folgemaßnahmen der Stelle sind nicht als Eingabe geführt), § 8 und § 12 (Zugang), § 9 und § 13 (Anforderungen an die Kanäle), § 11 (Leiter
-der externen Meldestelle, Bestellung, Ruhen), § 14 Abs 1 bis 6 und 8 bis 10 (externe Bestätigung nach Abs 4, Folgemaßnahmen, Weiterleitung), § 15 (Informationspflicht), § 16 (Evaluierung), § 17 Abs 1, 2 und 4 (Vergeltung und ihr Kreis),
+der externen Meldestelle, Bestellung, Ruhen), § 14 Abs 1 bis 6 und 8 bis 10 (externe Bestätigung nach Abs 4, Folgemaßnahmen, Weiterleitung), § 15 (Informationspflicht), § 16 (Evaluierung), § 17 Abs 1, 2, 4 und 5 (Vergeltung und ihr Kreis; nach Abs 5 nicht für Benachteiligungsverbote anderer Gesetze),
 § 18 (Beweislast, Haftungsbefreiung), § 19 Abs 2 (Versuch), § 20 (Datenschutz, Aufbewahrung ‚so lange … erforderlich‘ ohne feste Frist), § 21 (Verweisungen),
 § 22 (eigener Wirkungsbereich). § 23 Abs 3 (Einrichtung binnen zwei Monaten) liegt vor 2026 und ist nicht mehr zu prüfen.
+
+@nicht-modelliert 20000454/p7/abs2: Heranziehung Dritter als Organisationsfrage, ohne Folge für die gerechneten Fristen und die Pflicht
+@nicht-modelliert 20000454/p7/abs3: Einrichtung der Organisationseinheit nach Organisations- und Arbeitsrecht
+@nicht-modelliert 20000454/p7/abs4: Zuweisung der internen Stelle des Landes an das Amt der Landesregierung; die Pflicht des Landes steht in Abs 1
+@nicht-modelliert 20000454/p7/abs5: Gemeinsamer Betrieb ist eine Befugnis; an der Pflicht ändert er nichts
+@nicht-modelliert 20000454/p10/abs1: Aufgaben der Stelle ohne Frist und Schwelle
+@nicht-modelliert 20000454/p10/abs3: Ersuchen um weitere Angaben ohne Frist
+@nicht-modelliert 20000454/p14/abs1-3: Aufgaben, Weiterleitung eingelangter Meldungen und Schulung, ohne die hier gerechnete Rückmeldefrist
+@nicht-modelliert 20000454/p14/abs4: externe Bestätigung mit Ausnahmen; offen für eine Vertiefung
+@nicht-modelliert 20000454/p14/abs5-6: Prüfung der Meldung und Geheimnisschutz als Verfahrensregeln
+@nicht-modelliert 20000454/p14/abs8-10: Mitteilung des Ergebnisses, Weiterleitung und Unterstützung ohne Frist in Tagen
+@nicht-modelliert 20000454/p17@LKT40020710/abs1-2: Verbot und Geltungsbereich der Vergeltungsmaßnahmen (Wertungen)
+@nicht-modelliert 20000454/p17@LKT40020710/abs4-5: Personenkreis und Vorrang anderer Benachteiligungsverbote
+@nicht-modelliert 20000454/p19/abs2: Strafbarkeit des Versuchs ohne Betrag
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 7, 10, 14, 17 Abs 3, 19 K-HSchG | `krnt_gemeinde_grenze`, `krnt_rueckmeldung_grenze`, `krnt_bestaetigung_karfreitag`, `krnt_strafe_doppelt`
+-- Modultabelle: §§ 7, 10, 14, 17 Abs 3, 19 K-HSchG | `krnt_gemeinde_grenze`, `krnt_rueckmeldung_grenze`, `krnt_bestaetigung_karfreitag`
 
 namespace AustrianLawLean.KrntHSchG.Hinweisgeber
 
@@ -93,7 +107,8 @@ inductive Rechtstraeger where
 /-- § 7 Abs 1 lit a bis d: Ist der Rechtsträger verpflichtet, einen internen Meldekanal einzurichten? Ausgenommen sind Gemeinden mit weniger als
     10.000 Einwohnern oder weniger als 50 Dienstnehmern, Gemeindeverbände mit weniger als 50 Dienstnehmern oder deren Mitgliedsgemeinden mit
     zusammen weniger als 10.000 Einwohnern, und sonstige Körperschaften mit weniger als 50 Arbeitnehmern. Die Befreiung steht fest, wenn die
-    Zahlen sie tragen; sonst ist die Pflicht gegeben (`nein` nur bei Befreiung). -/
+    Zahlen sie tragen; sonst ist die Pflicht gegeben (`nein` nur bei Befreiung).
+    @key 20000454/p7/abs1 -/
 def internePflicht : Rechtstraeger → Wertung
   | .land => .ja
   | .gemeinde e d => if e < 10000 ∨ d < 50 then .nein else .ja
@@ -114,6 +129,10 @@ theorem krnt_gemeindeverband_grenze :
     internePflicht (.gemeindeverband 50 9999) = .nein ∧
     internePflicht (.gemeindeverband 49 20000) = .nein := by decide +kernel
 
+/-- Sonstige Rechtsträger: 49 Arbeitnehmer befreien, 50 nicht. -/
+theorem krnt_sonstige_grenze :
+    internePflicht (.sonstige 49) = .nein ∧ internePflicht (.sonstige 50) = .ja := by decide +kernel
+
 /-! ## Fristen der internen Meldestelle (§ 10) -/
 
 /-- Eine eingegangene Meldung. `anonym` ist eine Tatsache (Pflichtfeld, kein Standardwert). -/
@@ -128,12 +147,14 @@ structure Meldung where
 def fristEnde (rechnerisch : Datum) : Ende :=
   Ende.aus rechnerisch.toTag (fristendeAvg33 rechnerisch).toTag
 
-/-- § 10 Abs 2: Das Einlangen ist binnen sieben Tagen ab dem Einlangen schriftlich zu bestätigen. Anonyme Meldungen: `none` (nicht geregelt). -/
+/-- § 10 Abs 2: Das Einlangen ist binnen sieben Tagen ab dem Einlangen schriftlich zu bestätigen. Anonyme Meldungen: `none` (nicht geregelt).
+    @key 20000454/p10/abs2 -/
 def bestaetigungEnde (m : Meldung) : Option Ende :=
   if m.anonym || not (zaehlbar m.einlangen) || m.einlangen.toTag < inkrafttreten.toTag then none else some (fristEnde (m.einlangen.plusTage 7))
 
 /-- § 10 Abs 4: Die Rückmeldung hat spätestens drei Monate nach dem Einlangen zu erfolgen. Intern gibt es keine Verlängerung auf sechs Monate
-    (anders als § 14 Abs 7). Anonyme Meldungen: `none`. -/
+    (anders als § 14 Abs 7). Anonyme Meldungen: `none`.
+    @key 20000454/p10/abs4 -/
 def rueckmeldungEnde (m : Meldung) : Option Ende :=
   if m.anonym || not (zaehlbar m.einlangen) || m.einlangen.toTag < inkrafttreten.toTag then none else some (fristEnde (m.einlangen.plusMonate 3))
 
@@ -146,13 +167,14 @@ def rueckmeldungRechtzeitig (m : Meldung) (tag : Datum) : Option Wertung :=
   (rueckmeldungEnde m).map (fun e => if zaehlbar tag then e.rechtzeitig tag.toTag else .offen)
 
 /-- Die externe Rückmeldung (§ 14 Abs 7): drei Monate nach dem Einlangen, in hinreichend begründeten Fällen sechs Monate. `begruendet` ist die
-    Wertung der Begründung; `offen` ergibt ein Ende zwischen beiden Fristen. -/
--- Nur für nicht anonyme Meldungen aufrufen.
-def externeRueckmeldungEnde (einlangen : Datum) (begruendet : Wertung) : Ende :=
+    Wertung der Begründung; `offen` ergibt ein Ende zwischen beiden Fristen.
+    @key 20000454/p14/abs7 -/
+def externeRueckmeldungEnde (m : Meldung) (begruendet : Wertung) : Option Ende :=
+  if m.anonym || not (zaehlbar m.einlangen) || m.einlangen.toTag < inkrafttreten.toTag then none else some <|
   match begruendet with
-  | .ja => fristEnde (einlangen.plusMonate 6)
-  | .nein => fristEnde (einlangen.plusMonate 3)
-  | .offen => Ende.offen (fristEnde (einlangen.plusMonate 3)).frueh (fristEnde (einlangen.plusMonate 6)).spaet
+  | .ja => fristEnde (m.einlangen.plusMonate 6)
+  | .nein => fristEnde (m.einlangen.plusMonate 3)
+  | .offen => Ende.offen (fristEnde (m.einlangen.plusMonate 3)).frueh (fristEnde (m.einlangen.plusMonate 6)).spaet
 
 /-- Beispiel: Eine Meldung, die am Montag, 2. März 2026 einlangt, ist bis Montag, 9. März 2026 zu bestätigen. Am 10. März ist es zu spät. -/
 theorem krnt_bestaetigung_grenze :
@@ -184,11 +206,16 @@ theorem krnt_anonym_keine_frist :
 /-- Externe Rückmeldung: Ohne Begründung endet die Frist am 2. Juni 2026; mit Begründung am 2. September 2026. Ist die Begründung offen, gilt
     jeder Tag dazwischen als offen. -/
 theorem krnt_externe_rueckmeldung :
-    (externeRueckmeldungEnde ⟨2026, 3, 2⟩ .nein).rechtzeitig (⟨2026, 6, 2⟩ : Datum).toTag = .ja ∧
-    (externeRueckmeldungEnde ⟨2026, 3, 2⟩ .nein).rechtzeitig (⟨2026, 6, 3⟩ : Datum).toTag = .nein ∧
-    (externeRueckmeldungEnde ⟨2026, 3, 2⟩ .ja).rechtzeitig (⟨2026, 9, 2⟩ : Datum).toTag = .ja ∧
-    (externeRueckmeldungEnde ⟨2026, 3, 2⟩ .ja).rechtzeitig (⟨2026, 9, 3⟩ : Datum).toTag = .nein ∧
-    (externeRueckmeldungEnde ⟨2026, 3, 2⟩ .offen).rechtzeitig (⟨2026, 7, 1⟩ : Datum).toTag = .offen := by decide +kernel
+    (externeRueckmeldungEnde ⟨⟨2026, 3, 2⟩, false⟩ .nein).map (fun e => e.rechtzeitig (⟨2026, 6, 2⟩ : Datum).toTag) = some .ja ∧
+    (externeRueckmeldungEnde ⟨⟨2026, 3, 2⟩, false⟩ .nein).map (fun e => e.rechtzeitig (⟨2026, 6, 3⟩ : Datum).toTag) = some .nein ∧
+    (externeRueckmeldungEnde ⟨⟨2026, 3, 2⟩, false⟩ .ja).map (fun e => e.rechtzeitig (⟨2026, 9, 2⟩ : Datum).toTag) = some .ja ∧
+    (externeRueckmeldungEnde ⟨⟨2026, 3, 2⟩, false⟩ .ja).map (fun e => e.rechtzeitig (⟨2026, 9, 3⟩ : Datum).toTag) = some .nein ∧
+    (externeRueckmeldungEnde ⟨⟨2026, 3, 2⟩, false⟩ .offen).map (fun e => e.rechtzeitig (⟨2026, 7, 1⟩ : Datum).toTag) = some .offen := by decide +kernel
+
+/-- Extern wie intern: anonyme Meldungen und Eingänge vor dem Inkrafttreten geben `none`. -/
+theorem krnt_extern_nicht_geregelt :
+    externeRueckmeldungEnde ⟨⟨2026, 3, 2⟩, true⟩ .nein = none ∧
+    externeRueckmeldungEnde ⟨⟨2021, 3, 2⟩, false⟩ .nein = none := by decide +kernel
 
 /-! ## Schutz vor Vergeltung (§ 17) und Strafen (§ 19) -/
 
@@ -196,7 +223,9 @@ theorem krnt_externe_rueckmeldung :
 def fassungStichtag : Datum := ⟨2025, 11, 18⟩
 
 /-- § 17 Abs 3: Die Ansprüche sind binnen sechs Monaten ab Kenntnis der Vergeltungsmaßnahme geltend zu machen. Der Tag der Kenntnis zählt nicht mit
-    (Lesart). Vor dem 18. November 2025 `offen`: dort gilt die frühere Fassung, die nicht gelesen ist. -/
+    (Lesart). Vor dem 18. November 2025 `offen`: dort gilt die frühere Fassung, die nicht gelesen ist. Nur für Ansprüche nach diesem
+    Abschnitt: spezifische Benachteiligungsverbote anderer Gesetze bleiben unberührt (Abs 5).
+    @key 20000454/p17@LKT40020710/abs3 -/
 def anspruchRechtzeitig (kenntnis tag : Datum) : Wertung :=
   if !(zaehlbar kenntnis && zaehlbar tag) || kenntnis.toTag < fassungStichtag.toTag then .offen
   else (fristEnde (kenntnis.plusMonate 6)).rechtzeitig tag.toTag
@@ -207,11 +236,12 @@ theorem krnt_anspruch_beispiel :
     anspruchRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 9, 3⟩ = .nein ∧
     anspruchRechtzeitig ⟨2025, 6, 1⟩ ⟨2026, 1, 1⟩ = .offen := by decide +kernel
 
-/-- § 19 Abs 1: Verwaltungsstrafe bis zu 5 000 Euro, im Wiederholungsfall bis zu 10 000 Euro, in Cent. Das sind Höchstbeträge (`bis zu`). -/
+/-- § 19 Abs 1: Verwaltungsstrafe bis zu 5 000 Euro, im Wiederholungsfall bis zu 10 000 Euro, in Cent. Das sind Höchstbeträge (`bis zu`).
+    @key 20000454/p19/abs1 -/
 def hoechststrafeCent (wiederholt : Bool) : Nat :=
   if wiederholt then 1000000 else 500000
 
-/-- Die Wiederholung verdoppelt die Höchststrafe (500 000 und 1 000 000 Cent). -/
+/-- Ausgewiesen (entfaltet nur die Definition): Die Wiederholung verdoppelt die Höchststrafe (500 000 und 1 000 000 Cent). -/
 theorem krnt_strafe_doppelt :
     hoechststrafeCent false = 500000 ∧
     hoechststrafeCent true = 1000000 ∧
