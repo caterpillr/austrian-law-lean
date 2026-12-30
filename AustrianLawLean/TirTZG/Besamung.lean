@@ -13,10 +13,21 @@ Gesetzesnummer `20000785`. Fassung: RIS, geltende Fassung am 29. Dezember 2026: 
 
 § 12 Abs 3 Tir. TZG 2019: „Die Verlässlichkeit ist nicht gegeben, wenn eine Person in den letzten fünf Jahren wegen Tierquälerei oder wegen schwerer Übertretungen tierschutz-, tierzucht- oder veterinärrechtlicher Vorschriften rechtskräftig verurteilt worden ist.“
 
+## Rechtsprechung
+
+Abfragen am 31. Dezember 2026 beim RIS: Suchwort ‚Tierzuchtgesetz‘ in den Entscheidungstexten ergab beim LVwG 3 Treffer (zwei zu § 6
+Abs 4 Tir. TZG 2019, einer zum Kärntner Bienenwirtschaftsrecht), beim VwGH 12 und beim VfGH 3; nach den Normangaben der Trefferlisten
+betrifft keiner der VwGH- und VfGH-Treffer das hier modellierte Gesetz (frühere Landesgesetze und anderes Recht; Texte nicht gelesen).
+Die Normsuche ‚Tir TierzuchtG 2019 §6‘ (LVwG) ergab die beiden Erkenntnisse zu § 6 Abs 4. Die Justiz wurde nicht abgefragt.
+
+**LVwG Tirol 22. 4. 2025, LVwG-2022/12/3456-7** (`ECLI:AT:LVWGTI:2025:LVwG.2022.12.3456.7`, zum Auftrieb von Stieren auf eine
+Gemeinschaftsweide, Verfahren nach dem Flurverfassungsgesetz), zu § 6 Abs 4 Tir. TZG 2019: »Zudem gilt es die eindeutige, unabhängig vom Regulierungsplan aus dem Jahr 1981 geltende Vorschrift des § 6 Abs 4 TTZG zu beachten, wonach ein unbeabsichtigtes Decken durch männliche Tiere zu verhindern ist.« (`ECLI:AT:LVWGTI:2025:LVwG.2022.12.3456.7`). Ein Auftrieb ist danach allenfalls im Einvernehmen und unter Einhaltung dieser Vorschrift möglich. Zum Parallelerkenntnis LVwG-2024/37/2765-25 vermerkt das RIS, dass der VfGH die Beschwerde ablehnte und dem VwGH abtrat; dessen Ausgang ist nicht gelesen. Gelesen wurde nur das Erkenntnis LVwG-2022/12/3456-7.
+
 ## Geltungsbeginn
 
-Das Gesetz trat am 1. Mai 2019 in Kraft (§ 23 Abs 1). Für Tage davor antwortet das Modell `none`, für § 9 vor dem 1. Jänner 2022 und
-für § 12 vor dem 1. Jänner 2024 ebenso; die früheren Fassungen dieser beiden Paragraphen sind nicht modelliert. Wer beim Inkrafttreten
+Das Gesetz trat am 1. Mai 2019 in Kraft (§ 23 Abs 1). Die Funktionen mit Tageseingabe antworten davor `none`, für § 9 vor dem
+1. Jänner 2022 und für § 12 vor dem 1. Jänner 2024 ebenso (die reinen Teilprüfungen wie `anforderungen` und `zuverlaessig` sind
+Bausteine dieser Funktionen); die früheren Fassungen dieser beiden Paragraphen sind nicht modelliert. Wer beim Inkrafttreten
 rechtmäßig nach dem Tiroler Tierzuchtgesetz 2008 als Besamungstechniker oder Eigenbestandsbesamer tätig war, darf die Tätigkeit weiter
 ausüben (§ 21 Abs 5).
 
@@ -138,22 +149,26 @@ example : abgabeStehtNichtEntgegen beispielStiersamen ⟨2026, 3, 1⟩ = some tr
   decide +kernel
 
 /-- § 9 Abs 1: Tierhalter und Besamer müssen wichtige züchterische Vorkommnisse unverzüglich berichten, an die Behörde und an die
-    abgebende Stelle.
+    abgebende Stelle. `tag` ist der Tag des Vorkommnisses; `none` vor dem 1. Jänner 2022.
     @key p9/abs1 -/
-def berichtPflicht (tierhalterOderBesamer wichtigesVorkommnis : Bool) : Bool :=
-  tierhalterOderBesamer && wichtigesVorkommnis
+def berichtPflicht (tierhalterOderBesamer wichtigesVorkommnis : Bool) (tag : Datum) : Option Bool :=
+  if Datum.lt tag inkraftErbfehler then none else some (tierhalterOderBesamer && wichtigesVorkommnis)
 
 /-- § 9 Abs 2: Ob die Behörde die Abgabe von Samen verbieten kann: Das Spendertier ist Träger genetisch bedingter Eigenschaften, die
-    die Nutzung seiner Nachkommen erheblich beeinträchtigen können. Die Wertung bleibt bei der Behörde.
+    die Nutzung seiner Nachkommen erheblich beeinträchtigen können. Die Wertung bleibt bei der Behörde. `tag` ist der Tag des
+    Bescheids; `none` vor dem 1. Jänner 2022.
     @key p9/abs2
     @nicht-modelliert p9/abs3: Gutachten und Information anderer Länder, Verfahren
     @nicht-modelliert p9/abs4: keine aufschiebende Wirkung der Beschwerde, Verfahren
     @nicht-modelliert p9/abs6: Bekanntmachung der Verordnung, Behördenpflicht -/
-def verbotBefugnis (traeger erheblich : Wertung) : Wertung := Wertung.und traeger erheblich
+def verbotBefugnis (traeger erheblich : Wertung) (tag : Datum) : Option Wertung :=
+  if Datum.lt tag inkraftErbfehler then none else some (Wertung.und traeger erheblich)
 
-example : berichtPflicht true true = true ∧ berichtPflicht true false = false
-    ∧ verbotBefugnis .ja .offen = .offen ∧ verbotBefugnis .nein .offen = .nein ∧ verbotBefugnis .ja .ja = .ja := by
-  decide
+example : berichtPflicht true true ⟨2022, 1, 1⟩ = some true ∧ berichtPflicht true false ⟨2026, 3, 1⟩ = some false
+    ∧ berichtPflicht false true ⟨2026, 3, 1⟩ = some false ∧ berichtPflicht true true ⟨2021, 12, 31⟩ = none
+    ∧ verbotBefugnis .ja .offen ⟨2026, 3, 1⟩ = some .offen ∧ verbotBefugnis .nein .offen ⟨2026, 3, 1⟩ = some .nein
+    ∧ verbotBefugnis .ja .ja ⟨2022, 1, 1⟩ = some .ja ∧ verbotBefugnis .ja .ja ⟨2021, 12, 31⟩ = none := by
+  decide +kernel
 
 /-- Eizellen und Embryonen nach § 10 lit. a bis d. -/
 structure Embryonen where
@@ -205,7 +220,8 @@ structure Person where
   /-- Rechtskraft einer gerichtlichen Verurteilung wegen Tierquälerei oder schwerer tierschutz-, tierzucht- oder veterinärrechtlicher
       Übertretungen. -/
   gerichtsurteil : Option Datum
-  /-- Rechtskraft einer Verwaltungsstrafe wegen einer solchen schweren Übertretung. -/
+  /-- Rechtskraft einer Verwaltungsstrafe wegen Tierquälerei oder wegen einer solchen schweren Übertretung. Ob eine Verwaltungsstrafe
+      eine Verurteilung im Sinn des § 12 Abs 3 ist, ist offen. -/
   verwaltungsstrafe : Option Datum
   /-- § 12 Abs 4: Die Aufnahme der Tätigkeit wurde der Behörde angezeigt. -/
   angezeigt : Bool
@@ -300,15 +316,16 @@ example : taetigkeit beispielPerson ⟨2026, 3, 1⟩ = some .keinHindernis
     ∧ besamen .techniker { beispielPerson with angezeigt := false } ⟨2026, 3, 1⟩ = some .unzulaessig := by
   decide +kernel
 
-/-- § 6 Abs 1, § 8 Abs 3 und § 11 Abs 2: Die Aufzeichnungen sind am Tag `tag` noch aufzubewahren (Beginn: Belegung, Verwendung des
-    Samens, Übertragung des Embryos).
+/-- § 8 Abs 3 und § 11 Abs 2: Die Aufzeichnungen sind am Tag `tag` noch aufzubewahren (Beginn: Verwendung des Samens, Übertragung des
+    Embryos). Die Belegung rechnet `belegAufzubewahren` (mit der gemeinsamen Herde).
     @key p8/abs3
     @key p11/abs2 -/
 def aufzubewahren (beginn tag : Datum) : Option Bool :=
   if Datum.lt beginn inkraft || Datum.lt tag beginn then none else some (fuenfJahreLaufen beginn tag)
 
 example : aufzubewahren ⟨2026, 3, 10⟩ ⟨2031, 3, 10⟩ = some true ∧ aufzubewahren ⟨2026, 3, 10⟩ ⟨2031, 3, 11⟩ = some false
-    ∧ aufzubewahren ⟨2018, 3, 10⟩ ⟨2020, 1, 1⟩ = none ∧ aufzubewahren ⟨2026, 3, 10⟩ ⟨2026, 3, 9⟩ = none := by
+    ∧ aufzubewahren ⟨2018, 3, 10⟩ ⟨2020, 1, 1⟩ = none ∧ aufzubewahren ⟨2026, 3, 10⟩ ⟨2026, 3, 9⟩ = none
+    ∧ aufzubewahren ⟨2019, 5, 1⟩ ⟨2019, 5, 1⟩ = some true := by
   decide +kernel
 
 /-- § 6 Abs 1 und 2: Belegschein und Aufzeichnung über die Belegung sind am Tag `tag` noch aufzubewahren; in der gemeinsamen Herde gibt es sie

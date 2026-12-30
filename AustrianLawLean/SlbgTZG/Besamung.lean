@@ -12,10 +12,17 @@ Gesetzesnummer `20001330`. Fassung: RIS, geltende Fassung am 29. Dezember 2026: 
 
 § 15 Abs 3 Sbg. TZG 2021 (Auszug): „rechtskräftig von einem ordentlichen Gericht verurteilt worden ist.“
 
+## Rechtsprechung
+
+Abfragen am 31. Dezember 2026 beim RIS: Suchwort ‚Tierzuchtgesetz‘ in den Entscheidungstexten ergab beim LVwG 3 Treffer (zwei zu § 6
+Abs 4 Tir. TZG 2019, einer zum Kärntner Bienenwirtschaftsrecht), beim VwGH 12 und beim VfGH 3; nach den Normangaben der Trefferlisten
+betrifft keiner der VwGH- und VfGH-Treffer das hier modellierte Gesetz (frühere Landesgesetze und anderes Recht; Texte nicht gelesen).
+Die Normsuchen ‚Sbg TierzuchtG 2021‘ und ‚Slbg TierzuchtG 2021‘ (VwGH-Rechtssätze und LVwG) ergaben 0 Treffer. Die Justiz wurde nicht abgefragt.
+
 ## Geltungsbeginn
 
 Das Gesetz trat mit dem auf die Kundmachung folgenden Monatsersten in Kraft (§ 28 Abs 1); die Fassungen gelten laut RIS seit 1. August
-2021. Für Tage davor antwortet das Modell `none`. Wer beim Inkrafttreten rechtmäßig nach dem Salzburger Tierzuchtgesetz 2009 als
+2021. Die Funktionen mit Tageseingabe antworten davor `none`; die reinen Teilprüfungen sind Bausteine dieser Funktionen. Wer beim Inkrafttreten rechtmäßig nach dem Salzburger Tierzuchtgesetz 2009 als
 Besamungstechnikerin, Besamungstechniker oder Eigenbestandsbesamer tätig war, darf die Tätigkeit weiter ausüben (§ 27 Abs 3 Satz 1).
 
 Die Aufbewahrungsfunktionen antworten `none`, wenn der Beginn vor dem Inkrafttreten liegt (die alten Pflichten gelten in der bisherigen
@@ -153,9 +160,10 @@ theorem embryo_nur_tierarzt (e : Embryonen) (tag : Datum) (h : Datum.lt tag inkr
   simp [uebertragungStehtNichtEntgegen, embryoAbgabeStehtNichtEntgegen, h]
 
 /-- § 14 Abs 3: Die Bescheinigung ist auszuhändigen oder zu übermitteln, wenn das Empfängertier ein Zuchttier ist und die Halterin
-    oder der Halter es verlangt.
+    oder der Halter es verlangt. `tag` ist der Tag der Übertragung; `none` vor dem Geltungsbeginn.
     @key p14/abs3 -/
-def bescheinigungSchuldig (empfaengerZuchttier verlangt : Bool) : Bool := empfaengerZuchttier && verlangt
+def bescheinigungSchuldig (empfaengerZuchttier verlangt : Bool) (tag : Datum) : Option Bool :=
+  if Datum.lt tag inkraft then none else some (empfaengerZuchttier && verlangt)
 
 /-- Ein geprüfter Rinderembryo. -/
 def beispielEmbryo : Embryonen := ⟨true, .rind, true, false, true, false, false⟩
@@ -165,7 +173,9 @@ example : uebertragungStehtNichtEntgegen beispielEmbryo true ⟨2026, 3, 1⟩ = 
     ∧ embryoAbgabeStehtNichtEntgegen { beispielEmbryo with spender := .equide, geprueft := false, programmFordert := true } ⟨2026, 3, 1⟩ = some false
     ∧ embryoAbgabeStehtNichtEntgegen { beispielEmbryo with spender := .equide, geprueft := false } ⟨2026, 3, 1⟩ = some true
     ∧ embryoAbgabeStehtNichtEntgegen beispielEmbryo ⟨2021, 7, 31⟩ = none
-    ∧ bescheinigungSchuldig true true = true ∧ bescheinigungSchuldig false true = false := by
+    ∧ bescheinigungSchuldig true true ⟨2026, 3, 1⟩ = some true ∧ bescheinigungSchuldig false true ⟨2026, 3, 1⟩ = some false
+    ∧ bescheinigungSchuldig true false ⟨2026, 3, 1⟩ = some false ∧ bescheinigungSchuldig true true ⟨2021, 7, 31⟩ = none
+    ∧ bescheinigungSchuldig true true ⟨2021, 8, 1⟩ = some true := by
   decide +kernel
 
 /-- Die Lage einer Person, die als Besamungstechnikerin oder -techniker bzw. Eigenbestandsbesamerin oder -besamer tätig werden will
@@ -262,14 +272,16 @@ example : taetigkeit beispielPerson ⟨2026, 3, 1⟩ = some .keinHindernis
     ∧ taetigkeit { beispielPerson with verlaesslich := .nein } ⟨2026, 3, 1⟩ = some .unzulaessig := by
   decide +kernel
 
-/-- § 10 Abs 1, § 12 Abs 3 und § 14 Abs 2: Die Aufzeichnungen bzw. Daten sind am Tag `tag` noch aufzubewahren.
+/-- § 12 Abs 3 und § 14 Abs 2: Die Daten über Besamung und Embryoübertragung sind am Tag `tag` noch aufzubewahren. Die Belegung
+    rechnet `belegAufzubewahren` (mit der gemeinsamen Herde).
     @key p12/abs3
     @key p14/abs2 -/
 def aufzubewahren (beginn tag : Datum) : Option Bool :=
   if Datum.lt beginn inkraft || Datum.lt tag beginn then none else some (fuenfJahreLaufen beginn tag)
 
 example : aufzubewahren ⟨2026, 3, 10⟩ ⟨2031, 3, 10⟩ = some true ∧ aufzubewahren ⟨2026, 3, 10⟩ ⟨2031, 3, 11⟩ = some false
-    ∧ aufzubewahren ⟨2018, 3, 10⟩ ⟨2020, 1, 1⟩ = none ∧ aufzubewahren ⟨2026, 3, 10⟩ ⟨2026, 3, 9⟩ = none := by
+    ∧ aufzubewahren ⟨2018, 3, 10⟩ ⟨2020, 1, 1⟩ = none ∧ aufzubewahren ⟨2026, 3, 10⟩ ⟨2026, 3, 9⟩ = none
+    ∧ aufzubewahren ⟨2021, 8, 1⟩ ⟨2021, 8, 1⟩ = some true := by
   decide +kernel
 
 /-- § 10 Abs 1 und 2: Belegschein und Aufzeichnung über die Belegung sind am Tag `tag` noch aufzubewahren; in der gemeinsamen Herde gibt es sie

@@ -12,6 +12,13 @@ Gesetzesnummer `20000666`. Fassung: RIS, geltende Fassung am 29. Dezember 2026: 
 
 § 18 Abs 4 Wr. TZG 2021 (Auszug): „Im Fall der Einstellung der Führung eines Zuchtbuchs ist der Zuchtverband verpflichtet, das Zuchtbuch für fünf Jahre, gerechnet ab der Einstellung, aufzubewahren.“
 
+## Rechtsprechung
+
+Abfragen am 31. Dezember 2026 beim RIS: Suchwort ‚Tierzuchtgesetz‘ in den Entscheidungstexten ergab beim LVwG 3 Treffer (zwei zu § 6
+Abs 4 Tir. TZG 2019, einer zum Kärntner Bienenwirtschaftsrecht), beim VwGH 12 und beim VfGH 3; nach den Normangaben der Trefferlisten
+betrifft keiner der VwGH- und VfGH-Treffer das hier modellierte Gesetz (frühere Landesgesetze und anderes Recht; Texte nicht gelesen).
+Die Normsuche ‚Wr TierzuchtG 2021‘ (VwGH-Rechtssätze und LVwG) ergab 0 Treffer. Die Justiz wurde nicht abgefragt.
+
 ## Geltungsbeginn
 
 Die Fassungen gelten laut RIS seit 5. November 2022 (§ 22 Abs 1: Ablauf des Tages der Kundmachung). Die Funktionen mit Ereignistag antworten davor
@@ -53,20 +60,24 @@ open AustrianLawLean.Tierzucht.Besamung (fuenfJahreLaufen)
 def inkraft : Datum := ⟨2022, 11, 5⟩
 
 /-- § 2 Abs 2: Zusätzlich zu den Anforderungen des Art. 4 Abs. 3 lit. b bis d der Verordnung muss der Sitz in Wien sein. `ja` heißt: § 2
-    Abs 2 steht der Anerkennung nicht entgegen.
+    Abs 2 steht der Anerkennung nicht entgegen. `tag` ist der Tag der Entscheidung; `none` vor dem Geltungsbeginn.
     @key p2/abs2
     @nicht-modelliert p2/abs1: Stammdaten des Antrags, Formerfordernis ohne genannte Rechtsfolge
     @nicht-modelliert p2/abs5: Entzug der Anerkennung, verweist auf Art 6 und 47 der Verordnung (EU) 2016/1012, nicht gelesen
     @nicht-modelliert p2/abs6: Datenübermittlung an den Bund, Behördenpflicht
     @nicht-modelliert p2/abs7: Meldung von Änderungen ohne Frist in Zahlen -/
-def anerkennungStehtNichtEntgegen (sitzInWien : Bool) (verordnungsanforderungen : Wertung) : Wertung :=
-  Wertung.und (Wertung.ofBool sitzInWien) verordnungsanforderungen
+def anerkennungStehtNichtEntgegen (sitzInWien : Bool) (verordnungsanforderungen : Wertung) (tag : Datum) : Option Wertung :=
+  if Datum.lt tag inkraft then none else some (Wertung.und (Wertung.ofBool sitzInWien) verordnungsanforderungen)
 
-/-- Ohne Sitz in Wien ist die Anerkennung ausgeschlossen (entfaltet die Definition). -/
-theorem sitz_in_wien_noetig (w : Wertung) : anerkennungStehtNichtEntgegen false w = .nein := by
+/-- Ohne Sitz in Wien ist die Anerkennung ab dem Geltungsbeginn ausgeschlossen (entfaltet die Definition). -/
+theorem sitz_in_wien_noetig (w : Wertung) (tag : Datum) (h : Datum.lt tag inkraft = false) :
+    anerkennungStehtNichtEntgegen false w tag = some .nein := by
+  simp only [anerkennungStehtNichtEntgegen, h, Bool.false_eq_true, ite_false, Option.some.injEq]
   cases w <;> rfl
 
-example : anerkennungStehtNichtEntgegen true .ja = .ja ∧ anerkennungStehtNichtEntgegen true .offen = .offen := by decide
+example : anerkennungStehtNichtEntgegen true .ja ⟨2026, 3, 1⟩ = some .ja
+    ∧ anerkennungStehtNichtEntgegen true .offen ⟨2022, 11, 5⟩ = some .offen
+    ∧ anerkennungStehtNichtEntgegen true .ja ⟨2022, 11, 4⟩ = none := by decide +kernel
 
 /-- § 2 Abs 3: Ist die Mitteilung der beabsichtigten Verweigerung am Tag `mitteilung` innerhalb der 60 Tage ab Antragstellung?
     @key p2/abs3 -/
@@ -116,24 +127,41 @@ example : anzeige beispielAnzeige ⟨2026, 3, 31⟩ = some .giltAlsGenehmigt
   decide +kernel
 
 /-- § 3 Abs 9: Mit Aussetzung, Entziehung oder endgültiger Einstellung im Hauptsitzland geht das Recht verloren, das Programm in Wien
-    durchzuführen. `false` heißt nur, dass Abs 9 es nicht nimmt.
+    durchzuführen. `false` heißt nur, dass Abs 9 es nicht nimmt. Die Funktion gibt nur die Aufzählung des Abs 9 wieder. `tag` ist der
+    Tag des Ereignisses im Hauptsitzland; `none` vor dem Geltungsbeginn.
     @key p3/abs9 -/
-def rechtVerlorenNachAbs9 (ausgesetztOderEntzogen endgueltigEingestellt : Bool) : Bool :=
-  ausgesetztOderEntzogen || endgueltigEingestellt
+def rechtVerlorenNachAbs9 (ausgesetztOderEntzogen endgueltigEingestellt : Bool) (tag : Datum) : Option Bool :=
+  if Datum.lt tag inkraft then none else some (ausgesetztOderEntzogen || endgueltigEingestellt)
 
 /-- § 18 Abs 4: Das Zuchtbuch ist nach Einstellung der Führung am Tag `tag` noch aufzubewahren.
     @key p18/abs4
-    @key p18/abs5
     @nicht-modelliert p18/abs1: Ermächtigung zur Datenverarbeitung, Katalog
     @nicht-modelliert p18/abs2: Ermächtigung zur Datenverarbeitung, Katalog
     @nicht-modelliert p18/abs3: Übermittlungsbefugnisse, Wertung -/
 def zuchtbuchAufzubewahren (einstellung tag : Datum) : Option Bool :=
   if Datum.lt einstellung inkraft || Datum.lt tag einstellung then none else some (fuenfJahreLaufen einstellung tag)
 
-example : rechtVerlorenNachAbs9 false false = false ∧ rechtVerlorenNachAbs9 true false = true
-    ∧ rechtVerlorenNachAbs9 false true = true
+example : rechtVerlorenNachAbs9 false false ⟨2026, 3, 1⟩ = some false ∧ rechtVerlorenNachAbs9 true false ⟨2022, 11, 5⟩ = some true
+    ∧ rechtVerlorenNachAbs9 false true ⟨2026, 3, 1⟩ = some true ∧ rechtVerlorenNachAbs9 true true ⟨2022, 11, 4⟩ = none
     ∧ zuchtbuchAufzubewahren ⟨2026, 3, 10⟩ ⟨2031, 3, 10⟩ = some true ∧ zuchtbuchAufzubewahren ⟨2026, 3, 10⟩ ⟨2031, 3, 11⟩ = some false
     ∧ zuchtbuchAufzubewahren ⟨2018, 3, 10⟩ ⟨2020, 1, 1⟩ = none := by
+  decide +kernel
+
+/-- § 18 Abs 5: Muss eine nach § 18 Abs 1 und 2 ermächtigte Stelle am Tag `tag` die personenbezogenen Daten löschen (längstens sieben Jahre nach der letzten
+    inhaltlichen Verarbeitung)? `gebunden`: Die Stelle gehört zu denen, die der Absatz nennt. `false` heißt nicht „darf behalten“.
+    `none` vor dem Geltungsbeginn.
+    @key p18/abs5 -/
+def datenZuLoeschen (gebunden : Bool) (letzteVerarbeitung tag : Datum) (verfahrenAnhaengig laengerePflicht : Bool) : Option Bool :=
+  if Datum.lt tag inkraft then none
+  else some (loeschpflicht gebunden letzteVerarbeitung tag verfahrenAnhaengig laengerePflicht)
+
+example : datenZuLoeschen true ⟨2026, 3, 10⟩ ⟨2033, 3, 10⟩ false false = some false
+    ∧ datenZuLoeschen true ⟨2026, 3, 10⟩ ⟨2033, 3, 11⟩ false false = some true
+    ∧ datenZuLoeschen false ⟨2026, 3, 10⟩ ⟨2033, 3, 11⟩ false false = some false
+    ∧ datenZuLoeschen true ⟨2026, 3, 10⟩ ⟨2033, 3, 11⟩ true false = some false
+    ∧ datenZuLoeschen true ⟨2026, 3, 10⟩ ⟨2033, 3, 11⟩ false true = some false
+    ∧ datenZuLoeschen true ⟨2010, 1, 1⟩ ⟨2022, 11, 4⟩ false false = none
+    ∧ datenZuLoeschen true ⟨2010, 1, 1⟩ ⟨2022, 11, 5⟩ false false = some true := by
   decide +kernel
 
 end AustrianLawLean.WrTZG.Verfahren

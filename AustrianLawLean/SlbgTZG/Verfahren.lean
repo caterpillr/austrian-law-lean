@@ -12,9 +12,16 @@ Gesetzesnummer `20001330`. Fassung: RIS, geltende Fassung am 29. Dezember 2026: 
 
 § 5 Abs 3 Sbg. TZG 2021 (Auszug): „Die Durchführung des gemäß Abs 1 angezeigten Zuchtprogramms gilt als genehmigt, wenn die Behörde nicht innerhalb von vier Wochen mitteilt, dass die Untersagung gemäß Abs 2 geprüft wird.“
 
+## Rechtsprechung
+
+Abfragen am 31. Dezember 2026 beim RIS: Suchwort ‚Tierzuchtgesetz‘ in den Entscheidungstexten ergab beim LVwG 3 Treffer (zwei zu § 6
+Abs 4 Tir. TZG 2019, einer zum Kärntner Bienenwirtschaftsrecht), beim VwGH 12 und beim VfGH 3; nach den Normangaben der Trefferlisten
+betrifft keiner der VwGH- und VfGH-Treffer das hier modellierte Gesetz (frühere Landesgesetze und anderes Recht; Texte nicht gelesen).
+Die Normsuchen ‚Sbg TierzuchtG 2021‘ und ‚Slbg TierzuchtG 2021‘ (VwGH-Rechtssätze und LVwG) ergaben 0 Treffer. Die Justiz wurde nicht abgefragt.
+
 ## Geltungsbeginn
 
-Die Fassungen gelten laut RIS seit 1. August 2021 (§ 28 Abs 1). Für Ereignisse davor antwortet das Modell `none`. Zuchtprogramme der beim
+Die Fassungen gelten laut RIS seit 1. August 2021 (§ 28 Abs 1). Für Ereignisse davor antworten die Funktionen mit Tageseingabe `none`. Zuchtprogramme der beim
 Inkrafttreten nach dem Gesetz 2009 rechtmäßig tätigen Zuchtverbände mit Sitz außerhalb Salzburgs gelten als genehmigt (§ 27 Abs 1).
 
 ## Lesarten
@@ -24,8 +31,11 @@ Inkrafttreten nach dem Gesetz 2009 rechtmäßig tätigen Zuchtverbände mit Sitz
 * § 2 Abs 5 Z 2: „mit Ablauf des sechsten auf die Sitzverlegung folgenden Monats“ sind die sechs Kalendermonate nach dem Monat der
   Verlegung; die Anerkennung besteht bis zum letzten Tag des sechsten. Ein beim neuen Sitz gestellter Antrag hält sie bis zur
   rechtskräftigen Entscheidung; am Tag der Rechtskraft ist das Ergebnis `offen`.
-* § 2 Abs 7: Ob der Entzug vor Ablauf der sechs Monate ausgesprochen werden darf, lässt der Text offen. Die sechs Monate laufen für den
-  Zuchtverband als Verfahrensfrist (§ 33 Abs 2 AVG).
+* § 2 Abs 7: Ob der Entzug vor Ablauf der sechs Monate ausgesprochen werden darf, lässt der Text offen. Ob die sechs Monate eine
+  verfahrensrechtliche Frist sind, deren Ende an einem freien Tag rückt (§ 33 Abs 2 AVG), oder eine materiellrechtliche, sagt der Text
+  nicht: zwischen beiden Enden `offen`.
+* § 2 Abs 6: Die Verordnung (EU) 2016/1012 gilt unmittelbar. Ob sie neben Abs 6 weitere Entzugsfälle kennt, ist nicht gelesen; das
+  Modell fragt sie als eigene Eingabe ab.
 * § 5 Abs 3 nennt keinen Beginn der vier Wochen; sie laufen im Modell ab dem Einlangen der Anzeige.
 * § 5 Abs 3 knüpft die Genehmigung nur an das Ausbleiben der Mitteilung; die Eingabe `verweigerungsgrund` wird für Salzburg nicht gelesen.
   Die weitere Durchführung kann später nach Abs 5 untersagt werden.
@@ -47,7 +57,7 @@ namespace AustrianLawLean.SlbgTZG.Verfahren
 
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
-open AustrianLawLean.Grundlagen.GrundverkehrFrist (antragsfrist)
+open AustrianLawLean.Grundlagen.GrundverkehrFrist (endeMitOderOhne)
 open AustrianLawLean.Tierzucht.Verfahren
 open AustrianLawLean.Tierzucht.Besamung (fuenfJahreLaufen)
 
@@ -55,7 +65,7 @@ open AustrianLawLean.Tierzucht.Besamung (fuenfJahreLaufen)
 def inkraft : Datum := ⟨2021, 8, 1⟩
 
 /-- § 2 Abs 1: Die Anerkennung ist zu erteilen, wenn der Hauptsitz im Land Salzburg ist und die Anforderungen des Art. 4 Abs. 3 lit. b
-    bis d der Verordnung erfüllt sind.
+    bis d der Verordnung erfüllt sind. `tag` ist der Tag der Entscheidung; `none` vor dem Geltungsbeginn.
     @key p2/abs1
     @nicht-modelliert p2/abs2: Stammdaten des Antrags, Formerfordernis
     @nicht-modelliert p2/abs3: Gutachten des Tierzuchtrates, Verfahren
@@ -63,11 +73,12 @@ def inkraft : Datum := ⟨2021, 8, 1⟩
     @nicht-modelliert p2/abs8: Datenübermittlung an den Bund
     @nicht-modelliert p2/abs9: Meldung von Änderungen ohne Frist in Zahlen
     @nicht-modelliert p2/abs10: Parteistellung -/
-def anerkennungZuErteilen (hauptsitzInSalzburg : Bool) (verordnungsanforderungen : Wertung) : Wertung :=
-  Wertung.und (Wertung.ofBool hauptsitzInSalzburg) verordnungsanforderungen
+def anerkennungZuErteilen (hauptsitzInSalzburg : Bool) (verordnungsanforderungen : Wertung) (tag : Datum) : Option Wertung :=
+  if Datum.lt tag inkraft then none else some (Wertung.und (Wertung.ofBool hauptsitzInSalzburg) verordnungsanforderungen)
 
-example : anerkennungZuErteilen false .ja = .nein ∧ anerkennungZuErteilen true .ja = .ja
-    ∧ anerkennungZuErteilen true .offen = .offen := by decide
+example : anerkennungZuErteilen false .ja ⟨2026, 3, 1⟩ = some .nein ∧ anerkennungZuErteilen true .ja ⟨2026, 3, 1⟩ = some .ja
+    ∧ anerkennungZuErteilen true .offen ⟨2021, 8, 1⟩ = some .offen ∧ anerkennungZuErteilen true .ja ⟨2021, 7, 31⟩ = none := by
+  decide +kernel
 
 /-- § 2 Abs 5 Z 2: Der letzte Tag des sechsten auf die Sitzverlegung folgenden Kalendermonats. -/
 def endeSechsterMonat (verlegung : Datum) : Datum :=
@@ -152,10 +163,14 @@ structure Entzugsgruende where
   anderesVerfahrenAnhaengig : Bool
   /-- Z 4: Entzug vor dem Erlöschen nach Abs 5 Z 2 zur Vermeidung schwerwiegender Beeinträchtigungen erforderlich. -/
   sitzverlegungErforderlich : Wertung
+  /-- Ein Fall, in dem die Verordnung (EU) 2016/1012 selbst den Entzug vorsieht (sie gilt unmittelbar; § 2 Abs 5 Wr. TZG 2021 nennt
+      die Fälle der Art. 6 und 47 Abs. 1 lit. e der Verordnung). Die Verordnung ist nicht gelesen. -/
+  verordnungsfall : Wertung
   deriving DecidableEq, Repr
 
 /-- § 2 Abs 6 Z 3 mit Abs 7: Ist der Entzug wegen des verlorenen Programms geboten? Nein, wenn binnen sechs Monaten eingereicht wird
-    oder ein anderes Verfahren anhängig ist; solange die sechs Monate laufen und nichts vorliegt, offen.
+    oder ein anderes Verfahren anhängig ist; solange die sechs Monate laufen und nichts vorliegt, offen. Ob das Ende an einem freien
+    Tag rückt, ist offen: zwischen dem rechnerischen Ende und dem nächsten Werktag `offen`.
     @key p2/abs7 -/
 def entzugWegenProgramm (g : Entzugsgruende) (tag : Datum) : Wertung :=
   match g.programmVerloren with
@@ -167,29 +182,30 @@ def entzugWegenProgramm (g : Entzugsgruende) (tag : Datum) : Wertung :=
       let frist := Datum.plusMonate v 6
       let ein := match g.neuesProgrammAm with
         | none => Wertung.nein
-        | some e => if Datum.le v e then antragsfrist v frist e else .offen
+        | some e => if Datum.le v e then (endeMitOderOhne frist).rechtzeitig e.toTag else .offen
       match ein with
       | .ja => .nein
       | .offen => .offen
-      | .nein => if antragsfrist v frist tag == .nein then .ja else .offen
+      | .nein => if (endeMitOderOhne frist).rechtzeitig tag.toTag == .nein then .ja else .offen
 
-/-- § 2 Abs 6: Ist die Anerkennung zu entziehen?
+/-- § 2 Abs 6 und die Fälle der Verordnung (EU) 2016/1012: Ist die Anerkennung zu entziehen? `nein` nur, wenn kein Grund des Abs 6 und
+    kein Fall der Verordnung vorliegt.
     @key p2/abs6 -/
 def entzugGeboten (g : Entzugsgruende) (tag : Datum) : Wertung :=
   if Datum.lt tag inkraft then .offen
   else Wertung.oder g.voraussetzungen
     (Wertung.oder (Wertung.ofBool (decide (1 ≤ g.meldeverstoesse) || decide (2 ≤ g.berichtsverstoesse)))
-      (Wertung.oder (entzugWegenProgramm g tag) g.sitzverlegungErforderlich))
+      (Wertung.oder (entzugWegenProgramm g tag) (Wertung.oder g.sitzverlegungErforderlich g.verordnungsfall)))
 
 /-- Ein einziger Verstoß gegen die Meldepflicht genügt, was auch immer sonst vorliegt. -/
 theorem meldeverstoss_genuegt (g : Entzugsgruende) (tag : Datum) (h0 : Datum.lt tag inkraft = false)
     (h : 1 ≤ g.meldeverstoesse) : entzugGeboten g tag = .ja := by
   have hb : (decide (1 ≤ g.meldeverstoesse) || decide (2 ≤ g.berichtsverstoesse)) = true := by simp [h]
   simp only [entzugGeboten, h0, hb, Wertung.ofBool, Bool.false_eq_true, ite_false]
-  cases g.voraussetzungen <;> cases entzugWegenProgramm g tag <;> cases g.sitzverlegungErforderlich <;> rfl
+  cases g.voraussetzungen <;> cases entzugWegenProgramm g tag <;> cases g.sitzverlegungErforderlich <;> cases g.verordnungsfall <;> rfl
 
 /-- Keine Gründe. -/
-def beispielGruende : Entzugsgruende := ⟨.nein, 0, 0, none, none, false, .nein⟩
+def beispielGruende : Entzugsgruende := ⟨.nein, 0, 0, none, none, false, .nein, .nein⟩
 
 example : entzugGeboten beispielGruende ⟨2026, 3, 1⟩ = .nein
     ∧ entzugGeboten { beispielGruende with berichtsverstoesse := 1 } ⟨2026, 3, 1⟩ = .nein
@@ -199,7 +215,28 @@ example : entzugGeboten beispielGruende ⟨2026, 3, 1⟩ = .nein
     ∧ entzugGeboten { beispielGruende with programmVerloren := some ⟨2026, 3, 2⟩ } ⟨2026, 9, 3⟩ = .ja
     ∧ entzugGeboten { beispielGruende with programmVerloren := some ⟨2026, 3, 2⟩, neuesProgrammAm := some ⟨2026, 9, 2⟩ } ⟨2027, 1, 4⟩ = .nein
     ∧ entzugGeboten { beispielGruende with programmVerloren := some ⟨2026, 3, 2⟩, neuesProgrammAm := some ⟨2026, 9, 3⟩ } ⟨2027, 1, 4⟩ = .ja
-    ∧ entzugGeboten { beispielGruende with programmVerloren := some ⟨2026, 3, 2⟩, anderesVerfahrenAnhaengig := true } ⟨2027, 1, 4⟩ = .nein := by
+    ∧ entzugGeboten { beispielGruende with programmVerloren := some ⟨2026, 3, 2⟩, anderesVerfahrenAnhaengig := true } ⟨2027, 1, 4⟩ = .nein
+    ∧ entzugGeboten { beispielGruende with verordnungsfall := .ja } ⟨2026, 3, 1⟩ = .ja
+    ∧ entzugGeboten { beispielGruende with verordnungsfall := .offen } ⟨2026, 3, 1⟩ = .offen := by
+  decide +kernel
+
+/-- Sechs Monate, die rechnerisch am Samstag, 5. September 2026, enden: Ein Antrag am Samstag ist rechtzeitig, am Montag offen, am
+    Dienstag verspätet. Ohne Antrag ist der Entzug ab Dienstag geboten. -/
+example : entzugWegenProgramm { beispielGruende with programmVerloren := some ⟨2026, 3, 5⟩, neuesProgrammAm := some ⟨2026, 9, 5⟩ } ⟨2027, 1, 4⟩ = .nein
+    ∧ entzugWegenProgramm { beispielGruende with programmVerloren := some ⟨2026, 3, 5⟩, neuesProgrammAm := some ⟨2026, 9, 7⟩ } ⟨2027, 1, 4⟩ = .offen
+    ∧ entzugWegenProgramm { beispielGruende with programmVerloren := some ⟨2026, 3, 5⟩, neuesProgrammAm := some ⟨2026, 9, 8⟩ } ⟨2027, 1, 4⟩ = .ja
+    ∧ entzugWegenProgramm { beispielGruende with programmVerloren := some ⟨2026, 3, 5⟩ } ⟨2026, 9, 7⟩ = .offen
+    ∧ entzugWegenProgramm { beispielGruende with programmVerloren := some ⟨2026, 3, 5⟩ } ⟨2026, 9, 8⟩ = .ja := by
+  decide +kernel
+
+/-- Ränder: Vor dem Geltungsbeginn ist offen; ein Verlust am Tag des Geltungsbeginns wird gerechnet. Ein Antrag am Tag der Verweigerung
+    wahrt die Frist, ein früherer ist offen. -/
+example : entzugWegenProgramm { beispielGruende with programmVerloren := some ⟨2021, 7, 31⟩ } ⟨2026, 3, 1⟩ = .offen
+    ∧ entzugWegenProgramm { beispielGruende with programmVerloren := some ⟨2021, 8, 1⟩ } ⟨2026, 3, 1⟩ = .ja
+    ∧ entzugWegenProgramm { beispielGruende with programmVerloren := some ⟨2026, 3, 2⟩, neuesProgrammAm := some ⟨2026, 3, 2⟩ } ⟨2027, 1, 4⟩ = .nein
+    ∧ entzugWegenProgramm { beispielGruende with programmVerloren := some ⟨2026, 3, 2⟩, neuesProgrammAm := some ⟨2026, 3, 1⟩ } ⟨2027, 1, 4⟩ = .offen
+    ∧ entzugGeboten beispielGruende ⟨2021, 7, 31⟩ = .offen
+    ∧ entzugGeboten beispielGruende ⟨2021, 8, 1⟩ = .nein := by
   decide +kernel
 
 /-- Zustand der Genehmigung eines Zuchtprogramms nach § 3 Abs 6. -/
@@ -240,14 +277,16 @@ example : programmstand ⟨2026, 3, 1⟩ true none ⟨2026, 3, 1⟩ = some .unbe
   decide +kernel
 
 /-- § 5 Abs 6 und § 6 Abs 5: Mit Aussetzung, Widerruf oder endgültiger Einstellung im Herkunftsland geht das Recht verloren, das
-    Programm in Salzburg durchzuführen. `false` heißt nur, dass diese Bestimmungen es nicht nehmen.
+    Programm in Salzburg durchzuführen. `false` heißt nur, dass diese Bestimmungen es nicht nehmen. Die Funktion gibt nur die
+    Aufzählung wieder. `tag` ist der Tag des Ereignisses im Herkunftsland; `none` vor dem Geltungsbeginn.
     @key p5/abs6
     @key p6/abs5 -/
-def rechtVerlorenNachHerkunft (ausgesetztOderWiderrufen endgueltigEingestellt : Bool) : Bool :=
-  ausgesetztOderWiderrufen || endgueltigEingestellt
+def rechtVerlorenNachHerkunft (ausgesetztOderWiderrufen endgueltigEingestellt : Bool) (tag : Datum) : Option Bool :=
+  if Datum.lt tag inkraft then none else some (ausgesetztOderWiderrufen || endgueltigEingestellt)
 
-example : rechtVerlorenNachHerkunft false false = false ∧ rechtVerlorenNachHerkunft true false = true
-    ∧ rechtVerlorenNachHerkunft false true = true := by decide
+example : rechtVerlorenNachHerkunft false false ⟨2026, 3, 1⟩ = some false ∧ rechtVerlorenNachHerkunft true false ⟨2021, 8, 1⟩ = some true
+    ∧ rechtVerlorenNachHerkunft false true ⟨2026, 3, 1⟩ = some true ∧ rechtVerlorenNachHerkunft true true ⟨2021, 7, 31⟩ = none := by
+  decide +kernel
 
 /-- § 5 Abs 2 und 3: Anzeige eines in einem anderen Bundesland anerkannten Zuchtverbands. `einwandTraegt` ist hier die Mitteilung, dass
     die Untersagung geprüft wird (sie braucht keine Begründung).
@@ -280,7 +319,6 @@ example : bescheidAusserKraft beispielAntrag = some .ja
 
 /-- § 24 Abs 5: Das Zuchtbuch ist nach Einstellung der Führung am Tag `tag` noch aufzubewahren.
     @key p24/abs5
-    @key p24/abs6
     @nicht-modelliert p24/abs1: Ermächtigung zur Datenverarbeitung
     @nicht-modelliert p24/abs2: Zulässigkeit der Übermittlung ins Ausland, Wertung
     @nicht-modelliert p24/abs3: Ermächtigung der Zuchtverbände
@@ -291,6 +329,23 @@ def zuchtbuchAufzubewahren (einstellung tag : Datum) : Option Bool :=
 
 example : zuchtbuchAufzubewahren ⟨2026, 3, 10⟩ ⟨2031, 3, 10⟩ = some true ∧ zuchtbuchAufzubewahren ⟨2026, 3, 10⟩ ⟨2031, 3, 11⟩ = some false
     ∧ zuchtbuchAufzubewahren ⟨2018, 3, 10⟩ ⟨2020, 1, 1⟩ = none := by
+  decide +kernel
+
+/-- § 24 Abs 6: Muss eine nach § 24 Abs 1 ermächtigte Stelle am Tag `tag` die personenbezogenen Daten löschen (längstens sieben Jahre nach der letzten
+    inhaltlichen Verarbeitung)? `gebunden`: Die Stelle gehört zu denen, die der Absatz nennt. `false` heißt nicht „darf behalten“.
+    `none` vor dem Geltungsbeginn.
+    @key p24/abs6 -/
+def datenZuLoeschen (gebunden : Bool) (letzteVerarbeitung tag : Datum) (verfahrenAnhaengig laengerePflicht : Bool) : Option Bool :=
+  if Datum.lt tag inkraft then none
+  else some (loeschpflicht gebunden letzteVerarbeitung tag verfahrenAnhaengig laengerePflicht)
+
+example : datenZuLoeschen true ⟨2026, 3, 10⟩ ⟨2033, 3, 10⟩ false false = some false
+    ∧ datenZuLoeschen true ⟨2026, 3, 10⟩ ⟨2033, 3, 11⟩ false false = some true
+    ∧ datenZuLoeschen false ⟨2026, 3, 10⟩ ⟨2033, 3, 11⟩ false false = some false
+    ∧ datenZuLoeschen true ⟨2026, 3, 10⟩ ⟨2033, 3, 11⟩ true false = some false
+    ∧ datenZuLoeschen true ⟨2026, 3, 10⟩ ⟨2033, 3, 11⟩ false true = some false
+    ∧ datenZuLoeschen true ⟨2010, 1, 1⟩ ⟨2021, 7, 31⟩ false false = none
+    ∧ datenZuLoeschen true ⟨2010, 1, 1⟩ ⟨2021, 8, 1⟩ false false = some true := by
   decide +kernel
 
 end AustrianLawLean.SlbgTZG.Verfahren

@@ -14,10 +14,18 @@ Gesetzesnummer `20000666`. Fassung: RIS, geltende Fassung am 29. Dezember 2026: 
 
 § 12 Abs 3 Wr. TZG 2021 (Auszug): „wegen Übertretung von tierschutz-, tierzucht- oder veterinärrechtlichen Vorschriften mehr als einmal rechtskräftig von einer Verwaltungsbehörde bestraft worden ist.“
 
+## Rechtsprechung
+
+Abfragen am 31. Dezember 2026 beim RIS: Suchwort ‚Tierzuchtgesetz‘ in den Entscheidungstexten ergab beim LVwG 3 Treffer (zwei zu § 6
+Abs 4 Tir. TZG 2019, einer zum Kärntner Bienenwirtschaftsrecht), beim VwGH 12 und beim VfGH 3; nach den Normangaben der Trefferlisten
+betrifft keiner der VwGH- und VfGH-Treffer das hier modellierte Gesetz (frühere Landesgesetze und anderes Recht; Texte nicht gelesen).
+Die Normsuche ‚Wr TierzuchtG 2021‘ (VwGH-Rechtssätze und LVwG) ergab 0 Treffer. Die Justiz wurde nicht abgefragt.
+
 ## Geltungsbeginn
 
-Das Gesetz trat mit Ablauf des Tages seiner Kundmachung in Kraft (§ 22 Abs 1); die Fassungen gelten laut RIS seit 5. November 2022. Für
-Tage davor antwortet das Modell `none`. Wer beim Inkrafttreten rechtmäßig nach dem Wiener Tierzuchtgesetz LGBl. Nr. 9/2010 als
+Das Gesetz trat mit Ablauf des Tages seiner Kundmachung in Kraft (§ 22 Abs 1); die Fassungen gelten laut RIS seit 5. November 2022.
+Die Funktionen mit Tageseingabe antworten davor `none`; die reinen Teilprüfungen (Identifizierung, Prüfung, Verlässlichkeit) kennen
+keinen Tag oder nur den Stichtag und sind Bausteine dieser Funktionen. Wer beim Inkrafttreten rechtmäßig nach dem Wiener Tierzuchtgesetz LGBl. Nr. 9/2010 als
 Besamungstechniker oder Eigenbestandsbesamer tätig war, darf die Tätigkeit weiter ausüben (§ 20 Abs 3 Satz 1).
 
 Die Aufbewahrungsfunktionen antworten `none`, wenn der Beginn vor dem Inkrafttreten liegt (die alten Pflichten gelten in der bisherigen
@@ -316,19 +324,24 @@ example : besamen .tierarzt { beispielPerson with ausbildung := .nein, angezeigt
     ∧ besamen .tierarzt beispielPerson ⟨2022, 11, 4⟩ = none := by
   decide +kernel
 
-/-- § 7 Abs 1 und 2: Ist ein Belegschein auszufolgen? Nicht, wenn weibliche Tiere mit Vatertieren in gemeinsamer Herde gehalten werden. -/
-def belegscheinNoetig (gemeinsameHerde : Bool) : Bool := !gemeinsameHerde
+/-- § 7 Abs 1 und 2: Ist über die Belegung am Tag `tag` ein Belegschein auszufolgen? Nicht, wenn weibliche Tiere mit Vatertieren in
+    gemeinsamer Herde gehalten werden (die Funktion gibt nur Abs 2 wieder). `none` vor dem Geltungsbeginn. -/
+def belegscheinNoetig (gemeinsameHerde : Bool) (tag : Datum) : Option Bool :=
+  if Datum.lt tag inkraft then none else some (!gemeinsameHerde)
 
-/-- § 7 Abs 1 (Belegung), § 9 Abs 3 (Verwendung des Samens) und § 11 Abs 2 (Verwendung des Embryos): Die Aufzeichnungen sind am Tag
-    `tag` noch aufzubewahren. `beginn` ist der jeweilige Tag, von dem an gerechnet wird.
+/-- § 9 Abs 3 (Daten über die Besamung, ab der Verwendung des Samens) und § 11 Abs 2 (Daten über die Embryoübertragung, ab der
+    Verwendung des Embryos): Die Daten sind am Tag `tag` noch aufzubewahren. `beginn` ist der jeweilige Tag, von dem an gerechnet wird.
+    Belegschein und Aufzeichnung zur Belegung rechnet `belegAufzubewahren` (mit der gemeinsamen Herde).
     @key p9/abs3
     @key p11/abs2 -/
 def aufzubewahren (beginn tag : Datum) : Option Bool :=
   if Datum.lt beginn inkraft || Datum.lt tag beginn then none else some (fuenfJahreLaufen beginn tag)
 
-example : belegscheinNoetig false = true ∧ belegscheinNoetig true = false
+example : belegscheinNoetig false ⟨2026, 3, 10⟩ = some true ∧ belegscheinNoetig true ⟨2026, 3, 10⟩ = some false
+    ∧ belegscheinNoetig false ⟨2022, 11, 4⟩ = none ∧ belegscheinNoetig false ⟨2022, 11, 5⟩ = some true
     ∧ aufzubewahren ⟨2026, 3, 10⟩ ⟨2031, 3, 10⟩ = some true ∧ aufzubewahren ⟨2026, 3, 10⟩ ⟨2031, 3, 11⟩ = some false
-    ∧ aufzubewahren ⟨2018, 3, 10⟩ ⟨2020, 1, 1⟩ = none ∧ aufzubewahren ⟨2026, 3, 10⟩ ⟨2026, 3, 9⟩ = none := by
+    ∧ aufzubewahren ⟨2018, 3, 10⟩ ⟨2020, 1, 1⟩ = none ∧ aufzubewahren ⟨2026, 3, 10⟩ ⟨2026, 3, 9⟩ = none
+    ∧ aufzubewahren ⟨2022, 11, 5⟩ ⟨2022, 11, 5⟩ = some true := by
   decide +kernel
 
 /-- § 7 Abs 1 und 2: Belegschein und Aufzeichnung über die Belegung sind am Tag `tag` noch aufzubewahren; in der gemeinsamen Herde gibt es sie
