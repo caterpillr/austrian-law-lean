@@ -4,7 +4,8 @@ import AustrianLawLean.Grundlagen.Wertung
 /-!
 # Sonstige Einkünfte und gemeinsame Vorschriften zu den Einkünften (§§ 29, 32 EStG 1988)
 
-Fassung: RIS, geltende Fassung vom 15. Dezember 2026, CC BY 4.0, EStG 1988 (Gesetzesnummer `10004570`): § 29 (`NOR40274851`), § 32 (`NOR40263363`).
+Fassung: RIS, geltende Fassung vom 30. Dezember 2026, CC BY 4.0, EStG 1988 (Gesetzesnummer `10004570`): § 29 (`NOR40274851`), § 32 (`NOR40282697`).
+Zitate ohne Änderungsvermerk wurden am 15. Dezember 2026 gelesen, damals: § 32 `NOR40263363`.
 
 § 29 sagt, welche „sonstigen Einkünfte“ es gibt (nur die dort genannten), § 32 erweitert den Einkünftebegriff um Entschädigungen, nachträgliche Einkünfte und Kapitalherabsetzungen, regelt Übertragungen bei Personengesellschaften und – in Abs 4 – die Anrechnung der Kapitalertragsteuer bei Dividenden rund um den Record-Tag. Das Modul rechnet die Freigrenze von 220 Euro (§ 29 Z 3), die Renten gegen Gegenleistung (§ 29 Z 1) und die Mindestvoraussetzungen der Anrechnung (§ 32 Abs 4 Z 2) nach. Die Einkünfte aus Grundstücksveräußerungen und Spekulationsgeschäften (§ 29 Z 2) stehen in den Modulen `EStG.Immobilienertragsteuer` und `EStG.Altbestand`; Kapitalerträge und die Kapitalertragsteuer in `EStG.Kapitalertraege`.
 
@@ -93,7 +94,10 @@ Keine belegten Spannungen zwischen Wortlaut und Rechtsprechung (keine Rechtssät
 * @nicht-modelliert p32/abs1/z3/satz2: Anmerkung: Z 4 aufgehoben, kein Normtext.
 * @nicht-modelliert p32/abs2: Anschaffung oder Veräußerung einer Beteiligung an einer Personengesellschaft gilt als Anschaffung oder Veräußerung der anteiligen Wirtschaftsgüter: Zurechnungsvorschrift ohne Rechenregel.
 * @nicht-modelliert p32/abs3: Behandlung von Übertragungen bei Personengesellschaften als Veräußerung, Entnahme oder Einlage: Zurechnungs- und Gewinnermittlungsvorschrift ohne Rechenregel; hängt an § 6 Z 4 und Z 5 und am Betriebsvermögen.
+* @nicht-modelliert p32/abs4/z2/satz3: Die Regeln zur Anrechnung gelten sinngemäß für die Entlastung an der Quelle: Die Entlastung an der Quelle ist im Modell nicht abgebildet.
 * @nicht-modelliert p32/abs4/s1: Begriffsbestimmung: Zentralverwahrer sind juristische Personen nach der Verordnung (EU) Nr. 909/2014; Verweis auf Unionsrecht.
+
+**Änderungen BGBl. I Nr. 129/2026:** § 32 Abs 4 Z 2 gilt „sinngemäß für die Entlastung von Kapitalertragsteuern an der Quelle“ (seit 29. Dezember 2026). § 32 Abs 5 (Photovoltaik, ab der Veranlagung 2027, `NOR40282711`, § 124b Z 508): „Einkünfte aus dem Betrieb einer Photovoltaikanlage, die in einem engen Zusammenhang mit einer anderen Einkunftsquelle betrieben wird, gelten in vollem Umfang als Einkünfte aus dieser Einkunftsquelle.“ Satz 2: „Dies gilt nur, wenn der Betrieb der Photovoltaikanlage gegenüber der anderen Einkunftsquelle nachhaltig von untergeordneter Bedeutung ist.“ (beides `photovoltaikZurAnderenQuelle`). Satz 3 (Aufteilung bei engem Zusammenhang mit mehreren Einkunftsquellen) ist nicht modelliert: Er sagt weder, nach welchem Maßstab aufzuteilen ist, noch wie „diese“ und „untergeordnet“ sich auf die einzelnen Quellen beziehen. Ab 11. Oktober 2027 (`NOR40282712`, § 124b Z 507) ist der Record-Tag „der Tag, an dem die Anteile erstmals ohne Auszahlungsanspruch gehandelt werden“ (`recordTagNachFassung`). Nicht modelliert: Keine Betriebsaufgabe bei bestehenden Anlagen, keine Wirkung für die Umsatzsteuer.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -215,7 +219,7 @@ inductive Anrechnung where
     Regelung nicht anzuwenden. Ob die Übertragung zeitnah ist, ist unbestimmt (`Wertung`); steht
     fest, dass sie es nicht ist, oder gilt lit c oder sind beide Voraussetzungen erfüllt, ist das
     Ergebnis `voll` auch bei offener Zeitnähe.
-    @key p32/abs4/z2/satz1, p32/abs4/z2/satz3, p32/abs4/z2/lita, p32/abs4/z2/litb, p32/abs4/z2/litc -/
+    @key p32/abs4/z2/satz1, p32/abs4/z2/satz4, p32/abs4/z2/lita, p32/abs4/z2/litb, p32/abs4/z2/litc -/
 def anrechnung (zeitnah : Wertung) (einkuenfteCent risikoProzent haltetage : Nat) : Anrechnung :=
   if zeitnah = Wertung.nein then Anrechnung.voll
   else if einkuenfteCent ≤ 2000000 then Anrechnung.voll
@@ -271,5 +275,36 @@ theorem nicht_steuerpflichtig_je_grund :
 theorem anrechenbar_beispiel :
     anrechenbarCent 1000 300 = 700 ∧ anrechenbarCent 300 1000 = 0 := by
   decide
+
+/-! ## § 32 Abs 4 Z 1 ab 11. Oktober 2027 und § 32 Abs 5 ab 2027 (BGBl. I Nr. 129/2026) -/
+
+/-- § 32 Abs 4 Z 1 Satz 2 in der Fassung ab 11. Oktober 2027 (§ 124b Z 507): Record-Tag ist „der Tag, an dem die
+    Anteile erstmals ohne Auszahlungsanspruch gehandelt werden“ (`erstOhneAnspruch`), nicht mehr der erste
+    Handelstag danach (`ersterHandelstagNachExTag`). Welche Fassung gilt, richtet sich nach `erstOhneAnspruch`
+    (Lesart: ab dem Inkrafttreten für Handel ohne Anspruch ab diesem Tag).
+    @key p32/abs4/z1/satz2 -/
+def recordTagNachFassung (erstOhneAnspruch ersterHandelstagNachExTag : Datum) : Datum :=
+  if Datum.lt erstOhneAnspruch ⟨2027, 10, 11⟩ then recordTag ersterHandelstagNachExTag else erstOhneAnspruch
+
+theorem record_tag_grenze :
+    recordTagNachFassung ⟨2027, 10, 8⟩ ⟨2027, 10, 11⟩ = ⟨2027, 10, 11⟩ ∧
+    recordTagNachFassung ⟨2027, 10, 10⟩ ⟨2027, 10, 11⟩ = ⟨2027, 10, 11⟩ ∧
+    recordTagNachFassung ⟨2027, 10, 11⟩ ⟨2027, 10, 12⟩ = ⟨2027, 10, 11⟩ := by decide
+
+/-- § 32 Abs 5 Satz 1 und 2 (erstmals Veranlagung 2027, § 124b Z 508): Die Einkünfte aus einer Photovoltaikanlage
+    gehören in vollem Umfang zu der anderen Einkunftsquelle, wenn sie in engem Zusammenhang mit ihr betrieben wird
+    und ihr gegenüber nachhaltig von untergeordneter Bedeutung ist. Beides sind unbestimmte Begriffe (`Wertung`).
+    `none` vor der Veranlagung 2027 (die Regel gibt es dort nicht). Mehrere Quellen: die Aufteilung regelt der
+    Text nicht näher.
+    Stelle: § 32 Abs 5 (in der heutigen Fassung noch nicht enthalten, daher ohne Stellen-Schlüssel). -/
+def photovoltaikZurAnderenQuelle (jahr : Nat) (engerZusammenhang untergeordnet : Wertung) : Option Wertung :=
+  if jahr < 2027 then none else some (Wertung.und engerZusammenhang untergeordnet)
+
+theorem photovoltaik_beispiele :
+    photovoltaikZurAnderenQuelle 2026 .ja .ja = none ∧
+    photovoltaikZurAnderenQuelle 2027 .ja .ja = some .ja ∧
+    photovoltaikZurAnderenQuelle 2027 .ja .nein = some .nein ∧
+    photovoltaikZurAnderenQuelle 2027 .nein .offen = some .nein ∧
+    photovoltaikZurAnderenQuelle 2027 .ja .offen = some .offen := by decide
 
 end AustrianLawLean.EStG.SonstigeEinkuenfte

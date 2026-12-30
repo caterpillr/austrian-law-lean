@@ -9,6 +9,9 @@ import AustrianLawLean.ZPO.DiagrammVerfahrensgang
 import AustrianLawLean.ZPO.DiagrammVerweise
 import AustrianLawLean.ZPO.DiagrammWiedereinsetzung
 import AustrianLawLean.SPG.DiagrammAusweis
+import AustrianLawLean.TilgG.DiagrammTilgung
+import AustrianLawLean.FinStrG.DiagrammSelbstanzeige
+import AustrianLawLean.StPO.DiagrammOpfer
 import AustrianLawLean.VGG.DiagrammMangel
 import AustrianLawLean.ASVG.DiagrammArbeitsunfall
 import AustrianLawLean.ABGB.DiagrammKlagefrist
@@ -52,6 +55,7 @@ import AustrianLawLean.MRG.DiagrammAbloese
 import AustrianLawLean.MRG.DiagrammSchimmel
 import AustrianLawLean.MRG.DiagrammNachfolge
 import AustrianLawLean.MRG.DiagrammUmbau
+import AustrianLawLean.ABGB.DiagrammNachbar
 import AustrianLawLean.VStG.DiagrammStrafzettel
 import AustrianLawLean.AVG.DiagrammBescheid
 import AustrianLawLean.ZustG.DiagrammHinterlegung
@@ -214,6 +218,33 @@ def beispiele : List (String × Diagramm) :=
     ("urne-zuhause", Bestattung.Diagramm.diagramm),
     ("wahlen-gemeinde", Wahlen.DiagrammGemeinde.diagramm),
     ("polizeikontrolle", SPG.DiagrammAusweis.diagramm),
+    ("vorstrafe-eingang", TilgG.DiagrammTilgung.eingangDiagramm),
+    ("vorstrafe-beginn", TilgG.DiagrammTilgung.beginnDiagramm),
+    ("vorstrafe-dauer", TilgG.DiagrammTilgung.dauerDiagramm),
+    ("vorstrafe-grundfrist", TilgG.DiagrammTilgung.grundDiagramm),
+    ("vorstrafe-mehrere", TilgG.DiagrammTilgung.mehrereDiagramm),
+    ("vorstrafe-bescheinigung", TilgG.DiagrammTilgung.bescheinigungDiagramm),
+    ("vorstrafe-beschraenkung", TilgG.DiagrammTilgung.beschraenkungDiagramm),
+    ("vorstrafe-angeben", TilgG.DiagrammTilgung.angebenDiagramm),
+    ("opfer-jetzt", StPO.DiagrammOpfer.jetztDiagramm),
+    ("opfer-schutz", StPO.DiagrammOpfer.schutzDiagramm),
+    ("opfer-begleitung", StPO.DiagrammOpfer.begleitungDiagramm),
+    ("opfer-ersatz", StPO.DiagrammOpfer.privatDiagramm),
+    ("opfer-vorschuss", StPO.DiagrammOpfer.vorschussDiagramm),
+    ("opfer-haft", StPO.DiagrammOpfer.haftDiagramm),
+    ("opfer-akte", StPO.DiagrammOpfer.akteDiagramm),
+    ("opfer-kinder", StPO.DiagrammOpfer.kinderDiagramm),
+    ("opfer-vog-wer", StPO.DiagrammOpfer.tatDiagramm),
+    ("opfer-vog-ausschluss", StPO.DiagrammOpfer.ausschlussDiagramm),
+    ("opfer-vog-frist", StPO.DiagrammOpfer.fristDiagramm),
+    ("opfer-vog-pauschale", StPO.DiagrammOpfer.pauschaleDiagramm),
+    ("selbstanzeige-art", FinStrG.DiagrammSelbstanzeige.artDiagramm),
+    ("selbstanzeige-zu-spaet", FinStrG.DiagrammSelbstanzeige.sperrDiagramm),
+    ("selbstanzeige-pruefung", FinStrG.DiagrammSelbstanzeige.pruefDiagramm),
+    ("selbstanzeige-inhalt", FinStrG.DiagrammSelbstanzeige.inhaltDiagramm),
+    ("selbstanzeige-frist", FinStrG.DiagrammSelbstanzeige.fristDiagramm),
+    ("selbstanzeige-zahlung", FinStrG.DiagrammSelbstanzeige.zahlDiagramm),
+    ("selbstanzeige-verjaehrung", FinStrG.DiagrammSelbstanzeige.verjDiagramm),
     ("pflegegeld-stufe", BPGG.DiagrammPflegegeld.stufeDiagramm),
     ("pflegegeld-hoch", BPGG.DiagrammPflegegeld.hochDiagramm),
     ("pflegegeld-zuschlag", BPGG.DiagrammPflegegeld.zuschlagDiagramm),
@@ -367,6 +398,11 @@ def beispiele : List (String × Diagramm) :=
     ("umbau-miete", MRG.DiagrammUmbau.umbauDiagramm),
     ("umbau-eigentum", MRG.DiagrammUmbau.eigentumDiagramm),
     ("umbau-untervermieten", MRG.DiagrammUmbau.untervermietDiagramm),
+    ("nachbar-start", ABGB.DiagrammNachbar.startDiagramm),
+    ("nachbar-aeste", ABGB.DiagrammNachbar.aesteDiagramm),
+    ("nachbar-baum", ABGB.DiagrammNachbar.baumDiagramm),
+    ("nachbar-licht", ABGB.DiagrammNachbar.lichtDiagramm),
+    ("nachbar-laerm", ABGB.DiagrammNachbar.laermDiagramm),
     ("bau-wien-gh", Bauordnung.DiagrammWien.ghDiagramm),
     ("bau-wien-pool", Bauordnung.DiagrammWien.poolDiagramm),
     ("bau-wien-pv", Bauordnung.DiagrammWien.pvDiagramm),

@@ -6,7 +6,8 @@ import AustrianLawLean.EStG.Tarif
 /-!
 # Tarif, Absetzbeträge und Inflationsanpassung: Stellen von § 33 und § 33a EStG 1988
 
-Fassung: RIS, geltende Fassung vom 15. Dezember 2026, CC BY 4.0, EStG 1988 (Gesetzesnummer `10004570`): § 33 (`NOR40279893`), § 33a (`NOR40247560`).
+Fassung: RIS, geltende Fassung vom 30. Dezember 2026, CC BY 4.0, EStG 1988 (Gesetzesnummer `10004570`): § 33 (`NOR40282717`), § 33a (`NOR40247560`).
+Zitate ohne Änderungsvermerk wurden am 15. Dezember 2026 gelesen, damals: § 33 `NOR40279893`.
 
 § 33 ist der längste Paragraph dieses Teils des Gesetzes: der Tarif (Abs 1), die Inflationsanpassung (Abs 1a), die Reihenfolge der Abzüge (Abs 2), Kinderabsetzbetrag (Abs 3), Familienbonus Plus (Abs 3a), Alleinverdiener-, Alleinerzieher- und Unterhaltsabsetzbetrag (Abs 4), Verkehrsabsetzbetrag und Pendlereuro (Abs 5), Pensionistenabsetzbetrag (Abs 6), Kindermehrbetrag und Erstattung (Abs 7 und 8) und der Durchschnittssteuersatz (Abs 10); § 33a regelt die Inflationsanpassung. Der Tarif und die Absetzbeträge sind in den Modulen `EStG.Tarif` und `EStG.Absetzbetraege` (mit `EStG.AbsetzbetraegeAllaussagen`) modelliert. Dieses Modul ordnet jede Stelle von § 33 und § 33a einer Deklaration zu: Es weist die Zahlen des Gesetzestexts an den bestehenden Definitionen nach (jede Stufengrenze, jeder Betrag, jede Einschleifgrenze, beidseitig) und ergänzt, was dort fehlt: Kinderabsetzbetrag, Partnerbegriff des Familienbonus Plus, Wahl des Alleinverdienerabsetzbetrags zwischen den Partnern, Berechtigung zum Kindermehrbetrag, Durchschnittssteuersatz, Inflationsrate und Anpassung nach § 33a.
 
@@ -96,7 +97,7 @@ Zitate:
   * § 33 Abs 7 Strich 1: „zumindest an 30 Tagen im Kalenderjahr steuerpflichtige Einkünfte gemäß § 2 Abs. 3 Z 1 bis 4 erzielen, oder“
   * § 33 Abs 7 Strich 2: „im gesamten Kalenderjahr nur Leistungen nach dem Kinderbetreuungsgeldgesetz (KBGG), BGBl. I Nr. 103/2001, Wochengeld oder Pflegekarenzgeld bezogen haben,“
   * § 33 Abs 7 Schlussteil: „nach Abs. 1 eine Einkommensteuer unter 700 Euro, gilt bei Vorhandensein eines Kindes (§ 106 Abs. 1) Folgendes: Die Differenz zwischen 700 Euro und der Einkommensteuer nach Abs. 1 ist als Kindermehrbetrag zu erstatten, wenn“
-  * § 33 Abs 7 lit a: „der Alleinverdiener- oder Alleinerzieherabsetzbetrag zusteht oder“
+  * § 33 Abs 7 lit a: „der Alleinverdiener- oder Alleinerzieherabsetzbetrag zusteht, sofern nicht der (Ehe)Partner nach lit. b Anspruch auf den Kindermehrbetrag hat, oder“
   * § 33 Abs 7 lit b: „sich auch beim (Ehe)Partner gemäß § 106 Abs. 3, der Einkünfte gemäß § 2 Abs. 3 Z 1 bis 4 erzielt, eine Einkommensteuer nach Abs. 1 unter 700 Euro ergibt; in diesem Fall hat nur der Familienbeihilfeberechtigte Anspruch auf den Kindermehrbetrag.“
   * § 33 Abs 7 Schlussteil Satz 1: „Dieser Betrag erhöht sich für jedes weitere Kind (§ 106 Abs. 1) um den Betrag von 700 Euro.“
   * § 33 Abs 7 Schlussteil Satz 2: „Auf Grund zwischenstaatlicher oder anderer völkerrechtlicher Vereinbarungen steuerfreie Einkünfte sind für Zwecke der Berechnung der Einkommensteuer wie steuerpflichtige Einkünfte zu behandeln.“
@@ -406,11 +407,36 @@ theorem abs6_betraege_und_grenzen_2026 :
     oder Pflegekarenzgeld bezogen haben, mit Kind (§ 106 Abs 1), wenn der Alleinverdiener- oder
     Alleinerzieherabsetzbetrag zusteht oder sich auch beim (Ehe-)Partner mit Einkünften eine
     Einkommensteuer unter 700 Euro ergibt (dann nur der Familienbeihilfeberechtigte).
-    @key p33/abs7/satz1, p33/abs7/strich1, p33/abs7/strich2, p33/abs7/lita, p33/abs7/litb -/
+    Wortlaut bis 2025; den Vorbehalt des BGBl. I Nr. 129/2026 zu lit a rechnet
+    `kindermehrbetragBerechtigtImJahr`.
+    @key p33/abs7/satz1, p33/abs7/strich1, p33/abs7/strich2, p33/abs7/litb -/
 def kindermehrbetragBerechtigt (tageMitEinkuenften : Nat) (ganzesJahrNurTransferleistungen : Bool)
     (kinder : Nat) (avabOderAeab partnerSteuerUnter700 familienbeihilfeberechtigt : Bool) : Bool :=
   (30 ≤ tageMitEinkuenften || ganzesJahrNurTransferleistungen) && 0 < kinder &&
     (avabOderAeab || (partnerSteuerUnter700 && familienbeihilfeberechtigt))
+
+/-- Wie `kindermehrbetragBerechtigt`, nach Kalenderjahr: Lit a gilt seit BGBl. I Nr. 129/2026 nur, „sofern nicht
+    der (Ehe)Partner nach lit. b Anspruch auf den Kindermehrbetrag hat“ (`Absetzbetraege.kindermehrLitA`; für 2026
+    offen).
+    @key p33/abs7/lita -/
+def kindermehrbetragBerechtigtImJahr (jahr tageMitEinkuenften : Nat) (ganzesJahrNurTransferleistungen : Bool)
+    (kinder : Nat) (avabOderAeab partnerAnspruchLitB partnerSteuerUnter700 familienbeihilfeberechtigt : Bool) :
+    Wertung :=
+  Wertung.und (Wertung.ofBool ((30 ≤ tageMitEinkuenften || ganzesJahrNurTransferleistungen) && decide (0 < kinder)))
+    (Wertung.oder (kindermehrLitA jahr avabOderAeab partnerAnspruchLitB)
+      (Wertung.ofBool (partnerSteuerUnter700 && familienbeihilfeberechtigt)))
+
+theorem abs7_vorbehalt_partner :
+    kindermehrbetragBerechtigtImJahr 2025 30 false 1 true true false false = .ja ∧
+    kindermehrbetragBerechtigtImJahr 2026 30 false 1 true true false false = .offen ∧
+    kindermehrbetragBerechtigtImJahr 2027 30 false 1 true true false false = .nein ∧
+    kindermehrbetragBerechtigtImJahr 2027 30 false 1 true false false false = .ja ∧
+    kindermehrbetragBerechtigtImJahr 2027 30 false 1 false false true true = .ja ∧
+    kindermehrbetragBerechtigtImJahr 2027 29 false 1 true false true true = .nein ∧
+    kindermehrbetragBerechtigtImJahr 2027 0 true 1 true false false false = .ja ∧
+    kindermehrbetragBerechtigtImJahr 2027 30 false 0 true false true true = .nein ∧
+    kindermehrbetragBerechtigtImJahr 2027 30 false 1 false false true false = .nein ∧
+    kindermehrbetragBerechtigtImJahr 2027 30 false 1 false false false true = .nein := by decide
 
 /-- Abs 7: Der Kindermehrbetrag: 700 Euro für das erste Kind, für jedes weitere Kind 700 Euro mehr,
     abzüglich der Steuer nach Abs 1 (Lesart der Materialien, siehe `Absetzbetraege.kindermehrbetragCent`).

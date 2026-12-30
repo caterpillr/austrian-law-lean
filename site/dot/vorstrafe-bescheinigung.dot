@@ -1,0 +1,22 @@
+digraph "Steht es in der Strafregisterbescheinigung?\nBild 6 von 8" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Steht es in der Strafregisterbescheinigung?\nBild 6 von 8"; labelloc=t; fontname="Helvetica";
+  "getilgt" [label="Ist das Urteil schon\ngetilgt? (Bilder 1 bis 5)", URL="docs/AustrianLawLean/TilgG/Tilgungsfrist.html#AustrianLawLean.TilgG.Tilgungsfrist.getilgt", tooltip="Ist das Urteil schon getilgt? (Bilder 1 bis 5)", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40270719/NOR40270719.html", fillcolor="#dbe9f7"];
+  "besonders" [label="Brauchen Sie eine besondere\nBescheinigung: Arbeit mit\nKindern, Pflege oder\nterroristische Strafsachen?", URL="docs/AustrianLawLean/TilgG/Auskunft.html#AustrianLawLean.TilgG.Auskunft.Art", tooltip="Brauchen Sie eine besondere Bescheinigung: Arbeit mit Kindern, Pflege oder terroristische Strafsachen?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40270701/NOR40270701.html", fillcolor="#f2f2f2"];
+  "mehrereo" [label="Mehr als ein noch nicht\ngetilgtes Urteil?\n(Unterbringung ohne Strafe\nnicht mitzählen)", URL="docs/AustrianLawLean/TilgG/Auskunft.html#AustrianLawLean.TilgG.Auskunft.beschraenktImRegister", tooltip="Mehr als ein noch nicht getilgtes Urteil? (Unterbringung ohne Strafe nicht mitzählen)", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40272233/NOR40272233.html", fillcolor="#f2f2f2"];
+  "k-getilgt" [label="Steht in keiner\nBescheinigung, auch nicht in\neiner besonderen.", URL="docs/AustrianLawLean/TilgG/Auskunft.html#AustrianLawLean.TilgG.Auskunft.getilgt_nie_in_bescheinigung", tooltip="Steht in keiner Bescheinigung, auch nicht in einer besonderen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40270719/NOR40270719.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-bes" [label="Kinder und Pflege:\nSexualstraftaten stehen\ndrin. Terror-Bescheinigung:\nTerror- und staatsfeindliche\nDelikte, Völkermord,\nVerbrechen gegen die\nMenschlichkeit,\nKriegsverbrechen. Auch bei nur\nbeschränkter Auskunft. Dazu\nbestimmte Weisungen und\nVerbote.", URL="docs/AustrianLawLean/TilgG/Auskunft.html#AustrianLawLean.TilgG.Auskunft.besondere_bescheinigung_ignoriert_beschraenkung", tooltip="Kinder und Pflege: Sexualstraftaten stehen drin. Terror-Bescheinigung: Terror- und staatsfeindliche Delikte, Völkermord, Verbrechen gegen die Menschlichkeit, Kriegsverbrechen. Auch bei nur beschränkter Auskunft. Dazu bestimmte Weisungen und Verbote.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40270701/NOR40270701.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-mehr" [label="Nur verborgen, wenn jedes\neinzeln nach Bild 7 verborgen\nwäre (auch die 3 Jahre\nWartezeit), es höchstens 4\nsind und alle zusammen\nhöchstens 9 Monate (alle\nTaten vor 21: 18 Monate). Im\nZweifel: steht drin.", URL="docs/AustrianLawLean/TilgG/Auskunft.html#AustrianLawLean.TilgG.Auskunft.alles_oder_nichts", tooltip="Nur verborgen, wenn jedes einzeln nach Bild 7 verborgen wäre (auch die 3 Jahre Wartezeit), es höchstens 4 sind und alle zusammen höchstens 9 Monate (alle Taten vor 21: 18 Monate). Im Zweifel: steht drin.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40272233/NOR40272233.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-weiter6" [label="Weiter mit Bild 7.", URL="docs/AustrianLawLean/TilgG/Auskunft.html#AustrianLawLean.TilgG.Auskunft.beschraenktImRegister", tooltip="Weiter mit Bild 7.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40272233/NOR40272233.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-unklar4" [label="Offen. Rechnen Sie damit,\ndass es drinsteht. Eine\nBescheinigung zeigt Ihnen,\nwas heute erscheint.", URL="docs/AustrianLawLean/TilgG/Auskunft.html#AustrianLawLean.TilgG.Auskunft.bescheinigung", tooltip="Offen. Rechnen Sie damit, dass es drinsteht. Eine Bescheinigung zeigt Ihnen, was heute erscheint.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40270701/NOR40270701.html", fillcolor="#d0d0d0", peripheries=2];
+  "getilgt" -> "k-getilgt" [label="ja"];
+  "getilgt" -> "besonders" [label="nein oder\nunsicher"];
+  "besonders" -> "k-bes" [label="ja"];
+  "besonders" -> "mehrereo" [label="nein"];
+  "mehrereo" -> "k-mehr" [label="ja"];
+  "mehrereo" -> "k-weiter6" [label="nein"];
+  "mehrereo" -> "k-unklar4" [label="unklar"];
+  "besonders" -> "k-unklar4" [label="unklar"];
+}

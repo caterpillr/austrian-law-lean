@@ -296,7 +296,8 @@
       "dateien": [
         "AustrianLawLean/FinStrG/Strafrahmen.lean",
         "AustrianLawLean/Faelle/AngekuendigtePruefung.lean",
-        "AustrianLawLean/FinStrG/Ordnungswidrigkeiten.lean"
+        "AustrianLawLean/FinStrG/Ordnungswidrigkeiten.lean",
+        "AustrianLawLean/FinStrG/DiagrammSelbstanzeige.lean"
       ],
       "historisch": [
         "NOR40093326",
@@ -315,7 +316,8 @@
       "dateien": [
         "AustrianLawLean/FinStrG/Zustaendigkeit.lean",
         "AustrianLawLean/FinStrG/Verband.lean",
-        "AustrianLawLean/Faelle/AngekuendigtePruefung.lean"
+        "AustrianLawLean/Faelle/AngekuendigtePruefung.lean",
+        "AustrianLawLean/FinStrG/DiagrammSelbstanzeige.lean"
       ],
       "historisch": [
         "NOR40018922",
@@ -1097,7 +1099,8 @@
       "hash_stand": "2026-12-23",
       "dateien": [
         "AustrianLawLean/FinStrG/Strafrahmen.lean",
-        "AustrianLawLean/FinStrG/Ordnungswidrigkeiten.lean"
+        "AustrianLawLean/FinStrG/Ordnungswidrigkeiten.lean",
+        "AustrianLawLean/FinStrG/DiagrammSelbstanzeige.lean"
       ]
     },
     {
