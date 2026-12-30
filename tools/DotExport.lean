@@ -9,6 +9,7 @@ import AustrianLawLean.ZPO.DiagrammVerfahrensgang
 import AustrianLawLean.ZPO.DiagrammVerweise
 import AustrianLawLean.ZPO.DiagrammWiedereinsetzung
 import AustrianLawLean.SPG.DiagrammAusweis
+import AustrianLawLean.TilgG.DiagrammTilgung
 import AustrianLawLean.VGG.DiagrammMangel
 import AustrianLawLean.ASVG.DiagrammArbeitsunfall
 import AustrianLawLean.ASVG.DiagrammKrankengeld
@@ -195,6 +196,13 @@ def beispiele : List (String × Diagramm) :=
     ("urne-zuhause", Bestattung.Diagramm.diagramm),
     ("wahlen-gemeinde", Wahlen.DiagrammGemeinde.diagramm),
     ("polizeikontrolle", SPG.DiagrammAusweis.diagramm),
+    ("vorstrafe-eingang", TilgG.DiagrammTilgung.eingangDiagramm),
+    ("vorstrafe-beginn", TilgG.DiagrammTilgung.beginnDiagramm),
+    ("vorstrafe-dauer", TilgG.DiagrammTilgung.dauerDiagramm),
+    ("vorstrafe-mehrere", TilgG.DiagrammTilgung.mehrereDiagramm),
+    ("vorstrafe-bescheinigung", TilgG.DiagrammTilgung.bescheinigungDiagramm),
+    ("vorstrafe-beschraenkung", TilgG.DiagrammTilgung.beschraenkungDiagramm),
+    ("vorstrafe-angeben", TilgG.DiagrammTilgung.angebenDiagramm),
     ("pflegegeld-stufe", BPGG.DiagrammPflegegeld.stufeDiagramm),
     ("pflegegeld-hoch", BPGG.DiagrammPflegegeld.hochDiagramm),
     ("pflegegeld-zuschlag", BPGG.DiagrammPflegegeld.zuschlagDiagramm),

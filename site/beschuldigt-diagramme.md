@@ -1,0 +1,11 @@
+# Entscheidungsbäume: Beschuldigt oder Opfer
+
+[← Alle Entscheidungsbäume](diagramme.md)
+
+Haben Sie eine Vorstrafe, eine Steuer nicht gemeldet oder sind Sie Opfer einer Straftat? Mit wenigen Fragen sehen Sie, was gilt und was Sie als Nächstes tun. Manche Fristen sind kurz.
+
+<p class="hinweiszeile">Keine Rechtsauskunft (<a href="index.html#haftungsausschluss">Haftungsausschluss</a>).</p>
+
+<div class="entry">
+  <a class="entry-card" href="diagramme/vorstrafe.html"><b>Vorstrafe: getilgt, und muss ich sie angeben?</b><span>Fristen, Bescheinigung, wann Sie antworten müssen.</span></a>
+</div>

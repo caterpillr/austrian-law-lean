@@ -1,10 +1,12 @@
+import AustrianLawLean.Grundlagen.Wertung
 /-!
 # Tilgungsfristen (§§ 1 bis 5 TilgG 1972)
 
 Fassung: RIS, geltende Fassung am 5. Dezember 2026 (eine spätere Fassung zum 1. Juni 2027 ist im RIS
 nicht kundgemacht; `--datum 2027-06-01` liefert denselben Wortlaut). Tilgungsgesetz 1972,
 Gesetzesnummer 10002226: § 1 (`NOR40270719`), § 2 (`NOR12029049`), § 3 (`NOR40270720`), § 4
-(`NOR40270721`), § 4a (`NOR40270718`), § 5 (`NOR40105172`).
+(`NOR40270721`), § 4a (`NOR40270718`), § 5 (`NOR40105172`), § 7 (`NOR40270723`); am 30. Dezember 2026 geprüft:
+derselbe Wortlaut zum 1. Jänner und 1. Juni 2027.
 
 Zitate:
 * **§ 1 Abs 1 TilgG:** „Die Tilgung gerichtlicher Verurteilungen tritt, sofern sie nicht
@@ -142,10 +144,9 @@ Summe nicht (Lesart, keine Rechtsprechung gefunden).
 
 ## Nicht modelliert
 
-* Ausländische Verurteilungen (§ 7), Jugendstraftaten im Sinne des § 3 Abs 1 Z 2 letzter Halbsatz
-  (hier nur Z 1: Absehen oder Vorbehalt nach §§ 12, 13 JGG; der Fall „nur Jugendstraftaten“ in Z 2
-  fällt im Modell unter die übrigen Stufen), das Ende der Frist nach § 3 Abs 1 Z 1 (endgültiges
-  Absehen nach § 13 JGG), Verfallsersatz- und Wertersatzstrafen (§ 2 Abs 3).
+* § 7 Abs 5 (Löschung auf Mitteilung), § 7 Abs 2 auf den Tag (hier in Monaten), das Ende der Frist nach § 3 Abs 1 Z 1
+  (endgültiges Absehen nach § 13 JGG), Verfallsersatz- und Wertersatzstrafen (§ 2 Abs 3), ‚nur Jugendstraftaten‘ bei
+  mehreren Verurteilungen (§ 4 Abs 2 rechnet im Modell wie bisher nach der Strafsumme, die längere Frist).
 * Das Zusammentreffen mehrerer nach § 4a verlängerter Verurteilungen untereinander, die Gruppenbildung
   nach § 4 Abs 5 (Verhältnis des § 265 StPO, Auslandsurteil wegen derselben Tat), die Berechnung des
   Verlängerungsantrags nach § 4a Abs 3 und § 5 Abs 2 (Gericht entscheidet; im Modell ein Parameter).
@@ -158,9 +159,11 @@ Summe nicht (Lesart, keine Rechtsprechung gefunden).
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 1 bis 5 TilgG 1972 | `zweite_verurteilung_verschiebt_tilgung`, `fristLange_ueber_einzel`, `kurze_verlaengern_nicht`, `untilgbar_blockiert_gruppe`, `getilgt_monoton`
+-- Modultabelle: §§ 1 bis 5, 7 TilgG 1972 | `zweite_verurteilung_verschiebt_tilgung`, `fristLange_ueber_einzel`, `kurze_verlaengern_nicht`, `untilgbar_blockiert_gruppe`, `getilgt_monoton`
 
 namespace AustrianLawLean.TilgG.Tilgungsfrist
+
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
 /-- Vollzugsstand einer Verurteilung für den Beginn der Tilgungsfrist (§ 2 Abs 1 und 2 TilgG). -/
 inductive Vollzug where
@@ -214,6 +217,8 @@ structure Verurteilung where
   unterbringung : Bool := false
   /-- § 3 Abs 1 Z 1: Jugendstraftaten nach §§ 12 oder 13 JGG 1988. -/
   jugendAbsehenOderVorbehalt : Bool := false
+  /-- § 3 Abs 1 Z 2 letzter Halbsatz: nur wegen Jugendstraftaten verurteilt (außerhalb der Z 1). -/
+  nurJugend : Bool := false
   /-- § 4a, § 5 Abs 2. -/
   gruppe : Deliktgruppe := .sonstige
   /-- § 5 Abs 2 Satz 2: Das Gericht hat die Tilgbarkeit ausgesprochen. -/
@@ -266,10 +271,16 @@ def untilgbar (v : Verurteilung) : Bool :=
 def verlaengerungAktiv (v : Verurteilung) : Bool :=
   (v.unbedingt || v.unterbringung) && decide (v.gruppe ≠ .sonstige) && !v.verlaengerungBeendet
 
+/-- § 3 Abs 1: Grundfrist in Jahren für eine einzelne Verurteilung. Z 2 letzter Halbsatz: ‚außer im Falle der Z 1 nur wegen
+    Jugendstraftaten‘ sind es fünf Jahre, gleich wie hoch die Strafe ist; bei Unterbringung bleibt es vorsichtig bei Z 4. -/
+def grundfristJahre (v : Verurteilung) : Nat :=
+  if v.nurJugend && !v.jugendAbsehenOderVorbehalt && !v.unterbringung then 5
+  else basisJahre v.jugendAbsehenOderVorbehalt v.unterbringung (strafmass v)
+
 /-- § 3 mit § 4a: Einzelfrist in Monaten. Sexualliste: um das Einfache, also doppelt; sonstiger 10.
     Abschnitt: um die Hälfte. -/
 def einzelfristMonate (v : Verurteilung) : Nat :=
-  let b := 12 * basisJahre v.jugendAbsehenOderVorbehalt v.unterbringung (strafmass v)
+  let b := 12 * grundfristJahre v
   if verlaengerungAktiv v then
     match v.gruppe with
     | .sexualliste => b + b
@@ -354,6 +365,37 @@ def vorherUngetilgt (frueher spaeter : Verurteilung) : Bool :=
   match einzelEnde frueher with
   | .am e => decide (spaeter.rechtskraft < e)
   | _ => true
+
+/-! ## Ausländische Verurteilungen (§ 7) -/
+
+/-- § 7 Abs 1: Eine ausländische Verurteilung steht einer inländischen gleich, wenn die Tat auch nach österreichischem Recht
+    gerichtlich strafbar ist und das Verfahren den Grundsätzen des Art 6 EMRK entsprach. -/
+def auslandGleich (auchHierStrafbar faires : Wertung) : Wertung := Wertung.und auchHierStrafbar faires
+
+/-- § 7 Abs 2: Die Frist beginnt mit dem Tag der Rechtskraft zuzüglich der Dauer der Freiheits- oder Ersatzfreiheitsstrafe
+    (hier in Monaten); ohne eine solche mit der Rechtskraft. -/
+def auslandBeginn (rechtskraftMonat strafMonate : Nat) : Nat := rechtskraftMonat + strafMonate
+
+/-- § 7 Abs 3 und 4: Getilgt gilt sie auch, wenn sie dort getilgt ist und eine öffentliche Urkunde das bescheinigt; nicht bei
+    Taten der §§ 4a, 5 Abs 2. `offen`, wo diese Tilgung dort nicht feststeht. -/
+def auslandDortGetilgt (sexualtat : Bool) (dortGetilgt urkunde : Wertung) : Wertung :=
+  if sexualtat then .nein else Wertung.und dortGetilgt urkunde
+
+/-- § 7: Grenzfälle. Ohne beides kein ‚ja‘, ohne Strafe Beginn mit der Rechtskraft, bei Sexualtaten hilft die Tilgung dort nie. -/
+theorem ausland_beispiele :
+    auslandGleich .ja .ja = .ja ∧ auslandGleich .ja .nein = .nein ∧ auslandGleich .nein .ja = .nein ∧ auslandGleich .offen .ja = .offen ∧
+    auslandBeginn 10 8 = 18 ∧ auslandBeginn 10 0 = 10 ∧
+    auslandDortGetilgt false .ja .ja = .ja ∧ auslandDortGetilgt false .ja .nein = .nein ∧ auslandDortGetilgt true .ja .ja = .nein := by
+  decide
+
+/-- § 3 Abs 1 Z 2: Nur wegen Jugendstraftaten: fünf Jahre auch bei zwei oder vier Jahren Strafe; die Z 1 bleibt bei drei. -/
+theorem nurJugend_fuenf_jahre :
+    einzelfristMonate { rechtskraft := 0, freiheitTage := 720, nurJugend := true } = 60 ∧
+    einzelfristMonate { rechtskraft := 0, freiheitTage := 1440, nurJugend := true } = 60 ∧
+    einzelfristMonate { rechtskraft := 0, freiheitTage := 1440 } = 180 ∧
+    einzelfristMonate { rechtskraft := 0, jugendAbsehenOderVorbehalt := true, nurJugend := true } = 36 ∧
+    einzelfristMonate { rechtskraft := 0, unterbringung := true, nurJugend := true } = 180 := by
+  decide
 
 /-! ## Beispiele und Sätze -/
 

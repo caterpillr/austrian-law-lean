@@ -1,0 +1,25 @@
+digraph "Mehrere Urteile\nBild 4 von 7" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Mehrere Urteile\nBild 4 von 7"; labelloc=t; fontname="Helvetica";
+  "vorher" [label="War das frühere Urteil\nschon getilgt, als das\nneue rechtskräftig\nwurde?", URL="docs/AustrianLawLean/TilgG/Tilgungsfrist.html#AustrianLawLean.TilgG.Tilgungsfrist.vorherUngetilgt", tooltip="War das frühere Urteil schon getilgt, als das neue rechtskräftig wurde?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40270721/NOR40270721.html", fillcolor="#dbe9f7"];
+  "zusatz" [label="Ist das neue Urteil eine\nZusatzstrafe zum\nfrüheren, oder dieselbe\nTat im In- und Ausland?", URL="docs/AustrianLawLean/TilgG/Tilgungsfrist.html#AustrianLawLean.TilgG.Tilgungsfrist.gemeinsamesEnde", tooltip="Ist das neue Urteil eine Zusatzstrafe zum früheren, oder dieselbe Tat im In- und Ausland?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40270721/NOR40270721.html", fillcolor="#f2f2f2"];
+  "eigen" [label="Ist ein Sexualurteil mit\nunbedingter Haft oder\neine Unterbringung\ndabei?", URL="docs/AustrianLawLean/TilgG/Tilgungsfrist.html#AustrianLawLean.TilgG.Tilgungsfrist.eigenstaendig", tooltip="Ist ein Sexualurteil mit unbedingter Haft oder eine Unterbringung dabei?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40270721/NOR40270721.html", fillcolor="#f2f2f2"];
+  "kurz" [label="Haben alle Urteile bis\nauf eines höchstens 1\nMonat Haft oder\nErsatzhaft?", URL="docs/AustrianLawLean/TilgG/Tilgungsfrist.html#AustrianLawLean.TilgG.Tilgungsfrist.geringfuegig", tooltip="Haben alle Urteile bis auf eines höchstens 1 Monat Haft oder Ersatzhaft?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40270721/NOR40270721.html", fillcolor="#f2f2f2"];
+  "k-getrennt" [label="Jedes Urteil für sich:\nBild 3.", URL="docs/AustrianLawLean/TilgG/Tilgungsfrist.html#AustrianLawLean.TilgG.Tilgungsfrist.vorherUngetilgt", tooltip="Jedes Urteil für sich: Bild 3.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40270721/NOR40270721.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-eine" [label="Zählt wie ein Urteil:\nFrist nach der Summe der\nStrafen (Bild 3).", URL="docs/AustrianLawLean/TilgG/Tilgungsfrist.html#AustrianLawLean.TilgG.Tilgungsfrist.gemeinsamesEnde", tooltip="Zählt wie ein Urteil: Frist nach der Summe der Strafen (Bild 3).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40270721/NOR40270721.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-eigen" [label="Unterbringung: wird für\nsich getilgt.\nSexualurteil: bremst die\nanderen nicht. Ob die\nanderen seine Frist\nverlängern, ist offen.\nRechtsberatung.", URL="docs/AustrianLawLean/TilgG/Tilgungsfrist.html#AustrianLawLean.TilgG.Tilgungsfrist.eigenstaendig", tooltip="Unterbringung: wird für sich getilgt. Sexualurteil: bremst die anderen nicht. Ob die anderen seine Frist verlängern, ist offen. Rechtsberatung.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40270718/NOR40270718.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-kurz" [label="Die kurzen verlängern\nnichts. Getilgt wird\naber erst gemeinsam,\nwenn die letzte\nEinzelfrist abgelaufen\nist (Bild 3 je Urteil).", URL="docs/AustrianLawLean/TilgG/Tilgungsfrist.html#AustrianLawLean.TilgG.Tilgungsfrist.gemeinsamesEnde", tooltip="Die kurzen verlängern nichts. Getilgt wird aber erst gemeinsam, wenn die letzte Einzelfrist abgelaufen ist (Bild 3 je Urteil).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40270721/NOR40270721.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-gemeinsam" [label="Alle gemeinsam: Frist\nnach der Summe der\nStrafen, aber mindestens\nso viele Jahre länger\nals die späteste\nEinzelfrist, wie es\nUrteile gibt (2 Urteile:\n2 Jahre). Datum\nausrechnen lassen.", URL="docs/AustrianLawLean/TilgG/Tilgungsfrist.html#AustrianLawLean.TilgG.Tilgungsfrist.fristLange", tooltip="Alle gemeinsam: Frist nach der Summe der Strafen, aber mindestens so viele Jahre länger als die späteste Einzelfrist, wie es Urteile gibt (2 Urteile: 2 Jahre). Datum ausrechnen lassen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40270721/NOR40270721.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-unklar3" [label="Offen. Rechnen Sie nicht\nselbst: Holen Sie alle\nUrteile und eine\nBeratung. Bis dahin gilt\nnichts als getilgt.", URL="docs/AustrianLawLean/TilgG/Tilgungsfrist.html#AustrianLawLean.TilgG.Tilgungsfrist.tilgungsende", tooltip="Offen. Rechnen Sie nicht selbst: Holen Sie alle Urteile und eine Beratung. Bis dahin gilt nichts als getilgt.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40270721/NOR40270721.html", fillcolor="#d0d0d0", peripheries=2];
+  "vorher" -> "k-getrennt" [label="ja"];
+  "vorher" -> "zusatz" [label="nein"];
+  "zusatz" -> "k-eine" [label="ja"];
+  "zusatz" -> "eigen" [label="nein"];
+  "eigen" -> "k-eigen" [label="ja"];
+  "eigen" -> "kurz" [label="nein"];
+  "kurz" -> "k-kurz" [label="ja"];
+  "kurz" -> "k-gemeinsam" [label="nein"];
+  "vorher" -> "k-unklar3" [label="unklar"];
+}

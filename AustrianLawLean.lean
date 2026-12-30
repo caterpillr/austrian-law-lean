@@ -6321,6 +6321,7 @@ import AustrianLawLean.Tierzucht.Strafrahmen
 import AustrianLawLean.Tierzucht.Vergleich
 import AustrianLawLean.TilgG.Anschluss
 import AustrianLawLean.TilgG.Auskunft
+import AustrianLawLean.TilgG.DiagrammTilgung
 import AustrianLawLean.TilgG.Tilgungsfrist
 import AustrianLawLean.TirAbgG.Strafen
 import AustrianLawLean.TirAufzHG.Betrieb
