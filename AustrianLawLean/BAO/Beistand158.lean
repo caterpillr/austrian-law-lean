@@ -54,6 +54,9 @@ Zitate:
 * **§ 158 Abs 4g Z 4 BAO:** „Einhebung, Sicherung und Einbringung von Abgaben und von nach dem FinStrG festgesetzten Geldstrafen, Wertersätzen, Kosten des Strafverfahrens sowie Zwangs- und Ordnungsstrafen;“
 * **§ 158 Abs 4g Z 5 BAO:** „Vorbereitung der Geltendmachung einer Haftung.“
 * **§ 158 Abs 4h Satz 1 BAO** (`NOR40279882`, ab 1. Jänner 2027): „Der Bundesminister für Justiz ist verpflichtet, spätestens am ersten Werktag nach der Grundbuchseintragung dem Bundesminister für Finanzen zum Zweck der Erhebung von Abgaben einschließlich des automationsunterstützten Risikomanagements über eine elektronische Schnittstelle Änderungen von Grundbuchseintragungen im Sinn des § 80 Abs. 5 Z 1 BewG 1955 oder von Pfandrechten, vorbehaltenen Pfandrechten oder Wohnungseigentum in strukturierter Form mitzuteilen.“
+* **§ 158 Abs 4i BAO** (BGBl. I Nr. 129/2026, Art 13 Z 14, § 323 Abs 93, ab 1. Jänner 2027; die RIS-Gesamtfassung zeigte ihn
+  am 30. Dezember 2026 noch nicht): Der für Wirtschaft zuständige Bundesminister übermittelt dem Finanzminister bestimmte
+  Daten aus dem Gewerbesystem GISA, einmalig zu einem per Verordnung festzulegenden Stichtag und Änderungen auf Anfrage.
 * **§ 158 Abs 5 BAO:** „Die Vorschriften zum Schutz des Brief-, Post- und Fernmeldegeheimnisses bleiben unberührt.“
 * **§ 159 Satz 1 BAO:** „§ 158 Abs. 1 gilt auch für Ersuchschreiben an Notare, soweit sich das Ersuchen auf die Tätigkeit der Notare im Rahmen ihres gesetzlichen Wirkungskreises als Gerichtskommissäre oder auf Notariatsakte mit Ausnahme der noch nicht kundgemachten letztwilligen Anordnungen bezieht.“
 * **§ 159 Satz 2 BAO:** „Die Beantwortung solcher Ersuchschreiben darf nicht mit dem Hinweis auf gesetzliche Verpflichtungen zur Verschwiegenheit abgelehnt werden.“
@@ -95,7 +98,8 @@ gelesen). § 159 nicht abgefragt, Entscheidungstexte nicht durchsucht.
 
 ## Nicht modelliert
 
-* Protokollierung von Abfragen: § 158 selbst nennt keine. Die Übermittlungen der Abs 4a bis 4f sind nicht erfasst.
+* Protokollierung von Abfragen: § 158 selbst nennt keine. Die Übermittlungen der Abs 4a bis 4f und 4i sind nicht erfasst
+  (4i: Pflicht eines Ministeriums, Stichtag erst durch Verordnung).
 
 @nicht-modelliert p160/abs1/satz3: Nur die Anmerkung, dass Abs 2 aufgehoben ist.
 

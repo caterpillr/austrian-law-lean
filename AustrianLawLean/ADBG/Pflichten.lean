@@ -276,7 +276,7 @@ def stundenfensterZulaessig (beginnMinute : Nat) : Bool := decide (300 ≤ begin
 def fensterAenderungRechtzeitig (tag : Datum) (unverzueglich : Wertung) (aenderung alt neu : Nat) : Wertung :=
   if Datum.lt tag adbgInkraft then offen
   else if neuesRecht tag then
-    if unverzueglich = nein then nein else if aenderung ≤ min alt neu then unverzueglich else offen
+    if unverzueglich = nein then nein else if aenderung < min alt neu then unverzueglich else offen
   else if aenderung + 120 ≤ min alt neu then ja
   else if max alt neu < aenderung + 120 then nein
   else offen
@@ -417,7 +417,7 @@ example : stundenfensterZulaessig 300 = true ∧ stundenfensterZulaessig 299 = f
 
 example : fensterAenderungRechtzeitig ⟨2026, 12, 31⟩ offen 480 600 660 = ja ∧ fensterAenderungRechtzeitig ⟨2026, 12, 31⟩ offen 481 600 660 = offen ∧
     fensterAenderungRechtzeitig ⟨2026, 12, 31⟩ ja 541 600 660 = nein ∧ fensterAenderungRechtzeitig ⟨2027, 1, 1⟩ ja 599 600 660 = ja ∧
-    fensterAenderungRechtzeitig ⟨2027, 1, 1⟩ ja 600 600 660 = ja ∧ fensterAenderungRechtzeitig ⟨2027, 1, 1⟩ ja 601 600 660 = offen ∧
+    fensterAenderungRechtzeitig ⟨2027, 1, 1⟩ ja 600 600 660 = offen ∧ fensterAenderungRechtzeitig ⟨2027, 1, 1⟩ ja 601 600 660 = offen ∧
     fensterAenderungRechtzeitig ⟨2027, 1, 1⟩ nein 300 600 660 = nein ∧ fensterAenderungRechtzeitig ⟨2027, 1, 1⟩ offen 300 600 660 = offen ∧
     abwesenheitsfensterZulaessig ⟨2026, 12, 31⟩ 720 600 = ja ∧ abwesenheitsfensterZulaessig ⟨2026, 12, 31⟩ 719 600 = nein ∧
     abwesenheitsfensterZulaessig ⟨2027, 1, 1⟩ 720 600 = offen := by decide

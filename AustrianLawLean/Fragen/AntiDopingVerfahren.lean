@@ -49,7 +49,7 @@ theorem frage_ausnahme_kontrolle :
   decide
 
 /-- **Frage:** Sie waren in Österreich im Topsegment des Nationalen Testpools, haben Ihre Laufbahn beendet und wollen am 1. September 2027 wieder bei einem Wettkampf starten. Reicht es, wenn Sie das am 2. März 2027 melden?
-    **Antwort:** Nein. Sie müssen die Rückkehr sechs Monate vor dem Wettkampf schriftlich melden, die Verpflichtungserklärung neu abgeben und für Kontrollen zur Verfügung stehen. Vom 2. März aus ist erst ab dem 2. September ein Start möglich, früher erzielte Ergebnisse werden gestrichen (§ 25 Abs 8 ADBG 2027). -/
+    **Antwort:** Nein. Sie müssen die Rückkehr sechs Monate vor dem Wettkampf schriftlich melden, die Verpflichtungserklärung neu abgeben und für Kontrollen zur Verfügung stehen. Vom 2. März aus ist erst ab dem 2. September ein Start möglich. Ergebnisse, die jemand ganz ohne vorherige Meldung erzielt, werden gestrichen (§ 25 Abs 8 ADBG 2027). -/
 theorem frage_rueckkehr_testpool :
     Pflichten.rueckkehrNachLaufbahnende (some .top) ⟨2027, 1, 1⟩ ⟨2027, 3, 2⟩ ⟨2027, 9, 1⟩ true true true = nein := by
   decide +kernel
