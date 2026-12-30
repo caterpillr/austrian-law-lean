@@ -70,3 +70,7 @@ Zum Review `2026-12-30-novellen-dez26-n1-review.md`. Die Funde wurden am Normtex
 Prüfungen: `lake build AustrianLawLean --wfail`, `check_sources.sh`, alle Übersichtstests, `hinweise.py`, `kernlogik.py`,
 `zitate_gate.py` ohne neue Fehler; `stellen.py` 13 Fehler (nur ZDG), `--streng` 0. Mutation (`-j 1`): `Tarif` 26 gültige, `Geldbusse` 19
 gültige, `Selbstberechnung.haftet` 1; alle getötet. Gate nicht gelaufen.
+
+## Gate
+
+Volles Gate am 30. Dezember 2026 auf `a6bf63c9c`: alle Spalten 0, auch die Negativkontrollen (gelaufen und grün).
