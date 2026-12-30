@@ -5,6 +5,10 @@ import AustrianLawLean.ADBG.Pflichten
 /-!
 # Fristen des Anti-Doping-Bundesgesetzes für die Übersicht (§§ 23, 25 ADBG 2021)
 
+## Geltungsbeginn
+
+Die §§ 23 und 25 ADBG 2021 gelten seit 1. Jänner 2021 (§ 35 Abs 1); die gebundenen Funktionen geben davor `offen`.
+
 Keine Rechtsauskunft. Siehe README.
 -/
 -- Modultabelle: Übersichtsseite Fristen: Überprüfung durch die Schiedskommission, Verpflichtungserklärung (§ 23 Abs 1, § 25 Abs 2 ADBG 2021) | `adbg_ueberpruefung_frist`

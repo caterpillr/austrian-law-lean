@@ -4,6 +4,10 @@ import AustrianLawLean.SlbgWettUG.Wettkunden
 /-!
 # Übersicht „Altersgrenzen“: Wettkundenkarte in Salzburg (§ 20 Abs 4 S.WuG)
 
+## Geltungsbeginn
+
+§ 20 S.WuG in der gelesenen Fassung gilt seit 1. Mai 2023; die gebundene Funktion gibt davor `offen`.
+
 Keine Rechtsauskunft. Siehe README.
 -/
 -- Modultabelle: Übersichtsseite Altersgrenzen: Wettkundenkarte in Salzburg ab 18 (§ 20 Abs 4 S.WuG) | `slbg_wettkundenkarte_ab`
