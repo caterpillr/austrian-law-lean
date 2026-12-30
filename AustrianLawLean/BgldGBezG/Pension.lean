@@ -32,7 +32,15 @@ Wörtlich (§ 29 Z 1): „verringern sich die ihm nach den §§ 3 und 6, 11 oder
 
 ## Rechtsprechung
 
-Abfrage siehe `BgldGBezG/Bezuege.lean` und das Review: keine Entscheidung zu diesen Bestimmungen gefunden.
+Gesucht am 30. 12. 2026, keine Entscheidung zu diesen Bestimmungen gefunden:
+
+* Volltext „Gemeindebezügegesetz Burgenland“: VwGH, Justiz und VfGH je 0 Treffer.
+* Norm: VwGH „GBezG Bgld 1998 §3“ und „GBezG §24“, VfGH „GBezG Bgld“, je 0 Treffer.
+* Volltext „Bezugsfortzahlung“: VwGH 8, VfGH 12 Treffer; die gelesenen betreffen andere Gesetze, die übrigen sind nicht gelesen.
+* Volltext „Gemeindebezügegesetz“, Verwaltungsgerichte: 4 Treffer. Der eine zum Burgenland (LVwG Burgenland 24. 2. 2022,
+  E HG1/02/2020.009/019, Fraktionsförderung) betrifft keine dieser Bestimmungen; die drei aus Niederösterreich sind nicht gelesen.
+
+Eine Norm-Suche zu §§ 25a, 25c, 27 und 29 und beim OGH wurde nicht gemacht.
 
 ## Spannungen
 
