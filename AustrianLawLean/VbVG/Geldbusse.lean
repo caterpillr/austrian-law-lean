@@ -1,6 +1,7 @@
 import AustrianLawLean.StGB.AllgemeinerTeil
 import AustrianLawLean.VbVG.Verantwortlichkeit
 import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Wertung
 
 /-!
 # Verbandsgeldbuße: Tagessätze, zwei Modelle der Bemessung, bedingte Nachsicht (§§ 4 bis 7 VbVG)
@@ -105,15 +106,14 @@ Abgefragt: `ris.py judikatur "VbVG §4"` und `"VbVG §6"` (Justiz, 4. Dezember 2
 * **Höchstens 5,4 Millionen Euro im allgemeinen Modell (`hoechstbusse_nie_ueber_5_4_mio`):** Mehr als 180 Tagessätze zu
   höchstens 30 000 Euro, also 5 400 000 Euro, kann eine Verbandsgeldbuße nach § 4b nie betragen. Für die Straftaten
   nach § 4 Abs 3 gilt diese Obergrenze nicht: Dort richtet sich der Tagessatz nach dem weltweiten Jahresumsatz
-  (`richtlinienmodell_ueber_5_4_mio`).
+  (`richtlinienmodell_ueber_5_4_mio`). Gemeinnützige Verbände zahlen nach § 4b höchstens 180 Tagessätze zu 1 500 Euro, also 270 000 Euro
+  (`hoechstbusse_gemeinnuetzig_nie_ueber_270000`).
 * **Lücke zwischen den Stufen des § 4a (`hoechstzahlRichtlinie_luecke`):** Bei einer Strafdrohung mit mehr als zwei
   und weniger als drei Jahren nennt der Text keine eigene Stufe; sie fällt unter ‚in allen übrigen Fällen‘ (10).
   Auch bei höchstens einem Jahr sind es 10, bei zwei Jahren 30.
 * **Zuordnung der Modelle (`modell_beispiele`):** Die in Abs 3 aufgezählten Straftaten folgen § 4a, andere § 4b;
   wird über beide gleichzeitig erkannt, gilt § 4a für alle (Abs 4). Für Taten vor dem 24. Dezember 2026, für die
   § 4a anzuwenden wäre, ist offen, welches Modell gilt (§ 12 Abs 1 VbVG mit §§ 1, 61 StGB).
-  Gemeinnützige Verbände zahlen höchstens 180 Tagessätze zu 1 500 Euro, also 270 000 Euro
-  (`hoechstbusse_gemeinnuetzig_nie_ueber_270000`).
 * **Höhere Strafdrohung, nie niedrigere Höchstzahl im allgemeinen Modell (`hoechstzahl_monoton`):** Die Höchstzahl
   der Tagessätze nach § 4b geht mit dem Höchstmaß der Freiheitsstrafe nie zurück; in § 4a gilt das wegen der Lücke
   zwischen zwei und drei Jahren nicht.
@@ -157,6 +157,7 @@ namespace AustrianLawLean.VbVG.Geldbusse
 
 open StGB.AllgemeinerTeil
 open Verantwortlichkeit
+open Grundlagen.Wertung (Wertung)
 
 /-! ## § 4b: Allgemeine Bemessung, Anzahl der Tagessätze -/
 
@@ -389,14 +390,19 @@ def tagessatzHoechstRichtlinie : Grundlage → Option Nat
   | .umsatzVorTat u => some (u / 1000)
   | .sonstigeLeistungsfaehigkeit => none
 
-/-- § 4a Abs 2: Ist der Tagessatz (Cent) zulässig? Höchstens der 1000. Teil des Umsatzes; für gemeinnützige und sonst nicht auf Gewinn gerichtete Verbände mindestens 2 Euro. `none` (offen), wenn kein Umsatz feststellbar ist oder wenn beide Grenzen einander widersprechen (der 1000. Teil liegt unter 2 Euro). Verhältnismäßigkeit (Satz 1) ist damit nicht geprüft. -/
-def tagessatzZulaessigRichtlinie (satzCent : Nat) (g : Grundlage) (gemeinnuetzig : Bool) : Option Bool :=
-  if gemeinnuetzig && decide (satzCent < 200) then some false
+/-- § 4a Abs 2: Ist der Tagessatz (Cent) zulässig? Er ist verhältnismäßig zu bemessen (`verhaeltnismaessig`, eine Wertung des Gerichts),
+    höchstens der 1000. Teil des Umsatzes; für gemeinnützige und sonst nicht auf Gewinn gerichtete Verbände mindestens 2 Euro.
+    Lesart: Ein Tagessatz von 0 Cent ist kein Tagessatz (`nein`). `offen`, wenn die Verhältnismäßigkeit offen ist, kein Umsatz feststellbar
+    ist oder beide Grenzen einander widersprechen (der 1000. Teil liegt unter 2 Euro); `nein`, sobald eine Grenze sicher verletzt ist oder
+    der Satz nicht verhältnismäßig ist. -/
+def tagessatzZulaessigRichtlinie (satzCent : Nat) (g : Grundlage) (gemeinnuetzig : Bool) (verhaeltnismaessig : Wertung) : Wertung :=
+  if satzCent = 0 || (gemeinnuetzig && decide (satzCent < 200)) then .nein
   else match tagessatzHoechstRichtlinie g with
-    | none => none
+    | none => Wertung.und verhaeltnismaessig .offen
     | some h =>
-      if gemeinnuetzig && decide (h < 200) then none
-      else some (decide (satzCent ≤ h))
+      if gemeinnuetzig && decide (h < 200) then Wertung.und verhaeltnismaessig .offen
+      else if decide (satzCent ≤ h) then verhaeltnismaessig
+      else .nein
 
 /-- Höchste mögliche Buße in Cent nach § 4a: Höchstzahl mal 1000. Teil des Umsatzes; `none` ohne Strafdrohung oder ohne feststellbaren Umsatz. -/
 def hoechstbusseRichtlinie (d : Strafdrohung) (g : Grundlage) : Option Nat :=
@@ -446,9 +452,12 @@ theorem richtlinie_beispiele :
     geschaeftsjahrVorUrteil 2028 = 2027 ∧ geschaeftsjahrVorTat 2027 = 2026 ∧
     grundlage (some 5) (some 7) = .umsatzVorUrteil 5 ∧ grundlage none (some 7) = .umsatzVorTat 7 ∧ grundlage none none = .sonstigeLeistungsfaehigkeit ∧
     tagessatzHoechstRichtlinie (.umsatzVorUrteil 1000000) = some 1000 ∧ tagessatzHoechstRichtlinie (.umsatzVorTat 3000) = some 3 ∧ tagessatzHoechstRichtlinie (.umsatzVorTat 999000) = some 999 ∧ tagessatzHoechstRichtlinie .sonstigeLeistungsfaehigkeit = none ∧
-    tagessatzZulaessigRichtlinie 1000 (.umsatzVorUrteil 1000000) false = some true ∧ tagessatzZulaessigRichtlinie 1001 (.umsatzVorUrteil 1000000) false = some false ∧
-    tagessatzZulaessigRichtlinie 200 (.umsatzVorUrteil 200000) true = some true ∧ tagessatzZulaessigRichtlinie 199 (.umsatzVorUrteil 200000) true = some false ∧
-    tagessatzZulaessigRichtlinie 200 (.umsatzVorUrteil 199000) true = none ∧ tagessatzZulaessigRichtlinie 1 .sonstigeLeistungsfaehigkeit false = none ∧
+    tagessatzZulaessigRichtlinie 1000 (.umsatzVorUrteil 1000000) false .ja = .ja ∧ tagessatzZulaessigRichtlinie 1000 (.umsatzVorUrteil 1000000) false .offen = .offen ∧
+    tagessatzZulaessigRichtlinie 1000 (.umsatzVorUrteil 1000000) false .nein = .nein ∧ tagessatzZulaessigRichtlinie 1001 (.umsatzVorUrteil 1000000) false .ja = .nein ∧
+    tagessatzZulaessigRichtlinie 200 (.umsatzVorUrteil 200000) true .ja = .ja ∧ tagessatzZulaessigRichtlinie 199 (.umsatzVorUrteil 200000) true .ja = .nein ∧
+    tagessatzZulaessigRichtlinie 200 (.umsatzVorUrteil 199000) true .ja = .offen ∧ tagessatzZulaessigRichtlinie 200 (.umsatzVorUrteil 199000) true .nein = .nein ∧
+    tagessatzZulaessigRichtlinie 0 (.umsatzVorUrteil 1000000) false .ja = .nein ∧ tagessatzZulaessigRichtlinie 1 (.umsatzVorUrteil 1000000) false .ja = .ja ∧
+    tagessatzZulaessigRichtlinie 1 .sonstigeLeistungsfaehigkeit false .ja = .offen ∧ tagessatzZulaessigRichtlinie 1 .sonstigeLeistungsfaehigkeit false .nein = .nein ∧
     hoechstbusseRichtlinie .straflos (.umsatzVorUrteil 100000) = none ∧ hoechstbusseRichtlinie (.freiheitsstrafeMonate 0 24) (grundlage none none) = none := by
   decide
 

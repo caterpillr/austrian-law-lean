@@ -14,6 +14,7 @@ Zitate:
 * **§ 18 Abs 2m Satz 1 GrEStG:** „§ 3 Abs. 1 Z 2, 7, 8 und 9, § 4 Abs. 1 und Abs. 2 Z 1, 3 und 4, §§ 6 und 7 und § 8 Abs. 4 jeweils in der Fassung des Bundesgesetzes BGBl. I Nr. 36/2014 sind auf alle Erwerbsvorgänge anzuwenden, die nach dem 31. Mai 2014 verwirklicht werden oder für die die Steuerschuld oder ein Erhebungsgrund für die Steuer nach dem 31. Mai 2014 entsteht.“
 * **§ 18 Abs 2x GrEStG** (seit 29. Dezember 2026, BGBl. I Nr. 129/2026): „§ 7 Abs. 3, § 10, § 11 samt Überschrift, § 12, § 13, § 15, § 16 samt Titel, jeweils in der Fassung des Bundesgesetzes BGBl. I Nr. 97/2025, treten mit 1. Oktober 2027 in Kraft.“
 * **§ 18 Abs 2x GrEStG** (davor, `NOR40273550`): ‚… treten mit 1. April 2026 in Kraft‘, mit der Ermächtigung, das Inkrafttreten durch Verordnung bis zum 1. Jänner 2027 zu verschieben (verschoben durch BGBl. II Nr. 75/2026 § 1).
+* **§ 18 Abs 2y Satz 1 GrEStG:** „Mit 1. Oktober 2027 tritt § 13 Abs. 4 in der Fassung vor dem Bundesgesetz BGBl. I Nr. 97/2025 wieder in Kraft.“ (gerechnet in `GrEStG/Selbstberechnung.haftet`)
 * **§ 18 Abs 2y Satz 2 GrEStG:** „§ 18 Abs. 2x in der Fassung des Abgabenänderungsgesetzes 2026, BGBl. I Nr. 129/2026, tritt mit dem der Kundmachung folgenden Tag in Kraft.“ (kundgemacht am 28. Dezember 2026)
 * **§ 18 Abs 3 Satz 2 GrEStG:** „Soweit in diesem Bundesgesetz auf das Gerichtsgebührengesetz (GGG), BGBl. Nr. 501/1984, verwiesen wird, ist dieses in der jeweils geltenden Fassung anzuwenden.“
 * **Art 1 Z 6 Satz 1 und 2 (BGBl. Nr. 682/1994):** „Art I Z 1, 2, 4 und 5 ist auf Erwerbsvorgänge anzuwenden, die nach dem 30. Juni 1995 verwirklicht worden sind.“ und „Art I Z 3 ist anzuwenden, wenn das Ereignis, das den Anspruch auf Nichtfestsetzung oder Abänderung der Steuer begründet, nach dem 31. Dezember 1993 eingetreten ist.“
@@ -40,8 +41,8 @@ die Verfahrensbestimmungen der §§ 10 bis 16 (Abs 2x Satz 3) an den Tag der Han
 **Wortlautfragen:**
 * **§ 7 Abs 3 im Fenster 1. April bis 28. Dezember 2026:** Die Aufhebung wirkte seit 1. April 2026 (die Verordnung BGBl. II Nr. 75/2026 verschob nur §§ 10 bis 13, 15
   und 16). Seit 29. Dezember 2026 nennt Abs 2x den 1. Oktober 2027, und das RIS führt § 7 wieder in der Fassung mit Abs 3 (`NOR40273538`). Eine Rückwirkung ordnet
-  Abs 2y nicht an; ob Anträge aus dem Fenster, die erst danach erledigt werden, Jahresbeträge bekommen, ist offen. Das Modell rechnet nach der Rechtslage am Tag der
-  Erklärung (`Regel.jahresbetraege2026`, `jahresbetraegeWieder`, `jahresbetraege2027`). Für §§ 10 bis 16 nennt Abs 2x nur ein Inkrafttreten, keine Anwendungsregel;
+  Abs 2y nicht an; ob Anträge aus dem Fenster, die erst danach erledigt werden, Jahresbeträge bekommen, ist offen. Das Modell knüpft am Tag der
+  Erklärung an (`Regel.jahresbetraege2026`, `jahresbetraegeWieder`, `jahresbetraege2027`) und gibt für das Fenster `offen` (`GrEStG/Tarif.jahresbetrag`). Für §§ 10 bis 16 nennt Abs 2x nur ein Inkrafttreten, keine Anwendungsregel;
   `verfahrensfassung` folgt der Rechtsprechung zum Verfahrensrecht (Tag der Handlung).
 * § 15 Abs 1 in der Fassung ab Oktober 2027 verweist weiter auf die Bestätigung »gemäß § 11 Abs. 3«; in der neuen Fassung steht die Bestätigung in § 11 Abs 4 (Befund in
   `GrEStG/Selbstberechnung`).

@@ -474,6 +474,7 @@ import AustrianLawLean.Alltagsfristen.StHSchG
 import AustrianLawLean.Alltagsfristen.StmkKSG
 import AustrianLawLean.Alltagsfristen.StmkStrG
 import AustrianLawLean.Alltagsfristen.StmkVolksrechteG
+import AustrianLawLean.Alltagsfristen.StPO
 import AustrianLawLean.Alltagsfristen.StWG
 import AustrianLawLean.Alltagsfristen.TAG
 import AustrianLawLean.Alltagsfristen.TirAbgG

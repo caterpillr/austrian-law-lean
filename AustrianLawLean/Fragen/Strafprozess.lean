@@ -135,11 +135,13 @@ theorem frage_zeuge_gegen_sich :
 open StPO.BeitragKostenAngeklagter in
 /-- **Frage:** Ich wurde freigesprochen, weil ich zurechnungsunfähig war. Bekomme ich einen Beitrag zu den Anwaltskosten?
     **Antwort:** Ja, wenn Sie ab dem 29. Dezember 2026 freigesprochen wurden: Dann schließt dieser Grund den Beitrag nicht mehr aus, anders als zum Beispiel ein vorsätzlich herbeigeführter Verdacht. Der Beitrag beträgt höchstens 30 000 Euro beim Schöffen- oder Geschworenengericht, 13 000 Euro beim Einzelrichter des Landesgerichts und 5 000 Euro beim Bezirksgericht, bei sehr langen oder umfangreichen Verfahren bis zum Doppelten. Beantragen Sie ihn beim Gericht binnen drei Jahren, nachdem Sie von der Entscheidung verständigt wurden.
-    Wurden Sie davor freigesprochen, gilt grundsätzlich noch das alte Recht ohne Beitrag, außer Ihr Fall war der Anlass für die Aufhebung durch den Verfassungsgerichtshof; lassen Sie das prüfen. -/
+    Für Freisprüche vor dem 29. Dezember 2026 ist das offen, außer Ihr Fall war der Anlass für die Aufhebung durch den
+    Verfassungsgerichtshof; dann gilt der Ausschluss nicht. Stellen Sie den Antrag trotzdem innerhalb der drei Jahre, sonst verfällt der
+    Anspruch. Eine Unterbringung in einem forensisch-therapeutischen Zentrum ist kein Freispruch; für sie gilt diese Antwort nicht. -/
 theorem frage_anwaltskosten_nach_freispruch_zurechnungsunfaehig :
     anspruch .freispruch false true = .besteht ∧ ersatzanspruchNachZeit false .nein .besteht .nein true false false = .besteht ∧
     ersatzanspruchNachZeit false .ja .besteht .nein true false false = .ausgeschlossen ∧ ersatzanspruchNachZeit true .ja .besteht .nein true false false = .besteht ∧
-    ersatzanspruch .besteht .ja false false = .ausgeschlossen ∧
+    ersatzanspruchNachZeit false .offen .besteht .nein true false false = .offen ∧ ersatzanspruch .besteht .ja false false = .ausgeschlossen ∧
     grundHoechstbetragCent .schoeffengericht = 3000000 ∧ grundHoechstbetragCent .landesgerichtEinzelrichter = 1300000 ∧ grundHoechstbetragCent .bezirksgericht = 500000 ∧
     hoechstbetragCent .bezirksgericht .doppelt = 1000000 := by
   decide

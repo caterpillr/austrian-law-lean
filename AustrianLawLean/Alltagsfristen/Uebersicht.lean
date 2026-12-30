@@ -1068,6 +1068,7 @@ inductive Beginn
   | schriftlicherAntrag
   | kenntnisVomSchaden
   | verstaendigungRueckuebereignung
+  | verstaendigungEntscheidung
   | rueckuebereignungsAnlass
   | zustellungMitteilung
   | eintrittAenderung

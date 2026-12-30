@@ -70,14 +70,14 @@ Abgefragt am 23. Dezember 2026: VwGH-Rechtssätze zu „GrEStG 1987 §7“ (14 T
   Stiftungseingangssteuer anfällt, seit 1. Jänner 2026 3,5 Prozent.
 * **Jahresbeträge wieder bis 30. September 2027 (`grest_jahresbetraege`):** § 7 Abs 3 war seit 1. April 2026 aufgehoben (§ 18 Abs 2x
   in der früheren Fassung). Seit 29. Dezember 2026 (BGBl. I Nr. 129/2026) gilt er wieder, bis 30. September 2027. Für Erklärungen vom
-  1. April bis 28. Dezember 2026 rechnet das Modell keine Jahresbeträge (`GrEStG/Uebergang`, Spannungen).
+  1. April bis 28. Dezember 2026 ist offen, ob es Jahresbeträge gibt (`GrEStG/Uebergang`, Spannungen).
 * **Derselbe Tarif wie `GrEStG/Steuer` (`grest_tarif_wie_steuer`).**
 
 **Annahmen:** (1) Die Steuer wird in Tausendstel Cent gerechnet und einmal nach § 204 Abs 1 BAO gerundet (`GrEStG.Steuer.runden`). (2) „innerhalb der letzten fünf
 Jahre“: der Tag fünf Jahre vor der neuen Steuerschuld zählt noch mit (vom 29. Februar zurück: der 28. Februar); § 108 Abs 3 BAO spielt für diese
 Rückschau keine Rolle. (3) Bei gleichzeitigen Erwerben gibt der Aufrufer die erklärte Reihenfolge an. (4) Die Freigrenze von 1 100 Euro
 (§ 3 Abs 1 Z 1 lit a) gilt wie in `GrEStG/Steuer` beim Erwerb, nicht bei Umgründungen und § 1 Abs 3. (5) § 7 Abs 3 gilt für
-Abgabenerklärungen bis 31. März 2026 und vom 29. Dezember 2026 bis 30. September 2027.
+Abgabenerklärungen bis 31. März 2026 und vom 29. Dezember 2026 bis 30. September 2027; für Erklärungen dazwischen ist das Ergebnis offen.
 
 ## Nicht modelliert
 
@@ -211,21 +211,38 @@ def ratenzuschlag : Nat → Option Nat
   | 5 => some 10
   | _ => none
 
-/-- War § 7 Abs 3 am Tag der Erklärung aufgehoben? Vom 1. April bis 28. Dezember 2026 und ab 1. Oktober 2027 (§ 18 Abs 2x und 2y). -/
+/-- War § 7 Abs 3 am Tag der Erklärung aufgehoben (ab 1. Oktober 2027, § 18 Abs 2x)? -/
 def jahresbetraegeAufgehoben (erklaert : Datum) : Bool :=
   let f : Uebergang.Fall := ⟨none, none, none, none, some erklaert⟩
-  (Uebergang.neu .jahresbetraege2026 f = some true && Uebergang.neu .jahresbetraegeWieder f != some true) ||
-    Uebergang.neu .jahresbetraege2027 f = some true
+  Uebergang.neu .jahresbetraege2027 f = some true
 
-/-- § 7 Abs 3 (bis 31. März 2026 und wieder vom 29. Dezember 2026 bis 30. September 2027, `Uebergang`): der einzelne Jahresbetrag (Cent) bei Antrag. `geeignet`: die Steuer ist nach lit a, lit b Satz 1 oder lit c
+/-- Liegt der Tag der Erklärung im Fenster 1. April bis 28. Dezember 2026, in dem § 7 Abs 3 aufgehoben war und für das keine Übergangsregel
+    besteht (§ 18 Abs 2x in der früheren Fassung, Abs 2y)? -/
+def jahresbetraegeFraglich (erklaert : Datum) : Bool :=
+  let f : Uebergang.Fall := ⟨none, none, none, none, some erklaert⟩
+  Uebergang.neu .jahresbetraege2026 f = some true && Uebergang.neu .jahresbetraegeWieder f != some true
+
+/-- Ergebnis zu § 7 Abs 3. -/
+inductive Jahresbetrag where
+  /-- Der einzelne Jahresbetrag in Cent. -/
+  | betrag (cent : Nat)
+  /-- Jahresbeträge sind nicht zulässig. -/
+  | nichtZulaessig
+  /-- Erklärung vom 1. April bis 28. Dezember 2026: ob es Jahresbeträge gibt, wenn der Antrag erst danach erledigt wird, sagt das Gesetz nicht. -/
+  | offen
+  deriving DecidableEq, Repr
+
+/-- § 7 Abs 3 (bis 31. März 2026 und wieder vom 29. Dezember 2026 bis 30. September 2027, `Uebergang`): der einzelne Jahresbetrag bei Antrag. `geeignet`: die Steuer ist nach lit a, lit b Satz 1 oder lit c
     berechnet; `mitAbgabenerklaerung`: der Vorgang wird mit einer Abgabenerklärung angezeigt (nicht Selbstberechnung); `erklaert`: ihr Tag.
-    `none`: nicht zulässig oder am Tag der Erklärung aufgehoben.
 
     @key 10004531/p7/abs3 -/
-def jahresbetrag (steuerBetrag jahre : Nat) (geeignet mitAbgabenerklaerung : Bool) (erklaert : Datum) : Option Nat :=
-  if !geeignet || !mitAbgabenerklaerung ||
-      jahresbetraegeAufgehoben erklaert then none
-  else (ratenzuschlag jahre).map fun p => runden (steuerBetrag * (100 + p) * 10 / jahre)
+def jahresbetrag (steuerBetrag jahre : Nat) (geeignet mitAbgabenerklaerung : Bool) (erklaert : Datum) : Jahresbetrag :=
+  if !geeignet || !mitAbgabenerklaerung || jahresbetraegeAufgehoben erklaert then .nichtZulaessig
+  else match ratenzuschlag jahre with
+    | none => .nichtZulaessig
+    | some p =>
+      if jahresbetraegeFraglich erklaert then .offen
+      else .betrag (runden (steuerBetrag * (100 + p) * 10 / jahre))
 
 /-! ## Sätze -/
 
@@ -332,14 +349,14 @@ theorem grest_stiftung_je_fassung :
     zuschlagMilli e 0 false ⟨2026, 1, 1⟩ = some 0 := by
   decide
 
-/-- Befund (Abs 3): 2 bis 5 Jahre mit 4 bis 10 Prozent Zuschlag; 1 050 000 Cent auf fünf Jahre: 231 000 Cent je Jahr; ohne Abgabenerklärung oder
-    vom 1. April bis 28. Dezember 2026 und ab 1. Oktober 2027 nicht. -/
+/-- Befund (Abs 3): 2 bis 5 Jahre mit 4 bis 10 Prozent Zuschlag; 1 050 000 Cent auf fünf Jahre: 231 000 Cent je Jahr; ohne Abgabenerklärung und
+    ab 1. Oktober 2027 nicht; vom 1. April bis 28. Dezember 2026 offen. -/
 theorem grest_jahresbetraege :
-    jahresbetrag 1050000 2 true true ⟨2026, 1, 1⟩ = some 546000 ∧ jahresbetrag 1050000 5 true true ⟨2026, 3, 31⟩ = some 231000 ∧
-    jahresbetrag 1050000 5 true true ⟨2026, 4, 1⟩ = none ∧ jahresbetrag 1050000 5 true false ⟨2026, 1, 1⟩ = none ∧
-    jahresbetrag 1050000 5 false true ⟨2026, 1, 1⟩ = none ∧ jahresbetrag 1050000 6 true true ⟨2026, 1, 1⟩ = none ∧
-    jahresbetrag 1050000 5 true true ⟨2026, 12, 28⟩ = none ∧ jahresbetrag 1050000 5 true true ⟨2026, 12, 29⟩ = some 231000 ∧
-    jahresbetrag 1050000 5 true true ⟨2027, 9, 30⟩ = some 231000 ∧ jahresbetrag 1050000 5 true true ⟨2027, 10, 1⟩ = none := by
+    jahresbetrag 1050000 2 true true ⟨2026, 1, 1⟩ = .betrag 546000 ∧ jahresbetrag 1050000 5 true true ⟨2026, 3, 31⟩ = .betrag 231000 ∧
+    jahresbetrag 1050000 5 true true ⟨2026, 4, 1⟩ = .offen ∧ jahresbetrag 1050000 5 true false ⟨2026, 1, 1⟩ = .nichtZulaessig ∧
+    jahresbetrag 1050000 5 false true ⟨2026, 4, 1⟩ = .nichtZulaessig ∧ jahresbetrag 1050000 6 true true ⟨2026, 4, 1⟩ = .nichtZulaessig ∧
+    jahresbetrag 1050000 5 true true ⟨2026, 12, 28⟩ = .offen ∧ jahresbetrag 1050000 5 true true ⟨2026, 12, 29⟩ = .betrag 231000 ∧
+    jahresbetrag 1050000 5 true true ⟨2027, 9, 30⟩ = .betrag 231000 ∧ jahresbetrag 1050000 5 true true ⟨2027, 10, 1⟩ = .nichtZulaessig := by
   decide
 
 private def wieSteuer (e : Steuer.Erwerb) : Sachverhalt :=
@@ -389,7 +406,7 @@ theorem grest_tarif_randfaelle :
     zaehlt ⟨2024, 1, 1⟩ ⟨⟨2024, 1, 1⟩, 100, true, false, true⟩ = true ∧
     zuschlagMilli ⟨32000000, 80000000, .sonstige, 0⟩ 1 false ⟨2026, 1, 1⟩ = some 1680000000 ∧
     zuschlagMilli ⟨0, 80000000, .sonstige, 0⟩ 1 false ⟨2016, 1, 1⟩ = some 2000000000 ∧
-    jahresbetrag 1050000 3 true true ⟨2026, 1, 1⟩ = some 371000 ∧ jahresbetrag 1050000 4 true true ⟨2026, 1, 1⟩ = some 283500 := by
+    jahresbetrag 1050000 3 true true ⟨2026, 1, 1⟩ = .betrag 371000 ∧ jahresbetrag 1050000 4 true true ⟨2026, 1, 1⟩ = .betrag 283500 := by
   decide
 
 end AustrianLawLean.GrEStG.Tarif

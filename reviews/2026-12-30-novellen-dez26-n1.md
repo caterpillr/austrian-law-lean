@@ -50,3 +50,23 @@ im RIS nachgeprüft ist das nicht.
 * Mutationstests (`tools/mutiere.py -j 1`) für die geänderten Definitionen. Überlebende sind gleichwertig: vertauschte Argumente
   (§ 393a StPO), Rundungskonstante 500/501 (Vignette), Stichtag der Haftung ± 1 Tag (kein Fälligkeitstag dort). In § 13 GrEStG
   `haftet` ist eine überflüssige Bedingung entfallen.
+
+## Nacharbeit
+
+Zum Review `2026-12-30-novellen-dez26-n1-review.md`. Die Funde wurden am Normtext nachgelesen (RIS, Fassungen 30. Dezember 2026 bzw.
+2. Jänner und 2. Oktober 2027); keiner wurde verworfen.
+
+| Fund | Geändert |
+|---|---|
+| K1-1 | `haftet` ist ohne Eingaben immer `ja` (§ 18 Abs 2y Satz 1 zitiert und als `@key` geführt), Satz `haftung_durchgehend`; Kopf, Spannungen, Befunde, `Uebergang` und `CORRECTIONS.md` nachgezogen. Keine Frage, Lebenslage oder Übersicht nannte die Haftung. |
+| K1-2 | `frage_bilanzieren` trennt nach Geschäftsjahr (bis 2026 / ab 2027, § 906 Abs 58 Satz 2), der Satz gilt ausdrücklich nur für bis 2026; `Faelle/Nebenberuflich` ergänzt. Das Modell `UGB.Rechnungslegung` bleibt für Paket N5. |
+| K2-1 | Freisprüche vor dem 29. 12. 2026 offen, mit Rat zum Antrag innerhalb von drei Jahren; Satz zum offenen Fall ergänzt. |
+| K2-2 | `jahresbetrag` liefert `Jahresbetrag` (Betrag, nicht zulässig, offen); 1. April bis 28. Dezember 2026 offen; Tests angepasst. |
+| K2-3 | `tagessatzZulaessigRichtlinie` liefert eine `Wertung` mit Verhältnismäßigkeit als Eingabe; 0 Cent `nein` (als Lesart ausgewiesen: der Text nennt für nicht gemeinnützige Verbände keine Untergrenze). |
+| K3-1 | Zeilen für § 393a Abs 4 und § 196a Abs 4 StPO: `site/beitraege/fristen/StPO.md`, `Alltagsfristen/StPO.lean` (Satz `stpo_verteidigerbeitrag_drei_jahre`), Prüfsummen; neuer Beginn `verstaendigungEntscheidung`. |
+| K4-1 bis K4-3 | Text in `Faelle/Mietwagenurlaub`, Befunde in `VbVG/Geldbusse`, Antwort `frage_vignette_2027`. |
+| K4-4 | Unterbringung ist kein Freispruch; Folge der versäumten Frist in derselben Antwort. |
+
+Prüfungen: `lake build AustrianLawLean --wfail`, `check_sources.sh`, alle Übersichtstests, `hinweise.py`, `kernlogik.py`,
+`zitate_gate.py` ohne neue Fehler; `stellen.py` 13 Fehler (nur ZDG), `--streng` 0. Mutation (`-j 1`): `Tarif` 26 gültige, `Geldbusse` 19
+gültige, `Selbstberechnung.haftet` 1; alle getötet. Gate nicht gelaufen.

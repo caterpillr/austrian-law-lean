@@ -728,12 +728,12 @@ theorem test_vbvg_modelle :
     VbVG.Geldbusse.modellAm ⟨2026, 12, 23⟩ .andere false = some .allgemein := by decide
 
 /-- Änderungstest § 7 Abs 3 GrEStG (BGBl. I Nr. 129/2026): Jahresbeträge (10 500 Euro Steuer auf fünf Jahre) gibt es bei Erklärungen bis 31. März 2026
-    und vom 29. Dezember 2026 bis 30. September 2027, dazwischen und danach nicht. -/
+    und vom 29. Dezember 2026 bis 30. September 2027, danach nicht; für Erklärungen dazwischen ist es offen. -/
 theorem test_grestg_jahresbetraege :
-    GrEStG.Tarif.jahresbetrag 1050000 5 true true ⟨2026, 3, 31⟩ = some 231000 ∧
-    GrEStG.Tarif.jahresbetrag 1050000 5 true true ⟨2026, 12, 28⟩ = none ∧
-    GrEStG.Tarif.jahresbetrag 1050000 5 true true ⟨2026, 12, 29⟩ = some 231000 ∧
-    GrEStG.Tarif.jahresbetrag 1050000 5 true true ⟨2027, 9, 30⟩ = some 231000 ∧
-    GrEStG.Tarif.jahresbetrag 1050000 5 true true ⟨2027, 10, 1⟩ = none := by decide
+    GrEStG.Tarif.jahresbetrag 1050000 5 true true ⟨2026, 3, 31⟩ = .betrag 231000 ∧
+    GrEStG.Tarif.jahresbetrag 1050000 5 true true ⟨2026, 12, 28⟩ = .offen ∧
+    GrEStG.Tarif.jahresbetrag 1050000 5 true true ⟨2026, 12, 29⟩ = .betrag 231000 ∧
+    GrEStG.Tarif.jahresbetrag 1050000 5 true true ⟨2027, 9, 30⟩ = .betrag 231000 ∧
+    GrEStG.Tarif.jahresbetrag 1050000 5 true true ⟨2027, 10, 1⟩ = .nichtZulaessig := by decide
 
 end AustrianLawLean.Aenderungen

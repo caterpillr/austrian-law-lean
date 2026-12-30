@@ -33,8 +33,8 @@ theorem frage_ohne_pkw :
 /-! ## Die Jahresvignette 2027 -/
 
 /-- **Frage:** Kostet die Jahresvignette 2027 so viel wie die für 2026?
-    **Antwort:** Das hängt vom Tag des Kaufs ab: Bis 31. Dezember 2026 gekauft, kostet sie wie die für 2026 106,80 Euro, ab
-    1. Jänner 2027 gekauft 108,90 Euro (§ 12 Abs 6 BStMG, um 2 vH erhöht und gerundet). -/
+    **Antwort:** Ja, wenn Sie sie bis 31. Dezember 2026 kaufen: Dann zahlen Sie in Österreich 106,80 Euro wie für 2026. Ab 1. Jänner 2027
+    gekauft, kostet sie 108,90 Euro (§ 12 Abs 6 BStMG, um 2 vH erhöht und gerundet). -/
 theorem frage_vignette_2027 :
     betrag .vignette familie = .cent 10680 ∧
     betrag .vignette familie2027 = .cent 10890 := by
