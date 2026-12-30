@@ -34,6 +34,7 @@ open Grundlagen.Entscheidungsbaum
 open Grundlagen.Grunderwerb
 
 inductive Blatt where
+  | person
   | erben
   | mieteFrei
   | inland
@@ -50,17 +51,27 @@ def auslFrage : Baum Lage Blatt :=
       (.blatt .ausgenommen) (.blatt .genehmigung))
     (.blatt .inland)
 
-def baum : Baum Lage Blatt :=
-  wasFrage "LWI40012922" (lg `Art) auslFrage auslFrage
-    (.fragen2 "buch" "Soll die Miete oder Pacht ins\nGrundbuch eingetragen werden?" Lage.miete "LWI40012922" (lg `artErfasst) .offen auslFrage (.blatt .mieteFrei))
+def wasBaum : Baum Lage Blatt :=
+  wasFrage "LWI40012922" (lg `Art) (.blatt .person) (.blatt .person)
+    (.fragen2 "buch" "Soll die Miete oder Pacht ins\nGrundbuch eingetragen werden?" Lage.miete "LWI40012922" (lg `artErfasst) .offen (.blatt .person) (.blatt .mieteFrei))
     (.blatt .erben) (.blatt .offen)
 
+/-- Alle Bilder hintereinander. -/
+def gesamt (l : Lage) : Blatt :=
+  match auswerten l wasBaum with
+  | .person =>
+    match auswerten l auslFrage with
+    | b => b
+  | b => b
+
 def Blatt.folge : Blatt → Folge
+  | .person => .offen
   | .erben | .mieteFrei | .inland | .ausgenommen => .keine
   | .genehmigung => .genehmigung
   | .offen => .offen
 
 def Blatt.kasten : Blatt → Kasten
+  | .person => ⟨"person", "Weiter mit dem Bild\n‚Wer sind Sie?‘", .ende, "LWI40012922", lg `genehmigungNoetig⟩
   | .erben => ⟨"erben", "Keine Genehmigung: Das Gesetz gilt\nfür Erwerbe unter Lebenden.", .ende, "LWI40012922", lg `genehmigungNoetig⟩
   | .mieteFrei => ⟨"miete-frei", "Keine Genehmigung: Eine Miete ohne\nGrundbuch ist nicht erfasst.", .ende, "LWI40012922", lg `artErfasst⟩
   | .inland => ⟨"inland", "Keine Genehmigung. Die Staats-\nbürgerschaft weisen Sie nach.", .ende, "LWI40001342", lg `istAuslaender⟩
@@ -68,8 +79,11 @@ def Blatt.kasten : Blatt → Kasten
   | .genehmigung => ⟨"genehmigung", "Genehmigung des Magistrats nötig. Ohne\nsie ist der Erwerb nicht gültig und\nwird nicht eingetragen. Keine Frist.", .ende, "LWI40012922", lg `genehmigungNoetig⟩
   | .offen => ⟨"offen", "Offen: Beantragen Sie beim Magistrat\ndie Genehmigung oder die Bestätigung,\ndass keine nötig ist.", .ende, "LWI40012924", lg `genehmigungNoetig⟩
 
-def diagramm : Diagramm :=
-  zeichnen "Wien: Brauche ich eine Genehmigung?\nUnsicher? Beim Magistrat fragen, bevor Sie ins Grundbuch gehen." Blatt.kasten baum
+def wasDiagramm : Diagramm :=
+  zeichnen "Wien: Was bekommen Sie?\nUnsicher? Beim Magistrat fragen, bevor Sie ins Grundbuch gehen." Blatt.kasten wasBaum
+
+def personDiagramm : Diagramm :=
+  zeichnen "Wien: Wer sind Sie?\nUnsicher? Beim Magistrat fragen, bevor Sie ins Grundbuch gehen." Blatt.kasten auslFrage
 
 /-! ## Vergleich mit dem Modell -/
 
@@ -77,19 +91,21 @@ open Genehmigung (Art Ausnahmen Erwerber)
 
 /-- **Satz:** Der Baum sagt ‚Genehmigung‘ genau, wenn das Modell sie verlangt: Eigentum, Baurecht und Miete mit Grundbuch. -/
 theorem wien_wie_modell (ausl ausn buch : Bool) :
-    (auswerten { ausl := .ofBool ausl, nahe := .ofBool ausn } baum = .genehmigung ↔
+    (gesamt { ausl := .ofBool ausl, nahe := .ofBool ausn } = .genehmigung ↔
       Genehmigung.genehmigungNoetig true (.mensch (!ausl)) .eigentum ⟨ausn, .nein, .nein, false⟩ = .ja) ∧
-    (auswerten { was := .miete, miete := .ofBool buch, ausl := .ja, nahe := .ofBool ausn } baum = .genehmigung ↔
+    (gesamt { was := .miete, miete := .ofBool buch, ausl := .ja, nahe := .ofBool ausn } = .genehmigung ↔
       Genehmigung.genehmigungNoetig true (.mensch false) (if buch then .bestandGrundbuch else .bestandOhneGrundbuch) ⟨ausn, .nein, .nein, false⟩ = .ja) := by
   cases ausl <;> cases ausn <;> cases buch <;> decide
 
 theorem wien_jedes_blatt :
-    [({ was := .erben } : Lage), { was := .miete }, {}, { ausl := .ja, nahe := .ja }, { ausl := .ja }, { was := .unklar }].map (auswerten · baum) =
+    [({ was := .erben } : Lage), { was := .miete }, {}, { ausl := .ja, nahe := .ja }, { ausl := .ja }, { was := .unklar }].map gesamt =
     [.erben, .mieteFrei, .inland, .ausgenommen, .genehmigung, .offen] := by
   decide +kernel
 
 theorem wien_bilder :
-    diagramm.Wohlgeformt ∧ alleKnotenVerlinkt diagramm = true ∧ (diagramm.knoten.filter fun k => decide (k.art = .anfang)).map (·.id) = ["was"] := by
+    (wasDiagramm.Wohlgeformt ∧ personDiagramm.Wohlgeformt) ∧
+    (alleKnotenVerlinkt wasDiagramm && alleKnotenVerlinkt personDiagramm) = true ∧
+    [wasDiagramm, personDiagramm].map (fun d => (d.knoten.filter fun k => decide (k.art = .anfang)).map (·.id)) = [["was"], ["ausl"]] := by
   decide +kernel
 
 end AustrianLawLean.WrAGEG.DiagrammKauf

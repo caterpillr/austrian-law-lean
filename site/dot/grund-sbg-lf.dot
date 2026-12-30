@@ -1,0 +1,15 @@
+digraph "Salzburg: Welcher Grund?\nUnsicher? Antrag oder Anzeige binnen 3 Monaten." {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Salzburg: Welcher Grund?\nUnsicher? Antrag oder Anzeige binnen 3 Monaten."; labelloc=t; fontname="Helvetica";
+  "lf" [label="Ist der Grund land- oder\nforstwirtschaftlich (auch Hofgebäude)?", URL="docs/AustrianLawLean/SbgGVG/Genehmigung.html#AustrianLawLean.SbgGVG.Genehmigung.zustimmungspflicht", tooltip="Ist der Grund land- oder forstwirtschaftlich (auch Hofgebäude)?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40029593/LSB40029593.html", fillcolor="#dbe9f7"];
+  "lfausn" [label="Ausnahme? Ehegatten oder Partner,\nganzer Hof ungeteilt an Kinder oder\nVerwandte, alle Felder an diese (ohne\neigenen Betrieb), Agrarbehörde, Pacht an\nLandwirt, bis 1000 m² Ergänzung", URL="docs/AustrianLawLean/SbgGVG/Genehmigung.html#AustrianLawLean.SbgGVG.Genehmigung.zustimmungspflicht", tooltip="Ausnahme? Ehegatten oder Partner, ganzer Hof ungeteilt an Kinder oder Verwandte, alle Felder an diese (ohne eigenen Betrieb), Agrarbehörde, Pacht an Landwirt, bis 1000 m² Ergänzung", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40029593/LSB40029593.html", fillcolor="#f2f2f2"];
+  "lf-frei" [label="Keine Zustimmung nach § 7. Die Behörde\nkann das auf Antrag bescheinigen.", URL="docs/AustrianLawLean/SbgGVG/Genehmigung.html#AustrianLawLean.SbgGVG.Genehmigung.zustimmungspflicht", tooltip="Keine Zustimmung nach § 7. Die Behörde kann das auf Antrag bescheinigen.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40029593/LSB40029593.html", fillcolor="#d0d0d0", peripheries=2];
+  "lf-zust" [label="Zustimmung nötig. Antrag binnen 3\nMonaten ab Vertrag bei der Grundver-\nkehrsbehörde. Vorher nicht durchführen.", URL="docs/AustrianLawLean/SbgGVG/Genehmigung.html#AustrianLawLean.SbgGVG.Genehmigung.zustimmungspflicht", tooltip="Zustimmung nötig. Antrag binnen 3 Monaten ab Vertrag bei der Grundver- kehrsbehörde. Vorher nicht durchführen.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40029618/LSB40029618.html", fillcolor="#d0d0d0", peripheries=2];
+  "bauweiter" [label="Weiter mit dem Bild\n‚Bauland‘", URL="docs/AustrianLawLean/SbgGVG/Genehmigung.html#AustrianLawLean.SbgGVG.Genehmigung.zustimmungspflicht", tooltip="Weiter mit dem Bild ‚Bauland‘", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40029593/LSB40029593.html", fillcolor="#d0d0d0", peripheries=2];
+  "lf" -> "lfausn" [label="ja"];
+  "lfausn" -> "lf-frei" [label="ja"];
+  "lfausn" -> "lf-zust" [label="nein"];
+  "lf" -> "bauweiter" [label="nein"];
+}

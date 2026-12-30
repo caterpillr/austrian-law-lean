@@ -1,0 +1,49 @@
+# Grundstück in Burgenland: Brauche ich eine Genehmigung?
+
+[← Grund und Jagd](grund-diagramme.md)
+
+Wer im Burgenland Grund erwirbt, braucht je nach Grund und Person eine Genehmigung oder muss eine Erklärung abgeben. Die Regeln stehen im Burgenländischen Grundverkehrsgesetz 2007, vor allem in §§ 4 bis 12. Stand 30. Dezember 2026.
+
+## Bild 1: Was bekommen Sie?
+
+<!-- SVG:grund-bgl-was|Entscheidungsbaum Burgenland: Was bekommen Sie? -->
+
+## Bild 2: Wer sind Sie?
+
+<!-- SVG:grund-bgl-person|Entscheidungsbaum Burgenland: Wer sind Sie? -->
+
+## Bild 3: Welcher Grund ist es?
+
+<!-- SVG:grund-bgl-lf|Entscheidungsbaum Burgenland: Welcher Grund ist es? -->
+
+## Bild 4: Bauland
+
+<!-- SVG:grund-bgl-bau|Entscheidungsbaum Burgenland: Bauland -->
+
+<p class="hinweiszeile">Keine Rechtsauskunft (<a href="index.html#haftungsausschluss">Haftungsausschluss</a>). Im Zweifel fragen Sie die Grundverkehrsbehörde.</p>
+
+## Ausnahmen im Einzelnen
+
+| Wann | Ausnahme von | Was gilt |
+|---|---|---|
+| Ehegatten, eingetragene Partner, Lebensgefährten (seit 3 Jahren Haushalt), Eltern, Kinder und Verschwägerte in gerader Linie, Geschwister und ihre Partner, Wahl-, Stief- und Pflegekinder | Genehmigung, Erklärung und Ausländerregel | keine Genehmigung |
+| Onkel, Tanten, Neffen, Nichten | dasselbe | nur wenn jemand davon unmittelbar gesetzlicher Erbe ist |
+| Aufteilung nach Scheidung oder Trennung; Erwerb durch Miteigentümer | dasselbe | keine Genehmigung |
+| Öffentlicher Zweck (bestätigt), Liegenschaftsteilung | Genehmigung und Erklärung, nicht Ausländerregel | keine Genehmigung |
+| Agrarverfahren, Bergbau, bis 0,2 ha nur für Garten, bis 0,2 ha als Einheit mit gekauftem Baugrund | Genehmigung Land und Forst | keine Genehmigung |
+| Tourismusgebiet, Freizeitwohnsitz in den letzten 5 Jahren, soziale oder wirtschaftliche Gründe | Erklärung | keine Erklärung |
+
+## Was Sie wissen sollten
+
+* **Frist.** Antrag oder Erklärung binnen drei Monaten ab Vertrag (§§ 9, 28). Zu spät kostet bis 730 Euro (§ 32 Abs 2).
+* **Ohne Genehmigung.** Der Vertrag darf nicht durchgeführt und nicht eingetragen werden, Sie bleiben aber gebunden (§ 16). Wird sie versagt, ist der Vertrag rückwirkend unwirksam. Ebenso, wenn die Behörde davon erfährt und Sie nach ihrer Aufforderung vier Wochen verstreichen lassen.
+* **Ausländer.** Gleichgestellt sind EU-, EWR-Bürger und Schweizer im Rahmen ihrer Freiheiten und Staatsvertragsfälle. Sonst braucht auch Baugrund die Genehmigung.
+* **Auch betroffen** sind Anteile an Firmen und Stiftungen mit Land- oder Forstgrund und Pfandrechte für Nutzer (§ 4 Abs 1 Z 5 bis 7).
+
+## Nicht im Baum
+
+Ob die Genehmigung erteilt wird. Welche Gemeinden Vorbehaltsgemeinden sind, steht in einer Verordnung.
+
+## Was bewiesen ist
+
+Die [Sätze zum Baum](AustrianLawLean/BglGVG/DiagrammKauf.lean) vergleichen die Weichen der Bilder mit dem Modell: Pflicht für Land- und Forstgrund samt der Fünf-Hektar-Grenze für Pacht, Ausländerregel, Ausnahmen von der Erklärung und die Frist von drei Monaten. Nicht bewiesen ist, dass die Texte in den Kästen das Gesetz richtig wiedergeben.

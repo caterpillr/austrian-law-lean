@@ -1,0 +1,18 @@
+digraph "Steiermark: Bauland\nUnsicher? Antrag oder Erklärung binnen einem Monat." {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Steiermark: Bauland\nUnsicher? Antrag oder Erklärung binnen einem Monat."; labelloc=t; fontname="Helvetica";
+  "bau" [label="Ist es Bauland?", URL="docs/AustrianLawLean/StmkGVG/Bauland.html#AustrianLawLean.StmkGVG.Bauland.erklaerungspflicht16", tooltip="Ist es Bauland?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40031132/LST40031132.html", fillcolor="#dbe9f7"];
+  "zone" [label="Liegt es in einer Vorbehaltsgemeinde in\neiner Beschränkungszone für Zweit-\nwohnsitze (Gemeinde fragen)?", URL="docs/AustrianLawLean/StmkGVG/Bauland.html#AustrianLawLean.StmkGVG.Bauland.erklaerungspflicht16", tooltip="Liegt es in einer Vorbehaltsgemeinde in einer Beschränkungszone für Zweit- wohnsitze (Gemeinde fragen)?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40031130/LST40031130.html", fillcolor="#f2f2f2"];
+  "bauausn" [label="Ausnahme? Familie (wie oben), Gastgewerbe,\nöffentlicher Zweck, Teilung, Miteigentum,\nschon vor Festlegung Zweitwohnsitz", URL="docs/AustrianLawLean/StmkGVG/Bauland.html#AustrianLawLean.StmkGVG.Bauland.erklaerungspflicht16", tooltip="Ausnahme? Familie (wie oben), Gastgewerbe, öffentlicher Zweck, Teilung, Miteigentum, schon vor Festlegung Zweitwohnsitz", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40031134/LST40031134.html", fillcolor="#f2f2f2"];
+  "bau-frei" [label="Keine Erklärung. Die Behörde bestätigt\ndas auf Antrag (binnen einem Monat).", URL="docs/AustrianLawLean/StmkGVG/Bauland.html#AustrianLawLean.StmkGVG.Bauland.erklaerungspflicht16", tooltip="Keine Erklärung. Die Behörde bestätigt das auf Antrag (binnen einem Monat).", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40031134/LST40031134.html", fillcolor="#d0d0d0", peripheries=2];
+  "erklaerung" [label="Erklärung nötig, binnen einem Monat\nab Vertrag an die Grundverkehrsbehörde.", URL="docs/AustrianLawLean/StmkGVG/Bauland.html#AustrianLawLean.StmkGVG.Bauland.erklaerungspflicht16", tooltip="Erklärung nötig, binnen einem Monat ab Vertrag an die Grundverkehrsbehörde.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40031132/LST40031132.html", fillcolor="#d0d0d0", peripheries=2];
+  "ohne" [label="Keine Erklärung nach diesem Gesetz.", URL="docs/AustrianLawLean/StmkGVG/Bauland.html#AustrianLawLean.StmkGVG.Bauland.erklaerungspflicht16", tooltip="Keine Erklärung nach diesem Gesetz.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40031130/LST40031130.html", fillcolor="#d0d0d0", peripheries=2];
+  "bau" -> "zone" [label="ja"];
+  "zone" -> "bauausn" [label="ja"];
+  "bauausn" -> "bau-frei" [label="ja"];
+  "bauausn" -> "erklaerung" [label="nein"];
+  "zone" -> "ohne" [label="nein"];
+  "bau" -> "ohne" [label="nein"];
+}

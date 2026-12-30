@@ -1,0 +1,19 @@
+digraph "Tirol: Bauland\nUnsicher? Anzeige binnen 8 Wochen ab Vertrag." {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Tirol: Bauland\nUnsicher? Anzeige binnen 8 Wochen ab Vertrag."; labelloc=t; fontname="Helvetica";
+  "bau" [label="Ist es ein Baugrundstück?", URL="docs/AustrianLawLean/TGVG/Pflichten.html#AustrianLawLean.TGVG.Pflichten.erklaerung9Regel", tooltip="Ist es ein Baugrundstück?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40046998/LTI40046998.html", fillcolor="#dbe9f7"];
+  "unbebaut" [label="Ist es unbebaut?", URL="docs/AustrianLawLean/TGVG/Pflichten.html#AustrianLawLean.TGVG.Pflichten.erklaerung9Regel", tooltip="Ist es unbebaut?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40046998/LTI40046998.html", fillcolor="#f2f2f2"];
+  "erklausn" [label="Ausnahme? Familie bis zum 3. Grad (bei\nGrund, der ohne Erklärung erworben wurde,\noder innerhalb der Baufrist), Scheidungs-\naufteilung, Miteigentum, gesetzliche Erben", URL="docs/AustrianLawLean/TGVG/Pflichten.html#AustrianLawLean.TGVG.Pflichten.ausnahme10", tooltip="Ausnahme? Familie bis zum 3. Grad (bei Grund, der ohne Erklärung erworben wurde, oder innerhalb der Baufrist), Scheidungs- aufteilung, Miteigentum, gesetzliche Erben", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40038838/LTI40038838.html", fillcolor="#f2f2f2"];
+  "bau-frei" [label="Keine Erklärung nach § 9. Die Behörde\nbestätigt das auf Anzeige. In einer\nVorbehaltsgemeinde prüfen lassen.", URL="docs/AustrianLawLean/TGVG/Pflichten.html#AustrianLawLean.TGVG.Pflichten.ausnahme10", tooltip="Keine Erklärung nach § 9. Die Behörde bestätigt das auf Anzeige. In einer Vorbehaltsgemeinde prüfen lassen.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40038838/LTI40038838.html", fillcolor="#d0d0d0", peripheries=2];
+  "erklaerung" [label="Erklärung nötig: Sie bebauen innerhalb\nder Frist. Anzeige binnen 8 Wochen ab\nVertrag. In Vorbehaltsgemeinden auch:\nkein neuer Freizeitwohnsitz.", URL="docs/AustrianLawLean/TGVG/Pflichten.html#AustrianLawLean.TGVG.Pflichten.erklaerung9Regel", tooltip="Erklärung nötig: Sie bebauen innerhalb der Frist. Anzeige binnen 8 Wochen ab Vertrag. In Vorbehaltsgemeinden auch: kein neuer Freizeitwohnsitz.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40046998/LTI40046998.html", fillcolor="#d0d0d0", peripheries=2];
+  "vorbehaltweiter" [label="Weiter mit dem Bild\n‚Vorbehaltsgemeinde‘", URL="docs/AustrianLawLean/TGVG/Pflichten.html#AustrianLawLean.TGVG.Pflichten.erklaerung9Regel", tooltip="Weiter mit dem Bild ‚Vorbehaltsgemeinde‘", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40046998/LTI40046998.html", fillcolor="#d0d0d0", peripheries=2];
+  "ohne" [label="Für Österreicher keine Pflicht nach\ndiesem Gesetz.", URL="docs/AustrianLawLean/TGVG/Pflichten.html#AustrianLawLean.TGVG.Pflichten.genehmigung4", tooltip="Für Österreicher keine Pflicht nach diesem Gesetz.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40050725/LTI40050725.html", fillcolor="#d0d0d0", peripheries=2];
+  "bau" -> "unbebaut" [label="ja"];
+  "unbebaut" -> "erklausn" [label="ja"];
+  "erklausn" -> "bau-frei" [label="ja"];
+  "erklausn" -> "erklaerung" [label="nein"];
+  "unbebaut" -> "vorbehaltweiter" [label="nein"];
+  "bau" -> "ohne" [label="nein"];
+}

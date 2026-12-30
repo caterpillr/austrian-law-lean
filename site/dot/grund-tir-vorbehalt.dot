@@ -1,0 +1,14 @@
+digraph "Tirol: Vorbehaltsgemeinde\nUnsicher? Anzeige binnen 8 Wochen ab Vertrag." {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Tirol: Vorbehaltsgemeinde\nUnsicher? Anzeige binnen 8 Wochen ab Vertrag."; labelloc=t; fontname="Helvetica";
+  "vorbehalt" [label="Liegt es in einer Vorbehaltsgemeinde\n(Verordnung, Gemeinde fragen)?", URL="docs/AustrianLawLean/TGVG/Pflichten.html#AustrianLawLean.TGVG.Pflichten.erklaerung14aRegel", tooltip="Liegt es in einer Vorbehaltsgemeinde (Verordnung, Gemeinde fragen)?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40050733/LTI40050733.html", fillcolor="#dbe9f7"];
+  "freizeitausn" [label="Schon zulässiger Freizeitwohnsitz oder\nWidmung, die neue erlaubt, oder eine\nAusnahme (Familie, Scheidung,\nMiteigentum, gesetzliche Erben)?", URL="docs/AustrianLawLean/TGVG/Pflichten.html#AustrianLawLean.TGVG.Pflichten.erklaerung14aRegel", tooltip="Schon zulässiger Freizeitwohnsitz oder Widmung, die neue erlaubt, oder eine Ausnahme (Familie, Scheidung, Miteigentum, gesetzliche Erben)?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40050733/LTI40050733.html", fillcolor="#f2f2f2"];
+  "vorbehalt-frei" [label="Keine Erklärung nach diesem Gesetz.", URL="docs/AustrianLawLean/TGVG/Pflichten.html#AustrianLawLean.TGVG.Pflichten.erklaerung14aRegel", tooltip="Keine Erklärung nach diesem Gesetz.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40050733/LTI40050733.html", fillcolor="#d0d0d0", peripheries=2];
+  "vorbehalt-erkl" [label="Erklärung nötig: kein neuer Freizeit-\nwohnsitz. Anzeige binnen 8 Wochen ab\nVertrag bei der Grundverkehrsbehörde.", URL="docs/AustrianLawLean/TGVG/Pflichten.html#AustrianLawLean.TGVG.Pflichten.erklaerung14aRegel", tooltip="Erklärung nötig: kein neuer Freizeit- wohnsitz. Anzeige binnen 8 Wochen ab Vertrag bei der Grundverkehrsbehörde.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40050733/LTI40050733.html", fillcolor="#d0d0d0", peripheries=2];
+  "vorbehalt" -> "freizeitausn" [label="ja"];
+  "freizeitausn" -> "vorbehalt-frei" [label="ja"];
+  "freizeitausn" -> "vorbehalt-erkl" [label="nein"];
+  "vorbehalt" -> "vorbehalt-frei" [label="nein"];
+}

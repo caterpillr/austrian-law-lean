@@ -1,0 +1,17 @@
+digraph "Niederösterreich: Wer sind Sie?\nUnsicher? Antrag binnen 3 Monaten." {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Niederösterreich: Wer sind Sie?\nUnsicher? Antrag binnen 3 Monaten."; labelloc=t; fontname="Helvetica";
+  "ausl" [label="Sind Sie ausländisch und nicht\ngleichgestellt? (Gleichgestellt: EU, EWR\nund Staatsvertrag)", URL="docs/AustrianLawLean/NoeGVG/Auslaender.html#AustrianLawLean.NoeGVG.Auslaender.genehmigungNoetig", tooltip="Sind Sie ausländisch und nicht gleichgestellt? (Gleichgestellt: EU, EWR und Staatsvertrag)", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40012347/LNO40012347.html", fillcolor="#dbe9f7"];
+  "ausl18" [label="Erwerben Sie von Ehegatten oder\neingetragenem Partner (mindestens\n10 Jahre), Verwandten in gerader Linie,\nGeschwistern oder binnen 2 Jahren nach\nScheidung? (Adoption über 10 Jahre)", URL="docs/AustrianLawLean/NoeGVG/Verfahren.html#AustrianLawLean.NoeGVG.Verfahren.genehmigungsfrei18", tooltip="Erwerben Sie von Ehegatten oder eingetragenem Partner (mindestens 10 Jahre), Verwandten in gerader Linie, Geschwistern oder binnen 2 Jahren nach Scheidung? (Adoption über 10 Jahre)", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40041042/LNO40041042.html", fillcolor="#f2f2f2"];
+  "gemeinsam" [label="Kaufen Sie gemeinsam mit Ehegatten\noder Partner, der Österreicher oder\ngleichgestellt ist?", URL="docs/AustrianLawLean/NoeGVG/Verfahren.html#AustrianLawLean.NoeGVG.Verfahren.genehmigungsfrei18", tooltip="Kaufen Sie gemeinsam mit Ehegatten oder Partner, der Österreicher oder gleichgestellt ist?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40041042/LNO40041042.html", fillcolor="#f2f2f2"];
+  "weiter" [label="Weiter im zweiten Bild:\nIst es Land- oder Forstgrund?", URL="docs/AustrianLawLean/NoeGVG/Genehmigung.html#AustrianLawLean.NoeGVG.Genehmigung.genehmigungspflichtFestgestellt", tooltip="Weiter im zweiten Bild: Ist es Land- oder Forstgrund?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40041028/LNO40041028.html", fillcolor="#d0d0d0", peripheries=2];
+  "ausl-gen" [label="Genehmigung nötig. Antrag binnen\n3 Monaten ab Vertrag bei der\nGrundverkehrsbehörde. Bei Land- und\nForstgrund zusätzlich zweites Bild.", URL="docs/AustrianLawLean/NoeGVG/Auslaender.html#AustrianLawLean.NoeGVG.Auslaender.genehmigungNoetig", tooltip="Genehmigung nötig. Antrag binnen 3 Monaten ab Vertrag bei der Grundverkehrsbehörde. Bei Land- und Forstgrund zusätzlich zweites Bild.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40012347/LNO40012347.html", fillcolor="#d0d0d0", peripheries=2];
+  "ausl" -> "ausl18" [label="ja"];
+  "ausl18" -> "weiter" [label="ja"];
+  "ausl18" -> "gemeinsam" [label="nein"];
+  "gemeinsam" -> "weiter" [label="ja"];
+  "gemeinsam" -> "ausl-gen" [label="nein"];
+  "ausl" -> "weiter" [label="nein"];
+}

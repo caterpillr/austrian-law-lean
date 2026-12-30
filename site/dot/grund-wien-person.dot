@@ -1,0 +1,15 @@
+digraph "Wien: Wer sind Sie?\nUnsicher? Beim Magistrat fragen, bevor Sie ins Grundbuch gehen." {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Wien: Wer sind Sie?\nUnsicher? Beim Magistrat fragen, bevor Sie ins Grundbuch gehen."; labelloc=t; fontname="Helvetica";
+  "ausl" [label="Sind Sie Ausländer (nicht österreichische\nStaatsbürgerschaft), oder eine Firma oder\nein Verein, der überwiegend Ausländern\ngehört oder im Ausland sitzt?", URL="docs/AustrianLawLean/WrAGEG/Genehmigung.html#AustrianLawLean.WrAGEG.Genehmigung.istAuslaender", tooltip="Sind Sie Ausländer (nicht österreichische Staatsbürgerschaft), oder eine Firma oder ein Verein, der überwiegend Ausländern gehört oder im Ausland sitzt?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40001342/LWI40001342.html", fillcolor="#dbe9f7"];
+  "ausn" [label="Berechtigt aus EU- oder EWR-Freiheit\noder Staatsvertrag, gemeinsam mit\nösterreichischem Ehegatten oder Partner,\noder ein fremder Staat?", URL="docs/AustrianLawLean/WrAGEG/Genehmigung.html#AustrianLawLean.WrAGEG.Genehmigung.ausgenommen", tooltip="Berechtigt aus EU- oder EWR-Freiheit oder Staatsvertrag, gemeinsam mit österreichischem Ehegatten oder Partner, oder ein fremder Staat?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40012923/LWI40012923.html", fillcolor="#f2f2f2"];
+  "ausgenommen" [label="Keine Genehmigung. Für das Grundbuch\nstellt der Magistrat auf Verlangen\neine Negativbestätigung aus.", URL="docs/AustrianLawLean/WrAGEG/Genehmigung.html#AustrianLawLean.WrAGEG.Genehmigung.ausgenommen", tooltip="Keine Genehmigung. Für das Grundbuch stellt der Magistrat auf Verlangen eine Negativbestätigung aus.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40012924/LWI40012924.html", fillcolor="#d0d0d0", peripheries=2];
+  "genehmigung" [label="Genehmigung des Magistrats nötig. Ohne\nsie ist der Erwerb nicht gültig und\nwird nicht eingetragen. Keine Frist.", URL="docs/AustrianLawLean/WrAGEG/Genehmigung.html#AustrianLawLean.WrAGEG.Genehmigung.genehmigungNoetig", tooltip="Genehmigung des Magistrats nötig. Ohne sie ist der Erwerb nicht gültig und wird nicht eingetragen. Keine Frist.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40012922/LWI40012922.html", fillcolor="#d0d0d0", peripheries=2];
+  "inland" [label="Keine Genehmigung. Die Staats-\nbürgerschaft weisen Sie nach.", URL="docs/AustrianLawLean/WrAGEG/Genehmigung.html#AustrianLawLean.WrAGEG.Genehmigung.istAuslaender", tooltip="Keine Genehmigung. Die Staats- bürgerschaft weisen Sie nach.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40001342/LWI40001342.html", fillcolor="#d0d0d0", peripheries=2];
+  "ausl" -> "ausn" [label="ja"];
+  "ausn" -> "ausgenommen" [label="ja"];
+  "ausn" -> "genehmigung" [label="nein"];
+  "ausl" -> "inland" [label="nein"];
+}

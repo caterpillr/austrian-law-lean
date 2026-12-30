@@ -8,6 +8,15 @@ import AustrianLawLean.ZPO.DiagrammAblauf
 import AustrianLawLean.ZPO.DiagrammVerfahrensgang
 import AustrianLawLean.ZPO.DiagrammVerweise
 import AustrianLawLean.ZPO.DiagrammWiedereinsetzung
+import AustrianLawLean.BglGVG.DiagrammKauf
+import AustrianLawLean.NoeGVG.DiagrammKauf
+import AustrianLawLean.OoeGVG.DiagrammKauf
+import AustrianLawLean.KGVG.DiagrammKauf
+import AustrianLawLean.SbgGVG.DiagrammKauf
+import AustrianLawLean.StmkGVG.DiagrammKauf
+import AustrianLawLean.TGVG.DiagrammKauf
+import AustrianLawLean.VGVG.DiagrammKauf
+import AustrianLawLean.WrAGEG.DiagrammKauf
 import AustrianLawLean.SPG.DiagrammAusweis
 import AustrianLawLean.ORFBeitrG.DiagrammBeitrag
 import AustrianLawLean.KFG.DiagrammAutoimport
@@ -631,6 +640,44 @@ def beispiele : List (String × Diagramm) :=
     ("orf-beitrag", AustrianLawLean.ORFBeitrG.DiagrammBeitrag.pflichtDiagramm),
     ("orf-beitrag-befreiung", AustrianLawLean.ORFBeitrG.DiagrammBeitrag.befreiungDiagramm),
     ("orf-beitrag-zahlen", AustrianLawLean.ORFBeitrG.DiagrammBeitrag.zahlungDiagramm),
+    ("grund-bgl-was", AustrianLawLean.BglGVG.DiagrammKauf.wasDiagramm),
+    ("grund-bgl-person", AustrianLawLean.BglGVG.DiagrammKauf.personDiagramm),
+    ("grund-bgl-lf", AustrianLawLean.BglGVG.DiagrammKauf.lfDiagramm),
+    ("grund-bgl-bau", AustrianLawLean.BglGVG.DiagrammKauf.bauDiagramm),
+    ("grund-noe-was", AustrianLawLean.NoeGVG.DiagrammKauf.wasDiagramm),
+    ("grund-noe-person", AustrianLawLean.NoeGVG.DiagrammKauf.personDiagramm),
+    ("grund-noe-lf", AustrianLawLean.NoeGVG.DiagrammKauf.lfDiagramm),
+    ("grund-ooe-was", AustrianLawLean.OoeGVG.DiagrammKauf.wasDiagramm),
+    ("grund-ooe-miete", AustrianLawLean.OoeGVG.DiagrammKauf.mieteDiagramm),
+    ("grund-ooe-person", AustrianLawLean.OoeGVG.DiagrammKauf.personDiagramm),
+    ("grund-ooe-lf", AustrianLawLean.OoeGVG.DiagrammKauf.lfDiagramm),
+    ("grund-ooe-bau", AustrianLawLean.OoeGVG.DiagrammKauf.bauDiagramm),
+    ("grund-ktn-was", AustrianLawLean.KGVG.DiagrammKauf.wasDiagramm),
+    ("grund-ktn-person", AustrianLawLean.KGVG.DiagrammKauf.personDiagramm),
+    ("grund-ktn-lf", AustrianLawLean.KGVG.DiagrammKauf.lfDiagramm),
+    ("grund-sbg-was", AustrianLawLean.SbgGVG.DiagrammKauf.wasDiagramm),
+    ("grund-sbg-person", AustrianLawLean.SbgGVG.DiagrammKauf.personDiagramm),
+    ("grund-sbg-erben", AustrianLawLean.SbgGVG.DiagrammKauf.erbDiagramm),
+    ("grund-sbg-lf", AustrianLawLean.SbgGVG.DiagrammKauf.lfDiagramm),
+    ("grund-sbg-bau", AustrianLawLean.SbgGVG.DiagrammKauf.bauDiagramm),
+    ("grund-stmk-was", AustrianLawLean.StmkGVG.DiagrammKauf.wasDiagramm),
+    ("grund-stmk-person", AustrianLawLean.StmkGVG.DiagrammKauf.personDiagramm),
+    ("grund-stmk-erben", AustrianLawLean.StmkGVG.DiagrammKauf.erbDiagramm),
+    ("grund-stmk-lf", AustrianLawLean.StmkGVG.DiagrammKauf.lfDiagramm),
+    ("grund-stmk-bau", AustrianLawLean.StmkGVG.DiagrammKauf.bauDiagramm),
+    ("grund-tir-was", AustrianLawLean.TGVG.DiagrammKauf.wasDiagramm),
+    ("grund-tir-person", AustrianLawLean.TGVG.DiagrammKauf.personDiagramm),
+    ("grund-tir-erben", AustrianLawLean.TGVG.DiagrammKauf.erbDiagramm),
+    ("grund-tir-lf", AustrianLawLean.TGVG.DiagrammKauf.lfDiagramm),
+    ("grund-tir-bau", AustrianLawLean.TGVG.DiagrammKauf.bauDiagramm),
+    ("grund-tir-vorbehalt", AustrianLawLean.TGVG.DiagrammKauf.vorbehaltDiagramm),
+    ("grund-vbg-was", AustrianLawLean.VGVG.DiagrammKauf.wasDiagramm),
+    ("grund-vbg-person", AustrianLawLean.VGVG.DiagrammKauf.personDiagramm),
+    ("grund-vbg-erben", AustrianLawLean.VGVG.DiagrammKauf.erbDiagramm),
+    ("grund-vbg-lf", AustrianLawLean.VGVG.DiagrammKauf.lfDiagramm),
+    ("grund-vbg-bau", AustrianLawLean.VGVG.DiagrammKauf.bauDiagramm),
+    ("grund-wien-was", AustrianLawLean.WrAGEG.DiagrammKauf.wasDiagramm),
+    ("grund-wien-person", AustrianLawLean.WrAGEG.DiagrammKauf.personDiagramm),
     ("gericht-welches", Gerichte.Diagramm.gerichtDiagramm) ]
 
 def main (args : List String) : IO Unit := do

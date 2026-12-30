@@ -1,0 +1,21 @@
+digraph "Oberösterreich: Bauland\nUnsicher? Antrag binnen 4 Wochen." {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Oberösterreich: Bauland\nUnsicher? Antrag binnen 4 Wochen."; labelloc=t; fontname="Helvetica";
+  "bau" [label="Ist es ein Baugrundstück?", URL="docs/AustrianLawLean/OoeGVG/Genehmigung.html#AustrianLawLean.OoeGVG.Genehmigung.betroffenFestgestellt", tooltip="Ist es ein Baugrundstück?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40003919/LOO40003919.html", fillcolor="#dbe9f7"];
+  "vorbehalt" [label="Liegt es in einem Vorbehaltsgebiet\n(Verordnung, Gemeinde fragen)?", URL="docs/AustrianLawLean/OoeGVG/Genehmigung.html#AustrianLawLean.OoeGVG.Genehmigung.betroffenFestgestellt", tooltip="Liegt es in einem Vorbehaltsgebiet (Verordnung, Gemeinde fragen)?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40003919/LOO40003919.html", fillcolor="#f2f2f2"];
+  "freizeit" [label="Wollen Sie es als Freizeitwohnsitz\nnutzen?", URL="docs/AustrianLawLean/OoeGVG/Genehmigung.html#AustrianLawLean.OoeGVG.Genehmigung.betroffenFestgestellt", tooltip="Wollen Sie es als Freizeitwohnsitz nutzen?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40003919/LOO40003919.html", fillcolor="#f2f2f2"];
+  "fzausn" [label="Ausnahme? Widmung Zweitwohnungsgebiet,\nnahe Angehörige (beim Eigentum: Vor-\ngänger seit 10 Jahren Eigentümer), oder\nletzte 5 Jahre nur Freizeitwohnsitz", URL="docs/AustrianLawLean/OoeGVG/Genehmigung.html#AustrianLawLean.OoeGVG.Genehmigung.ausnahmeFreizeitFestgestellt", tooltip="Ausnahme? Widmung Zweitwohnungsgebiet, nahe Angehörige (beim Eigentum: Vor- gänger seit 10 Jahren Eigentümer), oder letzte 5 Jahre nur Freizeitwohnsitz", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40003919/LOO40003919.html", fillcolor="#f2f2f2"];
+  "fz-frei" [label="Ausnahme vom Verbot. Fürs Grundbuch\neine Erklärung oder Bestätigung, dass\nder Erwerb frei ist.", URL="docs/AustrianLawLean/OoeGVG/Genehmigung.html#AustrianLawLean.OoeGVG.Genehmigung.ausnahmeFreizeitFestgestellt", tooltip="Ausnahme vom Verbot. Fürs Grundbuch eine Erklärung oder Bestätigung, dass der Erwerb frei ist.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40003919/LOO40003919.html", fillcolor="#d0d0d0", peripheries=2];
+  "fz-verbot" [label="Freizeitwohnsitz dort grundsätzlich\nunzulässig. Genehmigung nur, wenn die\nGründe des Verbots dort fehlen.\nAntrag binnen 4 Wochen.", URL="docs/AustrianLawLean/OoeGVG/Genehmigung.html#AustrianLawLean.OoeGVG.Genehmigung.freizeitErgebnis", tooltip="Freizeitwohnsitz dort grundsätzlich unzulässig. Genehmigung nur, wenn die Gründe des Verbots dort fehlen. Antrag binnen 4 Wochen.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40003919/LOO40003919.html", fillcolor="#d0d0d0", peripheries=2];
+  "ohne" [label="Keine Genehmigung. Fürs Grundbuch\nbraucht es eine Erklärung oder\nBestätigung, dass der Erwerb frei ist.", URL="docs/AustrianLawLean/OoeGVG/Genehmigung.html#AustrianLawLean.OoeGVG.Genehmigung.betroffenFestgestellt", tooltip="Keine Genehmigung. Fürs Grundbuch braucht es eine Erklärung oder Bestätigung, dass der Erwerb frei ist.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40003919/LOO40003919.html", fillcolor="#d0d0d0", peripheries=2];
+  "bau" -> "vorbehalt" [label="ja"];
+  "vorbehalt" -> "freizeit" [label="ja"];
+  "freizeit" -> "fzausn" [label="ja"];
+  "fzausn" -> "fz-frei" [label="ja"];
+  "fzausn" -> "fz-verbot" [label="nein"];
+  "freizeit" -> "ohne" [label="nein"];
+  "vorbehalt" -> "ohne" [label="nein"];
+  "bau" -> "ohne" [label="nein"];
+}

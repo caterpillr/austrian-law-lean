@@ -1,0 +1,15 @@
+digraph "Vorarlberg: Bauland\nUnsicher? Antrag oder Erklärung binnen 3 Monaten." {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Vorarlberg: Bauland\nUnsicher? Antrag oder Erklärung binnen 3 Monaten."; labelloc=t; fontname="Helvetica";
+  "bau" [label="Ist es ein unbebautes Grundstück,\ndas als Baufläche gewidmet ist?", URL="docs/AustrianLawLean/VGVG/Genehmigung.html#AustrianLawLean.VGVG.Genehmigung.erklaerungspflicht6a", tooltip="Ist es ein unbebautes Grundstück, das als Baufläche gewidmet ist?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40037574/LVB40037574.html", fillcolor="#dbe9f7"];
+  "bauausn" [label="Ausnahme? Familie und andere § 9, bis\n800 m² (einmal je Mensch), bis 3000 m²\nneben eigenem Betrieb (einmal je Ort),\nTausch oder Teilung erklärungsfreier\nGründe, nicht bebaubar", URL="docs/AustrianLawLean/VGVG/Genehmigung.html#AustrianLawLean.VGVG.Genehmigung.erklaerungspflicht6a", tooltip="Ausnahme? Familie und andere § 9, bis 800 m² (einmal je Mensch), bis 3000 m² neben eigenem Betrieb (einmal je Ort), Tausch oder Teilung erklärungsfreier Gründe, nicht bebaubar", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40037574/LVB40037574.html", fillcolor="#f2f2f2"];
+  "bauland-frei" [label="Keine Erklärung nötig. Fürs Grundbuch\neine Bestätigung der Behörde, dass\nkeine nötig ist.", URL="docs/AustrianLawLean/VGVG/Genehmigung.html#AustrianLawLean.VGVG.Genehmigung.erklaerungspflicht6a", tooltip="Keine Erklärung nötig. Fürs Grundbuch eine Bestätigung der Behörde, dass keine nötig ist.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40037574/LVB40037574.html", fillcolor="#d0d0d0", peripheries=2];
+  "erklaerung" [label="Schriftliche Erklärung binnen 3 Monaten\nan die Grundverkehrs-Landeskommission:\nBebauung binnen 10 Jahren.", URL="docs/AustrianLawLean/VGVG/Genehmigung.html#AustrianLawLean.VGVG.Genehmigung.erklaerungspflicht6a", tooltip="Schriftliche Erklärung binnen 3 Monaten an die Grundverkehrs-Landeskommission: Bebauung binnen 10 Jahren.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40037574/LVB40037574.html", fillcolor="#d0d0d0", peripheries=2];
+  "ohne" [label="Keine Genehmigung und keine Erklärung\nnach diesem Gesetz. Fürs Grundbuch\nbei Bauland den Nachweis „bebaut“.", URL="docs/AustrianLawLean/VGVG/Genehmigung.html#AustrianLawLean.VGVG.Genehmigung.erklaerungspflicht6a", tooltip="Keine Genehmigung und keine Erklärung nach diesem Gesetz. Fürs Grundbuch bei Bauland den Nachweis „bebaut“.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40037574/LVB40037574.html", fillcolor="#d0d0d0", peripheries=2];
+  "bau" -> "bauausn" [label="ja"];
+  "bauausn" -> "bauland-frei" [label="ja"];
+  "bauausn" -> "erklaerung" [label="nein"];
+  "bau" -> "ohne" [label="nein"];
+}

@@ -1,0 +1,17 @@
+digraph "Kärnten: Wer sind Sie?\nUnsicher? Antrag binnen 4 Wochen." {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Kärnten: Wer sind Sie?\nUnsicher? Antrag binnen 4 Wochen."; labelloc=t; fontname="Helvetica";
+  "ausl" [label="Sind Sie Ausländer und nicht\ngleichgestellt? (Gleichgestellt: EU,\nEWR, Staatsvertrag)", URL="docs/AustrianLawLean/KGVG/Auslaender.html#AustrianLawLean.KGVG.Auslaender.gleichgestellt", tooltip="Sind Sie Ausländer und nicht gleichgestellt? (Gleichgestellt: EU, EWR, Staatsvertrag)", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40004066/LKT40004066.html", fillcolor="#dbe9f7"];
+  "auslausn" [label="Ausnahme? Von Ehegatten, Partner, gerader\nLinie, Geschwistern oder Wahlkind;\nMiteigentum; Vergrößerung bis 500 m²;\nAgrar- oder Teilungsverfahren?", URL="docs/AustrianLawLean/KGVG/Auslaender.html#AustrianLawLean.KGVG.Auslaender.ausnahme", tooltip="Ausnahme? Von Ehegatten, Partner, gerader Linie, Geschwistern oder Wahlkind; Miteigentum; Vergrößerung bis 500 m²; Agrar- oder Teilungsverfahren?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40007467/LKT40007467.html", fillcolor="#f2f2f2"];
+  "gemeinsam" [label="Gemeinsam mit Ehegatten oder Partner,\nder Österreicher oder gleichgestellt ist\nund mindestens die Hälfte erwirbt?", URL="docs/AustrianLawLean/KGVG/Auslaender.html#AustrianLawLean.KGVG.Auslaender.ausnahme", tooltip="Gemeinsam mit Ehegatten oder Partner, der Österreicher oder gleichgestellt ist und mindestens die Hälfte erwirbt?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40007467/LKT40007467.html", fillcolor="#f2f2f2"];
+  "weiter" [label="Weiter im zweiten Bild:\nIst es Land- oder Forstgrund?", URL="docs/AustrianLawLean/KGVG/Genehmigung.html#AustrianLawLean.KGVG.Genehmigung.genehmigungspflichtFestgestellt", tooltip="Weiter im zweiten Bild: Ist es Land- oder Forstgrund?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40015102/LKT40015102.html", fillcolor="#d0d0d0", peripheries=2];
+  "ausl-gen" [label="Genehmigung nötig (Bezirksverwaltungs-\nbehörde). Antrag binnen 4 Wochen ab\nVertrag. Bei Land- und Forstgrund\nzusätzlich das zweite Bild.", URL="docs/AustrianLawLean/KGVG/Auslaender.html#AustrianLawLean.KGVG.Auslaender.genehmigungNoetig", tooltip="Genehmigung nötig (Bezirksverwaltungs- behörde). Antrag binnen 4 Wochen ab Vertrag. Bei Land- und Forstgrund zusätzlich das zweite Bild.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40007467/LKT40007467.html", fillcolor="#d0d0d0", peripheries=2];
+  "ausl" -> "auslausn" [label="ja"];
+  "auslausn" -> "weiter" [label="ja"];
+  "auslausn" -> "gemeinsam" [label="nein"];
+  "gemeinsam" -> "weiter" [label="ja"];
+  "gemeinsam" -> "ausl-gen" [label="nein"];
+  "ausl" -> "weiter" [label="nein"];
+}

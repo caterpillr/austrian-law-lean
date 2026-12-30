@@ -40,6 +40,7 @@ open Grundlagen.Entscheidungsbaum
 open Grundlagen.Grunderwerb
 
 inductive Blatt where
+  | person
   | weiter
   | erben
   | mieteFrei
@@ -61,12 +62,12 @@ def auslFrage : Baum Lage Blatt :=
         (.blatt .weiter) (.blatt .auslGenehmigung)))
     (.blatt .weiter)
 
-def erstBaum : Baum Lage Blatt :=
-  wasFrage "LNO40041028" (lg `Art) auslFrage auslFrage
-    (.fragen2 "miete" "Pachten Sie mehr als 2 ha Land- oder\nForstfläche, oder bekommen Sie (als\nausländische Person) eine Stellung wie\nein Eigentümer?" Lage.miete "LNO40041029" (lg `ausnahmeFestgestellt) .offen auslFrage (.blatt .mieteFrei))
+def wasBaum : Baum Lage Blatt :=
+  wasFrage "LNO40041028" (lg `Art) (.blatt .person) (.blatt .person)
+    (.fragen2 "miete" "Pachten Sie mehr als 2 ha Land- oder\nForstfläche, oder bekommen Sie (als\nausländische Person) eine Stellung wie\nein Eigentümer?" Lage.miete "LNO40041029" (lg `ausnahmeFestgestellt) .offen (.blatt .person) (.blatt .mieteFrei))
     (.blatt .erben) (.blatt .offen)
 
-def zweitBaum : Baum Lage Blatt :=
+def lfBaum : Baum Lage Blatt :=
   .fragen2 "lf" "Ist der Grund land- oder\nforstwirtschaftlich (auch Hofgebäude)?" Lage.lf "LNO40041028" (lg `genehmigungspflichtFestgestellt) .offen
     (.fragen2 "familie" "Von Ehegatten, Partner, gerader Linie,\nGeschwistern (auch deren Partner),\nOnkel oder Tante und Neffe oder Nichte,\noder binnen 2 Jahren nach Scheidung?" Lage.nahe "LNO40041029" (lg `ausnahmeFestgestellt) .offen
       (.blatt .lfFrei)
@@ -74,18 +75,27 @@ def zweitBaum : Baum Lage Blatt :=
         (.blatt .lfFrei) (.blatt .lfGenehmigung)))
     (.blatt .ohne)
 
+/-- Das Bild zum Grund. -/
+def grund (l : Lage) : Blatt := auswerten l lfBaum
+
+/-- Alle Bilder hintereinander. -/
 def gesamt (l : Lage) : Blatt :=
-  match auswerten l erstBaum with
-  | .weiter => auswerten l zweitBaum
+  match auswerten l wasBaum with
+  | .person =>
+    match auswerten l auslFrage with
+    | .weiter => grund l
+    | b => b
   | b => b
 
 def Blatt.folge : Blatt → Folge
+  | .person => .offen
   | .weiter => .offen
   | .erben | .mieteFrei | .lfFrei | .ohne => .keine
   | .auslGenehmigung | .lfGenehmigung => .genehmigung
   | .offen => .offen
 
 def Blatt.kasten : Blatt → Kasten
+  | .person => ⟨"person", "Weiter mit dem Bild\n‚Wer sind Sie?‘", .ende, "LNO40041028", lg `genehmigungspflichtFestgestellt⟩
   | .weiter => ⟨"weiter", "Weiter im zweiten Bild:\nIst es Land- oder Forstgrund?", .ende, "LNO40041028", lg `genehmigungspflichtFestgestellt⟩
   | .erben => ⟨"erben", "Keine Genehmigung nach diesem\nGesetz: Es regelt Geschäfte unter\nLebenden.", .ende, "LNO40041028", lg `genehmigungspflichtFestgestellt⟩
   | .mieteFrei => ⟨"miete-frei", "Keine Genehmigung nach diesem\nGesetz für diese Miete oder Pacht.", .ende, "LNO40041029", lg `ausnahmeFestgestellt⟩
@@ -95,11 +105,14 @@ def Blatt.kasten : Blatt → Kasten
   | .ohne => ⟨"ohne", "Kein Land- und Forstgrund: keine\nweitere Genehmigung nach diesem\nGesetz.", .ende, "LNO40041028", lg `genehmigungspflichtFestgestellt⟩
   | .offen => ⟨"offen", "Offen: Bringen Sie den Antrag binnen\n3 Monaten ab Vertrag bei der\nGrundverkehrsbehörde ein.", .ende, "LNO40088270", lv `antragRechtzeitig⟩
 
-def erstDiagramm : Diagramm :=
-  zeichnen "Niederösterreich: Was erwerben Sie, und wer sind Sie?\nUnsicher? Fragen Sie die Grundverkehrsbehörde, Antrag binnen 3 Monaten." Blatt.kasten erstBaum
+def wasDiagramm : Diagramm :=
+  zeichnen "Niederösterreich: Was bekommen Sie?\nUnsicher? Antrag binnen 3 Monaten." Blatt.kasten wasBaum
 
-def zweitDiagramm : Diagramm :=
-  zeichnen "Niederösterreich: Land- und Forstgrund\nUnsicher? Antrag binnen 3 Monaten ab Vertrag." Blatt.kasten zweitBaum
+def personDiagramm : Diagramm :=
+  zeichnen "Niederösterreich: Wer sind Sie?\nUnsicher? Antrag binnen 3 Monaten." Blatt.kasten auslFrage
+
+def lfDiagramm : Diagramm :=
+  zeichnen "Niederösterreich: Land- und Forstgrund\nUnsicher? Antrag binnen 3 Monaten ab Vertrag." Blatt.kasten lfBaum
 
 /-! ## Vergleich mit dem Modell -/
 
@@ -112,8 +125,8 @@ def geschaeft (art : Art) (lf familie sonst : Bool) : Rechtsgeschaeft :=
 /-- **Satz:** Das zweite Bild sagt ‚Genehmigung‘ genau dann, wenn das Modell die Genehmigungspflicht feststellt. -/
 theorem noe_land_wie_modell (lf familie sonst : Bool) :
     let l : Lage := { lf := .ofBool lf, nahe := .ofBool familie, sonst := .ofBool sonst }
-    (auswerten l zweitBaum = .lfGenehmigung ↔ Genehmigung.genehmigungspflichtFestgestellt (geschaeft .eigentum lf familie sonst) = true) ∧
-    (auswerten l zweitBaum = .lfGenehmigung ↔ Genehmigung.genehmigungspflichtFestgestellt (geschaeft .nutzung lf familie sonst) = true) := by
+    (grund l = .lfGenehmigung ↔ Genehmigung.genehmigungspflichtFestgestellt (geschaeft .eigentum lf familie sonst) = true) ∧
+    (grund l = .lfGenehmigung ↔ Genehmigung.genehmigungspflichtFestgestellt (geschaeft .nutzung lf familie sonst) = true) := by
   cases lf <;> cases familie <;> cases sonst <;> decide
 
 /-- **Satz:** Die Flächengrenzen: Eigentum ab 3001 m², Pacht ab über 2 ha. -/
@@ -128,14 +141,14 @@ theorem noe_grenzen :
 /-- **Satz:** Die Ausländer-Weichen folgen `genehmigungNoetig` (Eigentum, keine Gleichstellung). -/
 theorem noe_ausl_wie_modell (nahe gem : Bool) :
     let l : Lage := { ausl := .ja, nahe := .ofBool nahe, gemeinsam := .ofBool gem }
-    (auswerten l erstBaum = .auslGenehmigung ↔
+    (gesamt l = .auslGenehmigung ↔
       Auslaender.genehmigungNoetig ⟨2026, 12, 30⟩ (.mensch false) ⟨.nein, .nein, false, false⟩ .eigentum .nein
         ⟨gem, none, nahe, none, ⟨2026, 12, 30⟩, false, false, false⟩ = some .ja) := by
   cases nahe <;> cases gem <;> decide +kernel
 
 /-- **Satz:** Bei Erbschaft und Vermächtnis endet das erste Bild ohne Pflicht. -/
 theorem noe_erben (l : Lage) (h : l.was = .erben) : gesamt l = .erben ∧ (gesamt l).folge = .keine := by
-  have e : auswerten l erstBaum = .erben := by rw [erstBaum, wasFrage_wert, h]; rfl
+  have e : auswerten l wasBaum = .erben := by rw [wasBaum, wasFrage_wert, h]; rfl
   have g : gesamt l = .erben := by unfold gesamt; rw [e]
   exact ⟨g, by rw [g]; rfl⟩
 
@@ -156,9 +169,9 @@ theorem noe_jedes_blatt :
   decide +kernel
 
 theorem noe_bilder :
-    (erstDiagramm.Wohlgeformt ∧ zweitDiagramm.Wohlgeformt) ∧
-    (alleKnotenVerlinkt erstDiagramm && alleKnotenVerlinkt zweitDiagramm) = true ∧
-    ((erstDiagramm.knoten.filter fun k => decide (k.art = .anfang)).map (·.id), (zweitDiagramm.knoten.filter fun k => decide (k.art = .anfang)).map (·.id)) = (["was"], ["lf"]) := by
+    (wasDiagramm.Wohlgeformt ∧ personDiagramm.Wohlgeformt ∧ lfDiagramm.Wohlgeformt) ∧
+    (alleKnotenVerlinkt wasDiagramm && alleKnotenVerlinkt personDiagramm && alleKnotenVerlinkt lfDiagramm) = true ∧
+    [wasDiagramm, personDiagramm, lfDiagramm].map (fun d => (d.knoten.filter fun k => decide (k.art = .anfang)).map (·.id)) = [["was"], ["ausl"], ["lf"]] := by
   decide +kernel
 
 end AustrianLawLean.NoeGVG.DiagrammKauf

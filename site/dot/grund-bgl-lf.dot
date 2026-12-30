@@ -1,0 +1,15 @@
+digraph "Burgenland: Welcher Grund?\nUnsicher? Antrag oder Erklärung binnen 3 Monaten ab Vertrag." {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Burgenland: Welcher Grund?\nUnsicher? Antrag oder Erklärung binnen 3 Monaten ab Vertrag."; labelloc=t; fontname="Helvetica";
+  "lf" [label="Ist der Grund land- oder\nforstwirtschaftlich?", URL="docs/AustrianLawLean/BglGVG/Genehmigung.html#AustrianLawLean.BglGVG.Genehmigung.genehmigungspflichtFestgestellt", tooltip="Ist der Grund land- oder forstwirtschaftlich?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40007697/LBG40007697.html", fillcolor="#dbe9f7"];
+  "lfausn" [label="Gilt eine Ausnahme? Familie (Liste\nunter dem Bild), Scheidung, öffentlicher\nZweck (bestätigt), Agrarverfahren,\nLiegenschaftsteilung, Bergbau,\nMiteigentum, bis 0,2 ha Garten oder\nneben gekauftem Baugrund", URL="docs/AustrianLawLean/BglGVG/Genehmigung.html#AustrianLawLean.BglGVG.Genehmigung.ausnahmeFestgestellt", tooltip="Gilt eine Ausnahme? Familie (Liste unter dem Bild), Scheidung, öffentlicher Zweck (bestätigt), Agrarverfahren, Liegenschaftsteilung, Bergbau, Miteigentum, bis 0,2 ha Garten oder neben gekauftem Baugrund", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40016162/LBG40016162.html", fillcolor="#f2f2f2"];
+  "lf-frei" [label="Keine Genehmigung. Bestätigung\n(Negativbestätigung) auf Antrag bei\nder Grundverkehrsbehörde.", URL="docs/AustrianLawLean/BglGVG/Genehmigung.html#AustrianLawLean.BglGVG.Genehmigung.ausnahmeFestgestellt", tooltip="Keine Genehmigung. Bestätigung (Negativbestätigung) auf Antrag bei der Grundverkehrsbehörde.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40016162/LBG40016162.html", fillcolor="#d0d0d0", peripheries=2];
+  "lf-gen" [label="Genehmigung nötig. Antrag binnen\n3 Monaten ab Vertrag bei der\nGrundverkehrsbehörde. Vorher darf\nnicht eingetragen werden.", URL="docs/AustrianLawLean/BglGVG/Genehmigung.html#AustrianLawLean.BglGVG.Genehmigung.genehmigungspflichtFestgestellt", tooltip="Genehmigung nötig. Antrag binnen 3 Monaten ab Vertrag bei der Grundverkehrsbehörde. Vorher darf nicht eingetragen werden.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40007697/LBG40007697.html", fillcolor="#d0d0d0", peripheries=2];
+  "bauweiter" [label="Weiter mit dem Bild\n‚Bauland‘", URL="docs/AustrianLawLean/BglGVG/Genehmigung.html#AustrianLawLean.BglGVG.Genehmigung.genehmigungspflichtFestgestellt", tooltip="Weiter mit dem Bild ‚Bauland‘", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40007697/LBG40007697.html", fillcolor="#d0d0d0", peripheries=2];
+  "lf" -> "lfausn" [label="ja"];
+  "lfausn" -> "lf-frei" [label="ja"];
+  "lfausn" -> "lf-gen" [label="nein"];
+  "lf" -> "bauweiter" [label="nein"];
+}

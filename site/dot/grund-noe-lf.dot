@@ -1,0 +1,18 @@
+digraph "Niederösterreich: Land- und Forstgrund\nUnsicher? Antrag binnen 3 Monaten ab Vertrag." {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Niederösterreich: Land- und Forstgrund\nUnsicher? Antrag binnen 3 Monaten ab Vertrag."; labelloc=t; fontname="Helvetica";
+  "lf" [label="Ist der Grund land- oder\nforstwirtschaftlich (auch Hofgebäude)?", URL="docs/AustrianLawLean/NoeGVG/Genehmigung.html#AustrianLawLean.NoeGVG.Genehmigung.genehmigungspflichtFestgestellt", tooltip="Ist der Grund land- oder forstwirtschaftlich (auch Hofgebäude)?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40041028/LNO40041028.html", fillcolor="#dbe9f7"];
+  "familie" [label="Von Ehegatten, Partner, gerader Linie,\nGeschwistern (auch deren Partner),\nOnkel oder Tante und Neffe oder Nichte,\noder binnen 2 Jahren nach Scheidung?", URL="docs/AustrianLawLean/NoeGVG/Genehmigung.html#AustrianLawLean.NoeGVG.Genehmigung.ausnahmeFestgestellt", tooltip="Von Ehegatten, Partner, gerader Linie, Geschwistern (auch deren Partner), Onkel oder Tante und Neffe oder Nichte, oder binnen 2 Jahren nach Scheidung?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40041029/LNO40041029.html", fillcolor="#f2f2f2"];
+  "sonst" [label="Andere Ausnahme? Miteigentum aufheben,\nbestätigter öffentlicher Zweck, Agrar-\nbehörde, Liegenschaftsteilung, nur Weg-\nund Leitungsrechte, Eigentum bis\n3000 m² (Weinbau 1000 m²), Pacht bis 2 ha", URL="docs/AustrianLawLean/NoeGVG/Genehmigung.html#AustrianLawLean.NoeGVG.Genehmigung.ausnahmeFestgestellt", tooltip="Andere Ausnahme? Miteigentum aufheben, bestätigter öffentlicher Zweck, Agrar- behörde, Liegenschaftsteilung, nur Weg- und Leitungsrechte, Eigentum bis 3000 m² (Weinbau 1000 m²), Pacht bis 2 ha", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40041029/LNO40041029.html", fillcolor="#f2f2f2"];
+  "lf-frei" [label="Keine Genehmigung nach § 4.\nFürs Grundbuch die Ausnahme\nnachweisen, etwa durch Urkunde.", URL="docs/AustrianLawLean/NoeGVG/Genehmigung.html#AustrianLawLean.NoeGVG.Genehmigung.ausnahmeFestgestellt", tooltip="Keine Genehmigung nach § 4. Fürs Grundbuch die Ausnahme nachweisen, etwa durch Urkunde.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40041029/LNO40041029.html", fillcolor="#d0d0d0", peripheries=2];
+  "lf-gen" [label="Genehmigung nötig. Antrag binnen\n3 Monaten ab Vertrag bei der\nGrundverkehrsbehörde. Vorher darf\nnicht durchgeführt werden.", URL="docs/AustrianLawLean/NoeGVG/Genehmigung.html#AustrianLawLean.NoeGVG.Genehmigung.genehmigungspflichtFestgestellt", tooltip="Genehmigung nötig. Antrag binnen 3 Monaten ab Vertrag bei der Grundverkehrsbehörde. Vorher darf nicht durchgeführt werden.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40041028/LNO40041028.html", fillcolor="#d0d0d0", peripheries=2];
+  "ohne" [label="Kein Land- und Forstgrund: keine\nweitere Genehmigung nach diesem\nGesetz.", URL="docs/AustrianLawLean/NoeGVG/Genehmigung.html#AustrianLawLean.NoeGVG.Genehmigung.genehmigungspflichtFestgestellt", tooltip="Kein Land- und Forstgrund: keine weitere Genehmigung nach diesem Gesetz.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40041028/LNO40041028.html", fillcolor="#d0d0d0", peripheries=2];
+  "lf" -> "familie" [label="ja"];
+  "familie" -> "lf-frei" [label="ja"];
+  "familie" -> "sonst" [label="nein"];
+  "sonst" -> "lf-frei" [label="ja"];
+  "sonst" -> "lf-gen" [label="nein"];
+  "lf" -> "ohne" [label="nein"];
+}

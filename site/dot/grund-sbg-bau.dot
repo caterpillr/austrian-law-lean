@@ -1,0 +1,18 @@
+digraph "Salzburg: Bauland\nUnsicher? Antrag oder Anzeige binnen 3 Monaten." {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Salzburg: Bauland\nUnsicher? Antrag oder Anzeige binnen 3 Monaten."; labelloc=t; fontname="Helvetica";
+  "bau" [label="Ist es Baugrund (Bauland oder bebaut,\nnicht Gewerbe-, Industrie- oder Zweit-\nwohnungsgebiet)?", URL="docs/AustrianLawLean/SbgGVG/Bauland.html#AustrianLawLean.SbgGVG.Bauland.anzeigepflicht14", tooltip="Ist es Baugrund (Bauland oder bebaut, nicht Gewerbe-, Industrie- oder Zweit- wohnungsgebiet)?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40029598/LSB40029598.html", fillcolor="#dbe9f7"];
+  "zweitwohn" [label="Liegt es in einer Zweitwohnung-Beschrän-\nkungsgemeinde oder einem -gebiet?", URL="docs/AustrianLawLean/SbgGVG/Bauland.html#AustrianLawLean.SbgGVG.Bauland.anzeigepflicht14", tooltip="Liegt es in einer Zweitwohnung-Beschrän- kungsgemeinde oder einem -gebiet?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40029598/LSB40029598.html", fillcolor="#f2f2f2"];
+  "bauausn" [label="Ausnahme? Schenkung oder Übergabe an\nErben (10 Jahre), Garage, bis 100 m²\nAnbau, Miteigentum, Teilung nach Liegen-\nschaftsteilungsgesetz, öffentlicher Zweck", URL="docs/AustrianLawLean/SbgGVG/Bauland.html#AustrianLawLean.SbgGVG.Bauland.anzeigepflicht14", tooltip="Ausnahme? Schenkung oder Übergabe an Erben (10 Jahre), Garage, bis 100 m² Anbau, Miteigentum, Teilung nach Liegen- schaftsteilungsgesetz, öffentlicher Zweck", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40029598/LSB40029598.html", fillcolor="#f2f2f2"];
+  "selbst" [label="Keine Anzeige. Schreiben Sie in den\nVertrag die Selbsterklärung: kein\nBeschränkungsgebiet oder welche\nAusnahme gilt.", URL="docs/AustrianLawLean/SbgGVG/Bauland.html#AustrianLawLean.SbgGVG.Bauland.selbsterklaerung", tooltip="Keine Anzeige. Schreiben Sie in den Vertrag die Selbsterklärung: kein Beschränkungsgebiet oder welche Ausnahme gilt.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40029598/LSB40029598.html", fillcolor="#d0d0d0", peripheries=2];
+  "anzeige" [label="Anzeige an den Grundverkehrsbeauftragten\nmit Erklärung zur Wohnnutzung, binnen\n3 Monaten ab Vertrag.", URL="docs/AustrianLawLean/SbgGVG/Bauland.html#AustrianLawLean.SbgGVG.Bauland.anzeigepflicht14", tooltip="Anzeige an den Grundverkehrsbeauftragten mit Erklärung zur Wohnnutzung, binnen 3 Monaten ab Vertrag.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40029598/LSB40029598.html", fillcolor="#d0d0d0", peripheries=2];
+  "ohne" [label="Für Österreicher keine Pflicht nach\ndiesem Gesetz.", URL="docs/AustrianLawLean/SbgGVG/Bauland.html#AustrianLawLean.SbgGVG.Bauland.anzeigepflicht14", tooltip="Für Österreicher keine Pflicht nach diesem Gesetz.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40029598/LSB40029598.html", fillcolor="#d0d0d0", peripheries=2];
+  "bau" -> "zweitwohn" [label="ja"];
+  "zweitwohn" -> "bauausn" [label="ja"];
+  "bauausn" -> "selbst" [label="ja"];
+  "bauausn" -> "anzeige" [label="nein"];
+  "zweitwohn" -> "selbst" [label="nein"];
+  "bau" -> "ohne" [label="nein"];
+}

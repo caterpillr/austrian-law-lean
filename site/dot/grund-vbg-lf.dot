@@ -1,0 +1,15 @@
+digraph "Vorarlberg: Welcher Grund?\nUnsicher? Antrag oder Erklärung binnen 3 Monaten." {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Vorarlberg: Welcher Grund?\nUnsicher? Antrag oder Erklärung binnen 3 Monaten."; labelloc=t; fontname="Helvetica";
+  "lf" [label="Ist der Grund land- oder\nforstwirtschaftlich (nicht Bauland)?", URL="docs/AustrianLawLean/VGVG/Genehmigung.html#AustrianLawLean.VGVG.Genehmigung.genehmigungspflicht4", tooltip="Ist der Grund land- oder forstwirtschaftlich (nicht Bauland)?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40037547/LVB40037547.html", fillcolor="#dbe9f7"];
+  "lfausn" [label="Ausnahme des § 9? Gerade Linie,\nGeschwister (auch Partner), Onkel/Tante\nals gesetzliche Erben, Ehegatten,\nScheidung, öffentliche Zwecke, Teilung\nbis 300 m² unbebaut (bewilligt)", URL="docs/AustrianLawLean/VGVG/Genehmigung.html#AustrianLawLean.VGVG.Genehmigung.ausnahme9", tooltip="Ausnahme des § 9? Gerade Linie, Geschwister (auch Partner), Onkel/Tante als gesetzliche Erben, Ehegatten, Scheidung, öffentliche Zwecke, Teilung bis 300 m² unbebaut (bewilligt)", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40037552/LVB40037552.html", fillcolor="#f2f2f2"];
+  "lf-frei" [label="Keine Genehmigung. Fürs Grundbuch\nbraucht es meist eine Bestätigung,\ndass keine nötig ist.", URL="docs/AustrianLawLean/VGVG/Genehmigung.html#AustrianLawLean.VGVG.Genehmigung.ausnahme9", tooltip="Keine Genehmigung. Fürs Grundbuch braucht es meist eine Bestätigung, dass keine nötig ist.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40037552/LVB40037552.html", fillcolor="#d0d0d0", peripheries=2];
+  "lf-gen" [label="Genehmigung nötig. Antrag binnen\n3 Monaten ab Vertrag beim Gemeinde-\namt. Vorher kein Grundbuch.", URL="docs/AustrianLawLean/VGVG/Genehmigung.html#AustrianLawLean.VGVG.Genehmigung.genehmigungspflicht4", tooltip="Genehmigung nötig. Antrag binnen 3 Monaten ab Vertrag beim Gemeinde- amt. Vorher kein Grundbuch.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40037547/LVB40037547.html", fillcolor="#d0d0d0", peripheries=2];
+  "bauweiter" [label="Weiter mit dem Bild\n‚Bauland‘", URL="docs/AustrianLawLean/VGVG/Genehmigung.html#AustrianLawLean.VGVG.Genehmigung.genehmigungspflicht4", tooltip="Weiter mit dem Bild ‚Bauland‘", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40037547/LVB40037547.html", fillcolor="#d0d0d0", peripheries=2];
+  "lf" -> "lfausn" [label="ja"];
+  "lfausn" -> "lf-frei" [label="ja"];
+  "lfausn" -> "lf-gen" [label="nein"];
+  "lf" -> "bauweiter" [label="nein"];
+}

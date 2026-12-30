@@ -1,0 +1,18 @@
+digraph "Kärnten: Land- und Forstgrund\nUnsicher? Antrag binnen 4 Wochen ab Vertrag." {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Kärnten: Land- und Forstgrund\nUnsicher? Antrag binnen 4 Wochen ab Vertrag."; labelloc=t; fontname="Helvetica";
+  "lf" [label="Ist der Grund land- oder\nforstwirtschaftlich (auch Hofgebäude)?", URL="docs/AustrianLawLean/KGVG/Genehmigung.html#AustrianLawLean.KGVG.Genehmigung.genehmigungspflichtFestgestellt", tooltip="Ist der Grund land- oder forstwirtschaftlich (auch Hofgebäude)?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40015102/LKT40015102.html", fillcolor="#dbe9f7"];
+  "familie" [label="Familienausnahme? Ehegatte oder Partner:\nMiteigentum, ganzer Hof, Fruchtgenuss.\n(Wahl-)Kind, Eltern, Geschwister, Nichte,\nNeffe: nur der ganze Hof (Übergabe, Pacht).", URL="docs/AustrianLawLean/KGVG/Ausnahmen.html#AustrianLawLean.KGVG.Ausnahmen.familienAusnahme", tooltip="Familienausnahme? Ehegatte oder Partner: Miteigentum, ganzer Hof, Fruchtgenuss. (Wahl-)Kind, Eltern, Geschwister, Nichte, Neffe: nur der ganze Hof (Übergabe, Pacht).", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40015102/LKT40015102.html", fillcolor="#f2f2f2"];
+  "sonst" [label="Andere Ausnahme? Agrarverfahren, Wege-\nrechte, Liegenschaftsteilung, Pacht bis\n2 ha ohne Gebäude, Miteigentum, Ausge-\ndinge, Enteignung, öffentlicher Zweck,\nbis 500 m² Vergrößerung", URL="docs/AustrianLawLean/KGVG/Genehmigung.html#AustrianLawLean.KGVG.Genehmigung.ausnahmeFestgestellt", tooltip="Andere Ausnahme? Agrarverfahren, Wege- rechte, Liegenschaftsteilung, Pacht bis 2 ha ohne Gebäude, Miteigentum, Ausge- dinge, Enteignung, öffentlicher Zweck, bis 500 m² Vergrößerung", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40015102/LKT40015102.html", fillcolor="#f2f2f2"];
+  "lf-frei" [label="Keine Genehmigung. Auf Antrag stellt\ndie Grundverkehrskommission eine\nNegativbestätigung aus.", URL="docs/AustrianLawLean/KGVG/Ausnahmen.html#AustrianLawLean.KGVG.Ausnahmen.genehmigungsfrei", tooltip="Keine Genehmigung. Auf Antrag stellt die Grundverkehrskommission eine Negativbestätigung aus.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40015102/LKT40015102.html", fillcolor="#d0d0d0", peripheries=2];
+  "lf-gen" [label="Genehmigung nötig (Grundverkehrs-\nkommission). Antrag binnen 4 Wochen ab\nVertrag bei der Bezirksverwaltungs-\nbehörde. Vorher nicht durchführen.", URL="docs/AustrianLawLean/KGVG/Genehmigung.html#AustrianLawLean.KGVG.Genehmigung.genehmigungspflichtFestgestellt", tooltip="Genehmigung nötig (Grundverkehrs- kommission). Antrag binnen 4 Wochen ab Vertrag bei der Bezirksverwaltungs- behörde. Vorher nicht durchführen.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40015102/LKT40015102.html", fillcolor="#d0d0d0", peripheries=2];
+  "ohne" [label="Kein Land- und Forstgrund: keine\nweitere Genehmigung nach diesem\nGesetz.", URL="docs/AustrianLawLean/KGVG/Genehmigung.html#AustrianLawLean.KGVG.Genehmigung.genehmigungspflichtFestgestellt", tooltip="Kein Land- und Forstgrund: keine weitere Genehmigung nach diesem Gesetz.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40015102/LKT40015102.html", fillcolor="#d0d0d0", peripheries=2];
+  "lf" -> "familie" [label="ja"];
+  "familie" -> "lf-frei" [label="ja"];
+  "familie" -> "sonst" [label="nein"];
+  "sonst" -> "lf-frei" [label="ja"];
+  "sonst" -> "lf-gen" [label="nein"];
+  "lf" -> "ohne" [label="nein"];
+}

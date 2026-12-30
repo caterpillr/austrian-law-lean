@@ -1,0 +1,19 @@
+digraph "Burgenland: Bauland\nUnsicher? Antrag oder Erklärung binnen 3 Monaten ab Vertrag." {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Burgenland: Bauland\nUnsicher? Antrag oder Erklärung binnen 3 Monaten ab Vertrag."; labelloc=t; fontname="Helvetica";
+  "bau" [label="Ist es Baugrund (Bauland oder\nbebautes Wohngrundstück)?", URL="docs/AustrianLawLean/BglGVG/Verfahren.html#AustrianLawLean.BglGVG.Verfahren.erklaerungEntfaellt", tooltip="Ist es Baugrund (Bauland oder bebautes Wohngrundstück)?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40007703/LBG40007703.html", fillcolor="#dbe9f7"];
+  "vorbehalt" [label="Liegt es in einer Vorbehaltsgemeinde\n(Verordnung, Gemeinde fragen)?", URL="docs/AustrianLawLean/BglGVG/Verfahren.html#AustrianLawLean.BglGVG.Verfahren.freizeitAnteilErfuellt", tooltip="Liegt es in einer Vorbehaltsgemeinde (Verordnung, Gemeinde fragen)?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40007701/LBG40007701.html", fillcolor="#f2f2f2"];
+  "erklausn" [label="Ausnahme? Familie, Scheidung,\nMiteigentum, öffentlicher Zweck,\nLiegenschaftsteilung, Tourismusgebiet,\nFreizeitwohnsitz in den letzten 5 Jahren\noder sprechen Interessen dafür?", URL="docs/AustrianLawLean/BglGVG/Verfahren.html#AustrianLawLean.BglGVG.Verfahren.erklaerungEntfaellt", tooltip="Ausnahme? Familie, Scheidung, Miteigentum, öffentlicher Zweck, Liegenschaftsteilung, Tourismusgebiet, Freizeitwohnsitz in den letzten 5 Jahren oder sprechen Interessen dafür?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40007703/LBG40007703.html", fillcolor="#f2f2f2"];
+  "erkl-frei" [label="Keine Erklärung nötig. Bestätigung\nauf Antrag bei der\nGrundverkehrsbehörde.", URL="docs/AustrianLawLean/BglGVG/Verfahren.html#AustrianLawLean.BglGVG.Verfahren.erklaerungEntfaellt", tooltip="Keine Erklärung nötig. Bestätigung auf Antrag bei der Grundverkehrsbehörde.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40007703/LBG40007703.html", fillcolor="#d0d0d0", peripheries=2];
+  "erkl" [label="Schriftliche Erklärung binnen\n3 Monaten ab Vertrag an die\nGrundverkehrsbehörde oder Gemeinde.\nVorher darf nicht eingetragen werden.", URL="docs/AustrianLawLean/BglGVG/Verfahren.html#AustrianLawLean.BglGVG.Verfahren.binnenDreiMonaten", tooltip="Schriftliche Erklärung binnen 3 Monaten ab Vertrag an die Grundverkehrsbehörde oder Gemeinde. Vorher darf nicht eingetragen werden.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40007721/LBG40007721.html", fillcolor="#d0d0d0", peripheries=2];
+  "bau-ohne" [label="Baugrund außerhalb einer\nVorbehaltsgemeinde: keine Genehmigung\nund keine Erklärung.", URL="docs/AustrianLawLean/BglGVG/Verfahren.html#AustrianLawLean.BglGVG.Verfahren.erklaerungEntfaellt", tooltip="Baugrund außerhalb einer Vorbehaltsgemeinde: keine Genehmigung und keine Erklärung.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40007703/LBG40007703.html", fillcolor="#d0d0d0", peripheries=2];
+  "ohne" [label="Nach diesem Gesetz keine\nGenehmigung und keine Erklärung.", URL="docs/AustrianLawLean/BglGVG/Genehmigung.html#AustrianLawLean.BglGVG.Genehmigung.genehmigungspflichtFestgestellt", tooltip="Nach diesem Gesetz keine Genehmigung und keine Erklärung.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40007697/LBG40007697.html", fillcolor="#d0d0d0", peripheries=2];
+  "bau" -> "vorbehalt" [label="ja"];
+  "vorbehalt" -> "erklausn" [label="ja"];
+  "erklausn" -> "erkl-frei" [label="ja"];
+  "erklausn" -> "erkl" [label="nein"];
+  "vorbehalt" -> "bau-ohne" [label="nein"];
+  "bau" -> "ohne" [label="nein"];
+}

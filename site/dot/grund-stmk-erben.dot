@@ -1,0 +1,11 @@
+digraph "Steiermark: Erbschaft\nUnsicher? Antrag binnen einem Monat." {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Steiermark: Erbschaft\nUnsicher? Antrag binnen einem Monat."; labelloc=t; fontname="Helvetica";
+  "kreis" [label="Kind (auch Wahl-/Stiefkind), Enkel, Eltern,\nGroßeltern oder deren Nachkommen,\nUrgroßeltern, Ehegatte, Partner oder\nLebensgefährte der verstorbenen Person?", URL="docs/AustrianLawLean/StmkGVG/Bauland.html#AustrianLawLean.StmkGVG.Bauland.rechtErklaerung", tooltip="Kind (auch Wahl-/Stiefkind), Enkel, Eltern, Großeltern oder deren Nachkommen, Urgroßeltern, Ehegatte, Partner oder Lebensgefährte der verstorbenen Person?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40031142/LST40031142.html", fillcolor="#dbe9f7"];
+  "erben-frei" [label="Keine Genehmigung. Für das Grundbuch\ndie Verwandtschaft nachweisen.", URL="docs/AustrianLawLean/StmkGVG/Bauland.html#AustrianLawLean.StmkGVG.Bauland.rechtErklaerung", tooltip="Keine Genehmigung. Für das Grundbuch die Verwandtschaft nachweisen.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40031142/LST40031142.html", fillcolor="#d0d0d0", peripheries=2];
+  "erben-pruefen" [label="Offen: Ausländer, oder Bauland in einer\nBeschränkungszone? Dann Antrag binnen\neinem Monat nach Einantwortung. Die\nBehörde fragen.", URL="docs/AustrianLawLean/StmkGVG/Bauland.html#AustrianLawLean.StmkGVG.Bauland.erklaerungspflicht16", tooltip="Offen: Ausländer, oder Bauland in einer Beschränkungszone? Dann Antrag binnen einem Monat nach Einantwortung. Die Behörde fragen.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40031142/LST40031142.html", fillcolor="#d0d0d0", peripheries=2];
+  "kreis" -> "erben-frei" [label="ja"];
+  "kreis" -> "erben-pruefen" [label="nein"];
+}

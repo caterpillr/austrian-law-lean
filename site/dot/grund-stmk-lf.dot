@@ -1,0 +1,25 @@
+digraph "Steiermark: Welcher Grund?\nUnsicher? Antrag oder Erklärung binnen einem Monat." {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Steiermark: Welcher Grund?\nUnsicher? Antrag oder Erklärung binnen einem Monat."; labelloc=t; fontname="Helvetica";
+  "lf" [label="Ist der Grund land- oder\nforstwirtschaftlich genutzt?", URL="docs/AustrianLawLean/StmkGVG/Genehmigung.html#AustrianLawLean.StmkGVG.Genehmigung.genehmigungspflicht", tooltip="Ist der Grund land- oder forstwirtschaftlich genutzt?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40031121/LST40031121.html", fillcolor="#dbe9f7"];
+  "lfkg" [label="In einer ausgenommenen Katastralgemeinde\n(§ 3, etwa Graz)?", URL="docs/AustrianLawLean/StmkGVG/Genehmigung.html#AustrianLawLean.StmkGVG.Genehmigung.genehmigungspflicht", tooltip="In einer ausgenommenen Katastralgemeinde (§ 3, etwa Graz)?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40018864/LST40018864.html", fillcolor="#f2f2f2"];
+  "lffam" [label="Von Ehegatten, Lebensgefährten, Partner,\ngerader Linie, Schwiegereltern, Eltern\nund Wahl-/Stiefkind oder 2. bis 3. Grad\nder Seitenlinie?", URL="docs/AustrianLawLean/StmkGVG/Genehmigung.html#AustrianLawLean.StmkGVG.Genehmigung.familienausnahme", tooltip="Von Ehegatten, Lebensgefährten, Partner, gerader Linie, Schwiegereltern, Eltern und Wahl-/Stiefkind oder 2. bis 3. Grad der Seitenlinie?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40031122/LST40031122.html", fillcolor="#f2f2f2"];
+  "eigentum" [label="Bekommen Sie das Eigentum?", URL="docs/AustrianLawLean/StmkGVG/Genehmigung.html#AustrianLawLean.StmkGVG.Genehmigung.familienausnahme", tooltip="Bekommen Sie das Eigentum?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40031122/LST40031122.html", fillcolor="#f2f2f2"];
+  "lfsonst" [label="Andere Ausnahme? Öffentlicher Zweck,\nBodenreform, Liegenschaftsteilung oder\nhöchstens 3000 m² (mit Zukäufen der\nletzten 7 Jahre daneben)", URL="docs/AustrianLawLean/StmkGVG/Genehmigung.html#AustrianLawLean.StmkGVG.Genehmigung.freistellung", tooltip="Andere Ausnahme? Öffentlicher Zweck, Bodenreform, Liegenschaftsteilung oder höchstens 3000 m² (mit Zukäufen der letzten 7 Jahre daneben)", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40031122/LST40031122.html", fillcolor="#f2f2f2"];
+  "lf-frei" [label="Keine Genehmigung. Die Behörde\nbestätigt das auf Antrag (binnen einem\nMonat).", URL="docs/AustrianLawLean/StmkGVG/Genehmigung.html#AustrianLawLean.StmkGVG.Genehmigung.genehmigungspflicht", tooltip="Keine Genehmigung. Die Behörde bestätigt das auf Antrag (binnen einem Monat).", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40031122/LST40031122.html", fillcolor="#d0d0d0", peripheries=2];
+  "offen" [label="Offen: Stellen Sie binnen einem Monat\nab Vertrag den Antrag bei der Grund-\nverkehrsbehörde.", URL="docs/AustrianLawLean/StmkGVG/Genehmigung.html#AustrianLawLean.StmkGVG.Genehmigung.antragsfrist", tooltip="Offen: Stellen Sie binnen einem Monat ab Vertrag den Antrag bei der Grund- verkehrsbehörde.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40031123/LST40031123.html", fillcolor="#d0d0d0", peripheries=2];
+  "lf-gen" [label="Genehmigung nötig. Antrag binnen einem\nMonat ab Vertrag bei der Grundverkehrs-\nbehörde. Vorher nicht durchführen.", URL="docs/AustrianLawLean/StmkGVG/Genehmigung.html#AustrianLawLean.StmkGVG.Genehmigung.genehmigungspflicht", tooltip="Genehmigung nötig. Antrag binnen einem Monat ab Vertrag bei der Grundverkehrs- behörde. Vorher nicht durchführen.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40031123/LST40031123.html", fillcolor="#d0d0d0", peripheries=2];
+  "bauweiter" [label="Weiter mit dem Bild\n‚Bauland‘", URL="docs/AustrianLawLean/StmkGVG/Genehmigung.html#AustrianLawLean.StmkGVG.Genehmigung.genehmigungspflicht", tooltip="Weiter mit dem Bild ‚Bauland‘", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40031121/LST40031121.html", fillcolor="#d0d0d0", peripheries=2];
+  "lf" -> "lfkg" [label="ja"];
+  "lfkg" -> "lf-frei" [label="ja"];
+  "lfkg" -> "lffam" [label="nein"];
+  "lffam" -> "eigentum" [label="ja"];
+  "eigentum" -> "lf-frei" [label="ja"];
+  "eigentum" -> "offen" [label="nein"];
+  "lffam" -> "lfsonst" [label="nein"];
+  "lfsonst" -> "lf-frei" [label="ja"];
+  "lfsonst" -> "lf-gen" [label="nein"];
+  "lf" -> "bauweiter" [label="nein"];
+}

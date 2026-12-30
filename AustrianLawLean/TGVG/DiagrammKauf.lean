@@ -36,6 +36,9 @@ open Grundlagen.Entscheidungsbaum
 open Grundlagen.Grunderwerb
 
 inductive Blatt where
+  | vorbehaltweiter
+  | person
+  | erbfall
   | weiter
   | bauweiter
   | erbenFrei
@@ -61,46 +64,69 @@ def auslFrage : Baum Lage Blatt :=
       (.blatt .auslFrei) (.blatt .auslGenehmigung))
     (.blatt .weiter)
 
-def erstBaum : Baum Lage Blatt :=
-  wasFrage "LTI40050725" (lp `genehmigung4) auslFrage auslFrage
-    (.fragen2 "miete" "Landwirtschaftliches Wohnhaus über 5\nJahre, Eintrag ins Grundbuch, Pacht über\n3 ha ohne eigenen Betrieb, andere\nNutzung von Feldern, oder (Ausländer)\nBauland länger als 10 Jahre?" Lage.miete "LTI40050725" (lp `genehmigung4) .offen auslFrage (.blatt .mieteFrei))
-    (.fragen2 "gesetzlich" "Gehören Sie zu den gesetzlichen Erben,\nohne dass ein Erbteilungsübereinkommen\nvon Gesetz oder Testament abweicht?" Lage.nahe "LTI40050726" (lp `ausnahme5Fuer) .offen
-      (.blatt .erbenFrei) (.blatt .erbenAndere))
+def wasBaum : Baum Lage Blatt :=
+  wasFrage "LTI40050725" (lp `genehmigung4) (.blatt .person) (.blatt .person)
+    (.fragen2 "miete" "Landwirtschaftliches Wohnhaus über 5\nJahre, Eintrag ins Grundbuch, Pacht über\n3 ha ohne eigenen Betrieb, andere\nNutzung von Feldern, oder (Ausländer)\nBauland länger als 10 Jahre?" Lage.miete "LTI40050725" (lp `genehmigung4) .offen (.blatt .person) (.blatt .mieteFrei))
+    (.blatt .erbfall)
     (.blatt .offen)
 
-def zweitBaum : Baum Lage Blatt :=
+def erbBaum : Baum Lage Blatt :=
+  .fragen2 "gesetzlich" "Gehören Sie zu den gesetzlichen Erben,\nohne dass ein Erbteilungsübereinkommen\nvon Gesetz oder Testament abweicht?" Lage.nahe "LTI40050726" (lp `ausnahme5Fuer) .offen
+      (.blatt .erbenFrei) (.blatt .erbenAndere)
+
+def lfBaum : Baum Lage Blatt :=
   .fragen2 "lf" "Ist der Grund land- oder\nforstwirtschaftlich?" Lage.lf "LTI40050725" (lp `genehmigung4) .offen
     (.fragen2 "lfausn" "Ausnahme? Familie: alle Felder ungeteilt\nan eine Person; kleine Fläche (bis 300 m²\noder unbedeutend) neben eigenem Grund;\nGemeinde, Land, Bund, Fonds,\nWasserverband für ihre Aufgaben" Lage.sonst "LTI40050726" (lp `ausnahme5Fuer) .offen
       (.blatt .lfFrei) (.blatt .lfGenehmigung))
     (.blatt .bauweiter)
 
-def drittBaum : Baum Lage Blatt :=
+def vorbehaltBaum : Baum Lage Blatt :=
+  .fragen2 "vorbehalt" "Liegt es in einer Vorbehaltsgemeinde\n(Verordnung, Gemeinde fragen)?" Lage.ort "LTI40050733" (lp `erklaerung14aRegel) .offen
+        (.fragen2 "freizeitausn" "Schon zulässiger Freizeitwohnsitz oder\nWidmung, die neue erlaubt, oder eine\nAusnahme (Familie, Scheidung,\nMiteigentum, gesetzliche Erben)?" Lage.freizeit "LTI40050733" (lp `erklaerung14aRegel) .offen
+          (.blatt .vorbehaltFrei) (.blatt .vorbehaltErklaerung))
+        (.blatt .vorbehaltFrei)
+
+def bauBaum : Baum Lage Blatt :=
   .fragen2 "bau" "Ist es ein Baugrundstück?" Lage.bau "LTI40046998" (lp `erklaerung9Regel) .offen
     (.fragen2 "unbebaut" "Ist es unbebaut?" Lage.unbebaut "LTI40046998" (lp `erklaerung9Regel) .offen
       (.fragen2 "erklausn" "Ausnahme? Familie bis zum 3. Grad (bei\nGrund, der ohne Erklärung erworben wurde,\noder innerhalb der Baufrist), Scheidungs-\naufteilung, Miteigentum, gesetzliche Erben" Lage.erkl "LTI40038838" (lp `ausnahme10) .offen
         (.blatt .bauFrei) (.blatt .erklaerung))
-      (.fragen2 "vorbehalt" "Liegt es in einer Vorbehaltsgemeinde\n(Verordnung, Gemeinde fragen)?" Lage.ort "LTI40050733" (lp `erklaerung14aRegel) .offen
-        (.fragen2 "freizeitausn" "Schon zulässiger Freizeitwohnsitz oder\nWidmung, die neue erlaubt, oder eine\nAusnahme (Familie, Scheidung,\nMiteigentum, gesetzliche Erben)?" Lage.freizeit "LTI40050733" (lp `erklaerung14aRegel) .offen
-          (.blatt .vorbehaltFrei) (.blatt .vorbehaltErklaerung))
-        (.blatt .vorbehaltFrei)))
+      (.blatt .vorbehaltweiter))
     (.blatt .ohne)
 
-def gesamt (l : Lage) : Blatt :=
-  match auswerten l erstBaum with
-  | .weiter => match auswerten l zweitBaum with
-    | .bauweiter => auswerten l drittBaum
+/-- Die Bilder zum Grund hintereinander. -/
+def grund (l : Lage) : Blatt :=
+  match auswerten l lfBaum with
+  | .bauweiter =>
+    match auswerten l bauBaum with
+    | .vorbehaltweiter => auswerten l vorbehaltBaum
     | b => b
   | b => b
 
+/-- Alle Bilder hintereinander. -/
+def gesamt (l : Lage) : Blatt :=
+  match auswerten l wasBaum with
+  | .person =>
+    match auswerten l auslFrage with
+    | .weiter => grund l
+    | b => b
+  | .erbfall => auswerten l erbBaum
+  | b => b
+
 def Blatt.folge : Blatt → Folge
+  | .vorbehaltweiter => .offen
+  | .person | .erbfall => .offen
   | .weiter | .bauweiter | .erbenAndere | .offen => .offen
   | .erbenFrei | .mieteFrei | .auslFrei | .lfFrei | .ohne | .bauFrei | .vorbehaltFrei => .keine
   | .auslGenehmigung | .lfGenehmigung => .genehmigung
   | .erklaerung | .vorbehaltErklaerung => .erklaerung
 
 def Blatt.kasten : Blatt → Kasten
+  | .person => ⟨"person", "Weiter mit dem Bild\n‚Wer sind Sie?‘", .ende, "LTI40050725", lp `genehmigung4⟩
+  | .erbfall => ⟨"erbfall", "Weiter mit dem Bild\n‚Erbschaft‘", .ende, "LTI40050725", lp `genehmigung4⟩
   | .weiter => ⟨"weiter", "Weiter im zweiten Bild:\nLand- und Forstgrund", .ende, "LTI40050725", lp `genehmigung4⟩
-  | .bauweiter => ⟨"bauweiter", "Weiter im dritten Bild:\nBauland", .ende, "LTI40046998", lp `erklaerung9Regel⟩
+  | .bauweiter => ⟨"bauweiter", "Weiter mit dem Bild\n‚Bauland‘", .ende, "LTI40046998", lp `erklaerung9Regel⟩
+  | .vorbehaltweiter => ⟨"vorbehaltweiter", "Weiter mit dem Bild\n‚Vorbehaltsgemeinde‘", .ende, "LTI40046998", lp `erklaerung9Regel⟩
   | .erbenFrei => ⟨"erben-frei", "Keine Genehmigung und keine Erklärung.\nDas Verlassenschaftsgericht hält das\nim Einantwortungsbeschluss fest.", .ende, "LTI40050726", lp `ausnahme5Fuer⟩
   | .erbenAndere => ⟨"erben-andere", "Offen: Sind Land-, Forst- oder Baugrund\noder Ausländer betroffen, braucht es\nAntrag oder Erklärung binnen 6 Monaten\nnach der Einantwortung.", .ende, "LTI40050726", lp `ausnahme5Fuer⟩
   | .mieteFrei => ⟨"miete-frei", "Keine Genehmigung und keine Erklärung\nnach diesem Gesetz für diese Miete\noder Pacht.", .ende, "LTI40050725", lp `genehmigung4⟩
@@ -115,14 +141,23 @@ def Blatt.kasten : Blatt → Kasten
   | .vorbehaltErklaerung => ⟨"vorbehalt-erkl", "Erklärung nötig: kein neuer Freizeit-\nwohnsitz. Anzeige binnen 8 Wochen ab\nVertrag bei der Grundverkehrsbehörde.", .ende, "LTI40050733", lp `erklaerung14aRegel⟩
   | .offen => ⟨"offen", "Offen: Zeigen Sie das Geschäft binnen\n8 Wochen ab Vertrag bei der Grund-\nverkehrsbehörde an und fragen Sie.", .ende, "LTI40050725", lp `pflicht4Regel⟩
 
-def erstDiagramm : Diagramm :=
-  zeichnen "Tirol: Was erwerben Sie, und wer sind Sie?\nUnsicher? Anzeige binnen 8 Wochen bei der Grundverkehrsbehörde." Blatt.kasten erstBaum
+def wasDiagramm : Diagramm :=
+  zeichnen "Tirol: Was bekommen Sie?\nUnsicher? Anzeige binnen 8 Wochen." Blatt.kasten wasBaum
 
-def zweitDiagramm : Diagramm :=
-  zeichnen "Tirol: Land- und Forstgrund\nUnsicher? Anzeige binnen 8 Wochen ab Vertrag." Blatt.kasten zweitBaum
+def personDiagramm : Diagramm :=
+  zeichnen "Tirol: Wer sind Sie?\nUnsicher? Anzeige binnen 8 Wochen." Blatt.kasten auslFrage
 
-def drittDiagramm : Diagramm :=
-  zeichnen "Tirol: Bauland\nUnsicher? Anzeige binnen 8 Wochen ab Vertrag." Blatt.kasten drittBaum
+def erbDiagramm : Diagramm :=
+  zeichnen "Tirol: Erbschaft\nUnsicher? Anzeige binnen 8 Wochen." Blatt.kasten erbBaum
+
+def lfDiagramm : Diagramm :=
+  zeichnen "Tirol: Welcher Grund?\nUnsicher? Anzeige binnen 8 Wochen ab Vertrag." Blatt.kasten lfBaum
+
+def vorbehaltDiagramm : Diagramm :=
+  zeichnen "Tirol: Vorbehaltsgemeinde\nUnsicher? Anzeige binnen 8 Wochen ab Vertrag." Blatt.kasten vorbehaltBaum
+
+def bauDiagramm : Diagramm :=
+  zeichnen "Tirol: Bauland\nUnsicher? Anzeige binnen 8 Wochen ab Vertrag." Blatt.kasten bauBaum
 
 /-! ## Vergleich mit dem Modell -/
 
@@ -130,32 +165,31 @@ open Pflichten
 
 /-- **Satz:** Die Land- und Forst-Weiche folgt `pflicht4Regel`; die Ausnahme ‚alle Felder ungeteilt an einen Angehörigen‘ steht hier für die gesammelten Ausnahmen. -/
 theorem tir_land_wie_modell (lf ausn : Bool) :
-    (auswerten { lf := .ofBool lf, sonst := .ofBool ausn } zweitBaum = .lfGenehmigung ↔
+    (grund { lf := .ofBool lf, sonst := .ofBool ausn } = .lfGenehmigung ↔
       pflicht4Regel (if lf then .landwirtschaftlich else .unbebautesBaugrundstueck) .eigentum
         (if ausn then .angehoerige .verwandtGeradeLinie true else .keine) = .ja) := by
   cases lf <;> cases ausn <;> decide
 
 /-- **Satz:** Die Bauland-Weichen folgen `erklaerung9Regel` und `erklaerung14aRegel`. -/
 theorem tir_bau_wie_modell (ausn : Bool) :
-    (auswerten { bau := .ja, unbebaut := .ja, erkl := .ofBool ausn } drittBaum = .erklaerung ↔
+    (grund { bau := .ja, unbebaut := .ja, erkl := .ofBool ausn } = .erklaerung ↔
       erklaerung9Regel .unbebautesBaugrundstueck .eigentum (if ausn then .scheidung true true else .keine) = .ja) ∧
-    (auswerten { bau := .ja, ort := .ja, freizeit := .ofBool ausn } drittBaum = .vorbehaltErklaerung ↔
+    (grund { bau := .ja, ort := .ja, freizeit := .ofBool ausn } = .vorbehaltErklaerung ↔
       erklaerung14aRegel true ausn .bebautesBaugrundstueck .eigentum .keine .keine .nein .keine = .ja) := by
   cases ausn <;> decide
 
 /-- **Satz:** Die Ausländer-Weiche folgt `pflicht12Regel`; eine Scheidungsaufteilung befreit nur beim Baugrund. -/
 theorem tir_ausl_wie_modell (sch : Bool) :
-    (auswerten { ausl := .ja, nahe := .ofBool sch } erstBaum = .auslGenehmigung ↔
+    (gesamt { ausl := .ja, nahe := .ofBool sch } = .auslGenehmigung ↔
       pflicht12Regel .ja .unbebautesBaugrundstueck .eigentum (if sch then .scheidung true true else .keine) = .ja) ∧
     pflicht12Regel .ja .landwirtschaftlich .eigentum (.scheidung true true) ≠ .nein := by
   cases sch <;> decide
 
 /-- **Satz:** Erben, die nicht gesetzliche Erben sind, führen nie zu ‚frei‘. -/
 theorem tir_erben (l : Lage) (h : l.was = .erben) (n : l.nahe = .nein) : gesamt l = .erbenAndere ∧ (gesamt l).folge = .offen := by
-  have e : auswerten l erstBaum = .erbenAndere := by
-    rw [erstBaum, wasFrage_wert, h]
-    simp [Baum.fragen2, auswerten, Frage.janein, drei, n, stelle]
-  have g : gesamt l = .erbenAndere := by unfold gesamt; rw [e]
+  have e : auswerten l wasBaum = .erbfall := by rw [wasBaum, wasFrage_wert, h]; rfl
+  have g : gesamt l = .erbenAndere := by
+    simp [gesamt, e, erbBaum, Baum.fragen2, auswerten, Frage.janein, drei, n, stelle]
   exact ⟨g, by rw [g]; rfl⟩
 
 theorem tir_jedes_blatt :
@@ -166,9 +200,9 @@ theorem tir_jedes_blatt :
   decide +kernel
 
 theorem tir_bilder :
-    (erstDiagramm.Wohlgeformt ∧ zweitDiagramm.Wohlgeformt ∧ drittDiagramm.Wohlgeformt) ∧
-    (alleKnotenVerlinkt erstDiagramm && alleKnotenVerlinkt zweitDiagramm && alleKnotenVerlinkt drittDiagramm) = true ∧
-    ((erstDiagramm.knoten.filter fun k => decide (k.art = .anfang)).map (·.id), (drittDiagramm.knoten.filter fun k => decide (k.art = .anfang)).map (·.id)) = (["was"], ["bau"]) := by
+    (wasDiagramm.Wohlgeformt ∧ personDiagramm.Wohlgeformt ∧ erbDiagramm.Wohlgeformt ∧ lfDiagramm.Wohlgeformt ∧ bauDiagramm.Wohlgeformt ∧ vorbehaltDiagramm.Wohlgeformt) ∧
+    (alleKnotenVerlinkt wasDiagramm && alleKnotenVerlinkt personDiagramm && alleKnotenVerlinkt erbDiagramm && alleKnotenVerlinkt lfDiagramm && alleKnotenVerlinkt bauDiagramm && alleKnotenVerlinkt vorbehaltDiagramm) = true ∧
+    [wasDiagramm, personDiagramm, erbDiagramm, lfDiagramm, bauDiagramm, vorbehaltDiagramm].map (fun d => (d.knoten.filter fun k => decide (k.art = .anfang)).map (·.id)) = [["was"], ["ausl"], ["gesetzlich"], ["lf"], ["bau"], ["vorbehalt"]] := by
   decide +kernel
 
 end AustrianLawLean.TGVG.DiagrammKauf

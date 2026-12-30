@@ -32,6 +32,7 @@ for f in "$OUT"/*.dot; do
   # Alle Bilder laufen von oben nach unten, nur die Länderkästen und der Länderbaum zum Hund von links nach rechts.
   case "$f" in
     */pflichtexemplare-stellen.dot|*/hund-land.dot) dot -Tsvg "$f" -o "${f%.dot}.svg" ;;
+    */grund-*-was.dot) dot -Grankdir=LR -Gnodesep=0.15 -Granksep=0.35 -Tsvg "$f" -o "${f%.dot}.svg" ;;   # sonst breiter als 800 pt
     */immoest-haus.dot) dot -Grankdir=TB -Gnodesep=0.1 -Tsvg "$f" -o "${f%.dot}.svg" ;;   # sonst breiter als 800 pt
     *) dot -Grankdir=TB -Tsvg "$f" -o "${f%.dot}.svg" ;;
   esac

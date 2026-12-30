@@ -1,0 +1,18 @@
+digraph "Salzburg: Erbschaft\nUnsicher? Antrag binnen 3 Monaten." {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Salzburg: Erbschaft\nUnsicher? Antrag binnen 3 Monaten."; labelloc=t; fontname="Helvetica";
+  "kreis" [label="Ehegatte, Partner, Kind, Eltern, Groß-\neltern oder deren Nachkommen, Urgroßeltern,\nStief-, Wahl-, Pflegekind, Ehegatte davon,\nMiteigentümer oder Anerbe?", URL="docs/AustrianLawLean/SbgGVG/Bauland.html#AustrianLawLean.SbgGVG.Bauland.erbschaft38", tooltip="Ehegatte, Partner, Kind, Eltern, Groß- eltern oder deren Nachkommen, Urgroßeltern, Stief-, Wahl-, Pflegekind, Ehegatte davon, Miteigentümer oder Anerbe?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40029612/LSB40029612.html", fillcolor="#dbe9f7"];
+  "erblf" [label="Land- oder Forstgrund, oder sind Sie\nAusländer ohne Gleichstellung?", URL="docs/AustrianLawLean/SbgGVG/Bauland.html#AustrianLawLean.SbgGVG.Bauland.erbschaft38", tooltip="Land- oder Forstgrund, oder sind Sie Ausländer ohne Gleichstellung?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40029612/LSB40029612.html", fillcolor="#f2f2f2"];
+  "erbbau" [label="Bauland in einem Beschränkungsgebiet\nfür Zweitwohnungen?", URL="docs/AustrianLawLean/SbgGVG/Bauland.html#AustrianLawLean.SbgGVG.Bauland.erbschaft38", tooltip="Bauland in einem Beschränkungsgebiet für Zweitwohnungen?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40029612/LSB40029612.html", fillcolor="#f2f2f2"];
+  "erben-frei" [label="Keine Zustimmung nötig. Binnen einem\nJahr verbüchern.", URL="docs/AustrianLawLean/SbgGVG/Bauland.html#AustrianLawLean.SbgGVG.Bauland.erbschaft38", tooltip="Keine Zustimmung nötig. Binnen einem Jahr verbüchern.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40029612/LSB40029612.html", fillcolor="#d0d0d0", peripheries=2];
+  "erben-zust" [label="Zustimmung nötig. Antrag binnen 3\nMonaten ab Einantwortung. Genehmigt\nwird, wenn nichts umgangen wird.", URL="docs/AustrianLawLean/SbgGVG/Bauland.html#AustrianLawLean.SbgGVG.Bauland.erbschaft38", tooltip="Zustimmung nötig. Antrag binnen 3 Monaten ab Einantwortung. Genehmigt wird, wenn nichts umgangen wird.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40029618/LSB40029618.html", fillcolor="#d0d0d0", peripheries=2];
+  "erben-bau" [label="Die Regeln für Zweitwohnsitze gelten:\nAnzeige mit Erklärung, binnen 3 Monaten\nab Einantwortung.", URL="docs/AustrianLawLean/SbgGVG/Bauland.html#AustrianLawLean.SbgGVG.Bauland.erbschaft38", tooltip="Die Regeln für Zweitwohnsitze gelten: Anzeige mit Erklärung, binnen 3 Monaten ab Einantwortung.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40029618/LSB40029618.html", fillcolor="#d0d0d0", peripheries=2];
+  "kreis" -> "erben-frei" [label="ja"];
+  "kreis" -> "erblf" [label="nein"];
+  "erblf" -> "erben-zust" [label="ja"];
+  "erblf" -> "erbbau" [label="nein"];
+  "erbbau" -> "erben-bau" [label="ja"];
+  "erbbau" -> "erben-frei" [label="nein"];
+}

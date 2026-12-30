@@ -7,7 +7,7 @@ import AustrianLawLean.VGVG.Genehmigung
 Fassung: RIS, Grundverkehrsgesetz (Vorarlberg), Gesetzesnummer `20000597`, Fassung vom 30. Dezember 2026 (CC BY 4.0): § 1, § 4 (`LVB40037547`), § 6a (`LVB40037574`), § 7 (`LVB40037550`), § 9 (`LVB40037552`), § 15, § 15a, § 24, § 28.
 Der Text ist am 1. Jänner 2027 derselbe.
 
-Zwei Bilder: (1) Was erwerben Sie und wer sind Sie? (2) Welcher Grund?
+5 Bilder, die nacheinander gelesen werden; `gesamt` setzt sie zusammen.
 Die Weichen kommen aus `VGVG.Genehmigung`.
 
 ## Befunde
@@ -40,6 +40,9 @@ open Grundlagen.Entscheidungsbaum
 open Grundlagen.Grunderwerb
 
 inductive Blatt where
+  | person
+  | erbfall
+  | bauweiter
   | weiter
   | erbenFrei
   | erbenFremd
@@ -62,35 +65,56 @@ def auslFrage : Baum Lage Blatt :=
       (.blatt .auslFrei) (.blatt .auslGenehmigung))
     (.blatt .weiter)
 
-def erstBaum : Baum Lage Blatt :=
-  wasFrage "LVB40037547" (lg `Recht4) auslFrage auslFrage
-    (.fragen2 "miete" "Pachten Sie einen Landwirtschaftsbetrieb\n(oder Acker in einem Verordnungsgebiet),\nmieten Sie Ferienräume oder (als Aus-\nländer) etwas anderes als Ihr ganz-\njähriges Zuhause?" Lage.miete "LVB40037547" (lg `genehmigungspflicht4) .offen auslFrage (.blatt .mieteFrei))
-    (.fragen2 "naechste" "Sind Sie Kind, Enkel, Eltern, Groß-\neltern oder deren Nachkommen, Urgroß-\nelter, Ehegatte oder Partner der\nverstorbenen Person?" Lage.nahe "LVB40037552" (lg `ausnahme9) .offen
-      (.blatt .erbenFrei) (.blatt .erbenFremd))
+def wasBaum : Baum Lage Blatt :=
+  wasFrage "LVB40037547" (lg `Recht4) (.blatt .person) (.blatt .person)
+    (.fragen2 "miete" "Pachten Sie einen Landwirtschaftsbetrieb\n(oder Acker in einem Verordnungsgebiet),\nmieten Sie Ferienräume oder (als Aus-\nländer) etwas anderes als Ihr ganz-\njähriges Zuhause?" Lage.miete "LVB40037547" (lg `genehmigungspflicht4) .offen (.blatt .person) (.blatt .mieteFrei))
+    (.blatt .erbfall)
     (.blatt .offen)
 
-def zweitBaum : Baum Lage Blatt :=
+def erbBaum : Baum Lage Blatt :=
+  .fragen2 "naechste" "Sind Sie Kind, Enkel, Eltern, Groß-\neltern oder deren Nachkommen, Urgroß-\nelter, Ehegatte oder Partner der\nverstorbenen Person?" Lage.nahe "LVB40037552" (lg `ausnahme9) .offen
+      (.blatt .erbenFrei) (.blatt .erbenFremd)
+
+def lfBaum : Baum Lage Blatt :=
   .fragen2 "lf" "Ist der Grund land- oder\nforstwirtschaftlich (nicht Bauland)?" Lage.lf "LVB40037547" (lg `genehmigungspflicht4) .offen
     (.fragen2 "lfausn" "Ausnahme des § 9? Gerade Linie,\nGeschwister (auch Partner), Onkel/Tante\nals gesetzliche Erben, Ehegatten,\nScheidung, öffentliche Zwecke, Teilung\nbis 300 m² unbebaut (bewilligt)" Lage.sonst "LVB40037552" (lg `ausnahme9) .offen
       (.blatt .lfFrei) (.blatt .lfGenehmigung))
-    (.fragen2 "bau" "Ist es ein unbebautes Grundstück,\ndas als Baufläche gewidmet ist?" Lage.bau "LVB40037574" (lg `erklaerungspflicht6a) .offen
+    (.blatt .bauweiter)
+
+def bauBaum : Baum Lage Blatt :=
+  .fragen2 "bau" "Ist es ein unbebautes Grundstück,\ndas als Baufläche gewidmet ist?" Lage.bau "LVB40037574" (lg `erklaerungspflicht6a) .offen
       (.fragen2 "bauausn" "Ausnahme? Familie und andere § 9, bis\n800 m² (einmal je Mensch), bis 3000 m²\nneben eigenem Betrieb (einmal je Ort),\nTausch oder Teilung erklärungsfreier\nGründe, nicht bebaubar" Lage.erkl "LVB40037574" (lg `erklaerungspflicht6a) .offen
         (.blatt .baulandFrei) (.blatt .erklaerung))
-      (.blatt .ohne))
+      (.blatt .ohne)
 
+/-- Die Bilder zum Grund hintereinander. -/
+def grund (l : Lage) : Blatt :=
+  match auswerten l lfBaum with
+  | .bauweiter => auswerten l bauBaum
+  | b => b
+
+/-- Alle Bilder hintereinander. -/
 def gesamt (l : Lage) : Blatt :=
-  match auswerten l erstBaum with
-  | .weiter => auswerten l zweitBaum
+  match auswerten l wasBaum with
+  | .person =>
+    match auswerten l auslFrage with
+    | .weiter => grund l
+    | b => b
+  | .erbfall => auswerten l erbBaum
   | b => b
 
 def Blatt.folge : Blatt → Folge
+  | .person | .erbfall | .bauweiter => .offen
   | .weiter | .erbenFremd | .offen => .offen
   | .erbenFrei | .mieteFrei | .auslFrei | .lfFrei | .ohne | .baulandFrei => .keine
   | .auslGenehmigung | .lfGenehmigung => .genehmigung
   | .erklaerung => .erklaerung
 
 def Blatt.kasten : Blatt → Kasten
-  | .weiter => ⟨"weiter", "Weiter im zweiten Bild:\nWelcher Grund ist es?", .ende, "LVB40037547", lg `genehmigungspflicht4⟩
+  | .person => ⟨"person", "Weiter mit dem Bild\n‚Wer sind Sie?‘", .ende, "LVB40037547", lg `genehmigungspflicht4⟩
+  | .erbfall => ⟨"erbfall", "Weiter mit dem Bild\n‚Erbschaft‘", .ende, "LVB40037547", lg `genehmigungspflicht4⟩
+  | .bauweiter => ⟨"bauweiter", "Weiter mit dem Bild\n‚Bauland‘", .ende, "LVB40037547", lg `genehmigungspflicht4⟩
+  | .weiter => ⟨"weiter", "Weiter mit dem Bild\n‚Welcher Grund?‘", .ende, "LVB40037547", lg `genehmigungspflicht4⟩
   | .erbenFrei => ⟨"erben-frei", "Keine Genehmigung. Fürs Grundbuch\nweisen Sie das Verwandtschafts-\nverhältnis nach. Binnen einem Jahr\nverbüchern.", .ende, "LVB40037552", lg `ausnahme9⟩
   | .erbenFremd => ⟨"erben-fremd", "Offen: Die Erbschaft kann genehmigt\nwerden müssen (dann wird genehmigt,\naußer bei Umgehung). Grundverkehrs-\nbehörde fragen, binnen einem Jahr.", .ende, "LVB40037552", lg `ausnahme9⟩
   | .mieteFrei => ⟨"miete-frei", "Keine Genehmigung nach diesem\nGesetz für diese Miete oder Pacht.", .ende, "LVB40037547", lg `genehmigungspflicht4⟩
@@ -103,11 +127,20 @@ def Blatt.kasten : Blatt → Kasten
   | .erklaerung => ⟨"erklaerung", "Schriftliche Erklärung binnen 3 Monaten\nan die Grundverkehrs-Landeskommission:\nBebauung binnen 10 Jahren.", .ende, "LVB40037574", lg `erklaerungspflicht6a⟩
   | .offen => ⟨"offen", "Offen: Bringen Sie binnen 3 Monaten ab\nVertrag den Antrag beim Gemeindeamt ein\nund fragen Sie, ob eine Erklärung\nfehlt.", .ende, "LVB40037547", lg `genehmigungspflicht4⟩
 
-def erstDiagramm : Diagramm :=
-  zeichnen "Vorarlberg: Was erwerben Sie, und wer sind Sie?\nUnsicher? Fragen Sie beim Gemeindeamt, Antrag binnen 3 Monaten." Blatt.kasten erstBaum
+def wasDiagramm : Diagramm :=
+  zeichnen "Vorarlberg: Was bekommen Sie?\nUnsicher? Antrag binnen 3 Monaten." Blatt.kasten wasBaum
 
-def zweitDiagramm : Diagramm :=
-  zeichnen "Vorarlberg: Welcher Grund?\nUnsicher? Antrag oder Erklärung binnen 3 Monaten ab Vertrag." Blatt.kasten zweitBaum
+def personDiagramm : Diagramm :=
+  zeichnen "Vorarlberg: Wer sind Sie?\nUnsicher? Antrag binnen 3 Monaten." Blatt.kasten auslFrage
+
+def erbDiagramm : Diagramm :=
+  zeichnen "Vorarlberg: Erbschaft\nUnsicher? Antrag binnen 3 Monaten." Blatt.kasten erbBaum
+
+def lfDiagramm : Diagramm :=
+  zeichnen "Vorarlberg: Welcher Grund?\nUnsicher? Antrag oder Erklärung binnen 3 Monaten." Blatt.kasten lfBaum
+
+def bauDiagramm : Diagramm :=
+  zeichnen "Vorarlberg: Bauland\nUnsicher? Antrag oder Erklärung binnen 3 Monaten." Blatt.kasten bauBaum
 
 /-! ## Vergleich mit dem Modell -/
 
@@ -115,19 +148,19 @@ open Genehmigung (Ausnahme Recht4 Recht7 Auslaender Bauausnahme)
 
 /-- **Satz:** Im Land- und Forstbereich folgt die Weiche `genehmigungspflicht4`. -/
 theorem vbg_land_wie_modell (lf ausn : Bool) :
-    (auswerten { lf := .ofBool lf, sonst := .ofBool ausn } zweitBaum = .lfGenehmigung ↔
+    (grund { lf := .ofBool lf, sonst := .ofBool ausn } = .lfGenehmigung ↔
       Genehmigung.genehmigungspflicht4 .eigentum true false ⟨false, lf, false, 100000, false, .ofBool ausn⟩ = .ja) := by
   cases lf <;> cases ausn <;> decide
 
 /-- **Satz:** Bei Ausländern folgt die Weiche `auslaenderPflicht` (Eigentum, ohne Gleichstellung). -/
 theorem vbg_ausl_wie_modell (ausn : Bool) :
-    (auswerten { ausl := .ja, nahe := .ofBool ausn } erstBaum = .auslGenehmigung ↔
+    (gesamt { ausl := .ja, nahe := .ofBool ausn } = .auslGenehmigung ↔
       Genehmigung.auslaenderPflicht ⟨.eigentum, false, false, false, 0, false, false, .nein, ⟨ausn, false, false, 100000, false, .nein⟩⟩ = .ja) := by
   cases ausn <;> decide +kernel
 
 /-- **Satz:** Die Bauland-Weiche folgt `erklaerungspflicht6a`, auch bei der 800-m²-Grenze. -/
 theorem vbg_bauland (ausn : Bool) :
-    (auswerten { bau := .ja, erkl := .ofBool ausn } zweitBaum = .erklaerung ↔
+    (grund { bau := .ja, erkl := .ofBool ausn } = .erklaerung ↔
       Genehmigung.erklaerungspflicht6a true ⟨false, 5000, false, false, .nein, .ofBool ausn⟩ = .ja) ∧
     Genehmigung.erklaerungspflicht6a true ⟨true, 800, false, false, .nein, .nein⟩ = .nein ∧
     Genehmigung.erklaerungspflicht6a true ⟨true, 801, false, false, .nein, .nein⟩ = .ja := by
@@ -135,10 +168,9 @@ theorem vbg_bauland (ausn : Bool) :
 
 /-- **Befund:** Erben außerhalb der nächsten Angehörigen: Das Bild sagt ‚offen‘, nie ‚frei‘. -/
 theorem vbg_erben_fremd (l : Lage) (h : l.was = .erben) (n : l.nahe = .nein) : gesamt l = .erbenFremd ∧ (gesamt l).folge = .offen := by
-  have e : auswerten l erstBaum = .erbenFremd := by
-    rw [erstBaum, wasFrage_wert, h]
-    simp [Baum.fragen2, auswerten, Frage.janein, drei, n, stelle]
-  have g : gesamt l = .erbenFremd := by unfold gesamt; rw [e]
+  have e : auswerten l wasBaum = .erbfall := by rw [wasBaum, wasFrage_wert, h]; rfl
+  have g : gesamt l = .erbenFremd := by
+    simp [gesamt, e, erbBaum, Baum.fragen2, auswerten, Frage.janein, drei, n, stelle]
   exact ⟨g, by rw [g]; rfl⟩
 
 theorem vbg_jedes_blatt :
@@ -148,9 +180,9 @@ theorem vbg_jedes_blatt :
   decide +kernel
 
 theorem vbg_bilder :
-    (erstDiagramm.Wohlgeformt ∧ zweitDiagramm.Wohlgeformt) ∧
-    (alleKnotenVerlinkt erstDiagramm && alleKnotenVerlinkt zweitDiagramm) = true ∧
-    ((erstDiagramm.knoten.filter fun k => decide (k.art = .anfang)).map (·.id), (zweitDiagramm.knoten.filter fun k => decide (k.art = .anfang)).map (·.id)) = (["was"], ["lf"]) := by
+    (wasDiagramm.Wohlgeformt ∧ personDiagramm.Wohlgeformt ∧ erbDiagramm.Wohlgeformt ∧ lfDiagramm.Wohlgeformt ∧ bauDiagramm.Wohlgeformt) ∧
+    (alleKnotenVerlinkt wasDiagramm && alleKnotenVerlinkt personDiagramm && alleKnotenVerlinkt erbDiagramm && alleKnotenVerlinkt lfDiagramm && alleKnotenVerlinkt bauDiagramm) = true ∧
+    [wasDiagramm, personDiagramm, erbDiagramm, lfDiagramm, bauDiagramm].map (fun d => (d.knoten.filter fun k => decide (k.art = .anfang)).map (·.id)) = [["was"], ["ausl"], ["naechste"], ["lf"], ["bau"]] := by
   decide +kernel
 
 end AustrianLawLean.VGVG.DiagrammKauf
