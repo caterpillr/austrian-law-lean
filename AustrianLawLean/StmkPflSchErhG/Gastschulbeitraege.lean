@@ -52,11 +52,6 @@ geltenden Fassung.
   der früheren Sprengelschule nach dem Wohnsitzwechsel fort, und der Beitrag wurde der neuen Wohnsitzgemeinde zu Recht vorgeschrieben (im
   Modell: `z1` ja; zu diesem Punkt ist die ordentliche Revision zugelassen, ihr Ausgang ist nicht geprüft). (3) Im Fall des § 23 Abs 4
   braucht es keine Zustimmung, der Beitrag wurde zu Recht vorgeschrieben (`z1` ja).
-* Höchstgericht: VwGH 3. Februar 2025, Ra 2024/10/0040, nach dem Zitat im genannten Erkenntnis des LVwG, nicht selbst gelesen: »Die
-  Pflicht zur Leistung von Gastschulbeiträgen ist daher von der Voraussetzung abhängig, dass ein Schüler in einem anderen Schulsprengel als
-  jenem, in dem er seinen Hauptwohnsitz hat, einen (weiteren) Wohnsitz und zwar zum Zweck des Schulbesuchs begründet hat«. Das LVwG wendet
-  den Satz auf ein Kind mit Nebenwohnsitz an (entspricht Z 2). Z 1 verlangt nach seinem Wortlaut keinen weiteren Wohnsitz; das Modell
-  führt Z 1 nach dem Wortlaut.
 * LVwG 70.35-992/2023 vom 6. Juni 2023 (Beschluss, Zurückverweisung; ECLI:AT:LVWGST:2023:LVwG.70.35.992.2023): Ein Nebenwohnsitz allein
   genügt für Z 2 nicht; das »Wohnen« verlangt den tatsächlichen Aufenthalt samt Nächtigung während des Schuljahres (im Modell: die Eingabe
   `z2`).
