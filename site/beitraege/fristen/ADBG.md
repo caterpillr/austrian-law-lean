@@ -1,0 +1,3 @@
+### Wahlen, Zivildienst, Gewerbe und Weiteres
+| Sport: eine Entscheidung der Anti-Doping-Rechtskommission von der Schiedskommission überprüfen lassen (Verstöße ab 2021) | 4 Wochen | Zustellung | nicht sicher, früher handeln | Die Frist zur Überprüfung ist versäumt | [§ 23 ADBG 2021](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40229472/NOR40229472.html) · [Modell](AustrianLawLean/ADBG/Verfahren.lean) |
+| Sport: die verlangte Verpflichtungserklärung an den Bundes-Sportfachverband schicken | 2 Wochen | Aufforderung | nicht sicher, früher handeln | Die Erklärung ist zu spät | [§ 25 ADBG 2021](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40229474/NOR40229474.html) · [Modell](AustrianLawLean/ADBG/Pflichten.lean) |
