@@ -1,0 +1,44 @@
+# Brauche ich in Niederösterreich eine Baubewilligung?
+
+[← Bauen und Nachbarn](bauen-diagramme.md)
+
+Gartenhaus, Pool, Solaranlage, Carport oder Zaun auf dem eigenen Grund: Die Bilder zeigen, ob Sie ansuchen, anzeigen oder melden müssen und ab wann Sie bauen dürfen (§§ 14, 15, 17, 23 und 26 der NÖ Bauordnung 2014). Stand 30. Dezember 2026.
+
+## Gartenhaus
+
+<!-- SVG:bau-noe-gh|Entscheidungsbaum: Gartenhaus in Niederösterreich -->
+
+## Schwimmbecken
+
+<!-- SVG:bau-noe-pool|Entscheidungsbaum: Schwimmbecken in Niederösterreich -->
+
+## Solaranlage (Photovoltaik)
+
+<!-- SVG:bau-noe-pv|Entscheidungsbaum: Solaranlage (Photovoltaik) in Niederösterreich -->
+
+## Carport
+
+<!-- SVG:bau-noe-cp|Entscheidungsbaum: Carport in Niederösterreich -->
+
+## Zaun oder Mauer
+
+<!-- SVG:bau-noe-zn|Entscheidungsbaum: Zaun oder Mauer in Niederösterreich -->
+
+<p class="hinweiszeile">Keine Rechtsauskunft (<a href="index.html#haftungsausschluss">Haftungsausschluss</a>).</p>
+
+## Was Sie wissen sollten
+
+* **Bewilligung heißt warten.** Erst mit dem Bescheid dürfen Sie bauen (§ 23). Eine Beschwerde eines Nachbarn hält den Bau in der Regel nicht auf, außer die Behörde erkennt ihr aufschiebende Wirkung zu (§ 5 Abs 3). Melden Sie den Beginn vorher; beginnen Sie nicht binnen vier Wochen ab dem genannten Tag, verfällt die Meldung (§ 26).
+* **Carport und Stützmauer** brauchen eine Bewilligung, oft im vereinfachten Verfahren. Welches gilt, fragen Sie beim Bauamt.
+* **Freie Gartenhütte** nur bei einem Wohngebäude, einmal je Wohnung mit Gartenfläche, höchstens 10 m² überdachte Fläche samt Dachvorsprung; die Widmung muss trotzdem passen. Zum Wohnen, mit Sauna oder Ofen ist es offen.
+* **„Weiß nicht“ zählt wie nein.** Klären Sie die Frage dann beim Bauamt, bevor Sie irgendetwas tun.
+* **„Frei“ heißt nur: kein Verfahren nach der Bauordnung.** Bebauungsplan, Abstände, Widmung, Orts-, Natur- und Denkmalschutz, Wasser- und Elektrizitätsrecht und die Zustimmung von Miteigentümern, Vermieter oder Kleingartenverein gelten weiter.
+* **Schon gebaut ohne Bewilligung oder Anzeige?** Das Bild gibt keine Entwarnung. Lassen Sie sich beraten und klären Sie mit dem Bauamt, ob Sie nachträglich ansuchen können.
+
+## Nicht im Baum
+
+Bebauungspläne und Verordnungen der Gemeinde, Zubauten und Umbauten, Abbruch, Heizungen, Folgen eines Schwarzbaus, Naturschutz, Wasserrecht. Hecken sind in den Bildern nicht eigens erfasst.
+
+## Was bewiesen ist
+
+Zu jedem Weg gibt es einen [Satz](AustrianLawLean/Bauordnung/DiagrammNiederoesterreich.lean). Wo ein Weg im Modell zur [Bauordnung](AustrianLawLean/NOeBO/Querschnitt.lean) liegt, zeigt er, dass das Modell bei diesen Antworten dasselbe Verfahren rechnet und wann man laut [Baubeginn](AustrianLawLean/Bauordnung/Baubeginn.lean) beginnen darf. Fragen nach Nutzung, Wohnhaus, Stützmauer, Wänden, Erhaltungsgebot oder Summen kennt das Modell nicht; dort zeigt der Satz nur, welchen Kasten man erreicht. Nicht bewiesen ist, dass die Texte in den Kästen das Gesetz richtig wiedergeben.

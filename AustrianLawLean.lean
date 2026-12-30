@@ -1101,6 +1101,16 @@ import AustrianLawLean.BAO.Zeugen169
 import AustrianLawLean.BAO.Zustaendigkeit49
 import AustrianLawLean.BAO.Zustellung97
 import AustrianLawLean.Bauordnung
+import AustrianLawLean.Bauordnung.Baubeginn
+import AustrianLawLean.Bauordnung.DiagrammBurgenland
+import AustrianLawLean.Bauordnung.DiagrammKaernten
+import AustrianLawLean.Bauordnung.DiagrammNiederoesterreich
+import AustrianLawLean.Bauordnung.DiagrammOberoesterreich
+import AustrianLawLean.Bauordnung.DiagrammSalzburg
+import AustrianLawLean.Bauordnung.DiagrammSteiermark
+import AustrianLawLean.Bauordnung.DiagrammTirol
+import AustrianLawLean.Bauordnung.DiagrammVorarlberg
+import AustrianLawLean.Bauordnung.DiagrammWien
 import AustrianLawLean.Bauordnung.EinfriedungPhotovoltaikMonoton
 import AustrianLawLean.Bauordnung.GartenhausGrenzen
 import AustrianLawLean.Bauordnung.GartenhausMonoton
