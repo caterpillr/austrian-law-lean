@@ -47,7 +47,7 @@ Erneute Prüfung gegen die ganzen Gesetzestexte und die vorliegenden Entscheidun
 | 4 | Die Eingabe ‚Werktag‘ trifft den Samstag nicht. | Behoben: Eingabe `endtagNichtSaSoFeiertag`; beim Sonntag bleibt der 2. Dezember `offen`, im Kopf genannt. Keine Rechnung mit Kalender. |
 | 5 | Übrige Termine ohne Hinweis auf freie Tage. | Im Kopf der Steiermark-Datei genannt; nicht verschoben, offen. |
 | 6, 7 | Verweis auf einen § 23 Abs 4 in Salzburg; unbenutzte Stichtagsfunktionen zu § 23. | Gestrichen, Kopf berichtigt. |
-| 8, 9, 10 | LVwG 70.6-464 verkürzt, VwGH Ra 2024/10/0040 fehlt, 70.35-992 ist ein Beschluss. | Kopf ergänzt; der VwGH-Satz ist als Zitat nach dem LVwG gekennzeichnet, nicht selbst gelesen. |
+| 8, 9, 10 | LVwG 70.6-464 verkürzt, VwGH Ra 2024/10/0040 fehlt, 70.35-992 ist ein Beschluss. | Kopf ergänzt; der VwGH-Satz wird nicht angeführt, weil die Entscheidung nicht gelesen ist. |
 | 11, 12 | Docstring zur Beschwerde falsch; verunglückte Sätze; Herkunft des LVwG-Treffers Salzburg. | Berichtigt. |
 | 13 | Sätze, die nur Definitionen entfalten, ohne Kennzeichnung. | Als ausgewiesen gekennzeichnet. |
 | 14 | ‚Nicht in gleicher Weise‘ steckt in einem `Bool`. | Als Annahme im Docstring von `aufnahme` genannt; nicht umgebaut. |
