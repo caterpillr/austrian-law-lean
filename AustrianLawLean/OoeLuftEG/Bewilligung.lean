@@ -184,14 +184,14 @@ def lagerAnzeige (tag : Datum) (a : Ausnahmen) (s : Lagerstaette) : Option Wertu
   else some (if abs1Schwelle s then .ja else gemeinsamLagerung s)
 
 /-- § 42 Abs 2: 300 l Kategorie 4 reichen nicht („mehr als“), 301 l mit 51 l Kategorie 2 ja; 26 l Kategorie 2 und 26 l Kategorie 3 sind offen. -/
-theorem abs2_grenzen :
+theorem ooelufteg_abs2_grenzen :
     gemeinsamLagerung ⟨0, 51, 0, 300⟩ = .nein ∧ gemeinsamLagerung ⟨0, 51, 0, 301⟩ = .ja ∧
     gemeinsamLagerung ⟨0, 0, 51, 301⟩ = .ja ∧ gemeinsamLagerung ⟨0, 50, 0, 301⟩ = .nein ∧
     gemeinsamLagerung ⟨0, 26, 26, 301⟩ = .offen := by
   decide
 
 /-- § 42 Abs 1: Die Schwellen 100, 600 und 1.000 Liter sind „mehr als“, Kategorie 1 ist schon ab dem ersten Liter anzeigepflichtig. -/
-theorem abs1_grenzen :
+theorem ooelufteg_abs1_grenzen :
     abs1Schwelle ⟨0, 100, 600, 1000⟩ = false ∧ abs1Schwelle ⟨1, 0, 0, 0⟩ = true ∧
     abs1Schwelle ⟨0, 101, 0, 0⟩ = true ∧ abs1Schwelle ⟨0, 0, 601, 0⟩ = true ∧
     abs1Schwelle ⟨0, 0, 0, 1001⟩ = true := by
@@ -218,7 +218,7 @@ def lagerEntscheidungsfrist (s : Lagerstaette) : Lagerfrist :=
   else .offen
 
 /-- § 42 Abs 3: die oberen Grenzen 200, 750 und 5.000 Liter sind eingeschlossen („bis zu“). -/
-theorem abs3_grenzen :
+theorem ooelufteg_abs3_grenzen :
     lagerEntscheidungsfrist ⟨0, 200, 0, 0⟩ = .achtWochen ∧ lagerEntscheidungsfrist ⟨0, 201, 0, 0⟩ = .dreiMonate ∧
     lagerEntscheidungsfrist ⟨0, 0, 750, 0⟩ = .achtWochen ∧ lagerEntscheidungsfrist ⟨0, 0, 751, 0⟩ = .dreiMonate ∧
     lagerEntscheidungsfrist ⟨0, 0, 0, 5000⟩ = .achtWochen ∧ lagerEntscheidungsfrist ⟨0, 0, 0, 5001⟩ = .dreiMonate ∧
