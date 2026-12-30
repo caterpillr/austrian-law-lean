@@ -2817,6 +2817,7 @@ import AustrianLawLean.Fragen.MtdBerufsausuebung
 import AustrianLawLean.Fragen.MtdKompetenzen
 import AustrianLawLean.Fragen.Musikschulen
 import AustrianLawLean.Fragen.MusikschulenFoerderung
+import AustrianLawLean.Fragen.MusiktherapiePflichten
 import AustrianLawLean.Fragen.Mutterschutz
 import AustrianLawLean.Fragen.MutterschutzOeffentlicherDienst
 import AustrianLawLean.Fragen.Nachbarn
@@ -4710,7 +4711,11 @@ import AustrianLawLean.MTDG.Notfall
 import AustrianLawLean.MTDG.Pflichten
 import AustrianLawLean.MTDG.Vorbehalt
 import AustrianLawLean.MusterSchG.Schutzdauer
+import AustrianLawLean.MusThG.Ausbildung
 import AustrianLawLean.MusThG.Berechtigung
+import AustrianLawLean.MusThG.Eintragung
+import AustrianLawLean.MusThG.Pflichten
+import AustrianLawLean.MusThG.Strafen
 import AustrianLawLean.NAeG.Namensaenderung
 import AustrianLawLean.NAG.DauerFamilie
 import AustrianLawLean.NAG.Meldungen

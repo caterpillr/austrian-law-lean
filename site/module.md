@@ -3744,7 +3744,11 @@
 | [`MTDG/Pflichten.lean`](AustrianLawLean/MTDG/Pflichten.lean) | §§ 31, 34, 37, 38, 40 MTD-Gesetz 2024 | `vertrauen_ohne_gefahr_hebt_auf`, `nie_freiberuflich_keine_versicherung` |
 | [`MTDG/Vorbehalt.lean`](AustrianLawLean/MTDG/Vorbehalt.lean) | § 2 Abs 2 und 3, § 3 Abs 3 und 4 MTD-Gesetz 2024 | Tiermedizin außerhalb des Vorbehalts; Gegenbeispiele je Voraussetzung der weiteren Bezeichnungen |
 | [`MusterSchG/Schutzdauer.lean`](AustrianLawLean/MusterSchG/Schutzdauer.lean) | § 6 MuSchG 1990, § 21 Abs 2 PAG (Erneuerungsfrist, Nachfrist, Gesamtlaufzeit) | `erneuerungsMonatsEnde_monat`, `nachfrist_mit_zuschlag`, `fuenfte_nie_rechtzeitig` |
+| [`MusThG/Ausbildung.lean`](AustrianLawLean/MusThG/Ausbildung.lean) | §§ 9 und 10 Musiktherapiegesetz | `masterweg_erreicht_diplomumfang` |
 | [`MusThG/Berechtigung.lean`](AustrianLawLean/MusThG/Berechtigung.lean) | §§ 12, 16a und 36 Abs 3 Musiktherapiegesetz | `ohne_eintragung_nein_mt`, `ruhen_schliesst_aus` |
+| [`MusThG/Eintragung.lean`](AustrianLawLean/MusThG/Eintragung.lean) | §§ 15 Abs 2, 3 und 5, 17 Abs 11, 20 Abs 3 bis 4a, 22 und 23 Musiktherapiegesetz | `wiedereintragung_fruehestens_nach_fuenf_jahren` |
+| [`MusThG/Pflichten.lean`](AustrianLawLean/MusThG/Pflichten.lean) | §§ 24, 27, 27a, 28 bis 31, 33, 34, 36 Abs 5 und 37 Abs 5 Musiktherapiegesetz | `versicherung_zu_klein` |
+| [`MusThG/Strafen.lean`](AustrianLawLean/MusThG/Strafen.lean) | §§ 17 Abs 1, 4 und 8 und 35 Musiktherapiegesetz | `hoechststrafe_qualifiziert_hoeher`, `massnahmen_vor_entziehung` |
 | [`NAeG/Namensaenderung.lean`](AustrianLawLean/NAeG/Namensaenderung.lean) | §§ 1 bis 3 NÄG, VwGH Ra 2024/01/0412, Ra 2025/01/0042 | `kindeswohl_versagt_immer`, `ohne_hindernis_bewilligt`, `sperre_nicht_bei_frueherem_namen`, `mehrere_namen_ausnahme`, `entscheide_wie_bisher`, `entscheide_exakt` (besonders gewichtige Gründe als Wertung, Ausgang `gewichtigeGruendeOffen`), `bewilligtW` (Sicht ohne Grund) |
 | [`NAG/DauerFamilie.lean`](AustrianLawLean/NAG/DauerFamilie.lean) | §§ 45, 46 NAG | `abwesenheit_nie_besser_dauer`, `anrechnung_hilft`, `daueraufenthalt_braucht_modul2`, `quotenplatz_nie_schlechter`, `quote_nur_wo_verlangt` |
 | [`NAG/Meldungen.lean`](AustrianLawLean/NAG/Meldungen.lean) | § 19 Abs 6, 11 NAG | `adresse_beispiele`, `nag_verlust_frist` |
