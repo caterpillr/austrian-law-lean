@@ -21,6 +21,9 @@ eine Gesamtfläche von fünf Hektar oder zumindest eine Futterfläche von drei H
 * Die beiden Flächen sind Alternativen („oder“): eine davon genügt. Das Flächenmerkmal ist aber notwendig: Fehlt es, ist es nein,
   unabhängig von der Eignung.
 * Flächen in Quadratmetern (fünf Hektar = 50 000 m², drei Hektar = 30 000 m²), damit keine Rundung nötig ist.
+* Die Flächenmerkmale gelten für die Kulturfläche der Alm selbst. Die „sonstigen dazugehörigen Grundflächen, Gebäude und andere Anlagen“
+  des § 6b Abs 3 zählen nicht zu den fünf bzw. drei Hektar und werden nicht als eigene Alm geprüft; die Eingabe `gesamtM2` ist die
+  Kulturfläche ohne sie.
 * Die Eigenschaft als Kulturfläche (Kärntner Kulturflächenschutzgesetz § 2 Abs 3 und 4) und die Eignung (Entfernung, Höhenlage,
   Vegetationsperiode) sind Wertungseingaben, je ohne Voreinstellung. Das Kulturflächenschutzgesetz ist nicht modelliert.
 
@@ -31,15 +34,14 @@ Keine Rechtssätze eingebunden.
 
 ## Befunde
 
-* Eine Fläche unter fünf Hektar Gesamtfläche und unter drei Hektar Futterfläche macht keine Alm im Sinne des § 6b Abs 3, auch wenn
+* Eine Kulturfläche unter fünf Hektar Gesamtfläche und unter drei Hektar Futterfläche ist keine Alm im Sinne des § 6b Abs 3, auch wenn
   Kulturfläche und Eignung feststehen (`alm_flaeche_fehlt_nein`).
-* Die Grenzen liegen strikt auf beiden Seiten: 49 999 m² Gesamtfläche genügen nicht, 50 000 m² genügen (`alm_grenze_gesamt`,
-  `alm_grenze_futter`). Die Grenze gilt nur seit 16. Dezember 2020; für frühere Tage gibt `almNachAm` `none`.
+* An beiden Grenzen entscheidet der Wert: 49 999 m² Gesamtfläche (mit Futterfläche 29 999 m²) genügen nicht, 50 000 m² genügen
+  (`alm_grenze_gesamt`, `alm_grenze_gesamt_unter`, `alm_grenze_futter`). Die Grenze gilt nur seit 16. Dezember 2020; für frühere Tage gibt `almNachAm` `none`.
 
 ## Nicht modelliert
 
-* § 6b Abs 1, 2, 4 bis 8 (Führung des Almkatasters, Inhalt, Einsicht, Aufbewahrung, Verordnung): Datenschutz- und Verwaltungsregeln ohne
-  eigene Rechtsfolge für Personen, die diese Module beträfe.
+* § 6b Abs 1, 2, 4 bis 8 (Führung des Almkatasters, Inhalt, Auskunftspflicht des Eigentümers nach Abs 5, Einsicht und Übermittlung nach Abs 6 und 7 lit a für Eigentümer und Nutzungsberechtigte, Aufbewahrung, Verordnung). Nicht modelliert, weil sie keine Fläche und keine Frist rechnen; Auskunfts- und Einsichtsrechte stehen aus.
 * § 6a (Förderung der Almwirtschaft, Maßnahmen „insbesondere“): eine Befugnis des Landes, keine Pflicht und kein Anspruch.
 * § 2 Abs 3 und 4 des Kärntner Kulturflächenschutzgesetzes: als Wertungseingabe `kulturflaeche`.
 * Die Fassung vor dem 16. Dezember 2020 (ohne Mindestfläche) ist nicht als Rechtsfolge gerechnet.
@@ -88,7 +90,7 @@ theorem alm_grenze_gesamt : almNach ja ja 50000 0 = ja := by decide
 theorem alm_grenze_gesamt_unter : almNach ja ja 49999 29999 = nein := by decide
 
 /-- Grenze Futterfläche: genau drei Hektar genügen. -/
-theorem alm_grenze_futter : almNach ja ja 0 30000 = ja := by decide
+theorem alm_grenze_futter : almNach ja ja 30000 30000 = ja := by decide
 
 /-- Beispiel: Kulturfläche ja, Eignung noch nicht geprüft, Gesamtfläche fünf Hektar: offen. -/
 theorem beispiel_alm_eignung_offen : almNach ja offen 50000 0 = offen := by decide

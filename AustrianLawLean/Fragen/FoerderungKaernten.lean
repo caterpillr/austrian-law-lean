@@ -34,7 +34,7 @@ theorem frage_zustimmung_750000 :
 theorem frage_alm_zu_klein :
     almNachAm ⟨2026, 12, 30⟩ .ja .ja 49000 29000 = some .nein := by decide
 
-/-- **Frage:** Meine Fläche in Kärnten hat fünf Hektar Gesamtfläche. Ist sie eine Alm im Sinne des Landwirtschaftsgesetzes?
+/-- **Frage:** Meine Kulturfläche in Kärnten hat fünf Hektar Gesamtfläche, und sie ist eine landwirtschaftliche Kulturfläche. Ist sie eine Alm im Sinne des Landwirtschaftsgesetzes?
     **Antwort:** Das ist offen. Die Fläche reicht, aber ob die Fläche zur weidewirtschaftlichen Nutzung oder zur Mahd geeignet ist
     (Entfernung, Höhenlage), entscheidet der Einzelfall (§ 6b Abs 3 K-LWG). -/
 theorem frage_alm_eignung_offen :

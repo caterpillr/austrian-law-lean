@@ -22,12 +22,12 @@ Wortlaut, auf den sich die Sätze stützen:
 ## Annahmen (Lesarten)
 
 * „4 Prozent über dem Basiszinssatz“ sind vier Prozentpunkte über dem Basiszinssatz (Basis + 4), kein Zuschlag von vier Prozent des Basiszinssatzes.
-* Zinssätze in Hundertstel Prozentpunkten (400 = 4 Prozent, 750 = 7,50 Prozent). Der Basiszinssatz ist eine Eingabe in dieser Einheit:
+* Zinssätze in Hundertstel Prozentpunkten (400 = 4 Prozent, 750 = 7,50 Prozent), mit Vorzeichen (`Int`), weil der Basiszinssatz negativ sein kann. Der Basiszinssatz ist eine Eingabe in dieser Einheit:
   sein Lauf nach § 9 Abs 2 und 3 (Diskontsatz 31. Dezember 1998, Verordnung der Landesregierung, Veränderungen unter 0,5 Prozentpunkten
   bleiben außer Betracht) ist nicht nachgerechnet.
-* Die drei Buchstaben des § 9 Abs 1 sind Wertungen (`Wertung`), je ohne Voreinstellung. Ein Fehlen des Tatbestands ist `nein`, nur wenn
+* Die drei Buchstaben des § 9 Abs 1 (a: nicht oder unvollständig unterrichtet; b: Maßnahme durch Verschulden nicht rechtzeitig oder nicht zumutbar durchgeführt; c: widmungswidrige Verwendung, Auflagen, Berichte oder Nachweise nicht erfüllt) sind Wertungen (`Wertung`), je ohne Voreinstellung. Ein Fehlen des Tatbestands ist `nein`, nur wenn
   alle drei feststehend `nein` sind.
-* Beträge in Cent (75 000 000 Cent = 750 000 Euro). „Überschreiten“ heißt: mehr als die Schwelle; genau 750 000 Euro überschreiten nicht.
+* Beträge in Cent (75 000 000 Cent = 750 000 Euro). „Überschreiten“ heißt: mehr als die Schwelle; genau 750 000 Euro überschreiten die Schwelle nicht.
 * Lit a des § 35 Abs 3 allein beantwortet die Zustimmungsfrage nicht; lit b und lit c sind Wertungseingaben.
 
 ## Rechtsprechung
@@ -37,20 +37,22 @@ Titelsuche „Kärntner Wirtschaftsförderungsgesetz“ bei Vwgh, Lvwg, Vfgh ohn
 
 ## Befunde
 
-* Die Verzinsung einer Rückforderung ist nie niedriger als der Referenzzinssatz und nie niedriger als der Basiszinssatz plus vier
-  Prozentpunkte (`verzinsung_mindestens_referenz`, `verzinsung_mindestens_basis_plus_vier`). Welcher Wert gilt, hängt an der Eingabe.
-* Die Zustimmung nach § 35 Abs 3 lit a folgt der Betragsgrenze strikt: bei 750 000 Euro nein, bei 750 000,01 Euro ja
+* Der Satz des § 9 Abs 1 ist nie niedriger als der Referenzzinssatz und nie niedriger als der Basiszinssatz plus vier Prozentpunkte
+  (`verzinsung_mindestens_referenz`, `verzinsung_mindestens_basis_plus_vier`). Welcher Wert gilt, hängt an der Eingabe. Beginn der Verzinsung ist
+  der Tag der Auszahlung der Fondsmittel; das Modell rechnet keinen Zeitraum, nur den Zinssatz.
+* Die Zustimmung nach § 35 Abs 3 lit a hängt an der Betragsgrenze, die Schwelle selbst zählt nicht mit: bei 750 000 Euro nein, bei 750 000,01 Euro ja
   (`zustimmung_genau_schwelle_nein`, `zustimmung_ueber_schwelle_ja`). Eine Förderung an ein Organmitglied (lit b) bleibt davon unberührt.
 
 ## Nicht modelliert
 
 * § 9 Abs 2 und 3: Lauf des Basiszinssatzes und die 0,5-Prozentpunkte-Schwelle (Eingabe, siehe oben).
 * § 9 Abs 1 Satz 1 Vorbehalt bei der Gewährung und die Frage, ob der Fonds ihn tatsächlich ausgesprochen hat.
-* § 35 Abs 3 lit b und c: Mitglieder der Fondsorgane und Befangenheit (§ 20 Abs 2) als Eingaben, nicht als eigene Rechtsfrage.
+* § 9 Abs 1: Rückerstattung und vorzeitige Fälligkeit nach Kündigung (Rechtsfolge neben der Verzinsung) sowie die Zeit der Verzinsung.
+* § 35 Abs 3 Zeitpunkt „vor Zusicherung der Förderung“ und die Vorlage einer Stellungnahme zum Förderungsfall (Verfahrensschritte, keine Frist).
+* § 35 Abs 3 lit b und c: Mitglieder der Fondsorgane und Befangenheit (§ 20 Abs 2) als Eingaben, nicht als eigene Rechtsfrage. Die Zustimmungsregel wird nicht daraus abgeleitet, ob die Förderung tatsächlich zugesagt wurde.
 * § 35 Abs 1, 2, 2a, 4 und 8 (Ziele, Leitlinien, Richtlinien, Weisungen, Evaluierung), § 36 (Landesaufsicht, Fristen des Einspruchs),
   § 33 (Voranschlag bis 30. November, Jahresabschluss bis 31. März): Organisation des Fonds, nicht in diesem Modul.
-* Die Fassung vor dem 4. Mai 2016 und die Übergangsregel des § 39 Abs 2 (bis 31. Dezember 2001: zehn Millionen Schilling) sind nicht
-  gelesen bzw. abgelaufen.
+* Die Fassung vor dem 4. Mai 2016 sind nicht gelesen. Eine Übergangsregel im Anhang des Gesetzes (Zeile „Bis zum Ablauf des 31. Dezember 2001 tritt in § 35 Abs. 3 lit. a … an die Stelle des Betrages … zehn Millionen Schilling“) ist abgelaufen; ihre genaue Fundstelle (Art. der Novelle) ist im Volltext nicht eindeutig zugeordnet.
 
 ## Geltungsbeginn
 
@@ -67,21 +69,24 @@ open AustrianLawLean.Grundlagen.Wertung.Wertung
 /-! ## § 9 Abs 1: Verzinsung der rückzuerstattenden Förderung -/
 
 /-- Verzinsung nach § 9 Abs 1 Satz 1 in Hundertstel Prozentpunkten: Basiszinssatz plus 4 Prozentpunkte, mindestens der Referenzzinssatz. -/
-def verzinsung (basis referenz : Nat) : Nat := max (basis + 400) referenz
+def verzinsung (basis referenz : Int) : Int := max (basis + 400) referenz
 
 /-- Die Verzinsung ist nie niedriger als der Referenzzinssatz. -/
-theorem verzinsung_mindestens_referenz (basis referenz : Nat) : referenz ≤ verzinsung basis referenz :=
-  Nat.le_max_right _ _
+theorem verzinsung_mindestens_referenz (basis referenz : Int) : referenz ≤ verzinsung basis referenz :=
+  Int.le_max_right _ _
 
 /-- Die Verzinsung ist nie niedriger als der Basiszinssatz plus vier Prozentpunkte. -/
-theorem verzinsung_mindestens_basis_plus_vier (basis referenz : Nat) : basis + 400 ≤ verzinsung basis referenz :=
-  Nat.le_max_left _ _
+theorem verzinsung_mindestens_basis_plus_vier (basis referenz : Int) : basis + 400 ≤ verzinsung basis referenz :=
+  Int.le_max_left _ _
 
 /-- Beispiel: Basiszinssatz 3,50 Prozent (350), Referenzzinssatz 2,00 Prozent (200): es gelten 7,50 Prozent (750). -/
 theorem beispiel_verzinsung_basis_gilt : verzinsung 350 200 = 750 := by decide
 
 /-- Beispiel: Basiszinssatz 0, Referenzzinssatz 5 Prozent (500): die Untergrenze greift, 5 Prozent. -/
 theorem beispiel_verzinsung_referenz_gilt : verzinsung 0 500 = 500 := by decide
+
+/-- Beispiel: negativer Basiszinssatz -0,62 Prozent (-62), Referenzzinssatz 0: es gelten 3,38 Prozent (338). -/
+theorem beispiel_verzinsung_negativ : verzinsung (-62) 0 = 338 := by decide
 
 /-- § 9 Abs 1 Buchstaben a bis c: der Vorbehalt der Verzinsung greift, wenn einer der drei Fälle vorliegt. -/
 def verzinsungAusgeloest (a b c : Wertung) : Wertung := Wertung.oder a (Wertung.oder b c)
@@ -96,6 +101,9 @@ theorem ausgeloest_bei_b (a c : Wertung) : verzinsungAusgeloest a ja c = ja := b
 /-- Ein feststehender Fall in Buchstabe c genügt. -/
 theorem ausgeloest_bei_c (a b : Wertung) : verzinsungAusgeloest a b ja = ja := by
   cases a <;> cases b <;> rfl
+
+/-- Beispiel: nur Buchstabe c feststehend ja: der Vorbehalt greift. -/
+theorem beispiel_ausgeloest_c : verzinsungAusgeloest nein nein ja = ja := rfl
 
 /-- Beispiel: alle drei Buchstaben feststehend nein, dann kein Vorbehalt. -/
 theorem beispiel_ausgeloest_nein : verzinsungAusgeloest nein nein nein = nein := rfl
@@ -128,6 +136,9 @@ theorem zustimmung_ueber_schwelle_ja : zustimmungLitA 75000001 = ja := by decide
 
 /-- Beispiel: Förderung über der Schwelle, kein Organmitglied, kein Befangenheitsgrund: Zustimmung nötig. -/
 theorem beispiel_zustimmung_ja : zustimmungErforderlich 80000000 nein nein = ja := by decide
+
+/-- Beispiel: nur lit c feststehend ja (Befangenheit): Zustimmung nötig, auch unter der Schwelle. -/
+theorem beispiel_zustimmung_befangen : zustimmungErforderlich 0 nein ja = ja := by decide
 
 /-- Beispiel: nur lit b feststehend ja: Zustimmung nötig, auch unter der Schwelle. -/
 theorem beispiel_zustimmung_organ : zustimmungErforderlich 0 ja nein = ja := by decide
