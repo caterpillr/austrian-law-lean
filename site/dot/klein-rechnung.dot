@@ -1,8 +1,8 @@
-digraph "Steuer auf der Rechnung? (Bild 2 von 5)\nUnsicher? Beim Finanzamt fragen." {
+digraph "Steuer auf der Rechnung? (Bild 3 von 6)\nUnsicher? Beim Finanzamt fragen." {
   rankdir=TB;
   node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
   edge [fontname="Helvetica", fontsize=10];
-  label="Steuer auf der Rechnung? (Bild 2 von 5)\nUnsicher? Beim Finanzamt fragen."; labelloc=t; fontname="Helvetica";
+  label="Steuer auf der Rechnung? (Bild 3 von 6)\nUnsicher? Beim Finanzamt fragen."; labelloc=t; fontname="Helvetica";
   "ausgewiesen" [label="Steht auf Ihrer Rechnung\neine Umsatzsteuer, obwohl\nSie befreit sind?", URL="docs/AustrianLawLean/UStG/Rechnung.html#AustrianLawLean.UStG.Rechnung.schuldetAufGrundRechnung", tooltip="Steht auf Ihrer Rechnung eine Umsatzsteuer, obwohl Sie befreit sind?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273699/NOR40273699.html", fillcolor="#dbe9f7"];
   "anU" [label="Ging die Rechnung an ein\nUnternehmen?", URL="docs/AustrianLawLean/UStG/Rechnung.html#AustrianLawLean.UStG.Rechnung.schuldetAufGrundRechnung", tooltip="Ging die Rechnung an ein Unternehmen?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273699/NOR40273699.html", fillcolor="#f2f2f2"];
   "schuldet" [label="Sie schulden den Betrag.\nRechnung beim Kunden\nberichtigen.", URL="docs/AustrianLawLean/UStG/Rechnung.html#AustrianLawLean.UStG.Rechnung.schuldetAufGrundRechnung", tooltip="Sie schulden den Betrag. Rechnung beim Kunden berichtigen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273699/NOR40273699.html", fillcolor="#d0d0d0", peripheries=2];

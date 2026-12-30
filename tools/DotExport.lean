@@ -345,6 +345,7 @@ def beispiele : List (String × Diagramm) :=
     ("betrieb-verfahren", GewO.DiagrammBetriebsanlage.diagramm3),
     ("betrieb-beginn", GewO.DiagrammBetriebsanlage.diagramm4),
     ("betrieb-gastgarten", GewO.DiagrammBetriebsanlage.diagramm5),
+    ("klein-anfang", UStG.DiagrammKleinunternehmer.diagramm0),
     ("klein-grenze", UStG.DiagrammKleinunternehmer.diagramm1),
     ("klein-rechnung", UStG.DiagrammKleinunternehmer.diagramm2),
     ("klein-bezug", UStG.DiagrammKleinunternehmer.diagramm3),
