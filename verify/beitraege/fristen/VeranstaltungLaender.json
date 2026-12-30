@@ -1,0 +1,84 @@
+{
+ "modul": "AustrianLawLean/Alltagsfristen/VeranstaltungLaender.lean",
+ "ab_wann": {
+  "rueckwaertsGewollterBeginn": "rückwärts vom Beginn der Veranstaltung",
+  "rueckwaertsBetriebsbeginn": "rückwärts vom Aufstellen",
+  "eintrittEreignis": "nur Werktage zählen, rückwärts vom Beginn der Veranstaltung"
+ },
+ "zeilen": [
+  {
+   "summe": "64ff79b58b",
+   "id": "noeGemeinde"
+  },
+  {
+   "summe": "bad26ebba5",
+   "id": "noeSonst"
+  },
+  {
+   "summe": "356d6ee061",
+   "id": "stmkMeldung"
+  },
+  {
+   "summe": "ab50c41796",
+   "id": "stmkAnzeige"
+  },
+  {
+   "summe": "14c30f169c",
+   "id": "stmkGross"
+  },
+  {
+   "summe": "c1cace82bd",
+   "id": "ktnGross"
+  },
+  {
+   "summe": "9684049460",
+   "id": "ktnMittel"
+  },
+  {
+   "summe": "26da58ef32",
+   "id": "ktnKlein"
+  },
+  {
+   "summe": "6bb2e3bac1",
+   "id": "sbgAnmeldung"
+  },
+  {
+   "summe": "eaeda090bc",
+   "id": "tirAnmeldung"
+  },
+  {
+   "summe": "3a515def24",
+   "id": "tirGross"
+  },
+  {
+   "summe": "adc45344cd",
+   "id": "tirStrasse"
+  },
+  {
+   "summe": "f49d486a9d",
+   "id": "vbgFremd"
+  },
+  {
+   "summe": "81f135d66d",
+   "id": "wienMobil"
+  },
+  {
+   "summe": "ec46b559d6",
+   "id": "wienEinfach"
+  },
+  {
+   "summe": "aca5df6811",
+   "id": "wienMusik"
+  },
+  {
+   "summe": "5a0c614f35",
+   "id": "wienApparate"
+  }
+ ],
+ "text": [
+  {
+   "summe": "2b0ff6252a",
+   "satz": "veranstaltung_wien"
+  }
+ ]
+}
