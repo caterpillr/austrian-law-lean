@@ -87,7 +87,7 @@ für Zweijährige in alterserweiterten Gruppen und Kinderhäusern (‚ab dem 3. 
 * Die Aufwertung der Beträge (§ 9 Abs 9, § 10 Abs 7).
 * Die Berechnung des Familiennettoeinkommens (§ 9 Abs 4; StKBFG-Durchführungsverordnung 2023 §§ 4 und 5, `LST40031090`,
   `LST40031091`): das Einkommen ist eine Eingabe. § 6 der Verordnung (Frist für Einkommensnachweise) ist nicht gelesen.
-* Die wochenweise Rechnung bei stillgelegten Hauptferien (§ 9 Abs 2 zweiter Satz, Abs 5 dritter und vierter Satz: ein Viertel).
+* Welche Wochen bei stillgelegten Hauptferien zählen; `wochenBetrag` teilt nur den Monatsbetrag. Rundung eines nicht durch vier teilbaren Centbetrags: nicht geregelt (`none`).
 * Nachzahlung und Rückerstattung bei falschen Unterlagen (§ 9 Abs 6 zweiter Satz), Aufbewahrung und Kontrolle.
 * Verfahren, Bescheid und Auszahlung (§ 9 Abs 7 und 8, § 10 Abs 5 und 6).
 * Die Leistungen nach dem Behindertengesetz und dem Kinder- und Jugendhilfegesetz zählen nicht als Beiträge.
@@ -267,6 +267,24 @@ def ersatzMonat (s : Staffel) (f : Fall) (einkommen weitereKinder stunden : Nat)
           beitragsStunden imPflichtjahr hauptferien stunden / 2 * tarif s einkommen weitereKinder
       else 0)
   else none
+
+/-- § 9 Abs 2 zweiter Satz: bei nur wochenweise geöffneten Einrichtungen in den Hauptferien ist der Monatsbetrag durch vier
+zu teilen; § 9 Abs 5 dritter und vierter Satz: auch der Beitragsersatz wird wochenweise gewährt (Lesart: ebenfalls ein Viertel).
+Geht die Teilung in ganzen Cent nicht auf, sagt der Text nichts zur Rundung (`none`).
+@key p9/abs2/satz2
+@key p9/abs5/satz3-4 -/
+def wochenBetrag (monat : Nat) : Option Nat :=
+  if monat % 4 = 0 then some (monat / 4) else none
+
+/-- Vier Wochenbeträge ergeben genau den Monatsbetrag. -/
+theorem stkbfg_vier_wochen (monat woche : Nat) (h : wochenBetrag monat = some woche) : 4 * woche = monat := by
+  unfold wochenBetrag at h
+  split at h
+  · injection h; omega
+  · cases h
+
+example : wochenBetrag 1504 = some 376 := by decide
+example : wochenBetrag 1002 = none := by decide
 
 /-- § 9 Abs 1 Z 2 und Abs 6 dritter Satz: der Höchstbeitrag, den die Erhalterin verlangen darf, wenn sie die Sozialstaffel
 anbietet: ohne Unterlagen der Betrag der höchsten Stufe. Ohne Sozialstaffel regelt § 9 nichts (`none`). -/

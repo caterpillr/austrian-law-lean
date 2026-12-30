@@ -79,3 +79,5 @@ Durchführungsverordnung 2023 und zur Rechtsprechung gelesen (30. 12. 2026).
 Zusätzlich aus den früheren Fassungen: Die Prozentsätze des § 4 Abs 4 und Abs 5 gelten wortgleich seit 1. 1. 2024, der Stichtag von
 `kuerzungSpaetAm` wurde entsprechend vorgezogen. Die Regeln des § 1 Abs 4 zu September, Ferien, Schließtagen und Zusammenlegung sind
 erst seit 14. 9. 2026 im Text; der Modulkopf sagt das. Diese Änderungen nach dem Review hat der Reviewer nicht gesehen.
+
+Nach dem Review außerdem ergänzt (vom Reviewer nicht gesehen): `wochenBetrag` (§ 9 Abs 2 zweiter Satz, Abs 5 dritter und vierter Satz), weil das Stellen-Gate diese drei Sätze als nicht zugeordnet meldete.
