@@ -338,9 +338,13 @@ import AustrianLawLean.AbgEO.Verkauf
 import AustrianLawLean.AbgEO.Vollstreckbarkeit
 import AustrianLawLean.AbgEO.Vollzug
 import AustrianLawLean.AbgEO.Zusammentreffen
+import AustrianLawLean.ADBG.Ausnahmegenehmigung
 import AustrianLawLean.ADBG.Fristen
 import AustrianLawLean.ADBG.Grenzmengen
 import AustrianLawLean.ADBG.GrenzmengenDaten
+import AustrianLawLean.ADBG.Pflichten
+import AustrianLawLean.ADBG.Uebergang
+import AustrianLawLean.ADBG.Verfahren
 import AustrianLawLean.Aenderungen
 import AustrianLawLean.AerzteG.Berufsberechtigung
 import AustrianLawLean.AerzteG.Berufspflichten
@@ -431,6 +435,7 @@ import AustrianLawLean.AktG.Zwangsstrafen258
 import AustrianLawLean.AktG.Zweigniederlassung254
 import AustrianLawLean.AlkStG.Steuer
 import AustrianLawLean.AlkStG.Steuerschuld
+import AustrianLawLean.Alltagsfristen.ADBG
 import AustrianLawLean.Alltagsfristen.ARG
 import AustrianLawLean.Alltagsfristen.ASVG11
 import AustrianLawLean.Alltagsfristen.ASVG12
@@ -480,6 +485,7 @@ import AustrianLawLean.Alltagsfristen.KtnFLG
 import AustrianLawLean.Alltagsfristen.KtnOG
 import AustrianLawLean.Alltagsfristen.KtnStrG
 import AustrianLawLean.Alltagsfristen.MBFG
+import AustrianLawLean.Alltagsfristen.MMHmG
 import AustrianLawLean.Alltagsfristen.MRG
 import AustrianLawLean.Alltagsfristen.NOeKHG
 import AustrianLawLean.Alltagsfristen.NoeMSchLG
@@ -542,6 +548,7 @@ import AustrianLawLean.Altersgrenzen.EStG
 import AustrianLawLean.Altersgrenzen.NOeSportG
 import AustrianLawLean.Altersgrenzen.SanG
 import AustrianLawLean.Altersgrenzen.SbgPSMG
+import AustrianLawLean.Altersgrenzen.SlbgWettUG
 import AustrianLawLean.Altersgrenzen.StmkGPVG
 import AustrianLawLean.Altersgrenzen.TirBSFG
 import AustrianLawLean.Altersgrenzen.TirSBBG
@@ -925,6 +932,7 @@ import AustrianLawLean.Aufbewahrung.BgldHKG
 import AustrianLawLean.Aufbewahrung.DiagrammDarfDasWeg
 import AustrianLawLean.Aufbewahrung.FMG1999
 import AustrianLawLean.Aufbewahrung.HeizVSbg
+import AustrianLawLean.Aufbewahrung.MMHmG
 import AustrianLawLean.Aufbewahrung.MusThG
 import AustrianLawLean.Aufbewahrung.OoeLuftEG
 import AustrianLawLean.Aufbewahrung.StHSchG
@@ -2408,6 +2416,7 @@ import AustrianLawLean.Fragen.AnhangAngabenAllaussagen
 import AustrianLawLean.Fragen.AnlagenStrafen
 import AustrianLawLean.Fragen.AntidiskriminierungLaender
 import AustrianLawLean.Fragen.AntiDoping
+import AustrianLawLean.Fragen.AntiDopingVerfahren
 import AustrianLawLean.Fragen.AntiSlapp
 import AustrianLawLean.Fragen.ArbeitAmSamstag
 import AustrianLawLean.Fragen.ArbeitBesondereBerufe
@@ -2674,6 +2683,7 @@ import AustrianLawLean.Fragen.Gesellschaften
 import AustrianLawLean.Fragen.Gesellschafterausschluss
 import AustrianLawLean.Fragen.Gesellschafterdarlehen
 import AustrianLawLean.Fragen.Gesundheitsberufe
+import AustrianLawLean.Fragen.GesundheitsberufeMmhmgMabg
 import AustrianLawLean.Fragen.GesundheitsberufePflichten
 import AustrianLawLean.Fragen.GesundheitsberuferegisterZeugnis
 import AustrianLawLean.Fragen.GesundheitsberufeSanKardio
@@ -3300,6 +3310,7 @@ import AustrianLawLean.Fragen.Wettbewerb
 import AustrianLawLean.Fragen.Wetten
 import AustrianLawLean.Fragen.WettenBewilligung
 import AustrianLawLean.Fragen.WettenLaender
+import AustrianLawLean.Fragen.WettenSalzburgKunden
 import AustrianLawLean.Fragen.WettenSorgfalt
 import AustrianLawLean.Fragen.WienerKindergarten
 import AustrianLawLean.Fragen.WienFischereirecht
@@ -4743,6 +4754,7 @@ import AustrianLawLean.LWKammer.Landarbeiterkammer
 import AustrianLawLean.LWKammer.Umlage
 import AustrianLawLean.MABG.Ausbildung
 import AustrianLawLean.MABG.Berechtigung
+import AustrianLawLean.MABG.Ergaenzung
 import AustrianLawLean.MaklerG.Allgemein
 import AustrianLawLean.MaklerG.Beendigung
 import AustrianLawLean.MaklerG.Gesetzeskopf
@@ -4782,6 +4794,7 @@ import AustrianLawLean.Meldepflichten.SanG
 import AustrianLawLean.Meldepflichten.SbgGSG
 import AustrianLawLean.Meldepflichten.SchFG
 import AustrianLawLean.Meldepflichten.SlbgFiakerG
+import AustrianLawLean.Meldepflichten.SlbgWettUG
 import AustrianLawLean.Meldepflichten.SOHAG
 import AustrianLawLean.Meldepflichten.StHebAG
 import AustrianLawLean.Meldepflichten.TirBSFG
@@ -4798,6 +4811,7 @@ import AustrianLawLean.MinStG.Steuersaetze
 import AustrianLawLean.MinStG.Steuerschuld
 import AustrianLawLean.MMHmG.Ausbildung
 import AustrianLawLean.MMHmG.Berechtigung
+import AustrianLawLean.MMHmG.Ergaenzung
 import AustrianLawLean.MMHmZV.Zeugnis
 import AustrianLawLean.MRG.AbgabenrechtlicheVorschriften
 import AustrianLawLean.MRG.Abloese
@@ -5757,8 +5771,11 @@ import AustrianLawLean.SKAG.Kostenbeitrag
 import AustrianLawLean.SKAG.Patient
 import AustrianLawLean.SlbgFiakerG.Unternehmen
 import AustrianLawLean.SlbgTZG.Strafen
+import AustrianLawLean.SlbgWettUG.Bewilligung
 import AustrianLawLean.SlbgWettUG.Strafen
+import AustrianLawLean.SlbgWettUG.Wettkunden
 import AustrianLawLean.SlbgWettUG.Wettunternehmer
+import AustrianLawLean.SlbgWettUG.Zuverlaessigkeit
 import AustrianLawLean.SMG.Anzeigepflicht
 import AustrianLawLean.SMG.Aufschub
 import AustrianLawLean.SMG.Auskunft

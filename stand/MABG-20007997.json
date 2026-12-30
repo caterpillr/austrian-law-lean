@@ -161,7 +161,99 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-29",
       "dateien": [
-        "AustrianLawLean/MABG/Berechtigung.lean"
+        "AustrianLawLean/MABG/Berechtigung.lean",
+        "AustrianLawLean/MABG/Ergaenzung.lean"
+      ]
+    },
+    {
+      "kurz": "MABG",
+      "gesetzesnummer": "20007997",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR40179763",
+      "hash": "sha256:3972b03a6d4eac571c3a3dee73a520e2f276a13314c1b27ccc45e9fcc47432a0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/MABG/Ergaenzung.lean"
+      ]
+    },
+    {
+      "kurz": "MABG",
+      "gesetzesnummer": "20007997",
+      "art": "§",
+      "nummer": "26f",
+      "dokumentnummer": "NOR40242703",
+      "hash": "sha256:4c0cd2dd2d26656e374f061aaddae91d59f3168b9451191947e9f5f3d57b19c7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/MABG/Ergaenzung.lean"
+      ]
+    },
+    {
+      "kurz": "MABG",
+      "gesetzesnummer": "20007997",
+      "art": "§",
+      "nummer": "29h",
+      "dokumentnummer": "NOR40264099",
+      "hash": "sha256:9166be3e68ab12621b9d6f94f6cf77f701f9e479cd2da7011f1d33a0e5891a84",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/MABG/Ergaenzung.lean"
+      ]
+    },
+    {
+      "kurz": "MABG",
+      "gesetzesnummer": "20007997",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "NOR40161785",
+      "hash": "sha256:31d26b9f3a14f8ce24d4e3463c4c235530c13f3f76874e8eadfbb9a7870d195a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/MABG/Ergaenzung.lean"
+      ]
+    },
+    {
+      "kurz": "MABG",
+      "gesetzesnummer": "20007997",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "NOR40150045",
+      "hash": "sha256:d611b2eebe49f6a79a62fcb0411ca287407306994a5f06fbd1891686c622f04a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/MABG/Ergaenzung.lean"
+      ]
+    },
+    {
+      "kurz": "MABG",
+      "gesetzesnummer": "20007997",
+      "art": "§",
+      "nummer": "40",
+      "dokumentnummer": "NOR40264089",
+      "hash": "sha256:9f11495d9b56703458ac7fed79ad4a4af1494a78e8c47c19cd26e6fb745fc87e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/MABG/Ergaenzung.lean"
+      ],
+      "historisch": [
+        "NOR40142513"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "MABG §38",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/MABG/Ergaenzung.lean"
       ]
     }
   ]
