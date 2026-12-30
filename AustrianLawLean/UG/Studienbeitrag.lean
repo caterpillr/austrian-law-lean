@@ -268,6 +268,30 @@ theorem ausserordentlich_kein_erlass_nach_abs1 (v n : Nat) (e : Erlass)
     studienbeitrag .ausserordentlichEinzelne v n false e = .zuZahlen beitragStandardCent := by
   simp [studienbeitrag, h, hu]
 
+/-- Befund: Jeder einzelne der allgemeinen Gründe genügt; ohne Grund gibt es keinen Erlass. -/
+theorem jeder_grund_genuegt :
+    hatErlassgrund { mobilitaet := true } false = true ∧ hatErlassgrund { auslandCurriculum := true } false = true ∧
+    hatErlassgrund { beihilfe := true } false = true ∧ hatErlassgrund { partnerschaft := true } false = true ∧
+    hatErlassgrund { ldc := true } false = true ∧ hatErlassgrund { ukraine := true } false = true ∧
+    hatErlassgrund { gehindert := true } false = false ∧ hatErlassgrund { behinderung50 := true } false = false ∧
+    hatErlassgrund { gehindert := true } true = true ∧ hatErlassgrund { behinderung50 := true } true = true ∧
+    hatErlassgrund {} true = false := by
+  decide
+
+/-- Befund: Mit Studierenden-Aufenthaltstitel helfen Krankheit und Behinderung nicht, außerordentlichen Studierenden nur
+    ein Grund des Rektorats oder die ukrainische Staatsangehörigkeit. -/
+theorem drittstaat_und_ausserordentlich :
+    studienbeitrag .drittstaatStudierende 6 9 false { gehindert := true, behinderung50 := true } = .zuZahlen beitragDrittstaatCent ∧
+    studienbeitrag .ausserordentlichEinzelne 0 1 false { rektoratsgrund := true } = .erlassAufAntrag ∧
+    studienbeitrag .ausserordentlichEinzelne 0 1 false { ukraine := true } = .erlassAufAntrag := by
+  decide
+
+/-- Befund: Die Fristen der Studienbeitragsverordnung für Erlass und Rückerstattung. -/
+theorem antragsfristen :
+    erlassAntragBis .winter = ⟨9, 30⟩ ∧ erlassAntragBis .sommer = ⟨2, 28⟩ ∧
+    rueckerstattungAntragBis .winter = ⟨2, 28⟩ ∧ rueckerstattungAntragBis .sommer = ⟨9, 30⟩ := by
+  decide
+
 /-! ## Meldung der Fortsetzung (§ 62 Abs 2 UG, § 38 Abs 4 HSG 2014) -/
 
 /-- Zu zahlender Betrag (Cent) aus dem Ergebnis: bei Erlass und Beitragsfreiheit null. -/

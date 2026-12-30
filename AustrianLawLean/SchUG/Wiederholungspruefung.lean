@@ -224,6 +224,14 @@ def neuerTerminZulaessig (gerechtfertigt : Wertung) (lehrgang : Bool) (jahr : Na
   | .ja => if lehrgang then .offen else ofBool (Datum.le termin ⟨jahr, 11, 30⟩)
   | _ => .offen
 
+/-- Befund: Die Grenze ist der 30. November; ohne Rechtfertigung oder an lehrgangsmäßigen Berufsschulen bleibt offen. -/
+theorem neuer_termin_grenzen :
+    neuerTerminZulaessig .ja false 2027 ⟨2027, 11, 30⟩ = .ja ∧ neuerTerminZulaessig .ja false 2027 ⟨2027, 12, 1⟩ = .nein ∧
+    neuerTerminZulaessig .ja false 2027 ⟨2027, 11, 31⟩ = .nein ∧
+    neuerTerminZulaessig .ja true 2027 ⟨2027, 11, 30⟩ = .offen ∧ neuerTerminZulaessig .nein false 2027 ⟨2027, 11, 30⟩ = .offen ∧
+    neuerTerminZulaessig .offen false 2027 ⟨2027, 11, 30⟩ = .offen := by
+  decide
+
 /-! ### Semesterprüfung in der semestrierten Oberstufe (§ 23a) -/
 
 /-- § 23a Abs 1: Wie oft der Schüler schon angetreten ist und in welchem Fach.
