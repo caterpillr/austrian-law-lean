@@ -271,7 +271,9 @@ def pflichtveranlagung (jahr : Nat) (t : EStG.Veranlagung.Tatbestaende) (mitFrei
     { t with gleichzeitigGesondert := z2Gilt mitFreibetrag t.gleichzeitigGesondert monate, z12 := t.z12 || litm }
 
 /-- § 105a Abs 5 Z 3 mit § 67 Abs 1: feste Lohnsteuer auf sonstige Bezüge in Zehntausendstel Cent. Bei Freibetrag und begünstigten
-    Einkünften aus nichtselbständiger Arbeit fällt auch auf die ersten 620 Euro 6 % an.
+    Einkünften aus nichtselbständiger Arbeit fällt auch auf die ersten 620 Euro 6 % an. Nur die Rechnung der festen Sätze: Die Freigrenze
+    für das Jahressechstel (§ 67 Abs 1 Satz 3) nennt Abs 5 Z 3 nicht; ist sie nicht überschritten, unterbleibt diese Steuer weiter
+    (`Sonderzahlungen`).
     @key 10004570/p105a/abs5/z3 -/
 def festSteuerGenau (ohneFreibetrag620 : Bool) (bezugCent : Nat) : Nat :=
   EStG.Sonderzahlungen.festSteuerGenau bezugCent +
@@ -416,7 +418,7 @@ theorem zu_unrecht :
     zuUnrechtBeruecksichtigt true false true = true ∧ zuUnrechtBeruecksichtigt true true false = true ∧
     zuUnrechtBeruecksichtigt true true true = false ∧ zuUnrechtBeruecksichtigt false false false = false := by decide
 
-/-- **Befund:** Ohne den Freibetrag von 620 Euro kosten die ersten 620 Euro sonstiger Bezüge 37,20 Euro mehr. -/
+/-- **Befund:** Ohne den Freibetrag von 620 Euro kosten die ersten 620 Euro sonstiger Bezüge 37,20 Euro mehr, wenn das Jahressechstel über der Freigrenze liegt. -/
 theorem fest_steuer_ohne_620 :
     festSteuerGenau true 62000 = 37200000 ∧ festSteuerGenau false 62000 = 0 ∧ festSteuerGenau true 30000 = 18000000 ∧
     festSteuerGenau true 100000 = festSteuerGenau false 100000 + 37200000 := by decide
