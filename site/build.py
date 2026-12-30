@@ -1985,6 +1985,7 @@ FRAGEN_GRUPPE = {
     "AntiSlapp": 7,  # AustrianLawLean/Fragen/AntiSlapp.lean (§§ 62a, 73c, 408, 422, 423 ZPO, Art 4 ASRUN)
     "Baulaerm": 2,  # AustrianLawLean/Fragen/Baulaerm.lean (Wr BaulärmG 1973 §§ 2 bis 4, 6; Kärnten Wegfreiheit § 2 Abs 1)
     "StiftungUmwelthaftung": 4,  # AustrianLawLean/Fragen/StiftungUmwelthaftung.lean (BUHG §§ 2 bis 18, BStFG §§ 8 bis 27)
+    "StiftungenOoeVbg": 4,  # AustrianLawLean/Fragen/StiftungenOoeVbg.lean (Oö. Stiftungs- und Fondsgesetz, Stiftungs- und Fondsgesetz Vorarlberg: Fristen)
     "VerfahrenSozialversicherung": 2,  # AustrianLawLean/Fragen/VerfahrenSozialversicherung.lean (ASVG §§ 361 bis 416)
     "MehrfachGeringfuegigDienstordnung": 2,  # AustrianLawLean/Fragen/MehrfachGeringfuegigDienstordnung.lean (ASVG §§ 460c, 471g bis 471m)
     "KassenGremienAufsicht": 2,  # AustrianLawLean/Fragen/KassenGremienAufsicht.lean (ASVG §§ 418 bis 459i)
