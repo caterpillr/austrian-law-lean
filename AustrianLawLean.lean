@@ -2573,6 +2573,7 @@ import AustrianLawLean.Fragen.DPMG
 import AustrianLawLean.Fragen.DraussenUebersicht
 import AustrianLawLean.Fragen.Drohnen
 import AustrianLawLean.Fragen.Eherecht
+import AustrianLawLean.Fragen.EhrungenSymbole
 import AustrianLawLean.Fragen.EigentumErwerbFreizuegigkeit
 import AustrianLawLean.Fragen.Einfuhrabgaben
 import AustrianLawLean.Fragen.EingetragenePartnerschaft
@@ -4492,6 +4493,7 @@ import AustrianLawLean.KrntHSchG.Hinweisgeber
 import AustrianLawLean.KrntIPPC.Strafen
 import AustrianLawLean.KrntLPMG.Ausbildung
 import AustrianLawLean.KrntLPMG.Strafen
+import AustrianLawLean.KrntLSG.Landessymbole
 import AustrianLawLean.KrntSpAG.Spielautomaten
 import AustrianLawLean.KrntSpAG.Spielerschutz
 import AustrianLawLean.KrntTBWG.Bewilligung
@@ -5305,6 +5307,7 @@ import AustrianLawLean.OoeLBG.Strafen
 import AustrianLawLean.OoeLBG.Totenbeschau
 import AustrianLawLean.OoeLBG.Ueberfuehrung
 import AustrianLawLean.OoeLDHG.Kommissionen
+import AustrianLawLean.OoeLSG.Landessymbole
 import AustrianLawLean.OoeLTWO.Wahlrecht
 import AustrianLawLean.OoeLuftEG.Abnahme
 import AustrianLawLean.OoeLuftEG.Bewilligung
@@ -7410,6 +7413,7 @@ import AustrianLawLean.VKG.Karenz
 import AustrianLawLean.VKG.Meldungen
 import AustrianLawLean.VKrG.Verbraucherkredit
 import AustrianLawLean.VKrG.Vertragsform
+import AustrianLawLean.VlbgLSG.Landessymbole
 import AustrianLawLean.VlbgPflSchG.Bewilligung
 import AustrianLawLean.VlbgPflSchG.Strafen
 import AustrianLawLean.VlbgPKSG.Entschaedigung

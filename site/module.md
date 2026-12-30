@@ -3464,6 +3464,7 @@
 | [`Krankenanstalten/Vergleich.lean`](AustrianLawLean/Krankenanstalten/Vergleich.lean) | § 74 StKAG, § 52 Oö. KAG 1997, § 62 SKAG, § 41a Tir KAG (Vergleich 2026) | `ooe_le_tirol`, `stmk_teurer_als_ooe` |
 | [`KrntHSchG/Hinweisgeber.lean`](AustrianLawLean/KrntHSchG/Hinweisgeber.lean) | §§ 4, 7, 10, 14, 17 Abs 2 und 3, 19 K-HSchG | `krnt_gemeinde_grenze`, `krnt_rueckmeldung_grenze`, `krnt_bestaetigung_karfreitag` |
 | [`KrntIPPC/Strafen.lean`](AustrianLawLean/KrntIPPC/Strafen.lean) | § 10 Ktn. IPPC-Anlagengesetz (Strafrahmen 10 000, 35 000 und 3 000 Euro, Gerichtsvorbehalt nach § 22 VStG, Geltung ab 1. August 2021) | `KrntIPPC.Strafen.krnt_geldstrafe_nur_wenn` |
+| [`KrntLSG/Landessymbole.lean`](AustrianLawLean/KrntLSG/Landessymbole.lean) | §§ 5, 8, 14 K-LSG (Landessymbolegesetz Kärnten) | `krntLSG_fuehrung_ohne_grundlage`, `krntLSG_widerruf_tatsache_schlaegt_offen`, `krntLSG_geldstrafe_grenze` |
 | [`KrntSpAG/Spielautomaten.lean`](AustrianLawLean/KrntSpAG/Spielautomaten.lean) | §§ 8 Abs 2, 10 Abs 2 und 5, 12 Abs 3, 4 und 9 K-SGAG | `krnt_standort_80_meter_nein`, `krnt_standort_kuerzt_dauer` |
 | [`KrntSpAG/Spielerschutz.lean`](AustrianLawLean/KrntSpAG/Spielerschutz.lean) | § 15 Abs 1 und 3 K-SGAG | `krnt_einsatz_ueber_zehn_euro_nein`, `krnt_abkuehlung_ab_120_minuten` |
 | [`KrntTBWG/Bewilligung.lean`](AustrianLawLean/KrntTBWG/Bewilligung.lean) | §§ 1, 3, 5 K-TBWG | `lesart_bank_grenze` |
@@ -4263,6 +4264,7 @@
 | [`OoeLBG/Totenbeschau.lean`](AustrianLawLean/OoeLBG/Totenbeschau.lean) | §§ 2, 3, 5 bis 8, 10 bis 14 Oö. Leichenbestattungsgesetz 1985 | `frueher_genannte_entlasten`, `uneinigkeit_gleichen_grades`, `obduktion_erst_nach_beschau` |
 | [`OoeLBG/Ueberfuehrung.lean`](AustrianLawLean/OoeLBG/Ueberfuehrung.lean) | §§ 18 bis 20, 22 bis 25, 27, 29 Oö. Leichenbestattungsgesetz 1985 | `ueberfuehrung_bewilligung`, `gebeine_frei` |
 | [`OoeLDHG/Kommissionen.lean`](AustrianLawLean/OoeLDHG/Kommissionen.lean) | §§ 7a, 10 Oö. Lehrpersonen-Diensthoheitsgesetz | `waehlbar_nie_ja` |
+| [`OoeLSG/Landessymbole.lean`](AustrianLawLean/OoeLSG/Landessymbole.lean) | §§ 7, 8, 9, 13 LSG OÖ (Landessymbole Oberösterreich) | `ooeLSG_fuehrung_ohne_grundlage`, `ooeLSG_verleihung_kann`, `ooeLSG_geldstrafe_grenze` |
 | [`OoeLTWO/Wahlrecht.lean`](AustrianLawLean/OoeLTWO/Wahlrecht.lean) | §§ 1, 20, 27 Oö. LWO (Wahlrecht, Stichtag) | `ooe_lt_ohne_hauptwohnsitz_nichts` |
 | [`OoeLuftEG/Abnahme.lean`](AustrianLawLean/OoeLuftEG/Abnahme.lean) | § 22 Oö. LuftEG 2002 (Abnahme) | `ooelufteg_stillstand_grenze`, `vorlaeufig_seit_2026` |
 | [`OoeLuftEG/Bewilligung.lean`](AustrianLawLean/OoeLuftEG/Bewilligung.lean) | §§ 19 Abs 1 und 2, 21 Abs 1, 42 Abs 1 bis 3 Oö. LuftEG 2002 (Bewilligung, Anzeige) | `bewilligung38_verdraengt`, `gas_anzeige_ab_1MW`, `lager_grenzen` |
@@ -6352,6 +6354,7 @@
 | [`VKG/Meldungen.lean`](AustrianLawLean/VKG/Meldungen.lean) | §§ 1a Abs 3, 2 Abs 5, 3 Abs 3 VKG | `vkg_mitteilungsfristen`, `fruehgeburt_beispiele`, `karenz_teilung_vater` |
 | [`VKrG/Verbraucherkredit.lean`](AustrianLawLean/VKrG/Verbraucherkredit.lean) | §§ 25, 28, 29 VKrG 2026, OGH RS0129532 (Analogie) | `ruecktritt_nach_frist`, `spaetere_info_verlaengert`, `hoechstfrist_gilt_immer`, `ruecktritt_ohne_belehrung_unbefristet`, `kuendigungsfrist_ueber_ein_monat_unwirksam`, `bis_10000_keine_entschaedigung`, `entschaedigung_hoechstens_ein_prozent` |
 | [`VKrG/Vertragsform.lean`](AustrianLawLean/VKrG/Vertragsform.lean) | § 20 Abs 1 VKrG 2026 (Kreditvertrag auf dauerhaftem Datenträger, ohne Folge für die Wirksamkeit) | `form_beruehrt_wirksamkeit_nicht` |
+| [`VlbgLSG/Landessymbole.lean`](AustrianLawLean/VlbgLSG/Landessymbole.lean) | §§ 4, 5, 9, 11 LS-G Vorarlberg (Landessymbole) | `vlbgLSG_fuehrung_ohne_grundlage`, `vlbgLSG_verleihung_kann`, `vlbgLSG_geldstrafe_grenze` |
 | [`VlbgPKSG/Entschaedigung.lean`](AustrianLawLean/VlbgPKSG/Entschaedigung.lean) | § 5a und § 13 Abs 2 Vorarlberger Patienten- und Klientenschutzgesetz (Entschädigung, Grenzen 5 000 und 45 000 Euro, Sperre, Rückzahlung) | `beispiel_vlbg_hoechstgrenze`, `beispiel_vlbg_schaden_vor_2001` |
 | [`VlbgSAG/Ablosung.lean`](AustrianLawLean/VlbgSAG/Ablosung.lean) | §§ 2, 5, 8 Abs 3, 6 und 7, 14, 15 Abs 1 und 2 Servituten-Ablösungsgesetz (Vorarlberg): Ablösung in Geld, Genehmigung, Fristen und Deckel | `vlbgsag_zulaessig_nie_ja`, `halb_groesste` |
 | [`VlbgTZG/Besamung.lean`](AustrianLawLean/VlbgTZG/Besamung.lean) | §§ 12, 13, 27 Tierzuchtgesetz (Vorarlberg) (Besamende Personen, Verlässlichkeit, Anzeige, Samen, Aufbewahrung, vorübergehende Tätigkeit) | `eigenbestand_fremd` |
