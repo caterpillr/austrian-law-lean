@@ -2,6 +2,9 @@ import AustrianLawLean.Grundlagen.Datum
 /-!
 # Steiermärkisches Landtagsklubfinanzierungs-Verfassungsgesetz: Zuwendung an die Landtagsklubs
 
+Frühjahr 2020: Die Vierjahresgrenze für Rücklagen (§ 4 Abs 2) ist keine Frist vor einer Behörde oder einem Gericht; die
+COVID-19-Unterbrechung von Fristen ist deshalb nicht gerechnet (Lesart).
+
 Keine Rechtsauskunft. Siehe README.
 
 Fassung: § 2 (`LST40000276`), § 3 (`LST40035628`), § 4 (`LST40000278`); Gesetzesnummer 20000027; geltende Fassung am 30. Dezember 2026.
