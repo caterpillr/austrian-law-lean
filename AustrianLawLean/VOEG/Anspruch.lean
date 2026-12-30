@@ -1,10 +1,10 @@
 import AustrianLawLean.Grundlagen.Wertung
 
 /-!
-# Verkehrsopfer-Entschädigung: Entschädigungsfälle und Mitfahrer (§ 4 Abs 1, 3, 4, 5 VOEG)
+# Verkehrsopfer-Entschädigung: Entschädigungsfälle, Mitfahrer und Meldepflicht (§ 4 Abs 1, 3, 4, 5, § 10 VOEG)
 
-Fassung: RIS, Fassung vom 20. Dezember 2026, CC BY 4.0. Verkehrsopfer-Entschädigungsgesetz (VOEG), Gesetzesnummer 20005369:
-§ 4 (`NOR40256436`, in der Fassung des Kraftfahr-Versicherungsrechts-Änderungsgesetzes 2023, BGBl. I Nr. 129/2023, seit 23. 12. 2023;
+Fassung: RIS, Fassung vom 20. Dezember 2026, CC BY 4.0. Verkehrsopfer-Entschädigungsgesetz (VOEG), Gesetzesnummer `20005369`:
+§ 10 (`NOR40088436`), § 4 (`NOR40256436`, in der Fassung des Kraftfahr-Versicherungsrechts-Änderungsgesetzes 2023, BGBl. I Nr. 129/2023, seit 23. 12. 2023;
 § 19 Abs 6 regelt die Anwendung auf ältere Anträge). Zitate:
 
 * **§ 4 Abs 1:** „Der Fachverband hat Entschädigung für Personen- und Sachschäden zu leisten, die im Inland durch ein nach den
@@ -14,6 +14,9 @@ Fassung: RIS, Fassung vom 20. Dezember 2026, CC BY 4.0. Verkehrsopfer-Entschädi
   ist, weil der Schädiger den Eintritt der Tatsache, für die er schadenersatzpflichtig ist, vorsätzlich und rechtswidrig herbeiführte, oder
   5. der Versicherungsvertrag aufgrund einer Hinterlegung des Zulassungsscheines und der Kennzeichentafeln gemäß § 52 des
   Kraftfahrgesetzes 1967 (KFG 1967), BGBl. Nr. 267/1967, ruhend gestellt wurde.“
+* **§ 10 Abs 2:** „Verletzt der Geschädigte die ihm nach Abs. 1 auferlegten Pflichten vorsätzlich, so verliert er den Anspruch auf
+  Entschädigung. Bei grob fahrlässiger Verletzung bleibt der Anspruch nur insoweit bestehen, als der Umfang des Schadens auch bei gehöriger
+  Erfüllung dieser Pflichten nicht geringer gewesen wäre.“ Abs 1 Z 1: Personenschäden ohne unnötigen Aufschub der nächsten Polizeidienststelle zu melden.
 * **§ 4 Abs 3:** „Der Fachverband hat im Fall des Abs. 1 Z 1 auch dann Entschädigung zu leisten, wenn mit einem Fahrzeug Schäden nicht im
   Inland verursacht wurden, das Risiko aber als im Inland belegen gilt (§ 5 Z 20 lit. a sublit. bb des Versicherungsaufsichtsgesetzes 2016,
   BGBl. I Nr. 34/2015).“
@@ -90,7 +93,7 @@ der geltenden Fassung des § 4 (seit 23. 12. 2023) ergangen, teils zum VerkOG.
   § 8 (Auslandsunfälle), § 9: eigene Fallgruppen, hier nicht.
 * Die Fristen (drei Monate nach § 5 Abs 6, vier Wochen nach § 8 Abs 3) und das Verfahren nach § 5 Abs 6 bis 9.
 * § 4 Abs 6 (Sachschäden) und § 7 (Gurten- und Helmpflicht): siehe `Sachschaden`.
-* Die Pflichten des Geschädigten nach § 10 (Meldung, Mitwirkung, Schadenminderung).
+* Welche Handlung eine Pflicht nach § 10 Abs 1 verletzt (nur die Folge nach Abs 2 ist abgebildet).
 * § 19 Abs 1 und 2: Das Gesetz gilt für Schadensfälle nach dem 30. 6. 2007; für ältere gilt das Bundesgesetz über den erweiterten
   Schutz der Verkehrsopfer, BGBl. Nr. 322/1977, weiter. Das Modell fragt nicht nach dem Unfalltag.
 * Die Anwendung der Ziffer 5 und der Fassung 2023 auf ältere Anträge (§ 19 Abs 6): Das Modell rechnet mit der geltenden Fassung.
@@ -98,7 +101,7 @@ der geltenden Fassung des § 4 (seit 23. 12. 2023) ergangen, teils zum VerkOG.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 4 Abs 1 bis 5 VOEG | `bestritten_genuegt`, `abs3_risiko_inland`, `abs4_unbekannt`, `kein_fall_nach_abs1_ohne_ziffer`
+-- Modultabelle: §§ 4 Abs 1 bis 5, 10 VOEG | `bestritten_genuegt`, `abs3_risiko_inland`, `abs4_unbekannt`, `kein_fall_nach_abs1_ohne_ziffer`, `vorsatz_verliert`
 
 namespace AustrianLawLean.VOEG.Anspruch
 
@@ -318,5 +321,19 @@ example : mitfahrerAusschlussW { beispielOhneVertrag with keinVertrag := false }
   mitfahrer_nur_z1_z3 _ _ _ rfl rfl
 example : mitfahrerAusschlussW beispielOhneVertrag true nein = nein := mitfahrer_wissen_fehlt _ _
 example : mitfahrerAusschlussW beispielOhneVertrag false offen = nein := mitfahrer_ohne_willen _ _
+
+/-! ## Pflichtverletzung (§ 10 Abs 2) -/
+
+/-- § 10 Abs 2: Bleibt der Anspruch nach Verletzung einer Pflicht nach Abs 1? Vorsätzlich: nein. Grob fahrlässig: nur, soweit der Umfang des
+    Schadens auch bei Erfüllung nicht geringer gewesen wäre (`schadenNichtGeringer`, Wertung). Sonst bleibt er. -/
+def anspruchNachVerletzung (vorsaetzlich grobFahrlaessig : Bool) (schadenNichtGeringer : Wertung) : Wertung :=
+  if vorsaetzlich then nein else if grobFahrlaessig then schadenNichtGeringer else ja
+
+/-- **Satz:** Die vorsätzliche Verletzung verliert den Anspruch, gleich wie der Schaden ausgefallen wäre. -/
+theorem vorsatz_verliert (g : Bool) (w : Wertung) : anspruchNachVerletzung true g w = nein := rfl
+
+/-- Beispiel zu § 10 Abs 2. -/
+example : anspruchNachVerletzung false false offen = ja ∧ anspruchNachVerletzung false true offen = offen ∧
+    anspruchNachVerletzung true false ja = nein := by decide
 
 end AustrianLawLean.VOEG.Anspruch

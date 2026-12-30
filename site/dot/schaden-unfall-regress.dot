@@ -1,0 +1,25 @@
+digraph "Die eigene Haftpflicht will Geld zurück.\nUnsicher bei einer Frage? Nichts anerkennen und beraten." {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Die eigene Haftpflicht will Geld zurück.\nUnsicher bei einer Frage? Nichts anerkennen und beraten."; labelloc=t; fontname="Helvetica";
+  "absicht" [label="Haben Sie den\nSchaden absichtlich\nverursacht?", URL="docs/AustrianLawLean/KHVG/Obliegenheit.html#AustrianLawLean.KHVG.Obliegenheit.regressGegen", tooltip="Haben Sie den Schaden absichtlich verursacht?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40030063/NOR40030063.html", fillcolor="#dbe9f7"];
+  "praemie" [label="Wirft sie Ihnen nur\nvor, dass Sie die\nPrämie nicht bezahlt\nhaben?", URL="docs/AustrianLawLean/KHVG/Obliegenheit.html#AustrianLawLean.KHVG.Obliegenheit.gedeckelt", tooltip="Wirft sie Ihnen nur vor, dass Sie die Prämie nicht bezahlt haben?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40030063/NOR40030063.html", fillcolor="#f2f2f2"];
+  "alk" [label="Wirft sie Ihnen\nAlkohol oder Drogen\nvor, ohne dass eine\nrechtskräftige\nEntscheidung das\nfeststellt?", URL="docs/AustrianLawLean/KHVG/Obliegenheit.html#AustrianLawLean.KHVG.Obliegenheit.alkoholVerletzt", tooltip="Wirft sie Ihnen Alkohol oder Drogen vor, ohne dass eine rechtskräftige Entscheidung das feststellt?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12154630/NOR12154630.html", fillcolor="#f2f2f2"];
+  "vorteil" [label="Wollten Sie sich\noder andere\nbereichern, oder\nhaben Sie selbst\nanerkannt oder den\nProzess geführt?", URL="docs/AustrianLawLean/KHVG/Obliegenheit.html#AustrianLawLean.KHVG.Obliegenheit.rahmen", tooltip="Wollten Sie sich oder andere bereichern, oder haben Sie selbst anerkannt oder den Prozess geführt?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40030063/NOR40030063.html", fillcolor="#f2f2f2"];
+  "r-absicht" [label="Dafür zahlt Ihre\nVersicherung nicht.\nDas Opfer kann den\nFachverband fragen.\nSofort anwaltliche\nHilfe.", URL="docs/AustrianLawLean/KHVG/Obliegenheit.html#AustrianLawLean.KHVG.Obliegenheit.regressGegen", tooltip="Dafür zahlt Ihre Versicherung nicht. Das Opfer kann den Fachverband fragen. Sofort anwaltliche Hilfe.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40030063/NOR40030063.html", fillcolor="#d0d0d0", peripheries=2];
+  "r-praemie" [label="Offen: Hier gilt die\nGrenze von 11 000 €\nnicht. Mahnschreiben\nund Fristen der\nVersicherung prüfen\nlassen.", URL="docs/AustrianLawLean/KHVG/Obliegenheit.html#AustrianLawLean.KHVG.Obliegenheit.gedeckelt", tooltip="Offen: Hier gilt die Grenze von 11 000 € nicht. Mahnschreiben und Fristen der Versicherung prüfen lassen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40030063/NOR40030063.html", fillcolor="#d0d0d0", peripheries=2];
+  "r-alk" [label="Ohne rechtskräftige\nFeststellung liegt\ndiese Verletzung\nnicht vor.\nSchriftlich\nbestreiten.", URL="docs/AustrianLawLean/KHVG/Obliegenheit.html#AustrianLawLean.KHVG.Obliegenheit.alkoholVerletzt", tooltip="Ohne rechtskräftige Feststellung liegt diese Verletzung nicht vor. Schriftlich bestreiten.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12154630/NOR12154630.html", fillcolor="#d0d0d0", peripheries=2];
+  "r-mehr" [label="Offen: Die Grenze\nkann höher sein,\netwa um den Vorteil\noder den Nachteil.\nPrüfen lassen.", URL="docs/AustrianLawLean/KHVG/Obliegenheit.html#AustrianLawLean.KHVG.Obliegenheit.rahmen", tooltip="Offen: Die Grenze kann höher sein, etwa um den Vorteil oder den Nachteil. Prüfen lassen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40030063/NOR40030063.html", fillcolor="#d0d0d0", peripheries=2];
+  "r-grenze" [label="Zurück verlangen\nkann sie höchstens\n11 000 € je\nVerletzung, 22 000 €\nje Unfall. Nichts\nvoreilig anerkennen.", URL="docs/AustrianLawLean/KHVG/Obliegenheit.html#AustrianLawLean.KHVG.Obliegenheit.gedeckelt", tooltip="Zurück verlangen kann sie höchstens 11 000 € je Verletzung, 22 000 € je Unfall. Nichts voreilig anerkennen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40030063/NOR40030063.html", fillcolor="#d0d0d0", peripheries=2];
+  "r-offen" [label="Offen: Fragen Sie\ndie Versicherung\nschriftlich nach dem\nGrund und lassen Sie\nihn prüfen.", URL="docs/AustrianLawLean/KHVG/Obliegenheit.html#AustrianLawLean.KHVG.Obliegenheit.gedeckelt", tooltip="Offen: Fragen Sie die Versicherung schriftlich nach dem Grund und lassen Sie ihn prüfen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40030063/NOR40030063.html", fillcolor="#d0d0d0", peripheries=2];
+  "absicht" -> "r-absicht" [label="ja"];
+  "absicht" -> "praemie" [label="nein"];
+  "praemie" -> "r-praemie" [label="ja"];
+  "praemie" -> "alk" [label="nein"];
+  "alk" -> "r-alk" [label="ja"];
+  "alk" -> "vorteil" [label="nein"];
+  "vorteil" -> "r-mehr" [label="ja"];
+  "vorteil" -> "r-grenze" [label="nein"];
+  "vorteil" -> "r-offen" [label="unklar"];
+}

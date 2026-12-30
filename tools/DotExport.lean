@@ -12,6 +12,7 @@ import AustrianLawLean.SPG.DiagrammAusweis
 import AustrianLawLean.VGG.DiagrammMangel
 import AustrianLawLean.ASVG.DiagrammArbeitsunfall
 import AustrianLawLean.ABGB.DiagrammKlagefrist
+import AustrianLawLean.KHVG.DiagrammUnfall
 import AustrianLawLean.ABGB.DiagrammSchaden
 import AustrianLawLean.ABGB.DiagrammSchadenSonder
 import AustrianLawLean.ASVG.DiagrammKrankengeld
@@ -225,6 +226,10 @@ def beispiele : List (String × Diagramm) :=
     ("schaden-anzeige", ABGB.DiagrammSchadenSonder.anzeigeDiagramm),
     ("schaden-produkt", ABGB.DiagrammSchadenSonder.produktDiagramm),
     ("schaden-amt", ABGB.DiagrammSchadenSonder.amtDiagramm),
+    ("schaden-unfall-direkt", KHVG.DiagrammUnfall.direktDiagramm),
+    ("schaden-unfall-fachverband", KHVG.DiagrammUnfall.fachverbandDiagramm),
+    ("schaden-unfall-regress", KHVG.DiagrammUnfall.regressDiagramm),
+    ("schaden-unfall-zahlung", KHVG.DiagrammUnfall.zahlungDiagramm),
     ("schaden-frist-welche", ABGB.DiagrammKlagefrist.welcheDiagramm),
     ("schaden-frist-drei", ABGB.DiagrammKlagefrist.dreiDiagramm),
     ("schaden-frist-hemmung", ABGB.DiagrammKlagefrist.hemmungDiagramm),

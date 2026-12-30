@@ -43,6 +43,19 @@
       "dateien": [
         "AustrianLawLean/VOEG/Sachschaden.lean"
       ]
+    },
+    {
+      "kurz": "VOEG",
+      "gesetzesnummer": "20005369",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40088436",
+      "hash": "sha256:4afefefe6c633b01f4000d249736ef8a2eef70aac904f4e4cc5b8ef7955ad796",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/VOEG/Anspruch.lean"
+      ]
     }
   ],
   "judikatur": [

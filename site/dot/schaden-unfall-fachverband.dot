@@ -1,0 +1,29 @@
+digraph "Keine Versicherung oder Fahrerflucht: Wer zahlt?\nUnsicher bei einer Frage? Polizei melden und beraten." {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Keine Versicherung oder Fahrerflucht: Wer zahlt?\nUnsicher bei einer Frage? Polizei melden und beraten."; labelloc=t; fontname="Helvetica";
+  "inl" [label="War der Unfall in\nÖsterreich?", URL="docs/AustrianLawLean/VOEG/Sachschaden.html#AustrianLawLean.VOEG.Sachschaden.sachersatzCent", tooltip="War der Unfall in Österreich?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40256436/NOR40256436.html", fillcolor="#dbe9f7"];
+  "flucht" [label="Konnte der\nVerantwortliche\nnicht ermittelt\nwerden (z. B.\nFahrerflucht)?", URL="docs/AustrianLawLean/VOEG/Sachschaden.html#AustrianLawLean.VOEG.Sachschaden.sachersatzCent", tooltip="Konnte der Verantwortliche nicht ermittelt werden (z. B. Fahrerflucht)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40256436/NOR40256436.html", fillcolor="#f2f2f2"];
+  "schwer" [label="Wurde jemand getötet\noder schwer\nverletzt?", URL="docs/AustrianLawLean/VOEG/Sachschaden.html#AustrianLawLean.VOEG.Sachschaden.sachersatzCent", tooltip="Wurde jemand getötet oder schwer verletzt?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40256436/NOR40256436.html", fillcolor="#f2f2f2"];
+  "ohne" [label="Hatte das Fahrzeug\nkeine Versicherung\n(oder waren die\nKennzeichen\nhinterlegt)?", URL="docs/AustrianLawLean/VOEG/Sachschaden.html#AustrianLawLean.VOEG.Sachschaden.sachersatzCent", tooltip="Hatte das Fahrzeug keine Versicherung (oder waren die Kennzeichen hinterlegt)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40256436/NOR40256436.html", fillcolor="#f2f2f2"];
+  "unbef" [label="Fuhr es gegen den\nWillen des Halters\n(der nicht haftet),\noder hat jemand\nabsichtlich\ngeschädigt?", URL="docs/AustrianLawLean/VOEG/Sachschaden.html#AustrianLawLean.VOEG.Sachschaden.sachersatzCent", tooltip="Fuhr es gegen den Willen des Halters (der nicht haftet), oder hat jemand absichtlich geschädigt?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40256436/NOR40256436.html", fillcolor="#f2f2f2"];
+  "f-sach" [label="Der Fachverband\nzahlt den\nPersonenschaden,\nSachschäden nur über\n220 €.\nPersonenschäden\nsofort der Polizei\nmelden.", URL="docs/AustrianLawLean/VOEG/Sachschaden.html#AustrianLawLean.VOEG.Sachschaden.selbstbehaltCent", tooltip="Der Fachverband zahlt den Personenschaden, Sachschäden nur über 220 €. Personenschäden sofort der Polizei melden.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40256436/NOR40256436.html", fillcolor="#d0d0d0", peripheries=2];
+  "f-nosach" [label="Der Fachverband\nzahlt den\nPersonenschaden,\nSachschäden hier\nnicht.\nPersonenschäden\nsofort der Polizei\nmelden.", URL="docs/AustrianLawLean/VOEG/Sachschaden.html#AustrianLawLean.VOEG.Sachschaden.sachersatzCent", tooltip="Der Fachverband zahlt den Personenschaden, Sachschäden hier nicht. Personenschäden sofort der Polizei melden.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40256436/NOR40256436.html", fillcolor="#d0d0d0", peripheries=2];
+  "f-offen" [label="Offen:\nPersonenschaden\nsofort der Polizei\nmelden, Beweise und\nArztbericht sichern\nund beraten.", URL="docs/AustrianLawLean/VOEG/Sachschaden.html#AustrianLawLean.VOEG.Sachschaden.sachersatzCent", tooltip="Offen: Personenschaden sofort der Polizei melden, Beweise und Arztbericht sichern und beraten.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40256436/NOR40256436.html", fillcolor="#d0d0d0", peripheries=2];
+  "f-ohne" [label="Der Fachverband\nzahlt wie eine\nVersicherung. Nicht,\nwenn Sie mitfuhren\nund das wussten.\nPolizei melden.", URL="docs/AustrianLawLean/VOEG/Sachschaden.html#AustrianLawLean.VOEG.Sachschaden.sachersatzCent", tooltip="Der Fachverband zahlt wie eine Versicherung. Nicht, wenn Sie mitfuhren und das wussten. Polizei melden.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40256436/NOR40256436.html", fillcolor="#d0d0d0", peripheries=2];
+  "f-unbef" [label="Der Fachverband\nzahlt. Sachschäden\nnur über 220 €.\nPolizei melden und\nberaten.", URL="docs/AustrianLawLean/VOEG/Sachschaden.html#AustrianLawLean.VOEG.Sachschaden.selbstbehaltCent", tooltip="Der Fachverband zahlt. Sachschäden nur über 220 €. Polizei melden und beraten.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40256436/NOR40256436.html", fillcolor="#d0d0d0", peripheries=2];
+  "f-vers" [label="Dann ist meist die\nVersicherung des\nFahrzeugs zuständig\n(Bild 1). Bestreitet\nsie, beraten.", URL="docs/AustrianLawLean/VOEG/Sachschaden.html#AustrianLawLean.VOEG.Sachschaden.sachersatzCent", tooltip="Dann ist meist die Versicherung des Fahrzeugs zuständig (Bild 1). Bestreitet sie, beraten.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40256436/NOR40256436.html", fillcolor="#d0d0d0", peripheries=2];
+  "f-ausland" [label="Wohnen Sie in\nÖsterreich und\nantwortet der\nVersicherer nicht\nbinnen 3 Monaten\nbegründet, hilft die\nEntschädigungsstelle.\nBeraten.", URL="docs/AustrianLawLean/VOEG/Sachschaden.html#AustrianLawLean.VOEG.Sachschaden.sachersatzCent", tooltip="Wohnen Sie in Österreich und antwortet der Versicherer nicht binnen 3 Monaten begründet, hilft die Entschädigungsstelle. Beraten.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40256436/NOR40256436.html", fillcolor="#d0d0d0", peripheries=2];
+  "inl" -> "flucht" [label="ja"];
+  "flucht" -> "schwer" [label="ja"];
+  "schwer" -> "f-sach" [label="ja"];
+  "schwer" -> "f-nosach" [label="nein"];
+  "schwer" -> "f-offen" [label="unklar"];
+  "flucht" -> "ohne" [label="nein"];
+  "ohne" -> "f-ohne" [label="ja"];
+  "ohne" -> "unbef" [label="nein"];
+  "unbef" -> "f-unbef" [label="ja"];
+  "unbef" -> "f-vers" [label="nein"];
+  "inl" -> "f-ausland" [label="nein"];
+}

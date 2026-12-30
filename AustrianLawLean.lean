@@ -4162,6 +4162,7 @@ import AustrianLawLean.KGVG.Genehmigung
 import AustrianLawLean.KGVG.Verfahren
 import AustrianLawLean.KGVG.Zwangsversteigerung
 import AustrianLawLean.KHKG.Heilvorkommen
+import AustrianLawLean.KHVG.DiagrammUnfall
 import AustrianLawLean.KHVG.Direktanspruch
 import AustrianLawLean.KHVG.Laufzeit
 import AustrianLawLean.KHVG.LaufzeitAllaussagen

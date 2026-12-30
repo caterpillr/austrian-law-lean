@@ -1,0 +1,22 @@
+digraph "Unfall: Kann ich direkt gegen die Versicherung des anderen vorgehen?\nDie Pflichten am Unfallort (Hilfe, Polizei, Daten) gelten daneben." {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Unfall: Kann ich direkt gegen die Versicherung des anderen vorgehen?\nDie Pflichten am Unfallort (Hilfe, Polizei, Daten) gelten daneben."; labelloc=t; fontname="Helvetica";
+  "erm" [label="Kennen Sie das\nandere Fahrzeug oder\nseinen Halter?", URL="docs/AustrianLawLean/VOEG/Sachschaden.html#AustrianLawLean.VOEG.Sachschaden.sachersatzCent", tooltip="Kennen Sie das andere Fahrzeug oder seinen Halter?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40256436/NOR40256436.html", fillcolor="#dbe9f7"];
+  "vers" [label="Hatte das Fahrzeug\neine\nHaftpflichtversicherung?", URL="docs/AustrianLawLean/VOEG/Sachschaden.html#AustrianLawLean.VOEG.Sachschaden.sachersatzCent", tooltip="Hatte das Fahrzeug eine Haftpflichtversicherung?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40256436/NOR40256436.html", fillcolor="#f2f2f2"];
+  "bekannt" [label="Wissen Sie, welche\nVersicherung es ist?", URL="docs/AustrianLawLean/KHVG/Direktanspruch.html#AustrianLawLean.KHVG.Direktanspruch.anspruch", tooltip="Wissen Sie, welche Versicherung es ist?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12154653/NOR12154653.html", fillcolor="#f2f2f2"];
+  "gemeldet" [label="Haben Sie ihr den\nUnfall binnen 4\nWochen schriftlich\ngemeldet, seit Sie\ndie Versicherung\nkannten (oder kennen\nmussten)?", URL="docs/AustrianLawLean/KHVG/Direktanspruch.html#AustrianLawLean.KHVG.Direktanspruch.anspruch", tooltip="Haben Sie ihr den Unfall binnen 4 Wochen schriftlich gemeldet, seit Sie die Versicherung kannten (oder kennen mussten)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12154653/NOR12154653.html", fillcolor="#f2f2f2"];
+  "d-direkt" [label="Sie können direkt\nvon der Versicherung\nverlangen und sie\nklagen, auch\nzusammen mit Lenker\nund Halter. Ihre\nMeldung hemmt die\nVerjährung bis zur\nschriftlichen\nAblehnung. Höchstens\n10 Jahre ab Unfall.", URL="docs/AustrianLawLean/KHVG/Direktanspruch.html#AustrianLawLean.KHVG.Direktanspruch.anspruch", tooltip="Sie können direkt von der Versicherung verlangen und sie klagen, auch zusammen mit Lenker und Halter. Ihre Meldung hemmt die Verjährung bis zur schriftlichen Ablehnung. Höchstens 10 Jahre ab Unfall.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12154650/NOR12154650.html", fillcolor="#d0d0d0", peripheries=2];
+  "d-melden" [label="Jetzt schriftlich\nmelden. Sonst haftet\nder Versicherer nur\nso weit, wie er bei\nrechtzeitiger\nMeldung hätte zahlen\nmüssen.", URL="docs/AustrianLawLean/KHVG/Direktanspruch.html#AustrianLawLean.KHVG.Direktanspruch.anspruch", tooltip="Jetzt schriftlich melden. Sonst haftet der Versicherer nur so weit, wie er bei rechtzeitiger Meldung hätte zahlen müssen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12154653/NOR12154653.html", fillcolor="#d0d0d0", peripheries=2];
+  "d-suchen" [label="Fragen Sie Polizei\noder Halter. Melden\nSie sich dann sofort\n(4 Wochen). Bei\nausländischem\nKennzeichen hilft\nder\nVersicherungsverband.", URL="docs/AustrianLawLean/KHVG/Direktanspruch.html#AustrianLawLean.KHVG.Direktanspruch.anspruch", tooltip="Fragen Sie Polizei oder Halter. Melden Sie sich dann sofort (4 Wochen). Bei ausländischem Kennzeichen hilft der Versicherungsverband.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12154653/NOR12154653.html", fillcolor="#d0d0d0", peripheries=2];
+  "d-fv" [label="Dann zahlt unter\nUmständen der\nFachverband der\nVersicherer: Bild 2.", URL="docs/AustrianLawLean/VOEG/Sachschaden.html#AustrianLawLean.VOEG.Sachschaden.sachersatzCent", tooltip="Dann zahlt unter Umständen der Fachverband der Versicherer: Bild 2.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40256436/NOR40256436.html", fillcolor="#d0d0d0", peripheries=2];
+  "erm" -> "vers" [label="ja"];
+  "vers" -> "bekannt" [label="ja"];
+  "bekannt" -> "gemeldet" [label="ja"];
+  "gemeldet" -> "d-direkt" [label="ja"];
+  "gemeldet" -> "d-melden" [label="nein"];
+  "bekannt" -> "d-suchen" [label="nein"];
+  "vers" -> "d-fv" [label="nein"];
+  "erm" -> "d-fv" [label="nein"];
+}
