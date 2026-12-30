@@ -601,6 +601,7 @@ def beispiele : List (String × Diagramm) :=
     ("wahlkarte-termine", NRWO.DiagrammWahlkarte.terminDiagramm),
     ("wahlkarte-ort", NRWO.DiagrammWahlkarte.ortDiagramm),
     ("wahlkarte-karte", NRWO.DiagrammWahlkarte.karteDiagramm),
+    ("wahlkarte-zustand", NRWO.DiagrammWahlkarte.zustandDiagramm),
     ("wahlkarte-rueck", NRWO.DiagrammWahlkarte.rueckDiagramm),
     ("demonstration-anmelden", VersG.DiagrammDemonstration.anmeldenDiagramm),
     ("demonstration-frist", VersG.DiagrammDemonstration.fristDiagramm),

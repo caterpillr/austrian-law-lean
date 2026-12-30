@@ -576,7 +576,7 @@ Gesetz, das schon einen Kern hat, Paragraph für Paragraph bis zur Vollständigk
     Module vorhanden. Fertig 30. 12. 2026: `ZDG.DiagrammZivildienst`.
 
   **P. Wahlen und Versammlung**
-  - [x] Wahlkarte: Wie bekomme ich sie, und bis wann muss sie zurück? Fünf Bilder zur Nationalratswahl (`NRWO.DiagrammWahlkarte`,
+  - [x] Wahlkarte: Wie bekomme ich sie, und bis wann muss sie zurück? Sechs Bilder zur Nationalratswahl (`NRWO.DiagrammWahlkarte`,
     Seite `site/wahlkarte-diagramm.md`); Landtags- und Gemeinderatswahlen als Tabelle (`Wahlen.Wahlkarte`).
   - [x] Demonstration: Muss ich anmelden, darf sie untersagt werden? Fünf Bilder (`VersG.DiagrammDemonstration`, Seite
     `site/demonstration-diagramm.md`); die Untersagungsgründe des § 6 bleiben als Wertung offen.

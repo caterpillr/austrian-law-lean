@@ -223,20 +223,22 @@ def spaeteWeiterleitungZulaessig (einlangenGewaehrleistet waehlerInformiert : Bo
 def besuchsersuchenRechtzeitig (wahltag : Nat) (t : Zeitpunkt) : Option Bool :=
   if wahltag < geltungsbeginn then none else bisUhr ⟨wahltag - 2, 720⟩ t
 
-/-- § 60 Abs 4 Satz 5: Bis zu diesem Zeitpunkt, „bis zum Tag vor dem Wahltag, 9.00 Uhr“, im Inland zur Post gegebene Wahlkarten
-    sollen nach der Vereinbarung mit der Post am Wahltag bis 17.00 Uhr zugestellt werden. Das ist keine Frist für die Gültigkeit:
-    Dafür zählt das Einlangen (`rechtzeitig`). `none` in der Minute 9:00 und für Wahltage vor 2024.
+/-- § 60 Abs 4 Satz 5: „bis zum Tag vor dem Wahltag, 9.00 Uhr, im Inland im Postweg versendete“ Wahlkarten sollen nach der
+    Vereinbarung mit der Post am Wahltag bis 17.00 Uhr zugestellt werden. `imInland = false`: keine Zusage. Das ist keine Frist für die
+    Gültigkeit: Dafür zählt das Einlangen (`rechtzeitig`). `none` in der Minute 9:00 und für Wahltage vor 2024.
     @key 10001199/p60/abs4/satz5 -/
-def postZusage (wahltag : Nat) (aufgabe : Zeitpunkt) : Option Bool :=
-  if wahltag < geltungsbeginn then none else bisUhr ⟨wahltag - 1, 9 * 60⟩ aufgabe
+def postZusage (wahltag : Nat) (aufgabe : Zeitpunkt) (imInland : Bool) : Option Bool :=
+  if wahltag < geltungsbeginn then none else if !imInland then some false else bisUhr ⟨wahltag - 1, 9 * 60⟩ aufgabe
 
-/-- Die Grenzen der Zusage, und ein Tag vor 2024. -/
+/-- Die Grenzen der Zusage, eine Aufgabe im Ausland und ein Tag vor 2024. -/
 theorem post_zusage_grenzen :
-    postZusage (AVG.Fristen.tagNr 2024 9 29) ⟨AVG.Fristen.tagNr 2024 9 28, 539⟩ = some true ∧
-    postZusage (AVG.Fristen.tagNr 2024 9 29) ⟨AVG.Fristen.tagNr 2024 9 28, 540⟩ = none ∧
-    postZusage (AVG.Fristen.tagNr 2024 9 29) ⟨AVG.Fristen.tagNr 2024 9 28, 541⟩ = some false ∧
-    postZusage (AVG.Fristen.tagNr 2024 9 29) ⟨AVG.Fristen.tagNr 2024 9 29, 0⟩ = some false ∧
-    postZusage (geltungsbeginn - 1) ⟨0, 0⟩ = none ∧ postZusage geltungsbeginn ⟨0, 0⟩ = some true := by decide
+    postZusage (AVG.Fristen.tagNr 2024 9 29) ⟨AVG.Fristen.tagNr 2024 9 28, 539⟩ true = some true ∧
+    postZusage (AVG.Fristen.tagNr 2024 9 29) ⟨AVG.Fristen.tagNr 2024 9 28, 540⟩ true = none ∧
+    postZusage (AVG.Fristen.tagNr 2024 9 29) ⟨AVG.Fristen.tagNr 2024 9 28, 541⟩ true = some false ∧
+    postZusage (AVG.Fristen.tagNr 2024 9 29) ⟨AVG.Fristen.tagNr 2024 9 29, 0⟩ true = some false ∧
+    postZusage (AVG.Fristen.tagNr 2024 9 29) ⟨AVG.Fristen.tagNr 2024 9 28, 539⟩ false = some false ∧
+    postZusage (geltungsbeginn - 1) ⟨0, 0⟩ true = none ∧ postZusage (geltungsbeginn - 1) ⟨0, 0⟩ false = none ∧
+    postZusage geltungsbeginn ⟨0, 0⟩ true = some true := by decide
 
 /-- Ein Wahltag nach 2024 für die Beispiele: Sonntag, 29. September 2024. -/
 def beispielWahltag : Nat := AVG.Fristen.tagNr 2024 9 29

@@ -1,32 +1,22 @@
-digraph "Wahlkarte: Problem mit der Karte" {
+digraph "Wahlkarte: schon weg oder nicht da" {
   rankdir=TB;
   node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
   edge [fontname="Helvetica", fontsize=10];
-  label="Wahlkarte: Problem mit der Karte"; labelloc=t; fontname="Helvetica";
-  "erhalten" [label="Haben Sie die Wahlkarte\nin der Hand?", URL="docs/AustrianLawLean/NRWO/Wahlkarte.html#AustrianLawLean.NRWO.Wahlkarte.antragRechtzeitig", tooltip="Haben Sie die Wahlkarte in der Hand?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40250834/NOR40250834.html", fillcolor="#dbe9f7"];
-  "kaputt" [label="Ist sie beschädigt oder haben\nSie sie falsch ausgefüllt?", URL="docs/AustrianLawLean/NRWO/Wahlkarte.html#AustrianLawLean.NRWO.Wahlkarte.duplikat", tooltip="Ist sie beschädigt oder haben Sie sie falsch ausgefüllt?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40250834/NOR40250834.html", fillcolor="#f2f2f2"];
-  "verschlossen" [label="Ist sie schon zugeklebt oder\ndie Erklärung unterschrieben?", URL="docs/AustrianLawLean/NRWO/Wahlkarte.html#AustrianLawLean.NRWO.Wahlkarte.duplikat", tooltip="Ist sie schon zugeklebt oder die Erklärung unterschrieben?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40250834/NOR40250834.html", fillcolor="#f2f2f2"];
-  "abgegeben" [label="Haben Sie sie schon abgeschickt\noder abgegeben?", URL="docs/AustrianLawLean/NRWO/Wahlkarte.html#AustrianLawLean.NRWO.Wahlkarte.rechtzeitig", tooltip="Haben Sie sie schon abgeschickt oder abgegeben?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40250843/NOR40250843.html", fillcolor="#f2f2f2"];
+  label="Wahlkarte: schon weg oder nicht da"; labelloc=t; fontname="Helvetica";
+  "abgegeben" [label="Haben Sie die Wahlkarte schon\nabgeschickt oder abgegeben?", URL="docs/AustrianLawLean/NRWO/Wahlkarte.html#AustrianLawLean.NRWO.Wahlkarte.rechtzeitig", tooltip="Haben Sie die Wahlkarte schon abgeschickt oder abgegeben?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40250843/NOR40250843.html", fillcolor="#dbe9f7"];
+  "erhalten" [label="Haben Sie die Wahlkarte\nin der Hand?", URL="docs/AustrianLawLean/NRWO/Wahlkarte.html#AustrianLawLean.NRWO.Wahlkarte.antragRechtzeitig", tooltip="Haben Sie die Wahlkarte in der Hand?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40250834/NOR40250834.html", fillcolor="#f2f2f2"];
   "verloren" [label="War die Karte schon bei Ihnen\nund ist jetzt weg?", URL="docs/AustrianLawLean/NRWO/Wahlkarte.html#AustrianLawLean.NRWO.Wahlkarte.duplikat", tooltip="War die Karte schon bei Ihnen und ist jetzt weg?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40250834/NOR40250834.html", fillcolor="#f2f2f2"];
-  "k-keinduplikat" [label="Offen: Für diese\nKarte ist kein\nDuplikat vorge-\nsehen. Karte be-\nhalten, Gemeinde\nfragen.", URL="docs/AustrianLawLean/NRWO/Wahlkarte.html#AustrianLawLean.NRWO.Wahlkarte.duplikat", tooltip="Offen: Für diese Karte ist kein Duplikat vorge- sehen. Karte be- halten, Gemeinde fragen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40250834/NOR40250834.html", fillcolor="#d0d0d0", peripheries=2];
-  "k-duplikat" [label="Sofort zur\nGemeinde zurück-\nbringen. Sie kann\neine neue Karte\nausstellen.", URL="docs/AustrianLawLean/NRWO/Wahlkarte.html#AustrianLawLean.NRWO.Wahlkarte.duplikat", tooltip="Sofort zur Gemeinde zurück- bringen. Sie kann eine neue Karte ausstellen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40250834/NOR40250834.html", fillcolor="#d0d0d0", peripheries=2];
-  "k-gewaehlt" [label="Die Stimme zählt\nnur, wenn die Karte\nrechtzeitig\neinlangt (Stand\nprüfen). Keine\nzweite Karte.", URL="docs/AustrianLawLean/NRWO/Wahlkarte.html#AustrianLawLean.NRWO.Wahlkarte.rechtzeitig", tooltip="Die Stimme zählt nur, wenn die Karte rechtzeitig einlangt (Stand prüfen). Keine zweite Karte.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40250843/NOR40250843.html", fillcolor="#d0d0d0", peripheries=2];
-  "k-weiter" [label="Weiter mit Bild 5.", URL="docs/AustrianLawLean/NRWO/Wahlkarte.html#AustrianLawLean.NRWO.Wahlkarte.rechtzeitig", tooltip="Weiter mit Bild 5.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40250843/NOR40250843.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-gewaehlt" [label="Die Stimme zählt nur,\nwenn die Karte\nrechtzeitig einlangt\n(Stand prüfen). Keine\nzweite Karte.", URL="docs/AustrianLawLean/NRWO/Wahlkarte.html#AustrianLawLean.NRWO.Wahlkarte.rechtzeitig", tooltip="Die Stimme zählt nur, wenn die Karte rechtzeitig einlangt (Stand prüfen). Keine zweite Karte.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40250843/NOR40250843.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-zustand" [label="Weiter mit Bild 5\n(Zustand der Karte).", URL="docs/AustrianLawLean/NRWO/Wahlkarte.html#AustrianLawLean.NRWO.Wahlkarte.antragRechtzeitig", tooltip="Weiter mit Bild 5 (Zustand der Karte).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40250834/NOR40250834.html", fillcolor="#d0d0d0", peripheries=2];
   "k-verloren" [label="Offen: Kein\nDuplikat. Suchen,\nGemeinde fragen.\nOhne Karte dürfen\nSie vermutlich\nnicht wählen.", URL="docs/AustrianLawLean/NRWO/Wahlkarte.html#AustrianLawLean.NRWO.Wahlkarte.duplikat", tooltip="Offen: Kein Duplikat. Suchen, Gemeinde fragen. Ohne Karte dürfen Sie vermutlich nicht wählen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40250834/NOR40250834.html", fillcolor="#d0d0d0", peripheries=2];
-  "k-nicht" [label="Offen: Bei der\nGemeinde fragen\n(Status). Nicht\nabgeholte Post\nholt die Gemeinde\nund gibt sie am\nWahltag aus.", URL="docs/AustrianLawLean/NRWO/Wahlkarte.html#AustrianLawLean.NRWO.Wahlkarte.antragRechtzeitig", tooltip="Offen: Bei der Gemeinde fragen (Status). Nicht abgeholte Post holt die Gemeinde und gibt sie am Wahltag aus.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40250834/NOR40250834.html", fillcolor="#d0d0d0", peripheries=2];
-  "erhalten" -> "kaputt" [label="ja"];
-  "kaputt" -> "verschlossen" [label="ja"];
-  "verschlossen" -> "k-keinduplikat" [label="ja"];
-  "verschlossen" -> "k-duplikat" [label="nein"];
-  "verschlossen" -> "k-keinduplikat" [label="unklar"];
-  "kaputt" -> "abgegeben" [label="nein"];
+  "k-nicht" [label="Offen: Bei der Gemeinde\nfragen. Nicht abgeholte\nPost holt sie und gibt\nsie am Wahltag aus.\nErsatz ist nicht\ngeregelt; ohne Karte\ndürfen Sie vermutlich\nnicht wählen.", URL="docs/AustrianLawLean/NRWO/Wahlkarte.html#AustrianLawLean.NRWO.Wahlkarte.antragRechtzeitig", tooltip="Offen: Bei der Gemeinde fragen. Nicht abgeholte Post holt sie und gibt sie am Wahltag aus. Ersatz ist nicht geregelt; ohne Karte dürfen Sie vermutlich nicht wählen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40250834/NOR40250834.html", fillcolor="#d0d0d0", peripheries=2];
   "abgegeben" -> "k-gewaehlt" [label="ja"];
-  "abgegeben" -> "k-weiter" [label="nein"];
-  "abgegeben" -> "k-gewaehlt" [label="unklar"];
-  "kaputt" -> "k-keinduplikat" [label="unklar"];
+  "abgegeben" -> "erhalten" [label="nein"];
+  "erhalten" -> "k-zustand" [label="ja"];
   "erhalten" -> "verloren" [label="nein"];
   "verloren" -> "k-verloren" [label="ja"];
   "verloren" -> "k-nicht" [label="nein"];
   "verloren" -> "k-verloren" [label="unklar"];
   "erhalten" -> "k-nicht" [label="unklar"];
+  "abgegeben" -> "erhalten" [label="unklar"];
 }
