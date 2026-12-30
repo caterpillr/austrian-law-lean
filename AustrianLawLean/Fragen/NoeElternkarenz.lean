@@ -15,21 +15,21 @@ open AustrianLawLean.Grundlagen
 open AustrianLawLean.NoeMSchLG
 open AustrianLawLean.NOeVKG.Teilzeit
 
-/-- **Frage:** Sie sind schwanger und im niederösterreichischen Landesdienst in der Krankenpflege. Dürfen Sie bis 21 Uhr arbeiten,
+/-- **Frage:** Sie sind schwanger und arbeiten in Niederösterreich im Landesdienst in der Krankenpflege. Dürfen Sie bis 21 Uhr arbeiten,
 wenn Sie danach elf Stunden durchgehend frei haben?
 **Antwort:** Ja, die Nachtarbeitsregel dieses Gesetzes steht bis 22 Uhr nicht entgegen, wenn keine andere Vorschrift Nachtarbeit
 verbietet (§ 5 NÖ MSchLG). -/
-theorem frage_nachtdienst : Arbeitszeit.nachtarbeitVerboten Arbeitszeit.musterPflege (21 * 60) = some .nein := by decide +kernel
+theorem frage_noeelternkarenz_nachtdienst : Arbeitszeit.nachtarbeitVerboten Arbeitszeit.musterPflege (21 * 60) = some .nein := by decide +kernel
 
 /-- **Frage:** Sie sind schwanger, im Landesdienst in Niederösterreich, und Ihre Normalarbeitszeit ist zehn Stunden am Tag. Dürfen Sie
 so lange arbeiten?
 **Antwort:** Nein, mehr als neun Stunden am Tag und 40 in der Woche sind nicht erlaubt (§ 7 NÖ MSchLG). -/
-theorem frage_zehn_stunden : Arbeitszeit.arbeitszeitVerboten true 600 600 2400 = true := by decide +kernel
+theorem frage_noeelternkarenz_zehn_stunden : Arbeitszeit.arbeitszeitVerboten true 600 600 2400 = true := by decide +kernel
 
 /-- **Frage:** Sie stillen noch und arbeiten in Niederösterreich im Landesdienst acht Stunden. Wie viel Zeit bekommen Sie zum Stillen?
 **Antwort:** Ja, Sie haben Anspruch: auf Verlangen zweimal 45 Minuten, oder einmal 90 Minuten, wenn in der Nähe keine
 Stillgelegenheit ist (§ 8 NÖ MSchLG). -/
-theorem frage_stillzeit : Arbeitszeit.stillzeitMinuten true 480 = some 90 := by decide +kernel
+theorem frage_noeelternkarenz_stillzeit : Arbeitszeit.stillzeitMinuten true 480 = some 90 := by decide +kernel
 
 /-- **Frage:** Sie nehmen in Niederösterreich als Mutter im Landesdienst keinen Karenzurlaub, und der Vater arbeitet ebenfalls
 ein Jahr lang in Teilzeit. Haben Sie selbst bis zum vierten Geburtstag Ihres Kindes Teilzeitanspruch?

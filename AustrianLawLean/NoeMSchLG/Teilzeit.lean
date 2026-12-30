@@ -8,7 +8,7 @@ Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, Landesrecht Niederösterreich, NÖ Mutterschutz-Landesgesetz, Gesetzesnummer 20000554, Abruf am 28. Dezember 2026,
 Fassung am 29. Dezember 2026. Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0. Dokumentnummern:
-§ 15f `LNO40057644`, § 15g `LNO40057645` (beide seit 18. August 2021).
+§ 15f (`LNO40057644`), § 15g (`LNO40057645`), beide seit 18. August 2021.
 
 Zitate (Wortlaut der Fassung):
 * **§ 15f Abs 4**: „Die gemäß Abs. 3 Z 1 und 2 mögliche Dauer der Teilzeitarbeit verringert sich um die Anzahl der Monate in denen
@@ -20,7 +20,8 @@ Zitate (Wortlaut der Fassung):
   Anspruch genommenen Monate eines Karenzurlaubes gemäß § 15c.“
 
 Zählweise: Monate wie in `NOeVKG.Karenzurlaub.fristEnde`. Die Monate, die von der möglichen Dauer abgezogen oder dazugezählt
-werden, verschieben das Ende (Lesart). Welche Monate „nicht in Anspruch genommen“ sind, ob also auch die Monate des
+werden, verschieben das Ende (Lesart). Die COVID-19-Gesetze des Frühjahrs 2020 betreffen Fristen vor Behörden und Gerichten, nicht die Meldungen an den
+Dienstgeber. Welche Monate „nicht in Anspruch genommen“ sind, ob also auch die Monate des
 Beschäftigungsverbotes nach der Geburt dazu zählen, sagt Abs 5 nicht; die Zahl ist eine Eingabe.
 
 Rechtsprechung: RIS-Abfragen am 30. Dezember 2026 nach „NÖ Mutterschutz-Landesgesetz“ (VwGH) und „MSchLG“ (VwGH, LVwG, VfGH) sowie
@@ -42,12 +43,12 @@ davor `none`; Dauer, Teilung, Meldung und Kündigungsschutz kennen kein Datum.
 
 ## Nicht modelliert
 
-* § 15f Abs 8 (einmalige Bezüge).
+* § 15f Abs 1 (günstigere Regelungen), Abs 8 (einmalige Bezüge).
 * § 15f Abs 7 Satz 1 Nachweis, dass der andere Elternteil keinen Karenzurlaub nimmt: nur als Eingabe.
-* § 15g Abs 2 (Beginnzeitpunkte), Abs 3 (Meldung; wie § 15f Abs 7, für die Adoptivmutter nicht eigens gerechnet) und Abs 4.
+* § 15g Abs 2 (Beginnzeitpunkte), Abs 3 „unverzüglich“ beim Beginn mit der Annahme, Abs 4 (Verweis auf § 15f).
 -/
 
--- Modultabelle: §§ 15f Abs 4 bis 7, 9, 10 und 15g Abs 1 NÖ MSchLG (Teilzeit), keine Entscheidung | `teilzeit_dauer_beispiele`, `teilzeitEndeMit_ohne_anrechnung`
+-- Modultabelle: §§ 15f Abs 2 bis 7, 9, 10 und 15g Abs 1 NÖ MSchLG (Teilzeit), keine Entscheidung | `teilzeit_dauer_beispiele`, `teilzeitEndeMit_ohne_anrechnung`
 
 namespace AustrianLawLean.NoeMSchLG.Teilzeit
 
@@ -55,7 +56,11 @@ open AustrianLawLean.Grundlagen
 open AustrianLawLean.NOeVKG.Karenzurlaub
 open AustrianLawLean.NOeVKG.Teilzeit
 
-/-! ## Dauer (§ 15f Abs 3 bis 5) -/
+/-! ## Dauer (§ 15f Abs 3 bis 5)
+
+@nicht-modelliert 20000554/p15f/abs1: günstigere Regelungen bleiben unberührt; welche, ist Sache anderer Vorschriften.
+@nicht-modelliert 20000554/p15f/abs8: Höhe der einmaligen Bezüge, Besoldungsrecht.
+-/
 
 /-- § 15f Abs 3 bis 5: Bis zum Ablauf welchen Lebensmonates kann die Teilzeit dauern? Mit Karenz 36 Monate, ohne 48; abzüglich der
 Monate, in denen auch der andere Elternteil Teilzeit nimmt (Abs 4); mit Karenz dazu die Monate vor dem ersten Geburtstag ohne
@@ -82,7 +87,7 @@ theorem teilzeit_dauer_beispiele :
 def teilzeitEndeMit (geburt : Datum) (karenzGenommen : Bool) (andererTeilzeit ohneKarenz ueber : Nat) : Option Datum :=
   match dauerBisMonat karenzGenommen andererTeilzeit ohneKarenz ueber with
   | none => none
-  | some m => if Datum.lt geburt ⟨2021, 8, 18⟩ then none else some (fristEnde geburt m)
+  | some m => if Datum.lt geburt geltungsbeginnElternteil then none else some (fristEnde geburt m)
 
 example : teilzeitEndeMit ⟨2027, 3, 1⟩ false 12 0 0 = some ⟨2030, 2, 28⟩ ∧
     teilzeitEndeMit ⟨2027, 3, 1⟩ true 0 4 0 = some ⟨2030, 6, 30⟩ ∧ teilzeitEndeMit ⟨2021, 8, 17⟩ true 0 0 0 = none := by
@@ -91,7 +96,14 @@ example : teilzeitEndeMit ⟨2027, 3, 1⟩ false 12 0 0 = some ⟨2030, 2, 28⟩
 /-- Ohne Teilzeit des anderen und ohne Verschiebung nach Abs 5 rechnet das Modell dasselbe Ende wie `Mutterschutz.teilzeitEnde`. -/
 theorem teilzeitEndeMit_ohne_anrechnung (geburt : Datum) (k : Bool) :
     teilzeitEndeMit geburt k 0 0 0 = Mutterschutz.teilzeitEnde geburt k := by
-  cases k <;> simp [teilzeitEndeMit, dauerBisMonat, Mutterschutz.teilzeitEnde]
+  cases k <;> rfl
+
+/-- § 15f Abs 2: Die Herabsetzung um mindestens zwei Fünftel ist `Mutterschutz.herabsetzungReicht`.
+
+@key 20000554/p15f/abs2 -/
+def teilzeitAusmassReicht (herabsetzung normalzeit : Nat) : Bool := Mutterschutz.herabsetzungReicht herabsetzung normalzeit
+
+example : teilzeitAusmassReicht 16 40 = true ∧ teilzeitAusmassReicht 15 40 = false := by decide +kernel
 
 /-! ## Teilung und Mindestdauer (§ 15f Abs 6) -/
 
@@ -110,20 +122,23 @@ example : teilungTeilzeit [2] = .ja ∧ teilungTeilzeit [1] = .nein ∧ teilungT
 
 /-! ## Meldung (§ 15f Abs 7) -/
 
-/-- § 15f Abs 7 Satz 1: Zum frühestmöglichen Zeitpunkt: bis zum Ende der Frist nach § 4 Abs 1 (`schutzfristEnde`, Ende der Frist
-ohne Verschiebung eines freien Tages) samt dem Nachweis, dass der andere keine Karenz nimmt. Am ersten Tag danach ist es `offen`,
-bis drei Tage später (ein freier letzter Tag), danach `nein`.
+/-- § 15f Abs 7 Satz 1: Zum frühestmöglichen Zeitpunkt: bis zum Ende der Frist nach § 4 Abs 1 (`schutzfristEnde`, rechnerisches
+Ende) samt dem Nachweis, dass der andere keine Karenz nimmt. Ob und wie ein freier letzter Tag nach hinten rückt, hängt am Rahmen
+`r` (Eingabe): zwischen den Lesarten `offen`. Vor 2000 `offen` (Tageszählung).
 
 @key 20000554/p15f/abs7 -/
-def meldungFruehestens (schutzfristEnde tag : Datum) (nachweisKeineKarenz : Bool) : Wertung.Wertung :=
+def meldungFruehestens (r : Fristende.Regel) (k : Fristende.Fristkalender) (schutzfristEnde tag : Datum)
+    (nachweisKeineKarenz : Bool) : Wertung.Wertung :=
   if !nachweisKeineKarenz then .nein
-  else if Datum.le tag schutzfristEnde then .ja
-  else if Datum.le tag (schutzfristEnde.plusTage 3) then .offen
-  else .nein
+  else if schutzfristEnde.jahr < 2000 || tag.jahr < 2000 then .offen
+  else (r.ende k schutzfristEnde.toTag).rechtzeitig tag.toTag
 
-example : meldungFruehestens ⟨2027, 4, 26⟩ ⟨2027, 4, 26⟩ true = .ja ∧ meldungFruehestens ⟨2027, 4, 26⟩ ⟨2027, 4, 27⟩ true = .offen ∧
-    meldungFruehestens ⟨2027, 4, 26⟩ ⟨2027, 4, 30⟩ true = .nein ∧ meldungFruehestens ⟨2027, 4, 26⟩ ⟨2027, 4, 1⟩ false = .nein := by
-  decide +kernel
+/- Ende der Frist am Samstag, 1. Mai 2027: nach Art 5 EuFrÜb bis Montag, 3. Mai. -/
+example : meldungFruehestens .art5 Fristende.kalender2026 ⟨2027, 5, 1⟩ ⟨2027, 5, 3⟩ true = .ja ∧
+    meldungFruehestens .art5 Fristende.kalender2026 ⟨2027, 5, 1⟩ ⟨2027, 5, 4⟩ true = .nein ∧
+    meldungFruehestens .art5 Fristende.kalender2026 ⟨2027, 4, 26⟩ ⟨2027, 4, 26⟩ true = .ja ∧
+    meldungFruehestens .art5 Fristende.kalender2026 ⟨2027, 4, 26⟩ ⟨2027, 4, 27⟩ true = .nein ∧
+    meldungFruehestens .art5 Fristende.kalender2026 ⟨2027, 4, 26⟩ ⟨2027, 4, 1⟩ false = .nein := by decide +kernel
 
 /-- § 15f Abs 7 Satz 2: Im Anschluss an einen Karenzurlaub oder eine Teilzeit des anderen: spätestens drei Monate vor deren Ende,
 bei einem Karenzurlaub von weniger als drei Monaten (`karenzBeginn` gesetzt) spätestens zwei Monate davor.
@@ -167,5 +182,22 @@ def adoptivmutterTeilzeitMonate (uebernahme : Datum) (nichtGenommeneMonate : Nat
 
 example : adoptivmutterTeilzeitMonate ⟨2027, 3, 1⟩ 6 = some 12 ∧ adoptivmutterTeilzeitMonate ⟨2021, 8, 17⟩ 6 = none := by
   decide +kernel
+
+/-! ## Meldung der Adoptiv- und Pflegemutter (§ 15g Abs 3) -/
+
+/-- § 15g Abs 3: Im Anschluss an einen Karenzurlaub oder eine Teilzeit des anderen spätestens drei Monate, bei einem Karenzurlaub
+unter drei Monaten spätestens zwei Monate vor dessen Ende: wortgleich mit § 15f Abs 7 Satz 2, daher dieselbe Rechnung. Der Beginn
+mit der Annahme („unverzüglich“) ist eine Wertung und nicht gerechnet.
+
+@key 20000554/p15g/abs3 -/
+def meldungAdoptivmutterAnschluss (karenzBeginn : Option Datum) (vorherEnde tag : Datum) : Wertung.Wertung :=
+  meldungAnschluss karenzBeginn vorherEnde tag
+
+example : meldungAdoptivmutterAnschluss none ⟨2027, 6, 1⟩ ⟨2027, 3, 2⟩ = .nein := by decide +kernel
+
+/-!
+@nicht-modelliert 20000554/p15g/abs2: nur die möglichen Zeitpunkte des Beginns, keine Frist und kein Betrag.
+@nicht-modelliert 20000554/p15g/abs4: „im Übrigen ist § 15f anzuwenden“; Schutz und Teilung sind für das Adoptivkind nicht eigens geprüft.
+-/
 
 end AustrianLawLean.NoeMSchLG.Teilzeit
