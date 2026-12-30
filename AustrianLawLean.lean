@@ -1204,6 +1204,8 @@ import AustrianLawLean.BgldStrG.Baulast
 import AustrianLawLean.BgldStrG.Benuetzung
 import AustrianLawLean.BgldStrG.Enteignung
 import AustrianLawLean.BgldStrG.Gueterweg
+import AustrianLawLean.BgldStrG.Umgebungslaerm
+import AustrianLawLean.BgldStrG.Verlauf
 import AustrianLawLean.BgldUHG.Anwendung
 import AustrianLawLean.BgldVergRSG.Gebuehren
 import AustrianLawLean.BgldVergRSG.Nachpruefung
@@ -2927,6 +2929,7 @@ import AustrianLawLean.Fragen.StrassengesetzeAnrainer
 import AustrianLawLean.Fragen.StrassengesetzeRest
 import AustrianLawLean.Fragen.StrassenKosten
 import AustrianLawLean.Fragen.StrassenKtnVbg
+import AustrianLawLean.Fragen.StrassenlaermBgld
 import AustrianLawLean.Fragen.StrassenLaermMaut
 import AustrianLawLean.Fragen.StrassenMautVbg
 import AustrianLawLean.Fragen.StrassenPflichten
