@@ -481,12 +481,14 @@ def grundlageLitK (jahr : Nat) (andere : Option Nat) : Option Nat :=
   | none => festJahr jahr .litK
 
 /-- § 181b mit dem Jahr des Betrags, nach dem Alter zur Zeit der Leistung; unter 15 Jahren und außerhalb 2026/2027 ohne Betrag (`ermessen`
-    bzw. `none`).
+    bzw. `none`). Nach dem Schlussteil Satz 2 bleibt § 180 für diese Gruppe außer Betracht: Das Ergebnis hängt nicht von den Angaben zu
+    Ausbildung und Alter unter 30 (`mitAusbildung`) ab.
     @key 10008147/p181b/t1/satz1
     @key 10008147/p181b/lita
     @key 10008147/p181b/litb
     @key 10008147/p181b/litc/satz1
     @key 10008147/p181b/s1/satz1
+    @key 10008147/p181b/s1/satz2
     @key 20013024/art1p2/z39-41 -/
 def schuelerJahr (jahr alter : Nat) : Option Ergebnis :=
   if jahr = 2026 then some (schueler2026 alter)
@@ -497,16 +499,17 @@ def schuelerJahr (jahr alter : Nat) : Option Ergebnis :=
     else .betrag fest181bC_2027)
   else none
 
-/-- § 181b Schlussteil Satz 2: Für die Teilversicherten nach lit h, i und l bleibt § 180 außer Betracht; sonst gilt `mitAusbildung`.
-    @key 10008147/p181b/s1/satz2 -/
-def grundlageMit180 (teilversichertHIL : Bool) (hbg : Nat) (inAusbildung nachAbschluss unter30 : Bool) (alternativ normal : Nat) : Nat :=
-  if teilversichertHIL then normal else mitAusbildung hbg inAusbildung nachAbschluss unter30 alternativ normal
-
 /-- § 179 Abs 1 Satz 3: Bei Teilversicherten nach § 7 Z 3 lit b zählen die Sonderzahlungen, als ob Beiträge wie für Vollversicherte zu
     entrichten wären (`faelligWieVollversichert`); sonst nur, soweit Sonderbeiträge fällig geworden sind.
     @key 10008147/p179/abs1/satz3 -/
 def angerechneteSonderzahlung (sonder : Nat) (teilversichertZ3litB beitragFaelligGeworden faelligWieVollversichert : Bool) : Nat :=
   if (if teilversichertZ3litB then faelligWieVollversichert else beitragFaelligGeworden) then sonder else 0
+
+/-- Die Beitragsdaten eines Jahres für `grundlage179`: die Sonderzahlungen nach § 179 Abs 1 Satz 2 und 3 angerechnet. -/
+def jahrMitSonderzahlungen (laufend sonder tage : Nat)
+    (teilversichertZ3litB beitragFaelligGeworden faelligWieVollversichert : Bool) : Jahr :=
+  { laufend := laufend, tage := tage
+    sonder := angerechneteSonderzahlung sonder teilversichertZ3litB beitragFaelligGeworden faelligWieVollversichert }
 
 /-! ## § 182: billiges Ermessen -/
 
@@ -550,9 +553,10 @@ example : schuelerJahr 2027 14 = some .ermessen ∧ schuelerJahr 2027 15 = some 
     schuelerJahr 2027 23 = some (.betrag 1850905) ∧ schuelerJahr 2027 24 = some (.betrag 2776304) ∧
     schuelerJahr 2026 18 = some (.betrag 1790044) ∧ schuelerJahr 2028 18 = none := by decide
 
-example : grundlageMit180 true hbgTag2025 true true true 3000000 1800000 = 1800000 ∧
-    grundlageMit180 false hbgTag2025 true true true 3000000 1800000 = 3000000 ∧
-    angerechneteSonderzahlung 100 false true false = 100 ∧ angerechneteSonderzahlung 100 false false true = 0 ∧
+example : grundlage179 (jahrMitSonderzahlungen 270000 100 90 false false true) { laufend := 0, tage := 0 } 90 = some (1080000, 0) ∧
+    grundlage179 (jahrMitSonderzahlungen 270000 100 90 true false true) { laufend := 0, tage := 0 } 90 = some (1080000, 400) := by decide
+
+example : angerechneteSonderzahlung 100 false true false = 100 ∧ angerechneteSonderzahlung 100 false false true = 0 ∧
     angerechneteSonderzahlung 100 true false true = 100 ∧ angerechneteSonderzahlung 100 true true false = 0 := by decide
 
 open AustrianLawLean.Grundlagen.Wertung in

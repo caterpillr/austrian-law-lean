@@ -3,13 +3,15 @@ import AustrianLawLean.ASVG.Angehoerige123
 import AustrianLawLean.Grundlagen.Datum
 
 /-!
-# Noch wirkende Übergangsregeln der Novellen 2001 bis 2010 (§§ 600, 617, 625, 628, 645, 652 ASVG)
+# Noch wirkende Übergangsregeln der Novellen 2001 bis 2010 (§§ 600, 617, 625, 628, 644, 645, 652, 653 ASVG)
 
-Fassung: RIS, geltende Fassung am 30. Dezember 2026, CC BY 4.0, ASVG (Gesetzesnummer `10008147`): § 600 (`NOR40061166`), § 617 (`NOR40251092`), § 625 (`NOR40134267`), § 628 (`NOR40080766`), § 645 (`NOR40110993`), § 652 (`NOR40123305`).
+Fassung: RIS, geltende Fassung am 30. Dezember 2026, CC BY 4.0, ASVG (Gesetzesnummer `10008147`): § 600 (`NOR40061166`), § 617 (`NOR40251092`), § 625 (`NOR40134267`), § 628 (`NOR40080766`), § 645 (`NOR40110993`), § 652 (`NOR40123305`), § 644 (`NOR40110561`), § 653 (`NOR40121082`), § 502 (`NOR40275010`).
 
-Ergänzend gelesen: § 16 APG (`NOR40274909`).
+Ergänzend gelesen: § 16 APG (`NOR40274909`). § 502 Abs 4 und 6 sowie §§ 644 Abs 4 und 653 Abs 3 ASVG sind am 30. Dezember 2026 gelesen.
 
 Zitate:
+* **§ 644 Abs 4 ASVG:** „Für Personen, die erst auf Grund des § 502 Abs. 6 in der Fassung des Bundesgesetzes BGBl. I Nr. 83/2009 Beiträge nachentrichten können, ist § 502 Abs. 4 so anzuwenden, dass auch für die Zeit nach dem 31. März 1959 Beiträge für insgesamt höchstens 180 Versicherungsmonate nachentrichtet werden können.“
+* **§ 653 Abs 3 ASVG:** „Auf Personen, die vor dem 1. Jänner 1955 geboren sind, sind die §§ 238 Abs. 3 Z 4 sowie 243 Abs. 1 Z 1 und Abs. 2 in der am 31. Dezember 2004 geltenden Fassung weiterhin anzuwenden.“
 * **§ 600 Abs 5 ASVG:** „Personen, die am 31. Dezember 1999 nach § 8 Abs. 1 Z 1 lit. d pflichtversichert waren, sowie Pensionisten aus den in § 273 Abs. 6 GSVG genannten Berufsgruppen mit Pensionsstichtagen ab dem 1. Jänner 2000 bleiben in der Krankenversicherung nach diesem Bundesgesetz pflichtversichert.“
 * **§ 625 Abs 5 Satz 2 ASVG:** „Soweit Personen, die nach dem 31. Dezember 1954 geboren sind, bereits vor dem 1. Jänner 2005 Beiträge nach § 227 Abs. 3 unter Vervielfachung der Beitragsgrundlage mit einem Faktor entrichtet haben, sind ihnen die auf die Vervielfachung entfallenden Beitragsteile bei Anfall einer Direktpensionsleistung – aufgewertet mit dem der zeitlichen Lagerung entsprechenden Aufwertungsfaktor (§ 108 Abs. 4) – von Amts wegen zu erstatten; auf Antrag hat die Erstattung schon vor Pensionsanfall zu erfolgen.“
 * **§ 617 Abs 6 ASVG:** „§ 70 Abs. 1 und 2 in der am 31. Dezember 2004 geltenden Fassung ist weiterhin auf Beiträge anzuwenden, die für Beitragszeiträume vor dem 1. Jänner 2005 entrichtet wurden.“
@@ -158,7 +160,6 @@ OGH, Abfragen `ris.py judikatur "ASVG §617"`, `"ASVG §628"`, `"ASVG §645"` mi
 * @nicht-modelliert 10008147/p642: Rückwirkendes Inkrafttreten 2009 und altes Verfahrensrecht für Anträge bis Ende 2008.
 * @nicht-modelliert 10008147/p643: Außerkrafttreten von § 447a Abs 5 2009 und Verteilung der Beihilfenüberdeckung (Trägerorganisation).
 * @nicht-modelliert 10008147/p644/abs1-3: Inkrafttretensdaten der 69. Novelle und erstmalige Anwendung ab Beitragszeiträumen August 2004.
-* @nicht-modelliert 10008147/p644/abs4: Höchstzahl 180 Monate Nachentrichtung für nach § 502 Abs 6 berechtigte NS-Verfolgte; § 502 Abs 4 ist in diesem Paket nicht gelesen.
 * @nicht-modelliert 10008147/p644/abs5-6: § 506a alter Fassung für vor 1955 Geborene (diese sind über dem Regelpensionsalter) und bedingtes Inkrafttreten des Sanierungskonzepts.
 * @nicht-modelliert 10008147/p645/abs1-3: Inkrafttretensdaten der 70. Novelle und Veröffentlichung der Gesamtverträge bis Juli 2010.
 * @nicht-modelliert 10008147/p646: Inkrafttreten mit 2010.
@@ -174,14 +175,15 @@ OGH, Abfragen `ris.py judikatur "ASVG §617"`, `"ASVG §628"`, `"ASVG §645"` mi
 * @nicht-modelliert 10008147/p652/abs5: Neue Bemessungsgrundlage für freie Dienstnehmer für Versicherungsfälle nach November 2010 (alle heutigen) und Evaluierungsberichte bis 2013.
 * @nicht-modelliert 10008147/p652/abs7: Bestellung der Schiedskommissionsvorsitzenden bis 2011.
 * @nicht-modelliert 10008147/p653/abs1-2: Inkrafttretens- und Außerkrafttretensdaten der 73. Novelle.
-* @nicht-modelliert 10008147/p653/abs3: §§ 238 und 243 alter Fassung für vor 1955 Geborene; wirkt, soweit sie erstmals eine Pension beantragen, die Bemessung ist hier nicht gerechnet.
+* § 653 Abs 3 ist nur als Weiche gerechnet (`alteBemessungsregeln653`); die Bemessung nach §§ 238 und 243 alter Fassung selbst nicht.
+  Folge: Wer vor 1955 geboren ist, bekommt aus dem Modell keine Bemessungsgrundlage nach altem Recht.
 * @nicht-modelliert 10008147/p653/abs5: Ausfertigungen ohne Unterschrift im Verfahren der Versicherungsträger nur bis Ende 2010.
 * @nicht-modelliert 10008147/p653/abs4: § 313 alter Fassung nur bei Austritt vor der Kundmachung 2010.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 600, 617, 625, 628, 645, 652 ASVG | `nachkauf_erstattung`, `schulmonate_nur_fuer_tod`, `berufskrankheit_antrag_spaet`, `bestandsschutz_bei_auslandspension`
+-- Modultabelle: §§ 600, 617, 625, 628, 644 Abs 4, 645, 652, 653 Abs 3 ASVG | `nachkauf_erstattung`, `schulmonate_nur_fuer_tod`, `berufskrankheit_antrag_spaet`, `bestandsschutz_bei_auslandspension`
 
 namespace AustrianLawLean.ASVG.Fortwirkend617
 
@@ -311,5 +313,23 @@ theorem fortwirkend_weitere_beispiele :
     alteFassung70 ⟨2004, 12, 31⟩ = true ∧ alteFassung70 ⟨2005, 1, 1⟩ = false ∧
     anfallsalterFrau ⟨1963, 12⟩ = none ∧ anfallsalterFrau ⟨1964, 1⟩ = some 726 ∧ anfallsalterFrau ⟨1968, 7⟩ = some 780 ∧
     vertragErlischt true false = some true ∧ vertragErlischt true true = none ∧ vertragErlischt false false = none := by decide
+
+/-! ## § 644 Abs 4 und § 653 Abs 3 -/
+
+/-- § 644 Abs 4: Wer erst auf Grund des § 502 Abs 6 i.d.F. BGBl. I Nr. 83/2009 Beiträge nachentrichten kann (`erstDurchAbs6`), kann auch für
+    die Zeit nach dem 31. März 1959 insgesamt höchstens 180 Versicherungsmonate nachentrichten. `monate` sind die Monate, für die sonst
+    nachentrichtet werden könnte. `none`: Der Absatz gilt nicht (§ 502 Abs 4 selbst: längstens bis 31. März 1959).
+    @key 10008147/p644/abs4 -/
+def nachentrichtbareMonate644 (erstDurchAbs6 : Bool) (monate : Nat) : Option Nat :=
+  if erstDurchAbs6 then some (min monate 180) else none
+
+/-- § 653 Abs 3: Sind §§ 238 Abs 3 Z 4 und 243 Abs 1 Z 1 und Abs 2 in der Fassung vom 31. Dezember 2004 weiter anzuwenden? Ja, wenn die
+    Person vor dem 1. Jänner 1955 geboren ist.
+    @key 10008147/p653/abs3 -/
+def alteBemessungsregeln653 (geboren : Datum) : Bool := geboren.lt ⟨1955, 1, 1⟩
+
+example : nachentrichtbareMonate644 true 179 = some 179 ∧ nachentrichtbareMonate644 true 181 = some 180 ∧
+    nachentrichtbareMonate644 true 180 = some 180 ∧ nachentrichtbareMonate644 false 200 = none ∧
+    alteBemessungsregeln653 ⟨1954, 12, 31⟩ = true ∧ alteBemessungsregeln653 ⟨1955, 1, 1⟩ = false := by decide
 
 end AustrianLawLean.ASVG.Fortwirkend617

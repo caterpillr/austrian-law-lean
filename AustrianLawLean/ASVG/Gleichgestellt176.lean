@@ -38,12 +38,21 @@ OGH (Justiz) abgefragt am 30. Dezember 2026 (‚ASVG §176‘ und ‚§176 Abs1 
 **Wortlautfragen ohne Spannungseintrag**
 * Z 2 nennt die Unmittelbarkeit der Gefahr nicht; RS0084073 verlangt sie für alle Fälle, RS0107977 nimmt Blutspende und Unterstützung
   eines Sicherheitsorgans aus. Das Modell folgt für die zwei Gruppen dem jüngeren Rechtssatz.
+* Z 5 und Z 13 (Lesart): Z 5 nennt das Fortkommen „des Versicherten“, Z 13 wiederholt ihre Prüfungen „sofern die Teilnahme […] nicht
+  in den Anwendungsbereich der Z 5 oder 8 fällt“, und Abs 3 nennt nur die Z 13. Gelesen wird: Z 5 erfasst die Versicherten, Z 13 fängt die
+  nicht Versicherten auf; für diese gibt es also auch bei den Prüfungen Leistungen (`asvg_pruefung_ohne_versicherung`). Kurse und
+  Wettbewerbe wiederholt Z 13 nicht. Die Gegenlesart (Z 5 erfasst jeden, Z 13 läuft bei diesen Prüfungen leer) gäbe nicht Versicherten
+  nichts.
+* Z 5 und Z 13: Die Kammer-Klausel („die die Mitgliedschaft nach § 1 Abs. 2 des Wirtschaftskammergesetzes 1998 […] begründet“) wird auf
+  Meister-, Befähigungs- und Konzessionsprüfungen bezogen, nicht auf Lehrabschluss- und Ausbilderprüfungen.
 * Z 1 erklärt die Regel für ausgenommene Arbeitsverhältnisse (Personalvertretung) für ‚sinngemäß‘; das Modell gibt dafür offen.
 
 ## Befunde
 
 * **Ohne Versicherung bei Rettung und Feuerwehr (`asvg_ohne_versicherung_nur_genannte`):** Nur für die Tätigkeiten der Z 2, 3, 6, 7, 8, 10
   und 13 (und Kurse in der Karenz) gibt es Leistungen auch ohne Unfallversicherung.
+* **Prüfung ohne Versicherung (`asvg_pruefung_ohne_versicherung`):** Auch nicht Versicherte bekommen bei den in Z 13 genannten
+  Prüfungen Leistungen; bei Kursen nur im Karenzkurs, bei Wettbewerben gar nicht (`asvg_karenzkurs_nur_kurs`).
 * **Rettung nur ohne eigenen Vorsatz und ohne anderen Anspruch (`asvg_rettung_ausschluss`).**
 * **Weg zum Einsatz oder Kurs (`asvg_weg_gleichgestellt`):** Der direkte Weg ist entsprechend § 175 Abs 2 Z 1 geschützt, ein privates
   Wegstück nicht; für den Weg mit einem Kind nach Z 10 verweist Abs 5 nicht (offen).
@@ -107,7 +116,9 @@ inductive Hilfe where
   | sucheVermisster
   | unglueckGefahrNot
   | herbeiholenSeelsorger (personInLebensgefahr : Bool)
-  | blutOderOrganspende
+  | blutspende
+  /-- Organspende „nach dem OTPG“. -/
+  | organspende (nachOTPG : Bool)
   | unterstuetzungSicherheitsorgan (angemessen : Wertung)
   deriving DecidableEq, Repr
 
@@ -131,7 +142,8 @@ def fallgruppe (g : Wertung) : Hilfe → Wertung
   | .sucheVermisster => g
   | .unglueckGefahrNot => g
   | .herbeiholenSeelsorger l => und (ofBool l) g
-  | .blutOderOrganspende => ja
+  | .blutspende => ja
+  | .organspende o => ofBool o
   | .unterstuetzungSicherheitsorgan a => a
 
 /-- Z 2. -/
@@ -151,39 +163,48 @@ inductive Grundlage4 where
   | gesetzlich
   | statutarisch
   | altesHerkommen
-  /-- Bloß privatrechtlich oder ethisch (RS0114484). -/
-  | privatrechtlichOderEthisch
+  /-- Keine der drei, etwa bloß vertraglich oder ethisch. -/
+  | sonstige
   deriving DecidableEq, Repr
 
-/-- Z 4. -/
-def z4 : Grundlage4 → Wertung
-  | .privatrechtlichOderEthisch => nein
-  | _ => ja
+/-- Z 4. Nach RS0114484 muss die Arbeitsverpflichtung in jedem Fall öffentlich-rechtlich sein (`oeffentlichRechtlich`); eine Pflicht aus
+    den Statuten eines privaten Vereins genügt nicht. -/
+def z4 (g : Grundlage4) (oeffentlichRechtlich : Bool) : Wertung := ofBool (decide (g ≠ .sonstige) && oeffentlichRechtlich)
 
 /-! ## Z 5: Berufliche Kurse und Prüfungen -/
+
+/-- Prüfungen, die Z 5 und Z 13 gleichlautend nennen. -/
+inductive Pruefung where
+  /-- Lehrabschlussprüfung oder Ausbilderprüfung. -/
+  | lehrabschlussOderAusbilder
+  /-- Meister-, Befähigungs- oder Konzessionsprüfung: Voraussetzung für die selbständige Erwerbstätigkeit, die die Mitgliedschaft in der
+      Wirtschaftskammer (§ 1 Abs 2 WKG 1998) begründet. -/
+  | befaehigung (voraussetzungSelbstaendigeTaetigkeit begruendetWkMitgliedschaft : Bool)
+  /-- Prüfung im Bereich der Land- und Forstwirtschaft. -/
+  | landForst (haengtMitErwerbstaetigkeitZusammen : Bool)
+  deriving DecidableEq, Repr
+
+/-- Die Merkmale der Prüfung. -/
+def pruefungGenannt : Pruefung → Wertung
+  | .lehrabschlussOderAusbilder => ja
+  | .befaehigung v k => ofBool (v && k)
+  | .landForst z => ofBool z
 
 /-- Art der Bildungsteilnahme nach Z 5. -/
 inductive Bildung where
   /-- Beruflicher Kurs: `beruflich` (RS0110220), `foerdertFortkommen` (Wortlaut ‚geeignet‘). -/
   | kurs (beruflich foerdertFortkommen : Wertung)
-  /-- Lehrabschlussprüfung oder Ausbilderprüfung. -/
-  | lehrabschlussOderAusbilder
-  /-- Meister-, Befähigungs- oder Konzessionsprüfung. -/
-  | befaehigung (voraussetzungSelbstaendigeTaetigkeit : Bool)
-  /-- Prüfung im Bereich der Land- und Forstwirtschaft. -/
-  | landForstPruefung (haengtMitErwerbstaetigkeitZusammen : Bool)
-  /-- Berufliche Wettbewerbsveranstaltung. -/
-  | wettbewerb (vonInteressenvertretungDerDienstnehmerOderDienstgeber : Bool)
+  | pruefung (p : Pruefung)
+  /-- „an beruflichen Wettbewerbsveranstaltungen einer Interessenvertretung der Dienstnehmer oder Dienstgeber“. -/
+  | wettbewerb (beruflich : Wertung) (vonInteressenvertretungDerDienstnehmerOderDienstgeber : Bool)
   | sonstige
   deriving DecidableEq, Repr
 
 /-- Z 5. -/
 def z5 : Bildung → Wertung
   | .kurs b g => und b g
-  | .lehrabschlussOderAusbilder => ja
-  | .befaehigung v => ofBool v
-  | .landForstPruefung z => ofBool z
-  | .wettbewerb i => ofBool i
+  | .pruefung p => pruefungGenannt p
+  | .wettbewerb b i => und b (ofBool i)
   | .sonstige => nein
 
 /-! ## Z 6: Betriebliche Tätigkeit -/
@@ -245,8 +266,10 @@ def z11 : Schuelervertretung → Wertung
 /-- Z 12: Tätigkeiten in den Organen der Österreichischen Hochschülerschaft. -/
 def z12 (inOrganDerOeH taetigkeitImOrgan : Bool) : Wertung := ofBool (inOrganDerOeH && taetigkeitImOrgan)
 
-/-- Z 13: Prüfungen, soweit die Teilnahme nicht unter Z 5 oder 8 fällt. -/
-def z13 (genanntePruefung unterZ5OderZ8 : Bool) : Wertung := ofBool (genanntePruefung && !unterZ5OderZ8)
+/-- Z 13: dieselben Prüfungen wie Z 5, „sofern die Teilnahme […] nicht in den Anwendungsbereich der Z 5 oder 8 fällt“ (Lesart: für
+    nicht Versicherte, siehe Spannungen). Ob eine Prüfung zugleich unter Z 8 fällt, ändert am Ergebnis nichts: beide Ziffern stehen in
+    Abs 3. -/
+def z13 (p : Pruefung) : Wertung := pruefungGenannt p
 
 /-! ## Alle Fälle des Abs 1 -/
 
@@ -255,7 +278,7 @@ inductive Fall where
   | betrieb (r : Betriebsrolle)
   | hilfe (e : Einsatz)
   | landForst (voruebergehend : Wertung) (grundlage : Bool) (zweck : Wertung)
-  | handZugdienst (g : Grundlage4)
+  | handZugdienst (g : Grundlage4) (oeffentlichRechtlich : Bool)
   | bildung (b : Bildung)
   | betrieblich (wieVersicherter eingegliedert : Wertung) (nurVerein : Bool)
   | freiwilligeOrganisation (r : Helferrolle)
@@ -265,7 +288,7 @@ inductive Fall where
   | schulwegsicherung (betraut ausuebung : Bool)
   | schuelervertretung (e : Schuelervertretung)
   | hochschuelerschaft (organ taetigkeit : Bool)
-  | pruefung (genannt unterZ5OderZ8 : Bool)
+  | pruefung (p : Pruefung)
   deriving DecidableEq, Repr
 
 /-- Ziffer des Abs 1. -/
@@ -273,7 +296,7 @@ def ziffer : Fall → Nat
   | .betrieb _ => 1
   | .hilfe _ => 2
   | .landForst .. => 3
-  | .handZugdienst _ => 4
+  | .handZugdienst .. => 4
   | .bildung _ => 5
   | .betrieblich .. => 6
   | .freiwilligeOrganisation _ => 7
@@ -283,7 +306,7 @@ def ziffer : Fall → Nat
   | .schulwegsicherung .. => 10
   | .schuelervertretung _ => 11
   | .hochschuelerschaft .. => 12
-  | .pruefung .. => 13
+  | .pruefung _ => 13
 
 /-- § 176 Abs 1: Ist ein Unfall bei dieser Tätigkeit dem Arbeitsunfall gleichgestellt?
     @key 10008147/p176/abs1/satz1
@@ -305,7 +328,7 @@ def gleichstellung : Fall → Wertung
   | .betrieb r => z1 r
   | .hilfe e => z2 e
   | .landForst v g z => z3 v g z
-  | .handZugdienst g => z4 g
+  | .handZugdienst g o => z4 g o
   | .bildung b => z5 b
   | .betrieblich w e v => z6 w e v
   | .freiwilligeOrganisation r => z7a r
@@ -315,7 +338,7 @@ def gleichstellung : Fall → Wertung
   | .schulwegsicherung b a => z10 b a
   | .schuelervertretung e => z11 e
   | .hochschuelerschaft o t => z12 o t
-  | .pruefung g u => z13 g u
+  | .pruefung p => z13 p
 
 /-- § 176 Abs 2: Eine Krankheit der Anlage 1, durch eine Tätigkeit nach Abs 1 verursacht, ist unter den dort angeführten Voraussetzungen
     der Berufskrankheit gleichgestellt.
@@ -324,12 +347,26 @@ def krankheitGleichgestellt (f : Fall) (inAnlage1 voraussetzungen verursachtDurc
   if Arbeitsunfall.berufskrankheit inAnlage1 voraussetzungen verursachtDurchTaetigkeit false false = .nachAnlage1 then gleichstellung f
   else nein
 
-/-- § 176 Abs 3: Gibt es Leistungen der Unfallversicherung für diesen Unfall? `karenzkurs`: Kursbesuch nach Z 5 in einer Karenz nach MSchG
-    oder VKG ohne Anspruch nach § 7 Abs 3 B-KUVG.
+/-- Prüfung nach Z 5 oder Z 13. -/
+def istPruefung : Fall → Bool
+  | .bildung (.pruefung _) => true
+  | .pruefung _ => true
+  | _ => false
+
+/-- Beruflicher Kurs nach Z 5. -/
+def istKurs : Fall → Bool
+  | .bildung (.kurs _ _) => true
+  | _ => false
+
+/-- § 176 Abs 3: Gibt es Leistungen der Unfallversicherung für diesen Unfall? Ohne Versicherung bei den in Abs 3 genannten Ziffern, bei
+    Prüfungen über Z 13 (Lesart, siehe Spannungen) und beim beruflichen Kurs in einer Karenz nach MSchG oder VKG ohne Anspruch nach § 7
+    Abs 3 B-KUVG (`karenz`; Abs 3 Satz 2 nennt nur Kurse).
     @key 10008147/p176/abs3/satz1
     @key 10008147/p176/abs3/satz2 -/
-def leistungen (f : Fall) (unfallversichert karenzkurs : Bool) : Wertung :=
-  if unfallversichert || Arbeitsunfall.leistungOhneVersicherung (ziffer f) karenzkurs then gleichstellung f else nein
+def leistungen (f : Fall) (unfallversichert karenz : Bool) : Wertung :=
+  if unfallversichert || istPruefung f || Arbeitsunfall.leistungOhneVersicherung (ziffer f) (karenz && istKurs f) then
+    gleichstellung f
+  else nein
 
 /-- § 176 Abs 5: Schutz auf dem Weg zur oder von der Tätigkeit, entsprechend § 175 Abs 2 Z 1 und Abs 6. Den Weg mit einem Kind (Z 10)
     nennt Abs 5 nicht: offen. `versichert` der Wegprüfung wird durch die Tätigkeit ersetzt.
@@ -347,16 +384,26 @@ theorem asvg_rettung_ausschluss (e : Einsatz) (h : e.vorsaetzlichHerbeigefuehrt 
   | inl h => simp [gleichstellung, z2, h]
   | inr h => simp [gleichstellung, z2, h]
 
-/-- Wer nicht unfallversichert ist, bekommt außerhalb der Z 2, 3, 6, 7, 8, 10, 13 und des Karenzkurses nichts. -/
+/-- Wer nicht unfallversichert ist, bekommt bei Tätigkeiten der Z 1, 4, 9, 11 und 12 nichts. -/
 theorem asvg_ohne_versicherung_nur_genannte (f : Fall) (h : ziffer f ∈ [1, 4, 9, 11, 12]) (k : Bool) :
     leistungen f false k = nein := by
-  have h5 : ziffer f ≠ 5 := by
-    intro e; rw [e] at h; simp at h
-  have h' : Arbeitsunfall.leistungOhneVersicherung (ziffer f) k = false := by
-    simp [Arbeitsunfall.leistungOhneVersicherung, h5]
-    simp at h
-    omega
-  simp [leistungen, h']
+  cases f with
+  | bildung b => simp [ziffer] at h
+  | pruefung p => simp [ziffer] at h
+  | _ => first
+    | (simp [ziffer] at h; done)
+    | simp [leistungen, istPruefung, istKurs, ziffer, Arbeitsunfall.leistungOhneVersicherung]
+
+/-- Lesart Z 5/Z 13: Ohne Versicherung gibt es bei jeder genannten Prüfung dasselbe, gleich welche Ziffer gewählt wird, und zwar genau das,
+    was die Merkmale der Prüfung ergeben. -/
+theorem asvg_pruefung_ohne_versicherung (p : Pruefung) (k : Bool) :
+    leistungen (.bildung (.pruefung p)) false k = pruefungGenannt p ∧ leistungen (.pruefung p) false k = pruefungGenannt p := by
+  simp [leistungen, istPruefung, gleichstellung, z5, z13]
+
+/-- Die Karenz hilft nur beim Kurs: Ein Wettbewerb oder eine sonstige Bildung gibt ohne Versicherung auch in der Karenz nichts. -/
+theorem asvg_karenzkurs_nur_kurs (b : Wertung) (i k : Bool) :
+    leistungen (.bildung (.wettbewerb b i)) false k = nein ∧ leistungen (.bildung .sonstige) false k = nein := by
+  simp [leistungen, istPruefung, istKurs, ziffer, Arbeitsunfall.leistungOhneVersicherung]
 
 /-- Der Weg: direkter Weg geschützt, privates Wegstück nicht, Kinderweg offen; Tätigkeit, die nicht gleichgestellt ist, gibt keinen Schutz. -/
 theorem asvg_weg_gleichgestellt :
@@ -367,24 +414,17 @@ theorem asvg_weg_gleichgestellt :
     wegGleichgestellt (.freiwilligeOrganisation (.helfer true false)) { stueck := .kinderbringen } = nein := by
   decide
 
-/-- Vereinbarkeit mit der älteren Funktion `Arbeitsunfall.gleichgestellt` (Z 1 und 2): Für Rettung in unmittelbarer Gefahr an Menschen
-    antworten beide gleich. -/
-theorem asvg_gleichstellung_wie_bisher (v a : Bool) :
-    gleichstellung (.hilfe ⟨.rettungAusLebensgefahr, v, a, true, ja⟩) = ofBool (Arbeitsunfall.gleichgestellt .rettungOderBlutspende v a) ∧
-    gleichstellung (.betrieb .organ) = ofBool (Arbeitsunfall.gleichgestellt .betriebsratsarbeit v a) := by
-  cases v <;> cases a <;> decide
-
 /-- Jeder Fall trägt die Ziffer seiner Tätigkeit, und `gleichstellung` rechnet je Ziffer die eigene Regel (die Fälle Z 12 und 13 unterscheiden
     sich von den verwandten Regeln). -/
 theorem asvg_ziffern :
     [ziffer (.betrieb .organ), ziffer (.hilfe ⟨.sucheVermisster, false, false, true, ja⟩), ziffer (.landForst ja true ja),
-     ziffer (.handZugdienst .gesetzlich), ziffer (.bildung .sonstige), ziffer (.betrieblich ja ja false),
+     ziffer (.handZugdienst .gesetzlich true), ziffer (.bildung .sonstige), ziffer (.betrieblich ja ja false),
      ziffer (.freiwilligeOrganisation (.helfer true true)), ziffer (.freiwilligeSonstige true ja true true true),
      ziffer (.arbeitsmarkt true false), ziffer (.wahl true false), ziffer (.schulwegsicherung true true),
-     ziffer (.schuelervertretung .andere), ziffer (.hochschuelerschaft true true), ziffer (.pruefung true false)]
+     ziffer (.schuelervertretung .andere), ziffer (.hochschuelerschaft true true), ziffer (.pruefung .lehrabschlussOderAusbilder)]
     = [1, 2, 3, 4, 5, 6, 7, 7, 8, 9, 10, 11, 12, 13] ∧
-    gleichstellung (.hochschuelerschaft true true) = ja ∧ gleichstellung (.pruefung true true) = nein ∧
-    gleichstellung (.pruefung true false) = ja := by decide
+    gleichstellung (.hochschuelerschaft true true) = ja ∧ gleichstellung (.pruefung (.befaehigung true false)) = nein ∧
+    gleichstellung (.pruefung (.befaehigung true true)) = ja := by decide
 
 /-! ## Beispiele -/
 
@@ -400,16 +440,21 @@ example :
     z2 ⟨.herbeiholenArztSanitaeterHebamme nein, false, false, true, ja⟩ = nein ∧
     z2 ⟨.sucheVermisster, false, false, true, ja⟩ = ja ∧ z2 ⟨.unglueckGefahrNot, false, false, true, ja⟩ = ja ∧
     z2 ⟨.herbeiholenSeelsorger true, false, false, true, ja⟩ = ja ∧ z2 ⟨.herbeiholenSeelsorger false, false, false, true, ja⟩ = nein ∧
-    z2 ⟨.blutOderOrganspende, false, false, true, nein⟩ = ja ∧ z2 ⟨.unterstuetzungSicherheitsorgan ja, false, false, true, nein⟩ = ja ∧
+    z2 ⟨.blutspende, false, false, true, nein⟩ = ja ∧ z2 ⟨.organspende true, false, false, true, nein⟩ = ja ∧
+    z2 ⟨.organspende false, false, false, true, ja⟩ = nein ∧ z2 ⟨.unterstuetzungSicherheitsorgan ja, false, false, true, nein⟩ = ja ∧
     z2 ⟨.unterstuetzungSicherheitsorgan offen, false, false, true, ja⟩ = offen ∧
-    z2 ⟨.blutOderOrganspende, true, false, true, ja⟩ = nein ∧ z2 ⟨.blutOderOrganspende, false, true, true, ja⟩ = nein := by decide
+    z2 ⟨.blutspende, true, false, true, ja⟩ = nein ∧ z2 ⟨.blutspende, false, true, true, ja⟩ = nein := by decide
 
 /-- Z 3 bis 6. -/
 example : z3 ja true ja = ja ∧ z3 ja false ja = nein ∧ z3 nein true ja = nein ∧ z3 ja true offen = offen ∧
-    z4 .gesetzlich = ja ∧ z4 .statutarisch = ja ∧ z4 .altesHerkommen = ja ∧ z4 .privatrechtlichOderEthisch = nein ∧
-    z5 (.kurs ja ja) = ja ∧ z5 (.kurs ja offen) = offen ∧ z5 (.kurs nein ja) = nein ∧ z5 .lehrabschlussOderAusbilder = ja ∧
-    z5 (.befaehigung true) = ja ∧ z5 (.befaehigung false) = nein ∧ z5 (.landForstPruefung true) = ja ∧
-    z5 (.landForstPruefung false) = nein ∧ z5 (.wettbewerb true) = ja ∧ z5 (.wettbewerb false) = nein ∧ z5 .sonstige = nein ∧
+    z4 .gesetzlich true = ja ∧ z4 .statutarisch true = ja ∧ z4 .altesHerkommen true = ja ∧ z4 .sonstige true = nein ∧
+    z4 .gesetzlich false = nein ∧ z4 .statutarisch false = nein ∧ z4 .altesHerkommen false = nein ∧
+    z5 (.kurs ja ja) = ja ∧ z5 (.kurs ja offen) = offen ∧ z5 (.kurs nein ja) = nein ∧
+    z5 (.pruefung .lehrabschlussOderAusbilder) = ja ∧ z5 (.pruefung (.befaehigung true true)) = ja ∧
+    z5 (.pruefung (.befaehigung false true)) = nein ∧ z5 (.pruefung (.befaehigung true false)) = nein ∧
+    z5 (.pruefung (.landForst true)) = ja ∧ z5 (.pruefung (.landForst false)) = nein ∧
+    z5 (.wettbewerb ja true) = ja ∧ z5 (.wettbewerb ja false) = nein ∧ z5 (.wettbewerb nein true) = nein ∧
+    z5 (.wettbewerb offen true) = offen ∧ z5 .sonstige = nein ∧
     z6 ja ja false = ja ∧ z6 ja nein false = nein ∧ z6 offen ja false = offen ∧ z6 ja ja true = nein := by decide
 
 /-- Z 7. -/
@@ -424,13 +469,18 @@ example : z7a (.mitglied true ja) = ja ∧ z7a (.mitglied false ja) = nein ∧ z
 example : z8 true false = ja ∧ z8 false true = ja ∧ z8 false false = nein ∧ z9 true false = ja ∧ z9 false true = ja ∧
     z9 false false = nein ∧ z10 true true = ja ∧ z10 false true = nein ∧ z10 true false = nein ∧ z11 .mitverwaltung = ja ∧
     z11 .schulgemeinschaftsausschuss = ja ∧ z11 .ueberschulisch = ja ∧ z11 .andere = nein ∧ z12 true true = ja ∧
-    z12 false true = nein ∧ z12 true false = nein ∧ z13 true false = ja ∧ z13 true true = nein ∧ z13 false false = nein := by decide
+    z12 false true = nein ∧ z12 true false = nein ∧ z13 .lehrabschlussOderAusbilder = ja ∧ z13 (.befaehigung true true) = ja ∧
+    z13 (.befaehigung true false) = nein ∧ z13 (.landForst false) = nein := by decide
 
 /-- Ziffer, Leistung ohne Versicherung (Karenzkurs nur bei Z 5) und Krankheit nach Abs 2. -/
 example :
     leistungen (.bildung (.kurs ja ja)) false true = ja ∧ leistungen (.bildung (.kurs ja ja)) false false = nein ∧
     leistungen (.bildung (.kurs ja ja)) true false = ja ∧ leistungen (.arbeitsmarkt true false) false false = ja ∧
-    leistungen (.schulwegsicherung true true) false false = ja ∧ leistungen (.pruefung true false) false false = ja ∧
+    leistungen (.schulwegsicherung true true) false false = ja ∧
+    leistungen (.pruefung .lehrabschlussOderAusbilder) false false = ja ∧
+    leistungen (.bildung (.pruefung .lehrabschlussOderAusbilder)) false false = ja ∧
+    leistungen (.bildung (.pruefung (.befaehigung true false))) false false = nein ∧
+    leistungen (.bildung (.wettbewerb ja true)) false true = nein ∧ leistungen (.bildung (.wettbewerb ja true)) true false = ja ∧
     leistungen (.wahl true false) false false = nein ∧ leistungen (.wahl true false) true false = ja ∧
     krankheitGleichgestellt (.freiwilligeOrganisation (.helfer true true)) true true true = ja ∧
     krankheitGleichgestellt (.freiwilligeOrganisation (.helfer true true)) false true true = nein ∧

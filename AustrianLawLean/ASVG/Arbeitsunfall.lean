@@ -151,9 +151,6 @@ Am 30. Dezember 2026 abgefragt (OGH, Suchworte), Rechtssätze im Wortlaut gelese
   „betriebliches Interesse überwiegt“. Das Modell folgt dem Rechtssatz RS0084858: Der Weg, der „zwar nicht
   ausschließlich, aber doch wesentlich auch der versicherten Tätigkeit zu dienen bestimmt war“, ist auf dem
   gesamten Weg geschützt, wenn er sich nicht eindeutig aufteilen lässt.
-* **Rettung (`rettung_nur_ohne_vorsatz_und_anspruch`):** Die Gleichstellung nach § 176 Abs 1 Z 2
-  entfällt bei vorsätzlicher Herbeiführung des Unglücksfalls und bei Leistungsanspruch nach anderen
-  Bestimmungen.
 
 **Annahmen:** Die Einordnung eines Wegstücks (direkter Weg, geringfügige Unterbrechung, trennbar
 oder nicht) und die Frage, ob ein Zusammenhang besteht, sind unbestimmte Rechtsbegriffe und Eingabe
@@ -373,24 +370,7 @@ theorem verbotswidrig_egal (w : Weg) (b : Bool) :
     wegGeschuetzt { w with verbotswidrig := b } = wegGeschuetzt w := by
   rfl
 
-/-! ## Gleichgestellte Unfälle (§ 176 Abs 1 Z 1 und 2) -/
-
-/-- Auswahl der Tätigkeiten des § 176 Abs 1. -/
-inductive Taetigkeit where
-  /-- Z 1: Betriebsversammlung, Mitglied des Betriebsrates und Ähnliches. -/
-  | betriebsratsarbeit
-  /-- Z 2: Rettung, Blutspende, Hilfeleistung in Unglücksfällen und Ähnliches. -/
-  | rettungOderBlutspende
-  deriving DecidableEq, Repr
-
-/-- § 176 Abs 1: Unfall bei der Tätigkeit ist einem Arbeitsunfall gleichgestellt. Z 2 gilt nur,
-    wenn der Unglücksfall nicht durch den Retter vorsätzlich herbeigeführt wurde und wenn nicht nach
-    anderen unfallversicherungs- oder unfallfürsorgerechtlichen Bestimmungen ein Leistungsanspruch
-    besteht. -/
-def gleichgestellt (t : Taetigkeit) (vorsaetzlichHerbeigefuehrt anderweitigerAnspruch : Bool) : Bool :=
-  match t with
-  | .betriebsratsarbeit => true
-  | .rettungOderBlutspende => !vorsaetzlichHerbeigefuehrt && !anderweitigerAnspruch
+/-! Die gleichgestellten Unfälle (§ 176) rechnet `ASVG/Gleichgestellt176.lean`; hier bleiben nur Abs 3 (Ziffern) und Abs 4. -/
 
 /-! ## Berufskrankheit (§ 177 Abs 1 und 2) -/
 
@@ -470,11 +450,6 @@ theorem telearbeit_eng_wie_arbeitsstaette (n : Bool) :
     wegregelnBeiTelearbeit .eigeneWohnung n = true := by
   rfl
 
-/-- Rettung: gleichgestellt nur ohne Vorsatz des Retters und ohne anderen Leistungsanspruch. -/
-theorem rettung_nur_ohne_vorsatz_und_anspruch (v a : Bool) :
-    gleichgestellt .rettungOderBlutspende v a = true ↔ v = false ∧ a = false := by
-  cases v <;> cases a <;> simp [gleichgestellt]
-
 /-- Eine Berufskrankheit nach Abs 2 gibt es nur für Krankheiten außerhalb der Anlage 1. -/
 theorem einzelfall_nur_ausserhalb_anlage (a b c d e : Bool)
     (h : berufskrankheit a b c d e = .einzelfall) : a = false := by
@@ -523,12 +498,6 @@ example :
 example : engerenSinn .coworking true = true ∧ engerenSinn .coworking false = false ∧
     engerenSinn .sonstiger true = false ∧ engerenSinn .eigeneWohnung false = true ∧
     engerenSinn .wohnungAngehoeriger true = true := by decide
-
-/-- Beispiel Gleichstellung: Betriebsrat ja, Rettung ja, Rettung mit anderem Anspruch nein. -/
-example : gleichgestellt .betriebsratsarbeit true true = true ∧
-    gleichgestellt .rettungOderBlutspende false false = true ∧
-    gleichgestellt .rettungOderBlutspende false true = false ∧
-    gleichgestellt .rettungOderBlutspende true false = false := by decide
 
 /-- Beispiel Berufskrankheit: alle drei Ausgänge. -/
 example : berufskrankheit true true true false false = .nachAnlage1 ∧
