@@ -2213,6 +2213,7 @@ FRAGEN_GRUPPE = {
     "ProstitutionVerfahren": 7,  # AustrianLawLean/Fragen/ProstitutionVerfahren.lean
     "ProstitutionBetrieb": 7,  # AustrianLawLean/Fragen/ProstitutionBetrieb.lean
     "Entschaedigungen": 1,  # AustrianLawLean/Fragen/Entschaedigungen.lean
+    "OpferFondsKVSG": 1,  # AustrianLawLean/Fragen/OpferFondsKVSG.lean (Entschädigungsfonds: Fristen; Kriegs- und Verfolgungssachschäden: Hausrat)
     "Tanzschulen": 5,  # AustrianLawLean/Fragen/Tanzschulen.lean
     "TanzschulenAusbau": 5,  # AustrianLawLean/Fragen/TanzschulenAusbau.lean
     "TanzschulenVertiefung": 5,  # AustrianLawLean/Fragen/TanzschulenVertiefung.lean
