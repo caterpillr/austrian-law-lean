@@ -322,7 +322,8 @@ example : wochenBetrag 1504 = some 376 := by decide
 example : wochenBetrag 1002 = none := by decide
 
 /-- § 9 Abs 1 Z 2 und Abs 6 dritter Satz: der Höchstbeitrag, den die Erhalterin verlangen darf, wenn sie die Sozialstaffel
-anbietet: ohne Unterlagen der Betrag der höchsten Stufe. Ohne Sozialstaffel regelt § 9 nichts (`none`). -/
+anbietet: ohne Unterlagen der Betrag der höchsten Stufe. Ohne Sozialstaffel regelt § 9 nichts (`none`).
+@key p9/abs1/z2/satz2 -/
 def hoechstbeitragMonat (s : Staffel) (f : Fall) (einkommen weitereKinder stunden : Nat) (imPflichtjahr hauptferien : Bool) :
     Option Nat :=
   if f.staffelAngeboten && rechenbar imPflichtjahr hauptferien stunden then
