@@ -18,21 +18,21 @@ open AustrianLawLean
     **Antwort:** Ja, wenn kein Kollektivvertrag oder keine Betriebsvereinbarung etwas anderes regelt: Überstunden beginnen über acht Stunden am Tag, bei anderer Verteilung der Woche über neun (§ 5 Abs 1 KA-AZG). -/
 example : KAAZG.ueberstunde ⟨2026, 12, 29⟩ false false false 510 510 = some true := by decide
 
-/-- **Frage:** Sie arbeiten in Österreich in einem Spital des Landes. Bekommen Sie für Überstunden den Zuschlag von 50 Prozent nach dem Krankenanstalten-Arbeitszeitgesetz?
+/-- **Frage:** Sie arbeiten in Österreich in einem Spital und stehen in einem Dienstverhältnis zum Land. Bekommen Sie für Überstunden den Zuschlag von 50 Prozent nach dem Krankenanstalten-Arbeitszeitgesetz?
     **Antwort:** Nein, diese Regeln gelten nicht für Bedienstete einer Gebietskörperschaft. Ob Sie einen Zuschlag bekommen, steht im Dienstrecht (§ 5 Abs 5 KA-AZG). -/
 example : KAAZG.ueberstunde ⟨2026, 12, 29⟩ true false false 600 600 = none := by decide
 
-/-- **Frage:** Sie arbeiten in Österreich im Nachtdienst eines Krankenhauses und sind gerade 50 geworden. Wie oft haben Sie Anspruch auf die Gesundheitsuntersuchung?
+/-- **Frage:** Sie arbeiten in Österreich regelmäßig oder in mindestens 30 Nächten im Jahr im Nachtdienst eines Krankenhauses und sind gerade 50 geworden. Wie oft haben Sie Anspruch auf die Gesundheitsuntersuchung?
     **Antwort:** Ja, jedes Jahr, denn ab dem 50. Geburtstag oder nach zehn Jahren Nachtarbeit sind die Abstände ein Jahr statt zwei (§ 5b Abs 1 KA-AZG). -/
 example : KAAZG.untersuchungsAbstandJahre ⟨1976, 12, 30⟩ ⟨2024, 3, 1⟩ ⟨2026, 12, 30⟩ = some 1 := by decide
 
-/-- **Frage:** Sie arbeiten in einem österreichischen Spital und haben 2026 Ihr Einverständnis zu längeren Wochen gegeben. Sie widerrufen es am 3. Jänner 2027; der nächste Durchrechnungszeitraum beginnt am 1. März 2027. Gilt der Widerruf schon für diesen Zeitraum?
+/-- **Frage:** Sie arbeiten in einem österreichischen Spital und haben 2026 Ihr Einverständnis zu längeren Wochen gegeben. Sie widerrufen es am 3. Jänner 2027 schriftlich; der nächste Durchrechnungszeitraum beginnt am 1. März 2027. Gilt der Widerruf schon für diesen Zeitraum?
     **Antwort:** Ja, denn zwischen Widerruf und Beginn liegen mehr als acht Wochen (§ 11b Abs 1 KA-AZG). -/
-example : KAAZG.widerrufWirksam ⟨2027, 1, 3⟩ ⟨2027, 3, 1⟩ = .ja := by decide
+example : KAAZG.widerrufWirksam true ⟨2027, 1, 3⟩ ⟨2027, 3, 1⟩ = .ja := by decide
 
 /-- **Frage:** Ihr österreichisches Spital hat Überstunden über die Höchstgrenze im normalen Dienstplan eingeteilt. Ist das ein außergewöhnlicher Fall, in dem die Grenzen nicht gelten?
     **Antwort:** Nein. Überschreitungen, die aus der regulären Dienstplanung kommen, sind kein solcher Fall (§ 8 Abs 1 KA-AZG). -/
-example : KAAZG.aussergewoehnlich true true true .ja .nein = .nein := by decide
+example : KAAZG.aussergewoehnlich true true true .ja .ja .nein = .nein := by decide
 
 /-- **Frage:** Eine private Klinik in Österreich lässt Sie 2026 ohne Grund zu lange arbeiten. Was droht dem Dienstgeber beim ersten Mal?
     **Antwort:** Ja, es droht eine Geldstrafe von 218 bis 2 180 Euro, im Wiederholungsfall von 360 bis 3 600 Euro, wenn keine andere Vorschrift strenger straft (§ 12 Abs 1 KA-AZG). -/
@@ -48,10 +48,10 @@ example : BaeckAG.lehrlingFruehbeginn ⟨2011, 1, 1⟩ ⟨2026, 12, 29⟩ true t
 
 /-- **Frage:** Sie arbeiten in einer österreichischen Bäckerei und wollen am 10. März 2027 Ihren selbst gewählten Urlaubstag nehmen. Genügt es, ihn am 9. Dezember 2026 schriftlich anzukündigen?
     **Antwort:** Ja, das sind mehr als drei Monate im Voraus (§ 14a Abs 1 des Bäckereiarbeiter/innengesetzes). -/
-example : BaeckAG.urlaubstagAngekuendigt ⟨2026, 12, 9⟩ ⟨2027, 3, 10⟩ = some .ja := by decide +kernel
+example : BaeckAG.urlaubstagAngekuendigt true ⟨2026, 12, 9⟩ ⟨2027, 3, 10⟩ = some .ja := by decide +kernel
 
 /-- **Frage:** Sie arbeiten in einer österreichischen Bäckerei. Kann der Arbeitgeber bestraft werden, wenn er den Sonntagszuschlag nicht zahlt?
-    **Antwort:** Nein, nicht nach diesem Gesetz: seine Strafbestimmung nennt den Sonntagszuschlag nicht. Den Zuschlag von 100 Prozent können Sie trotzdem verlangen (§§ 13 und 20 des Bäckereiarbeiter/innengesetzes). -/
+    **Antwort:** Ja, das ist möglich, aber nicht nach dem Bäckereiarbeiter/innengesetz, dessen Strafbestimmung den Zuschlag nicht nennt. Wer das gesetzlich gebührende Entgelt nicht zahlt, kann wegen Unterentlohnung bestraft werden (§ 20 des Bäckereiarbeiter/innengesetzes, § 29 Abs 1 LSD-BG). -/
 example : BaeckAG.strafeP20 ⟨2026, 12, 29⟩ .p13 false false false = .nichtInP20 := by decide
 
 /-- **Frage:** Sie arbeiten in einer österreichischen Bäckerei 20 Minuten lang am Stück Pause und später noch einmal 15 Minuten. Haben Sie damit Ihre gesetzliche Ruhepause bekommen?

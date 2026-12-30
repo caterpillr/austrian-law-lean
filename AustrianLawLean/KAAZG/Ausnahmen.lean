@@ -28,7 +28,7 @@ Zitate (Wortlaut der Fassung):
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
-@nicht-modelliert 10009051/p1/abs1: Liste der Einrichtungen; Eingabe `einrichtungUndBeruf`.
+@nicht-modelliert 10009051/p1/abs1: Liste der Einrichtungen und erfassten Tätigkeiten; Eingabe `einrichtungUndBeruf`.
 @nicht-modelliert 10009051/p1/abs2: Liste der Gesundheitsberufe; Eingabe `einrichtungUndBeruf`.
 @nicht-modelliert 10009051/p4/abs1: Zulassung verlängerter Dienste durch Betriebsvereinbarung; Eingabe `zugelassen` im Modul `Arbeitszeit`.
 @nicht-modelliert 10009051/p4/abs1a: organisatorische Schutzmaßnahmen, Wertung ohne Rechenregel.
@@ -75,7 +75,7 @@ gelesen.
 * § 3 Abs 4a (Abwesenheiten im Durchrechnungszeitraum): der Satz teilt durch eine ‚um die Ausfallstage reduzierte Wochenanzahl‘,
   ohne zu sagen, wie Tage in Wochen umzurechnen sind.
 * § 4 Abs 1 bis 1c (Zulassung verlängerter Dienste), Abs 6; § 5 Abs 4 (Verweis auf AZG), § 5 Abs 5 Satz 2.
-* § 5d (Information), § 7a Abs 4, § 8 Abs 2 (Landesverteidigung), Abs 5 (Verbot durch Bescheid), § 10, § 11 (Aufzeichnung),
+* § 5d (Information), § 7a Abs 4, § 8 Abs 2 (Landesverteidigung), Abs 5 (Verbot durch Bescheid), § 10, § 11 Abs 1, 2 und 4,
   § 11a (Überlassung), § 11b Abs 2 und 3 (Benachteiligungsverbot, Verzeichnis), § 12 Abs 1b (Verweis auf das ARG), § 13 bis § 15.
 * Verschulden (§ 5 Abs 1 VStG), außerordentliche Milderung (§ 20 VStG) und Verjährung (§ 31 VStG) bei den Strafen.
 
@@ -98,7 +98,8 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 /-! ## Geltungsbereich und Zählung verlängerter Dienste -/
 
 /-- § 1 Abs 3 und 4: nicht für leitende Dienstnehmer/innen mit maßgeblichen Führungsaufgaben und nicht für Personen, für die das KJBG
-    gilt. Ob die Person in einer Einrichtung nach § 1 Abs 1 arbeitet und zu den Berufen des Abs 2 gehört, sind Eingaben.
+    gilt. `einrichtungUndBeruf`: Beschäftigung in einer Einrichtung nach § 1 Abs 1 als Angehörige eines Gesundheitsberufs (Abs 2) oder
+    mit einer Tätigkeit, die sonst zur Aufrechterhaltung des Betriebes ununterbrochen erforderlich ist.
     @key 10009051/p1/abs3
     @key 10009051/p1/abs4 -/
 def erfasst (einrichtungUndBeruf leitend jugendlichKjbg : Bool) : Bool := einrichtungUndBeruf && !leitend && !jugendlichKjbg
@@ -154,24 +155,30 @@ example : ueberstunde ⟨2008, 8, 31⟩ false false false 600 0 = none := by dec
 example : ueberstunde ⟨2008, 9, 1⟩ false false false 600 0 = some true := by decide
 
 /-- § 5 Abs 3: der Zuschlag von 50 vH auf den Normallohn der Stunde. Verglichen wird ohne Runden: `120 × Zuschlag ≥ Stundenlohn ×
-    Überstunden-Minuten`. Ein höherer Zuschlag aus günstigeren Regeln (§ 13) bleibt zulässig.
+    Überstunden-Minuten`. Ein höherer Zuschlag aus günstigeren Regeln (§ 13) bleibt zulässig. `none` für Dienstverhältnisse zu einer
+    Gebietskörperschaft (Abs 5).
     @key 10009051/p5/abs3 -/
-def zuschlagGenuegt (stundenlohnCent ueberMin zuschlagCent : Nat) : Bool := decide (stundenlohnCent * ueberMin ≤ 120 * zuschlagCent)
+def zuschlagGenuegt (gebietskoerperschaft : Bool) (stundenlohnCent ueberMin zuschlagCent : Nat) : Option Bool :=
+  if gebietskoerperschaft then none else some (decide (stundenlohnCent * ueberMin ≤ 120 * zuschlagCent))
 
 /-- 20 Euro Stundenlohn, zwei Überstunden: 20 Euro Zuschlag genügen, ein Cent weniger nicht. -/
-example : zuschlagGenuegt 2000 120 2000 = true := by decide
-example : zuschlagGenuegt 2000 120 1999 = false := by decide
+example : zuschlagGenuegt false 2000 120 2000 = some true := by decide
+example : zuschlagGenuegt false 2000 120 1999 = some false := by decide
+example : zuschlagGenuegt true 2000 120 0 = none := by decide
 
 /-- § 5 Abs 2: Außerhalb der festgelegten Einteilung darf zu Überstunden nur herangezogen werden, wenn keine berücksichtigungswürdigen
-    Interessen entgegenstehen. `nein`, wenn solche entgegenstehen; sonst `offen`, denn die Bestimmung ist nur eine Schranke.
+    Interessen entgegenstehen. `nein`, wenn solche entgegenstehen; sonst `offen`, denn die Bestimmung ist nur eine Schranke. `none` für
+    Dienstverhältnisse zu einer Gebietskörperschaft (Abs 5).
     @key 10009051/p5/abs2 -/
-def heranziehungSperre (interessenStehenEntgegen : Wertung) : Wertung :=
-  match interessenStehenEntgegen with
-  | .ja => .nein
-  | _ => .offen
+def heranziehungSperre (gebietskoerperschaft : Bool) (interessenStehenEntgegen : Wertung) : Option Wertung :=
+  if gebietskoerperschaft then none
+  else some (match interessenStehenEntgegen with
+    | .ja => .nein
+    | _ => .offen)
 
-example : heranziehungSperre .ja = .nein := by decide
-example : heranziehungSperre .nein = .offen := by decide
+example : heranziehungSperre false .ja = some .nein := by decide
+example : heranziehungSperre false .nein = some .offen := by decide
+example : heranziehungSperre true .ja = none := by decide
 
 /-! ## Nachtarbeit (§§ 5a bis 5c) -/
 
@@ -239,11 +246,12 @@ example : versetzung false .ja .ja .ja true false = .nein := by decide
 /-! ## Ausgleichsruhen (§ 6 Abs 3, § 7 Abs 2) und wöchentliche Ruhe (§ 7a) -/
 
 /-- § 7 Abs 2: Bei einer Tagesarbeitszeit zwischen acht und 13 Stunden ist innerhalb der nächsten zehn Kalendertage eine Ruhezeit um vier
-    Stunden zu verlängern. Lesart: die Ränder 480 und 780 Minuten sind `offen`.
+    Stunden zu verlängern. Lesart: die Ränder 480 und 780 Minuten sind `offen`. Über 13 Stunden sagt Abs 2 nichts (`offen`; nach
+    verlängerten Diensten verlangt Abs 3 eine Verlängerung).
     @key 10009051/p7/abs2 -/
 def ruheVerlaengerungPflicht (tagMin : Nat) : Wertung :=
-  if tagMin < 480 || 780 < tagMin then .nein
-  else if tagMin == 480 || tagMin == 780 then .offen
+  if tagMin < 480 then .nein
+  else if tagMin == 480 || 780 ≤ tagMin then .offen
   else .ja
 
 example : ruheVerlaengerungPflicht 479 = .nein := by decide
@@ -251,14 +259,15 @@ example : ruheVerlaengerungPflicht 480 = .offen := by decide
 example : ruheVerlaengerungPflicht 481 = .ja := by decide
 example : ruheVerlaengerungPflicht 779 = .ja := by decide
 example : ruheVerlaengerungPflicht 780 = .offen := by decide
-example : ruheVerlaengerungPflicht 781 = .nein := by decide
+example : ruheVerlaengerungPflicht 1500 = .offen := by decide
 
 /-- § 7 Abs 2: Wurde die Ruhe am Tag `gewaehrt` rechtzeitig verlängert? Die zehn Kalendertage zählen ab dem Tag nach dem Arbeitstag;
     fällt der zehnte auf einen freien Tag, ist der Zeitraum bis zum nächsten Werktag `offen` (Lesart zu § 903 ABGB). Verlangt sind
-    mindestens vier Stunden mehr als die Grundruhe von elf Stunden.
+    mindestens vier Stunden mehr als die Grundruhe von elf Stunden. Am Arbeitstag selbst ist es `offen` (Zählung der „nächsten“ Tage).
     @key 10009051/p7/abs2 -/
 def ausgleichsruheRechtzeitig (arbeitstag gewaehrt : Datum) (ruheMin : Nat) : Wertung :=
-  if Datum.le gewaehrt arbeitstag || ruheMin < 900 then .nein
+  if Datum.lt gewaehrt arbeitstag || ruheMin < 900 then .nein
+  else if gewaehrt == arbeitstag then .offen
   else Fristende.rechtzeitigMitOderOhneVerschiebung (Datum.plusTage arbeitstag 10) gewaehrt
 
 /-- Arbeitstag 14. 12. 2026: der zehnte Kalendertag ist der 24. Dezember (Donnerstag), ein freier Tag nach dem AVG; bis zum
@@ -268,13 +277,15 @@ example : ausgleichsruheRechtzeitig ⟨2026, 12, 14⟩ ⟨2026, 12, 24⟩ 900 = 
 example : ausgleichsruheRechtzeitig ⟨2026, 12, 14⟩ ⟨2026, 12, 28⟩ 900 = .offen := by decide
 example : ausgleichsruheRechtzeitig ⟨2026, 12, 14⟩ ⟨2026, 12, 29⟩ 900 = .nein := by decide
 example : ausgleichsruheRechtzeitig ⟨2026, 12, 14⟩ ⟨2026, 12, 23⟩ 899 = .nein := by decide
-example : ausgleichsruheRechtzeitig ⟨2026, 12, 14⟩ ⟨2026, 12, 14⟩ 900 = .nein := by decide
+example : ausgleichsruheRechtzeitig ⟨2026, 12, 14⟩ ⟨2026, 12, 14⟩ 900 = .offen := by decide
+example : ausgleichsruheRechtzeitig ⟨2026, 12, 14⟩ ⟨2026, 12, 13⟩ 900 = .nein := by decide
 
 /-- § 6 Abs 3: Kann aus organisatorischen Gründen keine Ruhepause gewährt werden, ist innerhalb der nächsten zehn Kalendertage eine
     Ruhezeit „entsprechend“ zu verlängern. Lesart: entsprechend heißt mindestens um die entgangene Pausendauer.
     @key 10009051/p6/abs3 -/
 def pausenErsatzRechtzeitig (arbeitstag gewaehrt : Datum) (entgangenMin verlaengertUmMin : Nat) : Wertung :=
-  if Datum.le gewaehrt arbeitstag || verlaengertUmMin < entgangenMin then .nein
+  if Datum.lt gewaehrt arbeitstag || verlaengertUmMin < entgangenMin then .nein
+  else if gewaehrt == arbeitstag then .offen
   else Fristende.rechtzeitigMitOderOhneVerschiebung (Datum.plusTage arbeitstag 10) gewaehrt
 
 example : pausenErsatzRechtzeitig ⟨2026, 11, 2⟩ ⟨2026, 11, 12⟩ 30 30 = .ja := by decide
@@ -308,23 +319,24 @@ example : durchschnittsRuheEingehalten (1439 :: [1440, 2880]) 2 = durchschnittsR
     Dienstplanung sind kein solcher Fall (VwGH 2010/11/0079, ECLI:AT:VWGH:2013:2010110079.X10). Eine Zustimmung des Einzelnen ersetzt
     die Voraussetzungen nicht und ist deshalb keine Eingabe (VwGH 2007/11/0032, ECLI:AT:VWGH:2010:2007110032.X01).
     @key 10009051/p8/abs1/satz1 -/
-def aussergewoehnlich (betreuungNichtUnterbrechbar sofortNoetig regulaerGeplant : Bool) (unvorhersehbar abhilfeMoeglich : Wertung) :
-    Wertung :=
+def aussergewoehnlich (betreuungNichtUnterbrechbar sofortNoetig regulaerGeplant : Bool)
+    (aussergewoehnlicherFall unvorhersehbar abhilfeMoeglich : Wertung) : Wertung :=
   if !(betreuungNichtUnterbrechbar || sofortNoetig) || regulaerGeplant then .nein
-  else Wertung.und unvorhersehbar (Wertung.nicht abhilfeMoeglich)
+  else Wertung.und aussergewoehnlicherFall (Wertung.und unvorhersehbar (Wertung.nicht abhilfeMoeglich))
 
-example : aussergewoehnlich true false false .ja .nein = .ja := by decide
-example : aussergewoehnlich false true false .ja .nein = .ja := by decide
-example : aussergewoehnlich false false false .ja .nein = .nein := by decide
-example : aussergewoehnlich true true true .ja .nein = .nein := by decide
-example : aussergewoehnlich true true false .ja .ja = .nein := by decide
-example : aussergewoehnlich true true false .offen .nein = .offen := by decide
+example : aussergewoehnlich true false false .ja .ja .nein = .ja := by decide
+example : aussergewoehnlich false true false .ja .ja .nein = .ja := by decide
+example : aussergewoehnlich false false false .ja .ja .nein = .nein := by decide
+example : aussergewoehnlich true true true .ja .ja .nein = .nein := by decide
+example : aussergewoehnlich true true false .ja .ja .ja = .nein := by decide
+example : aussergewoehnlich true true false .nein .ja .nein = .nein := by decide
+example : aussergewoehnlich true true false .ja .offen .nein = .offen := by decide
 
 /-- Ein regulär geplanter Dienst ist nie ein außergewöhnlicher Fall, gleich wie die übrigen Umstände gewertet werden. -/
-theorem geplant_nie_aussergewoehnlich (a b : Bool) (u m : Wertung) : aussergewoehnlich a b true u m = .nein := by
+theorem geplant_nie_aussergewoehnlich (a b : Bool) (f u m : Wertung) : aussergewoehnlich a b true f u m = .nein := by
   simp [aussergewoehnlich]
 
-example : aussergewoehnlich true true true .ja .nein = .nein := geplant_nie_aussergewoehnlich _ _ _ _
+example : aussergewoehnlich true true true .ja .ja .nein = .nein := geplant_nie_aussergewoehnlich _ _ _ _ _
 
 /-- § 8 Abs 1 letzter Satz: Die durchschnittliche Wochenarbeitszeit darf auch im außergewöhnlichen Fall nur mit schriftlicher Zustimmung
     der einzelnen Person verlängert werden. `nein` ohne diese Zustimmung.
@@ -381,33 +393,49 @@ example : zustimmungWirksam false false = false := by decide
 
 /-- § 11b Abs 1: Widerruf mit acht Wochen Vorankündigung für den nächsten Zeitraum, der am `periodenbeginn` beginnt. Liegen mindestens
     57 Tage zwischen Widerruf und Beginn, `ja`; genau 56 `offen` (Zählung der acht Wochen nicht geregelt), weniger `nein` (dann wirkt er
-    erst für einen späteren Zeitraum). Für Widerrufe vor dem 1. 1. 2015 `offen` (andere Fassung).
+    erst für einen späteren Zeitraum). Nur der schriftliche Widerruf wirkt. Für Widerrufe vor dem 1. 1. 2015 `offen` (andere Fassung).
     @key 10009051/p11b/abs1/satz2 -/
-def widerrufWirksam (widerruf periodenbeginn : Datum) : Wertung :=
-  if !Datum.le ⟨2015, 1, 1⟩ widerruf then .offen
+def widerrufWirksam (schriftlich : Bool) (widerruf periodenbeginn : Datum) : Wertung :=
+  if !schriftlich then .nein
+  else if !Datum.le ⟨2015, 1, 1⟩ widerruf then .offen
   else if widerruf.toTag + 57 ≤ periodenbeginn.toTag then .ja
   else if widerruf.toTag + 56 = periodenbeginn.toTag then .offen
   else .nein
 
 /-- Zeitraum ab 1. 3. 2027: Widerruf am 3. 1. wirkt, am 4. 1. ist es offen, am 5. 1. nicht. -/
-example : widerrufWirksam ⟨2027, 1, 3⟩ ⟨2027, 3, 1⟩ = .ja := by decide
-example : widerrufWirksam ⟨2027, 1, 4⟩ ⟨2027, 3, 1⟩ = .offen := by decide
-example : widerrufWirksam ⟨2027, 1, 5⟩ ⟨2027, 3, 1⟩ = .nein := by decide
+example : widerrufWirksam true ⟨2027, 1, 3⟩ ⟨2027, 3, 1⟩ = .ja := by decide
+example : widerrufWirksam true ⟨2027, 1, 4⟩ ⟨2027, 3, 1⟩ = .offen := by decide
+example : widerrufWirksam true ⟨2027, 1, 5⟩ ⟨2027, 3, 1⟩ = .nein := by decide
+example : widerrufWirksam false ⟨2027, 1, 3⟩ ⟨2027, 3, 1⟩ = .nein := by decide
 
-/-- Wer früher widerruft, steht nie schlechter: wirkt ein Widerruf, so wirkt jeder frühere. -/
+/-- Wer früher widerruft, steht nie schlechter: wirkt ein Widerruf, so wirkt auch jeder frühere ab dem 1. 1. 2015. -/
 theorem widerruf_frueher (w w' p : Datum) (h15 : Datum.le ⟨2015, 1, 1⟩ w' = true) (h : w'.toTag ≤ w.toTag)
-    (hw : widerrufWirksam w p = .ja) : widerrufWirksam w' p = .ja := by
+    (hw : widerrufWirksam true w p = .ja) : widerrufWirksam true w' p = .ja := by
   unfold widerrufWirksam at hw ⊢
   rw [h15]
+  simp only [Bool.not_true, Bool.false_eq_true, ↓reduceIte] at hw ⊢
   split at hw
   · cases hw
   · split at hw
-    · simp only [Bool.not_true, Bool.false_eq_true, ↓reduceIte]
-      rw [ite_eq_left (by omega)]
+    · rw [ite_eq_left (by omega)]
     · split at hw <;> cases hw
 
-example : widerrufWirksam ⟨2026, 12, 1⟩ ⟨2027, 3, 1⟩ = .ja :=
+example : widerrufWirksam true ⟨2026, 12, 1⟩ ⟨2027, 3, 1⟩ = .ja :=
   widerruf_frueher ⟨2027, 1, 3⟩ ⟨2026, 12, 1⟩ ⟨2027, 3, 1⟩ (by decide) (by decide) (by decide)
+
+/-! ## Aufzeichnung der Ruhepausen (§ 11 Abs 3) -/
+
+/-- § 11 Abs 3: Ruhepausen müssen nicht aufgezeichnet werden, wenn durch Betriebsvereinbarung oder Einvernehmen Beginn und Ende
+    festgelegt oder den Dienstnehmer/innen innerhalb eines Zeitraums überlassen sind (Z 1), keine längeren Pausen als das Mindestmaß
+    vorgesehen sind (Z 2) und davon nicht abgewichen wird (Z 3).
+    @key 10009051/p11/abs3 -/
+def pausenAufzeichnungEntfaellt (vereinbart zeitFestgelegtOderUeberlassen laengerePausenVorgesehen abgewichen : Bool) : Bool :=
+  vereinbart && zeitFestgelegtOderUeberlassen && !laengerePausenVorgesehen && !abgewichen
+
+example : pausenAufzeichnungEntfaellt true true false false = true := by decide
+example : pausenAufzeichnungEntfaellt true true false true = false := by decide
+example : pausenAufzeichnungEntfaellt true true true false = false := by decide
+example : pausenAufzeichnungEntfaellt false true false false = false := by decide
 
 /-! ## Strafen (§ 12) -/
 
@@ -455,6 +483,13 @@ example : strafeP12 ⟨2026, 12, 29⟩ .ruhezeit false true false = .strengereVo
 example : strafeP12 ⟨2026, 12, 29⟩ .anzeige false false true = .nurAnzeige := by decide
 example : strafeP12 ⟨2014, 12, 31⟩ .arbeitszeit false false false = .nichtModelliert := by decide
 example : strafeP12 ⟨2015, 1, 1⟩ .aufzeichnung false false false = .rahmen 218 2180 := by decide
+
+/-- Der Rahmen ist für alle sechs Übertretungen derselbe. -/
+theorem strafe_unabhaengig_von_der_ziffer (t : Datum) (u v : Uebertretung) (w s o : Bool) :
+    strafeP12 t u w s o = strafeP12 t v w s o := rfl
+
+example : strafeP12 ⟨2026, 1, 1⟩ .pausen false false false = strafeP12 ⟨2026, 1, 1⟩ .anzeige false false false :=
+  strafe_unabhaengig_von_der_ziffer _ _ _ _ _ _
 
 /-- Gegen Organe einer Gebietskörperschaft gibt es nach § 12 Abs 1 keinen Strafrahmen, bei keiner Übertretung (§ 12 Abs 2). -/
 theorem organ_keine_strafe (t : Datum) (u : Uebertretung) (w s : Bool) (a b : Nat) :

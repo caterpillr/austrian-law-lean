@@ -47,7 +47,7 @@ die Modelle setzen Erwachsene voraus.
 * § 17 (Ausnahmen von der Wochenend- und Feiertagsruhe): Die Funktion zur Wochenendruhe prüft nicht, ob eine Ausnahme greift; ein
   `false` heißt nur, dass § 9 ohne Ausnahme nicht eingehalten ist. Die Höchstzahlen des § 17 stehen im Modul `Verwaltung`.
 * §§ 4, 6, 8, 8a Abs 4 und 5, 8c, 10 bis 17, 20 und 22b stehen im Modul `Verwaltung`; dort auch, was davon fehlt.
-* § 18, § 19 (Aushang, Aufzeichnung), § 21 bis § 23.
+* § 18, § 19 Abs 1 (Aushang, Aufzeichnung), § 21 bis § 23.
 
 ## Befunde
 
