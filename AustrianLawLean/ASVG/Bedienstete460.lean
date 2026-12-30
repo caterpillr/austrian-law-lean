@@ -98,6 +98,8 @@ Beispiele an beiden Seiten jeder Schwelle festgelegt.
 
 ## Nicht modelliert
 
+* @nicht-modelliert 10008147/p684/abs1: Inkrafttreten mit 1. Jänner 2015; die Zeitgrenze rechnet das Modul selbst.
+* @nicht-modelliert 10008147/p684/abs2: Außerkrafttreten des § 669 Abs 7 mit Ablauf 2014.
 * @nicht-modelliert 10008147/p460/abs1/satz1: Grundsatz der privatrechtlichen Regelung unter Beachtung der §§ 460b und 460c.
 * @nicht-modelliert 10008147/p460/abs1/satz5: Dienstpostenplan (Haushaltsvorgabe ohne Rechtsfolge für Einzelne).
 * @nicht-modelliert 10008147/p460/abs1a: Ausbildungsverhältnisse für Turnusärzte (Ermächtigung, Dienstpostenplan).
@@ -324,7 +326,8 @@ theorem asvg_b19_stufen_grenzen :
     sicherungsbeitrag ⟨2014, 12, 31⟩ true hbgMonat2026 100 = none := by decide
 
 /-- **Ohne kollektivvertragliche Pensionseinkommensgrenze** (§ 684 Abs 3) sind die Schwellen 35 und 70 % und die
-    Sätze 3,5, 5 und 10 %. -/
+    Sätze 3,5, 5 und 10 %.
+    @key 10008147/p684/abs3 -/
 theorem asvg_b19_stufen_ohne_kv_grenze :
     sicherungsbeitrag ⟨2026, 6, 1⟩ false hbgMonat2026 242550 = some (242550 * 350) ∧
     sicherungsbeitrag ⟨2026, 6, 1⟩ false hbgMonat2026 242551 = some (242550 * 350 + 500) ∧

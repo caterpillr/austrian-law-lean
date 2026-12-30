@@ -1,0 +1,2 @@
+## Versicherung
+| Die befristete Invaliditäts-, Berufsunfähigkeits-, Knappschaftsvoll- oder Knappschaftspension weitergewähren lassen (nur wer das 50. Lebensjahr vor 2014 vollendet hat und nach dem Ablauf weiter invalid, berufs- oder dienstunfähig ist) | 3 Monate | Ende der befristeten Pension | nicht sicher, früher handeln | Die Pension wird nicht weitergewährt | [§ 669 ASVG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40196122/NOR40196122.html) · [Modell](AustrianLawLean/ASVG/UebergangPension658.lean) |
