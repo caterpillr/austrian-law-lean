@@ -3552,6 +3552,7 @@
 | [`KtnWBFG/Vergabe.lean`](AustrianLawLean/KtnWBFG/Vergabe.lean) | § 20 K-WBFG 2017 (Übertragung und Vermietung geförderter Wohnungen) | `miete_ohne_toleranz`, `ausnahme_nie_bedarf` |
 | [`KtnWBHG/Beihilfe.lean`](AustrianLawLean/KtnWBHG/Beihilfe.lean) | §§ 6 bis 9 K-WBHG (Wohnbeihilfe, Betriebskostenunterstützung, Fünf-Euro-Grenze), Fassungen 2026 und 2027 | `wbAusBetrag_bereich`, `zumutbarWohnBK` |
 | [`KTZG/Strafen.lean`](AustrianLawLean/KTZG/Strafen.lean) | § 19 K-TZG 2020 (Strafrahmen, Behörde, Verfall) | `strafparagraph` |
+| [`KunstRG/Rueckgabe.lean`](AustrianLawLean/KunstRG/Rueckgabe.lean) | §§ 1, 3 Abs 7, 4 Abs 1 Kunstrückgabegesetz (Rückgabefähigkeit, Beschluss des Beirats, Befreiung vom Denkmalschutz) | `beispiel_befreiung_jahrestag`, `befreiung_nach_jahrestag` |
 | [`KWKG/Effizienz.lean`](AustrianLawLean/KWKG/Effizienz.lean) | § 8 Abs 1, 2 KWK-Gesetz | `monat_erfuellt_iff`, `alle_monate_gesamt`, `gesamt_nein_ein_monat`, `kwk_beispiel_grenze` |
 | [`KWKG/Foerderung.lean`](AustrianLawLean/KWKG/Foerderung.lean) | §§ 2, 5 Abs 1 Z 8, 11 Abs 4, 13 Abs 4 KWK-Gesetz | `rahmen_nie_ja`, `verfallen_nicht_bis_vier_jahre`, `erneuert50_grenze` |
 | [`LAG/Abfertigung.lean`](AustrianLawLean/LAG/Abfertigung.lean) | § 111 LAG (Abfertigung alt), § 95 LAG in beiden Fassungen (bis 31. 12. 2027, ab 1. 1. 2028, BGBl. I Nr. 88/2026), OGH RS0028953 (Vorgänger) | `prozent_monoton`, `anspruch_ausgaenge`, `faellig_plus_raten`, `fassung_2028_mehr`, `verfuegungsfrist_grenzen`, `verfuegungMoeglichW`, `verfuegungMoeglichW_offen_gdw` |

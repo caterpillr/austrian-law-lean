@@ -2783,6 +2783,7 @@ import AustrianLawLean.Fragen.KuendigungDauerschuld
 import AustrianLawLean.Fragen.Kuendigungsverfahren
 import AustrianLawLean.Fragen.Kuenstler
 import AustrianLawLean.Fragen.Kundgebung
+import AustrianLawLean.Fragen.KunstRG
 import AustrianLawLean.Fragen.Kurabgabe
 import AustrianLawLean.Fragen.LandarbeitsG
 import AustrianLawLean.Fragen.LandesAbfall
@@ -4524,6 +4525,7 @@ import AustrianLawLean.KtnWBFG.Sanierung
 import AustrianLawLean.KtnWBFG.Vergabe
 import AustrianLawLean.KtnWBHG.Beihilfe
 import AustrianLawLean.KTZG.Strafen
+import AustrianLawLean.KunstRG.Rueckgabe
 import AustrianLawLean.KWKG.Effizienz
 import AustrianLawLean.KWKG.Foerderung
 import AustrianLawLean.LAG.Abfertigung

@@ -2008,6 +2008,7 @@ FRAGEN_GRUPPE = {
     "MedienZugang": 7,  # AustrianLawLean/Fragen/MedienZugang.lean (FernsehExklG, ZugKG)
     "PatientenEntschaedigungLaender": 2,  # AustrianLawLean/Fragen/PatientenEntschaedigungLaender.lean
     "PatientenEntschaedigungAnwaltschaften": 2,  # AustrianLawLean/Fragen/PatientenEntschaedigungAnwaltschaften.lean
+    "KunstRG": 1,  # AustrianLawLean/Fragen/KunstRG.lean (Kunstrückgabegesetz: Rückgabe, Beirat, Denkmalschutz)
     "ChancengleichheitLaender": 2,  # AustrianLawLean/Fragen/ChancengleichheitLaender.lean (K-ChG §§ 5, 7, 8 Abs 2; Wegzug)
     "AntidiskriminierungLaender": 2,  # AustrianLawLean/Fragen/AntidiskriminierungLaender.lean (Bgld. GADG, K-LGlBG 2022, ADG Vbg, Tir. GlBG: Entschädigung, Fristen, Beweislast)
     "Berufspruefungen": 7,  # AustrianLawLean/Fragen/Berufspruefungen.lean (NPG, ABAG)
