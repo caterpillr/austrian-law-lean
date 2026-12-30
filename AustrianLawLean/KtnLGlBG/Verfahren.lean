@@ -1,0 +1,232 @@
+import AustrianLawLean.KtnLGlBG.Entschaedigung
+import AustrianLawLean.Grundlagen.Fristende
+
+/-!
+# Kärntner Landes-Gleichbehandlungsgesetz 2022: beruflicher Aufstieg, Gutachten der Kommission, Anträge von Beamtinnen, Fristenhemmung
+
+Keine Rechtsauskunft. Siehe README.
+
+Fassung: RIS, Fassung vom 29. Dezember 2026 (Gesetzesnummer 20000387). Quellen (RIS, Landesnormen, CC BY 4.0): § 22
+(LKT40015895), § 23 (LKT40015896), § 33 (LKT40015906), § 34 (LKT40015907), § 35 (LKT40015908), § 56 (LKT40019521, seit 1. 5.
+2024; vorher LKT40015929).
+
+## Geltungsbeginn
+
+Das Gesetz gilt seit 1. 1. 2022. Vorgänge davor ergeben `none`; das K-LGBG 1994 und die Übergangsbestimmungen des § 79 sind nicht
+modelliert. § 56 wurde zum 1. 5. 2024 geändert: Die Fristen von einem Jahr (Abs 4), sechs Monaten und einem Jahr (Abs 6 und 7)
+standen schon in der Fassung davor; neu ist unter anderem, dass die Leiterin der Gleichbehandlungsstelle die Zustimmung nach
+Abs 3 braucht. Diese Abweichung ist hier nicht modelliert.
+
+Die Fristenunterbrechungen des Frühjahrs 2020 (COVID-19) spielen keine Rolle: Das Gesetz gilt erst ab dem 1. 1. 2022.
+
+## Befunde
+
+* **Kärnten setzt beim Aufstieg zwei Untergrenzen.** Zwölf Monate Differenz für die, die aufgestiegen wäre, drei Monate auch für
+  die schlechter Geeignete (§§ 22 und 23 Abs 2: beide Male „mindestens“). Tirol und das Burgenland geben der zweiten Gruppe
+  nur „bis zu“ drei Monate.
+* **Belästigung einer Beamtin: ein Jahr** (§ 34), gegen die Belästigerin wie gegen die Dienstgeberin.
+* **Nach der Zustellung mindestens drei Monate (§ 35 Abs 2).** War die ursprüngliche Frist kürzer, bleibt nur diese.
+
+## Rechtsprechung
+
+Zu diesem Gesetz führt das RIS keine Rechtssätze (Abfrage nach dem Titel am 29. 12. 2026).
+
+## Spannungen
+
+Keine bekannt.
+
+## Nicht modelliert
+
+* Die Zustimmung nach § 56 Abs 3, das Verfahren der Kommission und die Senate (§§ 50 bis 55), Senat II.
+* Die Verjährung nach § 1486 oder § 1489 ABGB (§ 33 Abs 3 Z 4): nur die Dauer, ohne Beginn.
+* Die Länge der Hemmung; § 35 Abs 2 rechnet nur die Frist nach einer Zustellung.
+-/
+
+-- Modultabelle: §§ 22, 23, 33 Abs 3, 34, 35 Abs 2, 56 K-LGlBG 2022 | `aufstiegErsatzKtn`, `antragKommissionKtn`, `beamtenRechtzeitigKtn`, `fristNachZustellung`
+
+namespace AustrianLawLean.KtnLGlBG
+
+open AustrianLawLean.Grundlagen AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Fristende
+
+/-! ## Beruflicher Aufstieg (§§ 22 und 23) -/
+
+/-- Der Fall des § 22 Abs 2 oder § 23 Abs 2 (Tatfrage). -/
+inductive Aufstiegsfall where
+  /-- Z 1: bei diskriminierungsfreier Auswahl wäre die Person aufgestiegen. -/
+  | waereAufgestiegen
+  /-- Z 2: im Verfahren diskriminiert, aber wegen besserer Eignung auch sonst nicht zum Zug gekommen. -/
+  | bessereEignungAnderer
+  /-- Weder Z 1 noch Z 2. -/
+  | keinerDerBeiden
+  deriving DecidableEq, Repr
+
+/-- Ergebnis des Aufstiegsersatzes: in Kärnten nur Untergrenzen. -/
+inductive Aufstiegsersatz where
+  | mindestens (cent : Nat)
+  | nachAllgemeinem
+  deriving DecidableEq, Repr
+
+/-- § 22 Abs 2 und § 23 Abs 2 in Cent: die Differenz zum Entgelt oder Bezug nach dem Aufstieg für zwölf beziehungsweise drei
+Monate, je als Untergrenze. `none`: der erreichbare Betrag liegt unter dem tatsächlichen. -/
+def aufstiegErsatzKtn (fall : Aufstiegsfall) (erreichbar tatsaechlich : Nat) : Option Aufstiegsersatz :=
+  if erreichbar < tatsaechlich then none
+  else some (match fall with
+    | .waereAufgestiegen => .mindestens (12 * (erreichbar - tatsaechlich))
+    | .bessereEignungAnderer => .mindestens (3 * (erreichbar - tatsaechlich))
+    | .keinerDerBeiden => .nachAllgemeinem)
+
+example : aufstiegErsatzKtn .waereAufgestiegen 450000 400000 = some (.mindestens 600000) := by decide
+example : aufstiegErsatzKtn .bessereEignungAnderer 450000 400000 = some (.mindestens 150000) := by decide
+example : aufstiegErsatzKtn .keinerDerBeiden 450000 400000 = some .nachAllgemeinem := by decide
+example : aufstiegErsatzKtn .waereAufgestiegen 400000 400001 = none := by decide
+
+/-- **Satz (Vierfaches):** Wer aufgestiegen wäre, hat in Kärnten eine viermal so hohe Untergrenze wie die schlechter Geeignete. -/
+theorem aufstieg_vierfach_kaernten (e t : Nat) (h : ¬ e < t) :
+    ∃ n, aufstiegErsatzKtn .bessereEignungAnderer e t = some (.mindestens n) ∧
+      aufstiegErsatzKtn .waereAufgestiegen e t = some (.mindestens (4 * n)) :=
+  ⟨3 * (e - t), by simp [aufstiegErsatzKtn, h], by
+    simp only [aufstiegErsatzKtn, h, ite_false]
+    exact congrArg (fun m => some (Aufstiegsersatz.mindestens m)) (by omega)⟩
+
+example : ∃ n, aufstiegErsatzKtn .bessereEignungAnderer 500000 420000 = some (.mindestens n) ∧
+    aufstiegErsatzKtn .waereAufgestiegen 500000 420000 = some (.mindestens (4 * n)) :=
+  aufstieg_vierfach_kaernten 500000 420000 (by decide)
+
+/-! ## Gutachten der Kommission (§ 56) -/
+
+/-- § 56 Abs 4: Der Antrag ist „binnen einem Jahr ab Kenntnis“ zulässig. `none`: Vorfall vor dem 1. 1. 2022 oder Kenntnis vor
+dem Vorfall. Für den Antrag nennt das Gesetz keine Hemmung. -/
+def antragKommissionKtn (vorfall kenntnis antrag : Datum) : Option Wertung :=
+  if !Datum.le geltungsbeginn vorfall || !Datum.le vorfall kenntnis then none
+  else some (rechtzeitigAvgOderArt5 (Datum.plusJahre kenntnis 1) antrag)
+
+example : antragKommissionKtn ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ ⟨2027, 3, 2⟩ = some .ja := by decide +kernel
+example : antragKommissionKtn ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ ⟨2027, 3, 3⟩ = some .nein := by decide +kernel
+/-- Kenntnis am 2. 1. 2026: ein Jahr endet am Samstag, 2. 1. 2027; der Montag darauf ist rechtzeitig. -/
+example : antragKommissionKtn ⟨2026, 1, 2⟩ ⟨2026, 1, 2⟩ ⟨2027, 1, 4⟩ = some .ja := by decide +kernel
+example : antragKommissionKtn ⟨2021, 12, 31⟩ ⟨2022, 1, 3⟩ ⟨2022, 6, 1⟩ = none := by decide
+
+/-- § 56 Abs 6 und 7: letzter Tag für das Gutachten. Verlängert wird nur, wenn Umfang oder Komplexität die sechs Monate
+ausschließen (`erstreckt`); dann bis zu einem Jahr. Die Frist zählt ab Einlangen des Antrags. -/
+def gutachtenEndeKtn (einlangen : Datum) (erstreckt : Bool) : Datum :=
+  if erstreckt then Datum.plusJahre einlangen 1 else Datum.plusMonate einlangen 6
+
+/-- Ist das Gutachten am Tag `erstattet` rechtzeitig? Bis sechs Monate immer; darüber bis zu einem Jahr nur, wenn die Gründe
+für die Erstreckung (`umfang`) vorliegen. Hat die Verständigung vor Ablauf der sechs Monate gefehlt, sagt das Gesetz nicht,
+ob die Erstreckung trotzdem wirkt: `offen`. -/
+def gutachtenRechtzeitigKtn (einlangen erstattet : Datum) (umfang verstaendigtVorAblauf : Wertung) : Wertung :=
+  match rechtzeitigAvgOderArt5 (gutachtenEndeKtn einlangen false) erstattet with
+  | .ja => .ja
+  | w =>
+    let bisJahr := Wertung.und (rechtzeitigAvgOderArt5 (gutachtenEndeKtn einlangen true) erstattet) umfang
+    match bisJahr, verstaendigtVorAblauf with
+    | .nein, _ => if w == .nein then .nein else .offen
+    | .ja, .ja => .ja
+    | _, _ => .offen
+
+example : gutachtenRechtzeitigKtn ⟨2027, 1, 4⟩ ⟨2027, 7, 5⟩ .nein .nein = .ja := by decide +kernel
+example : gutachtenRechtzeitigKtn ⟨2027, 1, 4⟩ ⟨2027, 7, 6⟩ .nein .ja = .nein := by decide +kernel
+example : gutachtenRechtzeitigKtn ⟨2027, 1, 4⟩ ⟨2027, 7, 6⟩ .ja .ja = .ja := by decide +kernel
+example : gutachtenRechtzeitigKtn ⟨2027, 1, 4⟩ ⟨2027, 7, 6⟩ .ja .nein = .offen := by decide +kernel
+example : gutachtenRechtzeitigKtn ⟨2027, 1, 4⟩ ⟨2028, 1, 5⟩ .ja .ja = .nein := by decide +kernel
+
+/-- § 56 Abs 10: Kommen Organe von Gemeinden und Gemeindeverbänden den Vorschlägen nicht innerhalb von zwei Monaten nach, ist
+dies dem Gemeinderat zu berichten. `nichtGeregelt`: kein Gemeindeorgan. -/
+inductive Gemeinderatsbericht where
+  | berichten
+  | nochNicht
+  | nein
+  | offen
+  | nichtGeregelt
+  deriving DecidableEq, Repr
+
+/-- § 56 Abs 10 am Tag `heute`. -/
+def gemeinderatsberichtKtn (gemeindeOrgan : Bool) (vorschlag heute : Datum) (befolgt : Wertung) : Gemeinderatsbericht :=
+  if !gemeindeOrgan then .nichtGeregelt
+  else match befolgt with
+    | .ja => .nein
+    | w =>
+      match rechtzeitigAvgOderArt5 (Datum.plusMonate vorschlag 2) heute with
+      | .ja => .nochNicht
+      | .nein => if w == .nein then .berichten else .offen
+      | .offen => .offen
+
+example : gemeinderatsberichtKtn true ⟨2027, 1, 4⟩ ⟨2027, 3, 5⟩ .nein = .berichten := by decide +kernel
+example : gemeinderatsberichtKtn true ⟨2027, 1, 4⟩ ⟨2027, 3, 4⟩ .offen = .nochNicht := by decide +kernel
+example : gemeinderatsberichtKtn false ⟨2027, 1, 4⟩ ⟨2027, 3, 5⟩ .nein = .nichtGeregelt := by decide
+
+/-! ## Anträge von Beamtinnen (§ 33 Abs 3 und § 34) -/
+
+/-- Die Ansprüche bei der Dienstbehörde. -/
+inductive BeamtenAnspruch where
+  /-- § 33 Abs 3 Z 1: § 23 (beruflicher Aufstieg). -/
+  | aufstieg
+  /-- Z 2: § 25, Rechtsunwirksamkeit der Kündigung einer provisorischen Beamtin. -/
+  | kuendigungUnwirksam
+  /-- Z 3: § 25 Abs 3, Ansprüche, wenn die Kündigung gegen sich gelten gelassen wird. -/
+  | kuendigungSonstige
+  /-- Z 4: §§ 20, 21, 24, 38 Abs 3 und 5 (Verjährung nach ABGB). -/
+  | arbeitsbedingungen
+  /-- § 34: Belästigung, gegen Belästigerin (Gericht) und Dienstgeberin (Dienstbehörde). -/
+  | belaestigung
+  deriving DecidableEq, Repr
+
+/-- Letzter rechnerischer Tag ab `beginn` (Kenntnis bei Z 1 und 2, Zugang bei Z 3, Ende der Belästigung bei § 34). `none`:
+Verjährung nach ABGB, das Gesetz nennt hier keinen Beginn. -/
+def beamtenEndeKtn : BeamtenAnspruch → Datum → Option Datum
+  | .aufstieg, beginn => some (Datum.plusMonate beginn 6)
+  | .kuendigungUnwirksam, beginn => some (Datum.plusTage beginn 14)
+  | .kuendigungSonstige, beginn => some (Datum.plusMonate beginn 6)
+  | .arbeitsbedingungen, _ => none
+  | .belaestigung, beginn => some (Datum.plusJahre beginn 1)
+
+/-- `hemmung`: Ist ein Antrag auf ein Gutachten gestellt oder wird die Kommission von Amts wegen tätig (§ 35 Abs 1)? Steht das
+nicht fest auf `nein`, bleibt ein Antrag nach Fristende offen. -/
+def beamtenRechtzeitigKtn (a : BeamtenAnspruch) (vorfall beginn antrag : Datum) (hemmung : Wertung) : Option Wertung :=
+  if !Datum.le geltungsbeginn vorfall then none
+  else some (match beamtenEndeKtn a beginn with
+    | none => .offen
+    | some ende =>
+      match rechtzeitigAvgOderArt5 ende antrag, hemmung with
+      | .nein, .nein => .nein
+      | .nein, _ => .offen
+      | w, _ => w)
+
+example : beamtenRechtzeitigKtn .belaestigung ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ ⟨2027, 3, 2⟩ .nein = some .ja := by decide +kernel
+example : beamtenRechtzeitigKtn .belaestigung ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ ⟨2027, 3, 3⟩ .nein = some .nein := by
+  decide +kernel
+example : beamtenRechtzeitigKtn .aufstieg ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ ⟨2026, 9, 3⟩ .nein = some .nein := by decide +kernel
+example : beamtenRechtzeitigKtn .kuendigungUnwirksam ⟨2027, 2, 1⟩ ⟨2027, 2, 1⟩ ⟨2027, 2, 15⟩ .nein = some .ja := by
+  decide +kernel
+example : beamtenRechtzeitigKtn .kuendigungSonstige ⟨2027, 2, 1⟩ ⟨2027, 2, 1⟩ ⟨2027, 8, 3⟩ .nein = some .nein := by
+  decide +kernel
+example : beamtenRechtzeitigKtn .arbeitsbedingungen ⟨2027, 2, 1⟩ ⟨2027, 2, 1⟩ ⟨2035, 1, 1⟩ .nein = some .offen := by decide
+example : beamtenRechtzeitigKtn .belaestigung ⟨2021, 12, 31⟩ ⟨2021, 12, 31⟩ ⟨2022, 1, 3⟩ .nein = none := by decide
+
+/-! ## Die Frist nach der Zustellung (§ 35 Abs 2) -/
+
+/-- § 35 Abs 2: letzter rechnerischer Tag, nachdem eine Zustellung die Hemmung beendet hat. `ende` ist das ursprüngliche Fristende
+ohne Hemmung, `hemmungAb` der Tag, an dem die Hemmung begann, `zustellung` der Tag der Zustellung, `dauer` die ursprüngliche
+Dauer. Der Rest der Frist läuft weiter (Lesart: in Tagen gezählt, `ende − hemmungAb`); mindestens stehen drei Monate offen,
+bei einer kürzeren ursprünglichen Frist diese. `none`: die Hemmung begann vor dem 1. 1. 2022 oder erst nach Fristende, oder die Zustellung liegt vor
+ihrem Beginn. -/
+def fristNachZustellung (dauer : Frist) (ende hemmungAb zustellung : Datum) : Option Datum :=
+  if !Datum.le geltungsbeginn hemmungAb || !Datum.le hemmungAb ende || !Datum.le hemmungAb zustellung then none
+  else
+    let rest := Datum.plusTage zustellung (ende.toTag - hemmungAb.toTag)
+    let mindest :=
+      match dauer with
+      | .tage n => if n < 90 then Datum.plusTage zustellung n else Datum.plusMonate zustellung 3
+      | .monate m => Datum.plusMonate zustellung (min m 3)
+    some (if Datum.le rest mindest then mindest else rest)
+
+/-- Sechs Monate, Gutachtensantrag zehn Tage vor Ende, Zustellung am 1. 3. 2027: drei Monate. -/
+example : fristNachZustellung (.monate 6) ⟨2026, 9, 2⟩ ⟨2026, 8, 23⟩ ⟨2027, 3, 1⟩ = some ⟨2027, 6, 1⟩ := by decide +kernel
+/-- 14 Tage: nur 14 Tage nach der Zustellung. -/
+example : fristNachZustellung (.tage 14) ⟨2027, 2, 15⟩ ⟨2027, 2, 10⟩ ⟨2027, 3, 1⟩ = some ⟨2027, 3, 15⟩ := by decide +kernel
+/-- Ein Jahr, Antrag am ersten Tag: der Rest ist länger als drei Monate und zählt. -/
+example : fristNachZustellung (.monate 12) ⟨2027, 3, 2⟩ ⟨2026, 3, 2⟩ ⟨2027, 3, 1⟩ = some ⟨2028, 2, 29⟩ := by decide +kernel
+/-- Hemmung erst nach Fristende: keine Frist mehr. -/
+example : fristNachZustellung (.monate 6) ⟨2026, 9, 2⟩ ⟨2026, 9, 3⟩ ⟨2027, 3, 1⟩ = none := by decide
+
+end AustrianLawLean.KtnLGlBG

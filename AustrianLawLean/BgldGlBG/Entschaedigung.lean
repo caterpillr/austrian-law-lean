@@ -53,18 +53,18 @@ und Beträge des bisherigen Gesetzes. Für frühere Fälle ist das Ergebnis nich
 * Das Fristende (Wochenende, Feiertag, § 33 AVG oder § 903 ABGB). Hier wird nur die Dauer genannt.
 * Den Vorrang des Amtshaftungsrechts (§ 39 Abs 1): ob dieses Gesetz einen Anspruch überhaupt begründet.
 * Die Höhe der Entschädigung über den Mindestbetrag hinaus (§ 39 Abs 3, Bemessungsgrundsätze, kein Betrag).
-* Die Ansprüche bei Diskriminierung in Entgelt (§ 23 Abs 1) und beim Aufstieg (§ 26 Abs 2) mit ihren Beträgen: nur die Frist ist
-  erfasst.
+* Die Ansprüche bei Diskriminierung in Entgelt (§ 23 Abs 1) und mit ihren Beträgen: nur die Frist ist erfasst; der
+  Aufstiegsersatz (§§ 26, 27) steht in `BgldGlBG.Verfahren`.
 * Der Zusatzbeweis bei Belästigung: der Rechtsträger muss beweisen, dass eine Abhilfe nicht schuldhaft unterlassen wurde
   (§ 33 Abs 3 Satz 3, § 40 Abs 2 Satz 3).
 * Die Übergangsbestimmung § 67 Abs 11: War eine Ausschreibung beim Inkrafttreten schon erfolgt, gelten für diese Aufnahme statt
   der §§ 7 bis 9 (Einreihung, Ausschreibung, Auswahl) die §§ 7 und 8 Bgld. ADG und §§ 4 bis 6 Bgld. L-GBG (Fassung LGBl. Nr. 40/2026).
   Diese sind nicht modelliert.
-* Die Entgelttransparenz (§§ 13 bis 17), die Frauenförderung (§§ 18 bis 21) und die Organe (§§ 43 bis 66): Verwaltungs- und
-  Berichtspflichten ohne eigene Rechtsfolge für Betroffene.
+* Die Entgeltinformation (§ 13), die Entgeltbewertung (§ 16) und die Statistik (§ 17), die Frauenförderung (§§ 18 bis 21) und die
+  Organisation der Organe; Auskunft und Bericht (§§ 14, 15) und Anträge an die Kommission (§ 50) stehen in `BgldGlBG.Verfahren`.
 * Die Abgrenzung zur Hoheitsverwaltung im Einzelfall (§ 39 Abs 4 Satz 1): ein Eingabeparameter, hier nicht modelliert.
-* Die Verfahren bei den Dienstbehörden für Beamtinnen und Beamte (§ 32 Abs 6 bis 10, DVG): die Fristen sind erfasst, die
-  Zuständigkeit nicht.
+* Die Zuständigkeit der Dienstbehörden (§ 32 Abs 10, DVG); die Fristen der Anträge (§ 32 Abs 6 bis 9) stehen in
+  `BgldGlBG.Verfahren`.
 
 ## Keine Judikatur
 
