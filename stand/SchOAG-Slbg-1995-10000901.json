@@ -1,0 +1,84 @@
+{
+  "land": "Salzburg",
+  "gesetzesnummer": "10000901",
+  "indizes": [
+    "13 Schul- und Erziehungswesen"
+  ],
+  "normen": [
+    {
+      "kurz": "SchOAG Slbg 1995",
+      "gesetzesnummer": "10000901",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "LSB40022824",
+      "hash": "sha256:bdd625c53360d22326e3c63d85d3d4328897b9e04f47a373ca3bc67545fe5171",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/SbgSchOAG/Sprengel.lean"
+      ],
+      "notiz": "Aufnahme; Fassung seit 1. 9. 2019, Abs 2 Z 1 bis 3 und lit a/b modelliert"
+    },
+    {
+      "kurz": "SchOAG Slbg 1995",
+      "gesetzesnummer": "10000901",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "LSB40021414",
+      "hash": "sha256:f575ee69ae4028a845a953d2245e084182440c1632e40a851e056652465df5bb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/SbgSchOAG/Sprengel.lean"
+      ],
+      "notiz": "Sprengelangehörigkeit, Abs 2 (Aufnahmepflicht); Fassung seit 1. 1. 2019"
+    },
+    {
+      "kurz": "SchOAG Slbg 1995",
+      "gesetzesnummer": "10000901",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "35a",
+      "dokumentnummer": "LSB40021415",
+      "hash": "sha256:361bc27c51ac0547c9bc64d3a85d50a4879809d062b5f10111b40c3175130312",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/SbgSchOAG/Sprengel.lean"
+      ],
+      "notiz": "Sprengelfremder Schulbesuch; Fassung seit 1. 1. 2019; Bewilligung nicht modelliert"
+    },
+    {
+      "kurz": "SchOAG Slbg 1995",
+      "gesetzesnummer": "10000901",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "40a",
+      "dokumentnummer": "LSB40019726",
+      "hash": "sha256:22c925411eef60c5c03995868f5cbc1cff9ebe52ba5605b037c69780dc7c793d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/SbgSchOAG/Schulsachaufwand.lean"
+      ],
+      "notiz": "Schulsachaufwand bei sprengelfremdem Besuch; Fassung seit 1. 9. 2017"
+    },
+    {
+      "kurz": "SchOAG Slbg 1995",
+      "gesetzesnummer": "10000901",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "40b",
+      "dokumentnummer": "LSB40019727",
+      "hash": "sha256:864e2c594420140ab986d8784dcf19ff5b2082e812164c9c70c566130ebcf02b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/SbgSchOAG/Schulsachaufwand.lean"
+      ],
+      "notiz": "Wohnsitzwechsel nach Aufnahme, Abs 1; Abs 2 (aliquot) nicht modelliert; Fassung seit 1. 9. 2017"
+    }
+  ]
+}

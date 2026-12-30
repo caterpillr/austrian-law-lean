@@ -1,0 +1,37 @@
+{
+  "gesetzesnummer": "20008465",
+  "indizes": [
+    "82/02 Gesundheitsrecht allgemein"
+  ],
+  "normen": [
+    {
+      "kurz": "BiozidprodukteG",
+      "gesetzesnummer": "20008465",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "NOR40223603",
+      "hash": "sha256:69b1cec32d7622a4d1f7abe75a93f674a54fc8633185e287e7a1ddebc3baa3d2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "historisch": [
+        "NOR40152292"
+      ],
+      "dateien": [
+        "AustrianLawLean/BiozidG/Strafen.lean"
+      ]
+    },
+    {
+      "kurz": "BiozidprodukteG",
+      "gesetzesnummer": "20008465",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "NOR40256654",
+      "hash": "sha256:4d1083a1aec7ac571aa342db8faa41f27dc416d5c7415eeab7964684c21e349d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/BiozidG/Strafen.lean"
+      ]
+    }
+  ]
+}
