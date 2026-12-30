@@ -185,7 +185,7 @@ theorem vbgGem_kaution_grenze :
 /-- § 60 Abs 2 Satz 2: Die Zehn-Wochen-Frist beginnt spätestens zwei Wochen nach der Entscheidung und nicht vor ihr. -/
 def beginnUnterstuetzungZulaessig (entscheidung beginn : Datum) : Wertung :=
   if Datum.lt beginn entscheidung then .nein
-  else rechtzeitigMitOderOhneVerschiebung (Datum.plusTage entscheidung 14) beginn
+  else AustrianLawLean.Grundlagen.GrundverkehrFrist.behoerdenfrist entscheidung (Datum.plusTage entscheidung 14) beginn
 
 /-- Frist nach Wochen ab einem Beginntag: Bis `sicher` Tage nach dem Beginn ist es jedenfalls rechtzeitig. § 32 Abs 2 AVG ließe eine Wochenfrist
     wörtlich am gleichnamigen Wochentag enden, also einen Tag später; von diesem Tag (samt Verschiebung) ist `offen`. Vor dem Beginn `nein`. -/

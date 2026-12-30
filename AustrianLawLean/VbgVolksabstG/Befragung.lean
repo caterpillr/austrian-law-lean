@@ -100,7 +100,7 @@ def kautionErstattungBefragung (durchzufuehren zurueckgezogen unzulaessig : Bool
 /-- § 73 Abs 2 Satz 2: Die Zehn-Wochen-Frist beginnt spätestens vier Wochen (28 Tage) nach der Entscheidung und nicht vor ihr. -/
 def beginnBefragungZulaessig (entscheidung beginn : Datum) : Wertung :=
   if Datum.lt beginn entscheidung then .nein
-  else rechtzeitigMitOderOhneVerschiebung (Datum.plusTage entscheidung 28) beginn
+  else AustrianLawLean.Grundlagen.GrundverkehrFrist.behoerdenfrist entscheidung (Datum.plusTage entscheidung 28) beginn
 
 /-- § 74 Abs 1 und § 75 Abs 1 und 2: Die Volksbefragung ist durchzuführen, wenn mindestens 5 000 Erklärungen samt Bestätigung innerhalb der Frist
     (`vorlageRechtzeitig`) vorgelegt werden. Fehlt die Zahl wegen ungültiger Erklärungen und läuft die Nachreichung des § 75 Abs 2 noch
@@ -237,6 +237,10 @@ theorem vbgBefr_pauschale_beispiel :
       pauschaleCent .nein .gemeindeebene 1000 = some 0 ∧ pauschaleCent .offen .volksbegehrenLand 1000 = none := by decide
 
 /-! ## Fassungsgrenzen -/
+
+/-- § 76 Abs 4 ab `fassungGemeinde` (1. Juli 2022). -/
+def zehnGemeindenAb (stichtag : Datum) (anzahl : Nat) (erster zehnter : Datum) : Option Wertung :=
+  if Datum.le fassungGemeinde stichtag then zehnGemeinden anzahl erster zehnter else none
 
 /-- §§ 74 und 75 ab `fassungGemeinde` (1. Juli 2022). -/
 def befragungDurchzufuehrenAb (stichtag : Datum) (vorgelegt : Nat) (beginn vorlage : Datum) (nachreichungMoeglich : Bool) : Option Wertung :=
