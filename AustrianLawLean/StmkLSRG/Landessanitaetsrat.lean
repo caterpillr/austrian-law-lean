@@ -29,8 +29,11 @@ Mitglieder bleiben längstens sechs Monate) ist im Modell nur als Grenze von § 
 
 ## Rechtsprechung
 
-Abfrage am 30. Dezember 2026 beim RIS: siehe Abschnitt „Stand der Abfrage“ im Bericht. Das Modell stützt sich auf keine
-Entscheidung; Lesarten sind unten als solche genannt.
+Abfrage am 30. Dezember 2026 beim RIS nach „Landessanitätsrat“ (Justiz, Vwgh, Vfgh, BVwG, Lvwg; Rechtssätze und Text):
+keine Entscheidung legt §§ 3, 5, 6 oder 7 dieses Gesetzes aus. Der OGH (12 Ob 197/97b) und der VwGH (2013/11/0263) erwähnen den
+steirischen Landessanitätsrat nur als Gutachter im Krankenanstaltenrecht; der VfGH (G 178/2014, V 90/2014) betrifft Tirol. Nicht
+gelesen sind die übrigen Treffer der VfGH- und VwGH-Listen sowie die Lvwg-Treffer. Das Modell stützt sich auf keine Entscheidung;
+Lesarten sind unten als solche genannt.
 
 ## Annahmen
 
