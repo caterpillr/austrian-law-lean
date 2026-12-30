@@ -2058,6 +2058,7 @@ FRAGEN_GRUPPE = {
     "StiftungenOoeVbg": 4,  # AustrianLawLean/Fragen/StiftungenOoeVbg.lean (Oö. Stiftungs- und Fondsgesetz, Stiftungs- und Fondsgesetz Vorarlberg: Fristen)
     "VerfahrenSozialversicherung": 2,  # AustrianLawLean/Fragen/VerfahrenSozialversicherung.lean (ASVG §§ 361 bis 416)
     "PensionUebergang745": 2,  # AustrianLawLean/Fragen/PensionUebergang745.lean (ASVG §§ 736, 745, 747)
+    "AsvgRehageldBerufskrankheit": 2,  # AustrianLawLean/Fragen/AsvgRehageldBerufskrankheit.lean (ASVG §§ 108i, 775 bis 823, Anlage 1)
     "AsvgAltfaelle": 2,  # AustrianLawLean/Fragen/AsvgAltfaelle.lean (alte Ansprüche aus der Sozialversicherung)
     "MehrfachGeringfuegigDienstordnung": 2,  # AustrianLawLean/Fragen/MehrfachGeringfuegigDienstordnung.lean (ASVG §§ 460c, 471g bis 471m)
     "KassenGremienAufsicht": 2,  # AustrianLawLean/Fragen/KassenGremienAufsicht.lean (ASVG §§ 418 bis 459i)

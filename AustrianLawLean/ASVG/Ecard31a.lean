@@ -21,6 +21,8 @@ BGBl. I Nr. 145/2026 (in Kraft am 30. Dezember 2026, § 831; im konsolidierten R
 *eine mobile Anwendung für das Portal nach § 23 GTelG 2012*. Gerechnet wird daraus nichts. Das Service-Entgelt steht in
 § 31c (`ASVG.Beitraege31c73`), nicht hier.
 
+Ergänzend gelesen: § 795 Abs 3 (`NOR40259079`): „§ 32b Abs. 1 und 2 in der Fassung des Bundesgesetzes BGBl. I Nr. 191/2023 tritt mit 1. Jänner 2024 in Kraft und ist auf Honorarnoten anzuwenden, die für ab dem 1. Juli 2024 erbrachte Leistungen ausgestellt wurden.“
+
 Zitate:
 * **§ 31a Abs 8 Satz 1 ASVG** (Auszug): „auf allen ab diesem Zeitpunkt an Personen, die das 14. Lebensjahr vollendet haben, neu
   ausgegebenen oder ausgetauschten e-cards ein Lichtbild dauerhaft anzubringen“
@@ -470,24 +472,28 @@ def erfasst (tag : Datum) : Erbringer → Bool
 
 /-- § 32b Abs 2 Satz 1 und 4: Die erfassten Erbringer übermitteln nachweislich bezahlte Honorarnoten mit Zustimmung
     elektronisch; ausgenommen, wem das nicht oder nur mit unverhältnismäßigem Aufwand möglich ist. tag ist der Tag der
-    Honorarnote.
+    Honorarnote, leistung der Tag der Leistung: erfasst sind nur Honorarnoten für ab dem 1. Juli 2024 erbrachte Leistungen (§ 795 Abs 3),
+    davor offen.
     @key p32b/abs2/satz1
-    @key p32b/abs2/satz4 -/
-def honorarnotenPflicht (tag : Datum) (wer : Erbringer) (erstattungVorgesehen bezahlt zugestimmt : Bool) (unmoeglich : Wertung) :
+    @key p32b/abs2/satz4
+    @key p795/abs3 -/
+def honorarnotenPflicht (tag leistung : Datum) (wer : Erbringer) (erstattungVorgesehen bezahlt zugestimmt : Bool) (unmoeglich : Wertung) :
     Wertung :=
-  if erfasst tag wer && erstattungVorgesehen && bezahlt && zugestimmt then nicht unmoeglich else offen
+  if (⟨2024, 7, 1⟩ : Datum).le leistung && erfasst tag wer && erstattungVorgesehen && bezahlt && zugestimmt then nicht unmoeglich else offen
 
-example : honorarnotenPflicht ⟨2026, 12, 31⟩ .aerztinOderArzt true true true nein = ja ∧
-    honorarnotenPflicht ⟨2026, 12, 31⟩ .aerztlicheGruppenpraxis true true true ja = nein ∧
-    honorarnotenPflicht ⟨2026, 12, 31⟩ .zahnaerztinOderZahnarzt true true true nein = offen ∧
-    honorarnotenPflicht ⟨2027, 1, 1⟩ .zahnaerztinOderZahnarzt true true true nein = ja ∧
-    honorarnotenPflicht ⟨2027, 1, 1⟩ .zahnaerztlicheGruppenpraxis true true true nein = ja ∧
-    honorarnotenPflicht ⟨2027, 1, 1⟩ .eigeneEinrichtungDerKrankenkasse true true true nein = ja ∧
-    honorarnotenPflicht ⟨2027, 1, 1⟩ .selbststaendigesAmbulatorium true true true nein = ja ∧
-    honorarnotenPflicht ⟨2027, 1, 1⟩ .sonstige true true true nein = offen ∧
-    honorarnotenPflicht ⟨2027, 1, 1⟩ .aerztinOderArzt true true false nein = offen ∧
-    honorarnotenPflicht ⟨2027, 1, 1⟩ .aerztinOderArzt true false true nein = offen ∧
-    honorarnotenPflicht ⟨2027, 1, 1⟩ .aerztinOderArzt false true true nein = offen ∧
-    honorarnotenPflicht ⟨2027, 1, 1⟩ .aerztinOderArzt true true true offen = offen := by decide
+example : honorarnotenPflicht ⟨2026, 12, 31⟩ ⟨2026, 3, 2⟩ .aerztinOderArzt true true true nein = ja ∧
+    honorarnotenPflicht ⟨2026, 12, 31⟩ ⟨2026, 3, 2⟩ .aerztlicheGruppenpraxis true true true ja = nein ∧
+    honorarnotenPflicht ⟨2026, 12, 31⟩ ⟨2026, 3, 2⟩ .zahnaerztinOderZahnarzt true true true nein = offen ∧
+    honorarnotenPflicht ⟨2027, 1, 1⟩ ⟨2026, 3, 2⟩ .zahnaerztinOderZahnarzt true true true nein = ja ∧
+    honorarnotenPflicht ⟨2027, 1, 1⟩ ⟨2026, 3, 2⟩ .zahnaerztlicheGruppenpraxis true true true nein = ja ∧
+    honorarnotenPflicht ⟨2027, 1, 1⟩ ⟨2026, 3, 2⟩ .eigeneEinrichtungDerKrankenkasse true true true nein = ja ∧
+    honorarnotenPflicht ⟨2027, 1, 1⟩ ⟨2026, 3, 2⟩ .selbststaendigesAmbulatorium true true true nein = ja ∧
+    honorarnotenPflicht ⟨2027, 1, 1⟩ ⟨2026, 3, 2⟩ .sonstige true true true nein = offen ∧
+    honorarnotenPflicht ⟨2027, 1, 1⟩ ⟨2026, 3, 2⟩ .aerztinOderArzt true true false nein = offen ∧
+    honorarnotenPflicht ⟨2027, 1, 1⟩ ⟨2026, 3, 2⟩ .aerztinOderArzt true false true nein = offen ∧
+    honorarnotenPflicht ⟨2027, 1, 1⟩ ⟨2026, 3, 2⟩ .aerztinOderArzt false true true nein = offen ∧
+    honorarnotenPflicht ⟨2027, 1, 1⟩ ⟨2026, 3, 2⟩ .aerztinOderArzt true true true offen = offen ∧
+    honorarnotenPflicht ⟨2027, 1, 1⟩ ⟨2024, 7, 1⟩ .aerztinOderArzt true true true nein = ja ∧
+    honorarnotenPflicht ⟨2027, 1, 1⟩ ⟨2024, 6, 30⟩ .aerztinOderArzt true true true nein = offen := by decide
 
 end AustrianLawLean.ASVG.Ecard31a
