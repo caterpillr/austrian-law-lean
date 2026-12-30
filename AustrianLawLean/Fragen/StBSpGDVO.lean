@@ -66,7 +66,7 @@ theorem frage_stmk_ausschreibung_spaet :
 
 /-- **Frage:** Sie sind bei der steirischen Sportkletterlehrerprüfung nur bei einer praktischen Teilprüfung durchgefallen. Müssen Sie nur diese wiederholen?
 **Antwort:** Nein. Die gesamte Prüfung ist zu wiederholen (§ 26 Abs 5 StBSpG-DVO). -/
-theorem frage_stmk_sportklettern_praktisch : folgeBeruf .sportklettern [] true = .ganzeWiederholen := by
+theorem frage_stmk_sportklettern_praktisch : folgeSportklettern [] true = .ganzeWiederholen := by
   decide
 
 /-- **Frage:** Sie bewerben sich in der Steiermark zur Berg- und Schiführerausbildung mit 14 anspruchsvollen Felstouren im Tourenbericht. Reicht das?
@@ -74,9 +74,9 @@ theorem frage_stmk_sportklettern_praktisch : folgeBeruf .sportklettern [] true =
 theorem frage_stmk_tourenbericht_14 : felstourenErfuellt (List.replicate 14 musterTour) = .nein := by
   decide
 
-/-- **Frage:** Sie haben die Berg- und Schiführerausbildung an der Bundessportakademie nach einem alten Lehrplan von vor Oktober 2018 abgeschlossen und wollen in der Steiermark Sportklettern unterrichten. Müssen Sie noch eine Prüfung ablegen?
-**Antwort:** Ja. Ohne den ab 1. Oktober 2018 gültigen Lehrplan braucht es eine eintägige Ergänzungsprüfung mit Klettertechnik und Lehrauftritt (§ 39 Abs 1 StBSpG-DVO). -/
-theorem frage_stmk_alter_lehrplan : skPruefung (.bspaBergfuehrer false) false = .mitErgaenzungspruefung true := by
+/-- **Frage:** Sie haben die Berg- und Schiführer-Abschlussprüfung an der Bundessportakademie nach einem Lehrplan von vor Oktober 2018 abgelegt. Ersetzt sie in der Steiermark die Sportkletterlehrerprüfung ohne Weiteres?
+**Antwort:** Nein. Es braucht eine eintägige Ergänzungsprüfung zum Kletterniveau mit Lehrauftritt; der Lehrauftritt entfällt, wenn Sie die Abschlussprüfung als Instruktor oder Trainer für Sportklettern nachweisen (§ 39 Abs 1 StBSpG-DVO). -/
+theorem frage_stmk_alter_lehrplan : skPruefung (.bspaBergfuehrer false) false false = .mitErgaenzungspruefung true := by
   decide
 
 /-- **Frage:** Sie haben die Wanderführerausbildung des Verbandes alpiner Vereine Österreichs ohne die Wintermodule und wollen in der Steiermark Bergwanderführer werden. Ersetzt das den Ausbildungskurs?

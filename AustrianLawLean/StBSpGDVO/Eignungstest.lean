@@ -21,7 +21,7 @@ RIS-Judikatur: Abfragen nach „StBSpG-DVO“ (LVwG) und „StBSpG“ (VwGH) am 
 
 ## Geltungsbeginn
 
-§ 45: Inkrafttreten am 13. November 2023 (`Ausbildung.fassungAb`). `eignungstestNachweiseAm` führt den Stichtag des Eignungstests; die übrigen
+§ 45: Inkrafttreten am 13. November 2023 (`Ausbildung.fassungAb`). `eignungstestAm` führt den Stichtag des Eignungstests; die übrigen
 Funktionen beschreiben den Wortlaut dieser Fassung. Übergangsbestimmungen enthält die Verordnung nicht.
 
 ## Annahmen und Lesarten
@@ -33,6 +33,8 @@ Funktionen beschreiben den Wortlaut dieser Fassung. Übergangsbestimmungen enth�
 3. **„dies alles in verschiedenen Gebirgsgruppen und im Schwierigkeitsgrad 3 und höher“** bezieht sich auf die zehn Eis- und Hochtouren (oder
    mehr) und bleibt als eine Wertung `verschiedeneGruppen`.
 4. **„fünftägige … Durchquerung“:** mindestens fünf Tage am Stück.
+5. **Gegenlesart zu 3:** Liest man „dies alles“ auf die ganze Aufzählung, müssten auch die Fels- und Sportklettertouren in verschiedenen
+   Gebirgsgruppen liegen; die Eingabe `verschiedeneGruppen` ist dann über alle zu beurteilen.
 
 ## Nicht modelliert
 
@@ -66,6 +68,8 @@ def felstourenErfuellt (touren : List Felstour) : Wertung :=
 
 /-- Die weiteren Mengen des Tourenberichts (§ 8 Abs 3 Z 5). -/
 structure Tourenbericht where
+  /-- „Nachweis eigenverantwortlicher Ausübung alpiner Tätigkeit in Wechselführung“ (§ 8 Abs 3 Z 5). -/
+  wechselfuehrung : Wertung := .offen
   felstouren : List Felstour
   /-- Mehrseillängen-Sportklettertouren mit Schwierigkeit mindestens 6+ UIAA. -/
   mslSportklettertouren6plus : Nat
@@ -86,11 +90,12 @@ def Tourenbericht.mengen (b : Tourenbericht) : Bool :=
 /-- § 8 Abs 3 Z 5: der Nachweis. Fehlt eine Zahl, ist er nicht erbracht; sonst entscheiden die Felstouren und die Gebirgsgruppen. -/
 def tourenberichtErfuellt (b : Tourenbericht) : Wertung :=
   if !b.mengen then .nein
-  else match felstourenErfuellt b.felstouren, b.verschiedeneGruppen with
-    | .nein, _ => .nein
-    | _, .nein => .nein
-    | .ja, .ja => .ja
-    | _, _ => .offen
+  else match felstourenErfuellt b.felstouren, b.verschiedeneGruppen, b.wechselfuehrung with
+    | .nein, _, _ => .nein
+    | _, .nein, _ => .nein
+    | _, _, .nein => .nein
+    | .ja, .ja, .ja => .ja
+    | _, _, _ => .offen
 
 /-- **Satz (Zahlen sind notwendig):** Ohne die Mengen ist der Nachweis nicht erbracht. -/
 theorem stmk_nachweis_braucht_mengen (b : Tourenbericht) (h : b.mengen = false) : tourenberichtErfuellt b = .nein := by
@@ -103,7 +108,7 @@ theorem stmk_nachweis_braucht_felstouren (b : Tourenbericht) (h : tourenberichtE
     unfold tourenberichtErfuellt at h
     split at h
     · cases h
-    · cases hx : felstourenErfuellt b.felstouren <;> cases hy : b.verschiedeneGruppen <;> simp_all
+    · cases hx : felstourenErfuellt b.felstouren <;> cases hy : b.verschiedeneGruppen <;> cases hz : b.wechselfuehrung <;> simp_all
   unfold felstourenErfuellt at hf
   by_cases h15 : 15 ≤ (b.felstouren.filter (Felstour.zaehltAb 15)).length
   · exact h15
@@ -128,10 +133,17 @@ structure Pruefungstouren where
 /-- Die Zahlen: in jeder Disziplin zwei Prüfungstouren. -/
 def pruefungstourenErfuellt (p : Pruefungstouren) : Bool := 2 ≤ p.eisklettern && 2 ≤ p.sportklettern && 2 ≤ p.felsklettern
 
-/-- § 8 Abs 2 und 3 mit Stichtag (Tag des Eignungstests): vor dem 13. November 2023 keine Aussage. -/
-def eignungstestNachweiseAm (stichtag : Datum) (p : Pruefungstouren) (b : Tourenbericht) : Option Wertung :=
+/-- § 8 Abs 2 und 3 mit Stichtag (Tag des Eignungstests): Aufstieg (Abs 2 Z 1), Prüfungstouren, Tourenbericht und die Teile ohne Rechenregel
+(Schitechnik, Eisparcours, Felsparcours, Einzelgespräch) als Wertung `uebrige`. Vor dem 13. November 2023 keine Aussage. -/
+def eignungstestAm (stichtag : Datum) (aufstiegHm aufstiegMin : Nat) (p : Pruefungstouren) (b : Tourenbericht) (uebrige : Wertung) :
+    Option Wertung :=
   if Datum.lt stichtag fassungAb then none
-  else some (if pruefungstourenErfuellt p then tourenberichtErfuellt b else .nein)
+  else some (if !aufstiegOk aufstiegHm aufstiegMin || !pruefungstourenErfuellt p then .nein
+    else match tourenberichtErfuellt b, uebrige with
+      | .nein, _ => .nein
+      | _, .nein => .nein
+      | .ja, .ja => .ja
+      | _, _ => .offen)
 
 /-! ## Beispiele -/
 
@@ -140,7 +152,7 @@ def musterTour : Felstour := ⟨300, 15, false⟩
 
 /-- Ein Tourenbericht, der jede Zahl genau erreicht. -/
 def musterBericht : Tourenbericht :=
-  { felstouren := List.replicate 15 musterTour, mslSportklettertouren6plus := 5, eisHochtouren := 10, verschiedeneGruppen := .ja,
+  { wechselfuehrung := .ja, felstouren := List.replicate 15 musterTour, mslSportklettertouren6plus := 5, eisHochtouren := 10, verschiedeneGruppen := .ja,
     eisfaelleWi4Hundert := 5, schitouren := 15, durchquerungTage := 5 }
 
 example : tourenberichtErfuellt musterBericht = .ja := by decide
@@ -159,8 +171,12 @@ example : felstourenErfuellt (List.replicate 15 musterTour) = .ja := by decide
 example : pruefungstourenErfuellt ⟨2, 2, 2⟩ = true ∧ pruefungstourenErfuellt ⟨2, 1, 2⟩ = false := by decide
 example : musterTour.zaehltAb 15 = true ∧ Felstour.zaehltAb 15 ⟨301, 16, false⟩ = true := by decide
 
-example : eignungstestNachweiseAm ⟨2023, 11, 12⟩ ⟨2, 2, 2⟩ musterBericht = none := by decide
-example : eignungstestNachweiseAm ⟨2023, 11, 13⟩ ⟨2, 2, 2⟩ musterBericht = some .ja := by decide
-example : eignungstestNachweiseAm ⟨2024, 1, 1⟩ ⟨1, 2, 2⟩ musterBericht = some .nein := by decide
+example : eignungstestAm ⟨2023, 11, 12⟩ 1000 105 ⟨2, 2, 2⟩ musterBericht .ja = none := by decide
+example : eignungstestAm ⟨2023, 11, 13⟩ 1000 105 ⟨2, 2, 2⟩ musterBericht .ja = some .ja := by decide
+example : eignungstestAm ⟨2024, 1, 1⟩ 1000 106 ⟨2, 2, 2⟩ musterBericht .ja = some .nein := by decide
+example : eignungstestAm ⟨2024, 1, 1⟩ 1000 105 ⟨1, 2, 2⟩ musterBericht .ja = some .nein := by decide
+example : eignungstestAm ⟨2024, 1, 1⟩ 1000 105 ⟨2, 2, 2⟩ musterBericht .offen = some .offen := by decide
+example : tourenberichtErfuellt { musterBericht with wechselfuehrung := .offen } = .offen := by decide
+example : tourenberichtErfuellt { musterBericht with wechselfuehrung := .nein } = .nein := by decide
 
 end AustrianLawLean.StBSpGDVO.Eignungstest
