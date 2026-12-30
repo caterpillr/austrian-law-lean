@@ -131,6 +131,9 @@ import AustrianLawLean.Bauordnung.DiagrammBurgenland
 import AustrianLawLean.SchUG.DiagrammAufsteigen
 import AustrianLawLean.StudFG.DiagrammStudienbeihilfe
 import AustrianLawLean.UG.DiagrammStudienbeitrag
+import AustrianLawLean.StbG.DiagrammVerleihung
+import AustrianLawLean.StbG.DiagrammVerlust
+import AustrianLawLean.ZDG.DiagrammZivildienst
 
 /-!
 # Schreibt die DOT-Dateien der Beispiele (AP 200)
@@ -511,6 +514,31 @@ def beispiele : List (String × Diagramm) :=
     ("beitrag-ausserordentlich", UG.DiagrammStudienbeitrag.diagramm6),
     ("beitrag-zahlen", UG.DiagrammStudienbeitrag.diagramm7),
     ("beitrag-zurueck", UG.DiagrammStudienbeitrag.diagramm8),
+    ("staat-wege", StbG.DiagrammVerleihung.diagramm1),
+    ("staat-frueher", StbG.DiagrammVerleihung.diagramm2),
+    ("staat-dauer", StbG.DiagrammVerleihung.diagramm3),
+    ("staat-dauer2", StbG.DiagrammVerleihung.diagramm4),
+    ("staat-dauer3", StbG.DiagrammVerleihung.diagramm5),
+    ("staat-ausschluss", StbG.DiagrammVerleihung.diagramm6),
+    ("staat-ausschluss2", StbG.DiagrammVerleihung.diagramm7),
+    ("staat-antrag", StbG.DiagrammVerleihung.diagramm8),
+    ("staat-nachweis", StbG.DiagrammVerleihung.diagramm9),
+    ("staat-pass", StbG.DiagrammVerleihung.diagramm10),
+    ("staat-erworben", StbG.DiagrammVerlust.diagramm1),
+    ("staat-minderjaehrig", StbG.DiagrammVerlust.diagramm2),
+    ("staat-vertreter", StbG.DiagrammVerlust.diagramm3),
+    ("staat-elternteil", StbG.DiagrammVerlust.diagramm4),
+    ("staat-vorher", StbG.DiagrammVerlust.diagramm5),
+    ("staat-militaer", StbG.DiagrammVerlust.diagramm6),
+    ("zivi-erklaerung", ZDG.DiagrammZivildienst.diagramm1),
+    ("zivi-erklaerung2", ZDG.DiagrammZivildienst.diagramm2),
+    ("zivi-ruhen", ZDG.DiagrammZivildienst.diagramm3),
+    ("zivi-abgeben", ZDG.DiagrammZivildienst.diagramm4),
+    ("zivi-wehrausschluss", ZDG.DiagrammZivildienst.diagramm5),
+    ("zivi-wehraufschub", ZDG.DiagrammZivildienst.diagramm6),
+    ("zivi-wehraufschub2", ZDG.DiagrammZivildienst.diagramm7),
+    ("zivi-aufschub", ZDG.DiagrammZivildienst.diagramm8),
+    ("zivi-aufschub2", ZDG.DiagrammZivildienst.diagramm9),
     ("betrieb-neu", GewO.DiagrammBetriebsanlage.diagramm1),
     ("betrieb-uebernehmen", GewO.DiagrammBetriebsanlage.diagramm2),
     ("betrieb-aendern", GewO.DiagrammBetriebsanlage.diagramm2b),

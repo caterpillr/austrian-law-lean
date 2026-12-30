@@ -1,0 +1,23 @@
+{
+  "land": "Vorarlberg",
+  "gesetzesnummer": "20000747",
+  "indizes": [
+    "91 Baurecht"
+  ],
+  "normen": [
+    {
+      "kurz": "BauprodG Vbg",
+      "gesetzesnummer": "20000747",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "LVB40044891",
+      "hash": "sha256:7aa372927afe275699eac850275fab96a06e42bd7475baa0763c991834f4089d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/VbgBauprodG/Strafen.lean"
+      ]
+    }
+  ]
+}

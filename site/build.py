@@ -314,6 +314,10 @@ DIAGRAMM_SEITEN = [
     ("site/aufsteigen-diagramm.md", "diagramme/aufsteigen.html"),
     ("site/studienbeihilfe-diagramm.md", "diagramme/studienbeihilfe.html"),
     ("site/studienbeitrag-diagramm.md", "diagramme/studienbeitrag.html"),
+    ("site/aufenthalt-diagramme.md", "diagramme/aufenthalt.html"),
+    ("site/staatsbuergerschaft-diagramm.md", "diagramme/staatsbuergerschaft.html"),
+    ("site/staatsbuergerschaft-verlust-diagramm.md", "diagramme/staatsbuergerschaft-verlust.html"),
+    ("site/zivildienst-diagramm.md", "diagramme/zivildienst.html"),
     ("site/kuendigung-anfechten-diagramm.md", "diagramme/kuendigung-anfechten.html"),
     ("site/kuendigungsschutz-diagramm.md", "diagramme/kuendigungsschutz.html"),
     ("site/kuendigungsfrist-diagramm.md", "diagramme/kuendigungsfrist.html"),
@@ -2015,6 +2019,8 @@ FRAGEN_GRUPPE = {
     "NoeElternkarenz": 2,  # AustrianLawLean/Fragen/NoeElternkarenz.lean (NÖ MSchLG, NÖ VKUG 2000)
     "FamilieJugendRest": 2,  # AustrianLawLean/Fragen/FamilieJugendRest.lean (Wien, Burgenland, Vorarlberg)
     "SaatgutDuenger": 5,  # AustrianLawLean/Fragen/SaatgutDuenger.lean (Sortenzulassung, Strafen, Düngemittelzulassung, Meldung)
+    "Gesundheitsfonds": 1,  # AustrianLawLean/Fragen/Gesundheitsfonds.lean (Beschlussregeln Steiermark, Oberösterreich)
+    "Bauprodukte": 7,  # AustrianLawLean/Fragen/Bauprodukte.lean (Strafen Wien und Vorarlberg)
     "MesswesenTechnikRest": 6,  # AustrianLawLean/Fragen/MesswesenTechnikRest.lean (Akkreditierung, Normung, Beschuß)
     "StiftungenLaender": 3,  # AustrianLawLean/Fragen/StiftungenLaender.lean (Stiftungsfristen Kärnten und Wien, Prüfgrenze)
     "Kultur": 5,  # AustrianLawLean/Fragen/Kultur.lean (Kulturförderung, Archive und Museen: Steiermark, Kärnten)

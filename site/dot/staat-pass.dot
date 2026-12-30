@@ -1,0 +1,13 @@
+digraph "Bild 10: Bisherige Staatsangehörigkeit" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Bild 10: Bisherige Staatsangehörigkeit"; labelloc=t; fontname="Helvetica";
+  "pass" [label="Geben Sie Ihre bisherige\nStaatsangehörigkeit nicht auf,\nobwohl Sie könnten, oder\nbehalten Sie sie absichtlich?\n(Nicht bei 1945 Verfolgten.)", URL="docs/AustrianLawLean/StbG/Verleihung.html#AustrianLawLean.StbG.Verleihung.Allgemein", tooltip="Geben Sie Ihre bisherige Staatsangehörigkeit nicht auf, obwohl Sie könnten, oder behalten Sie sie absichtlich? (Nicht bei 1945 Verfolgten.)", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40278073/NOR40278073.html", fillcolor="#dbe9f7"];
+  "kpass" [label="Die Staatsbürgerschaft darf dann\nnicht verliehen werden, wenn\nder Austritt möglich und\nzumutbar ist. Klären Sie ihn\nvorher mit dem anderen Staat.", URL="docs/AustrianLawLean/StbG/Verleihung.html#AustrianLawLean.StbG.Verleihung.allgemeinErfuellt", tooltip="Die Staatsbürgerschaft darf dann nicht verliehen werden, wenn der Austritt möglich und zumutbar ist. Klären Sie ihn vorher mit dem anderen Staat.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40278073/NOR40278073.html", fillcolor="#d0d0d0", peripheries=2];
+  "antrag" [label="Antrag persönlich bei der\nLandesregierung. Mit anderer\nStaatsangehörigkeit meist\nzuerst die Zusage, dann 2 Jahre\nfür den Austritt. Die Behörde\nprüft Ihr Gesamtverhalten.", URL="docs/AustrianLawLean/StbG/Verleihung.html#AustrianLawLean.StbG.Verleihung.pruefe", tooltip="Antrag persönlich bei der Landesregierung. Mit anderer Staatsangehörigkeit meist zuerst die Zusage, dann 2 Jahre für den Austritt. Die Behörde prüft Ihr Gesamtverhalten.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40112634/NOR40112634.html", fillcolor="#d0d0d0", peripheries=2];
+  "unterhaltoffen" [label="Offen: Lassen Sie Einkommen,\nNachweise und Austritt von der\nBehörde prüfen, bevor Sie\nbeantragen.", URL="docs/AustrianLawLean/StbG/Verleihung.html#AustrianLawLean.StbG.Verleihung.pruefe", tooltip="Offen: Lassen Sie Einkommen, Nachweise und Austritt von der Behörde prüfen, bevor Sie beantragen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40278073/NOR40278073.html", fillcolor="#d0d0d0", peripheries=2];
+  "pass" -> "kpass" [label="ja"];
+  "pass" -> "antrag" [label="nein"];
+  "pass" -> "unterhaltoffen" [label="unklar"];
+}

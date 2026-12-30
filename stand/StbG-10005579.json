@@ -30,8 +30,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/StbG/Verleihung.lean",
-        "AustrianLawLean/Faelle/Einbuergerung.lean"
+        "AustrianLawLean/Faelle/Einbuergerung.lean",
+        "AustrianLawLean/StbG/Erwerb.lean",
+        "AustrianLawLean/StbG/Verleihung.lean"
       ]
     },
     {
@@ -101,8 +102,205 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/StbG/Verlust.lean",
-        "AustrianLawLean/Faelle/Einbuergerung.lean"
+        "AustrianLawLean/Faelle/Einbuergerung.lean",
+        "AustrianLawLean/StbG/Verlust.lean"
+      ]
+    },
+    {
+      "kurz": "StbG",
+      "gesetzesnummer": "10005579",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40154227",
+      "hash": "sha256:66ab304d550b89cfbaaa442e02749d9ff47e72fd376edcf78d5294b264dfbf1a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StbG/Erwerb.lean"
+      ]
+    },
+    {
+      "kurz": "StbG",
+      "gesetzesnummer": "10005579",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR40278076",
+      "hash": "sha256:82b4f4ee015f97e6d610813ab0f589dd391c1abb707a7c1371bf964b68cefd5c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StbG/Erwerb.lean"
+      ]
+    },
+    {
+      "kurz": "StbG",
+      "gesetzesnummer": "10005579",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR40154206",
+      "hash": "sha256:fc6dff485e49c0418af9a85744475f3f2041ea0910eaffaad383fef86a0490d3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StbG/Erwerb.lean"
+      ]
+    },
+    {
+      "kurz": "StbG",
+      "gesetzesnummer": "10005579",
+      "art": "§",
+      "nummer": "57",
+      "dokumentnummer": "NOR40154285",
+      "hash": "sha256:77529c74daa860af42a6b225fb7e6b55159956010be972a4cc4e98dfdb62e5d1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StbG/Erwerb.lean"
+      ]
+    },
+    {
+      "kurz": "StbG",
+      "gesetzesnummer": "10005579",
+      "art": "§",
+      "nummer": "58c",
+      "dokumentnummer": "NOR40243224",
+      "hash": "sha256:8cb0732ee02b9be358f75474ba4b685001cfe86746e14feaf10ac1b1311612ab",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StbG/Erwerb.lean"
+      ]
+    },
+    {
+      "kurz": "StbG",
+      "gesetzesnummer": "10005579",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "NOR40205579",
+      "hash": "sha256:65448a97f6bc32d6ac21ec5511717a7a2163f35ac31ebe1e9f069253000005bf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StbG/Verlust.lean"
+      ]
+    },
+    {
+      "kurz": "StbG",
+      "gesetzesnummer": "10005579",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "NOR40154209",
+      "hash": "sha256:3d558d14ebc34de613e8051fd08d25d82e938894352798500354ea7924c5dc92",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StbG/Verlust.lean"
+      ]
+    },
+    {
+      "kurz": "StbG",
+      "gesetzesnummer": "10005579",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "NOR40128738",
+      "hash": "sha256:96d71b8a7a3666a96b40e899da24f7e2b9f21342f7c8c96232837d6c28d5be31",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StbG/Verlust.lean"
+      ]
+    },
+    {
+      "kurz": "StbG",
+      "gesetzesnummer": "10005579",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "NOR40205580",
+      "hash": "sha256:e51a0b770b0a249bf06b14756f0c4a371a7602119400abe7f23fe9d5eb216607",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StbG/DiagrammVerlust.lean"
+      ]
+    },
+    {
+      "kurz": "StbG",
+      "gesetzesnummer": "10005579",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40243222",
+      "hash": "sha256:3a2777b574c36522d44067908871dec8a4c8872aeecf07504d0f73f83a009da7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StbG/DiagrammVerleihung.lean"
+      ]
+    },
+    {
+      "kurz": "StbG",
+      "gesetzesnummer": "10005579",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR40112634",
+      "hash": "sha256:bb72662b85622f4395854fb9f3851947b1d5fff3243c705f0e8c178ee197c703",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StbG/DiagrammVerleihung.lean"
+      ]
+    },
+    {
+      "kurz": "StbG",
+      "gesetzesnummer": "10005579",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40076030",
+      "hash": "sha256:37b5f46bb6775d320f6f7c30ac7988aafcee7256b9645e9bffdb391eca4ebba7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StbG/Erwerb.lean"
+      ]
+    },
+    {
+      "kurz": "StbG",
+      "gesetzesnummer": "10005579",
+      "art": "§",
+      "nummer": "60",
+      "dokumentnummer": "NOR40278078",
+      "hash": "sha256:fbb33718cfa763c4e657ee041b5940ac629140d116210de5dce792c98d8fa6c5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StbG/DiagrammVerleihung.lean",
+        "AustrianLawLean/StbG/Erwerb.lean"
+      ]
+    },
+    {
+      "kurz": "StbG",
+      "gesetzesnummer": "10005579",
+      "art": "§",
+      "nummer": "59",
+      "dokumentnummer": "NOR40278077",
+      "hash": "sha256:0fbd92d30eb826c81973ceb3bff2ff2ddff02ea218259e09e68156155d621366",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StbG/DiagrammVerleihung.lean"
+      ]
+    },
+    {
+      "kurz": "StbG",
+      "gesetzesnummer": "10005579",
+      "art": "§",
+      "nummer": "64a",
+      "dokumentnummer": "NOR40278079",
+      "hash": "sha256:a47edea15c31c7326309c02c52e456f142d4d06137c2ef5f2b8da999e133b34c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StbG/DiagrammVerleihung.lean",
+        "AustrianLawLean/StbG/Erwerb.lean"
       ]
     }
   ],

@@ -1,0 +1,79 @@
+{
+  "land": "Steiermark",
+  "gesetzesnummer": "20001413",
+  "indizes": [
+    "9450 Finanzierung des Gesundheitswesens, Gesundheitsfonds"
+  ],
+  "normen": [
+    {
+      "kurz": "StGFG 2017",
+      "gesetzesnummer": "20001413",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LST40033740",
+      "hash": "sha256:2b4df55964efdee4c35b3b5327550a8c24822fa41ede3b286e210e30c7d13c1d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StGFG2017/Beschlussfassung.lean"
+      ]
+    },
+    {
+      "kurz": "StGFG 2017",
+      "gesetzesnummer": "20001413",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LST40033741",
+      "hash": "sha256:fc5f52ccaaf8ed0bf233a981debdf225d6b2addb04f9931b36c1940f005fe2ea",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StGFG2017/Beschlussfassung.lean"
+      ]
+    },
+    {
+      "kurz": "StGFG 2017",
+      "gesetzesnummer": "20001413",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LST40033742",
+      "hash": "sha256:c6be35969a90626c69c2eff1db74334bf68e9c084dbb3d5c3db6910dd907c42d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StGFG2017/Beschlussfassung.lean"
+      ]
+    },
+    {
+      "kurz": "StGFG 2017",
+      "gesetzesnummer": "20001413",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LST40033744",
+      "hash": "sha256:b2ec83ad20551b91add28dbb29d48e44d15c377fe5f392bf6199456ccfed463b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StGFG2017/Beschlussfassung.lean"
+      ]
+    },
+    {
+      "kurz": "StGFG 2017",
+      "gesetzesnummer": "20001413",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "LST40033745",
+      "hash": "sha256:7a448600531823694baed5052ad626b1a90a20d95885a6cd1afb145b57a090b7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StGFG2017/Beschlussfassung.lean"
+      ]
+    }
+  ]
+}
