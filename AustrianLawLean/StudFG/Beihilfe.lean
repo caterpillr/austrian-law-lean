@@ -284,13 +284,15 @@ inductive Nachweis where
 /-- § 20 Abs 1: Nachweis, der bei `semester` bereits zurückgelegten Semestern des Studiums gefordert
     ist, bis zum nächsten Prüfpunkt. Bachelor und Diplom (ohne Studienabschnitte): ab zwei
     Semestern 30, ab sechs 90, ab acht 120 ECTS (Z 2, 4, 4a); Master: 20 (Z 5); Doktorat: 12
-    (Z 5), danach nicht modelliert. -/
+    (Z 5). Ab sechs Semestern ist beides nicht modelliert: Z 5 weicht nur von Z 2 ab, nicht von Z 4 und 4a; ob ein
+    Master dann 90 ECTS braucht, ist offen. Vor einem Studienwechsel zurückgelegte Semester (Z 2: ‚insgesamt‘) zählt
+    das Modell nicht mit. -/
 def nachweisFuer (art : Studienart) (semester : Nat) : Nachweis :=
   if semester < 2 then .zulassungGenuegt
   else match art with
     | .bachelorOderDiplom =>
         if semester < 6 then .ects 30 else if semester < 8 then .ects 90 else .ects 120
-    | .master => .ects 20
+    | .master => if semester < 6 then .ects 20 else .nichtModelliert
     | .doktorat => if semester < 6 then .ects 12 else .nichtModelliert
 
 /-- Ist der Studienerfolg nach § 20 Abs 1 nachgewiesen? `none`: das Modell weiß es nicht
@@ -339,6 +341,8 @@ example :
     studienerfolgNachgewiesen .bachelorOderDiplom 6 89 = some false ∧
     studienerfolgNachgewiesen .bachelorOderDiplom 8 120 = some true ∧
     studienerfolgNachgewiesen .master 2 20 = some true ∧
+    studienerfolgNachgewiesen .master 5 19 = some false ∧
+    studienerfolgNachgewiesen .master 6 20 = none ∧
     studienerfolgNachgewiesen .doktorat 2 11 = some false ∧
     studienerfolgNachgewiesen .doktorat 6 0 = none ∧
     diplomFristEingehalten 8 17 = true ∧ diplomFristEingehalten 8 18 = false := by

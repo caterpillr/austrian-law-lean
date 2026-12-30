@@ -87,7 +87,18 @@ Kein Punkt des Reviews oder des Auftrags war nach dem Normtext zu widersprechen.
 * `stand/`: acht Verordnungen mit neun Fassungen, mit Hash.
 * `verify/option_alle.json`: je drei `Option … := none`-Felder in `DiagrammStudienbeihilfe` und `DiagrammStudienbeitrag`. `none` steht für „nicht beantwortet“ und führt über `anzahlFrage` zur offenen Antwort.
 
+## Gegenlesen durch den Koordinator
+
+Diff und Bilder am Normtext gelesen (§§ 3, 5, 6, 15, 17 bis 20, 48 bis 51 StudFG, §§ 91, 92 UG, §§ 2 bis 4b Studienbeitragsverordnung, § 71 SchUG, Förderverordnungen, § 1 Personengruppenverordnung). Vier Stellen nachgebessert:
+
+* **Master ab dem 6. Semester** (Bild 4f, `nachweisFuer`): „Studienerfolg erbracht“ mit 20 ECTS war zu sicher. § 20 Abs 1 Z 5 weicht nur von Z 2 ab, nicht von den 90 ECTS der Z 4. Modell: nicht modelliert; Bild: „offen“.
+* **Zulassung genügt** (Bilder 4d bis 4g): Nach einem Wechsel verlangt § 20 Abs 1 Z 2 in Bachelor und Diplom 30 ECTS schon nach insgesamt zwei Semestern. Der Kasten nennt das jetzt.
+* **Privatuniversität** (Bild 1a): Die erste Frage nennt nun die öffentliche Universität, damit eine nicht geförderte Privatuniversität nicht mit „ja“ durchgeht.
+* **Laufendes Asylverfahren** (Studienbeitrag, Bild 2b): § 1 Z 6 Personengruppenverordnung nennt auch § 13 AsylG; in der Frage ergänzt.
+
 ## Zweifel
+
+* Ob ein Master ab dem sechsten Semester 90 ECTS braucht (§ 20 Abs 1 Z 4) oder 20 genügen.
 
 * Ob ein Visum allein wie ein anderer Aufenthaltstitel wirkt (Studienbeitrag).
 * Frist für die Rückforderung eines trotz Beurlaubung ab Semesterbeginn gezahlten Beitrags (Auslegung).

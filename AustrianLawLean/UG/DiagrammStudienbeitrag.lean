@@ -126,7 +126,7 @@ def bild2a : Baum Lage Blatt :=
 
 /-- Bild 2b: Staatsangehörigkeit und Aufenthaltstitel. -/
 def bild2b : Baum Lage Blatt :=
-  .fragen3 "gleich" "EU oder EWR? Oder gleichgestellt:\nVertrag, Asyl oder subsidiärer\nSchutz, 5 Jahre Hauptwohnsitz hier\nvor der ersten Zulassung (Sie oder\nUnterhaltspflichtige), österr.\nAuslandsschule, Südtiroler Matura,\nStipendium, Diplomat, Journalist?" Lage.gleich "NOR40269698" (linkM `Gruppe)
+  .fragen3 "gleich" "EU oder EWR? Oder gleichgestellt:\nVertrag, Asyl (auch laufendes\nVerfahren) oder subsidiärer\nSchutz, 5 Jahre Hauptwohnsitz hier\nvor der ersten Zulassung (Sie oder\nUnterhaltspflichtige), österr.\nAuslandsschule, Südtiroler Matura,\nStipendium, Diplomat, Journalist?" Lage.gleich "NOR40269698" (linkM `Gruppe)
     (.blatt .weiter3)
     (.frage (anzahlFrage "stud" "Welchen Aufenthaltstitel\nhaben Sie?"
       ["Aufenthaltsbewilligung Student", "anderer Titel", "keiner, nur Visum o. ä."] Lage.student "NOR40269698" (linkM `Gruppe)) fun i =>

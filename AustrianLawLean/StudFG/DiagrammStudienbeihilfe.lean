@@ -28,6 +28,7 @@ Siehe `StudFG/Studienwechsel.lean` (VwGH Ra 2022/16/0036, Ro 2023/10/0024, Ra 20
 ## Zweifel
 
 * Wie die Grenze von drei Semestern über der Studienzeit (§ 15 Abs 2 Z 2) bei Unterbrechungen zählt, hängt an Abs 5; die Bilder lassen das offen.
+* Ob ein Master ab dem sechsten Semester 90 ECTS braucht (§ 20 Abs 1 Z 4) oder 20 genügen: Z 5 weicht nur von Z 2 ab. Bild 4f lässt das offen.
 * Ob die Zuverdienstgrenze 2027 geändert wird, steht noch nicht fest.
 
 ## Nicht modelliert
@@ -168,7 +169,7 @@ structure Lage1 where
 
 /-- Bild 1a: Einrichtung. -/
 def bild1a : Baum Lage1 Blatt :=
-  .fragen3 "einr" "Ordentliches Studium an\nUniversität, Fachhochschule,\nPädagogischer Hochschule\noder Theologischer\nLehranstalt in Österreich?" Lage1.einrichtung "NOR40244257" linkG
+  .fragen3 "einr" "Ordentliches Studium an\nöffentlicher Universität,\nFachhochschule,\nPädagogischer Hochschule\noder Theologischer\nLehranstalt in Österreich?" Lage1.einrichtung "NOR40244257" linkG
     (.blatt .weiter1b)
     (.frage (anzahlFrage "andere" "Was davon trifft zu?" ["Privatuni oder\nKonservatorium,\ngefördertes Studium", "Uni/FH in\nSüdtirol", "Vorbereitung auf\nStudienberechtigung oder\nFH-Zusatzprüfung", "nichts davon"] Lage1.andere "NOR40244257" linkG) fun i =>
       match i.val with
@@ -267,7 +268,7 @@ structure Lage4 where
   art : Option Nat := none
   /-- Bachelor: 0: 0 oder 1, 1: 2 bis 5, 2: 6 oder 7, 3: 8 oder mehr. Abschnitte und Doktorat: 0, 1: 2 bis 5, 2: 6 oder mehr. -/
   semesterStufe : Option Nat := none
-  /-- Master: 0: 0 oder 1, 1: 2 oder mehr, 2: kombiniertes Master- und Doktoratsstudium ab 8. -/
+  /-- Master: 0: 0 oder 1, 1: 2 bis 5, 2: 6 oder mehr. -/
   masterStufe : Option Nat := none
   /-- Erster Studienabschnitt mit mindestens sechs Semestern Studienzeit. -/
   sechs : Wertung := .offen
@@ -335,7 +336,7 @@ def bild4e : Baum Lage4 Blatt :=
 
 /-- Bild 4f: Master. -/
 def bild4f : Baum Lage4 Blatt :=
-  .frage (anzahlFrage "semM4" "Semester in diesem Master\nschon hinter sich?" ["0 oder 1", "2 oder mehr", "kombiniert Master\nund Doktorat,\n8 oder mehr"] Lage4.masterStufe "NOR40244266" (linkB `nachweisFuer)) fun j =>
+  .frage (anzahlFrage "semM4" "Semester in diesem Master\nschon hinter sich?" ["0 oder 1", "2 bis 5", "6 oder mehr"] Lage4.masterStufe "NOR40244266" (linkB `nachweisFuer)) fun j =>
     match j.val with
     | 0 => .blatt .zulassung
     | 1 => .fragen3 "e20" "Zeugnisse über mindestens\n20 ECTS aus dem Master?" Lage4.e20 "NOR40244266" (linkB `studienerfolgNachgewiesen)
@@ -557,10 +558,10 @@ def Blatt.kasten : Blatt → Kasten
   | .weiter4e => k "k-weiter4e" "Weiter mit Bild 4e." "NOR40244266" (linkB `nachweisAbschnitt)
   | .weiter4f => k "k-weiter4f" "Weiter mit Bild 4f." "NOR40244266" (linkB `nachweisFuer)
   | .weiter4g => k "k-weiter4g" "Weiter mit Bild 4g." "NOR40244266" (linkB `nachweisFuer)
-  | .zulassung => k "k-zulassung" "Die Zulassung genügt als\nStudienerfolg. Weiter mit\nBild 4h." "NOR40244266" (linkB `studienerfolgNachgewiesen)
+  | .zulassung => k "k-zulassung" "Die Zulassung genügt\nals Studienerfolg.\nAusnahme: Nach einem\nWechsel braucht es in\nBachelor und Diplom\n30 ECTS, sobald Sie\ninsgesamt 2 Semester\nstudiert haben.\nWeiter mit Bild 4h." "NOR40244266" (linkB `studienerfolgNachgewiesen)
   | .erbracht => k "k-weiter4h" "Studienerfolg erbracht.\n(Mit Abschnitten auch die\nPrüfung je Abschnitt.)\nWeiter mit Bild 4h." "NOR40244266" (linkB `studienerfolgNachgewiesen)
   | .ectsNein => k "k-ects-nein" "Für dieses Semester kein\ngünstiger Studienerfolg.\nBis Ende der Antragsfrist\nnachholen zählt noch. Sonst\nim folgenden Semester mit\ngenug ECTS neu ansuchen." "NOR40244262" (linkB `studienerfolgNachgewiesen)
-  | .kombiSpaet => k "k-kombi-spaet" "Offen: Nach dem 8. und\n10. Semester braucht es\neine Bestätigung des\nBetreuers über den\nFortgang der Dissertation.\nFragen Sie bei der\nStipendienstelle." "NOR40244266" (linkB `nachweisFuer)
+  | .kombiSpaet => k "k-kombi-spaet" "Offen: Ob ab hier\n20 ECTS genügen oder\n90 nötig sind, ist\nnicht klar geregelt.\nKombiniert mit\nDoktorat: nach dem 8.\nund 10. Semester\nBestätigung des\nBetreuers. Fragen Sie\nbei der\nStipendienstelle." "NOR40244266" (linkB `nachweisFuer)
   | .doktoratSpaet => k "k-dokt-spaet" "Offen: Nach dem 6. und 8.\nSemester braucht es eine\nBestätigung des Betreuers\nüber den Fortgang der\nDissertation. Fragen Sie\nbei der Stipendienstelle." "NOR40244266" (linkB `nachweisFuer)
   | .erfolgOffen => k "k-erfolg-offen" "Offen: Sammeln Sie Ihre\nZeugnisse und fragen Sie\nbei der Stipendienstelle.\nAntragsfrist beachten\n(Bild 6)." "NOR40244266" (linkB `nachweisFuer)
   | .weiter5 => k "k-weiter5" "Weiter mit Bild 5a." "NOR40244263" (linkW `gruende)
