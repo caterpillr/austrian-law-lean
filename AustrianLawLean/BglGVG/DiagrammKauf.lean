@@ -1,0 +1,187 @@
+import AustrianLawLean.Grundlagen.Grunderwerb
+import AustrianLawLean.BglGVG.Genehmigung
+import AustrianLawLean.BglGVG.Auslaender
+import AustrianLawLean.BglGVG.Verfahren
+
+/-!
+# Entscheidungsbaum ‚Grundstück im Burgenland: Brauche ich eine Genehmigung?‘
+
+Fassung: RIS, Burgenländisches Grundverkehrsgesetz 2007, Gesetzesnummer `20000615`, Fassung vom 30. Dezember 2026 (CC BY 4.0): § 4 (`LBG40007697`), § 5 (`LBG40016162`), § 7, § 9, § 10, § 11, § 12, § 16, § 28.
+Der Text ist am 1. Jänner 2027 derselbe.
+
+Zwei Bilder: (1) Was erwerben Sie und wer sind Sie? (2) Grund in Land- und Forstwirtschaft oder Bauland.
+Die Weichen kommen aus `BglGVG.Genehmigung`, `BglGVG.Auslaender` und `BglGVG.Verfahren`; die Vergleichssätze stehen unten.
+
+## Befunde
+
+* **Befund:** Die Genehmigung, die Erklärung und die Regeln für Ausländer gelten nur für Erwerbe unter Lebenden (§§ 4, 7, 11). Für Erbschaft und Vermächtnis verlangt dieses Gesetz nichts (`bgl_erben`).
+* **Befund:** Der Antrag und die Erklärung sind binnen drei Monaten ab Vertrag einzubringen (§§ 9 Abs 3, 28 Abs 2, `bgl_frist`). Ohne Genehmigung oder Erklärung darf nicht eingetragen werden; die Parteien bleiben gebunden (§ 16 Abs 1).
+
+## Annahmen
+
+* Ein Grundstück, das weder Land- oder Forstwirtschaft noch Baugrund ist, unterliegt nicht (§ 1 Abs 2).
+
+## Nicht modelliert
+
+* Anteile an Gesellschaften und Stiftungen und Pfandrechte für Nutzungsberechtigte (§ 4 Abs 1 Z 5 bis 7): Sie stehen nur auf der Seite.
+* Ob die Genehmigung erteilt wird (§ 4 Abs 2 und 3, § 11 Abs 2).
+
+Keine Rechtsauskunft. Siehe README.
+-/
+
+-- Modultabelle: Grunderwerb im Burgenland als Entscheidungsbaum | `bgl_land_wie_modell`, `bgl_ausl_wie_modell`, `bgl_erkl_wie_modell`, `bgl_erben`, `bgl_frist`
+
+set_option autoImplicit false
+
+namespace AustrianLawLean.BglGVG.DiagrammKauf
+
+open Grundlagen (Datum)
+open Grundlagen.Diagramm
+open Grundlagen.DiagrammLinks (docs alleKnotenVerlinkt)
+open Grundlagen.Wertung (Wertung)
+open Grundlagen.Entscheidungsbaum
+open Grundlagen.Grunderwerb
+
+inductive Blatt where
+  | weiter
+  | erben
+  | mieteFrei
+  | auslAnderes
+  | auslFamilie
+  | auslGenehmigung
+  | lfFrei
+  | lfGenehmigung
+  | ohne
+  | bauOhne
+  | erklFrei
+  | erklaerung
+  | offen
+  deriving DecidableEq, Repr
+
+def lg (n : Lean.Name) : String := docs `AustrianLawLean.BglGVG.Genehmigung (`AustrianLawLean.BglGVG.Genehmigung ++ n)
+def la (n : Lean.Name) : String := docs `AustrianLawLean.BglGVG.Auslaender (`AustrianLawLean.BglGVG.Auslaender ++ n)
+def lv (n : Lean.Name) : String := docs `AustrianLawLean.BglGVG.Verfahren (`AustrianLawLean.BglGVG.Verfahren ++ n)
+
+/-- Weiche Ausländer und das, was danach kommt. -/
+def auslFrage : Baum Lage Blatt :=
+  .fragen2 "ausl" "Sind Sie Ausländer, der nicht\ngleichgestellt ist? (Nein: Österreich,\nEU, EWR in Ausübung der Freiheiten,\nStaatsvertrag)" Lage.ausl "LBG40016162" (la `genehmigungNoetig) .offen
+    (.fragen2 "grundart" "Ist es land- oder forstwirtschaftlicher\nGrund oder Baugrund (auch ein bebautes\nWohngrundstück)?" (fun l => Wertung.oder l.lf l.bau) "LBG40008787" (la `genehmigungNoetig) .offen
+      (.fragen2 "verwandt" "Von nahen Angehörigen (Liste unter dem\nBild), nach Scheidung oder Trennung,\noder als Miteigentümer?" Lage.nahe "LBG40016162" (la `genehmigungsfrei12) .offen (.blatt .auslFamilie)
+        (.fragen2 "gemeinsam" "Kaufen Sie gemeinsam mit Ehegatten,\nPartner oder Lebensgefährten, der\nÖsterreicher oder gleichgestellt ist?" Lage.gemeinsam "LBG40016162" (la `genehmigungsfrei12) .offen
+          (.blatt .weiter) (.blatt .auslGenehmigung)))
+      (.blatt .auslAnderes))
+    (.blatt .weiter)
+
+def erstBaum : Baum Lage Blatt :=
+  wasFrage "LBG40007697" (lg `Art) auslFrage auslFrage
+    (.fragen2 "miete" "Pachten Sie insgesamt mehr als 5 ha,\noder mieten Sie einen Freizeitwohnsitz\nauf mehr als drei Jahre?" Lage.miete "LBG40007697" (lg `genehmigungspflichtFestgestellt) .offen auslFrage (.blatt .mieteFrei))
+    (.blatt .erben) (.blatt .offen)
+
+def zweitBaum : Baum Lage Blatt :=
+  .fragen2 "lf" "Ist der Grund land- oder\nforstwirtschaftlich?" Lage.lf "LBG40007697" (lg `genehmigungspflichtFestgestellt) .offen
+    (.fragen2 "lfausn" "Gilt eine Ausnahme? Familie (Liste\nunter dem Bild), Scheidung, öffentlicher\nZweck (bestätigt), Agrarverfahren,\nLiegenschaftsteilung, Bergbau,\nMiteigentum, bis 0,2 ha Garten oder\nneben gekauftem Baugrund" Lage.sonst "LBG40016162" (lg `ausnahmeFestgestellt) .offen
+      (.blatt .lfFrei) (.blatt .lfGenehmigung))
+    (.fragen2 "bau" "Ist es Baugrund (Bauland oder\nbebautes Wohngrundstück)?" Lage.bau "LBG40008787" (lv `erklaerungEntfaellt) .offen
+      (.fragen2 "vorbehalt" "Liegt es in einer Vorbehaltsgemeinde\n(Verordnung, Gemeinde fragen)?" Lage.ort "LBG40007697" (lv `freizeitAnteilErfuellt) .offen
+        (.fragen2 "erklausn" "Ausnahme? Familie, Scheidung,\nMiteigentum, öffentlicher Zweck,\nLiegenschaftsteilung, Tourismusgebiet,\nFreizeitwohnsitz in den letzten 5 Jahren\noder sprechen Interessen dafür?" Lage.erkl "LBG40007697" (lv `erklaerungEntfaellt) .offen
+          (.blatt .erklFrei) (.blatt .erklaerung))
+        (.blatt .bauOhne))
+      (.blatt .ohne))
+
+/-- Beide Bilder hintereinander. -/
+def gesamt (l : Lage) : Blatt :=
+  match auswerten l erstBaum with
+  | .weiter => auswerten l zweitBaum
+  | b => b
+
+def Blatt.folge : Blatt → Folge
+  | .weiter => .offen
+  | .erben | .mieteFrei | .auslAnderes | .auslFamilie | .lfFrei | .ohne | .bauOhne | .erklFrei => .keine
+  | .auslGenehmigung | .lfGenehmigung => .genehmigung
+  | .erklaerung => .erklaerung
+  | .offen => .offen
+
+def Blatt.kasten : Blatt → Kasten
+  | .weiter => ⟨"weiter", "Weiter im zweiten Bild:\nWelcher Grund ist es?", .ende, "LBG40007697", lg `genehmigungspflichtFestgestellt⟩
+  | .erben => ⟨"erben", "Keine Genehmigung nach diesem\nGesetz: Es regelt Erwerbe unter\nLebenden.", .ende, "LBG40007697", lg `genehmigungspflichtFestgestellt⟩
+  | .mieteFrei => ⟨"miete-frei", "Keine Genehmigung und keine\nErklärung für diese Miete oder Pacht.", .ende, "LBG40007697", lg `genehmigungspflichtFestgestellt⟩
+  | .auslAnderes => ⟨"ausl-anderes", "Für anderen Grund verlangt dieses\nGesetz auch von Ausländern nichts.", .ende, "LBG40008787", la `genehmigungNoetig⟩
+  | .auslFamilie => ⟨"ausl-familie", "Keine Genehmigung. Eine Bestätigung\nbekommen Sie auf Antrag bei der\nGrundverkehrsbehörde (fürs Grundbuch).", .ende, "LBG40016162", la `genehmigungsfrei12⟩
+  | .auslGenehmigung => ⟨"ausl-gen", "Genehmigung nötig. Antrag binnen\n3 Monaten ab Vertrag bei der\nGrundverkehrsbehörde. Vorher darf\nnicht eingetragen werden.", .ende, "LBG40007697", la `genehmigungNoetig⟩
+  | .lfFrei => ⟨"lf-frei", "Keine Genehmigung. Bestätigung\n(Negativbestätigung) auf Antrag bei\nder Grundverkehrsbehörde.", .ende, "LBG40016162", lg `ausnahmeFestgestellt⟩
+  | .lfGenehmigung => ⟨"lf-gen", "Genehmigung nötig. Antrag binnen\n3 Monaten ab Vertrag bei der\nGrundverkehrsbehörde. Vorher darf\nnicht eingetragen werden.", .ende, "LBG40007697", lg `genehmigungspflichtFestgestellt⟩
+  | .ohne => ⟨"ohne", "Nach diesem Gesetz keine\nGenehmigung und keine Erklärung.", .ende, "LBG40008787", lg `genehmigungspflichtFestgestellt⟩
+  | .bauOhne => ⟨"bau-ohne", "Baugrund außerhalb einer\nVorbehaltsgemeinde: keine Genehmigung\nund keine Erklärung.", .ende, "LBG40007697", lv `erklaerungEntfaellt⟩
+  | .erklFrei => ⟨"erkl-frei", "Keine Erklärung nötig. Bestätigung\nauf Antrag bei der\nGrundverkehrsbehörde.", .ende, "LBG40007697", lv `erklaerungEntfaellt⟩
+  | .erklaerung => ⟨"erkl", "Schriftliche Erklärung binnen\n3 Monaten ab Vertrag an die\nGrundverkehrsbehörde oder Gemeinde.\nVorher darf nicht eingetragen werden.", .ende, "LBG40007697", lv `binnenDreiMonaten⟩
+  | .offen => ⟨"offen", "Offen: Bringen Sie binnen 3 Monaten\nab Vertrag Antrag oder Erklärung bei der\nGrundverkehrsbehörde ein und lassen\nSie bestätigen, was gilt.", .ende, "LBG40007697", lv `binnenDreiMonaten⟩
+
+def erstDiagramm : Diagramm :=
+  zeichnen "Burgenland: Was erwerben Sie, und wer sind Sie?\nUnsicher bei einer Frage? Fragen Sie die Grundverkehrsbehörde, Antrag binnen 3 Monaten." Blatt.kasten erstBaum
+
+def zweitDiagramm : Diagramm :=
+  zeichnen "Burgenland: Welcher Grund ist es?\nUnsicher? Antrag oder Erklärung binnen 3 Monaten ab Vertrag." Blatt.kasten zweitBaum
+
+/-! ## Vergleich mit dem Modell -/
+
+open Genehmigung (Art Erwerb)
+
+/-- Der Erwerb zu den Antworten: Die Ausnahmen des § 5 stehen gesammelt im Feld `miteigentuemer`, eines von neun gleich wirkenden Feldern. -/
+def erwerb (art : Art) (lf ausn : Bool) (pachtM2 : Nat) : Erwerb :=
+  ⟨art, lf, pachtM2, false, false, false, false, false, false, ausn, false, false⟩
+
+/-- **Satz:** Im Land- und Forstbereich sagt das zweite Bild ‚Genehmigung‘ genau dann, wenn das Modell die Genehmigungspflicht feststellt; für Eigentum, Recht und Pacht über fünf Hektar. -/
+theorem bgl_land_wie_modell (lf ausn : Bool) :
+    let l : Lage := { lf := .ofBool lf, sonst := .ofBool ausn }
+    (auswerten l zweitBaum = .lfGenehmigung ↔ Genehmigung.genehmigungspflichtFestgestellt (erwerb .eigentum lf ausn 0) = true) ∧
+    (auswerten l zweitBaum = .lfGenehmigung ↔ Genehmigung.genehmigungspflichtFestgestellt (erwerb .fruchtgenuss lf ausn 0) = true) ∧
+    (auswerten l zweitBaum = .lfGenehmigung ↔ Genehmigung.genehmigungspflichtFestgestellt (erwerb .bestand lf ausn 50001) = true) := by
+  cases lf <;> cases ausn <;> decide
+
+/-- **Satz:** Die Grenze der Pachtfrage: Erst über fünf Hektar verlangt das Modell die Genehmigung. -/
+theorem bgl_pacht_grenze :
+    Genehmigung.genehmigungspflichtFestgestellt (erwerb .bestand true false 50000) = false ∧
+    Genehmigung.genehmigungspflichtFestgestellt (erwerb .bestand true false 50001) = true := by
+  decide
+
+/-- **Satz:** Die Ausländer-Weichen folgen `genehmigungNoetig`. -/
+theorem bgl_ausl_wie_modell (grund nahe gem : Bool) :
+    let l : Lage := { ausl := .ja, lf := .ofBool grund, nahe := .ofBool nahe, gemeinsam := .ofBool gem }
+    (auswerten l erstBaum = .auslGenehmigung ↔
+      Auslaender.genehmigungNoetig ⟨2026, 12, 30⟩ ⟨.mensch false, false, .nein⟩ grund
+        ⟨if nahe then .nahe else .fremd, false, false, gem⟩ = some .ja) := by
+  cases grund <;> cases nahe <;> cases gem <;> decide +kernel
+
+/-- **Satz:** Die Erklärungsfrage folgt `erklaerungEntfaellt`. -/
+theorem bgl_erkl_wie_modell (erkl : Bool) :
+    let l : Lage := { bau := .ja, ort := .ja, erkl := .ofBool erkl }
+    (auswerten l zweitBaum = .erklaerung ↔ Verfahren.erklaerungEntfaellt ⟨erkl, false, false, .nein⟩ = .nein) := by
+  cases erkl <;> decide
+
+/-- **Satz:** Die Frist des Kastens: drei Monate ab Vertrag. -/
+theorem bgl_frist :
+    Verfahren.binnenDreiMonaten ⟨2026, 3, 10⟩ ⟨2026, 6, 10⟩ = some .ja ∧
+    Verfahren.binnenDreiMonaten ⟨2026, 3, 10⟩ ⟨2026, 6, 11⟩ = some .nein := by
+  decide +kernel
+
+/-- **Satz:** Bei Erbschaft und Vermächtnis endet das erste Bild ohne Pflicht, was immer sonst gilt. -/
+theorem bgl_erben (l : Lage) (h : l.was = .erben) : gesamt l = .erben ∧ (gesamt l).folge = .keine := by
+  have e : auswerten l erstBaum = .erben := by rw [erstBaum, wasFrage_wert, h]; rfl
+  have g : gesamt l = .erben := by unfold gesamt; rw [e]
+  exact ⟨g, by rw [g]; rfl⟩
+
+/-- **Satz:** Jedes Ergebnis ist erreichbar. -/
+theorem bgl_jedes_blatt :
+    [({ was := .erben } : Lage), { was := .miete, miete := .nein }, { ausl := .ja }, { ausl := .ja, lf := .ja, nahe := .ja }, { ausl := .ja, bau := .ja },
+      { lf := .ja, sonst := .ja }, { lf := .ja }, {}, { bau := .ja }, { bau := .ja, ort := .ja, erkl := .ja }, { bau := .ja, ort := .ja }, { was := .unklar }].map gesamt =
+    [.erben, .mieteFrei, .auslAnderes, .auslFamilie, .auslGenehmigung, .lfFrei, .lfGenehmigung, .ohne, .bauOhne, .erklFrei, .erklaerung, .offen] := by
+  decide +kernel
+
+/-- **Satz:** Bilder wohlgeformt, jeder Kasten verlinkt, Beginn bei der richtigen Frage. -/
+theorem bgl_bilder :
+    (erstDiagramm.Wohlgeformt ∧ zweitDiagramm.Wohlgeformt) ∧
+    (alleKnotenVerlinkt erstDiagramm && alleKnotenVerlinkt zweitDiagramm) = true ∧
+    ((erstDiagramm.knoten.filter fun k => decide (k.art = .anfang)).map (·.id), (zweitDiagramm.knoten.filter fun k => decide (k.art = .anfang)).map (·.id)) = (["was"], ["lf"]) := by
+  decide +kernel
+
+end AustrianLawLean.BglGVG.DiagrammKauf
