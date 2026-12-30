@@ -113,6 +113,21 @@ with tempfile.TemporaryDirectory() as d:
     b = stellen.bericht([p])
     pruefe("§ 466c Abs 1 Satz 1 (" in b and "§ 466c Abs 2 (" not in b, f"Bericht: {b}")
 
+# 7b. `--bericht --paragraphen`: ein Modul, das `stand.json` beim Paragraphen nicht führt, zählt über seine Tags
+with tempfile.TemporaryDirectory() as d:
+    p = Path(d) / "Probe.lean"
+    p.write_text(PROBE, encoding="utf-8")
+    alt, alt_stand = stellen.lean_dateien, saetze._STAND
+    stellen.lean_dateien = lambda: [p]
+    saetze._STAND = {"normen": [{"kurz": "ABGB", "art": "§", "nummer": "466c", "gesetzesnummer": "10001622",
+                                 "dokumentnummer": "NOR40070100"}]}
+    stellen._TEXTE.clear()
+    try:
+        b = stellen.bericht([], [("10001622", "p466c@NOR40070100")])
+    finally:
+        stellen.lean_dateien, saetze._STAND = alt, alt_stand
+    pruefe("(Probe)" in b and "alle genannt" in b and "kein Modul" not in b, f"Bericht ohne stand-Eintrag: {b}")
+
 # 8. Paket 28 (Übergangsbestimmungen): gleich bezeichnete Artikel, „Art. 10 § 1“, Ziffern-Artikel, Abkürzungen.
 #    Fixtures: RIS-Dokumente NOR12160106/NOR12160107 (Art. 10 aus BGBl. Nr. 566/1983 und 136/1983), NOR12160349/
 #    NOR40070134 (Art. 32 aus 140/1997 und 120/2005), NOR40079126 (Art. 10 § 1), NOR40052796 (Art. 4 § 3) und ein

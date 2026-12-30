@@ -318,11 +318,20 @@ def bericht(dateien: list[Path], paragraphen: list[tuple[str, str]] | None = Non
     ziele: list[tuple[str, str, list[str]]] = []
     srcs = {d.as_posix(): d.read_text(encoding="utf-8") for d in dateien}
     if paragraphen:
+        # `stand.json` kennt nicht jedes Modul eines Paragraphen (Übergangsrecht): auch die Tags aller Module zählen
+        getaggt: dict[tuple[str, str], list[str]] = {}
+        for d in lean_dateien():
+            src = d.read_text(encoding="utf-8")
+            if "@key" in src or "@nicht-modelliert" in src:
+                for t in tags_lesen(d)[0]:
+                    gnr, p = t.schluessel.split("/")[:2]
+                    getaggt.setdefault((gnr, saetze.pid_teile(p)[0]), []).append(_rel(d))
         for g, pid in paragraphen:
             nor = saetze.pid_teile(pid)[1]
             n = saetze.norm_zu_nor(nor) if nor else next(
                 (x for x in saetze.stand()["normen"] if x.get("gesetzesnummer") == g and saetze.norm_pid(x) == pid), None)
             namen = [x for x in (n or {}).get("dateien", []) if x.endswith(".lean")]
+            namen = list(dict.fromkeys(namen + getaggt.get((g, saetze.pid_teile(pid)[0]), [])))
             for x in namen:
                 if x not in srcs and (ROOT / x).exists():
                     srcs[x] = (ROOT / x).read_text(encoding="utf-8")
