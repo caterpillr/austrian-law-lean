@@ -582,12 +582,12 @@ Gesetz, das schon einen Kern hat, Paragraph für Paragraph bis zur Vollständigk
     `site/demonstration-diagramm.md`); die Untersagungsgründe des § 6 bleiben als Wertung offen.
 
   **Q. Verein, Unternehmen, Veranstaltung**
-  - [ ] Muss ich meine Veranstaltung anmelden? Veranstaltungsgesetze von Wien, Niederösterreich, Steiermark, Kärnten, Salzburg,
+  - [x] Muss ich meine Veranstaltung anmelden? Veranstaltungsgesetze von Wien, Niederösterreich, Steiermark, Kärnten, Salzburg,
     Tirol, Vorarlberg (`WrVG.Anmeldung`, `…VAG.Anzeige` bzw. `Anmeldung`, `VbgVAG.Verfahren`). Module vorhanden; Burgenland und
     Oberösterreich fehlen.
-  - [ ] Ware als Unternehmer gekauft: Muss ich rügen, und bis wann? §§ 377 bis 381 UGB (`UGB.Maengelruege`,
+  - [x] Ware als Unternehmer gekauft: Muss ich rügen, und bis wann? §§ 377 bis 381 UGB (`UGB.Maengelruege`,
     `RuegeAliudAufbewahrung`). Module vorhanden.
-  - [ ] Muss ich Bücher führen und bilanzieren? §§ 189, 221 UGB (`UGB.Rechnungslegung`). Module vorhanden.
+  - [x] Muss ich Bücher führen und bilanzieren? §§ 189, 221 UGB (`UGB.Rechnungslegung`). Module vorhanden.
 
   **R. Grund und Jagd**
   - [ ] Grundstück kaufen: Brauche ich eine Genehmigung? Grundverkehrsgesetze der Länder (`BglGVG`, `KGVG`, `NoeGVG`, `OoeGVG`
