@@ -3167,6 +3167,7 @@ import AustrianLawLean.Fragen.VerbrechensopferAntrag
 import AustrianLawLean.Fragen.VereinsbetriebUndSteuervertretung
 import AustrianLawLean.Fragen.VerfahrenSozialversicherung
 import AustrianLawLean.Fragen.VergabeGebuehren
+import AustrianLawLean.Fragen.VergabeNachpruefungLaender
 import AustrianLawLean.Fragen.Vergnuegungssteuer
 import AustrianLawLean.Fragen.Verjaehrungsfristen
 import AustrianLawLean.Fragen.Verkehrsrecht
@@ -4605,6 +4606,7 @@ import AustrianLawLean.Landesverfassung.Volksrechte
 import AustrianLawLean.Landesverfassung.Wahlrecht
 import AustrianLawLean.Landesverfassung.Wien
 import AustrianLawLean.LandesVergabe.Feststellung
+import AustrianLawLean.LandesVergabe.Fristkern
 import AustrianLawLean.LandesVergabe.Gebuehren
 import AustrianLawLean.LandesVergabe.Nachpruefung
 import AustrianLawLean.LandesVergabe.Rechtsfolgen
@@ -5184,6 +5186,7 @@ import AustrianLawLean.OoeTanzG.Bewilligung
 import AustrianLawLean.OoeTourismusG.Campieren
 import AustrianLawLean.OoeTZG.Strafen
 import AustrianLawLean.OoeVaeKG.Karenz
+import AustrianLawLean.OoeVergaberechtsschutz.Fristen
 import AustrianLawLean.OoeWBFG.Beihilfe
 import AustrianLawLean.OoeWBFG.FoerderbarePerson
 import AustrianLawLean.OoeWBFG.Foerderungswerber
@@ -6520,6 +6523,7 @@ import AustrianLawLean.TirVAG.Pflichten
 import AustrianLawLean.TirVAG.Untersagung
 import AustrianLawLean.TirVAG.Veranstalter
 import AustrianLawLean.TirVAG.Vollzug
+import AustrianLawLean.TirVergabenachpruefung.Fristen
 import AustrianLawLean.TirWFG.Altfoerderungen
 import AustrianLawLean.TirWFG.Ansuchen
 import AustrianLawLean.TirWFG.Beihilfe
@@ -7398,6 +7402,7 @@ import AustrianLawLean.WHLKG.Inspektion
 import AustrianLawLean.WHLKG.Maengel
 import AustrianLawLean.WHLKG.Strafen
 import AustrianLawLean.WHLKG.Ueberpruefung
+import AustrianLawLean.WienVergaberechtsschutz.Fristen
 import AustrianLawLean.WiEReG.Eigentuemer
 import AustrianLawLean.WKG.Grundumlage
 import AustrianLawLean.WKG.Kammerumlage

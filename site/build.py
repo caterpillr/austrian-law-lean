@@ -2158,6 +2158,7 @@ FRAGEN_GRUPPE = {
     "Gewebebank": 1,  # AustrianLawLean/Fragen/Gewebebank.lean (wie BlutEinrichtungen)
     "LandesVergaberechtsschutz": 5,  # AustrianLawLean/Fragen/LandesVergaberechtsschutz.lean (wie BVergG)
     "VergabeGebuehren": 5,  # AustrianLawLean/Fragen/VergabeGebuehren.lean (wie LandesVergaberechtsschutz)
+    "VergabeNachpruefungLaender": 5,  # AustrianLawLean/Fragen/VergabeNachpruefungLaender.lean (wie LandesVergaberechtsschutz)
     "KtnSHGVerfahren": 2,  # AustrianLawLean/Fragen/KtnSHGVerfahren.lean (wie SozialhilfeKaernten)
     "OoeLandesbedienstete": 2,  # AustrianLawLean/Fragen/OoeLandesbedienstete.lean (Landesrecht: Vertragsbedienstete Oberösterreich)
     "OoeLandesbedienstete2": 2,  # AustrianLawLean/Fragen/OoeLandesbedienstete2.lean (Landesrecht: Vertragsbedienstete Oberösterreich, Teil 2)
