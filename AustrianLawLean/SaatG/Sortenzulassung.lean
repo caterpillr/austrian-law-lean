@@ -37,6 +37,28 @@ Zählweise der Einwendungsfrist (§ 55 Abs 1, „innerhalb von drei Monaten nach
 Tag der Veröffentlichung nicht mitzählt und das Ende der Tag im dritten Monat danach ist (`Datum.plusMonate`; fehlt
 der Tag, der letzte des Monats, § 902 Abs 2 ABGB als Lesart).
 
+## Nicht modelliert
+
+* § 60 Abs 1 Z 1 und Z 2 (Voraussetzungen der Verlängerung: unterscheidbar, homogen, beständig; Anbau- und Marktbedeutung)
+  und § 60 Abs 2 (Erbkomponenten): Die Verlängerung wird als zulässig eingegeben, nicht geprüft.
+* § 60 Abs 4 („Die Sortenzulassung gilt bis zur rechtskräftigen Erledigung des Antrages weiter.“): nicht modelliert; er
+  verschiebt den Ablauf über das Datum des § 59 Abs 1 hinaus.
+* § 55 Abs 1: Der Postlauf (Einlangen nach Aufgabe) ist nicht geregelt; der Eingangstag zählt.
+* § 61, § 62, § 64 (Aufhebung der Bezeichnung und der Zulassung): nur der Erlöschensgrund „Aufhebung von Amts wegen“ in
+  `letzteAbgabe`, ohne Frist.
+* Die Fassungen von § 55 und § 60 vor 20. Juli 2002 sind nicht gelesen.
+
+## Befunde
+
+* Eine Zulassung im Jahr J endet am 31. Dezember J+10, nicht zehn Jahre nach dem Tag (Satz `endeOhneVerlaengerung_zehn_jahre`).
+* Die rückwärts gezählte Antragsfrist fällt am Sonntag 31. Dezember 2034 nicht still auf den 29. oder 2. Jänner: die
+  Spanne vom letzten sicheren bis zum letzten möglichen Werktag ist `offen` (Satz `antragsfrist_zwei_jahre`).
+
+## Rechtsprechung
+
+Abfrage über den Reader (`RIS-WANT.md`, Nr. 1 und 2 für § 59 und § 60, Nr. 3 für § 55) ausstehend; ohne Treffer kein
+Rechtssatz. Dieser Abschnitt wird nach dem Bericht des Readers ergänzt.
+
 Keine Rechtsauskunft. Siehe README.
 -/
 
@@ -91,14 +113,16 @@ def endeOhneVerlaengerung (zulassungsjahr : Nat) : Datum := ⟨zulassungsjahr + 
 def antragsfrist (ablaufJahr : Nat) : Datum := ⟨ablaufJahr - 2, 12, 31⟩
 
 /-- Ausgang eines Verlängerungsantrags, der am Tag `eingang` beim Bundesamt eingeht, für eine Zulassung mit Ablauf im
-    Jahr `ablaufJahr`. Die Frist ist rückwärts gezählt („zwei Jahre vor Ablauf“): sie wird nicht auf einen späteren
-    Werktag verschoben. Fällt das Fristende auf einen Nicht-Werktag, gilt der vorangehende Werktag sicher und der Tag
-    des Fristendes ist `offen`, weil der Text das Verschieben nach vorne nicht ausschließt (Lesart). -/
+    Jahr `ablaufJahr`. Die Frist ist rückwärts gezählt („zwei Jahre vor Ablauf“). Fällt das Fristende auf einen
+    Nicht-Werktag, sind drei Enden möglich: der vorangehende Werktag (rückwärts verschoben), das Fristende selbst (nicht
+    verschoben) und der nächste Werktag (Verschiebung nach vorn wie nach § 33 Abs 2 AVG, Lesart). Bis zum vorangehenden
+    Werktag ist der Antrag `rechtzeitig`, bis zum nächsten Werktag `offen`, danach `verspaetet`. Liegt die Frist vor
+    dem Beginn der Fassung, ist der Ausgang `offen`. -/
 def antragAusgang (ablaufJahr : Nat) (eingang : Datum) : Ausgang :=
   let frist := antragsfrist ablaufJahr
-  if Datum.lt eingang fassungBeginn then .offen
+  if Datum.lt frist fassungBeginn || Datum.lt eingang fassungBeginn then .offen
   else if Datum.le eingang (vorherigerWerktag 6 frist) then .rechtzeitig
-  else if Datum.le eingang frist then .offen
+  else if Datum.le eingang (naechsterWerktag 6 frist) then .offen
   else .verspaetet
 
 /-- § 60 Abs 1 Satz 1: Die Verlängerung erfolgt „um jeweils höchstens zehn Jahre“. Eine Verlängerung um mehr als zehn
@@ -143,13 +167,15 @@ def einwendungsEnde (veroeffentlicht : Datum) : Datum := Datum.plusMonate veroef
     Zeitraum oder danach, und ihr Ende verschiebt sich um die gehemmten Tage (COVID-19-VwBG §§ 1 und 2). Die Länge der
     Verschiebung ist nicht gerechnet. -/
 def covidBeruehrt (veroeffentlicht : Datum) : Bool :=
-  Datum.le ⟨2020, 3, 22⟩ (einwendungsEnde veroeffentlicht) && Datum.le veroeffentlicht ⟨2020, 4, 30⟩
+  Datum.le ⟨2020, 3, 22⟩ (naechsterWerktag 6 (einwendungsEnde veroeffentlicht)) && Datum.le veroeffentlicht ⟨2020, 4, 30⟩
 
-/-- Ausgang einer Einwendung gegen die Sortenbezeichnung, eingebracht am Tag `eingang`. Liegt der Eingang nach dem
+/-- Ausgang einer Einwendung gegen die Sortenbezeichnung, eingebracht am Tag `eingang`. Eine Einwendung vor oder am Tag
+    der Veröffentlichung nennt § 55 Abs 1 nicht (`offen`). Liegt der Eingang nach dem
     Ende und hat die Frist die Frühjahrs-Hemmung 2020 berührt, ist der Ausgang `offen`: die verschobene Frist ist hier
     nicht gerechnet, und eine Einwendung nach dem Ende ist dann nicht sicher verspätet. -/
 def einwendungAusgang (veroeffentlicht eingang : Datum) : Ausgang :=
-  if covidBeruehrt veroeffentlicht && Datum.lt (einwendungsEnde veroeffentlicht) eingang then .offen
+  if Datum.le eingang veroeffentlicht then .offen
+  else if covidBeruehrt veroeffentlicht && Datum.lt (einwendungsEnde veroeffentlicht) eingang then .offen
   else ausgang eingang (einwendungsEnde veroeffentlicht) eingang
 
 /-- Die Verlängerung hat eine Obergrenze: zehn Jahre sind zulässig, elf nicht. -/
@@ -170,14 +196,15 @@ theorem endeOhneVerlaengerung_zehn_jahre :
   decide
 
 /-- § 60 Abs 3: Für einen Ablauf am 31. Dezember 2036 ist der Antrag spätestens am 31. Dezember 2034 einzubringen.
-    Dieser Tag ist ein Sonntag, und der Freitag davor (29. Dezember 2034) ist der letzte sicher rechtzeitige Werktag.
-    Am 31. Dezember 2034 ist der Ausgang `offen`; am 1. Jänner 2035 (Feiertag) und danach ist er `verspaetet`, weil
-    eine rückwärts gezählte Frist nicht nach vorne verschoben wird. -/
+    Dieser Tag ist ein Sonntag. Bis Freitag, 29. Dezember 2034, ist der Antrag `rechtzeitig`; am 31. Dezember 2034 und am
+    2. Jänner 2035 (der 1. Jänner ist Feiertag) ist er `offen`, weil die Verschiebung auf einen Werktag nicht geregelt ist;
+    am 3. Jänner 2035 ist er `verspaetet`. -/
 theorem antragsfrist_zwei_jahre :
     antragsfrist 2036 = ⟨2034, 12, 31⟩ ∧
     antragAusgang 2036 ⟨2034, 12, 29⟩ = .rechtzeitig ∧
     antragAusgang 2036 ⟨2034, 12, 31⟩ = .offen ∧
-    antragAusgang 2036 ⟨2035, 1, 2⟩ = .verspaetet := by
+    antragAusgang 2036 ⟨2035, 1, 2⟩ = .offen ∧
+    antragAusgang 2036 ⟨2035, 1, 3⟩ = .verspaetet := by
   decide
 
 /-- § 59 Abs 3 Schlussteil: Erlischt die Zulassung 2040 durch Zeitablauf, ist das Inverkehrbringen bis 30. Juni 2043
@@ -197,8 +224,8 @@ theorem letzteAbgabe_ausser_aufhebung (g : ErloeschenGrund) (h : g ≠ .aufhebun
   | verzicht => exact ⟨_, rfl⟩
   | aufhebungVonAmtsWegen => exact absurd rfl h
 
-/-- § 55 Abs 1: Eine am 14. August 2027 veröffentlichte Sortenbezeichnung hat ihre Einwendungsfrist bis 14. November
-    2027 (Sonntag, also `offen` bis zum nächsten Werktag am 15. November 2027). Am 31. August 2027 ist die Frist bis
+/-- § 55 Abs 1: Bei Veröffentlichung am 14. August 2027 endet die Einwendungsfrist am 14. November
+    2027 (Sonntag, also `offen` bis zum nächsten Werktag am 15. November 2027). Bei Veröffentlichung am 31. August 2027 ist die Frist bis
     30. November 2027 zu rechnen (Monatsende-Regel); am 1. Dezember 2027 ist es verspätet. -/
 theorem einwendung_drei_monate_ausgang :
     einwendungsEnde ⟨2027, 8, 14⟩ = ⟨2027, 11, 14⟩ ∧
@@ -208,8 +235,8 @@ theorem einwendung_drei_monate_ausgang :
     einwendungAusgang ⟨2027, 8, 31⟩ ⟨2027, 12, 1⟩ = .verspaetet := by
   decide
 
-/-- Frühjahr 2020: Eine Einwendung zu einer am 15. Jänner 2020 veröffentlichten Sortenbezeichnung endet am 15. April
-    2020 (Frist berührt die Hemmung). Am 15. April ist sie rechtzeitig; danach ist der Ausgang `offen`, weil die
+/-- Frühjahr 2020: Eine Einwendung zu einer am 15. Jänner 2020 veröffentlichten Sortenbezeichnung endet ohne Hemmung am
+    15. April 2020 (die Frist berührt die Hemmung). Am 15. April ist sie rechtzeitig; danach ist der Ausgang `offen`, weil die
     verschobene Frist nicht gerechnet ist. -/
 theorem einwendung_covid_2020 :
     covidBeruehrt ⟨2020, 1, 15⟩ = true ∧

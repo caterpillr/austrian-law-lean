@@ -18,6 +18,23 @@ keine Wertanpassung.
 Nicht modelliert: die Verfolgungsverjährung von zwei Jahren (§ 71 Abs 3; ihr Beginn richtet sich nach dem VStG und
 ist nicht geprüft), der Verfall (§ 72) und die Strafbarkeit des Versuchs (§ 71 Abs 2; sie ändert keinen Betrag).
 
+## Nicht modelliert
+
+* Verfolgungsverjährung (§ 71 Abs 3, zwei Jahre): ihr Beginn richtet sich nach dem VStG und ist nicht geprüft.
+* Verfall (§ 72) und die Strafbarkeit des Versuchs (§ 71 Abs 2): kein Einfluss auf den Betrag hier.
+* Die Tatbestände der Z 1 und Z 2 sind nur als Gruppen eingegeben; ob eine Tat einen Tatbestand erfüllt (etwa „Saatgut“
+  nach § 7), wird nicht geprüft.
+* Fassungen von § 71 vor 16. Juli 2004 (2002, 2000, 1997) sind nicht gelesen.
+
+## Befunde
+
+* Die Beträge sind Höchstbeträge; der Wiederholungsfall ist nie niedriger (Satz `wiederholung_nie_niedriger`).
+* § 5 Abs 5 und Abs 6 liegen in verschiedenen Gruppen (Satz `fuenf_abs5_und_abs6`): Die Gruppe folgt dem Absatz, nicht dem Paragraphen.
+
+## Rechtsprechung
+
+Abfrage über den Reader (`RIS-WANT.md`, Nr. 4) ausstehend; ohne Treffer kein Rechtssatz.
+
 Keine Rechtsauskunft. Siehe README.
 -/
 
@@ -82,7 +99,7 @@ inductive Tatbestand where
   | z2d
   /-- Z 2 lit e: § 15 Abs 3, Saatgut verschließen. -/
   | z2e
-  /-- Z 2 lit f: § 14, Saatgut mit nicht festgesetzter Beschaffenheit in Verkehr bringen. -/
+  /-- Z 2 lit f: § 14, Saatgut, das nicht den in den Methoden festgesetzten Anforderungen an die Beschaffenheit entspricht, in Verkehr bringen. -/
   | z2f
   /-- Z 2 lit g: § 31, Pflichten nicht erfüllen. -/
   | z2g
@@ -111,12 +128,11 @@ def hoechststrafe (stichtag : Datum) (t : Tatbestand) (wiederholt : Bool) : Opti
 
 /-- Der Vorrang nach § 71 Abs 1 Eingangssatz („Sofern die Tat nicht den Tatbestand einer in die Zuständigkeit der
     Gerichte fallenden strafbaren Handlung bildet oder nach anderen Bestimmungen mit strengerer Strafe bedroht ist“).
-    Eingabe: ob eine andere Vorschrift mit strengerer Strafe greift. Ergebnis: ob § 71 hier gilt. -/
-def subsidiaritaet (andereStrengere : Wertung.Wertung) : Wertung.Wertung :=
-  match andereStrengere with
-  | .ja => .nein
-  | .nein => .ja
-  | .offen => .offen
+    Eingaben: `gerichtlich` (die Tat bildet den Tatbestand einer gerichtlich strafbaren Handlung) und `andereStrengere`
+    (eine andere Bestimmung droht strengere Strafe). Ergebnis: `ja`, wenn § 71 hier gilt; `nein`, wenn eine der beiden
+    Fragen mit `ja` beantwortet ist; `offen`, wenn keine `ja` ist und eine offen bleibt. -/
+def subsidiaritaet (gerichtlich andereStrengere : Wertung.Wertung) : Wertung.Wertung :=
+  Wertung.Wertung.nicht (Wertung.Wertung.oder gerichtlich andereStrengere)
 
 /-- § 5 Abs 5 und Abs 6 liegen in verschiedenen Gruppen: Abs 6 (genetisch verändertes Saatgut) mit 14 530 €, Abs 5 mit
     3 630 €. Die Gruppen teilen sich nicht nach dem Paragraphen allein, sondern nach dem Absatz. -/
@@ -138,14 +154,15 @@ theorem hoechststrafe_beispiele :
     hoechststrafe ⟨2004, 7, 16⟩ .z1a false = some 14530 := by
   decide
 
-/-- Allgemein: Der Wiederholungsfall hebt den Höchstbetrag nie an, er senkt ihn nie. -/
+/-- Allgemein: Der Wiederholungsfall senkt den Höchstbetrag nie (er hebt ihn an oder lässt ihn gleich). -/
 theorem wiederholung_nie_niedriger (g : Gruppe) : g.hoechstbetrag false ≤ g.hoechstbetrag true := by
   cases g <;> decide
 
 /-- Vorrang: Gibt es eine strengere andere Vorschrift, greift § 71 nicht; fehlt die Feststellung, bleibt es offen.
-    Beispiel: `subsidiaritaet .ja = .nein`, `subsidiaritaet .offen = .offen`. -/
+    Beispiel: Eine gerichtlich strafbare Tat (`ja`) schließt § 71 aus; eine ungeklärte Frage (`offen`) lässt es offen. -/
 theorem subsidiaritaet_beispiele :
-    subsidiaritaet .ja = .nein ∧ subsidiaritaet .nein = .ja ∧ subsidiaritaet .offen = .offen := by
+    subsidiaritaet .ja .nein = .nein ∧ subsidiaritaet .nein .nein = .ja ∧ subsidiaritaet .nein .ja = .nein ∧
+    subsidiaritaet .offen .nein = .offen := by
   decide
 
 end AustrianLawLean.SaatG.Strafen
