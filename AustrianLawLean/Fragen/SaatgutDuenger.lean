@@ -88,7 +88,8 @@ theorem frage_duenger_befristung :
     **Antwort:** Nein, wenn Sie das nicht geschäftlich tun, ist es kein Inverkehrbringen. Gibt ein Verein oder eine
     Genossenschaft Saatgut an die eigenen Mitglieder ab, zählt das dagegen als Inverkehrbringen. Ausgenommen ist eine
     Abgabe für nachweisliche Züchtung, Forschung oder Ausstellung sowie der Austausch zum Schutz pflanzengenetischer
-    Ressourcen zwischen Landwirten und Saatgutanwendern. Verlangen Sie Geld, ist es offen, ob schon ein privater Verkauf zählt;
+    Ressourcen zwischen Landwirten und Saatgutanwendern; für nicht zugelassene Sorten legt eine Verordnung die Bedingungen
+    fest. Verlangen Sie Geld, ist es offen, ob schon ein privater Verkauf zählt;
     andere Regeln, etwa zum Sortenschutz, können dennoch gelten (§ 2 Abs 2 und 3 Saatgutgesetz 1997). -/
 theorem frage_saatgut_tausch :
     inverkehrbringen ⟨2026, 5, 1⟩ .schenkenOderTauschen .nein false false = .nein ∧

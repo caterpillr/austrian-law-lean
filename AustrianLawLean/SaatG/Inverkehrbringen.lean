@@ -27,6 +27,8 @@ Ressourcen zwischen Landwirten und Saatgutanwendern“.
 
 * **Lesart:** ‚im geschäftlichen Verkehr‘ bezieht sich sicher auf das ‚sonstige Überlassen‘ (Verschenken, Tauschen). Ob ein
   privater Verkauf ohne geschäftlichen Verkehr Inverkehrbringen ist, lässt das Modell `offen`.
+* § 2 Abs 3 Z 5 nimmt nur den ‚Austausch‘ aus. Ob auch ein Verkauf darunter fällt, ist `offen`. Nach § 2 Abs 4 legt eine
+  Verordnung fest, wann der Austausch nicht zugelassener Sorten zulässig ist (nicht gelesen).
 * Geschäftlicher Verkehr ist Tatfrage und Eingabe (`Wertung`).
 
 ## Nicht modelliert
@@ -72,7 +74,7 @@ inductive Abgabe where
 /-- § 2 Abs 2 und Abs 3 Z 3 und 5 am Tag `tag`: Ist die Abgabe `art` Inverkehrbringen? `geschaeftlich`: im geschäftlichen
     Verkehr. `zweckZuechtung`: nachweislich für Züchtungs-, Forschungs- oder Ausstellungszwecke. `erhaltungsAustausch`:
     Austausch zum Schutz pflanzengenetischer Ressourcen zwischen Landwirten und Saatgutanwendern. Die beiden Ausnahmen
-    gehen vor. Die Abgabe an Mitglieder steht dem Inverkehrbringen gleich. Beim Verschenken oder Tauschen entscheidet der
+    gehen vor; ob auch ein Verkauf ein ‚Austausch‘ sein kann, ist `offen`. Die Abgabe an Mitglieder steht dem Inverkehrbringen gleich. Beim Verschenken oder Tauschen entscheidet der
     geschäftliche Verkehr; beim Verkauf ohne geschäftlichen Verkehr ist es `offen`. Vor dem 16. Juli 2004 `offen`.
 
     @key 10011033/p2/abs2/satz1
@@ -92,7 +94,8 @@ inductive Abgabe where
 def inverkehrbringen (tag : Datum) (art : Abgabe) (geschaeftlich : Wertung.Wertung)
     (zweckZuechtung erhaltungsAustausch : Bool) : Wertung.Wertung :=
   if Datum.lt tag fassungBeginn then .offen
-  else if zweckZuechtung || erhaltungsAustausch then .nein
+  else if zweckZuechtung then .nein
+  else if erhaltungsAustausch then (if art = .verkauf then .offen else .nein)
   else match art with
     | .anMitglieder => .ja
     | .schenkenOderTauschen => geschaeftlich
@@ -115,7 +118,10 @@ theorem privat_tauschen :
 theorem verein_und_ausnahmen :
     inverkehrbringen ⟨2026, 5, 1⟩ .anMitglieder .nein false false = .ja ∧
     inverkehrbringen ⟨2026, 5, 1⟩ .anMitglieder .nein true false = .nein ∧
-    inverkehrbringen ⟨2026, 5, 1⟩ .verkauf .ja false true = .nein := by
+    inverkehrbringen ⟨2026, 5, 1⟩ .anMitglieder .nein false true = .nein ∧
+    inverkehrbringen ⟨2026, 5, 1⟩ .schenkenOderTauschen .ja false true = .nein ∧
+    inverkehrbringen ⟨2026, 5, 1⟩ .verkauf .ja true false = .nein ∧
+    inverkehrbringen ⟨2026, 5, 1⟩ .verkauf .ja false true = .offen := by
   decide
 
 end AustrianLawLean.SaatG.Inverkehrbringen
