@@ -41,8 +41,12 @@ Tunnellänge (Z 1) und Tunnel-Sicherheitsbeauftragter (Z 5) stehen in beiden Fas
 
 ## Rechtsprechung
 
-Wortabfrage „Straßentunnel-Sicherheitsgesetz“ (Justiz, VwGH, VfGH, LVwG; Rechtssätze und Entscheidungstexte; RIS-Abfrage
-am 29. Dezember 2026): keine Treffer. Dieses Modul zitiert keinen Rechtssatz.
+Wortabfrage „Straßentunnel-Sicherheitsgesetz“ (RIS-Abfrage am 30. Dezember 2026): VwGH 6 Treffer (darunter Ra
+2016/06/0150, 29. Juni 2017), LVwG Burgenland 1 (E 245/10/2018.001/009, 27. September 2018), VfGH keine Trefferliste;
+die Treffer erwähnen das Gesetz nur am Rand (Genehmigung des Tunnel-Vorentwurfs nach § 7 Abs 1 in einem größeren
+Vorhaben) und sagen nichts zu den modellierten Paragraphen. Justiz: Abfrage vom 29. Dezember 2026 ohne Treffer. Die
+frühere Angabe an dieser Stelle, auch VwGH und LVwG hätten keine Treffer, traf nicht zu.
+Dieses Modul zitiert keinen Rechtssatz.
 
 ## Befunde
 
@@ -59,13 +63,12 @@ am 29. Dezember 2026): keine Treffer. Dieses Modul zitiert keinen Rechtssatz.
 
 ## Nicht modelliert
 
-* § 2 Z 2 bis 4 (Begriffe Einsatzdienste, Behörde, Tunnel-Manager) und die Pflichten nach §§ 3 bis 12 (Verfahren,
-  Genehmigungen, Pflichten, Sicherheitsdokumentation, Risikoanalysen): nur die hier genannten Tatbestände sind modelliert.
-  Fristen dieser Pflichten werden nicht berechnet (§ 3 Abs 5 und 8, § 4 Abs 7 und 10, § 6, § 10 Abs 3).
+* § 2 Z 2 bis 4 (Begriffe Einsatzdienste, Behörde, Tunnel-Manager) und §§ 5, 7, 8, 11, 12 (Aufgaben des
+  Sicherheitsbeauftragten, Genehmigungen, Sicherheitsdokumentation, Risikoanalysen).
+* Fristen und Pflichten der §§ 3, 4, 6, 7a, 9 und 10 stehen, soweit sie etwas berechnen, in den Modulen
+  `AustrianLawLean.StrassentunnelSG.Video`, `AustrianLawLean.StrassentunnelSG.Manager` und
+  `AustrianLawLean.StrassentunnelSG.Aenderungen`.
 * § 12a (Gebühren, Verordnungsermächtigung): nur durch eine Verordnung zu füllen.
-* Fristen der Pflichten (§ 4 Abs 7: Meldebericht innerhalb eines Monats nach dem Ereignis; § 4 Abs 5 Z 6: Löschung
-  von Videoaufnahmen nach 72 Stunden; § 10 Abs 3: Untersagung binnen acht Wochen): das Fristende nach dem Kalender ist
-  nicht berechnet; keine Frist wird hier als Ergebnis ausgegeben.
 * § 13, § 13a und § 13b (Behörden- und Gerichtszuständigkeit, aufschiebende Wirkung): Verfahrensrecht.
 * § 16 (Bezugnahme auf die Richtlinie 2004/54/EG) und Anlage 1 (Sicherheitsmaßnahmen, Schwellen von 1 000 m und
   3 000 m mit einer Verkehrsmenge von 2 000 Fahrzeugen je Fahrstreifen): noch nicht formalisiert.
