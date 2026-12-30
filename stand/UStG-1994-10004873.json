@@ -171,10 +171,15 @@
         "AustrianLawLean/BAO/AufzeichnungenUndKasse.lean",
         "AustrianLawLean/EAG/Steuerfolgen.lean",
         "AustrianLawLean/Faelle/Energiegemeinschaften.lean",
+        "AustrianLawLean/UStG/Ausfuhr.lean",
         "AustrianLawLean/UStG/BinnenmarktUndEinfuhr.lean",
+        "AustrianLawLean/UStG/Lieferung.lean",
         "AustrianLawLean/UStG/RechnungUndTarif.lean"
       ],
-      "notiz": "Abs 62 und 63: Nullsteuersatz für Photovoltaikmodule bis 2025"
+      "notiz": "Abs 62 und 63: Nullsteuersatz für Photovoltaikmodule bis 2025",
+      "bekannt": [
+        "NOR40282579"
+      ]
     },
     {
       "kurz": "UStG 1994",
@@ -214,6 +219,9 @@
       "hash_stand": "2026-12-15",
       "dateien": [
         "AustrianLawLean/UStG/Lieferung.lean"
+      ],
+      "bekannt": [
+        "NOR40282575"
       ]
     },
     {
@@ -242,6 +250,9 @@
       "dateien": [
         "AustrianLawLean/UStG/Ausfuhr.lean",
         "AustrianLawLean/UStG/Handelsfaelle.lean"
+      ],
+      "bekannt": [
+        "NOR40282577"
       ]
     },
     {
@@ -394,6 +405,9 @@
         "AustrianLawLean/UStG/Veranlagung.lean",
         "AustrianLawLean/UStG/VeranlagungAllaussagen.lean",
         "AustrianLawLean/UStG/Vorsteuerwechsel.lean"
+      ],
+      "bekannt": [
+        "NOR40273701"
       ]
     },
     {
@@ -519,6 +533,9 @@
       "dateien": [
         "AustrianLawLean/UStG/Sonderregelungen.lean",
         "AustrianLawLean/UStG/SonderregelungenAllaussagen.lean"
+      ],
+      "bekannt": [
+        "NOR40282578"
       ]
     },
     {

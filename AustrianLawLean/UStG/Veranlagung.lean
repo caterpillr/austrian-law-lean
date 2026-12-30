@@ -4,7 +4,7 @@ import AustrianLawLean.Grundlagen.Datum
 /-!
 # Veranlagungszeitraum, Voranmeldung und Veranlagung (§§ 20, 21 UStG 1994)
 
-Fassung: RIS, geltende Fassung vom 15. Dezember 2026, CC BY 4.0, UStG 1994 (Gesetzesnummer `10004873`): § 20 (`NOR40218715`), § 21 (`NOR40265464`).
+Fassung: RIS, geltende Fassung vom 15. Dezember 2026, CC BY 4.0, UStG 1994 (Gesetzesnummer `10004873`): § 20 (`NOR40218715`), § 21 (`NOR40265464`; ab 1. Jänner 2027 `NOR40273701`).
 
 Zitate:
 * **§ 20 UStG 1994:**
@@ -83,6 +83,7 @@ Zitate:
   * § 21 Abs 11 Satz 4: „Enthält der Antrag nicht die in den Art. 8, 9 und 11 der im ersten Satz genannten Richtlinie festgelegten Angaben, so ist er ungeachtet einer allfälligen tatsächlichen Übermittlung unbeachtlich.“
   * § 21 Abs 11 Satz 5: „Der Antrag wird nicht an den Mitgliedstaat der Erstattung weitergeleitet, wenn die in Art. 18 der im ersten Satz genannten Richtlinie festgelegten Voraussetzungen nicht erfüllt sind.“
   * § 21 Abs 11 Satz 6: „Zustellungen im Zusammenhang mit der Erstattung von Vorsteuerbeträgen in einem anderen Mitgliedstaat haben unabhängig vom Vorliegen einer Zustimmung im Sinne des § 97 Abs. 3 BAO elektronisch zu erfolgen.“
+    In der Fassung ab 1. Jänner 2027 (`NOR40273701`) steht dieser Satz nicht mehr.
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 

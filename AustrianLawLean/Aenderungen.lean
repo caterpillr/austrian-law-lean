@@ -26,6 +26,8 @@ import AustrianLawLean.StGB.Hehlerei
 import AustrianLawLean.VbVG.Geldbusse
 import AustrianLawLean.GrEStG.Tarif
 import AustrianLawLean.UGB.Rechnungslegung
+import AustrianLawLean.UStG.Ausfuhr
+import AustrianLawLean.UStG.Lieferung
 import AustrianLawLean.BAO.Pflichten120
 import AustrianLawLean.UGB.BilanzAnsatzInhalt
 import AustrianLawLean.UGB.PassivpostenWertansaetze
@@ -774,5 +776,17 @@ theorem test_ugb_198_211_uebergang_908 (d : Grundlagen.Datum) :
   unfold UGB.BilanzAnsatzInhalt.disagio UGB.PassivpostenWertansaetze.aufwandUeberLaufzeit
     UGB.UebergangNachhaltigkeitsbericht.paragraf198Abs7Anzuwenden UGB.UebergangNachhaltigkeitsbericht.paragraf211Neu
   constructor <;> split <;> simp_all
+
+/-! ## UStG, Abgabenänderungsgesetz 2026 (BGBl. I Nr. 129/2026), ab 1. Jänner 2027 -/
+
+/-- § 7 Abs 1 Z 3 lit c: Gepäckausfuhr ab 2027 erst bei mehr als 100 Euro (bis Ende 2026: 75 Euro), nach dem Tag der Lieferung. -/
+theorem test_ustg_7_gepaeck_100_euro_2027 :
+    UStG.Ausfuhr.gepaeckVoraussetzungen ⟨⟨2026, 12, 31⟩, ⟨2027, 1, 15⟩, false, 8000⟩ = true ∧
+    UStG.Ausfuhr.gepaeckVoraussetzungen ⟨⟨2027, 1, 1⟩, ⟨2027, 1, 15⟩, false, 8000⟩ = false := by decide
+
+/-- § 3 Abs 3a Z 2: ab 2027 zählt die Eigenschaft als Abnehmer nach Art 3 Abs 4 statt als Nichtunternehmer. -/
+theorem test_ustg_3_plattform_2027 :
+    UStG.Lieferung.schnittstelleZ2Greift ⟨2026, 12, 31⟩ true true false true true = false ∧
+    UStG.Lieferung.schnittstelleZ2Greift ⟨2027, 1, 1⟩ true true false true true = true := by decide
 
 end AustrianLawLean.Aenderungen

@@ -16,7 +16,7 @@ Art 19 Abs 2 Z 1 (Auszug): „für den innergemeinschaftlichen Erwerb im Sinne d
 
 Weitere Rechtsgrundlagen und Abgrenzungen (Auswahl, keine Vollabdeckung):
 * UStG 1994 Art 1 (NOR40254357)
-* UStG 1994 Art 3 (NOR40273706)
+* UStG 1994 Art 3 (NOR40273706; ab 1. Jänner 2027 NOR40282582: Abs 6 fingiert den Verzicht bei Inanspruchnahme einer Sonderregelung; nicht modelliert)
 * UStG 1994 Art 6 (NOR40263812)
 * UStG 1994 Art 7 (NOR40219087)
 * UStG 1994 Art 12 (NOR40263813)
