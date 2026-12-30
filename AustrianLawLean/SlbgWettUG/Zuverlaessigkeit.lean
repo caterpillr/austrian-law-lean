@@ -67,6 +67,7 @@ Zu § 7 ist keine Entscheidung gefunden (RIS, VwGH und LVwG, Normsuche und Vollt
 * § 7 Abs 2 Satz 2 (Fiktion der Anwendbarkeit des Tilgungsgesetzes): liegt in der Eingabe `getilgt` der ausländischen
   Verurteilung.
 * Die Tilgung selbst (Tilgungsgesetz 1972) ist Eingabe.
+* @nicht-modelliert 20001086/p7/abs2/satz2: Fiktion zur Tilgung ausländischer Entscheidungen; liegt in der Eingabe `auslandEntsprechend`.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -94,7 +95,8 @@ structure Verurteilung where
 def Verurteilung.ueberDreiMonate (v : Verurteilung) : Bool :=
   decide (3 < v.freiheitsstrafeMonate) || (decide (v.freiheitsstrafeMonate = 3) && decide (0 < v.freiheitsstrafeZusatzTage))
 
-/-- § 7 Abs 1 Z 1: Erreicht die Strafe die Grenze, zählt sie, solange sie weder getilgt noch von der Auskunft ausgenommen
+/-- @key 20001086/p7/abs1/z1
+    § 7 Abs 1 Z 1: Erreicht die Strafe die Grenze, zählt sie, solange sie weder getilgt noch von der Auskunft ausgenommen
     ist. Zwei Strafarten unter ihren Grenzen sind `offen`. -/
 def grundZ1 (v : Verurteilung) : Wertung :=
   let hoehe : Wertung :=
@@ -116,20 +118,24 @@ def innerhalbFuenfJahren (beginn stichtag : Datum) : Wertung :=
   else if Datum.lt (Datum.plusJahre beginn 5) stichtag then .nein
   else .offen
 
-/-- § 7 Abs 1 Z 3: Geldstrafe über 800 Euro, oder Freiheitsstrafe neben einer Geldstrafe, und noch keine fünf Jahre. -/
+/-- @key 20001086/p7/abs1/z3
+    § 7 Abs 1 Z 3: Geldstrafe über 800 Euro, oder Freiheitsstrafe neben einer Geldstrafe, und noch keine fünf Jahre. -/
 def grundZ3 (s : Finanzstrafe) (stichtag : Datum) : Wertung :=
   let hoehe : Wertung :=
     Wertung.ofBool (decide (80000 < s.geldstrafeCent) || (s.freiheitsstrafeDaneben && decide (0 < s.geldstrafeCent)))
   Wertung.und s.genanntesVergehen (Wertung.und hoehe (innerhalbFuenfJahren s.bestraftAm stichtag))
 
-/-- § 7 Abs 1 Z 4 und 5: „mehr als einmal … bestraft“. -/
+/-- @key 20001086/p7/abs1/z4
+    @key 20001086/p7/abs1/z5
+    § 7 Abs 1 Z 4 und 5: „mehr als einmal … bestraft“. -/
 def grundMehrfach (ungetilgt getilgt : Nat) : Wertung :=
   if 2 ≤ ungetilgt then .ja else if 2 ≤ ungetilgt + getilgt then .offen else .nein
 
 /-- § 7 Abs 1 Z 9: Verhalten als Entscheidungsträger innerhalb der letzten fünf Jahre, für das die juristische Person bestraft
     wurde. -/
 structure VerbandsVerhalten where
-  /-- Entscheidungsträger im Sinn des § 34b Abs 1 Z 2 -/
+  /-- @key 20001086/p7/abs1/z9
+    Entscheidungsträger im Sinn des § 34b Abs 1 Z 2 -/
   alsEntscheidungstraeger : Wertung
   verbandBestraft : Wertung
   verhaltenAm : Datum
@@ -180,7 +186,13 @@ theorem irgendeiner_ja (l : List Wertung) (h : Wertung.ja ∈ l) : irgendeiner l
     · show Wertung.oder x (irgendeiner xs) = .ja
       rw [ih h, oder_ja]
 
-/-- Die Gründe des § 7 ohne Fassungsprüfung: Liegt einer vor, ist die Antwort `ja`. -/
+/-- @key 20001086/p7/abs1/z2
+    @key 20001086/p7/abs1/z6
+    @key 20001086/p7/abs1/z7
+    @key 20001086/p7/abs1/z8
+    @key 20001086/p7/abs1/z10
+    @key 20001086/p7/abs2/satz1
+    Die Gründe des § 7 ohne Fassungsprüfung: Liegt einer vor, ist die Antwort `ja`. -/
 def gruende (p : Vorleben) (stichtag : Datum) : Wertung :=
   [ irgendeiner (p.verurteilungen.map grundZ1),
     irgendeiner (p.glueckspielGetilgt.map Wertung.nicht),
@@ -194,7 +206,8 @@ def gruende (p : Vorleben) (stichtag : Datum) : Wertung :=
     p.abberufungWirkt,
     p.auslandEntsprechend ].foldr Wertung.oder .nein
 
-/-- § 7: Liegt am `stichtag` ein Ausschlussgrund vor? Vor dem 2. August 2019 `offen`. -/
+/-- @key 20001086/p7/abs1/satz1
+    § 7: Liegt am `stichtag` ein Ausschlussgrund vor? Vor dem 2. August 2019 `offen`. -/
 def ausschlussgrund (p : Vorleben) (stichtag : Datum) : Wertung :=
   if Datum.lt stichtag fassung7Beginn then .offen else gruende p stichtag
 

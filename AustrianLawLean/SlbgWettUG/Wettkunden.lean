@@ -91,6 +91,23 @@ Zitate (wörtlich, gekürzt mit …):
 * § 21 Abs 5 bis 7 (Dokumentation, Schulungen, Einziehung der Karten und Auszahlung des Guthabens).
 * § 24c Abs 3 bis 6 (bestehende Kundschaft, Vertreter, Rechtsträger, Trusts); § 24d bis § 24k; die Verordnung (EU) 2015/847 als
   Frage, ob sie anwendbar ist, ist Eingabe.
+* @nicht-modelliert 20001086/p16/abs1: Ort des Wettabschlusses.
+* @nicht-modelliert 20001086/p16/abs2: Bindung an das Wettreglement und dessen Aushang.
+* @nicht-modelliert 20001086/p16/abs3: Führung des Wettbuchs.
+* @nicht-modelliert 20001086/p16/abs5: Wettschein.
+* @nicht-modelliert 20001086/p16/abs6: entfallen.
+* @nicht-modelliert 20001086/p21/abs1/satz1: Befugnis zum Ausschluss ohne Angabe von Gründen.
+* @nicht-modelliert 20001086/p21/abs2/satz1: Recht auf Selbstsperre; die Sperre ist in `ausschlussPflicht` Eingabe.
+* @nicht-modelliert 20001086/p21/abs2/satz3: Funktion auf der Homepage.
+* @nicht-modelliert 20001086/p21/abs3/satz1: Voraussetzungen der Fremdsperre; ob sie verhängt ist, ist Eingabe.
+* @nicht-modelliert 20001086/p21/abs5: Dokumentation im Wettbuch.
+* @nicht-modelliert 20001086/p21/abs6: Schulungen und Meldewege im Unternehmen.
+* @nicht-modelliert 20001086/p21/abs7: Einziehung der Karten und Auszahlung des Guthabens.
+* @nicht-modelliert 20001086/p21/abs8/satz3: Parteistellung.
+* @nicht-modelliert 20001086/p24c/abs3: bestehende Kundschaft.
+* @nicht-modelliert 20001086/p24c/abs4: vertretungsbefugte Personen.
+* @nicht-modelliert 20001086/p24c/abs5: Rechtsträger und Trusts.
+* @nicht-modelliert 20001086/p24c/abs6: Begünstigte von Trusts.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -227,7 +244,10 @@ theorem slbg_karte_uebergang :
 
 /-! ## § 21: Sperren -/
 
-/-- § 21 Abs 1 bis 3: Muss die Person ausgeschlossen werden? Selbstsperre (Abs 2), Fremdsperre (Abs 3) oder Anhaltspunkte einer
+/-- @key 20001086/p21/abs1/satz2
+    @key 20001086/p21/abs2/satz4
+    @key 20001086/p21/abs3/satz2
+    § 21 Abs 1 bis 3: Muss die Person ausgeschlossen werden? Selbstsperre (Abs 2), Fremdsperre (Abs 3) oder Anhaltspunkte einer
     Gefährdung des Existenzminimums (Abs 1 Satz 2). -/
 def ausschlussPflicht (selbstsperre fremdsperre anhaltspunkte : Wertung) : Wertung :=
   Wertung.oder selbstsperre (Wertung.oder fremdsperre anhaltspunkte)
@@ -242,7 +262,9 @@ inductive Sperrart where
   | fremd (beginn : Datum)
   deriving DecidableEq, Repr
 
-/-- § 21 Abs 2 und 4: Darf die Sperre am `stichtag` aufgehoben werden? Bei der Selbstsperre kommt es nur auf die schriftliche
+/-- @key 20001086/p21/abs2/satz2
+    @key 20001086/p21/abs4
+    § 21 Abs 2 und 4: Darf die Sperre am `stichtag` aufgehoben werden? Bei der Selbstsperre kommt es nur auf die schriftliche
     Mitteilung an; Zustimmung, Wegfall der Gründe und eine Mindestdauer nennt der Text allein für die Fremdsperre. -/
 def aufhebungMoeglich (art : Sperrart) (stichtag : Datum) (mitteilungSchriftlich zustimmung gruendeWeggefallen : Wertung) :
     Wertung :=
@@ -257,7 +279,9 @@ theorem slbg_selbstsperre_ohne_mindestdauer :
     aufhebungMoeglich (.fremd ⟨2026, 3, 1⟩) ⟨2026, 4, 1⟩ .ja .ja .ja = .nein := by
   decide
 
-/-- § 21 Abs 8: Gilt die Zustimmung der Landesregierung als erteilt? `untersagtAm` ist der Tag, an dem die Untersagung dem
+/-- @key 20001086/p21/abs8/satz1
+    @key 20001086/p21/abs8/satz2
+    § 21 Abs 8: Gilt die Zustimmung der Landesregierung als erteilt? `untersagtAm` ist der Tag, an dem die Untersagung dem
     Wettunternehmer mitgeteilt wurde. `vollstaendig`: mit allen Erkenntnismitteln der Verhängung und den Gründen der Aufhebung
     (Satz 1); was bei einer unvollständigen Mitteilung gilt, sagt der Text nicht. Eine ausdrückliche Zustimmung ist hier nicht
     Gegenstand. -/
@@ -310,7 +334,8 @@ def fuenfJahreVorbei (beginn stichtag : Datum) : Wertung :=
   else if Datum.lt (Datum.plusJahre beginn 5) stichtag then .ja
   else .offen
 
-/-- § 16 Abs 4: Steht diese Frist der Löschung der Wettbuchdaten am `stichtag` nicht mehr entgegen? Sie ist eine Untergrenze; ob
+/-- @key 20001086/p16/abs4
+    § 16 Abs 4: Steht diese Frist der Löschung der Wettbuchdaten am `stichtag` nicht mehr entgegen? Sie ist eine Untergrenze; ob
     gelöscht werden muss, sagt § 16 Abs 4 nicht (für die Geldwäschedaten ordnet das § 24m Abs 3 an, hier nicht modelliert). -/
 def loeschbar (abschluss : Datum) (beziehung : Beziehung) (stichtag : Datum) : Wertung :=
   if Datum.lt stichtag ⟨2018, 11, 23⟩ then .offen
@@ -330,7 +355,8 @@ theorem slbg_loeschfrist :
     loeschbar ⟨2024, 4, 1⟩ .laufend ⟨2026, 1, 1⟩ = .nein := by
   decide
 
-/-- § 24l: Muss der Wettunternehmer Kopien und Belege am `stichtag` noch aufbewahren? Ohne Geschäftsbeziehung zählt der Tag der
+/-- @key 20001086/p24l
+    § 24l: Muss der Wettunternehmer Kopien und Belege am `stichtag` noch aufbewahren? Ohne Geschäftsbeziehung zählt der Tag der
     gelegentlichen `transaktion`, sonst das Ende der Beziehung. `nein` heißt nur, dass § 24l nicht mehr verpflichtet. -/
 def aufbewahrenNoetig (transaktion : Datum) (beziehung : Beziehung) (stichtag : Datum) : Wertung :=
   if Datum.lt stichtag ⟨2019, 8, 2⟩ then .offen
@@ -359,7 +385,9 @@ inductive Anlass where
   | guthabenauszahlung (betragCent : Nat)
   deriving DecidableEq, Repr
 
-/-- § 24c Abs 1 Z 1 bis 6, Abs 2: Sind die Sorgfaltspflichten anzuwenden? `geldtransferVO`: die Verordnung (EU) 2015/847 ist
+/-- @key 20001086/p24c/abs1
+    @key 20001086/p24c/abs2
+    § 24c Abs 1 Z 1 bis 6, Abs 2: Sind die Sorgfaltspflichten anzuwenden? `geldtransferVO`: die Verordnung (EU) 2015/847 ist
     auf die Transaktion anwendbar. `verdachtOderZweifel`: Z 5 oder Z 6. Vor dem 1. Mai 2023 `offen`. -/
 def sorgfaltNoetig (a : Anlass) (geldtransferVO verdachtOderZweifel : Wertung) (stichtag : Datum) : Wertung :=
   if Datum.lt stichtag ⟨2023, 5, 1⟩ then .offen

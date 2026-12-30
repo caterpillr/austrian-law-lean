@@ -94,6 +94,17 @@ Zu diesen Bestimmungen ist keine Entscheidung gefunden (RIS, VwGH und LVwG, Norm
 * § 32b: ob die Behörde diese Art der Zustellung wählt (Ermessen) und ob die Person Rechtserwerber oder Beteiligte ist.
 * § 38: Übergangsrecht zum Inkrafttreten 2017 (Bewilligungen nach dem Buchmacher- und Totalisateurgesetz, Wettterminals,
   Wettvermittler, Anträge und anhängige Verfahren).
+* @nicht-modelliert 20001086/p10/abs3: Anerkennung fremder Qualifikationen nach dem BQ-AnerG.
+* @nicht-modelliert 20001086/p11/abs2/satz1-3: Inhalt des Antrags.
+* @nicht-modelliert 20001086/p11/abs2/z1: Identitäts- und Staatsbürgerschaftsnachweis (Unterlage).
+* @nicht-modelliert 20001086/p11/abs2/z2a: eidesstattliche Erklärung (Unterlage).
+* @nicht-modelliert 20001086/p11/abs2/z3: Firmenbuchauszug (Unterlage).
+* @nicht-modelliert 20001086/p11/abs2/z4: Unterlagen zu Wettterminals.
+* @nicht-modelliert 20001086/p11/abs3/satz2: Ersatznachweise, wenn der Staat keine ausstellt.
+* @nicht-modelliert 20001086/p11/abs4: Form und Inhalt des Bescheids.
+* @nicht-modelliert 20001086/p11/abs5: nachträgliche Auflagen (Ermessen der Behörde).
+* @nicht-modelliert 20001086/p11/abs6: Übermittlung des Bescheids.
+* @nicht-modelliert 20001086/p12/abs5: Verfahren zur Genehmigung des neuen Betriebsleiters.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -130,7 +141,9 @@ def praxisMonate : Befaehigung → Option Nat
   | .entfallDerUnternehmerpruefung => none
   | .sonstigesStudiumOderSchule => some 24
 
-/-- § 10 Abs 1 und 2: Genügt der Abschluss mit `monate` Berufspraxis? `vergleichbar`: in einem Wettunternehmen oder einer
+/-- @key 20001086/p10/abs1
+    @key 20001086/p10/abs2
+    § 10 Abs 1 und 2: Genügt der Abschluss mit `monate` Berufspraxis? `vergleichbar`: in einem Wettunternehmen oder einer
     vergleichbaren Tätigkeit zurückgelegt. -/
 def befaehigungNachweis (b : Befaehigung) (monate : Nat) (vergleichbar : Wertung) : Wertung :=
   match praxisMonate b with
@@ -158,7 +171,8 @@ example : befaehigungNachweis .lehreHandel 120 .nein = .nein := slbg_befaehigung
 
 /-! ## § 11: Befristung und Unterlagen -/
 
-/-- § 11 Abs 1: Rechnerischer Jahrestag, an dem die Bewilligung endet: beim ersten Mal nach zwei Jahren, nach jeder
+/-- @key 20001086/p11/abs1
+    § 11 Abs 1: Rechnerischer Jahrestag, an dem die Bewilligung endet: beim ersten Mal nach zwei Jahren, nach jeder
     Verlängerung um fünf Jahre später. -/
 def befristungJahrestag (beginn : Datum) (verlaengerungen : Nat) : Datum :=
   Datum.plusJahre beginn (2 + 5 * verlaengerungen)
@@ -179,7 +193,8 @@ theorem slbg_befristung_grenzen :
     befristungJahrestag ⟨2024, 3, 1⟩ 2 = ⟨2036, 3, 1⟩ := by
   decide
 
-/-- § 11 Abs 2 Z 2: Ist die Strafregisterbescheinigung bei der Vorlage nicht älter als sechs Monate? -/
+/-- @key 20001086/p11/abs2/z2
+    § 11 Abs 2 Z 2: Ist die Strafregisterbescheinigung bei der Vorlage nicht älter als sechs Monate? -/
 def nachweisAktuell (ausgestellt vorgelegt : Datum) : Wertung :=
   if Datum.lt vorgelegt fassungBeginn then .offen
   else Wertung.ofBool (Datum.le vorgelegt (Datum.plusMonate ausgestellt 6))
@@ -190,7 +205,8 @@ theorem slbg_strafregister_sechs_monate :
     nachweisAktuell ⟨2026, 8, 31⟩ ⟨2027, 2, 28⟩ = .ja := by
   decide
 
-/-- § 11 Abs 3: Braucht die Person zusätzlich den ausländischen Strafregisternachweis? `seit` ist der Beginn des
+/-- @key 20001086/p11/abs3/satz1
+    § 11 Abs 3: Braucht die Person zusätzlich den ausländischen Strafregisternachweis? `seit` ist der Beginn des
     ununterbrochenen rechtmäßigen Aufenthalts, `none`, wenn sie sich nicht so aufhält. -/
 def auslandsNachweisNoetig (andereStaatsangehoerigkeit : Bool) (seit : Option Datum) (antrag : Datum) : Wertung :=
   if Datum.lt antrag fassungBeginn then .offen
@@ -209,7 +225,8 @@ theorem slbg_auslandsnachweis_grenze :
 
 /-! ## § 12: Ruhen ohne Betriebsleiter -/
 
-/-- § 12 Abs 1: Ist die Mitteilung vom `mitteilung` rechtzeitig, wenn der Betriebsleiter am `ereignis` ausgeschieden ist? -/
+/-- @key 20001086/p12/abs1
+    § 12 Abs 1: Ist die Mitteilung vom `mitteilung` rechtzeitig, wenn der Betriebsleiter am `ereignis` ausgeschieden ist? -/
 def mitteilungRechtzeitig (ereignis mitteilung : Datum) : Wertung :=
   if Datum.lt ereignis fassungBeginn then .offen
   else if Datum.le mitteilung (Datum.plusTage ereignis 7) then .ja
@@ -236,7 +253,10 @@ structure OhneBetriebsleiter where
   verkuerzungsgrund : Wertung
   verkuerzterTag : Option Datum
 
-/-- § 12 Abs 2 bis 4: Darf am `stichtag` weiter ausgeübt werden? Nur nach § 12; ein `ja` sagt nichts über die übrigen
+/-- @key 20001086/p12/abs2
+    @key 20001086/p12/abs3
+    @key 20001086/p12/abs4
+    § 12 Abs 2 bis 4: Darf am `stichtag` weiter ausgeübt werden? Nur nach § 12; ein `ja` sagt nichts über die übrigen
     Voraussetzungen der Bewilligung. -/
 def weiterAusueben (b : OhneBetriebsleiter) (stichtag : Datum) : Wertung :=
   if Datum.lt b.ereignis fassungBeginn then .offen
@@ -323,7 +343,8 @@ inductive ZustellArt where
   | kundmachung
   deriving DecidableEq, Repr
 
-/-- § 32b: Gilt das Dokument am `stichtag` kraft Fiktion als zugestellt? `ausgangstag` ist die Übergabe an den Zustelldienst (Z 1)
+/-- @key 20001086/p32b
+    § 32b: Gilt das Dokument am `stichtag` kraft Fiktion als zugestellt? `ausgangstag` ist die Übergabe an den Zustelldienst (Z 1)
     bzw. die Kundmachung an der Amtstafel (Z 2). `nein` heißt nur, dass § 32b die Zustellung (noch) nicht bewirkt. Vor dem
     1. Mai 2023 `offen`. -/
 def zustellungFingiert (art : ZustellArt) (keineInlandAbgabestelle keinInlandBevollmaechtigter adresseBekannt : Wertung)
