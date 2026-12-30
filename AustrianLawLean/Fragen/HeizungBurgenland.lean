@@ -18,11 +18,11 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
 /-- **Sie haben im Burgenland eine Gastherme mit 20 kW. Muss sie alle drei Jahre überprüft werden?** Nein, alle vier Jahre genügen
 (§ 27 Abs 1 Bgld. HKG). -/
-theorem gastherme : einfachIntervall .gasfeuerung 20000 ⟨2027, 1, 1⟩ = some 4 := by decide
+theorem gastherme : einfachIntervall .gasfeuerung 20000 ⟨2027, 1, 1⟩ = .jahre 4 := by decide
 
 /-- **Sie heizen im Burgenland mit einem Holzkessel mit 30 kW. Reicht eine Überprüfung alle vier Jahre?** Nein, er muss alle zwei
 Jahre überprüft werden (§ 27 Abs 1 Bgld. HKG). -/
-theorem holzheizung : einfachIntervall .feuerung 30000 ⟨2027, 1, 1⟩ = some 2 := by decide
+theorem holzheizung : einfachIntervall .feuerung 30000 ⟨2027, 1, 1⟩ = .jahre 2 := by decide
 
 /-- **Ihre Heizung im Burgenland ist im Juni zur Überprüfung fällig. Dürfen Sie den Termin schon im April nehmen?** Ja. Sie haben
 drei Monate davor und einen Monat danach Zeit, ohne dass sich der nächste Termin verschiebt (§ 27 Abs 1 Bgld. HKG). -/
@@ -30,15 +30,15 @@ theorem frueher : einfachImFenster ⟨2027, 6, 15⟩ ⟨2027, 4, 1⟩ = .ja ∧ 
   decide +kernel
 
 /-- **Ihr Heizkessel im Burgenland mit 30 kW überschreitet die Abgaswerte und muss ausgetauscht werden. Kann die Frist länger als
-acht Wochen sein?** Ja. Wenn Wartung oder Reparatur nicht genügen und die Werte nur mäßig überschritten sind, kann die Behörde im
-Bescheid bis zu drei Jahre setzen (§ 32 Abs 5a Bgld. HKG). -/
-theorem erneuern : hoechstfrist ⟨.emissionen, 30000, false, .nein, .ja, 50, 10, .nein⟩ = .dreiJahre := by decide
+acht Wochen sein?** Ja, aber nicht von selbst: Zunächst gelten acht Wochen. Kommt es zu einem Bescheid der Behörde, kann sie bis zu
+drei Jahre setzen, wenn Wartung oder Reparatur nicht genügen und die Werte nur mäßig überschritten sind (§ 32 Abs 1 und 5a Bgld. HKG). -/
+theorem erneuern : hoechstfrist ⟨.emissionen, 30000, false, .nein, .ja, 50, 10, .nein, ⟨2027, 1, 4⟩⟩ = .dreiJahre := by decide
 
 /-- **Darf die Behörde Ihre Heizung im Burgenland mitten in der Heizsaison sperren, wenn keine Gefahr droht?** Nein. Solange die
 Heizsaison andauert, wird kein Benützungsverbot ausgesprochen (§ 32 Abs 6 Bgld. HKG). -/
-theorem winter : benuetzungsverbot false true false .ja = .aufgeschoben := by decide
+theorem winter : benuetzungsverbot false true false .ja ⟨2027, 1, 4⟩ = .aufgeschoben := by decide
 
-/-- **Sie haben im Burgenland eine neue Heizung einbauen lassen und sie erst nach zwei Monaten gemeldet. Droht eine Strafe?** Ja.
+/-- **Sie haben im Burgenland einen neuen Gaskessel einbauen lassen und ihn erst nach zwei Monaten gemeldet. Droht eine Strafe?** Ja.
 Die Meldung an den Rauchfangkehrer ist binnen vier Wochen nach Inbetriebnahme fällig (§ 23 Abs 2 und § 51 Abs 1 Z 19 Bgld. HKG). -/
 theorem spaete_meldung : meldungUebertretung ⟨2027, 3, 1⟩ (some ⟨2027, 5, 1⟩) ⟨2027, 6, 1⟩ = .ja := by decide +kernel
 

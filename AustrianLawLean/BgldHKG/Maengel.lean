@@ -18,7 +18,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Geltungsbeginn
 
-Modelliert ist die Fassung des Gesetzes LGBl. Nr. 70/2021, laut RIS seit 29. September 2021. Davor (`LBG40020921`) gab § 32 Abs 1 bei nicht durch Wartung oder Reparatur behebbaren Mängeln bis zu zwei Jahre (Erneuerung der Anlage oder eines wesentlichen Bauteils) bzw. fünf Jahre (bei Überschreitungen bis 100% und 20% **und** Erneuerung); Abs 2 bis 5 lauteten anders, es gab weder Abs 5a noch Abs 5b, und Abs 9 war gleich. Für Sachverhalte vor dem 29. September 2021 geben die Funktionen `offen` oder `none`.
+Modelliert ist die Fassung des Gesetzes LGBl. Nr. 70/2021, laut RIS seit 29. September 2021. Davor (`LBG40020921`) gab § 32 Abs 1 bei nicht durch Wartung oder Reparatur behebbaren Mängeln bis zu zwei Jahre (Erneuerung der Anlage oder eines wesentlichen Bauteils) bzw. fünf Jahre (bei Überschreitungen bis 100% und 20% **und** Erneuerung); Abs 3 bis 5 lauteten anders, Abs 2 und 9 waren gleich, es gab weder Abs 5a noch Abs 5b, und Abs 6 kannte keinen Aufschub in der Heizsaison. Funktionen mit einem Datum geben für Sachverhalte vor dem 29. September 2021 `offen` oder `none`; `nachfristZulaessig`, `gesetzteFristZulaessig` und `wiederinbetriebnahmeStehtNichtImWeg` haben keines.
 
 Die Unterbrechung und Verlängerung von Fristen im Frühjahr 2020 (COVID-19-VwBG, 1. COVID-19-JuBG) berührt keine dieser Regeln: Das Modell beantwortet keinen Sachverhalt vor dem 29. September 2021.
 
@@ -42,7 +42,7 @@ Am 30. Dezember 2026 abgefragt wie im Modul `Ueberpruefung`, dazu `ris.py judika
 
 ## Reichweite
 
-Das Gesetz erfasst Heizungsanlagen und Blockheizkraftwerke, die Räume (oder Räume und Warmwasser) beheizen (§ 2 Abs 2). Anlagen, die nach gewerbe-, abfall- oder elektrizitätsrechtlichen Vorschriften des Bundes genehmigt werden müssen, unterliegen nur dem Inverkehrbringen und der Überprüfung (§ 2 Abs 3). Beides setzt das Modell als gegeben voraus. Für mittelgroße Feuerungsanlagen (§ 3 Z 35: 1 MW bis unter 50 MW) gelten nach § 47 bei anderen Mängeln eine angemessene Frist statt der Fristen des § 32 (§ 47 Abs 1 bis 3: § 32 Abs 3, 4 und 6 bis 9 sinngemäß).
+Das Gesetz erfasst Heizungsanlagen und Blockheizkraftwerke, die Räume (oder Räume und Warmwasser) beheizen (§ 2 Abs 2). Anlagen, die nach gewerbe-, abfall- oder elektrizitätsrechtlichen Vorschriften des Bundes genehmigt werden müssen, unterliegen nur dem Inverkehrbringen und der Überprüfung (§ 2 Abs 3). Beides setzt das Modell als gegeben voraus. Für mittelgroße Feuerungsanlagen (§ 3 Z 35: 1 MW bis unter 50 MW) gelten nach § 47 bei anderen Mängeln eine angemessene Frist statt der Fristen des § 32 (§ 47 Abs 2: § 32 Abs 3, 4 und 6 bis 9 sinngemäß).
 
 ## Nicht modelliert
 
@@ -114,9 +114,10 @@ inductive Schritt where
   deriving DecidableEq, Repr
 
 /-- § 32 Abs 4 Z 1 bis 3. `fristGesetzt`: eine Frist nach Abs 1 wurde gesetzt (sonst im Fall der Verweigerung, Abs 1 Satz 3);
-`verweigert`: die Behebung wird ausdrücklich verweigert. Ohne gesetzte Frist und ohne Verweigerung liegt kein Fall des Abs 1 Satz 3
+`verweigert`: die Behebung wird ausdrücklich verweigert; `am`: Tag der Verständigung. Ohne gesetzte Frist und ohne Verweigerung liegt kein Fall des Abs 1 Satz 3
 vor und das Modell sagt `offen`. -/
-def ueberwachungsstelle (fristGesetzt verweigert : Bool) : Schritt :=
+def ueberwachungsstelle (fristGesetzt verweigert : Bool) (am : Datum) : Schritt :=
+  if Datum.lt am stichtag2021 then .offen else
   match fristGesetzt, verweigert with
   | true, false => .nachfristBisVierWochen
   | true, true => .behoerdeVerstaendigen
@@ -133,12 +134,14 @@ def behoerdenfristEnde (einlangen : Datum) (nachfristTage : Nat) : Option Datum 
   else some (einlangen.plusTage (84 - nachfristTage))
 
 /-- § 32 Abs 5a Satz 1: Muss die Behörde am `tag` die Behebung mit Bescheid auftragen?
-Für andere Mängel an mittelgroßen Feuerungsanlagen (1 MW bis unter 50 MW) gilt stattdessen § 47 Abs 3; dort `none` (`mittelgrossAndererMangel`). -/
-def bescheidFaellig (einlangen : Datum) (nachfristTage : Nat) (behoben verweigert : Bool) (tag : Datum)
-    (mittelgrossAndererMangel : Bool := false) : Option Wertung :=
-  if mittelgrossAndererMangel then none else
+Für andere Mängel an Feuerungsanlagen ab 1 MW gilt diese Regel nicht (bis unter 50 MW: § 47 Abs 3), dort `none`. Ob die Zwölfwochenfrist
+bei Grenzwertüberschreitungen ab 100 kW neben Abs 5b gilt, ist `offen`. `rechtzeitigBehoben`: innerhalb der Frist ordnungsgemäß behoben. -/
+def bescheidFaellig (mangel : Mangel) (brennW : Nat) (bhkw : Bool) (einlangen : Datum) (nachfristTage : Nat)
+    (rechtzeitigBehoben verweigert : Bool) (tag : Datum) : Option Wertung :=
+  if mangel = .sonstiger && !bhkw && 1000000 ≤ brennW then none else
   (behoerdenfristEnde einlangen nachfristTage).map fun ende =>
-    if behoben then .nein
+    if rechtzeitigBehoben then .nein
+    else if mangel != .sonstiger && 100000 ≤ brennW then .offen
     else match rechtzeitigMitOderOhneVerschiebung ende tag with
       | .ja => if verweigert then .offen else .nein
       | .nein => .ja
@@ -173,6 +176,8 @@ structure Umstaende where
   abgasverlustUeberschritten : Nat
   /-- Z 2 lit b: nachgewiesene, besonders berücksichtigungswürdige Gründe in der Person. -/
   besondereGruende : Wertung
+  /-- Tag des Bescheids. -/
+  am : Datum
   deriving DecidableEq, Repr
 
 /-- § 32 Abs 5a Z 1 und 2 mit Abs 5b: Wie lang darf die Frist höchstens sein? Ab 100 kW Brennstoffwärmeleistung gilt bei
@@ -180,7 +185,8 @@ structure Umstaende where
 Achtwochenfrist nur, wenn Wartung oder Reparatur nicht genügen und erneuert werden muss: auf höchstens drei Jahre, wenn die
 Überschreitungen in den Grenzen der lit a liegen **beide** oder lit b zutrifft, sonst auf höchstens ein Jahr. -/
 def hoechstfrist (u : Umstaende) : Hoechstfrist :=
-  if 100000 ≤ u.brennW && u.mangel = .emissionen then .soRasch
+  if Datum.lt u.am stichtag2021 then .offen
+  else if 100000 ≤ u.brennW && u.mangel = .emissionen then .soRasch
   else if 100000 ≤ u.brennW && u.mangel = .nurAbgasverlust then .offen
   else if u.mangel = .sonstiger && !u.bhkw && 1000000 ≤ u.brennW then
     (if u.brennW < 50000000 then .angemesseneFrist else .offen)
@@ -189,7 +195,8 @@ def hoechstfrist (u : Umstaende) : Hoechstfrist :=
     | .ja, _ => .achtWochen
     | _, .nein => .achtWochen
     | .nein, .ja =>
-      if (decide (u.emissionenUeberschritten ≤ 100) && decide (u.abgasverlustUeberschritten ≤ 20)) then .dreiJahre
+      if u.mangel = .sonstiger then (if u.besondereGruende = .ja then .dreiJahre else .offen)
+      else if (decide (u.emissionenUeberschritten ≤ 100) && decide (u.abgasverlustUeberschritten ≤ 20)) then .dreiJahre
       else match u.besondereGruende with
         | .ja => .dreiJahre
         | .nein => .einJahr
@@ -208,9 +215,12 @@ inductive Verbot where
   deriving DecidableEq, Repr
 
 /-- § 32 Abs 6: Benützungsverbot, wenn der Mangel nach Abs 5a nicht oder nicht ordnungsgemäß innerhalb der Frist beseitigt wurde;
-in der Heizsaison nur bei Gefahr in Verzug. -/
-def benuetzungsverbot (behoben fristAbgelaufen gefahrInVerzug : Bool) (heizsaison : Wertung) : Verbot :=
-  if behoben || !fristAbgelaufen then .keines
+in der Heizsaison nur bei Gefahr in Verzug. `rechtzeitigBehoben`: innerhalb der Frist ordnungsgemäß behoben. Läuft die Frist noch
+und besteht Gefahr in Verzug, kann die Behörde nach Abs 8 Z 2 verbieten (Ermessen): `offen`. -/
+def benuetzungsverbot (rechtzeitigBehoben fristAbgelaufen gefahrInVerzug : Bool) (heizsaison : Wertung) (am : Datum) : Verbot :=
+  if Datum.lt am stichtag2021 then .offen
+  else if rechtzeitigBehoben then .keines
+  else if !fristAbgelaufen then (if gefahrInVerzug then .offen else .keines)
   else if gefahrInVerzug then .auszusprechen
   else match heizsaison with
     | .ja => .aufgeschoben
@@ -256,12 +266,13 @@ example : gesetzteFristZulaessig (sanierungsfrist .emissionen 20000 false ⟨202
     gesetzteFristZulaessig (sanierungsfrist .emissionen 100000 false ⟨2027, 1, 4⟩) ⟨2027, 3, 1⟩ = none := by decide +kernel
 
 theorem bgldhkg_schritte :
-    ueberwachungsstelle true false = .nachfristBisVierWochen ∧ ueberwachungsstelle true true = .behoerdeVerstaendigen ∧
-    ueberwachungsstelle false true = .offen ∧ ueberwachungsstelle false false = .offen ∧
+    ueberwachungsstelle true false ⟨2027, 1, 4⟩ = .nachfristBisVierWochen ∧ ueberwachungsstelle true true ⟨2027, 1, 4⟩ = .behoerdeVerstaendigen ∧
+    ueberwachungsstelle false true ⟨2027, 1, 4⟩ = .offen ∧ ueberwachungsstelle false false ⟨2027, 1, 4⟩ = .offen ∧
+    ueberwachungsstelle true false ⟨2021, 9, 28⟩ = .offen ∧
     nachfristZulaessig 28 = true ∧ nachfristZulaessig 29 = false := by
   decide
 
-/-- Die Nachfrist zählt auf die zwölf Wochen: Ein Monat Nachfrist verkürzt die Frist der Behörde um 28 Tage. -/
+/-- Die Nachfrist zählt auf die zwölf Wochen: Vier Wochen Nachfrist verkürzt die Frist der Behörde um 28 Tage. -/
 theorem nachfrist_verkuerzt :
     behoerdenfristEnde ⟨2027, 1, 4⟩ 0 = some ⟨2027, 3, 29⟩ ∧
     behoerdenfristEnde ⟨2027, 1, 4⟩ 28 = some ⟨2027, 3, 1⟩ ∧
@@ -271,19 +282,20 @@ theorem nachfrist_verkuerzt :
 
 /-- Einlangen am 11. Jänner 2027 ohne Nachfrist: Die 84 Tage enden am 5. April. Am 5. April noch nicht, am 6. April muss der Bescheid. -/
 theorem bgldhkg_bescheid_grenze :
-    bescheidFaellig ⟨2027, 1, 11⟩ 0 false false ⟨2027, 4, 5⟩ = some .nein ∧
-    bescheidFaellig ⟨2027, 1, 11⟩ 0 false false ⟨2027, 4, 6⟩ = some .ja ∧
-    bescheidFaellig ⟨2027, 1, 11⟩ 0 false true ⟨2027, 4, 5⟩ = some .offen ∧
-    bescheidFaellig ⟨2027, 1, 11⟩ 0 true true ⟨2027, 4, 6⟩ = some .nein ∧
-    bescheidFaellig ⟨2027, 1, 11⟩ 0 false false ⟨2027, 4, 6⟩ true = none := by
+    bescheidFaellig .emissionen 20000 false ⟨2027, 1, 11⟩ 0 false false ⟨2027, 4, 5⟩ = some .nein ∧
+    bescheidFaellig .emissionen 20000 false ⟨2027, 1, 11⟩ 0 false false ⟨2027, 4, 6⟩ = some .ja ∧
+    bescheidFaellig .emissionen 20000 false ⟨2027, 1, 11⟩ 0 false true ⟨2027, 4, 5⟩ = some .offen ∧
+    bescheidFaellig .emissionen 20000 false ⟨2027, 1, 11⟩ 0 true true ⟨2027, 4, 6⟩ = some .nein ∧
+    bescheidFaellig .emissionen 100000 false ⟨2027, 1, 11⟩ 0 false false ⟨2027, 4, 6⟩ = some .offen ∧
+    bescheidFaellig .sonstiger 1000000 false ⟨2027, 1, 11⟩ 0 false false ⟨2027, 4, 6⟩ = none := by
   decide +kernel
 
 /-- Fällt das Ende auf den Ostermontag (29. März 2027), ist der Tag danach offen. -/
-example : bescheidFaellig ⟨2027, 1, 4⟩ 0 false false ⟨2027, 3, 30⟩ = some .offen ∧
-    bescheidFaellig ⟨2027, 1, 4⟩ 0 false false ⟨2027, 3, 31⟩ = some .ja := by decide +kernel
+example : bescheidFaellig .emissionen 20000 false ⟨2027, 1, 4⟩ 0 false false ⟨2027, 3, 30⟩ = some .offen ∧
+    bescheidFaellig .emissionen 20000 false ⟨2027, 1, 4⟩ 0 false false ⟨2027, 3, 31⟩ = some .ja := by decide +kernel
 
 /-- Gastherme mit 20 kW, Erneuerung nötig, Überschreitung innerhalb der Grenzen. -/
-def musterUmstaende : Umstaende := ⟨.emissionen, 20000, false, .nein, .ja, 100, 20, .nein⟩
+def musterUmstaende : Umstaende := ⟨.emissionen, 20000, false, .nein, .ja, 100, 20, .nein, ⟨2027, 1, 4⟩⟩
 
 /-- Die Verlängerung auf drei Jahre braucht beide Grenzen der lit a oder lit b. -/
 theorem hoechstfrist_grenzen :
@@ -300,6 +312,8 @@ theorem hoechstfrist_grenzen :
     hoechstfrist { musterUmstaende with brennW := 100000 } = .soRasch ∧
     hoechstfrist { musterUmstaende with brennW := 100000, mangel := .nurAbgasverlust } = .offen ∧
     hoechstfrist { musterUmstaende with brennW := 100000, mangel := .sonstiger } = .achtWochen ∧
+    hoechstfrist { musterUmstaende with mangel := .sonstiger } = .offen ∧
+    hoechstfrist { musterUmstaende with am := ⟨2021, 9, 28⟩ } = .offen ∧
     hoechstfrist { musterUmstaende with brennW := 1000000, mangel := .sonstiger } = .angemesseneFrist ∧
     hoechstfrist { musterUmstaende with brennW := 1000000, mangel := .sonstiger, bhkw := true } = .achtWochen ∧
     hoechstfrist { musterUmstaende with brennW := 50000000, mangel := .sonstiger } = .offen := by
@@ -307,16 +321,18 @@ theorem hoechstfrist_grenzen :
 
 /-- In der Heizsaison ohne Gefahr in Verzug wird kein Benützungsverbot ausgesprochen. -/
 theorem kein_verbot_in_der_heizsaison (behoben abgelaufen : Bool) :
-    benuetzungsverbot behoben abgelaufen false .ja ≠ .auszusprechen := by
+    benuetzungsverbot behoben abgelaufen false .ja ⟨2027, 1, 4⟩ ≠ .auszusprechen := by
   cases behoben <;> cases abgelaufen <;> decide
 
-example : benuetzungsverbot false true false .ja = .aufgeschoben := by decide
-example : benuetzungsverbot false true false .nein = .auszusprechen := by decide
-example : benuetzungsverbot false true false .offen = .offen := by decide
-example : benuetzungsverbot false true true .ja = .auszusprechen := by decide
-example : benuetzungsverbot true true true .nein = .keines := by decide
-example : benuetzungsverbot false false false .nein = .keines := by decide
-example : benuetzungsverbot false true false .ja ≠ .auszusprechen := kein_verbot_in_der_heizsaison false true
+example : benuetzungsverbot false true false .ja ⟨2027, 1, 4⟩ = .aufgeschoben := by decide
+example : benuetzungsverbot false true false .nein ⟨2027, 1, 4⟩ = .auszusprechen := by decide
+example : benuetzungsverbot false true false .offen ⟨2027, 1, 4⟩ = .offen := by decide
+example : benuetzungsverbot false true true .ja ⟨2027, 1, 4⟩ = .auszusprechen := by decide
+example : benuetzungsverbot true true true .nein ⟨2027, 1, 4⟩ = .keines := by decide
+example : benuetzungsverbot false false false .nein ⟨2027, 1, 4⟩ = .keines := by decide
+example : benuetzungsverbot false false true .nein ⟨2027, 1, 4⟩ = .offen := by decide
+example : benuetzungsverbot false true false .nein ⟨2021, 9, 28⟩ = .offen := by decide
+example : benuetzungsverbot false true false .ja ⟨2027, 1, 4⟩ ≠ .auszusprechen := kein_verbot_in_der_heizsaison false true
 
 theorem wiederinbetriebnahme :
     wiederinbetriebnahmeStehtNichtImWeg true false = false ∧ wiederinbetriebnahmeStehtNichtImWeg true true = true ∧
