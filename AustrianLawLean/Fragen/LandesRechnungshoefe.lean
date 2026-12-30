@@ -14,7 +14,8 @@ Keine Rechtsauskunft. Siehe README.
 namespace AustrianLawLean.Fragen.LandesRechnungshoefe
 
 /-- **Frage (Kärnten):** Der Leiter des Kärntner Landesrechnungshofs ist am 15. Juni 1961 geboren. Endet sein Amt mit dem 31. Dezember 2026,
-weil er 65 wird? **Antwort:** Ja, das Amt ist am 1. Jänner 2027 beendet; am 31. Dezember 2026 ist er noch im Amt (§ 3 Abs 6 lit a K-LRHG). -/
+weil er 65 wird? **Antwort:** Ja, mit Ablauf des 31. Dezember 2026 endet es wegen des Alters. An diesem Tag selbst hat die Altersgrenze es
+noch nicht beendet (§ 3 Abs 6 lit a K-LRHG). -/
 theorem frage_krnt_altersende :
     AustrianLawLean.KrntLRH.Pruefung.amtNachAlterBeendet ⟨1961, 6, 15⟩ ⟨2026, 12, 31⟩ = .nein ∧
       AustrianLawLean.KrntLRH.Pruefung.amtNachAlterBeendet ⟨1961, 6, 15⟩ ⟨2027, 1, 1⟩ = .ja := by
@@ -32,20 +33,20 @@ theorem frage_krnt_stellungnahme :
 Kärnten mit Gesamtkosten von 5 Millionen Euro von außergewöhnlicher finanzieller Bedeutung? **Antwort:** Ja. Die Schwelle von
 2 Promille (4 Millionen Euro) wird überschritten (§ 10 Abs 3 K-LRHG); ob weitere Merkmale des § 10 Abs 2 und 4 zutreffen, ist damit nicht gesagt. Bei genau 4 Millionen Euro ist es offen, weil der Text dort nichts sagt. -/
 theorem frage_krnt_grossvorhaben :
-    AustrianLawLean.KrntLRH.Pruefung.ausserordentlicheBedeutung 500000000 200000000000 ⟨2026, 12, 15⟩ = .ja ∧
-      AustrianLawLean.KrntLRH.Pruefung.ausserordentlicheBedeutung 400000000 200000000000 ⟨2026, 12, 15⟩ = .offen := by
+    AustrianLawLean.KrntLRH.Pruefung.ausserordentlicheBedeutung 500000000 200000000000 2026 = .ja ∧
+      AustrianLawLean.KrntLRH.Pruefung.ausserordentlicheBedeutung 400000000 200000000000 2026 = .offen := by
   decide +kernel
 
 /-- **Frage (Oberösterreich):** Ihre Gemeinde mit weniger als 10 000 Einwohnern erhält den vorläufigen Prüfbericht am 2. Februar 2026. Bis wann kann sie
-in Oberösterreich eine Stellungnahme abgeben? **Antwort:** Ja, bis Samstag, 2. Mai 2026 ist sie rechtzeitig, nach den drei Monaten des § 6 Abs 5
-Oö. Landesrechnungshofgesetz. Ob der Montag, 4. Mai 2026, noch zählt, ist offen; ab 5. Mai ist es zu spät. -/
+in Oberösterreich eine Stellungnahme abgeben? **Antwort:** Ja, Sie haben drei Monate: Bis Samstag, 2. Mai 2026, ist sie jedenfalls
+rechtzeitig (§ 6 Abs 5 Oö. Landesrechnungshofgesetz). Ob der Montag, 4. Mai 2026, noch zählt, ist offen; ab 5. Mai ist es zu spät. -/
 theorem frage_ooe_stellungnahme :
     AustrianLawLean.OoeLRH.Pruefung.stellungnahmeRechtzeitig ⟨2026, 2, 2⟩ ⟨2026, 5, 2⟩ true = .ja ∧
       AustrianLawLean.OoeLRH.Pruefung.stellungnahmeRechtzeitig ⟨2026, 2, 2⟩ ⟨2026, 5, 4⟩ true = .offen ∧
       AustrianLawLean.OoeLRH.Pruefung.stellungnahmeRechtzeitig ⟨2026, 2, 2⟩ ⟨2026, 5, 5⟩ true = .nein := by
   decide +kernel
 
-/-- **Frage (Oberösterreich):** Ein Landtagsklub in Oberösterreich hat am 15. Jänner 2026 ein Verlangen auf eine Sonderprüfung gestellt, der
+/-- **Frage (Oberösterreich):** Ein Landtagsklub in Oberösterreich mit weniger als einem Viertel der Abgeordneten hat am 15. Jänner 2026 ein Verlangen auf eine Sonderprüfung gestellt, der
 Landesrechnungshof hat noch keinen Bericht vorgelegt. Darf der Klub am 14. Juli 2026 einen weiteren Prüfauftrag stellen? **Antwort:** Nein.
 Am 15. Juli 2026 ist es offen, ab 16. Juli 2026 steht die Sperre nicht mehr entgegen (§ 4 Abs 8 Oö. Landesrechnungshofgesetz 2013). -/
 theorem frage_ooe_klub :
@@ -59,6 +60,7 @@ Amtsperiode am 31. März 2032 noch? **Antwort:** Ja, am 31. März 2032 läuft di
 (Zählweise), danach ist sie abgelaufen (§ 11 Abs 4 Oö. Landesrechnungshofgesetz 2013). -/
 theorem frage_ooe_direktor :
     AustrianLawLean.OoeLRH.Pruefung.direktorAmtsperiodeLaeuft ⟨2026, 4, 1⟩ ⟨2032, 3, 31⟩ = .ja ∧
+      AustrianLawLean.OoeLRH.Pruefung.direktorAmtsperiodeLaeuft ⟨2026, 4, 1⟩ ⟨2032, 4, 1⟩ = .offen ∧
       AustrianLawLean.OoeLRH.Pruefung.direktorAmtsperiodeLaeuft ⟨2026, 4, 1⟩ ⟨2032, 4, 2⟩ = .nein := by
   decide +kernel
 
