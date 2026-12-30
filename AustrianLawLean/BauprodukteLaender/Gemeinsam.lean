@@ -30,9 +30,19 @@ Annahme (Lesart): Die Verfallsbedingung wird als Wertung geführt. `sichergestel
 `sichergestellt = .nein` eröffnet ihn als Befugnis (das Wort „können“ ist eine Befugnis, keine Pflicht), `.offen` bleibt offen.
 Ob die Tat selbst vorliegt, ist eine Tatfrage und kommt als Eingabe, nicht aus dem Modell.
 
+Maßgeblicher Tag (`tatzeit` in den Modulen der Länder): Bei einem Dauerdelikt ist es der letzte Tag der Tat, sonst der Tag der
+Begehung; dauert ein Dauerdelikt noch an, der Tag, für den gefragt wird. Das Burgenland (§ 26 Abs 4) und die Steiermark (§ 23 Abs 4)
+erklären die Übertretungen zu Dauerdelikten, das Burgenland, soweit der rechtswidrige Zustand anhält; NÖ sagt dazu nichts, dort
+entscheidet der Aufrufer, ob die Tat ein Dauerdelikt ist. Die Ausnahme des § 1 Abs 2 VStG für ein zur Zeit der Entscheidung
+günstigeres Recht rechnet das Modell nicht.
+
 Zum Geltungsbeginn: Die Fassung jedes Gesetzes hat ihr eigenes Datum und steht im Kopf des Länder-Moduls. Nur `ergebnis`
 prüft das Datum; `verfall`, `zufluss` und `dauerdelikt` kennen es nicht. Sie sind für Taten vor dem Geltungsbeginn nicht
 anzuwenden (Annahme des Aufrufers).
+
+## Rechtsprechung
+
+* **VwGH 96/05/0107** (7. 3. 2000, VwSlg 15360 A/2000, ECLI:AT:VWGH:2000:1996050107.X05): »Für die Frage, wann die Zeit der Tat bzw Begehung der Tat bei einem fortgesetzten Delikt und Dauerdelikt war, ist das Tatende bzw der letzte Teilakt entscheidend« (zum VStG § 1 Abs 2; der Rechtssatz betrifft eine Wiener Bauordnung, nicht diese Gesetze).
 
 ## Nicht modelliert
 

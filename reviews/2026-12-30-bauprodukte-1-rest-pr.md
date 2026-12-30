@@ -61,6 +61,6 @@ Serienprodukte (Z 11, Z 12), ebenso „Eingabe“. Die Rechenergebnisse ändern 
 | 1 | behoben: Eingabe `gerichtlich` (Wertung) in allen drei `ergebnis`, Ausgänge `gerichtlichStrafbar` und `offen`; Kopftexte, Fragen und Sätze nachgezogen |
 | 2 | behoben: Docstrings auf die Lesart umgeschrieben; `verfall` antwortet für 26a ohne Sicherung jetzt `offen` |
 | 3 | behoben: Abschnitte Rechtsprechung nennen das Ergebnis der Abfragen |
-| 4 | Gegenlesart zum Dauerdelikt im Kopf genannt; Ergebnis bleibt `nichtGeregelt` |
+| 4 | behoben (Endkontrolle): Eingabe ist jetzt der maßgebliche Tag `tatzeit`, beim Dauerdelikt der letzte Tag der Tat (VwGH 96/05/0107); Kopftexte und die Frage zur Steiermark nachgezogen |
 | 5 | Prüfblatt berichtigt (§ 16a, § 16c, NÖ § 5: Eingabe) |
 | 6 | Zitatzeichen, ‚drei ältere Fassungen‘, Docstring zum Dauerdelikt und Befundzeile berichtigt; der Verweis in Bgld § 26 Abs 1 Z 15 steht als offene Frage im PR-Text |

@@ -22,8 +22,8 @@ Wortlaut (§ 24, Fassung `LNO40068028`):
   29 bezieht, kann für verfallen erklärt werden, wenn der Wirtschaftsakteur bzw. die Wirtschaftsakteurin nicht sicherstellt,
   dass dieses Bauprodukt nicht auf dem Markt bereitgestellt wird.“
 
-Annahmen: Die Tatzeit ist der Tag, an dem die Tat beginnt (Eingabe). Tat vor dem 29. 6. 2023, die danach andauert, ist
-`nichtGeregelt` (Lesart). Ob die gerichtliche Subsidiarität greift, ist eine Wertung der Eingabe `gerichtlich`; ob die Tat den
+Annahmen: Der maßgebliche Tag (`tatzeit`) ist der Tag der Tat, bei einem Dauerdelikt ihr letzter Tag (VwGH 96/05/0107, Wortlaut
+im Gemeinsamen Modul). Ob die Übertretung ein Dauerdelikt ist, sagt das Gesetz nicht; der Aufrufer gibt den Tag an. Ob die gerichtliche Subsidiarität greift, ist eine Wertung der Eingabe `gerichtlich`; ob die Tat den
 Tatbestand der Ziffer erfüllt, ist ebenfalls Eingabe und nicht geprüft.
 
 Die Ziffer 26a (Wasser für den menschlichen Gebrauch, § 13g) steht nach der Ziffer 26 und vor der Ziffer 27. Das Modell zählt
@@ -95,9 +95,9 @@ def verfallFaehig : Ziffer → Bool
   | .n k => decide ((1 ≤ k ∧ k ≤ 7) ∨ k = 10 ∨ (17 ≤ k ∧ k ≤ 20) ∨ k = 22 ∨ k = 23 ∨ (25 ≤ k ∧ k ≤ 29))
   | .z26a => true
 
-/-- Ergebnis für eine Tat, die am `tatbeginn` beginnt, Ziffer `z`. `gerichtlich` ist die Wertung des Abs 1 Eingang (Eingabe). -/
-def ergebnis (tatbeginn : Datum) (z : Ziffer) (gerichtlich : AustrianLawLean.Grundlagen.Wertung.Wertung) : Ergebnis :=
-  if Datum.lt tatbeginn inkraft then .nichtGeregelt
+/-- Ergebnis für eine Tat, deren maßgeblicher Tag `tatzeit` ist (siehe Kopf), Ziffer `z`. `gerichtlich` ist die Wertung des Abs 1 Eingang (Eingabe). -/
+def ergebnis (tatzeit : Datum) (z : Ziffer) (gerichtlich : AustrianLawLean.Grundlagen.Wertung.Wertung) : Ergebnis :=
+  if Datum.lt tatzeit inkraft then .nichtGeregelt
   else match rahmenZ z with
     | none => .nichtGeregelt
     | some r => match gerichtlich with

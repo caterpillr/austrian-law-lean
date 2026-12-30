@@ -70,6 +70,8 @@ gelungen. Dieses Modul zitiert keinen Rechtssatz.
 * § 10 Abs 2 Z 1 und 2 (Dokumentation an den Sicherheitsbeauftragten vorab und seine Stellungnahme).
 * § 8 Abs 1 verweist für die Wiedereröffnung auf „§ 10 Abs. 2“, obwohl die Verfahren nach §§ 7 und 8 heute in § 10 Abs 1
   stehen; dieser Verweis wird nicht ausgewertet.
+* Abweichungen von Nebenbestimmungen im Betrieb (§ 10 Abs 1): Ob auch sie wesentlich sein müssen, sagt der Satzbau nicht; für
+  den gemischten Fall antwortet das Modell `offen`.
 * Die Frage, ob eine Änderung wesentlich ist (Wertung), die Kriterien dafür.
 
 @nicht-modelliert 20004722/p10/abs3: Untersagung binnen acht Wochen: die Frist wirkt über die Vornahme (Abs 4), die Mitteilung und Kopie an die Einsatzdienste hat keine eigene Rechtsfolge

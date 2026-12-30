@@ -22,9 +22,9 @@ Wortlaut (§ 26, Fassung `LBG40026951`):
   für verfallen erklärt werden, wenn die Wirtschaftsakteurin oder der Wirtschaftsakteur nicht sicherstellt, dass diese
   Bauprodukte nicht auf dem Markt bereitgestellt werden.“
 
-Annahmen: Die Tatzeit ist der Tag, an dem die Tat beginnt (Eingabe). Eine Tat, die vor dem 26. 9. 2024 beginnt und danach
-andauert (Dauerdelikt, Abs 4), ist `nichtGeregelt` (Lesart), nicht die neue Fassung; Gegenlesart: Beim Dauerdelikt kommt es
-auf das Ende der Tat an (hier nicht an Rechtsprechung geprüft). Die Ziffer ist die Nummer des Abs 1;
+Annahmen: Der maßgebliche Tag (`tatzeit`) ist beim Dauerdelikt (Abs 4) der letzte Tag der Tat (VwGH 96/05/0107, Wortlaut im
+Gemeinsamen Modul). Eine Tat, die vor dem 26. 9. 2024 beginnt und danach noch andauert, fällt daher unter die modellierte
+Fassung; endet sie davor, ist sie `nichtGeregelt`. Die Ziffer ist die Nummer des Abs 1;
 andere Zahlen sind keine Tatbestände. Ob die Tat den Tatbestand der Ziffer erfüllt, ist eine Tatfrage (Eingabe, nicht geprüft).
 
 ## Rechtsprechung
@@ -81,10 +81,10 @@ def verfallFaehig (z : Nat) : Bool :=
 /-- Abs 5: Geldstrafen fließen dem Österreichischen Institut für Bautechnik zu. -/
 def zufluss : Zufluss := .institut
 
-/-- Ergebnis für eine Tat, die am `tatbeginn` beginnt, Ziffer `z`. Vor `inkraft` gibt es kein Modell (`nichtGeregelt`).
+/-- Ergebnis für eine Tat, deren maßgeblicher Tag `tatzeit` ist (beim Dauerdelikt der letzte Tag), Ziffer `z`. Vor `inkraft` gibt es kein Modell (`nichtGeregelt`).
     `gerichtlich`: bildet die Tat den Tatbestand einer gerichtlich strafbaren Handlung (§ 22 Abs 1 VStG)? -/
-def ergebnis (tatbeginn : Datum) (z : Nat) (gerichtlich : AustrianLawLean.Grundlagen.Wertung.Wertung) : Ergebnis :=
-  if Datum.lt tatbeginn inkraft then .nichtGeregelt
+def ergebnis (tatzeit : Datum) (z : Nat) (gerichtlich : AustrianLawLean.Grundlagen.Wertung.Wertung) : Ergebnis :=
+  if Datum.lt tatzeit inkraft then .nichtGeregelt
   else match rahmenZ z with
     | none => .nichtGeregelt
     | some r => match gerichtlich with

@@ -24,9 +24,10 @@ Wortlaut (§ 23, Fassung `LST40031078`):
   können für verfallen erklärt werden, wenn die Wirtschaftsakteurin/der Wirtschaftsakteur nicht sicherstellt, dass diese
   Bauprodukte nicht auf dem Markt bereitgestellt werden.“
 
-Annahmen: Die Tatzeit ist der Tag, an dem die Tat beginnt (Eingabe). Tat vor dem 15. 7. 2023, die danach andauert, ist
-`nichtGeregelt` (Lesart; Gegenlesart: Beim Dauerdelikt kommt es auf das Ende der Tat an, hier nicht an Rechtsprechung geprüft). Die Ziffer ist die Nummer des Abs 1 (1 bis 31). Ob die Tat den Tatbestand der Ziffer erfüllt,
-ist eine Tatfrage (Eingabe, nicht geprüft).
+Annahmen: Der maßgebliche Tag (`tatzeit`) ist der letzte Tag der Tat, weil alle Übertretungen Dauerdelikte sind (Abs 4;
+VwGH 96/05/0107, Wortlaut im Gemeinsamen Modul). Eine Tat, die vor dem 15. 7. 2023 beginnt und danach noch andauert, fällt daher
+unter die modellierte Fassung; endet sie davor, ist sie `nichtGeregelt`. Die Ziffer ist die Nummer des Abs 1 (1 bis 31). Ob die
+Tat den Tatbestand der Ziffer erfüllt, ist eine Tatfrage (Eingabe, nicht geprüft).
 
 ## Rechtsprechung
 
@@ -87,10 +88,10 @@ def zufluss (z : Nat) : Option Zufluss :=
 def verfallFaehig (z : Nat) : Bool :=
   decide ((1 ≤ z ∧ z ≤ 7) ∨ (17 ≤ z ∧ z ≤ 20) ∨ z = 22 ∨ z = 23 ∨ (25 ≤ z ∧ z ≤ 29))
 
-/-- Ergebnis für eine Tat, die am `tatbeginn` beginnt, Ziffer `z`. Vor `inkraft` gibt es kein Modell (`nichtGeregelt`).
+/-- Ergebnis für eine Tat, deren letzter Tag `tatzeit` ist, Ziffer `z`. Vor `inkraft` gibt es kein Modell (`nichtGeregelt`).
     `gerichtlich`: bildet die Tat den Tatbestand einer gerichtlich strafbaren Handlung (§ 22 Abs 1 VStG)? -/
-def ergebnis (tatbeginn : Datum) (z : Nat) (gerichtlich : AustrianLawLean.Grundlagen.Wertung.Wertung) : Ergebnis :=
-  if Datum.lt tatbeginn inkraft then .nichtGeregelt
+def ergebnis (tatzeit : Datum) (z : Nat) (gerichtlich : AustrianLawLean.Grundlagen.Wertung.Wertung) : Ergebnis :=
+  if Datum.lt tatzeit inkraft then .nichtGeregelt
   else match rahmenZ z with
     | none => .nichtGeregelt
     | some r => match gerichtlich with
