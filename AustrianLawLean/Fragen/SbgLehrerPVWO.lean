@@ -32,11 +32,11 @@ set_option maxRecDepth 100000 in
 theorem frage_frist_karfreitag : fristende ⟨2027, 3, 26⟩ = some ⟨2027, 3, 30⟩ := by
   decide
 
-/-- **Frage:** Bei einer Wahl zur Salzburger Lehrer-Personalvertretung haben zwei Listen gleich viele Stimmen bekommen, und nur ein Sitz ist noch frei. Wer bekommt ihn?
-**Antwort:** Das Los entscheidet (§ 25 Abs 1 lit c der Wahlordnung). Das Modell zeigt, dass es in so einem Fall mehr Mandate als Sitze gibt
-(`gleichstand_beispiel`); wie das Los gezogen wird, regelt der Text nicht und das Modell auch nicht. -/
-theorem sbg_frage_gleichstand : istWahlzahl [400, 200, 200] 3 200 1 = true ∧
-    mandate 400 200 1 + mandate 200 200 1 + mandate 200 200 1 = 4 := by
+/-- **Frage:** Bei einer Wahl der Salzburger Lehrer-Personalvertretung sind drei Sitze zu vergeben. Liste A hat 400 Stimmen, die Listen B und C je 200.
+Wer bekommt den dritten Sitz?
+**Antwort:** Das Los entscheidet unter den gleich guten Ansprüchen (§ 25 Abs 1 lit c der Wahlordnung). Nach dem Modell gibt es vier Quotienten mit
+Wahlzahl 200 oder mehr und einen darüber (`sbg_frage_gleichstand`); wie das Los gezogen wird, regelt der Text nicht. -/
+theorem sbg_frage_gleichstand : anzahlQuotienten [400, 200, 200] 3 200 1 false = 4 ∧ anzahlQuotienten [400, 200, 200] 3 200 1 true = 1 := by
   decide
 
 end AustrianLawLean.Fragen.SbgLehrerPVWO
