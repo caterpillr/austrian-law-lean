@@ -138,6 +138,9 @@
       "hash_stand": "2026-12-30",
       "dateien": [
         "AustrianLawLean/NoeMSchLG/Arbeitszeit.lean"
+      ],
+      "historisch": [
+        "LNO40003720"
       ]
     },
     {
@@ -194,6 +197,9 @@
       "hash_stand": "2026-12-30",
       "dateien": [
         "AustrianLawLean/NoeMSchLG/Karenz.lean"
+      ],
+      "historisch": [
+        "LNO40003734"
       ]
     },
     {
@@ -208,6 +214,9 @@
       "hash_stand": "2026-12-30",
       "dateien": [
         "AustrianLawLean/NoeMSchLG/Karenz.lean"
+      ],
+      "historisch": [
+        "LNO40003735"
       ]
     },
     {
@@ -222,6 +231,9 @@
       "hash_stand": "2026-12-30",
       "dateien": [
         "AustrianLawLean/NoeMSchLG/Karenz.lean"
+      ],
+      "historisch": [
+        "LNO40003739"
       ]
     },
     {
@@ -236,6 +248,9 @@
       "hash_stand": "2026-12-30",
       "dateien": [
         "AustrianLawLean/NoeMSchLG/Teilzeit.lean"
+      ],
+      "historisch": [
+        "LNO40003738"
       ]
     }
   ]

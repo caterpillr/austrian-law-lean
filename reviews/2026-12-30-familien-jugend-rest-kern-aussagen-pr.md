@@ -47,3 +47,9 @@ Keine Voraussetzung eines Satzes ist unerfüllbar. Keine `Wertung` wird still au
 12. `frage_fjr_bgld_jfg_dreissig`: „Ob der Tag des 30. Geburtstags noch dazugehört“ ist zu eng; offen ist nach dem Modell das
     ganze Jahr ab diesem Tag.
 13. `frage_fjr_wien_sechzehn`: Der Satz über „die anderen Kinder“ wird nicht gerechnet (harmlos, sonst streichen).
+
+## Erledigung
+
+1 (Insolvenzfrage) behoben: die Frage zeigt beide Fälle. 2: neue Sätze `wrTBG_ausschluss_schlaegt_offen` und `jfg_vorsitz_nur_bei_gleichstand`;
+entfaltende Sätze als ausgewiesen gekennzeichnet (Vorarlberg hat nur solche). 3 behoben. 4 bis 6: Befunde eingeschränkt, keine neuen Sätze
+zu den Lesarten. 7 und 8 behoben (siehe das andere Review). Klasse 3: offen.

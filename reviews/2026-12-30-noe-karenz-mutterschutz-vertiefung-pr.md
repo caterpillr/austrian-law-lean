@@ -72,3 +72,17 @@ Klasse 1: falsches Ergebnis; 2: irreführend oder überzogen; 3: kleiner. MSchLG
 Nachtarbeit (20, 22, 6 Uhr, elf Stunden, „kein anderer“), Ausnahmen des § 6, § 7, Stillzeitschwellen; Altersgrenzen 18 Monate und
 7 Jahre; 29. Februar und Monatsletzte bei `fristEnde`; § 15a Abs 2 und § 15b Abs 1 und 2; VKUG § 11 Abs 2 bis 4 und 6; Schutzfristen
 der Teilzeit; Vorfassungen der §§ 15c, 15d, 15f bis 15h und VKUG §§ 8, 12, 13 (Unterschiede wie im Kopf beschrieben).
+
+## Erledigung
+
+| Befund | Erledigung |
+|---|---|
+| 1 `verhinderungsAnspruch` ohne „unvorhersehbar und unabwendbar“ | Eigene Wertung `unvorhersehbarUnabwendbar`, mit `nichtBlossKurz` verbunden; Beispiele und Fragen angepasst. |
+| 2 Ruhezeit nach Sonntag, der Feiertag ist | `ruheErfuellt` hat `warSonntag` und `warFeiertag`; 36 Stunden, sobald Sonntagsarbeit vorliegt. |
+| 3 `meldungNachVater` nach Verbotsende am freien Tag | `offen` bis zum nächsten Werktag, mit Beispiel. Die gleiche Stelle in der bestehenden `NOeVKG.Karenzurlaub.meldungNachMutter` ist nicht geändert (offen). |
+| 4 bis 6 Fragen Dienstreise, gleichzeitig, Teilzeit des Vaters | Fragen und Antworten nennen die Annahmen; die Dienstreise hängt an der Wertung zur Unabwendbarkeit. |
+| 7 Kopf „Geltungsbeginn“ | `spaetereKarenzMutterBis` genannt. |
+| 8, 9 `schutzZwischenTeilen`, Sechs-Monats-Karenz bei Adoption | Nicht geändert (Klasse 3, offen). |
+| 10 § 15e | Unter „Nicht modelliert“ berichtigt: Abs 4 beendet die Karenz bei Wegfall des Haushalts. |
+
+Die Korrekturen sind nicht nochmals unabhängig geprüft.

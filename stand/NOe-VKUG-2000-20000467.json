@@ -142,6 +142,9 @@
       "hash_stand": "2026-12-30",
       "dateien": [
         "AustrianLawLean/NOeVKG/Teilzeit.lean"
+      ],
+      "historisch": [
+        "LNO40003192"
       ]
     },
     {
@@ -170,6 +173,9 @@
       "hash_stand": "2026-12-30",
       "dateien": [
         "AustrianLawLean/NOeVKG/Teilzeit.lean"
+      ],
+      "historisch": [
+        "LNO40003196"
       ]
     },
     {
@@ -184,6 +190,9 @@
       "hash_stand": "2026-12-30",
       "dateien": [
         "AustrianLawLean/NOeVKG/Teilzeit.lean"
+      ],
+      "historisch": [
+        "LNO40003197"
       ]
     }
   ]

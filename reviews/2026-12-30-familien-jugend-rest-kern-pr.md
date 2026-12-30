@@ -97,3 +97,17 @@ Die Antwort gilt für jede Tat ab 2002, der Satz zeigt nur `tat = 1. 1. 2002`. V
 Die Abweichungen zum ersten Review: F1 und F2 waren dort nicht (F1 nur die Formulierung) bzw. anders (F2: Zählung beider Tage)
 behandelt. Die Fragen nennen das Land. Die Geltungsbeginne stimmen mit den Modulköpfen und, soweit dort genannt, mit den
 Schlussbestimmungen überein. Ergebnis: 2 Befunde der Klasse 1, 4 der Klasse 2, 3 Sammelpunkte der Klasse 3.
+
+## Erledigung
+
+| Befund | Erledigung |
+|---|---|
+| F1 Bgld. Altersgrenze mit 29 | Bis 28 `ja`, 29 und 30 `offen`, ab 31 `nein`; Fragen (28 Jahre, 30. Geburtstag) und Befund angepasst. |
+| F2 `anzeigepflicht` am geklemmten Monatsende | Fehlt der Tag im Zielmonat, muss `ende` danach liegen; Beispiel 31. 12. bis 28. 2. |
+| F3 § 4 Abs 1 nur ein Satz | Docstring und Kopf: `false` meint nur den Grund der Beendigung. |
+| F4 Sprachstand am Samstag | Frage auf den 31. Oktober gestellt; Verschiebung im Kopf als nicht gerechnet genannt. |
+| F5 letzte Feststellung vor Schuleintritt | Im Befund als nicht gerechnet genannt. |
+| F6 `vbg_vorrang_nie_nein` als Schlüsselsatz | Aus der Modultabelle genommen und als ausgewiesen gekennzeichnet. |
+| Klasse 3 Satznummern § 5 Abs 9 | Berichtigt. Die übrigen Punkte der Klasse 3 (gemeinsame Eingabe für Z 3 und Z 4, Insolvenzdatei, `beschluss 0 0`) sind offen. |
+
+Die Korrekturen sind nicht nochmals unabhängig geprüft.
