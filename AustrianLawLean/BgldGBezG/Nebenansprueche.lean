@@ -39,7 +39,10 @@ Die Fristen dieses Moduls (§ 25b Abs 1, § 24) sind keine Fristen eines Verwalt
 * **§ 25b Abs 1:** Wem die Erklärung abzugeben ist und ob das Wochenende das Ende verschiebt, sagt der Text nicht. Zwischen
   dem rechnerischen Ende und dem nach § 33 Abs 2 AVG verschobenen ist die Rechtzeitigkeit offen.
 * **§ 25b Abs 2 Satz 2:** Übersteigen die Einkünfte die Schranke, ist die hauptberufliche Ausübung unzulässig. Was dann gebührt,
-  sagt der Text nicht: offen. Die Höhe der Schranke (Einkünfte geringfügig Beschäftigter) ist eine Eingabe.
+  sagt der Text nicht: offen. Gegenlesart: Abs 3 nennt die Einkünfte nicht, also gebührte nach dem Wortlaut des Abs 2 Satz 1
+  der Zuschlag trotzdem. Die Höhe der Schranke (Einkünfte geringfügig Beschäftigter) ist eine Eingabe.
+* **§ 25c Abs 1:** ‚Bürgermeisterinnen oder Bürgermeister gemäß § 25b‘ wird als hauptberuflich Tätige gelesen
+  (`FortzahlungLage.nach25b`); § 25b regelt auch Nebenberufliche.
 * **§ 25c Abs 1:** ‚Unter anteilsmäßiger Berücksichtigung der Sonderzahlungen‘ wird als Aufschlag von einem Sechstel gelesen
   (die Sonderzahlung ist nach § 4 ein Sechstel der Bezüge); die 75 % werden darauf gerechnet, die Einkünfte danach abgezogen,
   und der Betrag sinkt nie unter null (Lesart).
@@ -60,15 +63,25 @@ Keine.
 
 ## Befunde
 
-* In einem Monat mit 31 Tagen gibt das Ausscheiden am 30. den vollen Bezug: 30 Tage sind 30 Dreißigstel
+* Zum Beispiel im Juli (31 Tage) gibt das Ausscheiden am 30. den vollen Bezug: 30 Tage sind 30 Dreißigstel
   (`dreissigTage_voll`).
-* In einem Monat mit 28 Tagen verliert, wer am 27. ausscheidet, drei Dreißigstel, obwohl nur ein Tag fehlt
+* Zum Beispiel im Februar 2027 (28 Tage) verliert, wer am 27. ausscheidet, drei Dreißigstel, obwohl nur ein Tag fehlt
   (`februar_einTag_dreiDreissigstel`).
 
 ## Nicht modelliert
 
-* § 5 Abs 1 und 3 Satz 1: Fälligkeit am Monatsanfang (Tag nicht bestimmt) und unbare Überweisung.
-* § 25b Abs 1 Sätze 2 und 3, Abs 2 Satz 3: Geltung für die Funktionsperiode und Vorlage von Unterlagen.
+* § 5 Abs 1 Satz 1 und Abs 3 Satz 1: Fälligkeit am Monatsanfang (Tag nicht bestimmt) und unbare Überweisung.
+  @nicht-modelliert 10000510/p5/abs1/satz1: Der Auszahlungstag am Monatsanfang ist nicht bestimmt.
+  @nicht-modelliert 10000510/p5/abs3/satz1: Unbare Überweisung ist eine Pflicht ohne Rechnung.
+* § 24: Die Reisepauschalien ruhen ebenso und gehen ebenso auf den Stellvertreter über; ihre Höhe setzt der Gemeinderat fest.
+* §§ 9, 14 bis 16, 20, 21 Satz 2: Die Bemessungsumstände (Arbeitsbelastung, Verdienstentgang, Einwohnerzahl) sind Ermessen.
+  @nicht-modelliert 10000510/p9/satz2: Ermessenskriterien.
+  @nicht-modelliert 10000510/p14/satz2: Ermessenskriterien.
+  @nicht-modelliert 10000510/p15/satz2: Ermessenskriterien.
+  @nicht-modelliert 10000510/p16/satz2: Ermessenskriterien.
+  @nicht-modelliert 10000510/p20/satz2: Ermessenskriterien.
+  @nicht-modelliert 10000510/p21/satz2: Ermessenskriterien.
+* § 25b Abs 1 Satz 2, Abs 2 Satz 3: Geltung für die Funktionsperiode und Vorlage von Unterlagen.
 * § 25c Abs 6: entsprechende Anwendung der übrigen Bestimmungen.
 
 ## Geltungsbeginn
@@ -145,7 +158,7 @@ example : hoechsterBezug [11104, 3570] = some 11104 ∧ hoechsterBezug [3570, 11
 /-! ## § 5: Auszahlung -/
 
 /-- § 5 Abs 3: Der Nettobetrag wird auf volle 10 Cent gerundet; Reste unter 5 Cent fallen weg, ab 5 Cent wird aufgerundet.
-@key 10000510/p5/abs3 -/
+@key 10000510/p5/abs3/satz2 -/
 def nettoGerundet (cent : Nat) : Nat := (cent + 5) / 10 * 10
 
 /-- Beispiel: 1 234,54 Euro werden 1 234,50 Euro, 1 234,55 Euro werden 1 234,60 Euro. -/
@@ -171,7 +184,7 @@ def sonderzahlungStichtag (jahr : Nat) : Nat → Option Datum
 /-- § 5 Abs 1 Satz 2 und Abs 2: der Tag der Sonderzahlung. Ist der Stichtag kein Arbeitstag, ist es der vorhergehende
 Arbeitstag, nach beiden Lesarten des Arbeitstags. Vor 2002 (Beginn der Fassung) `none`.
 @key 10000510/p5/abs2
-@key 10000510/p5/abs1 -/
+@key 10000510/p5/abs1/satz2 -/
 def sonderzahlungTag (k : Fristkalender) (jahr quartal : Nat) : Option Ende :=
   if jahr < 2002 then none else
   (sonderzahlungStichtag jahr quartal).map fun d =>
@@ -187,17 +200,17 @@ example : sonderzahlungTag kalender2026 2026 1 =
 /-! ## § 24: Verhinderung -/
 
 /-- § 24 Satz 1: Ruhen die Bezüge am Tag `tag`, wenn die Verhinderung am `beginn` anfing und ohne Unterbrechung dauert?
-`tag` vor dem Tag zwei Monate später: nein; danach: ja; an diesem Tag offen. Verhinderungen, die vor 2000 begannen, sind offen.
+`tag` vor dem Tag zwei Monate später: nein; danach: ja; an diesem Tag offen. Verhinderungen, die vor Juli 1998 begannen, sind offen.
 @key 10000510/p24/satz1 -/
 def bezuegeRuhen (beginn tag : Datum) : Wertung :=
-  if Datum.lt beginn ⟨2000, 1, 1⟩ then .offen
+  if Datum.lt beginn ⟨1998, 7, 1⟩ then .offen
   else if Datum.lt tag (beginn.plusMonate 2) then .nein
   else if Datum.lt (beginn.plusMonate 2) tag then .ja
   else .offen
 
 /-- Beispiel: Verhinderung ab 10. März 2026. Am 9. Mai ruht nichts, am 10. Mai offen, ab 11. Mai ruhen die Bezüge. -/
 example : bezuegeRuhen ⟨2026, 3, 10⟩ ⟨2026, 5, 9⟩ = .nein ∧ bezuegeRuhen ⟨2026, 3, 10⟩ ⟨2026, 5, 10⟩ = .offen ∧
-    bezuegeRuhen ⟨2026, 3, 10⟩ ⟨2026, 5, 11⟩ = .ja ∧ bezuegeRuhen ⟨1999, 6, 1⟩ ⟨1999, 12, 1⟩ = .offen := by
+    bezuegeRuhen ⟨2026, 3, 10⟩ ⟨2026, 5, 11⟩ = .ja ∧ bezuegeRuhen ⟨1998, 6, 1⟩ ⟨1998, 12, 1⟩ = .offen := by
   decide +kernel
 
 /-- § 24 Satz 2: Während des Ruhens gebührt dem Stellvertreter des Bürgermeisters für die Dauer der Vertretung anstelle seiner
@@ -269,7 +282,7 @@ def zuschlag (e : Erklaerung) (mandat einkuenfteUeber : Wertung) : Zuschlag :=
       | .ja => .offen
       | .offen => .offen
 
-/-- § 25b Abs 2: Der erhöhte Bezug gebührt genau dann, wenn hauptberuflich erklärt ist, kein Mandatsbezug besteht und die
+/-- § 25b Abs 2: Im Modell ist der erhöhte Bezug sicher genau dann, wenn hauptberuflich erklärt ist, kein Mandatsbezug besteht und die
 Einkünfte die Schranke nicht übersteigen. -/
 theorem zuschlag_erhoeht_gdw (e : Erklaerung) (m u : Wertung) :
     zuschlag e m u = .erhoeht ↔ e = .hauptberuflich ∧ m = .nein ∧ u = .nein := by
@@ -353,17 +366,19 @@ example : fortzahlungAnspruch musterFortzahlung = .ja ∧
     fortzahlungAnspruch { musterFortzahlung with keineFortsetzung := .offen } = .offen := by decide
 
 /-- § 25c Abs 1 und 1a: monatliche Fortzahlung in Cent: 75 % des Bezugs samt anteiliger Sonderzahlung, abzüglich ein Zwölftel der
-Einkünfte nach § 2 Abs 3 Z 5 bis 7 EStG, mindestens null.
+Einkünfte nach § 2 Abs 3 Z 5 bis 7 EStG, mindestens null. Ein Verlust (negative Einkünfte) erhöht den Betrag nicht: Abs 1a ordnet nur einen Abzug an.
 @key 10000510/p25c/abs1
 @key 10000510/p25c/abs1a -/
 def fortzahlungCent (monatsbezug jahresEinkuenfte : Rat) : Rat :=
   let brutto := monatsbezug * 7 / 6 * 3 / 4
-  if jahresEinkuenfte / 12 ≤ brutto then brutto - jahresEinkuenfte / 12 else 0
+  let abzug := if jahresEinkuenfte ≤ 0 then 0 else jahresEinkuenfte / 12
+  if abzug ≤ brutto then brutto - abzug else 0
 
 /-- Beispiel: Bezug 34 700 Cent ergibt 30 362,5 Cent; ohne die Sonderzahlung wären es 26 025. Mit 120 000 Cent Jahreseinkünften
 bleiben 20 362,5 Cent, bei sehr hohen Einkünften nichts. -/
 example : fortzahlungCent 34700 0 = 242900 / 8 ∧ fortzahlungCent 34700 120000 = 162900 / 8 ∧
-    fortzahlungCent 34700 1000000 = 0 ∧ (34700 : Rat) * 3 / 4 = 26025 := by decide +kernel
+    fortzahlungCent 34700 1000000 = 0 ∧
+    fortzahlungCent 34700 (-12000) = 242900 / 8 ∧ (34700 : Rat) * 3 / 4 = 26025 := by decide +kernel
 
 /-- § 25c Abs 3: höchstens 6 Monate, wenn nach § 2 Unvereinbarkeits- und Transparenz-Gesetz kein anderer Beruf ausgeübt werden
 durfte, sonst höchstens 3. `none`, wenn das offen ist.
@@ -433,12 +448,12 @@ inductive Ermessensbezug
   deriving DecidableEq, Repr
 
 /-- Die Obergrenze in Hundertstelprozent des Bürgermeisterbezugs: § 9 10 %, § 14 17 %, § 15 4 %, § 16 20 %, § 20 13 %, § 21 2 %.
-@key 10000510/p9
-@key 10000510/p14
-@key 10000510/p15
-@key 10000510/p16
-@key 10000510/p20
-@key 10000510/p21 -/
+@key 10000510/p9/satz1
+@key 10000510/p14/satz1
+@key 10000510/p15/satz1
+@key 10000510/p16/satz1
+@key 10000510/p20/satz1
+@key 10000510/p21/satz1 -/
 def obergrenzeProzent : Ermessensbezug → Nat
   | .besondereBgo => 1000
   | .besondereEisenstadt => 1700
@@ -470,8 +485,8 @@ example : grenzurteil .besondereBgo 100000 10000 = .grenzeEingehalten ∧
     grenzurteil .sonstigeRust 100000 2001 = .ueberschreitet := by decide +kernel
 
 /-- §§ 15 und 21: Der Bezug der sonstigen Gemeinderatsmitglieder ist ein „einheitlicher“: Alle bekommen denselben Betrag.
-@key 10000510/p15
-@key 10000510/p21 -/
+@key 10000510/p15/satz1
+@key 10000510/p21/satz1 -/
 def einheitlich (betraege : List Rat) : Bool :=
   match betraege with
   | [] => true

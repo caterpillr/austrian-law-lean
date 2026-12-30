@@ -21,7 +21,10 @@ Wörtlich (§ 29 Z 1): „verringern sich die ihm nach den §§ 3 und 6, 11 oder
 
 * **Beitragsgrundlage (§ 26 Abs 1 Satz 2):** Die §§ 45 und 54 ASVG begrenzen sie. Die monatliche Höchstbeitragsgrundlage ist eine
   Eingabe; die Sonderzahlung wird schon gekappt eingegeben (die Jahresgrenze des § 54 ASVG prüft das Modell nicht).
+  § 31 Abs 1 Z 2 verweist auf das ASVG in der Fassung BGBl. I Nr. 187/2013 und der Kundmachung BGBl. II Nr. 434/2013.
 * **§ 26 Abs 1a:** Vor 1955 Geborene haben 12,55 % (Abs 1), ab 1985 Geborene 10,35 %.
+* **§ 26 Abs 2:** Die Zahlungsfristen des § 27 Abs 4 gelten nur, wo ein Anrechnungsbetrag zu leisten ist (nicht bei
+  pensionsversicherungsfreiem Dienstverhältnis).
 * **§ 27 Abs 4:** Ob ein Wochenende das Ende verschiebt, sagt der Text nicht. Zwischen dem rechnerischen Ende und dem nach § 33
   Abs 2 AVG verschobenen ist die Rechtzeitigkeit offen.
 * Alle Beitragsfunktionen antworten nur für Kalendermonate ab Jänner 2013. Für frühere Monate ordnet § 35 Abs 1 für den
@@ -52,7 +55,9 @@ Keine.
 Die Zahlungsfristen des § 27 Abs 4 sind keine Fristen eines Verwaltungsverfahrens; die Hemmung des Frühjahrs 2020
 (COVID-19-Gesetze für Verfahren) wird nicht angewandt.
 
-§§ 26 und 27 in der hier verwendeten Fassung seit 1. Jänner 2013 (LGBl. Nr. 8/2013, § 33 Abs 3 Z 2), § 29 seit 1. Juli 1998.
+§ 26 Abs 1a und 2 und § 27 Abs 3 in der hier verwendeten Fassung seit 1. Jänner 2013 (LGBl. Nr. 8/2013, § 33 Abs 3 Z 2);
+§ 27 Abs 1, 2 und 4 nach § 33 Abs 3 Z 1 schon seit 1. Juli 2012. Die hier verwendeten Dokumente der §§ 26 und 27 gelten im RIS
+seit 1. Jänner 2013; das zweite Halbjahr 2012 ist nicht modelliert (offen). § 29 seit 1. Juli 1998.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -192,16 +197,19 @@ keiner (0).
 @key 10000510/p27/abs3
 @key 10000510/p26/abs2 -/
 def anrechnungsbetrag (stichtag : Datum) (geburtsjahr : Nat) (beitrag1175 pvFrei : Wertung) (grundlage : Rat) : Option Rat :=
-  match pvFrei with
-  | .ja => some 0
-  | .offen => none
-  | .nein => (anrechnungssatz stichtag geburtsjahr beitrag1175).map fun s => grundlage * (s : Rat) / 10000
+  if abJaenner2013 stichtag then
+    match pvFrei with
+    | .ja => some 0
+    | .offen => none
+    | .nein => (anrechnungssatz stichtag geburtsjahr beitrag1175).map fun s => grundlage * (s : Rat) / 10000
+  else none
 
 /-- Beispiel: Grundlage 100 000 Cent: 22 800 bzw. 23 600 Cent. -/
 example : anrechnungsbetrag ⟨2026, 3, 1⟩ 1970 .nein .nein 100000 = some 22800 ∧
     anrechnungsbetrag ⟨2026, 3, 1⟩ 1950 .nein .nein 100000 = some 23600 ∧
     anrechnungsbetrag ⟨2026, 3, 1⟩ 1970 .nein .ja 100000 = some 0 ∧
-    anrechnungsbetrag ⟨2026, 3, 1⟩ 1970 .nein .offen 100000 = none := by decide +kernel
+    anrechnungsbetrag ⟨2026, 3, 1⟩ 1970 .nein .offen 100000 = none ∧
+    anrechnungsbetrag ⟨2012, 12, 1⟩ 1970 .nein .ja 100000 = none := by decide +kernel
 
 /-- § 27 Abs 1 und 2: an welchen Pensionsversicherungsträger der Betrag geht. -/
 inductive Traeger
@@ -209,21 +217,27 @@ inductive Traeger
   | derErwerbstaetigkeit
   /-- „an die Pensionsversicherungsanstalt der Angestellten“ (Abs 2). -/
   | pensionsversicherungsanstaltDerAngestellten
+  /-- Kein Betrag: pensionsversicherungsfreies Dienstverhältnis (§ 26 Abs 2). -/
+  | keiner
   deriving DecidableEq, Repr
 
 /-- § 27 Abs 2: War das Organ nach keinem anderen Bundesgesetz pensionspflichtversichert, geht der Betrag an die
 Pensionsversicherungsanstalt der Angestellten, sonst nach Abs 1. `none`, wenn offen.
 @key 10000510/p27/abs1
 @key 10000510/p27/abs2 -/
-def traeger (bisherNieVersichert : Wertung) : Option Traeger :=
-  match bisherNieVersichert with
-  | .ja => some .pensionsversicherungsanstaltDerAngestellten
-  | .nein => some .derErwerbstaetigkeit
+def traeger (pvFrei bisherNieVersichert : Wertung) : Option Traeger :=
+  match pvFrei with
+  | .ja => some .keiner
   | .offen => none
+  | .nein => match bisherNieVersichert with
+    | .ja => some .pensionsversicherungsanstaltDerAngestellten
+    | .nein => some .derErwerbstaetigkeit
+    | .offen => none
 
 /-- Beispiel: beide Träger und der offene Fall. -/
-example : traeger .ja = some .pensionsversicherungsanstaltDerAngestellten ∧ traeger .nein = some .derErwerbstaetigkeit ∧
-    traeger .offen = none := by decide
+example : traeger .nein .ja = some .pensionsversicherungsanstaltDerAngestellten ∧
+    traeger .nein .nein = some .derErwerbstaetigkeit ∧ traeger .nein .offen = none ∧ traeger .ja .nein = some .keiner ∧
+    traeger .offen .ja = none := by decide
 
 /-- Der Zeitraum, für den der Anrechnungsbetrag geleistet wird (§ 27 Abs 4). -/
 inductive Zahlweise
@@ -249,7 +263,7 @@ def fristBis (k : Fristkalender) (tag : Datum) : Ende :=
 benennen den Zeitraum; für Zeiträume vor 2013 offen.
 @key 10000510/p27/abs4/satz1 -/
 def laufendRechtzeitig (k : Fristkalender) (z : Zahlweise) (jahr monat : Nat) (zahlung : Datum) : Wertung :=
-  if jahr < 2013 then .offen else (fristBis k (zeitraumEnde z jahr monat)).rechtzeitig zahlung.toTag
+  if jahr < 2013 ∨ monat < 1 ∨ 12 < monat then .offen else (fristBis k (zeitraumEnde z jahr monat)).rechtzeitig zahlung.toTag
 
 /-- Beispiel: Mai 2026 monatlich endet am 31. Mai (Sonntag): Zahlung am 31. ja, Montag 1. Juni offen, 2. Juni nein.
 Halbjahr und Jahr enden am 30. Juni und 31. Dezember. -/
@@ -257,7 +271,8 @@ example : laufendRechtzeitig kalender2026 .monatlich 2026 5 ⟨2026, 5, 31⟩ = 
     laufendRechtzeitig kalender2026 .monatlich 2026 5 ⟨2026, 6, 1⟩ = .offen ∧
     laufendRechtzeitig kalender2026 .monatlich 2026 5 ⟨2026, 6, 2⟩ = .nein ∧
     zeitraumEnde .halbjaehrlich 2026 5 = ⟨2026, 6, 30⟩ ∧ zeitraumEnde .halbjaehrlich 2026 7 = ⟨2026, 12, 31⟩ ∧
-    zeitraumEnde .jaehrlich 2026 5 = ⟨2026, 12, 31⟩ := by decide +kernel
+    zeitraumEnde .jaehrlich 2026 5 = ⟨2026, 12, 31⟩ ∧
+    laufendRechtzeitig kalender2026 .monatlich 2026 13 ⟨2026, 1, 1⟩ = .offen := by decide +kernel
 
 /-- § 27 Abs 4 Satz 2: Endet der Anspruch auf Bezüge, ist innerhalb eines Monats (bei monatlicher Leistung) bzw. innerhalb von
 drei Monaten nach der Beendigung zu leisten. Für Beendigungen vor 2013 offen.
