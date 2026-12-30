@@ -127,3 +127,5 @@ EU-Bürger, geladene Gäste, spontan, überall „unklar“.
 * „Die Behörde löst sie auf“ (Bannmeile) bleibt: VfGH B1495/94 verlangt dafür keine weiteren Gründe (Zitat in `VersG.Ordnung`).
 * Behoben: drei Beschreibungen in `NRWO.DiagrammWahlkarte` nannten die Bildnummern vor der Teilung.
 * `main` danach ohne Konflikt eingemischt (ASVG Paket 25).
+* Auf dem gemischten Stand: `lake build --wfail` (Module des Bildexports, geänderte Module, Importeure) und `dot_export.sh --pruefen` fehlerfrei; alle 69 Prüfungen
+  ohne Lean fehlerfrei, `stellen` 0 Fehler und 217 Warnungen.
