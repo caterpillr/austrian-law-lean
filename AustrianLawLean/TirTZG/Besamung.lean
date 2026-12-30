@@ -224,7 +224,7 @@ def taetigkeit (p : Person) (tag : Datum) : Option Taetigkeit :=
     else .keinHindernis
 
 /-- Ohne feststehende Verlässlichkeit steht § 12 nie sicher nicht entgegen. -/
-theorem ohne_verlaesslichkeit_nie_frei (p : Person) (tag : Datum) (h : zuverlaessig p tag ≠ .ja) :
+theorem tirtzg_ohne_verlaesslichkeit_nie_frei (p : Person) (tag : Datum) (h : zuverlaessig p tag ≠ .ja) :
     taetigkeit p tag ≠ some .keinHindernis := by
   unfold taetigkeit
   generalize zuverlaessig p tag = w at h ⊢
