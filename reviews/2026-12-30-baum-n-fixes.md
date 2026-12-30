@@ -115,3 +115,5 @@ Alle 22 Bilder und die fünf Seiten gelesen, mit §§ 30, 41, 42 EStG, §§ 3, 4
 
 * ORF-Beitrag, Kasten „Ja“: Er nannte nur 15,30 Euro. In vier Ländern kommt eine Landesabgabe dazu; das steht jetzt im Kasten, die Seite verweist auf die Beträge.
 * Hausverkauf, Bild 2, Frage zu den zwei Jahren: Es fehlte die Antwort „unklar“. Sie führt jetzt zu „Offen“.
+
+Prüfungen danach: Bau mit `--wfail` aller Importe von `tools/DotExport.lean`; alle 69 Prüfungen ohne Lean fehlerfrei (`stellen.py` 0 Fehler, 217 Warnungen); `dot_export.sh --pruefen` ohne Abweichung; `vorpruefung.py` dieselben 4 Hinweise. Gate, Vollbau und npm-Bau liefen nicht.
