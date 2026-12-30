@@ -12,7 +12,7 @@ unverändert in derselben Dokumentnummer.
 
 Das Gesetz gilt seit 4. Juli 2024 (§ 12 Abs 1; der Rechtsvorgänger Bgld. PaFöG 2012 tritt mit ihm außer Kraft). Die Beträge der §§ 2, 4 und 5
 sind Ausgangsbeträge. Nach § 11 werden sie ab 2021 jährlich valorisiert und auf volle Euro gerundet, die geltenden Beträge stehen nicht im Gesetz.
-Deshalb rechnen alle Funktionen mit dem Betrag, den der Aufrufer als Eingabe nennt (`satzCent`, `hoechstsummeCent` und so weiter).
+Deshalb rechnen die Funktionen mit dem Betrag, den der Aufrufer nennt (`satzCent`, `hoechst`, `aussenHoechst`, `grund`). Die Namen ohne diese Parameter (`grenzeEingehalten`, `spendeEinhaltung`) nehmen die Ausgangsbeträge.
 Die Beispiele nehmen die Ausgangsbeträge an; sie gelten nicht für ein späteres Jahr.
 
 ## Quellen
@@ -31,11 +31,12 @@ Eine Suche nach den einzelnen Paragraphen ist nicht gemacht. Keine Rechtssatzaus
   Geht der Bruch nicht glatt auf, gibt die Funktion `offen` und keine gerundete Zahl. Ein Beispiel: 100 Cent bei 1 von 3 Stimmen.
 * **Die vier Raten sind gleich groß, aber nur, wenn der Betrag durch vier geht (`rateCent`).** § 2 Abs 3 nennt die Fälligkeit (1. Februar,
   1. Mai, 1. August, 1. November); die Höhe folgt aus dem Jahresbetrag.
-* **Die Wahlwerbungs-Höchstsumme (§ 4 Abs 1) ist ein Grenzwert in beide Richtungen (`grenzeEingehalten`).** Bei genau 300 000 Euro gesamt
+* **Die Wahlwerbungs-Höchstsumme (§ 4 Abs 1) ist an der Grenze eingehalten, darüber nicht (`grenzeEingehalten`).** Bei genau 300 000 Euro gesamt
   und 100 000 Euro Außenwerbung ist die Grenze eingehalten, bei einem Cent mehr nicht. Die 5 000 Euro je Wahlwerber (`personenAnrechenbarCent`)
   sind eine Ausnahme nur für die auf die Person abgestimmte Wahlwerbung.
 * **Die Valorisierung rundet auf volle Euro, nur dort (`valorisiertRundetCent`).** § 11 Satz 2 nennt die Regel: bis einschließlich 50 Cent
   ab, über 50 Cent auf. Die Abweichung zum Ausgangsbetrag ist höchstens 50 Cent (`valorisiert_nah`).
+* **Mandatare (§ 5 Abs 3, 1 000 Euro) sind eine eigene Art (`mandatar`) und nicht valorisiert, weil § 11 nur § 5 Abs 2 nennt.**
 * **Spenden: der Faktor gilt je Fall, nicht gemeinsam (`spendenHoechstCent`).** § 5 Abs 2 nennt zwei Faktoren: das Fünffache für neu
   antretende Parteien (Wahljahr und Jahr davor) und das Doppelte für nicht im Landtag vertretene Parteien bei zweckgewidmeten Spenden. Treffen
   beide zusammen, schweigt der Text: `offen`.
@@ -53,6 +54,8 @@ Eine Suche nach den einzelnen Paragraphen ist nicht gemacht. Keine Rechtssatzaus
 * § 2 Abs 4 (Wahljahr: welcher Prozentanteil für welche Rate): die Zuordnung der Raten zu den Wahlergebnissen fehlt; eine Rate ist deshalb
   nicht je Wahljahr gerechnet. § 2 Abs 5 (Rücklage für Ausgaben): Befugnis ohne Rechenregel.
 * § 3 Abs 2 (Nachfrist von acht Wochen nach schriftlicher Setzung): die Zustellung ist ein Tatbestand, den die Funktion nicht kennt.
+* § 4 Abs 1 Zusammenrechnung gemeinsamer Wahlvorschläge und Einrechnung der Personenkomitees: die Summe gibt der Aufrufer ein; `grenzeEingehaltenMit` prüft sie.
+* § 5 Abs 4 (ortsübliche Sachzuwendungen) sind von Abs 1 und 2 nicht umfasst: sie gehören nicht in die Spendensumme, der Aufrufer gibt nur Geldspenden ein.
 * § 4 Abs 2 (Liste der Wahlwerbungsaufwendungen, Schlussteil der Belege nach Abs 2 Z 1 bis 13) und § 4 Abs 3 und 4 (Personenkomitees,
   Stichtag des Beginns): Tatsachenfragen, keine Rechenregel.
 * § 5 Abs 1, § 6 und § 7 (Spendenregeln nach § 6 PartG, Rechenschaftsbericht, Prüfung, Wirtschaftsprüfer, 30. September): Pflichten
@@ -64,7 +67,7 @@ Eine Suche nach den einzelnen Paragraphen ist nicht gemacht. Keine Rechtssatzaus
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 2, 3, 4, 5, 11 Bgld. PaFöG 2024 (Jahresbetrag, Anteil nach Stimmen, Raten, Höchstsumme für Wahlwerbung, Spenden, Valorisierung) | `anteilCent`, `grenzeEingehalten`, `valorisiertRundetCent`, `spendeEinhaltung`
+-- Modultabelle: §§ 2, 4, 5, 11 Bgld. PaFöG 2024 (Jahresbetrag, Anteil nach Stimmen, Raten, Höchstsumme für Wahlwerbung, Spenden, Valorisierung) | `anteilCent`, `grenzeEingehalten`, `valorisiertRundetCent`, `spendeEinhaltung`
 
 namespace AustrianLawLean.BgldParteienfoerderung
 
@@ -100,8 +103,12 @@ def aussenHoechstCent : Nat := 10000000
 
 /-- § 4 Abs 1 Satz 1 (Schranken): Die Gesamtsumme und die Außenwerbung halten die beiden Grenzen ein.
 Ein Betrag genau an der Grenze ist eingehalten. -/
+abbrev grenzeEingehaltenMit (hoechst aussenHoechst gesamt aussen : Nat) : Prop :=
+  gesamt ≤ hoechst ∧ aussen ≤ aussenHoechst
+
+/-- Dieselbe Prüfung mit den Ausgangsbeträgen. -/
 abbrev grenzeEingehalten (gesamt aussen : Nat) : Prop :=
-  gesamt ≤ hoechstsummeCent ∧ aussen ≤ aussenHoechstCent
+  grenzeEingehaltenMit hoechstsummeCent aussenHoechstCent gesamt aussen
 
 /-- § 4 Abs 1 Satz 3: Ausgaben eines Wahlwerbers für die auf seine Person abgestimmte Wahlwerbung bleiben bis zu 5 000 Euro außer Betracht.
 Die Funktion gibt den Teil zurück, der angerechnet wird (in Cent). -/
@@ -109,7 +116,7 @@ def personenAnrechenbarCent (ausgabe : Nat) : Nat :=
   ausgabe - min ausgabe 500000
 
 /-- § 11 Satz 2: Die valorisierten Beträge werden auf volle Euro gerundet; bis einschließlich 50 Cent ab, über 50 Cent auf.
-Eingabe und Ergebnis in Cent. Beispiel: 1 250 Cent ergibt 1 200 Cent, 1 251 Cent ergibt 1 300 Cent. -/
+Eingabe und Ergebnis in Cent; Rohwerte mit Bruchteilen eines Cents sind nicht erfasst. Beispiel: 1 250 Cent ergibt 1 200 Cent, 1 251 Cent ergibt 1 300 Cent. -/
 def valorisiertRundetCent (cent : Nat) : Nat :=
   (cent + 49) / 100 * 100
 
@@ -131,15 +138,18 @@ inductive Spendenart where
   | neuAntretend
   | nichtImLandtag
   | beides
+  | mandatar
   deriving DecidableEq, Repr
 
-/-- § 5 Abs 2: Höchstbetrag je Spender und Kalenderjahr: 100 Euro (10 000 Cent) mal Faktor. Das Fünffache für neu antretende Parteien,
-das Doppelte für nicht im Landtag vertretene Parteien bei zweckgewidmeten Spenden (`nichtImLandtag`). `beides` ist offen. -/
-def spendenHoechstCent : Spendenart → Ergebnis
-  | .gewoehnlich => .cent 10000
-  | .neuAntretend => .cent 50000
-  | .nichtImLandtag => .cent 20000
+/-- § 5 Abs 2: Höchstbetrag je Spender und Kalenderjahr: `grund` (100 Euro in Cent) mal Faktor. Das Fünffache für neu antretende Parteien,
+das Doppelte für nicht im Landtag vertretene Parteien bei zweckgewidmeten Spenden (`nichtImLandtag`). `beides` ist offen.
+Annahme: `neuAntretend` gibt der Aufrufer nur an, wenn beide Jahre (Wahljahr und Jahr davor) zutreffen. `mandatar` (§ 5 Abs 3) ist fest 1 000 Euro. -/
+def spendenHoechstCent (grund : Nat) : Spendenart → Ergebnis
+  | .gewoehnlich => .cent grund
+  | .neuAntretend => .cent (5 * grund)
+  | .nichtImLandtag => .cent (2 * grund)
   | .beides => .offen
+  | .mandatar => .cent 100000
 
 /-- Ergebnis der Prüfung einer Spende gegen den Höchstbetrag. -/
 inductive Einhaltung where
@@ -149,10 +159,15 @@ inductive Einhaltung where
   deriving DecidableEq, Repr
 
 /-- § 5 Abs 2: Die Spendensumme eines Spenders im Kalenderjahr gegen den Höchstbetrag der Spendenart. -/
-def spendeEinhaltung (art : Spendenart) (summe : Nat) : Einhaltung :=
-  match spendenHoechstCent art with
+def spendeEinhaltungMit (grund : Nat) (art : Spendenart) (summe : Nat) : Einhaltung :=
+  if summe ≤ grund then .eingehalten else
+  match spendenHoechstCent grund art with
   | .cent h => if summe ≤ h then .eingehalten else .ueberschritten (summe - h)
   | _ => .offen
+
+/-- Dieselbe Prüfung mit dem Ausgangsbetrag von 100 Euro. Bis 100 Euro ist jede Spende zulässig, bei jeder Art. -/
+def spendeEinhaltung (art : Spendenart) (summe : Nat) : Einhaltung :=
+  spendeEinhaltungMit 10000 art summe
 
 example : jahresbetragCent 1100 100000 = 110000000 := by decide
 example : anteilCent 110000000 2000 10000 = .cent 22000000 := by decide
@@ -171,6 +186,9 @@ example : spendeEinhaltung .gewoehnlich 10000 = .eingehalten := by decide
 example : spendeEinhaltung .gewoehnlich 10001 = .ueberschritten 1 := by decide
 example : spendeEinhaltung .neuAntretend 50000 = .eingehalten := by decide
 example : spendeEinhaltung .nichtImLandtag 20001 = .ueberschritten 1 := by decide
-example : spendeEinhaltung .beides 100 = .offen := by decide
+example : spendeEinhaltung .beides 100 = .eingehalten := by decide
+example : spendeEinhaltung .beides 20000 = .offen := by decide
+example : spendeEinhaltung .mandatar 100001 = .ueberschritten 1 := by decide
+example : spendeEinhaltungMit 20000 .gewoehnlich 20000 = .eingehalten := by decide
 
 end AustrianLawLean.BgldParteienfoerderung

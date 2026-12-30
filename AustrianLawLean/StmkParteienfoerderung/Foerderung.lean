@@ -5,8 +5,8 @@ Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, geltende Fassung am 30. Dezember 2026, Gesetzesnummer 20000209 (Parteienförderungs-Verfassungsgesetz, PFöLVG).
 Dokumentnummern: § 3 `LST40035621` (Fassung LGBl. Nr. 3/2026, in Kraft mit 1. Jänner 2026; die Vorfassung `LST40003155` gilt bis 31. Dezember 2025),
-§ 12 `LST40015583` (seit 1. Jänner 2014), § 13 `LST40003165` (seit 1. Jänner 2013), § 15a `LST40035509` (Fassung LGBl. Nr. 117/2025, seit 23. Dezember 2025;
-die Vorfassung `LST40024760` gilt bis 22. Dezember 2025), § 17a `LST40035511` (Fassung LGBl. Nr. 117/2025, seit 23. Dezember 2025; Vorfassung `LST40024762`).
+§ 12 `LST40015583` (seit 1. Jänner 2014), § 13 `LST40003165` (seit 1. Jänner 2013), § 15a `LST40035509` (Fassung LGBl. Nr. 117/2025; Abs 1 nach § 18a Abs 4 seit 1. Jänner 2026;
+die Vorfassung `LST40024760` gilt bis 31. Dezember 2025), § 17a `LST40035511` (Fassung LGBl. Nr. 117/2025, seit 23. Dezember 2025; Vorfassung `LST40024762`).
 
 ## Geltungsbeginn
 
@@ -34,8 +34,8 @@ Zu § 3, § 13, § 15a und § 17a ist keine Entscheidung gefunden.
   Stimmanteil. Beispiel: 100 000 Wahlberechtigte, drei Parteien, eine mit 3 000 von 10 000 Stimmen: 386 000 Euro.
 * **Liegt der Jahresbetrag unter dem Sockel, schweigt der Text (`steigerungCent`).** § 3 Abs 3 nennt nur die Differenz. Eine negative
   Steigerung wird nicht gerechnet: `offen`.
-* **Der Steigerungsanteil geht nur glatt auf, wenn der Bruch aufgeht (`anteilStimmenCent`).** Das Gesetz rundet dort nicht; die Rundung
-  nach § 13 gilt für die Förderbeträge der Absätze 4 und 5, und dort ist die Frage eigens behandelt (`aufHundertEuro`).
+* **Der Steigerungsanteil geht nur glatt auf, wenn der Bruch aufgeht (`anteilStimmenCent`).** Das Gesetz rundet den Stimmanteil nicht selbst;
+  erst der Förderbetrag des § 3 Abs 4 wird nach § 13 gerundet (`parteiJahresanteil`, `aufHundertEuro`).
 * **Die Rundung auf 100 Euro (§ 13) ist eine Lesart (`aufHundertEuro`).** Der Text sagt „auf- bzw. abzurunden“, also auf den nächsten vollen
   100-Euro-Betrag. Für die Mitte (genau 50 Euro) gibt es keine Regel: `offen`. Die Abweichung ist höchstens 50 Euro (`aufHundertEuro_nah`).
 * **Der Höchstbetrag der Wahlwerbung ist eine Grenze, die vom Ausgabenbetrag abhängt (`grenzeEingehalten`).** § 15a Abs 1: eine Million Euro
@@ -69,6 +69,8 @@ Zu § 3, § 13, § 15a und § 17a ist keine Entscheidung gefunden.
 * § 11 Abs 1 (Wertsicherung der Beträge nach § 6 Abs 1, § 6c Abs 1, § 6f Abs 1): der Index ist nicht Teil des Modells.
 * § 15 (Rücklagen für vier Jahre), § 15b (Prüfung durch den Landesrechnungshof, sechs Monate nach der Wahl), § 17a Abs 2 und 3 (Abzug von
   der nächsten Förderung; Verlust bei fehlender Aufstellung): Fristen und Verfahren, nicht gerechnet.
+* § 4 bis § 6g: die Zusammenrechnung gemeinsamer Wahlvorschläge und die Einrechnung der Wahlwerber (§ 15a Abs 1 Sätze 2 und 3) gibt der Aufrufer als Summe ein.
+* § 17 Abs 9 (Auszahlung 31. Jänner 2026 mit dem Multiplikator 12,70 Euro statt der Hälfte des Vorjahres): `januarBetragCent` gilt dafür nicht.
 * § 12 Abs 1 Satz 1 und 3 (Fälligkeit Halbjahr, Zeitpunkt Auszahlung): die Auszahlung zum 31. Jänner ist als Hälfte des Vorjahresbetrags
   modelliert (`januarBetrag`); der Fall ohne Vorjahresbetrag ist nicht gerechnet.
 
@@ -111,17 +113,8 @@ def anteilStimmenCent (betrag stimmen summe : Nat) : Ergebnis :=
   else if (betrag * stimmen) % summe = 0 then .cent ((betrag * stimmen) / summe)
   else .offen
 
-/-- § 3 Abs 2 und 3 zusammen: der Jahresanteil einer Landtagspartei in Cent, mit Satz je Wahlberechtigtem, Zahl der Wahlberechtigten,
-Zahl der Landtagsparteien und Stimmen der Partei und aller Landtagsparteien. -/
-def parteiJahresanteil (satzCent wahlber parteien stimmenPartei stimmenAlle : Nat) : Ergebnis :=
-  match steigerungCent (jahresbetragCent satzCent wahlber) (sockelCent parteien) with
-  | .cent st =>
-    match anteilStimmenCent st stimmenPartei stimmenAlle with
-    | .cent a => .cent (sockelJeParteiCent + a)
-    | e => e
-  | e => e
-
-/-- § 12 Abs 1: Im Jänner kommt die Hälfte des Jahresbetrags des Vorjahres zur Auszahlung. Geht die Hälfte nicht glatt auf, ist sie `offen`. -/
+/-- § 12 Abs 1: Im Jänner kommt die Hälfte des Jahresbetrags des Vorjahres zur Auszahlung. Geht die Hälfte nicht glatt auf, ist sie `offen`.
+Für die Auszahlung zum 31. Jänner 2026 gilt die Ausnahme des § 17 Abs 9 (Multiplikator 12,70 Euro); diese Funktion gilt dafür nicht. -/
 def januarBetragCent (vorjahrCent : Nat) : Ergebnis :=
   if vorjahrCent % 2 = 0 then .cent (vorjahrCent / 2) else .offen
 
@@ -148,6 +141,17 @@ theorem aufHundertEuro_nah (c n : Nat) (h : aufHundertEuro c = .cent n) :
       · cases h
         omega
 
+/-- § 3 Abs 2 und 3 zusammen: der Jahresanteil einer Landtagspartei in Cent, mit Satz je Wahlberechtigtem, Zahl der Wahlberechtigten,
+Zahl der Landtagsparteien und Stimmen der Partei und aller Landtagsparteien. -/
+def parteiJahresanteil (satzCent wahlber parteien stimmenPartei stimmenAlle : Nat) : Ergebnis :=
+  if parteien = 0 then .unmoeglich else
+  match steigerungCent (jahresbetragCent satzCent wahlber) (sockelCent parteien) with
+  | .cent st =>
+    match anteilStimmenCent st stimmenPartei stimmenAlle with
+    | .cent a => aufHundertEuro (sockelJeParteiCent + a)
+    | e => e
+  | e => e
+
 /-- § 15a Abs 1: Höchstbetrag für Wahlwerbung in Cent, je nach Wahl: eine Million Euro für die Landtagswahl, 400 000 Euro für die
 Gemeinderatswahl in Graz. -/
 inductive Wahl where
@@ -164,6 +168,12 @@ def hoechstCent : Wahl → Nat
 def ausnahmeCent : Wahl → Nat
   | .landtag => 250000
   | .grazGemeinderat => 150000
+
+/-- § 15a Abs 1 Satz 4: Die Ausgaben einzelner Wahlwerber für ihre eigene Person bleiben bis zur Ausnahme außer Betracht; die Funktion
+gibt den anrechenbaren Teil zurück (Abzug je Wahlwerber, vor der Summe).
+-/
+def personenAnrechenbarCent (w : Wahl) (ausgabe : Nat) : Nat :=
+  ausgabe - min ausgabe (ausnahmeCent w)
 
 /-- § 15a Abs 1: Der Ausgabenbetrag gilt als eingehalten, wenn er den Höchstbetrag nicht übersteigt (Grenze eingeschlossen). -/
 abbrev grenzeEingehalten (w : Wahl) (ausgaben : Nat) : Prop :=
@@ -207,6 +217,8 @@ example : anteilStimmenCent 112000000 3000 10000 = .cent 33600000 := by decide
 example : anteilStimmenCent 100 1 3 = .offen := by decide
 example : parteiJahresanteil 1270 100000 3 3000 10000 = .cent 38600000 := by decide
 example : parteiJahresanteil 1270 100000 3 3000 3000 = .cent 117000000 := by decide
+example : parteiJahresanteil 1270 100001 3 3000 10000 = .cent 38600000 := by decide
+example : parteiJahresanteil 1270 100000 0 3000 10000 = .unmoeglich := by decide
 example : januarBetragCent 38600000 = .cent 19300000 := by decide
 example : januarBetragCent 3 = .offen := by decide
 example : aufHundertEuro 38600000 = .cent 38600000 := by decide

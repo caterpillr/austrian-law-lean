@@ -24,10 +24,9 @@ theorem frage_bgld_jahresbetrag :
   decide
 
 /-- **Frage:** Dürfen wir im Burgenland zwischen dem Stichtag und dem Wahltag 310.000 Euro für die Wahlwerbung ausgeben, davon 90.000 Euro
-für Außenwerbung (§ 4 Abs 1 Burgenländisches Parteien-Förderungsgesetz 2024)?
+für Außenwerbung, alle Ausgaben hat die Partei selbst getätigt (§ 4 Abs 1 Burgenländisches Parteien-Förderungsgesetz 2024)?
     **Antwort:** Nein. Die Höchstsumme für Wahlwerbung beträgt 300.000 Euro. Die Außenwerbung bliebe zwar unter 100.000 Euro, die
-    Gesamtsumme aber nicht. Nur ein Teil, der nachweislich nicht der Landtagswahl dient, wird anteilig nicht angerechnet (§ 4 Abs 2
-    Schlussteil).
+    Gesamtsumme aber nicht. Ausnahmen für einzelne Wahlwerber (bis 5.000 Euro je Person) betreffen Ausgaben für die Person, nicht die Partei selbst. Nur ein Teil, der nachweislich nicht der Landtagswahl dient, wird anteilig nicht angerechnet (§ 4 Abs 2 Schlussteil).
 -/
 theorem frage_bgld_hoechstsumme :
     ¬ BgldParteienfoerderung.grenzeEingehalten 31000000 9000000 := by
@@ -45,9 +44,9 @@ theorem frage_stmk_jahresbetrag :
   decide
 
 /-- **Frage:** Unsere Partei hat bei der Landtagswahl in der Steiermark 1.200.000 Euro für Wahlwerbung ausgegeben, nach Abzug der Ausnahmen
-für einzelne Wahlwerber. Müssen wir eine Geldbuße zahlen, und wie hoch ist sie (§ 15a und § 17a Parteienförderungs-Verfassungsgesetz)?
+für einzelne Wahlwerber. Wir bekommen weiter Förderung. Müssen wir eine Geldbuße zahlen, und wie hoch ist sie (§ 15a und § 17a Parteienförderungs-Verfassungsgesetz)?
     **Antwort:** Ja. Die Ausgaben liegen 20 Prozent über der Höchstgrenze von einer Million Euro. Dann beträgt die Buße die Hälfte des
-    Überschreitungsbetrags, also 100.000 Euro (§ 17a Abs 1 Z 1). Sie wird mit Bescheid festgestellt und von der nächsten Förderung abgezogen.
+    Überschreitungsbetrags, also 100.000 Euro (§ 17a Abs 1 Z 1). Sie wird mit Bescheid festgestellt und von der nächsten Förderung abgezogen; hätte die Partei keinen Anspruch auf Förderung, wäre sie in voller Höhe zu zahlen (§ 17a Abs 2).
 -/
 theorem frage_stmk_busse :
     StmkParteienfoerderung.busse .landtag 120000000 = StmkParteienfoerderung.Busse.cent 10000000 ∧
