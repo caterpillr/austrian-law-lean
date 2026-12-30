@@ -49,7 +49,7 @@ ohne Treffer; Entscheidungstexte für Vwgh ohne Treffer (Stand 30. 12. 2026).
   und § 903 ABGB könnte das Ende verschieben. Bis zum nächsten Werktag (`Grundlagen.Fristende`, Kalender der Feiertage)
   bleibt es `offen`, danach `ja` (`kwk_beispiel_verschiebung`).
 * **Die Verlängerung ist eine Eingabe:** Die Frist „kann“ verlängert werden. `verl = ja` heißt, dass die
-  Abwicklungsstelle tatsächlich verlängert hat; das Vorliegen „besonders berücksichtigungswürdiger Gründe“ allein genügt nicht.
+  Abwicklungsstelle tatsächlich verlängert hat; das Vorliegen ‚besonders berücksichtigungswürdiger Gründe‘ allein genügt nicht.
 * **Erneuert nur bei mindestens halber Neuinvestition (`erneuert50_grenze`):** Genau 50 % genügen; ganzzahlig:
   Neuinvestition ≤ 2 · Erneuerung. Mehr Erneuerungskosten machen die Anlage nie weniger erneuert (`erneuert50_monoton`).
 
@@ -58,7 +58,7 @@ ist das Fristende (`Datum.plusJahre`). (3) Ob sich ein Ende am freien Tag versch
 und nächstem Werktag antwortet das Modell `offen`. (4) Kosten in Cent; Erneuerung und Neuinvestition ohne Grundstückskosten.
 (5) Lesart zu § 2: Die Eingabe `neu` gilt für neue und erneuerte Anlagen (§ 5 Abs 1 Z 6 und Z 8); bestehende Anlagen
 ohne Erneuerung sind nicht gefördert (`neu = nein`). Das folgt nicht aus dem Wortlaut von § 2 allein, sondern aus § 4
-(Erneuerung) und § 8 Abs 1 („bestehender, neuer oder erneuerter“); deshalb ist es eine Lesart.
+(Erneuerung) und § 8 Abs 1 (`NOR40164192`: „bestehender, neuer oder erneuerter“); deshalb ist es eine Lesart.
 
 ## Nicht modelliert
 
@@ -74,6 +74,27 @@ ohne Erneuerung sind nicht gefördert (`neu = nein`). Das folgt nicht aus dem Wo
 * § 12 Abs 2: Zertifikate, keine Rechtsfolge für einen Förderwerber.
 * § 3, § 4, § 6, § 14: Umsetzungsakte, Ziele, Verweisungen, Vollziehung.
 
+@nicht-modelliert 20005916/p5/abs1/z1: Begriffsbestimmung.
+@nicht-modelliert 20005916/p5/abs1/z2: Begriffsbestimmung.
+@nicht-modelliert 20005916/p5/abs1/z3: Begriffsbestimmung.
+@nicht-modelliert 20005916/p5/abs1/z4: Begriffsbestimmung.
+@nicht-modelliert 20005916/p5/abs1/z5: Begriffsbestimmung.
+@nicht-modelliert 20005916/p5/abs1/z6: Neue Anlage (Baubeginn) ist Eingabe `neu`.
+@nicht-modelliert 20005916/p5/abs1/z7: Begriffsbestimmung.
+@nicht-modelliert 20005916/p5/abs1/satz1: Einleitung der Begriffe.
+@nicht-modelliert 20005916/p5/abs2: Verweis auf ÖSG 2012 und ElWOG.
+@nicht-modelliert 20005916/p5/abs3: Sprachliche Gleichbehandlung.
+@nicht-modelliert 20005916/p11/abs1: Übergang anhängiger Verfahren.
+@nicht-modelliert 20005916/p11/abs2: Vertrag mit der Abwicklungsstelle.
+@nicht-modelliert 20005916/p11/abs3: Nicht ausgeschöpfte Kontingente.
+@nicht-modelliert 20005916/p11/abs4/satz3: Nachweis der Inbetriebnahme.
+@nicht-modelliert 20005916/p13/t1: Inkrafttreten der Stammfassung.
+@nicht-modelliert 20005916/p13/abs2: Inkrafttreten der Novelle 2014 mit beihilfenrechtlicher Genehmigung.
+@nicht-modelliert 20005916/p13/abs3: Inkrafttreten.
+@nicht-modelliert 20005916/p13/abs4/satz1: Außerkrafttreten von §§ 7 und 10; berücksichtigt in `rahmenFuerGewaehrung`.
+@nicht-modelliert 20005916/p13/abs5: Inkrafttreten der Novelle 2021.
+@nicht-modelliert 20005916/p13/abs6: Inkrafttreten der Novelle 2021.
+
 Keine Rechtsauskunft. Siehe README.
 -/
 
@@ -86,7 +107,8 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
 /-- Kostenschwelle des § 5 Abs 1 Z 8: Die Kosten der Erneuerung betragen mindestens die Hälfte der Neuinvestition
     (ganzzahlig: Neuinvestition ≤ 2 · Erneuerung; Beträge in Cent; ohne Neuinvestition `false`). Notwendig, nicht
-    hinreichend: Der Baubeginn nach der KWK-Novelle 2014 gehört nicht zu dieser Funktion. -/
+    hinreichend: Der Baubeginn nach der KWK-Novelle 2014 gehört nicht zu dieser Funktion.
+    @key 20005916/p5/abs1/z8 -/
 def erneuert50 (erneuerungCent neuinvestCent : Nat) : Bool :=
   decide (0 < neuinvestCent) && decide (neuinvestCent ≤ 2 * erneuerungCent)
 
@@ -99,7 +121,9 @@ def spaetestesEnde (jahrestag : Datum) : AustrianLawLean.AVG.Fristen.Tag :=
     erteilt wurde. `nein`: die Regel gilt nicht, `none` (nicht geregelt). Sonst `nein` (nicht verfallen), `ja`
     (verfallen) oder `offen`. Ein Ende am Jahrestag selbst oder davor ist `nein`. Mit Verlängerung (`verl = ja`) gilt
     das Ende nach sechs Jahren, ohne Verlängerung nach vier. Vom Jahrestag bis zum nächsten Werktag `offen`.
-    Eine Zusicherung vor 2009 kann nicht nach der Fassung von 2009 erteilt sein: `offen`. -/
+    Eine Zusicherung vor 2009 kann nicht nach der Fassung von 2009 erteilt sein: `offen`.
+    @key 20005916/p11/abs4/satz1
+    @key 20005916/p11/abs4/satz2 -/
 def verfallen (zusicherung inbetrieb : Datum) (verl unter2009 : Wertung) : Option Wertung :=
   let e4 := zusicherung.plusJahre 4
   let e6 := zusicherung.plusJahre 6
@@ -130,7 +154,8 @@ def verfallenAm (beurteilung zusicherung inbetrieb : Datum) (verl unter2009 : We
   if beurteilung.lt geltungsbeginn then none
   else some (verfallen zusicherung inbetrieb verl unter2009)
 
-/-- § 13 Abs 4: auf Förderungen, die bis zum 31. 12. 2020 gewährt wurden, bleibt § 7 (alte Fassung) anwendbar. -/
+/-- § 13 Abs 4: auf Förderungen, die bis zum 31. 12. 2020 gewährt wurden, bleibt § 7 (alte Fassung) anwendbar.
+    @key 20005916/p13/abs4/satz2 -/
 def paragraph7 (gewaehrt : Datum) : Wertung :=
   if Datum.le gewaehrt ⟨2020, 12, 31⟩ then .ja else .nein
 
@@ -141,7 +166,8 @@ def paragraph7Am (s : Datum) (gewaehrt : Datum) : Option Wertung :=
 /-- § 2 mit § 5 Abs 1 Z 8 (`neu`: neue oder erneuerte Anlage), § 8 (`effizienz`) und der Nichtförderung
     (`anderweitig` ja: ganz anderweitig gefördert). Alle drei müssen gelten. Sagt nichts zu § 7 (siehe
     `rahmenFuerGewaehrung`). `ja` heißt nur: Diese notwendigen Voraussetzungen (§ 8 Abs 1: „nur zulässig, wenn“) stehen
-    nicht entgegen; die weiteren Voraussetzungen des außer Kraft getretenen § 7 sind nicht modelliert. -/
+    nicht entgegen; die weiteren Voraussetzungen des außer Kraft getretenen § 7 sind nicht modelliert.
+    @key 20005916/p2 -/
 def rahmen (neu effizienz anderweitig : Wertung) : Wertung :=
   Wertung.und (Wertung.und neu effizienz) (Wertung.nicht anderweitig)
 

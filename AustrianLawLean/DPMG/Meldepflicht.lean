@@ -39,6 +39,15 @@ trotz höherer anderer Vergütung frei wäre.
 * § 13 Abs 5 (Meldeumfang bei Registrierung im Inland) und § 13 Abs 1 bis 4 (Inhalt der Meldung; Fassung 2025 ab 1. 1. 2026).
 * § 4 Abs 3 bis 5 (Betreiberarten, Freistellung des Betreibers, Drittland), § 16 Abs 2 (Wahl des Mitgliedstaats), § 17 bis 21 (Sorgfalt, Ansässigkeit).
 
+@nicht-modelliert 20011970/p3/abs1: Was relevante Tätigkeit ist, ist Tatsache (Eingaben).
+@nicht-modelliert 20011970/p3/abs2: Begriff der qualifizierten Tätigkeit.
+@nicht-modelliert 20011970/p3/abs3: Berechnung der Vergütung; Beträge sind Eingaben.
+@nicht-modelliert 20011970/p3/abs4: Begriff der persönlichen Dienstleistung.
+@nicht-modelliert 20011970/p5/abs1: Begriff des Anbieters.
+@nicht-modelliert 20011970/p5/abs2: Aktiver Anbieter ist Tatsache (Eingabe `aktiv`).
+@nicht-modelliert 20011970/p6: Begriffsbestimmungen.
+@nicht-modelliert 20011970/p14/abs1/satz1: Umfang der zu meldenden Angaben (§ 13).
+
 Keine Rechtsauskunft. Siehe README.
 -/
 
@@ -71,12 +80,14 @@ structure AnbieterLage where
   /-- § 5 Abs 2: im Meldezeitraum aktiv (eine relevante Tätigkeit ausgeübt oder eine Vergütung gezahlt oder gutgeschrieben). -/
   aktiv : Bool
 
-/-- § 5 Abs 4 Z 3: mehr als 2 000 relevante Tätigkeiten nach § 3 Abs 1 Z 1 je inserierte Immobilieneinheit (Lesart, siehe Kopf). -/
+/-- § 5 Abs 4 Z 3: mehr als 2 000 relevante Tätigkeiten nach § 3 Abs 1 Z 1 je inserierte Immobilieneinheit (Lesart, siehe Kopf).
+    @key 20011970/p5/abs4/z3 -/
 def immobilienAusnahme (a : AnbieterLage) : Bool := decide (2000 < a.taetigkeitenJeEinheit)
 
 /-- § 5 Abs 4 Z 4: weniger als 30 relevante Tätigkeiten nach § 3 Abs 1 Z 3 **und** höchstens 2 000 Euro (200 000 Cent) Gesamtbetrag der
     Vergütung. Ab 30 Verkäufen `nein`. Gesamtbetrag bis 2 000 Euro: `ja`, ohne jeden Verkauf `offen`. Gesamtbetrag über 2 000 Euro: `offen`,
-    wenn es Verkäufe gibt und die Vergütung aus ihnen höchstens 2 000 Euro beträgt (Lesartenfrage, siehe Kopf), sonst `nein`. -/
+    wenn es Verkäufe gibt und die Vergütung aus ihnen höchstens 2 000 Euro beträgt (Lesartenfrage, siehe Kopf), sonst `nein`.
+    @key 20011970/p5/abs4/z4 -/
 def kleinAusnahme (a : AnbieterLage) : Wertung.Wertung :=
   if 30 ≤ a.warenTaetigkeiten then .nein
   else if a.vergutungCent ≤ 200000 then (if a.warenTaetigkeiten = 0 then .offen else .ja)
@@ -84,13 +95,17 @@ def kleinAusnahme (a : AnbieterLage) : Wertung.Wertung :=
   else .nein
 
 /-- § 5 Abs 4: freigestellt ist, wer eine der vier Nummern erfüllt. `ja`, sobald eine Nummer feststeht; `nein`, wenn keine greifen kann;
-    sonst `offen` (Z 2 oder Z 4 offen). -/
+    sonst `offen` (Z 2 oder Z 4 offen).
+    @key 20011970/p5/abs4/satz1
+    @key 20011970/p5/abs4/z1
+    @key 20011970/p5/abs4/z2 -/
 def freigestelltW (a : AnbieterLage) : Wertung.Wertung :=
   oder (ofBool a.staatlich)
     (oder (und (ofBool a.rechtstraeger) a.boerse)
       (oder (ofBool (a.rechtstraeger && immobilienAusnahme a)) (kleinAusnahme a)))
 
-/-- § 5 Abs 3: meldepflichtig ist, wer aktiv und nicht freigestellt ist. -/
+/-- § 5 Abs 3: meldepflichtig ist, wer aktiv und nicht freigestellt ist.
+    @key 20011970/p5/abs3 -/
 def meldepflichtigW (a : AnbieterLage) : Wertung.Wertung :=
   und (ofBool a.aktiv) (nicht (freigestelltW a))
 
@@ -105,7 +120,8 @@ structure MeldungLage where
   bezahlt : Bool
 
 /-- § 14 Abs 1 Satz 2 („Die Meldepflicht besteht nur, wenn …“): `false`, wenn eine der drei Tatsachen fehlt, sonst `true`. `true` heißt nur,
-    dass diese Stelle nicht entgegensteht; Freistellung (§ 5 Abs 4) und Befreiung (§ 16) sind dann noch zu prüfen. -/
+    dass diese Stelle nicht entgegensteht; Freistellung (§ 5 Abs 4) und Befreiung (§ 16) sind dann noch zu prüfen.
+    @key 20011970/p14/abs1/satz2 -/
 def meldungNach14NichtAusgeschlossen (m : MeldungLage) : Bool :=
   m.teilnehmenderBezug && m.zustandegekommen && m.bezahlt
 

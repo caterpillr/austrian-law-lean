@@ -17,7 +17,7 @@ Zitate:
 * **§ 7 Abs 1 Z 2 EnergiearmutsG:** „Förderungswürdige Haushalte“ bezeichnet Haushalte, deren
   Haushalts-Nettoeinkommen den für die Gewährung einer Ausgleichszulage für einen Ein- oder Mehrpersonenhaushalt
   festgesetzten zweifachen Richtsatz um nicht mehr als 12% übersteigt.
-* **§ 14 Abs 2 EnergiearmutsG:** „§§ 7 bis 10 sowie § 12 mit Ausnahme des § 7 Abs. 2 und des § 10 Abs. 2 treten mit 1. April 2026 in Kraft.“
+* **§ 14 Abs 2 EnergiearmutsG** (`NOR40274136`): „Die §§ 7 bis 10 sowie § 12 mit Ausnahme des § 7 Abs. 2 und des § 10 Abs. 2 treten mit 1. April 2026 in Kraft.“
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
@@ -56,6 +56,12 @@ Richtsatz selbst: höchstens 1,12 mal Richtsatz, die Grenze gehört noch dazu.
 * Der Richtsatz selbst (ASVG § 293): Parameter.
 * Die Fassungen vor dem 1. 4. 2026 (siehe oben).
 
+@nicht-modelliert 20013067/p7/abs1/satz1: Befugnis, die Begriffe bei Vorhaben heranzuziehen; keine Rechtsfolge zum Rechnen.
+@nicht-modelliert 20013067/p7/abs1a: Berechnung des Nettoeinkommens; laut § 14 Abs 4 außer Kraft, Einkommen ist Eingabe.
+@nicht-modelliert 20013067/p7/abs2: Berechnung des Nettoeinkommens; Einkommen ist Eingabe.
+@nicht-modelliert 20013067/p7/abs3: Verhältnis zu anderen Leistungen; nicht gerechnet.
+@nicht-modelliert 20013067/p14: Inkrafttreten; Geltungsbeginn im Kopf und in den Funktionen mit Datum.
+
 Keine Rechtsauskunft. Siehe README.
 -/
 
@@ -75,11 +81,13 @@ structure Haushalt where
   deriving DecidableEq, Repr
 
 /-- § 7 Abs 1 Z 1: ‚schutzbedürftig‘ (einkommensschwach), Nettoeinkommen höchstens 1,12 mal Richtsatz.
-    Ganzzahlig: netto ≤ 1,12 · R ⇔ 100 · netto ≤ 112 · R. -/
+    Ganzzahlig: netto ≤ 1,12 · R ⇔ 100 · netto ≤ 112 · R.
+    @key 20013067/p7/abs1/z1 -/
 def schutzbeduerftig (h : Haushalt) : Bool :=
   100 * h.nettoCent ≤ 112 * h.richtsatzCent
 
-/-- § 7 Abs 1 Z 2: ‚förderungswürdig‘, Nettoeinkommen höchstens 1,12 mal zweifacher Richtsatz. -/
+/-- § 7 Abs 1 Z 2: ‚förderungswürdig‘, Nettoeinkommen höchstens 1,12 mal zweifacher Richtsatz.
+    @key 20013067/p7/abs1/z2 -/
 def foerderungswuerdig (h : Haushalt) : Bool :=
   100 * h.nettoCent ≤ 112 * (2 * h.richtsatzCent)
 

@@ -61,6 +61,12 @@ und der Median der äquivalisierten Energiekosten sind Eingaben: Sie kommen aus 
   Funktionen gelten für den Wortlaut von 2026.
 * § 4 (Definition der Energiearmut): ein Ziel, keine Rechtsfolge, daher nicht als Funktion geführt.
 
+@nicht-modelliert 20013067/p5/abs1/satz1: Einleitung der Indikatorenliste.
+@nicht-modelliert 20013067/p5/abs1/z2: Subjektive Indikatoren: Befragungsmerkmale ohne Schwelle.
+@nicht-modelliert 20013067/p5/abs1/z3: Ergänzende Indikatoren ohne Schwelle.
+@nicht-modelliert 20013067/p5/abs2: Gesamtindikator ohne Formel.
+@nicht-modelliert 20013067/p5/abs3: Überprüfung der Indikatoren.
+
 Keine Rechtsauskunft. Siehe README.
 -/
 
@@ -93,7 +99,8 @@ def energieHoch (d : Haushaltsdaten) : Wertung :=
   else if 100 * d.energieAequiv < 140 * d.medianEnergie then .nein
   else .offen
 
-/-- § 5 Abs 1 Z 1 lit a: Einkommen unter der Schwelle und überdurchschnittlich hohe Energiekosten. -/
+/-- § 5 Abs 1 Z 1 lit a: Einkommen unter der Schwelle und überdurchschnittlich hohe Energiekosten.
+    @key 20013067/p5/abs1/z1/lita -/
 def litA (d : Haushaltsdaten) : Wertung :=
   if d.einkommen < d.schwelle then energieHoch d else .nein
 
@@ -101,12 +108,14 @@ def litA (d : Haushaltsdaten) : Wertung :=
 def energieNiedrig (d : Haushaltsdaten) : Bool :=
   100 * d.energie ≤ 7 * d.einkommen || 100 * d.energieAequiv ≤ 70 * d.medianEnergie
 
-/-- § 5 Abs 1 Z 1 lit b: Einkommen unter der Schwelle und besonders niedrige Energiekosten. -/
+/-- § 5 Abs 1 Z 1 lit b: Einkommen unter der Schwelle und besonders niedrige Energiekosten.
+    @key 20013067/p5/abs1/z1/litb -/
 def litB (d : Haushaltsdaten) : Wertung :=
   if d.einkommen < d.schwelle then Wertung.ofBool (energieNiedrig d) else .nein
 
 /-- § 5 Abs 1 Z 1 lit c: Energiekostenanteil über 15 % ist `ja`, bis 10 % `nein`, dazwischen `offen`
-    (Lesart A ‚über 10 %‘, Lesart B ‚über 15 %‘). Ohne Einkommen ist der Anteil nicht berechenbar: `offen`. -/
+    (Lesart A ‚über 10 %‘, Lesart B ‚über 15 %‘). Ohne Einkommen ist der Anteil nicht berechenbar: `offen`.
+    @key 20013067/p5/abs1/z1/litc -/
 def anteilC (d : Haushaltsdaten) : Wertung :=
   if d.einkommen = 0 then .offen
   else if 15 * d.einkommen < 100 * d.energie then .ja

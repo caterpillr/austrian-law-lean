@@ -12,6 +12,45 @@ Dokumentnummern: § 2 `LKT12002201` (1. 11. 1992), § 4 `LKT40018541` (1. 1. 202
 (1. 11. 1992). Frühere Fassungen, gegen die geprüft wurde (RIS-Abruf mit Datum, ohne eigene Dokumentnummer im Modell): § 4 am 1. 6. 2021,
 1. 3. 2022 und 1. 6. 2023; § 6 am 1. 6. 2021, 1. 3. 2022 und 1. 6. 2023; § 10 am 1. 6. 2018.
 
+@nicht-modelliert 10000149/p4/abs1: Ausschreibungspflicht und Sammelausschreibung; Grundsatz ohne Rechenregel.
+@nicht-modelliert 10000149/p4/abs2: Ort der Veröffentlichung.
+@nicht-modelliert 10000149/p4/abs4: Dringender Bedarf an besonderen Qualifikationen; nicht gerechnet.
+@nicht-modelliert 10000149/p4/abs5: Unterbleiben bei befristeten Dienstverhältnissen; nicht gerechnet.
+@nicht-modelliert 10000149/p5/abs1: Inhalt der Ausschreibung.
+@nicht-modelliert 10000149/p5/abs3: Ausscheiden verspäteter oder unvollständiger Bewerbungen; nicht gerechnet.
+@nicht-modelliert 10000149/p5/abs4: Staatsbürgerschaft als Voraussetzung.
+@nicht-modelliert 10000149/p6/abs1: Grundsatz des objektivierten Verfahrens.
+@nicht-modelliert 10000149/p6/abs1a: Weiterbeschäftigung von Mitarbeitern ohne Ausschreibung; nicht gerechnet.
+@nicht-modelliert 10000149/p6/abs1b: Weiterbeschäftigung; nicht gerechnet.
+@nicht-modelliert 10000149/p6/abs1c: Fristhemmung zu Abs 1b.
+@nicht-modelliert 10000149/p6/abs2: Anforderungsprofil.
+@nicht-modelliert 10000149/p6/abs3/satz3: Mitteilung an die Bewerber.
+@nicht-modelliert 10000149/p6/abs3/satz4: Keine Parteistellung.
+@nicht-modelliert 10000149/p6/abs4: Verfahren bei nur einem Bewerber; nicht gerechnet.
+@nicht-modelliert 10000149/p6/abs5: Verordnungsermächtigung.
+@nicht-modelliert 10000149/p6/abs5a: Verordnungsermächtigung.
+@nicht-modelliert 10000149/p6/abs6: Zusätzliche Verfahrensschritte.
+@nicht-modelliert 10000149/p8/abs1: Beurteilung durch Gutachter.
+@nicht-modelliert 10000149/p8/abs2: Verordnung über die Bewertung.
+@nicht-modelliert 10000149/p8/abs3: Durchschnittsbildung; der Durchschnitt ist Eingabe.
+@nicht-modelliert 10000149/p8/abs4: Reihung bei Gleichstand; nicht gerechnet.
+@nicht-modelliert 10000149/p8/abs6/satz2: Mitteilung an nicht in Betracht kommende Bewerber.
+@nicht-modelliert 10000149/p8/abs6/satz3: Sinngemäße Anwendung bei Sammelausschreibungen.
+@nicht-modelliert 10000149/p8/abs7: Keine Parteistellung.
+@nicht-modelliert 10000149/p10/abs1/lita: Inhalt der Information.
+@nicht-modelliert 10000149/p10/abs1/litb: Inhalt der Information.
+@nicht-modelliert 10000149/p10/abs1/litc: Inhalt der Information.
+@nicht-modelliert 10000149/p10/abs2: Frist der Behörde für die Auskunft; nicht gerechnet.
+@nicht-modelliert 10000149/p10/abs4: Gang der Überprüfung.
+@nicht-modelliert 10000149/p10/abs5: Folgen der Überprüfung.
+@nicht-modelliert 10000149/p10/abs6: Mitteilung des Ergebnisses.
+@nicht-modelliert 10000149/p10/abs7: Verweis auf § 9.
+@nicht-modelliert 10000149/p10/abs8: Keine Parteistellung.
+@nicht-modelliert 10000149/p11/abs1: Ergebnis gilt als Aufnahmeempfehlung; nur über die Ausnahme in Abs 2 gerechnet.
+@nicht-modelliert 10000149/p11/abs2/satz2: Kenntnisnahme durch die Landesregierung.
+@nicht-modelliert 10000149/p11/abs3: Begründungspflicht bei Abweichen.
+@nicht-modelliert 10000149/p11/abs4: Vorzug von Landesbediensteten; nicht gerechnet.
+
 Keine Rechtsauskunft. Siehe README.
 
 ## Geltungsbeginn
@@ -95,7 +134,7 @@ Die Suche nach der Norm kann Entscheidungen übersehen, die den Paragraphen nur 
 * **Aufnahmeempfehlung (`aufnahmeempfehlung`):** § 11 Abs 2 fragt nach „allen Bewerbern“. Eine Empfehlung fehlt nur, wenn der beste
   Durchschnitt schlechter als 3 ist. Ein Durchschnitt von genau 3,00 ist nicht „schlechter als die Note 3“ und gilt als Empfehlung.
   Durchschnittswerte sind in Hundertsteln angegeben; § 3 der Kärntner Objektivierungsverordnung verlangt zwei Dezimalstellen
-  („Errechnete Durchschnittsnoten sind mit zwei Dezimalstellen zu ermitteln“). § 11 Abs 1 (Empfehlung für den an erster
+  (‚Errechnete Durchschnittsnoten sind mit zwei Dezimalstellen zu ermitteln‘). § 11 Abs 1 (Empfehlung für den an erster
   Stelle Gereihten) ist nur über den Ausschluss in Abs 2 gerechnet.
 * **„Mindestens 3“ bei Noten (`ueberpruefungBegehrbar`):** § 10 Abs 3 lässt offen, ob der Zahlenwert ab 3,00 oder mindestens die
   Note 3 gemeint ist. Sicher `ja` ist nur der Durchschnitt 3,00; andere Werte sind innerhalb der Frist `offen`.
@@ -180,7 +219,8 @@ def fristGewahrt (ereignis tag : Datum) (tage : Nat) : Wertung :=
 /-! ## § 2: Geltungsbereich -/
 
 /-- § 2 lit a und b: Das Gesetz gilt nicht, wenn dienstrechtliche Bestimmungen gesonderte Aufnahmeverfahren enthalten (Wertung)
-    oder für Landeslehrer und Leitungen an öffentlichen Pflichtschulen (Tatsache `landeslehrer`). -/
+    oder für Landeslehrer und Leitungen an öffentlichen Pflichtschulen (Tatsache `landeslehrer`).
+    @key 10000149/p2 -/
 def geltungsbereich (gesonderteVerfahren : Wertung) (landeslehrer : Bool) : Wertung :=
   nicht (oder gesonderteVerfahren (ofBool landeslehrer))
 
@@ -216,7 +256,8 @@ def Ausnahme6.ab : Ausnahme6 → Datum
   | _ => fassungBeginn
 
 /-- § 4 Abs 6: Entfällt die Ausschreibung wegen der Ausnahme `g`? Gilt, wenn die Voraussetzungen der lit erfüllt sind (Eingabe)
-    und die Ausnahme zum Stichtag im Gesetz steht. `none` vor der modellierten Fassung. -/
+    und die Ausnahme zum Stichtag im Gesetz steht. `none` vor der modellierten Fassung.
+    @key 10000149/p4/abs6 -/
 def ausschreibungEntfaellt (g : Ausnahme6) (stichtag : Datum) (voraussetzungen : Bool) : Option Bool :=
   if inFassung stichtag then some (voraussetzungen && Datum.le g.ab stichtag) else none
 
@@ -246,7 +287,8 @@ def zweiJahreFrist (w : Wiederverwendung) (begruendung : Datum) : Bool :=
      | none => false)
 
 /-- § 4 Abs 3 lit a bis c und die wichtigen Gründe: Die Ausschreibung darf unterbleiben, wenn alle Voraussetzungen zutreffen
-    (Befugnis, keine Pflicht). `none` vor der modellierten Fassung. -/
+    (Befugnis, keine Pflicht). `none` vor der modellierten Fassung.
+    @key 10000149/p4/abs3 -/
 def unterbleibenAbs3 (w : Wiederverwendung) (stichtag : Datum) : Option Wertung :=
   if inFassung stichtag then
     some (und (und (und (ofBool w.vorausgegangen) (ofBool (zweiJahreFrist w stichtag))) w.vergleichbar) w.wichtigeGruende)
@@ -255,7 +297,8 @@ def unterbleibenAbs3 (w : Wiederverwendung) (stichtag : Datum) : Option Wertung 
 /-! ## § 5 Abs 2: Frist der Ausschreibung -/
 
 /-- § 5 Abs 2: Die Bewerbungsfrist ist mit mindestens zwei Wochen festzusetzen. Gezählt werden Kalendertage ab der
-    Ausschreibung; der Tag der Ausschreibung zählt nicht (Annahme). Der Wortlaut gilt seit 1992. -/
+    Ausschreibung; der Tag der Ausschreibung zählt nicht (Annahme). Der Wortlaut gilt seit 1992.
+    @key 10000149/p5/abs2 -/
 def bewerbungsfristMindestens (ausschreibung frist : Datum) : Bool :=
   Datum.le (Datum.plusTage ausschreibung 14) frist
 
@@ -265,38 +308,44 @@ def bewerbungsfristMindestens (ausschreibung frist : Datum) : Bool :=
 def vorauswahlSchwelle (sammel : Bool) : Nat := if sammel then 20 else 10
 
 /-- § 6 Abs 3 Satz 1: Mit mehr als einem Verfahrensschritt und mehr Bewerbern als die Schwelle werden zuerst einzelne Schritte mit
-    allen Bewerbern durchgeführt. `none` vor der modellierten Fassung. -/
+    allen Bewerbern durchgeführt. `none` vor der modellierten Fassung.
+    @key 10000149/p6/abs3/satz1 -/
 def vorauswahlNoetig (stichtag : Datum) (sammel : Bool) (bewerber : Nat) (mehrereSchritte : Bool) : Option Bool :=
   if inFassung stichtag then some (mehrereSchritte && decide (vorauswahlSchwelle sammel < bewerber)) else none
 
 /-- § 6 Abs 3 Satz 2: Höchstzahl der besten Bewerber, die weiter beteiligt werden, ohne die Ausnahme der Note 5 gerechnet (mit ihr können
     es weniger sein; Gleichstand ist nicht gerechnet): zehn, bei Sammelausschreibungen die Zahl der Planstellen vermehrt um zehn.
-    `none` vor der modellierten Fassung. -/
+    `none` vor der modellierten Fassung.
+    @key 10000149/p6/abs3/satz2 -/
 def weiterBeteiligte (stichtag : Datum) (sammel : Bool) (planstellen : Nat) : Option Nat :=
   if inFassung stichtag then some (if sammel then planstellen + 10 else 10) else none
 
 /-! ## § 8: Teilbereiche und Mitteilung -/
 
 /-- § 8 Abs 5: Ein negativer Teilbereich schließt die positive Bewertung aus (`nein`). Alle positiven Teilbereiche erlauben sie nur
-    (`offen`): der Satz ist eine notwendige Bedingung, keine Pflicht. -/
+    (`offen`): der Satz ist eine notwendige Bedingung, keine Pflicht.
+    @key 10000149/p8/abs5 -/
 def schrittPositivErlaubt (teile : List Wertung) : Wertung :=
   if teile.any (fun w => w = nein) then nein else offen
 
 /-- § 8 Abs 6 Satz 1: Höchstfrist für die Mitteilung, eine Woche (sieben Kalendertage) nach dem letzten Verfahrensschritt.
-    „Unverzüglich“ ist nicht gerechnet. -/
+    „Unverzüglich“ ist nicht gerechnet.
+    @key 10000149/p8/abs6/satz1 -/
 def mitteilungInHoechstfrist (letzterSchritt mitteilung : Datum) : Wertung :=
   fristGewahrt letzterSchritt mitteilung 7
 
 /-! ## § 10: Begehren -/
 
-/-- § 10 Abs 1: Das Begehren um Information ist binnen drei Tagen nach Erhalt der Mitteilung (§ 8 Abs 6) zu stellen. -/
+/-- § 10 Abs 1: Das Begehren um Information ist binnen drei Tagen nach Erhalt der Mitteilung (§ 8 Abs 6) zu stellen.
+    @key 10000149/p10/abs1/satz1 -/
 def informationsbegehrenRechtzeitig (erhalt begehren : Datum) : Wertung :=
   fristGewahrt erhalt begehren 3
 
 /-- § 10 Abs 3: Die amtswegige Überprüfung kann begehrt werden, wenn der Bewerber nicht in Betracht kommt, Information nach Abs 1
     begehrt hat und der Durchschnittswert „mindestens 3“ ist, binnen drei Tagen nach der Antwort. Die Werte sind Noten: „mindestens 3“
     kann den Zahlenwert ab 3,00 oder mindestens die Note 3 (Zahlenwert bis 3,00) meinen. Nur bei genau 3,00 (300 Hundertstel) stimmen
-    beide Lesarten überein; sonst ist das Ergebnis innerhalb der Frist `offen`. Ohne die beiden Tatsachen und nach der Frist `nein`. -/
+    beide Lesarten überein; sonst ist das Ergebnis innerhalb der Frist `offen`. Ohne die beiden Tatsachen und nach der Frist `nein`.
+    @key 10000149/p10/abs3 -/
 def ueberpruefungBegehrbar (nichtInBetracht informationBegehrt : Bool) (durchschnittHundertstel : Nat)
     (antwort begehren : Datum) : Wertung :=
   if nichtInBetracht && informationBegehrt then
@@ -308,7 +357,8 @@ def ueberpruefungBegehrbar (nichtInBetracht informationBegehrt : Bool) (durchsch
 
 /-- § 11 Abs 2: Das Ergebnis gilt nicht als Aufnahmeempfehlung, wenn für alle Bewerber eine Durchschnittsnote schlechter als 3
     ergeben hat; sonst gilt es als Empfehlung für den an erster Stelle Gereihten. Durchschnitte in Hundertsteln
-    (3,00 ist 300, „schlechter als 3“ heißt mehr als 300). Ohne Bewerber `none`. -/
+    (3,00 ist 300, „schlechter als 3“ heißt mehr als 300). Ohne Bewerber `none`.
+    @key 10000149/p11/abs2/satz1 -/
 def aufnahmeempfehlung (durchschnitte : List Nat) : Option Wertung :=
   match durchschnitte with
   | [] => none

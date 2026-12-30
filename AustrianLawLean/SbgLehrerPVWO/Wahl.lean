@@ -5,6 +5,23 @@ import AustrianLawLean.Grundlagen.Wertung
 /-!
 # Salzburger Landeslehrer-Personalvertretungs-Wahlordnung: Wahlausschuss, Monatsfrist, Zulassung, Wahlzahl, Fristende
 
+@nicht-modelliert 10000153/p8/abs2: Wählerverzeichnis: Verfahren.
+@nicht-modelliert 10000153/p8/abs3: Wählerlisten bei Sprengelwahlkommissionen.
+@nicht-modelliert 10000153/p11/abs1: Prüfung der Wahlvorschläge; Verfahren.
+@nicht-modelliert 10000153/p11/abs2: Frist des Wahlausschusses zur Entscheidung; nicht gerechnet.
+@nicht-modelliert 10000153/p11/abs4: Änderungsrecht der Wählergruppe; Frist nicht gerechnet.
+@nicht-modelliert 10000153/p11/abs5: Zurückziehung; rückwärts gerechnete Frist, nicht gerechnet.
+@nicht-modelliert 10000153/p11/abs6: Rechtsmittel.
+@nicht-modelliert 10000153/p25/abs1/satz1: Einleitung der Mandatsberechnung.
+@nicht-modelliert 10000153/p25/abs1/satz2: Einleitung.
+@nicht-modelliert 10000153/p25/abs1/litc: Losentscheid bei Gleichstand; nicht gerechnet.
+@nicht-modelliert 10000153/p25/abs2: Niederschrift.
+@nicht-modelliert 10000153/p45/abs1: Zählung der Tagesfristen; das rechnerische Ende ist Eingabe.
+@nicht-modelliert 10000153/p45/abs2: Wochenfristen; nicht gerechnet.
+@nicht-modelliert 10000153/p45/abs3: Lauf der Frist über freie Tage.
+@nicht-modelliert 10000153/p45/abs5: Postlauf.
+@nicht-modelliert 10000153/p45/abs6: Begriff der Arbeitstage.
+
 Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, Salzburger Landeslehrer-Personalvertretungs-Wahlordnung (Gesetzesnummer 10000153), geltende Fassung am 30. Dezember 2026.
@@ -103,7 +120,8 @@ def stichtagFassung : Datum := ⟨2026, 12, 30⟩
 /-! ## § 2: Größe des Dienststellenwahlausschusses -/
 
 /-- Anzahl der Mitglieder des Dienststellenwahlausschusses nach § 2 bei `n` Landeslehrern der Dienststelle am Stichtag `stichtag`. `none` für weniger als
-    20 Landeslehrer (der Text nennt dafür keine Zahl: nicht geregelt, nie 0) und `none` für einen Stichtag vor der Fassung von 2004. -/
+    20 Landeslehrer (der Text nennt dafür keine Zahl: nicht geregelt, nie 0) und `none` für einen Stichtag vor der Fassung von 2004.
+    @key 10000153/p2 -/
 def wahlausschussGroesse (stichtag : Datum) (n : Nat) : Option Nat :=
   if Datum.lt stichtag fassungSeit2004 then none
   else if 20 ≤ n ∧ n ≤ 300 then some 3
@@ -132,7 +150,8 @@ theorem wahlausschuss_ungerade (stichtag : Datum) (n m : Nat) (h : wahlausschuss
 /-- Erfüllt ein Landeslehrer die Monatsfrist des § 8 Abs 1 am Tag der Wahlausschreibung? `ja`, wenn er am Tag der Ausschreibung seit dem Beginn des
     Dienststandes mindestens einen Monat Landeslehrer ist (`Datum.plusMonate`); `nein`, wenn nicht. Hat der Zielmonat den Tag des Dienstbeginns nicht
     (Klemmung: 31. Jänner → 28. Februar), ist der Klemmtag selbst `offen` und der Tag danach `ja` (Lesart: die Frist endet am Klemmtag oder erst am Tag
-    danach). `offen` auch für eine Ausschreibung vor der Fassung von 2004. Nur diese Frist: das Wahlrecht nach § 15 BPVG ist nicht geprüft. -/
+    danach). `offen` auch für eine Ausschreibung vor der Fassung von 2004. Nur diese Frist: das Wahlrecht nach § 15 BPVG ist nicht geprüft.
+    @key 10000153/p8/abs1 -/
 def monatsfristErfuellt (dienststandBeginn ausschreibung : Datum) : Wertung :=
   let frueh := dienststandBeginn.plusMonate 1
   let spaet := if frueh.tag < dienststandBeginn.tag then frueh.folgetag else frueh
@@ -162,7 +181,8 @@ theorem monatsfrist_vor_2004 : monatsfristErfuellt ⟨2003, 1, 1⟩ ⟨2004, 1, 
 /-- Steht § 11 Abs 3 einer Verweigerung der Zulassung eines Wahlvorschlages nicht entgegen? § 11 Abs 3 sagt „nur dann … wenn“: Einer der drei Gründe
     (zu spät eingereicht; zu wenige Unterschriften; kein wählbarer Wahlwerber) ist eine notwendige Bedingung der Verweigerung. Die Gründe sind Tatfragen und
     werden als Wertungen eingegeben (keine Voreinstellung). `ja`: ein Grund liegt vor, damit ist die Verweigerung nicht ausgeschlossen (nicht geboten; die
-    Mängelbehebung nach § 11 Abs 1 ist nicht geprüft). `nein`: kein Grund, die Zulassung ist geboten. `offen`: ohne ein `ja` ist mindestens ein Grund unbekannt. -/
+    Mängelbehebung nach § 11 Abs 1 ist nicht geprüft). `nein`: kein Grund, die Zulassung ist geboten. `offen`: ohne ein `ja` ist mindestens ein Grund unbekannt.
+    @key 10000153/p11/abs3 -/
 def verweigerungNichtAusgeschlossen (fristVersaeumt unterschriftenFehlen keinWaehlbarer : Wertung) : Wertung :=
   Wertung.oder fristVersaeumt (Wertung.oder unterschriftenFehlen keinWaehlbarer)
 
@@ -189,13 +209,15 @@ def anzahlQuotienten (stimmen : List Nat) (n p q : Nat) (streng : Bool) : Nat :=
       if streng then decide (p * (j + 1) < v * q) else decide (p * (j + 1) ≤ v * q))).length) 0
 
 /-- `p/q` ist die Wahlzahl für `n` Mandate (§ 25 Abs 1 lit a): Es gibt mindestens `n` Quotienten `≥ p/q`, aber weniger als `n` `> p/q`; also ist sie
-    die `n`-größte der angeschriebenen Zahlen (mit ihrer Vielfachheit). `p` und `q` sind positiv. -/
+    die `n`-größte der angeschriebenen Zahlen (mit ihrer Vielfachheit). `p` und `q` sind positiv.
+    @key 10000153/p25/abs1/lita -/
 def istWahlzahl (stimmen : List Nat) (n p q : Nat) : Bool :=
   decide (0 < p) && decide (0 < q) && decide (n ≤ anzahlQuotienten stimmen n p q false) &&
     decide (anzahlQuotienten stimmen n p q true < n)
 
 /-- Die Mandate einer Wählergruppe mit `v` Stimmen bei der Wahlzahl `p/q` (§ 25 Abs 1 lit b): so oft wie die Wahlzahl in `v` enthalten ist, also
-    `⌊v / (p/q)⌋ = ⌊v * q / p⌋`. -/
+    `⌊v / (p/q)⌋ = ⌊v * q / p⌋`.
+    @key 10000153/p25/abs1/litb -/
 def mandate (v p q : Nat) : Nat := v * q / p
 
 /-- Beispiel: drei Sitze, Stimmen 600, 300 und 100. Die drittgrößte angeschriebene Zahl ist 300 (600, 300, 300, 200, 150, …): Wahlzahl 300.
@@ -221,7 +243,7 @@ theorem mandate_mono (v w p q : Nat) (h : v ≤ w) : mandate v p q ≤ mandate w
     endet die Frist am nächsten Tag, der kein solcher ist. Gerechnet wie `Regel.art5` mit dem Karfreitag als freiem Tag (Gleichheit an den Beispielen,
     im Kopf). Fristen nach Wochen (§ 45 Abs 2) sind nicht gerechnet. Gemeint sind nur vorwärts laufende
     Fristen; zurückgerechnete (etwa bis zum zehnten Tag vor dem Wahltag, § 11 Abs 5) entscheidet diese Funktion nicht. `none` für Daten aus einem Jahr unter 2000: die Tageszahl ist dort nicht geprüft
- -/
+    @key 10000153/p45/abs4 -/
 def fristende (rechnerisch : Datum) : Option Datum :=
   if rechnerisch.jahr < 2000 then none
   else some (Datum.ofTag (Regel.verschiebe Regel.art5 (argKalender .ja) true rechnerisch.toTag))

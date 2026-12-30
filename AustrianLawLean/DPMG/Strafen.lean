@@ -33,6 +33,13 @@ sind seit dem Inkrafttreten unverändert.
 * Das Finanzstrafgesetz: § 29 FinStrG ist nach § 29 Abs 3 und § 30 Abs 3 nicht anzuwenden; was er regelt, ist nicht gelesen.
 * Strafen nach anderen Gesetzen für dieselbe Tat.
 
+@nicht-modelliert 20011970/p29/abs1: Tatbestand der Registrierungsverletzung; Eingabe `Verstoss`.
+@nicht-modelliert 20011970/p30/abs1: Tatbestand der Meldepflichtverletzung; Eingabe `Verstoss`.
+@nicht-modelliert 20011970/p31/abs1: Tatbestand der Finanzordnungswidrigkeit; Eingabe `Verstoss`.
+@nicht-modelliert 20011970/p29/abs3: Keine Selbstanzeige nach § 29 FinStrG; nicht gerechnet.
+@nicht-modelliert 20011970/p30/abs3: Keine Selbstanzeige nach § 29 FinStrG; nicht gerechnet.
+@nicht-modelliert 20011970/p32: Zuständigkeit (nie das Gericht); im Kopf genannt.
+
 Keine Rechtsauskunft. Siehe README.
 -/
 
@@ -69,7 +76,10 @@ inductive Ahndung where
 
 /-- Höchstmaß der Geldstrafe: § 29 Abs 2 und § 30 Abs 2 (Registrierung und Meldung): 200 000 Euro bei Vorsatz, 100 000 Euro bei grober
     Fahrlässigkeit. § 31 Abs 2 (Sorgfalt): 20 000 Euro bei Vorsatz, 10 000 Euro bei grober Fahrlässigkeit. Leichte Fahrlässigkeit: keine Strafe
-    nach diesem Gesetz. -/
+    nach diesem Gesetz.
+    @key 20011970/p29/abs2
+    @key 20011970/p30/abs2
+    @key 20011970/p31/abs2 -/
 def hoechstmass : Verstoss → Schuld → Ahndung
   | .registrierung, .vorsatz => .hoechstens 20000000
   | .registrierung, .grobFahrlaessig => .hoechstens 10000000

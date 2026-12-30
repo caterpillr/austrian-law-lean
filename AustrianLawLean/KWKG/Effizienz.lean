@@ -54,6 +54,9 @@ Zeitraum, nicht nur der für Strom.
 * Die Förderung selbst (§ 7 und § 10 treten am 31. 12. 2020 außer Kraft, siehe `KWKG/Foerderung`).
 * § 5 Abs 1 Z 2 (Endverbraucher) und § 5 Abs 1 Z 4 (Begriff KWK-Anlage): Begriffe ohne Rechtsfolge in diesem Modul.
 
+@nicht-modelliert 20005916/p8/abs2/satz3: Bedachtnahmegebot ohne Rechenregel.
+@nicht-modelliert 20005916/p8/abs3: Aufgehoben.
+
 Keine Rechtsauskunft. Siehe README.
 -/
 
@@ -74,7 +77,8 @@ structure Monat where
   strom : Nat
   deriving DecidableEq, Repr
 
-/-- Die Bedingung des § 8 Abs 2 ohne Division: 10·W + 15·E ≥ 9·B (entspricht 2/3·W/B + E/B ≥ 0,6 mit B > 0). -/
+/-- Die Bedingung des § 8 Abs 2 ohne Division: 10·W + 15·E ≥ 9·B (entspricht 2/3·W/B + E/B ≥ 0,6 mit B > 0).
+    @key 20005916/p8/abs2/satz1 -/
 def Monat.bedingung (m : Monat) : Bool :=
   decide (9 * m.brennstoff ≤ 10 * m.waerme + 15 * m.strom)
 
@@ -88,7 +92,9 @@ def summe : List Monat → Monat
   | m :: ms => ⟨m.waerme + (summe ms).waerme, m.brennstoff + (summe ms).brennstoff, m.strom + (summe ms).strom⟩
 
 /-- Die Lesarten zum Betrachtungszeitraum (Monat oder Jahr) zusammen: `ja`, wenn jeder Monat erfüllt ist (dann auch die
-    Summe), `nein`, wenn die Summe nicht erfüllt ist (dann ist ein Monat mit Brennstoff nicht erfüllt), sonst `offen`. Eine leere Liste ist `offen`. -/
+    Summe), `nein`, wenn die Summe nicht erfüllt ist (dann ist ein Monat mit Brennstoff nicht erfüllt), sonst `offen`. Eine leere Liste ist `offen`.
+    @key 20005916/p8/abs1
+    @key 20005916/p8/abs2/satz2 -/
 def kriterium (ms : List Monat) : Wertung :=
   if ms.isEmpty then .offen
   else if ms.all (fun m => m.brennstoff != 0 && m.bedingung) then .ja

@@ -42,6 +42,19 @@ Die Funktionen gelten für Meldezeiträume und Tage ab 1. 1. 2023 (§ 35 Abs 1).
   ersten Meldezeitraums: dafür `bestand := false` eingeben.
 * § 15 Abs 3 (Löschung zehn Jahre nach dem Meldezeitraum), § 23 (36 Monate), § 27 (Informationsaustausch binnen zwei Monaten).
 
+@nicht-modelliert 20011970/p7/abs1/satz1: Wahl des Mitgliedstaats der Registrierung; Annahme Registrierung im Inland.
+@nicht-modelliert 20011970/p7/abs2: Registrierung nach Wegfall einer Freistellung nach § 4 Abs 3; nicht gerechnet.
+@nicht-modelliert 20011970/p7/abs3: Folgen der unterlassenen Registrierung; nicht gerechnet.
+@nicht-modelliert 20011970/p7/abs4: Vorgehen des Finanzamts.
+@nicht-modelliert 20011970/p7/abs5: Verordnungsermächtigung.
+@nicht-modelliert 20011970/p8/abs1: Inhalt der Registrierung (Angabenliste).
+@nicht-modelliert 20011970/p14/abs2: Sonderregel für Betreiber nach § 4 Abs 4 Z 2; nicht gerechnet.
+@nicht-modelliert 20011970/p14/abs3/satz2: Form der Übermittlung.
+@nicht-modelliert 20011970/p14/abs3/satz3: Verordnungsermächtigung.
+@nicht-modelliert 20011970/p16/abs1/satz1: Voraussetzungen des Nachweises; nur die Frist ist gerechnet.
+@nicht-modelliert 20011970/p16/abs2: Wahl des Mitgliedstaats; nicht gerechnet.
+@nicht-modelliert 20011970/p16/abs3: Verordnungsermächtigung.
+
 Keine Rechtsauskunft. Siehe README.
 -/
 
@@ -70,7 +83,8 @@ def monatsfrist (ab : Datum) : Datum := Datum.plusMonate ab 1
 
 /-- § 7 Abs 1 Satz 2: rechnerischer letzter Tag der Registrierung für einen Plattformbetreiber nach § 4 Abs 4 Z 2, der sich im Inland
     registriert (beides vorausgesetzt) und dessen Tätigkeit am `aufnahme` begann.
-    Bis einschließlich 31. 12. 2022 gilt der 31. 1. 2023; bei einer Aufnahme nach dem 31. 12. 2022 ein Monat ab der Aufnahme. -/
+    Bis einschließlich 31. 12. 2022 gilt der 31. 1. 2023; bei einer Aufnahme nach dem 31. 12. 2022 ein Monat ab der Aufnahme.
+    @key 20011970/p7/abs1/satz2 -/
 def registrierungRechnerisch (aufnahme : Datum) : Datum :=
   if Datum.le aufnahme (dat 2022 12 31) then dat 2023 1 31 else monatsfrist aufnahme
 
@@ -78,7 +92,8 @@ def registrierungRechnerisch (aufnahme : Datum) : Datum :=
 def registrierungEnde (aufnahme : Datum) : Option Ende :=
   endeBao108 (registrierungRechnerisch aufnahme)
 
-/-- § 8 Abs 2: Jede Änderung einer Registrierungsangabe ist innerhalb eines Monats mitzuteilen. Rechnerischer letzter Tag. -/
+/-- § 8 Abs 2: Jede Änderung einer Registrierungsangabe ist innerhalb eines Monats mitzuteilen. Rechnerischer letzter Tag.
+    @key 20011970/p8/abs2 -/
 def aenderungRechnerisch (aenderung : Datum) : Datum :=
   monatsfrist aenderung
 
@@ -88,7 +103,8 @@ def aenderungEnde (aenderung : Datum) : Option Ende :=
 
 /-! ## § 14 Abs 3: Meldung beim Finanzamt -/
 
-/-- § 14 Abs 3: Die Meldung für den Meldezeitraum `jahr` (Kalenderjahr) ist bis spätestens 31. Jänner des folgenden Kalenderjahres zu übermitteln. -/
+/-- § 14 Abs 3: Die Meldung für den Meldezeitraum `jahr` (Kalenderjahr) ist bis spätestens 31. Jänner des folgenden Kalenderjahres zu übermitteln.
+    @key 20011970/p14/abs3/satz1 -/
 def meldefristRechnerisch (jahr : Nat) : Datum := Datum.plusJahre (dat jahr 1 31) 1
 
 /-- Das Ende der Meldefrist nach § 14 Abs 3 für den Meldezeitraum `jahr`. `none` für Meldezeiträume vor 2023. -/
@@ -103,7 +119,8 @@ def meldungRechtzeitig (jahr : Nat) (eingang : Datum) : Option Wertung.Wertung :
 /-! ## § 16 Abs 1: Nachweis der Befreiung -/
 
 /-- § 16 Abs 1: Der Nachweis, dass eine Meldung schon in einem anderen Staat erfolgt ist, ist bis 15. Februar des folgenden Meldezeitraums
-    zu erbringen. Rechnerischer letzter Tag. -/
+    zu erbringen. Rechnerischer letzter Tag.
+    @key 20011970/p16/abs1/satz2 -/
 def nachweisRechnerisch (jahr : Nat) : Datum := Datum.plusJahre (dat jahr 2 15) 1
 
 /-- Das Ende der Nachweisfrist nach § 16 Abs 1. `none` für Meldezeiträume vor 2023. -/
@@ -115,11 +132,14 @@ def nachweisEnde (jahr : Nat) : Option Ende :=
 /-- § 22 Abs 2 Satz 1: Für Anbieter, die am 1. 1. 2023 (oder bei Beginn der Betreiberpflicht) bereits auf der Plattform registriert waren,
     endet die Frist für die Verfahren nach §§ 17, 18 Abs 2 und 3, 19, 20, 21 erst am 31. 12. des **zweiten** Meldezeitraums. Das
     Modul gibt das Jahr des Fristendes aus: `beginnJahr` ist das erste Meldezeitraum-Jahr des Betreibers, `bestand` die Registrierung
-    am Stichtag. Nur der erste Meldezeitraum eines Bestandsanbieters verschiebt sich; ab dem dritten gilt § 22 Abs 1 (Satz 2). -/
+    am Stichtag. Nur der erste Meldezeitraum eines Bestandsanbieters verschiebt sich; ab dem dritten gilt § 22 Abs 1 (Satz 2).
+    @key 20011970/p22/abs2/satz1 -/
 def sorgfaltJahr (beginnJahr zeitraum : Nat) (bestand : Bool) : Nat :=
   if bestand && decide (zeitraum = beginnJahr) then zeitraum + 1 else zeitraum
 
-/-- § 22 Abs 1 (und Abs 2 für den Bestand): der rechnerische letzte Tag, der 31. 12. des maßgeblichen Jahres. -/
+/-- § 22 Abs 1 (und Abs 2 für den Bestand): der rechnerische letzte Tag, der 31. 12. des maßgeblichen Jahres.
+    @key 20011970/p22/abs1
+    @key 20011970/p22/abs2/satz2 -/
 def sorgfaltRechnerisch (beginnJahr zeitraum : Nat) (bestand : Bool) : Datum :=
   dat (sorgfaltJahr beginnJahr zeitraum bestand) 12 31
 
