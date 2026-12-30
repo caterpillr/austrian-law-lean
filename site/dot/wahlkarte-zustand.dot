@@ -1,0 +1,18 @@
+digraph "Wahlkarte: beschädigt oder falsch ausgefüllt" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Wahlkarte: beschädigt oder falsch ausgefüllt"; labelloc=t; fontname="Helvetica";
+  "kaputt" [label="Ist die Karte beschädigt oder\nhaben Sie sie falsch ausgefüllt?", URL="docs/AustrianLawLean/NRWO/Wahlkarte.html#AustrianLawLean.NRWO.Wahlkarte.duplikat", tooltip="Ist die Karte beschädigt oder haben Sie sie falsch ausgefüllt?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40250834/NOR40250834.html", fillcolor="#dbe9f7"];
+  "verschlossen" [label="Ist sie schon zugeklebt oder\ndie Erklärung unterschrieben?", URL="docs/AustrianLawLean/NRWO/Wahlkarte.html#AustrianLawLean.NRWO.Wahlkarte.duplikat", tooltip="Ist sie schon zugeklebt oder die Erklärung unterschrieben?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40250834/NOR40250834.html", fillcolor="#f2f2f2"];
+  "k-keinduplikat" [label="Offen: Kein Duplikat\nvorgesehen. Gemeinde\nfragen. Die Briefwahl\nist nichtig, wenn ein\nHerausnehmen des Kuverts\nmöglich wäre oder Ihre\nDaten unlesbar sind.", URL="docs/AustrianLawLean/NRWO/Wahlkarte.html#AustrianLawLean.NRWO.Wahlkarte.duplikat", tooltip="Offen: Kein Duplikat vorgesehen. Gemeinde fragen. Die Briefwahl ist nichtig, wenn ein Herausnehmen des Kuverts möglich wäre oder Ihre Daten unlesbar sind.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40250834/NOR40250834.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-duplikat" [label="Sofort zur\nGemeinde zurück-\nbringen. Sie kann\neine neue Karte\nausstellen.", URL="docs/AustrianLawLean/NRWO/Wahlkarte.html#AustrianLawLean.NRWO.Wahlkarte.duplikat", tooltip="Sofort zur Gemeinde zurück- bringen. Sie kann eine neue Karte ausstellen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40250834/NOR40250834.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-duplikatunklar" [label="Offen: Sofort mit der\nKarte zur Gemeinde. Eine\nneue kann es nur geben,\nwenn sie unbrauchbar,\nnicht zugeklebt und\nnicht unterschrieben\nist.", URL="docs/AustrianLawLean/NRWO/Wahlkarte.html#AustrianLawLean.NRWO.Wahlkarte.duplikat", tooltip="Offen: Sofort mit der Karte zur Gemeinde. Eine neue kann es nur geben, wenn sie unbrauchbar, nicht zugeklebt und nicht unterschrieben ist.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40250834/NOR40250834.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-weiter" [label="Weiter mit Bild 6.", URL="docs/AustrianLawLean/NRWO/Wahlkarte.html#AustrianLawLean.NRWO.Wahlkarte.rechtzeitig", tooltip="Weiter mit Bild 6.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40250843/NOR40250843.html", fillcolor="#d0d0d0", peripheries=2];
+  "kaputt" -> "verschlossen" [label="ja"];
+  "verschlossen" -> "k-keinduplikat" [label="ja"];
+  "verschlossen" -> "k-duplikat" [label="nein"];
+  "verschlossen" -> "k-duplikatunklar" [label="unklar"];
+  "kaputt" -> "k-weiter" [label="nein"];
+  "kaputt" -> "k-duplikatunklar" [label="unklar"];
+}

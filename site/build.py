@@ -425,6 +425,9 @@ DIAGRAMM_SEITEN = [
     ("site/waffe-diagramm.md", "diagramme/waffe.html"),
     ("site/familienbeihilfe-diagramm.md", "diagramme/familienbeihilfe.html"),
     ("site/nationalratswahl-diagramm.md", "diagramme/nationalratswahl.html"),
+    ("site/wahl-diagramme.md", "diagramme/wahlen.html"),
+    ("site/wahlkarte-diagramm.md", "diagramme/wahlkarte.html"),
+    ("site/demonstration-diagramm.md", "diagramme/demonstration.html"),
 ]
 # Unterseiten unter „Verwandte Projekte“ (je Projekt oder Gruppe eine Seite): (Quelle, Ausgabe). Navigation „Verwandte Projekte“.
 VERWANDTE_SEITEN = [
@@ -2018,6 +2021,7 @@ FRAGEN_ZU_DATEI = {"Wohnungseigentum": "Wohnungseigentum", "Mietrecht": "Miete"}
 FRAGEN_GRUPPE = {
     "NoeElternkarenz": 2,  # AustrianLawLean/Fragen/NoeElternkarenz.lean (NÖ MSchLG, NÖ VKUG 2000)
     "FamilieJugendRest": 2,  # AustrianLawLean/Fragen/FamilieJugendRest.lean (Wien, Burgenland, Vorarlberg)
+    "SaatgutDuenger": 5,  # AustrianLawLean/Fragen/SaatgutDuenger.lean (Sortenzulassung, Strafen, Düngemittelzulassung, Meldung)
     "Gesundheitsfonds": 1,  # AustrianLawLean/Fragen/Gesundheitsfonds.lean (Beschlussregeln Steiermark, Oberösterreich)
     "Bauprodukte": 7,  # AustrianLawLean/Fragen/Bauprodukte.lean (Strafen Wien und Vorarlberg)
     "MesswesenTechnikRest": 6,  # AustrianLawLean/Fragen/MesswesenTechnikRest.lean (Akkreditierung, Normung, Beschuß)

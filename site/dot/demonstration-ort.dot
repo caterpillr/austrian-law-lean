@@ -1,0 +1,23 @@
+digraph "Demonstration: Ort und Zeit" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Demonstration: Ort und Zeit"; labelloc=t; fontname="Helvetica";
+  "parlament" [label="Unter freiem Himmel, höchstens\n300 m vom Gebäude, während\nNationalrat, Bundesrat, Bundes-\nversammlung oder Landtag ver-\nsammelt ist (auch Pausen)?", URL="docs/AustrianLawLean/VersG/Ordnung.html#AustrianLawLean.VersG.Ordnung.verbotNachParagraph7", tooltip="Unter freiem Himmel, höchstens 300 m vom Gebäude, während Nationalrat, Bundesrat, Bundes- versammlung oder Landtag ver- sammelt ist (auch Pausen)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12006856/NOR12006856.html", fillcolor="#dbe9f7"];
+  "andere" [label="Gleichzeitig mit einer anderen,\nrechtmäßigen Versammlung am\nselben Ort oder in deren\nSchutzbereich?", URL="docs/AustrianLawLean/VersG/Ordnung.html#AustrianLawLean.VersG.Ordnung.verbotNachParagraph7a", tooltip="Gleichzeitig mit einer anderen, rechtmäßigen Versammlung am selben Ort oder in deren Schutzbereich?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40193093/NOR40193093.html", fillcolor="#f2f2f2"];
+  "drittstaat" [label="Dient sie der politischen\nTätigkeit von Drittstaats-\nangehörigen?", URL="docs/AustrianLawLean/VersG/Untersagung.html#AustrianLawLean.VersG.Untersagung.untersagung", tooltip="Dient sie der politischen Tätigkeit von Drittstaats- angehörigen?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40193088/NOR40193088.html", fillcolor="#f2f2f2"];
+  "v-bann" [label="Verboten: Dort darf dann\nkeine Versammlung statt-\nfinden (gemessen ab der\nAußengrenze des Gebäudes).\nDie Behörde löst sie auf.", URL="docs/AustrianLawLean/VersG/Ordnung.html#AustrianLawLean.VersG.Ordnung.verbotNachParagraph7", tooltip="Verboten: Dort darf dann keine Versammlung statt- finden (gemessen ab der Außengrenze des Gebäudes). Die Behörde löst sie auf.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12006856/NOR12006856.html", fillcolor="#d0d0d0", peripheries=2];
+  "v-schutz" [label="Verboten: ohne Festlegung\n50 m um die andere,\nhöchstens 150 m.", URL="docs/AustrianLawLean/VersG/Ordnung.html#AustrianLawLean.VersG.Ordnung.verbotNachParagraph7a", tooltip="Verboten: ohne Festlegung 50 m um die andere, höchstens 150 m.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40193093/NOR40193093.html", fillcolor="#d0d0d0", peripheries=2];
+  "v-dritt" [label="Offen: Neben Strafgesetzen,\nSicherheit und öffentlichem\nWohl kann sie untersagt wer-\nden, wenn sie Völkerrecht,\ndemokratischen Grundwerten\nu. a. oder außenpolitischen\nInteressen zuwiderläuft. Mit\nfremden Vertretern entscheidet\ndie Bundesregierung.", URL="docs/AustrianLawLean/VersG/Untersagung.html#AustrianLawLean.VersG.Untersagung.untersagung", tooltip="Offen: Neben Strafgesetzen, Sicherheit und öffentlichem Wohl kann sie untersagt wer- den, wenn sie Völkerrecht, demokratischen Grundwerten u. a. oder außenpolitischen Interessen zuwiderläuft. Mit fremden Vertretern entscheidet die Bundesregierung.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40193088/NOR40193088.html", fillcolor="#d0d0d0", peripheries=2];
+  "v-prueft" [label="Offen: Untersagt wird bei\nstrafgesetzwidrigem Zweck oder\nGefahr für Sicherheit oder\nWohl, nur als letztes Mittel.\n§ 13 nennt auch Gesetzes-\nverstöße; ein bloßer Anzeige-\nmangel genügt laut Recht-\nsprechung nicht. Ohne Frist.", URL="docs/AustrianLawLean/VersG/Untersagung.html#AustrianLawLean.VersG.Untersagung.untersagung", tooltip="Offen: Untersagt wird bei strafgesetzwidrigem Zweck oder Gefahr für Sicherheit oder Wohl, nur als letztes Mittel. § 13 nennt auch Gesetzes- verstöße; ein bloßer Anzeige- mangel genügt laut Recht- sprechung nicht. Ohne Frist.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40193088/NOR40193088.html", fillcolor="#d0d0d0", peripheries=2];
+  "v-offen" [label="Offen: Bei der Behörde\nden Schutzbereich und die\nSitzungszeiten erfragen.", URL="docs/AustrianLawLean/VersG/Ordnung.html#AustrianLawLean.VersG.Ordnung.verbotNachParagraph7a", tooltip="Offen: Bei der Behörde den Schutzbereich und die Sitzungszeiten erfragen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40193093/NOR40193093.html", fillcolor="#d0d0d0", peripheries=2];
+  "parlament" -> "v-bann" [label="ja"];
+  "parlament" -> "andere" [label="nein"];
+  "andere" -> "v-schutz" [label="ja"];
+  "andere" -> "drittstaat" [label="nein"];
+  "drittstaat" -> "v-dritt" [label="ja"];
+  "drittstaat" -> "v-prueft" [label="nein"];
+  "drittstaat" -> "v-dritt" [label="unklar"];
+  "andere" -> "v-offen" [label="unklar"];
+  "parlament" -> "v-offen" [label="unklar"];
+}

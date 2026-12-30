@@ -1,6 +1,6 @@
 # Darf ich wählen, darf ich kandidieren?
 
-[← Alle Entscheidungsbäume](diagramme.md) · [Nationalratswahl](nationalratswahl.html)
+[← Wahlen und Versammlung](wahl-diagramme.md) · [Nationalratswahl](nationalratswahl.html)
 
 Die beiden Bäume gelten für die Wahl zum Nationalrat. Wählen darf man ab 16, gewählt werden ab 18. Wer vom **Wahlrecht** ausgeschlossen
 ist, und wer nur von der **Wählbarkeit** ausgeschlossen ist, sind zwei verschiedene Fälle.
