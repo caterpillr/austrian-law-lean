@@ -4217,8 +4217,10 @@
 | [`OoeFwG/Pflichten.lean`](AustrianLawLean/OoeFwG/Pflichten.lean) | §§ 6, 21, 22, 51 Oö. FWG 2015 (Kostenersatz, Verdienstentgang, Sachschaden, Dienststrafen, Strafrahmen) | `schaummittel_beim_brand`, `wahlrecht_neu_alt`, `sachschaden_frist` |
 | [`OoeGemVerbG/Organe.lean`](AustrianLawLean/OoeGemVerbG/Organe.lean) | §§ 5a, 7, 8, 10 Oö. Gemeindeverbändegesetz: Wahl- und Sitzungsfristen, Vorstandsgröße, Vertretung, Einwohnerstichtag | `nachwahlRechtzeitig`, `vorstandGroesseZulaessig`, `einwohnerStichtag` |
 | [`OoeGO/Aufsicht.lean`](AustrianLawLean/OoeGO/Aufsicht.lean) | §§ 98, 101 bis 108 Oö. GemO (Oberösterreich, Aufsicht) | `anonym_nie_ooe`, `rechtswidrigkeit_bleibt`, `ein_aufloesungsgrund_genuegt_ooe` |
+| [`OoeGO/Bezuege.lean`](AustrianLawLean/OoeGO/Bezuege.lean) | § 34 Oö. GemO | `vizeProzent_monoton`, `verspaeteter_bescheid_hindert_nicht` |
 | [`OoeGO/Gemeindegebiet.lean`](AustrianLawLean/OoeGO/Gemeindegebiet.lean) | §§ 7 bis 10, 12, 13, 13a Oö. GemO | `ooe_nur_zum_ersten_jaenner`, `ooe_verwaltungsgemeinschaft_beginnt` |
 | [`OoeGO/Gemeinderat.lean`](AustrianLawLean/OoeGO/Gemeinderat.lean) | §§ 45 Abs 2 und 3, 50 Abs 1, 51 Abs 1 und 2 OÖ GO (Oberösterreich) | `vorlauf_sieben_tage`, `ooe_beschluss_gleichstand_abgelehnt` |
+| [`OoeGO/Geschaeftsgang.lean`](AustrianLawLean/OoeGO/Geschaeftsgang.lean) | §§ 55, 56 Abs 3, 57, 59 Abs 2, 63a Abs 3, 91 Oö. GemO | `halbe_anwesenheit`, `ein_mitglied_genuegt` |
 | [`OoeGO/Haushalt.lean`](AustrianLawLean/OoeGO/Haushalt.lean) | §§ 79, 83, 84, 85, 92, 93 und 106 Oö. GemO (Oberösterreich) | `kassenkredit_nie_ueber_drittel`, `darlehen_bis_drittel_frei`, `ooego_schweigen_genehmigt` |
 | [`OoeGO/Mandat.lean`](AustrianLawLean/OoeGO/Mandat.lean) | §§ 18 bis 20, 22, 23, 30 Oö. GemO | `ooe_verzicht_nicht_vor_einlangen` |
 | [`OoeGO/Name.lean`](AustrianLawLean/OoeGO/Name.lean) | §§ 3, 4a, 5, 16 Oö. GemO | `ooe_erhebung_neue_mehrheit`, `ooe_wappen_vor_fristablauf` |
@@ -4226,6 +4228,7 @@
 | [`OoeGO/Volksrechte.lean`](AustrianLawLean/OoeGO/Volksrechte.lean) | §§ 38, 38a Abs 3, 38b Oö. GemO | `mindestzahl_monoton`, `initiative_ueber_befragung` |
 | [`OoeGO/Vorstand.lean`](AustrianLawLean/OoeGO/Vorstand.lean) | §§ 24, 31, 31a Oö. GemO | `ooe_direkt_gewaehlt_braucht_volksabstimmung`, `ooe_volksabstimmungstag_beispiel` |
 | [`OoeGO/Vorstandswahl.lean`](AustrianLawLean/OoeGO/Vorstandswahl.lean) | §§ 25 bis 29 Oö. GemO | `ooe_parteisummen_lesarten`, `ooe_unterschriften_mehrheit` |
+| [`OoeGO/Zustaendigkeit.lean`](AustrianLawLean/OoeGO/Zustaendigkeit.lean) | §§ 56 Abs 2, 58 Abs 1 und 2 Oö. GemO | `vergabe_vorstand_gdw`, `vorstand_ohne_vergabe_ab_zweihundert_millionen` |
 | [`OOeGrvG/Gesetz.lean`](AustrianLawLean/OOeGrvG/Gesetz.lean) | § 1 Abs 1 und 2, § 2 Abs 1 und 4, § 3 Abs 2a, 6 und 7, § 4 Abs 4, § 5 Abs 2, § 7 Abs 1 Oö. GVG 2006 | `sozialhilfe_ausschluss`, `integration_nur_nach_ermahnung`, `massnahme_medizin_zuerst`, `wohnsitz_und_aufenthalt` |
 | [`OoeGVG/Auslaender.lean`](AustrianLawLean/OoeGVG/Auslaender.lean) | §§ 2 Abs 4, 8, 9 Oö. GVG (Ausländer, EU/EWR, Genehmigungspflicht) | `eu_immer_ausgenommen`, `halbe_organe_genuegen` |
 | [`OoeGVG/Ausnahmen.lean`](AustrianLawLean/OoeGVG/Ausnahmen.lean) | §§ 1 Abs 3, 2 Abs 6 bis 8, 4 Abs 1 lit d Oö. GVG 1994 | `zwei_geschwister_nicht`, `ausserhalb_frei` |

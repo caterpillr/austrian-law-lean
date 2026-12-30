@@ -2690,6 +2690,7 @@ import AustrianLawLean.Fragen.Gemeindehaushalt
 import AustrianLawLean.Fragen.GemeindeHaushaltSbgTir
 import AustrianLawLean.Fragen.GemeindeHaushaltsfuehrung
 import AustrianLawLean.Fragen.Gemeindeorgane
+import AustrianLawLean.Fragen.GemeindeOrganeOberoesterreich
 import AustrianLawLean.Fragen.Gemeinderat
 import AustrianLawLean.Fragen.GemeindeSitzung
 import AustrianLawLean.Fragen.Gemeindeverbaende
@@ -5257,8 +5258,10 @@ import AustrianLawLean.OoeFwG.Mitglieder
 import AustrianLawLean.OoeFwG.Pflichten
 import AustrianLawLean.OoeGemVerbG.Organe
 import AustrianLawLean.OoeGO.Aufsicht
+import AustrianLawLean.OoeGO.Bezuege
 import AustrianLawLean.OoeGO.Gemeindegebiet
 import AustrianLawLean.OoeGO.Gemeinderat
+import AustrianLawLean.OoeGO.Geschaeftsgang
 import AustrianLawLean.OoeGO.Haushalt
 import AustrianLawLean.OoeGO.Mandat
 import AustrianLawLean.OoeGO.Name
@@ -5266,6 +5269,7 @@ import AustrianLawLean.OoeGO.Sitzung
 import AustrianLawLean.OoeGO.Volksrechte
 import AustrianLawLean.OoeGO.Vorstand
 import AustrianLawLean.OoeGO.Vorstandswahl
+import AustrianLawLean.OoeGO.Zustaendigkeit
 import AustrianLawLean.OOeGrvG.Gesetz
 import AustrianLawLean.OoeGVG.Auslaender
 import AustrianLawLean.OoeGVG.Ausnahmen
