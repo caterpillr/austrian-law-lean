@@ -21,8 +21,8 @@ Zitate (Wortlaut der Fassung):
 Die Meldefristen und das Ende der Lebensmonate folgen den Lesarten von `NOeVKG.Karenzurlaub` (dort im Kopf). Die
 COVID-19-Gesetze des Frühjahrs 2020 betreffen Fristen vor Behörden und Gerichten, nicht die Meldungen an den Dienstgeber.
 
-Rechtsprechung: RIS-Abfragen am 30. Dezember 2026 nach „NÖ Mutterschutz-Landesgesetz“ (VwGH) und „MSchLG“ (VwGH, LVwG, VfGH) sowie
-„Mutterschutz-Landesgesetz“ (LVwG): Die Treffer betreffen den Geltungsbereich (§ 1) und eine Regelung über den Rückersatz von
+Rechtsprechung: RIS-Abfragen am 30. Dezember 2026 nach ‚NÖ Mutterschutz-Landesgesetz‘ (VwGH) und ‚MSchLG‘ (VwGH, LVwG, VfGH) sowie
+‚Mutterschutz-Landesgesetz‘ (LVwG): Die Treffer betreffen den Geltungsbereich (§ 1) und eine Regelung über den Rückersatz von
 Ausbildungskosten, keine der hier gerechneten Bestimmungen. Der VfGH wurde nach dem vollen Titel nicht abgefragt.
 
 ## Geltungsbeginn
@@ -111,7 +111,7 @@ nach weiteren Geburten.
 
 /-- § 15b Abs 1 und 2: Der aufgeschobene Teil (höchstens drei Monate) muss bis zum Ablauf des siebenten Lebensjahres verbraucht
 sein; darüber hinaus nur, wenn der Schuleintritt später als drei Monate vor diesem Ablauf erfolgt und der Teil spätestens am Tag
-des Schuleintritts angetreten wird. Die Grenze „drei Monate vor dem Ablauf“ kennt am Monatsletzten zwei Zählweisen; dazwischen
+des Schuleintritts angetreten wird. Die Grenze ‚drei Monate vor dem Ablauf‘ kennt am Monatsletzten zwei Zählweisen; dazwischen
 `offen`. `none` für Geburten vor dem 1. Jänner 2015.
 
 @key 20000554/p15b/abs1
@@ -182,8 +182,8 @@ example : adoptivmutterBeginnMoeglich ⟨2027, 3, 1⟩ ⟨2027, 2, 28⟩ = false
 @nicht-modelliert 20000554/p15c/abs4: Verweis auf die §§ 9, 10, 11 und 13 mit geänderter Mitteilung; hier nicht geprüft.
 @nicht-modelliert 20000554/p15d/abs4: Der Anspruch besteht auch nach genommener oder angemeldeter Karenz oder Teilzeit; keine
 Funktion fragt danach.
-@nicht-modelliert 20000554/p15d/abs5: „unverzüglich“ ist eine Wertung, der Nachweis Tatsache.
-@nicht-modelliert 20000554/p15h/abs2: „unverzüglich“ ist eine Wertung, der Nachweis Tatsache.
+@nicht-modelliert 20000554/p15d/abs5: ‚unverzüglich‘ ist eine Wertung, der Nachweis Tatsache.
+@nicht-modelliert 20000554/p15h/abs2: ‚unverzüglich‘ ist eine Wertung, der Nachweis Tatsache.
 -/
 
 /-- Die Ereignisse des § 15d Abs 2; `sonstiges` ist jedes andere. -/
