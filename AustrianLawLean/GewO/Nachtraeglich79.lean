@@ -10,7 +10,7 @@ Verhältnismäßigkeit, die Fristen zur Umsetzung, wer den Antrag stellen darf, 
 Fassung: RIS, geltende Fassung am 25. Dezember 2026, CC BY 4.0, Gewerbeordnung 1994 (Gesetzesnummer `10007517`): § 79 (`NOR40120506`) seit 19. August 2010, § 79a (`NOR40029688`) seit 1. August 2002, § 79b (`NOR40029689`) seit 1. August 2002, § 79c (`NOR40152931`) seit 12. Juli 2013, § 79d (`NOR40281310`) seit 30. Oktober 2026. Vorfassung: § 79d (`NOR40150220`, 29. Mai 2013 bis 29. Oktober 2026).
 Vor dem jeweiligen Beginn gibt das Modul keine Antwort.
 
-**Hinweis (Dezember 2026):** Das hier genannte Immissionsschutzgesetz – Luft ist seit 29. Dezember 2026 durch das IG-L 2027 (BGBl. I Nr. 125/2026) ersetzt. Nach dessen § 50 Abs 2 sind Verweisungen auf ersetzte Bestimmungen *auf die entsprechenden neuen Bestimmungen zu beziehen*. Der Wortlaut der GewO ist unverändert zitiert; welche neue Bestimmung jeweils entspricht, ist hier nicht geprüft.
+**Hinweis (Dezember 2026):** Das hier genannte Immissionsschutzgesetz – Luft ist seit 29. Dezember 2026 durch das IG-L 2027 (BGBl. I Nr. 125/2026) ersetzt. Nach dessen § 50 Abs 2 sind Verweisungen auf ersetzte Bestimmungen *auf die entsprechenden neuen Bestimmungen zu beziehen*. Der Wortlaut der GewO ist unverändert zitiert. Die Entsprechung ist offen: Maßnahmenverordnungen ergehen nun nach § 25, ein Sanierungsgebiet kennt das IG-L 2027 nicht mehr, und ein Programm nach § 9a IG-L bleibt nur nach § 55 Abs 3 in Geltung (`IGL2027.Plaene`).
 
 Zitate:
 * **§ 79 GewO** (`NOR40120506`):

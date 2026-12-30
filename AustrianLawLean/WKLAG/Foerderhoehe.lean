@@ -39,6 +39,7 @@ Entscheidungstexten (Vwgh, Vfgh, Lvwg, Justiz): keine Treffer (Stand 30. 12. 202
 * **Außerhalb von Sanierungsgebieten prüft das Modell beide Prozentgrenzen des § 5 Abs 2 (`eingehalten`).** Auch wenn § 6
   Abs 2 Z 1 mit „35 vH der gesamten Investitionskosten“ rechnet, darf dort die Förderung 50 vH der Mehrkosten nicht
   überschreiten.
+* **Das IG-L 2027 kennt keine Sanierungsgebiete mehr (seit 29. Dezember 2026).** § 6 Abs 2 verweist auf § 2 Abs 8 des alten IG-L; § 2 Abs 8 des neuen Gesetzes regelt anderes. Ob die Verweisung nach § 50 Abs 2 IG-L 2027 auf eine neue Bestimmung zu beziehen ist oder ins Leere geht, ist offen; der Schalter bleibt Eingabe.
 * **Fernkälte ist von der Leistungsgrenze befreit, nicht von den Prozentgrenzen (`fernkaelte`).** Das folgt aus § 6 Abs 2 Z 5.
   Der Schalter darf nur für Fernkälte gesetzt werden; Geothermie-Projekte (§ 6 Abs 2 Z 4) sind nicht als eigener Fall modelliert.
 * **Im Sanierungsgebiet schließt die Mehrkostengrenze nicht aus (`hoechstgrenzenW`, `wklag_sanierung_bis35_nie_nein`).** § 6

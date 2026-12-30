@@ -474,6 +474,7 @@ import AustrianLawLean.Alltagsfristen.HDG
 import AustrianLawLean.Alltagsfristen.HEG
 import AustrianLawLean.Alltagsfristen.HeimAufG
 import AustrianLawLean.Alltagsfristen.HeizVSbg
+import AustrianLawLean.Alltagsfristen.IGL2027
 import AustrianLawLean.Alltagsfristen.IngG
 import AustrianLawLean.Alltagsfristen.IO
 import AustrianLawLean.Alltagsfristen.KBGG
@@ -2938,6 +2939,7 @@ import AustrianLawLean.Fragen.LohndumpingHinweise
 import AustrianLawLean.Fragen.LohnkontoEinbehaltungAllaussagen
 import AustrianLawLean.Fragen.Lohnsteuer
 import AustrianLawLean.Fragen.LohnsteuerBesondereAllaussagen
+import AustrianLawLean.Fragen.Luftreinhaltung
 import AustrianLawLean.Fragen.Maut
 import AustrianLawLean.Fragen.Mediation
 import AustrianLawLean.Fragen.MedienFoerderung
@@ -4048,6 +4050,12 @@ import AustrianLawLean.IGL.Fahrverbot
 import AustrianLawLean.IGL.Grenzwerte
 import AustrianLawLean.IGL.Strafen
 import AustrianLawLean.IGL.Verfahren
+import AustrianLawLean.IGL2027.Genehmigung
+import AustrianLawLean.IGL2027.Grenzwerte
+import AustrianLawLean.IGL2027.Massnahmen
+import AustrianLawLean.IGL2027.Plaene
+import AustrianLawLean.IGL2027.Rechtsschutz
+import AustrianLawLean.IGL2027.Strafen
 import AustrianLawLean.IngG.Durchfuehrung2018
 import AustrianLawLean.IngG.Ingenieurgesetz2017
 import AustrianLawLean.IntG.Strafen

@@ -9,7 +9,7 @@ die beiden Maßstäbe, die Luftschadstoffregel, die Abfälle, das Recht, vor Rec
 Fassung: RIS, geltende Fassung am 25. Dezember 2026, CC BY 4.0, Gewerbeordnung 1994 (Gesetzesnummer `10007517`): § 77 (`NOR40124685`) seit 1. Jänner 2011, § 78 (`NOR40150218`) seit 1. Jänner 2014.
 Vor dem jeweiligen Beginn gibt das Modul keine Antwort.
 
-**Hinweis (Dezember 2026):** Das hier genannte Immissionsschutzgesetz – Luft ist seit 29. Dezember 2026 durch das IG-L 2027 (BGBl. I Nr. 125/2026) ersetzt. Nach dessen § 50 Abs 2 sind Verweisungen auf ersetzte Bestimmungen *auf die entsprechenden neuen Bestimmungen zu beziehen*. Der Wortlaut der GewO ist unverändert zitiert; welche neue Bestimmung jeweils entspricht, ist hier nicht geprüft.
+**Hinweis (Dezember 2026):** Das hier genannte Immissionsschutzgesetz – Luft ist seit 29. Dezember 2026 durch das IG-L 2027 (BGBl. I Nr. 125/2026) ersetzt. Nach dessen § 50 Abs 2 sind Verweisungen auf ersetzte Bestimmungen *auf die entsprechenden neuen Bestimmungen zu beziehen*. Der Wortlaut der GewO ist unverändert zitiert, und das Modell rechnet ihn mit den bisherigen Werten. Die Entsprechung ist offen: Statt § 10 ordnet `IGL2027.Massnahmen` Verordnungen nach § 25; statt der Anlagen 1a, 1b und 5b hat das neue Gesetz die Anlage 1 mit zwei Tabellen (`IGL2027.Grenzwerte`); Halbstundenmittelwerte gibt es dort nicht mehr (Einstundenmittelwerte). Die neuen Voraussetzungen des § 32 IG-L 2027 gelten nach dessen Abs 4 nicht für Anlagen nach der GewO.
 
 Zitate:
 * **§ 77 GewO** (`NOR40124685`):

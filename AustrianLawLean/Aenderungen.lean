@@ -76,6 +76,9 @@ import AustrianLawLean.AlVG.Versicherungspflicht
 import AustrianLawLean.AMPFG.Arbeitslosenversicherung
 import AustrianLawLean.ASVG.Hoeherversicherung248
 import AustrianLawLean.IGL.Grenzwerte
+import AustrianLawLean.IGL.Strafen
+import AustrianLawLean.IGL2027.Grenzwerte
+import AustrianLawLean.IGL2027.Strafen
 
 /-!
 # Änderungs- und Regressionstests für Gesetzesnovellen
@@ -1048,6 +1051,19 @@ theorem test_asvg248c_2027 :
 /-- IG-L: Das alte Gesetz gilt bis 28. Dezember 2026. -/
 theorem test_igl_ende :
     IGL.Grenzwerte.altesRechtGilt ⟨2026, 12, 28⟩ = true ∧ IGL.Grenzwerte.altesRechtGilt ⟨2026, 12, 29⟩ = false := by decide
+
+/-- IG-L 2027: Die Höchststrafe für eine Anlage ohne Genehmigung steigt von 36 340 auf 41 200 Euro; am 28. Dezember 2026 rechnet das neue Modell nicht. -/
+theorem test_igl2027_strafen :
+    IGL.Strafen.Ziffer.z1.hoechststrafe = 3634000 ∧ IGL2027.Strafen.Tat.ohneGenehmigung.hoechststrafe = 4120000 ∧
+    IGL2027.Strafen.beurteile ⟨2026, 12, 28⟩ .ohneGenehmigung .verordnung25 false false = .altesRecht ∧
+    IGL2027.Strafen.beurteile ⟨2026, 12, 29⟩ .ohneGenehmigung .verordnung25 false false = .geldstrafeBis 4120000 := by decide
+
+/-- IG-L 2027: Stickstoffdioxid-Alarmschwelle 200 statt 400 µg/m³; die Grenzwerte der neuen Tabellen gelten ab 2027. -/
+theorem test_igl2027_alarm :
+    IGL.Grenzwerte.Alarmstoff.stickstoffdioxid.alarmwert = 400 ∧ IGL2027.Grenzwerte.alarmschwelle .no2 = 200 ∧
+    IGL2027.Grenzwerte.alarmUeberschritten .no2 [201, 201, 201] = true ∧
+    IGL2027.Grenzwerte.jahrUeberschritten 2026 .pm10Tmw 99 99 = none ∧
+    IGL2027.Grenzwerte.jahrUeberschritten 2027 .pm10Tmw 26 0 = some true := by decide
 /-- ADBG 2027 (BGBl I 132/2026), Stichtag 1. 1. 2027: Überprüfung binnen 21 statt 28 Tagen. -/
 theorem test_adbg_ueberpruefung :
     ADBG.Verfahren.begehrensfristTage .entscheidungOeadr ⟨2026, 12, 31⟩ = some 28 ∧
