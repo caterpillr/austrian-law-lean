@@ -49,8 +49,33 @@ Ohne Fund: Fragen beginnen mit Ja/Nein und nennen die Bestimmung; Funktionsdauer
 | F13 | Lesart Laienrichter präzisiert (Tirol) |
 | F14 | Eingabe-Beschreibung präzisiert, Regel nicht erweitert (Tirol) |
 | F15 | offen belassen: die Lesart verlangt beide Gruppen |
-| F16 | Zitat § 12 Abs 9 korrigiert (Stmk; Fund des Lesers: „sechs Wochen“) |
+| F16 | Zitat § 12 Abs 9 korrigiert (Stmk: ‚sechs Wochen‘) |
 | F17 | Nicht modelliert ergänzt (Stmk) |
 | F18 | Lesart benannt (Stmk) |
 | F19 | Ruhefakten, Nicht-modelliert-Angaben korrigiert (Tirol) |
 | F20 | Titel des Oö-Moduls korrigiert |
+
+## Zweite Durchsicht
+
+Gegen die Gesetzestexte, ohne neue RIS-Suche. Kein neues falsches Rechenergebnis der Klasse 1; offen waren fehlende Bedingungen, eine nicht benannte
+Fristenlesart und falsche Sätze in der Prosa.
+
+| Befund | Erledigung |
+| --- | --- |
+| N1: Beschlussfähigkeit Tirol gilt nur für eine Sitzung | Frage eingeschränkt, Ersatzmitglied, Video und Umlauf genannt; Doc sagt, dass Zugeschaltete in `anwesend` zählen |
+| N2: Fristende von Hand (Stmk § 12 Abs 9, Oö § 10 Abs 7) | Ende über `Grundlagen.Fristende.endeAvgOderArt5`, dazwischen `offen`; Lesart in den Köpfen; Beispiele mit Samstag; ebenso für die Umlauffrist Tirol |
+| N3: Zuleitung an alle fehlt (§ 17 Abs 3) | Eingabe `allenZugeleitet`; ohne Zuleitung `offen` |
+| N4: Anwendungsbereich und Schulcluster (§ 7a) | Eingaben `schulartErfasst` und `clusterErrichtet` (Lesart); Vorschlagsbindung als `nichtUnterVorschlag` |
+| N5: Datum im Doc | berichtigt |
+| N6: Übergang Tirol | § 35 Abs 2 und 5 getrennt; gesagt, dass die Funktionen ohne Datum den Bestellzeitpunkt nicht prüfen |
+| N7: Dokumentnummer § 17 | berichtigt |
+| N8, N9: Rechtsprechung | Abschnitte neu geschrieben, Suchen einzeln genannt, VfGH B144/69 aufgeführt, interner Pfad gestrichen |
+| N10: Oö Art. 2 Abs 3 | berichtigt |
+| N11: Gleichstand Stmk | für jeden Gleichstand mit Stimmen bewiesen |
+| N12: Doc der Strafsperre | neutral gefasst |
+| N13, N14, N15: Befunde, Anführungen, Sprache | berichtigt; Sätze aus Definitionen als ausgewiesen gekennzeichnet |
+| N16: Grenztag uneinheitlich | belassen: in allen Fällen `offen`, die Köpfe nennen es |
+| N17: unmögliche Eingaben, Quorum `offen` | belassen |
+| N18: nicht modellierte Absätze Stmk | ergänzt |
+| N19: Beispiele Tirol | Beispiele zu `endetFestgestellt`; zwei Doc-Kommentare berichtigt |
+| N20: Modultabelle, nicht-trivialer Satz | Zeilen `-- Modultabelle` ergänzt; ein nicht-trivialer Satz fehlt weiterhin |

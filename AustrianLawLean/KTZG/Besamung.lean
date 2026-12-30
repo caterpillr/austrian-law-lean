@@ -55,14 +55,18 @@ def verlaesslich (v : Option Halter.Verurteilung) (bewertung : Wertung) (tag : D
   Halter.verlaesslich fassung v bewertung tag
 
 /-- § 9 Abs 2, § 12 Abs 1, 2, 4, 6 und § 21 Abs 7 K-TZG 2020: Wer darf künstlich besamen, und steht bei Besamungstechnikerinnen und Eigenbestandsbesamerinnen
-    Eignung, Verlässlichkeit, Anzeige, Untersagung oder das Übergangsrecht entgegen?
+    Eignung, Verlässlichkeit, Anzeige, Untersagung oder das Übergangsrecht entgegen? Nicht geprüft: Wer im Rahmen der
+    Dienstleistungsfreiheit tätig wird, hat nach § 12 Abs 7 das K-BQAG zu beachten (nicht gelesen); das `hindernis` ohne
+    Anzeige ist für solche Personen nicht belegt.
     @key p9/abs2 @key p12/abs1 @key p12/abs2 @key p12/abs4 -/
 def besamen (tag : Datum) (p : Halter.Person) : Halter.Taetigkeit := Halter.besamen fassung inkraft tag p
 
 /-- § 9 Abs 1 und 5 K-TZG 2020: Darf der Samen verwendet werden? `selberBetrieb`: Das besamte Tier wird im selben Betrieb gehalten wie
-    das Spendertier.
+    das Spendertier. `veterinaerEingehalten`: Wurde der Samen unter Einhaltung der veterinärrechtlichen Bestimmungen gewonnen?
+    Nur dann gilt die Ausnahme des Abs 5; sonst bleibt es bei Abs 1.
     @key p9/abs5 @key p9/abs1 -/
-def samenVerwendbar (entspricht : Wertung) (selberBetrieb : Bool) : Wertung := Halter.samenVerwendbar entspricht selberBetrieb
+def samenVerwendbar (entspricht : Wertung) (selberBetrieb : Bool) (veterinaerEingehalten : Wertung) : Wertung :=
+  Wertung.oder entspricht (Wertung.und (Wertung.ofBool selberBetrieb) veterinaerEingehalten)
 
 /-- § 9 Abs 3 K-TZG 2020 (Schlussteil): Sind die Daten zur Besamung am Tag `tag` noch aufzubewahren? Fünf Jahre ab Verwendung des Samens.
     @key p9/abs3 -/
@@ -87,7 +91,8 @@ example : besamen ⟨2026, 6, 1⟩ (.besamungstechniker muster) = .keinHindernis
 example : verlaesslich (some ⟨.tierquaelerei, .ordentlichesGericht, ⟨2023, 6, 1⟩⟩) .ja ⟨2026, 6, 1⟩ = .nein ∧
     verlaesslich (some ⟨.tierquaelerei, .behoerde, ⟨2023, 6, 1⟩⟩) .ja ⟨2026, 6, 1⟩ = .ja ∧
     verlaesslich (some ⟨.tierquaelerei, .ordentlichesGericht, ⟨2021, 5, 31⟩⟩) .ja ⟨2026, 6, 1⟩ = .ja ∧
-    samenVerwendbar .nein true = .ja ∧ samenVerwendbar .nein false = .nein ∧
+    samenVerwendbar .nein true .ja = .ja ∧ samenVerwendbar .nein true .nein = .nein ∧
+    samenVerwendbar .nein true .offen = .offen ∧ samenVerwendbar .nein false .ja = .nein ∧
     datenAufbewahren ⟨2026, 3, 10⟩ ⟨2031, 3, 10⟩ = true ∧ datenAufbewahren ⟨2026, 3, 10⟩ ⟨2031, 3, 11⟩ = false ∧
     nachweisGueltig ⟨2026, 1, 15⟩ ⟨2026, 4, 15⟩ = true ∧ nachweisGueltig ⟨2026, 1, 15⟩ ⟨2026, 4, 16⟩ = false := by
   decide +kernel

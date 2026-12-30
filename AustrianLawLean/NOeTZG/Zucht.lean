@@ -40,13 +40,14 @@ def fristEnde (eingelangt : Datum) : Datum := Datum.plusTage eingelangt 60
 
 /-- § 3 Abs 6 NÖ TZG 2020: Gilt die Durchführung des Zuchtprogramms eines Verbands aus einem anderen Bundesland am Tag `heute` durch
     Schweigen der Behörde als genehmigt? Anzeigen vor dem Inkrafttreten: offen (das frühere Gesetz ist nicht gelesen).
+    Angenommen: Der Verband hat seinen Sitz in einem anderen Bundesland und führt dort das Programm rechtmäßig durch.
     @key p3/abs6 -/
 def genehmigtDurchSchweigen (eingelangt heute : Datum) (einwand : Option Datum) (unterlagenVollstaendig : Wertung) : Wertung :=
   if Datum.lt eingelangt ⟨2020, 8, 18⟩ then .offen
   else Halter.durchSchweigen eingelangt (fristEnde eingelangt) heute einwand unterlagenVollstaendig
 
 /-- § 3 Abs 4 und 5 NÖ TZG 2020: Ist der Antrag auf Überprüfung der verweigerten Genehmigung (Art. 12 Abs. 8 der Verordnung (EU)
-    2016/1012) am Tag `antrag` rechtzeitig, wenn die Unterrichtung bzw. Zustellung am Tag `unterrichtet` erfolgte?
+    2016/1012; betrifft Zuchtverbände aus anderen Mitgliedstaaten und Vertragsstaaten) am Tag `antrag` rechtzeitig, wenn die Unterrichtung bzw. Zustellung am Tag `unterrichtet` erfolgte?
     Vier Wochen; ein Ende an einem freien Tag und das Frühjahr 2020 rechnet `Halter.ueberpruefungRechtzeitig`.
     @key p3/abs4 -/
 def ueberpruefungRechtzeitig (unterrichtet antrag : Datum) : Wertung :=
@@ -72,7 +73,7 @@ theorem anerkennung_ohne_sitz (tag : Datum) (u : Wertung) (h : Datum.lt tag ⟨2
     anerkennung tag false u = .nein := by
   simp [anerkennung, h]
 
-/-- § 7 NÖ TZG 2020: Muss nach einer Belegung im Natursprung am Tag `belegung` ein Belegschein ausgefolgt und darüber aufgezeichnet
+/-- § 7 NÖ TZG 2020: Muss nach der Belegung eines in Niederösterreich zugeführten Tiers im Natursprung am Tag `belegung` ein Belegschein ausgefolgt und darüber aufgezeichnet
     werden? Nicht in Betriebssystemen mit gemeinsamer Herde (Abs 2). Vor dem Inkrafttreten: offen.
     @key p7/abs2 -/
 def belegscheinPflicht (belegung : Datum) (gemeinsameHerde : Bool) : Wertung :=

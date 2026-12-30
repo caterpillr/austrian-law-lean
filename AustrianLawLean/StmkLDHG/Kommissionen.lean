@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.LehrerDiensthoheit.Sperren
 
@@ -45,17 +46,21 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Suche im RIS am 30. 12. 2026 (durch den Leser, Ergebnisse in `fleet/state/work/lehrer-diensthoheit-rest/RIS-WEB.md`): zum Titel 56 Vwgh-,
-4 Lvwg- und 21 Vfgh-Treffer. Gelesen wurden nur Texte, die die modellierten Paragraphen nicht betreffen. Keine Rechtssätze zu den Vorschriften
-dieses Moduls gefunden; die übrigen Treffer sind nicht gelesen. Die Auslegung beruht auf dem Wortlaut.
-Zur Disziplinarkommission (Stichwort „Disziplinarkommission“, Vwgh 2 Treffer, Lvwg 241): nur ein Vwgh-Erkenntnis von 2005 (Oö) gelesen, es nennt keine Beschlussregel.
+Suche im RIS am 30. 12. 2026. Unter dem Titel ‚Stmk Landeslehrer-DiensthoheitsG‘ ein Treffer: VfGH 26. 2. 1970, B144/69 (zu § 13 in der
+damaligen Fassung), nicht gelesen; bei VwGH, LVwG und Justiz keiner. Die Wortsuche ‚Landeslehrer-Diensthoheitsgesetz‘ über alle Länder ergab 56
+Treffer beim VwGH, 4 beim LVwG und 21 beim VfGH; die gelesenen Texte betreffen die modellierten Paragraphen nicht, die übrigen sind nicht gelesen.
+Die Suche ‚Disziplinarkommission Landeslehrer Beschlussfähigkeit‘ brachte beim VwGH 2 Treffer (gelesen: eine Entscheidung von 2005 zu
+Oberösterreich, ohne Beschlussregel in den gelesenen Stellen). Die eigene Suche ‚Disziplinarkommission‘ beim LVwG brachte 241 Treffer, nicht
+gelesen. Die Auslegung beruht auf dem Wortlaut.
 
 ## Die Lesarten
 
 * **Lesart Kalenderjahre (§ 12 Abs 1, § 18 Abs 1):** Die Bestellung wirkt vom 1. Jänner `j`; die Dauer von fünf bzw. vier Jahren endet mit dem
   31. Dezember `j + 4` bzw. `j + 3`. Der erste Tag danach ist der 1. Jänner `j + 5` bzw. `j + 4`.
 * **Lesart Vorschlag nach der Aufforderung (§ 12 Abs 9):** Die Sechswochenfrist läuft ab der Aufforderung, nicht ab der Wahl. Am letzten Tag der
-  Frist gilt sie als noch nicht verstrichen (`offen`).
+  Frist gilt sie als noch nicht verstrichen (`offen`). An ihrem Ende hängt eine Handlung (die Erstattung des Vorschlags); ob ein Ende am
+  Wochenende oder Feiertag nach § 33 Abs 2 AVG oder Art 5 EuFrÜb auf den nächsten Werktag rückt, sagt das Gesetz nicht. Das Modell rechnet über
+  `Grundlagen.Fristende.endeAvgOderArt5` und bleibt zwischen den möglichen Enden `offen`.
 * **Lesart Beschlussfähigkeit ohne Umkehrung (§ 14 Abs 1, § 22 Abs 1):** Die Sätze nennen die Anwesenheit als Voraussetzung der
   Beschlussfähigkeit. Ist die Anwesenheit nach dem Text vollständig, gilt die Kommission als beschlussfähig (`ja`); fehlt eine Person, sagt der
   Satz nichts Weiteres: `offen`.
@@ -65,7 +70,7 @@ Zur Disziplinarkommission (Stichwort „Disziplinarkommission“, Vwgh 2 Treffer
 ## Befunde
 
 * **Leistungsfeststellung: Vorsitz entscheidet den Gleichstand.** `lfBeschluss` gibt bei gleicher Zahl das Votum des Vorsitzenden aus
-  (`lfGleichstandVorsitz`): Der Vorsitz zählt in den Stimmen mit, daher ist der Gleichstand entschieden.
+  (`lfGleichstandVorsitz`, ausgewiesen: folgt aus der Definition): Der Vorsitz zählt in den Stimmen mit, daher ist der Gleichstand entschieden.
 * **Disziplinarkommission: Gleichstand offen.** `dkBeschluss` gibt bei Gleichstand `offen`, weil die Regel in § 91 LDG 1984 liegt, nicht im Modell.
 * **Entlassung nur einstimmig.** Eine Gegenstimme schließt die Entlassung aus (`Sperren.einstimmigEntlassung`); ohne Gegenstimme bleibt es `offen`.
 * **Dreijahressperre nach der Strafe.** Eine Bestellung in den drei Jahren nach der Strafe ist `nein`; danach `offen` (`strafSperreStmk`).
@@ -77,12 +82,16 @@ Zur Disziplinarkommission (Stichwort „Disziplinarkommission“, Vwgh 2 Treffer
   Fristen-Ergebnis des § 12 Abs 9 ist gerechnet.
 * **§ 12 Abs 5a und § 18 Abs 5a (Abberufung aus wichtigem Grund):** Wertung der Pflichtverletzung, bleibt bei der Landesregierung.
 * **§ 12 Abs 5 und § 18 Abs 5 (Ende der Mitgliedschaft):** Tatsachen ohne Modell; das Modell rechnet das Ende nicht. Eine Mitgliedschaft, die ruht oder endet, hindert nach § 12 Abs 3 Satz 2 bzw. § 18 Abs 3 Satz 2 auch die Bestellung (nicht modelliert).
+* **§ 12 Abs 10, § 18 Abs 9 und 10:** die entsprechenden Vorschlagsregeln für die Disziplinarkommission (§ 18 Abs 9 nennt ebenfalls sechs
+  Wochen) und für die Bediensteten; nur § 12 Abs 9 ist gerechnet.
 * **§ 12 Abs 6 und § 18 Abs 6 (Ersatz aus anderen Dienststellen), § 13 und § 19 (Reihenfolge der Ersatzmitglieder):** Verwaltungsregeln ohne
   Rechtsfolge im Modell.
 * **§ 20 und § 21 (Disziplinaranwältin oder -anwalt, Religionslehrer):** nicht gerechnet.
 * **§ 22 Abs 4 und § 14 Abs 4 (Weisungsfreiheit und Aufsicht):** keine Rechtsfolge im Modell.
 * **§ 12 Abs 11 und § 18 Abs 11 (Fortführung nach Ablauf der Funktionsdauer):** nicht gerechnet; die Kommission bleibt bis zur Neubestellung im Amt.
 -/
+
+-- Modultabelle: §§ 12, 14, 18, 22 Steiermärkisches Landeslehrer-Diensthoheitsgesetz 1966 | `lfGleichstandVorsitz`
 
 namespace AustrianLawLean.StmkLDHG
 
@@ -117,18 +126,19 @@ example : strafSperreStmk ⟨2018, 2, 1⟩ ⟨2020, 2, 1⟩ = .offen := by decid
 
 /-- Vorschlag der Lehrervertreter nach Aufforderung (§ 12 Abs 9, Fassung seit 6. 1. 2022): Ist der Vorschlag innerhalb der Frist rechtmäßig erstattet, ist die
     Bestellung nicht ohne Vorschlag (`nein`). Fehlt er, und ist die Sechswochenfrist ab der Aufforderung `aufforderung` am Tag `am` vorbei, ist die
-    Bestellung ohne Vorschlag vorzunehmen (`ja`). Am letzten Tag der Frist und vorher `offen`. Vor dem 6. Jänner 2022 `offen`. -/
+    Bestellung ohne Vorschlag vorzunehmen (`ja`). Bis zum spätesten möglichen Fristende (Lesart) `offen`. Vor dem 6. Jänner 2022 `offen`. -/
 def ohneVorschlagWertung (aufforderung am : Datum) (rechtzeitigRechtmaessig : Bool) : Wertung :=
   if Datum.lt am geltungsbeginn2022 then .offen
   else if rechtzeitigRechtmaessig then .nein
-  else if Datum.le am (Datum.plusTage aufforderung 42) then .offen
+  else if (Fristende.endeAvgOderArt5 (Datum.plusTage aufforderung 42)).rechtzeitig am.toTag ≠ .nein then .offen
   else .ja
 
-/-- Ausgewiesen: Sechs Wochen nach der Aufforderung am 1. März 2025 ist der 12. April 2025 noch offen. -/
-example : ohneVorschlagWertung ⟨2025, 3, 1⟩ ⟨2025, 4, 12⟩ false = .offen := by decide
+/-- Ausgewiesen: Sechs Wochen nach der Aufforderung am 1. März 2025 ist der 12. April 2025, ein Samstag; am 14. April, dem nächsten Werktag, ist
+    das Ergebnis noch `offen`. -/
+example : ohneVorschlagWertung ⟨2025, 3, 1⟩ ⟨2025, 4, 14⟩ false = .offen := by decide +kernel
 
-/-- Ausgewiesen: Am 13. April 2025, nach der Sechswochenfrist, ist die Bestellung ohne Vorschlag möglich. -/
-example : ohneVorschlagWertung ⟨2025, 3, 1⟩ ⟨2025, 4, 13⟩ false = .ja := by decide
+/-- Ausgewiesen: Am 15. April 2025 ist die Bestellung ohne Vorschlag vorzunehmen. -/
+example : ohneVorschlagWertung ⟨2025, 3, 1⟩ ⟨2025, 4, 15⟩ false = .ja := by decide +kernel
 
 /-- Ausgewiesen: Ein rechtmäßiger Vorschlag schließt die Bestellung ohne Vorschlag aus. -/
 example : ohneVorschlagWertung ⟨2025, 3, 1⟩ ⟨2025, 6, 1⟩ true = .nein := by decide
@@ -178,9 +188,11 @@ def lfBeschluss (ja nein : Nat) (vorsitzJa : Bool) : Wertung :=
 /-- Ausgewiesen: Drei zu eins ist beschlossen. -/
 example : lfBeschluss 3 1 false = .ja := by decide
 
-/-- Satz für zwei zu zwei Stimmen: Die Stimme des Vorsitzenden entscheidet (§ 14 Abs 3). Andere Gleichstände sind nicht gesagt. -/
-theorem lfGleichstandVorsitz (vorsitzJa : Bool) : lfBeschluss 2 2 vorsitzJa = if vorsitzJa then .ja else .nein := by
-  cases vorsitzJa <;> decide
+/-- Ausgewiesen (folgt aus der Definition): Bei jedem Gleichstand mit mindestens einer Stimme je Seite entscheidet die Stimme des Vorsitzenden
+    (§ 14 Abs 3). -/
+theorem lfGleichstandVorsitz (n : Nat) (h : 0 < n) (vorsitzJa : Bool) : lfBeschluss n n vorsitzJa = if vorsitzJa then .ja else .nein := by
+  have h0 : n ≠ 0 := by omega
+  simp [lfBeschluss, h0]
 
 /-- Ausgewiesen: Bei Gleichstand mit Ja des Vorsitzenden ist beschlossen. -/
 example : lfBeschluss 2 2 true = .ja := by decide

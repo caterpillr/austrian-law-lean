@@ -74,8 +74,8 @@ def datenAufbewahren (verwendet tag : Datum) : Bool := Halter.aufzubewahren verw
     @key p12/abs5 -/
 def nachweisGueltig (ausgestellt vorgelegt : Datum) : Bool := Halter.nachweisFrisch ausgestellt vorgelegt
 
-/-- § 12 Abs 9 bis 12 NÖ TZG 2020: Darf eine in einem anderen Land niedergelassene Besamungstechnikerin vorübergehend und gelegentlich tätig
-    sein? Siehe `Halter.voruebergehend`.
+/-- § 12 Abs 9 bis 12 NÖ TZG 2020: Darf eine in einem anderen Mitgliedstaat, Vertragsstaat oder gleichgestellten Drittstaat (nicht in einem
+    anderen Bundesland) niedergelassene Besamungstechnikerin vorübergehend und gelegentlich tätig sein? Siehe `Halter.voruebergehend`.
     @key p12/abs9 @key p12/abs10 @key p12/abs11 @key p12/abs12 -/
 def voruebergehend (niedergelassen reglementiert : Bool) (monate : Nat) (meldung : Option Datum) (andereMeldung : Bool)
     (geeignet verlaesslichW : Wertung) (tag : Datum) : Halter.Taetigkeit :=

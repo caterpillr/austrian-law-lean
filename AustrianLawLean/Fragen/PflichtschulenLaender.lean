@@ -18,11 +18,11 @@ open AustrianLawLean.SbgSchOAG
 open AustrianLawLean.StmkPflSchErhG
 
 /-- **Frage (Salzburg):** Sie möchten Ihr Kind in eine Volksschule eines anderen Schulsprengels geben, ohne besonderen Förderbedarf und
-ohne Ausschluss. Muss diese Schule Ihr Kind aufnehmen?
-    **Antwort:** Nein. Sie darf die Aufnahme ablehnen; besuchen kann Ihr Kind sie, wenn der Schulerhalter zustimmt und die Bildungsdirektion
-    bewilligt (§ 23 Abs 2 Z 2 und § 35a Abs 1 des Salzburger Schulorganisations-Ausführungsgesetzes 1995). -/
+ohne Ausschluss, und die Bildungsdirektion hat den Besuch nicht zugelassen. Muss diese Schule Ihr Kind aufnehmen?
+    **Antwort:** Nein. Sie darf die Aufnahme ablehnen (§ 23 Abs 2 Z 2 und Z 3 des Salzburger Schulorganisations-Ausführungsgesetzes
+    1995). -/
 theorem frage_salzburg_sprengelfremd_ablehnbar :
-    Sprengel.aufnahme true false false .nein = .ablehnbar := by
+    Sprengel.aufnahme true false false false .nein = .ablehnbar := by
   decide
 
 /-- **Frage (Salzburg):** Sie haben einen sprengelfremden Schulbesuch beantragt, der Schulerhalter stimmt zu, und die Bildungsdirektion
@@ -44,8 +44,9 @@ theorem frage_salzburg_ausschluss_anspruch :
 
 /-- **Frage (Steiermark):** Ihr Kind hat den Hauptwohnsitz außerhalb des Schulsprengels und wohnt im Sprengel nur zum Schulbesuch. Kann
 der Schulerhalter Ihrer Hauptwohnsitzgemeinde dafür einen Gastschulbeitrag vorschreiben?
-    **Antwort:** Ja, außer es besteht eine Vereinbarung mit der Gemeinde. Wer nur vom Hauptwohnsitz oder einem bloß gemeldeten Nebenwohnsitz
-    aus zur Schule kommt, erfüllt diesen Fall nicht (§ 35 Abs 1 Z 2 und Abs 2 des Steiermärkischen Pflichtschulerhaltungsgesetzes 2004). -/
+    **Antwort:** Ja, außer es besteht eine Vereinbarung mit der Gemeinde. Wer nur pendelt oder dort bloß einen Nebenwohnsitz gemeldet hat, ohne
+    dort zu nächtigen, erfüllt diesen Fall nicht (§ 35 Abs 1 Z 2 und Abs 2 des Steiermärkischen Pflichtschulerhaltungsgesetzes 2004;
+    LVwG Steiermark 70.35-992/2023). -/
 theorem frage_steiermark_gastschulbeitrag :
     Gastschulbeitraege.gastschulbeitragAusgeloest true false true false = true ∧
       Gastschulbeitraege.vorschreibungNoetig true true = false := by

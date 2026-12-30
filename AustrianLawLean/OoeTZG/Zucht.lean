@@ -30,7 +30,7 @@ Keine: Eine Suche im RIS nach dem Titel des Gesetzes fand keinen Rechtssatz (VwG
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 2, 3, 7 Oö. Tierzuchtgesetz 2019 (Anerkennung, Fiktion nach vier Wochen, Belegschein) | `anerkennung`
+-- Modultabelle: §§ 2, 3, 7 Oö. Tierzuchtgesetz 2019 (Anerkennung, Fiktion nach vier Wochen, Belegschein) | `ooe_anerkennung_ohne_sitz`
 
 namespace AustrianLawLean.OoeTZG.Zucht
 
@@ -42,13 +42,14 @@ def fristEnde (eingelangt : Datum) : Datum := Datum.plusTage eingelangt 28
 
 /-- § 3 Abs 6 Oö. Tierzuchtgesetz 2019: Gilt die Durchführung des Zuchtprogramms eines Verbands aus einem anderen Bundesland am Tag `heute` durch
     Schweigen der Behörde als genehmigt? Anzeigen vor dem Inkrafttreten: offen (das frühere Gesetz ist nicht gelesen).
+    Angenommen: Der Verband hat seinen Sitz in einem anderen Bundesland und führt dort das Programm rechtmäßig durch.
     @key p3/abs6 -/
 def genehmigtDurchSchweigen (eingelangt heute : Datum) (einwand : Option Datum) (unterlagenVollstaendig : Wertung) : Wertung :=
   if Datum.lt eingelangt ⟨2019, 12, 24⟩ then .offen
   else Halter.durchSchweigen eingelangt (fristEnde eingelangt) heute einwand unterlagenVollstaendig
 
 /-- § 3 Abs 4 und 5 Oö. Tierzuchtgesetz 2019: Ist der Antrag auf Überprüfung der verweigerten Genehmigung (Art. 12 Abs. 8 der Verordnung (EU)
-    2016/1012) am Tag `antrag` rechtzeitig, wenn die Unterrichtung bzw. Zustellung am Tag `unterrichtet` erfolgte?
+    2016/1012; betrifft Zuchtverbände aus anderen Mitgliedstaaten und Vertragsstaaten) am Tag `antrag` rechtzeitig, wenn die Unterrichtung bzw. Zustellung am Tag `unterrichtet` erfolgte?
     Vier Wochen; ein Ende an einem freien Tag und das Frühjahr 2020 rechnet `Halter.ueberpruefungRechtzeitig`.
     @key p3/abs4 -/
 def ueberpruefungRechtzeitig (unterrichtet antrag : Datum) : Wertung :=
@@ -62,11 +63,12 @@ def mitteilungsfristLaeuft (antrag heute : Datum) : Wertung :=
   else GrundverkehrFrist.behoerdenfrist antrag (Datum.plusTage antrag 60) heute
 
 /-- § 2 Abs 4 Oö. Tierzuchtgesetz 2019: Frist der Behörde von 90 Tagen für die Entscheidung nach dem Antrag auf
-    Überprüfung (Beginn mit dem Antrag als Lesart).
+    Überprüfung (Beginn mit dem Antrag als Lesart). `fristgerecht`: Wurde die Überprüfung fristgerecht beantragt? Nur dann
+    läuft diese Frist.
     @key p2/abs4 -/
-def entscheidungsfristLaeuft (verlangt heute : Datum) : Wertung :=
+def entscheidungsfristLaeuft (fristgerecht : Wertung) (verlangt heute : Datum) : Wertung :=
   if Datum.lt verlangt ⟨2019, 12, 24⟩ then .offen
-  else GrundverkehrFrist.behoerdenfrist verlangt (Datum.plusTage verlangt 90) heute
+  else Wertung.und fristgerecht (GrundverkehrFrist.behoerdenfrist verlangt (Datum.plusTage verlangt 90) heute)
 
 /-- § 2 Abs 2 Oö. Tierzuchtgesetz 2019: Sitz in Oberösterreich und die Anforderungen der Verordnung (EU) 2016/1012.
     @key p2/abs2 -/
@@ -74,7 +76,12 @@ def anerkennung (stichtag : Datum) (sitzImLand : Bool) (unionsrechtErfuellt : We
   if Datum.lt stichtag ⟨2019, 12, 24⟩ then .offen
   else if sitzImLand then unionsrechtErfuellt else .nein
 
-/-- § 7 Oö. Tierzuchtgesetz 2019: Muss nach einer Belegung im Natursprung am Tag `belegung` ein Belegschein ausgefolgt und darüber aufgezeichnet
+/-- Ohne Sitz im Land wird ab Inkrafttreten nie anerkannt, auch wenn das Unionsrecht erfüllt ist. -/
+theorem ooe_anerkennung_ohne_sitz (tag : Datum) (u : Wertung) (h : Datum.lt tag ⟨2019, 12, 24⟩ = false) :
+    anerkennung tag false u = .nein := by
+  simp [anerkennung, h]
+
+/-- § 7 Oö. Tierzuchtgesetz 2019: Muss nach der Belegung eines in Oberösterreich zugeführten Tiers im Natursprung am Tag `belegung` ein Belegschein ausgefolgt und darüber aufgezeichnet
     werden? Nicht in Betriebssystemen mit gemeinsamer Herde (Abs 2). Vor dem Inkrafttreten: offen.
     @key p7/abs2 -/
 def belegscheinPflicht (belegung : Datum) (gemeinsameHerde : Bool) : Wertung :=
@@ -94,12 +101,12 @@ example : belegAufbewahren ⟨2026, 3, 10⟩ false ⟨2031, 3, 10⟩ = .ja ∧ b
 example : genehmigtDurchSchweigen ⟨2026, 3, 2⟩ ⟨2026, 3, 30⟩ none .ja = .nein ∧
     genehmigtDurchSchweigen ⟨2026, 3, 2⟩ ⟨2026, 3, 31⟩ none .ja = .ja ∧
     mitteilungsfristLaeuft ⟨2026, 3, 2⟩ ⟨2026, 4, 30⟩ = .ja ∧ mitteilungsfristLaeuft ⟨2026, 3, 2⟩ ⟨2026, 5, 5⟩ = .nein ∧
-    entscheidungsfristLaeuft ⟨2026, 3, 2⟩ ⟨2026, 6, 2⟩ = .nein ∧ anerkennung ⟨2026, 3, 2⟩ false .ja = .nein := by
+    entscheidungsfristLaeuft .ja ⟨2026, 3, 2⟩ ⟨2026, 6, 2⟩ = .nein ∧ anerkennung ⟨2026, 3, 2⟩ false .ja = .nein := by
   decide +kernel
 
 /-- Vor dem Inkrafttreten rechnet keine der Fristen. -/
 example : ueberpruefungRechtzeitig ⟨2018, 3, 2⟩ ⟨2018, 3, 3⟩ = .offen ∧
-    entscheidungsfristLaeuft ⟨2018, 3, 2⟩ ⟨2018, 3, 3⟩ = .offen ∧
+    entscheidungsfristLaeuft .ja ⟨2018, 3, 2⟩ ⟨2018, 3, 3⟩ = .offen ∧
     mitteilungsfristLaeuft ⟨2018, 3, 2⟩ ⟨2018, 3, 3⟩ = .offen := by
   decide +kernel
 

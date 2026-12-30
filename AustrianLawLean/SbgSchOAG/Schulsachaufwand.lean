@@ -32,6 +32,8 @@ dass es keine gibt. Die Höhe des Beitrags ist nicht Gegenstand dieser Datei.
   als solche gekennzeichnet.
 * **`some false` bei § 40b.** Ein Kind, für das § 40b gilt, ohne Wechsel: der Beitrag nach Abs 1 wird nicht ausgelöst. Das liest das
   Modell aus dem Wort „wenn“ als Bedingung (Umkehrschluss, Lesart).
+* **Wechsel in eine andere Gemeinde.** § 40b Abs 1 nennt die ‚neue Wohnsitzgemeinde‘. Die Eingabe `wechsel` meint deshalb einen Wechsel
+  des Wohnsitzes in eine andere Gemeinde; ein Umzug innerhalb derselben Gemeinde ist nicht gemeint.
 
 ## Geltungsbeginn
 
@@ -40,9 +42,15 @@ Fassung ab 1. September 2017. Vor diesem Tag `none`.
 ## Befunde
 
 * **Der Ausschluss nach § 40a Abs 2 Z 2 ist die Ausschließung nach § 49 Abs 1 SchUG, keine Wahl der Eltern.** Die Funktion trägt ihn als
-  Tatsache.
-* **Ohne Ausnahme gibt § 40a keinen Anspruch gegenüber der Wohnsitzgemeinde.** Die übrigen Ansprüche der Schulerhalter ergeben sich aus
-  anderen Vorschriften und sind nicht geprüft.
+  Tatsache (ausgewiesen, das steht schon im Text).
+* **Ohne Ausnahme gibt § 40a keinen Anspruch gegenüber der Wohnsitzgemeinde, vorbehaltlich § 40b.** Wechselt ein nach § 35a aufgenommenes
+  Kind nach der Aufnahme den Wohnsitz, hat nach § 40b Abs 1 die neue Wohnsitzgemeinde Beiträge zu leisten. Die übrigen Ansprüche der
+  Schulerhalter sind nicht geprüft.
+
+**Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt): § 40a Abs 1 sagt, für die nach § 35a aufgenommenen Schüler bestehe
+grundsätzlich kein Anspruch auf Schulsachaufwand; § 40b Abs 1 verpflichtet bei einem Wohnsitzwechsel auch für solche Kinder die neue
+Wohnsitzgemeinde. Wie beide zueinander stehen, sagt der Text nicht. Das Modell beantwortet sie getrennt: `anspruch40a` nur für § 40a,
+`beitragNeueGemeinde` nur für § 40b.
 
 ## Rechtsprechung
 

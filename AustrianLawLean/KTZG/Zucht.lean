@@ -28,7 +28,7 @@ Keine: Eine Suche im RIS nach dem Titel des Gesetzes fand keinen Rechtssatz (VwG
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 2, 3, 7 K-TZG 2020 (Anerkennung, Fristen 50 und 80 Tage, Fiktion nach vier Wochen, Belegschein) | `anerkennung`
+-- Modultabelle: §§ 2, 3, 7 K-TZG 2020 (Anerkennung, Fristen 50 und 80 Tage, Fiktion nach vier Wochen, Belegschein) | `kaernten_anerkennung_ohne_sitz`
 
 namespace AustrianLawLean.KTZG.Zucht
 
@@ -40,6 +40,7 @@ def fristEnde (eingelangt : Datum) : Datum := Datum.plusTage eingelangt 28
 
 /-- § 3 Abs 4 K-TZG 2020: Gilt die Durchführung des Zuchtprogramms eines Verbands aus einem anderen Bundesland am Tag `heute` durch
     Schweigen der Behörde als genehmigt? Anzeigen vor dem Inkrafttreten: offen (das frühere Gesetz ist nicht gelesen).
+    Angenommen: Der Verband hat seinen Sitz in einem anderen Bundesland und führt dort das Programm rechtmäßig durch.
     @key p3/abs4 -/
 def genehmigtDurchSchweigen (eingelangt heute : Datum) (einwand : Option Datum) (unterlagenVollstaendig : Wertung) : Wertung :=
   if Datum.lt eingelangt ⟨2020, 7, 29⟩ then .offen
@@ -60,11 +61,12 @@ def verweigerungsUeberpruefungRechtzeitig (erhalten antrag : Datum) : Wertung :=
   else GrundverkehrFrist.antragsfristAnhaengig erhalten (Datum.plusTage erhalten 50) (Datum.plusTage erhalten 50) antrag
 
 /-- § 2 Abs 7 K-TZG 2020: Läuft die Frist der Behörde von 80 Tagen für die Entscheidung am Tag `heute` noch? Beginn mit dem
-    Antrag auf Überprüfung (Lesart).
+    Antrag auf Überprüfung (Lesart). `fristgerecht`: Wurde die Überprüfung fristgerecht verlangt (Abs 6)? Nur dann läuft
+    diese Frist.
     @key p2@LKT40014834/abs7 -/
-def entscheidungsfristLaeuft (verlangt heute : Datum) : Wertung :=
+def entscheidungsfristLaeuft (fristgerecht : Wertung) (verlangt heute : Datum) : Wertung :=
   if Datum.lt verlangt ⟨2020, 7, 29⟩ then .offen
-  else GrundverkehrFrist.behoerdenfrist verlangt (Datum.plusTage verlangt 80) heute
+  else Wertung.und fristgerecht (GrundverkehrFrist.behoerdenfrist verlangt (Datum.plusTage verlangt 80) heute)
 
 /-- § 2 Abs 1 K-TZG 2020: Sitz in Kärnten und die Anforderungen der Verordnung (EU) 2016/1012.
     @key p2@LKT40014834/abs1 -/
@@ -72,7 +74,12 @@ def anerkennung (stichtag : Datum) (sitzImLand : Bool) (unionsrechtErfuellt : We
   if Datum.lt stichtag ⟨2020, 7, 29⟩ then .offen
   else if sitzImLand then unionsrechtErfuellt else .nein
 
-/-- § 7 K-TZG 2020: Muss nach einer Belegung im Natursprung am Tag `belegung` ein Belegschein ausgefolgt und darüber aufgezeichnet
+/-- Ohne Sitz im Land wird ab Inkrafttreten nie anerkannt, auch wenn das Unionsrecht erfüllt ist. -/
+theorem kaernten_anerkennung_ohne_sitz (tag : Datum) (u : Wertung) (h : Datum.lt tag ⟨2020, 7, 29⟩ = false) :
+    anerkennung tag false u = .nein := by
+  simp [anerkennung, h]
+
+/-- § 7 K-TZG 2020: Muss nach der Belegung eines in Kärnten zugeführten Tiers im Natursprung am Tag `belegung` ein Belegschein ausgefolgt und darüber aufgezeichnet
     werden? Nicht in Betriebssystemen mit gemeinsamer Herde (Abs 2). Vor dem Inkrafttreten: offen.
     @key p7/abs2 -/
 def belegscheinPflicht (belegung : Datum) (gemeinsameHerde : Bool) : Wertung :=
@@ -93,13 +100,13 @@ example : genehmigtDurchSchweigen ⟨2026, 3, 2⟩ ⟨2026, 3, 30⟩ none .ja = 
     genehmigtDurchSchweigen ⟨2026, 3, 2⟩ ⟨2026, 3, 31⟩ none .ja = .ja ∧
     verweigerungsUeberpruefungRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 4, 21⟩ = .ja ∧
     verweigerungsUeberpruefungRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 4, 22⟩ = .nein ∧
-    entscheidungsfristLaeuft ⟨2026, 3, 2⟩ ⟨2026, 5, 21⟩ = .ja ∧ entscheidungsfristLaeuft ⟨2026, 3, 2⟩ ⟨2026, 5, 22⟩ = .nein ∧
+    entscheidungsfristLaeuft .ja ⟨2026, 3, 2⟩ ⟨2026, 5, 21⟩ = .ja ∧ entscheidungsfristLaeuft .ja ⟨2026, 3, 2⟩ ⟨2026, 5, 22⟩ = .nein ∧
     anerkennung ⟨2026, 3, 2⟩ false .ja = .nein := by
   decide +kernel
 
 /-- Vor dem Inkrafttreten rechnet keine der Fristen. -/
 example : ueberpruefungRechtzeitig ⟨2018, 3, 2⟩ ⟨2018, 3, 3⟩ = .offen ∧
-    entscheidungsfristLaeuft ⟨2018, 3, 2⟩ ⟨2018, 3, 3⟩ = .offen ∧
+    entscheidungsfristLaeuft .ja ⟨2018, 3, 2⟩ ⟨2018, 3, 3⟩ = .offen ∧
     verweigerungsUeberpruefungRechtzeitig ⟨2018, 3, 2⟩ ⟨2018, 3, 3⟩ = .offen := by
   decide +kernel
 

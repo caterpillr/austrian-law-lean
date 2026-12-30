@@ -33,7 +33,7 @@ Eine Wortsuche nach ‚Vatertierhaltung‘ (VwGH, LVwG, VfGH, Justiz; 30. Dezemb
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 14 K-TZG 2020 (Beitrag je Samenportion 5 bzw. 4,50 Euro, Jahresbeitrag 12 Euro, Stutenbeitrag höchstens 72 Euro) | `alternative_hoechstens_zwoelf`
+-- Modultabelle: § 14 K-TZG 2020 (Beitrag je Samenportion 5 bzw. 4,50 Euro, Jahresbeitrag 12 Euro, Stutenbeitrag höchstens 72 Euro) | `samenBeitrag_pferd_nie`
 
 namespace AustrianLawLean.KTZG.Gemeinden
 
@@ -45,14 +45,17 @@ inductive Tier where
   | rind
   | pferd
   | schweinSchafZiege
-  /-- Ein Tier außerhalb des Geltungsbereichs (§ 1 Abs 2: Rinder, Schweine, Schafe, Ziegen, Equiden). -/
+  /-- Ein Esel (Equide). Ob seine Zucht zur ‚Pferdezucht‘ zählt, sagt der Text nicht. -/
+  | esel
+  /-- Ein Tier außerhalb des Geltungsbereichs (§ 1 Abs 2 verweist auf Art. 2 Z 1 der Verordnung (EU) 2016/1012: Rinder,
+      Schweine, Schafe, Ziegen, Equiden). -/
   | sonstiges
   deriving DecidableEq, Repr
 
 /-- § 21 Abs 1: seit diesem Tag gilt das Gesetz. -/
 def inkraft : Datum := ⟨2020, 7, 29⟩
 
-/-- Der Beitrag, den § 14 verlangt: ein Betrag in Cent, keine Pflicht (Pferdezucht) oder offen (vor dem Inkrafttreten). -/
+/-- Der Beitrag, den § 14 verlangt: ein Betrag in Cent, keine Pflicht oder offen (vor dem Inkrafttreten; Esel). -/
 inductive Beitrag where
   | cent (betrag : Nat)
   | keinePflicht
@@ -63,20 +66,27 @@ inductive Beitrag where
     Nicht in der Pferdezucht.
     @key p14/abs1 -/
 def vatertierPflicht (stichtag : Datum) (tier : Tier) : Wertung :=
-  if Datum.lt stichtag inkraft then .offen else if tier = .pferd || tier = .sonstiges then .nein else .ja
+  if Datum.lt stichtag inkraft then .offen
+  else match tier with
+    | .rind | .schweinSchafZiege => .ja
+    | .pferd | .sonstiges => .nein
+    | .esel => .offen
 
 /-- § 14 Abs 2: Der Beitrag zu den Samenkosten je Samenportion bei einer Besamung am `stichtag`: 500 Cent bei Rindern, 450
-    bei Schweinen, Schafen und Ziegen, keine Pflicht in der Pferdezucht. Die Pflicht besteht gegenüber landwirtschaftlichen
-    Betrieben (`betrieb`); ob die Gemeinde stattdessen den Jahresbeitrag wählt, ist ihre Sache (`alternativeCent`).
+    bei Schweinen, Schafen und Ziegen, keine Pflicht in der Pferdezucht, bei Eseln offen. Die Pflicht besteht gegenüber
+    landwirtschaftlichen Betrieben (`betrieb`). `jahresbeitrag`: Die Gemeinde leistet stattdessen den Beitrag je Rind und Jahr
+    (`alternativeCent`); dann schuldet sie für Rinder keinen Betrag je Portion (Lesart: Die Alternative ersetzt nur den
+    Beitrag für Rinder).
     @key p14/abs2 -/
-def samenBeitrag (stichtag : Datum) (betrieb : Bool) (tier : Tier) : Beitrag :=
+def samenBeitrag (stichtag : Datum) (betrieb jahresbeitrag : Bool) (tier : Tier) : Beitrag :=
   if Datum.lt stichtag inkraft then .offen
   else if !betrieb then .keinePflicht
   else match tier with
-    | .rind => .cent 500
+    | .rind => if jahresbeitrag then .keinePflicht else .cent 500
     | .schweinSchafZiege => .cent 450
     | .pferd => .keinePflicht
     | .sonstiges => .keinePflicht
+    | .esel => .offen
 
 /-- § 14 Abs 2 Satz 3: Der alternative Beitrag: 1 200 Cent je Kalenderjahr für jedes deckfähige weibliche Rind ab dem 18.
     Lebensmonat. Zählt das Rind mit dem Geburtsdatum `geburt` im Jahr `jahr`? Das Jahr 2020 und frühere: offen (das Gesetz
@@ -92,8 +102,8 @@ def rindZaehlt (deckfaehig : Bool) (geburt : Datum) (jahr : Nat) : Wertung :=
 /-- § 14 Abs 5: Die Gemeinden dürfen höhere Beiträge zu den Samenkosten leisten. Genügt `betrag` Cent je Portion? Ohne
     gesetzliche Pflicht ist nichts zu prüfen (`none`), ebenso vor dem Inkrafttreten.
     @key p14/abs5 -/
-def samenBeitragReicht (stichtag : Datum) (betrieb : Bool) (tier : Tier) (betrag : Nat) : Option Bool :=
-  match samenBeitrag stichtag betrieb tier with
+def samenBeitragReicht (stichtag : Datum) (betrieb jahresbeitrag : Bool) (tier : Tier) (betrag : Nat) : Option Bool :=
+  match samenBeitrag stichtag betrieb jahresbeitrag tier with
   | .cent c => some (c ≤ betrag)
   | _ => none
 
@@ -106,17 +116,18 @@ def alternativeCent (rinder : Nat) : Nat := 1200 * rinder
     @key p14/abs4/litb -/
 def stutenBeitragZulaessig (cent : Nat) : Bool := cent ≤ 7200
 
-/-- Die Alternative ist bei genau einem Samen je Rind und Jahr höher als der Beitrag je Portion, ab drei Portionen niedriger:
-    Zwölf Euro sind weniger als drei Portionen zu fünf Euro. -/
-theorem alternative_hoechstens_zwoelf :
-    alternativeCent 1 = 1200 ∧ 2 * 500 < alternativeCent 1 ∧ alternativeCent 1 < 3 * 500 := by
-  decide
+/-- Für die Pferdezucht verlangt § 14 Abs 2 zu keinem Tag und gegenüber niemandem einen Betrag je Samenportion. -/
+theorem samenBeitrag_pferd_nie (t : Datum) (b j : Bool) (c : Nat) : samenBeitrag t b j .pferd ≠ .cent c := by
+  unfold samenBeitrag
+  split
+  · simp
+  · split <;> simp
 
-example : samenBeitrag ⟨2026, 6, 1⟩ true .rind = .cent 500 ∧ samenBeitrag ⟨2026, 6, 1⟩ true .schweinSchafZiege = .cent 450 ∧
-    samenBeitrag ⟨2026, 6, 1⟩ true .pferd = .keinePflicht ∧ samenBeitrag ⟨2020, 7, 28⟩ true .rind = .offen ∧
+example : samenBeitrag ⟨2026, 6, 1⟩ true false .rind = .cent 500 ∧ samenBeitrag ⟨2026, 6, 1⟩ true false .schweinSchafZiege = .cent 450 ∧
+    samenBeitrag ⟨2026, 6, 1⟩ true false .pferd = .keinePflicht ∧ samenBeitrag ⟨2020, 7, 28⟩ true false .rind = .offen ∧
     vatertierPflicht ⟨2026, 6, 1⟩ .pferd = .nein ∧ vatertierPflicht ⟨2026, 6, 1⟩ .rind = .ja ∧
-    samenBeitragReicht ⟨2026, 6, 1⟩ true .rind 499 = some false ∧ samenBeitragReicht ⟨2026, 6, 1⟩ true .rind 500 = some true ∧
-    samenBeitragReicht ⟨2026, 6, 1⟩ true .pferd 0 = none ∧ stutenBeitragZulaessig 7200 = true ∧ stutenBeitragZulaessig 7201 = false := by
+    samenBeitragReicht ⟨2026, 6, 1⟩ true false .rind 499 = some false ∧ samenBeitragReicht ⟨2026, 6, 1⟩ true false .rind 500 = some true ∧
+    samenBeitragReicht ⟨2026, 6, 1⟩ true false .pferd 0 = none ∧ stutenBeitragZulaessig 7200 = true ∧ stutenBeitragZulaessig 7201 = false := by
   decide +kernel
 
 example : rindZaehlt true ⟨2024, 8, 1⟩ 2026 = .ja ∧ rindZaehlt true ⟨2024, 9, 1⟩ 2026 = .offen ∧
@@ -124,8 +135,11 @@ example : rindZaehlt true ⟨2024, 8, 1⟩ 2026 = .ja ∧ rindZaehlt true ⟨202
     rindZaehlt false ⟨2020, 1, 1⟩ 2026 = .nein ∧ rindZaehlt true ⟨2018, 1, 1⟩ 2020 = .offen := by
   decide +kernel
 
-example : samenBeitrag ⟨2026, 6, 1⟩ false .rind = .keinePflicht ∧ samenBeitrag ⟨2026, 6, 1⟩ true .sonstiges = .keinePflicht ∧
-    vatertierPflicht ⟨2026, 6, 1⟩ .sonstiges = .nein := by
+example : samenBeitrag ⟨2026, 6, 1⟩ false false .rind = .keinePflicht ∧ samenBeitrag ⟨2026, 6, 1⟩ true false .sonstiges = .keinePflicht ∧
+    vatertierPflicht ⟨2026, 6, 1⟩ .sonstiges = .nein ∧ samenBeitrag ⟨2026, 6, 1⟩ true false .esel = .offen ∧
+    vatertierPflicht ⟨2026, 6, 1⟩ .esel = .offen ∧ samenBeitrag ⟨2026, 6, 1⟩ true true .rind = .keinePflicht ∧
+    samenBeitrag ⟨2026, 6, 1⟩ true true .schweinSchafZiege = .cent 450 ∧
+    samenBeitragReicht ⟨2026, 6, 1⟩ true true .rind 499 = none := by
   decide +kernel
 
 /-! Stellen ohne eigenes Modell:

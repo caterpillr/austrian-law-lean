@@ -6,8 +6,8 @@ import AustrianLawLean.Grundlagen.Wertung
 
 Keine Rechtsauskunft. Siehe README.
 
-Fassung: § 30 (`LST40031282`), § 37 (`LST40031288`), Gesetzesnummer `20000173` (Landesrecht Steiermark). Wortlaut aus dem RIS, Stand 2026-12-30: § 30 (`LST40031282`),
-§ 37 (`LST40031288`), beide in Kraft seit 5. Oktober 2023 (LGBl. Nr. 93/2023). Die früheren Fassungen (§ 30 ab
+Fassung: § 30 (`LST40031282`), § 37 (`LST40031288`), Gesetzesnummer `20000173` (Landesrecht Steiermark). Wortlaut aus dem RIS,
+Stand 2026-12-30, beide in Kraft seit 5. Oktober 2023 (LGBl. Nr. 93/2023). Die früheren Fassungen (§ 30 ab
 1. September 2006 bzw. 12. November 2004, § 37 ab 1. Jänner 2014 bzw. 2004) sind nicht modelliert: Die Funktionen mit
 einem Stichtag geben vor dem 5. Oktober 2023 `none`.
 
@@ -21,9 +21,14 @@ Kostenarten § 33 und § 34 selbst), § 36 (Länderübergreifende Schulen), § 3
 
 ## Lesarten (nicht im Wortlaut entschieden)
 
-* **Ende der Vorschreibung am 30. November.** § 37 Abs 1 sagt „bis 30. November“. Ob der letzte Tag auf einen Werktag fällt, ist eine
-  Eingabe (`letzterTagWerktag`). Fällt er nicht auf einen Werktag, rutscht das Ende nach der Verschiebungsregel, die der Text nicht
-  nennt; dann ist der Tag bis zum 2. Dezember `offen` (eine Verschiebung um höchstens zwei Tage, Lesart) und danach `nein`.
+* **Ende der Vorschreibung am 30. November.** § 37 Abs 1 sagt „bis 30. November“. Die Eingabe `endtagNichtSaSoFeiertag` heißt: Der
+  30. November ist weder ein Samstag noch ein Sonntag noch ein Feiertag (der Samstag zählt hier mit, obwohl er ein Werktag sein kann).
+  Ist er es doch, kann das Ende nach einer Verschiebungsregel später liegen, die der Text nicht nennt; bis zum 2. Dezember ist das
+  Ergebnis dann `offen` (Lesart: höchstens zwei Tage, also Samstag auf Montag; fällt der 30. November auf einen Sonntag, reicht die
+  Verschiebung nur bis 1. Dezember, was die Eingabe nicht unterscheidet), danach `nein`.
+* **Keine Verschiebung der übrigen Termine.** `abrechnungsEnde`, `abrechnungsEndeGraz` und `teilbetragsFaelligkeiten` geben den im Text
+  genannten bzw. rechnerischen Tag, auch wenn er auf einen Samstag oder Sonntag fällt (der 30. April 2028 ist ein Sonntag, der
+  30. September 2028 ein Samstag). Ob er sich verschiebt, ist offen.
 * **Abrechnung „vier Monate nach Ablauf des Kalenderjahres“.** Gerechnet wird vom 31. Dezember mit `Datum.plusMonate`; das
   ergibt den 30. April. Das ist eine Zählweise (Monatsklemme), keine Auskunft aus dem Wortlaut.
 * **Mehrere Schulen einer Gemeinde (§ 30 Abs 3 Satz 2).** Die Finanzkraft geht nur mit dem eingeschulten Bevölkerungsteil ein. Das
@@ -94,11 +99,11 @@ def gewichteterNenner (S W F : Nat) : Nat := 100 * S * W * F
 der 30. November des Jahres `jahr` (der Vorschreibung; die Kosten betreffen das Jahr `jahr + 1`). -/
 def vorschreibungsEnde (jahr : Nat) : Datum := ⟨jahr, 11, 30⟩
 
-/-- Ist eine Vorschreibung am Tag `tag` im Jahr `jahr` rechtzeitig? Bis 30. November `ja`. Danach: ist der 30. November kein Werktag
-(`letzterTagWerktag = false`), bis zum 2. Dezember `offen` (Lesart: Verschiebung um höchstens zwei Tage), sonst `nein`. -/
-def vorschreibungRechtzeitig (jahr : Nat) (letzterTagWerktag : Bool) (tag : Datum) : Wertung.Wertung :=
+/-- Ist eine Vorschreibung am Tag `tag` im Jahr `jahr` rechtzeitig? Bis 30. November `ja`. Danach: ist der 30. November ein Samstag,
+Sonntag oder Feiertag (`endtagNichtSaSoFeiertag = false`), bis zum 2. Dezember `offen` (Lesart: Verschiebung um höchstens zwei Tage), sonst `nein`. -/
+def vorschreibungRechtzeitig (jahr : Nat) (endtagNichtSaSoFeiertag : Bool) (tag : Datum) : Wertung.Wertung :=
   if Datum.le tag (vorschreibungsEnde jahr) then .ja
-  else if !letzterTagWerktag && Datum.le tag ⟨jahr, 12, 2⟩ then .offen
+  else if !endtagNichtSaSoFeiertag && Datum.le tag ⟨jahr, 12, 2⟩ then .offen
   else .nein
 
 /-- § 37 Abs 2 Satz 1: Abrechnung spätestens vier Monate nach Ablauf des Kalenderjahres (Rechnung vom 31. Dezember; Monatsklemme). -/
@@ -139,13 +144,13 @@ theorem infrastruktur_berechtigung_halb :
     infrastrukturAnteilProzent .berechtigung = 50 ∧ infrastrukturAnteilProzent .pflicht = 100 := by
   decide
 
-/-- Die sonstigen Schulerhaltungskosten gehen in beiden Sprengelarten zur Gänze. -/
+/-- Ausgewiesen (Entfaltung): die sonstigen Schulerhaltungskosten gehen in beiden Sprengelarten zur Gänze. -/
 theorem sonstige_kosten_zur_gaenze :
     sonstigeAnteilProzent .berechtigung = 100 ∧ sonstigeAnteilProzent .pflicht = 100 := by
   decide
 
-/-- Am 30. November ist die Vorschreibung rechtzeitig. Fällt der 30. November auf einen Werktag, ist der 1. Dezember `nein`;
-fällt er nicht auf einen Werktag, ist der 1. Dezember `offen`. -/
+/-- Am 30. November ist die Vorschreibung rechtzeitig. Ist der 30. November kein Samstag, Sonntag oder Feiertag, ist der 1. Dezember
+`nein`, sonst `offen`. -/
 theorem vorschreibung_grenze :
     vorschreibungRechtzeitig 2027 true ⟨2027, 11, 30⟩ = .ja ∧ vorschreibungRechtzeitig 2027 true ⟨2027, 12, 1⟩ = .nein ∧
       vorschreibungRechtzeitig 2027 false ⟨2027, 12, 1⟩ = .offen := by
@@ -161,7 +166,8 @@ theorem teilbetraege_beispiel :
     teilbetraege true 1000 = some (500, 500) ∧ teilbetraege true 1001 = none := by
   decide
 
-/-- Mit einer Beschwerde gibt es keine Teilbeträge nach Abs 4 (dann ist der Betrag nicht vorgeschrieben, Abs 4 gilt nicht). -/
+/-- Ausgewiesen (Entfaltung): Wurde Beschwerde erhoben, gibt es keine Teilbeträge nach Abs 4. Der Betrag bleibt mit Bescheid
+vorgeschrieben; nur die Fälligkeitsregel des Abs 4 gilt dann nicht. -/
 theorem teilbetraege_mit_beschwerde (betrag : Nat) : teilbetraege false betrag = none := by
   simp [teilbetraege]
 

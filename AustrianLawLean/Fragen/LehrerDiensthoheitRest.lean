@@ -24,7 +24,7 @@ open AustrianLawLean.Grundlagen.Wertung
     für diese ganze Zeit eine andere Lehrperson mit meiner Vertretung betrauen? **Antwort:** Nein, nicht für die ganzen drei Monate. Die Abweichung
     gilt längstens zwei Monate; ab dem Tag nach dem Tag, der zwei Monate nach dem Beginn liegt, ist sie nicht mehr zulässig (§ 7a Abs 1 Oö. LPDHG). -/
 theorem frage_ooe_vertretung_drei_monate :
-    OoeLDHG.abweichungZulaessigWertung ⟨2026, 3, 1⟩ ⟨2026, 5, 2⟩ = .nein := by decide
+    OoeLDHG.abweichungZulaessigWertung ⟨2026, 3, 1⟩ ⟨2026, 5, 2⟩ true = .nein := by decide
 
 /-- **Frage:** Ich bin Lehrerin in Oberösterreich, aber noch nicht definitiv angestellt. Kann ich Lehrervertreterin in der Disziplinar- und
     Leistungsfeststellungskommission werden? **Antwort:** Nein. Lehrervertreter können nur definitive, disziplinär unbescholtene Landeslehrpersonen
@@ -54,8 +54,11 @@ theorem frage_stmk_entlassung_einstimmig :
 theorem frage_tir_strafsperre :
     TirLDHG.strafSperreTir ⟨2025, 1, 15⟩ ⟨2026, 1, 15⟩ = .nein := by decide
 
-/-- **Frage:** Ein Senat der Disziplinarkommission in Tirol ist heute nicht vollzählig; ein Mitglied fehlt. Kann der Senat beschließen? **Antwort:** Nein.
-    Die Senate sind nur bei Anwesenheit aller Mitglieder beschlussfähig (§ 17 Abs 5 Tiroler LDHG 2014, Fassung seit 1. Jänner 2024). -/
+/-- **Frage:** Ein Senat der Disziplinarkommission in Tirol sitzt heute, und ein Mitglied fehlt, ohne per Video zugeschaltet zu sein. Kann der Senat
+    in dieser Sitzung beschließen? **Antwort:** Nein. Die Senate sind nur bei Anwesenheit aller Mitglieder beschlussfähig (§ 17 Abs 5 Tiroler LDHG
+    2014). Ein verhindertes Mitglied wird durch sein Ersatzmitglied vertreten (§ 10 Abs 5), und bei einer Videokonferenz gelten Zugeschaltete als
+    anwesend (§ 17 Abs 2 lit a und Abs 4). Bestimmte Beschlüsse kann die Disziplinarkommission in dringenden Fällen auch im Umlaufweg fassen (§ 17
+    Abs 3 und 4). -/
 theorem frage_tir_beschlussfaehig_alle :
     TirLDHG.beschlussfaehigAlleTir ⟨2026, 7, 1⟩ 2 3 = .nein := by decide
 

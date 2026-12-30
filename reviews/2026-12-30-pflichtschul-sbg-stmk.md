@@ -34,3 +34,22 @@ Unabhängige semantische Prüfung, 30. 12. 2026. Nur gelesen, kein Build, keine 
 - § 35a Abs 5: drei Monate, Klemme 30. 11. 2027 → 29. 2. 2028; Werktagsfrage offen markiert. § 37 Abs 2: 30. April, Graz 31. 12. des Folgejahres.
 - § 37 Abs 4: Beschwerde, 31. 3./30. 9., keine erfundene Rundung. § 30 Abs 2 (100/50, 100/100) und Abs 3 (20:20:60, Kreuzmultiplikation).
 - § 35 Abs 1 (Hauptwohnsitz und Z 1 bis 3), Abs 3, Abs 4; § 40b Abs 1 im positiven Fall; Fassungsbeginne aller modellierten Paragraphen stimmen mit dem Index.
+
+## Zweite Durchsicht
+
+Erneute Prüfung gegen die ganzen Gesetzestexte und die vorliegenden Entscheidungstexte, 30. 12. 2026. Die Module wurden danach gebaut.
+
+| Nr. | Befund in Kürze | Erledigung |
+| --- | --- | --- |
+| 1 | `fristOhneUntersagungMit2020` macht auch aus einer Untersagung `offen`. | Behoben: nur `ja` und `offen` werden `offen`; Satz `frist_2020_nein_bleibt`. |
+| 2 | `aufnahme` gibt `pflicht` ohne Zulassung nach § 35a (§ 23 Abs 2 Z 3). | Behoben: Eingabe `zugelassen`; gehen Z 2 und Z 3 auseinander, `offen` (auch bei Zulassung ohne Pflicht nach Z 2). Sätze und Frage angepasst. |
+| 3 | Befund zu § 40a ohne Vorbehalt des § 40b. | Behoben: Vorbehalt im Befund und als Wortlautfrage. |
+| 4 | Die Eingabe ‚Werktag‘ trifft den Samstag nicht. | Behoben: Eingabe `endtagNichtSaSoFeiertag`; beim Sonntag bleibt der 2. Dezember `offen`, im Kopf genannt. Keine Rechnung mit Kalender. |
+| 5 | Übrige Termine ohne Hinweis auf freie Tage. | Im Kopf der Steiermark-Datei genannt; nicht verschoben, offen. |
+| 6, 7 | Verweis auf einen § 23 Abs 4 in Salzburg; unbenutzte Stichtagsfunktionen zu § 23. | Gestrichen, Kopf berichtigt. |
+| 8, 9, 10 | LVwG 70.6-464 verkürzt, VwGH Ra 2024/10/0040 fehlt, 70.35-992 ist ein Beschluss. | Kopf ergänzt; der VwGH-Satz ist als Zitat nach dem LVwG gekennzeichnet, nicht selbst gelesen. |
+| 11, 12 | Docstring zur Beschwerde falsch; verunglückte Sätze; Herkunft des LVwG-Treffers Salzburg. | Berichtigt. |
+| 13 | Sätze, die nur Definitionen entfalten, ohne Kennzeichnung. | Als ausgewiesen gekennzeichnet. |
+| 14 | ‚Nicht in gleicher Weise‘ steckt in einem `Bool`. | Als Annahme im Docstring von `aufnahme` genannt; nicht umgebaut. |
+| 15 | Kleinigkeiten (§ 30 Abs 5, § 35 Abs 4, Umzug in derselben Gemeinde, Fassungsabsatz). | § 35 Abs 4, Umzug und Fassungsabsatz ergänzt; zu § 30 Abs 5 bleibt es bei der genannten Wortlautfrage ohne eigenen Satz. |
+| 16 | Frage zum Gastschulbeitrag ohne Beleg für den Nebenwohnsitz. | LVwG 70.35-992/2023 in der Frage genannt. |

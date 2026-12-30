@@ -18,13 +18,17 @@ Lesarten: Am fünften Jahrestag der Rechtskraft ist `ausschlussgrund` offen (ob 
 fünf Jahren“ liegt, sagt der Text nicht). Drei Monate und fünf Jahre werden nach Kalendermonaten mit dem letzten Tag des
 Monats gerechnet (`Datum.plusMonate`) und nicht auf einen Werktag verschoben, weil an ihrem Ende keine Handlung hängt.
 
-Geltungsbereich: Die Gesetze gelten für die Zucht von Rindern, Schweinen, Schafen, Ziegen und Equiden. Ob ein Tier darunter
+Geltungsbereich: Die Gesetze gelten für die Zucht von Rindern, Schweinen, Schafen, Ziegen und Equiden (Kärnten über den
+Verweis auf die Verordnung (EU) 2016/1012). Ob ein Tier darunter
 fällt, prüfen die Funktionen zur Besamung nicht.
 
 ## Geltungsbeginn
 
 Jedes Land setzt seinen Tag des Inkrafttretens ein (`inkraft`, Fundstellen in den Modulen der Länder, dort auch das
-Übergangsrecht). Für Sachverhalte davor antworten die Funktionen `offen`; die früheren Gesetze sind nicht gelesen.
+Übergangsrecht). Die Fristfunktionen, die Belegscheinpflicht und `techniker` bzw. `besamen` antworten für Sachverhalte davor
+`offen`; die früheren Gesetze sind nicht gelesen. Keinen Stichtag prüfen die Aufbewahrung, das Alter der Nachweise, die
+Verwendung des Samens und `verlaesslich`, in Vorarlberg auch Umlage und Pflicht der Gemeinde. Fortgeltende alte
+Aufbewahrungspflichten (§ 23 Abs 2 NÖ TZG 2020, § 27 Abs 3 Tierzuchtgesetz (Vorarlberg)) sind nicht modelliert.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -86,7 +90,7 @@ def inDenFuenfJahren (rechtskraft tag : Datum) : Wertung :=
   else if Datum.le tag (Datum.plusJahre rechtskraft 5) then .offen
   else .nein
 
-/-- Greift der Ausschlussgrund „jedenfalls nicht verlässlich“ am Tag `tag`? -/
+/-- Greift der Ausschlussgrund ‚jedenfalls nicht verlässlich‘ am Tag `tag`? -/
 def ausschlussgrund (f : Fassung) (v : Verurteilung) (tag : Datum) : Wertung :=
   if f.erfasst v.delikt then Wertung.und (f.gericht v.instanz) (inDenFuenfJahren v.rechtskraft tag) else .nein
 
@@ -239,7 +243,8 @@ def besamen (f : Fassung) (inkraft tag : Datum) : Person → Taetigkeit
   | .eigenbestand eigen p =>
     if Datum.lt tag inkraft then .offen else if eigen then techniker f inkraft tag p else .hindernis
 
-/-- Wer nicht zum Betrieb des Tieres gehört, darf nie als Eigenbestandsbesamerin besamen. -/
+/-- Ist es nicht der eigene Bestand (`eigenerBestand = false`: weder Eigentümer noch Halter noch Betriebsangehörige, in
+    Vorarlberg weder Halter noch Betriebsangehörige), steht der Eigenbestandsbesamung ab Inkrafttreten ein Hindernis entgegen. -/
 theorem eigenbestand_fremd (f : Fassung) (inkraft tag : Datum) (p : Techniker) (h : Datum.lt tag inkraft = false) :
     besamen f inkraft tag (.eigenbestand false p) = .hindernis := by
   simp [besamen, h]
@@ -250,8 +255,9 @@ theorem eigenbestand_fremd (f : Fassung) (inkraft tag : Datum) (p : Techniker) (
 def samenVerwendbar (entspricht : Wertung) (selberBetrieb : Bool) : Wertung :=
   if selberBetrieb then .ja else entspricht
 
-/-- Die vorübergehende Tätigkeit einer in einem anderen Land niedergelassenen Besamungstechnikerin (Niederösterreich,
-    Vorarlberg). `monate`: Monate der Ausübung in den letzten zehn Jahren; `meldung`: letzte schriftliche Meldung;
+/-- Die vorübergehende Tätigkeit einer anderswo niedergelassenen Besamungstechnikerin (Niederösterreich, Vorarlberg).
+    `niedergelassen`: rechtmäßig niedergelassen an einem Ort, den das Land nennt (Niederösterreich: anderer Mitgliedstaat,
+    Vertragsstaat oder gleichgestellter Drittstaat, kein Bundesland; Vorarlberg auch anderes Bundesland). `monate`: Monate der Ausübung in den letzten zehn Jahren; `meldung`: letzte schriftliche Meldung;
     `andereMeldung`: eine Meldung in einem anderen Bundesland wurde der Behörde vorher bekannt gegeben bzw. vorgelegt.
     `geeignet`, `verlaesslichW`: fachliche Eignung und Verlässlichkeit; Lesart: Das allgemeine Erfordernis beider gilt auch für
     die vorübergehende Tätigkeit.

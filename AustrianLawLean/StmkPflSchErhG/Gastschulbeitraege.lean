@@ -32,7 +32,7 @@ Fassung ab 5. Oktober 2023. `gastschulbeitragAm` und `kopfquoteAm` geben vor die
 
 ## Befunde
 
-* **Die Vereinbarung nach § 30 Abs 5 entfällt die Vorschreibung und die Entrichtung** (§ 35 Abs 2 sagt „Die Vorschreibung und
+* **Die Vereinbarung nach § 30 Abs 5 lässt die Vorschreibung und die Entrichtung entfallen** (§ 35 Abs 2 sagt „Die Vorschreibung und
   Entrichtung … entfällt“). `vorschreibungNoetig` gibt deshalb auch für die Entrichtung die Antwort; die Vereinbarung selbst wird nicht
   geprüft, sie ist eine Eingabe. Die Kopfquote nach Abs 3 gibt es bei einer Vereinbarung nicht (`kopfquoteNachVereinbarung`).
 * **Ohne Hauptwohnsitz außerhalb des Sprengels gibt es keinen Gastschulbeitrag**, auch nicht nach Z 2 oder Z 3 (`auslosung_ohne_hauptwohnsitz`).
@@ -43,13 +43,23 @@ Fassung ab 5. Oktober 2023. `gastschulbeitragAm` und `kopfquoteAm` geben vor die
 
 ## Rechtsprechung
 
-Gelesen sind die hier wiedergegebenen Passagen zweier Erkenntnisse des LVwG Steiermark; beide ergingen zur damals geltenden Fassung.
+Gelesen sind die hier wiedergegebenen Passagen eines Erkenntnisses und eines Beschlusses des LVwG Steiermark; beide ergingen zur damals
+geltenden Fassung.
 
-* LVwG 70.6-464/2025-13 vom 27. Mai 2025 (ECLI:AT:LVWGST:2025:LVwG.70.6.464.2025.13): Wird ein sprengelangehöriges Kind erst durch einen
-  Wohnsitzwechsel sprengelfremd und besucht die Schule nach § 23 Abs 3 weiter, liegt kein Fall des § 35 Abs 1 vor (im Modell: `z1`, `z2`,
-  `z3` alle nein). War der Besuch von Anfang an nach § 23 Abs 2 bewilligt, behandelt das Erkenntnis den Wohnsitzwechsel gesondert.
-* LVwG 70.35-992/2023 vom 6. Juni 2023 (ECLI:AT:LVWGST:2023:LVwG.70.35.992.2023): Ein Nebenwohnsitz allein genügt für Z 2 nicht; das
-  »Wohnen« verlangt den tatsächlichen Aufenthalt samt Nächtigung während des Schuljahres (im Modell: die Eingabe `z2`).
+* LVwG 70.6-464/2025-13 vom 27. Mai 2025 (Erkenntnis, ECLI:AT:LVWGST:2025:LVwG.70.6.464.2025.13), drei Fälle: (1) Ein sprengelangehöriges
+  Kind, das erst durch einen Wohnsitzwechsel sprengelfremd wird und die Schule nach § 23 Abs 3 weiter besucht, fällt unter keinen Fall des
+  § 35 Abs 1 (im Modell: `z1`, `z2`, `z3` alle nein). (2) War der Besuch von Anfang an nach § 23 Abs 2 bewilligt, wirkt die Zustimmung
+  der früheren Sprengelschule nach dem Wohnsitzwechsel fort, und der Beitrag wurde der neuen Wohnsitzgemeinde zu Recht vorgeschrieben (im
+  Modell: `z1` ja; zu diesem Punkt ist die ordentliche Revision zugelassen, ihr Ausgang ist nicht geprüft). (3) Im Fall des § 23 Abs 4
+  braucht es keine Zustimmung, der Beitrag wurde zu Recht vorgeschrieben (`z1` ja).
+* Höchstgericht: VwGH 3. Februar 2025, Ra 2024/10/0040, nach dem Zitat im genannten Erkenntnis des LVwG, nicht selbst gelesen: »Die
+  Pflicht zur Leistung von Gastschulbeiträgen ist daher von der Voraussetzung abhängig, dass ein Schüler in einem anderen Schulsprengel als
+  jenem, in dem er seinen Hauptwohnsitz hat, einen (weiteren) Wohnsitz und zwar zum Zweck des Schulbesuchs begründet hat«. Das LVwG wendet
+  den Satz auf ein Kind mit Nebenwohnsitz an (entspricht Z 2). Z 1 verlangt nach seinem Wortlaut keinen weiteren Wohnsitz; das Modell
+  führt Z 1 nach dem Wortlaut.
+* LVwG 70.35-992/2023 vom 6. Juni 2023 (Beschluss, Zurückverweisung; ECLI:AT:LVWGST:2023:LVwG.70.35.992.2023): Ein Nebenwohnsitz allein
+  genügt für Z 2 nicht; das »Wohnen« verlangt den tatsächlichen Aufenthalt samt Nächtigung während des Schuljahres (im Modell: die Eingabe
+  `z2`).
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt): § 30 Abs 5 nennt für Vereinbarungen über die Aufteilung der
 Schulerhaltungsbeiträge, dass auch § 35 Abs 2 und 3 nicht anzuwenden sind, obwohl § 35 Abs 2 selbst bei einer solchen Vereinbarung den
@@ -88,7 +98,8 @@ def kopfquote (sonstigeKostenCent gesamtzahl : Nat) : Option Nat :=
 
 /-- § 35 Abs 4: für eine Gastschülerin oder einen Gastschüler nach § 23 Abs 4 Z 3 zahlt die Hauptwohnsitzgemeinde für die
 Tagesbetreuung die Differenz zwischen dem ermäßigten Betreuungsbeitrag dieser Person und dem Betreuungsbeitrag der
-Schulerhaltergemeinde. `none`, wenn der ermäßigte Beitrag den vollen übersteigt. -/
+Schulerhaltergemeinde. `none`, wenn der ermäßigte Beitrag den vollen übersteigt. Eine Vereinbarung nach § 30 Abs 5, die Abs 4
+zulässt, ist nicht berücksichtigt. -/
 def tagesbetreuungsDifferenz (volleBeitragCent ermaessigtCent : Nat) : Option Nat :=
   if ermaessigtCent ≤ volleBeitragCent then some (volleBeitragCent - ermaessigtCent) else none
 
@@ -117,7 +128,7 @@ theorem auslosung_ohne_hauptwohnsitz (z1 z2 z3 : Bool) :
     gastschulbeitragAusgeloest false z1 z2 z3 = false := by
   simp [gastschulbeitragAusgeloest]
 
-/-- Die Vereinbarung nach § 30 Abs 5 entfällt die Vorschreibung, auch bei ausgelöstem Beitrag. -/
+/-- Die Vereinbarung nach § 30 Abs 5 lässt die Vorschreibung entfallen, auch bei ausgelöstem Beitrag. -/
 theorem vereinbarung_entfaellt_vorschreibung :
     vorschreibungNoetig true true = false := by
   decide

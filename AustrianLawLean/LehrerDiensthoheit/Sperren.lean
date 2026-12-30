@@ -32,7 +32,8 @@ setzen ihn.
 ## Befunde
 
 * **Die Sperre ist nie ein sicheres Ja.** `strafSperre_nie_ja` und `einstimmig_nie_ja`: Beide Sätze nennen nur notwendige Bedingungen
-  („darf nicht bestellt werden“, „darf nur einstimmig verhängt werden“). Ein Ja hätte weitere Voraussetzungen zur Voraussetzung.
+  („darf nicht bestellt werden“, „darf nur einstimmig verhängt werden“). Für ein Ja fehlen weitere Voraussetzungen, die die Funktionen nicht
+  prüfen. Beide Sätze folgen aus den Definitionen (ausgewiesen).
 * **Die Frist ist nach dem Tag der Grenze nicht mehr gesperrt, aber auch nicht erlaubt.** Die Funktionen geben danach `offen`, weil andere
   Voraussetzungen (Dienststand, Zuweisung, Vorschlag) fehlen können.
 
@@ -41,16 +42,18 @@ setzen ihn.
 * Die Verhängung selbst (Rechtskraft der Strafe) ist eine Tatsache der Eingabe; das Modell prüft sie nicht.
 -/
 
+-- Modultabelle: §§ 12, 18, 22 Steiermärkisches Landeslehrer-Diensthoheitsgesetz 1966, §§ 13, 17 Lehrer-Diensthoheitsgesetz 2014 (Tirol) | `strafSperre_nie_ja`, `einstimmig_nie_ja`
+
 namespace AustrianLawLean.LehrerDiensthoheit.Sperren
 
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung
 
 /-- Strafsperre (Stmk § 12 Abs 3 und § 18 Abs 3, Tirol § 13 Abs 1): Eine Bestellung am Tag `am` innerhalb von drei Jahren nach der
-    rechtskräftigen Verhängung der Disziplinarstrafe am Tag `strafe` ist nicht zulässig (`nein`). Ab dem Tag der Drei-Jahres-Grenze
-    und danach `offen`. Vor der Verhängung (`am < strafe`) und vor dem Geltungsbeginn `geltungsbeginn` der Fassung `offen`.
-    Lesart Rechtskraft: Stmk § 12 Abs 3 sagt „rechtskräftige Verhängung“, Tirol § 13 Abs 1 nur „verhängt“. Die Funktion nimmt für beide das Datum
-    der Verhängung; ob bei Tirol eine noch nicht rechtskräftige Strafe sperrt, ist nicht entschieden (Lesart). -/
+    Disziplinarstrafe vom Tag `strafe` ist nicht zulässig (`nein`). Ab dem Tag der Drei-Jahres-Grenze und danach `offen`. Vor der Strafe
+    (`am < strafe`) und vor dem Geltungsbeginn `geltungsbeginn` der Fassung `offen`.
+    `strafe` ist in der Steiermark der Tag der rechtskräftigen Verhängung. Tirol § 13 Abs 1 sagt nur ‚verhängt‘; ob dort eine noch nicht
+    rechtskräftige Strafe sperrt, ist nicht entschieden (Lesart). -/
 def strafSperreWertung (geltungsbeginn strafe am : Datum) : Wertung :=
   if Datum.lt am geltungsbeginn then .offen
   else if Datum.le strafe am && Datum.lt am (Datum.plusMonate strafe 36) then .nein
@@ -65,7 +68,7 @@ example : strafSperreWertung ⟨2019, 1, 1⟩ ⟨2020, 3, 1⟩ ⟨2023, 3, 1⟩ 
 /-- Ausgewiesen: Vor dem Geltungsbeginn der Fassung bleibt es bei `offen`. -/
 example : strafSperreWertung ⟨2019, 1, 1⟩ ⟨2016, 3, 1⟩ ⟨2017, 3, 1⟩ = .offen := by decide
 
-/-- Die Strafsperre ist nur eine notwendige Bedingung: Sie liefert nie `ja`. -/
+/-- Ausgewiesen (folgt aus der Definition): Die Strafsperre ist nur eine notwendige Bedingung, sie liefert nie `ja`. -/
 theorem strafSperre_nie_ja (gb strafe am : Datum) : strafSperreWertung gb strafe am ≠ .ja := by
   unfold strafSperreWertung
   split <;> (try split) <;> intro h <;> cases h
@@ -81,7 +84,7 @@ example : einstimmigEntlassung 1 = .nein := by decide
 /-- Ausgewiesen: Ohne Gegenstimme bleibt es bei `offen`. -/
 example : einstimmigEntlassung 0 = .offen := by decide
 
-/-- Die Einstimmigkeit ist nur eine notwendige Bedingung: Sie liefert nie `ja`. -/
+/-- Ausgewiesen (folgt aus der Definition): Die Einstimmigkeit ist nur eine notwendige Bedingung, sie liefert nie `ja`. -/
 theorem einstimmig_nie_ja (nein : Nat) : einstimmigEntlassung nein ≠ .ja := by
   unfold einstimmigEntlassung
   split <;> intro h <;> cases h

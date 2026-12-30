@@ -35,7 +35,7 @@ Eine Wortsuche nach ‚Vatertierhaltung‘ (VwGH, LVwG, VfGH, Justiz; 30. Dezemb
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 20 NÖ TZG 2020 (Vatertiere je 100 Rinder, Besamungsbeitrag ein Drittel, Anschaffungsbeitrag) | `anschaffung_mit_deckel_le`
+-- Modultabelle: § 20 NÖ TZG 2020 (Vatertiere je 100 Rinder, Besamungsbeitrag ein Drittel, Anschaffungsbeitrag) | `vatertiereNoetig_scharf`, `anschaffungsAnteil_viertel`
 
 namespace AustrianLawLean.NOeTZG.Gemeinden
 
@@ -45,7 +45,7 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 /-- § 25 Abs 1: seit diesem Tag gilt das Gesetz. -/
 def inkraft : Datum := ⟨2020, 8, 18⟩
 
-/-- Ein Beitrag, den § 20 verlangt: ein Mindestbetrag in Cent, keiner im Text genannt, oder offen (vor dem Inkrafttreten). -/
+/-- Ein Beitrag, den § 20 verlangt: ein Mindestbetrag in Cent, kein Mindestbetrag im Text, oder offen (vor dem Inkrafttreten). -/
 inductive Mindestbeitrag where
   | cent (betrag : Nat)
   | nichtGenannt
@@ -84,8 +84,9 @@ def pflichtErfuellt (stichtag : Datum) (faehige gestellt : Nat) (haltungsbeitrag
   else .nein
 
 /-- § 20 Abs 2: Der gesetzliche Mindestanteil des einmaligen Beitrags zu den Anschaffungskosten in Cent, bei öffentlicher oder
-    gemeinschaftlicher Zuchtverwendung: ein Viertel ab 100 nachgewiesenen Rinderbelegungen im Jahr, ein Achtel ab 50. Darunter
-    und ohne solche Verwendung nennt der Text keinen Beitrag (`none`).
+    gemeinschaftlicher Zuchtverwendung: ein Viertel ab 100 nachgewiesenen Rinderbelegungen im Jahr, ein Achtel ab 50. Unter
+    50 Belegungen ist nach Satz 1 zwar ein Beitrag zu leisten, der Text nennt aber keine Mindesthöhe (`none`); ohne solche
+    Verwendung verlangt er keinen (ebenfalls `none`).
     @key p20/abs2 -/
 def anschaffungsAnteil (oeffentlichOderGemeinschaftlich : Bool) (belegungen kosten : Nat) : Option Nat :=
   if !oeffentlichOderGemeinschaftlich then none

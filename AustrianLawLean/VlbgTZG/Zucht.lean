@@ -42,6 +42,7 @@ def fristTage (ausBundesland : Bool) : Nat := if ausBundesland then 28 else 90
 /-- § 7 Abs 2 Tierzuchtgesetz (Vorarlberg): Gilt die Zustimmung zur Ausweitung eines Zuchtprogramms auf Vorarlberg am Tag
     `heute` durch Schweigen als erteilt? `benachrichtigt`: Tag, an dem die Behörde benachrichtigt wurde; `verweigerung`:
     Tag, an dem die Verweigerung mitgeteilt wurde (nach § 7 Abs 3 mit dem Einlangen bei der Behörde des anderen Landes).
+    Lesart: Die Frist beginnt mit der Benachrichtigung (§ 7 Abs 2 nennt keinen Beginn).
     Benachrichtigungen vor dem 4. September 2019: offen (seit diesem Tag führt das RIS die Fassung; das frühere
     Gesetz ist nicht gelesen).
     @key p7/abs2 @key p7/abs1 -/
@@ -65,7 +66,7 @@ def umlageCent (kosten eigene alle : Nat) : Option Nat :=
   if alle = 0 || alle < eigene then none
   else if (kosten * eigene) % alle = 0 then some (kosten * eigene / alle) else none
 
-/-- Zahlen alle Halter zusammen, ist die Umlage nie höher als die Kosten. -/
+/-- Der Anteil eines Halters ist nie höher als die Kosten. -/
 theorem umlageCent_le (kosten eigene alle c : Nat) (h : umlageCent kosten eigene alle = some c) : c ≤ kosten := by
   unfold umlageCent at h
   split at h

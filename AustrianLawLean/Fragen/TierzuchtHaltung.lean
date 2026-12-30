@@ -25,7 +25,7 @@ open AustrianLawLean.Grundlagen AustrianLawLean.Tierzucht
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
 /-- **Frage:** Sie halten in Niederösterreich Rinder und wollen Ihre eigene Kuh selbst künstlich besamen. Sie sind dafür ausgebildet und verlässlich, wollen damit neu anfangen und haben es der Behörde noch nicht angezeigt. Dürfen Sie das?
-    **Antwort:** Nein. Die Tätigkeit darf erst nach der Anzeige bei der Behörde begonnen werden. Anderes gilt für Personen, die schon vor dem 18. August 2020 rechtmäßig tätig waren (§§ 12 Abs 4 und 23 Abs 3 NÖ TZG 2020). -/
+    **Antwort:** Nein. Die Tätigkeit darf erst nach der Anzeige bei der Behörde begonnen werden. Anderes gilt für Personen, die am 18. August 2020 bereits rechtmäßig auf Grund des früheren Gesetzes tätig waren (§§ 12 Abs 4 und 23 Abs 3 NÖ TZG 2020). -/
 theorem frage_noe_ohne_anzeige : NOeTZG.Besamung.besamen ⟨2026, 6, 1⟩
     (.eigenbestand true { NOeTZG.Besamung.muster with angezeigt := false }) = .hindernis := by
   decide +kernel
@@ -38,23 +38,24 @@ theorem frage_noe_tierquaelerei : NOeTZG.Besamung.besamen ⟨2026, 6, 1⟩
   decide +kernel
 
 /-- **Frage:** Ihre Gemeinde in Niederösterreich hat 101 deckfähige Kühe einer Rasse und hält dafür einen einzigen Stier, ohne sonst Beiträge zu zahlen. Reicht das?
-    **Antwort:** Nein. Wir lesen das Gesetz so, dass je angefangene 100 Tiere ein Stier nötig ist, außer die Gemeinde zahlt stattdessen Beiträge (§ 20 Abs 1 NÖ TZG 2020). -/
+    **Antwort:** Nein. Wir lesen das Gesetz so, dass je angefangene 100 Tiere ein Stier nötig ist, außer die Gemeinde leistet zur künstlichen Besamung mindestens ein Drittel der landesüblichen Durchschnittskosten. Ob auch ein Beitrag zur Haltung genügt, ist offen, weil das Gesetz dafür keine Höhe nennt (§ 20 Abs 1 NÖ TZG 2020). -/
 theorem frage_noe_ein_stier : NOeTZG.Gemeinden.pflichtErfuellt ⟨2026, 6, 1⟩ 101 1 false none 6000 = .nein := by
   decide +kernel
 
 /-- **Frage:** Sie halten in Niederösterreich einen Stier zur gemeinschaftlichen Zucht, mit 100 nachgewiesenen Belegungen im Jahr, und haben 4 000 Euro dafür gezahlt. Steht Ihnen von der Gemeinde ein Beitrag von mindestens 1 000 Euro zu?
-    **Antwort:** Ja, mindestens ein Viertel der Anschaffungskosten. Die Gemeinde kann den Mindestbeitrag aber auf den durchschnittlichen Fleischpreis begrenzen (§ 20 Abs 2 NÖ TZG 2020). -/
+    **Antwort:** Ja, grundsätzlich mindestens ein Viertel der Anschaffungskosten. Die Gemeinde kann den Mindestbeitrag aber auf den durchschnittlichen Fleischpreis begrenzen (§ 20 Abs 2 NÖ TZG 2020). -/
 theorem frage_noe_anschaffung : NOeTZG.Gemeinden.anschaffungMindestbeitrag ⟨2026, 6, 1⟩ true 100 400000 none = .cent 100000 := by
   decide +kernel
 
 /-- **Frage:** Sie führen in Kärnten einen Bauernhof und lassen eine Kuh künstlich besamen. Muss die Gemeinde etwas beitragen?
-    **Antwort:** Ja, 5 Euro je Samenportion, oder sie leistet stattdessen 12 Euro im Jahr je deckfähiger Kuh ab dem 18. Lebensmonat. Das gilt im Rahmen der Grenzen der Europäischen Union für Agrarbeihilfen (§ 14 Abs 2 K-TZG 2020). -/
-theorem frage_kaernten_samen : KTZG.Gemeinden.samenBeitrag ⟨2026, 6, 1⟩ true .rind = .cent 500 ∧ KTZG.Gemeinden.alternativeCent 1 = 1200 := by
+    **Antwort:** Ja, 5 Euro je Samenportion, oder sie leistet stattdessen 12 Euro im Jahr je deckfähigem weiblichem Rind ab dem 18. Lebensmonat. Das gilt im Rahmen der Grenzen der Europäischen Union für Agrarbeihilfen (§ 14 Abs 2 K-TZG 2020). -/
+theorem frage_kaernten_samen : KTZG.Gemeinden.samenBeitrag ⟨2026, 6, 1⟩ true false .rind = .cent 500 ∧
+    KTZG.Gemeinden.samenBeitrag ⟨2026, 6, 1⟩ true true .rind = .keinePflicht ∧ KTZG.Gemeinden.alternativeCent 1 = 1200 := by
   decide +kernel
 
 /-- **Frage:** Sie züchten in Kärnten Pferde und lassen eine Stute künstlich besamen. Muss die Gemeinde Ihnen einen Beitrag zum Samen zahlen?
     **Antwort:** Nein, für die Pferdezucht gilt diese Pflicht nicht (§ 14 Abs 2 K-TZG 2020). -/
-theorem frage_kaernten_pferd : KTZG.Gemeinden.samenBeitrag ⟨2026, 6, 1⟩ true .pferd = .keinePflicht := by
+theorem frage_kaernten_pferd : KTZG.Gemeinden.samenBeitrag ⟨2026, 6, 1⟩ true false .pferd = .keinePflicht := by
   decide +kernel
 
 /-- **Frage:** Die Behörde in Kärnten will Sie nicht als Zuchtverband anerkennen. Ihre Erklärung haben Sie am 2. März 2026 erhalten, die Überprüfung verlangen Sie am 22. April 2026. Ist das rechtzeitig?
@@ -77,13 +78,13 @@ theorem frage_vorarlberg_belegschein :
   decide +kernel
 
 /-- **Frage:** Ein Zuchtverband aus einem anderen Bundesland will sein Programm in Vorarlberg durchführen, und die Behörde schweigt. Gilt nach gut vier Wochen die Zustimmung als erteilt?
-    **Antwort:** Ja, wenn die Unterlagen vollständig waren. Die Frist beträgt vier Wochen ab der Benachrichtigung der Behörde (§ 7 Abs 2 Tierzuchtgesetz). -/
+    **Antwort:** Ja, wenn die Unterlagen vollständig waren; diese Bedingung ist unsere Lesart. Die Behörde hat in Vorarlberg vier Wochen, um die Verweigerung mitzuteilen (§ 7 Abs 2 Tierzuchtgesetz). Dass die Frist mit ihrer Benachrichtigung beginnt, lesen wir so, der Text nennt keinen Beginn. -/
 theorem frage_vorarlberg_schweigen :
     VlbgTZG.Zucht.zugestimmtDurchSchweigen true ⟨2026, 3, 2⟩ ⟨2026, 3, 31⟩ none .ja = .ja := by
   decide +kernel
 
 /-- **Frage:** Ein Zuchtverband aus einem anderen Bundesland zeigt am 2. März 2026 in Oberösterreich an, hier züchten zu wollen. Ist sein Programm am 31. März 2026 ohne Einwände der Behörde genehmigt?
-    **Antwort:** Ja, wenn die Unterlagen vollständig waren. Die Behörde hat vier Wochen für begründete Einwände (§ 3 Abs 6 Oö. Tierzuchtgesetz 2019). -/
+    **Antwort:** Ja, wenn die Unterlagen vollständig waren; diese Bedingung ist unsere Lesart. Die Behörde hat vier Wochen ab Einlangen der Anzeige für begründete Einwände (§ 3 Abs 6 Oö. Tierzuchtgesetz 2019). Vorausgesetzt ist, dass der Verband in einem anderen Bundesland sitzt und sein Programm dort rechtmäßig durchführt. -/
 theorem frage_ooe_schweigen :
     OoeTZG.Zucht.genehmigtDurchSchweigen ⟨2026, 3, 2⟩ ⟨2026, 3, 31⟩ none .ja = .ja := by
   decide +kernel

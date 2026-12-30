@@ -57,9 +57,15 @@ def verlaesslich (v : Option Halter.Verurteilung) (bewertung : Wertung) (tag : D
   Halter.verlaesslich fassung v bewertung tag
 
 /-- § 12 Abs 2, § 13 Abs 1, 2, 4, 7 und § 27 Abs 5 Tierzuchtgesetz (Vorarlberg): Wer darf künstlich besamen, und steht bei Besamungstechnikerinnen und Eigenbestandsbesamerinnen
-    Eignung, Verlässlichkeit, Anzeige, Untersagung oder das Übergangsrecht entgegen?
+    Eignung, Verlässlichkeit, Anzeige, Untersagung oder das Übergangsrecht entgegen? Fachlich geeignet ist nach § 13 Abs 2
+    nur, wer die Ausbildung laut Verordnung, den Europäischen Berufsausweis oder eine anerkannte Ausbildung hat
+    (`nachgewiesen`; auch die Anerkennung zum partiellen Zugang nach § 14 Abs 5). Bloße Gleichwertigkeit ohne Anerkennung
+    genügt nicht, `gleichwertig` bleibt deshalb außer Betracht.
     @key p12/abs2 @key p13/abs1 @key p13/abs2 @key p13/abs4 -/
-def besamen (tag : Datum) (p : Halter.Person) : Halter.Taetigkeit := Halter.besamen fassung inkraft tag p
+def besamen (tag : Datum) : Halter.Person → Halter.Taetigkeit
+  | .tierarzt b => Halter.besamen fassung inkraft tag (.tierarzt b)
+  | .besamungstechniker p => Halter.besamen fassung inkraft tag (.besamungstechniker { p with gleichwertig := .nein })
+  | .eigenbestand eigen p => Halter.besamen fassung inkraft tag (.eigenbestand eigen { p with gleichwertig := .nein })
 
 /-- § 12 Abs 1 und 7 Tierzuchtgesetz (Vorarlberg): Darf der Samen verwendet werden? `selberBetrieb`: Das besamte Tier wird im selben Betrieb gehalten wie
     das Spendertier. `verboten`: Die Landesregierung hat die Verwendung des Samens dieses Spendertieres wegen eines Erbfehlers
@@ -100,7 +106,8 @@ def muster : Halter.Techniker := ⟨true, .offen, none, .ja, true, false, false�
 
 example : besamen ⟨2026, 6, 1⟩ (.besamungstechniker muster) = .keinHindernis ∧
     besamen ⟨2026, 6, 1⟩ (.besamungstechniker { muster with angezeigt := false }) = .hindernis ∧
-    besamen ⟨2026, 6, 1⟩ (.besamungstechniker { muster with nachgewiesen := false }) = .offen ∧
+    besamen ⟨2026, 6, 1⟩ (.besamungstechniker { muster with nachgewiesen := false }) = .hindernis ∧
+    besamen ⟨2026, 6, 1⟩ (.besamungstechniker { muster with nachgewiesen := false, gleichwertig := .ja }) = .hindernis ∧
     besamen ⟨2026, 6, 1⟩ (.eigenbestand false muster) = .hindernis ∧
     besamen ⟨2026, 6, 1⟩ (.tierarzt true) = .keinHindernis ∧
     besamen ⟨2018, 6, 1⟩ (.tierarzt true) = .offen := by

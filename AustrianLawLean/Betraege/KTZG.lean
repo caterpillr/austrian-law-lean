@@ -28,15 +28,15 @@ def cent : Beitrag → List Nat
 
 /-- Beitrag je Samenportion bei Rindern. -/
 def samenRind : Jahr → List Nat
-  | .j2026 => cent (samenBeitrag ⟨2026, 1, 1⟩ true .rind)
-  | .j2027 => cent (samenBeitrag ⟨2027, 1, 1⟩ true .rind)
+  | .j2026 => cent (samenBeitrag ⟨2026, 1, 1⟩ true false .rind)
+  | .j2027 => cent (samenBeitrag ⟨2027, 1, 1⟩ true false .rind)
 
 theorem zeileSamenRind : samenRind .j2026 = [500] ∧ samenRind .j2027 = [500] := by decide
 
 /-- Beitrag je Samenportion bei Schweinen, Schafen und Ziegen. -/
 def samenKlein : Jahr → List Nat
-  | .j2026 => cent (samenBeitrag ⟨2026, 1, 1⟩ true .schweinSchafZiege)
-  | .j2027 => cent (samenBeitrag ⟨2027, 1, 1⟩ true .schweinSchafZiege)
+  | .j2026 => cent (samenBeitrag ⟨2026, 1, 1⟩ true false .schweinSchafZiege)
+  | .j2027 => cent (samenBeitrag ⟨2027, 1, 1⟩ true false .schweinSchafZiege)
 
 theorem zeileSamenKlein : samenKlein .j2026 = [450] ∧ samenKlein .j2027 = [450] := by decide
 

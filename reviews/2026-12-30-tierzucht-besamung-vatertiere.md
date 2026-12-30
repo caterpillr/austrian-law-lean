@@ -64,3 +64,25 @@ EU-Verordnung 2016/1012, Veterinärrecht, De-minimis, frühere Fassung § 12 K-T
 | 12 | Tilgungsgesetz unter „Nicht modelliert“. |
 | 13 | Parameter in `oeffentlichOderGemeinschaftlich` umbenannt. |
 | 14 | Docstring von `Halter.besamen` berichtigt. |
+
+## Zweite Durchsicht
+
+Zweite Gegenprüfung aus den Gesetzestexten. Befund 11 der ersten Durchsicht war als erledigt gemeldet, die Befundzeile aber unverändert.
+
+| Nr | Klasse | Befund | Erledigung |
+| --- | --- | --- | --- |
+| 1 | 2 | Befundzeile ohne Fünfjahresfrist, ordentliches Gericht, Übergangsrecht, begründete Einwände. | Neu geschrieben. |
+| 2 | 2 | `entscheidungsfristLaeuft` (K, OÖ) ohne den fristgerechten Antrag. | Eingabe `fristgerecht`. |
+| 3 | 2 | Vorarlberg: bloße Gleichwertigkeit genügte der fachlichen Eignung. | `VlbgTZG.Besamung.besamen` verlangt Ausbildung, Berufsausweis oder Anerkennung. |
+| 4 | 2 | Kärnten: Gewinnung nach Veterinärrecht ist Voraussetzung der Ausnahme im eigenen Betrieb. | Eingabe `veterinaerEingehalten`. |
+| 5 | 2 | Esel fehlten in der Tierart. | Eigene Tierart, Beitrag und Vatertierpflicht offen. |
+| 6 | 2 | Wahl des Jahresbeitrags keine Eingabe; Übersichtszeile ohne Alternative und Pferdezucht. | Eingabe `jahresbeitrag`; Zeilen ergänzt. Die De-minimis-Grenzen bleiben ungeprüft. |
+| 7 | 2 | NÖ vorübergehende Tätigkeit: kein Bundesland. | Docstrings. |
+| 8 | 2 | Kärnten: Dienstleister nach § 12 Abs 7 ohne Vorbehalt. | Im Docstring genannt. |
+| 9 | 2 | Fragen zum Schweigen: Lesarten nicht gekennzeichnet. | In den Antworten gekennzeichnet. |
+| 10 | 2 | Rechtmäßige Durchführung im anderen Land weder Eingabe noch Annahme. | Als Annahme genannt. |
+| 11 | 2 | Zusage „vor Inkrafttreten offen“ zu weit. | Kopf von `Tierzucht.Halter` berichtigt. |
+| 12 bis 18 | 3 | Prosa zu Anschaffungsbeitrag unter 50 Belegungen, Umlage, Übergang NÖ, Eigenbestand, Frage zum Stier, Geltungsbereich K, Zitatzeichen. | Berichtigt. |
+| 19 bis 21 | 4 | Sätze der Modultabelle, Wortwahl in Fragen und Docstrings. | Berichtigt; neue Sätze `samenBeitrag_pferd_nie`, `kaernten_anerkennung_ohne_sitz`, `ooe_anerkennung_ohne_sitz`. |
+
+Nicht geprüft: Verordnung (EU) 2016/1012, K-BQAG, Veterinärrecht, De-minimis.
