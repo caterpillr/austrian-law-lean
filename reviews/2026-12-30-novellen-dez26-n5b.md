@@ -81,3 +81,7 @@ Vollbau mit `--wfail`, `stellen.py` (0 Fehler; `--streng` für die geänderten M
 Prüfungen: Bau mit `--wfail`, Mutation der geänderten Funktionen (nur der schon genannte gleichwertige Mutant überlebt),
 `check_sources.sh`, Übersichtstests, `test_richtlinien.py`, `stellen.py`, `hinweise.py`, `kernlogik.py`,
 `zitate_gate.py`: ohne Fehler. Kein Gate gelaufen.
+
+## Gate
+
+Volles Gate am 30. Dezember 2026 auf `effaa9760`: alle Spalten 0, auch die Negativkontrollen (gelaufen und grün).
