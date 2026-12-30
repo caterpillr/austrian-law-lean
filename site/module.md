@@ -5628,8 +5628,12 @@
 | [`TirKAG/Gebuehren.lean`](AustrianLawLean/TirKAG/Gebuehren.lean) | §§ 30, 40a, 41, 43 und 44 Tir KAG (Sonderklasse, Begleitgebühr, Honorare, Einbringung) | `pool_bei_mindestanteil`, `verzugszinsen_grenze_tir` |
 | [`TirKAG/Kostenbeitrag.lean`](AustrianLawLean/TirKAG/Kostenbeitrag.lean) | § 41a Tir KAG (Kostenbeitrag je Pflegetag) | `tirol_hoechstens_2026` |
 | [`TirKAG/Patient.lean`](AustrianLawLean/TirKAG/Patient.lean) | §§ 15, 33 bis 38 und 59 Tir KAG (Aufbewahrung, Aufnahme, Entlassung, Obduktion, Ambulanz) | `entlassung_faelle_tir`, `aufnahme_faelle_tir` |
-| [`TirKKMG/Strafen.lean`](AustrianLawLean/TirKKMG/Strafen.lean) | § 28 Tiroler Krisen- und Katastrophenmanagementgesetz 2025 | `vu_lit_a_ohne_grund_nein`, `tir_hoechstbetrag_cent` |
-| [`TirKKMG/Verguetung.lean`](AustrianLawLean/TirKKMG/Verguetung.lean) | § 26 Tiroler Krisen- und Katastrophenmanagementgesetz 2025 | `anspruch_verdienstentgang`, `antrag_grenze_tirKKMG` |
+| [`TirKKMG/Kraefte.lean`](AustrianLawLean/TirKKMG/Kraefte.lean) | §§ 4 bis 6, 17, 19 und 24 Tiroler Krisen- und Katastrophenmanagementgesetz 2025 | `kommission_einrichten`, `polizei_nicht_einsatzleitung` |
+| [`TirKKMG/Lagebild.lean`](AustrianLawLean/TirKKMG/Lagebild.lean) | §§ 25 und 30 Tiroler Krisen- und Katastrophenmanagementgesetz 2025 | `lagebild_dauer_grenze`, `meldepflicht_vor_august` |
+| [`TirKKMG/Notfallplaene.lean`](AustrianLawLean/TirKKMG/Notfallplaene.lean) | §§ 12 bis 14 und 20 Tiroler Krisen- und Katastrophenmanagementgesetz 2025 | `notfallplan_vorlauf_grenzen`, `verordnung_endet` |
+| [`TirKKMG/Strafen.lean`](AustrianLawLean/TirKKMG/Strafen.lean) | § 28 Tiroler Krisen- und Katastrophenmanagementgesetz 2025 | `vu_lit_a_ohne_grund_nein`, `tir_hoechstbetrag_cent`, `haushalt_vorrat_ohne_strafe` |
+| [`TirKKMG/Stufen.lean`](AustrianLawLean/TirKKMG/Stufen.lean) | §§ 2 und 3 Tiroler Krisen- und Katastrophenmanagementgesetz 2025 | `gross_grenzen`, `stufe_oertlich_braucht_beides` |
+| [`TirKKMG/Verguetung.lean`](AustrianLawLean/TirKKMG/Verguetung.lean) | § 26 Tiroler Krisen- und Katastrophenmanagementgesetz 2025 | `anspruch_verdienstentgang`, `antrag_grenze_tirKKMG`, `antrag_jahr_grenze` |
 | [`TirLDHG/Kommissionen.lean`](AustrianLawLean/TirLDHG/Kommissionen.lean) | §§ 13, 14, 15, 17 Lehrer-Diensthoheitsgesetz 2014 (Tirol) | `beschlussfaehig_nie_ja` |
 | [`TirLFG/Kosten.lean`](AustrianLawLean/TirLFG/Kosten.lean) | §§ 23, 26, 28 LFG 2001 | `pflicht_beispiele`, `verdienstentgang_beispiele` |
 | [`TirLFG/Mitglieder.lean`](AustrianLawLean/TirLFG/Mitglieder.lean) | §§ 2, 4, 5, 6, 17 LFG 2001 | `aktivdienst_jahresende`, `aktivdienst_erster_jaenner`, `amtsende_frueher`, `mindeststaerke_monoton` |

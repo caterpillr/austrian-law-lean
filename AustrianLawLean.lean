@@ -2816,6 +2816,7 @@ import AustrianLawLean.Fragen.Kassenvertrag
 import AustrianLawLean.Fragen.Katastrophenfonds
 import AustrianLawLean.Fragen.Katastrophenhilfe
 import AustrianLawLean.Fragen.KatastrophenhilfeLaender
+import AustrianLawLean.Fragen.KatastrophenplaeneTirol
 import AustrianLawLean.Fragen.KatFGFeuerwehr
 import AustrianLawLean.Fragen.KennzeichenMiete
 import AustrianLawLean.Fragen.Kfzsteuern
@@ -6677,7 +6678,11 @@ import AustrianLawLean.TirKAG.Betrieb
 import AustrianLawLean.TirKAG.Gebuehren
 import AustrianLawLean.TirKAG.Kostenbeitrag
 import AustrianLawLean.TirKAG.Patient
+import AustrianLawLean.TirKKMG.Kraefte
+import AustrianLawLean.TirKKMG.Lagebild
+import AustrianLawLean.TirKKMG.Notfallplaene
 import AustrianLawLean.TirKKMG.Strafen
+import AustrianLawLean.TirKKMG.Stufen
 import AustrianLawLean.TirKKMG.Verguetung
 import AustrianLawLean.TirLDHG.Kommissionen
 import AustrianLawLean.TirLFG.Kosten
