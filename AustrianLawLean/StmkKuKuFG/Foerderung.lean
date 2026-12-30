@@ -1,3 +1,4 @@
+import AustrianLawLean.Grundlagen.SpaetestesEnde2020
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.Grundlagen.Wertung
@@ -7,7 +8,7 @@ import AustrianLawLean.Grundlagen.Wertung
 
 Keine Rechtsauskunft. Siehe README.
 
-Fassung: RIS, Landesrecht Steiermark, KuKuFöG 2005, Gesetzesnummer 20000802, Abruf vom 30. Dezember 2026 (Gesamtfassung). § 5 (`LST40035735`, in dieser Fassung seit 2026-02-27), § 6 (`LST40020679`, seit 2017-01-01). Stichtage: § 5 Abs 7 gilt im Modell ab 2017-01-01 (`gilt_ab_frist`): die Fassung 2017 bis 2026 (`LST40020678`) hat Abs 7
+Fassung: RIS, Landesrecht Steiermark, KuKuFöG 2005, Gesetzesnummer `20000802`, Abruf vom 30. Dezember 2026 (Gesamtfassung). § 5 (`LST40035735`, in dieser Fassung seit 2026-02-27), § 6 (`LST40020679`, seit 2017-01-01). Stichtage: § 5 Abs 7 gilt im Modell ab 2017-01-01 (`gilt_ab_frist`): die Fassung 2017 bis 2026 (`LST40020678`) hat Abs 7
 wortgleich. § 6 gilt ab 2017-01-01 (`gilt_ab`). Davor sagt dieses Modul nichts (`nichtGeregelt`).
 
 Zitate (Wortlaut der Fassung oben):
@@ -31,7 +32,7 @@ Werktag `offen` (Lesart wie § 33 Abs 2 AVG). Die vierwöchige Gutachtenfrist l�
 Beginn (Lesart).
 
 Frühjahr 2020 (Annahme): Reicht die Frist in die Zeit vom 22. März bis 30. April 2020, ist eine Mitteilung nach dem rechnerischen Ende
-`offen`. Ob die Fristenhemmung der COVID-19-Gesetze diese Entscheidungsfrist erfasst, ist nicht geprüft.
+`offen` bis zum spätestmöglichen Tag jeder Lesart (`Grundlagen.SpaetestesEnde2020`), danach `nein`. Ob die Fristenhemmung der COVID-19-Gesetze diese Entscheidungsfrist erfasst, ist nicht geprüft.
 
 ## Befunde
 
@@ -76,6 +77,7 @@ hat in § 5 nur Abs 5 Z 3 geändert, Abs 7 ist gleich geblieben.
 namespace AustrianLawLean.StmkKuKuFG
 
 open AustrianLawLean.Grundlagen
+open AustrianLawLean.Grundlagen.SpaetestesEnde2020 (spaetestens)
 
 /-- Erster Tag der geprüften Fassung von § 6 (Stichtag). -/
 def gilt_ab : Datum := ⟨2017, 1, 1⟩
@@ -111,7 +113,8 @@ inductive Entscheidungsfrist where
     @key 20000802/p5/abs7/satz3
     @key 20000802/p5/abs7/satz4
     @nicht-modelliert 20000802/p5/abs7/satz1: Schriftform und Begründung der Ablehnung; Form.
-    @nicht-modelliert 20000802/p5/abs7/satz2: Beilage der Begründung des Kulturkuratoriums; Form. -/
+    @nicht-modelliert 20000802/p5/abs7/satz2: Beilage der Begründung des Kulturkuratoriums; Form.
+    @nicht-modelliert 20000802/p5/abs7/satz5: Anmerkungstext zu den Novellen, keine Regel. -/
 def entscheidungsfrist (a : Antrag) (stichtag : Datum) : Entscheidungsfrist :=
   if Datum.lt stichtag gilt_ab_frist || Datum.lt a.vollstaendigAm gilt_ab_frist then .nichtGeregelt
   else match a.einreichtermin with
@@ -137,7 +140,9 @@ def mitteilungInFrist (a : Antrag) (mitteilung stichtag : Datum) : Wertung.Wertu
   match entscheidungsfrist a stichtag with
   | .endetAm t =>
     if Datum.le mitteilung t then .ja
-    else if fruehjahr2020 t || Datum.le mitteilung (naechsterWerktag t 8) then .offen
+    else if fruehjahr2020 t then
+      (if Datum.le mitteilung (spaetestens (a.einreichtermin.getD a.vollstaendigAm) (·.plusTage 98)) then .offen else .nein)
+    else if Datum.le mitteilung (naechsterWerktag t 8) then .offen
     else .nein
   | .offen => .offen
   | .nichtGeregelt => .offen
@@ -196,7 +201,9 @@ example : entscheidungsfrist ⟨⟨2016, 12, 31⟩, none⟩ ⟨2026, 12, 30⟩ =
 example : mitteilungInFrist ⟨⟨2020, 2, 3⟩, none⟩ ⟨2020, 5, 11⟩ ⟨2026, 12, 30⟩ = .ja := by decide +kernel
 example : mitteilungInFrist ⟨⟨2020, 2, 3⟩, none⟩ ⟨2020, 6, 15⟩ ⟨2026, 12, 30⟩ = .offen := by decide +kernel
 example : mitteilungInFrist ⟨⟨2019, 12, 13⟩, none⟩ ⟨2020, 3, 23⟩ ⟨2026, 12, 30⟩ = .nein := by decide +kernel
-example : mitteilungInFrist ⟨⟨2020, 4, 30⟩, none⟩ ⟨2020, 9, 1⟩ ⟨2026, 12, 30⟩ = .offen := by decide +kernel
+-- Einlangen 30. 4. 2020: spätestmöglich 98 Tage ab dem 1. Mai, also 7. August.
+example : mitteilungInFrist ⟨⟨2020, 4, 30⟩, none⟩ ⟨2020, 8, 7⟩ ⟨2026, 12, 30⟩ = .offen := by decide +kernel
+example : mitteilungInFrist ⟨⟨2020, 4, 30⟩, none⟩ ⟨2020, 8, 10⟩ ⟨2026, 12, 30⟩ = .nein := by decide +kernel
 example : mitteilungInFrist ⟨⟨2020, 5, 1⟩, none⟩ ⟨2020, 9, 1⟩ ⟨2026, 12, 30⟩ = .nein := by decide +kernel
 example : mitteilungInFrist beispielVollstaendig ⟨2026, 6, 15⟩ ⟨2026, 12, 30⟩ = .nein := by decide +kernel
 example : mitteilungInFrist beispielSpaet ⟨2026, 6, 9⟩ ⟨2026, 12, 30⟩ = .offen := by decide +kernel
@@ -220,5 +227,7 @@ theorem kuratoriumslage_pflicht_gdw (betragCent : Nat) (s : Datum) (hs : Datum.l
   · by_cases h2 : betragCent < 350000
     · simp [h1, h2]
     · simp [h1, h2]; omega
+
+example : mitteilungInFrist ⟨⟨2016, 12, 31⟩, none⟩ ⟨2017, 1, 2⟩ ⟨2026, 12, 30⟩ = .offen := by decide +kernel
 
 end AustrianLawLean.StmkKuKuFG

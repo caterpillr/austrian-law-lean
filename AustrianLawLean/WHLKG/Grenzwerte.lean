@@ -36,7 +36,7 @@ Treffer. Dieses Modul trifft keine Rechtsprechungsaussage.
 
 ## Lesarten
 
-* **§ 16 Abs 1, „über 15 kW“.** Die Zeilen lauten „NOx Einzelöfen, Warmwasserbereiter über 15 kW“ und „NOx alle übrigen über
+* **§ 16 Abs 1, „über 15 kW“.** Die Zeilen lauten „NO x Einzelöfen, Warmwasserbereiter über 15 kW“ und „NO x alle übrigen über
   15 kW“. Für Kessel und Warmwasserbereiter bis 15 kW nennt die Tabelle damit keinen NOx-Wert. Ob „über 15 kW“ auch die
   Einzelöfen einschränkt, lässt der Satzbau offen: Für Einzelöfen bis 15 kW ist das Ergebnis `offen`.
 * **§ 16 Abs 2 und Abs 1.** Abs 2 gilt „für die erstmalige Überprüfung“; für wiederkehrende Überprüfungen unter 50 kW führt

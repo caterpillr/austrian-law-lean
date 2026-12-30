@@ -1,6 +1,7 @@
 import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.SpaetestesEnde2020
 
 /-!
 # Akkreditierungsgesetz 2012: Begutachtungsfristen, Aussetzung, Entzug, Strafrahmen (§§ 9, 12, 13, 14, 15, 16, 18, 21)
@@ -34,8 +35,9 @@ modelliert.
   Ende ist der Tag +55 (Lesart A). Nach § 32 Abs 2 AVG und § 902 ABGB zählt der Ereignistag nicht mit: das Ende ist der Tag +56
   (Lesart B). Das Modell rechnet beide und sagt `offen` zwischen den beiden Enden, wenn sie verschieden fallen.
 * **Hemmung durch COVID-19:** Die Hemmung der Fristen nach dem COVID-19-VwBG (22. 3. bis 30. 4. 2020) betrifft Fristen vor Behörden
-  und Gerichten. Ob sie die Frist des § 9 (gegenüber der Stelle und dem Sachverständigen) erfasst, ist nicht geprüft: Reicht die Frist in diese Zeit,
-  sagt `korrekturfristRechtzeitig` bis zum früheren Ende `ja`, danach `offen`.
+  und Gerichten. Ob sie die Fristen des § 9 (gegenüber der Stelle und dem Sachverständigen) erfasst, ist nicht geprüft: Reicht eine Frist
+  in diese Zeit, sagt `korrekturfristRechtzeitig` bis zum früheren Ende `ja`, danach `offen` bis zum spätestmöglichen Tag jeder
+  Lesart (`Grundlagen.SpaetestesEnde2020`), dann `nein`; `nachfristEnde` reicht bis zu diesem Tag.
 * **Verschiebung am freien Tag:** Die Frist ist vom Gesetz gesetzt (Art 1 Abs 1 lit a EuFrÜb). Es gilt Art 5 EuFrÜb, bei einem
   Ende am 24. Dezember oder Karfreitag die Lesart nach § 33 Abs 2 AVG; `endeAvgOderArt5` rechnet beide.
 * **Beginn der vierwöchigen Nachfrist (§ 9 Abs 4):** Der Text sagt nicht, ob sie mit der Mitteilung des Sachverständigen oder erst
@@ -92,9 +94,6 @@ Die Treffer zum Gesetz von 1992 sind nicht verwendet.
 @nicht-modelliert p12/abs7: Versicherung; Mindesthöhe nach Verordnung.
 @nicht-modelliert p12/abs8: Aufbewahrung zehn Jahre; Beginn des Laufs im Text nicht genannt.
 @nicht-modelliert p16/abs3: Aufhebung der Aussetzung, wenn die Gründe wegfallen; ein Ereignis ohne Frist.
-@nicht-modelliert p17/t1: Einschränkung des Umfangs der Akkreditierung; keine Rechenregel.
-@nicht-modelliert p17/z1: Einschränkung bei wegfallenden wesentlichen Voraussetzungen; Wertung ohne Rechenregel.
-@nicht-modelliert p17/z2: Einschränkung bei wiederholten Mängeln; Wertung ohne Rechenregel.
 @nicht-modelliert p21/abs1: Außerkrafttreten des Gesetzes von 1992 am 20. 4. 2012; der Stichtag ist Eingabe der Strafobergrenze.
 @nicht-modelliert p21/abs2: Außerkrafttreten der Kalibrierverordnung von 1994 am selben Tag; keine Rechenregel.
 @nicht-modelliert p21/abs3: Fortgeltung der Gebühren-, Versicherungs- und Zeichenverordnungen; keine Frist.
@@ -113,6 +112,7 @@ open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung
 open AustrianLawLean.Grundlagen.Wertung.Wertung
 open AustrianLawLean.Grundlagen.Fristende (endeAvgOderArt5 Ende)
+open AustrianLawLean.Grundlagen.SpaetestesEnde2020 (beruehrt spaetestens)
 
 
 /-- Das frühere und das spätere Ende zweier Lesarten, `offen` dazwischen, wenn sie verschieden fallen. -/
@@ -126,18 +126,21 @@ def korrekturfristEnde (letzterTag : Datum) : Ende :=
   zusammen (endeAvgOderArt5 (Datum.plusTage letzterTag 55)) (endeAvgOderArt5 (Datum.plusTage letzterTag 56))
 
 /-- **§ 9 Abs 2 (Wirkung):** Ob eine Korrekturmaßnahme am Tag `eingang` rechtzeitig vorgelegt wurde. Reicht die Frist in die Zeit
-    vom 22. 3. bis 30. 4. 2020, ist ein Eingang nach dem früheren Ende `offen` (siehe Annahmen). -/
+    vom 22. 3. bis 30. 4. 2020, ist ein Eingang nach dem früheren Ende `offen`, nach dem spätestmöglichen Tag `nein` (siehe Annahmen). -/
 def korrekturfristRechtzeitig (letzterTag eingang : Datum) : Wertung :=
   if Datum.le ⟨2012, 4, 21⟩ letzterTag && Datum.le ⟨2000, 1, 1⟩ eingang then
     if Datum.le letzterTag ⟨2020, 4, 30⟩ && decide ((Datum.toTag ⟨2020, 3, 22⟩) ≤ (korrekturfristEnde letzterTag).spaet) then
-      (if eingang.toTag ≤ (korrekturfristEnde letzterTag).frueh then ja else offen)
+      (if eingang.toTag ≤ (korrekturfristEnde letzterTag).frueh then ja
+       else if Datum.le eingang (spaetestens letzterTag (·.plusTage 56)) then offen else nein)
     else (korrekturfristEnde letzterTag).rechtzeitig eingang.toTag
   else offen
 
 /-- **§ 9 Abs 4:** Das Ende der vier Wochen ab `beginn` (Lesart des Aufrufers, siehe Annahmen), in beiden Zählweisen.
+    Reicht die Frist in das Frühjahr 2020, reicht das späte Ende bis zum spätestmöglichen Tag (siehe Annahmen).
     @key p9/abs4 -/
 def nachfristEnde (beginn : Datum) : Ende :=
-  zusammen (endeAvgOderArt5 (Datum.plusTage beginn 27)) (endeAvgOderArt5 (Datum.plusTage beginn 28))
+  let e := zusammen (endeAvgOderArt5 (Datum.plusTage beginn 27)) (endeAvgOderArt5 (Datum.plusTage beginn 28))
+  if beruehrt beginn (·.plusTage 28) then Ende.aus e.frueh (spaetestens beginn (·.plusTage 28)).toTag else e
 
 /-- **§ 12 Abs 6:** Der Jahresbericht ist „bis spätestens ersten März des Folgejahres“ vorzulegen: das Ende ist der 1. März des
     folgenden Jahres, ein freier Tag rückt nach `endeAvgOderArt5`.
@@ -225,11 +228,12 @@ theorem akkg_korrekturfrist_offen : korrekturfristEnde ⟨2026, 1, 8⟩ = Ende.o
 theorem akkg_korrekturfrist_rechtzeitig : korrekturfristRechtzeitig ⟨2026, 1, 5⟩ ⟨2026, 3, 2⟩ = ja ∧ korrekturfristRechtzeitig ⟨2026, 1, 5⟩ ⟨2026, 3, 3⟩ = nein := by
   decide
 
-/-- Frühjahr 2020: Nach einem Begutachtungsende am 3. 2. 2020 ist der 30. 3. 2020 rechtzeitig, der 15. 4. 2020 offen; endet die Frist vor dem
-    22. 3. 2020, bleibt es beim `nein`. -/
+/-- Frühjahr 2020: Nach einem Begutachtungsende am 3. 2. 2020 ist der 30. 3. 2020 rechtzeitig, der 15. 4. 2020 offen, nach dem 26. 6. 2020
+    `nein`; endet die Frist vor dem 22. 3. 2020, bleibt es beim `nein`. -/
 theorem akkg_korrekturfrist_fruehjahr_2020 : korrekturfristRechtzeitig ⟨2020, 2, 3⟩ ⟨2020, 3, 30⟩ = ja ∧
-    korrekturfristRechtzeitig ⟨2020, 2, 3⟩ ⟨2020, 4, 15⟩ = offen ∧ korrekturfristRechtzeitig ⟨2020, 1, 6⟩ ⟨2020, 3, 10⟩ = nein := by
-  decide
+    korrekturfristRechtzeitig ⟨2020, 2, 3⟩ ⟨2020, 4, 15⟩ = offen ∧ korrekturfristRechtzeitig ⟨2020, 2, 3⟩ ⟨2020, 6, 26⟩ = offen ∧
+    korrekturfristRechtzeitig ⟨2020, 2, 3⟩ ⟨2020, 6, 29⟩ = nein ∧ korrekturfristRechtzeitig ⟨2020, 1, 6⟩ ⟨2020, 3, 10⟩ = nein := by
+  decide +kernel
 
 /-- Der Jahresbericht für 2025 ist am 1. 3. 2026 (Sonntag) fällig und verschiebt sich auf Montag, 2. 3. 2026. -/
 theorem akkg_jahresbericht_wochenende : jahresberichtEnde 2025 = Ende.am (Datum.toTag ⟨2026, 3, 2⟩) := by decide
@@ -256,6 +260,11 @@ theorem akkg_entzug_z3_offen : entzugVerfuegt ⟨nein, nein, ja, nein⟩ ja = of
 /-- Die Nachfrist ab Montag, 5. 1. 2026, endet in beiden Lesarten am Montag, 2. 2. 2026. -/
 theorem akkg_nachfrist_beispiel : nachfristEnde ⟨2026, 1, 5⟩ = Ende.am (Datum.toTag ⟨2026, 2, 2⟩) := by decide
 
+/-- Vier Wochen ab dem 9. 3. 2020: frühestens am 6. 4. (rechnerisch), spätestens am 29. 5. 2020 (Neubeginn am 1. Mai). -/
+theorem akkg_nachfrist_fruehjahr_2020 :
+    nachfristEnde ⟨2020, 3, 9⟩ = Ende.offen (Datum.toTag ⟨2020, 4, 6⟩) (Datum.toTag ⟨2020, 5, 29⟩) := by
+  decide +kernel
+
 /-- Ein Tatbestand der Z 1 bis 3 genügt, und keiner ist keine Verwaltungsübertretung. -/
 theorem akkg_strafe_tatbestaende : verwaltungsuebertretung ⟨nein, nein, ja⟩ = ja ∧ verwaltungsuebertretung ⟨ja, nein, nein⟩ = ja ∧
     verwaltungsuebertretung ⟨nein, ja, nein⟩ = ja ∧ verwaltungsuebertretung ⟨nein, nein, nein⟩ = nein := by
@@ -263,5 +272,16 @@ theorem akkg_strafe_tatbestaende : verwaltungsuebertretung ⟨nein, nein, ja⟩ 
 
 /-- Die Strafobergrenze gilt nur ab dem Stichtag; davor sagt das Modell nichts. -/
 theorem akkg_strafobergrenze_stichtag : strafobergrenzeCent ⟨2012, 4, 20⟩ = none ∧ strafobergrenzeCent ⟨2012, 4, 21⟩ = some 1000000 := by decide
+
+-- Ränder der Fassung und der Eingaben.
+example : korrekturfristRechtzeitig ⟨2012, 4, 21⟩ ⟨2000, 1, 1⟩ = .ja ∧ korrekturfristRechtzeitig ⟨2012, 4, 21⟩ ⟨2012, 4, 22⟩ = .ja ∧
+    korrekturfristRechtzeitig ⟨2012, 4, 22⟩ ⟨2012, 4, 22⟩ = .ja ∧ korrekturfristRechtzeitig ⟨2012, 4, 20⟩ ⟨2012, 5, 1⟩ = .offen ∧
+    korrekturfristRechtzeitig ⟨2012, 4, 21⟩ ⟨1999, 12, 31⟩ = .offen := by decide +kernel
+-- Frühjahr 2020: letzter Begutachtungstag 30. April 2020 mit Fenster; Dezember 2019 ohne.
+example : korrekturfristRechtzeitig ⟨2020, 4, 30⟩ ⟨2020, 6, 26⟩ = .offen ∧ korrekturfristRechtzeitig ⟨2020, 4, 30⟩ ⟨2020, 6, 27⟩ = .nein ∧
+    korrekturfristRechtzeitig ⟨2019, 12, 1⟩ ⟨2020, 3, 1⟩ = .nein := by decide +kernel
+-- Nachfrist: vier Wochen ab Beginn in beiden Zählweisen, im Frühjahr 2020 bis zum spätestmöglichen Tag.
+example : nachfristEnde ⟨2027, 3, 1⟩ = .am 156047 ∧ nachfristEnde ⟨2027, 3, 5⟩ = .offen 156049 156050 ∧
+    nachfristEnde ⟨2027, 3, 6⟩ = .offen 156050 156053 ∧ nachfristEnde ⟨2020, 2, 23⟩ = .offen 153484 153551 := by decide +kernel
 
 end AustrianLawLean.AkkG.Akkreditierungsgesetz2012

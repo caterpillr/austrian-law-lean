@@ -9,7 +9,7 @@ Keine Rechtsauskunft. Siehe README.
 Angenommen ist eine betroffene Person je Archivgut; bei mehreren ist je Person zu prüfen, und die Frist ist erst abgelaufen,
 wenn sie für alle `abgelaufen` ist.
 
-Fassung: RIS, Landesrecht Kärnten, Kärntner Landesarchivgesetz – K-LAG, Gesetzesnummer 10000219, Abruf vom 30. Dezember 2026.
+Fassung: RIS, Landesrecht Kärnten, Kärntner Landesarchivgesetz – K-LAG, Gesetzesnummer `10000219`, Abruf vom 30. Dezember 2026.
 § 12 in der Fassung LKT40020422 (in Kraft seit 2025-09-01). Die Absätze 1 bis 3 haben in der Fassung vom 2023-01-01 bis 2025-08-31 denselben Wortlaut, deshalb beginnt die Funktion am 2023-01-01. Frühere Fassungen sind nicht verglichen: vor dem 2023-01-01 gibt `lage` `nichtGeregelt`.
 
 Zitate (Wortlaut der Fassung LKT40020422):
@@ -34,8 +34,8 @@ Zitate (Wortlaut der Fassung LKT40020422):
 
 ## Nicht modelliert
 
-* § 12 Abs 4 bis 6 (Zugang vor Ablauf der Frist im Einzelfall, Versagungsgründe, Geheimhaltung, Erschließung): eigene Prüfung,
-  wenn der Zugang im Einzelfall beantragt wird. § 12 Abs 9 (amtlicher Zugang auch innerhalb der Frist) ist ebenfalls nicht geprüft.
+* § 12 Abs 8 (Verfahren nach dem Informationsfreiheitsgesetz) und Abs 9 (amtlicher Zugang auch innerhalb der Frist). § 12 Abs 4 bis 6
+  rechnet `zugangVorAblauf`. Eine eigene Auskunft über die eigenen Daten regelt das K-LAG in den §§ 10 bis 15 nicht.
 * § 12 Abs 7 (Teilzugang) und § 13 (Ausschluss vom Zugang, auch nach Ablauf der Frist), § 15 Abs 3 (Reproduktionen während der Frist): nicht Teil der Lage.
 * § 7 und § 8 (Anbieten und Übernahme) und § 9 (Verwaltung und Sicherung der Archivalien, Erschließung als Grund für Zugangsbeschränkung); § 10 Abs 1 und 3 (Geheimhaltung, Zugangsregeln).
 
@@ -49,17 +49,19 @@ VfGH, VwGH, LVwG) sowie in den Entscheidungstexten: keine Treffer.
 Stichtag vor 2023-01-01: `nichtGeregelt` (die Fassung vor 2023 ist nicht verglichen).
 -/
 
--- Modultabelle: § 12 Abs 1 bis 3 K-LAG (Schutzfrist 20 Jahre, Beginn, personenbezogene Archivalien) | `klag_vor_fassung`, `beispielAkte`, `beispielPerson`
+-- Modultabelle: § 12 Abs 1 bis 3 K-LAG (Schutzfrist 20 Jahre, Beginn, personenbezogene Archivalien) | `klag_vor_fassung`, `klag_zugang_beispiele`
 
 namespace AustrianLawLean.KLAG
 
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Landesarchive
 
-/-- § 12 Abs 1: Schutzfrist in Jahren. -/
+/-- § 12 Abs 1: Schutzfrist in Jahren.
+    @key 10000219/p12/abs1 -/
 def schutzfristJahre : Nat := 20
 
-/-- § 12 Abs 3 zweiter Satz: Jahre nach der Geburt, wenn der Todestag nicht feststellbar ist. -/
+/-- § 12 Abs 3 zweiter Satz: Jahre nach der Geburt, wenn der Todestag nicht feststellbar ist.
+    @key 10000219/p12/abs3/satz2 -/
 def nachGeburtJahre : Nat := 110
 
 /-- Erster Tag, an dem die Absätze 1 bis 3 in dieser Form gelten (Fassung ab 2023-01-01). -/
@@ -87,7 +89,12 @@ structure Archivgut where
   /-- Todesangabe (nur gelesen, wenn personenbezogen). -/
   tod : Tod
 
-/-- Lage eines Archivguts am Stichtag nach § 12 Abs 1 bis 3 K-LAG (siehe Kopf zu den Lesarten). -/
+/-- Lage eines Archivguts am Stichtag nach § 12 Abs 1 bis 3 K-LAG (siehe Kopf zu den Lesarten).
+    @key 10000219/p12/abs2
+    @key 10000219/p12/abs3/satz1
+    @nicht-modelliert 10000219/p12/abs7: Teilzugang zu den Archivalien ohne Versagungsgrund; Trennbarkeit und Aufwand im Einzelfall.
+    @nicht-modelliert 10000219/p12/abs8: Verfahren nach dem Informationsfreiheitsgesetz; Verfahrensregel.
+    @nicht-modelliert 10000219/p12/abs9: Amtlicher Zugang der Behörden und der übergebenden Stellen; nicht Teil des Antrags einer Privatperson. -/
 def lage (a : Archivgut) (stichtag : Datum) : Lage :=
   if Datum.lt stichtag gilt_ab then .nichtGeregelt
   else if a.vertraglicheZugangsregel || a.andereRegelGesetzlich then .offen
@@ -99,6 +106,55 @@ def lage (a : Archivgut) (stichtag : Datum) : Lage :=
       else personenLage allgemein (nachTod nachGeburtJahre a.geburt a.tod) stichtag)
     else if ausnahme then .keineSchutzfrist
     else an allgemein stichtag
+
+/-- Ein Antrag auf Zugang vor Ablauf der Schutzfrist (§ 12 Abs 4 bis 6). -/
+structure Antrag where
+  /-- Ein Antrag ist gestellt (Abs 4). -/
+  beantragt : Bool
+  /-- Geheimhaltung aus den Gründen des Abs 5 lit a erforderlich und nicht anderes bestimmt. -/
+  geheimhaltung : Grundlagen.Wertung.Wertung
+  /-- Noch nicht hinreichend aufbereitet (Abs 5 lit b). -/
+  nichtAufbereitet : Bool
+  /-- Personenbezogene Archivalien (Abs 6). -/
+  personenbezogen : Bool
+  /-- Die betroffene Person, nach ihrem Tod ihre Angehörigen, hat zugestimmt (Abs 6 lit a). -/
+  zustimmung : Bool
+  /-- Das Interesse am Zugang überwiegt, der Zugang ist verhältnismäßig, anders nicht erreichbar und die Interessen sind gewahrt
+      (Abs 6 lit b). -/
+  interesseUeberwiegt : Grundlagen.Wertung.Wertung
+
+/-- Die Versagungsgründe des Abs 5 und, bei personenbezogenen Archivalien, das Fehlen beider Wege des Abs 6. -/
+def hindernis (a : Antrag) : Grundlagen.Wertung.Wertung :=
+  Grundlagen.Wertung.Wertung.oder
+    (Grundlagen.Wertung.Wertung.oder a.geheimhaltung (if a.nichtAufbereitet then .ja else .nein))
+    (if a.personenbezogen && !a.zustimmung then Grundlagen.Wertung.Wertung.nicht a.interesseUeberwiegt else .nein)
+
+/-- § 12 Abs 4 bis 6: Zugang vor Ablauf der Schutzfrist im Einzelfall auf Antrag („kann … gewährt werden“).
+    @key 10000219/p12/abs4
+    @key 10000219/p12/abs5
+    @key 10000219/p12/abs6 -/
+def zugangVorAblauf (a : Antrag) (stichtag : Datum) : Zugang :=
+  if Datum.lt stichtag gilt_ab then .offen
+  else zugang a.beantragt .ja (hindernis a) .moeglich
+
+/-- Beispiel: Antrag auf eine nicht personenbezogene Akte ohne Versagungsgrund. -/
+def beispielAntrag : Antrag :=
+  { beantragt := true, geheimhaltung := .nein, nichtAufbereitet := false, personenbezogen := false, zustimmung := false,
+    interesseUeberwiegt := .nein }
+
+/-- Die Zustimmung oder das überwiegende Interesse öffnet bei personenbezogenen Archivalien den Weg; ohne beides bleibt er zu. -/
+theorem klag_zugang_beispiele :
+    zugangVorAblauf beispielAntrag ⟨2026, 12, 30⟩ = .moeglich ∧
+    zugangVorAblauf { beispielAntrag with beantragt := false } ⟨2026, 12, 30⟩ = .ohneAntrag ∧
+    zugangVorAblauf { beispielAntrag with geheimhaltung := .ja } ⟨2026, 12, 30⟩ = .versagt ∧
+    zugangVorAblauf { beispielAntrag with geheimhaltung := .offen } ⟨2026, 12, 30⟩ = .offen ∧
+    zugangVorAblauf { beispielAntrag with nichtAufbereitet := true } ⟨2026, 12, 30⟩ = .versagt ∧
+    zugangVorAblauf { beispielAntrag with personenbezogen := true } ⟨2026, 12, 30⟩ = .versagt ∧
+    zugangVorAblauf { beispielAntrag with personenbezogen := true, zustimmung := true } ⟨2026, 12, 30⟩ = .moeglich ∧
+    zugangVorAblauf { beispielAntrag with personenbezogen := true, interesseUeberwiegt := .ja } ⟨2026, 12, 30⟩ = .moeglich ∧
+    zugangVorAblauf { beispielAntrag with personenbezogen := true, interesseUeberwiegt := .offen } ⟨2026, 12, 30⟩ = .offen ∧
+    zugangVorAblauf beispielAntrag ⟨2022, 12, 31⟩ = .offen := by
+  decide
 
 /-- Vor dem 2023-01-01 sagt das Modul nichts: `nichtGeregelt`. -/
 theorem klag_vor_fassung (a : Archivgut) (s : Datum) (h : Datum.lt s gilt_ab = true) :
@@ -150,5 +206,8 @@ example : lage { beispielPerson with tod := .nichtFeststellbar } ⟨2040, 6, 1�
 example : lage { beispielPerson with tod := .nichtFeststellbar } ⟨2040, 6, 2⟩ = .abgelaufen := by decide
 -- 29. Februar: die Kalenderrechnung klemmt auf das Monatsende.
 example : jahrestag ⟨2004, 2, 29⟩ schutzfristJahre = ⟨2024, 2, 29⟩ := by decide
+
+-- Am ersten Tag der Fassung gilt der Zugang schon.
+example : zugangVorAblauf beispielAntrag gilt_ab ≠ .offen := by decide +kernel
 
 end AustrianLawLean.KLAG

@@ -4,7 +4,7 @@ import AustrianLawLean.Grundlagen.Wertung
 /-!
 # Wiener Heizungs-, Lüftungs- und Klimaanlagengesetz 2015 (WHLKG 2015): Grenzwerte mittelgroßer Feuerungsanlagen (§ 18a)
 
-Fassung: RIS, Gesamtfassung am 29. Dezember 2026 (Gesetzesnummer 20000505). § 18a (`LWI40015394`), seit 13. Juli 2022. Die
+Fassung: RIS, Gesamtfassung am 29. Dezember 2026 (Gesetzesnummer `20000505`). § 18a (`LWI40015394`), seit 13. Juli 2022. Die
 Fassung vom 26. Jänner 2019 bis 12. Juli 2022 (`LWI40013300`) wurde verglichen: Die Tabellen und Fußnoten des Abs 2 und Abs 3 sind
 gleich; Abs 4 befreite „Mittelgroße Feuerungsanlagen“ (jetzt „Bestehende mittelgroße Feuerungsanlagen“), Abs 6 gab es nicht.
 Für Stichtage vor dem 26. Jänner 2019 liefert `grenze` `nichtErfasst` (`befreit` liefert dort `offen`; es prüft die Leistung nicht).
@@ -157,6 +157,8 @@ inductive Grenze where
   | offen
   /-- Keine mittelgroße Feuerungsanlage oder Stichtag vor dem 26. Jänner 2019. -/
   | nichtErfasst
+  /-- Die Angaben widersprechen einander (ausschließlich Holzbiomasse und zugleich Stroh). -/
+  | ungueltig
   deriving DecidableEq, Repr
 
 /-- Beginn der Fassung mit § 18a. -/
@@ -328,13 +330,15 @@ def z5 (stichtag : Datum) (a : Anlage) (s : Stoff) : Grenze :=
 def beginnBestehend (a : Anlage) : Datum :=
   if a.leistungKw ≤ 5000 || a.isoliertesNetz then ⟨2030, 1, 1⟩ else ⟨2025, 1, 1⟩
 
-/-- § 18a Abs 2 und 5: der Grenzwert an einem Stichtag.
+/-- § 18a Abs 2 und 5: der Grenzwert an einem Stichtag. Die Befreiung nach Abs 4 ist nicht berücksichtigt (siehe `befreit`).
+Widersprüchliche Angaben (ausschließlich Holzbiomasse und zugleich Stroh) ergeben `ungueltig`.
 @key 20000505/p18a/abs2
 @key 20000505/p18a/abs5
 @nicht-modelliert 20000505/p18a/abs1: Bezugsbedingungen; die Messwerte sind darauf umgerechnet
 @nicht-modelliert 20000505/p18a/abs6: strengere Werte durch Verordnung der Landesregierung -/
 def grenze (stichtag : Datum) (a : Anlage) (s : Stoff) : Grenze :=
   if Datum.lt stichtag giltAb || decide (a.leistungKw < 1000) || decide (50000 ≤ a.leistungKw) then .nichtErfasst
+  else if a.nurHolz && a.stroh then .ungueltig
   else if a.bestehend && Datum.lt stichtag (beginnBestehend a) then .nochNicht
   else if a.bauart != .sonstige && a.fest then .offen
   else if a.bestehend then
@@ -392,30 +396,31 @@ def staubTrotzBefreiung (a : Anlage) : Option Nat :=
 
 /-- Eine bestehende Anlage bis 5 MW hat vor 2030 keinen Wert nach § 18a, eine größere außerhalb isolierter Netze schon ab 2025. -/
 theorem bestehend_beginn (s : Datum) (a : Anlage) (q : Stoff) (hb : a.bestehend = true) (h1 : Datum.lt s giltAb = false)
-    (h2 : 1000 ≤ a.leistungKw) (h3 : a.leistungKw ≤ 5000) (h4 : Datum.lt s ⟨2030, 1, 1⟩ = true) : grenze s a q = .nochNicht := by
+    (h2 : 1000 ≤ a.leistungKw) (h3 : a.leistungKw ≤ 5000) (h4 : Datum.lt s ⟨2030, 1, 1⟩ = true) (hk : (a.nurHolz && a.stroh) = false) :
+    grenze s a q = .nochNicht := by
   have h5 : ¬ a.leistungKw < 1000 := by omega
   have h6 : ¬ 50000 ≤ a.leistungKw := by omega
-  simp [grenze, hb, h1, h5, h6, beginnBestehend, h3, h4]
+  simp [grenze, hb, h1, h5, h6, hk, beginnBestehend, h3, h4]
 
 example : grenze ⟨2029, 12, 31⟩ (muster 5000 ⟨2015, 1, 1⟩ .sonstige .erdgas) .nox = .nochNicht :=
-  bestehend_beginn _ _ _ (by decide) (by decide) (by decide) (by decide) (by decide)
+  bestehend_beginn _ _ _ (by decide) (by decide) (by decide) (by decide) (by decide) rfl
 example : grenze ⟨2030, 1, 1⟩ (muster 5000 ⟨2015, 1, 1⟩ .sonstige .erdgas) .nox = .hoechstens 250 := by decide
 example : grenze ⟨2025, 1, 1⟩ (muster 5001 ⟨2015, 1, 1⟩ .sonstige .erdgas) .nox = .hoechstens 200 := by decide
 example : grenze ⟨2024, 12, 31⟩ (muster 5001 ⟨2015, 1, 1⟩ .sonstige .erdgas) .nox = .nochNicht := by decide
 
 /-- Über 5 MW und außerhalb isolierter Netze: vor 2025 ist das Ergebnis `nochNicht`; danach nur, wenn die Tabelle selbst das ergibt. -/
 theorem bestehend_gross_beginn (s : Datum) (a : Anlage) (q : Stoff) (hb : a.bestehend = true) (h1 : Datum.lt s giltAb = false)
-    (h2 : 5000 < a.leistungKw) (h3 : a.leistungKw < 50000) (hi : a.isoliertesNetz = false) :
+    (h2 : 5000 < a.leistungKw) (h3 : a.leistungKw < 50000) (hi : a.isoliertesNetz = false) (hk : (a.nurHolz && a.stroh) = false) :
     grenze s a q = .nochNicht ↔ Datum.lt s ⟨2025, 1, 1⟩ = true ∨
       (if a.bauart != .sonstige && a.fest then Grenze.offen else if a.bauart == .sonstige then z2 s a q else z3 a q) = .nochNicht := by
   have h4 : ¬ a.leistungKw ≤ 5000 := by omega
   have h5 : ¬ a.leistungKw < 1000 := by omega
   have h6 : ¬ 50000 ≤ a.leistungKw := by omega
   cases hs : Datum.lt s ⟨2025, 1, 1⟩ <;> cases hbau : a.bauart <;> cases hf : a.fest <;>
-    simp [grenze, hb, h1, h4, h5, h6, hi, hs, hbau, hf, beginnBestehend]
+    simp [grenze, hb, h1, h4, h5, h6, hk, hi, hs, hbau, hf, beginnBestehend]
 
 example : grenze ⟨2024, 12, 31⟩ (muster 5001 ⟨2015, 1, 1⟩ .sonstige .erdgas) .nox = .nochNicht :=
-  (bestehend_gross_beginn _ _ _ (by decide) (by decide) (by decide) (by decide) rfl).2 (.inl (by decide))
+  (bestehend_gross_beginn _ _ _ (by decide) (by decide) (by decide) (by decide) rfl rfl).2 (.inl (by decide))
 
 /-- Unter 1 MW und ab 50 MW sowie vor dem 26. Jänner 2019 sagt § 18a nichts. -/
 theorem ausserhalb (s : Datum) (a : Anlage) (q : Stoff) (h : a.leistungKw < 1000 ∨ 50000 ≤ a.leistungKw) :
@@ -449,6 +454,9 @@ theorem fussnoten_faelle :
     grenze s { muster 2000 ⟨2020, 1, 1⟩ .sonstige .andereGase with koksofengas := true } .so2 = .hoechstens 400 ∧
     grenze s { muster 2000 ⟨2015, 1, 1⟩ .sonstige .festeBiomasse with stroh := true } .so2 = .hoechstens 300 ∧
     grenze s { muster 2000 ⟨2015, 1, 1⟩ .sonstige .festeBiomasse with nurHolz := true } .so2 = .keine := by decide
+
+example : grenze ⟨2030, 1, 1⟩ { muster 2000 ⟨2015, 1, 1⟩ .sonstige .festeBiomasse with nurHolz := true, stroh := true } .so2 = .ungueltig := by
+  decide +kernel
 
 /-- Motoren: Ein alter Dieselmotor mit 2 MW hat zwei NOx-Werte (1 850 und 250): `offen`. Mit 6 MW und `bauVor2006` gilt für Gasöl 1 850, und für andere
 flüssige Brennstoffe stehen 1 850 und 225 nebeneinander. Die bestehende Anlage von 2015 ohne Baubeginn vor dem 18. Mai 2006 hat

@@ -45,9 +45,10 @@ die Fassung bis 2001 ist nicht gelesen. Die übrigen Funktionen gelten nach der 
 
 ## Rechtsprechung
 
-Keine Entscheidung zu den hier modellierten Paragraphen gefunden (Abfragen im RIS am 30. Dezember 2026 nach der Norm „BeschG“ bei den
-ordentlichen Gerichten, VwGH, VfGH und BVwG, keine Treffer). VwGH 18. 11. 2025, Ra 2025/03/0036 (ECLI:AT:VWGH:2025:RA2025030036.L04),
-betrifft das Waffengesetz; das Beschußgesetz kommt darin nur als Zweck einer Fahrt vor.
+Keine Entscheidung zu den hier modellierten Paragraphen gefunden. Abfrage im RIS am 30. Dezember 2026 nach der Norm ‚BeschußG‘
+beim VwGH (nur Rechtssätze): ein Treffer, VwGH 18. 11. 2025, Ra 2025/03/0036 (ECLI:AT:VWGH:2025:RA2025030036.L04), betrifft das
+Waffengesetz; das Beschußgesetz kommt darin nur als Zweck einer Fahrt vor. Die ordentlichen Gerichte, VfGH und BVwG sowie die
+Entscheidungstexte sind unter dieser Schreibweise nicht abgefragt (die früheren Abfragen nutzten die Schreibweise ‚BeschG‘).
 
 ## Befunde
 

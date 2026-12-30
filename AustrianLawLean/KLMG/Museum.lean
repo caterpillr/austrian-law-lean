@@ -28,7 +28,7 @@ Zitate (Wortlaut der Fassung oben):
   nicht übersteigen dürfen.“
 * § 16 Abs 1: „Der jeweilige Geschäftsführer … ist von der Landesregierung für eine Funktionsdauer von jeweils höchstens fünf Jahren zu
   bestellen. Die wiederholte Bestellung ist zulässig.“
-* Anl. 1 Abs 8 (LGBl. Nr. 56/2017): „Abweichend von Abs. 1 sind Art. I Z 31 (§§ 24a bis 24d) und Art. I Z 48 (§ 37 Abs. 1 bis 6) sowie sonstige
+* Anl. 1 Abs 8 (`LKT40005181`, LGBl. Nr. 56/2017): „Abweichend von Abs. 1 sind Art. I Z 31 (§§ 24a bis 24d) und Art. I Z 48 (§ 37 Abs. 1 bis 6) sowie sonstige
   Bestimmungen dieses Gesetzes, die sich auf das Kuratorium der Anstalt beziehen, mit Beginn der XXXII. Gesetzgebungsperiode des Landtages anzuwenden.“
   Den Tag dieses Beginns belegt keine gelesene Quelle; er ist eine Eingabe (`periodeBegonnen`).
 * § 37 Abs 5 Satz 2: „Die Anstalt hat einem solchen Verlangen unverzüglich, längstens innerhalb von drei Wochen, zu entsprechen.“

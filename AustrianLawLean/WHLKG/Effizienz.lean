@@ -4,14 +4,14 @@ import AustrianLawLean.Grundlagen.Wertung
 /-!
 # Wiener Heizungs-, Lüftungs- und Klimaanlagengesetz 2015 (WHLKG 2015): Regelung und Gebäudeautomatisierung (§§ 14a, 14b)
 
-Fassung: RIS, Gesamtfassung am 29. Dezember 2026 (Gesetzesnummer 20000505). § 14a (`LWI40018230`), § 14b (`LWI40018231`), beide
+Fassung: RIS, Gesamtfassung am 29. Dezember 2026 (Gesetzesnummer `20000505`). § 14a (`LWI40018230`), § 14b (`LWI40018231`), beide
 seit 15. Juli 2026. Frühere Fassungen (vom 14. Juli 2021 bis 14. Juli 2026: `LWI40014756`, `LWI40014757`) sind nicht
 modelliert: Vor dem 15. Juli 2026 liefern die Funktionen `none`.
 
 Zitate (wörtlich, gekürzt mit […]):
 * **§ 14a Abs 3** (`LWI40018230`): „Die Installation bzw. die Nicht-Installation wegen mangelnder technischer oder wirtschaftlicher
-  Realisierbarkeit ist der Behörde von der Gebäudeeigentümerin oder dem Gebäudeeigentümer vor der Inbetriebnahme des neuen Wärme-
-  oder Kälteerzeugers anzuzeigen.“
+  Realisierbarkeit ist der Behörde von der Gebäudeeigentümerin oder dem Gebäudeeigentümer vor der Inbetriebnahme des neuen
+  Wärme- oder Kälteerzeugers anzuzeigen.“
 * **§ 14a Abs 4** (`LWI40018230`): „weniger als 10 % und beim Einsatz von Wärmeerzeugern, die mit flüssiger oder gasförmiger fossiler
   Energie betrieben werden, weniger als 30 % der Gesamtkosten des ersetzten Wärmeerzeugers betragen.“
 * **§ 14b Abs 1** (`LWI40018231`): „mit einer effektiven Nennleistung von mehr als 290 kW“ […] „mit Systemen für die
@@ -58,15 +58,15 @@ Treffer. Dieses Modul trifft keine Rechtsprechungsaussage.
 
 ## Nicht modelliert
 
-* § 14a Abs 1 (hydraulisches Abgleichssystem als Alternative im Neubau), Abs 3 Satz 3 bis 5 (Verbesserungsauftrag;
-  die Folge „von einer technischen und wirtschaftlichen Realisierbarkeit auszugehen“ ist als Eingabe nicht gebraucht).
+* § 14a Abs 1 (hydraulisches Abgleichssystem als Alternative im Neubau). Die Folge eines fehlenden Belegs für den Nichteinbau
+  (§ 14a Abs 3 Satz 2 bis 4) rechnet `belegfolge`.
 * § 14b Abs 1b, 1c, 2, 2a, 4 bis 9 (Ausstattungsmerkmale, Wohngebäude, Bewertung, hydraulischer Abgleich): Inhalt ohne Zahl oder
   eigene Rechnung.
 * § 14c (Zugang zu Gebäudedaten).
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: §§ 14a, 14b WHLKG 2015 | `automatisierung_stufen`, `kostengrenze_erneuerbar_strenger`
+-- Modultabelle: §§ 14a, 14b WHLKG 2015 | `automatisierung_stufen`, `kostengrenze_erneuerbar_strenger`, `nichteinbau_ohne_beleg_vorschreiben`
 
 namespace AustrianLawLean.WHLKG.Effizienz
 
@@ -106,6 +106,39 @@ erfolgen.
 def anzeigeRechtzeitig (inbetriebnahme anzeige : Datum) : Option Wertung :=
   if Datum.lt inbetriebnahme giltAb then none else some
     (if Datum.lt anzeige inbetriebnahme then .ja else if anzeige = inbetriebnahme then .offen else .nein)
+
+/-- Was nach der Anzeige des Nichteinbaus geschieht (§ 14a Abs 3 Satz 2 bis 4). -/
+inductive Belegfolge where
+  /-- Der Nichteinbau ist tragfähig belegt oder die Anzeige verbessert: nach diesen Sätzen folgt nichts weiter. -/
+  | keine
+  /-- Die Behörde hat zur Verbesserung der Anzeige binnen angemessener Frist aufzufordern. -/
+  | aufzufordern
+  /-- Die gesetzte Frist läuft noch. -/
+  | fristLaeuft
+  /-- Von der Realisierbarkeit ist auszugehen, der Einbau ist mit Bescheid vorzuschreiben. -/
+  | vorschreiben
+  /-- Eine Wertung steht noch aus. -/
+  | offen
+  deriving DecidableEq, Repr
+
+/-- § 14a Abs 3 Satz 2 bis 4: Der Nichteinbau wegen fehlender Realisierbarkeit ist in der Anzeige zu belegen (`belegTragfaehig`:
+schlüssig, vollständig und tragfähig). Fehlt das, fordert die Behörde zur Verbesserung auf; erfolgt sie nicht oder nicht
+entsprechend (`verbessert`) innerhalb der Frist, ist von der Realisierbarkeit auszugehen und der Einbau vorzuschreiben.
+@key 20000505/p14a/abs3/satz2
+@key 20000505/p14a/abs3/satz3
+@key 20000505/p14a/abs3/satz4 -/
+def belegfolge (stichtag : Datum) (belegTragfaehig : Wertung) (aufgefordert fristAbgelaufen : Bool) (verbessert : Wertung) :
+    Option Belegfolge :=
+  if Datum.lt stichtag giltAb then none else some
+    (match belegTragfaehig with
+    | .ja => .keine
+    | .offen => .offen
+    | .nein =>
+      if !aufgefordert then .aufzufordern
+      else match verbessert with
+        | .ja => .keine
+        | .offen => if fristAbgelaufen then .offen else .fristLaeuft
+        | .nein => if fristAbgelaufen then .vorschreiben else .fristLaeuft)
 
 /-- § 14b Abs 3: wirtschaftlich, wenn die Kosten geringer sind als die erwarteten Einsparungen über die Lebenszeit (beides in Cent).
 @key 20000505/p14b/abs3 -/
@@ -206,9 +239,21 @@ example : regelungPflicht ⟨2027, 1, 1⟩ false false .ja = some .nein := ohne_
 example : regelungPflicht ⟨2027, 1, 1⟩ false true .ja = some .ja ∧ regelungPflicht ⟨2027, 1, 1⟩ true false .offen = some .offen := by
   decide
 
+/-- Ohne tragfähigen Beleg und ohne ausreichende Verbesserung in der Frist ist der Einbau vorzuschreiben. -/
+theorem nichteinbau_ohne_beleg_vorschreiben :
+    let s : Datum := ⟨2026, 12, 30⟩
+    belegfolge s .nein true true .nein = some .vorschreiben ∧ belegfolge s .nein false false .nein = some .aufzufordern ∧
+    belegfolge s .nein true false .nein = some .fristLaeuft ∧ belegfolge s .nein true true .ja = some .keine ∧
+    belegfolge s .nein true true .offen = some .offen ∧ belegfolge s .nein true false .offen = some .fristLaeuft ∧
+    belegfolge s .ja false false .nein = some .keine ∧ belegfolge s .offen true true .nein = some .offen ∧
+    belegfolge ⟨2026, 7, 14⟩ .nein true true .nein = none := by decide
+
 /-- Die Anzeige vor der Inbetriebnahme: am Vortag rechtzeitig, am Tag selbst offen, danach zu spät. -/
 theorem anzeige_tage :
     anzeigeRechtzeitig ⟨2026, 10, 1⟩ ⟨2026, 9, 30⟩ = some .ja ∧ anzeigeRechtzeitig ⟨2026, 10, 1⟩ ⟨2026, 10, 1⟩ = some .offen ∧
     anzeigeRechtzeitig ⟨2026, 10, 1⟩ ⟨2026, 10, 2⟩ = some .nein := by decide
+
+-- Am ersten Tag der Fassung gilt die Folge schon.
+example : belegfolge giltAb .ja false false .offen = some .keine := by decide +kernel
 
 end AustrianLawLean.WHLKG.Effizienz

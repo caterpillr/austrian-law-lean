@@ -1,4 +1,6 @@
 import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Fristende
+import AustrianLawLean.Grundlagen.Wertung
 
 /-!
 # Landesarchive: Schutzfristen (gemeinsamer Baustein)
@@ -20,7 +22,8 @@ Lesarten (der Wortlaut entscheidet sie nicht; sie stehen hier und im Kopf jedes 
   gilt, würde früher freigeben und ist nicht gewählt.
 * **Fassung:** Vor dem Tag, ab dem die modellierte Fassung gilt, steht im Modul `nichtGeregelt`.
 
-Nicht geprüft: Zugang im Einzelfall vor Ablauf der Frist, Verweigerungsgründe und Benutzungsordnung (je Gesetz im Modul).
+Den Zugang auf Antrag vor Ablauf der Frist und die Auskunft über eigene Daten regelt jedes Gesetz selbst; hier steht nur das
+gemeinsame Gerüst (`zugang`, `auskunft`, `achtWochenEingehalten`). Nicht geprüft: Benutzungsordnung und Verfahren.
 
 ## Geltungsbeginn
 
@@ -70,6 +73,63 @@ inductive Lage where
   /-- Der Stichtag liegt vor der modellierten Fassung, oder die Eingabe reicht nicht. -/
   | nichtGeregelt
   deriving DecidableEq, Repr
+
+/-- Ergebnis eines Antrags auf Zugang vor Ablauf der Schutzfrist. -/
+inductive Zugang where
+  /-- Ohne Antrag, Genehmigung oder Einwilligung gibt es den Zugang nicht. -/
+  | ohneAntrag
+  /-- Ein Hindernis oder eine fehlende Voraussetzung steht entgegen. -/
+  | versagt
+  /-- Der Zugang darf gewährt werden („kann“): kein Anspruch auf eine bestimmte Entscheidung. -/
+  | moeglich
+  /-- Der Zugang ist zu gewähren („ist zu ermöglichen“). -/
+  | zuErmoeglichen
+  /-- Eine Voraussetzung steht noch nicht fest. -/
+  | offen
+  deriving DecidableEq, Repr
+
+/-- Gerüst des Zugangs vor Ablauf der Schutzfrist: ohne Antrag nichts; sonst müssen der Zweck erfüllt sein und kein Hindernis
+    entgegenstehen. `folge` ist, was das Gesetz dann anordnet (`moeglich` bei „kann“, `zuErmoeglichen` bei „ist zu ermöglichen“). -/
+def zugang (antrag : Bool) (zweck hindernis : Grundlagen.Wertung.Wertung) (folge : Zugang) : Zugang :=
+  if antrag then
+    match Grundlagen.Wertung.Wertung.und zweck (Grundlagen.Wertung.Wertung.nicht hindernis) with
+    | .ja => folge
+    | .nein => .versagt
+    | .offen => .offen
+  else .ohneAntrag
+
+/-- Gerüst des Auskunftsanspruchs: das Archivgut ist erschlossen, die Angaben ermöglichen das Auffinden, der Aufwand steht im
+    Verhältnis zum Informationsinteresse, und keine überwiegenden Interessen stehen entgegen. -/
+def auskunft (erschlossen angabenZumAuffinden : Bool) (aufwandImVerhaeltnis entgegenstehend : Grundlagen.Wertung.Wertung) :
+    Grundlagen.Wertung.Wertung :=
+  if erschlossen && angabenZumAuffinden then
+    Grundlagen.Wertung.Wertung.und aufwandImVerhaeltnis (Grundlagen.Wertung.Wertung.nicht entgegenstehend)
+  else .nein
+
+/-- Ob eine Handlung am Tag `tag` innerhalb von acht Wochen nach dem Einlangen liegt (56 Tage, der Tag des Einlangens zählt nicht
+    mit; ob ein freier letzter Tag auf den nächsten Werktag rückt, sagen die Gesetze nicht: dazwischen `offen`). -/
+def achtWochenEingehalten (einlangen tag : Datum) : Grundlagen.Wertung.Wertung :=
+  Grundlagen.Fristende.rechtzeitigMitOderOhneVerschiebung (einlangen.plusTage 56) tag
+
+/-- Ohne Antrag gibt es vor Ablauf der Schutzfrist nie einen Zugang. -/
+theorem zugang_ohne_antrag (z h : Grundlagen.Wertung.Wertung) (f : Zugang) : zugang false z h f = .ohneAntrag := by
+  simp [zugang]
+
+/-- Ein sicher entgegenstehendes Hindernis versagt den Zugang, was immer der Zweck ist. -/
+theorem zugang_mit_hindernis (z : Grundlagen.Wertung.Wertung) (f : Zugang) : zugang true z .ja f = .versagt := by
+  cases z <;> rfl
+
+example : zugang true .ja .nein .moeglich = .moeglich := by decide
+example : zugang true .ja .offen .moeglich = .offen := by decide
+example : zugang true .offen .nein .zuErmoeglichen = .offen := by decide
+example : zugang true .nein .nein .zuErmoeglichen = .versagt := by decide
+example : auskunft true true .ja .nein = .ja := by decide
+example : auskunft true true .ja .ja = .nein := by decide
+example : auskunft true true .offen .nein = .offen := by decide
+example : auskunft false true .ja .nein = .nein := by decide
+example : auskunft true false .ja .nein = .nein := by decide
+example : achtWochenEingehalten ⟨2027, 3, 1⟩ ⟨2027, 4, 26⟩ = .ja := by decide +kernel
+example : achtWochenEingehalten ⟨2027, 3, 1⟩ ⟨2027, 4, 27⟩ = .nein := by decide +kernel
 
 /-- Der spätere von zwei Tagen. -/
 def spaeter (a b : Datum) : Datum := if Datum.le a b then b else a

@@ -1,6 +1,7 @@
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Fristende
+import AustrianLawLean.Grundlagen.SpaetestesEnde2020
 
 /-!
 # Wiener Landes-Stiftungs- und Fondsgesetz (WrLSFG): Fristen, Höchstfrist und Abschlussprüfung (§§ 7, 8, 11, 12, 13, 14, 23, 24, 27, 29, 30)
@@ -12,7 +13,7 @@ vorzuschlagen“), den Vorschlag des Kommissärs (§ 13 Abs 2: „binnen acht Wo
 Aufforderung an Organe (§ 12 Abs 6: „einer vier Wochen nicht übersteigenden Frist“) und die Abschlussprüfung über einem Vermögen von mehr als einer
 Million Euro (§ 11 Abs 2a). Die Fonds-Fristen (§ 23 Abs 1, § 29 Abs 2, § 30 Abs 2) haben dieselben Zahlen wie die Stiftungsfristen; § 23 Abs 6 und § 24 Abs 2 haben die Zahlen von § 7 Abs 6 und § 8 Abs 2 und laufen über dieselben Fristfunktionen.
 
-Fassung: RIS, Landesrecht Wien, WrLSFG, Gesetzesnummer 20000164, Abruf vom 30. Dezember 2026. § 7 (`LWI40003150`), § 8 (`LWI40012560`), § 11
+Fassung: RIS, Landesrecht Wien, WrLSFG, Gesetzesnummer `20000164`, Abruf vom 30. Dezember 2026. § 7 (`LWI40003150`), § 8 (`LWI40012560`), § 11
 (`LWI40003154`), § 12 (`LWI40003155`), § 13 (`LWI40003156`), § 14 (`LWI40003157`), § 23 (`LWI40003166`), § 24 (`LWI40012561`), § 27
 (`LWI40003170`), § 28 (`LWI40003171`), § 29 (`LWI40003172`), § 30 (`LWI40003173`).
 
@@ -22,10 +23,10 @@ Die Fristen gelten in der Fassung, die der RIS-Auszug seit 1. Jänner 2014 auswe
 der Organe) gilt die Fassung seit 14. April 2018. Die Fassungen davor sind nicht gelesen. Deshalb sagt das Modell für ein Ereignis vor diesen Tagen
 `offen` (`fassungStichtag`), statt die heutige Frist zurückzurechnen. Der Stand ist der 30. Dezember 2026.
 
-**Frühjahr 2020:** Reicht die Frist in die Zeit vom 22. März bis 30. April 2020, ist das Ergebnis nach dem rechnerischen Ende `offen`
-(`rechtzeitig`); bis dahin bleibt es `ja`. Die COVID-19-Gesetze
+**Frühjahr 2020:** Reicht die Frist in die Zeit vom 22. März bis 30. April 2020, bleibt es bis zum rechnerischen Ende bei `ja`, danach
+`offen` bis zum spätestmöglichen Tag jeder Lesart (`Grundlagen.SpaetestesEnde2020`), dann `nein`. Die COVID-19-Gesetze
 hemmen Fristen vor Behörden und Gerichten; ob sie die Pflichten der Stiftungsorgane berühren, ist hier nicht geprüft. Dasselbe gilt für den
-Rechnungsabschluss 2019, fällig am 30. Juni 2020 (`abschlussRechtzeitig`): danach `offen`.
+Rechnungsabschluss 2019, fällig am 30. Juni 2020 (`abschlussRechtzeitig`): danach `offen` bis 10. August 2020, dann `nein`.
 
 ## Annahmen (Zählweise, Ereignis, „Ende Juni“, Verschiebung)
 
@@ -67,6 +68,69 @@ Titelsuche (30. 12. 2026): vier Entscheidungen zum Gesetz, keine zu einer Frist.
 * § 11 Abs 2a und § 27 Abs 2a (Abschlussprüfung): Die Frage, wer geprüft hat (Wirtschaftsprüfer, Revisor), wird hier nicht modelliert.
 * Die Fassung vor 1. Jänner 2014 und die Fassung vor 14. April 2018 (§§ 8, 24): nicht gelesen.
 
+@nicht-modelliert 20000164/p7@LWI40003150/abs2: Inhalt der Stiftungssatzung; Formvorschrift.
+@nicht-modelliert 20000164/p7@LWI40003150/abs3: Verwaltung durch Organe einer öffentlich-rechtlichen Körperschaft; Zulässigkeit.
+@nicht-modelliert 20000164/p7@LWI40003150/abs4: Genehmigung, Parteistellung und Versagungsgründe.
+@nicht-modelliert 20000164/p7@LWI40003150/abs5: Ausfertigung nach Rechtskraft; Form.
+@nicht-modelliert 20000164/p8@LWI40012560/abs1: Vorschlag der Organe mit der Satzung und Einverständnis; keine eigene Frist.
+@nicht-modelliert 20000164/p8@LWI40012560/abs2/satz1: Erstmalige Bestellung durch die Behörde.
+@nicht-modelliert 20000164/p8@LWI40012560/abs2/satz2: Bestellung der vorgeschlagenen Personen, wenn sie die Voraussetzungen erfüllen.
+@nicht-modelliert 20000164/p8@LWI40012560/abs3: Ende der Tätigkeit des Kurators; Ereignis.
+@nicht-modelliert 20000164/p11@LWI40003154/abs1: Anlage des Stammvermögens und Nachweis; keine Frist.
+@nicht-modelliert 20000164/p11@LWI40003154/abs2: Änderung der Anlage, Belastung und Veräußerung mit Genehmigung; keine Frist.
+@nicht-modelliert 20000164/p11@LWI40003154/abs3/strich1: Inhalt und Beilagen des Rechnungsabschlusses; Form.
+@nicht-modelliert 20000164/p11@LWI40003154/abs3a: Berichtspflicht der Abschlussprüferin oder des Abschlussprüfers; Anzeige ohne Frist.
+@nicht-modelliert 20000164/p11@LWI40003154/abs4: Einschau der Behörde; Befugnis.
+@nicht-modelliert 20000164/p11@LWI40003154/abs5: Gebarungskontrolle des Stadtrechnungshofs; Zuständigkeit.
+@nicht-modelliert 20000164/p12@LWI40003155/abs1: Anforderungen und Pflichten der Organe; keine Frist.
+@nicht-modelliert 20000164/p12@LWI40003155/abs2: Entschädigung und Ehrenamt; keine Zahl.
+@nicht-modelliert 20000164/p12@LWI40003155/abs3: Höhe der Entschädigung durch die Behörde.
+@nicht-modelliert 20000164/p12@LWI40003155/abs4: Bekanntgabe jeder personellen Änderung; der Text nennt keine Frist (siehe Befunde).
+@nicht-modelliert 20000164/p12@LWI40003155/abs5: Sinngemäße Geltung für leitende Angestellte.
+@nicht-modelliert 20000164/p12@LWI40003155/abs7: Abberufung ohne Frist.
+@nicht-modelliert 20000164/p13@LWI40003156/abs1: Voraussetzungen für die Bestellung eines Kommissärs.
+@nicht-modelliert 20000164/p13@LWI40003156/abs2/satz1: Übergang der Befugnisse auf den Kommissär; Rechtsfolge ohne Frist.
+@nicht-modelliert 20000164/p13@LWI40003156/abs2/satz3: Befugnis des Kommissärs zur Bestellung innerhalb der Frist des Satzes 2.
+@nicht-modelliert 20000164/p13@LWI40003156/abs2/satz4: Sinngemäße Geltung von § 8.
+@nicht-modelliert 20000164/p13@LWI40003156/abs3: Entschädigung; keine Zahl.
+@nicht-modelliert 20000164/p13@LWI40003156/abs4: Abberufung eines säumigen Kommissärs; keine eigene Frist.
+@nicht-modelliert 20000164/p14@LWI40003157/abs1: Änderung der Satzung durch Kommissär oder Organe; Zuständigkeit.
+@nicht-modelliert 20000164/p14@LWI40003157/abs2/satz1: Auftrag der Behörde; die Frist rechnet Satz 2.
+@nicht-modelliert 20000164/p14@LWI40003157/abs3: Parteistellung der Stiftung.
+@nicht-modelliert 20000164/p14@LWI40003157/abs4: Antrag auf Genehmigung und Vermerk; Form.
+@nicht-modelliert 20000164/p23@LWI40003166/abs2: Inhalt der Fondssatzung; Formvorschrift.
+@nicht-modelliert 20000164/p23@LWI40003166/abs3: Sinngemäße Geltung der §§ 5 und 7 Abs 3.
+@nicht-modelliert 20000164/p23@LWI40003166/abs4: Genehmigung, Parteistellung und Versagungsgründe.
+@nicht-modelliert 20000164/p23@LWI40003166/abs5: Ausfertigung nach Rechtskraft; Form.
+@nicht-modelliert 20000164/p24@LWI40012561/abs1: Vorschlag der Fondsorgane mit der Satzung und Einverständnis; keine eigene Frist.
+@nicht-modelliert 20000164/p24@LWI40012561/abs2/satz1: Erstmalige Bestellung durch die Fondsbehörde.
+@nicht-modelliert 20000164/p24@LWI40012561/abs2/satz2: Bestellung der vorgeschlagenen Personen, wenn sie die Voraussetzungen erfüllen.
+@nicht-modelliert 20000164/p24@LWI40012561/abs3: Ende der Tätigkeit des Fondskurators; Ereignis.
+@nicht-modelliert 20000164/p27@LWI40003170/abs1: Anlage des Fondsvermögens und Nachweis; keine Frist.
+@nicht-modelliert 20000164/p27@LWI40003170/abs2: Belastung und Veräußerung mit Genehmigung; keine Frist.
+@nicht-modelliert 20000164/p27@LWI40003170/abs3/satz2: Mindestinhalt des Rechnungsabschlusses; Form.
+@nicht-modelliert 20000164/p27@LWI40003170/abs3/satz3: Tätigkeitsbericht als Beilage; Form.
+@nicht-modelliert 20000164/p27@LWI40003170/abs3/satz4: Überprüfung bei Zweifeln; Befugnis.
+@nicht-modelliert 20000164/p27@LWI40003170/abs3a: Berichtspflicht der Abschlussprüferin oder des Abschlussprüfers; keine Frist.
+@nicht-modelliert 20000164/p27@LWI40003170/abs4: Einschau der Behörde; Befugnis.
+@nicht-modelliert 20000164/p27@LWI40003170/abs5: Gebarungskontrolle des Stadtrechnungshofs; Zuständigkeit.
+@nicht-modelliert 20000164/p28@LWI40003171/abs1: Anforderungen und Pflichten der Fondsorgane.
+@nicht-modelliert 20000164/p28@LWI40003171/abs2: Entschädigung und Ehrenamt; keine Zahl.
+@nicht-modelliert 20000164/p28@LWI40003171/abs3: Höhe der Entschädigung durch die Behörde.
+@nicht-modelliert 20000164/p28@LWI40003171/abs4: Bekanntgabe personeller Änderungen; ohne Frist.
+@nicht-modelliert 20000164/p28@LWI40003171/abs5: Sinngemäße Geltung für leitende Angestellte.
+@nicht-modelliert 20000164/p28@LWI40003171/abs7: Abberufung ohne Frist.
+@nicht-modelliert 20000164/p29@LWI40003172/abs1: Voraussetzungen für die Bestellung eines Fondskommissärs.
+@nicht-modelliert 20000164/p29@LWI40003172/abs2/satz1: Übergang der Befugnisse; Rechtsfolge ohne Frist.
+@nicht-modelliert 20000164/p29@LWI40003172/abs2/satz3: Befugnis zur Bestellung innerhalb der Frist des Satzes 2.
+@nicht-modelliert 20000164/p29@LWI40003172/abs2/satz4: Sinngemäße Geltung von § 24.
+@nicht-modelliert 20000164/p29@LWI40003172/abs3: Entschädigung; keine Zahl.
+@nicht-modelliert 20000164/p29@LWI40003172/abs4: Abberufung eines säumigen Kommissärs; keine eigene Frist.
+@nicht-modelliert 20000164/p30@LWI40003173/abs1: Änderung der Fondssatzung; Zuständigkeit.
+@nicht-modelliert 20000164/p30@LWI40003173/abs2/satz1: Auftrag der Behörde; die Frist rechnet Satz 2.
+@nicht-modelliert 20000164/p30@LWI40003173/abs3: Parteistellung des Fonds.
+@nicht-modelliert 20000164/p30@LWI40003173/abs4: Antrag auf Genehmigung und Vermerk; Form.
+
 Keine Rechtsauskunft. Siehe README.
 -/
 
@@ -77,6 +141,7 @@ namespace AustrianLawLean.WrSFG.Fristen
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Fristende (Ende rechtzeitigMitOderOhneVerschiebung)
+open AustrianLawLean.Grundlagen.SpaetestesEnde2020 (beruehrt spaetestens)
 
 /-- Die Fristen dieses Moduls; die Fonds-Fälle (§§ 23, 29, 30) haben dieselben Zahlen wie die Stiftungsfälle (§§ 7, 13, 14). -/
 inductive Frist where
@@ -103,7 +168,17 @@ def Frist.fassungStichtag : Frist → Datum
   | .neuerVorschlag => ⟨2018, 4, 14⟩
   | _ => ⟨2014, 1, 1⟩
 
-/-- Das rechnerische Ende: drei Kalendermonate (§ 7 Abs 1, § 8 Abs 2, § 7 Abs 6, § 23 Abs 1), acht Wochen (§ 13 Abs 2, § 14 Abs 2, § 29 Abs 2,
+/-- @key 20000164/p7@LWI40003150/abs1
+    @key 20000164/p7@LWI40003150/abs6
+    @key 20000164/p8@LWI40012560/abs2/satz3
+    @key 20000164/p13@LWI40003156/abs2/satz2
+    @key 20000164/p14@LWI40003157/abs2/satz2
+    @key 20000164/p23@LWI40003166/abs1
+    @key 20000164/p23@LWI40003166/abs6
+    @key 20000164/p24@LWI40012561/abs2/satz3
+    @key 20000164/p29@LWI40003172/abs2/satz2
+    @key 20000164/p30@LWI40003173/abs2/satz2
+    Das rechnerische Ende: drei Kalendermonate (§ 7 Abs 1, § 8 Abs 2, § 7 Abs 6, § 23 Abs 1), acht Wochen (§ 13 Abs 2, § 14 Abs 2, § 29 Abs 2,
     § 30 Abs 2) als 56 Tage. -/
 def Frist.rechnerischesEnde : Frist → Datum → Datum
   | .kuratorSatzung, d => d.plusMonate 3
@@ -116,30 +191,39 @@ def Frist.rechnerischesEnde : Frist → Datum → Datum
   | .fondsSatzungAuftrag, d => d.plusTage 56
 
 /-- Ob eine Handlung am Tag `tag` rechtzeitig ist, wenn die Frist am Tag `ereignis` beginnt. Vor `fassungStichtag` `offen` (Fassung nicht gelesen),
-    bei einer Frist, die in die Zeit vom 22. März bis 30. April 2020 reicht, `ja` bis zum rechnerischen Ende
-    und danach `offen`; sonst `ja` bis zum rechnerischen Ende, `nein` nach dem verschobenen Ende, dazwischen `offen` (Lesart, siehe Kopf). -/
+    bei einer Frist, die in die Zeit vom 22. März bis 30. April 2020 reicht, `ja` bis zum rechnerischen Ende,
+    danach `offen` bis zum spätestmöglichen Tag und dann `nein`; sonst `ja` bis zum rechnerischen Ende, `nein` nach dem verschobenen Ende, dazwischen `offen` (Lesart, siehe Kopf). -/
 def rechtzeitig (f : Frist) (ereignis tag : Datum) : Wertung :=
   let ende := f.rechnerischesEnde ereignis
   if Datum.lt ereignis f.fassungStichtag then .offen
-  else if Datum.le ereignis ⟨2020, 4, 30⟩ && Datum.le ⟨2020, 3, 22⟩ ende then
-    (if Datum.le tag ende then .ja else .offen)
+  else if beruehrt ereignis f.rechnerischesEnde then
+    (if Datum.le tag ende then .ja
+     else if Datum.le tag (spaetestens ereignis f.rechnerischesEnde) then .offen else .nein)
   else rechtzeitigMitOderOhneVerschiebung ende tag
 
-/-- Die Rechnungslegung über das Kalenderjahr `jahr` ist „bis Ende Juni eines jeden Jahres“ vorzulegen (§ 11 Abs 3, § 27 Abs 3): der 30. Juni des Folgejahres. -/
+/-- @key 20000164/p11@LWI40003154/abs3/satz1
+    @key 20000164/p27@LWI40003170/abs3/satz1
+    Die Rechnungslegung über das Kalenderjahr `jahr` ist „bis Ende Juni eines jeden Jahres“ vorzulegen (§ 11 Abs 3, § 27 Abs 3): der 30. Juni des Folgejahres. -/
 def abschlussEnde (jahr : Nat) : Datum := ⟨jahr + 1, 6, 30⟩
 
 /-- Ob der Rechnungsabschluss am Tag `tag` rechtzeitig ist (Stiftung § 11 Abs 3, Fonds § 27 Abs 3), mit oder ohne Verschiebung auf einen Werktag.
-    Für das Jahr 2019 (Frühjahr 2020, siehe Kopf) nach dem 30. Juni 2020 `offen`. -/
+    Für das Jahr 2019 (Frühjahr 2020, siehe Kopf) nach dem 30. Juni 2020 `offen`, nach dem spätestmöglichen Tag `nein`. -/
 def abschlussRechtzeitig (jahr : Nat) (tag : Datum) : Wertung :=
   if Datum.lt (abschlussEnde jahr) ⟨2014, 1, 1⟩ then .offen
-  else if jahr = 2019 then (if Datum.le tag (abschlussEnde jahr) then .ja else .offen)
+  else if jahr = 2019 then
+    (if Datum.le tag (abschlussEnde jahr) then .ja
+     else if Datum.le tag (spaetestens ⟨2019, 12, 31⟩ (fun _ => abschlussEnde jahr)) then .offen else .nein)
   else rechtzeitigMitOderOhneVerschiebung (abschlussEnde jahr) tag
 
-/-- § 12 Abs 6 und § 28 Abs 6: die Frist, die die Behörde Organen setzt, darf „einer vier Wochen nicht übersteigenden Frist“ entsprechen, also höchstens 28 Tage. `ja` bis 28 Tage, `nein` darüber. -/
+/-- @key 20000164/p12@LWI40003155/abs6
+    @key 20000164/p28@LWI40003171/abs6
+    § 12 Abs 6 und § 28 Abs 6: die Frist, die die Behörde Organen setzt, darf „einer vier Wochen nicht übersteigenden Frist“ entsprechen, also höchstens 28 Tage. `ja` bis 28 Tage, `nein` darüber. -/
 def aufforderungHoechstfrist (tage : Nat) : Wertung :=
   if tage ≤ 28 then .ja else .nein
 
-/-- § 11 Abs 2a (Stiftungen) und § 27 Abs 2a (Fonds): „Für Stiftungen mit einem Stiftungsvermögen von mehr als einer Million Euro“ ist eine
+/-- @key 20000164/p11@LWI40003154/abs2a
+    @key 20000164/p27@LWI40003170/abs2a
+    § 11 Abs 2a (Stiftungen) und § 27 Abs 2a (Fonds): „Für Stiftungen mit einem Stiftungsvermögen von mehr als einer Million Euro“ ist eine
     Abschlussprüferin oder ein Abschlussprüfer zu bestellen. Das Vermögen in Cent (`Option Nat`). `ja` über einer Million Euro, `nein` bei einer
     Million oder darunter (der Abs 2a verlangt dann nichts), `offen` ohne Angabe des Vermögens. -/
 def abschlusspruefungPflicht (vermoegenCent : Option Nat) : Wertung :=
@@ -169,6 +253,8 @@ theorem abschluss_ende_juni :
     abschlussRechtzeitig 2027 ⟨2028, 7, 1⟩ = .nein ∧
     abschlussRechtzeitig 2019 ⟨2020, 6, 30⟩ = .ja ∧
     abschlussRechtzeitig 2019 ⟨2020, 7, 1⟩ = .offen ∧
+    abschlussRechtzeitig 2019 ⟨2020, 8, 10⟩ = .offen ∧
+    abschlussRechtzeitig 2019 ⟨2020, 8, 11⟩ = .nein ∧
     abschlussRechtzeitig 2018 ⟨2019, 7, 2⟩ = .nein ∧
     abschlussRechtzeitig 2010 ⟨2011, 6, 30⟩ = .offen := by
   decide +kernel
@@ -197,9 +283,17 @@ theorem wrlsfg_grenzen_uebrige :
     rechtzeitig .fondsSatzungAuftrag ⟨2027, 3, 1⟩ ⟨2027, 4, 26⟩ = .ja ∧ rechtzeitig .fondsSatzungAuftrag ⟨2027, 3, 1⟩ ⟨2027, 4, 27⟩ = .nein := by
   decide +kernel
 
-/-- Frühjahr 2020: bis zum rechnerischen Ende `ja`, danach `offen`. -/
+/-- Frühjahr 2020: bis zum rechnerischen Ende `ja`, danach `offen`, nach dem spätestmöglichen Tag (1. August 2020, Samstag, also
+    3. August) `nein`. -/
 theorem wrlsfg_fruehjahr_2020 :
-    rechtzeitig .kuratorSatzung ⟨2020, 1, 10⟩ ⟨2020, 2, 1⟩ = .ja ∧ rechtzeitig .kuratorSatzung ⟨2020, 1, 10⟩ ⟨2020, 4, 20⟩ = .offen := by
+    rechtzeitig .kuratorSatzung ⟨2020, 1, 10⟩ ⟨2020, 2, 1⟩ = .ja ∧ rechtzeitig .kuratorSatzung ⟨2020, 1, 10⟩ ⟨2020, 4, 20⟩ = .offen ∧
+    rechtzeitig .kuratorSatzung ⟨2020, 1, 10⟩ ⟨2020, 8, 3⟩ = .offen ∧ rechtzeitig .kuratorSatzung ⟨2020, 1, 10⟩ ⟨2020, 8, 4⟩ = .nein := by
   decide +kernel
+
+-- Ereignis am ersten Tag der Fassung wird gerechnet; im Frühjahr 2020 ist das rechnerische Ende selbst noch rechtzeitig.
+example : rechtzeitig .kuratorSatzung Frist.kuratorSatzung.fassungStichtag Frist.kuratorSatzung.fassungStichtag = .ja := by decide +kernel
+example : rechtzeitig .kuratorSatzung ⟨2020, 1, 10⟩ ⟨2020, 4, 10⟩ = .ja := by decide +kernel
+-- Rechnungsabschluss: Jahre vor 2013 sind nicht gerechnet, 2013 schon.
+example : abschlussRechtzeitig 2012 ⟨2013, 6, 30⟩ = .offen ∧ abschlussRechtzeitig 2013 ⟨2014, 6, 30⟩ = .ja := by decide +kernel
 
 end AustrianLawLean.WrSFG.Fristen

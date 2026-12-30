@@ -1,6 +1,7 @@
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Fristende
+import AustrianLawLean.Grundlagen.SpaetestesEnde2020
 
 /-!
 # Kärntner Stiftungs- und Fondsgesetz (K-SFG): Fristen der Kuratoren, Organe und Kommissäre (§§ 6, 9, 10, 14, 15)
@@ -30,8 +31,9 @@ Eigenberechtigung für Stiftungsorgane nicht mehr im Gesetz steht. Der Stand ist
   Modells zählen. Auch das ist eine Lesart, die das Gesetz nicht nennt.
 * **Verschiebung auf den nächsten Werktag:** Fällt das rechnerische Ende auf einen Samstag, Sonntag, Feiertag, Karfreitag oder 24. Dezember, sagt das K-SFG nicht, ob das Ende verschoben wird; es verweist auf keine Verfahrensregel. Ob die Frist eine Verfahrensfrist (§ 33 Abs 2 AVG) oder eine materielle Frist ist, bleibt offen. Das Modell rechnet deshalb beide Enden (`rechtzeitigMitOderOhneVerschiebung`): bis zum rechnerischen
   Ende `ja`, nach dem verschobenen Ende `nein`, dazwischen `offen`.
-* **Frühjahr 2020:** Reicht die Frist in die Zeit vom 22. März bis 30. April 2020, ist ein Ergebnis nach dem rechnerischen Ende `offen`; bis dahin bleibt es `ja`. Die COVID-19-Gesetze hemmen Fristen vor
-  Behörden und Gerichten; ob sie die Pflichten der Stiftungsorgane berühren, ist hier nicht geprüft.
+* **Frühjahr 2020:** Reicht die Frist in die Zeit vom 22. März bis 30. April 2020, bleibt es bis zum rechnerischen Ende bei `ja`, danach
+  `offen` bis zum spätestmöglichen Tag jeder Lesart (`Grundlagen.SpaetestesEnde2020`), dann `nein`. Die COVID-19-Gesetze hemmen
+  Fristen vor Behörden und Gerichten; ob sie die Pflichten der Stiftungsorgane berühren, ist hier nicht geprüft.
 
 ## Befunde
 
@@ -54,16 +56,50 @@ Titelsuche (30. 12. 2026): keine Entscheidung zu diesem Gesetz. Es ist kein Rech
 * § 17 (Umwandlung in einen Stiftungsfonds) und § 35a (wirtschaftliche Eigentümer, Meldung nach dem WiEReG): Die Voraussetzungen sind
   Prognosen beziehungsweise Verweisungen auf Bundesrecht; auch die Höchstdauer von zwei Monaten für Verordnungen nach § 35a Abs 3 ist nicht
   gerechnet.
-* § 12 Abs 3 („bis zur Mitte eines jeden Jahres“): „Mitte“ ist kein Tag; das Gesetz nennt ihn nicht, daher kein Ende.
-* § 13 Abs 1 („unter Setzung einer angemessenen Frist aufzutragen“): Die Frist ist nach dem Wortlaut angemessen, nicht festgelegt; sie wird von der
+* § 12 Abs 3 (`LKT12000916`, „bis zur Mitte eines jeden Jahres“): „Mitte“ ist kein Tag; das Gesetz nennt ihn nicht, daher kein Ende.
+* § 13 Abs 1 (`LKT12000917`, „unter Setzung einer angemessenen Frist aufzutragen“): Die Frist ist nach dem Wortlaut angemessen, nicht festgelegt; sie wird von der
   Behörde gesetzt.
 * § 24, § 26, § 31 und § 32 (Fonds): Sie verweisen sinngemäß auf § 6 und § 10 sowie auf §§ 15, 16, 18 und 19. Ob der Fondskurator dieselbe Frist von
   sechs Monaten hat (§ 24 mit § 6 Abs 4 lit b), ist eine Lesart: Das Modell rechnet sie nicht gesondert.
-* § 30 (Fondskommissär „mit denselben Befugnissen (§ 14 Abs. 2)“): Nach dem Verweis gilt die Frist von acht Wochen auch für den Fondskommissär;
+* § 30 (`LKT12000934`, Fondskommissär „mit denselben Befugnissen (§ 14 Abs. 2)“): Nach dem Verweis gilt die Frist von acht Wochen auch für den Fondskommissär;
   das Modell rechnet sie hier nicht gesondert (Lesart wie bei § 24).
 * § 6 Abs 7 (der Stifter legt Satzung und Organvorschlag selbst vor: die Behörde „kann“ von einem Kurator absehen): Die Frist des Kurators entfällt, das Modell rechnet den Fall
   des Stifters nicht.
 * Die Übergangsbestimmung des § 37: Die Frist des Abs 3 (sechs Monate nach dem Inkrafttreten von 1984) ist abgelaufen und hier nicht gerechnet.
+
+@nicht-modelliert 10000097/p6@LKT40014798/abs1: Bestellung eines Kurators und Einverständnis der Personen; Verfahren ohne Frist.
+@nicht-modelliert 10000097/p6@LKT40014798/abs2: Auswahl des Kurators nach dem Vorschlag der Stiftungserklärung; keine Frist.
+@nicht-modelliert 10000097/p6@LKT40014798/abs3: Kurator ohne Vorschläge für die Organe; Auswahl.
+@nicht-modelliert 10000097/p6@LKT40014798/abs4/satz1: Einleitung der Aufgaben des Kurators.
+@nicht-modelliert 10000097/p6@LKT40014798/abs4/lita: Verwaltung und Vertretung der Stiftung; keine Frist.
+@nicht-modelliert 10000097/p6@LKT40014798/abs4/litc: Vorschlag der erstmaligen Organe; ohne eigene Frist.
+@nicht-modelliert 10000097/p6@LKT40014798/abs5: Vorlage des Vorschlags mit der Satzung und Bedachtnahme; keine eigene Frist.
+@nicht-modelliert 10000097/p6@LKT40014798/abs6: Abberufung eines säumigen Kurators; die Folge hat keine Frist.
+@nicht-modelliert 10000097/p6@LKT40014798/abs7: Absehen vom Kurator, wenn der Stifter selbst vorlegt; Ermessen.
+@nicht-modelliert 10000097/p6@LKT40014798/abs8: Entschädigung des Kurators; keine Zahl.
+@nicht-modelliert 10000097/p6@LKT40014798/abs9: Ende der Tätigkeit mit der Bestellung der Organe; Ereignis.
+@nicht-modelliert 10000097/p9@LKT12000913/abs1: Inhalt der Stiftungssatzung; Formvorschrift.
+@nicht-modelliert 10000097/p9@LKT12000913/abs2: Verwaltung durch Organe einer öffentlich-rechtlichen Körperschaft; Zulässigkeit ohne Frist.
+@nicht-modelliert 10000097/p9@LKT12000913/abs3: Vorlage in vierfacher Ausfertigung; Form.
+@nicht-modelliert 10000097/p9@LKT12000913/abs4: Genehmigung und Parteistellung; Verfahren.
+@nicht-modelliert 10000097/p9@LKT12000913/abs5: Versagungsgründe der Genehmigung; Prüfung in der Sache.
+@nicht-modelliert 10000097/p9@LKT12000913/abs7: Beginn der Tätigkeit mit Rechtskraft der Genehmigung; Ereignis.
+@nicht-modelliert 10000097/p10@LKT40014799/abs1: Aufgaben und Pflichten der Organe; keine Frist.
+@nicht-modelliert 10000097/p10@LKT40014799/abs2: Eignung und Einverständnis der Organe; Voraussetzung der Bestellung.
+@nicht-modelliert 10000097/p10@LKT40014799/abs3/satz1: Erstmalige Bestellung durch die Behörde; keine Frist.
+@nicht-modelliert 10000097/p10@LKT40014799/abs3/satz2: Bestellung der vorgeschlagenen Personen, wenn sie die Voraussetzungen erfüllen; keine Frist.
+@nicht-modelliert 10000097/p10@LKT40014799/abs5: Barauslagen und Vergütung; keine Zahl.
+@nicht-modelliert 10000097/p14@LKT12000918/abs1: Voraussetzungen für die Bestellung eines Kommissärs; keine Frist.
+@nicht-modelliert 10000097/p14@LKT12000918/abs2/satz1: Übergang der Verwaltung auf den Kommissär; Rechtsfolge ohne Frist.
+@nicht-modelliert 10000097/p14@LKT12000918/abs2/satz3: Sinngemäße Geltung von § 10 Abs 2 und 3; Verweis.
+@nicht-modelliert 10000097/p14@LKT12000918/abs3: Abberufung des Kommissärs; Ereignis ohne Frist.
+@nicht-modelliert 10000097/p15@LKT12000919/abs1: Änderung der Satzung durch Beschluss; Voraussetzungen in der Sache.
+@nicht-modelliert 10000097/p15@LKT12000919/abs2: Pflicht zur Änderung; ohne eigene Frist.
+@nicht-modelliert 10000097/p15@LKT12000919/abs3: Genehmigung der Änderung und Auftrag durch die Behörde; die Frist rechnet Absatz 6.
+@nicht-modelliert 10000097/p15@LKT12000919/abs4: Parteistellung und sinngemäße Geltung von § 9 Abs 5.
+@nicht-modelliert 10000097/p15@LKT12000919/abs5: Beurkundung der Genehmigung; Form.
+@nicht-modelliert 10000097/p15@LKT12000919/abs6/satz2: Parteistellung im Verfahren der Änderung von Amts wegen.
+@nicht-modelliert 10000097/p15@LKT12000919/abs7: Verlautbarung in der Kärntner Landeszeitung; Publizität.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -75,6 +111,7 @@ namespace AustrianLawLean.KtnSFG.Fristen
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Fristende (rechtzeitigMitOderOhneVerschiebung)
+open AustrianLawLean.Grundlagen.SpaetestesEnde2020 (beruehrt spaetestens)
 
 /-- Die Fristen dieses Moduls. Die Ziffer nennt die Vorschrift, die Dauer steht im Kommentar. -/
 inductive Frist where
@@ -92,7 +129,14 @@ inductive Frist where
   | satzungAuftrag
   deriving DecidableEq, Repr
 
-/-- Das rechnerische Ende einer Frist, die am Tag `ereignis` beginnt: Monate kalendermäßig (`Datum.plusMonate`), Wochen als Tage (`Datum.plusTage`). -/
+/-- § 6 Abs 4 lit b, § 9 Abs 6, § 10 Abs 3 und 4, § 14 Abs 2, § 15 Abs 6: die Dauern der Fristen.
+    @key 10000097/p6@LKT40014798/abs4/litb
+    @key 10000097/p9@LKT12000913/abs6
+    @key 10000097/p10@LKT40014799/abs3/satz3
+    @key 10000097/p10@LKT40014799/abs4
+    @key 10000097/p14@LKT12000918/abs2/satz2
+    @key 10000097/p15@LKT12000919/abs6/satz1
+    Das rechnerische Ende einer Frist, die am Tag `ereignis` beginnt: Monate kalendermäßig (`Datum.plusMonate`), Wochen als Tage (`Datum.plusTage`). -/
 def Frist.rechnerischesEnde : Frist → Datum → Datum
   | .kuratorSatzung, d => d.plusMonate 6
   | .organBekanntgabe, d => d.plusTage 14
@@ -105,13 +149,14 @@ def Frist.rechnerischesEnde : Frist → Datum → Datum
 def fassungStichtag : Datum := ⟨1984, 5, 19⟩
 
 /-- Ob eine Handlung am Tag `tag` rechtzeitig ist, wenn die Frist am Tag `ereignis` beginnt. Vor `fassungStichtag` `offen`; bei einer Frist, die in die Zeit vom
-    22. März bis 30. April 2020 fällt, `offen` nach dem rechnerischen Ende (Annahme, siehe Kopf). Sonst mit oder ohne Verschiebung des Endes auf einen Werktag (Lesart, siehe
+    22. März bis 30. April 2020 fällt, `offen` nach dem rechnerischen Ende bis zum spätestmöglichen Tag, danach `nein` (siehe Kopf). Sonst mit oder ohne Verschiebung des Endes auf einen Werktag (Lesart, siehe
     Kopf): `ja` bis zum rechnerischen Ende, `nein` nach dem verschobenen, dazwischen `offen`. -/
 def rechtzeitig (f : Frist) (ereignis tag : Datum) : Wertung :=
   let ende := f.rechnerischesEnde ereignis
   if Datum.lt ereignis fassungStichtag then .offen
-    else if Datum.le ereignis ⟨2020, 4, 30⟩ && Datum.le ⟨2020, 3, 22⟩ ende then
-    (if Datum.le tag ende then .ja else .offen)
+  else if beruehrt ereignis f.rechnerischesEnde then
+    (if Datum.le tag ende then .ja
+     else if Datum.le tag (spaetestens ereignis f.rechnerischesEnde) then .offen else .nein)
   else rechtzeitigMitOderOhneVerschiebung ende tag
 
 /-- Die Frist des Kurators läuft sechs Kalendermonate: Bestellung am 15. März 2027 endet am 15. September 2027 (Mittwoch). Die Zählung nach Tagen
@@ -145,11 +190,17 @@ theorem ksfg_grenzen_uebrige :
     rechtzeitig .satzungAuftrag ⟨2027, 3, 1⟩ ⟨2027, 4, 26⟩ = .ja ∧ rechtzeitig .satzungAuftrag ⟨2027, 3, 1⟩ ⟨2027, 4, 27⟩ = .nein := by
   decide +kernel
 
-/-- Vor der Fassung seit 19. Mai 1984 `offen`; im Frühjahr 2020 bis zum rechnerischen Ende `ja`, danach `offen`. -/
+/-- Vor der Fassung seit 19. Mai 1984 `offen`; im Frühjahr 2020 bis zum rechnerischen Ende `ja`, danach `offen`, nach dem
+    spätestmöglichen Tag (15. Mai 2020) `nein`. -/
 theorem ksfg_stichtag_und_fruehjahr_2020 :
     rechtzeitig .kuratorSatzung ⟨1984, 5, 18⟩ ⟨1984, 6, 19⟩ = .offen ∧
     rechtzeitig .organBekanntgabe ⟨2020, 3, 20⟩ ⟨2020, 4, 3⟩ = .ja ∧
-    rechtzeitig .organBekanntgabe ⟨2020, 3, 20⟩ ⟨2020, 4, 4⟩ = .offen := by
+    rechtzeitig .organBekanntgabe ⟨2020, 3, 20⟩ ⟨2020, 4, 4⟩ = .offen ∧
+    rechtzeitig .organBekanntgabe ⟨2020, 3, 20⟩ ⟨2020, 5, 15⟩ = .offen ∧
+    rechtzeitig .organBekanntgabe ⟨2020, 3, 20⟩ ⟨2020, 5, 16⟩ = .nein := by
   decide +kernel
+
+-- Ereignis am ersten Tag der Fassung wird gerechnet.
+example : rechtzeitig .organBekanntgabe fassungStichtag fassungStichtag = .ja := by decide +kernel
 
 end AustrianLawLean.KtnSFG.Fristen

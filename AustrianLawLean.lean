@@ -906,6 +906,7 @@ import AustrianLawLean.Aufbewahrung.HeizVSbg
 import AustrianLawLean.Aufbewahrung.OoeLuftEG
 import AustrianLawLean.Aufbewahrung.StHSchG
 import AustrianLawLean.Aufbewahrung.Uebersicht
+import AustrianLawLean.Aufbewahrung.WHLKG
 import AustrianLawLean.AUG.Verfahren
 import AustrianLawLean.AuslBG.Punkte
 import AustrianLawLean.AuslBG.PunkteAllaussagen
@@ -1202,6 +1203,7 @@ import AustrianLawLean.Betraege.StEG
 import AustrianLawLean.Betraege.TirSBBG
 import AustrianLawLean.Betraege.Uebersicht
 import AustrianLawLean.Betraege.UGB
+import AustrianLawLean.Betraege.WHLKG
 import AustrianLawLean.BewHG.Anordnung
 import AustrianLawLean.BewHG.Bewaehrungshelfer
 import AustrianLawLean.BezugeG.Anfall
@@ -3751,6 +3753,7 @@ import AustrianLawLean.Grundlagen.Rechtssatz
 import AustrianLawLean.Grundlagen.Richtlinie
 import AustrianLawLean.Grundlagen.Rundung
 import AustrianLawLean.Grundlagen.Sammlungsrecht
+import AustrianLawLean.Grundlagen.SpaetestesEnde2020
 import AustrianLawLean.Grundlagen.Strafenfenster
 import AustrianLawLean.Grundlagen.Stufenbau
 import AustrianLawLean.Grundlagen.StufenbauDiagramm

@@ -71,6 +71,48 @@
       "dateien": [
         "AustrianLawLean/KtnSFG/Fristen.lean"
       ]
+    },
+    {
+      "kurz": "K-SFG",
+      "gesetzesnummer": "10000097",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LKT12000916",
+      "hash": "sha256:b7d883f217152f062e72275218fac11ff8dec551f86ebb35b84cc4140a2ca44b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/KtnSFG/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "K-SFG",
+      "gesetzesnummer": "10000097",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LKT12000917",
+      "hash": "sha256:c270f19cbc0385fd0ffd00d20521e9bf205d83add808cef7035de2b2d4c17099",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/KtnSFG/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "K-SFG",
+      "gesetzesnummer": "10000097",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "LKT12000934",
+      "hash": "sha256:10363ceabebd35e53895864a32be43c8dbc3212833da9b695e95a9ccb344464b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/KtnSFG/Fristen.lean"
+      ]
     }
   ]
 }

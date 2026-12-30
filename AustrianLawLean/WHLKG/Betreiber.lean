@@ -3,7 +3,7 @@ import AustrianLawLean.Grundlagen.Fristende
 /-!
 # Wiener Heizungs-, Lüftungs- und Klimaanlagengesetz 2015 (WHLKG 2015): Anzeigen, Aufzeichnungen und Messungen (§§ 12, 20a, 22a)
 
-Fassung: RIS, Gesamtfassung am 29. Dezember 2026 (Gesetzesnummer 20000505). § 12 (`LWI40015393`, seit 13. Juli 2022), § 20a
+Fassung: RIS, Gesamtfassung am 29. Dezember 2026 (Gesetzesnummer `20000505`). § 12 (`LWI40015393`, seit 13. Juli 2022), § 20a
 (`LWI40015395`, seit 13. Juli 2022), § 22a (`LWI40013302`, seit 26. Jänner 2019).
 
 Zitate (wörtlich, gekürzt mit […]):
@@ -74,6 +74,12 @@ def giltAb : Datum := ⟨2022, 7, 13⟩
 
 /-- § 12 Abs 1 Z 6: Braucht die Anlage ein Datenblatt? Raumheizgeräte nicht.
 @key 20000505/p12/abs1/z6
+@nicht-modelliert 20000505/p12/abs1/satz1: Einleitungssatz der Aufzählung
+@nicht-modelliert 20000505/p12/abs1/z1: Neuanlagen nur, wenn sie die Voraussetzungen des 2. Abschnitts erfüllen; diese Voraussetzungen und Nachweise sind nicht modelliert
+@nicht-modelliert 20000505/p12/abs1/z2: beim Austausch wesentlicher Bauteile die Anforderungen des 5. Abschnitts; technische Prüfung ohne eigene Zahl
+@nicht-modelliert 20000505/p12/abs1/z3: Dimensionierung nach den Regeln der Technik, ohne Zahl
+@nicht-modelliert 20000505/p12/abs1/z4: Prüfung des Erfordernisses eines Pufferspeichers, ohne Zahl
+@nicht-modelliert 20000505/p12/abs1/z5: Dimensionierung des Pufferspeichers nach den Regeln der Technik, ohne Zahl
 @nicht-modelliert 20000505/p12/abs2: Anzeige jeder Errichtung und jedes Austauschs an die Überwachungsstelle, ohne Frist
 @nicht-modelliert 20000505/p12/abs3: Anzeige mittelgroßer Anlagen mit der Inbetriebnahme und ihr Inhalt, ohne Zahl oder Frist
 @nicht-modelliert 20000505/p12/abs6: Registrierung; die Frist „sechs Monate nach Inkrafttreten“ für bestehende Anlagen steht neben Abs 4 -/

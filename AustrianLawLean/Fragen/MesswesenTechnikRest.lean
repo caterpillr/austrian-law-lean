@@ -22,8 +22,11 @@ open AustrianLawLean.BeschG.Beschussgesetz
 /-- **Frage:** Sie haben als Stelle in Österreich bei der Begutachtung Mängel erhalten. Bis wann müssen Sie sie beheben?
 **Antwort:** Das ist offen, sofern es auf den Tag ankommt: Die acht Wochen laufen ab dem letzten Tag der Begutachtung. Ob dieser Tag
 mitzählt, sagt das Gesetz nicht. Im Beispiel mit Begutachtungsende am 5. 1. 2026 endet die Frist in beiden Lesarten am Montag, 2. 3. 2026;
-beim Ende am 8. 1. 2026 liegt das Ende zwischen dem 4. und dem 5. 3. 2026 (§ 9 Abs 2 Akkreditierungsgesetz 2012). -/
+beim Ende am 8. 1. 2026 liegt das Ende zwischen dem 4. und dem 5. 3. 2026 (§ 9 Abs 2 Akkreditierungsgesetz 2012). Sind die
+Nachweise unzureichend, haben Sie nach dem Hinweis des Sachverständigen 4 weitere Wochen (§ 9 Abs 4); erbringen Sie gar keine,
+schließt er den Bericht ab und schickt ihn an die Akkreditierungsstelle (§ 9 Abs 3). -/
 theorem frage_akkg_mangelfrist :
+    AustrianLawLean.AkkG.Akkreditierungsgesetz2012.nachfristEnde ⟨2026, 1, 5⟩ = Ende.am (Datum.toTag ⟨2026, 2, 2⟩) ∧
     korrekturfristEnde ⟨2026, 1, 5⟩ = Ende.am (Datum.toTag ⟨2026, 3, 2⟩) ∧
     korrekturfristEnde ⟨2026, 1, 8⟩ = Ende.offen (Datum.toTag ⟨2026, 3, 4⟩) (Datum.toTag ⟨2026, 3, 5⟩) := by
   decide
@@ -31,7 +34,8 @@ theorem frage_akkg_mangelfrist :
 /-- **Frage:** Wird Ihre Akkreditierung in Österreich für sechs Monate ausgesetzt, bis wann genau? **Antwort:** Das ist offen: Das Gesetz
 sagt „sechs Monate“ ohne Tag. Das Modell rechnet den Tag vor dem gleichnamigen Tag im siebten Monat und den gleichnamigen Tag selbst.
 Beginnt die Aussetzung am 31. 8. 2026, endet sie am 27. oder am 28. 2. 2027. Ob eine Aufhebung nach § 16 Abs 3 früher endet, ist nicht gerechnet
-(§ 15 Akkreditierungsgesetz 2012). -/
+(§ 15 Akkreditierungsgesetz 2012, Aussetzung auf Ihren Antrag). Von Amts wegen kann die Akkreditierungsstelle ebenfalls für sechs
+Monate aussetzen, etwa bei nicht behobenen Mängeln (§ 16 Abs 1). -/
 theorem frage_akkg_aussetzung_dauer :
     sechsMonateEnde ⟨2026, 8, 31⟩ = Ende.offen (Datum.toTag ⟨2027, 2, 27⟩) (Datum.toTag ⟨2027, 2, 28⟩) := by
   decide

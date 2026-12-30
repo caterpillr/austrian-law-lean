@@ -46,10 +46,13 @@ theorem frage_kkfg_antragsfrist :
 /-- **Frage (Kärnten):** Muss das Land bei einem Hochbau des Landes, der öffentlichen Zwecken dient, mit 2 Millionen Euro Bauaufwand mindestens
     20.000 Euro für die künstlerische Ausgestaltung verwenden?
     **Antwort:** Ja, grundsätzlich mindestens ein Prozent des Bauaufwandes (§ 4 Abs 2 Satz 3 K-KulturFG). Ausnahme: Werden mehrere
-    Hochbauvorhaben des Landes in zeitlichem Zusammenhang errichtet, darf der Gesamtbetrag anders zugeordnet werden (Satz 4). -/
+    Hochbauvorhaben des Landes in zeitlichem Zusammenhang errichtet und sind einzelne kulturell höher zu bewerten, darf der
+    Gesamtbetrag anders auf die Vorhaben verteilt werden, wenn für alle ein angemessener Teil bleibt (Satz 4). -/
 theorem frage_kkfg_kunst_am_bau :
     KKFG.kunstAmBau KKFG.beispielHochbau ⟨2026, 12, 30⟩ = .mindestens 2000000 ∧
-    KKFG.kunstAmBau { KKFG.beispielHochbau with mehrereVorhaben := true } ⟨2026, 12, 30⟩ = .umschichtbar := by
+    KKFG.kunstAmBau { KKFG.beispielHochbau with mehrereVorhaben := true, hoeherBewertet := .ja, angemessenFuerAlle := .ja }
+      ⟨2026, 12, 30⟩ = .umschichtbar ∧
+    KKFG.kunstAmBau { KKFG.beispielHochbau with mehrereVorhaben := true } ⟨2026, 12, 30⟩ = .mindestens 2000000 := by
   decide +kernel
 
 /-- **Frage (Kärnten):** Eine Museumsanstalt des Landes möchte ein Stück für zwei Jahre an ein Museum in Österreich entlehnen. Ist das

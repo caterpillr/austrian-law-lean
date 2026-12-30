@@ -292,6 +292,20 @@
       "dateien": [
         "AustrianLawLean/WHLKG/Betreiber.lean"
       ]
+    },
+    {
+      "kurz": "WHLKG 2015",
+      "gesetzesnummer": "20000505",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "LWI40012088",
+      "hash": "sha256:0a60b92a7327ccec2496cfdf1087112a65fcc2661d011413a0c46919ab967498",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/Aufbewahrung/WHLKG.lean"
+      ]
     }
   ]
 }

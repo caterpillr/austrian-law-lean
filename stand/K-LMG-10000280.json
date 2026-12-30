@@ -169,6 +169,17 @@
       "dateien": [
         "AustrianLawLean/KLMG/Museum.lean"
       ]
+    },
+    {
+      "kurz": "K-LMG",
+      "gesetzesnummer": "10000280",
+      "land": "Kärnten",
+      "art": "Anl.",
+      "nummer": "1",
+      "dokumentnummer": "LKT40005181",
+      "dateien": [
+        "AustrianLawLean/KLMG/Museum.lean"
+      ]
     }
   ]
 }
