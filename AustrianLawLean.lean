@@ -2995,6 +2995,7 @@ import AustrianLawLean.Fragen.OoeLandesdienstBezuege
 import AustrianLawLean.Fragen.OoeLuftreinhaltung
 import AustrianLawLean.Fragen.OoeSozialhilfeTraeger
 import AustrianLawLean.Fragen.OoeUferschutz
+import AustrianLawLean.Fragen.OoeVaeterKarenz
 import AustrianLawLean.Fragen.OpferFondsKVSG
 import AustrianLawLean.Fragen.Opferfuersorge
 import AustrianLawLean.Fragen.OpferfuersorgeLeistungen
@@ -5348,7 +5349,9 @@ import AustrianLawLean.OoeTourismusG.Campieren
 import AustrianLawLean.OoeTZG.Besamung
 import AustrianLawLean.OoeTZG.Strafen
 import AustrianLawLean.OoeTZG.Zucht
+import AustrianLawLean.OoeVaeKG.Adoption
 import AustrianLawLean.OoeVaeKG.Karenz
+import AustrianLawLean.OoeVaeKG.Teilzeit
 import AustrianLawLean.OoeVergaberechtsschutz.Fristen
 import AustrianLawLean.OoeWBFG.Beihilfe
 import AustrianLawLean.OoeWBFG.FoerderbarePerson

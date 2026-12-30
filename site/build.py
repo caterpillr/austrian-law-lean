@@ -2102,6 +2102,7 @@ FRAGEN_GRUPPE = {
     "Verbraucherpreise": 4,  # AustrianLawLean/Fragen/Verbraucherpreise.lean (BPBG 2023, WZG)
     "VolksrechteVbg": 3,  # AustrianLawLean/Fragen/VolksrechteVbg.lean (Vorarlberger Landes-Volksabstimmungsgesetz)
     "LandesbedienstetenKarenz": 2,  # AustrianLawLean/Fragen/LandesbedienstetenKarenz.lean (NÖ MSchLG, Oö. VKG)
+    "OoeVaeterKarenz": 2,  # AustrianLawLean/Fragen/OoeVaeterKarenz.lean (Oö. VKG: Teilzeit, Adoption)
     "GlueckspielLaender": 6,  # AustrianLawLean/Fragen/GlueckspielLaender.lean (K-SGAG, S.WuG)
     "HoefeNotwege": 1,  # AustrianLawLean/Fragen/HoefeNotwege.lean (Nachbarrecht, Notweg)
     "HoefeErbe": 1,  # AustrianLawLean/Fragen/HoefeErbe.lean (Höfe, Abfindung, Nachtragserbteilung)
