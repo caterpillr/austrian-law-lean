@@ -8,6 +8,7 @@ Mit ein paar Fragen kommen Sie zum Ergebnis, etwa zu Arbeit, Führerschein oder 
 
 <div class="entry">
   <a class="entry-card" href="diagramme/beschuldigt.html"><b>Beschuldigt oder Opfer</b><span>Vorstrafe und Tilgung, Selbstanzeige, Hilfe für Opfer einer Straftat.</span></a>
+  <a class="entry-card" href="diagramme/bauen.html"><b>Bauen und Nachbarn</b><span>Baubewilligung je Bundesland, Bauen am Wasser, Umbauen.</span></a>
   <a class="entry-card" href="diagramme/schaden.html"><b>Schaden und Haftung</b><span>Wer haftet, bis wann klagen, direkt gegen die Versicherung.</span></a>
   <a class="entry-card" href="diagramme/arbeit.html"><b>Ende der Arbeit</b><span>Gekündigt: anfechten, Kündigungsschutz, Fristen, Arbeitslosengeld, Sperre, Diskriminierung.</span></a>
   <a class="entry-card" href="diagramme/erbe.html"><b>Todesfall und Erbe</b><span>Wer erbt, Pflichtteil, Erbschaft annehmen oder ausschlagen, Testament, Mietwohnung.</span></a>

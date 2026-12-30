@@ -1,0 +1,18 @@
+digraph "Carport in Tirol" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Carport in Tirol"; labelloc=t; fontname="Helvetica";
+  "cp0" [label="Sicher keine Schutzzone und\nkein geschütztes Ortsbild?", URL="docs/AustrianLawLean/TBO/Querschnitt.html#AustrianLawLean.TBO.verfahren", tooltip="Sicher keine Schutzzone und kein geschütztes Ortsbild?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40055071/LTI40055071.html", fillcolor="#dbe9f7"];
+  "cp1" [label="Nur Dach und Stützen, an den\nSeiten offen?", URL="docs/AustrianLawLean/TBO/Querschnitt.html#AustrianLawLean.TBO.verfahren", tooltip="Nur Dach und Stützen, an den Seiten offen?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40055071/LTI40055071.html", fillcolor="#f2f2f2"];
+  "cp2" [label="Überdachte Fläche höchstens\n15 m²?", URL="docs/AustrianLawLean/TBO/Querschnitt.html#AustrianLawLean.TBO.verfahren", tooltip="Überdachte Fläche höchstens 15 m²?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40055071/LTI40055071.html", fillcolor="#f2f2f2"];
+  "cp-anz" [label="Bauanzeige. 2 Monate\nab vollständiger\nAnzeige warten. Früher\nnur mit ausdrücklicher\nZustimmung.", URL="docs/AustrianLawLean/TBO/Querschnitt.html#AustrianLawLean.TBO.verfahren", tooltip="Bauanzeige. 2 Monate ab vollständiger Anzeige warten. Früher nur mit ausdrücklicher Zustimmung.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40055071/LTI40055071.html", fillcolor="#d0d0d0", peripheries=2];
+  "cp-offen" [label="Offen: Noch nicht\nbeginnen, erst\ndas Bauamt fragen.", URL="docs/AustrianLawLean/TBO/Querschnitt.html#AustrianLawLean.TBO.verfahren", tooltip="Offen: Noch nicht beginnen, erst das Bauamt fragen.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40055071/LTI40055071.html", fillcolor="#d0d0d0", peripheries=2];
+  "cp-offen2" [label="Offen: Noch nicht\nbeginnen.\nMit Wänden ist es\nvielleicht ein Gebäude:\nBauamt fragen.", URL="docs/AustrianLawLean/TBO/Querschnitt.html#AustrianLawLean.TBO.verfahren", tooltip="Offen: Noch nicht beginnen. Mit Wänden ist es vielleicht ein Gebäude: Bauamt fragen.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40055071/LTI40055071.html", fillcolor="#d0d0d0", peripheries=2];
+  "cp0" -> "cp1" [label="ja"];
+  "cp1" -> "cp2" [label="ja"];
+  "cp2" -> "cp-anz" [label="ja"];
+  "cp2" -> "cp-offen" [label="nein oder\nweiß nicht"];
+  "cp1" -> "cp-offen2" [label="nein oder\nweiß nicht"];
+  "cp0" -> "cp-offen" [label="nein oder\nweiß nicht"];
+}

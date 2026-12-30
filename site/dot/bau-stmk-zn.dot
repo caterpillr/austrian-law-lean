@@ -1,0 +1,28 @@
+digraph "Zaun oder Mauer in der Steiermark" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Zaun oder Mauer in der Steiermark"; labelloc=t; fontname="Helvetica";
+  "zn0" [label="Sicher keine Schutzzone und\nkein geschütztes Ortsbild?", URL="docs/AustrianLawLean/StmkBauG/Querschnitt.html#AustrianLawLean.StmkBauG.verfahren", tooltip="Sicher keine Schutzzone und kein geschütztes Ortsbild?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40035841/LST40035841.html", fillcolor="#dbe9f7"];
+  "zn1" [label="Hält es sicher keine Erde\nzurück (keine Stützmauer)?", URL="docs/AustrianLawLean/StmkBauG/Querschnitt.html#AustrianLawLean.StmkBauG.verfahren", tooltip="Hält es sicher keine Erde zurück (keine Stützmauer)?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40035841/LST40035841.html", fillcolor="#f2f2f2"];
+  "zn2" [label="Höhe höchstens 1,50 m?", URL="docs/AustrianLawLean/StmkBauG/Querschnitt.html#AustrianLawLean.StmkBauG.verfahren", tooltip="Höhe höchstens 1,50 m?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40035841/LST40035841.html", fillcolor="#f2f2f2"];
+  "zn3" [label="Halten Sie sicher alle\nAbstände zu Grenzen und\nGebäuden ein?", URL="docs/AustrianLawLean/StmkBauG/Querschnitt.html#AustrianLawLean.StmkBauG.verfahren", tooltip="Halten Sie sicher alle Abstände zu Grenzen und Gebäuden ein?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40035841/LST40035841.html", fillcolor="#f2f2f2"];
+  "zn4" [label="Sichtbar höchstens 50 cm über\ndem Gelände, ein Zaun darauf\nhöchstens 1,50 m?", URL="docs/AustrianLawLean/StmkBauG/Querschnitt.html#AustrianLawLean.StmkBauG.verfahren", tooltip="Sichtbar höchstens 50 cm über dem Gelände, ein Zaun darauf höchstens 1,50 m?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40035841/LST40035841.html", fillcolor="#f2f2f2"];
+  "zn5" [label="Halten Sie sicher alle\nAbstände zu Grenzen und\nGebäuden ein?", URL="docs/AustrianLawLean/StmkBauG/Querschnitt.html#AustrianLawLean.StmkBauG.verfahren", tooltip="Halten Sie sicher alle Abstände zu Grenzen und Gebäuden ein?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40035841/LST40035841.html", fillcolor="#f2f2f2"];
+  "zn-mit" [label="Zuerst schriftlich der\nGemeinde mitteilen\n(Lage, Beschreibung),\ndann beginnen. Niemand\nprüft vorab; Abstände\nund Widmung gelten.", URL="docs/AustrianLawLean/StmkBauG/Querschnitt.html#AustrianLawLean.StmkBauG.verfahren", tooltip="Zuerst schriftlich der Gemeinde mitteilen (Lage, Beschreibung), dann beginnen. Niemand prüft vorab; Abstände und Widmung gelten.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40035841/LST40035841.html", fillcolor="#d0d0d0", peripheries=2];
+  "zn-offen" [label="Offen: Noch nicht\nbeginnen, erst\ndas Bauamt fragen.", URL="docs/AustrianLawLean/StmkBauG/Querschnitt.html#AustrianLawLean.StmkBauG.verfahren", tooltip="Offen: Noch nicht beginnen, erst das Bauamt fragen.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40035841/LST40035841.html", fillcolor="#d0d0d0", peripheries=2];
+  "zn-vereinf" [label="Bewilligung im\nvereinfachten\nVerfahren.\nErst beginnen, wenn\ndie Bewilligung\nrechtskräftig ist.", URL="docs/AustrianLawLean/StmkBauG/Querschnitt.html#AustrianLawLean.StmkBauG.verfahren", tooltip="Bewilligung im vereinfachten Verfahren. Erst beginnen, wenn die Bewilligung rechtskräftig ist.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40035775/LST40035775.html", fillcolor="#d0d0d0", peripheries=2];
+  "zn-offen2" [label="Offen: Noch nicht\nbeginnen.\nErst das Bauamt fragen.", URL="docs/AustrianLawLean/StmkBauG/Querschnitt.html#AustrianLawLean.StmkBauG.verfahren", tooltip="Offen: Noch nicht beginnen. Erst das Bauamt fragen.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40035841/LST40035841.html", fillcolor="#d0d0d0", peripheries=2];
+  "zn0" -> "zn1" [label="ja"];
+  "zn1" -> "zn2" [label="ja"];
+  "zn2" -> "zn3" [label="ja"];
+  "zn3" -> "zn-mit" [label="ja"];
+  "zn3" -> "zn-offen" [label="nein oder\nweiß nicht"];
+  "zn2" -> "zn-vereinf" [label="nein oder\nweiß nicht"];
+  "zn1" -> "zn4" [label="nein oder\nweiß nicht"];
+  "zn4" -> "zn5" [label="ja"];
+  "zn5" -> "zn-mit" [label="ja"];
+  "zn5" -> "zn-offen2" [label="nein oder\nweiß nicht"];
+  "zn4" -> "zn-vereinf" [label="nein oder\nweiß nicht"];
+  "zn0" -> "zn-offen" [label="nein oder\nweiß nicht"];
+}

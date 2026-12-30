@@ -95,7 +95,7 @@ theorem photovoltaik_kleiner_nie_strenger (land : Bundesland) (a b : Nat) (aufB 
     rang_ite, rang_none, rang_some, strenge_ite] <;>
   (iterate 4 (all_goals (try simp only [rang_ite, rang_none, rang_some]); all_goals (try split))) <;>
   (try simp only [WrBO.pvBewilligungspflichtig, NOeBO.pvGruenlandGross, NOeBO.pvOrtsbild, StmkBauG.meldung,
-    habst, ↓reduceIte] at *) <;>
+    SbgBauPolG.solarFrei, habst, ↓reduceIte] at *) <;>
   (try simp only [Bool.and_eq_true, Bool.or_eq_true, decide_eq_true_eq, Bool.not_eq_true',
     Bool.not_eq_true] at *) <;>
   (try simp only [rang_some, strenge, kilowatt] at *) <;>

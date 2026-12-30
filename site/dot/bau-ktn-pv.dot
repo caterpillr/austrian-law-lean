@@ -1,0 +1,11 @@
+digraph "Solaranlage (Photovoltaik) in Kärnten" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Solaranlage (Photovoltaik) in Kärnten"; labelloc=t; fontname="Helvetica";
+  "pv0" [label="Sicher keine Schutzzone und\nkein geschütztes Ortsbild?", URL="docs/AustrianLawLean/KBO/Querschnitt.html#AustrianLawLean.KBO.verfahren", tooltip="Sicher keine Schutzzone und kein geschütztes Ortsbild?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40020954/LKT40020954.html", fillcolor="#dbe9f7"];
+  "pv-mit" [label="Zuerst schriftlich der\nBaubehörde mitteilen,\ndann beginnen. Niemand\nprüft vorab; Abstände\nund Widmung gelten.\nElektrizitätsrecht und\nNetzbetreiber extra\nprüfen.\nAuf freier Fläche auch\ndie Raumordnung.", URL="docs/AustrianLawLean/KBO/Querschnitt.html#AustrianLawLean.KBO.verfahren", tooltip="Zuerst schriftlich der Baubehörde mitteilen, dann beginnen. Niemand prüft vorab; Abstände und Widmung gelten. Elektrizitätsrecht und Netzbetreiber extra prüfen. Auf freier Fläche auch die Raumordnung.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40020954/LKT40020954.html", fillcolor="#d0d0d0", peripheries=2];
+  "pv-offen" [label="Offen: Noch nicht\nbeginnen, erst\ndas Bauamt fragen.", URL="docs/AustrianLawLean/KBO/Querschnitt.html#AustrianLawLean.KBO.verfahren", tooltip="Offen: Noch nicht beginnen, erst das Bauamt fragen.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40020954/LKT40020954.html", fillcolor="#d0d0d0", peripheries=2];
+  "pv0" -> "pv-mit" [label="ja"];
+  "pv0" -> "pv-offen" [label="nein oder\nweiß nicht"];
+}
