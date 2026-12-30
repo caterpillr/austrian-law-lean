@@ -1,0 +1,225 @@
+import AustrianLawLean.Grundlagen.Fristende
+
+/-!
+# Steiermärkisches Hinweisgeberschutzgesetz (StHSchG): Meldestellen, Fristen, Schutz und Strafen
+
+Keine Rechtsauskunft. Siehe README.
+
+Fassung: RIS, Landesrecht Steiermark, Gesetzesnummer 20001699, Stand 30. Dezember 2026 (Dokumentnummern `LST…`). Die Regeln der
+§§ 8, 11, 16 und 25 stehen seit 21. Juni 2022 unverändert in der gelesenen Fassung. § 20 hat die Fassung LGBl. Nr. 19/2026
+(`LST40035814`); § 20 Abs 7 gilt seit 27. Februar 2026 (§ 27 Abs 2). Die frühere Fassung von § 20 (bis 26. Februar 2026) ist nicht gelesen.
+
+Zitate (Auszüge, im RIS geprüft):
+* § 8 Abs 1 Z 2 (`LST40029384`): „Gemeinden mit mindestens 10 000 Einwohnerinnen/Einwohnern“.
+* § 8 Abs 1 Z 3 und 4 (`LST40029384`): „Gemeindeverbände mit mindestens 50 Dienstnehmerinnen/Dienstnehmern“ und „mit mindestens 50 Arbeitnehmerinnen/Arbeitnehmern“.
+* § 11 Abs 2 (`LST40029387`): „Das Einlangen einer Meldung ist binnen sieben Tagen ab ihrem Einlangen schriftlich zu bestätigen.“
+* § 11 Abs 5 (`LST40029387`): „Eine Rückmeldung hat spätestens drei Monate nach dem Einlangen der Meldung zu erfolgen.“
+* § 16 Abs 7 (`LST40029392`): „In hinreichend begründeten Fällen kann die Rückmeldung binnen sechs Monaten nach dem Einlangen der Meldung erfolgen.“
+* § 20 Abs 1 (`LST40035814`): „spätestens binnen drei Monaten ab Kenntnis der ergriffenen Maßnahme“.
+* § 20 Abs 2 (`LST40035814`): „binnen sechs Monaten ab Kenntnis der ergriffenen Maßnahme“.
+* § 20 Abs 7 (`LST40035814`): „soweit sie hinreichenden Grund zur Annahme haben, dass die Meldung oder Offenlegung notwendig war“.
+* § 21 Abs 9 (`LST40029397`): „dreißig Jahre und darüber hinaus so lange aufzubewahren“.
+* § 25 Abs 2 (`LST40029401`): „mit einer Geldstrafe bis zu 5 000 Euro, im Wiederholungsfall mit 10 000 Euro“.
+
+Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
+
+## Geltungsbeginn
+
+§ 26 Abs 1: Das Gesetz trat am 21. Juni 2022 in Kraft. § 26 Abs 2: Die Systeme waren binnen zwei Monaten einzurichten (abgelaufen). § 27 Abs 1:
+§ 25a gilt seit 1. September 2025. § 27 Abs 2: § 20 Abs 7 gilt seit 27. Februar 2026. Für § 20 Abs 1 und 2 ist die frühere Fassung nicht gelesen; eine Kenntnis vor dem
+27. Februar 2026 ist deshalb `offen` (`unwirksamkeitRechtzeitig`, `schadenersatzRechtzeitig`). Für § 20 Abs 7 gilt dasselbe (`geheimhaltungsfreiheit`).
+
+## Rechtsprechung
+
+Abgefragt am 30. Dezember 2026 über den Titel des Gesetzes (Vwgh, Lvwg, Vfgh): keine Entscheidung zu § 8, § 11, § 16, § 20 oder § 21.
+
+## Befunde
+
+* **Gemeinden nur nach der Einwohnerzahl:** Anders als Kärnten und Oberösterreich kennt § 8 Abs 1 Z 2 keine Dienstnehmer-Klausel. Eine
+  Gemeinde mit 12 000 Einwohnern und 20 Dienstnehmern ist hier pflichtig, in Kärnten nicht (`stmk_gemeinde_ohne_dienstnehmerklausel`).
+* **Dienstrechtliche Frist von drei Monaten:** Wer als Landes-, Gemeinde- oder Gemeindeverbandsbediensteter die Unwirksamkeit einer Maßnahme
+  geltend machen will, muss das binnen drei Monaten ab Kenntnis tun (§ 20 Abs 1); der Schadenersatz binnen sechs Monaten (Abs 2). Das
+  Modul rechnet beide getrennt (`stmk_anspruch_beispiel`).
+* **Aufbewahrung ist eine Mindestfrist:** § 21 Abs 9 verlangt dreißig Jahre und darüber hinaus, solange die Erforderlichkeit besteht. Vor Ablauf von dreißig Jahren darf nicht gelöscht werden (`stmk_loeschen_beispiel`).
+
+**Annahmen und Lesarten:**
+* *Lesart (Fristen):* Der Tag des Einlangens oder der Kenntnis wird nicht mitgerechnet; eine Frist in Monaten endet am gleichen Tag des
+  Zielmonats, fehlt er, am letzten Tag dieses Monats (`plusMonate`). Ob ein Feiertag das Ende verschiebt, bleibt offen: beide Enden gelten,
+  dazwischen `offen` (`fristEnde`).
+* *Lesart (§ 21 Abs 9):* die dreißig Jahre laufen ab der letztmaligen Verarbeitung oder Übermittlung (`letzteVerarbeitung` meint beides) und enden am gleichen Tag des dreißigsten Jahres (`plusJahre`); die
+  Erforderlichkeit ist eine Wertung.
+* *Lesart (Gemeinden):* Die Einwohnerzahl nach § 15 Abs 2 und 2a der Gemeindeordnung 1967 ist eine Eingabe.
+* *Lesart (anonyme Meldungen):* § 11 Abs 1 Satz 2 nennt sie; die Bestätigung und die Rückmeldung sind für sie `none` (nicht geregelt).
+
+## Nicht modelliert
+
+§ 1 (Ziel), § 2 (Begriffe), § 3 (Sachlicher Geltungsbereich, Landesrecht), § 4 (Voraussetzungen des Schutzes, Abs 3 Haftung), § 5 (Vertraulichkeit),
+§ 6 (Dokumentation), § 7 (Offenlegung: nur mittelbar, über die Fristen), § 9 (Zugang), § 10 (Anforderungen, Abs 3 Vertraulichkeit), § 11 Abs 3
+und 4 (Prüfung, Ablehnung), § 12 (Informationspflicht), § 13 (Externe Meldestelle: Bestellung, Ruhen), § 14 (Zugang zum externen Kanal),
+§ 15 (Aufgaben), § 16 Abs 1 bis 6 (Prüfung, Geringfügigkeit, wiederholte Meldungen), § 17 (Informationspflicht), § 18 (Evaluierung), § 19
+(Benachteiligungsverbot: Katalog), § 20 Abs 3 bis 6 und 8 (Beweislast, Dienstbehörde, Höhe der Entschädigung, Haftung), § 21 Abs 1 bis 8 (Verarbeitung, Datenkategorien,
+Betroffenenrechte), § 22 bis § 25a (Verweise, Eigener Wirkungsbereich, Personenbezeichnungen). Die Wirkung von § 20 Abs 9 (Verzicht auf die
+Rechte durch Vertrag ausgeschlossen) ist nicht modelliert.
+
+Keine Rechtsauskunft. Siehe README.
+-/
+
+-- Modultabelle: §§ 8, 11, 16, 20, 21 Abs 9, 25 Steiermärkisches Hinweisgeberschutzgesetz | `stmk_gemeinde_ohne_dienstnehmerklausel`, `stmk_rueckmeldung_grenze`, `stmk_anspruch_beispiel`, `stmk_loeschen_beispiel`
+
+namespace AustrianLawLean.StmkHSchG.Hinweisgeber
+
+open AustrianLawLean.Grundlagen
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.Grundlagen.Fristende
+
+/-! ## Zeitliche Geltung -/
+
+/-- `Datum.toTag` zählt die Tage ab dem 1. Jänner 1600 (Grundlagen/Datum.lean); für ältere Jahre schneidet es ab. Die Funktionen, die den Tag prüfen, geben für nicht zählbare Daten `none` oder `offen` aus. `fristEnde` und die Ende-Funktionen prüfen nicht: nur mit zählbaren Daten aufrufen. -/
+def zaehlbar (d : Datum) : Bool := 1600 ≤ d.jahr
+
+/-- Tag des Inkrafttretens (Eingänge davor fallen nicht unter das Gesetz). -/
+def inkrafttreten : Datum := ⟨2022, 6, 21⟩
+
+
+/-! ## Interne Hinweisgebersysteme: wer ist verpflichtet (§ 8 Abs 1) -/
+
+/-- Rechtsträger nach § 8 Abs 1. Die Zahlen sind Eingaben. -/
+inductive Rechtstraeger where
+  /-- Das Land (§ 8 Abs 1 Z 1): immer verpflichtet. -/
+  | land
+  /-- Eine Gemeinde mit ihrer Einwohnerzahl (§ 8 Abs 1 Z 2). Die Zahl der Dienstnehmer spielt keine Rolle. -/
+  | gemeinde (einwohner : Nat)
+  /-- Ein Gemeindeverband mit seiner Zahl der Dienstnehmer (§ 8 Abs 1 Z 3). -/
+  | gemeindeverband (dienstnehmer : Nat)
+  /-- Ein durch Landesgesetz eingerichteter Selbstverwaltungskörper oder eine sonstige juristische Person mit ihrer Zahl der Arbeitnehmer
+      (§ 8 Abs 1 Z 4). -/
+  | sonstige (arbeitnehmer : Nat)
+
+/-- § 8 Abs 1: Ist der Rechtsträger verpflichtet? Verpflichtet sind das Land, Gemeinden mit mindestens 10 000 Einwohnern, Gemeindeverbände und
+    sonstige Körperschaften mit mindestens 50 Dienstnehmern beziehungsweise Arbeitnehmern. `nein` nur unterhalb dieser Schwellen. -/
+def interneSystemPflicht : Rechtstraeger → Wertung
+  | .land => .ja
+  | .gemeinde e => if e < 10000 then .nein else .ja
+  | .gemeindeverband d => if d < 50 then .nein else .ja
+  | .sonstige a => if a < 50 then .nein else .ja
+
+/-- § 8 Abs 1 Z 2: Eine Gemeinde mit 12 000 Einwohnern ist pflichtig, auch mit nur 20 Dienstnehmern. In Kärnten (§ 7 Abs 1 lit b) wäre sie es
+    nicht. Die Schwelle ist scharf: 9 999 befreien, 10 000 nicht. -/
+theorem stmk_gemeinde_ohne_dienstnehmerklausel :
+    interneSystemPflicht (.gemeinde 12000) = .ja ∧
+    interneSystemPflicht (.gemeinde 9999) = .nein ∧
+    interneSystemPflicht (.gemeindeverband 49) = .nein ∧
+    interneSystemPflicht (.gemeindeverband 50) = .ja := by decide +kernel
+
+/-! ## Fristen der internen Meldestelle (§ 11) -/
+
+/-- Eine eingegangene Meldung (Tatsachen). -/
+structure Meldung where
+  /-- Tag des Einlangens. -/
+  einlangen : Datum
+  /-- Anonyme Meldungen: der Text regelt keine Bestätigung und keine Rückmeldung (Lesart, siehe Kopf). -/
+  anonym : Bool
+
+/-- Hilfsfunktion: Aufgerufen nur von Funktionen, die vorher `zaehlbar` prüfen. Das Ende einer Frist mit dem rechnerischen letzten Tag `rechnerisch` (Lesart: beide Enden, dazwischen `offen`). -/
+def fristEnde (rechnerisch : Datum) : Ende :=
+  Ende.aus rechnerisch.toTag (fristendeAvg33 rechnerisch).toTag
+
+/-- § 11 Abs 2: Das Einlangen ist binnen sieben Tagen ab dem Einlangen schriftlich zu bestätigen. `none` bei anonymen Meldungen. -/
+def bestaetigungEnde (m : Meldung) : Option Ende :=
+  if m.anonym || not (zaehlbar m.einlangen) || m.einlangen.toTag < inkrafttreten.toTag then none else some (fristEnde (m.einlangen.plusTage 7))
+
+/-- § 11 Abs 5: Die Rückmeldung hat spätestens drei Monate nach dem Einlangen zu erfolgen. Intern gibt es keine Verlängerung. `none` bei
+    anonymen Meldungen. -/
+def rueckmeldungEnde (m : Meldung) : Option Ende :=
+  if m.anonym || not (zaehlbar m.einlangen) || m.einlangen.toTag < inkrafttreten.toTag then none else some (fristEnde (m.einlangen.plusMonate 3))
+
+/-- Ist die Rückmeldung am Tag `tag` rechtzeitig? `none` bei anonymen Meldungen. -/
+def rueckmeldungRechtzeitig (m : Meldung) (tag : Datum) : Option Wertung :=
+  (rueckmeldungEnde m).map (fun e => if zaehlbar tag then e.rechtzeitig tag.toTag else .offen)
+
+/-- Rückmeldung: Eingang am Montag, 2. März 2026, bis Dienstag, 2. Juni 2026. Am 3. Juni ist sie zu spät. Anonyme Meldungen: `none`. -/
+theorem stmk_rueckmeldung_grenze :
+    rueckmeldungRechtzeitig ⟨⟨2026, 3, 2⟩, false⟩ ⟨2026, 6, 2⟩ = some .ja ∧
+    rueckmeldungRechtzeitig ⟨⟨2026, 3, 2⟩, false⟩ ⟨2026, 6, 3⟩ = some .nein ∧
+    rueckmeldungRechtzeitig ⟨⟨2026, 3, 2⟩, true⟩ ⟨2026, 6, 2⟩ = none := by decide +kernel
+
+/-- Bestätigung: Eingang am 2. März 2026, bis 9. März 2026. -/
+theorem stmk_bestaetigung_grenze :
+    (bestaetigungEnde ⟨⟨2026, 3, 2⟩, false⟩).map (fun e => e.rechtzeitig (⟨2026, 3, 9⟩ : Datum).toTag) = some (.ja) ∧
+    (bestaetigungEnde ⟨⟨2026, 3, 2⟩, false⟩).map (fun e => e.rechtzeitig (⟨2026, 3, 10⟩ : Datum).toTag) = some (.nein) := by
+  decide +kernel
+
+/-! ## Externe Meldestelle (§ 16 Abs 7) -/
+
+/-- § 16 Abs 7: Die Rückmeldung spätestens drei Monate nach dem Einlangen, in hinreichend begründeten Fällen binnen sechs Monaten. `begruendet`
+    ist die Wertung der Begründung; `offen` ergibt ein Ende zwischen beiden Fristen. -/
+-- Nur für nicht anonyme Meldungen aufrufen.
+def externeRueckmeldungEnde (einlangen : Datum) (begruendet : Wertung) : Ende :=
+  match begruendet with
+  | .ja => fristEnde (einlangen.plusMonate 6)
+  | .nein => fristEnde (einlangen.plusMonate 3)
+  | .offen => Ende.offen (fristEnde (einlangen.plusMonate 3)).frueh (fristEnde (einlangen.plusMonate 6)).spaet
+
+/-! ## Benachteiligung (§ 20) und Aufbewahrung (§ 21 Abs 9) -/
+
+/-- Die Fassung 2026 (§ 27 Abs 2) gilt ab dem 27. Februar 2026. Für eine Kenntnis davor ist die frühere Fassung nicht gelesen: `offen`. -/
+def fassungStichtag : Datum := ⟨2026, 2, 27⟩
+
+/-- § 20 Abs 1: Die Unwirksamkeit einer Maßnahme ist spätestens binnen drei Monaten ab Kenntnis geltend zu machen (Dienstverfahrensrecht).
+    Der Tag der Kenntnis zählt nicht mit (Lesart). Gilt nur für Landes-, Gemeinde- und Gemeindeverbandsbedienstete; für andere Hinweisgeber
+    gelten nach Abs 5 nur Abs 2 und 3. Nur für solche Bedienstete aufrufen. -/
+def unwirksamkeitRechtzeitig (kenntnis tag : Datum) : Wertung :=
+  if !(zaehlbar kenntnis && zaehlbar tag) || kenntnis.toTag < fassungStichtag.toTag then .offen
+  else (fristEnde (kenntnis.plusMonate 3)).rechtzeitig tag.toTag
+
+/-- § 20 Abs 2: Ersatz des Vermögensschadens oder Entschädigung binnen sechs Monaten ab Kenntnis, ‚anstelle des Anspruchs nach Abs 1‘: eine Alternative zu Abs 1, kein zweiter Anspruch neben ihm. Gilt auch für alle anderen Hinweisgeber (Abs 5). -/
+def schadenersatzRechtzeitig (kenntnis tag : Datum) : Wertung :=
+  if !(zaehlbar kenntnis && zaehlbar tag) || kenntnis.toTag < fassungStichtag.toTag then .offen
+  else (fristEnde (kenntnis.plusMonate 6)).rechtzeitig tag.toTag
+
+/-- Beispiel: Kenntnis am 2. März 2026. Die Unwirksamkeit ist bis 2. Juni 2026 geltend zu machen, der Schadenersatz bis 2. September 2026.
+    Eine Kenntnis vor 27. Februar 2026 ist `offen`. -/
+theorem stmk_anspruch_beispiel :
+    unwirksamkeitRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 6, 2⟩ = .ja ∧
+    unwirksamkeitRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 6, 3⟩ = .nein ∧
+    schadenersatzRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 9, 2⟩ = .ja ∧
+    schadenersatzRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 9, 3⟩ = .nein ∧
+    unwirksamkeitRechtzeitig ⟨2025, 6, 1⟩ ⟨2025, 7, 1⟩ = .offen := by decide +kernel
+
+/-- § 20 Abs 7 (seit 27. Februar 2026): Hinweisgeber verletzen keine Geheimhaltungspflicht, wenn sie hinreichenden Grund zur Annahme haben,
+    dass die Meldung notwendig war. `ja`: keine Verletzung; `nein`: die Befreiung greift nicht; vor dem Stichtag `offen`. -/
+def geheimhaltungsfreiheit (tat : Datum) (notwendig : Wertung) : Wertung :=
+  if !(zaehlbar tat) || tat.toTag < fassungStichtag.toTag then .offen else notwendig
+
+/-- § 21 Abs 9: Personenbezogene Daten sind ab der letztmaligen Verarbeitung dreißig Jahre und darüber hinaus so lange aufzubewahren, als es
+    erforderlich und verhältnismäßig ist. Bis einschließlich zum dreißigsten Jahrestag ist Löschen unzulässig (Lesart). Danach gilt die Erforderlichkeit (Wertung):
+    `ja` heißt weiter aufbewahren, `nein` heißt löschen. -/
+def loeschenZulaessig (letzteVerarbeitung tag : Datum) (erforderlich : Wertung) : Wertung :=
+  if !(zaehlbar letzteVerarbeitung && zaehlbar tag) then .offen
+    else if tag.toTag ≤ (letzteVerarbeitung.plusJahre 30).toTag then .nein
+  else match erforderlich with
+    | .ja => .nein
+    | .nein => .ja
+    | .offen => .offen
+
+/-- Beispiel: Letzte Verarbeitung am 2. März 2026. Bis einschließlich 2. März 2056 ist Löschen nicht zulässig (Lesart: der dreißigste Jahrestag
+    gehört noch zur Frist, wie ein Fristende). Danach ist Löschen zulässig, wenn die Erforderlichkeit entfallen ist. -/
+theorem stmk_loeschen_beispiel :
+    loeschenZulaessig ⟨2026, 3, 2⟩ ⟨2056, 3, 1⟩ .nein = .nein ∧
+    loeschenZulaessig ⟨2026, 3, 2⟩ ⟨2056, 3, 2⟩ .nein = .nein ∧
+    loeschenZulaessig ⟨2026, 3, 2⟩ ⟨2056, 3, 3⟩ .nein = .ja ∧
+    loeschenZulaessig ⟨2026, 3, 2⟩ ⟨2056, 3, 3⟩ .ja = .nein ∧
+    loeschenZulaessig ⟨2026, 3, 2⟩ ⟨2056, 3, 3⟩ .offen = .offen := by decide +kernel
+
+/-! ## Strafen (§ 25 Abs 2) -/
+
+/-- § 25 Abs 2: Geldstrafe bis zu 5 000 Euro; im Wiederholungsfall ‚mit 10 000 Euro‘ (Lesart: auch dies als Höchstbetrag, wie im ersten Satz). In Cent. -/
+def hoechststrafeCent (wiederholt : Bool) : Nat :=
+  if wiederholt then 1000000 else 500000
+
+/-- Die Wiederholung verdoppelt die Höchststrafe. -/
+theorem stmk_strafe_doppelt :
+    hoechststrafeCent false = 500000 ∧
+    hoechststrafeCent true = 2 * hoechststrafeCent false := by decide
+
+end AustrianLawLean.StmkHSchG.Hinweisgeber
