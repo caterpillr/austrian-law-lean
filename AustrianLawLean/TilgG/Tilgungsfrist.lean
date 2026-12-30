@@ -394,7 +394,8 @@ theorem nurJugend_fuenf_jahre :
     einzelfristMonate { rechtskraft := 0, freiheitTage := 1440, nurJugend := true } = 60 ∧
     einzelfristMonate { rechtskraft := 0, freiheitTage := 1440 } = 180 ∧
     einzelfristMonate { rechtskraft := 0, jugendAbsehenOderVorbehalt := true, nurJugend := true } = 36 ∧
-    einzelfristMonate { rechtskraft := 0, unterbringung := true, nurJugend := true } = 180 := by
+    einzelfristMonate { rechtskraft := 0, unterbringung := true, nurJugend := true } = 180 ∧
+    einzelfristMonate { rechtskraft := 0, ersatzTage := 1200 } = 60 := by
   decide
 
 /-! ## Beispiele und Sätze -/
