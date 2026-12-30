@@ -18,7 +18,7 @@ Wortlaut (RIS, Volltext in Kraft am 30. 12. 2026):
 * § 9 Abs 2: „Das verbleibende Vermögen ist, soweit nichts anderes vereinbart wird, auf die verbandsangehörigen Gemeinden in dem Verhältnis aufzuteilen, in dem sie zur Bildung des Verbandsvermögens beigetragen haben; dies gilt auch beim Ausscheiden einer Gemeinde.“
 
 Lesarten (im Modell gewählt, im Text nicht ausdrücklich geregelt):
-* § 8 Abs 2: Die Vorschreibung ist nur „über Antrag des Verbandsvorstandes“ möglich. Fehlt der Antrag, sagt der Text nicht ausdrücklich, dass die Vorschreibung ausgeschlossen ist; das Modell sagt deshalb nicht `nein`, sondern `offen`. `ja` heißt nur „darf vorgeschrieben werden“ (Befugnis), nie Pflicht.
+* § 8 Abs 2: Die Vorschreibung ist nur „über Antrag des Verbandsvorstandes“ möglich. Fehlt der Antrag, sagt der Text nicht ausdrücklich, dass die Vorschreibung ausgeschlossen ist; das Modell sagt deshalb nicht `nein`, sondern `offen`. `ja` heißt nur ‚darf vorgeschrieben werden‘ (Befugnis), nie Pflicht.
 * § 8 Abs 2 Satz 2: Für die Vorauszahlung gilt die Satzung (sie „kann vorsehen“). Ohne Vorauszahlungsregelung bleibt nur der Verzug.
 * § 8 Abs 3: Der Vergleich mit dem Erfordernis gilt für die Summe der Beiträge (das Gesamtaufkommen gegen die Gesamtkosten der Einrichtung), nicht für einen einzelnen Beitrag. Das Erfordernis ist Eingabe.
 * § 9 Abs 2: Das verbleibende Vermögen ist Vermögen minus Verbindlichkeiten. Reicht das Vermögen nicht, regelt der Text die Lage nicht (Haftung nach § 9 Abs 1 gegenüber Dritten); das Modell gibt `none`.
@@ -49,7 +49,7 @@ def umlageObergrenze (aufwand einnahmen : Nat) : Nat := aufwand - einnahmen
 theorem umlage_deckung_null : umlageObergrenze 1000 1500 = 0 := rfl
 theorem umlage_teil : umlageObergrenze 150000 50000 = 100000 := rfl
 
-/-- § 8 Abs 2 Satz 2: Die Aufsichtsbehörde kann mit Bescheid die Kostentragung vorschreiben, über Antrag des Verbandsvorstandes und wenn eine Gemeinde mit der Vorauszahlung mehr als drei Monate säumig ist oder mit der Entrichtung überhaupt mehr als drei Monate im Verzug ist. Die Eingaben sind Tatsachen. Das Ergebnis ist `ja` („darf vorgeschrieben werden“, eine Befugnis) oder `offen` (der Text regelt den Fall ohne Antrag nicht ausdrücklich, Lesart im Kopf).
+/-- § 8 Abs 2 Satz 2: Die Aufsichtsbehörde kann mit Bescheid die Kostentragung vorschreiben, über Antrag des Verbandsvorstandes und wenn eine Gemeinde mit der Vorauszahlung mehr als drei Monate säumig ist oder mit der Entrichtung überhaupt mehr als drei Monate im Verzug ist. Die Eingaben sind Tatsachen. Das Ergebnis ist `ja` (‚darf vorgeschrieben werden‘, eine Befugnis) oder `offen` (der Text regelt den Fall ohne Antrag nicht ausdrücklich, Lesart im Kopf).
 
 @key p8/abs2/satz2
 @nicht-modelliert p8/abs2/satz1: Satzung kann monatliche Vorauszahlungen vorsehen; die Funktion nimmt deren Säumnis als Eingabe -/

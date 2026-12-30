@@ -81,8 +81,8 @@ und `laenderAntrag` geben vor diesem Tag `offen`). Die Fristen laufen am Tag der
 
 * Das Inkrafttreten (§ 8) und der Tag der Zustellung (§ 13a) und des Gebrauchs (§ 38) sind Eingaben. Die Funktionen rechnen nicht
   mit einem Datum, das der Text nicht nennt.
-* Alle Ergebnisse sind Auskünfte über die Fristen selbst. Ob ein Anspruch besteht (§ 7: „Auf diese Leistungen besteht kein
-  Rechtsanspruch“; § 13a gilt nur für Ansprüche nach Teil 1), ist nicht Gegenstand dieses Moduls.
+* Alle Ergebnisse sind Auskünfte über die Fristen selbst. Ob ein Anspruch besteht (§ 7: ‚Auf diese Leistungen besteht kein
+  Rechtsanspruch‘; § 13a gilt nur für Ansprüche nach Teil 1), ist nicht Gegenstand dieses Moduls.
 
 ## Nicht modelliert
 
@@ -93,7 +93,7 @@ und `laenderAntrag` geben vor diesem Tag `offen`). Die Fristen laufen am Tag der
 * § 38 Abs 1: Kostentragung der Länder und Gemeinden; Vorfassungen der §§ 29 und 38.
 * § 16 (Forderungsbetrag und Zuerkennungsbetrag je Antrag), §§ 5, 18, 19 bis 22 (Quoten, Kategorien, Versicherungspolizzen), §§ 23 bis 37 (Schiedsinstanz,
   Empfehlungen): Beträge und Verfahren, eigenes Vorhaben.
-* Anlage 1 (Begriff „österreichische Unternehmen“): Definition, keine Frist.
+* Anlage 1 (Begriff ‚österreichische Unternehmen‘): Definition, keine Frist.
 
 -/
 

@@ -106,7 +106,7 @@ theorem ausscheiden_nie_nein (z s : Wertung) : ausscheidenNichtVerweigerbar z s 
   unfold ausscheidenNichtVerweigerbar
   split <;> decide
 
-/-- § 13 Abs 2 (Tabelle): Vertreter je verbandsangehöriger Gemeinde nach der Einwohnerzahl. Bis 2.000 Einwohner 1, über 2.000 bis 5.000 2, über 5.000 bis 10.000 3, über 10.000 bis 50.000 4, über 50.000 5. Die Einwohnerzahl ist nach dem letzten Volkszählungsergebnis zu ermitteln (§ 13 Abs 3, Eingabe). Die Tabelle gilt nur für Verbände, die durch Gesetz gebildet sind (§ 13 steht im 3. Abschnitt); für Verbände durch Vereinbarung regelt § 7 Abs 2 nur „mindestens einen Vertreter“, die Zahl bestimmt die Satzung.
+/-- § 13 Abs 2 (Tabelle): Vertreter je verbandsangehöriger Gemeinde nach der Einwohnerzahl. Bis 2.000 Einwohner 1, über 2.000 bis 5.000 2, über 5.000 bis 10.000 3, über 10.000 bis 50.000 4, über 50.000 5. Die Einwohnerzahl ist nach dem letzten Volkszählungsergebnis zu ermitteln (§ 13 Abs 3, Eingabe). Die Tabelle gilt nur für Verbände, die durch Gesetz gebildet sind (§ 13 steht im 3. Abschnitt); für Verbände durch Vereinbarung regelt § 7 Abs 2 nur ‚mindestens einen Vertreter‘, die Zahl bestimmt die Satzung.
 
 @key p13/abs2
 @key p13/abs3
