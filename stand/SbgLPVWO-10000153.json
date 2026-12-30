@@ -1,0 +1,79 @@
+{
+  "land": "Salzburg",
+  "gesetzesnummer": "10000153",
+  "indizes": [
+    "10/07 Verfassungs- und Verwaltungsgerichtsbarkeit"
+  ],
+  "normen": [
+    {
+      "kurz": "SbgLPVWO",
+      "gesetzesnummer": "10000153",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LSB40006277",
+      "hash": "sha256:89cc73e257d36beaae3d1385a8653967e2eda2426dd20678cebb086217eb3313",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/SbgLehrerPVWO/Wahl.lean"
+      ]
+    },
+    {
+      "kurz": "SbgLPVWO",
+      "gesetzesnummer": "10000153",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LSB40006280",
+      "hash": "sha256:7a880bbbba03d355fc0e011795f92a5c984da39eed531c00084efc7450b7ddf6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/SbgLehrerPVWO/Wahl.lean"
+      ]
+    },
+    {
+      "kurz": "SbgLPVWO",
+      "gesetzesnummer": "10000153",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LSB12001818",
+      "hash": "sha256:223c9bb03ca0080b2b74d90e5901f1e946f922241661dbf7b899afddb3e9df4f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/SbgLehrerPVWO/Wahl.lean"
+      ]
+    },
+    {
+      "kurz": "SbgLPVWO",
+      "gesetzesnummer": "10000153",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "LSB12001832",
+      "hash": "sha256:96e522f4313f406da6e8a442814f984f01621bcbf664d0e155b5ece1014a0014",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/SbgLehrerPVWO/Wahl.lean"
+      ]
+    },
+    {
+      "kurz": "SbgLPVWO",
+      "gesetzesnummer": "10000153",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "45",
+      "dokumentnummer": "LSB12001852",
+      "hash": "sha256:14919d3f4b635a229401db4bda94bf709d73eb0caf2f0caec97ae49f5b2353fc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/SbgLehrerPVWO/Wahl.lean"
+      ]
+    }
+  ]
+}
