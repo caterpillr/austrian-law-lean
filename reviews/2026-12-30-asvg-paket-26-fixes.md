@@ -47,3 +47,10 @@ Bau der geänderten Module und der Importeure mit `--wfail`; `stellen.py` (0 Feh
 - 642/1989 Abs 7 nennt für die Erhöhung „ab 1. Jänner 1989“, die Nachbarabsätze 1990. So übernommen; gegen die Kundmachung nicht
   geprüft.
 - Kein Gate, kein Vollbau, keine Linkprüfung. Rechtsprechung nicht neu abgefragt.
+
+## Endkontrolle
+
+Die Nacharbeit ganz gelesen. Am Normtext verglichen: 484/1984 Abs 5 und 14, 684/1978 Abs 7 und 9, 609/1987 Abs 10, 642/1989 Abs 6, 7 und 11,
+294/1990 Abs 9 und 10, 17/1969 Abs 15 und § 213a Abs 1 ASVG; Fristen und Beginn stimmen. Geändert: Kleinschreibung in einer Begründung und
+der erste Satz des Befunds zur Berufskrankheit (die Krankheit wurde in die Liste aufgenommen, nicht der einzelne Fall anerkannt).
+Nicht nachgelesen: die Übergangsabsätze zur Anerkennung vor 1977 und die Gründe der übrigen nicht gerechneten Dokumente (dazu das Review).
