@@ -108,6 +108,7 @@ Voraussetzungen des § 84 Abs. 1 bzw. Abs. 2 MMHmG erfüllen«
 * @nicht-modelliert 20002351/p47: Entziehung der Berufsberechtigung als Heilmasseur: Verfahren; ob sie vorliegt, ist die Eingabe `berechtigungEntzogen`.
 * @nicht-modelliert 20002351/p48: Einschränkung bei Erblindung als Umfang.
 * @nicht-modelliert 20002351/p81/abs4: Wiederholungen der Prüfung Elektrotherapie (abgelaufen).
+* @nicht-modelliert 20002351/p82a/abs1: Fortsetzung der beim Inkrafttreten laufenden Ausbildungen nach dem MTF-SHD-G.
 * @nicht-modelliert 20002351/p84/abs5: Wiederholungen der Aufschulung (abgelaufen).
 * @nicht-modelliert 20002351/p2/abs1: allgemeine Berufspflichten ohne berechenbare Voraussetzung.
 * @nicht-modelliert 20002351/p3/abs1: Dokumentations- und Auskunftspflicht gegenüber Berechtigten, ohne Zahl.
@@ -194,7 +195,7 @@ example : aufzubewahrenW ⟨2015, 3, 10⟩ ⟨2015, 6, 20⟩ ⟨2018, 5, 24⟩ =
 
 /-- Die Befähigung nach § 84 Abs 1 und 2. -/
 structure Gewerblich where
-  /-- § 84 Abs 1 Z 1: Befähigungsprüfung nach dem 1. 10. 1986. -/
+  /-- § 84 Abs 1 Z 1: Befähigungsprüfung nach dem 1. 10. 1986 und bis zum Inkrafttreten des Gesetzes. -/
   pruefungNach1986 : Bool
   /-- § 84 Abs 1 Z 2 und Abs 2 Z 1: Jahre selbständiger, rechtmäßiger Ausübung vor dem 1. 4. 2003 (VwGH 2005/11/0002). -/
   jahreAusuebung : Nat
@@ -397,17 +398,20 @@ example : spezialUmfangGenug ⟨2026, 12, 30⟩ .elektro 80 60 = ja ∧ spezialU
 @key 20002351/p70/abs3
 @key 20002351/p70a/abs3
 
-§ 68 Abs 1: nur medizinische Masseure und Heilmasseure (`masseur`). Abs 3: Beginn frühestens nach Modul A (bzw. dessen Inhalten), Praxis erst nach der Theorie. Vor der gelesenen Fassung `offen`. -/
-def spezialBeginnZulaessig (stichtag : Datum) (s : Spezial) (masseur modulA praxis theorieAbsolviert : Bool) : Wertung :=
+§ 68 Abs 1: medizinische Masseure und Heilmasseure (`masseur`) können die Ausbildung absolvieren. Abs 3 der §§ 69, 70, 70a: Beginn frühestens nach Modul A (bzw. dessen Inhalten), Praxis erst nach der Theorie. Abs 3 nennt auch die in einem durchgeführte Ausbildung zum medizinischen Masseur (`inEinem`): Wer darin steht, ist noch kein Masseur, § 68 Abs 1 nennt ihn nicht; dort `offen`. Vor der gelesenen Fassung `offen`. -/
+def spezialBeginnZulaessig (stichtag : Datum) (s : Spezial) (masseur inEinem modulA praxis theorieAbsolviert : Bool) : Wertung :=
   if Datum.lt stichtag (ausbildungFassungAb s) then offen
-  else ofBool (masseur && modulA && (!praxis || theorieAbsolviert))
+  else if modulA && (!praxis || theorieAbsolviert) then
+    (if masseur then ja else if inEinem then offen else nein)
+  else nein
 
-example : spezialBeginnZulaessig ⟨2026, 12, 30⟩ .hydro true true false false = ja ∧
-    spezialBeginnZulaessig ⟨2026, 12, 30⟩ .hydro false true false false = nein ∧
-    spezialBeginnZulaessig ⟨2026, 12, 30⟩ .hydro true false false false = nein ∧
-    spezialBeginnZulaessig ⟨2026, 12, 30⟩ .elektro true true true false = nein ∧
-    spezialBeginnZulaessig ⟨2026, 12, 30⟩ .elektro true true true true = ja ∧
-    spezialBeginnZulaessig ⟨2015, 8, 31⟩ .basismobilisation true true false false = offen := by decide
+example : spezialBeginnZulaessig ⟨2026, 12, 30⟩ .hydro true false true false false = ja ∧
+    spezialBeginnZulaessig ⟨2026, 12, 30⟩ .hydro false false true false false = nein ∧
+    spezialBeginnZulaessig ⟨2026, 12, 30⟩ .hydro false true true false false = offen ∧
+    spezialBeginnZulaessig ⟨2026, 12, 30⟩ .hydro true false false false false = nein ∧
+    spezialBeginnZulaessig ⟨2026, 12, 30⟩ .elektro true false true true false = nein ∧
+    spezialBeginnZulaessig ⟨2026, 12, 30⟩ .elektro true false true true true = ja ∧
+    spezialBeginnZulaessig ⟨2015, 8, 31⟩ .basismobilisation true false true false false = offen := by decide
 
 /-- Die Nachweise nach § 62 Abs 1 bis 2a sowie §§ 80 Abs 2 und 85 Abs 2 und 3. -/
 structure Spezialist where
@@ -433,6 +437,9 @@ structure Spezialist where
   erblindet : Bool
   /-- § 67 Abs 1 und 5: die Berechtigung zur Spezialqualifikation ist entzogen. -/
   entzogen : Bool
+  /-- § 63 Abs 2: Für diese Spezialqualifikation ist mit Bescheid ein partieller Zugang gewährt (Personen ohne Qualifikation als
+  Masseur). -/
+  partiellerZugang : Bool
 
 /-- Inkrafttreten der gelesenen Fassung des § 62 (`NOR40168334`). -/
 def spezialFassungAb : Datum := ⟨2015, 9, 1⟩
@@ -449,7 +456,8 @@ def nachPara62 (s : Spezial) (p : Spezialist) : Wertung :=
 /-- Übergangswege: § 80 Abs 2 (nur Hydro- und Balneotherapie), § 85 Abs 2 und 3 („im Rahmen einer Berufsausübung als
 medizinischer Masseur“; Hydro- und Balneotherapie und Elektrotherapie), § 81 Abs 1 und 3 (Elektrotherapie nach bestandener
 Prüfung; Lesart: Abs 3 nennt das Zeugnis mit Zusatzbezeichnung, die Berechtigung folgt aus Abs 5 „vor Absolvierung der
-Prüfung“). -/
+Prüfung“). `heilbademeister` umfasst auch, wer eine beim Inkrafttreten laufende Ausbildung danach abgeschlossen hat (§ 82a
+Abs 2: §§ 80 bis 82 sind anzuwenden). -/
 def uebergangsWeg (s : Spezial) (p : Spezialist) : Bool :=
   (s == .hydro && p.heilbademeister) || (s != .basismobilisation && p.diplomierteFachkraft && p.medMasseur) ||
     (s == .elektro && p.heilbademeister && p.pruefung81)
@@ -464,12 +472,15 @@ def uebergangsWeg (s : Spezial) (p : Spezialist) : Bool :=
 @key 20002351/p67/abs5
 
 Berechtigung zur berufsmäßigen Durchführung am `stichtag`. Nach einer Entziehung `nein`; bei Erblindung ohne Entziehung `offen`
-(§ 67 Abs 1 verlangt einen Akt der Behörde). Die Übergangswege setzen nur die frühere Berechtigung voraus. -/
+(§ 67 Abs 1 verlangt einen Akt der Behörde). Die Übergangswege setzen nur die frühere Berechtigung voraus. Der partielle Zugang
+(§ 63 Abs 2, seit 18. 1. 2016) ist der Bescheid als Eingabe; wie dann durchzuführen ist, sagt `spezialDurchfuehrung` nicht (`none`). -/
 def spezialW (stichtag : Datum) (s : Spezial) (p : Spezialist) : Wertung :=
   if Datum.lt stichtag spezialFassungAb then offen
   else if p.entzogen then nein
   else
-    let w := oder (ofBool (uebergangsWeg s p)) (nachPara62 s p)
+    let w := oder (ofBool (uebergangsWeg s p))
+      (oder (nachPara62 s p)
+        (if p.partiellerZugang then (if Datum.lt stichtag ⟨2016, 1, 18⟩ then offen else ja) else nein))
     if p.erblindet then (if w = nein then nein else offen) else w
 
 /-- Wie eine Spezialqualifikation durchzuführen ist. -/
@@ -492,7 +503,7 @@ def durchfuehrung (stichtag : Datum) (s : Spezial) (p : Spezialist) (aerztlicheA
 
 def musterSpezialist : Spezialist :=
   { medMasseur := true, heilmasseur := false, nachweis := true, physiotherapie := false, fachdienst := false,
-    kenntnisse := nein, heilbademeister := false, diplomierteFachkraft := false, pruefung81 := false, erblindet := false, entzogen := false }
+    kenntnisse := nein, heilbademeister := false, diplomierteFachkraft := false, pruefung81 := false, erblindet := false, entzogen := false, partiellerZugang := false }
 
 example : spezialW ⟨2026, 12, 30⟩ .elektro musterSpezialist = ja ∧
     spezialW ⟨2015, 8, 31⟩ .elektro musterSpezialist = offen ∧
@@ -542,8 +553,9 @@ def lehraufgabenUebergangEnde : Datum := ⟨2005, 12, 31⟩
 /-- @key 20002351/p81/abs1
 @key 20002351/p81/abs5
 @key 20002351/p89/abs1
+@key 20002351/p82a/abs2
 
-§ 81 Abs 5: Elektrotherapie vor der Prüfung ausüben. Vor dem 1. 4. 2003 `offen`; nach dem 31. 12. 2006 `nein`. -/
+§ 81 Abs 5: Elektrotherapie vor der Prüfung ausüben (`heilbademeister` samt Absolventen nach § 82a Abs 2). Vor dem 1. 4. 2003 `offen`; nach dem 31. 12. 2006 `nein`. -/
 def elektroOhnePruefungW (stichtag : Datum) (heilbademeister : Bool) : Wertung :=
   if Datum.lt stichtag ⟨2003, 4, 1⟩ then offen
   else ofBool (heilbademeister && Datum.le stichtag elektroUebergangEnde)
@@ -797,7 +809,7 @@ example : beginnDienstleistungW ⟨2027, 3, 1⟩ ⟨2027, 3, 2⟩ .positiv = ja 
     beginnDienstleistungW ⟨2016, 1, 1⟩ ⟨2016, 1, 17⟩ .positiv = offen := by decide +kernel
 
 /-- Zwei Beispieltage zur vollständigen Meldung am 1. 3. 2027 ohne Entscheidung: nach beiden Fristen `ja`, nach zwei Wochen `nein`. -/
-theorem beginn_ohne_entscheidung_nach_zwei_monaten :
+theorem beginn_ohne_entscheidung_beispieltage :
     beginnDienstleistungW ⟨2027, 3, 1⟩ ⟨2027, 6, 1⟩ .keine = ja ∧
     beginnDienstleistungW ⟨2027, 3, 1⟩ ⟨2027, 3, 15⟩ .keine = nein := by decide +kernel
 
@@ -833,7 +845,7 @@ example : hoechststrafe ⟨2026, 12, 30⟩ nein .ohneBerechtigung = some 500000 
     hoechststrafe ⟨2016, 2, 26⟩ nein .verordnung = none ∧
     hoechststrafe ⟨2016, 2, 27⟩ nein .pflichtverletzung = some 500000 := by decide
 
-/-- Alle Taten des § 78 haben denselben Höchstbetrag. -/
+/-- Ausgewiesen (`rfl`, die Funktion liest die Tat nicht): Alle Taten des § 78 haben denselben Höchstbetrag. -/
 theorem alle_taten_gleicher_rahmen_mmhmg (d : Datum) (g : Wertung) (t u : Tat) : hoechststrafe d g t = hoechststrafe d g u := rfl
 
 example : hoechststrafe ⟨2026, 12, 30⟩ nein .verordnung = hoechststrafe ⟨2026, 12, 30⟩ nein .berufsbezeichnung :=

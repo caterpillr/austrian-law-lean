@@ -62,6 +62,8 @@ die beiden VfGH-Beschlüsse (G 76/2021, G 325/2021) wurden nicht gelesen.
 * @nicht-modelliert 20007997/p16/abs7: Begriff Anpassungslehrgang.
 * @nicht-modelliert 20007997/p16/abs8: Begriff Eignungsprüfung.
 * @nicht-modelliert 20007997/p16/abs9: Verordnungsermächtigung.
+* § 26g Abs 4 (Tätigkeiten im Dienstverhältnis unter Anleitung und Aufsicht).
+* § 16 Abs 5: die Anwendung des § 6 Dienstleistungsgesetz.
 * @nicht-modelliert 20007997/p16/abs12: Zusammenarbeit und Amtshilfe der Behörden.
 * @nicht-modelliert 20007997/p26f/abs3: Orte der Ausbildung (Schulen, Sonderausbildungen), Bewilligung ist Voraussetzung.
 * @nicht-modelliert 20007997/p26f/abs5: Überprüfung und Rücknahme der Bewilligung nach angemessener Frist (Ermessen).
@@ -181,7 +183,8 @@ example : imiFristLaeuftW true ⟨2027, 3, 2⟩ ⟨2027, 3, 5⟩ = ja ∧ imiFri
 /-- @key 20007997/p26f/abs2
 
 § 26f Abs 2: Auszubildende dürfen in der praktischen Ausbildung nach Anordnung und unter Anleitung und Aufsicht tätig sein;
-`ja` heißt, dass Abs 2 nicht entgegensteht. Vor dem 1. 7. 2022 `offen`. -/
+`ja` heißt, dass Abs 2 nicht entgegensteht; der weitere Weg im Dienstverhältnis (§ 26g Abs 4) ist nicht geprüft. Vor dem 1. 7. 2022
+`offen`. -/
 def otaAuszubildendeNichtEntgegen (stichtag : Datum) (praktischeAusbildung anordnung anleitungUndAufsicht : Bool) : Wertung :=
   if Datum.lt stichtag ⟨2022, 7, 1⟩ then offen else ofBool (praktischeAusbildung && anordnung && anleitungUndAufsicht)
 
@@ -260,9 +263,9 @@ def gipsAntragsEnde (p : Gips) : Datum := if p.nach35b then ⟨2015, 6, 30⟩ el
 @key 20007997/p36/abs3
 
 Konnte am `stichtag` noch eine Bestätigung beantragt werden? Vor dem 1. 1. 2013 `offen`; der Weg des Abs 1a (`nach35b`) vor
-dem 25. 4. 2014 (Beginn der gelesenen Fassung `NOR40161785`) `offen`. -/
+dem 25. 4. 2014 (Beginn der gelesenen Fassung `NOR40161785`) `offen`, wenn nicht schon der erste Weg besteht. -/
 def gipsAntragW (stichtag : Datum) (p : Gips) : Wertung :=
-  if Datum.lt stichtag ⟨2013, 1, 1⟩ ∨ (p.nach35b = true ∧ Datum.lt stichtag ⟨2014, 4, 25⟩) then offen
+  if Datum.lt stichtag ⟨2013, 1, 1⟩ ∨ (p.nach35b = true ∧ p.operationsgehilfeOderPflege = false ∧ Datum.lt stichtag ⟨2014, 4, 25⟩) then offen
   else ofBool (gipsVoraussetzungen p && Datum.le stichtag (gipsAntragsEnde p))
 
 def musterGips : Gips := { operationsgehilfeOderPflege := true, nach35b := false, monateGips := 36 }
@@ -270,7 +273,8 @@ def musterGips : Gips := { operationsgehilfeOderPflege := true, nach35b := false
 example : gipsAntragW ⟨2014, 12, 31⟩ musterGips = ja ∧ gipsAntragW ⟨2015, 1, 1⟩ musterGips = nein ∧
     gipsAntragW ⟨2014, 12, 31⟩ { musterGips with monateGips := 35 } = nein ∧
     gipsAntragW ⟨2012, 12, 31⟩ musterGips = offen ∧
-    gipsAntragW ⟨2014, 4, 24⟩ { musterGips with nach35b := true } = offen ∧
+    gipsAntragW ⟨2014, 4, 24⟩ { musterGips with operationsgehilfeOderPflege := false, nach35b := true } = offen ∧
+    gipsAntragW ⟨2014, 4, 24⟩ { musterGips with nach35b := true } = ja ∧
     gipsAntragW ⟨2015, 6, 30⟩ { musterGips with operationsgehilfeOderPflege := false, nach35b := true } = ja ∧
     gipsAntragW ⟨2015, 7, 1⟩ { musterGips with nach35b := true } = nein := by decide +kernel
 
@@ -437,14 +441,14 @@ example : hoechststrafe ⟨2026, 12, 30⟩ nein .ohneBerechtigung false = some 5
     hoechststrafe ⟨2024, 12, 31⟩ nein .berufsbezeichnung false = none ∧
     hoechststrafe ⟨2025, 1, 1⟩ nein .pflichtverletzung false = some 500000 := by decide
 
-/-- Der Versuch hat denselben Strafrahmen wie die vollendete Tat. -/
+/-- Ausgewiesen (`rfl`): Der Versuch hat denselben Strafrahmen wie die vollendete Tat. -/
 theorem versuch_gleicher_rahmen_mab (d : Datum) (g : Wertung) (t : Tat) :
     hoechststrafe d g t true = hoechststrafe d g t false := rfl
 
 example : hoechststrafe ⟨2026, 12, 30⟩ nein .heranziehen true = hoechststrafe ⟨2026, 12, 30⟩ nein .heranziehen false :=
   versuch_gleicher_rahmen_mab _ _ _
 
-/-- Alle Taten des § 41 haben denselben Höchstbetrag. -/
+/-- Ausgewiesen (`rfl`): Alle Taten des § 41 haben denselben Höchstbetrag. -/
 theorem alle_taten_gleicher_rahmen_mab (d : Datum) (g : Wertung) (t u : Tat) (v : Bool) :
     hoechststrafe d g t v = hoechststrafe d g u v := rfl
 
