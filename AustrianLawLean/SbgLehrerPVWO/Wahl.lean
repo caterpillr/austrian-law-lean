@@ -9,16 +9,17 @@ Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, Salzburger Landeslehrer-Personalvertretungs-Wahlordnung (Gesetzesnummer 10000153), geltende Fassung am 30. Dezember 2026.
 Abgerufen über den Zwischenspeicher des Projekts (Sammelabruf der Gruppe, 29. Dezember 2026). Dokumentnummern der modellierten Paragraphen:
-§ 2 (`LSB40006277`, seit 26. 10. 2004), § 8 (`LSB40006280`, seit 26. 10. 2004), § 11 (`LSB12001818`, seit 12. 11. 1975), § 25 (`LSB12001832`, seit 12. 11. 1975
-dieser Fassung), § 45 (`LSB12001852`, seit 23. 9. 1967).
+§ 2 (`LSB40006277`, seit 26. 10. 2004), § 8 (`LSB40006280`, seit 26. 10. 2004), § 11 (`LSB12001818`, seit 12. 11. 1975), § 25 (`LSB12001832`, seit
+12. 11. 1975), § 45 (`LSB12001852`, seit 23. 9. 1967).
 
 ## Geltungsbeginn
 
-* **§ 2 und § 8** gelten in der Fassung ab 26. Oktober 2004. Die frühere Fassung (bis 25. Oktober 2004) ist nicht
-  abgeglichen. Die Funktionen unten rechnen deshalb nur für Wahlen nach diesem Tag.
-* **Die Änderungen ab 1. Jänner 2027** (LGBl. Nr. 110/2026) betreffen § 6 Abs 2, § 7 Abs 1, § 9 Abs 1
-  und § 33 Abs 2 und sind hier **nicht** modelliert. Diese Paragraphen fehlen in diesem Modul; die übrigen Paragraphen ändern sich dort nicht.
-* **§ 25 und § 45** haben keine abweichende frühere Fassung im Text (§ 25 seit 1975, § 45 seit 1967).
+* **§ 2 und § 8** gelten in der Fassung ab 26. Oktober 2004. Die frühere Fassung (bis 25. Oktober 2004) ist nicht abgeglichen: Vor diesem Tag geben
+  `wahlausschussGroesse` (`none`) und `monatsfristErfuellt` (`offen`) nichts aus.
+* **Die Änderungen ab 1. Jänner 2027** (LGBl. Nr. 110/2026) betreffen § 6 Abs 2, § 7 Abs 1, § 9 Abs 1 und § 33 Abs 2 und sind hier **nicht** modelliert.
+  Diese Paragraphen fehlen in diesem Modul; die übrigen Paragraphen ändern sich dort nicht.
+* **§ 25** gilt in der Fassung seit 12. November 1975 (§ 47 Abs 1 nennt die Novelle LGBl. 96/1975). Eine ältere Fassung ist im Index nicht gelistet und nicht
+  geprüft. **§ 45** steht im Index seit 1967 unverändert.
 
 ## Zitate
 
@@ -39,15 +40,16 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Die Lesarten
 
-* **Lesart Monat (§ 8 Abs 1):** „einen Monat“ wird mit `Datum.plusMonate` gezählt: Ein Dienstbeginn am 31. Jänner endet die Monatsfrist am 28. Februar (Klemmregel).
-  Der Text sagt nichts über den Monatsletzten; die Klemmregel ist eine Lesart.
+* **Lesart Monat (§ 8 Abs 1):** „einen Monat“ wird mit `Datum.plusMonate` gezählt. Hat der Zielmonat den Tag des Dienstbeginns nicht (31. Jänner, Februar),
+  ist der letzte Tag des Zielmonats (28. Februar) `offen`: ob die Frist an diesem Tag schon erfüllt ist, sagt der Text nicht.
 * **Lesart Wahlausschuss (§ 2):** Die Zahl der Landeslehrer ist eine Eingabe (Stichtag nicht im Text). Unter 20 Landeslehrern nennt der Text keine Zahl:
   das Ergebnis ist `none` (nicht geregelt), nie 0.
 * **Lesart Wahlzahl (§ 25):** Die ‚Ermittlung der Wahlzahl als n-te größte der Quotienten `v/k`‘ ist die übliche Lesart des Textes
-  („die drittgrößte … der angeschriebenen Zahlen“). Der Text lässt die Wahlzahl in Dezimalzahlen zu, wir rechnen exakt mit einem Bruch `p/q`.
+  („die drittgrößte … der angeschriebenen Zahlen“). Der Text verlangt Dezimalzahlen; wir rechnen exakt mit einem Bruch `p/q` (Stellenzahl ungeregelt: eine Lesart).
   Bei Gleichstand an der Wahlzahl zählen die Mandate über den Sitzen hinaus; das Los entscheidet nach dem Text, es ist nicht modelliert.
-* **Äquivalenz Fristende (§ 45 Abs 3 und 4):** Die Regel `art5` mit dem Karfreitag als freiem Tag rechnet dieselben Tage wie § 45 Abs 4 (Sonntag,
-  Feiertag, Samstag, Karfreitag). Der Feiertagskalender ist der des § 7 Abs 2 ARG (`argKalender`); für Landesfeiertage gibt es keinen Unterschied.
+* **Gleichheit Fristende (§ 45 Abs 4):** Die Regel `art5` mit dem Karfreitag als freiem Tag rechnet dieselben Tage wie § 45 Abs 4 (Sonntag, Feiertag,
+  Samstag, Karfreitag). Das ist an den Beispielen nachgerechnet, nicht allgemein bewiesen. Die Feiertage sind die des § 7 Abs 2 ARG (`argKalender`);
+  ob Landesfeiertage hinzukommen, ist eine Lesart und nicht geprüft. § 45 Abs 3 (Beginn und Lauf) ist ohne Wirkung, weil nur das Ende gerechnet wird.
 
 ## Rechtsprechung
 
@@ -59,28 +61,30 @@ Einzelne Paragraphen wurden nicht einzeln abgefragt. Ohne Judikatur ist jede Les
 * **Der Wahlausschuss hat immer eine ungerade Zahl von Mitgliedern** (3, 5 oder 7; `wahlausschuss_ungerade`). Unter 20 Landeslehrern ist die Größe nicht geregelt.
 * **Die Monatsfrist des § 8 Abs 1 wird am Tag der Ausschreibung geprüft, nicht am Wahltag.** Wer am Tag der Ausschreibung schon einen Monat im Dienststand
   ist, erfüllt sie (`sbg_monatsfrist_grenze`). Ob er wahlberechtigt ist, entscheidet außerdem § 15 BPVG; das ist nicht geprüft.
-* **§ 11 Abs 3 ist eine notwendige Bedingung für die Verweigerung.** Ein Grund zur Verweigerung macht die Verweigerung nicht zur Pflicht; ohne Grund darf
-  der Ausschuss nicht verweigern (`verweigerung_ohne_grund`). Die Gründe sind Tatfragen und werden als Wertungen eingegeben.
-* **Die Wahlzahl ist eine Bruchzahl, und bei Gleichstand überschreiten die Mandate die Sitzzahl** (`gleichstand_beispiel`: 4 Mandate für 3 Sitze). Dann
-  entscheidet das Los, das nicht modelliert ist.
+* **§ 11 Abs 3 ist eine notwendige Bedingung für die Verweigerung.** `verweigerungNichtAusgeschlossen` sagt nur, dass diese Vorschrift nicht entgegensteht;
+  ohne Grund ist die Verweigerung ausgeschlossen (`verweigerung_ohne_grund`). Die Mängelbehebung nach § 11 Abs 1 (drei Arbeitstage) ist eine weitere
+  Bedingung und nicht geprüft.
+* **Die Wahlzahl ist eine Bruchzahl. Bei Gleichstand können die Mandate die Sitzzahl überschreiten** (`gleichstand_beispiel`: 4 Mandate für 3 Sitze).
+  Dann entscheidet das Los, das nicht modelliert ist.
 * **Trifft das rechnerische Ende einer Frist den Karfreitag, verschiebt sich das Ende über Ostermontag bis zum nächsten Arbeitstag** (`fristende_karfreitag_2027`:
   26. März 2027 wird 30. März 2027).
 
 ## Nicht modelliert
 
 * § 2, Schwelle unter 20 Landeslehrern: `none`, nicht geregelt (Befund oben). Stichtag vor 2004: `none` (Geltungsbeginn).
-* § 3, § 3a, § 4 bis § 7, § 9 bis § 10: Bildung und Besetzung der Wahlausschüsse, Sprengel, Wählerliste, Einwendungen, Wahlvorschläge
-  (Mängelbehebung in drei Arbeitstagen, § 11 Abs 1, und Entscheidungsfrist, § 11 Abs 2: Fristen, nicht als eigene Funktion modelliert).
-* § 6 und § 7 und § 9 Abs 1 und § 33 Abs 2: Änderungen ab 1. Jänner 2027 (siehe Geltungsbeginn).
-* § 11 Abs 4 und 5, § 12 (Briefwahl, zwei Arbeitstage nach Antrag), § 16 bis § 24 (Stimmzettel, Stimmabgabe, Auszählung), § 26 bis § 29
-  (Zuteilung an Bewerber, Wahlanfechtung), § 30 bis § 44 (Zentralausschuss, Vertrauenspersonen, Farben der Stimmzettel): Verfahren, keine Rechtsfolge
-  mit Zahl, Frist oder Schwelle für die Auswertung.
-* § 25 Abs 1 lit c, das Los bei Gleichstand: nicht modelliert (der Ausgang des Loses ist kein Teil des Textes, nur seine Form).
-* § 45 Abs 1, 2, 5: Berechnung nach Wochen und das Postlaufen werden nicht gerechnet; die Funktion `fristende` rechnet nach Tagen.
-* § 15 BPVG (Wahlrecht selbst) und § 16, § 20 BPVG (Wahlausschuss und Einreichungsfrist): fremdes Recht, als Eingabe gelassen.
+* § 3 (Sitzverteilung im Wahlausschuss nach Ermittlungszahl mit zwei Dezimalstellen und Restquotienten), § 3a (Sprengelkommission, drei Mitglieder),
+  § 4 (erste Sitzung binnen zwei Arbeitstagen), § 5 bis § 7, § 9 (Einwendungen; Beschwerde binnen drei Arbeitstagen und sechs Wochen, Abs 3), § 10.
+* § 6 (Fristen für Ausschreibung und Wahlkundmachung), § 7 und § 9 Abs 1 und § 33 Abs 2: Änderungen ab 1. Jänner 2027 (siehe Geltungsbeginn).
+* § 11 Abs 1 und 2 (Mängelbehebung und Entscheidung je binnen drei Arbeitstagen), Abs 4 und 5 (Zurückziehung bis zum zehnten Tag vor dem Wahltag).
+* § 12 (Briefwahl; Entscheidung binnen zwei Arbeitstagen, Abs 2), § 16 (Reserve von höchstens 50 v. H., Abs 3), § 16 bis § 24 (Stimmzettel, Stimmabgabe,
+  Auszählung), § 26 Abs 2 (Erklärung binnen einer Woche), § 29 (Anfechtung), § 32 (Zentralwahlausschuss, fünf Mitglieder), § 34 (Mitteilung acht Tage
+  bis zur Wahl), § 36 bis § 44 (Zentralausschuss, Vertrauenspersonen, Farben der Stimmzettel), § 46 Abs 1 (Bestellung acht Wochen bis zur Wahl).
+* § 25 Abs 1 lit c, das Los bei Gleichstand: nicht modelliert.
+* § 45 Abs 1 und 2 (Fristen nach Wochen; Beginn), Abs 5 (Postlauf), Abs 6 (Definition „Arbeitstage“: nur mittelbar im Modell).
+* § 15 BPVG (Wahlrecht selbst), § 16 und § 20 BPVG (Wahlausschuss, Einreichungsfrist, Unterschriftenzahl): fremdes Recht, als Eingabe gelassen.
 -/
 
--- Modultabelle: §§ 2, 8 Abs 1, 11 Abs 3, 25, 45 Salzburger Landeslehrer-Personalvertretungs-Wahlordnung (Wahlausschuss, Monatsfrist, Zulassung, Wahlzahl, Fristende) | `wahlausschussGroesse`, `monatsfristErfuellt`, `verweigerungZulaessig`, `istWahlzahl`, `mandate`, `fristende`
+-- Modultabelle: §§ 2, 8 Abs 1, 11 Abs 3, 25, 45 Abs 4 Salzburger Landeslehrer-Personalvertretungs-Wahlordnung (Wahlausschuss, Monatsfrist, Zulassung, Wahlzahl, Fristende) | `wahlausschuss_grenzen`, `sbg_monatsfrist_grenze`, `verweigerung_ein_grund`, `wahlzahl_beispiel`, `sbg_fristende_beispiele`
 
 namespace AustrianLawLean.SbgLehrerPVWO.Wahl
 
@@ -124,21 +128,27 @@ theorem wahlausschuss_ungerade (stichtag : Datum) (n m : Nat) (h : wahlausschuss
 /-! ## § 8 Abs 1: Monatsfrist am Tag der Ausschreibung -/
 
 /-- Erfüllt ein Landeslehrer die Monatsfrist des § 8 Abs 1 am Tag der Wahlausschreibung? `ja`, wenn er am Tag der Ausschreibung seit dem Beginn des
-    Dienststandes mindestens einen Monat Landeslehrer ist (`Datum.plusMonate`, Lesart der Klemmregel); `nein`, wenn nicht; `offen` für eine Ausschreibung
-    vor der Fassung von 2004 (nicht verglichen). Nur diese Frist: das Wahlrecht nach § 15 BPVG ist nicht geprüft. -/
+    Dienststandes mindestens einen Monat Landeslehrer ist (`Datum.plusMonate`); `nein`, wenn nicht. Hat der Zielmonat den Tag des Dienstbeginns nicht
+    (Klemmung: 31. Jänner → 28. Februar), ist der Klemmtag selbst `offen` und der Tag danach `ja` (Lesart: die Frist endet am Klemmtag oder erst am Tag
+    danach). `offen` auch für eine Ausschreibung vor der Fassung von 2004. Nur diese Frist: das Wahlrecht nach § 15 BPVG ist nicht geprüft. -/
 def monatsfristErfuellt (dienststandBeginn ausschreibung : Datum) : Wertung :=
+  let frueh := dienststandBeginn.plusMonate 1
+  let spaet := if frueh.tag < dienststandBeginn.tag then frueh.folgetag else frueh
   if Datum.lt ausschreibung fassungSeit2004 then .offen
-  else if Datum.le (dienststandBeginn.plusMonate 1) ausschreibung then .ja else .nein
+  else if Datum.le spaet ausschreibung then .ja
+  else if Datum.le frueh ausschreibung then .offen
+  else .nein
 
 /-- Die Grenze der Monatsfrist: einen Monat nach dem 1. März 2026 ist der 1. April 2026 (ja); am Tag davor noch nicht (nein). -/
 theorem sbg_monatsfrist_grenze :
     monatsfristErfuellt ⟨2026, 3, 1⟩ ⟨2026, 4, 1⟩ = .ja ∧ monatsfristErfuellt ⟨2026, 3, 1⟩ ⟨2026, 3, 31⟩ = .nein := by
   decide
 
-/-- Die Klemmregel der Lesart: ein Dienstbeginn am 31. Jänner 2026 endet die Monatsfrist am 28. Februar (nicht am 31. Februar). Am 27. Februar ist
-    die Frist noch nicht erfüllt, am 28. Februar schon. -/
+/-- Die Klemmung: ein Dienstbeginn am 31. Jänner 2026 hat am 28. Februar einen Monat nicht sicher vollendet (`offen`); am 27. Februar ist die Frist
+    nicht erfüllt, am 1. März erfüllt. -/
 theorem monatsfrist_klemme :
-    monatsfristErfuellt ⟨2026, 1, 31⟩ ⟨2026, 2, 27⟩ = .nein ∧ monatsfristErfuellt ⟨2026, 1, 31⟩ ⟨2026, 2, 28⟩ = .ja := by
+    monatsfristErfuellt ⟨2026, 1, 31⟩ ⟨2026, 2, 27⟩ = .nein ∧ monatsfristErfuellt ⟨2026, 1, 31⟩ ⟨2026, 2, 28⟩ = .offen ∧
+      monatsfristErfuellt ⟨2026, 1, 31⟩ ⟨2026, 3, 1⟩ = .ja := by
   decide
 
 /-- Vor 2004 ist nichts entschieden (`offen`), nicht `nein`. -/
@@ -147,25 +157,25 @@ theorem monatsfrist_vor_2004 : monatsfristErfuellt ⟨2003, 1, 1⟩ ⟨2004, 1, 
 
 /-! ## § 11 Abs 3: Verweigerung der Zulassung nur bei einem Grund -/
 
-/-- Darf der Dienststellenwahlausschuss die Zulassung eines Wahlvorschlages verweigern? § 11 Abs 3 sagt „nur dann … wenn“: Einer der drei Gründe
+/-- Steht § 11 Abs 3 einer Verweigerung der Zulassung eines Wahlvorschlages nicht entgegen? § 11 Abs 3 sagt „nur dann … wenn“: Einer der drei Gründe
     (zu spät eingereicht; zu wenige Unterschriften; kein wählbarer Wahlwerber) ist eine notwendige Bedingung der Verweigerung. Die Gründe sind Tatfragen und
-    werden als Wertungen eingegeben (keine Voreinstellung). `ja`: ein Grund liegt vor, die Verweigerung ist zulässig, nicht geboten. `nein`: kein Grund,
-    keine Verweigerung. `offen`: ohne ein `ja` ist mindestens ein Grund unbekannt. -/
-def verweigerungZulaessig (fristVersaeumt unterschriftenFehlen keinWaehlbarer : Wertung) : Wertung :=
+    werden als Wertungen eingegeben (keine Voreinstellung). `ja`: ein Grund liegt vor, damit ist die Verweigerung nicht ausgeschlossen (nicht geboten; die
+    Mängelbehebung nach § 11 Abs 1 ist nicht geprüft). `nein`: kein Grund, die Zulassung ist geboten. `offen`: ohne ein `ja` ist mindestens ein Grund unbekannt. -/
+def verweigerungNichtAusgeschlossen (fristVersaeumt unterschriftenFehlen keinWaehlbarer : Wertung) : Wertung :=
   Wertung.oder fristVersaeumt (Wertung.oder unterschriftenFehlen keinWaehlbarer)
 
-/-- Ohne jeden Grund darf nicht verweigert werden. -/
-theorem verweigerung_ohne_grund : verweigerungZulaessig .nein .nein .nein = .nein := by
+/-- Ohne jeden Grund ist die Verweigerung ausgeschlossen (Ausweis-Beispiel zur Definition). -/
+theorem verweigerung_ohne_grund : verweigerungNichtAusgeschlossen .nein .nein .nein = .nein := by
   decide
 
-/-- Ein einziger Grund genügt, um die Verweigerung zuzulassen (nicht, um sie zu gebieten). -/
-theorem verweigerung_ein_grund : verweigerungZulaessig .nein .ja .nein = .ja := by
+/-- Ein einziger Grund genügt, damit die Verweigerung nicht ausgeschlossen ist (nicht, um sie zu gebieten; Ausweis-Beispiel). -/
+theorem verweigerung_ein_grund : verweigerungNichtAusgeschlossen .nein .ja .nein = .ja := by
   decide
 
-/-- Ein `ja` gibt es nur mit einem Grund, der `ja` ist: die Verweigerung wird nie ohne Tatbestand bejaht. -/
-theorem verweigerung_ja_braucht_grund (a b c : Wertung) (h : verweigerungZulaessig a b c = .ja) :
+/-- Ein `ja` gibt es nur mit einem Grund, der `ja` ist: die Verweigerung wird nie ohne Tatbestand als zulässig bejaht. -/
+theorem verweigerung_ja_braucht_grund (a b c : Wertung) (h : verweigerungNichtAusgeschlossen a b c = .ja) :
     a = .ja ∨ b = .ja ∨ c = .ja := by
-  cases a <;> cases b <;> cases c <;> simp_all [verweigerungZulaessig, Wertung.oder]
+  cases a <;> cases b <;> cases c <;> simp_all [verweigerungNichtAusgeschlossen, Wertung.oder]
 
 /-! ## § 25: Wahlzahl und Mandate -/
 
@@ -205,9 +215,10 @@ theorem mandate_mono (v w p q : Nat) (h : v ≤ w) : mandate v p q ≤ mandate w
 
 /-! ## § 45 Abs 3 und 4: Fristende -/
 
-/-- Das Ende einer nach Tagen bestimmten Frist nach § 45 Abs 4: fällt der rechnerische letzte Tag auf Sonntag, Feiertag, Samstag oder Karfreitag,
-    endet die Frist am nächsten Tag, der kein solcher ist. Gerechnet wie `Regel.art5` mit dem Karfreitag als freiem Tag (Äquivalenz im Kopf). `none` für
-    Daten aus einem Jahr unter 2000 (die Tageszahl `Datum.toTag` zählt erst von dort). -/
+/-- Das Ende einer Frist nach Tagen (§ 45 Abs 1) nach § 45 Abs 4: fällt der rechnerische letzte Tag auf Sonntag, Feiertag, Samstag oder Karfreitag,
+    endet die Frist am nächsten Tag, der kein solcher ist. Gerechnet wie `Regel.art5` mit dem Karfreitag als freiem Tag (Gleichheit an den Beispielen,
+    im Kopf). Fristen nach Wochen (§ 45 Abs 2) sind nicht gerechnet. `none` für Daten aus einem Jahr unter 2000: die Tageszahl ist dort nicht geprüft
+    (Gate Z2). -/
 def fristende (rechnerisch : Datum) : Option Datum :=
   if rechnerisch.jahr < 2000 then none
   else some (Datum.ofTag (Regel.verschiebe Regel.art5 (argKalender .ja) true rechnerisch.toTag))
