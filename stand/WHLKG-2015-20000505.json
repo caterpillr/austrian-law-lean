@@ -70,6 +70,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-30",
       "dateien": [
+        "AustrianLawLean/WHLKG/Grenzwerte.lean",
         "AustrianLawLean/WHLKG/Heizanlagen.lean"
       ]
     },
@@ -155,6 +156,141 @@
       ],
       "dateien": [
         "AustrianLawLean/WHLKG/Strafen.lean"
+      ]
+    },
+    {
+      "kurz": "WHLKG 2015",
+      "gesetzesnummer": "20000505",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LWI40015393",
+      "hash": "sha256:22e6757f39c7ca9349907f70c04d61fa69318a78d6618db139e295fc07900b4a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/WHLKG/Betreiber.lean"
+      ]
+    },
+    {
+      "kurz": "WHLKG 2015",
+      "gesetzesnummer": "20000505",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "14a",
+      "dokumentnummer": "LWI40018230",
+      "hash": "sha256:bae9d4eedecdcc2090d19573191e511f7800837f7655d61dab7978d44810a839",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/WHLKG/Effizienz.lean"
+      ],
+      "historisch": [
+        "LWI40014756"
+      ]
+    },
+    {
+      "kurz": "WHLKG 2015",
+      "gesetzesnummer": "20000505",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "14b",
+      "dokumentnummer": "LWI40018231",
+      "hash": "sha256:52e8e0d6e8ebfc74316e2b6683ba2f9fcb9135cc809b769dbdfe3451033b69bf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/WHLKG/Effizienz.lean"
+      ],
+      "historisch": [
+        "LWI40014757"
+      ]
+    },
+    {
+      "kurz": "WHLKG 2015",
+      "gesetzesnummer": "20000505",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LWI40010917",
+      "hash": "sha256:398b49712d79957e5aa6054f4de0d6145a970ec23a813cce200eee6bf1dd4dc1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/WHLKG/Grenzwerte.lean"
+      ]
+    },
+    {
+      "kurz": "WHLKG 2015",
+      "gesetzesnummer": "20000505",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LWI40010918",
+      "hash": "sha256:0c5aa4b491c1a7dcfda9fc7e36dcafd99b1bcaa2dfcc39f1effd28cc359a28fd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/WHLKG/Grenzwerte.lean"
+      ]
+    },
+    {
+      "kurz": "WHLKG 2015",
+      "gesetzesnummer": "20000505",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "LWI40010919",
+      "hash": "sha256:a7364f53d753cd9cefcb2faca52ece40651a14987362d7c18bc6002bde4a16f8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/WHLKG/Grenzwerte.lean"
+      ]
+    },
+    {
+      "kurz": "WHLKG 2015",
+      "gesetzesnummer": "20000505",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "18a",
+      "dokumentnummer": "LWI40015394",
+      "hash": "sha256:111976cd03ac9757119ffc481ec11f42632d3533d9575b70a379706bc906555d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/WHLKG/Mittelgross.lean"
+      ],
+      "historisch": [
+        "LWI40013300"
+      ]
+    },
+    {
+      "kurz": "WHLKG 2015",
+      "gesetzesnummer": "20000505",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "20a",
+      "dokumentnummer": "LWI40015395",
+      "hash": "sha256:14fdd259cd690d459440dede8da4b2f4f680b73d73183f449afbee462cf89160",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/WHLKG/Betreiber.lean"
+      ]
+    },
+    {
+      "kurz": "WHLKG 2015",
+      "gesetzesnummer": "20000505",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "22a",
+      "dokumentnummer": "LWI40013302",
+      "hash": "sha256:840c948465d967cdd10129b840b1a0658b3a4e7c02bec20bd28c64eab82c98d1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/WHLKG/Betreiber.lean"
       ]
     }
   ]
