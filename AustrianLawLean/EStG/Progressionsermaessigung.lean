@@ -453,7 +453,7 @@ def ausserordentlichGrund (gestorben : Bool) (erwerbsunfaehig : Wertung) (alterJ
 /-- Abs 5 Schlussteil: Für Veräußerungs- und Übergangsgewinne steht der ermäßigte Steuersatz nur über Antrag
     und nur dann zu, wenn seit der Eröffnung oder dem letzten entgeltlichen Erwerbsvorgang sieben Jahre
     verstrichen sind.
-    @key p37/abs5/s1 -/
+    @key p37/abs5/z3/litb/satz3 -/
 def ermaessigungAbs5Steht (antrag : Bool) (jahreSeitErwerb : Nat) : Bool := antrag && 7 ≤ jahreSeitErwerb
 
 theorem abs5_grenzfaelle :
