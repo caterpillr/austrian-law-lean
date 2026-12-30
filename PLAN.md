@@ -328,6 +328,13 @@ Gesetz, das schon einen Kern hat, Paragraph für Paragraph bis zur Vollständigk
 
 ### Querschnitt (laufend)
 
+- **TODO: Seite „Lehrpläne“ unter „Alltag“ (Haralds Idee, 30. 12. 2026):** Eine Tabelle aller geltenden Lehrpläne: Schulart, Vorschrift
+  mit Link ins RIS, Bund oder Land, Zahl der Anlagen, was davon nachgebaut ist (Rahmen, Stundentafel) und was nur erfasst wird (Lehrstoff).
+  Das RIS führt am 30. 12. 2026 unter „Lehrplan“ im Titel 69 Vorschriften (55 Bund, 14 Länder); 31 stehen in `site/katalog.json`. Schritte:
+  die übrigen 38 (vor allem Religionsunterricht und land- und forstwirtschaftliche Schulen der Länder) nach der Regel in AGENTS.md
+  Abschnitt 1 einstufen, dabei Lehrpläne ohne das Wort im Titel suchen; dann die Tabelle aus `site/katalog.json` und dem Umfang
+  erzeugen, nicht von Hand führen; die Paragrafen am Anfang (Geltung, Schulautonomie, Übergang) als kleine Gruppe formalisieren.
+  Beispiel: Lehrgang für Inklusive Elementarpädagogik (Gesetzesnummer 20000090).
 - **TODO, zurückgestellt: Begriffs-Index (Haralds Idee, 28. 12. 2026):** Eine Seite „Begriffe von A bis Z“ unter „Alltag“ für seltene,
   sprechende Fachwörter, die über mehrere kleine Gesetze verstreut sind (Beispiel: Dampfkessel), je Wort mit Links zu den Gesetzen.
   Kandidaten automatisch finden: Wörter, die insgesamt selten sind, aber in etwa zwei bis sechs Gesetzen vorkommen. Danach von Hand
@@ -527,12 +534,11 @@ Gesetz, das schon einen Kern hat, Paragraph für Paragraph bis zur Vollständigk
     Ortsüblichkeit ist eine Wertung. Passt zu „Bäume am eigenen Grund“.
 
   **K. Selbstständig**
-  - [ ] Brauche ich eine Gewerbeberechtigung, und welche? §§ 3, 94, 339 bis 341 GewO (`GewO.Ausnahmen3`, `Befaehigung17`,
-    `Anmeldung339`). Module vorhanden; § 2 (was nicht unter die Gewerbeordnung fällt) beim Bau prüfen.
-  - [ ] Kleinunternehmer: Muss ich Umsatzsteuer verrechnen, lohnt der Verzicht? § 6 UStG (`UStG.Kleinunternehmer.befreit`).
-    Module vorhanden für die Befreiung; die Einkommensteuer-Seite ist eigens zu prüfen.
-  - [ ] Werkstatt oder Gastgarten: Brauche ich eine Betriebsanlagengenehmigung? §§ 74 bis 76a GewO
-    (`GewO.Genehmigungspflicht74`, `Gastgarten76a`). Es fehlt das vereinfachte Verfahren nach § 359b.
+  - [x] Brauche ich eine Gewerbeberechtigung, und welche? §§ 1, 2, 5, 8, 13, 14, 16, 94, 95, 339, 340 GewO (`GewO.DiagrammGewerbe`).
+  - [x] Kleinunternehmer: Muss ich Umsatzsteuer verrechnen, lohnt der Verzicht? §§ 6, 11, 19 und Art 1 UStG (`UStG.DiagrammKleinunternehmer`).
+    Ob sich der Verzicht lohnt, bleibt offen; die Einkommensteuer ist zurückgehalten.
+  - [x] Werkstatt oder Gastgarten: Brauche ich eine Betriebsanlagengenehmigung? §§ 74 bis 81, 359b GewO und 2. Genehmigungsfreistellungsverordnung
+    (`GewO.DiagrammBetriebsanlage`, `Freistellungsverordnung`).
 
   **L. Beschuldigt oder Opfer**
   - [ ] Wann ist meine Vorstrafe getilgt, und muss ich sie angeben? §§ 1 bis 6 TilgG (`TilgG.Tilgungsfrist`). Module vorhanden;

@@ -55,6 +55,9 @@ import AustrianLawLean.MRG.DiagrammUmbau
 import AustrianLawLean.VStG.DiagrammStrafzettel
 import AustrianLawLean.AVG.DiagrammBescheid
 import AustrianLawLean.ZustG.DiagrammHinterlegung
+import AustrianLawLean.GewO.DiagrammGewerbe
+import AustrianLawLean.GewO.DiagrammBetriebsanlage
+import AustrianLawLean.UStG.DiagrammKleinunternehmer
 import AustrianLawLean.EO.DiagrammPfaendung
 import AustrianLawLean.ZPO.DiagrammEinspruch
 import AustrianLawLean.IO.DiagrammPrivatkonkurs
@@ -408,6 +411,22 @@ def beispiele : List (String × Diagramm) :=
     ("ruecktritt-kosten", FAGG.DiagrammRuecktritt.kostenDiagramm),
     ("strafzettel", VStG.DiagrammStrafzettel.zettelDiagramm),
     ("strafverfuegung", VStG.DiagrammStrafzettel.verfuegungDiagramm),
+    ("gewerbe-ueberhaupt", GewO.DiagrammGewerbe.diagramm1),
+    ("gewerbe-ausnahmen", GewO.DiagrammGewerbe.diagramm1b),
+    ("gewerbe-anmelden", GewO.DiagrammGewerbe.diagramm2),
+    ("gewerbe-beginn", GewO.DiagrammGewerbe.diagramm3),
+    ("betrieb-neu", GewO.DiagrammBetriebsanlage.diagramm1),
+    ("betrieb-uebernehmen", GewO.DiagrammBetriebsanlage.diagramm2),
+    ("betrieb-aendern", GewO.DiagrammBetriebsanlage.diagramm2b),
+    ("betrieb-verfahren", GewO.DiagrammBetriebsanlage.diagramm3),
+    ("betrieb-beginn", GewO.DiagrammBetriebsanlage.diagramm4),
+    ("betrieb-gastgarten", GewO.DiagrammBetriebsanlage.diagramm5),
+    ("klein-anfang", UStG.DiagrammKleinunternehmer.diagramm0),
+    ("klein-grenze", UStG.DiagrammKleinunternehmer.diagramm1),
+    ("klein-rechnung", UStG.DiagrammKleinunternehmer.diagramm2),
+    ("klein-bezug", UStG.DiagrammKleinunternehmer.diagramm3),
+    ("klein-waren", UStG.DiagrammKleinunternehmer.diagramm4),
+    ("klein-verzicht", UStG.DiagrammKleinunternehmer.diagramm5),
     ("hinterlegung", ZustG.DiagrammHinterlegung.hinterlegungDiagramm),
     ("zustellung-andere", ZustG.DiagrammHinterlegung.andereDiagramm),
     ("zahlungsbefehl-schreiben", ZPO.DiagrammEinspruch.schreibenDiagramm),

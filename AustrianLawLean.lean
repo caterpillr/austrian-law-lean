@@ -455,6 +455,7 @@ import AustrianLawLean.Alltagsfristen.GebAG
 import AustrianLawLean.Alltagsfristen.GenInsG
 import AustrianLawLean.Alltagsfristen.GenSpaltG
 import AustrianLawLean.Alltagsfristen.GenVG
+import AustrianLawLean.Alltagsfristen.GewO
 import AustrianLawLean.Alltagsfristen.GutsAngG
 import AustrianLawLean.Alltagsfristen.HDG
 import AustrianLawLean.Alltagsfristen.HEG
@@ -3494,6 +3495,8 @@ import AustrianLawLean.GewO.Bestattung101
 import AustrianLawLean.GewO.Bestellungen54
 import AustrianLawLean.GewO.Betriebsstaetten46
 import AustrianLawLean.GewO.Bezeichnung63
+import AustrianLawLean.GewO.DiagrammBetriebsanlage
+import AustrianLawLean.GewO.DiagrammGewerbe
 import AustrianLawLean.GewO.Dienstleistung373a
 import AustrianLawLean.GewO.Endigung85
 import AustrianLawLean.GewO.Entziehung87
@@ -3503,11 +3506,13 @@ import AustrianLawLean.GewO.Feilbieten53
 import AustrianLawLean.GewO.Feststellung346
 import AustrianLawLean.GewO.Fortbetrieb41
 import AustrianLawLean.GewO.FortbetriebDauer42
+import AustrianLawLean.GewO.Freistellungsverordnung
 import AustrianLawLean.GewO.Gastgarten76a
 import AustrianLawLean.GewO.Gastgewerbe111
 import AustrianLawLean.GewO.GefaehrlicheStoffeAnlage5
 import AustrianLawLean.GewO.Geldwaesche365m
 import AustrianLawLean.GewO.GeldwaescheStrafen366b
+import AustrianLawLean.GewO.Geltungsbereich2
 import AustrianLawLean.GewO.Genehmigung77
 import AustrianLawLean.GewO.Genehmigungsbescheid359
 import AustrianLawLean.GewO.Genehmigungspflicht74
@@ -4681,6 +4686,7 @@ import AustrianLawLean.Meldepflichten.ASVG16
 import AustrianLawLean.Meldepflichten.Bauen
 import AustrianLawLean.Meldepflichten.BgldHKG
 import AustrianLawLean.Meldepflichten.BgldJagdG
+import AustrianLawLean.Meldepflichten.GewO
 import AustrianLawLean.Meldepflichten.HeizVSbg
 import AustrianLawLean.Meldepflichten.KHVG
 import AustrianLawLean.Meldepflichten.KrntWegfreiheitG
@@ -6890,6 +6896,7 @@ import AustrianLawLean.UStG.Ausfuhr
 import AustrianLawLean.UStG.Belegformen
 import AustrianLawLean.UStG.Bemessungsaenderung
 import AustrianLawLean.UStG.BinnenmarktUndEinfuhr
+import AustrianLawLean.UStG.DiagrammKleinunternehmer
 import AustrianLawLean.UStG.Differenzbesteuerung
 import AustrianLawLean.UStG.Durchschnittssaetze
 import AustrianLawLean.UStG.EinfuhrVerfahren
