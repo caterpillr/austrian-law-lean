@@ -34,11 +34,127 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-28",
       "historisch": [
-        "LWI40014759"
+        "LWI40014759",
+        "LWI40012105"
       ],
-      "notiz": "nur genannt, nicht modelliert: Fassung seit unbekanntem Zeitpunkt, Vorgänger LWI40014759",
       "dateien": [
-        "AustrianLawLean/WHLKG/Ueberpruefung.lean"
+        "AustrianLawLean/WHLKG/Ueberpruefung.lean",
+        "AustrianLawLean/WHLKG/Inspektion.lean"
+      ]
+    },
+    {
+      "kurz": "WHLKG 2015",
+      "gesetzesnummer": "20000505",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "LWI40012089",
+      "hash": "sha256:a84357bfc0dffa093dd6ff6d092936824249b7f81d26599cb8c9098bcfed407b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "historisch": [
+        "LWI40010922"
+      ],
+      "dateien": [
+        "AustrianLawLean/WHLKG/Heizanlagen.lean"
+      ]
+    },
+    {
+      "kurz": "WHLKG 2015",
+      "gesetzesnummer": "20000505",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "LWI40010923",
+      "hash": "sha256:69a0d6dcb4349011664ce99cc0c103fe46bf7acb4982c78c912ba5678e8ae379",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/WHLKG/Heizanlagen.lean"
+      ]
+    },
+    {
+      "kurz": "WHLKG 2015",
+      "gesetzesnummer": "20000505",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "LWI40012090",
+      "hash": "sha256:6539e0fc2e334689b75bb30b684d4066d060f0bd8c2d6dc7872a93265b151930",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "historisch": [
+        "LWI40010924"
+      ],
+      "dateien": [
+        "AustrianLawLean/WHLKG/Heizanlagen.lean"
+      ]
+    },
+    {
+      "kurz": "WHLKG 2015",
+      "gesetzesnummer": "20000505",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "LWI40012091",
+      "hash": "sha256:4ee033d44ccf9919f1641c6e3982ec5cd4b58d7344d5861ed4f4d64aada58a3e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "historisch": [
+        "LWI40010925"
+      ],
+      "dateien": [
+        "AustrianLawLean/WHLKG/Heizanlagen.lean"
+      ]
+    },
+    {
+      "kurz": "WHLKG 2015",
+      "gesetzesnummer": "20000505",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "LWI40012106",
+      "hash": "sha256:107f367fbcb8d65fffef425e4efe415dc647f808d4867bdc147051710cc91dd0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "historisch": [
+        "LWI40010926"
+      ],
+      "dateien": [
+        "AustrianLawLean/WHLKG/Maengel.lean"
+      ]
+    },
+    {
+      "kurz": "WHLKG 2015",
+      "gesetzesnummer": "20000505",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "LWI40010927",
+      "hash": "sha256:cc7fcc11ba87e9f6a46eb87e6c3e95a79a7c23ccbc782e17e212587a601b84ff",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/WHLKG/Maengel.lean"
+      ]
+    },
+    {
+      "kurz": "WHLKG 2015",
+      "gesetzesnummer": "20000505",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "LWI40018237",
+      "hash": "sha256:ea87a277460764c50810f174b89e81e05e70086970838e28a293899e7af3d83a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "historisch": [
+        "LWI40014762",
+        "LWI40013220",
+        "LWI40012094"
+      ],
+      "dateien": [
+        "AustrianLawLean/WHLKG/Strafen.lean"
       ]
     }
   ]
