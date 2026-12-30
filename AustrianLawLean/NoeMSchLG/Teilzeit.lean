@@ -62,8 +62,8 @@ open AustrianLawLean.NOeVKG.Teilzeit
 
 /-! ## Dauer (§ 15f Abs 3 bis 5)
 
-@nicht-modelliert 20000554/p15f/abs1: günstigere Regelungen bleiben unberührt; welche, ist Sache anderer Vorschriften.
-@nicht-modelliert 20000554/p15f/abs8: Höhe der einmaligen Bezüge, Besoldungsrecht.
+@nicht-modelliert 20000554/p15f@LNO40057644/abs1: günstigere Regelungen bleiben unberührt; welche, ist Sache anderer Vorschriften.
+@nicht-modelliert 20000554/p15f@LNO40057644/abs8: Höhe der einmaligen Bezüge, Besoldungsrecht.
 -/
 
 /-- § 15f Abs 3 bis 5: Bis zum Ablauf welchen Lebensmonates kann die Teilzeit dauern? Mit Karenz 36 Monate, ohne 48; abzüglich der
@@ -72,9 +72,9 @@ Karenz (`ohneKarenzImErstenJahr`) und abzüglich der Monate Karenz über den ers
 `none` für unmögliche Eingaben: mehr als zwölf Monate auf einer Seite, beides zugleich, ohne Karenz eine Abs-5-Angabe, mehr
 Teilzeitmonate des anderen als die Grundfrist.
 
-@key 20000554/p15f/abs3
-@key 20000554/p15f/abs4
-@key 20000554/p15f/abs5 -/
+@key 20000554/p15f@LNO40057644/abs3
+@key 20000554/p15f@LNO40057644/abs4
+@key 20000554/p15f@LNO40057644/abs5 -/
 def dauerBisMonat (karenzGenommen : Bool) (andererTeilzeit ohneKarenzImErstenJahr ueberErstesJahr : Nat) : Option Nat :=
   let basis := if karenzGenommen then 36 else 48
   if basis < andererTeilzeit || 12 < ohneKarenzImErstenJahr || 12 < ueberErstesJahr
@@ -104,7 +104,7 @@ theorem teilzeitEndeMit_ohne_anrechnung (geburt : Datum) (k : Bool) :
 
 /-- § 15f Abs 2: Die Herabsetzung um mindestens zwei Fünftel ist `Mutterschutz.herabsetzungReicht`.
 
-@key 20000554/p15f/abs2 -/
+@key 20000554/p15f@LNO40057644/abs2 -/
 def teilzeitAusmassReicht (herabsetzung normalzeit : Nat) : Bool := Mutterschutz.herabsetzungReicht herabsetzung normalzeit
 
 example : teilzeitAusmassReicht 16 40 = true ∧ teilzeitAusmassReicht 15 40 = false := by decide +kernel
@@ -115,7 +115,7 @@ example : teilzeitAusmassReicht 16 40 = true ∧ teilzeitAusmassReicht 15 40 = f
 dauern. Die Liste sind die Teile der Mutter in ganzen Monaten. Ein Teil: entscheidet die Mindestdauer. Zwei Teile der Mutter:
 `offen` (Lesart zu den zwei Monaten: je Teil; ob ‚einmal geteilt‘ auch Mutter, Vater, Mutter meint, sagt der Wortlaut nicht); drei und mehr: `nein`.
 
-@key 20000554/p15f/abs6 -/
+@key 20000554/p15f@LNO40057644/abs6 -/
 def teilungTeilzeit (teileMonate : List Nat) : Wertung.Wertung :=
   if teileMonate.isEmpty || teileMonate.any (fun m => m < 2) || 2 < teileMonate.length then .nein
   else if teileMonate.length = 1 then .ja
@@ -130,7 +130,7 @@ example : teilungTeilzeit [2] = .ja ∧ teilungTeilzeit [1] = .nein ∧ teilungT
 Ende) samt dem Nachweis, dass der andere keine Karenz nimmt. Ob und wie ein freier letzter Tag nach hinten rückt, hängt am Rahmen
 `r` (Eingabe): zwischen den Lesarten `offen`. Vor 2000 `offen` (Tageszählung).
 
-@key 20000554/p15f/abs7 -/
+@key 20000554/p15f@LNO40057644/abs7 -/
 def meldungFruehestens (r : Fristende.Regel) (k : Fristende.Fristkalender) (schutzfristEnde tag : Datum)
     (nachweisKeineKarenz : Bool) : Wertung.Wertung :=
   if !nachweisKeineKarenz then .nein
@@ -147,7 +147,7 @@ example : meldungFruehestens .art5 Fristende.kalender2026 ⟨2027, 5, 1⟩ ⟨20
 /-- § 15f Abs 7 Satz 2: Im Anschluss an einen Karenzurlaub oder eine Teilzeit des anderen: spätestens drei Monate vor deren Ende,
 bei einem Karenzurlaub von weniger als drei Monaten (`karenzBeginn` gesetzt) spätestens zwei Monate davor.
 
-@key 20000554/p15f/abs7 -/
+@key 20000554/p15f@LNO40057644/abs7 -/
 def meldungAnschluss (karenzBeginn : Option Datum) (vorherEnde tag : Datum) : Wertung.Wertung :=
   match karenzBeginn with
   | some b => spaetestensMonateVor (if Datum.le (fristEnde b 3) vorherEnde then 3 else 2) vorherEnde tag
@@ -162,7 +162,7 @@ example : meldungAnschluss none ⟨2027, 6, 1⟩ ⟨2027, 3, 1⟩ = .ja ∧ meld
 /-- § 15f Abs 9: Beim Anschluss an eine Karenz oder an eine Teilzeit des anderen beginnt der Schutz mit der Bekanntgabe, frühestens
 vier Monate vor dem Antritt.
 
-@key 20000554/p15f/abs9 -/
+@key 20000554/p15f@LNO40057644/abs9 -/
 def teilzeitschutzBeginnMutter (bekanntgabe antritt : Datum) : Datum :=
   if Datum.le bekanntgabe (monateVor 4 antritt) then monateVor 4 antritt else bekanntgabe
 
@@ -171,7 +171,7 @@ example : teilzeitschutzBeginnMutter ⟨2027, 1, 1⟩ ⟨2028, 3, 1⟩ = ⟨2027
 
 /-- § 15f Abs 10: Ende vier Wochen nach dem Ende der Teilzeit.
 
-@key 20000554/p15f/abs10 -/
+@key 20000554/p15f@LNO40057644/abs10 -/
 def teilzeitschutzEndeMutter (teilzeitEndeTag : Datum) : Datum := schutzEnde teilzeitEndeTag
 
 example : teilzeitschutzEndeMutter ⟨2030, 2, 28⟩ = ⟨2030, 3, 28⟩ := by decide +kernel
@@ -180,7 +180,7 @@ example : teilzeitschutzEndeMutter ⟨2030, 2, 28⟩ = ⟨2030, 3, 28⟩ := by d
 
 /-- § 15g Abs 1: Doppeltes Ausmaß der nicht genommenen Karenzmonate nach § 15c; dieselbe Rechnung wie § 12 Abs 1 NÖ VKUG.
 
-@key 20000554/p15g/abs1 -/
+@key 20000554/p15g@LNO40057645/abs1 -/
 def adoptivmutterTeilzeitMonate (uebernahme : Datum) (nichtGenommeneMonate : Nat) : Option Nat :=
   adoptivTeilzeitMonate uebernahme nichtGenommeneMonate
 
@@ -193,15 +193,15 @@ example : adoptivmutterTeilzeitMonate ⟨2027, 3, 1⟩ 6 = some 12 ∧ adoptivmu
 unter drei Monaten spätestens zwei Monate vor dessen Ende: wortgleich mit § 15f Abs 7 Satz 2, daher dieselbe Rechnung. Der Beginn
 mit der Annahme (‚unverzüglich‘) ist eine Wertung und nicht gerechnet.
 
-@key 20000554/p15g/abs3 -/
+@key 20000554/p15g@LNO40057645/abs3 -/
 def meldungAdoptivmutterAnschluss (karenzBeginn : Option Datum) (vorherEnde tag : Datum) : Wertung.Wertung :=
   meldungAnschluss karenzBeginn vorherEnde tag
 
 example : meldungAdoptivmutterAnschluss none ⟨2027, 6, 1⟩ ⟨2027, 3, 2⟩ = .nein := by decide +kernel
 
 /-!
-@nicht-modelliert 20000554/p15g/abs2: nur die möglichen Zeitpunkte des Beginns, keine Frist und kein Betrag.
-@nicht-modelliert 20000554/p15g/abs4: ‚im Übrigen ist § 15f anzuwenden‘; Schutz und Teilung sind für das Adoptivkind nicht eigens geprüft.
+@nicht-modelliert 20000554/p15g@LNO40057645/abs2: nur die möglichen Zeitpunkte des Beginns, keine Frist und kein Betrag.
+@nicht-modelliert 20000554/p15g@LNO40057645/abs4: ‚im Übrigen ist § 15f anzuwenden‘; Schutz und Teilung sind für das Adoptivkind nicht eigens geprüft.
 -/
 
 end AustrianLawLean.NoeMSchLG.Teilzeit

@@ -10,14 +10,19 @@ Fassung: RIS, Landesrecht Burgenland, Gesetzesnummer 20000637, abgerufen am 28. 
 Dokumentnummern (LBG…): § 2 LBG40025492 (ab 10. 3. 2023), § 5 LBG40025495 (ab 10. 3. 2023).
 Die Altersgrenze des § 2 Abs 1 Z 1 steht in dieser Fassung; die Fassungen davor sind nicht verglichen.
 
-Modelliert: § 2 Abs 1 Z 1 (junge Menschen „bis zum 30. Lebensjahr“) und § 5 Abs 9 (Beschlussfähigkeit, einfache Mehrheit,
-Stichentscheid des Vorsitzes).
+Modelliert: § 2 Abs 1 Z 1 (junge Menschen „bis zum 30. Lebensjahr“), § 5 Abs 3 Satz 2 (Vorschlagsfrist) und § 5 Abs 9 (Einberufung,
+Beschlussfähigkeit, einfache Mehrheit, Stichentscheid des Vorsitzes).
 
 Nicht modelliert: § 1 (Zielsetzung), § 2 Abs 1 Z 2 bis 6 (Förderberechtigte, jeweils mit eigenen Voraussetzungen; Z 5 die
 Gemeinde mit Jugendgemeinderat, Z 6 das nicht gewinnorientierte Projekt) und Abs 2 bis 3 (Förderzwecke), § 3 (Antrag, Förderwürdigkeit; kein Rechtsanspruch nach Abs 3; Rückforderung nach
-Abs 5; Belegnachweis nach Abs 4), § 3a (Basisförderung; Richtlinie), § 4 (Jugendgemeinderäte), § 5 Abs 1 bis 8 und 10 bis 11
-(Bestellung, Vorschläge, Abberufung), § 7 (Landesjugendforum), § 8 (Jugendbericht), § 9 (In- und Außerkrafttreten; die
+Abs 5; Belegnachweis nach Abs 4), § 3a (Basisförderung; Richtlinie), § 4 (Jugendgemeinderäte), § 5 Abs 1, 2, 4 bis 8 und 10 bis 11
+(Bestellung, Abberufung), § 7 (Landesjugendforum), § 8 (Jugendbericht), § 9 (In- und Außerkrafttreten; die
 Übergangsbestimmungen).
+
+## Annahmen
+
+`vorschlagsfristEnde` und `einberufungRechtzeitig` rechnen ohne die Fristenunterbrechung 2020 (COVID-19-Gesetze): Sie betraf Fristen
+vor Behörden und Gerichten, nicht die Einberufung eines Beirats.
 
 ## Geltungsbeginn
 
@@ -96,6 +101,24 @@ def beschluss (ja nein : Nat) (vorsitzJa : Bool) : Beschluss :=
   else if vorsitzJa then .angenommen
   else .abgelehnt
 
+/-- § 5 Abs 3 Satz 2: Die Parteien sollen ihr Vorschlagsrecht innerhalb von vier Wochen (28 Tage) ab dem Ersuchen gebrauchen; das ist
+    der rechnerisch letzte Tag. Eine Folge der Versäumung nennt das Gesetz nicht, und ob ein freier letzter Tag nach hinten rückt,
+    sagt es auch nicht.
+
+    @key 20000637/p5/abs3/satz2 -/
+def vorschlagsfristEnde (ersuchen : Grundlagen.Datum) : Grundlagen.Datum := ersuchen.plusTage 28
+
+/-- § 5 Abs 9 Satz 1: Der Jugendbeirat ist mindestens halbjährlich einzuberufen. Lesarten: alle sechs Monate oder einmal je
+    Kalenderhalbjahr. Liegt die nächste Sitzung höchstens sechs Monate nach der letzten, ist beides erfüllt (`ja`); liegt sie mehr
+    als zwölf Monate danach, keines (`nein`); dazwischen `offen`. Monatsende wie in § 902 Abs 2 ABGB: derselbe Tag, sonst der
+    Monatsletzte.
+
+    @key 20000637/p5/abs9/satz1 -/
+def einberufungRechtzeitig (letzte naechste : Grundlagen.Datum) : W :=
+  if Grundlagen.Datum.le naechste (letzte.plusMonate 6) then .ja
+  else if Grundlagen.Datum.le naechste (letzte.plusMonate 12) then .offen
+  else .nein
+
 /-!
 @nicht-modelliert 20000637/p2/abs1/z2-6: Organisationen, Gemeinden und Unternehmen mit eigenen Voraussetzungen, die Wertungen sind.
 @nicht-modelliert 20000637/p2/abs2: Beispiele geförderter Maßnahmen („insbesondere“).
@@ -103,13 +126,12 @@ def beschluss (ja nein : Nat) (vorsitzJa : Bool) : Beschluss :=
 @nicht-modelliert 20000637/p2/abs4: Bericht des Vorsitzes an den Jugendbeirat, keine Rechnung.
 @nicht-modelliert 20000637/p5/abs1: Errichtung für die Gesetzgebungsperiode, Weiterführung bis zur Neubestellung.
 @nicht-modelliert 20000637/p5/abs2: Zusammensetzung; die Mitgliederzahl ist hier eine Eingabe.
-@nicht-modelliert 20000637/p5/abs3: Vorschlagsrecht der Landtagsparteien; die Frist von vier Wochen ist nicht gerechnet.
+@nicht-modelliert 20000637/p5/abs3/satz1: Bestellung über Vorschlag der Landtagsfraktionen; keine Frist und kein Betrag.
 @nicht-modelliert 20000637/p5/abs4: Vorschlagsrecht nach dem Stärkeverhältnis.
 @nicht-modelliert 20000637/p5/abs5: entfallen.
 @nicht-modelliert 20000637/p5/abs6: Ausschluss von der Bestellung, keine Rechnung.
 @nicht-modelliert 20000637/p5/abs7: Ersatzmitglieder.
 @nicht-modelliert 20000637/p5/abs8: Beratung und Anhörung, ohne genannte Rechtsfolge.
-@nicht-modelliert 20000637/p5/abs9/satz1: Konstituierung und halbjährliche Einberufung; die Fristen sind nicht gerechnet.
 @nicht-modelliert 20000637/p5/abs10: Vertretung des Vorsitzes.
 @nicht-modelliert 20000637/p5/abs10a: Sitzungen per Video oder Telefon, sinngemäß wie in Präsenz.
 @nicht-modelliert 20000637/p5/abs10b: Beschluss im Umlauf: eigene Voraussetzungen, nicht gerechnet.
@@ -141,6 +163,12 @@ example : altersgrenzeAm ⟨2023, 1, 1⟩ ⟨1996, 1, 1⟩ ⟨2025, 12, 31⟩ = 
 example : beschlussfaehig 7 4 = true := by decide
 
 example : beschlussfaehig 7 3 = false := by decide
+
+example : vorschlagsfristEnde ⟨2027, 3, 1⟩ = ⟨2027, 3, 29⟩ := by decide +kernel
+
+example : einberufungRechtzeitig ⟨2026, 8, 31⟩ ⟨2027, 2, 28⟩ = .ja ∧ einberufungRechtzeitig ⟨2026, 8, 31⟩ ⟨2027, 3, 1⟩ = .offen ∧
+    einberufungRechtzeitig ⟨2026, 8, 31⟩ ⟨2027, 8, 31⟩ = .offen ∧ einberufungRechtzeitig ⟨2026, 8, 31⟩ ⟨2027, 9, 1⟩ = .nein := by
+  decide +kernel
 
 /-- Ausgewiesen (entfaltet die Definition). Unter der Hälfte der Mitglieder ist der Jugendbeirat nicht beschlussfähig. -/
 theorem jfg_unter_halb_nicht_beschlussfaehig (m a : Nat) (h : 2 * a < m) :

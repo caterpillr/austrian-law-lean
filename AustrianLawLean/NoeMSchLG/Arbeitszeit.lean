@@ -73,10 +73,10 @@ structure Nachtdienst where
 /-- Verbietet § 5 die Beschäftigung in der Minute `minute`? `nein` heißt nur, dass § 5 nicht entgegensteht. `none` für eine Minute
 außerhalb eines Tages.
 
-@key 20000554/p5/abs1
-@key 20000554/p5/abs2
-@key 20000554/p5/abs3
-@key 20000554/p5/abs4 -/
+@key 20000554/p5@LNO40003719/abs1
+@key 20000554/p5@LNO40003719/abs2
+@key 20000554/p5@LNO40003719/abs3
+@key 20000554/p5@LNO40003719/abs4 -/
 def nachtarbeitVerboten (d : Nachtdienst) (minute : Nat) : Option Wertung.Wertung :=
   if 1440 ≤ minute then none
   else if !d.werdendOderStillend || (360 ≤ minute && minute < 1200) then some .nein
@@ -122,10 +122,10 @@ structure Sonntagsdienst where
 
 /-- Verbietet § 6 die Beschäftigung am Tag `tag`? `none` vor dem 18. August 2021.
 
-@key 20000554/p6/abs1
-@key 20000554/p6/abs2
-@key 20000554/p6/abs3
-@key 20000554/p6/abs5 -/
+@key 20000554/p6@LNO40057627/abs1
+@key 20000554/p6@LNO40057627/abs2
+@key 20000554/p6@LNO40057627/abs3
+@key 20000554/p6@LNO40057627/abs5 -/
 def sonntagsarbeitVerboten (d : Sonntagsdienst) (tag : Datum) : Option Wertung.Wertung :=
   if Datum.lt tag geltungsbeginnElternteil then none
   else if !d.werdendOderStillend || !d.sonnOderFeiertag then some .nein
@@ -151,25 +151,29 @@ theorem sonntagsarbeit_ausnahmen :
 (Wochenruhe), nach Feiertagsarbeit mindestens 24 Stunden im Anschluss an eine Nachtruhe. Fiel die Arbeit auf einen Feiertag,
 der zugleich ein Sonntag ist, gelten die 36 Stunden (`warSonntag`); sonst ist die Arbeit Feiertagsarbeit.
 
-@key 20000554/p6/abs4 -/
+@key 20000554/p6@LNO40057627/abs4 -/
 def mindestruheNachArbeit (warSonntag : Bool) : Nat := if warSonntag then 2160 else 1440
 
 /-- § 6 Abs 4: Die Ruhezeit reicht, wenn sie lang genug ist, einen ganzen Wochentag einschließt und bei Feiertagsarbeit an eine
-Nachtruhe anschließt. Annahme: Gemeint ist die Ruhe in der Kalenderwoche nach der Arbeit; `minuten` misst nur diese. -/
-def ruheErfuellt (warSonntag warFeiertag : Bool) (minuten : Nat) (ganzerWochentag nachNachtruhe : Bool) : Bool :=
-  decide (mindestruheNachArbeit warSonntag ≤ minuten) && ganzerWochentag && (!warFeiertag || nachNachtruhe)
+Nachtruhe anschließt. Annahme: Gemeint ist die Ruhe in der Kalenderwoche nach der Arbeit; `minuten` misst nur diese. Wurde weder
+an einem Sonntag noch an einem Feiertag gearbeitet, gibt es diesen Anspruch nicht: `none`.
 
-example : ruheErfuellt true false 2160 true false = true ∧ ruheErfuellt true false 2159 true true = false ∧
-    ruheErfuellt false true 1440 true true = true ∧ ruheErfuellt false true 1440 true false = false ∧
-    ruheErfuellt true false 2160 false true = false ∧ ruheErfuellt true true 1440 true true = false ∧
-    ruheErfuellt true true 2160 true true = true := by decide +kernel
+@key 20000554/p6@LNO40057627/abs4 -/
+def ruheErfuellt (warSonntag warFeiertag : Bool) (minuten : Nat) (ganzerWochentag nachNachtruhe : Bool) : Option Bool :=
+  if !warSonntag && !warFeiertag then none
+  else some (decide (mindestruheNachArbeit warSonntag ≤ minuten) && ganzerWochentag && (!warFeiertag || nachNachtruhe))
+
+example : ruheErfuellt true false 2160 true false = some true ∧ ruheErfuellt true false 2159 true true = some false ∧
+    ruheErfuellt false true 1440 true true = some true ∧ ruheErfuellt false true 1440 true false = some false ∧
+    ruheErfuellt true false 2160 false true = some false ∧ ruheErfuellt true true 1440 true true = some false ∧
+    ruheErfuellt true true 2160 true true = some true ∧ ruheErfuellt false false 1000 true true = none := by decide +kernel
 
 /-! ## Überstunden (§ 7) -/
 
 /-- § 7: Verboten ist, wer über die gesetzliche oder kollektivvertragliche tägliche Normalarbeitszeit (`normalTag`) hinaus, mehr als
 neun Stunden am Tag oder mehr als 40 Stunden in der Woche beschäftigt wird. `nein` heißt nur, dass § 7 nicht entgegensteht.
 
-@key 20000554/p7 -/
+@key 20000554/p7@LNO40003721 -/
 def arbeitszeitVerboten (werdendOderStillend : Bool) (normalTag tagesMinuten wochenMinuten : Nat) : Bool :=
   werdendOderStillend && (decide (normalTag < tagesMinuten) || decide (540 < tagesMinuten) || decide (2400 < wochenMinuten))
 
@@ -183,15 +187,15 @@ example : arbeitszeitVerboten true 600 540 2400 = false ∧ arbeitszeitVerboten 
 
 /-! ## Stillzeit (§ 8 Abs 1)
 
-@nicht-modelliert 20000554/p8/abs2: kein Verdienstausfall, nicht vor- oder nacharbeiten, nicht auf Pausen anrechnen; Besoldung.
-@nicht-modelliert 20000554/p8/abs3: Anordnungen der Landesregierung im Einzelfall, Ermessen.
+@nicht-modelliert 20000554/p8@LNO40003723/abs2: kein Verdienstausfall, nicht vor- oder nacharbeiten, nicht auf Pausen anrechnen; Besoldung.
+@nicht-modelliert 20000554/p8@LNO40003723/abs3: Anordnungen der Landesregierung im Einzelfall, Ermessen.
 -/
 
 /-- § 8 Abs 1: Stillzeit in Minuten an einem Arbeitstag, wenn die Mutter sie verlangt: mehr als viereinhalb Stunden Arbeit 45,
 ab acht Stunden 90 (zweimal 45 oder, ohne Stillgelegenheit in der Nähe, einmal 90). Bis viereinhalb Stunden sagt der Satz keine
 Dauer (`none`). Ohne Verlangen 0.
 
-@key 20000554/p8/abs1 -/
+@key 20000554/p8@LNO40003723/abs1 -/
 def stillzeitMinuten (verlangt : Bool) (arbeitsMinuten : Nat) : Option Nat :=
   if !verlangt then some 0
   else if 480 ≤ arbeitsMinuten then some 90

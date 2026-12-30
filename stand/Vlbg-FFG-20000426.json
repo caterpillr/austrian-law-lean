@@ -1,6 +1,9 @@
 {
   "land": "Vorarlberg",
   "gesetzesnummer": "20000426",
+  "indizes": [
+    "52 Familie, Jugend und Frauen"
+  ],
   "normen": [
     {
       "kurz": "Vlbg. FFG",

@@ -1,6 +1,10 @@
 {
   "land": "Wien",
   "gesetzesnummer": "20000265",
+  "indizes": [
+    "60 Gesundheits- und Sozialrecht (S)",
+    "60/20 Jugendschutz und Jugendwohlfahrt, Kindertagesheimwesen"
+  ],
   "normen": [
     {
       "kurz": "WTBG",

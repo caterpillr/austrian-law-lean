@@ -368,12 +368,16 @@ def meldungVerlaengerung (beginn ende tag : Datum) : Wertung.Wertung :=
 
 /-- § 6 Abs 3 Satz 1 und 2: Im Anschluss an die Karenz der Mutter spätestens drei Monate vor deren Ende. Hat die Mutter ihre Karenz im
 Anschluss an ein Beschäftigungsverbot angetreten und dauert sie weniger als drei Monate, spätestens am Ende des Verbotes
-(`verbotEnde` ist dann sein letzter Tag, sonst `none`). -/
+(`verbotEnde` ist dann sein letzter Tag, sonst `none`). Endet das Verbot an einem freien Tag, ist eine Meldung bis zum nächsten Werktag
+`offen`, denn der Text sagt nicht, ob sich das Ende verschiebt. -/
 def meldungNachMutter (mutterBeginn mutterEnde : Datum) (verbotEnde : Option Datum) (tag : Datum) : Wertung.Wertung :=
   match verbotEnde with
   | some v =>
     if Datum.le (fristEnde mutterBeginn 3) mutterEnde then spaetestensMonateVor 3 mutterEnde tag
-    else Wertung.Wertung.ofBool (Datum.le tag v)
+    else if v.jahr < 2000 || tag.jahr < 2000 then .offen
+    else if Datum.le tag v then .ja
+    else if tag.toTag ≤ (Fristende.Regel.art5.ende Fristende.argKalender v.toTag).spaet then .offen
+    else .nein
   | none => spaetestensMonateVor 3 mutterEnde tag
 
 /-- § 7 Abs 4 Satz 1: Die Absicht, aufgeschobenen Karenzurlaub zu nehmen, spätestens zu einem Zeitpunkt nach § 5 Abs 1 oder § 6 Abs 3
@@ -414,6 +418,16 @@ example : meldungVerlaengerung ⟨2027, 3, 1⟩ ⟨2027, 4, 29⟩ ⟨2027, 3, 1�
 example : meldungNachMutter ⟨2027, 5, 11⟩ ⟨2027, 6, 30⟩ (some ⟨2027, 5, 10⟩) ⟨2027, 5, 10⟩ = .ja ∧
     meldungNachMutter ⟨2027, 5, 11⟩ ⟨2027, 6, 30⟩ (some ⟨2027, 5, 10⟩) ⟨2027, 5, 11⟩ = .nein ∧
     meldungNachMutter ⟨2027, 5, 11⟩ ⟨2027, 11, 15⟩ (some ⟨2027, 5, 10⟩) ⟨2027, 8, 13⟩ = .ja := by decide +kernel
+
+/- Vor 2000 (Tageszählung) ist die Meldung bis zum Ende des Verbotes `offen`, ab dem 1. Jänner 2000 gerechnet. -/
+example : meldungNachMutter ⟨2000, 1, 3⟩ ⟨2000, 2, 1⟩ (some ⟨1999, 12, 15⟩) ⟨2000, 1, 3⟩ = .offen ∧
+    meldungNachMutter ⟨2000, 3, 2⟩ ⟨2000, 5, 1⟩ (some ⟨2000, 3, 1⟩) ⟨2000, 3, 1⟩ = .ja ∧
+    meldungNachMutter ⟨2000, 3, 2⟩ ⟨2000, 5, 1⟩ (some ⟨2000, 3, 1⟩) ⟨1999, 12, 31⟩ = .offen := by decide +kernel
+
+/- Endet das Verbot am Sonntag, dem 2. Mai 2027, ist die Meldung am Montag nicht sicher verspätet, am Dienstag schon. -/
+example : meldungNachMutter ⟨2027, 5, 3⟩ ⟨2027, 6, 30⟩ (some ⟨2027, 5, 2⟩) ⟨2027, 5, 2⟩ = .ja ∧
+    meldungNachMutter ⟨2027, 5, 3⟩ ⟨2027, 6, 30⟩ (some ⟨2027, 5, 2⟩) ⟨2027, 5, 3⟩ = .offen ∧
+    meldungNachMutter ⟨2027, 5, 3⟩ ⟨2027, 6, 30⟩ (some ⟨2027, 5, 2⟩) ⟨2027, 5, 4⟩ = .nein := by decide +kernel
 
 example : meldungAufschubAbsicht ⟨2027, 6, 15⟩ ⟨2027, 3, 1⟩ .ja = .ja ∧ meldungAufschubAbsicht ⟨2027, 6, 15⟩ ⟨2027, 3, 1⟩ .nein = .offen ∧
     meldungAufschubBeginn ⟨2030, 9, 2⟩ ⟨2030, 6, 3⟩ = .nein := by decide +kernel
