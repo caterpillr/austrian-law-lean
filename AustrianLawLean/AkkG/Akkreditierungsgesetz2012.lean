@@ -1,0 +1,233 @@
+import AustrianLawLean.Grundlagen.Fristende
+import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Wertung
+
+/-!
+# Akkreditierungsgesetz 2012: Begutachtungsfristen, Aussetzung, Entzug, Strafrahmen (§§ 9, 12, 13, 14, 15, 16, 18, 21)
+
+Fassung: RIS, Bundesrecht, geltende Fassung am 30. Dezember 2026, Gesetzesnummer `20007798` (Abfrage 30. 12. 2026 über den
+Index der Familie). Dokumentnummern: § 9 (`NOR40138515`, seit 21. 4. 2012), § 12 (`NOR40138518`, seit 21. 4. 2012), § 13
+(`NOR40138519`, seit 21. 4. 2012), § 14 (`NOR40138520`, seit 21. 4. 2012), § 15 (`NOR40138521`, seit 21. 4. 2012), § 16
+(`NOR40138522`, seit 21. 4. 2012), § 18 (`NOR40138524`, seit 21. 4. 2012), § 21 (`NOR40162512`, seit 13. 6. 2014; Absatz 1 in
+der Fassung von 2012 `NOR40138527`).
+
+Zitate (Wortlaut des Gesetzes):
+* **§ 9 Abs 2:** „innerhalb von 8 Wochen, beginnend vom letzten Tag der Begutachtung, die erforderlichen Korrekturmaßnahmen zu setzen“.
+* **§ 9 Abs 4:** „binnen 4 weiterer Wochen“.
+* **§ 12 Abs 6:** „bis spätestens ersten März des Folgejahres“.
+* **§ 13 Abs 2:** „für den Zeitraum von sechs Monaten“.
+* **§ 14:** „Die Akkreditierung ist durch Bescheid zu entziehen, wenn“ (Z 1 bis 4) „und die Voraussetzungen für eine Aussetzung gemäß § 16 nicht vorliegen“.
+* **§ 15:** „für sechs Monate ausgesetzt werden“.
+* **§ 16 Abs 1:** „Die Aussetzung der Akkreditierung kann von Amts wegen für sechs Monate erfolgen, wenn“.
+* **§ 18:** „mit einer Geldstrafe bis zu 10.000 Euro zu bestrafen“.
+* **§ 21 Abs 1:** „tritt mit Ablauf des 20. April 2012 außer Kraft“.
+
+## Geltungsbeginn
+
+Das Gesetz gilt für Tage ab dem 21. April 2012 (§ 21 Abs 1 setzt das Akkreditierungsgesetz 1992 mit Ablauf des 20. April 2012 außer
+Kraft). Die Funktionen mit einem `stichtag` geben für einen früheren Tag `none` aus oder sagen nichts; das Gesetz von 1992 ist nicht
+modelliert.
+
+## Annahmen
+
+* **Zählweise der acht Wochen (§ 9 Abs 2):** Der Wortlaut „beginnend vom letzten Tag der Begutachtung“ zählt diesen Tag mit: das
+  Ende ist der Tag +55 (Lesart A). Nach § 32 Abs 2 AVG und § 902 ABGB zählt der Ereignistag nicht mit: das Ende ist der Tag +56
+  (Lesart B). Das Modell rechnet beide und sagt `offen` zwischen den beiden Enden, wenn sie verschieden fallen.
+* **Hemmung durch COVID-19:** Die Hemmung der Fristen nach dem COVID-19-VwBG (22. 3. bis 30. 4. 2020) betrifft Fristen vor Behörden
+  und Gerichten. Die Frist des § 9 läuft gegenüber der Stelle und dem Sachverständigen; das Modell rechnet sie ohne Hemmung (Annahme).
+* **Verschiebung am freien Tag:** Die Frist ist vom Gesetz gesetzt (Art 1 Abs 1 lit a EuFrÜb). Es gilt Art 5 EuFrÜb, bei einem
+  Ende am 24. Dezember oder Karfreitag die Lesart nach § 33 Abs 2 AVG; `endeAvgOderArt5` rechnet beide.
+* **Beginn der vierwöchigen Nachfrist (§ 9 Abs 4):** Der Text sagt nicht, ob sie mit der Mitteilung des Sachverständigen oder erst
+  nach dem Ende der Achtwochenfrist beginnt. Das Modell verlangt den Beginn als Eingabe (`beginn`); der Aufrufer nennt die Lesart.
+* **Monate (§ 13 Abs 2, § 15, § 16 Abs 1):** Der Text zählt „sechs Monate“ ohne Angabe des Tages. Das Modell rechnet den Tag vor dem
+  gleichnamigen Tag im siebten Monat (Lesart A) und den gleichnamigen Tag selbst (Lesart B); fehlt der Tag, gilt das Monatsende
+  (Klemmregel von `Datum.plusMonate`). Dazwischen `offen`.
+* **Entzug und Aussetzung (§ 14):** Der Schlussteil „und die Voraussetzungen für eine Aussetzung gemäß § 16 nicht vorliegen“ gilt
+  für alle Z 1 bis 4. Das Modell macht daraus eine Bedingung, die jede der Z trägt.
+* **Wertungen:** Die Tatbestandsmerkmale „wesentliche Akkreditierungsanforderungen“ (§ 14 Z 1), „wesentliche Voraussetzungen“
+  (§ 17) und „wiederholt“ (§ 14 Z 4, § 17 Z 2) sind Wertungen und stehen als Eingaben vom Typ `Wertung` ohne Voreinstellung.
+
+## Rechtsprechung
+
+Der Index enthält für das Akkreditierungsgesetz 2012 keine Entscheidung, die zu diesen Paragraphen passt. Die Treffer zu „AkkG 1992“
+betreffen das Gesetz von 1992 und sind hier nicht verwendet. Die direkte Abfrage „Akkreditierungsgesetz 2012“ steht im Antrag an den
+Leser (RIS-WANT.md); bis ihre Antwort da ist, ist die Frage nach Rechtsprechung zu den Fristen und zur Aussetzung `offen`.
+
+## Befunde
+
+* **Eine Frist, die am Wochenende endet, verschiebt sich nur, wenn die Lesart es sagt (`akkg_korrekturfrist_wochenende`):** Am
+  Beispiel 5. 1. 2026 (Montag) fällt das Ende der Achtwochenfrist nach Lesart A auf Sonntag 1. 3. 2026 und rückt auf Montag 2. 3.
+  Nach Lesart B fällt es auf Montag 2. 3. und bleibt dort. Beide Lesarten ergeben also dieselbe Frist.
+* **Der Schlussteil des § 14 macht die Aussetzung zu einem Gegenstand des Entzugs (`akkg_entzug_nur_ohne_aussetzung`):** Liegt eine
+  Voraussetzung des § 16 vor, ist der Entzug nicht zwingend; die Akkreditierung ist dann auszusetzen, nicht zu entziehen.
+
+## Nicht modelliert
+
+* § 1 bis § 8, § 10 und § 11, § 17, § 19, § 20 und § 22: Zuständigkeit, Akkreditierungsbeirat, Anforderungen an die Stellen, Gebühren
+  (Pauschbeträge nach § 10 stehen in einer Verordnung, nicht im Gesetz), Überwachung, Versicherung, Aufbewahrung nach § 12 Abs 8 (ab
+  wann die zehn Jahre laufen, sagt der Text nicht), Übergangsrecht § 20 Abs 3 (Frist 31. 12. 2014 abgelaufen).
+* § 9 Abs 1 und Abs 5 bis 10 (Auswahl und Pflichten der Sachverständigen, Geheimhaltung, Befangenheit).
+* § 12 Abs 1 bis 5 und 7 (Meldepflichten, Eignungsprüfungen, Zutritt, Versicherungssummen nach Verordnung).
+* § 16 Abs 3 (Aufhebung der Aussetzung, sobald die Gründe wegfallen): ein Ereignis ohne Frist.
+* § 17 (Einschränkung des Umfangs) ist nicht gerechnet.
+
+@nicht-modelliert p9/abs1: Auswahl der Sachverständigen und Begutachtung nach Vorgaben; keine Rechenregel.
+@nicht-modelliert p9/abs5: Pflicht des Sachverständigen zur Mitteilung von Nichtkonformitäten; keine Frist.
+@nicht-modelliert p9/abs6: Geheimhaltung der Sachverständigen; keine Rechenregel.
+@nicht-modelliert p9/abs7: Ablehnung bei fehlender Unbefangenheit; Wertung ohne Frist.
+@nicht-modelliert p9/abs8: Begutachtung nach Vorgaben der Stelle.
+@nicht-modelliert p9/abs9: Weiterbildung und Mitteilungspflicht der Sachverständigen.
+@nicht-modelliert p9/abs10: Nachbesserung ohne Kostenersatz auf Verlangen; keine Frist.
+@nicht-modelliert p12/abs1: Unterrichtung über signifikante Änderungen „unverzüglich“; kein Zeitraum in Tagen.
+@nicht-modelliert p12/abs2: Teilnahme an Eignungsprüfungen auf eigene Kosten.
+@nicht-modelliert p12/abs3: Dokumentenvorlage auf Anfrage.
+@nicht-modelliert p12/abs4: Zutritt „ohne unnötigen Aufschub“; kein Zeitraum.
+@nicht-modelliert p12/abs5: Beobachtung der Tätigkeit ermöglichen.
+@nicht-modelliert p12/abs7: Versicherung; Mindesthöhe nach Verordnung.
+@nicht-modelliert p12/abs8: Aufbewahrung zehn Jahre; Beginn des Laufs im Text nicht genannt.
+@nicht-modelliert p16/abs3: Aufhebung der Aussetzung, wenn die Gründe wegfallen; ein Ereignis ohne Frist.
+@nicht-modelliert p17/t1: Einschränkung des Umfangs der Akkreditierung; keine Rechenregel.
+@nicht-modelliert p17/z1: Einschränkung bei wegfallenden wesentlichen Voraussetzungen; Wertung ohne Rechenregel.
+@nicht-modelliert p17/z2: Einschränkung bei wiederholten Mängeln; Wertung ohne Rechenregel.
+@nicht-modelliert p13/abs1: Beendigung der Berechtigung (Entzug, Untergang, Zurücklegung); keine Frist.
+@nicht-modelliert p9/abs3: Abschluss des Begutachtungsberichts nach Ablauf der Frist des Absatzes 2; die Frist selbst ist in `korrekturfristEnde` gerechnet.
+
+Keine Rechtsauskunft. Siehe README.
+-/
+
+-- Modultabelle: §§ 9, 12, 13, 14, 15, 16, 18, 21 Akkreditierungsgesetz 2012 (Begutachtungsfristen, Jahresbericht, Aussetzung, Entzug, Strafrahmen) | `akkg_korrekturfrist_wochenende`, `akkg_entzug_nur_ohne_aussetzung`, `akkg_strafe_gerichtlich_ausgeschlossen`
+
+namespace AustrianLawLean.AkkG.Akkreditierungsgesetz2012
+
+open AustrianLawLean.Grundlagen (Datum)
+open AustrianLawLean.Grundlagen.Wertung
+open AustrianLawLean.Grundlagen.Wertung.Wertung
+open AustrianLawLean.Grundlagen.Fristende (endeAvgOderArt5 Ende)
+
+
+/-- Das frühere und das spätere Ende zweier Lesarten, `offen` dazwischen, wenn sie verschieden fallen. -/
+def zusammen (a b : Ende) : Ende :=
+  Ende.aus (min a.frueh b.frueh) (max a.spaet b.spaet)
+
+/-- **§ 9 Abs 2:** Das Ende der acht Wochen nach dem letzten Tag der Begutachtung, in beiden Zählweisen: Lesart A zählt den Tag
+    mit (Tag +55), Lesart B nicht (Tag +56). Ein Ende am freien Tag rückt nach `endeAvgOderArt5`. Stichtag: 21. April 2012.
+    @key p9/abs2 -/
+def korrekturfristEnde (letzterTag : Datum) : Ende :=
+  zusammen (endeAvgOderArt5 (Datum.plusTage letzterTag 55)) (endeAvgOderArt5 (Datum.plusTage letzterTag 56))
+
+/-- **§ 9 Abs 2 (Wirkung):** Ob eine Korrekturmaßnahme am Tag `eingang` rechtzeitig vorgelegt wurde. -/
+def korrekturfristRechtzeitig (letzterTag eingang : Datum) : Wertung :=
+  if Datum.le ⟨2000, 1, 1⟩ eingang then (korrekturfristEnde letzterTag).rechtzeitig eingang.toTag else offen
+
+/-- **§ 9 Abs 4:** Das Ende der vier Wochen ab `beginn` (Lesart des Aufrufers, siehe Annahmen), in beiden Zählweisen.
+    @key p9/abs4 -/
+def nachfristEnde (beginn : Datum) : Ende :=
+  zusammen (endeAvgOderArt5 (Datum.plusTage beginn 27)) (endeAvgOderArt5 (Datum.plusTage beginn 28))
+
+/-- **§ 12 Abs 6:** Der Jahresbericht ist „bis spätestens ersten März des Folgejahres“ vorzulegen: das Ende ist der 1. März des
+    folgenden Jahres, ein freier Tag rückt nach `endeAvgOderArt5`.
+    @key p12/abs6 -/
+def jahresberichtEnde (berichtsjahr : Nat) : Ende :=
+  endeAvgOderArt5 ⟨berichtsjahr + 1, 3, 1⟩
+
+/-- **§ 13 Abs 2, § 15, § 16 Abs 1:** Das Ende von „sechs Monaten“ ab `beginn` in den beiden Lesarten: der Tag vor dem
+    gleichnamigen Tag im siebten Monat und der gleichnamige Tag selbst (Klemmregel für Monatsenden).
+    @key p13/abs2
+    @key p15
+    @key p16/abs1 -/
+def sechsMonateEnde (beginn : Datum) : Ende :=
+  Ende.offen (Datum.toTag (Datum.vortag (Datum.plusMonate beginn 6))) (Datum.toTag (Datum.plusMonate beginn 6))
+
+/-- **§ 16 Abs 1 und 2:** Die Tatsachen, die eine Aussetzung der Akkreditierung tragen. Jedes Feld ist eine Wertung ohne
+    Voreinstellung; `offen` heißt, dass der Sachverhalt nicht feststeht.
+    @key p16/abs1
+    @key p16/abs2 -/
+structure AussetzungsLage where
+  /-- § 16 Abs 1 Z 1: festgestellte Nichtkonformitäten nicht innerhalb der Fristen nach § 9 behoben. -/
+  nichtBehoben : Wertung
+  /-- § 16 Abs 1 Z 2: planmäßige Begutachtungen aus Verschulden der Stelle nicht zeitgerecht durchgeführt. -/
+  begutachtungVerschuldet : Wertung
+  /-- § 16 Abs 1 Z 3: mittels Bescheid gesetzte Fristen nicht eingehalten. -/
+  bescheidfristVersaeumt : Wertung
+  /-- § 16 Abs 2: teilweise Aussetzung, weil wesentliche Erfordernisse eines Teils entfallen und nicht innerhalb der Fristen behoben sind. -/
+  teilweise : Wertung
+
+/-- Ob eine Voraussetzung für eine Aussetzung nach § 16 vorliegt: eine der Z 1 bis 3 oder die teilweise Aussetzung. -/
+def aussetzungVorliegt (l : AussetzungsLage) : Wertung :=
+  oder (oder (oder l.nichtBehoben l.begutachtungVerschuldet) l.bescheidfristVersaeumt) l.teilweise
+
+/-- Die Gründe des § 14 Z 1 bis 4 (Entzug durch Bescheid), je eine Wertung ohne Voreinstellung.
+    @key p14 -/
+structure EntzugsGrund where
+  /-- § 14 Z 1: wesentliche Akkreditierungsanforderungen nicht erfüllt. -/
+  wesentlichNichtErfuellt : Wertung
+  /-- § 14 Z 2: den Pflichten oder behördlichen Anordnungen nach § 12 nicht nachgekommen. -/
+  pflichtenNichtErfuellt : Wertung
+  /-- § 14 Z 3: während der Aussetzung ausgeübt. -/
+  waehrendAussetzung : Wertung
+  /-- § 14 Z 4: Akkreditierungszeichen wiederholt missbräuchlich verwendet. -/
+  zeichenMissbrauch : Wertung
+
+/-- **§ 14 (Entzug ist zu verfügen):** Einer der Gründe Z 1 bis 4 liegt vor, und die Voraussetzungen für eine Aussetzung nach § 16
+    liegen nicht vor (Schlussteil, gilt für alle Z). `aus` ist `aussetzungVorliegt`. Ein `offen` in einem der beiden Teile
+    bleibt `offen`, außer ein Gegenstand ist sicher ausgeschlossen.
+    @key p14 -/
+def entzugVerfuegt (g : EntzugsGrund) (aus : Wertung) : Wertung :=
+  und (oder (oder (oder g.wesentlichNichtErfuellt g.pflichtenNichtErfuellt) g.waehrendAussetzung) g.zeichenMissbrauch) (nicht aus)
+
+/-- **§ 18 Z 1 bis 3:** Die Tatbestände der Verwaltungsübertretung, je eine Wertung ohne Voreinstellung.
+    @key p18 -/
+structure Tat where
+  /-- Z 1: behördlichen Anordnungen nach § 12 nicht oder nur mit ungerechtfertigter Verzögerung nachgekommen. -/
+  nachkommen : Wertung
+  /-- Z 2: die akkreditierte Tätigkeit nicht den Vorschriften entsprechend ausgeübt. -/
+  nichtEntsprechend : Wertung
+  /-- Z 3: das Akkreditierungszeichen missbräuchlich verwendet. -/
+  zeichenMissbrauch : Wertung
+
+/-- **§ 18 (Subsidiarität):** Eine Verwaltungsübertretung liegt vor, wenn eine der Z 1 bis 3 erfüllt ist und kein gerichtlich
+    strafbarer Tatbestand vorliegt („sofern“-Teil des Schlussteils). `gerichtlich` ist die Wertung für einen gerichtlichen Tatbestand.
+    @key p18 -/
+def verwaltungsuebertretung (t : Tat) (gerichtlich : Wertung) : Wertung :=
+  und (oder (oder t.nachkommen t.nichtEntsprechend) t.zeichenMissbrauch) (nicht gerichtlich)
+
+/-- **§ 18 (Strafrahmen, Stichtag):** Geldstrafe bis 10 000 Euro, in Cent. Vor dem 21. April 2012 sagt das Modell nichts
+    (`none`). -/
+def strafobergrenzeCent (stichtag : Datum) : Option Nat :=
+  if Datum.le ⟨2012, 4, 21⟩ stichtag then some 1000000 else none
+
+/-! ## Beispiele und Sätze -/
+
+/-- **Frage (Lesart A gegen B):** Ein Begutachtungsende am Montag, 5. 1. 2026, lässt die acht Wochen am 2. 3. 2026 enden. -/
+theorem akkg_korrekturfrist_wochenende : korrekturfristEnde ⟨2026, 1, 5⟩ = Ende.am (Datum.toTag ⟨2026, 3, 2⟩) := by decide
+
+/-- **Beispiel für `offen`:** Ein Begutachtungsende am Donnerstag, 8. 1. 2026, ergibt Lesart A am 4. 3. und Lesart B am 5. 3. 2026. -/
+theorem akkg_korrekturfrist_offen : korrekturfristEnde ⟨2026, 1, 8⟩ = Ende.offen (Datum.toTag ⟨2026, 3, 4⟩) (Datum.toTag ⟨2026, 3, 5⟩) := by decide
+
+/-- Eine Korrekturmaßnahme am 3. 3. 2026 kommt nach dem 2. 3. zu spät; am 2. 3. ist sie rechtzeitig. -/
+theorem akkg_korrekturfrist_rechtzeitig : korrekturfristRechtzeitig ⟨2026, 1, 5⟩ ⟨2026, 3, 2⟩ = ja ∧ korrekturfristRechtzeitig ⟨2026, 1, 5⟩ ⟨2026, 3, 3⟩ = nein := by
+  decide
+
+/-- Der Jahresbericht für 2025 ist am 1. 3. 2026 (Sonntag) fällig und verschiebt sich auf Montag, 2. 3. 2026. -/
+theorem akkg_jahresbericht_wochenende : jahresberichtEnde 2025 = Ende.am (Datum.toTag ⟨2026, 3, 2⟩) := by decide
+
+/-- Sechs Monate ab dem 31. 8. 2026 enden nach Klemmregel am 28. 2. 2027 (Lesart B) oder am Tag davor (Lesart A). -/
+theorem akkg_sechs_monate_offen : sechsMonateEnde ⟨2026, 8, 31⟩ = Ende.offen (Datum.toTag ⟨2027, 2, 27⟩) (Datum.toTag ⟨2027, 2, 28⟩) := by decide
+
+/-- Nicht-Leerheit der Entzugsregel: Ein Grund, ohne Aussetzung, führt zum Entzug; mit Aussetzung nicht. -/
+theorem akkg_entzug_nicht_nur_mit_grund : entzugVerfuegt ⟨ja, nein, nein, nein⟩ nein = ja ∧ entzugVerfuegt ⟨ja, nein, nein, nein⟩ ja = nein ∧
+    entzugVerfuegt ⟨nein, nein, nein, nein⟩ nein = nein ∧ entzugVerfuegt ⟨offen, nein, nein, nein⟩ nein = offen := by
+  decide
+
+/-- Eine Aussetzung nach § 16 Abs 1 Z 2 verhindert den Entzug nach § 14 (Schlussteil). -/
+theorem akkg_entzug_nur_ohne_aussetzung : entzugVerfuegt ⟨ja, nein, nein, nein⟩ (aussetzungVorliegt ⟨nein, ja, nein, nein⟩) = nein := by decide
+
+/-- Eine gerichtlich strafbare Tat ist keine Verwaltungsübertretung nach § 18 (Subsidiarität). -/
+theorem akkg_strafe_gerichtlich_ausgeschlossen (t : Tat) : verwaltungsuebertretung t ja = nein := by
+  unfold verwaltungsuebertretung
+  cases oder (oder t.nachkommen t.nichtEntsprechend) t.zeichenMissbrauch <;> rfl
+
+/-- Die Strafobergrenze gilt nur ab dem Stichtag; davor sagt das Modell nichts. -/
+theorem akkg_strafobergrenze_stichtag : strafobergrenzeCent ⟨2012, 4, 20⟩ = none ∧ strafobergrenzeCent ⟨2012, 4, 21⟩ = some 1000000 := by decide
+
+end AustrianLawLean.AkkG.Akkreditierungsgesetz2012
