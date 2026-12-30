@@ -1,11 +1,14 @@
 import AustrianLawLean.Grundlagen.WertungSchnittstelle
 import AustrianLawLean.UGB.Rechnungslegung
+import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
 
 /-!
 # Bilanzierungsverbote, Inhalt der Bilanz und der Gewinn- und Verlustrechnung (§§ 197 bis 200 UGB)
 
-Fassung: RIS, geltende Fassung vom 16. Dezember 2026, CC BY 4.0, UGB (Gesetzesnummer `10001702`): § 197 (`NOR12021922`), § 198 (`NOR40258759`), § 199 (`NOR12038623`), § 200 (`NOR12021924`).
+Fassung: RIS, geltende Fassung vom 16. Dezember 2026, CC BY 4.0, UGB (Gesetzesnummer `10001702`): § 197 (`NOR12021922`), § 198 (`NOR40258759`), § 199 (`NOR12038623`), § 200 (`NOR12021924`), § 908 Abs 11 (`NOR40275592`).
+
+Künftige Fassung (Geschäftsjahre nach dem 31. Dezember 2026): § 198 `NOR40275557` ohne Abs 7, BGBl. I Nr. 6/2026.
 
 Zitate:
 * **§ 197 UGB:**
@@ -19,6 +22,7 @@ Zitate:
   * § 198 Abs 6: „Als Rechnungsabgrenzungsposten sind auf der Passivseite Einnahmen vor dem Abschlußstichtag auszuweisen, soweit sie Ertrag für eine bestimmte Zeit nach diesem Tag sind.“
   * § 198 Abs 7 Satz 1: „Ist der Rückzahlungsbetrag einer Verbindlichkeit zum Zeitpunkt ihrer Begründung höher als der Ausgabebetrag, so ist der Unterschiedsbetrag in den Rechnungsabgrenzungsposten auf der Aktivseite aufzunehmen und gesondert auszuweisen.“
   * § 198 Abs 7 Satz 2: „Der eingesetzte Betrag ist durch planmäßige jährliche Abschreibung zu tilgen.“
+  * § 908 Abs 11 Satz 1: „§ 198 Abs. 7 tritt mit Ablauf des 31. Dezember 2026 außer Kraft und ist auf Jahresabschlüsse für Geschäftsjahre nicht mehr anzuwenden, die nach dem 31. Dezember 2026 beginnen.“
   * § 198 Abs 8 Satz 1: „Für Rückstellungen gilt folgendes:“
   * § 198 Abs 8 Z 1: „Rückstellungen sind für ungewisse Verbindlichkeiten und für drohende Verluste aus schwebenden Geschäften zu bilden, die am Abschlußstichtag wahrscheinlich oder sicher, aber hinsichtlich ihrer Höhe oder des Zeitpunkts ihres Eintritts unbestimmt sind.“
   * § 198 Abs 8 Z 2 Satz 1: „Rückstellungen dürfen außerdem für ihrer Eigenart nach genau umschriebene, dem Geschäftsjahr oder einem früheren Geschäftsjahr zuzuordnende Aufwendungen gebildet werden, die am Abschlußstichtag wahrscheinlich oder sicher, aber hinsichtlich ihrer Höhe oder des Zeitpunkts ihres Eintritts unbestimmt sind.“
@@ -86,7 +90,7 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 197 (0 Tr
 * **Gesonderter Ausweis (`bilanzgruppen_gesondert`):** § 198 Abs 1.
 * **Anlage oder Umlauf (`anlage_umlauf_gegenseitig`):** Abs 2 und Abs 4 sind Gegenstücke: Was nicht bestimmt ist, dauernd dem Geschäftsbetrieb zu dienen, ist Umlaufvermögen.
 * **Rechnungsabgrenzung (`rap_beidseitig`):** Abs 5 und Abs 6, nur soweit der Aufwand oder Ertrag eine bestimmte Zeit nach dem Stichtag betrifft.
-* **Disagio (`disagio_tilgung`):** Abs 7: Unterschiedsbetrag aktivieren, planmäßig jährlich tilgen.
+* **Disagio (`disagio_tilgung`, `disagio_ab_2027_nicht_mehr`):** Abs 7: Unterschiedsbetrag aktivieren, planmäßig jährlich tilgen, für Geschäftsjahre, die bis 31. Dezember 2026 beginnen. Danach steht der Unterschiedsbetrag nicht mehr im Abgrenzungsposten, sondern wirkt im Erfüllungsbetrag der Verbindlichkeit (`PassivpostenWertansaetze.aufwandUeberLaufzeit`); Verbindlichkeiten aus früheren Abschlüssen dürfen nach altem Recht weitergeführt werden (§ 908 Abs 11 Satz 3).
 * **Rückstellungen (`rueckstellung_pflicht`, `rueckstellung_aufwand_gob`, `rueckstellung_unwesentlich_wahlrecht`, `rueckstellung_nicht_vorgesehen`, `rueckstellung_prozesskosten`):** Abs 8.
 * **Latente Steuern (`latent_passiv_pflicht`, `latent_aktiv_je_groesse`, `latent_verlustvortrag`, `latent_ausnahmen`, `latent_aufloesung`):** Abs 9 und Abs 10.
 * **Haftungsverhältnisse (`haftung_vermerk`, `haftung_rueckgriff_unerheblich`):** § 199.
@@ -108,9 +112,11 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 197 (0 Tr
 `latent_hoehe_ohne_abzinsung` und `haftung_rueckgriff_unerheblich` sind Dokumentationssätze für ignorierte Parameter (die Jahre und der gleichwertige Rückgriff ändern nichts); Mutanten dieser Parameter sind gleichwertig. Die Liste `bilanzgruppen` ist durch `bilanzgruppen_liste` festgelegt, die Beispielwerte `keineAusnahme` durch `keine_ausnahme_felder`; in `latenteSteuern` wird die Grenze von `latente_steuern_grenze` getötet (der Mutant `0 ≤` ist gleichwertig, weil die Nettobelastung 0 vorher abgefangen wird). `gesondertAusgewiesen` hat keinen gültigen Mutanten; als Handmutant gilt `all` zu `any`, den `bilanzgruppen_gesondert` bricht. Überlebende Mutanten, die nur die Argumente von `Wertung.und` oder `Wertung.oder` vertauschen, sind gleichwertig: die Kleene-Verknüpfungen sind kommutativ. Die Monotoniesätze (`…_monoton`, Schnittstelle `Verfeinerbar`) sind Aussagen für alle Eingaben und brechen keinen Mutanten; sie hängen an den getesteten Definitionen.
 
 Keine Rechtsauskunft. Siehe README.
+
+`tools/mutiere.py` (30. Dezember 2026, nur `disagio`): 10 Mutanten, 8 gültig, 8 getötet, 2 ungültig.
 -/
 
--- Modultabelle: §§ 197 bis 200 UGB (Ansatz, Rechnungsabgrenzung, Rückstellungen, latente Steuern, Haftungsverhältnisse), OGH RS0133203, RS0133204 | `aktivierung_verboten`, `bilanzgruppen_gesondert`, `anlage_umlauf_gegenseitig`, `rap_beidseitig`, `disagio_tilgung`, `rueckstellung_pflicht`
+-- Modultabelle: §§ 197 bis 200 UGB (Ansatz, Rechnungsabgrenzung, Rückstellungen, latente Steuern, Haftungsverhältnisse), OGH RS0133203, RS0133204 | `aktivierung_verboten`, `bilanzgruppen_gesondert`, `anlage_umlauf_gegenseitig`, `rap_beidseitig`, `disagio_tilgung`, `disagio_ab_2027_nicht_mehr`, `rueckstellung_pflicht`
 
 namespace AustrianLawLean.UGB.BilanzAnsatzInhalt
 
@@ -187,8 +193,12 @@ def aktiverRap (ausgabeVorStichtag aufwandNachStichtag : Nat) : Nat := min ausga
 def passiverRap (einnahmeVorStichtag ertragNachStichtag : Nat) : Nat := min einnahmeVorStichtag ertragNachStichtag
 
 /-- Abs 7 Satz 1: Der Unterschiedsbetrag zwischen höherem Rückzahlungsbetrag und Ausgabebetrag einer Verbindlichkeit, aktiv abzugrenzen.
+    `gjBeginn`: Beginn des Geschäftsjahres. Nach dem 31. Dezember 2026 gibt es Abs 7 nicht mehr (`none`, § 908 Abs 11 Satz 1).
     @key 10001702/p198/abs7/satz1 -/
-def disagio (rueckzahlungsbetrag ausgabebetrag : Nat) : Nat := rueckzahlungsbetrag - ausgabebetrag
+def disagio (gjBeginn : AustrianLawLean.Grundlagen.Datum) (rueckzahlungsbetrag ausgabebetrag : Nat) : Option Nat :=
+  if AustrianLawLean.Grundlagen.Datum.le gjBeginn ⟨2026, 12, 31⟩ then
+    some (rueckzahlungsbetrag - ausgabebetrag)
+  else none
 
 /-- Abs 7 Satz 2: Der Tilgungsplan tilgt den Betrag durch planmäßige jährliche Abschreibungen ganz (die Raten summieren sich zum Betrag).
     @key 10001702/p198/abs7/satz2 -/
@@ -443,9 +453,14 @@ theorem rap_beidseitig :
 
 /-- § 198 Abs 7: Der Unterschiedsbetrag; der Tilgungsplan muss ihn ganz tilgen. -/
 theorem disagio_tilgung :
-    disagio 1000 950 = 50 ∧ disagio 1000 1000 = 0 ∧ disagio 900 1000 = 0 ∧
+    disagio ⟨2026, 1, 1⟩ 1000 950 = some 50 ∧ disagio ⟨2026, 1, 1⟩ 1000 1000 = some 0 ∧ disagio ⟨2026, 1, 1⟩ 900 1000 = some 0 ∧
     tilgungsplanGenuegt 50 [10, 10, 10, 10, 10] = true ∧ tilgungsplanGenuegt 50 [10, 10, 10, 10] = false ∧
     tilgungsplanGenuegt 50 [10, 10, 10, 10, 11] = false := by decide
+
+/-- **§ 908 Abs 11 Satz 1:** Ein am 31. Dezember 2026 begonnenes Geschäftsjahr kennt Abs 7 noch, ein am 1. Jänner 2027 begonnenes
+    nicht mehr. -/
+theorem disagio_ab_2027_nicht_mehr :
+    disagio ⟨2026, 12, 31⟩ 1000 950 = some 50 ∧ disagio ⟨2027, 1, 1⟩ 1000 950 = none := by decide
 
 /-- Ein Beispielfall für eine ungewisse Verbindlichkeit, wahrscheinlich, ungewiss, mit Ursache vor dem Stichtag, wesentlich. -/
 def beispielFall : Fall where

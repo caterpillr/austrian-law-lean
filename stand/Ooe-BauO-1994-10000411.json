@@ -42,6 +42,21 @@
       "land": "Oberösterreich",
       "gesetzesnummer": "10000411",
       "art": "§",
+      "nummer": "25a",
+      "dokumentnummer": "LOO40025039",
+      "hash": "sha256:bcaec80a04eac31fc32ec0e9e44ab8056f077be8fec2bc32e276ee5c49cc8412",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/Bauordnung/Baubeginn.lean"
+      ],
+      "notiz": "Baubeginn"
+    },
+    {
+      "kurz": "Oö. BauO 1994",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "10000411",
+      "art": "§",
       "nummer": "26",
       "dokumentnummer": "LOO40025040",
       "hash": "sha256:ac9b8ef1d2ef09a6a677dfcf75a63ff691d4ba1506821658b3880fe7d5a87eaa",
@@ -124,6 +139,21 @@
         "AustrianLawLean/Raumordnung/Zulaessigkeit.lean"
       ],
       "land": "Oberösterreich"
+    },
+    {
+      "kurz": "Oö. BauO 1994",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "10000411",
+      "art": "§",
+      "nummer": "39",
+      "dokumentnummer": "LOO40007188",
+      "hash": "sha256:978f5e2a12e80682bb0675821b0754d4a48987b5bf3b144a27584921b13c4536",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/Bauordnung/Baubeginn.lean"
+      ],
+      "notiz": "Baubeginn"
     }
   ],
   "judikatur": [

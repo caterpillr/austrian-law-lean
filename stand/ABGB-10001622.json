@@ -1186,6 +1186,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/ABGB/DiagrammNachbar.lean",
         "AustrianLawLean/ABGB/Nachbarrecht.lean",
         "site/gerichte.md"
       ]
@@ -1200,6 +1201,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/ABGB/DiagrammNachbar.lean",
         "AustrianLawLean/ABGB/Nachbarrecht.lean"
       ]
     },
@@ -1213,6 +1215,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/ABGB/DiagrammNachbar.lean",
         "AustrianLawLean/ABGB/Nachbarrecht.lean"
       ]
     },
@@ -4059,7 +4062,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
-        "AustrianLawLean/ABGB/Besitzschutz.lean"
+        "AustrianLawLean/ABGB/Besitzschutz.lean",
+        "AustrianLawLean/ABGB/DiagrammNachbar.lean"
       ]
     },
     {
@@ -4280,6 +4284,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
+        "AustrianLawLean/ABGB/DiagrammNachbar.lean",
         "AustrianLawLean/ABGB/EigentumSchranken.lean"
       ]
     },
@@ -14316,7 +14321,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
-        "AustrianLawLean/ABGB/BaumEigentum.lean"
+        "AustrianLawLean/ABGB/BaumEigentum.lean",
+        "AustrianLawLean/ABGB/DiagrammNachbar.lean"
       ]
     },
     {
@@ -17221,6 +17227,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
+        "AustrianLawLean/ABGB/DiagrammNachbar.lean",
         "AustrianLawLean/ABGB/ScheidewandGrenzeinrichtung.lean"
       ]
     },
@@ -17273,6 +17280,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
+        "AustrianLawLean/ABGB/DiagrammNachbar.lean",
         "AustrianLawLean/ABGB/ScheidewandGrenzeinrichtung.lean"
       ]
     },

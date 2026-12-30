@@ -1,0 +1,2 @@
+### Wahlen, Zivildienst, Gewerbe und Weiteres
+| Niederösterreich, nicht im Landtag vertretene Partei: Förderung für die Wahlwerbung beantragen (mit Prüfbericht) | 6 Monate | Wahltag | nicht sicher, früher handeln | Der Anspruch ist verloren | [§ 4 NÖ Parteienfinanzierungsgesetz](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40000066/LNO40000066.html) · [Modell](AustrianLawLean/NOePartFinG/Foerderung.lean) |

@@ -7,7 +7,8 @@ import AustrianLawLean.Grundlagen.Wertung
 
 Keine Rechtsauskunft. Siehe README.
 
-Fassung: RIS 20.12.2026, GrundanteilV §§ 1 bis 3 (NOR40180727, NOR40180728, NOR40180729), LVO §§ 1, 2 und 8 (NOR40261129, NOR40261130, NOR40261133), EStG 1988 § 16 (NOR40274823), § 19 (NOR40246107), § 20 (NOR40248368) und § 124b (NOR40280839).
+Fassung: RIS 30.12.2026, GrundanteilV §§ 1 bis 3 (NOR40180727, NOR40180728, NOR40180729), LVO §§ 1, 2 und 8 (NOR40261129, NOR40261130, NOR40261133), EStG 1988 § 16 (NOR40282686), § 19 (NOR40246107), § 20 (NOR40248368) und § 124b (NOR40282710).
+Zitate ohne Änderungsvermerk wurden am 20.12.2026 gelesen, damals: § 16 `NOR40274823`, § 124b `NOR40280839`.
 
 § 2 Abs 1 GrundanteilV (Auszug): „In Gemeinden mit weniger als 100 000 Einwohnern sind als Anteil des Grund und Bodens 20% auszuscheiden, wenn der durchschnittliche Quadratmeterpreis für als Bauland gewidmete und voll aufgeschlossene unbebaute Grundstücke (baureifes Land) weniger als 400 Euro beträgt.“
 

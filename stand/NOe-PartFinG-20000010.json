@@ -1,0 +1,51 @@
+{
+  "land": "Niederösterreich",
+  "gesetzesnummer": "20000010",
+  "indizes": [
+    "03 Wahlrecht - allgemeine Vertretungskörper"
+  ],
+  "normen": [
+    {
+      "kurz": "NÖ PartFinG",
+      "gesetzesnummer": "20000010",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LNO40000064",
+      "hash": "sha256:fb3622fefb4410e8866b6034ebba55d2a504798a9dde9b33135f05d592732a6b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/NOePartFinG/Foerderung.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ PartFinG",
+      "gesetzesnummer": "20000010",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LNO40000065",
+      "hash": "sha256:a9e043d2f4b9292c45f7a18f7e20626d0db39eae8425cb0b67c3ce5d0efceebe",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/NOePartFinG/Foerderung.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ PartFinG",
+      "gesetzesnummer": "20000010",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LNO40000066",
+      "hash": "sha256:6b4812a18ec83282cfbca6bb626519a6944bc45c6e1803762ef5009b9262cc93",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/NOePartFinG/Foerderung.lean"
+      ]
+    }
+  ]
+}

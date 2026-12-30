@@ -5,9 +5,10 @@ import AustrianLawLean.EStG.Krypto
 /-!
 # Wegzugsbesteuerung bei Kapitalvermögen und Kryptowährungen (§ 27 Abs 6 Z 1 lit a bis f, § 27a Abs 3 Z 2 lit b EStG 1988)
 
-Fassung: RIS, geltende Fassung am 5. Dezember 2026, CC BY 4.0. EStG 1988 § 27 (`NOR40278425`), § 27a
-(`NOR40263362`), § 1 (`NOR40274820`), § 31 (`NOR40137548`), § 124b (`NOR40280839`, Z 384 und Z 493). Die Grundzüge (Tatbestand, Wert) stehen in
+Fassung: RIS, geltende Fassung am 30. Dezember 2026, CC BY 4.0. EStG 1988 § 27 (`NOR40282696`), § 27a
+(`NOR40263362`), § 1 (`NOR40274820`), § 31 (`NOR40137548`), § 124b (`NOR40282710`, Z 384 und Z 493). Die Grundzüge (Tatbestand, Wert) stehen in
 `EStG/Wegzug` (AP 87), die Ratenzahlung nach § 6 Z 6 in `EStG/WegzugBetrieb`.
+Zitate ohne Änderungsvermerk wurden am 5. Dezember 2026 gelesen, damals: § 27 `NOR40278425`, § 124b `NOR40280839`.
 
 Zitate:
 * **§ 1 Abs 2 EStG:** „Unbeschränkt steuerpflichtig sind jene natürlichen Personen, die im Inland einen
@@ -134,6 +135,8 @@ Abfrage: `ris.py judikatur "EStG 1988 §27 Abs6" --gericht Vwgh` (2 Rechtssätze
 * Wegzug nicht natürlicher Personen im Einzelnen (nur Parameter `natuerlich`), Derivate und Stückzinsen,
   Wegzug über die Grenze des EWR-Abkommens mit Staaten ohne Amts- und Vollstreckungshilfe (Eingabe des Zielstaats).
 * Aufschub bei der Einkommensteuererklärung, Antragstellung im Einzelnen (Wahrheitswert `antrag`).
+
+**Änderung BGBl. I Nr. 129/2026** (§ 27 Abs 6 Z 1 lit f letzter Satz, `NOR40282696`, seit 29. Dezember 2026): „Erfolgt die Festsetzung ausschließlich aufgrund der Verletzung der Nachweispflicht, ist § 27a Abs. 3 Z 2 lit. b letzter Satz nicht anzuwenden, es sei denn, die Wirtschaftsgüter, für die die Festsetzung erfolgt ist, werden bis zum Ablauf der Beschwerdefrist gegen den ergangenen Festsetzungsbescheid veräußert.“ Modelliert in `bemessungBeiFestsetzung`.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -448,5 +451,27 @@ theorem rueckkehr_beispiele :
     einkuenfteNachRueckkehr true 6500000 5000000 7000000 0 = 1500000 ∧
     einkuenfteNachRueckkehr false 6500000 5000000 7000000 0 = -500000 ∧
     einkuenfteNachRueckkehr true 6500000 5000000 7000000 800000 = 700000 := by decide
+
+/-! ## Festsetzung nur wegen Verletzung der Nachweispflicht (§ 27 Abs 6 Z 1 lit f letzter Satz) -/
+
+/-- § 27 Abs 6 Z 1 lit f letzter Satz (BGBl. I Nr. 129/2026, in Kraft seit 29. Dezember 2026, ohne eigene
+    Übergangsbestimmung): Erfolgt die Festsetzung ausschließlich aufgrund der Verletzung der Nachweispflicht, ist
+    die Berücksichtigung späterer Wertminderungen (§ 27a Abs 3 Z 2 lit b letzter Satz) nicht anzuwenden, außer die
+    Wirtschaftsgüter werden bis zum Ablauf der Beschwerdefrist gegen den Festsetzungsbescheid veräußert.
+    Ergebnis: Bemessung in Cent. Lesart: maßgeblich ist der Tag der Festsetzung; vorher gilt die Wertminderung wie
+    bisher.
+    Stelle: § 27 Abs 6 Z 1 lit f letzter Satz. -/
+def bemessungBeiFestsetzung (festsetzung : Datum) (nurNachweisVerletzt bisBeschwerdefristVeraeussert : Bool)
+    (gemeinerWert ak erloes : Nat) (anderswoBeruecksichtigt : Bool) : Nat :=
+  if Datum.le ⟨2026, 12, 29⟩ festsetzung && nurNachweisVerletzt && !bisBeschwerdefristVeraeussert then
+    wegzugBemessung gemeinerWert ak
+  else bemessungNachVeraeusserung gemeinerWert ak erloes anderswoBeruecksichtigt
+
+theorem nachweis_wertminderung :
+    bemessungBeiFestsetzung ⟨2028, 3, 1⟩ true false 100000 40000 70000 false = 60000 ∧
+    bemessungBeiFestsetzung ⟨2028, 3, 1⟩ true true 100000 40000 70000 false = 30000 ∧
+    bemessungBeiFestsetzung ⟨2028, 3, 1⟩ false false 100000 40000 70000 false = 30000 ∧
+    bemessungBeiFestsetzung ⟨2026, 12, 28⟩ true false 100000 40000 70000 false = 30000 ∧
+    bemessungBeiFestsetzung ⟨2026, 12, 29⟩ true false 100000 40000 70000 false = 60000 := by decide
 
 end AustrianLawLean.EStG.WegzugFolgen

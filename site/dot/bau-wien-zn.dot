@@ -1,0 +1,25 @@
+digraph "Zaun oder Mauer in Wien" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Zaun oder Mauer in Wien"; labelloc=t; fontname="Helvetica";
+  "zn0" [label="Hält es sicher keine Erde\nzurück (keine Stützmauer)?", URL="docs/AustrianLawLean/WrBO/Querschnitt.html#AustrianLawLean.WrBO.verfahren", tooltip="Hält es sicher keine Erde zurück (keine Stützmauer)?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40018196/LWI40018196.html", fillcolor="#dbe9f7"];
+  "zn1" [label="Feste Konstruktion (nicht bloß\nMaschendraht an lose\ngesteckten Stehern oder eine\nHecke)?", URL="docs/AustrianLawLean/WrBO/Querschnitt.html#AustrianLawLean.WrBO.verfahren", tooltip="Feste Konstruktion (nicht bloß Maschendraht an lose gesteckten Stehern oder eine Hecke)?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40018196/LWI40018196.html", fillcolor="#f2f2f2"];
+  "zn2" [label="Nicht zur Straße, zum Friedhof\noder zu einer öffentlichen\nFläche hin?", URL="docs/AustrianLawLean/WrBO/Querschnitt.html#AustrianLawLean.WrBO.verfahren", tooltip="Nicht zur Straße, zum Friedhof oder zu einer öffentlichen Fläche hin?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40018196/LWI40018196.html", fillcolor="#f2f2f2"];
+  "zn3" [label="Höhe höchstens 2,50 m?", URL="docs/AustrianLawLean/WrBO/Querschnitt.html#AustrianLawLean.WrBO.verfahren", tooltip="Höhe höchstens 2,50 m?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40018196/LWI40018196.html", fillcolor="#f2f2f2"];
+  "zn4" [label="Trockensteinmauer ohne Zaun\ndarauf, wegen des Hangs nötig,\nmindestens 1,5 m von der\nGrenze, höchstens 1 m hoch, ohne\nEinfluss auf Bauwerke?", URL="docs/AustrianLawLean/WrBO/Querschnitt.html#AustrianLawLean.WrBO.verfahren", tooltip="Trockensteinmauer ohne Zaun darauf, wegen des Hangs nötig, mindestens 1,5 m von der Grenze, höchstens 1 m hoch, ohne Einfluss auf Bauwerke?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40018196/LWI40018196.html", fillcolor="#f2f2f2"];
+  "zn-frei" [label="Frei: ohne Antrag\nsofort beginnen.\nWidmung, Abstände,\nBebauungsplan und\nandere Gesetze gelten\ntrotzdem.", URL="docs/AustrianLawLean/WrBO/Querschnitt.html#AustrianLawLean.WrBO.verfahren", tooltip="Frei: ohne Antrag sofort beginnen. Widmung, Abstände, Bebauungsplan und andere Gesetze gelten trotzdem.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40018196/LWI40018196.html", fillcolor="#d0d0d0", peripheries=2];
+  "zn-bew" [label="Baubewilligung nötig.\nErst beginnen, wenn\nsie rechtskräftig ist.\nMit Bauführer; Beginn\nvorher melden.", URL="docs/AustrianLawLean/WrBO/Querschnitt.html#AustrianLawLean.WrBO.verfahren", tooltip="Baubewilligung nötig. Erst beginnen, wenn sie rechtskräftig ist. Mit Bauführer; Beginn vorher melden.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40016441/LWI40016441.html", fillcolor="#d0d0d0", peripheries=2];
+  "zn-offen" [label="Offen: vielleicht\nkein Verfahren nötig.\nVorher das Bauamt\nfragen.", URL="docs/AustrianLawLean/WrBO/Querschnitt.html#AustrianLawLean.WrBO.verfahren", tooltip="Offen: vielleicht kein Verfahren nötig. Vorher das Bauamt fragen.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40018196/LWI40018196.html", fillcolor="#d0d0d0", peripheries=2];
+  "zn-offen2" [label="Offen: Noch nicht\nbeginnen.\nErst die MA 37 fragen.", URL="docs/AustrianLawLean/WrBO/Querschnitt.html#AustrianLawLean.WrBO.verfahren", tooltip="Offen: Noch nicht beginnen. Erst die MA 37 fragen.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40018196/LWI40018196.html", fillcolor="#d0d0d0", peripheries=2];
+  "zn0" -> "zn1" [label="ja"];
+  "zn1" -> "zn2" [label="ja"];
+  "zn2" -> "zn3" [label="ja"];
+  "zn3" -> "zn-frei" [label="ja"];
+  "zn3" -> "zn-bew" [label="nein oder\nweiß nicht"];
+  "zn2" -> "zn-bew" [label="nein oder\nweiß nicht"];
+  "zn1" -> "zn-offen" [label="nein oder\nweiß nicht"];
+  "zn0" -> "zn4" [label="nein oder\nweiß nicht"];
+  "zn4" -> "zn-frei" [label="ja"];
+  "zn4" -> "zn-offen2" [label="nein oder\nweiß nicht"];
+}

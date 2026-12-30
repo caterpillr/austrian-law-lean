@@ -377,7 +377,7 @@ theorem estg_reihenfolge_absetzbetraege (t f u : Nat) :
 /-- **Frage:** Ein Ehepaar hat ein 6-jähriges Kind; ein Partner hat 0 € Tarifsteuer (ohne
     Kindermehrbetrags-Ausgleich nach Abs 7), der andere 4 000 € Tarifsteuer. Kann der
     Alleinverdiener ab 2027 weiterhin 100 % des Familienbonus Plus (2 000,16 €) beanspruchen?
-    **Antwort:** Nein. Ab 1. Jänner 2027 (§ 33 Abs 3a Z 2 lit b EStG, NOR40279911) ist 100 % / 0 %
+    **Antwort:** Nein. Ab 1. Jänner 2027 (§ 33 Abs 3a Z 2 lit b EStG, NOR40282789) ist 100 % / 0 %
     bei zwei Anspruchsberechtigten nur noch möglich, solange ein Kind unter 4 Jahren oder mit
     erhöhter Familienbeihilfe vorhanden ist. Sonst sind höchstens 75 % (1 500,12 €) möglich —
     die gemeinsame FBP-Entlastung sinkt um 500,04 €. -/
