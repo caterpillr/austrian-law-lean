@@ -28,6 +28,9 @@ Zitate (Wortlaut der Fassung):
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
+@nicht-modelliert 10009018/p1/abs1: Abgrenzung der Backwaren-Erzeugungsbetriebe; vorausgesetzt.
+@nicht-modelliert 10009018/p1/abs2: Ausnahme der Gastgewerbebetriebe; vorausgesetzt.
+@nicht-modelliert 10009018/p1/abs3: Ausnahme für Konditoren und Haushalte; vorausgesetzt.
 @nicht-modelliert 10009018/p8a/abs1: im Modul `Arbeitszeit` (`nachtNach8a`).
 @nicht-modelliert 10009018/p8a/abs2: im Modul `Arbeitszeit` (`istNachtarbeitnehmer`).
 @nicht-modelliert 10009018/p8a/abs3: Begriff, der auf Art VII des Nachtschwerarbeitsgesetzes und Verordnungen verweist.
@@ -58,7 +61,7 @@ Funktionen ohne Datumsangabe gelten nur für Sachverhalte ab diesen Tagen. Früh
   nur dort als Eingabe geführt, wo die Funktion eine Rechtsfolge gibt), § 5 (Nachtzuschlag, siehe `Arbeitszeit`).
 * § 7, § 8d, § 9 (siehe `Arbeitszeit`), § 14 Abs 4 (Anrechnung auf die wöchentliche Ruhe).
 * § 16 Abs 3 (Durchschnitt der letzten 13 Wochen bei leistungsbezogenem Entgelt): der Text nennt nicht, je Tag, Woche oder Stunde.
-* § 17 Abs 1 Z 1 bis 6 (Liste der erlaubten Arbeiten), Abs 3 Z 1 und Abs 4; § 18, § 19, § 21, § 22, § 22a, § 23.
+* § 17 Abs 1 Z 1 bis 6 (Liste der erlaubten Arbeiten), Abs 3 Z 1 und Abs 4; § 18, § 19 Abs 1, § 21, § 22, § 22a, § 23.
 * Verschulden, außerordentliche Milderung und Verjährung bei den Strafen (VStG).
 * Frühjahr 2020: Die Fristen des § 8a Abs 5 und des § 14a sind Fristen des Arbeitsrechts, keine Verfahrensfristen; die
   Unterbrechungen der COVID-19-Gesetze sind auf sie nicht angewandt.
@@ -66,7 +69,7 @@ Funktionen ohne Datumsangabe gelten nur für Sachverhalte ab diesen Tagen. Früh
 ## Befunde
 
 * **Die Strafbestimmung nennt die Zuschläge nicht (`strafbarNachP20`):** §§ 4, 5, 13 und 16 fehlen in der Aufzählung des § 20.
-  Ansprüche daraus bleiben bürgerlich-rechtlich.
+  Andere Strafbestimmungen, etwa die zur Unterentlohnung in § 29 LSD-BG, sind hier nicht modelliert.
 * **Ersatzruhe gebührt nur für Arbeit in den letzten 36 Stunden vor dem nächsten Arbeitsbeginn (`ersatzruheMin`):** Arbeit, die
   weiter zurückliegt, zählt nicht.
 * **Der eigene Urlaubstag verlangt drei Monate Vorlauf (`urlaubstagAngekuendigt`):** am Tag genau drei Monate vorher `offen`.
@@ -99,18 +102,20 @@ example : sonntagszuschlagGenuegt 1500 120 3000 = true := by decide
 example : sonntagszuschlagGenuegt 1500 120 2999 = false := by decide
 
 /-- § 16 Abs 1, 2 und 4: Entgelt für einen Feiertag oder die Ersatzruhe: das ausgefallene Entgelt. Wer während der Feiertagsruhe arbeitet,
-    bekommt zusätzlich das Entgelt für die Arbeit, außer es ist Zeitausgleich nach § 14 Abs 6 vereinbart. `none` für Jugendliche (§ 1 Abs 4).
+    bekommt zusätzlich das Entgelt für die Arbeit, außer es ist Zeitausgleich nach § 14 Abs 6 vereinbart. `none` für Jugendliche (§ 1 Abs 4)
+    und für Feiertage, die auf einen Sonntag fallen (dann gelten §§ 9 bis 13, § 14 Abs 7).
     @key 10009018/p16/abs1
     @key 10009018/p16/abs2
     @key 10009018/p16/abs4 -/
-def feiertagsEntgelt (jugendlich : Bool) (ausgefallenCent arbeitsCent : Nat) (gearbeitet zeitausgleich : Bool) : Option Nat :=
-  if jugendlich then none
+def feiertagsEntgelt (jugendlich feiertagAmSonntag : Bool) (ausgefallenCent arbeitsCent : Nat) (gearbeitet zeitausgleich : Bool) : Option Nat :=
+  if jugendlich || feiertagAmSonntag then none
   else some (ausgefallenCent + if gearbeitet && !zeitausgleich then arbeitsCent else 0)
 
-example : feiertagsEntgelt false 10000 8000 false false = some 10000 := by decide
-example : feiertagsEntgelt false 10000 8000 true false = some 18000 := by decide
-example : feiertagsEntgelt false 10000 8000 true true = some 10000 := by decide
-example : feiertagsEntgelt true 10000 8000 true false = none := by decide
+example : feiertagsEntgelt false false 10000 8000 false false = some 10000 := by decide
+example : feiertagsEntgelt false false 10000 8000 true false = some 18000 := by decide
+example : feiertagsEntgelt false false 10000 8000 true true = some 10000 := by decide
+example : feiertagsEntgelt true false 10000 8000 true false = none := by decide
+example : feiertagsEntgelt false true 10000 8000 true false = none := by decide
 
 /-- § 14 Abs 6: Ein für die Normalarbeitszeit an Feiertagen vereinbarter Zeitausgleich muss mindestens einen Kalendertag oder 36
     Stunden umfassen. `none` für Jugendliche.
@@ -136,7 +141,8 @@ inductive Pause where
   deriving DecidableEq, Repr
 
 /-- § 6: Die Arbeitszeit ist durch eine Ruhepause von einer halben Stunde zu unterbrechen; Unterbrechungen unter 15 Minuten gelten nicht
-    als Ruhepausen (Abs 2). `unterbrechungen` sind die Dauern in Minuten.
+    als Ruhepausen (Abs 2). `unterbrechungen` sind die Dauern in Minuten der Unterbrechungen, die nicht arbeitsbedingt sind
+    (arbeitsbedingte gelten nach Abs 2 nicht als Ruhepausen und gehören nicht in die Liste).
     @key 10009018/p6/abs1/satz1
     @key 10009018/p6/abs2 -/
 def ruhepause (unterbrechungen : List Nat) : Pause :=
@@ -151,12 +157,14 @@ example : ruhepause [15, 15] = .offen := by decide
 example : ruhepause [14, 14, 14] = .nichtEingehalten := by decide
 example : ruhepause [15, 14] = .nichtEingehalten := by decide
 
-/-- § 6 Abs 1 Satz 2: Von einer Pause werden 15 Minuten in die Arbeitszeit eingerechnet, auch wenn sie länger dauert.
+/-- § 6 Abs 1 Satz 2: Von der Ruhepause werden 15 Minuten in die Arbeitszeit eingerechnet, auch wenn sie länger dauert. `none` für eine
+    Unterbrechung unter 15 Minuten, die keine Ruhepause ist (Abs 2).
     @key 10009018/p6/abs1/satz2 -/
-def bezahltePausenMin (pauseMin : Nat) : Nat := min pauseMin 15
+def bezahltePausenMin (pauseMin : Nat) : Option Nat := if pauseMin < 15 then none else some 15
 
-example : bezahltePausenMin 30 = 15 := by decide
-example : bezahltePausenMin 60 = 15 := by decide
+example : bezahltePausenMin 30 = some 15 := by decide
+example : bezahltePausenMin 60 = some 15 := by decide
+example : bezahltePausenMin 14 = none := by decide
 
 /-- Kurze Unterbrechungen unter 15 Minuten ändern das Ergebnis nie. -/
 theorem kurze_unterbrechung_egal (m : Nat) (hm : m < 15) (l : List Nat) : ruhepause (m :: l) = ruhepause l := by
@@ -250,15 +258,22 @@ example : zusatzruhenDecken 240 [240] = false := by decide
 example : zusatzruhenDecken 1440 [720] = false := by decide
 
 /-- § 8a Abs 5 Satz 1: ohne Schichtarbeit sind die Ruhen bis zum Ablauf von vier Kalenderwochen nach Ende des Zeitraums zu gewähren.
-    Lesart: vier Wochen sind 28 Tage; fällt der letzte Tag auf einen freien Tag, ist es bis zum nächsten Werktag `offen`. Bei
-    Schichtarbeit (Ende des nächsten Schichtturnusses) ist die Frist eine Eingabe und hier `none`.
+    Zwei Lesarten: 28 Tage ab dem Ende, oder vier volle Kalenderwochen (bis zum Sonntag der vierten Woche nach der Woche des Endes).
+    Dazwischen `offen`; fällt ein Ende auf einen freien Tag, ist es bis zum nächsten Werktag `offen`. Bei Schichtarbeit (Ende des
+    nächsten Schichtturnusses) ist die Frist eine Eingabe und hier `none`.
     @key 10009018/p8a/abs5/satz1 -/
 def zusatzruheFrist (schichtarbeit : Bool) (zeitraumEnde gewaehrt : Datum) : Option Wertung :=
   if schichtarbeit then none
-  else some (Fristende.rechtzeitigMitOderOhneVerschiebung (Datum.plusTage zeitraumEnde 28) gewaehrt)
+  else
+    let tage := Fristende.rechtzeitigMitOderOhneVerschiebung (Datum.plusTage zeitraumEnde 28) gewaehrt
+    let wochen := Fristende.rechtzeitigMitOderOhneVerschiebung
+      (Datum.plusTage zeitraumEnde (6 - Datum.wochentag zeitraumEnde + 28)) gewaehrt
+    some (if tage == .ja then .ja else if wochen == .nein then .nein else .offen)
 
-example : zusatzruheFrist false ⟨2026, 11, 3⟩ ⟨2026, 12, 1⟩ = some .ja := by decide
-example : zusatzruheFrist false ⟨2026, 11, 3⟩ ⟨2026, 12, 2⟩ = some .nein := by decide
+/-- Ende Dienstag, 3. 11. 2026: 28 Tage sind der 1. 12.; vier volle Kalenderwochen reichen bis Sonntag, 6. 12. -/
+example : zusatzruheFrist false ⟨2026, 11, 3⟩ ⟨2026, 12, 1⟩ = some .ja := by decide +kernel
+example : zusatzruheFrist false ⟨2026, 11, 3⟩ ⟨2026, 12, 2⟩ = some .offen := by decide +kernel
+example : zusatzruheFrist false ⟨2026, 11, 3⟩ ⟨2026, 12, 9⟩ = some .nein := by decide +kernel
 example : zusatzruheFrist true ⟨2026, 11, 3⟩ ⟨2026, 12, 1⟩ = none := by decide
 
 /-- § 8c: Anspruch auf Versetzung auf einen Tagesarbeitsplatz bei nachgewiesener Gesundheitsgefährdung (Z 1) oder unbedingt notwendigen
@@ -389,38 +404,44 @@ example : feiertagsruhe false (-120) 1400 = some .nein := by decide
 example : feiertagsruhe true 0 1440 = none := by decide
 
 /-- § 14 Abs 5: bei mehrschichtiger Arbeit beginnt die Feiertagsruhe spätestens mit dem Ende der Nachtschicht zum Feiertag und endet
-    frühestens mit dem Beginn der Nachtschicht zum nächsten Werktag, oder ab 12 Uhr, wenn das vereinbart ist. `none` für Jugendliche.
+    frühestens mit dem Beginn der Nachtschicht zum nächsten Werktag, oder ab 12 Uhr, wenn das vereinbart ist. Ist die Ruhe dabei kürzer
+    als die 24 Stunden des Abs 1, ist es `offen` (ob Abs 5 diese Dauer verdrängt, sagt der Text nicht). `none` für Jugendliche.
     @key 10009018/p14/abs5 -/
 def schichtFeiertagsruhe (jugendlich : Bool) (beginn ende schichtendeZumFeiertag schichtbeginnZumWerktag : Int)
-    (bisZwoelfVereinbart : Bool) : Option Bool :=
+    (bisZwoelfVereinbart : Bool) : Option Wertung :=
   if jugendlich then none
-  else some (decide (beginn ≤ schichtendeZumFeiertag) &&
-    decide ((if bisZwoelfVereinbart then 720 else schichtbeginnZumWerktag) ≤ ende))
+  else some (
+    if decide (beginn ≤ schichtendeZumFeiertag) && decide ((if bisZwoelfVereinbart then 720 else schichtbeginnZumWerktag) ≤ ende) then
+      (if 1440 ≤ ende - beginn then .ja else .offen)
+    else .nein)
 
-example : schichtFeiertagsruhe false 360 1320 360 1320 false = some true := by decide
-example : schichtFeiertagsruhe false 361 1320 360 1320 false = some false := by decide
-example : schichtFeiertagsruhe false 360 1319 360 1320 false = some false := by decide
-example : schichtFeiertagsruhe false 360 720 360 1320 true = some true := by decide
+example : schichtFeiertagsruhe false (-120) 1320 360 1320 false = some .ja := by decide
+example : schichtFeiertagsruhe false 361 1320 360 1320 false = some .nein := by decide
+example : schichtFeiertagsruhe false 360 1319 360 1320 false = some .nein := by decide
+example : schichtFeiertagsruhe false 360 720 360 1320 true = some .offen := by decide
 example : schichtFeiertagsruhe true 360 1320 360 1320 false = none := by decide
 
-/-- § 14 Abs 7: Fällt ein Feiertag auf einen Sonntag, sind §§ 9 bis 13 anzuwenden statt der Feiertagsregeln.
+/-- § 14 Abs 7: Fällt ein Feiertag auf einen Sonntag, sind §§ 9 bis 13 anzuwenden statt der Feiertagsregeln. `none` für Tage, die kein
+    Feiertag sind (dazu sagt Abs 7 nichts), und vor dem 22. 3. 2019.
     @key 10009018/p14/abs7 -/
 def sonntagsregelnGelten (d : Datum) : Option Bool :=
-  if !Datum.le ⟨2019, 3, 22⟩ d then none else some (ARG.Feiertage.istFeiertag d && ARG.Feiertage.istSonntag d)
+  if !Datum.le ⟨2019, 3, 22⟩ d || !ARG.Feiertage.istFeiertag d then none else some (ARG.Feiertage.istSonntag d)
 
 /-- 1. November 2026 (Allerheiligen) ist ein Sonntag. -/
 example : sonntagsregelnGelten ⟨2026, 11, 1⟩ = some true := by decide
 example : sonntagsregelnGelten ⟨2027, 11, 1⟩ = some false := by decide
+example : sonntagsregelnGelten ⟨2026, 11, 8⟩ = none := by decide
 
 /-! ## Der persönliche Feiertag (§§ 14a, 22b) -/
 
 /-- § 14a Abs 1 Satz 2 und § 22b Abs 2: War der Zeitpunkt rechtzeitig bekannt gegeben? Drei Monate im Vorhinein; am Tag, an dem
     genau drei Monate fehlen, `offen`, ebenso wenn nur freie Tage dazwischen liegen. In den drei Monaten ab 22. 3. 2019 genügten zwei
-    Wochen (§ 22b Abs 2, Zählung: ab 15 Tagen ja, 14 offen). `none` vor dem 22. 3. 2019.
+    Wochen (§ 22b Abs 2, Zählung: ab 15 Tagen ja, 14 offen). Verlangt ist die schriftliche Bekanntgabe. `none` vor dem 22. 3. 2019.
     @key 10009018/p14a/abs1/satz2
     @key 10009018/p22b/abs2 -/
-def urlaubstagAngekuendigt (bekanntgabe urlaubstag : Datum) : Option Wertung :=
+def urlaubstagAngekuendigt (schriftlich : Bool) (bekanntgabe urlaubstag : Datum) : Option Wertung :=
   if !Datum.le ⟨2019, 3, 22⟩ bekanntgabe then none
+  else if !schriftlich then some .nein
   else
     let drei := Datum.plusMonate bekanntgabe 3
     let regel : Wertung :=
@@ -437,15 +458,16 @@ def urlaubstagAngekuendigt (bekanntgabe urlaubstag : Datum) : Option Wertung :=
       else regel)
 
 /-- Urlaubstag 10. 3. 2027 (Mittwoch): bekannt am 9. 12. 2026 ja, am 10. 12. offen, am 11. 12. nein. -/
-example : urlaubstagAngekuendigt ⟨2026, 12, 9⟩ ⟨2027, 3, 10⟩ = some .ja := by decide +kernel
-example : urlaubstagAngekuendigt ⟨2026, 12, 10⟩ ⟨2027, 3, 10⟩ = some .offen := by decide +kernel
-example : urlaubstagAngekuendigt ⟨2026, 12, 11⟩ ⟨2027, 3, 10⟩ = some .nein := by decide +kernel
+example : urlaubstagAngekuendigt true ⟨2026, 12, 9⟩ ⟨2027, 3, 10⟩ = some .ja := by decide +kernel
+example : urlaubstagAngekuendigt true ⟨2026, 12, 10⟩ ⟨2027, 3, 10⟩ = some .offen := by decide +kernel
+example : urlaubstagAngekuendigt true ⟨2026, 12, 11⟩ ⟨2027, 3, 10⟩ = some .nein := by decide +kernel
 /-- Der letzte Tag, drei Monate vor Montag, 15. 3. 2027, ist der 15. 12. 2026 (Dienstag). -/
-example : urlaubstagAngekuendigt ⟨2026, 12, 16⟩ ⟨2027, 3, 15⟩ = some .nein := by decide +kernel
+example : urlaubstagAngekuendigt true ⟨2026, 12, 16⟩ ⟨2027, 3, 15⟩ = some .nein := by decide +kernel
 /-- 2019, Übergang: zwei Wochen genügen. -/
-example : urlaubstagAngekuendigt ⟨2019, 4, 1⟩ ⟨2019, 4, 16⟩ = some .ja := by decide +kernel
-example : urlaubstagAngekuendigt ⟨2019, 4, 1⟩ ⟨2019, 4, 14⟩ = some .nein := by decide +kernel
-example : urlaubstagAngekuendigt ⟨2019, 3, 21⟩ ⟨2019, 9, 1⟩ = none := by decide +kernel
+example : urlaubstagAngekuendigt true ⟨2019, 4, 1⟩ ⟨2019, 4, 16⟩ = some .ja := by decide +kernel
+example : urlaubstagAngekuendigt true ⟨2019, 4, 1⟩ ⟨2019, 4, 14⟩ = some .nein := by decide +kernel
+example : urlaubstagAngekuendigt false ⟨2026, 12, 9⟩ ⟨2027, 3, 10⟩ = some .nein := by decide +kernel
+example : urlaubstagAngekuendigt true ⟨2019, 3, 21⟩ ⟨2019, 9, 1⟩ = none := by decide +kernel
 
 /-- Was aus dem eigenen Urlaubstag wird. -/
 inductive Urlaubstag where
@@ -455,16 +477,20 @@ inductive Urlaubstag where
   | gearbeitetDoppeltesEntgelt
   /-- Trotz Ersuchen nicht gearbeitet: Urlaub (§ 14a Abs 2: es steht frei, nicht anzutreten). -/
   | urlaubTrotzErsuchen
+  /-- Gearbeitet ohne Ersuchen des Arbeitgebers: dazu sagt § 14a nichts. -/
+  | nichtGeregelt
   deriving DecidableEq, Repr
 
 /-- § 14a Abs 2: Auf Ersuchen kann man den bekannt gegebenen Urlaubstag freiwillig nicht antreten.
     @key 10009018/p14a/abs2 -/
 def urlaubstagVerlauf (ersuchen gearbeitet : Bool) : Urlaubstag :=
-  if ersuchen then (if gearbeitet then .gearbeitetDoppeltesEntgelt else .urlaubTrotzErsuchen) else .urlaub
+  if ersuchen then (if gearbeitet then .gearbeitetDoppeltesEntgelt else .urlaubTrotzErsuchen)
+  else if gearbeitet then .nichtGeregelt else .urlaub
 
 example : urlaubstagVerlauf true true = .gearbeitetDoppeltesEntgelt := by decide
 example : urlaubstagVerlauf true false = .urlaubTrotzErsuchen := by decide
 example : urlaubstagVerlauf false false = .urlaub := by decide
+example : urlaubstagVerlauf false true = .nichtGeregelt := by decide
 
 /-- § 14a Abs 1 Satz 1: einmal je Urlaubsjahr, aus dem zustehenden Urlaub.
     @key 10009018/p14a/abs1/satz1 -/
@@ -500,12 +526,13 @@ example : freizeitRechtzeitig ⟨1999, 1, 4⟩ ⟨1999, 1, 4⟩ ⟨1999, 1, 10�
 /-- § 15 Abs 1: Anspruch auf die notwendige Freizeit, wenn die Pflichten nicht außerhalb der Arbeitszeit erfüllbar sind und die
     Freistellung mit den Erfordernissen des Betriebs vereinbar ist.
     @key 10009018/p15/abs1 -/
-def freizeitAnspruch (rechtzeitig waehrendRuheBeschaeftigt ausserhalbNichtMoeglich : Bool) (vereinbar : Wertung) : Wertung :=
-  if rechtzeitig && waehrendRuheBeschaeftigt && ausserhalbNichtMoeglich then vereinbar else .nein
+def freizeitAnspruch (rechtzeitig : Wertung) (waehrendRuheBeschaeftigt ausserhalbNichtMoeglich : Bool) (vereinbar : Wertung) : Wertung :=
+  if waehrendRuheBeschaeftigt && ausserhalbNichtMoeglich then Wertung.und rechtzeitig vereinbar else .nein
 
-example : freizeitAnspruch true true true .ja = .ja := by decide
-example : freizeitAnspruch true true true .offen = .offen := by decide
-example : freizeitAnspruch false true true .ja = .nein := by decide
+example : freizeitAnspruch .ja true true .ja = .ja := by decide
+example : freizeitAnspruch .ja true true .offen = .offen := by decide
+example : freizeitAnspruch .offen true true .ja = .offen := by decide
+example : freizeitAnspruch .nein true true .ja = .nein := by decide
 
 /-! ## Grenzen der Ausnahmen (§ 17 Abs 2 und 3) -/
 
@@ -535,6 +562,22 @@ def gemeindeAusnahmeTageZulaessig (bisherTage neueTage : Nat) : Bool := decide (
 
 example : gemeindeAusnahmeTageZulaessig 14 1 = true := by decide
 example : gemeindeAusnahmeTageZulaessig 14 2 = false := by decide
+
+/-! ## Aufzeichnung der Ruhepausen (§ 19 Abs 2) -/
+
+/-- § 19 Abs 2: Ruhepausen müssen nicht aufgezeichnet werden, wenn durch Betriebsvereinbarung Beginn und Ende festgelegt oder innerhalb
+    eines Zeitraums überlassen sind (Z 1), keine längeren Pausen als das Mindestmaß vorgesehen sind (Z 2) und davon nicht abgewichen
+    wird (Z 3). `none` für Jugendliche.
+    @key 10009018/p19/abs2 -/
+def pausenAufzeichnungEntfaellt (jugendlich betriebsvereinbarung zeitFestgelegtOderUeberlassen laengerePausenVorgesehen abgewichen : Bool) :
+    Option Bool :=
+  if jugendlich then none
+  else some (betriebsvereinbarung && zeitFestgelegtOderUeberlassen && !laengerePausenVorgesehen && !abgewichen)
+
+example : pausenAufzeichnungEntfaellt false true true false false = some true := by decide
+example : pausenAufzeichnungEntfaellt false true true true false = some false := by decide
+example : pausenAufzeichnungEntfaellt false false true false false = some false := by decide
+example : pausenAufzeichnungEntfaellt true true true false false = none := by decide
 
 /-! ## Strafen (§ 20) -/
 
