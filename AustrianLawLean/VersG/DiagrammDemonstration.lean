@@ -33,6 +33,9 @@ stützen sich auf die Module und ihre Rechtssätze.
 * § 5 verlangt die hergebrachte Art; der Baum fragt sie für alle genannten Veranstaltungen und behandelt ‚unklar‘ wie ‚nein‘.
 * Ob § 8 auch Unionsbürger trifft, ist offen (`VersG.Ordnung.auslaender`).
 * § 19a verlangt nach der Lesart des Moduls Verstoß gegen das Vermummungsverbot und Waffe zusammen.
+* §§ 7, 7a, 8, 9, 13 und 14 sprechen von ‚Versammlung‘, § 9a und § 12 von den ‚im § 2 erwähnten‘. Die Kästen zu geladenen Gästen nennen die
+  ersten als weiter geltend; das ist der Wortlaut, keine gelesene Entscheidung.
+* Ob Spontanität die Wochenfrist des § 2 Abs 1a berührt, ist nicht untersucht (Bild 2 sagt es).
 
 ## Nicht modelliert
 
@@ -43,7 +46,7 @@ stützen sich auf die Module und ihre Rechtssätze.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Entscheidungsbäume zur Demonstration (§§ 2, 4 bis 9a, 13, 14, 19, 19a VersG) | `anzeige_wie_modell`, `frist_wie_modell`, `anmelden_unklar_nie_frei`, `ort_wie_modell`, `waehrend_wie_modell`
+-- Modultabelle: Entscheidungsbäume zur Demonstration (§§ 2, 4 bis 9a, 13, 14, 19, 19a VersG) | `anzeige_wie_modell`, `frist_wie_modell`, `anmelden_unklar_nie_frei`, `ort_wie_modell`, `ausland_wie_modell`, `waehrend_wie_modell`
 
 set_option autoImplicit false
 
@@ -59,7 +62,7 @@ open VersG.Begriff (Einordnung)
 inductive Blatt where
   | teilnehmer | keineVersammlung | gaeste | wahlbesprechung | brauchtum | weiterFrist
   | woche | zuSpaetWoche | anzeigen | spontan | zuSpaet
-  | bescheid | weiterOrt | auslaender | unionsbuerger | bannmeile | schutzbereich | schutzOffen | behoerdePrueft
+  | bescheid | weiterOrt | auslaender | unionsbuerger | bannmeile | schutzbereich | schutzOffen | drittstaat | behoerdePrueft
   | verlassen | gerichtStrafe | waffe | vermummt | teilnehmen
   deriving DecidableEq, Repr
 
@@ -80,6 +83,8 @@ structure Lage where
   unionsbuerger : Wertung
   parlament : Wertung
   andere : Wertung
+  /-- Die Versammlung dient der politischen Tätigkeit von Drittstaatsangehörigen (§ 6 Abs 2). -/
+  drittstaat : Wertung
   aufgeloest : Wertung
   waffe : Wertung
   vermummt : Wertung
@@ -96,6 +101,7 @@ def urlVermummung : String := link `AustrianLawLean.VersG.Ordnung `vermummungFol
 def urlWaffe : String := link `AustrianLawLean.VersG.Ordnung `verbotNachParagraph9a
 def urlAufloesung : String := link `AustrianLawLean.VersG.Anzeige `verlassenspflicht
 def urlBeschwerde : String := link `AustrianLawLean.VwGVG.Beschwerde `beschwerdefristWochen
+def urlGericht : String := link `AustrianLawLean.VersG.Ordnung `strafbarNachParagraph19a
 
 def nor2 : String := "NOR40193087"
 def nor4 : String := "NOR12004655"
@@ -108,6 +114,7 @@ def nor9 : String := "NOR40034322"
 def nor9a : String := "NOR40034323"
 def nor14 : String := "NOR12004662"
 def nor18 : String := "NOR40154784"
+def nor19a : String := "NOR40154785"
 
 def jn (id text : String) (wert : Lage → Wertung) (nor url : String) (ja nein offen : Baum Lage Blatt) : Baum Lage Blatt :=
   let antwort : Nat → String := fun i => if i = 0 then "ja" else if i = 1 then "nein" else "unklar"
@@ -117,7 +124,7 @@ def brauchtumBaum : Baum Lage Blatt :=
   jn "brauchtum" "Hochzeitszug, Begräbnis,\nProzession, Wallfahrt, erlaubter\nGottesdienst, Brauchtumsfest\noder öffentliche Belustigung,\nin der hergebrachten Art?" Lage.brauchtum nor5 urlPflicht (.blatt .brauchtum) (.blatt .weiterFrist) (.blatt .weiterFrist)
 
 def wahlBaum : Baum Lage Blatt :=
-  jn "wahlbesprechung" "Wahlgespräch oder Treffen mit\nAbgeordneten, in der Wahlzeit,\nnicht unter freiem Himmel?" Lage.wahlbesprechung nor4 urlPflicht (.blatt .wahlbesprechung) brauchtumBaum brauchtumBaum
+  jn "wahlbesprechung" "Wahlgespräch oder Treffen mit\nAbgeordneten, während eine Wahl\nausgeschrieben ist, nicht unter\nfreiem Himmel?" Lage.wahlbesprechung nor4 urlPflicht (.blatt .wahlbesprechung) brauchtumBaum brauchtumBaum
 
 /-- Bild 1: Muss angezeigt werden? -/
 def anmeldenBaum : Baum Lage Blatt :=
@@ -140,65 +147,70 @@ def wocheBaum : Baum Lage Blatt :=
 
 /-- Bild 2: Bis wann? -/
 def fristBaum : Baum Lage Blatt :=
-  jn "fremde" "Nehmen Vertreter fremder\nStaaten oder internationaler\nOrganisationen teil?" Lage.fremdeStaaten nor2 urlFrist wocheBaum stundenBaum wocheBaum
+  jn "fremde" "Nehmen Vertreter fremder\nStaaten, internationaler\nOrganisationen oder anderer\nVölkerrechtssubjekte teil?" Lage.fremdeStaaten nor2 urlFrist wocheBaum stundenBaum wocheBaum
+
+/-- Die Frage nach § 6 Abs 2. -/
+def drittstaatBaum : Baum Lage Blatt :=
+  jn "drittstaat" "Dient sie der politischen\nTätigkeit von Drittstaats-\nangehörigen?" Lage.drittstaat nor6 urlUntersagung (.blatt .drittstaat) (.blatt .behoerdePrueft) (.blatt .drittstaat)
 
 /-- Bild 4: Wo und wann? -/
 def ortBaum : Baum Lage Blatt :=
-  jn "parlament" "Unter freiem Himmel, höchstens\n300 m vom Parlament oder Landtag,\nwährend dort getagt wird?" Lage.parlament nor7 urlParagraph7
+  jn "parlament" "Unter freiem Himmel, höchstens\n300 m vom Gebäude, während\nNationalrat, Bundesrat, Bundes-\nversammlung oder Landtag ver-\nsammelt ist (auch Pausen)?" Lage.parlament nor7 urlParagraph7
     (.blatt .bannmeile)
-    (jn "andere" "Gleichzeitig mit einer anderen,\nrechtmäßigen Versammlung am\nselben Ort oder in deren\nSchutzbereich?" Lage.andere nor7a urlParagraph7a (.blatt .schutzbereich) (.blatt .behoerdePrueft) (.blatt .schutzOffen))
+    (jn "andere" "Gleichzeitig mit einer anderen,\nrechtmäßigen Versammlung am\nselben Ort oder in deren\nSchutzbereich?" Lage.andere nor7a urlParagraph7a (.blatt .schutzbereich) drittstaatBaum (.blatt .schutzOffen))
     (.blatt .schutzOffen)
 
 /-- Bild 3: Gibt es schon ein Verbot, und wer darf leiten? -/
 def verbotBaum : Baum Lage Blatt :=
   jn "bescheid" "Haben Sie schon einen\nBescheid, der die\nVersammlung untersagt?" Lage.bescheid nor18 urlBeschwerde (.blatt .bescheid)
-    (jn "auslaender" "Sind Sie oder ein Leiter oder\nOrdner nicht Österreicher, und\ngeht es um öffentliche Fragen?" Lage.auslaender nor8 urlParagraph8
-      (jn "eu" "Ist es ein Bürger eines\nEU-Staates?" Lage.unionsbuerger nor8 urlParagraph8 (.blatt .unionsbuerger) (.blatt .auslaender) (.blatt .unionsbuerger))
+    (jn "auslaender" "Ist Veranstalter, ein Leiter oder\nOrdner nicht Österreicher, und\ngeht es um öffentliche Fragen?" Lage.auslaender nor8 urlParagraph8
+      (jn "eu" "Sind diese Nicht-Österreicher\nalle Bürger eines EU-Staates?" Lage.unionsbuerger nor8 urlParagraph8 (.blatt .unionsbuerger) (.blatt .auslaender) (.blatt .unionsbuerger))
       (.blatt .weiterOrt) (.blatt .unionsbuerger))
     (.blatt .bescheid)
 
 def waffeBaum : Baum Lage Blatt :=
-  jn "vermummt-w" "Verhüllen Sie auch Ihr Gesicht,\num nicht erkannt zu werden (oder\nhaben Sie Sachen dafür)?" Lage.vermummt nor9 urlVermummung (.blatt .gerichtStrafe) (.blatt .waffe) (.blatt .gerichtStrafe)
+  jn "vermummt-w" "Verhüllen Sie auch Ihr Gesicht,\num nicht erkannt zu werden, oder\nhaben Sie Dinge mit, die ihrem\nWesen nach die Feststellung\nder Identität verhindern sollen?" Lage.vermummt nor9 urlVermummung (.blatt .gerichtStrafe) (.blatt .waffe) (.blatt .gerichtStrafe)
 
 /-- Bild 5: Während der Versammlung. -/
 def waehrendBaum : Baum Lage Blatt :=
   jn "aufgeloest" "Wurde die Versammlung\nfür aufgelöst erklärt?" Lage.aufgeloest nor14 urlAufloesung (.blatt .verlassen)
-    (jn "waffe" "Haben Sie eine Waffe oder einen\nGegenstand, der nur der Gewalt\ndient, dabei?" Lage.waffe nor9a urlWaffe
+    (jn "waffe" "Haben Sie eine Waffe oder Dinge,\ndie geeignet sind und hier nur\ndazu dienen, Gewalt gegen\nMenschen oder Sachen zu üben?" Lage.waffe nor9a urlWaffe
       waffeBaum
-      (jn "vermummt" "Verhüllen Sie Ihr Gesicht, um\nnicht erkannt zu werden (oder\nhaben Sie Sachen dafür)?" Lage.vermummt nor9 urlVermummung (.blatt .vermummt) (.blatt .teilnehmen) (.blatt .vermummt))
+      (jn "vermummt" "Verhüllen Sie Ihr Gesicht, um\nnicht erkannt zu werden, oder\nhaben Sie Dinge mit, die ihrem\nWesen nach die Feststellung\nder Identität verhindern sollen?" Lage.vermummt nor9 urlVermummung (.blatt .vermummt) (.blatt .teilnehmen) (.blatt .vermummt))
       waffeBaum)
     (.blatt .verlassen)
 
 def Blatt.text : Blatt → String
-  | .teilnehmer => "Sie müssen nichts\nanzeigen. Bloß teilnehmen\nan einer nicht angezeigten\nist dafür nicht strafbar.\nBei Auflösung sofort weg\n(Bild 5)."
+  | .teilnehmer => "Sie müssen nichts an-\nzeigen. Wer nur an einer\nnicht angezeigten Ver-\nsammlung teilnimmt, wird\ndafür nicht bestraft. Bei\nAuflösung sofort weg\n(Bild 5)."
   | .keineVersammlung => "Keine Anzeige nach dem\nVersammlungsgesetz. Auf\nStraßen kann eine Bewilli-\ngung nötig sein (Stand,\nAufbauten)."
-  | .gaeste => "Keine Anzeige nach dem\nVersammlungsgesetz. Unter\nfreiem Himmel auf der\nStraße: 3 Tage vorher der\nBehörde melden."
-  | .wahlbesprechung => "Keine Anzeige: Wahl-\ngespräche in der\nWahlzeit sind\nausgenommen."
-  | .brauchtum => "Keine Anzeige nach dem\nVersammlungsgesetz. Auf der\nStraße: 3 Tage vorher melden\n(StVO), beim Begräbnis die\nBestattung 24 Stunden."
+  | .gaeste => "Keine Anzeige. Bannmeile,\nVermummungsverbot, Auf-\nlösung u. a. gelten trotz-\ndem (Bild 3 bis 5). Auf der\nStraße im Freien: 3 Tage\nvorher melden (StVO)."
+  | .wahlbesprechung => "Das Versammlungsgesetz\ngilt dafür nicht: Wahl-\ngespräche während einer\nausgeschriebenen Wahl\nsind ausgenommen."
+  | .brauchtum => "Das Versammlungsgesetz\ngilt dafür nicht. Auf der\nStraße: 3 Tage vorher melden\n(StVO), beim Begräbnis die\nBestattung 24 Stunden."
   | .weiterFrist => "Anzeigen: weiter mit\nBild 2."
   | .woche => "Schriftlich anzeigen:\nZweck, Ort, Zeit, Vertreter\nfremder Staaten. Muss eine\nWoche vorher bei der\nBehörde sein. Auf der\nStraße auch StVO."
-  | .zuSpaetWoche => "Eine Woche ist zu kurz für\ndie Teilnahme fremder\nVertreter. Beginn\nverschieben, oder ohne\nsie planen und Bild 2\nneu durchgehen."
+  | .zuSpaetWoche => "Mit fremden Vertretern muss\ndie Anzeige eine Woche vor-\nher dort sein. Geht das\nnicht: verschieben oder ohne\nsie planen (Bild 2 neu). Bei\nSpontanversammlungen nicht\ngeklärt."
   | .anzeigen => "Schriftlich anzeigen:\nZweck, Ort, Zeit. Muss 48\nStunden vorher bei der\nPolizeidirektion oder\nBezirksbehörde sein. Auf\nder Straße: 3 Tage (StVO)."
-  | .spontan => "Offen: Die Versammlung\nist geschützt. Sofort der\nBehörde melden. Ob das\nFehlen der Anzeige bestraft\nwird, prüft man im\nEinzelfall."
-  | .zuSpaet => "Zu spät für die Anzeige:\nBeginn verschieben. Wer\nohne Anzeige veranstaltet,\ndem droht bis 720 Euro oder\n6 Wochen Arrest."
+  | .spontan => "Offen: Auch spontan ist sie\ngeschützt; das Fehlen der\nAnzeige allein rechtfertigt\nkeine Auflösung. Rat: gleich\nder Behörde melden. Ob es\nbestraft wird, prüft man im\nEinzelfall."
+  | .zuSpaet => "Sind 48 Stunden nicht mehr\nzu schaffen: Beginn ver-\nschieben. Wer ohne Anzeige\nveranstaltet, dem droht bis\n720 Euro oder 6 Wochen\nArrest."
   | .weiterOrt => "Weiter mit Bild 4:\nOrt und Zeit."
   | .bescheid => "Binnen 4 Wochen ab Zustellung\nBeschwerde ans Landesver-\nwaltungsgericht, auch nach\ndem Termin. Nicht abhalten,\nbevor Sie geklärt haben, ob\ndas Verbot vorläufig gilt."
-  | .auslaender => "Als Veranstalter, Ordner\noder Leiter nicht zulässig.\nTeilnehmen ist davon nicht\nerfasst. Mit anderer Leitung\nneu prüfen."
-  | .unionsbuerger => "Offen: Ob das Verbot Sie\ntrifft, ist nicht sicher (bei\nEU-Bürgern ungeklärt).\nVorher Rat holen oder\nÖsterreicher als Leiter."
-  | .bannmeile => "Verboten: Dort darf keine\nVersammlung stattfinden.\nDie Behörde löst sie\nauf."
+  | .auslaender => "Als Veranstalter, Ordner\noder Leiter nicht zulässig;\nbloßes Teilnehmen ist nicht\nerfasst. Mit Österreichern\nin allen diesen Aufgaben neu\nprüfen."
+  | .unionsbuerger => "Offen: Nicht sicher, ob das\nVerbot trifft (für EU-Bürger\nhier nicht untersucht).\nVorher Rat holen, oder alle\ndiese Aufgaben Österreichern\ngeben."
+  | .bannmeile => "Verboten: Dort darf dann\nkeine Versammlung statt-\nfinden (gemessen ab der\nAußengrenze des Gebäudes).\nDie Behörde löst sie auf."
   | .schutzbereich => "Verboten: ohne Festlegung\n50 m um die andere,\nhöchstens 150 m."
   | .schutzOffen => "Offen: Bei der Behörde\nden Schutzbereich und die\nSitzungszeiten erfragen."
-  | .behoerdePrueft => "Offen: Die Behörde untersagt,\nwenn der Zweck gegen Straf-\ngesetze verstößt oder\nSicherheit oder öffentliches\nWohl gefährdet sind, nur als\nletztes Mittel. Eine Frist\ndafür nennt das Gesetz nicht."
-  | .verlassen => "Alle müssen sofort gehen,\nauch Zuschauer. Sonst\nZwang und Strafe.\nBeschwerde gegen die\nAuflösung: 6 Wochen."
-  | .gerichtStrafe => "Verboten. Mit Waffe und\nverhülltem Gesicht straft das\nGericht: bis 6 Monate Haft\noder 360 Tagessätze."
-  | .waffe => "Verboten: ohne sie kommen.\nVerwaltungsstrafe bis 720\nEuro oder 6 Wochen\nArrest."
-  | .vermummt => "Verboten. Die Behörde\nkann davon absehen, wenn\nkeine Gefahr droht. Das\nwissen Sie vorher nicht:\nunverhüllt kommen."
-  | .teilnehmen => "Von Waffen- und\nVermummungsverbot sind Sie\nnicht betroffen. Folgen Sie\nAnordnungen der Polizei\nund der Leitung."
+  | .drittstaat => "Offen: Neben Strafgesetzen,\nSicherheit und öffentlichem\nWohl kann sie untersagt wer-\nden, wenn sie Völkerrecht,\ndemokratischen Grundwerten\nu. a. oder außenpolitischen\nInteressen zuwiderläuft. Mit\nfremden Vertretern entscheidet\ndie Bundesregierung."
+  | .behoerdePrueft => "Offen: Untersagt wird bei\nstrafgesetzwidrigem Zweck oder\nGefahr für Sicherheit oder\nWohl, nur als letztes Mittel.\n§ 13 nennt auch Gesetzes-\nverstöße; ein bloßer Anzeige-\nmangel genügt laut Recht-\nsprechung nicht. Ohne Frist."
+  | .verlassen => "Alle müssen sofort\ngehen, auch Zuschauer.\nSonst Zwang und Strafe.\nBeschwerde gegen die\nAuflösung ans\nVerwaltungsgericht:\n6 Wochen ab Kenntnis."
+  | .gerichtStrafe => "Verboten: Waffe und\nverhülltes Gesicht\nzusammen straft das\nGericht, bis 6 Monate\nHaft oder 360 Tages-\nsätze, wiederholt\nbis 1 Jahr."
+  | .waffe => "Waffen und solche\nDinge sind bei anzeige-\npflichtigen Versamm-\nlungen verboten: ohne\nkommen. Strafe bis\n720 Euro oder 6 Wochen\nArrest."
+  | .vermummt => "Vermummung ist\nverboten, bis 720 Euro\noder 6 Wochen Arrest.\nDie Behörde kann davon\nabsehen, wenn keine\nGefahr droht. Das wissen\nSie vorher nicht:\nunverhüllt kommen."
+  | .teilnehmen => "Von Waffen- und\nVermummungsverbot sind\nSie nicht betroffen.\nFolgen Sie Anordnungen\nder Polizei und der\nLeitung."
 
 def Blatt.kennung : Blatt → String
   | .teilnehmer => "a-teilnehmer" | .keineVersammlung => "a-keine" | .gaeste => "a-gaeste" | .wahlbesprechung => "a-wahl" | .brauchtum => "a-brauch" | .weiterFrist => "a-weiter"
   | .woche => "f-woche" | .zuSpaetWoche => "f-zuwoche" | .anzeigen => "f-anzeigen" | .spontan => "f-spontan" | .zuSpaet => "f-zuspaet"
-  | .bescheid => "v-bescheid" | .weiterOrt => "v-weiter" | .auslaender => "v-auslaender" | .unionsbuerger => "v-eu" | .bannmeile => "v-bann" | .schutzbereich => "v-schutz" | .schutzOffen => "v-offen" | .behoerdePrueft => "v-prueft"
+  | .bescheid => "v-bescheid" | .weiterOrt => "v-weiter" | .auslaender => "v-auslaender" | .unionsbuerger => "v-eu" | .bannmeile => "v-bann" | .schutzbereich => "v-schutz" | .schutzOffen => "v-offen" | .drittstaat => "v-dritt" | .behoerdePrueft => "v-prueft"
   | .verlassen => "w-verlassen" | .gerichtStrafe => "w-gericht" | .waffe => "w-waffe" | .vermummt => "w-vermummt" | .teilnehmen => "w-teilnehmen"
 
 def Blatt.norm : Blatt → String
@@ -210,9 +222,10 @@ def Blatt.norm : Blatt → String
   | .auslaender | .unionsbuerger => nor8
   | .bannmeile => nor7
   | .schutzbereich | .schutzOffen => nor7a
-  | .behoerdePrueft => nor6
+  | .behoerdePrueft | .drittstaat => nor6
   | .verlassen => nor14
-  | .gerichtStrafe | .vermummt => nor9
+  | .vermummt => nor9
+  | .gerichtStrafe => nor19a
   | .waffe | .teilnehmen => nor9a
 
 def Blatt.url : Blatt → String
@@ -223,9 +236,10 @@ def Blatt.url : Blatt → String
   | .auslaender | .unionsbuerger => urlParagraph8
   | .bannmeile => urlParagraph7
   | .schutzbereich | .schutzOffen => urlParagraph7a
-  | .behoerdePrueft => urlUntersagung
+  | .behoerdePrueft | .drittstaat => urlUntersagung
   | .verlassen => urlAufloesung
-  | .gerichtStrafe | .vermummt => urlVermummung
+  | .vermummt => urlVermummung
+  | .gerichtStrafe => urlGericht
   | .waffe | .teilnehmen => urlWaffe
 
 def Blatt.kasten (b : Blatt) : Kasten := ⟨b.kennung, b.text, .ende, b.norm, b.url⟩
@@ -239,7 +253,7 @@ def waehrendDiagramm : Diagramm := zeichnen "Demonstration: dabei sein" Blatt.ka
 /-! ## Vergleich mit den Modellen -/
 
 /-- Alles ‚nein‘. -/
-def leer : Lage := ⟨.nein, .nein, .nein, .nein, .nein, .nein, .nein, .nein, .nein, .nein, .nein, .nein, .nein, .nein, .nein, .nein, .nein⟩
+def leer : Lage := ⟨.nein, .nein, .nein, .nein, .nein, .nein, .nein, .nein, .nein, .nein, .nein, .nein, .nein, .nein, .nein, .nein, .nein, .nein⟩
 
 /-- Die Lage zu einer Einordnung und den Ausnahmen der §§ 4 und 5. -/
 def lageZu (e : Einordnung) (v : Veranstaltungsart) : Lage :=
@@ -295,29 +309,49 @@ theorem spontan_nie_frei (l : Lage) (hf : l.fremdeStaaten = .nein) (h48 : l.zeit
     auswerten l fristBaum = .spontan := by
   cases h1 : l.zeit48 <;> cases h2 : l.spontan <;> simp_all [fristBaum, stundenBaum, jn, auswerten, drei, stelle]
 
-/-- **Satz (§§ 7, 7a, 8):** ‚Verboten‘ entspricht den Modellen; Unionsbürger sind offen; die Beschwerdefristen sind vier und sechs Wochen. -/
-theorem ort_wie_modell :
-    auswerten { leer with parlament := .ja } ortBaum = .bannmeile ∧ imUmkreis 300 = true ∧ imUmkreis 301 = false ∧
-    auswerten { leer with andere := .ja } ortBaum = .schutzbereich ∧ verbotNachParagraph7a true 50 none .ja = .ja ∧
+/-- **Satz (§§ 7, 7a):** Für jede Tagung, Entfernung und jeden Abstand endet Bild 4 bei ‚Verboten‘ genau dann, wenn das Modell das Verbot bejaht. -/
+theorem ort_wie_modell (frei gleichzeitig : Bool) (entfernung abstand zeit : Nat) (t : Tagung) (festlegung : Option Nat) (rechtm : Wertung) :
+    (auswerten { leer with parlament := verbotNachParagraph7 frei entfernung t zeit } ortBaum = .bannmeile ↔
+      verbotNachParagraph7 frei entfernung t zeit = .ja) ∧
+    (auswerten { leer with andere := verbotNachParagraph7a gleichzeitig abstand festlegung rechtm } ortBaum = .schutzbereich ↔
+      verbotNachParagraph7a gleichzeitig abstand festlegung rechtm = .ja) := by
+  constructor
+  · generalize verbotNachParagraph7 frei entfernung t zeit = w
+    cases w <;> decide
+  · generalize verbotNachParagraph7a gleichzeitig abstand festlegung rechtm = w
+    cases w <;> decide
+
+/-- **Satz (§ 8):** Für jede Staatsangehörigkeit und jede Antwort zu den öffentlichen Angelegenheiten endet Bild 3 bei ‚nicht zulässig‘ genau dann,
+    wenn das Modell das Verbot bejaht, und bei ‚weiter‘ genau dann, wenn es verneint. -/
+theorem ausland_wie_modell (s : Staatsangehoerigkeit) (w : Wertung) :
+    let l : Lage := { leer with
+      auslaender := Wertung.und (.ofBool (decide (s ≠ .oesterreich))) w, unionsbuerger := .ofBool (decide (s = .unionsbuerger)) }
+    (auswerten l verbotBaum = .auslaender ↔ verbotNachParagraph8 s .leiter w = .ja) ∧
+    (auswerten l verbotBaum = .weiterOrt ↔ verbotNachParagraph8 s .leiter w = .nein) := by
+  cases s <;> cases w <;> decide
+
+/-- **Satz (§§ 9, 9a, 19a):** ‚Gericht‘, wenn das Modell die Gerichtsstrafe bejaht, und nie, wenn es sie verneint; ‚nicht betroffen‘ genau bei
+    verneinter Waffe und Vermummung. -/
+theorem waehrend_wie_modell (waffe vermummt : Wertung) :
+    let l : Lage := { leer with waffe := waffe, vermummt := vermummt }
+    (strafbarNachParagraph19a vermummt waffe = .ja → auswerten l waehrendBaum = .gerichtStrafe) ∧
+    (auswerten l waehrendBaum = .gerichtStrafe → strafbarNachParagraph19a vermummt waffe ≠ .nein) ∧
+    (auswerten l waehrendBaum = .teilnehmen ↔ waffe = .nein ∧ vermummt = .nein) := by
+  cases waffe <;> cases vermummt <;> decide
+
+/-- **Beispiele:** die Zahlen der Kästen: Umkreise, Strafrahmen, Beschwerdefristen; Verstoß und Waffe im Modell. -/
+theorem zahlen_beispiele :
+    imUmkreis 300 = true ∧ imUmkreis 301 = false ∧ verbotNachParagraph7a true 50 none .ja = .ja ∧
     verbotNachParagraph7a true 51 none .ja = .nein ∧ festlegungZulaessig 150 = true ∧ festlegungZulaessig 151 = false ∧
-    auswerten { leer with auslaender := .ja, unionsbuerger := .nein } verbotBaum = .auslaender ∧ verbotNachParagraph8 .drittstaat .leiter .ja = .ja ∧
-    auswerten { leer with auslaender := .ja, unionsbuerger := .ja } verbotBaum = .unionsbuerger ∧ verbotNachParagraph8 .unionsbuerger .leiter .ja = .offen ∧
     verbotNachParagraph8 .drittstaat .teilnehmer .ja = .nein ∧
+    (paragraph19a false).erlaubtFreiheitsstrafe 6 = true ∧ (paragraph19a false).erlaubtFreiheitsstrafe 7 = false ∧
+    (paragraph19a true).erlaubtFreiheitsstrafe 12 = true ∧ (paragraph19a false).erlaubtGeldstrafe 360 = true ∧
+    verbotNachParagraph9a .anzeigepflichtig true .nein = .ja ∧ paragraph19 = ⟨72000, 42⟩ ∧
+    vermummungFolge { verhuellt := true, umWiedererkennungZuVerhindern := .ja } .nein = .verstossAbsehenMoeglich ∧
+    verlassenspflicht true .beobachter = true ∧
     VwGVG.Beschwerde.beschwerdefristWochen .bescheid = 4 ∧ VwGVG.Beschwerde.beschwerdefristWochen .zwangsgewalt = 6 := by decide
 
-/-- **Satz (§§ 9, 9a, 19, 19a):** Die Kästen während der Versammlung entsprechen den Modellen. -/
-theorem waehrend_wie_modell :
-    auswerten { leer with waffe := .ja, vermummt := .ja } waehrendBaum = .gerichtStrafe ∧ strafbarNachParagraph19a .ja .ja = .ja ∧
-    (paragraph19a false).erlaubtFreiheitsstrafe 6 = true ∧ (paragraph19a false).erlaubtFreiheitsstrafe 7 = false ∧
-    (paragraph19a false).erlaubtGeldstrafe 360 = true ∧
-    auswerten { leer with waffe := .ja } waehrendBaum = .waffe ∧ verbotNachParagraph9a .anzeigepflichtig true .nein = .ja ∧
-    paragraph19 = ⟨72000, 42⟩ ∧
-    auswerten { leer with vermummt := .ja } waehrendBaum = .vermummt ∧
-    vermummungFolge { verhuellt := true, umWiedererkennungZuVerhindern := .ja } .nein = .verstossAbsehenMoeglich ∧
-    auswerten { leer with aufgeloest := .ja } waehrendBaum = .verlassen ∧ verlassenspflicht true .beobachter = true ∧
-    auswerten leer waehrendBaum = .teilnehmen := by decide
-
-/-- **Satz:** ‚Nichts davon‘ erscheint in Bild 4 nur, wenn Auflösung, Waffe und Vermummung verneint sind. -/
+/-- **Satz:** ‚Nicht betroffen‘ erscheint in Bild 5 nur, wenn Auflösung, Waffe und Vermummung verneint sind. -/
 theorem teilnehmen_nur_sicher (l : Lage) (h : auswerten l waehrendBaum = .teilnehmen) :
     l.aufgeloest = .nein ∧ l.waffe = .nein ∧ l.vermummt = .nein := by
   cases h1 : l.aufgeloest <;> cases h2 : l.waffe <;> cases h3 : l.vermummt <;>
@@ -333,11 +367,11 @@ theorem jedes_blatt :
       (fristBaum, { leer with fremdeStaaten := .ja, wocheZeit := .ja }), (fristBaum, { leer with fremdeStaaten := .ja }), (fristBaum, { leer with zeit48 := .ja }),
       (fristBaum, { leer with spontan := .ja }), (fristBaum, leer),
       (verbotBaum, { leer with bescheid := .ja }), (verbotBaum, { leer with auslaender := .ja }), (verbotBaum, { leer with auslaender := .ja, unionsbuerger := .ja }),
-      (verbotBaum, leer), (ortBaum, { leer with parlament := .ja }), (ortBaum, { leer with andere := .ja }), (ortBaum, { leer with parlament := .offen }), (ortBaum, leer),
+      (verbotBaum, leer), (ortBaum, { leer with parlament := .ja }), (ortBaum, { leer with andere := .ja }), (ortBaum, { leer with parlament := .offen }), (ortBaum, { leer with drittstaat := .ja }), (ortBaum, leer),
       (waehrendBaum, { leer with aufgeloest := .ja }), (waehrendBaum, { leer with waffe := .ja, vermummt := .ja }), (waehrendBaum, { leer with waffe := .ja }),
       (waehrendBaum, { leer with vermummt := .ja }), (waehrendBaum, leer)]).map (fun x => auswerten x.2 x.1) =
     [.teilnehmer, .keineVersammlung, .gaeste, .wahlbesprechung, .brauchtum, .weiterFrist, .woche, .zuSpaetWoche, .anzeigen, .spontan, .zuSpaet,
-      .bescheid, .auslaender, .unionsbuerger, .weiterOrt, .bannmeile, .schutzbereich, .schutzOffen, .behoerdePrueft, .verlassen, .gerichtStrafe, .waffe, .vermummt, .teilnehmen] := by
+      .bescheid, .auslaender, .unionsbuerger, .weiterOrt, .bannmeile, .schutzbereich, .schutzOffen, .drittstaat, .behoerdePrueft, .verlassen, .gerichtStrafe, .waffe, .vermummt, .teilnehmen] := by
   decide
 
 /-- **Satz:** Die Bilder sind wohlgeformt, alle Kästen verlinkt, und sie beginnen bei der ersten Frage. -/
