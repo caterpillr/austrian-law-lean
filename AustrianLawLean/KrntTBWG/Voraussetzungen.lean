@@ -59,6 +59,8 @@ zur Zahl der Z 3 gehören, entscheidet keine dieser Entscheidungen.
 * § 4 Abs 1 Z 1 (§ 13 GewO 1994) als eigene Prüfung: Eingabe. § 4 Abs 2 und 4 (Bescheinigungen für Staaten mit Hauptwohnsitz).
 * § 6 Abs 3 (Anerkennung nach dem K-BQAG) als eigene Prüfung: Eingabe.
 * § 5 Abs 1a (Sammelgrenze): in `KrntTBWG.Bewilligung`.
+* § 3 (Voraussetzungen der Bewilligung: Geschäftsfähigkeit, Staatsangehörigkeit, Wettreglement, Präventionsbeauftragter): die
+  Bankbestätigung steht in `KrntTBWG.Bewilligung`, das übrige ist nicht modelliert.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -136,10 +138,10 @@ def befaehigt (stichtag : Datum) (z : Option Zeugnis) (monate : Nat) (geeignet a
     | some b => if praxisMonate b ≤ monate then geeignet else .nein))
 
 /-- § 5 Abs 2 K-TBWG: Ist die Bewilligung am Tag `tag` erloschen, weil die Bankbestätigung mit Ablauf des Tages
-    `ablauf` ausgelaufen ist? `erneuert`: Tag der Vorlage der Erneuerung und ihre Dauer in Monaten.
+    `ablauf` ausgelaufen ist? `erneuert`: Tag der Vorlage der Erneuerung und ihre Dauer in Monaten. Ein Ablauf vor 2018 (frühere Fassung) gibt `none`.
     @key 10000213/p5/abs2 -/
 def erloschen (ablauf stichtag : Datum) (erneuert : Option (Datum × Nat)) : Option Wertung :=
-  if Datum.lt stichtag ⟨2018, 1, 1⟩ then none
+  if Datum.lt stichtag ⟨2018, 1, 1⟩ || Datum.lt ablauf ⟨2018, 1, 1⟩ then none
   else some (
     if Datum.le stichtag ablauf then .nein
     else match erneuert with
@@ -233,7 +235,8 @@ example : erloschen ⟨2026, 3, 31⟩ ⟨2026, 3, 31⟩ none = some .nein ∧
     erloschen ⟨2026, 3, 31⟩ ⟨2026, 4, 1⟩ (some (⟨2026, 3, 31⟩, 12)) = some .offen ∧
     erloschen ⟨2026, 3, 31⟩ ⟨2026, 4, 1⟩ (some (⟨2026, 4, 1⟩, 12)) = some .ja ∧
     erloschen ⟨2026, 3, 31⟩ ⟨2027, 3, 31⟩ (some (⟨2026, 3, 30⟩, 12)) = some .nein ∧
-    erloschen ⟨2026, 3, 31⟩ ⟨2027, 4, 1⟩ (some (⟨2026, 3, 30⟩, 12)) = some .offen := by decide
+    erloschen ⟨2026, 3, 31⟩ ⟨2027, 4, 1⟩ (some (⟨2026, 3, 30⟩, 12)) = some .offen ∧
+    erloschen ⟨2017, 6, 30⟩ ⟨2026, 4, 1⟩ none = none := by decide
 
 /-- § 1 Abs 4: Beginn Montag, 15. Juni 2026; eine Woche davor ist Montag, der 8. Juni. -/
 example : anzeigeRechtzeitig kalender2026 ⟨2026, 6, 8⟩ ⟨2026, 6, 15⟩ = some .ja ∧

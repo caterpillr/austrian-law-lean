@@ -54,8 +54,9 @@ Vorgängerbestimmungen (41.15-5884/2014, 30.15-2392/2016).
 
 ## Befunde
 
-* **Verspäteter Antrag kostet ab dem fünften angefangenen Monat alles** (§ 4 Abs 4, `kuerzung_ab_fuenf`), und die Summe mehrerer
-  Anlassfälle übersteigt 100 Prozent im Monat nie (`gesamtkuerzung_hoechstens_hundert`).
+* **Verspäteter Antrag kostet ab dem fünften angefangenen Monat alles** (§ 4 Abs 4; `kuerzung_ab_fuenf` entfaltet nur die
+  Definition, ausgewiesen), und die Summe mehrerer Anlassfälle übersteigt 100 Prozent im Monat nie (nach der Lesart des Deckels;
+  `gesamtkuerzung_hoechstens_hundert`, ausgewiesen).
 * **Die Kürzung wächst mit jedem Monat** (`kuerzungSpaet_monoton`, `hoechstkuerzungPersonal_monoton`).
 
 ## Nicht modelliert
@@ -168,13 +169,13 @@ theorem kuerzungSpaet_monoton {a b : Nat} (h : a ≤ b) : kuerzungSpaet a ≤ ku
   | refl => exact Nat.le_refl _
   | step _ ih => exact Nat.le_trans ih (hs _)
 
-/-- Ab dem fünften angefangenen Monat fällt die Förderung ganz weg. -/
+/-- Ab dem fünften angefangenen Monat fällt die Förderung ganz weg (ausgewiesen: entfaltet die Definition). -/
 theorem kuerzung_ab_fuenf (n : Nat) (h : 5 ≤ n) : kuerzungSpaet n = 100 := by
   match n with
   | k + 5 => rfl
   | 0 | 1 | 2 | 3 | 4 => omega
 
-/-- Mehrere Anlassfälle zusammen kürzen nie mehr als 100 Prozent. -/
+/-- Mehrere Anlassfälle zusammen kürzen nie mehr als 100 Prozent (ausgewiesen: entfaltet die Definition). -/
 theorem gesamtkuerzung_hoechstens_hundert (l : List Nat) : gesamtkuerzung l ≤ 100 := Nat.min_le_left _ _
 
 /-- Die höchste zulässige Kürzung wegen Minderausstattung wächst mit den Monaten und bleibt bei höchstens 100 Prozent. -/
@@ -219,4 +220,4 @@ example : sommerMonate 3 = 0 ∧ sommerMonate 4 = 1 ∧ sommerMonate 9 = 2 ∧ s
 
 end AustrianLawLean.StKBFG.Kuerzung
 
--- Modultabelle: § 1 Abs 4 und § 4 Abs 2, 4 und 5 StKBFG 2019 (volle Betriebsmonate, Kürzung) | `kuerzung_ab_fuenf`, `gesamtkuerzung_hoechstens_hundert`, `hoechstkuerzungPersonal_monoton`
+-- Modultabelle: § 1 Abs 4 und § 4 Abs 2, 4 und 5 StKBFG 2019 (volle Betriebsmonate, Kürzung) | `kuerzungSpaet_monoton`, `hoechstkuerzungPersonal_monoton`

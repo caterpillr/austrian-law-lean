@@ -5048,7 +5048,7 @@
 | [`StKAG/Kostenbeitrag.lean`](AustrianLawLean/StKAG/Kostenbeitrag.lean) | § 74 StKAG (Kostenbeitrag je Verpflegstag) | `stmk_hoechstens_2026` |
 | [`StKAG/Patient.lean`](AustrianLawLean/StKAG/Patient.lean) | §§ 36, 68, 70 und 71 StKAG (Aufbewahrung, Begleitperson, Entlassung, Obduktion) | `begleitung_steiermark_salzburg` |
 | [`StKBFG/Betreuung.lean`](AustrianLawLean/StKBFG/Betreuung.lean) | § 2 Abs 1, § 3 Abs 1 und 2, § 5 Abs 1 und 2, § 6, § 8 Abs 1 und 2, § 13 Abs 3 und 4 StKBFG 2019 | `erfuelltMindestzahl`, `gebuehrt`, `kostenbeitrag`, `rueckzahlung` |
-| [`StKBFG/Kuerzung.lean`](AustrianLawLean/StKBFG/Kuerzung.lean) | § 1 Abs 4 und § 4 Abs 2, 4 und 5 StKBFG 2019 (volle Betriebsmonate, Kürzung) | `kuerzung_ab_fuenf`, `gesamtkuerzung_hoechstens_hundert`, `hoechstkuerzungPersonal_monoton` |
+| [`StKBFG/Kuerzung.lean`](AustrianLawLean/StKBFG/Kuerzung.lean) | § 1 Abs 4 und § 4 Abs 2, 4 und 5 StKBFG 2019 (volle Betriebsmonate, Kürzung) | `kuerzungSpaet_monoton`, `hoechstkuerzungPersonal_monoton` |
 | [`StKBFG/Sozialstaffel.lean`](AustrianLawLean/StKBFG/Sozialstaffel.lean) | §§ 9 und 10 StKBFG 2019 (Sozialstaffel der Elternbeiträge und Beitragsersatz) | `beitrag_monoton_einkommen`, `beitrag_plus_ersatz`, `ohne_unterlagen_kein_ersatz` |
 | [`StKBFG/Ueberbrueckung.lean`](AustrianLawLean/StKBFG/Ueberbrueckung.lean) | § 3 Abs 5 und 6 StKBFG 2019 (Überbrückungshilfe für Tageseltern) | `stunden_antiton`, `stkbfg_stunden_grenzen` |
 | [`StKJHG/Adoption.lean`](AustrianLawLean/StKJHG/Adoption.lean) | §§ 36 Abs 1, 3 bis 5, 37, 38 StKJHG | `stkjhg_vorstrafe_schliesst_eignung_aus`, `stkjhg_vermittlung_nur_traeger` |

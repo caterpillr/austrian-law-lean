@@ -69,11 +69,12 @@ theorem frage_bgld_arrest :
     arrestZulaessig ⟨2026, 12, 29⟩ .wetten 180 .ja .ja .nein = some .nein := by decide
 
 /-- **Frage:** Ihr Wettbüro im Burgenland hat die Geldwäschemeldestelle am Freitag, dem 29. Mai 2026, um eine Äußerung gebeten
-    und bis Montag nichts gehört. Dürfen Sie das Geld am Dienstag auszahlen? **Antwort:** Ja, nach dieser Frist dürfen Sie das,
-    wenn die Meldestelle das Unterbleiben nicht angeordnet hat. Bei begründetem Verdacht verlangt eine andere Bestimmung
-    allerdings, auf ihre Entscheidung zu warten (§§ 2h Abs 1, 2a Abs 4 des Wettgesetzes von 1919). -/
+    und bis Montag nichts gehört; einen begründeten Verdacht haben Sie nicht. Dürfen Sie das Geld am Dienstag auszahlen?
+    **Antwort:** Ja, wenn die Meldestelle das Unterbleiben nicht angeordnet hat. Bei begründetem Verdacht müssen Sie dagegen auf
+    ihre Entscheidung warten (§§ 2h Abs 1, 2a Abs 4 des Wettgesetzes von 1919). -/
 theorem frage_bgld_meldestelle :
-    fortsetzen ⟨2026, 6, 1⟩ ⟨2026, 6, 2⟩ false false = some .ja := by decide
+    fortsetzen ⟨2026, 6, 1⟩ ⟨2026, 6, 2⟩ false false .nein = some .ja ∧
+    fortsetzen ⟨2026, 6, 1⟩ ⟨2026, 6, 2⟩ false false .ja = some .offen := by decide
 
 /-- **Frage:** Muss ein Wettbüro im Burgenland die Belege zu einer einzelnen Wette mindestens fünf Jahre aufbewahren?
     **Antwort:** Ja, fünf Jahre ab dem Ende der Geschäftsbeziehung oder ab der einzelnen Wette (§ 2h Abs 6 des Wettgesetzes

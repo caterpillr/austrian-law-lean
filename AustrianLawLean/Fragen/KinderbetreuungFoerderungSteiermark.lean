@@ -24,9 +24,9 @@ für je zwei tägliche Betreuungsstunden (§ 9 Abs 3 Steiermärkisches Kinderbet
 theorem frage_stmk_geschwister :
     tarif kindergartenStaffel 250000 2 = 2005 ∧ tarif kindergartenStaffel 250000 0 = 3011 := by decide
 
-/-- **Frage:** Sie geben Ihrem Kindergarten in der Steiermark keine Einkommensnachweise, obwohl er die Sozialstaffel anbietet. Kann er
-trotzdem den ermäßigten Beitrag verrechnen?
-**Antwort:** Nein, Sie haben darauf keinen Anspruch: Er kann höchstens den Beitrag der höchsten Stufe verlangen, und vom Land gibt es
+/-- **Frage:** Sie geben Ihrem Kindergarten in der Steiermark keine Einkommensnachweise, obwohl er die Sozialstaffel anbietet. Haben Sie dann
+trotzdem Anspruch auf den ermäßigten Beitrag?
+**Antwort:** Nein. Er kann dann bis zum Beitrag der höchsten Stufe verlangen, und vom Land gibt es
 dafür keinen Ersatz (§ 9 Abs 6 Steiermärkisches Kinderbetreuungsförderungsgesetz 2019). -/
 theorem frage_stmk_ohne_nachweis :
     hoechstbeitragMonat kindergartenStaffel { musterFall with unterlagen := false } 100000 0 8 false false = some 20072 ∧
@@ -54,8 +54,8 @@ theorem frage_stmk_kuerzung : kuerzungSpaetAm ⟨2026, 12, 1⟩ 4 = some 70 := b
 
 /-- **Frage:** Ihr Kindergarten in der Steiermark sperrt drei Wochen Ferien direkt neben den Weihnachtsferien. Zählen diese drei Wochen
 als Betriebszeit für den Förderbeitrag des Landes?
-**Antwort:** Das ist offen. Ferien bis drei Wochen zählen, in Verbindung mit den Weihnachtsferien nennt das Gesetz aber nur zwei
-Wochen (§ 1 Abs 4 Z 4 Steiermärkisches Kinderbetreuungsförderungsgesetz 2019). -/
-theorem frage_stmk_ferien : ferienBetriebswochen 3 true = none := by decide
+**Antwort:** Das ist offen für die dritte Woche, zwei Wochen zählen sicher. Ferien bis drei Wochen zählen, in Verbindung mit den
+Weihnachtsferien nennt das Gesetz aber nur zwei Wochen (§ 1 Abs 4 Z 4 Steiermärkisches Kinderbetreuungsförderungsgesetz 2019). -/
+theorem frage_stmk_ferien : ferienBetriebswochen 3 true = none ∧ ferienBetriebswochen 2 true = some 2 := by decide
 
 end AustrianLawLean.Fragen.KinderbetreuungFoerderungSteiermark

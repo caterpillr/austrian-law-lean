@@ -68,6 +68,14 @@ Trefferliste das Pflichtjahr (LVwG 41.25-7341/2022) und die Kommunalsteuer (61.3
   beitragspflichtig sind nur die Stunden darüber. In den Hauptferien zählen alle Stunden.
 * **Zweijährige im Kindergarten:** Nur die erste Tabelle nennt Kindergärten; das Modell wendet sie ab dem zweiten Geburtstag an
   (‚ab dem 3. Lebensjahr‘). Gegenlesart ‚ab drei Jahren‘: dann nennt keine Tabelle den Zweijährigen im Kindergarten.
+* **Verspäteter Antrag (§ 9 Abs 1 Z 1 zweiter Satz):** ‚wobei in den in § 4 Abs. 4 beschriebenen Anlassfällen der
+  Sozialstaffel-Beitragsersatz gewährt wird‘ steht im Satz über die nur wochenweise geöffneten Einrichtungen. Für diese gewährt das
+  Modell den Ersatz; für alle anderen bleibt er in diesen Fällen offen (`none`, `spaeter_antrag_offen`).
+* **Fünf Tage in der Woche:** Die Tabelle geht von der Einschreibung an fünf Tagen aus (§ 9 Abs 2 erster Satz); das wird
+  vorausgesetzt, für andere Einschreibungen sagt das Modell nichts.
+* **Bis zum Schuleintritt** (§ 9 Abs 1, § 10 Abs 1): vorausgesetzt. Die Funktionen sind nur auf Kinder vor dem Schuleintritt
+  anzuwenden.
+* **Wochenweise Hauptferien (§ 9 Abs 5 dritter und vierter Satz):** ein Viertel des Monatsbetrags je Woche (`ersatzWoche`).
 * **Weitere Kinder:** Die Zahl ist eine Eingabe: jedes weitere Kind mit Familienbeihilfe im Haushalt neben dem betreuten.
 
 ## Spannungen
@@ -95,7 +103,12 @@ für Zweijährige in alterserweiterten Gruppen und Kinderhäusern (‚ab dem 3. 
 Keine Rechtsauskunft. Siehe README.
 
 @nicht-modelliert p9/abs1/z2/satz1: die Wahl zum Beginn des Betriebsjahres und der einmalige Wechsel sind in der Eingabe `staffelAngeboten` enthalten
+@nicht-modelliert p9/abs1/z2/satz3: welche Leistungen als Beiträge zählen
 @nicht-modelliert p9/abs4: Verordnungsauftrag; das Einkommen ist eine Eingabe
+@nicht-modelliert p9/abs6/satz1: Pflicht, Nachweise zu verlangen und aufzubewahren
+@nicht-modelliert p9/abs6/satz2: Nachzahlung und Rückerstattung bei falschen Unterlagen
+@nicht-modelliert p9/abs6/satz4: Kontrollrecht des Landes
+@nicht-modelliert p9/abs6/satz5: Auskunftspflicht
 @nicht-modelliert p9/abs7: Zuständigkeit und Bescheid
 @nicht-modelliert p9/abs8: Auszahlung an die Erhalterin
 @nicht-modelliert p9/abs9: Wertsicherung mit einem Index, den der Text nicht zahlenmäßig nennt
@@ -169,7 +182,7 @@ def tarif (s : Staffel) (einkommen weitereKinder : Nat) : Nat := stufenBetrag s 
 
 /-- § 8 Abs 1 Z 2: die Stunden am Tag, für die ein Beitrag eingehoben werden darf und Ersatz möglich ist: im
 Pflichtjahr außerhalb der Hauptferien nur die über sechs (Lesart: 30 Wochenstunden bei fünf Tagen), sonst alle.
-@key p9/abs1 -/
+@key p9/abs1/satz1 -/
 def beitragsStunden (imPflichtjahr hauptferien : Bool) (stunden : Nat) : Nat :=
   if imPflichtjahr && !hauptferien then stunden - 6 else stunden
 
@@ -202,7 +215,8 @@ inductive Tabelle where
   deriving DecidableEq
 
 /-- § 9 Abs 2, Überschriften der Tabellen: `jahre` sind die vollendeten Lebensjahre. `none`: die Überschriften treffen beide zu
-oder keine. -/
+oder keine. Lesart: im Kindergarten und im Heilpädagogischen Kindergarten gilt die erste Tabelle ab dem zweiten Geburtstag
+(‚ab dem 3. Lebensjahr‘); nach der Gegenlesart ‚ab drei Jahren‘ nennt keine Tabelle die Zweijährigen. -/
 def tabelle : Einrichtung → Nat → Option Tabelle
   | .krippe, _ => some .unterDrei
   | .kindergarten, j => if 2 ≤ j then some .abDrei else none
@@ -247,34 +261,55 @@ structure Fall where
   arbeitsplatzSteiermark : Bool
   /-- § 9 Abs 6 dritter Satz: ausreichende Einkommensunterlagen liegen vor. -/
   unterlagen : Bool
+  /-- § 9 Abs 1 Z 1 zweiter Satz: ein Anlassfall des § 4 Abs 4 (verspäteter Antrag). -/
+  anlassfallAbsVier : Bool
+  /-- § 9 Abs 1 Z 1 zweiter Satz: Betrieb in den Hauptferien stillgelegt und nur wochenweise geöffnet. -/
+  nurWochenweise : Bool
   deriving DecidableEq
 
-/-- § 9 Abs 1: die Voraussetzungen für den Beitragsersatz.
-@key p9/abs1 -/
-def Fall.voraussetzungen (f : Fall) : Bool :=
-  (f.gruppeFoerdert || f.nurWegenKinderzahl) && f.staffelAngeboten && (f.wohnsitzSteiermark || f.arbeitsplatzSteiermark)
+/-- § 9 Abs 1 Z 1: die Voraussetzung zur Gruppe. Beim verspäteten Antrag (§ 4 Abs 4) wird der Ersatz bei nur wochenweise
+geöffneten Einrichtungen gewährt; für andere ist es offen (`none`, Lesart im Dateikopf).
+@key p9/abs1/z1/satz1 p9/abs1/z1/satz2 -/
+def Fall.gruppeErfuellt (f : Fall) : Option Bool :=
+  if f.gruppeFoerdert || f.nurWegenKinderzahl then some true
+  else if f.anlassfallAbsVier then (if f.nurWochenweise then some true else none)
+  else some false
+
+/-- § 9 Abs 1: die Voraussetzungen für den Beitragsersatz. Fehlt die Sozialstaffel oder der Bezug zur Steiermark, ist die Antwort
+`some false`, auch wenn die Gruppe offen ist.
+@key p9/abs1/satz1 p9/abs1/z3 -/
+def Fall.voraussetzungen (f : Fall) : Option Bool :=
+  if f.staffelAngeboten && (f.wohnsitzSteiermark || f.arbeitsplatzSteiermark) then f.gruppeErfuellt else some false
 
 /-- § 9 Abs 5 zweiter Satz: nur volle Betriebsmonate, in denen das Kind eingeschrieben ist; § 9 Abs 5 erster Satz: Differenz
 zum Beitrag der höchsten Stufe; § 9 Abs 6 dritter Satz: ohne Unterlagen kein Ersatz. Im Pflichtjahr nur die beitragspflichtigen
 Stunden.
 @key p9/abs5/satz1-2
-@key p9/abs6 -/
+@key p9/abs6/satz3 -/
 def ersatzMonat (s : Staffel) (f : Fall) (einkommen weitereKinder stunden : Nat) (imPflichtjahr hauptferien
     vollerBetriebsmonat : Bool) : Option Nat :=
   if rechenbar imPflichtjahr hauptferien stunden then
-    some (if f.voraussetzungen && f.unterlagen && vollerBetriebsmonat then
-        beitragsStunden imPflichtjahr hauptferien stunden / 2 * stufenBetrag s 10 -
-          beitragsStunden imPflichtjahr hauptferien stunden / 2 * tarif s einkommen weitereKinder
-      else 0)
+    if f.unterlagen && vollerBetriebsmonat then
+      f.voraussetzungen.map fun erfuellt =>
+        if erfuellt then
+          beitragsStunden imPflichtjahr hauptferien stunden / 2 * stufenBetrag s 10 -
+            beitragsStunden imPflichtjahr hauptferien stunden / 2 * tarif s einkommen weitereKinder
+        else 0
+    else some 0
   else none
 
 /-- § 9 Abs 2 zweiter Satz: bei nur wochenweise geöffneten Einrichtungen in den Hauptferien ist der Monatsbetrag durch vier
 zu teilen; § 9 Abs 5 dritter und vierter Satz: auch der Beitragsersatz wird wochenweise gewährt (Lesart: ebenfalls ein Viertel).
 Geht die Teilung in ganzen Cent nicht auf, sagt der Text nichts zur Rundung (`none`).
-@key p9/abs2/satz2
-@key p9/abs5/satz3-4 -/
+@key p9/abs2/satz2 -/
 def wochenBetrag (monat : Nat) : Option Nat :=
   if monat % 4 = 0 then some (monat / 4) else none
+
+/-- § 9 Abs 5 dritter und vierter Satz: der Beitragsersatz für eine Woche wochenweiser Einschreibung in den Hauptferien, ein Viertel
+des Monatsbetrags (Lesart). Ein voller Betriebsmonat wird hier nicht verlangt.
+@key p9/abs5/satz3-4 -/
+def ersatzWoche (s : Staffel) (f : Fall) (einkommen weitereKinder stunden : Nat) (imPflichtjahr : Bool) : Option Nat :=
+  (ersatzMonat s f einkommen weitereKinder stunden imPflichtjahr true true).bind wochenBetrag
 
 /-- Vier Wochenbeträge ergeben genau den Monatsbetrag. -/
 theorem stkbfg_vier_wochen (monat woche : Nat) (h : wochenBetrag monat = some woche) : 4 * woche = monat := by
@@ -295,7 +330,7 @@ def hoechstbeitragMonat (s : Staffel) (f : Fall) (einkommen weitereKinder stunde
       (if f.unterlagen then tarif s einkommen weitereKinder else stufenBetrag s 10))
   else none
 
-/-- § 10 Abs 1 Z 1 bis 3: die Voraussetzungen für Arbeitgeberinnen und Arbeitgeber von Tageseltern.
+/-- § 10 Abs 1 Z 1 bis 3 (‚bis zum Schuleintritt‘ ist vorausgesetzt): die Voraussetzungen für Arbeitgeberinnen und Arbeitgeber von Tageseltern.
 @key p10/abs1 -/
 def tagesmutterVoraussetzungen (foerderungNachParagraf3 beitragHoechstensStaffel wohnsitzOderArbeitsplatz : Bool) : Bool :=
   foerderungNachParagraf3 && beitragHoechstensStaffel && wohnsitzOderArbeitsplatz
@@ -370,7 +405,7 @@ theorem beitrag_monoton_kinder (s : Staffel) (hs : Aufsteigend s) (e : Nat) {k l
 
 /-- **Beitrag und Ersatz ergänzen einander zum Höchstbeitrag**, wenn die Voraussetzungen erfüllt sind, die Unterlagen vorliegen,
 der Betriebsmonat voll ist und die Staffel aufsteigt. -/
-theorem beitrag_plus_ersatz (s : Staffel) (hs : Aufsteigend s) (f : Fall) (hv : f.voraussetzungen = true)
+theorem beitrag_plus_ersatz (s : Staffel) (hs : Aufsteigend s) (f : Fall) (hv : f.voraussetzungen = some true)
     (hu : f.unterlagen = true) (e k stunden : Nat) (pj hf : Bool) (hr : rechenbar pj hf stunden = true) :
     ∃ b r, monatsbeitrag s e k stunden pj hf = some b ∧ ersatzMonat s f e k stunden pj hf true = some r ∧
       b + r = beitragsStunden pj hf stunden / 2 * stufenBetrag s 10 := by
@@ -391,6 +426,13 @@ theorem ohne_unterlagen_kein_ersatz (s : Staffel) (f : Fall) (hu : f.unterlagen 
   · simp [hu] at h; omega
   · cases h
 
+/-- § 9 Abs 6 dritter Satz: ohne Unterlagen ist der Höchstbeitrag der Betrag der höchsten Stufe, für jedes Einkommen und jede
+Kinderzahl. -/
+theorem ohne_unterlagen_hoechstbeitrag (s : Staffel) (f : Fall) (hu : f.unterlagen = false) (ha : f.staffelAngeboten = true)
+    (e k stunden : Nat) (pj hf : Bool) (hr : rechenbar pj hf stunden = true) :
+    hoechstbeitragMonat s f e k stunden pj hf = some (beitragsStunden pj hf stunden / 2 * stufenBetrag s 10) := by
+  simp [hoechstbeitragMonat, hu, ha, hr]
+
 /-- § 10 Abs 4: die beiden Anteile ergeben zusammen den ganzen Betrag (in Millionstel Euro: das Hundertfache). -/
 theorem stkbfg_anteile_summe (d : Nat) : (anteile d).1 + (anteile d).2 = 100 * d := by
   simp only [anteile]; omega
@@ -398,7 +440,25 @@ theorem stkbfg_anteile_summe (d : Nat) : (anteile d).1 + (anteile d).2 = 100 * d
 /-! ## Beispiele -/
 
 /-- Ein Regelfall: Gruppe gefördert, Staffel angeboten, Wohnsitz in der Steiermark, Unterlagen vorhanden. -/
-def musterFall : Fall := ⟨true, false, true, true, false, true⟩
+def musterFall : Fall := ⟨true, false, true, true, false, true, false, false⟩
+
+example : ohne_unterlagen_hoechstbeitrag kindergartenStaffel { musterFall with unterlagen := false } rfl rfl 100000 0 8 false false
+    (by decide) = ohne_unterlagen_hoechstbeitrag _ _ rfl rfl _ _ _ _ _ (by decide) := rfl
+
+/-- § 9 Abs 1 Z 1 zweiter Satz: beim verspäteten Antrag wird der Ersatz bei nur wochenweise geöffneten Einrichtungen gewährt, sonst
+ist er offen; ohne Unterlagen bleibt er null. -/
+theorem spaeter_antrag_offen :
+    ersatzMonat kindergartenStaffel { musterFall with gruppeFoerdert := false, anlassfallAbsVier := true } 250000 0 8 false false
+      true = none ∧
+    ersatzMonat kindergartenStaffel
+      { musterFall with gruppeFoerdert := false, anlassfallAbsVier := true, nurWochenweise := true } 250000 0 8 false true true =
+      some 8028 ∧
+    ersatzMonat kindergartenStaffel
+      { musterFall with gruppeFoerdert := false, anlassfallAbsVier := true, unterlagen := false } 250000 0 8 false false true =
+      some 0 := by decide
+
+/-- Eine Woche in den Hauptferien: ein Viertel von 80,28 Euro. -/
+example : ersatzWoche kindergartenStaffel musterFall 250000 0 8 false = some 2007 := by decide
 
 /-- Grenzen der Stufen: 1 881,45 Euro ist Stufe 1, ein Cent mehr Stufe 2; 3 135,81 ist Stufe 9, 3 135,82 Stufe 10. -/
 theorem stufen_grenzen_beispiel :
@@ -437,11 +497,11 @@ example : ersatzMonat kindergartenStaffel musterFall 250000 0 8 false false true
     ersatzMonat kindergartenStaffel musterFall 250000 0 8 false false false = some 0 := by decide
 
 /-- § 9 Abs 1 Z 1: zu wenige Kinder schaden nicht; ohne Wohnsitz und Arbeitsplatz in der Steiermark keine Förderung. -/
-example : ({ musterFall with gruppeFoerdert := false, nurWegenKinderzahl := true }).voraussetzungen = true ∧
-    ({ musterFall with gruppeFoerdert := false }).voraussetzungen = false ∧
-    ({ musterFall with wohnsitzSteiermark := false, arbeitsplatzSteiermark := true }).voraussetzungen = true ∧
-    ({ musterFall with wohnsitzSteiermark := false }).voraussetzungen = false ∧
-    ({ musterFall with staffelAngeboten := false }).voraussetzungen = false := by decide
+example : ({ musterFall with gruppeFoerdert := false, nurWegenKinderzahl := true }).voraussetzungen = some true ∧
+    ({ musterFall with gruppeFoerdert := false }).voraussetzungen = some false ∧
+    ({ musterFall with wohnsitzSteiermark := false, arbeitsplatzSteiermark := true }).voraussetzungen = some true ∧
+    ({ musterFall with wohnsitzSteiermark := false }).voraussetzungen = some false ∧
+    ({ musterFall with staffelAngeboten := false }).voraussetzungen = some false := by decide
 
 /-- § 9 Abs 6: ohne Unterlagen der Höchstbeitrag der Stufe 10. -/
 example : hoechstbeitragMonat kindergartenStaffel { musterFall with unterlagen := false } 100000 0 6 false false = some 15054 ∧

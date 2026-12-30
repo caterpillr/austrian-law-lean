@@ -33,7 +33,11 @@ Jede Funktion nimmt den maßgeblichen Tag und gibt vor dem Beginn der jeweiligen
   unabhängigen Behörde bis zu drei Monaten.
 * **§ 2a Abs 4 neben § 2h Abs 1.** § 2a Abs 4 verlangt bei begründetem Verdacht, bis zur Entscheidung der
   Geldwäschemeldestelle jede weitere Abwicklung zu unterlassen; § 2h Abs 1 erlaubt die Fortsetzung nach dem Schweigen.
-  `fortsetzen` bildet nur § 2h Abs 1 ab.
+  `fortsetzen` gibt nach dem Schweigen nur dann `ja`, wenn ein begründeter Verdacht nach § 2a Abs 4 ausscheidet; sonst
+  `offen`. Die Ausnahme des § 2a Abs 4 (Aufschub erschwert die Ermittlung) ist nicht modelliert.
+* **Mitwirken im Betriebsraum.** § 2 Abs 1 bedroht auch das Mitwirken an Wetten ohne Bewilligung mit Arrest, Abs 3 Z 1 das
+  Mitwirken bei Wetten im Betriebsraum eines anderen mit derselben Strafe wie Abs 2 (Geldstrafe). Lesart: Für diesen Fall
+  geht Abs 3 Z 1 vor, also kein Arrest (`arrestDroht` `.mitwirkenImRaum`); nach der Gegenlesart träfe ihn auch Abs 1.
 * **Verfall bei Abs 3.** Abs 4 verbindet den Verfall mit der Bestrafung nach Abs 1 und 2. Abs 3 lautet „Derselben Strafe unterliegt“;
   ob damit auch der Verfall gemeint ist, ist `offen`.
 * **Folgender Arbeitstag.** Der Tag wird als Eingabe übergeben (Samstag, Sonntag und Feiertage zählen nicht dazu).
@@ -42,19 +46,23 @@ Jede Funktion nimmt den maßgeblichen Tag und gibt vor dem Beginn der jeweiligen
 ## Rechtsprechung
 
 Die Suche nach dem Titel des Gesetzes (29. Dezember 2026, VwGH, LVwG, VfGH) fand keinen Rechtssatz. Eine Wortsuche ‚Winkelwettwesen‘ (30. Dezember 2026) ergab beim VwGH keinen
-Treffer und beim LVwG eine Entscheidung: VGW-002/069/7083/2016 (23. Mai 2017) erklärte nach § 2 Abs 4 in Verbindung
-mit § 17 Abs 1 VStG einen Wettautomaten und Wetteinsätze für verfallen. Sie erging in Wien zum Gesetz von 1919 in der
-dort geltenden Fassung, nicht zur burgenländischen (**Analogie**).
+Treffer und beim LVwG eine Entscheidung: VGW-002/069/7083/2016 (23. Mai 2017). Sie erging in Wien zum Gesetz von 1919 in der
+dort geltenden Fassung, nicht zur burgenländischen (**Analogie**). Sie hat selbst keinen Verfall ausgesprochen: Sie behob ein
+zweites Straferkenntnis in derselben Sache (samt dessen Verfallsausspruch nach § 2 Abs 4 in Verbindung mit § 17 Abs 1 VStG),
+weil darüber schon rechtskräftig entschieden war. Nach ihren Feststellungen blieb der im ersten Straferkenntnis
+ausgesprochene Verfall durch das Erkenntnis VGW-002/069/4286/2016 vom 7. März 2017 (nicht gelesen) aufrecht.
 
 ## Befunde
 
-* Auch die Duldung von Wetten in einem Gastlokal ist strafbar, ohne eigenen Arrest (`kein_arrest_fuer_dulden`).
+* Mit Arrest bedroht ist nach dem Modell nur das Wetten ohne Bewilligung (Abs 1), nicht das Erlauben, Mitwirken im Raum oder
+  Dulden (`kein_arrest_fuer_dulden`).
 
 ## Nicht modelliert
 
 * § 1 Abs 3 und 4a (Vertrauenswürdigkeit und Entzug): Wertung der Behörde, keine Rechnung. § 1 Abs 4 und 5.
 * § 2 Abs 5 und 6 (Behörde, Ersatzarrest); Verjährung nach § 31 VStG.
 * § 2h Abs 1a bis 5 und 7 bis 11 (Meldepflichten, Gruppe, Schulung), § 2h Abs 1 Satz 1 bis 3; §§ 2a bis 2g.
+* § 11 (Strafen für Verstöße gegen §§ 2a bis 9, darunter § 2h): in `BgldWettGebG.Strafen`.
 * Die übrigen Gebühren: in `BgldWettGebG.Gebuehren`.
 
 Keine Rechtsauskunft. Siehe README.
@@ -126,14 +134,16 @@ def verfall (stichtag : Datum) (t : Tat) (aufFrischerTatVorgefunden verwendet de
   else some (match t with | .wetten | .erlauben => .ja | .mitwirkenImRaum | .dulden => .offen)
 
 /-- § 2h Abs 1: Darf die Transaktion nach dem Schweigen der Geldwäschemeldestelle am Tag `tag` fortgesetzt werden?
-    `folgenderArbeitstag`: der auf den Tag des Verlangens folgende Arbeitstag.
+    `folgenderArbeitstag`: der auf den Tag des Verlangens folgende Arbeitstag. `begruendeterVerdacht`: § 2a Abs 4; nur bei `nein`
+    gibt die Funktion `ja`.
     @key 20000338/p2h/abs1/satz4 @key 20000338/p2h/abs1/satz5 -/
-def fortsetzen (folgenderArbeitstag stichtag : Datum) (geaeussert angeordnetUnterbleiben : Bool) : Option Wertung :=
+def fortsetzen (folgenderArbeitstag stichtag : Datum) (geaeussert angeordnetUnterbleiben : Bool)
+    (begruendeterVerdacht : Wertung) : Option Wertung :=
   if Datum.lt stichtag ⟨2020, 12, 19⟩ then none
   else if angeordnetUnterbleiben then some .nein
   else if geaeussert then some .offen
   else if Datum.le stichtag folgenderArbeitstag then some .nein
-  else some .ja
+  else some (if begruendeterVerdacht = .nein then .ja else .offen)
 
 /-- § 2h Abs 6: Sind die Belege am Tag `tag` noch aufzubewahren? `ende`: Beendigung der Geschäftsbeziehung oder Tag
     der gelegentlichen Transaktion.
@@ -213,11 +223,16 @@ example : verfall ⟨2026, 1, 1⟩ .wetten true true true = some .ja ∧ verfall
     verfall ⟨2026, 1, 1⟩ .wetten true true false = some .nein := by decide
 
 /-- Verlangen am Freitag, dem 29. Mai 2026: der folgende Arbeitstag ist Montag, der 1. Juni. -/
-example : fortsetzen ⟨2026, 6, 1⟩ ⟨2026, 6, 1⟩ false false = some .nein ∧
-    fortsetzen ⟨2026, 6, 1⟩ ⟨2026, 6, 2⟩ false false = some .ja ∧
-    fortsetzen ⟨2026, 6, 1⟩ ⟨2026, 6, 2⟩ false true = some .nein ∧
-    fortsetzen ⟨2026, 6, 1⟩ ⟨2026, 6, 2⟩ true false = some .offen ∧
-    fortsetzen ⟨2026, 6, 1⟩ ⟨2026, 5, 29⟩ true false = some .offen := by decide
+example : fortsetzen ⟨2026, 6, 1⟩ ⟨2026, 6, 1⟩ false false .nein = some .nein ∧
+    fortsetzen ⟨2026, 6, 1⟩ ⟨2026, 6, 2⟩ false false .nein = some .ja ∧
+    fortsetzen ⟨2026, 6, 1⟩ ⟨2026, 6, 2⟩ false false .ja = some .offen ∧
+    fortsetzen ⟨2026, 6, 1⟩ ⟨2026, 6, 2⟩ false false .offen = some .offen ∧
+    fortsetzen ⟨2026, 6, 1⟩ ⟨2026, 6, 2⟩ false true .nein = some .nein ∧
+    fortsetzen ⟨2026, 6, 1⟩ ⟨2026, 6, 2⟩ true false .nein = some .offen ∧
+    fortsetzen ⟨2026, 6, 1⟩ ⟨2026, 5, 29⟩ true false .nein = some .offen := by decide
+
+/-- Lesart zum Mitwirken im Betriebsraum: kein Arrest (nach der Gegenlesart träfe ihn auch Abs 1). -/
+example : arrestDroht ⟨2026, 1, 1⟩ .mitwirkenImRaum = some false := by decide
 
 /-- Fünf Jahre ab dem 1. März 2021: am 1. März 2026 noch, am 2. März nicht mehr. -/
 example : aufzubewahren ⟨2021, 3, 1⟩ ⟨2026, 3, 1⟩ = some true ∧ aufzubewahren ⟨2021, 3, 1⟩ ⟨2026, 3, 2⟩ = some false ∧
