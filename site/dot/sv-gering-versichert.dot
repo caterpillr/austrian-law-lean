@@ -1,0 +1,22 @@
+digraph "Geringfügig oder mehrere Jobs: bin ich versichert?\nUnfallversichert sind Sie in jedem Job." {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Geringfügig oder mehrere Jobs: bin ich versichert?\nUnfallversichert sind Sie in jedem Job."; labelloc=t; fontname="Helvetica";
+  "lehre" [label="Machen Sie eine Lehre?", URL="docs/AustrianLawLean/ASVG/Pflichtversicherung.html#AustrianLawLean.ASVG.Pflichtversicherung.geringfuegig", tooltip="Machen Sie eine Lehre?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40264322/NOR40264322.html", fillcolor="#dbe9f7"];
+  "ein" [label="Bringt ein Job allein in diesem\nMonat mehr als 551,10 €\n(2026 und 2027)? Für 1 Monat oder\nlänger vereinbart: im vollen Monat.", URL="docs/AustrianLawLean/ASVG/Pflichtversicherung.html#AustrianLawLean.ASVG.Pflichtversicherung.grenze2027", tooltip="Bringt ein Job allein in diesem Monat mehr als 551,10 € (2026 und 2027)? Für 1 Monat oder länger vereinbart: im vollen Monat.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40264322/NOR40264322.html", fillcolor="#f2f2f2"];
+  "zusammen" [label="Bringen alle Ihre Jobs zusammen\nim Monat mehr als diesen\nBetrag?", URL="docs/AustrianLawLean/ASVG/MehrfachGeringfuegig471g.html#AustrianLawLean.ASVG.MehrfachGeringfuegig471g.mehrfachVoraussetzungen", tooltip="Bringen alle Ihre Jobs zusammen im Monat mehr als diesen Betrag?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40172563/NOR40172563.html", fillcolor="#f2f2f2"];
+  "v-lehre" [label="Im Lehrverhältnis voll versichert\n(nie geringfügig). Ein Nebenjob kann\ngeringfügig sein: drittes Bild.", URL="docs/AustrianLawLean/ASVG/Pflichtversicherung.html#AustrianLawLean.ASVG.Pflichtversicherung.geringfuegig", tooltip="Im Lehrverhältnis voll versichert (nie geringfügig). Ein Nebenjob kann geringfügig sein: drittes Bild.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40264322/NOR40264322.html", fillcolor="#d0d0d0", peripheries=2];
+  "v-voll" [label="In diesem Job voll versichert\n(Kranken, Unfall, Pension). Der\nDienstgeber meldet Sie an. Weitere\nkleine Jobs: drittes Bild.", URL="docs/AustrianLawLean/ASVG/Pflichtversicherung.html#AustrianLawLean.ASVG.Pflichtversicherung.versicherung", tooltip="In diesem Job voll versichert (Kranken, Unfall, Pension). Der Dienstgeber meldet Sie an. Weitere kleine Jobs: drittes Bild.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40264322/NOR40264322.html", fillcolor="#d0d0d0", peripheries=2];
+  "v-zusammen" [label="Voll versichert, rückwirkend ab dem\nersten Jobbeginn im Monat. Mit einer\nMitteilung an die Kasse sind Sie schon ab\nden ersten eigenen Beiträgen geschützt.\nBeitrag: drittes Bild.", URL="docs/AustrianLawLean/ASVG/MehrfachGeringfuegig471g.html#AustrianLawLean.ASVG.MehrfachGeringfuegig471g.beginn", tooltip="Voll versichert, rückwirkend ab dem ersten Jobbeginn im Monat. Mit einer Mitteilung an die Kasse sind Sie schon ab den ersten eigenen Beiträgen geschützt. Beitrag: drittes Bild.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40172563/NOR40172563.html", fillcolor="#d0d0d0", peripheries=2];
+  "v-unfall" [label="Nur unfallversichert: keine\nKranken- und Pensionsversicherung\naus diesen Jobs. Sie können sich\nselbst versichern: zweites Bild.", URL="docs/AustrianLawLean/ASVG/Pflichtversicherung.html#AustrianLawLean.ASVG.Pflichtversicherung.versicherung", tooltip="Nur unfallversichert: keine Kranken- und Pensionsversicherung aus diesen Jobs. Sie können sich selbst versichern: zweites Bild.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40276428/NOR40276428.html", fillcolor="#d0d0d0", peripheries=2];
+  "v-offen" [label="Offen: Fragen Sie die Kasse,\nwie Sie versichert sind.", URL="docs/AustrianLawLean/ASVG/Pflichtversicherung.html#AustrianLawLean.ASVG.Pflichtversicherung.versicherung", tooltip="Offen: Fragen Sie die Kasse, wie Sie versichert sind.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40264322/NOR40264322.html", fillcolor="#d0d0d0", peripheries=2];
+  "lehre" -> "v-lehre" [label="ja"];
+  "lehre" -> "ein" [label="nein"];
+  "ein" -> "v-voll" [label="ja"];
+  "ein" -> "zusammen" [label="nein"];
+  "zusammen" -> "v-zusammen" [label="ja"];
+  "zusammen" -> "v-unfall" [label="nein"];
+  "zusammen" -> "v-offen" [label="unklar"];
+  "ein" -> "v-offen" [label="unklar"];
+}

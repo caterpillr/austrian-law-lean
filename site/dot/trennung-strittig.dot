@@ -1,0 +1,30 @@
+digraph "Strittige Scheidung: Gründe" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Strittige Scheidung: Gründe"; labelloc=t; fontname="Helvetica";
+  "verf" [label="Schwere Eheverfehlung\ndes anderen (Gewalt,\nEhebruch)?", URL="docs/AustrianLawLean/EheG/Scheidung.html#AustrianLawLean.EheG.Scheidung.verschuldensgrund", tooltip="Schwere Eheverfehlung des anderen (Gewalt, Ehebruch)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12041166/NOR12041166.html", fillcolor="#dbe9f7"];
+  "verz" [label="Verziehen oder nicht\nals zerstörend\nempfunden?", URL="docs/AustrianLawLean/EheG/DiagrammTrennung.html#AustrianLawLean.EheG.DiagrammTrennung.startBaum", tooltip="Verziehen oder nicht als zerstörend empfunden?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12024796/NOR12024796.html", fillcolor="#f2f2f2"];
+  "dauer" [label="Getrennter\nHaushalt seit?", URL="docs/AustrianLawLean/EheG/Scheidung.html#AustrianLawLean.EheG.Scheidung.zerruettung", tooltip="Getrennter Haushalt seit?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12024794/NOR12024794.html", fillcolor="#f2f2f2"];
+  "alt" [label="Über 10 Jahre her,\noder über 6 Monate\nbekannt und Sie\nleben zusammen?", URL="docs/AustrianLawLean/EheG/Scheidung.html#AustrianLawLean.EheG.Scheidung.verschuldensklageZulaessig", tooltip="Über 10 Jahre her, oder über 6 Monate bekannt und Sie leben zusammen?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40013413/NOR40013413.html", fillcolor="#f2f2f2"];
+  "auf" [label="Vor über 6 Monaten\nvom anderen auf-\ngefordert: komm\nzurück oder klag?", URL="docs/AustrianLawLean/EheG/Scheidung.html#AustrianLawLean.EheG.Scheidung.verschuldensklageZulaessig", tooltip="Vor über 6 Monaten vom anderen auf- gefordert: komm zurück oder klag?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40013413/NOR40013413.html", fillcolor="#f2f2f2"];
+  "t-sechs" [label="Zerrüttung: Nach\n6 Jahren wird\ngeschieden. Geklagt?\nBild 10.", URL="docs/AustrianLawLean/EheG/Scheidung.html#AustrianLawLean.EheG.Scheidung.zerruettung_sechs_jahre_immer", tooltip="Zerrüttung: Nach 6 Jahren wird geschieden. Geklagt? Bild 10.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12024794/NOR12024794.html", fillcolor="#d0d0d0", peripheries=2];
+  "t-drei" [label="Klage wegen Zerrüt-\ntung. Härte zählt nur,\nwenn die klagende\nPerson hauptsächlich\nschuld ist.", URL="docs/AustrianLawLean/EheG/Scheidung.html#AustrianLawLean.EheG.Scheidung.zerruettung", tooltip="Klage wegen Zerrüt- tung. Härte zählt nur, wenn die klagende Person hauptsächlich schuld ist.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12024794/NOR12024794.html", fillcolor="#d0d0d0", peripheries=2];
+  "t-der" [label="Derzeit keine\nZerrüttungsklage.\nBeraten lassen.", URL="docs/AustrianLawLean/EheG/Scheidung.html#AustrianLawLean.EheG.Scheidung.zerruettung_vor_drei_jahren_nie", tooltip="Derzeit keine Zerrüttungsklage. Beraten lassen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12024794/NOR12024794.html", fillcolor="#d0d0d0", peripheries=2];
+  "t-offen" [label="Offen: sofort\nberaten, Frist\nkann laufen.", URL="docs/AustrianLawLean/EheG/Scheidung.html#AustrianLawLean.EheG.Scheidung.verschuldensklageZulaessig", tooltip="Offen: sofort beraten, Frist kann laufen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40013413/NOR40013413.html", fillcolor="#d0d0d0", peripheries=2];
+  "t-klage" [label="Verschuldensklage\nmöglich: 6 Monate ab\nKenntnis. Ruht bei\nTrennung, nach einer\nAufforderung nicht.", URL="docs/AustrianLawLean/EheG/Scheidung.html#AustrianLawLean.EheG.Scheidung.verschuldensklageZulaessig", tooltip="Verschuldensklage möglich: 6 Monate ab Kenntnis. Ruht bei Trennung, nach einer Aufforderung nicht.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40013413/NOR40013413.html", fillcolor="#d0d0d0", peripheries=2];
+  "verf" -> "verz" [label="ja"];
+  "verz" -> "dauer" [label="ja"];
+  "dauer" -> "t-sechs" [label="6 Jahre+"];
+  "dauer" -> "t-drei" [label="3–6"];
+  "dauer" -> "t-der" [label="kürzer"];
+  "dauer" -> "t-offen" [label="weiß nicht"];
+  "verz" -> "alt" [label="nein"];
+  "alt" -> "dauer" [label="ja"];
+  "alt" -> "auf" [label="nein"];
+  "auf" -> "dauer" [label="ja"];
+  "auf" -> "t-klage" [label="nein"];
+  "auf" -> "t-offen" [label="unklar"];
+  "alt" -> "t-offen" [label="unklar"];
+  "verf" -> "dauer" [label="nein"];
+}

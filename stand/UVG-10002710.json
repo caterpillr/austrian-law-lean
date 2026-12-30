@@ -14,8 +14,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/UVG/Voraussetzungen.lean",
-        "AustrianLawLean/Faelle/Unterhaltsvorschuss.lean"
+        "AustrianLawLean/Faelle/Unterhaltsvorschuss.lean",
+        "AustrianLawLean/UVG/DiagrammVorschuss.lean",
+        "AustrianLawLean/UVG/Voraussetzungen.lean"
       ]
     },
     {
@@ -28,8 +29,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/UVG/Voraussetzungen.lean",
-        "AustrianLawLean/Faelle/Unterhaltsvorschuss.lean"
+        "AustrianLawLean/Faelle/Unterhaltsvorschuss.lean",
+        "AustrianLawLean/UVG/DiagrammVorschuss.lean",
+        "AustrianLawLean/UVG/Voraussetzungen.lean"
       ],
       "notiz": "Auslandsfall nur als Auslassung zitiert"
     },
@@ -43,8 +45,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/UVG/Voraussetzungen.lean",
-        "AustrianLawLean/Faelle/Unterhaltsvorschuss.lean"
+        "AustrianLawLean/Faelle/Unterhaltsvorschuss.lean",
+        "AustrianLawLean/UVG/DiagrammVorschuss.lean",
+        "AustrianLawLean/UVG/Voraussetzungen.lean"
       ]
     },
     {
@@ -57,6 +60,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/UVG/DiagrammVorschuss.lean",
         "AustrianLawLean/UVG/Hoehe.lean"
       ],
       "notiz": "nur Abs 1 und 4 zitiert"
@@ -71,8 +75,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/UVG/Hoehe.lean",
-        "AustrianLawLean/Faelle/Unterhaltsvorschuss.lean"
+        "AustrianLawLean/Faelle/Unterhaltsvorschuss.lean",
+        "AustrianLawLean/UVG/DiagrammVorschuss.lean",
+        "AustrianLawLean/UVG/Hoehe.lean"
       ]
     },
     {
@@ -85,8 +90,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/UVG/Hoehe.lean",
-        "AustrianLawLean/Faelle/Unterhaltsvorschuss.lean"
+        "AustrianLawLean/Faelle/Unterhaltsvorschuss.lean",
+        "AustrianLawLean/UVG/DiagrammVorschuss.lean",
+        "AustrianLawLean/UVG/Hoehe.lean"
       ],
       "notiz": "nur Abs 1 zitiert"
     },
@@ -100,8 +106,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/UVG/Hoehe.lean",
-        "AustrianLawLean/Faelle/Unterhaltsvorschuss.lean"
+        "AustrianLawLean/Faelle/Unterhaltsvorschuss.lean",
+        "AustrianLawLean/UVG/DiagrammVorschuss.lean",
+        "AustrianLawLean/UVG/Hoehe.lean"
       ],
       "notiz": "nur Satz 1 zitiert"
     },
@@ -115,8 +122,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/UVG/Hoehe.lean",
-        "AustrianLawLean/Faelle/Unterhaltsvorschuss.lean"
+        "AustrianLawLean/Faelle/Unterhaltsvorschuss.lean",
+        "AustrianLawLean/UVG/DiagrammVorschuss.lean",
+        "AustrianLawLean/UVG/Hoehe.lean"
       ]
     },
     {
@@ -237,6 +245,45 @@
         "AustrianLawLean/UVG/Hoehe.lean"
       ],
       "notiz": "nur Abs 1 (Inkrafttreten) zitiert"
+    },
+    {
+      "kurz": "UVG",
+      "gesetzesnummer": "10002710",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40108916",
+      "hash": "sha256:6e0928ffa23d7f546e57e5394de5febe51c327a11de8589403bddf5e84217d78",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/UVG/DiagrammVorschuss.lean"
+      ]
+    },
+    {
+      "kurz": "UVG",
+      "gesetzesnummer": "10002710",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40047141",
+      "hash": "sha256:ca2bd3745799e443ed9eaaae6fa003643ec592ae10911c44360fcffbea4d1a3e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/UVG/DiagrammVorschuss.lean"
+      ]
+    },
+    {
+      "kurz": "UVG",
+      "gesetzesnummer": "10002710",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "NOR40108923",
+      "hash": "sha256:3e4707c7487819df2e208da1790507979d8cd02cb2e6ec277f54a1609d863b65",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/UVG/DiagrammVorschuss.lean"
+      ]
     }
   ],
   "judikatur": [

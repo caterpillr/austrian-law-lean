@@ -1,0 +1,18 @@
+digraph "Antrag, Mitteilung, Bescheid: Was tun?" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Antrag, Mitteilung, Bescheid: Was tun?"; labelloc=t; fontname="Helvetica";
+  "hatb" [label="Haben Sie von der Kranken-\nkasse einen Bescheid?", URL="docs/AustrianLawLean/KBGG/WahlLeistungsart.html#AustrianLawLean.KBGG.WahlLeistungsart.bescheidPflichtNachAbs3", tooltip="Haben Sie von der Kranken- kasse einen Bescheid?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40182295/NOR40182295.html", fillcolor="#dbe9f7"];
+  "vw" [label="Höchstens vier Wochen\nzugestellt?", URL="docs/AustrianLawLean/ASGG/Sozialklage67.html#AustrianLawLean.ASGG.Sozialklage67.klagefrist", tooltip="Höchstens vier Wochen zugestellt?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40150743/NOR40150743.html", fillcolor="#f2f2f2"];
+  "b-klage" [label="Klage beim Arbeits- und\nSozialgericht binnen 4 Wochen\nab Zustellung (Aufgabe bei der\nPost am letzten Tag genügt).\nWegen fehlender Arbeit\nabgelehnt: auf Antrag\n33,00 € am Tag während der\nKlage. AK hilft Mitgliedern.", URL="docs/AustrianLawLean/ASGG/Sozialklage67.html#AustrianLawLean.ASGG.Sozialklage67.klagefrist", tooltip="Klage beim Arbeits- und Sozialgericht binnen 4 Wochen ab Zustellung (Aufgabe bei der Post am letzten Tag genügt). Wegen fehlender Arbeit abgelehnt: auf Antrag 33,00 € am Tag während der Klage. AK hilft Mitgliedern.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40150743/NOR40150743.html", fillcolor="#d0d0d0", peripheries=2];
+  "b-spaet" [label="Offen: Frist vielleicht vorbei.\nZustellung prüfen (Post,\nHinterlegung), sofort zur AK.\nRückforderung: bei der Kasse\nRaten oder Stundung erbitten.", URL="docs/AustrianLawLean/ASGG/Sozialklage67.html#AustrianLawLean.ASGG.Sozialklage67.klagefrist", tooltip="Offen: Frist vielleicht vorbei. Zustellung prüfen (Post, Hinterlegung), sofort zur AK. Rückforderung: bei der Kasse Raten oder Stundung erbitten.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40150743/NOR40150743.html", fillcolor="#d0d0d0", peripheries=2];
+  "b-ohne" [label="Noch kein Antrag? Jetzt stellen,\nrückwirkend höchstens 182 Tage.\nWeniger zugesagt oder Geld\nzurückverlangt: Bescheid verlangen.\nKein Bescheid: Säumnisklage, nach\n6 Monaten (vielleicht schon 3),\nwenn alles vorliegt.\nÄnderungen binnen 2 Wochen melden.", URL="docs/AustrianLawLean/KBGG/WahlLeistungsart.html#AustrianLawLean.KBGG.WahlLeistungsart.bescheidPflichtNachAbs3", tooltip="Noch kein Antrag? Jetzt stellen, rückwirkend höchstens 182 Tage. Weniger zugesagt oder Geld zurückverlangt: Bescheid verlangen. Kein Bescheid: Säumnisklage, nach 6 Monaten (vielleicht schon 3), wenn alles vorliegt. Änderungen binnen 2 Wochen melden.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40182295/NOR40182295.html", fillcolor="#d0d0d0", peripheries=2];
+  "b-offen" [label="Offen: Post und Online-Konto\nprüfen, Kasse fragen. Ein\nBescheid nennt eine Klagefrist\nvon vier Wochen.", URL="docs/AustrianLawLean/ASGG/Sozialklage67.html#AustrianLawLean.ASGG.Sozialklage67.klagefrist", tooltip="Offen: Post und Online-Konto prüfen, Kasse fragen. Ein Bescheid nennt eine Klagefrist von vier Wochen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40150743/NOR40150743.html", fillcolor="#d0d0d0", peripheries=2];
+  "hatb" -> "vw" [label="ja"];
+  "vw" -> "b-klage" [label="ja"];
+  "vw" -> "b-spaet" [label="nein"];
+  "vw" -> "b-klage" [label="unklar"];
+  "hatb" -> "b-ohne" [label="nein"];
+  "hatb" -> "b-offen" [label="unklar"];
+}

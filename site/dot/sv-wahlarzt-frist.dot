@@ -1,0 +1,17 @@
+digraph "Wahlarzt: bis wann einreichen?\nFrist: 42 Monate nach der Behandlung." {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Wahlarzt: bis wann einreichen?\nFrist: 42 Monate nach der Behandlung."; labelloc=t; fontname="Helvetica";
+  "alt" [label="Ist der letzte Tag der 42 Monate\nnach der Behandlung schon vorbei?", URL="docs/AustrianLawLean/ASVG/Auszahlung104.html#AustrianLawLean.ASVG.Auszahlung104.erstattungRechtzeitig", tooltip="Ist der letzte Tag der 42 Monate nach der Behandlung schon vorbei?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12093566/NOR12093566.html", fillcolor="#dbe9f7"];
+  "nachtr" [label="Wurde Ihre Versicherung erst später\nfestgestellt, und ist das seit weniger\nals 2 Jahren rechtskräftig?", URL="docs/AustrianLawLean/ASVG/Auszahlung104.html#AustrianLawLean.ASVG.Auszahlung104.erstattungRechtzeitig", tooltip="Wurde Ihre Versicherung erst später festgestellt, und ist das seit weniger als 2 Jahren rechtskräftig?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12093566/NOR12093566.html", fillcolor="#f2f2f2"];
+  "f-noch" [label="Noch möglich: sofort einreichen,\nmit dem Bescheid oder Urteil über\ndie Versicherung.", URL="docs/AustrianLawLean/ASVG/Auszahlung104.html#AustrianLawLean.ASVG.Auszahlung104.erstattungRechtzeitig", tooltip="Noch möglich: sofort einreichen, mit dem Bescheid oder Urteil über die Versicherung.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12093566/NOR12093566.html", fillcolor="#d0d0d0", peripheries=2];
+  "f-vorbei" [label="Der Anspruch ist verfallen.", URL="docs/AustrianLawLean/ASVG/Auszahlung104.html#AustrianLawLean.ASVG.Auszahlung104.erstattungRechtzeitig", tooltip="Der Anspruch ist verfallen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12093566/NOR12093566.html", fillcolor="#d0d0d0", peripheries=2];
+  "f-jetzt" [label="Ärztinnen und Ärzte müssen die bezahlte\nRechnung mit Ihrer Zustimmung an die\nKasse schicken: nachprüfen. Sonst selbst\neinreichen (online oder per Post).", URL="docs/AustrianLawLean/ASVG/Auszahlung104.html#AustrianLawLean.ASVG.Auszahlung104.erstattungRechtzeitig", tooltip="Ärztinnen und Ärzte müssen die bezahlte Rechnung mit Ihrer Zustimmung an die Kasse schicken: nachprüfen. Sonst selbst einreichen (online oder per Post).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12093566/NOR12093566.html", fillcolor="#d0d0d0", peripheries=2];
+  "f-offen" [label="Offen: Reichen Sie sofort ein und\nfragen Sie die Kasse.", URL="docs/AustrianLawLean/ASVG/Auszahlung104.html#AustrianLawLean.ASVG.Auszahlung104.erstattungRechtzeitig", tooltip="Offen: Reichen Sie sofort ein und fragen Sie die Kasse.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12093566/NOR12093566.html", fillcolor="#d0d0d0", peripheries=2];
+  "alt" -> "nachtr" [label="ja"];
+  "nachtr" -> "f-noch" [label="ja"];
+  "nachtr" -> "f-vorbei" [label="nein"];
+  "alt" -> "f-jetzt" [label="nein"];
+  "alt" -> "f-offen" [label="unklar"];
+}
