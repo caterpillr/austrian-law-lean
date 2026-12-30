@@ -16,7 +16,11 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-28",
       "dateien": [
-        "AustrianLawLean/StKBFG/Betreuung.lean"
+        "AustrianLawLean/StKBFG/Betreuung.lean",
+        "AustrianLawLean/StKBFG/Kuerzung.lean"
+      ],
+      "historisch": [
+        "LST40031631"
       ]
     },
     {
@@ -44,7 +48,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-28",
       "dateien": [
-        "AustrianLawLean/StKBFG/Betreuung.lean"
+        "AustrianLawLean/StKBFG/Betreuung.lean",
+        "AustrianLawLean/StKBFG/Ueberbrueckung.lean"
       ]
     },
     {
@@ -101,6 +106,56 @@
       "hash_stand": "2026-12-28",
       "dateien": [
         "AustrianLawLean/StKBFG/Betreuung.lean"
+      ]
+    },
+    {
+      "kurz": "StKBFG 2019",
+      "gesetzesnummer": "20001504",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LST40036604",
+      "hash": "sha256:67a4411fff8e97b0d5b1a713d37e16d164201c41a455287f12b57cf3677596e7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StKBFG/Kuerzung.lean"
+      ],
+      "historisch": [
+        "LST40031632",
+        "LST40032736",
+        "LST40034624"
+      ]
+    },
+    {
+      "kurz": "StKBFG 2019",
+      "gesetzesnummer": "20001504",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LST40036606",
+      "hash": "sha256:951a0541d69d77a4676985968965c3359951f437406cf21a640c90ff5eff0f82",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StKBFG/Sozialstaffel.lean"
+      ],
+      "historisch": [
+        "LST40031027"
+      ]
+    },
+    {
+      "kurz": "StKBFG 2019",
+      "gesetzesnummer": "20001504",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LST40031030",
+      "hash": "sha256:875c60d2ce884578139b05e9a63a31a97b3c38d2d7ea48d3dcf09181a5ad0c07",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StKBFG/Sozialstaffel.lean"
       ]
     }
   ],

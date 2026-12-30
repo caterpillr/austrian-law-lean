@@ -39,7 +39,8 @@ Zitate (wörtlich, gekürzt mit …):
 
 ## Nicht modelliert
 
-* §§ 2a Abs 1 bis 6, 2c, 2d, 2f, 2h und 2i und die übrigen Sorgfaltspflichten (Verdacht, Identifizierung, Aufbewahrung).
+* §§ 2a Abs 1 bis 6, 2c, 2d, 2f und 2i und die übrigen Sorgfaltspflichten (Verdacht, Identifizierung, Aufbewahrung). § 2h Abs 1
+  (Verdacht, Zweifel, Äußerung der Meldestelle) und die Aufbewahrung nach § 2h Abs 6 stehen in `BgldWettGebG.Voraussetzungen`.
 * § 9 Abs 2 und 3; § 10 Abs 2 und 3 (Haftung).
 
 Keine Rechtsauskunft. Siehe README.

@@ -16,7 +16,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-29",
       "dateien": [
-        "AustrianLawLean/KrntTBWG/Bewilligung.lean"
+        "AustrianLawLean/KrntTBWG/Bewilligung.lean",
+        "AustrianLawLean/KrntTBWG/Voraussetzungen.lean"
       ]
     },
     {
@@ -44,7 +45,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-29",
       "dateien": [
-        "AustrianLawLean/KrntTBWG/Bewilligung.lean"
+        "AustrianLawLean/KrntTBWG/Bewilligung.lean",
+        "AustrianLawLean/KrntTBWG/Voraussetzungen.lean"
       ],
       "historisch": [
         "LKT40011241",
@@ -94,6 +96,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-29",
       "dateien": [
+        "AustrianLawLean/KrntTBWG/Terminals.lean",
         "AustrianLawLean/KrntTBWG/Wettschutz.lean"
       ]
     },
@@ -151,6 +154,48 @@
       "hash_stand": "2026-12-29",
       "dateien": [
         "AustrianLawLean/KrntTBWG/Wettschutz.lean"
+      ]
+    },
+    {
+      "kurz": "K-TBWG",
+      "gesetzesnummer": "10000213",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LKT40011240",
+      "hash": "sha256:db0e0ed492811dcbc0e6e47a32da497ffe5a990b424e03c949e3b89eabd75b7f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/KrntTBWG/Voraussetzungen.lean"
+      ]
+    },
+    {
+      "kurz": "K-TBWG",
+      "gesetzesnummer": "10000213",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LKT40014416",
+      "hash": "sha256:9bf0801d94515882fa6daa0fdf7618f1de2c0b75f93c128d9f2cf1ade4cc54f5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/KrntTBWG/Voraussetzungen.lean"
+      ]
+    },
+    {
+      "kurz": "K-TBWG",
+      "gesetzesnummer": "10000213",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "12g",
+      "dokumentnummer": "LKT40014413",
+      "hash": "sha256:dd5a9e0930300330ee03f8ae1994da5aadcbc0f79c8bc0a3a7005a1f03494678",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/KrntTBWG/Terminals.lean"
       ]
     }
   ]

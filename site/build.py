@@ -2253,6 +2253,7 @@ FRAGEN_GRUPPE = {
     "LandesOeffnungszeitenWoche": 2,  # AustrianLawLean/Fragen/LandesOeffnungszeitenWoche.lean (Landesrecht: Wochenzeit)
     "OoeKinderbetreuung": 2,  # AustrianLawLean/Fragen/OoeKinderbetreuung.lean
     "KinderbetreuungSteiermark": 2,  # AustrianLawLean/Fragen/KinderbetreuungSteiermark.lean (Steiermark: Aufsicht, Aufnahme, Tageseltern, Räume)
+    "KinderbetreuungFoerderungSteiermark": 2,  # AustrianLawLean/Fragen/KinderbetreuungFoerderungSteiermark.lean (Steiermark: Elternbeiträge, Sozialstaffel, Förderung)
     "Kinderbetreuung": 2,  # AustrianLawLean/Fragen/Kinderbetreuung.lean (Besuchspflicht Salzburg, Steiermark, Burgenland)
     "KinderbetreuungBetrieb": 2,  # AustrianLawLean/Fragen/KinderbetreuungBetrieb.lean (Salzburg, Steiermark, Burgenland: Gruppen, Personal, Betrieb)
     "KinderbetreuungSalzburg": 2,  # AustrianLawLean/Fragen/KinderbetreuungSalzburg.lean (Salzburg: Bewilligung, Dienstzeit, Tageseltern)
@@ -2424,6 +2425,7 @@ FRAGEN_GRUPPE = {
     "WettenSorgfalt": 6,  # AustrianLawLean/Fragen/WettenSorgfalt.lean
     "WettenSalzburgKunden": 6,  # AustrianLawLean/Fragen/WettenSalzburgKunden.lean
     "WettenLaender": 6,  # AustrianLawLean/Fragen/WettenLaender.lean
+    "WettenVoraussetzungen": 6,  # AustrianLawLean/Fragen/WettenVoraussetzungen.lean
     "BestattungUebersicht": 1,  # AustrianLawLean/Fragen/BestattungUebersicht.lean
     "BestattungSalzburgRest": 1,  # AustrianLawLean/Fragen/BestattungSalzburgRest.lean
     "BestattungGrabStrafen": 1,  # AustrianLawLean/Fragen/BestattungGrabStrafen.lean
