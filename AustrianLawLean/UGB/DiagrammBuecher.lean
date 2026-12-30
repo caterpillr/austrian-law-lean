@@ -185,7 +185,7 @@ def mioFrage : Baum Lage4 Blatt :=
     (.blatt .vereinOffen)
 
 def bild4 : Baum Lage4 Blatt :=
-  .fragen3 "gross" "Zwei Jahre\nhintereinander je mehr\nals 3 Millionen Euro\nEinnahmen (oder je\nAusgaben), oder je mehr\nals 1 Million Euro\nPublikumsspenden?" Lage4.ueberGross nor22 (linkV `erweitert)
+  .fragen3 "gross" "Zwei Jahre\nhintereinander je mehr\nals 3 Millionen Euro\ngewöhnliche\nEinnahmen (oder je\nAusgaben), oder je mehr\nals 1 Million Euro\nPublikumsspenden?" Lage4.ueberGross nor22 (linkV `erweitert)
     (.blatt .erweitert)
     (.fragen3 "grossf" "War das früher so und\nseither nie zwei Jahre\nhintereinander\ndarunter?" Lage4.frueherGross nor22 (linkV `pflichtBleibt)
       (.blatt .erweitert) mioFrage (.blatt .vereinOffen))
@@ -211,10 +211,10 @@ def Blatt.text : Blatt → String
   | .klein => "Kleine\nKapitalgesellschaft."
   | .mittel => "Mittelgroße\nKapitalgesellschaft."
   | .gross => "Große\nKapitalgesellschaft."
-  | .vereinOffen => "Offen: Klären Sie die\nZahlen. Bis dahin\nstellen Sie lieber\neinen Jahresabschluss\nauf."
+  | .vereinOffen => "Offen: Klären Sie die\nZahlen und fragen Sie\neine Beratung. Bis dahin\nden strengeren Abschluss\nvorbereiten."
   | .erweitert => "Erweiterter\nJahresabschluss und\nPrüfung durch einen\nAbschlussprüfer."
   | .jahresabschluss => "Jahresabschluss mit\nBilanz und Gewinn- und\nVerlustrechnung, ab dem\nfolgenden\nRechnungsjahr."
-  | .einnahmenAusgaben => "Einnahmen-Ausgaben-Rech\nnung mit\nVermögensübersicht,\ninnerhalb von 5 Monaten\nnach Jahresende."
+  | .einnahmenAusgaben => "Einnahmen und Ausgaben\naufrechnen, mit\nVermögensübersicht,\ninnerhalb von 5 Monaten\nnach Ende des\nRechnungsjahres."
 
 def Blatt.kurz : Blatt → String
   | .formOffen => "b-formoffen" | .zumVerein => "b-verein" | .genossenschaft => "b-gen" | .stiftung => "b-stift" | .kapital => "b-kap"
