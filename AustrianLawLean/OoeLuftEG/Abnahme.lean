@@ -4,19 +4,20 @@ import AustrianLawLean.Grundlagen.Wertung
 /-!
 # Oö. Luftreinhalte- und Energietechnikgesetz 2002: Abnahme vor der Inbetriebnahme (§ 22)
 
-Fassung: RIS, Gesamtfassung am 30. Dezember 2026 (Gesetzesnummer 20000208), § 22 `LOO40026796` (seit 1. Mai 2026).
+Fassung: RIS, Gesamtfassung am 30. Dezember 2026 (Gesetzesnummer 20000208), § 22 `LOO40026796` (seit 1. Mai 2026), § 30 `LOO40019066` (seit 1. September 2018; Abs 2 nach der Anmerkung aus LGBl. Nr. 29/2012).
 Die Vorfassung `LOO40015429` (abgerufen mit Stand 1. Jänner 2019) wurde verglichen.
 
 Zitate (wörtlich, gekürzt mit […]):
 * **§ 22 Abs 1** (`LOO40026796`, gekürzt): „Eine derartige Überprüfung ist auch erforderlich, wenn die Heizungsanlage länger als ein Jahr stillgelegt war; bei Heizungsanlagen für feste Brennstoffe mit einer Nennwärmeleistung von weniger als 50 kW ist eine solche Überprüfung nur erforderlich, wenn die Anlage länger als drei Jahre stillgelegt war.“
 * **§ 22 Abs 1a** (`LOO40026796`): „Abs. 1 gilt nicht für elektrische Widerstandsheizungen, die nicht als Hauptheizungsanlage verwendet werden.“
+* **§ 30 Abs 2 dritter Satz** (`LOO40019066`, gekürzt): „Vor dem Vorliegen eines positiven Abnahmebefundes dürfen Heizungsanlagen, die an die Leitungen (Rohrnetz) eines Erdgasunternehmens angeschlossen sind, nur für Zwecke der Einstellung und Prüfung (Probebetrieb) mit Erdgas versorgt werden.“
 * **§ 22 Abs 5** (`LOO40026796`, gekürzt): „Eine neu errichtete oder wesentlich geänderte Heizungsanlage darf erst dann in Betrieb genommen werden, wenn ein Abnahmebefund (Abs. 2) oder zumindest eine vorläufige Bestätigung über das Vorliegen der Voraussetzungen des Abs. 2 erster Satz erstellt wurde.“
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Geltungsbeginn
 
-§ 22 Abs 1 stimmt mit der Vorfassung `LOO40015429` (seit 1. August 2014) überein: `ueberpruefungNoetig` rechnet ab diesem Tag. Abs 1a ist neu; vor dem 1. Mai 2026 gibt es die Ausnahme für elektrische Widerstandsheizungen nicht (`offen`, weil nicht geprüft ist, ob sie als Heizungsanlage galten). Abs 5 verlangte bis 30. April 2026 einen Abnahmebefund, dem gemäß die Voraussetzungen vorliegen; seit 1. Mai 2026 genügt auch eine vorläufige Bestätigung. Tage vor dem 1. August 2014 liefern `none`. Die Übergangsbestimmungen der Novelle LGBl. Nr. 30/2026 stehen nicht in der Gesamtfassung und sind nicht gelesen.
+§ 22 Abs 1 stimmt mit der Vorfassung `LOO40015429` (seit 1. August 2014) überein: `ueberpruefungNoetig` rechnet ab diesem Tag. Abs 1a ist neu; vor dem 1. Mai 2026 gibt es die Ausnahme für elektrische Widerstandsheizungen nicht (`offen`, weil nicht geprüft ist, ob sie als Heizungsanlage galten). Abs 5 verlangte bis 30. April 2026 einen Abnahmebefund, dem gemäß die Voraussetzungen vorliegen; seit 1. Mai 2026 genügt auch eine vorläufige Bestätigung. Tage vor dem 1. August 2014 liefern `none`. Die Novelle LGBl. Nr. 30/2026 tritt nach ihrem Art II Abs 1 (Ende der Gesamtfassung) am zweitfolgenden Monatsersten nach der Kundmachung in Kraft, wirkt also nicht zurück; Art II Abs 3 bis 6 betreffen Datenblätter und das spätere Entfallen von Sätzen (Abs 5: § 29a Abs 7 nach sechs Jahren).
 
 ## Fristen
 
@@ -35,6 +36,7 @@ Am 30. Dezember 2026 abgefragt mit `ris.py judikatur` (‚LuftREnTG OÖ 2002‘,
 
 * § 22 Abs 2 (Inhalt der Abnahme, Probebetrieb), Abs 3 (wer berechtigt ist), Abs 4 (Verordnung); § 43 (Lagerstätten, sinngemäß).
 * Die Einhaltung der Auflagen aus Bewilligung oder Anzeige (Eingabe `Befund`).
+* Annahme: Die Anlage unterliegt nicht der Industrieemissionsrichtlinie 2010/75/EU; für solche Anlagen gilt dieses Gesetz nicht (§ 2 Abs 5).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -100,9 +102,10 @@ inductive Nachweis where
   | befundMangelhaft
   deriving DecidableEq, Repr
 
-/-- § 22 Abs 5: Darf die neu errichtete oder wesentlich geänderte Heizungsanlage in Betrieb genommen werden, soweit es auf den Nachweis ankommt? Ein Befund, der Mängel ausweist, ist nach dem neuen Wortlaut offen (er spricht nur vom erstellten Befund). `none` vor dem 1. August 2014. -/
-def betriebZulaessigNachNachweis (tag : Datum) (n : Nachweis) : Option Wertung :=
+/-- § 22 Abs 5 und § 30 Abs 2 dritter Satz: Darf die neu errichtete oder wesentlich geänderte Heizungsanlage in Betrieb genommen werden, soweit es auf den Nachweis ankommt? `erdgasNetz`: an die Leitungen eines Erdgasunternehmens angeschlossen; dann darf vor einem positiven Abnahmebefund nur zum Probebetrieb versorgt werden. Ein Befund, der Mängel ausweist, ist sonst nach dem neuen Wortlaut offen (er spricht nur vom erstellten Befund). `none` vor dem 1. August 2014. -/
+def betriebZulaessigNachNachweis (tag : Datum) (erdgasNetz : Bool) (n : Nachweis) : Option Wertung :=
   if Datum.lt tag fassungAbs1 then none
+  else if erdgasNetz then some (if n = .befundEntspricht then .ja else .nein)
   else some (match n with
     | .keiner => .nein
     | .befundEntspricht => .ja
@@ -111,16 +114,22 @@ def betriebZulaessigNachNachweis (tag : Datum) (n : Nachweis) : Option Wertung :
 
 /-- § 22 Abs 5: Die vorläufige Bestätigung genügt erst seit dem 1. Mai 2026; ohne Nachweis ist der Betrieb nie zulässig. -/
 theorem vorlaeufig_seit_2026 :
-    betriebZulaessigNachNachweis ⟨2026, 4, 30⟩ .vorlaeufigeBestaetigung = some .nein ∧
-    betriebZulaessigNachNachweis ⟨2026, 5, 1⟩ .vorlaeufigeBestaetigung = some .ja ∧
-    betriebZulaessigNachNachweis ⟨2026, 5, 1⟩ .keiner = some .nein := by
+    betriebZulaessigNachNachweis ⟨2026, 4, 30⟩ false .vorlaeufigeBestaetigung = some .nein ∧
+    betriebZulaessigNachNachweis ⟨2026, 5, 1⟩ false .vorlaeufigeBestaetigung = some .ja ∧
+    betriebZulaessigNachNachweis ⟨2026, 5, 1⟩ false .keiner = some .nein := by
+  decide
+
+/-- § 30 Abs 2: Beim Erdgasanschluss reicht die vorläufige Bestätigung nicht. -/
+theorem erdgas_braucht_befund :
+    betriebZulaessigNachNachweis ⟨2026, 12, 30⟩ true .vorlaeufigeBestaetigung = some .nein ∧
+    betriebZulaessigNachNachweis ⟨2026, 12, 30⟩ true .befundEntspricht = some .ja := by
   decide
 
 /-- § 22 Abs 5: Ohne jeden Nachweis ist die Inbetriebnahme in keiner Fassung zulässig. -/
-theorem ohne_nachweis_nie (tag : Datum) : betriebZulaessigNachNachweis tag .keiner ≠ some .ja := by
+theorem ohne_nachweis_nie (tag : Datum) (g : Bool) : betriebZulaessigNachNachweis tag g .keiner ≠ some .ja := by
   unfold betriebZulaessigNachNachweis
-  split <;> simp
+  cases g <;> split <;> simp
 
-example : betriebZulaessigNachNachweis ⟨2026, 12, 30⟩ .keiner ≠ some .ja := ohne_nachweis_nie _
+example : betriebZulaessigNachNachweis ⟨2026, 12, 30⟩ false .keiner ≠ some .ja := ohne_nachweis_nie _ _
 
 end AustrianLawLean.OoeLuftEG.Abnahme
