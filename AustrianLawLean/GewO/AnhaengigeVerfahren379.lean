@@ -9,7 +9,7 @@ import AustrianLawLean.Grundlagen.Datum
 Ändert sich das Gesetz, während ein Antrag bei der Behörde liegt, ist zu klären, ob noch das alte oder schon das neue Recht gilt. Meist gilt für ‚anhängige‘ (also noch offene) Verfahren das alte Recht. Bei
 Strafen gibt es eine Günstigkeitsregel: Das neue, härtere Recht trifft nicht rückwirkend.
 
-Fassung: RIS, geltende Fassung am 25. Dezember 2026, CC BY 4.0, Gewerbeordnung 1994 (Gesetzesnummer `10007517`): § 379 (`NOR40212636`) seit 29. Dezember 2018, § 382 (`NOR40281317`) seit 30. Oktober 2026, Art. 3
+Fassung: RIS, geltende Fassung am 25. Dezember 2026, CC BY 4.0, Gewerbeordnung 1994 (Gesetzesnummer `10007517`): § 379 (`NOR40212636`) seit 29. Dezember 2018, § 382 (`NOR40282672`) seit 29. Dezember 2026 (die hier zitierten Absätze unverändert gegenüber `NOR40281317`, neu ist Abs 124), Art. 3
 (`NOR12160914`) aus BGBl. I Nr. 63/1997 seit 1. Juli 1997, Art. 79 (`NOR40113056`) aus BGBl. I Nr. 111/2010 seit 31. Dezember 2009. Vor dem Beginn der jeweiligen Fassung gibt das Modul keine Antwort; vor 2000 rechnet es keine Tage.
 
 Zitate:
@@ -21,7 +21,7 @@ Zitate:
   * § 379 Abs 5: „§ 356 Abs. 1, § 356a Abs. 1 und§ 359b Abs. 1 in der Fassung des BGBl. I Nr. 85/2012 sind auf im Zeitpunkt des Inkrafttretens des Bundesgesetzes BGBl. I Nr. 85/2012 noch nicht abgeschlossene Verfahren nicht anzuwenden.“
   * § 379 Abs 6: „Im Zeitpunkt des gemäß § 382 Abs. 79 bestimmten Inkrafttretens des Bundesgesetzes BGBl. I Nr. 155/2015 anhängige Verfahren gemäß den §§ 373a, 373c, 373d und 373e sind nach den bisherigen Vorschriften zu Ende zu führen.“
   * § 379 Abs 7: „Im Zeitpunkt des gemäß § 382 Abs. 85 bestimmten Inkrafttretens des Bundesgesetzes BGBl. I Nr. 94/2017 anhängige Verfahren betreffend die Anmeldung von in § 94 Z 1, 12, 17, 44, 53, 57, und 60 in der Fassung des Bundesgesetzes BGBl. I Nr. 82/2016 genannten Gewerben und betreffend die Anmeldung von in § 162 Abs. 1 in der Fassung des Bundesgesetzes BGBl. I Nr. 94/2017 genannten Gewerben sind nach den bisherigen Vorschriften zu Ende zu führen.“
-* **§ 382 GewO** (`NOR40281317`):
+* **§ 382 GewO** (`NOR40282672`):
   * § 382 Abs 8: „Die §§ 354, 356 Abs. 1 und 3 sowie 356b Abs. 1 und 6 in der Fassung des Bundesgesetzes BGBl. I Nr. 88/2000 sind auf im Zeitpunkt des diesbezüglichen Inkrafttretens des Bundesgesetzes BGBl. I Nr. 88/2000 noch nicht abgeschlossene Verfahren betreffend Betriebsanlagen nicht anzuwenden.“
   * § 382 Abs 10: „Im Zeitpunkt des Inkrafttretens des Bundesgesetzes BGBl. I Nr. 88/2000 bestehende gewerberechtliche Verordnungen, die sich auf den bisher geltenden Stand der Technik berufen, gelten als unter Berufung auf den Stand der Technik gemäß § 71a dieses Bundesgesetzes in der Fassung des Bundesgesetzes BGBl. I Nr. 88/2000 erlassen.“
   * § 382 Abs 80: „Die auf der Grundlage des § 84d Abs. 7 in der Fassung vor dem Inkrafttreten des Bundesgesetzes BGBl. I Nr. 81/2015 erlassene Industrieunfallverordnung – IUV, BGBl. II Nr. 354/2002, in der Fassung der Verordnung BGBl. II Nr. 14/2010, gilt als auf der Grundlage des § 84m in der Fassung des Bundesgesetzes BGBl. I Nr. 81/2015 erlassene Verordnung.“

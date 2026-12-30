@@ -52,7 +52,7 @@ Vier Module greifen ineinander: Mautart und Vignette (BStMG §§ 6, 10, 11), Mau
 
 RIS, geltende Fassung am 5. Dezember 2026, CC BY 4.0. Der Wortlaut steht in den importierten Modulen:
 BStMG 2002 § 2 (`NOR40033297`), § 5 (`NOR40180763`), § 6 (`NOR40256514`), § 9 (`NOR40272737`), § 10
-(`NOR40256520`), § 11 (`NOR40272738`), § 12 (`NOR40272739`), § 13 (`NOR40272740`), § 19
+(`NOR40256520`), § 11 (`NOR40272738`), § 12 (`NOR40282979`), § 13 (`NOR40272740`), § 19
 (`NOR40272742`), § 20 (`NOR40256531`), § 21 (`NOR40152055`), § 23 (`NOR40033318`), § 32
 (`NOR40256533`); VStG §§ 31, 32, 47, 49, 49a, 50 (siehe `VStG/Verjaehrung.lean` und
 `VStG/Strafverfahren.lean`).

@@ -405,22 +405,22 @@ def hoechstberechnungsgrundlage : Jahr → List Nat
 /-- Jahresvignette für Pkw, in Cent. -/
 def vignettePkwJahr : Jahr → List Nat
   | .j2026 => [BStMG.Vignette.preis BStMG.Vignette.preise2025 .mehrspurig .jahres]
-  | .j2027 => []
+  | .j2027 => [BStMG.Vignette.preis BStMG.Vignette.preise2027 .mehrspurig .jahres]
 
 /-- Jahresvignette für Motorräder, in Cent. -/
 def vignetteMotorradJahr : Jahr → List Nat
   | .j2026 => [BStMG.Vignette.preis BStMG.Vignette.preise2025 .einspurig .jahres]
-  | .j2027 => []
+  | .j2027 => [BStMG.Vignette.preis BStMG.Vignette.preise2027 .einspurig .jahres]
 
 /-- Zehntagesvignette für Pkw, in Cent. -/
 def vignettePkwZehnTage : Jahr → List Nat
   | .j2026 => [BStMG.Vignette.preis BStMG.Vignette.preise2025 .mehrspurig .zehntages]
-  | .j2027 => []
+  | .j2027 => [BStMG.Vignette.preis BStMG.Vignette.preise2027 .mehrspurig .zehntages]
 
 /-- Eintagesvignette für Pkw, in Cent. -/
 def vignettePkwEinTag : Jahr → List Nat
   | .j2026 => [BStMG.Vignette.preis BStMG.Vignette.preise2025 .mehrspurig .eintages]
-  | .j2027 => []
+  | .j2027 => [BStMG.Vignette.preis BStMG.Vignette.preise2027 .mehrspurig .eintages]
 
 /-- Zulassung eines Autos: höchster Kostenersatz der Zulassungsstelle, in Cent. Er ändert sich mit einer Kundmachung während des Jahres. -/
 def zulassungKostenersatz : Jahr → List Nat
@@ -538,10 +538,10 @@ theorem zeileExistenzminimumMitSonderzahlung : existenzminimumMitSonderzahlung .
 theorem zeileExistenzminimumOhneSonderzahlung : existenzminimumOhneSonderzahlung .j2026 = [152600] ∧ existenzminimumOhneSonderzahlung .j2027 = [157600] := by decide
 theorem zeileUnterhaltsZuschlag : unterhaltsZuschlag .j2026 = [26100] ∧ unterhaltsZuschlag .j2027 = [27000] := by decide
 theorem zeileHoechstberechnungsgrundlage : hoechstberechnungsgrundlage .j2026 = [522000] ∧ hoechstberechnungsgrundlage .j2027 = [540000] := by decide
-theorem zeileVignettePkwJahr : vignettePkwJahr .j2026 = [10680] ∧ vignettePkwJahr .j2027 = [] := by decide
-theorem zeileVignetteMotorradJahr : vignetteMotorradJahr .j2026 = [4270] ∧ vignetteMotorradJahr .j2027 = [] := by decide
-theorem zeileVignettePkwZehnTage : vignettePkwZehnTage .j2026 = [1280] ∧ vignettePkwZehnTage .j2027 = [] := by decide
-theorem zeileVignettePkwEinTag : vignettePkwEinTag .j2026 = [960] ∧ vignettePkwEinTag .j2027 = [] := by decide
+theorem zeileVignettePkwJahr : vignettePkwJahr .j2026 = [10680] ∧ vignettePkwJahr .j2027 = [10890] := by decide
+theorem zeileVignetteMotorradJahr : vignetteMotorradJahr .j2026 = [4270] ∧ vignetteMotorradJahr .j2027 = [4350] := by decide
+theorem zeileVignettePkwZehnTage : vignettePkwZehnTage .j2026 = [1280] ∧ vignettePkwZehnTage .j2027 = [1300] := by decide
+theorem zeileVignettePkwEinTag : vignettePkwEinTag .j2026 = [960] ∧ vignettePkwEinTag .j2027 = [980] := by decide
 theorem zeileZulassungKostenersatz : zulassungKostenersatz .j2026 = [6560] ∧ zulassungKostenersatz .j2027 = [] := by decide
 theorem zeileImportEintragung : importEintragung .j2026 = [18000] ∧ importEintragung .j2027 = [18000] := by decide
 theorem zeileAuslaufmodellAusnahme : auslaufmodellAusnahme .j2026 = [5000] ∧ auslaufmodellAusnahme .j2027 = [5000] := by decide

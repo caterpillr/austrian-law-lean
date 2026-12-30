@@ -20,6 +20,11 @@ import AustrianLawLean.ZPO.Verfahrensgang
 import AustrianLawLean.WiEReG.Eigentuemer
 import AustrianLawLean.LandesAbg.Sonderabgaben
 import AustrianLawLean.SchUG.Fernbleiben
+import AustrianLawLean.BStMG.Vignette
+import AustrianLawLean.StPO.BeitragKostenAngeklagter
+import AustrianLawLean.StGB.Hehlerei
+import AustrianLawLean.VbVG.Geldbusse
+import AustrianLawLean.GrEStG.Tarif
 
 /-!
 # Änderungs- und Regressionstests für Gesetzesnovellen
@@ -65,7 +70,7 @@ Zitierte Fassungen (alle in `stand.json` erfasst):
 * EStG 1988 § 16 Abs 1 Z 7 und 7a: Fassung bis 31. Dezember 2026 (`NOR40274823`) vs. Fassung ab 1. Jänner 2027
   (`NOR40279888`, BGBl. I Nr. 62/2026) samt § 124b Z 497 (`NOR40280839`)
 * KStG 1988 § 22 Abs 1: Fassung bis 31. Dezember 2027 (`NOR40269396`) vs. Fassung ab 1. Jänner 2028
-  (`NOR40279875`, BGBl. I Nr. 62/2026) samt § 26c Z 102 lit a (`NOR40279878`)
+  (`NOR40279875`, BGBl. I Nr. 62/2026) samt § 26c Z 102 lit a (`NOR40282426`)
 * NoVAG § 3 Abs 2 und 3: Fassung bis 31. Dezember 2026 (`NOR40273766`) vs. Fassung ab 1. Jänner 2027
   (`NOR40281985`, BGBl. I Nr. 104/2026) samt § 15 Abs 30 (`NOR40281986`)
 * SchUG § 45 Abs 5: Fassung bis 31. August 2027 (`NOR40245011`) vs. Fassung ab 1. September 2027 (`NOR40282000`,
@@ -510,7 +515,7 @@ Einkünfte beschränkt Steuerpflichtiger im Sinne des § 21 beträgt für das Ka
 Fassung ab 1. Jänner 2028 (`NOR40279875`): „[…] beträgt 23%. Für Einkommensteile über 1 000 000 Euro erhöht sich der
 Steuersatz auf 24%. Dies gilt sinngemäß für die Körperschaftsteuer vom Gesamtbetrag der Einkünfte beschränkt
 Steuerpflichtiger gemäß § 1 Abs. 3 Z 1. Dabei bleiben ausländische Einkünfte, die von der Besteuerung im Inland
-ausgenommen sind, außer Ansatz.“ Inkrafttreten: § 26c Z 102 lit a (`NOR40279878`): „§ 22 Abs. 1 und 1a, § 24 Abs. 2a sowie
+ausgenommen sind, außer Ansatz.“ Inkrafttreten: § 26c Z 102 lit a (`NOR40282426`): „§ 22 Abs. 1 und 1a, § 24 Abs. 2a sowie
 § 24a Abs. 3, jeweils in der Fassung BGBl. I Nr. 62/2026, treten mit 1. Jänner 2028 in Kraft und sind erstmalig für
 Wirtschaftsjahre anzuwenden, die nach dem 31. Dezember 2027 beginnen.“
 -/
@@ -692,5 +697,43 @@ theorem test_fagg_online_ruecktritt_2026 :
 theorem test_tirol_naturschutzabgabe_2027 :
     LandesAbg.NaturabgabenIndex.verlautbart .abbau ⟨2026, 12, 31⟩ = some 2900 ∧
     LandesAbg.NaturabgabenIndex.verlautbart .abbau ⟨2027, 1, 1⟩ = some 3000 := by decide
+
+/-- Änderungstest § 12 Abs 6 BStMG (`NOR40282979`, BGBl. I Nr. 117/2026): Der Preis der Jahresvignette 2027 richtet sich
+    nach dem Tag des Erwerbs: bis 31. Dezember 2026 gekauft 106,80 Euro, ab 1. Jänner 2027 gekauft 108,90 Euro. -/
+theorem test_bstmg_vignettenpreis_2027 :
+    (BStMG.Vignette.preisgrundlage ⟨2026, 12, 31⟩ (BStMG.Vignette.jahresvignette 2027)).map
+      (fun p => BStMG.Vignette.preis p .mehrspurig .jahres) = some 10680 ∧
+    (BStMG.Vignette.preisgrundlage ⟨2027, 1, 1⟩ (BStMG.Vignette.jahresvignette 2027)).map
+      (fun p => BStMG.Vignette.preis p .mehrspurig .jahres) = some 10890 := by decide
+
+/-- Änderungstest § 393a Abs 3 StPO (VfGH G 188/2026, BGBl. I Nr. 121/2026): Ein Freispruch nur wegen Zurechnungsunfähigkeit schloss den Beitrag
+    bis 28. Dezember 2026 aus; ab 29. Dezember 2026 und im Anlassfall schließt er ihn nicht mehr aus. -/
+theorem test_stpo_393a_zurechnungsunfaehigkeit :
+    StPO.BeitragKostenAngeklagter.ersatzanspruchNachZeit false .ja .besteht .nein true false false = .ausgeschlossen ∧
+    StPO.BeitragKostenAngeklagter.ersatzanspruchNachZeit false .nein .besteht .nein true false false = .besteht ∧
+    StPO.BeitragKostenAngeklagter.ersatzanspruchNachZeit true .ja .besteht .nein true false false = .besteht := by decide
+
+/-- Änderungstest § 165 Abs 5 StGB (BGBl. I Nr. 109/2026): Eine Tat nach § 16b Sanktionengesetz 2024 mit höchstens zwölf Monaten Strafdrohung ist
+    für Geldwäscherei ab dem 24. Dezember 2026 eine kriminelle Tätigkeit, für die Tage davor nicht. -/
+theorem test_stgb_165_sanktg16b :
+    StGB.Hehlerei.istKriminelleTaetigkeit ⟨2026, 12, 23⟩ ⟨12, false, true, false, false, false, true⟩ = false ∧
+    StGB.Hehlerei.istKriminelleTaetigkeit ⟨2026, 12, 24⟩ ⟨12, false, true, false, false, false, true⟩ = true := by decide
+
+/-- Änderungstest §§ 4 bis 4b VbVG (ab 24. Dezember 2026): Für eine aufgezählte Straftat mit lebenslanger Strafdrohung sind es nach § 4a höchstens
+    100 Tagessätze statt 180 nach § 4b; für frühere Taten ist das Modell offen. -/
+theorem test_vbvg_modelle :
+    VbVG.Geldbusse.hoechstzahlRichtlinie .lebenslang = some 100 ∧ VbVG.Geldbusse.hoechstzahl .lebenslang = some 180 ∧
+    VbVG.Geldbusse.modellAm ⟨2026, 12, 24⟩ .kmg7 false = some .richtlinienumsetzung ∧
+    VbVG.Geldbusse.modellAm ⟨2026, 12, 23⟩ .kmg7 false = none ∧
+    VbVG.Geldbusse.modellAm ⟨2026, 12, 23⟩ .andere false = some .allgemein := by decide
+
+/-- Änderungstest § 7 Abs 3 GrEStG (BGBl. I Nr. 129/2026): Jahresbeträge (10 500 Euro Steuer auf fünf Jahre) gibt es bei Erklärungen bis 31. März 2026
+    und vom 29. Dezember 2026 bis 30. September 2027, dazwischen und danach nicht. -/
+theorem test_grestg_jahresbetraege :
+    GrEStG.Tarif.jahresbetrag 1050000 5 true true ⟨2026, 3, 31⟩ = some 231000 ∧
+    GrEStG.Tarif.jahresbetrag 1050000 5 true true ⟨2026, 12, 28⟩ = none ∧
+    GrEStG.Tarif.jahresbetrag 1050000 5 true true ⟨2026, 12, 29⟩ = some 231000 ∧
+    GrEStG.Tarif.jahresbetrag 1050000 5 true true ⟨2027, 9, 30⟩ = some 231000 ∧
+    GrEStG.Tarif.jahresbetrag 1050000 5 true true ⟨2027, 10, 1⟩ = none := by decide
 
 end AustrianLawLean.Aenderungen

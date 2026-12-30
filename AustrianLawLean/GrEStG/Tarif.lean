@@ -4,8 +4,9 @@ import AustrianLawLean.GrEStG.Betriebsfreibetrag
 /-!
 # Grunderwerbsteuer: der Tarif (GrEStG § 7)
 
-Fassung: RIS, geltende Fassung am 23. Dezember 2026, Grunderwerbsteuergesetz 1987 (Gesetzesnummer `10004531`): § 7 (`NOR40273540`, ab
-1. April 2026). Davor: `NOR40273538` (1. Jänner bis 31. März 2026, mit Abs 3), `NOR40273539` (24. bis 31. Dezember 2025), `NOR40269931` (1. Juli bis 23. Dezember 2025), `NOR40254510` (bis
+Fassung: RIS, geltende Fassung am 30. Dezember 2026, Grunderwerbsteuergesetz 1987 (Gesetzesnummer `10004531`): § 7 (`NOR40273538`,
+mit Abs 3; seit 29. Dezember 2026 wieder die geltende Fassung, BGBl. I Nr. 129/2026). Davor: `NOR40273540` (1. April bis 28. Dezember 2026,
+ohne Abs 3), `NOR40273539` (24. bis 31. Dezember 2025), `NOR40269931` (1. Juli bis 23. Dezember 2025), `NOR40254510` (bis
 30. Juni 2025) und `NOR40178352` (ab 2016). Dazu BAO § 204 (`NOR40246305`, Rundung). Gerechnet ab 2016 (Verwirklichung oder Tod, § 18 Abs 2p); davor kein Ergebnis.
 
 Zitate:
@@ -27,7 +28,7 @@ Zitate:
   vergleichbare Vermögensmasse eine Steuer gemäß Abs. 1 und keine Steuer gemäß § 1 Stiftungseingangssteuergesetz (StiftEG), BGBl. I
   Nr. 85/2008, in der jeweils geltenden Fassung, an, erhöht sich diese Steuer um 3,5% des Unterschiedsbetrages zwischen dem Grundstückswert und
   einer allfälligen Gegenleistung (Stiftungseingangssteueräquivalent).“
-* **§ 7 Abs 3 GrEStG** (letzte Fassung `NOR40254510`, gekürzt): „Die Steuer ist über Antrag statt in einem Betrag in höchstens fünf
+* **§ 7 Abs 3 GrEStG** (`NOR40273538`, gekürzt): „Die Steuer ist über Antrag statt in einem Betrag in höchstens fünf
   Jahresbeträgen festzusetzen, soweit sie nach Abs. 1 Z 2 lit. a, lit. b erster Satz oder lit. c berechnet und der Erwerbsvorgang mit einer
   Abgabenerklärung (§ 10) angezeigt wird.“ und „bei einer Verteilung auf zwei, drei, vier oder fünf Jahre der Gesamtbetrag um vier, sechs, acht
   oder zehn Prozent zu erhöhen“.
@@ -67,15 +68,16 @@ Abgefragt am 23. Dezember 2026: VwGH-Rechtssätze zu „GrEStG 1987 §7“ (14 T
 * **Die Nacherhebung hebt Freibetrag und Deckel auf (`grest_nacherhebung_beispiel`).**
 * **Stiftungszuschlag je Fassung (`grest_stiftung_je_fassung`):** 2,5 Prozent bis 2025, seit 24. Dezember 2025 nur, wenn keine
   Stiftungseingangssteuer anfällt, seit 1. Jänner 2026 3,5 Prozent.
-* **Jahresbeträge nur bis 31. März 2026 (`grest_jahresbetraege`):** § 7 Abs 3 ist seit 1. April 2026 aufgehoben (§ 18 Abs 2x Satz 3);
-  die Verschiebung durch BGBl. II Nr. 75/2026 erfasst nur die §§ 10 bis 13, 15 und 16.
+* **Jahresbeträge wieder bis 30. September 2027 (`grest_jahresbetraege`):** § 7 Abs 3 war seit 1. April 2026 aufgehoben (§ 18 Abs 2x
+  in der früheren Fassung). Seit 29. Dezember 2026 (BGBl. I Nr. 129/2026) gilt er wieder, bis 30. September 2027. Für Erklärungen vom
+  1. April bis 28. Dezember 2026 rechnet das Modell keine Jahresbeträge (`GrEStG/Uebergang`, Spannungen).
 * **Derselbe Tarif wie `GrEStG/Steuer` (`grest_tarif_wie_steuer`).**
 
 **Annahmen:** (1) Die Steuer wird in Tausendstel Cent gerechnet und einmal nach § 204 Abs 1 BAO gerundet (`GrEStG.Steuer.runden`). (2) „innerhalb der letzten fünf
 Jahre“: der Tag fünf Jahre vor der neuen Steuerschuld zählt noch mit (vom 29. Februar zurück: der 28. Februar); § 108 Abs 3 BAO spielt für diese
 Rückschau keine Rolle. (3) Bei gleichzeitigen Erwerben gibt der Aufrufer die erklärte Reihenfolge an. (4) Die Freigrenze von 1 100 Euro
 (§ 3 Abs 1 Z 1 lit a) gilt wie in `GrEStG/Steuer` beim Erwerb, nicht bei Umgründungen und § 1 Abs 3. (5) § 7 Abs 3 gilt für
-Abgabenerklärungen bis 31. März 2026.
+Abgabenerklärungen bis 31. März 2026 und vom 29. Dezember 2026 bis 30. September 2027.
 
 ## Nicht modelliert
 
@@ -209,12 +211,20 @@ def ratenzuschlag : Nat → Option Nat
   | 5 => some 10
   | _ => none
 
-/-- § 7 Abs 3 (bis 31. März 2026): der einzelne Jahresbetrag (Cent) bei Antrag. `geeignet`: die Steuer ist nach lit a, lit b Satz 1 oder lit c
+/-- War § 7 Abs 3 am Tag der Erklärung aufgehoben? Vom 1. April bis 28. Dezember 2026 und ab 1. Oktober 2027 (§ 18 Abs 2x und 2y). -/
+def jahresbetraegeAufgehoben (erklaert : Datum) : Bool :=
+  let f : Uebergang.Fall := ⟨none, none, none, none, some erklaert⟩
+  (Uebergang.neu .jahresbetraege2026 f = some true && Uebergang.neu .jahresbetraegeWieder f != some true) ||
+    Uebergang.neu .jahresbetraege2027 f = some true
+
+/-- § 7 Abs 3 (bis 31. März 2026 und wieder vom 29. Dezember 2026 bis 30. September 2027, `Uebergang`): der einzelne Jahresbetrag (Cent) bei Antrag. `geeignet`: die Steuer ist nach lit a, lit b Satz 1 oder lit c
     berechnet; `mitAbgabenerklaerung`: der Vorgang wird mit einer Abgabenerklärung angezeigt (nicht Selbstberechnung); `erklaert`: ihr Tag.
-    `none`: nicht zulässig oder seit 1. April 2026 aufgehoben. -/
+    `none`: nicht zulässig oder am Tag der Erklärung aufgehoben.
+
+    @key 10004531/p7/abs3 -/
 def jahresbetrag (steuerBetrag jahre : Nat) (geeignet mitAbgabenerklaerung : Bool) (erklaert : Datum) : Option Nat :=
   if !geeignet || !mitAbgabenerklaerung ||
-      Uebergang.neu .jahresbetraege2026 ⟨none, none, none, none, some erklaert⟩ = some true then none
+      jahresbetraegeAufgehoben erklaert then none
   else (ratenzuschlag jahre).map fun p => runden (steuerBetrag * (100 + p) * 10 / jahre)
 
 /-! ## Sätze -/
@@ -323,11 +333,13 @@ theorem grest_stiftung_je_fassung :
   decide
 
 /-- Befund (Abs 3): 2 bis 5 Jahre mit 4 bis 10 Prozent Zuschlag; 1 050 000 Cent auf fünf Jahre: 231 000 Cent je Jahr; ohne Abgabenerklärung oder
-    ab 1. April 2026 nicht. -/
+    vom 1. April bis 28. Dezember 2026 und ab 1. Oktober 2027 nicht. -/
 theorem grest_jahresbetraege :
     jahresbetrag 1050000 2 true true ⟨2026, 1, 1⟩ = some 546000 ∧ jahresbetrag 1050000 5 true true ⟨2026, 3, 31⟩ = some 231000 ∧
     jahresbetrag 1050000 5 true true ⟨2026, 4, 1⟩ = none ∧ jahresbetrag 1050000 5 true false ⟨2026, 1, 1⟩ = none ∧
-    jahresbetrag 1050000 5 false true ⟨2026, 1, 1⟩ = none ∧ jahresbetrag 1050000 6 true true ⟨2026, 1, 1⟩ = none := by
+    jahresbetrag 1050000 5 false true ⟨2026, 1, 1⟩ = none ∧ jahresbetrag 1050000 6 true true ⟨2026, 1, 1⟩ = none ∧
+    jahresbetrag 1050000 5 true true ⟨2026, 12, 28⟩ = none ∧ jahresbetrag 1050000 5 true true ⟨2026, 12, 29⟩ = some 231000 ∧
+    jahresbetrag 1050000 5 true true ⟨2027, 9, 30⟩ = some 231000 ∧ jahresbetrag 1050000 5 true true ⟨2027, 10, 1⟩ = none := by
   decide
 
 private def wieSteuer (e : Steuer.Erwerb) : Sachverhalt :=
@@ -358,8 +370,6 @@ theorem grest_rundung_einmal :
     steuer { beispiel with gegenleistung := .bekannt 10000057, wert := 25000256 } 0 = some 425003 ∧
     Steuer.steuer ⟨10000057, 25000256, .sonstige, 0⟩ ⟨2026, 3, 1⟩ = some 425003 := by
   decide
-
-/-! @nicht-modelliert 10004531/p7/abs2/satz2: Anmerkung der RIS zur Aufhebung des Abs 3; gerechnet ist Abs 3 bis 31. März 2026 (`jahresbetrag`). -/
 
 /-- Befund (Kauf und Teilentgelt): Der Kauf um 300 000 Euro kostet 3,5 Prozent. Zahlt eine fremde Person 100 000 Euro für ein Grundstück mit
     250 000 Euro Grundstückswert, trifft der Stufentarif die 150 000 Euro (mit 200 000 Euro Vorerwerben höher) und 3,5 Prozent die
