@@ -23,3 +23,7 @@ BGBl. I Nr. 97/2025 (§§ 121a, 211 Abs 3a) und Nr. 62/2026 am Bundesgesetzblatt
 * RIS-Dokumentnummern für BGBl. I Nr. 129/2026 nachtragen, sobald die Gesamtfassung sie zeigt; dann die kursiven Stellen als Zitate setzen.
 * Bei § 153b zählt der Tag des Antrags (Lesart; das Gesetz nennt keine Übergangsregel).
 * §§ 153c, 153f und 153g sind ab 2027 neu gefasst; die Zitate im Modul geben die Fassung bis 31. Dezember 2026 wieder.
+
+## Gate
+
+Volles Gate am 30. Dezember 2026 auf `b4d3ae659`: alle Spalten 0 (Negativkontrollen nicht nötig, Prüfcode unverändert).
