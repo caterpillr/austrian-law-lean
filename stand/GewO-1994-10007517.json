@@ -14,8 +14,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/GewO/Gewerbe.lean",
-        "AustrianLawLean/Faelle/Nebenberuflich.lean"
+        "AustrianLawLean/Faelle/Nebenberuflich.lean",
+        "AustrianLawLean/GewO/Geltungsbereich2.lean",
+        "AustrianLawLean/GewO/Gewerbe.lean"
       ]
     },
     {
@@ -28,9 +29,13 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/GewO/Geltungsbereich2.lean",
         "AustrianLawLean/GewO/Gewerbe.lean"
       ],
-      "notiz": "nur Abs 1 Z 1, 2, 7, 8, 12 zitiert"
+      "notiz": "nur Abs 1 Z 1, 2, 7, 8, 12 zitiert",
+      "historisch": [
+        "NOR40282671"
+      ]
     },
     {
       "kurz": "GewO 1994",

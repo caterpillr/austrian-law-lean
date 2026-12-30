@@ -3436,6 +3436,7 @@ import AustrianLawLean.GewO.Bestattung101
 import AustrianLawLean.GewO.Bestellungen54
 import AustrianLawLean.GewO.Betriebsstaetten46
 import AustrianLawLean.GewO.Bezeichnung63
+import AustrianLawLean.GewO.DiagrammGewerbe
 import AustrianLawLean.GewO.Dienstleistung373a
 import AustrianLawLean.GewO.Endigung85
 import AustrianLawLean.GewO.Entziehung87
@@ -3450,6 +3451,7 @@ import AustrianLawLean.GewO.Gastgewerbe111
 import AustrianLawLean.GewO.GefaehrlicheStoffeAnlage5
 import AustrianLawLean.GewO.Geldwaesche365m
 import AustrianLawLean.GewO.GeldwaescheStrafen366b
+import AustrianLawLean.GewO.Geltungsbereich2
 import AustrianLawLean.GewO.Genehmigung77
 import AustrianLawLean.GewO.Genehmigungsbescheid359
 import AustrianLawLean.GewO.Genehmigungspflicht74

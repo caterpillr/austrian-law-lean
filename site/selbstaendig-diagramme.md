@@ -1,0 +1,11 @@
+# Entscheidungsbäume: Selbstständig
+
+[← Alle Entscheidungsbäume](diagramme.md)
+
+Sie wollen selbstständig arbeiten, nebenbei oder ganz? Diese Bilder zeigen, was Sie brauchen, bevor Sie anfangen.
+
+<p class="hinweiszeile">Keine Rechtsauskunft (<a href="index.html#haftungsausschluss">Haftungsausschluss</a>).</p>
+
+<div class="entry">
+  <a class="entry-card" href="diagramme/gewerbe.html"><b>Brauche ich eine Gewerbeberechtigung?</b><span>Ausnahmen, Voraussetzungen, freies oder reglementiertes Gewerbe, ab wann.</span></a>
+</div>

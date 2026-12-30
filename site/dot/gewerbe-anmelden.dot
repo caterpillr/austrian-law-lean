@@ -1,0 +1,26 @@
+digraph "Selbst anmelden? (Bild 3 von 4)\nUnsicher? Nicht anfangen, fragen." {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Selbst anmelden? (Bild 3 von 4)\nUnsicher? Nicht anfangen, fragen."; labelloc=t; fontname="Helvetica";
+  "eigen" [label="Volljährig und Geschäfte\nselbst führen dürfen?", URL="docs/AustrianLawLean/GewO/Voraussetzungen8.html#AustrianLawLean.GewO.Voraussetzungen8.eigenberechtigung8", tooltip="Volljährig und Geschäfte selbst führen dürfen?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40032551/NOR40032551.html", fillcolor="#dbe9f7"];
+  "ausland" [label="Österreich, EU, EWR, CH,\noder schon erlaubt\nerwerbstätig?", URL="docs/AustrianLawLean/GewO/Voraussetzungen8.html#AustrianLawLean.GewO.Voraussetzungen8.auslaenderDarf", tooltip="Österreich, EU, EWR, CH, oder schon erlaubt erwerbstätig?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40204189/NOR40204189.html", fillcolor="#f2f2f2"];
+  "strafe" [label="Ausschließende Strafe,\nnicht getilgt\n(Liste unten)?", URL="docs/AustrianLawLean/GewO/Gewerbe.html#AustrianLawLean.GewO.Gewerbe.ausschlussW", tooltip="Ausschließende Strafe, nicht getilgt (Liste unten)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40263411/NOR40263411.html", fillcolor="#f2f2f2"];
+  "insolvenz" [label="Insolvenz mangels\nVermögens in der Datei,\noder Gewerbe entzogen?", URL="docs/AustrianLawLean/GewO/Gewerbe.html#AustrianLawLean.GewO.Gewerbe.ausschlussW", tooltip="Insolvenz mangels Vermögens in der Datei, oder Gewerbe entzogen?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40263411/NOR40263411.html", fillcolor="#f2f2f2"];
+  "aus-offen" [label="Vermutlich ausgeschlossen.\nNicht anfangen. Bei der\nBehörde fragen, ob eine\nNachsicht möglich ist.", URL="docs/AustrianLawLean/GewO/Gewerbe.html#AustrianLawLean.GewO.Gewerbe.ausschlussW", tooltip="Vermutlich ausgeschlossen. Nicht anfangen. Bei der Behörde fragen, ob eine Nachsicht möglich ist.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40263411/NOR40263411.html", fillcolor="#d0d0d0", peripheries=2];
+  "voraus-ja" [label="Persönlich passt es.\nWeiter mit Bild 4.", URL="docs/AustrianLawLean/GewO/Gewerbe.html#AustrianLawLean.GewO.Gewerbe.ausschlussW", tooltip="Persönlich passt es. Weiter mit Bild 4.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40263411/NOR40263411.html", fillcolor="#d0d0d0", peripheries=2];
+  "ausland-offen" [label="Offen: Nicht anfangen.\nBerechtigung zur\nselbstständigen Arbeit in\nÖsterreich klären.", URL="docs/AustrianLawLean/GewO/Voraussetzungen8.html#AustrianLawLean.GewO.Voraussetzungen8.auslaenderDarf", tooltip="Offen: Nicht anfangen. Berechtigung zur selbstständigen Arbeit in Österreich klären.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40204189/NOR40204189.html", fillcolor="#d0d0d0", peripheries=2];
+  "nichteigen" [label="Selbst anmelden geht nicht.\nIm Erbfall gibt es einen Weg\nmit Vertreter und\nGeschäftsführer.", URL="docs/AustrianLawLean/GewO/Voraussetzungen8.html#AustrianLawLean.GewO.Voraussetzungen8.anmeldungTrotzdem8", tooltip="Selbst anmelden geht nicht. Im Erbfall gibt es einen Weg mit Vertreter und Geschäftsführer.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40032551/NOR40032551.html", fillcolor="#d0d0d0", peripheries=2];
+  "nachfragen" [label="Offen: Vor dem Anfangen\nbei der Behörde oder der\nWirtschaftskammer fragen.", URL="docs/AustrianLawLean/GewO/Gewerbe.html#AustrianLawLean.GewO.Gewerbe.einordnung", tooltip="Offen: Vor dem Anfangen bei der Behörde oder der Wirtschaftskammer fragen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40204188/NOR40204188.html", fillcolor="#d0d0d0", peripheries=2];
+  "eigen" -> "ausland" [label="ja"];
+  "ausland" -> "strafe" [label="ja"];
+  "strafe" -> "aus-offen" [label="ja"];
+  "strafe" -> "insolvenz" [label="nein"];
+  "insolvenz" -> "aus-offen" [label="ja"];
+  "insolvenz" -> "voraus-ja" [label="nein"];
+  "insolvenz" -> "aus-offen" [label="unklar"];
+  "strafe" -> "aus-offen" [label="unklar"];
+  "ausland" -> "ausland-offen" [label="nein"];
+  "eigen" -> "nichteigen" [label="nein"];
+  "eigen" -> "nachfragen" [label="unklar"];
+}

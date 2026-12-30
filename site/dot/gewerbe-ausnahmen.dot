@@ -1,0 +1,28 @@
+digraph "Ausnahmen (Bild 2 von 4)\nUnsicher? Vor dem Anfangen fragen." {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Ausnahmen (Bild 2 von 4)\nUnsicher? Vor dem Anfangen fragen."; labelloc=t; fontname="Helvetica";
+  "zimmer" [label="Geht es ums Vermieten\nvon Zimmern, Wohnungen\noder Ferienwohnungen?", URL="docs/AustrianLawLean/GewO/Geltungsbereich2.html#AustrianLawLean.GewO.Geltungsbereich2.ausnahme2", tooltip="Geht es ums Vermieten von Zimmern, Wohnungen oder Ferienwohnungen?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40194284/NOR40194284.html", fillcolor="#dbe9f7"];
+  "land" [label="Land- oder Forstwirtschaft\n(auch Nebengewerbe)?", URL="docs/AustrianLawLean/GewO/Geltungsbereich2.html#AustrianLawLean.GewO.Geltungsbereich2.ausnahme2", tooltip="Land- oder Forstwirtschaft (auch Nebengewerbe)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40282671/NOR40282671.html", fillcolor="#f2f2f2"];
+  "beruf" [label="Heilberuf, Pflege, Anwalt,\nNotar, Ziviltechniker,\nSteuerberatung, Buchhaltung?", URL="docs/AustrianLawLean/GewO/Geltungsbereich2.html#AustrianLawLean.GewO.Geltungsbereich2.ausnahme2", tooltip="Heilberuf, Pflege, Anwalt, Notar, Ziviltechniker, Steuerberatung, Buchhaltung?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40282671/NOR40282671.html", fillcolor="#f2f2f2"];
+  "kunst" [label="Eigene Kunst oder Texte,\nUnterricht, Erziehung?", URL="docs/AustrianLawLean/GewO/Geltungsbereich2.html#AustrianLawLean.GewO.Geltungsbereich2.ausnahme2", tooltip="Eigene Kunst oder Texte, Unterricht, Erziehung?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40282671/NOR40282671.html", fillcolor="#f2f2f2"];
+  "haus" [label="Nebenbeschäftigung im\neigenen Haushalt, oder\neinfachste Lohnarbeit?", URL="docs/AustrianLawLean/GewO/Geltungsbereich2.html#AustrianLawLean.GewO.Geltungsbereich2.ausnahme2", tooltip="Nebenbeschäftigung im eigenen Haushalt, oder einfachste Lohnarbeit?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40282671/NOR40282671.html", fillcolor="#f2f2f2"];
+  "zimmer-offen" [label="Offen: Bloßes Vermieten ist\noft kein Gewerbe, Zimmer\nmit Leistungen oft Gast-\ngewerbe. Vorher bei der\nBehörde fragen.", URL="docs/AustrianLawLean/GewO/Geltungsbereich2.html#AustrianLawLean.GewO.Geltungsbereich2.ausnahme2", tooltip="Offen: Bloßes Vermieten ist oft kein Gewerbe, Zimmer mit Leistungen oft Gast- gewerbe. Vorher bei der Behörde fragen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40194284/NOR40194284.html", fillcolor="#d0d0d0", peripheries=2];
+  "ausgenommen" [label="Nicht nach der Gewerbe-\nordnung, soweit die Ausnahme\nwirklich passt. Eigene Gesetze\nund Kammern gelten: dort\nklären, ob Sie dürfen.", URL="docs/AustrianLawLean/GewO/Geltungsbereich2.html#AustrianLawLean.GewO.Geltungsbereich2.ausnahme2", tooltip="Nicht nach der Gewerbe- ordnung, soweit die Ausnahme wirklich passt. Eigene Gesetze und Kammern gelten: dort klären, ob Sie dürfen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40282671/NOR40282671.html", fillcolor="#d0d0d0", peripheries=2];
+  "haus-offen" [label="Offen, vielleicht\nausgenommen. Bei der\nWirtschaftskammer fragen,\nbis dahin nicht anfangen.", URL="docs/AustrianLawLean/GewO/Geltungsbereich2.html#AustrianLawLean.GewO.Geltungsbereich2.ausnahme2", tooltip="Offen, vielleicht ausgenommen. Bei der Wirtschaftskammer fragen, bis dahin nicht anfangen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40282671/NOR40282671.html", fillcolor="#d0d0d0", peripheries=2];
+  "gewerbe" [label="Gewerbeberechtigung nötig.\nWeiter mit Bild 2.", URL="docs/AustrianLawLean/GewO/Gewerbe.html#AustrianLawLean.GewO.Gewerbe.einordnung", tooltip="Gewerbeberechtigung nötig. Weiter mit Bild 2.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40204188/NOR40204188.html", fillcolor="#d0d0d0", peripheries=2];
+  "nachfragen" [label="Offen: Vor dem Anfangen\nbei der Behörde oder der\nWirtschaftskammer fragen.", URL="docs/AustrianLawLean/GewO/Gewerbe.html#AustrianLawLean.GewO.Gewerbe.einordnung", tooltip="Offen: Vor dem Anfangen bei der Behörde oder der Wirtschaftskammer fragen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40204188/NOR40204188.html", fillcolor="#d0d0d0", peripheries=2];
+  "zimmer" -> "zimmer-offen" [label="ja"];
+  "zimmer" -> "land" [label="nein"];
+  "land" -> "ausgenommen" [label="ja"];
+  "land" -> "beruf" [label="nein"];
+  "beruf" -> "ausgenommen" [label="ja"];
+  "beruf" -> "kunst" [label="nein"];
+  "kunst" -> "ausgenommen" [label="ja"];
+  "kunst" -> "haus" [label="nein"];
+  "haus" -> "haus-offen" [label="ja"];
+  "haus" -> "gewerbe" [label="nein"];
+  "haus" -> "haus-offen" [label="unklar"];
+  "zimmer" -> "nachfragen" [label="unklar"];
+}
