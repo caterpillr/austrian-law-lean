@@ -83,3 +83,7 @@ Module nennen im Kopf noch die alte Nummer `NOR40279898` des § 28; die dort zit
 * Keine neue Rechtsprechungs- oder Richtlinienabfrage zu den geänderten Stellen.
 * Welches Gesetz den Satz in § 21 Abs 11 UStG streicht.
 * Die Webseite wurde nicht gebaut, Links nicht im Bau geprüft.
+
+## Gate
+
+Volles Gate am 30. Dezember 2026 auf `c73b0b351` (gemeinsam mit PR #1572): alle Spalten 0, auch die Negativkontrollen (gelaufen und grün).
