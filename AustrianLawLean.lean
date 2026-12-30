@@ -494,6 +494,7 @@ import AustrianLawLean.Altersgrenzen.ASVG10
 import AustrianLawLean.Altersgrenzen.ASVG14
 import AustrianLawLean.Altersgrenzen.ASVG16
 import AustrianLawLean.Altersgrenzen.ASVG18
+import AustrianLawLean.Altersgrenzen.ASVG22
 import AustrianLawLean.Altersgrenzen.BgldJagdG
 import AustrianLawLean.Altersgrenzen.NOeSportG
 import AustrianLawLean.Altersgrenzen.TirSBBG
@@ -762,6 +763,7 @@ import AustrianLawLean.ASVG.Erstattungskodex351c
 import AustrianLawLean.ASVG.Faelligkeit58
 import AustrianLawLean.ASVG.Formalversicherung21
 import AustrianLawLean.ASVG.FortgeltungAltrecht551
+import AustrianLawLean.ASVG.Fortwirkend617
 import AustrianLawLean.ASVG.FreiwilligeVersicherung16
 import AustrianLawLean.ASVG.Gesamtrente210
 import AustrianLawLean.ASVG.Gesamtvertrag341
@@ -783,6 +785,7 @@ import AustrianLawLean.ASVG.Kostenerstattung
 import AustrianLawLean.ASVG.Krankenbehandlung133
 import AustrianLawLean.ASVG.Krankengeld
 import AustrianLawLean.ASVG.KrankengeldLuecken138
+import AustrianLawLean.ASVG.Langzeitversicherte617
 import AustrianLawLean.ASVG.Legalzession332
 import AustrianLawLean.ASVG.Leistungen116
 import AustrianLawLean.ASVG.Leistungsantrag361
@@ -829,6 +832,7 @@ import AustrianLawLean.ASVG.Unfallverhuetung185
 import AustrianLawLean.ASVG.Unfallversicherungsbeitrag
 import AustrianLawLean.ASVG.Verfahrensarten354
 import AustrianLawLean.ASVG.Verjaehrung68
+import AustrianLawLean.ASVG.Verlustdeckel607
 import AustrianLawLean.ASVG.Vermoegen446
 import AustrianLawLean.ASVG.Versehrtenrente
 import AustrianLawLean.ASVG.VersicherungsBeginn10
@@ -2756,6 +2760,7 @@ import AustrianLawLean.Fragen.LandesVergaberechtsschutz
 import AustrianLawLean.Fragen.LandesVolksbegehren
 import AustrianLawLean.Fragen.Landtagswahl
 import AustrianLawLean.Fragen.LandtagswahlVerfahren
+import AustrianLawLean.Fragen.Langzeitpension
 import AustrianLawLean.Fragen.Lebensalter
 import AustrianLawLean.Fragen.Lebensmittel
 import AustrianLawLean.Fragen.Lehrerdienstrecht

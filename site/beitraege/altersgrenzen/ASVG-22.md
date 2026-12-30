@@ -1,0 +1,2 @@
+## Ab 30 Jahren
+| 62 | Geld und Pension | Pension bei langer Versicherungsdauer (540 Beitragsmonate aus Arbeit, höchstens 60 aus Kindererziehung, Wochengeld, Präsenz- und Zivildienst; Arbeitslosen- und Krankengeld zählen nicht): für Männer ab Jahrgang 1954 und Frauen ab Juli 1965 geboren mit 62, für früher geborene Frauen früher. Ab Jahrgang 1955 braucht es einen Versicherungsmonat vor 2005. | Monatserster danach | [§ 617 ASVG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40251092/NOR40251092.html) · [Modell](AustrianLawLean/ASVG/Langzeitversicherte617.lean) |

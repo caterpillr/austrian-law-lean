@@ -347,6 +347,18 @@
       "kurz": "ASVG",
       "gesetzesnummer": "10008147",
       "art": "§",
+      "nummer": "253b",
+      "dokumentnummer": "NOR40024481",
+      "dateien": [
+        "AustrianLawLean/ASVG/Langzeitversicherte617.lean"
+      ],
+      "ausser_kraft": "2003-12-31",
+      "notiz": "Fassung vom 31. Dezember 2003 (historisch), über § 607 Abs 12 weiter anzuwenden; in der geltenden Fassung nicht mehr enthalten"
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
       "nummer": "298",
       "dokumentnummer": "NOR40114517",
       "hash": "sha256:ce31188159e1fe3b2ff94b8cc5b0fe9eea0918d508ab91ae98d272db21e16b3a",
@@ -5405,7 +5417,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-29",
       "dateien": [
-        "AustrianLawLean/ASVG/Knappschaft275.lean"
+        "AustrianLawLean/ASVG/Knappschaft275.lean",
+        "AustrianLawLean/ASVG/Langzeitversicherte617.lean",
+        "AustrianLawLean/ASVG/Verlustdeckel607.lean"
       ]
     },
     {
@@ -9601,6 +9615,98 @@
       "hash_stand": "2026-12-30",
       "dateien": [
         "AustrianLawLean/ASVG/FortgeltungAltrecht551.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "617",
+      "dokumentnummer": "NOR40251092",
+      "hash": "sha256:7b59742f8b2b9b6734fe42fe69f6e9432dbf77533f83d3ec12595f73c84b467b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/ASVG/Fortwirkend617.lean",
+        "AustrianLawLean/ASVG/Langzeitversicherte617.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "632",
+      "dokumentnummer": "NOR40088216",
+      "hash": "sha256:a6aa4230dd937a29d3aace6cd3a9eb8f316e2e8a51d2465d6a28c2a6fdd536db",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/ASVG/Verlustdeckel607.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "600",
+      "dokumentnummer": "NOR40061166",
+      "hash": "sha256:1bda283fc4871bb6422e88fb214b51101091058e80ef2091e4bdb559ec1c466c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/ASVG/Fortwirkend617.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "625",
+      "dokumentnummer": "NOR40134267",
+      "hash": "sha256:9425dfaeb98b484336daa16dfb8abda35d9b7417b0af19ada57a5bab817a4157",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/ASVG/Fortwirkend617.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "628",
+      "dokumentnummer": "NOR40080766",
+      "hash": "sha256:7fbdede564acdbf0a7b7d09b9f135c80789921ef26ac308964302db8ef20b7cb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/ASVG/Fortwirkend617.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "645",
+      "dokumentnummer": "NOR40110993",
+      "hash": "sha256:400b0e183ad9e7dc5c0dbc3bf89e90757b68fd3e124032a93ea1a9cd548a730c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/ASVG/Fortwirkend617.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "652",
+      "dokumentnummer": "NOR40123305",
+      "hash": "sha256:d4493ba352b4275475fbf89fb8a4afff9430ce6105a000c8acdf16b4da51b320",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/ASVG/Fortwirkend617.lean"
       ]
     }
   ],
