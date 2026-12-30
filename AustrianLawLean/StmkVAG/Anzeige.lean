@@ -97,15 +97,13 @@ Altbewilligungen von 2012.
 * §§ 1, 2 Z 5 und 6, 3 Abs 2, 6 und 13 (Öffentlichkeit, Ausnahmen, Veranstalter, Verbote) stehen in `StmkVAG.Geltung`. Trifft
   eine Ausnahme des § 1 Abs 2 zu (etwa Z 15 und Z 16, Laternenfeste und Maibaum-Aufstellen), ist nichts zu melden, auch wenn
   dieses Modul `.melden` ausgibt.
-* § 7 Abs 1 Z 1 bis Z 3 (Gastgewerbebetrieb, mobile Veranstaltungen, Veranstaltung in einer Veranstaltungsstätte mit Bewilligung): hier
-  nicht eingeordnet; die Einordnung nach Größe gilt nur für die Fälle ohne diese Zusatzmerkmale.
+* § 7 Abs 1 Z 1 bis Z 3 (Gastgewerbebetrieb, mobile Veranstaltungen, Veranstaltung in einer Veranstaltungsstätte mit Bewilligung): nur in
+  `verfahrenMitDeckung`; `verfahren` ordnet nach Größe ein und gilt für die Fälle ohne diese Zusatzmerkmale.
 * § 8 Abs 7 bis 9, § 9 Abs 8, §§ 10, 11, 15, 16, 18, 20 und 23 (Entscheidungsfristen, Fiktion, Stätten, Behörden) stehen in
   `StmkVAG.Verfahren`. Nicht modelliert sind § 8 Abs 3 bis 6, § 9 Abs 3 bis 7; § 29 Abs 1 außer Z 5 und Z 15 nur als
   Übertretung in `StmkVAG.Betrieb`.
-* § 2 Z 9 lit b, zweite Alternative: In Gastgewerbebetrieben genügen die gewerberechtlich zulässigen Betriebszeiten
-  statt der Zeit zwischen 8 und 23 Uhr. Das Modell kennt nur die Zeit zwischen 8 und 23 Uhr (`kleinveranstaltung`);
-  eine Veranstaltung in einem Gastgewerbebetrieb außerhalb dieser Zeit wird daher als nicht klein gewertet, obwohl
-  das Gesetz sie als klein zuließe (`StmkVAG.Geltung.klein` führt beide Alternativen). Das Ergebnis `.anzeigen` ist dort nicht belastbar.
+* § 2 Z 9 lit b, zweite Alternative (Betriebszeiten eines Gastgewerbebetriebs): `kleinveranstaltung` und `verfahren` kennen nur
+  8 bis 23 Uhr; die Alternative führen `kleinTatsachenMitGasthaus` und `verfahrenMitDeckung` (und `StmkVAG.Geltung.klein`).
 * Die Strafhöhe wird nur als Zahl festgehalten (`hoechstStrafeEuro`).
 
 Keine Rechtsauskunft. Siehe README.
@@ -123,8 +121,8 @@ inductive Verfahren where
   | melden
   | anzeigen
   | bewilligen
-  /-- Die Verfahrensart hängt an der offenen Wertung Gefährdung (§ 2 Z 9 lit a): mit `nein` melden,
-  mit `ja` anzeigen. -/
+  /-- Offen: entweder hängt die Verfahrensart an der offenen Wertung Gefährdung (§ 2 Z 9 lit a: mit `nein` melden, mit `ja`
+  anzeigen), oder, nur bei `verfahrenMitDeckung`, eine Großveranstaltung ist bloß mobil bewilligt oder im Gasthaus. -/
   | offen
   deriving DecidableEq, Repr
 
@@ -149,8 +147,8 @@ def grossveranstaltung (v : Veranstaltung) : Prop :=
   20000 < v.gesamtPersonen ∨ 20000 < v.gleichzeitig
 
 /-- § 2 Z 9 ohne lit a: die Tatsachen der Kleinveranstaltung (Lesart: beide Zahlen höchstens 300; lit b Zeit 8 bis
-23 Uhr; lit c höchstens drei Tage). Die Gastgewerbe-Alternative der lit b (Betriebszeiten statt 8 bis 23 Uhr) ist nicht
-modelliert (siehe Dateikopf). -/
+23 Uhr; lit c höchstens drei Tage). Die Gastgewerbe-Alternative der lit b (Betriebszeiten statt 8 bis 23 Uhr) steht in
+`kleinTatsachenMitGasthaus`. -/
 def kleinTatsachen (v : Veranstaltung) : Prop :=
   v.gesamtPersonen ≤ 300 ∧ v.gleichzeitig ≤ 300 ∧ 8 ≤ v.beginnStunde ∧
     v.beginnStunde ≤ v.endeStunde ∧ v.endeStunde ≤ 23 ∧ v.dauerTage ≤ 3
@@ -191,9 +189,42 @@ def verfahren (v : Veranstaltung) : Verfahren :=
     | .offen => .offen
   else .anzeigen
 
-/-- § 7 Abs 1 Z 1 bis 3, § 9 Abs 1: Gedeckt durch eine Genehmigung (Stättenbewilligung, Bewilligung nach § 10 für mobile
-Veranstaltungen, Betriebsanlagengenehmigung eines Gastgewerbes bei fremdem Veranstalter): dann genügt die Meldung. -/
-def verfahrenMitStaette (gedeckt : Bool) (v : Veranstaltung) : Verfahren := if gedeckt then .melden else verfahren v
+/-- § 7 Abs 1 Z 1 bis 3: Wodurch eine Veranstaltung gedeckt ist. -/
+inductive Deckung where
+  | keine
+  /-- § 7 Abs 1 Z 3 und § 9 Abs 1: von einer Veranstaltungsstättenbewilligung umfasst. -/
+  | staettenbewilligung
+  /-- § 7 Abs 1 Z 1: bewilligte mobile Veranstaltung. -/
+  | mobil
+  /-- § 7 Abs 1 Z 2: fremder Veranstalter in einer dafür genehmigten Gastgewerbebetriebsanlage. -/
+  | gasthaus
+  deriving DecidableEq, Repr
+
+/-- § 2 Z 9 ohne lit a mit der Gastgewerbe-Alternative der lit b: In einem Gastgewerbebetrieb genügen die gewerberechtlich
+zulässigen Betriebszeiten statt 8 bis 23 Uhr. Die Zahlen wie in `kleinTatsachen` (strenge Lesart, Annahme 1). -/
+def kleinTatsachenMitGasthaus (inBetriebszeiten : Bool) (v : Veranstaltung) : Prop :=
+  v.gesamtPersonen ≤ 300 ∧ v.gleichzeitig ≤ 300 ∧ ((8 ≤ v.beginnStunde ∧ v.beginnStunde ≤ v.endeStunde ∧ v.endeStunde ≤ 23) ∨ inBetriebszeiten = true) ∧
+    v.dauerTage ≤ 3
+
+instance (i : Bool) (v : Veranstaltung) : Decidable (kleinTatsachenMitGasthaus i v) := by
+  unfold kleinTatsachenMitGasthaus; infer_instance
+
+/-- §§ 7 bis 9 mit Genehmigung: Die Stättenbewilligung nimmt auch eine Großveranstaltung von der Bewilligung aus (§ 9 Abs 1), es
+genügt die Meldung. Bei bewilligter mobiler Veranstaltung und beim fremden Veranstalter im Gasthaus nennt § 7 Abs 1 Z 1 und 2 die
+Meldepflicht ohne Obergrenze, § 9 Abs 1 nimmt aber nur die Stättenbewilligung aus: Über 20 000 Personen bleibt das hier offen.
+`inBetriebszeiten`: die Alternative der lit b (`kleinTatsachenMitGasthaus`). -/
+def verfahrenMitDeckung (d : Deckung) (inBetriebszeiten : Bool) (v : Veranstaltung) : Verfahren :=
+  match d with
+  | .staettenbewilligung => .melden
+  | .mobil | .gasthaus => if grossveranstaltung v then .offen else .melden
+  | .keine =>
+    if grossveranstaltung v then .bewilligen
+    else if kleinTatsachenMitGasthaus inBetriebszeiten v then
+      match v.gefaehrdung with
+      | .nein => .melden
+      | .ja => .anzeigen
+      | .offen => .offen
+    else .anzeigen
 
 /-- Frist in Tagen vor Beginn: Meldung zwei Wochen (§ 7 Abs 2), Anzeige sechs Wochen (§ 8 Abs 2).
 Die Bewilligung hat drei Monate (§ 9 Abs 2); Monate werden hier nicht in Tage gerechnet, daher `none`. Bei offener
@@ -393,11 +424,35 @@ def hoechstStrafeEuro : Nat := 15000
 
 example : hoechstStrafeEuro = 15000 := by decide
 
-/-- **Satz:** Mit Genehmigung genügt auch bei mehr als 20 000 Personen die Meldung, ohne Genehmigung entscheidet `verfahren`. -/
-theorem staette_ersetzt_nur_mit_genehmigung (v : Veranstaltung) :
-    verfahrenMitStaette true v = .melden ∧ verfahrenMitStaette false v = verfahren v := ⟨rfl, rfl⟩
+/-- **Satz:** Die Stättenbewilligung führt immer zur Meldung; ohne Genehmigung und ohne die Gasthaus-Zeiten entscheidet
+`verfahren`; mobil bewilligt oder im Gasthaus ist eine Großveranstaltung offen, sonst zu melden. -/
+theorem deckung_und_verfahren (v : Veranstaltung) (i : Bool) :
+    verfahrenMitDeckung .staettenbewilligung i v = .melden ∧ verfahrenMitDeckung .keine false v = verfahren v ∧
+    (grossveranstaltung v → verfahrenMitDeckung .mobil i v = .offen ∧ verfahrenMitDeckung .gasthaus i v = .offen) ∧
+    (¬ grossveranstaltung v → verfahrenMitDeckung .mobil i v = .melden ∧ verfahrenMitDeckung .gasthaus i v = .melden) := by
+  have h : kleinTatsachenMitGasthaus false v ↔ kleinTatsachen v := by
+    unfold kleinTatsachenMitGasthaus kleinTatsachen; simp [and_assoc]
+  refine ⟨rfl, ?_, fun hg => ?_, fun hg => ?_⟩
+  · unfold verfahrenMitDeckung verfahren
+    by_cases h1 : grossveranstaltung v <;> by_cases h2 : kleinTatsachen v <;> simp [h1, h2, h]
+  · simp [verfahrenMitDeckung, hg]
+  · simp [verfahrenMitDeckung, hg]
 
-example : verfahrenMitStaette true ⟨30000, 30000, 10, 22, 1, .ja⟩ = .melden ∧
-    verfahrenMitStaette false ⟨30000, 30000, 10, 22, 1, .ja⟩ = .bewilligen := by decide
+example : verfahrenMitDeckung .staettenbewilligung false ⟨30000, 30000, 10, 22, 1, .ja⟩ = .melden ∧
+    verfahrenMitDeckung .keine false ⟨30000, 30000, 10, 22, 1, .ja⟩ = .bewilligen ∧
+    verfahrenMitDeckung .mobil false ⟨30000, 30000, 10, 22, 1, .ja⟩ = .offen ∧
+    verfahrenMitDeckung .gasthaus false ⟨100, 100, 10, 22, 1, .ja⟩ = .melden := by decide
+
+/-- Grenzfälle der Gasthaus-Zeit: bis 1 Uhr klein nur in den Betriebszeiten; die Zahlen und Tage gelten weiter. -/
+example : verfahrenMitDeckung .keine true ⟨300, 300, 18, 25, 3, .nein⟩ = .melden ∧
+    verfahrenMitDeckung .keine false ⟨300, 300, 18, 25, 3, .nein⟩ = .anzeigen ∧
+    verfahrenMitDeckung .keine true ⟨301, 300, 18, 25, 3, .nein⟩ = .anzeigen ∧
+    verfahrenMitDeckung .keine true ⟨300, 301, 18, 25, 3, .nein⟩ = .anzeigen ∧
+    verfahrenMitDeckung .keine true ⟨300, 300, 18, 25, 4, .nein⟩ = .anzeigen ∧
+    verfahrenMitDeckung .keine true ⟨300, 300, 18, 25, 3, .ja⟩ = .anzeigen ∧
+    verfahrenMitDeckung .keine true ⟨300, 300, 18, 25, 3, .offen⟩ = .offen ∧
+    verfahrenMitDeckung .keine false ⟨300, 300, 8, 23, 3, .nein⟩ = .melden ∧
+    verfahrenMitDeckung .keine false ⟨300, 300, 7, 23, 3, .nein⟩ = .anzeigen ∧
+    verfahrenMitDeckung .keine false ⟨300, 300, 8, 24, 3, .nein⟩ = .anzeigen := by decide
 
 end AustrianLawLean.StmkVAG.Anzeige
