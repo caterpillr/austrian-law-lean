@@ -55,7 +55,8 @@ theorem frage_austritt_30_juli : monatsBezug 30000 2026 7 1 30 false = some 3000
 /-- **Frage:** Ich bin als Bürgermeister einer burgenländischen Gemeinde seit zweieinhalb Monaten verhindert. Ruht mein Bezug?
 **Antwort:** Ja, nach mehr als zweimonatiger Verhinderung ruhen die Bezüge für die weitere Dauer, und Ihr Stellvertreter
 erhält für die Vertretung den Bürgermeisterbezug (§ 24 Bgld. GBezG). -/
-theorem frage_verhindert : bezuegeRuhen ⟨2026, 3, 1⟩ ⟨2026, 5, 16⟩ = .ja := by
+theorem frage_verhindert : bezuegeRuhen ⟨2026, 3, 1⟩ ⟨2026, 5, 16⟩ = .ja ∧
+    stellvertreterBezug .ja .ja 1 2 = some 2 := by
   decide +kernel
 
 /-- **Frage:** Wie lange kann ich im Burgenland als ausgeschiedene hauptberufliche Bürgermeisterin eine Bezugsfortzahlung
@@ -65,7 +66,7 @@ theorem frage_fortzahlung_dauer : hoechstdauerMonate .nein = some 3 ∧ hoechstd
   decide
 
 /-- **Frage:** Ich bin im Burgenland Bürgermeister und 1970 geboren. Welchen Pensionsversicherungsbeitrag zahle ich?
-**Antwort:** 11,08 % des Bezuges samt Sonderzahlung, statt der sonst üblichen 12,55 %; bei einem pensionsversicherungsfreien
+**Antwort:** 11,08 % des Bezuges samt Sonderzahlung, höchstens von der Höchstbeitragsgrundlage nach dem ASVG, statt der sonst üblichen 12,55 %; bei einem pensionsversicherungsfreien
 Dienstverhältnis keinen (§ 26 Abs 1a und 2 Bgld. GBezG). -/
 theorem frage_beitrag_1970 : beitragssatz 1970 = 1108 ∧ beitragCent ⟨2026, 1, 1⟩ 1970 .ja 100000 = some 0 := by
   decide +kernel
