@@ -430,6 +430,7 @@ import AustrianLawLean.Alltagsfristen.ASVG12
 import AustrianLawLean.Alltagsfristen.ASVG13
 import AustrianLawLean.Alltagsfristen.ASVG14
 import AustrianLawLean.Alltagsfristen.ASVG16
+import AustrianLawLean.Alltagsfristen.ASVG20
 import AustrianLawLean.Alltagsfristen.AtomHG
 import AustrianLawLean.Alltagsfristen.AVG
 import AustrianLawLean.Alltagsfristen.AVRAG
@@ -786,6 +787,7 @@ import AustrianLawLean.ASVG.Mitwirkung457
 import AustrianLawLean.ASVG.Mutterschaft157
 import AustrianLawLean.ASVG.Nettoeinkommen292
 import AustrianLawLean.ASVG.NeutraleZeiten234
+import AustrianLawLean.ASVG.NsVerfolgte500
 import AustrianLawLean.ASVG.PensionRehabilitation300
 import AustrianLawLean.ASVG.Pensionsanfall86
 import AustrianLawLean.ASVG.Pensionsanpassung2027
@@ -808,6 +810,7 @@ import AustrianLawLean.ASVG.Selbstversicherung77
 import AustrianLawLean.ASVG.Sozialhilfeersatz324
 import AustrianLawLean.ASVG.Teilversicherung7
 import AustrianLawLean.ASVG.Traegerzustaendigkeit
+import AustrianLawLean.ASVG.Uebergang507
 import AustrianLawLean.ASVG.Uebergangsrente211
 import AustrianLawLean.ASVG.Ueberweisungsbetrag308
 import AustrianLawLean.ASVG.Unfallheilbehandlung189
@@ -837,6 +840,7 @@ import AustrianLawLean.ASVG.Witwenpension258
 import AustrianLawLean.ASVG.Witwenpensionsausmass264
 import AustrianLawLean.ASVG.Wochengeld
 import AustrianLawLean.ASVG.Zahn153
+import AustrianLawLean.ASVG.ZeitenErwerb506a
 import AustrianLawLean.ASVG.Zusatzbeitrag51d
 import AustrianLawLean.ASVG.Zuschlaege113
 import AustrianLawLean.AsylG.Aufenthaltsberechtigung
@@ -1117,6 +1121,7 @@ import AustrianLawLean.Betraege.ASVG10
 import AustrianLawLean.Betraege.ASVG11
 import AustrianLawLean.Betraege.ASVG12
 import AustrianLawLean.Betraege.ASVG18
+import AustrianLawLean.Betraege.ASVG20
 import AustrianLawLean.Betraege.ASVG51d
 import AustrianLawLean.Betraege.ASVGLuecken
 import AustrianLawLean.Betraege.BgldJagdG
@@ -2791,6 +2796,7 @@ import AustrianLawLean.Fragen.Notargebuehren
 import AustrianLawLean.Fragen.Notariatstarif
 import AustrianLawLean.Fragen.NotariatstarifWeitere
 import AustrianLawLean.Fragen.NotstandshilfeAllaussagen
+import AustrianLawLean.Fragen.NsVerfolgte
 import AustrianLawLean.Fragen.OeffisBahn1
 import AustrianLawLean.Fragen.OeffisBahn1Rest
 import AustrianLawLean.Fragen.Oeffnungszeiten

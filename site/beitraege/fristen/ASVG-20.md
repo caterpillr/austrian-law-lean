@@ -1,0 +1,2 @@
+## Versicherung
+| Nach einem Dienstverhältnis zu einer internationalen Organisation (im Interesse Österreichs, österreichische Staatsangehörigkeit) die Beiträge zahlen, um die Zeit als Pensionsversicherungszeit zu erwerben (Antrag bei der Pensionsversicherungsanstalt) | 18 Monate | Ausscheiden aus dem Dienst | nicht sicher, früher handeln | Das Gesetz nennt die Folge nicht; zahlen Sie vorher | [§ 506b ASVG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40027969/NOR40027969.html) · [Modell](AustrianLawLean/ASVG/ZeitenErwerb506a.lean) |
