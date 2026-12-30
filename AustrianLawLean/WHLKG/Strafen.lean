@@ -25,6 +25,9 @@ Modelliert ist der Rechtsstand ab dem 19. Dezember 2017. Für eine Tat davor lie
 für die Strafe die Fassung zur Tatzeit, außer die neue ist für den Täter günstiger; die Höchststrafe ist in allen gelesenen
 Fassungen gleich.
 
+Für die am 15. Juli 2026 anhängigen Verfahren gelten nach Art V des LGBl. Nr. 25/2026 die bisherigen Bestimmungen; `genannt`
+setzt voraus, dass kein solches Verfahren vorliegt.
+
 ## Allgemeines Verwaltungsstrafrecht
 
 Verfolgungsverjährung nach § 31 Abs 1 VStG (ein Jahr) und die übrigen Regeln des VStG gelten; sie sind hier nicht abgebildet. § 33a
@@ -32,8 +35,8 @@ VStG („Beraten“ statt Strafen) ist nach Abs 4 ausgeschlossen.
 
 ## Rechtsprechung
 
-Am 29. Dezember 2026 abgefragt (Titel des Gesetzes, VwGH, LVwG und VfGH): kein Rechtssatz zu diesem Gesetz verzeichnet.
-Dieses Modul trifft keine Rechtsprechungsaussage.
+Am 30. Dezember 2026 abgefragt (Norm ‚WHLKG‘ und ‚WHeizG‘ sowie Volltext; VwGH, LVwG und VfGH, soweit die Abfrage reicht): keine
+Treffer. Dieses Modul trifft keine Rechtsprechungsaussage.
 
 ## Befunde
 

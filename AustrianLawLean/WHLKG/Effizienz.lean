@@ -26,12 +26,15 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Geltungsbeginn
 
-Modelliert ist die Fassung seit dem 15. Juli 2026.
+Modelliert ist die Fassung seit dem 15. Juli 2026 (LGBl. Nr. 25/2026, Art IV: Tag nach der Kundmachung vom 14. Juli 2026).
+Nach Art V dieses Gesetzes gelten für die beim Inkrafttreten anhängigen Verfahren die bisherigen Bestimmungen; die Funktionen
+setzen voraus, dass kein solches Verfahren vorliegt. Die frühere Fassung des § 14b (`LWI40014757`) verlangte die
+Gebäudeautomatisierung für Heizungsanlagen über 290 kW schon bis zum 31. Dezember 2025; die geltende nennt dafür keine Frist mehr.
 
 ## Rechtsprechung
 
-Am 28. Dezember 2026 gesucht (Titel des Gesetzes; VwGH, LVwG und VfGH): kein Rechtssatz zu diesem Gesetz verzeichnet.
-Dieses Modul trifft keine Rechtsprechungsaussage.
+Am 30. Dezember 2026 abgefragt (Norm ‚WHLKG‘ und ‚WHeizG‘ sowie Volltext; VwGH, LVwG und VfGH, soweit die Abfrage reicht): keine
+Treffer. Dieses Modul trifft keine Rechtsprechungsaussage.
 
 ## Lesarten
 
