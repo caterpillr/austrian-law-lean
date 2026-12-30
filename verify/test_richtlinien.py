@@ -352,6 +352,7 @@ class TestRegisterKonsistenz(unittest.TestCase):
             "bmf-findok/estr-2000/rz-4102",
             "bmf-findok/estr-2000/rz-4139k",
             "bmf-findok/estr-2000/rz-4139l",
+            "bmf-findok/estr-2000/rz-430c",
             "bmf-findok/estr-2000/rz-5254c",
             "bmf-findok/estr-2000/rz-6103",
             "bmf-findok/estr-2000/rz-6103e",
@@ -1381,7 +1382,7 @@ class TestRichtlinienWebseite(unittest.TestCase):
     def test_echtes_register_baut_gruppen_und_unterseiten(self) -> None:
         uebersicht_md, gruppen_map, register, unterseiten = richtlinien_seite.baue_richtlinien_seiten(ROOT)
         self.assertIn("bmf-findok", gruppen_map)
-        self.assertEqual(len(register["bmf-findok"]), 121)
+        self.assertEqual(len(register["bmf-findok"]), 122)
 
         # Gruppen-Übersichtstabelle
         self.assertIn('<a class="entry-card" href="richtlinien/bmf.html"><b>BMF-Richtlinien (Findok) →</b>', uebersicht_md)
