@@ -5176,6 +5176,7 @@ import AustrianLawLean.NRWO.Auszaehlung
 import AustrianLawLean.NRWO.Beisitzer
 import AustrianLawLean.NRWO.Beschluesse
 import AustrianLawLean.NRWO.Bundeswahlvorschlag
+import AustrianLawLean.NRWO.DiagrammWahlkarte
 import AustrianLawLean.NRWO.DiagrammWahlrecht
 import AustrianLawLean.NRWO.DrittesVerfahren
 import AustrianLawLean.NRWO.Ermittlung
@@ -7296,6 +7297,7 @@ import AustrianLawLean.VerG.Statuten
 import AustrianLawLean.Vermoegen.Belastung
 import AustrianLawLean.VersG.Anzeige
 import AustrianLawLean.VersG.Begriff
+import AustrianLawLean.VersG.DiagrammDemonstration
 import AustrianLawLean.VersG.Gesetzeskopf
 import AustrianLawLean.VersG.Inkrafttreten
 import AustrianLawLean.VersG.Ordnung

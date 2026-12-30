@@ -23,6 +23,7 @@ Mit ein paar Fragen kommen Sie zum Ergebnis, etwa zu Arbeit, Führerschein oder 
   <a class="entry-card" href="diagramme/steuern.html"><b>Steuern</b><span>Haus verkauft oder geerbt, Auto aus dem Ausland, Steuererklärung, ORF-Beitrag.</span></a>
   <a class="entry-card" href="diagramme/selbstaendig.html"><b>Selbstständig</b><span>Gewerbeberechtigung, Betriebsanlage, Kleinunternehmer.</span></a>
   <a class="entry-card" href="diagramme/behoerde.html"><b>Strafe, Bescheid, Behörde</b><span>Strafzettel, Bescheid, Brief bei der Post, Höchstgerichte, untätige Behörde, Finanzamt.</span></a>
+  <a class="entry-card" href="diagramme/wahlen.html"><b>Wahlen und Versammlung</b><span>Wahlkarte, Wahlrecht, Demonstration.</span></a>
 </div>
 
 ## Arbeit

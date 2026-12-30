@@ -1,0 +1,27 @@
+digraph "Wahlkarte: bis wann beantragen?" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Wahlkarte: bis wann beantragen?"; labelloc=t; fontname="Helvetica";
+  "beantragt" [label="Haben Sie die Wahlkarte\nschon rechtzeitig beantragt?", URL="docs/AustrianLawLean/NRWO/Wahlkarte.html#AustrianLawLean.NRWO.Wahlkarte.antragRechtzeitig", tooltip="Haben Sie die Wahlkarte schon rechtzeitig beantragt?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40250834/NOR40250834.html", fillcolor="#dbe9f7"];
+  "vierter" [label="Ist heute noch der vierte Tag\nvor dem Wahltag oder früher?\n(Sonntagswahl: bis Mittwoch)", URL="docs/AustrianLawLean/NRWO/Wahlkarte.html#AustrianLawLean.NRWO.Wahlkarte.antragRechtzeitig", tooltip="Ist heute noch der vierte Tag vor dem Wahltag oder früher? (Sonntagswahl: bis Mittwoch)", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40250834/NOR40250834.html", fillcolor="#f2f2f2"];
+  "zweiter" [label="Ist es noch vor dem zweiten Tag\nvor dem Wahltag, 12 Uhr?\n(Freitag, 12 Uhr)", URL="docs/AustrianLawLean/NRWO/Wahlkarte.html#AustrianLawLean.NRWO.Wahlkarte.antragRechtzeitig", tooltip="Ist es noch vor dem zweiten Tag vor dem Wahltag, 12 Uhr? (Freitag, 12 Uhr)", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40250834/NOR40250834.html", fillcolor="#f2f2f2"];
+  "bevoll" [label="Kann eine von Ihnen bevoll-\nmächtigte Person die Karte\npersönlich entgegennehmen?", URL="docs/AustrianLawLean/NRWO/Wahlkarte.html#AustrianLawLean.NRWO.Wahlkarte.antragRechtzeitig", tooltip="Kann eine von Ihnen bevoll- mächtigte Person die Karte persönlich entgegennehmen?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40250834/NOR40250834.html", fillcolor="#f2f2f2"];
+  "a-schon" [label="Weiter mit Bild 4\n(Karte) und Bild 6\n(Rückweg).", URL="docs/AustrianLawLean/NRWO/Wahlkarte.html#AustrianLawLean.NRWO.Wahlkarte.antragRechtzeitig", tooltip="Weiter mit Bild 4 (Karte) und Bild 6 (Rückweg).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40250834/NOR40250834.html", fillcolor="#d0d0d0", peripheries=2];
+  "a-frueh" [label="Jetzt beantragen, bei\nder Gemeinde, nur selbst:\nschriftlich (muss bis\nMittwoch dort sein,\nSonntagswahl) oder\npersönlich. Grund und\nAusweis. Kein Telefon.", URL="docs/AustrianLawLean/NRWO/Wahlkarte.html#AustrianLawLean.NRWO.Wahlkarte.antragRechtzeitig", tooltip="Jetzt beantragen, bei der Gemeinde, nur selbst: schriftlich (muss bis Mittwoch dort sein, Sonntagswahl) oder persönlich. Grund und Ausweis. Kein Telefon.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40250834/NOR40250834.html", fillcolor="#d0d0d0", peripheries=2];
+  "a-beide" [label="Bis Freitag, 12 Uhr\n(Sonntagswahl): selbst\nmündlich, oder schriftlich,\nwenn die Karte persönlich\nan die bevollmächtigte\nPerson geht. Grund, Ausweis.", URL="docs/AustrianLawLean/NRWO/Wahlkarte.html#AustrianLawLean.NRWO.Wahlkarte.antragRechtzeitig", tooltip="Bis Freitag, 12 Uhr (Sonntagswahl): selbst mündlich, oder schriftlich, wenn die Karte persönlich an die bevollmächtigte Person geht. Grund, Ausweis.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40250834/NOR40250834.html", fillcolor="#d0d0d0", peripheries=2];
+  "a-persoenlich" [label="Sofort selbst zur\nGemeinde und mündlich\nbeantragen: bis Freitag,\n12 Uhr (Sonntagswahl),\nmit Ausweis und Grund.\nKein Telefon.", URL="docs/AustrianLawLean/NRWO/Wahlkarte.html#AustrianLawLean.NRWO.Wahlkarte.antragRechtzeitig", tooltip="Sofort selbst zur Gemeinde und mündlich beantragen: bis Freitag, 12 Uhr (Sonntagswahl), mit Ausweis und Grund. Kein Telefon.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40250834/NOR40250834.html", fillcolor="#d0d0d0", peripheries=2];
+  "a-spaet" [label="Zu spät für einen Antrag.\nMit Ausweis ins Wahllokal\nIhres Sprengels. Wurde\nschon eine Karte ausgestellt\n(Gemeinde gibt Auskunft),\nbrauchen Sie sie dort.", URL="docs/AustrianLawLean/NRWO/Wahlkarte.html#AustrianLawLean.NRWO.Wahlkarte.antragRechtzeitig", tooltip="Zu spät für einen Antrag. Mit Ausweis ins Wahllokal Ihres Sprengels. Wurde schon eine Karte ausgestellt (Gemeinde gibt Auskunft), brauchen Sie sie dort.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40250834/NOR40250834.html", fillcolor="#d0d0d0", peripheries=2];
+  "beantragt" -> "a-schon" [label="ja"];
+  "beantragt" -> "vierter" [label="nein"];
+  "vierter" -> "a-frueh" [label="ja"];
+  "vierter" -> "zweiter" [label="nein"];
+  "zweiter" -> "bevoll" [label="ja"];
+  "bevoll" -> "a-beide" [label="ja"];
+  "bevoll" -> "a-persoenlich" [label="nein"];
+  "bevoll" -> "a-persoenlich" [label="unklar"];
+  "zweiter" -> "a-spaet" [label="nein"];
+  "zweiter" -> "a-persoenlich" [label="unklar"];
+  "vierter" -> "a-persoenlich" [label="unklar"];
+  "beantragt" -> "vierter" [label="unklar"];
+}

@@ -92,6 +92,8 @@ import AustrianLawLean.SPG.DiagrammBeschwerde
 import AustrianLawLean.WaffGG.DiagrammSchuss
 import AustrianLawLean.WaffG.DiagrammWaffe
 import AustrianLawLean.NRWO.DiagrammWahlrecht
+import AustrianLawLean.NRWO.DiagrammWahlkarte
+import AustrianLawLean.VersG.DiagrammDemonstration
 import AustrianLawLean.FLAG.DiagrammFamilienbeihilfe
 import AustrianLawLean.UrlG.DiagrammKrankImUrlaub
 import AustrianLawLean.SPG.DiagrammFingerabdruecke
@@ -595,6 +597,17 @@ def beispiele : List (String × Diagramm) :=
     ("waffe", WaffG.DiagrammWaffe.diagramm),
     ("wahlrecht", NRWO.DiagrammWahlrecht.waehlenDiagramm),
     ("waehlbarkeit", NRWO.DiagrammWahlrecht.kandidierenDiagramm),
+    ("wahlkarte-anspruch", NRWO.DiagrammWahlkarte.anspruchDiagramm),
+    ("wahlkarte-termine", NRWO.DiagrammWahlkarte.terminDiagramm),
+    ("wahlkarte-ort", NRWO.DiagrammWahlkarte.ortDiagramm),
+    ("wahlkarte-karte", NRWO.DiagrammWahlkarte.karteDiagramm),
+    ("wahlkarte-zustand", NRWO.DiagrammWahlkarte.zustandDiagramm),
+    ("wahlkarte-rueck", NRWO.DiagrammWahlkarte.rueckDiagramm),
+    ("demonstration-anmelden", VersG.DiagrammDemonstration.anmeldenDiagramm),
+    ("demonstration-frist", VersG.DiagrammDemonstration.fristDiagramm),
+    ("demonstration-verbot", VersG.DiagrammDemonstration.verbotDiagramm),
+    ("demonstration-ort", VersG.DiagrammDemonstration.ortDiagramm),
+    ("demonstration-waehrend", VersG.DiagrammDemonstration.waehrendDiagramm),
     ("familienbeihilfe", FLAG.DiagrammFamilienbeihilfe.diagramm),
     ("immoest", EStG.DiagrammImmoEst.befreiungDiagramm),
     ("immoest-haus", EStG.DiagrammImmoEst.hausDiagramm),
