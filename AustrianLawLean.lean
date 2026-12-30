@@ -494,6 +494,7 @@ import AustrianLawLean.Alltagsfristen.UVG
 import AustrianLawLean.Alltagsfristen.VbgLDBG
 import AustrianLawLean.Alltagsfristen.VfGG
 import AustrianLawLean.Alltagsfristen.VlbgPflSchG
+import AustrianLawLean.Alltagsfristen.VOEG
 import AustrianLawLean.Alltagsfristen.VwGG
 import AustrianLawLean.Alltagsfristen.WHLKG
 import AustrianLawLean.Alltagsfristen.WrKHG

@@ -496,6 +496,7 @@
 | [`Alltagsfristen/VbgLDBG.lean`](AustrianLawLean/Alltagsfristen/VbgLDBG.lean) | Übersichtsseite Fristen: Bescheid nach der Bestätigung der Genehmigungsfiktion verlangen (§ 10 Abs 4 Vbg. LDBG) | `vbgldbg_bescheid_vier_wochen` |
 | [`Alltagsfristen/VfGG.lean`](AustrianLawLean/Alltagsfristen/VfGG.lean) | Übersichtsseite Fristen: § 82 VfGG | `vfgg_beschwerde_sechs_wochen` |
 | [`Alltagsfristen/VlbgPflSchG.lean`](AustrianLawLean/Alltagsfristen/VlbgPflSchG.lean) | Übersichtsseite Fristen: Vorarlberg, Fortbildung beim Antrag höchstens zwei Jahre alt (§ 16 Abs 8 Vlbg. Pflanzenschutzgesetz) | `vlbg_pflschg_fortbildungsfrist` |
+| [`Alltagsfristen/VOEG.lean`](AustrianLawLean/Alltagsfristen/VOEG.lean) | Übersichtsseite Fristen: Auslandsunfall beim Fachverband binnen vier Wochen (§ 8 Abs 3 VOEG) | `voeg_vier_wochen` |
 | [`Alltagsfristen/VwGG.lean`](AustrianLawLean/Alltagsfristen/VwGG.lean) | Übersichtsseite Fristen: § 26 VwGG | `vwgg_revision_sechs_wochen` |
 | [`Alltagsfristen/WHLKG.lean`](AustrianLawLean/Alltagsfristen/WHLKG.lean) | Übersichtsseite Fristen: Wien, neue, geänderte oder reparierte Heizung überprüfen und bei überschrittenen Werten sanieren (§§ 23 bis 25 WHLKG) | `whlkg_fristen_uebersicht` |
 | [`Alltagsfristen/WrKHG.lean`](AustrianLawLean/Alltagsfristen/WrKHG.lean) | Übersichtsseite Fristen: Wien, Schadenersatz für Helfer anmelden (§ 23 Abs 2) | `wrkhg_schaden_sechs_monate` |
