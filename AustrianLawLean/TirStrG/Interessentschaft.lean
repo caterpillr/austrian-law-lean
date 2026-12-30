@@ -1,0 +1,439 @@
+import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.GrundverkehrFrist
+
+/-!
+# Tiroler Straßengesetz: Straßeninteressentschaft (§§ 18, 20, 23, 26 bis 32)
+
+Fassung: RIS, Landesrecht Tirol, Stichtag 30. Dezember 2026 (CC BY 4.0), Gesetzesnummer 20000250. Geltende Dokumente: § 18 (`LTI40019071`), § 20 (`LTI40050628`), § 23
+`LTI40019076`, § 26 (`LTI40019079`), § 27 (`LTI40019080`), § 28 (`LTI40049840`), § 29 (`LTI40049841`), § 31 (`LTI40019084`), § 32 (`LTI40019085`).
+Zitate (RIS, Landesrecht Tirol, Gesetzesnummer 20000250):
+* **§ 18 Abs 1 Satz 2:** „Dieser Beitrag hat bei öffentlichen Interessentenstraßen, die ganzjährig bewohnte Gebäude erschließen, mindestens 50 v.H., sofern die Straße hinsichtlich der Benützung mit Kraftfahrzeugen nur den Interessenten gewidmet ist, mindestens 30 v.H. der von der Straßeninteressentschaft zu tragenden Straßenbaulast zu betragen.“
+* **§ 20 Abs 3 lit c:** „die einfache Mehrheit der Interessenten, auf die mindestens 75 v.H. der Beitragsanteile (§ 22) entfallen, der Bildung der Straßeninteressentschaft zustimmt.“
+* **§ 20 Abs 9 Satz 1:** „Ein Bescheid über die Bildung einer Straßeninteressentschaft, der sich auf einen derzeitigen Güter- und Seilweg im Sin des § 4 Abs. 1 des Güter- und Seilwege-Landesgesetzes bezieht, ist unter der aufschiebenden Bedingung zu erlassen, dass innerhalb eines Jahres nach der Erlassung des Bescheides die Aufhebung der Bringungsrechte durch die Agrarbehörde erfolgt.“
+* **§ 23 Abs 2 Satz 3:** „Gegen einen solchen Bescheid kann binnen zwei Wochen bei der Behörde Vorstellung erhoben werden.“
+* **§ 23 Abs 4 Satz 1:** „Die Jahresrechnung ist bis zum 1. Juni eines jeden Jahres zu erstellen.“
+* **§ 26 Abs 4 Satz 1:** „Scheidet ein Interessent innerhalb von zehn Jahren nach der Zahlung seines Beitrages zu den Kosten des Baues der betreffenden öffentlichen Interessentenstraße aus, so hat ihm die Straßeninteressentschaft einen angemessenen Teil dieses Beitrages zu erstatten.“
+* **§ 26 Abs 4 Satz 3:** „Die Höhe des Erstattungsbetrages ist unter Zugrundelegung einer jährlichen Abschreibung des geleisteten Beitrages in der Höhe von 10 v.H. zu ermitteln.“
+* **§ 27 Abs 2:** „Die Bestellung eines Ausschusses a) hat zu entfallen, wenn die Anzahl der Interessenten fünf nicht übersteigt, b) kann entfallen, wenn die Anzahl der Interessenten zehn nicht übersteigt.“
+* **§ 28 Abs 5:** „Die Vollversammlung ist beschlußfähig, wenn alle Interessenten ordnungsgemäß eingeladen wurden und der Obmann oder der Obmannstellvertreter und so viele weitere Interessenten anwesend sind, daß mehr als 50 v.H. der Beitragsanteile auf sie entfallen. Eine halbe Stunde nach dem in der Ladung festgesetzten Beginn ist die Vollversammlung unabhängig von der Anzahl der anwesenden weiteren Interessenten beschlußfähig.“
+* **§ 28 Abs 6 Satz 4:** „Ein Bevollmächtigter darf höchstens drei Mitglieder vertreten.“
+* **§ 28 Abs 7 Satz 1:** „Zu einem Beschluß der Vollversammlung ist die Zustimmung so vieler Interessenten erforderlich, daß mehr als 50 v.H. der Beitragsanteile der anwesenden Interessenten auf sie entfallen.“
+* **§ 29 Abs 4:** „Der Obmann hat den Ausschuß nach Bedarf und überdies binnen zwei Wochen dann einzuberufen, wenn mindestens ein Drittel der Ausschußmitglieder dies verlangt.“
+* **§ 29 Abs 6 Satz 4:** „Bei Stimmengleichheit gibt die Stimme des Obmannes den Ausschlag.“
+* **§ 31 Abs 3:** „Die Rechnungsprüfer dürfen keinem der im § 27 Abs. 1 lit. b bis d genannten Organe angehören.“
+* **§ 32 Abs 3 Satz 1:** „Die Behörde hat eine Straßeninteressentschaft von Amts wegen mit Bescheid aufzulösen, wenn diese nicht innerhalb eines Jahres nach der Auflassung der öffentlichen Interessentenstraße ihre Auflösung beschlossen hat.“
+
+Keine Rechtsauskunft. Siehe README.
+
+## Rechtsprechung
+
+VwGH-Rechtssätze, RIS-Normsuche vom 30. 12. 2026 (`LStG Tir §…`): § 18 3 Treffer, § 20 25 (zehn gesehen), § 23 4, § 26 2, § 28 6, § 29 5, § 32 0; OGH (Justiz) zu §§ 20, 23, 26, 28: 0.
+* VwGH 22. 10. 2026, Ra 2026/07/0122, ECLI:AT:VWGH:2026:RA2026070122.L02: Die Bedingung des § 20 Abs 9 hat grundsätzlich keinen Einfluss auf die Rechtskraft, schiebt aber die Wirksamkeit hinaus, sodass erst nach Bedingungseintritt eine wirksame Bildung vorliegt (`interessentschaft_erst_mit_bedingung`).
+* VwGH 18. 10. 2012, 2010/06/0060: Vor § 20 Abs 9 war die bedingte Bildung über einen Güterweg unzulässig; deshalb antwortet das Modell vor der Fassung mit Abs 9 nicht.
+* VwGH 19. 12. 2005, 2004/06/0085, ECLI:AT:VWGH:2005:2004060085.X01: Eine Vorschreibung nach § 23 Abs 4 braucht eine den Voranschlag übersteigende Jahresrechnung.
+* VwGH 4. 8. 2015, 2013/06/0050, ECLI:AT:VWGH:2015:2013060050.X01: Die Beiträge sind grundsätzlich auf Basis des Voranschlags zu rechnen; wird er bestritten, ist er Vorfrage.
+* VwGH 26. 9. 2002, 2002/06/0103, ECLI:AT:VWGH:2002:2002060103.X02 (zur früheren Gliederung, damals Abs 6): Die Zustimmung aller Interessenten betrifft Änderungen der Beitragsanteile.
+
+## Geltungsbeginn und Stichtage
+
+Die Regeln der §§ 18, 23, 26, 27, 29 (Abs 1, 3, 4, 6), 31 und 32 galten nach den gelesenen Fassungen seit 1. 4. 1989 (§ 23: damals AVG 1950). § 20 Abs 2 bis 4 gleichen den
+gelesenen Fassungen von 2016, 2023 und heute; die Funktionen sagen vor dem 1. 4. 1989 `none`. § 20 Abs 9 (Bedingung bei Güter- und Seilwegen) ab 31. 3. 2017.
+§ 28: Beschlussfähigkeit und Mehrheiten gleichen den Fassungen 1989 bis 2023; die Vertretung durch ‚volljährige und entscheidungsfähige‘ Personen ab 1. 1. 2020
+(davor ‚eigenberechtigte‘). Die Videokonferenz (Abs 4) und der Umlaufweg (Abs 8) sind nicht modelliert.
+
+## Fristen an freien Tagen
+
+Alle Funktionen, die ein Fristende mit Kalender rechnen, sagen für Ereignisse vor dem 1. 1. 2000 `none`.
+
+Die Vorstellung nach § 23 Abs 2 ist ein Anbringen in einem Verfahren: Ende an einem freien Tag nach § 33 Abs 2 AVG oder Art 5 EuFrÜb, dazwischen `offen`; Frühjahr 2020
+nach `Grundlagen.GrundverkehrFrist.antragsfrist`. Die übrigen Fristen binden Organe der Interessentschaft oder die Behörde (Lesart: ob ein Ende an einem freien Tag rückt,
+ist offen). Die Jahresfrist des § 20 Abs 9 ist eine Frist für den Eintritt einer Bedingung; die Zeiten eines Verfahrens vor LVwG, VwGH oder VfGH zählen nicht (Eingabe in Tagen).
+
+## Befunde
+
+* **Bei der Bildung auf Antrag braucht die Zustimmung zwei Mehrheiten zugleich (`antrag_braucht_beide`):** mehr als die Hälfte der Köpfe, und auf diese
+  Zustimmenden müssen mindestens 75 v.H. der Beitragsanteile entfallen. Die Lesart, dass die Anteile der Mehrheit gemeint sind, ist ausgewiesen.
+* **Ein Güterweg-Bescheid bildet die Interessentschaft erst mit der Aufhebung der Bringungsrechte (`interessentschaft_erst_mit_bedingung`).**
+* **Ausgeschiedene erhalten nach zehn Jahren nichts zurück (`erstattung_nach_zehn_jahren`);** bei angebrochenem Jahr lässt der Text offen, ob es zählt, das Modell gibt beide Grenzen.
+* **Eine halbe Stunde nach dem Beginn zählen die Anteile nicht mehr (`halbe_stunde_ohne_anteile`),** die Einladung aller und der Obmann bleiben nötig.
+
+## Nicht modelliert
+
+* @nicht-modelliert 20000250/p20/abs1: die beiden Wege der Bildung (Vertrag, Bescheid), in den Funktionen zu Abs 2 bis 4
+* @nicht-modelliert 20000250/p20/abs5: Aufzählung, wer Interessent sein kann
+* @nicht-modelliert 20000250/p20/abs6: Antragsberechtigung und Beilagen
+* @nicht-modelliert 20000250/p20/abs7: mündliche Verhandlung, Kundmachung, Auflage des Plans
+* @nicht-modelliert 20000250/p20/abs8: Inhalt des Bescheides
+* §§ 19, 21, 22, 24, 25, 30, 33 (Auflassung, Satzung, Beitragsanteile, Rechtsnachfolge, nachträgliche Einbeziehung, Obmann, Aufsicht); § 26 Abs 1 bis 3 (Ausscheiden);
+  § 28 Abs 1, 2, 4, 8, 9, 10; § 29 Abs 2, 5, 7; § 31 Abs 1, 2.
+* Ob die Satzung § 21 entspricht und ob die Straße eine Verkehrsbedeutung nach § 16 Abs 3 hat oder einen verkehrsmäßigen Vorteil bringt, sind Wertungen.
+-/
+
+-- Modultabelle: §§ 18, 20, 23, 26 bis 32 Tiroler Straßengesetz (Straßeninteressentschaft: Bildung, Gemeindebeitrag, Vorstellung, Erstattung, Ausschuss, Quorum, Mehrheiten, Auflösung) | `antrag_braucht_beide`, `halbe_stunde_ohne_anteile`
+
+namespace AustrianLawLean.TirStrG.Interessentschaft
+
+open AustrianLawLean.Grundlagen (Datum)
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.Grundlagen.Wertung.Wertung
+open AustrianLawLean.Grundlagen.GrundverkehrFrist (antragsfrist endeMitOderOhne)
+
+/-- Inkrafttreten des Gesetzes (§ 84 Abs 1). -/
+def giltAb : Datum := ⟨1989, 4, 1⟩
+/-- Fristenden mit Verschiebung am freien Tag rechnet das Modell erst ab 2000 (der Kalender beginnt dort). -/
+def rechnetAb : Datum := ⟨2000, 1, 1⟩
+/-- § 20 Abs 9 in der gelesenen Fassung. -/
+def giltAbAbs9 : Datum := ⟨2017, 3, 31⟩
+/-- § 28 Abs 6: ‚volljährige und entscheidungsfähige‘ Vertreter. -/
+def giltAbVertretung : Datum := ⟨2020, 1, 1⟩
+
+/-! ## § 18 Abs 1: Mindestbeitrag der Gemeinden -/
+
+/-- Mindestbeitrag der Gemeinde in Prozent der Straßenbaulast der Interessentschaft. `none`: Der Text nennt für Straßen ohne ganzjährig bewohnte Gebäude keinen
+    Mindestsatz (Lesart: die ‚sofern‘-Klausel steht unter der Voraussetzung der bewohnten Gebäude), oder der Stichtag liegt vor 1989.
+    @key 20000250/p18/abs1/satz2 -/
+def mindestbeitragProzent (stichtag : Datum) (ganzjaehrigBewohnt nurInteressentenKfz : Bool) : Option Nat :=
+  if stichtag.lt giltAb then none
+  else if !ganzjaehrigBewohnt then none
+  else some (if nurInteressentenKfz then 30 else 50)
+
+/-- **Die Widmung nur für die Interessenten senkt den Mindestsatz** von 50 auf 30 v.H. -/
+theorem nur_interessenten_senkt (d : Datum) (b : Bool) (n m : Nat) (h₁ : mindestbeitragProzent d b true = some n)
+    (h₂ : mindestbeitragProzent d b false = some m) : n < m := by
+  unfold mindestbeitragProzent at h₁ h₂
+  split at h₁
+  · simp at h₁
+  · split at h₂
+    · simp at h₂
+    · cases b <;> simp at h₁ h₂; omega
+
+example : mindestbeitragProzent ⟨2026, 1, 1⟩ true false = some 50 ∧ mindestbeitragProzent ⟨2026, 1, 1⟩ true true = some 30 ∧
+    mindestbeitragProzent ⟨2026, 1, 1⟩ false true = none ∧ mindestbeitragProzent ⟨1989, 3, 31⟩ true false = none ∧
+    mindestbeitragProzent ⟨1989, 4, 1⟩ true false = some 50 := by decide
+example : (30 : Nat) < 50 := nur_interessenten_senkt ⟨2026, 1, 1⟩ true 30 50 (by decide) (by decide)
+
+/-! ## § 20: Bildung -/
+
+/-- **§ 20 Abs 2**: Ist die Genehmigung eines Bildungsvertrags zu erteilen? Der Vertrag muss schriftlich zwischen allen Interessenten sein (Abs 1 lit a).
+    @key 20000250/p20/abs2 -/
+def vertragZuGenehmigen (d : Datum) (schriftlichAlle : Bool) (verkehrsbedeutung satzungEntspricht : Wertung) : Option Wertung :=
+  if d.lt giltAb then none
+  else some (if !schriftlichAlle then nein else und verkehrsbedeutung satzungEntspricht)
+
+/-- **§ 20 Abs 3 lit c**: Zustimmende `zustimmend` von `gesamt` Interessenten mit zusammen `anteilHundertstel` Hundertstelprozent der Beitragsanteile (7500 = 75 v.H.).
+    Lesart: Die einfache Mehrheit ist eine Kopfmehrheit, und auf genau diese Zustimmenden müssen die 75 v.H. entfallen. `none` bei unmöglichen Zahlen. -/
+def zustimmungGenuegt (gesamt zustimmend anteilHundertstel : Nat) : Option Bool :=
+  if gesamt = 0 ∨ gesamt < zustimmend ∨ 10000 < anteilHundertstel then none
+  else some (decide (gesamt < 2 * zustimmend ∧ 7500 ≤ anteilHundertstel))
+
+/-- **§ 20 Abs 3**: Ist auf Antrag eine Interessentschaft zu bilden? Antragsberechtigt ist nur, wer nach Abs 5 als Interessent in Betracht kommt (Abs 6).
+    @key 20000250/p20/abs3 -/
+def aufAntragZuBilden (d : Datum) (antragstellerInteressent : Bool) (verkehrsbedeutung vorteilAlle : Wertung) (gesamt zustimmend anteil : Nat) : Option Wertung :=
+  if d.lt giltAb then none
+  else (zustimmungGenuegt gesamt zustimmend anteil).map fun m =>
+    if !antragstellerInteressent then nein else und (und verkehrsbedeutung vorteilAlle) (Wertung.ofBool m)
+
+/-- **Ohne beide Mehrheiten keine Bildung auf Antrag.** -/
+theorem antrag_braucht_beide (d : Datum) (a : Bool) (v w : Wertung) (g z p : Nat) (h : aufAntragZuBilden d a v w g z p = some ja) :
+    g < 2 * z ∧ 7500 ≤ p := by
+  by_cases hm : g < 2 * z ∧ 7500 ≤ p
+  · exact hm
+  · have hf : decide (g < 2 * z ∧ 7500 ≤ p) = false := decide_eq_false hm
+    unfold aufAntragZuBilden zustimmungGenuegt at h
+    rw [hf] at h
+    split at h
+    · simp at h
+    · split at h
+      · simp at h
+      · cases a <;> cases v <;> cases w <;> simp [und, Wertung.ofBool] at h
+
+/-- **§ 20 Abs 4**: Die Behörde *kann* von Amts wegen bilden (`ja` = Befugnis besteht, keine Pflicht), wenn (dringendes Verkehrsbedürfnis eines bestimmten
+    Benützerkreises oder dringend nötige Verbindung zu einer öffentlichen Verkehrseinrichtung) und Vorteil für alle.
+    @key 20000250/p20/abs4 -/
+def vonAmtsWegenMoeglich (d : Datum) (dringendesBeduerfnis dringendeVerbindung vorteilAlle : Wertung) : Option Wertung :=
+  if d.lt giltAb then none else some (und (oder dringendesBeduerfnis dringendeVerbindung) vorteilAlle)
+
+example : vertragZuGenehmigen ⟨2026, 1, 1⟩ true ja ja = some ja ∧ vertragZuGenehmigen ⟨2026, 1, 1⟩ false ja ja = some nein ∧
+    vertragZuGenehmigen ⟨2026, 1, 1⟩ true ja nein = some nein ∧ vertragZuGenehmigen ⟨1989, 3, 31⟩ true ja ja = none := by decide
+/-- Zehn Interessenten: sechs mit 75,00 v.H. genügen, fünf nicht (keine Mehrheit), sechs mit 74,99 v.H. nicht. -/
+example : zustimmungGenuegt 10 6 7500 = some true ∧ zustimmungGenuegt 10 5 9000 = some false ∧ zustimmungGenuegt 10 6 7499 = some false ∧
+    zustimmungGenuegt 0 0 0 = none ∧ zustimmungGenuegt 3 4 8000 = none ∧ zustimmungGenuegt 3 2 10001 = none := by decide
+example : aufAntragZuBilden ⟨2026, 1, 1⟩ true ja ja 10 6 7500 = some ja ∧ aufAntragZuBilden ⟨2026, 1, 1⟩ false ja ja 10 6 7500 = some nein ∧
+    aufAntragZuBilden ⟨2026, 1, 1⟩ true offen ja 10 6 7500 = some offen ∧ aufAntragZuBilden ⟨2026, 1, 1⟩ true offen ja 10 5 7500 = some nein := by decide
+example : (10 < 2 * 6) ∧ 7500 ≤ 7500 := antrag_braucht_beide ⟨2026, 1, 1⟩ true ja ja 10 6 7500 (by decide)
+example : vonAmtsWegenMoeglich ⟨2026, 1, 1⟩ nein ja ja = some ja ∧ vonAmtsWegenMoeglich ⟨2026, 1, 1⟩ nein nein ja = some nein ∧
+    vonAmtsWegenMoeglich ⟨2026, 1, 1⟩ ja nein nein = some nein := by decide
+
+/-! ## § 20 Abs 9: Güter- und Seilweg -/
+
+/-- **§ 20 Abs 9 Satz 1 und 2**: Ist am Tag `tag` die Interessentschaft aus einem Bescheid über einen Güter- und Seilweg wirksam gebildet? `aufgehoben`: Tag, an dem die
+    Agrarbehörde die Bringungsrechte aufgehoben hat; `gerichtsTage`: Tage eines Verfahrens vor LVwG, VwGH oder VfGH, die nicht einzurechnen sind.
+    `none`: Bescheid vor der gelesenen Fassung. `offen`: Aufhebung am Fristende an einem freien Tag, oder Frühjahr 2020.
+    @key 20000250/p20/abs9 -/
+def gueterwegWirksam (erlassen : Datum) (aufgehoben : Option Datum) (gerichtsTage : Nat) (tag : Datum) : Option Wertung :=
+  if erlassen.lt giltAbAbs9 then none
+  else
+    let ende := Datum.plusTage (erlassen.plusJahre 1) gerichtsTage
+    some <| match aufgehoben with
+      | none => nein
+      | some a => if tag.lt a then nein
+                  else if a.lt erlassen then offen
+                  else (endeMitOderOhne ende).rechtzeitig a.toTag
+
+/-- **Ohne Aufhebung der Bringungsrechte ist die Interessentschaft nie wirksam gebildet** (VwGH Ra 2026/07/0122 L02: erst nach Bedingungseintritt). -/
+theorem interessentschaft_erst_mit_bedingung (e t : Datum) (n : Nat) (h : e.lt giltAbAbs9 = false) :
+    gueterwegWirksam e none n t = some nein := by
+  simp [gueterwegWirksam, h]
+
+/-- Bescheid vom Montag 8. Juni 2026, ein Jahr endet Dienstag 8. Juni 2027. -/
+example : gueterwegWirksam ⟨2026, 6, 8⟩ (some ⟨2027, 6, 8⟩) 0 ⟨2027, 7, 1⟩ = some ja ∧
+    gueterwegWirksam ⟨2026, 6, 8⟩ (some ⟨2027, 6, 9⟩) 0 ⟨2027, 7, 1⟩ = some nein ∧
+    gueterwegWirksam ⟨2026, 6, 8⟩ (some ⟨2027, 6, 9⟩) 1 ⟨2027, 7, 1⟩ = some ja ∧
+    gueterwegWirksam ⟨2026, 6, 8⟩ (some ⟨2027, 3, 1⟩) 0 ⟨2027, 2, 28⟩ = some nein ∧
+    gueterwegWirksam ⟨2026, 6, 8⟩ none 0 ⟨2030, 1, 1⟩ = some nein ∧ gueterwegWirksam ⟨2017, 3, 30⟩ none 0 ⟨2030, 1, 1⟩ = none := by decide +kernel
+/-- Fällt das Jahresende auf Sonntag 6. Juni 2027, ist eine Aufhebung am Montag 7. Juni `offen`. -/
+example : gueterwegWirksam ⟨2026, 6, 6⟩ (some ⟨2027, 6, 7⟩) 0 ⟨2027, 7, 1⟩ = some offen := by decide +kernel
+example : gueterwegWirksam ⟨2026, 6, 8⟩ none 0 ⟨2027, 1, 1⟩ = some nein := interessentschaft_erst_mit_bedingung _ _ _ (by decide)
+
+/-! ## § 23: Beiträge -/
+
+/-- **§ 23 Abs 2 Satz 1 und 2**: Anteil eines Interessenten in Cent an den veranschlagten Aufwendungen abzüglich des Gemeindebeitrags, `anteil` in Hundertstelprozent.
+    `none`, wenn der Gemeindebeitrag den Aufwand übersteigt, der Anteil über 100 v.H. liegt oder der Betrag nicht in ganzen Cent aufgeht (keine Rundungsregel).
+    @key 20000250/p23/abs2/satz1-2 -/
+def beitragCent (aufwandCent gemeindeCent anteil : Nat) : Option Nat :=
+  if aufwandCent < gemeindeCent ∨ 10000 < anteil then none
+  else if (aufwandCent - gemeindeCent) * anteil % 10000 ≠ 0 then none
+  else some ((aufwandCent - gemeindeCent) * anteil / 10000)
+
+/-- **§ 23 Abs 2 Satz 3**: Ist die Vorstellung am Tag `eingabe` rechtzeitig? Frist: zwei Wochen ab Zustellung.
+    @key 20000250/p23/abs2/satz3 -/
+def vorstellungRechtzeitig (zustellung eingabe : Datum) : Option Wertung :=
+  if zustellung.lt rechnetAb then none
+  else some (antragsfrist zustellung (Datum.plusTage zustellung 14) eingabe)
+
+/-- **§ 23 Abs 4 Satz 1**: Ist die Jahresrechnung für das Jahr `jahr` am Tag `erstellt` rechtzeitig erstellt (bis 1. Juni des Folgejahres, ‚abgelaufenen Jahr‘ Satz 2)?
+    @key 20000250/p23/abs4/satz1 -/
+def jahresrechnungRechtzeitig (jahr : Nat) (erstellt : Datum) : Option Wertung :=
+  if jahr < 2000 then none else some ((endeMitOderOhne ⟨jahr + 1, 6, 1⟩).rechtzeitig erstellt.toTag)
+
+/-- 1 000 Euro Aufwand, 500 Euro Gemeindebeitrag, 25 v.H. Anteil: 125 Euro. -/
+example : beitragCent 100000 50000 2500 = some 12500 ∧ beitragCent 100000 100001 2500 = none ∧ beitragCent 100000 0 10001 = none ∧
+    beitragCent 101 0 2500 = none ∧ beitragCent 100000 100000 2500 = some 0 := by decide
+/-- Zustellung Freitag 5. Juni 2026: Ende Freitag 19. Juni. -/
+example : vorstellungRechtzeitig ⟨2026, 6, 5⟩ ⟨2026, 6, 19⟩ = some ja ∧ vorstellungRechtzeitig ⟨2026, 6, 5⟩ ⟨2026, 6, 20⟩ = some nein ∧
+    vorstellungRechtzeitig ⟨1999, 12, 31⟩ ⟨2000, 1, 3⟩ = none := by decide +kernel
+/-- Zustellung Samstag 6. Juni 2026: Ende Samstag 20. Juni, rückt auf Montag 22. Juni. -/
+example : vorstellungRechtzeitig ⟨2026, 6, 6⟩ ⟨2026, 6, 22⟩ = some ja ∧ vorstellungRechtzeitig ⟨2026, 6, 6⟩ ⟨2026, 6, 23⟩ = some nein := by decide +kernel
+example : jahresrechnungRechtzeitig 2025 ⟨2026, 6, 1⟩ = some ja ∧ jahresrechnungRechtzeitig 2025 ⟨2026, 6, 2⟩ = some nein ∧
+    jahresrechnungRechtzeitig 1999 ⟨2000, 6, 1⟩ = none := by decide +kernel
+
+/-! ## § 26 Abs 4: Erstattung beim Ausscheiden -/
+
+/-- Vollendete und angebrochene Jahre seit der Zahlung: die kleinste Zahl `k ≤ 10` mit `austritt ≤ zahlung + k Jahre`, sonst 11. -/
+def angebrocheneJahre (zahlung austritt : Datum) : Nat :=
+  ((List.range 11).find? fun k => austritt.le (zahlung.plusJahre k)).getD 11
+
+/-- **§ 26 Abs 4**: Spanne des Erstattungsbetrags in Cent (untere und obere Grenze) bei jährlicher Abschreibung von 10 v.H. Die untere Grenze zählt das
+    angebrochene Jahr voll, die obere nicht. `none`: Austritt vor der Zahlung, Zahlung vor 1989 oder Betrag geht nicht in ganzen Cent auf. Die Grenzen sind
+    der Rahmen für die Festsetzung des ‚angemessenen Teils‘.
+    @key 20000250/p26/abs4 -/
+def erstattungCent (beitragCent : Nat) (zahlung austritt : Datum) : Option (Nat × Nat) :=
+  if zahlung.lt giltAb ∨ austritt.lt zahlung ∨ beitragCent % 10 ≠ 0 then none
+  else
+    let angebrochen := angebrocheneJahre zahlung austritt
+    let vollendet := if zahlung.plusJahre angebrochen == austritt then angebrochen else angebrochen - 1
+    some (beitragCent / 10 * (10 - angebrochen), beitragCent / 10 * (10 - vollendet))
+
+/-- **Nach mehr als zehn Jahren bleibt nichts zu erstatten** (Zahlung 2015, Austritt nach dem zehnten Jahrestag). -/
+theorem erstattung_nach_zehn_jahren : erstattungCent 100000 ⟨2015, 5, 4⟩ ⟨2025, 5, 5⟩ = some (0, 0) := by decide +kernel
+
+/-- Zahlung 4. Mai 2020, 1 000 Euro: am ersten Jahrestag genau 900 Euro, einen Tag danach 800 bis 900 Euro, am Zahlungstag 1 000 Euro. -/
+example : erstattungCent 100000 ⟨2020, 5, 4⟩ ⟨2021, 5, 4⟩ = some (90000, 90000) ∧
+    erstattungCent 100000 ⟨2020, 5, 4⟩ ⟨2021, 5, 5⟩ = some (80000, 90000) ∧
+    erstattungCent 100000 ⟨2020, 5, 4⟩ ⟨2020, 5, 4⟩ = some (100000, 100000) ∧
+    erstattungCent 100000 ⟨2015, 5, 4⟩ ⟨2025, 5, 4⟩ = some (0, 0) ∧
+    erstattungCent 100000 ⟨2015, 5, 4⟩ ⟨2024, 5, 5⟩ = some (0, 10000) ∧
+    erstattungCent 100000 ⟨2020, 5, 4⟩ ⟨2020, 5, 3⟩ = none ∧ erstattungCent 100005 ⟨2020, 5, 4⟩ ⟨2021, 5, 4⟩ = none := by decide +kernel
+
+/-! ## § 27 Abs 2 und § 29: Ausschuss -/
+
+/-- Ausgang des § 27 Abs 2. -/
+inductive Ausschuss where
+  | entfaellt
+  | kannEntfallen
+  | zuBestellen
+  deriving DecidableEq, Repr
+
+/-- **§ 27 Abs 2**: Bis fünf Interessenten entfällt der Ausschuss, bis zehn kann er entfallen. Darüber ist er zu bestellen (Lesart aus § 27 Abs 1 lit b).
+    @key 20000250/p27/abs2 -/
+def ausschuss (interessenten : Nat) : Ausschuss :=
+  if interessenten ≤ 5 then .entfaellt else if interessenten ≤ 10 then .kannEntfallen else .zuBestellen
+
+/-- **§ 29 Abs 1 Satz 1**: Neben Obmann und Stellvertreter mindestens zwei und höchstens neun weitere Mitglieder.
+    @key 20000250/p29/abs1/satz1 -/
+def groesseZulaessig (weitere : Nat) : Bool := decide (2 ≤ weitere ∧ weitere ≤ 9)
+
+/-- **§ 29 Abs 3**: Vorzeitige Neuwahl, wenn mindestens die Hälfte der Mitglieder sie verlangt oder mehr als die Hälfte vorzeitig ausgeschieden ist; `mitglieder` ist die
+    Zahl aller Ausschussmitglieder einschließlich Obmann und Stellvertreter (Lesart). `none` bei mehr Verlangenden oder Ausgeschiedenen als Mitgliedern.
+    @key 20000250/p29/abs3 -/
+def neuwahl (mitglieder verlangen ausgeschieden : Nat) : Option Bool :=
+  if mitglieder = 0 ∨ mitglieder < verlangen ∨ mitglieder < ausgeschieden then none
+  else some (decide (mitglieder ≤ 2 * verlangen ∨ mitglieder < 2 * ausgeschieden))
+
+/-- **§ 29 Abs 4**: Verlangt mindestens ein Drittel der Mitglieder eine Sitzung, so hat der Obmann binnen zwei Wochen einzuberufen; `einberufen` ist der Tag der
+    Einberufung. `none`: kein Drittel (dann nur nach Bedarf) oder unmögliche Zahlen.
+    @key 20000250/p29/abs4 -/
+def sitzungRechtzeitigEinberufen (mitglieder verlangen : Nat) (verlangtAm einberufen : Datum) : Option Wertung :=
+  if mitglieder = 0 ∨ mitglieder < verlangen ∨ 3 * verlangen < mitglieder ∨ verlangtAm.lt rechnetAb then none
+  else some ((endeMitOderOhne (Datum.plusTage verlangtAm 14)).rechtzeitig einberufen.toTag)
+
+/-- **§ 29 Abs 6 Satz 1**: Beschlussfähig, wenn alle eingeladen sind, Obmann oder Stellvertreter anwesend ist und mindestens die Hälfte der weiteren Mitglieder.
+    @key 20000250/p29/abs6/satz1 -/
+def ausschussBeschlussfaehig (alleGeladen obmannOderStv : Bool) (weitere anwesendWeitere : Nat) : Option Bool :=
+  if weitere < anwesendWeitere then none
+  else some (alleGeladen && obmannOderStv && decide (weitere ≤ 2 * anwesendWeitere))
+
+/-- **§ 29 Abs 6 Satz 2 bis 4**: Beschluss mit einfacher Mehrheit der anwesenden Mitglieder; Stimmenthaltung gilt als Ablehnung, bei Gleichstand entscheidet die Stimme
+    des Obmannes (`obmannJa`). `none` bei mehr Ja-Stimmen als Anwesenden.
+    @key 20000250/p29/abs6/satz2-4 -/
+def ausschussBeschluss (anwesend ja_ : Nat) (obmannJa : Bool) : Option Bool :=
+  if anwesend < ja_ then none
+  else some (decide (anwesend < 2 * ja_) || (decide (anwesend = 2 * ja_) && obmannJa && decide (0 < anwesend)))
+
+example : ausschuss 5 = .entfaellt ∧ ausschuss 6 = .kannEntfallen ∧ ausschuss 10 = .kannEntfallen ∧ ausschuss 11 = .zuBestellen := by decide
+example : groesseZulaessig 1 = false ∧ groesseZulaessig 2 = true ∧ groesseZulaessig 9 = true ∧ groesseZulaessig 10 = false := by decide
+/-- Sechs Mitglieder: drei Verlangende genügen, zwei nicht; drei Ausgeschiedene genügen nicht, vier schon. -/
+example : neuwahl 6 3 0 = some true ∧ neuwahl 6 2 0 = some false ∧ neuwahl 6 0 3 = some false ∧ neuwahl 6 0 4 = some true ∧ neuwahl 6 7 0 = none := by decide
+/-- Sechs Mitglieder, zwei verlangen (ein Drittel) am Montag 1. Juni 2026: Einberufung bis Montag 15. Juni. -/
+example : sitzungRechtzeitigEinberufen 6 2 ⟨2026, 6, 1⟩ ⟨2026, 6, 15⟩ = some ja ∧ sitzungRechtzeitigEinberufen 6 2 ⟨2026, 6, 1⟩ ⟨2026, 6, 16⟩ = some nein ∧
+    sitzungRechtzeitigEinberufen 6 1 ⟨2026, 6, 1⟩ ⟨2026, 6, 15⟩ = none := by decide +kernel
+example : ausschussBeschlussfaehig true true 4 2 = some true ∧ ausschussBeschlussfaehig true true 4 1 = some false ∧
+    ausschussBeschlussfaehig true false 4 4 = some false ∧ ausschussBeschlussfaehig false true 4 4 = some false ∧ ausschussBeschlussfaehig true true 2 3 = none := by decide
+example : ausschussBeschluss 6 4 false = some true ∧ ausschussBeschluss 6 3 true = some true ∧ ausschussBeschluss 6 3 false = some false ∧
+    ausschussBeschluss 6 2 true = some false ∧ ausschussBeschluss 0 0 true = some false ∧ ausschussBeschluss 3 4 true = none := by decide
+
+/-! ## § 28 Abs 5 bis 7: Vollversammlung -/
+
+/-- **§ 28 Abs 5**: Beschlussfähigkeit. `obmann` und `weitere` sind die Beitragsanteile (Hundertstelprozent) des anwesenden Obmanns bzw. Stellvertreters und der
+    weiteren Anwesenden. Ob ‚auf sie‘ den Obmann einschließt, ist offen: Überschreiten erst beide zusammen 50 v.H., antwortet das Modell `offen`. Ab 30 Minuten
+    nach dem Beginn kommt es auf die Anteile nicht mehr an. `none` bei mehr als 100 v.H. oder vor 1989.
+    @key 20000250/p28/abs5 -/
+def vollversammlungBeschlussfaehig (stichtag : Datum) (alleGeladen obmannAnwesend : Bool) (obmann weitere minutenNachBeginn : Nat) : Option Wertung :=
+  if stichtag.lt giltAb ∨ 10000 < obmann + weitere then none
+  else some <|
+    if !alleGeladen || !obmannAnwesend then nein
+    else if 30 ≤ minutenNachBeginn then ja
+    else if 5000 < weitere then ja
+    else if 5000 < obmann + weitere then offen
+    else nein
+
+/-- **Eine halbe Stunde nach dem Beginn genügen Einladung aller und Obmann**, gleich wie groß die Anteile sind. -/
+theorem halbe_stunde_ohne_anteile (d : Datum) (o w m : Nat) (hd : d.lt giltAb = false) (hs : o + w ≤ 10000) (hm : 30 ≤ m) :
+    vollversammlungBeschlussfaehig d true true o w m = some ja := by
+  have : ¬ (10000 < o + w) := by omega
+  simp [vollversammlungBeschlussfaehig, hd, this, hm]
+
+/-- **§ 28 Abs 6**: Vertretung eines Interessenten durch eine volljährige und entscheidungsfähige Person, höchstens drei vertretene Mitglieder. `schriftlich`:
+    schriftliche Vollmacht; `bekanntOhneZweifel`: eine dem Obmann bekannte Person der in Satz 3 genannten Gruppen ohne Zweifel an Bestand und Umfang: dann
+    ‚kann‘ von der Vorlage abgesehen werden (`offen`). `none` vor 2020 oder bei null Vertretenen.
+    @key 20000250/p28/abs6 -/
+def vertretungZulaessig (stichtag : Datum) (alterJahre : Nat) (entscheidungsfaehig : Wertung) (vertretene : Nat) (schriftlich bekanntOhneZweifel : Bool) : Option Wertung :=
+  if stichtag.lt giltAbVertretung ∨ vertretene = 0 then none
+  else some <|
+    und (und (Wertung.ofBool (decide (18 ≤ alterJahre ∧ vertretene ≤ 3))) entscheidungsfaehig)
+      (if schriftlich then ja else if bekanntOhneZweifel then offen else nein)
+
+/-- Gegenstand eines Beschlusses nach § 28 Abs 7. -/
+inductive Gegenstand where
+  /-- Sonstiger Beschluss (auch Satzungsänderung ohne Änderung der Anteile). -/
+  | sonstiges
+  /-- Erklärung zur öffentlichen Interessentenstraße oder Änderung der Beitragsanteile. -/
+  | erklaerungOderAnteile
+  /-- Wahl eines Organs. -/
+  | wahl
+  deriving DecidableEq, Repr
+
+/-- Stimmenlage. Anteile in Hundertstelprozent; die Köpfe: alle Interessenten, anwesende, Ja-Stimmen. Enthaltungen sind keine Ja-Stimmen. -/
+structure Abstimmung where
+  alle : Nat
+  anwesend : Nat
+  jaKoepfe : Nat
+  anteilAnwesend : Nat
+  anteilJa : Nat
+
+/-- Mögliche Zahlen. -/
+def Abstimmung.moeglich (a : Abstimmung) : Bool :=
+  decide (0 < a.anwesend ∧ a.anwesend ≤ a.alle ∧ a.jaKoepfe ≤ a.anwesend ∧ a.anteilAnwesend ≤ 10000 ∧ a.anteilJa ≤ a.anteilAnwesend)
+
+/-- **§ 28 Abs 7**: Ist der Beschluss angenommen? Sonstiges: mehr als 50 v.H. der Anteile der Anwesenden. Erklärung oder Anteilsänderung: Zustimmung aller Interessenten.
+    Wahl: einfache Mehrheit der Stimmen (Köpfe) der Anwesenden. `none` bei unmöglichen Zahlen oder vor 1989.
+    @key 20000250/p28/abs7 -/
+def angenommen (stichtag : Datum) (g : Gegenstand) (a : Abstimmung) : Option Bool :=
+  if stichtag.lt giltAb ∨ !a.moeglich then none
+  else some <| match g with
+    | .sonstiges => decide (a.anteilAnwesend < 2 * a.anteilJa)
+    | .erklaerungOderAnteile => decide (a.jaKoepfe = a.alle)
+    | .wahl => decide (a.anwesend < 2 * a.jaKoepfe)
+
+/-- **Eine Änderung der Anteile braucht jede Stimme**: fehlt auch nur eine, ist sie nicht angenommen. -/
+theorem anteile_brauchen_alle (d : Datum) (a : Abstimmung) (h : angenommen d .erklaerungOderAnteile a = some true) : a.jaKoepfe = a.alle := by
+  unfold angenommen at h
+  split at h
+  · simp at h
+  · simpa using h
+
+example : vollversammlungBeschlussfaehig ⟨2026, 1, 1⟩ true true 2000 5001 0 = some ja ∧
+    vollversammlungBeschlussfaehig ⟨2026, 1, 1⟩ true true 2000 3001 0 = some offen ∧
+    vollversammlungBeschlussfaehig ⟨2026, 1, 1⟩ true true 2000 3000 29 = some nein ∧
+    vollversammlungBeschlussfaehig ⟨2026, 1, 1⟩ true true 2000 3000 30 = some ja ∧
+    vollversammlungBeschlussfaehig ⟨2026, 1, 1⟩ false true 2000 7000 60 = some nein ∧
+    vollversammlungBeschlussfaehig ⟨2026, 1, 1⟩ true false 2000 7000 60 = some nein ∧
+    vollversammlungBeschlussfaehig ⟨2026, 1, 1⟩ true true 5000 5001 0 = none := by decide
+example : vollversammlungBeschlussfaehig ⟨2026, 1, 1⟩ true true 100 0 45 = some ja := halbe_stunde_ohne_anteile _ _ _ _ (by decide) (by decide) (by decide)
+example : vertretungZulaessig ⟨2026, 1, 1⟩ 18 ja 3 true false = some ja ∧ vertretungZulaessig ⟨2026, 1, 1⟩ 18 ja 4 true false = some nein ∧
+    vertretungZulaessig ⟨2026, 1, 1⟩ 17 ja 1 true false = some nein ∧ vertretungZulaessig ⟨2026, 1, 1⟩ 40 ja 1 false true = some offen ∧
+    vertretungZulaessig ⟨2026, 1, 1⟩ 40 ja 1 false false = some nein ∧ vertretungZulaessig ⟨2026, 1, 1⟩ 40 offen 1 true false = some offen ∧
+    vertretungZulaessig ⟨2019, 12, 31⟩ 40 ja 1 true false = none ∧ vertretungZulaessig ⟨2026, 1, 1⟩ 40 ja 0 true false = none := by decide
+/-- Zehn Interessenten, sechs anwesend mit 60 v.H.: Mehr als 30 v.H. Ja genügt für den Sachbeschluss; die Wahl braucht vier Köpfe; die Anteilsänderung alle zehn. -/
+example : angenommen ⟨2026, 1, 1⟩ .sonstiges ⟨10, 6, 2, 6000, 3001⟩ = some true ∧ angenommen ⟨2026, 1, 1⟩ .sonstiges ⟨10, 6, 5, 6000, 3000⟩ = some false ∧
+    angenommen ⟨2026, 1, 1⟩ .wahl ⟨10, 6, 4, 6000, 100⟩ = some true ∧ angenommen ⟨2026, 1, 1⟩ .wahl ⟨10, 6, 3, 6000, 5000⟩ = some false ∧
+    angenommen ⟨2026, 1, 1⟩ .erklaerungOderAnteile ⟨10, 10, 10, 10000, 10000⟩ = some true ∧
+    angenommen ⟨2026, 1, 1⟩ .erklaerungOderAnteile ⟨10, 6, 6, 6000, 6000⟩ = some false ∧
+    angenommen ⟨2026, 1, 1⟩ .wahl ⟨10, 11, 3, 6000, 100⟩ = none := by decide
+example : (10 : Nat) = 10 := anteile_brauchen_alle ⟨2026, 1, 1⟩ ⟨10, 10, 10, 10000, 10000⟩ (by decide)
+
+/-! ## §§ 31 und 32: Rechnungsprüfer und Auflösung -/
+
+/-- **§ 31 Abs 3**: Darf eine Person Rechnungsprüfer sein, die dem Ausschuss, dem Obmannamt oder der Kassierfunktion angehört? Nein. Die übrigen Voraussetzungen
+    (Wahl aus der Mitte, § 31 Abs 2) prüft die Funktion nicht: `true` heißt nur, dass Abs 3 nicht entgegensteht.
+    @key 20000250/p31/abs3 -/
+def pruefungNichtAusgeschlossen (imAusschuss istObmann istKassier : Bool) : Bool := !(imAusschuss || istObmann || istKassier)
+
+/-- **§ 32 Abs 2**: Ist die Genehmigung eines Auflösungsbeschlusses zu erteilen? Alle drei Voraussetzungen.
+    @key 20000250/p32/abs2 -/
+def aufloesungZuGenehmigen (aufgelassen pflichtenNach47 verbindlichkeitenGesichert : Wertung) : Wertung :=
+  und (und aufgelassen pflichtenNach47) verbindlichkeitenGesichert
+
+/-- **§ 32 Abs 3 Satz 1**: Hat die Behörde am Tag `tag` die Interessentschaft von Amts wegen aufzulösen? `beschluss` ist der Tag des Auflösungsbeschlusses, `aufgelassen`
+    der der Auflassung der Straße. `offen` an einem Jahresende, das auf einen freien Tag fällt; `none` bei Auflassung vor 2000.
+    @key 20000250/p32/abs3 -/
+def vonAmtsWegenAufzuloesen (aufgelassen : Datum) (beschluss : Option Datum) (tag : Datum) : Option Wertung :=
+  if aufgelassen.lt rechnetAb then none
+  else
+    let ende := endeMitOderOhne (aufgelassen.plusJahre 1)
+    some <| match beschluss with
+      | some b => if b.le tag then nicht (ende.rechtzeitig b.toTag) else nicht (ende.rechtzeitig tag.toTag)
+      | none => nicht (ende.rechtzeitig tag.toTag)
+
+example : pruefungNichtAusgeschlossen false false false = true ∧ pruefungNichtAusgeschlossen true false false = false ∧
+    pruefungNichtAusgeschlossen false true false = false ∧ pruefungNichtAusgeschlossen false false true = false := by decide
+example : aufloesungZuGenehmigen ja ja ja = ja ∧ aufloesungZuGenehmigen ja ja nein = nein ∧ aufloesungZuGenehmigen ja nein ja = nein ∧
+    aufloesungZuGenehmigen nein ja ja = nein ∧ aufloesungZuGenehmigen ja offen ja = offen := by decide
+/-- Auflassung Mittwoch 10. Juni 2026: ein Jahr endet Donnerstag 10. Juni 2027. -/
+example : vonAmtsWegenAufzuloesen ⟨2026, 6, 10⟩ none ⟨2027, 6, 10⟩ = some nein ∧ vonAmtsWegenAufzuloesen ⟨2026, 6, 10⟩ none ⟨2027, 6, 11⟩ = some ja ∧
+    vonAmtsWegenAufzuloesen ⟨2026, 6, 10⟩ (some ⟨2027, 6, 10⟩) ⟨2028, 1, 1⟩ = some nein ∧
+    vonAmtsWegenAufzuloesen ⟨2026, 6, 10⟩ (some ⟨2027, 6, 11⟩) ⟨2028, 1, 1⟩ = some ja ∧
+    vonAmtsWegenAufzuloesen ⟨1999, 6, 10⟩ none ⟨2028, 1, 1⟩ = none := by decide +kernel
+
+end AustrianLawLean.TirStrG.Interessentschaft
