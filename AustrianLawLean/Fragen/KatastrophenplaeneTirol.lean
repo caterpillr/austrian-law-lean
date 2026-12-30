@@ -41,14 +41,16 @@ theorem frage_tir_flughafen :
 
 open AustrianLawLean.TirKKMG.Notfallplaene in
 /-- **Frage:** Sie wollen in Tirol am 1. Juli 2026 einen Betrieb mit gefährlichen Stoffen eröffnen, für den ein Notfallplan nötig
-    ist. Reicht es, den internen Notfallplan am 2. April 2026 abzugeben?
+    ist und der nicht in die Gesetzgebung des Bundes fällt. Reicht es, den internen Notfallplan am 2. April 2026 abzugeben?
     **Antwort:** Nein. Er ist spätestens drei Monate vor der Inbetriebnahme bei der Bezirksverwaltungsbehörde vorzulegen, das ist der
     1. April 2026 (§ 13 Abs 1 Tiroler Krisen- und Katastrophenmanagementgesetz 2025). -/
 theorem frage_tir_interner_plan :
-    vorlaufRechtzeitig ⟨2026, 7, 1⟩ ⟨2026, 4, 2⟩ = .nein ∧ vorlaufRechtzeitig ⟨2026, 7, 1⟩ ⟨2026, 4, 1⟩ = .ja := by decide +kernel
+    internerPlanRechtzeitig false ⟨2026, 7, 1⟩ ⟨2026, 4, 2⟩ = some .nein ∧
+    internerPlanRechtzeitig false ⟨2026, 7, 1⟩ ⟨2026, 4, 1⟩ = some .ja := by decide +kernel
 
 open AustrianLawLean.TirKKMG.Notfallplaene in
-/-- **Frage:** In Tirol wurde am 10. März 2026 wegen einer Katastrophe ein Gebiet durch Verordnung gesperrt, und niemand hat sie
+/-- **Frage:** In Tirol wurde am 10. März 2026 wegen einer Katastrophe bei Gefahr im Verzug ein Gebiet durch
+    Verordnung gesperrt, kundgemacht an der Amtstafel, und niemand hat sie
     aufgehoben. Gilt die Sperre am 1. August 2026 noch?
     **Antwort:** Nein. Verordnungen, die bei Gefahr im Verzug erlassen wurden, treten jedenfalls drei Monate nach ihrem Inkrafttreten
     außer Kraft (§ 20 Abs 2 Tiroler Krisen- und Katastrophenmanagementgesetz 2025). -/
@@ -78,6 +80,7 @@ open AustrianLawLean.TirKKMG.Verguetung in
     der Auslagen eingebracht werden, sonst geht der Anspruch verloren (§ 26 Abs 2 und 4 Tiroler Krisen- und
     Katastrophenmanagementgesetz 2025). -/
 theorem frage_tir_lawinenkommission_antrag :
-    kommissionAnspruch ⟨2027, 3, 1⟩ .barauslagen false = .ja ∧ antragJahrRechtzeitig ⟨2027, 3, 1⟩ ⟨2028, 3, 2⟩ = .nein := by decide +kernel
+    kommissionAnspruch ⟨2027, 3, 1⟩ .barauslagen false false = .ja ∧
+    antragJahrRechtzeitig .barauslagen ⟨2027, 3, 1⟩ ⟨2028, 3, 2⟩ = .nein := by decide +kernel
 
 end AustrianLawLean.Fragen.KatastrophenplaeneTirol
