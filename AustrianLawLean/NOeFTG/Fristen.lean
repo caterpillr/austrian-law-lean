@@ -45,8 +45,12 @@ Wortsuche im RIS am 30. Dezember 2026 (‚NÖ FTG 2025‘ und ‚Fördertranspar
 ## Annahmen
 
 * Inkrafttreten am 17. März 2026 nach RIS (siehe oben).
-* Zählweise: Zeiträume in Jahren endenden am Tag vor dem Jahrestag (siehe `AustrianLawLean.Foerdertransparenz.Fristen`). Daher beginnt die
-  Löschpflicht des § 18 Abs 5 am Jahrestag der Veröffentlichung.
+* Zählweise: Für Zeiträume in Jahren ist die Zeit vom Jahrestag bis zum nächsten Werktag `offen`
+  (siehe `AustrianLawLean.Foerdertransparenz.Fristen`).
+* Die drei Jahre des § 18 Abs 5 laufen ab der Veröffentlichung; der Wortlaut nennt keinen Fristbeginn.
+* Vor dem 28. Februar bzw. 28. August 2026 besteht nach der Lesart des § 20 Abs 2 keine Pflicht (`nein`).
+* Vorausgesetzt ist eine Förderung nach § 4; die Ausschlüsse des § 4 Abs 6 sind nicht geprüft.
+* § 18 Abs 2 spricht von den Daten ‚nach Abs. 3‘; `hoechstfristDaten` meint diese Daten.
 * Der Beginn der sieben Jahre des § 18 Abs 2 ist nicht genannt; der Aufrufer gibt ihn an (in der Regel wie § 17 Abs 2: Ende der Abwicklung).
 * Der Beginn der drei Jahre des § 18 Abs 3 (Protokolldaten) ist nicht genannt; der Aufrufer gibt ihn an (Entstehen des Protokolls).
 
@@ -110,11 +114,14 @@ def leistungsmitteilungPflicht (g : Geltungsbereich) (t : Datum) (ausgenommen : 
     | .nein => .nein
     | _ => .offen
 
-/-- Rechtzeitigkeit der Leistungsmitteilung nach § 12 Abs 1 (14 Tage ab Gewährung bzw. Aus- oder Rückzahlung; unverzüglich ist das Maß,
-    14 Tage die äußerste Grenze). Vor dem Inkrafttreten `offen`. Siehe `mitteilungRechtzeitig` im gemeinsamen Modul. -/
-def mitteilungRechtzeitigNOe (ereignis meldung : Datum) (unverzueglich : Wertung) : Wertung :=
-  if ereignis.toTag < inKrafttreten.toTag then .offen
-  else mitteilungRechtzeitig ereignis meldung unverzueglich
+/-- Rechtzeitigkeit der Leistungsmitteilung nach § 12 Abs 1 (14 Tage ab Gewährung bzw. Aus- oder Rückzahlung). `none`: keine Pflicht
+    (`leistungsmitteilungPflicht` ist `nein`), also auch keine Verspätung. `offen`, wenn die Pflicht offen ist; sonst
+    `mitteilungRechtzeitig` des gemeinsamen Moduls. -/
+def mitteilungRechtzeitigNOe (g : Geltungsbereich) (ereignis meldung : Datum) (ausgenommen unverzueglich : Wertung) : Option Wertung :=
+  match leistungsmitteilungPflicht g ereignis ausgenommen with
+  | .nein => none
+  | .offen => some .offen
+  | .ja => some (mitteilungRechtzeitig ereignis meldung unverzueglich)
 
 /-- Vollständigkeitserklärung für das Kalenderjahr `jahr`: § 12 Abs 4 (Mitteilungen) und § 11 Abs 3 (Leistungsangebote), beide bis 1. März
     des Folgejahres. Für Jahre vor 2026 gibt es keine Frist, die das Gesetz in Kraft gesetzt hat: `none`. -/
@@ -150,33 +157,36 @@ example : leistungsmitteilungPflicht .privatwirtschaft ⟨2026, 3, 17⟩ .ja = .
 example : leistungsmitteilungPflicht .rechnungshofRechtstraeger ⟨2026, 8, 27⟩ .nein = .nein := by decide +kernel
 example : leistungsmitteilungPflicht .rechnungshofRechtstraeger ⟨2026, 8, 28⟩ .nein = .ja := by decide +kernel
 
-/-- Eine Mitteilung am Dienstag, 15. September 2026, zum Ereignis am Dienstag, 1. September 2026: 14 Tage, Ende am 15. September (fest).
-    Am 16. September ist sie verspätet, auch wenn die Unzumutbarkeit geltend gemacht wird. Ein Ereignis vor dem Inkrafttreten ist `offen`. -/
-example : mitteilungRechtzeitigNOe ⟨2026, 9, 1⟩ ⟨2026, 9, 16⟩ .offen = .nein := by decide +kernel
-example : mitteilungRechtzeitigNOe ⟨2026, 9, 1⟩ ⟨2026, 9, 15⟩ .ja = .ja := by decide +kernel
-example : mitteilungRechtzeitigNOe ⟨2026, 9, 1⟩ ⟨2026, 9, 15⟩ .offen = .offen := by decide +kernel
-example : mitteilungRechtzeitigNOe ⟨2026, 1, 5⟩ ⟨2026, 1, 6⟩ .ja = .offen := by decide +kernel
+/-- Ereignis am Dienstag, 1. September 2026: 14 Tage, Ende am 15. September. Ein Ereignis vor dem Inkrafttreten ist `offen`; für eine
+    Entschädigung und für Z 3 vor dem 28. August 2026 gibt es keine Pflicht (`none`). -/
+example : mitteilungRechtzeitigNOe .privatwirtschaft ⟨2026, 9, 1⟩ ⟨2026, 9, 16⟩ .nein .offen = some .nein := by decide +kernel
+example : mitteilungRechtzeitigNOe .privatwirtschaft ⟨2026, 9, 1⟩ ⟨2026, 9, 15⟩ .nein .ja = some .ja := by decide +kernel
+example : mitteilungRechtzeitigNOe .privatwirtschaft ⟨2026, 9, 1⟩ ⟨2026, 9, 15⟩ .nein .offen = some .offen := by decide +kernel
+example : mitteilungRechtzeitigNOe .privatwirtschaft ⟨2026, 3, 1⟩ ⟨2026, 3, 2⟩ .nein .ja = some .offen := by decide +kernel
+example : mitteilungRechtzeitigNOe .privatwirtschaft ⟨2026, 9, 1⟩ ⟨2026, 10, 30⟩ .ja .ja = none := by decide +kernel
+example : mitteilungRechtzeitigNOe .rechnungshofRechtstraeger ⟨2026, 4, 1⟩ ⟨2026, 5, 1⟩ .nein .ja = none := by decide +kernel
 
 /-- Die Vollständigkeitserklärung für 2026 ist bis 1. März 2027 abzugeben (ein Montag); für 2025 gibt es keine Frist nach diesem Gesetz. -/
 example : vollstaendigkeitNOe 2026 = some (Ende.am (AVG.Fristen.tagNr 2027 3 1)) := by decide +kernel
 example : vollstaendigkeitNOe 2025 = none := by decide +kernel
 
-/-- Löschung sieben Jahre nach dem 1. Juni 2026: am 31. Mai 2033 noch nicht, am 1. Juni 2033 ja (ohne Ausnahme). -/
+/-- Löschung sieben Jahre nach dem 1. Juni 2026: am 31. Mai 2033 noch nicht, am 2. Juni 2033 ja (ohne Ausnahme). -/
 example : loeschungNachAbwicklung ⟨2026, 6, 1⟩ ⟨2033, 5, 31⟩ .nein = .nein := by decide +kernel
-example : loeschungNachAbwicklung ⟨2026, 6, 1⟩ ⟨2033, 6, 1⟩ .nein = .ja := by decide +kernel
-example : loeschungNachAbwicklung ⟨2026, 6, 1⟩ ⟨2033, 6, 1⟩ .ja = .nein := by decide +kernel
+example : loeschungNachAbwicklung ⟨2026, 6, 1⟩ ⟨2033, 6, 2⟩ .nein = .ja := by decide +kernel
+example : loeschungNachAbwicklung ⟨2026, 6, 1⟩ ⟨2033, 6, 2⟩ .ja = .nein := by decide +kernel
 
-/-- Höchstfrist nach § 18 Abs 2: am 1. Juni 2033 erreicht, am Tag davor nicht. -/
+/-- Höchstfrist nach § 18 Abs 2: am 2. Juni 2033 überschritten, am 31. Mai 2033 nicht. -/
 example : hoechstfristDaten ⟨2026, 6, 1⟩ ⟨2033, 5, 31⟩ = .nein := by decide +kernel
-example : hoechstfristDaten ⟨2026, 6, 1⟩ ⟨2033, 6, 1⟩ = .ja := by decide +kernel
+example : hoechstfristDaten ⟨2026, 6, 1⟩ ⟨2033, 6, 2⟩ = .ja := by decide +kernel
 
-/-- Protokolldaten, die am 1. Juni 2026 entstanden: am 31. Mai 2029 noch aufzubewahren, am 1. Juni 2029 nicht mehr (ohne Abweichung). -/
+/-- Protokolldaten, die am 1. Juni 2026 entstanden: am 31. Mai 2029 noch aufzubewahren, am 1. Juni 2029 `offen`, am 2. Juni 2029 nicht mehr (ohne Abweichung). -/
 example : protokollAufbewahrung ⟨2026, 6, 1⟩ ⟨2029, 5, 31⟩ .nein = .ja := by decide +kernel
-example : protokollAufbewahrung ⟨2026, 6, 1⟩ ⟨2029, 6, 1⟩ .nein = .nein := by decide +kernel
+example : protokollAufbewahrung ⟨2026, 6, 1⟩ ⟨2029, 6, 1⟩ .nein = .offen := by decide +kernel
+example : protokollAufbewahrung ⟨2026, 6, 1⟩ ⟨2029, 6, 2⟩ .nein = .nein := by decide +kernel
 example : protokollAufbewahrung ⟨2026, 6, 1⟩ ⟨2029, 5, 31⟩ .ja = .nein := by decide +kernel
 
-/-- Veröffentlichung am 1. Juni 2026: Löschung am 1. Juni 2029 fällig (nach Ablauf von drei Jahren). -/
-example : loeschungVeroeffentlichung ⟨2026, 6, 1⟩ ⟨2029, 6, 1⟩ = .ja := by decide +kernel
+/-- Veröffentlichung am 1. Juni 2026: Löschung am 2. Juni 2029 fällig (nach Ablauf von drei Jahren). -/
+example : loeschungVeroeffentlichung ⟨2026, 6, 1⟩ ⟨2029, 6, 2⟩ = .ja := by decide +kernel
 example : loeschungVeroeffentlichung ⟨2026, 6, 1⟩ ⟨2029, 5, 31⟩ = .nein := by decide +kernel
 
 end AustrianLawLean.NOeFTG.Fristen

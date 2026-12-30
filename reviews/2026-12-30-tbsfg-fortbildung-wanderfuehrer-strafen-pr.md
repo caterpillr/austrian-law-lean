@@ -80,3 +80,7 @@ geändert, nur der Kopf.
 | 2, 3 | Anwärter und Sportkletterlehrer ab 65: Eingabe `inSatz1`; für Berg- und Schiführer steht die Voraussetzung (§ 3) im Docstring. |
 | 4 bis 9 | Befundzeile, ausgewiesene Sätze, Modultabellen, Docstrings, „Nicht modelliert“ und ein Beispiel ergänzt. |
 | 10 | Eine Zeile auf der Seite Altersgrenzen. |
+
+## Nachprüfung der Korrekturen
+
+Ein weiterer unabhängiger Durchgang über die Korrekturen fand nur Lücken in Voraussetzungen, Docstrings und Übersichtstexten (ein Fall in Tirol: die Sportkletter-Funktionen setzen nun ausdrücklich eine befugnispflichtige Tätigkeit voraus). Sie sind nachgezogen.

@@ -57,7 +57,8 @@ namespace AustrianLawLean.StmkGemVerbOG
 open AustrianLawLean.Grundlagen AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung
 
 /-- Art des Verbandes: durch Vereinbarung oder durch Gesetz. Bei einem Verband durch Gesetz kommt es darauf an, ob das Materiengesetz
-selbst Kostenersätze und Beiträge regelt (§ 14). -/
+selbst Kostenersätze und Beiträge regelt (§ 14). `materiengesetzRegelt` bezieht sich auf die jeweils gestellte Frage (Kostentragung oder
+Beiträge); ein Materiengesetz kann nur eines von beiden regeln. -/
 inductive Verband where
   | vereinbarung
   | gesetz (materiengesetzRegelt : Bool)
@@ -83,12 +84,12 @@ theorem umlage_materiengesetz : umlageObergrenze (.gesetz true) 150000 50000 = n
 /-- § 8 Abs 2 Satz 2: Die Aufsichtsbehörde kann mit Bescheid die Kostentragung vorschreiben, über Antrag des Verbandsvorstandes und wenn
 eine Gemeinde mit der Vorauszahlung oder überhaupt mit der Entrichtung der Kosten mehr als drei Monate im Rückstand ist. `rueckstandSeit`
 ist die Fälligkeit des ältesten offenen Betrages (`none`: kein Rückstand). `ja` ist eine Befugnis, `nein` heißt: § 8 Abs 2 trägt keinen
-Bescheid (Lesart im Kopf). `none`: § 8 gilt für den Verband nicht.
+Bescheid (Lesart im Kopf). `none`: § 8 gilt für den Verband nicht oder `stichtag` liegt vor dem 1. November 1997.
 
 @key p8/abs2/satz2
 @nicht-modelliert p8/abs2/satz1: Satzung kann monatliche Vorauszahlungen vorsehen; die Funktion nimmt deren Fälligkeit als Eingabe -/
 def kostenBescheidDarf (v : Verband) (antragVorstand : Bool) (rueckstandSeit : Option Datum) (stichtag : Datum) : Option Wertung :=
-  if !par8Gilt v then none
+  if !par8Gilt v || !Datum.le ⟨1997, 11, 1⟩ stichtag then none
   else match rueckstandSeit with
     | none => some .nein
     | some f => some (if antragVorstand && !Datum.le stichtag (f.plusMonate 3) then .ja else .nein)

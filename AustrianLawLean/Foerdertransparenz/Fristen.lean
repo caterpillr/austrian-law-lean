@@ -26,9 +26,9 @@ Pflicht und das Inkrafttreten stehen in den Gesetzesmodulen (`NOeFTG.Fristen`, `
 * **Verschiebung offen.** Die Landesgesetze sagen nicht, ob ein Fristende auf einem Samstag, Sonntag, Feiertag, Karfreitag oder 24. Dezember
   auf den nächsten Werktag rückt. Rechnerisch wird beides gerechnet (`Ende.aus`): fällt das Ende auf einen freien Tag, ist es zwischen dem
   rechnerischen Tag und dem nächsten Werktag `offen`. Die Regel `avg33` zählt den Karfreitag immer als freien Tag.
-* **Zeitraum in Jahren.** Ein Zeitraum von `n` Jahren ab dem Tag `x` endet mit dem Tag vor dem Jahrestag (§ 32 Abs 2 AVG sinngemäß). Daher
-  beginnt ‚nach Ablauf von n Jahren‘ und ‚spätestens nach n Jahren‘ am Jahrestag, und ‚n Jahre lang aufzubewahren‘ reicht bis zum Tag vor dem
-  Jahrestag. Das ist eine Annahme; die Landesgesetze sagen es nicht.
+* **Zeitraum in Jahren.** Die Landesgesetze sagen nicht, ob der Jahrestag noch zum Zeitraum gehört, und auch nicht, ob ein freier Tag das Ende
+  verschiebt. Nach der Zählung des § 32 Abs 2 AVG liefe die Frist erst mit Ablauf des Jahrestags ab. Das Modell antwortet deshalb vor dem
+  Jahrestag und nach dem spätesten möglichen Ende sicher; vom Jahrestag bis zum nächsten Werktag (`jahresEnde`) ist es `offen`.
 * **Beginn der Frist** für Löschungen, die an die Beendigung oder Veröffentlichung anknüpfen, ist der genannte Tag. Für § 18 Abs 2 und 3 NÖ
   (Beginn nicht genannt) ist der Beginn Eingabe des Aufrufers.
 
@@ -38,8 +38,9 @@ Pflicht und das Inkrafttreten stehen in den Gesetzesmodulen (`NOeFTG.Fristen`, `
 * Die Unverzüglichkeit („unverzüglich oder, wenn dies unzumutbar ist“): Die Wertung nimmt die Eingabe `unverzueglich` auf, sie wird nicht
   gerechnet. Ohne sie bleibt jede Meldung innerhalb der 14 Tage `offen`.
 * Die Richtigstellung (NÖ § 12 Abs 3, Wien § 15 Abs 3: „bis zum Ablauf des Monats“): eine Monatsfrist, nicht gerechnet.
-* Die Ausnahmen des Meldesatzes (Entschädigungen; Daten, die nach § 23 Abs 1 Z 3 TDBG 2012 übermittelt werden; Rechnungshof-Kontrolle der
-  leistenden Stelle): je eine Eingabe, die der Aufrufer festlegt (`ausgenommen`, `kontrolle`).
+* Die Ausnahmen des Meldesatzes (Entschädigungen; Daten, die nach § 23 Abs 1 Z 3 TDBG 2012 übermittelt werden; Rechnungshof-Kontrolle) prüfen
+  die Gesetzesmodule, nicht dieses Modul. `mitteilungRechtzeitig` rechnet nur die Frist und setzt voraus, dass die Pflicht besteht und die
+  Meldung nicht vor dem Ereignis liegt.
 * Die frühere selektive Löschung (Wien § 17 Abs 4 Z 4) und die rechtliche Verpflichtung, die gegen das Löschen steht: beide gehen als eine
   Eingabe `ausnahme` ein; der Aufrufer fasst sie zusammen.
 
@@ -80,40 +81,41 @@ def mitteilungRechtzeitig (ereignis meldung : Datum) (unverzueglich : Wertung) :
 def vollstaendigkeitEnde (jahr : Nat) : Ende :=
   endeMitVerschiebung (AVG.Fristen.tagNr (jahr + 1) 3 1)
 
-/-- Ist die Löschung nach `n` Jahren ab `beendet` fällig? `ja`, wenn der Jahrestag erreicht ist (`heute` ist der Löschtag oder später) und keine
-    Ausnahme gilt; `nein`, wenn der Jahrestag noch nicht erreicht ist; bei einer offenen Ausnahme `offen`. Die Ausnahme ist eine rechtliche
-    Verpflichtung, die gegen das Löschen steht, oder eine frühere selektive Löschung, die schon erfolgte (zusammengefasst vom Aufrufer). -/
+/-- Das Ende eines Zeitraums von `n` Jahren ab `beginn`: frühestens der Jahrestag, spätestens der nächste Werktag, falls der Jahrestag auf
+    einen freien Tag fällt (`endeMitVerschiebung`). -/
+def jahresEnde (beginn : Datum) (n : Nat) : Ende :=
+  endeMitVerschiebung (Datum.plusJahre beginn n).toTag
+
+/-- Ist die Löschung nach `n` Jahren ab `beendet` fällig? `nein` vor dem Jahrestag; `ja` nach dem spätesten Ende, wenn keine Ausnahme gilt;
+    dazwischen `offen`. Die Ausnahme ist eine rechtliche Verpflichtung, die gegen das Löschen steht (zusammengefasst vom Aufrufer). -/
 def loeschpflichtFaellig (beendet heute : Datum) (n : Nat) (ausnahme : Wertung) : Wertung :=
-  if heute.toTag < (Datum.plusJahre beendet n).toTag then .nein
+  if heute.toTag < (jahresEnde beendet n).frueh then .nein
   else match ausnahme with
     | .ja => .nein
-    | .nein => .ja
+    | .nein => if (jahresEnde beendet n).spaet < heute.toTag then .ja else .offen
     | .offen => .offen
 
-/-- Höchstfrist ‚spätestens nach Ablauf von `n` Jahren‘: `ja` ab dem Jahrestag, wenn keine Ausnahme gilt; `nein` davor (die Höchstfrist ist
-    noch nicht erreicht); bei offener Ausnahme `offen`. Eine Löschung vor dem Ablauf ist damit nicht ausgeschlossen. -/
+/-- Höchstfrist ‚spätestens nach Ablauf von `n` Jahren‘: `nein` vor dem Jahrestag (noch nicht überschritten); `ja` nach dem spätesten Ende,
+    wenn keine Ausnahme gilt; dazwischen `offen`. Eine Löschung vor dem Ablauf ist damit nicht ausgeschlossen. -/
 def hoechstfristUeberschritten (beendet heute : Datum) (n : Nat) (ausnahme : Wertung) : Wertung :=
-  if (Datum.plusJahre beendet n).toTag ≤ heute.toTag then
-    (match ausnahme with
-      | .ja => .nein
-      | .nein => .ja
-      | .offen => .offen)
-  else .nein
+  loeschpflichtFaellig beendet heute n ausnahme
 
-/-- Aufbewahrungspflicht „drei Jahre lang“ (NÖ § 18 Abs 3, Protokolldaten): `ja`, solange der Jahrestag nicht erreicht ist, sonst `nein`.
-    Der Satz 3 („zulässigerweise früher gelöscht“) hebt die Pflicht auf, wenn `frueherLoeschbar` ja ist; bei `offen` bleibt die Frage offen,
-    solange der Jahrestag nicht erreicht ist. Der Halbsatz „länger aufbewahrt“ ist keine Ausnahme von der Aufbewahrungspflicht und fehlt hier. -/
+/-- Aufbewahrungspflicht „drei Jahre lang“ (NÖ § 18 Abs 3, Protokolldaten): `ja` vor dem Jahrestag, `nein` nach dem spätesten Ende,
+    dazwischen `offen`. Der Satz 3 („zulässigerweise früher gelöscht“) hebt die Pflicht auf, wenn `frueherLoeschbar` ja ist. Der Halbsatz
+    „länger aufbewahrt“ ist keine Ausnahme von der Aufbewahrungspflicht und fehlt hier. -/
 def aufbewahrungPflicht (gespeichert heute : Datum) (n : Nat) (frueherLoeschbar : Wertung) : Wertung :=
-  if (Datum.plusJahre gespeichert n).toTag ≤ heute.toTag then .nein
+  if (jahresEnde gespeichert n).spaet < heute.toTag then .nein
   else match frueherLoeschbar with
     | .ja => .nein
-    | .nein => .ja
+    | .nein => if heute.toTag < (jahresEnde gespeichert n).frueh then .ja else .offen
     | .offen => .offen
 
-/-- Höchstdauer einer Veröffentlichung „für eine Dauer von maximal zehn Jahren“ (Wien § 5 Abs 3): `ja`, solange der Jahrestag nicht erreicht ist;
-    `nein` ab dem Jahrestag (die Höchstdauer ist dann überschritten). -/
+/-- Höchstdauer einer Veröffentlichung „für eine Dauer von maximal zehn Jahren“ (Wien § 5 Abs 3): `ja` vor dem Jahrestag, `nein` nach dem
+    spätesten Ende, dazwischen `offen`. -/
 def hoechstdauerEingehalten (veroeffentlicht heute : Datum) (jahre : Nat) : Wertung :=
-  if (Datum.plusJahre veroeffentlicht jahre).toTag ≤ heute.toTag then .nein else .ja
+  if heute.toTag < (jahresEnde veroeffentlicht jahre).frueh then .ja
+  else if (jahresEnde veroeffentlicht jahre).spaet < heute.toTag then .nein
+  else .offen
 
 /-! ## Beispiele -/
 
@@ -136,19 +138,20 @@ example : vollstaendigkeitEnde 2026 = Ende.am (AVG.Fristen.tagNr 2027 3 1) := by
 /-- Für 2024 ist der 1. März 2025 ein Samstag: das Ende ist `offen` zwischen Samstag und Montag, 3. März. -/
 example : vollstaendigkeitEnde 2024 = Ende.offen (AVG.Fristen.tagNr 2025 3 1) (AVG.Fristen.tagNr 2025 3 3) := by decide +kernel
 
-/-- Löschung sieben Jahre nach dem 1. Juni 2026: am 31. Mai 2033 noch nicht, am 1. Juni 2033 fällig (keine Ausnahme). -/
+/-- Löschung sieben Jahre nach dem 1. Juni 2026 (Jahrestag: Mittwoch, 1. Juni 2033): davor nicht, am Jahrestag `offen`, danach fällig. -/
 example : loeschpflichtFaellig ⟨2026, 6, 1⟩ ⟨2033, 5, 31⟩ 7 .nein = .nein := by decide +kernel
-example : loeschpflichtFaellig ⟨2026, 6, 1⟩ ⟨2033, 6, 1⟩ 7 .nein = .ja := by decide +kernel
+example : loeschpflichtFaellig ⟨2026, 6, 1⟩ ⟨2033, 6, 1⟩ 7 .nein = .offen := by decide +kernel
+example : loeschpflichtFaellig ⟨2026, 6, 1⟩ ⟨2033, 6, 2⟩ 7 .nein = .ja := by decide +kernel
 
 /-- Mit einer offenen Ausnahme bleibt die Frage nach dem Jahrestag `offen`. -/
-example : loeschpflichtFaellig ⟨2026, 6, 1⟩ ⟨2033, 6, 1⟩ 7 .offen = .offen := by decide +kernel
+example : loeschpflichtFaellig ⟨2026, 6, 1⟩ ⟨2033, 6, 2⟩ 7 .offen = .offen := by decide +kernel
 
-/-- Höchstfrist: am Jahrestag ist sie erreicht, am Tag davor nicht. -/
-example : hoechstfristUeberschritten ⟨2026, 6, 1⟩ ⟨2033, 5, 31⟩ 7 .nein = .nein := by decide +kernel
-example : hoechstfristUeberschritten ⟨2026, 6, 1⟩ ⟨2033, 6, 1⟩ 7 .nein = .ja := by decide +kernel
+/-- Jahrestag am Wochenende: Der 5. Juni 2033 ist ein Sonntag, am Montag, 6. Juni, bleibt die Löschfrist deshalb `offen` (Pfingstmontag). -/
+example : loeschpflichtFaellig ⟨2026, 6, 5⟩ ⟨2033, 6, 6⟩ 7 .nein = .offen := by decide +kernel
 
-/-- Die Höchstdauer von zehn Jahren: am 31. Mai 2036 noch `ja`, am 1. Juni 2036 `nein`. -/
+/-- Die Höchstdauer von zehn Jahren (Jahrestag: Sonntag, 1. Juni 2036, Montag ist Pfingstmontag). -/
 example : hoechstdauerEingehalten ⟨2026, 6, 1⟩ ⟨2036, 5, 31⟩ 10 = .ja := by decide +kernel
-example : hoechstdauerEingehalten ⟨2026, 6, 1⟩ ⟨2036, 6, 1⟩ 10 = .nein := by decide +kernel
+example : hoechstdauerEingehalten ⟨2026, 6, 1⟩ ⟨2036, 6, 2⟩ 10 = .offen := by decide +kernel
+example : hoechstdauerEingehalten ⟨2026, 6, 1⟩ ⟨2036, 6, 4⟩ 10 = .nein := by decide +kernel
 
 end AustrianLawLean.Foerdertransparenz.Fristen

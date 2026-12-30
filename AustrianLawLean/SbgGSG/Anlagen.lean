@@ -41,7 +41,8 @@ Zu den §§ 3 bis 12 wurde nicht gezielt gesucht; die allgemeinen Abfragen stehe
 * § 4 Abs 2 bis 4 (Enteignung auf Antrag, Restflächen, Verfahren), § 5 (Entschädigung nach dem EisbEG): Ermessen und Bemessung.
 * § 6 Abs 1 (Duldung der Verwendung anfallender Baustoffe und der Ableitung von Oberflächenwässern durch die Eigentümer der in Anspruch
   genommenen Grundstücke) und Abs 3 (vorübergehende Inanspruchnahme gegen Entschädigung).
-* § 8 (Mitbenützung der Bringungsanlage durch andere auf Antrag): eigene Rechte mit Wertungen, nicht modelliert.
+* § 8 (Recht des Eigentümers des belasteten Grundstückes, die Bringungsanlage gegen Leistung eines Beitrages mitzubenützen, und Anspruch
+  des Eigentümers einer benützten Anlage auf einen Beitrag): eigene Rechte mit Wertungen, nicht modelliert.
 * § 12 Abs 1 Satz 1 (Pflicht zur Abänderung bei geänderten Verhältnissen auf Antrag).
 * § 10 (Felddienstbarkeiten): „können“, Ermessen.
 * § 11 Abs 1 und 2 (Aufsicht, Zutritt, Auskunft), Abs 3 Satz 1 (angemessene Frist zur Behebung).

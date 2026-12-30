@@ -35,10 +35,13 @@ Wortsuche im RIS am 30. Dezember 2026 (‚Fördertransparenzgesetz‘ bei Justiz
 
 * Ein Fristende auf einem freien Tag ist offen zwischen dem rechnerischen und dem nächsten Werktag (siehe
   `AustrianLawLean.Foerdertransparenz.Fristen`).
-* Zeiträume in Jahren enden am Tag vor dem Jahrestag; „nach … Jahren“ beginnt am Jahrestag (ebenda).
+* Zeiträume in Jahren: vom Jahrestag bis zum nächsten Werktag `offen` (ebenda).
 * Der Beginn der Zehn-Jahres-Frist des § 5 Abs 3 ist der Tag der Veröffentlichung.
 
 ## Nicht modelliert
+
+* Vorausgesetzt ist eine Förderung nach § 7; die Ausschlüsse des § 7 Abs 6 sind nicht geprüft, ebenso wenig die Ausnahme des § 4 Abs 4
+  von den Förderrichtlinien (`richtlinienPflicht`).
 
 * § 2 (Begriffe), § 6 (Auswertungen ohne Personenbezug), § 7 bis § 13 (Förderungsarten, Leistungsempfänger, leistungsdefinierende und
   leistende Stellen, Rechtsträger): Begriffe und Zuständigkeiten, keine Frist.
@@ -61,7 +64,7 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Fristende (Ende)
 open AustrianLawLean.Foerdertransparenz.Fristen
 
-/-- Inkrafttreten der Änderungen für die Meldung (§§ 14, 15, 17): LGBl. Nr. 53/2025, der Tag nach der Kundmachung (§ 19 Abs 1). -/
+/-- Inkrafttreten der heutigen Fassung der §§ 14, 15 und 17 (LGBl. Nr. 53/2025) nach den Angaben des RIS. -/
 def inKrafttreten : Datum := ⟨2025, 11, 19⟩
 
 /-- Beginn der Höchstdauer-Fassung des § 5 Abs 3 (LGBl. Nr. 39/2025). -/
@@ -78,10 +81,13 @@ def mitteilungPflicht (ereignis : Datum) (kontrolle ausgenommen : Wertung) : Wer
   | .ja, .nein => if ereignis.toTag < inKrafttreten.toTag then .offen else .ja
   | _, _ => .offen
 
-/-- Rechtzeitigkeit der Leistungsmitteilung nach § 15 Abs 1 (14 Tage; unverzüglich ist das Maß). Vor dem Inkrafttreten `offen`. -/
-def mitteilungRechtzeitigWien (ereignis meldung : Datum) (unverzueglich : Wertung) : Wertung :=
-  if ereignis.toTag < inKrafttreten.toTag then .offen
-  else mitteilungRechtzeitig ereignis meldung unverzueglich
+/-- Rechtzeitigkeit der Leistungsmitteilung nach § 15 Abs 1 (14 Tage). `none`: keine Pflicht (`mitteilungPflicht` ist `nein`); `offen`,
+    wenn die Pflicht offen ist; sonst `mitteilungRechtzeitig` des gemeinsamen Moduls. -/
+def mitteilungRechtzeitigWien (ereignis meldung : Datum) (kontrolle ausgenommen unverzueglich : Wertung) : Option Wertung :=
+  match mitteilungPflicht ereignis kontrolle ausgenommen with
+  | .nein => none
+  | .offen => some .offen
+  | .ja => some (mitteilungRechtzeitig ereignis meldung unverzueglich)
 
 /-- Vollständigkeitserklärung für das Kalenderjahr `jahr`: § 15 Abs 4 (Mitteilungen) und § 14 Abs 3 (Leistungsangebote), beide bis 1. März
     des Folgejahres. Für Jahre vor 2025 gibt es keine Frist nach der Fassung dieser Sätze: `none`. -/
@@ -115,22 +121,23 @@ example : mitteilungPflicht ⟨2025, 11, 19⟩ .nein .nein = .nein := by decide 
 example : mitteilungPflicht ⟨2025, 11, 19⟩ .ja .ja = .nein := by decide +kernel
 
 /-- Gewährung am Dienstag, 1. September 2026: am 16. September verspätet, am 15. September rechtzeitig, wenn unverzüglich. -/
-example : mitteilungRechtzeitigWien ⟨2026, 9, 1⟩ ⟨2026, 9, 16⟩ .offen = .nein := by decide +kernel
-example : mitteilungRechtzeitigWien ⟨2026, 9, 1⟩ ⟨2026, 9, 15⟩ .ja = .ja := by decide +kernel
-example : mitteilungRechtzeitigWien ⟨2025, 11, 18⟩ ⟨2025, 11, 25⟩ .ja = .offen := by decide +kernel
+example : mitteilungRechtzeitigWien ⟨2026, 9, 1⟩ ⟨2026, 9, 16⟩ .ja .nein .offen = some .nein := by decide +kernel
+example : mitteilungRechtzeitigWien ⟨2026, 9, 1⟩ ⟨2026, 9, 15⟩ .ja .nein .ja = some .ja := by decide +kernel
+example : mitteilungRechtzeitigWien ⟨2025, 11, 18⟩ ⟨2025, 11, 25⟩ .ja .nein .ja = some .offen := by decide +kernel
+example : mitteilungRechtzeitigWien ⟨2026, 9, 1⟩ ⟨2026, 10, 30⟩ .nein .nein .ja = none := by decide +kernel
 
 /-- Die Vollständigkeitserklärung für 2026 ist bis 1. März 2027 (ein Montag) abzugeben; für 2024 gibt es keine Frist nach diesen Sätzen. -/
 example : vollstaendigkeitWien 2026 = some (Ende.am (AVG.Fristen.tagNr 2027 3 1)) := by decide +kernel
 example : vollstaendigkeitWien 2024 = none := by decide +kernel
 
-/-- Löschung spätestens zehn Jahre nach dem 1. Juni 2026: am 31. Mai 2036 noch nicht erreicht, am 1. Juni 2036 erreicht (ohne Ausnahme). -/
+/-- Löschung spätestens zehn Jahre nach dem 1. Juni 2026: am 31. Mai 2036 noch nicht erreicht, am 4. Juni 2036 überschritten (ohne Ausnahme). -/
 example : hoechstfristDaten ⟨2026, 6, 1⟩ ⟨2036, 5, 31⟩ .nein = .nein := by decide +kernel
-example : hoechstfristDaten ⟨2026, 6, 1⟩ ⟨2036, 6, 1⟩ .nein = .ja := by decide +kernel
-example : hoechstfristDaten ⟨2026, 6, 1⟩ ⟨2036, 6, 1⟩ .ja = .nein := by decide +kernel
+example : hoechstfristDaten ⟨2026, 6, 1⟩ ⟨2036, 6, 4⟩ .nein = .ja := by decide +kernel
+example : hoechstfristDaten ⟨2026, 6, 1⟩ ⟨2036, 6, 4⟩ .ja = .nein := by decide +kernel
 
-/-- Die Veröffentlichung am 1. Juni 2026 darf höchstens bis zum 31. Mai 2036 dauern; für eine Veröffentlichung vor dem 1. September 2025 `offen`. -/
+/-- Die Veröffentlichung am 1. Juni 2026 steht am 31. Mai 2036 noch zulässig, am 4. Juni 2036 nicht mehr; für eine Veröffentlichung vor dem 1. September 2025 `offen`. -/
 example : veroeffentlichungHoechstdauer ⟨2026, 6, 1⟩ ⟨2036, 5, 31⟩ = .ja := by decide +kernel
-example : veroeffentlichungHoechstdauer ⟨2026, 6, 1⟩ ⟨2036, 6, 1⟩ = .nein := by decide +kernel
+example : veroeffentlichungHoechstdauer ⟨2026, 6, 1⟩ ⟨2036, 6, 4⟩ = .nein := by decide +kernel
 example : veroeffentlichungHoechstdauer ⟨2025, 8, 1⟩ ⟨2026, 1, 1⟩ = .offen := by decide +kernel
 
 /-- Ein Förderprogramm, das am 18. November 2025 beschlossen wurde, ist `offen`; eines vom 19. November 2025 an fällt unter § 4. -/

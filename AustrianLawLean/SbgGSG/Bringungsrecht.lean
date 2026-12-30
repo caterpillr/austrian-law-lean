@@ -9,7 +9,7 @@ import AustrianLawLean.VStG.Verjaehrung
 
 Keine Rechtsauskunft. Siehe README.
 
-Modellierte Stellen: § 2 Abs 1 lit a, 2, 5, 7, 8 und 9 (Einräumungspflicht, Dauer, Parteienübereinkommen), § 2 Abs 10 Satz 3 (Frist für den Entschädigungsanspruch), § 14 Abs 4 Satz 3
+Modellierte Stellen: § 2 Abs 1 lit a, 2, 4, 5, 7, 8 und 9 (Einräumungspflicht, Dauer, Parteienübereinkommen), § 2 Abs 10 Satz 3 (Frist für den Entschädigungsanspruch), § 14 Abs 4 Satz 3
 (Frist für den Antrag auf Beitrag bei Einbeziehung), § 16 Abs 2 (zwei Wochen für Zahlung und Einspruch, Fälligkeit), § 22 Abs 1
 (Strafrahmen) mit der Verjährung nach § 31 VStG, § 24 Abs 2 (Altverfahren vor der Novelle). Bringungsanlagen (§§ 3, 4, 6, 7, 9,
 11, 12) stehen in `AustrianLawLean.SbgGSG.Anlagen`, Gemeinschaft und Beiträge (§§ 13 bis 16, 20) in `AustrianLawLean.SbgGSG.Gemeinschaft`.
@@ -69,7 +69,7 @@ Rechtsprechung zu § 13 Abs 3 und § 20 Abs 3 steht in `AustrianLawLean.SbgGSG.G
 ## Nicht modelliert
 
 * § 1 (Begriff und Inhalt), § 2 Abs 1 lit b (Begründung durch Übereinkommen ohne Genehmigungsfragen), Abs 3 (Katalog der öffentlichen
-  Interessen), Abs 4 (mitentschiedene Rodungs- und Wasserbewilligungen), Abs 6 (Festsetzung von Art, Inhalt und Umfang: Wertung),
+  Interessen), Abs 4 (Voraussetzungen der mitentschiedenen Rodungs- und Wasserbewilligungen selbst; ob sie gesichert sind, ist Eingabe), Abs 6 (Festsetzung von Art, Inhalt und Umfang: Wertung),
   Abs 10 Satz 1 und 2 (Wer Entschädigung bekommt; Höhe unter sinngemäßer Anwendung des § 5), Abs 11 (Parteien).
 * §§ 5, 8, 10, 17 bis 19 und 21: Bemessung, Ermessen, Verfahren und Zuständigkeit (Näheres in den anderen beiden Modulen).
 * § 14 Abs 4 Satz 1 und 2 sind in `AustrianLawLean.SbgGSG.Gemeinschaft` (Beitrag), Satz 3 hier.
@@ -270,7 +270,7 @@ theorem beispiel_dreijahresfrist_vorfassung :
 /-! ## § 16 Abs 2: Zahlung, Einspruch und Fälligkeit -/
 
 /-- Die zweiwöchige Frist des § 16 Abs 2 ab dem Zugang der Rechnung `zugang` (vorausgesetzt ist eine Rechnung mit der Aufforderung zu zahlen
-    oder Einspruch zu erheben; Lesart: der Tag des Zugangs zählt nicht mit; der Einspruch ist schriftlich beim Obmann zu erheben, `geltendAm`
+    oder Einspruch zu erheben; Lesart: der Tag des Zugangs zählt nicht mit; seit dem 1. Dezember 2014 ist der Einspruch schriftlich beim Obmann oder bei der Obfrau zu erheben; `geltendAm`
     ist der Tag des Einlangens bzw. der Zahlung); gleich für die
     Zahlung und für den Einspruch. Ob ein Samstag, Sonntag oder Feiertag das Ende verschiebt, sagt der Text nicht: offen. -/
 def zweiWochenFrist (zugang geltendAm : Datum) : Wertung :=
@@ -341,7 +341,7 @@ inductive Strafbarkeit where
   | offen
   deriving DecidableEq, Repr
 
-/-- Der Strafrahmen des § 22 Abs 1. `tat`: der Tatbestand des § 22 Abs 1 ist erfüllt (Tatfrage: bei Z 1 entgegen dem Gesetz, einer Verordnung oder einem Bescheid; bei Z 2 und 3 die Handlung); `gerichtlich`: ein gerichtlich zu ahndender
+/-- Der Strafrahmen des § 22 Abs 1. `tat`: der Tatbestand des § 22 Abs 1 ist erfüllt (Tatfrage: bei Z 1 entgegen dem Gesetz, seit dem 1. Dezember 2014 auch entgegen einer Verordnung oder einem Bescheid; bei Z 2 und 3 die Handlung); `gerichtlich`: ein gerichtlich zu ahndender
     Tatbestand (Rechtsfrage, als Eingabe). `stichtag` ist der Tattag. Ab dem 1. Dezember 2014: Z 1 bis 3.000 € (300 000 Cent), Z 2 und 3 bis
     1.000 € (100 000 Cent), Ersatzfreiheitsstrafe bis zu einer Woche (sieben Tage). Vom 1. Jänner 2002 bis 30. November 2014: Z 1 bis 2.200 € oder
     Arrest bis zu drei Wochen, Z 2 und 3 bis 730 € oder Arrest bis zu einer Woche; die Z 1 erfasste damals nur Verstöße gegen das Gesetz, nicht gegen

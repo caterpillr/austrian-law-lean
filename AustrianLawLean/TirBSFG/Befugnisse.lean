@@ -267,7 +267,8 @@ def bergfuehrerAnwaerter (stichtag absolviert : Datum) (auchBergwanderfuehrer un
 
 /-- § 25d Abs 1: Sportkletterlehreranwärter: 18 Jahre, entscheidungsfähig, körperlich und fachlich geeignet, unmittelbare
 Leitung und Aufsicht eines Berg- und Schiführers oder Sportkletterlehrers. `inSatz1`: die Tätigkeit fällt unter § 25a Abs 1 Satz 1
-(nur diese erlaubt § 25d Abs 1). -/
+(nur diese erlaubt § 25d Abs 1). Vorausgesetzt ist, dass die Tätigkeit eine Befugnis braucht (`befugnisNachAbs5Noetig` ist nicht
+`some false`, § 25a Abs 5). -/
 def sportkletterAnwaerter (stichtag geburtstag : Datum) (entscheidungsfaehig geeignet : Wertung)
     (inSatz1 unterAufsicht : Bool) : Schranke :=
   if stichtag.lt sportAb then .nichtGeregelt
@@ -301,7 +302,7 @@ theorem sport_anwaerter_alter :
 /-! ## §§ 13 Abs 4 und 25j Abs 4: ab 65 ohne Fortbildung; Berg- und Schiführer als Bergwanderführer -/
 
 /-- § 13 Abs 4: Was darf ein Berg- und Schiführer ab dem vollendeten 65. Lebensjahr, der nicht mehr an Fortbildungen teilnimmt?
-Ohne diese Lage sagt die Bestimmung nichts (`nichtAusgeschlossen`). Vorausgesetzt ist eine Tätigkeit des § 3. -/
+Ohne diese Lage sagt die Bestimmung nichts (`nichtAusgeschlossen`). Vorausgesetzt ist eine Tätigkeit des § 3 Abs 1 oder 2. -/
 def bergfuehrerAb65 (stichtag geburtstag : Datum) (nimmtNichtMehrTeil auchBergwanderfuehrer unterAufsicht : Bool) : Schranke :=
   if stichtag.lt sportAb then .nichtGeregelt
   else if !(decide (65 ≤ Datum.lebensalter geburtstag stichtag) && nimmtNichtMehrTeil) then .nichtAusgeschlossen
@@ -309,7 +310,7 @@ def bergfuehrerAb65 (stichtag geburtstag : Datum) (nimmtNichtMehrTeil auchBergwa
   else .ausgeschlossen
 
 /-- § 25j Abs 4: Sportkletterlehrer ab 65 ohne Fortbildung sind nur noch wie Anwärter befugt (§ 25d Abs 1), also unter
-unmittelbarer Leitung und Aufsicht. -/
+unmittelbarer Leitung und Aufsicht. Vorausgesetzt ist, dass die Tätigkeit eine Befugnis braucht (§ 25a Abs 5). -/
 def sportkletterlehrerAb65 (stichtag geburtstag : Datum) (nimmtNichtMehrTeil inSatz1 unterAufsicht : Bool) : Schranke :=
   if stichtag.lt sportAb then .nichtGeregelt
   else if !(decide (65 ≤ Datum.lebensalter geburtstag stichtag) && nimmtNichtMehrTeil) then .nichtAusgeschlossen

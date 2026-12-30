@@ -100,3 +100,7 @@ Werte an Beispielen; keiner wird als Befund ausgegeben.
 | B5 bis B7 | Rechtsprechung (VwGH 2009/07/0089 und 2009/07/0206), § 1 Satz 2 und „Nicht modelliert“ (§ 15 Abs 2 bis 4) ergänzt. |
 | B8, B9 | `beitragImRahmen` statt `beitragZulaessig`; `vorstandZahlZulaessig` statt der Mindestzahl. |
 | Klasse 3 | Docstrings und Fragen berichtigt. Unverändert: nicht aufgehende Anteile bleiben `none` (keine Rundungsregel); die Monatsfrist rechnet weiter mit dem Datum-Modul. |
+
+## Nachprüfung der Korrekturen
+
+Ein weiterer unabhängiger Durchgang über die Korrekturen fand nur Lücken in Voraussetzungen, Docstrings und Übersichtstexten (ein Fall in Tirol: die Sportkletter-Funktionen setzen nun ausdrücklich eine befugnispflichtige Tätigkeit voraus). Sie sind nachgezogen.

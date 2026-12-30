@@ -87,3 +87,7 @@ Behebung: Abschnitt streichen oder auf die offene Verschiebung beschränken und 
 | 2-1 | `faelligkeit` hat die Eingabe `einspruchErhoben`; Form und Einlangen im Docstring. |
 | 2-2 bis 2-5 | Frage eingeschränkt, „Nicht modelliert“ ergänzt, Bewilligungen nach § 2 Abs 4 in einer Eingabe, „Befunde“ auf den belegten Punkt gekürzt. |
 | 3-1 bis 3-6 | Docstrings ergänzt, bloße Wiedergaben ausgewiesen; die Lesart zu § 4 Abs 1 Satz 2 ist benannt. |
+
+## Nachprüfung der Korrekturen
+
+Ein weiterer unabhängiger Durchgang über die Korrekturen fand nur Lücken in Voraussetzungen, Docstrings und Übersichtstexten (ein Fall in Tirol: die Sportkletter-Funktionen setzen nun ausdrücklich eine befugnispflichtige Tätigkeit voraus). Sie sind nachgezogen.
