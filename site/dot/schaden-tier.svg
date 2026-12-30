@@ -131,24 +131,25 @@
 <!-- halter&#45;ja -->
 <g id="node7" class="node">
 <title>halter&#45;ja</title>
-<g id="a_node7"><a xlink:href="docs/AustrianLawLean/ABGB/HaftungDritte.html#AustrianLawLean.ABGB.HaftungDritte.haftungTier" xlink:title="Der Halter haftet, auch ohne Verschulden. Seine Privathaftpflicht oder Tierhalterversicherung melden. Mitschuld kürzt nur.">
-<path fill="#d0d0d0" stroke="black" d="M505.31,-113.25C505.31,-113.25 382.06,-113.25 382.06,-113.25 376.06,-113.25 370.06,-107.25 370.06,-101.25 370.06,-101.25 370.06,-22.75 370.06,-22.75 370.06,-16.75 376.06,-10.75 382.06,-10.75 382.06,-10.75 505.31,-10.75 505.31,-10.75 511.31,-10.75 517.31,-16.75 517.31,-22.75 517.31,-22.75 517.31,-101.25 517.31,-101.25 517.31,-107.25 511.31,-113.25 505.31,-113.25"/>
-<path fill="none" stroke="black" d="M509.31,-117.25C509.31,-117.25 378.06,-117.25 378.06,-117.25 372.06,-117.25 366.06,-111.25 366.06,-105.25 366.06,-105.25 366.06,-18.75 366.06,-18.75 366.06,-12.75 372.06,-6.75 378.06,-6.75 378.06,-6.75 509.31,-6.75 509.31,-6.75 515.31,-6.75 521.31,-12.75 521.31,-18.75 521.31,-18.75 521.31,-105.25 521.31,-105.25 521.31,-111.25 515.31,-117.25 509.31,-117.25"/>
-<text xml:space="preserve" text-anchor="middle" x="443.69" y="-98.8" font-family="Helvetica,sans-Serif" font-size="11.00">Der Halter haftet,</text>
-<text xml:space="preserve" text-anchor="middle" x="443.69" y="-85.3" font-family="Helvetica,sans-Serif" font-size="11.00">auch ohne Verschulden.</text>
-<text xml:space="preserve" text-anchor="middle" x="443.69" y="-71.8" font-family="Helvetica,sans-Serif" font-size="11.00">Seine</text>
-<text xml:space="preserve" text-anchor="middle" x="443.69" y="-58.3" font-family="Helvetica,sans-Serif" font-size="11.00">Privathaftpflicht oder</text>
-<text xml:space="preserve" text-anchor="middle" x="443.69" y="-44.8" font-family="Helvetica,sans-Serif" font-size="11.00">Tierhalterversicherung</text>
-<text xml:space="preserve" text-anchor="middle" x="443.69" y="-31.3" font-family="Helvetica,sans-Serif" font-size="11.00">melden. Mitschuld</text>
-<text xml:space="preserve" text-anchor="middle" x="443.69" y="-17.8" font-family="Helvetica,sans-Serif" font-size="11.00">kürzt nur.</text>
+<g id="a_node7"><a xlink:href="docs/AustrianLawLean/ABGB/HaftungDritte.html#AustrianLawLean.ABGB.HaftungDritte.haftungTier" xlink:title="Der Halter haftet, weil er die Verwahrung nicht beweist. Melden Sie den Fall seiner Haftpflicht&#45; oder Tierhalter&#45; versicherung. Mitschuld kürzt nur.">
+<path fill="#d0d0d0" stroke="black" d="M505.31,-120C505.31,-120 382.06,-120 382.06,-120 376.06,-120 370.06,-114 370.06,-108 370.06,-108 370.06,-16 370.06,-16 370.06,-10 376.06,-4 382.06,-4 382.06,-4 505.31,-4 505.31,-4 511.31,-4 517.31,-10 517.31,-16 517.31,-16 517.31,-108 517.31,-108 517.31,-114 511.31,-120 505.31,-120"/>
+<path fill="none" stroke="black" d="M509.31,-124C509.31,-124 378.06,-124 378.06,-124 372.06,-124 366.06,-118 366.06,-112 366.06,-112 366.06,-12 366.06,-12 366.06,-6 372.06,0 378.06,0 378.06,0 509.31,0 509.31,0 515.31,0 521.31,-6 521.31,-12 521.31,-12 521.31,-112 521.31,-112 521.31,-118 515.31,-124 509.31,-124"/>
+<text xml:space="preserve" text-anchor="middle" x="443.69" y="-105.55" font-family="Helvetica,sans-Serif" font-size="11.00">Der Halter haftet, weil</text>
+<text xml:space="preserve" text-anchor="middle" x="443.69" y="-92.05" font-family="Helvetica,sans-Serif" font-size="11.00">er die Verwahrung</text>
+<text xml:space="preserve" text-anchor="middle" x="443.69" y="-78.55" font-family="Helvetica,sans-Serif" font-size="11.00">nicht beweist. Melden</text>
+<text xml:space="preserve" text-anchor="middle" x="443.69" y="-65.05" font-family="Helvetica,sans-Serif" font-size="11.00">Sie den Fall seiner</text>
+<text xml:space="preserve" text-anchor="middle" x="443.69" y="-51.55" font-family="Helvetica,sans-Serif" font-size="11.00">Haftpflicht&#45; oder</text>
+<text xml:space="preserve" text-anchor="middle" x="443.69" y="-38.05" font-family="Helvetica,sans-Serif" font-size="11.00">Tierhalter&#45;</text>
+<text xml:space="preserve" text-anchor="middle" x="443.69" y="-24.55" font-family="Helvetica,sans-Serif" font-size="11.00">versicherung. Mitschuld</text>
+<text xml:space="preserve" text-anchor="middle" x="443.69" y="-11.05" font-family="Helvetica,sans-Serif" font-size="11.00">kürzt nur.</text>
 </a>
 </g>
 </g>
 <!-- stand&#45;&gt;halter&#45;ja -->
 <g id="edge5" class="edge">
 <title>stand&#45;&gt;halter&#45;ja</title>
-<path fill="none" stroke="black" d="M355.15,-172.36C367.13,-157.56 380.1,-141.54 392.32,-126.44"/>
-<polygon fill="black" stroke="black" points="394.89,-128.83 398.47,-118.86 389.45,-124.43 394.89,-128.83"/>
+<path fill="none" stroke="black" d="M355.15,-172.36C365.31,-159.81 376.18,-146.38 386.7,-133.39"/>
+<polygon fill="black" stroke="black" points="389.39,-135.63 392.96,-125.65 383.95,-131.22 389.39,-135.63"/>
 <text xml:space="preserve" text-anchor="middle" x="386.69" y="-145.25" font-family="Helvetica,sans-Serif" font-size="10.00">nein</text>
 </g>
 <!-- halter&#45;offen -->
@@ -185,8 +186,8 @@
 <!-- beweis&#45;&gt;halter&#45;ja -->
 <g id="edge9" class="edge">
 <title>beweis&#45;&gt;halter&#45;ja</title>
-<path fill="none" stroke="black" d="M183.88,-199.58C204.4,-180.16 233.5,-156.01 263.69,-142 301.88,-124.28 317.93,-140.45 356.69,-124 357.65,-123.59 358.62,-123.17 359.58,-122.74"/>
-<polygon fill="black" stroke="black" points="361.08,-125.9 368.53,-118.37 358.01,-119.61 361.08,-125.9"/>
+<path fill="none" stroke="black" d="M183.88,-199.58C204.4,-180.16 233.5,-156.01 263.69,-142 298.89,-125.66 315.29,-138.13 354.97,-124.08"/>
+<polygon fill="black" stroke="black" points="356.16,-127.37 364.18,-120.45 353.59,-120.86 356.16,-127.37"/>
 <text xml:space="preserve" text-anchor="middle" x="274.19" y="-145.25" font-family="Helvetica,sans-Serif" font-size="10.00">nein</text>
 </g>
 <!-- beweis&#45;&gt;halter&#45;offen -->

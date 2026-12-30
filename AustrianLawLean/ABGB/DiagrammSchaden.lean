@@ -236,7 +236,7 @@ def tierBaum : Baum LageT BlattT :=
 def BlattT.kasten : BlattT → Kasten
   | .taeter => ⟨"taeter", "Diese Person haftet,\nauch wenn sie das Tier\nnicht hält. Auch den\nHalter können Sie\nbelangen, wenn er die\nVerwahrung nicht\nbeweist.", .ende, "NOR40216683", lH `haftungTier⟩
   | .halterNein => ⟨"halter-nein", "Der Halter des Tieres\nhaftet so nicht. Seine\nBeweise prüfen, Zeugen\nsuchen. Andere\nSchuldige bleiben\n(Bild 2).", .ende, "NOR40216683", lH `haftungTier⟩
-  | .halter => ⟨"halter-ja", "Der Halter haftet,\nauch ohne Verschulden.\nSeine\nPrivathaftpflicht oder\nTierhalterversicherung\nmelden. Mitschuld\nkürzt nur.", .ende, "NOR40216683", lH `haftungTier⟩
+  | .halter => ⟨"halter-ja", "Der Halter haftet, weil\ner die Verwahrung\nnicht beweist. Melden\nSie den Fall seiner\nHaftpflicht- oder\nTierhalter-\nversicherung. Mitschuld\nkürzt nur.", .ende, "NOR40216683", lH `haftungTier⟩
   | .halterOffen => ⟨"halter-offen", "Offen: Anspruch beim\nHalter und seiner\nVersicherung anmelden.\nDer Halter muss die\nVerwahrung beweisen.\nZeugen suchen, nichts\nabfinden lassen,\nberaten.", .ende, "NOR40216683", lH `haftungTier⟩
 
 def tierDiagramm : Diagramm :=

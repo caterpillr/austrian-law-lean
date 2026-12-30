@@ -118,7 +118,7 @@ def fachverbandBaum : Baum LageF BlattF :=
     (.blatt .ausland)
 
 def BlattF.kasten : BlattF → Kasten
-  | .ausland => ⟨"f-ausland", "Wohnen Sie in\nÖsterreich und\nantwortet der\nVersicherer nicht\nbinnen 3 Monaten\nbegründet, hilft die\nEntschädigungsstelle.\nBeraten.", .ende, "NOR40256436", lF `sachersatzCent⟩
+  | .ausland => ⟨"f-ausland", "Offen: Für Unfälle im\nAusland gibt es eigene\nStellen\n(Entschädigungs-\nstelle). Fristen dort\nbeachten und beraten.", .ende, "NOR40256436", lF `sachersatzCent⟩
   | .fluchtSach => ⟨"f-sach", "Der Fachverband\nzahlt den\nPersonenschaden,\nSachschäden nur über\n220 €.\nPersonenschäden\nsofort der Polizei\nmelden.", .ende, "NOR40256436", lF `selbstbehaltCent⟩
   | .fluchtOhneSach => ⟨"f-nosach", "Der Fachverband\nzahlt den\nPersonenschaden,\nSachschäden hier\nnicht.\nPersonenschäden\nsofort der Polizei\nmelden.", .ende, "NOR40256436", lF `sachersatzCent⟩
   | .ohneVertrag => ⟨"f-ohne", "Der Fachverband\nzahlt wie eine\nVersicherung. Nicht,\nwenn Sie mitfuhren\nund das wussten.\nPolizei melden.", .ende, "NOR40256436", lF `sachersatzCent⟩
