@@ -52,3 +52,7 @@ Gate, Vollbau, Link-Prüfung; Rechtsprechung zu § 823 und zu § 817; was BGBl. 
 Alle Änderungen der Nacharbeit gelesen. Am Normtext verglichen: § 798, § 810 Abs 5, § 814, § 817, § 823, § 824 Abs 3, § 500 und § 502 Abs 5. Die Werte, die Halbierung im ersten Jahr, die Zählung der Sonderpensionen und die Fristen stimmen. Geändert wurde nichts mehr.
 
 Nicht nachgelesen: § 4a APG, §§ 775, 783, 790, 807, 815, die Einträge der Anlage 1 und RS0084346.
+
+## Gate
+
+Volles Gate am 30. Dezember 2026 auf `db795cdcd`: alle Spalten 0, auch die Negativkontrollen (gelaufen und grün).
