@@ -24,7 +24,7 @@ Der ORF-Beitrag fällt je Adresse an, egal ob jemand fernsieht. Mit wenig Einkom
 * **Für den Haushalt.** Den Antrag kann jede Person stellen, die selbst den Beitrag schuldet (ab 18 und dort gemeldet) und den Grund hat. Die Befreiung gilt dann für alle im gemeinsamen Haushalt. Wann sie beginnt, sagt das Gesetz nicht. Sie endet, wenn der Hauptwohnsitz abgemeldet wird: nach einem Umzug neu beantragen.
 * **Betriebe.** Im Gründungsjahr ist der Beitrag rückwirkend für das ganze Jahr zu zahlen, außer für dieses Jahr gilt eine Befreiung von der Kommunalsteuer nach § 8 Z 2 KommStG.
 * **Mehrere Personen.** Der Richtsatz für Paare und Familien ist höher. Welcher genau gilt, sagt das Gesetz nicht.
-* **Landesabgaben.** In manchen Ländern wird mit dem Beitrag eine Landesabgabe eingehoben. Deren Höhe und Befreiung stehen hier nicht.
+* **Landesabgaben.** In vier Ländern zahlt man zum Beitrag eine Landesabgabe dazu. Wie viel, steht unter [Landesabgaben](landesabgaben.md); die Befreiung davon steht hier nicht.
 * **Alte Befreiungen** von der Rundfunkgebühr gelten weiter. Die frühere Fernmeldegebührenordnung betrifft nur noch laufende alte Verfahren.
 * **Verjährung.** Forderungen verjähren nach drei Jahren.
 * **Ab 2028** ändern sich die Regeln zum Wohnaufwand und zu Betrieben je Gemeinde.

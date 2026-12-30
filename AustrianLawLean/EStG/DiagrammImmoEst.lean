@@ -74,7 +74,7 @@ structure Lage where
   eingriff : Wertung
   wohnhaus : Wertung
   fuenfVonZehn : Wertung
-  /-- ja: selbst gekauft oder gebaut und seither mindestens zwei Jahre durchgehend Hauptwohnsitz; offen: geerbt oder geschenkt. -/
+  /-- ja: selbst gekauft oder gebaut und seither mindestens zwei Jahre durchgehend Hauptwohnsitz; offen: geerbt, geschenkt oder unklar. -/
   seitAnschaffung : Wertung
   /-- Fünf-Jahres-Befreiung: schon ausgezogen oder beim oder bald nach dem Verkauf. -/
   aufgegeben : Wertung
@@ -151,7 +151,7 @@ def hausBaum : Baum Lage Blatt :=
         (weiche "wohnhaus" "Haus mit höchstens zwei Wohnungen oder\nEigentumswohnung, zu mindestens\nzwei Dritteln zum Wohnen genutzt?" "ja" "nein" "unklar" Lage.wohnhaus nor30 urlWohnsitz
           (weiche "fuenf" "Hatten Sie selbst dort in den letzten\n10 Jahren mindestens 5 Jahre am Stück\nIhren Hauptwohnsitz (eigene Wohnjahre)?" "ja" "nein" "unklar" Lage.fuenfVonZehn nor30 urlWohnsitz
             aufgebenFrage
-            (weiche "seit" "Selbst gekauft oder gebaut und gleich\nab da mindestens 2 Jahre am Stück\ndort Ihr Hauptwohnsitz?" "ja" "nein" "geerbt oder\ngeschenkt" Lage.seitAnschaffung nor30 urlWohnsitz
+            (weiche "seit" "Selbst gekauft oder gebaut und gleich\nab da mindestens 2 Jahre am Stück\ndort Ihr Hauptwohnsitz?" "ja" "nein" "geerbt,\ngeschenkt\noder unklar" Lage.seitAnschaffung nor30 urlWohnsitz
               auszugFrage herstellerFrage (.blatt .geerbt))
             (.blatt .offen))
           herstellerFrage (.blatt .gebaeudeOffen))
@@ -192,7 +192,7 @@ def Blatt.text : Blatt → String
   | .fruehAus => "Offen: Schon vorher\nausgezogen. Frei nur,\nwenn der Verkauf in\nangemessener Frist\ngefolgt ist. Beratung\nfragen. Sonst Steuer\nrechnen (Bild 3, 4)."
   | .steuer => "Steuerpflichtig:\nkeine Befreiung\npasst. Weiter mit\nBild 3 (wie viel)\nund 4 (wer zahlt)."
   | .gebaeudeOffen => "Offen: Wohnungen und\nWohnanteil zählen.\nOhne Klarheit mit\nSteuer rechnen. Selbst\nneu gebaute Gebäude\nsind frei, soweit nicht\nvermietet."
-  | .geerbt => "Offen: Für Erben\nzählen nach der Praxis\nnur eigene 5 Wohnjahre.\nOb 2 Jahre seit dem\nErbfall genügen, ist\nstrittig. Beratung\nfragen. Sonst Steuer\nrechnen (Bild 3, 4)."
+  | .geerbt => "Offen: Für Erben\nzählen nach der Praxis\nnur eigene 5 Wohnjahre.\nOb 2 Jahre seit dem\nErbfall genügen, ist\nstrittig. Wohnzeit\nunklar: Meldezettel\nholen. Beratung fragen. Sonst Steuer\nrechnen (Bild 3, 4)."
   | .offen => "Offen: Meldezettel,\nKauf- und Bauunterlagen\nsammeln, nachfragen.\nVorsichtshalber mit\nSteuer rechnen\n(Bild 3 und 4)."
   | .neu => "Gewinn: Erlös minus\nKaufpreis, Bau- und\nSanierungskosten,\nMeldekosten, plus\nAbschreibung.\nDavon 30 %. Ab 2025\numgewidmet: 30 %\nZuschlag auf den\nGrundgewinn."
   | .altBis26 => "Bis 2026: Gewinn\npauschal 14 %,\nSteuer 4,2 %\nvom Erlös. Auf\nAntrag echter\nGewinn."

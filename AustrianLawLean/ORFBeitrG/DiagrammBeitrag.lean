@@ -111,7 +111,7 @@ def Blatt.text : Blatt → String
   | .keineAdresse => "Keine private\nPflicht für diese\nAdresse (Neben-\nwohnsitz zählt\nnicht)."
   | .betriebDeckt => "Keine private\nPflicht: Der\nBetrieb zahlt\noder ist befreit."
   | .sonderfall => "Offen: Dann kann\nkeine Pflicht\nbestehen. Beim\nORF-Service\nklären."
-  | .zahlen => "Ja: 15,30 Euro\nmonatlich (183,60\nim Jahr), einmal\nje Adresse; alle\nhaften. Ab dem\nMonat nach der\nAnmeldung. Sofort\nmelden."
+  | .zahlen => "Ja: 15,30 Euro\nmonatlich (183,60\nim Jahr), einmal\nje Adresse; alle\nhaften. In manchen\nLändern dazu eine\nLandesabgabe. Ab dem\nMonat nach der\nAnmeldung. Sofort\nmelden."
   | .pflichtOffen => "Offen: Im Melde-\nregister nachsehen\noder beim ORF-\nService fragen."
   | .antrag => "Antrag stellt die\nPerson mit dem Grund:\nLeistung, Haushalt,\nEinkommen belegen.\nHöchstens 5 Jahre,\nWegfall melden. Beim\nUmzug neu beantragen."
   | .keinGrund => "Keine Befreiung:\nNiemand im Haushalt\nhat einen Grund\nnach dem Gesetz."

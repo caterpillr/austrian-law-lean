@@ -108,3 +108,10 @@ F = gefragt, K = im Kasten oder auf der Seite genannt.
 * `dot_export.sh --pruefen`: ohne Abweichung.
 * `vorpruefung.py --gegen origin/main`: 4 Hinweise (doppelte Satznamen, Durchreichen in `ImmoEStParteienvertreter`), nicht geändert.
 * Nicht gelaufen: voller Bau, npm, Gate. Schnappschüsse der Prüfungsseiten sind nicht betroffen.
+
+## Kontrolle am Normtext durch den Koordinator
+
+Alle 22 Bilder und die fünf Seiten gelesen, mit §§ 30, 41, 42 EStG, §§ 3, 4, 7, 13 GrEStG, § 26a GGG, §§ 1, 3 NoVAG und §§ 3 bis 5 ORF-Beitrags-Gesetz verglichen. Zwei Stellen nachgebessert:
+
+* ORF-Beitrag, Kasten „Ja“: Er nannte nur 15,30 Euro. In vier Ländern kommt eine Landesabgabe dazu; das steht jetzt im Kasten, die Seite verweist auf die Beträge.
+* Hausverkauf, Bild 2, Frage zu den zwei Jahren: Es fehlte die Antwort „unklar“. Sie führt jetzt zu „Offen“.
