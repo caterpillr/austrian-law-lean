@@ -1,0 +1,40 @@
+{
+  "land": "Burgenland",
+  "gesetzesnummer": "10000393",
+  "normen": [
+    {
+      "kurz": "Bgld LDHG 1995",
+      "gesetzesnummer": "10000393",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "6a",
+      "dokumentnummer": "LBG40016245",
+      "dateien": [
+        "AustrianLawLean/BgldLDHG/Kommissionen.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld LDHG 1995",
+      "gesetzesnummer": "10000393",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LBG40028853",
+      "dateien": [
+        "AustrianLawLean/BgldLDHG/Kommissionen.lean",
+        "AustrianLawLean/Fragen/LehrerDiensthoheit.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld LDHG 1995",
+      "gesetzesnummer": "10000393",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LBG40027395",
+      "dateien": [
+        "AustrianLawLean/BgldLDHG/Kommissionen.lean"
+      ]
+    }
+  ]
+}

@@ -1992,6 +1992,7 @@ FRAGEN_GRUPPE = {
     "SbgBezuegeKollegialorgane": 3,  # AustrianLawLean/Fragen/SbgBezuegeKollegialorgane.lean (Salzburg: Sitzungsgeld, Beitrag § 23a Bezügegesetz 1992)
     "Objektivierung": 2,  # AustrianLawLean/Fragen/Objektivierung.lean (K-OG Kärnten: Aufnahme in den Landesdienst)
     "SbgLehrerPVWO": 2,  # AustrianLawLean/Fragen/SbgLehrerPVWO.lean (Lehrer-Personalvertretungswahl Salzburg)
+    "LehrerDiensthoheit": 2,  # AustrianLawLean/Fragen/LehrerDiensthoheit.lean (Diensthoheit Landeslehrpersonen Wien und Burgenland)
     "HeizungBurgenland": 3,  # AustrianLawLean/Fragen/HeizungBurgenland.lean (Heizungen: Überprüfung, Mängel, Strafen)
     "EnergiearmutKwk": 3,  # AustrianLawLean/Fragen/EnergiearmutKwk.lean (Energiearmuts-Definitions-Gesetz, KWK-Gesetz)
     "DPMG": 5,  # AustrianLawLean/Fragen/DPMG.lean (Digitale Plattformen-Meldepflichtgesetz)
