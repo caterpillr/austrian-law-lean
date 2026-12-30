@@ -68,4 +68,4 @@ gelesenes Dokument nennt §§ 3 bis 10 StSG mit Paragraphenzahl. ÖPNRV-G 9/6/43
 | 10 | Befund auf Satz 1 beschränkt; Lesart zu Satz 2 im Kopf. |
 | 11 | Verweis in § 8 Abs 1 im Kopf vermerkt, als möglicher Gesetzesfehler im PR-Text genannt. |
 | 12 | Befund nennt den allgemeinen Satz. |
-| 13 | § 10 Abs 5 Satz 2 zugeordnet; die Berichtigung der Rechtsprechungsangabe steht in `CORRECTIONS.md`. |
+| 13 | § 10 Abs 5 Satz 2 zugeordnet; der Satz über die frühere Angabe ist aus den Köpfen entfernt (reine Berichtigung einer Suchangabe, kein Eintrag in `CORRECTIONS.md`). |
