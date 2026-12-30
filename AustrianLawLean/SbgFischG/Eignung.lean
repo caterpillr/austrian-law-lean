@@ -1,5 +1,6 @@
 import AustrianLawLean.SbgFischG.Fischkarte
 import AustrianLawLean.Grundlagen.Fristende
+import AustrianLawLean.SbgFischG.Novelle2027
 
 /-!
 # Salzburger Fischereigesetz 2002: Eignung, Gastfischerkarte, Verlängerung, Entziehung, Abgaben, Strafen
@@ -74,6 +75,13 @@ des Jahres wirkt für dessen restliche Dauer ab dem Zahlungstag. Für die Zahlun
   § 50 Abs 3 (Höhe, 10 % der Umlage); § 43 Abs 3 Z 1 und 2, Abs 4, 5 und 7.
 * Die Tatbestände des § 51 Abs 1 im Einzelnen (nur der gemeinsame Rahmen), § 52 (Verfall), das Verwaltungsstrafrecht (VStG,
   etwa Verfolgungsverjährung und Strafmündigkeit).
+## Fassung ab 1. Jänner 2027 (LGBl. Nr. 133/2026)
+
+§ 16 (`LSB40032285`), § 19 (`LSB40032287`), § 20 (`LSB40032288`): Die Jahresfischerkarte gilt auch im Jänner des Folgejahres
+(`januarNachlauf`, `jahreskarteGueltig`; Jänner 2027 mit der Zahlung für 2026: `offen`). § 51 (`LSB40032306`) fasst
+Tatbestände neu, die Strafrahmen bleiben. § 17 (`LSB40032286`) nennt die Zeugnisse nach dem LFBAG 2024: keine Änderung der
+Rechnung.
+
 -/
 
 -- Modultabelle: Fischereigesetz 2002 §§ 15 bis 20, 43, 50, 51 (Eignung, Gastkarte, Verlängerung, Entziehung, Abgaben, Strafen) | `gastSbg_ab_zwoelf_nicht_pruefung`, `eignungSbg_altes_zeugnis`, `gastErwerbSbg_entzogen`
@@ -292,26 +300,36 @@ davor)? -/
 def jahrAusgelassen (k : Jahreskarte) (jahr : Nat) : Bool :=
   (List.range' k.erstesJahr (jahr - k.erstesJahr)).any (fun y => !k.umlagen.any (fun z => z.1 == y && decide (z.2.jahr ≤ y)))
 
+/-- § 16 Abs 1 Z 1 in der Fassung LGBl. Nr. 133/2026 (`LSB40032285`): Die Karte gilt „für das betreffende Kalenderjahr und
+den Monat Jänner des Folgejahres“. Trägt am Tag `tag` die Umlage des Vorjahres noch? Nur im Jänner ab 2027. -/
+def januarNachlauf (k : Jahreskarte) (tag : Datum) : Bool :=
+  !Datum.lt tag novelle2027 && tag.monat == 1 && decide (k.erstesJahr + 1 ≤ tag.jahr)
+    && k.umlagen.any (fun z => z.1 + 1 == tag.jahr && Datum.le z.2 tag)
+
 /-- §§ 16 Abs 1, 19, 20: Ist die Jahresfischerkarte am Tag `tag` gültig? Vor dem Ausstellungstag und vor dem ersten Jahr
-nicht; das Jahr setzt die bis zum Tag gezahlte Umlage voraus (§§ 16 Abs 3 lit d, 19 Abs 1). Ob eine Karte, für die ein ganzes
-Jahr nichts gezahlt wurde, durch eine spätere Zahlung wieder gilt, lassen § 19 Abs 1 („verlängert sich jeweils“) und § 20
-Abs 2 lit a („durch Ablauf des Jahres“) offen. `none` vor 2003. -/
+nicht; das Jahr setzt die bis zum Tag gezahlte Umlage voraus (§§ 16 Abs 3 lit d, 19 Abs 1), ab 2027 trägt die Umlage auch
+den folgenden Jänner (`januarNachlauf`). Für den Jänner 2027 mit der Zahlung für 2026 `offen`: Die Karte 2026 galt nach altem
+Recht für ein Kalenderjahr, und die Novelle hat keine Übergangsbestimmung. Ob eine Karte, für die ein ganzes Jahr nichts
+gezahlt wurde, durch eine spätere Zahlung wieder gilt, lassen § 19 Abs 1 und § 20 Abs 2 lit a offen. `none` vor 2003. -/
 def jahreskarteGueltig (k : Jahreskarte) (tag : Datum) : Option Wertung :=
   if Datum.lt tag ⟨2003, 1, 1⟩ then none
-  else if !(Datum.le k.ausgestellt tag && decide (k.erstesJahr ≤ tag.jahr) && umlageGezahlt k.umlagen tag && !k.beschaedigt
+  else if !(Datum.le k.ausgestellt tag && decide (k.erstesJahr ≤ tag.jahr) && !k.beschaedigt
       && !k.aberkannt && !k.entzogen) then some nein
-  else if jahrAusgelassen k tag.jahr then some offen
-  else some ja
+  else if umlageGezahlt k.umlagen tag then (if jahrAusgelassen k tag.jahr then some offen else some ja)
+  else if januarNachlauf k tag then
+    (if tag.jahr == 2027 || jahrAusgelassen k (tag.jahr - 1) then some offen else some ja)
+  else some nein
 
-/-- § 19 Abs 1: Ohne gezahlte Umlage für das Jahr ist die Karte nie gültig. -/
+/-- § 19 Abs 1: Ohne gezahlte Umlage für das Jahr und ohne Nachlauf aus dem Vorjahr ist die Karte nie gültig. -/
 theorem jahreskarte_ohne_umlage (k : Jahreskarte) (tag : Datum) (h0 : Datum.lt tag ⟨2003, 1, 1⟩ = false)
-    (h : umlageGezahlt k.umlagen tag = false) : jahreskarteGueltig k tag = some nein := by
-  simp [jahreskarteGueltig, h0, h]
+    (h : umlageGezahlt k.umlagen tag = false) (hn : januarNachlauf k tag = false) :
+    jahreskarteGueltig k tag = some nein := by
+  simp [jahreskarteGueltig, h0, h, hn]
 
 /-- § 20 Abs 1 und 2: Beschädigung, Aberkennung und Entziehung schließen die Gültigkeit an jedem Tag aus. -/
 theorem jahreskarte_ungueltig (k : Jahreskarte) (tag : Datum) (h0 : Datum.lt tag ⟨2003, 1, 1⟩ = false)
     (h : (k.beschaedigt || k.aberkannt || k.entzogen) = true) : jahreskarteGueltig k tag = some nein := by
-  have : (Datum.le k.ausgestellt tag && decide (k.erstesJahr ≤ tag.jahr) && umlageGezahlt k.umlagen tag && !k.beschaedigt
+  have : (Datum.le k.ausgestellt tag && decide (k.erstesJahr ≤ tag.jahr) && !k.beschaedigt
       && !k.aberkannt && !k.entzogen) = false := by
     revert h
     cases k.beschaedigt <;> cases k.aberkannt <;> cases k.entzogen <;> simp
@@ -328,7 +346,8 @@ example : jahreskarteGueltig musterKarte ⟨2026, 2, 1⟩ = some nein := by deci
 example : jahreskarteGueltig musterKarte ⟨2026, 5, 1⟩ = some nein := by decide
 example : jahreskarteGueltig musterKarte ⟨2026, 5, 2⟩ = some ja := by decide
 example : jahreskarteGueltig musterKarte ⟨2025, 12, 20⟩ = some nein := by decide
-example : jahreskarteGueltig musterKarte ⟨2028, 6, 1⟩ = some nein := jahreskarte_ohne_umlage _ _ (by decide) (by decide)
+example : jahreskarteGueltig musterKarte ⟨2028, 6, 1⟩ = some nein :=
+  jahreskarte_ohne_umlage _ _ (by decide) (by decide) (by decide)
 example : jahreskarteGueltig { musterKarte with aberkannt := true } ⟨2026, 6, 1⟩ = some nein :=
   jahreskarte_ungueltig _ _ (by decide) (by decide)
 example : jahreskarteGueltig musterKarte ⟨2026, 12, 31⟩ = some ja := by decide
@@ -342,6 +361,15 @@ example : jahreskarteGueltig musterKarte ⟨2029, 6, 1⟩ = some offen := by dec
 example : jahreskarteGueltig { musterKarte with entzogen := true } ⟨2027, 6, 1⟩ = some nein := by decide
 example : jahreskarteGueltig { musterKarte with beschaedigt := true } ⟨2027, 6, 1⟩ = some nein := by decide
 example : jahreskarteGueltig musterKarte ⟨2002, 6, 1⟩ = none := by decide
+-- Jänner 2028 ohne Zahlung für 2028: die Umlage 2027 trägt noch; im Februar nicht mehr.
+example : jahreskarteGueltig musterKarte ⟨2028, 1, 31⟩ = some ja := by decide
+example : jahreskarteGueltig musterKarte ⟨2028, 2, 1⟩ = some nein := by decide
+-- Jänner 2027 mit der Zahlung für 2026: Übergang offen.
+example : jahreskarteGueltig musterKarte ⟨2027, 1, 15⟩ = some offen := by decide
+-- Vor der Novelle trug die Zahlung für 2025 den Jänner 2026 nicht.
+example : jahreskarteGueltig ⟨⟨2025, 1, 5⟩, 2025, [(2025, ⟨2025, 1, 5⟩)], false, false, false⟩ ⟨2026, 1, 15⟩ = some nein := by
+  decide
+example : jahreskarteGueltig { musterKarte with entzogen := true } ⟨2028, 1, 15⟩ = some nein := by decide
 
 /-- § 20 Abs 1: Ist eine Entziehung für `jahre` Kalenderjahre unterschritten? `nein` unter zwei Jahren; ab zwei hängt die
 Dauer davon ab, dass keine Bedenken gegen die neuerliche Ausstellung mehr bestehen: `offen`. -/
