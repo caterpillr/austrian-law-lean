@@ -42,8 +42,7 @@ zitiert).
 * **Schein (`anspruchSprengmittelschein`):** Die vier Voraussetzungen des § 24 Abs 2 und das Mindestalter des § 4 Abs 1 sind notwendig. Fehlt eine, besteht kein
   Anspruch nach Abs 2 (`nein`). Sind alle erfüllt, ist der Schein auszustellen (`ja`); die Höchstmenge und die Auflagen nach
   Abs 3 sind nicht modelliert.
-* **Befristung (`befristungEingehalten`):** Lesart: die Gültigkeit für den Erwerb endet spätestens am Tag, der fünf Jahre nach dem
-  Beginn liegt (`Datum.plusJahre`, 29. Februar wird zum 28. Februar).
+* **Befristung (`befristungEingehalten`):** Vor dem fünften Jahrestag des Beginns eingehalten, danach nicht; am Jahrestag offen.
 * **Strafbarkeit nach § 43:** Fahrlässigkeit genügt. Eine Tat ist gerichtlich strafbar, wenn ein Tatbestand des Abs 1 sicher
   zutrifft und die freiwillige Übergabe nach Abs 2 nicht sicher vorliegt (`gerichtlich`). Ein Verhalten ohne Tatbestand ist
   `keinTatbestand`, das heißt nicht „erlaubt“.
@@ -63,7 +62,8 @@ zitiert).
 
 ## Nicht modelliert
 
-* § 2 Abs 7 (Kennzeichnung). § 4 Abs 2 und 3 (Innehabung in der Ausbildung) heben nur das Altersverbot auf, nicht die
+* § 2 Abs 3 (Lager und Anlagen nach MinroG, Munitionslagergesetz und § 2 Abs 16 GewO sind ausgenommen; das betrifft den Verstoß
+  nach § 44 Abs 1 Z 9, bei dessen Eingabe es zu berücksichtigen ist) und § 2 Abs 7 (Kennzeichnung). § 4 Abs 2 und 3 (Innehabung in der Ausbildung) heben nur das Altersverbot auf, nicht die
   Bewilligungspflicht; ob die beaufsichtigte Innehabung ein Besitz ist, entscheidet die Eingabe `besitzt`.
 * § 6 Abs 1 bis 5 (Anzeige, Sicherstellung, Entschädigung nach einem Todesfall). Ob der Besitz während der vier Wochen nach
   Entziehung der Bewilligung (§ 42 Abs 2) erlaubt ist, sagt der Text nicht; die Eingabe `besitzAusnahme` ist dann `offen`.
@@ -189,10 +189,13 @@ def anspruchSprengmittelschein (a : Antrag) : Wertung :=
     | .offen => .offen
   Wertung.und v (Wertung.und a.mindestalter21 (Wertung.und a.fachkenntnisse (Wertung.und a.interesse a.lagerung)))
 
-/-- § 24 Abs 3 Satz 2: Die Gültigkeit hinsichtlich des Erwerbs ist auf höchstens fünf Jahre zu befristen. Lesart: das Ende darf
-    nicht nach dem Tag liegen, der fünf Jahre nach dem Beginn ist (Jahrestag, `Datum.plusJahre`). -/
-def befristungEingehalten (beginn ende : Datum) : Bool :=
-  ende.le (beginn.plusJahre 5)
+/-- § 24 Abs 3 Satz 2: Die Gültigkeit hinsichtlich des Erwerbs ist auf höchstens fünf Jahre zu befristen. Endet sie vor dem
+    fünften Jahrestag des Beginns, ist das eingehalten (`ja`), nach ihm nicht (`nein`). Am Jahrestag selbst ist es `offen`: Der
+    Text sagt nicht, ob der Beginntag mitzählt. Für einen Beginn am 29. Februar ist der Jahrestag der 28. Februar. -/
+def befristungEingehalten (beginn ende : Datum) : Wertung :=
+  if ende.lt (beginn.plusJahre 5) then .ja
+  else if ende.le (beginn.plusJahre 5) then .offen
+  else .nein
 
 /-! ## § 43: gerichtlich strafbare Handlungen -/
 
@@ -334,9 +337,10 @@ example : gerichtlich ⟨⟨2026, 3, 1⟩, .nein, .ja, .nein, .nein, .ja, .ja, .
 
 /-! ## Nicht-Leerheit: jeder Ausgang wird erreicht -/
 
-example : befristungEingehalten ⟨2026, 1, 1⟩ ⟨2031, 1, 1⟩ = true := by decide
-example : befristungEingehalten ⟨2026, 1, 1⟩ ⟨2031, 1, 2⟩ = false := by decide
-example : befristungEingehalten ⟨2028, 2, 29⟩ ⟨2033, 2, 28⟩ = true := by decide
+example : befristungEingehalten ⟨2026, 1, 1⟩ ⟨2030, 12, 31⟩ = .ja := by decide
+example : befristungEingehalten ⟨2026, 1, 1⟩ ⟨2031, 1, 1⟩ = .offen := by decide
+example : befristungEingehalten ⟨2026, 1, 1⟩ ⟨2031, 1, 2⟩ = .nein := by decide
+example : befristungEingehalten ⟨2028, 2, 29⟩ ⟨2033, 2, 28⟩ = .offen := by decide
 
 example : verlaesslichkeit musterUnauffaellig = .verlaesslich := by decide
 example : verlaesslichkeit { musterUnauffaellig with suchtkrank := .ja } = .nichtVerlaesslich := by decide
@@ -359,6 +363,9 @@ example : gerichtlich ⟨⟨2009, 12, 31⟩, .nein, .ja, .nein, .nein, .nein, .n
 
 /- Reihenfolge: Tatzeit, Z-Liste des Abs 1, Verstoß gegen das Gesetz, gegen eine Verordnung, Ergebnis des § 43. -/
 example : verwaltung ⟨⟨2021, 1, 1⟩, .ja, .ja, .nein, .keinTatbestand⟩ = .verwaltung1 := by decide
+/- Unter 21 mit Schein (Lesart): kein Tatbestand des § 43, der Verstoß gegen § 4 Abs 1 fällt unter § 44 Abs 1a. -/
+example : gerichtlich ⟨⟨2021, 1, 1⟩, .nein, .ja, .ja, .nein, .nein, .nein, .nein⟩ = .keinTatbestand ∧
+    verwaltung ⟨⟨2021, 1, 1⟩, .nein, .ja, .nein, .keinTatbestand⟩ = .verwaltung1a := by decide
 example : verwaltung ⟨⟨2021, 1, 1⟩, .ja, .nein, .ja, .keinTatbestand⟩ = .verwaltung1 := by decide
 example : verwaltung ⟨⟨2021, 1, 1⟩, .nein, .ja, .nein, .keinTatbestand⟩ = .verwaltung1a := by decide
 example : verwaltung ⟨⟨2021, 1, 1⟩, .nein, .nein, .nein, .keinTatbestand⟩ = .keinVerstoss := by decide

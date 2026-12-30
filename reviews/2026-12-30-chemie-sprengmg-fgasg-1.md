@@ -73,3 +73,8 @@ Aus eigener Kenntnis, bitte über CELLAR prüfen: Die VO (EU) Nr. 517/2014 wurde
 | 11 | Abschnitt „Nicht modelliert“ im FGasG-Kopf ergänzt; Stichtag-Herleitung aus § 9 Abs 2 Satz 2 präzisiert. |
 | 12 | Behoben: „Polizei“ → „Behörde“; Frage zu 2013 bleibt bei 2013 (Stichtag 2014); Erzeugnisse statt Treibhausgase. |
 | Offen | Verordnung (EU) Nr. 517/2014 durch 2024/573 ersetzt: nicht am Text und nicht über CELLAR geprüft; als offen im Modul und im PR. |
+
+## Nachtrag (30. 12. 2026)
+
+Die Tabellen oben beschreiben den ersten Entwurf. Die Felder `unter21` und `ausnahme` gibt es im Code nicht mehr; an ihre Stelle
+sind `ausgenommen` und `besitzAusnahme` getreten. Siehe `reviews/2026-12-30-chemie-sprengmg-fgasg-1-fertig.md`.
