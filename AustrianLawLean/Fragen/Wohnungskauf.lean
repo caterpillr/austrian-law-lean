@@ -278,15 +278,15 @@ open GrEStG.Erklaerung GrEStG.Selbstberechnung GrEStG.Uebergang AVG.Fristen in
     **Antwort:** Bei einem unbedingten Vertrag entsteht die Steuerschuld mit der Unterschrift; die Abgabenerklärung ist bis zum 15. des zweitfolgenden Monats fällig,
     hier also bis 15. Jänner 2027. Wenden Sie sich an ein Notariat oder eine Rechtsanwältin: Sie übermitteln die Erklärung elektronisch (selbst dürfen Sie das nur bei den
     Befreiungen des § 3 Abs 1 Z 4 und 5). Berechnen sie die Steuer selbst, muss das bis zum selben Tag geschehen, dann entfällt die Erklärung, sofern Ihre Angaben stimmen
-    (§§ 10, 11 GrEStG). Ist der Vertrag genehmigungspflichtig oder bedingt, zählt erst die Genehmigung oder der Eintritt der Bedingung (§ 8). Erklärt oder berechnet wird ab
-    1. Jänner 2027 nach der neuen Fassung der §§ 10 bis 16 (nach der Rechtsprechung des VwGH zum Verfahrensrecht); der letzte Tag bleibt derselbe. Stand: 23. Dezember 2026. -/
+    (§§ 10, 11 GrEStG). Ist der Vertrag genehmigungspflichtig oder bedingt, zählt erst die Genehmigung oder der Eintritt der Bedingung (§ 8). Die neue Fassung der §§ 10 bis 16
+    gilt erst ab 1. Oktober 2027 (BGBl. I Nr. 129/2026); bis dahin wird nach der bisherigen erklärt und berechnet. Stand: 30. Dezember 2026. -/
 theorem grunderwerbsteuer_bis_wann :
     erklaerungsFrist kalender2026 (.steuerschuld (.unbedingt ⟨2026, 11, 30⟩)) = .bis (tagNr 2027 1 15) ∧
       selbstberechnungRechtzeitig kalender2026 (.steuerschuld (.unbedingt ⟨2026, 11, 30⟩)) ⟨2027, 1, 15⟩ = .ja ∧
       erklaerungsFrist kalender2026 (.steuerschuld (.genehmigungspflichtig none)) = .laeuftNicht ∧
       erklaerungPflicht false true .ja = .nein ∧ erklaerungPflicht false true .nein = .ja ∧
       darfUebermitteln .steuerschuldnerin false false = false ∧ darfUebermitteln .andere true false = true ∧
-      verfahrensfassung ⟨2026, 12, 31⟩ = .alt ∧ verfahrensfassung ⟨2027, 1, 4⟩ = .neuAb2027 := by
+      verfahrensfassung ⟨2027, 1, 4⟩ = .alt ∧ verfahrensfassung ⟨2027, 10, 4⟩ = .neuAb2027 := by
   decide
 
 /-! ## Verkauf der eigenen Wohnung: Immobilienertragsteuer -/

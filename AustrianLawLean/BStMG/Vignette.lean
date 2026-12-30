@@ -6,11 +6,15 @@ import AustrianLawLean.AVG.Fristen
 Fassung: RIS, geltende Fassung am 5. Dezember 2026; die Abfrage mit Datum 1. Jänner 2027 liefert für
 §§ 11, 12, 19 und 20 dieselben Dokumentnummern, es ändert sich also nichts. BStMG 2002
 (Gesetzesnummer 20002090): § 2 (`NOR40033297`), § 5 (`NOR40180763`), § 6 (`NOR40256514`), § 9
-(`NOR40272737`), § 10 (`NOR40256520`), § 11 (`NOR40272738`), § 12 (`NOR40272739`), § 13
-(`NOR40272740`), § 32 (`NOR40256533`), § 33 (`NOR40272746`). Für AP 105 (Lesarten der Formel „ab dem 1. Dezember
+(`NOR40272737`), § 10 (`NOR40256520`), § 11 (`NOR40272738`), § 12 (`NOR40282979`), § 13
+(`NOR40272740`), § 32 (`NOR40256533`), § 33 (`NOR40282980`). Für AP 105 (Lesarten der Formel „ab dem 1. Dezember
 2026“) am 7. Dezember 2026 zusätzlich abgefragt: Vignettenpreisverordnung 2025 (Gesetzesnummer 20012985) § 6
 (`NOR40272309`) und die Vignettenpreisverordnung 2024 (Gesetzesnummer 20012731, außer Kraft seit Ablauf des
 30. November 2025, Fassung vom 1. Juni 2025) § 6 (`NOR40266259`).
+
+§ 12 und § 33 in der Fassung BGBl. I Nr. 117/2026 (Abs 6 und Abs 20, in Kraft seit 29. Dezember 2026) am 30. Dezember 2026
+gelesen. Nach § 33 Abs 20 ist die Vignettenpreisverordnung 2025 damit außer Kraft getreten (mit Ausnahme ihres § 5); ihre
+§§ 1 bis 4 und 6 sind unten in der früheren Fassung zitiert, ihre Preise gelten nach § 12 Abs 6 weiter.
 
 Zitate:
 * **§ 2 BStMG:** „Die Maut ist entweder für zurückgelegte Fahrstrecken (fahrleistungsabhängige Maut)
@@ -75,6 +79,14 @@ Zitate:
   Verordnung folgenden Jahr zur Benützung der Mautstrecken berechtigen, und für Zweimonats-, Zehntages- und
   Eintagesvignetten, die ab dem 1. Dezember des Jahres der Erlassung der Verordnung zur Benützung der Mautstrecken
   berechtigen.“
+* **§ 12 Abs 6 BStMG** (`NOR40282979`): „Abweichend von Abs. 5 zweiter und letzter Satz gelten die in der
+  Vignettenpreisverordnung 2025, BGBl. II Nr. 225/2025, festgelegten Preise auch für Vignetten, die bis einschließlich 31.
+  Dezember 2026 erworben werden, und werden von Gesetzes wegen einmalig diese Preise für Vignetten, die ab 1. Jänner 2027
+  erworben werden, um 2 vH erhöht, wobei die errechneten Beträge nach Maßgabe des Abs. 5 dritter bis fünfter Satz zu runden
+  und von der Autobahnen- und Schnellstraßen-Finanzierungs-Aktiengesellschaft in der Mautordnung zu verlautbaren sind.“
+* **§ 33 Abs 20 BStMG** (`NOR40282980`): „§ 12 Abs. 6 in der Fassung des Bundesgesetzes BGBl. I Nr. 117/2026 tritt mit Ablauf
+  des Tages der Kundmachung des genannten Bundesgesetzes in Kraft. Gleichzeitig tritt die Vignettenpreisverordnung 2025,
+  BGBl. II Nr. 225/2025, mit Ausnahme des § 5 außer Kraft.“
 * **§ 33 Abs 19 Satz 1 BStMG** (Auszug): „§ 1 Abs. 2, […] § 11 Abs. 2, […] in der Fassung des Bundesgesetzes BGBl. I
   Nr. 83/2025 treten mit Ablauf des Tages der Kundmachung in Kraft.“ Eine Übergangsbestimmung zur Klebevignette
   enthält § 33 nicht; die RIS-Fassungsliste führt § 11 seit 13. Dezember 2025 in der geltenden Fassung.
@@ -187,9 +199,12 @@ AGENTS.md 4.8: Dass beide auseinandergehen, hängt an der Lesart der Formel und 
 * **Die Preise sind aus § 12 abgeleitet (`preise_2024`, `preis_monoton`, `kuerzere_vignette_nie_teurer`):**
   Aus dem Jahrespreis 96,40 Euro folgen mit Abs 3 und 4 genau die Preise der übrigen Vignetten; je
   kürzer die Vignette, desto billiger, und ein höherer Jahrespreis macht keine Vignette billiger. Dies
-  sind die gesetzlichen Preise für 2024. Die geltenden Preise stehen in der Verordnung nach § 12 Abs 5
-  (Vignettenpreisverordnung 2025: 106,80 Euro, `preise2025`, `preise_vpv_2025`); weitere stehen erst nach
-  Kundmachung fest und sind ein Parameter (`Preise`).
+  sind die gesetzlichen Preise für 2024.
+* **Die Preise 2026 und 2027 stehen im Gesetz (`preise_vpv_2025`, `preise_2027`, `preisgrundlage_grenzen`):** Nach § 12 Abs 6
+  zählt der Tag des Erwerbs, nicht der erste Gültigkeitstag. Bis 31. Dezember 2026 gekauft, gelten die Preise der
+  Vignettenpreisverordnung 2025 (Jahresvignette Pkw 106,80 Euro), auch für die Jahresvignette 2027; ab 1. Jänner 2027
+  gekauft, sind es um 2 vH mehr (108,90 Euro). Für spätere Jahre und für Vignetten, die erst ab dem 1. Dezember 2027
+  berechtigen, hat das Modell keinen Preis (nach Abs 5 ist dafür eine Verordnung vorgesehen).
 * **Zweimonatsvignette (`zweimonats_ende`):** Beginnt sie am 1. Oktober, gilt sie bis Ablauf des 1.
   Dezember; beginnt sie am 31. Dezember, endet sie mit Ablauf des 28. Februar (29. im Schaltjahr). Das folgt dem
   Wortlaut („Ablauf jenes Tages, der durch sein Tagesdatum dem ersten Gültigkeitstag entspricht“); eine
@@ -284,9 +299,11 @@ AGENTS.md 4.8: Dass beide auseinandergehen, hängt an der Lesart der Formel und 
 **Annahmen:** (1) „Technisch zulässige Gesamtmasse“ in ganzen Kilogramm; die Sonderregel für noch nie
 zugelassene Fahrzeuge mit Probefahrt- oder Überstellungskennzeichen (§ 6 Satz 2 und 3, § 10 Abs 3) ist
 nicht modelliert. (2) Die Vignettenpreise aus § 12 Abs 2 gelten für 2024; die jährliche Anpassung
-(Abs 5) ist ein Parameter; die Preise der Vignettenpreisverordnung 2025 (Jahr 106,80 Euro, für Vignetten ab
-1. Dezember 2025) stehen als `preise2025`. Eine Verordnung für Vignetten ab 1. Dezember 2026 ist im RIS nicht
-kundgemacht (Stand 5. Dezember 2026); die Preise der Jahresvignette 2027 sind daher offen. (3) Beträge in Cent. (4) Ein Kraftfahrzeug mit drei
+(Abs 5) ist ein Parameter; die Preise der früheren Vignettenpreisverordnung 2025 (Jahr 106,80 Euro, für Vignetten, die ab dem
+1. Dezember 2025 berechtigen) stehen als `preise2025`, die nach § 12 Abs 6 um 2 vH erhöhten als `preise2027`. Die Erhöhung wird
+am Jahrespreis für mehrspurige Fahrzeuge kaufmännisch gerundet und dann auf die übrigen Vignetten umgelegt (das liest der
+Verweis auf Abs 5 vierter Satz so); wer jeden Preis einzeln um 2 vH erhöhte und abrundete, käme bei der Eintagesvignette auf
+9,70 statt 9,80 Euro (Motorrad 3,80 statt 3,90 Euro). Die Verlautbarung in der Mautordnung ist nicht geprüft. (3) Beträge in Cent. (4) Ein Kraftfahrzeug mit drei
 Rädern gilt nach § 10 Abs 3 als einspurig (auch wenn es mehr als 3,5 Tonnen wiegt). (5) Der erste und der letzte Gültigkeitstag
 einer Vignette liegen in dieser Reihenfolge (`erster ≤ letzterTag`); die Sätze zu `LesartAb` setzen das als Annahme `h`
 voraus. Für jede Vignette, deren erster Gültigkeitstag ein gültiges Datum ab dem Jahr 1600 ist, ist sie bewiesen
@@ -310,7 +327,7 @@ voraus. Für jede Vignette, deren erster Gültigkeitstag ein gültiges Datum ab 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 2, 5, 6, 9 Abs 5, 10, 11, 12, 13, 32, 33 Abs 19 BStMG 2002, Vignettenpreisverordnung 2025 § 6 | `grenze_3500`, `preise_2024`, `preise_vpv_2025`, `preis_monoton`, `kuerzere_vignette_nie_teurer`, `zweimonats_ende`, `klebevignette_nur_vor_dezember_2026`, `lesarten_weichen_ab_gdw`, `lesarten_gleich_sonst`, `wortlaut_strenger`, `mautordnung_punkt_1_5`, `bruecke_zwei_preise`, `rueckwirkung_woertlich`, `erster_le_letzter`, `tage_zweimonats`, `zweimonats_gleiches_ende`, `zweimonats_klemmung`, `tage_jahresvignette`
+-- Modultabelle: §§ 2, 5, 6, 9 Abs 5, 10, 11, 12, 13, 32, 33 Abs 19 und 20 BStMG 2002, Vignettenpreisverordnung 2025 § 6 | `grenze_3500`, `preise_2024`, `preise_vpv_2025`, `preise_2027`, `preisgrundlage_grenzen`, `preis_monoton`, `kuerzere_vignette_nie_teurer`, `zweimonats_ende`, `klebevignette_nur_vor_dezember_2026`, `lesarten_weichen_ab_gdw`, `lesarten_gleich_sonst`, `wortlaut_strenger`, `mautordnung_punkt_1_5`, `bruecke_zwei_preise`, `rueckwirkung_woertlich`, `erster_le_letzter`, `tage_zweimonats`, `zweimonats_gleiches_ende`, `zweimonats_klemmung`, `tage_jahresvignette`
 
 namespace AustrianLawLean.BStMG.Vignette
 
@@ -958,7 +975,8 @@ theorem preise_2024 :
   decide
 
 /-- Die Preise der Vignettenpreisverordnung 2025 (BGBl. II Nr. 225/2025, § 1: 106,80 Euro mehrspurig, für
-    Vignetten ab 1. Dezember 2025; eine Verordnung für 2026 ist nicht kundgemacht). -/
+    Vignetten ab 1. Dezember 2025). Die Verordnung ist seit 29. Dezember 2026 außer Kraft (§ 33 Abs 20), ihre Preise
+    gelten nach § 12 Abs 6 für bis zum 31. Dezember 2026 erworbene Vignetten weiter. -/
 def preise2025 : Preise := ⟨10680⟩
 
 /-- Befund: Aus den 106,80 Euro folgen mit Abs 3 und 4 genau die Preise der §§ 1 bis 4 der Verordnung:
@@ -968,6 +986,45 @@ theorem preise_vpv_2025 :
     preis preise2025 .mehrspurig .zehntages = 1280 ∧ preis preise2025 .mehrspurig .eintages = 960 ∧
     preis preise2025 .einspurig .jahres = 4270 ∧ preis preise2025 .einspurig .zweimonats = 1280 ∧
     preis preise2025 .einspurig .zehntages = 510 ∧ preis preise2025 .einspurig .eintages = 380 := by
+  decide
+
+/-- § 12 Abs 6 in Verbindung mit Abs 5 dritter Satz: der um 2 vH erhöhte Jahrespreis, kaufmännisch auf volle zehn Cent
+    gerundet; die übrigen Preise folgen daraus über `preis` (Abs 5 vierter und fünfter Satz). -/
+def erhoehtUm2 (p : Preise) : Preise := ⟨(p.jahrMehrspurig * 102 + 500) / 1000 * 10⟩
+
+/-- Die Preise für Vignetten, die ab 1. Jänner 2027 erworben werden. -/
+def preise2027 : Preise := erhoehtUm2 preise2025
+
+/-- Befund: ab 1. Jänner 2027 erworben: mehrspurig 108,90 / 32,60 / 13,00 / 9,80 Euro, einspurig 43,50 / 13,00 / 5,20 /
+    3,90 Euro. -/
+theorem preise_2027 :
+    preis preise2027 .mehrspurig .jahres = 10890 ∧ preis preise2027 .mehrspurig .zweimonats = 3260 ∧
+    preis preise2027 .mehrspurig .zehntages = 1300 ∧ preis preise2027 .mehrspurig .eintages = 980 ∧
+    preis preise2027 .einspurig .jahres = 4350 ∧ preis preise2027 .einspurig .zweimonats = 1300 ∧
+    preis preise2027 .einspurig .zehntages = 520 ∧ preis preise2027 .einspurig .eintages = 390 := by
+  decide
+
+/-- Die Preisgrundlage nach dem Tag des Erwerbs (§ 12 Abs 6). Keine (`none`) für Vignetten, die schon vor dem
+    1. Dezember 2025 berechtigen (frühere Verordnungen, nicht modelliert), für Erwerbe ab 2028 und für Vignetten, deren
+    erster Gültigkeitstag ab dem 1. Dezember 2027 liegt und die 2027 erworben werden (dafür ist nach Abs 5 eine
+    Verordnung vorgesehen). -/
+def preisgrundlage (erworben : Datum) (v : Vignette) : Option Preise :=
+  if Grundlagen.Datum.lt v.erster ⟨2025, 12, 1⟩ then none
+  else if Grundlagen.Datum.lt erworben ⟨2027, 1, 1⟩ then some preise2025
+  else if Grundlagen.Datum.lt erworben ⟨2028, 1, 1⟩ && Grundlagen.Datum.lt v.erster ⟨2027, 12, 1⟩ then some preise2027
+  else none
+
+/-- Befund: Es zählt der Tag des Erwerbs: Die Jahresvignette 2027 kostet am 31. Dezember 2026 gekauft 106,80 Euro, am
+    1. Jänner 2027 gekauft 108,90 Euro. Die Grenzen der übrigen Fälle. -/
+theorem preisgrundlage_grenzen :
+    preisgrundlage ⟨2026, 12, 31⟩ (jahresvignette 2027) = some preise2025 ∧
+    preisgrundlage ⟨2027, 1, 1⟩ (jahresvignette 2027) = some preise2027 ∧
+    preisgrundlage ⟨2027, 12, 31⟩ ⟨.zehntages, ⟨2027, 11, 30⟩⟩ = some preise2027 ∧
+    preisgrundlage ⟨2027, 12, 31⟩ ⟨.zehntages, ⟨2027, 12, 1⟩⟩ = none ∧
+    preisgrundlage ⟨2028, 1, 1⟩ ⟨.zehntages, ⟨2027, 11, 30⟩⟩ = none ∧
+    preisgrundlage ⟨2025, 12, 1⟩ ⟨.eintages, ⟨2025, 11, 30⟩⟩ = none ∧
+    preisgrundlage ⟨2025, 11, 20⟩ ⟨.eintages, ⟨2025, 12, 1⟩⟩ = some preise2025 ∧
+    erhoehtUm2 ⟨250⟩ = ⟨260⟩ ∧ erhoehtUm2 ⟨299⟩ = ⟨300⟩ := by
   decide
 
 /-- Befund: Ein höherer Jahrespreis macht keine Vignette billiger. -/

@@ -112,11 +112,14 @@ theorem frage_ueberschreiten_grenze :
 
 open UGB.Rechnungslegung EStG.Gewinnermittlung in
 /-- **Frage:** Ich bin Einzelunternehmer und mache 500 000 Euro Umsatz im Jahr. Muss ich bilanzieren?
-    **Antwort:** Nein. Einzelunternehmer sind nach § 189 Abs 1 Z 3 UGB erst rechnungslegungspflichtig,
-    wenn sie mehr als 700 000 Euro Umsatzerlöse im Geschäftsjahr erzielen, und zwar erst nach zwei
-    Jahren in Folge (ab dem zweitfolgenden Geschäftsjahr) oder schon im Folgejahr bei mindestens
-    1 000 000 Euro. Bei 500 000 Euro Umsatz dürfen Sie die Einnahmen-Ausgaben-Rechnung nach § 4
-    Abs 3 EStG verwenden, solange Sie nicht freiwillig Bücher führen. -/
+    **Antwort:** Nein. Einzelunternehmer sind nach § 189 Abs 1 Z 3 UGB erst rechnungslegungspflichtig, wenn ihre Umsatzerlöse eine Schwelle
+    übersteigen. Für Geschäftsjahre, die bis 31. Dezember 2026 beginnen, sind das mehr als 700 000 Euro im Geschäftsjahr, und die Pflicht
+    beginnt erst nach zwei Jahren in Folge (ab dem zweitfolgenden Geschäftsjahr) oder schon im Folgejahr bei mindestens 1 000 000 Euro.
+    Für Geschäftsjahre ab 1. Jänner 2027 sind es mehr als eine Million Euro in zwei Jahren in Folge, oder schon im Folgejahr mindestens
+    1 500 000 Euro. Auch die Jahre davor werden dann an den neuen Werten gemessen (§ 906 Abs 58 UGB): Wer 2025 und 2026 nur über
+    700 000 Euro lag, aber nicht über einer Million, wird 2027 deshalb nicht pflichtig. Bei 500 000 Euro Umsatz dürfen Sie die
+    Einnahmen-Ausgaben-Rechnung nach § 4 Abs 3 EStG verwenden, solange Sie nicht freiwillig Bücher führen. Der Satz darunter rechnet nur
+    die Werte für Geschäftsjahre bis 2026. -/
 theorem frage_bilanzieren :
     pflicht (fun _ => 50000000) 5 = false ∧
     pflicht (fun _ => 80000000) 5 = true ∧

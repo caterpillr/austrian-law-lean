@@ -2,12 +2,13 @@ import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Datum
 
 /-!
-# Freiwilliges Sozialjahr: Teilnahme, Vereinbarung, Freistellung und Freizeit (§§ 6, 7, 12 bis 14, 17 FreiwG)
+# Freiwilliges Sozialjahr: Teilnahme, Vereinbarung, Freistellung und Freizeit (§§ 6, 7, 7a, 12 bis 14, 17 FreiwG)
 
 Freiwilligengesetz (FreiwG), BGBl. I Nr. 17/2012, Gesetzesnummer 20007753. Fassung: RIS, geltende Fassung am
 11. Dezember 2026, CC BY 4.0. § 6 (`NOR40254762`), § 7 (`NOR40254763`), § 12 (`NOR40254768`), § 13 (`NOR40254769`),
 § 14 (`NOR40254770`), § 17 (`NOR40254772`), § 24 (`NOR40254777`), alle ab 1. 9. 2023 (§ 46 Abs 16, `NOR40280200`).
-Historisch: § 7 in der Fassung vom 31. August 2023 (`NOR40235896`); § 13 Abs 1 lautete damals gleich
+Seit 1. Jänner 2027 (BGBl. I Nr. 126/2026, § 46 Abs 19, `NOR40282482`): § 7 (`NOR40282475`, bis zu 40 Wochenstunden in begründeten
+Ausnahmefällen) und § 7a (`NOR40282536`, Variante Ehrenamt). Historisch: § 7 in der Fassung vom 31. August 2023 (`NOR40235896`); § 13 Abs 1 lautete damals gleich
 (`NOR40137444`, nur „Der/die Teilnehmer/in“ statt „Der Teilnehmer bzw. die Teilnehmerin“).
 
 Zitate:
@@ -21,6 +22,16 @@ Zitate:
   34 Wochenstunden tätig sein. Die Teilnehmenden des Freiwilligen Sozialjahres dürfen keiner Einsatzstelle
   zugewiesen werden, bei der sie im Zeitpunkt des Einsatzes erwerbstätig sind oder eine Erwerbstätigkeit vor weniger
   als einem Jahr vor Abschluss der Einsatzvereinbarung beendet haben.“
+* **§ 7 FreiwG ab 1. Jänner 2027** (`NOR40282475`), neu nach den 34 Wochenstunden: „In begründeten Ausnahmefällen darf der Teilnehmer bzw.
+  die Teilnehmerin bis zu 40 Wochenstunden tätig sein.“
+* **§ 7a FreiwG ab 1. Jänner 2027:** „Auf einen 2000 Stunden umfassenden Dienst im Sinne des § 12c Abs. 1 Zivildienstgesetz 1986 (ZDG),
+  BGBl. Nr. 679/1986 in der jeweils geltenden Fassung, können ehrenamtliche Ersatzleistungen im Ausmaß von höchstens 400 Stunden
+  angerechnet werden (Variante Ehrenamt). Um die Variante in Anspruch zu nehmen, schließen die Teilnehmenden bis zum Beginn des sechsten
+  Monats des Freiwilligen Sozialjahres eine Vereinbarung mit dem anerkannten Träger des Freiwilligen Sozialjahres über eine ehrenamtliche
+  Ersatzleistung im Ausmaß von maximal 400 Stunden. Die ehrenamtliche Ersatzleistung ist beim selben Träger wie das Freiwillige Sozialjahr
+  zu erbringen.“ und „Der Teilnehmende hat der Zivildienstserviceagentur die Erbringung der ehrenamtlichen Ersatzleistung im Umfang von bis
+  zu 400 Stunden binnen fünf Jahren nach Ende des Freiwilligen Sozialjahres anhand einer vom Träger ausgestellten Bescheinigung
+  nachzuweisen. Für die Dauer der ehrenamtlichen Ersatzleistung ruhen sämtliche Ansprüche und Leistungen aufgrund des Freiwilligengesetzes.“
 * **§ 7 FreiwG in der Fassung vom 31. August 2023** (historisch, `NOR40235896`): „Die Teilnehmer/innen des
   Freiwilligen Sozialjahres sind Personen ohne einschlägige abgeschlossene Berufsausbildung nach Vollendung des 17.
   Lebensjahres – bei besonderer Eignung nach Vollendung des 16. Lebensjahres – die einmalig eine freiwillige
@@ -62,7 +73,8 @@ Zitate:
 * **Alter:** in vollendeten Lebensjahren am Tag des Beginns des Einsatzes; welcher Tag maßgeblich ist, sagt § 7 nicht
   (**Lesart**). Unter 17 Jahren entscheidet die Wertung „besondere Eignung“ (`Bewerbung.besondereEignung`).
 * **Dauer:** in ganzen Monaten; „sechs bis zwölf Monaten“ schließt beide Grenzen ein.
-* **Wochenstunden:** in Minuten, damit „nicht mehr als 34 Wochenstunden“ auf die Minute geprüft wird. Die Grenze
+* **Wochenstunden:** in Minuten, damit „nicht mehr als 34 Wochenstunden“ auf die Minute geprüft wird. Ab 2027 sind mehr als 34 und bis zu 40
+  Stunden nur in einem begründeten Ausnahmefall erlaubt (Wertung). Die Grenze
   ist eine Grenze für den Einsatz, keine Voraussetzung der Teilnahme: `wochenzeitZulaessig` geht nicht in
   `Bewerbung.teilnahme` ein.
 * **Ein Jahr seit dem Ende der Erwerbstätigkeit:** Endete sie am Tag `e`, ist die Zuweisung jedenfalls gesperrt, wenn die
@@ -131,7 +143,7 @@ die Unterschrift unter der Vereinbarung nach § 12.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 6, 7, 12 bis 14, 17 FreiwG | `alter_novelle_2023`, `tatsache_fehlt_dann_nein`, `freistellung_aufgerundet`, `erwerbssperre_lesarten`, `sperre_dann_nein`
+-- Modultabelle: §§ 6, 7, 7a, 12 bis 14, 17 FreiwG | `alter_novelle_2023`, `tatsache_fehlt_dann_nein`, `freistellung_aufgerundet`, `erwerbssperre_lesarten`, `sperre_dann_nein`
 
 namespace AustrianLawLean.FreiwG.Sozialjahr
 
@@ -142,8 +154,40 @@ open Grundlagen Grundlagen.Wertung
 /-- § 7 Satz 1: Dauer von sechs bis zwölf Monaten (beide Grenzen eingeschlossen). -/
 def dauerZulaessig (monate : Nat) : Bool := 6 ≤ monate && monate ≤ 12
 
-/-- § 7 Satz 3: höchstens 34 Wochenstunden, in Minuten (34 · 60 = 2040). -/
-def wochenzeitZulaessig (minuten : Nat) : Bool := minuten ≤ 34 * 60
+/-- Erster Tag der Fassung nach BGBl. I Nr. 126/2026. -/
+def abNovelle2027 : Datum := ⟨2027, 1, 1⟩
+
+/-- § 7 Satz 3 und 4: höchstens 34 Wochenstunden, in Minuten (34 · 60 = 2040); ab 1. Jänner 2027 in begründeten Ausnahmefällen
+    (`begruendet`) bis 40 Stunden. -/
+def wochenzeitZulaessig (stichtag : Datum) (minuten : Nat) (begruendet : Wertung) : Wertung :=
+  if minuten ≤ 34 * 60 then .ja
+  else if Datum.lt stichtag abNovelle2027 || decide (40 * 60 < minuten) then .nein
+  else begruendet
+
+/-- § 7a Satz 2 und 3: Ist die Vereinbarung über die Variante Ehrenamt fristgerecht und im zulässigen Ausmaß? `beginn`: erster Tag des
+    Sozialjahres, `abschluss`: Tag der Vereinbarung. Vor dem 1. Jänner 2027 `none`, ebenso im Abschnitt 4 (Auslandsdienste, § 27 Z 11).
+    Am Tag, an dem der sechste Monat beginnt, ist offen, ob das noch „bis zum Beginn“ ist. -/
+def varianteEhrenamtVereinbarung (beginn abschluss : Datum) (ersatzStunden : Nat) (selberTraeger abschnitt4 : Bool) : Option Wertung :=
+  if abschnitt4 || Datum.lt abschluss abNovelle2027 then none
+  else
+    let sechsterMonat := Datum.plusMonate beginn 5
+    some ((Wertung.ofBool (decide (ersatzStunden ≤ 400) && selberTraeger)).und
+      (if Datum.lt abschluss sechsterMonat then .ja else if abschluss == sechsterMonat then .offen else .nein))
+
+/-- § 7a Satz 6: Nachweis der Ersatzleistung binnen fünf Jahren nach Ende des Sozialjahres. -/
+def varianteEhrenamtNachweisRechtzeitig (ende nachweis : Datum) : Bool := Datum.le nachweis (Datum.plusMonate ende 60)
+
+example :
+    varianteEhrenamtVereinbarung ⟨2027, 9, 1⟩ ⟨2028, 1, 31⟩ 400 true false = some .ja ∧
+    varianteEhrenamtVereinbarung ⟨2027, 9, 1⟩ ⟨2028, 2, 1⟩ 400 true false = some .offen ∧
+    varianteEhrenamtVereinbarung ⟨2027, 9, 1⟩ ⟨2028, 2, 2⟩ 400 true false = some .nein ∧
+    varianteEhrenamtVereinbarung ⟨2027, 9, 1⟩ ⟨2027, 9, 1⟩ 401 true false = some .nein ∧
+    varianteEhrenamtVereinbarung ⟨2027, 9, 1⟩ ⟨2027, 9, 1⟩ 400 false false = some .nein ∧
+    varianteEhrenamtVereinbarung ⟨2027, 9, 1⟩ ⟨2027, 9, 1⟩ 400 true true = none ∧
+    varianteEhrenamtVereinbarung ⟨2026, 9, 1⟩ ⟨2026, 9, 1⟩ 400 true false = none ∧
+    varianteEhrenamtNachweisRechtzeitig ⟨2028, 8, 31⟩ ⟨2033, 8, 31⟩ = true ∧
+    varianteEhrenamtNachweisRechtzeitig ⟨2028, 8, 31⟩ ⟨2033, 9, 1⟩ = false := by
+  decide +kernel
 
 /-- Was über die Teilnahme am Freiwilligen Sozialjahr entscheidet (§ 7). Tatsachen sind Pflichtfelder, die zwei
     Wertungen haben die Voreinstellung `offen`. -/
@@ -245,8 +289,13 @@ theorem dauer_grenzen :
     dauerZulaessig 5 = false ∧ dauerZulaessig 6 = true ∧ dauerZulaessig 12 = true ∧ dauerZulaessig 13 = false := by
   decide
 
-/-- **Grenze der Wochenzeit (beidseitig):** 34 Stunden genau sind erlaubt, eine Minute mehr nicht. -/
-theorem wochenzeit_grenze : wochenzeitZulaessig 2040 = true ∧ wochenzeitZulaessig 2041 = false := by decide
+/-- **Grenze der Wochenzeit (beidseitig):** 34 Stunden genau sind erlaubt, eine Minute mehr bis 2026 nicht; ab 2027 entscheidet bis
+    40 Stunden der begründete Ausnahmefall, darüber nichts. -/
+theorem wochenzeit_grenze :
+    wochenzeitZulaessig ⟨2026, 12, 31⟩ 2040 .offen = .ja ∧ wochenzeitZulaessig ⟨2026, 12, 31⟩ 2041 .ja = .nein ∧
+    wochenzeitZulaessig ⟨2027, 1, 1⟩ 2041 .ja = .ja ∧ wochenzeitZulaessig ⟨2027, 1, 1⟩ 2041 .offen = .offen ∧
+    wochenzeitZulaessig ⟨2027, 1, 1⟩ 2400 .ja = .ja ∧ wochenzeitZulaessig ⟨2027, 1, 1⟩ 2401 .ja = .nein ∧
+    wochenzeitZulaessig ⟨2027, 1, 1⟩ 2400 .nein = .nein := by decide
 
 /-- **Grenze des Alters (beidseitig):** Mit 17 Jahren ist das Alter ohne Wertung erfüllt, mit 16 hängt es an der
     besonderen Eignung. -/
@@ -488,5 +537,8 @@ example :
     ({ schriftlich := false, vorBeginn := false, ziffern := fun _ => true,
        rueckerstattungAusbildungskosten := false } : Vereinbarung).maengel = [.nichtSchriftlich, .nichtVorBeginn] := by
   decide
+
+/-! Grenztage und Grenzzahlen (Gegenproben zur Mutationsprüfung). -/
+example : varianteEhrenamtVereinbarung ⟨2027, 1, 1⟩ abNovelle2027 100 true false = some .ja := by decide
 
 end AustrianLawLean.FreiwG.Sozialjahr

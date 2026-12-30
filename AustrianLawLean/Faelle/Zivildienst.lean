@@ -48,8 +48,8 @@ Drei Gesetze arbeiten Hand in Hand, ein viertes (ArbVG) springt danach ein:
 
 RIS, geltende Fassung am 5. Dezember 2026, CC BY 4.0. Der Wortlaut steht in den importierten Modulen:
 WG 2001 § 10 (`NOR40218180`), § 17 (`NOR40155277`), § 18 (`NOR40155278`), § 19 (`NOR40155280`), § 20
-(`NOR40218184`), § 26 (`NOR40218189`); ZDG § 1 (`NOR40249159`), § 5 (`NOR40263248`), § 5a
-(`NOR40211678`), § 7 (`NOR40263249`); APSG § 1 (`NOR40232287`), § 3 (`NOR40065150`), § 5
+(`NOR40218184`), § 26 (`NOR40218189`); ZDG § 1 (`NOR40282446`), § 5 (`NOR40282449`), § 5a
+(`NOR40211678`), § 7 (`NOR40282451`); APSG § 1 (`NOR40232287`), § 3 (`NOR40065150`), § 5
 (`NOR40047443`), § 6 (`NOR40047444`), § 7 (`NOR12115415`), § 12 (`NOR40047448`), § 13
 (`NOR40065151`); ArbVG § 105 (siehe `ArbVG.Kuendigungsanfechtung`).
 
@@ -110,7 +110,7 @@ theorem jonas_erklaerung :
 
 /-- Teil 3: Grundwehrdienst sechs Monate, ordentlicher Zivildienst bei Antritt am 1. Oktober 2027
     neun Monate (drei Monate länger). Hätte Jonas schon drei Monate Präsenzdienst hinter sich, wären es
-    noch sechs Monate Zivildienst. -/
+    noch sechs Monate Zivildienst. Jonas war 2026 tauglich: Für seinen Grundwehrdienst gälte das alte Wehrrecht (§ 61 Abs 38 WG 2001). -/
 theorem jonas_dauer :
     Wehrpflicht.grundwehrdienstMonate = 6 ∧
     Dauer.dauerMonate { antritt := ⟨2027, 10, 1⟩ } = 9 ∧

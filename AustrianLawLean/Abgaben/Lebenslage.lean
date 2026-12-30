@@ -53,7 +53,7 @@ steht nur, welche Funktion für welche Abgabe aufgerufen wird.
   `TourismusAbg.Naechtigungsabgabe.wienOrtstaxe`, andere Länder `TourismusAbg.Naechtigungsabgabe.summe`.
 * `Name.zoll`: `Einfuhr.Zoll.zoll`; `Name.einfuhrumsatzsteuer`: `Einfuhr.Einfuhrabgaben.eust`.
 * `Name.parkabgabe`: Wien `WrParkG.Parkometer.abgabeCent`, andere Länder `GemeindeAbg.Parkabgabe.abgabe`.
-* `Name.vignette`: `BStMG.Vignette.preis` (Preise nach der Vignettenpreisverordnung 2025).
+* `Name.vignette`: `BStMG.Vignette.preis` (Preise nach § 12 Abs 6 BStMG, nach dem Tag des Erwerbs).
 * `Name.reisedokumentgebuehr`: `GebG.Reisedokumente.gebuehrCent` (Zeile „Stempelgebühren …“).
 * `Name.elektrizitaetsabgabe`: `ElAbgG.Abgabe.abgabe`; `Name.erdgasabgabe`: `ErdgasAbgG.Abgabe.abgabe`.
 
@@ -74,8 +74,8 @@ Abgaben treffen mich?“ als Frage gibt es keine Entscheidung.
 * **Nichts aus einem Satz, der nicht gelesen ist (`vignette_ab_dezember_2026`, `lohnsteuer_andere_jahre`,
   `hund_vorarlberg`, `nova_vor_2022`, `zoll_ohne_rechtslage`, `co2_nur_modellierte_ware`):** Wo das RIS (7. 12. 2026) keinen Satz
   hergibt, steht in der Liste `Betrag.nichtBerechenbar`, nie eine Null und nie ein hochgerechneter Wert: bei einer Vignette
-  mit erstem Gültigkeitstag ab dem 1. 12. 2026 (die Vignettenpreisverordnung für 2026 ist nicht kundgemacht; die Grenze
-  nach unten, `vignette_preisgrundlage_grenzen`), bei der Lohnsteuer für ein Kalenderjahr außer 2026 und 2027, bei der
+  ohne Preisgrundlage (erster Gültigkeitstag vor dem 1. 12. 2025, Erwerb ab 2028 und einige Fälle 2027;
+  `vignette_preisgrundlage_grenzen`), bei der Lohnsteuer für ein Kalenderjahr außer 2026 und 2027, bei der
   Hundeabgabe in Vorarlberg (kein Landesgesetz gefunden; für Salzburg das Modul ebenso, `GemeindeAbg.Hundeabgabe`), bei der
   NoVA für ein Kalenderjahr vor 2022, beim Zoll und der Einfuhrumsatzsteuer einer Einfuhr ab Juli 2028 (die Rechtslage nach der
   Pauschale ist im Modul `Einfuhr.Zoll` nur eine Annahme) und bei CO2-Kosten für Waren, die `NEHG.Literpreis` nicht kennt.
@@ -265,7 +265,7 @@ def Name.norm : Name → String
   | .zoll => "ZollR-DG §§ 2 Abs 4, 86, 87; Unionsrecht (Pauschalzoll)"
   | .einfuhrumsatzsteuer => "UStG 1994 §§ 1 Abs 1 Z 3, 5, 10, 12 Abs 1 Z 2"
   | .parkabgabe => "Parkgebührengesetze der Länder, Wiener Parkometergesetz 2006"
-  | .vignette => "BStMG 2002 § 12; Vignettenpreisverordnung 2025"
+  | .vignette => "BStMG 2002 § 12"
   | .reisedokumentgebuehr => "GebG 1957 § 14 Tarifpost 9"
   | .elektrizitaetsabgabe => "ElAbgG §§ 1 bis 5, 7"
   | .erdgasabgabe => "ErdgasAbgG §§ 1 bis 6, 8"
@@ -384,8 +384,9 @@ structure Kfz where
   tankfuellungen : List NEHG.Literpreis.Tankfuellung := []
   /-- Parken in Kurzparkzonen. -/
   parken : Option Parken := none
-  /-- Gekaufte Vignette für Autobahnen und Schnellstraßen (mehrspurig, Pkw). -/
-  vignette : Option BStMG.Vignette.Vignette := none
+  /-- Gekaufte Vignette für Autobahnen und Schnellstraßen (mehrspurig, Pkw) mit dem Tag des Erwerbs, von dem der Preis
+      abhängt (§ 12 Abs 6 BStMG). -/
+  vignette : Option (BStMG.Vignette.Vignette × Datum) := none
 
 /-- Stromverbrauch des Jahres mit Preis (Elektrizitätsabgabe und Umsatzsteuer). -/
 structure Strom where
@@ -746,12 +747,6 @@ def parkenBetrag (l : Lebenslage) : Betrag :=
             | .nichtGeregelt => .nichtBerechenbar .landesgesetzRegeltNicht
             | .anderesModul => .nichtBerechenbar .modulOhneBetrag
 
-/-- Die Preisgrundlage der Vignette: nur für Vignetten mit erstem Gültigkeitstag ab 1. 12. 2025 und vor dem
-    1. 12. 2026 gelesen (Vignettenpreisverordnung 2025); danach ist keine Verordnung kundgemacht. -/
-def vignettePreise (v : BStMG.Vignette.Vignette) : Option BStMG.Vignette.Preise :=
-  if !Datum.lt v.erster ⟨2025, 12, 1⟩ && Datum.lt v.erster ⟨2026, 12, 1⟩ then some BStMG.Vignette.preise2025
-  else none
-
 /-- Der Preis der Vignette für den Pkw (mehrspurig). -/
 def vignetteBetrag (l : Lebenslage) : Betrag :=
   match l.pkw with
@@ -759,8 +754,8 @@ def vignetteBetrag (l : Lebenslage) : Betrag :=
   | some p =>
     match p.vignette with
     | none => .cent 0
-    | some v =>
-      match vignettePreise v with
+    | some (v, erworben) =>
+      match BStMG.Vignette.preisgrundlage erworben v with
       | none => .nichtBerechenbar .satzNichtGelesen
       | some pr => .cent (BStMG.Vignette.preis pr .mehrspurig v.typ)
 
@@ -1136,7 +1131,7 @@ theorem ohne_pkw_keine_kfz_abgaben (l : Lebenslage) (h : l.pkw = none) :
     Kfz-Abgaben in der Liste; die Liste kann also auch Kfz-Abgaben enthalten. -/
 theorem mit_pkw_alle_kfz_abgaben (l : Lebenslage) (p : Kfz) (hp : l.pkw = some p) (k : Kauf)
     (hk : p.kauf = some k) (f : NEHG.Literpreis.Tankfuellung) (hf : f ∈ p.tankfuellungen)
-    (pk : Parken) (hpk : p.parken = some pk) (v : BStMG.Vignette.Vignette) (hv : p.vignette = some v) :
+    (pk : Parken) (hpk : p.parken = some pk) (v : BStMG.Vignette.Vignette × Datum) (hv : p.vignette = some v) :
     ∀ n ∈ kfzAbgaben, n ∈ namen l := by
   intro n hn
   rw [in_liste_iff]
@@ -1147,14 +1142,13 @@ theorem mit_pkw_alle_kfz_abgaben (l : Lebenslage) (p : Kfz) (hp : l.pkw = some p
   simp [kfzAbgaben] at hn
   rcases hn with rfl | rfl | rfl | rfl | rfl | rfl <;> simp [bedingung, tankt, hp, hk, hpk, hv, hne]
 
-/-- **Befund (Kein Betrag aus einem nicht gelesenen Satz):** Eine Vignette mit erstem Gültigkeitstag ab
-    1. 12. 2026 hat keine Preisgrundlage (die Vignettenpreisverordnung für 2026 ist im RIS nicht kundgemacht,
-    7. 12. 2026): Der Betrag in der Liste ist `nichtBerechenbar`, nicht null und nicht der Preis des Vorjahres. -/
-theorem vignette_ab_dezember_2026 (l : Lebenslage) (p : Kfz) (hp : l.pkw = some p)
-    (v : BStMG.Vignette.Vignette) (hv : p.vignette = some v)
-    (h : Datum.lt v.erster ⟨2026, 12, 1⟩ = false) :
+/-- **Befund (Kein Betrag ohne Preisgrundlage):** Hat eine Vignette zum Tag des Erwerbs keine Preisgrundlage, ist der
+    Betrag in der Liste `nichtBerechenbar`, nicht null und nicht der Preis eines anderen Jahres. -/
+theorem vignette_ohne_preisgrundlage (l : Lebenslage) (p : Kfz) (hp : l.pkw = some p)
+    (v : BStMG.Vignette.Vignette) (d : Datum) (hv : p.vignette = some (v, d))
+    (h : BStMG.Vignette.preisgrundlage d v = none) :
     vignetteBetrag l = .nichtBerechenbar .satzNichtGelesen := by
-  simp [vignetteBetrag, hp, hv, vignettePreise, h]
+  simp [vignetteBetrag, hp, hv, h]
 
 /-- **Befund (Mieter, Modellfolge):** Die Liste eines Mieters ist im Modell nie vollständig: Die Grundsteuer steht in
     der Liste (im Modell trägt sie der Mieter über die Betriebskosten, Annahme 2), aber der Einheitswert und der Hebesatz
@@ -1190,13 +1184,13 @@ theorem hund_vorarlberg (l : Lebenslage) (h : Hund) (s : Nat) (hl : l.land = .vo
     hundBetrag l h = .nichtBerechenbar .keinLandesgesetzGefunden := by
   simp [hundBetrag, hs, hl, GemeindeAbg.Hundeabgabe.abgabe, landVon]
 
-/-- Die Grenzen der Preisgrundlage der Vignette: für einen ersten Gültigkeitstag am 1. 12. 2026 keine, am 1. 12. 2025
-    die der Verordnung 2025, am 30. 11. 2025 keine (der Preis der Vorverordnung wird hier nicht angewendet). Die Fälle
-    der Lohnsteuer und der Hundeabgabe in Vorarlberg stehen in `lohnsteuer_andere_jahre` und `hund_vorarlberg`. -/
+/-- Die Grenzen der Preisgrundlage der Vignette, am Beispiel: die Jahresvignette 2027 hat beim Erwerb bis Ende 2027 einen
+    Preis, ab 2028 keinen. Die Fälle der Lohnsteuer und der Hundeabgabe in Vorarlberg stehen in `lohnsteuer_andere_jahre`
+    und `hund_vorarlberg`. -/
 theorem vignette_preisgrundlage_grenzen :
-    vignettePreise ⟨.jahres, ⟨2026, 12, 1⟩⟩ = none ∧
-    (vignettePreise ⟨.jahres, ⟨2025, 12, 1⟩⟩).isSome = true ∧
-    (vignettePreise ⟨.jahres, ⟨2025, 11, 30⟩⟩) = none := by
+    (BStMG.Vignette.preisgrundlage ⟨2026, 12, 1⟩ (BStMG.Vignette.jahresvignette 2027)).isSome = true ∧
+    (BStMG.Vignette.preisgrundlage ⟨2027, 12, 31⟩ (BStMG.Vignette.jahresvignette 2027)).isSome = true ∧
+    BStMG.Vignette.preisgrundlage ⟨2028, 1, 1⟩ (BStMG.Vignette.jahresvignette 2027) = none := by
   decide
 
 /-- Die Summe der Beträge ist genau dann eine Zahl, wenn jeder Betrag eine Zahl ist. -/
