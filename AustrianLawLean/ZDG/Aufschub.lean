@@ -1,3 +1,4 @@
+import AustrianLawLean.ZDG.Verlaengerung
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Lebensalter
 import AustrianLawLean.Grundlagen.Fristende
@@ -6,8 +7,8 @@ import AustrianLawLean.Grundlagen.Aufschubgrenze
 /-!
 # Befreiung, Aufschub, Teilung und außerordentlicher Zivildienst (§§ 7 Abs 3, 13, 13a, 14, 21 Abs 3 ZDG)
 
-Fassung: RIS, geltende Fassung am 24. Dezember 2026, CC BY 4.0, Gesetzesnummer `10005603`. ZDG § 7 (`NOR40263249`), § 13 (`NOR40263251`),
-§ 13a (`NOR40068159`), § 14 (`NOR40068160`), § 21 (`NOR40221549`).
+Fassung: RIS, geltende Fassung am 30. Dezember 2026, CC BY 4.0, Gesetzesnummer `10005603`. ZDG § 7 (`NOR40282451`), § 13 (`NOR40263251`),
+§ 13a (`NOR40068159`), § 14 (`NOR40068160`), § 21 (`NOR40282457`), § 21a (`NOR40282458`, seit 29. Dezember 2026; siehe `ZDG.Verlaengerung`).
 
 Zitate:
 * **§ 7 Abs 3 ZDG:** „Dem Zivildienstpflichtigen kann auf Antrag vor der Zuweisung eine einmalige Teilung der Zivildienstleistung gewährt
@@ -41,6 +42,10 @@ Zitate:
 * **§ 21 Abs 2 ZDG:** „Die §§ 8 (ausgenommen Abs. 2), 9, 11 (ausgenommen Abs. 1, soweit dieser die Angabe des Zeitpunktes, in dem der
   Zivildienst endet, und den Ausspruch der Verpflichtung nach Abs. 1 letzter Satz betrifft), 12, 13, 13a, 15, 17, 18, 19, 19a und 20 sind
   anzuwenden.“
+* **§ 21a Abs 1 Satz 2 ZDG** (seit 29. Dezember 2026): „Aus diesem Anlass ist bescheidmäßig die Verpflichtung zur Leistung des
+  außerordentlichen Zivildienstes für die Dauer von bis zu zwei Monaten innerhalb von zwei Jahren ab dem Datum des Endes der Ableistung des
+  Zivildienstes festzustellen, falls der außerordentliche Zivildienst in den Fällen des § 21 Abs. 1 vom zuständigen Bundesminister durch
+  Verordnung angeordnet wird.“
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
@@ -111,6 +116,11 @@ Ob das Jahr noch lief, erörtert er nicht.
 * **Der Verweis für den außerordentlichen Zivildienst nennt weder § 8 Abs 2 noch §§ 14 und 16 (`verweis_ohne_aufschub`).**
 
 ## Nicht modelliert
+
+* @nicht-modelliert 10005603/p21a/abs1/satz1: Bestätigung über Beginn und Ende.
+* @nicht-modelliert 10005603/p21a/abs2: Einschränkung der Anordnung durch Verordnung (Sparten, Länder, Zeit).
+* @nicht-modelliert 10005603/p21a/abs3: Antritt am übernächsten Arbeitstag, ohne eigene Rechnung.
+* @nicht-modelliert 10005603/p21a/abs4: Wahl der Einrichtung.
 
 * Die Fälligkeit „jedes dritte Jahr“ bzw. „jedes zweite Jahr“: Ab welchem Tag gezählt wird, sagt der Text nicht; der Fälligkeitstag ist eine
   Eingabe.
@@ -423,5 +433,30 @@ theorem verweis_ohne_aufschub :
     vomVerweisErfasst .p13 = .ja ∧ vomVerweisErfasst (.p8 4) = .ja ∧ vomVerweisErfasst (.p11 1) = .offen ∧
     vomVerweisErfasst (.p11 2) = .ja ∧ vomVerweisErfasst .p10 = .nein := by
   decide
+
+/-! ## Außerordentlicher Zivildienst nach dem Ende des ordentlichen (§ 21a, seit 29. Dezember 2026) -/
+
+/-- § 21a Abs 1 Satz 2: Fällt der Einsatztag `tag` in die zwei Jahre nach dem Ende des ordentlichen Dienstes (`ende`), in denen die
+    Verpflichtung zu bis zu zwei Monaten außerordentlichem Dienst festzustellen ist? Sie greift erst, wenn der Bundesminister den Dienst durch
+    Verordnung anordnet (`angeordnet`). Vor dem 29. Dezember 2026 beendeter Dienst: `none` (der Bescheid ergeht „aus diesem Anlass“, ein
+    Übergang ist nicht geregelt).
+    @key 10005603/p21a/abs1/satz2 -/
+def ausserordentlichNachDienstende (ende tag : Datum) (angeordnet : Bool) : Option Bool :=
+  if Datum.lt ende Verlaengerung.abNovelle2026 then none
+  else some (angeordnet && Datum.lt ende tag && Datum.le tag (Datum.plusMonate ende 24))
+
+/-- § 21a Abs 1 Satz 2: Höchstdauer in Monaten. -/
+def hoechstMonateNachDienstende : Nat := 2
+
+example :
+    ausserordentlichNachDienstende ⟨2027, 3, 31⟩ ⟨2029, 3, 31⟩ true = some true ∧
+    ausserordentlichNachDienstende ⟨2027, 3, 31⟩ ⟨2029, 4, 1⟩ true = some false ∧
+    ausserordentlichNachDienstende ⟨2027, 3, 31⟩ ⟨2028, 1, 1⟩ false = some false ∧
+    ausserordentlichNachDienstende ⟨2027, 3, 31⟩ ⟨2027, 3, 31⟩ true = some false ∧
+    ausserordentlichNachDienstende ⟨2026, 12, 28⟩ ⟨2027, 6, 1⟩ true = none ∧ hoechstMonateNachDienstende = 2 := by
+  decide +kernel
+
+/-! Grenztage und Grenzzahlen (Gegenproben zur Mutationsprüfung). -/
+example : ausserordentlichNachDienstende ⟨2026, 12, 29⟩ ⟨2027, 1, 1⟩ true = some true := by decide
 
 end AustrianLawLean.ZDG.Aufschub

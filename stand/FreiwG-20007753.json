@@ -60,7 +60,10 @@
       "historisch": [
         "NOR40235896"
       ],
-      "notiz": "NOR40235896: Fassung bis 31.8.2023 (besondere Eignung ab 16, ohne Erwerbssperre), Vergleich in FreiwG/Sozialjahr.lean"
+      "notiz": "NOR40235896: Fassung bis 31.8.2023 (besondere Eignung ab 16, ohne Erwerbssperre), Vergleich in FreiwG/Sozialjahr.lean",
+      "bekannt": [
+        "NOR40282475"
+      ]
     },
     {
       "kurz": "FreiwG",
@@ -79,7 +82,10 @@
       "historisch": [
         "NOR40137439"
       ],
-      "notiz": "NOR40137439: Fassung bis 31.8.2023 (Taschengeld mindestens 50 %), Vergleich in FreiwG/Dienste.lean"
+      "notiz": "NOR40137439: Fassung bis 31.8.2023 (Taschengeld mindestens 50 %), Vergleich in FreiwG/Dienste.lean",
+      "bekannt": [
+        "NOR40282476"
+      ]
     },
     {
       "kurz": "FreiwG",
@@ -181,6 +187,9 @@
       ],
       "historisch": [
         "NOR40137452"
+      ],
+      "bekannt": [
+        "NOR40282478"
       ]
     },
     {
@@ -245,24 +254,28 @@
         "NOR40137458",
         "NOR40222456"
       ],
-      "notiz": "NOR40137458: Fassung vom 31.12.2012 (§ 27 Z 1: Gedenkdienst im In- und Ausland), zitiert in FLAG/Freiwilligendienst.lean und ZDG/Freiwilligendienst.lean"
+      "notiz": "NOR40137458: Fassung vom 31.12.2012 (§ 27 Z 1: Gedenkdienst im In- und Ausland), zitiert in FLAG/Freiwilligendienst.lean und ZDG/Freiwilligendienst.lean",
+      "bekannt": [
+        "NOR40282479"
+      ]
     },
     {
       "kurz": "FreiwG",
       "gesetzesnummer": "20007753",
       "art": "§",
       "nummer": "46",
-      "dokumentnummer": "NOR40280200",
-      "hash": "sha256:87b10964e400094a7f7127f2b14d7b96ff862bcba14e99da6e4e9c3feb775666",
+      "dokumentnummer": "NOR40282482",
+      "hash": "sha256:8d7aeb892889bbe1a4c1c428e23f963c49faa2bb03a94a50aba1d1aa9567eb70",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-13",
+      "hash_stand": "2026-12-30",
       "dateien": [
         "AustrianLawLean/FreiwG/Dienste.lean",
         "AustrianLawLean/FreiwG/Geltung.lean",
         "AustrianLawLean/FreiwG/Sozialjahr.lean"
       ],
       "historisch": [
-        "NOR40235898"
+        "NOR40235898",
+        "NOR40280200"
       ]
     },
     {
@@ -341,6 +354,9 @@
         "NOR40198301",
         "NOR40222457",
         "NOR40254780"
+      ],
+      "bekannt": [
+        "NOR40282480"
       ]
     },
     {
@@ -476,6 +492,9 @@
       ],
       "historisch": [
         "NOR40137470"
+      ],
+      "bekannt": [
+        "NOR40282481"
       ]
     },
     {
@@ -495,6 +514,18 @@
         "NOR40222976",
         "NOR40137472"
       ]
+    },
+    {
+      "kurz": "FreiwG",
+      "gesetzesnummer": "20007753",
+      "art": "§",
+      "nummer": "7a",
+      "dokumentnummer": "NOR40282536",
+      "gilt_ab": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/FreiwG/Sozialjahr.lean"
+      ],
+      "notiz": "neu mit 1. Jänner 2027"
     }
   ],
   "judikatur": [
