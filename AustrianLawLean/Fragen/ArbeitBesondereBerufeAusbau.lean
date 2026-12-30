@@ -52,7 +52,7 @@ example : BaeckAG.urlaubstagAngekuendigt ⟨2026, 12, 9⟩ ⟨2027, 3, 10⟩ = s
 
 /-- **Frage:** Sie arbeiten in einer österreichischen Bäckerei. Kann der Arbeitgeber bestraft werden, wenn er den Sonntagszuschlag nicht zahlt?
     **Antwort:** Nein, nicht nach diesem Gesetz: seine Strafbestimmung nennt den Sonntagszuschlag nicht. Den Zuschlag von 100 Prozent können Sie trotzdem verlangen (§§ 13 und 20 des Bäckereiarbeiter/innengesetzes). -/
-example : BaeckAG.strafeP20 ⟨2026, 12, 29⟩ .p13 false false = .nichtInP20 := by decide
+example : BaeckAG.strafeP20 ⟨2026, 12, 29⟩ .p13 false false false = .nichtInP20 := by decide
 
 /-- **Frage:** Sie arbeiten in einer österreichischen Bäckerei 20 Minuten lang am Stück Pause und später noch einmal 15 Minuten. Haben Sie damit Ihre gesetzliche Ruhepause bekommen?
     **Antwort:** Das ist offen. Verlangt ist eine Ruhepause von einer halben Stunde; ob zwei kürzere Teile genügen, sagt der Text nicht (§ 6 Abs 1 des Bäckereiarbeiter/innengesetzes). -/

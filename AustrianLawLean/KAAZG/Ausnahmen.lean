@@ -67,7 +67,8 @@ Abfragen in den Rechtssätzen (30. 12. 2026): „KA-AZG § 5“ 2 Treffer (Justi
 ## Geltungsbeginn
 
 Vor dem Tag, an dem die gelesene Fassung gilt, geben die datierten Funktionen `none` oder `nichtGeregelt`: § 5 vor dem 1. 9. 2008,
-§§ 5a bis 5c vor dem 1. 8. 2002, §§ 7, 8, 11b und 12 vor dem 1. 1. 2015. Frühere Fassungen sind nicht modelliert.
+§§ 5a bis 5c vor dem 1. 8. 2002, §§ 7, 8, 11b und 12 vor dem 1. 1. 2015. Funktionen ohne Datumsangabe gelten nur für Sachverhalte ab diesen Tagen. Frühere Fassungen sind nicht modelliert und wurden nicht
+gelesen.
 
 ## Nicht modelliert
 
