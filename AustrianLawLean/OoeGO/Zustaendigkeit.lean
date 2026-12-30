@@ -1,4 +1,5 @@
 import AustrianLawLean.GemeindeOrdnung.Sitzungsfristen
+import AustrianLawLean.Grundlagen.Wertung
 
 /-!
 # Oö. Gemeindeordnung 1990: Zuständigkeit von Bürgermeister, Gemeindevorstand und Gemeinderat
@@ -44,20 +45,36 @@ erstmals für Maßnahmen des Haushaltsjahres 2020 anzuwenden. Die Funktionen ant
 Abgefragt am 30. Dezember 2026 (VwGH, Norm „GdO OÖ 1990“): § 56 sieben Rechtssätze, § 58 acht, § 59 zwei; gelesen die zu den
 hier berührten Fragen.
 
-* VwGH 15. November 2007, 2005/07/0100 (ECLI:AT:VWGH:2007:2005070100.X01): zur Vertretung nach außen, ergangen zu § 58 Abs 1
-  GdO 1979 und nach dem Hinweis auf den Stammrechtssatz auch für § 58 Abs 1 und § 56 Abs 2 Z 11 GdO 1990: Die innere
-  Willensbildung beschränkt die Vertretungsmacht des Bürgermeisters nach außen nicht (»daß nach der ausdrücklichen
-  Vertretungsregelung in § 58 Abs 1 OÖ GdO 1979 die Vertretungsbefugnis des Bürgermeisters nach außen eine unbeschränkte ist«).
+* VwGH 26. Jänner 1996, 95/17/0206 (ECLI:AT:VWGH:1996:1995170206.X01), zu § 58 Abs 1: »Vertretungshandlungen des Bürgermeisters nach
+  außen wirksam sind, auch wenn hiefür allenfalls erforderliche Beschlüsse des Gemeinderats im Innenverhältnis nicht vorliegen«
+  (entschieden für eine Beschwerde, die ein vom Bürgermeister Bevollmächtigter erhob).
+* OGH RS0014664 (ECLI:AT:OGH0002:1981:RS0014664), zu einem Rechtsgeschäft und zur niederösterreichischen Gemeindeordnung:
+  siehe „Spannungen“.
 * VwGH 19. Dezember 2017, Ra 2017/16/0151 (ECLI:AT:VWGH:2017:RA2017160151.L03): § 56 Abs 2 Z 11 regelt nur, welches Organ die
   Revision erhebt, wenn die Gemeinde selbst Revisionswerberin ist.
 * VwGH 10. September 2019, Ra 2018/16/0169 (ECLI:AT:VWGH:2019:RA2018160169.L01): »Die Gemeinde hat jedoch keine Berechtigung,
   Revision gemäß Art 133 Abs. 1 Z 1 B-VG zu erheben, wenn eines ihrer Organe belangte Behörde vor dem Verwaltungsgericht war«.
 
+## Spannungen
+
+### Vertretung nach außen: Verfahrenshandlung und Rechtsgeschäft
+**Art:** Gerichte
+
+**Wortlaut:** § 58 Abs 1 „Der Bürgermeister vertritt die Gemeinde nach außen.“ (`LOO40019984`)
+
+**Rechtsprechung:** VwGH 95/17/0206, 26. Jänner 1996: »Vertretungshandlungen des Bürgermeisters nach außen wirksam sind«. OGH
+RS0014664, ergangen zur niederösterreichischen Gemeindeordnung: »beinhalten eine Beschränkung der allgemeinen Vertretungsbefugnis
+des Bürgermeisters«.
+
+**Modell:** Für eine Verfahrenshandlung folgt `vertretungsmacht` dem VwGH; für ein Rechtsgeschäft, das intern ein anderes Organ
+beschließen muss, ist das Ergebnis offen (`none`): Die Übertragung der OGH-Rechtsprechung auf Oberösterreich ist eine Analogie,
+eine Entscheidung zur Oö. GemO wurde nicht gesucht. Beispiel `rechtsgeschaeft_offen`.
+
 ## Befunde
 
-* **Beim Bürgermeister gibt es keine Obergrenze, beim Vorstand schon.** Bis 0,05 % der Einzahlungen (mindestens 2 000 €) vergibt der
+* **Die Grenze des Bürgermeisters wächst ohne festen Höchstbetrag mit den Einzahlungen, die des Vorstands nicht.** Bis 0,05 % der Einzahlungen (mindestens 2 000 €) vergibt der
   Bürgermeister, darüber der Vorstand bis 1 %, höchstens 100 000 €; was darüber liegt, fällt an den Gemeinderat
-  (`vergabe_vorstand_gdw`). Bei Einzahlungen ab 200 Millionen Euro bleibt für den Vorstand kein Vergabebetrag
+  (`vergabe_vorstand_gdw`; für laufende Anschaffungen nach Z 4 offen). Bei Einzahlungen ab 200 Millionen Euro bleibt für den Vorstand kein Vergabebetrag
   (`vorstand_ohne_vergabe_ab_zweihundert_millionen`).
 * **Die Fördergrenze des Vorstands liegt immer zwischen 500 € und 2 000 €** (`foerderung_grenzen`).
 
@@ -83,6 +100,7 @@ hier berührten Fragen.
 namespace AustrianLawLean.OoeGO.Zustaendigkeit
 
 open AustrianLawLean.Grundlagen
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.GemeindeOrdnung.Sitzungsfristen
 
 /-- Die drei Organe, um die es geht. -/
@@ -102,11 +120,14 @@ des Bürgermeisters). -/
 def imVorstandsRahmen (einzahlungen betrag : Nat) : Bool :=
   decide (betrag * 100 ≤ einzahlungen ∧ betrag ≤ 10000000)
 
-/-- § 56 Abs 2 Z 2, § 58 Abs 2 Z 7, § 43 Abs 1: Wer veräußert bewegliche Sachen oder vergibt einen Bau-, Liefer- oder
+/-- `laufend`: eine zur laufenden Geschäftsführung erforderliche Anschaffung (§ 58 Abs 2 Z 4); liegt sie über der Grenze der Z 7,
+sagt der Text nicht, wie sich Z 4 und Z 7 verhalten (`none`).
+
+§ 56 Abs 2 Z 2, § 58 Abs 2 Z 7, § 43 Abs 1: Wer veräußert bewegliche Sachen oder vergibt einen Bau-, Liefer- oder
 Dienstleistungsauftrag? `betrag` ist der Gesamtbetrag, bei regelmäßig wiederkehrenden Vergaben der Jahresbetrag.
 `uebertragen`: eine Übertragungsverordnung nach § 43 Abs 3 betrifft das Vorhaben (dann entscheidet ihr Inhalt: `none`). -/
-def vergabe (einzahlungen betrag : Nat) (uebertragen : Bool) (stichtag : Datum) : Option Organ :=
-  if uebertragen || !Datum.le beginn stichtag then none
+def vergabe (einzahlungen betrag : Nat) (uebertragen : Bool) (laufend : Wertung) (stichtag : Datum) : Option Organ :=
+  if uebertragen || !Datum.le beginn stichtag || (laufend != .nein && !buergermeisterVergibt einzahlungen betrag) then none
   else some (if buergermeisterVergibt einzahlungen betrag then .buergermeister
     else if imVorstandsRahmen einzahlungen betrag then .vorstand else .gemeinderat)
 
@@ -133,7 +154,7 @@ def mahnklage (betrag : Nat) (stichtag : Datum) : Option Organ :=
 
 /-- Die Stelle, um die es bei einem privatrechtlichen Dienstverhältnis geht (§ 56 Abs 2 Z 5 lit a bis c). -/
 inductive Stelle where
-  | amtsleitung | heimleitung | sonstige
+  | amtsleitung | stellvertretung | heimleitung | sonstige
   deriving DecidableEq, Repr
 
 /-- § 58 Abs 2 Z 5: nicht länger als drei Monate. `ende` ist der letzte Tag des befristeten Dienstverhältnisses, `none` eines
@@ -142,6 +163,7 @@ def kurzfristig (anfang : Datum) (ende : Option Datum) : Option Bool :=
   match ende with
   | none => some false
   | some e =>
+    if Datum.lt e anfang then none else
     let grenze := anfang.plusMonate 3
     if Datum.lt e grenze then some true else if e = grenze then none else some false
 
@@ -161,18 +183,26 @@ Revision; war eines ihrer Organe belangte Behörde, hat die Gemeinde keine Revis
 def revision (eigenesOrganBelangteBehoerde : Bool) (stichtag : Datum) : Option (Option Organ) :=
   seit beginn stichtag (if eigenesOrganBelangteBehoerde then none else some .vorstand)
 
-/-- § 58 Abs 1 (VwGH 2005/07/0100): Gibt der Bürgermeister eine Erklärung für die Gemeinde nach außen ab, beschränkt die innere
-Zuständigkeit (`intern`) seine Vertretungsmacht nicht. Für eine Erklärung eines anderen Organs sagt § 58 Abs 1 nichts. -/
-def vertretungsmacht (erklaerend : Organ) (intern : Organ) : Option Bool :=
-  let _ := intern
-  if erklaerend = .buergermeister then some true else none
+/-- Die Art der Erklärung nach außen. -/
+inductive Erklaerung where
+  | verfahrenshandlung | rechtsgeschaeft
+  deriving DecidableEq, Repr
+
+/-- § 58 Abs 1: Gibt der Bürgermeister eine Erklärung für die Gemeinde nach außen ab, obwohl intern (`intern`) ein anderes Organ
+zuständig ist: Wirkt sie? Verfahrenshandlung: ja (VwGH 95/17/0206). Rechtsgeschäft bei fremder Zuständigkeit: offen (siehe
+„Spannungen“). Für eine Erklärung eines anderen Organs sagt § 58 Abs 1 nichts. -/
+def vertretungsmacht (erklaerend : Organ) (art : Erklaerung) (intern : Organ) : Option Bool :=
+  if erklaerend ≠ .buergermeister then none
+  else match art with
+    | .verfahrenshandlung => some true
+    | .rechtsgeschaeft => if intern = .buergermeister then some true else none
 
 /-! ## Sätze und Beispiele -/
 
 /-- Der Vorstand vergibt genau dann, wenn der Betrag über der Grenze des Bürgermeisters liegt und im Rahmen des § 56 Abs 2 Z 2
 bleibt. -/
 theorem vergabe_vorstand_gdw (v b : Nat) (s : Datum) (h : Datum.le beginn s = true) :
-    vergabe v b false s = some .vorstand ↔
+    vergabe v b false .nein s = some .vorstand ↔
       ¬(b * 2000 ≤ v ∨ b ≤ 200000) ∧ b * 100 ≤ v ∧ b ≤ 10000000 := by
   unfold vergabe buergermeisterVergibt imVorstandsRahmen
   rw [h]
@@ -183,17 +213,19 @@ theorem vergabe_vorstand_gdw (v b : Nat) (s : Datum) (h : Datum.le beginn s = tr
     · simp [h1, h2]
 
 /-- Einzahlungen von 3 Millionen Euro: Bürgermeister bis 2 000 €, Vorstand bis 30 000 €, darüber der Gemeinderat. -/
-example : vergabe 300000000 200000 false ⟨2027, 1, 1⟩ = some .buergermeister ∧
-    vergabe 300000000 200001 false ⟨2027, 1, 1⟩ = some .vorstand ∧
-    vergabe 300000000 3000000 false ⟨2027, 1, 1⟩ = some .vorstand ∧
-    vergabe 300000000 3000001 false ⟨2027, 1, 1⟩ = some .gemeinderat ∧
-    vergabe 300000000 3000001 true ⟨2027, 1, 1⟩ = none ∧
-    vergabe 300000000 1 false ⟨2019, 12, 31⟩ = none := by decide
+example : vergabe 300000000 200000 false .nein ⟨2027, 1, 1⟩ = some .buergermeister ∧
+    vergabe 300000000 200001 false .nein ⟨2027, 1, 1⟩ = some .vorstand ∧
+    vergabe 300000000 3000000 false .nein ⟨2027, 1, 1⟩ = some .vorstand ∧
+    vergabe 300000000 3000001 false .nein ⟨2027, 1, 1⟩ = some .gemeinderat ∧
+    vergabe 300000000 3000001 true .nein ⟨2027, 1, 1⟩ = none ∧
+    vergabe 300000000 1 false .nein ⟨2019, 12, 31⟩ = none ∧
+    vergabe 300000000 200001 false .ja ⟨2027, 1, 1⟩ = none ∧
+    vergabe 300000000 200000 false .ja ⟨2027, 1, 1⟩ = some .buergermeister := by decide
 
 /-- Bei Einzahlungen ab 200 Millionen Euro fällt kein Vergabebetrag mehr an den Vorstand: Was der Bürgermeister nicht vergeben darf,
 liegt über 100 000 €. -/
 theorem vorstand_ohne_vergabe_ab_zweihundert_millionen (v b : Nat) (s : Datum) (hv : 20000000000 ≤ v) :
-    vergabe v b false s ≠ some .vorstand := by
+    vergabe v b false .nein s ≠ some .vorstand := by
   intro h
   by_cases hs : Datum.le beginn s = true
   · have := (vergabe_vorstand_gdw v b s hs).1 h
@@ -201,8 +233,8 @@ theorem vorstand_ohne_vergabe_ab_zweihundert_millionen (v b : Nat) (s : Datum) (
   · simp [vergabe, hs] at h
 
 /-- Einzahlungen von 200 Millionen Euro: 100 000 € vergibt noch der Bürgermeister, ein Cent mehr geht an den Gemeinderat. -/
-example : vergabe 20000000000 10000000 false ⟨2027, 1, 1⟩ = some .buergermeister ∧
-    vergabe 20000000000 10000001 false ⟨2027, 1, 1⟩ = some .gemeinderat := by decide
+example : vergabe 20000000000 10000000 false .nein ⟨2027, 1, 1⟩ = some .buergermeister ∧
+    vergabe 20000000000 10000001 false .nein ⟨2027, 1, 1⟩ = some .gemeinderat := by decide
 
 /-- Die Fördergrenze des Vorstands: bis 500 € immer im Rahmen, über 2 000 € nie, gleich wie groß die Gemeinde ist. -/
 theorem foerderung_grenzen (v b : Nat) :
@@ -248,21 +280,27 @@ example : aufnahme .sonstige ⟨2027, 3, 1⟩ (some ⟨2027, 5, 31⟩) = some .b
     aufnahme .sonstige ⟨2027, 3, 1⟩ none = some .vorstand ∧
     aufnahme .amtsleitung ⟨2027, 3, 1⟩ none = some .gemeinderat ∧
     aufnahme .heimleitung ⟨2027, 3, 1⟩ none = some .gemeinderat ∧
+    aufnahme .stellvertretung ⟨2027, 3, 1⟩ none = some .gemeinderat ∧
+    aufnahme .sonstige ⟨2027, 3, 1⟩ (some ⟨2027, 2, 1⟩) = none ∧
     aufnahme .amtsleitung ⟨2027, 3, 1⟩ (some ⟨2027, 4, 1⟩) = none := by decide
 
-/-- Rechtsprechungssatz (VwGH Ra 2018/16/0169): War ein Organ der Gemeinde belangte Behörde, gibt es kein Organ, das für sie
-Revision erheben könnte. -/
+/-- Rechtsprechungssatz (VwGH Ra 2018/16/0169): War ein Organ der Gemeinde belangte Behörde, hat die Gemeinde keine Revision nach Art 133
+Abs 1 Z 1 B-VG; eine Amtsrevision des Organs ist nicht modelliert. -/
 theorem keine_revision_als_behoerde (s : Datum) (h : Datum.le beginn s = true) :
     revision true s = some none ∧ revision false s = some (some .vorstand) := by
   simp [revision, seit, h]
 
 example : revision true ⟨2027, 1, 1⟩ = some none := by decide
 
-/-- Rechtsprechungssatz (VwGH 2005/07/0100): Die Erklärung des Bürgermeisters nach außen bindet, auch wenn intern der Vorstand oder
-der Gemeinderat zuständig ist. -/
+/-- Rechtsprechungssatz (VwGH 95/17/0206): Eine Verfahrenshandlung des Bürgermeisters wirkt nach außen, auch wenn der Beschluss
+des intern zuständigen Organs fehlt. -/
 theorem buergermeister_vertritt_trotz_interner_zustaendigkeit (intern : Organ) :
-    vertretungsmacht .buergermeister intern = some true := rfl
+    vertretungsmacht .buergermeister .verfahrenshandlung intern = some true := rfl
 
-example : vertretungsmacht .buergermeister .vorstand = some true ∧ vertretungsmacht .vorstand .vorstand = none := by decide
+/-- Beim Rechtsgeschäft, das ein anderes Organ beschließen muss, legt das Modell nichts fest. -/
+theorem rechtsgeschaeft_offen :
+    vertretungsmacht .buergermeister .rechtsgeschaeft .gemeinderat = none ∧
+    vertretungsmacht .buergermeister .rechtsgeschaeft .buergermeister = some true ∧
+    vertretungsmacht .vorstand .verfahrenshandlung .vorstand = none := by decide
 
 end AustrianLawLean.OoeGO.Zustaendigkeit

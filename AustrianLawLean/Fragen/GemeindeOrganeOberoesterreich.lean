@@ -15,11 +15,11 @@ open AustrianLawLean.OoeGO
 open AustrianLawLean.Grundlagen.Wertung
 
 /-- **Frage:** Sie sind Bürgermeisterin in Oberösterreich. Ihre Gemeinde hat laut Voranschlag 3 Millionen Euro Einzahlungen aus der
-laufenden Geschäftstätigkeit. Dürfen Sie 2027 allein einen Auftrag über 2 500 Euro vergeben?
+laufenden Geschäftstätigkeit. Dürfen Sie 2027 allein einen Auftrag über 2 500 Euro vergeben, der nicht zur laufenden Geschäftsführung gehört?
 **Antwort:** Nein. Bis 2 000 Euro vergeben Sie, darüber bis 30 000 Euro der Gemeindevorstand, wenn keine Übertragungsverordnung
 gilt (§§ 56 und 58 Oö. Gemeindeordnung). -/
 theorem frage_auftrag :
-    Zustaendigkeit.vergabe 300000000 250000 false ⟨2027, 1, 1⟩ = some .vorstand := by decide
+    Zustaendigkeit.vergabe 300000000 250000 false .nein ⟨2027, 1, 1⟩ = some .vorstand := by decide
 
 /-- **Frage:** Ein Verein bittet 2027 Ihre Gemeinde in Oberösterreich um 2 500 Euro Förderung. Kann der Gemeindevorstand sie
 beschließen?
@@ -37,14 +37,14 @@ theorem frage_vize :
 /-- **Frage:** Ihre Gemeinde in Oberösterreich will das Sitzungsgeld mit 4 Prozent des Bürgermeisterbezugs festlegen. Geht das?
 **Antwort:** Nein. Das Sitzungsgeld liegt zwischen 1 und 3 Prozent des Bezugs (§ 34 Oö. Gemeindeordnung). -/
 theorem frage_sitzungsgeld :
-    Bezuege.sitzungsgeldHoeheZulaessig 300000 12000 true ⟨2027, 1, 1⟩ = some false := by decide
+    Bezuege.sitzungsgeldHoeheZulaessig 300000 12000 ⟨2027, 1, 1⟩ = some false := by decide
 
 /-- **Frage:** Sie wollen in Oberösterreich auf Ihr Sitzungsgeld verzichten und haben die Erklärung am 10. März 2027 im Gemeindeamt
 abgegeben. Die Landesregierung hat sie am 15. März bekommen und nichts entschieden. Wirkt der Verzicht schon im April?
 **Antwort:** Ja, er wirkt ab 1. April, ist aber bis zum Ablauf der vier Wochen der Landesregierung noch schwebend (§ 34 Oö.
 Gemeindeordnung). -/
 theorem frage_gemeindeorganeoberoesterreich_verzicht :
-    Bezuege.verzicht ⟨2027, 3, 10⟩ ⟨2027, 3, 15⟩ none ⟨2027, 4, 1⟩ = .wirksamSchwebend := by decide +kernel
+    Bezuege.verzicht ⟨2027, 3, 10⟩ ⟨2027, 3, 15⟩ none none ⟨2027, 4, 1⟩ = .wirksamSchwebend := by decide +kernel
 
 /-- **Frage:** Im Gemeindevorstand Ihrer Gemeinde in Oberösterreich sind 2027 von 8 stimmberechtigten Mitgliedern 4 anwesend,
 alle ordnungsgemäß geladen. Kann der Vorstand beschließen?
@@ -59,7 +59,7 @@ gestellt. Bis 4. März findet keine Gemeinderatssitzung statt. Muss er schriftli
 **Antwort:** Ja, bis zum Ablauf der zwei Monate muss er schriftlich antworten oder die Nichtbeantwortung schriftlich begründen
 (§ 63a Oö. Gemeindeordnung). -/
 theorem frage_anfrage :
-    Geschaeftsgang.schriftlichZuBeantworten ⟨2027, 1, 4⟩ (some ⟨2027, 4, 1⟩) = some .ja ∧
+    Geschaeftsgang.schriftlichZuBeantworten true ⟨2027, 1, 4⟩ (some ⟨2027, 4, 1⟩) = some .ja ∧
     Geschaeftsgang.schriftlichRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 3, 4⟩ = some .ja := by decide +kernel
 
 end AustrianLawLean.Fragen.GemeindeOrganeOberoesterreich

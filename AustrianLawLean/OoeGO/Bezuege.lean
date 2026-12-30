@@ -34,7 +34,9 @@ stehen in Cent. `bezug` ist der Bezug des Bürgermeisters nach § 2 Abs 1 Oö. G
 Die heutigen Sätze gelten seit 1. Oktober 2021 und nur für Mandatarinnen und Mandatare, die ab der Angelobung nach der allgemeinen
 Wahl 2021 angelobt wurden (LGBl. Nr. 92/2018, Art III Abs 3; LGBl. Nr. 16/2019, Art II Abs 2; davor `LOO40019371` mit anderen
 Sätzen, etwa 13 % und 9 % in Gemeinden bis 1 000 Einwohner und höchstens 50 % nach Abs 3). Die Funktionen nehmen den Stichtag
-und die Tatsache `angelobtAb2021` und antworten sonst mit `none`.
+(Abs 5, 6 und 8) bzw. dazu die Tatsache `angelobtAb2021` (Abs 2 bis 4) und antworten sonst mit `none`. `vizeProzent`,
+`auszahlung` und die Monatsersten sind reine Rechenschritte ohne Stichtag; die Alt-Regel für Abs 5, 6 und 8 ist nicht anders, weil
+Art III Abs 3 nur Abs 2, 3, 4 und 6a alt weitergelten lässt.
 
 ## Rechtsprechung
 
@@ -61,11 +63,12 @@ Arbeitslosenversicherungsrechts ist; er betrifft keine hier gerechnete Frage.
   Text nicht.
 * Abs 7 (Ersatz des Verdienstentgangs; Ausmaß durch Verordnung der Landesregierung), Abs 9 und 10 (Anfall, Auszahlung,
   Reisekosten nach dem Oö. Gemeinde-Bezügegesetz 1998).
+* § 34 Abs 8: befristeter und teilweiser Verzicht.
 * Die Erklärung nach Art III Abs 4 der Übergangsbestimmungen (hauptberufliche Bürgermeister).
 * Die Einwohnerzahl nach § 2 Abs 5 Oö. Gemeinde-Bezügegesetz 1998 (Eingabe).
 -/
 
--- Modultabelle: § 34 Oö. GemO | `vizeProzent_monoton`, `verzicht_nicht_nach_frist`
+-- Modultabelle: § 34 Oö. GemO | `vizeProzent_monoton`, `verspaeteter_bescheid_hindert_nicht`
 
 namespace AustrianLawLean.OoeGO.Bezuege
 
@@ -132,31 +135,31 @@ def verordnungsAufwand (rolle : Rolle) (wichtigeAufgaben perVerordnung istBuerge
       decide (betrag * 100 ≤ bezug * hoechstsatz rolle))) angemessen)
   else none
 
-/-- § 34 Abs 5: Sitzungsgeld gebührt nur, wenn weder eine Aufwandsentschädigung nach Abs 1 bis 4 noch ein Bezug nach dem
-Oö. Gemeinde-Bezügegesetz 1998 gebührt. -/
-def sitzungsgeldAnspruch (aufwandsentschaedigung bezugNachBezuegegesetz : Bool) (angelobtAb2021 : Bool) (stichtag : Datum) :
+/-- § 34 Abs 5: Sitzungsgeld gebührt Mitgliedern des Gemeindevorstandes und (Ersatz-)Mitgliedern des Gemeinderates für die Teilnahme
+an Sitzungen, wenn weder eine Aufwandsentschädigung nach Abs 1 bis 4 noch ein Bezug nach dem Oö. Gemeinde-Bezügegesetz 1998
+gebührt. -/
+def sitzungsgeldAnspruch (mitglied teilgenommen aufwandsentschaedigung bezugNachBezuegegesetz : Bool) (stichtag : Datum) :
     Option Bool :=
-  if anwendbar angelobtAb2021 stichtag then some (!aufwandsentschaedigung && !bezugNachBezuegegesetz) else none
+  seit beginn stichtag (mitglied && teilgenommen && !aufwandsentschaedigung && !bezugNachBezuegegesetz)
 
 /-- § 34 Abs 5: Das Sitzungsgeld liegt zwischen 1 % und 3 % des Bezugs des Bürgermeisters. -/
-def sitzungsgeldHoeheZulaessig (bezug betrag : Nat) (angelobtAb2021 : Bool) (stichtag : Datum) : Option Bool :=
-  if anwendbar angelobtAb2021 stichtag then some (decide (bezug ≤ betrag * 100 ∧ betrag * 100 ≤ bezug * 3)) else none
+def sitzungsgeldHoeheZulaessig (bezug betrag : Nat) (stichtag : Datum) : Option Bool :=
+  seit beginn stichtag (decide (bezug ≤ betrag * 100 ∧ betrag * 100 ≤ bezug * 3))
 
 /-- § 34 Abs 6: Vertritt die Vizebürgermeisterin oder der Vizebürgermeister während eines zusammenhängenden Zeitraums von
 `tage` Tagen, in denen der Bürgermeister die Funktion nicht ausübt, gebührt ab 14 Tagen die Entschädigung für die Vertretung,
 und die nach Abs 2 ruht. -/
-def vertretungsEntschaedigung (tage : Nat) (vertritt : Bool) (angelobtAb2021 : Bool) (stichtag : Datum) : Option Bool :=
-  if anwendbar angelobtAb2021 stichtag then some (vertritt && decide (14 ≤ tage)) else none
+def vertretungsEntschaedigung (tage : Nat) (vertritt : Bool) (stichtag : Datum) : Option Bool :=
+  seit beginn stichtag (vertritt && decide (14 ≤ tage))
 
 /-- § 34 Abs 8 Sätze 1, 3 und 4: die Voraussetzungen des Verzichts. `verlust` ist der Nachweis, dass durch die Geldleistungen
 pensions-, sozial- oder arbeitslosenversicherungsrechtliche Ansprüche verloren gehen, `nachteilUebersteigt`, dass der Nachteil den
 Anspruch übersteigt. -/
 def verzichtZulaessig (verlust nachteilUebersteigt : Wertung) (schriftlich begruendet unterlagenAngeschlossen
-    beimGemeindeamt : Bool) (angelobtAb2021 : Bool) (stichtag : Datum) : Option Wertung :=
-  if anwendbar angelobtAb2021 stichtag then
-    some (Wertung.und (Wertung.ofBool (schriftlich && begruendet && unterlagenAngeschlossen && beimGemeindeamt))
+    beimGemeindeamt : Bool) (stichtag : Datum) : Option Wertung :=
+  seit beginn stichtag
+    (Wertung.und (Wertung.ofBool (schriftlich && begruendet && unterlagenAngeschlossen && beimGemeindeamt))
       (Wertung.und verlust nachteilUebersteigt))
-  else none
 
 /-- Der auf `einlangen` folgende Monatserste (§ 34 Abs 8). -/
 def folgenderMonatserster (einlangen : Datum) : Datum :=
@@ -168,15 +171,15 @@ inductive Verzichtsstand where
   | wirksamSchwebend
   | wirksam
   | fuerUnzulaessigErklaert
+  | widerrufen
   | offen
   deriving DecidableEq, Repr
 
-/-- § 34 Abs 8 Sätze 6 und 7: `einlangen` beim Gemeindeamt, `vorlage` bei der Landesregierung, `bescheid` der Tag eines
-Unzulässigkeitsbescheides. Innerhalb von vier Wochen ab Vorlage erlassen, hindert er; fällt der letzte Tag auf einen freien Tag
-und kommt der Bescheid erst am nächsten Werktag, ist offen, ob er rechtzeitig ist. Ohne rechtzeitigen Bescheid wirkt der Verzicht
-ab dem folgenden Monatsersten. -/
-def verzicht (einlangen vorlage : Datum) (bescheid : Option Datum) (heute : Datum) : Verzichtsstand :=
-  let rechtzeitig : Wertung := match bescheid with
+/-- § 34 Abs 8 Sätze 6 und 7 ohne Widerruf. Ein Bescheid zählt erst ab seinem Tag. Innerhalb von vier Wochen ab Vorlage erlassen,
+hindert er; fällt der letzte Tag auf einen freien Tag, ist bis zum nächsten Werktag offen, ob die Frist noch läuft. -/
+def verzichtOhneWiderruf (einlangen vorlage : Datum) (bescheid : Option Datum) (heute : Datum) : Verzichtsstand :=
+  let ergangen : Option Datum := bescheid.filter (fun b => Datum.le b heute)
+  let rechtzeitig : Wertung := match ergangen with
     | none => .nein
     | some b => binnenTagen vorlage b 28
   match rechtzeitig with
@@ -184,8 +187,18 @@ def verzicht (einlangen vorlage : Datum) (bescheid : Option Datum) (heute : Datu
   | .offen => .offen
   | .nein =>
     if Datum.lt heute (folgenderMonatserster einlangen) then .nochNichtWirksam
-    else if bescheid.isNone && !Datum.lt (vorlage.plusTage 28) heute then .wirksamSchwebend
-    else .wirksam
+    else if ergangen.isSome then .wirksam
+    else if Datum.lt heute vorlage then .wirksamSchwebend
+    else match binnenTagen vorlage heute 28 with
+      | .ja => .wirksamSchwebend
+      | .offen => .offen
+      | .nein => .wirksam
+
+/-- § 34 Abs 8: `einlangen` beim Gemeindeamt, `vorlage` bei der Landesregierung, `bescheid` der Tag eines Unzulässigkeitsbescheides,
+`widerruf` das Einlangen eines schriftlichen Widerrufs (er wirkt ab dem folgenden Monatsersten, letzter Satz). -/
+def verzicht (einlangen vorlage : Datum) (bescheid widerruf : Option Datum) (heute : Datum) : Verzichtsstand :=
+  if (widerruf.map fun w => Datum.le (folgenderMonatserster w) heute) = some true then .widerrufen
+  else verzichtOhneWiderruf einlangen vorlage bescheid heute
 
 /-- § 34 Abs 8 letzter Satz: Ein schriftlicher Widerruf wirkt ab dem auf das Einlangen folgenden Monatsersten. -/
 def widerrufWirktAb (einlangen : Datum) : Datum := folgenderMonatserster einlangen
@@ -235,39 +248,47 @@ example : verordnungsAufwand .vizebuergermeister true true false 300000 120000 .
     verordnungsAufwand .vorstandsmitglied true false false 300000 100 .ja true ⟨2027, 1, 1⟩ = some .nein := by decide
 
 /-- Sitzungsgeld bei 3 000 € Bezug: mindestens 30 €, höchstens 90 €. -/
-example : sitzungsgeldHoeheZulaessig 300000 3000 true ⟨2027, 1, 1⟩ = some true ∧
-    sitzungsgeldHoeheZulaessig 300000 2999 true ⟨2027, 1, 1⟩ = some false ∧
-    sitzungsgeldHoeheZulaessig 300000 9000 true ⟨2027, 1, 1⟩ = some true ∧
-    sitzungsgeldHoeheZulaessig 300000 9001 true ⟨2027, 1, 1⟩ = some false ∧
-    sitzungsgeldAnspruch false false true ⟨2027, 1, 1⟩ = some true ∧
-    sitzungsgeldAnspruch true false true ⟨2027, 1, 1⟩ = some false ∧
-    sitzungsgeldAnspruch false true true ⟨2027, 1, 1⟩ = some false := by decide
+example : sitzungsgeldHoeheZulaessig 300000 3000 ⟨2027, 1, 1⟩ = some true ∧
+    sitzungsgeldHoeheZulaessig 300000 2999 ⟨2027, 1, 1⟩ = some false ∧
+    sitzungsgeldHoeheZulaessig 300000 9000 ⟨2027, 1, 1⟩ = some true ∧
+    sitzungsgeldHoeheZulaessig 300000 9001 ⟨2027, 1, 1⟩ = some false ∧
+    sitzungsgeldAnspruch true true false false ⟨2027, 1, 1⟩ = some true ∧
+    sitzungsgeldAnspruch true false false false ⟨2027, 1, 1⟩ = some false ∧
+    sitzungsgeldAnspruch false true false false ⟨2027, 1, 1⟩ = some false ∧
+    sitzungsgeldAnspruch true true true false ⟨2027, 1, 1⟩ = some false ∧
+    sitzungsgeldAnspruch true true false true ⟨2027, 1, 1⟩ = some false := by decide
 
-example : vertretungsEntschaedigung 14 true true ⟨2027, 1, 1⟩ = some true ∧
-    vertretungsEntschaedigung 13 true true ⟨2027, 1, 1⟩ = some false ∧
-    vertretungsEntschaedigung 30 false true ⟨2027, 1, 1⟩ = some false := by decide
+example : vertretungsEntschaedigung 14 true ⟨2027, 1, 1⟩ = some true ∧
+    vertretungsEntschaedigung 13 true ⟨2027, 1, 1⟩ = some false ∧
+    vertretungsEntschaedigung 30 false ⟨2027, 1, 1⟩ = some false := by decide
 
-example : verzichtZulaessig .ja .ja true true true true true ⟨2027, 1, 1⟩ = some .ja ∧
-    verzichtZulaessig .ja .offen true true true true true ⟨2027, 1, 1⟩ = some .offen ∧
-    verzichtZulaessig .ja .ja true false true true true ⟨2027, 1, 1⟩ = some .nein := by decide
+example : verzichtZulaessig .ja .ja true true true true ⟨2027, 1, 1⟩ = some .ja ∧
+    verzichtZulaessig .ja .offen true true true true ⟨2027, 1, 1⟩ = some .offen ∧
+    verzichtZulaessig .ja .ja true false true true ⟨2027, 1, 1⟩ = some .nein := by decide
 
-/-- Ohne Bescheid: Einlangen 10. März 2027, Vorlage am 15. März: ab 1. April wirksam, bis 12. April noch schwebend. -/
-example : verzicht ⟨2027, 3, 10⟩ ⟨2027, 3, 15⟩ none ⟨2027, 3, 31⟩ = .nochNichtWirksam ∧
-    verzicht ⟨2027, 3, 10⟩ ⟨2027, 3, 15⟩ none ⟨2027, 4, 1⟩ = .wirksamSchwebend ∧
-    verzicht ⟨2027, 3, 10⟩ ⟨2027, 3, 15⟩ none ⟨2027, 4, 13⟩ = .wirksam ∧
-    verzicht ⟨2027, 3, 10⟩ ⟨2027, 3, 15⟩ (some ⟨2027, 4, 12⟩) ⟨2027, 5, 1⟩ = .fuerUnzulaessigErklaert ∧
-    verzicht ⟨2027, 3, 10⟩ ⟨2027, 3, 15⟩ (some ⟨2027, 4, 13⟩) ⟨2027, 5, 1⟩ = .wirksam ∧
+/-- Ohne Bescheid: Einlangen 10. März 2027, Vorlage am 15. März: ab 1. April wirksam, bis 12. April noch schwebend. Bei Vorlage am
+13. März fällt der 28. Tag auf den Samstag, 10. April: am Montag, 12. April, ist offen, ob die Frist noch läuft. -/
+example : verzicht ⟨2027, 3, 10⟩ ⟨2027, 3, 15⟩ none none ⟨2027, 3, 31⟩ = .nochNichtWirksam ∧
+    verzicht ⟨2027, 3, 10⟩ ⟨2027, 3, 15⟩ none none ⟨2027, 4, 1⟩ = .wirksamSchwebend ∧
+    verzicht ⟨2027, 3, 10⟩ ⟨2027, 3, 15⟩ none none ⟨2027, 4, 13⟩ = .wirksam ∧
+    verzicht ⟨2027, 3, 10⟩ ⟨2027, 3, 13⟩ none none ⟨2027, 4, 12⟩ = .offen ∧
+    verzicht ⟨2027, 3, 10⟩ ⟨2027, 3, 13⟩ (some ⟨2027, 4, 12⟩) none ⟨2027, 4, 12⟩ = .offen ∧
+    verzicht ⟨2027, 3, 10⟩ ⟨2027, 3, 15⟩ (some ⟨2027, 4, 12⟩) none ⟨2027, 5, 1⟩ = .fuerUnzulaessigErklaert ∧
+    verzicht ⟨2027, 3, 10⟩ ⟨2027, 3, 15⟩ (some ⟨2027, 4, 12⟩) none ⟨2027, 4, 1⟩ = .wirksamSchwebend ∧
+    verzicht ⟨2027, 3, 10⟩ ⟨2027, 3, 15⟩ (some ⟨2027, 4, 13⟩) none ⟨2027, 5, 1⟩ = .wirksam ∧
+    verzicht ⟨2027, 3, 10⟩ ⟨2027, 3, 15⟩ none (some ⟨2027, 5, 3⟩) ⟨2027, 5, 31⟩ = .wirksam ∧
+    verzicht ⟨2027, 3, 10⟩ ⟨2027, 3, 15⟩ none (some ⟨2027, 5, 3⟩) ⟨2027, 6, 1⟩ = .widerrufen ∧
     widerrufWirktAb ⟨2027, 12, 31⟩ = ⟨2028, 1, 1⟩ := by decide +kernel
 
-/-- Ein Bescheid, der nach Ablauf der vier Wochen ergeht, ändert am wirksamen Verzicht nichts: Steht fest, dass er verspätet ist,
-ist der Stand derselbe wie ohne Bescheid, sobald die Frist verstrichen ist. -/
-theorem verzicht_nicht_nach_frist (einlangen vorlage b heute : Datum) (h : binnenTagen vorlage b 28 = .nein)
-    (hw : ¬Datum.lt heute (folgenderMonatserster einlangen) = true) :
-    verzicht einlangen vorlage (some b) heute = .wirksam := by
-  unfold verzicht
-  simp [h, hw]
+/-- Ein Bescheid, der feststehend nach Ablauf der vier Wochen ergangen ist, hindert nicht: Ab dem folgenden Monatsersten ist der
+nicht widerrufene Verzicht wirksam. -/
+theorem verspaeteter_bescheid_hindert_nicht (einlangen vorlage b heute : Datum) (h : binnenTagen vorlage b 28 = .nein)
+    (hb : Datum.le b heute = true) (hm : Datum.lt heute (folgenderMonatserster einlangen) = false) :
+    verzicht einlangen vorlage (some b) none heute = .wirksam := by
+  unfold verzicht verzichtOhneWiderruf
+  simp [h, hb, hm, Option.filter]
 
-example : verzicht ⟨2027, 3, 10⟩ ⟨2027, 3, 15⟩ (some ⟨2027, 4, 30⟩) ⟨2027, 5, 3⟩ = .wirksam :=
-  verzicht_nicht_nach_frist _ _ _ _ (by decide +kernel) (by decide +kernel)
+example : verzicht ⟨2027, 3, 10⟩ ⟨2027, 3, 15⟩ (some ⟨2027, 4, 30⟩) none ⟨2027, 5, 3⟩ = .wirksam :=
+  verspaeteter_bescheid_hindert_nicht _ _ _ _ (by decide +kernel) (by decide +kernel) (by decide +kernel)
 
 end AustrianLawLean.OoeGO.Bezuege
