@@ -10,7 +10,7 @@ Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, Gesetzesnummer 20000339, geltende Fassung am 30. Dezember 2026. § 34 steht in LST40036207, seit
 13. Juni 2026. Die Fassung davor (1. Jänner 2014 bis 12. Juni 2026) hat in Abs 2 Z 6 denselben Wortlaut
-(im Vergleich des Textes gelesen); die Änderung seit 2026 betrifft nach dem Index nur die Anmerkung. Das Modell gilt
+(im Vergleich des Textes gelesen); die Novelle LGBl. Nr. 53/2026 änderte nach § 44a Abs 7 die Z 3, nicht die Z 6. Das Modell gilt
 deshalb ab dem 1. Jänner 2014, dem Beginn des Gesetzes; vor diesem Tag gibt es kein Ende. Die RIS-Anmerkung nennt die
 Änderungsgesetze LGBl. Nr. 175/2013 und LGBl. Nr. 53/2026.
 

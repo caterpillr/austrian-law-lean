@@ -33,8 +33,8 @@ theorem frage_ktn_kein_geburtstag :
 
 /-- **Frage:** Ich bin Landesverwaltungsrichterin in Niederösterreich und am 15. Juni 1960 geboren: bis wann bleibe ich im Amt?
     **Antwort:** Bis zum 31. Dezember 2025, soweit nicht Altrecht nach § 38 gilt. Das Amt endet mit Ablauf des Jahres, in dem
-    Sie das 65. Lebensjahr vollenden (§ 5 Abs 2 Z 1 NÖ Landesverwaltungsgerichtsgesetz). Ob die Pensionierung dann schon wirksam ist, hängt von einer
-    Enthebung ab (§ 27 Abs 2). -/
+    Sie das 65. Lebensjahr vollenden (§ 5 Abs 2 Z 1 NÖ Landesverwaltungsgerichtsgesetz). Die Wirksamkeit kann außerdem eine Amtsenthebung
+    voraussetzen (§ 27 Abs 2). -/
 theorem frage_noe_ende_juni :
     NOeLVwG.Ruhestand.ruhestandEnde ⟨1960, 6, 15⟩ = some ⟨2025, 12, 31⟩ := by decide
 
@@ -45,19 +45,18 @@ theorem frage_noe_ende_neujahr_offen :
     NOeLVwG.Ruhestand.ruhestandEnde ⟨1960, 1, 1⟩ = none := by decide
 
 /-- **Frage:** Ich bin Landesverwaltungsrichter in Niederösterreich und wurde wegen eines Vorsatzdelikts aus der Liste
-    des § 5 Abs 2 Z 3 verurteilt, zu einer bedingten Geldstrafe. Endet mein Amt?
+    des § 5 Abs 2 Z 3 rechtskräftig von einem österreichischen Gericht zu einer bedingten Geldstrafe verurteilt. Endet mein Amt?
     **Antwort:** Ja. Eine Verurteilung wegen eines Vorsatzdelikts nach den genannten Paragraphen beendet das Amt, unabhängig
     von der Höhe der Strafe (§ 5 Abs 2 Z 3 NÖ LVwGG). -/
 theorem frage_noe_verurteilung_liste :
-    NOeLVwG.Ruhestand.endetDurchVerurteilung ⟨true, true, false, false, false⟩ = .ja := by decide
+    NOeLVwG.Ruhestand.endetDurchVerurteilung ⟨true, true, false, false⟩ = .ja := by decide
 
-/-- **Frage:** Ich bin Landesverwaltungsrichter in Niederösterreich, wurde wegen einer vorsätzlichen Tat zu einer
-    bedingten Freiheitsstrafe von acht Monaten verurteilt. Endet mein Amt deshalb?
-    **Antwort:** Das ist offen. Nach dem Wortlaut der Z 4 zweiter Fall endet das Amt nur bei einer nicht bedingt
-    nachgesehenen Strafe über sechs Monaten, also hier nicht. Der Schlussteil nennt die bedingte Rechtsfolge; ob er diesen
-    Fall dennoch erfasst, ist nicht entschieden (§ 5 Abs 2 Z 4 NÖ LVwGG). -/
-theorem frage_noe_verurteilung_offen :
-    NOeLVwG.Ruhestand.endetDurchVerurteilung ⟨false, true, false, false, true⟩ = .offen := by decide
+/-- **Frage:** Ich bin Landesverwaltungsrichter in Niederösterreich und wurde wegen einer vorsätzlichen Tat, die nicht in
+    der Liste steht, zu acht Monaten Freiheitsstrafe verurteilt, zur Gänze bedingt. Endet mein Amt deshalb?
+    **Antwort:** Nein, nicht nach § 5 Abs 2 Z 4 NÖ Landesverwaltungsgerichtsgesetz. Dafür müsste die Strafe ein Jahr oder ihr
+    unbedingter Teil sechs Monate übersteigen. -/
+theorem frage_noe_verurteilung_bedingt :
+    NOeLVwG.Ruhestand.endetDurchVerurteilung ⟨false, true, false, false⟩ = .nein := by decide
 
 /-- **Frage:** Ich bin Landesverwaltungsrichterin in der Steiermark und am 15. Juni 1961 geboren: bis wann bleibe ich im Amt?
     **Antwort:** Bis zum 30. Juni 2026. Sie treten mit Ablauf des Monats in den Ruhestand, in dem Sie das 65. Lebensjahr
@@ -71,16 +70,18 @@ theorem frage_stmk_ende :
 theorem frage_stmk_ende_offen :
     StmkLVwG.Ruhestand.ruhestandStmk ⟨1961, 6, 1⟩ = none := by decide
 
-/-- **Frage:** Ich bin Landesverwaltungsrichter in Tirol und am 15. März 1958 geboren: wann gehe ich in den Ruhestand?
+/-- **Frage:** Ich bin Landesverwaltungsrichter in Tirol, am 15. März 1958 geboren und hatte keine Altersteilzeit: wann gehe ich in den Ruhestand?
     **Antwort:** Mit Ablauf des 31. März 2023. Das Gesetz nennt den Monat, in dem das 65. Lebensjahr vollendet wird, als
-    Ende des Amtes (§ 31 Tiroler Landesverwaltungsgerichtsgesetz). -/
+    Ende des Amtes (§ 31 Tiroler Landesverwaltungsgerichtsgesetz). Mit einer vor dem 25. März 2023 gewährten Altersteilzeit zählt
+    dagegen der damals erklärte Zeitpunkt (Art II Abs 2 LGBl. Nr. 22/2023). -/
 theorem frage_tir_ende :
-    TirLVwG.Ruhestand.ruhestandTirol ⟨1958, 3, 15⟩ = some ⟨2023, 3, 31⟩ := by decide
+    TirLVwG.Ruhestand.ruhestandTirol ⟨1958, 3, 15⟩ none = some ⟨2023, 3, 31⟩ := by decide
 
-/-- **Frage:** Ich bin in Tirol am 1. März 1958 geboren. Steht das Ende meines Amtes eindeutig fest?
-    **Antwort:** Das ist offen. Am Geburtstag gerechnet ist es der 31. März 2023, mit dem Vortag gerechnet der
-    28. Februar 2023 (§ 31 Tiroler LVwGG; Lesart im Modul). -/
+/-- **Frage:** Ich bin in Tirol am 1. März 1958 geboren und hatte keine Altersteilzeit. Steht das Ende meines Amtes eindeutig fest?
+    **Antwort:** Das ist offen. Zählt der Geburtstag, endet das Amt am 31. März 2023. Zählt schon der Vortag, fällt das
+    Monatsende in den Februar 2023; damals galt die Monatsregel noch nicht, und das Gesetz sagt nicht, welches Ende dann gilt
+    (§ 31 Tiroler LVwGG). -/
 theorem frage_tir_ende_offen :
-    TirLVwG.Ruhestand.ruhestandTirol ⟨1958, 3, 1⟩ = none := by decide
+    TirLVwG.Ruhestand.ruhestandTirol ⟨1958, 3, 1⟩ none = none := by decide
 
 end AustrianLawLean.Fragen.LandesverwaltungsrichterRuhestand
