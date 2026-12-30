@@ -122,13 +122,13 @@ folgenden Entscheidungen; die übrigen Treffer sind nicht gelesen.
 * **§§ 5 bis 8**: Bescheid, Verzeichnis, Berg- und Schiführerbuch, Ausweis, Pflichten auf Touren (Ausrüstung, Hilfeleistung).
   Keine Rechtsfolge in dieser Formalisierung.
 * **§ 9 Abs 3, 5, 6**: Übersendung an den Verband und Ausfolgung der Ausweise sind nicht modelliert. **§ 9 Abs 2 lit c**: der Ausschluss
-  wirkt nur für seine Dauer; das Modell rechnet die Dauer nicht (Disziplinarstrafe, § 35, nicht modelliert).
+  wirkt nur für seine Dauer; das Modell rechnet die Dauer nicht (Disziplinarstrafen nach § 35 stehen in `TirBSFG.Strafen`).
 * **§ 9 Abs 4 Satz 1 und 2**: Schriftform wird nicht geprüft; die Unwiderruflichkeit steht im Text, ist aber keine eigene Funktion.
 * **§ 13 Abs 2 und 4**: Fortbildungspflicht und Befreiung ab 65 stehen in `TirBSFG.Fortbildung`; die Zahl der versäumten Termine ist
   die Eingabe von `entzugGeboten`.
-* **§ 37 und § 36a**: Strafbarkeit (auch das Anbieten gilt als Ausübung) und die örtliche Zuständigkeit sind nicht modelliert.
+* **§ 36a**: die örtliche Zuständigkeit ist nicht modelliert. **§ 37** (Strafen, auch das Anbieten) steht in `TirBSFG.Strafen`.
   **§ 38 und § 39**: Übergang und Inkrafttreten (Außerkrafttreten des Tiroler Bergführergesetzes von 1988) sind nur mit den Fassungsgrenzen berücksichtigt. Die Novelle
-  LGBl. Nr. 3/2026 betrifft § 35 (Disziplinarausschuss), nicht die modellierten Paragraphen.
+  LGBl. Nr. 3/2026 betrifft § 35 (Disziplinarausschuss).
 * **§§ 10 bis 12, 18 bis 24, 25b, 25e bis 25i, 25k bis 34, 36 bis 36b, 38, 39**: Lehrgänge und Prüfungen, Schluchtenführer,
   Aufsicht, Verband, Zuständigkeit, Daten und Übergang sind nicht modelliert. Fortbildung (§§ 13, 25, 25j), Umfang der Befugnisse,
   Anwärter und Ausflugsverkehr (§§ 2a, 14, 15, 25a, 25d) und Strafen (§§ 35, 37) stehen in den Modulen `TirBSFG.Fortbildung`,

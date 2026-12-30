@@ -38,7 +38,9 @@ Zitate (wörtlich):
 
 1. **Jahreszeit (§ 15)**: Sommer oder Winter ist eine Eingabe; das Gesetz bestimmt den Winter nicht. ‚Höchstens mittelschwierig‘,
    ‚offenkundig nicht von Lawinen bedroht‘ und der Schwierigkeitsgrad der roten Markierung sind Eingaben (Wertungen oder Tatsachen).
-2. **Gletscher**: Im Winter nennt § 15 Abs 1 lit c für Gletscher nur vom Wegehalter geöffnete Winterwanderwege (Lesart: auf Gletschern
+2. **Winter**: ‚Im Winter dürfen nur … begangen werden‘ schränkt den Umfang des ersten Satzes ein und erweitert ihn nicht (Lesart):
+   Ein Weg über dem roten Schwierigkeitsgrad ist auch im Winter nicht erfasst.
+   **Gletscher**: Im Winter nennt § 15 Abs 1 lit c für Gletscher nur vom Wegehalter geöffnete Winterwanderwege (Lesart: auf Gletschern
    nur diese, auch wenn ein Weg sonst lit a erfüllte). Zum Gletscher im Sommer schweigt der Text: `offen`.
 3. **Sportklettern (§ 25a Abs 1)**: Die Einschränkung auf Orte, die auf kurzen, ohne alpinistische Kenntnisse bewältigbaren Wegen
    erreichbar sind, gilt für lit a bis c (Schlussteil). Ein Sportkletterlehrer mit Bergwanderführerbefugnis darf auch in Gebieten
@@ -47,7 +49,7 @@ Zitate (wörtlich):
 5. **Drei Jahre (§ 14 Abs 2)**: Der letzte Tag ist der gleiche Kalendertag drei Jahre nach der Absolvierung (§ 902 Abs 2 ABGB als
    Lesart der Fristberechnung; 29. Februar: 28. Februar). Ein Ende am Wochenende wird nicht verschoben (bloßer Zeitablauf, keine
    fristgebundene Handlung). Die Meldung an den Verband ist eine eigene Pflicht; ihr Fehlen ist eine Verwaltungsübertretung
-   (§ 37 Abs 1 lit e), das Modell führt sie als Eingabe `gemeldet`.
+   (§ 37 Abs 1 lit e), sie ist keine Bedingung der Ausübung in diesem Modell und wird nicht geprüft.
 6. **Ausflugsverkehr (§ 2a)**: ‚vorübergehend und gelegentlich‘ (lit a) und ‚fachlich befähigt‘ (lit d, Abs 2) sind Wertungen; die
    Dauer, Häufigkeit, Regelmäßigkeit und Kontinuität werden darin berücksichtigt (Schlussteil zu Abs 1). Ein Jahr in den letzten
    zehn Jahren zählt in Monaten (Lesart: nicht zusammenhängend nötig, mindestens 12).
@@ -131,8 +133,8 @@ def bergwandern (stichtag : Datum) (z : Jahreszeit) (g : Gelaende) (ohneLawineng
     | .sommer, .weglos m => if m then .erfasst else .nichtErfasst
     | .sommer, .gletscher _ => .offen
     | .winter, .gletscher w => if w then .erfasst else .nichtErfasst
-    | .winter, .weg _ m =>
-      if !m then .nichtErfasst
+    | .winter, .weg rot m =>
+      if !(rot && m) then .nichtErfasst
       else match ohneLawinengefahr with
         | .ja => .erfasst
         | .nein => .nichtErfasst
@@ -154,14 +156,16 @@ example : bergwandern ⟨2026, 1, 15⟩ .winter (.gletscher false) .ja = .nichtE
 
 /-- Feststehende Schwierigkeit schlägt offene Lawinenwertung: Ein schwieriger Weg ist im Winter nie erfasst. -/
 theorem winter_zu_schwer (s : Datum) (r : Bool) (l : Wertung) (h : s.lt bergwandernAb = false) :
-    bergwandern s .winter (.weg r false) l = .nichtErfasst ∧ bergwandern s .winter (.weglos false) l = .nichtErfasst := by
-  simp [bergwandern, h]
+    bergwandern s .winter (.weg r false) l = .nichtErfasst ∧ bergwandern s .winter (.weg false r) l = .nichtErfasst
+    ∧ bergwandern s .winter (.weglos false) l = .nichtErfasst := by
+  cases r <;> simp [bergwandern, h]
 
 /-- Sommer und Winter derselben Tour: ein roter, nicht mittelschwieriger Weg ist im Sommer erfasst, im Winter nicht. -/
 theorem sommer_winter_unterschied :
     bergwandern ⟨2026, 7, 1⟩ .sommer (.weg true false) .offen = .erfasst
     ∧ bergwandern ⟨2026, 1, 15⟩ .winter (.weg true false) .ja = .nichtErfasst
-    ∧ bergwandern ⟨2026, 1, 15⟩ .winter (.weg false true) .offen = .offen
+    ∧ bergwandern ⟨2026, 1, 15⟩ .winter (.weg false true) .ja = .nichtErfasst
+    ∧ bergwandern ⟨2026, 1, 15⟩ .winter (.weg true true) .offen = .offen
     ∧ bergwandern ⟨2014, 6, 30⟩ .sommer (.weg true true) .ja = .nichtGeregelt := by
   decide
 
@@ -201,23 +205,27 @@ def sportklettern (stichtag : Datum) (o : Kletterort) (kurzerWeg bergwanderbefug
 
 /-- § 25a Abs 5: Braucht man für die Tätigkeit dort eine Befugnis als Sportkletterlehrer? `false` nur für die in Abs 5
 genannten Fälle; `true` sagt, dass Abs 5 sie nicht befreit (§ 1 und § 2 bleiben Voraussetzung). -/
-def befugnisNachAbs5Noetig (t : Taetigkeit) (o : Kletterort) : Bool :=
-  match t, o with
-  | .fuehrenBegleiten, .kuenstlicheBoulderwand => false
-  | .fuehrenBegleiten, .kuenstlicheKletterwand auto => !auto
-  | _, _ => true
+def befugnisNachAbs5Noetig (stichtag : Datum) (t : Taetigkeit) (o : Kletterort) : Option Bool :=
+  if stichtag.lt sportAb then none
+  else some (match t, o with
+    | .fuehrenBegleiten, .kuenstlicheBoulderwand => false
+    | .fuehrenBegleiten, .kuenstlicheKletterwand auto => !auto
+    | _, _ => true)
 
 /-- Die Ausnahme des Abs 5 gilt nie für das Unterweisen. -/
-theorem abs5_nicht_fuer_unterweisen (o : Kletterort) : befugnisNachAbs5Noetig .unterweisen o = true := by
-  cases o <;> rfl
+theorem abs5_nicht_fuer_unterweisen (s : Datum) (o : Kletterort) (h : s.lt sportAb = false) :
+    befugnisNachAbs5Noetig s .unterweisen o = some true := by
+  cases o <;> simp [befugnisNachAbs5Noetig, h]
 
-example : befugnisNachAbs5Noetig .unterweisen .kuenstlicheBoulderwand = true := abs5_nicht_fuer_unterweisen _
+example : befugnisNachAbs5Noetig ⟨2026, 1, 1⟩ .unterweisen .kuenstlicheBoulderwand = some true :=
+  abs5_nicht_fuer_unterweisen _ _ (by decide)
 
 /-- An künstlichen Kletterwänden hängt die Befreiung vom Sicherungsautomaten ab. -/
 theorem abs5_automat :
-    befugnisNachAbs5Noetig .fuehrenBegleiten (.kuenstlicheKletterwand true) = false
-    ∧ befugnisNachAbs5Noetig .fuehrenBegleiten (.kuenstlicheKletterwand false) = true
-    ∧ befugnisNachAbs5Noetig .fuehrenBegleiten (.naturFels true true) = true := by
+    befugnisNachAbs5Noetig ⟨2026, 1, 1⟩ .fuehrenBegleiten (.kuenstlicheKletterwand true) = some false
+    ∧ befugnisNachAbs5Noetig ⟨2026, 1, 1⟩ .fuehrenBegleiten (.kuenstlicheKletterwand false) = some true
+    ∧ befugnisNachAbs5Noetig ⟨2026, 1, 1⟩ .fuehrenBegleiten (.naturFels true true) = some true
+    ∧ befugnisNachAbs5Noetig ⟨2021, 7, 2⟩ .fuehrenBegleiten (.kuenstlicheKletterwand true) = none := by
   decide
 
 /-- Zwischen vollständig gebohrter Route und der Sicherung vom Wandfuß: beides ist nötig; die Bergwanderbefugnis erweitert
@@ -384,7 +392,7 @@ def musterDrittstaat (gaesteDort : Bool) : Ausflug :=
     gegenseitigkeit := .ja }
 
 /-- Ein Jahr in den letzten zehn Jahren ersetzt die fehlende Reglementierung; elf Monate nicht. -/
-theorem ein_jahr_grenze :
+theorem tirbsfg_ein_jahr_grenze :
     ausflugsverkehr ⟨2026, 1, 1⟩ { musterAusflug with reglementiert := false, monateInZehnJahren := 12 } = some .ja
     ∧ ausflugsverkehr ⟨2026, 1, 1⟩ { musterAusflug with reglementiert := false, monateInZehnJahren := 11 } = some .nein := by
   decide
