@@ -24,7 +24,8 @@ theorem frage_ooe_vorstand_neuwahl :
 
 /-- **Frage:** Ihre Gemeinde in Oberösterreich muss für einen Gemeindeverband einen Vertreter nachwählen. Die Vertreter wurden am Montag, 28. Juni 2027 gewählt.
     Ist eine Nachwahl am Montag, 9. August 2027 noch rechtzeitig?
-    **Antwort:** Ja. Die Frist von sechs Wochen nach der Wahl endet am 9. August 2027 (§ 7 Abs 2 Oö. Gemeindeverbändegesetz). -/
+    **Antwort:** Ja. Bis 9. August 2027 sind Sie jedenfalls rechtzeitig. Ob die Frist auch später enden kann, ist offen, weil das Gesetz keinen
+    Anfangstag nennt (§ 7 Abs 2 Oö. Gemeindeverbändegesetz). -/
 theorem frage_ooe_nachwahl_frist :
     OoeGemVerbG.nachwahlRechtzeitig ⟨2027, 6, 28⟩ ⟨2027, 8, 9⟩ = some .ja := by
   decide +kernel

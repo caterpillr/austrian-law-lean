@@ -15,7 +15,7 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
 /-- **Frage:** Sie haben im Juni 2010 einen Gegenstand nach dem Kunstrückgabegesetz vom Bund übereignet bekommen. Dürfen Sie ihn
 im Dezember 2026 in Österreich ohne Bewilligung nach dem Denkmalschutzgesetz verkaufen?
-**Antwort:** Ja. Die Befreiung gilt 25 Jahre nach der Übereignung, also bis Juni 2035 (§ 4 Abs 1). -/
+**Antwort:** Ja. Die Befreiung gilt 25 Jahre ab der Übereignung; bis 14. Juni 2035 gilt sie jedenfalls, der 15. Juni 2035 selbst ist offen (§ 4 Abs 1). -/
 theorem frage_befreiung_laeuft :
     KunstRG.Rueckgabe.befreiung .ja ⟨2010, 6, 15⟩ ⟨2026, 12, 30⟩ = .ja := by
   decide +kernel
@@ -23,7 +23,7 @@ theorem frage_befreiung_laeuft :
 /-- **Frage:** Ein Gemälde kam nach 1945 aus einem Rückstellungsverfahren, in dem es nicht zurückgegeben werden konnte, als
 herrenloses Gut unentgeltlich in das Eigentum des Bundes und ist noch dort. Kann der Bund es in Österreich den Erben übereignen?
 **Antwort:** Ja, das Gemälde fällt unter § 1 Abs 1 Z 3. Das gibt dem Bund die Befugnis zur Übereignung, nicht den Erben einen
-Anspruch (§ 2 Abs 2). -/
+Anspruch (§ 2 Abs 2). Im Verfahren dazu haben Sie nach dem Verwaltungsgerichtshof keine Parteistellung und kein Recht auf Akteneinsicht. -/
 theorem frage_rueckgabe_herrenlos :
     KunstRG.Rueckgabe.rueckgabefaehig ⟨2026, 1, 1⟩ .ja .ja .nein .nein .nein
       (KunstRG.Rueckgabe.ziffer3 .ja .ja .ja) = .ja := by

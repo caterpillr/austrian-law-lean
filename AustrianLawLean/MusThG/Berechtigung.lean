@@ -116,6 +116,10 @@ def spracheW (p : Person) : Wertung :=
   if p.sprachkenntnisse then ja else if p.eingetragenNach36 then offen else nein
 
 /-- @key 20005868/p12/abs1
+@key 20005868/p12/abs2/satz1
+@key 20005868/p12/abs2/z2/satz1
+@key 20005868/p12/abs3/satz1
+@key 20005868/p12/abs3/z2/satz1
 @key 20005868/p12/abs2/z1
 @key 20005868/p12/abs2/z2/litb
 @key 20005868/p12/abs2/z3

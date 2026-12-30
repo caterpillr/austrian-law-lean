@@ -8,7 +8,7 @@ import AustrianLawLean.Grundlagen.Fristende
 Keine Rechtsauskunft. Siehe README.
 
 Gesetz: Bgld. Gemeindeverbandsgesetz, Gesetzesnummer 10000202 (Gesamtfassung in Kraft am 30. 12. 2026, RIS).
-Fassung: Bgld. Gemeindeverbandsgesetz, Gesetzesnummer `10000202`: § 8 (`LBG12003154`), § 9 (`LBG12003155`), § 22 (`LBG40015423`);
+Fassung: Bgld. Gemeindeverbandsgesetz, Gesetzesnummer `10000202`: § 8 (`LBG12003154`), § 9 (`LBG12003155`), § 22 (`LBG40015423`), § 1 (`LBG12003147`);
 § 8 und § 9 seit dem Inkrafttreten am 31. 12. 1986 (das RIS führt keine frühere Fassung), § 22 seit 1. 1. 2014.
 
 ## Geltungsbeginn
@@ -57,8 +57,7 @@ Die Fristen der § 8 Abs 2 und § 9 Abs 2 sind Organfristen; § 22 ist eine Fris
 * § 8 Abs 4 lit h, § 8 Abs 6 (Aufwandsentschädigung und Ersatz des Verdienstentgangs): Höhen werden beschlossen, nicht gesetzt.
 * § 8 Abs 1 Satz 3 (Vertretung jeder Gemeinde): die Sitzzahl je Gemeinde ist eine Eingabe; die Wahl der Gemeindevertreter nach
   der Gemeindeordnung ist nicht modelliert.
-* § 9 Abs 1 (Vorstand: Obmann, Stellvertreter und mindestens drei weitere Mitglieder, also mindestens fünf) und § 9 Abs 3
-  (Ersatzwahl): nicht modelliert; die Mitgliederzahl ist kein Maß der Fristen.
+* § 9 Abs 3 (Ersatzwahl beim Ausscheiden): Nachbestellung ohne Frist.
 * § 21 Abs 1 (Kundmachung der Verordnungen mit zwei Wochen Anschlag): wirkt nicht auf die modellierten Fristen; nicht modelliert.
 * § 30 (Kostenaufteilung nach der Einwohnerzahl): steht im 6. Abschnitt, der für Standesamts- und Staatsbürgerschaftsverbände gilt
   (§ 27 Abs 1 ff.). Für andere Verbände regelt § 13 Abs 2 den Maßstab durch die Satzung. Die Berechnung ist nicht modelliert.
@@ -70,6 +69,20 @@ Die Fristen der § 8 Abs 2 und § 9 Abs 2 sind Organfristen; § 22 ist eine Fris
 * § 19 (übertragener Wirkungsbereich, Beschwerde an das Landesverwaltungsgericht): Zuständigkeitsregel ohne Frist im Gesetz.
 * § 31 Abs 1 bis 5 (Übergang, rückwirkender 6. Abschnitt für Standesamtsverbände, Inkrafttreten 1. 1. 2014 und 1. 1. 2020):
   abgelaufen bzw. nur für einen Verband; nicht modelliert.
+
+* @nicht-modelliert 10000202/p8/abs1/satz1: Zusammensetzung aus gewählten Gemeindevertretern: Wahlakt.
+* @nicht-modelliert 10000202/p8/abs1/satz2: Wahl eines Ersatzmitglieds je Mitglied: Wahlakt ohne eigene Rechtsfolge im Modell.
+* @nicht-modelliert 10000202/p8/abs2/satz1: Funktionsdauer nach der des Gemeinderates: keine eigene Zahl.
+* @nicht-modelliert 10000202/p8/abs2/satz2: Fortdauer bis zur Neuwahl: keine Frist.
+* @nicht-modelliert 10000202/p8/abs3: Nachwahl beim Ausscheiden ohne Frist.
+* @nicht-modelliert 10000202/p8/abs4: Zuständigkeitskatalog der Verbandsversammlung.
+* @nicht-modelliert 10000202/p8/abs5: Einberufung zur ersten Bestellung der Organe durch die Aufsichtsbehörde: Zuständigkeit ohne Frist.
+* @nicht-modelliert 10000202/p8/abs6: Ehrenamt und Vergütung; die Höhe wird beschlossen, Streit entscheidet die Versammlung.
+* @nicht-modelliert 10000202/p9/abs1/satz2: Wählbarkeit aus der Mitte der Verbandsversammlung: Tatsache.
+* @nicht-modelliert 10000202/p9/abs3: Nachbestellung beim Ausscheiden ohne Frist.
+* @nicht-modelliert 10000202/p9/abs4: Zuständigkeitskatalog des Verbandsvorstandes.
+* @nicht-modelliert 10000202/p9/abs5: Verantwortlichkeit und Abberufung (Befugnis ohne Frist).
+* @nicht-modelliert 10000202/p22/t1/satz2: Einbringungsort; die Rechtzeitigkeit prüft der Aufrufer am Tag der Einbringung beim Verband.
 
 ## Keine Rechtsprechung
 
@@ -99,17 +112,23 @@ def ende (fassung stichtag rechnerisch : Datum) : Option Fristende.Ende :=
   if Datum.lt stichtag fassung || covidBeruehrt stichtag rechnerisch then none
   else some (Fristende.Ende.aus rechnerisch.toTag (Fristende.fristendeAvg33 rechnerisch).toTag)
 
-/-- § 8 Abs 2: Die Neuwahl der Mitglieder und Ersatzmitglieder der Verbandsversammlung ist binnen sechs Wochen nach der
+/-- @key 10000202/p8/abs2/satz3
+
+§ 8 Abs 2: Die Neuwahl der Mitglieder und Ersatzmitglieder der Verbandsversammlung ist binnen sechs Wochen nach der
     konstituierenden Sitzung des Gemeinderates vorzunehmen. Zählweise: `stichtag` plus 42 Tage (Annahme). -/
 def neuwahlFrist (stichtag : Datum) : Option Fristende.Ende :=
   ende (⟨1986, 12, 31⟩ : Datum) stichtag (stichtag.plusTage 42)
 
-/-- § 9 Abs 2: Die Funktionsdauer des Verbandsvorstandes endet mit der Bestellung des neuen Vorstandes, die spätestens innerhalb von
+/-- @key 10000202/p9/abs2
+
+§ 9 Abs 2: Die Funktionsdauer des Verbandsvorstandes endet mit der Bestellung des neuen Vorstandes, die spätestens innerhalb von
     sechs Monaten nach jeder allgemeinen Gemeinderatswahl vorzunehmen ist. Zählweise: `wahl` plus sechs Monate (Annahme). -/
 def vorstandNeuwahlFrist (wahl : Datum) : Option Fristende.Ende :=
   ende (⟨1986, 12, 31⟩ : Datum) wahl (wahl.plusMonate 6)
 
-/-- § 22: Wer durch einen Bescheid des Verbandsvorstandes in seinen Rechten verletzt zu sein behauptet, kann innerhalb von vier
+/-- @key 10000202/p22/t1/satz1
+
+§ 22: Wer durch einen Bescheid des Verbandsvorstandes in seinen Rechten verletzt zu sein behauptet, kann innerhalb von vier
     Wochen nach Zustellung Beschwerde erheben. `zustellung` ist der Tag der Zustellung (Eingabe). Zählweise: 28 Tage (Annahme). -/
 def beschwerdeFrist (zustellung : Datum) : Option Fristende.Ende :=
   ende beschwerdeFassungAb zustellung (zustellung.plusTage 28)
@@ -119,11 +138,22 @@ def beschwerdeFrist (zustellung : Datum) : Option Fristende.Ende :=
 def rechtzeitig (e : Option Fristende.Ende) (tag : Datum) : Option Wertung :=
   e.map (fun f => f.rechtzeitig tag.toTag)
 
-/-- § 1 Abs 3 und § 8 Abs 1 Satz 3 und 4: Ein Verband besteht aus zwei oder mehreren Gemeinden; jede verbandsangehörige Gemeinde ist mit wenigstens einer Stimme vertreten; ist ein Verbandsvorstand zu
+/-- @key 10000202/p8/abs1/satz3
+@key 10000202/p8/abs1/satz4
+
+§ 1 Abs 3 und § 8 Abs 1 Satz 3 und 4: Ein Verband besteht aus zwei oder mehreren Gemeinden; jede verbandsangehörige Gemeinde ist mit wenigstens einer Stimme vertreten; ist ein Verbandsvorstand zu
     bestellen, besteht die Verbandsversammlung aus zumindest neun Gemeindevertretern. `vorstandBestellt` und `sitzeJeGemeinde`
     sind Eingaben (kein Standardwert). Geprüft werden nur diese drei Bedingungen, nicht die übrige Zusammensetzung. -/
 def versammlungMindestbesetzung (vorstandBestellt : Bool) (sitzeJeGemeinde : List Nat) : Bool :=
   decide (2 ≤ sitzeJeGemeinde.length) && sitzeJeGemeinde.all (fun s => decide (1 ≤ s)) && (!vorstandBestellt || decide (9 ≤ sitzeJeGemeinde.sum))
+
+/-- @key 10000202/p9/abs1/satz1
+
+§ 9 Abs 1: Der Verbandsvorstand besteht aus Obmann, Stellvertreter und zumindest drei weiteren Mitgliedern, also aus mindestens fünf
+Mitgliedern. `anzahl` ist die Gesamtzahl; `0` heißt: kein Vorstand bestellt, dann `none`, ebenso vor dem 31. 12. 1986. -/
+def vorstandGroesseZulaessig (stichtag : Datum) (anzahl : Nat) : Option Bool :=
+  if Datum.lt stichtag ⟨1986, 12, 31⟩ || decide (anzahl = 0) then none
+  else some (decide (5 ≤ anzahl))
 
 /-! ## Beispiele und Sätze -/
 
@@ -154,6 +184,13 @@ example : versammlungMindestbesetzung true [2, 2, 2, 2] = false := by decide +ke
 
 /-- Beispiel: Ohne Vorstand genügen zwei Gemeinden mit je einer Stimme. -/
 example : versammlungMindestbesetzung false [1, 1] = true := by decide +kernel
+
+/-- § 9 Abs 1: fünf Mitglieder genügen, vier nicht. -/
+theorem bgld_vorstand_mindestens_fuenf :
+    vorstandGroesseZulaessig ⟨2027, 1, 1⟩ 5 = some true ∧ vorstandGroesseZulaessig ⟨2027, 1, 1⟩ 4 = some false ∧
+    vorstandGroesseZulaessig ⟨2027, 1, 1⟩ 0 = none ∧ vorstandGroesseZulaessig ⟨1986, 12, 30⟩ 5 = none := by decide +kernel
+
+example : vorstandGroesseZulaessig ⟨1986, 12, 31⟩ 5 = some true := by decide +kernel
 
 /-- Hilfssatz, entfaltet nur `ende`: Außerhalb des COVID-19-Zeitraums und innerhalb der Fassung ist das früheste Ende der rechnerische Tag. -/
 theorem bgld_fruehestes_ende_rechnerisch (fassung stichtag rechnerisch : Datum)

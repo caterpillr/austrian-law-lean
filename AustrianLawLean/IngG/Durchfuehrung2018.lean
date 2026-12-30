@@ -41,13 +41,17 @@ Keine. Eine Suche nach dem Titel der Verordnung ergab keinen Rechtssatz (Vwgh, L
 * Die Höhe des Referenzbetrags (GehG 1956, § 3 Abs 4) und die Kundmachungen zu seiner Anpassung.
 
 Keine Rechtsauskunft. Siehe README.
+
+* @nicht-modelliert 20010222/p3/t1/satz5: Zuständigkeit der Hochschule für Einhebung, Zahlung und Rückstellung.
 -/
 
 -- Modultabelle: § 3 IngG-DV 2018 (Zertifizierungstaxe, Rundung, Aufteilung 50/45/5) | `taxe_untere_schranke`, `taxe_aufteilung_vollstaendig`
 
 namespace AustrianLawLean.IngG.Durchfuehrung2018
 
-/-- § 3 Satz 1: die Zertifizierungstaxe in Cent. Ein Zehntel des Referenzbetrags (Cent), aufgerundet auf das nächste Vielfache von 10 Euro (= 1 000 Cent). Lesart: ein Zehntel, das schon ein Vielfaches ist, bleibt. -/
+/-- @key 20010222/p3/t1/satz1
+
+§ 3 Satz 1: die Zertifizierungstaxe in Cent. Ein Zehntel des Referenzbetrags (Cent), aufgerundet auf das nächste Vielfache von 10 Euro (= 1 000 Cent). Lesart: ein Zehntel, das schon ein Vielfaches ist, bleibt. -/
 def taxe (referenzbetragCent : Nat) : Nat :=
   1000 * ((referenzbetragCent + 9999) / 10000)
 
@@ -58,16 +62,22 @@ def giltAb : AustrianLawLean.Grundlagen.Datum := ⟨2018, 6, 19⟩
 def taxeAm (eingang : AustrianLawLean.Grundlagen.Datum) (referenzbetragCent : Nat) : Option Nat :=
   if AustrianLawLean.Grundlagen.Datum.lt eingang giltAb then none else some (taxe referenzbetragCent)
 
-/-- § 3 Satz 2: Funktionsentschädigungen insgesamt (50 %). -/
+/-- @key 20010222/p3/t1/satz2
+
+§ 3 Satz 2: Funktionsentschädigungen insgesamt (50 %). -/
 def funktionsanteil (taxeCent : Nat) : Nat := taxeCent / 2
 
 /-- § 3 Satz 2 (je Kommissionsmitglied): die Hälfte des Funktionsanteils. -/
 def funktion_je_mitglied (taxeCent : Nat) : Nat := funktionsanteil taxeCent / 2
 
-/-- § 3 Satz 3: Aufwand der Hochschule (45 %). -/
+/-- @key 20010222/p3/t1/satz3
+
+§ 3 Satz 3: Aufwand der Hochschule (45 %). -/
 def hochschulanteil (taxeCent : Nat) : Nat := taxeCent * 45 / 100
 
-/-- § 3 Satz 4: Rückstellung für übergeordnetes Qualitätsmanagement (5 %). -/
+/-- @key 20010222/p3/t1/satz4
+
+§ 3 Satz 4: Rückstellung für übergeordnetes Qualitätsmanagement (5 %). -/
 def rueckstellung (taxeCent : Nat) : Nat := taxeCent / 20
 
 /-- § 3 Satz 2 bis 4: Die drei Anteile ergeben zusammen die Taxe, wenn die Taxe ein Vielfaches von 1 000 Cent ist (durch 1 000 teilbar, wie `taxe` sie liefert). -/

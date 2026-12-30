@@ -61,6 +61,28 @@ In den ausgewerteten Rechtssätzen zum alten Recht fand sich nichts zu § 5 Abs 
 * § 12 Strafbemessung, Verwaltungsstrafverfahren und Verjährung (VStG §§ 22, 31): nicht modelliert; die Frage der Verjährung ist im VStG zu prüfen.
 * § 13 Abs 2 und 3 (Verfahren nach dem Ingenieurgesetz 2006, Altbestand): nicht modelliert. Die Berechtigung aus § 13 Abs 3 geht in die Eingabe `berechtigt` von `verstossWertung` ein.
 
+* @nicht-modelliert 20009785/p5/abs1: Antrag und Beilagen: Verfahrensschritt ohne Rechenergebnis.
+* @nicht-modelliert 20009785/p5/abs2: Nachweise der Praxis und Haftung der Aussteller: Beweismittel, keine eigene Voraussetzung.
+* @nicht-modelliert 20009785/p5/abs3: Verbesserungs- und Einladungsschritt der Zertifizierungsstelle.
+* @nicht-modelliert 20009785/p5/abs4: Zusammensetzung und Eignung der Kommission und die Liste der Bestellten: Organisationsrecht.
+* @nicht-modelliert 20009785/p5/abs5/satz1: Regeldauer des Fachgesprächs („in der Regel bis zu 45 Minuten“), kein Maß mit Rechtsfolge.
+* @nicht-modelliert 20009785/p5/abs5/satz2: Inhalt des Fachgesprächs: Maßstab ohne Zahl.
+* @nicht-modelliert 20009785/p5/abs5/satz3: Sprache des Fachgesprächs.
+* @nicht-modelliert 20009785/p5/abs5/satz5: Protokoll: Ordnungsvorschrift.
+* @nicht-modelliert 20009785/p5/abs5/satz6: Begründung bei Nichtbestehen: Ordnungsvorschrift.
+* @nicht-modelliert 20009785/p5/abs6/satz1: Unparteiische Ausübung der Tätigkeit: Maßstab.
+* @nicht-modelliert 20009785/p5/abs7: Urkunde, Fachrichtung und Muster: Verwaltungsschritt nach dem bestandenen Gespräch.
+* @nicht-modelliert 20009785/p5/abs8: Bescheid und Beschwerde; die Verleihungsvoraussetzungen umfassen auch das Fachgespräch, die Zulassung deckt nur § 2.
+* @nicht-modelliert 20009785/p5/abs9: Gebührenfreiheit nach dem Gebührengesetz 1957 (nicht geprüft).
+* @nicht-modelliert 20009785/p5/abs10: Befreiung von Bundesverwaltungsabgaben.
+* @nicht-modelliert 20009785/p9/abs1: Festlegung der Taxe durch Verordnung; die Höhe im Verfahren nach § 6 in `Durchfuehrung2018.taxe`.
+* @nicht-modelliert 20009785/p9/abs3: Funktionsentschädigung durch Verordnung; die Aufteilung in `Durchfuehrung2018`.
+* @nicht-modelliert 20009785/p13/abs1/satz2: Zeitpunkt der Erlassung von Verordnungen und Bescheiden.
+* @nicht-modelliert 20009785/p13/abs1/satz3: Außerkrafttreten des Ingenieurgesetzes 2006.
+* @nicht-modelliert 20009785/p13/abs2: Altverfahren nach dem Ingenieurgesetz 2006; das Modell beantwortet sie nicht.
+* @nicht-modelliert 20009785/p13/abs3: Altbestand: Die Berechtigung geht in die Eingabe `berechtigt` von `verstossWertung` ein.
+* @nicht-modelliert 20009785/p13/abs4: Inkrafttreten der Datenschutzbestimmung § 11, die nicht modelliert ist.
+
 Keine Rechtsauskunft. Siehe README.
 -/
 
@@ -110,21 +132,41 @@ def praxisWertung (a : Ausbildung) (p : Praxis) : Wertung :=
     else .nein
   Wertung.und zeit p.fachbezogen
 
-/-- § 2 Abs 1: Der Antrag auf das Zertifizierungsverfahren kann gestellt werden, wenn die Voraussetzungen einer der drei Alternativen erfüllt sind. Das ist eine notwendige Bedingung für das Verfahren, nicht die Verleihung des Titels (Befund). -/
+/-- @key 20009785/p2
+
+§ 2 Abs 1: Der Antrag auf das Zertifizierungsverfahren kann gestellt werden, wenn die Voraussetzungen einer der drei Alternativen erfüllt sind. Das ist eine notwendige Bedingung für das Verfahren, nicht die Verleihung des Titels (Befund). -/
 def zulassung (a : Ausbildung) (p : Praxis) : Wertung :=
   Wertung.und (ausbildungWertung a) (praxisWertung a p)
 
-/-- § 5 Abs 5 Satz 7: Das Fachgespräch kann einmal wiederholt werden. `bisherigeVersuche` ist die Zahl der bisher durchgeführten Fachgespräche desselben Antragsverfahrens; `bestanden` sagt, ob das letzte erfolgreich war (Satz 6: nur bei Nichtbestehen). Nach dem ersten nicht bestandenen kann einmal wiederholt werden, nach dem zweiten nicht mehr. -/
+/-- @key 20009785/p5/abs5/satz7
+
+§ 5 Abs 5 Satz 7: Das Fachgespräch kann einmal wiederholt werden. `bisherigeVersuche` ist die Zahl der bisher durchgeführten Fachgespräche desselben Antragsverfahrens; `bestanden` sagt, ob das letzte erfolgreich war (Satz 6: nur bei Nichtbestehen). Nach dem ersten nicht bestandenen kann einmal wiederholt werden, nach dem zweiten nicht mehr. -/
 def wiederholungZulaessig (bisherigeVersuche : Nat) (bestanden : Bool) : Bool :=
   !bestanden && bisherigeVersuche == 1
 
-/-- § 5 Abs 6: Befangen ist, wer in einem Naheverhältnis steht oder in den vergangenen zwei Jahren stand. `naheAktuell` ist die Wertung, ob das Naheverhältnis besteht oder bestand (Rechtsfrage). `monateSeitEnde` sind die vollendeten Monate seit dem Ende, nur wenn es nicht mehr besteht (Tatsache, Lesart: 24 Monate). Besteht es, ist es die Wertung. -/
+/-- @key 20009785/p5/abs5/satz4
+
+§ 5 Abs 5 Satz 4: Das Fachgespräch ist erfolgreich, wenn beide Mitglieder der Zertifizierungskommission übereinstimmend die
+ausreichenden Kenntnisse, Fertigkeiten und Kompetenz feststellen. `erstes` und `zweites` sind die Feststellungen der beiden
+(Wertungen). Die Reihenfolge der beiden ändert nichts. -/
+def fachgespraechBestanden (erstes zweites : Wertung) : Wertung := Wertung.und erstes zweites
+
+/-- @key 20009785/p9/abs2/satz1
+
+§ 9 Abs 2 Satz 1: ob die Taxe am Tag `tag` fällig ist; sie ist es ab dem Eingang des Antrags. -/
+def taxeFaellig (eingang tag : AustrianLawLean.Grundlagen.Datum) : Bool := AustrianLawLean.Grundlagen.Datum.le eingang tag
+
+/-- @key 20009785/p5/abs6/satz2
+
+§ 5 Abs 6: Befangen ist, wer in einem Naheverhältnis steht oder in den vergangenen zwei Jahren stand. `naheAktuell` ist die Wertung, ob das Naheverhältnis besteht oder bestand (Rechtsfrage). `monateSeitEnde` sind die vollendeten Monate seit dem Ende, nur wenn es nicht mehr besteht (Tatsache, Lesart: 24 Monate). Besteht es, ist es die Wertung. -/
 def befangenheit (naheAktuell : Wertung) (monateSeitEnde : Option Nat) : Wertung :=
   match monateSeitEnde with
   | none => naheAktuell
   | some m => if m < 24 then naheAktuell else .nein
 
-/-- Die Verleihung nach § 2 gilt für Verfahren nach dem Ingenieurgesetz 2017, seit dem 1. Mai 2017 (§ 13 Abs 1). Vor diesem Tag antwortet das Modell nicht (`none`; Verfahren nach dem Ingenieurgesetz 2006 bleiben außen vor, § 13 Abs 2). -/
+/-- @key 20009785/p13/abs1/satz1
+
+Die Verleihung nach § 2 gilt für Verfahren nach dem Ingenieurgesetz 2017, seit dem 1. Mai 2017 (§ 13 Abs 1). Vor diesem Tag antwortet das Modell nicht (`none`; Verfahren nach dem Ingenieurgesetz 2006 bleiben außen vor, § 13 Abs 2). -/
 def giltAb : AustrianLawLean.Grundlagen.Datum := ⟨2017, 5, 1⟩
 
 /-- `zulassung` am Tag `tag` (Stichtag der Verfahrenseinleitung): `none` vor `giltAb`. -/
@@ -141,7 +183,10 @@ inductive Rueckzahlung where
   | offen
   deriving DecidableEq, Repr
 
-/-- § 9 Abs 2: Rückzahlung des auf die Funktionsentschädigung entfallenden Teils der Taxe (`anteilCent`, Eingabe: im Verfahren nach § 5 nicht in der Verordnung geregelt, im Verfahren nach § 6 die Hälfte der Taxe nach § 3 IngG-DV 2018). `fachgespraechFand`: das Fachgespräch hat stattgefunden (dann gibt es nichts zurück). `terminVersaeumt`: die Antragstellerin oder der Antragsteller hat den Termin nicht wahrgenommen; ohne Fachgespräch und ohne Versäumnis (etwa Absage durch die Behörde) wird zurückgezahlt (Lesart, der Verfall-Satz nennt nur das Versäumnis). Beides zugleich `true` ist kein sinnvoller Fall. `tageVorTermin`: Wie viele Tage vor dem Termin die Mitteilung einging (Tatsache; mindestens 7). `ohneVerschulden`: Die Teilnahme ist ohne Verschulden nicht möglich (Wertung). -/
+/-- @key 20009785/p9/abs2/satz2
+@key 20009785/p9/abs2/satz3
+
+§ 9 Abs 2: Rückzahlung des auf die Funktionsentschädigung entfallenden Teils der Taxe (`anteilCent`, Eingabe: im Verfahren nach § 5 nicht in der Verordnung geregelt, im Verfahren nach § 6 die Hälfte der Taxe nach § 3 IngG-DV 2018). `fachgespraechFand`: das Fachgespräch hat stattgefunden (dann gibt es nichts zurück). `terminVersaeumt`: die Antragstellerin oder der Antragsteller hat den Termin nicht wahrgenommen; ohne Fachgespräch und ohne Versäumnis (etwa Absage durch die Behörde) wird zurückgezahlt (Lesart, der Verfall-Satz nennt nur das Versäumnis). Beides zugleich `true` ist kein sinnvoller Fall. `tageVorTermin`: Wie viele Tage vor dem Termin die Mitteilung einging (Tatsache; mindestens 7). `ohneVerschulden`: Die Teilnahme ist ohne Verschulden nicht möglich (Wertung). -/
 def rueckzahlung (anteilCent : Nat) (fachgespraechFand terminVersaeumt : Bool) (tageVorTermin : Nat)
     (ohneVerschulden : Wertung) : Rueckzahlung :=
   let anteil := anteilCent
@@ -167,7 +212,9 @@ inductive Verstoss where
   | unwahreBescheinigung
   deriving DecidableEq, Repr
 
-/-- § 12: Ob der Tatbestand erfüllt ist. `berechtigt` erfasst auch die Berechtigung der Inhaberinnen und Inhaber der alten Standesbezeichnung (§ 13 Abs 3). Z 1 bis 3 setzen die fehlende Berechtigung voraus, Z 4 die Täuschung, Z 5 die Unwahrheit. -/
+/-- @key 20009785/p12
+
+§ 12: Ob der Tatbestand erfüllt ist. `berechtigt` erfasst auch die Berechtigung der Inhaberinnen und Inhaber der alten Standesbezeichnung (§ 13 Abs 3). Z 1 bis 3 setzen die fehlende Berechtigung voraus, Z 4 die Täuschung, Z 5 die Unwahrheit. -/
 def verstossWertung (v : Verstoss) (berechtigt taeuscht : Wertung) (unwahr : Bool) : Wertung :=
   match v with
   | .fuehrenOhneBerechtigung | .standesbezeichnungOhne | .htlOhne =>
@@ -211,6 +258,12 @@ theorem befangenheit_nach_zwei_jahren (naheAktuell : Wertung) (m : Nat) (h : 24 
 theorem befangenheit_innerhalb_zwei_jahren (naheAktuell : Wertung) (m : Nat) (h : m < 24) :
     befangenheit naheAktuell (some m) = naheAktuell := by
   simp [befangenheit, h]
+
+/-- § 5 Abs 5 Satz 4 und § 9 Abs 2 Satz 1: an den Grenzen. -/
+theorem fachgespraech_und_faelligkeit :
+    fachgespraechBestanden .ja .ja = .ja ∧ fachgespraechBestanden .ja .nein = .nein ∧ fachgespraechBestanden .offen .ja = .offen ∧
+    taxeFaellig ⟨2027, 1, 4⟩ ⟨2027, 1, 4⟩ = true ∧ taxeFaellig ⟨2027, 1, 4⟩ ⟨2027, 1, 3⟩ = false := by
+  decide
 
 /-- § 9 Abs 2 Satz 2: Findet das Fachgespräch statt, gibt es nichts zurück. -/
 theorem rueckzahlung_fachgespraech (t : Nat) (v : Bool) (tage : Nat) (w : Wertung) :

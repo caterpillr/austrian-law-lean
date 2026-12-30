@@ -4,7 +4,7 @@
 Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, geltende Fassung am 30. Dezember 2026, Gesetzesnummer 20001470 (Burgenländisches Parteien-Förderungsgesetz 2024, Bgld. PaFöG 2024).
-Dokumentnummern: § 2 `LBG40026742`, § 4 `LBG40026744`, § 5 `LBG40026745`, § 11 `LBG40028236` (Fassung LGBl. Nr. 53/2025,
+Dokumentnummern: § 2 `LBG40026742`, § 3 `LBG40026743`, § 4 `LBG40026744`, § 5 `LBG40026745`, § 11 `LBG40028236` (Fassung LGBl. Nr. 53/2025,
 in Kraft mit 17. Juli 2025; die Vorfassung gilt bis 16. Juli 2025 und ist nicht gelesen). § 2 bis § 5 sind seit 4. Juli 2024
 unverändert in derselben Dokumentnummer.
 
@@ -117,18 +117,19 @@ def hoechstsummeCent : Nat := 30000000
 def aussenHoechstCent : Nat := 10000000
 
 /-- § 4 Abs 1 Satz 1 (Schranken): Die Gesamtsumme und die Außenwerbung halten die beiden Grenzen ein.
-Ein Betrag genau an der Grenze ist eingehalten.
+Ein Betrag genau an der Grenze ist eingehalten. `none`: die Außenwerbung ist größer als die
+Gesamtsumme; sie ist ein Teil davon, die Eingabe ist unmöglich.
 @key 20001470/p4/abs1/satz1
 @nicht-modelliert 20001470/p4/abs1/satz3: Zusammenrechnung mehrerer Parteien; die Summe ist Eingabe
 @nicht-modelliert 20001470/p4/abs1/satz4: Einrechnung der Personenkomitees; die Summe ist Eingabe
 @nicht-modelliert 20001470/p4/abs2: Liste der Wahlwerbungsaufwendungen und anteilige Einrechnung; die Summe ist Eingabe
 @nicht-modelliert 20001470/p4/abs3: Begriff des Personenkomitees
 @nicht-modelliert 20001470/p4/abs4: Beginn der öffentlichen Wahlwerbung ab dem Stichtag; das Datum der Wahl ist keine Eingabe -/
-abbrev grenzeEingehaltenMit (hoechst aussenHoechst gesamt aussen : Nat) : Prop :=
-  gesamt ≤ hoechst ∧ aussen ≤ aussenHoechst
+def grenzeEingehaltenMit (hoechst aussenHoechst gesamt aussen : Nat) : Option Bool :=
+  if gesamt < aussen then none else some (decide (gesamt ≤ hoechst ∧ aussen ≤ aussenHoechst))
 
 /-- Dieselbe Prüfung mit den Ausgangsbeträgen. -/
-abbrev grenzeEingehalten (gesamt aussen : Nat) : Prop :=
+def grenzeEingehalten (gesamt aussen : Nat) : Option Bool :=
   grenzeEingehaltenMit hoechstsummeCent aussenHoechstCent gesamt aussen
 
 /-- § 4 Abs 1 Satz 2: Ausgaben eines Wahlwerbers für die auf seine Person abgestimmte Wahlwerbung bleiben bis zu 5 000 Euro außer Betracht.
@@ -206,9 +207,11 @@ example : anteilCent 100 1 3 = .offen := by decide
 example : anteilCent 100 4 3 = .unmoeglich := by decide
 example : rateCent 110000000 = .cent 27500000 := by decide
 example : rateCent 1 = .offen := by decide
-example : grenzeEingehalten 30000000 10000000 := by decide
-example : ¬ grenzeEingehalten 30000001 0 := by decide
-example : ¬ grenzeEingehalten 30000000 10000001 := by decide
+example : grenzeEingehalten 30000000 10000000 = some true := by decide
+example : grenzeEingehalten 30000001 0 = some false := by decide
+example : grenzeEingehalten 30000000 10000001 = some false := by decide
+example : grenzeEingehalten 0 10000000 = none := by decide
+example : grenzeEingehalten 10000000 10000000 = some true := by decide
 example : personenAnrechenbarCent 500000 = 0 := by decide
 example : personenAnrechenbarCent 500001 = 1 := by decide
 example : valorisiertRundetCent 1250 = 1200 := by decide

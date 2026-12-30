@@ -1,6 +1,9 @@
 {
   "land": "Burgenland",
   "gesetzesnummer": "10000202",
+  "indizes": [
+    "1600 Gemeindeverband"
+  ],
   "normen": [
     {
       "kurz": "BgldGemVerbG",
@@ -43,6 +46,20 @@
       "dateien": [
         "AustrianLawLean/BgldGemVerbG/Organe.lean"
       ]
+    },
+    {
+      "kurz": "BgldGemVerbG",
+      "gesetzesnummer": "10000202",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LBG12003147",
+      "hash": "sha256:557e59f5e6fbb31f66a227b26f7e7bb43580fc4c85e1e6092e17512082eb2f80",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/BgldGemVerbG/Organe.lean"
+      ],
+      "land": "Burgenland"
     }
   ]
 }

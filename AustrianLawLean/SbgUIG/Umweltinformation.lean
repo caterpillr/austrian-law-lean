@@ -40,10 +40,15 @@ Dokumentnummern: § 27 `LSB40032334` (Fassung ab 23. 12. 2026), § 27 alte Fassu
 
 ## Rechtsprechung
 
-Abgefragt im RIS (30. Dezember 2026) über den Kurztitel „UUIG Slbg“: VwGH (0 Treffer), VfGH (0), OGH (0) und LVwG (1). Der eine
-Treffer, LVwG Salzburg 15. 11. 2019, 405-2/174/1/6-2019 (ECLI:AT:LVWGSA:2019:405.2.174.1.6.2019), betrifft § 25; er ist hier nicht
-modelliert. Mit dieser Abfrage ist für §§ 27, 30 und 31 nichts gefunden; je Paragraph ist nicht abgefragt. Antworten mit „offen“
-oder „nein“ sind deshalb ohne Rechtsprechungsbeleg.
+Abgefragt im RIS am 30. Dezember 2026: VwGH, VfGH und OGH über den Kurztitel „UUIG Slbg“ ohne Treffer; LVwG über die Norm „UUIG“ vier
+Dokumente zu zwei Entscheidungen. Je Paragraph ist nicht abgefragt.
+
+* LVwG Salzburg 15. 11. 2019, 405-2/174/1/6-2019 (ECLI:AT:LVWGSA:2019:405.2.174.1.6.2019): betrifft § 25, hier nicht modelliert.
+* LVwG Salzburg 17. 4. 2019, 405-2/166/1/8-2019 (ECLI:AT:LVWGSA:2019:405.2.166.1.8.2019), Erkenntnis zur Säumnisbeschwerde wegen eines
+  Bescheids nach § 31 Abs 1: Der Beschwerde wurde stattgegeben und der Behörde aufgetragen, die Erledigung binnen acht Wochen ab Zustellung
+  nachzuholen. Es stützt sich auf § 8 Abs 1 VwGVG mit der kürzeren Frist des § 31 Abs 1 und wandte § 27 Abs 1 in der alten Fassung an
+  (vier Wochen). Eingaben, die nur um Aufklärung baten, waren kein Begehren; die Fristen begannen erst mit den konkreten Fragen.
+* Rechtssatz zu § 26 Abs 2 (ECLI:AT:LVWGSA:2019:405.2.166.1.8.2019): »Die Rechtsfolge der Nicht-Befolgung eines Präzisierungsauftrages besteht darin, dass eine Mitteilungsschranke gemäß § 29 Abs 1 Z 5 UUIG vorliegen kann.«
 
 ## Befunde
 
@@ -77,8 +82,9 @@ oder „nein“ sind deshalb ohne Rechtsprechungsbeleg.
 * § 25 (Begriff der Umweltinformation, Abs 2 Besitz): Begriff ohne Frist und ohne Rechtsfolge; keine Rechnung.
 * § 26 Abs 1 bis 3: Form der Begehren; Abs 2 Frist für die Präzisierung ist „angemessen zu bestimmen“ und wird nicht berechnet.
   Ihr Ende kommt als Einlangen der Präzisierung in die Funktionen (Eingabe `einlangen`).
-* § 27 Abs 2 Satz 3 (Mitteilung der Verlängerung: „binnen eines Monats“ neu, „binnen drei Wochen“ alt) und Abs 3 bis 5 (Form, Veröffentlichung, Entgelte): die
-  Mitteilung ist die Eingabe `verlaengert`; Entgelte und Kostenersatz sind „angemessen“ und werden nicht bewertet.
+* § 27 Abs 3 bis 5 (Form, Veröffentlichung, Entgelte): Entgelte und Kostenersatz sind „angemessen“ und werden nicht bewertet. Ob
+  die Verlängerung nach Abs 2 Satz 3 rechtzeitig mitgeteilt wurde, geht in die Eingabe `verlaengert` ein; den rechnerisch letzten Tag
+  gibt `verlaengerungsMitteilungBis`.
 * § 28 Abs 1 und 2 Z 1 bis 5 ohne Ablehnungsgrund: der Zugang selbst ist keine Frist.
 * § 28 Abs 3 Satz 1 (andere Umweltinformationen): die Mitteilung ist „soweit nicht ein Ablehnungsgrund … vorliegt“; die
   Verbindung mit allen Gründen des § 29 wird nicht als Funktion geführt.
@@ -95,11 +101,47 @@ oder „nein“ sind deshalb ohne Rechtsprechungsbeleg.
   Bestimmungen weiterzuführen; dafür ist der Tag des ursprünglichen Einlangens zu übergeben, der spätere Beginn nach einer
   Präzisierung ist damit nicht abgebildet.
 * Der Beginn der Frist nach einer Weiterleitung oder Verweisung (§ 24 Abs 4, § 26 Abs 3): nicht geregelt, Eingabe.
-* § 27 Abs 2 Satz 3 als eigene Frist für die Mitteilung der Verlängerung.
 * § 31 Abs 4: Für Angelegenheiten des Datenschutzes im automationsunterstützten Datenverkehr gilt die Bescheidfrist des Abs 1
-  nicht. `rechtzeitigBescheid` rechnet sie dort trotzdem; der Aufrufer muss diesen Fall ausschließen.
+  nicht. `rechtzeitigBescheid` gibt dort `offen`, weil das Gesetz keine andere Frist nennt.
 * § 52 Abs 2 bis 8 und 11 bis 18: andere Stellen (Umgebungslärm, Umweltschäden, Fassungen anderer Abschnitte). Abs 9 und 10
   sind über `geltungsbeginn` eingebaut, Abs 19 über `inkraftNeuFrist`.
+* @nicht-modelliert 20000403/p26/abs1: Form und Präzision der Begehren; die Vereinfachung für tagesaktuelle Messwerte ist eine Formregel.
+* @nicht-modelliert 20000403/p26/abs2: Präzisierungsauftrag mit angemessener Frist (Wertung); der Tag der Präzisierung geht als `einlangen` ein.
+* @nicht-modelliert 20000403/p26/abs3: Weiterleitung oder Verweisung an die zuständige Stelle; Fristbeginn ist Eingabe.
+* @nicht-modelliert 20000403/p27/abs1/z1: Art der Erledigung: vollständige Mitteilung.
+* @nicht-modelliert 20000403/p27/abs1/z2: Art der Erledigung: Teilmitteilung mit Gründen.
+* @nicht-modelliert 20000403/p27/abs1/z3: Art der Erledigung: Ablehnung mit Gründen.
+* @nicht-modelliert 20000403/p27/abs1/s1: Begründung und Hinweis auf den Rechtsschutz.
+* @nicht-modelliert 20000403/p27/abs3: Aktualität und Form der Informationen.
+* @nicht-modelliert 20000403/p27/abs4: Verweis auf allgemein zugängliche Informationen.
+* @nicht-modelliert 20000403/p27/abs5: Entgelte und Kostenersatz in angemessener Höhe.
+* @nicht-modelliert 20000403/p28/abs1: Zugangsrecht ohne Frist.
+* @nicht-modelliert 20000403/p28/abs3/satz1: Mitteilung anderer Informationen, soweit kein Ablehnungsgrund nach § 29 vorliegt; die Gründe sind Wertungen.
+* @nicht-modelliert 20000403/p29: Ablehnungsgründe und Abwägung: Wertungen, die als Eingaben vorkommen; § 29 Abs 2 wirkt über `emissionAblehnbar`.
+* @nicht-modelliert 20000403/p30/abs1/satz1: Verständigung eines möglichen Geheimnisinhabers, wenn Grund zur Annahme besteht.
+* @nicht-modelliert 20000403/p30/abs2: Verständigung nach der Abwägung; keine Frist.
+* @nicht-modelliert 20000403/p31/abs1a: Bescheid auf Antrag eines Betroffenen; keine Frist.
+* @nicht-modelliert 20000403/p31/abs2: Verfahrensrecht für den Bescheid.
+* @nicht-modelliert 20000403/p31/abs3: Zuständigkeit zur Bescheiderlassung.
+* @nicht-modelliert 20000403/p52/abs1: Inkrafttreten der Fassung 2005; die Fassungen davor rechnet das Modell nicht.
+* @nicht-modelliert 20000403/p52/abs2: Umgebungslärm.
+* @nicht-modelliert 20000403/p52/abs3: Umweltschadensbestimmungen.
+* @nicht-modelliert 20000403/p52/abs4: Zeitliche Grenze der Umweltschadensbestimmungen (§§ 35 bis 47).
+* @nicht-modelliert 20000403/p52/abs5: Fassung anderer Bestimmungen.
+* @nicht-modelliert 20000403/p52/abs6: Fassung anderer Bestimmungen.
+* @nicht-modelliert 20000403/p52/abs7: Rechtskraft von Bescheiden mit Beschwerdeverfahren.
+* @nicht-modelliert 20000403/p52/abs8: Fassung der §§ 1 bis 15.
+* @nicht-modelliert 20000403/p52/abs11: Fassung anderer Bestimmungen.
+* @nicht-modelliert 20000403/p52/abs12: Fassung anderer Bestimmungen.
+* @nicht-modelliert 20000403/p52/abs13: Fassung anderer Bestimmungen.
+* @nicht-modelliert 20000403/p52/abs14: Fassung des § 52 Abs 2.
+* @nicht-modelliert 20000403/p52/abs15: Fassung des § 52 Abs 2.
+* @nicht-modelliert 20000403/p52/abs16: Fassung des § 4.
+* @nicht-modelliert 20000403/p52/abs17: Fassung des § 4.
+* @nicht-modelliert 20000403/p52/abs18: Entfall des § 24 Abs 5.
+* @nicht-modelliert 20000403/p52/abs19/satz1: Einleitungssatz des Inkrafttretens.
+* @nicht-modelliert 20000403/p52/abs19/z1: Inkrafttreten des § 20.
+
 -/
 
 -- Modultabelle: §§ 26, 27, 28, 29, 30, 31 UUIG Salzburg: Fristen für Umweltinformationen, Bescheidfrist, Schranken | `verlaengerung_kuerzt_nie`, `emission_nur_z1_z4_z5`, `beispiel_samstag_frist`
@@ -110,10 +152,15 @@ open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Fristende (Ende)
 open AustrianLawLean.Grundlagen.GrundverkehrFrist (beruehrt2020 offenBis verlaengertEntscheidung)
 
-/-- Beginn der Fassung, mit der das Modell rechnet: § 29 Abs 2 in der Fassung LGBl. Nr. 82/2018 (RIS: 23. 11. 2018). -/
+/-- @key 20000403/p52/abs9
+@key 20000403/p52/abs10
+
+Beginn der Fassung, mit der das Modell rechnet: § 29 Abs 2 in der Fassung LGBl. Nr. 82/2018 (RIS: 23. 11. 2018). -/
 def geltungsbeginn : Datum := ⟨2018, 11, 23⟩
 
-/-- Inkrafttreten des § 27 Abs 1 und 2 in der Fassung LGBl. Nr. 143/2026 (RIS: 23. 12. 2026). Begehren, die früher eingelangt
+/-- @key 20000403/p52/abs19/z2
+
+Inkrafttreten des § 27 Abs 1 und 2 in der Fassung LGBl. Nr. 143/2026 (RIS: 23. 12. 2026). Begehren, die früher eingelangt
     sind, bleiben nach den bisherigen Bestimmungen (§ 52 Abs 19 Z 2). -/
 def inkraftNeuFrist : Datum := ⟨2026, 12, 23⟩
 
@@ -124,13 +171,18 @@ def imModellzeitraum (einlangen : Datum) : Bool := Datum.le geltungsbeginn einla
 def mitFassung (einlangen : Datum) (w : Wertung.Wertung) : Wertung.Wertung :=
   if imModellzeitraum einlangen then w else .offen
 
-/-- § 27 Abs 1: die Frist für die Erledigung. Fassung ab 23. 12. 2026: „innerhalb eines Monats“, gerechnet als der Tag gleicher
+/-- @key 20000403/p27/abs1/satz1
+@key 20000403/p27/abs2/satz1
+
+§ 27 Abs 1: die Frist für die Erledigung. Fassung ab 23. 12. 2026: „innerhalb eines Monats“, gerechnet als der Tag gleicher
     Zahl im nächsten Monat (Lesart: wie § 32 Abs 2 AVG, Monatsende geklemmt). Vor dem 23. 12. 2026 eingelangte Begehren:
     „innerhalb von vier Wochen“, gerechnet als 28 Tage (Lesart: gleicher Wochentag vier Wochen später). -/
 def erledigungsfrist (einlangen : Datum) : Datum :=
   if Datum.le inkraftNeuFrist einlangen then einlangen.plusMonate 1 else einlangen.plusTage 28
 
-/-- § 27 Abs 2 Satz 2: die Frist nach einer Verlängerung. Neu: „um einen weiteren Monat“ auf die Grundfrist; alt: „um weitere
+/-- @key 20000403/p27/abs2/satz2
+
+§ 27 Abs 2 Satz 2: die Frist nach einer Verlängerung. Neu: „um einen weiteren Monat“ auf die Grundfrist; alt: „um weitere
     vier Wochen“, also 28 Tage auf die Grundfrist (56 Tage insgesamt). -/
 def verlaengerteFrist (einlangen : Datum) : Datum :=
   if Datum.le inkraftNeuFrist einlangen then (erledigungsfrist einlangen).plusMonate 1
@@ -173,11 +225,25 @@ def rechtzeitigErledigung (einlangen tag : Datum) (verlaengert : Wertung.Wertung
       (Wertung.Wertung.und verlaengert
         (covidOffen einlangen (verlaengerteFrist einlangen) tag (verlaengertRechtzeitig einlangen tag))))
 
-/-- § 31 Abs 1: der Bescheid, „spätestens aber zwei Monate nach Einlangen des Informationsbegehrens“. -/
-def rechtzeitigBescheid (einlangen tag : Datum) : Wertung.Wertung :=
-  mitFassung einlangen (covidOffen einlangen (einlangen.plusMonate 2) tag (Fristende.rechtzeitigMitOderOhneVerschiebung (einlangen.plusMonate 2) tag))
+/-- @key 20000403/p31/abs1
+@key 20000403/p31/abs4
 
-/-- § 30 Abs 1: der Inhaber eines möglichen Geschäfts- und Betriebsgeheimnisses gibt „innerhalb von zwei Wochen“ bekannt, ob es geheim
+§ 31 Abs 1: der Bescheid, „spätestens aber zwei Monate nach Einlangen des Informationsbegehrens“. Für Angelegenheiten des Schutzes
+personenbezogener Daten im automationsunterstützten Verkehr (`datenschutz`) gilt Abs 1 nicht (Abs 4); das Ergebnis ist dann `offen`. -/
+def rechtzeitigBescheid (datenschutz : Bool) (einlangen tag : Datum) : Wertung.Wertung :=
+  if datenschutz then .offen
+  else mitFassung einlangen (covidOffen einlangen (einlangen.plusMonate 2) tag (Fristende.rechtzeitigMitOderOhneVerschiebung (einlangen.plusMonate 2) tag))
+
+/-- @key 20000403/p27/abs2/satz3
+
+§ 27 Abs 2 Satz 3: letzter Tag, um die Verlängerung mitzuteilen: ein Monat nach dem Einlangen (alte Fassung: drei Wochen). Ob sich
+das Ende verschiebt, ist nicht entschieden; die Funktion gibt den rechnerischen Tag. -/
+def verlaengerungsMitteilungBis (einlangen : Datum) : Datum :=
+  if Datum.le inkraftNeuFrist einlangen then einlangen.plusMonate 1 else einlangen.plusTage 21
+
+/-- @key 20000403/p30/abs1/satz2
+
+§ 30 Abs 1: der Inhaber eines möglichen Geschäfts- und Betriebsgeheimnisses gibt „innerhalb von zwei Wochen“ bekannt, ob es geheim
     bleiben soll. `zugang` ist der Tag, an dem die Verständigung zugeht. -/
 def rechtzeitigGeheimhaltung (zugang tag : Datum) : Wertung.Wertung :=
   mitFassung zugang (covidOffen zugang (zugang.plusTage 14) tag (Fristende.rechtzeitigMitOderOhneVerschiebung (zugang.plusTage 14) tag))
@@ -200,7 +266,9 @@ def ueberschreitung : Wertung.Wertung → Wertung.Wertung → Wertung.Wertung
   | .ja, .ja => .nein
   | _, _ => .offen
 
-/-- § 28 Abs 2 Schlussteil: ob eine Umweltinformation der Kategorie `k` mitzuteilen ist. Für Z 4 gilt `ueberschreitung`; für die
+/-- @key 20000403/p28/abs2
+
+§ 28 Abs 2 Schlussteil: ob eine Umweltinformation der Kategorie `k` mitzuteilen ist. Für Z 4 gilt `ueberschreitung`; für die
     übrigen Kategorien genügt die Frage, ob ein Grund nach § 29 Abs 1 vorliegt (`nicht abs1`). -/
 def mitzuteilen (k : Kategorie) (abs1 abs2 : Wertung.Wertung) : Wertung.Wertung :=
   match k with
@@ -212,7 +280,9 @@ inductive Grund2 where
   | z1 | z2 | z3 | z4 | z5 | z6 | z7 | z8
   deriving DecidableEq, Repr
 
-/-- § 28 Abs 3 Satz 2 (nur für die Informationen über Emissionen nach § 28 Abs 3, nicht für die Rechnung zu Abs 2 Z 4): Es darf nicht aus den Gründen Z 2, 3, 6, 7 und 8 abgelehnt werden; `true`
+/-- @key 20000403/p28/abs3/satz2
+
+§ 28 Abs 3 Satz 2 (nur für die Informationen über Emissionen nach § 28 Abs 3, nicht für die Rechnung zu Abs 2 Z 4): Es darf nicht aus den Gründen Z 2, 3, 6, 7 und 8 abgelehnt werden; `true`
     heißt, der Grund bleibt als Ablehnung möglich. -/
 def emissionAblehnbar : Grund2 → Bool
   | .z1 | .z4 | .z5 => true
@@ -300,8 +370,22 @@ theorem emission_nur_z1_z4_z5 : ∀ g : Grund2, emissionAblehnbar g = true ↔ (
   cases g <;> decide
 
 /-- Der Bescheid nach § 31 Abs 1: ein Einlangen am 15. 1. 2027 führt zum 15. 3. 2027 (Montag, ohne Verschiebung) `ja`. -/
-theorem beispiel_bescheid : rechtzeitigBescheid ⟨2027, 1, 15⟩ ⟨2027, 3, 15⟩ = .ja := by
+theorem beispiel_bescheid : rechtzeitigBescheid false ⟨2027, 1, 15⟩ ⟨2027, 3, 15⟩ = .ja := by
   decide +kernel
+
+/-- Datenschutzsachen: § 31 Abs 1 gilt nicht, das Ergebnis ist `offen`. Die Mitteilung der Verlängerung ist neu einen Monat, alt drei
+    Wochen nach dem Einlangen fällig. -/
+theorem beispiel_datenschutz_und_mitteilung :
+    rechtzeitigBescheid true ⟨2027, 1, 15⟩ ⟨2027, 3, 15⟩ = .offen ∧
+    verlaengerungsMitteilungBis ⟨2027, 1, 15⟩ = ⟨2027, 2, 15⟩ ∧ verlaengerungsMitteilungBis ⟨2026, 12, 22⟩ = ⟨2027, 1, 12⟩ := by
+  decide +kernel
+
+/-- Zwei Monate, auch an den Rändern der Corona-Hemmung: nach dem letzten Tag `nein`; endet die Frist vor dem 22. 3. 2020, bleibt es
+    dabei, reicht sie in den Zeitraum, ist es `offen`. Am 23. 12. 2026 gilt schon die neue Frist für die Mitteilung. -/
+example : rechtzeitigBescheid false ⟨2027, 1, 15⟩ ⟨2027, 3, 16⟩ = .nein ∧
+    rechtzeitigBescheid false ⟨2020, 1, 10⟩ ⟨2020, 3, 20⟩ = .nein ∧
+    rechtzeitigBescheid false ⟨2020, 2, 20⟩ ⟨2020, 4, 25⟩ = .offen ∧
+    verlaengerungsMitteilungBis ⟨2026, 12, 23⟩ = ⟨2027, 1, 23⟩ := by decide +kernel
 
 /-- Die Geheimhaltungsfrist des § 30 Abs 1: Zugang am 1. 2. 2027, Frist bis Montag 15. 2. 2027. -/
 theorem beispiel_geheimhaltung : rechtzeitigGeheimhaltung ⟨2027, 2, 1⟩ ⟨2027, 2, 15⟩ = .ja := by

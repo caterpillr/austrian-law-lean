@@ -323,6 +323,22 @@
       "dateien": [
         "AustrianLawLean/MusThG/Pflichten.lean"
       ]
+    },
+    {
+      "kurz": "MusThG",
+      "gesetzesnummer": "20005868",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "NOR40261854",
+      "hash": "sha256:adc958dc3f7480089fb6f7e17f7fb48516feb7f775c6b0d392542b1d02d99c70",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/MusThG/Verschwiegenheit.lean"
+      ],
+      "historisch": [
+        "NOR40261760"
+      ]
     }
   ]
 }

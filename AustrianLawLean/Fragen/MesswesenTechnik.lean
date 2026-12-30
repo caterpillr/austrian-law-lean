@@ -24,9 +24,9 @@ theorem frage_antrag_ja :
 
 /-- **Frage:** Ich habe ein Jahr vor der Reife- und Diplomprüfung und zwei Jahre danach fachbezogen gearbeitet. Reicht das in Österreich für das
     Zertifizierungsverfahren?
-    **Antwort:** Offen. Das Gesetz spricht von einer „nachfolgenden“ Praxis von mindestens drei Jahren. Nach dem VwGH zum früheren Ingenieurgesetz 2006 kann
-    auch Praxis vor der Prüfung zählen, wenn die gehobenen Kenntnisse schon vorhanden waren; das Modell entscheidet das nicht. Reicht die
-    Zeit nach der Prüfung allein, schadet die Praxis davor nicht (§ 2 Z 1 lit b IngG 2017). -/
+    **Antwort:** Offen. Das Gesetz verlangt eine „nachfolgende“ Praxis von mindestens drei Jahren (§ 2 Z 1 lit b IngG 2017). Nach dem
+    Verwaltungsgerichtshof zum früheren Gesetz von 2006 konnte auch Praxis davor zählen, wenn die nötigen Kenntnisse schon da waren. Reicht
+    die Zeit nach der Prüfung allein, schadet die Praxis davor nicht. -/
 theorem frage_praxis_vor_pruefung_offen :
     zulassung (.reifeDiplom .ja) ⟨24, 20, .ja, 12⟩ = .offen ∧
     zulassung (.reifeDiplom .ja) ⟨60, 20, .ja, 12⟩ = .ja := by
@@ -69,8 +69,8 @@ theorem frage_ing_ohne_titel_strafbar :
 
 /-- **Frage:** Der Referenzbetrag des Gehaltsgesetzes wäre 10 000,01 Euro. Zahle ich in Österreich für das land- und forstwirtschaftliche
     Zertifizierungsverfahren dann 1 010 Euro?
-    **Antwort:** Ja. Die Taxe ist ein Zehntel des Referenzbetrags, aufgerundet auf den nächsthöheren Zehnerbetrag (§ 3 Satz 1 IngG-DV 2018). Der
-    Betrag ist nur ein Rechenbeispiel; den geltenden Referenzbetrag nennt das Modell nicht. -/
+    **Antwort:** Ja. Die Taxe ist ein Zehntel des Referenzbetrags, aufgerundet auf den nächsthöheren Zehnerbetrag (§ 3 Satz 1 IngG-DV 2018). Die
+    10 000,01 Euro sind nur ein Beispiel; was Sie zahlen, hängt vom geltenden Referenzbetrag des Gehaltsgesetzes ab. -/
 theorem frage_taxe_hoehe :
     AustrianLawLean.IngG.Durchfuehrung2018.taxe 1000001 = 101000 := by
   decide

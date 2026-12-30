@@ -1,6 +1,9 @@
 {
   "land": "Oberösterreich",
   "gesetzesnummer": "10000258",
+  "indizes": [
+    "05 Organisation der Gemeindeverwaltung"
+  ],
   "normen": [
     {
       "kurz": "OoeGemVerbG",

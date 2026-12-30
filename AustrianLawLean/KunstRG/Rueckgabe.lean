@@ -6,7 +6,7 @@ import AustrianLawLean.Grundlagen.Datum
 
 Keine Rechtsauskunft. Siehe README.
 
-Fassung: § 1 (`NOR40111545`), § 3 (`NOR40111547`), § 4 (`NOR40111548`), Gesetzesnummer `10010094`; RIS, geltende Fassung am
+Fassung: § 1 (`NOR40111545`), § 2 (`NOR40111546`), § 3 (`NOR40111547`), § 4 (`NOR40111548`), Gesetzesnummer `10010094`; RIS, geltende Fassung am
 30. Dezember 2026. Diese Paragraphen gelten in dieser Fassung seit 24. November 2009; die Vorfassung (bis 23. November 2009)
 ist nicht gelesen. Darum antworten die Funktionen mit dem Stichtag (Tag der Übereignung bzw. des Beschlusses) vor dem 24. November 2009 mit
 `offen` (`fassungStichtag`). Das Gesetz selbst gilt seit 5. Dezember 1998 (RIS, Fassungsübersicht; sein § 7 nennt nur den Tag
@@ -32,8 +32,14 @@ sie abgegeben ist (Enthaltung ist keine abgegebene Stimme, Lesart; die Finanzpro
 
 ## Rechtsprechung
 
-Suche im RIS nach „Kunstrückgabegesetz“ (Vwgh, Lvwg, Vfgh; die ordentliche Gerichtsbarkeit wurde nicht abgefragt) ergab keinen Rechtssatz (Stand 30. Dezember 2026). Die
-Zählweise der Frist in § 4 Abs 1 ist eine Annahme und keine Auslegung. Ein Rechtssatz zu § 1 Abs 1 Z 2a oder § 4 Abs 1 fehlt.
+Abgefragt im RIS am 30. Dezember 2026 über die Norm „KunstRückgabeG“ beim VwGH: zwei Rechtssätze. Die ordentliche Gerichtsbarkeit ist
+nicht abgefragt; die Titelsuche „Kunstrückgabegesetz“ (VwGH, LVwG, VfGH) hatte nichts ergeben.
+
+* VwGH 20. 5. 2015, Ra 2015/10/0044 (ECLI:AT:VWGH:2015:RA2015100044.L01): »Es handelt sich schon nach dem klaren Wortlaut des § 2 Abs. 2 KunstrückgabeG 1998 idF BGBl. I Nr. 117/2009, beim Verfahren nach diesem Gesetz nicht um ein hoheitliches behördliches Handeln, sondern um ein Handeln im Rahmen der Privatwirtschaftsverwaltung«
+* Derselbe Rechtssatz (ECLI:AT:VWGH:2015:RA2015100044.L01): »In einem solchen Verfahren kommt der Person, an die die unentgeltliche Übereignung allenfalls erfolgen könnte, keine Parteistellung und daher auch kein Recht auf Akteneinsicht zu.«
+* VwGH 29. 3. 2017, Ra 2017/10/0021 (ECLI:AT:VWGH:2017:RA2017100021.L01): »Bei einem Verfahren nach dem KunstrückgabeG 1998 handelt es sich nicht um ein hoheitliches behördliches Handeln, sondern um ein Handeln im Rahmen der Privatwirtschaftsverwaltung«
+
+Zu § 1 Abs 1 Z 2a oder zur Zählweise der Frist in § 4 Abs 1 ist darunter nichts; die Zählweise ist eine Annahme und keine Auslegung.
 
 ## Spannungen
 
@@ -75,6 +81,20 @@ Fassung des § 4 Abs 1 auch Übereignungen vor dem 24. November 2009 erfasst, is
 * § 5: Abgabenbefreiung der unmittelbar veranlassten Zuwendungen.
 * § 6: Vollziehung. § 7: Inkrafttreten der Novelle 2023.
 
+* @nicht-modelliert 10010094/p1/abs2: Gegenleistung und Valorisierung nach dem Verbraucherpreisindex (Werte außerhalb des Gesetzes).
+* @nicht-modelliert 10010094/p2/abs1: Zuständige Ministerien und Befugnis zur Übereignung; die Zuordnung der Rechtsnachfolger ist Tatsachenarbeit.
+* @nicht-modelliert 10010094/p2/abs2/satz1: Anhörung des Beirats vor der Übereignung: Verfahrensschritt ohne eigene Frist.
+* @nicht-modelliert 10010094/p2/abs2/satz2: Ausschluss eines Anspruchs; keine Funktion gibt je einen Anspruch aus.
+* @nicht-modelliert 10010094/p2/abs3: Bericht an den Nationalrat.
+* @nicht-modelliert 10010094/p3/abs1: Einrichtung des Beirats.
+* @nicht-modelliert 10010094/p3/abs2: Zusammensetzung; die Mitgliederzahl ist Eingabe von `beschlossen`.
+* @nicht-modelliert 10010094/p3/abs3: Bestellung von Ersatzmitgliedern.
+* @nicht-modelliert 10010094/p3/abs4: Berichtsgrundlage und Sachverständige.
+* @nicht-modelliert 10010094/p3/abs5: Bestellung auf drei Jahre und Abberufung (Befugnis).
+* @nicht-modelliert 10010094/p3/abs6: Einberufung.
+* @nicht-modelliert 10010094/p3/abs8: Geschäftsordnung.
+* @nicht-modelliert 10010094/p4/abs2: Übereignung durch Gebietskörperschaften mit sechswöchiger Frist, deren Rahmen das Gesetz nicht regelt.
+
 -/
 
 -- Modultabelle: §§ 1, 3 Abs 7, 4 Abs 1 Kunstrückgabegesetz (Rückgabefähigkeit, Beschluss des Beirats, Befreiung vom Denkmalschutz) | `beispiel_befreiung_jahrestag`, `befreiung_nach_jahrestag`
@@ -90,7 +110,9 @@ def fassungStichtag : Datum := ⟨2009, 11, 24⟩
 /-- Ein Datum vor dem Stichtag der Fassung: die Vorfassung ist nicht gelesen. -/
 def vorStichtag (d : Datum) : Bool := Datum.lt d fassungStichtag
 
-/-- § 1 Abs 1 Z 1: Gegenstand von Rückstellungen (oder nach damaligen Bestimmungen zu restituieren), der nach dem 8. Mai 1945 im
+/-- @key 10010094/p1/abs1/z1
+
+§ 1 Abs 1 Z 1: Gegenstand von Rückstellungen (oder nach damaligen Bestimmungen zu restituieren), der nach dem 8. Mai 1945 im
 engen Zusammenhang mit einem Verfahren nach dem StGBl. Nr. 90/1918 in das Eigentum des Bundes übergegangen ist. Die Eingaben:
 `uebergang` (Tag des Übergangs), `rueckstellung` und `verfahren` (Tatsachen, je Merkmal). Der Übergang muss „nach dem 8. Mai 1945“
 liegen; am 8. Mai 1945 selbst und davor ist die Ziffer ausgeschlossen (`nein`).
@@ -98,13 +120,17 @@ Stelle: § 1 Abs 1 Z 1. -/
 def ziffer1 (uebergang : Datum) (rueckstellung verfahren : Wertung) : Wertung :=
   if Datum.lt ⟨1945, 5, 8⟩ uebergang then Wertung.und rueckstellung verfahren else .nein
 
-/-- § 1 Abs 1 Z 2: zwar rechtmäßig in das Eigentum des Bundes übergegangen, aber zuvor Gegenstand eines Rechtsgeschäftes oder einer
+/-- @key 10010094/p1/abs1/z2
+
+§ 1 Abs 1 Z 2: zwar rechtmäßig in das Eigentum des Bundes übergegangen, aber zuvor Gegenstand eines Rechtsgeschäftes oder einer
 Rechtshandlung nach § 1 des BGBl. Nr. 106/1946 (Nichtigerklärung der Rechtsgeschäfte während der deutschen Besetzung). Eingaben:
 `rechtmaessig` und `nichtig` (je Merkmal).
 Stelle: § 1 Abs 1 Z 2. -/
 def ziffer2 (rechtmaessig nichtig : Wertung) : Wertung := Wertung.und rechtmaessig nichtig
 
-/-- § 1 Abs 1 Z 2a: zwar rechtmäßig in das Eigentum des Bundes übergegangen, aber zwischen dem 30. Jänner 1933 und dem 8. Mai 1945
+/-- @key 10010094/p1/abs1/z2a
+
+§ 1 Abs 1 Z 2a: zwar rechtmäßig in das Eigentum des Bundes übergegangen, aber zwischen dem 30. Jänner 1933 und dem 8. Mai 1945
 in einem Herrschaftsgebiet des Deutschen Reiches außerhalb der heutigen Republik Österreich Gegenstand eines Rechtsgeschäftes oder
 einer Rechtshandlung, die den Nichtigkeiten nach BGBl. Nr. 106/1946 vergleichbar sind. Der Tag des Geschäfts (`geschaeft`) muss im
 Zeitraum liegen; die Endtage sind `offen` (Zählweise, siehe Kopf). Außerhalb des Zeitraums ist die Ziffer ausgeschlossen (`nein`); ein sicheres `nein` eines Merkmals bleibt auch an den Endtagen `nein`.
@@ -116,14 +142,18 @@ def ziffer2a (geschaeft : Datum) (rechtmaessig ausserhalb vergleichbar : Wertung
     (if merkmale = .nein then .nein else .offen)
   else merkmale
 
-/-- § 1 Abs 1 Z 3: nach Abschluss von Rückstellungsverfahren nicht an die ursprünglichen Eigentümer oder deren Rechtsnachfolger
+/-- @key 10010094/p1/abs1/z3
+
+§ 1 Abs 1 Z 3: nach Abschluss von Rückstellungsverfahren nicht an die ursprünglichen Eigentümer oder deren Rechtsnachfolger
 von Todes wegen zurückgegeben, als herrenloses Gut unentgeltlich in das Eigentum des Bundes übergegangen. Eingaben je Merkmal:
 `abgeschlossen`, `nichtZurueckgegeben`, `herrenlosUnentgeltlich`.
 Stelle: § 1 Abs 1 Z 3. -/
 def ziffer3 (abgeschlossen nichtZurueckgegeben herrenlosUnentgeltlich : Wertung) : Wertung :=
   Wertung.und abgeschlossen (Wertung.und nichtZurueckgegeben herrenlosUnentgeltlich)
 
-/-- § 1 Abs 1 (Gesamtbild): Der Gegenstand fällt unter eine Ziffer, wenn er sich noch im Eigentum des Bundes befindet
+/-- @key 10010094/p1/abs1/satz1
+
+§ 1 Abs 1 (Gesamtbild): Der Gegenstand fällt unter eine Ziffer, wenn er sich noch im Eigentum des Bundes befindet
 (`imBundeseigentum`), es bewegliches Kulturgut aus Bundesmuseen, Sammlungen oder dem sonstigen unmittelbaren Bundeseigentum ist
 (`kulturgutAusBundesbesitz`, Tatsache) und eine der vier Ziffern zutrifft. `ja`: fällt darunter; damit ist die Befugnis nach § 1 Abs 1 eröffnet,
 nicht ein Anspruch (§ 2 Abs 2 Satz 2). `nein`: keine Ziffer, oder kein Bundeseigentum. Vor dem Stichtag `offen`.
@@ -133,7 +163,9 @@ def rueckgabefaehig (stichtag : Datum) (kulturgutAusBundesbesitz imBundeseigentu
   else Wertung.und (Wertung.und kulturgutAusBundesbesitz imBundeseigentum)
     (Wertung.oder (Wertung.oder z1 z2) (Wertung.oder z2a z3))
 
-/-- § 4 Abs 1: Die Bestimmungen des Denkmalschutzgesetzes über die freiwillige Veräußerung und die Verbringung ins Ausland finden
+/-- @key 10010094/p4/abs1
+
+§ 4 Abs 1: Die Bestimmungen des Denkmalschutzgesetzes über die freiwillige Veräußerung und die Verbringung ins Ausland finden
 auf Gegenstände, die nach diesem Bundesgesetz übereignet werden, „auf die Dauer von 25 Jahren nach Übereignung“ keine Anwendung.
 `uebereignung` ist der Tag der Übereignung, `tag` der Tag der Handlung. Vor der Übereignung `offen` (die Eingabe passt nicht zur
 Frage), am Tag des Jahrestags `offen` (Zählweise), davor `ja`, danach `nein`. Übereignungen nach Abs 2 sind nicht gerechnet (siehe Kopf).
@@ -158,7 +190,9 @@ def befreiung (erfasst : Wertung) (uebereignung tag : Datum) : Wertung :=
 `mitglieder` (Eingabe) gegenüber `anwesend`: `2 · anwesend ≥ mitglieder`. Stelle: § 3 Abs 7 Satz 1. -/
 def beschlussfaehig (mitglieder anwesend : Nat) : Bool := mitglieder ≤ 2 * anwesend
 
-/-- § 3 Abs 7: Beschluss des Beirats bei Beschlussfähigkeit und der Mehrheit der abgegebenen Stimmen (`ja` und `nein`, Lesart:
+/-- @key 10010094/p3/abs7
+
+§ 3 Abs 7: Beschluss des Beirats bei Beschlussfähigkeit und der Mehrheit der abgegebenen Stimmen (`ja` und `nein`, Lesart:
 Enthaltungen sind keine abgegebenen Stimmen). `ja`: der Beschluss kommt zustande. `nein`: er kommt nicht zustande (fehlende
 Beschlussfähigkeit oder keine Mehrheit); das ist kein Votum gegen die Rückgabe. `offen`: unmögliche Eingaben (kein Mitglied,
 mehr Anwesende als Mitglieder, mehr Stimmen als Anwesende) oder Datum vor dem Stichtag.

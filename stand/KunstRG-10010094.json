@@ -1,5 +1,8 @@
 {
   "gesetzesnummer": "10010094",
+  "indizes": [
+    "77 Kunst, Kultur"
+  ],
   "normen": [
     {
       "kurz": "KunstRG",
@@ -34,6 +37,19 @@
       "nummer": "4",
       "dokumentnummer": "NOR40111548",
       "hash": "sha256:e92a09228dc4eb35f7f7e29b3cbc937d290444c774f9b2abb0f7c6f410ac4459",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/KunstRG/Rueckgabe.lean"
+      ]
+    },
+    {
+      "kurz": "KunstRG",
+      "gesetzesnummer": "10010094",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40111546",
+      "hash": "sha256:931ffe18b9654795d16d0c91ece3eaf79ff81379b8d3898dbe927d70f74d1381",
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-30",
       "dateien": [

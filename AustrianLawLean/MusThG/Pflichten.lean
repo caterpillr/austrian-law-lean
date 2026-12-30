@@ -91,7 +91,7 @@ Abgefragt am 29. Dezember 2026: Titelsuche „Musiktherapiegesetz“ bei Vwgh, L
 * @nicht-modelliert 20005868/p34/abs5: Auskunft über die Versicherung an Patienten.
 * @nicht-modelliert 20005868/p34/abs6: Direktanspruch gegen den Versicherer (zivilrechtlich, ohne Schadensberechnung).
 * @nicht-modelliert 20005868/p26: Führen der Berufsbezeichnungen.
-* @nicht-modelliert 20005868/p32: Verschwiegenheitspflicht und ihre Ausnahmen.
+* § 32 (Verschwiegenheit und Anzeigepflicht): in `AustrianLawLean.MusThG.Verschwiegenheit`.
 
 Keine Rechtsauskunft. Siehe README.
 -/

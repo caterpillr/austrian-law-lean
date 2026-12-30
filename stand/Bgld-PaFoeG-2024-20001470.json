@@ -74,6 +74,20 @@
       "dateien": [
         "AustrianLawLean/BgldParteienfoerderung/Foerderung.lean"
       ]
+    },
+    {
+      "kurz": "Bgld PaFöG 2024",
+      "gesetzesnummer": "20001470",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LBG40026743",
+      "hash": "sha256:34325af659a0b5bc5d55b92ad3f979df69fa7a1985c59e8549bca2f4a0d9cd48",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/BgldParteienfoerderung/Foerderung.lean"
+      ],
+      "land": "Burgenland"
     }
   ]
 }

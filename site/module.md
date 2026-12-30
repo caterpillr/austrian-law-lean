@@ -444,6 +444,7 @@
 | [`Alltagsfristen/AVRAG.lean`](AustrianLawLean/Alltagsfristen/AVRAG.lean) | Übersichtsseite Fristen: Begründung der Kündigung verlangen (§ 15 AVRAG), Bewilligung der Kinderrehabilitation vorlegen (§ 14e AVRAG) | `avrag_begruendung_uebersicht`, `avrag_reha_uebersicht` |
 | [`Alltagsfristen/BAO.lean`](AustrianLawLean/Alltagsfristen/BAO.lean) | Übersichtsseite Fristen: § 212a Abs 7 BAO | `bao_nachfrist_nach_abweisung_ein_monat` |
 | [`Alltagsfristen/BEinstG.lean`](AustrianLawLean/Alltagsfristen/BEinstG.lean) | Übersichtsseite Fristen: Schlichtung (14 Tage) und Beschwerde gegen den Behindertenausschuss (6 Wochen) | `beinstg_fristen_uebersicht` |
+| [`Alltagsfristen/BgldGemVerbG.lean`](AustrianLawLean/Alltagsfristen/BgldGemVerbG.lean) | Übersichtsseite Fristen: Beschwerde gegen Bescheid des Verbandsvorstands (§ 22 Bgld. Gemeindeverbandsgesetz) | `bgld_beschwerde_vier_wochen` |
 | [`Alltagsfristen/BgldHKG.lean`](AustrianLawLean/Alltagsfristen/BgldHKG.lean) | Übersichtsseite Fristen: Burgenland, erste und wiederkehrende Überprüfung der Heizung und Mangelbehebung (§§ 25, 27, 32 Bgld. HKG) | `bgld_heizung_fristen`, `bgld_heizung_mangel` |
 | [`Alltagsfristen/BgldJagdG.lean`](AustrianLawLean/Alltagsfristen/BgldJagdG.lean) | Übersichtsseite Fristen: Burgenland, Hasen in der Baumschule selbst erlegen erst nach 48 Stunden (§ 101 Bgld. JagdG) | `bgld_baumschule_48_stunden` |
 | [`Alltagsfristen/BStFG.lean`](AustrianLawLean/Alltagsfristen/BStFG.lean) | Übersichtsseite Fristen: Rechnung einer Stiftung oder eines Fonds des Bundes (§ 20 BStFG) | `bstfg_rechnung_uebermitteln` |
@@ -466,6 +467,7 @@
 | [`Alltagsfristen/HEG.lean`](AustrianLawLean/Alltagsfristen/HEG.lean) | Übersichtsseite Fristen: Einkommensänderungen bei Leistungen nach dem HEG binnen zwei Wochen anzeigen (§ 37 HEG) | `heg_anzeige_zwei_wochen` |
 | [`Alltagsfristen/HeimAufG.lean`](AustrianLawLean/Alltagsfristen/HeimAufG.lean) | Übersichtsseite Fristen: Rekurs gegen eine für zulässig erklärte Freiheitsbeschränkung (§ 16 HeimAufG) | `heimaufg_fristen_uebersicht` |
 | [`Alltagsfristen/HeizVSbg.lean`](AustrianLawLean/Alltagsfristen/HeizVSbg.lean) | Übersichtsseite Fristen: Sanierung und erste Überprüfung einer Heizung (§§ 25, 29 Abs 3 Salzburger HeizV 2010) | `heizvsbg_frist_sanierung`, `heizvsbg_frist_erstpruefung` |
+| [`Alltagsfristen/IngG.lean`](AustrianLawLean/Alltagsfristen/IngG.lean) | Übersichtsseite Fristen: Fachgespräch mindestens eine Woche vorher absagen (§ 9 Abs 2 IngG 2017) | `ing_absage_eine_woche` |
 | [`Alltagsfristen/IO.lean`](AustrianLawLean/Alltagsfristen/IO.lean) | Übersichtsseite Fristen: Antrag beim Tilgungsplan (§ 201 Abs 2 IO) | `io_tilgung_dreissig_tage` |
 | [`Alltagsfristen/KBGG.lean`](AustrianLawLean/Alltagsfristen/KBGG.lean) | Übersichtsseite Fristen: Antrag auf Kinderbetreuungsgeld und Partnerschaftsbonus (§§ 4, 5b KBGG) | `kbgg_fristen_uebersicht` |
 | [`Alltagsfristen/KHVG.lean`](AustrianLawLean/Alltagsfristen/KHVG.lean) | Übersichtsseite Fristen: Unfall der gegnerischen Versicherung binnen vier Wochen schriftlich melden (§ 29 KHVG) | `khvg_meldung_vier_wochen` |
@@ -904,6 +906,7 @@
 | [`Aufbewahrung/DiagrammDarfDasWeg.lean`](AustrianLawLean/Aufbewahrung/DiagrammDarfDasWeg.lean) | Entscheidungsbaum ‚Darf das weg?‘ als Diagramm | `streit_geht_vor`, `unbekannt_behalten`, `darfDasWeg_antwort_hat_pfeil` |
 | [`Aufbewahrung/FMG1999.lean`](AustrianLawLean/Aufbewahrung/FMG1999.lean) | Übersichtsseite Aufbewahrung: Futtermittelbetriebe (§ 18 Abs 2 FMG 1999) | `zahl_futtermittel` |
 | [`Aufbewahrung/HeizVSbg.lean`](AustrianLawLean/Aufbewahrung/HeizVSbg.lean) | Übersichtsseite Aufbewahrung: Unterlagen zur Heizung in Salzburg (§§ 12, 23 HeizV 2010) | `zahl_heizvsbg_unterlagen` |
+| [`Aufbewahrung/MusThG.lean`](AustrianLawLean/Aufbewahrung/MusThG.lean) | Übersichtsseite Aufbewahrung: Dokumentation der Musiktherapie (§ 30 Abs 4 MusThG) | `zahl_musiktherapie_dokumentation` |
 | [`Aufbewahrung/OoeLuftEG.lean`](AustrianLawLean/Aufbewahrung/OoeLuftEG.lean) | Übersichtsseite Aufbewahrung: Inspektionsbericht der Heizung in Oberösterreich (§ 29a Abs 7 Oö. LuftEG 2002) | `zahl_ooelufteg_bericht` |
 | [`Aufbewahrung/StHSchG.lean`](AustrianLawLean/Aufbewahrung/StHSchG.lean) | Übersichtsseite Aufbewahrung: Steiermark, Daten aus Hinweisen (§ 21 StHSchG) | `zahl_stmk_hinweise` |
 | [`Aufbewahrung/Uebersicht.lean`](AustrianLawLean/Aufbewahrung/Uebersicht.lean) | Zeilen der Übersichtsseite Aufbewahren und Löschen | `zahl_steuer`, `zahl_gewaehrleistung`, `zahl_verjaehrung`, `zahl_gesundheit`, `zahl_hinweisdaten`, `beispiel_rechnung` |
@@ -1192,6 +1195,7 @@
 | [`Betraege/IngG.lean`](AustrianLawLean/Betraege/IngG.lean) | Übersichtsseite Beträge: Strafrahmen für das Führen der Bezeichnung Ingenieur ohne Berechtigung (§ 12 IngG 2017) | `zeileIngTitel` |
 | [`Betraege/KoGeV.lean`](AustrianLawLean/Betraege/KoGeV.lean) | Übersichtsseite Beträge: ausgefallene Schlachtung im Großbetrieb (§§ 2 und 5 LMSVG-KoGeV) | `zeileAbsageSchlachtung` |
 | [`Betraege/KtnWBHG.lean`](AustrianLawLean/Betraege/KtnWBHG.lean) | Übersichtsseite Beträge: Wohnbeihilfe Kärnten, Höchstbetrag und Mietzinsgrenze (§ 6 K-WBHG) | `zeileWohnbeihilfeKtnHoechst`, `zeileWohnbeihilfeKtnMietzins` |
+| [`Betraege/MusThG.lean`](AustrianLawLean/Betraege/MusThG.lean) | Übersichtsseite Beträge: Mindestversicherungssumme der Haftpflicht in der Musiktherapie (§ 34 Abs 2 MusThG) | `zeileMusiktherapieHaftpflicht` |
 | [`Betraege/OoeWBVO.lean`](AustrianLawLean/Betraege/OoeWBVO.lean) | Übersichtsseite Beträge: Wohnbeihilfe Oberösterreich, Mindestbetrag der Auszahlung (§ 2 Abs 2) | `zeileWohnbeihilfeOoeMindest` |
 | [`Betraege/PatientenEntschaedigung.lean`](AustrianLawLean/Betraege/PatientenEntschaedigung.lean) | Übersichtsseite Beträge: Grenzen der Patientenentschädigung in Niederösterreich, Vorarlberg und im Burgenland | `zeileEntschaedigungNoe`, `betraege_entschaedigung_grenzen` |
 | [`Betraege/PHG.lean`](AustrianLawLean/Betraege/PHG.lean) | Übersichtsseite Beträge: Selbstbehalt bei Sachschäden nach § 2 PHG | `zeileSelbstbehalt` |
@@ -3726,6 +3730,7 @@
 | [`Meldepflichten/HeizVSbg.lean`](AustrianLawLean/Meldepflichten/HeizVSbg.lean) | Übersichtsseite Meldepflichten: neue, ausgetauschte oder stillgelegte Heizung in Salzburg (§ 12 Abs 2 HeizV 2010) | `heizvsbg_meldung_anlage` |
 | [`Meldepflichten/KHVG.lean`](AustrianLawLean/Meldepflichten/KHVG.lean) | Übersichtsseite Meldepflichten: Unfall binnen vier Wochen der fremden Versicherung melden (§ 29 KHVG) | `khvg_fremde_versicherung_melden` |
 | [`Meldepflichten/KrntWegfreiheitG.lean`](AustrianLawLean/Meldepflichten/KrntWegfreiheitG.lean) | Übersichtsseite Meldepflichten: Kärnten, Sperre für die Treibjagd drei Wochen vorher anzeigen (§ 2 Abs 2) | `krnt_treibjagdsperre_drei_wochen` |
+| [`Meldepflichten/MusThG.lean`](AustrianLawLean/Meldepflichten/MusThG.lean) | Übersichtsseite Meldepflichten: Musiktherapie (§§ 24, 32 MusThG) | `musth_aenderung_zeile`, `musth_anzeige_zeile` |
 | [`Meldepflichten/OoeLuftEG.lean`](AustrianLawLean/Meldepflichten/OoeLuftEG.lean) | Übersichtsseite Meldepflichten: Anzeige einer größeren Heizung in Oberösterreich (§ 21 Abs 1 Oö. LuftEG 2002) | `ooelufteg_anzeige_heizung` |
 | [`Meldepflichten/OoeSFG.lean`](AustrianLawLean/Meldepflichten/OoeSFG.lean) | Übersichtsseite Meldepflichten: Organwechsel bei Stiftungen in Oberösterreich (§ 10 Abs 4) | `ooe_stiftung_organwechsel` |
 | [`Meldepflichten/SanG.lean`](AustrianLawLean/Meldepflichten/SanG.lean) | Übersichtsseite Meldepflichten: Sanitäter (§ 5a SanG) | `sang_anzeige_kind_zeile` |
@@ -3825,6 +3830,7 @@
 | [`MusThG/Eintragung.lean`](AustrianLawLean/MusThG/Eintragung.lean) | §§ 15 Abs 2, 3 und 5, 17 Abs 11, 20 Abs 3 bis 4a, 22 und 23 Musiktherapiegesetz | `wiedereintragung_fruehestens_nach_fuenf_jahren` |
 | [`MusThG/Pflichten.lean`](AustrianLawLean/MusThG/Pflichten.lean) | §§ 24, 27, 27a, 28 bis 31, 33, 34, 36 Abs 5 und 37 Abs 5 Musiktherapiegesetz | `versicherung_zu_klein` |
 | [`MusThG/Strafen.lean`](AustrianLawLean/MusThG/Strafen.lean) | §§ 17 Abs 1, 4 und 8 und 35 Musiktherapiegesetz | `hoechststrafe_qualifiziert_hoeher`, `massnahmen_vor_entziehung` |
+| [`MusThG/Verschwiegenheit.lean`](AustrianLawLean/MusThG/Verschwiegenheit.lean) | § 32 Musiktherapiegesetz (Verschwiegenheit, Entbindung, Anzeigepflicht) | `entbindung_nur_patient`, `anzeigepflicht_gegen_willen_mit_gefahr` |
 | [`NAeG/Namensaenderung.lean`](AustrianLawLean/NAeG/Namensaenderung.lean) | §§ 1 bis 3 NÄG, VwGH Ra 2024/01/0412, Ra 2025/01/0042 | `kindeswohl_versagt_immer`, `ohne_hindernis_bewilligt`, `sperre_nicht_bei_frueherem_namen`, `mehrere_namen_ausnahme`, `entscheide_wie_bisher`, `entscheide_exakt` (besonders gewichtige Gründe als Wertung, Ausgang `gewichtigeGruendeOffen`), `bewilligtW` (Sicht ohne Grund) |
 | [`NAG/DauerFamilie.lean`](AustrianLawLean/NAG/DauerFamilie.lean) | §§ 45, 46 NAG | `abwesenheit_nie_besser_dauer`, `anrechnung_hilft`, `daueraufenthalt_braucht_modul2`, `quotenplatz_nie_schlechter`, `quote_nur_wo_verlangt` |
 | [`NAG/Meldungen.lean`](AustrianLawLean/NAG/Meldungen.lean) | § 19 Abs 6, 11 NAG | `adresse_beispiele`, `nag_verlust_frist` |
