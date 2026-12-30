@@ -4,7 +4,9 @@ import AustrianLawLean.Grundlagen.Wertung
 /-!
 # Wertansätze von Passivposten (§ 211 UGB)
 
-Fassung: RIS, geltende Fassung vom 16. Dezember 2026, CC BY 4.0, UGB (Gesetzesnummer `10001702`): § 211 (`NOR40214163`; ab Geschäftsjahren nach dem 31. Dezember 2026 `NOR40275558`, BGBl. I Nr. 6/2026), § 908 Abs 11 (`NOR40275592`).
+Fassung: RIS, geltende Fassung vom 16. Dezember 2026, CC BY 4.0, UGB (Gesetzesnummer `10001702`): § 211 (`NOR40214163`), § 908 Abs 11 (`NOR40275592`).
+
+Künftige Fassung (Geschäftsjahre nach dem 31. Dezember 2026): § 211 `NOR40275558`, BGBl. I Nr. 6/2026.
 
 Zitate:
 * **§ 211 UGB:**
@@ -51,6 +53,8 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 211 (0 Tr
 Alle Mutanten wurden getötet; `beispielBetraege` ist ein Beispielwert und nicht mutiert.
 
 Keine Rechtsauskunft. Siehe README.
+
+`tools/mutiere.py` (30. Dezember 2026, nur `aufwandUeberLaufzeit`): 11 Mutanten, 9 gültig, 8 getötet, 1 überlebt (vertauschte Argumente von `Wertung.und`, gleichwertig), 2 ungültig.
 -/
 
 -- Modultabelle: § 211 UGB (Wertansätze von Passivposten, Abzinsung) | `ansatz_je_art`, `abzinsung_grenze`, `barwert_beispiel`, `kann_regeln`, `aufwand_ueber_laufzeit_2027`

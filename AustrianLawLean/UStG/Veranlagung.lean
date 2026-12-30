@@ -4,7 +4,9 @@ import AustrianLawLean.Grundlagen.Datum
 /-!
 # Veranlagungszeitraum, Voranmeldung und Veranlagung (§§ 20, 21 UStG 1994)
 
-Fassung: RIS, geltende Fassung vom 15. Dezember 2026, CC BY 4.0, UStG 1994 (Gesetzesnummer `10004873`): § 20 (`NOR40218715`), § 21 (`NOR40265464`; ab 1. Jänner 2027 `NOR40273701`).
+Fassung: RIS, geltende Fassung vom 15. Dezember 2026, CC BY 4.0, UStG 1994 (Gesetzesnummer `10004873`): § 20 (`NOR40218715`), § 21 (`NOR40265464`).
+
+Künftige Fassung (ab 1. Jänner 2027): § 21 `NOR40273701`.
 
 Zitate:
 * **§ 20 UStG 1994:**

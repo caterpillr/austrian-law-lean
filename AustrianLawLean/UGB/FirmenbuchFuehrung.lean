@@ -86,6 +86,8 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 7 (0 Tref
 * Satz ohne brechenden Mutanten: `marktueblich_voreinstellung_offen` (Zugriffsfunktion `hoechstsatzMarktueblichW`, Handmutant unten).
 * Definitionen ohne gültigen Mutanten: `endeBeiderLesarten` (Handmutant `Ende.aus nominal nominal`: GETÖTET durch `tunlich_lesarten`), `hoechstsatzMarktueblichW` (Handmutant Ergebnis immer `.offen`: GETÖTET durch `marktueblich_voreinstellung_offen`).
 
+`tools/mutiere.py` (30. Dezember 2026, nur `gesbrEintragung`): 13 Mutanten, 11 gültig, 11 getötet, 2 ungültig.
+
 ## Kundmachung auf EVI
 
 **Heute:** § 6 Abs 1 Satz 1 WZEVI-Gesetz (`NOR40252952`): „Die in Bundesgesetzen angeordneten Verlautbarungen in der Wiener Zeitung oder im Amtsblatt zur Wiener Zeitung haben anstelle dieses Mediums auf EVI zu erfolgen.“ (seit 1. Juli 2023, § 12 Abs 1 und 2, `NOR40269681`). EVI ist die Elektronische Verlautbarungs- und Informationsplattform des Bundes. Wo § 10 UGB ‚Amtsblatt zur Wiener Zeitung‘ sagt, ist heute auf EVI zu veröffentlichen; die Bezeichnung ‚Amtsblatt‘ im Modell folgt dem Gesetzeswortlaut.

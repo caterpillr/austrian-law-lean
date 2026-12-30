@@ -4,7 +4,9 @@ import AustrianLawLean.Grundlagen.Wertung
 /-!
 # Lieferung: Gleichstellung, Plattformen, Werklieferung, Ort und Reihengeschäft (§ 3 UStG 1994)
 
-Fassung: RIS, geltende Fassung vom 15. Dezember 2026, CC BY 4.0, UStG 1994 (Gesetzesnummer `10004873`): § 3 (`NOR40219073`; ab 1. Jänner 2027 `NOR40282575`).
+Fassung: RIS, geltende Fassung vom 15. Dezember 2026, CC BY 4.0, UStG 1994 (Gesetzesnummer `10004873`): § 3 (`NOR40219073`).
+
+Künftige Fassung (ab 1. Jänner 2027): § 3 `NOR40282575`.
 
 Zitate:
 * **§ 3 UStG 1994:**
@@ -97,6 +99,8 @@ Keine belegte Spannung. Offene Wortlautfragen (nicht entschieden, im Modell sich
 `tools/mutiere.py` (16. Dezember 2026, dieses Modul): 64 Mutanten, 59 gültig, 59 getötet, 0 überlebt, 5 ungültig (Fehler in einer Definition).
 * Sätze ohne brechenden Mutanten: `feste_verbindung_unerheblich` (Unerheblichkeitssatz), `befoerderung_verlegt_ort`, `ohne_befoerderung_lage`, `energie_offen_ohne_ort` (definitionsnahe Aussagen über Auswahl und `none`-Zweige, durch `rfl` bewiesen; die Mutanten der zugehörigen Definitionen werden von anderen Sätzen getötet).
 * Definitionen ohne gültigen Mutanten: `lieferort`, `teile`, `hinUndRueck`, `bordlieferungOrt`: das Werkzeug erzeugt keinen gültigen Mutanten (Typen oder Strukturfelder verhindern ihn); `lieferort` wurde von Hand mutiert (`getD lage` zu `lage`) und von `befoerderung_verlegt_ort` getötet.
+
+`tools/mutiere.py` (30. Dezember 2026, nur `schnittstelleZ2Greift`): 14 Mutanten, 14 gültig, 14 getötet.
 
 ## Nicht modelliert
 

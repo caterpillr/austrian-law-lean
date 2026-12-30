@@ -5,7 +5,9 @@ import AustrianLawLean.UStG.Steuersatz
 /-!
 # Sonderregelungen für Drittlandsunternehmer, Einfuhr-Versandhandel und Einfuhr (§§ 25a, 25b, 26a UStG 1994)
 
-Fassung: RIS, geltende Fassung vom 15. Dezember 2026, CC BY 4.0, Umsatzsteuergesetz 1994 (UStG 1994, Gesetzesnummer `10004873`): § 25a (`NOR40218718`), § 25b (`NOR40246176`; ab 1. Jänner 2027 `NOR40282578`), § 26a (`NOR40278069`).
+Fassung: RIS, geltende Fassung vom 15. Dezember 2026, CC BY 4.0, Umsatzsteuergesetz 1994 (UStG 1994, Gesetzesnummer `10004873`): § 25a (`NOR40218718`), § 25b (`NOR40246176`), § 26a (`NOR40278069`).
+
+Künftige Fassung (ab 1. Jänner 2027): § 25b `NOR40282578`.
 
 Die drei Regelungen sind je eine Sonderregelung mit eigenem Antrags- und Erklärungsverfahren (Portal des Bundesministeriums für Finanzen). Modelliert sind die Rechenregeln: Fristen, Zeiträume, Grenzen, Wirkungsbeginn. Verweise auf § 3a, § 3 Abs 8a, § 21 und § 27 liegen in anderen Teilen des Gesetzes, die Art. 25a des Anhangs (Binnenmarkt) und die Richtlinie 2006/112/EG nur im Text.
 

@@ -8,8 +8,10 @@ import AustrianLawLean.Grundlagen.Wertung
 
 Fassung: RIS, geltende Fassung am 26. Dezember 2026 und Fassung ab 1. Jänner 2027, CC BY 4.0, Bundesabgabenordnung
 (Gesetzesnummer `10003940`): § 120 (`NOR40145156`), § 120a (`NOR40104654`), § 121 (`NOR40104655`), § 121a
-(`NOR40217477`; `NOR40274641`, ab 2027), § 122 (`NOR40145058`), § 123 (`NOR12043896`), § 124 (`NOR40173915`),
+(`NOR40217477`), § 122 (`NOR40145058`), § 123 (`NOR12043896`), § 124 (`NOR40173915`),
 § 125 (`NOR40225602`), § 126 (`NOR40258390`), § 127 (`NOR12050444`), § 128 (`NOR40189974`).
+
+Künftige Fassung (ab 1. Jänner 2027): § 121a `NOR40274641`.
 
 Zitate:
 * **§ 120 Abs 1 und 3 BAO:** „Die Abgabepflichtigen haben dem Finanzamt alle Umstände anzuzeigen, die hinsichtlich der Einkommensteuer, der Körperschaftsteuer, der Umsatzsteuer oder Abgaben vom Vermögen die persönliche Abgabepflicht begründen, ändern oder beendigen.“ „Weiters ist die Beseitigung einer im vorläufigen Bescheid genannten Ungewissheit (§ 200 Abs. 1) und ein Eintritt eines im Bescheid angeführten, in Betracht kommenden rückwirkenden Ereignisses (§ 295a) der für die Erhebung der betreffenden Abgabe zuständigen Abgabenbehörde anzuzeigen.“
@@ -18,8 +20,8 @@ Zitate:
 * **§ 121a Abs 5 BAO** (bis 31. 12. 2026): „Anzeigen sind auf elektronischem Weg zu übermitteln, es sei denn, dass die elektronische Übermittlung nicht zumutbar ist.“ (ab 1. 1. 2027): „Die Anzeige hat durch Übermittlung des amtlichen elektronischen Formulars im Verfahren FinanzOnline zu erfolgen, es sei denn die elektronische Übermittlung ist nicht zumutbar.“
 * **§ 122 BAO:** „Wer Gegenstände herstellen oder gewinnen will, an deren Herstellung, Gewinnung, Wegbringung oder Verbrauch eine Abgabepflicht geknüpft ist, hat dies der Abgabenbehörde vor Eröffnung des Betriebes anzuzeigen.“ „Wer Erzeugnisse oder Waren, für die eine Abgabenbegünstigung unter einer Bedingung gewährt worden ist, in einer Weise verwenden will, die der Bedingung nicht entspricht, hat dies vorher der Abgabenbehörde anzuzeigen.“
 * **§ 124 BAO:** „Wer nach dem Unternehmensgesetzbuch oder anderen gesetzlichen Vorschriften zur Führung und Aufbewahrung von Büchern oder Aufzeichnungen verpflichtet ist, hat diese Verpflichtungen auch im Interesse der Abgabenerhebung zu erfüllen.“
-* **§ 125 Abs 1 BAO** (Auszug): „dessen Umsatz (Abs. 2) in zwei aufeinander folgenden Kalenderjahren jeweils 700 000 Euro überstiegen hat, verpflichtet, für Zwecke der Erhebung der Abgaben vom Einkommen Bücher zu führen und auf Grund jährlicher Bestandsaufnahmen regelmäßig Abschlüsse zu machen.“ (bis 31. Dezember 2026; ab 1. Jänner 2027 ‚eine Million‘ statt ‚700 000‘, BGBl. I Nr. 129/2026, Art 13 Z 7a: „In § 125 Abs. 1 wird die Zahl „700 000“ durch die Wortfolge „eine Million“ ersetzt.“)
-* **§ 323 Abs 93 BAO** (Auszug, BGBl. I Nr. 129/2026): „Für die Anwendung des § 125 ab dem Kalenderjahr 2027 ist hinsichtlich der in den Jahren 2025 und 2026 ausgeführten Umsätze bereits auf die erhöhte Umsatzgrenze abzustellen.“ Die RIS-Gesamtfassung zum 2. Jänner 2027 zeigte beides am 30. Dezember 2026 noch nicht; gelesen ist die Kundmachung im BGBl.
+* **§ 125 Abs 1 BAO** (Auszug): „dessen Umsatz (Abs. 2) in zwei aufeinander folgenden Kalenderjahren jeweils 700 000 Euro überstiegen hat, verpflichtet, für Zwecke der Erhebung der Abgaben vom Einkommen Bücher zu führen und auf Grund jährlicher Bestandsaufnahmen regelmäßig Abschlüsse zu machen.“ (bis 31. Dezember 2026; ab 1. Jänner 2027 eine Million statt 700 000 Euro: BGBl. I Nr. 129/2026, Art 13 Z 7a ersetzt in § 125 Abs 1 die Zahl)
+* **§ 323 Abs 93 BAO** (BGBl. I Nr. 129/2026, sinngemäß): Ab dem Kalenderjahr 2027 gilt für § 125 die erhöhte Umsatzgrenze auch für die in den Jahren 2025 und 2026 ausgeführten Umsätze. Die RIS-Gesamtfassung zum 2. Jänner 2027 zeigte beides am 30. Dezember 2026 noch nicht; gelesen ist die Kundmachung im BGBl.
 * **§ 125 Abs 3 und 4 BAO:** „Sind die Voraussetzungen des Abs. 1 erfüllt, tritt die Verpflichtung nach Abs. 1 mit Beginn des darauf zweitfolgenden Kalenderjahres ein, sofern sie nicht gemäß Abs. 4 aufgehoben wird.“ „Eine nach Abs. 1 eingetretene Verpflichtung erlischt, wenn die dort genannte Grenze in zwei aufeinanderfolgenden Kalenderjahren nicht überschritten wird, mit Beginn des darauffolgenden Kalenderjahres.“ „Macht der Unternehmer glaubhaft, dass die Grenze des Abs. 1 nur vorübergehend und auf Grund besonderer Umstände überschritten worden ist“.
 * **§ 126 Abs 2 BAO** (Auszug): „soweit sie weder nach §§ 124 oder 125 zur Führung von Büchern verpflichtet sind, noch ohne gesetzliche Verpflichtung Bücher führen und soweit Abgabenvorschriften nicht anderes bestimmen“, „ihre Betriebseinnahmen und Betriebsausgaben aufzuzeichnen und zum Ende eines jeden Jahres zusammenzurechnen.“
 * **§ 127 BAO:** „Gewerbliche Unternehmer sind verpflichtet, für steuerliche Zwecke ein Wareneingangsbuch zu führen.“ „die nach §§ 124 oder 125 zur Führung von Büchern verpflichtet sind,“ „die Bücher ohne gesetzliche Verpflichtung führen und auf Grund jährlicher Bestandsaufnahmen regelmäßig Abschlüsse machen;“ „die durch eine gesetzliche Vorschrift zur Führung von dem Wareneingangsbuch im wesentlichen entsprechenden Aufzeichnungen verpflichtet sind.“
@@ -61,6 +63,10 @@ betreffen überwiegend ältere Fassungen mit anderen Grenzen. Zu §§ 120a, 122,
 * Die Aufhebung der Pflicht nach Abs 4 ist eine Wertung (‚nur vorübergehend und auf Grund besonderer Umstände‘).
 * Die Buchführungspflicht gilt, bis sie erlischt: Sie bleibt, solange nicht zwei Jahre hintereinander die Grenze nicht
   überschritten wird.
+
+## Mutationstest
+
+`tools/mutiere.py` (30. Dezember 2026, nur `grenzeCent`, `eintritt`, `erloschen`, `verlauf`, `pflicht`): 101 Mutanten, 94 gültig, 75 getötet, 19 überlebt, 7 ungültig. Die Überlebenden ändern Jahresargumente oder die Lesart an Stellen, wo sie das Ergebnis nicht bestimmen (ab 2025 gilt dieselbe Grenze), oder vergleichen in `pflicht` eine Lesart doppelt, für die eine Suche über 300 000 Umsatzreihen keinen Unterschied fand.
 
 ## Nicht modelliert
 
@@ -260,6 +266,30 @@ theorem bao_buchfuehrung_ab_2027 :
     pflicht (fun j => if j == 2024 then 80000000 else if j == 2025 then 110000000 else if j == 2026 then 110000000 else 0) 2027
       = none ∧
     pflicht (fun j => if j == 2024 then 110000000 else if j == 2025 then 110000000 else 0) 2027 = some true := by
+  decide
+
+/-- **Befund:** Die vier Lesarten einzeln, an Umsätzen, bei denen sie auseinandergehen: welches Jahr an welcher Grenze gemessen
+    wird, Grenzwerte genau, und ob die Lage nach altem Recht oder die Lesart zum Umsatz 2024 das Ergebnis trägt. -/
+theorem bao_buchfuehrung_lesarten :
+    let beispielJahre := fun (a b c d : Nat) (j : Nat) =>
+      if j == 2024 then a else if j == 2025 then b else if j == 2026 then c else if j == 2027 then d else 0
+    let beispielWechsel := fun j : Nat => if j % 2 == 0 then 200000000 else 0
+    eintritt (beispielJahre 80000000 110000000 0 0) 2027 false = true ∧
+    eintritt (beispielJahre 80000000 110000000 0 0) 2027 true = false ∧
+    eintritt (beispielJahre 110000000 80000000 0 0) 2027 false = false ∧
+    eintritt (beispielJahre 110000000 100000000 0 0) 2027 false = false ∧
+    eintritt (beispielJahre 70000000 110000000 0 0) 2027 false = false ∧
+    verlauf beispielWechsel true false 6 = true ∧ verlauf beispielWechsel false false 6 = false ∧
+    verlauf (fun _ => 200000000) true false 0 = true ∧ verlauf (fun _ => 200000000) false false 0 = false ∧
+    verlauf (beispielJahre 80000000 110000000 0 0) false false 7 = true ∧
+    verlauf (beispielJahre 80000000 110000000 0 0) false true 7 = false ∧
+    verlauf (beispielJahre 80000000 110000000 0 110000000) false false 8 = true ∧
+    verlauf (beispielJahre 80000000 110000000 0 110000000) false true 8 = false ∧
+    pflicht beispielWechsel 2026 = none ∧ pflicht (beispielJahre 80000000 110000000 0 0) 2027 = none ∧
+    pflicht (beispielJahre 80000000 110000000 0 110000000) 2028 = none ∧
+    verlauf beispielWechsel true false 5 = true ∧ verlauf beispielWechsel false false 5 = false ∧
+    pflicht (fun j => [110000000, 110000000, 0, 80000000, 0, 80000000, 0, 80000000, 110000000, 80000000, 110000000, 110000000].getD
+      (j - 2017) 0) 2029 = none := by
   decide
 
 /-- **Befund:** Die Grenze für die Anwendung im Jahr `j` nach beiden Seiten des Übergangs. -/

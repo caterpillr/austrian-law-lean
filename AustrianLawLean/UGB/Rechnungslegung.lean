@@ -116,6 +116,10 @@ Buchführungspflicht, bereits ab dem Geschäftsjahr 2027.‘
   eingetretene Pflicht fortgeschrieben wird: `pflicht` misst alle Jahre neu, `pflichtFortgeschrieben`
   behält den Stand des Jahres 2026 (`lesarten_2027_gehen_auseinander`).
 
+## Mutationstest
+
+`tools/mutiere.py` (30. Dezember 2026, dieses Modul): 163 Mutanten, 162 gültig, 120 getötet, 42 überlebt, 1 ungültig. Die Überlebenden liegen in unveränderten Teilen (Größenklassen: `ueberschritten`, `wirksam`, `Klasse.rang`), in Eingabedaten von Beispielen (`einJahr`, `zweiJahre`, `langUeber`, `eineMillion`) und in Datumsverschiebungen innerhalb desselben Zeitraums in `pflichtFortgeschrieben` (ohne Unterschied). `schwelleCent`, `ueberschreitungCent`, `neueWerte`, `schritt`, `pflichtMit`, `pflicht`: kein Überlebender.
+
 ## Nicht modelliert
 
 * Rechtsnachfolge, Teilbetriebsaufgabe und Neugründung (§ 189 Abs 2 Z 2, § 221 Abs 4 Satz 2).
@@ -260,13 +264,13 @@ theorem pflicht_dauer_und_entfall :
 def eineMillion : Nat → Nat := fun k => if k = 1 then 100000000 else 10000000
 
 /-- Umsatzerlöse 999 999 Euro im Geschäftsjahr 1 und sonst 100 000 Euro. -/
-def knappUnterEineMillion : Nat → Nat := fun k => if k = 1 then 99999900 else 10000000
+def beispielKnappUnterEineMillion : Nat → Nat := fun k => if k = 1 then 99999900 else 10000000
 
 /-- Ein Jahr mit mindestens 1 000 000 Euro (700 000 plus 300 000): die Pflicht gilt schon im
     folgenden Jahr 2 (§ 189 Abs 2 Z 2); 999 999 Euro reichen dafür nicht (auch 800 000 Euro in
     einem Jahr nicht). -/
 theorem eine_million_pflicht_im_folgejahr :
-    pflicht ⟨2026, 1, 1⟩ eineMillion 2 = true ∧ pflicht ⟨2026, 1, 1⟩ knappUnterEineMillion 2 = false ∧
+    pflicht ⟨2026, 1, 1⟩ eineMillion 2 = true ∧ pflicht ⟨2026, 1, 1⟩ beispielKnappUnterEineMillion 2 = false ∧
     pflicht ⟨2026, 1, 1⟩ einJahr 2 = false := by decide
 
 /-- § 906 Abs 58 Satz 1: Die neuen Werte gelten ab Geschäftsjahren, die am 1. Jänner 2027 beginnen;
@@ -292,12 +296,22 @@ theorem entfall_2027_zwischen_den_grenzen :
     pflicht ⟨2027, 1, 1⟩ (fun _ => 110000000) 4 = true := by decide
 
 /-- Umsatzerlöse 800 000 Euro in den Jahren 2023, 2024 und 2026 und 1 100 000 Euro im Jahr 2025. -/
-def gemischt : Nat → Nat := fun k => if k = 2 then 110000000 else 80000000
+def beispielGemischt : Nat → Nat := fun k => if k = 2 then 110000000 else 80000000
 
 /-- Die beiden Lesarten zum Übergang gehen auseinander, wenn von 2025 und 2026 nur eines über einer
     Million liegt: neu gemessen keine Pflicht 2027, fortgeschrieben Pflicht. -/
 theorem lesarten_2027_gehen_auseinander :
-    pflicht ⟨2027, 1, 1⟩ gemischt 4 = false ∧ pflichtFortgeschrieben gemischt 3 = true := by decide
+    pflicht ⟨2027, 1, 1⟩ beispielGemischt 4 = false ∧ pflichtFortgeschrieben beispielGemischt 3 = true := by decide
+
+/-- **Befund:** Der einzelne Schritt an seinen Rändern (die ersten Jahre, genau am Schwellenwert) und die fortschreibende Gegenlesart
+    mit den neuen Werten. -/
+theorem schritt_raender :
+    schritt 100000000 50000000 (fun _ => 100000001) 1 false = false ∧
+    schritt 100000000 50000000 (fun k => if k = 0 then 100000000 else 100000001) 2 false = false ∧
+    schritt 100000000 50000000 (fun _ => 0) 0 true = true ∧
+    pflichtFortgeschrieben (fun _ => 80000000) 3 = false ∧
+    pflichtFortgeschrieben (fun k => if k = 3 then 140000000 else 0) 3 = false ∧
+    pflichtFortgeschrieben (fun k => if k = 3 then 160000000 else 0) 3 = true := by decide
 
 /-- Alle vier Arten: Kapitalgesellschaft immer, Einzelunternehmer nach Schwelle, ausgenommene nie. -/
 theorem arten :

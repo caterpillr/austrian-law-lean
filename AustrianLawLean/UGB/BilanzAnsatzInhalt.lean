@@ -6,7 +6,9 @@ import AustrianLawLean.Grundlagen.Wertung
 /-!
 # Bilanzierungsverbote, Inhalt der Bilanz und der Gewinn- und Verlustrechnung (§§ 197 bis 200 UGB)
 
-Fassung: RIS, geltende Fassung vom 16. Dezember 2026, CC BY 4.0, UGB (Gesetzesnummer `10001702`): § 197 (`NOR12021922`), § 198 (`NOR40258759`; ab Geschäftsjahren nach dem 31. Dezember 2026 `NOR40275557` ohne Abs 7, BGBl. I Nr. 6/2026), § 199 (`NOR12038623`), § 200 (`NOR12021924`).
+Fassung: RIS, geltende Fassung vom 16. Dezember 2026, CC BY 4.0, UGB (Gesetzesnummer `10001702`): § 197 (`NOR12021922`), § 198 (`NOR40258759`), § 199 (`NOR12038623`), § 200 (`NOR12021924`), § 908 Abs 11 (`NOR40275592`).
+
+Künftige Fassung (Geschäftsjahre nach dem 31. Dezember 2026): § 198 `NOR40275557` ohne Abs 7, BGBl. I Nr. 6/2026.
 
 Zitate:
 * **§ 197 UGB:**
@@ -110,6 +112,8 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 197 (0 Tr
 `latent_hoehe_ohne_abzinsung` und `haftung_rueckgriff_unerheblich` sind Dokumentationssätze für ignorierte Parameter (die Jahre und der gleichwertige Rückgriff ändern nichts); Mutanten dieser Parameter sind gleichwertig. Die Liste `bilanzgruppen` ist durch `bilanzgruppen_liste` festgelegt, die Beispielwerte `keineAusnahme` durch `keine_ausnahme_felder`; in `latenteSteuern` wird die Grenze von `latente_steuern_grenze` getötet (der Mutant `0 ≤` ist gleichwertig, weil die Nettobelastung 0 vorher abgefangen wird). `gesondertAusgewiesen` hat keinen gültigen Mutanten; als Handmutant gilt `all` zu `any`, den `bilanzgruppen_gesondert` bricht. Überlebende Mutanten, die nur die Argumente von `Wertung.und` oder `Wertung.oder` vertauschen, sind gleichwertig: die Kleene-Verknüpfungen sind kommutativ. Die Monotoniesätze (`…_monoton`, Schnittstelle `Verfeinerbar`) sind Aussagen für alle Eingaben und brechen keinen Mutanten; sie hängen an den getesteten Definitionen.
 
 Keine Rechtsauskunft. Siehe README.
+
+`tools/mutiere.py` (30. Dezember 2026, nur `disagio`): 10 Mutanten, 8 gültig, 8 getötet, 2 ungültig.
 -/
 
 -- Modultabelle: §§ 197 bis 200 UGB (Ansatz, Rechnungsabgrenzung, Rückstellungen, latente Steuern, Haftungsverhältnisse), OGH RS0133203, RS0133204 | `aktivierung_verboten`, `bilanzgruppen_gesondert`, `anlage_umlauf_gegenseitig`, `rap_beidseitig`, `disagio_tilgung`, `disagio_ab_2027_nicht_mehr`, `rueckstellung_pflicht`

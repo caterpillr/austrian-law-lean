@@ -3,7 +3,9 @@ import AustrianLawLean.Grundlagen.Datum
 /-!
 # Ausfuhrlieferung, Lohnveredlung und Umsätze für Seeschiffahrt und Luftfahrt (§§ 7, 8, 9 UStG 1994)
 
-Fassung: RIS, geltende Fassung vom 15. Dezember 2026, CC BY 4.0, UStG 1994 (Gesetzesnummer `10004873`): § 7 (`NOR40189963`; ab 1. Jänner 2027 `NOR40282577`), § 8 (`NOR12055674`), § 9 (`NOR12053208`).
+Fassung: RIS, geltende Fassung vom 15. Dezember 2026, CC BY 4.0, UStG 1994 (Gesetzesnummer `10004873`): § 7 (`NOR40189963`), § 8 (`NOR12055674`), § 9 (`NOR12053208`).
+
+Künftige Fassung (ab 1. Jänner 2027): § 7 `NOR40282577`.
 
 Zitate:
 * **§ 7 UStG 1994:**
@@ -95,6 +97,8 @@ Keine belegte Spannung. Offene Wortlautfragen:
 
 `tools/mutiere.py` (16. Dezember 2026, dieses Modul): 73 Mutanten, 69 gültig, 69 getötet, 0 überlebt, 4 ungültig (Fehler in einer Definition).
 * Sätze ohne brechenden Mutanten: `bearbeitung_unerheblich`, `weitere_bearbeitung_unerheblich` (Unerheblichkeitssätze, `rfl`).
+
+`tools/mutiere.py` (30. Dezember 2026, nur `gepaeckGrenzeCent`, `gepaeckVoraussetzungen`): 22 Mutanten, 22 gültig, 22 getötet.
 
 ## Nicht modelliert
 
