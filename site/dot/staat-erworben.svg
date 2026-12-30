@@ -101,20 +101,22 @@
 <!-- w3 -->
 <g id="node11" class="node">
 <title>w3</title>
-<g id="a_node11"><a xlink:href="docs/AustrianLawLean/StbG/Verlust.html#AustrianLawLean.StbG.Verlust.ohne_willenserklaerung_kein_verlust" xlink:title="Ohne eigenen Schritt nicht nach § 27. Prüfen Sie noch Bild 4 (Verlust eines Elternteils).">
-<path fill="#d0d0d0" stroke="black" d="M410,-406.25C410,-406.25 241,-406.25 241,-406.25 235,-406.25 229,-400.25 229,-394.25 229,-394.25 229,-369.75 229,-369.75 229,-363.75 235,-357.75 241,-357.75 241,-357.75 410,-357.75 410,-357.75 416,-357.75 422,-363.75 422,-369.75 422,-369.75 422,-394.25 422,-394.25 422,-400.25 416,-406.25 410,-406.25"/>
-<path fill="none" stroke="black" d="M414,-410.25C414,-410.25 237,-410.25 237,-410.25 231,-410.25 225,-404.25 225,-398.25 225,-398.25 225,-365.75 225,-365.75 225,-359.75 231,-353.75 237,-353.75 237,-353.75 414,-353.75 414,-353.75 420,-353.75 426,-359.75 426,-365.75 426,-365.75 426,-398.25 426,-398.25 426,-404.25 420,-410.25 414,-410.25"/>
-<text xml:space="preserve" text-anchor="middle" x="325.5" y="-391.8" font-family="Helvetica,sans-Serif" font-size="11.00">Ohne eigenen Schritt nicht nach</text>
-<text xml:space="preserve" text-anchor="middle" x="325.5" y="-378.3" font-family="Helvetica,sans-Serif" font-size="11.00">§ 27. Prüfen Sie noch Bild 4</text>
-<text xml:space="preserve" text-anchor="middle" x="325.5" y="-364.8" font-family="Helvetica,sans-Serif" font-size="11.00">(Verlust eines Elternteils).</text>
+<g id="a_node11"><a xlink:href="docs/AustrianLawLean/StbG/Verlust.html#AustrianLawLean.StbG.Verlust.ohne_willenserklaerung_kein_verlust" xlink:title="Ohne eigenen Schritt nicht nach § 27. Prüfen Sie noch Bild 4 (Verlust eines Elternteils). War das vor Jahren: es zählt das Recht von damals.">
+<path fill="#d0d0d0" stroke="black" d="M410,-419.75C410,-419.75 241,-419.75 241,-419.75 235,-419.75 229,-413.75 229,-407.75 229,-407.75 229,-356.25 229,-356.25 229,-350.25 235,-344.25 241,-344.25 241,-344.25 410,-344.25 410,-344.25 416,-344.25 422,-350.25 422,-356.25 422,-356.25 422,-407.75 422,-407.75 422,-413.75 416,-419.75 410,-419.75"/>
+<path fill="none" stroke="black" d="M414,-423.75C414,-423.75 237,-423.75 237,-423.75 231,-423.75 225,-417.75 225,-411.75 225,-411.75 225,-352.25 225,-352.25 225,-346.25 231,-340.25 237,-340.25 237,-340.25 414,-340.25 414,-340.25 420,-340.25 426,-346.25 426,-352.25 426,-352.25 426,-411.75 426,-411.75 426,-417.75 420,-423.75 414,-423.75"/>
+<text xml:space="preserve" text-anchor="middle" x="325.5" y="-405.3" font-family="Helvetica,sans-Serif" font-size="11.00">Ohne eigenen Schritt nicht nach</text>
+<text xml:space="preserve" text-anchor="middle" x="325.5" y="-391.8" font-family="Helvetica,sans-Serif" font-size="11.00">§ 27. Prüfen Sie noch Bild 4</text>
+<text xml:space="preserve" text-anchor="middle" x="325.5" y="-378.3" font-family="Helvetica,sans-Serif" font-size="11.00">(Verlust eines Elternteils). War</text>
+<text xml:space="preserve" text-anchor="middle" x="325.5" y="-364.8" font-family="Helvetica,sans-Serif" font-size="11.00">das vor Jahren: es zählt das</text>
+<text xml:space="preserve" text-anchor="middle" x="325.5" y="-351.3" font-family="Helvetica,sans-Serif" font-size="11.00">Recht von damals.</text>
 </a>
 </g>
 </g>
 <!-- schritt&#45;&gt;w3 -->
 <g id="edge15" class="edge">
 <title>schritt&#45;&gt;w3</title>
-<path fill="none" stroke="black" d="M310.6,-472.04C313.15,-456.79 316.27,-438.16 318.99,-421.89"/>
-<polygon fill="black" stroke="black" points="322.44,-422.48 320.64,-412.04 315.54,-421.33 322.44,-422.48"/>
+<path fill="none" stroke="black" d="M310.6,-472.04C312.46,-460.92 314.62,-448 316.71,-435.51"/>
+<polygon fill="black" stroke="black" points="320.15,-436.16 318.35,-425.72 313.25,-435.01 320.15,-436.16"/>
 <text xml:space="preserve" text-anchor="middle" x="326" y="-445" font-family="Helvetica,sans-Serif" font-size="10.00">nein</text>
 </g>
 <!-- schritt&#45;&gt;klaeren -->

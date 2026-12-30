@@ -7,6 +7,7 @@ import AustrianLawLean.StbG.Verlust
 Sechs Bilder: Ich habe die fremde Staatsangehörigkeit schon (§§ 27, 28), ich war damals nicht voll handlungsfähig (§ 27 Abs 2 und 3), ein Elternteil hat die
 Staatsbürgerschaft verloren (§ 29), ich habe sie noch nicht (§§ 28, 30) und fremder Militärdienst (§ 32). Alle Ergebnisse stützen sich auf `StbG.Verlust`.
 Fassung: RIS, 30. Dezember 2026; für 2027 ist keine Änderung kundgemacht. Gesetzesnummer `10005579`; zitiert unter anderem § 30 (`NOR40205580`).
+Die Bilder folgen dem heutigen Text; ein früherer Erwerb richtet sich nach dem Recht von damals (ältere Fassungen nicht gelesen), die Kästen sagen das.
 
 ## Befunde
 
@@ -45,7 +46,7 @@ inductive Blatt where
   | nichtEigener | kindNicht | kindVerloren
   | nichtErstreckt | erstreckt | erstreckungOffen
   | ohneSchritt | bewilligt | dringend | beantragen | keinGrund | vorherOffen
-  | entzug | entzugOffen | nichtFreiwillig | militaerOffen
+  | entzug | entzugOffen | nichtFreiwillig | militaerOffen | vorEintritt
   deriving DecidableEq, Repr
 
 structure Lage where
@@ -69,6 +70,7 @@ structure Lage where
   grund : Wertung := .offen
   militaer : Wertung := .offen
   freiwillig : Wertung := .offen
+  willEintreten : Wertung := .offen
 
 /-! ## Die Bilder -/
 
@@ -111,7 +113,7 @@ def bild3 : Baum Lage Blatt :=
     (.fragen3 "kind" "Waren Sie damals minderjährig\nund ledig?" Lage.minderjaehrigLedig "NOR40154209" (linkV `erstrecktAufKind)
       (.fragen3 "and" "Blieb der andere Elternteil\nösterreichische Staatsbürgerin\noder Staatsbürger?" Lage.andererBleibt "NOR40154209" (linkV `erstrecktAufKind)
         (.blatt .nichtErstreckt)
-        (.fragen3 "folgt" "Folgten Sie dem Elternteil von\nRechts wegen in die andere\nStaatsangehörigkeit (oder wäre\ndas so, hätten Sie sie nicht)?" Lage.folgt "NOR40154209" (linkV `erstrecktAufKind)
+        (.fragen3 "folgt" "Folgten Sie dem Elternteil von\nRechts wegen in die andere\nStaatsangehörigkeit, oder wären\nSie gefolgt, hätten Sie sie\nnicht schon gehabt?" Lage.folgt "NOR40154209" (linkV `erstrecktAufKind)
           (.fragen3 "vierzehn" "Waren Sie 14 oder älter und\nhaben Sie nicht ausdrücklich\nzugestimmt?" Lage.kindOhneZustimmung "NOR40154209" (linkV `erstrecktAufKind)
             (.blatt .nichtErstreckt) (.blatt .erstreckt) (.blatt .erstreckungOffen))
           (.blatt .nichtErstreckt)
@@ -136,13 +138,14 @@ def bild4 : Baum Lage Blatt :=
     (.blatt .vorherOffen)
 
 def bild5 : Baum Lage Blatt :=
-  .fragen3 "heer" "Sind Sie in den Militärdienst\neines anderen Staates\neingetreten, oder wollen Sie das?" Lage.militaer "NOR40128738" (linkV `entziehungMilitaerdienst)
-    (.fragen3 "frei" "Freiwillig (nicht bloß, weil Sie\ndazu verpflichtet waren)?" Lage.freiwillig "NOR40128738" (linkV `entziehungMilitaerdienst)
-      (.fragen3 "voll3" "Sind Sie dabei voll\nhandlungsfähig?" Lage.handlungsfaehig "NOR40128738" (linkV `entziehungMilitaerdienst)
+  .fragen3 "heer" "Sind Sie in den\nMilitärdienst eines\nanderen Staates\neingetreten?" Lage.militaer "NOR40128738" (linkV `entziehungMilitaerdienst)
+    (.fragen3 "frei" "Freiwillig (nicht bloß,\nweil Sie dazu\nverpflichtet waren)?" Lage.freiwillig "NOR40128738" (linkV `entziehungMilitaerdienst)
+      (.fragen3 "voll3" "Waren Sie dabei voll\nhandlungsfähig?" Lage.handlungsfaehig "NOR40128738" (linkV `entziehungMilitaerdienst)
         (.blatt .entzug) (.blatt .entzugOffen) (.blatt .entzugOffen))
       (.blatt .nichtFreiwillig)
       (.blatt .entzugOffen))
-    (.blatt .militaerOffen)
+    (.fragen3 "will" "Wollen Sie freiwillig in\nden Militärdienst eines\nanderen Staates\neintreten?" Lage.willEintreten "NOR40128738" (linkV `entziehungMilitaerdienst)
+      (.blatt .vorEintritt) (.blatt .militaerOffen) (.blatt .entzugOffen))
     (.blatt .entzugOffen)
 
 /-! ## Kästen -/
@@ -152,28 +155,29 @@ private def k (id text nor url : String) : Kasten := { id, text, nor, url }
 def Blatt.kasten : Blatt → Kasten
   | .weiter2 => k "w2" "Weiter mit Bild 2 (Verlust\nbei Minderjährigen)." "NOR40205578" (linkV `verliert)
   | .weiterPar => k "wpar" "Weiter mit Bild 3 (Vertreter)." "NOR40205578" (linkV `verliert)
-  | .weiter3 => k "w3" "Ohne eigenen Schritt nicht nach\n§ 27. Prüfen Sie noch Bild 4\n(Verlust eines Elternteils)." "NOR40205578" (linkV `ohne_willenserklaerung_kein_verlust)
+  | .weiter3 => k "w3" "Ohne eigenen Schritt nicht nach\n§ 27. Prüfen Sie noch Bild 4\n(Verlust eines Elternteils). War\ndas vor Jahren: es zählt das\nRecht von damals." "NOR40205578" (linkV `ohne_willenserklaerung_kein_verlust)
   | .weiter4 => k "w4" "Weiter mit Bild 5 (vor dem\nErwerb)." "NOR40205578" (linkV `verliert)
   | .geschuetzt => k "geschuetzt" "Die Beibehaltung schützt Sie vor\ndem Verlust nach § 27." "NOR40205579" (linkV `beibehaltung_schuetzt)
   | .verloren => k "verloren" "Sie haben die Staatsbürgerschaft\nin der Regel schon verloren, am\nTag des Erwerbs. Eine Beibehaltung\ngibt es nicht nachträglich.\nNur ausnahmsweise steht EU-Recht\nentgegen: sofort beraten lassen." "NOR40205578" (linkV `antrag_ohne_beibehaltung_verlust)
   | .verlustOffen => k "vofen" "Offen: Rechnen Sie mit dem\nVerlust, bis geklärt ist,\nwas gilt. Fragen Sie sofort\ndie Behörde und eine\nRechtsberatung." "NOR40205578" (linkV `verliert)
   | .klaeren => k "klaeren" "Offen: Klären Sie, ob und wie\nSie die Staatsangehörigkeit\nbekommen haben. Fragen Sie die\nösterreichische Behörde, bevor\nSie davon ausgehen." "NOR40205578" (linkV `verliert)
-  | .nichtEigener => k "neigen" "Durch den Elternteil nicht\nverloren. Ihr eigener Erwerb:\nBild 1. Militärdienst: Bild 6." "NOR40154209" (linkV `ohne_willenserklaerung_kein_verlust)
-  | .kindNicht => k "knicht" "Durch Ihren eigenen Erwerb\n(§ 27) nicht verloren.\nPrüfen Sie noch Bild 4\n(Verlust eines\nElternteils)." "NOR40205578" (linkV `kind_ab_14_braucht_eigene_zustimmung)
+  | .nichtEigener => k "neigen" "Durch den Elternteil nicht\nverloren. Ihr eigener Erwerb:\nBild 1. Militärdienst: Bild 6.\nWar das vor Jahren: es zählt das\nRecht von damals." "NOR40154209" (linkV `ohne_willenserklaerung_kein_verlust)
+  | .kindNicht => k "knicht" "Durch Ihren eigenen Erwerb\n(§ 27) nicht verloren.\nPrüfen Sie noch Bild 4\n(Verlust eines Elternteils).\nWar das vor Jahren: es zählt\ndas Recht von damals." "NOR40205578" (linkV `kind_ab_14_braucht_eigene_zustimmung)
   | .kindVerloren => k "kverl" "In der Regel verloren.\nSofort beraten lassen. Für\ndamals nicht voll\nHandlungsfähige gibt es\neinen Weg zurück, mit\nFrist: siehe unter den\nBildern." "NOR40205578" (linkV `kind_unter_14_vertreter_genuegt)
-  | .nichtErstreckt => k "nerstr" "Der Verlust des Elternteils hat\nsich nicht auf Sie erstreckt. Ihr\neigener Erwerb: Bild 1." "NOR40154209" (linkV `erstrecktAufKind)
+  | .nichtErstreckt => k "nerstr" "Der Verlust des Elternteils hat\nsich nicht auf Sie erstreckt. Ihr\neigener Erwerb: Bild 1. War das\nvor Jahren: es zählt das Recht\nvon damals." "NOR40154209" (linkV `erstrecktAufKind)
   | .erstreckt => k "erstr" "Der Verlust hat sich auf Sie\nerstreckt. Sofort beraten lassen.\nEs gibt einen Weg zurück, mit\nFrist: siehe unter den Bildern." "NOR40154209" (linkV `erstrecktAufKind)
   | .erstreckungOffen => k "erstroffen" "Offen: Der Verlust kann sich auf\nSie erstreckt haben. Fragen Sie\ndie Behörde." "NOR40154209" (linkV `erstrecktAufKind)
-  | .ohneSchritt => k "ohne" "Ohne Antrag, Erklärung\noder Zustimmung nicht\nnach § 27 verloren.\nUnterschreiben Sie dafür\nnichts, bevor das geklärt\nist." "NOR40205578" (linkV `ohne_willenserklaerung_kein_verlust)
+  | .ohneSchritt => k "ohne" "Ohne Antrag, Erklärung\noder Zustimmung nicht\nnach § 27 verloren. Unter-\nschreiben Sie dafür nichts,\nbevor das geklärt ist.\nVerlust eines Elternteils:\nBild 4." "NOR40205578" (linkV `ohne_willenserklaerung_kein_verlust)
   | .bewilligt => k "bew" "Erst danach erwerben, und\nzwar binnen 2 Jahren ab\ndem Bescheid. Sonst wirkt\ner nicht." "NOR40205579" (linkV `bewilligungWirkt)
   | .dringend => k "dringend" "Offen und dringend: Kommt\nder Erwerb vor dem\nBescheid, ist die\nStaatsbürgerschaft weg.\nSofort zur Behörde;\nVerfahren beim anderen\nStaat möglichst anhalten." "NOR40205579" (linkV `beibehaltungGrund)
-  | .beantragen => k "antrag" "Beibehaltung schriftlich\nbeantragen und den\nBescheid abwarten, bevor\nSie beim anderen Staat\netwas tun. Ob der Grund\nreicht, prüft die\nBehörde. Kinder:\nVertreter unterschreibt,\nab 14 mit Ihrer\nZustimmung." "NOR40205579" (linkV `beibehaltungGrund)
+  | .beantragen => k "antrag" "Beibehaltung schriftlich\nbeantragen und den Bescheid\nabwarten, bevor Sie beim\nanderen Staat etwas tun.\nOb der Grund reicht, prüft\ndie Behörde. Bei Kindern\nunterschreibt der Vertreter,\nab 14 mit Zustimmung des\nKindes; ist es kein Eltern-\nteil, muss das Pflegschafts-\ngericht genehmigen." "NOR40205579" (linkV `beibehaltungGrund)
   | .keinGrund => k "kgrund" "Offen: Ohne Grund keine\nBeibehaltung. Lassen Sie\nsich beraten, bevor Sie\nerwerben; die Behörde\nprüft auch die Folgen\nnach EU-Recht." "NOR40205579" (linkV `beibehaltungGrund)
-  | .vorherOffen => k "voroffen" "Offen: Unterschreiben Sie\nbeim anderen Staat\nnichts, bevor die Behörde\ngeantwortet hat. Sie\nbestätigt auf Antrag\nauch, ob Sie ausscheiden\n(§ 30)." "NOR40205580" (linkV `beibehaltungGrund)
-  | .entzug => k "entzug" "Die Staatsbürgerschaft ist zu\nentziehen (durch Bescheid). Sofort\nberaten lassen." "NOR40128738" (linkV `entziehungMilitaerdienst)
-  | .entzugOffen => k "entzofen" "Offen: Lassen Sie das sofort\nprüfen, am besten bevor Sie\neintreten." "NOR40128738" (linkV `entziehungMilitaerdienst)
-  | .nichtFreiwillig => k "nfrei" "Offen: Ein Pflichtdienst führt\nnicht zur Entziehung nach § 32.\nOb Ihr Dienst freiwillig ist,\nprüft die Behörde." "NOR40128738" (linkV `entziehungMilitaerdienst)
-  | .militaerOffen => k "milnein" "Dann greift § 32 nicht." "NOR40128738" (linkV `entziehungMilitaerdienst)
+  | .vorherOffen => k "voroffen" "Offen: Unterschreiben Sie\nbeim anderen Staat nichts,\nbevor die Behörde geantwortet\nhat. Sie bestätigt auf Antrag\nauch, dass Sie bei einem\nErwerb ausscheiden (§ 30)." "NOR40205580" (linkV `beibehaltungGrund)
+  | .entzug => k "entzug" "Die\nStaatsbürgerschaft\nist zu entziehen\n(durch Bescheid).\nSofort beraten\nlassen." "NOR40128738" (linkV `entziehungMilitaerdienst)
+  | .entzugOffen => k "entzofen" "Offen: Lassen Sie das\nsofort prüfen, am\nbesten bevor Sie\neintreten." "NOR40128738" (linkV `entziehungMilitaerdienst)
+  | .nichtFreiwillig => k "nfrei" "Offen: Ein\nPflichtdienst führt\nnicht zur Entziehung\nnach § 32. Ob Ihr\nDienst freiwillig\nist, prüft die\nBehörde." "NOR40128738" (linkV `entziehungMilitaerdienst)
+  | .militaerOffen => k "milnein" "Dann greift § 32\nnicht." "NOR40128738" (linkV `entziehungMilitaerdienst)
+  | .vorEintritt => k "voreintritt" "Nach dem freiwilligen\nEintritt wäre die\nStaatsbürgerschaft zu\nentziehen. Lassen Sie\nsich vorher beraten." "NOR40128738" (linkV `entziehungMilitaerdienst)
 
 def diagramm1 : Diagramm := zeichnen "Bild 1: Schon erworben?" Blatt.kasten bild1
 def diagramm2 : Diagramm := zeichnen "Bild 2: Damals noch nicht voll handlungsfähig" Blatt.kasten bild2
@@ -208,10 +212,10 @@ theorem eigener_erwerb_wie_modell (w b v vt se pg m s inFrist : Bool) :
   decide +kernel
 
 /-- **Satz (§ 29):** Bild 4 sagt genau dann ‚erstreckt‘, wenn `erstrecktAufKind` wahr ist. -/
-theorem erstreckung_wie_modell (ev ml bl folgt ab14 zu : Bool) :
-    auswerten { elternteilVerlor := .ofBool ev, minderjaehrigLedig := .ofBool ml, andererBleibt := .ofBool bl, folgt := .ofBool folgt,
-                kindOhneZustimmung := .ofBool (ab14 && !zu) } bild3 = .erstreckt ↔ erstrecktAufKind ev ml folgt bl ab14 zu = true := by
-  revert ev ml bl folgt ab14 zu
+theorem erstreckung_wie_modell (mv ev ml bl folgt ab14 zu : Bool) :
+    auswerten { elternteilVerlor := .ofBool (mv && ev), minderjaehrigLedig := .ofBool ml, andererBleibt := .ofBool bl, folgt := .ofBool folgt,
+                kindOhneZustimmung := .ofBool (ab14 && !zu) } bild3 = .erstreckt ↔ erstrecktAufKind mv ev ml folgt bl ab14 zu = true := by
+  revert mv ev ml bl folgt ab14 zu
   decide +kernel
 
 /-- **Satz (§§ 27, 28):** Bild 5 führt genau dann zum Beantragen, wenn ein eigener Schritt nötig ist, noch kein Bescheid vorliegt, nichts eingereicht ist und ein
@@ -222,7 +226,7 @@ theorem vorher_wie_modell (plan hat ein grund : Bool) :
   revert plan hat ein grund
   decide +kernel
 
-/-- **Satz (§ 32):** Bild 6 sagt genau dann ‚zu entziehen‘, wenn man eingetreten ist oder will und das Modell die Entziehung bejaht (bei voll Handlungsfähigen). -/
+/-- **Satz (§ 32):** Bild 6 sagt genau dann ‚zu entziehen‘, wenn man eingetreten ist und das Modell die Entziehung bejaht (bei voll Handlungsfähigen). -/
 theorem militaer_wie_modell (m f v : Bool) :
     auswerten { militaer := .ofBool m, freiwillig := .ofBool f, handlungsfaehig := .ofBool v } bild5 = .entzug ↔
       m = true ∧ v = true ∧ entziehungMilitaerdienst f v false = true := by
@@ -233,7 +237,8 @@ theorem militaer_wie_modell (m f v : Bool) :
 
 def alleBlaetter : List Blatt :=
   [.weiter2, .weiterPar, .weiter3, .weiter4, .geschuetzt, .verloren, .verlustOffen, .klaeren, .nichtEigener, .kindNicht, .kindVerloren, .nichtErstreckt, .erstreckt,
-   .erstreckungOffen, .ohneSchritt, .bewilligt, .dringend, .beantragen, .keinGrund, .vorherOffen, .entzug, .entzugOffen, .nichtFreiwillig, .militaerOffen]
+   .erstreckungOffen, .ohneSchritt, .bewilligt, .dringend, .beantragen, .keinGrund, .vorherOffen, .entzug, .entzugOffen, .nichtFreiwillig, .militaerOffen,
+   .vorEintritt]
 
 /-- **Satz:** Jedes Ergebnis steht in einem Bild. -/
 theorem jedes_blatt : alleBlaetter.all (fun b => (bild1.blaetter ++ bild2.blaetter ++ bild2b.blaetter ++ bild3.blaetter ++ bild4.blaetter ++ bild5.blaetter).contains b) = true := by

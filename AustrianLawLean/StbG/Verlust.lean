@@ -181,6 +181,7 @@ example :
 /-- § 28 Abs 1 Z 1 und 2 und Abs 2: Gibt es einen Grund für die Bewilligung? Alle Merkmale sind Wertungen; bei Z 1 müssen auch die Zustimmung des fremden
     Staates (soweit Gegenseitigkeit) und § 10 Abs 1 Z 2 bis 6 und 8 erfüllt sein (`bedingungenZ1`); Abs 2 verlangt den Erwerb der österreichischen
     Staatsbürgerschaft durch Abstammung.
+    @key 10005579/p28/abs1/satz1
     @key 10005579/p28/abs1/z1
     @key 10005579/p28/abs1/z2
     @key 10005579/p28/abs2 -/
@@ -199,11 +200,15 @@ def bewilligungWirkt (bewilligt erworben : Grundlagen.Datum) : Bool := Grundlage
 @nicht-modelliert 10005579/p28/abs5: Schriftform des Bescheids.
 @nicht-modelliert 10005579/p29/abs2: Erstreckung auf Wahlkinder, im Baum nur mitgenannt. -/
 
-/-- § 29 Abs 1: Der Verlust eines Elternteils (§ 27) erstreckt sich auf das Kind, wenn es minderjährig und ledig ist, dem Elternteil von Rechts wegen in die
+/-- § 29 Abs 1: Der Verlust der Mutter (§ 143 ABGB) oder des Vaters (§ 144 Abs 1 ABGB) nach § 27 erstreckt sich auf das Kind (`mutterOderVater`), wenn es minderjährig und ledig ist, dem Elternteil von Rechts wegen in die
     fremde Staatsangehörigkeit folgt (oder folgen würde), der andere Elternteil nicht Staatsbürger bleibt und, ab 14, das Kind zugestimmt hat (§ 27 Abs 3).
-    @key 10005579/p29/abs1/satz1 -/
-def erstrecktAufKind (elternteilVerliert minderjaehrigLedig folgtVonRechtsWegen andererBleibt ab14 zugestimmt : Bool) : Bool :=
-  elternteilVerliert && minderjaehrigLedig && folgtVonRechtsWegen && !andererBleibt && (!ab14 || zugestimmt)
+    @key 10005579/p29/abs1/satz1
+    @key 10005579/p29/abs1/z1
+    @key 10005579/p29/abs1/z2
+    @key 10005579/p29/abs1/s1/satz1
+    @key 10005579/p29/abs1/s1/satz2 -/
+def erstrecktAufKind (mutterOderVater elternteilVerliert minderjaehrigLedig folgtVonRechtsWegen andererBleibt ab14 zugestimmt : Bool) : Bool :=
+  mutterOderVater && elternteilVerliert && minderjaehrigLedig && folgtVonRechtsWegen && !andererBleibt && (!ab14 || zugestimmt)
 
 /-! ## § 32: Militärdienst eines fremden Staates -/
 
@@ -219,10 +224,10 @@ example : beibehaltungGrund .ja .ja false .nein false .nein = .ja ∧ beibehaltu
 
 example : bewilligungWirkt ⟨2026, 3, 1⟩ ⟨2028, 3, 1⟩ = true ∧ bewilligungWirkt ⟨2026, 3, 1⟩ ⟨2028, 3, 2⟩ = false := by decide
 
-example : erstrecktAufKind true true true false false false = true ∧ erstrecktAufKind false true true false false false = false ∧
-    erstrecktAufKind true false true false false false = false ∧ erstrecktAufKind true true false false false false = false ∧
-    erstrecktAufKind true true true true false false = false ∧ erstrecktAufKind true true true false true false = false ∧
-    erstrecktAufKind true true true false true true = true := by decide
+example : erstrecktAufKind true true true true false false false = true ∧ erstrecktAufKind true false true true false false false = false ∧
+    erstrecktAufKind true true false true false false false = false ∧ erstrecktAufKind true true true false false false false = false ∧
+    erstrecktAufKind true true true true true false false = false ∧ erstrecktAufKind true true true true false true false = false ∧
+    erstrecktAufKind true true true true false true true = true ∧ erstrecktAufKind false true true true false false false = false := by decide
 
 example : entziehungMilitaerdienst true true false = true ∧ entziehungMilitaerdienst true false true = true ∧
     entziehungMilitaerdienst true false false = false ∧ entziehungMilitaerdienst false true true = false := by decide
