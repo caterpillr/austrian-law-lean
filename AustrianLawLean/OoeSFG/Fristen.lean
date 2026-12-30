@@ -16,7 +16,8 @@ der Umwandlung einer Stiftung in einen Stiftungsfonds (§ 17 Abs 1: „für mind
 
 ## Geltungsbeginn
 
-Das Gesetz gilt nach dem RIS-Auszug seit 16. Juni 1988 (Kundmachung im Landesgesetzblatt, § 37 Abs 1), die Fristen §§ 6, 10, 14 und 17
+Das Gesetz gilt nach dem RIS-Auszug seit 16. Juni 1988 (§ 37 Abs 1: Inkrafttreten mit Ablauf des Tages der Kundmachung; 16. Juni 1988 ist laut
+Index der erste Geltungstag), die Fristen §§ 6, 10, 14 und 17
 in der Fassung seit diesem Tag (der Auszug weist für sie keine ältere Fassung aus). § 15 (Satzungsänderung auf Auftrag) hat die Fassung
 LGBl. Nr. 59/2024 seit 19. Juli 2024; die Fassung davor ist nicht gelesen, deshalb sagt das Modell für ein Ereignis davor `offen`
 (`Frist.fassungStichtag`). Ein Ereignis vor dem Geltungsbeginn ist `offen`.
@@ -30,7 +31,11 @@ hemmen Fristen vor Behörden und Gerichten; ob sie die Pflichten der Stiftungsor
 
 * **Ereignistag:** Bestellung, Abberufung, Auftrag sind Eingabewerte. Wann ein Bescheid wirkt (Zustellung oder Erlassung), sagt das Gesetz nicht.
   Der Ereignistag zählt nicht mit.
+* **Vorschlag der Organe (§ 6 Abs 4 Z 4, Abs 5):** Der Vorschlag ist „zugleich mit der Stiftungssatzung“ vorzulegen; er hat deshalb dieselbe Frist wie
+  die Satzung und wird mit `kuratorSatzung` gerechnet.
 * **Monate:** kalendermäßig (`Datum.plusMonate`, Monatsende bei fehlendem Tag). Wochen zählen als Tage (`Datum.plusTage`, 7 Tage je Woche).
+* **Art 5 EuFrÜb** (Europäisches Fristenübereinkommen): ob er Fristen der Stiftungsorgane erfasst, ist nicht geprüft; das Modell lässt die Frage
+  offen und rechnet nicht mit einer Verschiebung nach Art 5.
 * **Verschiebung:** Fällt ein rechnerisches Ende auf einen Samstag, Sonntag, Feiertag, Karfreitag oder 24. Dezember, sagt das Gesetz nicht, ob es
   auf den nächsten Werktag rückt (§ 33 AVG gilt für die Stiftungsbehörde, nicht für die Fristen der Stiftungsorgane). Das Modell rechnet
   beide Enden (`rechtzeitigMitOderOhneVerschiebung`): `ja` bis zum rechnerischen Ende, `nein` nach dem verschobenen, dazwischen `offen`.
@@ -39,8 +44,8 @@ hemmen Fristen vor Behörden und Gerichten; ob sie die Pflichten der Stiftungsor
 
 ## Befunde
 
-* **Der Kurator hat in Oberösterreich sechs Monate, in Wien drei** (`kurator_sechs_monate_beispiel`, § 6 Abs 4 Z 3 OÖ; § 7 Abs 1 WrLSFG).
-  Eine Frist, die in Oberösterreich `ja` ist, ist in Wien `nein`. Die Fristen in Kärnten (sechs Monate) sind im Kärntner Modul gerechnet.
+* **Der Kurator hat in Oberösterreich sechs Monate, in Vorarlberg drei** (`kurator_sechs_monate_beispiel`, § 6 Abs 4 Z 3 OÖ; Vorarlberg im Modul
+  `VbgSFG/Fristen.lean`). Eine Frist, die in Oberösterreich `ja` ist, kann in Vorarlberg `nein` sein.
 * **Bekanntgabe weiterer Organbestellungen: zwei Wochen** (`ooe_bekanntgabe_zwei_wochen`, § 10 Abs 4). Die Pflicht trifft die Stiftung, nicht den
   Kurator; das Gesetz sagt nicht, wer sie erfüllt.
 * **Die Satzungsänderung auf Auftrag gibt den Organen acht Wochen, bevor die Behörde selbst ändert** (`satzung_auftrag_acht_wochen`, § 15 Abs 4):
@@ -48,7 +53,8 @@ hemmen Fristen vor Behörden und Gerichten; ob sie die Pflichten der Stiftungsor
 * **Die Dauerschwelle ist nur an den Rändern festgelegt** (`umwandlung_dauer_grenzen`): 20 Jahre genügen nach beiden möglichen Lesarten,
   14 Jahre nicht; 15 bis 19 Jahre sind offen. Eine Umwandlung nach § 17 Abs 1 hängt also an einer Lesart, die das Gesetz nicht entscheidet.
 * **Erträge, die reichen, lösen keine Umwandlung aus** (`umwandlung_erstrecht_nein`): Solange die Erträge zur dauernden Erfüllung ausreichen,
-  ist die Pflicht nach § 17 Abs 1 nicht gegeben, egal wie lange die Prognose hält.
+  ist die Pflicht nach § 17 Abs 1 nicht gegeben, egal wie lange die Prognose hält. Gemeint ist auch der Fall, dass sie nach einer Satzungsänderung
+  (§ 16 Abs 3) reichen würden; dann ist `ertraegeReichen` `true` zu setzen.
 
 ## Rechtsprechung
 
@@ -57,10 +63,11 @@ Titelsuche „Oö. Stiftungs- und Fondsgesetz“ (Stand 30. 12. 2026): keine Ent
 
 ## Nicht modelliert
 
-* § 6 Abs 1 bis 3, 5 bis 9 und § 10 Abs 2, 3, 5, 6: Bestellung, Einverständnis, Entschädigung, Ansprüche. Die Behörde setzt bei § 6 Abs 6 und § 10 Abs 3
+* § 6 Abs 1 bis 3 und 6 bis 9 sowie § 10 Abs 2, 3, 5, 6: Bestellung, Einverständnis, Entschädigung, Ansprüche. Die Behörde setzt bei § 6 Abs 6 und § 10 Abs 3
   keine Frist; § 10 Abs 3 Satz 2 verlangt eine „angemessene Frist“, die die Behörde festsetzt.
 * § 12 Abs 3 („bis zur Mitte eines jeden Jahres“): Das Gesetz nennt keinen Tag. Eine Lesart (30. Juni, 1. Juli, 15. Juli) ist nicht gewählt.
 * § 13 Abs 1 („angemessene Frist“, Aufträge an Organe) und § 25 Abs 5 (Änderung der Fondssatzung nach Versagung): die Behörde setzt die Frist.
+* § 16 (Voraussetzungen der Satzungsänderung: Name, Sitz, Zweck, Stammvermögen, Organe) und § 31 (Auflösung von Fonds): nicht modelliert, wie die Auflösung nach § 18.
 * § 9 Abs 5, § 15 Abs 3, § 17 Abs 2: Genehmigung und Satzungsänderung ohne eigene Frist (§ 15 Abs 4 ist modelliert).
 * § 14 Abs 2 Satz 2 („die Neubestellung … obliegt der Behörde“) und § 29 Abs 2: der Vorschlag ist modelliert, die Neubestellung nicht.
 * § 17 Abs 1 und § 18 Abs 1 Z 2 (Umwandlung und Auflösung): Die Erträge (Tatsache) und die Stifterwille-Klausel (`sofern dem Stifterwillen nicht
@@ -88,13 +95,14 @@ inductive Frist where
   /-- § 10 Abs 4: „Jede weitere Bestellung sowie Abberufungen von Stiftungsorganen sind der Behörde binnen zwei Wochen bekanntzugeben“
       (Fondsorgane: § 26). -/
   | organBekanntgabe
-  /-- § 14 Abs 2: „binnen acht Wochen nach seiner Bestellung“ der Vorschlag für die Neubestellung der Organe (Fondskommissär: § 29 Abs 2). -/
+  /-- § 14 Abs 2: „binnen acht Wochen nach seiner Bestellung“ der Vorschlag für die Neubestellung der Organe, nur im Fall des § 14 Abs 1 Z 1
+      (Organe fehlen; bei Z 2 gibt es keine solche Frist). Fondskommissär: § 29 Abs 2. -/
   | kommissaerVorschlag
   /-- § 15 Abs 4: „Kommen die Stiftungsorgane einem Auftrag nach Abs. 3 nicht binnen acht Wochen nach“ (Fonds: § 30). -/
   | satzungAuftrag
   deriving DecidableEq, Repr
 
-/-- Der Tag, ab dem die Fassung gilt, die das Modell kennt: 16. Juni 1988 (Kundmachung, § 37 Abs 1); § 15 seit 19. Juli 2024 (LGBl. 59/2024). -/
+/-- Der Tag, ab dem die Fassung gilt, die das Modell kennt: 16. Juni 1988 (erster Geltungstag nach dem RIS-Index, § 37 Abs 1); § 15 seit 19. Juli 2024 (LGBl. 59/2024). -/
 def Frist.fassungStichtag : Frist → Datum
   | .satzungAuftrag => ⟨2024, 7, 19⟩
   | _ => ⟨1988, 6, 16⟩
@@ -124,7 +132,8 @@ def umwandlungDauer (jahre : Nat) : Wertung :=
   else .offen
 
 /-- § 17 Abs 1 und 2: Umwandlung einer Stiftung in einen Stiftungsfonds, „sofern dem Stifterwillen nicht anderes entspricht“, wenn die Erträge zur
-    dauernden Erfüllung nicht mehr ausreichen. Reichen sie aus (`ertraegeReichen = true`), gibt es keine Umwandlung (`nein`). Der Stifterwille
+    dauernden Erfüllung nicht mehr ausreichen, auch wenn die Satzung geändert würde (§ 16 Abs 3). Reichen sie auch dann aus
+    (`ertraegeReichen = true`), gibt es keine Umwandlung (`nein`). Der Stifterwille
     ist eine Wertung: `ja` heißt, er will etwas anderes (dann `nein`). -/
 def umwandlungPflicht (ertraegeReichen : Bool) (stifterwilleAnders : Wertung) (jahre : Nat) : Wertung :=
   if ertraegeReichen then .nein

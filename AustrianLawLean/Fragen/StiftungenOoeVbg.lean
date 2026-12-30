@@ -20,8 +20,9 @@ theorem frage_ooe_kurator :
     AustrianLawLean.OoeSFG.Fristen.rechtzeitig .kuratorSatzung ⟨2027, 3, 15⟩ ⟨2027, 9, 16⟩ = .nein := by
   decide +kernel
 
-/-- **Frage:** In Oberösterreich wurde ein Stiftungskommissär bestellt. Muss er einen Vorschlag für die neuen Organe innerhalb von acht Wochen machen?
-    **Antwort:** Ja, nach § 14 Abs 2 des Oö. Stiftungs- und Fondsgesetzes. Nach einer Bestellung am 1. März 2027 endet die Frist am 26. April 2027; am 27. April ist es zu spät.
+/-- **Frage:** In Oberösterreich wurde ein Stiftungskommissär bestellt, weil die Stiftungsorgane fehlen. Muss er einen Vorschlag für die neuen Organe innerhalb von acht Wochen machen?
+    **Antwort:** Ja, nach § 14 Abs 2 des Oö. Stiftungs- und Fondsgesetzes für den Fall des § 14 Abs 1 Z 1. Nach einer Bestellung am 1. März 2027 endet die Frist am 26. April 2027, am 27. April ist es zu spät.
+    Bei pflichtwidrigem Verhalten der Organe (§ 14 Abs 1 Z 2) setzt das Gesetz keine solche Frist.
     Der 26. April 2027 ist ein Montag und kein Feiertag, deshalb stellt sich die Frage der Verschiebung hier nicht. -/
 theorem frage_ooe_kommissaer :
     AustrianLawLean.OoeSFG.Fristen.rechtzeitig .kommissaerVorschlag ⟨2027, 3, 1⟩ ⟨2027, 4, 26⟩ = .ja ∧
@@ -29,8 +30,8 @@ theorem frage_ooe_kommissaer :
   decide +kernel
 
 /-- **Frage:** Muss ich in Oberösterreich bei einer Umwandlung meiner Stiftung in einen Stiftungsfonds mit 15 Jahren Erfüllung rechnen?
-    **Antwort:** Das ist offen. Das Oö. Stiftungs- und Fondsgesetz verlangt „mindestens 15 bis 20 Jahre“ (§ 17 Abs 1). Ob 15 oder 20 Jahre die Grenze ist, sagt
-    der Text nicht. Bei 20 Jahren ist die Umwandlung nach beiden Lesarten nötig, bei 14 Jahren nach keiner. -/
+    **Antwort:** Das ist offen. Das Oö. Stiftungs- und Fondsgesetz verlangt „mindestens 15 bis 20 Jahre“ (§ 17 Abs 1), der Text sagt nicht, welche Zahl gilt.
+    Bei 20 Jahren ist die Dauer nach beiden Lesarten genug, bei 14 Jahren nach keiner. Umgewandelt wird nur, wenn die Erträge nicht reichen und der Stifterwille nichts anderes will. -/
 theorem frage_ooe_umwandlung :
     AustrianLawLean.OoeSFG.Fristen.umwandlungDauer 15 = .offen ∧
     AustrianLawLean.OoeSFG.Fristen.umwandlungDauer 20 = .ja ∧
