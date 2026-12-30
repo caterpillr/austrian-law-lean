@@ -831,6 +831,7 @@ import AustrianLawLean.ASVG.Formalversicherung21
 import AustrianLawLean.ASVG.FortgeltungAltrecht551
 import AustrianLawLean.ASVG.Fortwirkend617
 import AustrianLawLean.ASVG.FreiwilligeVersicherung16
+import AustrianLawLean.ASVG.GeringfuegigFortbestand704
 import AustrianLawLean.ASVG.Gesamtrente210
 import AustrianLawLean.ASVG.Gesamtvertrag341
 import AustrianLawLean.ASVG.Grundlage44
@@ -862,6 +863,7 @@ import AustrianLawLean.ASVG.Meldungen
 import AustrianLawLean.ASVG.Mitwirkung457
 import AustrianLawLean.ASVG.Mutterschaft157
 import AustrianLawLean.ASVG.NachantraegeAltfaelle547
+import AustrianLawLean.ASVG.NachtraegeNovellen
 import AustrianLawLean.ASVG.Nettoeinkommen292
 import AustrianLawLean.ASVG.NeutraleZeiten234
 import AustrianLawLean.ASVG.NsVerfolgte500
@@ -882,6 +884,7 @@ import AustrianLawLean.ASVG.Rentenanfall204
 import AustrianLawLean.ASVG.Rezeptgebuehr
 import AustrianLawLean.ASVG.RezeptgebuehrAufwertung
 import AustrianLawLean.ASVG.Richtsatz293
+import AustrianLawLean.ASVG.RueckerwerbErstattung17
 import AustrianLawLean.ASVG.Rueckforderung69
 import AustrianLawLean.ASVG.Ruhen89
 import AustrianLawLean.ASVG.Sachverhalt539a
@@ -2452,6 +2455,7 @@ import AustrianLawLean.Fragen.Arzneimittel
 import AustrianLawLean.Fragen.AssoziierteAllaussagen
 import AustrianLawLean.Fragen.AStGStellen
 import AustrianLawLean.Fragen.AsvgAltfaelle
+import AustrianLawLean.Fragen.AsvgNachtraege
 import AustrianLawLean.Fragen.AsvgRehageldBerufskrankheit
 import AustrianLawLean.Fragen.Asyl
 import AustrianLawLean.Fragen.Aufbewahren

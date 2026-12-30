@@ -1,0 +1,3 @@
+## 2. Ausbildung, Arbeit und Soziales
+- **Eine lange bekannte Berufskrankheit kann in Österreich noch heute gemeldet werden.** Hat erst eine Novelle von 1977 oder 1986 sie anerkannt, litt man damals schon daran und wurde nie ein Antrag gestellt, verfällt nichts: Die Leistung beginnt dann nach dem Antrag, nicht rückwirkend. Die übrigen Voraussetzungen der Übergangsregel müssen erfüllt sein (Art. VI BGBl. Nr. 704/1976 und 111/1986).
+- **Die bei der Heirat ausbezahlten Pensionsbeiträge kann eine Frau in Österreich ohne Antragsfrist zurückkaufen.** Sie zahlt den aufgewerteten Betrag auf einmal oder, wenn das nicht zumutbar ist, in höchstens 24 Monatsraten (Art. II Abs 15 BGBl. Nr. 17/1969).
