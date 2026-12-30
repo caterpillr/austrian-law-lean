@@ -23,5 +23,6 @@ Wer Grund kauft, braucht je nach Bundesland, Grund und Person eine Genehmigung. 
 ## Wild und Jagd
 
 <div class="entry">
+  <a class="entry-card" href="diagramme/wildschaden.html"><b>Wildschaden auf meinem Grund</b><span>Wer zahlt, bis wann melden? Alle neun Länder.</span></a>
   <a class="entry-card" href="jagen.html"><b>Jagen</b><span>Jagdkarte und Regeln je Bundesland.</span></a>
 </div>

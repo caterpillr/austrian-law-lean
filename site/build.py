@@ -327,6 +327,7 @@ DIAGRAMM_SEITEN = [
     ("site/polizeikontrolle-diagramm.md", "diagramme/polizeikontrolle.html"),
     ("site/orf-beitrag-diagramm.md", "diagramme/orf-beitrag.html"),
     ("site/grund-diagramme.md", "diagramme/grund.html"),
+    ("site/wildschaden-diagramm.md", "diagramme/wildschaden.html"),
     ("site/grundkauf-bgld-diagramm.md", "diagramme/grundkauf-bgld.html"),
     ("site/grundkauf-noe-diagramm.md", "diagramme/grundkauf-noe.html"),
     ("site/grundkauf-ooe-diagramm.md", "diagramme/grundkauf-ooe.html"),

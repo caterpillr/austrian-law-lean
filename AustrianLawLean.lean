@@ -2564,6 +2564,7 @@ import AustrianLawLean.Fragen.CampingplatzWeitere
 import AustrianLawLean.Fragen.ChancengleichheitLaender
 import AustrianLawLean.Fragen.Datenschutz
 import AustrianLawLean.Fragen.Denkmalschutz
+import AustrianLawLean.Fragen.DiagrammWildschaden
 import AustrianLawLean.Fragen.DienstgeberabgabeAllgemein
 import AustrianLawLean.Fragen.DienstleistungBerufe
 import AustrianLawLean.Fragen.Dienstleistungsscheck
