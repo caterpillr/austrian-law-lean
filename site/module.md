@@ -4642,8 +4642,11 @@
 | [`SKAG/Patient.lean`](AustrianLawLean/SKAG/Patient.lean) | §§ 35, 55 bis 57 SKAG (Aufbewahrung, Begleitperson, Entlassung, Obduktion) | `verstoss_unabweisbar_bleibt` |
 | [`SlbgFiakerG/Unternehmen.lean`](AustrianLawLean/SlbgFiakerG/Unternehmen.lean) | § 3 Abs 2 und 3 Salzburger Fiakergesetz (vorübergehende Tätigkeit), § 4 Abs 2 (Ausschluss der Verlässlichkeit), § 5 Abs 3 (Untersagung des Lenkens), § 12 Abs 2 (Geldstrafe bis 3.700 Euro) | `fiaker_gast_grenze_14_15`, `gast_ueber_14_nie`, `verl_getilgt_kein_ausschluss`, `fiaker_untersagung_grenze`, `fiaker_geldstrafe_grenze`, `fiaker_anzeige_eine_woche` |
 | [`SlbgTZG/Strafen.lean`](AustrianLawLean/SlbgTZG/Strafen.lean) | § 25 Sbg. TZG 2021 (Strafrahmen, Ersatzfreiheitsstrafe, Versuch) | `strafparagraph` |
+| [`SlbgWettUG/Bewilligung.lean`](AustrianLawLean/SlbgWettUG/Bewilligung.lean) | §§ 10 bis 14, 32b S.WuG | `slbg_betriebsleiter_sechs_monate`, `slbg_verzicht_genuegt` |
 | [`SlbgWettUG/Strafen.lean`](AustrianLawLean/SlbgWettUG/Strafen.lean) | § 34 Abs 2 S.WuG | `slbg_strafe_b_nur_fuer_liste`, `slbg_strafe_z3_lit_b_widerspruch` |
+| [`SlbgWettUG/Wettkunden.lean`](AustrianLawLean/SlbgWettUG/Wettkunden.lean) | §§ 15, 16 Abs 4, 18 Abs 1, 20 Abs 4, 21, 24c, 24l, 40 Abs 2 S.WuG | `slbg_einsatz_grenze`, `slbg_zustimmung_fiktion` |
 | [`SlbgWettUG/Wettunternehmer.lean`](AustrianLawLean/SlbgWettUG/Wettunternehmer.lean) | §§ 8, 19 Abs 1 und 2, 21 Abs 4 S.WuG | `slbg_kredit_elf_monate_nein`, `slbg_sperre_sechs_monate` |
+| [`SlbgWettUG/Zuverlaessigkeit.lean`](AustrianLawLean/SlbgWettUG/Zuverlaessigkeit.lean) | § 7 S.WuG | `slbg_zuverlaessigkeit_grenze_z1`, `slbg_zuverlaessigkeit_eingriff_reicht` |
 | [`SMG/Anzeigepflicht.lean`](AustrianLawLean/SMG/Anzeigepflicht.lean) | § 14 SMG (Anzeigepflicht der Gesundheitsbehörde) | `smgOhneVerweigerungKeineAnzeige`, `smgUntersuchungVerweigert`, `smgStellungnahmeStatt`, `smgSubstitutionsmeldungSchuetzt` |
 | [`SMG/Aufschub.lean`](AustrianLawLean/SMG/Aufschub.lean) | § 39 SMG, OGH RS0132035, RS0133637 | `smg39Dauer`, `smg39AntragUebernahme`, `smg39Gefaehrlichkeit`, `smg39WiderrufBrauchtGebotenheit` |
 | [`SMG/Auskunft.lean`](AustrianLawLean/SMG/Auskunft.lean) | § 42 SMG, § 6 TilgG | `smg42Grenze` |

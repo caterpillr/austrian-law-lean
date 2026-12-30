@@ -2347,6 +2347,7 @@ FRAGEN_GRUPPE = {
     "FischereiTirol": 4,  # AustrianLawLean/Fragen/FischereiTirol.lean
     "WettenBewilligung": 6,  # AustrianLawLean/Fragen/WettenBewilligung.lean
     "WettenSorgfalt": 6,  # AustrianLawLean/Fragen/WettenSorgfalt.lean
+    "WettenSalzburgKunden": 6,  # AustrianLawLean/Fragen/WettenSalzburgKunden.lean
     "WettenLaender": 6,  # AustrianLawLean/Fragen/WettenLaender.lean
     "BestattungUebersicht": 1,  # AustrianLawLean/Fragen/BestattungUebersicht.lean
     "BestattungSalzburgRest": 1,  # AustrianLawLean/Fragen/BestattungSalzburgRest.lean
