@@ -364,4 +364,34 @@ example : bundesvetoSchriftlich ⟨2025, 6, 10⟩ ⟨2025, 6, 18⟩ true true tr
 
 example : lzkWirksam .nein .nein .nein = .nein ∧ lzkWirksam .ja .nein .ja = .ja := by decide
 
+/-- Sitzzahlen (§§ 6, 10: seit 2024 sechs, sechs und eins): voll besetzt möglich, je eine Stimme mehr nicht. -/
+example : sitze ⟨2023, 12, 31⟩ = 5 ∧ sitze ⟨2024, 1, 1⟩ = 6 ∧
+    [(⟨3, 3, 3, 3, 1, 0⟩ : Abstimmung), ⟨4, 3, 0, 0, 0, 0⟩, ⟨0, 0, 4, 3, 0, 0⟩, ⟨0, 0, 0, 0, 1, 1⟩].map
+      (·.moeglich ⟨2025, 6, 1⟩) = [true, false, false, false] := by decide
+/-- Drei Viertel: eine einzige Ja-Stimme genügt, ohne Stimmen nicht; die Stimme des Bundes zählt mit. -/
+example : dreiViertel 1 0 = .ja ∧ dreiViertel 0 0 = .nein ∧ dreiViertel 3 1 = .ja ∧
+    beschluss ⟨2025, 6, 1⟩ .gesundheitspolitisch ⟨4, 2, 4, 1, 1, 0⟩ = .ja ∧
+    beschluss ⟨2025, 6, 1⟩ .gesundheitspolitisch ⟨4, 2, 5, 0, 0, 1⟩ = .ja ∧
+    beschluss ⟨2025, 6, 1⟩ .gesundheitspolitisch ⟨4, 2, 4, 1, 0, 1⟩ = .nein := by decide
+/-- Beschlussfähigkeit: alle anwesend, die Hälfte genau, ein einziges bestelltes Mitglied; zwei beim Bund und
+Sitzungen vor 2014 liefern `offen`. -/
+example : beschlussfaehigkeit ⟨2025, 6, 1⟩ .fonds .ja ⟨6, 6, 1⟩ ⟨6, 6, 1⟩ = .ja ∧
+    beschlussfaehigkeit ⟨2025, 6, 1⟩ .fonds .ja ⟨6, 6, 0⟩ ⟨3, 3, 0⟩ = .ja ∧
+    beschlussfaehigkeit ⟨2025, 6, 1⟩ .fonds .ja ⟨1, 0, 0⟩ ⟨1, 0, 0⟩ = .ja ∧
+    beschlussfaehigkeit ⟨2025, 6, 1⟩ .fonds .ja ⟨6, 6, 2⟩ ⟨6, 6, 2⟩ = .offen ∧
+    beschlussfaehigkeit ⟨2025, 6, 1⟩ .gesundheitspolitisch .ja ⟨6, 6, 1⟩ ⟨6, 0, 0⟩ = .nein ∧
+    beschlussfaehigkeit ⟨2025, 6, 1⟩ .vergabeAnteil .ja ⟨6, 6, 1⟩ ⟨3, 3, 1⟩ = .ja ∧
+    beschlussfaehigkeit ⟨2013, 12, 31⟩ .fonds .ja ⟨5, 5, 1⟩ ⟨5, 5, 1⟩ = .offen := by decide
+/-- Nach einem Veto in derselben Sitzung ist die Vergabe offen, nicht gefasst. -/
+example : wirksamPlattform .vergabeAnteil .ja .nein .nein false .dieseSitzung = .offen := by decide
+/-- Landes-Zielsteuerungskommission, Grenzen: alle anwesend, je ein bestelltes Mitglied, niemand vom Land anwesend
+(ohne Stimmen `nein`, mit Stimmen `offen`), zwei von sechs der Sozialversicherung genügen nicht; eine Kurie ohne
+bestellte Mitglieder und mehr Stimmen als Mitglieder sind `offen`. -/
+example : [(6, 6, 6, 6, 4, 2), (1, 1, 6, 6, 1, 0), (6, 6, 1, 1, 4, 0), (6, 0, 6, 6, 0, 0), (6, 0, 6, 6, 2, 2),
+    (6, 6, 6, 2, 4, 0), (0, 0, 6, 6, 0, 0), (6, 6, 0, 0, 4, 0), (6, 6, 6, 6, 4, 3)].map (fun (x : Nat × Nat × Nat × Nat × Nat × Nat) =>
+      lzkBeschluss ⟨2025, 6, 1⟩ .ja x.1 x.2.1 x.2.2.1 x.2.2.2.1 x.2.2.2.2.1 x.2.2.2.2.2 .ja) =
+    [.ja, .ja, .ja, .nein, .offen, .nein, .offen, .offen, .offen] := by decide
+-- Mutation, gleichwertig: `mitVeto` ist in Ausübung und Verstoß symmetrisch (`lzkWirksam`);
+-- `zweites_veto_wirkungslos` ist die Entfaltung der Definition.
+
 end AustrianLawLean.OoGFG2013.Beschlussfassung

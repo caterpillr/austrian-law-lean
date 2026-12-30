@@ -480,4 +480,54 @@ example : bundesvetoSchriftlich ⟨2025, 6, 10⟩ ⟨2025, 6, 17⟩ true true tr
 example : landStimmen .fonds = 6 ∧ landStimmen .sonstige = 1 ∧ wirksam .ja .nein .ja = .ja ∧ wirksam .ja .ja .nein = .ja ∧
     wirksam .nein .ja .ja = .nein := by decide
 
+/-- Sitzzahlen (§ 14 Abs 1: 6, 6, 1 und 8): voll besetzt möglich, je eine Stimme mehr nicht. -/
+example : [(⟨3, 3, 3, 3, 1, 0, 4, 4⟩ : Abstimmung), ⟨4, 3, 0, 0, 0, 0, 0, 0⟩, ⟨0, 0, 4, 3, 0, 0, 0, 0⟩,
+    ⟨0, 0, 0, 0, 1, 1, 0, 0⟩, ⟨0, 0, 0, 0, 0, 0, 5, 4⟩].map (·.moeglich vollzaehlig) = [true, false, false, false, false] ∧
+    (⟨3, 2, 0, 0, 0, 0, 0, 0⟩ : Abstimmung).moeglich ⟨2, 0, 0, 0⟩ = false := by decide
+/-- Zählung mit Bund und Übrigen (Fonds: Land sechsfach), Stimmengleichheit und Gegenmehrheit. -/
+example : (⟨1, 1, 2, 1, 1, 0, 3, 1⟩ : Abstimmung).jaStimmen .fonds = 12 ∧
+    (⟨1, 2, 2, 1, 0, 1, 1, 3⟩ : Abstimmung).neinStimmen .fonds = 17 ∧
+    mehrheit 1 2 .ja = .nein ∧ mehrheit 1 1 .ja = .ja ∧ mehrheit 0 0 .ja = .offen := by decide
+/-- Einvernehmen und Übertragung: Die Mehrheit aller zählt jede Stimme des Landes einfach. -/
+example : beschluss ⟨2025, 6, 1⟩ .einvernehmen ⟨4, 2, 4, 2, 0, 0, 0, 0⟩ .nein vollzaehlig = .ja ∧
+    beschluss ⟨2025, 6, 1⟩ .uebertragung ⟨4, 2, 4, 2, 0, 0, 0, 0⟩ .nein vollzaehlig = .ja ∧
+    beschluss ⟨2025, 6, 1⟩ .uebertragung ⟨4, 2, 4, 2, 0, 1, 0, 8⟩ .nein vollzaehlig = .offen := by decide
+/-- Drei Viertel, je Gruppe: fünf von sechs genügen in jeder Lesart; vier von sechs Sitzen (zwei nicht entsandt) oder
+ein nicht entsandter Bund lassen die Lesart „alle Sitze“ scheitern (offen). -/
+example : dreiViertelZustimmung ⟨5, 1, 5, 1, 1, 0, 0, 0⟩ vollzaehlig = .ja ∧
+    dreiViertelZustimmung ⟨5, 0, 5, 0, 1, 0, 0, 0⟩ ⟨1, 1, 0, 0⟩ = .ja ∧
+    dreiViertelZustimmung ⟨4, 0, 6, 0, 1, 0, 0, 0⟩ ⟨2, 0, 0, 0⟩ = .offen ∧
+    dreiViertelZustimmung ⟨6, 0, 4, 0, 1, 0, 0, 0⟩ ⟨0, 2, 0, 0⟩ = .offen ∧
+    dreiViertelZustimmung ⟨6, 0, 6, 0, 0, 0, 0, 0⟩ ⟨0, 0, 1, 0⟩ = .offen := by decide
+/-- Drei Viertel, Grenzen: genau neun von zwölf Abgegebenen erfüllen eine Lesart; fehlt es in einer Gruppe und
+insgesamt, ist es `nein`. -/
+example : dreiViertelZustimmung ⟨6, 0, 2, 3, 1, 0, 0, 0⟩ vollzaehlig = .offen ∧
+    dreiViertelZustimmung ⟨2, 4, 6, 0, 1, 0, 0, 0⟩ vollzaehlig = .nein ∧
+    dreiViertelZustimmung ⟨6, 0, 2, 4, 1, 0, 0, 0⟩ vollzaehlig = .nein ∧
+    dreiViertelZustimmung ⟨3, 1, 3, 1, 0, 1, 0, 0⟩ vollzaehlig = .nein ∧
+    dreiViertelZustimmung ⟨4, 2, 3, 1, 1, 0, 0, 0⟩ ⟨0, 2, 0, 0⟩ = .nein ∧
+    dreiViertelZustimmung ⟨3, 1, 4, 2, 1, 0, 0, 0⟩ ⟨2, 0, 0, 0⟩ = .nein ∧
+    dreiViertelZustimmung ⟨3, 1, 3, 1, 0, 1, 0, 0⟩ ⟨2, 2, 0, 0⟩ = .nein := by decide
+/-- Beschlussfähigkeit, höchstmögliche Zahlen: Bund und acht Übrige nicht entsandt; neun Übrige oder zwei beim Bund
+gibt es nicht, ebenso nicht mehr Vertretene, als entsandt sind. -/
+example : [(⟨0, 0, 1, 8⟩, 12, 6), (⟨0, 0, 0, 9⟩, 12, 6), (⟨0, 0, 2, 0⟩, 12, 6), (⟨0, 0, 0, 4⟩, 16, 5),
+    (⟨0, 0, 1, 0⟩, 19, 5), (⟨2, 0, 0, 0⟩, 12, 5), (⟨0, 2, 0, 0⟩, 12, 5), (⟨0, 0, 0, 0⟩, 21, 6)].map
+      (fun (x : NichtEntsandt × Nat × Nat) => beschlussfaehigkeit ⟨2025, 6, 1⟩ .ja x.1 x.2.1 x.2.2 x.2.2 false) =
+    [.ja, .offen, .offen, .offen, .offen, .offen, .offen, .ja] := by decide
+/-- Jede Gruppe nicht Entsandter verkleinert die Bezugsgröße: zehn Vertretene sind dann in einer Lesart genug. -/
+example : [(⟨1, 1, 0, 0⟩ : NichtEntsandt), ⟨0, 1, 1, 0⟩, ⟨1, 0, 0, 1⟩].map
+    (fun f => beschlussfaehigkeit ⟨2025, 6, 1⟩ .ja f 10 5 5 false) = [.offen, .offen, .offen] := by decide
+/-- Landes-Zielsteuerungskommission: sechs je Kurie möglich, sieben nicht; drei der Sozialversicherung genügen nicht. -/
+example : [(3, 3, 6, 6), (4, 3, 6, 6), (4, 0, 7, 3), (4, 0, 4, 7), (4, 0, 4, 3)].map
+    (fun (x : Nat × Nat × Nat × Nat) => lzkBeschluss ⟨2025, 6, 1⟩ .ja x.1 x.2.1 x.2.2.1 x.2.2.2 .ja .ja) =
+    [.ja, .offen, .offen, .offen, .nein] := by decide
+/-- Verlangen ab dem 1. Jänner 2018 (Einberufung am selben Tag rechtzeitig), davor offen. -/
+example : einberufungRechtzeitig musterKalender ⟨2018, 1, 1⟩ ⟨2018, 1, 1⟩ = .ja ∧
+    einberufungRechtzeitig musterKalender ⟨2017, 12, 31⟩ ⟨2018, 1, 2⟩ = .offen := by decide +kernel
+-- Mutation, gleichwertig: In `dreiViertelZustimmung` folgen die Lesarten „13 Sitze“, „entsandte“ (zusammen und je
+-- Gruppe) und „abgegebene je Gruppe“ aus den übrigen; viele ihrer Abwandlungen ändern kein Ergebnis. `ja = 0` und
+-- `nein = 0` sind bei Gleichstand dasselbe; die Grenze 21 in `beschlussfaehigkeit` folgt aus den anderen Grenzen;
+-- `mitVeto` ist in Ausübung und Verstoß symmetrisch. Je Gruppe ändern `<` statt `≤` und andere Faktoren beim Bund
+-- (dort nur 0 oder 1 Stimme) nichts.
+
 end AustrianLawLean.StGFG2017.Beschlussfassung

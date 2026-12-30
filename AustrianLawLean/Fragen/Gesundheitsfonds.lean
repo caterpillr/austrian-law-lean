@@ -44,7 +44,7 @@ theorem frage_stmk_quorum_elf :
 /-- **Frage:** Sie und sechs weitere Mitglieder der Gesundheitsplattform in der Steiermark verlangen schriftlich und mit
     Begründung eine Sitzung: Muss sie einberufen werden?
     **Antwort:** Ja, die oder der Vorsitzende muss innerhalb von vier Wochen einberufen (§ 13 Abs 1 StGFG 2017). Sind Sie nur
-    zu sechst, fehlt der Begründung oder die Schriftform, verpflichtet Ihr Verlangen nicht. Ein Ende am Wochenende oder
+    zu sechst oder fehlt die Begründung oder die Schriftform, muss die Sitzung nicht einberufen werden. Ein Ende am Wochenende oder
     Feiertag ist nicht geklärt; warten Sie deshalb nicht auf den letzten Tag. -/
 theorem frage_stmk_einberufung :
     einberufungVerlangt 7 true true = some true ∧ einberufungVerlangt 6 true true = some false := by
