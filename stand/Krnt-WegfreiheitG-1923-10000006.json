@@ -1,0 +1,23 @@
+{
+  "land": "Kärnten",
+  "gesetzesnummer": "10000006",
+  "indizes": [
+    "85 Straßen- und Verkehrsrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "Krnt. WegfreiheitG 1923",
+      "gesetzesnummer": "10000006",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LKT12000002",
+      "hash": "sha256:afc816dd9e4a3c91e28060501da9fbf3d117674f7b0e14f4b9f464b017339020",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KrntWegfreiheitG/Wegfreiheit.lean"
+      ]
+    }
+  ]
+}

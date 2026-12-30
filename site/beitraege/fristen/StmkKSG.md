@@ -1,0 +1,2 @@
+## Schaden und Verjährung
+| Steiermark: nach einem Katastropheneinsatz Entschädigung schriftlich beim Land oder bei der Gemeinde anmelden | 6 Monate | Kenntnis (wovon, sagt das Gesetz nicht) | nicht sicher, früher handeln | Der Anspruch geht verloren | [§ 15 Stmk. KatSchG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40004950/LST40004950.html) · [Modell](AustrianLawLean/StmkKSG/Entschaedigung.lean) |

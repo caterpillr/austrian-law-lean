@@ -1,0 +1,52 @@
+{
+  "land": "Kärnten",
+  "gesetzesnummer": "20000218",
+  "indizes": [
+    "45 Sozialrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "KtnChG",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000218",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LKT40018031",
+      "hash": "sha256:ef0d748048c8ed998d48596f4b6843b89228e1c2875ef1a41c2737ce4dd1ce41",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KtnChancG/Verlegung.lean",
+        "AustrianLawLean/KtnChancG/Leistungen.lean"
+      ]
+    },
+    {
+      "kurz": "KtnChG",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000218",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LKT40019857",
+      "hash": "sha256:d14254a77c3f28fb3953271f1fdbe06df261e7e33ad44a7b536d2c81a03ae0fd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KtnChancG/Leistungen.lean"
+      ]
+    },
+    {
+      "kurz": "KtnChG",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000218",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LKT40019890",
+      "hash": "sha256:45e1ce0a6683de1c7d1671bbbe15c99996b338113138f2936a7d94abe058f078",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KtnChancG/Leistungen.lean"
+      ]
+    }
+  ]
+}

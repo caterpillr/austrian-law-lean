@@ -1,0 +1,4 @@
+## Behörde und Steuer
+### Wahlen, Zivildienst, Gewerbe und Weiteres
+| Kärnten, Zusammenlegung: die Agrarbehörde über einen Kostenbeitrag entscheiden lassen, den Sie für falsch halten | 2 Wochen | Zustellung | nicht sicher, früher handeln | Der Antrag ist verspätet | [§ 116 K-FLG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT12000665/LKT12000665.html) · [Modell](AustrianLawLean/KtnFLG/Fristen.lean) |
+| Kärnten, Zusammenlegung: Entschädigung für Obstbäume, Zäune, Stadel und Ähnliches beantragen (sonst gehen Bäume und Zäune ohne Geld auf den neuen Eigentümer über, wenn nichts vereinbart ist) | 2 Monate | Angeordneter Zeitpunkt der Übernahme der neuen Grundstücke | nicht sicher, früher handeln | Kein Geld; Bäume und Zäune gehen entschädigungslos über | [§ 17 K-FLG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT12000565/LKT12000565.html) · [Modell](AustrianLawLean/KtnFLG/Fristen.lean) |

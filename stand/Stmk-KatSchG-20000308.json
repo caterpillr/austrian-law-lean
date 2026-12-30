@@ -1,0 +1,51 @@
+{
+  "land": "Steiermark",
+  "gesetzesnummer": "20000308",
+  "indizes": [
+    "4450 Katastrophenhilfe, Alarm, Warnung"
+  ],
+  "normen": [
+    {
+      "kurz": "Stmk. KatSchG",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000308",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LST40004949",
+      "hash": "sha256:13bc5ba8feed1caeac41d0804f0bb119d2a298ce55bc3ff2f8379427c3dd2737",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StmkKSG/Entschaedigung.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk. KatSchG",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000308",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LST40004950",
+      "hash": "sha256:6e9f273699c933896d68adad57eb5df40a8ff0934ed0887e3adf1e3b50bede8d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StmkKSG/Entschaedigung.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk. KatSchG",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000308",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "LST40011179",
+      "hash": "sha256:d28f72a8e7876d8048b5c865f8f0e7312f047072f16d38b6f97eb25c333b1ecf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StmkKSG/Strafen.lean"
+      ]
+    }
+  ]
+}

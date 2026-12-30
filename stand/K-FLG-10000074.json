@@ -16,7 +16,22 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
-        "AustrianLawLean/KtnFLG/Verfahren.lean"
+        "AustrianLawLean/KtnFLG/Verfahren.lean",
+        "AustrianLawLean/KtnFLG/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "K-FLG",
+      "gesetzesnummer": "10000074",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LKT12000565",
+      "hash": "sha256:e463e1803ac14497b2827c0d0687ed2f2fc386bba26e21cdbd19e8f04452f20d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KtnFLG/Fristen.lean"
       ]
     },
     {
@@ -31,7 +46,8 @@
       "hash_stand": "2026-12-24",
       "dateien": [
         "AustrianLawLean/KtnFLG/Verfahren.lean",
-        "AustrianLawLean/Flurverfassung/UVP.lean"
+        "AustrianLawLean/Flurverfassung/UVP.lean",
+        "AustrianLawLean/KtnFLG/Fristen.lean"
       ]
     },
     {
@@ -45,7 +61,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
-        "AustrianLawLean/KtnFLG/Verfahren.lean"
+        "AustrianLawLean/KtnFLG/Verfahren.lean",
+        "AustrianLawLean/KtnFLG/Fristen.lean"
       ]
     },
     {
@@ -291,7 +308,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-26",
       "dateien": [
-        "AustrianLawLean/KtnFLG/Wirkungen.lean"
+        "AustrianLawLean/KtnFLG/Wirkungen.lean",
+        "AustrianLawLean/KtnFLG/Fristen.lean"
       ]
     },
     {
