@@ -44,7 +44,7 @@ inductive Zeile where
   | ktnMittel
   /-- § 15 Abs 1 lit a. -/
   | ktnKlein
-  /-- § 14 Abs 1 S.VAG 2026: sieben Werktage; die Einheit sagt der Text der Zeile. -/
+  /-- § 14 Abs 1 S.VAG 2026: sieben Werktage; dass nur Werktage zählen, sagt die Spalte „Ab wann“. -/
   | sbgAnmeldung
   /-- § 6 Abs 2 Tir. VAG 2003. -/
   | tirAnmeldung
@@ -92,7 +92,7 @@ def beginn : Zeile → Beginn
   | .ktnGross => .rueckwaertsGewollterBeginn
   | .ktnMittel => .rueckwaertsGewollterBeginn
   | .ktnKlein => .rueckwaertsGewollterBeginn
-  | .sbgAnmeldung => .rueckwaertsGewollterBeginn
+  | .sbgAnmeldung => .eintrittEreignis
   | .tirAnmeldung => .rueckwaertsGewollterBeginn
   | .tirGross => .rueckwaertsGewollterBeginn
   | .tirStrasse => .rueckwaertsGewollterBeginn
@@ -100,7 +100,7 @@ def beginn : Zeile → Beginn
   | .wienMobil => .rueckwaertsBetriebsbeginn
   | .wienEinfach => .rueckwaertsBetriebsbeginn
   | .wienMusik => .rueckwaertsGewollterBeginn
-  | .wienApparate => .eintrittEreignis
+  | .wienApparate => .rueckwaertsBetriebsbeginn
 
 def frei : Zeile → Frei
   | .noeGemeinde => .offen

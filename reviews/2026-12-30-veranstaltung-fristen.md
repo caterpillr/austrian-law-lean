@@ -21,6 +21,6 @@ Jede Frist am Wortlaut im RIS gelesen, Fassung vom 30. Dezember 2026 und vom 2. 
 ## Zweifel
 
 * **Steiermark, Großveranstaltung:** Das Fachmodul nennt für die drei Monate keine Zahl. Der Satz bindet diese Zeile deshalb nicht an das Fachmodul.
-* **Salzburg:** Die Spalte sagt „7 Tage“, das Gesetz zählt Werktage. Das steht im Text der Zeile; die Übersicht kennt die Einheit Werktage nicht.
+* **Salzburg:** Die Spalte sagt „7 Tage“, das Gesetz zählt Werktage. Das steht im Text der Zeile und daneben in der Spalte „Ab wann“; die Übersicht kennt die Einheit Werktage nicht.
 * **Tirol, Straßenmusik vor mehr als 1 000 Personen:** Welche der beiden Fristen gilt, sagt das Gesetz nicht. Die Zeile rät zur längeren.
 * **Freie Tage:** Ob der letzte Tag vorrückt, ist bei allen Zeilen offen.

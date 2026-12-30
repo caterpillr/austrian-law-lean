@@ -3,7 +3,7 @@
  "ab_wann": {
   "rueckwaertsGewollterBeginn": "rückwärts vom Beginn der Veranstaltung",
   "rueckwaertsBetriebsbeginn": "rückwärts vom Aufstellen",
-  "eintrittEreignis": "rückwärts vom Aufstellen oder Entfernen"
+  "eintrittEreignis": "nur Werktage zählen, rückwärts vom Beginn der Veranstaltung"
  },
  "zeilen": [
   {
@@ -39,7 +39,7 @@
    "id": "ktnKlein"
   },
   {
-   "summe": "89f4b85427",
+   "summe": "6bb2e3bac1",
    "id": "sbgAnmeldung"
   },
   {
@@ -71,7 +71,7 @@
    "id": "wienMusik"
   },
   {
-   "summe": "1e8d55102a",
+   "summe": "5a0c614f35",
    "id": "wienApparate"
   }
  ],
