@@ -3015,6 +3015,7 @@ import AustrianLawLean.Fragen.SpitalUndBundesgeld
 import AustrianLawLean.Fragen.Staatsbuergerschaft
 import AustrianLawLean.Fragen.Starkstromwege
 import AustrianLawLean.Fragen.StartUpBeteiligung
+import AustrianLawLean.Fragen.StatistikGeodaten1
 import AustrianLawLean.Fragen.StBSpGDVO
 import AustrianLawLean.Fragen.Sterbeverfuegung
 import AustrianLawLean.Fragen.SteuerbescheidAufheben
@@ -5442,6 +5443,7 @@ import AustrianLawLean.SbgStrG.Benuetzung
 import AustrianLawLean.SbgStrG.Einmuendungen
 import AustrianLawLean.SbgStrG.Enteignung
 import AustrianLawLean.SbgStrG.Genossenschaft
+import AustrianLawLean.SbgUIG.Umweltinformation
 import AustrianLawLean.SbgVAG.Anmeldung
 import AustrianLawLean.SbgVAG.Bewilligung
 import AustrianLawLean.SbgVAG.Staetten

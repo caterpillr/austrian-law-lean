@@ -1,0 +1,107 @@
+{
+  "land": "Salzburg",
+  "gesetzesnummer": "20000403",
+  "normen": [
+    {
+      "kurz": "UUIG",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000403",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "LSB40018360",
+      "hash": "sha256:aedd45846ddf30a1ea4035e60a6e2a718a4c56e3ce44f74a4b234f599bf268b6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/SbgUIG/Umweltinformation.lean"
+      ]
+    },
+    {
+      "kurz": "UUIG",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000403",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "LSB40032334",
+      "hash": "sha256:30dd8c1642197bbaa48aa326ec4cb3ed283382f709d1ffdaa749dab17f0b6bd7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "historisch": [
+        "LSB40008804"
+      ],
+      "dateien": [
+        "AustrianLawLean/SbgUIG/Umweltinformation.lean"
+      ]
+    },
+    {
+      "kurz": "UUIG",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000403",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "LSB40008805",
+      "hash": "sha256:a71b8954d6627b44e8a8962c7c1a1f14390a03ba0a5df8bcc8b3078432f2938f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/SbgUIG/Umweltinformation.lean"
+      ]
+    },
+    {
+      "kurz": "UUIG",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000403",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "LSB40021747",
+      "hash": "sha256:5bf9a70841739235d658c4699ad97ffc4139930b5d5cf7f417d7a9458a5ad84c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/SbgUIG/Umweltinformation.lean"
+      ]
+    },
+    {
+      "kurz": "UUIG",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000403",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "LSB40008807",
+      "hash": "sha256:c2336954d521306096d52cc74e358243244cc6d6e23dc284fabde13a5bcc6cdc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/SbgUIG/Umweltinformation.lean"
+      ]
+    },
+    {
+      "kurz": "UUIG",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000403",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "LSB40018362",
+      "hash": "sha256:b6dd781adcb1469b5e71b2f002b4511b942058a8c7b549b7887e3ad3152ac034",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/SbgUIG/Umweltinformation.lean"
+      ]
+    },
+    {
+      "kurz": "UUIG",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000403",
+      "art": "§",
+      "nummer": "52",
+      "dokumentnummer": "LSB40032335",
+      "hash": "sha256:62e32bfe2f0ba536d1ea9ab5900a365b9fe6980b50d6f25875e735751269a107",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/SbgUIG/Umweltinformation.lean"
+      ]
+    }
+  ]
+}
