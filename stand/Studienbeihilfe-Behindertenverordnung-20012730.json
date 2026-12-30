@@ -1,0 +1,21 @@
+{
+  "gesetzesnummer": "20012730",
+  "indizes": [
+    "72/13 Studienförderung"
+  ],
+  "normen": [
+    {
+      "kurz": "Studienbeihilfe-Behindertenverordnung",
+      "gesetzesnummer": "20012730",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40266250",
+      "hash": "sha256:40b05cc9b48781f0c62604b6fe772026234459edbe0c19a6d4d56ab7cd98aafe",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StudFG/DiagrammStudienbeihilfe.lean"
+      ]
+    }
+  ]
+}

@@ -380,20 +380,17 @@ theorem keine_rueckzahlung_ab_15 (n : Nat) (h : 15 ≤ n) (b : Bool) :
 /-! ## Abbruch nach dem ersten Semester und verspätete Vorlage (§ 48 Abs 3, § 51 Abs 1 Z 6, Abs 3 Z 2) -/
 
 /-- § 48 Abs 3: Wer im ersten Semester Beihilfe bezogen hat und danach nicht unmittelbar weiter studiert, braucht zum Ausschluss
-    der Rückzahlung Nachweise im Umfang von sieben ECTS.
-    @key p48/abs3/satz1 -/
+    der Rückzahlung Nachweise im Umfang von sieben ECTS. -/
 def mindestNachweisAbbruch : Nat := 7
 
 /-- § 51 Abs 1 Z 6 mit Abs 3 Z 1 und 2: Ist die Beihilfe des ersten Semesters nach Abbruch oder Unterbrechung zurückzuzahlen?
     Nicht bei mindestens sieben ECTS, nicht, wenn die Nachweise rechtzeitig erworben und nur zu spät vorgelegt wurden, und nicht,
-    wenn das Studium weiter betrieben und bis zur Antragsfrist des fünften Semesters wieder günstiger Studienerfolg nachgewiesen wird.
-    @key p51/abs1/z6 -/
+    wenn das Studium weiter betrieben und bis zur Antragsfrist des fünften Semesters wieder günstiger Studienerfolg nachgewiesen wird. -/
 def rueckzahlungNachAbbruch (nachgewiesen : Nat) (rechtzeitigErworben weiterBetriebenUndErfolgBisSemester5 : Bool) : Bool :=
   decide (nachgewiesen < mindestNachweisAbbruch) && !rechtzeitigErworben && !weiterBetriebenUndErfolgBisSemester5
 
 /-- § 51 Abs 3 Z 2 bei den ersten beiden Semestern: Wurden die nötigen Nachweise rechtzeitig erworben, aber zu spät vorgelegt,
-    entfällt die Rückforderung.
-    @key p51/abs3/z2 -/
+    entfällt die Rückforderung. -/
 def rueckzahlungNachVorlage (erforderlich nachgewiesen : Nat) (rechtzeitigErworben weiterBetriebenUndErfolgBisSemester5 : Bool) : Bool :=
   rueckzahlungErsteSemester erforderlich nachgewiesen weiterBetriebenUndErfolgBisSemester5 && !rechtzeitigErworben
 

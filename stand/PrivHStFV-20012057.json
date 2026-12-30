@@ -1,0 +1,21 @@
+{
+  "gesetzesnummer": "20012057",
+  "indizes": [
+    "72/13 Studienförderung"
+  ],
+  "normen": [
+    {
+      "kurz": "PrivHStFV",
+      "gesetzesnummer": "20012057",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40259641",
+      "hash": "sha256:8793e0ceac4cac2aef694c36d2cab1b4c809cc2526c1dc16cb624cc1901cfd59",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StudFG/DiagrammStudienbeihilfe.lean"
+      ]
+    }
+  ]
+}
