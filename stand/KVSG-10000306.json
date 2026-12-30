@@ -1,0 +1,34 @@
+{
+  "gesetzesnummer": "10000306",
+  "indizes": [
+    "13/02 Vermögensrechtliche Kriegsfolgen"
+  ],
+  "normen": [
+    {
+      "kurz": "KVSG",
+      "gesetzesnummer": "10000306",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR12005709",
+      "hash": "sha256:7111094d5112f658db7a4b2f1d55ad2f76c54afad78571ec2e1cb320fe14182d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/KVSG/Hausrat.lean"
+      ]
+    },
+    {
+      "kurz": "KVSG",
+      "gesetzesnummer": "10000306",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR12005717",
+      "hash": "sha256:588e39f4a1409f0d7bf7a7d7b8bfae01d56981e87b67425f3b71201f03366dca",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/KVSG/Hausrat.lean"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "land": "Wien",
+  "gesetzesnummer": "20000634",
+  "indizes": [
+    "30 Finanzrecht (F)"
+  ],
+  "normen": [
+    {
+      "kurz": "Wr FTG",
+      "gesetzesnummer": "20000634",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LWI40017711",
+      "hash": "sha256:0dacc8d38a8f4d2cb06b1b992374670a6deeec6ef0672cd1bb609086b0dd6524",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/WrFTG/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "Wr FTG",
+      "gesetzesnummer": "20000634",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LWI40017801",
+      "hash": "sha256:0f403be134ee42b95dd3de41ded223aea655dd313853b79224668198d2734e97",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/WrFTG/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "Wr FTG",
+      "gesetzesnummer": "20000634",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LWI40017802",
+      "hash": "sha256:109f1f5a9f52888f43ebfbfeb1143bee9bccb962e044d885776e247c763b3a21",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/WrFTG/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "Wr FTG",
+      "gesetzesnummer": "20000634",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LWI40017804",
+      "hash": "sha256:f8c7e2b6fe7e6c1276ebceb1531bb63ca1a2a7e154cbcd32d33f50293cba128e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/WrFTG/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "Wr FTG",
+      "gesetzesnummer": "20000634",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LWI40017794",
+      "hash": "sha256:d2e343152ec78dc8c6a3f612ca72ae011a4c5e9392fa05d0b98e85dc8e515fe2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/WrFTG/Fristen.lean"
+      ]
+    }
+  ]
+}
