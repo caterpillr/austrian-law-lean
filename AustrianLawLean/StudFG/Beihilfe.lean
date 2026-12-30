@@ -312,7 +312,8 @@ def nachweisAbschnitt (ersterAbschnittSemester semester : Nat) : Nachweis :=
 /-- Beispiele: erster Abschnitt mit vier Semestern: auch nach acht Semestern 30; mit sechs: ab dem sechsten 90, nie 120. -/
 example :
     nachweisAbschnitt 4 8 = .ects 30 ∧ nachweisAbschnitt 6 6 = .ects 90 ∧ nachweisAbschnitt 6 5 = .ects 30 ∧
-    nachweisAbschnitt 6 12 = .ects 90 ∧ nachweisAbschnitt 6 1 = .zulassungGenuegt := by
+    nachweisAbschnitt 6 12 = .ects 90 ∧ nachweisAbschnitt 6 1 = .zulassungGenuegt ∧
+    nachweisAbschnitt 6 2 = .ects 30 ∧ nachweisAbschnitt 5 6 = .ects 30 := by
   decide
 
 /-- § 18 Abs 1 und 4: Anspruchsdauer eines Studienabschnitts in Semestern. Wurde die erste Diplomprüfung in der vorgesehenen
