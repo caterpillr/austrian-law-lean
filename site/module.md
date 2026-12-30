@@ -3626,7 +3626,10 @@
 | [`KtnWBFG/Sanierung.lean`](AustrianLawLean/KtnWBFG/Sanierung.lean) | §§ 25 bis 29 K-WBFG 2017 (Sanierungsförderung) | `alter_ausnahmen`, `flaeche_200_bis_2022`, `beratung_bis_2019` |
 | [`KtnWBFG/Vergabe.lean`](AustrianLawLean/KtnWBFG/Vergabe.lean) | § 20 K-WBFG 2017 (Übertragung und Vermietung geförderter Wohnungen) | `miete_ohne_toleranz`, `ausnahme_nie_bedarf` |
 | [`KtnWBHG/Beihilfe.lean`](AustrianLawLean/KtnWBHG/Beihilfe.lean) | §§ 6 bis 9 K-WBHG (Wohnbeihilfe, Betriebskostenunterstützung, Fünf-Euro-Grenze), Fassungen 2026 und 2027 | `wbAusBetrag_bereich`, `zumutbarWohnBK` |
+| [`KTZG/Besamung.lean`](AustrianLawLean/KTZG/Besamung.lean) | §§ 9, 12, 21 K-TZG 2020 (Besamer, Verlässlichkeit, Anzeige, Samen, Aufbewahrung) | `eigenbestand_fremd` |
+| [`KTZG/Gemeinden.lean`](AustrianLawLean/KTZG/Gemeinden.lean) | § 14 K-TZG 2020 (Beitrag je Samenportion 5 bzw. 4,50 Euro, Jahresbeitrag 12 Euro, Stutenbeitrag höchstens 72 Euro) | `alternative_hoechstens_zwoelf` |
 | [`KTZG/Strafen.lean`](AustrianLawLean/KTZG/Strafen.lean) | § 19 K-TZG 2020 (Strafrahmen, Behörde, Verfall) | `strafparagraph` |
+| [`KTZG/Zucht.lean`](AustrianLawLean/KTZG/Zucht.lean) | §§ 2, 3, 7 K-TZG 2020 (Anerkennung, Fristen 50 und 80 Tage, Fiktion nach vier Wochen, Belegschein) | `anerkennung` |
 | [`KunstRG/Rueckgabe.lean`](AustrianLawLean/KunstRG/Rueckgabe.lean) | §§ 1, 3 Abs 7, 4 Abs 1 Kunstrückgabegesetz (Rückgabefähigkeit, Beschluss des Beirats, Befreiung vom Denkmalschutz) | `beispiel_befreiung_jahrestag`, `befreiung_nach_jahrestag` |
 | [`KVSG/Hausrat.lean`](AustrianLawLean/KVSG/Hausrat.lean) | § 5 Abs 1 bis 5 und § 13 Abs 1 Kriegs- und Verfolgungssachschädengesetz (Hausratsentschädigung, Einkommensgrenzen 1955, Anmeldung bis 1960) | `beispiel_kvsg_anmeldung`, `beispiel_kinder_grenze`, `ausnahme_hebt_obergrenze_nicht`, `einkommenNachAbs3` |
 | [`KWKG/Effizienz.lean`](AustrianLawLean/KWKG/Effizienz.lean) | § 8 Abs 1, 2 KWK-Gesetz | `monat_erfuellt_iff`, `alle_monate_gesamt`, `gesamt_nein_ein_monat`, `kwk_beispiel_grenze` |
@@ -4061,7 +4064,10 @@
 | [`NOeStrG/Kosten.lean`](AustrianLawLean/NOeStrG/Kosten.lean) | §§ 15 bis 17 NÖ Straßengesetz 1999 (Grunderwerb in Ortsbereichen, Mehrkosten durch Unternehmen, Beitragsgemeinschaft) | `bestand_braucht_steigerung`, `gleichstand_waehlt_nicht` |
 | [`NOeStrG/Sondernutzung.lean`](AustrianLawLean/NOeStrG/Sondernutzung.lean) | §§ 5 Abs 3, 18 NÖ Straßengesetz 1999 (Sondernutzung, Hauszufahrt, Auflassung) | `hauszufahrt_braucht_beides`, `auflassung_eine_genuegt` |
 | [`NOeStrG/Wiederherstellung.lean`](AustrianLawLean/NOeStrG/Wiederherstellung.lean) | §§ 11a Abs 4, 5, 7 und 13b Abs 4, 5 NÖ Straßengesetz 1999 (Wiederherstellung, Veräußerungsverbot, Beseitigung, keine Ersitzung) | `verzicht_genuegt`, `nichtig_ohne_verzicht` |
+| [`NOeTZG/Besamung.lean`](AustrianLawLean/NOeTZG/Besamung.lean) | §§ 9, 12, 23 NÖ TZG 2020 (Besamerinnen, Verlässlichkeit, Anzeige, Samen, Aufbewahrung, vorübergehende Tätigkeit) | `eigenbestand_fremd` |
+| [`NOeTZG/Gemeinden.lean`](AustrianLawLean/NOeTZG/Gemeinden.lean) | § 20 NÖ TZG 2020 (Vatertiere je 100 Rinder, Besamungsbeitrag ein Drittel, Anschaffungsbeitrag) | `anschaffung_mit_deckel_le` |
 | [`NOeTZG/Strafen.lean`](AustrianLawLean/NOeTZG/Strafen.lean) | § 22 NÖ TZG 2020 (Strafrahmen, Ersatzfreiheitsstrafe, Subsidiarität) | `strafparagraph` |
+| [`NOeTZG/Zucht.lean`](AustrianLawLean/NOeTZG/Zucht.lean) | §§ 2, 3, 7 NÖ TZG 2020 (Anerkennung, Fiktion nach 60 Tagen, Überprüfung, Belegschein) | `anerkennung_ohne_sitz` |
 | [`NOeVAG/Anzeige.lean`](AustrianLawLean/NOeVAG/Anzeige.lean) | §§ 4, 12, 14 NÖ Veranstaltungsgesetz | `zustaendigkeit`, `gemeinde_tageszahl_grenze`, `anmeldung_am_samstag`, `ueber_3000_nicht_gemeinde` |
 | [`NOeVAG/Betrieb.lean`](AustrianLawLean/NOeVAG/Betrieb.lean) | §§ 3, 5, 9, 10, 11, 14, 15, 19 NÖ Veranstaltungsgesetz | `ankuendigungAm`, `staetteBehoerde`, `raeumungErlaubt`, `strafnorm` |
 | [`NOeVAG/Geltung.lean`](AustrianLawLean/NOeVAG/Geltung.lean) | §§ 1, 2, 13 NÖ Veranstaltungsgesetz | `ausnahme`, `verboten`, `filmbesuch`, `begleitung_grenze_14` |
@@ -4259,7 +4265,9 @@
 | [`OoeTanzG/Betrieb.lean`](AustrianLawLean/OoeTanzG/Betrieb.lean) | §§ 2, 3, 4, 6, 8, 9, 10, 11, 13, 14 Oö. Tanzschulgesetz 2010 | `standort_nur_mitteilung`, `ooe_fortsetzung_grenze`, `ooe_tanz_bescheinigung_grenze`, `ooe_strafrahmen_werte` |
 | [`OoeTanzG/Bewilligung.lean`](AustrianLawLean/OoeTanzG/Bewilligung.lean) | §§ 3, 4, 7 Oö. Tanzschulgesetz 2010 (§ 10 zitiert) | `ooe_berechtigung_grenze`, `ooe_berechtigt_gdw`, `ausschlussNachSatz1`, `nicht_in_auskunft_nie_ausschluss` |
 | [`OoeTourismusG/Campieren.lean`](AustrianLawLean/OoeTourismusG/Campieren.lean) | Campieren: Verordnung der Gemeinde, Duldung ohne Gewinnabsicht (§ 76 Oö. TourismusG) | `ooe_duldung` |
+| [`OoeTZG/Besamung.lean`](AustrianLawLean/OoeTZG/Besamung.lean) | §§ 9, 12, 21 Oö. Tierzuchtgesetz 2019 (Besamerinnen, Verlässlichkeit, Anzeige, Samen, Aufbewahrung) | `eigenbestand_fremd` |
 | [`OoeTZG/Strafen.lean`](AustrianLawLean/OoeTZG/Strafen.lean) | § 20 Oö. TZG 2019 (Strafrahmen, Behörde) | `strafparagraph` |
+| [`OoeTZG/Zucht.lean`](AustrianLawLean/OoeTZG/Zucht.lean) | §§ 2, 3, 7 Oö. Tierzuchtgesetz 2019 (Anerkennung, Fiktion nach vier Wochen, Belegschein) | `anerkennung` |
 | [`OoeVaeKG/Karenz.lean`](AustrianLawLean/OoeVaeKG/Karenz.lean) | §§ 2, 3, 4 Abs 1, 12 Abs 1 Oö. VKG (Väter-Karenz), keine Entscheidung | `frueheste_beispiele`, `karenzEnde_beispiele`, `aufschubZeitlichMoeglich` |
 | [`OoeVergaberechtsschutz/Fristen.lean`](AustrianLawLean/OoeVergaberechtsschutz/Fristen.lean) | §§ 3, 4 Abs 1 und 2, 6 Abs 3, 13, 16 Abs 9 und 10, 20, 21, 21a Abs 2 OÖ Vergaberechtsschutzgesetz 2006: Antrags-, Einwendungs-, Feststellungs- und Entscheidungsfristen, Mutwillensstrafe | `oo_feststellung_sechs_monate`, `oo_abs9_bieter_beispiel` |
 | [`OoeWBFG/Beihilfe.lean`](AustrianLawLean/OoeWBFG/Beihilfe.lean) | §§ 23 bis 25, 27 Abs 1 und 2 Oö. WBFG 1993 | `aenderung_pflicht_seit_2021`, `ohne_einkommen_unzulaessig`, `hoehe_nie_ueber_anrechenbar` |
@@ -6266,7 +6274,9 @@
 | [`VKrG/Vertragsform.lean`](AustrianLawLean/VKrG/Vertragsform.lean) | § 20 Abs 1 VKrG 2026 (Kreditvertrag auf dauerhaftem Datenträger, ohne Folge für die Wirksamkeit) | `form_beruehrt_wirksamkeit_nicht` |
 | [`VlbgPKSG/Entschaedigung.lean`](AustrianLawLean/VlbgPKSG/Entschaedigung.lean) | § 5a und § 13 Abs 2 Vorarlberger Patienten- und Klientenschutzgesetz (Entschädigung, Grenzen 5 000 und 45 000 Euro, Sperre, Rückzahlung) | `beispiel_vlbg_hoechstgrenze`, `beispiel_vlbg_schaden_vor_2001` |
 | [`VlbgSAG/Ablosung.lean`](AustrianLawLean/VlbgSAG/Ablosung.lean) | §§ 2, 5, 8 Abs 3, 6 und 7, 14, 15 Abs 1 und 2 Servituten-Ablösungsgesetz (Vorarlberg): Ablösung in Geld, Genehmigung, Fristen und Deckel | `vlbgsag_zulaessig_nie_ja`, `halb_groesste` |
+| [`VlbgTZG/Besamung.lean`](AustrianLawLean/VlbgTZG/Besamung.lean) | §§ 12, 13, 27 Tierzuchtgesetz (Vorarlberg) (Besamende Personen, Verlässlichkeit, Anzeige, Samen, Aufbewahrung, vorübergehende Tätigkeit) | `eigenbestand_fremd` |
 | [`VlbgTZG/Strafen.lean`](AustrianLawLean/VlbgTZG/Strafen.lean) | § 26 Vlbg. TZG (Strafrahmen, Bezirkshauptmannschaft, Versuch) | `strafparagraph` |
+| [`VlbgTZG/Zucht.lean`](AustrianLawLean/VlbgTZG/Zucht.lean) | §§ 3, 7, 10 Tierzuchtgesetz (Vorarlberg) (Anerkennung, Zustimmung durch Schweigen, Umlage, Belegschein) | `umlageCent_le` |
 | [`VoBG/Einleitung.lean`](AustrianLawLean/VoBG/Einleitung.lean) | §§ 3, 5 Abs 4, 6, 18 VoBG 2018, § 3 WEviG, VfGH E714/2025, WIII1/2019 | `ausreichend_mono`, `schwelle_genau`, `stattgabe_braucht_alles`, `stellvertreter_ohne_nachweis_nicht_stattgegeben` |
 | [`VoBG/Eintragung.lean`](AustrianLawLean/VoBG/Eintragung.lean) | Art 41 Abs 2 B-VG, §§ 6 bis 9, 13, 14, 17 VoBG 2018, §§ 2, 3 WEviG, VfGH WIII1/2019, WIII1/2026 | `stimmberechtigt_iff`, `geburtstag_letzter_tag`, `vorliegt_mono`, `laender_alternative_ueberfluessig`, `rueckerstattung_fuenffach` |
 | [`VOEG/Anspruch.lean`](AustrianLawLean/VOEG/Anspruch.lean) | §§ 4 Abs 1 bis 5, 6 Abs 2, 8 Abs 3 und 4, 9, 10 VOEG | `bestritten_genuegt`, `abs3_risiko_inland`, `abs4_unbekannt`, `kein_fall_nach_abs1_ohne_ziffer`, `vorsatz_verliert` |

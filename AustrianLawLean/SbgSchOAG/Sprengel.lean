@@ -19,6 +19,8 @@ Nicht modelliert: § 23 Abs 2 Z 3 und Z 4 (Ablehnung ohne Zulassung nach § 35a;
 § 35 Abs 4 (Anordnungen zur Verteilung); § 35a Abs 2 (Antragsdatum, eine Sollfrist), Abs 3 Satz 2 und 3 (Einstellung des Verfahrens,
 Bescheidantrag binnen zwei Wochen), die Bewilligung selbst (Bescheid der Bildungsdirektion), der Beginn der Entscheidungsfrist (wird nicht
 geprüft: „frühestens vier Monate“ nach § 35a Abs 5 ist keine Funktion); § 29 bis § 34 (Schulsprengel); § 6 und § 27 (Schulformen).
+`aufnahme` setzt voraus, dass weder § 23 Abs 2 Z 4 (Wahl einer Schwerpunktmittelschule aus zwei Sprengeln, organisatorische Gründe) noch eine
+Anordnung nach § 35 Abs 4 der Aufnahme entgegensteht; sonst ist `pflicht` nicht die Antwort.
 
 ## Lesarten (nicht im Wortlaut entschieden)
 
@@ -54,9 +56,10 @@ geprüft: „frühestens vier Monate“ nach § 35a Abs 5 ist keine Funktion); �
 
 ## Rechtsprechung
 
-Die Treffer des Laufs (VwGH Ro 2024/15/0019 vom 2. September 2026, ECLI:AT:VWGH:2026:RO2024150019.J05, zu § 14 Abs 2; LVwG 405-10/1693/1/11-2026
-zu § 1 Abs 9) betreffen nach Norm und Gegenstand nicht § 23 oder § 35a; die LVwG-Entscheidung ist nicht im Volltext gelesen. Eine eigene
-Abfrage zu § 23 und § 35a ist angefordert (`state/work/pflichtschul-sbg-stmk-beitraege/RIS-WANT.md`). Bis dahin trägt das Modell keinen Rechtssatz.
+Suche im RIS am 30. Dezember 2026 (Normsuche nach dem Gesetz bei VwGH, VfGH, LVwG und OGH; die Suche unterscheidet keine Paragraphen):
+keine Entscheidung zu § 23 oder § 35a gefunden. Die Treffer VwGH Ro 2024/15/0019 vom 2. September 2026 (zu § 14) und LVwG
+405-10/1693/1/11-2026 (zu § 1 Abs 9) betreffen anderes; die übrigen Dokumente der VwGH-Liste sind nur teilweise gelesen. Das Modell trägt
+deshalb keinen Rechtssatz.
 
 -/
 

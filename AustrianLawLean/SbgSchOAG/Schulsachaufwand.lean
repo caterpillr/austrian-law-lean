@@ -15,7 +15,8 @@ Wohnsitzgemeinde nach einem Wohnsitzwechsel nach der Aufnahme).
 
 Nicht modelliert: § 40b Abs 2 (aliquote Beiträge bei einem Wechsel während eines laufenden Schuljahres). Der Text nennt keinen Maßstab
 (Tage, Monate, Schulwochen, Ferien). § 36 bis § 40 (Höhe und Verteilung der Beiträge), § 41 bis § 43 (Gastschulbeiträge, Verrechnung,
-Vereinbarungen). Die Höhe des Beitrags ist nicht Gegenstand dieser Datei.
+Vereinbarungen). Eine nach § 43 genehmigte Vereinbarung der Gemeinden kann von §§ 37 bis 42 abweichen; die Funktionen nehmen an,
+dass es keine gibt. Die Höhe des Beitrags ist nicht Gegenstand dieser Datei.
 
 ## Lesarten (nicht im Wortlaut entschieden)
 
@@ -45,8 +46,9 @@ Fassung ab 1. September 2017. Vor diesem Tag `none`.
 
 ## Rechtsprechung
 
-Keine eigene Abfrage in diesem Lauf (`state/work/pflichtschul-sbg-stmk-beitraege/RIS-WANT.md`, Punkt 4). Bis dahin trägt das
-Modell keinen Rechtssatz.
+Suche im RIS am 30. Dezember 2026 (Normsuche nach dem Gesetz): keine Entscheidung zu § 40a oder § 40b gefunden. VwGH 18. April 2012,
+2009/10/0079, versteht »Wohnsitz« im Salzburger Gesetz als Hauptwohnsitz (zu § 35 und § 41 der damaligen Fassung; siehe Lesarten). Das
+Modell trägt keinen Rechtssatz zu § 40a oder § 40b.
 
 -/
 

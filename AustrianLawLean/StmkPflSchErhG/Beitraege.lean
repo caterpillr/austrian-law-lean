@@ -48,9 +48,9 @@ Fassung ab 5. Oktober 2023 (LGBl. Nr. 93/2023). `inFassung` und die `…Am`-Funk
 
 ## Rechtsprechung
 
-Die Treffer des Laufs (LVwG 70.9-3251/2026-13, LVwG 70.33-1080/2026-13, LVwG 70.6-464/2025-13 und weitere) nennen § 23 Abs 2, § 6,
-§ 35 und § 37. Die Volltexte sind nicht gelesen; ob sie § 30 Abs 3 oder die Termine des § 37 berühren, ist ungeprüft. Eigene Abfrage zu § 30 und § 37 angefordert (`state/work/pflichtschul-sbg-stmk-beitraege/RIS-WANT.md`).
-Bis dahin trägt das Modell keinen Rechtssatz.
+Suche im RIS am 30. Dezember 2026: beim VwGH kein Treffer zum Gesetz. Die Entscheidungen des LVwG Steiermark in den Trefferlisten (LVwG
+70.9-3251/2026-13, 70.33-1080/2026-13, 70.6-464/2025-13) betreffen Sprengel, Aufnahme und Gastschulbeiträge; zu § 30 Abs 3 oder zu den
+Terminen des § 37 ist keine Aussage daraus übernommen, die Volltexte sind nicht vollständig gelesen. Das Modell trägt keinen Rechtssatz.
 
 -/
 

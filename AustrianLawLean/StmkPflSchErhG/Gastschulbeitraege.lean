@@ -43,9 +43,17 @@ Fassung ab 5. Oktober 2023. `gastschulbeitragAm` und `kopfquoteAm` geben vor die
 
 ## Rechtsprechung
 
-Treffer des Laufs mit § 35 (LVwG 70.35-992/2023, 6. Juni 2023: § 35 Abs 1 Z 2 neben § 21 und § 23 Abs 2; LVwG 70.6-464/2025-13,
-27. Mai 2025: § 23, § 35, § 37). Die Volltexte sind nicht gelesen; sie müssen vor jeder Aussage zu § 35 gelesen werden. Eigene Abfrage zu § 35 angefordert
-(`state/work/pflichtschul-sbg-stmk-beitraege/RIS-WANT.md`). Bis dahin trägt das Modell keinen Rechtssatz.
+Gelesen sind die hier wiedergegebenen Passagen zweier Erkenntnisse des LVwG Steiermark; beide ergingen zur damals geltenden Fassung.
+
+* LVwG 70.6-464/2025-13 vom 27. Mai 2025 (ECLI:AT:LVWGST:2025:LVwG.70.6.464.2025.13): Wird ein sprengelangehöriges Kind erst durch einen
+  Wohnsitzwechsel sprengelfremd und besucht die Schule nach § 23 Abs 3 weiter, liegt kein Fall des § 35 Abs 1 vor (im Modell: `z1`, `z2`,
+  `z3` alle nein). War der Besuch von Anfang an nach § 23 Abs 2 bewilligt, behandelt das Erkenntnis den Wohnsitzwechsel gesondert.
+* LVwG 70.35-992/2023 vom 6. Juni 2023 (ECLI:AT:LVWGST:2023:LVwG.70.35.992.2023): Ein Nebenwohnsitz allein genügt für Z 2 nicht; das
+  »Wohnen« verlangt den tatsächlichen Aufenthalt samt Nächtigung während des Schuljahres (im Modell: die Eingabe `z2`).
+
+**Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt): § 30 Abs 5 nennt für Vereinbarungen über die Aufteilung der
+Schulerhaltungsbeiträge, dass auch § 35 Abs 2 und 3 nicht anzuwenden sind, obwohl § 35 Abs 2 selbst bei einer solchen Vereinbarung den
+Gastschulbeitrag entfallen lässt. Das Modell folgt § 35 Abs 2.
 
 -/
 
