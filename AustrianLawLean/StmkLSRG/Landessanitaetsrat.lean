@@ -69,7 +69,7 @@ Lesarten sind unten als solche genannt.
   (sechs von elf), und gewählt ist, wer mehr als die Hälfte der abgegebenen Stimmen hat (Lesart oben).
 * **Geheime Abstimmung auf Verlangen von drei (`geheimVerlangt`)**: Die Schwelle ist für Wahl (§ 5) und Abstimmung (§ 7 Abs 4) je
   drei anwesende Mitglieder. Die Geschäftsordnung (Verordnung 20000060 § 7 Abs 3) nennt dagegen „mindestens vier“. Das Modell folgt
-  dem Gesetz, weil es ranghöher ist; der Widerspruch ist offen und steht in der PR-Beschreibung.
+  dem Gesetz, weil es ranghöher ist; der Widerspruch zwischen Gesetz und Verordnung ist offen.
 * **Stimmenthaltung zählt als Nein (`beschlossen`)**: Ein Antrag ist angenommen, wenn mehr als die Hälfte der Anwesenden dafür
   stimmt, bei Gleichstand entscheidet der Vorsitz, und nur bei erfüllter Beschlussfähigkeit (Lesart oben).
 * **Umlauf nur mit allen Stimmen (`umlaufBeschlossen`)**: Auch eine klare Mehrheit der elf kommt nicht zustande, wenn eines der
